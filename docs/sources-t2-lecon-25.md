@@ -32,7 +32,7 @@ Outils de la palette : `sort` (quel verbe : `كَانَ` / `لَيْسَ` / `م�
 - **Termes** (2) : `w:ism-ma-zala` `اِسْمُ مَا زَالَ`, `w:khabar-ma-zala` `خَبَرُ مَا زَالَ` (comme `اِسْمُ كَانَ` / `خَبَرُ كَانَ`, chapitre 7).
 - **Noms** (4) : `w:shurti` `شُرْطِيٌّ` (m ; le PDF donne `شُرْطَةٌ` comme pluriel : c'est un nom collectif, « la police », noté ainsi), `w:safir` `سَفِيرٌ` (m, `سُفَرَاءُ`), `w:amid` `عَمِيدٌ` (m, `عُمَدَاءُ`), `w:lisan` `لِسَانٌ` (m, `أَلْسِنَةٌ`).
 - **Adjectifs** (4, sans `gender`) : `w:mutaqid` `مُتَقَاعِدٌ` (pluriel `مُتَقَاعِدُونَ`, `(ون)(ات)` dans le PDF), `w:kharij` `خَارِجٌ` (pluriel `خَارِجُونَ`), `w:naim` `نَائِمٌ` (exemple de l'exercice 3, pas dans le tableau du PDF), `w:thanawi` `ثَانَوِيٌّ` (« les écoles secondaires » du texte, pas dans le tableau du PDF).
-- **Verbe** (1) : `w:allafa` `أَلَّفَ` (quatre formes du PDF dans `vocab-3` : `يُؤَلِّفُ`, `أَلِّفْ`, `تَأْلِيفًا`).
+- **Verbe** (1) : `w:allafa` `أَلَّفَ` (quatre formes du PDF dans `vocab-3` : `يُؤَلِّفُ`, `أَلِّفْ`, `تَأْلِيفًا`). Le PDF traduit « écrire un livre » ; l'app écrit « il a composé, il a rédigé (un livre) », car « il a écrit » est aussi la traduction de `كَتَبَ` (déjà enseigné) et un élève qui taperait `كَتَبَ` serait refusé.
 - `كَانَ`, `لَيْسَ`, `إِنَّ` et ses sœurs, `أَذَانٌ`, `مُعْجَمٌ`, `جُزْءٌ`, `مَكْتَبَةٌ`, `مُوَجِّهٌ`, `وَزِيرٌ`, `طَبِيبٌ`, `زَمِيلٌ`, `مُنْذُ`, `غَيْرُ`… sont déjà enseignés et réutilisés sans carte nouvelle.
 
 ## Écarts avec le PDF et choix faits
@@ -56,13 +56,25 @@ Outils de la palette : `sort` (quel verbe : `كَانَ` / `لَيْسَ` / `م�
 - **`مَا زَالَ` = négation + « cesser »** : `مَا` est une négation et `زَالَ` signifie « cesser » ; une négation devant « cesser » donne un sens positif (« il est encore »). Ce n'est pas `لَيْسَ`.
 - **Règle de la négation** : le professeur dit « toujours après une particule de négation » ; l'app écrit « ce verbe s'emploie après une négation (`مَا`, `لَا`, `لَمْ`) », sans « toujours » (les grammairiens acceptent aussi l'interdiction et le souhait, non enseignés ici).
 - **Un autre verbe `زَالَ`** : `زَالَ يَزُولُ` « disparaître » ; celui de `لَا يَزَالُ` a le présent `يَزَالُ` (fatha).
-- **Accord en genre** : `مَا زَالَتِ الْمُدِيرَةُ`, `لَا تَزَالُ السَّيَّارَةُ` ; un prédicat « préposition + nom » ne change pas ; un prédicat « nom + adjectif » passe tout entier à l'accusatif, et dans une annexion seul le premier terme (`مُدِيرَ مَدْرَسَةٍ`).
+- **Accord en genre** : `مَا زَالَتِ الْمُدِيرَةُ`, `لَا تَزَالُ السَّيَّارَةُ` ; l'arabe classique tolère le verbe sans `ت` devant un féminin de chose qui précède son sujet (Ibn ʿAqīl) : le chapitre enseigne l'accord comme la forme normale, n'oppose les deux formes que pour de vrais féminins (`الْمُدِيرَةُ`, `الطَّالِبَةُ`, `زَيْنَبُ`) et accepte la forme sans `ت` dans les réponses tapées aux phrases du livre (`النَّافِذَةُ`, `الْمَكْتَبَةُ`, `السَّيَّارَةُ`, `السَّاعَةُ`) ; un prédicat « préposition + nom » ne change pas ; un prédicat « nom + adjectif » passe tout entier à l'accusatif, et dans une annexion seul le premier terme (`مُدِيرَ مَدْرَسَةٍ`).
 - **Les autres sœurs de `كَانَ`** (`أَصْبَحَ`, `صَارَ`, `ظَلَّ`) existent ; le livre ne les présente pas ici.
-- **`خَارِجَ`** (`كَانَ وَاقِفًا خَارِجَ الْفَصْلِ`) : complément de lieu, donc à l'accusatif, comme `عِنْدَ` et `قَبْلَ`.
+- **`خَارِجَ`** (`كَانَ وَاقِفًا خَارِجَ الْفَصْلِ`) : complément de lieu, donc à l'accusatif, comme `عِنْدَ` (lieu) ; `قَبْلَ` (temps) est aussi à l'accusatif : un complément de lieu ou de temps.
 - **Pluriels** : `شُرْطَةٌ` est un nom collectif (on dit aussi `شُرْطِيُّونَ`) ; `سُفَرَاءُ` et `عُمَدَاءُ` sont des noms sans tanwin ; `مُتَقَاعِدُونَ` / `مُتَقَاعِدَاتٌ` (le PDF donne `(ون)(ات)`).
 - **`لِسَانٌ`** : l'organe et la langue d'un peuple, comme « langue » en français ; `مُؤَلِّفٌ` : l'auteur.
 - **Les « cinq noms »** : annexés à un pronom autre que `ي`, `أَبٌ` et `أَخٌ` prennent `و` / `ا` / `ي` (exercice 4).
 - **Dans le tableau « à repérer »** : `قَبْلُ` (sans complément, il garde la damma), `أَظُنُّ أَنَّ` + sujet à l'accusatif, `لِابْنِ` (l'alif tombe après `لِ`).
+
+## Corrections faites après la relecture
+
+Trois relecteurs indépendants (arabe et fidélité au PDF, exercices, français et pédagogie) : aucune erreur dans les formes arabes ni dans les réponses désignées. Remarques vérifiées et prises en compte :
+
+- **`تَأْلِيفًا`** n'a pas de shadda (le `ل` en porte une seulement au passé, au présent et à l'impératif) ; **`هَاتِ`** finit toujours par une kasra (et non « une kasra devant `الْ` ») ; `يَأْتِنِي` expliqué (jussif après un ordre, le `ي` tombe).
+- **Règle de la négation** : « en général » (le souhait existe : `لَا زِلْتَ`) ; `مَا زَالَ` « le plus souvent précédé de `مَا` » ; la liste des verbes de la famille n'est plus « trois » mais « tu en connais trois ».
+- **Accord avec un féminin de chose** : voir plus haut ; les exercices qui opposaient `كَانَتِ` / `كَانَ` ou `لَا تَزَالُ` / `لَا يَزَالُ` utilisent maintenant de vrais féminins ; la forme sans `ت` est acceptée dans les réponses tapées.
+- **Tableaux « Quel cas ? »** des « cinq noms » : les cartes ne contiennent plus qu'un seul nom pouvant porter un cas (`جَاءَ أَبُوهُ`…) ; remarque sur « mon » (`◌ِي` : toujours une kasra, le cas ne se voit pas).
+- **Français** : « comme la plupart des adjectifs », « trois noms en annexions successives » (`جَمِيعِ أَنْحَاءِ بَاكِسْتَانَ`), « la troisième partie » (et non « tome »), « Ton frère a parlé », `قَبْلَ` (temps) distingué de `عِنْدَ` (lieu), question de `practice-1` variée (depuis combien de temps ʿAmmār est-il malade ?).
+- **Ordres des mots acceptés en plus** : `قَبْلَ سَنَتَيْنِ كَانَ وَزِيرًا`, `لَا يَزَالُ الْمُدِيرُ فِي غُرْفَتِهِ جَالِسًا`, et la réponse courte `لِابْنِ مَنْظُورٍ`.
+- **Gardés tels quels** : « accusatif » pour un verbe (convention du cours, comme aux chapitres 17 à 19) ; « conseiller » pour `مُوَجِّهٌ` (chapitre 12).
 
 ## Ce que le chapitre n'enseigne pas (à ne pas exiger ensuite)
 

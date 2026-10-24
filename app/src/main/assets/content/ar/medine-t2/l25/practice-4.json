@@ -11,7 +11,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Dans la suite de l'exercice, le prédicat est parfois un nom avec son adjectif, ou une annexion. Tous les mots du prédicat changent de cas ensemble :"
+          "text": "Dans la suite de l'exercice, le prédicat est parfois un nom avec son adjectif, ou une annexion. Le nom et son adjectif changent de cas ensemble ; dans une annexion, seul le premier terme change :"
         },
         {
           "type": "example",
@@ -104,17 +104,20 @@
     {
       "id": "medine-t2.l25.practice-4#9",
       "type": "fill_gap",
-      "sentence": "{0} هٰذِهِ السَّاعَةُ رَخِيصَةً.",
-      "fr": "Cette montre est encore bon marché.",
+      "sentence": "{0} الْمُدِيرَةُ جَالِسَةً فِي غُرْفَتِهَا.",
+      "fr": "La directrice est encore assise dans sa chambre.",
       "gaps": [ { "answers": ["لَا تَزَالُ"] } ],
       "options": ["لَا تَزَالُ", "لَا يَزَالُ"],
-      "explain": "{ar|السَّاعَةُ} est féminin : {ar|لَا تَزَالُ}."
+      "explain": "{ar|الْمُدِيرَةُ} est une femme : {ar|لَا تَزَالُ}, avec {ar|تَ}."
     },
     {
       "id": "medine-t2.l25.practice-4#10",
       "type": "order",
       "fr": "Le directeur est encore assis dans sa chambre.",
-      "answers": [["لَا", "يَزَالُ", "الْمُدِيرُ", "جَالِسًا", "فِي", "غُرْفَتِهِ"]],
+      "answers": [
+        ["لَا", "يَزَالُ", "الْمُدِيرُ", "جَالِسًا", "فِي", "غُرْفَتِهِ"],
+        ["لَا", "يَزَالُ", "الْمُدِيرُ", "فِي", "غُرْفَتِهِ", "جَالِسًا"]
+      ],
       "punctuation": ".",
       "explain": "{ar|جَالِسًا} est le prédicat (accusatif) ; {ar|فِي غُرْفَتِهِ} dit où."
     },
@@ -123,10 +126,15 @@
       "type": "typing",
       "ask": "question",
       "question": "هٰذِهِ السَّاعَةُ رَخِيصَةٌ.",
-      "answers": ["لَا تَزَالُ هٰذِهِ السَّاعَةُ رَخِيصَةً.", "مَا زَالَتْ هٰذِهِ السَّاعَةُ رَخِيصَةً."],
+      "answers": [
+        "لَا تَزَالُ هٰذِهِ السَّاعَةُ رَخِيصَةً.",
+        "مَا زَالَتْ هٰذِهِ السَّاعَةُ رَخِيصَةً.",
+        "لَا يَزَالُ هٰذِهِ السَّاعَةُ رَخِيصَةً.",
+        "مَا زَالَ هٰذِهِ السَّاعَةُ رَخِيصَةً."
+      ],
       "fr": "Cette montre est encore bon marché.",
       "instruction": "Ajoute {ar|لَا تَزَالُ} à la phrase.",
-      "explain": "{ar|السَّاعَةُ} est féminin : {ar|لَا تَزَالُ}. {ar|رَخِيصَةٌ} devient {ar|رَخِيصَةً}."
+      "explain": "{ar|السَّاعَةُ} est féminin : on dit normalement {ar|لَا تَزَالُ}. {ar|رَخِيصَةٌ} devient {ar|رَخِيصَةً}."
     }
   ]
 }
