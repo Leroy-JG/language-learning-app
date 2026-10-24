@@ -72,7 +72,7 @@ Trois relecteurs indépendants (arabe et fidélité au PDF, exercices, français
 - **Règle de la négation** : « en général » (le souhait existe : `لَا زِلْتَ`) ; `مَا زَالَ` « le plus souvent précédé de `مَا` » ; la liste des verbes de la famille n'est plus « trois » mais « tu en connais trois ».
 - **Accord avec un féminin de chose** : voir plus haut ; les exercices qui opposaient `كَانَتِ` / `كَانَ` ou `لَا تَزَالُ` / `لَا يَزَالُ` utilisent maintenant de vrais féminins ; la forme sans `ت` est acceptée dans les réponses tapées.
 - **Tableaux « Quel cas ? »** des « cinq noms » : les cartes ne contiennent plus qu'un seul nom pouvant porter un cas (`جَاءَ أَبُوهُ`…) ; remarque sur « mon » (`◌ِي` : toujours une kasra, le cas ne se voit pas).
-- **Français** : « comme la plupart des adjectifs », « trois noms en annexions successives » (`جَمِيعِ أَنْحَاءِ بَاكِسْتَانَ`), « la troisième partie » (et non « tome »), « Ton frère a parlé », `قَبْلَ` (temps) distingué de `عِنْدَ` (lieu), question de `practice-1` variée (depuis combien de temps ʿAmmār est-il malade ?).
+- **Français** : « comme la plupart des adjectifs », « trois noms en annexions successives » (`جَمِيعِ أَنْحَاءِ بَاكِسْتَانَ`), « la troisième partie » (et non « tome »), « Ton frère a dit », `قَبْلَ` (temps) distingué de `عِنْدَ` (lieu), question de `practice-1` variée (depuis combien de temps ʿAmmār est-il malade ?).
 - **Ordres des mots acceptés en plus** : `قَبْلَ سَنَتَيْنِ كَانَ وَزِيرًا`, `لَا يَزَالُ الْمُدِيرُ فِي غُرْفَتِهِ جَالِسًا`, et la réponse courte `لِابْنِ مَنْظُورٍ`.
 - **Gardés tels quels** : « accusatif » pour un verbe (convention du cours, comme aux chapitres 17 à 19) ; « conseiller » pour `مُوَجِّهٌ` (chapitre 12).
 
