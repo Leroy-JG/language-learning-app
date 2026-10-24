@@ -2,7 +2,7 @@
 
 App Android personnelle pour apprendre l'arabe (interface en français), inspirée de Busuu et de
 Duolingo, **100 % hors ligne**. Cursus : Tomes de Médine (tome 1 : leçons 1 à 23, « Révision 1 » et « Révision 2 » publiées,
-le tome 1 est terminé ; tome 2 commencé : leçons 1 à 21, « Révision 1 », « Révision 2 » (cours 22 et 23) et leçon 24 publiées, niveau `medine-t2`, voir `docs/sources-t2-lecon-1.md` à `docs/sources-t2-lecon-21.md`, `docs/sources-t2-lecon-24.md`, `docs/sources-t2-revision-1.md` et `docs/sources-t2-revision-2.md`), à partir
+le tome 1 est terminé ; tome 2 commencé : leçons 1 à 21, « Révision 1 », chapitre 22 (ex-« Révision 2 », cours 22 et 23, dossier `r02`) et chapitre 23 (cours 24, dossier `l24`) publiés, niveau `medine-t2`, voir `docs/sources-t2-lecon-1.md` à `docs/sources-t2-lecon-21.md`, `docs/sources-t2-lecon-24.md`, `docs/sources-t2-revision-1.md` et `docs/sources-t2-revision-2.md`), à partir
 des supports PDF du professeur de l'utilisateur. Le but est aussi de **donner
 envie** d'apprendre l'arabe : la qualité du design, de l'UX et des animations compte.
 
@@ -45,6 +45,7 @@ un nouveau type d'écran si aucun ne convient). Historique des choix de contenu 
 
 ## Autres règles
 
+- **Numérotation du tome 2** : le numéro affiché (« Chapitre N ») est l'ordre des chapitres, pas le numéro du cours : chapitre 22 = dossier `r02` (cours 22 et 23), chapitre 23 = dossier `l24`, le cours 25 sera le chapitre 24 (dossier `l25`, `number` 24). Un chapitre n'est « Révision » (`label`) que s'il ne contient que des rappels : dès qu'il a du vocabulaire, de la grammaire ou des exercices nouveaux, c'est un chapitre numéroté. Les dossiers et les ids ne sont jamais renommés.
 - Format du contenu : `docs/content-format.md` (ids stables, **jamais renommés ni réutilisés** : la
   progression et les révisions sont enregistrées par id). Pour insérer un écran entre deux autres,
   utiliser un suffixe (`…#3b`) au lieu de renuméroter.

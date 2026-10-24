@@ -132,6 +132,10 @@ Quand les PDF sont surtout des **rappels** avec quelques éléments nouveaux :
 - Pièges de la leçon 1 : pas de tatweel `ـ` dans un `{ar|…}` (écrire `{ar|كَ}`, `{ar|نِي}`, `{ar|◌ِي}`) ; pas de « … » dans un texte arabe ; `fill_gap` et `question` sans deux options qui ne diffèrent que par les harakat (`إِنَّكَ` / `إِنَّكِ`) ; les tests de `core` qui supposaient un seul niveau (`CourseProgressTest`) ont été corrigés : ne pas en réintroduire.
 - Un point de grammaire annoncé dans une diapositive (`كَانَ`, `لَيْسَ`, `أَظُنُّ`, nombres 11-99…) mais pas encore enseigné se cite en **aperçu** (tableau, note), sans carte ni exercice.
 
+## 2 sexies bis. Numérotation affichée du tome 2
+
+Le `number` d'un chapitre est l'ordre des chapitres (affiché « Chapitre N »), pas le numéro du cours. État actuel : `l21` = 21, `r02` (cours 22 et 23, ex-« Révision 2 », sans `label`) = **22**, `l24` (cours 24) = **23** ; le cours 25 sera le dossier `l25` avec `number` 24. Un chapitre garde un `label` « Révision N » seulement s'il ne contient que des rappels (`review`, aucun `present`, aucun `grammar`) ; sinon il est numéroté. Ne jamais renommer un dossier ni un id (la progression est enregistrée par id). Le validateur exige des `number` strictement croissants parmi les chapitres sans `label`.
+
 ## 2 sexies. Révision du tome 2 (`medine-t2/r01`, « Révision 1 », placée après la leçon 13 ; `r02`, « Révision 2 », placée après la leçon 21 et couvrant les cours 22 et 23)
 
 - Dossier `rNN` de `medine-t2`, `"label": "Révision N"`, `number` = celui de la dernière leçon ; ajouter `"rNN"` à `medine-t2/level.json`. Script : `import generateur_contenu as g`, puis `g.CH = "medine-t2.r01"` et `g.OUT = …` (régler le **module** : les fonctions importées avec `from … import …` lisent ces variables dans le module) ; lecture : `LURATA_NIVEAU=medine-t2 python3 tools/lire_chapitre.py r01 …`.
