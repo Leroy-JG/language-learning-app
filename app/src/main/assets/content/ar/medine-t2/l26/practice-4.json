@@ -1,0 +1,105 @@
+{
+  "id": "medine-t2.l26.practice-4",
+  "type": "grammar",
+  "title": "Exercice 3 : l'impératif",
+  "icon": "notebook",
+  "screens": [
+    {
+      "id": "medine-t2.l26.practice-4#1",
+      "type": "tip",
+      "title": "Exercice 3 : écrire l'impératif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne un modèle : {ar|تَقِفُ} → {ar|قِفْ}. Il précise qu'il n'y a pas besoin de hamza de liaison, parce que la 1ʳᵉ lettre porte déjà une voyelle. Puis il demande l'impératif de quatre verbes."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "تَقِفُ", "fr": "tu t'arrêtes" },
+              "to": { "ar": "قِفْ", "fr": "arrête-toi !" },
+              "label": "pas de hamza de liaison"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l26.practice-4#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَزِنُ",
+      "answers": ["زِنْ"],
+      "fr": "Pèse !",
+      "instruction": "Écris l'impératif (à un homme).",
+      "explain": "On enlève {ar|تَ} : {ar|تَزِنُ} → {ar|زِنْ}."
+    },
+    {
+      "id": "medine-t2.l26.practice-4#3",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَعِدُ",
+      "answers": ["عِدْ"],
+      "fr": "Promets !",
+      "instruction": "Écris l'impératif (à un homme).",
+      "explain": "On enlève {ar|تَ} : {ar|تَعِدُ} → {ar|عِدْ}."
+    },
+    {
+      "id": "medine-t2.l26.practice-4#4",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi l'impératif {ar|قِفْ} n'a-t-il pas de hamza de liaison ?" },
+      "choices": [
+        { "fr": "Parce que sa 1ʳᵉ lettre porte déjà une voyelle" },
+        { "fr": "Parce que c'est un verbe au passé" },
+        { "fr": "Parce qu'il s'adresse à une femme" }
+      ],
+      "answer": 0,
+      "explain": "Quand on enlève {ar|تَ}, il reste {ar|قِفْ} : le {ar|ق} a déjà sa voyelle, on peut commencer le mot sans hamza."
+    },
+    {
+      "id": "medine-t2.l26.practice-4#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَهَبُ",
+      "answers": ["هَبْ"],
+      "fr": "Offre !",
+      "instruction": "Écris l'impératif (à un homme).",
+      "explain": "On enlève {ar|تَ} : {ar|تَهَبُ} → {ar|هَبْ}."
+    },
+    {
+      "id": "medine-t2.l26.practice-4#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَضَعُ",
+      "answers": ["ضَعْ"],
+      "fr": "Pose !",
+      "instruction": "Écris l'impératif (à un homme).",
+      "explain": "On enlève {ar|تَ} : {ar|تَضَعُ} → {ar|ضَعْ}."
+    },
+    {
+      "id": "medine-t2.l26.practice-4#7",
+      "type": "true_false",
+      "statement": { "fr": "L'impératif de {ar|وَعَدَ} est {ar|عِدْ} : il n'y a plus de {ar|و}." },
+      "answer": true,
+      "explain": "Vrai : chez ces verbes, le {ar|و} disparaît au présent et à l'impératif."
+    },
+    {
+      "id": "medine-t2.l26.practice-4#8",
+      "type": "sort",
+      "categories": [ { "fr": "le présent" }, { "fr": "l'impératif" } ],
+      "cards": [
+        { "ar": "تَزِنُ", "category": 0 },
+        { "ar": "زِنْ", "category": 1 },
+        { "ar": "تَعِدُ", "category": 0 },
+        { "ar": "عِدْ", "category": 1 },
+        { "ar": "تَهَبُ", "category": 0 },
+        { "ar": "هَبْ", "category": 1 },
+        { "ar": "تَضَعُ", "category": 0 },
+        { "ar": "ضَعْ", "category": 1 }
+      ],
+      "instruction": "Présent ou impératif ?",
+      "explain": "Le présent a la lettre {ar|تَ} au début. L'impératif est tout court : on a enlevé cette lettre."
+    }
+  ]
+}

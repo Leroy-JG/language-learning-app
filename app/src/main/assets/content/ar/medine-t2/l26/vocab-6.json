@@ -1,0 +1,67 @@
+{
+  "id": "medine-t2.l26.vocab-6",
+  "type": "vocabulary",
+  "title": "Avaler, monter, être en ordre",
+  "icon": "mouth",
+  "screens": [
+    { "id": "medine-t2.l26.vocab-6#1", "type": "present", "item": "w:balia" },
+    { "id": "medine-t2.l26.vocab-6#2", "type": "present", "item": "w:araja" },
+    {
+      "id": "medine-t2.l26.vocab-6#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:araja",
+      "distractors": ["w:balia", "w:waqafa"],
+      "explain": "{ar|عَرَجَ} : il est monté. {ar|بَلِعَ} : il a avalé ; {ar|وَقَفَ} : il s'est arrêté."
+    },
+    { "id": "medine-t2.l26.vocab-6#4", "type": "present", "item": "w:intazama" },
+    {
+      "id": "medine-t2.l26.vocab-6#5",
+      "type": "tip",
+      "title": "Le tableau du professeur",
+      "blocks": [
+        { "type": "paragraph", "text": "Quatre verbes qui apparaissent dans les phrases du livre :" },
+        {
+          "type": "table",
+          "header": ["Sens", "Passé", "Présent", "Impératif", "Nom d'action"],
+          "rows": [
+            ["avaler", "{ar|بَلِعَ}", "{ar|يَبْلَعُ}", "{ar|اِبْلَعْ}", "{ar|بَلْعًا}"],
+            ["s'élever", "{ar|عَرَجَ}", "{ar|يَعْرُجُ}", "{ar|اُعْرُجْ}", "{ar|عُرُوجًا}"],
+            ["vouloir", "{ar|شَاءَ}", "{ar|يَشَاءُ}", "{ar|شَأْ}", "{ar|مَشِيئَةً}"],
+            ["être en ordre", "{ar|اِنْتَظَمَ}", "{ar|يَنْتَظِمُ}", "{ar|اِنْتَظِمْ}", "{ar|اِنْتِظَامًا}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Ils ne sont pas du type {ar|الْمِثَالُ} : {ar|بَلِعَ}, {ar|عَرَجَ} et {ar|اِنْتَظَمَ} n'ont aucune lettre défectueuse, et {ar|شَاءَ} a la sienne au milieu (c'est un {ar|أَجْوَفُ})."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l26.vocab-6#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:balia", "w:araja", "w:intazama", "w:shaa"]
+    },
+    {
+      "id": "medine-t2.l26.vocab-6#7",
+      "type": "fill_gap",
+      "sentence": "بَلِعَ الْمَرِيضُ {0}.",
+      "fr": "Le malade a avalé le comprimé.",
+      "gaps": [ { "answers": ["الْقُرْصَ"] } ],
+      "options": ["الْقُرْصَ", "الْمَسْجِدَ", "الْمَكْتَبَ"],
+      "explain": "On avale un comprimé : {ar|الْقُرْصَ}, le complément d'objet, à l'accusatif."
+    },
+    {
+      "id": "medine-t2.l26.vocab-6#8",
+      "type": "fill_gap",
+      "sentence": "تَكْتُبُ الْوَاجِبَاتِ {0}.",
+      "fr": "Tu écris les devoirs régulièrement.",
+      "gaps": [ { "answers": ["بِانْتِظَامٍ"] } ],
+      "options": ["بِانْتِظَامٍ", "بِسُرْعَةٍ", "مِنْ أَمْسِ"],
+      "explain": "« Régulièrement » : {ar|بِانْتِظَامٍ}, de {ar|اِنْتَظَمَ} (nom d'action {ar|اِنْتِظَامٌ})."
+    },
+    { "id": "medine-t2.l26.vocab-6#9", "type": "build", "item": "w:araja", "extra": ["غ"] },
+    { "id": "medine-t2.l26.vocab-6#10", "type": "typing", "ask": "fr", "item": "w:balia" }
+  ]
+}

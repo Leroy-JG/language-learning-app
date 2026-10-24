@@ -1,0 +1,110 @@
+{
+  "id": "medine-t2.l26.grammar-1",
+  "type": "grammar",
+  "title": "Le verbe défectueux",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t2.l26.grammar-1#1",
+      "type": "tip",
+      "title": "Les lettres défectueuses",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au chapitre 13, tu as rencontré {ar|حَرْفُ الْعِلَّةِ}, « la lettre défectueuse ». Elles sont trois : le {ar|و}, le {ar|ي} et l'alif ({ar|ا} ou {ar|ى})."
+        },
+        {
+          "type": "paragraph",
+          "text": "Tout verbe qui a, dans sa racine, **au moins une** de ces lettres est un **verbe défectueux** : {ar|الْفِعْلُ الْمُعْتَلُّ}."
+        },
+        {
+          "type": "note",
+          "text": "La racine, c'est le squelette du verbe : trois lettres, par exemple {ar|و} {ar|ج} {ar|د} pour {ar|وَجَدَ}. Dans un verbe simple de trois lettres, un alif long au milieu ou à la fin remplace un {ar|و} ou un {ar|ي} de la racine : {ar|قَامَ} a pour racine {ar|ق} {ar|و} {ar|م}. (Dans {ar|قَاتَلَ}, « il a combattu », l'alif est ajouté : ce verbe n'est pas défectueux.)"
+        },
+        {
+          "type": "note",
+          "text": "Un verbe qui commence par une hamza ({ar|أَكَلَ}, {ar|أَخَذَ}) n'est pas défectueux : c'est une autre famille, le verbe à hamza, que tu verras plus tard."
+        }
+      ]
+    },
+    { "id": "medine-t2.l26.grammar-1#2", "type": "present", "item": "w:muatall" },
+    {
+      "id": "medine-t2.l26.grammar-1#3",
+      "type": "tip",
+      "title": "Quatre familles",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Selon la place de la lettre défectueuse dans la racine, le professeur distingue quatre familles de verbes défectueux."
+        },
+        {
+          "type": "table",
+          "header": ["Famille", "Place de la lettre défectueuse", "Exemples"],
+          "rows": [
+            ["{ar|الْمِثَالُ}", "au début", "{ar|وَجَدَ}, {ar|يَئِسَ}"],
+            ["{ar|الْأَجْوَفُ}", "au milieu", "{ar|قَامَ}, {ar|قَاسَ}"],
+            ["{ar|النَّاقِصُ}", "à la fin", "{ar|جَرَى}, {ar|سَعَى}"],
+            ["{ar|اللَّفِيفُ}", "deux lettres (par exemple une au début et une à la fin)", "{ar|وَقَى}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Le professeur appelle aussi la 1ʳᵉ famille {ar|الْمُعْتَلُّ الْفَاءِ}. Les grammairiens nomment les trois lettres d'un verbe d'après le verbe modèle {ar|فَعَلَ} : {ar|ف} est la 1ʳᵉ lettre, {ar|ع} la 2ᵉ et {ar|ل} la 3ᵉ."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Chaque famille a ses petites particularités de conjugaison. Dans ce chapitre, tu étudies la première : {ar|الْمِثَالُ}."
+        }
+      ]
+    },
+    { "id": "medine-t2.l26.grammar-1#4", "type": "present", "item": "w:mithal-fil" },
+    {
+      "id": "medine-t2.l26.grammar-1#5",
+      "type": "spot",
+      "instruction": "Touche le verbe dont la racine commence par {ar|و}.",
+      "words": ["وَصَلَ", "زَيْدٌ", "وَجَلَسَ", "فِي", "الْفَصْلِ."],
+      "answers": [0],
+      "fr": "Zayd est arrivé et s'est assis dans la classe.",
+      "explain": "{ar|وَصَلَ} vient de la racine {ar|و} {ar|ص} {ar|ل}. Dans {ar|وَجَلَسَ}, le {ar|وَ} est le mot « et » : le verbe est {ar|جَلَسَ} (racine {ar|ج} {ar|ل} {ar|س}), qui n'a aucune lettre défectueuse."
+    },
+    { "id": "medine-t2.l26.grammar-1#6", "type": "present", "item": "w:naqis" },
+    { "id": "medine-t2.l26.grammar-1#7", "type": "present", "item": "w:ajwaf" },
+    { "id": "medine-t2.l26.grammar-1#8", "type": "present", "item": "w:lafif" },
+    {
+      "id": "medine-t2.l26.grammar-1#9",
+      "type": "sort",
+      "categories": [
+        { "fr": "au début ({ar|الْمِثَالُ})" },
+        { "fr": "au milieu ({ar|الْأَجْوَفُ})" },
+        { "fr": "à la fin ({ar|النَّاقِصُ})" }
+      ],
+      "cards": [
+        { "ar": "وَجَدَ", "category": 0 },
+        { "ar": "وَصَلَ", "category": 0 },
+        { "ar": "قَامَ", "category": 1 },
+        { "ar": "قَالَ", "category": 1 },
+        { "ar": "مَشَى", "category": 2 },
+        { "ar": "دَعَا", "category": 2 }
+      ],
+      "instruction": "Où est la lettre défectueuse ?",
+      "explain": "{ar|وَجَدَ} et {ar|وَصَلَ} : le {ar|و} est au début. {ar|قَامَ} et {ar|قَالَ} : l'alif est au milieu. {ar|مَشَى} et {ar|دَعَا} : la lettre est à la fin."
+    },
+    {
+      "id": "medine-t2.l26.grammar-1#10",
+      "type": "true_false",
+      "statement": { "fr": "{ar|قَامَ} est un verbe de la famille {ar|الْمِثَالُ}." },
+      "answer": false,
+      "explain": "Faux : l'alif de {ar|قَامَ} est au milieu (racine {ar|ق} {ar|و} {ar|م}) : c'est un {ar|أَجْوَفُ}. Dans {ar|الْمِثَالُ}, la lettre défectueuse est au début."
+    },
+    {
+      "id": "medine-t2.l26.grammar-1#11",
+      "type": "question",
+      "prompt": { "fr": "Dans quelle famille range-t-on {ar|مَشَى} ?" },
+      "choices": [ { "ar": "النَّاقِصُ" }, { "ar": "الْمِثَالُ" }, { "ar": "الْأَجْوَفُ" } ],
+      "answer": 0,
+      "explain": "{ar|مَشَى} finit par {ar|ى} : sa lettre défectueuse est à la fin. C'est un {ar|نَاقِصٌ} (le verbe à finale défectueuse du chapitre 13, comme {ar|يَمْشِي})."
+    },
+    { "id": "medine-t2.l26.grammar-1#12", "type": "typing", "ask": "fr", "item": "w:wajada" }
+  ]
+}

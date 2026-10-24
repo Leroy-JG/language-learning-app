@@ -1,0 +1,114 @@
+{
+  "id": "medine-t2.l26.practice-8",
+  "type": "grammar",
+  "title": "Exercices 5 et 6 : le diminutif",
+  "icon": "notebook",
+  "screens": [
+    {
+      "id": "medine-t2.l26.practice-8#1",
+      "type": "tip",
+      "title": "Exercices 5 et 6",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne d'abord quatre exemples (exercice 5) : le nom au diminutif, puis le nom ordinaire suivi de {ar|صَغِيرٌ}."
+        },
+        {
+          "type": "table",
+          "header": ["Le diminutif", "Le nom + « petit »"],
+          "rows": [
+            ["{ar|وُلَيْدٌ}", "{ar|وَلَدٌ صَغِيرٌ}"],
+            ["{ar|جُبَيْلٌ}", "{ar|جَبَلٌ صَغِيرٌ}"],
+            ["{ar|نُهَيْرٌ}", "{ar|نَهْرٌ صَغِيرٌ}"],
+            ["{ar|كُلَيْبٌ}", "{ar|كَلْبٌ صَغِيرٌ}"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Puis il te demande de mettre au diminutif quatre noms (exercice 6) : {ar|رَجُلٌ}, {ar|قَلَمٌ}, {ar|طِفْلٌ} et {ar|نَجْمٌ}. Le moule est {ar|فُعَيْلٌ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l26.practice-8#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "رَجُلٌ",
+      "answers": ["رُجَيْلٌ"],
+      "fr": "un petit homme",
+      "instruction": "Mets ce nom au diminutif.",
+      "explain": "{ar|رَجُلٌ} → {ar|رُجَيْلٌ} : damma sur le {ar|ر}, fatha sur le {ar|ج}, {ar|ي} avec sukūn, puis le {ar|ل}."
+    },
+    {
+      "id": "medine-t2.l26.practice-8#3",
+      "type": "typing",
+      "ask": "question",
+      "question": "قَلَمٌ",
+      "answers": ["قُلَيْمٌ"],
+      "fr": "un petit stylo",
+      "instruction": "Mets ce nom au diminutif.",
+      "explain": "{ar|قَلَمٌ} → {ar|قُلَيْمٌ}."
+    },
+    {
+      "id": "medine-t2.l26.practice-8#4",
+      "type": "sort",
+      "categories": [ { "fr": "le diminutif" }, { "fr": "le nom ordinaire" } ],
+      "cards": [
+        { "ar": "رُجَيْلٌ", "category": 0 },
+        { "ar": "رَجُلٌ", "category": 1 },
+        { "ar": "قُلَيْمٌ", "category": 0 },
+        { "ar": "قَلَمٌ", "category": 1 },
+        { "ar": "طُفَيْلٌ", "category": 0 },
+        { "ar": "نَجْمٌ", "category": 1 }
+      ],
+      "instruction": "Le diminutif ou le nom ordinaire ?",
+      "explain": "Le diminutif a un {ar|ي} au milieu et une damma sur la 1ʳᵉ lettre."
+    },
+    {
+      "id": "medine-t2.l26.practice-8#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "طِفْلٌ",
+      "answers": ["طُفَيْلٌ"],
+      "fr": "un petit enfant",
+      "instruction": "Mets ce nom au diminutif.",
+      "explain": "{ar|طِفْلٌ} → {ar|طُفَيْلٌ} : la kasra du {ar|ط} devient une damma."
+    },
+    {
+      "id": "medine-t2.l26.practice-8#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "نَجْمٌ",
+      "answers": ["نُجَيْمٌ"],
+      "fr": "une petite étoile",
+      "instruction": "Mets ce nom au diminutif.",
+      "explain": "{ar|نَجْمٌ} → {ar|نُجَيْمٌ}."
+    },
+    {
+      "id": "medine-t2.l26.practice-8#7",
+      "type": "fill_gap",
+      "sentence": "هٰذَا {0}.",
+      "fr": "Ceci est un petit stylo.",
+      "gaps": [ { "answers": ["قُلَيْمٌ"] } ],
+      "options": ["قُلَيْمٌ", "قَلَمٌ"],
+      "explain": "« Un petit stylo » : le diminutif {ar|قُلَيْمٌ}."
+    },
+    {
+      "id": "medine-t2.l26.practice-8#8",
+      "type": "spot",
+      "instruction": "Touche les deux diminutifs.",
+      "words": ["هٰذَا", "وُلَيْدٌ", "وَذَاكَ", "كُلَيْبٌ"],
+      "answers": [1, 3],
+      "fr": "Celui-ci est un petit garçon et celui-là est un petit chien.",
+      "explain": "{ar|وُلَيْدٌ} (de {ar|وَلَدٌ}) et {ar|كُلَيْبٌ} (de {ar|كَلْبٌ}) sont au diminutif."
+    },
+    {
+      "id": "medine-t2.l26.practice-8#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ceci est un petit homme.",
+      "answers": ["هٰذَا رُجَيْلٌ."],
+      "explain": "{ar|هٰذَا} + le diminutif {ar|رُجَيْلٌ}."
+    }
+  ]
+}

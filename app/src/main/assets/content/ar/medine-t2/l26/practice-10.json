@@ -1,0 +1,184 @@
+{
+  "id": "medine-t2.l26.practice-10",
+  "type": "grammar",
+  "title": "Exercices 9 et 10 : voici, il faut",
+  "icon": "notebook",
+  "screens": [
+    {
+      "id": "medine-t2.l26.practice-10#1",
+      "type": "tip",
+      "title": "Exercice 9 : cherche et montre",
+      "blocks": [
+        { "type": "paragraph", "text": "Le livre donne trois petits échanges, puis un jeu." },
+        {
+          "type": "table",
+          "header": ["On cherche", "On répond", "Le pronom"],
+          "rows": [
+            ["{ar|أَيْنَ الْكِتَابُ؟}", "{ar|هَا هُوَ ذَا}", "{ar|هُوَ} (un masculin)"],
+            ["{ar|أَيْنَ السَّاعَةُ؟}", "{ar|هَا هِيَ ذِي}", "{ar|هِيَ} (un féminin)"],
+            ["{ar|أَيْنَ إِبْرَاهِيمُ؟}", "{ar|هَا أَنَا ذَا}", "{ar|أَنَا} (c'est lui qui répond)"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Le jeu : le professeur fait semblant de chercher un objet masculin, et un élève dit {ar|هَا هُوَ ذَا}. Il cherche un objet féminin, et on dit {ar|هَا هِيَ ذِي}. Il cherche un élève, et celui qu'on cherche répond {ar|هَا أَنَا ذَا}."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans le livre, {ar|هَا أَنَا ذَا} s'écrit en un seul mot ({ar|هَاأَنَذَا}) ; ici, on écrit les trois mots séparés."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l26.practice-10#2",
+      "type": "sort",
+      "categories": [ { "ar": "هَا هُوَ ذَا" }, { "ar": "هَا هِيَ ذِي" } ],
+      "cards": [
+        { "item": "w:kitab", "category": 0 },
+        { "item": "w:sayyara", "category": 1 },
+        { "item": "w:bab", "category": 0 },
+        { "item": "w:haqiba", "category": 1 },
+        { "item": "w:maktab", "category": 0 },
+        { "item": "w:madina", "category": 1 }
+      ],
+      "instruction": "Quelle réponse donner si on cherche cette chose ?",
+      "explain": "Un nom masculin demande {ar|هَا هُوَ ذَا} ; un nom féminin demande {ar|هَا هِيَ ذِي}."
+    },
+    {
+      "id": "medine-t2.l26.practice-10#3",
+      "type": "fill_gap",
+      "sentence": "أَيْنَ الْبَابُ؟ هَا {0} ذَا.",
+      "fr": "Où est la porte ? La voici.",
+      "gaps": [ { "answers": ["هُوَ"] } ],
+      "options": ["هُوَ", "هِيَ", "أَنَا"],
+      "explain": "{ar|بَابٌ} est masculin : {ar|هَا هُوَ ذَا}."
+    },
+    {
+      "id": "medine-t2.l26.practice-10#4",
+      "type": "fill_gap",
+      "sentence": "أَيْنَ السَّيَّارَةُ؟ هَا {0} ذِي.",
+      "fr": "Où est la voiture ? La voici.",
+      "gaps": [ { "answers": ["هِيَ"] } ],
+      "options": ["هِيَ", "هُوَ", "أَنَا"],
+      "explain": "{ar|سَيَّارَةٌ} est féminin : {ar|هَا هِيَ ذِي}."
+    },
+    {
+      "id": "medine-t2.l26.practice-10#5",
+      "type": "true_false",
+      "statement": { "fr": "Pour dire « me voici », le pronom {ar|أَنَا} se place entre {ar|هَا} et {ar|ذَا}." },
+      "answer": true,
+      "explain": "Vrai : {ar|هَا أَنَا ذَا}."
+    },
+    {
+      "id": "medine-t2.l26.practice-10#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَيْنَ إِبْرَاهِيمُ؟",
+      "answers": ["هَا أَنَا ذَا."],
+      "fr": "Me voici !",
+      "instruction": "Tu es Ibrāhīm : réponds.",
+      "explain": "C'est toi qu'on cherche : {ar|هَا أَنَا ذَا}."
+    },
+    {
+      "id": "medine-t2.l26.practice-10#7",
+      "type": "tip",
+      "title": "Exercice 10 : {ar|يَجِبُ} + {ar|أَنْ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne un modèle : {ar|يَجِبُ عَلَيْنَا أَنْ نَفْهَمَ الْقُرْآنَ وَنَعْمَلَ بِهِ}. Puis il te demande de refaire cinq phrases avec {ar|يَجِبُ}, en gardant la personne du verbe donné."
+        },
+        {
+          "type": "table",
+          "header": ["Phrase de départ", "Sens"],
+          "rows": [
+            ["{ar|تَكْتُبُ الْوَاجِبَاتِ بِانْتِظَامٍ}", "tu écris les devoirs régulièrement (un homme)"],
+            [
+              "{ar|تَحْفَظِينَ سُورَتَيْنِ هٰذَا الْأُسْبُوعَ}",
+              "tu mémorises deux sourates cette semaine (une femme)"
+            ],
+            ["{ar|تَخْرُجُونَ مِنَ الْفَصْلِ بِهُدُوءٍ}", "vous sortez de la classe calmement"],
+            [
+              "{ar|تَدْخُلُونَ الْفَصْلَ قَبْلَ دُخُولِ الْمُدَرِّسِ}",
+              "vous entrez en classe avant l'entrée du professeur"
+            ],
+            [
+              "{ar|تَدْرُسُ اللُّغَةَ الْعَرَبِيَّةَ لِأَنَّهَا لُغَةُ الْقُرْآنِ}",
+              "tu étudies l'arabe, car c'est la langue du Coran (un homme)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l26.practice-10#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَكْتُبُ الْوَاجِبَاتِ بِانْتِظَامٍ.",
+      "answers": ["يَجِبُ عَلَيْكَ أَنْ تَكْتُبَ الْوَاجِبَاتِ بِانْتِظَامٍ."],
+      "fr": "Tu dois écrire les devoirs régulièrement.",
+      "instruction": "Refais la phrase avec {ar|يَجِبُ} (« tu » est un homme).",
+      "explain": "{ar|يَجِبُ عَلَيْكَ أَنْ} + le verbe à l'accusatif : {ar|تَكْتُبَ}."
+    },
+    {
+      "id": "medine-t2.l26.practice-10#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَحْفَظِينَ سُورَتَيْنِ هٰذَا الْأُسْبُوعَ.",
+      "answers": ["يَجِبُ عَلَيْكِ أَنْ تَحْفَظِي سُورَتَيْنِ هٰذَا الْأُسْبُوعَ."],
+      "fr": "Tu dois mémoriser deux sourates cette semaine.",
+      "instruction": "Refais la phrase avec {ar|يَجِبُ} (« tu » est une femme).",
+      "explain": "{ar|عَلَيْكِ} (à une femme), puis {ar|تَحْفَظِي} : le {ar|ن} de {ar|تَحْفَظِينَ} tombe après {ar|أَنْ}."
+    },
+    {
+      "id": "medine-t2.l26.practice-10#10",
+      "type": "fill_gap",
+      "sentence": "يَجِبُ عَلَيْكُمْ أَنْ {0} مِنَ الْفَصْلِ بِهُدُوءٍ.",
+      "fr": "Vous devez sortir de la classe calmement.",
+      "gaps": [ { "answers": ["تَخْرُجُوا"] } ],
+      "options": ["تَخْرُجُوا", "تَخْرُجُونَ", "يَخْرُجُوا"],
+      "explain": "« Vous » : {ar|تَخْرُجُوا} ; le {ar|ن} de {ar|تَخْرُجُونَ} tombe après {ar|أَنْ}."
+    },
+    {
+      "id": "medine-t2.l26.practice-10#11",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَخْرُجُونَ مِنَ الْفَصْلِ بِهُدُوءٍ.",
+      "answers": ["يَجِبُ عَلَيْكُمْ أَنْ تَخْرُجُوا مِنَ الْفَصْلِ بِهُدُوءٍ."],
+      "fr": "Vous devez sortir de la classe calmement.",
+      "instruction": "Refais la phrase avec {ar|يَجِبُ}.",
+      "explain": "{ar|يَجِبُ عَلَيْكُمْ أَنْ تَخْرُجُوا} : le {ar|ن} tombe après {ar|أَنْ}."
+    },
+    {
+      "id": "medine-t2.l26.practice-10#12",
+      "type": "order",
+      "fr": "Tu dois étudier l'arabe, car c'est la langue du Coran.",
+      "answers": [
+        [
+          "يَجِبُ",
+          "عَلَيْكَ",
+          "أَنْ",
+          "تَدْرُسَ",
+          "اللُّغَةَ",
+          "الْعَرَبِيَّةَ",
+          "لِأَنَّهَا",
+          "لُغَةُ",
+          "الْقُرْآنِ"
+        ]
+      ],
+      "punctuation": ".",
+      "explain": "{ar|لِأَنَّهَا} : « car elle » ; {ar|لُغَةُ الْقُرْآنِ} : « la langue du Coran »."
+    },
+    {
+      "id": "medine-t2.l26.practice-10#13",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَدْخُلُونَ الْفَصْلَ قَبْلَ دُخُولِ الْمُدَرِّسِ.",
+      "answers": ["يَجِبُ عَلَيْكُمْ أَنْ تَدْخُلُوا الْفَصْلَ قَبْلَ دُخُولِ الْمُدَرِّسِ."],
+      "fr": "Vous devez entrer en classe avant l'entrée du professeur.",
+      "instruction": "Refais la phrase avec {ar|يَجِبُ}.",
+      "explain": "{ar|يَجِبُ عَلَيْكُمْ أَنْ تَدْخُلُوا} : le {ar|ن} tombe après {ar|أَنْ}."
+    }
+  ]
+}

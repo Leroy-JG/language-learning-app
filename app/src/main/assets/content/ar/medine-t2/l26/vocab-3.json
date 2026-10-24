@@ -1,0 +1,88 @@
+{
+  "id": "medine-t2.l26.vocab-3",
+  "type": "vocabulary",
+  "title": "Le portefeuille et l'argent",
+  "icon": "bag",
+  "screens": [
+    { "id": "medine-t2.l26.vocab-3#1", "type": "present", "item": "w:mahfaza" },
+    { "id": "medine-t2.l26.vocab-3#2", "type": "present", "item": "w:naqd" },
+    {
+      "id": "medine-t2.l26.vocab-3#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:naqd",
+      "distractors": ["w:mahfaza", "w:riyal"],
+      "explain": "{ar|نَقْدٌ} : de l'argent liquide, de la monnaie. {ar|مَحْفَظَةٌ} : un portefeuille ; {ar|رِيَالٌ} : un riyal."
+    },
+    { "id": "medine-t2.l26.vocab-3#4", "type": "present", "item": "w:qurs" },
+    { "id": "medine-t2.l26.vocab-3#5", "type": "present", "item": "w:kilughram" },
+    {
+      "id": "medine-t2.l26.vocab-3#6",
+      "type": "tip",
+      "title": "Des pluriels à connaître",
+      "blocks": [
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "مَحْفَظَةٌ", "fr": "un portefeuille" },
+              "to": { "ar": "مَحْفَظَاتٌ", "fr": "des portefeuilles" }
+            },
+            {
+              "from": { "ar": "نَقْدٌ", "fr": "de l'argent liquide" },
+              "to": { "ar": "نُقُودٌ", "fr": "de l'argent" }
+            },
+            { "from": { "ar": "قُرْصٌ", "fr": "un comprimé" }, "to": { "ar": "أَقْرَاصٌ", "fr": "des comprimés" } },
+            {
+              "from": { "ar": "كِيلُوغْرَامٌ", "fr": "un kilo" },
+              "to": { "ar": "كِيلُوغْرَامَاتٌ", "fr": "des kilos" }
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Rappel (chapitre 10) : après un nombre de 3 à 10, le nom compté est au pluriel et au génitif : {ar|ثَلَاثَةُ كِيلُوغْرَامَاتٍ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l26.vocab-3#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:mahfaza", "w:naqd", "w:qurs", "w:kilughram"]
+    },
+    {
+      "id": "medine-t2.l26.vocab-3#8",
+      "type": "fill_gap",
+      "sentence": "هَلْ عِنْدَكَ {0}؟",
+      "fr": "As-tu de l'argent ?",
+      "gaps": [ { "answers": ["نُقُودٌ"] } ],
+      "options": ["نُقُودٌ", "مَحْفَظَةٌ", "قُرْصٌ"],
+      "explain": "« De l'argent » : {ar|نُقُودٌ}."
+    },
+    {
+      "id": "medine-t2.l26.vocab-3#9",
+      "type": "match",
+      "mode": "sing-plur",
+      "items": ["w:mahfaza", "w:naqd", "w:qurs", "w:kilughram"]
+    },
+    {
+      "id": "medine-t2.l26.vocab-3#10",
+      "type": "fill_gap",
+      "sentence": "أَيْنَ وَضَعْتُ {0}؟",
+      "fr": "Où ai-je mis mon portefeuille ?",
+      "gaps": [ { "answers": ["مَحْفَظَتِي"] } ],
+      "options": ["مَحْفَظَتِي", "نُقُودِي", "قُرْصِي"],
+      "explain": "« Mon portefeuille » : {ar|مَحْفَظَتِي} ({ar|مَحْفَظَةٌ} + {ar|ي})."
+    },
+    { "id": "medine-t2.l26.vocab-3#11", "type": "build", "item": "w:mahfaza", "extra": ["ط"] },
+    {
+      "id": "medine-t2.l26.vocab-3#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "As-tu de l'argent ?",
+      "answers": ["هَلْ عِنْدَكَ نُقُودٌ؟"],
+      "explain": "{ar|هَلْ} + {ar|عِنْدَكَ} (« chez toi ») + {ar|نُقُودٌ}."
+    }
+  ]
+}

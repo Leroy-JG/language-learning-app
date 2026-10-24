@@ -1,0 +1,86 @@
+{
+  "id": "medine-t2.l26.vocab-5",
+  "type": "vocabulary",
+  "title": "Mâle, femelle, froid, fort, cher",
+  "icon": "star",
+  "screens": [
+    { "id": "medine-t2.l26.vocab-5#1", "type": "present", "item": "w:untha" },
+    { "id": "medine-t2.l26.vocab-5#2", "type": "present", "item": "w:dhakar" },
+    {
+      "id": "medine-t2.l26.vocab-5#3",
+      "type": "tip",
+      "title": "Femelle et mâle",
+      "blocks": [
+        {
+          "type": "compare",
+          "rows": [
+            { "from": { "ar": "أُنْثَى", "fr": "une femelle" }, "to": { "ar": "إِنَاثٌ", "fr": "des femelles" } },
+            { "from": { "ar": "ذَكَرٌ", "fr": "un mâle" }, "to": { "ar": "ذُكُورٌ", "fr": "des mâles" } }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "{ar|ذَكَرٌ} et {ar|أُنْثَى} s'emploient pour les êtres humains comme pour les animaux."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l26.vocab-5#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:untha",
+      "distractors": ["w:dhakar", "w:bint"],
+      "explain": "{ar|أُنْثَى} : une femelle (un être de sexe féminin). {ar|ذَكَرٌ} : un mâle ; {ar|بِنْتٌ} : une fille."
+    },
+    { "id": "medine-t2.l26.vocab-5#5", "type": "present", "item": "w:bard" },
+    { "id": "medine-t2.l26.vocab-5#6", "type": "present", "item": "w:shadid" },
+    { "id": "medine-t2.l26.vocab-5#7", "type": "present", "item": "w:habib" },
+    {
+      "id": "medine-t2.l26.vocab-5#8",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:untha", "w:dhakar", "w:bard", "w:shadid", "w:habib"]
+    },
+    {
+      "id": "medine-t2.l26.vocab-5#9",
+      "type": "fill_gap",
+      "sentence": "الْبَرْدُ {0} الْيَوْمَ.",
+      "fr": "Le froid est intense aujourd'hui.",
+      "gaps": [ { "answers": ["شَدِيدٌ"] } ],
+      "options": ["شَدِيدٌ", "حَبِيبٌ", "أُنْثَى"],
+      "explain": "« Intense, fort » : {ar|شَدِيدٌ}."
+    },
+    {
+      "id": "medine-t2.l26.vocab-5#10",
+      "type": "match",
+      "mode": "sing-plur",
+      "items": ["w:untha", "w:dhakar", "w:shadid", "w:habib"]
+    },
+    {
+      "id": "medine-t2.l26.vocab-5#11",
+      "type": "sort",
+      "categories": [ { "fr": "singulier" }, { "fr": "pluriel" } ],
+      "cards": [
+        { "ar": "أُنْثَى", "category": 0 },
+        { "ar": "إِنَاثٌ", "category": 1 },
+        { "ar": "ذَكَرٌ", "category": 0 },
+        { "ar": "ذُكُورٌ", "category": 1 },
+        { "ar": "شَدِيدٌ", "category": 0 },
+        { "ar": "أَشِدَّاءُ", "category": 1 },
+        { "ar": "حَبِيبٌ", "category": 0 },
+        { "ar": "أَحِبَّاءُ", "category": 1 }
+      ],
+      "instruction": "Singulier ou pluriel ?",
+      "explain": "Ce sont des pluriels brisés : la forme du mot change ({ar|ذَكَرٌ} → {ar|ذُكُورٌ}, {ar|حَبِيبٌ} → {ar|أَحِبَّاءُ})."
+    },
+    { "id": "medine-t2.l26.vocab-5#12", "type": "build", "item": "w:habib", "extra": ["خ"] },
+    {
+      "id": "medine-t2.l26.vocab-5#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le froid, c'est en hiver.",
+      "answers": ["الْبَرْدُ فِي الشِّتَاءِ."],
+      "explain": "{ar|الْبَرْدُ} (le sujet, au nominatif) + {ar|فِي الشِّتَاءِ}."
+    }
+  ]
+}

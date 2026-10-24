@@ -1,0 +1,116 @@
+{
+  "id": "medine-t2.l26.practice-5",
+  "type": "grammar",
+  "title": "Exercice 4 : lire les phrases (1 à 5)",
+  "icon": "notebook",
+  "screens": [
+    {
+      "id": "medine-t2.l26.practice-5#1",
+      "type": "tip",
+      "title": "Lis les cinq premières phrases",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Phrase du livre", "Sens"],
+          "rows": [
+            [
+              "{ar|مَتَى تَصِلُ الطَّائِرَةُ مِنْ بَارِيسَ؟ تَصِلُ فِي السَّاعَةِ الْحَادِيَةَ عَشْرَةَ وَالنِّصْفِ.}",
+              "Quand l'avion arrive-t-il de Paris ? Il arrive à onze heures et demie."
+            ],
+            [
+              "{ar|يَجِبُ عَلَيْنَا أَنْ نَفْهَمَ الْقُرْآنَ الْكَرِيمَ وَنَعْمَلَ بِهِ.}",
+              "Nous devons comprendre le Coran noble et le mettre en pratique."
+            ],
+            [
+              "{ar|قَالَ لِي الطَّبِيبُ: ضَعْ هٰذَا الْقُرْصَ عَلَى اللِّسَانِ ثُمَّ اِبْلَعْهُ.}",
+              "Le médecin m'a dit : pose ce comprimé sur la langue, puis avale-le."
+            ],
+            [
+              "{ar|سَتَجِدُنِي فِي الْبَيْتِ بَعْدَ صَلَاةِ الْعِشَاءِ إِنْ شَاءَ اللَّهُ.}",
+              "Tu me trouveras à la maison après la prière du soir, si Dieu le veut."
+            ],
+            [
+              "{ar|قِفْ هُنَا يَا سَائِقُ. أَنَا أُرِيدُ أَنْ أَنْزِلَ!}",
+              "Arrête-toi ici, chauffeur ! Je veux descendre !"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "culture",
+          "text": "{ar|الْعِشَاءِ} (avec une kasra sur le {ar|ع}) est la prière du soir ; ne la confonds pas avec {ar|عَشَاءٌ} (avec une fatha), « un dîner ». Dans {ar|سَتَجِدُنِي}, tu retrouves {ar|سَ} + {ar|تَجِدُ} + {ar|نِي} (« me »)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l26.practice-5#2",
+      "type": "question",
+      "prompt": { "fr": "Quand l'avion arrive-t-il de Paris ?" },
+      "choices": [ { "fr": "À onze heures et demie" }, { "fr": "À onze heures" }, { "fr": "À midi et demie" } ],
+      "answer": 0,
+      "explain": "{ar|فِي السَّاعَةِ الْحَادِيَةَ عَشْرَةَ وَالنِّصْفِ} : « à onze heures et demie »."
+    },
+    {
+      "id": "medine-t2.l26.practice-5#3",
+      "type": "question",
+      "prompt": { "fr": "Que doit-on faire du comprimé, d'après le médecin ?" },
+      "choices": [
+        { "fr": "Le poser sur la langue, puis l'avaler" },
+        { "fr": "Le mettre dans sa poche" },
+        { "fr": "Le mâcher" }
+      ],
+      "answer": 0,
+      "explain": "{ar|ضَعْ هٰذَا الْقُرْصَ عَلَى اللِّسَانِ ثُمَّ اِبْلَعْهُ}."
+    },
+    {
+      "id": "medine-t2.l26.practice-5#4",
+      "type": "fill_gap",
+      "sentence": "قَالَ لِي الطَّبِيبُ: ضَعْ هٰذَا الْقُرْصَ عَلَى اللِّسَانِ ثُمَّ {0}.",
+      "fr": "Le médecin m'a dit : pose ce comprimé sur la langue, puis avale-le.",
+      "gaps": [ { "answers": ["اِبْلَعْهُ"] } ],
+      "options": ["اِبْلَعْهُ", "يَبْلَعُهُ", "بَلِعَهُ"],
+      "explain": "C'est un ordre : l'impératif {ar|اِبْلَعْ} + {ar|هُ} (« le »)."
+    },
+    {
+      "id": "medine-t2.l26.practice-5#5",
+      "type": "spot",
+      "instruction": "Touche l'impératif de {ar|وَضَعَ}.",
+      "words": ["قَالَ", "لِي", "الطَّبِيبُ:", "ضَعْ", "هٰذَا", "الْقُرْصَ"],
+      "answers": [3],
+      "fr": "Le médecin m'a dit : pose ce comprimé.",
+      "explain": "{ar|ضَعْ} est l'impératif de {ar|وَضَعَ} : le {ar|و} est tombé."
+    },
+    {
+      "id": "medine-t2.l26.practice-5#6",
+      "type": "order",
+      "fr": "Arrête-toi ici, chauffeur !",
+      "answers": [["قِفْ", "هُنَا", "يَا", "سَائِقُ"]],
+      "punctuation": "!",
+      "explain": "{ar|قِفْ} + {ar|هُنَا} + le mot d'appel {ar|يَا سَائِقُ}."
+    },
+    {
+      "id": "medine-t2.l26.practice-5#7",
+      "type": "order",
+      "fr": "Nous devons comprendre le Coran noble.",
+      "answers": [["يَجِبُ", "عَلَيْنَا", "أَنْ", "نَفْهَمَ", "الْقُرْآنَ", "الْكَرِيمَ"]],
+      "punctuation": ".",
+      "explain": "{ar|يَجِبُ عَلَيْنَا أَنْ} + le verbe à l'accusatif {ar|نَفْهَمَ} + son complément d'objet."
+    },
+    {
+      "id": "medine-t2.l26.practice-5#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Tu me trouveras à la maison après la prière du soir, si Dieu le veut.",
+      "answers": ["سَتَجِدُنِي فِي الْبَيْتِ بَعْدَ صَلَاةِ الْعِشَاءِ إِنْ شَاءَ اللَّهُ."],
+      "explain": "{ar|سَتَجِدُنِي} : {ar|سَ} + {ar|تَجِدُ} (sans {ar|و}) + {ar|نِي}."
+    },
+    {
+      "id": "medine-t2.l26.practice-5#9",
+      "type": "typing",
+      "ask": "audio",
+      "fr": "Je veux descendre !",
+      "answers": ["أَنَا أُرِيدُ أَنْ أَنْزِلَ.", "أُرِيدُ أَنْ أَنْزِلَ."],
+      "explain": "{ar|أُرِيدُ أَنْ} + le verbe à l'accusatif {ar|أَنْزِلَ}."
+    }
+  ]
+}

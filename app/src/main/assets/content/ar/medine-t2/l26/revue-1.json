@@ -1,0 +1,118 @@
+{
+  "id": "medine-t2.l26.revue-1",
+  "type": "review",
+  "title": "Revoir : l'impératif",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t2.l26.revue-1#1",
+      "type": "tip",
+      "title": "Rappel : de « tu écris » à « écris ! »",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au chapitre 14, tu as appris que l'impératif (l'ordre) se fabrique à partir du présent au jussif : on enlève la lettre du présent {ar|تَ}, puis on ajoute une hamza de liaison quand le mot ne peut pas commencer par deux consonnes."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "لَمْ تَكْتُبْ", "fr": "tu n'as pas écrit" },
+              "to": { "ar": "اُكْتُبْ", "fr": "écris !" },
+              "label": "on enlève {ar|تَ}, puis on ajoute la hamza de liaison"
+            },
+            {
+              "from": { "ar": "لَمْ تَذْهَبْ", "fr": "tu n'es pas allé" },
+              "to": { "ar": "اِذْهَبْ", "fr": "va !" },
+              "label": "même chose"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Aujourd'hui, tu vas voir ce qui arrive aux verbes dont la 1ʳᵉ lettre est un {ar|و}. Tu en connais déjà trois : {ar|وَجَدَ}, {ar|وَصَلَ} et {ar|وَضَعَ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l26.revue-1#2",
+      "type": "sort",
+      "categories": [ { "fr": "le passé" }, { "fr": "le présent" }, { "fr": "l'impératif" } ],
+      "cards": [
+        { "ar": "كَتَبَ", "category": 0 },
+        { "ar": "يَكْتُبُ", "category": 1 },
+        { "ar": "اُكْتُبْ", "category": 2 },
+        { "ar": "دَخَلَ", "category": 0 },
+        { "ar": "يَدْخُلُ", "category": 1 },
+        { "ar": "اُدْخُلْ", "category": 2 }
+      ],
+      "instruction": "Passé, présent ou impératif ?",
+      "explain": "Le passé est le verbe de base ({ar|كَتَبَ}). Le présent commence par une lettre du présent ({ar|يَ}). L'impératif commence par la hamza de liaison ({ar|اُ}, {ar|اِ}) et finit par un sukūn."
+    },
+    {
+      "id": "medine-t2.l26.revue-1#3",
+      "type": "fill_gap",
+      "sentence": "{0} الْبَابَ يَا خَالِدُ.",
+      "fr": "Ouvre la porte, Khālid !",
+      "gaps": [ { "answers": ["اِفْتَحْ"] } ],
+      "options": ["اِفْتَحْ", "يَفْتَحُ", "فَتَحَ"],
+      "explain": "Un ordre à Khālid : l'impératif {ar|اِفْتَحْ}."
+    },
+    {
+      "id": "medine-t2.l26.revue-1#4",
+      "type": "spot",
+      "instruction": "Touche les deux impératifs.",
+      "words": ["اُدْخُلْ", "يَا", "خَالِدُ", "وَاجْلِسْ", "هُنَا."],
+      "answers": [0, 3],
+      "fr": "Entre, Khālid, et assieds-toi ici.",
+      "explain": "{ar|اُدْخُلْ} et {ar|اِجْلِسْ} sont deux ordres : ils n'ont plus la lettre du présent. {ar|وَ} devant {ar|اِجْلِسْ} veut dire « et »."
+    },
+    {
+      "id": "medine-t2.l26.revue-1#5",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:wadaa",
+      "distractors": ["w:wasala", "w:wajada"],
+      "explain": "{ar|وَضَعَ} : il a posé. {ar|وَصَلَ} : il est arrivé ; {ar|وَجَدَ} : il a trouvé."
+    },
+    {
+      "id": "medine-t2.l26.revue-1#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:wajada", "w:wasala", "w:wadaa", "w:akhadha"]
+    },
+    {
+      "id": "medine-t2.l26.revue-1#7",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدٌ الْمِفْتَاحَ.",
+      "fr": "Zayd a trouvé la clé.",
+      "gaps": [ { "answers": ["وَجَدَ"] } ],
+      "options": ["وَجَدَ", "وَصَلَ", "وَضَعَ"],
+      "explain": "« Il a trouvé » : {ar|وَجَدَ}. {ar|وَصَلَ} voudrait dire « il est arrivé » ; {ar|وَضَعَ}, « il a posé »."
+    },
+    {
+      "id": "medine-t2.l26.revue-1#8",
+      "type": "order",
+      "fr": "Zayd a posé le livre sur le bureau.",
+      "answers": [
+        ["وَضَعَ", "زَيْدٌ", "الْكِتَابَ", "عَلَى", "الْمَكْتَبِ"],
+        ["زَيْدٌ", "وَضَعَ", "الْكِتَابَ", "عَلَى", "الْمَكْتَبِ"]
+      ],
+      "punctuation": ".",
+      "explain": "Le verbe peut précéder son sujet ({ar|وَضَعَ زَيْدٌ}) ou le suivre ({ar|زَيْدٌ وَضَعَ}) ; le complément d'objet {ar|الْكِتَابَ} est à l'accusatif."
+    },
+    {
+      "id": "medine-t2.l26.revue-1#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd est arrivé hier.",
+      "answers": [
+        "وَصَلَ زَيْدٌ الْبَارِحَةَ.",
+        "وَصَلَ زَيْدٌ أَمْسِ.",
+        "زَيْدٌ وَصَلَ الْبَارِحَةَ.",
+        "زَيْدٌ وَصَلَ أَمْسِ."
+      ],
+      "explain": "{ar|وَصَلَ} + le sujet {ar|زَيْدٌ} + {ar|الْبَارِحَةَ} (ou {ar|أَمْسِ}) : « hier »."
+    }
+  ]
+}

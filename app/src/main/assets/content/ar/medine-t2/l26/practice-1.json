@@ -1,0 +1,81 @@
+{
+  "id": "medine-t2.l26.practice-1",
+  "type": "grammar",
+  "title": "Exercice 1 : le verbe dont la 1ʳᵉ lettre est défectueuse",
+  "icon": "notebook",
+  "screens": [
+    {
+      "id": "medine-t2.l26.practice-1#1",
+      "type": "tip",
+      "title": "Exercice 1 : huit exemples",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne huit exemples de verbes dont la 1ʳᵉ lettre est défectueuse ({ar|الْمُعْتَلُّ الْفَاءِ}). Tu les connais tous maintenant."
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "Sens"],
+          "rows": [
+            ["{ar|وَجَدَ}", "il a trouvé"],
+            ["{ar|وَصَلَ}", "il est arrivé"],
+            ["{ar|وَزَنَ}", "il a pesé"],
+            ["{ar|وَعَدَ}", "il a promis"],
+            ["{ar|وَضَعَ}", "il a posé"],
+            ["{ar|وَهَبَ}", "il a offert"],
+            ["{ar|وَجَبَ}", "il a été obligatoire"],
+            ["{ar|وَقَفَ}", "il s'est arrêté"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l26.practice-1#2",
+      "type": "sort",
+      "categories": [ { "fr": "{ar|الْمِثَالُ} (la 1ʳᵉ lettre est défectueuse)" }, { "fr": "une autre sorte de verbe" } ],
+      "cards": [
+        { "ar": "وَزَنَ", "category": 0 },
+        { "ar": "وَعَدَ", "category": 0 },
+        { "ar": "وَقَفَ", "category": 0 },
+        { "ar": "وَهَبَ", "category": 0 },
+        { "ar": "قَامَ", "category": 1 },
+        { "ar": "مَشَى", "category": 1 },
+        { "ar": "كَتَبَ", "category": 1 },
+        { "ar": "دَعَا", "category": 1 }
+      ],
+      "instruction": "Dans quelle famille range-t-on ces verbes ?",
+      "explain": "Les quatre premiers commencent par {ar|و} : c'est la lettre défectueuse du début. {ar|قَامَ} l'a au milieu, {ar|مَشَى} et {ar|دَعَا} à la fin, et {ar|كَتَبَ} n'en a pas."
+    },
+    {
+      "id": "medine-t2.l26.practice-1#3",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:wazana", "w:waada", "w:wahaba", "w:wajaba", "w:waqafa"]
+    },
+    {
+      "id": "medine-t2.l26.practice-1#4",
+      "type": "spot",
+      "instruction": "Touche les deux verbes dont la racine commence par {ar|و}.",
+      "words": ["وَصَلَ", "الْوَلَدُ", "وَوَقَفَ", "هُنَا."],
+      "answers": [0, 2],
+      "fr": "L'enfant est arrivé et s'est arrêté ici.",
+      "explain": "{ar|وَصَلَ} et {ar|وَقَفَ} sont deux verbes du type {ar|الْمِثَالُ}. Dans {ar|وَوَقَفَ}, le 1ᵉʳ {ar|و} veut dire « et » ; le 2ᵉ est la 1ʳᵉ lettre du verbe."
+    },
+    {
+      "id": "medine-t2.l26.practice-1#5",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:wahaba",
+      "distractors": ["w:wazana", "w:waada"],
+      "explain": "« Il a offert » : {ar|وَهَبَ}. {ar|وَزَنَ} : il a pesé ; {ar|وَعَدَ} : il a promis."
+    },
+    { "id": "medine-t2.l26.practice-1#6", "type": "build", "item": "w:wazana", "extra": ["ر"] },
+    {
+      "id": "medine-t2.l26.practice-1#7",
+      "type": "memory",
+      "mode": "ar-fr",
+      "items": ["w:wazana", "w:waada", "w:wahaba", "w:wajaba", "w:waqafa", "w:walaja"]
+    },
+    { "id": "medine-t2.l26.practice-1#8", "type": "typing", "ask": "fr", "item": "w:waada" }
+  ]
+}

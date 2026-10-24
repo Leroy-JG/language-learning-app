@@ -1,0 +1,82 @@
+{
+  "id": "medine-t2.l26.vocab-2",
+  "type": "vocabulary",
+  "title": "Promettre, peser, offrir",
+  "icon": "hand",
+  "screens": [
+    { "id": "medine-t2.l26.vocab-2#1", "type": "present", "item": "w:waada" },
+    { "id": "medine-t2.l26.vocab-2#2", "type": "present", "item": "w:wazana" },
+    { "id": "medine-t2.l26.vocab-2#3", "type": "present", "item": "w:wahaba" },
+    {
+      "id": "medine-t2.l26.vocab-2#4",
+      "type": "tip",
+      "title": "Passé, présent, impératif",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Sens", "Passé", "Présent", "Impératif"],
+          "rows": [
+            ["promettre", "{ar|وَعَدَ}", "{ar|يَعِدُ}", "{ar|عِدْ}"],
+            ["peser", "{ar|وَزَنَ}", "{ar|يَزِنُ}", "{ar|زِنْ}"],
+            ["offrir", "{ar|وَهَبَ}", "{ar|يَهَبُ}", "{ar|هَبْ}"],
+            ["poser", "{ar|وَضَعَ}", "{ar|يَضَعُ}", "{ar|ضَعْ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Le présent de la plupart de ces verbes a une kasra ({ar|يَعِدُ}, {ar|يَزِنُ}), mais {ar|وَضَعَ} et {ar|وَهَبَ} ont une fatha ({ar|يَضَعُ}, {ar|يَهَبُ}), comme {ar|ذَهَبَ} → {ar|يَذْهَبُ}. Il faut apprendre le présent avec chaque verbe."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l26.vocab-2#5",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:wazana",
+      "distractors": ["w:wahaba", "w:waada"],
+      "explain": "{ar|وَزَنَ} : il a pesé. {ar|وَهَبَ} : il a offert ; {ar|وَعَدَ} : il a promis."
+    },
+    {
+      "id": "medine-t2.l26.vocab-2#6",
+      "type": "memory",
+      "mode": "ar-fr",
+      "items": ["w:waada", "w:wazana", "w:wahaba", "w:waqafa"]
+    },
+    {
+      "id": "medine-t2.l26.vocab-2#7",
+      "type": "fill_gap",
+      "sentence": "الْبَقَّالُ {0} السُّكَّرَ.",
+      "fr": "L'épicier a pesé le sucre.",
+      "gaps": [ { "answers": ["وَزَنَ"] } ],
+      "options": ["وَزَنَ", "وَعَدَ", "وَهَبَ"],
+      "explain": "« Il a pesé » : {ar|وَزَنَ}."
+    },
+    {
+      "id": "medine-t2.l26.vocab-2#8",
+      "type": "fill_gap",
+      "sentence": "{0} اللَّهُ لَهُ وَلَدًا.",
+      "fr": "Allah lui a accordé un garçon.",
+      "gaps": [ { "answers": ["وَهَبَ"] } ],
+      "options": ["وَهَبَ", "وَجَدَ", "وَضَعَ"],
+      "explain": "« Il a accordé, il a offert » : {ar|وَهَبَ}."
+    },
+    {
+      "id": "medine-t2.l26.vocab-2#9",
+      "type": "question",
+      "prompt": { "fr": "Quel est l'impératif de {ar|وَزَنَ} ?" },
+      "choices": [ { "ar": "زِنْ" }, { "ar": "تَزِنُ" }, { "ar": "وَزَنَ" } ],
+      "answer": 0,
+      "explain": "Le {ar|و} tombe : {ar|تَزِنُ} → {ar|زِنْ}. {ar|تَزِنُ} est le présent ; {ar|وَزَنَ}, le passé."
+    },
+    { "id": "medine-t2.l26.vocab-2#10", "type": "build", "item": "w:wahaba", "extra": ["ح"] },
+    {
+      "id": "medine-t2.l26.vocab-2#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Pèse ! (à un homme)",
+      "answers": ["زِنْ."],
+      "explain": "{ar|وَزَنَ} → {ar|يَزِنُ} → {ar|زِنْ}."
+    }
+  ]
+}
