@@ -45,7 +45,7 @@
             ["{ar|الْبَرْدُ الْيَوْمَ أَشَدُّ.}", "Le froid est plus intense aujourd'hui."],
             [
               "{ar|مَا أَحَبُّ الدُّرُوسِ إِلَيْكَ؟ أَحَبُّ الدُّرُوسِ إِلَيَّ الْقُرْآنُ الْكَرِيمُ.}",
-              "Quelle est la leçon que tu préfères ? Ma leçon préférée, c'est le Coran noble."
+              "Quelle est la leçon que tu préfères ? Ma leçon préférée, c'est le noble Coran."
             ],
             [
               "{ar|كَانَ الطُّلَّابُ قَلِيلًا أَمْسِ، وَالْيَوْمَ هُمْ أَقَلُّ.}",
@@ -59,14 +59,18 @@
         },
         {
           "type": "note",
-          "text": "Dans {ar|أَلَذُّ مِنْهُ} et {ar|أَحَبُّ إِلَيَّ مِنْهُ}, le pronom {ar|هُ} (« lui, elle ») reprend ce à quoi on compare : les oranges, le père."
+          "text": "Dans {ar|أَلَذُّ مِنْهُ} et {ar|أَحَبُّ إِلَيَّ مِنْهُ}, le pronom {ar|هُ} (« lui ») reprend ce à quoi on compare. Il est masculin singulier : {ar|الْبُرْتُقَالُ} est un nom collectif masculin (« les oranges »), et {ar|أَبِي} un masculin. {ar|الْبُرْتُقَالُ} et {ar|التُّفَّاحُ} ont une forme singulière mais un sens pluriel."
+        },
+        {
+          "type": "note",
+          "text": "Dans la phrase 6, {ar|قَلِيلًا} reste au singulier, même avec le pluriel {ar|الطُّلَّابُ} : comme {ar|كَثِيرٌ}, {ar|قَلِيلٌ} se met souvent au singulier. On peut aussi dire {ar|قَلِيلُونَ}."
         }
       ]
     },
     {
       "id": "medine-t2.l26.practice-9#3",
       "type": "question",
-      "prompt": { "fr": "D'après la phrase 2, qu'est-ce qui est le plus délicieux ?" },
+      "prompt": { "fr": "D'après la deuxième phrase, qu'est-ce qui est le plus délicieux ?" },
       "choices": [ { "fr": "Les pommes" }, { "fr": "Les oranges" }, { "fr": "Les deux, autant" } ],
       "answer": 0,
       "explain": "{ar|الْبُرْتُقَالُ لَذِيذٌ وَالتُّفَّاحُ أَلَذُّ مِنْهُ} : les pommes sont encore plus délicieuses."
@@ -74,7 +78,7 @@
     {
       "id": "medine-t2.l26.practice-9#4",
       "type": "question",
-      "prompt": { "fr": "Dans la phrase 3, qui est le plus cher à celui qui parle ?" },
+      "prompt": { "fr": "Dans la troisième phrase, qui est le plus cher à celui qui parle ?" },
       "choices": [ { "fr": "Sa mère" }, { "fr": "Son père" }, { "fr": "Ni l'un ni l'autre" } ],
       "answer": 0,
       "explain": "{ar|وَأُمِّي أَحَبُّ إِلَيَّ مِنْهُ} : « ma mère m'est plus chère que lui »."
@@ -101,7 +105,11 @@
       "id": "medine-t2.l26.practice-9#7",
       "type": "order",
       "fr": "Le froid est plus intense aujourd'hui.",
-      "answers": [["الْبَرْدُ", "الْيَوْمَ", "أَشَدُّ"]],
+      "answers": [
+        ["الْبَرْدُ", "الْيَوْمَ", "أَشَدُّ"],
+        ["الْبَرْدُ", "أَشَدُّ", "الْيَوْمَ"],
+        ["الْيَوْمَ", "الْبَرْدُ", "أَشَدُّ"]
+      ],
       "punctuation": ".",
       "explain": "{ar|الْبَرْدُ} (le sujet) + {ar|الْيَوْمَ} + le comparatif {ar|أَشَدُّ}."
     },
@@ -125,10 +133,13 @@
     {
       "id": "medine-t2.l26.practice-9#10",
       "type": "order",
-      "fr": "Ma leçon préférée, c'est le Coran noble.",
-      "answers": [["أَحَبُّ", "الدُّرُوسِ", "إِلَيَّ", "الْقُرْآنُ", "الْكَرِيمُ"]],
+      "fr": "Ma leçon préférée, c'est le noble Coran.",
+      "answers": [
+        ["أَحَبُّ", "الدُّرُوسِ", "إِلَيَّ", "الْقُرْآنُ", "الْكَرِيمُ"],
+        ["الْقُرْآنُ", "الْكَرِيمُ", "أَحَبُّ", "الدُّرُوسِ", "إِلَيَّ"]
+      ],
       "punctuation": ".",
-      "explain": "{ar|أَحَبُّ الدُّرُوسِ إِلَيَّ} : « la leçon la plus chère pour moi » ; {ar|الْقُرْآنُ الْكَرِيمُ} : « le Coran noble »."
+      "explain": "{ar|أَحَبُّ الدُّرُوسِ إِلَيَّ} : « la leçon la plus chère pour moi » ; {ar|الْقُرْآنُ الْكَرِيمُ} : « le noble Coran »."
     },
     {
       "id": "medine-t2.l26.practice-9#11",
