@@ -1,0 +1,151 @@
+{
+  "id": "medine-t2.l25.practice-5",
+  "type": "grammar",
+  "title": "Exercice 4 : observer",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t2.l25.practice-5#1",
+      "type": "tip",
+      "title": "Exercice 4 : observe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre te fait observer deux choses. D'abord, ce qui change quand on ajoute {ar|كَانَ} :"
+        },
+        {
+          "type": "table",
+          "header": ["Mot", "Sans {ar|كَانَ}", "Avec {ar|كَانَ} ({ar|كَانَ حَامِدٌ طَالِبًا})"],
+          "rows": [
+            ["{ar|حَامِدٌ}", "{ar|الْمُبْتَدَأُ} (le sujet)", "{ar|اِسْمُ كَانَ}"],
+            ["{ar|طَالِبٌ} / {ar|طَالِبًا}", "{ar|الْخَبَرُ} (le prédicat)", "{ar|خَبَرُ كَانَ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le livre résume : {ar|اِسْمُ كَانَ مَرْفُوعٌ وَخَبَرُ كَانَ مَنْصُوبٌ}, c'est-à-dire « le nom de {ar|كَانَ} est au nominatif et son prédicat à l'accusatif ». C'est vrai aussi de {ar|لَيْسَ} et de {ar|مَا زَالَ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l25.practice-5#2",
+      "type": "spot",
+      "instruction": "Touche le nom de {ar|كَانَ}.",
+      "words": ["كَانَ", "حَامِدٌ", "طَالِبًا."],
+      "answers": [1],
+      "fr": "Ḥāmid était étudiant.",
+      "explain": "{ar|حَامِدٌ} est le sujet : c'est {ar|اِسْمُ كَانَ}, au nominatif. {ar|طَالِبًا} est {ar|خَبَرُ كَانَ}, à l'accusatif."
+    },
+    {
+      "id": "medine-t2.l25.practice-5#3",
+      "type": "tip",
+      "title": "Les « cinq noms » à trois cas",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ensuite, le livre compare un nom ordinaire, {ar|زَمِيلٌ}, avec deux des « cinq noms », {ar|أَبٌ} et {ar|أَخٌ}. Annexés au pronom {ar|كَ} (« ton »), ces deux noms prennent {ar|و}, {ar|ا} ou {ar|ي} au lieu de la damma, de la fatha et de la kasra."
+        },
+        {
+          "type": "table",
+          "header": ["Cas", "Un nom ordinaire", "{ar|أَبٌ}", "{ar|أَخٌ}"],
+          "rows": [
+            [
+              "le nominatif ({ar|الْمَرْفُوعُ})",
+              "{ar|دَخَلَ زَمِيلُكَ} (damma)",
+              "{ar|جَاءَ أَبُوكَ} ({ar|و})",
+              "{ar|قَالَ أَخُوكَ} ({ar|و})"
+            ],
+            [
+              "l'accusatif ({ar|الْمَنْصُوبُ})",
+              "{ar|رَأَيْتُ زَمِيلَكَ} (fatha)",
+              "{ar|رَأَيْتُ أَبَاكَ} ({ar|ا})",
+              "{ar|سَأَلْتُ أَخَاكَ} ({ar|ا})"
+            ],
+            [
+              "le génitif ({ar|الْمَجْرُورُ})",
+              "{ar|قُلْتُ لِزَمِيلِكَ} (kasra)",
+              "{ar|قُلْتُ لِأَبِيكَ} ({ar|ي})",
+              "{ar|هٰذَا الْكِتَابُ لِأَخِيكَ} ({ar|ي})"
+            ]
+          ]
+        },
+        {
+          "type": "breakdown",
+          "ar": "أَبَاكَ",
+          "fr": "ton père (à l'accusatif)",
+          "parts": [ { "ar": "أَبَا", "fr": "père, avec le {ar|ا} de l'accusatif" }, { "ar": "كَ", "fr": "ton" } ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l25.practice-5#4",
+      "type": "sort",
+      "categories": [ { "ar": "الْمَرْفُوعُ" }, { "ar": "الْمَنْصُوبُ" }, { "ar": "الْمَجْرُورُ" } ],
+      "cards": [
+        { "ar": "جَاءَ أَبُوكَ", "category": 0 },
+        { "ar": "رَأَيْتُ أَبَاكَ", "category": 1 },
+        { "ar": "قُلْتُ لِأَبِيكَ", "category": 2 },
+        { "ar": "قَالَ أَخُوكَ", "category": 0 },
+        { "ar": "سَأَلْتُ أَخَاكَ", "category": 1 },
+        { "ar": "هٰذَا الْكِتَابُ لِأَخِيكَ", "category": 2 }
+      ],
+      "instruction": "Quel cas ?",
+      "explain": "{ar|و} : le nominatif ; {ar|ا} : l'accusatif ; {ar|ي} : le génitif."
+    },
+    {
+      "id": "medine-t2.l25.practice-5#5",
+      "type": "fill_gap",
+      "sentence": "جَاءَ {0}.",
+      "fr": "Ton père est venu.",
+      "gaps": [ { "answers": ["أَبُوكَ"] } ],
+      "options": ["أَبُوكَ", "أَبَاكَ", "أَبِيكَ"],
+      "explain": "{ar|أَبُوكَ} est le sujet de {ar|جَاءَ} : le nominatif, avec {ar|و}."
+    },
+    {
+      "id": "medine-t2.l25.practice-5#6",
+      "type": "fill_gap",
+      "sentence": "سَأَلْتُ {0}.",
+      "fr": "J'ai interrogé ton frère.",
+      "gaps": [ { "answers": ["أَخَاكَ"] } ],
+      "options": ["أَخَاكَ", "أَخُوكَ", "أَخِيكَ"],
+      "explain": "{ar|أَخَاكَ} est le complément d'objet de {ar|سَأَلْتُ} : l'accusatif, avec {ar|ا}."
+    },
+    {
+      "id": "medine-t2.l25.practice-5#7",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi écrit-on {ar|لِأَخِيكَ} avec un {ar|ي} ?" },
+      "choices": [
+        { "fr": "Parce que le nom est au génitif, après {ar|لِ}" },
+        { "fr": "Parce que le nom est le sujet" },
+        { "fr": "Parce que le nom est le complément d'objet" }
+      ],
+      "answer": 0,
+      "explain": "Après la préposition {ar|لِ}, le nom est au génitif : {ar|أَخِيكَ}, avec {ar|ي}."
+    },
+    {
+      "id": "medine-t2.l25.practice-5#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai dit à ton père.",
+      "answers": ["قُلْتُ لِأَبِيكَ."],
+      "explain": "{ar|لِ} + {ar|أَبِيكَ} : le génitif des cinq noms prend {ar|ي}."
+    },
+    {
+      "id": "medine-t2.l25.practice-5#9",
+      "type": "order",
+      "fr": "J'ai vu ton père.",
+      "answers": [["رَأَيْتُ", "أَبَاكَ"]],
+      "punctuation": ".",
+      "explain": "{ar|أَبَاكَ} est le complément d'objet de {ar|رَأَيْتُ} : l'accusatif prend {ar|ا}."
+    },
+    {
+      "id": "medine-t2.l25.practice-5#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ton frère a dit.",
+      "answers": ["قَالَ أَخُوكَ."],
+      "explain": "{ar|أَخُوكَ} est le sujet de {ar|قَالَ} : le nominatif prend {ar|و}."
+    }
+  ]
+}

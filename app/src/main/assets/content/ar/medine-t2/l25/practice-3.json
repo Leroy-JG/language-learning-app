@@ -1,0 +1,129 @@
+{
+  "id": "medine-t2.l25.practice-3",
+  "type": "grammar",
+  "title": "Exercice 3 : {ar|لَا يَزَالُ} (1)",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t2.l25.practice-3#1",
+      "type": "tip",
+      "title": "Exercice 3 : ajouter {ar|لَا يَزَالُ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre précise que {ar|لَا يَزَالُ} est une sœur de {ar|كَانَ}. Il donne deux modèles, puis des phrases à compléter avec {ar|لَا يَزَالُ} (ou {ar|لَا تَزَالُ} si le sujet est féminin). Tu peux aussi employer {ar|مَا زَالَ}."
+        },
+        {
+          "type": "compare",
+          "title": "Les deux modèles du livre",
+          "rows": [
+            {
+              "from": { "ar": "إِبْرَاهِيمُ نَائِمٌ", "fr": "Ibrāhīm dort" },
+              "to": { "ar": "لَا يَزَالُ إِبْرَاهِيمُ نَائِمًا", "fr": "Ibrāhīm dort encore" }
+            },
+            {
+              "from": { "ar": "آمِنَةُ نَائِمَةٌ", "fr": "Āmina dort" },
+              "to": { "ar": "لَا تَزَالُ آمِنَةُ نَائِمَةً", "fr": "Āmina dort encore" }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l25.practice-3#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "هِشَامٌ عَزَبٌ.",
+      "answers": ["لَا يَزَالُ هِشَامٌ عَزَبًا.", "مَا زَالَ هِشَامٌ عَزَبًا."],
+      "fr": "Hishām est encore célibataire.",
+      "instruction": "Ajoute {ar|لَا يَزَالُ} à la phrase.",
+      "explain": "{ar|لَا يَزَالُ} + {ar|هِشَامٌ} (nominatif) + {ar|عَزَبًا} (accusatif)."
+    },
+    {
+      "id": "medine-t2.l25.practice-3#3",
+      "type": "fill_gap",
+      "sentence": "{0} الْمُدَرِّسُ جَالِسًا عِنْدَ الْمُدِيرِ.",
+      "fr": "L'enseignant est encore assis auprès du directeur.",
+      "gaps": [ { "answers": ["لَا يَزَالُ"] } ],
+      "options": ["لَا يَزَالُ", "لَا تَزَالُ"],
+      "explain": "{ar|الْمُدَرِّسُ} est masculin : {ar|لَا يَزَالُ}."
+    },
+    {
+      "id": "medine-t2.l25.practice-3#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَحْمَدُ مَرِيضٌ.",
+      "answers": ["لَا يَزَالُ أَحْمَدُ مَرِيضًا.", "مَا زَالَ أَحْمَدُ مَرِيضًا."],
+      "fr": "Aḥmad est encore malade.",
+      "instruction": "Ajoute {ar|لَا يَزَالُ} à la phrase.",
+      "explain": "{ar|مَرِيضٌ} devient {ar|مَرِيضًا}, à l'accusatif."
+    },
+    {
+      "id": "medine-t2.l25.practice-3#5",
+      "type": "sort",
+      "categories": [ { "ar": "لَا يَزَالُ" }, { "ar": "لَا تَزَالُ" } ],
+      "cards": [
+        { "ar": "الْجَوُّ حَارٌّ", "category": 0 },
+        { "ar": "الْمَكْتَبَةُ مُغْلَقَةٌ", "category": 1 },
+        { "ar": "السَّيَّارَةُ جَدِيدَةٌ", "category": 1 },
+        { "ar": "حَامِدٌ غَائِبٌ", "category": 0 },
+        { "ar": "أَحْمَدُ مَرِيضٌ", "category": 0 },
+        { "ar": "هٰذِهِ السَّاعَةُ رَخِيصَةٌ", "category": 1 }
+      ],
+      "instruction": "Quel verbe faut-il devant ce sujet ?",
+      "explain": "Un sujet masculin demande {ar|لَا يَزَالُ} ; un sujet féminin demande {ar|لَا تَزَالُ}."
+    },
+    {
+      "id": "medine-t2.l25.practice-3#6",
+      "type": "fill_gap",
+      "sentence": "لَا يَزَالُ الْجَوُّ {0}.",
+      "fr": "Il fait encore chaud.",
+      "gaps": [ { "answers": ["حَارًّا"] } ],
+      "options": ["حَارًّا", "حَارٌّ"],
+      "explain": "Après {ar|لَا يَزَالُ}, le prédicat est à l'accusatif : {ar|حَارًّا}."
+    },
+    {
+      "id": "medine-t2.l25.practice-3#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "الْمَكْتَبَةُ مُغْلَقَةٌ.",
+      "answers": ["لَا تَزَالُ الْمَكْتَبَةُ مُغْلَقَةً.", "مَا زَالَتِ الْمَكْتَبَةُ مُغْلَقَةً."],
+      "fr": "La bibliothèque est encore fermée.",
+      "instruction": "Ajoute {ar|لَا تَزَالُ} à la phrase.",
+      "explain": "{ar|الْمَكْتَبَةُ} est féminin : {ar|لَا تَزَالُ}. Le prédicat passe à l'accusatif : {ar|مُغْلَقَةً}."
+    },
+    {
+      "id": "medine-t2.l25.practice-3#8",
+      "type": "order",
+      "fr": "La voiture est encore neuve.",
+      "answers": [["لَا", "تَزَالُ", "السَّيَّارَةُ", "جَدِيدَةً"]],
+      "punctuation": ".",
+      "explain": "{ar|السَّيَّارَةُ} est féminin : {ar|لَا تَزَالُ} ; le prédicat est à l'accusatif : {ar|جَدِيدَةً}."
+    },
+    {
+      "id": "medine-t2.l25.practice-3#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "حَامِدٌ غَائِبٌ.",
+      "answers": ["لَا يَزَالُ حَامِدٌ غَائِبًا.", "مَا زَالَ حَامِدٌ غَائِبًا."],
+      "fr": "Ḥāmid est encore absent.",
+      "instruction": "Ajoute {ar|لَا يَزَالُ} à la phrase.",
+      "explain": "{ar|لَا يَزَالُ} + {ar|حَامِدٌ} (nominatif) + {ar|غَائِبًا} (accusatif)."
+    },
+    {
+      "id": "medine-t2.l25.practice-3#10",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|لَا يَزَالُ أَحْمَدُ مَرِيضًا}, Aḥmad est guéri." },
+      "answer": false,
+      "explain": "Faux : {ar|لَا يَزَالُ} veut dire « il est encore ». Aḥmad est encore malade."
+    },
+    {
+      "id": "medine-t2.l25.practice-3#11",
+      "type": "typing",
+      "ask": "audio",
+      "fr": "L'enseignant est encore assis auprès du directeur.",
+      "answers": ["لَا يَزَالُ الْمُدَرِّسُ جَالِسًا عِنْدَ الْمُدِيرِ.", "مَا زَالَ الْمُدَرِّسُ جَالِسًا عِنْدَ الْمُدِيرِ."],
+      "explain": "{ar|عِنْدَ الْمُدِيرِ} dit où : {ar|عِنْدَ} prend la fatha, le directeur est au génitif."
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "id": "medine-t2.l25.grammar-3",
+  "type": "grammar",
+  "title": "Trois verbes, trois sens",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t2.l25.grammar-3#1",
+      "type": "tip",
+      "title": "Une même phrase, trois verbes",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Verbe", "Phrase", "Sens"],
+          "rows": [
+            ["{ar|كَانَ}", "{ar|كَانَ زَيْدٌ طَالِبًا}", "Zayd était étudiant."],
+            ["{ar|لَيْسَ}", "{ar|لَيْسَ زَيْدٌ طَالِبًا}", "Zayd n'est pas étudiant."],
+            ["{ar|مَا زَالَ}", "{ar|مَا زَالَ زَيْدٌ طَالِبًا}", "Zayd est encore étudiant."]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Trois verbes, un même fonctionnement (le sujet au nominatif, le prédicat à l'accusatif) et trois sens : le passé, la négation, la continuité."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l25.grammar-3#2",
+      "type": "sort",
+      "categories": [ { "ar": "كَانَ" }, { "ar": "لَيْسَ" }, { "ar": "مَا زَالَ" } ],
+      "cards": [
+        { "fr": "Le directeur était absent.", "category": 0 },
+        { "fr": "Le directeur n'est pas absent.", "category": 1 },
+        { "fr": "Le directeur est encore absent.", "category": 2 },
+        { "fr": "La porte est encore fermée.", "category": 2 },
+        { "fr": "La porte n'est pas fermée.", "category": 1 },
+        { "fr": "La porte était fermée.", "category": 0 }
+      ],
+      "instruction": "Quel verbe faut-il ?",
+      "explain": "« Était » : {ar|كَانَ}. « N'est pas » : {ar|لَيْسَ}. « Est encore » : {ar|مَا زَالَ}."
+    },
+    {
+      "id": "medine-t2.l25.grammar-3#3",
+      "type": "fill_gap",
+      "sentence": "{0} الْمُدِيرُ غَائِبًا.",
+      "fr": "Le directeur est encore absent.",
+      "gaps": [ { "answers": ["مَا زَالَ"] } ],
+      "options": ["مَا زَالَ", "لَيْسَ", "كَانَ"],
+      "explain": "« Est encore » : {ar|مَا زَالَ}. {ar|لَيْسَ} nierait ; {ar|كَانَ} mettrait au passé."
+    },
+    {
+      "id": "medine-t2.l25.grammar-3#4",
+      "type": "fill_gap",
+      "sentence": "{0} الْبَابُ مُغْلَقًا.",
+      "fr": "La porte était fermée.",
+      "gaps": [ { "answers": ["كَانَ"] } ],
+      "options": ["كَانَ", "لَيْسَ", "مَا زَالَ"],
+      "explain": "« Était » : {ar|كَانَ}."
+    },
+    {
+      "id": "medine-t2.l25.grammar-3#5",
+      "type": "sort",
+      "categories": [ { "fr": "Le sujet passe à l'accusatif" }, { "fr": "Le prédicat passe à l'accusatif" } ],
+      "cards": [
+        { "ar": "إِنَّ زَيْدًا طَالِبٌ", "category": 0 },
+        { "ar": "كَانَ زَيْدٌ طَالِبًا", "category": 1 },
+        { "ar": "لَعَلَّ الْمُدِيرَ غَائِبٌ", "category": 0 },
+        { "ar": "مَا زَالَ الْمُدِيرُ غَائِبًا", "category": 1 },
+        { "ar": "كَأَنَّ الْجَوَّ بَارِدٌ", "category": 0 },
+        { "ar": "لَيْسَ الْجَوُّ بَارِدًا", "category": 1 }
+      ],
+      "instruction": "Quelle famille de {ar|نَوَاسِخُ} ?",
+      "explain": "Après {ar|إِنَّ} et ses sœurs, le sujet est à l'accusatif. Après {ar|كَانَ} et ses sœurs, c'est le prédicat."
+    },
+    {
+      "id": "medine-t2.l25.grammar-3#6",
+      "type": "true_false",
+      "statement": { "fr": "Après {ar|مَا زَالَ}, le sujet passe à l'accusatif." },
+      "answer": false,
+      "explain": "Faux : après {ar|كَانَ} et ses sœurs, le sujet reste au nominatif. C'est le prédicat qui passe à l'accusatif."
+    },
+    {
+      "id": "medine-t2.l25.grammar-3#7",
+      "type": "spot",
+      "instruction": "Touche le nom de {ar|مَا زَالَ} (le sujet).",
+      "words": ["مَا", "زَالَ", "الطَّالِبُ", "جَالِسًا."],
+      "answers": [2],
+      "fr": "L'étudiant est encore assis.",
+      "explain": "Le sujet est au nominatif : {ar|الطَّالِبُ}."
+    },
+    {
+      "id": "medine-t2.l25.grammar-3#8",
+      "type": "order",
+      "fr": "Le directeur était absent.",
+      "answers": [["كَانَ", "الْمُدِيرُ", "غَائِبًا"]],
+      "punctuation": ".",
+      "explain": "{ar|كَانَ} + le sujet au nominatif + le prédicat à l'accusatif."
+    },
+    {
+      "id": "medine-t2.l25.grammar-3#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le directeur n'est pas absent.",
+      "answers": ["لَيْسَ الْمُدِيرُ غَائِبًا.", "لَيْسَ الْمُدِيرُ بِغَائِبٍ."],
+      "explain": "{ar|لَيْسَ} + {ar|الْمُدِيرُ} (nominatif) + {ar|غَائِبًا} (accusatif), ou {ar|بِغَائِبٍ}."
+    },
+    {
+      "id": "medine-t2.l25.grammar-3#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ḥāmid est encore absent.",
+      "answers": ["مَا زَالَ حَامِدٌ غَائِبًا.", "لَا يَزَالُ حَامِدٌ غَائِبًا."],
+      "explain": "{ar|مَا زَالَ} (ou {ar|لَا يَزَالُ}) + {ar|حَامِدٌ} (nominatif) + {ar|غَائِبًا} (accusatif)."
+    }
+  ]
+}

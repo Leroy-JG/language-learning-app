@@ -1,0 +1,176 @@
+{
+  "id": "medine-t2.l25.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "screens": [
+    {
+      "id": "medine-t2.l25.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|مَا زَالَتِ الْمَكْتَبَةُ مُغْلَقَةً} ?" },
+      "choices": [
+        { "fr": "La bibliothèque est encore fermée" },
+        { "fr": "La bibliothèque n'est pas fermée" },
+        { "fr": "La bibliothèque était fermée" }
+      ],
+      "answer": 0,
+      "explain": "{ar|مَا زَالَ} exprime la continuité : « encore »."
+    },
+    {
+      "id": "medine-t2.l25.quiz#2",
+      "type": "sort",
+      "categories": [ { "ar": "كَانَ" }, { "ar": "لَيْسَ" }, { "ar": "مَا زَالَ" } ],
+      "cards": [
+        { "fr": "Zayd est encore malade.", "category": 2 },
+        { "fr": "Zayd n'est pas malade.", "category": 1 },
+        { "fr": "Zayd était malade.", "category": 0 },
+        { "fr": "La voiture est encore neuve.", "category": 2 },
+        { "fr": "La voiture n'est pas neuve.", "category": 1 },
+        { "fr": "La voiture était neuve.", "category": 0 }
+      ],
+      "instruction": "Quel verbe faut-il ?",
+      "explain": "« Était » : {ar|كَانَ}. « N'est pas » : {ar|لَيْسَ}. « Est encore » : {ar|مَا زَالَ}."
+    },
+    {
+      "id": "medine-t2.l25.quiz#3",
+      "type": "fill_gap",
+      "sentence": "مَا زَالَ الطَّالِبُ {0}.",
+      "fr": "L'étudiant est encore assis.",
+      "gaps": [ { "answers": ["جَالِسًا"] } ],
+      "options": ["جَالِسًا", "جَالِسٌ"],
+      "explain": "Après {ar|مَا زَالَ}, le prédicat est à l'accusatif : {ar|جَالِسًا}."
+    },
+    {
+      "id": "medine-t2.l25.quiz#4",
+      "type": "true_false",
+      "statement": {
+        "fr": "Dans {ar|مَا زَالَ زَيْدٌ طَالِبًا}, le sujet {ar|زَيْدٌ} reste au nominatif et le prédicat {ar|طَالِبًا} est à l'accusatif."
+      },
+      "answer": true,
+      "explain": "Oui : après {ar|كَانَ} et ses sœurs, le sujet reste au nominatif et le prédicat passe à l'accusatif."
+    },
+    {
+      "id": "medine-t2.l25.quiz#5",
+      "type": "spot",
+      "instruction": "Touche le nom de {ar|لَا يَزَالُ} (le sujet).",
+      "words": ["لَا", "يَزَالُ", "الْمُدِيرُ", "جَالِسًا."],
+      "answers": [2],
+      "fr": "Le directeur est encore assis.",
+      "explain": "Le sujet est au nominatif : {ar|الْمُدِيرُ}."
+    },
+    {
+      "id": "medine-t2.l25.quiz#6",
+      "type": "fill_gap",
+      "sentence": "{0} الْمَكْتَبَةُ مُغْلَقَةً.",
+      "fr": "La bibliothèque est encore fermée.",
+      "gaps": [ { "answers": ["لَا تَزَالُ"] } ],
+      "options": ["لَا تَزَالُ", "لَا يَزَالُ"],
+      "explain": "{ar|الْمَكْتَبَةُ} est féminin : {ar|لَا تَزَالُ}."
+    },
+    {
+      "id": "medine-t2.l25.quiz#7",
+      "type": "order",
+      "fr": "Hāshim est encore enseignant.",
+      "answers": [["لَا", "يَزَالُ", "هَاشِمٌ", "مُدَرِّسًا"]],
+      "punctuation": ".",
+      "explain": "{ar|لَا يَزَالُ} + le sujet au nominatif + le prédicat à l'accusatif."
+    },
+    {
+      "id": "medine-t2.l25.quiz#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Il fait encore chaud.",
+      "answers": ["لَا يَزَالُ الْجَوُّ حَارًّا.", "مَا زَالَ الْجَوُّ حَارًّا."],
+      "explain": "{ar|الْجَوُّ} (nominatif) + {ar|حَارًّا} (accusatif)."
+    },
+    {
+      "id": "medine-t2.l25.quiz#9",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:amid",
+      "distractors": ["w:safir", "w:shurti"],
+      "explain": "{ar|عَمِيدٌ} : un doyen. {ar|سَفِيرٌ} : un ambassadeur ; {ar|شُرْطِيٌّ} : un policier."
+    },
+    {
+      "id": "medine-t2.l25.quiz#10",
+      "type": "sort",
+      "categories": [ { "fr": "Il est encore…" }, { "fr": "Il n'est pas…" } ],
+      "cards": [
+        { "ar": "لَا يَزَالُ الْمُدِيرُ غَائِبًا", "category": 0 },
+        { "ar": "لَيْسَ الْمُدِيرُ غَائِبًا", "category": 1 },
+        { "ar": "مَا زَالَ الْبَابُ مُغْلَقًا", "category": 0 },
+        { "ar": "لَيْسَ الْبَابُ مُغْلَقًا", "category": 1 },
+        { "ar": "لَا تَزَالُ السَّيَّارَةُ جَدِيدَةً", "category": 0 },
+        { "ar": "لَيْسَتِ السَّيَّارَةُ جَدِيدَةً", "category": 1 }
+      ],
+      "instruction": "Que dit la phrase ?",
+      "explain": "Malgré leur négation, {ar|مَا زَالَ} et {ar|لَا يَزَالُ} disent « encore ». Seul {ar|لَيْسَ} nie."
+    },
+    {
+      "id": "medine-t2.l25.quiz#11",
+      "type": "fill_gap",
+      "sentence": "كَانَ وَاقِفًا {0} الْفَصْلِ.",
+      "fr": "Il était debout à l'extérieur de la classe.",
+      "gaps": [ { "answers": ["خَارِجَ"] } ],
+      "options": ["خَارِجَ", "عِنْدَ", "فِي"],
+      "explain": "« À l'extérieur de » : {ar|خَارِجَ}, un complément de lieu avec la fatha."
+    },
+    {
+      "id": "medine-t2.l25.quiz#12",
+      "type": "fill_gap",
+      "sentence": "رَأَيْتُ {0} فِي الْمَكْتَبَةِ.",
+      "fr": "J'ai vu ton père à la bibliothèque.",
+      "gaps": [ { "answers": ["أَبَاكَ"] } ],
+      "options": ["أَبَاكَ", "أَبُوكَ", "أَبِيكَ"],
+      "explain": "{ar|أَبَاكَ} est le complément d'objet : l'accusatif des cinq noms prend {ar|ا}."
+    },
+    { "id": "medine-t2.l25.quiz#13", "type": "build", "item": "w:safir", "extra": ["ص"] },
+    {
+      "id": "medine-t2.l25.quiz#14",
+      "type": "question",
+      "prompt": { "fr": "Que fait maintenant le père de Yaʿqūb ?" },
+      "choices": [ { "fr": "Il est retraité" }, { "fr": "Il est ambassadeur" }, { "fr": "Il est doyen" } ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t2.l25.dialogue-1#1" },
+      "explain": "{ar|كَانَ شُرْطِيًّا. وَهُوَ الْآنَ مُتَقَاعِدٌ} : il était policier ; il est maintenant retraité."
+    },
+    {
+      "id": "medine-t2.l25.quiz#15",
+      "type": "sort",
+      "categories": [ { "ar": "الْمَرْفُوعُ" }, { "ar": "الْمَنْصُوبُ" }, { "ar": "الْمَجْرُورُ" } ],
+      "cards": [
+        { "ar": "جَاءَ أَبُو زَيْدٍ", "category": 0 },
+        { "ar": "رَأَيْتُ أَبَا زَيْدٍ", "category": 1 },
+        { "ar": "ذَهَبْتُ إِلَى أَبِي زَيْدٍ", "category": 2 },
+        { "ar": "جَاءَ أَخُو زَيْدٍ", "category": 0 },
+        { "ar": "رَأَيْتُ أَخَا زَيْدٍ", "category": 1 },
+        { "ar": "هٰذَا كِتَابُ أَخِي زَيْدٍ", "category": 2 }
+      ],
+      "instruction": "Quel cas ?",
+      "explain": "Les « cinq noms » annexés : {ar|و} au nominatif, {ar|ا} à l'accusatif, {ar|ي} au génitif."
+    },
+    {
+      "id": "medine-t2.l25.quiz#16",
+      "type": "true_false",
+      "statement": { "fr": "D'après ʿUthmān, la bibliothèque était ouverte jusqu'à l'appel de la prière de midi." },
+      "answer": true,
+      "context": { "dialogue": "medine-t2.l25.dialogue-2#1" },
+      "explain": "Oui : {ar|يَقُولُونَ إِنَّهَا كَانَتْ مَفْتُوحَةً إِلَى أَذَانِ الظُّهْرِ}."
+    },
+    {
+      "id": "medine-t2.l25.quiz#17",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Mon père est encore médecin.",
+      "answers": ["لَا يَزَالُ أَبِي طَبِيبًا.", "مَا زَالَ أَبِي طَبِيبًا."],
+      "explain": "{ar|لَا يَزَالُ} + {ar|أَبِي} (nominatif) + {ar|طَبِيبًا} (accusatif)."
+    },
+    {
+      "id": "medine-t2.l25.quiz#18",
+      "type": "typing",
+      "ask": "audio",
+      "fr": "Le cheikh a écrit un livre.",
+      "answers": ["أَلَّفَ الشَّيْخُ كِتَابًا."],
+      "explain": "{ar|أَلَّفَ} + son sujet {ar|الشَّيْخُ} (nominatif) + son complément d'objet {ar|كِتَابًا} (accusatif)."
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "id": "medine-t2.l25.vocab-1",
+  "type": "vocabulary",
+  "title": "Policier, ambassadeur, doyen",
+  "icon": "teacher",
+  "screens": [
+    { "id": "medine-t2.l25.vocab-1#1", "type": "present", "item": "w:shurti" },
+    { "id": "medine-t2.l25.vocab-1#2", "type": "present", "item": "w:safir" },
+    {
+      "id": "medine-t2.l25.vocab-1#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:safir",
+      "distractors": ["w:shurti", "w:wazir"],
+      "explain": "{ar|سَفِيرٌ} : un ambassadeur. {ar|شُرْطِيٌّ} : un policier ; {ar|وَزِيرٌ} : un ministre."
+    },
+    { "id": "medine-t2.l25.vocab-1#4", "type": "present", "item": "w:amid" },
+    { "id": "medine-t2.l25.vocab-1#5", "type": "present", "item": "w:mutaqid" },
+    {
+      "id": "medine-t2.l25.vocab-1#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:shurti", "w:safir", "w:amid", "w:mutaqid"]
+    },
+    {
+      "id": "medine-t2.l25.vocab-1#7",
+      "type": "tip",
+      "title": "Des pluriels à connaître",
+      "blocks": [
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "شُرْطِيٌّ", "fr": "un policier" },
+              "to": { "ar": "شُرْطَةٌ", "fr": "la police (les policiers)" }
+            },
+            {
+              "from": { "ar": "سَفِيرٌ", "fr": "un ambassadeur" },
+              "to": { "ar": "سُفَرَاءُ", "fr": "des ambassadeurs" }
+            },
+            { "from": { "ar": "عَمِيدٌ", "fr": "un doyen" }, "to": { "ar": "عُمَدَاءُ", "fr": "des doyens" } },
+            {
+              "from": { "ar": "مُتَقَاعِدٌ", "fr": "un retraité" },
+              "to": { "ar": "مُتَقَاعِدُونَ", "fr": "des retraités" }
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "{ar|سُفَرَاءُ} et {ar|عُمَدَاءُ} n'ont pas de tanwin : au génitif, sans article et hors annexion, ils prennent la fatha ; avec l'article ou dans une annexion, ils retrouvent la kasra. {ar|مُتَقَاعِدٌ} prend le pluriel régulier : {ar|مُتَقَاعِدُونَ} pour des hommes, {ar|مُتَقَاعِدَاتٌ} pour des femmes."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l25.vocab-1#8",
+      "type": "sort",
+      "categories": [ { "fr": "singulier" }, { "fr": "pluriel" } ],
+      "cards": [
+        { "ar": "سَفِيرٌ", "category": 0 },
+        { "ar": "عُمَدَاءُ", "category": 1 },
+        { "ar": "عَمِيدٌ", "category": 0 },
+        { "ar": "سُفَرَاءُ", "category": 1 },
+        { "ar": "مُتَقَاعِدٌ", "category": 0 },
+        { "ar": "مُتَقَاعِدُونَ", "category": 1 }
+      ],
+      "instruction": "Singulier ou pluriel ?",
+      "explain": "Un pluriel change la forme du mot : {ar|سَفِيرٌ} → {ar|سُفَرَاءُ}, {ar|عَمِيدٌ} → {ar|عُمَدَاءُ}, {ar|مُتَقَاعِدٌ} → {ar|مُتَقَاعِدُونَ}."
+    },
+    {
+      "id": "medine-t2.l25.vocab-1#9",
+      "type": "fill_gap",
+      "sentence": "{0} الْكُلِّيَّةِ رَجُلٌ صَالِحٌ.",
+      "fr": "Le doyen de la faculté est un homme vertueux.",
+      "gaps": [ { "answers": ["عَمِيدُ"] } ],
+      "options": ["عَمِيدُ", "سَفِيرُ", "شُرْطِيُّ"],
+      "explain": "« Le doyen de la faculté » : {ar|عَمِيدُ الْكُلِّيَّةِ}, le sujet, au nominatif."
+    },
+    {
+      "id": "medine-t2.l25.vocab-1#10",
+      "type": "fill_gap",
+      "sentence": "كَانَ الشَّيْخُ {0}.",
+      "fr": "Le cheikh était retraité.",
+      "gaps": [ { "answers": ["مُتَقَاعِدًا"] } ],
+      "options": ["مُتَقَاعِدًا", "مُتَقَاعِدٌ"],
+      "explain": "Après {ar|كَانَ}, le prédicat est à l'accusatif : {ar|مُتَقَاعِدًا}."
+    },
+    {
+      "id": "medine-t2.l25.vocab-1#11",
+      "type": "memory",
+      "mode": "ar-fr",
+      "items": ["w:shurti", "w:safir", "w:amid", "w:mutaqid"]
+    },
+    { "id": "medine-t2.l25.vocab-1#12", "type": "typing", "ask": "fr", "item": "w:amid" },
+    { "id": "medine-t2.l25.vocab-1#13", "type": "build", "item": "w:mutaqid", "extra": ["ف"] },
+    {
+      "id": "medine-t2.l25.vocab-1#14",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le doyen de la faculté est un homme vertueux.",
+      "answers": ["عَمِيدُ الْكُلِّيَّةِ رَجُلٌ صَالِحٌ."],
+      "explain": "{ar|عَمِيدُ الْكُلِّيَّةِ} est le sujet ; {ar|رَجُلٌ صَالِحٌ} est le prédicat, au nominatif."
+    }
+  ]
+}

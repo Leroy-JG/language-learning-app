@@ -1,0 +1,101 @@
+{
+  "id": "medine-t2.l25.revue-1",
+  "type": "review",
+  "title": "Revoir : {ar|كَانَ} et {ar|لَيْسَ}",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t2.l25.revue-1#1",
+      "type": "tip",
+      "title": "Rappel : deux sœurs de {ar|كَانَ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tu connais déjà deux verbes qui entrent sur une phrase nominale : {ar|لَيْسَ} (chapitre 2) et {ar|كَانَ} (chapitre 7). Avec eux, le sujet **reste au nominatif** et le prédicat **passe à l'accusatif**."
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "Sens", "Exemple"],
+          "rows": [
+            ["{ar|لَيْسَ}", "« n'est pas » : il nie", "{ar|لَيْسَ زَيْدٌ غَائِبًا}"],
+            ["{ar|كَانَ}", "« était » : il met au passé", "{ar|كَانَ زَيْدٌ غَائِبًا}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "C'est l'inverse de {ar|إِنَّ} et de ses sœurs : après elles, le sujet est à l'accusatif et le prédicat au nominatif."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l25.revue-1#2",
+      "type": "sort",
+      "categories": [ { "ar": "كَانَ" }, { "ar": "لَيْسَ" } ],
+      "cards": [
+        { "fr": "Le directeur était ravi.", "category": 0 },
+        { "fr": "Le directeur n'est pas ravi.", "category": 1 },
+        { "fr": "La porte n'est pas ouverte.", "category": 1 },
+        { "fr": "La porte était ouverte.", "category": 0 },
+        { "fr": "L'eau n'est pas froide.", "category": 1 },
+        { "fr": "L'eau était froide.", "category": 0 }
+      ],
+      "instruction": "Quel verbe irait avec cette phrase ?",
+      "explain": "{ar|كَانَ} met la phrase au passé (« était »). {ar|لَيْسَ} la nie (« n'est pas »)."
+    },
+    {
+      "id": "medine-t2.l25.revue-1#3",
+      "type": "fill_gap",
+      "sentence": "{0} الْمُدِيرُ مَسْرُورًا.",
+      "fr": "Le directeur était ravi.",
+      "gaps": [ { "answers": ["كَانَ"] } ],
+      "options": ["كَانَ", "لَيْسَ"],
+      "explain": "« Était » : {ar|كَانَ}. {ar|لَيْسَ} voudrait dire « n'est pas »."
+    },
+    {
+      "id": "medine-t2.l25.revue-1#4",
+      "type": "spot",
+      "instruction": "Touche le prédicat de {ar|لَيْسَ}.",
+      "words": ["لَيْسَ", "الْمَاءُ", "بَارِدًا."],
+      "answers": [2],
+      "fr": "L'eau n'est pas froide.",
+      "explain": "Le sujet {ar|الْمَاءُ} reste au nominatif ; le prédicat {ar|بَارِدًا} est à l'accusatif (tanwin fatha)."
+    },
+    {
+      "id": "medine-t2.l25.revue-1#5",
+      "type": "question",
+      "prompt": { "fr": "À quel cas est le sujet après {ar|كَانَ} ou {ar|لَيْسَ} ?" },
+      "choices": [
+        { "fr": "Au nominatif (la damma)" },
+        { "fr": "À l'accusatif (la fatha)" },
+        { "fr": "Au génitif (la kasra)" }
+      ],
+      "answer": 0,
+      "explain": "Le sujet ne change pas : il reste au nominatif. C'est le prédicat qui passe à l'accusatif."
+    },
+    {
+      "id": "medine-t2.l25.revue-1#6",
+      "type": "fill_gap",
+      "sentence": "كَانَ الْبَابُ {0}.",
+      "fr": "La porte était ouverte.",
+      "gaps": [ { "answers": ["مَفْتُوحًا"] } ],
+      "options": ["مَفْتُوحًا", "مَفْتُوحٌ"],
+      "explain": "Après {ar|كَانَ}, le prédicat est à l'accusatif : {ar|مَفْتُوحًا} (tanwin fatha, avec l'alif)."
+    },
+    {
+      "id": "medine-t2.l25.revue-1#7",
+      "type": "order",
+      "fr": "Zayd n'est pas absent.",
+      "answers": [["لَيْسَ", "زَيْدٌ", "غَائِبًا"]],
+      "punctuation": ".",
+      "explain": "{ar|لَيْسَ} + le sujet au nominatif + le prédicat à l'accusatif : {ar|غَائِبًا}."
+    },
+    {
+      "id": "medine-t2.l25.revue-1#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "La porte était ouverte.",
+      "answers": ["كَانَ الْبَابُ مَفْتُوحًا."],
+      "explain": "{ar|كَانَ} + {ar|الْبَابُ} (sujet, nominatif) + {ar|مَفْتُوحًا} (prédicat, accusatif)."
+    }
+  ]
+}

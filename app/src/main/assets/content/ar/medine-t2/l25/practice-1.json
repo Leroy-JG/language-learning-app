@@ -1,0 +1,171 @@
+{
+  "id": "medine-t2.l25.practice-1",
+  "type": "grammar",
+  "title": "Exercice 1 : les questions sur le texte",
+  "icon": "notebook",
+  "screens": [
+    {
+      "id": "medine-t2.l25.practice-1#1",
+      "type": "tip",
+      "title": "Exercice 1 : répondre d'après le texte",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre pose huit questions sur le texte. Réponds chaque fois par une phrase en arabe (une réponse courte est acceptée)."
+        },
+        { "type": "example", "ar": "أَيْنَ كَانَ أَنْوَرُ وَاقِفًا؟", "fr": "Où Anwar était-il debout ?" }
+      ]
+    },
+    {
+      "id": "medine-t2.l25.practice-1#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَيْنَ كَانَ أَنْوَرُ وَاقِفًا؟",
+      "answers": ["كَانَ وَاقِفًا خَارِجَ الْفَصْلِ.", "كَانَ أَنْوَرُ وَاقِفًا خَارِجَ الْفَصْلِ.", "خَارِجَ الْفَصْلِ."],
+      "fr": "Il était debout à l'extérieur de la classe.",
+      "instruction": "Réponds d'après le texte : il était debout à l'extérieur de la classe.",
+      "context": { "dialogue": "medine-t2.l25.dialogue-1#1" },
+      "explain": "Dans le texte : {ar|كَانَ وَاقِفًا خَارِجَ الْفَصْلِ}. {ar|وَاقِفًا} est le prédicat de {ar|كَانَ} (accusatif) ; {ar|خَارِجَ} dit où : la fatha."
+    },
+    {
+      "id": "medine-t2.l25.practice-1#3",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَيُرِيدُ عَمَّارٌ أَنْ يَتْرُكَ الْمُسْتَشْفَى؟",
+      "answers": [
+        "لَا.",
+        "لَا، لَا يُرِيدُ.",
+        "لَا، لَا يُرِيدُ عَمَّارٌ أَنْ يَتْرُكَ الْمُسْتَشْفَى.",
+        "لَا، هٰذَا غَيْرُ صَحِيحٍ.",
+        "لَا يُرِيدُ عَمَّارٌ أَنْ يَتْرُكَ الْمُسْتَشْفَى."
+      ],
+      "fr": "Non, ce n'est pas exact.",
+      "instruction": "Réponds d'après le texte : non, ce n'est pas exact.",
+      "context": { "dialogue": "medine-t2.l25.dialogue-1#1" },
+      "explain": "Le professeur dit avoir entendu que ʿAmmār veut quitter l'hôpital ; Saʿd répond {ar|لَا. هٰذَا غَيْرُ صَحِيحٍ}."
+    },
+    {
+      "id": "medine-t2.l25.practice-1#4",
+      "type": "question",
+      "prompt": { "fr": "Que dit Saʿd de la santé de ʿAmmār ?" },
+      "choices": [ { "fr": "Il est encore malade" }, { "fr": "Il est guéri" }, { "fr": "Il est retraité" } ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t2.l25.dialogue-1#1" },
+      "explain": "{ar|لَا يَزَالُ مَرِيضًا} : « il est encore malade »."
+    },
+    {
+      "id": "medine-t2.l25.practice-1#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَنِ الَّذِي أَبُوهُ سَفِيرٌ؟",
+      "answers": ["إِبْرَاهِيمُ.", "أَبُو إِبْرَاهِيمَ سَفِيرٌ.", "إِبْرَاهِيمُ أَبُوهُ سَفِيرٌ.", "أَبُو إِبْرَاهِيمَ."],
+      "fr": "Ibrāhīm : son père est ambassadeur.",
+      "instruction": "Réponds d'après le texte : c'est Ibrāhīm.",
+      "context": { "dialogue": "medine-t2.l25.dialogue-1#1" },
+      "explain": "Dans le texte : {ar|كَانَ وَزِيرًا قَبْلَ سَنَتَيْنِ. هُوَ الْآنَ سَفِيرٌ}. Le père d'Ibrāhīm est ambassadeur."
+    },
+    {
+      "id": "medine-t2.l25.practice-1#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَنِ الَّذِي أَبُوهُ شُرْطِيٌّ مُتَقَاعِدٌ؟",
+      "answers": [
+        "يَعْقُوبُ.",
+        "أَبُو يَعْقُوبَ شُرْطِيٌّ مُتَقَاعِدٌ.",
+        "يَعْقُوبُ أَبُوهُ شُرْطِيٌّ مُتَقَاعِدٌ.",
+        "أَبُو يَعْقُوبَ."
+      ],
+      "fr": "Yaʿqūb : son père est un policier retraité.",
+      "instruction": "Réponds d'après le texte : c'est Yaʿqūb.",
+      "context": { "dialogue": "medine-t2.l25.dialogue-1#1" },
+      "explain": "Dans le texte : {ar|كَانَ شُرْطِيًّا. وَهُوَ الْآنَ مُتَقَاعِدٌ}. C'est le père de Yaʿqūb."
+    },
+    {
+      "id": "medine-t2.l25.practice-1#7",
+      "type": "true_false",
+      "statement": { "fr": "Le père d'Abū Bakr est retraité." },
+      "answer": false,
+      "context": { "dialogue": "medine-t2.l25.dialogue-1#1" },
+      "explain": "Faux : {ar|لَا، لَا يَزَالُ عَمِيدًا}, « non, il est encore doyen »."
+    },
+    {
+      "id": "medine-t2.l25.practice-1#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَنْ ذَهَبَ إِلَى الْمَكْتَبَةِ؟",
+      "answers": ["عُثْمَانُ.", "ذَهَبَ عُثْمَانُ إِلَى الْمَكْتَبَةِ.", "ذَهَبَ عُثْمَانُ."],
+      "fr": "ʿUthmān est allé à la bibliothèque.",
+      "instruction": "Réponds d'après le texte : c'est ʿUthmān.",
+      "context": { "dialogue": "medine-t2.l25.dialogue-2#1" },
+      "explain": "Le professeur dit {ar|يَا عُثْمَانُ، اِذْهَبْ إِلَى الْمَكْتَبَةِ}. Le verbe {ar|ذَهَبَ} est suivi de son sujet, {ar|عُثْمَانُ}, au nominatif."
+    },
+    {
+      "id": "medine-t2.l25.practice-1#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَنْ أَلَّفَ لِسَانَ الْعَرَبِ؟",
+      "answers": [
+        "اِبْنُ مَنْظُورٍ.",
+        "أَلَّفَهُ اِبْنُ مَنْظُورٍ.",
+        "أَلَّفَ اِبْنُ مَنْظُورٍ لِسَانَ الْعَرَبِ.",
+        "هُوَ لِابْنِ مَنْظُورٍ."
+      ],
+      "fr": "C'est Ibn Manẓūr qui l'a écrit.",
+      "instruction": "Réponds d'après le texte : c'est Ibn Manẓūr.",
+      "context": { "dialogue": "medine-t2.l25.dialogue-2#1" },
+      "explain": "Dans le texte : {ar|هُوَ لِابْنِ مَنْظُورٍ}. Celui qui l'a écrit, {ar|أَلَّفَهُ}, est {ar|اِبْنُ مَنْظُورٍ}."
+    },
+    {
+      "id": "medine-t2.l25.practice-1#10",
+      "type": "fill_gap",
+      "sentence": "هُوَ مُعْجَمٌ كَبِيرٌ فِي {0} جُزْءًا.",
+      "fr": "C'est un grand dictionnaire en vingt parties.",
+      "gaps": [ { "answers": ["عِشْرِينَ"] } ],
+      "options": ["عِشْرِينَ", "عِشْرُونَ"],
+      "context": { "dialogue": "medine-t2.l25.dialogue-2#1" },
+      "explain": "Après {ar|فِي}, le génitif : {ar|عِشْرِينَ}. Le nom compté est au singulier et à l'accusatif : {ar|جُزْءًا}."
+    },
+    {
+      "id": "medine-t2.l25.practice-1#11",
+      "type": "typing",
+      "ask": "question",
+      "question": "فِي كَمْ جُزْءًا هُوَ؟",
+      "answers": ["هُوَ فِي عِشْرِينَ جُزْءًا.", "فِي عِشْرِينَ جُزْءًا.", "عِشْرِينَ جُزْءًا."],
+      "fr": "Il est en vingt parties.",
+      "instruction": "Réponds d'après le texte : il est en vingt parties.",
+      "context": { "dialogue": "medine-t2.l25.dialogue-2#1" },
+      "explain": "Dans le texte : {ar|فِي عِشْرِينَ جُزْءًا}. Après {ar|فِي}, le nombre est au génitif ({ar|عِشْرِينَ}), le nom compté au singulier et à l'accusatif."
+    },
+    {
+      "id": "medine-t2.l25.practice-1#12",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَكَانَتِ الْمَكْتَبَةُ مَفْتُوحَةً؟",
+      "answers": [
+        "نَعَمْ، كَانَتْ مَفْتُوحَةً إِلَى أَذَانِ الظُّهْرِ.",
+        "نَعَمْ، كَانَتْ مَفْتُوحَةً.",
+        "كَانَتْ مَفْتُوحَةً إِلَى أَذَانِ الظُّهْرِ."
+      ],
+      "fr": "Oui, elle était ouverte jusqu'à l'appel de la prière de midi.",
+      "instruction": "Réponds d'après le texte : oui, elle était ouverte jusqu'à l'appel de la prière de midi.",
+      "context": { "dialogue": "medine-t2.l25.dialogue-2#1" },
+      "explain": "ʿUthmān dit : {ar|يَقُولُونَ إِنَّهَا كَانَتْ مَفْتُوحَةً إِلَى أَذَانِ الظُّهْرِ}. {ar|كَانَتْ} est au féminin, comme {ar|الْمَكْتَبَةُ}."
+    },
+    {
+      "id": "medine-t2.l25.practice-1#13",
+      "type": "order",
+      "fr": "Il était debout à l'extérieur de la classe.",
+      "answers": [["كَانَ", "وَاقِفًا", "خَارِجَ", "الْفَصْلِ"]],
+      "punctuation": ".",
+      "explain": "{ar|كَانَ} + le prédicat {ar|وَاقِفًا} (accusatif) + le complément de lieu {ar|خَارِجَ الْفَصْلِ}."
+    },
+    {
+      "id": "medine-t2.l25.practice-1#14",
+      "type": "typing",
+      "ask": "audio",
+      "fr": "Il est encore malade.",
+      "answers": ["لَا يَزَالُ مَرِيضًا.", "مَا زَالَ مَرِيضًا."],
+      "explain": "{ar|لَا يَزَالُ} + le prédicat à l'accusatif : {ar|مَرِيضًا}."
+    }
+  ]
+}
