@@ -1,7 +1,6 @@
 # Tome de Médine 2, révision 2 (`medine-t2.r02`)
 
-Deuxième chapitre de **révision** du Tome 2 (niveau `medine-t2`), placé après le chapitre 21 : dossier `medine-t2/r02/`, libellé « Révision 2 »
-(champ `label`), `number` 23 (le dernier cours couvert ; non contrôlé pour un chapitre à libellé, mais les leçons suivantes devront porter un numéro supérieur à 23). Aucune modification de `core/` ni de l'app : seulement du
+**Chapitre 22** du Tome 2 (niveau `medine-t2`), placé après le chapitre 21. Il a d'abord été publié comme chapitre de révision (libellé « Révision 2 »), puis **renuméroté en chapitre 22** à la demande de l'utilisateur : il contient du vocabulaire nouveau, un point de grammaire nouveau, un texte du livre et ses exercices, donc ce n'est pas une pure révision (voir « Numérotation » ci-dessous). Dossier et id restent `medine-t2/r02/` / `medine-t2.r02` (la progression et les révisions sont enregistrées par id : ne jamais les renommer) ; le champ `label` est supprimé et `number` vaut **22** : l'app affiche « Chapitre 22 ». Aucune modification de `core/` ni de l'app : seulement du
 contenu (`app/src/main/assets/content/ar/medine-t2/r02/`) et la ligne `"r02"` à la fin de `medine-t2/level.json`. Aucune nouvelle icône.
 Chapitre généré avec `tools/generateur_contenu.py` (script hors du dépôt : `g.CH = "medine-t2.r02"` et `g.OUT` réglés après l'import).
 
@@ -42,7 +41,8 @@ Outils de la palette : `sort` dans presque chaque activité (états du verbe, ma
 
 ## Écarts avec le PDF et choix faits
 
-- **Un seul chapitre pour deux cours** : les deux cours 22 et 23 sont des « révisions » ; sur demande de l'utilisateur, ils forment un chapitre `r02` (libellé « Révision 2 »), comme `r01` du tome 2, et non deux chapitres `l22` et `l23`. Les rappels sont des `review` sans carte ; le vocabulaire, le texte, les exercices et le point de grammaire nouveau suivent le modèle de `l20`.
+- **Numérotation** : le nom « Révision 2 » (champ `label`) a été retiré après coup, car le chapitre contient bien autre chose que des rappels (douze éléments nouveaux, `grammar-1`, deux textes, huit séries d'exercices du livre). Il est donc le **chapitre 22** (`number` 22) ; le chapitre suivant (cours 24, dossier `l24`) est le chapitre 23. Le numéro affiché est l'ordre des chapitres du tome, pas le numéro du cours.
+- **Un seul chapitre pour deux cours** : les deux cours 22 et 23 forment un seul chapitre `r02` (et non deux chapitres `l22` et `l23`). Les rappels sont des `review` sans carte ; le vocabulaire, le texte, les exercices et le point de grammaire nouveau suivent le modèle de `l20`.
 - **Cours 22** : toutes les diapositives de la page 5 à la page 14 reprennent la partie 2 de la « Révision 1 » (`r01.revue-1` à `revue-5`) ; elles ne sont pas redonnées en rappel complet, seulement résumées dans le plan de `revue-2`. Le tableau du livre (page 15) est repris dans `revue-1` : dix lignes seulement, le duel (`هُمَا`, `أَنْتُمَا`) n'y figure pas.
 - **Fautes de frappe du PDF corrigées** : `رَأَيْتُ ٥٠ طَالِبًا يَا الْقَاعَةِ` (exercice 9-2) → `فِي الْقَاعَةِ` ; l'exercice 5 écrit `قُلْتُ لِلْمُدَرِّسَاتِ` dans la colonne du pluriel masculin (`ي`) : l'app écrit `قُلْتُ لِلْمُدَرِّسِينَ` (**à confirmer**, le livre veut peut-être donner le féminin sain) ;
   `أَيْنَ الْمُهَنْدِسُونَ.` (exercice 2-2) est une question : l'app écrit `؟` ; l'impératif de `رَسَبَ` est écrit `أُرْسُبْ` (hamza) dans le PDF : l'app écrit `اُرْسُبْ` (alif de liaison, comme `اُكْتُبْ`) ; le texte écrit `اِجْتِمَاعٍ…` (points de suspension) : l'app termine la phrase par un point.
