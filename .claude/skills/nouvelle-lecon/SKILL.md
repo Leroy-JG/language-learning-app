@@ -134,7 +134,7 @@ Quand les PDF sont surtout des **rappels** avec quelques éléments nouveaux :
 
 ## 2 sexies bis. Numérotation affichée du tome 2
 
-Le `number` d'un chapitre est l'ordre des chapitres (affiché « Chapitre N »), pas le numéro du cours. État actuel : `l21` = 21, `r02` (cours 22 et 23, ex-« Révision 2 », sans `label`) = **22**, `l24` (cours 24) = **23** ; le cours 25 sera le dossier `l25` avec `number` 24. Un chapitre garde un `label` « Révision N » seulement s'il ne contient que des rappels (`review`, aucun `present`, aucun `grammar`) ; sinon il est numéroté. Ne jamais renommer un dossier ni un id (la progression est enregistrée par id). Le validateur exige des `number` strictement croissants parmi les chapitres sans `label`.
+Le `number` d'un chapitre est l'ordre des chapitres (affiché « Chapitre N »), pas le numéro du cours. État actuel : `l21` = 21, `r02` (cours 22 et 23, ex-« Révision 2 », sans `label`) = **22**, `l24` (cours 24) = **23**, `l25` (cours 25) = **24** ; le cours 26 sera le dossier `l26` avec `number` 25. Un chapitre garde un `label` « Révision N » seulement s'il ne contient que des rappels (`review`, aucun `present`, aucun `grammar`) ; sinon il est numéroté. Ne jamais renommer un dossier ni un id (la progression est enregistrée par id). Le validateur exige des `number` strictement croissants parmi les chapitres sans `label`.
 
 ## 2 sexies. Révision du tome 2 (`medine-t2/r01`, « Révision 1 », placée après la leçon 13 ; `r02`, « Révision 2 », placée après la leçon 21 et couvrant les cours 22 et 23)
 

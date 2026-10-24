@@ -1,0 +1,92 @@
+{
+  "id": "medine-t2.l25.vocab-2",
+  "type": "vocabulary",
+  "title": "Dehors, endormi, secondaire",
+  "icon": "school",
+  "screens": [
+    { "id": "medine-t2.l25.vocab-2#1", "type": "present", "item": "w:kharij" },
+    {
+      "id": "medine-t2.l25.vocab-2#2",
+      "type": "tip",
+      "title": "{ar|خَارِجٌ} et {ar|خَارِجَ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "{ar|خَارِجٌ} décrit celui ou ce qui est dehors. Le professeur l'emploie comme prédicat, devant un nom au génitif :"
+        },
+        { "type": "example", "ar": "زَيْدٌ خَارِجُ الْبَيْتِ.", "fr": "Zayd est à l'extérieur de la maison." },
+        {
+          "type": "paragraph",
+          "text": "Dans le texte du livre, on lit {ar|كَانَ وَاقِفًا خَارِجَ الْفَصْلِ} (« il était debout à l'extérieur de la classe »). Ici, {ar|خَارِجَ} dit **où** il se tient : un complément de lieu, qui prend la fatha, comme {ar|عِنْدَ} (lieu) ; {ar|قَبْلَ} (temps) la prend aussi : un complément de lieu ou de temps est à l'accusatif quand aucune préposition ne le précède."
+        }
+      ]
+    },
+    { "id": "medine-t2.l25.vocab-2#3", "type": "present", "item": "w:naim" },
+    { "id": "medine-t2.l25.vocab-2#4", "type": "present", "item": "w:thanawi" },
+    {
+      "id": "medine-t2.l25.vocab-2#5",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:naim",
+      "distractors": ["w:waqif", "w:jalis"],
+      "explain": "{ar|نَائِمٌ} : endormi. {ar|وَاقِفٌ} : debout ; {ar|جَالِسٌ} : assis."
+    },
+    {
+      "id": "medine-t2.l25.vocab-2#6",
+      "type": "tip",
+      "title": "Au féminin",
+      "blocks": [
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "نَائِمٌ", "fr": "endormi (un homme)" },
+              "to": { "ar": "نَائِمَةٌ", "fr": "endormie (une femme)" }
+            },
+            {
+              "from": { "ar": "ثَانَوِيٌّ", "fr": "secondaire (masculin)" },
+              "to": { "ar": "ثَانَوِيَّةٌ", "fr": "secondaire (féminin)" }
+            }
+          ]
+        },
+        { "type": "note", "text": "Comme la plupart des adjectifs, ces deux mots prennent un {ar|ة} au féminin." }
+      ]
+    },
+    {
+      "id": "medine-t2.l25.vocab-2#7",
+      "type": "fill_gap",
+      "sentence": "الطَّالِبُ {0} فِي الْفَصْلِ.",
+      "fr": "L'étudiant dort dans la classe.",
+      "gaps": [ { "answers": ["نَائِمٌ"] } ],
+      "options": ["نَائِمٌ", "وَاقِفٌ", "جَالِسٌ"],
+      "explain": "« Il dort » : {ar|نَائِمٌ}. {ar|وَاقِفٌ} : debout ; {ar|جَالِسٌ} : assis."
+    },
+    {
+      "id": "medine-t2.l25.vocab-2#8",
+      "type": "fill_gap",
+      "sentence": "هٰذِهِ مَدْرَسَةٌ {0}.",
+      "fr": "C'est une école secondaire.",
+      "gaps": [ { "answers": ["ثَانَوِيَّةٌ"] } ],
+      "options": ["ثَانَوِيَّةٌ", "ثَانَوِيٌّ"],
+      "explain": "{ar|مَدْرَسَةٌ} est féminin : l'adjectif prend le {ar|ة}."
+    },
+    {
+      "id": "medine-t2.l25.vocab-2#9",
+      "type": "order",
+      "fr": "Zayd est à l'extérieur de la maison.",
+      "answers": [["زَيْدٌ", "خَارِجُ", "الْبَيْتِ"]],
+      "punctuation": ".",
+      "explain": "{ar|خَارِجُ الْبَيْتِ} est le prédicat de {ar|زَيْدٌ}."
+    },
+    { "id": "medine-t2.l25.vocab-2#10", "type": "build", "item": "w:thanawi", "extra": ["ت"] },
+    { "id": "medine-t2.l25.vocab-2#11", "type": "typing", "ask": "fr", "item": "w:kharij" },
+    {
+      "id": "medine-t2.l25.vocab-2#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd dort dans sa chambre.",
+      "answers": ["زَيْدٌ نَائِمٌ فِي غُرْفَتِهِ."],
+      "explain": "{ar|نَائِمٌ} est le prédicat de {ar|زَيْدٌ} ; {ar|فِي غُرْفَتِهِ} dit où il dort."
+    }
+  ]
+}

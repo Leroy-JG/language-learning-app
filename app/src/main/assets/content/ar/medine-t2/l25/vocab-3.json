@@ -1,0 +1,99 @@
+{
+  "id": "medine-t2.l25.vocab-3",
+  "type": "vocabulary",
+  "title": "La langue et le livre",
+  "icon": "books",
+  "screens": [
+    { "id": "medine-t2.l25.vocab-3#1", "type": "present", "item": "w:lisan" },
+    {
+      "id": "medine-t2.l25.vocab-3#2",
+      "type": "tip",
+      "title": "{ar|لِسَانُ الْعَرَبِ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "{ar|لِسَانٌ} veut dire « langue », comme en français : l'organe, et la langue d'un peuple. Le texte du livre cite un grand dictionnaire arabe, {ar|لِسَانُ الْعَرَبِ} (« la langue des Arabes »), dont l'auteur est {ar|اِبْنُ مَنْظُورٍ}."
+        }
+      ]
+    },
+    { "id": "medine-t2.l25.vocab-3#3", "type": "present", "item": "w:allafa" },
+    {
+      "id": "medine-t2.l25.vocab-3#4",
+      "type": "tip",
+      "title": "Les formes du verbe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne les quatre formes de ce verbe. Le nom d'action ({ar|الْمَصْدَرُ}) est la dernière colonne."
+        },
+        {
+          "type": "table",
+          "header": ["Sens", "Passé", "Présent", "Impératif", "Nom d'action"],
+          "rows": [["composer (un livre)", "{ar|أَلَّفَ}", "{ar|يُؤَلِّفُ}", "{ar|أَلِّفْ}", "{ar|تَأْلِيفًا}"]]
+        },
+        {
+          "type": "note",
+          "text": "Le {ar|ل} porte une shadda au passé, au présent et à l'impératif ({ar|أَلَّفَ}, {ar|يُؤَلِّفُ}, {ar|أَلِّفْ}), mais pas dans le nom d'action {ar|تَأْلِيفًا}. L'auteur d'un livre s'appelle {ar|مُؤَلِّفٌ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l25.vocab-3#5",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:allafa",
+      "distractors": ["w:qaraa", "w:dhahaba"],
+      "explain": "{ar|أَلَّفَ} : il a composé (un livre). {ar|قَرَأَ} : il a lu ; {ar|ذَهَبَ} : il est allé."
+    },
+    {
+      "id": "medine-t2.l25.vocab-3#6",
+      "type": "sort",
+      "categories": [ { "fr": "le passé" }, { "fr": "le présent" }, { "fr": "l'impératif" } ],
+      "cards": [
+        { "ar": "أَلَّفَ", "category": 0 },
+        { "ar": "يُؤَلِّفُ", "category": 1 },
+        { "ar": "اُكْتُبْ", "category": 2 },
+        { "ar": "خَرَجَ", "category": 0 },
+        { "ar": "يَخْرُجُ", "category": 1 },
+        { "ar": "اُخْرُجْ", "category": 2 }
+      ],
+      "instruction": "Passé, présent ou impératif ?",
+      "explain": "Ici, au masculin singulier (3ᵉ personne pour le passé et le présent, 2ᵉ personne pour l'impératif) : le passé finit par une fatha, le présent commence par {ar|يَ} ou {ar|يُ}, l'impératif finit par un sukūn."
+    },
+    {
+      "id": "medine-t2.l25.vocab-3#7",
+      "type": "fill_gap",
+      "sentence": "{0} الشَّيْخُ كِتَابًا.",
+      "fr": "Le cheikh a composé un livre.",
+      "gaps": [ { "answers": ["أَلَّفَ"] } ],
+      "options": ["أَلَّفَ", "خَرَجَ", "نَامَ"],
+      "explain": "« A écrit (un livre) » : {ar|أَلَّفَ} ; {ar|كِتَابًا} est son complément d'objet, à l'accusatif."
+    },
+    {
+      "id": "medine-t2.l25.vocab-3#8",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:lisan",
+      "distractors": ["w:kitab", "w:ism"],
+      "explain": "{ar|لِسَانٌ} : une langue. {ar|كِتَابٌ} : un livre ; {ar|اِسْمٌ} : un nom."
+    },
+    {
+      "id": "medine-t2.l25.vocab-3#9",
+      "type": "order",
+      "fr": "Le cheikh a composé un livre.",
+      "answers": [["أَلَّفَ", "الشَّيْخُ", "كِتَابًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe, puis son sujet {ar|الشَّيْخُ} (nominatif), puis le complément d'objet {ar|كِتَابًا} (accusatif)."
+    },
+    { "id": "medine-t2.l25.vocab-3#10", "type": "build", "item": "w:lisan", "extra": ["ص"] },
+    { "id": "medine-t2.l25.vocab-3#11", "type": "typing", "ask": "fr", "item": "w:allafa" },
+    {
+      "id": "medine-t2.l25.vocab-3#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "La langue des Arabes est belle.",
+      "answers": ["لِسَانُ الْعَرَبِ جَمِيلٌ."],
+      "explain": "{ar|لِسَانُ الْعَرَبِ} est le sujet (une annexion) ; {ar|جَمِيلٌ} est le prédicat, au nominatif."
+    }
+  ]
+}

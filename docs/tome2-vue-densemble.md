@@ -96,7 +96,7 @@ ordinaux (cours 10). Le sujet revient en révision (révision 4).
 | 22 | **Révision** : `إِعْرَابُ الْفِعْلِ الْمُضَارِعِ` | |
 | 23 | **Révision** : cas du pluriel masculin sain, etc. ; vocabulaire nouveau | seul cours « révision » avec vocabulaire |
 | 24 | Nombres, complément : annexés / composés / coordonnés, centaines, milliers, règle du dernier nombre | pas de vocabulaire |
-| 25 | `كَانَ وَأَخَوَاتُهَا` (3ᵉ partie) : `مَا زَالَ` | |
+| 25 | `كَانَ وَأَخَوَاتُهَا` (3ᵉ partie) : `مَا زَالَ` | **publié** (chapitre 24, voir §30) |
 | 26 | Le verbe défectueux (1ʳᵉ partie) : les quatre types ; `الْمِثَالُ` ; `هَا` + démonstratif | **texte du vocabulaire très corrompu** |
 | 27 | `الْأَجْوَفُ` | voir piège n° 1 |
 | 28 | `النَّاقِصُ` (finale `و`, `ي`, `ى`) ; interchangeabilité des lettres défectueuses | |
@@ -322,4 +322,10 @@ Le chapitre les réunit : `r02.revue-1` à `revue-3` (rappels `review`, sans car
 
 Le cours 24 (un seul PDF de 31 pages, sans texte du livre, sans exercices ni vocabulaire) est publié : `docs/sources-t2-lecon-24.md`. C'est le **complément sur les nombres** : un et deux ne s'annexent jamais, cent et les unités (101 à 199), les centaines (200 à 900), les milliers (1 000 à 300 000), la lecture de 1 000 à 9 999 dans les deux sens et la règle du **dernier nombre cité** avant le dénombré.
 Le chapitre les réunit : `l24.revue-1` et `revue-2` (rappels `review`, sans carte), `grammar-1` à `grammar-6`, `vocab-1` à `vocab-3` (13 nombres nouveaux : `مِائَتَانِ`, `ثَلَاثُمِائَةٍ` à `تِسْعُمِائَةٍ`, `أَلْفَانِ`, `ثَلَاثَةُ آلَافٍ`, `عَشَرَةُ آلَافٍ`, `عِشْرُونَ أَلْفًا`, `مِائَةُ أَلْفٍ`), `practice-1` à `practice-3`, `quiz`. **Les centaines, les milliers et la règle du dernier nombre sont maintenant enseignés et exigés** (au nominatif) ; les chapitres suivants peuvent s'y appuyer (jamais les nombres de 11 000 à 19 999, le million, 1 001 et 1 002, ni les centaines après une préposition, qui restent « pas encore enseignés »).
-Le cours 25 du plan est le suivant (chapitre 24 affiché).
+Le cours 25 du plan a été publié ensuite (chapitre 24 affiché, voir ci-dessous).
+
+## 30. Avancement : le chapitre 24 (cours 25, `medine-t2.l25`)
+
+Le cours 25 (un seul PDF de 18 pages) est publié : `docs/sources-t2-lecon-25.md`. Le support du professeur contient `كَانَ وَأَخَوَاتُهَا` (3ᵉ partie : `مَا زَالَ`, `لَا يَزَالُ`, `لَمْ يَزَلْ`, avec le schéma des `نَوَاسِخُ` complété), le texte du livre (le professeur demande à ses étudiants le métier de leurs pères, puis envoie ʿUthmān chercher `لِسَانُ الْعَرَبِ` à la bibliothèque), les exercices 1 à 4 et le vocabulaire nouveau (six mots, un verbe).
+Le chapitre les réunit : `l25.revue-1` (rappel `review` de `كَانَ` et `لَيْسَ`, sans carte), `grammar-1` à `grammar-3`, `vocab-1` à `vocab-3` (14 éléments nouveaux : `مَا زَالَ`, `لَا يَزَالُ`, `لَمْ يَزَلْ`, `اِسْمُ مَا زَالَ`, `خَبَرُ مَا زَالَ`, `شُرْطِيٌّ`, `سَفِيرٌ`, `عَمِيدٌ`, `مُتَقَاعِدٌ`, `خَارِجٌ`, `نَائِمٌ`, `ثَانَوِيٌّ`, `لِسَانٌ`, `أَلَّفَ`), `dialogue-1`, `dialogue-2`, `practice-1` à `practice-5`, `quiz`. **`مَا زَالَ` (au passé et au présent, 3ᵉ personne), l'accord en genre (`لَا يَزَالُ` / `لَا تَزَالُ`), et les « cinq noms » (`أَبٌ`, `أَخٌ`) aux trois cas sont maintenant enseignés et exigés** ; les chapitres suivants peuvent s'y appuyer (jamais `يَأْتِنِي` (le jussif après un impératif), `قُلْ`, les autres personnes de `مَا زَالَ`, ni les autres sœurs de `كَانَ`, qui restent « pas encore enseignés »).
+Le cours 26 du plan (le verbe défectueux, 1ʳᵉ partie) est le suivant (chapitre 25 affiché).

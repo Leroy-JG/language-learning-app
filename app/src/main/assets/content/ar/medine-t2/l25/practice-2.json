@@ -1,0 +1,119 @@
+{
+  "id": "medine-t2.l25.practice-2",
+  "type": "grammar",
+  "title": "Exercice 2 : ajouter {ar|كَانَ}",
+  "icon": "pen",
+  "screens": [
+    {
+      "id": "medine-t2.l25.practice-2#1",
+      "type": "tip",
+      "title": "Exercice 2 : mettre la phrase au passé avec {ar|كَانَ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne deux modèles, puis quatre phrases où il faut ajouter {ar|كَانَ} devant la phrase nominale."
+        },
+        {
+          "type": "compare",
+          "title": "Les deux modèles du livre",
+          "rows": [
+            {
+              "from": { "ar": "حَامِدٌ مَرِيضٌ الْآنَ", "fr": "Ḥāmid est malade maintenant" },
+              "to": { "ar": "كَانَ حَامِدٌ مَرِيضًا أَمْسِ", "fr": "Ḥāmid était malade hier" }
+            },
+            {
+              "from": { "ar": "زَيْنَبُ طَالِبَةٌ", "fr": "Zaynab est étudiante" },
+              "to": { "ar": "كَانَتْ زَيْنَبُ طَالِبَةً", "fr": "Zaynab était étudiante" }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l25.practice-2#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "الْمَاءُ بَارِدٌ.",
+      "answers": ["كَانَ الْمَاءُ بَارِدًا."],
+      "fr": "L'eau était froide.",
+      "instruction": "Mets la phrase au passé avec {ar|كَانَ}.",
+      "explain": "{ar|كَانَ} + le sujet au nominatif + le prédicat à l'accusatif : {ar|بَارِدًا}."
+    },
+    {
+      "id": "medine-t2.l25.practice-2#3",
+      "type": "fill_gap",
+      "sentence": "{0} الْمُدِيرَةُ غَائِبَةً.",
+      "fr": "La directrice était absente.",
+      "gaps": [ { "answers": ["كَانَتِ"] } ],
+      "options": ["كَانَتِ", "كَانَ"],
+      "explain": "{ar|الْمُدِيرَةُ} est une femme : {ar|كَانَتِ}, avec une kasra devant {ar|الْ}."
+    },
+    {
+      "id": "medine-t2.l25.practice-2#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "النَّافِذَةُ مُغْلَقَةٌ.",
+      "answers": ["كَانَتِ النَّافِذَةُ مُغْلَقَةً.", "كَانَ النَّافِذَةُ مُغْلَقَةً."],
+      "fr": "La fenêtre était fermée.",
+      "instruction": "Mets la phrase au passé avec {ar|كَانَ}.",
+      "explain": "Le sujet est féminin : on dit normalement {ar|كَانَتِ}. Le prédicat passe à l'accusatif : {ar|مُغْلَقَةً}."
+    },
+    {
+      "id": "medine-t2.l25.practice-2#5",
+      "type": "spot",
+      "instruction": "Touche le prédicat de {ar|كَانَ}.",
+      "words": ["كَانَ", "هَاشِمٌ", "مُدَرِّسًا."],
+      "answers": [2],
+      "fr": "Hāshim était enseignant.",
+      "explain": "Le prédicat est à l'accusatif : {ar|مُدَرِّسًا}."
+    },
+    {
+      "id": "medine-t2.l25.practice-2#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "هَاشِمٌ مُدَرِّسٌ.",
+      "answers": ["كَانَ هَاشِمٌ مُدَرِّسًا."],
+      "fr": "Hāshim était enseignant.",
+      "instruction": "Mets la phrase au passé avec {ar|كَانَ}.",
+      "explain": "{ar|هَاشِمٌ} reste au nominatif ; {ar|مُدَرِّسٌ} devient {ar|مُدَرِّسًا}."
+    },
+    {
+      "id": "medine-t2.l25.practice-2#7",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi écrit-on {ar|كَانَتْ زَيْنَبُ طَالِبَةً}, avec un {ar|ت} ?" },
+      "choices": [
+        { "fr": "Le verbe s'accorde avec son sujet féminin" },
+        { "fr": "Parce que {ar|زَيْنَبُ} est au pluriel" },
+        { "fr": "Parce que {ar|زَيْنَبُ} est au génitif" }
+      ],
+      "answer": 0,
+      "explain": "{ar|كَانَ} s'accorde en genre avec son sujet : un sujet féminin donne {ar|كَانَتْ}. C'est la forme à retenir."
+    },
+    {
+      "id": "medine-t2.l25.practice-2#8",
+      "type": "order",
+      "fr": "La porte était ouverte.",
+      "answers": [["كَانَ", "الْبَابُ", "مَفْتُوحًا"]],
+      "punctuation": ".",
+      "explain": "{ar|الْبَابُ} est masculin : {ar|كَانَ}. Le prédicat est à l'accusatif : {ar|مَفْتُوحًا}."
+    },
+    {
+      "id": "medine-t2.l25.practice-2#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "الْبَابُ مَفْتُوحٌ.",
+      "answers": ["كَانَ الْبَابُ مَفْتُوحًا."],
+      "fr": "La porte était ouverte.",
+      "instruction": "Mets la phrase au passé avec {ar|كَانَ}.",
+      "explain": "{ar|كَانَ} + {ar|الْبَابُ} (nominatif) + {ar|مَفْتُوحًا} (accusatif)."
+    },
+    {
+      "id": "medine-t2.l25.practice-2#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zaynab était étudiante.",
+      "answers": ["كَانَتْ زَيْنَبُ طَالِبَةً."],
+      "explain": "Le verbe est devant son sujet : {ar|كَانَتْ}, au féminin ; le prédicat {ar|طَالِبَةً} est à l'accusatif."
+    }
+  ]
+}

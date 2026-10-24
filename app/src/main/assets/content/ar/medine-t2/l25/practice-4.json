@@ -1,0 +1,140 @@
+{
+  "id": "medine-t2.l25.practice-4",
+  "type": "grammar",
+  "title": "Exercice 3 : {ar|لَا يَزَالُ} (2)",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t2.l25.practice-4#1",
+      "type": "tip",
+      "title": "Un prédicat plus long",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans la suite de l'exercice, le prédicat est parfois un nom avec son adjectif, ou une annexion. Le nom et son adjectif changent de cas ensemble ; dans une annexion, seul le premier terme change :"
+        },
+        {
+          "type": "example",
+          "ar": "لَا يَزَالُ عُمَرُ رَجُلًا غَنِيًّا.",
+          "fr": "ʿUmar est encore un homme riche."
+        },
+        {
+          "type": "example",
+          "ar": "لَا يَزَالُ عَمُّنَا مُدِيرَ مَدْرَسَةٍ.",
+          "fr": "Notre oncle est encore directeur d'une école."
+        },
+        {
+          "type": "note",
+          "text": "Dans {ar|رَجُلًا غَنِيًّا}, le nom et son adjectif sont à l'accusatif. Dans {ar|مُدِيرَ مَدْرَسَةٍ}, le premier nom passe à l'accusatif ; le second, deuxième terme de l'annexion, reste au génitif."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l25.practice-4#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "الرَّجُلُ نَصْرَانِيٌّ.",
+      "answers": ["لَا يَزَالُ الرَّجُلُ نَصْرَانِيًّا.", "مَا زَالَ الرَّجُلُ نَصْرَانِيًّا."],
+      "fr": "L'homme est encore chrétien.",
+      "instruction": "Ajoute {ar|لَا يَزَالُ} à la phrase.",
+      "explain": "{ar|نَصْرَانِيٌّ} devient {ar|نَصْرَانِيًّا}, à l'accusatif."
+    },
+    {
+      "id": "medine-t2.l25.practice-4#3",
+      "type": "fill_gap",
+      "sentence": "لَا يَزَالُ عُمَرُ رَجُلًا {0}.",
+      "fr": "ʿUmar est encore un homme riche.",
+      "gaps": [ { "answers": ["غَنِيًّا"] } ],
+      "options": ["غَنِيًّا", "غَنِيٌّ"],
+      "explain": "L'adjectif suit le nom {ar|رَجُلًا} : il est lui aussi à l'accusatif."
+    },
+    {
+      "id": "medine-t2.l25.practice-4#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "عُمَرُ رَجُلٌ غَنِيٌّ.",
+      "answers": ["لَا يَزَالُ عُمَرُ رَجُلًا غَنِيًّا.", "مَا زَالَ عُمَرُ رَجُلًا غَنِيًّا."],
+      "fr": "ʿUmar est encore un homme riche.",
+      "instruction": "Ajoute {ar|لَا يَزَالُ} à la phrase.",
+      "explain": "Le prédicat {ar|رَجُلٌ غَنِيٌّ} passe tout entier à l'accusatif : {ar|رَجُلًا غَنِيًّا}."
+    },
+    {
+      "id": "medine-t2.l25.practice-4#5",
+      "type": "spot",
+      "instruction": "Touche les deux mots du prédicat.",
+      "words": ["لَا", "يَزَالُ", "عُمَرُ", "رَجُلًا", "غَنِيًّا."],
+      "answers": [3, 4],
+      "fr": "ʿUmar est encore un homme riche.",
+      "explain": "Le prédicat est {ar|رَجُلًا غَنِيًّا} : le nom et son adjectif, à l'accusatif."
+    },
+    {
+      "id": "medine-t2.l25.practice-4#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "عَمُّنَا مُدِيرُ مَدْرَسَةٍ.",
+      "answers": ["لَا يَزَالُ عَمُّنَا مُدِيرَ مَدْرَسَةٍ.", "مَا زَالَ عَمُّنَا مُدِيرَ مَدْرَسَةٍ."],
+      "fr": "Notre oncle est encore directeur d'une école.",
+      "instruction": "Ajoute {ar|لَا يَزَالُ} à la phrase.",
+      "explain": "{ar|مُدِيرُ} devient {ar|مُدِيرَ} (accusatif) ; {ar|مَدْرَسَةٍ} reste au génitif."
+    },
+    {
+      "id": "medine-t2.l25.practice-4#7",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|مُدِيرَ مَدْرَسَةٍ}, pourquoi {ar|مُدِيرَ} a-t-il la fatha et {ar|مَدْرَسَةٍ} la kasra ?" },
+      "choices": [
+        {
+          "fr": "{ar|مُدِيرَ} est le prédicat (accusatif) et {ar|مَدْرَسَةٍ} le deuxième terme de l'annexion (génitif)"
+        },
+        { "fr": "Les deux mots sont au génitif" },
+        { "fr": "Les deux mots sont à l'accusatif" }
+      ],
+      "answer": 0,
+      "explain": "Le prédicat de {ar|لَا يَزَالُ} est à l'accusatif ; mais le deuxième terme d'une annexion est toujours au génitif."
+    },
+    {
+      "id": "medine-t2.l25.practice-4#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "الْجَوُّ بَارِدٌ.",
+      "answers": ["لَا يَزَالُ الْجَوُّ بَارِدًا.", "مَا زَالَ الْجَوُّ بَارِدًا."],
+      "fr": "Il fait encore froid.",
+      "instruction": "Ajoute {ar|لَا يَزَالُ} à la phrase.",
+      "explain": "{ar|الْجَوُّ} est masculin : {ar|لَا يَزَالُ}. Le prédicat est à l'accusatif : {ar|بَارِدًا}."
+    },
+    {
+      "id": "medine-t2.l25.practice-4#9",
+      "type": "fill_gap",
+      "sentence": "{0} الْمُدِيرَةُ جَالِسَةً فِي غُرْفَتِهَا.",
+      "fr": "La directrice est encore assise dans sa chambre.",
+      "gaps": [ { "answers": ["لَا تَزَالُ"] } ],
+      "options": ["لَا تَزَالُ", "لَا يَزَالُ"],
+      "explain": "{ar|الْمُدِيرَةُ} est une femme : {ar|لَا تَزَالُ}, avec {ar|تَ}."
+    },
+    {
+      "id": "medine-t2.l25.practice-4#10",
+      "type": "order",
+      "fr": "Le directeur est encore assis dans sa chambre.",
+      "answers": [
+        ["لَا", "يَزَالُ", "الْمُدِيرُ", "جَالِسًا", "فِي", "غُرْفَتِهِ"],
+        ["لَا", "يَزَالُ", "الْمُدِيرُ", "فِي", "غُرْفَتِهِ", "جَالِسًا"]
+      ],
+      "punctuation": ".",
+      "explain": "{ar|جَالِسًا} est le prédicat (accusatif) ; {ar|فِي غُرْفَتِهِ} dit où."
+    },
+    {
+      "id": "medine-t2.l25.practice-4#11",
+      "type": "typing",
+      "ask": "question",
+      "question": "هٰذِهِ السَّاعَةُ رَخِيصَةٌ.",
+      "answers": [
+        "لَا تَزَالُ هٰذِهِ السَّاعَةُ رَخِيصَةً.",
+        "مَا زَالَتْ هٰذِهِ السَّاعَةُ رَخِيصَةً.",
+        "لَا يَزَالُ هٰذِهِ السَّاعَةُ رَخِيصَةً.",
+        "مَا زَالَ هٰذِهِ السَّاعَةُ رَخِيصَةً."
+      ],
+      "fr": "Cette montre est encore bon marché.",
+      "instruction": "Ajoute {ar|لَا تَزَالُ} à la phrase.",
+      "explain": "{ar|السَّاعَةُ} est féminin : on dit normalement {ar|لَا تَزَالُ}. {ar|رَخِيصَةٌ} devient {ar|رَخِيصَةً}."
+    }
+  ]
+}

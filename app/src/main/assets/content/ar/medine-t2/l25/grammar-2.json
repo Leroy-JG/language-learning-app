@@ -1,0 +1,173 @@
+{
+  "id": "medine-t2.l25.grammar-2",
+  "type": "grammar",
+  "title": "Passé, présent et jussif",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t2.l25.grammar-2#1",
+      "type": "tip",
+      "title": "Les trois formes du professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le tableau du professeur donne ce verbe sous trois formes, avec trois sens : « être encore », « se poursuivre », « ne pas cesser ». Chacune est précédée d'une négation."
+        },
+        {
+          "type": "table",
+          "header": ["Forme", "Négation + verbe", "Sens"],
+          "rows": [
+            ["{ar|مَا زَالَ}", "{ar|مَا} + {ar|زَالَ} (passé)", "il est encore"],
+            ["{ar|لَا يَزَالُ}", "{ar|لَا} + {ar|يَزَالُ} (présent)", "il est encore, il ne cesse pas d'être"],
+            ["{ar|لَمْ يَزَلْ}", "{ar|لَمْ} + {ar|يَزَلْ} (jussif)", "il n'a pas cessé d'être"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Retiens la règle : en général, ce verbe s'emploie après une négation : {ar|مَا} (au passé), {ar|لَا} (au présent), {ar|لَمْ} (avec le jussif)."
+        },
+        {
+          "type": "note",
+          "text": "Il existe un autre verbe {ar|زَالَ}, dont le présent est {ar|يَزُولُ} (« disparaître »). Dans {ar|لَا يَزَالُ}, le {ar|ز} porte une fatha ({ar|يَزَالُ}), alors que {ar|يَزُولُ} a une damma."
+        }
+      ]
+    },
+    { "id": "medine-t2.l25.grammar-2#2", "type": "present", "item": "w:la-yazalu" },
+    { "id": "medine-t2.l25.grammar-2#3", "type": "present", "item": "w:lam-yazal" },
+    {
+      "id": "medine-t2.l25.grammar-2#4",
+      "type": "tip",
+      "title": "{ar|مَا زَالَ} ou {ar|لَا يَزَالُ} : même sens",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au passé comme au présent, la phrase se traduit « est encore ». Le présent s'accorde lui aussi avec le sujet : {ar|لَا يَزَالُ} (masculin), {ar|لَا تَزَالُ} (féminin)."
+        },
+        {
+          "type": "compare",
+          "title": "Du passé au présent",
+          "rows": [
+            {
+              "from": { "ar": "مَا زَالَ زَيْدٌ طَالِبًا", "fr": "Zayd est encore étudiant" },
+              "to": { "ar": "لَا يَزَالُ زَيْدٌ طَالِبًا", "fr": "Zayd est encore étudiant" },
+              "label": "même sens"
+            },
+            {
+              "from": { "ar": "مَا زَالَ الْجَوُّ حَارًّا", "fr": "Il fait encore chaud" },
+              "to": { "ar": "لَا يَزَالُ الْجَوُّ حَارًّا", "fr": "Il fait encore chaud" },
+              "label": "même sens"
+            },
+            {
+              "from": { "ar": "مَا زَالَتِ السَّيَّارَةُ جَدِيدَةً", "fr": "La voiture est encore neuve" },
+              "to": { "ar": "لَا تَزَالُ السَّيَّارَةُ جَدِيدَةً", "fr": "La voiture est encore neuve" },
+              "label": "même sens"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l25.grammar-2#5",
+      "type": "sort",
+      "categories": [ { "fr": "Il est encore…" }, { "fr": "Il n'est pas…" } ],
+      "cards": [
+        { "ar": "مَا زَالَ الْجَوُّ حَارًّا", "category": 0 },
+        { "ar": "لَيْسَ الْجَوُّ حَارًّا", "category": 1 },
+        { "ar": "لَا يَزَالُ زَيْدٌ طَالِبًا", "category": 0 },
+        { "ar": "لَيْسَ زَيْدٌ طَالِبًا", "category": 1 },
+        { "ar": "مَا زَالَتِ الْمَكْتَبَةُ مُغْلَقَةً", "category": 0 },
+        { "ar": "لَيْسَ الْبَابُ مَفْتُوحًا", "category": 1 }
+      ],
+      "instruction": "Que dit la phrase ?",
+      "explain": "Malgré leur négation, {ar|مَا زَالَ} et {ar|لَا يَزَالُ} disent « encore ». Seul {ar|لَيْسَ} nie vraiment."
+    },
+    {
+      "id": "medine-t2.l25.grammar-2#6",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|لَا يَزَالُ أَحْمَدُ مَرِيضًا}, Aḥmad n'est pas malade." },
+      "answer": false,
+      "explain": "Faux : {ar|لَا يَزَالُ} veut dire « il est encore ». Aḥmad est encore malade."
+    },
+    {
+      "id": "medine-t2.l25.grammar-2#7",
+      "type": "fill_gap",
+      "sentence": "{0} الْجَوُّ حَارًّا.",
+      "fr": "Il fait encore chaud.",
+      "gaps": [ { "answers": ["لَا يَزَالُ"] } ],
+      "options": ["لَا يَزَالُ", "لَا تَزَالُ"],
+      "explain": "{ar|الْجَوُّ} est masculin : {ar|لَا يَزَالُ}, avec {ar|يَ}."
+    },
+    {
+      "id": "medine-t2.l25.grammar-2#8",
+      "type": "fill_gap",
+      "sentence": "{0} الطَّالِبَةُ مَرِيضَةً.",
+      "fr": "L'étudiante est encore malade.",
+      "gaps": [ { "answers": ["لَا تَزَالُ"] } ],
+      "options": ["لَا تَزَالُ", "لَا يَزَالُ"],
+      "explain": "{ar|الطَّالِبَةُ} est une femme : {ar|لَا تَزَالُ}, avec {ar|تَ}."
+    },
+    {
+      "id": "medine-t2.l25.grammar-2#9",
+      "type": "spot",
+      "instruction": "Touche le prédicat de {ar|لَا تَزَالُ}.",
+      "words": ["لَا", "تَزَالُ", "الْمَكْتَبَةُ", "مُغْلَقَةً."],
+      "answers": [3],
+      "fr": "La bibliothèque est encore fermée.",
+      "explain": "Le prédicat est à l'accusatif : {ar|مُغْلَقَةً}. Le sujet {ar|الْمَكْتَبَةُ} reste au nominatif."
+    },
+    {
+      "id": "medine-t2.l25.grammar-2#10",
+      "type": "tip",
+      "title": "Un prédicat « préposition + nom » ne change pas",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Comme avec {ar|كَانَ}, un prédicat formé d'une préposition et de son nom est déjà au génitif : il ne change pas."
+        },
+        {
+          "type": "example",
+          "ar": "لَا يَزَالُ الْمُدِيرُ فِي غُرْفَتِهِ.",
+          "fr": "Le directeur est encore dans sa chambre."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l25.grammar-2#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Aḥmad est encore malade.",
+      "answers": ["لَا يَزَالُ أَحْمَدُ مَرِيضًا.", "مَا زَالَ أَحْمَدُ مَرِيضًا."],
+      "explain": "{ar|لَا يَزَالُ} + {ar|أَحْمَدُ} (nominatif) + {ar|مَرِيضًا} (accusatif)."
+    },
+    {
+      "id": "medine-t2.l25.grammar-2#12",
+      "type": "order",
+      "fr": "Le directeur est encore dans sa chambre.",
+      "answers": [["لَا", "يَزَالُ", "الْمُدِيرُ", "فِي", "غُرْفَتِهِ"]],
+      "punctuation": ".",
+      "explain": "{ar|فِي غُرْفَتِهِ} est le prédicat : il reste au génitif."
+    },
+    {
+      "id": "medine-t2.l25.grammar-2#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd n'a pas cessé d'être étudiant.",
+      "answers": ["لَمْ يَزَلْ زَيْدٌ طَالِبًا.", "مَا زَالَ زَيْدٌ طَالِبًا.", "لَا يَزَالُ زَيْدٌ طَالِبًا."],
+      "explain": "{ar|لَمْ} + {ar|يَزَلْ} (jussif, avec un sukūn) + le sujet + le prédicat à l'accusatif."
+    },
+    {
+      "id": "medine-t2.l25.grammar-2#14",
+      "type": "typing",
+      "ask": "audio",
+      "fr": "La voiture est encore neuve.",
+      "answers": [
+        "لَا تَزَالُ السَّيَّارَةُ جَدِيدَةً.",
+        "مَا زَالَتِ السَّيَّارَةُ جَدِيدَةً.",
+        "لَا يَزَالُ السَّيَّارَةُ جَدِيدَةً.",
+        "مَا زَالَ السَّيَّارَةُ جَدِيدَةً."
+      ],
+      "explain": "{ar|السَّيَّارَةُ} est féminin : on dit normalement {ar|لَا تَزَالُ} ou {ar|مَا زَالَتِ}."
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "id": "medine-t2.l25.dialogue-2",
+  "type": "dialogue",
+  "title": "À la bibliothèque",
+  "icon": "books",
+  "screens": [
+    {
+      "id": "medine-t2.l25.dialogue-2#1",
+      "type": "dialogue",
+      "title": "À la bibliothèque",
+      "intro": "Le professeur envoie ʿUthmān chercher la troisième partie de {ar|لِسَانُ الْعَرَبِ}. Pendant son absence, Hāshim pose une question sur le livre. Puis ʿUthmān revient, et le professeur parle à ʿAbbās.",
+      "speakers": {
+        "M": { "name": "Le professeur", "voice": "m1" },
+        "U": { "name": "ʿUthmān", "voice": "m2" },
+        "H": { "name": "Hāshim", "voice": "m2" },
+        "A": { "name": "ʿAbbās", "voice": "m2" }
+      },
+      "lines": [
+        {
+          "speaker": "M",
+          "ar": "يَا عُثْمَانُ، اِذْهَبْ إِلَى الْمَكْتَبَةِ وَهَاتِ الْجُزْءَ الثَّالِثَ مِنْ لِسَانِ الْعَرَبِ.",
+          "fr": "ʿUthmān, va à la bibliothèque et apporte la troisième partie de « Lisān al-ʿArab »."
+        },
+        {
+          "speaker": "H",
+          "ar": "يَا فَضِيلَةَ الشَّيْخِ، أَظُنُّ أَنَّ لِسَانَ الْعَرَبِ مُعْجَمٌ.",
+          "fr": "Éminence, je pense que « Lisān al-ʿArab » est un dictionnaire."
+        },
+        {
+          "speaker": "M",
+          "ar": "نَعَمْ. هُوَ مُعْجَمٌ كَبِيرٌ فِي عِشْرِينَ جُزْءًا.",
+          "fr": "Oui. C'est un grand dictionnaire en vingt parties."
+        },
+        { "speaker": "H", "ar": "لِمَنْ هُوَ يَا فَضِيلَةَ الشَّيْخِ؟", "fr": "À qui est-il, Éminence ?" },
+        { "speaker": "M", "ar": "هُوَ لِابْنِ مَنْظُورٍ.", "fr": "Il est d'Ibn Manẓūr." },
+        {
+          "speaker": "U",
+          "ar": "الْمَكْتَبَةُ مُغْلَقَةٌ الْآنَ يَا شَيْخُ. يَقُولُونَ إِنَّهَا كَانَتْ مَفْتُوحَةً إِلَى أَذَانِ الظُّهْرِ.",
+          "fr": "La bibliothèque est fermée maintenant, cheikh. On dit qu'elle était ouverte jusqu'à l'appel de la prière de midi."
+        },
+        {
+          "speaker": "M",
+          "ar": "يَا عَبَّاسُ، قُلْ لِأَخِيكَ الَّذِي يَدْرُسُ فِي السَّنَةِ الثَّانِيَةِ يَأْتِنِي غَدًا.",
+          "fr": "ʿAbbās, dis à ton frère, celui qui étudie en deuxième année, de venir me voir demain."
+        },
+        { "speaker": "A", "ar": "سَأَقُولُ لَهُ إِنْ شَاءَ اللَّهُ.", "fr": "Je le lui dirai, si Allah le veut." }
+      ]
+    },
+    {
+      "id": "medine-t2.l25.dialogue-2#2",
+      "type": "tip",
+      "title": "Des petites formes à repérer",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Dans le texte", "Sens", "À retenir"],
+          "rows": [
+            [
+              "{ar|اِذْهَبْ} … {ar|هَاتِ}",
+              "va ! … apporte !",
+              "deux impératifs ; au masculin singulier, {ar|هَاتِ} finit par une kasra (féminin {ar|هَاتِي}, pluriel {ar|هَاتُوا})"
+            ],
+            [
+              "{ar|أَظُنُّ أَنَّ لِسَانَ الْعَرَبِ مُعْجَمٌ}",
+              "je pense que « Lisān al-ʿArab » est un dictionnaire",
+              "après {ar|أَنَّ}, le sujet est à l'accusatif : {ar|لِسَانَ}"
+            ],
+            [
+              "{ar|لِابْنِ مَنْظُورٍ}",
+              "d'Ibn Manẓūr",
+              "après {ar|لِ}, l'alif de {ar|اِبْنٌ} disparaît ; {ar|مَنْظُورٍ} est au génitif, deuxième terme de l'annexion"
+            ],
+            [
+              "{ar|يَقُولُونَ إِنَّهَا كَانَتْ مَفْتُوحَةً}",
+              "on dit qu'elle était ouverte",
+              "{ar|كَانَتْ} est au féminin : son sujet est la bibliothèque ; le prédicat {ar|مَفْتُوحَةً} est à l'accusatif"
+            ],
+            [
+              "{ar|قُلْ لِأَخِيكَ} … {ar|يَأْتِنِي}",
+              "dis à ton frère … de venir me voir",
+              "{ar|قُلْ} est l'impératif de {ar|قَالَ} ; {ar|يَأْتِنِي} est le jussif de {ar|يَأْتِي} après un ordre (le {ar|ي} final tombe, puis vient le pronom {ar|نِي}, « me ») : rien n'est exigé"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l25.dialogue-2#3",
+      "type": "question",
+      "prompt": { "fr": "Que demande le professeur à ʿUthmān ?" },
+      "choices": [
+        { "fr": "D'apporter la troisième partie de {ar|لِسَانُ الْعَرَبِ}" },
+        { "fr": "De fermer la bibliothèque" },
+        { "fr": "D'appeler ʿAbbās" }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t2.l25.dialogue-2#1" },
+      "explain": "{ar|اِذْهَبْ إِلَى الْمَكْتَبَةِ وَهَاتِ الْجُزْءَ الثَّالِثَ} : « va à la bibliothèque et apporte la troisième partie »."
+    },
+    {
+      "id": "medine-t2.l25.dialogue-2#4",
+      "type": "true_false",
+      "statement": { "fr": "D'après le professeur, {ar|لِسَانُ الْعَرَبِ} est un petit livre." },
+      "answer": false,
+      "context": { "dialogue": "medine-t2.l25.dialogue-2#1" },
+      "explain": "Faux : {ar|هُوَ مُعْجَمٌ كَبِيرٌ فِي عِشْرِينَ جُزْءًا}, « c'est un grand dictionnaire en vingt parties »."
+    },
+    {
+      "id": "medine-t2.l25.dialogue-2#5",
+      "type": "question",
+      "prompt": { "fr": "À qui est {ar|لِسَانُ الْعَرَبِ} ?" },
+      "choices": [ { "fr": "À Ibn Manẓūr" }, { "fr": "À Hāshim" }, { "fr": "À ʿAbbās" } ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t2.l25.dialogue-2#1" },
+      "explain": "{ar|هُوَ لِابْنِ مَنْظُورٍ} : « il est d'Ibn Manẓūr »."
+    },
+    {
+      "id": "medine-t2.l25.dialogue-2#6",
+      "type": "true_false",
+      "statement": { "fr": "Quand ʿUthmān revient, la bibliothèque est ouverte." },
+      "answer": false,
+      "context": { "dialogue": "medine-t2.l25.dialogue-2#1" },
+      "explain": "Faux : {ar|الْمَكْتَبَةُ مُغْلَقَةٌ الْآنَ}. Elle était ouverte jusqu'à l'appel de la prière de midi."
+    },
+    {
+      "id": "medine-t2.l25.dialogue-2#7",
+      "type": "fill_gap",
+      "sentence": "الْمَكْتَبَةُ {0} الْآنَ.",
+      "fr": "La bibliothèque est fermée maintenant.",
+      "gaps": [ { "answers": ["مُغْلَقَةٌ"] } ],
+      "options": ["مُغْلَقَةٌ", "مَفْتُوحَةٌ"],
+      "context": { "dialogue": "medine-t2.l25.dialogue-2#1" },
+      "explain": "« Fermée » : {ar|مُغْلَقَةٌ}. {ar|مَفْتُوحَةٌ} voudrait dire « ouverte »."
+    },
+    {
+      "id": "medine-t2.l25.dialogue-2#8",
+      "type": "spot",
+      "instruction": "Touche le mot {ar|كَانَتْ}.",
+      "words": ["يَقُولُونَ", "إِنَّهَا", "كَانَتْ", "مَفْتُوحَةً", "إِلَى", "أَذَانِ", "الظُّهْرِ."],
+      "answers": [2],
+      "fr": "On dit qu'elle était ouverte jusqu'à l'appel de la prière de midi.",
+      "explain": "{ar|كَانَتْ} est le verbe : il est au féminin parce que son sujet, la bibliothèque, est féminin."
+    },
+    {
+      "id": "medine-t2.l25.dialogue-2#9",
+      "type": "order",
+      "fr": "Il est d'Ibn Manẓūr.",
+      "answers": [["هُوَ", "لِابْنِ", "مَنْظُورٍ"]],
+      "punctuation": ".",
+      "explain": "{ar|لِابْنِ} : {ar|لِ} + {ar|اِبْنٌ}, sans l'alif ; {ar|مَنْظُورٍ} est au génitif."
+    },
+    {
+      "id": "medine-t2.l25.dialogue-2#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je le lui dirai, si Allah le veut.",
+      "answers": ["سَأَقُولُ لَهُ إِنْ شَاءَ اللَّهُ."],
+      "explain": "{ar|سَأَقُولُ} : « je dirai » ({ar|سَ} + présent) ; {ar|لَهُ} : « à lui » ; {ar|إِنْ شَاءَ اللَّهُ} : « si Allah le veut »."
+    }
+  ]
+}
