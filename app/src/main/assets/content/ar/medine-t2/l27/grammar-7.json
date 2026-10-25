@@ -1,0 +1,105 @@
+{
+  "id": "medine-t2.l27.grammar-7",
+  "type": "grammar",
+  "title": "Il convient : {ar|يَنْبَغِي}",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t2.l27.grammar-7#1",
+      "type": "tip",
+      "title": "Il convient : {ar|يَنْبَغِي}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "{ar|يَنْبَغِي} veut dire « il convient », « on devrait ». Il est suivi de {ar|أَنْ} et d'un verbe au présent à l'**accusatif**."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "تَذْهَبُ إِلَى الْمَسْجِدِ", "fr": "tu vas à la mosquée" },
+              "to": { "ar": "يَنْبَغِي أَنْ تَذْهَبَ إِلَى الْمَسْجِدِ", "fr": "il convient que tu ailles à la mosquée" },
+              "label": "{ar|أَنْ} + l'accusatif"
+            }
+          ]
+        },
+        { "type": "paragraph", "text": "Pour dire **à qui** cela convient, on ajoute {ar|لِ} :" },
+        {
+          "type": "table",
+          "header": ["Arabe", "Sens"],
+          "rows": [
+            ["{ar|يَنْبَغِي لَكَ أَنْ تَنَامَ}", "il convient que tu dormes"],
+            [
+              "{ar|لَا يَنْبَغِي لِطَالِبٍ أَنْ يَغِيبَ كَثِيرًا}",
+              "il ne convient pas à un étudiant de s'absenter beaucoup"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|يَنْبَغِي} est plus doux que {ar|يَجِبُ} (« il faut ») : c'est plutôt un conseil. Dans cette construction ({ar|يَنْبَغِي} + {ar|أَنْ} + un verbe), il ne change pas : on le dit de la même façon pour tout le monde. Seul le verbe après {ar|أَنْ} s'accorde."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l27.grammar-7#2",
+      "type": "tip",
+      "title": "Comme il convient",
+      "blocks": [
+        { "type": "paragraph", "text": "{ar|كَمَا يَنْبَغِي} veut dire « comme il convient », « comme il faut »." },
+        { "type": "example", "ar": "اِفْعَلْ هٰذَا كَمَا يَنْبَغِي.", "fr": "Fais cela comme il convient." }
+      ]
+    },
+    {
+      "id": "medine-t2.l27.grammar-7#3",
+      "type": "fill_gap",
+      "sentence": "يَنْبَغِي {0} تَذْهَبَ إِلَى الْمَسْجِدِ.",
+      "fr": "Il convient que tu ailles à la mosquée.",
+      "gaps": [ { "answers": ["أَنْ"] } ],
+      "options": ["أَنْ", "لَنْ", "لَمْ"],
+      "explain": "{ar|يَنْبَغِي أَنْ} + le verbe à l'accusatif ({ar|تَذْهَبَ})."
+    },
+    {
+      "id": "medine-t2.l27.grammar-7#4",
+      "type": "spot",
+      "instruction": "Touche la particule qui suit {ar|يَنْبَغِي}.",
+      "words": ["يَنْبَغِي", "أَنْ", "تَذْهَبَ", "غَدًا."],
+      "answers": [1],
+      "fr": "Il convient que tu partes demain.",
+      "explain": "{ar|يَنْبَغِي} est suivi de {ar|أَنْ} et d'un verbe à l'accusatif."
+    },
+    {
+      "id": "medine-t2.l27.grammar-7#5",
+      "type": "true_false",
+      "statement": { "fr": "{ar|يَنْبَغِي} est plus doux que {ar|يَجِبُ}." },
+      "answer": true,
+      "explain": "Vrai : {ar|يَنْبَغِي} (« il convient ») est un conseil ; {ar|يَجِبُ} (« il faut ») est plus fort."
+    },
+    {
+      "id": "medine-t2.l27.grammar-7#6",
+      "type": "order",
+      "fr": "Il convient que tu dormes tôt.",
+      "answers": [["يَنْبَغِي", "أَنْ", "تَنَامَ", "مُبَكِّرًا"]],
+      "punctuation": ".",
+      "explain": "{ar|يَنْبَغِي} + {ar|أَنْ} + {ar|تَنَامَ} (le présent de {ar|نَامَ}, à l'accusatif, la voyelle longue reste)."
+    },
+    {
+      "id": "medine-t2.l27.grammar-7#7",
+      "type": "fill_gap",
+      "sentence": "لَا يَنْبَغِي {0} أَنْ يَنَامَ فِي الْفَصْلِ.",
+      "fr": "Il ne convient pas à l'étudiant de dormir en classe.",
+      "gaps": [ { "answers": ["لِلطَّالِبِ"] } ],
+      "options": ["لِلطَّالِبِ", "الطَّالِبُ", "فِي الطَّالِبِ"],
+      "explain": "On dit à qui cela convient avec {ar|لِ} + le nom au génitif : {ar|لِلطَّالِبِ}."
+    },
+    {
+      "id": "medine-t2.l27.grammar-7#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Il ne convient pas à l'étudiant de dormir en classe.",
+      "answers": ["لَا يَنْبَغِي لِلطَّالِبِ أَنْ يَنَامَ فِي الْفَصْلِ."],
+      "explain": "{ar|لَا يَنْبَغِي} + {ar|لِلطَّالِبِ} + {ar|أَنْ يَنَامَ}."
+    }
+  ]
+}

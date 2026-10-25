@@ -1,0 +1,120 @@
+{
+  "id": "medine-t2.l27.grammar-5",
+  "type": "grammar",
+  "title": "La voyelle de la première lettre",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t2.l27.grammar-5#1",
+      "type": "tip",
+      "title": "Quelle voyelle sur la première lettre ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur te fait écrire des formes courtes avec la voyelle de leur première lettre (exercice 34). Tout se devine d'après le **présent** :"
+        },
+        {
+          "type": "table",
+          "header": ["Groupe", "Présent", "« Je » au passé", "Impératif"],
+          "rows": [
+            ["le {ar|و}", "{ar|يَقُولُ}", "{ar|قُلْتُ}", "{ar|قُلْ}"],
+            ["le {ar|ي}", "{ar|يَبِيعُ}", "{ar|بِعْتُ}", "{ar|بِعْ}"],
+            ["l'alif", "{ar|يَنَامُ}", "{ar|نِمْتُ}", "{ar|نَمْ}"]
+          ]
+        },
+        {
+          "type": "table",
+          "header": ["Impératif", "Groupe", "Voyelle"],
+          "rows": [
+            ["{ar|قُلْ}, {ar|زُرْ}, {ar|ذُقْ}, {ar|قُمْ}, {ar|صُمْ}, {ar|كُنْ}", "le {ar|و}", "damma"],
+            ["{ar|بِعْ}, {ar|سِرْ}", "le {ar|ي}", "kasra"],
+            ["{ar|خَفْ}, {ar|نَمْ}", "l'alif", "fatha"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Résumé : au passé avec « je », damma pour le {ar|و}, kasra pour le {ar|ي} **et** pour l'alif. À l'impératif, damma pour le {ar|و}, kasra pour le {ar|ي}, fatha pour l'alif. C'est la règle générale."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l27.grammar-5#2",
+      "type": "sort",
+      "categories": [ { "fr": "une damma" }, { "fr": "une kasra" }, { "fr": "une fatha" } ],
+      "cards": [
+        { "ar": "تَقُومُ", "category": 0 },
+        { "ar": "تَزُورُ", "category": 0 },
+        { "ar": "تَبِيعُ", "category": 1 },
+        { "ar": "تَسِيرُ", "category": 1 },
+        { "ar": "تَنَامُ", "category": 2 },
+        { "ar": "تَخَافُ", "category": 2 }
+      ],
+      "instruction": "Quelle voyelle à l'impératif ?",
+      "explain": "{ar|قُمْ}, {ar|زُرْ} : damma. {ar|بِعْ}, {ar|سِرْ} : kasra. {ar|نَمْ}, {ar|خَفْ} : fatha."
+    },
+    {
+      "id": "medine-t2.l27.grammar-5#3",
+      "type": "question",
+      "prompt": {
+        "fr": "Quelle voyelle faut-il sur la première lettre de « j'ai eu peur » (le verbe {ar|خَافَ} avec {ar|تُ}) ?"
+      },
+      "choices": [ { "fr": "une damma" }, { "fr": "une kasra" }, { "fr": "une fatha" } ],
+      "answer": 1,
+      "explain": "{ar|خَافَ} est du groupe de l'alif (présent {ar|يَخَافُ}) : au passé avec « je », kasra : {ar|خِفْتُ}."
+    },
+    {
+      "id": "medine-t2.l27.grammar-5#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "يَخَافُ",
+      "answers": ["خِفْتُ"],
+      "fr": "J'ai eu peur.",
+      "instruction": "Écris la forme de « je » au passé, à partir de ce présent.",
+      "explain": "Groupe de l'alif : {ar|خَافَ} + {ar|تُ} → {ar|خِفْتُ} (kasra)."
+    },
+    {
+      "id": "medine-t2.l27.grammar-5#5",
+      "type": "question",
+      "prompt": { "fr": "Quelle voyelle faut-il sur la première lettre de l'impératif de {ar|خَافَ} (« aie peur ! ») ?" },
+      "choices": [ { "fr": "une damma" }, { "fr": "une kasra" }, { "fr": "une fatha" } ],
+      "answer": 2,
+      "explain": "Groupe de l'alif : à l'impératif, fatha : {ar|خَفْ}."
+    },
+    {
+      "id": "medine-t2.l27.grammar-5#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "يَذُوقُ",
+      "answers": ["ذُقْتُ"],
+      "fr": "J'ai goûté.",
+      "instruction": "Écris la forme de « je » au passé, à partir de ce présent.",
+      "explain": "Groupe du {ar|و} : {ar|ذَاقَ} + {ar|تُ} → {ar|ذُقْتُ} (damma)."
+    },
+    {
+      "id": "medine-t2.l27.grammar-5#7",
+      "type": "true_false",
+      "statement": { "fr": "À l'impératif, {ar|نَمْ} prend une fatha parce que {ar|نَامَ} est du groupe de l'alif." },
+      "answer": true,
+      "explain": "Vrai : groupe de l'alif (présent {ar|يَنَامُ}), fatha à l'impératif."
+    },
+    {
+      "id": "medine-t2.l27.grammar-5#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَصُومُ",
+      "answers": ["صُمْ"],
+      "fr": "Jeûne !",
+      "instruction": "Donne l'ordre à un homme, à partir de ce présent.",
+      "explain": "{ar|تَصُومُ} → {ar|تَصُمْ} → {ar|صُمْ} (damma)."
+    },
+    {
+      "id": "medine-t2.l27.grammar-5#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Dors tôt, mon frère !",
+      "answers": ["نَمْ مُبَكِّرًا يَا أَخِي.", "يَا أَخِي نَمْ مُبَكِّرًا."],
+      "explain": "{ar|نَمْ} : l'impératif de {ar|نَامَ}. {ar|مُبَكِّرًا} : « tôt »."
+    }
+  ]
+}

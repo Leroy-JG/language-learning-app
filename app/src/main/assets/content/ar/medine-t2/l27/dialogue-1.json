@@ -1,0 +1,122 @@
+{
+  "id": "medine-t2.l27.dialogue-1",
+  "type": "dialogue",
+  "title": "Khālid revient de Djeddah",
+  "icon": "airplane",
+  "screens": [
+    {
+      "id": "medine-t2.l27.dialogue-1#1",
+      "type": "dialogue",
+      "title": "Khālid revient de Djeddah",
+      "intro": "Le professeur interroge Khālid, qui vient d'arriver de Djeddah. Écoute les verbes creux : {ar|جِئْتَ}, {ar|جِئْتُ}, {ar|لَمْ يَجِئْ}, {ar|لَمْ يَكُنْ}.",
+      "speakers": { "T": { "name": "Le professeur", "voice": "m1" }, "K": { "name": "Khālid", "voice": "m2" } },
+      "lines": [
+        {
+          "speaker": "T",
+          "ar": "مَتَى جِئْتَ مِنْ جُدَّةَ يَا خَالِدُ؟",
+          "fr": "Quand es-tu venu de Djeddah, Khālid ?"
+        },
+        { "speaker": "K", "ar": "جِئْتُ أَمْسِ.", "fr": "Je suis venu hier." },
+        { "speaker": "T", "ar": "أَجَاءَ إِبْرَاهِيمُ مَعَكَ؟", "fr": "Ibrāhīm est-il venu avec toi ?" },
+        {
+          "speaker": "K",
+          "ar": "لَا. لَمْ يَجِئْ بَعْدُ. سَيَجِيءُ الْيَوْمَ أَوْ غَدًا إِنْ شَاءَ اللَّهُ.",
+          "fr": "Non. Il n'est pas encore venu. Il viendra aujourd'hui ou demain, si Allah le veut."
+        },
+        { "speaker": "T", "ar": "أَزُرْتَ السَّفِيرَ؟", "fr": "As-tu rendu visite à l'ambassadeur ?" },
+        {
+          "speaker": "K",
+          "ar": "ذَهَبْتُ إِلَى مَكْتَبِهِ وَلَمْ أَجِدْهُ. سَمِعْتُ أَنَّهُ لَمْ يَكُنْ فِي جُدَّةَ ذٰلِكَ الْيَوْمَ.",
+          "fr": "Je suis allé à son bureau et je ne l'ai pas trouvé. J'ai entendu dire qu'il n'était pas à Djeddah ce jour-là."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l27.dialogue-1#2",
+      "type": "tip",
+      "title": "Des verbes creux à repérer",
+      "blocks": [
+        { "type": "paragraph", "text": "Retrouve le verbe de base derrière chaque forme." },
+        {
+          "type": "table",
+          "header": ["Dans le texte", "Sens", "Le verbe"],
+          "rows": [
+            [
+              "{ar|جِئْتَ}",
+              "tu es venu",
+              "{ar|جَاءَ} + {ar|تَ} : l'alif tombe, la hamza s'écrit sur le {ar|ي} après la kasra"
+            ],
+            ["{ar|جِئْتُ}", "je suis venu", "{ar|جَاءَ} + {ar|تُ}"],
+            ["{ar|لَمْ يَجِئْ}", "il n'est pas venu", "jussif de {ar|يَجِيءُ} : la voyelle longue tombe"],
+            ["{ar|سَيَجِيءُ}", "il viendra", "futur : {ar|سَ} + {ar|يَجِيءُ}"],
+            ["{ar|أَزُرْتَ}", "as-tu rendu visite ?", "{ar|أَ} (la question) + {ar|زَارَ} + {ar|تَ}"],
+            ["{ar|لَمْ يَكُنْ}", "il n'était pas", "jussif de {ar|يَكُونُ} (le verbe {ar|كَانَ})"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|بَعْدُ} tout seul, à la fin d'une phrase, avec la damma, veut dire « encore, pour l'instant » : {ar|لَمْ يَجِئْ بَعْدُ} (« il n'est pas encore venu »)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l27.dialogue-1#3",
+      "type": "question",
+      "prompt": { "fr": "Quand Khālid est-il arrivé de Djeddah ?" },
+      "choices": [ { "fr": "Hier" }, { "fr": "Aujourd'hui" }, { "fr": "Il y a deux jours" } ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t2.l27.dialogue-1#1" }
+    },
+    {
+      "id": "medine-t2.l27.dialogue-1#4",
+      "type": "question",
+      "prompt": { "fr": "Ibrāhīm est-il déjà arrivé ?" },
+      "choices": [ { "fr": "Oui, il est venu avec Khālid" }, { "fr": "Non, pas encore" }, { "fr": "On ne sait pas" } ],
+      "answer": 1,
+      "context": { "dialogue": "medine-t2.l27.dialogue-1#1" },
+      "explain": "Khālid dit : {ar|لَمْ يَجِئْ بَعْدُ}, « il n'est pas encore venu »."
+    },
+    {
+      "id": "medine-t2.l27.dialogue-1#5",
+      "type": "true_false",
+      "statement": { "fr": "Khālid a trouvé l'ambassadeur à son bureau." },
+      "answer": false,
+      "context": { "dialogue": "medine-t2.l27.dialogue-1#1" },
+      "explain": "Faux : Khālid dit {ar|وَلَمْ أَجِدْهُ} (« et je ne l'ai pas trouvé »)."
+    },
+    {
+      "id": "medine-t2.l27.dialogue-1#6",
+      "type": "spot",
+      "instruction": "Touche le verbe creux qui a perdu sa voyelle longue.",
+      "words": ["سَمِعْتُ", "أَنَّهُ", "لَمْ", "يَكُنْ", "فِي", "جُدَّةَ"],
+      "answers": [3],
+      "fr": "J'ai entendu qu'il n'était pas à Djeddah.",
+      "explain": "{ar|يَكُنْ} : le jussif de {ar|يَكُونُ}, le {ar|و} est tombé après {ar|لَمْ}."
+    },
+    {
+      "id": "medine-t2.l27.dialogue-1#7",
+      "type": "order",
+      "fr": "Je suis venu hier.",
+      "answers": [["جِئْتُ", "أَمْسِ"], ["أَمْسِ", "جِئْتُ"]],
+      "punctuation": ".",
+      "explain": "{ar|جِئْتُ} : {ar|جَاءَ} + {ar|تُ}, avec « hier » {ar|أَمْسِ}."
+    },
+    {
+      "id": "medine-t2.l27.dialogue-1#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Quand es-tu venu, Khālid ?",
+      "answers": ["مَتَى جِئْتَ يَا خَالِدُ؟"],
+      "explain": "{ar|مَتَى} + {ar|جِئْتَ} (« tu », à un homme) + l'appel {ar|يَا خَالِدُ}."
+    },
+    {
+      "id": "medine-t2.l27.dialogue-1#9",
+      "type": "typing",
+      "ask": "audio",
+      "fr": "Il n'est pas encore venu.",
+      "answers": ["لَمْ يَجِئْ بَعْدُ."],
+      "explain": "{ar|لَمْ} + le jussif {ar|يَجِئْ} + {ar|بَعْدُ} (« encore »)."
+    }
+  ]
+}

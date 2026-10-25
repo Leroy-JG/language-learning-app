@@ -1,0 +1,123 @@
+{
+  "id": "medine-t2.l27.practice-8",
+  "type": "grammar",
+  "title": "Exercice 11 : les réponses (7 à 11)",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t2.l27.practice-8#1",
+      "type": "tip",
+      "title": "Exercice 11 : les cinq dernières questions",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Question", "Sens", "Réponse"],
+          "rows": [
+            ["{ar|أَقُلْتَ هٰكَذَا يَا عُمَرُ؟}", "As-tu dit cela, ʿUmar ?", "{ar|لَمْ أَقُلْ هٰكَذَا}"],
+            [
+              "{ar|أَعَادَ أَخُوكِ مِنَ الرِّيَاضِ يَا سَلْمَى؟}",
+              "Ton frère est-il revenu de Riyad, Salmā ?",
+              "{ar|لَمْ يَعُدْ}"
+            ],
+            [
+              "{ar|أَطُفْتَ بِالْكَعْبَةِ يَا أَخِي؟}",
+              "As-tu fait le tour de la Kaaba, mon frère ?",
+              "{ar|لَمْ أَطُفْ بِالْكَعْبَةِ}"
+            ],
+            [
+              "{ar|أَكُنْتَ مَرِيضًا فِي الْأُسْبُوعِ الْمَاضِي؟}",
+              "Étais-tu malade la semaine dernière ?",
+              "{ar|لَمْ أَكُنْ مَرِيضًا}"
+            ],
+            ["{ar|أَمَاتَ الْكَلْبُ؟}", "Le chien est-il mort ?", "{ar|لَمْ يَمُتْ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Devant l'article {ar|الْ}, le verbe au jussif prend une kasra : {ar|لَمْ يَمُتِ الْكَلْبُ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l27.practice-8#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَقُلْتَ هٰكَذَا يَا عُمَرُ؟",
+      "answers": ["لَمْ أَقُلْ هٰكَذَا.", "لَا، لَمْ أَقُلْ هٰكَذَا.", "لَمْ أَقُلْ.", "لَا، لَمْ أَقُلْ."],
+      "fr": "As-tu dit cela, ʿUmar ?",
+      "instruction": "Réponds par la négative avec {ar|لَمْ}.",
+      "explain": "{ar|قَالَ} → {ar|لَمْ أَقُلْ} (« je »)."
+    },
+    {
+      "id": "medine-t2.l27.practice-8#3",
+      "type": "fill_gap",
+      "sentence": "أَعَادَ أَخُوكِ مِنَ الرِّيَاضِ يَا سَلْمَى؟ لَا، {0}.",
+      "fr": "Ton frère est-il revenu de Riyad, Salmā ? – Non, il n'est pas revenu.",
+      "gaps": [ { "answers": ["لَمْ يَعُدْ"] } ],
+      "options": ["لَمْ يَعُدْ", "لَمْ أَعُدْ", "لَمْ تَعُدْ"],
+      "explain": "On parle de son frère : « il » → {ar|لَمْ يَعُدْ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-8#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَطُفْتَ بِالْكَعْبَةِ يَا أَخِي؟",
+      "answers": ["لَمْ أَطُفْ بِالْكَعْبَةِ.", "لَا، لَمْ أَطُفْ بِالْكَعْبَةِ.", "لَمْ أَطُفْ.", "لَا، لَمْ أَطُفْ."],
+      "fr": "As-tu fait le tour de la Kaaba, mon frère ?",
+      "instruction": "Réponds par la négative avec {ar|لَمْ}.",
+      "explain": "{ar|طَافَ} → {ar|لَمْ أَطُفْ} (« je »)."
+    },
+    {
+      "id": "medine-t2.l27.practice-8#5",
+      "type": "fill_gap",
+      "sentence": "أَكُنْتَ مَرِيضًا فِي الْأُسْبُوعِ الْمَاضِي؟ لَا، {0} مَرِيضًا.",
+      "fr": "Étais-tu malade la semaine dernière ? – Non, je n'étais pas malade.",
+      "gaps": [ { "answers": ["لَمْ أَكُنْ"] } ],
+      "options": ["لَمْ أَكُنْ", "لَمْ يَكُنْ", "لَمْ نَكُنْ"],
+      "explain": "Celui qui répond parle de lui : « je » → {ar|لَمْ أَكُنْ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-8#6",
+      "type": "spot",
+      "instruction": "Touche le verbe creux raccourci.",
+      "words": ["لَمْ", "يَعُدْ", "أَخُوكِ", "مِنَ", "الرِّيَاضِ."],
+      "answers": [1],
+      "fr": "Ton frère n'est pas revenu de Riyad.",
+      "explain": "{ar|يَعُدْ} : le jussif de {ar|يَعُودُ}, le {ar|و} est tombé."
+    },
+    {
+      "id": "medine-t2.l27.practice-8#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَمَاتَ الْكَلْبُ؟",
+      "answers": ["لَمْ يَمُتْ.", "لَا، لَمْ يَمُتْ.", "لَمْ يَمُتِ الْكَلْبُ.", "لَا، لَمْ يَمُتِ الْكَلْبُ."],
+      "fr": "Le chien est-il mort ?",
+      "instruction": "Réponds par la négative avec {ar|لَمْ}.",
+      "explain": "{ar|مَاتَ} → {ar|لَمْ يَمُتْ} : le {ar|و} tombe."
+    },
+    {
+      "id": "medine-t2.l27.practice-8#8",
+      "type": "order",
+      "fr": "Je n'ai pas fait le tour de la Kaaba.",
+      "answers": [["لَمْ", "أَطُفْ", "بِالْكَعْبَةِ"]],
+      "punctuation": ".",
+      "explain": "{ar|لَمْ أَطُفْ} + {ar|بِالْكَعْبَةِ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-8#9",
+      "type": "true_false",
+      "statement": { "fr": "La réponse correcte à « Le chien est-il mort ? » est {ar|لَمْ يَمُوتْ}." },
+      "answer": false,
+      "explain": "Faux : le {ar|و} tombe, {ar|لَمْ يَمُتْ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-8#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le chien n'est pas mort.",
+      "answers": ["لَمْ يَمُتِ الْكَلْبُ.", "الْكَلْبُ لَمْ يَمُتْ."],
+      "explain": "Devant {ar|الْكَلْبُ}, le verbe prend une kasra : {ar|لَمْ يَمُتِ الْكَلْبُ}."
+    }
+  ]
+}

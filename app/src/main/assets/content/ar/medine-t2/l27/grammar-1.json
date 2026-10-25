@@ -1,0 +1,125 @@
+{
+  "id": "medine-t2.l27.grammar-1",
+  "type": "grammar",
+  "title": "Le verbe creux",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t2.l27.grammar-1#1",
+      "type": "tip",
+      "title": "Le verbe creux et ses trois groupes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans un verbe creux ({ar|الْفِعْلُ الْأَجْوَفُ}), la 2ᵉ lettre de la racine est défectueuse. Au passé, on voit un **alif long** au milieu : {ar|قَالَ}, {ar|سَارَ}, {ar|نَامَ}. Cet alif remplace un {ar|و} ou un {ar|ي} de la racine."
+        },
+        {
+          "type": "paragraph",
+          "text": "Pour savoir **lequel**, et comment conjuguer le verbe, regarde son **présent**. Il y a trois groupes :"
+        },
+        {
+          "type": "table",
+          "header": ["Le présent a…", "Passé", "Présent", "Sens"],
+          "rows": [
+            ["un {ar|و} ({ar|◌ُو})", "{ar|قَالَ}", "{ar|يَقُولُ}", "dire"],
+            ["un {ar|ي} ({ar|◌ِي})", "{ar|سَارَ}", "{ar|يَسِيرُ}", "avancer"],
+            ["un alif ({ar|◌َا})", "{ar|نَامَ}", "{ar|يَنَامُ}", "dormir"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans ce cours, le professeur ne donne pas de nom à ces trois groupes. Dans l'app, on les appelle « le groupe du {ar|و} », « le groupe du {ar|ي} » et « le groupe de l'alif »."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l27.grammar-1#2",
+      "type": "sort",
+      "categories": [ { "fr": "présent en {ar|◌ُو}" }, { "fr": "présent en {ar|◌ِي}" }, { "fr": "présent en {ar|◌َا}" } ],
+      "cards": [
+        { "ar": "يَقُولُ", "category": 0 },
+        { "ar": "يَزُورُ", "category": 0 },
+        { "ar": "يَقُومُ", "category": 0 },
+        { "ar": "يَسِيرُ", "category": 1 },
+        { "ar": "يَغِيبُ", "category": 1 },
+        { "ar": "يَنَامُ", "category": 2 },
+        { "ar": "يَكَادُ", "category": 2 }
+      ],
+      "instruction": "Dans quel groupe est ce verbe ?",
+      "explain": "Le groupe se lit sur le présent : {ar|يَقُولُ}, {ar|يَزُورُ}, {ar|يَقُومُ} ont un {ar|و} ; {ar|يَسِيرُ}, {ar|يَغِيبُ} ont un {ar|ي} ; {ar|يَنَامُ}, {ar|يَكَادُ} ont un alif."
+    },
+    {
+      "id": "medine-t2.l27.grammar-1#3",
+      "type": "tip",
+      "title": "Les verbes du professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Voici les verbes que le professeur donne en exemple (exercice 2 du livre). Certains te sont déjà connus ; tu apprendras les autres dans les activités suivantes."
+        },
+        {
+          "type": "table",
+          "header": ["Groupe", "Passé → présent"],
+          "rows": [
+            [
+              "groupe du {ar|و}",
+              "{ar|قَالَ} → {ar|يَقُولُ} ; {ar|كَانَ} → {ar|يَكُونُ} ; {ar|زَارَ} → {ar|يَزُورُ} ; {ar|قَامَ} → {ar|يَقُومُ} ; {ar|ذَاقَ} → {ar|يَذُوقُ} ; {ar|طَافَ} → {ar|يَطُوفُ} ; {ar|صَامَ} → {ar|يَصُومُ} ; {ar|دَارَ} → {ar|يَدُورُ} ; {ar|تَابَ} → {ar|يَتُوبُ} ; {ar|بَالَ} → {ar|يَبُولُ}"
+            ],
+            [
+              "groupe du {ar|ي}",
+              "{ar|جَاءَ} → {ar|يَجِيءُ} ; {ar|بَاعَ} → {ar|يَبِيعُ} ; {ar|سَارَ} → {ar|يَسِيرُ} ; {ar|عَاشَ} → {ar|يَعِيشُ} ; {ar|كَالَ} → {ar|يَكِيلُ}"
+            ],
+            [
+              "groupe de l'alif",
+              "{ar|نَامَ} → {ar|يَنَامُ} ; {ar|خَافَ} → {ar|يَخَافُ} ; {ar|كَادَ} → {ar|يَكَادُ} ; {ar|مَا زَالَ} → {ar|لَا يَزَالُ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "culture",
+          "text": "Pourquoi le groupe de l'alif ? Les verbes de ce groupe avaient à l'origine une kasra sur leur 2ᵉ lettre ({ar|نَامَ} vient de {ar|نَوِمَ}, {ar|خَافَ} de {ar|خَوِفَ}) ; au présent, la lettre défectueuse s'est changée en alif."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l27.grammar-1#4",
+      "type": "question",
+      "prompt": { "fr": "Quelle lettre se cache derrière l'alif de {ar|سَارَ} ?" },
+      "choices": [ { "fr": "Un {ar|ي}" }, { "fr": "Un {ar|و}" }, { "fr": "Rien : c'est un vrai alif de la racine" } ],
+      "answer": 0,
+      "explain": "Pour {ar|سَارَ} (« avancer »), le présent est {ar|يَسِيرُ} : le {ar|ي} se montre. L'alif du passé le cache."
+    },
+    {
+      "id": "medine-t2.l27.grammar-1#5",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:qala", "w:jaa", "w:sara", "w:nama"]
+    },
+    {
+      "id": "medine-t2.l27.grammar-1#6",
+      "type": "fill_gap",
+      "sentence": "كُلَّ يَوْمٍ {0} أَخِي مِنَ النَّوْمِ فِي السَّاعَةِ السَّادِسَةِ.",
+      "fr": "Chaque jour, mon frère se lève du sommeil à six heures.",
+      "gaps": [ { "answers": ["يَقُومُ"] } ],
+      "options": ["يَقُومُ", "يَقُولُ", "يَنَامُ"],
+      "explain": "« Se lever du sommeil » : {ar|يَقُومُ} (le présent de {ar|قَامَ}). {ar|يَقُولُ} voudrait dire « il dit »."
+    },
+    {
+      "id": "medine-t2.l27.grammar-1#7",
+      "type": "true_false",
+      "statement": { "fr": "Le {ar|ي} de {ar|يَسِيرُ} fait partie de la racine du verbe {ar|سَارَ}." },
+      "answer": true,
+      "explain": "Vrai : la racine de {ar|سَارَ} est {ar|س ي ر}. L'alif du passé cache ce {ar|ي}, que le présent montre."
+    },
+    {
+      "id": "medine-t2.l27.grammar-1#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Il dort tôt.",
+      "answers": ["يَنَامُ مُبَكِّرًا.", "هُوَ يَنَامُ مُبَكِّرًا."],
+      "explain": "{ar|يَنَامُ} : le présent de {ar|نَامَ}. {ar|مُبَكِّرًا} : « tôt »."
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "id": "medine-t2.l27.practice-17",
+  "type": "grammar",
+  "title": "Exercices 33 et 34 : dormir, craindre et la voyelle",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t2.l27.practice-17#1",
+      "type": "tip",
+      "title": "Exercice 33 : lis les cinq phrases",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Phrase", "Sens"],
+          "rows": [
+            ["{ar|نَامَ زُمَلَائِي وَلَمْ أَنَمْ.}", "Mes camarades ont dormi et moi je n'ai pas dormi."],
+            ["{ar|لَا تَنَمْ فِي الْفَصْلِ يَا أَحْمَدُ.}", "Ne dors pas en classe, Aḥmad."],
+            ["{ar|خَفْ رَبَّكَ.}", "Crains ton Seigneur."],
+            ["{ar|لَا تَخَفْ. سَيَكُونُ الِامْتِحَانُ سَهْلًا.}", "N'aie pas peur. L'examen sera facile."],
+            [
+              "{ar|يَا عُثْمَانُ، أَنْتَ نَعْسَانُ. أَلَمْ تَنَمْ بِاللَّيْلِ؟} – {ar|بَلَى، نِمْتُ. وَلَكِنْ نِمْتُ سَاعَةً فَقَطْ.}",
+              "ʿUthmān, tu as sommeil. N'as-tu pas dormi la nuit ? – Si, j'ai dormi. Mais je n'ai dormi qu'une heure."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l27.practice-17#2",
+      "type": "fill_gap",
+      "sentence": "{0} فِي الْفَصْلِ يَا أَحْمَدُ.",
+      "fr": "Ne dors pas en classe, Aḥmad.",
+      "gaps": [ { "answers": ["لَا تَنَمْ"] } ],
+      "options": ["لَا تَنَمْ", "لَا تَنَامُ", "لَا تَنَامِي"],
+      "explain": "Une interdiction à un homme : {ar|لَا تَنَمْ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-17#3",
+      "type": "fill_gap",
+      "sentence": "{0} رَبَّكَ.",
+      "fr": "Crains ton Seigneur.",
+      "gaps": [ { "answers": ["خَفْ"] } ],
+      "options": ["خَفْ", "خَافَ", "يَخَافُ"],
+      "explain": "Un ordre : l'impératif {ar|خَفْ}, avec une fatha (groupe de l'alif)."
+    },
+    {
+      "id": "medine-t2.l27.practice-17#4",
+      "type": "spot",
+      "instruction": "Touche les deux formes de « je ».",
+      "words": ["بَلَى،", "نِمْتُ.", "وَلَكِنْ", "نِمْتُ", "سَاعَةً", "فَقَطْ."],
+      "answers": [1, 3],
+      "fr": "Si, j'ai dormi. Mais je n'ai dormi qu'une heure.",
+      "explain": "{ar|نِمْتُ} : {ar|نَامَ} + {ar|تُ}, deux fois."
+    },
+    {
+      "id": "medine-t2.l27.practice-17#5",
+      "type": "fill_gap",
+      "sentence": "لَا {0}. سَيَكُونُ الِامْتِحَانُ سَهْلًا.",
+      "fr": "N'aie pas peur. L'examen sera facile.",
+      "gaps": [ { "answers": ["تَخَفْ"] } ],
+      "options": ["تَخَفْ", "تَخَافُ", "تَخَافِي"],
+      "explain": "{ar|لَا} de l'interdiction + le jussif {ar|تَخَفْ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-17#6",
+      "type": "tip",
+      "title": "Exercice 34 : la voyelle de la première lettre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne dix formes courtes et demande de mettre la voyelle de la première lettre : {ar|قُلْ}, {ar|بِعْ}, {ar|زُرْ}, {ar|ذُقْ}, {ar|خَفْ}, {ar|قُمْ}, {ar|نَمْ}, {ar|صُمْ}, {ar|سِرْ}, {ar|كُنْ}. Rappel :"
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "« Tu » au passé", "« Je » au passé", "Impératif"],
+          "rows": [
+            ["{ar|قَالَ}", "{ar|قُلْتَ}", "{ar|قُلْتُ}", "{ar|قُلْ}"],
+            ["{ar|بَاعَ}", "{ar|بِعْتَ}", "{ar|بِعْتُ}", "{ar|بِعْ}"],
+            ["{ar|نَامَ}", "{ar|نِمْتَ}", "{ar|نِمْتُ}", "{ar|نَمْ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l27.practice-17#7",
+      "type": "sort",
+      "categories": [ { "fr": "groupe du {ar|و}" }, { "fr": "groupe du {ar|ي}" }, { "fr": "groupe de l'alif" } ],
+      "cards": [
+        { "ar": "قُلْ", "category": 0 },
+        { "ar": "زُرْ", "category": 0 },
+        { "ar": "بِعْ", "category": 1 },
+        { "ar": "سِرْ", "category": 1 },
+        { "ar": "نَمْ", "category": 2 },
+        { "ar": "خَفْ", "category": 2 }
+      ],
+      "instruction": "De quel groupe vient cette forme courte ?",
+      "explain": "{ar|قُلْ} et {ar|زُرْ} viennent de {ar|قَالَ} et {ar|زَارَ} (présents {ar|يَقُولُ}, {ar|يَزُورُ}) ; {ar|بِعْ} et {ar|سِرْ} de {ar|بَاعَ} et {ar|سَارَ} ({ar|يَبِيعُ}, {ar|يَسِيرُ}) ; {ar|نَمْ} et {ar|خَفْ} de {ar|نَامَ} et {ar|خَافَ} ({ar|يَنَامُ}, {ar|يَخَافُ})."
+    },
+    {
+      "id": "medine-t2.l27.practice-17#8",
+      "type": "question",
+      "prompt": { "fr": "Quelle voyelle sur la première lettre de l'impératif de {ar|ذَاقَ} (« goûte ! ») ?" },
+      "choices": [ { "fr": "une damma" }, { "fr": "une kasra" }, { "fr": "une fatha" } ],
+      "answer": 0,
+      "explain": "Groupe du {ar|و} (présent {ar|يَذُوقُ}) : {ar|ذُقْ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-17#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "يَبِيعُ",
+      "answers": ["بِعْتُ"],
+      "fr": "J'ai vendu.",
+      "instruction": "Écris la forme de « je » au passé, à partir de ce présent.",
+      "explain": "Groupe du {ar|ي} : {ar|بَاعَ} + {ar|تُ} → {ar|بِعْتُ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-17#10",
+      "type": "question",
+      "prompt": { "fr": "Quelle voyelle sur la première lettre de l'impératif de {ar|نَامَ} (« dors ! ») ?" },
+      "choices": [ { "fr": "une fatha" }, { "fr": "une kasra" }, { "fr": "une damma" } ],
+      "answer": 0,
+      "explain": "Groupe de l'alif : {ar|نَمْ}, avec une fatha."
+    },
+    {
+      "id": "medine-t2.l27.practice-17#11",
+      "type": "typing",
+      "ask": "question",
+      "question": "يَقُولُ",
+      "answers": ["قُلْتُ"],
+      "fr": "J'ai dit.",
+      "instruction": "Écris la forme de « je » au passé, à partir de ce présent.",
+      "explain": "Groupe du {ar|و} : {ar|قَالَ} + {ar|تُ} → {ar|قُلْتُ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-17#12",
+      "type": "order",
+      "fr": "Crains ton Seigneur.",
+      "answers": [["خَفْ", "رَبَّكَ"]],
+      "punctuation": ".",
+      "explain": "{ar|خَفْ} : l'impératif de {ar|خَافَ}, avec une fatha."
+    },
+    {
+      "id": "medine-t2.l27.practice-17#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ne dors pas en classe, Aḥmad.",
+      "answers": ["لَا تَنَمْ فِي الْفَصْلِ يَا أَحْمَدُ."],
+      "explain": "{ar|لَا تَنَمْ} : l'alif est tombé."
+    },
+    {
+      "id": "medine-t2.l27.practice-17#14",
+      "type": "typing",
+      "ask": "audio",
+      "fr": "Mes camarades ont dormi et moi je n'ai pas dormi.",
+      "answers": ["نَامَ زُمَلَائِي وَلَمْ أَنَمْ."],
+      "explain": "{ar|نَامَ} (l'alif reste) et {ar|لَمْ أَنَمْ} (l'alif tombe)."
+    }
+  ]
+}

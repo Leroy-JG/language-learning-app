@@ -1,0 +1,139 @@
+{
+  "id": "medine-t2.l27.practice-7",
+  "type": "grammar",
+  "title": "Exercice 11 : les réponses (1 à 6)",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t2.l27.practice-7#1",
+      "type": "tip",
+      "title": "Exercice 11 : réponds par la négative avec {ar|لَمْ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Les questions sont posées à « tu » ; la réponse est à « je », comme au chapitre 21. Tu peux répondre avec ou sans {ar|لَا} au début."
+        },
+        {
+          "type": "table",
+          "header": ["Question", "Sens", "Réponse"],
+          "rows": [
+            [
+              "{ar|أَزُرْتَ الْمُدِيرَ يَا عَلِيُّ؟}",
+              "As-tu rendu visite au directeur, ʿAlī ?",
+              "{ar|لَمْ أَزُرْهُ}"
+            ],
+            ["{ar|أَقَامَ أَخُوكَ مِنَ النَّوْمِ؟}", "Ton frère s'est-il levé ?", "{ar|لَمْ يَقُمْ}"],
+            [
+              "{ar|أَبَالَ الطِّفْلُ فِي قَمِيصِكَ؟}",
+              "L'enfant a-t-il uriné sur ta chemise ?",
+              "{ar|لَمْ يَبُلْ فِي قَمِيصِي}"
+            ],
+            ["{ar|أَصُمْتِ أَمْسِ يَا عَائِشَةُ؟}", "As-tu jeûné hier, ʿĀʾisha ?", "{ar|لَمْ أَصُمْ أَمْسِ}"],
+            [
+              "{ar|أَكُنْتَ فِي الْفَصْلِ فِي الْحِصَّةِ الْأُولَى؟}",
+              "Étais-tu en classe à la première séance ?",
+              "{ar|لَمْ أَكُنْ فِي الْفَصْلِ}"
+            ],
+            ["{ar|أَذُقْتِ هٰذَا الطَّعَامَ يَا أُمِّي؟}", "As-tu goûté ce plat, maman ?", "{ar|لَمْ أَذُقْهُ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le pronom change entre la question et la réponse : {ar|قَمِيصِكَ} (« ta chemise ») devient {ar|قَمِيصِي} (« ma chemise »)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l27.practice-7#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَزُرْتَ الْمُدِيرَ يَا عَلِيُّ؟",
+      "answers": ["لَمْ أَزُرْهُ.", "لَا، لَمْ أَزُرْهُ.", "لَمْ أَزُرِ الْمُدِيرَ.", "لَا، لَمْ أَزُرِ الْمُدِيرَ."],
+      "fr": "As-tu rendu visite au directeur, ʿAlī ?",
+      "instruction": "Réponds par la négative avec {ar|لَمْ}, à la 1ʳᵉ personne.",
+      "explain": "{ar|لَمْ أَزُرْهُ} : {ar|لَمْ} + {ar|أَزُرْ} (« je ») + {ar|هُ} (« lui »)."
+    },
+    {
+      "id": "medine-t2.l27.practice-7#3",
+      "type": "fill_gap",
+      "sentence": "أَقَامَ أَخُوكَ مِنَ النَّوْمِ؟ لَا، {0}.",
+      "fr": "Ton frère s'est-il levé ? – Non, il ne s'est pas levé.",
+      "gaps": [ { "answers": ["لَمْ يَقُمْ"] } ],
+      "options": ["لَمْ يَقُمْ", "لَمْ أَقُمْ", "لَمْ تَقُمْ"],
+      "explain": "On parle de ton frère : « il » → {ar|لَمْ يَقُمْ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-7#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَبَالَ الطِّفْلُ فِي قَمِيصِكَ؟",
+      "answers": ["لَمْ يَبُلْ فِي قَمِيصِي.", "لَا، لَمْ يَبُلْ فِي قَمِيصِي.", "لَمْ يَبُلْ.", "لَا، لَمْ يَبُلْ."],
+      "fr": "L'enfant a-t-il uriné sur ta chemise ?",
+      "instruction": "Réponds par la négative avec {ar|لَمْ}.",
+      "explain": "{ar|قَمِيصِكَ} (« ta chemise ») devient {ar|قَمِيصِي} (« ma chemise »)."
+    },
+    {
+      "id": "medine-t2.l27.practice-7#5",
+      "type": "fill_gap",
+      "sentence": "أَصُمْتِ أَمْسِ يَا عَائِشَةُ؟ لَا، {0} أَمْسِ.",
+      "fr": "As-tu jeûné hier, ʿĀʾisha ? – Non, je n'ai pas jeûné hier.",
+      "gaps": [ { "answers": ["لَمْ أَصُمْ"] } ],
+      "options": ["لَمْ أَصُمْ", "لَمْ تَصُمْ", "لَمْ نَصُمْ"],
+      "explain": "ʿĀʾisha répond pour elle-même : « je » → {ar|لَمْ أَصُمْ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-7#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَكُنْتَ فِي الْفَصْلِ فِي الْحِصَّةِ الْأُولَى؟",
+      "answers": [
+        "لَمْ أَكُنْ فِي الْفَصْلِ.",
+        "لَا، لَمْ أَكُنْ فِي الْفَصْلِ.",
+        "لَمْ أَكُنْ فِي الْفَصْلِ فِي الْحِصَّةِ الْأُولَى.",
+        "لَا، لَمْ أَكُنْ فِي الْفَصْلِ فِي الْحِصَّةِ الْأُولَى."
+      ],
+      "fr": "Étais-tu en classe à la première séance ?",
+      "instruction": "Réponds par la négative avec {ar|لَمْ}.",
+      "explain": "{ar|كَانَ} → {ar|لَمْ أَكُنْ} (« je »)."
+    },
+    {
+      "id": "medine-t2.l27.practice-7#7",
+      "type": "fill_gap",
+      "sentence": "أَذُقْتِ هٰذَا الطَّعَامَ يَا أُمِّي؟ لَا، {0}.",
+      "fr": "As-tu goûté ce plat, maman ? – Non, je ne l'ai pas goûté.",
+      "gaps": [ { "answers": ["لَمْ أَذُقْهُ"] } ],
+      "options": ["لَمْ أَذُقْهُ", "لَمْ تَذُقْهُ", "لَمْ يَذُقْهُ"],
+      "explain": "La mère répond pour elle-même : « je ». {ar|هُ} reprend {ar|هٰذَا الطَّعَامَ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-7#8",
+      "type": "question",
+      "prompt": {
+        "fr": "Dans la réponse à « As-tu rendu visite au directeur ? », pourquoi écrit-on {ar|لَمْ أَزُرْهُ} et non {ar|لَمْ تَزُرْهُ} ?"
+      },
+      "choices": [
+        { "fr": "Parce que celui à qui on pose la question répond pour lui-même (« je »)" },
+        { "fr": "Parce que le verbe doit toujours être à la 2ᵉ personne" },
+        { "fr": "Parce que {ar|لَمْ} exige la lettre {ar|أَ}" }
+      ],
+      "answer": 0
+    },
+    {
+      "id": "medine-t2.l27.practice-7#9",
+      "type": "order",
+      "fr": "Je ne l'ai pas goûté.",
+      "answers": [["لَمْ", "أَذُقْهُ"]],
+      "punctuation": ".",
+      "explain": "{ar|لَمْ} + {ar|أَذُقْ} (« je ») + {ar|هُ} (« le »)."
+    },
+    {
+      "id": "medine-t2.l27.practice-7#10",
+      "type": "typing",
+      "ask": "audio",
+      "fr": "Non, je ne l'ai pas goûté.",
+      "answers": ["لَا، لَمْ أَذُقْهُ."],
+      "explain": "{ar|لَا} + {ar|لَمْ أَذُقْهُ}."
+    }
+  ]
+}

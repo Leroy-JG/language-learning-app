@@ -1,0 +1,161 @@
+{
+  "id": "medine-t2.l27.practice-11",
+  "type": "grammar",
+  "title": "Exercices 15 à 17 : l'interdiction",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t2.l27.practice-11#1",
+      "type": "tip",
+      "title": "Exercices 15 à 17 : {ar|لَا} et le verbe creux",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur montre {ar|لَا تَقُولْ} → {ar|لَا تَقُلْ}, puis demande d'ajouter {ar|لَا} de l'interdiction à cinq verbes (exercice 16) et fait lire six phrases (exercice 17)."
+        },
+        {
+          "type": "table",
+          "header": ["Phrase", "Sens"],
+          "rows": [
+            ["{ar|لَا تَقُلْ هٰكَذَا.}", "Ne dis pas ainsi."],
+            ["{ar|لَا تَزُرْنِي فِي الْمَسَاءِ.}", "Ne me rends pas visite le soir."],
+            ["{ar|لَا تَطُفْ بِالْقُبُورِ.}", "Ne fais pas le tour des tombes."],
+            ["{ar|لَا تَصُمْ يَوْمَ الْعِيدِ.}", "Ne jeûne pas le jour de la fête."],
+            ["{ar|لَا تَكُنْ كَسْلَانَ يَا وَلَدُ.}", "Ne sois pas paresseux, mon garçon."],
+            ["{ar|لَا تَقُمْ مِنْ هُنَا.}", "Ne te lève pas d'ici."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l27.practice-11#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَزُورُ",
+      "answers": ["لَا تَزُرْ"],
+      "fr": "Ne rends pas visite.",
+      "instruction": "Mets {ar|لَا} de l'interdiction devant ce verbe, à « tu » (un homme).",
+      "explain": "{ar|تَزُورُ} → {ar|لَا تَزُرْ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-11#3",
+      "type": "fill_gap",
+      "sentence": "{0} هٰكَذَا.",
+      "fr": "Ne dis pas ainsi !",
+      "gaps": [ { "answers": ["لَا تَقُلْ"] } ],
+      "options": ["لَا تَقُلْ", "لَا تَقُولُ", "لَا تَقُولِي"],
+      "explain": "Une interdiction à un homme : {ar|لَا تَقُلْ}. {ar|لَا تَقُولُ} voudrait dire « tu ne dis pas » ; {ar|لَا تَقُولِي} s'adresse à une femme."
+    },
+    {
+      "id": "medine-t2.l27.practice-11#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَقُومُ",
+      "answers": ["لَا تَقُمْ"],
+      "fr": "Ne te lève pas.",
+      "instruction": "Mets {ar|لَا} de l'interdiction devant ce verbe, à « tu » (un homme).",
+      "explain": "{ar|تَقُومُ} → {ar|لَا تَقُمْ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-11#5",
+      "type": "question",
+      "prompt": { "fr": "Que ne doit-on pas faire le jour de la fête, d'après la phrase 4 ?" },
+      "choices": [ { "fr": "Jeûner" }, { "fr": "Faire le tour de la Kaaba" }, { "fr": "Rendre visite" } ],
+      "answer": 0,
+      "explain": "{ar|لَا تَصُمْ يَوْمَ الْعِيدِ} : « ne jeûne pas le jour de la fête »."
+    },
+    {
+      "id": "medine-t2.l27.practice-11#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَصُومُ",
+      "answers": ["لَا تَصُمْ"],
+      "fr": "Ne jeûne pas.",
+      "instruction": "Mets {ar|لَا} de l'interdiction devant ce verbe, à « tu » (un homme).",
+      "explain": "{ar|تَصُومُ} → {ar|لَا تَصُمْ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-11#7",
+      "type": "spot",
+      "instruction": "Touche le verbe creux raccourci.",
+      "words": ["لَا", "تَطُفْ", "بِالْقُبُورِ."],
+      "answers": [1],
+      "fr": "Ne fais pas le tour des tombes.",
+      "explain": "{ar|تَطُفْ} : le jussif de {ar|تَطُوفُ}, le {ar|و} est tombé."
+    },
+    {
+      "id": "medine-t2.l27.practice-11#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَطُوفُ",
+      "answers": ["لَا تَطُفْ"],
+      "fr": "Ne fais pas le tour.",
+      "instruction": "Mets {ar|لَا} de l'interdiction devant ce verbe, à « tu » (un homme).",
+      "explain": "{ar|تَطُوفُ} → {ar|لَا تَطُفْ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-11#9",
+      "type": "order",
+      "fr": "Ne sois pas paresseux, mon garçon.",
+      "answers": [["لَا", "تَكُنْ", "كَسْلَانَ", "يَا", "وَلَدُ"]],
+      "punctuation": ".",
+      "explain": "{ar|تَكُنْ} : le jussif de {ar|تَكُونُ} ; {ar|كَسْلَانَ} est à l'accusatif, sans tanwin."
+    },
+    {
+      "id": "medine-t2.l27.practice-11#10",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَبُولُ",
+      "answers": ["لَا تَبُلْ"],
+      "fr": "N'urine pas.",
+      "instruction": "Mets {ar|لَا} de l'interdiction devant ce verbe, à « tu » (un homme).",
+      "explain": "{ar|تَبُولُ} → {ar|لَا تَبُلْ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-11#11",
+      "type": "sort",
+      "categories": [ { "fr": "un ordre" }, { "fr": "une interdiction" } ],
+      "cards": [
+        { "ar": "قُمْ", "category": 0 },
+        { "ar": "لَا تَقُمْ", "category": 1 },
+        { "ar": "زُرْ", "category": 0 },
+        { "ar": "لَا تَزُرْ", "category": 1 },
+        { "ar": "عُدْ", "category": 0 },
+        { "ar": "لَا تَعُدْ", "category": 1 }
+      ],
+      "instruction": "Un ordre ou une interdiction ?",
+      "explain": "L'interdiction commence par {ar|لَا} ; l'ordre est le verbe court tout seul."
+    },
+    {
+      "id": "medine-t2.l27.practice-11#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ne me rends pas visite le soir.",
+      "answers": ["لَا تَزُرْنِي فِي الْمَسَاءِ."],
+      "explain": "{ar|لَا تَزُرْ} + {ar|نِي} (« moi »)."
+    },
+    {
+      "id": "medine-t2.l27.practice-11#13",
+      "type": "true_false",
+      "statement": { "fr": "{ar|لَا تَقُلْ} et {ar|لَا تَقُولُ} veulent dire la même chose." },
+      "answer": false,
+      "explain": "Faux : {ar|لَا تَقُلْ} est une interdiction (« ne dis pas ») ; {ar|لَا تَقُولُ} est une négation (« tu ne dis pas »)."
+    },
+    {
+      "id": "medine-t2.l27.practice-11#14",
+      "type": "typing",
+      "ask": "audio",
+      "fr": "Ne jeûne pas le jour de la fête.",
+      "answers": ["لَا تَصُمْ يَوْمَ الْعِيدِ."],
+      "explain": "{ar|يَوْمَ الْعِيدِ} : « le jour de la fête »."
+    },
+    {
+      "id": "medine-t2.l27.practice-11#15",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ne te lève pas d'ici.",
+      "answers": ["لَا تَقُمْ مِنْ هُنَا."],
+      "explain": "{ar|لَا تَقُمْ} + {ar|مِنْ هُنَا}."
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "id": "medine-t2.l27.practice-9",
+  "type": "grammar",
+  "title": "Exercices 12 et 13 : l'impératif",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t2.l27.practice-9#1",
+      "type": "tip",
+      "title": "Exercices 12 et 13 : l'impératif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur montre que {ar|قُولْ} (deux sukūn) devient {ar|قُلْ}. Puis il demande l'impératif de huit verbes : on part du présent ({ar|تَصُومُ}) et on obtient l'ordre à un homme."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "تَقُولُ", "fr": "tu dis" },
+              "to": { "ar": "قُلْ", "fr": "dis !" },
+              "label": "{ar|تَقُلْ} → on enlève {ar|تَ}"
+            },
+            {
+              "from": { "ar": "تَصُومُ", "fr": "tu jeûnes" },
+              "to": { "ar": "صُمْ", "fr": "jeûne !" },
+              "label": "{ar|تَصُمْ} → on enlève {ar|تَ}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l27.practice-9#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَصُومُ",
+      "answers": ["صُمْ"],
+      "fr": "Jeûne !",
+      "instruction": "Donne l'ordre à un homme, à partir de ce présent.",
+      "explain": "{ar|تَصُومُ} → {ar|تَصُمْ} → {ar|صُمْ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-9#3",
+      "type": "fill_gap",
+      "sentence": "{0} إِلَى اللَّهِ أَيُّهَا الْمُسْلِمُ.",
+      "fr": "Repens-toi auprès d'Allah, ô musulman.",
+      "gaps": [ { "answers": ["تُبْ"] } ],
+      "options": ["تُبْ", "تَابَ", "تُبْتُ"],
+      "explain": "Un ordre : l'impératif {ar|تُبْ}, de {ar|تَتُوبُ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-9#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَقُومُ",
+      "answers": ["قُمْ"],
+      "fr": "Lève-toi !",
+      "instruction": "Donne l'ordre à un homme, à partir de ce présent.",
+      "explain": "{ar|تَقُومُ} → {ar|تَقُمْ} → {ar|قُمْ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-9#5",
+      "type": "sort",
+      "categories": [ { "fr": "le présent (« tu »)" }, { "fr": "l'impératif" } ],
+      "cards": [
+        { "ar": "تَكُونُ", "category": 0 },
+        { "ar": "كُنْ", "category": 1 },
+        { "ar": "تَزُورُ", "category": 0 },
+        { "ar": "زُرْ", "category": 1 },
+        { "ar": "تَعُودُ", "category": 0 },
+        { "ar": "عُدْ", "category": 1 }
+      ],
+      "instruction": "Présent ou impératif ?",
+      "explain": "Le présent commence par {ar|تَ} et garde sa voyelle longue. L'impératif est court : une lettre, une voyelle, un sukūn."
+    },
+    {
+      "id": "medine-t2.l27.practice-9#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَكُونُ",
+      "answers": ["كُنْ"],
+      "fr": "Sois !",
+      "instruction": "Donne l'ordre à un homme, à partir de ce présent.",
+      "explain": "{ar|تَكُونُ} → {ar|تَكُنْ} → {ar|كُنْ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-9#7",
+      "type": "spot",
+      "instruction": "Touche les deux impératifs.",
+      "words": ["قُمْ", "مِنْ", "هُنَا", "وَاجْلِسْ", "هُنَاكَ."],
+      "answers": [0, 3],
+      "fr": "Lève-toi d'ici et assieds-toi là-bas.",
+      "explain": "{ar|قُمْ} (verbe creux) et {ar|اِجْلِسْ} sont deux ordres. {ar|وَ} devant {ar|اِجْلِسْ} veut dire « et »."
+    },
+    {
+      "id": "medine-t2.l27.practice-9#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَزُورُ",
+      "answers": ["زُرْ"],
+      "fr": "Rends visite !",
+      "instruction": "Donne l'ordre à un homme, à partir de ce présent.",
+      "explain": "{ar|تَزُورُ} → {ar|تَزُرْ} → {ar|زُرْ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-9#9",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la bonne forme de l'ordre « dis ! » ?" },
+      "choices": [ { "ar": "قُلْ" }, { "ar": "قُولْ" }, { "ar": "قَالَ" } ],
+      "answer": 0,
+      "explain": "Le verbe se raccourcit : {ar|قُلْ}. {ar|قُولْ} aurait deux sukūn ; {ar|قَالَ} est le passé."
+    },
+    {
+      "id": "medine-t2.l27.practice-9#10",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَطُوفُ",
+      "answers": ["طُفْ"],
+      "fr": "Fais le tour !",
+      "instruction": "Donne l'ordre à un homme, à partir de ce présent.",
+      "explain": "{ar|تَطُوفُ} → {ar|تَطُفْ} → {ar|طُفْ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-9#11",
+      "type": "true_false",
+      "statement": { "fr": "À l'impératif, {ar|عُدْ} garde sa voyelle longue." },
+      "answer": false,
+      "explain": "Faux : {ar|تَعُودُ} → {ar|عُدْ}. La voyelle longue tombe devant le sukūn final."
+    },
+    {
+      "id": "medine-t2.l27.practice-9#12",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَعُودُ",
+      "answers": ["عُدْ"],
+      "fr": "Reviens !",
+      "instruction": "Donne l'ordre à un homme, à partir de ce présent.",
+      "explain": "{ar|تَعُودُ} → {ar|تَعُدْ} → {ar|عُدْ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-9#13",
+      "type": "fill_gap",
+      "sentence": "{0} هٰذَا الطَّعَامَ يَا أَخِي.",
+      "fr": "Goûte ce plat, mon frère.",
+      "gaps": [ { "answers": ["ذُقْ"] } ],
+      "options": ["ذُقْ", "ذَاقَ", "يَذُوقُ"],
+      "explain": "Un ordre à « mon frère » : l'impératif {ar|ذُقْ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-9#14",
+      "type": "order",
+      "fr": "Reviens dans une heure.",
+      "answers": [["عُدْ", "بَعْدَ", "سَاعَةٍ"]],
+      "punctuation": ".",
+      "explain": "{ar|بَعْدَ سَاعَةٍ} : « dans une heure »."
+    }
+  ]
+}

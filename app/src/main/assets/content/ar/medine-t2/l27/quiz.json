@@ -1,0 +1,193 @@
+{
+  "id": "medine-t2.l27.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t2.l27.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Dans quelle famille range-t-on {ar|قَالَ} ?" },
+      "choices": [
+        { "fr": "{ar|الْمِثَالُ} : la lettre défectueuse est au début" },
+        { "fr": "{ar|الْأَجْوَفُ} : la lettre défectueuse est au milieu" },
+        { "fr": "{ar|النَّاقِصُ} : la lettre défectueuse est à la fin" }
+      ],
+      "answer": 1,
+      "explain": "{ar|قَالَ} (racine {ar|ق و ل}) a sa lettre défectueuse, le {ar|و}, au milieu : c'est un verbe creux."
+    },
+    {
+      "id": "medine-t2.l27.quiz#2",
+      "type": "sort",
+      "categories": [ { "fr": "présent en {ar|◌ُو}" }, { "fr": "présent en {ar|◌ِي}" }, { "fr": "présent en {ar|◌َا}" } ],
+      "cards": [
+        { "ar": "يَقُولُ", "category": 0 },
+        { "ar": "يَزُورُ", "category": 0 },
+        { "ar": "يَبِيعُ", "category": 1 },
+        { "ar": "يَعِيشُ", "category": 1 },
+        { "ar": "يَنَامُ", "category": 2 },
+        { "ar": "يَخَافُ", "category": 2 }
+      ],
+      "instruction": "Dans quel groupe est ce verbe ?",
+      "explain": "Le groupe se lit sur le présent : {ar|و} pour {ar|يَقُولُ}, {ar|يَزُورُ} ; {ar|ي} pour {ar|يَبِيعُ}, {ar|يَعِيشُ} ; alif pour {ar|يَنَامُ}, {ar|يَخَافُ}."
+    },
+    {
+      "id": "medine-t2.l27.quiz#3",
+      "type": "fill_gap",
+      "sentence": "الْبَنَاتُ {0} فِي السَّاعَةِ الْعَاشِرَةِ.",
+      "fr": "Les filles ont dormi à dix heures.",
+      "gaps": [ { "answers": ["نِمْنَ"] } ],
+      "options": ["نِمْنَ", "نَامُوا", "نِمْنَا"],
+      "explain": "{ar|الْبَنَاتُ} : « elles » → {ar|نِمْنَ}. {ar|نِمْنَا} serait « nous »."
+    },
+    {
+      "id": "medine-t2.l27.quiz#4",
+      "type": "sort",
+      "categories": [ { "fr": "il reste" }, { "fr": "il tombe" } ],
+      "cards": [
+        { "ar": "قَالَتْ", "category": 0 },
+        { "ar": "قُلْتُ", "category": 1 },
+        { "ar": "بَاعُوا", "category": 0 },
+        { "ar": "بِعْنَ", "category": 1 },
+        { "ar": "نَامَا", "category": 0 },
+        { "ar": "نِمْتُمْ", "category": 1 }
+      ],
+      "instruction": "L'alif du milieu reste-t-il ?",
+      "explain": "L'alif tombe quand le pronom rend la dernière lettre du verbe sākina ({ar|قُلْتُ}, {ar|بِعْنَ}, {ar|نِمْتُمْ}). Il reste dans {ar|قَالَتْ}, {ar|بَاعُوا} et {ar|نَامَا}."
+    },
+    {
+      "id": "medine-t2.l27.quiz#5",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|كُنْتُ}, la première lettre prend une damma parce que {ar|كَانَ} est du groupe du {ar|و}." },
+      "answer": true,
+      "explain": "Vrai : le présent est {ar|يَكُونُ}, avec un {ar|و} : damma, {ar|كُنْتُ}."
+    },
+    {
+      "id": "medine-t2.l27.quiz#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "قَالَ",
+      "answers": ["قُلْنَا"],
+      "fr": "Nous avons dit.",
+      "instruction": "Conjugue ce verbe avec {ar|نَحْنُ} (« nous »).",
+      "explain": "{ar|قَالَ} + {ar|نَا} → {ar|قُلْنَا}."
+    },
+    {
+      "id": "medine-t2.l27.quiz#7",
+      "type": "fill_gap",
+      "sentence": "قَالَ الْمُدَرِّسُ لِلطَّالِبِ: {0} هٰذَا الطَّعَامَ.",
+      "fr": "Le professeur a dit à l'étudiant : Goûte ce plat.",
+      "gaps": [ { "answers": ["ذُقْ"] } ],
+      "options": ["ذُقْ", "ذُقْتُ", "ذَاقَ"],
+      "explain": "Un ordre à un homme : l'impératif {ar|ذُقْ}."
+    },
+    {
+      "id": "medine-t2.l27.quiz#8",
+      "type": "question",
+      "prompt": { "fr": "Que devient {ar|يَبِيعُ} après {ar|لَمْ} ?" },
+      "choices": [ { "ar": "لَمْ يَبِعْ" }, { "ar": "لَمْ يَبِيعْ" }, { "ar": "لَمْ يَبِيعُونَ" } ],
+      "answer": 0,
+      "explain": "Le {ar|ي} tombe devant le sukūn final : {ar|لَمْ يَبِعْ}."
+    },
+    {
+      "id": "medine-t2.l27.quiz#9",
+      "type": "spot",
+      "instruction": "Touche les deux ordres.",
+      "words": ["قُمْ", "وَصُمْ", "غَدًا."],
+      "answers": [0, 1],
+      "fr": "Lève-toi et jeûne demain.",
+      "explain": "{ar|قُمْ} et {ar|صُمْ} sont deux impératifs de verbes creux."
+    },
+    {
+      "id": "medine-t2.l27.quiz#10",
+      "type": "order",
+      "fr": "Ne dors pas en classe.",
+      "answers": [["لَا", "تَنَمْ", "فِي", "الْفَصْلِ"]],
+      "punctuation": ".",
+      "explain": "{ar|لَا} de l'interdiction + le jussif {ar|تَنَمْ} : l'alif est tombé."
+    },
+    {
+      "id": "medine-t2.l27.quiz#11",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi Ādam n'a-t-il pas dormi ?" },
+      "choices": [
+        { "fr": "Il avait un violent mal de tête" },
+        { "fr": "Il avait peur du professeur" },
+        { "fr": "Il était à l'hôpital" }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t2.l27.dialogue-3#1" },
+      "explain": "{ar|كَانَ بِي صُدَاعٌ شَدِيدٌ} : « j'avais un violent mal de tête »."
+    },
+    {
+      "id": "medine-t2.l27.quiz#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je suis venu hier.",
+      "answers": ["جِئْتُ أَمْسِ.", "جِئْتُ الْبَارِحَةَ."],
+      "explain": "{ar|جَاءَ} + {ar|تُ} → {ar|جِئْتُ} (kasra, hamza sur le {ar|ي})."
+    },
+    {
+      "id": "medine-t2.l27.quiz#13",
+      "type": "true_false",
+      "statement": { "fr": "Après {ar|لَنْ}, la voyelle longue tombe : on écrit {ar|لَنْ يَقُلْ}." },
+      "answer": false,
+      "explain": "Faux : après {ar|لَنْ}, la fin prend une fatha et la voyelle longue reste : {ar|لَنْ يَقُولَ}."
+    },
+    {
+      "id": "medine-t2.l27.quiz#14",
+      "type": "fill_gap",
+      "sentence": "هُوَ لَا يَفْهَمُ، {0} لَهُ هٰذَا بِلُغَتِهِ.",
+      "fr": "Il ne comprend pas ; dis-lui cela dans sa langue.",
+      "gaps": [ { "answers": ["قُلْ"] } ],
+      "options": ["قُلْ", "قَالَ", "يَقُولُ"],
+      "explain": "Un ordre : l'impératif {ar|قُلْ}."
+    },
+    { "id": "medine-t2.l27.quiz#15", "type": "build", "item": "w:tafa", "extra": ["ظ"] },
+    {
+      "id": "medine-t2.l27.quiz#16",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:baaa", "w:dhaqa", "w:khafa", "w:tafa"]
+    },
+    {
+      "id": "medine-t2.l27.quiz#17",
+      "type": "fill_gap",
+      "sentence": "أَنَا {0} الْيَوْمَ، زُرْنِي غَدًا.",
+      "fr": "Je suis occupé aujourd'hui, rends-moi visite demain.",
+      "gaps": [ { "answers": ["مَشْغُولٌ"] } ],
+      "options": ["مَشْغُولٌ", "كَامِلٌ", "قَبْرٌ"],
+      "explain": "« Occupé » : {ar|مَشْغُولٌ}."
+    },
+    {
+      "id": "medine-t2.l27.quiz#18",
+      "type": "question",
+      "prompt": { "fr": "Quelle phrase veut dire « il convient que tu dormes tôt » ?" },
+      "choices": [
+        { "ar": "يَنْبَغِي أَنْ تَنَامَ مُبَكِّرًا." },
+        { "ar": "لَنْ تَنَامَ مُبَكِّرًا." },
+        { "ar": "لَمْ تَنَمْ مُبَكِّرًا." }
+      ],
+      "answer": 0,
+      "explain": "{ar|يَنْبَغِي أَنْ} + le verbe à l'accusatif. {ar|لَنْ تَنَامَ} : « tu ne dormiras pas » ; {ar|لَمْ تَنَمْ} : « tu n'as pas dormi »."
+    },
+    {
+      "id": "medine-t2.l27.quiz#19",
+      "type": "typing",
+      "ask": "question",
+      "question": "يَخَافُ",
+      "answers": ["خَفْ"],
+      "fr": "Aie peur !",
+      "instruction": "Donne l'ordre à un homme, à partir de ce présent.",
+      "explain": "{ar|تَخَافُ} → {ar|تَخَفْ} → {ar|خَفْ} (fatha : groupe de l'alif)."
+    },
+    {
+      "id": "medine-t2.l27.quiz#20",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le sommeil m'a vaincu parce que je n'ai pas dormi.",
+      "answers": ["غَلَبَنِي النَّوْمُ لِأَنَّنِي مَا نِمْتُ."],
+      "explain": "{ar|غَلَبَنِي النَّوْمُ} + {ar|لِأَنَّنِي} (« parce que je ») + {ar|مَا نِمْتُ} (« je n'ai pas dormi »)."
+    }
+  ]
+}

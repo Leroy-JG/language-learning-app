@@ -1,0 +1,81 @@
+{
+  "id": "medine-t2.l27.vocab-7",
+  "type": "vocabulary",
+  "title": "Le milieu, la durée et les paroles",
+  "icon": "watch",
+  "screens": [
+    { "id": "medine-t2.l27.vocab-7#1", "type": "present", "item": "w:qabr" },
+    { "id": "medine-t2.l27.vocab-7#2", "type": "present", "item": "w:muntasaf" },
+    {
+      "id": "medine-t2.l27.vocab-7#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:muntasaf",
+      "distractors": ["w:qabr", "w:asad"]
+    },
+    { "id": "medine-t2.l27.vocab-7#4", "type": "present", "item": "w:udda" },
+    { "id": "medine-t2.l27.vocab-7#5", "type": "present", "item": "w:kalam" },
+    {
+      "id": "medine-t2.l27.vocab-7#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:qabr", "w:muntasaf", "w:udda", "w:kalam"]
+    },
+    { "id": "medine-t2.l27.vocab-7#7", "type": "present", "item": "w:dhul-qada" },
+    {
+      "id": "medine-t2.l27.vocab-7#8",
+      "type": "tip",
+      "title": "Trois petits points",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Expression", "Sens"],
+          "rows": [
+            ["{ar|مُنْتَصَفُ اللَّيْلِ}", "minuit (le milieu de la nuit)"],
+            ["{ar|كَمْ مُدَّةً ؟}", "combien de temps ?"],
+            ["{ar|فِي ذِي الْقَعْدَةِ}", "en Dhū l-qaʿda"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|مُنْتَصَفُ} est le premier terme d'une annexion : il n'a pas de tanwin et le second nom est au génitif."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l27.vocab-7#9",
+      "type": "fill_gap",
+      "sentence": "جَاءَ زَيْدٌ فِي {0} الدَّرْسِ.",
+      "fr": "Zayd est venu au milieu du cours.",
+      "gaps": [ { "answers": ["مُنْتَصَفِ"] } ],
+      "options": ["مُنْتَصَفِ", "مُدَّةِ", "قَبْرِ"],
+      "explain": "« Au milieu de » : {ar|فِي مُنْتَصَفِ}. Le premier terme de l'annexion n'a pas de tanwin et prend la kasra après {ar|فِي}."
+    },
+    {
+      "id": "medine-t2.l27.vocab-7#10",
+      "type": "fill_gap",
+      "sentence": "كَمْ {0} بَقِيتَ فِي الْمَدْرَسَةِ؟",
+      "fr": "Combien de temps es-tu resté à l'école ?",
+      "gaps": [ { "answers": ["مُدَّةً"] } ],
+      "options": ["مُدَّةً", "قَبْرًا", "كَلَامًا"],
+      "explain": "{ar|كَمْ مُدَّةً} : « combien de temps » (le nom qui suit {ar|كَمْ} est au singulier et à l'accusatif)."
+    },
+    { "id": "medine-t2.l27.vocab-7#11", "type": "build", "item": "w:udda", "extra": ["ه"] },
+    {
+      "id": "medine-t2.l27.vocab-7#12",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:dhul-qada",
+      "distractors": ["w:udda", "w:qabr"]
+    },
+    {
+      "id": "medine-t2.l27.vocab-7#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd est venu au milieu du cours.",
+      "answers": ["جَاءَ زَيْدٌ فِي مُنْتَصَفِ الدَّرْسِ.", "زَيْدٌ جَاءَ فِي مُنْتَصَفِ الدَّرْسِ."],
+      "explain": "{ar|فِي مُنْتَصَفِ الدَّرْسِ} : « au milieu du cours »."
+    }
+  ]
+}

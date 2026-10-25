@@ -1,0 +1,140 @@
+{
+  "id": "medine-t2.l27.practice-6",
+  "type": "grammar",
+  "title": "Exercice 10 : {ar|لَمْ} et le verbe creux",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t2.l27.practice-6#1",
+      "type": "tip",
+      "title": "Exercice 10 : {ar|لَمْ} devant six verbes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre demande de mettre {ar|لَمْ} devant chaque verbe (au présent, « il ») et d'écrire les voyelles. Le verbe se raccourcit."
+        },
+        {
+          "type": "table",
+          "header": ["Présent", "Avec {ar|لَمْ}", "Sens"],
+          "rows": [
+            ["{ar|يَكُونُ}", "{ar|لَمْ يَكُنْ}", "il n'a pas été"],
+            ["{ar|يَقُومُ}", "{ar|لَمْ يَقُمْ}", "il ne s'est pas levé"],
+            ["{ar|يَبُولُ}", "{ar|لَمْ يَبُلْ}", "il n'a pas uriné"],
+            ["{ar|يَزُورُ}", "{ar|لَمْ يَزُرْ}", "il n'a pas rendu visite"],
+            ["{ar|يَصُومُ}", "{ar|لَمْ يَصُمْ}", "il n'a pas jeûné"],
+            ["{ar|يَتُوبُ}", "{ar|لَمْ يَتُبْ}", "il ne s'est pas repenti"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l27.practice-6#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "يَكُونُ",
+      "answers": ["لَمْ يَكُنْ"],
+      "fr": "Il n'a pas été.",
+      "instruction": "Mets {ar|لَمْ} devant ce verbe et écris-le.",
+      "explain": "{ar|يَكُونُ} → {ar|لَمْ يَكُنْ} : le {ar|و} tombe."
+    },
+    {
+      "id": "medine-t2.l27.practice-6#3",
+      "type": "fill_gap",
+      "sentence": "لَمْ {0} الطِّفْلُ فِي ثَوْبِهِ.",
+      "fr": "L'enfant n'a pas uriné sur son vêtement.",
+      "gaps": [ { "answers": ["يَبُلْ"] } ],
+      "options": ["يَبُلْ", "يَبُولُ", "بَالَ"],
+      "explain": "Après {ar|لَمْ}, le verbe est au jussif, raccourci : {ar|يَبُلْ}. {ar|يَبُولُ} est le présent ordinaire."
+    },
+    {
+      "id": "medine-t2.l27.practice-6#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "يَقُومُ",
+      "answers": ["لَمْ يَقُمْ"],
+      "fr": "Il ne s'est pas levé.",
+      "instruction": "Mets {ar|لَمْ} devant ce verbe et écris-le.",
+      "explain": "{ar|يَقُومُ} → {ar|لَمْ يَقُمْ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-6#5",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la bonne forme de {ar|لَمْ} + {ar|يَزُورُ} ?" },
+      "choices": [ { "ar": "لَمْ يَزُرْ" }, { "ar": "لَمْ يَزُورْ" }, { "ar": "لَمْ يَزُورُونَ" } ],
+      "answer": 0,
+      "explain": "Deux sukūn ne se suivent pas : le {ar|و} tombe, {ar|لَمْ يَزُرْ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-6#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "يَبُولُ",
+      "answers": ["لَمْ يَبُلْ"],
+      "fr": "Il n'a pas uriné.",
+      "instruction": "Mets {ar|لَمْ} devant ce verbe et écris-le.",
+      "explain": "{ar|يَبُولُ} → {ar|لَمْ يَبُلْ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-6#7",
+      "type": "true_false",
+      "statement": { "fr": "Après {ar|لَمْ}, on écrit {ar|لَمْ يَتُوبْ}." },
+      "answer": false,
+      "explain": "Faux : {ar|لَمْ يَتُبْ}. La voyelle longue ({ar|و}) tombe devant le sukūn."
+    },
+    {
+      "id": "medine-t2.l27.practice-6#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "يَزُورُ",
+      "answers": ["لَمْ يَزُرْ"],
+      "fr": "Il n'a pas rendu visite.",
+      "instruction": "Mets {ar|لَمْ} devant ce verbe et écris-le.",
+      "explain": "{ar|يَزُورُ} → {ar|لَمْ يَزُرْ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-6#9",
+      "type": "spot",
+      "instruction": "Touche le verbe creux raccourci.",
+      "words": ["لَمْ", "يَتُبِ", "الرَّجُلُ", "إِلَى", "اللَّهِ."],
+      "answers": [1],
+      "fr": "L'homme ne s'est pas repenti auprès d'Allah.",
+      "explain": "{ar|يَتُبِ} : le jussif de {ar|يَتُوبُ}. Il prend une kasra devant l'article ({ar|الرَّجُلُ})."
+    },
+    {
+      "id": "medine-t2.l27.practice-6#10",
+      "type": "typing",
+      "ask": "question",
+      "question": "يَصُومُ",
+      "answers": ["لَمْ يَصُمْ"],
+      "fr": "Il n'a pas jeûné.",
+      "instruction": "Mets {ar|لَمْ} devant ce verbe et écris-le.",
+      "explain": "{ar|يَصُومُ} → {ar|لَمْ يَصُمْ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-6#11",
+      "type": "order",
+      "fr": "Je n'ai pas jeûné hier.",
+      "answers": [["لَمْ", "أَصُمْ", "أَمْسِ"]],
+      "punctuation": ".",
+      "explain": "{ar|لَمْ أَصُمْ} : {ar|أَصُومُ} (« je jeûne ») raccourci."
+    },
+    {
+      "id": "medine-t2.l27.practice-6#12",
+      "type": "typing",
+      "ask": "question",
+      "question": "يَتُوبُ",
+      "answers": ["لَمْ يَتُبْ"],
+      "fr": "Il ne s'est pas repenti.",
+      "instruction": "Mets {ar|لَمْ} devant ce verbe et écris-le.",
+      "explain": "{ar|يَتُوبُ} → {ar|لَمْ يَتُبْ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-6#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je n'ai pas été fatigué.",
+      "answers": ["لَمْ أَكُنْ مُتْعَبًا."],
+      "explain": "{ar|لَمْ} + {ar|أَكُنْ} (« je », le {ar|و} est tombé) + {ar|مُتْعَبًا} (prédicat à l'accusatif)."
+    }
+  ]
+}

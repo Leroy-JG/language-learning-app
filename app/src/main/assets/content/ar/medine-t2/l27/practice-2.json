@@ -1,0 +1,120 @@
+{
+  "id": "medine-t2.l27.practice-2",
+  "type": "grammar",
+  "title": "Exercice 4 : {ar|قَامَ}, {ar|زَارَ}, {ar|كَانَ}",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t2.l27.practice-2#1",
+      "type": "tip",
+      "title": "Exercice 4 : trois verbes à toutes les personnes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur demande de conjuguer {ar|قَامَ}, {ar|زَارَ} et {ar|كَانَ} au passé, comme {ar|قَالَ}."
+        },
+        {
+          "type": "table",
+          "header": ["Pronom", "{ar|قَامَ}", "{ar|زَارَ}", "{ar|كَانَ}"],
+          "rows": [
+            ["{ar|أَنَا}", "{ar|قُمْتُ}", "{ar|زُرْتُ}", "{ar|كُنْتُ}"],
+            ["{ar|نَحْنُ}", "{ar|قُمْنَا}", "{ar|زُرْنَا}", "{ar|كُنَّا}"],
+            ["{ar|أَنْتَ}", "{ar|قُمْتَ}", "{ar|زُرْتَ}", "{ar|كُنْتَ}"],
+            ["{ar|أَنْتِ}", "{ar|قُمْتِ}", "{ar|زُرْتِ}", "{ar|كُنْتِ}"],
+            ["{ar|أَنْتُمَا}", "{ar|قُمْتُمَا}", "{ar|زُرْتُمَا}", "{ar|كُنْتُمَا}"],
+            ["{ar|أَنْتُمْ}", "{ar|قُمْتُمْ}", "{ar|زُرْتُمْ}", "{ar|كُنْتُمْ}"],
+            ["{ar|أَنْتُنَّ}", "{ar|قُمْتُنَّ}", "{ar|زُرْتُنَّ}", "{ar|كُنْتُنَّ}"],
+            ["{ar|هُوَ}", "{ar|قَامَ}", "{ar|زَارَ}", "{ar|كَانَ}"],
+            ["{ar|هِيَ}", "{ar|قَامَتْ}", "{ar|زَارَتْ}", "{ar|كَانَتْ}"],
+            ["{ar|هُمَا}", "{ar|قَامَا}", "{ar|زَارَا}", "{ar|كَانَا}"],
+            ["{ar|هُمْ}", "{ar|قَامُوا}", "{ar|زَارُوا}", "{ar|كَانُوا}"],
+            ["{ar|هُنَّ}", "{ar|قُمْنَ}", "{ar|زُرْنَ}", "{ar|كُنَّ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "{ar|كَانَ} + {ar|نَا} donne {ar|كُنَّا} (« nous étions ») et {ar|كَانَ} + {ar|نَ} donne {ar|كُنَّ} (« elles étaient ») : le {ar|ن} du verbe et le {ar|ن} du pronom se fondent en un seul, avec une shadda."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l27.practice-2#2",
+      "type": "sort",
+      "categories": [ { "ar": "كَانَ" }, { "ar": "قَامَ" }, { "ar": "زَارَ" } ],
+      "cards": [
+        { "ar": "كُنْتُ", "category": 0 },
+        { "ar": "كُنَّا", "category": 0 },
+        { "ar": "قُمْتُمْ", "category": 1 },
+        { "ar": "قُمْنَ", "category": 1 },
+        { "ar": "زُرْنَا", "category": 2 },
+        { "ar": "زُرْتُمَا", "category": 2 }
+      ],
+      "instruction": "De quel verbe s'agit-il ?",
+      "explain": "On reconnaît le verbe à ses lettres : {ar|كُنْتُ}, {ar|كُنَّا} (de {ar|كَانَ}) ; {ar|قُمْتُمْ}, {ar|قُمْنَ} (de {ar|قَامَ}) ; {ar|زُرْنَا}, {ar|زُرْتُمَا} (de {ar|زَارَ})."
+    },
+    {
+      "id": "medine-t2.l27.practice-2#3",
+      "type": "fill_gap",
+      "sentence": "{0} الْمُدِيرُ الْمَدْرَسَةَ أَمْسِ.",
+      "fr": "Le directeur a visité l'école hier.",
+      "gaps": [ { "answers": ["زَارَ"] } ],
+      "options": ["زَارَ", "زُرْتُ", "زُرْنَا"],
+      "explain": "Le sujet est {ar|الْمُدِيرُ} (« il ») : l'alif reste, {ar|زَارَ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-2#4",
+      "type": "fill_gap",
+      "sentence": "نَحْنُ {0} فِي الْفَصْلِ.",
+      "fr": "Nous étions en classe.",
+      "gaps": [ { "answers": ["كُنَّا"] } ],
+      "options": ["كُنَّا", "كُنْتُ", "كَانَ"],
+      "explain": "« Nous » : {ar|كَانَ} + {ar|نَا} → {ar|كُنَّا} (deux {ar|ن} qui se fondent)."
+    },
+    {
+      "id": "medine-t2.l27.practice-2#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "قَامَ",
+      "answers": ["قُمْتُمْ"],
+      "fr": "Vous vous êtes levés.",
+      "instruction": "Conjugue ce verbe avec {ar|أَنْتُمْ} (« vous », plusieurs hommes).",
+      "explain": "{ar|قَامَ} + {ar|تُمْ} → {ar|قُمْتُمْ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-2#6",
+      "type": "spot",
+      "instruction": "Touche la forme de « nous ».",
+      "words": ["نَحْنُ", "زُرْنَا", "الْمُدَرِّسَ", "وَهُمْ", "زَارُوا", "أَخِي."],
+      "answers": [1],
+      "fr": "Nous avons rendu visite au professeur, et eux, ils ont rendu visite à mon frère.",
+      "explain": "{ar|زُرْنَا} : {ar|زَارَ} + {ar|نَا}. {ar|زَارُوا} est la forme de « ils »."
+    },
+    {
+      "id": "medine-t2.l27.practice-2#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "كَانَ",
+      "answers": ["كُنَّا"],
+      "fr": "Nous étions.",
+      "instruction": "Conjugue ce verbe avec {ar|نَحْنُ} (« nous »).",
+      "explain": "Les deux {ar|ن} se fondent : {ar|كُنَّا}."
+    },
+    {
+      "id": "medine-t2.l27.practice-2#8",
+      "type": "order",
+      "fr": "Vous avez rendu visite à mon frère hier.",
+      "answers": [["زُرْتُمْ", "أَخِي", "أَمْسِ"], ["زُرْتُمْ", "أَمْسِ", "أَخِي"], ["أَمْسِ", "زُرْتُمْ", "أَخِي"]],
+      "punctuation": ".",
+      "explain": "{ar|زُرْتُمْ} : {ar|زَارَ} + {ar|تُمْ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-2#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Elles ont rendu visite à la directrice.",
+      "answers": ["زُرْنَ الْمُدِيرَةَ.", "هُنَّ زُرْنَ الْمُدِيرَةَ."],
+      "explain": "{ar|زُرْنَ} : {ar|زَارَ} + {ar|نَ} (« elles »)."
+    }
+  ]
+}

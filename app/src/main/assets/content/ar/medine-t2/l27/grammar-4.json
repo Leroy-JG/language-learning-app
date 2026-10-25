@@ -1,0 +1,230 @@
+{
+  "id": "medine-t2.l27.grammar-4",
+  "type": "grammar",
+  "title": "Après {ar|لَمْ}, {ar|لَا} et à l'impératif",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t2.l27.grammar-4#1",
+      "type": "tip",
+      "title": "Après {ar|لَمْ} : la voyelle longue tombe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au chapitre 21, tu as vu que {ar|لَمْ} met le verbe au jussif : sa dernière lettre prend un sukūn. Si une voyelle longue la précède, deux lettres sākina se rencontreraient : la voyelle longue **tombe**. Le professeur le montre avec {ar|قَامَ} :"
+        },
+        {
+          "type": "table",
+          "header": ["Étape", "Écriture"],
+          "rows": [
+            ["le présent", "{ar|يَقُومُ}"],
+            ["avec {ar|لَمْ}, la fin prend un sukūn", "{ar|لَمْ يَقُومْ}"],
+            ["deux sukūn se suivent : la voyelle longue tombe", "{ar|لَمْ يَقُمْ}"]
+          ]
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "يَقُولُ", "fr": "il dit" },
+              "to": { "ar": "لَمْ يَقُلْ", "fr": "il n'a pas dit" },
+              "label": "le {ar|و} tombe"
+            },
+            {
+              "from": { "ar": "يَبِيعُ", "fr": "il vend" },
+              "to": { "ar": "لَمْ يَبِعْ", "fr": "il n'a pas vendu" },
+              "label": "le {ar|ي} tombe"
+            },
+            {
+              "from": { "ar": "يَنَامُ", "fr": "il dort" },
+              "to": { "ar": "لَمْ يَنَمْ", "fr": "il n'a pas dormi" },
+              "label": "l'alif tombe"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l27.grammar-4#2",
+      "type": "tip",
+      "title": "Quand la voyelle longue reste",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La voyelle longue ne tombe que si la dernière lettre du verbe devient sākina. Quand c'est le nūn qui tombe (les formes en {ar|ونَ}, {ar|ينَ}, {ar|انِ}), la dernière lettre garde sa voyelle : rien ne tombe."
+        },
+        {
+          "type": "table",
+          "header": ["Fin du verbe", "Exemple", "La voyelle longue"],
+          "rows": [
+            ["un sukūn", "{ar|لَمْ يَقُلْ}, {ar|لَمْ تَبِعْ}, {ar|لَمْ أَنَمْ}", "tombe"],
+            ["le nūn tombe", "{ar|لَمْ يَقُولُوا}, {ar|لَمْ تَقُولِي}, {ar|لَمْ يَقُولَا}", "reste"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Au féminin pluriel, la voyelle longue était déjà tombée au présent ({ar|يَقُلْنَ}) : {ar|لَمْ يَقُلْنَ} ne change rien."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l27.grammar-4#3",
+      "type": "sort",
+      "categories": [ { "fr": "elle tombe" }, { "fr": "elle reste" } ],
+      "cards": [
+        { "ar": "لَمْ يَقُلْ", "category": 0 },
+        { "ar": "لَمْ تَبِعْ", "category": 0 },
+        { "ar": "لَمْ أَنَمْ", "category": 0 },
+        { "ar": "لَمْ يَقُولُوا", "category": 1 },
+        { "ar": "لَمْ تَقُولِي", "category": 1 },
+        { "ar": "لَمْ يَبِيعُوا", "category": 1 }
+      ],
+      "instruction": "La voyelle longue tombe-t-elle ?",
+      "explain": "Elle tombe devant un sukūn final ({ar|لَمْ يَقُلْ}, {ar|لَمْ تَبِعْ}, {ar|لَمْ أَنَمْ}). Elle reste quand le nūn tombe ({ar|لَمْ يَقُولُوا}, {ar|لَمْ تَقُولِي}, {ar|لَمْ يَبِيعُوا})."
+    },
+    {
+      "id": "medine-t2.l27.grammar-4#4",
+      "type": "tip",
+      "title": "L'interdiction : {ar|لَا} + jussif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "{ar|لَا} de l'interdiction (chapitre 15) met aussi le verbe au jussif : le verbe creux se raccourcit de la même façon."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "تَقُولُ", "fr": "tu dis" },
+              "to": { "ar": "لَا تَقُلْ", "fr": "ne dis pas" },
+              "label": "le {ar|و} tombe"
+            },
+            {
+              "from": { "ar": "تَزُورُ", "fr": "tu rends visite" },
+              "to": { "ar": "لَا تَزُرْ", "fr": "ne rends pas visite" },
+              "label": "le {ar|و} tombe"
+            },
+            {
+              "from": { "ar": "تَبِيعُ", "fr": "tu vends" },
+              "to": { "ar": "لَا تَبِعْ", "fr": "ne vends pas" },
+              "label": "le {ar|ي} tombe"
+            },
+            {
+              "from": { "ar": "تَنَامُ", "fr": "tu dors" },
+              "to": { "ar": "لَا تَنَمْ", "fr": "ne dors pas" },
+              "label": "l'alif tombe"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l27.grammar-4#5",
+      "type": "tip",
+      "title": "L'impératif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tu connais la méthode (chapitre 14) : on part du jussif et on enlève la lettre du présent {ar|تَ}. Avec un verbe creux, le résultat est court : il n'y a pas besoin de hamza de liaison."
+        },
+        {
+          "type": "table",
+          "header": ["Présent (tu)", "Jussif", "Impératif"],
+          "rows": [
+            ["{ar|تَقُولُ}", "{ar|تَقُلْ}", "{ar|قُلْ}"],
+            ["{ar|تَقُومُ}", "{ar|تَقُمْ}", "{ar|قُمْ}"],
+            ["{ar|تَزُورُ}", "{ar|تَزُرْ}", "{ar|زُرْ}"],
+            ["{ar|تَبِيعُ}", "{ar|تَبِعْ}", "{ar|بِعْ}"],
+            ["{ar|تَنَامُ}", "{ar|تَنَمْ}", "{ar|نَمْ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "La première lettre garde la voyelle du jussif : damma pour le groupe du {ar|و}, kasra pour le groupe du {ar|ي}, fatha pour le groupe de l'alif."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l27.grammar-4#6",
+      "type": "tip",
+      "title": "À qui donne-t-on l'ordre ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Seule la forme « tu » (à un homme) finit par un sukūn. Aux autres personnes, la voyelle longue **reste**, sauf au féminin pluriel (comme au présent)."
+        },
+        {
+          "type": "table",
+          "header": ["À qui", "{ar|قَالَ}", "{ar|بَاعَ}", "{ar|نَامَ}"],
+          "rows": [
+            ["un homme", "{ar|قُلْ}", "{ar|بِعْ}", "{ar|نَمْ}"],
+            ["une femme", "{ar|قُولِي}", "{ar|بِيعِي}", "{ar|نَامِي}"],
+            ["deux personnes", "{ar|قُولَا}", "{ar|بِيعَا}", "{ar|نَامَا}"],
+            ["plusieurs hommes", "{ar|قُولُوا}", "{ar|بِيعُوا}", "{ar|نَامُوا}"],
+            ["plusieurs femmes", "{ar|قُلْنَ}", "{ar|بِعْنَ}", "{ar|نَمْنَ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l27.grammar-4#7",
+      "type": "sort",
+      "categories": [ { "fr": "à un homme" }, { "fr": "à une femme" }, { "fr": "à plusieurs hommes" } ],
+      "cards": [
+        { "ar": "قُلْ", "category": 0 },
+        { "ar": "زُرْ", "category": 0 },
+        { "ar": "قُولِي", "category": 1 },
+        { "ar": "زُورِي", "category": 1 },
+        { "ar": "قُولُوا", "category": 2 },
+        { "ar": "صُومُوا", "category": 2 }
+      ],
+      "instruction": "À qui parle-t-on ?",
+      "explain": "Un sukūn final : un homme ({ar|قُلْ}, {ar|زُرْ}). Un {ar|ي} final : une femme ({ar|قُولِي}, {ar|زُورِي}). Un {ar|◌ُوا} final : plusieurs hommes ({ar|قُولُوا}, {ar|صُومُوا})."
+    },
+    {
+      "id": "medine-t2.l27.grammar-4#8",
+      "type": "fill_gap",
+      "sentence": "يَا خَالِدُ، {0} مِنْ هُنَا.",
+      "fr": "Khālid, lève-toi d'ici !",
+      "gaps": [ { "answers": ["قُمْ"] } ],
+      "options": ["قُمْ", "قُومِي", "قُومُوا"],
+      "explain": "On s'adresse à un homme ({ar|يَا خَالِدُ}) : {ar|قُمْ}."
+    },
+    {
+      "id": "medine-t2.l27.grammar-4#9",
+      "type": "true_false",
+      "statement": { "fr": "La forme {ar|لَمْ يَقُولْ} est correcte." },
+      "answer": false,
+      "explain": "Faux : deux lettres sākina ne se suivent pas, le {ar|و} tombe : {ar|لَمْ يَقُلْ}."
+    },
+    {
+      "id": "medine-t2.l27.grammar-4#10",
+      "type": "fill_gap",
+      "sentence": "يَا فَاطِمَةُ، {0} الْمُدِيرَةَ غَدًا.",
+      "fr": "Fāṭima, rends visite à la directrice demain !",
+      "gaps": [ { "answers": ["زُورِي"] } ],
+      "options": ["زُورِي", "زُرْ", "زُورُوا"],
+      "explain": "On s'adresse à une femme ({ar|يَا فَاطِمَةُ}) : {ar|زُورِي}."
+    },
+    {
+      "id": "medine-t2.l27.grammar-4#11",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَنَامُ",
+      "answers": ["نَمْ"],
+      "fr": "Dors !",
+      "instruction": "Donne l'ordre à un homme, à partir de ce présent.",
+      "explain": "{ar|تَنَامُ} → jussif {ar|تَنَمْ} → on enlève {ar|تَ} : {ar|نَمْ}."
+    },
+    {
+      "id": "medine-t2.l27.grammar-4#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ne dis pas cela !",
+      "answers": ["لَا تَقُلْ هٰذَا.", "لَا تَقُلْ هٰكَذَا."],
+      "explain": "{ar|لَا} + le jussif {ar|تَقُلْ} : le {ar|و} est tombé."
+    }
+  ]
+}
