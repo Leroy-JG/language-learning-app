@@ -1,0 +1,140 @@
+{
+  "id": "medine-t2.l28.grammar-5",
+  "type": "grammar",
+  "title": "Au présent, à toutes les personnes",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t2.l28.grammar-5#1",
+      "type": "tip",
+      "title": "Trois verbes au présent",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au présent, ces verbes prennent les lettres et les terminaisons ordinaires (chapitre 11). La lettre finale tombe avec le wāw du groupe et le yā' de « toi » (une femme) ; devant l'alif du duel et le {ar|نَ} des femmes, elle est bien là (pour un verbe en alif comme {ar|يَنْسَى}, c'est la lettre d'origine qui revient)."
+        },
+        {
+          "type": "table",
+          "header": ["Pronom", "{ar|يَمْشِي}", "{ar|يَدْعُو}", "{ar|يَنْسَى}"],
+          "rows": [
+            ["{ar|أَنَا}", "{ar|أَمْشِي}", "{ar|أَدْعُو}", "{ar|أَنْسَى}"],
+            ["{ar|نَحْنُ}", "{ar|نَمْشِي}", "{ar|نَدْعُو}", "{ar|نَنْسَى}"],
+            ["{ar|أَنْتَ}", "{ar|تَمْشِي}", "{ar|تَدْعُو}", "{ar|تَنْسَى}"],
+            ["{ar|أَنْتِ}", "{ar|تَمْشِينَ}", "{ar|تَدْعِينَ}", "{ar|تَنْسَيْنَ}"],
+            ["{ar|أَنْتُمَا}", "{ar|تَمْشِيَانِ}", "{ar|تَدْعُوَانِ}", "{ar|تَنْسَيَانِ}"],
+            ["{ar|أَنْتُمْ}", "{ar|تَمْشُونَ}", "{ar|تَدْعُونَ}", "{ar|تَنْسَوْنَ}"],
+            ["{ar|أَنْتُنَّ}", "{ar|تَمْشِينَ}", "{ar|تَدْعُونَ}", "{ar|تَنْسَيْنَ}"],
+            ["{ar|هُوَ}", "{ar|يَمْشِي}", "{ar|يَدْعُو}", "{ar|يَنْسَى}"],
+            ["{ar|هِيَ}", "{ar|تَمْشِي}", "{ar|تَدْعُو}", "{ar|تَنْسَى}"],
+            ["{ar|هُمَا}", "{ar|يَمْشِيَانِ}", "{ar|يَدْعُوَانِ}", "{ar|يَنْسَيَانِ}"],
+            ["{ar|هُمْ}", "{ar|يَمْشُونَ}", "{ar|يَدْعُونَ}", "{ar|يَنْسَوْنَ}"],
+            ["{ar|هُنَّ}", "{ar|يَمْشِينَ}", "{ar|يَدْعُونَ}", "{ar|يَنْسَيْنَ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l28.grammar-5#2",
+      "type": "tip",
+      "title": "Les formes à ne pas confondre",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Forme", "Elle peut vouloir dire"],
+          "rows": [
+            ["{ar|تَمْشِينَ}", "« toi » (une femme) ou « vous » (plusieurs femmes)"],
+            ["{ar|يَمْشِينَ}", "« elles »"],
+            ["{ar|يَدْعُونَ}", "« ils » ou « elles »"],
+            ["{ar|تَدْعُونَ}", "« vous » (des hommes ou des femmes)"],
+            ["{ar|يَنْسَوْنَ}", "« ils »"],
+            ["{ar|يَنْسَيْنَ}", "« elles »"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Pour les verbes en {ar|و}, « ils » et « elles » s'écrivent pareil : {ar|يَدْعُونَ}. Dans {ar|يَدْعُونَ} (« ils »), le {ar|و} est celui du groupe ; dans {ar|يَدْعُونَ} (« elles »), c'est le {ar|و} de la racine, suivi du {ar|نَ} des femmes. Le contexte tranche."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l28.grammar-5#3",
+      "type": "sort",
+      "categories": [ { "fr": "ils (des hommes)" }, { "fr": "elles (des femmes)" } ],
+      "cards": [
+        { "ar": "يَمْشُونَ", "category": 0 },
+        { "ar": "يَنْسَوْنَ", "category": 0 },
+        { "ar": "يَجْرُونَ", "category": 0 },
+        { "ar": "يَمْشِينَ", "category": 1 },
+        { "ar": "يَنْسَيْنَ", "category": 1 },
+        { "ar": "يَجْرِينَ", "category": 1 }
+      ],
+      "instruction": "Ils ou elles ?",
+      "explain": "Le wāw du groupe donne {ar|يَمْشُونَ}, {ar|يَنْسَوْنَ}, {ar|يَجْرُونَ}. Le {ar|نَ} des femmes donne {ar|يَمْشِينَ}, {ar|يَنْسَيْنَ}, {ar|يَجْرِينَ}."
+    },
+    {
+      "id": "medine-t2.l28.grammar-5#4",
+      "type": "fill_gap",
+      "sentence": "الْبَنَاتُ {0} فِي الشَّارِعِ.",
+      "fr": "Les filles marchent dans la rue.",
+      "gaps": [ { "answers": ["يَمْشِينَ"] } ],
+      "options": ["يَمْشِينَ", "يَمْشُونَ", "تَمْشِي"],
+      "explain": "{ar|الْبَنَاتُ} : « elles » → {ar|يَمْشِينَ}. {ar|يَمْشُونَ} serait « ils »."
+    },
+    {
+      "id": "medine-t2.l28.grammar-5#5",
+      "type": "order",
+      "fr": "Moi, je marche jusqu'à l'école.",
+      "answers": [["أَنَا", "أَمْشِي", "إِلَى", "الْمَدْرَسَةِ"]],
+      "punctuation": ".",
+      "explain": "{ar|أَنَا} + {ar|أَمْشِي} : la lettre du présent est {ar|أَ}."
+    },
+    {
+      "id": "medine-t2.l28.grammar-5#6",
+      "type": "fill_gap",
+      "sentence": "الْأَوْلَادُ {0} إِلَى الْمَسْجِدِ.",
+      "fr": "Les garçons marchent vers la mosquée.",
+      "gaps": [ { "answers": ["يَمْشُونَ"] } ],
+      "options": ["يَمْشُونَ", "يَمْشِينَ", "يَمْشِي"],
+      "explain": "{ar|الْأَوْلَادُ} : « ils » → {ar|يَمْشُونَ}."
+    },
+    {
+      "id": "medine-t2.l28.grammar-5#7",
+      "type": "true_false",
+      "statement": {
+        "fr": "{ar|أَنْتِ تَدْعِينَ} : c'est le {ar|ي} de « toi » (une femme) qui apparaît, pas le {ar|و} de la racine."
+      },
+      "answer": true,
+      "explain": "Vrai : à l'origine, {ar|تَدْعُوِينَ} ; le {ar|و} de la racine tombe, et la damma du {ar|ع} devient une kasra devant le {ar|ي} de « toi » : {ar|تَدْعِينَ}."
+    },
+    {
+      "id": "medine-t2.l28.grammar-5#8",
+      "type": "fill_gap",
+      "sentence": "أَنْتُمْ {0} اللَّهَ.",
+      "fr": "Vous invoquez Allah (des hommes).",
+      "gaps": [ { "answers": ["تَدْعُونَ"] } ],
+      "options": ["تَدْعُونَ", "تَدْعِينَ", "تَدْعُو"],
+      "explain": "« Vous » (des hommes) : {ar|تَدْعُونَ}. {ar|تَدْعِينَ} serait « toi », une femme."
+    },
+    {
+      "id": "medine-t2.l28.grammar-5#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَدْعُو",
+      "answers": ["تَدْعِينَ"],
+      "fr": "Tu invoques (à une femme).",
+      "instruction": "Mets ce verbe avec {ar|أَنْتِ} (« toi », une femme).",
+      "explain": "{ar|تَدْعُو} → {ar|تَدْعِينَ}."
+    },
+    {
+      "id": "medine-t2.l28.grammar-5#10",
+      "type": "typing",
+      "ask": "question",
+      "question": "يَنْسَى",
+      "answers": ["تَنْسَوْنَ"],
+      "fr": "Vous oubliez.",
+      "instruction": "Mets ce verbe avec {ar|أَنْتُمْ} (« vous », des hommes).",
+      "explain": "{ar|يَنْسَى} → {ar|تَنْسَوْنَ} : l'alif tombe devant le wāw du groupe, la fatha reste."
+    }
+  ]
+}

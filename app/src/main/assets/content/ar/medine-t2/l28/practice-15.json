@@ -1,0 +1,115 @@
+{
+  "id": "medine-t2.l28.practice-15",
+  "type": "grammar",
+  "title": "Exercices 14, 17 et 20 : l'impératif",
+  "icon": "speech",
+  "screens": [
+    {
+      "id": "medine-t2.l28.practice-15#1",
+      "type": "tip",
+      "title": "Exercices 14, 17 et 20 : l'impératif à cinq personnes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur demande l'impératif de {ar|مَشَى}, {ar|نَسِيَ} et {ar|دَعَا} pour Ḥāmid (un homme), Āmina (une femme), les garçons (plusieurs hommes) et les filles (plusieurs femmes)."
+        },
+        {
+          "type": "table",
+          "header": ["À qui ?", "{ar|مَشَى}", "{ar|نَسِيَ}", "{ar|دَعَا}"],
+          "rows": [
+            ["un homme", "{ar|اِمْشِ}", "{ar|اِنْسَ}", "{ar|اُدْعُ}"],
+            ["une femme", "{ar|اِمْشِي}", "{ar|اِنْسَيْ}", "{ar|اُدْعِي}"],
+            ["plusieurs hommes", "{ar|اِمْشُوا}", "{ar|اِنْسَوْا}", "{ar|اُدْعُوا}"],
+            ["plusieurs femmes", "{ar|اِمْشِينَ}", "{ar|اِنْسَيْنَ}", "{ar|اُدْعُونَ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l28.practice-15#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "يَمْشِي",
+      "answers": ["اِمْشِي"],
+      "fr": "Marche ! (à une femme)",
+      "instruction": "Donne l'ordre à une femme, à partir de ce présent.",
+      "explain": "{ar|تَمْشِينَ} perd son {ar|ن} : {ar|اِمْشِي}."
+    },
+    {
+      "id": "medine-t2.l28.practice-15#3",
+      "type": "fill_gap",
+      "sentence": "يَا أَوْلَادُ، {0} اللَّهَ.",
+      "fr": "Garçons, invoquez Allah !",
+      "gaps": [ { "answers": ["اُدْعُوا"] } ],
+      "options": ["اُدْعُوا", "اُدْعُ", "اُدْعِي"],
+      "explain": "À plusieurs hommes : {ar|اُدْعُوا}, avec le wāw du groupe."
+    },
+    {
+      "id": "medine-t2.l28.practice-15#4",
+      "type": "sort",
+      "categories": [ { "fr": "un homme" }, { "fr": "une femme" }, { "fr": "plusieurs hommes" } ],
+      "cards": [
+        { "ar": "اِمْشِ", "category": 0 },
+        { "ar": "اُدْعُ", "category": 0 },
+        { "ar": "اِمْشِي", "category": 1 },
+        { "ar": "اُدْعِي", "category": 1 },
+        { "ar": "اِمْشُوا", "category": 2 },
+        { "ar": "اِنْسَوْا", "category": 2 }
+      ],
+      "instruction": "À qui s'adresse l'ordre ?",
+      "explain": "À un homme : la forme courte. À une femme : on ajoute {ar|ي}. À plusieurs hommes : on ajoute {ar|◌ُوا}."
+    },
+    {
+      "id": "medine-t2.l28.practice-15#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "يَدْعُو",
+      "answers": ["اُدْعُوا"],
+      "fr": "Invoquez !",
+      "instruction": "Donne l'ordre à plusieurs hommes, à partir de ce présent.",
+      "explain": "{ar|تَدْعُونَ} perd son {ar|ن} : {ar|اُدْعُوا}."
+    },
+    {
+      "id": "medine-t2.l28.practice-15#6",
+      "type": "fill_gap",
+      "sentence": "يَا بَنَاتُ، {0} اللَّهَ.",
+      "fr": "Filles, craignez Allah !",
+      "gaps": [ { "answers": ["اِخْشَيْنَ"] } ],
+      "options": ["اِخْشَيْنَ", "اِخْشَ", "اِخْشَوْا"],
+      "explain": "À plusieurs femmes : {ar|اِخْشَيْنَ}, avec le {ar|ي} qui revient devant le {ar|نَ} des femmes."
+    },
+    {
+      "id": "medine-t2.l28.practice-15#7",
+      "type": "true_false",
+      "statement": { "fr": "{ar|اُدْعُ} commence par une damma parce que le présent {ar|يَدْعُو} a une damma sur la 2ᵉ lettre." },
+      "answer": true,
+      "explain": "Vrai : la hamza de liaison prend une damma quand la voyelle de la 2ᵉ lettre est une damma au présent."
+    },
+    {
+      "id": "medine-t2.l28.practice-15#8",
+      "type": "order",
+      "fr": "Marchez, garçons !",
+      "answers": [["اِمْشُوا", "يَا", "أَوْلَادُ"], ["يَا", "أَوْلَادُ", "اِمْشُوا"]],
+      "punctuation": "!",
+      "explain": "{ar|اِمْشُوا} : l'ordre à plusieurs hommes ; {ar|يَا أَوْلَادُ} : le mot d'appel."
+    },
+    {
+      "id": "medine-t2.l28.practice-15#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "يَنْسَى",
+      "answers": ["اِنْسَيْنَ"],
+      "fr": "Oubliez ! (à plusieurs femmes)",
+      "instruction": "Donne l'ordre à plusieurs femmes, à partir de ce présent.",
+      "explain": "{ar|اِنْسَيْنَ} : {ar|اِنْسَ} + le {ar|ي} revenu + {ar|نَ} des femmes."
+    },
+    {
+      "id": "medine-t2.l28.practice-15#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "N'oublie pas, Āmina !",
+      "answers": ["لَا تَنْسَيْ يَا آمِنَةُ.", "يَا آمِنَةُ لَا تَنْسَيْ."],
+      "explain": "{ar|تَنْسَيْنَ} perd son {ar|ن} : {ar|لَا تَنْسَيْ}."
+    }
+  ]
+}

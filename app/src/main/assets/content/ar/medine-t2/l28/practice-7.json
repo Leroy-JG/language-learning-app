@@ -1,0 +1,130 @@
+{
+  "id": "medine-t2.l28.practice-7",
+  "type": "grammar",
+  "title": "Exercice 6 : lire les phrases (2)",
+  "icon": "mosque",
+  "screens": [
+    {
+      "id": "medine-t2.l28.practice-7#1",
+      "type": "tip",
+      "title": "Exercice 6 : sept phrases de plus (8 à 14)",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Phrase", "Sens"],
+          "rows": [
+            ["{ar|أَيَّ سُورَةٍ تَتْلِينَ يَا أُمَّ كُلْثُومٍ؟}", "Quelle sourate récites-tu, Umm Kulthūm ?"],
+            ["{ar|نَدْعُو اللَّهَ أَنْ يَشْفِيَكَ.}", "Nous demandons à Allah qu'il te guérisse."],
+            [
+              "{ar|أَشَكَوْتَنِي إِلَى الْمُدِيرِ يَا حَمْزَةُ؟ - لَا، لَمْ أَشْكُكَ.}",
+              "T'es-tu plaint de moi auprès du directeur, Ḥamza ? — Non, je ne me suis pas plaint de toi."
+            ],
+            [
+              "{ar|رَبِّ إِنِّي دَعَوْتُ قَوْمِي لَيْلًا وَنَهَارًا}",
+              "Seigneur, j'ai appelé mon peuple nuit et jour. (Nūḥ, dans la sourate Nūḥ, 71 : 5)"
+            ],
+            [
+              "{ar|أُولٰئِكَ يَدْعُونَ إِلَى النَّارِ وَاللَّهُ يَدْعُو إِلَى الْجَنَّةِ}",
+              "Ceux-là appellent au Feu, et Allah appelle au Paradis. (sourate al-Baqara, 2 : 221, extrait du verset)"
+            ],
+            [
+              "{ar|وَاللَّهُ يَدْعُو إِلَى دَارِ السَّلَامِ}",
+              "Et Allah appelle à la demeure de la paix. (sourate Yūnus, 10 : 25)"
+            ],
+            [
+              "{ar|وَلَا تَدْعُ مَعَ اللَّهِ إِلٰهًا آخَرَ}",
+              "Et n'invoque pas avec Allah une autre divinité. (sourate al-Qaṣaṣ, 28 : 88)"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|تَتْلِينَ} : le {ar|و} de {ar|تَتْلُو} tombe devant le yā' de « toi » (une femme). {ar|لَيْلًا} : « de nuit » ; {ar|آخَرَ} : « autre » ; {ar|إِلٰهًا} : « une divinité »."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l28.practice-7#2",
+      "type": "question",
+      "prompt": { "fr": "Que demande-t-on à Umm Kulthūm dans la phrase 8 ?" },
+      "choices": [
+        { "fr": "Quelle sourate elle récite" },
+        { "fr": "Quelle sourate elle a récitée hier" },
+        { "fr": "Quelle sourate elle veut apprendre" }
+      ],
+      "answer": 0,
+      "explain": "{ar|أَيَّ سُورَةٍ تَتْلِينَ؟} : « quelle sourate récites-tu ? »."
+    },
+    {
+      "id": "medine-t2.l28.practice-7#3",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَتْلُو",
+      "answers": ["تَتْلِينَ"],
+      "fr": "Tu récites (à une femme).",
+      "instruction": "Mets ce verbe avec {ar|أَنْتِ} (« toi », une femme).",
+      "explain": "{ar|تَتْلُو} → {ar|تَتْلِينَ} : le {ar|و} tombe devant le {ar|ي} du pronom."
+    },
+    {
+      "id": "medine-t2.l28.practice-7#4",
+      "type": "fill_gap",
+      "sentence": "نَدْعُو اللَّهَ أَنْ {0}.",
+      "fr": "Nous demandons à Allah qu'il te guérisse.",
+      "gaps": [ { "answers": ["يَشْفِيَكَ"] } ],
+      "options": ["يَشْفِيَكَ", "يَشْفِيَانِ", "يَشْفُونَ"],
+      "explain": "Après {ar|أَنْ}, le verbe est à l'accusatif : la fatha se voit sur le {ar|ي} ({ar|يَشْفِيَ}), suivi de {ar|كَ} (« te »)."
+    },
+    {
+      "id": "medine-t2.l28.practice-7#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَشَكَوْتَنِي إِلَى الْمُدِيرِ يَا حَمْزَةُ؟",
+      "answers": [
+        "لَا، لَمْ أَشْكُكَ.",
+        "لَمْ أَشْكُكَ.",
+        "لَا، لَمْ أَشْكُكَ إِلَى الْمُدِيرِ.",
+        "لَمْ أَشْكُكَ إِلَى الْمُدِيرِ."
+      ],
+      "fr": "Non, je ne me suis pas plaint de toi.",
+      "instruction": "Réponds par « non » : je ne me suis pas plaint de toi.",
+      "explain": "{ar|لَمْ أَشْكُ} (le {ar|و} tombe) + {ar|كَ} (« toi »)."
+    },
+    {
+      "id": "medine-t2.l28.practice-7#6",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|رَبِّ إِنِّي دَعَوْتُ قَوْمِي لَيْلًا وَنَهَارًا} ?" },
+      "choices": [
+        { "fr": "Seigneur, j'ai appelé mon peuple nuit et jour." },
+        { "fr": "Seigneur, mon peuple m'a appelé nuit et jour." },
+        { "fr": "Seigneur, j'ai construit ma maison nuit et jour." }
+      ],
+      "answer": 0,
+      "explain": "{ar|دَعَوْتُ} : « j'ai appelé » (le {ar|و} revient devant {ar|تُ})."
+    },
+    {
+      "id": "medine-t2.l28.practice-7#7",
+      "type": "fill_gap",
+      "sentence": "وَاللَّهُ {0} إِلَى دَارِ السَّلَامِ.",
+      "fr": "Et Allah appelle à la demeure de la paix.",
+      "gaps": [ { "answers": ["يَدْعُو"] } ],
+      "options": ["يَدْعُو", "يَدْعُونَ", "دَعَا"],
+      "explain": "Le sujet est {ar|اللَّهُ} : « il » → {ar|يَدْعُو}."
+    },
+    {
+      "id": "medine-t2.l28.practice-7#8",
+      "type": "typing",
+      "ask": "audio",
+      "fr": "Ceux-là appellent au Feu, et Allah appelle au Paradis.",
+      "answers": ["أُولٰئِكَ يَدْعُونَ إِلَى النَّارِ وَاللَّهُ يَدْعُو إِلَى الْجَنَّةِ."],
+      "explain": "{ar|أُولٰئِكَ} : « ceux-là » (le wāw du groupe : {ar|يَدْعُونَ}) ; {ar|اللَّهُ} : « il » ({ar|يَدْعُو})."
+    },
+    {
+      "id": "medine-t2.l28.practice-7#9",
+      "type": "order",
+      "fr": "Et n'invoque pas avec Allah une autre divinité.",
+      "answers": [["وَلَا", "تَدْعُ", "مَعَ", "اللَّهِ", "إِلٰهًا", "آخَرَ"]],
+      "explain": "{ar|لَا} + le jussif {ar|تَدْعُ} (le {ar|و} est tombé)."
+    }
+  ]
+}

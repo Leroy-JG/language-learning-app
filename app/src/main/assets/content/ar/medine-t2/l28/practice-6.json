@@ -1,0 +1,114 @@
+{
+  "id": "medine-t2.l28.practice-6",
+  "type": "grammar",
+  "title": "Exercice 6 : lire les phrases (1)",
+  "icon": "student",
+  "screens": [
+    {
+      "id": "medine-t2.l28.practice-6#1",
+      "type": "tip",
+      "title": "Exercice 6 : sept phrases à lire (1 à 7)",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Phrase", "Sens"],
+          "rows": [
+            [
+              "{ar|شَكَانِي زَمِيلِي إِلَى الْمُدَرِّسِ وَأَنَا شَكَوْتُهُ إِلَى الْمُدِيرِ.}",
+              "Mon camarade s'est plaint de moi auprès du professeur, et moi je me suis plaint de lui auprès du directeur."
+            ],
+            [
+              "{ar|تَلَا الْإِمَامُ سُورَةَ الْفِيلِ فِي الرَّكْعَةِ الْأُولَى وَسُورَةَ الْإِخْلَاصِ فِي الرَّكْعَةِ الثَّانِيَةِ.}",
+              "L'imam a récité la sourate al-Fīl dans la première rakʿa et la sourate al-Ikhlāṣ dans la deuxième."
+            ],
+            ["{ar|اُتْلُ سُورَةَ الرَّحْمٰنِ يَا عَلِيُّ.}", "Récite la sourate ar-Raḥmān, ʿAlī !"],
+            ["{ar|دَعَوْتُ صَدِيقِي إِلَى قَرْيَتِي.}", "J'ai invité mon ami dans mon village."],
+            [
+              "{ar|لَمْ يَشْكُنِي الْمُدِيرُ إِلَى أَبِي.}",
+              "Le directeur ne s'est pas plaint de moi auprès de mon père."
+            ],
+            [
+              "{ar|قَالَ الْمُدَرِّسُ لِلطَّالِبِ: عَفَوْتُ عَنْكَ.}",
+              "Le professeur a dit à l'étudiant : Je t'ai pardonné."
+            ],
+            [
+              "{ar|لِمَ تَمْحُو هٰذِهِ الْكَلِمَةَ؟ هِيَ صَحِيحَةٌ. اُمْحُ الَّتِي بَعْدَهَا.}",
+              "Pourquoi effaces-tu ce mot ? Il est correct. Efface celui qui vient après."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|شَكَانِي} : {ar|شَكَا} + {ar|نِي} (« moi »). Dans la phrase 3, le professeur écrit {ar|أُتْلُ} avec une hamza ; on écrit d'ordinaire l'impératif avec la hamza de liaison : {ar|اُتْلُ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l28.practice-6#2",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|شَكَانِي زَمِيلِي إِلَى الْمُدَرِّسِ} ?" },
+      "choices": [
+        { "fr": "Mon camarade s'est plaint de moi auprès du professeur." },
+        { "fr": "Je me suis plaint de mon camarade auprès du professeur." },
+        { "fr": "Mon camarade m'a invité chez le professeur." }
+      ],
+      "answer": 0,
+      "explain": "{ar|شَكَا} + {ar|نِي} : « il s'est plaint de moi »."
+    },
+    {
+      "id": "medine-t2.l28.practice-6#3",
+      "type": "fill_gap",
+      "sentence": "{0} الْإِمَامُ سُورَةَ الْفِيلِ فِي الرَّكْعَةِ الْأُولَى.",
+      "fr": "L'imam a récité la sourate al-Fīl dans la première rakʿa.",
+      "gaps": [ { "answers": ["تَلَا"] } ],
+      "options": ["تَلَا", "تَلَتْ", "تَلَوْا"],
+      "explain": "{ar|الْإِمَامُ} : « il » → {ar|تَلَا}. {ar|تَلَتْ} serait « elle » ; {ar|تَلَوْا}, « ils »."
+    },
+    {
+      "id": "medine-t2.l28.practice-6#4",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai invité mon ami dans mon village.",
+      "answers": ["دَعَوْتُ صَدِيقِي إِلَى قَرْيَتِي.", "أَنَا دَعَوْتُ صَدِيقِي إِلَى قَرْيَتِي."],
+      "explain": "{ar|دَعَا} + {ar|تُ} → {ar|دَعَوْتُ} : le {ar|و} revient."
+    },
+    {
+      "id": "medine-t2.l28.practice-6#5",
+      "type": "spot",
+      "instruction": "Touche le verbe au jussif.",
+      "words": ["لَمْ", "يَشْكُنِي", "الْمُدِيرُ", "إِلَى", "أَبِي."],
+      "answers": [1],
+      "fr": "Le directeur ne s'est pas plaint de moi auprès de mon père.",
+      "explain": "{ar|يَشْكُنِي} : {ar|يَشْكُو} sans son {ar|و}, suivi de {ar|نِي} (« moi »)."
+    },
+    {
+      "id": "medine-t2.l28.practice-6#6",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|اُتْلُ سُورَةَ الرَّحْمٰنِ يَا عَلِيُّ} ?" },
+      "choices": [
+        { "fr": "Récite la sourate ar-Raḥmān, ʿAlī !" },
+        { "fr": "Je récite la sourate ar-Raḥmān, ʿAlī." },
+        { "fr": "ʿAlī a récité la sourate ar-Raḥmān." }
+      ],
+      "answer": 0,
+      "explain": "{ar|اُتْلُ} est un impératif, avec un mot d'appel {ar|يَا عَلِيُّ}."
+    },
+    {
+      "id": "medine-t2.l28.practice-6#7",
+      "type": "order",
+      "fr": "Le professeur a dit à l'étudiant : Je t'ai pardonné.",
+      "answers": [["قَالَ", "الْمُدَرِّسُ", "لِلطَّالِبِ:", "عَفَوْتُ", "عَنْكَ"]],
+      "punctuation": ".",
+      "explain": "{ar|عَفَا} + {ar|تُ} → {ar|عَفَوْتُ} ; {ar|عَنْكَ} : « de toi »."
+    },
+    {
+      "id": "medine-t2.l28.practice-6#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Pourquoi effaces-tu ce mot (à un homme) ?",
+      "answers": ["لِمَ تَمْحُو هٰذِهِ الْكَلِمَةَ؟", "لِمَاذَا تَمْحُو هٰذِهِ الْكَلِمَةَ؟"],
+      "explain": "{ar|لِمَ} ou {ar|لِمَاذَا} + {ar|تَمْحُو} (« tu effaces »)."
+    }
+  ]
+}

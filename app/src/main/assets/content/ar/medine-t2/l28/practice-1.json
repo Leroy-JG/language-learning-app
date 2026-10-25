@@ -1,0 +1,116 @@
+{
+  "id": "medine-t2.l28.practice-1",
+  "type": "grammar",
+  "title": "Exercice 1 : questions sur le texte",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t2.l28.practice-1#1",
+      "type": "tip",
+      "title": "Exercice 1 : six questions sur le texte",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur pose six questions sur les deux textes. Réponds en arabe, ou choisis la bonne réponse. Tu peux réécouter le texte avec le bouton de chaque question."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l28.practice-1#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَاذَا تَفْعَلُ سُعَادُ؟",
+      "answers": [
+        "تَكْوِي الثِّيَابَ.",
+        "هِيَ تَكْوِي الثِّيَابَ.",
+        "تَكْوِي ثِيَابًا.",
+        "سُعَادُ تَكْوِي الثِّيَابَ.",
+        "تَكْوِي سُعَادُ الثِّيَابَ."
+      ],
+      "fr": "Elle repasse les vêtements.",
+      "instruction": "Réponds en arabe : elle repasse les vêtements.",
+      "context": { "dialogue": "medine-t2.l28.dialogue-1#1" },
+      "explain": "{ar|تَكْوِي} : le présent de {ar|كَوَى} avec « elle »."
+    },
+    {
+      "id": "medine-t2.l28.practice-1#3",
+      "type": "question",
+      "prompt": { "ar": "مَا اسْمُ الزَّمِيلَةِ الَّتِي دَعَتْ سُعَادَ إِلَى بَيْتِهَا؟" },
+      "choices": [ { "ar": "اِسْمُهَا سَلْوَى." }, { "ar": "اِسْمُهَا آمِنَةُ." }, { "ar": "اِسْمُهَا هِنْدُ." } ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t2.l28.dialogue-1#1" },
+      "explain": "C'est {ar|سَلْوَى} qui a invité Suʿād : {ar|زَمِيلَتِي سَلْوَى دَعَتْنِي إِلَى بَيْتِهَا}."
+    },
+    {
+      "id": "medine-t2.l28.practice-1#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَنْ كَوَى الْمَنَادِيلَ؟",
+      "answers": [
+        "كَوَتْهَا أُمُّهَا.",
+        "أُمُّهَا كَوَتْهَا.",
+        "كَوَتْهَا أُمُّ سُعَادَ.",
+        "أُمُّ سُعَادَ كَوَتْهَا.",
+        "كَوَتِ الْمَنَادِيلَ أُمُّهَا.",
+        "أُمُّهَا كَوَتِ الْمَنَادِيلَ."
+      ],
+      "fr": "Sa mère les a repassés.",
+      "instruction": "Réponds en arabe : sa mère les a repassés.",
+      "context": { "dialogue": "medine-t2.l28.dialogue-1#1" },
+      "explain": "{ar|كَوَى} + {ar|تْ} : l'alif tombe, {ar|كَوَتْ} ; {ar|هَا} : « les »."
+    },
+    {
+      "id": "medine-t2.l28.practice-1#5",
+      "type": "question",
+      "prompt": { "ar": "إِلَى مَنْ شَكَا مَحْمُودٌ زَمِيلَهُ؟" },
+      "choices": [ { "ar": "إِلَى الْمُدِيرِ." }, { "ar": "إِلَى الْمُدَرِّسِ." }, { "ar": "إِلَى أَبِيهِ." } ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t2.l28.dialogue-2#1" },
+      "explain": "{ar|شَكَوْتُ الْيَوْمَ أَحَدَ زُمَلَائِي إِلَى الْمُدِيرِ} : auprès du directeur."
+    },
+    {
+      "id": "medine-t2.l28.practice-1#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَسَمَحَ لَهَا أَبُوهَا بِالذَّهَابِ إِلَى بَيْتِهَا؟",
+      "answers": [
+        "نَعَمْ، سَمَحَ لَهَا أَبُوهَا.",
+        "نَعَمْ، سَمَحَ لَهَا أَبُوهَا بِالذَّهَابِ.",
+        "نَعَمْ، أَبُوهَا سَمَحَ لَهَا.",
+        "نَعَمْ، سَمَحَ لَهَا بِالذَّهَابِ.",
+        "نَعَمْ، سَمَحَ لَهَا.",
+        "نَعَمْ."
+      ],
+      "fr": "Oui, son père le lui a permis.",
+      "instruction": "Réponds par « oui ».",
+      "context": { "dialogue": "medine-t2.l28.dialogue-1#1" },
+      "explain": "Ibrāhīm lui dit : {ar|اِذْهَبِي وَارْجِعِي بَعْدَ صَلَاةِ الْمَغْرِبِ}."
+    },
+    {
+      "id": "medine-t2.l28.practice-1#7",
+      "type": "question",
+      "prompt": { "ar": "لِمَ اشْتَرَى مَحْمُودٌ الْحَلْوَى؟" },
+      "choices": [
+        { "ar": "لِأَنَّهُ يُرِيدُ أَنْ يَدْعُوَ ثَلَاثَةً مِنْ زُمَلَائِهِ إِلَى بَيْتِهِ غَدًا." },
+        { "ar": "لِأَنَّهُ يُرِيدُ أَنْ يَبْنِيَ بَيْتًا جَدِيدًا." },
+        { "ar": "لِأَنَّهُ يُرِيدُ أَنْ يَشْكُوَ زَمِيلَهُ إِلَى الْمُدِيرِ." }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t2.l28.dialogue-2#1" },
+      "explain": "{ar|اِشْتَرَيْتُهَا لِأَنَّنِي أُرِيدُ أَنْ أَدْعُوَ ثَلَاثَةً مِنْ زُمَلَائِي إِلَى بَيْتِنَا غَدًا}."
+    },
+    {
+      "id": "medine-t2.l28.practice-1#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Maḥmūd s'est plaint de son camarade auprès du directeur.",
+      "answers": [
+        "شَكَا مَحْمُودٌ زَمِيلَهُ إِلَى الْمُدِيرِ.",
+        "مَحْمُودٌ شَكَا زَمِيلَهُ إِلَى الْمُدِيرِ.",
+        "شَكَا مَحْمُودٌ مِنْ زَمِيلِهِ إِلَى الْمُدِيرِ.",
+        "مَحْمُودٌ شَكَا مِنْ زَمِيلِهِ إِلَى الْمُدِيرِ."
+      ],
+      "explain": "{ar|شَكَا} + le sujet + ce dont on se plaint + {ar|إِلَى} + le directeur."
+    }
+  ]
+}

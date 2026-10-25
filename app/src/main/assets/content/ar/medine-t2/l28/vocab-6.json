@@ -1,0 +1,92 @@
+{
+  "id": "medine-t2.l28.vocab-6",
+  "type": "vocabulary",
+  "title": "Cadeaux, vêtements, enquête",
+  "icon": "bag",
+  "screens": [
+    { "id": "medine-t2.l28.vocab-6#1", "type": "present", "item": "w:hadiyya" },
+    { "id": "medine-t2.l28.vocab-6#2", "type": "present", "item": "w:tahqiq" },
+    {
+      "id": "medine-t2.l28.vocab-6#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:hadiyya",
+      "distractors": ["w:tahqiq", "w:halwa"]
+    },
+    { "id": "medine-t2.l28.vocab-6#4", "type": "present", "item": "w:thiyab" },
+    { "id": "medine-t2.l28.vocab-6#5", "type": "present", "item": "w:mumazzaq" },
+    {
+      "id": "medine-t2.l28.vocab-6#6",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:mumazzaq",
+      "distractors": ["w:thiyab", "w:hadiyya"]
+    },
+    {
+      "id": "medine-t2.l28.vocab-6#7",
+      "type": "tip",
+      "title": "Des pluriels",
+      "blocks": [
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "ثَوْبٌ", "fr": "un vêtement" },
+              "to": { "ar": "ثِيَابٌ", "fr": "des vêtements" },
+              "label": "pluriel irrégulier"
+            },
+            {
+              "from": { "ar": "هَدِيَّةٌ", "fr": "un cadeau" },
+              "to": { "ar": "هَدَايَا", "fr": "des cadeaux" },
+              "label": "pluriel irrégulier"
+            },
+            {
+              "from": { "ar": "تَحْقِيقٌ", "fr": "une enquête" },
+              "to": { "ar": "تَحْقِيقَاتٌ", "fr": "des enquêtes" },
+              "label": "pluriel en {ar|ات}"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur donne le pluriel de {ar|تَحْقِيقٌ} sous la forme {ar|ات} : on ajoute {ar|ات} à la fin du mot."
+        }
+      ]
+    },
+    { "id": "medine-t2.l28.vocab-6#8", "type": "present", "item": "w:qumama" },
+    {
+      "id": "medine-t2.l28.vocab-6#9",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:hadiyya", "w:tahqiq", "w:thiyab", "w:qumama", "w:mumazzaq"]
+    },
+    {
+      "id": "medine-t2.l28.vocab-6#10",
+      "type": "fill_gap",
+      "sentence": "هٰذَا ثَوْبٌ {0}.",
+      "fr": "C'est un vêtement déchiré.",
+      "gaps": [ { "answers": ["مُمَزَّقٌ"] } ],
+      "options": ["مُمَزَّقٌ", "مُسْتَقِيمٌ", "كَامِلٌ"],
+      "explain": "« Déchiré » : {ar|مُمَزَّقٌ}."
+    },
+    {
+      "id": "medine-t2.l28.vocab-6#11",
+      "type": "fill_gap",
+      "sentence": "هٰذِهِ {0} مِنْ خَالِي.",
+      "fr": "C'est un cadeau de mon oncle maternel.",
+      "gaps": [ { "answers": ["هَدِيَّةٌ"] } ],
+      "options": ["هَدِيَّةٌ", "قُمَامَةٌ", "تَحْقِيقٌ"],
+      "explain": "« Un cadeau » : {ar|هَدِيَّةٌ}. {ar|قُمَامَةٌ} (« des ordures ») et {ar|تَحْقِيقٌ} (« une enquête ») ne conviennent pas au sens."
+    },
+    { "id": "medine-t2.l28.vocab-6#12", "type": "build", "item": "w:tahqiq", "extra": ["غ"] },
+    {
+      "id": "medine-t2.l28.vocab-6#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le directeur a demandé une enquête.",
+      "answers": ["طَلَبَ الْمُدِيرُ تَحْقِيقًا.", "الْمُدِيرُ طَلَبَ تَحْقِيقًا."],
+      "explain": "{ar|طَلَبَ} + le sujet {ar|الْمُدِيرُ} + {ar|تَحْقِيقًا} (accusatif, indéfini)."
+    }
+  ]
+}

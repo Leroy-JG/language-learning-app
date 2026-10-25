@@ -1,0 +1,86 @@
+{
+  "id": "medine-t2.l28.vocab-9",
+  "type": "vocabulary",
+  "title": "Se plaindre, prendre",
+  "icon": "speech",
+  "screens": [
+    { "id": "medine-t2.l28.vocab-9#1", "type": "present", "item": "p:shakawtu-kadha" },
+    { "id": "medine-t2.l28.vocab-9#2", "type": "present", "item": "p:shakawtu-suda" },
+    {
+      "id": "medine-t2.l28.vocab-9#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "p:shakawtu-suda",
+      "distractors": ["p:shakawtu-kadha", "p:arini-kayfa"]
+    },
+    { "id": "medine-t2.l28.vocab-9#4", "type": "present", "item": "p:innama-ashku" },
+    {
+      "id": "medine-t2.l28.vocab-9#5",
+      "type": "tip",
+      "title": "Se plaindre de quelque chose, auprès de quelqu'un",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "On dit {ar|شَكَوْتُ} + ce dont on se plaint + {ar|إِلَى} + celui auprès de qui on se plaint."
+        },
+        {
+          "type": "table",
+          "header": ["Ce dont on se plaint", "Auprès de qui", "Phrase"],
+          "rows": [
+            ["cela ({ar|كَذَا})", "un tel ({ar|فُلَانٍ})", "{ar|شَكَوْتُ كَذَا إِلَى فُلَانٍ}"],
+            [
+              "mon mal de tête ({ar|صُدَاعِي})",
+              "le médecin ({ar|الطَّبِيبِ})",
+              "{ar|شَكَوْتُ صُدَاعِي إِلَى الطَّبِيبِ}"
+            ],
+            [
+              "ma détresse et ma tristesse",
+              "Allah ({ar|اللَّهِ})",
+              "{ar|إِنَّمَا أَشْكُو بَثِّي وَحُزْنِي إِلَى اللَّهِ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|شَكَوْتُ} : le {ar|و} d'origine de {ar|شَكَا} revient devant {ar|تُ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l28.vocab-9#6",
+      "type": "fill_gap",
+      "sentence": "شَكَوْتُ صُدَاعِي إِلَى {0}.",
+      "fr": "Je me suis plaint de mon mal de tête auprès du médecin.",
+      "gaps": [ { "answers": ["الطَّبِيبِ"] } ],
+      "options": ["الطَّبِيبِ", "الْعَشَاءِ", "الْفِيلِ"],
+      "explain": "On se plaint de son mal de tête auprès du médecin : {ar|إِلَى الطَّبِيبِ}."
+    },
+    { "id": "medine-t2.l28.vocab-9#7", "type": "present", "item": "p:tanawala-ashaa" },
+    { "id": "medine-t2.l28.vocab-9#8", "type": "present", "item": "p:tanawala-kub" },
+    { "id": "medine-t2.l28.vocab-9#9", "type": "present", "item": "p:tanawala-kitab" },
+    {
+      "id": "medine-t2.l28.vocab-9#10",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["p:tanawala-ashaa", "p:tanawala-kub", "p:tanawala-kitab", "p:shakawtu-suda"]
+    },
+    {
+      "id": "medine-t2.l28.vocab-9#11",
+      "type": "fill_gap",
+      "sentence": "تَنَاوَلَ {0} مِنْ مَاءٍ.",
+      "fr": "Il a pris un verre d'eau.",
+      "gaps": [ { "answers": ["كُوبًا"] } ],
+      "options": ["كُوبًا", "كِتَابًا", "الْعَشَاءَ"],
+      "explain": "« Un verre d'eau » : {ar|كُوبًا مِنْ مَاءٍ}."
+    },
+    {
+      "id": "medine-t2.l28.vocab-9#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Il a pris un livre.",
+      "answers": ["تَنَاوَلَ كِتَابًا.", "أَخَذَ كِتَابًا."],
+      "explain": "{ar|تَنَاوَلَ} + {ar|كِتَابًا} (accusatif, indéfini)."
+    }
+  ]
+}

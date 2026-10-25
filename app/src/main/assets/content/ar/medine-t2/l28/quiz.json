@@ -1,0 +1,196 @@
+{
+  "id": "medine-t2.l28.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t2.l28.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Dans quelle famille range-t-on {ar|مَشَى} ?" },
+      "choices": [
+        { "fr": "{ar|الْمِثَالُ} : la lettre défectueuse est au début" },
+        { "fr": "{ar|الْأَجْوَفُ} : la lettre défectueuse est au milieu" },
+        { "fr": "{ar|النَّاقِصُ} : la lettre défectueuse est à la fin" }
+      ],
+      "answer": 2,
+      "explain": "{ar|مَشَى} se termine par une lettre défectueuse : c'est un {ar|نَاقِصٌ} (verbe à finale défectueuse)."
+    },
+    {
+      "id": "medine-t2.l28.quiz#2",
+      "type": "sort",
+      "categories": [ { "fr": "un {ar|ي}" }, { "fr": "un {ar|و}" } ],
+      "cards": [
+        { "ar": "يَجْرِي", "category": 0 },
+        { "ar": "يَرْمِي", "category": 0 },
+        { "ar": "يَبْنِي", "category": 0 },
+        { "ar": "يَشْكُو", "category": 1 },
+        { "ar": "يَمْحُو", "category": 1 },
+        { "ar": "يَعْفُو", "category": 1 }
+      ],
+      "instruction": "Quelle est la lettre d'origine de ce verbe ?",
+      "explain": "Au présent, la lettre se montre : {ar|◌ِي} pour {ar|جَرَى}, {ar|رَمَى}, {ar|بَنَى} ; {ar|◌ُو} pour {ar|شَكَا}, {ar|مَحَا}, {ar|عَفَا}."
+    },
+    {
+      "id": "medine-t2.l28.quiz#3",
+      "type": "fill_gap",
+      "sentence": "سَلْوَى {0} سُعَادَ إِلَى بَيْتِهَا.",
+      "fr": "Salwā a invité Suʿād chez elle.",
+      "gaps": [ { "answers": ["دَعَتْ"] } ],
+      "options": ["دَعَتْ", "دَعَوْتُ", "دَعَوْا"],
+      "explain": "{ar|سَلْوَى} : « elle » → {ar|دَعَتْ} (l'alif tombe devant {ar|تْ})."
+    },
+    {
+      "id": "medine-t2.l28.quiz#4",
+      "type": "sort",
+      "categories": [ { "fr": "l'alif tombe" }, { "fr": "la lettre d'origine revient" } ],
+      "cards": [
+        { "ar": "رَمَتْ", "category": 0 },
+        { "ar": "تَلَتْ", "category": 0 },
+        { "ar": "عَفَتْ", "category": 0 },
+        { "ar": "رَمَيْنَ", "category": 1 },
+        { "ar": "شَكَوْتُمْ", "category": 1 },
+        { "ar": "جَرَيْتِ", "category": 1 }
+      ],
+      "instruction": "L'alif tombe-t-il ou la lettre d'origine revient-elle ?",
+      "explain": "Devant {ar|تْ} du féminin, l'alif tombe. Devant {ar|نَ}, {ar|تُمْ}, {ar|تِ}, la lettre d'origine revient."
+    },
+    {
+      "id": "medine-t2.l28.quiz#5",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|مَشَوْا} (« ils ont marché »), l'alif de {ar|مَشَى} tombe, mais la fatha reste." },
+      "answer": true,
+      "explain": "Vrai : l'alif tombe devant le wāw du groupe ; la fatha qui reste rappelle l'alif."
+    },
+    {
+      "id": "medine-t2.l28.quiz#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "رَمَى",
+      "answers": ["رَمَيْتُ"],
+      "fr": "J'ai jeté.",
+      "instruction": "Conjugue ce verbe avec {ar|أَنَا} (« je »).",
+      "explain": "{ar|رَمَى} + {ar|تُ} → {ar|رَمَيْتُ} : le {ar|ي} revient."
+    },
+    {
+      "id": "medine-t2.l28.quiz#7",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la bonne forme de « ils ont oublié » ?" },
+      "choices": [ { "ar": "نَسُوا" }, { "ar": "نَسِيُوا" }, { "ar": "نَسِينَ" } ],
+      "answer": 0,
+      "explain": "Devant le wāw du groupe, le {ar|ي} de {ar|نَسِيَ} tombe et la lettre d'avant prend une damma : {ar|نَسُوا}. {ar|نَسِينَ} serait « elles »."
+    },
+    {
+      "id": "medine-t2.l28.quiz#8",
+      "type": "fill_gap",
+      "sentence": "أَنْتُمْ {0} إِلَى الْمَسْجِدِ.",
+      "fr": "Vous marchez vers la mosquée (des hommes).",
+      "gaps": [ { "answers": ["تَمْشُونَ"] } ],
+      "options": ["تَمْشُونَ", "تَمْشِينَ", "تَمْشِي"],
+      "explain": "« Vous » (des hommes) : {ar|تَمْشُونَ}. {ar|تَمْشِينَ} serait « toi », une femme."
+    },
+    {
+      "id": "medine-t2.l28.quiz#9",
+      "type": "question",
+      "prompt": { "fr": "Quelle forme veut dire « elles marchent » ?" },
+      "choices": [ { "ar": "يَمْشِينَ" }, { "ar": "يَمْشُونَ" }, { "ar": "تَمْشِي" } ],
+      "answer": 0,
+      "explain": "Le {ar|نَ} des femmes donne {ar|يَمْشِينَ}. {ar|يَمْشُونَ} serait « ils »."
+    },
+    {
+      "id": "medine-t2.l28.quiz#10",
+      "type": "typing",
+      "ask": "question",
+      "question": "يَنْسَى",
+      "answers": ["يَنْسَوْنَ"],
+      "fr": "Ils oublient.",
+      "instruction": "Mets ce verbe avec {ar|هُمْ} (« ils »).",
+      "explain": "{ar|يَنْسَى} → {ar|يَنْسَوْنَ} : l'alif tombe devant le wāw du groupe, la fatha reste."
+    },
+    {
+      "id": "medine-t2.l28.quiz#11",
+      "type": "question",
+      "prompt": { "fr": "Que devient {ar|يَرْمِي} après {ar|لَمْ} ?" },
+      "choices": [ { "ar": "لَمْ يَرْمِ" }, { "ar": "لَمْ يَرْمِي" }, { "ar": "لَمْ يَرْمُونَ" } ],
+      "answer": 0,
+      "explain": "Le {ar|ي} tombe : {ar|لَمْ يَرْمِ}."
+    },
+    {
+      "id": "medine-t2.l28.quiz#12",
+      "type": "spot",
+      "instruction": "Touche le verbe à l'impératif (l'ordre sans « ne… pas »).",
+      "words": ["اُدْعُ", "اللَّهَ", "وَلَا", "تَدْعُ", "غَيْرَهُ."],
+      "answers": [0],
+      "fr": "Invoque Allah et n'invoque personne d'autre.",
+      "explain": "{ar|اُدْعُ} est un impératif. {ar|تَدْعُ} suit {ar|لَا} qui interdit : c'est un jussif."
+    },
+    {
+      "id": "medine-t2.l28.quiz#13",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَرْمِي",
+      "answers": ["اِرْمِ"],
+      "fr": "Jette !",
+      "instruction": "Donne l'ordre à un homme, à partir de ce présent.",
+      "explain": "{ar|تَرْمِي} → {ar|تَرْمِ} → {ar|اِرْمِ}."
+    },
+    {
+      "id": "medine-t2.l28.quiz#14",
+      "type": "fill_gap",
+      "sentence": "أَنَا لَمْ {0} الْقُمَامَةَ فِي الشَّارِعِ.",
+      "fr": "Je n'ai pas jeté les ordures dans la rue.",
+      "gaps": [ { "answers": ["أَرْمِ"] } ],
+      "options": ["أَرْمِ", "أَرْمِي", "أَرْمُو"],
+      "explain": "Après {ar|لَمْ}, {ar|أَرْمِي} perd son {ar|ي} : {ar|لَمْ أَرْمِ}."
+    },
+    {
+      "id": "medine-t2.l28.quiz#15",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi Maḥmūd est-il arrivé en retard ?" },
+      "choices": [
+        { "fr": "Le directeur les a convoqués après sa plainte" },
+        { "fr": "Il était malade" },
+        { "fr": "Il a perdu son chemin" }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t2.l28.dialogue-2#1" },
+      "explain": "{ar|شَكَوْتُ ... فَطَلَبَنَا إِلَى مَكْتَبِهِ لِلتَّحْقِيقِ}."
+    },
+    {
+      "id": "medine-t2.l28.quiz#16",
+      "type": "question",
+      "prompt": { "fr": "Que craint Āmina ?" },
+      "choices": [
+        { "fr": "Que Muḥammad tombe de l'escalier" },
+        { "fr": "Que Suʿād rentre tard" },
+        { "fr": "Que le linge soit déchiré" }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t2.l28.dialogue-1#1" },
+      "explain": "{ar|أَخْشَى أَنْ يَقَعَ} : « je crains qu'il ne tombe »."
+    },
+    { "id": "medine-t2.l28.quiz#17", "type": "build", "item": "w:waqaa", "extra": ["غ"] },
+    {
+      "id": "medine-t2.l28.quiz#18",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:yamin", "w:yasar", "w:sahib", "w:dar", "w:qawm"]
+    },
+    {
+      "id": "medine-t2.l28.quiz#19",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'étudiant a plié la feuille.",
+      "answers": ["طَوَى الطَّالِبُ الْوَرَقَةَ.", "الطَّالِبُ طَوَى الْوَرَقَةَ."],
+      "explain": "{ar|طَوَى} + le sujet + {ar|الْوَرَقَةَ} (accusatif)."
+    },
+    {
+      "id": "medine-t2.l28.quiz#20",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Nous avons invité nos camarades.",
+      "answers": ["دَعَوْنَا زُمَلَاءَنَا.", "نَحْنُ دَعَوْنَا زُمَلَاءَنَا."],
+      "explain": "{ar|دَعَا} + {ar|نَا} → {ar|دَعَوْنَا} : le {ar|و} revient ; {ar|زُمَلَاءَنَا} : « nos camarades »."
+    }
+  ]
+}

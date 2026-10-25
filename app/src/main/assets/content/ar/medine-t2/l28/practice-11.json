@@ -1,0 +1,103 @@
+{
+  "id": "medine-t2.l28.practice-11",
+  "type": "grammar",
+  "title": "Exercices 10 et 11 : oublier, craindre, rester",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t2.l28.practice-11#1",
+      "type": "tip",
+      "title": "Exercice 10 : trois verbes dont le passé se termine par {ar|ي}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le passé de ces verbes se termine par {ar|ي} ; leur présent par un alif. Après {ar|لَمْ} et à l'impératif, l'alif tombe."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Après {ar|لَمْ}", "Impératif"],
+          "rows": [
+            ["{ar|نَسِيَ}", "{ar|يَنْسَى}", "{ar|لَمْ يَنْسَ}", "{ar|اِنْسَ}"],
+            ["{ar|خَشِيَ}", "{ar|يَخْشَى}", "{ar|لَمْ يَخْشَ}", "{ar|اِخْشَ}"],
+            ["{ar|بَقِيَ}", "{ar|يَبْقَى}", "{ar|لَمْ يَبْقَ}", "{ar|اِبْقَ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Exercice 11, phrases 1 à 4 : {ar|أَبَقِيَ مِنَ الطَّعَامِ شَيْءٌ؟ - لَا، لَمْ يَبْقَ مِنْهُ شَيْءٌ.} (« Est-il resté de la nourriture ? — Non, il n'en est rien resté. ») ; {ar|ذَهَبَتْ أُمِّي إِلَى مَكَّةَ وَبَقِيَتْ هُنَاكَ شَهْرَيْنِ.} ; {ar|لَا تَنْسَ مَا قُلْتُ لَكَ.} ; {ar|نَسِيتُ مَعْنَى هٰذِهِ الْكَلِمَةِ.}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l28.practice-11#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "نَسِيَ",
+      "answers": ["لَمْ يَنْسَ"],
+      "fr": "Il n'a pas oublié.",
+      "instruction": "Donne le jussif après {ar|لَمْ}, avec « il ».",
+      "explain": "{ar|يَنْسَى} → {ar|لَمْ يَنْسَ} : l'alif tombe, la fatha reste."
+    },
+    {
+      "id": "medine-t2.l28.practice-11#3",
+      "type": "fill_gap",
+      "sentence": "أَبَقِيَ مِنَ الطَّعَامِ شَيْءٌ؟ لَا، لَمْ {0} مِنْهُ شَيْءٌ.",
+      "fr": "Est-il resté de la nourriture ? Non, il n'en est rien resté.",
+      "gaps": [ { "answers": ["يَبْقَ"] } ],
+      "options": ["يَبْقَ", "يَبْقَى", "يَبْقَوْنَ"],
+      "explain": "{ar|يَبْقَى} perd son alif après {ar|لَمْ} : {ar|لَمْ يَبْقَ}."
+    },
+    {
+      "id": "medine-t2.l28.practice-11#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "خَشِيَ",
+      "answers": ["اِخْشَ"],
+      "fr": "Crains !",
+      "instruction": "Donne l'ordre à un homme.",
+      "explain": "{ar|خَشِيَ} → {ar|يَخْشَى} → {ar|تَخْشَ} → {ar|اِخْشَ}."
+    },
+    {
+      "id": "medine-t2.l28.practice-11#5",
+      "type": "order",
+      "fr": "Ma mère est allée à La Mecque et y est restée deux mois.",
+      "answers": [
+        ["ذَهَبَتْ", "أُمِّي", "إِلَى", "مَكَّةَ", "وَبَقِيَتْ", "هُنَاكَ", "شَهْرَيْنِ"],
+        ["ذَهَبَتْ", "أُمِّي", "إِلَى", "مَكَّةَ", "وَبَقِيَتْ", "شَهْرَيْنِ", "هُنَاكَ"]
+      ],
+      "punctuation": ".",
+      "explain": "{ar|بَقِيَتْ} : le {ar|ي} reste devant {ar|تْ} ; {ar|شَهْرَيْنِ} : « deux mois »."
+    },
+    {
+      "id": "medine-t2.l28.practice-11#6",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|نَسِيتُ مَعْنَى هٰذِهِ الْكَلِمَةِ} ?" },
+      "choices": [
+        { "fr": "J'ai oublié le sens de ce mot." },
+        { "fr": "J'oublie le sens de ce mot." },
+        { "fr": "Elle a oublié le sens de ce mot." }
+      ],
+      "answer": 0,
+      "explain": "{ar|نَسِيَ} + {ar|تُ} → {ar|نَسِيتُ} : « j'ai oublié »."
+    },
+    {
+      "id": "medine-t2.l28.practice-11#7",
+      "type": "typing",
+      "ask": "audio",
+      "fr": "N'oublie pas ce que je t'ai dit.",
+      "answers": ["لَا تَنْسَ مَا قُلْتُ لَكَ."],
+      "explain": "{ar|لَا} + le jussif {ar|تَنْسَ}."
+    },
+    {
+      "id": "medine-t2.l28.practice-11#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "بَقِيَ",
+      "answers": ["لَمْ يَبْقَ"],
+      "fr": "Il n'est pas resté.",
+      "instruction": "Donne le jussif après {ar|لَمْ}, avec « il ».",
+      "explain": "{ar|يَبْقَى} → {ar|لَمْ يَبْقَ}."
+    }
+  ]
+}

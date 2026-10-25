@@ -1,0 +1,139 @@
+{
+  "id": "medine-t2.l28.grammar-4",
+  "type": "grammar",
+  "title": "Au passé : les verbes en {ar|ي} et en {ar|و}",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t2.l28.grammar-4#1",
+      "type": "tip",
+      "title": "Une dernière lettre qui reste",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Les verbes dont le passé se termine par un vrai {ar|ي} ou un vrai {ar|و} ({ar|نَسِيَ}, {ar|بَقِيَ}, {ar|خَشِيَ}, {ar|سَرُوَ}) se conjuguent comme les verbes ordinaires : leur dernière lettre **reste**, sauf dans les cas communs que tu viens de voir (le wāw du groupe)."
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "{ar|هِيَ}", "{ar|أَنْتَ}", "{ar|هُمَا}", "{ar|هُمْ}", "{ar|هُنَّ}"],
+          "rows": [
+            ["{ar|بَقِيَ}", "{ar|بَقِيَتْ}", "{ar|بَقِيتَ}", "{ar|بَقِيَا}", "{ar|بَقُوا}", "{ar|بَقِينَ}"],
+            ["{ar|سَرُوَ}", "{ar|سَرُوَتْ}", "{ar|سَرُوتَ}", "{ar|سَرُوَا}", "{ar|سَرُوا}", "{ar|سَرُونَ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Tu n'as pas à retenir {ar|سَرُوَ} (un verbe rare) : retiens la façon dont il se conjugue."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l28.grammar-4#2",
+      "type": "tip",
+      "title": "Deux verbes en {ar|ي}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "{ar|نَسِيَ} et {ar|بَقِيَ} à toutes les personnes. Leur présent se termine par un alif : {ar|يَنْسَى}, {ar|يَبْقَى}."
+        },
+        {
+          "type": "table",
+          "header": ["Pronom", "{ar|نَسِيَ}", "{ar|بَقِيَ}"],
+          "rows": [
+            ["{ar|أَنَا}", "{ar|نَسِيتُ}", "{ar|بَقِيتُ}"],
+            ["{ar|نَحْنُ}", "{ar|نَسِينَا}", "{ar|بَقِينَا}"],
+            ["{ar|أَنْتَ}", "{ar|نَسِيتَ}", "{ar|بَقِيتَ}"],
+            ["{ar|أَنْتِ}", "{ar|نَسِيتِ}", "{ar|بَقِيتِ}"],
+            ["{ar|أَنْتُمَا}", "{ar|نَسِيتُمَا}", "{ar|بَقِيتُمَا}"],
+            ["{ar|أَنْتُمْ}", "{ar|نَسِيتُمْ}", "{ar|بَقِيتُمْ}"],
+            ["{ar|أَنْتُنَّ}", "{ar|نَسِيتُنَّ}", "{ar|بَقِيتُنَّ}"],
+            ["{ar|هُوَ}", "{ar|نَسِيَ}", "{ar|بَقِيَ}"],
+            ["{ar|هِيَ}", "{ar|نَسِيَتْ}", "{ar|بَقِيَتْ}"],
+            ["{ar|هُمَا}", "{ar|نَسِيَا}", "{ar|بَقِيَا}"],
+            ["{ar|هُمْ}", "{ar|نَسُوا}", "{ar|بَقُوا}"],
+            ["{ar|هُنَّ}", "{ar|نَسِينَ}", "{ar|بَقِينَ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Compare avec {ar|مَشَتْ} : ici, le {ar|ي} **ne tombe pas** au féminin ({ar|نَسِيَتْ}). Il ne tombe qu'avec le wāw du groupe ({ar|نَسُوا}, {ar|بَقُوا})."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l28.grammar-4#3",
+      "type": "sort",
+      "categories": [ { "fr": "la lettre reste" }, { "fr": "la lettre tombe" } ],
+      "cards": [
+        { "ar": "نَسِيَتْ", "category": 0 },
+        { "ar": "نَسِينَا", "category": 0 },
+        { "ar": "بَقِيَا", "category": 0 },
+        { "ar": "نَسِينَ", "category": 0 },
+        { "ar": "خَشِيتُ", "category": 0 },
+        { "ar": "نَسُوا", "category": 1 },
+        { "ar": "بَقُوا", "category": 1 },
+        { "ar": "خَشُوا", "category": 1 }
+      ],
+      "instruction": "La dernière lettre du verbe reste-t-elle ?",
+      "explain": "Elle reste devant {ar|تْ}, {ar|تُ}, l'alif du duel et {ar|نَ}. Elle tombe seulement devant le wāw du groupe : {ar|نَسُوا}, {ar|بَقُوا}, {ar|خَشُوا}."
+    },
+    {
+      "id": "medine-t2.l28.grammar-4#4",
+      "type": "fill_gap",
+      "sentence": "الطُّلَّابُ {0} الدَّرْسَ.",
+      "fr": "Les étudiants ont oublié la leçon.",
+      "gaps": [ { "answers": ["نَسُوا"] } ],
+      "options": ["نَسُوا", "نَسِيَتْ", "نَسِينَ"],
+      "explain": "{ar|الطُّلَّابُ} : « ils » → {ar|نَسُوا}. {ar|نَسِينَ} serait « elles »."
+    },
+    {
+      "id": "medine-t2.l28.grammar-4#5",
+      "type": "fill_gap",
+      "sentence": "أَنَا {0} مَعْنَى هٰذِهِ الْكَلِمَةِ.",
+      "fr": "J'ai oublié le sens de ce mot.",
+      "gaps": [ { "answers": ["نَسِيتُ"] } ],
+      "options": ["نَسِيتُ", "نَسِيَ", "نَسُوا"],
+      "explain": "« J'ai oublié » : {ar|نَسِيَ} + {ar|تُ} → {ar|نَسِيتُ}."
+    },
+    {
+      "id": "medine-t2.l28.grammar-4#6",
+      "type": "true_false",
+      "statement": { "fr": "{ar|نَسِيَتْ} (« elle a oublié ») garde son {ar|ي}." },
+      "answer": true,
+      "explain": "Vrai : au féminin, le {ar|ي} reste ({ar|نَسِيَتْ}). Il ne tombe qu'avec le wāw du groupe ({ar|نَسُوا})."
+    },
+    {
+      "id": "medine-t2.l28.grammar-4#7",
+      "type": "order",
+      "fr": "La fille a oublié le livre.",
+      "answers": [["نَسِيَتِ", "الْبِنْتُ", "الْكِتَابَ"], ["الْبِنْتُ", "نَسِيَتِ", "الْكِتَابَ"]],
+      "punctuation": ".",
+      "explain": "{ar|نَسِيَتْ} prend une kasra devant l'article ({ar|نَسِيَتِ}). Le verbe peut précéder ou suivre le sujet."
+    },
+    {
+      "id": "medine-t2.l28.grammar-4#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "نَسِيَ",
+      "answers": ["نَسِينَا"],
+      "fr": "Nous avons oublié.",
+      "instruction": "Conjugue ce verbe avec {ar|نَحْنُ} (« nous »).",
+      "explain": "{ar|نَسِيَ} + {ar|نَا} → {ar|نَسِينَا}."
+    },
+    {
+      "id": "medine-t2.l28.grammar-4#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ils sont restés deux mois là-bas.",
+      "answers": [
+        "بَقُوا هُنَاكَ شَهْرَيْنِ.",
+        "هُمْ بَقُوا هُنَاكَ شَهْرَيْنِ.",
+        "بَقُوا شَهْرَيْنِ هُنَاكَ.",
+        "هُمْ بَقُوا شَهْرَيْنِ هُنَاكَ."
+      ],
+      "explain": "{ar|بَقِيَ} + le wāw du groupe → {ar|بَقُوا} ; {ar|شَهْرَيْنِ} : « deux mois »."
+    }
+  ]
+}

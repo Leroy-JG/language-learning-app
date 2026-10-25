@@ -1,0 +1,113 @@
+{
+  "id": "medine-t2.l28.practice-2",
+  "type": "grammar",
+  "title": "Exercices 2 et 3 : les verbes en {ar|ي}",
+  "icon": "notebook",
+  "screens": [
+    {
+      "id": "medine-t2.l28.practice-2#1",
+      "type": "tip",
+      "title": "Exercices 2 et 3 : passé, présent, jussif, impératif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne trois modèles, puis demande de trouver les quatre formes d'autres verbes. Tu pars du passé : l'alif final cache un {ar|ي}."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Après {ar|لَمْ}", "Impératif"],
+          "rows": [
+            ["{ar|بَكَى}", "{ar|يَبْكِي}", "{ar|لَمْ يَبْكِ}", "{ar|اِبْكِ}"],
+            ["{ar|مَشَى}", "{ar|يَمْشِي}", "{ar|لَمْ يَمْشِ}", "{ar|اِمْشِ}"],
+            ["{ar|كَوَى}", "{ar|يَكْوِي}", "{ar|لَمْ يَكْوِ}", "{ar|اِكْوِ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur écrit l'origine du présent : {ar|يَبْكِي} vient de {ar|يَبْكِيُ} (la damma sur le {ar|ي} ne se dit pas, chapitre 13)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l28.practice-2#2",
+      "type": "sort",
+      "categories": [ { "fr": "un {ar|ي}" }, { "fr": "un {ar|و}" } ],
+      "cards": [
+        { "ar": "جَرَى", "category": 0 },
+        { "ar": "رَمَى", "category": 0 },
+        { "ar": "بَنَى", "category": 0 },
+        { "ar": "سَقَى", "category": 0 },
+        { "ar": "شَكَا", "category": 1 },
+        { "ar": "مَحَا", "category": 1 },
+        { "ar": "عَفَا", "category": 1 },
+        { "ar": "تَلَا", "category": 1 }
+      ],
+      "instruction": "Quelle est la lettre d'origine de l'alif final ?",
+      "explain": "L'alif écrit {ar|ى} cache un {ar|ي} ({ar|يَجْرِي}, {ar|يَرْمِي}, {ar|يَبْنِي}, {ar|يَسْقِي}). L'alif écrit {ar|ا} cache un {ar|و} ({ar|يَشْكُو}, {ar|يَمْحُو}, {ar|يَعْفُو}, {ar|يَتْلُو})."
+    },
+    {
+      "id": "medine-t2.l28.practice-2#3",
+      "type": "typing",
+      "ask": "question",
+      "question": "جَرَى",
+      "answers": ["لَمْ يَجْرِ"],
+      "fr": "Il n'a pas couru.",
+      "instruction": "Donne le jussif après {ar|لَمْ}, avec « il ».",
+      "explain": "{ar|جَرَى} → {ar|يَجْرِي} → {ar|لَمْ يَجْرِ} : le {ar|ي} tombe."
+    },
+    {
+      "id": "medine-t2.l28.practice-2#4",
+      "type": "fill_gap",
+      "sentence": "يَا وَلَدُ، {0} الْكُرَةَ.",
+      "fr": "Garçon, lance le ballon !",
+      "gaps": [ { "answers": ["اِرْمِ"] } ],
+      "options": ["اِرْمِ", "رَمَى", "يَرْمِي"],
+      "explain": "Un ordre à un garçon : l'impératif {ar|اِرْمِ} (de {ar|تَرْمِي} → {ar|تَرْمِ} → {ar|اِرْمِ})."
+    },
+    {
+      "id": "medine-t2.l28.practice-2#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "بَنَى",
+      "answers": ["اِبْنِ"],
+      "fr": "Construis !",
+      "instruction": "Donne l'ordre à un homme.",
+      "explain": "{ar|بَنَى} → {ar|يَبْنِي} → {ar|تَبْنِ} → {ar|اِبْنِ} (kasra : le présent a une kasra)."
+    },
+    {
+      "id": "medine-t2.l28.practice-2#6",
+      "type": "question",
+      "prompt": { "fr": "Quel est le jussif de {ar|يَسْقِي} ?" },
+      "choices": [ { "ar": "لَمْ يَسْقِ" }, { "ar": "لَمْ يَسْقِي" }, { "ar": "لَمْ يَسْقُونَ" } ],
+      "answer": 0,
+      "explain": "Le {ar|ي} tombe et la kasra reste : {ar|لَمْ يَسْقِ}."
+    },
+    {
+      "id": "medine-t2.l28.practice-2#7",
+      "type": "order",
+      "fr": "Il n'a pas couru dans la rue.",
+      "answers": [["لَمْ", "يَجْرِ", "فِي", "الشَّارِعِ"]],
+      "punctuation": ".",
+      "explain": "{ar|لَمْ} + le jussif {ar|يَجْرِ} : le {ar|ي} est tombé."
+    },
+    {
+      "id": "medine-t2.l28.practice-2#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "سَقَى",
+      "answers": ["يَسْقِي"],
+      "fr": "Il donne à boire.",
+      "instruction": "Donne le présent, avec « il ».",
+      "explain": "{ar|سَقَى} → {ar|يَسْقِي} : le {ar|ي} se montre."
+    },
+    {
+      "id": "medine-t2.l28.practice-2#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ne lance pas le ballon (à un homme).",
+      "answers": ["لَا تَرْمِ الْكُرَةَ."],
+      "explain": "{ar|لَا} + le jussif {ar|تَرْمِ} + {ar|الْكُرَةَ}."
+    }
+  ]
+}

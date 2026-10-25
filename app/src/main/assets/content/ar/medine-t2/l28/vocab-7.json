@@ -1,0 +1,70 @@
+{
+  "id": "medine-t2.l28.vocab-7",
+  "type": "vocabulary",
+  "title": "Le défunt et ses biens",
+  "icon": "mosque",
+  "screens": [
+    { "id": "medine-t2.l28.vocab-7#1", "type": "present", "item": "w:mayyit" },
+    { "id": "medine-t2.l28.vocab-7#2", "type": "present", "item": "w:mal" },
+    {
+      "id": "medine-t2.l28.vocab-7#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:mayyit",
+      "distractors": ["w:mal", "w:qabr"]
+    },
+    { "id": "medine-t2.l28.vocab-7#4", "type": "present", "item": "w:tabia" },
+    {
+      "id": "medine-t2.l28.vocab-7#5",
+      "type": "tip",
+      "title": "Un hadith pour retenir ces mots",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur cite ce hadith du Prophète ﷺ, rapporté par al-Bukhārī et Muslim (le texte varie un peu d'une version à l'autre) :"
+        },
+        {
+          "type": "example",
+          "ar": "يَتْبَعُ الْمَيِّتَ ثَلَاثَةٌ: أَهْلُهُ وَمَالُهُ وَعَمَلُهُ. فَيَرْجِعُ اثْنَانِ وَيَبْقَى وَاحِدٌ. يَرْجِعُ أَهْلُهُ وَمَالُهُ وَيَبْقَى عَمَلُهُ.",
+          "fr": "Trois choses suivent le défunt : sa famille, ses biens et ses actes. Deux reviennent et une seule reste. Sa famille et ses biens reviennent, et ses actes restent."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|يَرْجِعُ} (« il revient ») est le présent de {ar|رَجَعَ}. {ar|يَبْقَى} (« il reste ») est le présent de {ar|بَقِيَ}, que tu viens de voir."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l28.vocab-7#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:mayyit", "w:mal", "w:tabia", "w:qabr"]
+    },
+    {
+      "id": "medine-t2.l28.vocab-7#7",
+      "type": "fill_gap",
+      "sentence": "{0} الرِّجَالُ الْمَيِّتَ إِلَى الْقَبْرِ.",
+      "fr": "Les hommes ont suivi le défunt jusqu'à la tombe.",
+      "gaps": [ { "answers": ["تَبِعَ"] } ],
+      "options": ["تَبِعَ", "جَرَى", "رَمَى"],
+      "explain": "« Suivre » : {ar|تَبِعَ}. Le verbe vient avant son sujet pluriel : il reste au singulier."
+    },
+    { "id": "medine-t2.l28.vocab-7#8", "type": "build", "item": "w:mal", "extra": ["ن"] },
+    {
+      "id": "medine-t2.l28.vocab-7#9",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:tabia",
+      "distractors": ["w:akhadha", "w:talaba"]
+    },
+    {
+      "id": "medine-t2.l28.vocab-7#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les hommes ont suivi le défunt jusqu'à la tombe.",
+      "answers": ["تَبِعَ الرِّجَالُ الْمَيِّتَ إِلَى الْقَبْرِ.", "الرِّجَالُ تَبِعُوا الْمَيِّتَ إِلَى الْقَبْرِ."],
+      "explain": "{ar|تَبِعَ} + le sujet {ar|الرِّجَالُ} + le complément d'objet {ar|الْمَيِّتَ}."
+    }
+  ]
+}
