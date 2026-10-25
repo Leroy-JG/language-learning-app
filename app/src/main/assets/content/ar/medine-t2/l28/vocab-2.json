@@ -1,0 +1,94 @@
+{
+  "id": "medine-t2.l28.vocab-2",
+  "type": "vocabulary",
+  "title": "Se plaindre, effacer, pardonner",
+  "icon": "speech",
+  "screens": [
+    { "id": "medine-t2.l28.vocab-2#1", "type": "present", "item": "w:shaka" },
+    { "id": "medine-t2.l28.vocab-2#2", "type": "present", "item": "w:maha" },
+    {
+      "id": "medine-t2.l28.vocab-2#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:shaka",
+      "distractors": ["w:maha", "w:daa"]
+    },
+    { "id": "medine-t2.l28.vocab-2#4", "type": "present", "item": "w:afa" },
+    {
+      "id": "medine-t2.l28.vocab-2#5",
+      "type": "tip",
+      "title": "Trois verbes en {ar|و}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Comme {ar|دَعَا} et {ar|تَلَا}, ces verbes cachent un {ar|و} : il se montre au présent, avec une damma sur la lettre qui précède."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "شَكَا", "fr": "il s'est plaint" },
+              "to": { "ar": "يَشْكُو", "fr": "il se plaint" },
+              "label": "le {ar|و} se montre"
+            },
+            {
+              "from": { "ar": "مَحَا", "fr": "il a effacé" },
+              "to": { "ar": "يَمْحُو", "fr": "il efface" },
+              "label": "le {ar|و} se montre"
+            },
+            {
+              "from": { "ar": "عَفَا", "fr": "il a pardonné" },
+              "to": { "ar": "يَعْفُو", "fr": "il pardonne" },
+              "label": "le {ar|و} se montre"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Ces verbes s'écrivent avec un alif {ar|ا}, car leur lettre d'origine est un {ar|و}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l28.vocab-2#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:shaka", "w:maha", "w:afa", "w:daa"]
+    },
+    {
+      "id": "medine-t2.l28.vocab-2#7",
+      "type": "fill_gap",
+      "sentence": "{0} الطَّالِبُ الْكَلِمَةَ مِنَ الدَّفْتَرِ.",
+      "fr": "L'étudiant a effacé le mot du cahier.",
+      "gaps": [ { "answers": ["مَحَا"] } ],
+      "options": ["مَحَا", "شَكَا", "عَفَا"],
+      "explain": "« Effacer » : {ar|مَحَا}. {ar|شَكَا} voudrait dire « se plaindre » ; {ar|عَفَا}, « pardonner »."
+    },
+    {
+      "id": "medine-t2.l28.vocab-2#8",
+      "type": "fill_gap",
+      "sentence": "{0} الْمُدَرِّسُ عَنِ الطَّالِبِ.",
+      "fr": "Le professeur a pardonné à l'étudiant.",
+      "gaps": [ { "answers": ["عَفَا"] } ],
+      "options": ["عَفَا", "مَحَا", "شَكَا"],
+      "explain": "« Pardonner à quelqu'un » : {ar|عَفَا عَنْ}. Devant {ar|الطَّالِبِ}, le sukūn de {ar|عَنْ} devient une kasra."
+    },
+    { "id": "medine-t2.l28.vocab-2#9", "type": "build", "item": "w:maha", "extra": ["ص"] },
+    {
+      "id": "medine-t2.l28.vocab-2#10",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:afa",
+      "distractors": ["w:maha", "w:shaka"]
+    },
+    {
+      "id": "medine-t2.l28.vocab-2#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'étudiant s'est plaint de son camarade auprès du directeur.",
+      "answers": ["شَكَا الطَّالِبُ زَمِيلَهُ إِلَى الْمُدِيرِ.", "الطَّالِبُ شَكَا زَمِيلَهُ إِلَى الْمُدِيرِ."],
+      "explain": "{ar|شَكَا} + ce dont on se plaint ({ar|زَمِيلَهُ}) + {ar|إِلَى} + celui auprès de qui on se plaint."
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "id": "medine-t2.l28.vocab-8",
+  "type": "vocabulary",
+  "title": "Viens ! Montre-moi !",
+  "icon": "pointing",
+  "screens": [
+    { "id": "medine-t2.l28.vocab-8#1", "type": "present", "item": "p:taalay-hind" },
+    { "id": "medine-t2.l28.vocab-8#2", "type": "present", "item": "p:taalaw-tullab" },
+    {
+      "id": "medine-t2.l28.vocab-8#3",
+      "type": "tip",
+      "title": "« Viens ! » à trois personnes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "L'impératif {ar|تَعَالَ} s'adresse à un homme. Pour une femme ou plusieurs hommes, on lui ajoute le pronom, comme à tout impératif."
+        },
+        {
+          "type": "table",
+          "header": ["À qui ?", "Forme", "Exemple"],
+          "rows": [
+            ["un homme", "{ar|تَعَالَ}", "{ar|تَعَالَ يَا زَيْدُ}"],
+            ["une femme", "{ar|تَعَالَيْ}", "{ar|تَعَالَيْ يَا هِنْدُ}"],
+            ["plusieurs hommes", "{ar|تَعَالَوْا}", "{ar|تَعَالَوْا يَا طُلَّابَ الْعِلْمِ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l28.vocab-8#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "p:taalay-hind",
+      "distractors": ["p:taalaw-tullab", "p:hayya-bina"]
+    },
+    { "id": "medine-t2.l28.vocab-8#5", "type": "present", "item": "p:arini-kitabak" },
+    { "id": "medine-t2.l28.vocab-8#6", "type": "present", "item": "p:arini-kayfa" },
+    {
+      "id": "medine-t2.l28.vocab-8#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["p:taalay-hind", "p:taalaw-tullab", "p:arini-kitabak", "p:arini-kayfa"]
+    },
+    {
+      "id": "medine-t2.l28.vocab-8#8",
+      "type": "fill_gap",
+      "sentence": "{0} يَا هِنْدُ.",
+      "fr": "Viens, Hind !",
+      "gaps": [ { "answers": ["تَعَالَيْ"] } ],
+      "options": ["تَعَالَيْ", "تَعَالَ", "تَعَالَوْا"],
+      "explain": "Hind est une femme : {ar|تَعَالَيْ}, avec le {ar|ي} de « toi » (une femme)."
+    },
+    {
+      "id": "medine-t2.l28.vocab-8#9",
+      "type": "fill_gap",
+      "sentence": "{0} يَا طُلَّابَ الْعِلْمِ.",
+      "fr": "Venez, étudiants !",
+      "gaps": [ { "answers": ["تَعَالَوْا"] } ],
+      "options": ["تَعَالَوْا", "تَعَالَيْ", "تَعَالَ"],
+      "explain": "On parle à plusieurs hommes : {ar|تَعَالَوْا}, avec le wāw du groupe."
+    },
+    {
+      "id": "medine-t2.l28.vocab-8#10",
+      "type": "order",
+      "fr": "Montre-moi ton livre !",
+      "answers": [["أَرِنِي", "كِتَابَكَ"]],
+      "punctuation": "!",
+      "explain": "{ar|أَرِنِي} : « montre-moi » ; {ar|كِتَابَكَ} : « ton livre » (accusatif)."
+    },
+    {
+      "id": "medine-t2.l28.vocab-8#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Viens, Zayd !",
+      "answers": ["تَعَالَ يَا زَيْدُ.", "يَا زَيْدُ تَعَالَ."],
+      "explain": "Un ordre à un homme : {ar|تَعَالَ}."
+    }
+  ]
+}

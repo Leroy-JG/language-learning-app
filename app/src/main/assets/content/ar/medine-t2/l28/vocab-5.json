@@ -1,0 +1,81 @@
+{
+  "id": "medine-t2.l28.vocab-5",
+  "type": "vocabulary",
+  "title": "La demeure, les compagnons, le jour",
+  "icon": "house",
+  "screens": [
+    { "id": "medine-t2.l28.vocab-5#1", "type": "present", "item": "w:dar" },
+    { "id": "medine-t2.l28.vocab-5#2", "type": "present", "item": "w:sahib" },
+    {
+      "id": "medine-t2.l28.vocab-5#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:dar",
+      "distractors": ["w:sahib", "w:bab"]
+    },
+    { "id": "medine-t2.l28.vocab-5#4", "type": "present", "item": "w:qawm" },
+    { "id": "medine-t2.l28.vocab-5#5", "type": "present", "item": "w:fil-2" },
+    {
+      "id": "medine-t2.l28.vocab-5#6",
+      "type": "tip",
+      "title": "Des pluriels à apprendre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ces quatre noms ont un pluriel irrégulier (un pluriel « brisé ») : il faut l'apprendre avec le mot."
+        },
+        {
+          "type": "table",
+          "header": ["Singulier", "Pluriel", "Sens"],
+          "rows": [
+            ["{ar|دَارٌ}", "{ar|دِيَارٌ}", "demeures"],
+            ["{ar|صَاحِبٌ}", "{ar|أَصْحَابٌ}", "compagnons"],
+            ["{ar|قَوْمٌ}", "{ar|أَقْوَامٌ}", "peuples"],
+            ["{ar|فِيلٌ}", "{ar|أَفْيَالٌ}", "éléphants"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l28.vocab-5#7",
+      "type": "match",
+      "mode": "sing-plur",
+      "items": ["w:dar", "w:sahib", "w:qawm", "w:fil-2"]
+    },
+    { "id": "medine-t2.l28.vocab-5#8", "type": "present", "item": "w:nahar" },
+    {
+      "id": "medine-t2.l28.vocab-5#9",
+      "type": "fill_gap",
+      "sentence": "هَلْ عَلِمْتَ قِصَّةَ {0} نُوحٍ؟",
+      "fr": "Connais-tu l'histoire du peuple de Nūḥ ?",
+      "gaps": [ { "answers": ["قَوْمِ"] } ],
+      "options": ["قَوْمِ", "فِيلِ", "نَهَارِ"],
+      "explain": "« Le peuple de Nūḥ » : {ar|قَوْمِ نُوحٍ}. {ar|قَوْمِ} est au génitif, complément de {ar|قِصَّةَ}, et il n'a pas d'article parce qu'il est suivi de {ar|نُوحٍ} (annexion)."
+    },
+    {
+      "id": "medine-t2.l28.vocab-5#10",
+      "type": "fill_gap",
+      "sentence": "لَا تَنَمْ فِي {0}.",
+      "fr": "Ne dors pas pendant la journée.",
+      "gaps": [ { "answers": ["النَّهَارِ"] } ],
+      "options": ["النَّهَارِ", "الْفِيلِ", "الصِّرَاطِ"],
+      "explain": "« Pendant la journée » : {ar|فِي النَّهَارِ}."
+    },
+    { "id": "medine-t2.l28.vocab-5#11", "type": "build", "item": "w:dar", "extra": ["ذ"] },
+    {
+      "id": "medine-t2.l28.vocab-5#12",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:sahib",
+      "distractors": ["w:qawm", "w:dar"]
+    },
+    {
+      "id": "medine-t2.l28.vocab-5#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd est dans la demeure.",
+      "answers": ["زَيْدٌ فِي الدَّارِ.", "فِي الدَّارِ زَيْدٌ."],
+      "explain": "{ar|فِي} + {ar|الدَّارِ} (génitif après la préposition)."
+    }
+  ]
+}

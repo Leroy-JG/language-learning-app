@@ -1,0 +1,111 @@
+{
+  "id": "medine-t2.l28.practice-5",
+  "type": "grammar",
+  "title": "Exercice 4 : lire les phrases (2)",
+  "icon": "books",
+  "screens": [
+    {
+      "id": "medine-t2.l28.practice-5#1",
+      "type": "tip",
+      "title": "Exercice 4 : six phrases de plus (9 et 12 à 16)",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Phrase", "Sens"],
+          "rows": [
+            ["{ar|اِجْرِي يَا بِنْتُ.}", "Cours, fille !"],
+            [
+              "{ar|أَكَوَيْتِ الْقُمْصَانَ يَا أُمِّي؟ - لَا، لَمْ أَكْوِهَا بَعْدُ.}",
+              "As-tu repassé les chemises, maman ? — Non, je ne les ai pas encore repassées."
+            ],
+            [
+              "{ar|يَا أَحْمَدُ اِكْوِ هٰذَا الْقَمِيصَ وَلَا تَكْوِ ذٰلِكَ فَإِنَّهُ مُمَزَّقٌ.}",
+              "Aḥmad, repasse cette chemise et ne repasse pas celle-là, car elle est déchirée."
+            ],
+            [
+              "{ar|بِكَمِ اشْتَرَيْتَ هٰذِهِ السَّاعَةَ الْجَمِيلَةَ يَا عَبْدَ اللَّهِ؟ - أَنَا لَمْ أَشْتَرِهَا. إِنَّهَا هَدِيَّةٌ مِنْ خَالِي.}",
+              "Combien as-tu acheté cette belle montre, ʿAbd Allāh ? — Je ne l'ai pas achetée. C'est un cadeau de mon oncle maternel."
+            ],
+            [
+              "{ar|لَا تَشْتَرِ هٰذِهِ السَّيَّارَةَ يَا أَحْمَدُ فَإِنَّهَا قَدِيمَةٌ جِدًّا.}",
+              "N'achète pas cette voiture, Aḥmad, car elle est très vieille."
+            ],
+            [
+              "{ar|أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ؟}",
+              "N'as-tu pas vu comment ton Seigneur a agi envers les gens de l'éléphant ? (Coran, sourate al-Fīl, 105 : 1)"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|الْقُمْصَانَ} est le pluriel de {ar|قَمِيصٌ} (chapitre 1) : on le reprend par {ar|هَا} (« les »), comme tout pluriel de choses. {ar|بِكَمِ اشْتَرَيْتَ} : « combien as-tu payé ? » (mot à mot « à combien as-tu acheté ? »)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l28.practice-5#2",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|لَا، لَمْ أَكْوِهَا بَعْدُ} ?" },
+      "choices": [
+        { "fr": "Non, je ne les ai pas encore repassées." },
+        { "fr": "Non, je ne les repasserai pas." },
+        { "fr": "Oui, je les ai déjà repassées." }
+      ],
+      "answer": 0,
+      "explain": "{ar|لَمْ أَكْوِ} : « je n'ai pas repassé » ; {ar|هَا} : « les » ; {ar|بَعْدُ} : « encore »."
+    },
+    {
+      "id": "medine-t2.l28.practice-5#3",
+      "type": "fill_gap",
+      "sentence": "يَا أَحْمَدُ، {0} هٰذَا الْقَمِيصَ وَلَا {1} ذٰلِكَ فَإِنَّهُ مُمَزَّقٌ.",
+      "fr": "Aḥmad, repasse cette chemise et ne repasse pas celle-là, car elle est déchirée.",
+      "gaps": [ { "answers": ["اِكْوِ"] }, { "answers": ["تَكْوِ"] } ],
+      "options": ["اِكْوِ", "تَكْوِ", "كَوَى"],
+      "explain": "Un ordre : {ar|اِكْوِ}. Après {ar|لَا} qui interdit : le jussif {ar|تَكْوِ} (le {ar|ي} est tombé)."
+    },
+    {
+      "id": "medine-t2.l28.practice-5#4",
+      "type": "spot",
+      "instruction": "Touche le verbe au jussif.",
+      "words": ["أَنَا", "لَمْ", "أَشْتَرِهَا."],
+      "answers": [2],
+      "fr": "Moi, je ne l'ai pas achetée.",
+      "explain": "{ar|أَشْتَرِهَا} : {ar|أَشْتَرِي} sans son {ar|ي} (jussif, après {ar|لَمْ}), suivi de {ar|هَا} (« la »)."
+    },
+    {
+      "id": "medine-t2.l28.practice-5#5",
+      "type": "order",
+      "fr": "N'achète pas cette voiture, Aḥmad, car elle est très vieille.",
+      "answers": [
+        ["لَا", "تَشْتَرِ", "هٰذِهِ", "السَّيَّارَةَ", "يَا", "أَحْمَدُ", "فَإِنَّهَا", "قَدِيمَةٌ", "جِدًّا"],
+        ["يَا", "أَحْمَدُ", "لَا", "تَشْتَرِ", "هٰذِهِ", "السَّيَّارَةَ", "فَإِنَّهَا", "قَدِيمَةٌ", "جِدًّا"]
+      ],
+      "punctuation": ".",
+      "explain": "{ar|لَا تَشْتَرِ} : le {ar|ي} de {ar|تَشْتَرِي} est tombé. {ar|فَإِنَّهَا} : « car elle »."
+    },
+    {
+      "id": "medine-t2.l28.practice-5#6",
+      "type": "typing",
+      "ask": "audio",
+      "fr": "N'as-tu pas vu comment ton Seigneur a agi envers les gens de l'éléphant ?",
+      "answers": ["أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ؟"],
+      "explain": "{ar|تَرَ} : le jussif de {ar|تَرَى} (l'alif tombe) ; {ar|أَصْحَابِ الْفِيلِ} : « les gens de l'éléphant »."
+    },
+    {
+      "id": "medine-t2.l28.practice-5#7",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|لَمْ أَشْتَرِهَا}, le {ar|ي} de {ar|أَشْتَرِي} est tombé." },
+      "answer": true,
+      "explain": "Vrai : après {ar|لَمْ}, le {ar|ي} tombe, et la kasra reste devant {ar|هَا}."
+    },
+    {
+      "id": "medine-t2.l28.practice-5#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Cours, fille !",
+      "answers": ["اِجْرِي يَا بِنْتُ.", "يَا بِنْتُ اِجْرِي."],
+      "explain": "À une femme : {ar|اِجْرِي}, avec le {ar|ي} de « toi » (une femme)."
+    }
+  ]
+}

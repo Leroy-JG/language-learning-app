@@ -1,0 +1,80 @@
+{
+  "id": "medine-t2.l28.vocab-4",
+  "type": "vocabulary",
+  "title": "À droite, à gauche, tout droit",
+  "icon": "road",
+  "screens": [
+    { "id": "medine-t2.l28.vocab-4#1", "type": "present", "item": "w:yamin" },
+    { "id": "medine-t2.l28.vocab-4#2", "type": "present", "item": "w:yasar" },
+    {
+      "id": "medine-t2.l28.vocab-4#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:yamin",
+      "distractors": ["w:yasar", "w:yad"]
+    },
+    { "id": "medine-t2.l28.vocab-4#4", "type": "present", "item": "w:sirat" },
+    { "id": "medine-t2.l28.vocab-4#5", "type": "present", "item": "w:mustaqim" },
+    {
+      "id": "medine-t2.l28.vocab-4#6",
+      "type": "tip",
+      "title": "Le droit chemin",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le mot {ar|صِرَاطٌ} (« un chemin ») s'emploie surtout avec {ar|مُسْتَقِيمٌ} (« droit ») : c'est une demande que les musulmans répètent à chaque prière, dans la sourate al-Fātiḥa."
+        },
+        {
+          "type": "example",
+          "ar": "اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ.",
+          "fr": "Guide-nous dans le droit chemin."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|اِهْدِنَا} est l'impératif de {ar|هَدَى} (« guider ») suivi de {ar|نَا} (« nous »). Les deux mots de la fin portent l'article et s'accordent : {ar|الصِّرَاطَ الْمُسْتَقِيمَ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l28.vocab-4#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:yamin", "w:yasar", "w:sirat", "w:mustaqim"]
+    },
+    {
+      "id": "medine-t2.l28.vocab-4#8",
+      "type": "fill_gap",
+      "sentence": "الْمَسْجِدُ عَلَى {0} وَالْمَدْرَسَةُ عَلَى {1}.",
+      "fr": "La mosquée est à droite et l'école est à gauche.",
+      "gaps": [ { "answers": ["الْيَمِينِ"] }, { "answers": ["الْيَسَارِ"] } ],
+      "options": ["الْيَمِينِ", "الْيَسَارِ", "الصِّرَاطِ"],
+      "explain": "« À droite » : {ar|عَلَى الْيَمِينِ}. « À gauche » : {ar|عَلَى الْيَسَارِ}."
+    },
+    {
+      "id": "medine-t2.l28.vocab-4#9",
+      "type": "fill_gap",
+      "sentence": "هٰذَا شَارِعٌ {0}.",
+      "fr": "C'est une rue droite.",
+      "gaps": [ { "answers": ["مُسْتَقِيمٌ"] } ],
+      "options": ["مُسْتَقِيمٌ", "يَمِينٌ", "يَسَارٌ"],
+      "explain": "« Droit » : {ar|مُسْتَقِيمٌ}, un adjectif qui s'accorde avec {ar|شَارِعٌ}."
+    },
+    { "id": "medine-t2.l28.vocab-4#10", "type": "build", "item": "w:sirat", "extra": ["ض"] },
+    {
+      "id": "medine-t2.l28.vocab-4#11",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:mustaqim",
+      "distractors": ["w:yamin", "w:sirat"]
+    },
+    {
+      "id": "medine-t2.l28.vocab-4#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "La mosquée est à ta droite.",
+      "answers": ["الْمَسْجِدُ عَلَى يَمِينِكَ."],
+      "explain": "{ar|عَلَى يَمِينِكَ} : « à ta droite » ({ar|كَ} : « ton »)."
+    }
+  ]
+}

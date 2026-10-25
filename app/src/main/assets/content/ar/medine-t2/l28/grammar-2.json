@@ -1,0 +1,170 @@
+{
+  "id": "medine-t2.l28.grammar-2",
+  "type": "grammar",
+  "title": "Quand la lettre finale tombe",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t2.l28.grammar-2#1",
+      "type": "tip",
+      "title": "Trois cas communs",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quelle que soit la lettre finale (alif, {ar|ي} ou {ar|و}), elle **tombe** dans trois cas, communs à tous les verbes à finale défectueuse :"
+        },
+        {
+          "type": "table",
+          "header": ["Cas", "Quand ?"],
+          "rows": [
+            ["**1**", "le sujet est le {ar|وَاوُ الْجَمَاعَةِ} (le « wāw du groupe » : « ils », des hommes)"],
+            [
+              "**2**",
+              "le sujet est le {ar|يَاءُ الْمُخَاطَبَةِ} (le « yā' de celle à qui l'on parle » : « toi », une femme)"
+            ],
+            ["**3**", "le verbe est au jussif (par exemple après {ar|لَمْ})"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l28.grammar-2#2",
+      "type": "tip",
+      "title": "Les exemples du professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur le montre avec trois verbes, un par sorte de lettre finale :"
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "Ils (passé)", "Ils (présent)", "Toi, une femme (présent)", "Jussif"],
+          "rows": [
+            ["{ar|جَرَى}", "{ar|جَرَوْا}", "{ar|يَجْرُونَ}", "{ar|تَجْرِينَ}", "{ar|لَمْ يَجْرِ}"],
+            ["{ar|بَقِيَ}", "{ar|بَقُوا}", "{ar|يَبْقَوْنَ}", "{ar|تَبْقَيْنَ}", "{ar|لَمْ يَبْقَ}"],
+            ["{ar|سَرُوَ}", "{ar|سَرُوا}", "{ar|يَسْرُونَ}", "{ar|تَسْرِينَ}", "{ar|لَمْ يَسْرُ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|سَرُوَ} est un verbe rare : retiens seulement ses formes. La forme {ar|تَجْرِينَ} s'écrit pareil pour « vous » (plusieurs femmes) : le contexte tranche (voir plus loin)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l28.grammar-2#3",
+      "type": "tip",
+      "title": "Ce que devient la lettre d'avant",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand la lettre finale tombe devant le {ar|وَاوُ الْجَمَاعَةِ}, la lettre qui la précède s'adapte à ce {ar|و} :"
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "Avec « ils »", "Ce qui se passe"],
+          "rows": [
+            ["{ar|مَشَى} (alif)", "{ar|مَشَوْا}", "l'alif tombe ; la fatha reste, comme un souvenir de l'alif"],
+            [
+              "{ar|نَسِيَ} ({ar|ي})",
+              "{ar|نَسُوا}",
+              "le {ar|ي} tombe ; la lettre d'avant prend une damma, que le {ar|و} du groupe demande"
+            ],
+            [
+              "{ar|يَمْشِي} (présent)",
+              "{ar|يَمْشُونَ}",
+              "le {ar|ي} tombe ; la kasra de la lettre d'avant devient une damma"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans {ar|مَشَوْا}, l'alif écrit après le {ar|و} ne se prononce pas."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l28.grammar-2#4",
+      "type": "sort",
+      "categories": [ { "fr": "avec le wāw du groupe (« ils »)" }, { "fr": "au jussif (après {ar|لَمْ})" } ],
+      "cards": [
+        { "ar": "جَرَوْا", "category": 0 },
+        { "ar": "يَبْقَوْنَ", "category": 0 },
+        { "ar": "بَقُوا", "category": 0 },
+        { "ar": "لَمْ يَجْرِ", "category": 1 },
+        { "ar": "لَمْ يَسْرُ", "category": 1 },
+        { "ar": "لَمْ يَبْقَ", "category": 1 }
+      ],
+      "instruction": "Pourquoi la lettre finale est-elle tombée ?",
+      "explain": "{ar|جَرَوْا}, {ar|يَبْقَوْنَ}, {ar|بَقُوا} : le sujet est « ils ». {ar|لَمْ يَجْرِ}, {ar|لَمْ يَسْرُ}, {ar|لَمْ يَبْقَ} : le verbe est au jussif."
+    },
+    {
+      "id": "medine-t2.l28.grammar-2#5",
+      "type": "fill_gap",
+      "sentence": "الْأَوْلَادُ {0} فِي الشَّارِعِ.",
+      "fr": "Les garçons ont marché dans la rue.",
+      "gaps": [ { "answers": ["مَشَوْا"] } ],
+      "options": ["مَشَوْا", "مَشَتْ", "مَشَيْنَ"],
+      "explain": "{ar|الْأَوْلَادُ} : « ils » → {ar|مَشَوْا}. {ar|مَشَتْ} serait « elle » ; {ar|مَشَيْنَ}, « elles »."
+    },
+    {
+      "id": "medine-t2.l28.grammar-2#6",
+      "type": "fill_gap",
+      "sentence": "يَا هِنْدُ، أَنْتِ {0} إِلَى الْمَدْرَسَةِ.",
+      "fr": "Hind, tu marches jusqu'à l'école.",
+      "gaps": [ { "answers": ["تَمْشِينَ"] } ],
+      "options": ["تَمْشِينَ", "تَمْشِي", "تَمْشُونَ"],
+      "explain": "On parle à une femme ({ar|أَنْتِ}) : {ar|تَمْشِينَ}, avec le {ar|ي} de « toi » et le {ar|نَ} du nominatif. {ar|تَمْشُونَ} serait « vous », des hommes."
+    },
+    {
+      "id": "medine-t2.l28.grammar-2#7",
+      "type": "tip",
+      "title": "Voir les morceaux",
+      "blocks": [
+        {
+          "type": "breakdown",
+          "ar": "مَشَوْا",
+          "fr": "ils ont marché",
+          "parts": [ { "ar": "مَشَ", "fr": "le verbe, sans l'alif" }, { "ar": "وْا", "fr": "ils" } ]
+        },
+        {
+          "type": "breakdown",
+          "ar": "يَمْشُونَ",
+          "fr": "ils marchent",
+          "parts": [ { "ar": "يَمْشُ", "fr": "le verbe, sans le {ar|ي}" }, { "ar": "ونَ", "fr": "ils" } ]
+        },
+        {
+          "type": "breakdown",
+          "ar": "تَمْشِينَ",
+          "fr": "tu marches (à une femme)",
+          "parts": [ { "ar": "تَمْشِ", "fr": "le verbe, sans le {ar|ي}" }, { "ar": "ينَ", "fr": "toi, une femme" } ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l28.grammar-2#8",
+      "type": "true_false",
+      "statement": { "fr": "« Ils ont marché » se dit {ar|مَشَيُوا}, avec le {ar|ي} de {ar|مَشَى}." },
+      "answer": false,
+      "explain": "Faux : avec le wāw du groupe, la lettre finale tombe : {ar|مَشَوْا}."
+    },
+    {
+      "id": "medine-t2.l28.grammar-2#9",
+      "type": "order",
+      "fr": "Les garçons marchent dans la rue.",
+      "answers": [["الْأَوْلَادُ", "يَمْشُونَ", "فِي", "الشَّارِعِ"]],
+      "punctuation": ".",
+      "explain": "Le sujet {ar|الْأَوْلَادُ} vient avant le verbe : le verbe s'accorde ({ar|يَمْشُونَ}, « ils »)."
+    },
+    {
+      "id": "medine-t2.l28.grammar-2#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ils ont marché.",
+      "answers": ["مَشَوْا.", "هُمْ مَشَوْا."],
+      "explain": "{ar|مَشَى} + le wāw du groupe : l'alif tombe, {ar|مَشَوْا}."
+    }
+  ]
+}

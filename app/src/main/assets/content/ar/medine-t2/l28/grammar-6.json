@@ -1,0 +1,171 @@
+{
+  "id": "medine-t2.l28.grammar-6",
+  "type": "grammar",
+  "title": "Après {ar|لَمْ}, {ar|لَا} et à l'impératif",
+  "icon": "speech",
+  "screens": [
+    {
+      "id": "medine-t2.l28.grammar-6#1",
+      "type": "tip",
+      "title": "Au jussif : la lettre tombe, le pronom reste",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au jussif, le verbe à la forme simple perd sa lettre finale (chapitre 13). Pour les autres personnes, comme pour les verbes ordinaires, c'est le {ar|ن} de la fin qui tombe : les lettres qui restent sont celles du pronom."
+        },
+        {
+          "type": "table",
+          "header": ["Pronom", "{ar|مَشَى}", "{ar|دَعَا}", "{ar|نَسِيَ}"],
+          "rows": [
+            ["{ar|أَنَا}", "{ar|لَمْ أَمْشِ}", "{ar|لَمْ أَدْعُ}", "{ar|لَمْ أَنْسَ}"],
+            ["{ar|أَنْتَ}", "{ar|لَمْ تَمْشِ}", "{ar|لَمْ تَدْعُ}", "{ar|لَمْ تَنْسَ}"],
+            ["{ar|هُوَ}", "{ar|لَمْ يَمْشِ}", "{ar|لَمْ يَدْعُ}", "{ar|لَمْ يَنْسَ}"],
+            ["{ar|أَنْتِ}", "{ar|لَمْ تَمْشِي}", "{ar|لَمْ تَدْعِي}", "{ar|لَمْ تَنْسَيْ}"],
+            ["{ar|هُمَا}", "{ar|لَمْ يَمْشِيَا}", "{ar|لَمْ يَدْعُوَا}", "{ar|لَمْ يَنْسَيَا}"],
+            ["{ar|هُمْ}", "{ar|لَمْ يَمْشُوا}", "{ar|لَمْ يَدْعُوا}", "{ar|لَمْ يَنْسَوْا}"],
+            ["{ar|هُنَّ}", "{ar|لَمْ يَمْشِينَ}", "{ar|لَمْ يَدْعُونَ}", "{ar|لَمْ يَنْسَيْنَ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Avec {ar|هُنَّ} (« elles »), rien ne tombe : le {ar|نَ} est un pronom, pas une marque du nominatif."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l28.grammar-6#2",
+      "type": "tip",
+      "title": "L'impératif : on part du jussif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Comme pour tous les verbes (chapitre 14) : on prend le jussif de « toi », on enlève la lettre du présent, et on ajoute la hamza de liaison."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "تَمْشِي", "fr": "tu marches" },
+              "to": { "ar": "اِمْشِ", "fr": "marche !" },
+              "label": "on enlève {ar|تَ} (le {ar|ي} est déjà tombé)"
+            },
+            {
+              "from": { "ar": "تَدْعُو", "fr": "tu invoques" },
+              "to": { "ar": "اُدْعُ", "fr": "invoque !" },
+              "label": "on enlève {ar|تَ} (le {ar|و} est déjà tombé)"
+            },
+            {
+              "from": { "ar": "تَنْسَى", "fr": "tu oublies" },
+              "to": { "ar": "اِنْسَ", "fr": "oublie !" },
+              "label": "on enlève {ar|تَ} (l'alif est déjà tombé)"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "header": ["À qui ?", "{ar|مَشَى}", "{ar|دَعَا}", "{ar|نَسِيَ}"],
+          "rows": [
+            ["{ar|أَنْتَ}", "{ar|اِمْشِ}", "{ar|اُدْعُ}", "{ar|اِنْسَ}"],
+            ["{ar|أَنْتِ}", "{ar|اِمْشِي}", "{ar|اُدْعِي}", "{ar|اِنْسَيْ}"],
+            ["{ar|أَنْتُمَا}", "{ar|اِمْشِيَا}", "{ar|اُدْعُوَا}", "{ar|اِنْسَيَا}"],
+            ["{ar|أَنْتُمْ}", "{ar|اِمْشُوا}", "{ar|اُدْعُوا}", "{ar|اِنْسَوْا}"],
+            ["{ar|أَنْتُنَّ}", "{ar|اِمْشِينَ}", "{ar|اُدْعُونَ}", "{ar|اِنْسَيْنَ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "La hamza de liaison prend une damma si la 2ᵉ lettre de la racine porte une damma au présent ({ar|يَدْعُو} → {ar|اُدْعُ}), une kasra sinon ({ar|يَمْشِي} → {ar|اِمْشِ}, {ar|يَنْسَى} → {ar|اِنْسَ})."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l28.grammar-6#3",
+      "type": "tip",
+      "title": "Interdire : {ar|لَا} + le jussif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour interdire, on met {ar|لَا} devant le jussif. C'est la même forme qu'après {ar|لَمْ}, mais le sens est un ordre négatif."
+        },
+        { "type": "example", "ar": "لَا تَمْشِ فِي الشَّمْسِ.", "fr": "Ne marche pas au soleil." },
+        { "type": "example", "ar": "لَا تَنْسَ مَا قُلْتُ لَكَ.", "fr": "N'oublie pas ce que je t'ai dit." },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Ne confonds pas : {ar|لَمْ تَمْشِ} (« tu n'as pas marché ») est un constat ; {ar|لَا تَمْشِ} (« ne marche pas ! ») est un ordre. La forme du verbe est la même."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l28.grammar-6#4",
+      "type": "sort",
+      "categories": [ { "fr": "après {ar|لَمْ} (constat)" }, { "fr": "ordre (impératif)" } ],
+      "cards": [
+        { "ar": "لَمْ تَدْعُ", "category": 0 },
+        { "ar": "لَمْ يَنْسَ", "category": 0 },
+        { "ar": "لَمْ أَمْشِ", "category": 0 },
+        { "ar": "اُدْعُ", "category": 1 },
+        { "ar": "اِنْسَ", "category": 1 },
+        { "ar": "اِمْشِ", "category": 1 }
+      ],
+      "instruction": "Constat ou ordre ?",
+      "explain": "{ar|لَمْ تَدْعُ}, {ar|لَمْ يَنْسَ}, {ar|لَمْ أَمْشِ} : un jussif après {ar|لَمْ}. {ar|اُدْعُ}, {ar|اِنْسَ}, {ar|اِمْشِ} : des ordres, avec la hamza de liaison."
+    },
+    {
+      "id": "medine-t2.l28.grammar-6#5",
+      "type": "fill_gap",
+      "sentence": "يَا وَلَدُ، لَا {0} فِي الشَّارِعِ.",
+      "fr": "Garçon, ne cours pas dans la rue !",
+      "gaps": [ { "answers": ["تَجْرِ"] } ],
+      "options": ["تَجْرِ", "تَجْرِي", "تَجْرُوا"],
+      "explain": "On parle à un garçon : {ar|تَجْرِي} perd son {ar|ي} → {ar|لَا تَجْرِ}. {ar|تَجْرِي} serait pour une fille ; {ar|تَجْرُوا}, pour plusieurs garçons."
+    },
+    {
+      "id": "medine-t2.l28.grammar-6#6",
+      "type": "fill_gap",
+      "sentence": "يَا طُلَّابُ، لَا {0} الدَّرْسَ.",
+      "fr": "Étudiants, n'oubliez pas la leçon !",
+      "gaps": [ { "answers": ["تَنْسَوْا"] } ],
+      "options": ["تَنْسَوْا", "تَنْسَ", "تَنْسَيْ"],
+      "explain": "On parle à plusieurs hommes : {ar|تَنْسَوْنَ} perd son {ar|ن} → {ar|لَا تَنْسَوْا}."
+    },
+    {
+      "id": "medine-t2.l28.grammar-6#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَدْعُو",
+      "answers": ["اُدْعُ"],
+      "fr": "Invoque !",
+      "instruction": "Donne l'ordre à un homme, à partir de ce présent.",
+      "explain": "{ar|تَدْعُو} → {ar|تَدْعُ} → {ar|اُدْعُ} (damma, comme {ar|اُكْتُبْ})."
+    },
+    {
+      "id": "medine-t2.l28.grammar-6#8",
+      "type": "order",
+      "fr": "Ne marche pas au soleil.",
+      "answers": [["لَا", "تَمْشِ", "فِي", "الشَّمْسِ"]],
+      "punctuation": ".",
+      "explain": "{ar|لَا} + le jussif {ar|تَمْشِ} : le {ar|ي} est tombé."
+    },
+    {
+      "id": "medine-t2.l28.grammar-6#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَنْسَى",
+      "answers": ["اِنْسَ"],
+      "fr": "Oublie !",
+      "instruction": "Donne l'ordre à un homme, à partir de ce présent.",
+      "explain": "{ar|تَنْسَى} → {ar|تَنْسَ} → {ar|اِنْسَ} (kasra : le présent a une fatha)."
+    },
+    {
+      "id": "medine-t2.l28.grammar-6#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "N'oublie pas ce que je t'ai dit.",
+      "answers": ["لَا تَنْسَ مَا قُلْتُ لَكَ."],
+      "explain": "{ar|لَا} + {ar|تَنْسَ} + {ar|مَا قُلْتُ لَكَ} (« ce que je t'ai dit »)."
+    }
+  ]
+}

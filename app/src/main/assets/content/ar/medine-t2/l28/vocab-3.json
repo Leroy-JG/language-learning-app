@@ -1,0 +1,92 @@
+{
+  "id": "medine-t2.l28.vocab-3",
+  "type": "vocabulary",
+  "title": "Plier, tomber, craindre",
+  "icon": "notebook",
+  "screens": [
+    { "id": "medine-t2.l28.vocab-3#1", "type": "present", "item": "w:tawa" },
+    { "id": "medine-t2.l28.vocab-3#2", "type": "present", "item": "w:waqaa" },
+    {
+      "id": "medine-t2.l28.vocab-3#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:waqaa",
+      "distractors": ["w:tawa", "w:masha"]
+    },
+    { "id": "medine-t2.l28.vocab-3#4", "type": "present", "item": "w:khashiya" },
+    {
+      "id": "medine-t2.l28.vocab-3#5",
+      "type": "tip",
+      "title": "Trois verbes, trois cas",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ne te laisse pas piéger par la dernière lettre du passé : seuls deux de ces verbes ont une finale défectueuse."
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "Famille", "Présent"],
+          "rows": [
+            ["{ar|طَوَى}", "{ar|النَّاقِصُ} ({ar|ي} caché)", "{ar|يَطْوِي}"],
+            ["{ar|وَقَعَ}", "{ar|الْمِثَالُ} (le {ar|و} du début tombe)", "{ar|يَقَعُ}"],
+            ["{ar|خَشِيَ}", "{ar|النَّاقِصُ} (passé en {ar|ي})", "{ar|يَخْشَى}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Comme {ar|نَسِيَ} et {ar|بَقِيَ}, {ar|خَشِيَ} se termine par {ar|ي} au passé et par un alif au présent."
+        }
+      ]
+    },
+    { "id": "medine-t2.l28.vocab-3#6", "type": "present", "item": "w:taala" },
+    {
+      "id": "medine-t2.l28.vocab-3#7",
+      "type": "sort",
+      "categories": [ { "fr": "finale défectueuse" }, { "fr": "pas de finale défectueuse" } ],
+      "cards": [
+        { "ar": "طَوَى", "category": 0 },
+        { "ar": "خَشِيَ", "category": 0 },
+        { "ar": "جَرَى", "category": 0 },
+        { "ar": "وَقَعَ", "category": 1 },
+        { "ar": "كَتَبَ", "category": 1 },
+        { "ar": "وَجَدَ", "category": 1 }
+      ],
+      "instruction": "Ce verbe a-t-il une finale défectueuse ?",
+      "explain": "{ar|طَوَى}, {ar|خَشِيَ} et {ar|جَرَى} se terminent par une lettre défectueuse. {ar|وَقَعَ} finit par {ar|ع}, {ar|كَتَبَ} par {ar|ب}, {ar|وَجَدَ} par {ar|د}."
+    },
+    {
+      "id": "medine-t2.l28.vocab-3#8",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:tawa", "w:waqaa", "w:khashiya", "w:taala"]
+    },
+    {
+      "id": "medine-t2.l28.vocab-3#9",
+      "type": "fill_gap",
+      "sentence": "{0} الْقَلَمُ مِنْ يَدِي.",
+      "fr": "Le stylo est tombé de ma main.",
+      "gaps": [ { "answers": ["وَقَعَ"] } ],
+      "options": ["وَقَعَ", "طَوَى", "خَشِيَ"],
+      "explain": "« Tomber » : {ar|وَقَعَ}."
+    },
+    {
+      "id": "medine-t2.l28.vocab-3#10",
+      "type": "fill_gap",
+      "sentence": "يَا زَيْدُ، {0} هُنَا.",
+      "fr": "Zayd, viens ici !",
+      "gaps": [ { "answers": ["تَعَالَ"] } ],
+      "options": ["تَعَالَ", "طَوَى", "وَقَعَ"],
+      "explain": "Un ordre à un homme : {ar|تَعَالَ}."
+    },
+    { "id": "medine-t2.l28.vocab-3#11", "type": "build", "item": "w:khashiya", "extra": ["ت"] },
+    {
+      "id": "medine-t2.l28.vocab-3#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le garçon a craint le chien.",
+      "answers": ["خَشِيَ الْوَلَدُ الْكَلْبَ.", "الْوَلَدُ خَشِيَ الْكَلْبَ."],
+      "explain": "{ar|خَشِيَ} + le sujet + le complément d'objet {ar|الْكَلْبَ} (accusatif)."
+    }
+  ]
+}

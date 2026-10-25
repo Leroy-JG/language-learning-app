@@ -1,0 +1,86 @@
+{
+  "id": "medine-t2.l28.practice-12",
+  "type": "grammar",
+  "title": "Exercice 11 : craindre Allah, le défunt",
+  "icon": "mosque",
+  "screens": [
+    {
+      "id": "medine-t2.l28.practice-12#1",
+      "type": "tip",
+      "title": "Exercice 11 : quatre phrases de plus (5 à 8)",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Phrase", "Sens"],
+          "rows": [
+            ["{ar|اِخْشَ اللَّهَ وَلَا تَخْشَ أَحَدًا غَيْرَهُ.}", "Crains Allah et ne crains personne d'autre."],
+            ["{ar|أَنَا أَنْسَى كَثِيرًا.}", "J'oublie beaucoup."],
+            [
+              "{ar|مَا حَضَرَ طَلْحَةُ مُنْذُ أُسْبُوعَيْنِ. أَخْشَى أَنْ يَكُونَ مَرِيضًا.}",
+              "Ṭalḥa n'est pas venu depuis deux semaines. Je crains qu'il soit malade."
+            ],
+            [
+              "{ar|يَتْبَعُ الْمَيِّتَ ثَلَاثَةٌ: أَهْلُهُ وَمَالُهُ وَعَمَلُهُ. فَيَرْجِعُ اثْنَانِ وَيَبْقَى وَاحِدٌ. يَرْجِعُ أَهْلُهُ وَمَالُهُ وَيَبْقَى عَمَلُهُ.}",
+              "Trois choses suivent le défunt : sa famille, ses biens et ses actes. Deux reviennent et une seule reste. Sa famille et ses biens reviennent, et ses actes restent."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|كَثِيرًا} veut dire ici « beaucoup, souvent ». {ar|أَحَدًا غَيْرَهُ} : « quelqu'un d'autre que lui ». {ar|أُسْبُوعَيْنِ} : le duel de {ar|أُسْبُوعٌ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l28.practice-12#2",
+      "type": "fill_gap",
+      "sentence": "{0} اللَّهَ وَلَا {1} أَحَدًا غَيْرَهُ.",
+      "fr": "Crains Allah et ne crains personne d'autre.",
+      "gaps": [ { "answers": ["اِخْشَ"] }, { "answers": ["تَخْشَ"] } ],
+      "options": ["اِخْشَ", "تَخْشَ", "خَشِيَ"],
+      "explain": "Un ordre : {ar|اِخْشَ}. Après {ar|لَا} qui interdit : le jussif {ar|تَخْشَ}."
+    },
+    {
+      "id": "medine-t2.l28.practice-12#3",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|أَنَا أَنْسَى كَثِيرًا} ?" },
+      "choices": [ { "fr": "J'oublie beaucoup." }, { "fr": "J'ai beaucoup oublié." }, { "fr": "Je n'oublie pas." } ],
+      "answer": 0,
+      "explain": "{ar|أَنْسَى} : le présent de {ar|نَسِيَ} avec « je »."
+    },
+    {
+      "id": "medine-t2.l28.practice-12#4",
+      "type": "spot",
+      "instruction": "Touche le verbe qui exprime la crainte.",
+      "words": ["أَخْشَى", "أَنْ", "يَكُونَ", "مَرِيضًا."],
+      "answers": [0],
+      "fr": "Je crains qu'il soit malade.",
+      "explain": "{ar|أَخْشَى} : le présent de {ar|خَشِيَ} avec « je »."
+    },
+    {
+      "id": "medine-t2.l28.practice-12#5",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ṭalḥa n'est pas venu depuis deux semaines.",
+      "answers": ["مَا حَضَرَ طَلْحَةُ مُنْذُ أُسْبُوعَيْنِ.", "لَمْ يَحْضُرْ طَلْحَةُ مُنْذُ أُسْبُوعَيْنِ."],
+      "explain": "{ar|مَا} + le passé, ou {ar|لَمْ} + le jussif : deux façons de nier le passé (chapitre 21)."
+    },
+    {
+      "id": "medine-t2.l28.practice-12#6",
+      "type": "question",
+      "prompt": { "fr": "D'après le hadith, que reste-t-il avec le défunt ?" },
+      "choices": [ { "fr": "Ses actes" }, { "fr": "Sa famille" }, { "fr": "Ses biens" } ],
+      "answer": 0,
+      "explain": "{ar|يَرْجِعُ أَهْلُهُ وَمَالُهُ وَيَبْقَى عَمَلُهُ} : sa famille et ses biens reviennent, ses actes restent."
+    },
+    {
+      "id": "medine-t2.l28.practice-12#7",
+      "type": "order",
+      "fr": "Sa famille et ses biens reviennent, et ses actes restent.",
+      "answers": [["يَرْجِعُ", "أَهْلُهُ", "وَمَالُهُ", "وَيَبْقَى", "عَمَلُهُ"]],
+      "punctuation": ".",
+      "explain": "{ar|يَبْقَى} : le présent de {ar|بَقِيَ}, avec « il »."
+    }
+  ]
+}

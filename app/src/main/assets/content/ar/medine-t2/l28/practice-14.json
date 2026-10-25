@@ -1,0 +1,105 @@
+{
+  "id": "medine-t2.l28.practice-14",
+  "type": "grammar",
+  "title": "Exercices 13, 16 et 19 : le présent",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t2.l28.practice-14#1",
+      "type": "tip",
+      "title": "Exercices 13, 16 et 19 : conjuguer au présent",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Même exercice au présent, avec {ar|يَمْشِي}, {ar|يَنْسَى} et {ar|يَدْعُو}. Le professeur note l'origine de chaque forme (par exemple {ar|تَمْشُونَ} vient de {ar|تَمْشِيُونَ})."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l28.practice-14#2",
+      "type": "fill_gap",
+      "sentence": "نَحْنُ {0} الدَّرْسَ.",
+      "fr": "Nous oublions la leçon.",
+      "gaps": [ { "answers": ["نَنْسَى"] } ],
+      "options": ["نَنْسَى", "يَنْسَى", "تَنْسَى"],
+      "explain": "{ar|نَحْنُ} : la lettre du présent est {ar|نَ} : {ar|نَنْسَى}."
+    },
+    {
+      "id": "medine-t2.l28.practice-14#3",
+      "type": "fill_gap",
+      "sentence": "أَنْتِ {0} زَمِيلَتَكِ إِلَى بَيْتِكِ.",
+      "fr": "Tu invites ta camarade chez toi (à une femme).",
+      "gaps": [ { "answers": ["تَدْعِينَ"] } ],
+      "options": ["تَدْعِينَ", "تَدْعُو", "تَدْعُونَ"],
+      "explain": "« Toi » (une femme) : {ar|تَدْعِينَ}, avec le {ar|ي} du pronom."
+    },
+    {
+      "id": "medine-t2.l28.practice-14#4",
+      "type": "sort",
+      "categories": [ { "fr": "un seul (« il »)" }, { "fr": "plusieurs (« ils »)" } ],
+      "cards": [
+        { "ar": "يَمْشِي", "category": 0 },
+        { "ar": "يَدْعُو", "category": 0 },
+        { "ar": "يَنْسَى", "category": 0 },
+        { "ar": "يَمْشُونَ", "category": 1 },
+        { "ar": "يَنْسَوْنَ", "category": 1 },
+        { "ar": "يَدْعُونَ", "category": 1 }
+      ],
+      "instruction": "Un seul homme ou plusieurs ?",
+      "explain": "Un seul : {ar|يَمْشِي}, {ar|يَدْعُو}, {ar|يَنْسَى}. Plusieurs : {ar|يَمْشُونَ}, {ar|يَنْسَوْنَ}, {ar|يَدْعُونَ} (avec le wāw du groupe)."
+    },
+    {
+      "id": "medine-t2.l28.practice-14#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "يَمْشِي",
+      "answers": ["تَمْشُونَ"],
+      "fr": "Vous marchez.",
+      "instruction": "Mets ce verbe avec {ar|أَنْتُمْ} (« vous », des hommes).",
+      "explain": "{ar|يَمْشِي} → {ar|تَمْشُونَ} : le {ar|ي} tombe, la kasra devient une damma."
+    },
+    {
+      "id": "medine-t2.l28.practice-14#6",
+      "type": "order",
+      "fr": "Nous marchons vers la mosquée.",
+      "answers": [["نَحْنُ", "نَمْشِي", "إِلَى", "الْمَسْجِدِ"]],
+      "punctuation": ".",
+      "explain": "{ar|نَمْشِي} : la lettre du présent est {ar|نَ}."
+    },
+    {
+      "id": "medine-t2.l28.practice-14#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "يَنْسَى",
+      "answers": ["تَنْسَيْنَ"],
+      "fr": "Tu oublies (à une femme).",
+      "instruction": "Mets ce verbe avec {ar|أَنْتِ} (« toi », une femme).",
+      "explain": "{ar|يَنْسَى} → {ar|تَنْسَيْنَ} : le {ar|ي} revient devant le pronom."
+    },
+    {
+      "id": "medine-t2.l28.practice-14#8",
+      "type": "true_false",
+      "statement": { "fr": "{ar|تَنْسَيْنَ} peut vouloir dire « toi » (une femme) ou « vous » (plusieurs femmes)." },
+      "answer": true,
+      "explain": "Vrai : les deux formes s'écrivent pareil. Le contexte tranche."
+    },
+    {
+      "id": "medine-t2.l28.practice-14#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "يَدْعُو",
+      "answers": ["يَدْعُونَ"],
+      "fr": "Ils invitent.",
+      "instruction": "Mets ce verbe avec {ar|هُمْ} (« ils »).",
+      "explain": "{ar|يَدْعُو} → {ar|يَدْعُونَ} : le {ar|و} de la racine et celui du groupe se fondent."
+    },
+    {
+      "id": "medine-t2.l28.practice-14#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Elles oublient.",
+      "answers": ["يَنْسَيْنَ.", "هُنَّ يَنْسَيْنَ."],
+      "explain": "{ar|يَنْسَى} + {ar|نَ} des femmes → {ar|يَنْسَيْنَ}."
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "id": "medine-t2.l28.practice-4",
+  "type": "grammar",
+  "title": "Exercice 4 : lire les phrases (1)",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t2.l28.practice-4#1",
+      "type": "tip",
+      "title": "Exercice 4 : huit phrases à lire (1 à 8)",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Phrase", "Sens"],
+          "rows": [
+            [
+              "{ar|بَنَى إِبْرَاهِيمُ عَلَيْهِ السَّلَامُ الْكَعْبَةَ.}",
+              "Ibrāhīm (Abraham), paix sur lui, a construit la Kaaba."
+            ],
+            ["{ar|لِمَاذَا تَجْرِي يَا وُلَيْدُ؟}", "Pourquoi cours-tu, mon petit ?"],
+            [
+              "{ar|لَا تَرْمِ الْقُمَامَةَ فِي الشَّارِعِ يَا أَخِي.}",
+              "Ne jette pas les ordures dans la rue, mon frère."
+            ],
+            ["{ar|اِسْقِنِي مَاءً بَارِدًا.}", "Donne-moi de l'eau froide à boire."],
+            ["{ar|لَا تَبْنِ بَيْتَكَ فِي هٰذِهِ الْقَرْيَةِ.}", "Ne construis pas ta maison dans ce village."],
+            ["{ar|لَمْ يَأْتِ الْمُدِيرُ الْيَوْمَ.}", "Le directeur n'est pas venu aujourd'hui."],
+            ["{ar|لِمَاذَا يَبْكِي الطِّفْلُ يَا آمِنَةُ؟}", "Pourquoi l'enfant pleure-t-il, Āmina ?"],
+            ["{ar|اِجْرِ يَا وَلَدُ.}", "Cours, garçon !"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|وُلَيْدُ} est le diminutif de {ar|وَلَدٌ} (chapitre 26) : « petit garçon, mon petit »."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l28.practice-4#2",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|لَا تَرْمِ الْقُمَامَةَ فِي الشَّارِعِ يَا أَخِي} ?" },
+      "choices": [
+        { "fr": "Ne jette pas les ordures dans la rue, mon frère." },
+        { "fr": "Ne jette pas le ballon dans la rue, mon frère." },
+        { "fr": "Ne cours pas dans la rue, mon frère." }
+      ],
+      "answer": 0,
+      "explain": "{ar|لَا تَرْمِ} : « ne jette pas » ; {ar|الْقُمَامَةَ} : « les ordures »."
+    },
+    {
+      "id": "medine-t2.l28.practice-4#3",
+      "type": "order",
+      "fr": "Ne construis pas ta maison dans ce village.",
+      "answers": [["لَا", "تَبْنِ", "بَيْتَكَ", "فِي", "هٰذِهِ", "الْقَرْيَةِ"]],
+      "punctuation": ".",
+      "explain": "{ar|لَا} + le jussif {ar|تَبْنِ} (le {ar|ي} est tombé) + {ar|بَيْتَكَ} (« ta maison »)."
+    },
+    {
+      "id": "medine-t2.l28.practice-4#4",
+      "type": "spot",
+      "instruction": "Touche le verbe au jussif.",
+      "words": ["لَمْ", "يَأْتِ", "الْمُدِيرُ", "الْيَوْمَ."],
+      "answers": [1],
+      "fr": "Le directeur n'est pas venu aujourd'hui.",
+      "explain": "{ar|يَأْتِ} suit {ar|لَمْ} : le {ar|ي} de {ar|يَأْتِي} est tombé."
+    },
+    {
+      "id": "medine-t2.l28.practice-4#5",
+      "type": "fill_gap",
+      "sentence": "{0} مَاءً بَارِدًا.",
+      "fr": "Donne-moi de l'eau froide à boire.",
+      "gaps": [ { "answers": ["اِسْقِنِي"] } ],
+      "options": ["اِسْقِنِي", "سَقَيْتُ", "يَسْقِينِي"],
+      "explain": "Un ordre : {ar|اِسْقِ} + {ar|نِي} (« moi »). {ar|سَقَيْتُ} voudrait dire « j'ai donné à boire »."
+    },
+    {
+      "id": "medine-t2.l28.practice-4#6",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Cours, garçon !",
+      "answers": ["اِجْرِ يَا وَلَدُ.", "يَا وَلَدُ اِجْرِ."],
+      "explain": "{ar|تَجْرِي} → {ar|تَجْرِ} → {ar|اِجْرِ}."
+    },
+    {
+      "id": "medine-t2.l28.practice-4#7",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|لِمَاذَا تَجْرِي يَا وُلَيْدُ؟} ?" },
+      "choices": [
+        { "fr": "Pourquoi cours-tu, mon petit ?" },
+        { "fr": "Pourquoi pleures-tu, mon petit ?" },
+        { "fr": "Où cours-tu, mon petit ?" }
+      ],
+      "answer": 0,
+      "explain": "{ar|لِمَاذَا} : « pourquoi » ; {ar|تَجْرِي} : « tu cours »."
+    },
+    {
+      "id": "medine-t2.l28.practice-4#8",
+      "type": "typing",
+      "ask": "audio",
+      "fr": "Pourquoi l'enfant pleure-t-il, Āmina ?",
+      "answers": ["لِمَاذَا يَبْكِي الطِّفْلُ يَا آمِنَةُ؟"],
+      "explain": "{ar|يَبْكِي} : le présent de {ar|بَكَى} avec « il »."
+    },
+    {
+      "id": "medine-t2.l28.practice-4#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ibrāhīm a construit la Kaaba.",
+      "answers": ["بَنَى إِبْرَاهِيمُ الْكَعْبَةَ.", "إِبْرَاهِيمُ بَنَى الْكَعْبَةَ."],
+      "explain": "{ar|بَنَى} + le sujet + {ar|الْكَعْبَةَ} (accusatif)."
+    }
+  ]
+}

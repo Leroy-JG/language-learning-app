@@ -1,0 +1,98 @@
+{
+  "id": "medine-t2.l28.practice-3",
+  "type": "grammar",
+  "title": "Exercice 5 : les verbes en {ar|و}",
+  "icon": "pen",
+  "screens": [
+    {
+      "id": "medine-t2.l28.practice-3#1",
+      "type": "tip",
+      "title": "Exercice 5 : passé, présent, jussif, impératif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Même exercice, avec des verbes qui cachent un {ar|و}. Le professeur donne un modèle :"
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Après {ar|لَمْ}", "Impératif"],
+          "rows": [
+            ["{ar|دَعَا}", "{ar|يَدْعُو}", "{ar|لَمْ يَدْعُ}", "{ar|اُدْعُ}"],
+            ["{ar|شَكَا}", "{ar|يَشْكُو}", "{ar|لَمْ يَشْكُ}", "{ar|اُشْكُ}"],
+            ["{ar|تَلَا}", "{ar|يَتْلُو}", "{ar|لَمْ يَتْلُ}", "{ar|اُتْلُ}"],
+            ["{ar|مَحَا}", "{ar|يَمْحُو}", "{ar|لَمْ يَمْحُ}", "{ar|اُمْحُ}"],
+            ["{ar|عَفَا}", "{ar|يَعْفُو}", "{ar|لَمْ يَعْفُ}", "{ar|اُعْفُ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le présent a une damma sur la 2ᵉ lettre : la hamza de liaison de l'impératif prend donc une damma ({ar|اُدْعُ}, {ar|اُشْكُ}…)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l28.practice-3#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "شَكَا",
+      "answers": ["يَشْكُو"],
+      "fr": "Il se plaint.",
+      "instruction": "Donne le présent, avec « il ».",
+      "explain": "{ar|شَكَا} → {ar|يَشْكُو} : le {ar|و} se montre."
+    },
+    {
+      "id": "medine-t2.l28.practice-3#3",
+      "type": "fill_gap",
+      "sentence": "يَا عَلِيُّ، {0} سُورَةَ الرَّحْمٰنِ.",
+      "fr": "ʿAlī, récite la sourate ar-Raḥmān !",
+      "gaps": [ { "answers": ["اُتْلُ"] } ],
+      "options": ["اُتْلُ", "تَلَا", "أَتْلُو"],
+      "explain": "Un ordre : l'impératif {ar|اُتْلُ} (de {ar|تَتْلُو} → {ar|تَتْلُ} → {ar|اُتْلُ})."
+    },
+    {
+      "id": "medine-t2.l28.practice-3#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَحَا",
+      "answers": ["لَمْ يَمْحُ"],
+      "fr": "Il n'a pas effacé.",
+      "instruction": "Donne le jussif après {ar|لَمْ}, avec « il ».",
+      "explain": "{ar|مَحَا} → {ar|يَمْحُو} → {ar|لَمْ يَمْحُ} : le {ar|و} tombe."
+    },
+    {
+      "id": "medine-t2.l28.practice-3#5",
+      "type": "question",
+      "prompt": { "fr": "Quel est l'impératif de {ar|تَلَا} ?" },
+      "choices": [ { "ar": "اُتْلُ" }, { "ar": "اُتْلُو" }, { "ar": "تَتْلُ" } ],
+      "answer": 0,
+      "explain": "{ar|اُتْلُ} : la hamza de liaison avec une damma, puis {ar|تْلُ} (le {ar|و} est tombé)."
+    },
+    {
+      "id": "medine-t2.l28.practice-3#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "عَفَا",
+      "answers": ["اُعْفُ"],
+      "fr": "Pardonne !",
+      "instruction": "Donne l'ordre à un homme.",
+      "explain": "{ar|عَفَا} → {ar|يَعْفُو} → {ar|تَعْفُ} → {ar|اُعْفُ}."
+    },
+    {
+      "id": "medine-t2.l28.practice-3#7",
+      "type": "order",
+      "fr": "Le professeur a pardonné à l'étudiant.",
+      "answers": [["عَفَا", "الْمُدَرِّسُ", "عَنِ", "الطَّالِبِ"], ["الْمُدَرِّسُ", "عَفَا", "عَنِ", "الطَّالِبِ"]],
+      "punctuation": ".",
+      "explain": "{ar|عَفَا عَنْ} : « pardonner à ». Devant l'article, {ar|عَنْ} devient {ar|عَنِ}."
+    },
+    {
+      "id": "medine-t2.l28.practice-3#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je ne me suis pas plaint.",
+      "answers": ["لَمْ أَشْكُ.", "أَنَا لَمْ أَشْكُ."],
+      "explain": "{ar|لَمْ} + {ar|أَشْكُو} sans son {ar|و} : {ar|لَمْ أَشْكُ}."
+    }
+  ]
+}
