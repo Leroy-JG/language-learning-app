@@ -92,7 +92,7 @@ Outils de la palette : `sort` (le groupe d'un verbe d'après son présent ; l'al
 - **`لَمَّا` + passé** : « quand, lorsque » (voir plus haut).
 - **`يَنْبَغِي`** : en usage courant, la convenance (ce qu'il est bon de faire), alors que `يَجِبُ` exprime l'obligation (les juristes emploient parfois `يَنْبَغِي` pour l'obligation : l'app ne pose donc aucune hiérarchie stricte) ; il sert aussi avec `لِ` + personne (`يَنْبَغِي لَكَ أَنْ`).
 - **`أَيُّهَا`** : on ne dit pas `يَا الْمُسْلِمُ` ; pour appeler quelqu'un par un nom avec l'article, on dit `يَا أَيُّهَا الْمُسْلِمُ` (`يَا` est omis dans le livre), féminin `أَيَّتُهَا` (aperçu).
-- **`لَقَدْ`** = `لَ` (qui renforce) + `قَدْ` ; d'où sa place après un serment (`وَاللَّهِ لَقَدْ`).
+- **`لَقَدْ`** = `لَ` (qui renforce) + `قَدْ` ; on la trouve aussi après un serment (`وَاللَّهِ لَقَدْ`).
 - **Le jussif devant l'article** prend une kasra (`لَمْ يَقُمِ الرَّجُلُ`, `لَا تَغِبِ الْيَوْمَ`) ; `قُلْنَ` s'écrit pareil au passé, à l'impératif et au féminin pluriel (le contexte tranche).
 - **`وَمَا إِلَى ذٰلِكَ`** : « et ainsi de suite ».
 
