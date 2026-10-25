@@ -42,7 +42,7 @@ Outils de la palette : `sort` (le groupe d'un verbe d'après son présent ; l'al
 ## Écarts avec le PDF et choix faits
 
 - **Numérotation** : chapitre 26 (`number` 26), dossier `l27` (voir en tête).
-- **Les quatre familles : l'inversion des définitions.** La diapositive du PDF qui définit les quatre familles écrit « il débute et termine par cette lettre (`الْأَجْوَفُ`) » et « celle-ci se trouve au milieu (`اللَّفِيفُ`) » : c'est l'inverse de la vraie définition, exactement comme au cours 26 (piège n° 1 de `docs/tome2-vue-densemble.md`). La diapositive consacrée au verbe creux, elle, dit bien « la lettre du milieu ». **L'app garde `الْأَجْوَفُ` = lettre au milieu**, comme au chapitre 25 (`w:ajwaf`). La famille `اللَّفِيفُ` n'est pas reprise dans ce chapitre (la rappel `revue-1` n'en cite que trois).
+- **Les quatre familles : l'inversion des définitions.** La diapositive du PDF qui définit les quatre familles écrit « il débute et termine par cette lettre (`الْأَجْوَفُ`) » et « celle-ci se trouve au milieu (`اللَّفِيفُ`) » : c'est l'inverse de la vraie définition, exactement comme au cours 26 (piège n° 1 de `docs/tome2-vue-densemble.md`). La diapositive consacrée au verbe creux, elle, dit bien « la lettre du milieu ». **L'app garde `الْأَجْوَفُ` = lettre au milieu**, comme au chapitre 25 (`w:ajwaf`). La famille `اللَّفِيفُ` n'est pas reprise dans ce chapitre (le rappel `revue-1` n'en cite que trois).
 - **Les trois groupes** : le PDF ne les nomme pas (l'exercice 2 les regroupe en `أ` / `ب` / `ج`, l'exercice 34 écrit `ا/و`, `ا/ي`, `ا/ا`). L'app les appelle « le groupe du `و` », « du `ي` » et « de l'alif » d'après la lettre que montre le présent (`◌ُو`, `◌ِي`, `◌َا`). Le groupe de l'alif regroupe `نَامَ`, `خَافَ`, `كَادَ`, `مَا زَالَ` (liste du PDF).
 - **Explication d'oral ajoutée (certaine)** : les verbes du groupe de l'alif ont à l'origine une kasra sur la 2ᵉ lettre (`نَامَ` vient de `نَوِمَ`, `خَافَ` de `خَوِفَ` : le modèle `فَعِلَ يَفْعَلُ`) ; au présent la lettre faible s'est changée en alif, au passé avec « je » la kasra d'origine se retrouve (`نِمْتُ`, `خِفْتُ`, `كِدْتُ`).
 - **La voyelle de la 1ʳᵉ lettre** : le PDF ne la montre que par trois modèles (`قُلْتُ`, `بِعْتُ`, `نِمْتُ` ; `قُلْ`, `بِعْ`, `نَمْ`). L'app en tire la règle d'après le présent (damma pour `◌ُو`, kasra pour `◌ِي` et pour `◌َا` au passé ; fatha pour `◌َا` à l'impératif), écrite « en général ».
@@ -69,10 +69,10 @@ Outils de la palette : `sort` (le groupe d'un verbe d'après son présent ; l'al
   - `أَسَدٌ` : l'app donne le pluriel `أُسُودٌ` ; le PDF donne `أُسُدٌ`, cité en note de la carte.
   - `مُنْتَصَفٌ` : le tableau du PDF écrit `مُنْتَصِفٌ` (kasra) mais ses exercices écrivent `مُنْتَصَفِ` (fatha) ; l'app garde la fatha. **À confirmer avec le professeur.**
   - `قَبْرٌ` : l'exemple du PDF (`لَا تُصَلِّ فِي مَسْجِدٍ فِيهِ قَبْرٌ`) est un avis religieux et n'est pas repris ; l'app écrit `هٰذَا قَبْرٌ كَبِيرٌ`.
-  - `مِلْحٌ` : marqué masculin (les dictionnaires disent que le mot est masculin).
+  - `مِلْحٌ` : marqué masculin (nom de matière).
   - `زُبْدٌ` : pluriel `زُبَدٌ` (identique au singulier sans harakat : pas de `match` `sing-plur` pour ce mot).
   - `فَاكِهَانِيٌّ` : « un marchand de fruits, un primeur » ; `قِطَارٌ` : pluriel `قِطَارَاتٌ` (le PDF donne « (ات) »).
-  - `صُدَاعٌ` : « un mal de tête (une migraine) » (le PDF : « migraine »).
+  - `صُدَاعٌ` : « un mal de tête » ; le PDF traduit « migraine » (cité en note : le mot désigne le mal de tête en général).
   - `شِفَاءٌ` : l'exemple du PDF `أَسْأَلُ اللَّهَ الشِّفَاءَ لِلْمُسْلِمِينَ` est repris.
   - `اِنْبَغَى` : « il convient que » ; l'impératif `اِنْبَغِ` et le nom d'action `اِنْبِغَاءً` du tableau du PDF sont cités en note (en pratique, on n'emploie presque que `يَنْبَغِي`).
   - Les verbes du tableau déjà enseignés (`شَاءَ`, `اِنْتَظَمَ`) ne sont pas redéfinis.
@@ -86,12 +86,14 @@ Outils de la palette : `sort` (le groupe d'un verbe d'après son présent ; l'al
 - **Voyelle longue qui reste** : après `لَنْ` / `أَنْ` (fatha finale), avec `وا` / `ي` / `ا` (nūn qui tombe : `لَمْ يَقُولُوا`, `لَمْ تَقُولِي`, `لَمْ يَقُولَا`), la voyelle longue ne tombe pas ; elle tombe seulement devant un sukūn (`لَمْ يَقُلْ`, `يَقُلْنَ`).
 - **Impératif aux autres personnes** : `قُولِي`, `قُولَا`, `قُولُوا` (la voyelle longue reste) et `قُلْنَ` (elle tombe, féminin pluriel).
 - **`كَانَ` + `نَا`** : `كُنَّا` (deux `ن` qui se fondent).
-- **`بَعْدُ`** à la fin d'une phrase, avec la damma : « encore, pour l'instant » (`لَمْ يَجِئْ بَعْدُ`).
+- **`بَعْدُ`** : avec une négation, `لَمْ يَجِئْ بَعْدُ` = « il n'est pas encore venu » ; `بَعْدُ` seul, avec la damma, = « après (cela) ».
 - **`وَاللَّهِ`** : le `وَ` est un `وَ` de serment (« par Allah »), pas « et ».
 - **`جَاءَ بِ`** : « apporter ».
 - **`لَمَّا` + passé** : « quand, lorsque » (voir plus haut).
-- **`يَنْبَغِي`** : plus doux que `يَجِبُ` ; sert aussi avec `لِ` + personne (`يَنْبَغِي لَكَ أَنْ`).
-- **`أَيُّهَا`** : appel solennel (aperçu).
+- **`يَنْبَغِي`** : en usage courant, la convenance (ce qu'il est bon de faire), alors que `يَجِبُ` exprime l'obligation (les juristes emploient parfois `يَنْبَغِي` pour l'obligation : l'app ne pose donc aucune hiérarchie stricte) ; il sert aussi avec `لِ` + personne (`يَنْبَغِي لَكَ أَنْ`).
+- **`أَيُّهَا`** : on ne dit pas `يَا الْمُسْلِمُ` ; pour appeler quelqu'un par un nom avec l'article, on dit `يَا أَيُّهَا الْمُسْلِمُ` (`يَا` est omis dans le livre), féminin `أَيَّتُهَا` (aperçu).
+- **`لَقَدْ`** = `لَ` (qui renforce) + `قَدْ` ; d'où sa place après un serment (`وَاللَّهِ لَقَدْ`).
+- **Le jussif devant l'article** prend une kasra (`لَمْ يَقُمِ الرَّجُلُ`, `لَا تَغِبِ الْيَوْمَ`) ; `قُلْنَ` s'écrit pareil au passé, à l'impératif et au féminin pluriel (le contexte tranche).
 - **`وَمَا إِلَى ذٰلِكَ`** : « et ainsi de suite ».
 
 ## Ce que le chapitre n'enseigne pas (à ne pas exiger ensuite)
@@ -100,4 +102,9 @@ Outils de la palette : `sort` (le groupe d'un verbe d'après son présent ; l'al
 
 ## Corrections faites après la relecture
 
-(à compléter après les relectures indépendantes)
+Trois relecteurs indépendants (arabe et fidélité au PDF, exercices, français et pédagogie) puis une seconde relecture limitée au diff des corrections. Aucune erreur dans les formes arabes, les tableaux de conjugaison, les genres et les pluriels. Remarques vérifiées et prises en compte :
+
+- **Exercices** : `practice-12` (« les étudiantes sont venues ») : un verbe placé avant son sujet pluriel reste au singulier ; le sujet est donc placé **avant** le trou (`الطَّالِبَاتُ {0} قَبْلَ قَلِيلٍ`, réponse `جِئْنَ`). `practice-6` : le jussif devant l'article prend une kasra (`لَمْ يَبُلِ الطِّفْلُ`). `practice-2` : consigne du `spot` précisée (« le verbe conjugué avec “nous” », car `نَحْنُ` est aussi « nous »). Réponses justes ajoutées (`لَا تَقُلْ ذٰلِكَ`, `أَنَا كُنْتُ فِي الْمُسْتَشْفَى`, `يَا خَالِدُ مَتَى جِئْتَ؟`, `أَنَا الْيَوْمَ مَشْغُولٌ`, `لَمْ أَنَمِ الْبَارِحَةَ`, `غَلَبَنِي النَّوْمُ لِأَنِّي مَا نِمْتُ`, `لَمْ يَبُلِ الطِّفْلُ فِي قَمِيصِي`, et les ordres des mots avec le mot d'appel en tête).
+- **Explications** : la kasra du jussif devant l'article est expliquée **avant** les exercices (`grammar-4`) ; note sur `قُلْنَ` ; `لَقَدْ` = `لَ` + `قَدْ` ; `بَعْدُ` (« pas encore » vient de la négation) ; `أَيُّهَا` (appel d'un nom avec l'article) ; `يَنْبَغِي` (convenance, pas de hiérarchie stricte avec `يَجِبُ` ; vrai / faux remplacé par « après `يَنْبَغِي أَنْ`, le verbe est à l'accusatif ») ; « en général, tout se devine d'après le présent » (`مَاتَ` a deux formes avec `تُ` : `مُتُّ` / `مِتُّ`) ; `دَارَ` / `بَالَ` : l'explication ne dit plus qu'ils n'ont jamais de complément d'objet ; `صُدَاعٌ` ; français retouché (« pour huit mille riyals », « se réveille (se lève du sommeil) »).
+- **Rythme** : deux exercices intercalés dans `grammar-4` (trois astuces d'affilée) et un `typing` final dans `practice-9`.
+- **Gardés tels quels** : `أُسُودٌ` (note sur `أُسُدٌ`) ; `مُنْتَصَفٌ` ; `جَاءُوا` ; `لَقَدْ` « d'ordinaire » devant un passé (pas de mention du présent) ; le duel féminin au passé non enseigné ; `ذٰلِكَ` à la place de `ذَاكَ`.
