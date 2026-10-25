@@ -31,7 +31,7 @@
         {
           "speaker": "M",
           "ar": "لِأَنَّهُ دَائِمًا يَأْخُذُ كُتُبِي وَدَفَاتِرِي وَيَطْوِي أَوْرَاقَهَا.",
-          "fr": "Oui, parce qu'il prend toujours mes livres et mes cahiers et il plie leurs feuilles."
+          "fr": "Parce qu'il prend toujours mes livres et mes cahiers et plie leurs feuilles."
         },
         {
           "speaker": "I",
@@ -80,6 +80,11 @@
           "type": "note",
           "tone": "info",
           "text": "{ar|بَعْدَ غَدٍ} : « après-demain » (mot à mot : « après demain »)."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans un verbe de plus de trois lettres comme {ar|اِشْتَرَى}, l'alif final s'écrit en général {ar|ى}, et c'est un {ar|ي} qui revient devant les pronoms : {ar|اِشْتَرَيْتُ}."
         }
       ]
     },
@@ -112,16 +117,16 @@
     {
       "id": "medine-t2.l28.dialogue-2#5",
       "type": "spot",
-      "instruction": "Touche les deux verbes à l'impératif.",
-      "words": ["اُدْعُهُمْ", "لِتَنَاوُلِ", "الْعَشَاءِ،", "وَاجْلِسْ", "هُنَا."],
-      "answers": [0, 3],
-      "fr": "Invite-les à prendre le dîner, et assieds-toi ici.",
-      "explain": "{ar|اُدْعُهُمْ} et {ar|اِجْلِسْ} sont des ordres. {ar|لِتَنَاوُلِ} est un nom (« pour prendre »)."
+      "instruction": "Touche le verbe à l'impératif.",
+      "words": ["اُدْعُهُمْ", "لِتَنَاوُلِ", "الْعَشَاءِ", "بَعْدَ", "غَدٍ."],
+      "answers": [0],
+      "fr": "Invite-les à prendre le dîner après-demain.",
+      "explain": "{ar|اُدْعُهُمْ} est un ordre. {ar|لِتَنَاوُلِ} est un nom (« pour prendre »)."
     },
     {
       "id": "medine-t2.l28.dialogue-2#6",
       "type": "question",
-      "prompt": { "fr": "Que tient Maḥmūd à la main ?" },
+      "prompt": { "fr": "Qu'a Maḥmūd avec lui ?" },
       "choices": [ { "fr": "Des sucreries qu'il a achetées" }, { "fr": "Un cadeau de son oncle" }, { "fr": "Un livre" } ],
       "answer": 0,
       "context": { "dialogue": "medine-t2.l28.dialogue-2#1" },
@@ -166,7 +171,7 @@
       "type": "typing",
       "ask": "fr",
       "fr": "J'ai acheté ces sucreries.",
-      "answers": ["اِشْتَرَيْتُ هٰذِهِ الْحَلْوَى."],
+      "answers": ["اِشْتَرَيْتُ هٰذِهِ الْحَلْوَى.", "أَنَا اِشْتَرَيْتُ هٰذِهِ الْحَلْوَى."],
       "explain": "{ar|اِشْتَرَى} + {ar|تُ} → {ar|اِشْتَرَيْتُ} ; {ar|هٰذِهِ الْحَلْوَى} : « ces sucreries » ({ar|حَلْوَى} est féminin)."
     }
   ]

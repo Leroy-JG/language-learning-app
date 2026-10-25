@@ -85,4 +85,9 @@ Outils de la palette : `sort` (la lettre d'origine, l'alif tombe ou la lettre re
 
 ## Corrections faites après la relecture
 
-(à compléter après la relecture indépendante)
+Trois relecteurs indépendants (arabe et fidélité au PDF, exercices, français et pédagogie). Aucune erreur dans les formes arabes ni dans les tableaux de conjugaison (passé, présent, jussif, impératif, duel et féminin pluriel compris). Remarques vérifiées et prises en compte :
+
+- **Arabe** : `كَوَتِ الْقَمِيصَ` (kasra devant l'article, `practice-8`) ; `قَوْمٌ` : note « masculin ou féminin » (les dictionnaires l'admettent) ; `يَقَعَ`… inchangés ; explication de `تَدْعِينَ` corrigée (le `و` de la racine tombe et la damma du `ع` devient une kasra devant le `ي` de « toi »).
+- **Exercices** : réponses justes ajoutées (ordre vocatif en tête dans `practice-10`, sujet en tête, `مَا بَكَى` / `مَا شَكَوْتُ`, `خَافَ` pour « craindre », `شَكَا مِنْ`, `عَنْ يَمِينِكَ`, `أَنَا` facultatif, `لَمْ يَأْتِ`, `مَا جَاءَ`…) ; « à un homme » précisé quand le « tu » n'a pas de genre ; distracteur ambigu de `dialogue-1` remplacé (« la prière de la nuit »).
+- **Français et pédagogie** : « Oui, » retiré de la réplique de Maḥmūd (absent de l'arabe et du PDF) ; « T'es-tu plaint de moi auprès du directeur » (et non « dénoncé ») ; « Combien as-tu payé » ; « extrait du verset » (2 : 221) ; renvois de chapitre corrigés (diminutif : chapitre 25 ; `قَمِيصٌ` : chapitre 1 du tome 1) ; « pronom mobile, qui rend la dernière lettre du verbe sākina » (et non « qui met une voyelle ») ; note ajoutée : `دَعَا إِلَى` = « inviter (à) », `دَعَا` + `اللَّهَ` = « invoquer » ; notes ajoutées dans les dialogues (`هَا` reprend un pluriel de choses, `نِي` après un verbe, alif final des verbes de plus de trois lettres) ; `إِلَى بَيْتِهِ` ; « Qu'a Maḥmūd avec lui ? » ; phrase inventée du `spot` de `dialogue-2` remplacée par une phrase du texte.
+- **Gardés tels quels** : `يَمِينٌ` / `يَسَارٌ` sans `gender` ; `إِلٰهٌ` ; l'ordre des exercices 5 avant 4 (le titre de chaque activité donne le numéro) ; les distracteurs `مَشَتْ` / `مَشَيْنَ` de `grammar-2`, expliqués avant `grammar-3` (la forme y est seulement nommée).
