@@ -1,0 +1,96 @@
+{
+  "id": "medine-t2.l26.practice-3",
+  "type": "grammar",
+  "title": "Exercice 2 : écrire le présent (2)",
+  "icon": "notebook",
+  "screens": [
+    {
+      "id": "medine-t2.l26.practice-3#1",
+      "type": "tip",
+      "title": "Exercice 2 : les quatre derniers verbes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne un indice pour trois d'entre eux : « {ar|وَلَجَ} veut dire {ar|دَخَلَ} » ; « le présent de {ar|وَضَعَ} est {ar|يَضَعُ}, parce qu'il est comme {ar|ذَهَبَ} → {ar|يَذْهَبُ} » ; « {ar|وَهَبَ} est comme {ar|وَضَعَ} »."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Pour {ar|وَضَعَ} et {ar|وَهَبَ}, la voyelle du présent est une fatha, pas une kasra."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l26.practice-3#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "وَعَدَ",
+      "answers": ["يَعِدُ"],
+      "fr": "Il promet.",
+      "instruction": "Écris le présent de ce verbe (« il… »).",
+      "explain": "Le {ar|و} tombe : {ar|وَعَدَ} → {ar|يَعِدُ}."
+    },
+    {
+      "id": "medine-t2.l26.practice-3#3",
+      "type": "typing",
+      "ask": "question",
+      "question": "وَلَجَ",
+      "answers": ["يَلِجُ"],
+      "fr": "Il pénètre.",
+      "instruction": "Écris le présent de ce verbe (« il… »).",
+      "explain": "Le {ar|و} tombe : {ar|وَلَجَ} → {ar|يَلِجُ}."
+    },
+    {
+      "id": "medine-t2.l26.practice-3#4",
+      "type": "question",
+      "prompt": { "fr": "Au présent de {ar|وَضَعَ}, quelle voyelle porte le {ar|ع} ?" },
+      "choices": [ { "fr": "Une fatha" }, { "fr": "Une kasra" }, { "fr": "Une damma" } ],
+      "answer": 0,
+      "explain": "{ar|يَضَعُ} : une fatha, comme dans {ar|يَذْهَبُ}, le présent de {ar|ذَهَبَ}."
+    },
+    {
+      "id": "medine-t2.l26.practice-3#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "وَضَعَ",
+      "answers": ["يَضَعُ"],
+      "fr": "Il pose.",
+      "instruction": "Écris le présent de ce verbe (« il… »).",
+      "explain": "Le {ar|و} tombe, et le {ar|ع} prend une fatha : {ar|يَضَعُ}."
+    },
+    {
+      "id": "medine-t2.l26.practice-3#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "وَهَبَ",
+      "answers": ["يَهَبُ"],
+      "fr": "Il offre.",
+      "instruction": "Écris le présent de ce verbe (« il… »).",
+      "explain": "Comme {ar|وَضَعَ} : {ar|يَهَبُ}, avec une fatha."
+    },
+    {
+      "id": "medine-t2.l26.practice-3#7",
+      "type": "sort",
+      "categories": [ { "fr": "le passé" }, { "fr": "le présent" } ],
+      "cards": [
+        { "ar": "وَعَدَ", "category": 0 },
+        { "ar": "يَعِدُ", "category": 1 },
+        { "ar": "وَلَجَ", "category": 0 },
+        { "ar": "يَلِجُ", "category": 1 },
+        { "ar": "وَهَبَ", "category": 0 },
+        { "ar": "يَهَبُ", "category": 1 }
+      ],
+      "instruction": "Passé ou présent ?",
+      "explain": "Au passé, le {ar|و} est là. Au présent, il est tombé."
+    },
+    {
+      "id": "medine-t2.l26.practice-3#8",
+      "type": "fill_gap",
+      "sentence": "الرَّجُلُ {0} فِي الْبَيْتِ.",
+      "fr": "L'homme pénètre dans la maison.",
+      "gaps": [ { "answers": ["يَلِجُ"] } ],
+      "options": ["يَلِجُ", "يَقِفُ", "يَعِدُ"],
+      "explain": "« Il pénètre » : {ar|يَلِجُ}, le présent de {ar|وَلَجَ}."
+    }
+  ]
+}

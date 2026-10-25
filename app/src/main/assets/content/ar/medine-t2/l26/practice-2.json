@@ -1,0 +1,101 @@
+{
+  "id": "medine-t2.l26.practice-2",
+  "type": "grammar",
+  "title": "Exercice 2 : écrire le présent (1)",
+  "icon": "notebook",
+  "screens": [
+    {
+      "id": "medine-t2.l26.practice-2#1",
+      "type": "tip",
+      "title": "Exercice 2 : le présent",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne un modèle : « à l'origine, le présent de {ar|وَجَدَ} serait {ar|يَوْجِدُ} ; le {ar|و} est tombé, et on dit {ar|يَجِدُ} ». Puis il demande le présent de huit verbes. Voici les quatre premiers."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "وَجَدَ", "fr": "il a trouvé" },
+              "to": { "ar": "يَجِدُ", "fr": "il trouve" },
+              "label": "le modèle du livre"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l26.practice-2#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "وَقَفَ",
+      "answers": ["يَقِفُ"],
+      "fr": "Il s'arrête.",
+      "instruction": "Écris le présent de ce verbe (« il… »).",
+      "explain": "Le {ar|و} tombe : {ar|وَقَفَ} → {ar|يَقِفُ}."
+    },
+    {
+      "id": "medine-t2.l26.practice-2#3",
+      "type": "typing",
+      "ask": "question",
+      "question": "وَزَنَ",
+      "answers": ["يَزِنُ"],
+      "fr": "Il pèse.",
+      "instruction": "Écris le présent de ce verbe (« il… »).",
+      "explain": "Le {ar|و} tombe : {ar|وَزَنَ} → {ar|يَزِنُ}."
+    },
+    {
+      "id": "medine-t2.l26.practice-2#4",
+      "type": "question",
+      "prompt": { "fr": "Quel est le présent de {ar|وَصَلَ} (« il… ») ?" },
+      "choices": [ { "ar": "يَصِلُ" }, { "ar": "يَوْصِلُ" }, { "ar": "وَصَلَ" } ],
+      "answer": 0,
+      "explain": "Le {ar|و} tombe au présent : {ar|يَصِلُ}. {ar|وَصَلَ} est le passé."
+    },
+    {
+      "id": "medine-t2.l26.practice-2#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "وَصَلَ",
+      "answers": ["يَصِلُ"],
+      "fr": "Il arrive.",
+      "instruction": "Écris le présent de ce verbe (« il… »).",
+      "explain": "Le {ar|و} tombe : {ar|وَصَلَ} → {ar|يَصِلُ}."
+    },
+    {
+      "id": "medine-t2.l26.practice-2#6",
+      "type": "fill_gap",
+      "sentence": "الطَّائِرَةُ {0} فِي السَّاعَةِ الْوَاحِدَةِ.",
+      "fr": "L'avion arrive à une heure.",
+      "gaps": [ { "answers": ["تَصِلُ"] } ],
+      "options": ["تَصِلُ", "يَصِلُ", "وَصَلَ"],
+      "explain": "{ar|الطَّائِرَةُ} est féminin et vient avant le verbe : le présent {ar|تَصِلُ}, avec {ar|تَ}."
+    },
+    {
+      "id": "medine-t2.l26.practice-2#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "وَجَبَ",
+      "answers": ["يَجِبُ"],
+      "fr": "Il faut.",
+      "instruction": "Écris le présent de ce verbe (« il… »).",
+      "explain": "Le {ar|و} tombe : {ar|وَجَبَ} → {ar|يَجِبُ}."
+    },
+    {
+      "id": "medine-t2.l26.practice-2#8",
+      "type": "sort",
+      "categories": [ { "fr": "le passé" }, { "fr": "le présent" } ],
+      "cards": [
+        { "ar": "وَقَفَ", "category": 0 },
+        { "ar": "يَقِفُ", "category": 1 },
+        { "ar": "وَزَنَ", "category": 0 },
+        { "ar": "يَزِنُ", "category": 1 },
+        { "ar": "وَجَبَ", "category": 0 },
+        { "ar": "يَجِبُ", "category": 1 }
+      ],
+      "instruction": "Passé ou présent ?",
+      "explain": "Au passé, le {ar|و} est là. Au présent, il est tombé."
+    }
+  ]
+}

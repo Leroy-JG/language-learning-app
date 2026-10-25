@@ -1,0 +1,132 @@
+{
+  "id": "medine-t2.l26.grammar-3",
+  "type": "grammar",
+  "title": "L'impératif du {ar|الْمِثَالُ}",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t2.l26.grammar-3#1",
+      "type": "tip",
+      "title": "Un impératif très court",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour fabriquer l'impératif, on enlève la lettre du présent au jussif (chapitre 14). Avec un verbe dont la 1ʳᵉ lettre est un {ar|و} (qui l'a perdu), il reste un mot très court, **déjà facile à prononcer** : pas besoin de hamza de liaison."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "لَمْ تَكْتُبْ", "fr": "tu n'as pas écrit" },
+              "to": { "ar": "اُكْتُبْ", "fr": "écris !" },
+              "label": "on ajoute une hamza de liaison"
+            },
+            {
+              "from": { "ar": "لَمْ تَجِدْ", "fr": "tu n'as pas trouvé" },
+              "to": { "ar": "جِدْ", "fr": "trouve !" },
+              "label": "pas de hamza : {ar|جِدْ} se prononce déjà"
+            },
+            {
+              "from": { "ar": "لَمْ تَصِلْ", "fr": "tu n'es pas arrivé" },
+              "to": { "ar": "صِلْ", "fr": "arrive !" }
+            },
+            { "from": { "ar": "لَمْ تَضَعْ", "fr": "tu n'as pas posé" }, "to": { "ar": "ضَعْ", "fr": "pose !" } }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le professeur le résume : chez ces verbes, le {ar|و} disparaît, en général, au présent **et** à l'impératif."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l26.grammar-3#2",
+      "type": "tip",
+      "title": "À une femme, à plusieurs personnes",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["À qui parles-tu ?", "Impératif de {ar|وَضَعَ}", "Sens"],
+          "rows": [
+            ["un homme", "{ar|ضَعْ}", "pose !"],
+            ["une femme", "{ar|ضَعِي}", "pose !"],
+            ["plusieurs personnes", "{ar|ضَعُوا}", "posez !"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "C'est comme pour tous les autres verbes (chapitres 14 et 15) : un {ar|ي} pour une femme, {ar|◌ُوا} pour plusieurs personnes."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l26.grammar-3#3",
+      "type": "sort",
+      "categories": [ { "fr": "à un homme" }, { "fr": "à une femme" }, { "fr": "à plusieurs personnes" } ],
+      "cards": [
+        { "ar": "ضَعْ", "category": 0 },
+        { "ar": "ضَعِي", "category": 1 },
+        { "ar": "ضَعُوا", "category": 2 },
+        { "ar": "جِدْ", "category": 0 },
+        { "ar": "جِدِي", "category": 1 },
+        { "ar": "جِدُوا", "category": 2 }
+      ],
+      "instruction": "À qui parle-t-on ?",
+      "explain": "Rien de spécial : {ar|ي} à la fin pour une femme, {ar|◌ُوا} pour plusieurs personnes."
+    },
+    {
+      "id": "medine-t2.l26.grammar-3#4",
+      "type": "fill_gap",
+      "sentence": "{0} هٰذَا الْكِتَابَ عَلَى الْمَكْتَبِ يَا خَالِدُ.",
+      "fr": "Pose ce livre sur le bureau, Khālid !",
+      "gaps": [ { "answers": ["ضَعْ"] } ],
+      "options": ["ضَعْ", "ضَعِي", "ضَعُوا"],
+      "explain": "Khālid est un homme : {ar|ضَعْ}. {ar|ضَعِي} s'adresse à une femme ; {ar|ضَعُوا}, à plusieurs personnes."
+    },
+    {
+      "id": "medine-t2.l26.grammar-3#5",
+      "type": "fill_gap",
+      "sentence": "{0} مِفْتَاحِي يَا سَلْمَى.",
+      "fr": "Trouve ma clé, Salma !",
+      "gaps": [ { "answers": ["جِدِي"] } ],
+      "options": ["جِدِي", "جِدْ", "جِدُوا"],
+      "explain": "Salma est une femme : {ar|جِدِي}."
+    },
+    {
+      "id": "medine-t2.l26.grammar-3#6",
+      "type": "true_false",
+      "statement": { "fr": "L'impératif {ar|جِدْ} n'a pas besoin de hamza de liaison." },
+      "answer": true,
+      "explain": "Vrai : une fois la lettre du présent enlevée, {ar|جِدْ} commence déjà par une consonne suivie d'une voyelle."
+    },
+    {
+      "id": "medine-t2.l26.grammar-3#7",
+      "type": "fill_gap",
+      "sentence": "{0} هٰذَا الْكِتَابَ هُنَا.",
+      "fr": "Ne pose pas ce livre ici.",
+      "gaps": [ { "answers": ["لَا تَضَعْ"] } ],
+      "options": ["لَا تَضَعْ", "ضَعْ"],
+      "explain": "{ar|لَا تَضَعْ} : {ar|لَا} + le présent au jussif, pour interdire (chapitre 15). {ar|ضَعْ} sans {ar|لَا} est un ordre : « pose ! »."
+    },
+    {
+      "id": "medine-t2.l26.grammar-3#8",
+      "type": "order",
+      "fr": "Pose ce livre sur le bureau, Khālid !",
+      "answers": [
+        ["ضَعْ", "هٰذَا", "الْكِتَابَ", "عَلَى", "الْمَكْتَبِ", "يَا", "خَالِدُ"],
+        ["يَا", "خَالِدُ", "ضَعْ", "هٰذَا", "الْكِتَابَ", "عَلَى", "الْمَكْتَبِ"]
+      ],
+      "punctuation": "!",
+      "explain": "Le mot d'appel peut se placer avant ou après l'ordre."
+    },
+    {
+      "id": "medine-t2.l26.grammar-3#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Pose-le ici !",
+      "answers": ["ضَعْهُ هُنَا."],
+      "explain": "{ar|ضَعْ} (« pose ! ») + {ar|هُ} (« le »)."
+    }
+  ]
+}

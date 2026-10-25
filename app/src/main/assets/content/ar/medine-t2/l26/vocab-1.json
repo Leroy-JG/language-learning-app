@@ -1,0 +1,84 @@
+{
+  "id": "medine-t2.l26.vocab-1",
+  "type": "vocabulary",
+  "title": "S'arrêter, il faut, pénétrer",
+  "icon": "road",
+  "screens": [
+    { "id": "medine-t2.l26.vocab-1#1", "type": "present", "item": "w:waqafa" },
+    { "id": "medine-t2.l26.vocab-1#2", "type": "present", "item": "w:wajaba" },
+    { "id": "medine-t2.l26.vocab-1#3", "type": "present", "item": "w:walaja" },
+    {
+      "id": "medine-t2.l26.vocab-1#4",
+      "type": "tip",
+      "title": "Les quatre formes du professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne ces verbes sous quatre formes. Le nom d'action ({ar|الْمَصْدَرُ}) est la dernière colonne."
+        },
+        {
+          "type": "table",
+          "header": ["Sens", "Passé", "Présent", "Impératif", "Nom d'action"],
+          "rows": [
+            ["il faut", "{ar|وَجَبَ}", "{ar|يَجِبُ}", "{ar|جِبْ}", "{ar|وُجُوبًا}"],
+            ["arriver, rejoindre", "{ar|وَصَلَ}", "{ar|يَصِلُ}", "{ar|صِلْ}", "{ar|وُصُولًا}"],
+            ["se tenir debout, s'arrêter", "{ar|وَقَفَ}", "{ar|يَقِفُ}", "{ar|قِفْ}", "{ar|وُقُوفًا}"],
+            ["pénétrer dans", "{ar|وَلَجَ}", "{ar|يَلِجُ}", "{ar|لِجْ}", "{ar|وُلُوجًا}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Au présent et à l'impératif, le {ar|و} est tombé. Ici, dans le nom d'action, il est bien là."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l26.vocab-1#5",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:waqafa",
+      "distractors": ["w:walaja", "w:wajaba"],
+      "explain": "{ar|وَقَفَ} : il s'est arrêté. {ar|وَلَجَ} : il a pénétré ; {ar|وَجَبَ} : il a été obligatoire."
+    },
+    {
+      "id": "medine-t2.l26.vocab-1#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:waqafa", "w:wajaba", "w:walaja", "w:wasala"]
+    },
+    {
+      "id": "medine-t2.l26.vocab-1#7",
+      "type": "sort",
+      "categories": [ { "fr": "le présent" }, { "fr": "l'impératif" } ],
+      "cards": [
+        { "ar": "يَقِفُ", "category": 0 },
+        { "ar": "قِفْ", "category": 1 },
+        { "ar": "يَلِجُ", "category": 0 },
+        { "ar": "لِجْ", "category": 1 },
+        { "ar": "يَجِبُ", "category": 0 },
+        { "ar": "جِبْ", "category": 1 }
+      ],
+      "instruction": "Présent ou impératif ?",
+      "explain": "Le présent commence par la lettre du présent ({ar|يَ}). L'impératif est tout court, avec un sukūn à la fin."
+    },
+    {
+      "id": "medine-t2.l26.vocab-1#8",
+      "type": "fill_gap",
+      "sentence": "{0} هُنَا يَا زَيْدُ.",
+      "fr": "Arrête-toi ici, Zayd !",
+      "gaps": [ { "answers": ["قِفْ"] } ],
+      "options": ["قِفْ", "تَقِفُ", "وَقَفَ"],
+      "explain": "Un ordre à Zayd : l'impératif {ar|قِفْ}, sans le {ar|و} et sans hamza de liaison."
+    },
+    { "id": "medine-t2.l26.vocab-1#9", "type": "build", "item": "w:walaja", "extra": ["ح"] },
+    {
+      "id": "medine-t2.l26.vocab-1#10",
+      "type": "order",
+      "fr": "Le chauffeur s'est arrêté ici.",
+      "answers": [["وَقَفَ", "السَّائِقُ", "هُنَا"], ["السَّائِقُ", "وَقَفَ", "هُنَا"]],
+      "punctuation": ".",
+      "explain": "Le verbe peut précéder son sujet ({ar|وَقَفَ السَّائِقُ}) ou le suivre."
+    },
+    { "id": "medine-t2.l26.vocab-1#11", "type": "typing", "ask": "fr", "item": "w:waqafa" }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "id": "medine-t2.l26.grammar-5",
+  "type": "grammar",
+  "title": "Le plus cher de tous",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t2.l26.grammar-5#1",
+      "type": "tip",
+      "title": "« Le plus… de… »",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au chapitre 3, tu as vu que {ar|أَفْعَلُ} sert aussi à dire « le plus… » : le nom qui suit était alors indéfini et au singulier ({ar|أَعْلَمُ طَالِبٍ}). Il y a une autre façon : le nom qui suit peut aussi être défini et au pluriel, au génitif (c'est toujours une annexion) ; {ar|أَفْعَلُ} veut alors dire « le plus… **de** … »."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "أَكْبَرُ", "fr": "plus grand" },
+              "to": { "ar": "أَكْبَرُ الرِّجَالِ", "fr": "le plus grand des hommes" }
+            },
+            {
+              "from": { "ar": "أَجْمَلُ", "fr": "plus beau" },
+              "to": { "ar": "أَجْمَلُ النَّاسِ", "fr": "le plus beau des gens" }
+            },
+            {
+              "from": { "ar": "أَحَبُّ", "fr": "plus cher" },
+              "to": { "ar": "أَحَبُّ الدُّرُوسِ", "fr": "la plus chère des leçons" }
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Pour dire à qui c'est le plus cher, on ajoute {ar|إِلَى} et un pronom : {ar|أَحَبُّ النَّاسِ إِلَيَّ} veut dire « la personne qui m'est la plus chère »."
+        },
+        {
+          "type": "example",
+          "ar": "أَحَبُّ النَّاسِ إِلَيَّ أُمِّي.",
+          "fr": "La personne qui m'est la plus chère, c'est ma mère."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l26.grammar-5#2",
+      "type": "sort",
+      "categories": [ { "fr": "plus… que" }, { "fr": "le plus… de" } ],
+      "cards": [
+        { "ar": "أَحَبُّ إِلَيَّ مِنْ ذٰلِكَ", "category": 0 },
+        { "ar": "أَحَبُّ الْكُتُبِ إِلَيَّ", "category": 1 },
+        { "ar": "أَكْبَرُ مِنْ زَيْدٍ", "category": 0 },
+        { "ar": "أَكْبَرُ الطُّلَّابِ", "category": 1 },
+        { "ar": "أَجْمَلُ مِنْ ذٰلِكَ", "category": 0 },
+        { "ar": "أَجْمَلُ النَّاسِ", "category": 1 }
+      ],
+      "instruction": "« Plus… que » ou « le plus… de » ?",
+      "explain": "Avec {ar|مِنْ}, on compare deux choses. Avec un nom pluriel défini juste après le comparatif, on dit « le plus… de… »."
+    },
+    {
+      "id": "medine-t2.l26.grammar-5#3",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|أَحَبُّ الْكُتُبِ إِلَيَّ} ?" },
+      "choices": [
+        { "fr": "Le plus cher des livres pour moi (mon livre préféré)" },
+        { "fr": "Un livre plus cher que celui-là" },
+        { "fr": "Des livres qui coûtent cher" }
+      ],
+      "answer": 0,
+      "explain": "{ar|أَحَبُّ} + {ar|الْكُتُبِ} (pluriel, génitif) : « le plus cher des livres » ; {ar|إِلَيَّ} : « pour moi »."
+    },
+    {
+      "id": "medine-t2.l26.grammar-5#4",
+      "type": "fill_gap",
+      "sentence": "أَحَبُّ النَّاسِ {0} أُمِّي.",
+      "fr": "La personne qui m'est la plus chère, c'est ma mère.",
+      "gaps": [ { "answers": ["إِلَيَّ"] } ],
+      "options": ["إِلَيَّ", "إِلَيْكَ", "إِلَيْهِ"],
+      "explain": "« Pour moi » : {ar|إِلَيَّ}."
+    },
+    {
+      "id": "medine-t2.l26.grammar-5#5",
+      "type": "spot",
+      "instruction": "Touche le nom pluriel qui suit {ar|أَحَبُّ}.",
+      "words": ["أَحَبُّ", "الدُّرُوسِ", "إِلَيَّ", "الْقُرْآنُ", "الْكَرِيمُ."],
+      "answers": [1],
+      "fr": "Ma leçon préférée, c'est le noble Coran.",
+      "explain": "{ar|الدُّرُوسِ} est un pluriel, au génitif : « la plus chère des leçons »."
+    },
+    {
+      "id": "medine-t2.l26.grammar-5#6",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|أَحَبُّ الْكُتُبِ}, le nom {ar|الْكُتُبِ} est au génitif." },
+      "answer": true,
+      "explain": "Vrai : le nom qui suit le comparatif est le deuxième terme d'une annexion : il est au génitif (kasra)."
+    },
+    {
+      "id": "medine-t2.l26.grammar-5#7",
+      "type": "order",
+      "fr": "La personne qui m'est la plus chère, c'est ma mère.",
+      "answers": [["أَحَبُّ", "النَّاسِ", "إِلَيَّ", "أُمِّي"], ["أُمِّي", "أَحَبُّ", "النَّاسِ", "إِلَيَّ"]],
+      "punctuation": ".",
+      "explain": "{ar|أَحَبُّ النَّاسِ إِلَيَّ} : « la personne qui m'est la plus chère » ; {ar|أُمِّي} : « ma mère »."
+    },
+    {
+      "id": "medine-t2.l26.grammar-5#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "La personne qui m'est la plus chère, c'est mon père.",
+      "answers": ["أَحَبُّ النَّاسِ إِلَيَّ أَبِي.", "أَبِي أَحَبُّ النَّاسِ إِلَيَّ."],
+      "explain": "{ar|أَحَبُّ النَّاسِ إِلَيَّ} + {ar|أَبِي} (« mon père »)."
+    }
+  ]
+}

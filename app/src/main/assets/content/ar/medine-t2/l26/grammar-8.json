@@ -1,0 +1,108 @@
+{
+  "id": "medine-t2.l26.grammar-8",
+  "type": "grammar",
+  "title": "Il faut, nous devons",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t2.l26.grammar-8#1",
+      "type": "tip",
+      "title": "{ar|يَجِبُ عَلَيْنَا أَنْ} et un verbe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le verbe {ar|يَجِبُ} (« il faut ») ne change pas : c'est toujours {ar|يَجِبُ}, comme pour « il faut » en français. Ce qui change, c'est la personne qui doit : {ar|عَلَى} + un pronom, puis {ar|أَنْ} et le verbe à l'accusatif (chapitre 17), à la même personne."
+        },
+        {
+          "type": "table",
+          "header": ["Qui doit ?", "Phrase", "Sens"],
+          "rows": [
+            ["moi", "{ar|يَجِبُ عَلَيَّ أَنْ أَكْتُبَ}", "je dois écrire"],
+            ["toi (un homme)", "{ar|يَجِبُ عَلَيْكَ أَنْ تَكْتُبَ}", "tu dois écrire"],
+            ["toi (une femme)", "{ar|يَجِبُ عَلَيْكِ أَنْ تَكْتُبِي}", "tu dois écrire"],
+            ["nous", "{ar|يَجِبُ عَلَيْنَا أَنْ نَكْتُبَ}", "nous devons écrire"],
+            ["vous", "{ar|يَجِبُ عَلَيْكُمْ أَنْ تَكْتُبُوا}", "vous devez écrire"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "On peut aussi mettre un nom après {ar|يَجِبُ عَلَيْنَا} : {ar|يَجِبُ عَلَيْنَا الْهُدُوءُ} (« il nous faut du calme »)."
+        }
+      ]
+    },
+    { "id": "medine-t2.l26.grammar-8#2", "type": "present", "item": "p:yajibu-alayna" },
+    {
+      "id": "medine-t2.l26.grammar-8#3",
+      "type": "sort",
+      "categories": [ { "fr": "nous" }, { "fr": "toi (un homme)" }, { "fr": "lui" } ],
+      "cards": [
+        { "ar": "يَجِبُ عَلَيْنَا أَنْ نَذْهَبَ", "category": 0 },
+        { "ar": "يَجِبُ عَلَيْكَ أَنْ تَذْهَبَ", "category": 1 },
+        { "ar": "يَجِبُ عَلَيْهِ أَنْ يَذْهَبَ", "category": 2 },
+        { "ar": "يَجِبُ عَلَيْنَا أَنْ نَكْتُبَ", "category": 0 },
+        { "ar": "يَجِبُ عَلَيْكَ أَنْ تَكْتُبَ", "category": 1 },
+        { "ar": "يَجِبُ عَلَيْهِ أَنْ يَكْتُبَ", "category": 2 }
+      ],
+      "instruction": "Qui doit ?",
+      "explain": "Le pronom après {ar|عَلَى} ({ar|نَا}, {ar|كَ}, {ar|هِ}) et la lettre du verbe ({ar|نَ}, {ar|تَ}, {ar|يَ}) disent tous deux qui doit."
+    },
+    {
+      "id": "medine-t2.l26.grammar-8#4",
+      "type": "fill_gap",
+      "sentence": "يَجِبُ {0} أَنْ نَذْهَبَ إِلَى الْمَسْجِدِ.",
+      "fr": "Nous devons aller à la mosquée.",
+      "gaps": [ { "answers": ["عَلَيْنَا"] } ],
+      "options": ["عَلَيْنَا", "عَلَيْكَ", "عَلَيْهِ"],
+      "explain": "Le verbe {ar|نَذْهَبَ} est à la 1ʳᵉ personne du pluriel : {ar|عَلَيْنَا}."
+    },
+    {
+      "id": "medine-t2.l26.grammar-8#5",
+      "type": "fill_gap",
+      "sentence": "يَجِبُ عَلَيْكَ أَنْ {0} الْوَاجِبَاتِ.",
+      "fr": "Tu dois écrire les devoirs.",
+      "gaps": [ { "answers": ["تَكْتُبَ"] } ],
+      "options": ["تَكْتُبَ", "أَكْتُبَ", "نَكْتُبَ"],
+      "explain": "« Tu » : la lettre du présent est {ar|تَ}, et le verbe est à l'accusatif après {ar|أَنْ} : {ar|تَكْتُبَ}."
+    },
+    {
+      "id": "medine-t2.l26.grammar-8#6",
+      "type": "true_false",
+      "statement": { "fr": "Le verbe {ar|يَجِبُ} reste le même, que ce soit un homme ou une femme qui doit." },
+      "answer": true,
+      "explain": "Vrai : c'est le pronom après {ar|عَلَى} (et le verbe après {ar|أَنْ}) qui change, pas {ar|يَجِبُ}."
+    },
+    {
+      "id": "medine-t2.l26.grammar-8#7",
+      "type": "order",
+      "fr": "Nous devons nous arrêter ici.",
+      "answers": [["يَجِبُ", "عَلَيْنَا", "أَنْ", "نَقِفَ", "هُنَا"]],
+      "punctuation": ".",
+      "explain": "{ar|نَقِفَ} : le présent de {ar|وَقَفَ} sans {ar|و}, à la 1ʳᵉ personne du pluriel, avec la fatha après {ar|أَنْ}."
+    },
+    {
+      "id": "medine-t2.l26.grammar-8#8",
+      "type": "fill_gap",
+      "sentence": "يَجِبُ {0} أَنْ {1} هُنَا.",
+      "fr": "Vous devez vous arrêter ici.",
+      "gaps": [ { "answers": ["عَلَيْكُمْ"] }, { "answers": ["تَقِفُوا"] } ],
+      "options": ["عَلَيْكُمْ", "تَقِفُوا", "عَلَيْنَا", "نَقِفَ"],
+      "explain": "« Vous » : {ar|عَلَيْكُمْ}, puis le verbe à la même personne : {ar|تَقِفُوا} (le {ar|ن} de {ar|تَقِفُونَ} tombe après {ar|أَنْ})."
+    },
+    {
+      "id": "medine-t2.l26.grammar-8#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Tu dois écrire les devoirs. (à un homme)",
+      "answers": ["يَجِبُ عَلَيْكَ أَنْ تَكْتُبَ الْوَاجِبَاتِ."],
+      "explain": "{ar|يَجِبُ} + {ar|عَلَيْكَ} + {ar|أَنْ تَكْتُبَ} + {ar|الْوَاجِبَاتِ}."
+    },
+    {
+      "id": "medine-t2.l26.grammar-8#10",
+      "type": "typing",
+      "ask": "audio",
+      "fr": "Nous devons comprendre le Coran.",
+      "answers": ["يَجِبُ عَلَيْنَا أَنْ نَفْهَمَ الْقُرْآنَ."],
+      "explain": "{ar|نَفْهَمَ} : le présent de {ar|فَهِمَ}, avec la fatha après {ar|أَنْ}."
+    }
+  ]
+}

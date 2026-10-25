@@ -1,0 +1,189 @@
+{
+  "id": "medine-t2.l26.grammar-2",
+  "type": "grammar",
+  "title": "Le {ar|و} qui tombe au présent",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t2.l26.grammar-2#1",
+      "type": "tip",
+      "title": "Le {ar|و} tombe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans un verbe simple de trois lettres, quand la 1ʳᵉ lettre est un {ar|و}, elle **tombe**, en général, **au présent**. Le professeur prend {ar|وَجَدَ} : le présent attendu serait {ar|يَوْجِدُ}, mais le {ar|و} disparaît et on dit {ar|يَجِدُ}."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "وَجَدَ", "fr": "il a trouvé" },
+              "to": { "ar": "يَجِدُ", "fr": "il trouve" },
+              "label": "le {ar|و} tombe"
+            },
+            {
+              "from": { "ar": "وَصَلَ", "fr": "il est arrivé" },
+              "to": { "ar": "يَصِلُ", "fr": "il arrive" },
+              "label": "le {ar|و} tombe"
+            },
+            {
+              "from": { "ar": "وَضَعَ", "fr": "il a posé" },
+              "to": { "ar": "يَضَعُ", "fr": "il pose" },
+              "label": "le {ar|و} tombe"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Tu avais déjà vu ce {ar|و} qui tombe avec {ar|وَضَعَ} → {ar|يَضَعُ} (chapitre 7)."
+        },
+        {
+          "type": "note",
+          "text": "Les grammairiens expliquent : dans {ar|يَوْجِدُ}, le {ar|و} se trouve entre un {ar|يَ} à fatha et une kasra, ce qui est lourd à prononcer ; alors il tombe."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l26.grammar-2#2",
+      "type": "tip",
+      "title": "Voir les morceaux",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au présent, la lettre du présent est suivie directement de la 2ᵉ lettre de la racine :"
+        },
+        {
+          "type": "breakdown",
+          "ar": "يَجِدُ",
+          "fr": "il trouve",
+          "parts": [
+            { "ar": "يَ", "fr": "la lettre du présent" },
+            { "ar": "جِدُ", "fr": "ce qui reste du verbe, sans le {ar|و}" }
+          ]
+        },
+        {
+          "type": "breakdown",
+          "ar": "يَصِلُ",
+          "fr": "il arrive",
+          "parts": [
+            { "ar": "يَ", "fr": "la lettre du présent" },
+            { "ar": "صِلُ", "fr": "ce qui reste du verbe, sans le {ar|و}" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l26.grammar-2#3",
+      "type": "sort",
+      "categories": [ { "fr": "le passé" }, { "fr": "le présent" } ],
+      "cards": [
+        { "ar": "وَجَدَ", "category": 0 },
+        { "ar": "يَجِدُ", "category": 1 },
+        { "ar": "وَصَلَ", "category": 0 },
+        { "ar": "يَصِلُ", "category": 1 },
+        { "ar": "وَضَعَ", "category": 0 },
+        { "ar": "يَضَعُ", "category": 1 }
+      ],
+      "instruction": "Passé ou présent ?",
+      "explain": "Au passé, le {ar|و} est là ({ar|وَجَدَ}). Au présent, il est tombé : le verbe commence par la lettre du présent ({ar|يَجِدُ})."
+    },
+    {
+      "id": "medine-t2.l26.grammar-2#4",
+      "type": "tip",
+      "title": "Toutes les personnes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le {ar|و} ne revient à aucune personne du présent : les lettres et les terminaisons sont celles de tous les autres verbes (chapitre 11)."
+        },
+        {
+          "type": "table",
+          "header": ["Pronom", "Présent de {ar|وَجَدَ}", "Sens"],
+          "rows": [
+            ["{ar|أَنَا}", "{ar|أَجِدُ}", "je trouve"],
+            ["{ar|نَحْنُ}", "{ar|نَجِدُ}", "nous trouvons"],
+            ["{ar|أَنْتَ}", "{ar|تَجِدُ}", "tu trouves"],
+            ["{ar|أَنْتِ}", "{ar|تَجِدِينَ}", "tu trouves (à une femme)"],
+            ["{ar|هُوَ}", "{ar|يَجِدُ}", "il trouve"],
+            ["{ar|هِيَ}", "{ar|تَجِدُ}", "elle trouve"],
+            ["{ar|أَنْتُمْ}", "{ar|تَجِدُونَ}", "vous trouvez"],
+            ["{ar|هُمْ}", "{ar|يَجِدُونَ}", "ils trouvent"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l26.grammar-2#5",
+      "type": "fill_gap",
+      "sentence": "أَنَا لَا {0} الْمِفْتَاحَ.",
+      "fr": "Je ne trouve pas la clé.",
+      "gaps": [ { "answers": ["أَجِدُ"] } ],
+      "options": ["أَجِدُ", "تَجِدُ", "يَجِدُ"],
+      "explain": "« Je » : la lettre du présent est {ar|أَ} : {ar|أَجِدُ}."
+    },
+    {
+      "id": "medine-t2.l26.grammar-2#6",
+      "type": "fill_gap",
+      "sentence": "الطَّائِرَةُ {0} الْآنَ.",
+      "fr": "L'avion arrive maintenant.",
+      "gaps": [ { "answers": ["تَصِلُ"] } ],
+      "options": ["تَصِلُ", "يَصِلُ", "نَصِلُ"],
+      "explain": "{ar|الطَّائِرَةُ} est féminin et vient avant le verbe : {ar|تَصِلُ}, avec {ar|تَ}."
+    },
+    {
+      "id": "medine-t2.l26.grammar-2#7",
+      "type": "tip",
+      "title": "Et si c'est un {ar|ي} ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand la 1ʳᵉ lettre est un {ar|ي}, rien ne tombe : le verbe se conjugue comme les autres. Par exemple {ar|يَئِسَ} (« il a désespéré ») fait {ar|يَيْأَسُ} au présent : le premier {ar|ي} est la lettre du présent, le second est celui de la racine."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "يَئِسَ", "fr": "il a désespéré" },
+              "to": { "ar": "يَيْأَسُ", "fr": "il désespère" },
+              "label": "le {ar|ي} reste"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Même avec un {ar|و}, quelques rares verbes le gardent : {ar|وَجِلَ} (« avoir peur ») fait {ar|يَوْجَلُ}. La règle vaut pour la grande majorité des verbes simples de trois lettres : la plupart des verbes plus longs gardent leur {ar|و}, par exemple {ar|وَاصَلَ} (« poursuivre ») → {ar|يُوَاصِلُ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l26.grammar-2#8",
+      "type": "true_false",
+      "statement": { "fr": "À aucune personne du présent, le {ar|و} de {ar|وَجَدَ} ne revient." },
+      "answer": true,
+      "explain": "Vrai : {ar|أَجِدُ}, {ar|تَجِدُ}, {ar|يَجِدُ}, {ar|نَجِدُ}… Le {ar|و} est tombé pour toutes les personnes."
+    },
+    {
+      "id": "medine-t2.l26.grammar-2#9",
+      "type": "order",
+      "fr": "Nous ne trouvons pas la clé.",
+      "answers": [["لَا", "نَجِدُ", "الْمِفْتَاحَ"]],
+      "punctuation": ".",
+      "explain": "{ar|لَا} + {ar|نَجِدُ} (« nous trouvons », sans {ar|و}) + le complément d'objet {ar|الْمِفْتَاحَ}."
+    },
+    {
+      "id": "medine-t2.l26.grammar-2#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd arrive demain.",
+      "answers": [
+        "يَصِلُ زَيْدٌ غَدًا.",
+        "زَيْدٌ يَصِلُ غَدًا.",
+        "غَدًا يَصِلُ زَيْدٌ.",
+        "سَيَصِلُ زَيْدٌ غَدًا.",
+        "زَيْدٌ سَيَصِلُ غَدًا."
+      ],
+      "explain": "{ar|يَصِلُ} : le présent de {ar|وَصَلَ}, sans {ar|و}. {ar|غَدًا} : « demain »."
+    }
+  ]
+}

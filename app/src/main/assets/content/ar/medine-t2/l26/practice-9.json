@@ -1,0 +1,153 @@
+{
+  "id": "medine-t2.l26.practice-9",
+  "type": "grammar",
+  "title": "Exercices 7 et 8 : plus et moins",
+  "icon": "notebook",
+  "screens": [
+    {
+      "id": "medine-t2.l26.practice-9#1",
+      "type": "tip",
+      "title": "Exercice 7 : le comparatif",
+      "blocks": [
+        { "type": "paragraph", "text": "Le livre donne quatre exemples : le mot de base, puis son comparatif." },
+        {
+          "type": "compare",
+          "rows": [
+            { "from": { "ar": "قَلِيلٌ", "fr": "peu nombreux" }, "to": { "ar": "أَقَلُّ", "fr": "moins" } },
+            { "from": { "ar": "لَذِيذٌ", "fr": "délicieux" }, "to": { "ar": "أَلَذُّ", "fr": "plus délicieux" } },
+            {
+              "from": { "ar": "شَدِيدٌ", "fr": "fort, intense" },
+              "to": { "ar": "أَشَدُّ", "fr": "plus fort, plus intense" }
+            },
+            { "from": { "ar": "حَبِيبٌ", "fr": "cher" }, "to": { "ar": "أَحَبُّ", "fr": "plus cher" } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l26.practice-9#2",
+      "type": "tip",
+      "title": "Exercice 8 : lis les sept phrases",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Phrase du livre", "Sens"],
+          "rows": [
+            ["{ar|بَقِيَ أَقَلُّ مِنْ سَاعَةٍ.}", "Il reste moins d'une heure."],
+            [
+              "{ar|الْبُرْتُقَالُ لَذِيذٌ وَالتُّفَّاحُ أَلَذُّ مِنْهُ.}",
+              "Les oranges sont délicieuses et les pommes le sont encore plus."
+            ],
+            [
+              "{ar|أَبِي حَبِيبٌ إِلَيَّ، وَأُمِّي أَحَبُّ إِلَيَّ مِنْهُ.}",
+              "Mon père m'est cher, et ma mère m'est plus chère que lui."
+            ],
+            ["{ar|الْبَرْدُ الْيَوْمَ أَشَدُّ.}", "Le froid est plus intense aujourd'hui."],
+            [
+              "{ar|مَا أَحَبُّ الدُّرُوسِ إِلَيْكَ؟ أَحَبُّ الدُّرُوسِ إِلَيَّ الْقُرْآنُ الْكَرِيمُ.}",
+              "Quelle est la leçon que tu préfères ? Ma leçon préférée, c'est le noble Coran."
+            ],
+            [
+              "{ar|كَانَ الطُّلَّابُ قَلِيلًا أَمْسِ، وَالْيَوْمَ هُمْ أَقَلُّ.}",
+              "Les étudiants étaient peu nombreux hier, et aujourd'hui ils le sont encore moins."
+            ],
+            [
+              "{ar|مَنْ أَحَبُّ النَّاسِ إِلَيْكَ؟ أَحَبُّ النَّاسِ إِلَيَّ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ.}",
+              "Qui est la personne que tu aimes le plus ? La personne qui m'est la plus chère, c'est le Messager d'Allah, que la prière et la paix d'Allah soient sur lui."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Dans {ar|أَلَذُّ مِنْهُ} et {ar|أَحَبُّ إِلَيَّ مِنْهُ}, le pronom {ar|هُ} (« lui ») reprend ce à quoi on compare. Il est masculin singulier : {ar|الْبُرْتُقَالُ} est un nom collectif masculin (« les oranges »), et {ar|أَبِي} un masculin. {ar|الْبُرْتُقَالُ} et {ar|التُّفَّاحُ} ont une forme singulière mais un sens pluriel."
+        },
+        {
+          "type": "note",
+          "text": "Dans la phrase 6, {ar|قَلِيلًا} reste au singulier, même avec le pluriel {ar|الطُّلَّابُ} : comme {ar|كَثِيرٌ}, {ar|قَلِيلٌ} se met souvent au singulier. On peut aussi dire {ar|كَانَ الطُّلَّابُ قَلِيلِينَ} (accusatif pluriel, prédicat de {ar|كَانَ})."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l26.practice-9#3",
+      "type": "question",
+      "prompt": { "fr": "D'après la deuxième phrase, qu'est-ce qui est le plus délicieux ?" },
+      "choices": [ { "fr": "Les pommes" }, { "fr": "Les oranges" }, { "fr": "Les deux, autant" } ],
+      "answer": 0,
+      "explain": "{ar|الْبُرْتُقَالُ لَذِيذٌ وَالتُّفَّاحُ أَلَذُّ مِنْهُ} : les pommes sont encore plus délicieuses."
+    },
+    {
+      "id": "medine-t2.l26.practice-9#4",
+      "type": "question",
+      "prompt": { "fr": "Dans la troisième phrase, qui est le plus cher à celui qui parle ?" },
+      "choices": [ { "fr": "Sa mère" }, { "fr": "Son père" }, { "fr": "Ni l'un ni l'autre" } ],
+      "answer": 0,
+      "explain": "{ar|وَأُمِّي أَحَبُّ إِلَيَّ مِنْهُ} : « ma mère m'est plus chère que lui »."
+    },
+    {
+      "id": "medine-t2.l26.practice-9#5",
+      "type": "fill_gap",
+      "sentence": "الْبُرْتُقَالُ لَذِيذٌ وَالتُّفَّاحُ {0} مِنْهُ.",
+      "fr": "Les oranges sont délicieuses et les pommes le sont encore plus.",
+      "gaps": [ { "answers": ["أَلَذُّ"] } ],
+      "options": ["أَلَذُّ", "لَذِيذٌ", "أَقَلُّ"],
+      "explain": "Pour comparer : le comparatif {ar|أَلَذُّ}, suivi de {ar|مِنْهُ}."
+    },
+    {
+      "id": "medine-t2.l26.practice-9#6",
+      "type": "fill_gap",
+      "sentence": "كَانَ الطُّلَّابُ قَلِيلًا أَمْسِ، وَالْيَوْمَ هُمْ {0}.",
+      "fr": "Les étudiants étaient peu nombreux hier, et aujourd'hui ils le sont encore moins.",
+      "gaps": [ { "answers": ["أَقَلُّ"] } ],
+      "options": ["أَقَلُّ", "قَلِيلٌ", "أَشَدُّ"],
+      "explain": "« Encore moins nombreux » : le comparatif {ar|أَقَلُّ}."
+    },
+    {
+      "id": "medine-t2.l26.practice-9#7",
+      "type": "order",
+      "fr": "Le froid est plus intense aujourd'hui.",
+      "answers": [
+        ["الْبَرْدُ", "الْيَوْمَ", "أَشَدُّ"],
+        ["الْبَرْدُ", "أَشَدُّ", "الْيَوْمَ"],
+        ["الْيَوْمَ", "الْبَرْدُ", "أَشَدُّ"]
+      ],
+      "punctuation": ".",
+      "explain": "{ar|الْبَرْدُ} (le sujet) + {ar|الْيَوْمَ} + le comparatif {ar|أَشَدُّ}."
+    },
+    {
+      "id": "medine-t2.l26.practice-9#8",
+      "type": "spot",
+      "instruction": "Touche le comparatif.",
+      "words": ["مَنْ", "أَحَبُّ", "النَّاسِ", "إِلَيْكَ؟"],
+      "answers": [1],
+      "fr": "Qui est la personne que tu aimes le plus ?",
+      "explain": "{ar|أَحَبُّ} + {ar|النَّاسِ} (pluriel, génitif) : « le plus cher des gens » ; {ar|إِلَيْكَ} : « pour toi »."
+    },
+    {
+      "id": "medine-t2.l26.practice-9#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Mon père m'est cher, et ma mère m'est plus chère que lui.",
+      "answers": ["أَبِي حَبِيبٌ إِلَيَّ، وَأُمِّي أَحَبُّ إِلَيَّ مِنْهُ."],
+      "explain": "{ar|حَبِيبٌ إِلَيَّ} : « cher pour moi » ; {ar|أَحَبُّ إِلَيَّ مِنْهُ} : « plus cher pour moi que lui »."
+    },
+    {
+      "id": "medine-t2.l26.practice-9#10",
+      "type": "order",
+      "fr": "Ma leçon préférée, c'est le noble Coran.",
+      "answers": [
+        ["أَحَبُّ", "الدُّرُوسِ", "إِلَيَّ", "الْقُرْآنُ", "الْكَرِيمُ"],
+        ["الْقُرْآنُ", "الْكَرِيمُ", "أَحَبُّ", "الدُّرُوسِ", "إِلَيَّ"]
+      ],
+      "punctuation": ".",
+      "explain": "{ar|أَحَبُّ الدُّرُوسِ إِلَيَّ} : « la leçon la plus chère pour moi » ; {ar|الْقُرْآنُ الْكَرِيمُ} : « le noble Coran »."
+    },
+    {
+      "id": "medine-t2.l26.practice-9#11",
+      "type": "typing",
+      "ask": "audio",
+      "fr": "Quelle est la leçon que tu préfères ?",
+      "answers": ["مَا أَحَبُّ الدُّرُوسِ إِلَيْكَ؟"],
+      "explain": "{ar|مَا أَحَبُّ الدُّرُوسِ إِلَيْكَ؟} : « quelle est la leçon la plus chère pour toi ? »."
+    }
+  ]
+}

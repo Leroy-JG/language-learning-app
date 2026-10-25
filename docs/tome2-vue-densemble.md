@@ -97,7 +97,7 @@ ordinaux (cours 10). Le sujet revient en révision (révision 4).
 | 23 | **Révision** : cas du pluriel masculin sain, etc. ; vocabulaire nouveau | seul cours « révision » avec vocabulaire |
 | 24 | Nombres, complément : annexés / composés / coordonnés, centaines, milliers, règle du dernier nombre | pas de vocabulaire |
 | 25 | `كَانَ وَأَخَوَاتُهَا` (3ᵉ partie) : `مَا زَالَ` | **publié** (chapitre 24, voir §30) |
-| 26 | Le verbe défectueux (1ʳᵉ partie) : les quatre types ; `الْمِثَالُ` ; `هَا` + démonstratif | **texte du vocabulaire très corrompu** |
+| 26 | Le verbe défectueux (1ʳᵉ partie) : les quatre types ; `الْمِثَالُ` ; `هَا` + démonstratif | **publié** (chapitre 25, voir §31) |
 | 27 | `الْأَجْوَفُ` | voir piège n° 1 |
 | 28 | `النَّاقِصُ` (finale `و`, `ي`, `ى`) ; interchangeabilité des lettres défectueuses | |
 | 29 | `الْمُضَعَّفُ` (verbe doublé) | |
@@ -328,4 +328,10 @@ Le cours 25 du plan a été publié ensuite (chapitre 24 affiché, voir ci-desso
 
 Le cours 25 (un seul PDF de 18 pages) est publié : `docs/sources-t2-lecon-25.md`. Le support du professeur contient `كَانَ وَأَخَوَاتُهَا` (3ᵉ partie : `مَا زَالَ`, `لَا يَزَالُ`, `لَمْ يَزَلْ`, avec le schéma des `نَوَاسِخُ` complété), le texte du livre (le professeur demande à ses étudiants le métier de leurs pères, puis envoie ʿUthmān chercher `لِسَانُ الْعَرَبِ` à la bibliothèque), les exercices 1 à 4 et le vocabulaire nouveau (six mots, un verbe).
 Le chapitre les réunit : `l25.revue-1` (rappel `review` de `كَانَ` et `لَيْسَ`, sans carte), `grammar-1` à `grammar-3`, `vocab-1` à `vocab-3` (14 éléments nouveaux : `مَا زَالَ`, `لَا يَزَالُ`, `لَمْ يَزَلْ`, `اِسْمُ مَا زَالَ`, `خَبَرُ مَا زَالَ`, `شُرْطِيٌّ`, `سَفِيرٌ`, `عَمِيدٌ`, `مُتَقَاعِدٌ`, `خَارِجٌ`, `نَائِمٌ`, `ثَانَوِيٌّ`, `لِسَانٌ`, `أَلَّفَ`), `dialogue-1`, `dialogue-2`, `practice-1` à `practice-5`, `quiz`. **`مَا زَالَ` (au passé et au présent, 3ᵉ personne), l'accord en genre (`لَا يَزَالُ` / `لَا تَزَالُ`), et les « cinq noms » (`أَبٌ`, `أَخٌ`) aux trois cas sont maintenant enseignés et exigés** ; les chapitres suivants peuvent s'y appuyer (jamais `يَأْتِنِي` (le jussif après un impératif), `قُلْ`, les autres personnes de `مَا زَالَ`, ni les autres sœurs de `كَانَ`, qui restent « pas encore enseignés »).
-Le cours 26 du plan (le verbe défectueux, 1ʳᵉ partie) est le suivant (chapitre 25 affiché).
+Le cours 26 du plan (le verbe défectueux, 1ʳᵉ partie) a été publié ensuite (chapitre 25 affiché, voir ci-dessous).
+
+## 31. Avancement : le chapitre 25 (cours 26, `medine-t2.l26`)
+
+Le cours 26 (un seul PDF de 22 pages) est publié : `docs/sources-t2-lecon-26.md`. Le support du professeur contient `الْفِعْلُ الْمُعْتَلُّ` (les trois lettres défectueuses, les quatre familles `الْمِثَالُ` / `النَّاقِصُ` / `اللَّفِيفُ` / `الْأَجْوَفُ`), `الْفِعْلُ الْمِثَالُ` (le `و` du début disparaît au présent et à l'impératif), le texte du livre (le portefeuille d'Aḥmad, le père de Yaḥyā), les exercices 1 à 10 (le présent et l'impératif des verbes en `و`, onze phrases dont deux versets, le diminutif, le comparatif, `هَا هُوَ ذَا`, `يَجِبُ عَلَيْكَ أَنْ`), une diapositive sur `هَا` et le vocabulaire nouveau (dix noms, cinq adjectifs ou comparatifs, huit verbes, deux expressions).
+Le chapitre les réunit : `l26.revue-1` (rappel `review` de l'impératif, sans carte), `grammar-1` à `grammar-8`, `vocab-1` à `vocab-6` (41 éléments nouveaux), `dialogue-1`, `dialogue-2`, `practice-1` à `practice-10`, `quiz`. **Le verbe défectueux (définition, quatre familles), le `و` qui tombe au présent et à l'impératif (en général), le comparatif des racines doublées (`أَشَدُّ`, `أَحَبُّ`), le superlatif annexé (`أَحَبُّ النَّاسِ إِلَيَّ`), le diminutif des noms de trois lettres, `هَا أَنَا ذَا` et `يَجِبُ عَلَيْنَا أَنْ` sont maintenant enseignés et exigés** ; les chapitres suivants peuvent s'y appuyer (jamais la conjugaison de `الْأَجْوَفُ`, de `النَّاقِصُ` et de `اللَّفِيفُ`, ni les diminutifs des noms plus longs, qui restent « pas encore enseignés »).
+**Numérotation affichée** : le cours 26 est le chapitre 25 (dossier `l26`, `number` 25) ; le cours 27 (`الْأَجْوَفُ`) sera le chapitre 26 (dossier `l27`, `number` 26).

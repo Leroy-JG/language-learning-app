@@ -1,0 +1,78 @@
+{
+  "id": "medine-t2.l26.vocab-4",
+  "type": "vocabulary",
+  "title": "Une erreur, un étranger, la vitesse",
+  "icon": "pointing",
+  "screens": [
+    { "id": "medine-t2.l26.vocab-4#1", "type": "present", "item": "w:khata" },
+    { "id": "medine-t2.l26.vocab-4#2", "type": "present", "item": "w:suraa" },
+    {
+      "id": "medine-t2.l26.vocab-4#3",
+      "type": "tip",
+      "title": "{ar|بِسُرْعَةٍ} : vite",
+      "blocks": [
+        {
+          "type": "breakdown",
+          "ar": "بِسُرْعَةٍ",
+          "fr": "vite (avec rapidité)",
+          "parts": [ { "ar": "بِ", "fr": "avec" }, { "ar": "سُرْعَةٍ", "fr": "rapidité" } ]
+        },
+        {
+          "type": "note",
+          "text": "Avec {ar|بِ}, le nom est au génitif : {ar|سُرْعَةٍ}. La phrase {ar|جَاءَ زَيْدٌ بِسُرْعَةٍ} veut dire « Zayd est venu vite »."
+        }
+      ]
+    },
+    { "id": "medine-t2.l26.vocab-4#4", "type": "present", "item": "w:ajnabi" },
+    { "id": "medine-t2.l26.vocab-4#5", "type": "present", "item": "w:shura" },
+    {
+      "id": "medine-t2.l26.vocab-4#6",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:ajnabi",
+      "distractors": ["w:khata", "w:suraa"],
+      "explain": "{ar|أَجْنَبِيٌّ} : étranger. {ar|خَطَأٌ} : une erreur ; {ar|سُرْعَةٌ} : la vitesse."
+    },
+    {
+      "id": "medine-t2.l26.vocab-4#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:khata", "w:suraa", "w:ajnabi", "w:shura"]
+    },
+    {
+      "id": "medine-t2.l26.vocab-4#8",
+      "type": "fill_gap",
+      "sentence": "جَاءَ زَيْدٌ {0}.",
+      "fr": "Zayd est venu vite.",
+      "gaps": [ { "answers": ["بِسُرْعَةٍ"] } ],
+      "options": ["بِسُرْعَةٍ", "فِي الْبَيْتِ", "مِنْ أَمْسِ"],
+      "explain": "« Vite » : {ar|بِسُرْعَةٍ}."
+    },
+    {
+      "id": "medine-t2.l26.vocab-4#9",
+      "type": "fill_gap",
+      "sentence": "هٰذَا {0} كَبِيرٌ.",
+      "fr": "C'est une grande erreur.",
+      "gaps": [ { "answers": ["خَطَأٌ"] } ],
+      "options": ["خَطَأٌ", "قُرْصٌ", "نَقْدٌ"],
+      "explain": "« Une erreur » : {ar|خَطَأٌ}. {ar|هٰذَا} se traduit ici par « c'est »."
+    },
+    {
+      "id": "medine-t2.l26.vocab-4#10",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|أَجْنَبِيَّةٌ} dans {ar|لُغَةٌ أَجْنَبِيَّةٌ} ?" },
+      "choices": [ { "fr": "étrangère" }, { "fr": "ancienne" }, { "fr": "difficile" } ],
+      "answer": 0,
+      "explain": "{ar|أَجْنَبِيَّةٌ} est le féminin de {ar|أَجْنَبِيٌّ} : « étrangère »."
+    },
+    { "id": "medine-t2.l26.vocab-4#11", "type": "build", "item": "w:ajnabi", "extra": ["ح"] },
+    {
+      "id": "medine-t2.l26.vocab-4#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "C'est une erreur.",
+      "answers": ["هٰذَا خَطَأٌ.", "ذٰلِكَ خَطَأٌ."],
+      "explain": "{ar|هٰذَا} + {ar|خَطَأٌ}."
+    }
+  ]
+}

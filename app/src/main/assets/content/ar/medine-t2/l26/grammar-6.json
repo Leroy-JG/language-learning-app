@@ -1,0 +1,130 @@
+{
+  "id": "medine-t2.l26.grammar-6",
+  "type": "grammar",
+  "title": "Le diminutif",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t2.l26.grammar-6#1",
+      "type": "tip",
+      "title": "Un nom plus petit",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur présente {ar|الْمُصَغَّرُ}, le diminutif. Pour un nom de trois lettres, on le fabrique ainsi : une **damma** sur la 1ʳᵉ lettre, une **fatha** sur la 2ᵉ, puis un **{ar|ي} avec un sukūn**, puis la 3ᵉ lettre avec sa terminaison. Son moule est {ar|فُعَيْلٌ}."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            { "from": { "ar": "وَلَدٌ", "fr": "un garçon" }, "to": { "ar": "وُلَيْدٌ", "fr": "un petit garçon" } },
+            {
+              "from": { "ar": "جَبَلٌ", "fr": "une montagne" },
+              "to": { "ar": "جُبَيْلٌ", "fr": "une petite montagne" }
+            },
+            { "from": { "ar": "نَهْرٌ", "fr": "un fleuve" }, "to": { "ar": "نُهَيْرٌ", "fr": "un petit fleuve" } },
+            { "from": { "ar": "كَلْبٌ", "fr": "un chien" }, "to": { "ar": "كُلَيْبٌ", "fr": "un petit chien" } }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Le diminutif dit que la chose est petite, et souvent qu'on en parle avec tendresse : le professeur appelle un élève {ar|يَا وُلَيْدُ} (« mon petit ! »)."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Cette règle vaut pour des noms de trois lettres comme ceux-ci. D'autres noms (plus longs, ou féminins) suivent d'autres règles, que le livre ne présente pas ici."
+        }
+      ]
+    },
+    { "id": "medine-t2.l26.grammar-6#2", "type": "present", "item": "w:musaghghar" },
+    {
+      "id": "medine-t2.l26.grammar-6#3",
+      "type": "tip",
+      "title": "Voir les morceaux",
+      "blocks": [
+        {
+          "type": "breakdown",
+          "ar": "كُلَيْبٌ",
+          "fr": "un petit chien",
+          "parts": [
+            { "ar": "كُ", "fr": "la 1ʳᵉ lettre, avec une damma" },
+            { "ar": "لَيْ", "fr": "la 2ᵉ lettre, avec une fatha, puis le {ar|ي} avec un sukūn" },
+            { "ar": "بٌ", "fr": "la 3ᵉ lettre, avec sa terminaison" }
+          ]
+        },
+        {
+          "type": "breakdown",
+          "ar": "جُبَيْلٌ",
+          "fr": "une petite montagne",
+          "parts": [
+            { "ar": "جُ", "fr": "la 1ʳᵉ lettre, avec une damma" },
+            { "ar": "بَيْ", "fr": "la 2ᵉ lettre, avec une fatha, puis le {ar|ي} avec un sukūn" },
+            { "ar": "لٌ", "fr": "la 3ᵉ lettre, avec sa terminaison" }
+          ]
+        }
+      ]
+    },
+    { "id": "medine-t2.l26.grammar-6#4", "type": "present", "item": "w:wulayd" },
+    {
+      "id": "medine-t2.l26.grammar-6#5",
+      "type": "sort",
+      "categories": [ { "fr": "le diminutif" }, { "fr": "le nom ordinaire" } ],
+      "cards": [
+        { "ar": "وُلَيْدٌ", "category": 0 },
+        { "ar": "جَبَلٌ", "category": 1 },
+        { "ar": "نُهَيْرٌ", "category": 0 },
+        { "ar": "كَلْبٌ", "category": 1 },
+        { "ar": "كُلَيْبٌ", "category": 0 },
+        { "ar": "نَهْرٌ", "category": 1 }
+      ],
+      "instruction": "Le diminutif ou le nom ordinaire ?",
+      "explain": "Le diminutif a un {ar|ي} au milieu ({ar|كُلَيْبٌ}) et une damma sur la 1ʳᵉ lettre ; ici, le nom ordinaire n'a ni l'un ni l'autre."
+    },
+    {
+      "id": "medine-t2.l26.grammar-6#6",
+      "type": "fill_gap",
+      "sentence": "هٰذَا {0}.",
+      "fr": "Ceci est un petit chien.",
+      "gaps": [ { "answers": ["كُلَيْبٌ"] } ],
+      "options": ["كُلَيْبٌ", "كَلْبٌ"],
+      "explain": "« Un petit chien » : le diminutif {ar|كُلَيْبٌ}."
+    },
+    {
+      "id": "medine-t2.l26.grammar-6#7",
+      "type": "question",
+      "prompt": { "fr": "Comment fabrique-t-on le diminutif d'un nom de trois lettres ?" },
+      "choices": [
+        { "fr": "Damma sur la 1ʳᵉ lettre, fatha sur la 2ᵉ, puis un {ar|ي} avec un sukūn avant la 3ᵉ" },
+        { "fr": "Fatha sur la 1ʳᵉ lettre, puis un alif long avant la 3ᵉ" },
+        { "fr": "On ajoute {ar|الْ} devant le nom" }
+      ],
+      "answer": 0,
+      "explain": "Le moule du diminutif est {ar|فُعَيْلٌ} : {ar|كَلْبٌ} → {ar|كُلَيْبٌ}."
+    },
+    {
+      "id": "medine-t2.l26.grammar-6#8",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|كُلَيْبٌ}, la 1ʳᵉ lettre porte une fatha." },
+      "answer": false,
+      "explain": "Faux : la 1ʳᵉ lettre porte une damma ({ar|كُ}) ; la fatha est sur la 2ᵉ lettre ({ar|لَ})."
+    },
+    {
+      "id": "medine-t2.l26.grammar-6#9",
+      "type": "spot",
+      "instruction": "Touche le mot au diminutif.",
+      "words": ["يَا", "وُلَيْدُ،", "قِفْ", "هُنَا."],
+      "answers": [1],
+      "fr": "Mon petit, arrête-toi ici !",
+      "explain": "{ar|وُلَيْدُ} est le diminutif de {ar|وَلَدٌ}. Après {ar|يَا}, il prend la damma sans tanwin."
+    },
+    { "id": "medine-t2.l26.grammar-6#10", "type": "build", "item": "w:wulayd", "extra": ["ت"] },
+    {
+      "id": "medine-t2.l26.grammar-6#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ceci est un petit chien.",
+      "answers": ["هٰذَا كُلَيْبٌ."],
+      "explain": "{ar|هٰذَا} + le diminutif {ar|كُلَيْبٌ}."
+    }
+  ]
+}

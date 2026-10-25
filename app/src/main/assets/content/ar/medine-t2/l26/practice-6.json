@@ -1,0 +1,104 @@
+{
+  "id": "medine-t2.l26.practice-6",
+  "type": "grammar",
+  "title": "Exercice 4 : lire les phrases (6 à 9)",
+  "icon": "notebook",
+  "screens": [
+    {
+      "id": "medine-t2.l26.practice-6#1",
+      "type": "tip",
+      "title": "Lis les quatre phrases suivantes",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Phrase du livre", "Sens"],
+          "rows": [
+            ["{ar|زِنْ لِي كِيلُوغِرَامًا مِنَ السُّكَّرِ يَا بَقَّالُ.}", "Pèse-moi un kilo de sucre, épicier !"],
+            ["{ar|يَا سَلْمَى، ضَعِي هٰذَا الْكِتَابَ عَلَى مَكْتَبِي.}", "Salma, pose ce livre sur mon bureau."],
+            [
+              "{ar|لِمَاذَا تَقِفُ هُنَا يَا أَخِي؟ اِجْلِسْ.}",
+              "Pourquoi restes-tu debout ici, mon frère ? Assieds-toi."
+            ],
+            ["{ar|لَا تَقِفْ فِي الطَّرِيقِ.}", "Ne reste pas debout sur la route."]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Le professeur ajoute qu'on peut aussi dire {ar|زِنِّي كِيلُوغِرَامًا مِنَ السُّكَّرِ} : {ar|زِنْ} + {ar|نِي} (« me » : « pèse-moi »), et les deux {ar|ن} se fondent en un seul, avec une shadda."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|وَقَفَ} se traduit selon la situation : « s'arrêter » ({ar|قِفْ هُنَا}) ou « se tenir debout » ({ar|لِمَاذَا تَقِفُ هُنَا})."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l26.practice-6#2",
+      "type": "question",
+      "prompt": { "fr": "À qui s'adresse la phrase {ar|ضَعِي هٰذَا الْكِتَابَ عَلَى مَكْتَبِي} ?" },
+      "choices": [ { "fr": "À une femme" }, { "fr": "À un homme" }, { "fr": "À plusieurs personnes" } ],
+      "answer": 0,
+      "explain": "{ar|ضَعِي} : l'impératif avec {ar|ي}, pour une femme. Le mot d'appel est {ar|يَا سَلْمَى}."
+    },
+    {
+      "id": "medine-t2.l26.practice-6#3",
+      "type": "fill_gap",
+      "sentence": "يَا سَلْمَى، {0} هٰذَا الْكِتَابَ عَلَى مَكْتَبِي.",
+      "fr": "Salma, pose ce livre sur mon bureau.",
+      "gaps": [ { "answers": ["ضَعِي"] } ],
+      "options": ["ضَعِي", "ضَعْ", "ضَعُوا"],
+      "explain": "Salma est une femme : {ar|ضَعِي}."
+    },
+    {
+      "id": "medine-t2.l26.practice-6#4",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Pèse-moi un kilo de sucre, épicier !",
+      "answers": [
+        "زِنْ لِي كِيلُوغِرَامًا مِنَ السُّكَّرِ يَا بَقَّالُ.",
+        "زِنِّي كِيلُوغِرَامًا مِنَ السُّكَّرِ يَا بَقَّالُ.",
+        "يَا بَقَّالُ زِنْ لِي كِيلُوغِرَامًا مِنَ السُّكَّرِ.",
+        "يَا بَقَّالُ زِنِّي كِيلُوغِرَامًا مِنَ السُّكَّرِ."
+      ],
+      "explain": "{ar|زِنْ} (de {ar|وَزَنَ}) + {ar|لِي} (« pour moi »), ou {ar|زِنِّي} ; puis {ar|كِيلُوغِرَامًا} (accusatif) et {ar|مِنَ السُّكَّرِ}."
+    },
+    {
+      "id": "medine-t2.l26.practice-6#5",
+      "type": "order",
+      "fr": "Pourquoi restes-tu debout ici, mon frère ?",
+      "answers": [["لِمَاذَا", "تَقِفُ", "هُنَا", "يَا", "أَخِي"], ["يَا", "أَخِي", "لِمَاذَا", "تَقِفُ", "هُنَا"]],
+      "punctuation": "؟",
+      "explain": "{ar|لِمَاذَا} + {ar|تَقِفُ} (présent de {ar|وَقَفَ}, sans {ar|و}) + {ar|هُنَا} + {ar|يَا أَخِي}."
+    },
+    {
+      "id": "medine-t2.l26.practice-6#6",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|لَا تَقِفْ فِي الطَّرِيقِ} ?" },
+      "choices": [
+        { "fr": "Ne reste pas debout sur la route" },
+        { "fr": "Arrête-toi sur la route" },
+        { "fr": "Marche sur la route" }
+      ],
+      "answer": 0,
+      "explain": "{ar|لَا تَقِفْ} : {ar|لَا} + le présent au jussif, pour interdire (chapitre 15)."
+    },
+    {
+      "id": "medine-t2.l26.practice-6#7",
+      "type": "fill_gap",
+      "sentence": "{0} فِي الطَّرِيقِ.",
+      "fr": "Ne t'arrête pas sur la route.",
+      "gaps": [ { "answers": ["لَا تَقِفْ"] } ],
+      "options": ["لَا تَقِفْ", "قِفْ"],
+      "explain": "{ar|لَا تَقِفْ} interdit. {ar|قِفْ} sans {ar|لَا} est un ordre : « arrête-toi ! »."
+    },
+    {
+      "id": "medine-t2.l26.practice-6#8",
+      "type": "typing",
+      "ask": "audio",
+      "fr": "Ne t'arrête pas sur la route.",
+      "answers": ["لَا تَقِفْ فِي الطَّرِيقِ."],
+      "explain": "{ar|لَا} + {ar|تَقِفْ} (le {ar|و} de {ar|وَقَفَ} est tombé, et le sukūn marque le jussif)."
+    }
+  ]
+}

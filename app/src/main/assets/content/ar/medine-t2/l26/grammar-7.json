@@ -1,0 +1,118 @@
+{
+  "id": "medine-t2.l26.grammar-7",
+  "type": "grammar",
+  "title": "Me voici !",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t2.l26.grammar-7#1",
+      "type": "tip",
+      "title": "Deux particularités de {ar|هَا}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Les démonstratifs qui commencent par {ar|هَا} ({ar|هٰذَا}, {ar|هٰذِهِ}) ont deux particularités, dit le professeur."
+        },
+        {
+          "type": "paragraph",
+          "text": "**1.** On peut glisser un pronom ({ar|أَنَا}, {ar|هُوَ}, {ar|هِيَ}…) entre {ar|هَا} et le démonstratif. Le pronom désigne la personne ou la chose qu'on montre : {ar|هَا أَنَا ذَا} (« me voici »)."
+        },
+        {
+          "type": "table",
+          "header": ["On montre", "Le démonstratif + le pronom", "Le pronom glissé entre {ar|هَا} et le démonstratif", "Sens"],
+          "rows": [
+            ["moi", "{ar|هٰذَا} + {ar|أَنَا}", "{ar|هَا أَنَا ذَا}", "me voici"],
+            ["toi (un homme)", "{ar|هٰذَا} + {ar|أَنْتَ}", "{ar|هَا أَنْتَ ذَا}", "te voici"],
+            ["lui", "{ar|هٰذَا} + {ar|هُوَ}", "{ar|هَا هُوَ ذَا}", "le voici"],
+            ["elle", "{ar|هٰذِهِ} + {ar|هِيَ}", "{ar|هَا هِيَ ذِي}", "la voici"],
+            ["nous", "{ar|هٰذَا} + {ar|نَحْنُ}", "{ar|هَا نَحْنُ ذَا}", "nous voici"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "**2.** On peut supprimer {ar|هَا} sans changer le sens : {ar|هٰذَا زَيْدٌ} = {ar|ذَا زَيْدٌ}."
+        }
+      ]
+    },
+    { "id": "medine-t2.l26.grammar-7#2", "type": "present", "item": "w:ha" },
+    { "id": "medine-t2.l26.grammar-7#3", "type": "present", "item": "w:dha" },
+    { "id": "medine-t2.l26.grammar-7#4", "type": "present", "item": "w:dhi" },
+    {
+      "id": "medine-t2.l26.grammar-7#5",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:dhi",
+      "distractors": ["w:dha", "w:ha"],
+      "explain": "{ar|ذِي} : celle-ci (le féminin de {ar|ذَا}). {ar|ذَا} : ceci ; {ar|هَا} : voici."
+    },
+    { "id": "medine-t2.l26.grammar-7#6", "type": "present", "item": "p:ha-ana-dha" },
+    { "id": "medine-t2.l26.grammar-7#7", "type": "present", "item": "p:ha-nahnu-dha" },
+    {
+      "id": "medine-t2.l26.grammar-7#8",
+      "type": "sort",
+      "categories": [ { "fr": "un masculin" }, { "fr": "un féminin" } ],
+      "cards": [
+        { "ar": "هَا هُوَ ذَا", "category": 0 },
+        { "ar": "هَا هِيَ ذِي", "category": 1 },
+        { "ar": "ذَا", "category": 0 },
+        { "ar": "ذِي", "category": 1 },
+        { "ar": "هٰذَا", "category": 0 },
+        { "ar": "هٰذِهِ", "category": 1 }
+      ],
+      "instruction": "On montre un masculin ou un féminin ?",
+      "explain": "Le masculin garde {ar|ذَا} (et {ar|هُوَ}) ; le féminin prend {ar|ذِي} (et {ar|هِيَ})."
+    },
+    {
+      "id": "medine-t2.l26.grammar-7#9",
+      "type": "fill_gap",
+      "sentence": "أَيْنَ الْكِتَابُ؟ هَا {0} ذَا.",
+      "fr": "Où est le livre ? Le voici.",
+      "gaps": [ { "answers": ["هُوَ"] } ],
+      "options": ["هُوَ", "هِيَ", "أَنَا"],
+      "explain": "On montre un livre, qui est masculin : {ar|هَا هُوَ ذَا}."
+    },
+    {
+      "id": "medine-t2.l26.grammar-7#10",
+      "type": "spot",
+      "instruction": "Touche le pronom glissé entre {ar|هَا} et {ar|ذَا}.",
+      "words": ["أَيْنَ", "الْكِتَابُ؟", "هَا", "هُوَ", "ذَا."],
+      "answers": [3],
+      "fr": "Où est le livre ? Le voici.",
+      "explain": "{ar|هُوَ} est le pronom : il désigne le livre qu'on montre."
+    },
+    {
+      "id": "medine-t2.l26.grammar-7#11",
+      "type": "fill_gap",
+      "sentence": "أَيْنَ السَّاعَةُ؟ هَا {0} ذِي.",
+      "fr": "Où est la montre ? La voici.",
+      "gaps": [ { "answers": ["هِيَ"] } ],
+      "options": ["هِيَ", "هُوَ", "أَنَا"],
+      "explain": "On montre une montre, qui est féminin : {ar|هَا هِيَ ذِي}."
+    },
+    {
+      "id": "medine-t2.l26.grammar-7#12",
+      "type": "order",
+      "fr": "Me voici !",
+      "answers": [["هَا", "أَنَا", "ذَا"]],
+      "punctuation": "!",
+      "explain": "Le pronom {ar|أَنَا} se place entre {ar|هَا} et {ar|ذَا}."
+    },
+    {
+      "id": "medine-t2.l26.grammar-7#13",
+      "type": "fill_gap",
+      "sentence": "أَيْنَ إِبْرَاهِيمُ؟ هَا {0} ذَا.",
+      "fr": "Où est Ibrāhīm ? — (Ibrāhīm répond :) Me voici !",
+      "gaps": [ { "answers": ["أَنَا"] } ],
+      "options": ["أَنَا", "هُوَ", "هِيَ"],
+      "explain": "C'est Ibrāhīm lui-même qui répond : « moi », {ar|هَا أَنَا ذَا}."
+    },
+    {
+      "id": "medine-t2.l26.grammar-7#14",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Nous voici !",
+      "answers": ["هَا نَحْنُ ذَا."],
+      "explain": "{ar|هَا} + {ar|نَحْنُ} + {ar|ذَا}."
+    }
+  ]
+}

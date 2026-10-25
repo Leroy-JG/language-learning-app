@@ -1,0 +1,178 @@
+{
+  "id": "medine-t2.l26.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "screens": [
+    {
+      "id": "medine-t2.l26.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Dans quelle famille range-t-on {ar|وَصَلَ} ?" },
+      "choices": [ { "ar": "الْمِثَالُ" }, { "ar": "الْأَجْوَفُ" }, { "ar": "النَّاقِصُ" } ],
+      "answer": 0,
+      "explain": "Sa lettre défectueuse, le {ar|و}, est au début : c'est un verbe du type {ar|الْمِثَالُ}."
+    },
+    {
+      "id": "medine-t2.l26.quiz#2",
+      "type": "sort",
+      "categories": [
+        { "fr": "au début ({ar|الْمِثَالُ})" },
+        { "fr": "au milieu ({ar|الْأَجْوَفُ})" },
+        { "fr": "à la fin ({ar|النَّاقِصُ})" }
+      ],
+      "cards": [
+        { "ar": "وَهَبَ", "category": 0 },
+        { "ar": "وَجَبَ", "category": 0 },
+        { "ar": "قَامَ", "category": 1 },
+        { "ar": "شَاءَ", "category": 1 },
+        { "ar": "دَعَا", "category": 2 },
+        { "ar": "مَشَى", "category": 2 }
+      ],
+      "instruction": "Où est la lettre défectueuse ?",
+      "explain": "{ar|وَهَبَ} et {ar|وَجَبَ} : le {ar|و} est au début. {ar|قَامَ} et {ar|شَاءَ} : la lettre est au milieu. {ar|دَعَا} et {ar|مَشَى} : elle est à la fin."
+    },
+    {
+      "id": "medine-t2.l26.quiz#3",
+      "type": "fill_gap",
+      "sentence": "أَنَا لَا {0} مَحْفَظَتِي.",
+      "fr": "Je ne trouve pas mon portefeuille.",
+      "gaps": [ { "answers": ["أَجِدُ"] } ],
+      "options": ["أَجِدُ", "تَجِدُ", "يَجِدُ"],
+      "explain": "« Je » : {ar|أَجِدُ}, le présent de {ar|وَجَدَ} sans {ar|و}."
+    },
+    {
+      "id": "medine-t2.l26.quiz#4",
+      "type": "true_false",
+      "statement": { "fr": "Dans la grande majorité des verbes du type {ar|الْمِثَالُ}, le {ar|و} du début tombe au présent." },
+      "answer": true,
+      "explain": "Vrai : {ar|وَجَدَ} → {ar|يَجِدُ}, {ar|وَصَلَ} → {ar|يَصِلُ}… (quelques rares verbes, comme {ar|وَجِلَ} → {ar|يَوْجَلُ}, le gardent)."
+    },
+    {
+      "id": "medine-t2.l26.quiz#5",
+      "type": "sort",
+      "categories": [ { "fr": "le passé" }, { "fr": "le présent" }, { "fr": "l'impératif" } ],
+      "cards": [
+        { "ar": "وَقَفَ", "category": 0 },
+        { "ar": "يَقِفُ", "category": 1 },
+        { "ar": "قِفْ", "category": 2 },
+        { "ar": "وَعَدَ", "category": 0 },
+        { "ar": "يَعِدُ", "category": 1 },
+        { "ar": "عِدْ", "category": 2 }
+      ],
+      "instruction": "Passé, présent ou impératif ?",
+      "explain": "Le passé a son {ar|و}. Le présent commence par {ar|يَ}. L'impératif est tout court."
+    },
+    {
+      "id": "medine-t2.l26.quiz#6",
+      "type": "fill_gap",
+      "sentence": "{0} هٰذَا الْقُرْصَ عَلَى اللِّسَانِ.",
+      "fr": "Pose ce comprimé sur la langue. (à un homme)",
+      "gaps": [ { "answers": ["ضَعْ"] } ],
+      "options": ["ضَعْ", "ضَعِي", "ضَعُوا"],
+      "explain": "À un homme : {ar|ضَعْ}. {ar|ضَعِي} s'adresse à une femme ; {ar|ضَعُوا}, à plusieurs personnes."
+    },
+    {
+      "id": "medine-t2.l26.quiz#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Arrête-toi ici !",
+      "answers": ["قِفْ هُنَا."],
+      "explain": "{ar|قِفْ} : l'impératif de {ar|وَقَفَ}, sans {ar|و}."
+    },
+    {
+      "id": "medine-t2.l26.quiz#8",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi écrit-on {ar|أَشَدُّ} et non {ar|أَشْدَدُ} ?" },
+      "choices": [
+        { "fr": "Les deux {ar|د} identiques se fondent en un seul, avec une shadda" },
+        { "fr": "Parce que c'est un mot étranger" },
+        { "fr": "Parce que le {ar|د} est une lettre défectueuse" }
+      ],
+      "answer": 0,
+      "explain": "Quand les deux dernières lettres de la racine sont identiques, elles se fondent : {ar|شَدِيدٌ} → {ar|أَشَدُّ}."
+    },
+    {
+      "id": "medine-t2.l26.quiz#9",
+      "type": "fill_gap",
+      "sentence": "هٰذَا الطَّعَامُ {0} مِنْ ذٰلِكَ.",
+      "fr": "Cette nourriture est plus délicieuse que celle-là.",
+      "gaps": [ { "answers": ["أَلَذُّ"] } ],
+      "options": ["أَلَذُّ", "لَذِيذٌ", "أَقَلُّ"],
+      "explain": "Pour comparer : le comparatif {ar|أَلَذُّ}, suivi de {ar|مِنْ}."
+    },
+    {
+      "id": "medine-t2.l26.quiz#10",
+      "type": "order",
+      "fr": "Ce livre m'est plus cher que celui-là.",
+      "answers": [["هٰذَا", "الْكِتَابُ", "أَحَبُّ", "إِلَيَّ", "مِنْ", "ذٰلِكَ"]],
+      "punctuation": ".",
+      "explain": "{ar|أَحَبُّ إِلَيَّ مِنْ ذٰلِكَ} : « plus cher pour moi que celui-là »."
+    },
+    {
+      "id": "medine-t2.l26.quiz#11",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces noms est au diminutif ?" },
+      "choices": [ { "ar": "جُبَيْلٌ" }, { "ar": "جِبَالٌ" }, { "ar": "جَبَلٌ" } ],
+      "answer": 0,
+      "explain": "{ar|جُبَيْلٌ} a la forme {ar|فُعَيْلٌ} : « une petite montagne ». {ar|جِبَالٌ} est le pluriel de {ar|جَبَلٌ}."
+    },
+    {
+      "id": "medine-t2.l26.quiz#12",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَيْنَ السَّاعَةُ؟",
+      "answers": ["هَا هِيَ ذِي."],
+      "fr": "La voici !",
+      "instruction": "Montre la montre.",
+      "explain": "{ar|سَاعَةٌ} (la montre) est féminin : {ar|هَا هِيَ ذِي}."
+    },
+    {
+      "id": "medine-t2.l26.quiz#13",
+      "type": "fill_gap",
+      "sentence": "يَجِبُ {0} أَنْ {1} الْقُرْآنَ.",
+      "fr": "Nous devons comprendre le Coran.",
+      "gaps": [ { "answers": ["عَلَيْنَا"] }, { "answers": ["نَفْهَمَ"] } ],
+      "options": ["عَلَيْنَا", "نَفْهَمَ", "عَلَيْكَ", "تَفْهَمَ"],
+      "explain": "« Nous » : {ar|عَلَيْنَا}, puis le verbe à la même personne : {ar|نَفْهَمَ}, avec la fatha après {ar|أَنْ}."
+    },
+    {
+      "id": "medine-t2.l26.quiz#14",
+      "type": "spot",
+      "instruction": "Touche le verbe du type {ar|الْمِثَالُ}.",
+      "words": ["وَضَعَ", "زَيْدٌ", "الْكِتَابَ", "وَجَلَسَ"],
+      "answers": [0],
+      "fr": "Zayd a posé le livre et s'est assis.",
+      "explain": "{ar|وَضَعَ} est un verbe du type {ar|الْمِثَالُ}. Dans {ar|وَجَلَسَ}, le {ar|وَ} veut dire « et » : {ar|جَلَسَ} n'a pas de lettre défectueuse."
+    },
+    {
+      "id": "medine-t2.l26.quiz#15",
+      "type": "question",
+      "prompt": { "fr": "Où Aḥmad avait-il posé son portefeuille ?" },
+      "choices": [ { "fr": "Sur le bureau" }, { "fr": "Dans sa poche" }, { "fr": "Sur la chaise" } ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t2.l26.dialogue-1#1" },
+      "explain": "{ar|وَضَعْتُهَا عَلَى الْمَكْتَبِ هُنَا} : « je l'ai posé sur le bureau ici »."
+    },
+    {
+      "id": "medine-t2.l26.quiz#16",
+      "type": "question",
+      "prompt": { "fr": "Que demande le professeur à Yaḥyā ?" },
+      "choices": [
+        { "fr": "D'amener son père chez lui" },
+        { "fr": "De conduire son père à l'aéroport" },
+        { "fr": "De rester en classe" }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t2.l26.dialogue-2#1" },
+      "explain": "{ar|أَرْجُو أَنْ تَأْتِيَ بِأَبِيكَ إِلَى بَيْتِي} : « j'espère que tu amèneras ton père chez moi »."
+    },
+    { "id": "medine-t2.l26.quiz#17", "type": "build", "item": "w:shadid", "extra": ["ذ"] },
+    {
+      "id": "medine-t2.l26.quiz#18",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Il y a trois cents riyals dans le portefeuille.",
+      "answers": ["فِي الْمَحْفَظَةِ ثَلَاثُمِائَةِ رِيَالٍ.", "فِيهَا ثَلَاثُمِائَةِ رِيَالٍ."],
+      "explain": "{ar|فِي الْمَحْفَظَةِ} (ou {ar|فِيهَا}) + {ar|ثَلَاثُمِائَةِ رِيَالٍ}."
+    }
+  ]
+}
