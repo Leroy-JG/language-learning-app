@@ -65,6 +65,11 @@
           "type": "note",
           "tone": "info",
           "text": "Au féminin pluriel, la voyelle longue était déjà tombée au présent ({ar|يَقُلْنَ}) : {ar|لَمْ يَقُلْنَ} ne change rien."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Devant un mot qui commence par {ar|الْ}, le sukūn du jussif devient une kasra : {ar|لَمْ يَقُمِ الرَّجُلُ}, {ar|لَمْ يَبِعِ الْبَقَّالُ}, {ar|لَا تَغِبِ الْيَوْمَ}. Sinon, deux lettres sākina se rencontreraient."
         }
       ]
     },
@@ -121,6 +126,15 @@
     },
     {
       "id": "medine-t2.l27.grammar-4#5",
+      "type": "fill_gap",
+      "sentence": "يَا خَالِدُ، لَا {0} فِي الْفَصْلِ.",
+      "fr": "Khālid, ne dors pas en classe.",
+      "gaps": [ { "answers": ["تَنَمْ"] } ],
+      "options": ["تَنَمْ", "تَنَامُ", "تَنَامِي"],
+      "explain": "Une interdiction à un homme : {ar|لَا تَنَمْ}. {ar|تَنَامُ} est le présent ordinaire ; {ar|تَنَامِي} s'adresse à une femme."
+    },
+    {
+      "id": "medine-t2.l27.grammar-4#6",
       "type": "tip",
       "title": "L'impératif",
       "blocks": [
@@ -147,7 +161,17 @@
       ]
     },
     {
-      "id": "medine-t2.l27.grammar-4#6",
+      "id": "medine-t2.l27.grammar-4#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَبِيعُ",
+      "answers": ["بِعْ"],
+      "fr": "Vends !",
+      "instruction": "Donne l'ordre à un homme, à partir de ce présent.",
+      "explain": "{ar|تَبِيعُ} → {ar|تَبِعْ} → {ar|بِعْ} (kasra : groupe du {ar|ي})."
+    },
+    {
+      "id": "medine-t2.l27.grammar-4#8",
       "type": "tip",
       "title": "À qui donne-t-on l'ordre ?",
       "blocks": [
@@ -165,11 +189,16 @@
             ["plusieurs hommes", "{ar|قُولُوا}", "{ar|بِيعُوا}", "{ar|نَامُوا}"],
             ["plusieurs femmes", "{ar|قُلْنَ}", "{ar|بِعْنَ}", "{ar|نَمْنَ}"]
           ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "{ar|قُلْنَ} s'écrit comme le passé « elles ont dit » ; de même {ar|يَقُلْنَ} est à la fois le présent et le jussif. C'est le contexte qui décide."
         }
       ]
     },
     {
-      "id": "medine-t2.l27.grammar-4#7",
+      "id": "medine-t2.l27.grammar-4#9",
       "type": "sort",
       "categories": [ { "fr": "à un homme" }, { "fr": "à une femme" }, { "fr": "à plusieurs hommes" } ],
       "cards": [
@@ -184,7 +213,7 @@
       "explain": "Un sukūn final : un homme ({ar|قُلْ}, {ar|زُرْ}). Un {ar|ي} final : une femme ({ar|قُولِي}, {ar|زُورِي}). Un {ar|◌ُوا} final : plusieurs hommes ({ar|قُولُوا}, {ar|صُومُوا})."
     },
     {
-      "id": "medine-t2.l27.grammar-4#8",
+      "id": "medine-t2.l27.grammar-4#10",
       "type": "fill_gap",
       "sentence": "يَا خَالِدُ، {0} مِنْ هُنَا.",
       "fr": "Khālid, lève-toi d'ici !",
@@ -193,14 +222,14 @@
       "explain": "On s'adresse à un homme ({ar|يَا خَالِدُ}) : {ar|قُمْ}."
     },
     {
-      "id": "medine-t2.l27.grammar-4#9",
+      "id": "medine-t2.l27.grammar-4#11",
       "type": "true_false",
       "statement": { "fr": "La forme {ar|لَمْ يَقُولْ} est correcte." },
       "answer": false,
       "explain": "Faux : deux lettres sākina ne se suivent pas, le {ar|و} tombe : {ar|لَمْ يَقُلْ}."
     },
     {
-      "id": "medine-t2.l27.grammar-4#10",
+      "id": "medine-t2.l27.grammar-4#12",
       "type": "fill_gap",
       "sentence": "يَا فَاطِمَةُ، {0} الْمُدِيرَةَ غَدًا.",
       "fr": "Fāṭima, rends visite à la directrice demain !",
@@ -209,7 +238,7 @@
       "explain": "On s'adresse à une femme ({ar|يَا فَاطِمَةُ}) : {ar|زُورِي}."
     },
     {
-      "id": "medine-t2.l27.grammar-4#11",
+      "id": "medine-t2.l27.grammar-4#13",
       "type": "typing",
       "ask": "question",
       "question": "تَنَامُ",
@@ -219,7 +248,7 @@
       "explain": "{ar|تَنَامُ} → jussif {ar|تَنَمْ} → on enlève {ar|تَ} : {ar|نَمْ}."
     },
     {
-      "id": "medine-t2.l27.grammar-4#12",
+      "id": "medine-t2.l27.grammar-4#14",
       "type": "typing",
       "ask": "fr",
       "fr": "Ne dis pas cela !",
