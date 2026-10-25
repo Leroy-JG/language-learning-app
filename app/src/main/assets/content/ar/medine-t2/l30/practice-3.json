@@ -1,0 +1,92 @@
+{
+  "id": "medine-t2.l30.practice-3",
+  "type": "grammar",
+  "title": "Le présent de {ar|يَذْهَبُ}",
+  "icon": "pen",
+  "screens": [
+    {
+      "id": "medine-t2.l30.practice-3#1",
+      "type": "tip",
+      "title": "Le duel au présent",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au présent, le duel se reconnaît à l'alif et au {ar|نِ} final : ce sont deux des « cinq verbes »."
+        },
+        {
+          "type": "table",
+          "header": ["Sujet", "Présent de {ar|يَذْهَبُ}"],
+          "rows": [
+            ["eux deux (deux hommes)", "{ar|يَذْهَبَانِ}"],
+            ["elles deux", "{ar|تَذْهَبَانِ}"],
+            ["vous deux", "{ar|تَذْهَبَانِ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|تَذْهَبَانِ} a deux sens : « elles deux vont » et « vous deux allez ». Le sens se devine d'après la phrase."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l30.practice-3#2",
+      "type": "fill_gap",
+      "sentence": "أَحْمَدُ وَإِبْرَاهِيمُ {0} إِلَى الْمَكْتَبَةِ كُلَّ يَوْمٍ.",
+      "fr": "Aḥmad et Ibrāhīm vont à la bibliothèque chaque jour.",
+      "gaps": [ { "answers": ["يَذْهَبَانِ"] } ],
+      "options": ["يَذْهَبَانِ", "تَذْهَبَانِ", "يَذْهَبُونَ", "يَذْهَبْنَ"],
+      "explain": "Aḥmad et Ibrāhīm : deux hommes, « eux deux » : {ar|يَذْهَبَانِ}. {ar|يَذْهَبُونَ} serait plusieurs hommes ; {ar|يَذْهَبْنَ}, plusieurs femmes."
+    },
+    {
+      "id": "medine-t2.l30.practice-3#3",
+      "type": "fill_gap",
+      "sentence": "أَيْنَ {0} يَا وَلَدَانِ؟",
+      "fr": "Où allez-vous, vous deux, les garçons ?",
+      "gaps": [ { "answers": ["تَذْهَبَانِ"] } ],
+      "options": ["تَذْهَبَانِ", "يَذْهَبَانِ", "تَذْهَبُونَ", "أَذْهَبُ"],
+      "explain": "On s'adresse à deux garçons : {ar|تَذْهَبَانِ}. {ar|يَذْهَبَانِ} serait « eux deux »."
+    },
+    {
+      "id": "medine-t2.l30.practice-3#4",
+      "type": "true_false",
+      "statement": { "fr": "{ar|تَذْهَبَانِ} peut vouloir dire « vous deux allez » et aussi « elles deux vont »." },
+      "answer": true,
+      "explain": "Oui : la forme est la même pour « vous deux » et pour « elles deux »."
+    },
+    {
+      "id": "medine-t2.l30.practice-3#5",
+      "type": "fill_gap",
+      "sentence": "الطَّالِبَتَانِ الْجَدِيدَتَانِ {0} إِلَى الْمُصَلَّى.",
+      "fr": "Les deux nouvelles étudiantes vont au lieu de prière.",
+      "gaps": [ { "answers": ["تَذْهَبَانِ"] } ],
+      "options": ["تَذْهَبَانِ", "يَذْهَبَانِ", "تَذْهَبْنَ", "تَذْهَبُ"],
+      "explain": "Deux étudiantes : « elles deux », au présent : {ar|تَذْهَبَانِ}. {ar|يَذْهَبَانِ} serait deux hommes."
+    },
+    {
+      "id": "medine-t2.l30.practice-3#6",
+      "type": "fill_gap",
+      "sentence": "مَتَى {0} إِلَى الصَّيْدَلِيَّةِ يَا أُخْتَانِ؟",
+      "fr": "Quand allez-vous à la pharmacie, vous deux, mes sœurs ?",
+      "gaps": [ { "answers": ["تَذْهَبَانِ"] } ],
+      "options": ["تَذْهَبَانِ", "تَذْهَبْنَ", "تَذْهَبِينَ", "يَذْهَبَانِ"],
+      "explain": "On s'adresse à deux sœurs : {ar|تَذْهَبَانِ}. {ar|تَذْهَبِينَ} serait une seule femme ; {ar|تَذْهَبْنَ}, plusieurs femmes."
+    },
+    {
+      "id": "medine-t2.l30.practice-3#7",
+      "type": "order",
+      "fr": "Les deux étudiants vont à la bibliothèque chaque jour.",
+      "answers": [["الطَّالِبَانِ", "يَذْهَبَانِ", "إِلَى", "الْمَكْتَبَةِ", "كُلَّ", "يَوْمٍ"]],
+      "punctuation": ".",
+      "explain": "Le sujet est avant le verbe : le verbe s'accorde ({ar|يَذْهَبَانِ})."
+    },
+    {
+      "id": "medine-t2.l30.practice-3#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Où allez-vous, vous deux ?",
+      "answers": ["أَيْنَ تَذْهَبَانِ؟"],
+      "explain": "{ar|أَيْنَ} + {ar|تَذْهَبَانِ} (« vous deux allez »)."
+    }
+  ]
+}

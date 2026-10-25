@@ -1,0 +1,174 @@
+{
+  "id": "medine-t2.l30.grammar-1",
+  "type": "grammar",
+  "title": "Le verbe sain",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t2.l30.grammar-1#1",
+      "type": "tip",
+      "title": "Sain ou défectueux ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au chapitre 25, tu as appris qu'un verbe est **défectueux** ({ar|الْفِعْلُ الْمُعْتَلُّ}) quand sa racine contient au moins une lettre défectueuse : {ar|و}, {ar|ي} ou l'alif. Les autres verbes sont **sains** : {ar|الْفِعْلُ الصَّحِيحُ}."
+        },
+        {
+          "type": "table",
+          "header": ["Sorte de verbe", "Sa racine…", "Exemples"],
+          "rows": [
+            ["{ar|الصَّحِيحُ} (sain)", "n'a aucune lettre défectueuse", "{ar|كَتَبَ}, {ar|أَكَلَ}, {ar|شَمَّ}"],
+            [
+              "{ar|الْمُعْتَلُّ} (défectueux)",
+              "a au moins une lettre défectueuse",
+              "{ar|وَصَلَ}, {ar|قَالَ}, {ar|مَشَى}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "{ar|مُعْتَلٌّ} a la même racine que {ar|عِلَّةٌ} (« maladie, défaut »), comme dans {ar|حَرْفُ الْعِلَّةِ} (« la lettre défectueuse »). À l'inverse, {ar|صَحِيحٌ} veut dire « sain, en bonne santé »."
+        }
+      ]
+    },
+    { "id": "medine-t2.l30.grammar-1#2", "type": "present", "item": "w:sahih-fil" },
+    {
+      "id": "medine-t2.l30.grammar-1#3",
+      "type": "tip",
+      "title": "Trois sortes de verbes sains",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur range les verbes sains en trois sortes, d'après ce que contient la racine."
+        },
+        {
+          "type": "table",
+          "header": ["Sorte", "Ce que contient la racine", "Exemple"],
+          "rows": [
+            [
+              "{ar|السَّالِمُ}",
+              "rien de particulier : ni lettre défectueuse, ni hamza, ni lettre doublée",
+              "{ar|كَتَبَ}"
+            ],
+            ["{ar|الْمَهْمُوزُ}", "une hamza", "{ar|أَكَلَ}"],
+            ["{ar|الْمُضَعَّفُ}", "une lettre doublée (chapitre 28)", "{ar|شَمَّ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le verbe doublé est celui que tu viens d'étudier (chapitre 28). Le verbe à hamza viendra plus tard."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Un verbe qui a une hamza **et** une lettre défectueuse est un verbe défectueux, pas un verbe sain. Par exemple {ar|جَاءَ} (racine {ar|ج} {ar|ي} {ar|ء}) et {ar|رَأَى} (racine {ar|ر} {ar|أ} {ar|ي})."
+        }
+      ]
+    },
+    { "id": "medine-t2.l30.grammar-1#4", "type": "present", "item": "w:salim-fil" },
+    { "id": "medine-t2.l30.grammar-1#5", "type": "present", "item": "w:mahmuz" },
+    {
+      "id": "medine-t2.l30.grammar-1#6",
+      "type": "tip",
+      "title": "Le verbe sālim, la base",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le verbe **sālim** est le plus simple : toutes les lettres de sa racine sont des lettres ordinaires. Le professeur dit que c'est « la base des verbes » : il se conjugue d'après les règles de base, sans surprise."
+        },
+        {
+          "type": "breakdown",
+          "ar": "كَتَبَ",
+          "fr": "il a écrit",
+          "parts": [
+            { "ar": "كَ", "fr": "1ʳᵉ lettre : ordinaire" },
+            { "ar": "تَ", "fr": "2ᵉ lettre : ordinaire" },
+            { "ar": "بَ", "fr": "3ᵉ lettre : ordinaire" }
+          ]
+        },
+        {
+          "type": "breakdown",
+          "ar": "أَكَلَ",
+          "fr": "il a mangé",
+          "parts": [
+            { "ar": "أَ", "fr": "la hamza" },
+            { "ar": "كَ", "fr": "lettre ordinaire" },
+            { "ar": "لَ", "fr": "lettre ordinaire" }
+          ]
+        },
+        {
+          "type": "breakdown",
+          "ar": "شَمَّ",
+          "fr": "il a senti",
+          "parts": [ { "ar": "شَ", "fr": "lettre ordinaire" }, { "ar": "مَّ", "fr": "la lettre doublée (avec la shadda)" } ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans les exercices du livre, le professeur prend {ar|ذَهَبَ} comme modèle : c'est un verbe sālim."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l30.grammar-1#7",
+      "type": "sort",
+      "categories": [ { "ar": "السَّالِمُ" }, { "ar": "الْمَهْمُوزُ" }, { "ar": "الْمُضَعَّفُ" } ],
+      "cards": [
+        { "ar": "كَتَبَ", "category": 0 },
+        { "ar": "جَلَسَ", "category": 0 },
+        { "ar": "ذَهَبَ", "category": 0 },
+        { "ar": "أَكَلَ", "category": 1 },
+        { "ar": "سَأَلَ", "category": 1 },
+        { "ar": "قَرَأَ", "category": 1 },
+        { "ar": "شَمَّ", "category": 2 },
+        { "ar": "ظَنَّ", "category": 2 }
+      ],
+      "instruction": "À quelle sorte de verbe sain appartient-il ?",
+      "explain": "{ar|كَتَبَ}, {ar|جَلَسَ} et {ar|ذَهَبَ} n'ont que des lettres ordinaires. {ar|أَكَلَ}, {ar|سَأَلَ} et {ar|قَرَأَ} ont une hamza (au début, au milieu, à la fin). {ar|شَمَّ} et {ar|ظَنَّ} ont une lettre doublée."
+    },
+    {
+      "id": "medine-t2.l30.grammar-1#8",
+      "type": "true_false",
+      "statement": { "fr": "Le verbe {ar|جَاءَ} a une hamza : c'est donc un verbe sain « à hamza »." },
+      "answer": false,
+      "explain": "Faux : sa racine ({ar|ج} {ar|ي} {ar|ء}) contient aussi une lettre défectueuse, le {ar|ي}. Un verbe qui a une lettre défectueuse est défectueux, même s'il a une hamza."
+    },
+    {
+      "id": "medine-t2.l30.grammar-1#9",
+      "type": "sort",
+      "categories": [ { "fr": "sain" }, { "fr": "défectueux" } ],
+      "cards": [
+        { "ar": "ذَهَبَ", "category": 0 },
+        { "ar": "أَكَلَ", "category": 0 },
+        { "ar": "حَجَّ", "category": 0 },
+        { "ar": "جَلَسَ", "category": 0 },
+        { "ar": "قَالَ", "category": 1 },
+        { "ar": "وَصَلَ", "category": 1 },
+        { "ar": "مَشَى", "category": 1 },
+        { "ar": "جَاءَ", "category": 1 }
+      ],
+      "instruction": "Ce verbe est-il sain ou défectueux ?",
+      "explain": "Un verbe est sain quand sa racine n'a ni {ar|و}, ni {ar|ي}, ni alif défectueux (avec ou sans hamza, avec ou sans lettre doublée). {ar|قَالَ} (racine {ar|ق} {ar|و} {ar|ل}), {ar|وَصَلَ} (racine {ar|و} {ar|ص} {ar|ل}), {ar|مَشَى} (racine {ar|م} {ar|ش} {ar|ي}) et {ar|جَاءَ} (racine {ar|ج} {ar|ي} {ar|ء}) ont une lettre défectueuse."
+    },
+    {
+      "id": "medine-t2.l30.grammar-1#10",
+      "type": "question",
+      "prompt": { "fr": "Quelle sorte de verbe sain est {ar|سَأَلَ} ?" },
+      "choices": [ { "ar": "الْمَهْمُوزُ" }, { "ar": "السَّالِمُ" }, { "ar": "الْمُضَعَّفُ" } ],
+      "answer": 0,
+      "explain": "Sa racine ({ar|س} {ar|أ} {ar|ل}) contient une hamza : c'est un verbe {ar|مَهْمُوزٌ}."
+    },
+    {
+      "id": "medine-t2.l30.grammar-1#11",
+      "type": "spot",
+      "instruction": "Touche le verbe sain.",
+      "words": ["جَاءَ", "زَيْدٌ", "وَكَتَبَ", "الدَّرْسَ."],
+      "answers": [2],
+      "fr": "Zayd est venu et a écrit la leçon.",
+      "explain": "{ar|كَتَبَ} est un verbe sain (sālim). {ar|جَاءَ} a une hamza, mais aussi une lettre défectueuse : il est défectueux. Le {ar|وَ} de {ar|وَكَتَبَ} est le mot « et »."
+    },
+    { "id": "medine-t2.l30.grammar-1#12", "type": "build", "item": "w:akala", "extra": ["ب"] }
+  ]
+}

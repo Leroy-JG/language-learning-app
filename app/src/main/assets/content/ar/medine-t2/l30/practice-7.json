@@ -1,0 +1,104 @@
+{
+  "id": "medine-t2.l30.practice-7",
+  "type": "grammar",
+  "title": "Répondre aux questions",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t2.l30.practice-7#1",
+      "type": "tip",
+      "title": "La question au singulier, la réponse au duel",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans chaque question du livre, le verbe est **avant** son sujet : il reste au singulier ({ar|خَرَجَ أَحْمَدُ وَأَخُوهُ}). Ta réponse, elle, parle des deux personnes : le verbe prend le duel."
+        },
+        {
+          "type": "table",
+          "header": ["Question", "Début de la réponse"],
+          "rows": [
+            ["{ar|مَتَى خَرَجَ أَحْمَدُ وَأَخُوهُ؟}", "{ar|خَرَجَا}"],
+            ["{ar|مَتَى ذَهَبْتُمَا إِلَى مَكَّةَ؟}", "{ar|ذَهَبْنَا} (« vous deux » → « nous »)"],
+            ["{ar|مَاذَا شَرِبَتْ زَيْنَبُ وَسُعَادُ؟}", "{ar|شَرِبَتَا}"],
+            ["{ar|أَيْنَ يَدْرُسُ حَامِدٌ وَخَالِدٌ؟}", "{ar|يَدْرُسَانِ}"],
+            ["{ar|مَاذَا تَغْسِلُ آمِنَةُ وَأُمُّهَا؟}", "{ar|تَغْسِلَانِ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l30.practice-7#2",
+      "type": "fill_gap",
+      "sentence": "مَتَى خَرَجَ أَحْمَدُ وَأَخُوهُ مِنَ الْفَصْلِ؟ {0} أَمْسِ.",
+      "fr": "Quand Aḥmad et son frère sont-ils sortis de la classe ? Ils sont sortis hier.",
+      "gaps": [ { "answers": ["خَرَجَا"] } ],
+      "options": ["خَرَجَا", "خَرَجَ", "خَرَجْنَ", "خَرَجَتَا"],
+      "explain": "On répond au sujet de deux hommes : {ar|خَرَجَا}. {ar|خَرَجَ} ne parlerait que d'un seul homme."
+    },
+    {
+      "id": "medine-t2.l30.practice-7#3",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَتَى خَرَجَ أَحْمَدُ وَأَخُوهُ مِنَ الْفَصْلِ؟",
+      "answers": ["خَرَجَا أَمْسِ.", "خَرَجَا مِنَ الْفَصْلِ أَمْسِ."],
+      "fr": "Ils sont sortis hier.",
+      "instruction": "Réponds : ils sont sortis hier.",
+      "explain": "{ar|خَرَجَ} + l'alif des deux : {ar|خَرَجَا}."
+    },
+    {
+      "id": "medine-t2.l30.practice-7#4",
+      "type": "fill_gap",
+      "sentence": "مَتَى ذَهَبْتُمَا إِلَى مَكَّةَ؟ {0} أَمْسِ.",
+      "fr": "Quand êtes-vous allés à La Mecque, tous les deux ? Nous y sommes allés hier.",
+      "gaps": [ { "answers": ["ذَهَبْنَا"] } ],
+      "options": ["ذَهَبْنَا", "ذَهَبْتُمَا", "ذَهَبَا", "ذَهَبْنَ"],
+      "explain": "On te dit « vous deux » ; tu réponds « nous » : {ar|ذَهَبْنَا}."
+    },
+    {
+      "id": "medine-t2.l30.practice-7#5",
+      "type": "true_false",
+      "statement": {
+        "fr": "Dans {ar|مَتَى خَرَجَ أَحْمَدُ وَأَخُوهُ؟}, le verbe est au singulier parce qu'il est avant son sujet."
+      },
+      "answer": true,
+      "explain": "Oui : un verbe placé avant son sujet reste au singulier (chapitre 2)."
+    },
+    {
+      "id": "medine-t2.l30.practice-7#6",
+      "type": "fill_gap",
+      "sentence": "مَاذَا شَرِبَتْ زَيْنَبُ وَسُعَادُ؟ {0} الْقَهْوَةَ.",
+      "fr": "Qu'ont bu Zaynab et Suʿād ? Elles (deux) ont bu du café.",
+      "gaps": [ { "answers": ["شَرِبَتَا"] } ],
+      "options": ["شَرِبَتَا", "شَرِبَا", "شَرِبْنَ", "شَرِبَتْ"],
+      "explain": "Deux femmes : {ar|شَرِبَتَا}. {ar|شَرِبَا} serait deux hommes ; {ar|شَرِبْنَ}, plusieurs femmes."
+    },
+    {
+      "id": "medine-t2.l30.practice-7#7",
+      "type": "fill_gap",
+      "sentence": "أَيْنَ يَدْرُسُ حَامِدٌ وَخَالِدٌ؟ {0} فِي الْمَعْهَدِ.",
+      "fr": "Où étudient Ḥāmid et Khālid ? Ils étudient à l'institut.",
+      "gaps": [ { "answers": ["يَدْرُسَانِ"] } ],
+      "options": ["يَدْرُسَانِ", "يَدْرُسُونَ", "يَدْرُسُ", "تَدْرُسَانِ"],
+      "explain": "Deux hommes : {ar|يَدْرُسَانِ}. {ar|يَدْرُسُونَ} serait plusieurs hommes."
+    },
+    {
+      "id": "medine-t2.l30.practice-7#8",
+      "type": "fill_gap",
+      "sentence": "مَاذَا تَغْسِلُ آمِنَةُ وَأُمُّهَا؟ {0} الثِّيَابَ.",
+      "fr": "Que lavent Āmina et sa mère ? Elles (deux) lavent les vêtements.",
+      "gaps": [ { "answers": ["تَغْسِلَانِ"] } ],
+      "options": ["تَغْسِلَانِ", "يَغْسِلَانِ", "تَغْسِلُونَ", "تَغْسِلُ"],
+      "explain": "Deux femmes, au présent : {ar|تَغْسِلَانِ}. {ar|يَغْسِلَانِ} serait deux hommes."
+    },
+    {
+      "id": "medine-t2.l30.practice-7#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَاذَا تَغْسِلُ آمِنَةُ وَأُمُّهَا؟",
+      "answers": ["تَغْسِلَانِ الثِّيَابَ.", "هُمَا تَغْسِلَانِ الثِّيَابَ."],
+      "fr": "Elles lavent les vêtements.",
+      "instruction": "Réponds : elles lavent les vêtements.",
+      "explain": "{ar|تَغْسِلُ} (avant le sujet : singulier) devient {ar|تَغْسِلَانِ} (« elles deux »)."
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "id": "medine-t2.l30.vocab-3",
+  "type": "vocabulary",
+  "title": "L'enfance, l'âge adulte et les lignes aériennes",
+  "icon": "airplane",
+  "screens": [
+    { "id": "medine-t2.l30.vocab-3#1", "type": "present", "item": "w:sighar" },
+    { "id": "medine-t2.l30.vocab-3#2", "type": "present", "item": "w:kibar" },
+    {
+      "id": "medine-t2.l30.vocab-3#3",
+      "type": "tip",
+      "title": "Enfance et âge adulte",
+      "blocks": [
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "فِي صِغَرِهِ", "fr": "dans son enfance" },
+              "to": { "ar": "فِي كِبَرِهِ", "fr": "à l'âge adulte" }
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|فِي} + {ar|صِغَرِ} (au génitif) + {ar|هِ} (« son ») : le pronom {ar|هُ} devient {ar|هِ} après la kasra."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l30.vocab-3#4",
+      "type": "sort",
+      "categories": [ { "ar": "الصِّغَرُ" }, { "ar": "الْكِبَرُ" } ],
+      "cards": [
+        { "ar": "حَفِظَ زَيْدٌ الْقُرْآنَ فِي صِغَرِهِ.", "category": 0 },
+        { "fr": "Il a joué au ballon quand il était tout petit.", "category": 0 },
+        { "ar": "طَلَبَ يَاسِرٌ الْعِلْمَ فِي كِبَرِهِ.", "category": 1 },
+        { "fr": "Il est devenu étudiant une fois adulte.", "category": 1 }
+      ],
+      "instruction": "Enfance ou âge adulte ?",
+      "explain": "{ar|الصِّغَرُ} : l'enfance, le jeune âge. {ar|الْكِبَرُ} : l'âge adulte, l'âge avancé."
+    },
+    { "id": "medine-t2.l30.vocab-3#5", "type": "present", "item": "w:jawwi" },
+    { "id": "medine-t2.l30.vocab-3#6", "type": "present", "item": "p:khutut-jawwiyya" },
+    {
+      "id": "medine-t2.l30.vocab-3#7",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "p:khutut-jawwiyya",
+      "distractors": ["w:jawwi", "w:khatt"]
+    },
+    {
+      "id": "medine-t2.l30.vocab-3#8",
+      "type": "fill_gap",
+      "sentence": "الْخُطُوطُ {0}",
+      "fr": "Les lignes aériennes.",
+      "gaps": [ { "answers": ["الْجَوِّيَّةُ"] } ],
+      "options": ["الْجَوِّيَّةُ", "الْجَدِيدَةُ", "الْكَبِيرَةُ"],
+      "explain": "« Aérien » : {ar|جَوِّيٌّ}. Le pluriel {ar|الْخُطُوطُ} (des choses) prend un adjectif au féminin singulier : {ar|الْجَوِّيَّةُ}."
+    },
+    { "id": "medine-t2.l30.vocab-3#9", "type": "typing", "ask": "fr", "item": "w:sighar" }
+  ]
+}

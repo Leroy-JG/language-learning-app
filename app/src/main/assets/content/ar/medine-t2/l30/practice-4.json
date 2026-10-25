@@ -1,0 +1,77 @@
+{
+  "id": "medine-t2.l30.practice-4",
+  "type": "grammar",
+  "title": "L'impératif de {ar|ذَهَبَ}",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t2.l30.practice-4#1",
+      "type": "fill_gap",
+      "sentence": "يَا أَخَوَانِ، {0} إِلَى الْمَسْجِدِ الْآنَ.",
+      "fr": "Mes frères, allez à la mosquée maintenant.",
+      "gaps": [ { "answers": ["اِذْهَبَا"] } ],
+      "options": ["اِذْهَبَا", "اِذْهَبُوا", "اِذْهَبْ", "اِذْهَبِي"],
+      "explain": "On parle à deux personnes : {ar|اِذْهَبَا}. {ar|اِذْهَبُوا} serait pour plusieurs hommes."
+    },
+    {
+      "id": "medine-t2.l30.practice-4#2",
+      "type": "fill_gap",
+      "sentence": "يَا بِنْتَانِ، {0} إِلَى مَكْتَبِ الْمُدِيرَةِ.",
+      "fr": "Les filles, allez au bureau de la directrice.",
+      "gaps": [ { "answers": ["اِذْهَبَا"] } ],
+      "options": ["اِذْهَبَا", "اِذْهَبْنَ", "اِذْهَبِي", "اِذْهَبُوا"],
+      "explain": "Deux filles : {ar|اِذْهَبَا}, la même forme que pour deux garçons. {ar|اِذْهَبْنَ} serait pour plusieurs femmes."
+    },
+    {
+      "id": "medine-t2.l30.practice-4#3",
+      "type": "sort",
+      "categories": [ { "fr": "à une personne" }, { "fr": "à deux personnes" }, { "fr": "à plusieurs personnes" } ],
+      "cards": [
+        { "ar": "اِذْهَبْ", "category": 0 },
+        { "ar": "اِذْهَبِي", "category": 0 },
+        { "ar": "اِذْهَبَا", "category": 1 },
+        { "ar": "اِجْلِسَا", "category": 1 },
+        { "ar": "اِذْهَبُوا", "category": 2 },
+        { "ar": "اِذْهَبْنَ", "category": 2 }
+      ],
+      "instruction": "À qui parle-t-on ?",
+      "explain": "Une personne : sukūn final ({ar|اِذْهَبْ}) ou {ar|ي} ({ar|اِذْهَبِي}). Deux : l'alif ({ar|اِذْهَبَا}). Plusieurs : {ar|◌ُوا} (des hommes) ou {ar|نَ} (des femmes)."
+    },
+    {
+      "id": "medine-t2.l30.practice-4#4",
+      "type": "true_false",
+      "statement": { "fr": "Pour dire à deux femmes « allez ! », on dit {ar|اِذْهَبَتَا}." },
+      "answer": false,
+      "explain": "Faux : l'impératif de deux personnes est {ar|اِذْهَبَا}, pour deux femmes comme pour deux hommes. {ar|ذَهَبَتَا} est un passé (« elles deux sont allées »)."
+    },
+    {
+      "id": "medine-t2.l30.practice-4#5",
+      "type": "fill_gap",
+      "sentence": "لَا {0} إِلَيْهِ الْآنَ.",
+      "fr": "N'allez pas le voir maintenant.",
+      "gaps": [ { "answers": ["تَذْهَبَا"] } ],
+      "options": ["تَذْهَبَا", "تَذْهَبَانِ", "اِذْهَبَا"],
+      "explain": "Avec {ar|لَا} de l'interdiction, le verbe est au jussif : le {ar|نِ} de {ar|تَذْهَبَانِ} tombe, {ar|لَا تَذْهَبَا}. {ar|اِذْهَبَا} est l'ordre positif."
+    },
+    {
+      "id": "medine-t2.l30.practice-4#6",
+      "type": "order",
+      "fr": "Allez maintenant à la bibliothèque, vous deux.",
+      "answers": [
+        ["اِذْهَبَا", "الْآنَ", "إِلَى", "الْمَكْتَبَةِ"],
+        ["الْآنَ", "اِذْهَبَا", "إِلَى", "الْمَكْتَبَةِ"],
+        ["اِذْهَبَا", "إِلَى", "الْمَكْتَبَةِ", "الْآنَ"]
+      ],
+      "punctuation": ".",
+      "explain": "{ar|اِذْهَبَا} : l'impératif pour deux personnes."
+    },
+    {
+      "id": "medine-t2.l30.practice-4#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Allez à la mosquée maintenant, vous deux.",
+      "answers": ["اِذْهَبَا إِلَى الْمَسْجِدِ الْآنَ.", "اِذْهَبَا الْآنَ إِلَى الْمَسْجِدِ."],
+      "explain": "{ar|اِذْهَبَا} : l'impératif de {ar|ذَهَبَ} pour deux personnes."
+    }
+  ]
+}

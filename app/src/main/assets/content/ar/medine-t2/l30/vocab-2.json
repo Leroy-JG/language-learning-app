@@ -1,0 +1,58 @@
+{
+  "id": "medine-t2.l30.vocab-2",
+  "type": "vocabulary",
+  "title": "À l'institut",
+  "icon": "school",
+  "screens": [
+    { "id": "medine-t2.l30.vocab-2#1", "type": "present", "item": "w:mahad" },
+    { "id": "medine-t2.l30.vocab-2#2", "type": "present", "item": "w:muqarrar" },
+    {
+      "id": "medine-t2.l30.vocab-2#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:mahad",
+      "distractors": ["w:muqarrar", "w:madrasa"]
+    },
+    { "id": "medine-t2.l30.vocab-2#4", "type": "present", "item": "w:muraqib" },
+    { "id": "medine-t2.l30.vocab-2#5", "type": "present", "item": "w:musalla" },
+    {
+      "id": "medine-t2.l30.vocab-2#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:mahad", "w:muqarrar", "w:muraqib", "w:musalla"]
+    },
+    {
+      "id": "medine-t2.l30.vocab-2#7",
+      "type": "fill_gap",
+      "sentence": "أَدْرُسُ فِي {0}.",
+      "fr": "J'étudie à l'institut.",
+      "gaps": [ { "answers": ["الْمَعْهَدِ"] } ],
+      "options": ["الْمَعْهَدِ", "الْمُرَاقِبِ", "الْمُقَرَّرِ"],
+      "explain": "{ar|الْمَعْهَدِ} : « l'institut », après {ar|فِي}. {ar|الْمُرَاقِبِ} est « le surveillant » ; {ar|الْمُقَرَّرِ}, « le programme »."
+    },
+    {
+      "id": "medine-t2.l30.vocab-2#8",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:muraqib",
+      "distractors": ["w:musalla", "w:mahad"]
+    },
+    {
+      "id": "medine-t2.l30.vocab-2#9",
+      "type": "fill_gap",
+      "sentence": "{0} الْمَعْهَدِ سَهْلٌ.",
+      "fr": "Le programme de l'institut est facile.",
+      "gaps": [ { "answers": ["مُقَرَّرُ"] } ],
+      "options": ["مُقَرَّرُ", "مُرَاقِبُ", "مُصَلَّى"],
+      "explain": "{ar|مُقَرَّرُ الْمَعْهَدِ} : « le programme de l'institut ». {ar|مُرَاقِبُ} voudrait dire « le surveillant » ; {ar|مُصَلَّى}, « le lieu de prière »."
+    },
+    {
+      "id": "medine-t2.l30.vocab-2#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le programme de l'institut est facile.",
+      "answers": ["مُقَرَّرُ الْمَعْهَدِ سَهْلٌ."],
+      "explain": "{ar|مُقَرَّرُ الْمَعْهَدِ} est une annexion : « le programme de l'institut ». {ar|سَهْلٌ} est l'attribut."
+    }
+  ]
+}

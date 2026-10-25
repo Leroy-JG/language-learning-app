@@ -1,0 +1,97 @@
+{
+  "id": "medine-t2.l30.practice-8",
+  "type": "grammar",
+  "title": "Les cinq verbes avec {ar|ذَهَبَ}",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t2.l30.practice-8#1",
+      "type": "tip",
+      "title": "{ar|هٰذِهِ هِيَ الْأَفْعَالُ الْخَمْسَةُ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour finir, le professeur te fait observer les cinq verbes de {ar|ذَهَبَ} au nominatif, après {ar|لَنْ} et après {ar|لَمْ}."
+        },
+        {
+          "type": "table",
+          "header": ["Sujet", "Nominatif", "Après {ar|لَنْ}", "Après {ar|لَمْ}"],
+          "rows": [
+            ["eux deux (deux hommes)", "{ar|يَذْهَبَانِ}", "{ar|لَنْ يَذْهَبَا}", "{ar|لَمْ يَذْهَبَا}"],
+            ["eux (plusieurs hommes)", "{ar|يَذْهَبُونَ}", "{ar|لَنْ يَذْهَبُوا}", "{ar|لَمْ يَذْهَبُوا}"],
+            ["elles deux, vous deux", "{ar|تَذْهَبَانِ}", "{ar|لَنْ تَذْهَبَا}", "{ar|لَمْ تَذْهَبَا}"],
+            ["vous (plusieurs hommes)", "{ar|تَذْهَبُونَ}", "{ar|لَنْ تَذْهَبُوا}", "{ar|لَمْ تَذْهَبُوا}"],
+            ["toi (une femme)", "{ar|تَذْهَبِينَ}", "{ar|لَنْ تَذْهَبِي}", "{ar|لَمْ تَذْهَبِي}"]
+          ]
+        },
+        {
+          "type": "example",
+          "ar": "تُرْفَعُ بِثُبُوتِ النُّونِ، وَتُنْصَبُ وَتُجْزَمُ بِحَذْفِ النُّونِ.",
+          "fr": "Ils se mettent au nominatif par le maintien du nūn, et à l'accusatif et au jussif par la chute du nūn."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "C'est la règle des cinq verbes (chapitre 13) : le {ar|ن} reste au nominatif, et tombe après {ar|لَنْ} et {ar|لَمْ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l30.practice-8#2",
+      "type": "sort",
+      "categories": [ { "fr": "au nominatif" }, { "fr": "après {ar|لَنْ}" }, { "fr": "après {ar|لَمْ}" } ],
+      "cards": [
+        { "ar": "تَذْهَبُونَ", "category": 0 },
+        { "ar": "يَذْهَبَانِ", "category": 0 },
+        { "ar": "لَنْ تَذْهَبِي", "category": 1 },
+        { "ar": "لَنْ يَذْهَبُوا", "category": 1 },
+        { "ar": "لَمْ يَذْهَبَا", "category": 2 },
+        { "ar": "لَمْ تَذْهَبُوا", "category": 2 }
+      ],
+      "instruction": "Dans quel état est ce verbe ?",
+      "explain": "Au nominatif, le {ar|ن} reste. Après {ar|لَنْ} (futur négatif) ou {ar|لَمْ} (passé négatif), il tombe."
+    },
+    {
+      "id": "medine-t2.l30.practice-8#3",
+      "type": "fill_gap",
+      "sentence": "الطَّالِبَانِ لَمْ {0} إِلَى الْمَدْرَسَةِ أَمْسِ.",
+      "fr": "Les deux étudiants ne sont pas allés à l'école hier.",
+      "gaps": [ { "answers": ["يَذْهَبَا"] } ],
+      "options": ["يَذْهَبَا", "يَذْهَبَانِ", "يَذْهَبُوا"],
+      "explain": "Après {ar|لَمْ}, {ar|يَذْهَبَانِ} perd son {ar|نِ} : {ar|لَمْ يَذْهَبَا}."
+    },
+    {
+      "id": "medine-t2.l30.practice-8#4",
+      "type": "fill_gap",
+      "sentence": "أَنْتِ لَنْ {0} إِلَى مَكَّةَ.",
+      "fr": "Tu n'iras pas à La Mecque (à une femme).",
+      "gaps": [ { "answers": ["تَذْهَبِي"] } ],
+      "options": ["تَذْهَبِي", "تَذْهَبِينَ", "تَذْهَبْنَ"],
+      "explain": "Après {ar|لَنْ}, {ar|تَذْهَبِينَ} perd son {ar|نَ} : {ar|لَنْ تَذْهَبِي}. {ar|تَذْهَبْنَ} (plusieurs femmes) ne change pas."
+    },
+    {
+      "id": "medine-t2.l30.practice-8#5",
+      "type": "true_false",
+      "statement": { "fr": "Le {ar|نِ} de {ar|يَذْهَبَانِ} tombe après {ar|لَمْ} : {ar|لَمْ يَذْهَبَا}." },
+      "answer": true,
+      "explain": "Oui : pour les cinq verbes, la chute du {ar|نِ} est la marque du jussif."
+    },
+    {
+      "id": "medine-t2.l30.practice-8#6",
+      "type": "order",
+      "fr": "Ils ne sont pas allés à la mosquée.",
+      "answers": [["لَمْ", "يَذْهَبُوا", "إِلَى", "الْمَسْجِدِ"]],
+      "punctuation": ".",
+      "distractors": ["لَنْ"],
+      "explain": "{ar|لَمْ} nie le passé : {ar|لَمْ يَذْهَبُوا}, sans {ar|نَ}. {ar|لَنْ} nierait le futur."
+    },
+    {
+      "id": "medine-t2.l30.practice-8#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Vous deux, vous n'irez pas à la bibliothèque.",
+      "answers": ["لَنْ تَذْهَبَا إِلَى الْمَكْتَبَةِ.", "أَنْتُمَا لَنْ تَذْهَبَا إِلَى الْمَكْتَبَةِ."],
+      "explain": "{ar|لَنْ} + {ar|تَذْهَبَانِ} sans son {ar|نِ} : {ar|لَنْ تَذْهَبَا}."
+    }
+  ]
+}

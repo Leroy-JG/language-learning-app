@@ -1,0 +1,86 @@
+{
+  "id": "medine-t2.l30.practice-6",
+  "type": "grammar",
+  "title": "Le pronom qui convient",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t2.l30.practice-6#1",
+      "type": "tip",
+      "title": "Eux deux ou vous deux ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au duel, le pronom complément collé au verbe est {ar|هُمَا} quand on parle **d'eux deux**, et {ar|كُمَا} quand on parle **à eux deux** (chapitre 8)."
+        },
+        {
+          "type": "table",
+          "header": ["Pronom", "Avec {ar|رَأَيْتُ} (« j'ai vu »)", "Sens"],
+          "rows": [
+            ["{ar|هُمَا}", "{ar|رَأَيْتُهُمَا}", "je les ai vus (eux deux)"],
+            ["{ar|كُمَا}", "{ar|رَأَيْتُكُمَا}", "je vous ai vus (vous deux)"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l30.practice-6#2",
+      "type": "fill_gap",
+      "sentence": "أَرَأَيْتَ الطَّالِبَيْنِ الْجَدِيدَيْنِ؟ نَعَمْ، {0}.",
+      "fr": "As-tu vu les deux nouveaux étudiants ? Oui, je les ai vus.",
+      "gaps": [ { "answers": ["رَأَيْتُهُمَا"] } ],
+      "options": ["رَأَيْتُهُمَا", "رَأَيْتُكُمَا", "رَأَيْتُهُمْ", "رَأَيْتُهَا"],
+      "explain": "On parle des deux étudiants : {ar|هُمَا}. {ar|كُمَا} serait « vous deux » ; {ar|هُمْ}, plusieurs hommes."
+    },
+    {
+      "id": "medine-t2.l30.practice-6#3",
+      "type": "fill_gap",
+      "sentence": "أَقَرَأْتَ هَاتَيْنِ الْمَجَلَّتَيْنِ؟ نَعَمْ، {0}.",
+      "fr": "As-tu lu ces deux revues ? Oui, je les ai lues.",
+      "gaps": [ { "answers": ["قَرَأْتُهُمَا"] } ],
+      "options": ["قَرَأْتُهُمَا", "قَرَأْتُكُمَا", "قَرَأْتُهَا", "قَرَأْتُهُنَّ"],
+      "explain": "Deux revues : {ar|هُمَا} (le duel). {ar|هَا} serait une seule revue ; {ar|هُنَّ}, plusieurs."
+    },
+    {
+      "id": "medine-t2.l30.practice-6#4",
+      "type": "true_false",
+      "statement": { "fr": "On colle {ar|كُمَا} au verbe quand on parle à deux personnes." },
+      "answer": true,
+      "explain": "Oui : {ar|رَأَيْتُكُمَا} veut dire « je vous ai vus », à deux personnes."
+    },
+    {
+      "id": "medine-t2.l30.practice-6#5",
+      "type": "fill_gap",
+      "sentence": "قَالَ الْمُدَرِّسُ لِحَامِدٍ وَصَدِيقِهِ: {0} فِي الْمَسْجِدِ الْبَارِحَةَ.",
+      "fr": "Le professeur a dit à Ḥāmid et à son ami : je vous ai vus à la mosquée hier soir.",
+      "gaps": [ { "answers": ["رَأَيْتُكُمَا"] } ],
+      "options": ["رَأَيْتُكُمَا", "رَأَيْتُهُمَا", "رَأَيْتُكُمْ", "رَأَيْتُكَ"],
+      "explain": "Le professeur parle à Ḥāmid et à son ami : {ar|كُمَا} (« vous deux »). {ar|هُمَا} parlerait d'eux à quelqu'un d'autre."
+    },
+    {
+      "id": "medine-t2.l30.practice-6#6",
+      "type": "fill_gap",
+      "sentence": "قَالَتِ الْمُدِيرَةُ لِزَيْنَبَ وَمَرْيَمَ: أُرِيدُ أَنْ {0} عَنْ {1}.",
+      "fr": "La directrice a dit à Zaynab et à Maryam : je veux vous interroger sur votre pays.",
+      "gaps": [ { "answers": ["أَسْأَلَكُمَا"] }, { "answers": ["بَلَدِكُمَا"] } ],
+      "options": ["أَسْأَلَكُمَا", "أَسْأَلَهُمَا", "بَلَدِكُمَا", "بَلَدِهِمَا"],
+      "explain": "La directrice parle à deux personnes : {ar|كُمَا} deux fois, collé au verbe ({ar|أَسْأَلَكُمَا}) et au nom ({ar|بَلَدِكُمَا}). {ar|هِمَا} serait « leur », d'eux à quelqu'un d'autre."
+    },
+    {
+      "id": "medine-t2.l30.practice-6#7",
+      "type": "order",
+      "fr": "Je vous ai vus à la bibliothèque hier.",
+      "answers": [["رَأَيْتُكُمَا", "فِي", "الْمَكْتَبَةِ", "أَمْسِ"], ["أَمْسِ", "رَأَيْتُكُمَا", "فِي", "الْمَكْتَبَةِ"]],
+      "punctuation": ".",
+      "explain": "{ar|رَأَيْتُ} + {ar|كُمَا} : {ar|رَأَيْتُكُمَا}."
+    },
+    {
+      "id": "medine-t2.l30.practice-6#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je vous ai vus, vous deux.",
+      "answers": ["رَأَيْتُكُمَا."],
+      "explain": "{ar|رَأَيْتُ} (« j'ai vu ») + {ar|كُمَا} (« vous deux »)."
+    }
+  ]
+}
