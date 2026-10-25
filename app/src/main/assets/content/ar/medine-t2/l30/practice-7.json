@@ -40,7 +40,12 @@
       "type": "typing",
       "ask": "question",
       "question": "مَتَى خَرَجَ أَحْمَدُ وَأَخُوهُ مِنَ الْفَصْلِ؟",
-      "answers": ["خَرَجَا أَمْسِ.", "خَرَجَا مِنَ الْفَصْلِ أَمْسِ."],
+      "answers": [
+        "خَرَجَا أَمْسِ.",
+        "خَرَجَا مِنَ الْفَصْلِ أَمْسِ.",
+        "هُمَا خَرَجَا أَمْسِ.",
+        "خَرَجَا أَمْسِ مِنَ الْفَصْلِ."
+      ],
       "fr": "Ils sont sortis hier.",
       "instruction": "Réponds : ils sont sortis hier.",
       "explain": "{ar|خَرَجَ} + l'alif des deux : {ar|خَرَجَا}."
@@ -74,12 +79,11 @@
     },
     {
       "id": "medine-t2.l30.practice-7#7",
-      "type": "fill_gap",
-      "sentence": "أَيْنَ يَدْرُسُ حَامِدٌ وَخَالِدٌ؟ {0} فِي الْمَعْهَدِ.",
-      "fr": "Où étudient Ḥāmid et Khālid ? Ils étudient à l'institut.",
-      "gaps": [ { "answers": ["يَدْرُسَانِ"] } ],
-      "options": ["يَدْرُسَانِ", "يَدْرُسُونَ", "يَدْرُسُ", "تَدْرُسَانِ"],
-      "explain": "Deux hommes : {ar|يَدْرُسَانِ}. {ar|يَدْرُسُونَ} serait plusieurs hommes."
+      "type": "order",
+      "fr": "Ils (deux) étudient à l'institut.",
+      "answers": [["يَدْرُسَانِ", "فِي", "الْمَعْهَدِ"]],
+      "punctuation": ".",
+      "explain": "Réponse à {ar|أَيْنَ يَدْرُسُ حَامِدٌ وَخَالِدٌ؟} : deux hommes, {ar|يَدْرُسَانِ}. {ar|يَدْرُسُونَ} serait plusieurs hommes."
     },
     {
       "id": "medine-t2.l30.practice-7#8",
