@@ -1,0 +1,84 @@
+{
+  "id": "medine-t2.l29.vocab-8",
+  "type": "vocabulary",
+  "title": "Un hadith d'Anas",
+  "icon": "speech",
+  "screens": [
+    { "id": "medine-t2.l29.vocab-8#1", "type": "present", "item": "p:radiya-anhu" },
+    {
+      "id": "medine-t2.l29.vocab-8#2",
+      "type": "tip",
+      "title": "Le hadith, mot à mot",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur écrit un hadith d'Anas ibn Mālik (qu'Allah l'agrée), qui a servi le Prophète pendant des années. Il y décrit la douceur de la paume du Prophète et sa bonne odeur. Tu connais déjà presque tous les mots :"
+        },
+        {
+          "type": "table",
+          "header": ["Mot", "Sens", "À retenir"],
+          "rows": [
+            ["{ar|مَسِسْتُ}", "j'ai touché", "{ar|مَسَّ} + {ar|تُ} : la shadda se défait, avec une kasra"],
+            ["{ar|شَمِمْتُ}", "j'ai senti", "{ar|شَمَّ} + {ar|تُ} : la shadda se défait, avec une kasra"],
+            ["{ar|دِيبَاجًا} {ar|وَلَا حَرِيرًا}", "ni brocart ni soie", "deux mots à l'accusatif"],
+            ["{ar|أَلْيَنَ}, {ar|أَطْيَبَ}", "plus doux, meilleur", "des comparatifs, sans tanwin"],
+            ["{ar|كَفِّ}", "la paume", "génitif, premier terme d'une annexion"],
+            ["{ar|قَطُّ}", "jamais", "un passé négatif"]
+          ]
+        }
+      ]
+    },
+    { "id": "medine-t2.l29.vocab-8#3", "type": "present", "item": "p:hadith-anas" },
+    {
+      "id": "medine-t2.l29.vocab-8#4",
+      "type": "spot",
+      "instruction": "Touche le verbe.",
+      "words": ["مَا", "مَسِسْتُ", "دِيبَاجًا", "وَلَا", "حَرِيرًا", "أَلْيَنَ", "مِنْ", "كَفِّ", "رَسُولِ", "اللَّهِ"],
+      "answers": [1],
+      "fr": "Je n'ai touché ni brocart ni soie plus doux que la paume de l'Envoyé d'Allah.",
+      "explain": "{ar|مَسِسْتُ} est le verbe : « j'ai touché », de {ar|مَسَّ}."
+    },
+    {
+      "id": "medine-t2.l29.vocab-8#5",
+      "type": "spot",
+      "instruction": "Touche le comparatif.",
+      "words": ["مَا", "مَسِسْتُ", "دِيبَاجًا", "وَلَا", "حَرِيرًا", "أَلْيَنَ", "مِنْ", "كَفِّ", "رَسُولِ", "اللَّهِ"],
+      "answers": [5],
+      "fr": "Je n'ai touché ni brocart ni soie plus doux que la paume de l'Envoyé d'Allah.",
+      "explain": "{ar|أَلْيَنَ} est le comparatif de {ar|لَيِّنٌ} : « plus doux ». Il est suivi de {ar|مِنْ} : « que »."
+    },
+    {
+      "id": "medine-t2.l29.vocab-8#6",
+      "type": "fill_gap",
+      "sentence": "مَا شَمِمْتُ رَائِحَةً قَطُّ {0} مِنْ هٰذِهِ.",
+      "fr": "Je n'ai jamais senti d'odeur meilleure que celle-ci.",
+      "gaps": [ { "answers": ["أَطْيَبَ"] } ],
+      "options": ["أَطْيَبَ", "أَلْيَنَ", "أَكْبَرَ"],
+      "explain": "« Meilleure » : {ar|أَطْيَبَ}, le comparatif de {ar|طَيِّبٌ}, qui décrit {ar|رَائِحَةً}. {ar|أَلْيَنَ} voudrait dire « plus douce »."
+    },
+    {
+      "id": "medine-t2.l29.vocab-8#7",
+      "type": "question",
+      "prompt": { "fr": "Que dit Anas de l'odeur du Prophète ?" },
+      "choices": [
+        { "fr": "Qu'il n'a jamais senti d'odeur meilleure" },
+        { "fr": "Qu'elle était répugnante" },
+        { "fr": "Qu'il ne l'a jamais sentie" }
+      ],
+      "answer": 0,
+      "explain": "{ar|وَلَا شَمِمْتُ رَائِحَةً قَطُّ أَطْيَبَ مِنْ رَائِحَةِ رَسُولِ اللَّهِ} : « et je n'ai jamais senti d'odeur meilleure que l'odeur de l'Envoyé d'Allah »."
+    },
+    {
+      "id": "medine-t2.l29.vocab-8#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je n'ai jamais senti d'odeur meilleure que celle-ci.",
+      "answers": [
+        "مَا شَمِمْتُ رَائِحَةً قَطُّ أَطْيَبَ مِنْ هٰذِهِ.",
+        "لَمْ أَشَمَّ رَائِحَةً قَطُّ أَطْيَبَ مِنْ هٰذِهِ.",
+        "لَمْ أَشْمَمْ رَائِحَةً قَطُّ أَطْيَبَ مِنْ هٰذِهِ."
+      ],
+      "explain": "{ar|مَا شَمِمْتُ} (la shadda de {ar|شَمَّ} se défait, avec une kasra) ou {ar|لَمْ أَشَمَّ} ; puis {ar|قَطُّ} et le comparatif {ar|أَطْيَبَ}."
+    }
+  ]
+}

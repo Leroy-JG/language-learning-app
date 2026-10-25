@@ -1,0 +1,80 @@
+{
+  "id": "medine-t2.l29.vocab-1",
+  "type": "vocabulary",
+  "title": "Le pèlerinage, le passage, la traction et le compte",
+  "icon": "kaaba",
+  "screens": [
+    { "id": "medine-t2.l29.vocab-1#1", "type": "present", "item": "w:hajja" },
+    { "id": "medine-t2.l29.vocab-1#2", "type": "present", "item": "w:marra-2" },
+    {
+      "id": "medine-t2.l29.vocab-1#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:hajja",
+      "distractors": ["w:marra-2", "w:radda"]
+    },
+    { "id": "medine-t2.l29.vocab-1#4", "type": "present", "item": "w:jarra" },
+    { "id": "medine-t2.l29.vocab-1#5", "type": "present", "item": "w:adda" },
+    {
+      "id": "medine-t2.l29.vocab-1#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:hajja", "w:marra-2", "w:jarra", "w:adda"]
+    },
+    {
+      "id": "medine-t2.l29.vocab-1#7",
+      "type": "tip",
+      "title": "Quatre verbes doublés",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Voici les quatre verbes avec leur présent, leur impératif et leur nom d'action. Ce n'est qu'un aperçu : tu verras plus bas comment ils se conjuguent."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action"],
+          "rows": [
+            ["{ar|حَجَّ}", "{ar|يَحُجُّ}", "{ar|حُجَّ}", "{ar|حَجًّا}"],
+            ["{ar|مَرَّ}", "{ar|يَمُرُّ}", "{ar|مُرَّ}", "{ar|مُرُورًا}"],
+            ["{ar|جَرَّ}", "{ar|يَجُرُّ}", "{ar|جُرَّ}", "{ar|جَرًّا}"],
+            ["{ar|عَدَّ}", "{ar|يَعُدُّ}", "{ar|عُدَّ}", "{ar|عَدًّا}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l29.vocab-1#8",
+      "type": "fill_gap",
+      "sentence": "{0} الْمُدِيرُ عَلَى الْفُصُولِ كُلَّ صَبَاحٍ.",
+      "fr": "Le directeur passe dans les classes chaque matin.",
+      "gaps": [ { "answers": ["يَمُرُّ"] } ],
+      "options": ["يَمُرُّ", "يَحُجُّ", "يَعُدُّ"],
+      "explain": "« Passer » : {ar|يَمُرُّ} (présent de {ar|مَرَّ}), avec {ar|عَلَى} : {ar|مَرَّ عَلَى}. {ar|يَحُجُّ} voudrait dire « il accomplit le pèlerinage » ; {ar|يَعُدُّ}, « il compte »."
+    },
+    {
+      "id": "medine-t2.l29.vocab-1#9",
+      "type": "fill_gap",
+      "sentence": "{0} الطَّالِبُ الْكُتُبَ.",
+      "fr": "L'étudiant a compté les livres.",
+      "gaps": [ { "answers": ["عَدَّ"] } ],
+      "options": ["عَدَّ", "جَرَّ", "مَرَّ"],
+      "explain": "« Compter » : {ar|عَدَّ}. {ar|جَرَّ} voudrait dire « tirer » ; {ar|مَرَّ}, « passer »."
+    },
+    {
+      "id": "medine-t2.l29.vocab-1#10",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:jarra",
+      "distractors": ["w:adda", "w:hajja"]
+    },
+    { "id": "medine-t2.l29.vocab-1#11", "type": "build", "item": "w:hajja", "extra": ["ج"] },
+    {
+      "id": "medine-t2.l29.vocab-1#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le garçon a traîné le sac.",
+      "answers": ["جَرَّ الْوَلَدُ الْحَقِيبَةَ.", "الْوَلَدُ جَرَّ الْحَقِيبَةَ."],
+      "explain": "{ar|جَرَّ} + le sujet {ar|الْوَلَدُ} + {ar|الْحَقِيبَةَ} (accusatif, objet)."
+    }
+  ]
+}

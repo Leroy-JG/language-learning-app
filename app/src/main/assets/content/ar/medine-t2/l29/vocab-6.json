@@ -1,0 +1,99 @@
+{
+  "id": "medine-t2.l29.vocab-6",
+  "type": "vocabulary",
+  "title": "Le brocart, la paume, plus doux, meilleur",
+  "icon": "shirt",
+  "screens": [
+    { "id": "medine-t2.l29.vocab-6#1", "type": "present", "item": "w:dibaj" },
+    { "id": "medine-t2.l29.vocab-6#2", "type": "present", "item": "w:kaff" },
+    { "id": "medine-t2.l29.vocab-6#3", "type": "present", "item": "w:layyin" },
+    {
+      "id": "medine-t2.l29.vocab-6#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:dibaj",
+      "distractors": ["w:kaff", "w:layyin"]
+    },
+    { "id": "medine-t2.l29.vocab-6#5", "type": "present", "item": "w:alyan" },
+    { "id": "medine-t2.l29.vocab-6#6", "type": "present", "item": "w:tayyib" },
+    {
+      "id": "medine-t2.l29.vocab-6#6b",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:tayyib",
+      "distractors": ["w:alyan", "w:layyin"]
+    },
+    { "id": "medine-t2.l29.vocab-6#7", "type": "present", "item": "w:atyab" },
+    {
+      "id": "medine-t2.l29.vocab-6#8",
+      "type": "tip",
+      "title": "Plus doux, meilleur : le comparatif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tu connais le comparatif {ar|أَفْعَلُ} (chapitre 3). {ar|أَلْيَنُ} et {ar|أَطْيَبُ} sont les comparatifs de {ar|لَيِّنٌ} et de {ar|طَيِّبٌ}. On compare avec {ar|مِنْ} (« que »)."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            { "from": { "ar": "لَيِّنٌ", "fr": "doux" }, "to": { "ar": "أَلْيَنُ", "fr": "plus doux" } },
+            { "from": { "ar": "طَيِّبٌ", "fr": "bon" }, "to": { "ar": "أَطْيَبُ", "fr": "meilleur" } },
+            { "from": { "ar": "شَدِيدٌ", "fr": "fort" }, "to": { "ar": "أَشَدُّ", "fr": "plus fort" } },
+            { "from": { "ar": "كَبِيرٌ", "fr": "grand" }, "to": { "ar": "أَكْبَرُ", "fr": "plus grand" } }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Comme tous les comparatifs, ils n'ont pas de tanwin : au nominatif, leur terminaison est une damma."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l29.vocab-6#9",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:layyin", "w:alyan", "w:tayyib", "w:atyab"]
+    },
+    {
+      "id": "medine-t2.l29.vocab-6#10",
+      "type": "sort",
+      "categories": [ { "fr": "le mot de base" }, { "fr": "le comparatif ({ar|أَفْعَلُ})" } ],
+      "cards": [
+        { "ar": "لَيِّنٌ", "category": 0 },
+        { "ar": "طَيِّبٌ", "category": 0 },
+        { "ar": "كَبِيرٌ", "category": 0 },
+        { "ar": "أَلْيَنُ", "category": 1 },
+        { "ar": "أَطْيَبُ", "category": 1 },
+        { "ar": "أَكْبَرُ", "category": 1 }
+      ],
+      "instruction": "Mot de base ou comparatif ?",
+      "explain": "Le comparatif a la forme {ar|أَفْعَلُ} : une hamza au début, puis les lettres de la racine."
+    },
+    {
+      "id": "medine-t2.l29.vocab-6#11",
+      "type": "fill_gap",
+      "sentence": "هٰذَا الْحَرِيرُ لَيِّنٌ وَذٰلِكَ {0} مِنْ هٰذَا.",
+      "fr": "Cette soie est douce, et celle-là est plus douce que celle-ci.",
+      "gaps": [ { "answers": ["أَلْيَنُ"] } ],
+      "options": ["أَلْيَنُ", "أَطْيَبُ", "لَيِّنٌ"],
+      "explain": "Pour comparer (« plus… que »), on emploie le comparatif {ar|أَلْيَنُ}, suivi de {ar|مِنْ}. {ar|أَطْيَبُ} voudrait dire « meilleur »."
+    },
+    {
+      "id": "medine-t2.l29.vocab-6#12",
+      "type": "fill_gap",
+      "sentence": "هٰذَا الطَّعَامُ طَيِّبٌ وَذٰلِكَ {0}.",
+      "fr": "Cette nourriture est bonne, et celle-là est meilleure.",
+      "gaps": [ { "answers": ["أَطْيَبُ"] } ],
+      "options": ["أَطْيَبُ", "أَلْيَنُ", "طَيِّبٌ"],
+      "explain": "« Meilleur » : {ar|أَطْيَبُ}, le comparatif de {ar|طَيِّبٌ}. {ar|أَلْيَنُ} voudrait dire « plus doux »."
+    },
+    {
+      "id": "medine-t2.l29.vocab-6#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "La paume de Zayd est douce.",
+      "answers": ["كَفُّ زَيْدٍ لَيِّنَةٌ."],
+      "explain": "{ar|كَفٌّ} est féminin : l'adjectif prend le {ar|ة} ({ar|لَيِّنَةٌ}). {ar|زَيْدٍ} est au génitif, deuxième terme de l'annexion."
+    }
+  ]
+}

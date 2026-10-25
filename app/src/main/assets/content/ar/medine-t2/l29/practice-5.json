@@ -1,0 +1,133 @@
+{
+  "id": "medine-t2.l29.practice-5",
+  "type": "grammar",
+  "title": "L'impératif, à partir du présent",
+  "icon": "pen",
+  "screens": [
+    {
+      "id": "medine-t2.l29.practice-5#1",
+      "type": "tip",
+      "title": "Le modèle du professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne un modèle : {ar|أَنْتَ تَجُرُّ} → {ar|جُرَّ} ou {ar|اُجْرُرْ}. Il rappelle qu'on ne peut pas mettre un sukūn sur la lettre doublée : deux sākin ne se rencontrent pas."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "تَجُرُّ", "fr": "tu tires" },
+              "to": { "ar": "جُرَّ", "fr": "tire !" },
+              "label": "avec une fatha"
+            },
+            {
+              "from": { "ar": "تَجُرُّ", "fr": "tu tires" },
+              "to": { "ar": "اُجْرُرْ", "fr": "tire !" },
+              "label": "la shadda est défaite"
+            }
+          ]
+        },
+        { "type": "note", "text": "Une seule des deux formes suffit : la correction accepte l'une ou l'autre." }
+      ]
+    },
+    {
+      "id": "medine-t2.l29.practice-5#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَمُرُّ",
+      "answers": ["مُرَّ", "اُمْرُرْ"],
+      "fr": "Passe !",
+      "instruction": "Donne l'ordre à un homme, à partir de ce présent.",
+      "explain": "{ar|تَمُرُّ} → {ar|مُرَّ} ou {ar|اُمْرُرْ}."
+    },
+    {
+      "id": "medine-t2.l29.practice-5#3",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَرُدُّ",
+      "answers": ["رُدَّ", "اُرْدُدْ"],
+      "fr": "Réponds !",
+      "instruction": "Donne l'ordre à un homme, à partir de ce présent.",
+      "explain": "{ar|تَرُدُّ} → {ar|رُدَّ} ou {ar|اُرْدُدْ}."
+    },
+    {
+      "id": "medine-t2.l29.practice-5#4",
+      "type": "fill_gap",
+      "sentence": "يَا زَيْدُ، {0} هٰذَا الشَّايَ فِي الْكُوبِ.",
+      "fr": "Zayd, verse ce thé dans le verre !",
+      "gaps": [ { "answers": ["صُبَّ", "اُصْبُبْ"] } ],
+      "options": ["صُبَّ", "اُصْبُبْ", "صُبُّوا"],
+      "explain": "On parle à un seul homme : {ar|صُبَّ} ou {ar|اُصْبُبْ}. {ar|صُبُّوا} serait pour plusieurs hommes."
+    },
+    {
+      "id": "medine-t2.l29.practice-5#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَحُجُّ",
+      "answers": ["حُجَّ", "اُحْجُجْ"],
+      "fr": "Accomplis le pèlerinage !",
+      "instruction": "Donne l'ordre à un homme, à partir de ce présent.",
+      "explain": "{ar|تَحُجُّ} → {ar|حُجَّ} ou {ar|اُحْجُجْ}."
+    },
+    {
+      "id": "medine-t2.l29.practice-5#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَظُنُّ",
+      "answers": ["ظُنَّ", "اُظْنُنْ"],
+      "fr": "Pense !",
+      "instruction": "Donne l'ordre à un homme, à partir de ce présent.",
+      "explain": "{ar|تَظُنُّ} → {ar|ظُنَّ} ou {ar|اُظْنُنْ}."
+    },
+    {
+      "id": "medine-t2.l29.practice-5#7",
+      "type": "fill_gap",
+      "sentence": "يَا زَيْدُ، {0} عَلَى الْمُدَرِّسِ.",
+      "fr": "Zayd, passe voir l'enseignant !",
+      "gaps": [ { "answers": ["مُرَّ", "اُمْرُرْ"] } ],
+      "options": ["مُرَّ", "اُمْرُرْ", "مُرُّوا"],
+      "explain": "On parle à un seul homme : {ar|مُرَّ} ou {ar|اُمْرُرْ}. {ar|مُرُّوا} serait pour plusieurs hommes."
+    },
+    {
+      "id": "medine-t2.l29.practice-5#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَعُدُّ",
+      "answers": ["عُدَّ", "اُعْدُدْ"],
+      "fr": "Compte !",
+      "instruction": "Donne l'ordre à un homme, à partir de ce présent.",
+      "explain": "{ar|تَعُدُّ} → {ar|عُدَّ} ou {ar|اُعْدُدْ}."
+    },
+    {
+      "id": "medine-t2.l29.practice-5#9",
+      "type": "question",
+      "prompt": {
+        "fr": "À l'origine, le présent de {ar|شَمَّ} est {ar|تَشْمَمُ} : la lettre du milieu porte une fatha. Quelle voyelle la hamza de liaison de l'impératif prend-elle ?"
+      },
+      "choices": [ { "fr": "Une kasra" }, { "fr": "Une damma" }, { "fr": "Une fatha" } ],
+      "answer": 0,
+      "explain": "La hamza de liaison suit la voyelle de la lettre du milieu dans la forme d'origine du présent. Avec une damma ({ar|تَحْجُجُ}), elle prend une damma : {ar|اُحْجُجْ}. Sinon (une fatha, comme dans {ar|تَشْمَمُ}, ou une kasra), elle prend une kasra : {ar|اِشْمَمْ}."
+    },
+    {
+      "id": "medine-t2.l29.practice-5#10",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَشَمُّ",
+      "answers": ["شَمَّ", "اِشْمَمْ"],
+      "fr": "Sens !",
+      "instruction": "Donne l'ordre à un homme, à partir de ce présent.",
+      "explain": "{ar|تَشَمُّ} → {ar|شَمَّ} (fatha) ou {ar|اِشْمَمْ} (la shadda défaite, hamza de liaison avec une kasra)."
+    },
+    {
+      "id": "medine-t2.l29.practice-5#11",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَمَسُّ",
+      "answers": ["مَسَّ", "اِمْسَسْ"],
+      "fr": "Touche !",
+      "instruction": "Donne l'ordre à un homme, à partir de ce présent.",
+      "explain": "{ar|تَمَسُّ} → {ar|مَسَّ} (fatha) ou {ar|اِمْسَسْ} (la shadda défaite, hamza de liaison avec une kasra)."
+    }
+  ]
+}

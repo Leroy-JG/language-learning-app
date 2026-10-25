@@ -1,0 +1,103 @@
+{
+  "id": "medine-t2.l29.practice-7",
+  "type": "grammar",
+  "title": "Répondre avec {ar|لَمْ}",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t2.l29.practice-7#1",
+      "type": "tip",
+      "title": "Le modèle du professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne l'exemple : {ar|أَحَجَجْتَ؟} → {ar|لَا، لَمْ أَحُجَّ.}. Il ajoute que {ar|لَمْ يَحُجْ} est impossible : deux lettres sākina ne se rencontrent pas. Réponds de même aux cinq autres questions : on répond par « non », en parlant de soi (sauf pour la question sur le directeur)."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "أَحَجَجْتَ؟", "fr": "As-tu accompli le pèlerinage ?" },
+              "to": { "ar": "لَا، لَمْ أَحُجَّ.", "fr": "Non, je ne l'ai pas accompli." }
+            }
+          ]
+        },
+        { "type": "note", "text": "Les deux façons sont acceptées : la fatha ou la shadda défaite." }
+      ]
+    },
+    {
+      "id": "medine-t2.l29.practice-7#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَحَجَجْتَ؟",
+      "answers": ["لَا، لَمْ أَحُجَّ.", "لَا، لَمْ أَحْجُجْ.", "لَمْ أَحُجَّ.", "لَمْ أَحْجُجْ."],
+      "fr": "Non, je n'ai pas accompli le pèlerinage.",
+      "instruction": "Réponds par « non », avec {ar|لَمْ}.",
+      "explain": "{ar|لَمْ} + le jussif de {ar|أَحُجُّ} : {ar|أَحُجَّ} ou {ar|أَحْجُجْ}."
+    },
+    {
+      "id": "medine-t2.l29.practice-7#3",
+      "type": "fill_gap",
+      "sentence": "أَعَدَدْتِ هٰذِهِ الْكُتُبَ يَا بِنْتِي؟ لَا، لَمْ {0}.",
+      "fr": "As-tu compté ces livres, ma fille ? Non, je ne les ai pas comptés.",
+      "gaps": [ { "answers": ["أَعُدَّهَا", "أَعْدُدْهَا"] } ],
+      "options": ["أَعُدَّهَا", "أَعْدُدْهَا", "تَعُدَّهَا"],
+      "explain": "La fille répond pour elle-même : {ar|لَمْ أَعُدَّهَا} ou {ar|لَمْ أَعْدُدْهَا}. {ar|تَعُدَّهَا} serait « toi »."
+    },
+    {
+      "id": "medine-t2.l29.practice-7#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَسَبَبْتَ زَمِيلَكَ هٰذَا يَا عَلِيُّ؟",
+      "answers": ["لَا، لَمْ أَسُبَّهُ.", "لَا، لَمْ أَسْبُبْهُ.", "لَمْ أَسُبَّهُ.", "لَمْ أَسْبُبْهُ."],
+      "fr": "Non, je ne l'ai pas insulté.",
+      "instruction": "Réponds par « non », avec {ar|لَمْ}.",
+      "explain": "{ar|لَمْ} + {ar|أَسُبَّ} (ou {ar|أَسْبُبْ}) + {ar|هُ} (« lui »)."
+    },
+    {
+      "id": "medine-t2.l29.practice-7#5",
+      "type": "fill_gap",
+      "sentence": "أَمَرَّ الْمُدِيرُ عَلَى الْفُصُولِ؟ لَا، لَمْ {0}.",
+      "fr": "Le directeur est-il passé dans les classes ? Non, il n'est pas passé.",
+      "gaps": [ { "answers": ["يَمُرَّ", "يَمْرُرْ"] } ],
+      "options": ["يَمُرَّ", "يَمْرُرْ", "أَمُرَّ"],
+      "explain": "On parle du directeur (« il ») : {ar|لَمْ يَمُرَّ} ou {ar|لَمْ يَمْرُرْ}. {ar|أَمُرَّ} serait « moi »."
+    },
+    {
+      "id": "medine-t2.l29.practice-7#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَصَبَبْتَ الْمَاءَ الَّذِي كَانَ فِي الْكُوبِ؟",
+      "answers": [
+        "لَا، لَمْ أَصُبَّهُ.",
+        "لَا، لَمْ أَصْبُبْهُ.",
+        "لَمْ أَصُبَّهُ.",
+        "لَمْ أَصْبُبْهُ.",
+        "لَا، لَمْ أَصُبَّ الْمَاءَ.",
+        "لَا، لَمْ أَصْبُبِ الْمَاءَ.",
+        "لَمْ أَصُبَّ الْمَاءَ.",
+        "لَمْ أَصْبُبِ الْمَاءَ."
+      ],
+      "fr": "Non, je ne l'ai pas versée.",
+      "instruction": "Réponds par « non », avec {ar|لَمْ}.",
+      "explain": "{ar|لَمْ أَصُبَّهُ} (« je ne l'ai pas versée ») ou {ar|لَمْ أَصْبُبْهُ}. On peut aussi reprendre le nom : {ar|لَمْ أَصُبَّ الْمَاءَ}."
+    },
+    {
+      "id": "medine-t2.l29.practice-7#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَشَمِمْتَ رَائِحَةً كَرِيهَةً عِنْدَمَا فَتَحْتَ بَابَ الْحَمَّامِ؟",
+      "answers": [
+        "لَا، لَمْ أَشَمَّ.",
+        "لَا، لَمْ أَشْمَمْ.",
+        "لَمْ أَشَمَّ.",
+        "لَمْ أَشْمَمْ.",
+        "لَا، لَمْ أَشَمَّ رَائِحَةً كَرِيهَةً.",
+        "لَا، لَمْ أَشْمَمْ رَائِحَةً كَرِيهَةً."
+      ],
+      "fr": "Non, je n'ai pas senti d'odeur répugnante.",
+      "instruction": "Réponds par « non », avec {ar|لَمْ}.",
+      "explain": "{ar|لَمْ} + le jussif de {ar|أَشَمُّ} : {ar|أَشَمَّ} ou {ar|أَشْمَمْ}."
+    }
+  ]
+}

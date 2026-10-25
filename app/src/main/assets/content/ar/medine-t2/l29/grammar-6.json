@@ -1,0 +1,88 @@
+{
+  "id": "medine-t2.l29.grammar-6",
+  "type": "grammar",
+  "title": "Jamais : {ar|قَطُّ} ou {ar|أَبَدًا} ?",
+  "icon": "star",
+  "screens": [
+    { "id": "medine-t2.l29.grammar-6#1", "type": "present", "item": "w:qatt" },
+    {
+      "id": "medine-t2.l29.grammar-6#2",
+      "type": "tip",
+      "title": "Deux façons de dire « jamais »",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur oppose deux mots : {ar|قَطُّ} est réservé au **passé**, {ar|أَبَدًا} au **futur**."
+        },
+        {
+          "type": "table",
+          "header": ["Mot", "Pour quel temps ?", "Exemple"],
+          "rows": [
+            ["{ar|قَطُّ}", "le passé", "{ar|مَا فَعَلْتُ هٰذَا قَطُّ.}"],
+            ["{ar|أَبَدًا}", "le futur", "{ar|لَنْ أَتْرُكَهَا أَبَدًا.}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "{ar|أَبَدًا} s'emploie aussi avec une négation du présent : {ar|لَا أَضْرِبُ زَيْدًا أَبَدًا} (chapitre 19). Dans tous les cas, {ar|قَطُّ} ne se dit jamais d'un futur."
+        },
+        { "type": "note", "text": "{ar|قَطُّ} se termine par une damma : c'est un mot invariable." }
+      ]
+    },
+    {
+      "id": "medine-t2.l29.grammar-6#3",
+      "type": "sort",
+      "categories": [ { "ar": "قَطُّ" }, { "ar": "أَبَدًا" } ],
+      "cards": [
+        { "fr": "Je n'ai jamais mangé de poisson.", "category": 0 },
+        { "fr": "Je ne mangerai jamais de poisson.", "category": 1 },
+        { "fr": "Il n'a jamais menti.", "category": 0 },
+        { "fr": "Il ne mentira jamais.", "category": 1 },
+        { "fr": "Tu n'as jamais vu cela.", "category": 0 },
+        { "fr": "Nous n'oublierons jamais.", "category": 1 }
+      ],
+      "instruction": "Quel mot irait avec cette phrase ?",
+      "explain": "« Je n'ai jamais… » : un passé, {ar|قَطُّ}. « Je ne… jamais » au futur : {ar|أَبَدًا}."
+    },
+    {
+      "id": "medine-t2.l29.grammar-6#4",
+      "type": "fill_gap",
+      "sentence": "لَنْ أَتْرُكَ الصَّلَاةَ {0}.",
+      "fr": "Je ne délaisserai jamais la prière.",
+      "gaps": [ { "answers": ["أَبَدًا"] } ],
+      "options": ["أَبَدًا", "قَطُّ", "أَمْسِ"],
+      "explain": "Après {ar|لَنْ}, qui nie le futur : {ar|أَبَدًا}. {ar|قَطُّ} ne s'emploie que pour le passé."
+    },
+    {
+      "id": "medine-t2.l29.grammar-6#5",
+      "type": "order",
+      "fr": "Je n'ai jamais délaissé la prière.",
+      "answers": [["لَمْ", "أَتْرُكِ", "الصَّلَاةَ", "قَطُّ"]],
+      "punctuation": ".",
+      "explain": "{ar|لَمْ} + le jussif {ar|أَتْرُكِ} (kasra devant {ar|الْ}) + {ar|قَطُّ}."
+    },
+    {
+      "id": "medine-t2.l29.grammar-6#6",
+      "type": "true_false",
+      "statement": { "fr": "On peut dire {ar|لَنْ أَذْهَبَ إِلَى الْهِنْدِ قَطُّ} pour « je n'irai jamais en Inde »." },
+      "answer": false,
+      "explain": "Faux : {ar|لَنْ} annonce le futur, il faut {ar|أَبَدًا} : {ar|لَنْ أَذْهَبَ إِلَى الْهِنْدِ أَبَدًا}."
+    },
+    {
+      "id": "medine-t2.l29.grammar-6#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je n'ai jamais fait cela.",
+      "answers": ["مَا فَعَلْتُ هٰذَا قَطُّ.", "لَمْ أَفْعَلْ هٰذَا قَطُّ."],
+      "explain": "Un passé négatif : {ar|مَا فَعَلْتُ} ou {ar|لَمْ أَفْعَلْ}, avec {ar|قَطُّ} à la fin."
+    },
+    {
+      "id": "medine-t2.l29.grammar-6#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je n'irai jamais en Inde.",
+      "answers": ["لَنْ أَذْهَبَ إِلَى الْهِنْدِ أَبَدًا.", "لَا أَذْهَبُ إِلَى الْهِنْدِ أَبَدًا."],
+      "explain": "{ar|لَنْ} + {ar|أَذْهَبَ} (accusatif) + {ar|أَبَدًا} : un futur négatif."
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "id": "medine-t2.l29.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t2.l29.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Qu'est-ce qu'un verbe doublé ?" },
+      "choices": [
+        { "fr": "Un verbe dont la racine a deux lettres identiques" },
+        { "fr": "Un verbe qui a une lettre défectueuse" },
+        { "fr": "Un verbe qu'on répète deux fois" }
+      ],
+      "answer": 0,
+      "explain": "Un verbe doublé ({ar|الْمُضَعَّفُ}) a deux lettres identiques dans sa racine, comme {ar|سَدَّ} ({ar|س} {ar|د} {ar|د})."
+    },
+    {
+      "id": "medine-t2.l29.quiz#2",
+      "type": "sort",
+      "categories": [ { "fr": "un verbe doublé" }, { "fr": "un autre verbe" } ],
+      "cards": [
+        { "ar": "مَرَّ", "category": 0 },
+        { "ar": "سَدَّ", "category": 0 },
+        { "ar": "شَقَّ", "category": 0 },
+        { "ar": "مَرِضَ", "category": 1 },
+        { "ar": "حَزِنَ", "category": 1 },
+        { "ar": "دَفَعَ", "category": 1 }
+      ],
+      "instruction": "Ce verbe est-il doublé ?",
+      "explain": "{ar|مَرَّ}, {ar|سَدَّ} et {ar|شَقَّ} ont une shadda sur leur dernière lettre. {ar|مَرِضَ}, {ar|حَزِنَ} et {ar|دَفَعَ} ont trois lettres différentes."
+    },
+    {
+      "id": "medine-t2.l29.quiz#3",
+      "type": "fill_gap",
+      "sentence": "هُمَا {0} فِي الشَّارِعِ.",
+      "fr": "Eux deux sont passés dans la rue.",
+      "gaps": [ { "answers": ["مَرَّا"] } ],
+      "options": ["مَرَّا", "مَرَرْنَ", "مَرَرْتُمَا"],
+      "explain": "« Eux deux » : {ar|مَرَّ} + l'alif du duel → {ar|مَرَّا} (la shadda reste). {ar|مَرَرْنَ} serait « elles » ; {ar|مَرَرْتُمَا}, « vous deux »."
+    },
+    {
+      "id": "medine-t2.l29.quiz#4",
+      "type": "fill_gap",
+      "sentence": "أَنْتَ {0} الْبَابَ.",
+      "fr": "Tu as bouché la porte.",
+      "gaps": [ { "answers": ["سَدَدْتَ"] } ],
+      "options": ["سَدَدْتَ", "سَدَّ", "سَدَّتْ"],
+      "explain": "« Toi » : {ar|سَدَّ} + {ar|تَ} → {ar|سَدَدْتَ} (la shadda se défait). {ar|سَدَّ} serait « il » ; {ar|سَدَّتْ}, « elle »."
+    },
+    {
+      "id": "medine-t2.l29.quiz#5",
+      "type": "spot",
+      "instruction": "Touche le verbe dont la shadda est défaite.",
+      "words": ["سَدَّتِ", "الْقُمَامَةُ", "الْبَالُوعَةَ", "وَشَمِمْنَا", "رَائِحَةً", "كَرِيهَةً."],
+      "answers": [3],
+      "fr": "Les ordures ont bouché l'égout et nous avons senti une odeur répugnante.",
+      "explain": "{ar|شَمِمْنَا} : {ar|شَمَّ} + {ar|نَا} (« nous »), la shadda se défait. Dans {ar|سَدَّتِ}, avec {ar|تْ} (« elle »), la shadda reste."
+    },
+    {
+      "id": "medine-t2.l29.quiz#6",
+      "type": "sort",
+      "categories": [ { "fr": "la shadda reste" }, { "fr": "la shadda se défait" } ],
+      "cards": [
+        { "ar": "جَرَّتْ", "category": 0 },
+        { "ar": "يَمُرُّونَ", "category": 0 },
+        { "ar": "تَعُدِّينَ", "category": 0 },
+        { "ar": "أَسُدُّ", "category": 0 },
+        { "ar": "جَرَرْتُ", "category": 1 },
+        { "ar": "يَمْرُرْنَ", "category": 1 },
+        { "ar": "سَدَدْنَا", "category": 1 },
+        { "ar": "تَصْبُبْنَ", "category": 1 }
+      ],
+      "instruction": "La shadda reste-t-elle ou se défait-elle ?",
+      "explain": "Elle reste avec {ar|تْ}, {ar|ونَ}, {ar|ينَ} et {ar|أَ}. Elle se défait avec {ar|تُ}, {ar|نَا} et le {ar|نَ} des femmes."
+    },
+    {
+      "id": "medine-t2.l29.quiz#7",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi la shadda de {ar|حَجَّ} se défait-elle dans {ar|حَجَجْتُ} ?" },
+      "choices": [
+        { "fr": "Parce que {ar|تُ} rend la dernière lettre sākina, et deux sukūn ne se suivent pas" },
+        { "fr": "Parce que le verbe est au présent" },
+        { "fr": "Parce que c'est un verbe défectueux" }
+      ],
+      "answer": 0,
+      "explain": "Dans une shadda, la première lettre est déjà sākina. Si la seconde devait elle aussi devenir sākina à cause de {ar|تُ}, deux sukūn se suivraient : on défait donc la shadda."
+    },
+    {
+      "id": "medine-t2.l29.quiz#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "سَبَّ",
+      "answers": ["سَبَبْتَ"],
+      "fr": "Tu as insulté.",
+      "instruction": "Conjugue ce verbe avec {ar|أَنْتَ} (« toi », un homme).",
+      "explain": "{ar|سَبَّ} + {ar|تَ} → {ar|سَبَبْتَ}."
+    },
+    {
+      "id": "medine-t2.l29.quiz#9",
+      "type": "fill_gap",
+      "sentence": "الرَّجُلُ لَمْ {0} الْبَابَ.",
+      "fr": "L'homme n'a pas bouché la porte.",
+      "gaps": [ { "answers": ["يَسُدَّ", "يَسْدُدِ"] } ],
+      "options": ["يَسُدَّ", "يَسْدُدِ", "يَسُدُّونَ"],
+      "explain": "Après {ar|لَمْ}, les deux façons sont justes : {ar|لَمْ يَسُدَّ} ou {ar|لَمْ يَسْدُدِ}. {ar|يَسُدُّونَ} serait pour « ils »."
+    },
+    {
+      "id": "medine-t2.l29.quiz#10",
+      "type": "true_false",
+      "statement": { "fr": "On peut dire {ar|لَمْ يَصُبْ}, avec un simple sukūn sur le {ar|ب}." },
+      "answer": false,
+      "explain": "Faux : on aurait deux {ar|ب} sākina d'affilée. On dit {ar|لَمْ يَصُبَّ} ou {ar|لَمْ يَصْبُبْ}."
+    },
+    {
+      "id": "medine-t2.l29.quiz#11",
+      "type": "sort",
+      "categories": [ { "ar": "لَمْ" }, { "ar": "لَنْ" } ],
+      "cards": [
+        { "fr": "Il n'a pas versé le thé.", "category": 0 },
+        { "fr": "Il ne versera pas le thé.", "category": 1 },
+        { "fr": "Tu n'as pas insulté ton frère.", "category": 0 },
+        { "fr": "Tu n'insulteras pas ton frère.", "category": 1 }
+      ],
+      "instruction": "Quelle particule irait avec cette phrase ?",
+      "explain": "{ar|لَمْ} nie le passé, {ar|لَنْ} nie le futur."
+    },
+    {
+      "id": "medine-t2.l29.quiz#12",
+      "type": "fill_gap",
+      "sentence": "يَا خَالِدُ، {0} هٰذَا الشَّايَ فِي الْكُوبِ.",
+      "fr": "Khālid, verse ce thé dans le verre !",
+      "gaps": [ { "answers": ["صُبَّ", "اُصْبُبْ"] } ],
+      "options": ["صُبَّ", "اُصْبُبْ", "صُبُّوا"],
+      "explain": "On parle à un seul homme : {ar|صُبَّ} ou {ar|اُصْبُبْ}. {ar|صُبُّوا} serait pour plusieurs hommes."
+    },
+    {
+      "id": "medine-t2.l29.quiz#13",
+      "type": "sort",
+      "categories": [ { "fr": "un homme" }, { "fr": "une femme" }, { "fr": "plusieurs personnes" } ],
+      "cards": [
+        { "ar": "سُدَّ", "category": 0 },
+        { "ar": "مُرَّ", "category": 0 },
+        { "ar": "سُدِّي", "category": 1 },
+        { "ar": "مُرِّي", "category": 1 },
+        { "ar": "سُدُّوا", "category": 2 },
+        { "ar": "اُسْدُدْنَ", "category": 2 }
+      ],
+      "instruction": "À qui parle-t-on ?",
+      "explain": "{ar|سُدَّ} et {ar|مُرَّ} : un homme. {ar|سُدِّي} et {ar|مُرِّي} : une femme, avec le {ar|ي}. {ar|سُدُّوا} : plusieurs hommes ; {ar|اُسْدُدْنَ} : plusieurs femmes."
+    },
+    {
+      "id": "medine-t2.l29.quiz#14",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَسُبِّينَ",
+      "answers": ["سُبِّي"],
+      "fr": "Insulte !",
+      "instruction": "Donne l'ordre à cette femme, à partir de ce présent.",
+      "explain": "{ar|تَسُبِّينَ} → {ar|سُبِّي} : on enlève {ar|تَ} et le {ar|نَ} final."
+    },
+    {
+      "id": "medine-t2.l29.quiz#15",
+      "type": "fill_gap",
+      "sentence": "لَنْ أَشْرَبَ هٰذَا {0}.",
+      "fr": "Je ne boirai jamais cela.",
+      "gaps": [ { "answers": ["أَبَدًا"] } ],
+      "options": ["أَبَدًا", "قَطُّ", "أَمْسِ"],
+      "explain": "Après {ar|لَنْ}, qui nie le futur : {ar|أَبَدًا}. {ar|قَطُّ} ne s'emploie que pour le passé."
+    },
+    {
+      "id": "medine-t2.l29.quiz#16",
+      "type": "question",
+      "prompt": { "fr": "Quel mot veut dire « meilleur » ?" },
+      "choices": [ { "ar": "أَطْيَبُ" }, { "ar": "أَلْيَنُ" }, { "ar": "أَكْبَرُ" } ],
+      "answer": 0,
+      "explain": "{ar|أَطْيَبُ} est le comparatif de {ar|طَيِّبٌ} (« bon »). {ar|أَلْيَنُ} veut dire « plus doux » ; {ar|أَكْبَرُ}, « plus grand »."
+    },
+    {
+      "id": "medine-t2.l29.quiz#17",
+      "type": "order",
+      "fr": "Ne touche pas ce livre.",
+      "answers": [["لَا", "تَمَسَّ", "هٰذَا", "الْكِتَابَ"]],
+      "punctuation": ".",
+      "explain": "{ar|لَا} + le jussif {ar|تَمَسَّ} : une interdiction."
+    },
+    {
+      "id": "medine-t2.l29.quiz#18",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je n'ai jamais insulté mon camarade.",
+      "answers": ["مَا سَبَبْتُ زَمِيلِي قَطُّ.", "لَمْ أَسُبَّ زَمِيلِي قَطُّ.", "لَمْ أَسْبُبْ زَمِيلِي قَطُّ."],
+      "explain": "Un passé négatif : {ar|مَا سَبَبْتُ} ou {ar|لَمْ أَسُبَّ}, puis {ar|زَمِيلِي} et {ar|قَطُّ}."
+    }
+  ]
+}

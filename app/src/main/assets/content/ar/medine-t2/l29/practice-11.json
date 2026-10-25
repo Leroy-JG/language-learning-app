@@ -1,0 +1,82 @@
+{
+  "id": "medine-t2.l29.practice-11",
+  "type": "grammar",
+  "title": "Plus doux, meilleur",
+  "icon": "shirt",
+  "screens": [
+    {
+      "id": "medine-t2.l29.practice-11#1",
+      "type": "tip",
+      "title": "Les deux modèles du professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne le comparatif ({ar|اِسْمُ التَّفْضِيلِ}) de deux mots :"
+        },
+        {
+          "type": "example",
+          "ar": "هٰذَا الْحَرِيرُ لَيِّنٌ وَذٰلِكَ أَلْيَنُ مِنْ هٰذَا.",
+          "fr": "Cette soie est douce, et celle-là est plus douce que celle-ci."
+        },
+        {
+          "type": "example",
+          "ar": "هٰذَا الطَّعَامُ طَيِّبٌ وَذٰلِكَ أَطْيَبُ.",
+          "fr": "Cette nourriture est bonne, et celle-là est meilleure."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l29.practice-11#2",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Cette soie est douce, et celle-là est plus douce que celle-ci.",
+      "answers": ["هٰذَا الْحَرِيرُ لَيِّنٌ وَذٰلِكَ أَلْيَنُ مِنْ هٰذَا."],
+      "explain": "{ar|لَيِّنٌ} → {ar|أَلْيَنُ}, suivi de {ar|مِنْ} (« que »)."
+    },
+    {
+      "id": "medine-t2.l29.practice-11#3",
+      "type": "order",
+      "fr": "Cette nourriture est bonne, et celle-là est meilleure.",
+      "answers": [["هٰذَا", "الطَّعَامُ", "طَيِّبٌ", "وَذٰلِكَ", "أَطْيَبُ"]],
+      "punctuation": ".",
+      "explain": "{ar|طَيِّبٌ} → {ar|أَطْيَبُ}."
+    },
+    {
+      "id": "medine-t2.l29.practice-11#4",
+      "type": "question",
+      "prompt": { "fr": "Quel est le comparatif de {ar|لَيِّنٌ} ?" },
+      "choices": [ { "ar": "أَلْيَنُ" }, { "ar": "أَطْيَبُ" }, { "ar": "أَكْبَرُ" } ],
+      "answer": 0,
+      "explain": "{ar|لَيِّنٌ} (« doux ») → {ar|أَلْيَنُ} (« plus doux »). {ar|أَطْيَبُ} est le comparatif de {ar|طَيِّبٌ} ; {ar|أَكْبَرُ}, de {ar|كَبِيرٌ}."
+    },
+    {
+      "id": "medine-t2.l29.practice-11#5",
+      "type": "fill_gap",
+      "sentence": "هٰذَا الْمَاءُ طَيِّبٌ وَذٰلِكَ {0} مِنْهُ.",
+      "fr": "Cette eau est bonne, et celle-là est meilleure qu'elle.",
+      "gaps": [ { "answers": ["أَطْيَبُ"] } ],
+      "options": ["أَطْيَبُ", "أَلْيَنُ", "طَيِّبٌ"],
+      "explain": "« Meilleur que » : {ar|أَطْيَبُ} + {ar|مِنْ}. {ar|أَلْيَنُ} voudrait dire « plus doux »."
+    },
+    {
+      "id": "medine-t2.l29.practice-11#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "لَيِّنٌ",
+      "answers": ["أَلْيَنُ"],
+      "fr": "Plus doux.",
+      "instruction": "Donne le comparatif de ce mot.",
+      "explain": "{ar|لَيِّنٌ} → {ar|أَلْيَنُ}."
+    },
+    {
+      "id": "medine-t2.l29.practice-11#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "طَيِّبٌ",
+      "answers": ["أَطْيَبُ"],
+      "fr": "Meilleur.",
+      "instruction": "Donne le comparatif de ce mot.",
+      "explain": "{ar|طَيِّبٌ} → {ar|أَطْيَبُ}."
+    }
+  ]
+}
