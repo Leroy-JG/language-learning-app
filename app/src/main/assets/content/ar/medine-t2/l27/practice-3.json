@@ -1,0 +1,116 @@
+{
+  "id": "medine-t2.l27.practice-3",
+  "type": "grammar",
+  "title": "Exercice 5 : phrases 1 à 5",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t2.l27.practice-3#1",
+      "type": "tip",
+      "title": "Exercice 5 : lis les cinq premières phrases",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Phrase", "Sens"],
+          "rows": [
+            [
+              "{ar|زُرْنَا الْمُدَرِّسَ الْجَدِيدَ الْبَارِحَةَ.}",
+              "Nous avons rendu visite au nouveau professeur hier."
+            ],
+            [
+              "{ar|أَذُقْتِ هٰذَا الطَّعَامَ يَا أُخْتِي؟} – {ar|نَعَمْ. ذُقْتُهُ وَوَجَدْتُهُ لَذِيذًا جِدًّا.}",
+              "As-tu goûté ce plat, ma sœur ? – Oui. Je l'ai goûté et je l'ai trouvé très bon."
+            ],
+            [
+              "{ar|ذَهَبْتُ إِلَى مَكَّةَ وَطُفْتُ بِالْكَعْبَةِ.}",
+              "Je suis allé à La Mecque et j'ai fait le tour de la Kaaba."
+            ],
+            ["{ar|صُمْنَا يَوْمَ الِاثْنَيْنِ.}", "Nous avons jeûné lundi."],
+            [
+              "{ar|مَاذَا قُلْتَ لِحَامِدٍ يَا أَحْمَدُ؟} – {ar|مَا قُلْتُ لَهُ شَيْئًا.}",
+              "Qu'as-tu dit à Ḥāmid, Aḥmad ? – Je ne lui ai rien dit."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l27.practice-3#2",
+      "type": "question",
+      "prompt": { "fr": "Quand a-t-on rendu visite au nouveau professeur ?" },
+      "choices": [ { "fr": "Hier" }, { "fr": "Lundi" }, { "fr": "Aujourd'hui" } ],
+      "answer": 0
+    },
+    {
+      "id": "medine-t2.l27.practice-3#3",
+      "type": "question",
+      "prompt": { "fr": "Qu'a-t-on pensé du plat, dans la deuxième phrase ?" },
+      "choices": [
+        { "fr": "Qu'il était très bon" },
+        { "fr": "Qu'il n'était pas assez salé" },
+        { "fr": "Qu'il était trop chaud" }
+      ],
+      "answer": 0,
+      "explain": "{ar|وَجَدْتُهُ لَذِيذًا جِدًّا} : « je l'ai trouvé très bon »."
+    },
+    {
+      "id": "medine-t2.l27.practice-3#4",
+      "type": "fill_gap",
+      "sentence": "ذَهَبْتُ إِلَى مَكَّةَ وَ{0} بِالْكَعْبَةِ.",
+      "fr": "Je suis allé à La Mecque et j'ai fait le tour de la Kaaba.",
+      "gaps": [ { "answers": ["طُفْتُ"] } ],
+      "options": ["طُفْتُ", "طَافَ", "طُفْنَا"],
+      "explain": "« Je » : {ar|طَافَ} + {ar|تُ} → {ar|طُفْتُ}. {ar|طُفْنَا} serait « nous »."
+    },
+    {
+      "id": "medine-t2.l27.practice-3#5",
+      "type": "fill_gap",
+      "sentence": "{0} يَوْمَ الِاثْنَيْنِ.",
+      "fr": "Nous avons jeûné lundi.",
+      "gaps": [ { "answers": ["صُمْنَا"] } ],
+      "options": ["صُمْنَا", "صَامَ", "صُمْتُ"],
+      "explain": "« Nous » : {ar|صَامَ} + {ar|نَا} → {ar|صُمْنَا}."
+    },
+    {
+      "id": "medine-t2.l27.practice-3#6",
+      "type": "spot",
+      "instruction": "Touche le verbe qui a perdu son alif.",
+      "words": ["مَاذَا", "قُلْتَ", "لِحَامِدٍ", "يَا", "أَحْمَدُ؟"],
+      "answers": [1],
+      "fr": "Qu'as-tu dit à Ḥāmid, Aḥmad ?",
+      "explain": "{ar|قُلْتَ} : {ar|قَالَ} + {ar|تَ} (« tu »)."
+    },
+    {
+      "id": "medine-t2.l27.practice-3#7",
+      "type": "order",
+      "fr": "Je ne lui ai rien dit.",
+      "answers": [["مَا", "قُلْتُ", "لَهُ", "شَيْئًا"]],
+      "punctuation": ".",
+      "explain": "{ar|مَا} + le passé nie le passé (chapitre 4) ; {ar|شَيْئًا} : « rien »."
+    },
+    {
+      "id": "medine-t2.l27.practice-3#8",
+      "type": "order",
+      "fr": "Nous avons jeûné lundi.",
+      "answers": [["صُمْنَا", "يَوْمَ", "الِاثْنَيْنِ"]],
+      "punctuation": ".",
+      "explain": "{ar|يَوْمَ} est à l'accusatif : c'est le moment du jeûne."
+    },
+    {
+      "id": "medine-t2.l27.practice-3#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je suis allé à La Mecque et j'ai fait le tour de la Kaaba.",
+      "answers": ["ذَهَبْتُ إِلَى مَكَّةَ وَطُفْتُ بِالْكَعْبَةِ."],
+      "explain": "{ar|ذَهَبْتُ} + {ar|إِلَى مَكَّةَ} + {ar|وَطُفْتُ بِالْكَعْبَةِ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-3#10",
+      "type": "typing",
+      "ask": "audio",
+      "fr": "Nous avons rendu visite au nouveau professeur hier.",
+      "answers": ["زُرْنَا الْمُدَرِّسَ الْجَدِيدَ الْبَارِحَةَ.", "زُرْنَا الْمُدَرِّسَ الْجَدِيدَ أَمْسِ."],
+      "explain": "{ar|الْجَدِيدَ} : l'adjectif suit {ar|الْمُدَرِّسَ} et prend l'accusatif."
+    }
+  ]
+}

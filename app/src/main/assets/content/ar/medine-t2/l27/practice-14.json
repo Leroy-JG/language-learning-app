@@ -1,0 +1,144 @@
+{
+  "id": "medine-t2.l27.practice-14",
+  "type": "grammar",
+  "title": "Exercices 24 et 25 : {ar|يَبِيعُ} et {ar|يَجِيءُ}",
+  "icon": "shop",
+  "screens": [
+    {
+      "id": "medine-t2.l27.practice-14#1",
+      "type": "tip",
+      "title": "Exercice 24 : {ar|لَمْ} et {ar|لَا} avec {ar|يَبِيعُ}",
+      "blocks": [
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "يَبِيعُ", "fr": "il vend" },
+              "to": { "ar": "لَمْ يَبِعْ", "fr": "il n'a pas vendu" },
+              "label": "le {ar|ي} tombe"
+            },
+            {
+              "from": { "ar": "تَبِيعُ", "fr": "tu vends" },
+              "to": { "ar": "لَا تَبِعْ", "fr": "ne vends pas" },
+              "label": "le {ar|ي} tombe"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Le professeur rappelle la règle : {ar|لَا يَلْتَقِي سَاكِنَانِ}, « deux lettres sākina ne se rencontrent pas »."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "**Exercice 25, remarque du professeur.** Le {ar|ي} reste dans {ar|يَجِيءُ}, avec la hamza **après** le {ar|ي} ; mais dans {ar|لَمْ يَجِئْ}, la hamza s'écrit **sur** le {ar|ي}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l27.practice-14#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "يَبِيعُ",
+      "answers": ["لَمْ يَبِعْ"],
+      "fr": "Il n'a pas vendu.",
+      "instruction": "Mets {ar|لَمْ} devant ce verbe et écris-le.",
+      "explain": "{ar|يَبِيعُ} → {ar|لَمْ يَبِعْ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-14#3",
+      "type": "tip",
+      "title": "Exercice 25 : lis les quatre phrases",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Phrase", "Sens"],
+          "rows": [
+            ["{ar|أَيْنَ الْمُدِيرُ؟} – {ar|لَمَّا يَجِئْ.}", "Où est le directeur ? – Il n'est pas encore venu."],
+            [
+              "{ar|يَا عَلِيُّ، لَا تَبِعْ هٰذِهِ السَّيَّارَةَ، بِعْ تِلْكَ.}",
+              "ʿAlī, ne vends pas cette voiture, vends celle-là."
+            ],
+            ["{ar|لَا تَغِبْ كَثِيرًا يَا حَامِدُ.}", "Ne t'absente pas beaucoup, Ḥāmid."],
+            [
+              "{ar|أَبِعْتَ سَيَّارَتَكَ يَا أَخِي؟} – {ar|لَا. لَمْ أَبِعْهَا.}",
+              "As-tu vendu ta voiture, mon frère ? – Non. Je ne l'ai pas vendue."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l27.practice-14#4",
+      "type": "fill_gap",
+      "sentence": "يَا عَلِيُّ، لَا {0} هٰذِهِ السَّيَّارَةَ.",
+      "fr": "ʿAlī, ne vends pas cette voiture.",
+      "gaps": [ { "answers": ["تَبِعْ"] } ],
+      "options": ["تَبِعْ", "تَبِيعُ", "تَبِيعِي"],
+      "explain": "Une interdiction à un homme : {ar|لَا تَبِعْ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-14#5",
+      "type": "question",
+      "prompt": { "fr": "Où écrit-on la hamza dans {ar|يَجِيءُ} et dans {ar|لَمْ يَجِئْ} ?" },
+      "choices": [
+        { "fr": "Après le {ar|ي} dans {ar|يَجِيءُ}, sur le {ar|ي} dans {ar|لَمْ يَجِئْ}" },
+        { "fr": "Sur le {ar|ي} dans les deux" },
+        { "fr": "Après le {ar|ي} dans les deux" }
+      ],
+      "answer": 0,
+      "explain": "C'est la remarque du professeur : {ar|يَجِيءُ} (hamza sur la ligne) et {ar|لَمْ يَجِئْ} (hamza sur un {ar|ي})."
+    },
+    {
+      "id": "medine-t2.l27.practice-14#6",
+      "type": "fill_gap",
+      "sentence": "أَيْنَ الْمُدِيرُ؟ لَمَّا {0}.",
+      "fr": "Où est le directeur ? – Il n'est pas encore venu.",
+      "gaps": [ { "answers": ["يَجِئْ"] } ],
+      "options": ["يَجِئْ", "يَجِيءُ", "جَاءَ"],
+      "explain": "{ar|لَمَّا} (« pas encore ») met le verbe au jussif : {ar|يَجِئْ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-14#7",
+      "type": "spot",
+      "instruction": "Touche le verbe creux raccourci.",
+      "words": ["لَا", "تَغِبْ", "كَثِيرًا", "يَا", "حَامِدُ."],
+      "answers": [1],
+      "fr": "Ne t'absente pas beaucoup, Ḥāmid.",
+      "explain": "{ar|تَغِبْ} : le jussif de {ar|تَغِيبُ}, le {ar|ي} est tombé."
+    },
+    {
+      "id": "medine-t2.l27.practice-14#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَبِيعُ",
+      "answers": ["لَا تَبِعْ"],
+      "fr": "Ne vends pas.",
+      "instruction": "Mets {ar|لَا} de l'interdiction devant ce verbe, à « tu » (un homme).",
+      "explain": "{ar|تَبِيعُ} → {ar|لَا تَبِعْ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-14#9",
+      "type": "order",
+      "fr": "ʿAlī, ne vends pas cette voiture, vends celle-là.",
+      "answers": [["يَا", "عَلِيُّ", "لَا", "تَبِعْ", "هٰذِهِ", "السَّيَّارَةَ", "بِعْ", "تِلْكَ"]],
+      "explain": "Deux ordres : l'interdiction {ar|لَا تَبِعْ} et l'ordre {ar|بِعْ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-14#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je ne l'ai pas vendue.",
+      "answers": ["لَمْ أَبِعْهَا."],
+      "explain": "{ar|لَمْ} + {ar|أَبِعْ} (« je ») + {ar|هَا} (« la »)."
+    },
+    {
+      "id": "medine-t2.l27.practice-14#11",
+      "type": "typing",
+      "ask": "audio",
+      "fr": "Il n'est pas encore venu.",
+      "answers": ["لَمَّا يَجِئْ."],
+      "explain": "{ar|لَمَّا} + le jussif {ar|يَجِئْ}."
+    }
+  ]
+}

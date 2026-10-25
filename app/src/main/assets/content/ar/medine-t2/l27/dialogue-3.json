@@ -1,0 +1,169 @@
+{
+  "id": "medine-t2.l27.dialogue-3",
+  "type": "dialogue",
+  "title": "Ādam s'endort en classe",
+  "icon": "bed",
+  "screens": [
+    {
+      "id": "medine-t2.l27.dialogue-3#1",
+      "type": "dialogue",
+      "title": "Ādam s'endort en classe",
+      "intro": "Ādam s'est endormi pendant le cours. Le professeur lui demande pourquoi. Puis Saʿīd propose de rendre visite au professeur. Écoute les verbes creux : {ar|قُمْ}, {ar|نِمْتُ}, {ar|لَمْ أَنَمْ}, {ar|زُرْنِي}.",
+      "speakers": {
+        "T": { "name": "Le professeur", "voice": "m1" },
+        "A": { "name": "Ādam", "voice": "m2" },
+        "S": { "name": "Saʿīd", "voice": "m2" },
+        "N": { "name": "Le récit", "voice": "m1" }
+      },
+      "lines": [
+        {
+          "speaker": "T",
+          "ar": "قُمْ يَا آدَمُ. أَتَنَامُ فِي الْفَصْلِ؟",
+          "fr": "Lève-toi, Ādam. Tu dors en classe ?"
+        },
+        {
+          "speaker": "A",
+          "ar": "أَنَا آسِفٌ يَا أُسْتَاذُ. غَلَبَنِي النَّوْمُ لِأَنَّنِي مَا نِمْتُ الْبَارِحَةَ.",
+          "fr": "Je suis désolé, professeur. Le sommeil m'a vaincu parce que je n'ai pas dormi hier soir."
+        },
+        { "speaker": "T", "ar": "لِمَ لَمْ تَنَمْ؟", "fr": "Pourquoi n'as-tu pas dormi ?" },
+        {
+          "speaker": "A",
+          "ar": "كَانَ بِي صُدَاعٌ شَدِيدٌ فَلَمْ أَنَمْ بِسَبَبِهِ.",
+          "fr": "J'avais un violent mal de tête, alors je n'ai pas dormi à cause de lui."
+        },
+        {
+          "speaker": "N",
+          "ar": "يَرِنُّ الْجَرَسُ فَيَقُومُ الْمُدَرِّسُ.",
+          "fr": "La sonnerie retentit, et le professeur se lève."
+        },
+        {
+          "speaker": "S",
+          "ar": "يَا أُسْتَاذُ، أَنَا أُرِيدُ أَنْ أَزُورَكَ الْيَوْمَ بَعْدَ صَلَاةِ الْعَصْرِ.",
+          "fr": "Professeur, je veux vous rendre visite aujourd'hui après la prière de l'après-midi."
+        },
+        {
+          "speaker": "T",
+          "ar": "زُرْنِي غَدًا، فَإِنِّي مَشْغُولٌ الْيَوْمَ.",
+          "fr": "Rends-moi visite demain, car je suis occupé aujourd'hui."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l27.dialogue-3#2",
+      "type": "tip",
+      "title": "Des verbes creux à repérer",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Dans le texte", "Sens", "Le verbe"],
+          "rows": [
+            ["{ar|قُمْ}", "lève-toi !", "l'impératif de {ar|قَامَ}"],
+            [
+              "{ar|أَتَنَامُ}",
+              "est-ce que tu dors ?",
+              "{ar|أَ} (la question) + le présent de {ar|نَامَ}, voyelle longue présente"
+            ],
+            ["{ar|نِمْتُ}", "j'ai dormi", "{ar|نَامَ} + {ar|تُ} (groupe de l'alif : kasra)"],
+            [
+              "{ar|لَمْ تَنَمْ}, {ar|لَمْ أَنَمْ}",
+              "tu n'as pas dormi, je n'ai pas dormi",
+              "jussif de {ar|تَنَامُ}, {ar|أَنَامُ} : l'alif tombe"
+            ],
+            ["{ar|فَيَقُومُ}", "et il se lève", "le présent de {ar|قَامَ} : la voyelle longue reste"],
+            [
+              "{ar|أَنْ أَزُورَكَ}",
+              "que je te rende visite",
+              "après {ar|أَنْ}, la fin prend une fatha : le {ar|و} reste ; {ar|كَ} : « te »"
+            ],
+            ["{ar|زُرْنِي}", "rends-moi visite", "l'impératif {ar|زُرْ} + {ar|نِي} (« moi »)"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|يَرِنُّ} est le présent de {ar|رَنَّ} (« sonner », chapitre 7). {ar|غَلَبَنِي النَّوْمُ} : mot à mot « le sommeil m'a vaincu »."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l27.dialogue-3#3",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi Ādam s'est-il endormi en classe ?" },
+      "choices": [
+        { "fr": "Il n'avait pas dormi la nuit précédente" },
+        { "fr": "Il était malade depuis une semaine" },
+        { "fr": "Le cours était trop long" }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t2.l27.dialogue-3#1" }
+    },
+    {
+      "id": "medine-t2.l27.dialogue-3#4",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi Ādam n'avait-il pas dormi ?" },
+      "choices": [
+        { "fr": "Il avait un violent mal de tête" },
+        { "fr": "Il avait fait la prière toute la nuit" },
+        { "fr": "Il avait peur" }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t2.l27.dialogue-3#1" }
+    },
+    {
+      "id": "medine-t2.l27.dialogue-3#5",
+      "type": "spot",
+      "instruction": "Touche l'impératif.",
+      "words": ["زُرْنِي", "غَدًا،", "فَإِنِّي", "مَشْغُولٌ", "الْيَوْمَ."],
+      "answers": [0],
+      "fr": "Rends-moi visite demain, car je suis occupé aujourd'hui.",
+      "explain": "{ar|زُرْنِي} : l'ordre {ar|زُرْ} + {ar|نِي} (« moi »)."
+    },
+    {
+      "id": "medine-t2.l27.dialogue-3#6",
+      "type": "question",
+      "prompt": { "fr": "Que se passe-t-il quand la sonnerie retentit ?" },
+      "choices": [ { "fr": "Le professeur se lève" }, { "fr": "Les élèves sortent en courant" }, { "fr": "Ādam se réveille" } ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t2.l27.dialogue-3#1" },
+      "explain": "{ar|يَرِنُّ الْجَرَسُ فَيَقُومُ الْمُدَرِّسُ}."
+    },
+    {
+      "id": "medine-t2.l27.dialogue-3#7",
+      "type": "question",
+      "prompt": { "fr": "Que répond le professeur à Saʿīd ?" },
+      "choices": [
+        { "fr": "De venir demain, car il est occupé aujourd'hui" },
+        { "fr": "De venir aujourd'hui après la prière" },
+        { "fr": "De revenir la semaine prochaine" }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t2.l27.dialogue-3#1" },
+      "explain": "{ar|زُرْنِي غَدًا، فَإِنِّي مَشْغُولٌ الْيَوْمَ}."
+    },
+    {
+      "id": "medine-t2.l27.dialogue-3#8",
+      "type": "order",
+      "fr": "Rends-moi visite demain.",
+      "answers": [["زُرْنِي", "غَدًا"]],
+      "punctuation": ".",
+      "explain": "L'impératif {ar|زُرْنِي} + {ar|غَدًا}."
+    },
+    {
+      "id": "medine-t2.l27.dialogue-3#9",
+      "type": "typing",
+      "ask": "audio",
+      "fr": "Pourquoi n'as-tu pas dormi ?",
+      "answers": ["لِمَ لَمْ تَنَمْ؟"],
+      "explain": "{ar|لِمَ} + {ar|لَمْ} + le jussif {ar|تَنَمْ}."
+    },
+    {
+      "id": "medine-t2.l27.dialogue-3#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je n'ai pas dormi hier soir.",
+      "answers": ["مَا نِمْتُ الْبَارِحَةَ.", "أَنَا مَا نِمْتُ الْبَارِحَةَ.", "لَمْ أَنَمِ الْبَارِحَةَ."],
+      "explain": "{ar|مَا} + le passé {ar|نِمْتُ} : une négation du passé (chapitre 4)."
+    }
+  ]
+}

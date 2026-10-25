@@ -1,0 +1,86 @@
+{
+  "id": "medine-t2.l27.vocab-6",
+  "type": "vocabulary",
+  "title": "Le lion, le train et le primeur",
+  "icon": "tree",
+  "screens": [
+    { "id": "medine-t2.l27.vocab-6#1", "type": "present", "item": "w:asad" },
+    { "id": "medine-t2.l27.vocab-6#2", "type": "present", "item": "w:gaba" },
+    {
+      "id": "medine-t2.l27.vocab-6#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:asad",
+      "distractors": ["w:gaba", "w:kalb"]
+    },
+    { "id": "medine-t2.l27.vocab-6#4", "type": "present", "item": "w:qitar" },
+    { "id": "medine-t2.l27.vocab-6#5", "type": "present", "item": "w:fakihani" },
+    {
+      "id": "medine-t2.l27.vocab-6#6",
+      "type": "tip",
+      "title": "Des pluriels à connaître",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Singulier", "Pluriel"],
+          "rows": [
+            ["{ar|أَسَدٌ} (un lion)", "{ar|أُسُودٌ} (des lions)"],
+            ["{ar|غَابَةٌ} (une forêt)", "{ar|غَابَاتٌ} (des forêts)"],
+            ["{ar|قِطَارٌ} (un train)", "{ar|قِطَارَاتٌ} (des trains)"],
+            ["{ar|فَاكِهَانِيٌّ} (un primeur)", "{ar|فَاكِهَانِيُّونَ} (des primeurs)"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur donne aussi {ar|أُسُدٌ} comme pluriel de {ar|أَسَدٌ}. {ar|غَابَاتٌ} et {ar|قِطَارَاتٌ} sont des pluriels réguliers en {ar|◌َاتٌ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l27.vocab-6#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:asad", "w:gaba", "w:qitar", "w:fakihani"]
+    },
+    {
+      "id": "medine-t2.l27.vocab-6#8",
+      "type": "match",
+      "mode": "sing-plur",
+      "items": ["w:asad", "w:gaba", "w:qitar", "w:fakihani"]
+    },
+    {
+      "id": "medine-t2.l27.vocab-6#9",
+      "type": "fill_gap",
+      "sentence": "يَعِيشُ الْأَسَدُ فِي {0}.",
+      "fr": "Le lion vit dans la forêt.",
+      "gaps": [ { "answers": ["الْغَابَةِ"] } ],
+      "options": ["الْغَابَةِ", "الْقِطَارِ", "الْفَاكِهَانِيِّ"],
+      "explain": "Le lion vit dans la forêt : {ar|الْغَابَةِ}, au génitif après {ar|فِي}."
+    },
+    {
+      "id": "medine-t2.l27.vocab-6#10",
+      "type": "fill_gap",
+      "sentence": "{0} يَبِيعُ الْفَوَاكِهَ.",
+      "fr": "Le primeur vend les fruits.",
+      "gaps": [ { "answers": ["الْفَاكِهَانِيُّ"] } ],
+      "options": ["الْفَاكِهَانِيُّ", "الْقِطَارُ", "الْأَسَدُ"],
+      "explain": "Celui qui vend les fruits est le primeur : {ar|الْفَاكِهَانِيُّ}."
+    },
+    { "id": "medine-t2.l27.vocab-6#11", "type": "build", "item": "w:qitar", "extra": ["ت"] },
+    {
+      "id": "medine-t2.l27.vocab-6#12",
+      "type": "memory",
+      "mode": "ar-fr",
+      "items": ["w:asad", "w:gaba", "w:qitar", "w:fakihani"]
+    },
+    {
+      "id": "medine-t2.l27.vocab-6#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le lion vit dans la forêt.",
+      "answers": ["يَعِيشُ الْأَسَدُ فِي الْغَابَةِ.", "الْأَسَدُ يَعِيشُ فِي الْغَابَةِ."],
+      "explain": "{ar|يَعِيشُ} : le présent de {ar|عَاشَ}."
+    }
+  ]
+}

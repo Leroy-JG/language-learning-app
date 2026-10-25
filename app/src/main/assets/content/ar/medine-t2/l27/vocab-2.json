@@ -1,0 +1,83 @@
+{
+  "id": "medine-t2.l27.vocab-2",
+  "type": "vocabulary",
+  "title": "Jeûner, faire le tour, se repentir",
+  "icon": "mosque",
+  "screens": [
+    { "id": "medine-t2.l27.vocab-2#1", "type": "present", "item": "w:sama-2" },
+    { "id": "medine-t2.l27.vocab-2#2", "type": "present", "item": "w:tafa" },
+    {
+      "id": "medine-t2.l27.vocab-2#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:tafa",
+      "distractors": ["w:sama-2", "w:zara"]
+    },
+    { "id": "medine-t2.l27.vocab-2#4", "type": "present", "item": "w:taba" },
+    {
+      "id": "medine-t2.l27.vocab-2#5",
+      "type": "tip",
+      "title": "Le {ar|و} se montre au présent",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ces trois verbes sont du **groupe du {ar|و}** : au passé, un alif cache le {ar|و} ; au présent, le {ar|و} apparaît, avec une damma sur la lettre qui le précède."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "صَامَ", "fr": "il a jeûné" },
+              "to": { "ar": "يَصُومُ", "fr": "il jeûne" },
+              "label": "le {ar|و} se montre"
+            },
+            {
+              "from": { "ar": "طَافَ", "fr": "il a fait le tour" },
+              "to": { "ar": "يَطُوفُ", "fr": "il fait le tour" },
+              "label": "le {ar|و} se montre"
+            },
+            {
+              "from": { "ar": "تَابَ", "fr": "il s'est repenti" },
+              "to": { "ar": "يَتُوبُ", "fr": "il se repent" },
+              "label": "le {ar|و} se montre"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l27.vocab-2#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:sama-2", "w:tafa", "w:taba", "w:zara"]
+    },
+    {
+      "id": "medine-t2.l27.vocab-2#7",
+      "type": "fill_gap",
+      "sentence": "{0} الرَّجُلُ بِالْكَعْبَةِ.",
+      "fr": "L'homme a fait le tour de la Kaaba.",
+      "gaps": [ { "answers": ["طَافَ"] } ],
+      "options": ["طَافَ", "صَامَ", "تَابَ"],
+      "explain": "{ar|طَافَ} se construit avec {ar|بِ} : {ar|طَافَ بِالْكَعْبَةِ}."
+    },
+    {
+      "id": "medine-t2.l27.vocab-2#8",
+      "type": "fill_gap",
+      "sentence": "{0} الرَّجُلُ إِلَى اللَّهِ.",
+      "fr": "L'homme s'est repenti auprès d'Allah.",
+      "gaps": [ { "answers": ["تَابَ"] } ],
+      "options": ["تَابَ", "صَامَ", "طَافَ"],
+      "explain": "« Se repentir auprès d'Allah » : {ar|تَابَ إِلَى اللَّهِ}."
+    },
+    { "id": "medine-t2.l27.vocab-2#9", "type": "build", "item": "w:tafa", "extra": ["ظ"] },
+    { "id": "medine-t2.l27.vocab-2#10", "type": "build", "item": "w:taba", "extra": ["ث"] },
+    {
+      "id": "medine-t2.l27.vocab-2#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd a jeûné hier.",
+      "answers": ["صَامَ زَيْدٌ أَمْسِ.", "صَامَ زَيْدٌ الْبَارِحَةَ.", "زَيْدٌ صَامَ أَمْسِ.", "زَيْدٌ صَامَ الْبَارِحَةَ."],
+      "explain": "{ar|صَامَ} + {ar|زَيْدٌ} + {ar|أَمْسِ} (ou {ar|الْبَارِحَةَ}) : « hier »."
+    }
+  ]
+}

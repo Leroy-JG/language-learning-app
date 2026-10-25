@@ -1,0 +1,175 @@
+{
+  "id": "medine-t2.l27.grammar-3",
+  "type": "grammar",
+  "title": "Au présent",
+  "icon": "speech",
+  "screens": [
+    {
+      "id": "medine-t2.l27.grammar-3#1",
+      "type": "tip",
+      "title": "Le présent : trois verbes à toutes les personnes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au présent, la voyelle longue ({ar|و}, {ar|ي}, alif) **reste** presque partout : les lettres et les terminaisons sont celles de tous les autres verbes (chapitre 11)."
+        },
+        {
+          "type": "table",
+          "header": ["Pronom", "{ar|يَقُولُ}", "{ar|يَبِيعُ}", "{ar|يَنَامُ}"],
+          "rows": [
+            ["{ar|أَنَا}", "{ar|أَقُولُ}", "{ar|أَبِيعُ}", "{ar|أَنَامُ}"],
+            ["{ar|نَحْنُ}", "{ar|نَقُولُ}", "{ar|نَبِيعُ}", "{ar|نَنَامُ}"],
+            ["{ar|أَنْتَ}", "{ar|تَقُولُ}", "{ar|تَبِيعُ}", "{ar|تَنَامُ}"],
+            ["{ar|أَنْتِ}", "{ar|تَقُولِينَ}", "{ar|تَبِيعِينَ}", "{ar|تَنَامِينَ}"],
+            ["{ar|أَنْتُمَا}", "{ar|تَقُولَانِ}", "{ar|تَبِيعَانِ}", "{ar|تَنَامَانِ}"],
+            ["{ar|أَنْتُمْ}", "{ar|تَقُولُونَ}", "{ar|تَبِيعُونَ}", "{ar|تَنَامُونَ}"],
+            ["{ar|أَنْتُنَّ}", "{ar|تَقُلْنَ}", "{ar|تَبِعْنَ}", "{ar|تَنَمْنَ}"],
+            ["{ar|هُوَ}", "{ar|يَقُولُ}", "{ar|يَبِيعُ}", "{ar|يَنَامُ}"],
+            ["{ar|هِيَ}", "{ar|تَقُولُ}", "{ar|تَبِيعُ}", "{ar|تَنَامُ}"],
+            ["{ar|هُمَا}", "{ar|يَقُولَانِ}", "{ar|يَبِيعَانِ}", "{ar|يَنَامَانِ}"],
+            ["{ar|هُمْ}", "{ar|يَقُولُونَ}", "{ar|يَبِيعُونَ}", "{ar|يَنَامُونَ}"],
+            ["{ar|هُنَّ}", "{ar|يَقُلْنَ}", "{ar|يَبِعْنَ}", "{ar|يَنَمْنَ}"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Une seule exception : avec les **féminins pluriels** ({ar|أَنْتُنَّ} et {ar|هُنَّ}), la voyelle longue tombe."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l27.grammar-3#2",
+      "type": "tip",
+      "title": "Au féminin pluriel : la voyelle longue tombe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Devant {ar|نَ}, la dernière lettre du verbe devient sākina : la voyelle longue tombe, comme au passé."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "يَقُولُ", "fr": "il dit" },
+              "to": { "ar": "يَقُلْنَ", "fr": "elles disent" },
+              "label": "le {ar|و} tombe"
+            },
+            {
+              "from": { "ar": "يَبِيعُ", "fr": "il vend" },
+              "to": { "ar": "يَبِعْنَ", "fr": "elles vendent" },
+              "label": "le {ar|ي} tombe"
+            },
+            {
+              "from": { "ar": "يَنَامُ", "fr": "il dort" },
+              "to": { "ar": "يَنَمْنَ", "fr": "elles dorment" },
+              "label": "l'alif tombe"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Pour {ar|قَالَ}, la lettre qui tombe est le {ar|و} : tu retrouves {ar|قُلْ} (comme dans {ar|قُلْنَ}). Tu verras la même forme à l'impératif."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l27.grammar-3#3",
+      "type": "sort",
+      "categories": [ { "fr": "elle reste" }, { "fr": "elle tombe" } ],
+      "cards": [
+        { "ar": "يَقُولُونَ", "category": 0 },
+        { "ar": "يَقُلْنَ", "category": 1 },
+        { "ar": "تَقُولِينَ", "category": 0 },
+        { "ar": "تَقُلْنَ", "category": 1 },
+        { "ar": "أَقُولُ", "category": 0 },
+        { "ar": "يَبِعْنَ", "category": 1 },
+        { "ar": "يَبِيعُونَ", "category": 0 }
+      ],
+      "instruction": "La voyelle longue reste-t-elle ?",
+      "explain": "La voyelle longue tombe seulement avec {ar|نَ} du féminin pluriel ({ar|يَقُلْنَ}, {ar|تَقُلْنَ}, {ar|يَبِعْنَ}). Partout ailleurs, elle reste."
+    },
+    {
+      "id": "medine-t2.l27.grammar-3#4",
+      "type": "tip",
+      "title": "Avec {ar|لَنْ} et {ar|أَنْ}, rien ne tombe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Après {ar|لَنْ}, {ar|أَنْ} ou {ar|لِ}, le verbe est à l'accusatif : sa dernière lettre prend une fatha. Elle n'est donc pas sākina, et la voyelle longue **reste**."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "يَقُولُ", "fr": "il dit" },
+              "to": { "ar": "لَنْ يَقُولَ", "fr": "il ne dira pas" },
+              "label": "la voyelle longue reste"
+            },
+            {
+              "from": { "ar": "يَبِيعُ", "fr": "il vend" },
+              "to": { "ar": "أَنْ يَبِيعَ", "fr": "qu'il vende" },
+              "label": "la voyelle longue reste"
+            },
+            {
+              "from": { "ar": "أَنَامُ", "fr": "je dors" },
+              "to": { "ar": "لَنْ أَنَامَ", "fr": "je ne dormirai pas" },
+              "label": "la voyelle longue reste"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l27.grammar-3#5",
+      "type": "fill_gap",
+      "sentence": "الْبَنَاتُ {0} كُلَّ يَوْمٍ فِي السَّاعَةِ الْعَاشِرَةِ.",
+      "fr": "Les filles dorment chaque jour à dix heures.",
+      "gaps": [ { "answers": ["يَنَمْنَ"] } ],
+      "options": ["يَنَمْنَ", "يَنَامُونَ", "يَنَامُ"],
+      "explain": "{ar|الْبَنَاتُ} : « elles » → {ar|يَنَمْنَ}. {ar|يَنَامُونَ} serait « ils »."
+    },
+    {
+      "id": "medine-t2.l27.grammar-3#6",
+      "type": "fill_gap",
+      "sentence": "مَاذَا {0} يَا أُمِّي؟",
+      "fr": "Que dis-tu, maman ?",
+      "gaps": [ { "answers": ["تَقُولِينَ"] } ],
+      "options": ["تَقُولِينَ", "تَقُولُونَ", "تَقُلْنَ"],
+      "explain": "On parle à une femme ({ar|يَا أُمِّي}) : {ar|تَقُولِينَ}. {ar|تَقُولُونَ} s'adresse à plusieurs hommes ; {ar|تَقُلْنَ}, à plusieurs femmes."
+    },
+    {
+      "id": "medine-t2.l27.grammar-3#7",
+      "type": "question",
+      "prompt": { "fr": "Que devient {ar|تَبِيعُ} avec {ar|أَنْتُنَّ} (« vous », plusieurs femmes) ?" },
+      "choices": [ { "ar": "تَبِعْنَ" }, { "ar": "تَبِيعْنَ" }, { "ar": "تَبِيعُونَ" } ],
+      "answer": 0,
+      "explain": "Devant {ar|نَ}, le {ar|ي} tombe : {ar|تَبِعْنَ}. {ar|تَبِيعُونَ} est le masculin pluriel."
+    },
+    {
+      "id": "medine-t2.l27.grammar-3#8",
+      "type": "spot",
+      "instruction": "Touche le verbe qui a perdu sa voyelle longue.",
+      "words": ["الْبَنَاتُ", "يَنَمْنَ", "وَالْأَوْلَادُ", "يَنَامُونَ."],
+      "answers": [1],
+      "fr": "Les filles dorment, et les garçons dorment.",
+      "explain": "{ar|يَنَمْنَ} : le féminin pluriel, l'alif est tombé. Dans {ar|يَنَامُونَ}, l'alif reste."
+    },
+    {
+      "id": "medine-t2.l27.grammar-3#9",
+      "type": "order",
+      "fr": "Les filles vendent le sucre.",
+      "answers": [["الْبَنَاتُ", "يَبِعْنَ", "السُّكَّرَ"]],
+      "punctuation": ".",
+      "explain": "{ar|يَبِعْنَ} : le présent de {ar|بَاعَ} avec {ar|نَ} (« elles »)."
+    },
+    {
+      "id": "medine-t2.l27.grammar-3#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Que dites-vous, les filles ?",
+      "answers": ["مَاذَا تَقُلْنَ يَا بَنَاتُ؟", "يَا بَنَاتُ مَاذَا تَقُلْنَ؟"],
+      "explain": "{ar|تَقُلْنَ} : {ar|تَقُولُ} avec {ar|أَنْتُنَّ}, le {ar|و} est tombé."
+    }
+  ]
+}

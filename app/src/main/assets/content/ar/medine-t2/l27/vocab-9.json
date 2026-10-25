@@ -1,0 +1,59 @@
+{
+  "id": "medine-t2.l27.vocab-9",
+  "type": "vocabulary",
+  "title": "Certes, où, comme il convient",
+  "icon": "speech",
+  "screens": [
+    { "id": "medine-t2.l27.vocab-9#1", "type": "present", "item": "w:haythu" },
+    { "id": "medine-t2.l27.vocab-9#2", "type": "present", "item": "w:laqad" },
+    {
+      "id": "medine-t2.l27.vocab-9#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:haythu",
+      "distractors": ["w:laqad", "w:mata"]
+    },
+    { "id": "medine-t2.l27.vocab-9#4", "type": "present", "item": "p:laqad-faaltu" },
+    { "id": "medine-t2.l27.vocab-9#5", "type": "present", "item": "p:yanbaghi-an" },
+    {
+      "id": "medine-t2.l27.vocab-9#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:haythu", "w:laqad", "w:inbagha", "w:mashghul"]
+    },
+    { "id": "medine-t2.l27.vocab-9#7", "type": "present", "item": "p:kama-yanbaghi" },
+    { "id": "medine-t2.l27.vocab-9#8", "type": "present", "item": "p:mashghul-bil-amal" },
+    {
+      "id": "medine-t2.l27.vocab-9#9",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["p:laqad-faaltu", "p:yanbaghi-an", "p:kama-yanbaghi", "p:mashghul-bil-amal"]
+    },
+    {
+      "id": "medine-t2.l27.vocab-9#10",
+      "type": "fill_gap",
+      "sentence": "اِجْلِسْ {0} تُرِيدُ.",
+      "fr": "Assieds-toi où tu veux.",
+      "gaps": [ { "answers": ["حَيْثُ"] } ],
+      "options": ["حَيْثُ", "لَقَدْ", "مَتَى"],
+      "explain": "« Là où » : {ar|حَيْثُ}."
+    },
+    {
+      "id": "medine-t2.l27.vocab-9#11",
+      "type": "fill_gap",
+      "sentence": "{0} جَاءَ زَيْدٌ.",
+      "fr": "Certes, Zayd est venu.",
+      "gaps": [ { "answers": ["لَقَدْ"] } ],
+      "options": ["لَقَدْ", "حَيْثُ", "لَنْ"],
+      "explain": "{ar|لَقَدْ} devant un verbe au passé : « certes ». {ar|لَنْ} ne s'emploie qu'avec un présent."
+    },
+    {
+      "id": "medine-t2.l27.vocab-9#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Certes, Zayd est venu.",
+      "answers": ["لَقَدْ جَاءَ زَيْدٌ."],
+      "explain": "{ar|لَقَدْ} + le verbe au passé + le sujet."
+    }
+  ]
+}

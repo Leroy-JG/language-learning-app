@@ -1,0 +1,147 @@
+{
+  "id": "medine-t2.l27.practice-1",
+  "type": "grammar",
+  "title": "Exercice 1 : questions sur le texte",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t2.l27.practice-1#1",
+      "type": "tip",
+      "title": "Exercice 1 : les questions du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre pose quatre questions sur le texte. Voici les questions, ce qu'elles veulent dire, et les réponses."
+        },
+        {
+          "type": "table",
+          "header": ["Question", "Sens", "Réponse"],
+          "rows": [
+            [
+              "{ar|كَمْ أُسْبُوعًا غَابَ عَدْنَانُ؟}",
+              "Combien de semaines ʿAdnān a-t-il été absent ?",
+              "deux semaines : {ar|غَابَ أُسْبُوعَيْنِ}"
+            ],
+            [
+              "{ar|لِمَ كَانَ عَدْنَانُ غَائِبًا؟}",
+              "Pourquoi ʿAdnān était-il absent ?",
+              "il était malade : {ar|كَانَ مَرِيضًا}"
+            ],
+            [
+              "{ar|كَمْ يَوْمًا غَابَ عُثْمَانُ فِي الْأُسْبُوعَيْنِ؟}",
+              "Combien de jours ʿUthmān a-t-il été absent pendant les deux semaines (d'après le professeur) ?",
+              "cinq jours : {ar|غَابَ خَمْسَةَ أَيَّامٍ}"
+            ],
+            [
+              "{ar|لِمَ لَمْ يَنَمْ آدَمُ؟}",
+              "Pourquoi Ādam n'a-t-il pas dormi ?",
+              "il avait mal à la tête : {ar|كَانَ بِهِ صُدَاعٌ شَدِيدٌ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le livre écrit la 3ᵉ question avec {ar|لَا} (« {ar|لَا الْأُسْبُوعَيْنِ} ») ; l'app la lit comme « pendant les deux semaines » ({ar|فِي الْأُسْبُوعَيْنِ}), car le professeur parle de deux jours cette semaine et de trois jours la semaine dernière."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l27.practice-1#2",
+      "type": "question",
+      "prompt": { "fr": "Combien de semaines ʿAdnān a-t-il été absent ?" },
+      "choices": [ { "ar": "غَابَ أُسْبُوعَيْنِ." }, { "ar": "غَابَ يَوْمَيْنِ." }, { "ar": "غَابَ أُسْبُوعًا وَاحِدًا." } ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t2.l27.dialogue-2#1" },
+      "explain": "Le professeur dit : {ar|غِبْتَ أُسْبُوعَيْنِ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-1#3",
+      "type": "typing",
+      "ask": "question",
+      "question": "كَمْ أُسْبُوعًا غَابَ عَدْنَانُ؟",
+      "answers": ["غَابَ أُسْبُوعَيْنِ.", "غَابَ عَدْنَانُ أُسْبُوعَيْنِ.", "أُسْبُوعَيْنِ."],
+      "fr": "Combien de semaines ʿAdnān a-t-il été absent ?",
+      "instruction": "Réponds en arabe : « Il a été absent deux semaines. »",
+      "explain": "{ar|أُسْبُوعَيْنِ} : le duel de {ar|أُسْبُوعٌ}, à l'accusatif (la durée)."
+    },
+    {
+      "id": "medine-t2.l27.practice-1#4",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi ʿAdnān était-il absent ?" },
+      "choices": [
+        { "fr": "Il était malade, à l'hôpital" },
+        { "fr": "Il était en voyage à Djeddah" },
+        { "fr": "Il avait peur du professeur" }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t2.l27.dialogue-2#1" }
+    },
+    {
+      "id": "medine-t2.l27.practice-1#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "لِمَ كَانَ عَدْنَانُ غَائِبًا؟",
+      "answers": [
+        "لِأَنَّهُ كَانَ مَرِيضًا.",
+        "كَانَ مَرِيضًا.",
+        "لِأَنَّهُ كَانَ فِي الْمُسْتَشْفَى.",
+        "كَانَ فِي الْمُسْتَشْفَى.",
+        "لِأَنَّهُ كَانَ مَرِيضًا فِي الْمُسْتَشْفَى.",
+        "كَانَ مَرِيضًا فِي الْمُسْتَشْفَى."
+      ],
+      "fr": "Pourquoi ʿAdnān était-il absent ?",
+      "instruction": "Réponds en arabe : « Parce qu'il était malade. »",
+      "explain": "{ar|كَانَ} + {ar|مَرِيضًا} : le prédicat de {ar|كَانَ} est à l'accusatif."
+    },
+    {
+      "id": "medine-t2.l27.practice-1#6",
+      "type": "true_false",
+      "statement": { "fr": "ʿAdnān a été absent trois semaines." },
+      "answer": false,
+      "context": { "dialogue": "medine-t2.l27.dialogue-2#1" },
+      "explain": "Faux : {ar|غِبْتَ أُسْبُوعَيْنِ}, deux semaines."
+    },
+    {
+      "id": "medine-t2.l27.practice-1#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "كَمْ يَوْمًا غَابَ عُثْمَانُ فِي الْأُسْبُوعَيْنِ؟",
+      "answers": ["غَابَ خَمْسَةَ أَيَّامٍ.", "غَابَ عُثْمَانُ خَمْسَةَ أَيَّامٍ.", "خَمْسَةَ أَيَّامٍ."],
+      "fr": "Combien de jours ʿUthmān a-t-il été absent pendant les deux semaines ?",
+      "instruction": "D'après le professeur, réponds en arabe : « Il a été absent cinq jours. »",
+      "explain": "Deux jours cette semaine et trois jours la semaine dernière : cinq jours, {ar|خَمْسَةَ أَيَّامٍ} (de 3 à 10, le nombre est suivi du pluriel au génitif)."
+    },
+    {
+      "id": "medine-t2.l27.practice-1#8",
+      "type": "order",
+      "fr": "Il était à l'hôpital.",
+      "answers": [["كَانَ", "فِي", "الْمُسْتَشْفَى"]],
+      "punctuation": ".",
+      "explain": "{ar|كَانَ} + {ar|فِي الْمُسْتَشْفَى}."
+    },
+    {
+      "id": "medine-t2.l27.practice-1#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "لِمَ لَمْ يَنَمْ آدَمُ؟",
+      "answers": [
+        "كَانَ بِهِ صُدَاعٌ شَدِيدٌ.",
+        "لِأَنَّهُ كَانَ بِهِ صُدَاعٌ شَدِيدٌ.",
+        "كَانَ بِهِ صُدَاعٌ.",
+        "لِأَنَّهُ كَانَ بِهِ صُدَاعٌ."
+      ],
+      "fr": "Pourquoi Ādam n'a-t-il pas dormi ?",
+      "instruction": "Réponds en arabe : « Il avait un violent mal de tête. »",
+      "explain": "{ar|بِهِ} : « en lui » ; {ar|كَانَ بِهِ صُدَاعٌ} : « il avait mal à la tête »."
+    },
+    {
+      "id": "medine-t2.l27.practice-1#10",
+      "type": "typing",
+      "ask": "audio",
+      "fr": "Ādam n'a pas dormi à cause du mal de tête.",
+      "answers": ["لَمْ يَنَمْ آدَمُ بِسَبَبِ الصُّدَاعِ."],
+      "explain": "{ar|لَمْ يَنَمْ} + {ar|بِسَبَبِ} (« à cause de ») + {ar|الصُّدَاعِ}."
+    }
+  ]
+}

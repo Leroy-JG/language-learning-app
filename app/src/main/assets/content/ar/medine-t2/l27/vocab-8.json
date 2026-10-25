@@ -1,0 +1,79 @@
+{
+  "id": "medine-t2.l27.vocab-8",
+  "type": "vocabulary",
+  "title": "La santé et le travail",
+  "icon": "doctor",
+  "screens": [
+    { "id": "medine-t2.l27.vocab-8#1", "type": "present", "item": "w:kamil" },
+    { "id": "medine-t2.l27.vocab-8#2", "type": "present", "item": "w:shifaa" },
+    {
+      "id": "medine-t2.l27.vocab-8#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:kamil",
+      "distractors": ["w:shifaa", "w:marid"]
+    },
+    { "id": "medine-t2.l27.vocab-8#4", "type": "present", "item": "w:suda" },
+    { "id": "medine-t2.l27.vocab-8#5", "type": "present", "item": "w:mashghul" },
+    {
+      "id": "medine-t2.l27.vocab-8#6",
+      "type": "tip",
+      "title": "Dire qu'on a mal, qu'on est occupé",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Arabe", "Sens"],
+          "rows": [
+            ["{ar|بِي صُدَاعٌ}", "j'ai mal à la tête"],
+            ["{ar|أَنَا مَشْغُولٌ بِالْعَمَلِ}", "je suis occupé par le travail"],
+            ["{ar|شَفَاكَ اللَّهُ شِفَاءً كَامِلًا}", "qu'Allah te guérisse complètement (une guérison complète)"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|كَامِلًا} décrit {ar|شِفَاءً} : l'adjectif suit son nom et prend le même cas (ici l'accusatif)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l27.vocab-8#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:kamil", "w:shifaa", "w:suda", "w:mashghul"]
+    },
+    {
+      "id": "medine-t2.l27.vocab-8#8",
+      "type": "fill_gap",
+      "sentence": "بِي {0} شَدِيدٌ.",
+      "fr": "J'ai un fort mal de tête.",
+      "gaps": [ { "answers": ["صُدَاعٌ"] } ],
+      "options": ["صُدَاعٌ", "شِفَاءٌ", "قَبْرٌ"],
+      "explain": "{ar|بِي صُدَاعٌ} : « j'ai mal à la tête »."
+    },
+    {
+      "id": "medine-t2.l27.vocab-8#9",
+      "type": "fill_gap",
+      "sentence": "أَنَا {0} الْآنَ.",
+      "fr": "Je suis occupé en ce moment.",
+      "gaps": [ { "answers": ["مَشْغُولٌ"] } ],
+      "options": ["مَشْغُولٌ", "صُدَاعٌ", "شِفَاءٌ"],
+      "explain": "« Occupé » : {ar|مَشْغُولٌ}."
+    },
+    { "id": "medine-t2.l27.vocab-8#10", "type": "build", "item": "w:suda", "extra": ["س"] },
+    { "id": "medine-t2.l27.vocab-8#11", "type": "build", "item": "w:mashghul", "extra": ["ع"] },
+    {
+      "id": "medine-t2.l27.vocab-8#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je suis occupé aujourd'hui.",
+      "answers": [
+        "أَنَا مَشْغُولٌ الْيَوْمَ.",
+        "مَشْغُولٌ الْيَوْمَ.",
+        "أَنَا الْيَوْمَ مَشْغُولٌ.",
+        "الْيَوْمَ أَنَا مَشْغُولٌ."
+      ],
+      "explain": "{ar|أَنَا مَشْغُولٌ} + {ar|الْيَوْمَ}."
+    }
+  ]
+}

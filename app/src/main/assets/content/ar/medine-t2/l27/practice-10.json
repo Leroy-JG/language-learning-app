@@ -1,0 +1,138 @@
+{
+  "id": "medine-t2.l27.practice-10",
+  "type": "grammar",
+  "title": "Exercice 14 : l'impératif en phrases",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t2.l27.practice-10#1",
+      "type": "tip",
+      "title": "Exercice 14 : lis les neuf phrases",
+      "blocks": [
+        { "type": "paragraph", "text": "Neuf phrases où le verbe creux est à l'impératif." },
+        {
+          "type": "table",
+          "header": ["Phrase", "Sens"],
+          "rows": [
+            ["{ar|زُرْنِي غَدًا يَا مَحْمُودُ.}", "Rends-moi visite demain, Maḥmūd."],
+            ["{ar|عُدْ بَعْدَ سَاعَةٍ.}", "Reviens dans une heure."],
+            ["{ar|قُمْ مِنْ هُنَا وَاجْلِسْ هُنَاكَ.}", "Lève-toi d'ici et assieds-toi là-bas."],
+            ["{ar|صُمْ غَدًا.}", "Jeûne demain."],
+            ["{ar|ذُقْ هٰذَا الطَّعَامَ يَا أَخِي.}", "Goûte ce plat, mon frère."],
+            ["{ar|تُبْ إِلَى اللَّهِ أَيُّهَا الْمُسْلِمُ.}", "Repens-toi auprès d'Allah, ô musulman."],
+            [
+              "{ar|هُوَ لَا يَفْهَمُ الْعَرَبِيَّةَ. قُلْ لَهُ هٰذَا الْكَلَامَ بِلُغَتِهِ.}",
+              "Il ne comprend pas l'arabe. Dis-lui ces paroles dans sa langue."
+            ],
+            ["{ar|طُفْ بِالْكَعْبَةِ.}", "Fais le tour de la Kaaba."],
+            [
+              "{ar|قَالَ اللَّهُ تَعَالَى لِرَسُولِهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: قُلْ لِلَّهِ الْمَشْرِقُ وَالْمَغْرِبُ}",
+              "Allah le Très-Haut a dit à Son Messager, que la prière et la paix d'Allah soient sur lui : « Dis : À Allah appartiennent l'Orient et l'Occident » (sourate al-Baqara, 2 : 142)."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "On ne dit pas {ar|يَا الْمُسْلِمُ} : pour appeler quelqu'un avec un nom qui porte l'article, on dit {ar|يَا أَيُّهَا الْمُسْلِمُ} (« ô musulman ! »). Ici, {ar|يَا} est omis. Au féminin : {ar|أَيَّتُهَا الْمُسْلِمَةُ}. Tu le reverras plus tard, c'est ici un simple aperçu."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l27.practice-10#2",
+      "type": "question",
+      "prompt": { "fr": "Qu'ordonne-t-on à Maḥmūd, dans la première phrase ?" },
+      "choices": [ { "fr": "De rendre visite demain" }, { "fr": "De rester à la maison" }, { "fr": "De goûter le plat" } ],
+      "answer": 0,
+      "explain": "{ar|زُرْنِي غَدًا} : « rends-moi visite demain »."
+    },
+    {
+      "id": "medine-t2.l27.practice-10#3",
+      "type": "fill_gap",
+      "sentence": "{0} بَعْدَ سَاعَةٍ.",
+      "fr": "Reviens dans une heure.",
+      "gaps": [ { "answers": ["عُدْ"] } ],
+      "options": ["عُدْ", "عَادَ", "يَعُودُ"],
+      "explain": "Un ordre : l'impératif {ar|عُدْ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-10#4",
+      "type": "fill_gap",
+      "sentence": "قُمْ مِنْ هُنَا {0} هُنَاكَ.",
+      "fr": "Lève-toi d'ici et assieds-toi là-bas.",
+      "gaps": [ { "answers": ["وَاجْلِسْ"] } ],
+      "options": ["وَاجْلِسْ", "وَجَلَسَ", "وَيَجْلِسُ"],
+      "explain": "Deuxième ordre : {ar|وَاجْلِسْ} (« et assieds-toi »)."
+    },
+    {
+      "id": "medine-t2.l27.practice-10#5",
+      "type": "spot",
+      "instruction": "Touche le verbe creux à l'impératif.",
+      "words": ["قُلْ", "لَهُ", "هٰذَا", "الْكَلَامَ", "بِلُغَتِهِ."],
+      "answers": [0],
+      "fr": "Dis-lui ces paroles dans sa langue.",
+      "explain": "{ar|قُلْ} : l'impératif de {ar|قَالَ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-10#6",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|أَيُّهَا الْمُسْلِمُ} dans {ar|تُبْ إِلَى اللَّهِ أَيُّهَا الْمُسْلِمُ} ?" },
+      "choices": [
+        { "fr": "« ô musulman ! » : on appelle la personne à qui on parle" },
+        { "fr": "« le musulman le plus pieux »" },
+        { "fr": "« quel musulman ? »" }
+      ],
+      "answer": 0,
+      "explain": "{ar|أَيُّهَا} permet d'appeler une personne désignée par un nom avec l'article (on ne dit pas {ar|يَا الْمُسْلِمُ})."
+    },
+    {
+      "id": "medine-t2.l27.practice-10#7",
+      "type": "order",
+      "fr": "Fais le tour de la Kaaba.",
+      "answers": [["طُفْ", "بِالْكَعْبَةِ"]],
+      "punctuation": ".",
+      "explain": "{ar|طَافَ بِ} → l'ordre {ar|طُفْ بِالْكَعْبَةِ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-10#8",
+      "type": "true_false",
+      "statement": {
+        "fr": "Dans le dernier verset, Allah demande au Prophète de dire : « À Allah appartiennent l'Orient et l'Occident »."
+      },
+      "answer": true,
+      "explain": "Vrai : {ar|قُلْ لِلَّهِ الْمَشْرِقُ وَالْمَغْرِبُ}. {ar|قُلْ} : « dis ! »."
+    },
+    {
+      "id": "medine-t2.l27.practice-10#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Goûte ce plat, mon frère.",
+      "answers": ["ذُقْ هٰذَا الطَّعَامَ يَا أَخِي.", "يَا أَخِي ذُقْ هٰذَا الطَّعَامَ."],
+      "explain": "{ar|ذُقْ} : l'impératif de {ar|ذَاقَ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-10#10",
+      "type": "order",
+      "fr": "Lève-toi d'ici et assieds-toi là-bas.",
+      "answers": [["قُمْ", "مِنْ", "هُنَا", "وَاجْلِسْ", "هُنَاكَ"]],
+      "punctuation": ".",
+      "explain": "Deux ordres reliés par {ar|وَ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-10#11",
+      "type": "typing",
+      "ask": "audio",
+      "fr": "Repens-toi auprès d'Allah, ô musulman.",
+      "answers": ["تُبْ إِلَى اللَّهِ أَيُّهَا الْمُسْلِمُ."],
+      "explain": "{ar|تُبْ إِلَى اللَّهِ} : « repens-toi auprès d'Allah »."
+    },
+    {
+      "id": "medine-t2.l27.practice-10#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Rends-moi visite demain, Maḥmūd.",
+      "answers": ["زُرْنِي غَدًا يَا مَحْمُودُ.", "يَا مَحْمُودُ زُرْنِي غَدًا."],
+      "explain": "{ar|زُرْنِي} : {ar|زُرْ} + {ar|نِي} (« moi »)."
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "id": "medine-t2.l27.revue-1",
+  "type": "review",
+  "title": "Revoir : l'alif qui tombe",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t2.l27.revue-1#1",
+      "type": "tip",
+      "title": "Rappel : les familles du verbe défectueux",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au chapitre 25, tu as vu que les verbes défectueux ({ar|الْفِعْلُ الْمُعْتَلُّ}) se rangent en familles selon la **place** de la lettre défectueuse ({ar|و}, {ar|ي} ou l'alif) dans la racine."
+        },
+        {
+          "type": "table",
+          "header": ["Place de la lettre", "Famille", "Exemple"],
+          "rows": [
+            ["au début", "{ar|الْمِثَالُ}", "{ar|وَجَدَ}"],
+            ["au milieu", "{ar|الْأَجْوَفُ}", "{ar|قَامَ}"],
+            ["à la fin", "{ar|النَّاقِصُ}", "{ar|مَشَى}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Dans ce chapitre, tu étudies **la famille du milieu**, {ar|الْأَجْوَفُ} : le verbe « creux », dont la lettre défectueuse est au creux de la racine."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l27.revue-1#2",
+      "type": "sort",
+      "categories": [ { "fr": "au début" }, { "fr": "au milieu" }, { "fr": "à la fin" } ],
+      "cards": [
+        { "ar": "وَجَدَ", "category": 0 },
+        { "ar": "وَصَلَ", "category": 0 },
+        { "ar": "قَامَ", "category": 1 },
+        { "ar": "زَارَ", "category": 1 },
+        { "ar": "مَشَى", "category": 2 },
+        { "ar": "بَكَى", "category": 2 }
+      ],
+      "instruction": "Où est la lettre défectueuse ?",
+      "explain": "Au début : {ar|وَجَدَ}, {ar|وَصَلَ} (la lettre est un {ar|و}). Au milieu : {ar|قَامَ}, {ar|زَارَ} (un alif cache la lettre). À la fin : {ar|مَشَى}, {ar|بَكَى}."
+    },
+    {
+      "id": "medine-t2.l27.revue-1#3",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:qala", "w:qama", "w:zara", "w:nama"]
+    },
+    {
+      "id": "medine-t2.l27.revue-1#4",
+      "type": "tip",
+      "title": "Rappel : l'alif qui tombe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au chapitre 21, tu as vu qu'un verbe comme {ar|قَالَ} perd son alif quand on lui ajoute un pronom qui rend sa dernière lettre sākina : deux lettres sākina ne se suivent pas."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "قَالَ", "fr": "il a dit" },
+              "to": { "ar": "قُلْتُ", "fr": "j'ai dit" },
+              "label": "l'alif tombe"
+            },
+            {
+              "from": { "ar": "زَارَ", "fr": "il a visité" },
+              "to": { "ar": "زُرْتُ", "fr": "j'ai visité" },
+              "label": "l'alif tombe"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Tu as aussi remarqué que la première lettre change de voyelle ({ar|قَ} → {ar|قُ}). Dans ce chapitre, tu vas comprendre pourquoi."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l27.revue-1#5",
+      "type": "question",
+      "prompt": { "fr": "Que devient l'alif de {ar|زَارَ} dans {ar|زُرْتُ} ?" },
+      "choices": [
+        { "fr": "Il tombe, car deux lettres sākina ne se suivent pas" },
+        { "fr": "Il devient un wāw" },
+        { "fr": "Il reste, mais sans voyelle" }
+      ],
+      "answer": 0,
+      "explain": "Avec {ar|تُ}, la dernière lettre du verbe ({ar|ر}) devient sākina : l'alif tombe."
+    },
+    {
+      "id": "medine-t2.l27.revue-1#6",
+      "type": "fill_gap",
+      "sentence": "أَنَا {0} الْمَدْرَسَةَ أَمْسِ.",
+      "fr": "J'ai visité l'école hier.",
+      "gaps": [ { "answers": ["زُرْتُ"] } ],
+      "options": ["زُرْتُ", "زَارَ", "زُرْنَا"],
+      "explain": "« Je » : {ar|زَارَ} + {ar|تُ} → {ar|زُرْتُ}. {ar|زُرْنَا} serait « nous »."
+    },
+    {
+      "id": "medine-t2.l27.revue-1#7",
+      "type": "spot",
+      "instruction": "Touche le verbe qui a perdu son alif.",
+      "words": ["زَارَنِي", "زَيْدٌ", "أَمْسِ", "وَزُرْتُهُ", "الْيَوْمَ."],
+      "answers": [3],
+      "fr": "Zayd m'a rendu visite hier et je lui ai rendu visite aujourd'hui.",
+      "explain": "{ar|وَزُرْتُهُ} : {ar|زَارَ} + {ar|تُ} (« je »), l'alif est tombé. Dans {ar|زَارَنِي}, la lettre {ar|ر} garde sa voyelle : l'alif reste."
+    },
+    {
+      "id": "medine-t2.l27.revue-1#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai dit : non.",
+      "answers": ["قُلْتُ: لَا.", "أَنَا قُلْتُ: لَا."],
+      "explain": "{ar|قَالَ} + {ar|تُ} → {ar|قُلْتُ}."
+    }
+  ]
+}

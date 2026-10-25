@@ -1,0 +1,81 @@
+{
+  "id": "medine-t2.l27.vocab-3",
+  "type": "vocabulary",
+  "title": "Goûter, tourner, uriner",
+  "icon": "meal",
+  "screens": [
+    { "id": "medine-t2.l27.vocab-3#1", "type": "present", "item": "w:dhaqa" },
+    { "id": "medine-t2.l27.vocab-3#2", "type": "present", "item": "w:dara-2" },
+    {
+      "id": "medine-t2.l27.vocab-3#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:dhaqa",
+      "distractors": ["w:dara-2", "w:qama"]
+    },
+    { "id": "medine-t2.l27.vocab-3#4", "type": "present", "item": "w:bala-2" },
+    {
+      "id": "medine-t2.l27.vocab-3#5",
+      "type": "tip",
+      "title": "Encore le groupe du {ar|و}",
+      "blocks": [
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "ذَاقَ", "fr": "il a goûté" },
+              "to": { "ar": "يَذُوقُ", "fr": "il goûte" },
+              "label": "le {ar|و} se montre"
+            },
+            {
+              "from": { "ar": "دَارَ", "fr": "il a tourné" },
+              "to": { "ar": "يَدُورُ", "fr": "il tourne" },
+              "label": "le {ar|و} se montre"
+            },
+            {
+              "from": { "ar": "بَالَ", "fr": "il a uriné" },
+              "to": { "ar": "يَبُولُ", "fr": "il urine" },
+              "label": "le {ar|و} se montre"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "{ar|بَالَ} (« il a uriné ») s'écrit presque comme {ar|بَلَى} (« mais si ! ») : ne les confonds pas."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l27.vocab-3#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:dhaqa", "w:dara-2", "w:bala-2", "w:qama"]
+    },
+    {
+      "id": "medine-t2.l27.vocab-3#7",
+      "type": "fill_gap",
+      "sentence": "{0} الطِّفْلُ الطَّعَامَ.",
+      "fr": "L'enfant a goûté la nourriture.",
+      "gaps": [ { "answers": ["ذَاقَ"] } ],
+      "options": ["ذَاقَ", "دَارَ", "بَالَ"],
+      "explain": "Seul {ar|ذَاقَ} convient : on goûte quelque chose ({ar|الطَّعَامَ}). {ar|دَارَ} (« tourner ») et {ar|بَالَ} (« uriner ») ne vont pas avec « la nourriture »."
+    },
+    { "id": "medine-t2.l27.vocab-3#8", "type": "build", "item": "w:dhaqa", "extra": ["د"] },
+    {
+      "id": "medine-t2.l27.vocab-3#9",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:bala-2",
+      "distractors": ["w:dhaqa", "w:dara-2"]
+    },
+    {
+      "id": "medine-t2.l27.vocab-3#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'enfant a uriné.",
+      "answers": ["بَالَ الطِّفْلُ.", "الطِّفْلُ بَالَ."],
+      "explain": "{ar|بَالَ} + le sujet {ar|الطِّفْلُ}."
+    }
+  ]
+}

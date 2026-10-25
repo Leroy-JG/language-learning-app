@@ -1,0 +1,85 @@
+{
+  "id": "medine-t2.l27.vocab-1",
+  "type": "vocabulary",
+  "title": "Vendre, vivre, mesurer",
+  "icon": "shop",
+  "screens": [
+    { "id": "medine-t2.l27.vocab-1#1", "type": "present", "item": "w:baaa" },
+    { "id": "medine-t2.l27.vocab-1#2", "type": "present", "item": "w:asha-2" },
+    {
+      "id": "medine-t2.l27.vocab-1#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:baaa",
+      "distractors": ["w:asha-2", "w:jaa"]
+    },
+    { "id": "medine-t2.l27.vocab-1#4", "type": "present", "item": "w:kala" },
+    {
+      "id": "medine-t2.l27.vocab-1#5",
+      "type": "tip",
+      "title": "Le {ar|ي} se montre au présent",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ces trois verbes sont du **groupe du {ar|ي}** : au passé, un alif cache le {ar|ي} ; au présent, le {ar|ي} apparaît."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "بَاعَ", "fr": "il a vendu" },
+              "to": { "ar": "يَبِيعُ", "fr": "il vend" },
+              "label": "le {ar|ي} se montre"
+            },
+            {
+              "from": { "ar": "عَاشَ", "fr": "il a vécu" },
+              "to": { "ar": "يَعِيشُ", "fr": "il vit" },
+              "label": "le {ar|ي} se montre"
+            },
+            {
+              "from": { "ar": "كَالَ", "fr": "il a mesuré" },
+              "to": { "ar": "يَكِيلُ", "fr": "il mesure" },
+              "label": "le {ar|ي} se montre"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Un alif en fin de mot s'écrit parfois {ar|ى} (comme dans {ar|مَشَى}), mais dans un verbe creux, l'alif du milieu s'écrit toujours {ar|ا}, jamais {ar|ى} ni {ar|ي}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l27.vocab-1#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:baaa", "w:asha-2", "w:kala", "w:jaa"]
+    },
+    {
+      "id": "medine-t2.l27.vocab-1#7",
+      "type": "fill_gap",
+      "sentence": "{0} الْبَقَّالُ السُّكَّرَ بِرِيَالَيْنِ.",
+      "fr": "L'épicier a vendu le sucre pour deux riyals.",
+      "gaps": [ { "answers": ["بَاعَ"] } ],
+      "options": ["بَاعَ", "عَاشَ", "جَاءَ"],
+      "explain": "« Vendre » : {ar|بَاعَ}. {ar|عَاشَ} voudrait dire « vivre » ; {ar|جَاءَ}, « venir »."
+    },
+    { "id": "medine-t2.l27.vocab-1#8", "type": "build", "item": "w:baaa", "extra": ["ي"] },
+    {
+      "id": "medine-t2.l27.vocab-1#9",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:asha-2",
+      "distractors": ["w:baaa", "w:kala"]
+    },
+    {
+      "id": "medine-t2.l27.vocab-1#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Mon père a vendu la voiture.",
+      "answers": ["بَاعَ أَبِي السَّيَّارَةَ.", "أَبِي بَاعَ السَّيَّارَةَ."],
+      "explain": "{ar|بَاعَ} + le sujet {ar|أَبِي} + le complément d'objet {ar|السَّيَّارَةَ}."
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "id": "medine-t2.l27.practice-4",
+  "type": "grammar",
+  "title": "Exercice 5 : phrases 6 à 10",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t2.l27.practice-4#1",
+      "type": "tip",
+      "title": "Exercice 5 : lis les cinq dernières phrases",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Phrase", "Sens"],
+          "rows": [
+            [
+              "{ar|مَتَى قُمْتُمْ مِنَ النَّوْمِ يَا أَبْنَائِي؟} – {ar|قُمْنَا قَبْلَ أَذَانِ الْفَجْرِ.}",
+              "Quand vous êtes-vous levés, mes fils ? – Nous nous sommes levés avant l'appel à la prière de l'aube."
+            ],
+            ["{ar|بَالَ الطِّفْلُ فِي ثَوْبِي.}", "L'enfant a uriné sur mon vêtement."],
+            ["{ar|تُبْتُ إِلَى اللَّهِ.}", "Je me suis repenti auprès d'Allah."],
+            [
+              "{ar|كُنْتُ مُتْعَبًا الْيَوْمَ فَلَمْ أَذْهَبْ إِلَى الْمَدْرَسَةِ.}",
+              "J'étais fatigué aujourd'hui, alors je ne suis pas allé à l'école."
+            ],
+            [
+              "{ar|زَارَنِي صَدِيقِي أَمْسِ وَزُرْتُهُ الْيَوْمَ.}",
+              "Mon ami m'a rendu visite hier et je lui ai rendu visite aujourd'hui."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l27.practice-4#2",
+      "type": "question",
+      "prompt": { "fr": "Quand les fils se sont-ils levés ?" },
+      "choices": [ { "fr": "Avant l'appel à la prière de l'aube" }, { "fr": "Après la prière de l'aube" }, { "fr": "À midi" } ],
+      "answer": 0
+    },
+    {
+      "id": "medine-t2.l27.practice-4#3",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi celui qui parle n'est-il pas allé à l'école ?" },
+      "choices": [ { "fr": "Il était fatigué" }, { "fr": "Il avait un mal de tête" }, { "fr": "Il était parti à La Mecque" } ],
+      "answer": 0,
+      "explain": "{ar|كُنْتُ مُتْعَبًا الْيَوْمَ} : « j'étais fatigué aujourd'hui »."
+    },
+    {
+      "id": "medine-t2.l27.practice-4#4",
+      "type": "fill_gap",
+      "sentence": "{0} الطِّفْلُ فِي ثَوْبِي.",
+      "fr": "L'enfant a uriné sur mon vêtement.",
+      "gaps": [ { "answers": ["بَالَ"] } ],
+      "options": ["بَالَ", "بُلْتُ", "بُلْنَ"],
+      "explain": "Le sujet est {ar|الطِّفْلُ} (« il ») : l'alif reste, {ar|بَالَ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-4#5",
+      "type": "fill_gap",
+      "sentence": "{0} إِلَى اللَّهِ.",
+      "fr": "Je me suis repenti auprès d'Allah.",
+      "gaps": [ { "answers": ["تُبْتُ"] } ],
+      "options": ["تُبْتُ", "تَابَ", "تُبْنَا"],
+      "explain": "« Je » : {ar|تَابَ} + {ar|تُ} → {ar|تُبْتُ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-4#6",
+      "type": "spot",
+      "instruction": "Touche le verbe creux qui a perdu son alif.",
+      "words": ["كُنْتُ", "مُتْعَبًا", "الْيَوْمَ", "فَلَمْ", "أَذْهَبْ", "إِلَى", "الْمَدْرَسَةِ."],
+      "answers": [0],
+      "fr": "J'étais fatigué aujourd'hui, alors je ne suis pas allé à l'école.",
+      "explain": "{ar|كُنْتُ} : {ar|كَانَ} + {ar|تُ}. {ar|أَذْهَبْ} n'est pas un verbe creux : {ar|ذَهَبَ} garde toutes ses lettres."
+    },
+    {
+      "id": "medine-t2.l27.practice-4#7",
+      "type": "fill_gap",
+      "sentence": "{0} مُتْعَبًا الْيَوْمَ فَلَمْ أَذْهَبْ إِلَى الْمَدْرَسَةِ.",
+      "fr": "J'étais fatigué aujourd'hui, alors je ne suis pas allé à l'école.",
+      "gaps": [ { "answers": ["كُنْتُ"] } ],
+      "options": ["كُنْتُ", "كَانَ", "كُنَّا"],
+      "explain": "« J'étais » : {ar|كَانَ} + {ar|تُ} → {ar|كُنْتُ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-4#8",
+      "type": "order",
+      "fr": "Je me suis repenti auprès d'Allah.",
+      "answers": [["تُبْتُ", "إِلَى", "اللَّهِ"]],
+      "punctuation": ".",
+      "explain": "{ar|تَابَ إِلَى اللَّهِ} : se repentir auprès d'Allah."
+    },
+    {
+      "id": "medine-t2.l27.practice-4#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Nous nous sommes levés avant l'appel à la prière de l'aube.",
+      "answers": ["قُمْنَا قَبْلَ أَذَانِ الْفَجْرِ."],
+      "explain": "{ar|قَبْلَ} + {ar|أَذَانِ} (annexion) + {ar|الْفَجْرِ}."
+    },
+    {
+      "id": "medine-t2.l27.practice-4#10",
+      "type": "typing",
+      "ask": "audio",
+      "fr": "Mon ami m'a rendu visite hier et je lui ai rendu visite aujourd'hui.",
+      "answers": ["زَارَنِي صَدِيقِي أَمْسِ وَزُرْتُهُ الْيَوْمَ."],
+      "explain": "{ar|زَارَنِي} (l'alif reste) et {ar|زُرْتُهُ} (l'alif est tombé)."
+    }
+  ]
+}

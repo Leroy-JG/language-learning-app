@@ -1,0 +1,72 @@
+{
+  "id": "medine-t2.l27.vocab-4",
+  "type": "vocabulary",
+  "title": "Peur, sommeil et convenance",
+  "icon": "bed",
+  "screens": [
+    { "id": "medine-t2.l27.vocab-4#1", "type": "present", "item": "w:khafa" },
+    { "id": "medine-t2.l27.vocab-4#2", "type": "present", "item": "w:ghalaba" },
+    {
+      "id": "medine-t2.l27.vocab-4#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:khafa",
+      "distractors": ["w:ghalaba", "w:nama"]
+    },
+    { "id": "medine-t2.l27.vocab-4#4", "type": "present", "item": "w:inbagha" },
+    {
+      "id": "medine-t2.l27.vocab-4#5",
+      "type": "tip",
+      "title": "{ar|خَافَ} : de qui, de quoi ?",
+      "blocks": [
+        { "type": "paragraph", "text": "{ar|خَافَ} se construit de deux façons :" },
+        {
+          "type": "table",
+          "header": ["Construction", "Exemple", "Sens"],
+          "rows": [
+            ["avec {ar|مِنْ}", "{ar|خَافَ الطِّفْلُ مِنَ الْكَلْبِ}", "l'enfant a eu peur du chien"],
+            ["sans préposition", "{ar|خَافَ الرَّجُلُ اللَّهَ}", "l'homme a craint Allah"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|خَافَ} est du **groupe de l'alif** : son présent est {ar|يَخَافُ}. Ce n'est pas un {ar|و} qui se montre, c'est l'alif lui-même."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l27.vocab-4#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:khafa", "w:ghalaba", "w:inbagha", "w:kada"]
+    },
+    {
+      "id": "medine-t2.l27.vocab-4#7",
+      "type": "fill_gap",
+      "sentence": "{0} الطِّفْلُ مِنَ الْكَلْبِ.",
+      "fr": "L'enfant a eu peur du chien.",
+      "gaps": [ { "answers": ["خَافَ"] } ],
+      "options": ["خَافَ", "غَلَبَ", "اِنْبَغَى"],
+      "explain": "« Avoir peur de » : {ar|خَافَ مِنْ}."
+    },
+    {
+      "id": "medine-t2.l27.vocab-4#8",
+      "type": "fill_gap",
+      "sentence": "{0} النَّوْمُ زَيْدًا.",
+      "fr": "Le sommeil a vaincu Zayd.",
+      "gaps": [ { "answers": ["غَلَبَ"] } ],
+      "options": ["غَلَبَ", "خَافَ", "نَامَ"],
+      "explain": "« Vaincre » : {ar|غَلَبَ}. Le sujet est {ar|النَّوْمُ} (nominatif), le complément d'objet est {ar|زَيْدًا} (accusatif)."
+    },
+    { "id": "medine-t2.l27.vocab-4#9", "type": "build", "item": "w:ghalaba", "extra": ["ع"] },
+    {
+      "id": "medine-t2.l27.vocab-4#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le sommeil m'a vaincu.",
+      "answers": ["غَلَبَنِي النَّوْمُ."],
+      "explain": "{ar|غَلَبَ} + {ar|نِي} (« moi ») + le sujet {ar|النَّوْمُ}."
+    }
+  ]
+}

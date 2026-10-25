@@ -1,0 +1,79 @@
+{
+  "id": "medine-t2.l27.vocab-5",
+  "type": "vocabulary",
+  "title": "À l'épicerie",
+  "icon": "shop",
+  "screens": [
+    { "id": "medine-t2.l27.vocab-5#1", "type": "present", "item": "w:milh" },
+    { "id": "medine-t2.l27.vocab-5#2", "type": "present", "item": "w:zayt" },
+    {
+      "id": "medine-t2.l27.vocab-5#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:milh",
+      "distractors": ["w:zayt", "w:sukkar"]
+    },
+    { "id": "medine-t2.l27.vocab-5#4", "type": "present", "item": "w:zubd" },
+    { "id": "medine-t2.l27.vocab-5#5", "type": "present", "item": "w:jubn" },
+    {
+      "id": "medine-t2.l27.vocab-5#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:milh", "w:zayt", "w:zubd", "w:jubn"]
+    },
+    { "id": "medine-t2.l27.vocab-5#7", "type": "present", "item": "w:daqiq" },
+    {
+      "id": "medine-t2.l27.vocab-5#8",
+      "type": "tip",
+      "title": "Des pluriels à connaître",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Singulier", "Pluriel"],
+          "rows": [
+            ["{ar|زَيْتٌ} (de l'huile)", "{ar|زُيُوتٌ} (des huiles)"],
+            ["{ar|زُبْدٌ} (du beurre)", "{ar|زُبَدٌ} (des beurres)"],
+            ["{ar|جُبْنٌ} (du fromage)", "{ar|أَجْبَانٌ} (des fromages)"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|مِلْحٌ} et {ar|دَقِيقٌ} sont des noms de matière : on les emploie surtout au singulier, comme « du sel » ou « de la farine »."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l27.vocab-5#9",
+      "type": "match",
+      "mode": "sing-plur",
+      "items": ["w:zayt", "w:jubn", "w:bayda"]
+    },
+    { "id": "medine-t2.l27.vocab-5#10", "type": "build", "item": "w:milh", "extra": ["خ"] },
+    {
+      "id": "medine-t2.l27.vocab-5#11",
+      "type": "spot",
+      "instruction": "Touche les produits que Zayd a achetés.",
+      "words": ["اِشْتَرَى", "زَيْدٌ", "مِلْحًا", "وَزَيْتًا", "وَدَقِيقًا."],
+      "answers": [2, 3, 4],
+      "fr": "Zayd a acheté du sel, de l'huile et de la farine.",
+      "explain": "{ar|مِلْحًا}, {ar|زَيْتًا} et {ar|دَقِيقًا} sont les trois produits (compléments d'objet, à l'accusatif). {ar|اِشْتَرَى} est le verbe ; {ar|زَيْدٌ}, le sujet."
+    },
+    {
+      "id": "medine-t2.l27.vocab-5#12",
+      "type": "order",
+      "fr": "Zayd a acheté du fromage et du beurre.",
+      "answers": [["اِشْتَرَى", "زَيْدٌ", "جُبْنًا", "وَزُبْدًا"], ["زَيْدٌ", "اِشْتَرَى", "جُبْنًا", "وَزُبْدًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe peut précéder ou suivre le sujet ; les deux produits sont à l'accusatif."
+    },
+    {
+      "id": "medine-t2.l27.vocab-5#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'épicier a vendu de la farine.",
+      "answers": ["بَاعَ الْبَقَّالُ دَقِيقًا.", "الْبَقَّالُ بَاعَ دَقِيقًا."],
+      "explain": "{ar|بَاعَ} + {ar|الْبَقَّالُ} + {ar|دَقِيقًا} (« de la farine », sans article)."
+    }
+  ]
+}

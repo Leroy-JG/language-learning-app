@@ -1,0 +1,112 @@
+{
+  "id": "medine-t2.l27.grammar-6",
+  "type": "grammar",
+  "title": "Certes : {ar|لَقَدْ}",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t2.l27.grammar-6#1",
+      "type": "tip",
+      "title": "Certes : {ar|لَقَدْ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "{ar|لَقَدْ} se place d'ordinaire devant un verbe au **passé** pour affirmer avec force que la chose est bien arrivée : « certes, vraiment »."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "جَاءَ زَيْدٌ", "fr": "Zayd est venu" },
+              "to": { "ar": "لَقَدْ جَاءَ زَيْدٌ", "fr": "Certes, Zayd est venu" },
+              "label": "on insiste"
+            },
+            {
+              "from": { "ar": "فَعَلْتُ هٰذَا", "fr": "j'ai fait cela" },
+              "to": { "ar": "لَقَدْ فَعَلْتُ هٰذَا", "fr": "certes, j'ai fait cela" },
+              "label": "on insiste"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|لَقَدْ} est formé de {ar|لَ} (qui renforce) et de {ar|قَدْ} (mot pas encore enseigné). On la trouve aussi après un serment : {ar|وَاللَّهِ لَقَدْ} (« par Allah, certes… »)."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans le texte du livre, ʿAdnān dit : {ar|لَقَدْ كِدْتُ أَمُوتُ} (« j'ai failli mourir, vraiment »). {ar|لَقَدْ} est devant {ar|كِدْتُ}, un verbe au passé."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l27.grammar-6#2",
+      "type": "sort",
+      "categories": [ { "fr": "phrase ordinaire" }, { "fr": "avec {ar|لَقَدْ}" } ],
+      "cards": [
+        { "ar": "جَاءَ زَيْدٌ.", "category": 0 },
+        { "ar": "لَقَدْ جَاءَ زَيْدٌ.", "category": 1 },
+        { "ar": "زُرْتُ الْمُدَرِّسَ.", "category": 0 },
+        { "ar": "لَقَدْ زُرْتُ الْمُدَرِّسَ.", "category": 1 },
+        { "ar": "لَقَدْ نِمْتُ.", "category": 1 },
+        { "ar": "نِمْتُ.", "category": 0 }
+      ],
+      "instruction": "Phrase ordinaire ou phrase qui insiste ?",
+      "explain": "Les phrases avec {ar|لَقَدْ} affirment la même chose, avec plus de force."
+    },
+    {
+      "id": "medine-t2.l27.grammar-6#3",
+      "type": "question",
+      "prompt": { "fr": "Que fait {ar|لَقَدْ} dans {ar|لَقَدْ جَاءَ زَيْدٌ} ?" },
+      "choices": [
+        { "fr": "Elle affirme avec force que Zayd est venu" },
+        { "fr": "Elle nie que Zayd soit venu" },
+        { "fr": "Elle pose la question « Zayd est-il venu ? »" }
+      ],
+      "answer": 0,
+      "explain": "{ar|لَقَدْ} affirme (« certes »). Pour poser une question, on emploie {ar|هَلْ} ou {ar|أَ} ; pour nier, {ar|مَا} ou {ar|لَمْ}."
+    },
+    {
+      "id": "medine-t2.l27.grammar-6#4",
+      "type": "true_false",
+      "statement": { "fr": "{ar|لَقَدْ} met la phrase à la forme négative." },
+      "answer": false,
+      "explain": "Faux : {ar|لَقَدْ} affirme avec force. Pour nier un verbe au passé, on emploie {ar|مَا} ou {ar|لَمْ}."
+    },
+    {
+      "id": "medine-t2.l27.grammar-6#5",
+      "type": "spot",
+      "instruction": "Touche le mot qui insiste.",
+      "words": ["لَقَدْ", "قُلْتُ", "لَهُ", "هٰذَا."],
+      "answers": [0],
+      "fr": "Certes, je lui ai dit cela.",
+      "explain": "{ar|لَقَدْ} insiste sur le verbe {ar|قُلْتُ}."
+    },
+    {
+      "id": "medine-t2.l27.grammar-6#6",
+      "type": "fill_gap",
+      "sentence": "{0} نِمْتُ مُبَكِّرًا.",
+      "fr": "Certes, j'ai dormi tôt.",
+      "gaps": [ { "answers": ["لَقَدْ"] } ],
+      "options": ["لَقَدْ", "لَنْ", "لَمْ"],
+      "explain": "{ar|لَقَدْ} + le passé. {ar|لَنْ} et {ar|لَمْ} demandent un verbe au présent."
+    },
+    {
+      "id": "medine-t2.l27.grammar-6#7",
+      "type": "order",
+      "fr": "Certes, j'ai rendu visite au professeur.",
+      "answers": [["لَقَدْ", "زُرْتُ", "الْمُدَرِّسَ"]],
+      "punctuation": ".",
+      "explain": "{ar|لَقَدْ} se place avant le verbe."
+    },
+    {
+      "id": "medine-t2.l27.grammar-6#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Certes, j'ai dormi tôt.",
+      "answers": ["لَقَدْ نِمْتُ مُبَكِّرًا."],
+      "explain": "{ar|لَقَدْ} + {ar|نِمْتُ} (le passé de {ar|نَامَ} avec « je ») + {ar|مُبَكِّرًا}."
+    }
+  ]
+}
