@@ -1,0 +1,98 @@
+{
+  "id": "medine-t2.l29.practice-3",
+  "type": "grammar",
+  "title": "Sept phrases à lire",
+  "icon": "books",
+  "screens": [
+    {
+      "id": "medine-t2.l29.practice-3#1",
+      "type": "order",
+      "fr": "Mon frère a accompli le pèlerinage il y a trois ans, et moi, je l'ai accompli cette année.",
+      "answers": [["حَجَّ", "أَخِي", "قَبْلَ", "ثَلَاثَةِ", "أَعْوَامٍ،", "وَأَنَا", "حَجَجْتُ", "هٰذَا", "الْعَامَ"]],
+      "punctuation": ".",
+      "explain": "{ar|حَجَّ} (« il », la shadda reste) puis {ar|حَجَجْتُ} (« moi », la shadda se défait) ; {ar|قَبْلَ ثَلَاثَةِ أَعْوَامٍ} : « il y a trois ans »."
+    },
+    {
+      "id": "medine-t2.l29.practice-3#2",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je te crois étudiant.",
+      "answers": ["أَظُنُّكَ طَالِبًا."],
+      "explain": "{ar|أَظُنُّ} + {ar|كَ} (« toi ») + {ar|طَالِبًا} : {ar|ظَنَّ} prend deux compléments à l'accusatif."
+    },
+    {
+      "id": "medine-t2.l29.practice-3#3",
+      "type": "fill_gap",
+      "sentence": "أَأَصُبُّ لَكَ {0} مِنَ الشَّايِ يَا أَخِي؟",
+      "fr": "Te verse-je encore du thé, mon frère ?",
+      "gaps": [ { "answers": ["مَزِيدًا"] } ],
+      "options": ["مَزِيدًا", "نُسْخَةً", "هُنَيْهَةً"],
+      "explain": "{ar|مَزِيدًا مِنَ الشَّايِ} : « un supplément de thé ». {ar|أَ} + {ar|أَصُبُّ} : la question commence par {ar|أَ}."
+    },
+    {
+      "id": "medine-t2.l29.practice-3#4",
+      "type": "fill_gap",
+      "sentence": "لِمَ {0} الْحَقِيبَةَ فِي التُّرَابِ يَا فَاطِمَةُ؟",
+      "fr": "Pourquoi traînes-tu le sac dans la poussière, Fāṭima ?",
+      "gaps": [ { "answers": ["تَجُرِّينَ"] } ],
+      "options": ["تَجُرِّينَ", "تَجُرُّونَ", "تَجْرُرْنَ"],
+      "explain": "On parle à une femme ({ar|يَا فَاطِمَةُ}) : {ar|تَجُرِّينَ}, avec le {ar|ي} de « toi ». {ar|تَجُرُّونَ} serait « vous » (des hommes) ; {ar|تَجْرُرْنَ}, « vous » (des femmes)."
+    },
+    {
+      "id": "medine-t2.l29.practice-3#5",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "As-tu compté ces riyals, Suʿād ?",
+      "answers": ["أَعَدَدْتِ هٰذِهِ الرِّيَالَاتِ يَا سُعَادُ؟"],
+      "explain": "{ar|أَ} + {ar|عَدَدْتِ} ({ar|عَدَّ} + {ar|تِ}, « toi », une femme : la shadda se défait)."
+    },
+    {
+      "id": "medine-t2.l29.practice-3#6",
+      "type": "tip",
+      "title": "{ar|لَمَّا} : « pas encore » ou « quand » ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tu connais {ar|لَمَّا} + le jussif : « pas encore » (chapitre 21). Mais {ar|لَمَّا} suivi d'un verbe **au passé** veut dire « quand, lorsque »."
+        },
+        {
+          "type": "table",
+          "header": ["Forme", "Sens", "Exemple"],
+          "rows": [
+            ["{ar|لَمَّا} + le jussif", "pas encore", "{ar|لَمَّا يَرْجِعْ زَيْدٌ.}"],
+            [
+              "{ar|لَمَّا} + le passé",
+              "quand, lorsque",
+              "{ar|لَمَّا دَخَلْتُ الْبَيْتَ شَمِمْتُ رَائِحَةً طَيِّبَةً.}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Tu connais déjà {ar|عِنْدَمَا} (chapitre 19), qui veut dire la même chose : « quand »."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l29.practice-3#7",
+      "type": "question",
+      "prompt": { "ar": "لَمَّا دَخَلْتُ الْبَيْتَ شَمِمْتُ رَائِحَةً طَيِّبَةً." },
+      "choices": [
+        { "fr": "Quand je suis entré dans la maison, j'ai senti une bonne odeur." },
+        { "fr": "Je ne suis pas encore entré dans la maison." },
+        { "fr": "Je sentirai une bonne odeur dans la maison." }
+      ],
+      "answer": 0,
+      "explain": "{ar|لَمَّا} + le passé {ar|دَخَلْتُ} : « quand je suis entré ». {ar|شَمِمْتُ} : « j'ai senti »."
+    },
+    {
+      "id": "medine-t2.l29.practice-3#8",
+      "type": "spot",
+      "instruction": "Touche le verbe doublé.",
+      "words": ["يَمُرُّ", "الْمُدِيرُ", "عَلَى", "الْفُصُولِ", "كُلَّ", "صَبَاحٍ."],
+      "answers": [0],
+      "fr": "Le directeur passe dans les classes chaque matin.",
+      "explain": "{ar|يَمُرُّ} est le verbe. {ar|كُلَّ} a aussi une shadda, mais c'est un nom (« chaque »)."
+    }
+  ]
+}

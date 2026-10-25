@@ -1,0 +1,92 @@
+{
+  "id": "medine-t2.l29.vocab-4",
+  "type": "vocabulary",
+  "title": "Malade, triste, pousser, agréer",
+  "icon": "doctor",
+  "screens": [
+    { "id": "medine-t2.l29.vocab-4#1", "type": "present", "item": "w:marida" },
+    { "id": "medine-t2.l29.vocab-4#2", "type": "present", "item": "w:hazina" },
+    {
+      "id": "medine-t2.l29.vocab-4#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:marida",
+      "distractors": ["w:hazina", "w:hajja"]
+    },
+    { "id": "medine-t2.l29.vocab-4#4", "type": "present", "item": "w:dafaa" },
+    { "id": "medine-t2.l29.vocab-4#5", "type": "present", "item": "w:radiya" },
+    {
+      "id": "medine-t2.l29.vocab-4#6",
+      "type": "tip",
+      "title": "Quatre verbes qui ne sont pas doublés",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le tableau du professeur contient aussi ces quatre verbes. Ils ne sont pas doublés : aucune shadda, trois lettres différentes. Ils sont là parce qu'on les retrouve dans le texte du livre."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action"],
+          "rows": [
+            ["{ar|مَرِضَ}", "{ar|يَمْرَضُ}", "{ar|اِمْرَضْ}", "{ar|مَرَضًا}"],
+            ["{ar|حَزِنَ}", "{ar|يَحْزَنُ}", "{ar|اِحْزَنْ}", "{ar|حُزْنًا}"],
+            ["{ar|دَفَعَ}", "{ar|يَدْفَعُ}", "{ar|اِدْفَعْ}", "{ar|دَفْعًا}"],
+            ["{ar|رَضِيَ}", "{ar|يَرْضَى}", "{ar|اِرْضَ}", "{ar|رِضًا}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|رَضِيَ} est un verbe à finale défectueuse, comme {ar|نَسِيَ} (chapitre 27)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l29.vocab-4#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:marida", "w:hazina", "w:dafaa", "w:radiya"]
+    },
+    {
+      "id": "medine-t2.l29.vocab-4#8",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدٌ أَمْسِ وَلَمْ يَذْهَبْ إِلَى الْمَدْرَسَةِ.",
+      "fr": "Zayd a été malade hier et n'est pas allé à l'école.",
+      "gaps": [ { "answers": ["مَرِضَ"] } ],
+      "options": ["مَرِضَ", "حَزِنَ", "دَفَعَ"],
+      "explain": "« Être malade » : {ar|مَرِضَ}. {ar|حَزِنَ} voudrait dire « être triste » ; {ar|دَفَعَ}, « pousser »."
+    },
+    {
+      "id": "medine-t2.l29.vocab-4#9",
+      "type": "fill_gap",
+      "sentence": "{0} الْوَلَدُ الْبَابَ.",
+      "fr": "Le garçon a poussé la porte.",
+      "gaps": [ { "answers": ["دَفَعَ"] } ],
+      "options": ["دَفَعَ", "مَرِضَ", "رَضِيَ"],
+      "explain": "« Pousser » : {ar|دَفَعَ}. {ar|مَرِضَ} voudrait dire « être malade » ; {ar|رَضِيَ}, « agréer »."
+    },
+    {
+      "id": "medine-t2.l29.vocab-4#10",
+      "type": "sort",
+      "categories": [ { "fr": "un verbe doublé" }, { "fr": "un autre verbe" } ],
+      "cards": [
+        { "item": "w:hajja", "category": 0 },
+        { "item": "w:adda", "category": 0 },
+        { "item": "w:sadda", "category": 0 },
+        { "item": "w:marida", "category": 1 },
+        { "item": "w:dafaa", "category": 1 },
+        { "item": "w:radiya", "category": 1 }
+      ],
+      "instruction": "Ce verbe est-il doublé ?",
+      "explain": "{ar|حَجَّ}, {ar|عَدَّ} et {ar|سَدَّ} ont une shadda sur leur dernière lettre. {ar|مَرِضَ}, {ar|دَفَعَ} et {ar|رَضِيَ} ont trois lettres différentes."
+    },
+    {
+      "id": "medine-t2.l29.vocab-4#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd a été triste.",
+      "answers": ["حَزِنَ زَيْدٌ.", "زَيْدٌ حَزِنَ."],
+      "explain": "« Être triste » : {ar|حَزِنَ}, suivi du sujet {ar|زَيْدٌ}."
+    }
+  ]
+}

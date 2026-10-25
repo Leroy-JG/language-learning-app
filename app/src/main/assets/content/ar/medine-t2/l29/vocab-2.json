@@ -1,0 +1,85 @@
+{
+  "id": "medine-t2.l29.vocab-2",
+  "type": "vocabulary",
+  "title": "Boucher, verser, insulter, déchirer",
+  "icon": "water",
+  "screens": [
+    { "id": "medine-t2.l29.vocab-2#1", "type": "present", "item": "w:sadda" },
+    { "id": "medine-t2.l29.vocab-2#2", "type": "present", "item": "w:sabba" },
+    {
+      "id": "medine-t2.l29.vocab-2#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:sadda",
+      "distractors": ["w:sabba", "w:marra-2"]
+    },
+    { "id": "medine-t2.l29.vocab-2#4", "type": "present", "item": "w:sabba-2" },
+    { "id": "medine-t2.l29.vocab-2#5", "type": "present", "item": "w:shaqqa" },
+    {
+      "id": "medine-t2.l29.vocab-2#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:sadda", "w:sabba", "w:sabba-2", "w:shaqqa"]
+    },
+    {
+      "id": "medine-t2.l29.vocab-2#7",
+      "type": "tip",
+      "title": "Une seule lettre de différence",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Fais attention : {ar|صَبَّ} (« verser ») et {ar|سَبَّ} (« insulter ») ne diffèrent que par la première lettre, {ar|ص} ou {ar|س}."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Sens"],
+          "rows": [
+            ["{ar|صَبَّ}", "{ar|يَصُبُّ}", "verser"],
+            ["{ar|سَبَّ}", "{ar|يَسُبُّ}", "insulter"],
+            ["{ar|سَدَّ}", "{ar|يَسُدُّ}", "boucher"],
+            ["{ar|شَقَّ}", "{ar|يَشُقُّ}", "fendre, déchirer"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Une note sur l'écriture : devant {ar|الْ}, la marque du féminin {ar|تْ} prend une kasra, pour éviter deux sukūn de suite : {ar|سَدَّتِ الْقُمَامَةُ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l29.vocab-2#8",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدٌ الشَّايَ فِي الْكُوبِ.",
+      "fr": "Zayd a versé le thé dans le verre.",
+      "gaps": [ { "answers": ["صَبَّ"] } ],
+      "options": ["صَبَّ", "سَبَّ", "شَقَّ"],
+      "explain": "On verse un liquide : {ar|صَبَّ}. {ar|سَبَّ} voudrait dire « insulter » ; {ar|شَقَّ}, « déchirer »."
+    },
+    {
+      "id": "medine-t2.l29.vocab-2#9",
+      "type": "fill_gap",
+      "sentence": "{0} الرَّجُلُ زَمِيلَهُ.",
+      "fr": "L'homme a insulté son camarade.",
+      "gaps": [ { "answers": ["سَبَّ"] } ],
+      "options": ["سَبَّ", "صَبَّ", "سَدَّ"],
+      "explain": "« Insulter » : {ar|سَبَّ}. {ar|صَبَّ} voudrait dire « verser » ; {ar|سَدَّ}, « boucher »."
+    },
+    {
+      "id": "medine-t2.l29.vocab-2#10",
+      "type": "order",
+      "fr": "Le garçon a déchiré la feuille.",
+      "answers": [["شَقَّ", "الْوَلَدُ", "الْوَرَقَةَ"]],
+      "punctuation": ".",
+      "explain": "{ar|شَقَّ} + le sujet {ar|الْوَلَدُ} + l'objet {ar|الْوَرَقَةَ}."
+    },
+    { "id": "medine-t2.l29.vocab-2#11", "type": "build", "item": "w:sadda", "extra": ["ذ"] },
+    {
+      "id": "medine-t2.l29.vocab-2#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les ordures ont bloqué la rue.",
+      "answers": ["سَدَّتِ الْقُمَامَةُ الشَّارِعَ."],
+      "explain": "{ar|سَدَّ} + {ar|تْ} (féminin, car {ar|الْقُمَامَةُ} est féminin) ; devant {ar|الْ}, la marque du féminin prend une kasra : {ar|سَدَّتِ}."
+    }
+  ]
+}

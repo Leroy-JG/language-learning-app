@@ -1,0 +1,69 @@
+{
+  "id": "medine-t2.l29.practice-6",
+  "type": "grammar",
+  "title": "Quatre ordres à lire",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t2.l29.practice-6#1",
+      "type": "question",
+      "prompt": { "ar": "جُرَّ هٰذَا الْمَكْتَبَ." },
+      "choices": [ { "fr": "Tire ce bureau." }, { "fr": "Ne tire pas ce bureau." }, { "fr": "Pousse ce bureau." } ],
+      "answer": 0,
+      "explain": "{ar|جُرَّ} est l'impératif de {ar|جَرَّ} : « tire ! »."
+    },
+    {
+      "id": "medine-t2.l29.practice-6#2",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Tire ce bureau.",
+      "answers": ["جُرَّ هٰذَا الْمَكْتَبَ.", "اُجْرُرْ هٰذَا الْمَكْتَبَ."],
+      "explain": "{ar|جُرَّ} (avec une fatha) ou {ar|اُجْرُرْ} (la shadda défaite) ; {ar|هٰذَا الْمَكْتَبَ} à l'accusatif."
+    },
+    {
+      "id": "medine-t2.l29.practice-6#3",
+      "type": "question",
+      "prompt": { "ar": "صُبَّ الْقَهْوَةَ لِلضُّيُوفِ." },
+      "choices": [
+        { "fr": "Verse le café aux invités." },
+        { "fr": "Ne verse pas le café aux invités." },
+        { "fr": "Bois le café avec les invités." }
+      ],
+      "answer": 0,
+      "explain": "{ar|صُبَّ} est l'impératif de {ar|صَبَّ} : « verse ! ». {ar|لِلضُّيُوفِ} : « pour les invités »."
+    },
+    {
+      "id": "medine-t2.l29.practice-6#4",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Verse le café aux invités.",
+      "answers": ["صُبَّ الْقَهْوَةَ لِلضُّيُوفِ.", "اُصْبُبِ الْقَهْوَةَ لِلضُّيُوفِ."],
+      "explain": "{ar|صُبَّ} ou {ar|اُصْبُبْ} ; devant {ar|الْ}, la forme défaite prend une kasra ({ar|اُصْبُبِ}) pour éviter deux sukūn."
+    },
+    {
+      "id": "medine-t2.l29.practice-6#5",
+      "type": "fill_gap",
+      "sentence": "{0} هٰذِهِ الزَّهْرَةَ.",
+      "fr": "Sens cette fleur.",
+      "gaps": [ { "answers": ["شَمَّ", "اِشْمَمْ"] } ],
+      "options": ["شَمَّ", "اِشْمَمْ", "شَمُّوا"],
+      "explain": "On parle à un homme : {ar|شَمَّ} (fatha) ou {ar|اِشْمَمْ}. {ar|شَمُّوا} serait « ils ont senti » ou un ordre à plusieurs hommes."
+    },
+    {
+      "id": "medine-t2.l29.practice-6#6",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Compte ces livres.",
+      "answers": ["عُدَّ هٰذِهِ الْكُتُبَ.", "اُعْدُدْ هٰذِهِ الْكُتُبَ."],
+      "explain": "{ar|عُدَّ} ou {ar|اُعْدُدْ} ; {ar|هٰذِهِ} car {ar|الْكُتُبَ} est un pluriel de choses, traité comme un féminin singulier."
+    },
+    {
+      "id": "medine-t2.l29.practice-6#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Sens cette fleur.",
+      "answers": ["شَمَّ هٰذِهِ الزَّهْرَةَ.", "اِشْمَمْ هٰذِهِ الزَّهْرَةَ."],
+      "explain": "{ar|شَمَّ} (avec une fatha), {ar|اِشْمَمْ} ; on trouve aussi {ar|شُمَّ} et {ar|اُشْمُمْ}, qui viennent du présent {ar|يَشُمُّ} du tableau de vocabulaire."
+    }
+  ]
+}

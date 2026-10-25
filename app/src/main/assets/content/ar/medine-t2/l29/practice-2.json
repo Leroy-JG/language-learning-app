@@ -1,0 +1,92 @@
+{
+  "id": "medine-t2.l29.practice-2",
+  "type": "grammar",
+  "title": "Les exemples du professeur",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t2.l29.practice-2#1",
+      "type": "tip",
+      "title": "Onze verbes doublés",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Voici les exemples que le professeur donne d'un verbe doublé : le passé, le présent et, pour trois d'entre eux, la forme d'origine qui explique la shadda."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Origine du passé", "Origine du présent"],
+          "rows": [
+            ["{ar|حَجَّ}", "{ar|يَحُجُّ}", "{ar|حَجَجَ}", "{ar|يَحْجُجُ}"],
+            ["{ar|ظَنَّ}", "{ar|يَظُنُّ}", "—", "—"],
+            ["{ar|جَرَّ}", "{ar|يَجُرُّ}", "—", "—"],
+            ["{ar|مَرَّ}", "{ar|يَمُرُّ}", "—", "—"],
+            ["{ar|عَدَّ}", "{ar|يَعُدُّ}", "—", "—"],
+            ["{ar|سَبَّ}", "{ar|يَسُبُّ}", "—", "—"],
+            ["{ar|رَدَّ}", "{ar|يَرُدُّ}", "—", "—"],
+            ["{ar|صَبَّ}", "{ar|يَصُبُّ}", "—", "—"],
+            ["{ar|سَدَّ}", "{ar|يَسُدُّ}", "—", "—"],
+            ["{ar|شَمَّ}", "{ar|يَشَمُّ}", "{ar|شَمِمَ}", "{ar|يَشْمَمُ}"],
+            ["{ar|مَسَّ}", "{ar|يَمَسُّ}", "{ar|مَسِسَ}", "{ar|يَمْسَسُ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Pour {ar|شَمَّ} et {ar|مَسَّ}, la forme d'origine a une kasra ({ar|شَمِمَ}, {ar|مَسِسَ}) : c'est pourquoi leur présent a une fatha ({ar|يَشَمُّ}, {ar|يَمَسُّ}) et qu'on dit {ar|شَمِمْتُ}, {ar|مَسِسْتُ} au passé."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l29.practice-2#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "ظَنَّ",
+      "answers": ["يَظُنُّ"],
+      "fr": "Il pense.",
+      "instruction": "Donne le présent de ce verbe, avec « il ».",
+      "explain": "{ar|ظَنَّ} → {ar|يَظُنُّ} (la forme d'origine est {ar|يَظْنُنُ}, avec une damma)."
+    },
+    {
+      "id": "medine-t2.l29.practice-2#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle voyelle porte la première lettre du présent de {ar|مَسَّ} ?" },
+      "choices": [ { "fr": "Une fatha" }, { "fr": "Une damma" }, { "fr": "Une kasra" } ],
+      "answer": 0,
+      "explain": "Le présent est {ar|يَمَسُّ} : la première lettre ({ar|م}) porte une fatha, parce que l'origine est {ar|مَسِسَ}, avec une kasra."
+    },
+    {
+      "id": "medine-t2.l29.practice-2#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "سَدَّ",
+      "answers": ["يَسُدُّ"],
+      "fr": "Il bouche.",
+      "instruction": "Donne le présent de ce verbe, avec « il ».",
+      "explain": "{ar|سَدَّ} → {ar|يَسُدُّ}."
+    },
+    {
+      "id": "medine-t2.l29.practice-2#5",
+      "type": "true_false",
+      "statement": { "fr": "Le verbe {ar|حَجَّ} vient, à l'origine, de {ar|حَجَجَ}." },
+      "answer": true,
+      "explain": "Vrai : les deux {ar|ج} identiques se sont fondus en un seul, avec une shadda. Le présent {ar|يَحُجُّ} vient de {ar|يَحْجُجُ}."
+    },
+    {
+      "id": "medine-t2.l29.practice-2#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "رَدَّ",
+      "answers": ["يَرُدُّ"],
+      "fr": "Il répond.",
+      "instruction": "Donne le présent de ce verbe, avec « il ».",
+      "explain": "{ar|رَدَّ} → {ar|يَرُدُّ}."
+    },
+    {
+      "id": "medine-t2.l29.practice-2#7",
+      "type": "true_false",
+      "statement": { "fr": "Le présent {ar|يَشَمُّ} vient, à l'origine, de {ar|يَشْمَمُ}." },
+      "answer": true,
+      "explain": "Vrai : les deux {ar|م} se fondent, et la fatha de la lettre du milieu passe sur la première lettre : {ar|يَشَمُّ}."
+    }
+  ]
+}

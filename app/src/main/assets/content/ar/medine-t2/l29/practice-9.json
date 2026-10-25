@@ -1,0 +1,144 @@
+{
+  "id": "medine-t2.l29.practice-9",
+  "type": "grammar",
+  "title": "Conjuguer {ar|عَدَّ}",
+  "icon": "notebook",
+  "screens": [
+    {
+      "id": "medine-t2.l29.practice-9#1",
+      "type": "tip",
+      "title": "Le tableau du professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur fait conjuguer {ar|عَدَّ} (« compter ») au passé, au présent et à l'impératif. Voici les dix sujets du livre ; regarde bien où la shadda reste et où elle se défait."
+        },
+        {
+          "type": "table",
+          "header": ["Sujet", "Passé", "Présent"],
+          "rows": [
+            ["{ar|حَامِدٌ}", "{ar|عَدَّ}", "{ar|يَعُدُّ}"],
+            ["{ar|الْأَوْلَادُ}", "{ar|عَدُّوا}", "{ar|يَعُدُّونَ}"],
+            ["{ar|آمِنَةُ}", "{ar|عَدَّتْ}", "{ar|تَعُدُّ}"],
+            ["{ar|الْبَنَاتُ}", "{ar|عَدَدْنَ}", "{ar|يَعْدُدْنَ}"],
+            ["{ar|أَنْتَ}", "{ar|عَدَدْتَ}", "{ar|تَعُدُّ}"],
+            ["{ar|أَنْتُمْ}", "{ar|عَدَدْتُمْ}", "{ar|تَعُدُّونَ}"],
+            ["{ar|أَنْتِ}", "{ar|عَدَدْتِ}", "{ar|تَعُدِّينَ}"],
+            ["{ar|أَنْتُنَّ}", "{ar|عَدَدْتُنَّ}", "{ar|تَعْدُدْنَ}"],
+            ["{ar|أَنَا}", "{ar|عَدَدْتُ}", "{ar|أَعُدُّ}"],
+            ["{ar|نَحْنُ}", "{ar|عَدَدْنَا}", "{ar|نَعُدُّ}"]
+          ]
+        },
+        {
+          "type": "table",
+          "header": ["À qui ?", "Impératif"],
+          "rows": [
+            ["{ar|عُدَّ يَا حَامِدُ}", "à un homme"],
+            ["{ar|عُدُّوا يَا أَوْلَادُ}", "à plusieurs hommes"],
+            ["{ar|عُدِّي يَا آمِنَةُ}", "à une femme"],
+            ["{ar|اُعْدُدْنَ يَا بَنَاتُ}", "à plusieurs femmes"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l29.practice-9#2",
+      "type": "fill_gap",
+      "sentence": "آمِنَةُ {0} الْكُتُبَ.",
+      "fr": "Āmina a compté les livres.",
+      "gaps": [ { "answers": ["عَدَّتْ"] } ],
+      "options": ["عَدَّتْ", "عَدَدْتِ", "عَدَدْنَ"],
+      "explain": "Le sujet {ar|آمِنَةُ} : « elle » → {ar|عَدَّتْ} (la shadda reste). {ar|عَدَدْتِ} serait « toi » ; {ar|عَدَدْنَ}, « elles »."
+    },
+    {
+      "id": "medine-t2.l29.practice-9#3",
+      "type": "fill_gap",
+      "sentence": "الْبَنَاتُ {0} الْكُتُبَ.",
+      "fr": "Les filles ont compté les livres.",
+      "gaps": [ { "answers": ["عَدَدْنَ"] } ],
+      "options": ["عَدَدْنَ", "عَدُّوا", "عَدَدْنَا"],
+      "explain": "Le sujet {ar|الْبَنَاتُ} : « elles » → {ar|عَدَدْنَ} (la shadda se défait). {ar|عَدُّوا} serait « ils » ; {ar|عَدَدْنَا}, « nous »."
+    },
+    {
+      "id": "medine-t2.l29.practice-9#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "عَدَّ",
+      "answers": ["عَدَدْتُمْ"],
+      "fr": "Vous avez compté.",
+      "instruction": "Conjugue ce verbe avec {ar|أَنْتُمْ} (« vous », des hommes).",
+      "explain": "{ar|عَدَّ} + {ar|تُمْ} → {ar|عَدَدْتُمْ}."
+    },
+    {
+      "id": "medine-t2.l29.practice-9#5",
+      "type": "fill_gap",
+      "sentence": "أَنْتُنَّ {0} الْكُتُبَ.",
+      "fr": "Vous avez compté les livres (vous, les femmes).",
+      "gaps": [ { "answers": ["عَدَدْتُنَّ"] } ],
+      "options": ["عَدَدْتُنَّ", "عَدَدْتُمْ", "عَدَدْتِ"],
+      "explain": "{ar|أَنْتُنَّ} : « vous », des femmes → {ar|عَدَدْتُنَّ}. {ar|عَدَدْتُمْ} serait pour des hommes ; {ar|عَدَدْتِ}, pour une seule femme."
+    },
+    {
+      "id": "medine-t2.l29.practice-9#6",
+      "type": "fill_gap",
+      "sentence": "الْأَوْلَادُ {0} الْكُتُبَ.",
+      "fr": "Les garçons comptent les livres.",
+      "gaps": [ { "answers": ["يَعُدُّونَ"] } ],
+      "options": ["يَعُدُّونَ", "يَعْدُدْنَ", "تَعُدُّونَ"],
+      "explain": "Le sujet {ar|الْأَوْلَادُ} : « ils » → {ar|يَعُدُّونَ}. {ar|يَعْدُدْنَ} serait « elles » ; {ar|تَعُدُّونَ}, « vous »."
+    },
+    {
+      "id": "medine-t2.l29.practice-9#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "يَعُدُّ",
+      "answers": ["تَعُدِّينَ"],
+      "fr": "Tu comptes (à une femme).",
+      "instruction": "Donne le présent de ce verbe avec {ar|أَنْتِ} (« toi », une femme).",
+      "explain": "{ar|يَعُدُّ} → {ar|تَعُدِّينَ}."
+    },
+    {
+      "id": "medine-t2.l29.practice-9#8",
+      "type": "fill_gap",
+      "sentence": "أَنْتُنَّ {0} الْكُتُبَ.",
+      "fr": "Vous comptez les livres (vous, les femmes).",
+      "gaps": [ { "answers": ["تَعْدُدْنَ"] } ],
+      "options": ["تَعْدُدْنَ", "تَعُدُّونَ", "تَعُدِّينَ"],
+      "explain": "{ar|أَنْتُنَّ} : « vous », des femmes → {ar|تَعْدُدْنَ} (la shadda se défait). {ar|تَعُدُّونَ} serait pour des hommes."
+    },
+    {
+      "id": "medine-t2.l29.practice-9#9",
+      "type": "fill_gap",
+      "sentence": "{0} يَا أَوْلَادُ.",
+      "fr": "Comptez, les garçons !",
+      "gaps": [ { "answers": ["عُدُّوا"] } ],
+      "options": ["عُدُّوا", "عُدِّي", "اُعْدُدْنَ"],
+      "explain": "On parle à plusieurs hommes : {ar|عُدُّوا}. {ar|عُدِّي} serait pour une femme ; {ar|اُعْدُدْنَ}, pour plusieurs femmes."
+    },
+    {
+      "id": "medine-t2.l29.practice-9#10",
+      "type": "true_false",
+      "statement": { "fr": "{ar|اُعْدُدْنَ} s'adresse à plusieurs hommes." },
+      "answer": false,
+      "explain": "Faux : le {ar|نَ} est le pronom des femmes. {ar|اُعْدُدْنَ} s'adresse à plusieurs femmes ; pour plusieurs hommes, on dit {ar|عُدُّوا}."
+    },
+    {
+      "id": "medine-t2.l29.practice-9#11",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَعُدُّونَ",
+      "answers": ["عُدُّوا"],
+      "fr": "Comptez !",
+      "instruction": "Donne l'ordre à plusieurs hommes, à partir de ce présent.",
+      "explain": "{ar|تَعُدُّونَ} → {ar|عُدُّوا} : on enlève {ar|تَ} et le {ar|نَ}."
+    },
+    {
+      "id": "medine-t2.l29.practice-9#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Comptez, les filles !",
+      "answers": ["اُعْدُدْنَ يَا بَنَاتُ."],
+      "explain": "À plusieurs femmes, la shadda se défait toujours : {ar|اُعْدُدْنَ}, avec la hamza de liaison."
+    }
+  ]
+}

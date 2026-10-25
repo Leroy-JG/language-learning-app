@@ -1,0 +1,80 @@
+{
+  "id": "medine-t2.l29.vocab-7",
+  "type": "vocabulary",
+  "title": "Une copie, un supplément, un instant",
+  "icon": "books",
+  "screens": [
+    { "id": "medine-t2.l29.vocab-7#1", "type": "present", "item": "w:nuskha" },
+    { "id": "medine-t2.l29.vocab-7#2", "type": "present", "item": "w:mazid" },
+    {
+      "id": "medine-t2.l29.vocab-7#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:nuskha",
+      "distractors": ["w:mazid", "w:qumama"]
+    },
+    { "id": "medine-t2.l29.vocab-7#4", "type": "present", "item": "w:hunayha" },
+    { "id": "medine-t2.l29.vocab-7#5", "type": "present", "item": "w:ghafil" },
+    { "id": "medine-t2.l29.vocab-7#6", "type": "present", "item": "w:hajj-2" },
+    {
+      "id": "medine-t2.l29.vocab-7#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:nuskha", "w:mazid", "w:hunayha", "w:ghafil"]
+    },
+    {
+      "id": "medine-t2.l29.vocab-7#8",
+      "type": "tip",
+      "title": "Trois petites constructions",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Construction", "Sens", "Exemple"],
+          "rows": [
+            ["{ar|مَزِيدٌ مِنَ} + un nom", "un supplément de…", "{ar|مَزِيدٌ مِنَ الشَّايِ}"],
+            ["{ar|غَافِلٌ عَنْ} + un nom", "inattentif à…, qui ignore…", "{ar|غَافِلٌ عَنِ الدَّرْسِ}"],
+            ["{ar|أَيَّامَ الْحَجِّ}", "pendant les jours du pèlerinage", "{ar|مَرِضَ زَيْدٌ أَيَّامَ الْحَجِّ.}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "{ar|هُنَيْهَةٌ} a la forme d'un diminutif ({ar|فُعَيْلَةٌ}, chapitre 25) : c'est « un tout petit moment »."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l29.vocab-7#9",
+      "type": "fill_gap",
+      "sentence": "اِشْتَرَيْتُ {0} مِنْ كِتَابٍ.",
+      "fr": "J'ai acheté un exemplaire d'un livre.",
+      "gaps": [ { "answers": ["نُسْخَةً"] } ],
+      "options": ["نُسْخَةً", "هُنَيْهَةً", "مَزِيدًا"],
+      "explain": "« Un exemplaire » : {ar|نُسْخَةً}. {ar|هُنَيْهَةً} voudrait dire « un instant » ; {ar|مَزِيدًا}, « un supplément »."
+    },
+    {
+      "id": "medine-t2.l29.vocab-7#10",
+      "type": "fill_gap",
+      "sentence": "اِنْتَظِرْنِي {0} يَا زَيْدُ.",
+      "fr": "Attends-moi un instant, Zayd.",
+      "gaps": [ { "answers": ["هُنَيْهَةً"] } ],
+      "options": ["هُنَيْهَةً", "نُسْخَةً", "غَافِلًا"],
+      "explain": "« Un instant » : {ar|هُنَيْهَةً}, à l'accusatif (c'est un complément de temps). {ar|نُسْخَةً} voudrait dire « un exemplaire »."
+    },
+    {
+      "id": "medine-t2.l29.vocab-7#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ne sois pas distrait.",
+      "answers": ["لَا تَكُنْ غَافِلًا."],
+      "explain": "{ar|لَا} + {ar|تَكُنْ} (jussif de {ar|كَانَ}, le {ar|و} est tombé) + {ar|غَافِلًا} (le prédicat, à l'accusatif)."
+    },
+    {
+      "id": "medine-t2.l29.vocab-7#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd a été malade pendant les jours du pèlerinage.",
+      "answers": ["مَرِضَ زَيْدٌ أَيَّامَ الْحَجِّ."],
+      "explain": "{ar|أَيَّامَ} est à l'accusatif (un complément de temps) ; {ar|الْحَجِّ}, au génitif, deuxième terme de l'annexion."
+    }
+  ]
+}

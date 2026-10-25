@@ -1,0 +1,78 @@
+{
+  "id": "medine-t2.l29.vocab-3",
+  "type": "vocabulary",
+  "title": "Sentir, toucher, baisser le regard",
+  "icon": "nose",
+  "screens": [
+    { "id": "medine-t2.l29.vocab-3#1", "type": "present", "item": "w:shamma" },
+    { "id": "medine-t2.l29.vocab-3#2", "type": "present", "item": "w:massa" },
+    {
+      "id": "medine-t2.l29.vocab-3#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:shamma",
+      "distractors": ["w:massa", "w:sabba-2"]
+    },
+    {
+      "id": "medine-t2.l29.vocab-3#4",
+      "type": "tip",
+      "title": "Deux verbes qui ont une fatha au présent",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour ces deux verbes, le présent a souvent une **fatha** sur la première lettre, et non une damma comme {ar|يَحُجُّ} ou {ar|يَعُدُّ} : {ar|يَشَمُّ}, {ar|يَمَسُّ}."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Sens"],
+          "rows": [
+            ["{ar|شَمَّ}", "{ar|يَشَمُّ}", "sentir (une odeur)"],
+            ["{ar|شَمَّ}", "{ar|يَشُمُّ}", "sentir (une odeur), l'autre forme"],
+            ["{ar|مَسَّ}", "{ar|يَمَسُّ}", "toucher"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Pour {ar|شَمَّ}, les deux présents existent : {ar|يَشُمُّ} (dans le tableau de vocabulaire du professeur) et {ar|يَشَمُّ} (dans ses exercices et son texte). Ce cours emploie surtout {ar|يَشَمُّ}, comme le texte du livre."
+        },
+        {
+          "type": "note",
+          "text": "Les formes d'origine de ces deux verbes, {ar|شَمِمَ} et {ar|مَسِسَ}, ont une kasra : tu le verras au passé."
+        }
+      ]
+    },
+    { "id": "medine-t2.l29.vocab-3#5", "type": "present", "item": "p:ghadda-basar" },
+    {
+      "id": "medine-t2.l29.vocab-3#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:shamma", "w:massa", "p:ghadda-basar"]
+    },
+    {
+      "id": "medine-t2.l29.vocab-3#7",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدٌ الزَّهْرَةَ.",
+      "fr": "Zayd a senti la fleur.",
+      "gaps": [ { "answers": ["شَمَّ"] } ],
+      "options": ["شَمَّ", "مَسَّ", "شَقَّ"],
+      "explain": "« Sentir une odeur » : {ar|شَمَّ}. {ar|مَسَّ} voudrait dire « toucher » ; {ar|شَقَّ}, « déchirer »."
+    },
+    {
+      "id": "medine-t2.l29.vocab-3#8",
+      "type": "fill_gap",
+      "sentence": "{0} الْوَلَدُ الزَّهْرَةَ.",
+      "fr": "Le garçon a touché la fleur.",
+      "gaps": [ { "answers": ["مَسَّ"] } ],
+      "options": ["مَسَّ", "شَمَّ", "صَبَّ"],
+      "explain": "« Toucher » : {ar|مَسَّ}. {ar|شَمَّ} voudrait dire « sentir » ; {ar|صَبَّ}, « verser »."
+    },
+    {
+      "id": "medine-t2.l29.vocab-3#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd a senti la fleur.",
+      "answers": ["شَمَّ زَيْدٌ الزَّهْرَةَ.", "زَيْدٌ شَمَّ الزَّهْرَةَ."],
+      "explain": "{ar|شَمَّ} + {ar|زَيْدٌ} (le sujet) + {ar|الزَّهْرَةَ} (l'objet, à l'accusatif)."
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "medine-t2.l29.practice-10",
+  "type": "grammar",
+  "title": "{ar|قَطُّ} et {ar|أَبَدًا}",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t2.l29.practice-10#1",
+      "type": "tip",
+      "title": "La remarque du professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur souligne la différence entre {ar|قَطُّ} (réservé au passé) et {ar|أَبَدًا} (réservé au futur). Voici ses phrases :"
+        },
+        { "type": "example", "ar": "مَا فَعَلْتُ هٰذَا قَطُّ.", "fr": "Je n'ai jamais fait cela." },
+        {
+          "type": "example",
+          "ar": "لَمْ أَتْرُكِ الصَّلَاةَ قَطُّ وَلَنْ أَتْرُكَهَا أَبَدًا.",
+          "fr": "Je n'ai jamais laissé la prière et je ne la laisserai jamais."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l29.practice-10#2",
+      "type": "order",
+      "fr": "Je n'ai jamais fait cela.",
+      "answers": [["مَا", "فَعَلْتُ", "هٰذَا", "قَطُّ"]],
+      "punctuation": ".",
+      "explain": "{ar|مَا} + le passé {ar|فَعَلْتُ} : un passé négatif ; {ar|قَطُّ} à la fin."
+    },
+    {
+      "id": "medine-t2.l29.practice-10#3",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je n'ai jamais mangé un plat aussi délicieux que celui-ci.",
+      "answers": ["لَمْ آكُلْ طَعَامًا لَذِيذًا مِثْلَ هٰذَا قَطُّ."],
+      "explain": "{ar|لَمْ آكُلْ} (jussif, avec la madda) + {ar|طَعَامًا لَذِيذًا} + {ar|مِثْلَ هٰذَا} + {ar|قَطُّ}."
+    },
+    {
+      "id": "medine-t2.l29.practice-10#4",
+      "type": "fill_gap",
+      "sentence": "لَمْ أَتْرُكِ الصَّلَاةَ {0} وَلَنْ أَتْرُكَهَا {1}.",
+      "fr": "Je n'ai jamais laissé la prière, et je ne la laisserai jamais.",
+      "gaps": [ { "answers": ["قَطُّ"] }, { "answers": ["أَبَدًا"] } ],
+      "options": ["قَطُّ", "أَبَدًا", "أَمْسِ"],
+      "explain": "{ar|لَمْ} nie le passé : {ar|قَطُّ}. {ar|لَنْ} nie le futur : {ar|أَبَدًا}."
+    },
+    {
+      "id": "medine-t2.l29.practice-10#5",
+      "type": "order",
+      "fr": "Je n'ai jamais entendu de paroles pareilles.",
+      "answers": [["لَمْ", "أَسْمَعْ", "كَلَامًا", "مِثْلَ", "هٰذَا", "قَطُّ"]],
+      "punctuation": ".",
+      "explain": "{ar|لَمْ أَسْمَعْ} + {ar|كَلَامًا مِثْلَ هٰذَا} (« des paroles pareilles ») + {ar|قَطُّ}."
+    },
+    {
+      "id": "medine-t2.l29.practice-10#6",
+      "type": "fill_gap",
+      "sentence": "كَيْفَ تَقُولُ: إِنَّكَ رَأَيْتَنِي فِي الْهِنْدِ؟ أَنَا مَا ذَهَبْتُ إِلَى الْهِنْدِ {0}.",
+      "fr": "Comment peux-tu dire que tu m'as vu en Inde ? Je ne suis jamais allé en Inde.",
+      "gaps": [ { "answers": ["قَطُّ"] } ],
+      "options": ["قَطُّ", "أَمْسِ", "الْآنَ"],
+      "explain": "{ar|مَا ذَهَبْتُ} : un passé négatif ; {ar|قَطُّ} veut dire « jamais » pour le passé."
+    },
+    {
+      "id": "medine-t2.l29.practice-10#7",
+      "type": "true_false",
+      "statement": { "fr": "{ar|قَطُّ} s'emploie pour parler du futur." },
+      "answer": false,
+      "explain": "Faux : {ar|قَطُّ} est réservé au passé. Pour le futur, on dit {ar|أَبَدًا}."
+    },
+    {
+      "id": "medine-t2.l29.practice-10#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Il ne fera jamais cela.",
+      "answers": ["لَنْ يَفْعَلَ هٰذَا أَبَدًا."],
+      "explain": "{ar|لَنْ} + {ar|يَفْعَلَ} (accusatif) + {ar|أَبَدًا} : un futur négatif."
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "id": "medine-t2.l29.revue-1",
+  "type": "review",
+  "title": "Revoir : la shadda et les deux sukūn",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t2.l29.revue-1#1",
+      "type": "tip",
+      "title": "Rappel : la shadda",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tu connais déjà quelques verbes qui se terminent par une lettre doublée : {ar|ظَنَّ}, {ar|رَدَّ}, {ar|أَحَبَّ} et {ar|رَنَّ}."
+        },
+        {
+          "type": "paragraph",
+          "text": "Une shadda cache **deux lettres identiques** : la première sans voyelle, la seconde avec une voyelle. Dans {ar|ظَنَّ}, on prononce deux {ar|ن}, mais on n'en écrit qu'un, avec une shadda."
+        },
+        {
+          "type": "example",
+          "ar": "ظَنَّ زَيْدٌ أَنَّ الْمَكْتَبَةَ مَفْتُوحَةٌ.",
+          "fr": "Zayd a pensé que la bibliothèque était ouverte."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l29.revue-1#2",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:zanna", "w:radda", "w:ahabba", "w:ranna"]
+    },
+    {
+      "id": "medine-t2.l29.revue-1#3",
+      "type": "true_false",
+      "statement": { "fr": "La racine de {ar|ظَنَّ} a trois lettres : {ar|ظ}, {ar|ن}, {ar|ن}." },
+      "answer": true,
+      "explain": "La shadda de {ar|ظَنَّ} remplace deux lettres identiques : la racine est {ar|ظ} {ar|ن} {ar|ن}."
+    },
+    {
+      "id": "medine-t2.l29.revue-1#4",
+      "type": "tip",
+      "title": "Rappel : deux lettres sākina ne se suivent pas",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au chapitre 21, tu as vu qu'en arabe, **deux lettres sākina ne se suivent pas** dans un mot. Quand on ajoute au verbe un pronom comme {ar|تُ}, sa dernière lettre devient sākina : si la lettre d'avant l'était déjà (c'est le cas d'un alif), elle tombe."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "أَرَادَ", "fr": "il a voulu" },
+              "to": { "ar": "أَرَدْتُ", "fr": "j'ai voulu" },
+              "label": "l'alif tombe devant le pronom"
+            },
+            {
+              "from": { "ar": "قَالَ", "fr": "il a dit" },
+              "to": { "ar": "قُلْتُ", "fr": "j'ai dit" },
+              "label": "l'alif tombe devant le pronom"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Ces pronoms, dont la première lettre porte une voyelle ({ar|تُ}, {ar|تَ}, {ar|تِ}, {ar|نَا}…), s'appellent {ar|ضَمِيرٌ مُتَّصِلٌ مُتَحَرِّكٌ} (chapitre 27) : un « pronom collé et mobile »."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l29.revue-1#5",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi l'alif de {ar|قَالَ} tombe-t-il dans {ar|قُلْتُ} ?" },
+      "choices": [
+        { "fr": "Parce que {ar|تُ} rend la lettre d'avant sākina, et deux lettres sākina ne se suivent pas" },
+        { "fr": "Parce que {ar|قَالَ} est un verbe au futur" },
+        { "fr": "Parce qu'un alif tombe toujours devant une lettre" }
+      ],
+      "answer": 0,
+      "explain": "Dans {ar|قَالْتُ}, deux lettres sākina se suivraient (l'alif et le {ar|ل}) : l'alif tombe, on dit {ar|قُلْتُ}."
+    },
+    { "id": "medine-t2.l29.revue-1#6", "type": "typing", "ask": "fr", "item": "w:radda" }
+  ]
+}

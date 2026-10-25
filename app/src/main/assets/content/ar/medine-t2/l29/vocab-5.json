@@ -1,0 +1,70 @@
+{
+  "id": "medine-t2.l29.vocab-5",
+  "type": "vocabulary",
+  "title": "L'odeur et l'égout",
+  "icon": "bath",
+  "screens": [
+    { "id": "medine-t2.l29.vocab-5#1", "type": "present", "item": "w:raiha" },
+    { "id": "medine-t2.l29.vocab-5#2", "type": "present", "item": "w:kariha" },
+    {
+      "id": "medine-t2.l29.vocab-5#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:raiha",
+      "distractors": ["w:kariha", "w:qumama"]
+    },
+    { "id": "medine-t2.l29.vocab-5#4", "type": "present", "item": "w:baluaa" },
+    {
+      "id": "medine-t2.l29.vocab-5#5",
+      "type": "tip",
+      "title": "Une odeur répugnante",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "L'adjectif suit le nom et s'accorde avec lui. {ar|رَائِحَةٌ} est féminin, donc l'adjectif prend le {ar|ة} : {ar|كَرِيهَةٌ}. Au masculin, ce serait {ar|كَرِيهٌ}."
+        },
+        { "type": "example", "ar": "أَشَمُّ رَائِحَةً كَرِيهَةً.", "fr": "Je sens une odeur répugnante." },
+        { "type": "example", "ar": "يَجْرِي الْمَاءُ فِي الْبَالُوعَةِ.", "fr": "L'eau coule dans l'égout." }
+      ]
+    },
+    {
+      "id": "medine-t2.l29.vocab-5#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:raiha", "w:kariha", "w:baluaa", "w:qumama"]
+    },
+    {
+      "id": "medine-t2.l29.vocab-5#7",
+      "type": "fill_gap",
+      "sentence": "هٰذِهِ {0} كَرِيهَةٌ.",
+      "fr": "Voici une odeur répugnante.",
+      "gaps": [ { "answers": ["رَائِحَةٌ"] } ],
+      "options": ["رَائِحَةٌ", "بَالُوعَةٌ", "قُمَامَةٌ"],
+      "explain": "« Une odeur » : {ar|رَائِحَةٌ}. {ar|بَالُوعَةٌ} voudrait dire « un égout » ; {ar|قُمَامَةٌ}, « des ordures »."
+    },
+    {
+      "id": "medine-t2.l29.vocab-5#8",
+      "type": "order",
+      "fr": "Je sens une odeur répugnante.",
+      "answers": [["أَشَمُّ", "رَائِحَةً", "كَرِيهَةً"]],
+      "punctuation": ".",
+      "explain": "{ar|أَشَمُّ} (« je sens ») + {ar|رَائِحَةً} (l'objet, à l'accusatif) + {ar|كَرِيهَةً} (l'adjectif, lui aussi à l'accusatif)."
+    },
+    {
+      "id": "medine-t2.l29.vocab-5#9",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:baluaa",
+      "distractors": ["w:raiha", "w:qumama"]
+    },
+    { "id": "medine-t2.l29.vocab-5#10", "type": "build", "item": "w:baluaa", "extra": ["ه"] },
+    {
+      "id": "medine-t2.l29.vocab-5#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'eau coule dans l'égout.",
+      "answers": ["يَجْرِي الْمَاءُ فِي الْبَالُوعَةِ.", "الْمَاءُ يَجْرِي فِي الْبَالُوعَةِ."],
+      "explain": "{ar|يَجْرِي} (présent de {ar|جَرَى}, « couler ») + {ar|الْمَاءُ} + {ar|فِي الْبَالُوعَةِ}."
+    }
+  ]
+}
