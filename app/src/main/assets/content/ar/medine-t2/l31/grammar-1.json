@@ -1,0 +1,106 @@
+{
+  "id": "medine-t2.l31.grammar-1",
+  "type": "grammar",
+  "title": "Le verbe à hamza",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t2.l31.grammar-1#1",
+      "type": "tip",
+      "title": "Une hamza dans la racine",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au chapitre 29, tu as vu que le professeur range les verbes sains en trois sortes. Il te reste à étudier la sorte du milieu : le **verbe à hamza** ({ar|الْفِعْلُ الْمَهْمُوزُ}). C'est tout verbe dont la racine contient une hamza ({ar|هَمْزَةٌ})."
+        },
+        {
+          "type": "table",
+          "header": ["Place de la hamza", "Exemples"],
+          "rows": [
+            ["à la 1ʳᵉ place", "{ar|أَكَلَ}, {ar|أَخَذَ}"],
+            ["à la 2ᵉ place", "{ar|سَأَلَ}"],
+            ["à la 3ᵉ place", "{ar|قَرَأَ}, {ar|بَدَأَ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Les grammairiens appellent ces trois cas {ar|مَهْمُوزُ الْفَاءِ}, {ar|مَهْمُوزُ الْعَيْنِ} et {ar|مَهْمُوزُ اللَّامِ}, d'après les lettres du verbe modèle {ar|فَعَلَ} (chapitre 25). Le professeur, lui, ne donne que la définition."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l31.grammar-1#2",
+      "type": "sort",
+      "categories": [ { "fr": "à la 1ʳᵉ place" }, { "fr": "à la 2ᵉ place" }, { "fr": "à la 3ᵉ place" } ],
+      "cards": [
+        { "ar": "أَكَلَ", "category": 0 },
+        { "ar": "أَخَذَ", "category": 0 },
+        { "ar": "سَأَلَ", "category": 1 },
+        { "ar": "قَرَأَ", "category": 2 },
+        { "ar": "بَدَأَ", "category": 2 }
+      ],
+      "instruction": "Où est la hamza dans la racine ?",
+      "explain": "{ar|أَكَلَ} et {ar|أَخَذَ} commencent par la hamza. Dans {ar|سَأَلَ}, elle est au milieu ({ar|س} {ar|أ} {ar|ل}). Dans {ar|قَرَأَ} et {ar|بَدَأَ}, elle est à la fin."
+    },
+    {
+      "id": "medine-t2.l31.grammar-1#3",
+      "type": "tip",
+      "title": "Un verbe comme les autres",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur le dit : un verbe à hamza **se conjugue comme les autres verbes**, sauf dans quelques cas (tu les verras à l'activité suivante). Regarde {ar|قَرَأَ} et {ar|سَأَلَ} à côté d'un verbe ordinaire, {ar|كَتَبَ} : ils suivent le même chemin."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Après {ar|لَنْ}", "Après {ar|لَمْ}", "Impératif"],
+          "rows": [
+            ["{ar|كَتَبَ}", "{ar|يَكْتُبُ}", "{ar|يَكْتُبَ}", "{ar|يَكْتُبْ}", "{ar|اُكْتُبْ}"],
+            ["{ar|قَرَأَ}", "{ar|يَقْرَأُ}", "{ar|يَقْرَأَ}", "{ar|يَقْرَأْ}", "{ar|اِقْرَأْ}"],
+            ["{ar|سَأَلَ}", "{ar|يَسْأَلُ}", "{ar|يَسْأَلَ}", "{ar|يَسْأَلْ}", "{ar|اِسْأَلْ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "La hamza reste là où elle est : seules changent les voyelles et le sukūn de la fin, exactement comme pour {ar|كَتَبَ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l31.grammar-1#4",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces verbes est un verbe à hamza ?" },
+      "choices": [ { "ar": "كَتَبَ" }, { "ar": "قَرَأَ" }, { "ar": "عَدَّ" }, { "ar": "قَالَ" } ],
+      "answer": 1,
+      "explain": "{ar|قَرَأَ} a une hamza à la fin de sa racine. {ar|كَتَبَ} est un verbe sālim, {ar|عَدَّ} un verbe doublé et {ar|قَالَ} un verbe défectueux."
+    },
+    {
+      "id": "medine-t2.l31.grammar-1#5",
+      "type": "fill_gap",
+      "sentence": "هُوَ لَمْ {0} الدَّرْسَ.",
+      "fr": "Il n'a pas lu la leçon.",
+      "gaps": [ { "answers": ["يَقْرَأْ"] } ],
+      "options": ["يَقْرَأْ", "أَقْرَأْ", "نَقْرَأْ"],
+      "explain": "Le sujet est {ar|هُوَ} : la lettre du présent est {ar|يَ}. Après {ar|لَمْ}, le verbe prend un sukūn : {ar|يَقْرَأْ}. {ar|أَقْرَأْ} serait « je » et {ar|نَقْرَأْ} « nous »."
+    },
+    {
+      "id": "medine-t2.l31.grammar-1#6",
+      "type": "spot",
+      "instruction": "Touche le verbe à hamza.",
+      "words": ["قَرَأَ", "زَيْدٌ", "الْكِتَابَ", "وَكَتَبَ", "الدَّرْسَ."],
+      "answers": [0],
+      "fr": "Zayd a lu le livre et a écrit la leçon.",
+      "explain": "{ar|قَرَأَ} a une hamza. {ar|كَتَبَ} n'en a pas : c'est un verbe sālim (le {ar|وَ} de {ar|وَكَتَبَ} veut dire « et »)."
+    },
+    {
+      "id": "medine-t2.l31.grammar-1#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Il n'a pas lu le livre.",
+      "answers": ["لَمْ يَقْرَأِ الْكِتَابَ."],
+      "explain": "{ar|لَمْ} + {ar|يَقْرَأْ}. Devant {ar|الْ}, le sukūn prend une kasra : {ar|يَقْرَأِ} (chapitre 14)."
+    },
+    { "id": "medine-t2.l31.grammar-1#8", "type": "build", "item": "w:saala", "extra": ["ئ"] }
+  ]
+}

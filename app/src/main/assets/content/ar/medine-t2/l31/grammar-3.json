@@ -1,0 +1,94 @@
+{
+  "id": "medine-t2.l31.grammar-3",
+  "type": "grammar",
+  "title": "Deux hamzas qui se rencontrent",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t2.l31.grammar-3#1",
+      "type": "tip",
+      "title": "« Je mange » : {ar|آكُلُ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Sur sa diapositive, le professeur écrit : « les Arabes ne prononcent jamais deux hamzas à la suite » ({ar|لَا تَلْتَقِي هَمْزَتَانِ فِي كَلَامِ الْعَرَبِ}). Voici le cas qu'il donne en exemple, et que tu as vu au chapitre 15 : pour dire « je », on met {ar|أَ} devant le présent. Si le verbe commence lui aussi par une hamza qui porte un sukūn, les deux hamzas se fondent en un alif madda ({ar|آ})."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "أَأْكُلُ", "fr": "forme de départ (jamais prononcée)" },
+              "to": { "ar": "آكُلُ", "fr": "je mange" }
+            },
+            {
+              "from": { "ar": "أَأْخُذُ", "fr": "forme de départ (jamais prononcée)" },
+              "to": { "ar": "آخُذُ", "fr": "je prends" }
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur le dit de façon générale. Retiens la règle précise : une hamza à fatha suivie d'une hamza à sukūn se fondent en {ar|آ}. On trouve pourtant deux hamzas de suite quand la seconde porte une voyelle (par exemple {ar|أَأُولَئِكَ} au chapitre 15)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l31.grammar-3#2",
+      "type": "sort",
+      "categories": [ { "fr": "je" }, { "fr": "nous" }, { "fr": "il" } ],
+      "cards": [
+        { "ar": "آكُلُ", "category": 0 },
+        { "ar": "نَأْكُلُ", "category": 1 },
+        { "ar": "يَأْكُلُ", "category": 2 },
+        { "ar": "آخُذُ", "category": 0 },
+        { "ar": "نَأْخُذُ", "category": 1 },
+        { "ar": "يَأْخُذُ", "category": 2 }
+      ],
+      "instruction": "Qui fait l'action ?",
+      "explain": "{ar|آكُلُ} et {ar|آخُذُ} : « je » (alif madda). {ar|نَأْكُلُ} et {ar|نَأْخُذُ} : « nous » (la lettre {ar|نَ}). {ar|يَأْكُلُ} et {ar|يَأْخُذُ} : « il » (la lettre {ar|يَ})."
+    },
+    {
+      "id": "medine-t2.l31.grammar-3#3",
+      "type": "fill_gap",
+      "sentence": "أَنَا {0} الْكِتَابَ.",
+      "fr": "Je prends le livre.",
+      "gaps": [ { "answers": ["آخُذُ"] } ],
+      "options": ["آخُذُ", "نَأْخُذُ", "يَأْخُذُ"],
+      "explain": "Avec {ar|أَنَا}, les deux hamzas se fondent : {ar|آخُذُ}."
+    },
+    {
+      "id": "medine-t2.l31.grammar-3#4",
+      "type": "true_false",
+      "statement": { "fr": "Pour dire « je mange », on écrit {ar|أَأْكُلُ}." },
+      "answer": false,
+      "explain": "Faux : les deux hamzas se fondent, on écrit {ar|آكُلُ}."
+    },
+    {
+      "id": "medine-t2.l31.grammar-3#5",
+      "type": "spot",
+      "instruction": "Touche le verbe où deux hamzas se sont fondues.",
+      "words": ["أَنَا", "آخُذُ", "دَفْتَرِي", "مَعِي."],
+      "answers": [1],
+      "fr": "Je prends mon cahier avec moi.",
+      "explain": "{ar|آخُذُ} commence par un alif madda : c'est {ar|أَ} + {ar|أْخُذُ}."
+    },
+    {
+      "id": "medine-t2.l31.grammar-3#6",
+      "type": "order",
+      "fr": "Est-ce que je prends ces cahiers ?",
+      "answers": [["أَآخُذُ", "هٰذِهِ", "الدَّفَاتِرَ"]],
+      "punctuation": "؟",
+      "explain": "La question {ar|أَ} se colle à {ar|آخُذُ} : {ar|أَآخُذُ} (chapitre 15)."
+    },
+    {
+      "id": "medine-t2.l31.grammar-3#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je prends mon cahier.",
+      "answers": ["آخُذُ دَفْتَرِي.", "أَنَا آخُذُ دَفْتَرِي."],
+      "explain": "{ar|آخُذُ} + {ar|دَفْتَرِي} : « mon cahier »."
+    },
+    { "id": "medine-t2.l31.grammar-3#8", "type": "build", "item": "w:akhadha", "extra": ["ؤ"] }
+  ]
+}

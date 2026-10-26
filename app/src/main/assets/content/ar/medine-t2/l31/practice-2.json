@@ -1,0 +1,109 @@
+{
+  "id": "medine-t2.l31.practice-2",
+  "type": "grammar",
+  "title": "Exercice 2 : trouver l'adjectif (1)",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t2.l31.practice-2#1",
+      "type": "tip",
+      "title": "Trouver l'adjectif et le nom qualifié",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "L'exercice 2 donne dix phrases : dans chacune, il faut trouver l'adjectif ({ar|النَّعْتُ}) et le nom qu'il décrit ({ar|الْمَنْعُوتُ}). Cherche d'abord le nom, puis le mot juste après lui qui a le même cas, le même genre, le même nombre et le même état défini ou indéfini."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Ici, cinq phrases ; les cinq autres sont dans l'activité suivante."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l31.practice-2#2",
+      "type": "spot",
+      "instruction": "Touche l'adjectif.",
+      "words": ["أُرِيدُ", "أَنْ", "أَشْرَبَ", "مَاءً", "بَارِدًا."],
+      "answers": [4],
+      "fr": "Je veux boire de l'eau froide.",
+      "explain": "{ar|بَارِدًا} décrit {ar|مَاءً} : même cas (accusatif), même genre (masculin), indéfini."
+    },
+    {
+      "id": "medine-t2.l31.practice-2#3",
+      "type": "spot",
+      "instruction": "Touche le nom qualifié ({ar|الْمَنْعُوتُ}).",
+      "words": ["أَقْرَأُ", "الْقُرْآنَ", "الْكَرِيمَ", "كُلَّ", "صَبَاحٍ."],
+      "answers": [1],
+      "fr": "Je lis le Noble Coran tous les matins.",
+      "explain": "{ar|الْكَرِيمَ} décrit {ar|الْقُرْآنَ} : tous deux sont définis et à l'accusatif."
+    },
+    {
+      "id": "medine-t2.l31.practice-2#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|أَسْكُنُ فِي بَيْتٍ جَمِيلٍ}, quel mot est le nom qualifié ({ar|الْمَنْعُوتُ}) ?" },
+      "choices": [ { "ar": "بَيْتٍ" }, { "ar": "جَمِيلٍ" }, { "ar": "أَسْكُنُ" } ],
+      "answer": 0,
+      "explain": "{ar|جَمِيلٍ} (adjectif) décrit {ar|بَيْتٍ} : tous deux sont au génitif, après la préposition {ar|فِي}."
+    },
+    {
+      "id": "medine-t2.l31.practice-2#5",
+      "type": "spot",
+      "instruction": "Touche l'adjectif.",
+      "words": ["لَا", "تَكْتُبَا", "بِالْقَلَمِ", "الْأَحْمَرِ."],
+      "answers": [3],
+      "fr": "N'écrivez pas (vous deux) avec le stylo rouge.",
+      "explain": "{ar|الْأَحْمَرِ} décrit {ar|الْقَلَمِ} : défini et au génitif."
+    },
+    {
+      "id": "medine-t2.l31.practice-2#6",
+      "type": "sort",
+      "categories": [ { "fr": "nom qualifié" }, { "fr": "adjectif" } ],
+      "cards": [
+        { "ar": "مَسْجِدٌ", "category": 0 },
+        { "ar": "كَبِيرٌ", "category": 1 },
+        { "ar": "مَنَارَتَانِ", "category": 0 },
+        { "ar": "جَمِيلَتَانِ", "category": 1 }
+      ],
+      "instruction": "Nom qualifié ou adjectif ?",
+      "explain": "{ar|فِي حَيِّنَا مَسْجِدٌ كَبِيرٌ. لَهُ مَنَارَتَانِ جَمِيلَتَانِ.} : {ar|كَبِيرٌ} décrit {ar|مَسْجِدٌ}, et {ar|جَمِيلَتَانِ} (duel féminin) décrit {ar|مَنَارَتَانِ}."
+    },
+    {
+      "id": "medine-t2.l31.practice-2#7",
+      "type": "fill_gap",
+      "sentence": "لَهُ مَنَارَتَانِ {0}.",
+      "fr": "Il a deux beaux minarets.",
+      "gaps": [ { "answers": ["جَمِيلَتَانِ"] } ],
+      "options": ["جَمِيلَتَانِ", "جَمِيلٌ", "جَمِيلَةٌ"],
+      "explain": "{ar|مَنَارَتَانِ} est un duel féminin : l'adjectif aussi, {ar|جَمِيلَتَانِ}."
+    },
+    {
+      "id": "medine-t2.l31.practice-2#8",
+      "type": "order",
+      "fr": "Je lis le Noble Coran tous les matins.",
+      "answers": [
+        ["أَقْرَأُ", "الْقُرْآنَ", "الْكَرِيمَ", "كُلَّ", "صَبَاحٍ"],
+        ["كُلَّ", "صَبَاحٍ", "أَقْرَأُ", "الْقُرْآنَ", "الْكَرِيمَ"],
+        ["أَقْرَأُ", "كُلَّ", "صَبَاحٍ", "الْقُرْآنَ", "الْكَرِيمَ"]
+      ],
+      "punctuation": ".",
+      "explain": "L'adjectif {ar|الْكَرِيمَ} suit toujours directement son nom {ar|الْقُرْآنَ}."
+    },
+    {
+      "id": "medine-t2.l31.practice-2#9",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|فِي حَيِّنَا مَسْجِدٌ كَبِيرٌ}, l'adjectif {ar|كَبِيرٌ} décrit {ar|حَيِّنَا}." },
+      "answer": false,
+      "explain": "Faux : {ar|كَبِيرٌ} est au nominatif et indéfini comme {ar|مَسْجِدٌ} ; {ar|حَيِّنَا} est au génitif."
+    },
+    {
+      "id": "medine-t2.l31.practice-2#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'habite dans une belle maison.",
+      "answers": ["أَسْكُنُ فِي بَيْتٍ جَمِيلٍ."],
+      "explain": "{ar|بَيْتٍ} après {ar|فِي} est au génitif ; {ar|جَمِيلٍ} aussi."
+    },
+    { "id": "medine-t2.l31.practice-2#11", "type": "build", "item": "w:ahmar", "extra": ["خ"] }
+  ]
+}

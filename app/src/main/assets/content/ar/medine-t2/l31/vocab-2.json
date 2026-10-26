@@ -1,0 +1,78 @@
+{
+  "id": "medine-t2.l31.vocab-2",
+  "type": "vocabulary",
+  "title": "Arabe, japonais et dictionnaire",
+  "icon": "books",
+  "screens": [
+    { "id": "medine-t2.l31.vocab-2#1", "type": "present", "item": "w:arabi" },
+    { "id": "medine-t2.l31.vocab-2#2", "type": "present", "item": "w:yabani" },
+    {
+      "id": "medine-t2.l31.vocab-2#3",
+      "type": "tip",
+      "title": "Les adjectifs de pays",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "{ar|يَابَانِيٌّ} vient du nom du pays : on enlève l'article de {ar|الْيَابَانُ} et on ajoute la terminaison {ar|◌ِيٌّ}. Tu connais le même mécanisme avec {ar|بَاكِسْتَانُ}."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            { "from": { "ar": "الْيَابَانُ", "fr": "le Japon" }, "to": { "ar": "يَابَانِيٌّ", "fr": "japonais" } },
+            {
+              "from": { "ar": "بَاكِسْتَانُ", "fr": "le Pakistan" },
+              "to": { "ar": "بَاكِسْتَانِيٌّ", "fr": "pakistanais" }
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Au féminin, on dit {ar|يَابَانِيَّةٌ}, comme dans {ar|الْيَابَانِيَّةُ} (« le japonais », la langue, tome 1, chapitre 10)."
+        }
+      ]
+    },
+    { "id": "medine-t2.l31.vocab-2#4", "type": "present", "item": "p:mujam-wasit" },
+    {
+      "id": "medine-t2.l31.vocab-2#5",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:arabi", "w:yabani", "w:bakistani", "w:jayyid"]
+    },
+    {
+      "id": "medine-t2.l31.vocab-2#6",
+      "type": "fill_gap",
+      "sentence": "هٰذَا مُعْجَمٌ {0}.",
+      "fr": "Ceci est un dictionnaire arabe.",
+      "gaps": [ { "answers": ["عَرَبِيٌّ"] } ],
+      "options": ["عَرَبِيٌّ", "عَرَبِيَّةٌ", "يَابَانِيٌّ"],
+      "explain": "{ar|مُعْجَمٌ} est masculin : l'adjectif aussi, {ar|عَرَبِيٌّ}. {ar|عَرَبِيَّةٌ} est le féminin, et {ar|يَابَانِيٌّ} voudrait dire « japonais »."
+    },
+    {
+      "id": "medine-t2.l31.vocab-2#7",
+      "type": "spot",
+      "instruction": "Touche l'adjectif.",
+      "words": ["مُحَمَّدٌ", "رَجُلٌ", "يَابَانِيٌّ."],
+      "answers": [2],
+      "fr": "Muḥammad est un homme japonais.",
+      "explain": "{ar|يَابَانِيٌّ} décrit {ar|رَجُلٌ} : c'est l'adjectif ({ar|النَّعْتُ})."
+    },
+    {
+      "id": "medine-t2.l31.vocab-2#8",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|وَسِيطٌ}, dans {ar|الْمُعْجَمُ الْوَسِيطُ} ?" },
+      "choices": [ { "fr": "moyen, intermédiaire" }, { "fr": "ancien" }, { "fr": "gratuit" } ],
+      "answer": 0,
+      "explain": "{ar|وَسِيطٌ} veut dire « moyen, intermédiaire »."
+    },
+    {
+      "id": "medine-t2.l31.vocab-2#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ceci est un dictionnaire arabe.",
+      "answers": ["هٰذَا مُعْجَمٌ عَرَبِيٌّ."],
+      "explain": "{ar|هٰذَا} + {ar|مُعْجَمٌ} + l'adjectif {ar|عَرَبِيٌّ}, au masculin comme le nom."
+    },
+    { "id": "medine-t2.l31.vocab-2#10", "type": "build", "item": "w:arabi", "extra": ["ى"] }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "id": "medine-t2.l31.practice-3",
+  "type": "grammar",
+  "title": "Exercice 2 : trouver l'adjectif (2)",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t2.l31.practice-3#1",
+      "type": "spot",
+      "instruction": "Touche l'adjectif.",
+      "words": ["أَيْنَ", "الْمُدَرِّسُونَ", "الْجُدُدُ؟"],
+      "answers": [2],
+      "fr": "Où sont les nouveaux enseignants ?",
+      "explain": "{ar|الْجُدُدُ} est le pluriel de {ar|جَدِيدٌ} : il décrit {ar|الْمُدَرِّسُونَ}."
+    },
+    {
+      "id": "medine-t2.l31.practice-3#2",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|حَفِظْتُ سُورَتَيْنِ طَوِيلَتَيْنِ}, quel mot est l'adjectif ?" },
+      "choices": [ { "ar": "طَوِيلَتَيْنِ" }, { "ar": "سُورَتَيْنِ" }, { "ar": "حَفِظْتُ" } ],
+      "answer": 0,
+      "explain": "{ar|طَوِيلَتَيْنِ} décrit {ar|سُورَتَيْنِ} : duel féminin à l'accusatif."
+    },
+    {
+      "id": "medine-t2.l31.practice-3#3",
+      "type": "sort",
+      "categories": [ { "fr": "nom qualifié" }, { "fr": "adjectif" } ],
+      "cards": [
+        { "ar": "رِجَالٌ", "category": 0 },
+        { "ar": "صَالِحُونَ", "category": 1 },
+        { "ar": "أَخُوكَ", "category": 0 },
+        { "ar": "الصَّغِيرُ", "category": 1 },
+        { "ar": "أَحْمَدُ", "category": 0 },
+        { "ar": "الْبَاكِسْتَانِيُّ", "category": 1 }
+      ],
+      "instruction": "Nom qualifié ou adjectif ?",
+      "explain": "{ar|هُمْ رِجَالٌ صَالِحُونَ}, {ar|أَيْنَ أَخُوكَ الصَّغِيرُ؟}, {ar|أَحْمَدُ الْبَاكِسْتَانِيُّ} : chaque adjectif suit le nom qu'il décrit."
+    },
+    {
+      "id": "medine-t2.l31.practice-3#4",
+      "type": "fill_gap",
+      "sentence": "هُمْ رِجَالٌ {0}.",
+      "fr": "Ce sont des hommes pieux.",
+      "gaps": [ { "answers": ["صَالِحُونَ"] } ],
+      "options": ["صَالِحُونَ", "صَالِحٌ", "صَالِحَاتٌ"],
+      "explain": "{ar|رِجَالٌ} est un pluriel d'hommes : l'adjectif est un pluriel masculin, {ar|صَالِحُونَ}."
+    },
+    {
+      "id": "medine-t2.l31.practice-3#5",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|الصَّغِيرُ} a-t-il l'article dans {ar|أَيْنَ أَخُوكَ الصَّغِيرُ؟}" },
+      "choices": [
+        { "fr": "Parce que {ar|أَخُوكَ} est défini (il est lié au pronom {ar|كَ})" },
+        { "fr": "Parce qu'un adjectif a toujours l'article" },
+        { "fr": "Parce que c'est une question" }
+      ],
+      "answer": 0,
+      "explain": "Un nom lié à un pronom est défini : son adjectif porte {ar|الْ}."
+    },
+    {
+      "id": "medine-t2.l31.practice-3#6",
+      "type": "true_false",
+      "statement": {
+        "fr": "Dans {ar|أَحْمَدُ الْبَاكِسْتَانِيُّ}, l'adjectif a l'article parce que {ar|أَحْمَدُ} est un nom propre, donc défini."
+      },
+      "answer": true,
+      "explain": "Vrai : un nom propre est défini, son adjectif aussi."
+    },
+    {
+      "id": "medine-t2.l31.practice-3#7",
+      "type": "order",
+      "fr": "Qu'est-ce qu'Aḥmad le Pakistanais t'a dit ?",
+      "answers": [
+        ["مَاذَا", "قَالَ", "لَكَ", "أَحْمَدُ", "الْبَاكِسْتَانِيُّ"],
+        ["مَاذَا", "قَالَ", "أَحْمَدُ", "الْبَاكِسْتَانِيُّ", "لَكَ"]
+      ],
+      "punctuation": "؟",
+      "explain": "L'adjectif {ar|الْبَاكِسْتَانِيُّ} suit {ar|أَحْمَدُ}."
+    },
+    {
+      "id": "medine-t2.l31.practice-3#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Où sont les nouveaux enseignants ?",
+      "answers": ["أَيْنَ الْمُدَرِّسُونَ الْجُدُدُ؟"],
+      "explain": "{ar|الْمُدَرِّسُونَ} est défini : {ar|الْجُدُدُ} porte l'article."
+    },
+    {
+      "id": "medine-t2.l31.practice-3#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai appris deux longues sourates par cœur.",
+      "answers": ["حَفِظْتُ سُورَتَيْنِ طَوِيلَتَيْنِ."],
+      "explain": "{ar|سُورَتَيْنِ} et {ar|طَوِيلَتَيْنِ} : duel féminin à l'accusatif."
+    },
+    { "id": "medine-t2.l31.practice-3#10", "type": "build", "item": "w:salih", "extra": ["س"] }
+  ]
+}

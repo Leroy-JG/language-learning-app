@@ -1,0 +1,143 @@
+{
+  "id": "medine-t2.l31.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t2.l31.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Qu'est-ce qu'un verbe à hamza ({ar|الْفِعْلُ الْمَهْمُوزُ}) ?" },
+      "choices": [
+        { "fr": "Un verbe dont la racine contient une hamza" },
+        { "fr": "Un verbe qui commence toujours par {ar|أَ}" },
+        { "fr": "Un verbe dont la racine contient une lettre doublée" }
+      ],
+      "answer": 0,
+      "explain": "C'est tout verbe dont la racine contient une hamza, au début ({ar|أَكَلَ}), au milieu ({ar|سَأَلَ}) ou à la fin ({ar|قَرَأَ})."
+    },
+    {
+      "id": "medine-t2.l31.quiz#2",
+      "type": "sort",
+      "categories": [ { "fr": "la hamza disparaît" }, { "fr": "la hamza reste" } ],
+      "cards": [
+        { "ar": "كُلْ", "category": 0 },
+        { "ar": "خُذْ", "category": 0 },
+        { "ar": "اِقْرَأْ", "category": 1 },
+        { "ar": "اِبْدَأْ", "category": 1 }
+      ],
+      "instruction": "À l'impératif, que devient la hamza ?",
+      "explain": "{ar|كُلْ} et {ar|خُذْ} ont perdu leur hamza ; {ar|اِقْرَأْ} et {ar|اِبْدَأْ} l'ont gardée."
+    },
+    {
+      "id": "medine-t2.l31.quiz#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:dalla",
+      "distractors": ["w:waqafa", "w:qaraa"]
+    },
+    {
+      "id": "medine-t2.l31.quiz#4",
+      "type": "fill_gap",
+      "sentence": "نَحْنُ {0} الْجُزْءَ الثَّالِثَ فِي الْأُسْبُوعِ الْقَادِمِ.",
+      "fr": "Nous commençons la troisième partie la semaine prochaine.",
+      "gaps": [ { "answers": ["نَبْدَأُ"] } ],
+      "options": ["نَبْدَأُ", "يَبْدَأُ", "أَبْدَأُ"],
+      "explain": "Le sujet est {ar|نَحْنُ} : le présent commence par {ar|نَ}."
+    },
+    {
+      "id": "medine-t2.l31.quiz#5",
+      "type": "true_false",
+      "statement": { "fr": "Pour dire « je mange », on écrit {ar|آكُلُ} : deux hamzas se fondent en un alif madda." },
+      "answer": true,
+      "explain": "Vrai : {ar|أَ} + {ar|أْكُلُ} → {ar|آكُلُ}."
+    },
+    {
+      "id": "medine-t2.l31.quiz#6",
+      "type": "question",
+      "prompt": { "fr": "Dans quelle famille range-t-on {ar|بَاعَ} (racine {ar|ب} {ar|ي} {ar|ع}) ?" },
+      "choices": [ { "ar": "الْأَجْوَفُ" }, { "ar": "الْمِثَالُ" }, { "ar": "النَّاقِصُ" } ],
+      "answer": 0,
+      "explain": "Sa lettre défectueuse ({ar|ي}) est au milieu de la racine : c'est un verbe creux, {ar|الْأَجْوَفُ}."
+    },
+    {
+      "id": "medine-t2.l31.quiz#7",
+      "type": "spot",
+      "instruction": "Touche l'adjectif.",
+      "words": ["أَيْنَ", "أَخُوكَ", "الصَّغِيرُ؟"],
+      "answers": [2],
+      "fr": "Où est ton petit frère ?",
+      "explain": "{ar|الصَّغِيرُ} décrit {ar|أَخُوكَ}."
+    },
+    {
+      "id": "medine-t2.l31.quiz#8",
+      "type": "fill_gap",
+      "sentence": "حَفِظْتُ سُورَتَيْنِ {0}.",
+      "fr": "J'ai appris deux longues sourates par cœur.",
+      "gaps": [ { "answers": ["طَوِيلَتَيْنِ"] } ],
+      "options": ["طَوِيلَتَيْنِ", "طَوِيلَتَانِ", "طَوِيلَيْنِ"],
+      "explain": "{ar|سُورَتَيْنِ} est un duel féminin à l'accusatif : {ar|طَوِيلَتَيْنِ}."
+    },
+    {
+      "id": "medine-t2.l31.quiz#9",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:dalla", "w:iltaqa", "w:naha", "w:waqa"]
+    },
+    {
+      "id": "medine-t2.l31.quiz#10",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi dit-on {ar|مُحَمَّدٌ الْيَابَانِيُّ}, avec l'article ?" },
+      "choices": [
+        { "fr": "Parce que {ar|مُحَمَّدٌ} est un nom propre, donc défini" },
+        { "fr": "Parce que {ar|يَابَانِيٌّ} est féminin" },
+        { "fr": "Parce que {ar|مُحَمَّدٌ} est au pluriel" }
+      ],
+      "answer": 0,
+      "explain": "Un adjectif est défini quand son nom l'est : un nom propre est défini."
+    },
+    {
+      "id": "medine-t2.l31.quiz#11",
+      "type": "order",
+      "fr": "Où est ton petit frère ?",
+      "answers": [["أَيْنَ", "أَخُوكَ", "الصَّغِيرُ"]],
+      "punctuation": "؟",
+      "explain": "L'adjectif suit son nom."
+    },
+    {
+      "id": "medine-t2.l31.quiz#12",
+      "type": "question",
+      "prompt": { "fr": "Quand commence-t-on la troisième partie, d'après le professeur ?" },
+      "choices": [ { "fr": "La semaine prochaine" }, { "fr": "Aujourd'hui" }, { "fr": "Demain" } ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t2.l31.dialogue-1#1" },
+      "explain": "{ar|فِي الْأُسْبُوعِ الْقَادِمِ إِنْ شَاءَ اللَّهُ}."
+    },
+    {
+      "id": "medine-t2.l31.quiz#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai une nouvelle voiture.",
+      "answers": ["عِنْدِي سَيَّارَةٌ جَدِيدَةٌ.", "لِي سَيَّارَةٌ جَدِيدَةٌ."],
+      "explain": "{ar|سَيَّارَةٌ} est féminin : {ar|جَدِيدَةٌ}."
+    },
+    {
+      "id": "medine-t2.l31.quiz#14",
+      "type": "true_false",
+      "statement": {
+        "fr": "L'adjectif de {ar|مَكَاتِبُ} (des bureaux) est en général au féminin singulier : {ar|مَكَاتِبُ جَدِيدَةٌ}."
+      },
+      "answer": true,
+      "explain": "Vrai : c'est la règle des pluriels de choses."
+    },
+    { "id": "medine-t2.l31.quiz#15", "type": "build", "item": "w:yabani", "extra": ["ى"] },
+    {
+      "id": "medine-t2.l31.quiz#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Il n'a pas lu le livre.",
+      "answers": ["لَمْ يَقْرَأِ الْكِتَابَ."],
+      "explain": "{ar|لَمْ} + {ar|يَقْرَأْ} ; devant {ar|الْ}, le sukūn prend une kasra."
+    }
+  ]
+}
