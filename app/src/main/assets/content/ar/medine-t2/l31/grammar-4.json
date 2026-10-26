@@ -18,7 +18,7 @@
           "header": ["Famille", "Ce que contient la racine", "Verbe modèle"],
           "rows": [
             ["{ar|السَّالِمُ}", "rien de particulier", "{ar|كَتَبَ}"],
-            ["{ar|الْمَهْمُوزُ}", "une hamza", "{ar|أَكَلَ}"],
+            ["{ar|الْمَهْمُوزُ}", "une hamza (et aucune lettre défectueuse)", "{ar|أَكَلَ}"],
             ["{ar|الْمُضَعَّفُ}", "une lettre doublée", "{ar|عَدَّ}"],
             ["{ar|الْمِثَالُ}", "une lettre défectueuse au début", "{ar|وَقَفَ}"],
             ["{ar|الْأَجْوَفُ}", "une lettre défectueuse au milieu", "{ar|قَالَ}"],
@@ -90,7 +90,7 @@
     {
       "id": "medine-t2.l31.grammar-4#4",
       "type": "sort",
-      "categories": [ { "fr": "seul un sukūn s'ajoute" }, { "fr": "une lettre tombe" } ],
+      "categories": [ { "fr": "seulement un sukūn à la fin" }, { "fr": "une lettre tombe aussi" } ],
       "cards": [
         { "ar": "لَمْ يَكْتُبْ", "category": 0 },
         { "ar": "لَمْ يَأْكُلْ", "category": 0 },
@@ -102,7 +102,7 @@
         { "ar": "لَمْ يَدْعُ", "category": 1 }
       ],
       "instruction": "Que devient le verbe après {ar|لَمْ} ?",
-      "explain": "Pour {ar|يَكْتُبُ}, {ar|يَأْكُلُ}, {ar|يَقِفُ} et {ar|يَقْرَأُ}, la damma devient un sukūn. Pour {ar|يَقُولُ}, {ar|يَبِيعُ}, {ar|يَمْشِي} et {ar|يَدْعُو}, la voyelle longue ou la lettre défectueuse tombe."
+      "explain": "Pour {ar|يَكْتُبُ}, {ar|يَأْكُلُ}, {ar|يَقِفُ} et {ar|يَقْرَأُ}, la damma finale devient un sukūn. Pour {ar|يَقُولُ}, {ar|يَبِيعُ}, {ar|يَمْشِي} et {ar|يَدْعُو}, la voyelle longue ou la lettre défectueuse tombe."
     },
     {
       "id": "medine-t2.l31.grammar-4#5",
@@ -161,8 +161,8 @@
     {
       "id": "medine-t2.l31.grammar-4#10",
       "type": "fill_gap",
-      "sentence": "هُوَ لَمْ {0} الْكِتَابَ.",
-      "fr": "Il n'a pas vendu le livre.",
+      "sentence": "هُوَ لَمْ {0} هٰذَا الْكِتَابَ.",
+      "fr": "Il n'a pas vendu ce livre.",
       "gaps": [ { "answers": ["يَبِعْ"] } ],
       "options": ["يَبِعْ", "يَبِيعُ", "بِعْ"],
       "explain": "Après {ar|لَمْ}, le jussif : {ar|يَبِعْ} (le {ar|ي} tombe). {ar|يَبِيعُ} est le présent ordinaire et {ar|بِعْ} l'impératif."
