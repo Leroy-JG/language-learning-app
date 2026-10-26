@@ -1,0 +1,157 @@
+{
+  "id": "medine-t2.l30.grammar-2",
+  "type": "grammar",
+  "title": "Le modèle : {ar|ذَهَبَ}",
+  "icon": "pen",
+  "screens": [
+    {
+      "id": "medine-t2.l30.grammar-2#1",
+      "type": "tip",
+      "title": "{ar|ذَهَبَ} à toutes les personnes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Voici {ar|ذَهَبَ} (« aller »), le verbe modèle du professeur, au passé et au présent. Tu connais déjà ces formes : les lettres de la racine ({ar|ذ} {ar|ه} {ar|ب}) restent toujours en place."
+        },
+        {
+          "type": "table",
+          "header": ["Sujet", "Passé", "Présent"],
+          "rows": [
+            ["il", "{ar|ذَهَبَ}", "{ar|يَذْهَبُ}"],
+            ["elle", "{ar|ذَهَبَتْ}", "{ar|تَذْهَبُ}"],
+            ["eux deux (deux hommes)", "{ar|ذَهَبَا}", "{ar|يَذْهَبَانِ}"],
+            ["elles deux", "{ar|ذَهَبَتَا}", "{ar|تَذْهَبَانِ}"],
+            ["ils", "{ar|ذَهَبُوا}", "{ar|يَذْهَبُونَ}"],
+            ["elles", "{ar|ذَهَبْنَ}", "{ar|يَذْهَبْنَ}"],
+            ["tu (à un homme)", "{ar|ذَهَبْتَ}", "{ar|تَذْهَبُ}"],
+            ["tu (à une femme)", "{ar|ذَهَبْتِ}", "{ar|تَذْهَبِينَ}"],
+            ["vous deux", "{ar|ذَهَبْتُمَا}", "{ar|تَذْهَبَانِ}"],
+            ["vous (plusieurs hommes)", "{ar|ذَهَبْتُمْ}", "{ar|تَذْهَبُونَ}"],
+            ["vous (plusieurs femmes)", "{ar|ذَهَبْتُنَّ}", "{ar|تَذْهَبْنَ}"],
+            ["je", "{ar|ذَهَبْتُ}", "{ar|أَذْهَبُ}"],
+            ["nous", "{ar|ذَهَبْنَا}", "{ar|نَذْهَبُ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Au présent, {ar|تَذْهَبَانِ} sert pour « elles deux » et pour « vous deux » ; {ar|تَذْهَبُ} pour « elle » et pour « toi » (un homme)."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Les pronoms {ar|هُمَا} et {ar|أَنْتُمَا} valent pour le masculin et le féminin : seul le verbe distingue {ar|ذَهَبَا} (deux hommes) et {ar|ذَهَبَتَا} (deux femmes)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l30.grammar-2#2",
+      "type": "question",
+      "prompt": { "fr": "Quelle forme veut dire « vous deux allez » ?" },
+      "choices": [ { "ar": "تَذْهَبَانِ" }, { "ar": "يَذْهَبَانِ" }, { "ar": "تَذْهَبُونَ" } ],
+      "answer": 0,
+      "explain": "« Vous deux » : {ar|تَ} au début, l'alif des deux et le {ar|نِ} final : {ar|تَذْهَبَانِ}. {ar|يَذْهَبَانِ} est « eux deux » (deux hommes) ; {ar|تَذْهَبُونَ}, « vous » (plusieurs hommes)."
+    },
+    {
+      "id": "medine-t2.l30.grammar-2#3",
+      "type": "tip",
+      "title": "L'impératif de {ar|ذَهَبَ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "L'impératif se forme à partir du présent, comme tu l'as vu au chapitre 14."
+        },
+        {
+          "type": "table",
+          "header": ["À qui parle-t-on ?", "Impératif"],
+          "rows": [
+            ["à un homme", "{ar|اِذْهَبْ}"],
+            ["à une femme", "{ar|اِذْهَبِي}"],
+            ["à deux personnes", "{ar|اِذْهَبَا}"],
+            ["à plusieurs hommes", "{ar|اِذْهَبُوا}"],
+            ["à plusieurs femmes", "{ar|اِذْهَبْنَ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Pour deux personnes, la forme est la même : deux hommes, deux femmes, ou un homme et une femme."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l30.grammar-2#4",
+      "type": "tip",
+      "title": "Sain ou pas : que devient la racine ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Avec « je » ({ar|تُ}), regarde ce que deviennent les lettres de la racine selon la sorte de verbe."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "ذَهَبَ", "fr": "il est allé" },
+              "to": { "ar": "ذَهَبْتُ", "fr": "je suis allé" },
+              "label": "sain : les trois lettres restent"
+            },
+            {
+              "from": { "ar": "قَالَ", "fr": "il a dit" },
+              "to": { "ar": "قُلْتُ", "fr": "j'ai dit" },
+              "label": "défectueux : l'alif tombe"
+            },
+            {
+              "from": { "ar": "حَجَّ", "fr": "il a accompli le pèlerinage" },
+              "to": { "ar": "حَجَجْتُ", "fr": "j'ai accompli le pèlerinage" },
+              "label": "doublé : la shadda se défait"
+            },
+            {
+              "from": { "ar": "مَشَى", "fr": "il a marché" },
+              "to": { "ar": "مَشَيْتُ", "fr": "j'ai marché" },
+              "label": "défectueux : l'alif devient {ar|ي}"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Avec un verbe sālim, tu n'as donc rien de particulier à retenir : on ajoute simplement les terminaisons, comme tu le fais depuis le chapitre 2."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l30.grammar-2#5",
+      "type": "question",
+      "prompt": { "fr": "Dans laquelle de ces formes une lettre de la racine a-t-elle disparu ?" },
+      "choices": [ { "ar": "قُلْتُ" }, { "ar": "كَتَبْتُ" }, { "ar": "جَلَسْتُ" } ],
+      "answer": 0,
+      "explain": "{ar|قَالَ} (racine {ar|ق} {ar|و} {ar|ل}) perd sa lettre du milieu devant {ar|تُ}. {ar|كَتَبْتُ} et {ar|جَلَسْتُ} viennent de verbes sālim : les trois lettres sont là."
+    },
+    {
+      "id": "medine-t2.l30.grammar-2#6",
+      "type": "fill_gap",
+      "sentence": "الْوَلَدَانِ {0} الدَّرْسَ.",
+      "fr": "Les deux garçons ont écrit la leçon.",
+      "gaps": [ { "answers": ["كَتَبَا"] } ],
+      "options": ["كَتَبَا", "كَتَبَتَا", "كَتَبُوا", "كَتَبْتُمَا"],
+      "explain": "Deux garçons, sujet placé avant le verbe : {ar|كَتَبَ} + l'alif des deux : {ar|كَتَبَا}. {ar|كَتَبَتَا} serait « elles deux »."
+    },
+    {
+      "id": "medine-t2.l30.grammar-2#7",
+      "type": "order",
+      "fr": "Nous nous sommes assis devant la porte.",
+      "answers": [["جَلَسْنَا", "أَمَامَ", "الْبَابِ"], ["أَمَامَ", "الْبَابِ", "جَلَسْنَا"]],
+      "punctuation": ".",
+      "explain": "{ar|جَلَسَ} + {ar|نَا} (« nous ») : {ar|جَلَسْنَا}, avec un sukūn sur le {ar|س}."
+    },
+    {
+      "id": "medine-t2.l30.grammar-2#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Elles deux se sont assises.",
+      "answers": ["جَلَسَتَا.", "هُمَا جَلَسَتَا."],
+      "explain": "« Elles deux » : {ar|جَلَسَ} + {ar|تَ} + l'alif des deux : {ar|جَلَسَتَا}."
+    }
+  ]
+}

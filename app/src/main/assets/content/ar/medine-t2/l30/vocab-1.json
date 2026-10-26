@@ -1,0 +1,73 @@
+{
+  "id": "medine-t2.l30.vocab-1",
+  "type": "vocabulary",
+  "title": "Des jumeaux qui se ressemblent",
+  "icon": "student",
+  "screens": [
+    { "id": "medine-t2.l30.vocab-1#1", "type": "present", "item": "w:tawam" },
+    { "id": "medine-t2.l30.vocab-1#2", "type": "present", "item": "w:shabah" },
+    {
+      "id": "medine-t2.l30.vocab-1#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:tawam",
+      "distractors": ["w:shabah", "w:akh"]
+    },
+    {
+      "id": "medine-t2.l30.vocab-1#4",
+      "type": "tip",
+      "title": "Un jumeau, deux jumeaux",
+      "blocks": [
+        {
+          "type": "compare",
+          "rows": [
+            { "from": { "ar": "تَوْأَمٌ", "fr": "un jumeau" }, "to": { "ar": "تَوْأَمَانِ", "fr": "deux jumeaux" } },
+            {
+              "from": { "ar": "تَوْأَمٌ", "fr": "un jumeau" },
+              "to": { "ar": "تَوَائِمُ", "fr": "des jumeaux (plusieurs)" }
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|شَبَهٌ} se construit avec {ar|بِ} : « une ressemblance avec… »."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l30.vocab-1#5",
+      "type": "fill_gap",
+      "sentence": "زَيْدٌ {0} يَاسِرٍ.",
+      "fr": "Zayd est le jumeau de Yāsir.",
+      "gaps": [ { "answers": ["تَوْأَمُ"] } ],
+      "options": ["تَوْأَمُ", "مُدَرِّسُ", "جَارُ"],
+      "explain": "« Le jumeau de Yāsir » : {ar|تَوْأَمُ يَاسِرٍ}, une annexion. {ar|مُدَرِّسُ} voudrait dire « le professeur » ; {ar|جَارُ}, « le voisin »."
+    },
+    {
+      "id": "medine-t2.l30.vocab-1#6",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:shabah",
+      "distractors": ["w:tawam", "w:akh"]
+    },
+    {
+      "id": "medine-t2.l30.vocab-1#7",
+      "type": "fill_gap",
+      "sentence": "فِي زَيْدٍ {0} بِيَاسِرٍ.",
+      "fr": "Il y a chez Zayd une ressemblance avec Yāsir.",
+      "gaps": [ { "answers": ["شَبَهٌ"] } ],
+      "options": ["شَبَهٌ", "تَوْأَمٌ", "أَخٌ"],
+      "explain": "{ar|شَبَهٌ بِ} : « une ressemblance avec ». {ar|تَوْأَمٌ} voudrait dire « un jumeau » ; {ar|أَخٌ}, « un frère »."
+    },
+    {
+      "id": "medine-t2.l30.vocab-1#8",
+      "type": "typing",
+      "ask": "audio",
+      "fr": "Zayd est le jumeau de Yāsir.",
+      "answers": ["زَيْدٌ تَوْأَمُ يَاسِرٍ."],
+      "explain": "{ar|تَوْأَمُ يَاسِرٍ} : « le jumeau de Yāsir » (une annexion)."
+    },
+    { "id": "medine-t2.l30.vocab-1#9", "type": "build", "item": "w:tawam", "extra": ["ب"] }
+  ]
+}

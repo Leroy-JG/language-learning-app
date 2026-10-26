@@ -1,0 +1,106 @@
+{
+  "id": "medine-t2.l30.practice-5",
+  "type": "grammar",
+  "title": "Ils veulent aller…",
+  "icon": "pen",
+  "screens": [
+    {
+      "id": "medine-t2.l30.practice-5#1",
+      "type": "tip",
+      "title": "Après {ar|أَنْ}, le {ar|نِ} tombe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur pose la question {ar|مَاذَا يُرِيدُ الطَّالِبَانِ الْجَدِيدَانِ؟} (« que veulent les deux nouveaux étudiants ? »). Après {ar|أَنْ}, le verbe est à l'accusatif : les « cinq verbes » perdent leur {ar|نِ}."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "يَذْهَبَانِ", "fr": "ils (deux) vont" },
+              "to": { "ar": "أَنْ يَذْهَبَا", "fr": "qu'ils (deux) aillent" }
+            },
+            {
+              "from": { "ar": "يَلْعَبَانِ", "fr": "ils (deux) jouent" },
+              "to": { "ar": "أَنْ يَلْعَبَا", "fr": "qu'ils (deux) jouent" }
+            },
+            {
+              "from": { "ar": "يَجْلِسَانِ", "fr": "ils (deux) s'assoient" },
+              "to": { "ar": "أَنْ يَجْلِسَا", "fr": "qu'ils (deux) s'assoient" }
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "{ar|يُرِيدَانِ} garde son {ar|نِ} : il est au nominatif. Le verbe qui suit {ar|أَنْ} le perd."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l30.practice-5#2",
+      "type": "fill_gap",
+      "sentence": "يُرِيدَانِ أَنْ {0} إِلَى الْمَهْجَعِ.",
+      "fr": "Ils veulent aller au dortoir.",
+      "gaps": [ { "answers": ["يَذْهَبَا"] } ],
+      "options": ["يَذْهَبَا", "يَذْهَبَانِ", "يَذْهَبُوا", "يَذْهَبَ"],
+      "instruction": "Que veulent les deux nouveaux étudiants ?",
+      "explain": "Après {ar|أَنْ}, {ar|يَذْهَبَانِ} perd son {ar|نِ} : {ar|أَنْ يَذْهَبَا}."
+    },
+    {
+      "id": "medine-t2.l30.practice-5#3",
+      "type": "fill_gap",
+      "sentence": "يُرِيدَانِ أَنْ {0} كُرَةَ السَّلَّةِ.",
+      "fr": "Ils veulent jouer au basket.",
+      "gaps": [ { "answers": ["يَلْعَبَا"] } ],
+      "options": ["يَلْعَبَا", "يَلْعَبَانِ", "يَلْعَبُوا", "يَلْعَبَ"],
+      "explain": "{ar|يَلْعَبَانِ} → {ar|أَنْ يَلْعَبَا}."
+    },
+    {
+      "id": "medine-t2.l30.practice-5#4",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi dit-on {ar|أَنْ يَذْهَبَا} et non {ar|أَنْ يَذْهَبَانِ} ?" },
+      "choices": [
+        { "fr": "Parce qu'après {ar|أَنْ}, le verbe est à l'accusatif et perd son {ar|نِ}" },
+        { "fr": "Parce que le verbe est au passé" },
+        { "fr": "Parce que le sujet est féminin" }
+      ],
+      "answer": 0,
+      "explain": "{ar|أَنْ} met le présent à l'accusatif. Pour les « cinq verbes », la marque de l'accusatif est la chute du {ar|نِ}."
+    },
+    {
+      "id": "medine-t2.l30.practice-5#5",
+      "type": "fill_gap",
+      "sentence": "يُرِيدَانِ أَنْ {0} الْقَهْوَةَ.",
+      "fr": "Ils veulent boire du café.",
+      "gaps": [ { "answers": ["يَشْرَبَا"] } ],
+      "options": ["يَشْرَبَا", "يَشْرَبَانِ", "يَشْرَبُوا", "يَشْرَبَ"],
+      "explain": "{ar|يَشْرَبَانِ} → {ar|أَنْ يَشْرَبَا}."
+    },
+    {
+      "id": "medine-t2.l30.practice-5#6",
+      "type": "fill_gap",
+      "sentence": "يُرِيدَانِ أَنْ {0} الْأَخْبَارَ.",
+      "fr": "Ils veulent entendre les nouvelles.",
+      "gaps": [ { "answers": ["يَسْمَعَا"] } ],
+      "options": ["يَسْمَعَا", "يَسْمَعَانِ", "يَسْمَعُوا", "يَسْمَعَ"],
+      "explain": "{ar|يَسْمَعَانِ} → {ar|أَنْ يَسْمَعَا}."
+    },
+    {
+      "id": "medine-t2.l30.practice-5#7",
+      "type": "order",
+      "fr": "Ils veulent s'asseoir devant le professeur.",
+      "answers": [["يُرِيدَانِ", "أَنْ", "يَجْلِسَا", "أَمَامَ", "الْمُدَرِّسِ"]],
+      "punctuation": ".",
+      "explain": "{ar|يُرِيدَانِ} garde son {ar|نِ} ; {ar|يَجْلِسَانِ} le perd après {ar|أَنْ}."
+    },
+    {
+      "id": "medine-t2.l30.practice-5#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ils veulent boire du café.",
+      "answers": ["يُرِيدَانِ أَنْ يَشْرَبَا الْقَهْوَةَ.", "هُمَا يُرِيدَانِ أَنْ يَشْرَبَا الْقَهْوَةَ."],
+      "explain": "{ar|يُرِيدَانِ أَنْ يَشْرَبَا} : le premier verbe garde son {ar|نِ}, le second le perd."
+    }
+  ]
+}

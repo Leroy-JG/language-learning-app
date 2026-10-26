@@ -1,0 +1,136 @@
+{
+  "id": "medine-t2.l30.dialogue-1",
+  "type": "dialogue",
+  "title": "Deux nouveaux étudiants",
+  "icon": "student",
+  "screens": [
+    {
+      "id": "medine-t2.l30.dialogue-1#1",
+      "type": "dialogue",
+      "title": "Deux nouveaux étudiants",
+      "intro": "Deux jeunes gens se tiennent à la porte, et le professeur leur parle. Écoute les formes du duel : {ar|اُدْخُلَا}, {ar|أَنْتُمَا}, {ar|وَصَلْتُمَا}.",
+      "speakers": { "M": { "name": "Le professeur", "voice": "m1" }, "H": { "name": "Ḥasan", "voice": "m2" } },
+      "lines": [
+        { "speaker": "M", "ar": "اُدْخُلَا. مَنْ أَنْتُمَا؟", "fr": "Entrez, vous deux. Qui êtes-vous ?" },
+        { "speaker": "H", "ar": "نَحْنُ طَالِبَانِ جَدِيدَانِ.", "fr": "Nous sommes deux nouveaux étudiants." },
+        {
+          "speaker": "M",
+          "ar": "مَرْحَبًا بِكُمَا. مِنْ أَيْنَ أَنْتُمَا؟",
+          "fr": "Bienvenue à vous deux. D'où êtes-vous ?"
+        },
+        { "speaker": "H", "ar": "نَحْنُ مِنَ الصِّينِ.", "fr": "Nous sommes de Chine." },
+        {
+          "speaker": "M",
+          "ar": "مَتَى وَصَلْتُمَا إِلَى الْمَدِينَةِ الْمُنَوَّرَةِ؟",
+          "fr": "Quand êtes-vous arrivés à Médine ?"
+        },
+        { "speaker": "H", "ar": "وَصَلْنَا أَمْسِ.", "fr": "Nous sommes arrivés hier." },
+        { "speaker": "M", "ar": "أَتَوْأَمَانِ أَنْتُمَا؟", "fr": "Êtes-vous jumeaux ?" },
+        {
+          "speaker": "H",
+          "ar": "نَعَمْ، وَكَيْفَ عَرَفْتَ ذٰلِكَ يَا أُسْتَاذُ؟",
+          "fr": "Oui. Et comment as-tu su cela, professeur ?"
+        },
+        {
+          "speaker": "M",
+          "ar": "عَرَفْتُ مِنَ الشَّبَهِ الَّذِي بَيْنَكُمَا. مَا أَسْمَاؤُكُمَا؟",
+          "fr": "Je l'ai su à la ressemblance qui est entre vous. Quels sont vos noms ?"
+        },
+        {
+          "speaker": "H",
+          "ar": "اِسْمِي الْحَسَنُ، وَأَخِي اسْمُهُ الْحُسَيْنُ.",
+          "fr": "Mon nom est al-Ḥasan, et le nom de mon frère est al-Ḥusayn."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l30.dialogue-1#2",
+      "type": "tip",
+      "title": "Des petites formes à repérer",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Dans le texte", "Sens", "À retenir"],
+          "rows": [
+            ["{ar|اُدْخُلَا}", "entrez, vous deux", "l'impératif de {ar|دَخَلَ}, pour deux personnes (chapitre 14)"],
+            ["{ar|مَرْحَبًا بِكُمَا}", "bienvenue à vous deux", "{ar|بِ} + le pronom collé {ar|كُمَا}"],
+            ["{ar|وَصَلْتُمَا}", "vous deux êtes arrivés", "{ar|وَصَلَ} + {ar|تُمَا}"],
+            [
+              "{ar|أَتَوْأَمَانِ أَنْتُمَا؟}",
+              "êtes-vous jumeaux ?",
+              "{ar|أَ} de la question + {ar|تَوْأَمَانِ}, le duel de {ar|تَوْأَمٌ}"
+            ],
+            ["{ar|بَيْنَكُمَا}", "entre vous deux", "{ar|بَيْنَ} + {ar|كُمَا}"],
+            ["{ar|أَسْمَاؤُكُمَا}", "vos noms (à vous deux)", "le pluriel de {ar|اِسْمٌ} + {ar|كُمَا}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans {ar|وَصَلْنَا} et {ar|وَصَلْتُمَا}, le {ar|و} du début reste : il ne tombe qu'au présent ({ar|يَصِلُ}) et à l'impératif ({ar|صِلْ})."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l30.dialogue-1#3",
+      "type": "question",
+      "prompt": { "fr": "D'où viennent les deux jeunes gens ?" },
+      "choices": [ { "fr": "De Chine" }, { "fr": "D'Inde" }, { "fr": "Du Japon" } ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t2.l30.dialogue-1#1" },
+      "explain": "{ar|نَحْنُ مِنَ الصِّينِ} : « nous sommes de Chine »."
+    },
+    {
+      "id": "medine-t2.l30.dialogue-1#4",
+      "type": "true_false",
+      "statement": { "fr": "Les deux jeunes gens sont arrivés à Médine il y a un an." },
+      "answer": false,
+      "context": { "dialogue": "medine-t2.l30.dialogue-1#1" },
+      "explain": "Faux : {ar|وَصَلْنَا أَمْسِ}, « nous sommes arrivés hier »."
+    },
+    {
+      "id": "medine-t2.l30.dialogue-1#5",
+      "type": "fill_gap",
+      "sentence": "{0} طَالِبَانِ جَدِيدَانِ.",
+      "fr": "Nous sommes deux nouveaux étudiants.",
+      "gaps": [ { "answers": ["نَحْنُ"] } ],
+      "options": ["نَحْنُ", "أَنَا", "هِيَ"],
+      "context": { "dialogue": "medine-t2.l30.dialogue-1#1" },
+      "explain": "Le jeune homme parle de lui et de son frère : {ar|نَحْنُ} (« nous »). {ar|أَنَا} est « moi » ; {ar|هِيَ}, « elle »."
+    },
+    {
+      "id": "medine-t2.l30.dialogue-1#6",
+      "type": "question",
+      "prompt": { "fr": "Comment le professeur a-t-il deviné qu'ils sont jumeaux ?" },
+      "choices": [ { "fr": "À leur ressemblance" }, { "fr": "À leurs noms" }, { "fr": "À leurs livres" } ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t2.l30.dialogue-1#1" },
+      "explain": "{ar|عَرَفْتُ مِنَ الشَّبَهِ الَّذِي بَيْنَكُمَا} : « je l'ai su à la ressemblance qui est entre vous »."
+    },
+    {
+      "id": "medine-t2.l30.dialogue-1#7",
+      "type": "spot",
+      "instruction": "Touche le mot qui veut dire « entre vous deux ».",
+      "words": ["عَرَفْتُ", "مِنَ", "الشَّبَهِ", "الَّذِي", "بَيْنَكُمَا."],
+      "answers": [4],
+      "fr": "Je l'ai su à la ressemblance qui est entre vous.",
+      "explain": "{ar|بَيْنَكُمَا} = {ar|بَيْنَ} (« entre ») + {ar|كُمَا} (« vous deux »)."
+    },
+    {
+      "id": "medine-t2.l30.dialogue-1#8",
+      "type": "order",
+      "fr": "Quand êtes-vous arrivés à Médine ?",
+      "answers": [["مَتَى", "وَصَلْتُمَا", "إِلَى", "الْمَدِينَةِ", "الْمُنَوَّرَةِ"]],
+      "punctuation": "؟",
+      "explain": "{ar|مَتَى} (« quand ») + {ar|وَصَلْتُمَا} (« vous deux êtes arrivés ») + {ar|إِلَى الْمَدِينَةِ الْمُنَوَّرَةِ}."
+    },
+    {
+      "id": "medine-t2.l30.dialogue-1#9",
+      "type": "typing",
+      "ask": "audio",
+      "fr": "Nous sommes arrivés hier.",
+      "answers": ["وَصَلْنَا أَمْسِ."],
+      "explain": "{ar|وَصَلَ} + {ar|نَا} (« nous ») : {ar|وَصَلْنَا}, suivi de {ar|أَمْسِ} (« hier »)."
+    }
+  ]
+}

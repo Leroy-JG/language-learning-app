@@ -1,0 +1,140 @@
+{
+  "id": "medine-t2.l30.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t2.l30.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Qu'est-ce qu'un verbe sain ?" },
+      "choices": [
+        { "fr": "Un verbe dont la racine n'a aucune lettre défectueuse" },
+        { "fr": "Un verbe qui n'a pas de hamza" },
+        { "fr": "Un verbe qui a une lettre doublée" }
+      ],
+      "answer": 0,
+      "explain": "Un verbe sain n'a ni {ar|و}, ni {ar|ي}, ni alif défectueux dans sa racine. Il peut avoir une hamza ou une lettre doublée : ce sont deux de ses trois sortes."
+    },
+    {
+      "id": "medine-t2.l30.quiz#2",
+      "type": "sort",
+      "categories": [ { "ar": "السَّالِمُ" }, { "ar": "الْمَهْمُوزُ" }, { "ar": "الْمُضَعَّفُ" } ],
+      "cards": [
+        { "ar": "جَلَسَ", "category": 0 },
+        { "ar": "فَتَحَ", "category": 0 },
+        { "ar": "سَأَلَ", "category": 1 },
+        { "ar": "قَرَأَ", "category": 1 },
+        { "ar": "رَدَّ", "category": 2 },
+        { "ar": "ظَنَّ", "category": 2 }
+      ],
+      "instruction": "À quelle sorte de verbe sain appartient-il ?",
+      "explain": "{ar|جَلَسَ} et {ar|فَتَحَ} : trois lettres ordinaires. {ar|سَأَلَ} et {ar|قَرَأَ} : une hamza. {ar|رَدَّ} et {ar|ظَنَّ} : une lettre doublée."
+    },
+    {
+      "id": "medine-t2.l30.quiz#3",
+      "type": "true_false",
+      "statement": { "fr": "Le verbe {ar|قَالَ} est un verbe sain." },
+      "answer": false,
+      "explain": "Faux : sa racine ({ar|ق} {ar|و} {ar|ل}) contient un {ar|و}, une lettre défectueuse. C'est un verbe défectueux, de la famille {ar|الْأَجْوَفُ}."
+    },
+    {
+      "id": "medine-t2.l30.quiz#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:tawam",
+      "distractors": ["w:shabah", "w:muraqib"]
+    },
+    {
+      "id": "medine-t2.l30.quiz#5",
+      "type": "fill_gap",
+      "sentence": "أَيْنَ الطَّالِبَتَانِ؟ {0} إِلَى الْمُصَلَّى.",
+      "fr": "Où sont les deux étudiantes ? Elles (deux) sont allées au lieu de prière.",
+      "gaps": [ { "answers": ["ذَهَبَتَا"] } ],
+      "options": ["ذَهَبَتَا", "ذَهَبَا", "ذَهَبْتُمَا"],
+      "explain": "Deux étudiantes : {ar|ذَهَبَتَا}. {ar|ذَهَبَا} serait deux hommes ; {ar|ذَهَبْتُمَا}, « vous deux »."
+    },
+    {
+      "id": "medine-t2.l30.quiz#6",
+      "type": "question",
+      "prompt": { "fr": "Quel verbe est l'ordre donné à deux personnes ?" },
+      "choices": [ { "ar": "اِذْهَبَا" }, { "ar": "تَذْهَبَانِ" }, { "ar": "ذَهَبَا" } ],
+      "answer": 0,
+      "explain": "{ar|اِذْهَبَا} est l'impératif. {ar|تَذْهَبَانِ} est un présent (« vous deux allez ») ; {ar|ذَهَبَا} est un passé (« eux deux sont allés »)."
+    },
+    {
+      "id": "medine-t2.l30.quiz#7",
+      "type": "fill_gap",
+      "sentence": "يُرِيدَانِ أَنْ {0} أَمَامَ الْمُدَرِّسِ.",
+      "fr": "Ils veulent s'asseoir devant le professeur.",
+      "gaps": [ { "answers": ["يَجْلِسَا"] } ],
+      "options": ["يَجْلِسَا", "يَجْلِسَانِ", "يَجْلِسُوا"],
+      "explain": "Après {ar|أَنْ}, {ar|يَجْلِسَانِ} perd son {ar|نِ} : {ar|يَجْلِسَا}."
+    },
+    {
+      "id": "medine-t2.l30.quiz#8",
+      "type": "spot",
+      "instruction": "Touche les deux verbes qui ont le pronom « vous deux » collé.",
+      "words": ["رَأَيْتُكُمَا", "فِي", "الْمَسْجِدِ", "وَسَأَلْتُكُمَا", "عَنِ", "الدَّرْسِ."],
+      "answers": [0, 3],
+      "fr": "Je vous ai vus à la mosquée et je vous ai interrogés sur le cours.",
+      "explain": "{ar|رَأَيْتُكُمَا} et {ar|وَسَأَلْتُكُمَا} se terminent par {ar|كُمَا} : « vous deux »."
+    },
+    {
+      "id": "medine-t2.l30.quiz#9",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:mahad", "w:muqarrar", "w:muraqib", "w:kibar"]
+    },
+    {
+      "id": "medine-t2.l30.quiz#10",
+      "type": "fill_gap",
+      "sentence": "قَالَ الْمُدَرِّسُ لِلطَّالِبَيْنِ: {0} فِي الْمَكْتَبَةِ أَمْسِ.",
+      "fr": "Le professeur a dit aux deux étudiants : je vous ai vus à la bibliothèque hier.",
+      "gaps": [ { "answers": ["رَأَيْتُكُمَا"] } ],
+      "options": ["رَأَيْتُكُمَا", "رَأَيْتُهُمَا", "رَأَيْتُكُمْ"],
+      "explain": "Le professeur parle à deux personnes : {ar|كُمَا}. {ar|هُمَا} serait « eux deux »."
+    },
+    {
+      "id": "medine-t2.l30.quiz#11",
+      "type": "question",
+      "prompt": { "fr": "Dans quelle faculté al-Ḥusayn veut-il étudier ?" },
+      "choices": [ { "fr": "La faculté de la charia" }, { "fr": "La faculté du Noble Coran" }, { "fr": "Aucune faculté" } ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t2.l30.dialogue-2#1" },
+      "explain": "{ar|أُرِيدُ أَنْ أَدْرُسَ بِكُلِّيَّةِ الشَّرِيعَةِ}."
+    },
+    {
+      "id": "medine-t2.l30.quiz#12",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la marque du nominatif des cinq verbes ?" },
+      "choices": [ { "fr": "Le maintien du {ar|ن}" }, { "fr": "La damma" }, { "fr": "La chute du {ar|ن}" } ],
+      "answer": 0,
+      "explain": "{ar|يَذْهَبَانِ} garde son {ar|نِ} au nominatif : {ar|ثُبُوتُ النُّونِ}. La chute du {ar|نِ} est la marque de l'accusatif et du jussif."
+    },
+    {
+      "id": "medine-t2.l30.quiz#13",
+      "type": "order",
+      "fr": "Nous voulons aller voir le surveillant.",
+      "answers": [["نُرِيدُ", "أَنْ", "نَذْهَبَ", "إِلَى", "الْمُرَاقِبِ"]],
+      "punctuation": ".",
+      "explain": "{ar|نُرِيدُ أَنْ نَذْهَبَ} : après {ar|أَنْ}, le verbe est à l'accusatif (fatha)."
+    },
+    {
+      "id": "medine-t2.l30.quiz#14",
+      "type": "true_false",
+      "statement": { "fr": "{ar|اِنْتَهَى} est un verbe sain." },
+      "answer": false,
+      "explain": "Faux : son {ar|ى} final est une lettre défectueuse ({ar|يَنْتَهِي} au présent). C'est un verbe défectueux, de la famille {ar|النَّاقِصُ}."
+    },
+    { "id": "medine-t2.l30.quiz#15", "type": "build", "item": "w:mahad", "extra": ["ب"] },
+    {
+      "id": "medine-t2.l30.quiz#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Qu'Allah vous fasse réussir, vous deux.",
+      "answers": ["وَفَّقَكُمَا اللَّهُ."],
+      "explain": "{ar|وَفَّقَ} + {ar|كُمَا} (« vous deux ») + {ar|اللَّهُ}."
+    }
+  ]
+}

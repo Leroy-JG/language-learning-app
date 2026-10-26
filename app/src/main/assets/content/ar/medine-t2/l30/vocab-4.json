@@ -1,0 +1,82 @@
+{
+  "id": "medine-t2.l30.vocab-4",
+  "type": "vocabulary",
+  "title": "Réussir et finir",
+  "icon": "star",
+  "screens": [
+    { "id": "medine-t2.l30.vocab-4#1", "type": "present", "item": "w:waffaqa" },
+    { "id": "medine-t2.l30.vocab-4#2", "type": "present", "item": "w:intaha" },
+    {
+      "id": "medine-t2.l30.vocab-4#3",
+      "type": "tip",
+      "title": "Deux verbes à quatre formes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Voici les deux verbes avec leur présent, leur impératif et leur nom d'action, comme dans le tableau du professeur."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action"],
+          "rows": [
+            ["{ar|وَفَّقَ}", "{ar|يُوَفِّقُ}", "{ar|وَفِّقْ}", "{ar|تَوْفِيقًا}"],
+            ["{ar|اِنْتَهَى}", "{ar|يَنْتَهِي}", "{ar|اِنْتَهِ}", "{ar|اِنْتِهَاءً}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|اِنْتَهَى} est un verbe à finale défectueuse (chapitre 27) : son {ar|ى} devient {ar|ي} au présent ; à l'impératif, ce {ar|ي} tombe."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l30.vocab-4#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:intaha",
+      "distractors": ["w:waffaqa", "w:kharaja"]
+    },
+    {
+      "id": "medine-t2.l30.vocab-4#5",
+      "type": "fill_gap",
+      "sentence": "{0} الْحِصَّةُ.",
+      "fr": "La séance est terminée.",
+      "gaps": [ { "answers": ["اِنْتَهَتِ"] } ],
+      "options": ["اِنْتَهَتِ", "اِنْتَهَى", "اِنْتَهَيْنَ"],
+      "explain": "{ar|الْحِصَّةُ} est féminin : le verbe est au féminin, {ar|اِنْتَهَتِ} (l'alif tombe devant {ar|تْ}, et la kasra vient devant {ar|الْ}). {ar|اِنْتَهَى} serait au masculin ; {ar|اِنْتَهَيْنَ}, « elles »."
+    },
+    {
+      "id": "medine-t2.l30.vocab-4#6",
+      "type": "true_false",
+      "statement": { "fr": "Le {ar|و} de {ar|وَفَّقَ} tombe au présent, comme celui de {ar|وَعَدَ}." },
+      "answer": false,
+      "explain": "Faux : on dit {ar|يُوَفِّقُ}, avec le {ar|و}. Le {ar|و} qui tombe ({ar|وَعَدَ} → {ar|يَعِدُ}) concerne le verbe simple de trois lettres."
+    },
+    {
+      "id": "medine-t2.l30.vocab-4#7",
+      "type": "fill_gap",
+      "sentence": "{0} اللَّهُ.",
+      "fr": "Qu'Allah vous fasse réussir, vous deux.",
+      "gaps": [ { "answers": ["وَفَّقَكُمَا"] } ],
+      "options": ["وَفَّقَكُمَا", "وَفَّقَهُمَا", "وَفَّقَكَ"],
+      "explain": "« Vous deux » : le pronom {ar|كُمَا} se colle au verbe. {ar|وَفَّقَهُمَا} serait « eux deux » ; {ar|وَفَّقَكَ}, « toi » (un homme)."
+    },
+    {
+      "id": "medine-t2.l30.vocab-4#8",
+      "type": "order",
+      "fr": "La séance est terminée.",
+      "answers": [["اِنْتَهَتِ", "الْحِصَّةُ"]],
+      "punctuation": ".",
+      "explain": "Le verbe est avant son sujet : il est au féminin singulier, {ar|اِنْتَهَتِ}."
+    },
+    {
+      "id": "medine-t2.l30.vocab-4#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Qu'Allah vous fasse réussir, vous deux.",
+      "answers": ["وَفَّقَكُمَا اللَّهُ."],
+      "explain": "{ar|وَفَّقَ} + {ar|كُمَا} (« vous deux ») + le sujet {ar|اللَّهُ}."
+    }
+  ]
+}
