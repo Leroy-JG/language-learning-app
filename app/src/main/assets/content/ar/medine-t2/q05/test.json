@@ -1,0 +1,218 @@
+{
+  "id": "medine-t2.q05.test",
+  "type": "test",
+  "title": "Défi 5",
+  "icon": "notebook",
+  "screens": [
+    {
+      "id": "medine-t2.q05.test#1",
+      "type": "multi",
+      "prompt": {
+        "fr": "Coche les pronoms collés du nominatif ({ar|الضَّمَائِرُ الْمُتَّصِلَةُ الْمَرْفُوعَةُ}) d'un verbe au présent."
+      },
+      "choices": [
+        { "fr": "{ar|◌ِي} ({ar|يَاءُ الْمُخَاطَبَةِ}) : « toi » (une femme)" },
+        { "ar": "أَنْتَ" },
+        { "ar": "تُ" },
+        { "ar": "نَا" },
+        { "fr": "{ar|◌َا} ({ar|أَلِفُ الِاثْنَيْنِ}) : « les deux »" },
+        { "fr": "{ar|◌ِي} : « mon », « me » (1ʳᵉ personne)" },
+        { "ar": "كُمَا" },
+        { "fr": "{ar|◌ْنَ} ({ar|نُونُ النِّسْوَةِ}) : « elles »" },
+        { "fr": "{ar|◌ُو} ({ar|وَاوُ الْجَمَاعَةِ}) : « ils »" },
+        { "ar": "هُمْ" }
+      ],
+      "answers": [0, 4, 7, 8],
+      "shuffle": false,
+      "points": 10,
+      "explain": "Au présent, le sujet collé est le {ar|ي} de « toi » (une femme), l'{ar|ا} des deux, le {ar|ن} des femmes ou le {ar|و} du groupe. {ar|تُ} et {ar|نَا} sont des terminaisons du passé (au présent, « je » et « nous » sont marqués par la lettre qui précède le verbe). {ar|أَنْتَ} et {ar|هُمْ} sont des pronoms isolés, {ar|كُمَا} et le {ar|ي} de « mon » ne sont pas des sujets collés."
+    },
+    {
+      "id": "medine-t2.q05.test#2",
+      "type": "multi",
+      "prompt": { "fr": "Par quelles lettres peut commencer un verbe au présent ? Coche-les." },
+      "choices": [ { "ar": "أَ" }, { "ar": "كَ" }, { "ar": "نَ" }, { "ar": "يَ" }, { "ar": "رَ" }, { "ar": "تَ" } ],
+      "answers": [0, 2, 3, 5],
+      "shuffle": false,
+      "points": 10,
+      "explain": "Un verbe au présent commence par l'une des lettres de {ar|أَنَيْتُ} : {ar|أَ} (je), {ar|نَ} (nous), {ar|يَ} (il, ils) et {ar|تَ} (tu, elle, vous). {ar|كَ} et {ar|رَ} n'en font pas partie."
+    },
+    {
+      "id": "medine-t2.q05.test#3",
+      "type": "question",
+      "prompt": {
+        "fr": "Le verbe au présent est variable ({ar|مُعْرَبٌ}) dans certains cas et invariable ({ar|مَبْنِيٌّ}) dans d'autres."
+      },
+      "choices": [ { "fr": "Vrai" }, { "fr": "Faux" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Vrai : il est variable en général, mais invariable avec le {ar|نَ} des femmes ({ar|يَكْتُبْنَ}) et avec le {ar|نَّ} d'insistance ({ar|يَكْتُبَنَّ})."
+    },
+    {
+      "id": "medine-t2.q05.test#4",
+      "type": "question",
+      "prompt": { "fr": "Le verbe au passé ({ar|الْفِعْلُ الْمَاضِي}) est invariable ({ar|مَبْنِيٌّ})." },
+      "choices": [ { "fr": "Vrai" }, { "fr": "Faux" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Vrai : le passé est toujours invariable ({ar|كَتَبَ}, {ar|كَتَبَتْ}, {ar|كَتَبُوا})."
+    },
+    {
+      "id": "medine-t2.q05.test#5",
+      "type": "question",
+      "prompt": { "fr": "Le verbe à l'impératif ({ar|فِعْلُ الْأَمْرِ}) est invariable ({ar|مَبْنِيٌّ})." },
+      "choices": [ { "fr": "Vrai" }, { "fr": "Faux" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Vrai : l'impératif est toujours invariable ({ar|اُكْتُبْ}) ; sa fin dépend seulement de la personne à qui l'on parle."
+    },
+    {
+      "id": "medine-t2.q05.test#6",
+      "type": "question",
+      "prompt": { "fr": "Le verbe au présent ({ar|الْفِعْلُ الْمُضَارِعُ}) est toujours invariable ({ar|مَبْنِيٌّ})." },
+      "choices": [ { "fr": "Vrai" }, { "fr": "Faux" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Faux : le présent est variable ({ar|مُعْرَبٌ}), sauf dans deux cas (le {ar|نَ} des femmes et le {ar|نَّ} d'insistance)."
+    },
+    {
+      "id": "medine-t2.q05.test#7",
+      "type": "multi",
+      "prompt": { "fr": "Quelles sont les marques de base ({ar|الْإِعْرَابُ الْأَصْلِيُّ}) du verbe au présent ? Coche-les." },
+      "choices": [
+        { "ar": "فِي الرَّفْعِ ضَمَّةٌ" },
+        { "ar": "فِي النَّصْبِ كَسْرَةٌ" },
+        { "ar": "فِي النَّصْبِ فَتْحَةٌ" },
+        { "ar": "فِي الْجَرِّ كَسْرَةٌ" },
+        { "ar": "فِي الْجَزْمِ كَسْرَةٌ" },
+        { "ar": "فِي الْجَزْمِ سُكُونٌ" }
+      ],
+      "answers": [0, 2, 5],
+      "shuffle": false,
+      "points": 10,
+      "explain": "Les marques de base du présent sont la damma au nominatif, la fatha à l'accusatif et le sukūn au jussif. Un verbe n'est jamais au génitif ({ar|الْجَرُّ}) ; la kasra n'est pas une marque du présent."
+    },
+    {
+      "id": "medine-t2.q05.test#8",
+      "type": "multi",
+      "prompt": { "fr": "Quels sont les états ({ar|الْإِعْرَابُ}) du verbe au présent ? Coche-les." },
+      "choices": [
+        { "ar": "الرَّفْعُ" },
+        { "ar": "النَّصْبُ" },
+        { "ar": "الْجَرُّ" },
+        { "ar": "الْخَفْضُ" },
+        { "ar": "الْجَزْمُ" }
+      ],
+      "answers": [0, 1, 4],
+      "shuffle": false,
+      "points": 5,
+      "explain": "Le présent peut être au nominatif ({ar|الرَّفْعُ}), à l'accusatif ({ar|النَّصْبُ}) ou au jussif ({ar|الْجَزْمُ}). Le génitif ({ar|الْجَرُّ}, ou {ar|الْخَفْضُ}) est réservé aux noms."
+    },
+    {
+      "id": "medine-t2.q05.test#9",
+      "type": "multi",
+      "prompt": { "fr": "Quand le verbe au présent est-il invariable ({ar|مَبْنِيٌّ}) ? Coche les cas." },
+      "choices": [
+        { "ar": "مَعَ نُونِ النِّسْوَةِ" },
+        { "ar": "مَعَ نُونِ التَّوْكِيدِ" },
+        { "ar": "مَعَ يَاءِ الْمُخَاطَبَةِ" },
+        { "ar": "مَعَ وَاوِ الْجَمَاعَةِ" }
+      ],
+      "answers": [0, 1],
+      "shuffle": false,
+      "points": 5,
+      "explain": "Le présent est invariable avec le {ar|نَ} des femmes ({ar|يَكْتُبْنَ}) et avec le {ar|نَّ} d'insistance ({ar|يَكْتُبَنَّ}). Avec le {ar|ي} de « toi » ou le {ar|و} du groupe, il reste variable (le {ar|ن} final marque le cas)."
+    },
+    {
+      "id": "medine-t2.q05.test#10",
+      "type": "multi",
+      "prompt": { "fr": "Quand le verbe au présent a-t-il une marque secondaire ({ar|إِعْرَابٌ فَرْعِيٌّ}) ? Coche les cas." },
+      "choices": [
+        { "fr": "avec le {ar|نَ} des femmes ({ar|نُونُ النِّسْوَةِ}) : {ar|هُنَّ}" },
+        { "fr": "avec le {ar|ي} de « toi » ({ar|يَاءُ الْمُخَاطَبَةِ}) : {ar|أَنْتِ}" },
+        { "fr": "avec {ar|نَا} : {ar|نَحْنُ}" },
+        { "fr": "avec l'{ar|ا} des deux ({ar|أَلِفُ الِاثْنَيْنِ}) : {ar|أَنْتُمَا}" },
+        { "fr": "avec le {ar|و} du groupe ({ar|وَاوُ الْجَمَاعَةِ}) : {ar|أَنْتُمْ}, {ar|هُمْ}" },
+        { "fr": "quand sa fin est une lettre défectueuse ({ar|و}, {ar|ي}, {ar|ى})" }
+      ],
+      "answers": [1, 3, 4, 5],
+      "shuffle": false,
+      "points": 5,
+      "explain": "Le présent a une marque secondaire avec le {ar|ي} de « toi », l'{ar|ا} des deux et le {ar|و} du groupe (les cinq verbes), et quand sa fin est une lettre défectueuse. Avec le {ar|نَ} des femmes, il est invariable ; avec « nous », la lettre du présent est {ar|نَ} et la marque de base reste la damma."
+    },
+    {
+      "id": "medine-t2.q05.test#11",
+      "type": "question",
+      "prompt": { "fr": "Conjugue {ar|يَكْتُبُ} au présent avec le pronom {ar|أَنْتِ}." },
+      "choices": [ { "ar": "تَكْتُبَانِ" }, { "ar": "تَكْتُبِينَ" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Pour « toi » (une femme), le présent prend {ar|◌ِينَ} : {ar|تَكْتُبِينَ}."
+    },
+    {
+      "id": "medine-t2.q05.test#12",
+      "type": "question",
+      "prompt": { "fr": "Conjugue {ar|يَكْتُبُ} au présent avec le pronom {ar|أَنْتُمَا}." },
+      "choices": [ { "ar": "تَكْتُبَانِ" }, { "ar": "تَكْتُبِينَ" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Pour « vous deux », le présent prend {ar|◌َانِ} : {ar|تَكْتُبَانِ}."
+    },
+    {
+      "id": "medine-t2.q05.test#13",
+      "type": "question",
+      "prompt": { "fr": "Conjugue {ar|يَكْتُبُ} au présent avec le pronom {ar|هُمْ}." },
+      "choices": [ { "ar": "يَكْتُبُونَ" }, { "ar": "يَكْتُبَانِ" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Pour « ils », le présent prend {ar|◌ُونَ} : {ar|يَكْتُبُونَ}. {ar|يَكْتُبَانِ} est pour « eux deux »."
+    },
+    {
+      "id": "medine-t2.q05.test#14",
+      "type": "question",
+      "prompt": { "fr": "Conjugue {ar|يَكْتُبُ} au présent avec le pronom {ar|أَنَا}." },
+      "choices": [ { "ar": "نَكْتُبُ" }, { "ar": "أَكْتُبُ" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Pour « je », la lettre du présent est {ar|أَ} : {ar|أَكْتُبُ}."
+    },
+    {
+      "id": "medine-t2.q05.test#15",
+      "type": "question",
+      "prompt": { "fr": "Conjugue {ar|يَكْتُبُ} au présent avec le pronom {ar|نَحْنُ}." },
+      "choices": [ { "ar": "أَكْتُبُ" }, { "ar": "نَكْتُبُ" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Pour « nous », la lettre du présent est {ar|نَ} : {ar|نَكْتُبُ}."
+    },
+    {
+      "id": "medine-t2.q05.test#16",
+      "type": "question",
+      "prompt": { "fr": "Conjugue {ar|يَكْتُبُ} au présent avec le pronom {ar|هِيَ}." },
+      "choices": [ { "ar": "يَكْتُبُ" }, { "ar": "تَكْتُبُ" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Pour « elle », la lettre du présent est {ar|تَ} : {ar|تَكْتُبُ}."
+    },
+    {
+      "id": "medine-t2.q05.test#17",
+      "type": "question",
+      "prompt": { "fr": "Conjugue {ar|يَكْتُبُ} au présent avec le pronom {ar|هُنَّ}." },
+      "choices": [ { "ar": "يَكْتُبُونَ" }, { "ar": "تَكْتُبْنَ" }, { "ar": "يَكْتُبْنَ" } ],
+      "answer": 2,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Pour « elles », le présent prend la lettre {ar|يَ} et le pronom {ar|◌ْنَ} : {ar|يَكْتُبْنَ}. {ar|تَكْتُبْنَ} est pour « vous » (plusieurs femmes), {ar|يَكْتُبُونَ} pour « ils »."
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "id": "medine-t2.q09.test",
+  "type": "test",
+  "title": "Défi 9",
+  "icon": "notebook",
+  "screens": [
+    {
+      "id": "medine-t2.q09.test#1",
+      "type": "multi",
+      "prompt": {
+        "fr": "Parmi ces mots, lesquels sont des {ar|النَّوَاصِبُ} (ils mettent le verbe au présent à l'accusatif) ?"
+      },
+      "choices": [
+        { "ar": "لَا النَّاهِيَةُ" },
+        { "ar": "أَنْ" },
+        { "ar": "أَنَّ" },
+        { "ar": "لَامُ التَّعْلِيلِ" },
+        { "ar": "لَمْ" }
+      ],
+      "answers": [1, 3],
+      "shuffle": false,
+      "points": 10,
+      "explain": "{ar|أَنْ} et {ar|لَامُ التَّعْلِيلِ} mettent le verbe à l'accusatif ({ar|أَنْ يَكْتُبَ}, {ar|لِيَكْتُبَ}). {ar|لَا} d'interdiction et {ar|لَمْ} le mettent au jussif ; {ar|أَنَّ}, avec une shadda, se place devant un nom ou un pronom collé."
+    },
+    {
+      "id": "medine-t2.q09.test#2",
+      "type": "question",
+      "prompt": { "fr": "Parmi ces mots, lequel est un {ar|جَازِمٌ} (il met le verbe au présent au jussif) ?" },
+      "choices": [
+        { "ar": "لَا النَّاهِيَةُ" },
+        { "ar": "لَا النَّافِيَةُ" },
+        { "ar": "أَنْ" },
+        { "ar": "أَنَّ" },
+        { "ar": "لَامُ التَّعْلِيلِ" }
+      ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 10,
+      "explain": "{ar|لَا النَّاهِيَةُ} met le verbe au jussif ({ar|لَا تَكْتُبْ}). {ar|لَا النَّافِيَةُ} nie sans agir sur le verbe ; {ar|أَنْ} et {ar|لَامُ التَّعْلِيلِ} mettent le verbe à l'accusatif ; {ar|أَنَّ} se place devant un nom."
+    },
+    {
+      "id": "medine-t2.q09.test#3",
+      "type": "multi",
+      "prompt": { "fr": "Quelles sont les fonctions de {ar|أَنْ} sur le verbe au présent ? Coche-les." },
+      "choices": [
+        { "fr": "Mettre le verbe à l'accusatif ({ar|مَنْصُوبٌ})." },
+        { "fr": "Exprimer la cause, le but." },
+        { "fr": "Donner au verbe le sens du nom d'action ({ar|الْمَصْدَرُ})." }
+      ],
+      "answers": [0, 2],
+      "shuffle": false,
+      "points": 10,
+      "explain": "{ar|أَنْ} met le verbe à l'accusatif et lui donne le sens du nom d'action : {ar|أُرِيدُ أَنْ أَذْهَبَ} = {ar|أُرِيدُ الذَّهَابَ}. Dire le but, c'est le rôle de {ar|لَامُ التَّعْلِيلِ}."
+    },
+    {
+      "id": "medine-t2.q09.test#4",
+      "type": "multi",
+      "prompt": { "fr": "Quelles sont les fonctions de {ar|لَامُ التَّعْلِيلِ} sur le verbe au présent ? Coche-les." },
+      "choices": [
+        { "fr": "Mettre le verbe à l'accusatif ({ar|مَنْصُوبٌ})." },
+        { "fr": "Exprimer la cause, le but." },
+        { "fr": "Donner au verbe le sens du nom d'action ({ar|الْمَصْدَرُ})." }
+      ],
+      "answers": [0, 1],
+      "shuffle": false,
+      "points": 10,
+      "explain": "{ar|لَامُ التَّعْلِيلِ} met le verbe à l'accusatif et dit la cause ou le but : {ar|دَخَلْتُ الْمَطْعَمَ لِآكُلَ} (« pour manger »). Donner le sens du nom d'action, c'est le rôle de {ar|أَنْ}."
+    },
+    {
+      "id": "medine-t2.q09.test#5",
+      "type": "multi",
+      "prompt": { "fr": "Quelles sont les fonctions de {ar|لَا النَّاهِيَةُ} sur le verbe au présent ? Coche-les." },
+      "choices": [
+        { "fr": "Mettre le verbe au jussif ({ar|مَجْزُومٌ})." },
+        { "fr": "Exprimer la cause, le but." },
+        { "fr": "Donner au verbe le sens du nom d'action ({ar|الْمَصْدَرُ})." },
+        { "fr": "Exprimer l'interdiction." }
+      ],
+      "answers": [0, 3],
+      "shuffle": false,
+      "points": 10,
+      "explain": "{ar|لَا النَّاهِيَةُ} met le verbe au jussif et exprime l'interdiction : {ar|لَا تَكْتُبْ}."
+    },
+    {
+      "id": "medine-t2.q09.test#6",
+      "type": "multi",
+      "prompt": { "fr": "Quels sont les rôles du {ar|كَافُ التَّشْبِيهِ} (le {ar|كَ} de la comparaison) ? Coche-les." },
+      "choices": [
+        { "fr": "Mettre le nom à l'accusatif ({ar|مَنْصُوبٌ})." },
+        { "fr": "Mettre le nom au génitif ({ar|مَجْرُورٌ})." },
+        { "fr": "Exprimer la comparaison entre deux choses." },
+        { "fr": "Exprimer la quantité d'une chose." }
+      ],
+      "answers": [1, 2],
+      "shuffle": false,
+      "points": 10,
+      "explain": "Le {ar|كَ} est une préposition : il met le nom au génitif et exprime la comparaison : {ar|زَيْدٌ كَعَالِمٍ}."
+    },
+    {
+      "id": "medine-t2.q09.test#7",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|سَمَحَ}." },
+      "choices": [ { "fr": "Autoriser" }, { "fr": "Interdire" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|سَمَحَ} : il a permis, il a autorisé (autoriser)."
+    },
+    {
+      "id": "medine-t2.q09.test#8",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|أَمْكَنَ}." },
+      "choices": [ { "fr": "Être possible" }, { "fr": "Permettre" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|أَمْكَنَ} : il a été possible (être possible)."
+    },
+    {
+      "id": "medine-t2.q09.test#9",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|مُنْذُ}." },
+      "choices": [ { "fr": "Depuis" }, { "fr": "Jamais" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|مُنْذُ} : depuis."
+    },
+    {
+      "id": "medine-t2.q09.test#10",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|أَرَادَ}." },
+      "choices": [ { "fr": "Refuser" }, { "fr": "Vouloir" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|أَرَادَ} : il a voulu (vouloir)."
+    },
+    {
+      "id": "medine-t2.q09.test#11",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|اِنْقَلَبَ}." },
+      "choices": [ { "fr": "Se renverser" }, { "fr": "Se renfrogner" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|اِنْقَلَبَ} : il s'est renversé, il s'est retourné (se renverser)."
+    },
+    {
+      "id": "medine-t2.q09.test#12",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|كَذَبَ}." },
+      "choices": [ { "fr": "Mentir" }, { "fr": "Manger" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|كَذَبَ} : il a menti (mentir)."
+    },
+    {
+      "id": "medine-t2.q09.test#13",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|بَقِيَ}." },
+      "choices": [ { "fr": "Partir" }, { "fr": "Rester" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|بَقِيَ} : il est resté (rester)."
+    }
+  ]
+}

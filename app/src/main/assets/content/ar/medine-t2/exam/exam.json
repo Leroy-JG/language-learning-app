@@ -1,0 +1,720 @@
+{
+  "id": "medine-t2.exam.exam",
+  "type": "exam",
+  "title": "Le grand défi du tome 2",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t2.exam.exam#1",
+      "type": "question",
+      "prompt": { "fr": "Que sont les abrogeants ({ar|النَّوَاسِخُ}) ?" },
+      "choices": [
+        { "ar": "كَلِمَاتٌ تَعْمَلُ فِي الْمُبْتَدَأِ وَالْخَبَرِ" },
+        { "ar": "كَلِمَاتٌ تَعْمَلُ فِي الْفِعْلِ وَالْفَاعِلِ" }
+      ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 3,
+      "explain": "Les {ar|النَّوَاسِخُ} entrent sur une phrase nominale et changent le sens et les cas du sujet ({ar|الْمُبْتَدَأُ}) et du prédicat ({ar|الْخَبَرُ})."
+    },
+    {
+      "id": "medine-t2.exam.exam#2",
+      "type": "multi",
+      "prompt": { "fr": "Les abrogeants ({ar|النَّوَاسِخُ}) sont de deux sortes. Lesquelles ?" },
+      "choices": [ { "ar": "أَفْعَالٌ" }, { "ar": "حُرُوفٌ" }, { "ar": "أَسْمَاءٌ" } ],
+      "answers": [0, 1],
+      "shuffle": false,
+      "points": 3,
+      "explain": "Les abrogeants sont des verbes ({ar|أَفْعَالٌ} : {ar|كَانَ}, {ar|لَيْسَ}…) ou des particules ({ar|حُرُوفٌ} : {ar|إِنَّ}…)."
+    },
+    {
+      "id": "medine-t2.exam.exam#3",
+      "type": "multi",
+      "prompt": { "fr": "Parmi ces mots, lesquels appartiennent à la famille de {ar|كَانَ} ({ar|كَانَ وَأَخَوَاتُهَا}) ?" },
+      "choices": [
+        { "ar": "إِنَّ" },
+        { "ar": "كَانَ" },
+        { "ar": "لَعَلَّ" },
+        { "ar": "لَيْسَ" },
+        { "ar": "كَأَنَّ" },
+        { "ar": "مَا زَالَ" }
+      ],
+      "answers": [1, 3, 5],
+      "shuffle": false,
+      "points": 3,
+      "explain": "{ar|كَانَ}, {ar|لَيْسَ} et {ar|مَا زَالَ} sont des verbes de la famille de {ar|كَانَ}. {ar|إِنَّ}, {ar|لَعَلَّ} et {ar|كَأَنَّ} sont des particules de la famille de {ar|إِنَّ}."
+    },
+    {
+      "id": "medine-t2.exam.exam#4",
+      "type": "multi",
+      "prompt": { "fr": "Parmi ces mots, lesquels appartiennent à la famille de {ar|إِنَّ} ({ar|إِنَّ وَأَخَوَاتُهَا}) ?" },
+      "choices": [
+        { "ar": "إِنَّ" },
+        { "ar": "كَانَ" },
+        { "ar": "لَعَلَّ" },
+        { "ar": "لَيْسَ" },
+        { "ar": "كَأَنَّ" },
+        { "ar": "مَا زَالَ" },
+        { "ar": "لَكِنَّ" }
+      ],
+      "answers": [0, 2, 4, 6],
+      "shuffle": false,
+      "points": 3,
+      "explain": "{ar|إِنَّ}, {ar|لَعَلَّ}, {ar|كَأَنَّ} et {ar|لَكِنَّ} sont des particules qui mettent le sujet à l'accusatif. {ar|كَانَ}, {ar|لَيْسَ} et {ar|مَا زَالَ} sont des verbes de la famille de {ar|كَانَ}."
+    },
+    {
+      "id": "medine-t2.exam.exam#5",
+      "type": "question",
+      "prompt": {
+        "fr": "{ar|كَانَ وَأَخَوَاتُهَا} agissent sur le sujet et le prédicat. Laquelle de ces descriptions est juste ?"
+      },
+      "choices": [
+        {
+          "fr": "Le sujet est le nom de {ar|كَانَ} ({ar|اِسْمُ كَانَ}), à l'accusatif ; le prédicat est le prédicat de {ar|كَانَ} ({ar|خَبَرُ كَانَ}), au nominatif."
+        },
+        {
+          "fr": "Le sujet est le nom de {ar|كَانَ} ({ar|اِسْمُ كَانَ}), au nominatif ; le prédicat est le prédicat de {ar|كَانَ} ({ar|خَبَرُ كَانَ}), à l'accusatif."
+        }
+      ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 3,
+      "explain": "Avec {ar|كَانَ}, le sujet reste au nominatif et le prédicat passe à l'accusatif : {ar|كَانَ زَيْدٌ عَالِمًا}."
+    },
+    {
+      "id": "medine-t2.exam.exam#6",
+      "type": "question",
+      "prompt": {
+        "fr": "{ar|إِنَّ وَأَخَوَاتُهَا} agissent sur le sujet et le prédicat. Laquelle de ces descriptions est juste ?"
+      },
+      "choices": [
+        {
+          "fr": "Le sujet est le nom de {ar|إِنَّ} ({ar|اِسْمُ إِنَّ}), à l'accusatif ; le prédicat est le prédicat de {ar|إِنَّ} ({ar|خَبَرُ إِنَّ}), au nominatif."
+        },
+        {
+          "fr": "Le sujet est le nom de {ar|إِنَّ} ({ar|اِسْمُ إِنَّ}), au nominatif ; le prédicat est le prédicat de {ar|إِنَّ} ({ar|خَبَرُ إِنَّ}), à l'accusatif."
+        }
+      ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 3,
+      "explain": "Avec {ar|إِنَّ} et ses sœurs, le sujet passe à l'accusatif et le prédicat reste au nominatif : {ar|إِنَّ زَيْدًا عَالِمٌ}."
+    },
+    {
+      "id": "medine-t2.exam.exam#7",
+      "type": "multi",
+      "prompt": {
+        "fr": "Quels sont les pronoms collés du nominatif ({ar|الضَّمَائِرُ الْمُتَّصِلَةُ الْمَرْفُوعَةُ}) dans cette liste ?"
+      },
+      "choices": [
+        { "ar": "أَنَا" },
+        { "ar": "أَنْتَ" },
+        { "ar": "تُ" },
+        { "ar": "نَا" },
+        { "ar": "كَ" },
+        { "ar": "كُمَا" },
+        { "ar": "تُمْ" },
+        { "ar": "◌ُوا" },
+        { "ar": "نَ" },
+        { "ar": "هُمْ" }
+      ],
+      "answers": [2, 3, 6, 7, 8],
+      "shuffle": false,
+      "points": 3,
+      "explain": "Les pronoms collés du nominatif sont {ar|تُ}, {ar|نَا}, {ar|تُمْ}, {ar|◌ُوا} et {ar|نَ}. {ar|أَنَا} et {ar|أَنْتَ} sont isolés ; {ar|كَ}, {ar|كُمَا} et {ar|هُمْ} se collent à un nom ou à une préposition, ou à un verbe comme complément."
+    },
+    {
+      "id": "medine-t2.exam.exam#8",
+      "type": "multi",
+      "prompt": {
+        "fr": "Quels sont les pronoms isolés du nominatif ({ar|الضَّمَائِرُ الْمُنْفَصِلَةُ الْمَرْفُوعَةُ}) dans cette liste ?"
+      },
+      "choices": [
+        { "ar": "أَنَا" },
+        { "ar": "أَنْتَ" },
+        { "ar": "كَ" },
+        { "ar": "هِيَ" },
+        { "ar": "كُمْ" },
+        { "ar": "تُمْ" },
+        { "ar": "هُمْ" },
+        { "ar": "هَا" }
+      ],
+      "answers": [0, 1, 3, 6],
+      "shuffle": false,
+      "points": 3,
+      "explain": "Les pronoms isolés du nominatif sont {ar|أَنَا}, {ar|أَنْتَ}, {ar|هِيَ} et {ar|هُمْ}. {ar|كَ}, {ar|كُمْ}, {ar|تُمْ} et {ar|هَا} se collent à un mot. {ar|هُمْ}, écrit seul, est le pronom isolé « ils » (il est aussi pronom collé, « leur », dans d'autres questions)."
+    },
+    {
+      "id": "medine-t2.exam.exam#9",
+      "type": "multi",
+      "prompt": {
+        "fr": "Quels sont les pronoms collés de l'accusatif ({ar|الضَّمَائِرُ الْمُتَّصِلَةُ الْمَنْصُوبَةُ}) dans cette liste ?"
+      },
+      "choices": [
+        { "ar": "كَ" },
+        { "ar": "نَا" },
+        { "ar": "كُمْ" },
+        { "ar": "أَنْتَ" },
+        { "ar": "هُوَ" },
+        { "ar": "تُمْ" },
+        { "ar": "هُ" },
+        { "ar": "هُمَا" },
+        { "ar": "◌ُوا" }
+      ],
+      "answers": [0, 1, 2, 6, 7],
+      "shuffle": false,
+      "points": 3,
+      "explain": "Les pronoms collés de l'accusatif (complément d'un verbe, sujet de {ar|إِنَّ}) sont {ar|كَ}, {ar|نَا}, {ar|كُمْ}, {ar|هُ}, {ar|هُمَا}. {ar|أَنْتَ} et {ar|هُوَ} sont des pronoms isolés ; {ar|تُمْ} et {ar|◌ُوا} sont des sujets collés (nominatif)."
+    },
+    {
+      "id": "medine-t2.exam.exam#10",
+      "type": "multi",
+      "prompt": {
+        "fr": "Quels sont les pronoms collés du génitif ({ar|الضَّمَائِرُ الْمُتَّصِلَةُ الْمَجْرُورَةُ}) dans cette liste ?"
+      },
+      "choices": [
+        { "ar": "أَنْتَ" },
+        { "ar": "كَ" },
+        { "ar": "تُمْ" },
+        { "ar": "كُمْ" },
+        { "ar": "هَا" },
+        { "ar": "◌ُوا" },
+        { "ar": "هُوَ" }
+      ],
+      "answers": [1, 3, 4],
+      "shuffle": false,
+      "points": 3,
+      "explain": "Les pronoms collés du génitif (après une préposition ou second terme d'une annexion) sont {ar|كَ}, {ar|كُمْ} et {ar|هَا}. {ar|أَنْتَ} et {ar|هُوَ} sont isolés ; {ar|تُمْ} et {ar|◌ُوا} sont des sujets collés (nominatif)."
+    },
+    {
+      "id": "medine-t2.exam.exam#11",
+      "type": "question",
+      "prompt": {
+        "fr": "À une exception près (« me »), les pronoms collés du génitif sont les mêmes que ceux de l'accusatif."
+      },
+      "choices": [ { "fr": "Vrai" }, { "fr": "Faux" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 2,
+      "explain": "Vrai : {ar|كِتَابُكَ} et {ar|أَكْرَمَكَ}, {ar|كِتَابُهُ} et {ar|أَكْرَمَهُ}… Seul « me » change avec un verbe : {ar|نِي} ({ar|ضَرَبَنِي}), contre {ar|ي} avec un nom ({ar|كِتَابِي})."
+    },
+    {
+      "id": "medine-t2.exam.exam#12",
+      "type": "question",
+      "prompt": { "fr": "{ar|كَانَ} + {ar|زَيْدٌ عَالِمٌ} = ?" },
+      "choices": [ { "ar": "كَانَ زَيْدًا عَالِمٌ" }, { "ar": "كَانَ زَيْدٌ عَالِمًا" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 2,
+      "explain": "Après {ar|كَانَ}, le sujet reste au nominatif ({ar|زَيْدٌ}) et le prédicat passe à l'accusatif ({ar|عَالِمًا})."
+    },
+    {
+      "id": "medine-t2.exam.exam#13",
+      "type": "question",
+      "prompt": { "fr": "{ar|إِنَّ} + {ar|زَيْدٌ عَالِمٌ} = ?" },
+      "choices": [ { "ar": "إِنَّ زَيْدًا عَالِمٌ" }, { "ar": "إِنَّ زَيْدٌ عَالِمًا" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 2,
+      "explain": "Après {ar|إِنَّ}, le sujet passe à l'accusatif ({ar|زَيْدًا}) et le prédicat reste au nominatif ({ar|عَالِمٌ})."
+    },
+    {
+      "id": "medine-t2.exam.exam#14",
+      "type": "multi",
+      "prompt": { "fr": "Quelles sont les marques de base ({ar|الْإِعْرَابُ الْأَصْلِيُّ}) du verbe au présent ? Coche-les." },
+      "choices": [
+        { "ar": "الْوَاوُ فِي الرَّفْعِ" },
+        { "ar": "الضَّمَّةُ فِي الرَّفْعِ" },
+        { "ar": "ثُبُوتُ النُّونِ فِي الرَّفْعِ" },
+        { "ar": "حَذْفُ النُّونِ فِي النَّصْبِ" },
+        { "ar": "الْفَتْحَةُ فِي النَّصْبِ" },
+        { "ar": "السُّكُونُ فِي الْجَزْمِ" },
+        { "ar": "حَذْفُ النُّونِ فِي الْجَزْمِ" }
+      ],
+      "answers": [1, 4, 5],
+      "shuffle": false,
+      "points": 3,
+      "explain": "Les marques de base du présent sont la damma (nominatif), la fatha (accusatif) et le sukūn (jussif). Le {ar|ن} qui reste ou qui tombe est la marque secondaire des cinq verbes ; le {ar|و} est une marque du nom."
+    },
+    {
+      "id": "medine-t2.exam.exam#15",
+      "type": "multi",
+      "prompt": {
+        "fr": "Quelles sont les marques secondaires ({ar|الْإِعْرَابُ الْفَرْعِيُّ}) du verbe au présent ? Coche-les."
+      },
+      "choices": [
+        { "ar": "الْوَاوُ فِي الرَّفْعِ" },
+        { "ar": "الضَّمَّةُ فِي الرَّفْعِ" },
+        { "ar": "ثُبُوتُ النُّونِ فِي الرَّفْعِ" },
+        { "ar": "حَذْفُ النُّونِ فِي النَّصْبِ" },
+        { "ar": "الْفَتْحَةُ فِي النَّصْبِ" },
+        { "ar": "السُّكُونُ فِي الْجَزْمِ" },
+        { "ar": "حَذْفُ النُّونِ فِي الْجَزْمِ" }
+      ],
+      "answers": [2, 3, 6],
+      "shuffle": false,
+      "points": 3,
+      "explain": "Les marques secondaires du présent sont le maintien du {ar|ن} au nominatif et sa chute à l'accusatif et au jussif (les cinq verbes)."
+    },
+    {
+      "id": "medine-t2.exam.exam#16",
+      "type": "multi",
+      "prompt": { "fr": "Quels verbes ne suivent pas entièrement la règle de base (damma, fatha, sukūn) ? Coche-les." },
+      "choices": [
+        { "fr": "les cinq verbes ({ar|الْأَفْعَالُ الْخَمْسَةُ})" },
+        { "fr": "tout verbe au présent ({ar|الْفِعْلُ الْمُضَارِعُ كُلُّهُ})" },
+        { "fr": "le verbe à finale défectueuse ({ar|الْفِعْلُ الْمُعْتَلُّ الْآخِرِ})" }
+      ],
+      "answers": [0, 2],
+      "shuffle": false,
+      "points": 3,
+      "explain": "Les cinq verbes marquent leur cas par le {ar|ن} (il reste ou il tombe), et le verbe à finale défectueuse perd sa lettre défectueuse au jussif ({ar|لَمْ يَسْعَ}). Les autres présents ({ar|يَكْتُبُ}, {ar|أَكْتُبُ}…) ont la damma, la fatha et le sukūn."
+    },
+    {
+      "id": "medine-t2.exam.exam#17",
+      "type": "multi",
+      "prompt": { "fr": "Quelles sont les marques de base ({ar|الْإِعْرَابُ الْأَصْلِيُّ}) du nom ? Coche-les." },
+      "choices": [
+        { "ar": "الْوَاوُ فِي الرَّفْعِ" },
+        { "ar": "الضَّمَّةُ فِي الرَّفْعِ" },
+        { "ar": "الْأَلِفُ فِي الرَّفْعِ" },
+        { "ar": "الْيَاءُ فِي النَّصْبِ" },
+        { "ar": "الْفَتْحَةُ فِي النَّصْبِ" },
+        { "ar": "الْكَسْرَةُ فِي النَّصْبِ" },
+        { "ar": "الْفَتْحَةُ فِي الْجَرِّ" },
+        { "ar": "الْكَسْرَةُ فِي الْجَرِّ" },
+        { "ar": "الْيَاءُ فِي الْجَرِّ" }
+      ],
+      "answers": [1, 4, 7],
+      "shuffle": false,
+      "points": 3,
+      "explain": "Les marques de base du nom sont la damma (nominatif), la fatha (accusatif) et la kasra (génitif)."
+    },
+    {
+      "id": "medine-t2.exam.exam#18",
+      "type": "multi",
+      "prompt": { "fr": "Quelles sont les marques secondaires ({ar|الْإِعْرَابُ الْفَرْعِيُّ}) du nom ? Coche-les." },
+      "choices": [
+        { "ar": "الْوَاوُ فِي الرَّفْعِ" },
+        { "ar": "الضَّمَّةُ فِي الرَّفْعِ" },
+        { "ar": "الْأَلِفُ فِي الرَّفْعِ" },
+        { "ar": "الْيَاءُ فِي النَّصْبِ" },
+        { "ar": "الْفَتْحَةُ فِي النَّصْبِ" },
+        { "ar": "الْكَسْرَةُ فِي النَّصْبِ" },
+        { "ar": "الْفَتْحَةُ فِي الْجَرِّ" },
+        { "ar": "الْكَسْرَةُ فِي الْجَرِّ" },
+        { "ar": "الْيَاءُ فِي الْجَرِّ" }
+      ],
+      "answers": [0, 2, 3, 5, 6, 8],
+      "shuffle": false,
+      "points": 3,
+      "explain": "Les marques secondaires du nom sont des lettres ({ar|و} et {ar|ا} au nominatif, {ar|ي} à l'accusatif et au génitif : pluriel masculin régulier, duel) ou d'autres voyelles (la kasra à l'accusatif du pluriel féminin régulier, la fatha au génitif d'un nom qui ne prend jamais le tanwin)."
+    },
+    {
+      "id": "medine-t2.exam.exam#19",
+      "type": "multi",
+      "prompt": { "fr": "Quels noms ont une marque secondaire ? Coche-les." },
+      "choices": [
+        { "fr": "le pluriel irrégulier ordinaire, avec tanwin ({ar|جَمْعُ التَّكْسِيرِ}) : {ar|كُتُبٌ}" },
+        { "fr": "le pluriel masculin régulier ({ar|جَمْعُ الْمُذَكَّرِ السَّالِمُ})" },
+        { "fr": "le singulier ordinaire ({ar|الْمُفْرَدُ}) : {ar|كِتَابٌ}" },
+        { "fr": "le duel ({ar|الْمُثَنَّى})" },
+        { "fr": "le nom qui ne prend jamais le tanwin ({ar|الْمَمْنُوعُ مِنَ الصَّرْفِ})" }
+      ],
+      "answers": [1, 3, 4],
+      "shuffle": false,
+      "points": 3,
+      "explain": "Ont une marque secondaire : le pluriel masculin régulier ({ar|و} / {ar|ي}), le duel ({ar|ا} / {ar|ي}) et le nom qui ne prend jamais le tanwin (fatha au génitif). Le singulier ordinaire et le pluriel irrégulier ordinaire gardent la damma, la fatha et la kasra."
+    },
+    {
+      "id": "medine-t2.exam.exam#20",
+      "type": "multi",
+      "prompt": {
+        "fr": "Parmi ces mots, lesquels sont des {ar|النَّوَاصِبُ} (ils mettent le verbe au présent à l'accusatif) ?"
+      },
+      "choices": [
+        { "ar": "لَا النَّاهِيَةُ" },
+        { "ar": "أَنْ" },
+        { "ar": "أَنَّ" },
+        { "ar": "لَنْ" },
+        { "ar": "لَامُ التَّعْلِيلِ" },
+        { "ar": "لَمْ" }
+      ],
+      "answers": [1, 3, 4],
+      "shuffle": false,
+      "points": 3,
+      "explain": "{ar|أَنْ}, {ar|لَنْ} et {ar|لَامُ التَّعْلِيلِ} mettent le verbe à l'accusatif. {ar|لَا} d'interdiction et {ar|لَمْ} le mettent au jussif ; {ar|أَنَّ} se place devant un nom ou un pronom collé."
+    },
+    {
+      "id": "medine-t2.exam.exam#21",
+      "type": "multi",
+      "prompt": { "fr": "Parmi ces mots, lesquels sont des {ar|الْجَوَازِمُ} (ils mettent le verbe au présent au jussif) ?" },
+      "choices": [
+        { "ar": "لَا النَّاهِيَةُ" },
+        { "ar": "لَا النَّافِيَةُ" },
+        { "ar": "أَنْ" },
+        { "ar": "لَمْ وَلَمَّا" },
+        { "ar": "أَنَّ" },
+        { "ar": "لَامُ التَّعْلِيلِ" }
+      ],
+      "answers": [0, 3],
+      "shuffle": false,
+      "points": 3,
+      "explain": "{ar|لَا النَّاهِيَةُ}, {ar|لَمْ} et {ar|لَمَّا} mettent le verbe au jussif. {ar|لَا النَّافِيَةُ} nie sans agir sur le verbe ; {ar|أَنْ} et {ar|لَامُ التَّعْلِيلِ} mettent le verbe à l'accusatif ; {ar|أَنَّ} se place devant un nom."
+    },
+    {
+      "id": "medine-t2.exam.exam#22",
+      "type": "multi",
+      "prompt": { "fr": "Quelles sont les fonctions de {ar|أَنْ} sur le verbe au présent ? Coche-les." },
+      "choices": [
+        { "fr": "Mettre le verbe à l'accusatif ({ar|مَنْصُوبٌ})." },
+        { "fr": "Exprimer la cause, le but." },
+        { "fr": "Donner au verbe le sens du nom d'action ({ar|الْمَصْدَرُ})." }
+      ],
+      "answers": [0, 2],
+      "shuffle": false,
+      "points": 2,
+      "explain": "{ar|أَنْ} met le verbe à l'accusatif et lui donne le sens du nom d'action : {ar|أُرِيدُ أَنْ أَذْهَبَ} = {ar|أُرِيدُ الذَّهَابَ}."
+    },
+    {
+      "id": "medine-t2.exam.exam#23",
+      "type": "multi",
+      "prompt": { "fr": "Quelles sont les fonctions de {ar|لَامُ التَّعْلِيلِ} sur le verbe au présent ? Coche-les." },
+      "choices": [
+        { "fr": "Mettre le verbe à l'accusatif ({ar|مَنْصُوبٌ})." },
+        { "fr": "Exprimer la cause, le but." },
+        { "fr": "Donner au verbe le sens du nom d'action ({ar|الْمَصْدَرُ})." }
+      ],
+      "answers": [0, 1],
+      "shuffle": false,
+      "points": 2,
+      "explain": "{ar|لَامُ التَّعْلِيلِ} met le verbe à l'accusatif et dit la cause ou le but : {ar|دَخَلْتُ الْمَطْعَمَ لِآكُلَ}."
+    },
+    {
+      "id": "medine-t2.exam.exam#24",
+      "type": "multi",
+      "prompt": { "fr": "Quelles sont les fonctions de {ar|لَا النَّاهِيَةُ} sur le verbe au présent ? Coche-les." },
+      "choices": [
+        { "fr": "Donner au verbe le sens du nom d'action ({ar|الْمَصْدَرُ})." },
+        { "fr": "Exprimer l'interdiction." },
+        { "fr": "Exprimer la cause, le but." },
+        { "fr": "Mettre le verbe au jussif ({ar|مَجْزُومٌ})." }
+      ],
+      "answers": [1, 3],
+      "shuffle": false,
+      "points": 2,
+      "explain": "{ar|لَا النَّاهِيَةُ} met le verbe au jussif et exprime l'interdiction : {ar|لَا تَكْتُبْ}."
+    },
+    {
+      "id": "medine-t2.exam.exam#25",
+      "type": "multi",
+      "prompt": { "fr": "Quelles sont les marques des cinq verbes ({ar|إِعْرَابُ الْأَفْعَالِ الْخَمْسَةِ}) ? Coche-les." },
+      "choices": [
+        { "ar": "الضَّمَّةُ فِي الرَّفْعِ" },
+        { "ar": "ثُبُوتُ النُّونِ فِي الرَّفْعِ" },
+        { "ar": "الْفَتْحَةُ فِي النَّصْبِ" },
+        { "ar": "حَذْفُ النُّونِ فِي النَّصْبِ" },
+        { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ فِي الْجَزْمِ" },
+        { "ar": "السُّكُونُ فِي الْجَزْمِ" },
+        { "ar": "حَذْفُ النُّونِ فِي الْجَزْمِ" }
+      ],
+      "answers": [1, 3, 6],
+      "shuffle": false,
+      "points": 3,
+      "explain": "Les cinq verbes gardent leur {ar|ن} au nominatif et le perdent à l'accusatif et au jussif. La fatha, le sukūn et la chute de la lettre défectueuse ne sont pas leurs marques."
+    },
+    {
+      "id": "medine-t2.exam.exam#26",
+      "type": "multi",
+      "prompt": {
+        "fr": "Quelles sont les marques du verbe à finale défectueuse ({ar|الْفِعْلُ الْمُعْتَلُّ الْآخِرِ}) ? Coche-les."
+      },
+      "choices": [
+        { "ar": "الضَّمَّةُ فِي الرَّفْعِ" },
+        { "ar": "ثُبُوتُ النُّونِ فِي الرَّفْعِ" },
+        { "ar": "الْفَتْحَةُ فِي النَّصْبِ" },
+        { "ar": "حَذْفُ النُّونِ فِي النَّصْبِ" },
+        { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ فِي الْجَزْمِ" },
+        { "ar": "السُّكُونُ فِي الْجَزْمِ" },
+        { "ar": "حَذْفُ النُّونِ فِي الْجَزْمِ" }
+      ],
+      "answers": [0, 2, 4],
+      "shuffle": false,
+      "points": 3,
+      "explain": "Le verbe à finale défectueuse a la damma (sous-entendue) au nominatif, la fatha à l'accusatif (visible sur le {ar|و} et le {ar|ي}, sous-entendue sur le {ar|ى}) et perd sa lettre défectueuse au jussif ({ar|لَمْ يَسْعَ})."
+    },
+    {
+      "id": "medine-t2.exam.exam#27",
+      "type": "multi",
+      "prompt": { "fr": "Quelles sont les règles des nombres de 3 à 10 ? Coche-les." },
+      "choices": [
+        { "fr": "Le nombre est de genre contraire à celui du dénombré." },
+        { "fr": "Le nombre s'accorde avec le dénombré en genre." },
+        { "fr": "Le nombre garde la même forme quel que soit le dénombré." },
+        { "fr": "Le nombre et le dénombré sont variables ({ar|مُعْرَبٌ})." },
+        { "fr": "Le nombre et le dénombré sont invariables ({ar|مَبْنِيٌّ})." },
+        {
+          "fr": "Le nombre est le premier terme d'une annexion ({ar|مُضَافٌ}) et le dénombré le second ({ar|مُضَافٌ إِلَيْهِ})."
+        },
+        { "fr": "Le dénombré est une précision ({ar|تَمْيِيزٌ}) à l'accusatif." }
+      ],
+      "answers": [0, 3, 5],
+      "shuffle": false,
+      "points": 2,
+      "explain": "De 3 à 10, le nombre est de genre contraire au dénombré ({ar|ثَلَاثَةُ كُتُبٍ}, {ar|ثَلَاثُ سَيَّارَاتٍ}). Le nombre est annexé au dénombré, qui est au pluriel et au génitif ; tous deux sont variables. La précision à l'accusatif, c'est de 11 à 99."
+    },
+    {
+      "id": "medine-t2.exam.exam#28",
+      "type": "multi",
+      "prompt": { "fr": "Quelles sont les règles des nombres de 11 à 19 ? Coche-les." },
+      "choices": [
+        { "fr": "Le nombre est de genre contraire à celui du dénombré, sauf onze et douze." },
+        { "fr": "Le nombre s'accorde avec le dénombré en genre." },
+        { "fr": "Le nombre garde la même forme quel que soit le dénombré." },
+        { "fr": "Le nombre et le dénombré sont variables ({ar|مُعْرَبٌ})." },
+        {
+          "fr": "Le nombre est invariable, terminé par la fatha ({ar|مَبْنِيٌّ عَلَى الْفَتْحِ}), sauf la première partie de douze."
+        },
+        {
+          "fr": "Le nombre est le premier terme d'une annexion ({ar|مُضَافٌ}) et le dénombré le second ({ar|مُضَافٌ إِلَيْهِ})."
+        },
+        { "fr": "Le dénombré est une précision ({ar|تَمْيِيزٌ}) à l'accusatif." }
+      ],
+      "answers": [0, 4, 6],
+      "shuffle": false,
+      "points": 2,
+      "explain": "De 13 à 19, les unités sont de genre contraire au dénombré ; onze et douze s'accordent avec lui. Le nombre est invariable (fatha), sauf la première partie de douze, qui se décline comme un duel. Le dénombré est un singulier à l'accusatif ({ar|تَمْيِيزٌ}) : {ar|ثَلَاثَةَ عَشَرَ كِتَابًا}."
+    },
+    {
+      "id": "medine-t2.exam.exam#29",
+      "type": "multi",
+      "prompt": { "fr": "Quelles sont les règles des nombres de 20 à 99 ? Coche-les." },
+      "choices": [
+        { "fr": "Les unités sont de genre contraire à celui du dénombré, sauf un et deux." },
+        { "fr": "Le nombre s'accorde avec le dénombré en genre." },
+        { "fr": "Les dizaines gardent la même forme quel que soit le dénombré." },
+        { "fr": "Les dizaines se déclinent comme le pluriel masculin sain ({ar|جَمْعُ الْمُذَكَّرِ السَّالِمُ})." },
+        { "fr": "Le nombre et le dénombré sont variables ({ar|مُعْرَبٌ})." },
+        { "fr": "Le nombre et le dénombré sont invariables ({ar|مَبْنِيٌّ})." },
+        {
+          "fr": "Le nombre est le premier terme d'une annexion ({ar|مُضَافٌ}) et le dénombré le second ({ar|مُضَافٌ إِلَيْهِ})."
+        },
+        { "fr": "Le dénombré est une précision ({ar|تَمْيِيزٌ}) à l'accusatif." }
+      ],
+      "answers": [0, 2, 3, 4, 7],
+      "shuffle": false,
+      "points": 2,
+      "explain": "De 20 à 99, les unités contredisent le dénombré (sauf un et deux, qui s'accordent), la dizaine ne change pas selon le genre et se décline comme un pluriel masculin sain ({ar|ونَ} / {ar|ينَ}). Le nombre et le dénombré sont variables, et le dénombré est un singulier à l'accusatif ({ar|تَمْيِيزٌ}). Il n'y a pas d'annexion."
+    },
+    {
+      "id": "medine-t2.exam.exam#30",
+      "type": "multi",
+      "prompt": { "fr": "Quelles sont les règles des nombres 100 et 1000 ? Coche-les." },
+      "choices": [
+        { "fr": "Le dénombré est une précision ({ar|تَمْيِيزٌ}) à l'accusatif." },
+        {
+          "fr": "Le nombre est le premier terme d'une annexion ({ar|مُضَافٌ}) et le dénombré le second ({ar|مُضَافٌ إِلَيْهِ})."
+        },
+        { "fr": "Le nombre et le dénombré sont invariables ({ar|مَبْنِيٌّ})." },
+        { "fr": "Le nombre et le dénombré sont variables ({ar|مُعْرَبٌ})." },
+        { "fr": "Les unités sont de genre contraire à celui du dénombré, sauf un et deux." },
+        { "fr": "Le nombre s'accorde avec le dénombré en genre." },
+        { "fr": "Le nombre garde la même forme quel que soit le dénombré." }
+      ],
+      "answers": [1, 3, 6],
+      "shuffle": false,
+      "points": 2,
+      "explain": "Cent et mille sont annexés à un dénombré au singulier et au génitif ({ar|مِائَةُ طَالِبٍ}) ; tous deux sont variables et ne changent pas de forme selon le genre. La précision à l'accusatif, c'est de 11 à 99."
+    },
+    {
+      "id": "medine-t2.exam.exam#31",
+      "type": "question",
+      "prompt": { "fr": "Écris 3 étudiants ({ar|طَالِبٌ}), sans phrase autour." },
+      "choices": [ { "ar": "ثَلَاثُ طُلَّابٍ" }, { "ar": "ثَلَاثَةُ طُلَّابٍ" }, { "ar": "ثَلَاثٌ طَالِبٌ" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 1,
+      "explain": "De 3 à 10, le nombre est de genre contraire au dénombré (masculin : {ar|ثَلَاثَةُ}, avec {ar|ة}) et le dénombré est au pluriel, au génitif : {ar|ثَلَاثَةُ طُلَّابٍ}."
+    },
+    {
+      "id": "medine-t2.exam.exam#32",
+      "type": "question",
+      "prompt": { "fr": "Écris 11 étudiants ({ar|طَالِبٌ}), sans phrase autour." },
+      "choices": [ { "ar": "أَحَدَ عَشَرَ طَالِبًا" }, { "ar": "إِحْدَى عَشْرَةَ طَالِبًا" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 1,
+      "explain": "Onze s'accorde avec le dénombré : masculin, {ar|أَحَدَ عَشَرَ}. Le dénombré est un singulier à l'accusatif : {ar|طَالِبًا}."
+    },
+    {
+      "id": "medine-t2.exam.exam#33",
+      "type": "question",
+      "prompt": { "fr": "Écris 13 étudiantes ({ar|طَالِبَةٌ}), sans phrase autour." },
+      "choices": [ { "ar": "ثَلَاثَةَ عَشَرَ طَالِبَةً" }, { "ar": "ثَلَاثَ عَشْرَةَ طَالِبَةً" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 1,
+      "explain": "Avec un nom féminin, de 13 à 19 : les unités sans {ar|ة} et {ar|عَشْرَةَ} avec {ar|ة} : {ar|ثَلَاثَ عَشْرَةَ طَالِبَةً}."
+    },
+    {
+      "id": "medine-t2.exam.exam#34",
+      "type": "question",
+      "prompt": { "fr": "Écris 22 étudiants ({ar|طَالِبٌ}), sans phrase autour." },
+      "choices": [ { "ar": "اِثْنَتَانِ وَعِشْرُونَ طَالِبًا" }, { "ar": "اِثْنَانِ وَعِشْرُونَ طَالِبًا" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 1,
+      "explain": "Deux s'accorde avec le dénombré : masculin, {ar|اِثْنَانِ}. Le dénombré est un singulier à l'accusatif."
+    },
+    {
+      "id": "medine-t2.exam.exam#35",
+      "type": "question",
+      "prompt": { "fr": "Écris 25 étudiantes ({ar|طَالِبَةٌ}), sans phrase autour." },
+      "choices": [ { "ar": "خَمْسٌ وَعِشْرُونَ طَالِبَةً" }, { "ar": "خَمْسَةٌ وَعِشْرُونَ طَالِبَةً" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 1,
+      "explain": "Les unités contredisent le dénombré : avec un nom féminin, {ar|خَمْسٌ} (sans {ar|ة}). La dizaine ne change pas ; le dénombré est un singulier à l'accusatif."
+    },
+    {
+      "id": "medine-t2.exam.exam#36",
+      "type": "question",
+      "prompt": { "fr": "Écris 100 étudiants ({ar|طَالِبٌ}), sans phrase autour." },
+      "choices": [ { "ar": "مِائَةُ طُلَّابٍ" }, { "ar": "مِائَةُ طَالِبٍ" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 1,
+      "explain": "Après cent, le dénombré est au singulier et au génitif : {ar|مِائَةُ طَالِبٍ}."
+    },
+    {
+      "id": "medine-t2.exam.exam#37",
+      "type": "question",
+      "prompt": { "fr": "Écris 1000 étudiantes ({ar|طَالِبَةٌ}), sans phrase autour." },
+      "choices": [ { "ar": "أَلْفُ طَالِبَاتٍ" }, { "ar": "أَلْفُ طَالِبَةٍ" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 1,
+      "explain": "Après mille, le dénombré est au singulier et au génitif : {ar|أَلْفُ طَالِبَةٍ}."
+    },
+    {
+      "id": "medine-t2.exam.exam#38",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|الرَّبِيعُ}." },
+      "choices": [ { "fr": "Le printemps" }, { "fr": "L'automne" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 1,
+      "explain": "{ar|الرَّبِيعُ} : le printemps."
+    },
+    {
+      "id": "medine-t2.exam.exam#39",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|صَاحِبٌ}." },
+      "choices": [ { "fr": "Un compagnon" }, { "fr": "Un voisin" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 1,
+      "explain": "{ar|صَاحِبٌ} : un compagnon (aussi « le propriétaire, le maître de »)."
+    },
+    {
+      "id": "medine-t2.exam.exam#40",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|ذَكِيٌّ}." },
+      "choices": [ { "fr": "Intelligent" }, { "fr": "Stupide" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 1,
+      "explain": "{ar|ذَكِيٌّ} : intelligent."
+    },
+    {
+      "id": "medine-t2.exam.exam#41",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|أَحْيَانًا}." },
+      "choices": [ { "fr": "Jamais" }, { "fr": "Parfois" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 1,
+      "explain": "{ar|أَحْيَانًا} : parfois, de temps en temps."
+    },
+    {
+      "id": "medine-t2.exam.exam#42",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|أَبَدًا}." },
+      "choices": [ { "fr": "Jamais" }, { "fr": "Parfois" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 1,
+      "explain": "{ar|أَبَدًا} : jamais (avec une négation : {ar|لَنْ أَتْرُكَ الصَّلَاةَ أَبَدًا}, « je ne délaisserai jamais la prière »)."
+    },
+    {
+      "id": "medine-t2.exam.exam#43",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|آخَرُ}." },
+      "choices": [ { "fr": "Un autre" }, { "fr": "La fin" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 1,
+      "explain": "{ar|آخَرُ} : un autre (masculin)."
+    },
+    {
+      "id": "medine-t2.exam.exam#44",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|قِصَّةٌ}." },
+      "choices": [ { "fr": "Une histoire" }, { "fr": "Du tissu" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 1,
+      "explain": "{ar|قِصَّةٌ} : une histoire, un récit."
+    },
+    {
+      "id": "medine-t2.exam.exam#45",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|مُدَّةٌ}." },
+      "choices": [ { "fr": "Une durée" }, { "fr": "Une prolongation" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 1,
+      "explain": "{ar|مُدَّةٌ} : une période, une durée."
+    },
+    {
+      "id": "medine-t2.exam.exam#46",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|مَسَافَةٌ}." },
+      "choices": [ { "fr": "Une distance" }, { "fr": "Un contact" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 1,
+      "explain": "{ar|مَسَافَةٌ} : une distance."
+    },
+    {
+      "id": "medine-t2.exam.exam#47",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|مُنْذُ}." },
+      "choices": [ { "fr": "Depuis" }, { "fr": "Quand" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 1,
+      "explain": "{ar|مُنْذُ} : depuis."
+    },
+    {
+      "id": "medine-t2.exam.exam#48",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|مُمَزَّقٌ}." },
+      "choices": [ { "fr": "Assemblé" }, { "fr": "Déchiré" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 1,
+      "explain": "{ar|مُمَزَّقٌ} : déchiré."
+    },
+    {
+      "id": "medine-t2.exam.exam#49",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|هَدِيَّةٌ}." },
+      "choices": [ { "fr": "Une guidance" }, { "fr": "Un cadeau" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 1,
+      "explain": "{ar|هَدِيَّةٌ} : un cadeau."
+    }
+  ]
+}

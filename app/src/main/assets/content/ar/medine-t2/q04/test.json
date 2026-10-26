@@ -1,0 +1,249 @@
+{
+  "id": "medine-t2.q04.test",
+  "type": "test",
+  "title": "Défi 4",
+  "icon": "notebook",
+  "screens": [
+    {
+      "id": "medine-t2.q04.test#1",
+      "type": "multi",
+      "prompt": { "fr": "Quelles sont les règles des nombres de 3 à 10 ? Coche-les." },
+      "choices": [
+        { "fr": "Le nombre est de genre contraire à celui du dénombré." },
+        { "fr": "Le nombre s'accorde avec le dénombré en genre." },
+        { "fr": "Le nombre garde la même forme quel que soit le dénombré." },
+        { "fr": "Le nombre et le dénombré sont variables ({ar|مُعْرَبٌ})." },
+        { "fr": "Le nombre et le dénombré sont invariables ({ar|مَبْنِيٌّ})." },
+        {
+          "fr": "Le nombre est le premier terme d'une annexion ({ar|مُضَافٌ}) et le dénombré le second ({ar|مُضَافٌ إِلَيْهِ})."
+        },
+        { "fr": "Le dénombré est une précision ({ar|تَمْيِيزٌ}) à l'accusatif." }
+      ],
+      "answers": [0, 3, 5],
+      "shuffle": false,
+      "points": 5,
+      "explain": "De 3 à 10, le nombre est de genre contraire au dénombré ({ar|ثَلَاثَةُ كُتُبٍ}, {ar|ثَلَاثُ سَيَّارَاتٍ}). Le nombre est annexé au dénombré, qui est au pluriel et au génitif ; tous deux sont variables. La précision à l'accusatif, c'est de 11 à 99."
+    },
+    {
+      "id": "medine-t2.q04.test#2",
+      "type": "multi",
+      "prompt": { "fr": "Quelles sont les règles des nombres de 11 à 19 ? Coche-les." },
+      "choices": [
+        { "fr": "Le nombre est de genre contraire à celui du dénombré, sauf onze et douze." },
+        { "fr": "Le nombre s'accorde avec le dénombré en genre." },
+        { "fr": "Le nombre garde la même forme quel que soit le dénombré." },
+        { "fr": "Le nombre et le dénombré sont variables ({ar|مُعْرَبٌ})." },
+        {
+          "fr": "Le nombre est invariable, terminé par la fatha ({ar|مَبْنِيٌّ عَلَى الْفَتْحِ}), sauf la première partie de douze."
+        },
+        {
+          "fr": "Le nombre est le premier terme d'une annexion ({ar|مُضَافٌ}) et le dénombré le second ({ar|مُضَافٌ إِلَيْهِ})."
+        },
+        { "fr": "Le dénombré est une précision ({ar|تَمْيِيزٌ}) à l'accusatif." }
+      ],
+      "answers": [0, 4, 6],
+      "shuffle": false,
+      "points": 5,
+      "explain": "De 13 à 19, les unités sont de genre contraire au dénombré ; onze et douze s'accordent avec lui. Le nombre est invariable (fatha), sauf la première partie de douze, qui se décline comme un duel. Le dénombré est un singulier à l'accusatif ({ar|تَمْيِيزٌ}) : {ar|ثَلَاثَةَ عَشَرَ كِتَابًا}."
+    },
+    {
+      "id": "medine-t2.q04.test#3",
+      "type": "multi",
+      "prompt": { "fr": "Quelles sont les règles des nombres de 20 à 99 ? Coche-les." },
+      "choices": [
+        { "fr": "Les unités sont de genre contraire à celui du dénombré, sauf un et deux." },
+        { "fr": "Le nombre s'accorde avec le dénombré en genre." },
+        { "fr": "Les dizaines gardent la même forme quel que soit le dénombré." },
+        { "fr": "Les dizaines se déclinent comme le pluriel masculin sain ({ar|جَمْعُ الْمُذَكَّرِ السَّالِمُ})." },
+        { "fr": "Le nombre et le dénombré sont variables ({ar|مُعْرَبٌ})." },
+        { "fr": "Le nombre et le dénombré sont invariables ({ar|مَبْنِيٌّ})." },
+        {
+          "fr": "Le nombre est le premier terme d'une annexion ({ar|مُضَافٌ}) et le dénombré le second ({ar|مُضَافٌ إِلَيْهِ})."
+        },
+        { "fr": "Le dénombré est une précision ({ar|تَمْيِيزٌ}) à l'accusatif." }
+      ],
+      "answers": [0, 2, 3, 4, 7],
+      "shuffle": false,
+      "points": 5,
+      "explain": "De 20 à 99, les unités contredisent le dénombré (sauf un et deux, qui s'accordent), la dizaine ne change pas selon le genre et se décline comme un pluriel masculin sain ({ar|ونَ} / {ar|ينَ}). Le nombre et le dénombré sont variables, et le dénombré est un singulier à l'accusatif ({ar|تَمْيِيزٌ}). Il n'y a pas d'annexion."
+    },
+    {
+      "id": "medine-t2.q04.test#4",
+      "type": "multi",
+      "prompt": { "fr": "Quelles sont les règles des nombres 100 et 1000 ? Coche-les." },
+      "choices": [
+        { "fr": "Le dénombré est une précision ({ar|تَمْيِيزٌ}) à l'accusatif." },
+        {
+          "fr": "Le nombre est le premier terme d'une annexion ({ar|مُضَافٌ}) et le dénombré le second ({ar|مُضَافٌ إِلَيْهِ})."
+        },
+        { "fr": "Le nombre et le dénombré sont invariables ({ar|مَبْنِيٌّ})." },
+        { "fr": "Le nombre et le dénombré sont variables ({ar|مُعْرَبٌ})." },
+        { "fr": "Les unités sont de genre contraire à celui du dénombré, sauf un et deux." },
+        { "fr": "Le nombre s'accorde avec le dénombré en genre." },
+        { "fr": "Le nombre garde la même forme quel que soit le dénombré." }
+      ],
+      "answers": [1, 3, 6],
+      "shuffle": false,
+      "points": 5,
+      "explain": "Cent et mille sont annexés à un dénombré au singulier et au génitif ({ar|مِائَةُ طَالِبٍ}) ; tous deux sont variables et ne changent pas de forme selon le genre. La précision à l'accusatif, c'est de 11 à 99."
+    },
+    {
+      "id": "medine-t2.q04.test#5",
+      "type": "question",
+      "prompt": { "fr": "Écris 3 étudiants ({ar|طَالِبٌ}), sans phrase autour." },
+      "choices": [ { "ar": "ثَلَاثُ طَالِبٍ" }, { "ar": "ثَلَاثَةُ طَالِبٍ" }, { "ar": "ثَلَاثَةُ طُلَّابٍ" } ],
+      "answer": 2,
+      "shuffle": false,
+      "points": 5,
+      "explain": "De 3 à 10, le nombre est de genre contraire au dénombré (masculin : {ar|ثَلَاثَةُ}, avec {ar|ة}) et le dénombré est au pluriel, au génitif : {ar|ثَلَاثَةُ طُلَّابٍ}."
+    },
+    {
+      "id": "medine-t2.q04.test#6",
+      "type": "question",
+      "prompt": { "fr": "Écris 14 étudiantes ({ar|طَالِبَةٌ}), sans phrase autour." },
+      "choices": [
+        { "ar": "أَرْبَعَةٌ وَعَشَرٌ طَالِبَةً" },
+        { "ar": "أَرْبَعَ عَشْرَةَ طَالِبَةً" },
+        { "ar": "أَرْبَعَةَ عَشَرَ طَالِبَةً" }
+      ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Avec un nom féminin, de 13 à 19 : les unités sans {ar|ة} et {ar|عَشْرَةَ} avec {ar|ة} : {ar|أَرْبَعَ عَشْرَةَ طَالِبَةً} ; le dénombré est un singulier à l'accusatif."
+    },
+    {
+      "id": "medine-t2.q04.test#7",
+      "type": "question",
+      "prompt": { "fr": "Écris 40 étudiantes ({ar|طَالِبَةٌ}), sans phrase autour." },
+      "choices": [ { "ar": "أَرْبَعُونَ طَالِبَاتٍ" }, { "ar": "أَرْبَعُونَ طَالِبَةً" }, { "ar": "أَرْبَعُونَ طَالِبَةٍ" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "La dizaine {ar|أَرْبَعُونَ} ne change pas avec le féminin, et le dénombré est un singulier à l'accusatif : {ar|طَالِبَةً}."
+    },
+    {
+      "id": "medine-t2.q04.test#8",
+      "type": "question",
+      "prompt": { "fr": "Écris 55 étudiants ({ar|طَالِبٌ}), sans phrase autour." },
+      "choices": [
+        { "ar": "خَمْسٌ وَخَمْسُونَ طَالِبًا" },
+        { "ar": "خَمْسَةٌ وَخَمْسُونَ طَالِبًا" },
+        { "ar": "خَمْسَةَ وَعِشْرُونَ طُلَّابًا" }
+      ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Les unités contredisent le dénombré : avec un nom masculin, {ar|خَمْسَةٌ} (avec {ar|ة}) ; la dizaine {ar|خَمْسُونَ} ne change pas ; le dénombré est un singulier à l'accusatif."
+    },
+    {
+      "id": "medine-t2.q04.test#9",
+      "type": "question",
+      "prompt": { "fr": "Écris 100 étudiantes ({ar|طَالِبَةٌ}), sans phrase autour." },
+      "choices": [ { "ar": "مِائَةُ طَالِبَاتٍ" }, { "ar": "مِائَةُ طَالِبَةٍ" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Après cent, le dénombré est au singulier et au génitif : {ar|مِائَةُ طَالِبَةٍ}."
+    },
+    {
+      "id": "medine-t2.q04.test#10",
+      "type": "question",
+      "prompt": { "fr": "Écris 12 étudiantes ({ar|طَالِبَةٌ}), sans phrase autour." },
+      "choices": [ { "ar": "اِثْنَا عَشَرَ طَالِبَةً" }, { "ar": "اِثْنَتَا عَشْرَةَ طَالِبَةً" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Douze s'accorde avec le dénombré : au féminin, {ar|اِثْنَتَا عَشْرَةَ}. Le dénombré est un singulier à l'accusatif."
+    },
+    {
+      "id": "medine-t2.q04.test#11",
+      "type": "question",
+      "prompt": { "fr": "Écris 21 étudiants ({ar|طَالِبٌ}), sans phrase autour." },
+      "choices": [ { "ar": "وَاحِدَةٌ وَعِشْرُونَ طَالِبًا" }, { "ar": "وَاحِدٌ وَعِشْرُونَ طَالِبًا" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Un s'accorde avec le dénombré : masculin, {ar|وَاحِدٌ}. Le dénombré est un singulier à l'accusatif."
+    },
+    {
+      "id": "medine-t2.q04.test#12",
+      "type": "multi",
+      "prompt": { "fr": "Parmi ces nombres, lesquels sont variables ({ar|مُعْرَبٌ}), au moins en partie ?" },
+      "choices": [ { "fr": "4" }, { "fr": "12" }, { "fr": "15" }, { "fr": "11" }, { "fr": "21" }, { "fr": "100" } ],
+      "answers": [0, 1, 4, 5],
+      "shuffle": false,
+      "points": 5,
+      "explain": "Sont variables : 4 ({ar|أَرْبَعَةٌ}), 100 ({ar|مِائَةٌ}), 21 (les deux parties se déclinent) et 12 (la première partie : {ar|اِثْنَا} / {ar|اِثْنَيْ}). Onze et quinze (comme tout nombre de 11 à 19, sauf la première partie de douze) sont invariables."
+    },
+    {
+      "id": "medine-t2.q04.test#13",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|خَلَقَ}." },
+      "choices": [ { "fr": "Faire" }, { "fr": "Créer" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|خَلَقَ} : il a créé (créer)."
+    },
+    {
+      "id": "medine-t2.q04.test#14",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|فَعَلَ}." },
+      "choices": [ { "fr": "Faire" }, { "fr": "Créer" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|فَعَلَ} : il a fait (faire)."
+    },
+    {
+      "id": "medine-t2.q04.test#15",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|طِينٌ}." },
+      "choices": [ { "fr": "De la boue" }, { "fr": "Du feu" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|طِينٌ} : de la boue, de l'argile."
+    },
+    {
+      "id": "medine-t2.q04.test#16",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|نَارٌ}." },
+      "choices": [ { "fr": "De la boue" }, { "fr": "Du feu" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|نَارٌ} : un feu."
+    },
+    {
+      "id": "medine-t2.q04.test#17",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|عَرَفَ}." },
+      "choices": [ { "fr": "Connaître" }, { "fr": "Lever" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|عَرَفَ} : il a su, il a connu (savoir, connaître)."
+    },
+    {
+      "id": "medine-t2.q04.test#18",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|عَادَ}." },
+      "choices": [ { "fr": "Bien faire" }, { "fr": "Revenir" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|عَادَ} : il est revenu (revenir, retourner)."
+    },
+    {
+      "id": "medine-t2.q04.test#19",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|أَحْسَنَ}." },
+      "choices": [ { "fr": "Bien faire" }, { "fr": "Revenir" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|أَحْسَنَ} : il a bien fait, il a bien agi (bien faire)."
+    }
+  ]
+}
