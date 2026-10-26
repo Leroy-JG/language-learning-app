@@ -11,7 +11,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Un nombre de **100 à 999** se lit du plus grand au plus petit : les centaines, les dizaines, puis les unités. Un nombre de **1 000 à 9 999** peut se lire dans les deux sens : des milliers vers les unités, ou des unités vers les milliers."
+          "text": "Un nombre de **100 à 999** se lit du plus grand au plus petit : les centaines, puis le reste (de 1 à 99 : l'unité avant la dizaine à partir de 21). Un nombre de **1 000 à 9 999** peut se lire dans les deux sens : des milliers vers les unités, ou des unités vers les milliers."
         },
         {
           "type": "paragraph",
@@ -61,8 +61,8 @@
       "type": "question",
       "prompt": { "fr": "Dans quel sens lit-on un nombre de 100 à 999 ?" },
       "choices": [
-        { "fr": "Du plus grand au plus petit : les centaines, les dizaines, les unités" },
-        { "fr": "Du plus petit au plus grand" },
+        { "fr": "Du plus grand au plus petit : on commence par les centaines" },
+        { "fr": "Du plus petit au plus grand : on commence par les unités" },
         { "fr": "Dans les deux sens, au choix" }
       ],
       "answer": 0,
