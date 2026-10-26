@@ -1,0 +1,119 @@
+{
+  "id": "medine-t2.r04.revue-6",
+  "type": "review",
+  "title": "Compter : de onze à quatre-vingt-dix-neuf",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t2.r04.revue-6#1",
+      "type": "tip",
+      "title": "Les nombres composés et coordonnés",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**De onze à dix-neuf** ({ar|الْعَدَدُ الْمُرَكَّبُ}) : deux parties qui ne forment qu'un nombre. Les deux parties gardent la fatha, quel que soit le rôle du nombre dans la phrase (seul {ar|اِثْنَا} de douze se décline). La seconde s'accorde avec le nom compté : {ar|عَشَرَ} au masculin, {ar|عَشْرَةَ} au féminin. La première est de genre contraire au nom compté, sauf onze et douze, qui s'accordent avec lui. Le nom compté est au singulier, à l'accusatif."
+        },
+        {
+          "type": "paragraph",
+          "text": "**De vingt à quatre-vingt-dix-neuf** ({ar|الْعَدَدُ الْمَعْطُوفُ}) : l'unité et la dizaine, reliées par {ar|وَ}. Les deux parties varient. L'unité est de genre contraire au nom compté (sauf un et deux). La dizaine se décline comme un pluriel masculin régulier et ne change pas de genre. Le nom compté est au singulier, à l'accusatif."
+        },
+        {
+          "type": "table",
+          "header": ["Nombre", "Avec un nom masculin", "Avec un nom féminin"],
+          "rows": [
+            ["13", "{ar|ثَلَاثَةَ عَشَرَ كِتَابًا}", "{ar|ثَلَاثَ عَشْرَةَ أُخْتًا}"],
+            ["11", "{ar|أَحَدَ عَشَرَ كِتَابًا}", "{ar|إِحْدَى عَشْرَةَ أُخْتًا}"],
+            ["12", "{ar|اِثْنَا عَشَرَ كِتَابًا}", "{ar|اِثْنَتَا عَشْرَةَ أُخْتًا}"],
+            ["23", "{ar|ثَلَاثَةٌ وَعِشْرُونَ كِتَابًا}", "{ar|ثَلَاثٌ وَعِشْرُونَ أُخْتًا}"],
+            ["21", "{ar|وَاحِدٌ وَعِشْرُونَ كِتَابًا}", "{ar|إِحْدَى وَعِشْرُونَ أُخْتًا}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.r04.revue-6#2",
+      "type": "sort",
+      "categories": [ { "fr": "masculin" }, { "fr": "féminin" } ],
+      "cards": [
+        { "ar": "ثَلَاثَةَ عَشَرَ كِتَابًا", "category": 0 },
+        { "ar": "أَرْبَعَةَ عَشَرَ قَلَمًا", "category": 0 },
+        { "ar": "خَمْسَةٌ وَعِشْرُونَ طَالِبًا", "category": 0 },
+        { "ar": "ثَلَاثَ عَشْرَةَ أُخْتًا", "category": 1 },
+        { "ar": "أَرْبَعَ عَشْرَةَ سَيَّارَةً", "category": 1 },
+        { "ar": "خَمْسٌ وَعِشْرُونَ طَالِبَةً", "category": 1 }
+      ],
+      "instruction": "Le nom compté est-il masculin ou féminin ?",
+      "explain": "L'unité est de genre contraire au nom : avec {ar|ة}, le nom compté est masculin ; sans {ar|ة}, il est féminin."
+    },
+    {
+      "id": "medine-t2.r04.revue-6#3",
+      "type": "spot",
+      "instruction": "Touche le nom compté (la précision).",
+      "words": ["عِنْدِي", "ثَلَاثَةَ", "عَشَرَ", "كِتَابًا."],
+      "answers": [3],
+      "fr": "J'ai treize livres.",
+      "explain": "{ar|كِتَابًا} est le nom compté : au singulier, à l'accusatif (la précision)."
+    },
+    {
+      "id": "medine-t2.r04.revue-6#4",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi dit-on {ar|ثَلَاثَةَ عَشَرَ كِتَابًا}, avec le {ar|ة} ?" },
+      "choices": [
+        { "fr": "Le nombre est de genre contraire au nom : {ar|كِتَابٌ} est masculin" },
+        { "fr": "Parce que {ar|كِتَابٌ} est féminin" },
+        { "fr": "Parce que {ar|ثَلَاثَةَ} prend toujours le {ar|ة}" }
+      ],
+      "answer": 0,
+      "explain": "De 3 à 19 (pour la première partie, sauf 11 et 12) et pour l'unité des nombres de 20 à 99 (sauf un et deux), le nombre est de genre contraire au nom compté."
+    },
+    {
+      "id": "medine-t2.r04.revue-6#5",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|اِثْنَا عَشَرَ كِتَابًا}, la première partie s'accorde avec le nom compté." },
+      "answer": true,
+      "explain": "Oui : onze et douze font exception ; leur première partie s'accorde avec le nom ({ar|اِثْنَا} au masculin, {ar|اِثْنَتَا} au féminin)."
+    },
+    {
+      "id": "medine-t2.r04.revue-6#6",
+      "type": "fill_gap",
+      "sentence": "لِي {0} عَشَرَ كِتَابًا.",
+      "fr": "J'ai treize livres.",
+      "gaps": [ { "answers": ["ثَلَاثَةَ"] } ],
+      "options": ["ثَلَاثَةَ", "ثَلَاثَ", "ثَلَاثُونَ"],
+      "explain": "{ar|كِتَابٌ} est masculin : {ar|ثَلَاثَةَ} (avec {ar|ة}). {ar|ثَلَاثَ عَشْرَةَ} irait avec un nom féminin ; {ar|ثَلَاثُونَ} est trente."
+    },
+    {
+      "id": "medine-t2.r04.revue-6#7",
+      "type": "fill_gap",
+      "sentence": "لِي {0} وَعِشْرُونَ أُخْتًا.",
+      "fr": "J'ai vingt-trois sœurs.",
+      "gaps": [ { "answers": ["ثَلَاثٌ"] } ],
+      "options": ["ثَلَاثٌ", "ثَلَاثَةٌ", "ثَلَاثُونَ"],
+      "explain": "{ar|أُخْتٌ} est féminin : l'unité est de genre contraire, donc sans {ar|ة} : {ar|ثَلَاثٌ}. La dizaine {ar|عِشْرُونَ} ne change pas."
+    },
+    {
+      "id": "medine-t2.r04.revue-6#8",
+      "type": "order",
+      "fr": "J'ai vingt et un livres.",
+      "answers": [["لِي", "وَاحِدٌ", "وَعِشْرُونَ", "كِتَابًا"]],
+      "punctuation": ".",
+      "explain": "Un s'accorde avec le nom : {ar|وَاحِدٌ} (masculin), puis la dizaine {ar|وَعِشْرُونَ}, puis le nom au singulier, à l'accusatif."
+    },
+    {
+      "id": "medine-t2.r04.revue-6#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai quinze sœurs.",
+      "answers": ["لِي خَمْسَ عَشْرَةَ أُخْتًا.", "عِنْدِي خَمْسَ عَشْرَةَ أُخْتًا."],
+      "explain": "{ar|أُخْتٌ} est féminin : {ar|خَمْسَ عَشْرَةَ}, sans {ar|ة} pour la première partie ; le nom est au singulier, à l'accusatif."
+    },
+    {
+      "id": "medine-t2.r04.revue-6#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai trente-cinq livres.",
+      "answers": ["لِي خَمْسَةٌ وَثَلَاثُونَ كِتَابًا.", "عِنْدِي خَمْسَةٌ وَثَلَاثُونَ كِتَابًا."],
+      "explain": "{ar|كِتَابٌ} est masculin : {ar|خَمْسَةٌ} (avec {ar|ة}), puis {ar|وَثَلَاثُونَ}, puis le nom au singulier, à l'accusatif."
+    }
+  ]
+}

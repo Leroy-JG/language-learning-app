@@ -1,0 +1,124 @@
+{
+  "id": "medine-t2.r04.revue-5",
+  "type": "review",
+  "title": "Compter : un, deux, de trois à dix, cent, mille",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t2.r04.revue-5#1",
+      "type": "tip",
+      "title": "Quatre familles de nombres",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur range les nombres en quatre familles. Voici la première moitié : les **nombres annexés** ({ar|الْعَدَدُ الْمُضَافُ})."
+        },
+        {
+          "type": "table",
+          "header": ["Nombre", "Règle", "Exemple"],
+          "rows": [
+            [
+              "un et deux",
+              "jamais annexés : le singulier et le duel suffisent ; {ar|وَاحِدٌ} et {ar|اِثْنَانِ} ne servent qu'à insister, après le nom",
+              "{ar|لِي كِتَابٌ وَاحِدٌ} ; {ar|لِي كِتَابَانِ اِثْنَانِ}"
+            ],
+            [
+              "de trois à dix",
+              "annexés à un nom **pluriel** au génitif ; le nombre est de genre **contraire** au nom compté",
+              "{ar|لِي ثَلَاثَةُ أَقْلَامٍ} ; {ar|لِي ثَلَاثُ سَيَّارَاتٍ}"
+            ],
+            [
+              "cent et mille",
+              "annexés à un nom **singulier** au génitif ; même forme au masculin et au féminin",
+              "{ar|لِي مِائَةُ كِتَابٍ} ; {ar|لِي أَلْفُ قَلَمٍ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Un stylo est masculin, alors « trois stylos » prend le {ar|ة} : {ar|ثَلَاثَةُ أَقْلَامٍ}. Une voiture est féminin, alors « trois voitures » n'a pas de {ar|ة} : {ar|ثَلَاثُ سَيَّارَاتٍ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.r04.revue-5#2",
+      "type": "sort",
+      "categories": [ { "fr": "masculin" }, { "fr": "féminin" } ],
+      "cards": [
+        { "ar": "ثَلَاثَةُ أَقْلَامٍ", "category": 0 },
+        { "ar": "خَمْسَةُ كُتُبٍ", "category": 0 },
+        { "ar": "سَبْعَةُ بُيُوتٍ", "category": 0 },
+        { "ar": "ثَلَاثُ سَيَّارَاتٍ", "category": 1 },
+        { "ar": "أَرْبَعُ سَاعَاتٍ", "category": 1 },
+        { "ar": "تِسْعُ سَاعَاتٍ", "category": 1 }
+      ],
+      "instruction": "Le nom compté est-il masculin ou féminin ?",
+      "explain": "Le nombre est de genre contraire : avec {ar|ة}, le nom compté est masculin ; sans {ar|ة}, il est féminin."
+    },
+    {
+      "id": "medine-t2.r04.revue-5#3",
+      "type": "sort",
+      "categories": [ { "fr": "pluriel, au génitif" }, { "fr": "singulier, au génitif" } ],
+      "cards": [
+        { "ar": "ثَلَاثَةُ كُتُبٍ", "category": 0 },
+        { "ar": "خَمْسُ سَيَّارَاتٍ", "category": 0 },
+        { "ar": "سَبْعَةُ بُيُوتٍ", "category": 0 },
+        { "ar": "مِائَةُ كِتَابٍ", "category": 1 },
+        { "ar": "أَلْفُ قَلَمٍ", "category": 1 },
+        { "ar": "مِائَةُ سَيَّارَةٍ", "category": 1 }
+      ],
+      "instruction": "Après le nombre, comment est le nom compté ?",
+      "explain": "De trois à dix, le nom compté est au pluriel ; après cent et mille, il reste au singulier. Dans les deux cas, il est au génitif."
+    },
+    {
+      "id": "medine-t2.r04.revue-5#4",
+      "type": "true_false",
+      "statement": { "fr": "Pour dire « deux livres », on annexe le nombre « deux » au nom, comme pour « trois livres »." },
+      "answer": false,
+      "explain": "Faux : un et deux ne s'annexent jamais. « Deux livres » se dit avec le duel, {ar|كِتَابَانِ} ; {ar|اِثْنَانِ} ne vient qu'après, pour insister."
+    },
+    {
+      "id": "medine-t2.r04.revue-5#5",
+      "type": "fill_gap",
+      "sentence": "لِي {0} أَقْلَامٍ.",
+      "fr": "J'ai trois stylos.",
+      "gaps": [ { "answers": ["ثَلَاثَةُ"] } ],
+      "options": ["ثَلَاثَةُ", "ثَلَاثُ", "مِائَةُ"],
+      "explain": "{ar|قَلَمٌ} est masculin : le nombre prend le {ar|ة}, {ar|ثَلَاثَةُ}. {ar|ثَلَاثُ} irait avec un nom féminin."
+    },
+    {
+      "id": "medine-t2.r04.revue-5#6",
+      "type": "fill_gap",
+      "sentence": "لِي مِائَةُ {0}.",
+      "fr": "J'ai cent livres.",
+      "gaps": [ { "answers": ["كِتَابٍ"] } ],
+      "options": ["كِتَابٍ", "كُتُبٍ", "كِتَابَانِ"],
+      "explain": "Après {ar|مِائَةُ}, le nom compté est au singulier et au génitif : {ar|كِتَابٍ}."
+    },
+    {
+      "id": "medine-t2.r04.revue-5#7",
+      "type": "order",
+      "fr": "J'ai quatre voitures.",
+      "answers": [["لِي", "أَرْبَعُ", "سَيَّارَاتٍ"]],
+      "punctuation": ".",
+      "explain": "{ar|سَيَّارَةٌ} est féminin : {ar|أَرْبَعُ}, sans {ar|ة} ; le nom est au pluriel, au génitif."
+    },
+    {
+      "id": "medine-t2.r04.revue-5#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai cinq stylos.",
+      "answers": ["لِي خَمْسَةُ أَقْلَامٍ.", "عِنْدِي خَمْسَةُ أَقْلَامٍ."],
+      "explain": "{ar|قَلَمٌ} est masculin : {ar|خَمْسَةُ} avec {ar|ة} ; le nom est au pluriel, au génitif."
+    },
+    {
+      "id": "medine-t2.r04.revue-5#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai mille stylos.",
+      "answers": ["لِي أَلْفُ قَلَمٍ.", "عِنْدِي أَلْفُ قَلَمٍ."],
+      "explain": "{ar|أَلْفُ} est annexé à un nom singulier au génitif."
+    }
+  ]
+}

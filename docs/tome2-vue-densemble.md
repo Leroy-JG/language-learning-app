@@ -373,3 +373,10 @@ La semaine de révision 2 (deux PDF : 38 et 31 pages) est publiée : `docs/sourc
 Le chapitre les réunit (dossier `r03`, `number` 31, **sans `label`** : il a quatorze éléments nouveaux et un texte) : `revue-1` à `revue-7` (rappels sans carte), `practice-1` et `practice-2` (les deux exercices), `vocab-1` à `vocab-3`, `dialogue-1` à `dialogue-3`, `quiz`. **`كَانَ` + présent (l'imparfait) reste « pas encore enseigné »** : il est cité en aperçu dans `dialogue-1`, rien n'est exigé.
 
 **Numérotation affichée** : le chapitre `r03` est le chapitre 31 ; la suite du tome 2 est celle des autres semaines de révision (`الظُّرُوفُ`, `التَّمْيِيزُ`, les nombres, les noms et les compléments) et de l'examen final.
+
+## 38. Avancement : le chapitre 32, semaine de révision 2, suite (`medine-t2.r04`)
+
+Les deux PDF suivants de la série (`مُرَاجَعَةٌ ٣` et `مُرَاجَعَةٌ ٤`, « الْأُسْبُوعُ الثَّانِي », 37 et 46 pages) sont publiés : `docs/sources-t2-revision-4.md`. Le premier reprend `إِعْرَابُ الْأَسْمَاءِ` (les cinq accusatifs), `النَّوَاسِخُ` (`إِنَّ` et `كَانَ` et leurs sœurs), `الْمَفْعُولُ بِهِ`, `الظُّرُوفُ` et `التَّمْيِيزُ`, puis donne **deux textes du livre** (« ٤ – Ibrāhīm brise les idoles », « ٥ – Qui a fait cela ? ») ; le second reprend tous les nombres (`l24`, `r01`) et donne **le texte « ٧ – Qui est mon Seigneur ? »** avec deux tableaux de vocabulaire. Le texte « ٦ » n'est dans aucun des deux PDF.
+Le chapitre les réunit (dossier `r04`, `number` 32, **sans `label`** : il a vingt-sept éléments nouveaux et trois textes) : `revue-1` à `revue-7` (rappels sans carte : les noms et leurs cas, les nombres), `vocab-1` à `vocab-6`, `dialogue-1` à `dialogue-4` (le texte 7 est coupé en deux), `quiz`. **`كَانَ` + présent, `لَمَّا` + passé, `يُقَالُ` et la condition `إِنْ` restent « pas encore enseignés »** : ils sont cités en aperçu dans les astuces des textes, rien n'est exigé en exercice.
+
+**Numérotation affichée** : le chapitre `r04` est le chapitre 32 ; la suite du tome 2 est celle des autres textes du livre (« ٦ » et la suite de l'histoire d'Ibrāhīm), des défis et de l'examen final.

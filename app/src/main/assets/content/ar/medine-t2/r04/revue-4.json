@@ -1,0 +1,108 @@
+{
+  "id": "medine-t2.r04.revue-4",
+  "type": "review",
+  "title": "Complément, adverbe, précision",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t2.r04.revue-4#1",
+      "type": "tip",
+      "title": "Trois noms à l'accusatif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Le complément d'objet** ({ar|الْمَفْعُولُ بِهِ}) est le nom qui subit l'action du verbe. C'est un nom apparent ({ar|ضَرَبَ زَيْدٌ يَاسِرًا}) ou un pronom collé au verbe ({ar|ضَرَبَكَ زَيْدٌ} : Zayd t'a frappé). Il fait partie d'un groupe de mots liés au verbe que le professeur appelle {ar|الْمَفَاعِيلُ}."
+        },
+        {
+          "type": "paragraph",
+          "text": "**L'adverbe** ({ar|الظَّرْفُ}, au pluriel {ar|الظُّرُوفُ}) indique un lieu ou un temps. Ce sont en général des noms à l'accusatif : {ar|فَوْقَ}, {ar|تَحْتَ}, {ar|قَبْلَ}, {ar|بَعْدَ}, {ar|عِنْدَ}."
+        },
+        {
+          "type": "paragraph",
+          "text": "**La précision** ({ar|التَّمْيِيزُ}) est un nom à l'accusatif qui éclaire la nature d'une chose indistincte. Elle s'emploie en particulier après les nombres de 11 à 99 ({ar|ثَلَاثَةَ عَشَرَ كِتَابًا}) et après le {ar|كَمْ} de question ({ar|كَمْ طَالِبًا فِي الْفَصْلِ؟})."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Après ces nombres et après {ar|كَمْ}, le nom qui précise est au **singulier**, à l'accusatif."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.r04.revue-4#2",
+      "type": "sort",
+      "categories": [ { "fr": "un complément d'objet" }, { "fr": "un adverbe" }, { "fr": "une précision" } ],
+      "cards": [
+        { "ar": "فَتَحَ الْوَلَدُ الْبَابَ", "category": 0 },
+        { "ar": "ضَرَبَهُ زَيْدٌ", "category": 0 },
+        { "ar": "الْقَلَمُ فَوْقَ الْكِتَابِ", "category": 1 },
+        { "ar": "جَلَسَ الطَّالِبُ أَمَامَ الْمُدَرِّسِ", "category": 1 },
+        { "ar": "لِي عِشْرُونَ كِتَابًا", "category": 2 },
+        { "ar": "كَمْ قَلَمًا لَكَ؟", "category": 2 }
+      ],
+      "instruction": "Quel est le mot à l'accusatif ?",
+      "explain": "{ar|الْبَابَ} et le pronom {ar|هُ} subissent l'action du verbe ; {ar|فَوْقَ} et {ar|أَمَامَ} sont des adverbes de lieu ; {ar|كِتَابًا} et {ar|قَلَمًا} précisent un nombre ou {ar|كَمْ}."
+    },
+    {
+      "id": "medine-t2.r04.revue-4#3",
+      "type": "spot",
+      "instruction": "Touche l'adverbe de temps.",
+      "words": ["ذَهَبَ", "زَيْدٌ", "إِلَى", "الْمَدْرَسَةِ", "بَعْدَ", "الظُّهْرِ."],
+      "answers": [4],
+      "fr": "Zayd est allé à l'école dans l'après-midi.",
+      "explain": "{ar|بَعْدَ} indique un moment : c'est un adverbe, à l'accusatif. Son second terme {ar|الظُّهْرِ} est au génitif."
+    },
+    {
+      "id": "medine-t2.r04.revue-4#4",
+      "type": "question",
+      "prompt": { "fr": "Après un nombre de 11 à 99, comment est le nom compté ?" },
+      "choices": [
+        { "fr": "Au singulier et à l'accusatif (la précision)" },
+        { "fr": "Au pluriel et au génitif" },
+        { "fr": "Au singulier et au génitif" }
+      ],
+      "answer": 0,
+      "explain": "De 11 à 99, le nom compté est la précision : un singulier à l'accusatif ({ar|عِشْرُونَ كِتَابًا}). Le pluriel au génitif est réservé aux nombres de 3 à 10."
+    },
+    {
+      "id": "medine-t2.r04.revue-4#5",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|ضَرَبَكَ زَيْدٌ}, le complément d'objet est un pronom collé au verbe." },
+      "answer": true,
+      "explain": "Oui : le {ar|كَ} (« toi ») subit l'action du verbe. Le sujet {ar|زَيْدٌ} reste au nominatif."
+    },
+    {
+      "id": "medine-t2.r04.revue-4#6",
+      "type": "fill_gap",
+      "sentence": "عِنْدِي خَمْسَةَ عَشَرَ {0}.",
+      "fr": "J'ai quinze livres.",
+      "gaps": [ { "answers": ["كِتَابًا"] } ],
+      "options": ["كِتَابًا", "كُتُبًا", "كِتَابٍ"],
+      "explain": "Après {ar|خَمْسَةَ عَشَرَ}, le nom compté est la précision : au singulier et à l'accusatif, {ar|كِتَابًا}."
+    },
+    {
+      "id": "medine-t2.r04.revue-4#7",
+      "type": "order",
+      "fr": "Combien de livres as-tu ? (à un homme)",
+      "answers": [["كَمْ", "كِتَابًا", "عِنْدَكَ"], ["كَمْ", "عِنْدَكَ", "كِتَابًا"]],
+      "punctuation": "؟",
+      "explain": "{ar|كَمْ} ouvre la question, suivie de la précision {ar|كِتَابًا} (singulier, accusatif)."
+    },
+    {
+      "id": "medine-t2.r04.revue-4#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd t'a frappé. (à un homme)",
+      "answers": ["ضَرَبَكَ زَيْدٌ.", "زَيْدٌ ضَرَبَكَ."],
+      "explain": "Le complément d'objet est le pronom {ar|كَ}, collé au verbe."
+    },
+    {
+      "id": "medine-t2.r04.revue-4#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le livre est sous le bureau.",
+      "answers": ["الْكِتَابُ تَحْتَ الْمَكْتَبِ."],
+      "explain": "{ar|تَحْتَ} est un adverbe de lieu : il garde la fatha. {ar|الْمَكْتَبِ} est au génitif."
+    }
+  ]
+}

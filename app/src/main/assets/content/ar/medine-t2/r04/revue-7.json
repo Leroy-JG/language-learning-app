@@ -1,0 +1,121 @@
+{
+  "id": "medine-t2.r04.revue-7",
+  "type": "review",
+  "title": "Compter : les grands nombres",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t2.r04.revue-7#1",
+      "type": "tip",
+      "title": "Lire un grand nombre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un nombre de **100 à 999** se lit du plus grand au plus petit : les centaines, puis le reste (de 1 à 99 : l'unité avant la dizaine à partir de 21). Un nombre de **1 000 à 9 999** peut se lire dans les deux sens : des milliers vers les unités, ou des unités vers les milliers."
+        },
+        {
+          "type": "paragraph",
+          "text": "L'accord du nom compté suit **le dernier nombre cité** avant lui : le début du nombre ne compte pas."
+        },
+        {
+          "type": "table",
+          "header": ["Dernier nombre cité", "Le nom compté est…", "Exemple"],
+          "rows": [
+            ["de 3 à 10", "au pluriel, au génitif", "{ar|ثَلَاثُمِائَةِ أَلْفٍ وَثَلَاثَةُ طُلَّابٍ}"],
+            [
+              "de 11 à 99",
+              "au singulier, à l'accusatif",
+              "{ar|ثَلَاثُمِائَةِ أَلْفٍ وَثَلَاثَةٌ وَعِشْرُونَ طَالِبًا}"
+            ],
+            ["cent ou mille", "au singulier, au génitif", "{ar|ثَلَاثُمِائَةِ أَلْفٍ وَمِائَةُ طَالِبٍ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.r04.revue-7#2",
+      "type": "sort",
+      "categories": [ { "fr": "pluriel, génitif" }, { "fr": "singulier, accusatif" }, { "fr": "singulier, génitif" } ],
+      "cards": [
+        { "ar": "ثَلَاثُمِائَةِ أَلْفٍ وَثَلَاثَةُ طُلَّابٍ", "category": 0 },
+        { "ar": "أَلْفٌ وَثَلَاثَةُ كُتُبٍ", "category": 0 },
+        { "ar": "ثَلَاثُمِائَةِ أَلْفٍ وَثَلَاثَةَ عَشَرَ طَالِبًا", "category": 1 },
+        { "ar": "أَلْفٌ وَخَمْسُونَ كِتَابًا", "category": 1 },
+        { "ar": "ثَلَاثُمِائَةِ أَلْفٍ وَمِائَةُ طَالِبٍ", "category": 2 },
+        { "ar": "أَلْفٌ وَمِائَةُ كِتَابٍ", "category": 2 }
+      ],
+      "instruction": "Comment est le nom compté ?",
+      "explain": "Le nom dépend du dernier nombre cité : 3 → pluriel au génitif ; 13 ou 50 → singulier à l'accusatif ; 100 → singulier au génitif."
+    },
+    {
+      "id": "medine-t2.r04.revue-7#3",
+      "type": "spot",
+      "instruction": "Touche le dernier nombre cité avant le nom compté.",
+      "words": ["ثَلَاثُمِائَةِ", "أَلْفٍ", "وَثَلَاثَةُ", "طُلَّابٍ"],
+      "answers": [2],
+      "fr": "Trois cent mille trois étudiants.",
+      "explain": "Le nom compté suit {ar|وَثَلَاثَةُ} : c'est ce nombre-là qui commande le pluriel au génitif."
+    },
+    {
+      "id": "medine-t2.r04.revue-7#4",
+      "type": "question",
+      "prompt": { "fr": "Dans quel sens lit-on un nombre de 100 à 999 ?" },
+      "choices": [
+        { "fr": "Du plus grand au plus petit : on commence par les centaines" },
+        { "fr": "Du plus petit au plus grand : on commence par les unités" },
+        { "fr": "Dans les deux sens, au choix" }
+      ],
+      "answer": 0,
+      "explain": "De 100 à 999, on lit toujours du plus grand au plus petit. Seuls les nombres de 1 000 à 9 999 peuvent se lire dans les deux sens."
+    },
+    {
+      "id": "medine-t2.r04.revue-7#5",
+      "type": "true_false",
+      "statement": { "fr": "On peut lire un nombre de 1 000 à 9 999 en commençant par les unités." },
+      "answer": true,
+      "explain": "Oui : le professeur donne deux façons, des milliers vers les unités ou des unités vers les milliers."
+    },
+    {
+      "id": "medine-t2.r04.revue-7#6",
+      "type": "fill_gap",
+      "sentence": "لِي مِائَةٌ وَ{0} كُتُبٍ.",
+      "fr": "J'ai cent trois livres.",
+      "gaps": [ { "answers": ["ثَلَاثَةُ"] } ],
+      "options": ["ثَلَاثَةُ", "ثَلَاثُ", "ثَلَاثُونَ"],
+      "explain": "Le dernier nombre est « trois » et le nom {ar|كُتُبٍ} est un pluriel masculin : {ar|ثَلَاثَةُ}, avec {ar|ة}."
+    },
+    {
+      "id": "medine-t2.r04.revue-7#7",
+      "type": "fill_gap",
+      "sentence": "لِي أَلْفٌ وَ{0} كِتَابًا.",
+      "fr": "J'ai mille cinquante livres.",
+      "gaps": [ { "answers": ["خَمْسُونَ"] } ],
+      "options": ["خَمْسُونَ", "خَمْسَةُ", "خَمْسَةَ عَشَرَ"],
+      "explain": "Le dernier nombre est « cinquante » : le nom {ar|كِتَابًا} est au singulier, à l'accusatif."
+    },
+    {
+      "id": "medine-t2.r04.revue-7#8",
+      "type": "order",
+      "fr": "J'ai trois cents livres.",
+      "answers": [["لِي", "ثَلَاثُمِائَةِ", "كِتَابٍ"]],
+      "punctuation": ".",
+      "explain": "Après une centaine, le nom compté est au singulier, au génitif."
+    },
+    {
+      "id": "medine-t2.r04.revue-7#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai trois mille livres.",
+      "answers": ["لِي ثَلَاثَةُ آلَافِ كِتَابٍ.", "عِنْدِي ثَلَاثَةُ آلَافِ كِتَابٍ."],
+      "explain": "{ar|ثَلَاثَةُ آلَافِ} est annexé à un nom singulier au génitif : {ar|كِتَابٍ}."
+    },
+    {
+      "id": "medine-t2.r04.revue-7#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai cent cinquante livres.",
+      "answers": ["لِي مِائَةٌ وَخَمْسُونَ كِتَابًا.", "عِنْدِي مِائَةٌ وَخَمْسُونَ كِتَابًا."],
+      "explain": "Le dernier nombre est cinquante : le nom {ar|كِتَابًا} est au singulier, à l'accusatif."
+    }
+  ]
+}

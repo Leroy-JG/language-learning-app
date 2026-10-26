@@ -1,0 +1,96 @@
+{
+  "id": "medine-t2.r04.vocab-2",
+  "type": "vocabulary",
+  "title": "Étonnés, navrés, honteux",
+  "icon": "speech",
+  "screens": [
+    { "id": "medine-t2.r04.vocab-2#1", "type": "present", "item": "w:taajjaba" },
+    { "id": "medine-t2.r04.vocab-2#2", "type": "present", "item": "w:dahisha" },
+    {
+      "id": "medine-t2.r04.vocab-2#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:taajjaba",
+      "distractors": ["w:fariha", "w:ghadiba"],
+      "explain": "{ar|تَعَجَّبَ} : il s'est étonné. {ar|فَرِحَ} : il s'est réjoui ; {ar|غَضِبَ} : il s'est mis en colère."
+    },
+    { "id": "medine-t2.r04.vocab-2#4", "type": "present", "item": "w:taassafa" },
+    { "id": "medine-t2.r04.vocab-2#5", "type": "present", "item": "w:khajila" },
+    {
+      "id": "medine-t2.r04.vocab-2#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:taajjaba", "w:dahisha", "w:taassafa", "w:khajila"]
+    },
+    {
+      "id": "medine-t2.r04.vocab-2#7",
+      "type": "tip",
+      "title": "Des verbes de sentiment",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Sens", "Passé", "Présent", "Se construit avec"],
+          "rows": [
+            ["s'étonner", "{ar|تَعَجَّبَ}", "{ar|يَتَعَجَّبُ}", "{ar|مِنْ} : {ar|تَعَجَّبَ مِنَ الْجَوَابِ}"],
+            ["être stupéfait", "{ar|دَهِشَ}", "{ar|يَدْهَشُ}", "{ar|مِنْ} : {ar|دَهِشَ مِنْ هٰذَا الْخَبَرِ}"],
+            ["être navré", "{ar|تَأَسَّفَ}", "{ar|يَتَأَسَّفُ}", "{ar|عَلَى} : {ar|تَأَسَّفَ عَلَى هٰذَا}"],
+            ["avoir honte", "{ar|خَجِلَ}", "{ar|يَخْجَلُ}", "{ar|مِنْ} : {ar|خَجِلَ مِنَ الْمُدِيرِ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Tu connais déjà {ar|غَضِبَ} (« se mettre en colère »), du même genre : un verbe qui dit ce qu'on ressent."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.r04.vocab-2#8",
+      "type": "question",
+      "prompt": { "fr": "Quelle préposition suit {ar|تَعَجَّبَ} ?" },
+      "choices": [ { "ar": "مِنْ" }, { "ar": "عَلَى" }, { "ar": "إِلَى" } ],
+      "answer": 0,
+      "explain": "On dit {ar|تَعَجَّبَ مِنَ الْجَوَابِ} : « il s'est étonné de la réponse »."
+    },
+    {
+      "id": "medine-t2.r04.vocab-2#9",
+      "type": "fill_gap",
+      "sentence": "{0} الطَّالِبُ مِنَ الْجَوَابِ.",
+      "fr": "L'étudiant s'est étonné de la réponse.",
+      "gaps": [ { "answers": ["تَعَجَّبَ"] } ],
+      "options": ["تَعَجَّبَ", "نَجَحَ", "سَكَتَ"],
+      "explain": "{ar|تَعَجَّبَ مِنْ} : « s'étonner de »."
+    },
+    {
+      "id": "medine-t2.r04.vocab-2#10",
+      "type": "fill_gap",
+      "sentence": "خَجِلَ الْوَلَدُ {0} الْمُدِيرِ.",
+      "fr": "Le garçon a eu honte devant le directeur.",
+      "gaps": [ { "answers": ["مِنَ"] } ],
+      "options": ["مِنَ", "عَلَى", "إِلَى"],
+      "explain": "{ar|خَجِلَ مِنْ} : « avoir honte devant ». Devant {ar|الْ}, {ar|مِنْ} prend une fatha : {ar|مِنَ}."
+    },
+    {
+      "id": "medine-t2.r04.vocab-2#11",
+      "type": "order",
+      "fr": "Les gens ont été stupéfaits de cette nouvelle.",
+      "answers": [["دَهِشَ", "النَّاسُ", "مِنْ", "هٰذَا", "الْخَبَرِ"]],
+      "punctuation": ".",
+      "explain": "Le verbe {ar|دَهِشَ}, le sujet, puis {ar|مِنْ} + {ar|هٰذَا الْخَبَرِ} (au génitif)."
+    },
+    {
+      "id": "medine-t2.r04.vocab-2#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le directeur a été navré de cela.",
+      "answers": [
+        "تَأَسَّفَ الْمُدِيرُ عَلَى هٰذَا.",
+        "الْمُدِيرُ تَأَسَّفَ عَلَى هٰذَا.",
+        "تَأَسَّفَ الْمُدِيرُ عَلَى ذٰلِكَ.",
+        "الْمُدِيرُ تَأَسَّفَ عَلَى ذٰلِكَ."
+      ],
+      "explain": "{ar|تَأَسَّفَ عَلَى} : « être navré de »."
+    },
+    { "id": "medine-t2.r04.vocab-2#13", "type": "typing", "ask": "fr", "item": "w:khajila" }
+  ]
+}

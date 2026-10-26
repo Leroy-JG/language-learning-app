@@ -1,0 +1,126 @@
+{
+  "id": "medine-t2.r04.revue-2",
+  "type": "review",
+  "title": "{ar|إِنَّ} et ses sœurs",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t2.r04.revue-2#1",
+      "type": "tip",
+      "title": "Une particule, un sens",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "{ar|إِنَّ وَأَخَوَاتُهَا} sont des particules ({ar|حُرُوفٌ}) qui entrent sur une phrase nominale. Chacune apporte un sens ; toutes font la même chose aux cas : le sujet passe à l'**accusatif** ({ar|اِسْمُ إِنَّ}), le prédicat reste au **nominatif** ({ar|خَبَرُ إِنَّ})."
+        },
+        {
+          "type": "table",
+          "header": ["Particule", "Ce qu'elle exprime", "Exemple"],
+          "rows": [
+            [
+              "{ar|إِنَّ} / {ar|أَنَّ}",
+              "la confirmation ({ar|التَّوْكِيدُ})",
+              "{ar|إِنَّ زَيْدًا جَالِسٌ} : certes, Zayd est assis"
+            ],
+            [
+              "{ar|لَعَلَّ}",
+              "l'espoir, la probabilité ({ar|التَّرَجِّي})",
+              "{ar|لَعَلَّ زَيْدًا نَاجِحٌ} : j'espère que Zayd réussit"
+            ],
+            [
+              "{ar|لَكِنَّ}",
+              "la rectification ({ar|الِاسْتِدْرَاكُ})",
+              "{ar|زَيْدٌ صَغِيرٌ لَكِنَّهُ ذَكِيٌّ} : Zayd est petit, mais intelligent"
+            ],
+            [
+              "{ar|كَأَنَّ}",
+              "la comparaison ({ar|التَّشْبِيهُ}) ; aussi la supposition : « on dirait que… »",
+              "{ar|كَأَنَّ زَيْدًا عَالِمٌ} : comme si Zayd était un savant"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|لَكِنَّ} est toujours précédée d'une phrase qui dit quelque chose de contraire : elle corrige ou nuance cette parole. {ar|إِنَّ} et {ar|أَنَّ} disent la même chose, mais {ar|إِنَّ} commence la phrase (ou suit {ar|وَ}), alors que {ar|أَنَّ} se place au milieu, après un autre mot (« savoir que… »). Sans shadda, {ar|لٰكِنْ} ne change pas les cas ; avec la shadda, {ar|لَكِنَّ} met son sujet à l'accusatif."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.r04.revue-2#2",
+      "type": "sort",
+      "categories": [ { "fr": "elle confirme" }, { "fr": "elle corrige" }, { "fr": "elle compare" } ],
+      "cards": [
+        { "ar": "إِنَّ الْبَابَ مَفْتُوحٌ", "category": 0 },
+        { "ar": "إِنَّهُ طَالِبٌ جَدِيدٌ", "category": 0 },
+        { "ar": "الْوَلَدُ صَغِيرٌ لَكِنَّهُ ذَكِيٌّ", "category": 1 },
+        { "ar": "الْبَيْتُ قَدِيمٌ لَكِنَّ الْحَدِيقَةَ جَمِيلَةٌ", "category": 1 },
+        { "ar": "كَأَنَّ الْمُدِيرَ أَسَدٌ", "category": 2 },
+        { "ar": "كَأَنَّ السَّيَّارَةَ جَدِيدَةٌ", "category": 2 }
+      ],
+      "instruction": "Que fait la phrase ?",
+      "explain": "{ar|إِنَّ} confirme ; {ar|لَكِنَّ} vient après une phrase et la nuance (« petit, mais intelligent ») ; {ar|كَأَنَّ} compare (« comme si le directeur était un lion »)."
+    },
+    {
+      "id": "medine-t2.r04.revue-2#3",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|لَكِنَّ} ne peut-elle pas ouvrir un texte ?" },
+      "choices": [
+        { "fr": "Parce qu'elle corrige ou nuance une phrase qui la précède" },
+        { "fr": "Parce qu'elle est un verbe" },
+        { "fr": "Parce qu'elle exprime l'espoir" }
+      ],
+      "answer": 0,
+      "explain": "{ar|لَكِنَّ} (la rectification) a besoin d'une phrase avant elle, qu'elle contredit en partie. L'espoir est celui de {ar|لَعَلَّ}."
+    },
+    {
+      "id": "medine-t2.r04.revue-2#4",
+      "type": "spot",
+      "instruction": "Touche le sujet de {ar|كَأَنَّ} (le mot à l'accusatif).",
+      "words": ["كَأَنَّ", "الطَّالِبَ", "عَالِمٌ."],
+      "answers": [1],
+      "fr": "Comme si l'étudiant était un savant.",
+      "explain": "{ar|الطَّالِبَ} est le sujet : il prend la fatha après {ar|كَأَنَّ}. {ar|عَالِمٌ} est le prédicat : il reste au nominatif."
+    },
+    {
+      "id": "medine-t2.r04.revue-2#5",
+      "type": "true_false",
+      "statement": { "fr": "{ar|لَعَلَّ} confirme la phrase, comme {ar|إِنَّ}." },
+      "answer": false,
+      "explain": "Faux : {ar|إِنَّ} confirme, mais {ar|لَعَلَّ} exprime l'espoir ou la probabilité (« j'espère que… »)."
+    },
+    {
+      "id": "medine-t2.r04.revue-2#6",
+      "type": "fill_gap",
+      "sentence": "الْبَيْتُ قَدِيمٌ {0} الْحَدِيقَةَ جَمِيلَةٌ.",
+      "fr": "La maison est ancienne, mais le jardin est beau.",
+      "gaps": [ { "answers": ["لَكِنَّ"] } ],
+      "options": ["لَكِنَّ", "كَأَنَّ", "لَعَلَّ"],
+      "explain": "« Ancienne, mais belle » : {ar|لَكِنَّ} nuance la première phrase. {ar|كَأَنَّ} comparerait ; {ar|لَعَلَّ} exprimerait l'espoir."
+    },
+    {
+      "id": "medine-t2.r04.revue-2#7",
+      "type": "order",
+      "fr": "Comme si la voiture était neuve.",
+      "answers": [["كَأَنَّ", "السَّيَّارَةَ", "جَدِيدَةٌ"]],
+      "punctuation": ".",
+      "explain": "{ar|كَأَنَّ} commence la phrase ; le sujet {ar|السَّيَّارَةَ} est à l'accusatif et le prédicat {ar|جَدِيدَةٌ} au nominatif."
+    },
+    {
+      "id": "medine-t2.r04.revue-2#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "La maison est ancienne, mais le jardin est beau.",
+      "answers": ["الْبَيْتُ قَدِيمٌ لَكِنَّ الْحَدِيقَةَ جَمِيلَةٌ.", "الْبَيْتُ قَدِيمٌ وَلَكِنَّ الْحَدِيقَةَ جَمِيلَةٌ."],
+      "explain": "{ar|لَكِنَّ} suit la phrase qu'elle nuance ; son sujet {ar|الْحَدِيقَةَ} est à l'accusatif."
+    },
+    {
+      "id": "medine-t2.r04.revue-2#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Certes, le directeur est nouveau.",
+      "answers": ["إِنَّ الْمُدِيرَ جَدِيدٌ."],
+      "explain": "{ar|إِنَّ} confirme ; le sujet {ar|الْمُدِيرَ} prend la fatha."
+    }
+  ]
+}

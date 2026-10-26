@@ -1,0 +1,188 @@
+{
+  "id": "medine-t2.r04.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t2.r04.quiz#1",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:hinaidhin",
+      "distractors": ["w:bal", "w:layl"],
+      "explain": "{ar|حِينَئِذٍ} : alors, à ce moment-là. {ar|بَلْ} : non, mais plutôt ; {ar|اللَّيْلُ} : la nuit."
+    },
+    {
+      "id": "medine-t2.r04.quiz#2",
+      "type": "sort",
+      "categories": [
+        { "fr": "sujet d'une sœur de {ar|إِنَّ}" },
+        { "fr": "prédicat d'une sœur de {ar|كَانَ}" },
+        { "fr": "complément d'objet" }
+      ],
+      "cards": [
+        { "ar": "لَعَلَّ الْوَلَدَ فَرِحٌ", "category": 0 },
+        { "ar": "كَأَنَّ الْمُدَرِّسَ أَسَدٌ", "category": 0 },
+        { "ar": "لَيْسَ الْبَابُ مَفْتُوحًا", "category": 1 },
+        { "ar": "مَا زَالَ الْمُدِيرُ جَالِسًا", "category": 1 },
+        { "ar": "فَتَحَ الْمُدِيرُ الْبَابَ", "category": 2 },
+        { "ar": "أَخَذَ الرَّجُلُ الْفَأْسَ", "category": 2 }
+      ],
+      "instruction": "Pourquoi le mot à l'accusatif est-il à l'accusatif ?",
+      "explain": "{ar|الْوَلَدَ} et {ar|الْمُدَرِّسَ} suivent {ar|لَعَلَّ} et {ar|كَأَنَّ} ; {ar|مَفْتُوحًا} et {ar|جَالِسًا} sont les prédicats de {ar|لَيْسَ} et {ar|مَا زَالَ} ; {ar|الْبَابَ} et {ar|الْفَأْسَ} sont les compléments d'objet."
+    },
+    {
+      "id": "medine-t2.r04.quiz#3",
+      "type": "question",
+      "prompt": { "fr": "Que fait {ar|لَكِنَّ} ?" },
+      "choices": [
+        { "fr": "Elle corrige ou nuance la phrase précédente" },
+        { "fr": "Elle compare deux choses" },
+        { "fr": "Elle exprime l'espoir" }
+      ],
+      "answer": 0,
+      "explain": "{ar|لَكِنَّ} (la rectification) suit une phrase qu'elle nuance. {ar|كَأَنَّ} compare ; {ar|لَعَلَّ} exprime l'espoir."
+    },
+    {
+      "id": "medine-t2.r04.quiz#4",
+      "type": "fill_gap",
+      "sentence": "{0} هٰذَا قَلَمًا، بَلْ هٰذَا مِفْتَاحٌ.",
+      "fr": "Ceci n'est pas un stylo, mais plutôt une clé.",
+      "gaps": [ { "answers": ["لَيْسَ"] } ],
+      "options": ["لَيْسَ", "كَأَنَّ", "لَعَلَّ"],
+      "explain": "Le prédicat {ar|قَلَمًا} est à l'accusatif : c'est {ar|لَيْسَ}, qui nie la phrase. {ar|بَلْ} corrige ensuite : « mais plutôt une clé »."
+    },
+    {
+      "id": "medine-t2.r04.quiz#5",
+      "type": "true_false",
+      "statement": { "fr": "Après {ar|مَا زَالَ}, le prédicat est au nominatif." },
+      "answer": false,
+      "explain": "Faux : après {ar|مَا زَالَ}, comme après {ar|كَانَ} et {ar|لَيْسَ}, le prédicat passe à l'accusatif."
+    },
+    {
+      "id": "medine-t2.r04.quiz#6",
+      "type": "sort",
+      "categories": [ { "fr": "pluriel, génitif" }, { "fr": "singulier, accusatif" }, { "fr": "singulier, génitif" } ],
+      "cards": [
+        { "ar": "ثَلَاثَةُ أَقْلَامٍ", "category": 0 },
+        { "ar": "سِتُّ سَيَّارَاتٍ", "category": 0 },
+        { "ar": "عِشْرُونَ كِتَابًا", "category": 1 },
+        { "ar": "ثَلَاثَةَ عَشَرَ قَلَمًا", "category": 1 },
+        { "ar": "مِائَةُ كِتَابٍ", "category": 2 },
+        { "ar": "أَلْفُ قَلَمٍ", "category": 2 }
+      ],
+      "instruction": "Comment est le nom compté ?",
+      "explain": "De 3 à 10 : pluriel au génitif. De 11 à 99 : singulier à l'accusatif. Après cent et mille : singulier au génitif."
+    },
+    {
+      "id": "medine-t2.r04.quiz#7",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:khalil",
+      "distractors": ["w:rasul", "w:rabb"],
+      "explain": "{ar|خَلِيلٌ} : un ami intime. {ar|رَسُولٌ} : un messager ; {ar|رَبٌّ} : un seigneur."
+    },
+    {
+      "id": "medine-t2.r04.quiz#8",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|بَلْ} dans {ar|لَيْسَ هٰذَا قَلَمًا، بَلْ هٰذَا مِفْتَاحٌ} ?" },
+      "choices": [ { "fr": "Non, mais plutôt" }, { "fr": "Mais si !" }, { "fr": "Ou" } ],
+      "answer": 0,
+      "explain": "{ar|بَلْ} corrige la phrase qui précède. {ar|بَلَى} (« mais si ! ») répond à une phrase négative."
+    },
+    {
+      "id": "medine-t2.r04.quiz#9",
+      "type": "fill_gap",
+      "sentence": "لِي خَمْسٌ وَعِشْرُونَ {0}.",
+      "fr": "J'ai vingt-cinq sœurs.",
+      "gaps": [ { "answers": ["أُخْتًا"] } ],
+      "options": ["أُخْتًا", "أُخْتٍ", "أَخَوَاتٍ"],
+      "explain": "De 20 à 99, le nom compté est au singulier, à l'accusatif : {ar|أُخْتًا}. L'unité {ar|خَمْسٌ} est sans {ar|ة}, car {ar|أُخْتٌ} est féminin."
+    },
+    {
+      "id": "medine-t2.r04.quiz#10",
+      "type": "spot",
+      "instruction": "Touche l'adverbe de lieu.",
+      "words": ["جَلَسَ", "الْوَلَدُ", "أَمَامَ", "الْمُدَرِّسِ."],
+      "answers": [2],
+      "fr": "Le garçon s'est assis devant l'enseignant.",
+      "explain": "{ar|أَمَامَ} indique un lieu : c'est un adverbe, à l'accusatif. {ar|الْمُدَرِّسِ} est au génitif."
+    },
+    {
+      "id": "medine-t2.r04.quiz#11",
+      "type": "sort",
+      "categories": [ { "fr": "le passé" }, { "fr": "le présent" } ],
+      "cards": [
+        { "ar": "نَصَرَ", "category": 0 },
+        { "ar": "قَدَرَ", "category": 0 },
+        { "ar": "تَحَرَّكَ", "category": 0 },
+        { "ar": "يَنْصُرُ", "category": 1 },
+        { "ar": "يَقْدِرُ", "category": 1 },
+        { "ar": "يَتَحَرَّكُ", "category": 1 }
+      ],
+      "instruction": "Passé ou présent ?",
+      "explain": "Les passés finissent par une fatha ; les présents commencent par {ar|يَ}."
+    },
+    {
+      "id": "medine-t2.r04.quiz#12",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:taajjaba", "w:khajila", "w:fas", "w:unuq", "w:nataqa"]
+    },
+    {
+      "id": "medine-t2.r04.quiz#13",
+      "type": "order",
+      "fr": "Allah a fait d'Ibrāhīm un prophète.",
+      "answers": [["جَعَلَ", "اللَّهُ", "إِبْرَاهِيمَ", "نَبِيًّا"], ["اللَّهُ", "جَعَلَ", "إِبْرَاهِيمَ", "نَبِيًّا"]],
+      "punctuation": ".",
+      "explain": "{ar|جَعَلَ} prend deux compléments à l'accusatif : {ar|إِبْرَاهِيمَ} puis {ar|نَبِيًّا}, ce qu'il devient."
+    },
+    {
+      "id": "medine-t2.r04.quiz#14",
+      "type": "question",
+      "prompt": { "fr": "Dans le texte « Qui est mon Seigneur ? », qu'Ibrāhīm regarde-t-il en dernier ?" },
+      "choices": [ { "fr": "Le soleil" }, { "fr": "La lune" }, { "fr": "L'astre" } ],
+      "answer": 0,
+      "explain": "L'ordre est : l'astre ({ar|كَوْكَبٌ}), la lune ({ar|الْقَمَرُ}), puis le soleil ({ar|الشَّمْسُ})."
+    },
+    {
+      "id": "medine-t2.r04.quiz#15",
+      "type": "true_false",
+      "statement": { "fr": "Ibrāhīm dit que la lune peut le secourir." },
+      "answer": false,
+      "explain": "Faux : {ar|وَلَا يَنْصُرُنِي الْقَمَرُ لِأَنَّهُ ضَعِيفٌ} : la lune ne le secourt pas, parce qu'elle est faible."
+    },
+    {
+      "id": "medine-t2.r04.quiz#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai quinze livres.",
+      "answers": ["لِي خَمْسَةَ عَشَرَ كِتَابًا.", "عِنْدِي خَمْسَةَ عَشَرَ كِتَابًا."],
+      "explain": "{ar|كِتَابٌ} est masculin : {ar|خَمْسَةَ} avec {ar|ة} ; le nom est au singulier, à l'accusatif."
+    },
+    { "id": "medine-t2.r04.quiz#17", "type": "build", "item": "w:unuq", "extra": ["غ"] },
+    {
+      "id": "medine-t2.r04.quiz#18",
+      "type": "sort",
+      "categories": [ { "fr": "un nom" }, { "fr": "un verbe" } ],
+      "cards": [
+        { "ar": "فَأْسٌ", "category": 0 },
+        { "ar": "عُنُقٌ", "category": 0 },
+        { "ar": "غَيْمٌ", "category": 0 },
+        { "ar": "يَنْطِقُ", "category": 1 },
+        { "ar": "يُعَلِّقُ", "category": 1 },
+        { "ar": "يَقْدِرُ", "category": 1 }
+      ],
+      "instruction": "Un nom ou un verbe ?",
+      "explain": "{ar|فَأْسٌ}, {ar|عُنُقٌ} et {ar|غَيْمٌ} sont des noms (tanwin) ; {ar|يَنْطِقُ}, {ar|يُعَلِّقُ} et {ar|يَقْدِرُ} sont des verbes au présent."
+    },
+    {
+      "id": "medine-t2.r04.quiz#19",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ibrāhīm est l'ami intime d'Allah.",
+      "answers": ["إِبْرَاهِيمُ خَلِيلُ اللَّهِ."],
+      "explain": "{ar|خَلِيلُ اللَّهِ} est une annexion : {ar|اللَّهِ} est au génitif."
+    }
+  ]
+}

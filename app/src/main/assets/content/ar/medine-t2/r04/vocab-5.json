@@ -1,0 +1,101 @@
+{
+  "id": "medine-t2.r04.vocab-5",
+  "type": "vocabulary",
+  "title": "Vivant, durable, ami intime",
+  "icon": "speech",
+  "screens": [
+    { "id": "medine-t2.r04.vocab-5#1", "type": "present", "item": "w:hayy-2" },
+    { "id": "medine-t2.r04.vocab-5#2", "type": "present", "item": "w:baqin" },
+    {
+      "id": "medine-t2.r04.vocab-5#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:baqin",
+      "distractors": ["w:qawi", "w:daif"],
+      "explain": "{ar|بَاقٍ} : qui reste. {ar|قَوِيٌّ} : fort ; {ar|ضَعِيفٌ} : faible."
+    },
+    { "id": "medine-t2.r04.vocab-5#4", "type": "present", "item": "w:khalil" },
+    { "id": "medine-t2.r04.vocab-5#5", "type": "present", "item": "w:ibada" },
+    { "id": "medine-t2.r04.vocab-5#6", "type": "present", "item": "p:rabbu-l-alamin" },
+    {
+      "id": "medine-t2.r04.vocab-5#7",
+      "type": "tip",
+      "title": "Des formes à observer",
+      "blocks": [
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "بَاقٍ", "fr": "qui reste (au nominatif)" },
+              "to": { "ar": "بَاقِيًا", "fr": "qui reste (à l'accusatif)" },
+              "label": "le {ar|ي} revient"
+            }
+          ]
+        },
+        {
+          "type": "breakdown",
+          "ar": "رَبُّ الْعَالَمِينَ",
+          "fr": "le Seigneur des mondes",
+          "parts": [ { "ar": "رَبُّ", "fr": "le Seigneur" }, { "ar": "الْعَالَمِينَ", "fr": "des mondes" } ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|رَبُّ الْعَالَمِينَ} est une annexion : le second terme {ar|الْعَالَمِينَ} est au génitif ({ar|ينَ}). Dans {ar|الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ}, {ar|رَبِّ} est lui aussi au génitif, car il précise {ar|اللَّهِ}. Attention : {ar|حَيٌّ} (« vivant ») s'écrit comme {ar|حَيٌّ} (« un quartier »), mot que tu connais déjà : la phrase te dit lequel."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.r04.vocab-5#8",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:hayy-2", "w:baqin", "w:khalil", "w:ibada", "p:rabbu-l-alamin"]
+    },
+    {
+      "id": "medine-t2.r04.vocab-5#9",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|إِنَّ اللَّهَ حَيٌّ لَا يَمُوتُ}, que veut dire {ar|حَيٌّ} ?" },
+      "choices": [ { "fr": "vivant" }, { "fr": "un quartier" }, { "fr": "faible" } ],
+      "answer": 0,
+      "explain": "{ar|حَيٌّ لَا يَمُوتُ} : « vivant, il ne meurt pas ». Le sens « quartier » ne convient pas ici."
+    },
+    {
+      "id": "medine-t2.r04.vocab-5#10",
+      "type": "spot",
+      "instruction": "Touche le second terme de l'annexion (le mot au génitif).",
+      "words": ["رَبُّ", "الْعَالَمِينَ"],
+      "answers": [1],
+      "fr": "Le Seigneur des mondes.",
+      "explain": "{ar|الْعَالَمِينَ} complète {ar|رَبُّ} : c'est le second terme, au génitif."
+    },
+    {
+      "id": "medine-t2.r04.vocab-5#11",
+      "type": "fill_gap",
+      "sentence": "إِبْرَاهِيمُ {0} اللَّهِ.",
+      "fr": "Ibrāhīm est l'ami intime d'Allah.",
+      "gaps": [ { "answers": ["خَلِيلُ"] } ],
+      "options": ["خَلِيلُ", "بَابُ", "كِتَابُ"],
+      "explain": "{ar|خَلِيلُ اللَّهِ} : « l'ami intime d'Allah », un titre d'Ibrāhīm."
+    },
+    {
+      "id": "medine-t2.r04.vocab-5#12",
+      "type": "order",
+      "fr": "Ibrāhīm a empêché son peuple d'adorer les idoles.",
+      "answers": [
+        ["مَنَعَ", "إِبْرَاهِيمُ", "قَوْمَهُ", "مِنْ", "عِبَادَةِ", "الْأَصْنَامِ"],
+        ["إِبْرَاهِيمُ", "مَنَعَ", "قَوْمَهُ", "مِنْ", "عِبَادَةِ", "الْأَصْنَامِ"]
+      ],
+      "punctuation": ".",
+      "explain": "{ar|مَنَعَ قَوْمَهُ مِنْ عِبَادَةِ الْأَصْنَامِ} : « il a empêché son peuple d'adorer les idoles » ; {ar|عِبَادَةِ الْأَصْنَامِ} est une annexion, au génitif après {ar|مِنْ}."
+    },
+    {
+      "id": "medine-t2.r04.vocab-5#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Louange à Allah, Seigneur des mondes.",
+      "answers": ["الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ."],
+      "explain": "{ar|رَبِّ الْعَالَمِينَ} est au génitif : il complète {ar|اللَّهِ}."
+    },
+    { "id": "medine-t2.r04.vocab-5#14", "type": "typing", "ask": "fr", "item": "w:khalil" }
+  ]
+}

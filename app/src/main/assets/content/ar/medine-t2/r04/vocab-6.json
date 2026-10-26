@@ -1,0 +1,120 @@
+{
+  "id": "medine-t2.r04.vocab-6",
+  "type": "vocabulary",
+  "title": "Ordonner, rendre, secourir",
+  "icon": "speech",
+  "screens": [
+    { "id": "medine-t2.r04.vocab-6#1", "type": "present", "item": "w:amara" },
+    { "id": "medine-t2.r04.vocab-6#2", "type": "present", "item": "w:jaala" },
+    { "id": "medine-t2.r04.vocab-6#3", "type": "present", "item": "w:nasara" },
+    {
+      "id": "medine-t2.r04.vocab-6#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:nasara",
+      "distractors": ["w:ghalaba", "w:qatala"],
+      "explain": "{ar|نَصَرَ} : il a secouru. {ar|غَلَبَ} : il a vaincu ; {ar|قَتَلَ} : il a tué."
+    },
+    {
+      "id": "medine-t2.r04.vocab-6#5",
+      "type": "tip",
+      "title": "Cinq verbes à connaître : passé, présent",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne cinq verbes du texte avec leurs quatre formes. Trois te sont déjà connus ({ar|طَلَعَ}, {ar|غَلَبَ}, {ar|مَنَعَ}), deux sont nouveaux ({ar|جَعَلَ}, {ar|نَصَرَ})."
+        },
+        {
+          "type": "table",
+          "header": ["Sens", "Passé", "Présent"],
+          "rows": [
+            ["apparaître, se lever (le soleil)", "{ar|طَلَعَ}", "{ar|يَطْلُعُ}"],
+            ["vaincre", "{ar|غَلَبَ}", "{ar|يَغْلِبُ}"],
+            ["rendre, transformer", "{ar|جَعَلَ}", "{ar|يَجْعَلُ}"],
+            ["interdire, empêcher", "{ar|مَنَعَ}", "{ar|يَمْنَعُ}"],
+            ["secourir", "{ar|نَصَرَ}", "{ar|يَنْصُرُ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.r04.vocab-6#6",
+      "type": "tip",
+      "title": "Les mêmes verbes : impératif et nom d'action",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Passé", "Impératif", "Nom d'action"],
+          "rows": [
+            ["{ar|طَلَعَ}", "{ar|اُطْلُعْ}", "{ar|طُلُوعًا}"],
+            ["{ar|غَلَبَ}", "{ar|اِغْلِبْ}", "{ar|غَلْبًا}"],
+            ["{ar|جَعَلَ}", "{ar|اِجْعَلْ}", "{ar|جَعْلًا}"],
+            ["{ar|مَنَعَ}", "{ar|اِمْنَعْ}", "{ar|مَنْعًا}"],
+            ["{ar|نَصَرَ}", "{ar|اُنْصُرْ}", "{ar|نَصْرًا}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Quand la lettre du milieu du présent a la damma ({ar|يَنْصُرُ}, {ar|يَطْلُعُ}), la hamza de liaison de l'impératif prend la damma : {ar|اُنْصُرْ}, {ar|اُطْلُعْ}. Sinon (kasra ou fatha), elle prend la kasra : {ar|اِغْلِبْ}, {ar|اِجْعَلْ}, {ar|اِمْنَعْ}. Pour {ar|غَلَبَ}, le nom d'action peut aussi être {ar|غَلَبًا}. Après {ar|وَ} ou {ar|فَ}, la hamza de liaison ne se prononce pas : {ar|وَاجْعَلْ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.r04.vocab-6#7",
+      "type": "sort",
+      "categories": [ { "fr": "le passé" }, { "fr": "le présent" }, { "fr": "l'impératif" } ],
+      "cards": [
+        { "ar": "نَصَرَ", "category": 0 },
+        { "ar": "جَعَلَ", "category": 0 },
+        { "ar": "يَنْصُرُ", "category": 1 },
+        { "ar": "يَجْعَلُ", "category": 1 },
+        { "ar": "اُنْصُرْ", "category": 2 },
+        { "ar": "اِجْعَلْ", "category": 2 }
+      ],
+      "instruction": "Passé, présent ou impératif ?",
+      "explain": "Le passé finit par une fatha ; le présent commence par {ar|يَ} ; l'impératif commence par une hamza de liaison et finit par un sukūn."
+    },
+    {
+      "id": "medine-t2.r04.vocab-6#8",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:amara", "w:jaala", "w:nasara"]
+    },
+    {
+      "id": "medine-t2.r04.vocab-6#9",
+      "type": "fill_gap",
+      "sentence": "{0} اللَّهُ إِبْرَاهِيمَ أَنْ يَدْعُوَ قَوْمَهُ.",
+      "fr": "Allah a ordonné à Ibrāhīm d'appeler son peuple.",
+      "gaps": [ { "answers": ["أَمَرَ"] } ],
+      "options": ["أَمَرَ", "نَصَرَ", "جَعَلَ"],
+      "explain": "{ar|أَمَرَ} : « il a ordonné », suivi de la personne à l'accusatif puis de {ar|أَنْ} et du présent. {ar|نَصَرَ} (secourir) et {ar|جَعَلَ} (rendre) ne se construisent pas ainsi."
+    },
+    {
+      "id": "medine-t2.r04.vocab-6#10",
+      "type": "fill_gap",
+      "sentence": "جَعَلَ اللَّهُ إِبْرَاهِيمَ {0}.",
+      "fr": "Allah a fait d'Ibrāhīm un prophète.",
+      "gaps": [ { "answers": ["نَبِيًّا"] } ],
+      "options": ["نَبِيًّا", "نَبِيٌّ"],
+      "explain": "Avec {ar|جَعَلَ}, le second complément est à l'accusatif : {ar|نَبِيًّا}, avec le tanwin fatha."
+    },
+    {
+      "id": "medine-t2.r04.vocab-6#11",
+      "type": "order",
+      "fr": "Allah secourt le croyant.",
+      "answers": [["يَنْصُرُ", "اللَّهُ", "الْمُؤْمِنَ"], ["اللَّهُ", "يَنْصُرُ", "الْمُؤْمِنَ"]],
+      "punctuation": ".",
+      "explain": "Le présent {ar|يَنْصُرُ}, le sujet {ar|اللَّهُ}, puis le complément d'objet à l'accusatif {ar|الْمُؤْمِنَ}."
+    },
+    {
+      "id": "medine-t2.r04.vocab-6#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Allah me secourt.",
+      "answers": ["يَنْصُرُنِي اللَّهُ.", "اللَّهُ يَنْصُرُنِي."],
+      "explain": "{ar|يَنْصُرُنِي} : {ar|يَنْصُرُ} + {ar|نِي} (« me »), puis le sujet {ar|اللَّهُ}."
+    },
+    { "id": "medine-t2.r04.vocab-6#13", "type": "typing", "ask": "fr", "item": "w:amara" }
+  ]
+}
