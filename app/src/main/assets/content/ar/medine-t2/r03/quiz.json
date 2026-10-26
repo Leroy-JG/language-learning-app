@@ -1,0 +1,192 @@
+{
+  "id": "medine-t2.r03.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t2.r03.quiz#1",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:ghadiba",
+      "distractors": ["w:nafaa", "w:takallama"],
+      "explain": "{ar|غَضِبَ} : il s'est mis en colère. {ar|نَفَعَ} : il a été utile ; {ar|تَكَلَّمَ} : il a parlé."
+    },
+    {
+      "id": "medine-t2.r03.quiz#2",
+      "type": "sort",
+      "categories": [ { "ar": "الرَّفْعُ" }, { "ar": "النَّصْبُ" }, { "ar": "الْجَزْمُ" } ],
+      "cards": [
+        { "ar": "أَنْتُمْ تَكْتُبُونَ", "category": 0 },
+        { "ar": "لَنْ تَكْتُبُوا", "category": 1 },
+        { "ar": "لَمْ تَكْتُبُوا", "category": 2 },
+        { "ar": "لَنْ تَكْتُبْنَ", "category": 1 },
+        { "ar": "لَمْ تَكْتُبْنَ", "category": 2 },
+        { "ar": "أَنْتُنَّ تَكْتُبْنَ", "category": 0 }
+      ],
+      "instruction": "Quel est l'état du verbe ?",
+      "explain": "La particule donne l'état. Pour {ar|تَكْتُبْنَ}, le {ar|نَ} des femmes ne tombe jamais, quel que soit l'état."
+    },
+    {
+      "id": "medine-t2.r03.quiz#3",
+      "type": "question",
+      "prompt": { "fr": "Comment le professeur analyse-t-il {ar|يَمْشِيَ} dans {ar|لَنْ يَمْشِيَ زَيْدٌ} ?" },
+      "choices": [
+        { "ar": "فِعْلٌ مُضَارِعٌ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ" },
+        { "ar": "فِعْلٌ مُضَارِعٌ مَجْزُومٌ وَعَلَامَةُ جَزْمِهِ حَذْفُ حَرْفِ الْعِلَّةِ" },
+        { "ar": "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ" }
+      ],
+      "answer": 0,
+      "explain": "Après {ar|لَنْ}, le verbe est à l'accusatif ; la fatha se voit sur le {ar|ي}."
+    },
+    {
+      "id": "medine-t2.r03.quiz#4",
+      "type": "fill_gap",
+      "sentence": "أَنْتُمْ لَمْ {0} وَأَنْتَ لَنْ {1}.",
+      "fr": "Vous n'avez pas écrit et toi, tu n'écriras pas.",
+      "gaps": [ { "answers": ["تَكْتُبُوا"] }, { "answers": ["تَكْتُبَ"] } ],
+      "options": ["تَكْتُبُوا", "تَكْتُبُونَ", "تَكْتُبَ", "تَكْتُبِي"],
+      "explain": "Après {ar|لَمْ}, le {ar|ن} de {ar|تَكْتُبُونَ} tombe : {ar|تَكْتُبُوا}. Après {ar|لَنْ}, un verbe ordinaire prend la fatha : {ar|تَكْتُبَ}."
+    },
+    {
+      "id": "medine-t2.r03.quiz#5",
+      "type": "true_false",
+      "statement": { "fr": "{ar|لَمَّا يَرْجِعْ زَيْدٌ} veut dire « Zayd n'est pas encore revenu »." },
+      "answer": true,
+      "explain": "Vrai : {ar|لَمَّا} + le jussif veut dire « pas encore »."
+    },
+    {
+      "id": "medine-t2.r03.quiz#6",
+      "type": "sort",
+      "categories": [ { "ar": "لَنْ" }, { "ar": "لَمْ" }, { "ar": "لَا" } ],
+      "cards": [
+        { "fr": "Il ne mangera pas.", "category": 0 },
+        { "fr": "Il n'a pas mangé.", "category": 1 },
+        { "fr": "Ne mange pas !", "category": 2 },
+        { "fr": "Je ne ferai pas cela.", "category": 0 },
+        { "fr": "Tu n'as pas écrit.", "category": 1 },
+        { "fr": "Ne te mets pas en colère !", "category": 2 }
+      ],
+      "instruction": "Quelle particule ?",
+      "explain": "{ar|لَنْ} nie le futur ; {ar|لَمْ} nie le passé ; {ar|لَا} suivi du jussif interdit."
+    },
+    {
+      "id": "medine-t2.r03.quiz#7",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:nafs",
+      "distractors": ["w:nasiha", "w:sharab"],
+      "explain": "{ar|نَفْسٌ} : soi-même, une âme. {ar|نَصِيحَةٌ} : un conseil ; {ar|شَرَابٌ} : une boisson."
+    },
+    {
+      "id": "medine-t2.r03.quiz#8",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi Ibrāhīm dit-il que les idoles ne servent à rien ?" },
+      "choices": [
+        { "fr": "Elles ne parlent pas, n'entendent pas, ne mangent pas et ne boivent pas" },
+        { "fr": "Elles sont trop petites" },
+        { "fr": "Elles sont trop chères" }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t2.r03.dialogue-3#1" },
+      "explain": "{ar|لَا تَتَكَلَّمُ وَلَا تَسْمَعُ}, {ar|لَا تَضُرُّ وَلَا تَنْفَعُ}, {ar|لَا تَأْكُلُ وَلَا تَشْرَبُ}."
+    },
+    {
+      "id": "medine-t2.r03.quiz#9",
+      "type": "fill_gap",
+      "sentence": "الْأَصْنَامُ لَا {0} وَلَا تَنْفَعُ.",
+      "fr": "Les idoles ne nuisent pas et ne sont pas utiles.",
+      "gaps": [ { "answers": ["تَضُرُّ"] } ],
+      "options": ["تَضُرُّ", "يَضُرُّ", "تَضُرُّونَ"],
+      "context": { "dialogue": "medine-t2.r03.dialogue-2#1" },
+      "explain": "Pluriel de choses : le verbe est au féminin singulier, à la damma : {ar|تَضُرُّ}."
+    },
+    {
+      "id": "medine-t2.r03.quiz#10",
+      "type": "spot",
+      "instruction": "Touche le verbe qui est à l'accusatif.",
+      "words": ["أَنْتَ", "لَنْ", "تَدْرُسَ", "وَهُمْ", "يَدْرُسُونَ"],
+      "answers": [2],
+      "fr": "Toi, tu n'étudieras pas, et eux étudient.",
+      "explain": "{ar|تَدْرُسَ} suit {ar|لَنْ} : la fatha. {ar|يَدْرُسُونَ} est au nominatif."
+    },
+    {
+      "id": "medine-t2.r03.quiz#11",
+      "type": "sort",
+      "categories": [ { "fr": "invariable" }, { "fr": "variable" } ],
+      "cards": [
+        { "ar": "جَلَسَ", "category": 0 },
+        { "ar": "تَجْلِسُونَ", "category": 1 },
+        { "ar": "يَجْلِسْنَ", "category": 0 },
+        { "ar": "اِجْلِسْ", "category": 0 },
+        { "ar": "يَجْلِسُ", "category": 1 }
+      ],
+      "instruction": "Variable ou invariable ?",
+      "explain": "Le passé, l'impératif et le présent avec le {ar|نَ} des femmes sont invariables. Le présent {ar|يَجْلِسُ} et {ar|تَجْلِسُونَ} sont variables."
+    },
+    {
+      "id": "medine-t2.r03.quiz#12",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:ghadiba", "w:darra", "w:nafaa", "w:takallama", "w:nasaha"]
+    },
+    {
+      "id": "medine-t2.r03.quiz#13",
+      "type": "order",
+      "fr": "Vous n'avez pas écrit la lettre.",
+      "answers": [["أَنْتُمْ", "لَمْ", "تَكْتُبُوا", "الرِّسَالَةَ"]],
+      "punctuation": ".",
+      "distractors": ["لَنْ"],
+      "explain": "{ar|لَمْ} + {ar|تَكْتُبُونَ} sans son {ar|ن} : {ar|لَمْ تَكْتُبُوا}."
+    },
+    {
+      "id": "medine-t2.r03.quiz#14",
+      "type": "question",
+      "prompt": { "fr": "Comment le professeur analyse-t-il {ar|تَدْرُسُونَ} dans {ar|أَنْتُمْ تَدْرُسُونَ} ?" },
+      "choices": [
+        { "ar": "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ ثُبُوتُ النُّونِ" },
+        { "ar": "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ" },
+        { "ar": "فِعْلٌ مُضَارِعٌ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ حَذْفُ النُّونِ" }
+      ],
+      "answer": 0,
+      "explain": "Sans particule, c'est le nominatif ; pour les cinq verbes, la marque est le maintien du {ar|ن}."
+    },
+    {
+      "id": "medine-t2.r03.quiz#15",
+      "type": "true_false",
+      "statement": { "fr": "Un pluriel de choses comme {ar|الْأَصْنَامُ} est repris par un verbe au féminin singulier." },
+      "answer": true,
+      "explain": "Vrai, en général : {ar|الْأَصْنَامُ لَا تَتَكَلَّمُ}, et {ar|هٰذِهِ الْأَصْنَامُ}."
+    },
+    {
+      "id": "medine-t2.r03.quiz#16",
+      "type": "typing",
+      "ask": "audio",
+      "fr": "Pourquoi te prosternes-tu devant ces idoles ?",
+      "answers": ["لِمَاذَا تَسْجُدُ لِهٰذِهِ الْأَصْنَامِ؟", "وَيَا أَبِي، لِمَاذَا تَسْجُدُ لِهٰذِهِ الْأَصْنَامِ؟"],
+      "explain": "{ar|لِمَاذَا} + {ar|تَسْجُدُ} + {ar|لِ} + {ar|هٰذِهِ الْأَصْنَامِ} (génitif)."
+    },
+    { "id": "medine-t2.r03.quiz#17", "type": "build", "item": "w:nasiha", "extra": ["ه"] },
+    {
+      "id": "medine-t2.r03.quiz#18",
+      "type": "sort",
+      "categories": [ { "fr": "préposition" }, { "fr": "but" } ],
+      "cards": [
+        { "ar": "لِقَوْمِهِ", "category": 0 },
+        { "ar": "لِأَدْرُسَ", "category": 1 },
+        { "ar": "لِلْأَصْنَامِ", "category": 0 },
+        { "ar": "لِيَفْهَمُوا", "category": 1 }
+      ],
+      "instruction": "{ar|لِ} + un nom ou {ar|لِ} + un verbe ?",
+      "explain": "Devant un nom : une préposition. Devant un présent : le but, et le verbe est à l'accusatif."
+    },
+    {
+      "id": "medine-t2.r03.quiz#19",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Père, ne te mets pas en colère !",
+      "answers": ["يَا أَبِي لَا تَغْضَبْ.", "لَا تَغْضَبْ يَا أَبِي.", "لَا تَغْضَبْ."],
+      "explain": "{ar|لَا} + le jussif : {ar|لَا تَغْضَبْ}. {ar|يَا أَبِي} : « père »."
+    }
+  ]
+}

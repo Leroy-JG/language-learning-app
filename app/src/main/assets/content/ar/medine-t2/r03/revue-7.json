@@ -1,0 +1,149 @@
+{
+  "id": "medine-t2.r03.revue-7",
+  "type": "review",
+  "title": "Les petits mots du texte",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t2.r03.revue-7#1",
+      "type": "tip",
+      "title": "Trois petits mots à ne pas confondre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans le texte d'Ibrāhīm, trois petits mots reviennent sans cesse. Pour chacun, c'est ce qui le suit qui décide de son rôle."
+        },
+        {
+          "type": "table",
+          "header": ["Mot", "Ce qui le suit", "Rôle", "Exemple du texte"],
+          "rows": [
+            ["{ar|لِ}", "un nom", "préposition : le nom est au génitif", "{ar|يَسْجُدُونَ لِلْأَصْنَامِ}"],
+            ["{ar|لِ}", "un verbe au présent", "le but : le verbe est à l'accusatif", "{ar|خَرَجْتُ لِأَشْرَبَ}"],
+            [
+              "{ar|أَنَّ}",
+              "un nom",
+              "« que » : le nom est à l'accusatif",
+              "{ar|يَعْرِفُ أَنَّ الْأَصْنَامَ حِجَارَةٌ}"
+            ],
+            [
+              "{ar|أَنْ}",
+              "un verbe au présent",
+              "« que » : le verbe est à l'accusatif",
+              "{ar|أُرِيدُ أَنْ أَذْهَبَ}"
+            ],
+            [
+              "{ar|لَا}",
+              "un présent à la damma",
+              "négation ordinaire : le verbe ne change pas",
+              "{ar|الْأَصْنَامَ لَا تَضُرُّ}"
+            ],
+            ["{ar|لَا}", "un présent au jussif", "interdiction", "{ar|لَا تَسْجُدْ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Écrits sans voyelles, {ar|أَنَّ} et {ar|أَنْ} se ressemblent : regarde le mot suivant. Un nom : {ar|أَنَّ} ; un verbe : {ar|أَنْ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.r03.revue-7#2",
+      "type": "sort",
+      "categories": [ { "fr": "{ar|لِ} + un nom (préposition)" }, { "fr": "{ar|لِ} + un verbe (but)" } ],
+      "cards": [
+        { "ar": "لِلْأَصْنَامِ", "category": 0 },
+        { "ar": "لِأَشْرَبَ", "category": 1 },
+        { "ar": "لِوَالِدِهِ", "category": 0 },
+        { "ar": "لِيَدْرُسَ", "category": 1 },
+        { "ar": "لِقَوْمِهِ", "category": 0 },
+        { "ar": "لِنَذْهَبَ", "category": 1 }
+      ],
+      "instruction": "Le {ar|لِ} : devant un nom ou devant un verbe ?",
+      "explain": "Devant un nom, {ar|لِ} est une préposition : le nom est au génitif. Devant un présent, il donne le but : le verbe est à l'accusatif."
+    },
+    {
+      "id": "medine-t2.r03.revue-7#3",
+      "type": "sort",
+      "categories": [ { "fr": "{ar|أَنَّ} + un nom" }, { "fr": "{ar|أَنْ} + un verbe" } ],
+      "cards": [
+        { "ar": "يَعْرِفُ أَنَّ الْأَصْنَامَ حِجَارَةٌ", "category": 0 },
+        { "ar": "أُرِيدُ أَنْ أَذْهَبَ", "category": 1 },
+        { "ar": "يَرَى أَنَّ الذُّبَابَ يَجْلِسُ", "category": 0 },
+        { "ar": "يُرِيدُ أَنْ يَدْرُسَ", "category": 1 },
+        { "ar": "أَعْرِفُ أَنَّ زَيْدًا طَالِبٌ", "category": 0 },
+        { "ar": "أُرِيدُ أَنْ أَشْرَبَ", "category": 1 }
+      ],
+      "instruction": "{ar|أَنَّ} ou {ar|أَنْ} ?",
+      "explain": "Après {ar|أَنَّ}, un nom à l'accusatif ({ar|الْأَصْنَامَ}, {ar|الذُّبَابَ}, {ar|زَيْدًا}). Après {ar|أَنْ}, un verbe à l'accusatif."
+    },
+    {
+      "id": "medine-t2.r03.revue-7#4",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi le verbe {ar|تَأْكُلُ} garde-t-il sa damma dans {ar|الْأَصْنَامُ لَا تَأْكُلُ} ?" },
+      "choices": [
+        { "fr": "{ar|لَا} nie un fait : elle ne change pas l'état du verbe" },
+        { "fr": "{ar|لَا} interdit : elle met le verbe au jussif" },
+        { "fr": "{ar|تَأْكُلُ} est l'un des cinq verbes" }
+      ],
+      "answer": 0,
+      "explain": "Un {ar|لَا} qui nie simplement un fait laisse le verbe au nominatif. L'interdiction demande le jussif ({ar|لَا تَأْكُلْ})."
+    },
+    {
+      "id": "medine-t2.r03.revue-7#5",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|وَلِأَيِّ شَيْءٍ تَضَعُ لَهَا الطَّعَامَ}, le {ar|لِ} est suivi d'un verbe à l'accusatif." },
+      "answer": false,
+      "explain": "Faux : {ar|لِ} est collé à {ar|أَيِّ}, un nom, donc c'est une préposition. Le verbe {ar|تَضَعُ} est au nominatif."
+    },
+    {
+      "id": "medine-t2.r03.revue-7#6",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|أَنَّ} (et non {ar|أَنْ}) dans {ar|يَعْرِفُ أَنَّ الْأَصْنَامَ حِجَارَةٌ} ?" },
+      "choices": [
+        { "fr": "Parce qu'un nom ({ar|الْأَصْنَامَ}) suit" },
+        { "fr": "Parce qu'un verbe suit" },
+        { "fr": "Parce que la phrase est négative" }
+      ],
+      "answer": 0,
+      "explain": "{ar|أَنَّ} se met devant un nom, qui passe à l'accusatif : {ar|الْأَصْنَامَ}. Devant un verbe, on emploie {ar|أَنْ}."
+    },
+    {
+      "id": "medine-t2.r03.revue-7#7",
+      "type": "spot",
+      "instruction": "Touche le mot où {ar|لِ} annonce un but.",
+      "words": ["وَكَانَ", "إِبْرَاهِيمُ", "يَنْصَحُ", "لِقَوْمِهِ", "لِيَفْهَمُوا."],
+      "answers": [4],
+      "fr": "Ibrāhīm conseillait son peuple pour qu'ils comprennent.",
+      "explain": "{ar|لِيَفْهَمُوا} : le {ar|لِ} du but + un verbe à l'accusatif (le {ar|ن} de {ar|يَفْهَمُونَ} est tombé). {ar|لِقَوْمِهِ} : le {ar|لِ} est une préposition."
+    },
+    {
+      "id": "medine-t2.r03.revue-7#8",
+      "type": "order",
+      "fr": "Les idoles ne mangent pas et ne boivent pas.",
+      "answers": [["الْأَصْنَامُ", "لَا", "تَأْكُلُ", "وَلَا", "تَشْرَبُ"]],
+      "punctuation": ".",
+      "explain": "Chaque verbe a son {ar|لَا}. Les deux verbes sont au féminin singulier, à la damma."
+    },
+    {
+      "id": "medine-t2.r03.revue-7#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Père, ne te prosterne pas devant ces idoles !",
+      "answers": [
+        "يَا أَبِي لَا تَسْجُدْ لِهٰذِهِ الْأَصْنَامِ.",
+        "لَا تَسْجُدْ لِهٰذِهِ الْأَصْنَامِ.",
+        "لَا تَسْجُدْ يَا أَبِي لِهٰذِهِ الْأَصْنَامِ."
+      ],
+      "explain": "{ar|لَا} + le jussif ({ar|تَسْجُدْ}) interdit. {ar|لِ} + {ar|هٰذِهِ الْأَصْنَامِ} : « devant ces idoles »."
+    },
+    {
+      "id": "medine-t2.r03.revue-7#10",
+      "type": "typing",
+      "ask": "audio",
+      "fr": "Zayd est allé étudier.",
+      "answers": ["ذَهَبَ زَيْدٌ لِيَدْرُسَ.", "زَيْدٌ ذَهَبَ لِيَدْرُسَ."],
+      "explain": "Le {ar|لِ} du but + {ar|يَدْرُسُ} à la fatha : {ar|لِيَدْرُسَ}."
+    }
+  ]
+}

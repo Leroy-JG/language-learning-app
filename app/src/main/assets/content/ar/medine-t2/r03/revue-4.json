@@ -1,0 +1,139 @@
+{
+  "id": "medine-t2.r03.revue-4",
+  "type": "review",
+  "title": "Les verbes à finale défectueuse",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t2.r03.revue-4#1",
+      "type": "tip",
+      "title": "Trois lettres défectueuses",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un verbe dont la dernière lettre de la racine est une lettre défectueuse ({ar|و}, {ar|ي} ou {ar|ى}) est un verbe à finale défectueuse ({ar|الْفِعْلُ الْمُعْتَلُّ الْآخِرِ}). Il contredit en partie la règle de base, et certaines voyelles de sa terminaison ne s'écrivent pas : elles sont **sous-entendues**."
+        },
+        {
+          "type": "table",
+          "header": ["Lettre finale", "Exemples du professeur"],
+          "rows": [
+            ["{ar|ى}", "{ar|يَسْعَى}, {ar|يَرْقَى}, {ar|يَبْقَى}"],
+            ["{ar|ي}", "{ar|يَقْضِي}, {ar|يَجْرِي}, {ar|يَمْشِي}"],
+            ["{ar|و}", "{ar|يَدْعُو}, {ar|يَسْطُو}, {ar|يَنْمُو}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Retiens la lettre finale : c'est elle qui décide de tout. Les verbes que tu connais déjà : {ar|يَمْشِي} (finale {ar|ي}), {ar|يَدْعُو} (finale {ar|و}), {ar|يَسْعَى} (finale {ar|ى})."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.r03.revue-4#2",
+      "type": "tip",
+      "title": "Ce qu'on voit, ce qu'on ne voit pas",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["État", "{ar|يَسْعَى}", "{ar|يَمْشِي}", "{ar|يَدْعُو}"],
+          "rows": [
+            ["nominatif", "{ar|زَيْدٌ يَسْعَى}", "{ar|زَيْدٌ يَمْشِي}", "{ar|زَيْدٌ يَدْعُو}"],
+            ["accusatif", "{ar|لَنْ يَسْعَى}", "{ar|لَنْ يَمْشِيَ}", "{ar|لَنْ يَدْعُوَ}"],
+            ["jussif", "{ar|لَمْ يَسْعَ}", "{ar|لَمْ يَمْشِ}", "{ar|لَمْ يَدْعُ}"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Les lettres défectueuses empêchent les voyelles d'apparaître, **sauf la fatha** sur le {ar|و} et le {ar|ي} : {ar|لَنْ تَمْشِيَ}, {ar|لَنْ تَدْعُوَ}. Sur le {ar|ى}, la fatha reste cachée : {ar|لَنْ تَسْعَى}."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Au jussif, la lettre défectueuse disparaît : c'est la marque ({ar|حَذْفُ حَرْفِ الْعِلَّةِ}). La voyelle qui reste devant n'est pas la marque : c'est celle qui précédait déjà la lettre."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.r03.revue-4#3",
+      "type": "sort",
+      "categories": [ { "ar": "الرَّفْعُ" }, { "ar": "النَّصْبُ" }, { "ar": "الْجَزْمُ" } ],
+      "cards": [
+        { "ar": "هُوَ يَدْعُو", "category": 0 },
+        { "ar": "لَنْ تَدْعُوَ", "category": 1 },
+        { "ar": "لَمْ يَدْعُ", "category": 2 },
+        { "ar": "لَنْ يَقْضِيَ", "category": 1 },
+        { "ar": "لَمْ يَقْضِ", "category": 2 },
+        { "ar": "أَنَا أَمْشِي", "category": 0 }
+      ],
+      "instruction": "Quel est l'état du verbe ?",
+      "explain": "Sans particule : {ar|الرَّفْعُ}. Après {ar|لَنْ} : {ar|النَّصْبُ} (la fatha se voit sur le {ar|و} et le {ar|ي}). Après {ar|لَمْ} : {ar|الْجَزْمُ} (la lettre tombe)."
+    },
+    {
+      "id": "medine-t2.r03.revue-4#4",
+      "type": "spot",
+      "instruction": "Touche le verbe dont la lettre défectueuse est tombée.",
+      "words": ["لَمْ", "يَتْلُ", "عَمْرٌو", "سُورَةً."],
+      "answers": [1],
+      "fr": "ʿAmr n'a pas récité de sourate.",
+      "explain": "{ar|يَتْلُ} suit {ar|لَمْ} : le {ar|و} de {ar|يَتْلُو} est tombé."
+    },
+    {
+      "id": "medine-t2.r03.revue-4#5",
+      "type": "question",
+      "prompt": { "fr": "Comment le professeur analyse-t-il {ar|يَسْعَ} dans {ar|زَيْدٌ لَمْ يَسْعَ} ?" },
+      "choices": [
+        { "ar": "فِعْلٌ مُضَارِعٌ مَجْزُومٌ وَعَلَامَةُ جَزْمِهِ حَذْفُ حَرْفِ الْعِلَّةِ" },
+        { "ar": "فِعْلٌ مُضَارِعٌ مَجْزُومٌ وَعَلَامَةُ جَزْمِهِ السُّكُونُ" },
+        { "ar": "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ" }
+      ],
+      "answer": 0,
+      "explain": "Après {ar|لَمْ}, le verbe est au jussif ; avec une finale défectueuse, la marque est la chute de la lettre défectueuse, pas le sukūn."
+    },
+    {
+      "id": "medine-t2.r03.revue-4#6",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|زَيْدٌ يَدْعُو}, que devient la damma du nominatif ?" },
+      "choices": [
+        { "fr": "Elle est sous-entendue : on ne la voit pas" },
+        { "fr": "Elle apparaît sur le {ar|و}" },
+        { "fr": "Elle est remplacée par un sukūn" }
+      ],
+      "answer": 0,
+      "explain": "Le {ar|و} ne porte pas la damma à l'écriture, mais le verbe est bien au nominatif : sa marque est la damma, sous-entendue."
+    },
+    {
+      "id": "medine-t2.r03.revue-4#7",
+      "type": "fill_gap",
+      "sentence": "أَنَا لَنْ {0} زَيْدًا.",
+      "fr": "Je n'appellerai pas Zayd.",
+      "gaps": [ { "answers": ["أَدْعُوَ"] } ],
+      "options": ["أَدْعُوَ", "أَدْعُ", "تَدْعُونَ"],
+      "explain": "Après {ar|لَنْ}, la fatha se voit sur le {ar|و} : {ar|لَنْ أَدْعُوَ}. {ar|أَدْعُ} serait un jussif (après {ar|لَمْ})."
+    },
+    {
+      "id": "medine-t2.r03.revue-4#8",
+      "type": "order",
+      "fr": "Je n'ai pas récité la sourate.",
+      "answers": [["لَمْ", "أَتْلُ", "السُّورَةَ"]],
+      "punctuation": ".",
+      "distractors": ["لَنْ"],
+      "explain": "{ar|أَتْلُو} perd son {ar|و} après {ar|لَمْ}."
+    },
+    {
+      "id": "medine-t2.r03.revue-4#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd ne marchera pas.",
+      "answers": ["لَنْ يَمْشِيَ زَيْدٌ.", "زَيْدٌ لَنْ يَمْشِيَ."],
+      "explain": "{ar|لَنْ} + {ar|يَمْشِي} : le {ar|ي} reste et prend la fatha, {ar|لَنْ يَمْشِيَ}."
+    },
+    {
+      "id": "medine-t2.r03.revue-4#10",
+      "type": "typing",
+      "ask": "audio",
+      "fr": "Zayd n'a pas appelé le directeur.",
+      "answers": ["لَمْ يَدْعُ زَيْدٌ الْمُدِيرَ.", "زَيْدٌ لَمْ يَدْعُ الْمُدِيرَ."],
+      "explain": "{ar|لَمْ} + {ar|يَدْعُو} sans son {ar|و} : {ar|لَمْ يَدْعُ}."
+    }
+  ]
+}

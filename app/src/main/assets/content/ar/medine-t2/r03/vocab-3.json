@@ -1,0 +1,94 @@
+{
+  "id": "medine-t2.r03.vocab-3",
+  "type": "vocabulary",
+  "title": "Se fâcher, nuire, parler, conseiller",
+  "icon": "speech",
+  "screens": [
+    { "id": "medine-t2.r03.vocab-3#1", "type": "present", "item": "w:ghadiba" },
+    { "id": "medine-t2.r03.vocab-3#2", "type": "present", "item": "w:darra" },
+    { "id": "medine-t2.r03.vocab-3#3", "type": "present", "item": "w:nafaa" },
+    {
+      "id": "medine-t2.r03.vocab-3#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:darra",
+      "distractors": ["w:nafaa", "w:ghadiba"],
+      "explain": "{ar|ضَرَّ} : il a nui. {ar|نَفَعَ} (il a été utile) a le sens contraire ; {ar|غَضِبَ} : il s'est mis en colère."
+    },
+    { "id": "medine-t2.r03.vocab-3#5", "type": "present", "item": "w:takallama" },
+    { "id": "medine-t2.r03.vocab-3#6", "type": "present", "item": "w:nasaha" },
+    {
+      "id": "medine-t2.r03.vocab-3#7",
+      "type": "tip",
+      "title": "Le passé et le présent",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Voici les cinq verbes avec leur présent, à la troisième personne du masculin."
+        },
+        {
+          "type": "table",
+          "header": ["Sens", "Passé", "Présent"],
+          "rows": [
+            ["se mettre en colère", "{ar|غَضِبَ}", "{ar|يَغْضَبُ}"],
+            ["nuire", "{ar|ضَرَّ}", "{ar|يَضُرُّ}"],
+            ["être utile", "{ar|نَفَعَ}", "{ar|يَنْفَعُ}"],
+            ["parler", "{ar|تَكَلَّمَ}", "{ar|يَتَكَلَّمُ}"],
+            ["conseiller", "{ar|نَصَحَ}", "{ar|يَنْصَحُ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "{ar|ضَرَّ} est un verbe doublé : la shadda remplace les deux lettres identiques, et elle reste au présent ({ar|يَضُرُّ})."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.r03.vocab-3#8",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:ghadiba", "w:darra", "w:nafaa", "w:takallama", "w:nasaha"]
+    },
+    {
+      "id": "medine-t2.r03.vocab-3#9",
+      "type": "sort",
+      "categories": [ { "fr": "le passé" }, { "fr": "le présent" } ],
+      "cards": [
+        { "ar": "غَضِبَ", "category": 0 },
+        { "ar": "يَنْفَعُ", "category": 1 },
+        { "ar": "تَكَلَّمَ", "category": 0 },
+        { "ar": "يَضُرُّ", "category": 1 },
+        { "ar": "نَصَحَ", "category": 0 },
+        { "ar": "يَتَكَلَّمُ", "category": 1 }
+      ],
+      "instruction": "Passé ou présent ?",
+      "explain": "Le présent commence par {ar|يَ} ; le passé (3ᵉ personne du masculin) se termine par une fatha."
+    },
+    {
+      "id": "medine-t2.r03.vocab-3#10",
+      "type": "fill_gap",
+      "sentence": "لَنْ {0} الْمُدِيرُ.",
+      "fr": "Le directeur ne se mettra pas en colère.",
+      "gaps": [ { "answers": ["يَغْضَبَ"] } ],
+      "options": ["يَغْضَبَ", "يَغْضَبُوا", "تَغْضَبَ"],
+      "explain": "Le sujet {ar|الْمُدِيرُ} est un seul homme : {ar|يَغْضَبُ}. Après {ar|لَنْ} : la fatha, {ar|يَغْضَبَ}."
+    },
+    {
+      "id": "medine-t2.r03.vocab-3#11",
+      "type": "order",
+      "fr": "Zayd a parlé avec Yāsir.",
+      "answers": [["تَكَلَّمَ", "زَيْدٌ", "مَعَ", "يَاسِرٍ"]],
+      "punctuation": ".",
+      "explain": "Le verbe vient avant son sujet : {ar|تَكَلَّمَ زَيْدٌ}. Après {ar|مَعَ}, le génitif : {ar|يَاسِرٍ}."
+    },
+    {
+      "id": "medine-t2.r03.vocab-3#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Il a conseillé Zayd.",
+      "answers": ["نَصَحَ زَيْدًا.", "نَصَحَ لِزَيْدٍ.", "هُوَ نَصَحَ زَيْدًا."],
+      "explain": "{ar|نَصَحَ} se construit directement ({ar|نَصَحَ زَيْدًا}) ou avec {ar|لِ} ({ar|نَصَحَ لِزَيْدٍ})."
+    },
+    { "id": "medine-t2.r03.vocab-3#13", "type": "typing", "ask": "fr", "item": "w:ghadiba" }
+  ]
+}

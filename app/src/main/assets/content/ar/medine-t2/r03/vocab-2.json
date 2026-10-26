@@ -1,0 +1,87 @@
+{
+  "id": "medine-t2.r03.vocab-2",
+  "type": "vocabulary",
+  "title": "Boisson, souris et conseil",
+  "icon": "cup",
+  "screens": [
+    { "id": "medine-t2.r03.vocab-2#1", "type": "present", "item": "w:far" },
+    { "id": "medine-t2.r03.vocab-2#2", "type": "present", "item": "w:sharab" },
+    {
+      "id": "medine-t2.r03.vocab-2#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:far",
+      "distractors": ["w:sharab", "w:dhubab"],
+      "explain": "{ar|فَأْرٌ} : des souris. {ar|شَرَابٌ} : une boisson ; {ar|ذُبَابٌ} : des mouches."
+    },
+    { "id": "medine-t2.r03.vocab-2#4", "type": "present", "item": "w:nasiha" },
+    { "id": "medine-t2.r03.vocab-2#5", "type": "present", "item": "w:nafs" },
+    {
+      "id": "medine-t2.r03.vocab-2#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:far", "w:sharab", "w:nasiha", "w:nafs"]
+    },
+    { "id": "medine-t2.r03.vocab-2#7", "type": "present", "item": "p:li-ayyi-shayin" },
+    {
+      "id": "medine-t2.r03.vocab-2#8",
+      "type": "tip",
+      "title": "« Pour quelle chose ? »",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cette question se construit avec trois morceaux : la préposition {ar|لِ}, le mot {ar|أَيّ} (« quel ? ») et un nom au génitif."
+        },
+        {
+          "type": "breakdown",
+          "ar": "لِأَيِّ شَيْءٍ",
+          "fr": "pour quelle chose ?",
+          "parts": [ { "ar": "لِ", "fr": "pour" }, { "ar": "أَيِّ", "fr": "quel" }, { "ar": "شَيْءٍ", "fr": "chose" } ]
+        },
+        {
+          "type": "note",
+          "text": "Elle demande le but. Tu connais déjà {ar|لِمَاذَا} (« pourquoi ? ») : la réponse est souvent la même."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.r03.vocab-2#9",
+      "type": "fill_gap",
+      "sentence": "هٰذِهِ {0} جَيِّدَةٌ.",
+      "fr": "Voici un bon conseil.",
+      "gaps": [ { "answers": ["نَصِيحَةٌ"] } ],
+      "options": ["نَصِيحَةٌ", "شَرَابٌ", "فَأْرٌ"],
+      "explain": "{ar|هٰذِهِ} annonce un nom féminin : {ar|نَصِيحَةٌ}. {ar|شَرَابٌ} et {ar|فَأْرٌ} sont masculins."
+    },
+    {
+      "id": "medine-t2.r03.vocab-2#10",
+      "type": "question",
+      "prompt": { "fr": "Que demande-t-on avec {ar|لِأَيِّ شَيْءٍ تَذْهَبُ إِلَى السُّوقِ؟}" },
+      "choices": [ { "fr": "Le but : dans quel but ?" }, { "fr": "Le lieu : où ?" }, { "fr": "Le moment : quand ?" } ],
+      "answer": 0,
+      "explain": "{ar|لِأَيِّ شَيْءٍ} demande le but : « dans quel but vas-tu au marché ? »."
+    },
+    {
+      "id": "medine-t2.r03.vocab-2#11",
+      "type": "sort",
+      "categories": [ { "fr": "masculin" }, { "fr": "féminin" } ],
+      "cards": [
+        { "item": "w:sharab", "category": 0 },
+        { "item": "w:nasiha", "category": 1 },
+        { "item": "w:far", "category": 0 },
+        { "item": "w:nafs", "category": 1 }
+      ],
+      "instruction": "Masculin ou féminin ?",
+      "explain": "{ar|نَصِيحَةٌ} a le {ar|ة} du féminin. {ar|نَفْسٌ} est féminin sans signe écrit ; {ar|شَرَابٌ} et {ar|فَأْرٌ} sont masculins."
+    },
+    { "id": "medine-t2.r03.vocab-2#12", "type": "typing", "ask": "fr", "item": "w:nasiha" },
+    {
+      "id": "medine-t2.r03.vocab-2#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je veux une boisson.",
+      "answers": ["أُرِيدُ شَرَابًا.", "أَنَا أُرِيدُ شَرَابًا."],
+      "explain": "{ar|أُرِيدُ} + le complément d'objet à l'accusatif : {ar|شَرَابًا}."
+    }
+  ]
+}

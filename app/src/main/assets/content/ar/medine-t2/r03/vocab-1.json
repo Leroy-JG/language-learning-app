@@ -1,0 +1,53 @@
+{
+  "id": "medine-t2.r03.vocab-1",
+  "type": "vocabulary",
+  "title": "Un homme célèbre",
+  "icon": "man",
+  "screens": [
+    { "id": "medine-t2.r03.vocab-1#1", "type": "present", "item": "w:baiun" },
+    { "id": "medine-t2.r03.vocab-1#2", "type": "present", "item": "w:azar" },
+    {
+      "id": "medine-t2.r03.vocab-1#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:baiun",
+      "distractors": ["w:azar", "w:walad"],
+      "explain": "{ar|بَائِعٌ} : un vendeur. {ar|آزَرُ} est un nom propre ; {ar|وَلَدٌ} : un garçon."
+    },
+    { "id": "medine-t2.r03.vocab-1#4", "type": "present", "item": "w:mashhur" },
+    { "id": "medine-t2.r03.vocab-1#5", "type": "present", "item": "w:rashid" },
+    {
+      "id": "medine-t2.r03.vocab-1#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:baiun", "w:azar", "w:mashhur", "w:rashid"]
+    },
+    {
+      "id": "medine-t2.r03.vocab-1#7",
+      "type": "fill_gap",
+      "sentence": "كَانَ فِي قَرْيَتِنَا رَجُلٌ {0}.",
+      "fr": "Il y avait dans notre village un homme célèbre.",
+      "gaps": [ { "answers": ["مَشْهُورٌ"] } ],
+      "options": ["مَشْهُورٌ", "رَشِيدٌ", "جَدِيدٌ"],
+      "explain": "« Célèbre » : {ar|مَشْهُورٌ}. {ar|رَشِيدٌ} veut dire « sensé » et {ar|جَدِيدٌ} « nouveau »."
+    },
+    {
+      "id": "medine-t2.r03.vocab-1#8",
+      "type": "order",
+      "fr": "Āzar est un homme célèbre.",
+      "answers": [["آزَرُ", "رَجُلٌ", "مَشْهُورٌ"]],
+      "punctuation": ".",
+      "explain": "Le sujet est un nom propre, donc défini : il se place en tête. L'adjectif {ar|مَشْهُورٌ} suit le nom qu'il décrit."
+    },
+    { "id": "medine-t2.r03.vocab-1#9", "type": "typing", "ask": "fr", "item": "w:baiun" },
+    { "id": "medine-t2.r03.vocab-1#10", "type": "build", "item": "w:baiun", "extra": ["أ"] },
+    {
+      "id": "medine-t2.r03.vocab-1#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Cet homme est célèbre.",
+      "answers": ["هٰذَا الرَّجُلُ مَشْهُورٌ."],
+      "explain": "{ar|هٰذَا} + le nom avec l'article ({ar|الرَّجُلُ}) + l'adjectif sans article : « cet homme est célèbre »."
+    }
+  ]
+}
