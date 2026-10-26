@@ -1,0 +1,131 @@
+{
+  "id": "medine-t2.l31.grammar-2",
+  "type": "grammar",
+  "title": "Des verbes qui perdent leur hamza",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t2.l31.grammar-2#1",
+      "type": "tip",
+      "title": "{ar|كُلْ} et {ar|خُذْ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur signale trois cas particuliers. Le premier, tu le connais depuis le chapitre 14 : à l'impératif, {ar|أَكَلَ} et {ar|أَخَذَ} **perdent leur hamza**."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif"],
+          "rows": [["{ar|أَكَلَ}", "{ar|يَأْكُلُ}", "{ar|كُلْ}"], ["{ar|أَخَذَ}", "{ar|يَأْخُذُ}", "{ar|خُذْ}"]]
+        },
+        {
+          "type": "compare",
+          "rows": [
+            { "from": { "ar": "تَأْكُلُ", "fr": "tu manges" }, "to": { "ar": "كُلْ", "fr": "mange !" } },
+            { "from": { "ar": "تَأْخُذُ", "fr": "tu prends" }, "to": { "ar": "خُذْ", "fr": "prends !" } }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "La plupart des autres verbes à hamza se conduisent normalement : {ar|اِقْرَأْ} (de {ar|قَرَأَ}), {ar|اِبْدَأْ} (de {ar|بَدَأَ})."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l31.grammar-2#2",
+      "type": "tip",
+      "title": "{ar|رَأَى} : « voir »",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le deuxième cas est {ar|رَأَى}. Il perd sa hamza au présent **et** à l'impératif."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif"],
+          "rows": [["{ar|رَأَى}", "{ar|يَرَى}", "{ar|رَ}"]]
+        },
+        {
+          "type": "paragraph",
+          "text": "À l'origine, le présent serait {ar|يَرْأَى}, forme qu'on n'emploie pas en prose. La hamza tombe, et sa voyelle (la fatha) passe sur la lettre d'avant : {ar|يَرْأَى} → {ar|يَرَى}."
+        },
+        { "type": "example", "ar": "مَاذَا تَرَى؟", "fr": "Que vois-tu ?" },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "La racine de {ar|رَأَى} est {ar|ر} {ar|أ} {ar|ي} : en plus de la hamza, il a une lettre défectueuse à la fin. Comme il a aussi une lettre défectueuse, on le range parmi les verbes défectueux : c'est un verbe à finale défectueuse (chapitres 27 et 29). Le professeur le traite pourtant avec les verbes à hamza, à cause de sa hamza. Comme {ar|يَنْسَى} → {ar|اِنْسَ}, son {ar|ى} tombe à l'impératif, d'où {ar|رَ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l31.grammar-2#3",
+      "type": "true_false",
+      "statement": { "fr": "Le présent de {ar|رَأَى} s'écrit {ar|يَرْأَى}, avec la hamza." },
+      "answer": false,
+      "explain": "Faux : la hamza disparaît, on dit {ar|يَرَى}. {ar|يَرْأَى} n'est que la forme de départ, qu'on n'emploie pas en prose."
+    },
+    {
+      "id": "medine-t2.l31.grammar-2#4",
+      "type": "tip",
+      "title": "{ar|سَلْ} : « demande ! »",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le troisième cas est {ar|سَأَلَ}. Son impératif complet est {ar|اِسْأَلْ}, celui du tableau du professeur. Mais le professeur précise qu'à l'impératif, sa hamza disparaît **quand le verbe commence la phrase** : {ar|سَلْ}."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif"],
+          "rows": [["{ar|سَأَلَ}", "{ar|يَسْأَلُ}", "{ar|سَلْ}, {ar|اِسْأَلْ}"]]
+        },
+        { "type": "example", "ar": "سَلْ زَيْدًا.", "fr": "Demande à Zayd." },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|اِسْأَلْ} reste correct : c'est la forme complète. Au chapitre 14, tu as aussi croisé {ar|مُرْ} (de {ar|أَمَرَ}, « il a ordonné »), qui a perdu sa hamza de la même façon que {ar|كُلْ} et {ar|خُذْ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l31.grammar-2#5",
+      "type": "sort",
+      "categories": [ { "fr": "la hamza disparaît" }, { "fr": "la hamza reste" } ],
+      "cards": [
+        { "ar": "كُلْ", "category": 0 },
+        { "ar": "خُذْ", "category": 0 },
+        { "ar": "سَلْ", "category": 0 },
+        { "ar": "اِقْرَأْ", "category": 1 },
+        { "ar": "اِبْدَأْ", "category": 1 },
+        { "ar": "اِسْأَلْ", "category": 1 }
+      ],
+      "instruction": "À l'impératif, que devient la hamza ?",
+      "explain": "{ar|كُلْ}, {ar|خُذْ} et {ar|سَلْ} ont perdu leur hamza. {ar|اِقْرَأْ}, {ar|اِبْدَأْ} et {ar|اِسْأَلْ} l'ont gardée."
+    },
+    {
+      "id": "medine-t2.l31.grammar-2#6",
+      "type": "question",
+      "prompt": { "fr": "Quel est le présent de {ar|رَأَى} (« il voit ») ?" },
+      "choices": [ { "ar": "يَرَى" }, { "ar": "يَرَأُ" } ],
+      "answer": 0,
+      "explain": "La hamza tombe : {ar|يَرَى}. {ar|يَرَأُ} n'existe pas."
+    },
+    {
+      "id": "medine-t2.l31.grammar-2#7",
+      "type": "fill_gap",
+      "sentence": "{0} مِنْ هٰذَا الطَّعَامِ.",
+      "fr": "Mange de cette nourriture !",
+      "gaps": [ { "answers": ["كُلْ"] } ],
+      "options": ["كُلْ", "خُذْ", "سَلْ"],
+      "explain": "« Mange ! » se dit {ar|كُلْ} (de {ar|أَكَلَ}). {ar|خُذْ} veut dire « prends ! » et {ar|سَلْ} « demande ! »."
+    },
+    {
+      "id": "medine-t2.l31.grammar-2#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Prends ce livre !",
+      "answers": ["خُذْ هٰذَا الْكِتَابَ."],
+      "explain": "{ar|خُذْ} (de {ar|أَخَذَ}) : l'impératif sans hamza."
+    }
+  ]
+}

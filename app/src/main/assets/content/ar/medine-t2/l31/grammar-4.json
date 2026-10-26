@@ -1,0 +1,192 @@
+{
+  "id": "medine-t2.l31.grammar-4",
+  "type": "grammar",
+  "title": "Toutes les sortes de verbes",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t2.l31.grammar-4#1",
+      "type": "tip",
+      "title": "Les sept familles",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur termine par un grand tableau, « les parties du verbe » ({ar|أَقْسَامُ الْفِعْلِ}) : toutes les familles que tu as étudiées depuis le chapitre 25, avec un verbe modèle. Commence par les retrouver."
+        },
+        {
+          "type": "table",
+          "header": ["Famille", "Ce que contient la racine", "Verbe modèle"],
+          "rows": [
+            ["{ar|السَّالِمُ}", "rien de particulier", "{ar|كَتَبَ}"],
+            ["{ar|الْمَهْمُوزُ}", "une hamza (et aucune lettre défectueuse)", "{ar|أَكَلَ}"],
+            ["{ar|الْمُضَعَّفُ}", "une lettre doublée", "{ar|عَدَّ}"],
+            ["{ar|الْمِثَالُ}", "une lettre défectueuse au début", "{ar|وَقَفَ}"],
+            ["{ar|الْأَجْوَفُ}", "une lettre défectueuse au milieu", "{ar|قَالَ}"],
+            ["{ar|النَّاقِصُ}", "une lettre défectueuse à la fin", "{ar|مَشَى}"],
+            ["{ar|اللَّفِيفُ}", "deux lettres défectueuses", "{ar|كَوَى}, {ar|وَقَى}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Les trois premières familles sont les verbes **sains**, les quatre autres les verbes **défectueux**."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l31.grammar-4#2",
+      "type": "tip",
+      "title": "Les verbes sains",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour chaque verbe, le professeur donne cinq formes : le passé, le présent, le présent après {ar|لَنْ} (accusatif), le présent après {ar|لَمْ} (jussif) et l'impératif."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Après {ar|لَنْ}", "Après {ar|لَمْ}", "Impératif"],
+          "rows": [
+            ["{ar|كَتَبَ}", "{ar|يَكْتُبُ}", "{ar|يَكْتُبَ}", "{ar|يَكْتُبْ}", "{ar|اُكْتُبْ}"],
+            ["{ar|أَكَلَ}", "{ar|يَأْكُلُ}", "{ar|يَأْكُلَ}", "{ar|يَأْكُلْ}", "{ar|كُلْ}"],
+            ["{ar|سَأَلَ}", "{ar|يَسْأَلُ}", "{ar|يَسْأَلَ}", "{ar|يَسْأَلْ}", "{ar|اِسْأَلْ}"],
+            ["{ar|قَرَأَ}", "{ar|يَقْرَأُ}", "{ar|يَقْرَأَ}", "{ar|يَقْرَأْ}", "{ar|اِقْرَأْ}"],
+            [
+              "{ar|عَدَّ}",
+              "{ar|يَعُدُّ}",
+              "{ar|يَعُدَّ}",
+              "{ar|يَعُدَّ}, {ar|يَعْدُدْ}",
+              "{ar|عُدَّ}, {ar|اُعْدُدْ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le verbe doublé a deux formes au jussif et à l'impératif (chapitre 28)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l31.grammar-4#3",
+      "type": "tip",
+      "title": "Les verbes défectueux : début et milieu",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Après {ar|لَنْ}", "Après {ar|لَمْ}", "Impératif"],
+          "rows": [
+            ["{ar|وَقَفَ}", "{ar|يَقِفُ}", "{ar|يَقِفَ}", "{ar|يَقِفْ}", "{ar|قِفْ}"],
+            ["{ar|قَالَ}", "{ar|يَقُولُ}", "{ar|يَقُولَ}", "{ar|يَقُلْ}", "{ar|قُلْ}"],
+            ["{ar|بَاعَ}", "{ar|يَبِيعُ}", "{ar|يَبِيعَ}", "{ar|يَبِعْ}", "{ar|بِعْ}"],
+            ["{ar|نَامَ}", "{ar|يَنَامُ}", "{ar|يَنَامَ}", "{ar|يَنَمْ}", "{ar|نَمْ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|وَقَفَ} est un verbe {ar|مِثَالٌ} : son {ar|و} tombe au présent (chapitre 25). {ar|قَالَ}, {ar|بَاعَ} et {ar|نَامَ} sont des verbes creux : la voyelle longue tombe au jussif et à l'impératif (chapitre 26)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l31.grammar-4#4",
+      "type": "sort",
+      "categories": [ { "fr": "seulement un sukūn à la fin" }, { "fr": "une lettre tombe aussi" } ],
+      "cards": [
+        { "ar": "لَمْ يَكْتُبْ", "category": 0 },
+        { "ar": "لَمْ يَأْكُلْ", "category": 0 },
+        { "ar": "لَمْ يَقِفْ", "category": 0 },
+        { "ar": "لَمْ يَقْرَأْ", "category": 0 },
+        { "ar": "لَمْ يَقُلْ", "category": 1 },
+        { "ar": "لَمْ يَبِعْ", "category": 1 },
+        { "ar": "لَمْ يَمْشِ", "category": 1 },
+        { "ar": "لَمْ يَدْعُ", "category": 1 }
+      ],
+      "instruction": "Que devient le verbe après {ar|لَمْ} ?",
+      "explain": "Pour {ar|يَكْتُبُ}, {ar|يَأْكُلُ}, {ar|يَقِفُ} et {ar|يَقْرَأُ}, la damma finale devient un sukūn. Pour {ar|يَقُولُ}, {ar|يَبِيعُ}, {ar|يَمْشِي} et {ar|يَدْعُو}, la voyelle longue ou la lettre défectueuse tombe."
+    },
+    {
+      "id": "medine-t2.l31.grammar-4#5",
+      "type": "tip",
+      "title": "Les verbes défectueux : fin et lafīf",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Après {ar|لَنْ}", "Après {ar|لَمْ}", "Impératif"],
+          "rows": [
+            ["{ar|مَشَى}", "{ar|يَمْشِي}", "{ar|يَمْشِيَ}", "{ar|يَمْشِ}", "{ar|اِمْشِ}"],
+            ["{ar|نَسِيَ}", "{ar|يَنْسَى}", "{ar|يَنْسَى}", "{ar|يَنْسَ}", "{ar|اِنْسَ}"],
+            ["{ar|نَهَى}", "{ar|يَنْهَى}", "{ar|يَنْهَى}", "{ar|يَنْهَ}", "{ar|اِنْهَ}"],
+            ["{ar|دَعَا}", "{ar|يَدْعُو}", "{ar|يَدْعُوَ}", "{ar|يَدْعُ}", "{ar|اُدْعُ}"],
+            ["{ar|كَوَى}", "{ar|يَكْوِي}", "{ar|يَكْوِيَ}", "{ar|يَكْوِ}", "{ar|اِكْوِ}"],
+            ["{ar|وَقَى}", "{ar|يَقِي}", "{ar|يَقِيَ}", "{ar|يَقِ}", "{ar|قِ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Les quatre premiers sont des verbes à finale défectueuse (chapitre 27) ; les deux derniers sont des verbes {ar|لَفِيفٌ}."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le professeur distingue deux sortes de {ar|لَفِيفٌ} : quand les deux lettres défectueuses se suivent, c'est {ar|اللَّفِيفُ الْمَقْرُونُ} ({ar|كَوَى} : {ar|و} puis {ar|ي}) ; quand une lettre ordinaire les sépare, c'est {ar|اللَّفِيفُ الْمَفْرُوقُ} ({ar|وَقَى} : {ar|و}, {ar|ق}, {ar|ي})."
+        }
+      ]
+    },
+    { "id": "medine-t2.l31.grammar-4#6", "type": "present", "item": "w:naha" },
+    { "id": "medine-t2.l31.grammar-4#7", "type": "present", "item": "w:waqa" },
+    {
+      "id": "medine-t2.l31.grammar-4#8",
+      "type": "sort",
+      "categories": [ { "fr": "passé" }, { "fr": "présent" }, { "fr": "impératif" } ],
+      "cards": [
+        { "ar": "قَالَ", "category": 0 },
+        { "ar": "يَقُولُ", "category": 1 },
+        { "ar": "قُلْ", "category": 2 },
+        { "ar": "بَاعَ", "category": 0 },
+        { "ar": "يَبِيعُ", "category": 1 },
+        { "ar": "بِعْ", "category": 2 }
+      ],
+      "instruction": "Passé, présent ou impératif ?",
+      "explain": "Le passé est la forme sans lettre de présent ({ar|قَالَ}, {ar|بَاعَ}), le présent commence par {ar|يَ}, et l'impératif est la forme courte ({ar|قُلْ}, {ar|بِعْ})."
+    },
+    {
+      "id": "medine-t2.l31.grammar-4#9",
+      "type": "question",
+      "prompt": { "fr": "{ar|كَوَى} a deux lettres défectueuses ({ar|و} et {ar|ي}). À quelle famille appartient-il ?" },
+      "choices": [ { "ar": "اللَّفِيفُ" }, { "ar": "الْأَجْوَفُ" }, { "ar": "الْمِثَالُ" } ],
+      "answer": 0,
+      "explain": "Deux lettres défectueuses : c'est un verbe {ar|لَفِيفٌ}, plus précisément {ar|مَقْرُونٌ} (les deux lettres se suivent)."
+    },
+    {
+      "id": "medine-t2.l31.grammar-4#10",
+      "type": "fill_gap",
+      "sentence": "هُوَ لَمْ {0} هٰذَا الْكِتَابَ.",
+      "fr": "Il n'a pas vendu ce livre.",
+      "gaps": [ { "answers": ["يَبِعْ"] } ],
+      "options": ["يَبِعْ", "يَبِيعُ", "بِعْ"],
+      "explain": "Après {ar|لَمْ}, le jussif : {ar|يَبِعْ} (le {ar|ي} tombe). {ar|يَبِيعُ} est le présent ordinaire et {ar|بِعْ} l'impératif."
+    },
+    {
+      "id": "medine-t2.l31.grammar-4#11",
+      "type": "typing",
+      "ask": "question",
+      "question": "يَقُولُ",
+      "answers": ["لَمْ يَقُلْ"],
+      "fr": "Il n'a pas dit.",
+      "instruction": "Mets ce verbe après {ar|لَمْ} : « il n'a pas dit ».",
+      "explain": "{ar|يَقُولُ} → {ar|لَمْ يَقُلْ} : le {ar|و} tombe."
+    },
+    {
+      "id": "medine-t2.l31.grammar-4#12",
+      "type": "typing",
+      "ask": "question",
+      "question": "يَدْعُو",
+      "answers": ["لَمْ يَدْعُ"],
+      "fr": "Il n'a pas invoqué.",
+      "instruction": "Mets ce verbe après {ar|لَمْ} : « il n'a pas invoqué ».",
+      "explain": "{ar|يَدْعُو} → {ar|لَمْ يَدْعُ} : le {ar|و} final tombe."
+    },
+    { "id": "medine-t2.l31.grammar-4#13", "type": "build", "item": "w:waqa", "extra": ["ي"] }
+  ]
+}

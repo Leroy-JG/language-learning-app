@@ -102,7 +102,7 @@ ordinaux (cours 10). Le sujet revient en révision (révision 4).
 | 28 | `النَّاقِصُ` (finale `و`, `ي`, `ى`) ; interchangeabilité des lettres défectueuses | **publié** (chapitre 27, voir §33) |
 | 29 | `الْمُضَعَّفُ` (verbe doublé) | **publié** (chapitre 28, voir §34) |
 | 30 | `الْفِعْلُ الصَّحِيحُ` : trois types | **publié** (chapitre 29, voir §35) |
-| 31 | `الْمَهْمُوزُ` | dernier cours |
+| 31 | `الْمَهْمُوزُ` | **publié** (chapitre 30, voir §36) ; dernier cours du tome |
 | Révisions 2, 3, 4 | **Deux semaines** : semaine 1 (`إِعْرَابُ الْفِعْلِ`, noms / `نَوَاسِخُ` / complément, nombres) et semaine 2 (mêmes thèmes + `الظُّرُوفُ`, `التَّمْيِيزُ`, nombres, **textes extraits de « قَصَصُ النَّبِيِّينَ »**) | la « Révision 1 » n'apparaît pas dans la copie |
 
 ## 4. Ce que le tome 1 a déjà enseigné et que le tome 2 reprend
@@ -359,3 +359,10 @@ Le chapitre les réunit : `l29.revue-1` (rappel `review`, sans carte), `grammar-
 Le cours 30 (un seul PDF de 17 pages) est publié : `docs/sources-t2-lecon-30.md`. Le support du professeur contient `الْفِعْلُ الصَّحِيحُ` (le verbe « sain » : sans lettre défectueuse ; trois sortes, `السَّالِمُ`, `الْمَهْمُوزُ` et `الْمُضَعَّفُ` ; le verbe sālim, « base des verbes », se conjugue d'après les règles de base), le texte du livre (deux jumeaux chinois reçus à l'institut : leurs frères et sœurs, leurs études, le surveillant), les exercices 1 à 8 (le passé, le présent, l'impératif de `ذَهَبَ` au duel, `يُرِيدَانِ أَنْ …`, les pronoms `هُمَا` / `كُمَا`, des réponses au duel, le tableau des cinq verbes) et le vocabulaire nouveau (huit noms, deux verbes).
 Le chapitre les réunit : `grammar-1` et `grammar-2`, `vocab-1` à `vocab-4` (15 éléments nouveaux), `dialogue-1` et `dialogue-2`, `practice-1` à `practice-8`, `quiz`. **Le nom `الْفِعْلُ الصَّحِيحُ` et ses trois sortes (le verbe doublé du chapitre 28 en fait partie), le verbe sālim et le fait qu'un verbe qui a une hamza et une lettre défectueuse est défectueux, `خُذَا` (aperçu seulement) et les noms `الْمَهْمُوزُ` et `الْفِعْلُ السَّالِمُ` sont maintenant enseignés** ; les chapitres suivants peuvent s'y appuyer (jamais la conjugaison du verbe à hamza (`الْمَهْمُوزُ`), ni `اللَّفِيفُ`, qui restent « pas encore enseignés »).
 **Numérotation affichée** : le cours 30 est le chapitre 29 (dossier `l30`, `number` 29) ; le cours 31 (`الْمَهْمُوزُ`, dernier cours du tome) sera le chapitre 30 (dossier `l31`, `number` 30).
+
+## 36. Avancement : le chapitre 30 (cours 31, `medine-t2.l31`)
+
+Le cours 31 (un seul PDF de 17 pages, **dernier cours du tome 2**) est publié : `docs/sources-t2-lecon-31.md`. Le support du professeur contient `الْفِعْلُ الْمَهْمُوزُ` (tout verbe qui comporte une hamza ; trois cas particuliers : `كُلْ` / `خُذْ`, `رَأَى` → `يَرَى` / `رَ`, `سَأَلَ` → `سَلْ`), la rencontre de deux hamzas (`آكُلُ`), le grand tableau `أَقْسَامُ الْفِعْلِ` (toutes les familles de verbes avec le passé, le présent, après `لَنْ`, le jussif et l'impératif), le texte du livre (un bon dictionnaire, `الْمُعْجَمُ الْوَسِيطُ`), les exercices 1 à 3 (le rappel du `النَّعْتُ` et de ses quatre accords, trouver l'adjectif, compléter par un adjectif) et le vocabulaire nouveau (deux verbes, `دَلَّ` et `اِلْتَقَى`).
+Le chapitre les réunit : `grammar-1` à `grammar-5`, `vocab-1` et `vocab-2` (7 éléments nouveaux), `dialogue-1`, `practice-1` à `practice-4`, `quiz`.
+
+**Numérotation affichée** : le cours 31 est le chapitre 30 (dossier `l31`, `number` 30). Il n'y a pas de cours 32 : la suite du tome 2 est celle des révisions et de l'examen final (voir `docs/roadmap.md`).

@@ -1,0 +1,116 @@
+{
+  "id": "medine-t2.l31.practice-1",
+  "type": "grammar",
+  "title": "Exercice 1 : les questions du texte",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t2.l31.practice-1#1",
+      "type": "question",
+      "prompt": { "ar": "أَيْنَ ذَهَبَ الطَّالِبَانِ الْجَدِيدَانِ؟ وَلِمَ؟" },
+      "choices": [
+        { "ar": "إِلَى الْمَكْتَبَةِ لِيَأْخُذَا الْكُتُبَ الْمُقَرَّرَةَ." },
+        { "ar": "إِلَى الْمَسْجِدِ لِيَدْخُلَا." },
+        { "ar": "إِلَى الْمَطْعَمِ لِيَأْكُلَا." }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t2.l31.dialogue-1#1" },
+      "explain": "Ils sont allés à la bibliothèque pour prendre les livres au programme."
+    },
+    {
+      "id": "medine-t2.l31.practice-1#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَيْنَ ذَهَبَ الطَّالِبَانِ الْجَدِيدَانِ؟ وَلِمَ؟",
+      "answers": [
+        "ذَهَبَا إِلَى الْمَكْتَبَةِ لِيَأْخُذَا الْكُتُبَ الْمُقَرَّرَةَ.",
+        "إِلَى الْمَكْتَبَةِ لِيَأْخُذَا الْكُتُبَ الْمُقَرَّرَةَ."
+      ],
+      "fr": "Ils sont allés à la bibliothèque pour prendre les livres au programme.",
+      "instruction": "Réponds : « à la bibliothèque, pour prendre les livres au programme ».",
+      "context": { "dialogue": "medine-t2.l31.dialogue-1#1" },
+      "explain": "{ar|لِيَأْخُذَا} : {ar|لِ} + le présent de {ar|يَأْخُذُ} au duel et à l'accusatif."
+    },
+    {
+      "id": "medine-t2.l31.practice-1#3",
+      "type": "question",
+      "prompt": { "ar": "مَاذَا يُرِيدُ عَلِيٌّ أَنْ يَشْتَرِيَ؟" },
+      "choices": [ { "ar": "مُعْجَمًا عَرَبِيًّا" }, { "ar": "كِتَابًا جَدِيدًا" }, { "ar": "دَفْتَرًا" } ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t2.l31.dialogue-1#1" },
+      "explain": "{ar|أُرِيدُ أَنْ أَشْتَرِيَ مُعْجَمًا عَرَبِيًّا} : un dictionnaire arabe."
+    },
+    {
+      "id": "medine-t2.l31.practice-1#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَاذَا يُرِيدُ عَلِيٌّ أَنْ يَشْتَرِيَ؟",
+      "answers": [
+        "يُرِيدُ عَلِيٌّ أَنْ يَشْتَرِيَ مُعْجَمًا عَرَبِيًّا.",
+        "يُرِيدُ أَنْ يَشْتَرِيَ مُعْجَمًا عَرَبِيًّا.",
+        "عَلِيٌّ يُرِيدُ أَنْ يَشْتَرِيَ مُعْجَمًا عَرَبِيًّا.",
+        "مُعْجَمًا عَرَبِيًّا."
+      ],
+      "fr": "ʿAlī veut acheter un dictionnaire arabe.",
+      "instruction": "Réponds : « un dictionnaire arabe ».",
+      "context": { "dialogue": "medine-t2.l31.dialogue-1#1" },
+      "explain": "{ar|مُعْجَمًا} est le complément d'objet, à l'accusatif ; {ar|عَرَبِيًّا} le décrit, au même cas."
+    },
+    {
+      "id": "medine-t2.l31.practice-1#5",
+      "type": "question",
+      "prompt": { "ar": "مَتَى يَبْدَأُ الطُّلَّابُ الْجُزْءَ الثَّالِثَ؟" },
+      "choices": [ { "ar": "فِي الْأُسْبُوعِ الْقَادِمِ" }, { "ar": "الْيَوْمَ" }, { "ar": "أَمْسِ" } ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t2.l31.dialogue-1#1" },
+      "explain": "{ar|فِي الْأُسْبُوعِ الْقَادِمِ إِنْ شَاءَ اللَّهُ} : la semaine prochaine, si Allah le veut."
+    },
+    {
+      "id": "medine-t2.l31.practice-1#6",
+      "type": "fill_gap",
+      "sentence": "مَتَى {0} الطَّالِبُ الْجُزْءَ الثَّالِثَ؟",
+      "fr": "Quand l'étudiant commence-t-il la troisième partie ?",
+      "gaps": [ { "answers": ["يَبْدَأُ"] } ],
+      "options": ["يَبْدَأُ", "تَبْدَأُ", "أَبْدَأُ"],
+      "explain": "{ar|الطَّالِبُ} est masculin : le verbe commence par {ar|يَ}. {ar|أَبْدَأُ} serait « je »."
+    },
+    {
+      "id": "medine-t2.l31.practice-1#7",
+      "type": "order",
+      "fr": "ʿAlī veut acheter un dictionnaire arabe.",
+      "answers": [
+        ["يُرِيدُ", "عَلِيٌّ", "أَنْ", "يَشْتَرِيَ", "مُعْجَمًا", "عَرَبِيًّا"],
+        ["عَلِيٌّ", "يُرِيدُ", "أَنْ", "يَشْتَرِيَ", "مُعْجَمًا", "عَرَبِيًّا"]
+      ],
+      "punctuation": ".",
+      "explain": "Le sujet peut passer avant ou après {ar|يُرِيدُ}."
+    },
+    {
+      "id": "medine-t2.l31.practice-1#8",
+      "type": "true_false",
+      "statement": {
+        "ar": "عَلِيٌّ يُرِيدُ أَنْ يَشْتَرِيَ مُعْجَمًا يَابَانِيًّا.",
+        "fr": "ʿAlī veut acheter un dictionnaire japonais."
+      },
+      "answer": false,
+      "explain": "Faux : le dictionnaire est arabe, {ar|عَرَبِيٌّ}."
+    },
+    {
+      "id": "medine-t2.l31.practice-1#9",
+      "type": "spot",
+      "instruction": "Touche le verbe à hamza.",
+      "words": ["ذَهَبَا", "إِلَى", "الْمَكْتَبَةِ", "لِيَأْخُذَا", "الْكُتُبَ", "الْمُقَرَّرَةَ."],
+      "answers": [3],
+      "fr": "Ils sont allés à la bibliothèque pour prendre les livres au programme.",
+      "explain": "{ar|لِيَأْخُذَا} vient de {ar|أَخَذَ}. {ar|ذَهَبَا} n'a pas de hamza."
+    },
+    {
+      "id": "medine-t2.l31.practice-1#10",
+      "type": "typing",
+      "ask": "audio",
+      "fr": "Ils sont allés à la bibliothèque.",
+      "answers": ["ذَهَبَا إِلَى الْمَكْتَبَةِ."],
+      "explain": "{ar|ذَهَبَا} (« ils deux sont allés ») + {ar|إِلَى الْمَكْتَبَةِ}."
+    }
+  ]
+}

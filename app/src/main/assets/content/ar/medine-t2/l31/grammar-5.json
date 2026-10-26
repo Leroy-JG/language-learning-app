@@ -1,0 +1,177 @@
+{
+  "id": "medine-t2.l31.grammar-5",
+  "type": "grammar",
+  "title": "L'adjectif suit son nom",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t2.l31.grammar-5#1",
+      "type": "tip",
+      "title": "Un adjectif qui suit son nom",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans le texte, ʿAlī dit {ar|مُعْجَمٍ جَيِّدٍ}. Le professeur rappelle que {ar|جَيِّدٌ} est un adjectif ({ar|نَعْتٌ}) et que {ar|مُعْجَمٌ} est le nom qualifié ({ar|مَنْعُوتٌ}) : tu l'as appris dans le tome 1 (chapitre 9)."
+        },
+        { "type": "example", "ar": "عِنْدِي مُعْجَمٌ جَيِّدٌ.", "fr": "J'ai un bon dictionnaire." },
+        {
+          "type": "paragraph",
+          "text": "Il ajoute : {ar|النَّعْتُ يَتْبَعُ الْمَنْعُوتَ فِي الْأُمُورِ الْآتِيَةِ} : « l'adjectif suit le nom qualifié dans les domaines suivants ». Il en donne quatre."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l31.grammar-5#2",
+      "type": "tip",
+      "title": "1. Le cas",
+      "blocks": [
+        { "type": "paragraph", "text": "L'adjectif a le même cas que son nom : {ar|الْإِعْرَابُ}." },
+        { "type": "example", "ar": "هٰذَا كِتَابٌ جَدِيدٌ.", "fr": "Ceci est un livre neuf. (nominatif)" },
+        { "type": "example", "ar": "قَرَأْتُ كِتَابًا جَدِيدًا.", "fr": "J'ai lu un livre neuf. (accusatif)" },
+        {
+          "type": "example",
+          "ar": "هٰذَا اسْمُ كِتَابٍ جَدِيدٍ.",
+          "fr": "Ceci est le nom d'un livre neuf. (génitif)"
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans la troisième phrase, {ar|جَدِيدٍ} décrit {ar|كِتَابٍ}, pas {ar|اسْمُ} : il est donc au génitif, comme {ar|كِتَابٍ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l31.grammar-5#3",
+      "type": "sort",
+      "categories": [ { "fr": "nominatif" }, { "fr": "accusatif" }, { "fr": "génitif" } ],
+      "cards": [
+        { "ar": "هُوَ طَالِبٌ مُجْتَهِدٌ", "category": 0 },
+        { "ar": "رَأَيْتُ رَجُلًا غَنِيًّا", "category": 1 },
+        { "ar": "ذَهَبْتُ إِلَى بَيْتٍ جَمِيلٍ", "category": 2 },
+        { "ar": "هٰذَا كِتَابٌ جَدِيدٌ", "category": 0 },
+        { "ar": "قَرَأْتُ كِتَابًا جَدِيدًا", "category": 1 },
+        { "ar": "هٰذَا اسْمُ كِتَابٍ جَدِيدٍ", "category": 2 }
+      ],
+      "instruction": "À quel cas est l'adjectif ?",
+      "explain": "L'adjectif prend le cas de son nom : sujet ou prédicat → nominatif ; complément d'objet → accusatif ; après une préposition ou dans une annexion → génitif."
+    },
+    {
+      "id": "medine-t2.l31.grammar-5#4",
+      "type": "tip",
+      "title": "2 et 3. Le genre et le nombre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "L'adjectif s'accorde avec son nom en genre ({ar|التَّذْكِيرُ وَالتَّأْنِيثُ}) et en nombre : singulier, duel ou pluriel ({ar|الْإِفْرَادُ وَالتَّثْنِيَةُ وَالْجَمْعُ})."
+        },
+        {
+          "type": "example",
+          "ar": "أَحْمَدُ لَهُ ابْنٌ كَبِيرٌ، وَبِنْتٌ صَغِيرَةٌ.",
+          "fr": "Aḥmad a un grand fils et une petite fille."
+        },
+        {
+          "type": "example",
+          "ar": "لَنَا مُدِيرٌ صَالِحٌ، وَمُدَرِّسَانِ جَيِّدَانِ، وَزُمَلَاءُ مُجْتَهِدُونَ.",
+          "fr": "Nous avons un directeur vertueux, deux bons enseignants et des camarades studieux."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Pour un pluriel de choses, l'adjectif est en général au féminin singulier : {ar|مَكَاتِبُ جَدِيدَةٌ} (« de nouveaux bureaux »)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l31.grammar-5#5",
+      "type": "fill_gap",
+      "sentence": "عِنْدِي سَيَّارَةٌ {0}.",
+      "fr": "J'ai une nouvelle voiture.",
+      "gaps": [ { "answers": ["جَدِيدَةٌ"] } ],
+      "options": ["جَدِيدَةٌ", "جَدِيدٌ", "جَدِيدَانِ"],
+      "explain": "{ar|سَيَّارَةٌ} est féminin : l'adjectif prend le {ar|ة}, {ar|جَدِيدَةٌ}."
+    },
+    {
+      "id": "medine-t2.l31.grammar-5#6",
+      "type": "fill_gap",
+      "sentence": "لَنَا مُدَرِّسَانِ {0}.",
+      "fr": "Nous avons deux bons enseignants.",
+      "gaps": [ { "answers": ["جَيِّدَانِ"] } ],
+      "options": ["جَيِّدَانِ", "جَيِّدٌ", "جَيِّدُونَ"],
+      "explain": "{ar|مُدَرِّسَانِ} est un duel : l'adjectif est lui aussi au duel, {ar|جَيِّدَانِ}."
+    },
+    {
+      "id": "medine-t2.l31.grammar-5#7",
+      "type": "tip",
+      "title": "4. Défini ou indéfini",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "L'adjectif suit son nom en défini ou indéfini ({ar|التَّعْرِيفُ وَالتَّنْكِيرُ}) : si le nom est indéfini, l'adjectif l'est aussi ; si le nom est défini, l'adjectif prend {ar|الْ}. Par exemple, sont définis : un nom avec {ar|الْ}, un nom propre et un nom annexé à un pronom ou à un nom défini."
+        },
+        { "type": "example", "ar": "عِنْدِي سَيَّارَةٌ جَدِيدَةٌ.", "fr": "J'ai une voiture neuve." },
+        { "type": "example", "ar": "السَّيَّارَةُ الْجَدِيدَةُ غَالِيَةٌ.", "fr": "La voiture neuve est chère." },
+        { "type": "example", "ar": "أَيْنَ مُحَمَّدٌ الْيَابَانِيُّ؟", "fr": "Où est Muḥammad le Japonais ?" },
+        { "type": "example", "ar": "هَاتِ دَفْتَرَكَ الْأَوَّلَ.", "fr": "Donne ton premier cahier." },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|مُحَمَّدٌ} est un nom propre, donc défini ; {ar|دَفْتَرَكَ} est lié au pronom {ar|كَ}, donc défini lui aussi : leur adjectif porte {ar|الْ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l31.grammar-5#8",
+      "type": "fill_gap",
+      "sentence": "السَّيَّارَةُ {0} غَالِيَةٌ.",
+      "fr": "La voiture neuve est chère.",
+      "gaps": [ { "answers": ["الْجَدِيدَةُ"] } ],
+      "options": ["الْجَدِيدَةُ", "جَدِيدَةٌ", "الْجَدِيدُ"],
+      "explain": "{ar|السَّيَّارَةُ} est définie : l'adjectif prend l'article, {ar|الْجَدِيدَةُ}, au féminin."
+    },
+    {
+      "id": "medine-t2.l31.grammar-5#9",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|الْأَوَّلَ} a-t-il l'article dans {ar|هَاتِ دَفْتَرَكَ الْأَوَّلَ} ?" },
+      "choices": [
+        { "fr": "Parce que {ar|دَفْتَرَكَ} est défini (il est lié au pronom {ar|كَ})" },
+        { "fr": "Parce qu'un adjectif a toujours l'article" },
+        { "fr": "Parce que le verbe est un ordre" }
+      ],
+      "answer": 0,
+      "explain": "Un nom lié à un pronom est défini : son adjectif doit l'être aussi."
+    },
+    {
+      "id": "medine-t2.l31.grammar-5#10",
+      "type": "spot",
+      "instruction": "Touche l'adjectif ({ar|النَّعْتُ}).",
+      "words": ["عِنْدِي", "مُعْجَمٌ", "جَيِّدٌ."],
+      "answers": [2],
+      "fr": "J'ai un bon dictionnaire.",
+      "explain": "{ar|جَيِّدٌ} décrit {ar|مُعْجَمٌ}."
+    },
+    {
+      "id": "medine-t2.l31.grammar-5#11",
+      "type": "order",
+      "fr": "Donne ton premier cahier.",
+      "answers": [["هَاتِ", "دَفْتَرَكَ", "الْأَوَّلَ"]],
+      "punctuation": ".",
+      "explain": "Le nom d'abord, l'adjectif ensuite."
+    },
+    {
+      "id": "medine-t2.l31.grammar-5#12",
+      "type": "true_false",
+      "statement": { "fr": "On dit {ar|مَكَاتِبُ جَدِيدٌ}." },
+      "answer": false,
+      "explain": "Faux : un pluriel de choses a en général un adjectif au féminin singulier, {ar|مَكَاتِبُ جَدِيدَةٌ}."
+    },
+    {
+      "id": "medine-t2.l31.grammar-5#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Où est Muḥammad le Japonais ?",
+      "answers": ["أَيْنَ مُحَمَّدٌ الْيَابَانِيُّ؟"],
+      "explain": "Le nom propre {ar|مُحَمَّدٌ} est défini : {ar|الْيَابَانِيُّ} prend l'article."
+    },
+    { "id": "medine-t2.l31.grammar-5#14", "type": "build", "item": "w:yabani", "extra": ["ى"] }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "id": "medine-t2.l31.practice-4",
+  "type": "grammar",
+  "title": "Exercice 3 : compléter avec un adjectif",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t2.l31.practice-4#1",
+      "type": "tip",
+      "title": "Choisir le bon accord",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "L'exercice 3 demande de compléter huit phrases avec un adjectif qui convient, en le vocalisant. Dans l'app, le choix de l'adjectif est donné : ce qui compte, c'est qu'il **s'accorde** avec son nom."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Pour chaque phrase, demande-toi : quel cas ? quel genre ? quel nombre ? défini ou indéfini ?"
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.l31.practice-4#2",
+      "type": "fill_gap",
+      "sentence": "أَكَلْتُ طَعَامًا {0} وَشَرِبْتُ قَهْوَةً {1}.",
+      "fr": "J'ai mangé de la bonne nourriture et bu du bon café.",
+      "gaps": [ { "answers": ["جَيِّدًا"] }, { "answers": ["جَيِّدَةً"] } ],
+      "options": ["جَيِّدًا", "جَيِّدَةً", "جَيِّدٌ"],
+      "explain": "{ar|طَعَامًا} est masculin, à l'accusatif : {ar|جَيِّدًا}. {ar|قَهْوَةً} est féminin : {ar|جَيِّدَةً}."
+    },
+    {
+      "id": "medine-t2.l31.practice-4#3",
+      "type": "fill_gap",
+      "sentence": "اِشْتَرَيْتُ قَلَمَيْنِ {0}.",
+      "fr": "J'ai acheté deux nouveaux stylos.",
+      "gaps": [ { "answers": ["جَدِيدَيْنِ"] } ],
+      "options": ["جَدِيدَيْنِ", "جَدِيدَانِ", "جَدِيدَتَيْنِ"],
+      "explain": "{ar|قَلَمَيْنِ} est un duel masculin à l'accusatif : l'adjectif est {ar|جَدِيدَيْنِ} (la terminaison {ar|يْنِ})."
+    },
+    {
+      "id": "medine-t2.l31.practice-4#4",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi dit-on {ar|فِي الْفَصْلِ مَكَاتِبُ جَدِيدَةٌ} ?" },
+      "choices": [
+        { "fr": "Parce qu'un pluriel de choses a en général un adjectif au féminin singulier" },
+        { "fr": "Parce que {ar|مَكَاتِبُ} est un nom féminin singulier" },
+        { "fr": "Parce que la phrase est une question" }
+      ],
+      "answer": 0,
+      "explain": "{ar|مَكَاتِبُ} est un pluriel de choses : on le décrit par un adjectif au féminin singulier."
+    },
+    {
+      "id": "medine-t2.l31.practice-4#5",
+      "type": "fill_gap",
+      "sentence": "لِي أَخَوَانِ {0} وَأُخْتَانِ {1}.",
+      "fr": "J'ai deux grands frères et deux petites sœurs.",
+      "gaps": [ { "answers": ["كَبِيرَانِ"] }, { "answers": ["صَغِيرَتَانِ"] } ],
+      "options": ["كَبِيرَانِ", "صَغِيرَتَانِ", "كَبِيرٌ"],
+      "explain": "{ar|أَخَوَانِ} : duel masculin, {ar|كَبِيرَانِ}. {ar|أُخْتَانِ} : duel féminin, {ar|صَغِيرَتَانِ}."
+    },
+    {
+      "id": "medine-t2.l31.practice-4#6",
+      "type": "fill_gap",
+      "sentence": "تِلْكَ السَّيَّارَةُ {0} لِلْمُدَرِّسِ.",
+      "fr": "Cette voiture neuve est au professeur.",
+      "gaps": [ { "answers": ["الْجَدِيدَةُ"] } ],
+      "options": ["الْجَدِيدَةُ", "الْجَدِيدُ", "الْجَدِيدَتَانِ"],
+      "explain": "{ar|السَّيَّارَةُ} est définie, féminine et au nominatif : {ar|الْجَدِيدَةُ}."
+    },
+    {
+      "id": "medine-t2.l31.practice-4#7",
+      "type": "true_false",
+      "statement": {
+        "fr": "Dans {ar|تِلْكَ السَّيَّارَةُ الْجَدِيدَةُ لِلْمُدَرِّسِ}, l'adjectif a l'article parce que {ar|السَّيَّارَةُ} est définie."
+      },
+      "answer": true,
+      "explain": "Vrai : un adjectif est défini quand son nom l'est."
+    },
+    {
+      "id": "medine-t2.l31.practice-4#8",
+      "type": "order",
+      "fr": "J'habite dans le grand dortoir.",
+      "answers": [["أَسْكُنُ", "فِي", "الْمَهْجَعِ", "الْكَبِيرِ"]],
+      "punctuation": ".",
+      "explain": "{ar|الْمَهْجَعِ} est défini et au génitif (après {ar|فِي}) : {ar|الْكَبِيرِ} aussi."
+    },
+    {
+      "id": "medine-t2.l31.practice-4#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Où sont les étudiants studieux ?",
+      "answers": ["أَيْنَ الطُّلَّابُ الْمُجْتَهِدُونَ؟"],
+      "explain": "{ar|الطُّلَّابُ} est défini, c'est un pluriel d'hommes : {ar|الْمُجْتَهِدُونَ}."
+    },
+    {
+      "id": "medine-t2.l31.practice-4#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai une belle montre.",
+      "answers": ["عِنْدِي سَاعَةٌ جَمِيلَةٌ.", "لِي سَاعَةٌ جَمِيلَةٌ."],
+      "explain": "{ar|سَاعَةٌ} est féminin et indéfini : {ar|جَمِيلَةٌ}."
+    },
+    { "id": "medine-t2.l31.practice-4#11", "type": "build", "item": "w:jamil", "extra": ["ن"] }
+  ]
+}
