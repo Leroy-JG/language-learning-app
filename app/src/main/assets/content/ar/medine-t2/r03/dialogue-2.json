@@ -18,7 +18,7 @@
         },
         {
           "speaker": "N",
-          "ar": "وَكَانَ اسْمُ هٰذَا الْوَلَدِ إِبْرَاهِيمُ.",
+          "ar": "وَكَانَ اسْمُ هٰذَا الْوَلَدِ إِبْرَاهِيمَ.",
           "fr": "Ce garçon s'appelait Ibrāhīm."
         },
         {
@@ -39,12 +39,12 @@
         {
           "speaker": "N",
           "ar": "وَكَانَ يَعْرِفُ أَنَّ الْأَصْنَامَ لَا تَتَكَلَّمُ وَلَا تَسْمَعُ.",
-          "fr": "Il savait que les idoles ne parlent pas et n'entendent pas."
+          "fr": "Il savait que les idoles ne parlaient pas et n'entendaient pas."
         },
         {
           "speaker": "N",
           "ar": "وَكَانَ يَعْرِفُ أَنَّ الْأَصْنَامَ لَا تَضُرُّ وَلَا تَنْفَعُ.",
-          "fr": "Il savait que les idoles ne nuisent pas et ne sont pas utiles."
+          "fr": "Il savait que les idoles ne nuisaient pas et n'étaient pas utiles."
         },
         {
           "speaker": "N",
@@ -54,7 +54,7 @@
         {
           "speaker": "N",
           "ar": "وَكَانَ يَرَى الْفَأْرَ يَأْكُلُ طَعَامَ الْأَصْنَامِ فَلَا تَمْنَعُ.",
-          "fr": "Il voyait la souris manger la nourriture des idoles sans que celles-ci l'en empêchent."
+          "fr": "Il voyait les souris manger la nourriture des idoles sans que celles-ci les en empêchent."
         },
         {
           "speaker": "N",
@@ -83,9 +83,9 @@
               "{ar|لَهُ وَلَدٌ} : le {ar|لِ} suivi d'un pronom dit « il a » (littéralement « pour lui, un fils »)"
             ],
             [
-              "{ar|إِبْرَاهِيمُ}",
-              "Ibrāhīm",
-              "après {ar|كَانَ اسْمُ هٰذَا الْوَلَدِ}, le nom propre est le prédicat de {ar|كَانَ} : le nominatif, avec la damma simple"
+              "{ar|وَكَانَ اسْمُ هٰذَا الْوَلَدِ إِبْرَاهِيمَ}",
+              "ce garçon s'appelait Ibrāhīm",
+              "{ar|اسْمُ} est le nom de {ar|كَانَ} (nominatif) ; le prédicat {ar|إِبْرَاهِيمَ} est à l'accusatif. Comme c'est un nom sans tanwin, on ne voit que la fatha. Quand {ar|إِبْرَاهِيمُ} est le nom de {ar|كَانَ} ({ar|وَكَانَ إِبْرَاهِيمُ يَرَى}), il est au nominatif : la damma simple."
             ],
             [
               "{ar|يَرَى النَّاسَ يَسْجُدُونَ}",
@@ -100,17 +100,22 @@
             [
               "{ar|الْأَصْنَامَ لَا تَتَكَلَّمُ}",
               "les idoles ne parlent pas",
-              "{ar|لَا} nie, et le verbe reste au nominatif (la damma) ; il est au féminin singulier, car {ar|الْأَصْنَامُ} est un pluriel de choses"
+              "{ar|لَا} nie, et le verbe reste au nominatif (la damma) ; il est en général au féminin singulier quand le sujet est un pluriel de choses, comme {ar|الْأَصْنَامُ} (le féminin pluriel est possible aussi)"
             ],
             [
               "{ar|الذُّبَابَ يَجْلِسُ}",
               "les mouches se posent",
-              "{ar|ذُبَابٌ} est un nom collectif : le verbe est au masculin singulier"
+              "{ar|ذُبَابٌ} est un nom collectif : ici, le verbe est au masculin singulier"
             ],
             [
               "{ar|فَلَا تَدْفَعُ}",
               "et elles ne repoussent pas",
-              "{ar|فَ} + {ar|لَا} qui nie : le verbe reste au nominatif ; {ar|تَدْفَعُ} est au féminin singulier (les idoles)"
+              "{ar|فَ} + {ar|لَا} qui nie : le verbe reste au nominatif ; {ar|تَدْفَعُ} est au féminin singulier (les idoles). Ici, {ar|دَفَعَ} veut dire « repousser » ; tu le connais aussi avec « pousser » et « payer »."
+            ],
+            [
+              "{ar|يَرَى}",
+              "il voit",
+              "{ar|يَرَى} se termine par {ar|ى} comme {ar|يَسْعَى} : la damma du nominatif est cachée, et après {ar|لَمْ} on dit {ar|لَمْ يَرَ}"
             ],
             ["{ar|يَقُولُ فِي نَفْسِهِ}", "il se disait", "{ar|نَفْسٌ} + le pronom {ar|هِ} : « soi-même »"]
           ]
@@ -122,7 +127,7 @@
       "type": "question",
       "prompt": { "fr": "Que voyait Ibrāhīm sur les idoles ?" },
       "choices": [
-        { "fr": "Des mouches qui se posaient et une souris qui mangeait" },
+        { "fr": "Des mouches qui se posaient et des souris qui mangeaient" },
         { "fr": "Des oiseaux qui chantaient" },
         { "fr": "Des enfants qui jouaient" }
       ],
@@ -143,15 +148,15 @@
       "type": "sort",
       "categories": [ { "fr": "la négation ordinaire" }, { "fr": "l'interdiction" } ],
       "cards": [
-        { "ar": "الْأَصْنَامُ لَا تَضُرُّ", "category": 0 },
-        { "ar": "يَا أَبِي، لَا تَعْبُدِ الْأَصْنَامَ", "category": 1 },
-        { "ar": "الْأَصْنَامُ لَا تَأْكُلُ", "category": 0 },
-        { "ar": "يَا أَخِي، لَا تَغْضَبْ", "category": 1 },
-        { "ar": "هِيَ لَا تَسْمَعُ", "category": 0 },
-        { "ar": "يَا زَيْدُ، لَا تَدْخُلْ", "category": 1 }
+        { "ar": "هُمْ لَا يَدْخُلُونَ", "category": 0 },
+        { "ar": "لَا تَدْخُلُوا", "category": 1 },
+        { "ar": "أَنْتِ لَا تَذْهَبِينَ", "category": 0 },
+        { "ar": "لَا تَذْهَبِي", "category": 1 },
+        { "ar": "هُمَا لَا يَسْمَعَانِ", "category": 0 },
+        { "ar": "لَا تَسْمَعَا", "category": 1 }
       ],
       "instruction": "Négation ou interdiction ?",
-      "explain": "Une phrase qui dit un fait garde le verbe au nominatif (la damma) : {ar|لَا} nie. Quand on s'adresse à quelqu'un ({ar|يَا زَيْدُ}, {ar|يَا أَبِي}), {ar|لَا} interdit et le verbe est au jussif."
+      "explain": "Un fait garde le verbe au nominatif : {ar|لَا} nie, et les cinq verbes gardent leur {ar|ن} ({ar|يَدْخُلُونَ}, {ar|تَذْهَبِينَ}, {ar|يَسْمَعَانِ}). Un ordre met le verbe au jussif : le {ar|ن} tombe ({ar|لَا تَدْخُلُوا}, {ar|لَا تَذْهَبِي}, {ar|لَا تَسْمَعَا}) et {ar|لَا} interdit."
     },
     {
       "id": "medine-t2.r03.dialogue-2#6",
@@ -161,7 +166,7 @@
       "gaps": [ { "answers": ["تَتَكَلَّمُ"] } ],
       "options": ["تَتَكَلَّمُ", "يَتَكَلَّمُ", "تَتَكَلَّمُونَ"],
       "context": { "dialogue": "medine-t2.r03.dialogue-2#1" },
-      "explain": "{ar|الْأَصْنَامُ} est un pluriel de choses : le verbe est au féminin singulier, {ar|تَتَكَلَّمُ}, comme {ar|تَسْمَعُ}."
+      "explain": "{ar|الْأَصْنَامُ} est un pluriel de choses : le verbe est en général au féminin singulier, {ar|تَتَكَلَّمُ}, comme {ar|تَسْمَعُ}."
     },
     {
       "id": "medine-t2.r03.dialogue-2#7",
@@ -175,16 +180,16 @@
     {
       "id": "medine-t2.r03.dialogue-2#8",
       "type": "order",
-      "fr": "Ibrāhīm savait que les idoles étaient des pierres.",
-      "answers": [["وَكَانَ", "إِبْرَاهِيمُ", "يَعْرِفُ", "أَنَّ", "الْأَصْنَامَ", "حِجَارَةٌ"]],
+      "fr": "Ibrāhīm sait que les idoles sont des pierres.",
+      "answers": [["إِبْرَاهِيمُ", "يَعْرِفُ", "أَنَّ", "الْأَصْنَامَ", "حِجَارَةٌ"]],
       "punctuation": ".",
       "explain": "{ar|أَنَّ} met son nom à l'accusatif : {ar|الْأَصْنَامَ} ; le prédicat {ar|حِجَارَةٌ} est au nominatif."
     },
     {
       "id": "medine-t2.r03.dialogue-2#9",
       "type": "order",
-      "fr": "Il voyait les gens se prosterner devant les idoles.",
-      "answers": [["وَكَانَ", "يَرَى", "النَّاسَ", "يَسْجُدُونَ", "لِلْأَصْنَامِ"]],
+      "fr": "Ibrāhīm voit les gens se prosterner devant les idoles.",
+      "answers": [["إِبْرَاهِيمُ", "يَرَى", "النَّاسَ", "يَسْجُدُونَ", "لِلْأَصْنَامِ"]],
       "punctuation": ".",
       "explain": "{ar|يَرَى} + son complément {ar|النَّاسَ} (accusatif), puis le verbe qui dit ce que font les gens."
     },
@@ -201,7 +206,11 @@
       "type": "typing",
       "ask": "fr",
       "fr": "Les idoles ne nuisent pas et ne sont pas utiles.",
-      "answers": ["الْأَصْنَامُ لَا تَضُرُّ وَلَا تَنْفَعُ.", "لَا تَضُرُّ وَلَا تَنْفَعُ."],
+      "answers": [
+        "الْأَصْنَامُ لَا تَضُرُّ وَلَا تَنْفَعُ.",
+        "إِنَّ الْأَصْنَامَ لَا تَضُرُّ وَلَا تَنْفَعُ.",
+        "لَا تَضُرُّ وَلَا تَنْفَعُ."
+      ],
       "explain": "{ar|لَا تَضُرُّ وَلَا تَنْفَعُ} : deux verbes au nominatif, niés chacun par un {ar|لَا} ; féminin singulier pour un pluriel de choses."
     }
   ]

@@ -8,7 +8,7 @@
       "id": "medine-t2.r03.dialogue-1#1",
       "type": "dialogue",
       "title": "Le vendeur d'idoles",
-      "intro": "Voici le début de l'histoire d'Ibrāhīm, tirée du livre {ar|قِصَصُ النَّبِيِّينَ} (« Les histoires des prophètes ») : {ar|مَنْ كَسَرَ الْأَصْنَامَ؟} (« Qui a brisé les idoles ? »). Cette première partie s'appelle {ar|بَائِعُ الْأَصْنَامِ}. Écoute comment le récit raconte des habitudes du passé avec {ar|كَانَ} + le présent.",
+      "intro": "Voici le début de l'histoire d'Ibrāhīm, tirée du livre {ar|قَصَصُ النَّبِيِّينَ} (« Les histoires des prophètes ») : {ar|مَنْ كَسَرَ الْأَصْنَامَ؟} (« Qui a brisé les idoles ? »). Cette première partie s'appelle {ar|بَائِعُ الْأَصْنَامِ}. Écoute comment le récit raconte des habitudes du passé avec {ar|كَانَ} + le présent.",
       "speakers": { "N": { "name": "Le récit", "voice": "m1" } },
       "lines": [
         {
@@ -21,7 +21,7 @@
           "ar": "كَانَ فِي قَرْيَةٍ رَجُلٌ مَشْهُورٌ جِدًّا.",
           "fr": "Il y avait dans un village un homme très célèbre."
         },
-        { "speaker": "N", "ar": "وَكَانَ اسْمُ هٰذَا الرَّجُلِ آزَرُ.", "fr": "Cet homme s'appelait Āzar." },
+        { "speaker": "N", "ar": "وَكَانَ اسْمُ هٰذَا الرَّجُلِ آزَرَ.", "fr": "Cet homme s'appelait Āzar." },
         { "speaker": "N", "ar": "وَكَانَ آزَرُ يَبِيعُ الْأَصْنَامَ.", "fr": "Āzar vendait des idoles." },
         {
           "speaker": "N",
@@ -59,23 +59,27 @@
             [
               "{ar|وَكَانَ آزَرُ يَبِيعُ الْأَصْنَامَ}",
               "Āzar vendait les idoles",
-              "{ar|كَانَ} + un verbe au présent raconte une action qui durait ou se répétait dans le passé : en français, l'imparfait (« vendait », « se prosternait »). Rien n'est exigé sur cette forme dans ce chapitre."
+              "{ar|كَانَ} + un verbe au présent raconte une action qui durait ou se répétait dans le passé : en français, l'imparfait (« vendait », « se prosternait »). Ce chapitre ne te demande pas de la construire toi-même : les exercices du texte se font au présent."
             ],
             [
               "{ar|كَانَ فِي قَرْيَةٍ رَجُلٌ}",
               "il y avait dans un village un homme",
               "le complément {ar|فِي قَرْيَةٍ} vient avant le sujet indéfini {ar|رَجُلٌ}"
             ],
-            ["{ar|آزَرُ}", "Āzar", "un nom propre sans tanwin : {ar|آزَرُ} au nominatif, {ar|آزَرَ} au génitif"],
+            [
+              "{ar|وَكَانَ اسْمُ هٰذَا الرَّجُلِ آزَرَ}",
+              "cet homme s'appelait Āzar",
+              "{ar|اسْمُ} est le nom de {ar|كَانَ} (nominatif) ; le prédicat {ar|آزَرَ} est à l'accusatif. Comme c'est un nom sans tanwin, l'accusatif se voit à la fatha seule. Quand {ar|آزَرُ} est lui-même le nom de {ar|كَانَ} ({ar|وَكَانَ آزَرُ يَبِيعُ}), il est au nominatif : la damma."
+            ],
             [
               "{ar|أَصْنَامٌ كَثِيرَةٌ}",
               "de nombreuses idoles",
-              "un pluriel de choses est décrit par un adjectif au **féminin singulier** : {ar|كَثِيرَةٌ}"
+              "un pluriel de choses est en général décrit par un adjectif au **féminin singulier** : {ar|كَثِيرَةٌ} (le féminin pluriel, {ar|كَثِيرَاتٌ}, est possible aussi)"
             ],
             [
               "{ar|لِهٰذِهِ الْأَصْنَامِ}",
               "devant ces idoles",
-              "pour un pluriel de choses, le démonstratif est aussi au féminin singulier : {ar|هٰذِهِ} ; le {ar|لِ} est une préposition, le nom est au génitif"
+              "pour un pluriel de choses, le démonstratif est en général au féminin singulier : {ar|هٰذِهِ} ; le {ar|لِ} est une préposition, le nom est au génitif"
             ],
             ["{ar|يَسْجُدُونَ}", "ils se prosternent", "un des cinq verbes, au nominatif : le {ar|ن} reste"]
           ]
@@ -124,8 +128,8 @@
     {
       "id": "medine-t2.r03.dialogue-1#6",
       "type": "fill_gap",
-      "sentence": "كَانَ آزَرُ {0} الْأَصْنَامَ.",
-      "fr": "Āzar vendait les idoles.",
+      "sentence": "آزَرُ {0} الْأَصْنَامَ.",
+      "fr": "Āzar vend les idoles.",
       "gaps": [ { "answers": ["يَبِيعُ"] } ],
       "options": ["يَبِيعُ", "يَسْجُدُ", "يَجْلِسُ"],
       "context": { "dialogue": "medine-t2.r03.dialogue-1#1" },
@@ -134,8 +138,8 @@
     {
       "id": "medine-t2.r03.dialogue-1#7",
       "type": "fill_gap",
-      "sentence": "كَانَ النَّاسُ {0} لِهٰذِهِ الْأَصْنَامِ وَكَانَ آزَرُ {1} هٰذِهِ الْأَصْنَامَ.",
-      "fr": "Les gens se prosternaient devant ces idoles et Āzar adorait ces idoles.",
+      "sentence": "النَّاسُ {0} لِهٰذِهِ الْأَصْنَامِ وَآزَرُ {1} هٰذِهِ الْأَصْنَامَ.",
+      "fr": "Les gens se prosternent devant ces idoles et Āzar adore ces idoles.",
       "gaps": [ { "answers": ["يَسْجُدُونَ"] }, { "answers": ["يَعْبُدُ"] } ],
       "options": ["يَسْجُدُونَ", "يَعْبُدُ", "يَبِيعُ"],
       "context": { "dialogue": "medine-t2.r03.dialogue-1#1" },
@@ -144,16 +148,16 @@
     {
       "id": "medine-t2.r03.dialogue-1#8",
       "type": "order",
-      "fr": "Āzar vendait les idoles.",
-      "answers": [["وَكَانَ", "آزَرُ", "يَبِيعُ", "الْأَصْنَامَ"]],
+      "fr": "Āzar vend les idoles.",
+      "answers": [["آزَرُ", "يَبِيعُ", "الْأَصْنَامَ"]],
       "punctuation": ".",
-      "explain": "{ar|كَانَ} vient en premier, puis son nom {ar|آزَرُ}, puis le verbe au présent et son complément."
+      "explain": "Le sujet {ar|آزَرُ}, le verbe au présent {ar|يَبِيعُ}, puis son complément à l'accusatif {ar|الْأَصْنَامَ}."
     },
     {
       "id": "medine-t2.r03.dialogue-1#9",
       "type": "order",
-      "fr": "Il y avait dans ce village une très grande maison.",
-      "answers": [["وَكَانَ", "فِي", "هٰذِهِ", "الْقَرْيَةِ", "بَيْتٌ", "كَبِيرٌ", "جِدًّا"]],
+      "fr": "Il y a dans ce village une très grande maison.",
+      "answers": [["فِي", "هٰذِهِ", "الْقَرْيَةِ", "بَيْتٌ", "كَبِيرٌ", "جِدًّا"]],
       "punctuation": ".",
       "explain": "{ar|هٰذِهِ} accompagne {ar|الْقَرْيَةِ} (un féminin). Le sujet indéfini {ar|بَيْتٌ كَبِيرٌ} vient après le complément de lieu."
     },
@@ -169,7 +173,7 @@
       "id": "medine-t2.r03.dialogue-1#11",
       "type": "typing",
       "ask": "question",
-      "question": "مَاذَا كَانَ آزَرُ يَبِيعُ؟",
+      "question": "مَاذَا يَبِيعُ آزَرُ؟",
       "answers": [
         "كَانَ آزَرُ يَبِيعُ الْأَصْنَامَ.",
         "وَكَانَ آزَرُ يَبِيعُ الْأَصْنَامَ.",
@@ -177,7 +181,7 @@
         "يَبِيعُ الْأَصْنَامَ.",
         "الْأَصْنَامَ."
       ],
-      "fr": "Āzar vendait les idoles.",
+      "fr": "Āzar vend les idoles.",
       "context": { "dialogue": "medine-t2.r03.dialogue-1#1" },
       "explain": "Le texte dit : {ar|وَكَانَ آزَرُ يَبِيعُ الْأَصْنَامَ}."
     }

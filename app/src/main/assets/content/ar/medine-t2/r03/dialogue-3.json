@@ -82,12 +82,12 @@
             [
               "{ar|وَلِأَيِّ شَيْءٍ تَضَعُ لَهَا}",
               "et dans quel but leur mets-tu ?",
-              "{ar|لَهَا} : « pour elles » ; le pronom est le féminin singulier, car les idoles sont un pluriel de choses ; {ar|تَضَعُ} est le présent de {ar|وَضَعَ}"
+              "{ar|لَهَا} : « pour elles » ; le pronom est en général le féminin singulier pour un pluriel de choses comme les idoles ; {ar|تَضَعُ} est le présent de {ar|وَضَعَ}"
             ],
             [
               "{ar|لَا تَأْكُلُ وَلَا تَشْرَبُ}",
               "elles ne mangent pas et ne boivent pas",
-              "même schéma que {ar|لَا تَتَكَلَّمُ وَلَا تَسْمَعُ} : le verbe reste à la damma, au féminin singulier"
+              "même schéma que {ar|لَا تَتَكَلَّمُ وَلَا تَسْمَعُ} : le verbe reste à la damma, en général au féminin singulier"
             ],
             [
               "{ar|يَغْضَبُونَ وَلَا يَفْهَمُونَ}",
@@ -103,13 +103,13 @@
       "type": "question",
       "prompt": { "fr": "Que demande Ibrāhīm à son père ?" },
       "choices": [
-        { "fr": "Pourquoi il adore des idoles qui ne parlent pas et ne nuisent pas" },
+        { "fr": "Pourquoi il adore des idoles qui ne parlent pas et ne servent à rien" },
         { "fr": "Où il a acheté les idoles" },
         { "fr": "Combien coûtent les idoles" }
       ],
       "answer": 0,
       "context": { "dialogue": "medine-t2.r03.dialogue-3#1" },
-      "explain": "Ibrāhīm répète {ar|لِمَاذَا} : « pourquoi adores-tu, pourquoi te prosternes-tu, pourquoi interroges-tu ces idoles ? »"
+      "explain": "Ibrāhīm répète {ar|لِمَاذَا} : « pourquoi adores-tu, pourquoi te prosternes-tu, pourquoi adresses-tu tes demandes à ces idoles ? »"
     },
     {
       "id": "medine-t2.r03.dialogue-3#4",
@@ -127,13 +127,13 @@
       "gaps": [ { "answers": ["تَأْكُلُ"] } ],
       "options": ["تَأْكُلُ", "يَأْكُلُ", "تَأْكُلُونَ"],
       "context": { "dialogue": "medine-t2.r03.dialogue-3#1" },
-      "explain": "Pluriel de choses : le verbe est au féminin singulier, {ar|تَأْكُلُ}, comme {ar|تَشْرَبُ}."
+      "explain": "Pluriel de choses : le verbe est en général au féminin singulier, {ar|تَأْكُلُ}, comme {ar|تَشْرَبُ}."
     },
     {
       "id": "medine-t2.r03.dialogue-3#6",
       "type": "fill_gap",
-      "sentence": "كَانَ آزَرُ {0} وَلَا يَفْهَمُ وَكَانَ النَّاسُ {1} وَلَا يَفْهَمُونَ.",
-      "fr": "Āzar se mettait en colère et ne comprenait pas, et les gens se mettaient en colère et ne comprenaient pas.",
+      "sentence": "آزَرُ {0} وَلَا يَفْهَمُ وَالنَّاسُ {1} وَلَا يَفْهَمُونَ.",
+      "fr": "Āzar se met en colère et ne comprend pas, et les gens se mettent en colère et ne comprennent pas.",
       "gaps": [ { "answers": ["يَغْضَبُ"] }, { "answers": ["يَغْضَبُونَ"] } ],
       "options": ["يَغْضَبُ", "يَغْضَبُونَ", "تَغْضَبُ"],
       "context": { "dialogue": "medine-t2.r03.dialogue-3#1" },
@@ -152,15 +152,19 @@
       "id": "medine-t2.r03.dialogue-3#8",
       "type": "order",
       "fr": "Père, pourquoi adores-tu ces idoles ?",
-      "answers": [["يَا", "أَبِي", "لِمَاذَا", "تَعْبُدُ", "هٰذِهِ", "الْأَصْنَامَ"]],
+      "answers": [
+        ["يَا", "أَبِي", "لِمَاذَا", "تَعْبُدُ", "هٰذِهِ", "الْأَصْنَامَ"],
+        ["لِمَاذَا", "تَعْبُدُ", "يَا", "أَبِي", "هٰذِهِ", "الْأَصْنَامَ"],
+        ["لِمَاذَا", "تَعْبُدُ", "هٰذِهِ", "الْأَصْنَامَ", "يَا", "أَبِي"]
+      ],
       "punctuation": "؟",
       "explain": "{ar|يَا أَبِي} d'abord, puis la question {ar|لِمَاذَا} + le verbe + son complément à l'accusatif."
     },
     {
       "id": "medine-t2.r03.dialogue-3#9",
       "type": "order",
-      "fr": "Āzar se mettait en colère et ne comprenait pas.",
-      "answers": [["وَكَانَ", "آزَرُ", "يَغْضَبُ", "وَلَا", "يَفْهَمُ"]],
+      "fr": "Āzar se met en colère et ne comprend pas.",
+      "answers": [["آزَرُ", "يَغْضَبُ", "وَلَا", "يَفْهَمُ"]],
       "punctuation": ".",
       "explain": "Deux verbes au présent : le second est nié par {ar|لَا}, collé à {ar|وَ}."
     },
@@ -177,7 +181,11 @@
       "type": "typing",
       "ask": "fr",
       "fr": "Ces idoles ne mangent pas et ne boivent pas.",
-      "answers": ["هٰذِهِ الْأَصْنَامُ لَا تَأْكُلُ وَلَا تَشْرَبُ.", "الْأَصْنَامُ لَا تَأْكُلُ وَلَا تَشْرَبُ."],
+      "answers": [
+        "هٰذِهِ الْأَصْنَامُ لَا تَأْكُلُ وَلَا تَشْرَبُ.",
+        "إِنَّ هٰذِهِ الْأَصْنَامَ لَا تَأْكُلُ وَلَا تَشْرَبُ.",
+        "الْأَصْنَامُ لَا تَأْكُلُ وَلَا تَشْرَبُ."
+      ],
       "explain": "Le verbe est au féminin singulier, à la damma, et chaque verbe a son {ar|لَا}."
     }
   ]
