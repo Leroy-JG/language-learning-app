@@ -16,16 +16,16 @@ affichées, note sur 20, réussi à 12/20).
 | `q04` | Défi 4 | chapitre 10 | 95 |
 | `q05` | Défi 5 | chapitre 12 | 100 |
 | `q06` | Examen de la première partie | Révision 1 | 100 |
-| `q07` | Défi 7 | chapitre 14 | 100 |
-| `q08` | Défi 8 | chapitre 15 | 100 |
-| `q09` | Défi 9 | chapitre 17 | 95 |
-| `q10` | Défi 10 | chapitre 21 | 100 |
-| `q11` | Défi 11 | chapitre 24 (cours 25, `l25`) | 100 |
+| `q07` | Défi 6 | chapitre 14 | 100 |
+| `q08` | Défi 7 | chapitre 15 | 100 |
+| `q09` | Défi 8 | chapitre 17 | 85 |
+| `q10` | Défi 9 | chapitre 21 | 110 |
+| `q11` | Défi 10 | chapitre 24 (cours 25, `l25`) | 100 |
 | `exam` | Le grand défi (valide le tome 2) | après `r04`, fin du tome | 99 |
 
-- Le « Défi 6 » n'existe pas : le numéro 6 est l'examen de la première partie (dossier `q06`), qui est un `test` ordinaire
-  (seul `exam` valide le tome).
-- **Défi 11 : placé après le cours 25 et non après le 24.** Le quiz demandé « après la 24 » interroge `مَا زَالَ` et les
+- Le dossier `q06` est l'examen de la première partie, un `test` ordinaire (seul `exam` valide le tome) : il n'a pas de numéro de défi,
+  les défis suivants sont donc numérotés 6 à 10 (dossiers `q07` à `q11`, dont les numéros ne changent jamais).
+- **Défi 10 (dossier `q11`) : placé après le cours 25 et non après le 24.** Le quiz demandé « après la 24 » interroge `مَا زَالَ` et les
   mots `شُرْطِيٌّ` et `أَلَّفَ`, enseignés au cours 25 (`l25`, chapitre 24). Le poser après le cours 24 aurait exigé des
   notions pas encore vues. Les questions sur les nombres (cours 24) et sur le présent y restent.
 
@@ -35,7 +35,9 @@ affichées, note sur 20, réussi à 12/20).
 - Défi 2 : `جَيِّدٌ` (Révision 1) ; interrogé dans l'examen de la première partie.
 - Défi 3 : `حَفِظَ` et `اِسْتَيْقَظَ` (Révision 1).
 - Défi 4 : `رَفَعَ` (Révision 1).
-- Défi 9 : `عِيَادَةٌ` (chapitre 18).
+- Défi 8 : `عِيَادَةٌ` (chapitre 18). La question sur `كَافُ التَّشْبِيهِ` (chapitre 18) est déplacée dans le Défi 9.
+- Défi 5 : le cas « quand la fin du verbe est une lettre défectueuse » est écrit « quand sa fin est `و`, `ي` ou `ى` » (le terme
+  « lettre défectueuse » n'est enseigné qu'au chapitre 13) ; il est présent aussi dans les défis 6 et 10 et à l'examen final.
 - Grand défi : `عَكْسٌ` n'est enseigné nulle part dans l'app : question écartée (99 points au lieu de 100, la note reste
   calculée sur 20).
 
@@ -47,10 +49,10 @@ affichées, note sur 20, réussi à 12/20).
 - **Fautes de frappe ou harakat manquants corrigés** : `إِنَّ` avec shadda dans tous les choix (le formulaire écrit `إن`),
   `ثَلَاثُ` pour `ثَلَثُ`, `يَكْتُبَانِ` pour `يُكتبَانِ`, `الْمُبْتَدَأ` pour `المبتدئ`, `لَكِنَّ` avec shadda.
 - **`لَيْسَ` est une particule ?** : Faux (c'est un verbe, comme enseigné au chapitre 2).
-- **« Sœurs de `كَانَ` » (défis 3 et grand défi)** : le formulaire propose `كَانَ` lui-même parmi « les sœurs de `كَانَ` ».
+- **« Sœurs de `كَانَ` » (Défi 3 et grand défi)** : le formulaire propose `كَانَ` lui-même parmi « les sœurs de `كَانَ` ».
   La question est posée sur « la famille de `كَانَ` » (`كَانَ` et ses sœurs), ce qui rend la bonne réponse sans ambiguïté
   (`كَانَ`, `لَيْسَ`, et `مَا زَالَ` à l'examen final).
-- **Pronoms collés (défis 1, 2, 3, 5, 7, 8, examens)** : les affixes à voyelle seule sont écrits `◌ِي`, `◌َا`, `◌ُوا`
+- **Pronoms collés (défis 1, 2, 3, 5, 6, 7, examens)** : les affixes à voyelle seule sont écrits `◌ِي`, `◌َا`, `◌ُوا`
   (le validateur refuse un mot non vocalisé). `هُمْ` est coché comme pronom isolé et non coché comme pronom collé du
   nominatif ; l'explication le dit (comme au tome 1).
   - Défi 2 : le formulaire a deux fois `أَنتَ` dans la liste des pronoms isolés ; le second est devenu `أَنْتِ`
@@ -58,7 +60,7 @@ affichées, note sur 20, réussi à 12/20).
   - Défi 3 et examen de la première partie : le « `ي` » est coché dans les pronoms collés de l'accusatif **et** du
     génitif (« me » après `إِنَّ` / `لَعَلَّ`, « mon » après un nom), comme enseigné au chapitre 8 ; l'examen final, dont les
     listes n'ont pas ce `ي`, ne l'a pas non plus.
-  - Au présent (défis 5, 7, examen de la première partie), la liste du formulaire contient à la fois `وا` et `و` (`وَاوُ
+  - Au présent (défis 5, 6, examen de la première partie), la liste du formulaire contient à la fois `وا` et `و` (`وَاوُ
     الْجَمَاعَةِ`) : seul le second est gardé (c'est le même pronom, la lettre `ا` n'est qu'un signe d'écriture). Le
     `ي` de « mon » est précisé (« mon, me ») pour ne pas le confondre avec la `يَاءُ الْمُخَاطَبَةِ`.
   - « Les sujets collés sont réservés aux verbes, toujours sujets, variables, toujours apparents » : reformulé avec les cinq
@@ -95,7 +97,7 @@ affichées, note sur 20, réussi à 12/20).
 
 ## À confirmer avec le professeur
 
-1. Le placement du Défi 11 (cours 25 plutôt que 24, voir plus haut).
+1. Le placement du Défi 10 (cours 25 plutôt que 24, voir plus haut).
 2. `لَعَلَّ` : « souhait » ou « espoir » (le cours dit « espoir »).
 3. `أَنْ` / `لَامُ التَّعْلِيلِ` : le formulaire donne aux deux « rendre منصوب », et à `أَنْ` seul « donner le sens du maṣdar » ;
    pour `لَامُ التَّعْلِيلِ`, le maṣdar est aussi sous-entendu après `لِ` (`لِيَكْتُبَ` = `لِلْكِتَابَةِ`) : l'app suit le cours.

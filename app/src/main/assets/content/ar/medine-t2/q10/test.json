@@ -1,7 +1,7 @@
 {
   "id": "medine-t2.q10.test",
   "type": "test",
-  "title": "Défi 10",
+  "title": "Défi 9",
   "icon": "notebook",
   "screens": [
     {
@@ -54,9 +54,7 @@
       "type": "multi",
       "prompt": { "fr": "Quelle est la différence entre {ar|لَمْ} et {ar|لَمَّا} ? Coche les deux phrases justes." },
       "choices": [
-        {
-          "fr": "{ar|لَمْ} nie le passé sans dire que la négation dure jusqu'au moment présent (pas obligatoirement)."
-        },
+        { "fr": "{ar|لَمْ} nie le passé, sans dire obligatoirement que la négation dure jusqu'au moment présent." },
         { "fr": "{ar|لَمَّا} nie le passé jusqu'au moment présent, obligatoirement." },
         { "fr": "{ar|لَمْ} nie le futur." },
         { "fr": "{ar|لَمَّا} met le verbe à l'accusatif." }
@@ -68,6 +66,21 @@
     },
     {
       "id": "medine-t2.q10.test#5",
+      "type": "multi",
+      "prompt": { "fr": "Quels sont les rôles du {ar|كَافُ التَّشْبِيهِ} (le {ar|كَ} de la comparaison) ? Coche-les." },
+      "choices": [
+        { "fr": "Mettre le nom à l'accusatif ({ar|مَنْصُوبٌ})." },
+        { "fr": "Mettre le nom au génitif ({ar|مَجْرُورٌ})." },
+        { "fr": "Exprimer la comparaison entre deux choses." },
+        { "fr": "Exprimer la quantité d'une chose." }
+      ],
+      "answers": [1, 2],
+      "shuffle": false,
+      "points": 10,
+      "explain": "Le {ar|كَ} est une préposition : il met le nom au génitif et exprime la comparaison : {ar|زَيْدٌ كَعَالِمٍ}."
+    },
+    {
+      "id": "medine-t2.q10.test#6",
       "type": "question",
       "prompt": { "fr": "Coche la bonne traduction de {ar|مُشْطٌ}." },
       "choices": [ { "fr": "Un peigne" }, { "fr": "Un bouton" } ],
@@ -77,7 +90,7 @@
       "explain": "{ar|مُشْطٌ} : un peigne."
     },
     {
-      "id": "medine-t2.q10.test#6",
+      "id": "medine-t2.q10.test#7",
       "type": "question",
       "prompt": { "fr": "Coche la bonne traduction de {ar|لِصٌّ}." },
       "choices": [ { "fr": "Un voleur" }, { "fr": "Un miroir" } ],
@@ -87,7 +100,7 @@
       "explain": "{ar|لِصٌّ} : un voleur."
     },
     {
-      "id": "medine-t2.q10.test#7",
+      "id": "medine-t2.q10.test#8",
       "type": "question",
       "prompt": { "fr": "Coche la bonne traduction de {ar|مِرْآةٌ}." },
       "choices": [ { "fr": "Un voleur" }, { "fr": "Un miroir" } ],
@@ -97,7 +110,7 @@
       "explain": "{ar|مِرْآةٌ} : un miroir."
     },
     {
-      "id": "medine-t2.q10.test#8",
+      "id": "medine-t2.q10.test#9",
       "type": "question",
       "prompt": { "fr": "Coche la bonne traduction de {ar|مُفِيدٌ}." },
       "choices": [ { "fr": "Égorger" }, { "fr": "Utile" } ],
@@ -107,7 +120,7 @@
       "explain": "{ar|مُفِيدٌ} : utile."
     },
     {
-      "id": "medine-t2.q10.test#9",
+      "id": "medine-t2.q10.test#10",
       "type": "question",
       "prompt": { "fr": "Coche la bonne traduction de {ar|ذَبَحَ}." },
       "choices": [ { "fr": "Égorger" }, { "fr": "Utile" } ],
@@ -117,7 +130,7 @@
       "explain": "{ar|ذَبَحَ} : il a égorgé (égorger)."
     },
     {
-      "id": "medine-t2.q10.test#10",
+      "id": "medine-t2.q10.test#11",
       "type": "question",
       "prompt": { "fr": "Coche la bonne traduction de {ar|كَفَى}." },
       "choices": [ { "fr": "Laisser" }, { "fr": "Suffire" } ],
@@ -127,7 +140,7 @@
       "explain": "{ar|كَفَى} : il a suffi (suffire)."
     },
     {
-      "id": "medine-t2.q10.test#11",
+      "id": "medine-t2.q10.test#12",
       "type": "question",
       "prompt": { "fr": "Coche la bonne traduction de {ar|تَرَكَ}." },
       "choices": [ { "fr": "Laisser" }, { "fr": "Suffire" } ],
@@ -137,7 +150,7 @@
       "explain": "{ar|تَرَكَ} : il a laissé, il a délaissé (laisser)."
     },
     {
-      "id": "medine-t2.q10.test#12",
+      "id": "medine-t2.q10.test#13",
       "type": "question",
       "prompt": { "fr": "Coche la bonne traduction de {ar|جَزَى}." },
       "choices": [ { "fr": "Laisser" }, { "fr": "Récompenser" } ],
@@ -147,7 +160,7 @@
       "explain": "{ar|جَزَى} : il a récompensé (récompenser)."
     },
     {
-      "id": "medine-t2.q10.test#13",
+      "id": "medine-t2.q10.test#14",
       "type": "question",
       "prompt": { "fr": "Coche la bonne traduction de {ar|أَبَدًا}." },
       "choices": [ { "fr": "Jamais" }, { "fr": "Parfois" } ],
@@ -157,7 +170,7 @@
       "explain": "{ar|أَبَدًا} : jamais (avec une négation : {ar|لَنْ أَتْرُكَ الصَّلَاةَ أَبَدًا}, « je ne délaisserai jamais la prière »)."
     },
     {
-      "id": "medine-t2.q10.test#14",
+      "id": "medine-t2.q10.test#15",
       "type": "question",
       "prompt": { "fr": "Coche la bonne traduction de {ar|صَبَرَ}." },
       "choices": [ { "fr": "Patienter" }, { "fr": "Rechercher" } ],
@@ -167,7 +180,7 @@
       "explain": "{ar|صَبَرَ} : il a patienté (patienter)."
     },
     {
-      "id": "medine-t2.q10.test#15",
+      "id": "medine-t2.q10.test#16",
       "type": "question",
       "prompt": { "fr": "Coche la bonne traduction de {ar|حَرِيرٌ}." },
       "choices": [ { "fr": "Une différence" }, { "fr": "De la soie" } ],
@@ -177,7 +190,7 @@
       "explain": "{ar|حَرِيرٌ} : de la soie."
     },
     {
-      "id": "medine-t2.q10.test#16",
+      "id": "medine-t2.q10.test#17",
       "type": "question",
       "prompt": { "fr": "Coche la bonne traduction de {ar|فَرْقٌ}." },
       "choices": [ { "fr": "Une différence" }, { "fr": "De la soie" } ],
