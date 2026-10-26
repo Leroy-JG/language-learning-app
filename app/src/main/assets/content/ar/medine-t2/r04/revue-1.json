@@ -1,0 +1,123 @@
+{
+  "id": "medine-t2.r04.revue-1",
+  "type": "review",
+  "title": "Les cinq accusatifs",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t2.r04.revue-1#1",
+      "type": "tip",
+      "title": "Le plan du professeur : le nom à l'accusatif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans le plan du professeur, un nom est au nominatif ({ar|الرَّفْعُ}), à l'accusatif ({ar|النَّصْبُ}) ou au génitif ({ar|الْجَرُّ}). Cinq emplois mettent le nom à l'**accusatif** :"
+        },
+        {
+          "type": "table",
+          "header": ["Le mot à l'accusatif est…", "Exemple", "Le mot"],
+          "rows": [
+            ["un adverbe de lieu ou de temps ({ar|الظَّرْفُ})", "{ar|فَوْقَ الْمَكْتَبِ}", "{ar|فَوْقَ}"],
+            [
+              "le sujet de {ar|إِنَّ} et de ses sœurs ({ar|اِسْمُ إِنَّ})",
+              "{ar|إِنَّ زَيْدًا جَالِسٌ}",
+              "{ar|زَيْدًا}"
+            ],
+            [
+              "le prédicat de {ar|كَانَ} et de ses sœurs ({ar|خَبَرُ كَانَ})",
+              "{ar|لَيْسَ زَيْدٌ جَالِسًا}",
+              "{ar|جَالِسًا}"
+            ],
+            [
+              "le complément d'objet direct ({ar|الْمَفْعُولُ بِهِ})",
+              "{ar|ضَرَبَ زَيْدٌ يَاسِرًا}",
+              "{ar|يَاسِرًا}"
+            ],
+            ["la précision ({ar|التَّمْيِيزُ})", "{ar|كَمْ طَالِبًا فِي الْفَصْلِ؟}", "{ar|طَالِبًا}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Ces cinq emplois ne sont pas les seuls : la tradition range quinze catégories de mots parmi les accusatifs. Tu les as déjà tous rencontrés ; cette activité les remet côte à côte."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.r04.revue-1#2",
+      "type": "sort",
+      "categories": [
+        { "fr": "sujet d'une sœur de {ar|إِنَّ}" },
+        { "fr": "prédicat d'une sœur de {ar|كَانَ}" },
+        { "fr": "complément d'objet" }
+      ],
+      "cards": [
+        { "ar": "إِنَّ الْمُدَرِّسَ جَدِيدٌ", "category": 0 },
+        { "ar": "كَأَنَّ الْوَلَدَ كَبِيرٌ", "category": 0 },
+        { "ar": "كَانَ الْبَابُ مَفْتُوحًا", "category": 1 },
+        { "ar": "مَا زَالَ الْمَاءُ بَارِدًا", "category": 1 },
+        { "ar": "فَتَحَ الْوَلَدُ الْبَابَ", "category": 2 },
+        { "ar": "شَرِبَ الطَّالِبُ الْمَاءَ", "category": 2 }
+      ],
+      "instruction": "Pourquoi le mot à l'accusatif est-il à l'accusatif ?",
+      "explain": "{ar|الْمُدَرِّسَ} et {ar|الْوَلَدَ} suivent {ar|إِنَّ} et {ar|كَأَنَّ} ; {ar|مَفْتُوحًا} et {ar|بَارِدًا} sont les prédicats de {ar|كَانَ} et de {ar|مَا زَالَ} ; {ar|الْبَابَ} et {ar|الْمَاءَ} sont les compléments d'objet."
+    },
+    {
+      "id": "medine-t2.r04.revue-1#3",
+      "type": "spot",
+      "instruction": "Touche l'adverbe de lieu.",
+      "words": ["الْقَلَمُ", "تَحْتَ", "الْكِتَابِ."],
+      "answers": [1],
+      "fr": "Le stylo est sous le livre.",
+      "explain": "{ar|تَحْتَ} indique un lieu : c'est un adverbe, à l'accusatif. Le nom qui le suit, {ar|الْكِتَابِ}, est au génitif."
+    },
+    {
+      "id": "medine-t2.r04.revue-1#4",
+      "type": "question",
+      "prompt": { "fr": "Comment le professeur analyse-t-il {ar|الْمَاءَ} dans {ar|شَرِبَ الطَّالِبُ الْمَاءَ} ?" },
+      "choices": [ { "ar": "مَفْعُولٌ بِهِ مَنْصُوبٌ" }, { "ar": "خَبَرُ كَانَ مَنْصُوبٌ" }, { "ar": "تَمْيِيزٌ مَنْصُوبٌ" } ],
+      "answer": 0,
+      "explain": "{ar|الْمَاءَ} subit l'action du verbe {ar|شَرِبَ} : c'est le complément d'objet direct, à l'accusatif. Il n'y a ni {ar|كَانَ} ni nombre ni {ar|كَمْ}."
+    },
+    {
+      "id": "medine-t2.r04.revue-1#5",
+      "type": "true_false",
+      "statement": { "fr": "Le sujet de {ar|لَيْسَ} est à l'accusatif." },
+      "answer": false,
+      "explain": "Faux : avec {ar|لَيْسَ} et {ar|كَانَ}, c'est le prédicat qui passe à l'accusatif ({ar|جَالِسًا}) ; le sujet reste au nominatif."
+    },
+    {
+      "id": "medine-t2.r04.revue-1#6",
+      "type": "fill_gap",
+      "sentence": "{0} الْوَلَدَ كَبِيرٌ.",
+      "fr": "Comme si le garçon était grand.",
+      "gaps": [ { "answers": ["كَأَنَّ"] } ],
+      "options": ["كَأَنَّ", "كَانَ", "لَيْسَ"],
+      "explain": "Le sujet est à l'accusatif ({ar|الْوَلَدَ}) : c'est une sœur de {ar|إِنَّ}, ici {ar|كَأَنَّ}. Après {ar|كَانَ} ou {ar|لَيْسَ}, le sujet resterait au nominatif."
+    },
+    {
+      "id": "medine-t2.r04.revue-1#7",
+      "type": "order",
+      "fr": "Le directeur n'est pas assis.",
+      "answers": [["لَيْسَ", "الْمُدِيرُ", "جَالِسًا"], ["الْمُدِيرُ", "لَيْسَ", "جَالِسًا"]],
+      "punctuation": ".",
+      "explain": "Le sujet {ar|الْمُدِيرُ} reste au nominatif ; le prédicat {ar|جَالِسًا} est à l'accusatif."
+    },
+    {
+      "id": "medine-t2.r04.revue-1#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Combien d'étudiants y a-t-il dans la classe ?",
+      "answers": ["كَمْ طَالِبًا فِي الْفَصْلِ؟", "كَمْ طَالِبًا فِي هٰذَا الْفَصْلِ؟"],
+      "explain": "La précision après le {ar|كَمْ} de question est au singulier et à l'accusatif : {ar|طَالِبًا}."
+    },
+    {
+      "id": "medine-t2.r04.revue-1#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'espère que le garçon est content.",
+      "answers": ["لَعَلَّ الْوَلَدَ فَرِحٌ."],
+      "explain": "{ar|لَعَلَّ} met son sujet à l'accusatif ({ar|الْوَلَدَ}) ; le prédicat {ar|فَرِحٌ} reste au nominatif."
+    }
+  ]
+}

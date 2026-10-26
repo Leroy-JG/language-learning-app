@@ -1,0 +1,126 @@
+{
+  "id": "medine-t2.r04.revue-3",
+  "type": "review",
+  "title": "{ar|كَانَ}, {ar|لَيْسَ}, {ar|مَا زَالَ}",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t2.r04.revue-3#1",
+      "type": "tip",
+      "title": "Trois verbes, un même effet",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "{ar|كَانَ وَأَخَوَاتُهَا} sont des **verbes** qui entrent sur une phrase nominale. Chacun change son sens ; tous font la même chose aux cas : le sujet reste au **nominatif** ({ar|اِسْمُ كَانَ}), le prédicat passe à l'**accusatif** ({ar|خَبَرُ كَانَ}). C'est l'inverse de {ar|إِنَّ}."
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "Ce qu'il exprime", "Exemple"],
+          "rows": [
+            ["{ar|كَانَ}", "il met la phrase au passé", "{ar|كَانَ زَيْدٌ طَالِبًا} : Zayd était étudiant"],
+            ["{ar|لَيْسَ}", "il nie la phrase", "{ar|لَيْسَ زَيْدٌ طَالِبًا} : Zayd n'est pas étudiant"],
+            [
+              "{ar|مَا زَالَ}",
+              "il dit la continuité jusqu'à maintenant",
+              "{ar|مَا زَالَ زَيْدٌ طَالِبًا} : Zayd est encore étudiant"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le verbe {ar|زَالَ} s'emploie en général après une particule de négation : {ar|مَا زَالَ} au passé, {ar|لَا يَزَالُ} au présent. Malgré cette négation, le sens reste positif : « il est encore »."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.r04.revue-3#2",
+      "type": "sort",
+      "categories": [
+        { "fr": "c'était (le passé)" },
+        { "fr": "ce n'est pas (la négation)" },
+        { "fr": "c'est encore (la continuité)" }
+      ],
+      "cards": [
+        { "ar": "كَانَ الْمَاءُ بَارِدًا", "category": 0 },
+        { "ar": "كَانَتِ الْحَقِيبَةُ جَدِيدَةً", "category": 0 },
+        { "ar": "لَيْسَ الْمَسْجِدُ بَعِيدًا", "category": 1 },
+        { "ar": "لَيْسَ الدَّرْسُ صَعْبًا", "category": 1 },
+        { "ar": "مَا زَالَ الْبَابُ مَفْتُوحًا", "category": 2 },
+        { "ar": "مَا زَالَ الْمُدَرِّسُ جَالِسًا", "category": 2 }
+      ],
+      "instruction": "Que dit la phrase ?",
+      "explain": "{ar|كَانَ} met au passé, {ar|لَيْسَ} nie, {ar|مَا زَالَ} dit « encore »."
+    },
+    {
+      "id": "medine-t2.r04.revue-3#3",
+      "type": "spot",
+      "instruction": "Touche le prédicat de {ar|لَيْسَ} (le mot à l'accusatif).",
+      "words": ["لَيْسَ", "الْمُدِيرُ", "جَالِسًا."],
+      "answers": [2],
+      "fr": "Le directeur n'est pas assis.",
+      "explain": "{ar|جَالِسًا} est le prédicat : accusatif. {ar|الْمُدِيرُ} est le sujet : il reste au nominatif."
+    },
+    {
+      "id": "medine-t2.r04.revue-3#4",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|مَا زَالَ الْوَلَدُ فَرِحًا} ?" },
+      "choices": [
+        { "fr": "Le garçon est encore content" },
+        { "fr": "Le garçon n'est pas content" },
+        { "fr": "Le garçon était content" }
+      ],
+      "answer": 0,
+      "explain": "{ar|مَا زَالَ} exprime la continuité : « encore ». {ar|لَيْسَ} nierait ; {ar|كَانَ} mettrait la phrase au passé."
+    },
+    {
+      "id": "medine-t2.r04.revue-3#5",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|كَانَ الْمَاءُ بَارِدًا}, le prédicat {ar|بَارِدًا} reste au nominatif." },
+      "answer": false,
+      "explain": "Faux : après {ar|كَانَ}, le prédicat passe à l'accusatif ({ar|بَارِدًا}, tanwin fatha). C'est le sujet {ar|الْمَاءُ} qui reste au nominatif."
+    },
+    {
+      "id": "medine-t2.r04.revue-3#6",
+      "type": "fill_gap",
+      "sentence": "{0} الْمَاءُ بَارِدًا.",
+      "fr": "L'eau était froide.",
+      "gaps": [ { "answers": ["كَانَ"] } ],
+      "options": ["كَانَ", "كَأَنَّ", "لَعَلَّ"],
+      "explain": "Le sujet est au nominatif ({ar|الْمَاءُ}) et le prédicat à l'accusatif ({ar|بَارِدًا}) : c'est {ar|كَانَ}. Après {ar|كَأَنَّ} ou {ar|لَعَلَّ}, le sujet serait à l'accusatif."
+    },
+    {
+      "id": "medine-t2.r04.revue-3#7",
+      "type": "fill_gap",
+      "sentence": "{0} الْمَكْتَبَةُ مُغْلَقَةً.",
+      "fr": "La bibliothèque n'est pas fermée.",
+      "gaps": [ { "answers": ["لَيْسَتِ"] } ],
+      "options": ["لَيْسَتِ", "لَيْسَ"],
+      "explain": "{ar|الْمَكْتَبَةُ} est féminin : {ar|لَيْسَتِ}, avec une kasra devant {ar|الْ}."
+    },
+    {
+      "id": "medine-t2.r04.revue-3#8",
+      "type": "order",
+      "fr": "L'eau est encore froide.",
+      "answers": [["مَا", "زَالَ", "الْمَاءُ", "بَارِدًا"]],
+      "punctuation": ".",
+      "explain": "{ar|مَا زَالَ}, puis le sujet au nominatif {ar|الْمَاءُ}, puis le prédicat à l'accusatif {ar|بَارِدًا}."
+    },
+    {
+      "id": "medine-t2.r04.revue-3#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le cours n'est pas difficile.",
+      "answers": ["لَيْسَ الدَّرْسُ صَعْبًا.", "الدَّرْسُ لَيْسَ صَعْبًا."],
+      "explain": "Le sujet {ar|الدَّرْسُ} reste au nominatif ; le prédicat {ar|صَعْبًا} passe à l'accusatif."
+    },
+    {
+      "id": "medine-t2.r04.revue-3#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le directeur était assis.",
+      "answers": ["كَانَ الْمُدِيرُ جَالِسًا.", "الْمُدِيرُ كَانَ جَالِسًا."],
+      "explain": "{ar|كَانَ} met au passé ; le prédicat {ar|جَالِسًا} est à l'accusatif."
+    }
+  ]
+}

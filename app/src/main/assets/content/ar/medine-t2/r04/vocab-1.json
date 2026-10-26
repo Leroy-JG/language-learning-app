@@ -1,0 +1,89 @@
+{
+  "id": "medine-t2.r04.vocab-1",
+  "type": "vocabulary",
+  "title": "Le jour de la fête",
+  "icon": "speech",
+  "screens": [
+    { "id": "medine-t2.r04.vocab-1#1", "type": "present", "item": "w:saqim" },
+    { "id": "medine-t2.r04.vocab-1#2", "type": "present", "item": "w:hinaidhin" },
+    {
+      "id": "medine-t2.r04.vocab-1#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:saqim",
+      "distractors": ["w:hinaidhin", "w:jadid"],
+      "explain": "{ar|سَقِيمٌ} : souffrant. {ar|حِينَئِذٍ} : alors ; {ar|جَدِيدٌ} : nouveau."
+    },
+    { "id": "medine-t2.r04.vocab-1#4", "type": "present", "item": "w:fas" },
+    { "id": "medine-t2.r04.vocab-1#5", "type": "present", "item": "w:unuq" },
+    {
+      "id": "medine-t2.r04.vocab-1#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:saqim", "w:hinaidhin", "w:fas", "w:unuq"]
+    },
+    { "id": "medine-t2.r04.vocab-1#7", "type": "present", "item": "w:nataqa" },
+    { "id": "medine-t2.r04.vocab-1#8", "type": "present", "item": "w:allaqa" },
+    {
+      "id": "medine-t2.r04.vocab-1#9",
+      "type": "tip",
+      "title": "Le passé et le présent",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Sens", "Passé", "Présent"],
+          "rows": [
+            ["pouvoir parler (articuler des mots)", "{ar|نَطَقَ}", "{ar|يَنْطِقُ}"],
+            ["accrocher", "{ar|عَلَّقَ}", "{ar|يُعَلِّقُ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Les idoles du texte {ar|لَا تَنْطِقُ} : le verbe est au féminin singulier, comme pour tout pluriel de choses."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.r04.vocab-1#10",
+      "type": "sort",
+      "categories": [ { "fr": "le passé" }, { "fr": "le présent" } ],
+      "cards": [
+        { "ar": "نَطَقَ", "category": 0 },
+        { "ar": "عَلَّقَ", "category": 0 },
+        { "ar": "جَلَسَ", "category": 0 },
+        { "ar": "يَنْطِقُ", "category": 1 },
+        { "ar": "يُعَلِّقُ", "category": 1 },
+        { "ar": "يَجْلِسُ", "category": 1 }
+      ],
+      "instruction": "Passé ou présent ?",
+      "explain": "Les passés (3ᵉ personne du masculin) se terminent par une fatha ; les présents commencent par {ar|يَ} ou {ar|يُ}."
+    },
+    {
+      "id": "medine-t2.r04.vocab-1#11",
+      "type": "fill_gap",
+      "sentence": "الْأَصْنَامُ لَا {0}.",
+      "fr": "Les idoles ne parlent pas.",
+      "gaps": [ { "answers": ["تَنْطِقُ"] } ],
+      "options": ["تَنْطِقُ", "تَنْطِقُونَ", "أَنْطِقُ"],
+      "explain": "{ar|الْأَصْنَامُ} est un pluriel de choses : le verbe est au féminin singulier, {ar|تَنْطِقُ}. {ar|تَنْطِقُونَ} serait « vous parlez » ; {ar|أَنْطِقُ}, « je parle »."
+    },
+    {
+      "id": "medine-t2.r04.vocab-1#12",
+      "type": "order",
+      "fr": "Alors Ibrāhīm a pris la hache.",
+      "answers": [["حِينَئِذٍ", "أَخَذَ", "إِبْرَاهِيمُ", "الْفَأْسَ"], ["حِينَئِذٍ", "إِبْرَاهِيمُ", "أَخَذَ", "الْفَأْسَ"]],
+      "punctuation": ".",
+      "explain": "{ar|حِينَئِذٍ} ouvre la phrase ; le complément d'objet {ar|الْفَأْسَ} est à l'accusatif."
+    },
+    { "id": "medine-t2.r04.vocab-1#13", "type": "build", "item": "w:fas", "extra": ["ؤ"] },
+    {
+      "id": "medine-t2.r04.vocab-1#14",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'homme a accroché la hache à son cou.",
+      "answers": ["عَلَّقَ الرَّجُلُ الْفَأْسَ فِي عُنُقِهِ.", "الرَّجُلُ عَلَّقَ الْفَأْسَ فِي عُنُقِهِ."],
+      "explain": "{ar|عُنُقِهِ} : {ar|عُنُقٌ} + {ar|هِ} (« son »), au génitif après {ar|فِي}."
+    }
+  ]
+}

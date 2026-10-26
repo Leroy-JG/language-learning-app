@@ -1,0 +1,104 @@
+{
+  "id": "medine-t2.r04.vocab-4",
+  "type": "vocabulary",
+  "title": "La nuit, l'aube, les nuages",
+  "icon": "moon",
+  "screens": [
+    { "id": "medine-t2.r04.vocab-4#1", "type": "present", "item": "p:dhata-laylatin" },
+    { "id": "medine-t2.r04.vocab-4#2", "type": "present", "item": "w:layl" },
+    {
+      "id": "medine-t2.r04.vocab-4#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:layl",
+      "distractors": ["w:qamar", "w:shams"],
+      "explain": "{ar|اللَّيْلُ} : la nuit. {ar|قَمَرٌ} : une lune ; {ar|شَمْسٌ} : un soleil."
+    },
+    { "id": "medine-t2.r04.vocab-4#4", "type": "present", "item": "w:subh" },
+    { "id": "medine-t2.r04.vocab-4#5", "type": "present", "item": "w:ghaym" },
+    {
+      "id": "medine-t2.r04.vocab-4#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["p:dhata-laylatin", "w:layl", "w:subh", "w:ghaym"]
+    },
+    {
+      "id": "medine-t2.r04.vocab-4#7",
+      "type": "tip",
+      "title": "Une nuit, la nuit",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Mot", "Sens", "À retenir"],
+          "rows": [
+            ["{ar|لَيْلَةٌ}", "une nuit", "une nuit précise, qu'on peut compter"],
+            ["{ar|اللَّيْلُ}", "la nuit", "la nuit en général, par opposition au jour"],
+            [
+              "{ar|ذَاتَ لَيْلَةٍ}",
+              "une certaine nuit",
+              "{ar|ذَاتَ} est à l'accusatif : un adverbe de temps, suivi d'un nom au génitif"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|الْغَيْمُ} est un nom collectif : on parle des nuages en général. Son pluriel est {ar|غُيُومٌ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.r04.vocab-4#8",
+      "type": "fill_gap",
+      "sentence": "نَامَ الْوَلَدُ فِي {0}.",
+      "fr": "Le garçon a dormi la nuit.",
+      "gaps": [ { "answers": ["اللَّيْلِ"] } ],
+      "options": ["اللَّيْلِ", "الصُّبْحِ", "الْغَيْمِ"],
+      "explain": "Le garçon dort {ar|فِي اللَّيْلِ} : « la nuit ». {ar|الصُّبْحُ} est l'aube ; {ar|الْغَيْمُ} désigne les nuages."
+    },
+    {
+      "id": "medine-t2.r04.vocab-4#9",
+      "type": "fill_gap",
+      "sentence": "الْغَيْمُ {0} الْيَوْمَ.",
+      "fr": "Il y a beaucoup de nuages aujourd'hui.",
+      "gaps": [ { "answers": ["كَثِيرٌ"] } ],
+      "options": ["كَثِيرٌ", "جَدِيدٌ", "مَفْتُوحٌ"],
+      "explain": "{ar|الْغَيْمُ كَثِيرٌ} : « les nuages sont nombreux ». {ar|جَدِيدٌ} (neuf) et {ar|مَفْتُوحٌ} (ouvert) ne conviennent pas."
+    },
+    {
+      "id": "medine-t2.r04.vocab-4#10",
+      "type": "sort",
+      "categories": [ { "fr": "la nuit" }, { "fr": "le jour" } ],
+      "cards": [
+        { "ar": "اللَّيْلُ", "category": 0 },
+        { "ar": "لَيْلَةٌ", "category": 0 },
+        { "ar": "ذَاتَ لَيْلَةٍ", "category": 0 },
+        { "ar": "الصُّبْحُ", "category": 1 },
+        { "ar": "الظُّهْرُ", "category": 1 },
+        { "ar": "الْعَصْرُ", "category": 1 }
+      ],
+      "instruction": "La nuit ou le jour ?",
+      "explain": "{ar|اللَّيْلُ} et {ar|لَيْلَةٌ} sont la nuit ; l'aube ({ar|الصُّبْحُ}), le midi ({ar|الظُّهْرُ}) et l'après-midi ({ar|الْعَصْرُ}) sont des moments du jour."
+    },
+    {
+      "id": "medine-t2.r04.vocab-4#11",
+      "type": "order",
+      "fr": "Une certaine nuit, le garçon a dormi tôt.",
+      "answers": [
+        ["ذَاتَ", "لَيْلَةٍ", "نَامَ", "الْوَلَدُ", "مُبَكِّرًا"],
+        ["ذَاتَ", "لَيْلَةٍ", "الْوَلَدُ", "نَامَ", "مُبَكِّرًا"]
+      ],
+      "punctuation": ".",
+      "explain": "{ar|ذَاتَ لَيْلَةٍ} ouvre la phrase ; puis le verbe et son sujet, puis {ar|مُبَكِّرًا} (« tôt »)."
+    },
+    { "id": "medine-t2.r04.vocab-4#12", "type": "build", "item": "w:ghaym", "extra": ["ع"] },
+    {
+      "id": "medine-t2.r04.vocab-4#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "La nuit est froide.",
+      "answers": ["اللَّيْلُ بَارِدٌ."],
+      "explain": "{ar|اللَّيْلُ} est le sujet ; {ar|بَارِدٌ} est le prédicat, au nominatif."
+    }
+  ]
+}

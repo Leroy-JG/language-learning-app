@@ -1,0 +1,122 @@
+{
+  "id": "medine-t2.r04.vocab-3",
+  "type": "vocabulary",
+  "title": "Dieu, pouvoir, raisonner",
+  "icon": "speech",
+  "screens": [
+    { "id": "medine-t2.r04.vocab-3#1", "type": "present", "item": "w:ilah" },
+    { "id": "medine-t2.r04.vocab-3#2", "type": "present", "item": "w:bal" },
+    {
+      "id": "medine-t2.r04.vocab-3#3",
+      "type": "tip",
+      "title": "{ar|بَلْ} ou {ar|بَلَى} ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Deux petits mots qui se ressemblent et qui ne veulent pas dire la même chose :"
+        },
+        {
+          "type": "table",
+          "header": ["Mot", "Sens", "Exemple"],
+          "rows": [
+            [
+              "{ar|بَلْ}",
+              "« non, mais plutôt » : elle corrige ce qu'on vient de dire",
+              "{ar|لَيْسَ هٰذَا قَلَمًا، بَلْ هٰذَا مِفْتَاحٌ} : ce n'est pas un stylo, mais plutôt une clé"
+            ],
+            [
+              "{ar|بَلَى}",
+              "« mais si ! » : elle répond à une phrase négative en la contredisant",
+              "{ar|أَلَيْسَ كَذٰلِكَ؟} — {ar|بَلَى} : n'est-ce pas ainsi ? — mais si !"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.r04.vocab-3#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:ilah",
+      "distractors": ["w:rabb", "w:fas"],
+      "explain": "{ar|إِلَهٌ} : un dieu, une divinité. {ar|رَبٌّ} : un seigneur ; {ar|فَأْسٌ} : une hache."
+    },
+    { "id": "medine-t2.r04.vocab-3#5", "type": "present", "item": "w:qadara" },
+    { "id": "medine-t2.r04.vocab-3#6", "type": "present", "item": "w:taharraka" },
+    { "id": "medine-t2.r04.vocab-3#7", "type": "present", "item": "w:aqala" },
+    {
+      "id": "medine-t2.r04.vocab-3#8",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:ilah", "w:qadara", "w:taharraka", "w:aqala"]
+    },
+    {
+      "id": "medine-t2.r04.vocab-3#9",
+      "type": "tip",
+      "title": "Trois verbes au présent",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Sens", "Passé", "Présent"],
+          "rows": [
+            ["pouvoir", "{ar|قَدَرَ}", "{ar|يَقْدِرُ}"],
+            ["bouger", "{ar|تَحَرَّكَ}", "{ar|يَتَحَرَّكُ}"],
+            ["raisonner", "{ar|عَقَلَ}", "{ar|يَعْقِلُ}"]
+          ]
+        },
+        {
+          "type": "example",
+          "ar": "لَا يَقْدِرُ الْمَرِيضُ أَنْ يَمْشِيَ.",
+          "fr": "Le malade ne peut pas marcher."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Après {ar|قَدَرَ}, on met {ar|أَنْ} puis le présent à l'accusatif : {ar|أَنْ يَمْشِيَ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.r04.vocab-3#10",
+      "type": "fill_gap",
+      "sentence": "لَيْسَ هٰذَا كِتَابًا {0} هٰذَا دَفْتَرٌ.",
+      "fr": "Ce n'est pas un livre, mais plutôt un cahier.",
+      "gaps": [ { "answers": ["بَلْ"] } ],
+      "options": ["بَلْ", "بَلَى", "أَمْ"],
+      "explain": "{ar|بَلْ} corrige la première phrase. {ar|بَلَى} répondrait à une question négative ; {ar|أَمْ} (« ou ») s'emploie dans une question."
+    },
+    {
+      "id": "medine-t2.r04.vocab-3#11",
+      "type": "fill_gap",
+      "sentence": "لَا {0} الْمَرِيضُ أَنْ يَمْشِيَ.",
+      "fr": "Le malade ne peut pas marcher.",
+      "gaps": [ { "answers": ["يَقْدِرُ"] } ],
+      "options": ["يَقْدِرُ", "يَتَحَرَّكُ", "يَعْقِلُ"],
+      "explain": "Seul {ar|قَدَرَ} (« pouvoir ») se construit avec {ar|أَنْ} + le présent : {ar|لَا يَقْدِرُ أَنْ يَمْشِيَ}."
+    },
+    {
+      "id": "medine-t2.r04.vocab-3#12",
+      "type": "order",
+      "fr": "La voiture ne bouge pas.",
+      "answers": [["السَّيَّارَةُ", "لَا", "تَتَحَرَّكُ"]],
+      "punctuation": ".",
+      "explain": "{ar|السَّيَّارَةُ} est féminin singulier : {ar|تَتَحَرَّكُ}."
+    },
+    {
+      "id": "medine-t2.r04.vocab-3#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le malade ne peut pas marcher.",
+      "answers": ["لَا يَقْدِرُ الْمَرِيضُ أَنْ يَمْشِيَ.", "الْمَرِيضُ لَا يَقْدِرُ أَنْ يَمْشِيَ."],
+      "explain": "{ar|يَقْدِرُ} + {ar|أَنْ} + {ar|يَمْشِيَ} (le présent à l'accusatif)."
+    },
+    {
+      "id": "medine-t2.r04.vocab-3#14",
+      "type": "typing",
+      "ask": "audio",
+      "fr": "Ne raisonnes-tu pas, garçon ?",
+      "answers": ["أَلَا تَعْقِلُ يَا وَلَدُ؟"],
+      "explain": "{ar|يَا وَلَدُ} : l'interpellation, avec la damma, sans tanwin."
+    }
+  ]
+}
