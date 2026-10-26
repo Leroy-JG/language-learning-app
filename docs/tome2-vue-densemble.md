@@ -366,3 +366,10 @@ Le cours 31 (un seul PDF de 17 pages, **dernier cours du tome 2**) est publié :
 Le chapitre les réunit : `grammar-1` à `grammar-5`, `vocab-1` et `vocab-2` (7 éléments nouveaux), `dialogue-1`, `practice-1` à `practice-4`, `quiz`.
 
 **Numérotation affichée** : le cours 31 est le chapitre 30 (dossier `l31`, `number` 30). Il n'y a pas de cours 32 : la suite du tome 2 est celle des révisions et de l'examen final (voir `docs/roadmap.md`).
+
+## 37. Avancement : le chapitre 31, semaine de révision 2 (`medine-t2.r03`)
+
+La semaine de révision 2 (deux PDF : 38 et 31 pages) est publiée : `docs/sources-t2-revision-3.md`. La première semaine reprend `إِعْرَابُ الْفِعْلِ الْمُضَارِعِ` (déjà enseigné aux chapitres 11 à 13, en `r01` et `r02`) et ajoute **deux exercices de conjugaison** (`كَتَبَ`, `دَرَسَ`, `ذَهَبَ` à tous les pronoms ; cinq verbes à finale défectueuse) ; la seconde reprend `النَّوَاصِبُ` et `الْجَوَازِمُ` (`l15`, `l17`, `l19`, `l21`) et donne le **texte du livre** « Qui a brisé les idoles ? » (histoire d'Ibrāhīm et de son père Āzar, extrait de `قِصَصُ النَّبِيِّينَ`).
+Le chapitre les réunit (dossier `r03`, `number` 31, **sans `label`** : il a quatorze éléments nouveaux et un texte) : `revue-1` à `revue-7` (rappels sans carte), `practice-1` et `practice-2` (les deux exercices), `vocab-1` à `vocab-3`, `dialogue-1` à `dialogue-3`, `quiz`. **`كَانَ` + présent (l'imparfait) reste « pas encore enseigné »** : il est cité en aperçu dans `dialogue-1`, rien n'est exigé.
+
+**Numérotation affichée** : le chapitre `r03` est le chapitre 31 ; la suite du tome 2 est celle des autres semaines de révision (`الظُّرُوفُ`, `التَّمْيِيزُ`, les nombres, les noms et les compléments) et de l'examen final.

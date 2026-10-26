@@ -1,0 +1,124 @@
+{
+  "id": "medine-t2.r03.revue-5",
+  "type": "review",
+  "title": "Les particules de l'accusatif",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t2.r03.revue-5#1",
+      "type": "tip",
+      "title": "Qui met le présent à l'accusatif ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le présent est au nominatif par défaut. Les particules qui le mettent à l'accusatif s'appellent {ar|النَّوَاصِبُ}, « celles qui rendent {ar|مَنْصُوبٌ} ». Le professeur en montre trois ici (il en existe d'autres). Elles font deux choses : elles mettent le verbe à l'accusatif, et elles changent ou nuancent son sens."
+        },
+        {
+          "type": "table",
+          "header": ["Particule", "Son sens", "Exemple du professeur"],
+          "rows": [
+            [
+              "{ar|أَنْ}",
+              "« que » : le verbe prend le sens d'un nom d'action",
+              "{ar|أُرِيدُ أَنْ أَذْهَبَ} = {ar|أُرِيدُ الذَّهَابَ}"
+            ],
+            [
+              "{ar|لِ} ({ar|لَامُ التَّعْلِيلِ})",
+              "le but : « pour », « afin de »",
+              "{ar|دَخَلْتُ الْمَطْعَمَ لِآكُلَ}"
+            ],
+            ["{ar|لَنْ}", "la négation du futur", "{ar|لَنْ أَتْرُكَ الصَّلَاةَ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Le {ar|لِ} du but répond à la question {ar|لِمَ؟} (« pourquoi ? »). La particule {ar|أَنْ} peut, dans certains cas, ne pas être écrite : ce n'est qu'un aperçu, rien n'est demandé là-dessus."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.r03.revue-5#2",
+      "type": "sort",
+      "categories": [ { "ar": "أَنْ" }, { "ar": "لِ" }, { "ar": "لَنْ" } ],
+      "cards": [
+        { "ar": "أُرِيدُ أَنْ أَدْرُسَ", "category": 0 },
+        { "ar": "خَرَجْتُ لِأَشْرَبَ", "category": 1 },
+        { "ar": "لَنْ أَشْرَبَ", "category": 2 },
+        { "ar": "يُرِيدُ أَنْ يَذْهَبَ", "category": 0 },
+        { "ar": "ذَهَبَ لِيَدْرُسَ", "category": 1 },
+        { "ar": "لَنْ يَذْهَبَ", "category": 2 }
+      ],
+      "instruction": "Quelle particule met le verbe à l'accusatif ?",
+      "explain": "{ar|أَنْ} suit un verbe comme {ar|أُرِيدُ} ; {ar|لِ} donne le but ({ar|خَرَجْتُ لِأَشْرَبَ} : « je suis sorti pour boire ») ; {ar|لَنْ} nie le futur."
+    },
+    {
+      "id": "medine-t2.r03.revue-5#3",
+      "type": "question",
+      "prompt": { "fr": "À quelle question répond {ar|لِأَشْرَبَ} dans {ar|خَرَجْتُ لِأَشْرَبَ} ?" },
+      "choices": [ { "ar": "لِمَ؟" }, { "ar": "مَنْ؟" }, { "ar": "أَيْنَ؟" } ],
+      "answer": 0,
+      "explain": "{ar|لِمَ؟} : « pourquoi ? ». Le {ar|لِ} du but donne la raison, le but de la sortie."
+    },
+    {
+      "id": "medine-t2.r03.revue-5#4",
+      "type": "true_false",
+      "statement": { "fr": "Après {ar|لَنْ}, le verbe se met à l'accusatif, comme après {ar|أَنْ}." },
+      "answer": true,
+      "explain": "Vrai : {ar|أَنْ}, {ar|لِ} du but et {ar|لَنْ} sont les trois particules de l'accusatif vues dans ce cours (il en existe d'autres)."
+    },
+    {
+      "id": "medine-t2.r03.revue-5#5",
+      "type": "question",
+      "prompt": { "fr": "Comment le professeur analyse-t-il {ar|يَكْتُبَ} dans {ar|لَنْ يَكْتُبَ زَيْدٌ} ?" },
+      "choices": [
+        { "ar": "فِعْلٌ مُضَارِعٌ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ" },
+        { "ar": "فِعْلٌ مُضَارِعٌ مَجْزُومٌ وَعَلَامَةُ جَزْمِهِ السُّكُونُ" },
+        { "ar": "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ" }
+      ],
+      "answer": 0,
+      "explain": "Après {ar|لَنْ}, le verbe est à l'accusatif ({ar|مَنْصُوبٌ}). Sa marque : la fatha."
+    },
+    {
+      "id": "medine-t2.r03.revue-5#6",
+      "type": "fill_gap",
+      "sentence": "أُرِيدُ أَنْ {0} فِي الْمَسْجِدِ.",
+      "fr": "Je veux m'asseoir dans la mosquée.",
+      "gaps": [ { "answers": ["أَجْلِسَ"] } ],
+      "options": ["أَجْلِسَ", "تَجْلِسِي", "يَجْلِسُوا"],
+      "explain": "« Je veux » : le sujet est {ar|أَنَا}, donc {ar|أَجْلِسُ}. Après {ar|أَنْ} : la fatha, {ar|أَجْلِسَ}."
+    },
+    {
+      "id": "medine-t2.r03.revue-5#7",
+      "type": "spot",
+      "instruction": "Touche le verbe qui est à l'accusatif.",
+      "words": ["أَنْتُمْ", "لَنْ", "تَكْتُبُوا", "وَهُمْ", "يَكْتُبُونَ"],
+      "answers": [2],
+      "fr": "Vous n'écrirez pas, et eux écrivent.",
+      "explain": "{ar|تَكْتُبُوا} suit {ar|لَنْ} : son {ar|ن} est tombé. {ar|يَكْتُبُونَ} est au nominatif : son {ar|ن} reste."
+    },
+    {
+      "id": "medine-t2.r03.revue-5#8",
+      "type": "order",
+      "fr": "Je suis entré au restaurant pour manger.",
+      "answers": [["دَخَلْتُ", "الْمَطْعَمَ", "لِآكُلَ"]],
+      "punctuation": ".",
+      "explain": "Le {ar|لِ} du but se colle au verbe : {ar|لِآكُلَ} ({ar|لِ} + {ar|أَأْكُلَ}, avec la madda). Le verbe est à l'accusatif."
+    },
+    {
+      "id": "medine-t2.r03.revue-5#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je ne mangerai pas.",
+      "answers": ["لَنْ آكُلَ.", "أَنَا لَنْ آكُلَ."],
+      "explain": "{ar|لَنْ} + {ar|آكُلُ} à la fatha : {ar|لَنْ آكُلَ}."
+    },
+    {
+      "id": "medine-t2.r03.revue-5#10",
+      "type": "typing",
+      "ask": "audio",
+      "fr": "Je suis sorti pour boire.",
+      "answers": ["خَرَجْتُ لِأَشْرَبَ.", "أَنَا خَرَجْتُ لِأَشْرَبَ."],
+      "explain": "Le {ar|لِ} du but + le verbe à l'accusatif : {ar|لِأَشْرَبَ}."
+    }
+  ]
+}

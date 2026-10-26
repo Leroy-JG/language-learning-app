@@ -1,0 +1,100 @@
+{
+  "id": "medine-t2.r03.revue-1",
+  "type": "review",
+  "title": "Variable ou invariable ?",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t2.r03.revue-1#1",
+      "type": "tip",
+      "title": "Un mot qui change, un mot qui ne change pas",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un mot est **variable** ({ar|مُعْرَبٌ}) quand sa dernière voyelle change selon son rôle dans la phrase : c'est {ar|الْإِعْرَابُ}. Il est **invariable** ({ar|مَبْنِيٌّ}) quand sa fin ne change jamais, quel que soit son rôle : c'est {ar|الْبِنَاءُ}."
+        },
+        {
+          "type": "table",
+          "header": ["Rôle du mot", "Mot variable", "Mot invariable"],
+          "rows": [
+            ["sujet de la phrase nominale", "{ar|زَيْدٌ طَالِبٌ}", "{ar|هٰذَا طَالِبٌ}"],
+            ["sujet du verbe", "{ar|جَاءَ زَيْدٌ}", "{ar|جَاءَ هٰذَا}"],
+            ["complément d'objet", "{ar|ضَرَبَ يَاسِرٌ زَيْدًا}", "{ar|ضَرَبَ يَاسِرٌ هٰذَا}"],
+            ["après une préposition", "{ar|سَلَّمَ يَاسِرٌ عَلَى زَيْدٍ}", "{ar|سَلَّمَ يَاسِرٌ عَلَى هٰذَا}"]
+          ]
+        },
+        { "type": "paragraph", "text": "Pour le verbe, le professeur résume tout sur un seul schéma :" },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Variable ou invariable ?"],
+          "rows": [
+            ["le passé : {ar|كَتَبَ}", "invariable ({ar|مَبْنِيٌّ})"],
+            ["l'impératif : {ar|اُكْتُبْ}", "invariable ({ar|مَبْنِيٌّ})"],
+            ["le présent : {ar|يَكْتُبُ}, {ar|يَكْتُبُونَ}", "variable ({ar|مُعْرَبٌ})"],
+            ["le présent avec le {ar|نَ} des femmes : {ar|يَكْتُبْنَ}", "invariable ({ar|مَبْنِيٌّ})"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Le présent est variable partout, sauf avec le {ar|نَ} des femmes ({ar|نُونُ النِّسْوَةِ}, {ar|يَكْتُبْنَ}) et avec le nūn d'insistance ({ar|نُونُ التَّوْكِيدِ}, {ar|يَكْتُبَنَّ}) : alors il ne change plus."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.r03.revue-1#2",
+      "type": "sort",
+      "categories": [ { "fr": "invariable" }, { "fr": "variable" } ],
+      "cards": [
+        { "ar": "جَلَسَ", "category": 0 },
+        { "ar": "يَجْلِسُونَ", "category": 1 },
+        { "ar": "اِفْتَحْ", "category": 0 },
+        { "ar": "الطَّالِبُ", "category": 1 },
+        { "ar": "هٰذَا", "category": 0 },
+        { "ar": "تَفْتَحْنَ", "category": 0 }
+      ],
+      "instruction": "Variable ou invariable ?",
+      "explain": "Le passé ({ar|جَلَسَ}), l'impératif ({ar|اِفْتَحْ}), {ar|هٰذَا} et le présent avec le {ar|نَ} des femmes ({ar|تَفْتَحْنَ}) ne changent jamais. Le présent {ar|يَجْلِسُونَ} et le nom {ar|الطَّالِبُ} changent selon leur rôle."
+    },
+    {
+      "id": "medine-t2.r03.revue-1#3",
+      "type": "true_false",
+      "statement": { "fr": "Le verbe au passé change sa dernière voyelle selon son rôle dans la phrase." },
+      "answer": false,
+      "explain": "Faux : le passé est invariable ({ar|مَبْنِيٌّ}). Seul le présent est variable (sauf avec le {ar|نَ} des femmes)."
+    },
+    {
+      "id": "medine-t2.r03.revue-1#4",
+      "type": "spot",
+      "instruction": "Touche le verbe qui ne change jamais.",
+      "words": ["الطَّالِبَاتُ", "يَكْتُبْنَ", "وَالطُّلَّابُ", "يَكْتُبُونَ"],
+      "answers": [1],
+      "fr": "Les étudiantes écrivent, et les étudiants écrivent.",
+      "explain": "{ar|يَكْتُبْنَ} se termine par le {ar|نَ} des femmes : il est invariable. {ar|يَكْتُبُونَ} est variable : son {ar|ن} tombe après {ar|لَنْ} ou {ar|لَمْ}."
+    },
+    {
+      "id": "medine-t2.r03.revue-1#5",
+      "type": "question",
+      "prompt": { "fr": "Comment appelle-t-on un verbe dont la fin ne change jamais ?" },
+      "choices": [ { "ar": "مَبْنِيٌّ" }, { "ar": "مُعْرَبٌ" }, { "ar": "مَجْزُومٌ" } ],
+      "answer": 0,
+      "explain": "{ar|مَبْنِيٌّ} : invariable. {ar|مُعْرَبٌ} : variable. {ar|مَجْزُومٌ} : au jussif, un des trois états du présent."
+    },
+    {
+      "id": "medine-t2.r03.revue-1#6",
+      "type": "fill_gap",
+      "sentence": "الطَّالِبَاتُ لَمْ {0} وَالطُّلَّابُ لَمْ {1}.",
+      "fr": "Les étudiantes n'ont pas étudié et les étudiants n'ont pas étudié.",
+      "gaps": [ { "answers": ["يَدْرُسْنَ"] }, { "answers": ["يَدْرُسُوا"] } ],
+      "options": ["يَدْرُسْنَ", "يَدْرُسُوا", "يَدْرُسُونَ"],
+      "explain": "Le {ar|نَ} des femmes ne tombe pas : {ar|يَدْرُسْنَ}. Le {ar|ن} de {ar|يَدْرُسُونَ} tombe après {ar|لَمْ} : {ar|يَدْرُسُوا}."
+    },
+    {
+      "id": "medine-t2.r03.revue-1#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les étudiantes n'ont pas écrit.",
+      "answers": ["الطَّالِبَاتُ لَمْ يَكْتُبْنَ.", "هُنَّ لَمْ يَكْتُبْنَ.", "لَمْ يَكْتُبْنَ."],
+      "explain": "{ar|لَمْ} + {ar|يَكْتُبْنَ} : le verbe est invariable, rien ne tombe."
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "id": "medine-t2.r03.practice-2",
+  "type": "review",
+  "title": "Conjuguer les verbes défectueux",
+  "icon": "notebook",
+  "screens": [
+    {
+      "id": "medine-t2.r03.practice-2#1",
+      "type": "tip",
+      "title": "La consigne du professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur demande de conjuguer cinq verbes à finale défectueuse à trois états. Le modèle : {ar|زَيْدٌ يَسْعَى} (nominatif), {ar|يَسْعَى} (accusatif), {ar|يَسْعَ} (jussif). Voici les cinq verbes de l'exercice."
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "{ar|الرَّفْعُ}", "{ar|النَّصْبُ} (après {ar|لَنْ})", "{ar|الْجَزْمُ} (après {ar|لَمْ})"],
+          "rows": [
+            ["{ar|يَدْعُو}", "{ar|زَيْدٌ يَدْعُو}", "{ar|لَنْ يَدْعُوَ}", "{ar|لَمْ يَدْعُ}"],
+            ["{ar|يَقْضِي}", "{ar|زَيْدٌ يَقْضِي}", "{ar|لَنْ يَقْضِيَ}", "{ar|لَمْ يَقْضِ}"],
+            ["{ar|يَنْهَى}", "{ar|زَيْدٌ يَنْهَى}", "{ar|لَنْ يَنْهَى}", "{ar|لَمْ يَنْهَ}"],
+            ["{ar|يَمْشِي}", "{ar|زَيْدٌ يَمْشِي}", "{ar|لَنْ يَمْشِيَ}", "{ar|لَمْ يَمْشِ}"],
+            ["{ar|يَتْلُو}", "{ar|زَيْدٌ يَتْلُو}", "{ar|لَنْ يَتْلُوَ}", "{ar|لَمْ يَتْلُ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "La fatha de l'accusatif se voit sur le {ar|و} et sur le {ar|ي} ({ar|لَنْ يَدْعُوَ}, {ar|لَنْ يَمْشِيَ}), jamais sur le {ar|ى} ({ar|لَنْ يَنْهَى}). Au jussif, la lettre finale tombe."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.r03.practice-2#2",
+      "type": "sort",
+      "categories": [ { "ar": "و" }, { "ar": "ي" }, { "ar": "ى" } ],
+      "cards": [
+        { "ar": "يَنْهَى", "category": 2 },
+        { "ar": "يَتْلُو", "category": 0 },
+        { "ar": "يَقْضِي", "category": 1 },
+        { "ar": "يَدْعُو", "category": 0 },
+        { "ar": "يَمْشِي", "category": 1 },
+        { "ar": "يَسْعَى", "category": 2 }
+      ],
+      "instruction": "Quelle est la lettre finale du verbe ?",
+      "explain": "{ar|يَتْلُو} et {ar|يَدْعُو} finissent par {ar|و} ; {ar|يَقْضِي} et {ar|يَمْشِي} par {ar|ي} ; {ar|يَنْهَى} et {ar|يَسْعَى} par {ar|ى}."
+    },
+    {
+      "id": "medine-t2.r03.practice-2#3",
+      "type": "sort",
+      "categories": [ { "ar": "الرَّفْعُ" }, { "ar": "النَّصْبُ" }, { "ar": "الْجَزْمُ" } ],
+      "cards": [
+        { "ar": "لَنْ يَنْهَى", "category": 1 },
+        { "ar": "لَمْ يَنْهَ", "category": 2 },
+        { "ar": "زَيْدٌ يَنْهَى", "category": 0 },
+        { "ar": "لَمْ يَتْلُ", "category": 2 },
+        { "ar": "لَنْ يَتْلُوَ", "category": 1 },
+        { "ar": "زَيْدٌ يَتْلُو", "category": 0 }
+      ],
+      "instruction": "Quel est l'état du verbe ?",
+      "explain": "Sans particule : {ar|الرَّفْعُ}. Après {ar|لَنْ} : {ar|النَّصْبُ}. Après {ar|لَمْ} : {ar|الْجَزْمُ}, la lettre finale tombe."
+    },
+    {
+      "id": "medine-t2.r03.practice-2#4",
+      "type": "fill_gap",
+      "sentence": "زَيْدٌ لَنْ {0} الْقُرْآنَ.",
+      "fr": "Zayd ne récitera pas le Coran.",
+      "gaps": [ { "answers": ["يَتْلُوَ"] } ],
+      "options": ["يَتْلُوَ", "يَتْلُ", "يَتْلُونَ"],
+      "explain": "Après {ar|لَنْ}, la fatha se voit sur le {ar|و} : {ar|لَنْ يَتْلُوَ}. {ar|يَتْلُ} serait un jussif."
+    },
+    {
+      "id": "medine-t2.r03.practice-2#5",
+      "type": "fill_gap",
+      "sentence": "زَيْدٌ لَمْ {0} وَعَمْرٌو لَنْ {1}.",
+      "fr": "Zayd n'a pas interdit, et ʿAmr ne marchera pas.",
+      "gaps": [ { "answers": ["يَنْهَ"] }, { "answers": ["يَمْشِيَ"] } ],
+      "options": ["يَنْهَ", "يَنْهَى", "يَمْشِيَ", "يَمْشِ"],
+      "explain": "Après {ar|لَمْ}, le {ar|ى} de {ar|يَنْهَى} tombe : {ar|يَنْهَ}. Après {ar|لَنْ}, le {ar|ي} reste et prend la fatha : {ar|يَمْشِيَ}."
+    },
+    {
+      "id": "medine-t2.r03.practice-2#6",
+      "type": "spot",
+      "instruction": "Touche le verbe qui porte la fatha à la fin.",
+      "words": ["زَيْدٌ", "لَنْ", "يَمْشِيَ", "وَلَمْ", "يَدْعُ"],
+      "answers": [2],
+      "fr": "Zayd ne marchera pas et n'a pas appelé.",
+      "explain": "{ar|لَنْ يَمْشِيَ} : la fatha se voit sur le {ar|ي}. {ar|يَدْعُ} est au jussif : le {ar|و} est tombé."
+    },
+    {
+      "id": "medine-t2.r03.practice-2#7",
+      "type": "question",
+      "prompt": { "fr": "Comment le professeur analyse-t-il {ar|يَنْهَى} dans {ar|زَيْدٌ يَنْهَى} ?" },
+      "choices": [
+        { "ar": "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ" },
+        { "ar": "فِعْلٌ مُضَارِعٌ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ" },
+        { "ar": "فِعْلٌ مُضَارِعٌ مَجْزُومٌ وَعَلَامَةُ جَزْمِهِ حَذْفُ حَرْفِ الْعِلَّةِ" }
+      ],
+      "answer": 0,
+      "explain": "Sans particule, le verbe est au nominatif ({ar|مَرْفُوعٌ}). La damma est sa marque, mais elle est sous-entendue : on ne la voit pas."
+    },
+    {
+      "id": "medine-t2.r03.practice-2#8",
+      "type": "order",
+      "fr": "Zayd n'a pas récité la sourate.",
+      "answers": [["لَمْ", "يَتْلُ", "زَيْدٌ", "السُّورَةَ"], ["زَيْدٌ", "لَمْ", "يَتْلُ", "السُّورَةَ"]],
+      "punctuation": ".",
+      "distractors": ["لَنْ"],
+      "explain": "{ar|لَمْ} + {ar|يَتْلُو} sans son {ar|و} : {ar|لَمْ يَتْلُ}. Le sujet {ar|زَيْدٌ} peut suivre le verbe ou le précéder."
+    },
+    {
+      "id": "medine-t2.r03.practice-2#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Elle ne marchera pas.",
+      "answers": ["لَنْ تَمْشِيَ.", "هِيَ لَنْ تَمْشِيَ."],
+      "explain": "{ar|لَنْ} + {ar|تَمْشِي} : le {ar|ي} reste avec la fatha, {ar|لَنْ تَمْشِيَ}."
+    },
+    {
+      "id": "medine-t2.r03.practice-2#10",
+      "type": "typing",
+      "ask": "audio",
+      "fr": "Je n'ai pas appelé Zayd.",
+      "answers": ["لَمْ أَدْعُ زَيْدًا.", "أَنَا لَمْ أَدْعُ زَيْدًا."],
+      "explain": "{ar|لَمْ} + {ar|أَدْعُو} sans son {ar|و} : {ar|لَمْ أَدْعُ}."
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "id": "medine-t2.r03.revue-3",
+  "type": "review",
+  "title": "Les cinq verbes et leurs pronoms",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t2.r03.revue-3#1",
+      "type": "tip",
+      "title": "Où est le sujet dans le verbe ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au présent, le pronom sujet est tantôt **caché** ({ar|مُسْتَتِرٌ}), tantôt écrit à la fin du verbe. Les trois pronoms écrits {ar|ي}, {ar|ا} et {ar|و} donnent les cinq verbes ({ar|الْأَفْعَالُ الْخَمْسَةُ})."
+        },
+        {
+          "type": "table",
+          "header": ["Pronom", "Verbe", "Pronom sujet dans le verbe"],
+          "rows": [
+            ["{ar|أَنَا}", "{ar|أَكْتُبُ}", "caché"],
+            ["{ar|نَحْنُ}", "{ar|نَكْتُبُ}", "caché"],
+            ["{ar|أَنْتَ}", "{ar|تَكْتُبُ}", "caché"],
+            ["{ar|أَنْتِ}", "{ar|تَكْتُبِينَ}", "écrit : {ar|ي}"],
+            ["{ar|أَنْتُمَا}", "{ar|تَكْتُبَانِ}", "écrit : {ar|ا}"],
+            ["{ar|أَنْتُمْ}", "{ar|تَكْتُبُونَ}", "écrit : {ar|و}"],
+            ["{ar|أَنْتُنَّ}", "{ar|تَكْتُبْنَ}", "écrit : {ar|نَ}"],
+            ["{ar|هُوَ}", "{ar|يَكْتُبُ}", "caché"],
+            ["{ar|هِيَ}", "{ar|تَكْتُبُ}", "caché"],
+            ["{ar|هُمَا}", "{ar|يَكْتُبَانِ}", "écrit : {ar|ا}"],
+            ["{ar|هُمْ}", "{ar|يَكْتُبُونَ}", "écrit : {ar|و}"],
+            ["{ar|هُنَّ}", "{ar|يَكْتُبْنَ}", "écrit : {ar|نَ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Le {ar|نَ} de {ar|تَكْتُبْنَ} (« vous », des femmes) et de {ar|يَكْتُبْنَ} (« elles ») est le pronom des femmes : il ne fait pas partie des cinq verbes et il ne tombe jamais."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Pour deux femmes, « elles deux », on dit {ar|هُمَا تَكْتُبَانِ} : la même forme que {ar|أَنْتُمَا تَكْتُبَانِ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.r03.revue-3#2",
+      "type": "sort",
+      "categories": [ { "fr": "caché" }, { "fr": "écrit : {ar|ي}, {ar|ا} ou {ar|و}" }, { "fr": "le {ar|نَ} des femmes" } ],
+      "cards": [
+        { "ar": "أَدْرُسُ", "category": 0 },
+        { "ar": "تَدْرُسِينَ", "category": 1 },
+        { "ar": "يَدْرُسْنَ", "category": 2 },
+        { "ar": "نَدْرُسُ", "category": 0 },
+        { "ar": "يَدْرُسَانِ", "category": 1 },
+        { "ar": "تَدْرُسْنَ", "category": 2 }
+      ],
+      "instruction": "Le pronom sujet est-il caché ou écrit ?",
+      "explain": "Pour « je », « nous », « toi » (un homme), « il » et « elle », le pronom est caché. Il est écrit pour « toi » (une femme), pour deux personnes et pour un groupe d'hommes. Les femmes ont le {ar|نَ}."
+    },
+    {
+      "id": "medine-t2.r03.revue-3#3",
+      "type": "sort",
+      "categories": [ { "ar": "ثُبُوتُ النُّونِ" }, { "ar": "حَذْفُ النُّونِ" } ],
+      "cards": [
+        { "ar": "لَنْ تَدْرُسِي", "category": 1 },
+        { "ar": "أَنْتِ تَدْرُسِينَ", "category": 0 },
+        { "ar": "لَمْ يَدْرُسَا", "category": 1 },
+        { "ar": "هُمْ يَدْرُسُونَ", "category": 0 },
+        { "ar": "لَنْ تَدْرُسُوا", "category": 1 },
+        { "ar": "هُمَا يَدْرُسَانِ", "category": 0 }
+      ],
+      "instruction": "Quelle est la marque du verbe ?",
+      "explain": "Sans particule, le {ar|ن} reste : {ar|ثُبُوتُ النُّونِ} (nominatif). Après {ar|لَنْ} ou {ar|لَمْ}, il tombe : {ar|حَذْفُ النُّونِ}."
+    },
+    {
+      "id": "medine-t2.r03.revue-3#4",
+      "type": "question",
+      "prompt": { "fr": "Comment le professeur analyse-t-il {ar|تَأْكُلِي} dans {ar|أَنْتِ تُرِيدِينَ أَنْ تَأْكُلِي} ?" },
+      "choices": [
+        {
+          "ar": "فِعْلٌ مُضَارِعٌ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ حَذْفُ النُّونِ لِأَنَّهُ مِنَ الْأَفْعَالِ الْخَمْسَةِ"
+        },
+        { "ar": "فِعْلٌ مُضَارِعٌ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ" },
+        { "ar": "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ ثُبُوتُ النُّونِ" }
+      ],
+      "answer": 0,
+      "explain": "Après {ar|أَنْ}, le verbe est à l'accusatif. Comme {ar|تَأْكُلِينَ} est l'un des cinq verbes, la marque est la chute du {ar|ن}."
+    },
+    {
+      "id": "medine-t2.r03.revue-3#5",
+      "type": "fill_gap",
+      "sentence": "أَنْتِ تُرِيدِينَ أَنْ {0} وَأَنْتُمْ تُرِيدُونَ أَنْ {1}.",
+      "fr": "Toi (une femme), tu veux manger, et vous voulez manger.",
+      "gaps": [ { "answers": ["تَأْكُلِي"] }, { "answers": ["تَأْكُلُوا"] } ],
+      "options": ["تَأْكُلِي", "تَأْكُلُوا", "تَأْكُلِينَ", "تَأْكُلُونَ"],
+      "explain": "Après {ar|أَنْ}, le {ar|ن} tombe : {ar|تَأْكُلِينَ} → {ar|تَأْكُلِي}, {ar|تَأْكُلُونَ} → {ar|تَأْكُلُوا}."
+    },
+    {
+      "id": "medine-t2.r03.revue-3#6",
+      "type": "true_false",
+      "statement": { "fr": "{ar|يَكْتُبْنَ} est l'un des cinq verbes : son {ar|ن} tombe après {ar|لَمْ}." },
+      "answer": false,
+      "explain": "Faux : le {ar|نَ} de {ar|يَكْتُبْنَ} est le pronom « elles ». On dit {ar|لَمْ يَكْتُبْنَ}."
+    },
+    {
+      "id": "medine-t2.r03.revue-3#7",
+      "type": "spot",
+      "instruction": "Touche le verbe dont le {ar|ن} est tombé.",
+      "words": ["هُمَا", "لَنْ", "يَأْكُلَا", "فِي", "الْبَيْتِ."],
+      "answers": [2],
+      "fr": "Eux deux ne mangeront pas à la maison.",
+      "explain": "{ar|يَأْكُلَانِ} devient {ar|يَأْكُلَا} après {ar|لَنْ}."
+    },
+    {
+      "id": "medine-t2.r03.revue-3#8",
+      "type": "order",
+      "fr": "Vous n'ouvrirez pas la porte.",
+      "answers": [["أَنْتُمْ", "لَنْ", "تَفْتَحُوا", "الْبَابَ"]],
+      "punctuation": ".",
+      "distractors": ["لَمْ"],
+      "explain": "{ar|لَنْ} + {ar|تَفْتَحُونَ} sans son {ar|ن} : {ar|لَنْ تَفْتَحُوا}."
+    },
+    {
+      "id": "medine-t2.r03.revue-3#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Elles deux (deux femmes) n'ont pas étudié.",
+      "answers": ["لَمْ تَدْرُسَا.", "هُمَا لَمْ تَدْرُسَا."],
+      "explain": "Pour deux femmes : {ar|هُمَا تَدْرُسَانِ}, puis le {ar|ن} tombe après {ar|لَمْ} : {ar|لَمْ تَدْرُسَا}."
+    }
+  ]
+}

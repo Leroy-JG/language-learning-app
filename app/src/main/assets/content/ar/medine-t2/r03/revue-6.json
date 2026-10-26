@@ -1,0 +1,143 @@
+{
+  "id": "medine-t2.r03.revue-6",
+  "type": "review",
+  "title": "Interdire, nier, « pas encore »",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t2.r03.revue-6#1",
+      "type": "tip",
+      "title": "Qui met le présent au jussif ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Les {ar|الْجَوَازِمُ} sont des mots qui mettent le présent au jussif ({ar|مَجْزُومٌ}) et qui changent ou nuancent son sens. Ce sont des particules ou des noms ; les trois particules suivantes agissent sur **un seul verbe** (d'autres agissent sur deux verbes : le professeur ne les montre pas ici)."
+        },
+        {
+          "type": "table",
+          "header": ["Particule", "Son sens", "Exemple"],
+          "rows": [
+            [
+              "{ar|لَا} ({ar|النَّاهِيَةُ})",
+              "l'interdiction",
+              "{ar|لَا تَشْرَبِ الْقَهْوَةَ} (« ne bois pas de café ! »)"
+            ],
+            ["{ar|لَمْ}", "la négation du passé", "{ar|لَمْ تَشْرَبِ الْقَهْوَةَ} (« tu n'as pas bu de café »)"],
+            [
+              "{ar|لَمَّا}",
+              "« pas encore » : la négation dure jusqu'à maintenant",
+              "{ar|لَمَّا يَرْجِعْ زَيْدٌ مِنَ الْمَدْرَسَةِ} (« Zayd n'est pas encore revenu de l'école »)"
+            ]
+          ]
+        },
+        {
+          "type": "compare",
+          "title": "Le même verbe, deux particules",
+          "rows": [
+            {
+              "from": { "ar": "تَشْرَبُ الْقَهْوَةَ", "fr": "tu bois du café" },
+              "to": { "ar": "لَا تَشْرَبِ الْقَهْوَةَ", "fr": "ne bois pas de café !" }
+            },
+            {
+              "from": { "ar": "تَشْرَبُ الْقَهْوَةَ", "fr": "tu bois du café" },
+              "to": { "ar": "لَمْ تَشْرَبِ الْقَهْوَةَ", "fr": "tu n'as pas bu de café" }
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Avec {ar|لَمْ}, le sens est au passé alors que le verbe a la forme du présent. {ar|لَمَّا} ajoute que l'action n'a pas eu lieu jusqu'à maintenant, et qu'elle peut encore avoir lieu."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.r03.revue-6#2",
+      "type": "sort",
+      "categories": [ { "fr": "l'interdiction" }, { "fr": "la négation du passé" }, { "fr": "« pas encore »" } ],
+      "cards": [
+        { "ar": "لَا تَدْخُلْ", "category": 0 },
+        { "ar": "لَمْ يَدْخُلْ", "category": 1 },
+        { "ar": "لَمَّا يَدْخُلْ", "category": 2 },
+        { "ar": "لَا تَذْهَبِي", "category": 0 },
+        { "ar": "لَمْ تَذْهَبِي", "category": 1 },
+        { "ar": "لَمَّا تَذْهَبِي", "category": 2 }
+      ],
+      "instruction": "Quel est le sens ?",
+      "explain": "{ar|لَا} + le jussif interdit ; {ar|لَمْ} nie le passé ; {ar|لَمَّا} veut dire « pas encore »."
+    },
+    {
+      "id": "medine-t2.r03.revue-6#3",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|لَمَّا يَرْجِعْ زَيْدٌ} ?" },
+      "choices": [
+        { "fr": "Zayd n'est pas encore revenu" },
+        { "fr": "Zayd ne reviendra pas" },
+        { "fr": "Que Zayd ne revienne pas !" }
+      ],
+      "answer": 0,
+      "explain": "{ar|لَمَّا} + le jussif : « pas encore ». {ar|لَنْ يَرْجِعَ} serait « il ne reviendra pas » ; {ar|لَا يَرْجِعْ}, une interdiction."
+    },
+    {
+      "id": "medine-t2.r03.revue-6#4",
+      "type": "fill_gap",
+      "sentence": "أَنْتَ {0} تَشْرَبِ الْقَهْوَةَ.",
+      "fr": "Ne bois pas de café !",
+      "gaps": [ { "answers": ["لَا"] } ],
+      "options": ["لَا", "لَمْ", "لَنْ"],
+      "explain": "Pour interdire, on emploie {ar|لَا} suivi du jussif. {ar|لَمْ} nierait le passé, {ar|لَنْ} le futur."
+    },
+    {
+      "id": "medine-t2.r03.revue-6#5",
+      "type": "fill_gap",
+      "sentence": "{0} يَرْجِعْ زَيْدٌ مِنَ الْمَدْرَسَةِ.",
+      "fr": "Zayd n'est pas encore revenu de l'école.",
+      "gaps": [ { "answers": ["لَمَّا"] } ],
+      "options": ["لَمَّا", "لَا", "لَنْ"],
+      "explain": "« Pas encore » : {ar|لَمَّا}."
+    },
+    {
+      "id": "medine-t2.r03.revue-6#6",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|لَا تَشْرَبُ الْقَهْوَةَ} (avec la damma), {ar|لَا} interdit." },
+      "answer": false,
+      "explain": "Faux : avec la damma, le verbe est au nominatif et {ar|لَا} est la négation ordinaire : « tu ne bois pas de café ». L'interdiction demande le jussif : {ar|لَا تَشْرَبِ الْقَهْوَةَ}."
+    },
+    {
+      "id": "medine-t2.r03.revue-6#7",
+      "type": "spot",
+      "instruction": "Touche la particule de l'interdiction.",
+      "words": ["لَمْ", "يَدْخُلْ", "زَيْدٌ،", "لَا", "تَدْخُلْ", "أَنْتَ."],
+      "answers": [3],
+      "fr": "Zayd n'est pas entré ; toi, n'entre pas !",
+      "explain": "{ar|لَا} + {ar|تَدْخُلْ} interdit. {ar|لَمْ} nie le passé : {ar|لَمْ يَدْخُلْ}."
+    },
+    {
+      "id": "medine-t2.r03.revue-6#8",
+      "type": "order",
+      "fr": "Zayd n'est pas encore revenu de l'école.",
+      "answers": [
+        ["لَمَّا", "يَرْجِعْ", "زَيْدٌ", "مِنَ", "الْمَدْرَسَةِ"],
+        ["زَيْدٌ", "لَمَّا", "يَرْجِعْ", "مِنَ", "الْمَدْرَسَةِ"]
+      ],
+      "punctuation": ".",
+      "distractors": ["لَا"],
+      "explain": "{ar|لَمَّا} + {ar|يَرْجِعُ} au sukūn : {ar|لَمَّا يَرْجِعْ}. Le sujet {ar|زَيْدٌ} peut suivre le verbe ou le précéder."
+    },
+    {
+      "id": "medine-t2.r03.revue-6#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ne bois pas de café ! (à un homme)",
+      "answers": ["لَا تَشْرَبِ الْقَهْوَةَ."],
+      "explain": "{ar|لَا} + le jussif : {ar|لَا تَشْرَبْ}. Devant {ar|الْ}, le sukūn devient une kasra : {ar|لَا تَشْرَبِ الْقَهْوَةَ}."
+    },
+    {
+      "id": "medine-t2.r03.revue-6#10",
+      "type": "typing",
+      "ask": "audio",
+      "fr": "Tu n'as pas bu de café.",
+      "answers": ["لَمْ تَشْرَبِ الْقَهْوَةَ.", "أَنْتَ لَمْ تَشْرَبِ الْقَهْوَةَ."],
+      "explain": "{ar|لَمْ} + le jussif : {ar|لَمْ تَشْرَبْ}, et la kasra devant {ar|الْ}."
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "id": "medine-t2.r03.revue-2",
+  "type": "review",
+  "title": "Nominatif, accusatif, jussif",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t2.r03.revue-2#1",
+      "type": "tip",
+      "title": "Un état de base, deux changements",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La base du présent, c'est le nominatif ({ar|مَرْفُوعٌ}). Il devient accusatif ({ar|مَنْصُوبٌ}) ou jussif ({ar|مَجْزُومٌ}) quand un autre mot agit sur lui."
+        },
+        {
+          "type": "table",
+          "header": ["État", "Marque de base", "Exemple"],
+          "rows": [
+            ["nominatif ({ar|الرَّفْعُ})", "la damma", "{ar|أَدْرُسُ الْعَرَبِيَّةَ}"],
+            ["accusatif ({ar|النَّصْبُ})", "la fatha", "{ar|لَنْ أَضْرِبَ زَيْدًا}"],
+            ["jussif ({ar|الْجَزْمُ})", "le sukūn", "{ar|لَمْ أَضْرِبْ زَيْدًا}, {ar|لَا تَدْرُسْ}"]
+          ]
+        },
+        {
+          "type": "compare",
+          "title": "Une particule change la fin du verbe",
+          "rows": [
+            { "from": { "ar": "أَكْتُبُ", "fr": "j'écris" }, "to": { "ar": "أَنْ أَكْتُبَ", "fr": "que j'écrive" } },
+            {
+              "from": { "ar": "أَكْتُبُ", "fr": "j'écris" },
+              "to": { "ar": "لَمْ أَكْتُبْ", "fr": "je n'ai pas écrit" }
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Le professeur dit : {ar|لَنْ} + {ar|أَكْتُبُ} = {ar|لَنْ أَكْتُبَ}, et {ar|لَمْ} + {ar|أَكْتُبُ} = {ar|لَمْ أَكْتُبْ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.r03.revue-2#2",
+      "type": "sort",
+      "categories": [ { "ar": "الرَّفْعُ" }, { "ar": "النَّصْبُ" }, { "ar": "الْجَزْمُ" } ],
+      "cards": [
+        { "ar": "أَنَا أَدْرُسُ", "category": 0 },
+        { "ar": "لَنْ أَدْرُسَ", "category": 1 },
+        { "ar": "لَمْ أَدْرُسْ", "category": 2 },
+        { "ar": "لَا تَدْرُسِي", "category": 2 },
+        { "ar": "أُرِيدُ أَنْ أَدْرُسَ", "category": 1 },
+        { "ar": "هُوَ يَدْرُسُ", "category": 0 }
+      ],
+      "instruction": "Quel est l'état du verbe ?",
+      "explain": "Sans particule : {ar|الرَّفْعُ}. Après {ar|لَنْ} ou {ar|أَنْ} : {ar|النَّصْبُ}. Après {ar|لَمْ} ou {ar|لَا} de l'interdiction : {ar|الْجَزْمُ}. Dans {ar|لَا تَدْرُسِي}, le {ar|ن} de {ar|تَدْرُسِينَ} est tombé : c'est un jussif."
+    },
+    {
+      "id": "medine-t2.r03.revue-2#3",
+      "type": "question",
+      "prompt": { "fr": "Comment le professeur analyse-t-il {ar|أَضْرِبَ} dans {ar|لَنْ أَضْرِبَ زَيْدًا} ?" },
+      "choices": [
+        { "ar": "فِعْلٌ مُضَارِعٌ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ" },
+        { "ar": "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ" },
+        { "ar": "فِعْلٌ مُضَارِعٌ مَجْزُومٌ وَعَلَامَةُ جَزْمِهِ السُّكُونُ" }
+      ],
+      "answer": 0,
+      "explain": "Après {ar|لَنْ}, le verbe est à l'accusatif ({ar|مَنْصُوبٌ}), et sa marque est la fatha."
+    },
+    {
+      "id": "medine-t2.r03.revue-2#4",
+      "type": "tip",
+      "title": "Le grand schéma du présent",
+      "blocks": [
+        { "type": "paragraph", "text": "Selon la sorte de verbe, la marque de chaque état n'est pas la même :" },
+        {
+          "type": "table",
+          "header": ["Sorte de verbe", "{ar|الرَّفْعُ}", "{ar|النَّصْبُ}", "{ar|الْجَزْمُ}"],
+          "rows": [
+            ["ordinaire : {ar|يَكْتُبُ}", "la damma", "la fatha", "le sukūn"],
+            [
+              "les cinq verbes : {ar|يَكْتُبُونَ}",
+              "{ar|ثُبُوتُ النُّونِ}",
+              "{ar|حَذْفُ النُّونِ}",
+              "{ar|حَذْفُ النُّونِ}"
+            ],
+            [
+              "finale défectueuse : {ar|يَمْشِي}",
+              "la damma (cachée)",
+              "la fatha (visible sur {ar|و} et {ar|ي}, cachée sur {ar|ى})",
+              "{ar|حَذْفُ حَرْفِ الْعِلَّةِ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Les deux dernières lignes forment ce que le professeur appelle {ar|الْإِعْرَابُ الْفَرْعِيُّ} (la marque secondaire). Le tableau du haut est {ar|الْإِعْرَابُ الْأَصْلِيُّ} (la marque de base)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t2.r03.revue-2#5",
+      "type": "sort",
+      "categories": [ { "ar": "السُّكُونُ" }, { "ar": "حَذْفُ النُّونِ" }, { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ" } ],
+      "cards": [
+        { "ar": "لَمْ يَكْتُبْ", "category": 0 },
+        { "ar": "لَمْ يَكْتُبُوا", "category": 1 },
+        { "ar": "لَمْ يَمْشِ", "category": 2 },
+        { "ar": "لَا تَذْهَبْ", "category": 0 },
+        { "ar": "لَمْ تَذْهَبِي", "category": 1 },
+        { "ar": "لَمْ يَدْعُ", "category": 2 }
+      ],
+      "instruction": "Quelle est la marque du jussif ?",
+      "explain": "Un verbe ordinaire prend le sukūn ; un des cinq verbes perd son {ar|ن} ; un verbe à finale défectueuse perd sa lettre ({ar|ي} de {ar|يَمْشِي}, {ar|و} de {ar|يَدْعُو})."
+    },
+    {
+      "id": "medine-t2.r03.revue-2#6",
+      "type": "fill_gap",
+      "sentence": "أَنْتُمْ لَمْ {0} وَهُوَ لَمْ {1}.",
+      "fr": "Vous n'avez pas étudié et lui n'a pas marché.",
+      "gaps": [ { "answers": ["تَدْرُسُوا"] }, { "answers": ["يَمْشِ"] } ],
+      "options": ["تَدْرُسُوا", "تَدْرُسُونَ", "يَمْشِ", "يَمْشِي"],
+      "explain": "{ar|تَدْرُسُونَ} perd son {ar|ن} après {ar|لَمْ} : {ar|تَدْرُسُوا}. {ar|يَمْشِي} perd son {ar|ي} : {ar|يَمْشِ}."
+    },
+    {
+      "id": "medine-t2.r03.revue-2#7",
+      "type": "order",
+      "fr": "Je n'ai pas récité la sourate.",
+      "answers": [["لَمْ", "أَتْلُ", "السُّورَةَ"]],
+      "punctuation": ".",
+      "distractors": ["لَنْ"],
+      "explain": "Le présent {ar|أَتْلُو} perd son {ar|و} après {ar|لَمْ} : {ar|لَمْ أَتْلُ}. {ar|لَنْ} parlerait de l'avenir."
+    },
+    {
+      "id": "medine-t2.r03.revue-2#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Nous n'étudierons pas.",
+      "answers": ["لَنْ نَدْرُسَ.", "نَحْنُ لَنْ نَدْرُسَ."],
+      "explain": "{ar|لَنْ} + le présent à la fatha : {ar|لَنْ نَدْرُسَ}."
+    },
+    {
+      "id": "medine-t2.r03.revue-2#9",
+      "type": "typing",
+      "ask": "audio",
+      "fr": "Elle n'a pas appelé Zayd.",
+      "answers": ["لَمْ تَدْعُ زَيْدًا.", "هِيَ لَمْ تَدْعُ زَيْدًا."],
+      "explain": "{ar|لَمْ} + {ar|تَدْعُو} sans son {ar|و} : {ar|لَمْ تَدْعُ}."
+    }
+  ]
+}
