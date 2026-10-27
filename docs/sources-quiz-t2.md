@@ -99,6 +99,5 @@ affichées, note sur 20, réussi à 12/20).
 
 1. Le placement du Défi 10 (cours 25 plutôt que 24, voir plus haut).
 2. **Décidé** : `لَعَلَّ` = « espoir » (`التَّرَجِّي`). Le « souhait » (`التَّمَنِّي`) est le rôle de `لَيْتَ` ; dire « souhait » pour `لَعَلَّ` confond les deux.
-3. `أَنْ` / `لَامُ التَّعْلِيلِ` : le formulaire donne aux deux « rendre منصوب », et à `أَنْ` seul « donner le sens du maṣdar » ;
-   pour `لَامُ التَّعْلِيلِ`, le maṣdar est aussi sous-entendu après `لِ` (`لِيَكْتُبَ` = `لِلْكِتَابَةِ`) : l'app suit le cours.
+3. **Décidé** : `أَنْ` / `لَامُ التَّعْلِيلِ`. Après `لِ`, un `أَنْ` sous-entendu met le verbe à l'accusatif et l'ensemble se lit comme un nom d'action (`لِيَكْتُبَ` = `لِلْكِتَابَةِ`) : le choix « sens du maṣdar » serait donc vrai aussi pour `لَامُ التَّعْلِيلِ`. Pour qu'aucun bon élève ne soit pénalisé, ce choix est remplacé, dans la question sur `لَامُ التَّعْلِيلِ` (Défi 8 et grand défi), par « mettre le verbe au jussif » (faux). Les bonnes réponses sont « accusatif » et « cause, but ». Pour `أَنْ`, « sens du maṣdar » reste une bonne réponse (c'est le cours).
 4. **Décidé** : `الْمُعْتَلُّ الْآخِرِ` n'est « secondaire » qu'au jussif (la lettre défectueuse tombe, `حَذْفُ حَرْفِ الْعِلَّةِ`) ; au nominatif et à l'accusatif, les marques sont celles de base (damma sous-entendue, fatha visible sur `و` et `ي`, sous-entendue sur `ى`). Le classement du professeur (« marque secondaire ») est donc vrai pour le jussif ; le cours (chapitre 13) le dit déjà.
