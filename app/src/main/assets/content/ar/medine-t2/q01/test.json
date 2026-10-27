@@ -1,0 +1,258 @@
+{
+  "id": "medine-t2.q01.test",
+  "type": "test",
+  "title": "Défi 1",
+  "icon": "notebook",
+  "screens": [
+    {
+      "id": "medine-t2.q01.test#1",
+      "type": "question",
+      "prompt": {
+        "fr": "La particule {ar|إِنَّ} agit de deux manières sur la phrase nominale. Laquelle de ces descriptions est juste ?"
+      },
+      "choices": [
+        {
+          "fr": "Elle exprime la négation de la phrase et le prédicat ({ar|الْخَبَرُ}) passe à l'accusatif ({ar|مَنْصُوبٌ})."
+        },
+        {
+          "fr": "Elle appuie le sens de la phrase et le prédicat ({ar|الْخَبَرُ}) passe à l'accusatif ({ar|مَنْصُوبٌ})."
+        },
+        {
+          "fr": "Elle appuie le sens de la phrase et le sujet ({ar|الْمُبْتَدَأُ}) passe à l'accusatif ({ar|مَنْصُوبٌ})."
+        }
+      ],
+      "answer": 2,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|إِنَّ} confirme la phrase (« certes ») et met le sujet à l'accusatif ; le prédicat reste au nominatif : {ar|إِنَّ زَيْدًا جَالِسٌ}."
+    },
+    {
+      "id": "medine-t2.q01.test#2",
+      "type": "question",
+      "prompt": {
+        "fr": "La particule {ar|لَعَلَّ} agit de deux manières sur la phrase nominale. Laquelle de ces descriptions est juste ?"
+      },
+      "choices": [
+        {
+          "fr": "Elle exprime la négation de la phrase et le prédicat ({ar|الْخَبَرُ}) passe à l'accusatif ({ar|مَنْصُوبٌ})."
+        },
+        { "fr": "Elle exprime l'espoir et le sujet ({ar|الْمُبْتَدَأُ}) passe à l'accusatif ({ar|مَنْصُوبٌ})." },
+        {
+          "fr": "Elle appuie le sens de la phrase et le prédicat ({ar|الْخَبَرُ}) passe à l'accusatif ({ar|مَنْصُوبٌ})."
+        }
+      ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|لَعَلَّ} exprime l'espoir (« j'espère que… ») et met le sujet à l'accusatif ; le prédicat reste au nominatif. C'est {ar|إِنَّ} qui appuie le sens."
+    },
+    {
+      "id": "medine-t2.q01.test#3",
+      "type": "question",
+      "prompt": { "fr": "{ar|لَيْسَ} est une particule." },
+      "choices": [ { "fr": "Vrai" }, { "fr": "Faux" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|لَيْسَ} est un verbe, une sœur de {ar|كَانَ} : il se conjugue comme un verbe du passé ({ar|لَسْتُ}, {ar|لَسْنَا}…)."
+    },
+    {
+      "id": "medine-t2.q01.test#4",
+      "type": "question",
+      "prompt": { "fr": "Laquelle de ces descriptions des fonctions de {ar|لَيْسَ} sur la phrase nominale est juste ?" },
+      "choices": [
+        {
+          "fr": "Elle exprime la négation de la phrase et le prédicat ({ar|الْخَبَرُ}) passe à l'accusatif ({ar|مَنْصُوبٌ})."
+        },
+        {
+          "fr": "Elle exprime le souhait de la phrase et le prédicat ({ar|الْخَبَرُ}) passe à l'accusatif ({ar|مَنْصُوبٌ})."
+        },
+        {
+          "fr": "Elle exprime le passé de la phrase et le prédicat ({ar|الْخَبَرُ}) passe à l'accusatif ({ar|مَنْصُوبٌ})."
+        }
+      ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|لَيْسَ} nie la phrase ; son sujet reste au nominatif et son prédicat passe à l'accusatif : {ar|لَيْسَ زَيْدٌ طَالِبًا}. Le passé, c'est {ar|كَانَ}."
+    },
+    {
+      "id": "medine-t2.q01.test#5",
+      "type": "question",
+      "prompt": {
+        "fr": "Laquelle de ces descriptions des règles des nombres 100 ({ar|مِائَةٌ}) et 1000 ({ar|أَلْفٌ}) est juste ?"
+      },
+      "choices": [
+        {
+          "fr": "Le dénombré ({ar|الْمَعْدُودُ}) est au pluriel et au génitif ({ar|مُضَافٌ إِلَيْهِ}) ; le nombre est de genre contraire à celui du dénombré."
+        },
+        {
+          "fr": "Le dénombré ({ar|الْمَعْدُودُ}) est au singulier et au génitif ({ar|مُضَافٌ إِلَيْهِ}) ; le nombre garde la même forme quel que soit le genre du dénombré."
+        }
+      ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Après {ar|مِائَةٌ} et {ar|أَلْفٌ}, le dénombré est un singulier au génitif : {ar|مِائَةُ رَجُلٍ}, {ar|مِائَةُ اِمْرَأَةٍ}. Le nombre ne change pas selon le genre."
+    },
+    {
+      "id": "medine-t2.q01.test#6",
+      "type": "question",
+      "prompt": { "fr": "{ar|إِنَّ} + {ar|زَيْدٌ جَالِسٌ} = ?" },
+      "choices": [ { "ar": "إِنَّ زَيْدًا جَالِسًا" }, { "ar": "إِنَّ زَيْدٌ جَالِسًا" }, { "ar": "إِنَّ زَيْدًا جَالِسٌ" } ],
+      "answer": 2,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Après {ar|إِنَّ}, le sujet passe à l'accusatif ({ar|زَيْدًا}) et le prédicat reste au nominatif ({ar|جَالِسٌ})."
+    },
+    {
+      "id": "medine-t2.q01.test#7",
+      "type": "question",
+      "prompt": { "fr": "{ar|لَعَلَّ} + {ar|زَيْدٌ نَاجِحٌ} = ?" },
+      "choices": [ { "ar": "لَعَلَّ زَيْدًا نَاجِحٌ" }, { "ar": "لَعَلَّ زَيْدٌ نَاجِحٌ" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Après {ar|لَعَلَّ}, le sujet passe à l'accusatif ({ar|زَيْدًا}) et le prédicat reste au nominatif ({ar|نَاجِحٌ})."
+    },
+    {
+      "id": "medine-t2.q01.test#8",
+      "type": "question",
+      "prompt": { "fr": "{ar|لَيْسَ} + {ar|زَيْدٌ طَالِبٌ} = ?" },
+      "choices": [ { "ar": "لَيْسَ زَيْدًا طَالِبٌ" }, { "ar": "لَيْسَ زَيْدٌ طَالِبًا" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Après {ar|لَيْسَ}, le sujet reste au nominatif ({ar|زَيْدٌ}) et le prédicat passe à l'accusatif ({ar|طَالِبًا})."
+    },
+    {
+      "id": "medine-t2.q01.test#9",
+      "type": "multi",
+      "prompt": {
+        "fr": "Coche les pronoms collés du nominatif ({ar|الضَّمَائِرُ الْمُتَّصِلَةُ الْمَرْفُوعَةُ}), sujets d'un verbe au passé, parmi ceux-ci."
+      },
+      "choices": [
+        { "ar": "تُ" },
+        { "ar": "تُمَا" },
+        { "fr": "{ar|◌ِي} : « mon », « me »" },
+        { "ar": "نَا" },
+        { "ar": "◌َا" },
+        { "ar": "◌ُوا" },
+        { "ar": "أَنَا" },
+        { "ar": "كُمْ" },
+        { "ar": "هُمْ" },
+        { "ar": "نَ" }
+      ],
+      "answers": [0, 1, 3, 4, 5, 9],
+      "shuffle": false,
+      "points": 5,
+      "explain": "Ce sont les terminaisons du sujet d'un verbe au passé : {ar|تُ}, {ar|تُمَا}, {ar|نَا}, l'{ar|ا} des deux, le {ar|◌ُوا} du groupe et le {ar|نَ} des femmes. {ar|أَنَا} est un pronom isolé ; {ar|◌ِي} (« mon »), {ar|كُمْ} et {ar|هُمْ} se collent à un nom ou à une préposition (génitif), pas au verbe comme sujet."
+    },
+    {
+      "id": "medine-t2.q01.test#10",
+      "type": "multi",
+      "prompt": { "fr": "Le pronom collé du nominatif a plusieurs caractéristiques. Coche celles qui sont justes." },
+      "choices": [
+        { "fr": "Il est réservé au verbe (on ne le colle jamais à un nom)." },
+        { "fr": "Il est toujours le sujet d'une phrase nominale ({ar|مُبْتَدَأٌ})." },
+        { "fr": "Il est toujours le sujet du verbe auquel il est collé ({ar|فَاعِلٌ})." },
+        { "fr": "Sa forme change selon le temps du verbe." },
+        { "fr": "Il est toujours écrit : aucun n'est caché." }
+      ],
+      "answers": [0, 2, 3],
+      "shuffle": false,
+      "points": 5,
+      "explain": "Le pronom collé du nominatif est réservé au verbe, il est le sujet du verbe auquel il est collé, et sa forme dépend du temps. Il n'est jamais le sujet d'une phrase nominale, et il est parfois caché (le « il » de {ar|خَرَجَ})."
+    },
+    {
+      "id": "medine-t2.q01.test#11",
+      "type": "question",
+      "prompt": { "fr": "Conjugue {ar|كَتَبَ} au passé avec le pronom {ar|أَنَا}." },
+      "choices": [ { "ar": "كَتَبَ" }, { "ar": "كَتَبْتِ" }, { "ar": "كَتَبْتُ" } ],
+      "answer": 2,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Pour « je », on colle {ar|تُ} (damma) : {ar|كَتَبْتُ}. {ar|كَتَبْتِ} est pour « tu » (une femme)."
+    },
+    {
+      "id": "medine-t2.q01.test#12",
+      "type": "question",
+      "prompt": { "fr": "Conjugue {ar|كَتَبَ} au passé avec le pronom {ar|نَحْنُ}." },
+      "choices": [ { "ar": "كَتَبْتُ" }, { "ar": "كَتَبَا" }, { "ar": "كَتَبْنَا" } ],
+      "answer": 2,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Pour « nous », on colle {ar|نَا} : {ar|كَتَبْنَا}. {ar|كَتَبَا} veut dire « eux deux ont écrit »."
+    },
+    {
+      "id": "medine-t2.q01.test#13",
+      "type": "question",
+      "prompt": { "fr": "Conjugue {ar|كَتَبَ} au passé avec le pronom {ar|هُمْ}." },
+      "choices": [ { "ar": "كَتَبْتُمْ" }, { "ar": "كَتَبُوا" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Pour « ils », on colle {ar|◌ُوا}, avec une damma sur la lettre qui précède : {ar|كَتَبُوا}. {ar|كَتَبْتُمْ} est pour « vous »."
+    },
+    {
+      "id": "medine-t2.q01.test#14",
+      "type": "question",
+      "prompt": { "fr": "Conjugue {ar|كَتَبَ} au passé avec le pronom {ar|أَنْتُمْ}." },
+      "choices": [ { "ar": "كَتَبُوا" }, { "ar": "كَتَبْتُمْ" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Pour « vous » (plusieurs hommes), on colle {ar|تُمْ} : {ar|كَتَبْتُمْ}. {ar|كَتَبُوا} est pour « ils »."
+    },
+    {
+      "id": "medine-t2.q01.test#15",
+      "type": "question",
+      "prompt": { "fr": "Conjugue {ar|كَتَبَ} au passé avec le pronom {ar|هُنَّ}." },
+      "choices": [ { "ar": "كَتَبْتُنَّ" }, { "ar": "كَتَبْنَ" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Pour « elles », on colle {ar|نَ} : {ar|كَتَبْنَ}. {ar|كَتَبْتُنَّ} est pour « vous » (plusieurs femmes)."
+    },
+    {
+      "id": "medine-t2.q01.test#16",
+      "type": "question",
+      "prompt": { "fr": "Conjugue {ar|كَتَبَ} au passé avec le pronom {ar|أَنْتُنَّ}." },
+      "choices": [ { "ar": "كَتَبْنَ" }, { "ar": "كَتَبْتُنَّ" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Pour « vous » (plusieurs femmes), on colle {ar|تُنَّ} : {ar|كَتَبْتُنَّ}. {ar|كَتَبْنَ} est pour « elles »."
+    },
+    {
+      "id": "medine-t2.q01.test#17",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|الْبَرِيدُ}." },
+      "choices": [ { "fr": "Le télégramme" }, { "fr": "La poste" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|الْبَرِيدُ} : la poste, le courrier."
+    },
+    {
+      "id": "medine-t2.q01.test#18",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|فَقَطْ}." },
+      "choices": [ { "fr": "Seulement" }, { "fr": "Avec" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|فَقَطْ} : seulement, c'est tout."
+    },
+    {
+      "id": "medine-t2.q01.test#19",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|نَهْرٌ}." },
+      "choices": [ { "fr": "Un jardin" }, { "fr": "Une rivière" }, { "fr": "Un arbre" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|نَهْرٌ} : un fleuve, une rivière."
+    }
+  ]
+}

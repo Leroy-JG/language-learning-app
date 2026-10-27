@@ -1,0 +1,206 @@
+{
+  "id": "medine-t2.q02.test",
+  "type": "test",
+  "title": "Défi 2",
+  "icon": "notebook",
+  "screens": [
+    {
+      "id": "medine-t2.q02.test#1",
+      "type": "multi",
+      "prompt": { "fr": "Quelles sont les règles des nombres de 11 à 19 ? Coche-les." },
+      "choices": [
+        { "fr": "Les unités sont de genre contraire à celui du dénombré, sauf onze et douze." },
+        { "fr": "Le nombre s'accorde avec le dénombré en genre." },
+        { "fr": "Le nombre garde la même forme quel que soit le dénombré." },
+        { "fr": "Le nombre et le dénombré sont variables ({ar|مُعْرَبٌ})." },
+        {
+          "fr": "Le nombre est invariable, terminé par la fatha ({ar|مَبْنِيٌّ عَلَى الْفَتْحِ}), sauf la première partie de douze."
+        },
+        {
+          "fr": "Le nombre est le premier terme d'une annexion ({ar|مُضَافٌ}) et le dénombré le second ({ar|مُضَافٌ إِلَيْهِ})."
+        },
+        { "fr": "Le dénombré est une précision ({ar|تَمْيِيزٌ}) à l'accusatif." }
+      ],
+      "answers": [0, 4, 6],
+      "shuffle": false,
+      "points": 10,
+      "explain": "De 13 à 19, les unités sont de genre contraire au dénombré ; onze et douze s'accordent avec lui. Le nombre est invariable (fatha), sauf la première partie de douze, qui se décline comme un duel. Le dénombré est un singulier à l'accusatif ({ar|تَمْيِيزٌ}) : {ar|ثَلَاثَةَ عَشَرَ كِتَابًا}."
+    },
+    {
+      "id": "medine-t2.q02.test#2",
+      "type": "multi",
+      "prompt": { "fr": "Les nombres de 11 à 19 ont une règle de genre, mais deux d'entre eux font exception. Lesquels ?" },
+      "choices": [ { "fr": "11" }, { "fr": "12" }, { "fr": "13" }, { "fr": "14" }, { "fr": "15" } ],
+      "answers": [0, 1],
+      "shuffle": false,
+      "points": 5,
+      "explain": "Onze et douze s'accordent avec le dénombré ({ar|أَحَدَ عَشَرَ كِتَابًا}, {ar|إِحْدَى عَشْرَةَ سَيَّارَةً}) ; de 13 à 19, les unités sont de genre contraire au dénombré."
+    },
+    {
+      "id": "medine-t2.q02.test#3",
+      "type": "question",
+      "prompt": { "fr": "Qu'est-ce que le {ar|مَفْعُولٌ بِهِ} (le complément d'objet direct) ?" },
+      "choices": [ { "fr": "Le nom qui subit l'action du verbe" }, { "fr": "Le sujet du verbe" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Dans {ar|ضَرَبَ زَيْدٌ يَاسِرًا}, {ar|يَاسِرًا} est le {ar|مَفْعُولٌ بِهِ} : il reçoit les coups. Celui qui fait l'action est le sujet ({ar|الْفَاعِلُ})."
+    },
+    {
+      "id": "medine-t2.q02.test#4",
+      "type": "question",
+      "prompt": { "fr": "Le {ar|مَفْعُولٌ بِهِ} est :" },
+      "choices": [ { "ar": "اِسْمٌ مَنْصُوبٌ" }, { "ar": "فِعْلٌ مَرْفُوعٌ" }, { "ar": "اِسْمٌ مَجْرُورٌ" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Le complément d'objet direct est un nom à l'accusatif : {ar|يَاسِرًا} dans {ar|ضَرَبَ زَيْدٌ يَاسِرًا}."
+    },
+    {
+      "id": "medine-t2.q02.test#5",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|لَكِنَّ} ?" },
+      "choices": [ { "ar": "الِاسْتِدْرَاكُ" }, { "ar": "التَّشْبِيهُ" }, { "ar": "التَّوْكِيدُ" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|لَكِنَّ} (« mais ») rectifie ou précise ce qui précède : c'est {ar|الِاسْتِدْرَاكُ}."
+    },
+    {
+      "id": "medine-t2.q02.test#6",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|كَأَنَّ} ?" },
+      "choices": [ { "ar": "الِاسْتِدْرَاكُ" }, { "ar": "التَّشْبِيهُ" }, { "ar": "التَّوْكِيدُ" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|كَأَنَّ} (« comme si ») compare une chose à une autre : c'est {ar|التَّشْبِيهُ}."
+    },
+    {
+      "id": "medine-t2.q02.test#7",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|إِنَّ} ?" },
+      "choices": [ { "ar": "الِاسْتِدْرَاكُ" }, { "ar": "التَّشْبِيهُ" }, { "ar": "التَّوْكِيدُ" } ],
+      "answer": 2,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|إِنَّ} (« certes ») appuie le sens de la phrase : c'est {ar|التَّوْكِيدُ}."
+    },
+    {
+      "id": "medine-t2.q02.test#8",
+      "type": "question",
+      "prompt": { "fr": "{ar|لَكِنَّ} et {ar|كَأَنَّ} sont des verbes." },
+      "choices": [ { "fr": "Vrai" }, { "fr": "Faux" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Faux : {ar|لَكِنَّ} et {ar|كَأَنَّ} sont des particules, sœurs de {ar|إِنَّ}."
+    },
+    {
+      "id": "medine-t2.q02.test#9",
+      "type": "multi",
+      "prompt": {
+        "fr": "Coche les pronoms collés du nominatif ({ar|الضَّمَائِرُ الْمُتَّصِلَةُ الْمَرْفُوعَةُ}), sujets d'un verbe au passé."
+      },
+      "choices": [
+        { "ar": "أَنَا" },
+        { "ar": "أَنْتَ" },
+        { "ar": "تُ" },
+        { "ar": "كَ" },
+        { "ar": "تُمَا" },
+        { "ar": "تُمْ" },
+        { "ar": "أَنْتُمْ" },
+        { "ar": "نَ" },
+        { "ar": "◌ُوا" },
+        { "ar": "نَا" }
+      ],
+      "answers": [2, 4, 5, 7, 8, 9],
+      "shuffle": false,
+      "points": 10,
+      "explain": "Les pronoms collés du nominatif sont les terminaisons du sujet d'un verbe au passé : {ar|تُ}, {ar|تُمَا}, {ar|تُمْ}, {ar|نَ}, {ar|◌ُوا} et {ar|نَا}. {ar|أَنَا}, {ar|أَنْتَ} et {ar|أَنْتُمْ} sont des pronoms isolés ; {ar|كَ} est un pronom collé du génitif ou de l'accusatif."
+    },
+    {
+      "id": "medine-t2.q02.test#10",
+      "type": "multi",
+      "prompt": { "fr": "Coche les pronoms isolés du nominatif ({ar|الضَّمَائِرُ الْمُنْفَصِلَةُ الْمَرْفُوعَةُ})." },
+      "choices": [
+        { "ar": "أَنَا" },
+        { "ar": "أَنْتَ" },
+        { "ar": "تُ" },
+        { "ar": "كَ" },
+        { "ar": "تُمَا" },
+        { "ar": "تُمْ" },
+        { "ar": "أَنْتُمْ" },
+        { "ar": "نَ" },
+        { "ar": "◌ُوا" },
+        { "ar": "نَا" },
+        { "ar": "هُمْ" },
+        { "ar": "أَنْتِ" }
+      ],
+      "answers": [0, 1, 6, 10, 11],
+      "shuffle": false,
+      "points": 10,
+      "explain": "Les pronoms isolés du nominatif s'écrivent seuls : {ar|أَنَا}, {ar|أَنْتَ}, {ar|أَنْتِ}, {ar|أَنْتُمْ}, {ar|هُمْ}. Les autres choix sont des terminaisons collées. {ar|هُمْ}, écrit seul, est le pronom isolé « ils » ; collé à un nom, c'est un pronom du génitif (« leur »)."
+    },
+    {
+      "id": "medine-t2.q02.test#11",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|كَوْكَبٌ}." },
+      "choices": [ { "fr": "La Terre" }, { "fr": "Un astre" }, { "fr": "Une rue" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|كَوْكَبٌ} : un astre, une planète."
+    },
+    {
+      "id": "medine-t2.q02.test#12",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|لَاعِبٌ}." },
+      "choices": [ { "fr": "Un dormeur" }, { "fr": "Un joueur" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|لَاعِبٌ} : un joueur."
+    },
+    {
+      "id": "medine-t2.q02.test#13",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|أَمْسِ}." },
+      "choices": [ { "fr": "Demain" }, { "fr": "Hier" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|أَمْسِ} : hier."
+    },
+    {
+      "id": "medine-t2.q02.test#14",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|رَأَى}." },
+      "choices": [ { "fr": "Dormir" }, { "fr": "Voir" }, { "fr": "Manger" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|رَأَى} : il a vu (voir)."
+    },
+    {
+      "id": "medine-t2.q02.test#15",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|مَصْرِفٌ}." },
+      "choices": [ { "fr": "La poste" }, { "fr": "Une banque" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|مَصْرِفٌ} : une banque."
+    },
+    {
+      "id": "medine-t2.q02.test#16",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|مَسْرُورٌ}." },
+      "choices": [ { "fr": "Triste" }, { "fr": "Content" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|مَسْرُورٌ} : ravi, content."
+    }
+  ]
+}

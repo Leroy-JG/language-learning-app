@@ -1,0 +1,203 @@
+{
+  "id": "medine-t2.q10.test",
+  "type": "test",
+  "title": "Défi 9",
+  "icon": "notebook",
+  "screens": [
+    {
+      "id": "medine-t2.q10.test#1",
+      "type": "multi",
+      "prompt": { "fr": "Quelles sont les fonctions de {ar|لَنْ} sur le verbe ? Coche-les." },
+      "choices": [
+        { "fr": "{ar|نَصْبُ الْفِعْلِ} : mettre le verbe à l'accusatif" },
+        { "fr": "{ar|جَزْمُ الْفِعْلِ} : mettre le verbe au jussif" },
+        { "fr": "{ar|نَفْيُ الْمُسْتَقْبَلِ} : nier le futur" },
+        { "fr": "{ar|نَفْيُ الْمَاضِي} : nier le passé" }
+      ],
+      "answers": [0, 2],
+      "shuffle": false,
+      "points": 10,
+      "explain": "{ar|لَنْ} met le verbe à l'accusatif et nie le futur : {ar|لَنْ يَكْتُبَ} (« il n'écrira pas »)."
+    },
+    {
+      "id": "medine-t2.q10.test#2",
+      "type": "multi",
+      "prompt": { "fr": "Quelles sont les fonctions de {ar|لَمْ} sur le verbe ? Coche-les." },
+      "choices": [
+        { "fr": "{ar|نَصْبُ الْفِعْلِ} : mettre le verbe à l'accusatif" },
+        { "fr": "{ar|جَزْمُ الْفِعْلِ} : mettre le verbe au jussif" },
+        { "fr": "{ar|نَفْيُ الْمُسْتَقْبَلِ} : nier le futur" },
+        { "fr": "{ar|نَفْيُ الْمَاضِي} : nier le passé" }
+      ],
+      "answers": [1, 3],
+      "shuffle": false,
+      "points": 10,
+      "explain": "{ar|لَمْ} met le verbe au jussif et nie le passé : {ar|لَمْ يَكْتُبْ} (« il n'a pas écrit »)."
+    },
+    {
+      "id": "medine-t2.q10.test#3",
+      "type": "multi",
+      "prompt": { "fr": "Quelles sont les fonctions de {ar|لَمَّا} sur le verbe ? Coche-les." },
+      "choices": [
+        { "fr": "{ar|نَصْبُ الْفِعْلِ} : mettre le verbe à l'accusatif" },
+        { "fr": "{ar|جَزْمُ الْفِعْلِ} : mettre le verbe au jussif" },
+        { "fr": "{ar|نَفْيُ الْمُسْتَقْبَلِ} : nier le futur" },
+        { "fr": "{ar|نَفْيُ الْمَاضِي إِلَى وَقْتِ الْكَلَامِ} : nier le passé jusqu'au moment présent" }
+      ],
+      "answers": [1, 3],
+      "shuffle": false,
+      "points": 10,
+      "explain": "{ar|لَمَّا} met le verbe au jussif et nie le passé jusqu'au moment présent : {ar|لَمَّا يَرْجِعْ} (« il n'est pas encore revenu »)."
+    },
+    {
+      "id": "medine-t2.q10.test#4",
+      "type": "multi",
+      "prompt": { "fr": "Quelle est la différence entre {ar|لَمْ} et {ar|لَمَّا} ? Coche les deux phrases justes." },
+      "choices": [
+        { "fr": "{ar|لَمْ} nie le passé, sans dire obligatoirement que la négation dure jusqu'au moment présent." },
+        { "fr": "{ar|لَمَّا} nie le passé jusqu'au moment présent, obligatoirement." },
+        { "fr": "{ar|لَمْ} nie le futur." },
+        { "fr": "{ar|لَمَّا} met le verbe à l'accusatif." }
+      ],
+      "answers": [0, 1],
+      "shuffle": false,
+      "points": 10,
+      "explain": "Avec {ar|لَمْ يَرْجِعْ}, on dit seulement qu'il n'est pas revenu (il est peut-être revenu depuis). Avec {ar|لَمَّا يَرْجِعْ}, il n'est toujours pas revenu à cet instant, et on l'attend. Les deux mettent le verbe au jussif."
+    },
+    {
+      "id": "medine-t2.q10.test#5",
+      "type": "multi",
+      "prompt": { "fr": "Quels sont les rôles du {ar|كَافُ التَّشْبِيهِ} (le {ar|كَ} de la comparaison) ? Coche-les." },
+      "choices": [
+        { "fr": "Mettre le nom à l'accusatif ({ar|مَنْصُوبٌ})." },
+        { "fr": "Mettre le nom au génitif ({ar|مَجْرُورٌ})." },
+        { "fr": "Exprimer la comparaison entre deux choses." },
+        { "fr": "Exprimer la quantité d'une chose." }
+      ],
+      "answers": [1, 2],
+      "shuffle": false,
+      "points": 10,
+      "explain": "Le {ar|كَ} est une préposition : il met le nom au génitif et exprime la comparaison : {ar|زَيْدٌ كَعَالِمٍ}."
+    },
+    {
+      "id": "medine-t2.q10.test#6",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|مُشْطٌ}." },
+      "choices": [ { "fr": "Un peigne" }, { "fr": "Un bouton" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|مُشْطٌ} : un peigne."
+    },
+    {
+      "id": "medine-t2.q10.test#7",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|لِصٌّ}." },
+      "choices": [ { "fr": "Un voleur" }, { "fr": "Un miroir" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|لِصٌّ} : un voleur."
+    },
+    {
+      "id": "medine-t2.q10.test#8",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|مِرْآةٌ}." },
+      "choices": [ { "fr": "Un voleur" }, { "fr": "Un miroir" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|مِرْآةٌ} : un miroir."
+    },
+    {
+      "id": "medine-t2.q10.test#9",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|مُفِيدٌ}." },
+      "choices": [ { "fr": "Dangereux" }, { "fr": "Utile" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|مُفِيدٌ} : utile."
+    },
+    {
+      "id": "medine-t2.q10.test#10",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|ذَبَحَ}." },
+      "choices": [ { "fr": "Égorger" }, { "fr": "Courir" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|ذَبَحَ} : il a égorgé (égorger)."
+    },
+    {
+      "id": "medine-t2.q10.test#11",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|كَفَى}." },
+      "choices": [ { "fr": "Laisser" }, { "fr": "Suffire" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|كَفَى} : il a suffi (suffire)."
+    },
+    {
+      "id": "medine-t2.q10.test#12",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|تَرَكَ}." },
+      "choices": [ { "fr": "Laisser" }, { "fr": "Suffire" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|تَرَكَ} : il a laissé, il a délaissé (laisser)."
+    },
+    {
+      "id": "medine-t2.q10.test#13",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|جَزَى}." },
+      "choices": [ { "fr": "Laisser" }, { "fr": "Récompenser" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|جَزَى} : il a récompensé (récompenser)."
+    },
+    {
+      "id": "medine-t2.q10.test#14",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|أَبَدًا}." },
+      "choices": [ { "fr": "Jamais" }, { "fr": "Parfois" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|أَبَدًا} : jamais (avec une négation : {ar|لَنْ أَتْرُكَ الصَّلَاةَ أَبَدًا}, « je ne délaisserai jamais la prière »)."
+    },
+    {
+      "id": "medine-t2.q10.test#15",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|صَبَرَ}." },
+      "choices": [ { "fr": "Patienter" }, { "fr": "Rechercher" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|صَبَرَ} : il a patienté (patienter)."
+    },
+    {
+      "id": "medine-t2.q10.test#16",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|حَرِيرٌ}." },
+      "choices": [ { "fr": "Une différence" }, { "fr": "De la soie" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|حَرِيرٌ} : de la soie."
+    },
+    {
+      "id": "medine-t2.q10.test#17",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|فَرْقٌ}." },
+      "choices": [ { "fr": "Une différence" }, { "fr": "De la soie" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|فَرْقٌ} : une différence."
+    }
+  ]
+}

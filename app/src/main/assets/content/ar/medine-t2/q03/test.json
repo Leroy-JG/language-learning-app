@@ -1,0 +1,247 @@
+{
+  "id": "medine-t2.q03.test",
+  "type": "test",
+  "title": "Défi 3",
+  "icon": "notebook",
+  "screens": [
+    {
+      "id": "medine-t2.q03.test#1",
+      "type": "multi",
+      "prompt": { "fr": "Parmi ces mots, lesquels sont des verbes de la famille de {ar|كَانَ} ({ar|كَانَ وَأَخَوَاتُهَا}) ?" },
+      "choices": [ { "ar": "إِنَّ" }, { "ar": "كَانَ" }, { "ar": "لَعَلَّ" }, { "ar": "لَيْسَ" }, { "ar": "كَأَنَّ" } ],
+      "answers": [1, 3],
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|كَانَ} et {ar|لَيْسَ} sont des verbes. {ar|إِنَّ}, {ar|لَعَلَّ} et {ar|كَأَنَّ} sont des particules : elles appartiennent à la famille de {ar|إِنَّ}."
+    },
+    {
+      "id": "medine-t2.q03.test#2",
+      "type": "question",
+      "prompt": {
+        "fr": "{ar|كَانَ وَأَخَوَاتُهَا} agissent sur le sujet et le prédicat. Laquelle de ces descriptions est juste ?"
+      },
+      "choices": [
+        {
+          "fr": "Le sujet est le nom de {ar|كَانَ} ({ar|اِسْمُ كَانَ}), à l'accusatif ; le prédicat est le prédicat de {ar|كَانَ} ({ar|خَبَرُ كَانَ}), au nominatif."
+        },
+        {
+          "fr": "Le sujet est le nom de {ar|كَانَ} ({ar|اِسْمُ كَانَ}), au nominatif ; le prédicat est le prédicat de {ar|كَانَ} ({ar|خَبَرُ كَانَ}), à l'accusatif."
+        }
+      ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Avec {ar|كَانَ}, le sujet reste au nominatif et le prédicat passe à l'accusatif : {ar|كَانَ زَيْدٌ عَالِمًا}."
+    },
+    {
+      "id": "medine-t2.q03.test#3",
+      "type": "question",
+      "prompt": {
+        "fr": "{ar|إِنَّ وَأَخَوَاتُهَا} agissent sur le sujet et le prédicat. Laquelle de ces descriptions est juste ?"
+      },
+      "choices": [
+        {
+          "fr": "Le sujet est le nom de {ar|إِنَّ} ({ar|اِسْمُ إِنَّ}), à l'accusatif ; le prédicat est le prédicat de {ar|إِنَّ} ({ar|خَبَرُ إِنَّ}), au nominatif."
+        },
+        {
+          "fr": "Le sujet est le nom de {ar|إِنَّ} ({ar|اِسْمُ إِنَّ}), au nominatif ; le prédicat est le prédicat de {ar|إِنَّ} ({ar|خَبَرُ إِنَّ}), à l'accusatif."
+        }
+      ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Avec {ar|إِنَّ} et ses sœurs, le sujet passe à l'accusatif et le prédicat reste au nominatif : {ar|إِنَّ زَيْدًا عَالِمٌ}."
+    },
+    {
+      "id": "medine-t2.q03.test#4",
+      "type": "multi",
+      "prompt": {
+        "fr": "Quels sont les pronoms collés du nominatif ({ar|الضَّمَائِرُ الْمُتَّصِلَةُ الْمَرْفُوعَةُ}), sujets d'un verbe au passé, dans cette liste ?"
+      },
+      "choices": [
+        { "ar": "أَنَا" },
+        { "ar": "أَنْتَ" },
+        { "ar": "تُ" },
+        { "ar": "نَا" },
+        { "ar": "كَ" },
+        { "fr": "{ar|◌ِي} : « mon », « me »" },
+        { "ar": "كُمَا" },
+        { "ar": "تُمْ" },
+        { "ar": "◌ُوا" },
+        { "ar": "نَ" },
+        { "ar": "هُمْ" }
+      ],
+      "answers": [2, 3, 7, 8, 9],
+      "shuffle": false,
+      "points": 5,
+      "explain": "Les pronoms collés du nominatif sont {ar|تُ}, {ar|نَا}, {ar|تُمْ}, {ar|◌ُوا} et {ar|نَ} (sujets d'un verbe au passé). {ar|أَنَا} et {ar|أَنْتَ} sont isolés ; {ar|كَ}, {ar|◌ِي} (« mon »), {ar|كُمَا} et {ar|هُمْ} se collent à un nom ou à une préposition (génitif) ou à un verbe comme complément (accusatif)."
+    },
+    {
+      "id": "medine-t2.q03.test#5",
+      "type": "multi",
+      "prompt": {
+        "fr": "Quels sont les pronoms isolés du nominatif ({ar|الضَّمَائِرُ الْمُنْفَصِلَةُ الْمَرْفُوعَةُ}) dans cette liste ?"
+      },
+      "choices": [
+        { "ar": "أَنَا" },
+        { "ar": "أَنْتَ" },
+        { "ar": "كَ" },
+        { "ar": "هِيَ" },
+        { "ar": "كُمْ" },
+        { "ar": "تُمْ" },
+        { "ar": "هُمْ" },
+        { "ar": "هَا" }
+      ],
+      "answers": [0, 1, 3, 6],
+      "shuffle": false,
+      "points": 5,
+      "explain": "Les pronoms isolés du nominatif sont {ar|أَنَا}, {ar|أَنْتَ}, {ar|هِيَ} et {ar|هُمْ}. {ar|كَ}, {ar|كُمْ}, {ar|تُمْ} et {ar|هَا} se collent à un mot. {ar|هُمْ}, écrit seul, est le pronom isolé « ils » (collé à un nom, c'est un pronom du génitif : « leur »)."
+    },
+    {
+      "id": "medine-t2.q03.test#6",
+      "type": "multi",
+      "prompt": {
+        "fr": "Quels sont les pronoms collés de l'accusatif ({ar|الضَّمَائِرُ الْمُتَّصِلَةُ الْمَنْصُوبَةُ}) dans cette liste ?"
+      },
+      "choices": [
+        { "ar": "كَ" },
+        { "ar": "◌ِي" },
+        { "ar": "نَا" },
+        { "ar": "كُمْ" },
+        { "ar": "أَنْتَ" },
+        { "ar": "هُوَ" },
+        { "ar": "تُمْ" },
+        { "ar": "هُ" },
+        { "ar": "هُمَا" },
+        { "ar": "◌ُوا" }
+      ],
+      "answers": [0, 1, 2, 3, 7, 8],
+      "shuffle": false,
+      "points": 5,
+      "explain": "Les pronoms collés de l'accusatif (complément d'un verbe, sujet de {ar|إِنَّ}) sont {ar|كَ}, {ar|نَا}, {ar|كُمْ}, {ar|هُ}, {ar|هُمَا} et le pronom « me ». {ar|أَنْتَ} et {ar|هُوَ} sont des pronoms isolés ; {ar|تُمْ} et {ar|◌ُوا} sont des sujets collés (nominatif). Le {ar|ي} de « me » est {ar|نِي} après un verbe ({ar|ضَرَبَنِي}) et {ar|ي} après {ar|إِنَّ} ({ar|إِنِّي})."
+    },
+    {
+      "id": "medine-t2.q03.test#7",
+      "type": "multi",
+      "prompt": {
+        "fr": "Quels sont les pronoms collés du génitif ({ar|الضَّمَائِرُ الْمُتَّصِلَةُ الْمَجْرُورَةُ}) dans cette liste ?"
+      },
+      "choices": [
+        { "ar": "أَنْتَ" },
+        { "ar": "◌ِي" },
+        { "ar": "كَ" },
+        { "ar": "تُمْ" },
+        { "ar": "كُمْ" },
+        { "ar": "هَا" },
+        { "ar": "◌ُوا" },
+        { "ar": "هُوَ" }
+      ],
+      "answers": [1, 2, 4, 5],
+      "shuffle": false,
+      "points": 5,
+      "explain": "Les pronoms collés du génitif (après une préposition ou second terme d'une annexion) sont le pronom « mon », {ar|كَ}, {ar|كُمْ} et {ar|هَا}. {ar|أَنْتَ} et {ar|هُوَ} sont isolés ; {ar|تُمْ} et {ar|◌ُوا} sont des sujets collés (nominatif)."
+    },
+    {
+      "id": "medine-t2.q03.test#8",
+      "type": "question",
+      "prompt": {
+        "fr": "À une exception près (« me »), les pronoms collés du génitif sont les mêmes que ceux de l'accusatif."
+      },
+      "choices": [ { "fr": "Vrai" }, { "fr": "Faux" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Vrai : {ar|كِتَابُكَ} et {ar|أَكْرَمَكَ}, {ar|كِتَابُهُ} et {ar|أَكْرَمَهُ}… (À l'adaptation {ar|هُ} → {ar|هِ} près après une kasra.) Seul « me » change avec un verbe : {ar|نِي} ({ar|ضَرَبَنِي}), contre {ar|ي} avec un nom ({ar|كِتَابِي})."
+    },
+    {
+      "id": "medine-t2.q03.test#9",
+      "type": "question",
+      "prompt": { "fr": "{ar|كَانَ} + {ar|زَيْدٌ عَالِمٌ} = ?" },
+      "choices": [ { "ar": "كَانَ زَيْدًا عَالِمٌ" }, { "ar": "كَانَ زَيْدٌ عَالِمًا" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Après {ar|كَانَ}, le sujet reste au nominatif ({ar|زَيْدٌ}) et le prédicat passe à l'accusatif ({ar|عَالِمًا})."
+    },
+    {
+      "id": "medine-t2.q03.test#10",
+      "type": "question",
+      "prompt": { "fr": "{ar|إِنَّ} + {ar|زَيْدٌ عَالِمٌ} = ?" },
+      "choices": [ { "ar": "إِنَّ زَيْدًا عَالِمٌ" }, { "ar": "إِنَّ زَيْدٌ عَالِمًا" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Après {ar|إِنَّ}, le sujet passe à l'accusatif ({ar|زَيْدًا}) et le prédicat reste au nominatif ({ar|عَالِمٌ})."
+    },
+    {
+      "id": "medine-t2.q03.test#11",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|مُسْتَشْفًى}." },
+      "choices": [ { "fr": "Une école" }, { "fr": "Un hôpital" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 6,
+      "explain": "{ar|مُسْتَشْفًى} : un hôpital."
+    },
+    {
+      "id": "medine-t2.q03.test#12",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|جَاءَ}." },
+      "choices": [ { "fr": "Venir, arriver" }, { "fr": "Partir, s'en aller" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 6,
+      "explain": "{ar|جَاءَ} : il est venu (venir, arriver)."
+    },
+    {
+      "id": "medine-t2.q03.test#13",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|جَلَسَ}." },
+      "choices": [ { "fr": "S'asseoir" }, { "fr": "Se lever" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 6,
+      "explain": "{ar|جَلَسَ} : il s'est assis (s'asseoir)."
+    },
+    {
+      "id": "medine-t2.q03.test#14",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|مَكْتَبٌ}." },
+      "choices": [ { "fr": "Un bureau" }, { "fr": "Un cahier" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 6,
+      "explain": "{ar|مَكْتَبٌ} : un bureau."
+    },
+    {
+      "id": "medine-t2.q03.test#15",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|كَتَبَ}." },
+      "choices": [ { "fr": "Lire" }, { "fr": "Écrire" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|كَتَبَ} : il a écrit (écrire)."
+    },
+    {
+      "id": "medine-t2.q03.test#16",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|سَمِعَ}." },
+      "choices": [ { "fr": "Parler" }, { "fr": "Entendre" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|سَمِعَ} : il a entendu (entendre)."
+    },
+    {
+      "id": "medine-t2.q03.test#17",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|قَرَأَ}." },
+      "choices": [ { "fr": "Lire" }, { "fr": "Écrire" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|قَرَأَ} : il a lu (lire)."
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "id": "medine-t2.q08.test",
+  "type": "test",
+  "title": "Défi 7",
+  "icon": "notebook",
+  "screens": [
+    {
+      "id": "medine-t2.q08.test#1",
+      "type": "multi",
+      "prompt": { "fr": "Il existe deux sortes de {ar|الْجَوَازِمُ}. Lesquelles ? Coche-les." },
+      "choices": [
+        { "ar": "مَا يَجْزِمُ فِعْلًا وَاحِدًا" },
+        { "ar": "مَا يَجْزِمُ اسْمًا ظَاهِرًا" },
+        { "ar": "مَا يَجْزِمُ ثَلَاثَةَ أَفْعَالٍ" },
+        { "ar": "مَا يَجْزِمُ فِعْلَيْنِ اثْنَيْنِ" }
+      ],
+      "answers": [0, 3],
+      "shuffle": false,
+      "points": 10,
+      "explain": "Certains {ar|الْجَوَازِمُ} mettent au jussif un seul verbe ({ar|لَمْ}, {ar|لَا} d'interdiction), d'autres deux verbes ({ar|إِنْ} : {ar|إِنْ تَدْرُسْ تَنْجَحْ}). Un {ar|جَازِمٌ} agit sur des verbes, pas sur un nom."
+    },
+    {
+      "id": "medine-t2.q08.test#2",
+      "type": "question",
+      "prompt": { "fr": "{ar|لَا النَّاهِيَةُ} exprime :" },
+      "choices": [ { "fr": "La négation" }, { "fr": "L'interdiction" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|لَا النَّاهِيَةُ} interdit ({ar|لَا تَكْتُبْ} : « n'écris pas ! »). C'est {ar|لَا النَّافِيَةُ} qui exprime la négation."
+    },
+    {
+      "id": "medine-t2.q08.test#3",
+      "type": "question",
+      "prompt": { "fr": "{ar|لَا النَّافِيَةُ} exprime :" },
+      "choices": [ { "fr": "La négation" }, { "fr": "L'interdiction" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|لَا النَّافِيَةُ} nie seulement ({ar|لَا تَكْتُبُ} : « tu n'écris pas »), sans changer la damma du verbe."
+    },
+    {
+      "id": "medine-t2.q08.test#4",
+      "type": "multi",
+      "prompt": { "fr": "Quels sont les pronoms sujets du verbe à l'impératif ({ar|فِعْلُ الْأَمْرِ}) ? Coche-les." },
+      "choices": [
+        { "ar": "نَا" },
+        { "fr": "{ar|◌ِي} ({ar|يَاءُ الْمُخَاطَبَةِ}) : « toi » (une femme)" },
+        { "ar": "أَنَا" },
+        { "ar": "تُ" },
+        { "fr": "{ar|◌َا} ({ar|أَلِفُ الِاثْنَيْنِ}) : « vous deux »" },
+        { "fr": "{ar|◌ُو} ({ar|وَاوُ الْجَمَاعَةِ}) : « vous » (plusieurs hommes)" },
+        { "ar": "تُمْ" },
+        { "ar": "كَ" },
+        { "fr": "{ar|◌ْنَ} ({ar|نُونُ النِّسْوَةِ}) : « vous » (plusieurs femmes)" }
+      ],
+      "answers": [1, 4, 5, 8],
+      "shuffle": false,
+      "points": 10,
+      "explain": "L'impératif ne s'adresse qu'à « toi » ou « vous » : ses pronoms sujets sont le {ar|ي}, l'{ar|ا}, le {ar|و} et le {ar|نَ} ({ar|اُكْتُبِي}, {ar|اُكْتُبَا}, {ar|اُكْتُبُوا}, {ar|اُكْتُبْنَ}). {ar|أَنَا}, {ar|نَا}, {ar|تُ} et {ar|تُمْ} ne servent pas à l'impératif ; {ar|كَ} est un pronom du génitif ou de l'accusatif."
+    },
+    {
+      "id": "medine-t2.q08.test#5",
+      "type": "question",
+      "prompt": { "fr": "L'impératif ({ar|فِعْلُ الْأَمْرِ}) se construit à partir de :" },
+      "choices": [
+        { "ar": "الْمُضَارِعُ الْمَنْصُوبُ" },
+        { "ar": "الْمُضَارِعُ الْمَجْزُومُ" },
+        { "ar": "الْمَاضِي" },
+        { "ar": "الْمَصْدَرُ" }
+      ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 10,
+      "explain": "On part du présent au jussif ({ar|لَمْ تَكْتُبْ}), on supprime la lettre du présent et, si besoin, on ajoute une hamza de liaison : {ar|اُكْتُبْ}."
+    },
+    {
+      "id": "medine-t2.q08.test#6",
+      "type": "question",
+      "prompt": { "fr": "Le verbe {ar|كَادَ} fait partie des abrogeants ({ar|النَّوَاسِخُ})." },
+      "choices": [ { "fr": "Vrai" }, { "fr": "Faux" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Vrai : {ar|كَادَ} entre sur une phrase nominale, comme {ar|كَانَ} : le sujet reste au nominatif et le prédicat est un verbe au présent : {ar|كَادَ زَيْدٌ يَذْهَبُ}."
+    },
+    {
+      "id": "medine-t2.q08.test#7",
+      "type": "question",
+      "prompt": { "fr": "Le verbe à l'impératif ({ar|فِعْلُ الْأَمْرِ}) est toujours invariable ({ar|مَبْنِيٌّ})." },
+      "choices": [ { "fr": "Vrai" }, { "fr": "Faux" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 10,
+      "explain": "Vrai : l'impératif est toujours invariable ; sa fin dépend surtout de la personne à qui l'on parle."
+    },
+    {
+      "id": "medine-t2.q08.test#8",
+      "type": "question",
+      "prompt": { "fr": "{ar|لَا} (interdiction) + {ar|تَكْتُبُ} = ?" },
+      "choices": [ { "ar": "لَا تَكْتُبُ" }, { "ar": "لَا تَكْتُبَ" }, { "ar": "لَا تَكْتُبْ" } ],
+      "answer": 2,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Le {ar|لَا} d'interdiction met le verbe au jussif : le sukūn."
+    },
+    {
+      "id": "medine-t2.q08.test#9",
+      "type": "question",
+      "prompt": { "fr": "{ar|لَا} (interdiction) + {ar|تَكْتُبِينَ} = ?" },
+      "choices": [ { "ar": "لَا تَكْتُبِي" }, { "ar": "لَا تَكْتُبِينَ" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Pour « toi » (une femme), le {ar|ن} tombe au jussif : {ar|لَا تَكْتُبِي}."
+    },
+    {
+      "id": "medine-t2.q08.test#10",
+      "type": "question",
+      "prompt": { "fr": "{ar|لَا} (interdiction) + {ar|تَكْتُبْنَ} = ?" },
+      "choices": [ { "ar": "لَا تَكْتُبْنَ" }, { "ar": "لَا تَكْتُبْ" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Le {ar|نَ} des femmes est un pronom : il ne tombe pas, et le verbe reste invariable : {ar|لَا تَكْتُبْنَ}."
+    },
+    {
+      "id": "medine-t2.q08.test#11",
+      "type": "question",
+      "prompt": { "fr": "Le prédicat ({ar|الْخَبَرُ}) de {ar|كَادَ} est :" },
+      "choices": [ { "fr": "Un nom" }, { "fr": "Un verbe au présent" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Après {ar|كَادَ}, le prédicat est un verbe au présent : {ar|كَادَ زَيْدٌ يَذْهَبُ}."
+    },
+    {
+      "id": "medine-t2.q08.test#12",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|مَقْعَدٌ}." },
+      "choices": [ { "fr": "Une porte" }, { "fr": "Un siège" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|مَقْعَدٌ} : un siège."
+    },
+    {
+      "id": "medine-t2.q08.test#13",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|بَكَى}." },
+      "choices": [ { "fr": "Rire" }, { "fr": "Pleurer" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|بَكَى} : il a pleuré (pleurer)."
+    },
+    {
+      "id": "medine-t2.q08.test#14",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|ضَحِكَ}." },
+      "choices": [ { "fr": "Rire" }, { "fr": "Pleurer" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|ضَحِكَ} : il a ri (rire)."
+    },
+    {
+      "id": "medine-t2.q08.test#15",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|كَادَ}." },
+      "choices": [ { "fr": "Être sur le point de (faire)" }, { "fr": "Se lever" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|كَادَ} : il a failli, il a été sur le point de (faire)."
+    },
+    {
+      "id": "medine-t2.q08.test#16",
+      "type": "question",
+      "prompt": { "fr": "Coche la bonne traduction de {ar|اِنْقَلَبَ}." },
+      "choices": [ { "fr": "Se battre" }, { "fr": "Se renverser" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|اِنْقَلَبَ} : il s'est renversé, il s'est retourné (se renverser)."
+    }
+  ]
+}
