@@ -12,7 +12,7 @@ Un seul PDF de diapositives (« Livre de Médine, Tome 2 », cours numéros **22
   les trois marques de base (`الرَّفْعُ` damma, `النَّصْبُ` fatha, `الْجَزْمُ` sukūn), les deux cas de l'`إِعْرَابٌ فَرْعِيٌّ` (les trois pronoms sujets `ي`, `ا`, `و` ; les trois lettres finales `و`, `ي`, `ى`), `الْأَفْعَالُ الْخَمْسَةُ`,
   `الْفِعْلُ الْمُعْتَلُّ الْآخِرِ`, le grand schéma du présent, puis la page du livre `حَالَاتُ الْمُضَارِعِ الثَّلَاثُ` : le présent de `ذَهَبَ` à dix personnes, au nominatif, avec `لَنْ` et avec `لَمْ`. **Tout cela a déjà été enseigné** (chapitres 11 à 13 du tome 2 et « Révision 1 » : `r01.revue-1` à `revue-5`) ; seul le tableau de `ذَهَبَ` est nouveau comme support.
 - **Cours 23, `إِعْرَابٌ`, `جَمْعُ الْمُذَكَّرِ السَّالِمِ`, révision** (pages 16 à 27) : `إِعْرَابُ الِاسْمِ الْأَصْلِيُّ` (`كِتَابٌ` / `كِتَابًا` / `كِتَابٍ`), `الْإِعْرَابُ الْفَرْعِيُّ` (quatre sortes de noms, avec un exemple par cas) et `إِعْرَابُ جَمْعِ الْمُذَكَّرِ السَّالِمِ`
-  (`و` / `ي` / `ي`) : rappels de `medine-t2.l20.revue-1` ; puis le **texte du livre** (deux pages : les nouveaux enseignants, la classe de trente étudiants, le livre « قِصَصُ النَّبِيِّينَ », le prix des sacs), les **exercices 1 à 12** (images de pages) et le **vocabulaire nouveau** (neuf noms, deux verbes, dont `نَجَحَ` déjà enseigné).
+  (`و` / `ي` / `ي`) : rappels de `medine-t2.l20.revue-1` ; puis le **texte du livre** (deux pages : les nouveaux enseignants, la classe de trente étudiants, le livre « قَصَصُ النَّبِيِّينَ », le prix des sacs), les **exercices 1 à 12** (images de pages) et le **vocabulaire nouveau** (neuf noms, deux verbes, dont `نَجَحَ` déjà enseigné).
 
 ## Plan du chapitre
 
@@ -67,7 +67,7 @@ Outils de la palette : `sort` dans presque chaque activité (états du verbe, ma
 - **`لَا` + passé** : la règle de répétition vaut « quand on rapporte un fait » ; elle n'est pas obligatoire dans une invocation (`دُعَاءٌ`) — règle classique (Ibn Hishām, `مُغْنِي اللَّبِيبِ`). Pour nier un seul verbe au passé, on emploie `مَا`.
 - **Pluriel masculin régulier** : le `ن` final porte une fatha (`◌ُونَ`, `◌ِينَ`), au duel une kasra (`◌َانِ`, `◌َيْنِ`) ; en général il désigne des personnes de sexe masculin et les adjectifs qui les décrivent ; un adjectif peut être au pluriel régulier même si le nom décrit est un pluriel brisé (`طُلَّابٌ مُجْتَهِدُونَ`).
 - **Dizaines** : elles ne changent pas selon le genre et se terminent comme le pluriel masculin régulier (`◌ُونَ` / `◌ِينَ`) ; le nom compté est au singulier, à l'accusatif.
-- **`النَّبِيُّونَ` / `النَّبِيِّينَ`** : pluriel masculin régulier de `نَبِيٌّ`, à côté de `أَنْبِيَاءُ` (titre du livre `قِصَصُ النَّبِيِّينَ`).
+- **`النَّبِيُّونَ` / `النَّبِيِّينَ`** : pluriel masculin régulier de `نَبِيٌّ`, à côté de `أَنْبِيَاءُ` (titre du livre `قَصَصُ النَّبِيِّينَ` ; le chapitre l'écrivait d'abord `قِصَصُ النَّبِيِّينَ`, aligné ensuite sur la diapositive du professeur, voir `docs/sources-t2-revision-3.md`).
 - **`أَمِيرُ الْمُؤْمِنِينَ`**, titre des califes ; **`فَضِيلَةُ الشَّيْخِ`**, titre de respect (« Son Éminence le cheikh ») ; `أُمَرَاءُ`, `جَوَائِزُ`, `فَضَائِلُ` sont des noms sans tanwin (modèle `مَفَاعِلُ` / `فُعَلَاءُ`).
 - **Voyelle de l'alif de l'impératif** selon la voyelle de la lettre du milieu au présent : `يَرْسُبُ` → `اُرْسُبْ`, `يَنْجَحُ` → `اِنْجَحْ`.
 - **Du pays à l'habitant** : `بَاكِسْتَانُ` → `بَاكِسْتَانِيٌّ`, comme `الْهِنْدُ` → `هِنْدِيٌّ` ; pluriel régulier `بَاكِسْتَانِيُّونَ` (et `هُنُودٌ`, pluriel brisé, pour les Indiens).

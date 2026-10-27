@@ -430,7 +430,7 @@ Le validateur refuse هٰذَا ou ذٰلِكَ devant un nom marqué féminin, 
   - `تِلْكَ` : seulement citée au chapitre 6 ; les phrases du livre qui l'emploient sont reformulées avec
     `هٰذِهِ` / `ذٰلِكَ` (le chapitre 7 l'enseigne ensuite : on pourrait remettre les phrases d'origine) ;
   - `إِنْكِلْتِرَا` (l'Angleterre) et `سُوِيسْرَا` (la Suisse) : la voyellisation des noms étrangers varie
-    (le PDF et le livre ne s'accordent pas) ; l'Angleterre est remplacée par la France ou l'Allemagne
+    (le PDF et le livre ne s'accordent pas ; `إِنْجِلْتِرَا` est l'autre graphie courante : signalée dans la note du mot (leçon 19) et acceptée dans les saisies des leçons 14 et 21) ; l'Angleterre est remplacée par la France ou l'Allemagne
     dans les phrases du livre ; `مُؤَذِّنٌ` (exercice 2, phrase 8) est remplacé par `إِمَامٌ` (le chapitre 7 enseigne ensuite `مُؤَذِّنٌ`) ;
   - `مُجْتَهِدٌ` et `مُتَحَجِّبَةٌ` (exemples de l'introduction) : non repris, remplacés par `وَاقِفُونَ`,
     `غَنِيٌّ` et `طَالِبَةٌ` ;
@@ -827,7 +827,7 @@ Notes de choix dans un fichier à part : `docs/sources-lecon-17.md` (les chapitr
   - rythme : pas de 4 présentations d'affilée ni de 3 `typing` d'affilée ;
   - notes ajoutées : chiffres ٥ / ٠ et chiffres du Maghreb, `ن` du duel, `كُلُّ` + nom défini, `ثَمَانِيَ` à l'accusatif, récitation des nombres sans nom (forme en `ة`), `قُدَمَاءُ`, « qirsh » invariable en français dans l'app (convention), plusieurs pays ont un riyal ;
   - ids stables : les écrans ajoutés après le premier push portent un suffixe (`vocab-1#3b`, `quiz#14b`).
-  - `قُدَامَى` pluriel de `قَدِيمٌ` : attesté (Wiktionnaire, dictionnaires modernes) mais non retrouvé dans Lisān al-ʿArab / al-Wasīṭ par le relecteur : **à confirmer avec le professeur**.
+  - `قُدَامَى` pluriel de `قَدِيمٌ` : attesté dans le Qāmūs (`قَدِيمٌ وَقُدَامٌ ج قُدَمَاءُ وَقُدَامَى وَقَدَائِمُ`) ; la note du mot cite aussi `قُدَمَاءُ`. **Décision** : rien à changer.
 - **Pas de nouvelle icône.** Modification de `core` : `ArabicScript.problems` accepte les chiffres arabes seuls.
 
 ### Leçon 20 (`l20`)
@@ -847,7 +847,7 @@ Notes de choix dans un fichier à part : `docs/sources-lecon-17.md` (les chapitr
   - **ex. 3, question 9** (`كم جامعةً`) : le PDF ne donne pas de complément ; l'app ajoute `فِي بَلَدِكِ` ;
   - **ex. 3** : les questions sont vocalisées avec `لَكِ` (féminin), comme le dialogue du même cours ; la réponse ne dépend pas de ce choix ;
   - **ex. 4** : donné en français avec des chiffres (« J'ai 10 livres et 7 revues. ») plutôt qu'en arabe avec des chiffres, car l'audio d'une question arabe contenant des chiffres dirait le nombre en toutes lettres et trahirait la réponse ;
-  - `أُرُوبَّا` : la carte du PDF écrit les lettres dans cet ordre (sans و après l'alif) ; l'app garde la forme du chapitre 19 (`أُورُبَّا`, avec `أُورُوبَّا` acceptée à la saisie) ; **à confirmer avec le professeur** ;
+  - `أُرُوبَّا` : la carte du PDF écrit les lettres dans cet ordre (sans و après l'alif) ; l'app garde la forme du chapitre 19 (`أُورُبَّا`, avec `أُورُوبَّا` acceptée à la saisie) ; **décision** : la graphie de la carte n'est pas reprise (`أُورُبَّا` est aussi celle de l'exercice 3 de la leçon 21 du livre) ;
   - exemple de `مَجَلَّةٌ` du PDF (`يَقْرَأُ زَيْدٌ الْمَجَلَّةَ الْجَدِيدَةَ`) non repris : `يَقْرَأُ` n'est pas enseigné ; remplacé par `عِنْدِي ثَلَاثُ مَجَلَّاتٍ` (phrase 14 de l'exercice 2) ;
   - `جَدِيدَاتٍ` (exemple de `كَلِمَةٌ` du PDF) et `جَدِيدَةٍ` (exercice 2, phrase 13) sont tous deux acceptés ;
   - fautes de typographie du PDF non reproduites (chiffre « ه » pour ٥, « ١٥ » pour ١٠).
@@ -880,7 +880,7 @@ Notes de choix dans un fichier à part : `docs/sources-lecon-17.md` (les chapitr
   - exemples du tableau remplacés quand ils emploient des mots non enseignés : `لَوْنُ الشَّمْسِ أَصْفَرُ` (les couleurs ne sont pas enseignées) → `مَا لَوْنُ الْقَمِيصِ؟` ; `نُؤْمِنُ بِالْأَنْبِيَاءِ` → `إِبْرَاهِيمُ وَيُوسُفُ وَإِسْمَاعِيلُ أَنْبِيَاءُ.` ; `لٰكِنْ` n'a pas d'exemple dans le PDF (exemple ajouté) ;
   - exercice 1, question 3 : `أَمْ` n'est pas dans le tableau du PDF mais l'exercice l'emploie : il est présenté comme mot nouveau dans `vocab-1` ;
   - exercice 3 : « les pays du texte qui sont en Asie, en Afrique, en Europe » → tri de huit pays (sans `تُرْكِيَا`, à cheval sur l'Asie et l'Europe, ni `أَمْرِيكَا`) ; la formule du livre `الْبِلَادُ الَّتِي فِي…` (pronom relatif non enseigné) n'est pas reprise ;
-  - le livre met `الْمَدِينَةُ` sans autre précision : traduit « Médine » (note : littéralement « la ville »).
+  - le livre met `الْمَدِينَةُ` sans autre précision : traduit « Médine » (note : littéralement « la ville » ; le sens « Médine » vient du contexte, dit dans la note). **Décision** : on garde « Médine ».
 - **Choix de contenu :**
   - `ذَاكَ` a un `gender` `m` comme `ذٰلِكَ` et la traduction « cela, celui-là (loin, forme courte) » ; le validateur (`ArabicScript.distractorKey`, contrôle des démonstratifs devant un nom) traite désormais `ذَاكَ` comme `ذٰلِكَ` (test ajouté) ; les exercices acceptent les deux ;
   - `ذَاكَ` n'est pas présenté comme une distance « moyenne » (point discuté chez les grammairiens ; le professeur dit « même emploi ») ;
