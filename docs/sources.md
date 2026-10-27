@@ -880,7 +880,7 @@ Notes de choix dans un fichier à part : `docs/sources-lecon-17.md` (les chapitr
   - exemples du tableau remplacés quand ils emploient des mots non enseignés : `لَوْنُ الشَّمْسِ أَصْفَرُ` (les couleurs ne sont pas enseignées) → `مَا لَوْنُ الْقَمِيصِ؟` ; `نُؤْمِنُ بِالْأَنْبِيَاءِ` → `إِبْرَاهِيمُ وَيُوسُفُ وَإِسْمَاعِيلُ أَنْبِيَاءُ.` ; `لٰكِنْ` n'a pas d'exemple dans le PDF (exemple ajouté) ;
   - exercice 1, question 3 : `أَمْ` n'est pas dans le tableau du PDF mais l'exercice l'emploie : il est présenté comme mot nouveau dans `vocab-1` ;
   - exercice 3 : « les pays du texte qui sont en Asie, en Afrique, en Europe » → tri de huit pays (sans `تُرْكِيَا`, à cheval sur l'Asie et l'Europe, ni `أَمْرِيكَا`) ; la formule du livre `الْبِلَادُ الَّتِي فِي…` (pronom relatif non enseigné) n'est pas reprise ;
-  - le livre met `الْمَدِينَةُ` sans autre précision : traduit « Médine » (note : littéralement « la ville » ; le sens « Médine » vient du contexte, dit dans la note). **Décision** : on garde « Médine ».
+  - le livre met `الْمَدِينَةُ` sans autre précision : traduit « Médine » (note : littéralement « la ville » ; d'après le Lisān al-ʿArab, `الْمَدِينَةُ` avec l'article est devenu le nom de la ville du Prophète, ce que dit la note). **Décision** : on garde « Médine ».
 - **Choix de contenu :**
   - `ذَاكَ` a un `gender` `m` comme `ذٰلِكَ` et la traduction « cela, celui-là (loin, forme courte) » ; le validateur (`ArabicScript.distractorKey`, contrôle des démonstratifs devant un nom) traite désormais `ذَاكَ` comme `ذٰلِكَ` (test ajouté) ; les exercices acceptent les deux ;
   - `ذَاكَ` n'est pas présenté comme une distance « moyenne » (point discuté chez les grammairiens ; le professeur dit « même emploi ») ;
