@@ -95,11 +95,10 @@ affichées, note sur 20, réussi à 12/20).
 - **3763 et 4598** : les trois choix du formulaire sont repris avec leurs harakat ; 4598 est précisé « du plus petit au plus
   grand » (le cours enseigne les deux sens de lecture ; l'un des choix n'est dans aucun des deux ordres).
 
-## À confirmer avec le professeur
+## Décisions prises avec l'utilisateur, et points restant à confirmer avec le professeur
 
 1. Le placement du Défi 10 (cours 25 plutôt que 24, voir plus haut).
-2. `لَعَلَّ` : « souhait » ou « espoir » (le cours dit « espoir »).
+2. **Décidé** : `لَعَلَّ` = « espoir » (`التَّرَجِّي`). Le « souhait » (`التَّمَنِّي`) est le rôle de `لَيْتَ` ; dire « souhait » pour `لَعَلَّ` confond les deux.
 3. `أَنْ` / `لَامُ التَّعْلِيلِ` : le formulaire donne aux deux « rendre منصوب », et à `أَنْ` seul « donner le sens du maṣdar » ;
    pour `لَامُ التَّعْلِيلِ`, le maṣdar est aussi sous-entendu après `لِ` (`لِيَكْتُبَ` = `لِلْكِتَابَةِ`) : l'app suit le cours.
-4. `الْمُعْتَلُّ الْآخِرِ` est-il « secondaire » ? Le cours de l'app le range parmi les marques secondaires (damma et fatha
-   sous-entendues, mais lettre qui tombe au jussif).
+4. **Décidé** : `الْمُعْتَلُّ الْآخِرِ` n'est « secondaire » qu'au jussif (la lettre défectueuse tombe, `حَذْفُ حَرْفِ الْعِلَّةِ`) ; au nominatif et à l'accusatif, les marques sont celles de base (damma sous-entendue, fatha visible sur `و` et `ي`, sous-entendue sur `ى`). Le classement du professeur (« marque secondaire ») est donc vrai pour le jussif ; le cours (chapitre 13) le dit déjà.
