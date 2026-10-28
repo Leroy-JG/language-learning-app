@@ -209,6 +209,10 @@ Exemples tirés des leçons 1 à 6 :
   `compare` « forme de départ → forme réelle » (`أَأْكُلُ` → `آكُلُ`) et « nom de pays → adjectif » (`الْيَابَانُ` → `يَابَانِيٌّ`) ; `spot` « touche le verbe à hamza » et « touche l'adjectif / le nom qualifié » ; les trois tableaux du grand tableau du professeur (cinq colonnes : passé, présent, après `لَنْ`, après `لَمْ`, impératif) ;
   `fill_gap` à deux trous dont les options ne diffèrent que par l'accord (`طَعَامًا جَيِّدًا` / `قَهْوَةً جَيِّدَةً`, `أَخَوَانِ كَبِيرَانِ` / `أُخْتَانِ صَغِيرَتَانِ`) ; `build` de `سَأَلَ` avec `ئ` en trop (le siège de la hamza) et de `وَقَى` (le `ى`, pas le `ي`). Quand une phrase reprise plus loin révélerait la réponse (`تِلْكَ السَّيَّارَةُ الْجَدِيدَةُ`), on pose l'exercice **avant** l'écran de vrai / faux qui la cite.
 
+- (Tome 3, leçon 1) `compare` du même nom aux trois cas (`الْمُدَرِّسُ` → `الْمُدَرِّسَ` → `الْمُدَرِّسِ` : « qui fait changer la fin ? ») et du nom manqūṣ défini → indéfini (`جَاءَ الْقَاضِي` → `جَاءَ قَاضٍ`) ; tableaux de référence (les sept catégories de noms invariables, les marques de chaque sorte de nom aux trois cas, les analyses du professeur) ;
+  `sort` « variable / invariable » (exceptions comprises : `هٰذَانِ`, `اللَّذَانِ`), « marque de base / secondaire », « nominatif / accusatif / génitif » appliqué à des phrases ou à des rôles décrits en français (`le prédicat de {ar|كَانَ}`), « maqṣūr / manqūṣ / annexé à « mon » » et « prononcé / sous-entendu / local » (les cartes sont des phrases dont le cas se lit sur le verbe ou la préposition, même voyelles masquées) ;
+  `question` à choix **arabes** (`مَفْعُولٌ بِهِ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْيَاءُ`) pour faire lire une analyse, `fill_gap` dont les options sont des morceaux d'analyse (`فَتْحَةٌ مُقَدَّرَةٌ` / `فَتْحَةٌ ظَاهِرَةٌ`) ; `order` d'une analyse (`نَحْنُ ضَمِيرٌ مُنْفَصِلٌ مَبْنِيٌّ عَلَى الضَّمِّ`) ; `build` de `ظَاهِرٌ` (le `ظ`, pas le `ط`) et de `فِئَةٌ` (le `ئ`).
+
 ### Entraîner une voyelle finale (kasra, fatha…)
 
 Le validateur refuse deux choix qui ne diffèrent que par les harakat (`الْبَيْتِ` / `الْبَيْتُ`), et le

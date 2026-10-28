@@ -1,0 +1,100 @@
+{
+  "id": "medine-t3.l01.vocab-3",
+  "type": "vocabulary",
+  "title": "Changer, remplacer, supprimer…",
+  "icon": "books",
+  "screens": [
+    { "id": "medine-t3.l01.vocab-3#1", "type": "present", "item": "w:taghayyara" },
+    { "id": "medine-t3.l01.vocab-3#2", "type": "present", "item": "w:sharaka" },
+    { "id": "medine-t3.l01.vocab-3#3", "type": "present", "item": "w:naba-2" },
+    {
+      "id": "medine-t3.l01.vocab-3#4",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:taghayyara", "w:sharaka", "w:naba-2"]
+    },
+    {
+      "id": "medine-t3.l01.vocab-3#5",
+      "type": "tip",
+      "title": "Trois verbes : leurs quatre formes",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action", "Sens"],
+          "rows": [
+            ["{ar|تَغَيَّرَ}", "{ar|يَتَغَيَّرُ}", "{ar|تَغَيَّرْ}", "{ar|تَغَيُّرًا}", "changer"],
+            ["{ar|شَارَكَ}", "{ar|يُشَارِكُ}", "{ar|شَارِكْ}", "{ar|مُشَارَكَةً}", "s'associer, participer"],
+            ["{ar|نَابَ}", "{ar|يَنُوبُ}", "{ar|نُبْ}", "{ar|نِيَابَةً}", "remplacer"]
+          ]
+        }
+      ]
+    },
+    { "id": "medine-t3.l01.vocab-3#6", "type": "present", "item": "w:qaddara" },
+    { "id": "medine-t3.l01.vocab-3#7", "type": "present", "item": "w:thabata" },
+    {
+      "id": "medine-t3.l01.vocab-3#8",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:qaddara",
+      "distractors": ["w:thabata", "w:sharaka"]
+    },
+    { "id": "medine-t3.l01.vocab-3#9", "type": "present", "item": "w:hadhafa" },
+    { "id": "medine-t3.l01.vocab-3#10", "type": "present", "item": "w:ayyana" },
+    {
+      "id": "medine-t3.l01.vocab-3#11",
+      "type": "tip",
+      "title": "Quatre autres verbes : leurs quatre formes",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action", "Sens"],
+          "rows": [
+            ["{ar|قَدَّرَ}", "{ar|يُقَدِّرُ}", "{ar|قَدِّرْ}", "{ar|تَقْدِيرًا}", "estimer, mesurer"],
+            ["{ar|ثَبَتَ}", "{ar|يَثْبُتُ}", "{ar|اُثْبُتْ}", "{ar|ثُبُوتًا}", "rester ferme, se maintenir"],
+            ["{ar|حَذَفَ}", "{ar|يَحْذِفُ}", "{ar|اِحْذِفْ}", "{ar|حَذْفًا}", "supprimer, effacer"],
+            ["{ar|عَيَّنَ}", "{ar|يُعَيِّنُ}", "{ar|عَيِّنْ}", "{ar|تَعْيِينًا}", "désigner, nommer"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l01.vocab-3#12",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:qaddara", "w:thabata", "w:hadhafa", "w:ayyana"]
+    },
+    {
+      "id": "medine-t3.l01.vocab-3#13",
+      "type": "sort",
+      "categories": [ { "fr": "passé" }, { "fr": "présent" }, { "fr": "impératif" } ],
+      "cards": [
+        { "ar": "ثَبَتَ", "category": 0 },
+        { "ar": "يَحْذِفُ", "category": 1 },
+        { "ar": "اِحْذِفْ", "category": 2 },
+        { "ar": "يُقَدِّرُ", "category": 1 },
+        { "ar": "حَذَفَ", "category": 0 },
+        { "ar": "اُثْبُتْ", "category": 2 }
+      ],
+      "instruction": "Passé, présent ou impératif ?",
+      "explain": "Le passé est la forme de base ({ar|ثَبَتَ}, {ar|حَذَفَ}). Ici, le présent commence par {ar|يَ} ou {ar|يُ}, et l'impératif se termine par un sukūn."
+    },
+    { "id": "medine-t3.l01.vocab-3#14", "type": "build", "item": "w:hadhafa", "extra": ["د"] },
+    {
+      "id": "medine-t3.l01.vocab-3#15",
+      "type": "fill_gap",
+      "sentence": "{0} الْمُدَرِّسُ الْكَلِمَةَ.",
+      "fr": "Le professeur a supprimé le mot.",
+      "gaps": [ { "answers": ["حَذَفَ"] } ],
+      "options": ["حَذَفَ", "ثَبَتَ", "تَغَيَّرَ"],
+      "explain": "Le professeur a « supprimé » le mot : {ar|حَذَفَ}. {ar|ثَبَتَ} veut dire « rester ferme »."
+    },
+    {
+      "id": "medine-t3.l01.vocab-3#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Désigne le mot variable !",
+      "answers": ["عَيِّنِ الْمُعْرَبَ."],
+      "explain": "{ar|عَيِّنْ} est l'impératif de {ar|عَيَّنَ} ; devant {ar|الْ}, il prend une kasra : {ar|عَيِّنِ الْمُعْرَبَ}. L'objet est à l'accusatif."
+    }
+  ]
+}

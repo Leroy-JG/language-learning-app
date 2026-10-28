@@ -1,0 +1,141 @@
+{
+  "id": "medine-t3.l01.grammar-4",
+  "type": "grammar",
+  "title": "Les cinq noms",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l01.grammar-4#1",
+      "type": "tip",
+      "title": "Cinq noms qui changent de lettre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur appelle {ar|الْأَسْمَاءُ الْخَمْسَةُ} (« les cinq noms ») : {ar|أَبُوكَ} (ton père), {ar|أَخُوكَ} (ton frère), {ar|حَمُوكَ}, {ar|فُوكَ} (ta bouche) et {ar|ذُو} (« possesseur de »)."
+        },
+        { "type": "paragraph", "text": "Toutes leurs marques sont secondaires : ce sont des **lettres**." },
+        {
+          "type": "table",
+          "header": ["Cas", "Marque", "Exemple"],
+          "rows": [
+            ["nominatif", "le {ar|و}", "{ar|أَجَاءَ أَبُوكَ؟} « Ton père est-il venu ? »"],
+            ["accusatif", "le {ar|ا}", "{ar|أَعْرِفُ أَبَاكَ.} « Je connais ton père. »"],
+            ["génitif", "le {ar|ي}", "{ar|أَيْنَ سَيَّارَةُ أَبِيكَ؟} « Où est la voiture de ton père ? »"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|فُو} n'existe sous cette forme que lorsqu'il est annexé ({ar|فُوكَ}, « ta bouche »). Seul, on dit {ar|فَمٌ}."
+        }
+      ]
+    },
+    { "id": "medine-t3.l01.grammar-4#2", "type": "present", "item": "w:asma-khamsa" },
+    {
+      "id": "medine-t3.l01.grammar-4#3",
+      "type": "tip",
+      "title": "À une condition : l'annexion",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ces marques sont celles des cinq noms quand ils sont **annexés à autre chose que le {ar|ي} de « mon »** ({ar|إِلَى غَيْرِ يَاءِ الْمُتَكَلِّمِ}). Sinon, ils prennent les marques de base :"
+        },
+        {
+          "type": "table",
+          "header": ["Phrase", "Pourquoi ?"],
+          "rows": [
+            ["{ar|لِي أَخٌ.} « J'ai un frère. »", "pas d'annexion : la damma et le tanwin"],
+            ["{ar|سَأَلْتُ أَخًا.} « J'ai interrogé un frère. »", "pas d'annexion : la fatha et le tanwin"],
+            ["{ar|أَنْتَ كَأَخٍ.} « Tu es comme un frère. »", "pas d'annexion : la kasra et le tanwin"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Ces lettres valent pour un nom au singulier et qui n'est pas un diminutif. {ar|ذُو} ne s'emploie que devant un nom ({ar|ذُو مَالٍ}, « riche », mot à mot « possesseur de biens »). Comme {ar|أَبُوكَ}, il devient {ar|ذَا} à l'accusatif et {ar|ذِي} au génitif."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Avec « mon » ({ar|أَخِي}, « mon frère »), tu verras plus loin que la marque est aussi la marque de base, mais sous-entendue."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l01.grammar-4#4",
+      "type": "sort",
+      "categories": [ { "fr": "nominatif" }, { "fr": "accusatif" }, { "fr": "génitif" } ],
+      "cards": [
+        { "ar": "جَاءَ أَبُوكَ", "category": 0 },
+        { "ar": "رَأَيْتُ أَخَاكَ", "category": 1 },
+        { "ar": "سَلَّمْتُ عَلَى أَبِيكَ", "category": 2 },
+        { "ar": "حَضَرَ أَخُوكَ", "category": 0 },
+        { "ar": "أَعْرِفُ أَبَاكَ", "category": 1 },
+        { "ar": "أَيْنَ سَيَّارَةُ أَخِيكَ؟", "category": 2 }
+      ],
+      "instruction": "À quel cas est le dernier nom ?",
+      "explain": "La lettre finale du nom le dit : {ar|و} au nominatif, {ar|ا} à l'accusatif, {ar|ي} au génitif."
+    },
+    {
+      "id": "medine-t3.l01.grammar-4#5",
+      "type": "fill_gap",
+      "sentence": "جَاءَ {0}.",
+      "fr": "Ton père est venu.",
+      "gaps": [ { "answers": ["أَبُوكَ"] } ],
+      "options": ["أَبُوكَ", "أَبَاكَ", "أَبِيكَ"],
+      "explain": "Le sujet du verbe est au nominatif : {ar|أَبُوكَ}, avec le {ar|و}."
+    },
+    {
+      "id": "medine-t3.l01.grammar-4#6",
+      "type": "fill_gap",
+      "sentence": "أَيْنَ سَيَّارَةُ {0}؟",
+      "fr": "Où est la voiture de ton frère ?",
+      "gaps": [ { "answers": ["أَخِيكَ"] } ],
+      "options": ["أَخُوكَ", "أَخَاكَ", "أَخِيكَ"],
+      "explain": "Le second terme de l'annexion est au génitif : {ar|أَخِيكَ}, avec le {ar|ي}."
+    },
+    {
+      "id": "medine-t3.l01.grammar-4#7",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|لِي أَخٌ}, le nom {ar|أَخٌ} prend la lettre {ar|و}." },
+      "answer": false,
+      "explain": "Il n'est annexé à rien : il prend la marque de base, la damma avec le tanwin."
+    },
+    {
+      "id": "medine-t3.l01.grammar-4#8",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|أَنْتَ كَأَخٍ}, pourquoi {ar|أَخٍ} n'a-t-il pas de {ar|ي} ?" },
+      "choices": [
+        { "fr": "Il n'est annexé à rien : il prend la kasra et le tanwin" },
+        { "fr": "Il est au pluriel" },
+        { "fr": "C'est une faute d'écriture" }
+      ],
+      "answer": 0,
+      "explain": "Les lettres {ar|و}, {ar|ا}, {ar|ي} ne s'emploient que si le nom est annexé (hors « mon »)."
+    },
+    {
+      "id": "medine-t3.l01.grammar-4#9",
+      "type": "spot",
+      "instruction": "Touche le nom qui change de lettre.",
+      "words": ["رَأَيْتُ", "أَخَاكَ", "فِي", "الْمَسْجِدِ."],
+      "answers": [1],
+      "fr": "J'ai vu ton frère à la mosquée.",
+      "explain": "{ar|أَخَاكَ} est l'un des cinq noms : il est à l'accusatif, avec le {ar|ا}."
+    },
+    {
+      "id": "medine-t3.l01.grammar-4#10",
+      "type": "order",
+      "fr": "Où est la voiture de ton père ?",
+      "answers": [["أَيْنَ", "سَيَّارَةُ", "أَبِيكَ"]],
+      "punctuation": "؟"
+    },
+    {
+      "id": "medine-t3.l01.grammar-4#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je connais ton père.",
+      "answers": ["أَعْرِفُ أَبَاكَ."],
+      "explain": "{ar|أَبَاكَ} est l'objet du verbe : il est à l'accusatif, avec le {ar|ا}."
+    }
+  ]
+}

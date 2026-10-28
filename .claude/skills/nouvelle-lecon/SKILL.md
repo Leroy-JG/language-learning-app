@@ -144,6 +144,13 @@ Le `number` d'un chapitre est l'ordre des chapitres (affiché « Chapitre N »),
 - Règle de rythme à contrôler à la main (le validateur ne la vérifie pas) : jamais trois écrans du même type d'exercice d'affilée ; finir sur une production ou un jeu.
 - **Gradle dans un conteneur neuf** : `--offline` échoue (pas de cache). Mettre dans `miroir.init.gradle` (hors du dépôt), en plus de la ligne de `CLAUDE.md`, `settingsEvaluated { settings -> settings.pluginManagement { repositories { maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2") }; gradlePluginPortal() } } }`, puis `./gradlew -p core test validateContent -q -I miroir.init.gradle`.
 
+## 2 septies. Tome 3 (niveau `medine-t3`, cours 1 écrit en premier)
+
+- Chapitre `medine-t3.lNN` (dossier `medine-t3/lNN/`, `number` = ordre d'affichage), ajouté à la fin de `chapters` de `medine-t3/level.json`. Outils : `LURATA_NIVEAU=medine-t3 LURATA_CHAPITRE=02 python3 mon_script.py`, `LURATA_NIVEAU=medine-t3 python3 tools/lire_chapitre.py 02 grammar-1.json`, `LURATA_NIVEAU=medine-t3 python3 tools/controle_qualite.py l02`, `LURATA_NIVEAU=medine-t3 python3 tools/nouveau_chapitre.py …`. Vue d'ensemble : `docs/tome3-vue-densemble.md` ; modèle : `docs/sources-t3-lecon-1.md`.
+- Les PDF du tome 3 sont des diapositives **et des pages du livre** (texte peu vocalisé) : les zoomer (`pdftoppm -r 220`) ; le professeur écrit beaucoup d'analyses (`فَاعِلٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ …`) : les faire lire en `question` à choix arabes et jamais en production libre.
+- Une leçon de grammaire du tome 3 reprend beaucoup de points déjà enseignés (tomes 1 et 2) : chercher chaque terme **dans le contenu** (pas seulement dans `deja_enseigne.py`), mettre les rappels en `review` ou en astuce, et réserver les `grammar` aux notions nouvelles. Un terme du PDF déjà enseigné (même avec un article de plus ou de moins) est réutilisé sans carte ; un mot de même écriture mais d'un autre sens reçoit un id `-2` (`w:amil-2`, `w:naba-2`).
+- Pièges rencontrés : pas de tatweel `ـ` dans un `{ar|…}` ; le générateur remplace l'espace avant `:` par une espace insécable **même dans `{ar|…}`** (écrire `{ar|الْعَامِلُ: كَلِمَةٌ…}` sans espace avant les deux-points) ; un `label` de `compare` est du français : l'arabe doit y être balisé ; un exercice sur une voyelle finale se pose en `question` française, jamais en choix arabes qui ne diffèrent que par les harakat.
+
 ## 3. Vérifications automatiques
 
 ```

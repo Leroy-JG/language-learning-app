@@ -1,0 +1,44 @@
+{
+  "id": "medine-t3.l01.vocab-2",
+  "type": "vocabulary",
+  "title": "Fixe, groupe, précédé de…",
+  "icon": "star",
+  "screens": [
+    { "id": "medine-t3.l01.vocab-2#1", "type": "present", "item": "w:lazima" },
+    { "id": "medine-t3.l01.vocab-2#2", "type": "present", "item": "w:fia" },
+    {
+      "id": "medine-t3.l01.vocab-2#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:fia",
+      "distractors": ["w:lazima", "w:mabni"]
+    },
+    { "id": "medine-t3.l01.vocab-2#4", "type": "present", "item": "w:masbuq" },
+    { "id": "medine-t3.l01.vocab-2#5", "type": "present", "item": "w:mushark" },
+    { "id": "medine-t3.l01.vocab-2#6", "type": "present", "item": "w:atf" },
+    {
+      "id": "medine-t3.l01.vocab-2#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:lazima", "w:fia", "w:masbuq", "w:mushark", "w:atf"]
+    },
+    {
+      "id": "medine-t3.l01.vocab-2#8",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:masbuq",
+      "distractors": ["w:atf", "w:fia"]
+    },
+    { "id": "medine-t3.l01.vocab-2#9", "type": "build", "item": "w:fia", "extra": ["ي"] },
+    {
+      "id": "medine-t3.l01.vocab-2#10",
+      "type": "fill_gap",
+      "sentence": "الْحَرَكَةُ {0} فِي الْمَبْنِيِّ.",
+      "fr": "La voyelle est fixe dans le mot invariable.",
+      "gaps": [ { "answers": ["لَازِمَةٌ"] } ],
+      "options": ["لَازِمَةٌ", "مُقَدَّرَةٌ"],
+      "explain": "Dans un mot invariable, la dernière voyelle ne change jamais : elle est {ar|لَازِمَةٌ}."
+    },
+    { "id": "medine-t3.l01.vocab-2#11", "type": "typing", "ask": "fr", "item": "w:atf" }
+  ]
+}

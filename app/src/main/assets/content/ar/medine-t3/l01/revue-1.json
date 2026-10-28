@@ -1,0 +1,141 @@
+{
+  "id": "medine-t3.l01.revue-1",
+  "type": "review",
+  "title": "Revoir : les marques du nom",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t3.l01.revue-1#1",
+      "type": "tip",
+      "title": "Marque de base, marque secondaire",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le cas d'un nom variable se lit à sa dernière voyelle : c'est la **marque de base** ({ar|الْإِعْرَابُ الْأَصْلِيُّ}). Certains noms le montrent autrement : c'est la **marque secondaire** ({ar|الْإِعْرَابُ الْفَرْعِيُّ})."
+        },
+        {
+          "type": "table",
+          "header": ["Cas", "Marque de base", "Exemple"],
+          "rows": [
+            ["nominatif ({ar|الرَّفْعُ})", "la damma", "{ar|الْأَبْنَاءُ}"],
+            ["accusatif ({ar|النَّصْبُ})", "la fatha", "{ar|الْأَبْنَاءَ}"],
+            ["génitif ({ar|الْجَرُّ})", "la kasra", "{ar|الْأَبْنَاءِ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l01.revue-1#2",
+      "type": "tip",
+      "title": "Le tableau du professeur",
+      "blocks": [
+        { "type": "paragraph", "text": "Voici les marques de chaque sorte de nom, aux trois cas :" },
+        {
+          "type": "table",
+          "header": ["Sorte de nom", "Nominatif", "Accusatif", "Génitif"],
+          "rows": [
+            ["nom ordinaire ({ar|الْأَبْنَاءُ}) : marque de base", "la damma", "la fatha", "la kasra"],
+            ["pluriel féminin régulier ({ar|الْبَنَاتُ})", "la damma", "la **kasra**", "la kasra"],
+            ["duel ({ar|الْوَالِدَانِ})", "le {ar|ا}", "le {ar|ي}", "le {ar|ي}"],
+            ["pluriel masculin régulier ({ar|الْأَقْرَبُونَ})", "le {ar|و}", "le {ar|ي}", "le {ar|ي}"],
+            ["nom sans tanwin ({ar|إِبْرَاهِيمُ})", "la damma", "la fatha", "la **fatha**"],
+            ["les cinq noms ({ar|أَخُوهُ})", "le {ar|و}", "le {ar|ا}", "le {ar|ي}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "La fatha du génitif ne vaut que pour un nom sans tanwin, sans article et qui n'est pas le premier terme d'une annexion. Avec l'article ou en annexion, il retrouve la kasra."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l01.revue-1#3",
+      "type": "sort",
+      "categories": [ { "fr": "marque de base" }, { "fr": "marque secondaire" } ],
+      "cards": [
+        { "ar": "جَاءَ الْأَبْنَاءُ", "category": 0 },
+        { "ar": "جَاءَ الْوَالِدَانِ", "category": 1 },
+        { "ar": "جَاءَ الْأَقْرَبُونَ", "category": 1 },
+        { "ar": "جَاءَتِ الْبَنَاتُ", "category": 0 },
+        { "ar": "جَاءَ أَخُوكَ", "category": 1 },
+        { "ar": "جَاءَ إِبْرَاهِيمُ", "category": 0 }
+      ],
+      "instruction": "Marque de base ou marque secondaire ?",
+      "explain": "Au nominatif, la marque est secondaire pour le duel ({ar|ا}), le pluriel masculin régulier ({ar|و}) et les cinq noms ({ar|و}). Le pluriel féminin régulier et le nom sans tanwin gardent la damma, la marque de base."
+    },
+    {
+      "id": "medine-t3.l01.revue-1#4",
+      "type": "sort",
+      "categories": [ { "fr": "la fatha" }, { "fr": "la kasra" }, { "fr": "une lettre ({ar|ا} ou {ar|ي})" } ],
+      "cards": [
+        { "ar": "رَأَيْتُ الْأَبْنَاءَ", "category": 0 },
+        { "ar": "رَأَيْتُ الْبَنَاتِ", "category": 1 },
+        { "ar": "رَأَيْتُ الْوَالِدَيْنِ", "category": 2 },
+        { "ar": "رَأَيْتُ الْأَقْرَبِينَ", "category": 2 },
+        { "ar": "رَأَيْتُ إِبْرَاهِيمَ", "category": 0 },
+        { "ar": "رَأَيْتُ أَخَاكَ", "category": 2 }
+      ],
+      "instruction": "À l'accusatif, quelle est la marque ?",
+      "explain": "Fatha : le nom ordinaire et le nom sans tanwin. Kasra : le pluriel féminin régulier. Une lettre : le duel ({ar|ي}), le pluriel masculin régulier ({ar|ي}) et les cinq noms ({ar|ا})."
+    },
+    {
+      "id": "medine-t3.l01.revue-1#5",
+      "type": "fill_gap",
+      "sentence": "سَلَّمْتُ عَلَى {0}.",
+      "fr": "J'ai salué les deux parents.",
+      "gaps": [ { "answers": ["الْوَالِدَيْنِ"] } ],
+      "options": ["الْوَالِدَيْنِ", "الْوَالِدَانِ", "الْوَالِدُونَ"],
+      "explain": "Après {ar|عَلَى}, le nom est au génitif. Le duel prend alors le {ar|ي} : {ar|الْوَالِدَيْنِ}."
+    },
+    {
+      "id": "medine-t3.l01.revue-1#6",
+      "type": "fill_gap",
+      "sentence": "حَضَرَ {0}.",
+      "fr": "Les proches sont venus.",
+      "gaps": [ { "answers": ["الْأَقْرَبُونَ"] } ],
+      "options": ["الْأَقْرَبُونَ", "الْأَقْرَبِينَ", "الْأَقْرَبَانِ"],
+      "explain": "{ar|الْأَقْرَبُونَ} est le sujet du verbe : le pluriel masculin régulier prend le {ar|و} au nominatif."
+    },
+    {
+      "id": "medine-t3.l01.revue-1#7",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la marque de l'accusatif du pluriel féminin régulier ({ar|الْبَنَاتُ}) ?" },
+      "choices": [ { "fr": "La kasra" }, { "fr": "La fatha" }, { "fr": "Le {ar|ي}" } ],
+      "answer": 0,
+      "explain": "Le pluriel féminin régulier a la kasra à l'accusatif : {ar|رَأَيْتُ الْبَنَاتِ}."
+    },
+    {
+      "id": "medine-t3.l01.revue-1#8",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la marque du génitif de {ar|إِبْرَاهِيمُ} (nom sans tanwin, sans article ni annexion) ?" },
+      "choices": [ { "fr": "La fatha" }, { "fr": "La kasra" }, { "fr": "Le {ar|ي}" } ],
+      "answer": 0,
+      "explain": "{ar|سَلَّمْتُ عَلَى إِبْرَاهِيمَ} : un nom sans tanwin a la fatha au génitif."
+    },
+    {
+      "id": "medine-t3.l01.revue-1#9",
+      "type": "true_false",
+      "statement": { "fr": "Le duel a la même marque à l'accusatif et au génitif : le {ar|ي}." },
+      "answer": true,
+      "explain": "Oui : {ar|الْوَالِدَيْنِ} à l'accusatif comme au génitif. Seul le nominatif a le {ar|ا}."
+    },
+    {
+      "id": "medine-t3.l01.revue-1#10",
+      "type": "spot",
+      "instruction": "Touche le nom dont la marque est une lettre.",
+      "words": ["رَأَيْتُ", "الْوَالِدَيْنِ", "فِي", "الْمَسْجِدِ."],
+      "answers": [1],
+      "fr": "J'ai vu les deux parents à la mosquée.",
+      "explain": "{ar|الْوَالِدَيْنِ} est un duel : sa marque est le {ar|ي}. {ar|الْمَسْجِدِ} a la kasra, la marque de base."
+    },
+    {
+      "id": "medine-t3.l01.revue-1#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai salué Ibrāhīm.",
+      "answers": ["سَلَّمْتُ عَلَى إِبْرَاهِيمَ."],
+      "explain": "{ar|إِبْرَاهِيمَ} n'a pas de tanwin et suit {ar|عَلَى} : il prend la fatha."
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "id": "medine-t3.l01.grammar-8",
+  "type": "grammar",
+  "title": "Le nom qui se termine par un yā'",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l01.grammar-8#1",
+      "type": "tip",
+      "title": "Le nom {ar|مَنْقُوصٌ}",
+      "blocks": [
+        { "type": "paragraph", "text": "Voici la définition du professeur :" },
+        {
+          "type": "paragraph",
+          "text": "{ar|الْمَنْقُوصُ: هُوَ الِاسْمُ الْمُعْرَبُ الَّذِي آخِرُهُ يَاءٌ لَازِمَةٌ مَكْسُورٌ مَا قَبْلَهَا.}"
+        },
+        {
+          "type": "paragraph",
+          "text": "« C'est le nom variable dont la fin est un {ar|ي} fixe, précédé d'une kasra. »"
+        },
+        {
+          "type": "table",
+          "header": ["Exemple", "Sens"],
+          "rows": [
+            ["{ar|الْقَاضِي}", "le juge"],
+            ["{ar|الْمُحَامِي}", "l'avocat"],
+            ["{ar|الثَّانِي}", "le deuxième"],
+            ["{ar|الْوَادِي}", "la vallée"],
+            ["{ar|الْمَاضِي}", "le passé"]
+          ]
+        }
+      ]
+    },
+    { "id": "medine-t3.l01.grammar-8#2", "type": "present", "item": "w:manqus" },
+    {
+      "id": "medine-t3.l01.grammar-8#3",
+      "type": "tip",
+      "title": "Les trois conditions",
+      "blocks": [
+        { "type": "paragraph", "text": "Pour qu'un nom soit {ar|مَنْقُوصٌ}, il faut réunir trois conditions :" },
+        {
+          "type": "table",
+          "header": ["Condition", "Un nom qui la respecte", "Un nom qui ne la respecte pas"],
+          "rows": [
+            [
+              "il se termine par un {ar|ي} **fixe**",
+              "{ar|الْقَاضِي}",
+              "{ar|صَدِيقِي} : le {ar|ي} est le « mon », il n'appartient pas au mot"
+            ],
+            ["le {ar|ي} n'a **pas de shadda**", "{ar|الْقَاضِي}", "{ar|عَلِيٌّ} : le {ar|ي} porte une shadda"],
+            ["une **kasra** précède le {ar|ي}", "{ar|الْقَاضِي}", "{ar|هَدْيٌ} : la lettre {ar|د} porte un sukūn"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l01.grammar-8#4",
+      "type": "sort",
+      "categories": [ { "fr": "nom manqūṣ" }, { "fr": "pas un nom manqūṣ" } ],
+      "cards": [
+        { "ar": "الْقَاضِي", "category": 0 },
+        { "ar": "الْمُحَامِي", "category": 0 },
+        { "ar": "عَلِيٌّ", "category": 1 },
+        { "ar": "صَدِيقِي", "category": 1 },
+        { "ar": "هَدْيٌ", "category": 1 },
+        { "ar": "الْوَادِي", "category": 0 },
+        { "ar": "كُرْسِيٌّ", "category": 1 },
+        { "ar": "الثَّانِي", "category": 0 }
+      ],
+      "instruction": "Nom manqūṣ ou non ? (regarde la shadda, le sukūn et le « mon »)",
+      "explain": "Manqūṣ : {ar|الْقَاضِي}, {ar|الْمُحَامِي}, {ar|الْوَادِي}, {ar|الثَّانِي}. Pas manqūṣ : {ar|عَلِيٌّ} et {ar|كُرْسِيٌّ} (shadda), {ar|صَدِيقِي} (le « mon »), {ar|هَدْيٌ} (sukūn avant le {ar|ي})."
+    },
+    {
+      "id": "medine-t3.l01.grammar-8#5",
+      "type": "tip",
+      "title": "Trois cas : une marque se voit, deux non",
+      "blocks": [
+        {
+          "type": "example",
+          "ar": "سَأَلَ الْقَاضِي الْمُحَامِيَ عَنِ الْجَانِي.",
+          "fr": "Le juge a interrogé l'avocat au sujet du coupable."
+        },
+        {
+          "type": "table",
+          "header": ["Le nom", "L'analyse du professeur", "La marque"],
+          "rows": [
+            [
+              "{ar|الْقَاضِي}",
+              "{ar|فَاعِلٌ مَرْفُوعٌ، عَلَامَةُ رَفْعِهِ ضَمَّةٌ مُقَدَّرَةٌ}",
+              "la damma : sous-entendue"
+            ],
+            [
+              "{ar|الْمُحَامِيَ}",
+              "{ar|مَفْعُولٌ بِهِ مَنْصُوبٌ، عَلَامَةُ نَصْبِهِ فَتْحَةٌ ظَاهِرَةٌ}",
+              "la fatha : **visible**"
+            ],
+            [
+              "{ar|الْجَانِي}",
+              "{ar|مَجْرُورٌ بِعَنْ، عَلَامَةُ جَرِّهِ كَسْرَةٌ مُقَدَّرَةٌ}",
+              "la kasra : sous-entendue"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Les grammairiens expliquent : la damma et la kasra sont lourdes sur un {ar|ي}, on ne les dit pas ; la fatha, plus légère, se prononce. C'est la même explication que pour les verbes terminés par {ar|ي} (tome 2, chapitre 13)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l01.grammar-8#6",
+      "type": "tip",
+      "title": "Indéfini et non annexé : le {ar|ي} tombe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand le nom manqūṣ est indéfini et non annexé (il prend le tanwin), son {ar|ي} disparaît au nominatif et au génitif : il reste un tanwin kasra. À l'accusatif, le {ar|ي} reste, avec la fatha et le tanwin."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "جَاءَ الْقَاضِي.", "fr": "Le juge est venu." },
+              "to": { "ar": "جَاءَ قَاضٍ.", "fr": "Un juge est venu." },
+              "label": "nominatif : le {ar|ي} tombe"
+            },
+            {
+              "from": { "ar": "سَلَّمْتُ عَلَى الْقَاضِي.", "fr": "J'ai salué le juge." },
+              "to": { "ar": "سَلَّمْتُ عَلَى قَاضٍ.", "fr": "J'ai salué un juge." },
+              "label": "génitif : le {ar|ي} tombe"
+            },
+            {
+              "from": { "ar": "رَأَيْتُ الْقَاضِيَ.", "fr": "J'ai vu le juge." },
+              "to": { "ar": "رَأَيْتُ قَاضِيًا.", "fr": "J'ai vu un juge." },
+              "label": "accusatif : le {ar|ي} reste"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Un nom manqūṣ annexé garde son {ar|ي} : {ar|قَاضِي مَكَّةَ} (« le juge de La Mecque »). Pour le nom indéfini {ar|قَاضٍ}, le professeur dit que la damma est sous-entendue « sur le {ar|ي} supprimé » : {ar|ضَمَّةٌ مُقَدَّرَةٌ عَلَى الْيَاءِ الْمَحْذُوفَةِ} (et, au génitif, {ar|كَسْرَةٌ مُقَدَّرَةٌ عَلَى الْيَاءِ الْمَحْذُوفَةِ})."
+        }
+      ]
+    },
+    { "id": "medine-t3.l01.grammar-8#7", "type": "present", "item": "w:qadi" },
+    {
+      "id": "medine-t3.l01.grammar-8#8",
+      "type": "sort",
+      "categories": [ { "fr": "sous-entendue" }, { "fr": "visible" } ],
+      "cards": [
+        { "ar": "جَاءَ الْقَاضِي", "category": 0 },
+        { "ar": "رَأَيْتُ الْقَاضِيَ", "category": 1 },
+        { "ar": "سَلَّمْتُ عَلَى الْقَاضِي", "category": 0 },
+        { "ar": "جَاءَ الْمُحَامِي", "category": 0 },
+        { "ar": "رَأَيْتُ الْمُحَامِيَ", "category": 1 },
+        { "ar": "سَلَّمْتُ عَلَى الْمُحَامِي", "category": 0 }
+      ],
+      "instruction": "La marque se voit-elle ?",
+      "explain": "Le nom manqūṣ montre sa fatha à l'accusatif ({ar|رَأَيْتُ}). Sa damma (nominatif) et sa kasra (génitif) sont sous-entendues."
+    },
+    {
+      "id": "medine-t3.l01.grammar-8#9",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|عَلِيٌّ} n'est-il pas un nom manqūṣ ?" },
+      "choices": [
+        { "fr": "Son {ar|ي} porte une shadda" },
+        { "fr": "Il n'a pas de {ar|ي}" },
+        { "fr": "Son {ar|ي} tombe quand il est indéfini" }
+      ],
+      "answer": 0,
+      "explain": "Un nom manqūṣ a un {ar|ي} sans shadda, précédé d'une kasra."
+    },
+    {
+      "id": "medine-t3.l01.grammar-8#10",
+      "type": "fill_gap",
+      "sentence": "رَأَيْتُ {0}.",
+      "fr": "J'ai vu un juge.",
+      "gaps": [ { "answers": ["قَاضِيًا"] } ],
+      "options": ["قَاضِيًا", "قَاضٍ", "قَاضِيَانِ"],
+      "explain": "À l'accusatif, le {ar|ي} ne tombe pas : {ar|قَاضِيًا}."
+    },
+    {
+      "id": "medine-t3.l01.grammar-8#11",
+      "type": "fill_gap",
+      "sentence": "جَاءَ {0}.",
+      "fr": "Un juge est venu.",
+      "gaps": [ { "answers": ["قَاضٍ"] } ],
+      "options": ["قَاضٍ", "قَاضِيًا", "قَاضِيَانِ"],
+      "explain": "Au nominatif indéfini, le {ar|ي} tombe : {ar|قَاضٍ}, avec le tanwin kasra."
+    },
+    {
+      "id": "medine-t3.l01.grammar-8#12",
+      "type": "true_false",
+      "statement": { "fr": "Quand {ar|قَاضٍ} est indéfini et au nominatif, le {ar|ي} tombe." },
+      "answer": true,
+      "explain": "Oui : il reste un tanwin kasra, comme dans {ar|جَاءَ قَاضٍ}."
+    },
+    {
+      "id": "medine-t3.l01.grammar-8#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Un juge est venu.",
+      "answers": ["جَاءَ قَاضٍ.", "حَضَرَ قَاضٍ."],
+      "explain": "Nom indéfini au nominatif : {ar|قَاضٍ}, sans {ar|ي}."
+    }
+  ]
+}

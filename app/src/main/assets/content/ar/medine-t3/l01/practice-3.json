@@ -1,0 +1,114 @@
+{
+  "id": "medine-t3.l01.practice-3",
+  "type": "grammar",
+  "title": "Exercices 6 à 9 : maqṣūr, manqūṣ, « mon »",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t3.l01.practice-3#1",
+      "type": "tip",
+      "title": "Les exercices du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre te demande de donner un exemple de chaque sorte de nom et de le mettre dans trois phrases : au nominatif, à l'accusatif, au génitif. Voici un modèle pour chaque sorte :"
+        },
+        {
+          "type": "table",
+          "header": ["Sorte de nom", "Nominatif", "Accusatif", "Génitif"],
+          "rows": [
+            ["maqṣūr", "{ar|جَاءَ الْفَتَى.}", "{ar|رَأَيْتُ الْفَتَى.}", "{ar|سَلَّمْتُ عَلَى الْفَتَى.}"],
+            [
+              "manqūṣ avec son {ar|ي}",
+              "{ar|جَاءَ الْمُحَامِي.}",
+              "{ar|رَأَيْتُ الْمُحَامِيَ.}",
+              "{ar|سَلَّمْتُ عَلَى الْمُحَامِي.}"
+            ],
+            [
+              "manqūṣ sans son {ar|ي}",
+              "{ar|جَاءَ قَاضٍ.}",
+              "{ar|رَأَيْتُ قَاضِيًا.}",
+              "{ar|سَلَّمْتُ عَلَى قَاضٍ.}"
+            ],
+            [
+              "annexé au {ar|ي} de « mon »",
+              "{ar|جَاءَ أَخِي.}",
+              "{ar|رَأَيْتُ أَخِي.}",
+              "{ar|سَلَّمْتُ عَلَى أَخِي.}"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l01.practice-3#2",
+      "type": "sort",
+      "categories": [ { "fr": "maqṣūr" }, { "fr": "manqūṣ" }, { "fr": "annexé au {ar|ي} de « mon »" } ],
+      "cards": [
+        { "ar": "الْفَتَى", "category": 0 },
+        { "ar": "الْمُحَامِي", "category": 1 },
+        { "ar": "كِتَابِي", "category": 2 },
+        { "ar": "الْعَصَا", "category": 0 },
+        { "ar": "الْقَاضِي", "category": 1 },
+        { "ar": "أُسْتَاذِي", "category": 2 },
+        { "ar": "مُوسَى", "category": 0 },
+        { "ar": "الْوَادِي", "category": 1 }
+      ],
+      "instruction": "Quelle sorte de nom ?",
+      "explain": "Maqṣūr : alif long final. Manqūṣ : {ar|ي} final précédé d'une kasra. Annexé à « mon » : le {ar|ي} de celui qui parle."
+    },
+    {
+      "id": "medine-t3.l01.practice-3#3",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le jeune homme est venu.",
+      "answers": ["جَاءَ الْفَتَى.", "حَضَرَ الْفَتَى.", "الْفَتَى جَاءَ.", "الْفَتَى حَضَرَ."],
+      "explain": "{ar|الْفَتَى} est le sujet : nominatif, damma sous-entendue."
+    },
+    {
+      "id": "medine-t3.l01.practice-3#4",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai vu l'avocat.",
+      "answers": ["رَأَيْتُ الْمُحَامِيَ."],
+      "explain": "{ar|الْمُحَامِيَ} est l'objet : accusatif. La fatha se voit sur le {ar|ي}."
+    },
+    {
+      "id": "medine-t3.l01.practice-3#5",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|رَأَيْتُ الْمُحَامِيَ}, la marque de l'accusatif est-elle visible ?" },
+      "choices": [
+        { "fr": "Oui : la fatha se voit sur le {ar|ي}" },
+        { "fr": "Non : elle est sous-entendue" },
+        { "fr": "Non : le {ar|ي} tombe" }
+      ],
+      "answer": 0,
+      "explain": "Un nom manqūṣ montre sa fatha. Seules la damma et la kasra sont sous-entendues."
+    },
+    {
+      "id": "medine-t3.l01.practice-3#6",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai salué un juge.",
+      "answers": ["سَلَّمْتُ عَلَى قَاضٍ."],
+      "explain": "Après {ar|عَلَى}, le nom indéfini est au génitif : le {ar|ي} tombe et il reste le tanwin kasra."
+    },
+    {
+      "id": "medine-t3.l01.practice-3#7",
+      "type": "fill_gap",
+      "sentence": "رَأَيْتُ {0}.",
+      "fr": "J'ai vu mon frère.",
+      "gaps": [ { "answers": ["أَخِي"] } ],
+      "options": ["أَخِي", "أَخَاكَ", "أَخُوهُ"],
+      "explain": "« Mon frère » : {ar|أَخِي}. La fatha est sous-entendue."
+    },
+    {
+      "id": "medine-t3.l01.practice-3#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Mon frère est venu.",
+      "answers": ["جَاءَ أَخِي.", "حَضَرَ أَخِي.", "أَخِي جَاءَ.", "أَخِي حَضَرَ."],
+      "explain": "{ar|أَخِي} est le sujet : nominatif, damma sous-entendue."
+    }
+  ]
+}

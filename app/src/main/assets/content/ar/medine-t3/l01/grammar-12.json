@@ -1,0 +1,223 @@
+{
+  "id": "medine-t3.l01.grammar-12",
+  "type": "grammar",
+  "title": "Le verbe : prononcé ou sous-entendu ?",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l01.grammar-12#1",
+      "type": "tip",
+      "title": "Comme pour les noms",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour un verbe aussi, la marque du cas peut être sous-entendue, à cause d'une lettre qui rend la prononciation difficile. C'est {ar|الْإِعْرَابُ التَّقْدِيرِيُّ} (« la marque sous-entendue »)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Cela concerne les verbes à finale défectueuse : le présent se termine par un alif ({ar|يَسْعَى}), un {ar|ي} ({ar|يَقْضِي}) ou un {ar|و} ({ar|يَدْعُو})."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans ces trois verbes, la damma est sous-entendue, et la fatha aussi, **sauf quand le verbe se termine par un {ar|و} ou un {ar|ي}** : là, elle se voit. Au jussif, la lettre tombe."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l01.grammar-12#2",
+      "type": "tip",
+      "title": "Au nominatif : toujours sous-entendue",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Phrase", "L'analyse du professeur"],
+          "rows": [
+            [
+              "{ar|زَيْدٌ يَسْعَى.}",
+              "{ar|يَسْعَى فِعْلٌ مُضَارِعٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الْمُقَدَّرَةُ}"
+            ],
+            [
+              "{ar|زَيْدٌ يَقْضِي.}",
+              "{ar|يَقْضِي فِعْلٌ مُضَارِعٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الْمُقَدَّرَةُ}"
+            ],
+            [
+              "{ar|زَيْدٌ يَدْعُو.}",
+              "{ar|يَدْعُو فِعْلٌ مُضَارِعٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الْمُقَدَّرَةُ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Conclusion du professeur : {ar|الْإِعْرَابُ مُقَدَّرٌ} (ou {ar|تَقْدِيرِيٌّ})."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l01.grammar-12#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la marque du nominatif de {ar|يَسْعَى} dans {ar|زَيْدٌ يَسْعَى} ?" },
+      "choices": [ { "fr": "La damma, sous-entendue" }, { "fr": "La fatha" }, { "fr": "La chute de la lettre défectueuse" } ],
+      "answer": 0,
+      "explain": "Au nominatif, la marque est la damma. Le {ar|ى} final empêche de la voir : elle est sous-entendue."
+    },
+    {
+      "id": "medine-t3.l01.grammar-12#4",
+      "type": "tip",
+      "title": "À l'accusatif : la fatha, visible ou non",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Phrase", "La fatha", "Le professeur dit"],
+          "rows": [
+            [
+              "{ar|زَيْدٌ لَنْ يَسْعَى.}",
+              "sous-entendue",
+              "{ar|الْفَتْحَةُ الْمُقَدَّرَةُ} : {ar|الْإِعْرَابُ مُقَدَّرٌ}"
+            ],
+            [
+              "{ar|زَيْدٌ لَنْ يَقْضِيَ.}",
+              "visible sur le {ar|ي}",
+              "{ar|الْفَتْحَةُ الظَّاهِرَةُ} : {ar|الْإِعْرَابُ لَفْظِيٌّ}"
+            ],
+            [
+              "{ar|زَيْدٌ لَنْ يَدْعُوَ.}",
+              "visible sur le {ar|و}",
+              "{ar|الْفَتْحَةُ الظَّاهِرَةُ} : {ar|الْإِعْرَابُ لَفْظِيٌّ}"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l01.grammar-12#5",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|لَنْ يَقْضِيَ}, la fatha se voit sur le {ar|ي}." },
+      "answer": true,
+      "explain": "Oui : sur le {ar|ي} et sur le {ar|و}, la fatha est prononcée. Seul le {ar|ى} la cache."
+    },
+    {
+      "id": "medine-t3.l01.grammar-12#6",
+      "type": "tip",
+      "title": "Au jussif : la lettre tombe",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Phrase", "L'analyse du professeur"],
+          "rows": [
+            [
+              "{ar|زَيْدٌ لَمْ يَسْعَ.}",
+              "{ar|يَسْعَ فِعْلٌ مُضَارِعٌ مَجْزُومٌ وَعَلَامَةُ جَزْمِهِ حَذْفُ حَرْفِ الْعِلَّةِ}"
+            ],
+            [
+              "{ar|زَيْدٌ لَمْ يَقْضِ.}",
+              "{ar|يَقْضِ فِعْلٌ مُضَارِعٌ مَجْزُومٌ وَعَلَامَةُ جَزْمِهِ حَذْفُ حَرْفِ الْعِلَّةِ}"
+            ],
+            [
+              "{ar|زَيْدٌ لَمْ يَدْعُ.}",
+              "{ar|يَدْعُ فِعْلٌ مُضَارِعٌ مَجْزُومٌ وَعَلَامَةُ جَزْمِهِ حَذْفُ حَرْفِ الْعِلَّةِ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Ici la marque se voit : la lettre disparaît. Conclusion du professeur : {ar|الْإِعْرَابُ لَفْظِيٌّ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l01.grammar-12#7",
+      "type": "tip",
+      "title": "Le résumé du professeur",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["État", "Marque", "Prononcée ou sous-entendue ?"],
+          "rows": [
+            ["nominatif", "la damma", "sous-entendue ({ar|يَسْعَى}, {ar|يَقْضِي}, {ar|يَدْعُو})"],
+            ["accusatif", "la fatha", "sous-entendue sur {ar|ى} ; visible sur {ar|ي} et {ar|و}"],
+            ["jussif", "la chute de la lettre défectueuse", "prononcée (la lettre manque)"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l01.grammar-12#8",
+      "type": "sort",
+      "categories": [ { "fr": "prononcée ({ar|لَفْظِيٌّ})" }, { "fr": "sous-entendue ({ar|مُقَدَّرٌ})" } ],
+      "cards": [
+        { "ar": "زَيْدٌ يَسْعَى", "category": 1 },
+        { "ar": "زَيْدٌ لَنْ يَسْعَى", "category": 1 },
+        { "ar": "زَيْدٌ لَنْ يَقْضِيَ", "category": 0 },
+        { "ar": "زَيْدٌ لَمْ يَدْعُ", "category": 0 },
+        { "ar": "زَيْدٌ يَدْعُو", "category": 1 },
+        { "ar": "زَيْدٌ لَمْ يَسْعَ", "category": 0 }
+      ],
+      "instruction": "La marque est-elle prononcée ou sous-entendue ?",
+      "explain": "Sous-entendue : le nominatif ({ar|يَسْعَى}, {ar|يَدْعُو}) et l'accusatif de {ar|يَسْعَى}. Prononcée : la fatha sur {ar|ي} ({ar|لَنْ يَقْضِيَ}) et la chute de la lettre au jussif ({ar|لَمْ يَدْعُ}, {ar|لَمْ يَسْعَ})."
+    },
+    {
+      "id": "medine-t3.l01.grammar-12#9",
+      "type": "fill_gap",
+      "sentence": "زَيْدٌ لَنْ يَسْعَى: يَسْعَى فِعْلٌ مُضَارِعٌ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ {0}.",
+      "fr": "La fatha de {ar|لَنْ يَسْعَى} est sous-entendue.",
+      "gaps": [ { "answers": ["الْمُقَدَّرَةُ"] } ],
+      "options": ["الْمُقَدَّرَةُ", "الظَّاهِرَةُ"],
+      "explain": "Le {ar|ى} final ne porte aucune voyelle : la fatha est sous-entendue."
+    },
+    {
+      "id": "medine-t3.l01.grammar-12#10",
+      "type": "fill_gap",
+      "sentence": "زَيْدٌ لَنْ يَدْعُوَ: يَدْعُوَ فِعْلٌ مُضَارِعٌ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ {0}.",
+      "fr": "La fatha de {ar|لَنْ يَدْعُوَ} est visible sur le {ar|و}.",
+      "gaps": [ { "answers": ["الظَّاهِرَةُ"] } ],
+      "options": ["الْمُقَدَّرَةُ", "الظَّاهِرَةُ"],
+      "explain": "Sur le {ar|و} (et sur le {ar|ي}), la fatha est assez légère pour être prononcée : elle est apparente."
+    },
+    {
+      "id": "medine-t3.l01.grammar-12#11",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi la fatha de {ar|لَنْ يَسْعَى} est-elle sous-entendue ?" },
+      "choices": [
+        { "fr": "Le {ar|ى} final ne porte aucune voyelle" },
+        { "fr": "Le verbe est au passé" },
+        { "fr": "Le verbe est invariable" }
+      ],
+      "answer": 0,
+      "explain": "C'est la même raison que pour les noms terminés par un alif long."
+    },
+    {
+      "id": "medine-t3.l01.grammar-12#12",
+      "type": "tip",
+      "title": "Un cas à part : le verbe doublé",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne un troisième cas où la marque est sous-entendue : le **sukūn** du jussif d'un verbe doublé, dans {ar|لَمْ أَحُجَّ} (« je n'ai pas fait le pèlerinage »). La shadda reste, et le professeur dit : {ar|عَلَامَةُ جَزْمِهِ سُكُونٌ مُقَدَّرٌ}."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Rappel (chapitre 28 du tome 2) : après {ar|لَمْ}, un verbe doublé peut avoir deux formes, à la personne où sa dernière lettre serait sākina (comme avec {ar|أَنَا}). Avec la shadda ({ar|لَمْ أَحُجَّ}), le sukūn est sous-entendu. Quand la shadda se défait ({ar|لَمْ أَحْجُجْ}), le sukūn se voit."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l01.grammar-12#13",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|لَمْ يَدْعُ}, la marque du jussif est la chute du {ar|و}." },
+      "answer": true,
+      "explain": "Oui : {ar|يَدْعُو} perd sa lettre défectueuse au jussif."
+    },
+    {
+      "id": "medine-t3.l01.grammar-12#14",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd n'a pas appelé (avec {ar|لَمْ}).",
+      "answers": ["زَيْدٌ لَمْ يَدْعُ.", "لَمْ يَدْعُ زَيْدٌ."],
+      "explain": "Après {ar|لَمْ}, le {ar|و} de {ar|يَدْعُو} tombe : {ar|لَمْ يَدْعُ}."
+    }
+  ]
+}
