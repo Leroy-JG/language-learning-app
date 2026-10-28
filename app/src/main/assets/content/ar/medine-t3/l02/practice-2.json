@@ -1,0 +1,113 @@
+{
+  "id": "medine-t3.l02.practice-2",
+  "type": "grammar",
+  "title": "Exercice 2 : des états-phrases",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l02.practice-2#1",
+      "type": "tip",
+      "title": "Exercice 2 : le {ar|وَ} de l'état",
+      "blocks": [
+        { "type": "paragraph", "text": "Le livre donne sept exemples de {ar|وَاوُ الْحَالِ} à observer." },
+        {
+          "type": "table",
+          "header": ["Exemple", "Traduction"],
+          "rows": [
+            ["{ar|حَجَجْتُ وَأَنَا صَغِيرٌ.}", "J'ai fait le pèlerinage alors que j'étais petit."],
+            [
+              "{ar|دَخَلْتُ الْمَسْجِدَ وَالنَّاسُ يَخْرُجُونَ مِنْهُ.}",
+              "Je suis entré dans la mosquée alors que les gens en sortaient."
+            ],
+            ["{ar|مَاتَ الرَّجُلُ وَهُوَ نَائِمٌ.}", "L'homme est mort alors qu'il dormait."],
+            [
+              "{ar|عَاشَ جَدِّي أَكْثَرَ مِنْ مِائَةِ عَامٍ، وَمَاتَ وَأَنَا صَغِيرٌ.}",
+              "Mon grand-père a vécu plus de cent ans, et il est mort alors que j'étais petit."
+            ],
+            ["{ar|طَلَبْتُ الْعِلْمَ وَأَنَا مُتَزَوِّجٌ.}", "J'ai cherché le savoir alors que j'étais marié."],
+            [
+              "{ar|لَا تَقْرَأِ الصَّحِيفَةَ وَأَنْتَ تَمْشِي فِي الشَّارِعِ.}",
+              "Ne lis pas le journal alors que tu marches dans la rue."
+            ],
+            [
+              "{ar|لَا تَقْرَبُوا الصَّلَاةَ وَأَنْتُمْ سُكَارَى.}",
+              "N'approchez pas de la prière alors que vous êtes ivres. (Coran 4:43)"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans le quatrième exemple, il y a deux {ar|وَ} : {ar|وَمَاتَ} relie deux verbes (coordination), et {ar|وَأَنَا صَغِيرٌ} est l'état."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l02.practice-2#2",
+      "type": "spot",
+      "instruction": "Touche tous les mots de l'état-phrase.",
+      "words": ["حَجَجْتُ", "وَأَنَا", "صَغِيرٌ."],
+      "answers": [1, 2],
+      "fr": "J'ai fait le pèlerinage alors que j'étais petit.",
+      "explain": "{ar|وَأَنَا صَغِيرٌ} dit dans quel état j'étais : petit."
+    },
+    {
+      "id": "medine-t3.l02.practice-2#3",
+      "type": "spot",
+      "instruction": "Touche tous les mots de l'état-phrase.",
+      "words": ["مَاتَ", "الرَّجُلُ", "وَهُوَ", "نَائِمٌ."],
+      "answers": [2, 3],
+      "fr": "L'homme est mort alors qu'il dormait.",
+      "explain": "{ar|وَهُوَ نَائِمٌ} décrit l'homme ({ar|الرَّجُلُ})."
+    },
+    {
+      "id": "medine-t3.l02.practice-2#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|مَاتَ الرَّجُلُ وَهُوَ نَائِمٌ}, qui était endormi ?" },
+      "choices": [ { "fr": "L'homme qui est mort" }, { "fr": "Celui qui parle" }, { "fr": "Un voisin" } ],
+      "answer": 0,
+      "explain": "Le pronom {ar|هُوَ} reprend {ar|الرَّجُلُ} : l'état décrit l'homme."
+    },
+    {
+      "id": "medine-t3.l02.practice-2#5",
+      "type": "spot",
+      "instruction": "Touche tous les mots de l'état-phrase (pas le {ar|وَ} de coordination).",
+      "words": ["عَاشَ", "جَدِّي", "أَكْثَرَ", "مِنْ", "مِائَةِ", "عَامٍ،", "وَمَاتَ", "وَأَنَا", "صَغِيرٌ."],
+      "answers": [7, 8],
+      "fr": "Mon grand-père a vécu plus de cent ans, et il est mort alors que j'étais petit.",
+      "explain": "{ar|وَمَاتَ} relie deux verbes. {ar|وَأَنَا صَغِيرٌ} est l'état-phrase."
+    },
+    {
+      "id": "medine-t3.l02.practice-2#6",
+      "type": "fill_gap",
+      "sentence": "لَا تَقْرَأِ الصَّحِيفَةَ {0} تَمْشِي فِي الشَّارِعِ.",
+      "fr": "Ne lis pas le journal alors que tu marches dans la rue.",
+      "gaps": [ { "answers": ["وَأَنْتَ"] } ],
+      "options": ["وَأَنْتَ", "وَأَنَا", "وَهُوَ"],
+      "explain": "Le professeur parle à quelqu'un : le pronom est {ar|أَنْتَ}."
+    },
+    {
+      "id": "medine-t3.l02.practice-2#7",
+      "type": "order",
+      "fr": "Je suis entré dans la mosquée alors que les gens en sortaient.",
+      "answers": [["دَخَلْتُ", "الْمَسْجِدَ", "وَالنَّاسُ", "يَخْرُجُونَ", "مِنْهُ"]],
+      "punctuation": "."
+    },
+    {
+      "id": "medine-t3.l02.practice-2#8",
+      "type": "order",
+      "fr": "N'approchez pas de la prière alors que vous êtes ivres.",
+      "answers": [["لَا", "تَقْرَبُوا", "الصَّلَاةَ", "وَأَنْتُمْ", "سُكَارَى"]],
+      "punctuation": ".",
+      "explain": "{ar|وَأَنْتُمْ سُكَارَى} décrit « vous » : le pluriel {ar|سُكَارَى} est celui de {ar|سَكْرَانُ}."
+    },
+    {
+      "id": "medine-t3.l02.practice-2#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai cherché le savoir alors que j'étais marié.",
+      "answers": ["طَلَبْتُ الْعِلْمَ وَأَنَا مُتَزَوِّجٌ."],
+      "explain": "{ar|طَلَبْتُ الْعِلْمَ} + l'état-phrase {ar|وَأَنَا مُتَزَوِّجٌ}."
+    }
+  ]
+}

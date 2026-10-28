@@ -1,0 +1,118 @@
+{
+  "id": "medine-t3.l02.grammar-3",
+  "type": "grammar",
+  "title": "L'état s'accorde",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l02.grammar-3#1",
+      "type": "tip",
+      "title": "Même genre, même nombre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Comme un adjectif, l'état (quand c'est un mot) s'accorde avec le nom décrit **en genre et en nombre**. Il reste à l'accusatif."
+        },
+        {
+          "type": "table",
+          "header": ["Le nom décrit", "Exemple", "L'état"],
+          "rows": [
+            ["masculin singulier", "{ar|جَاءَ زَيْدٌ مَسْرُورًا.}", "{ar|مَسْرُورًا}"],
+            ["féminin singulier", "{ar|جَاءَتِ الطَّالِبَةُ مَسْرُورَةً.}", "{ar|مَسْرُورَةً} (avec le {ar|ة})"],
+            [
+              "pluriel masculin (des hommes)",
+              "{ar|جَاءَ الطُّلَّابُ مَسْرُورِينَ.}",
+              "{ar|مَسْرُورِينَ} (la fin de l'accusatif)"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Au duel, c'est la forme de l'accusatif en {ar|يْنِ} : {ar|جَاءَ الطَّالِبَانِ مَسْرُورَيْنِ}. Au pluriel féminin, c'est l'accusatif de ce pluriel, avec la kasra et le tanwin : {ar|جَاءَتِ الطَّالِبَاتُ مَسْرُورَاتٍ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l02.grammar-3#2",
+      "type": "tip",
+      "title": "Du masculin au féminin, du singulier au pluriel",
+      "blocks": [
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "جَاءَ الطَّالِبُ مَسْرُورًا", "fr": "L'étudiant est venu content" },
+              "to": { "ar": "جَاءَتِ الطَّالِبَةُ مَسْرُورَةً", "fr": "L'étudiante est venue contente" },
+              "label": "au féminin"
+            },
+            {
+              "from": { "ar": "جَاءَ الطَّالِبُ مَسْرُورًا", "fr": "L'étudiant est venu content" },
+              "to": { "ar": "جَاءَ الطُّلَّابُ مَسْرُورِينَ", "fr": "Les étudiants sont venus contents" },
+              "label": "au pluriel"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le verbe {ar|جَاءَ}, placé avant le sujet, reste au singulier masculin même devant {ar|الطُّلَّابُ}. C'est l'état qui prend la marque du pluriel."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l02.grammar-3#3",
+      "type": "question",
+      "prompt": { "fr": "Comment dit-on « L'étudiante est venue contente » ?" },
+      "choices": [
+        { "ar": "جَاءَتِ الطَّالِبَةُ مَسْرُورَةً." },
+        { "ar": "جَاءَتِ الطَّالِبَةُ مَسْرُورًا." },
+        { "ar": "جَاءَتِ الطَّالِبَةُ مَسْرُورِينَ." }
+      ],
+      "answer": 0,
+      "explain": "{ar|الطَّالِبَةُ} est féminin singulier : l'état prend le {ar|ة} et reste à l'accusatif ({ar|مَسْرُورَةً})."
+    },
+    {
+      "id": "medine-t3.l02.grammar-3#4",
+      "type": "fill_gap",
+      "sentence": "جَاءَ الطُّلَّابُ {0}.",
+      "fr": "Les étudiants sont venus contents.",
+      "gaps": [ { "answers": ["مَسْرُورِينَ"] } ],
+      "options": ["مَسْرُورِينَ", "مَسْرُورَةً", "مَسْرُورًا"],
+      "explain": "{ar|الطُّلَّابُ} est un pluriel masculin : l'état est {ar|مَسْرُورِينَ}."
+    },
+    {
+      "id": "medine-t3.l02.grammar-3#5",
+      "type": "fill_gap",
+      "sentence": "جَاءَتِ الطَّالِبَةُ {0}.",
+      "fr": "L'étudiante est venue contente.",
+      "gaps": [ { "answers": ["مَسْرُورَةً"] } ],
+      "options": ["مَسْرُورَةً", "مَسْرُورِينَ", "مَسْرُورًا"],
+      "explain": "{ar|الطَّالِبَةُ} est féminin singulier : l'état est {ar|مَسْرُورَةً}."
+    },
+    {
+      "id": "medine-t3.l02.grammar-3#6",
+      "type": "spot",
+      "instruction": "Touche le mot d'état.",
+      "words": ["جَاءَتِ", "الطَّالِبَةُ", "مَسْرُورَةً."],
+      "answers": [2],
+      "fr": "L'étudiante est venue contente.",
+      "explain": "{ar|مَسْرُورَةً} dit comment l'étudiante est venue."
+    },
+    {
+      "id": "medine-t3.l02.grammar-3#7",
+      "type": "order",
+      "fr": "Les étudiants sont venus contents.",
+      "answers": [["جَاءَ", "الطُّلَّابُ", "مَسْرُورِينَ"]],
+      "punctuation": "."
+    },
+    {
+      "id": "medine-t3.l02.grammar-3#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'étudiante est venue contente.",
+      "answers": ["جَاءَتِ الطَّالِبَةُ مَسْرُورَةً.", "جَاءَتِ الطَّالِبَةُ فَرِحَةً."],
+      "explain": "{ar|جَاءَتِ} (féminin) + {ar|الطَّالِبَةُ} + l'état au féminin à l'accusatif : {ar|مَسْرُورَةً}."
+    }
+  ]
+}

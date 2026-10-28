@@ -1,0 +1,79 @@
+{
+  "id": "medine-t3.l02.vocab-2",
+  "type": "vocabulary",
+  "title": "Cinq noms du texte",
+  "icon": "star",
+  "screens": [
+    { "id": "medine-t3.l02.vocab-2#1", "type": "present", "item": "w:muqsif" },
+    { "id": "medine-t3.l02.vocab-2#2", "type": "present", "item": "w:matar-rain" },
+    {
+      "id": "medine-t3.l02.vocab-2#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:muqsif",
+      "distractors": ["w:masjid", "w:maktab"]
+    },
+    { "id": "medine-t3.l02.vocab-2#4", "type": "present", "item": "w:sayd" },
+    { "id": "medine-t3.l02.vocab-2#5", "type": "present", "item": "w:malak" },
+    {
+      "id": "medine-t3.l02.vocab-2#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:muqsif", "w:matar-rain", "w:sayd", "w:malak"]
+    },
+    { "id": "medine-t3.l02.vocab-2#7", "type": "present", "item": "w:hizb" },
+    {
+      "id": "medine-t3.l02.vocab-2#8",
+      "type": "tip",
+      "title": "Attention aux mots qui se ressemblent",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Le mot", "Son sens"],
+          "rows": [
+            ["{ar|مَلَكٌ}", "un ange"],
+            ["{ar|مَلِكٌ}", "un roi"],
+            ["{ar|الْمُلْكُ}", "la royauté"],
+            ["{ar|مَطَرٌ}", "de la pluie"],
+            ["{ar|مَطَارٌ}", "un aéroport"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Sans voyelles, {ar|مَلَكٌ}, {ar|مَلِكٌ} et {ar|مُلْكٌ} s'écrivent exactement de la même façon : c'est le contexte, et les voyelles, qui les distinguent."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l02.vocab-2#9",
+      "type": "memory",
+      "mode": "ar-fr",
+      "items": ["w:muqsif", "w:matar-rain", "w:sayd", "w:malak", "w:hizb"]
+    },
+    {
+      "id": "medine-t3.l02.vocab-2#10",
+      "type": "fill_gap",
+      "sentence": "نَزَلَ {0} مِنَ السَّمَاءِ.",
+      "fr": "La pluie est tombée du ciel.",
+      "gaps": [ { "answers": ["الْمَطَرُ"] } ],
+      "options": ["الْمَطَرُ", "الْمُقْصِفُ", "الْحِزْبُ"],
+      "explain": "Ce qui tombe du ciel, c'est {ar|الْمَطَرُ} (« la pluie »)."
+    },
+    {
+      "id": "medine-t3.l02.vocab-2#11",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:sayd",
+      "distractors": ["w:matar-rain", "w:hizb"]
+    },
+    {
+      "id": "medine-t3.l02.vocab-2#12",
+      "type": "true_false",
+      "statement": { "fr": "{ar|مَلَائِكَةٌ} est le pluriel de {ar|مَلَكٌ}." },
+      "answer": true,
+      "explain": "Un ange : {ar|مَلَكٌ} ; des anges : {ar|مَلَائِكَةٌ}."
+    },
+    { "id": "medine-t3.l02.vocab-2#13", "type": "typing", "ask": "fr", "item": "w:matar-rain" }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "id": "medine-t3.l02.grammar-5",
+  "type": "grammar",
+  "title": "Le {ar|و} de l'état",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l02.grammar-5#1",
+      "type": "tip",
+      "title": "Après le {ar|و} : une phrase",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur dit que l'état-phrase vient « toujours » après un {ar|وَ}, qu'il appelle {ar|وَاوُ الْحَالِ} : « le {ar|و} de l'état ». C'est la forme que tu rencontres dans ce cours : {ar|وَ} + une phrase complète."
+        },
+        {
+          "type": "table",
+          "header": ["Après le {ar|وَ}", "Exemple", "Traduction"],
+          "rows": [
+            [
+              "pronom + prédicat",
+              "{ar|حَجَجْتُ وَأَنَا صَغِيرٌ.}",
+              "J'ai fait le pèlerinage alors que j'étais petit."
+            ],
+            [
+              "pronom + verbe",
+              "{ar|رَأَيْتُهُ وَهُوَ يَدْخُلُ الْحَمَّامَ.}",
+              "Je l'ai vu alors qu'il entrait dans la salle de bains."
+            ],
+            [
+              "nom + verbe",
+              "{ar|خَرَجْنَا مِنْ مَكَّةَ وَالشَّمْسُ تَطْلُعُ.}",
+              "Nous avons quitté La Mecque alors que le soleil se levait."
+            ],
+            [
+              "nom + prédicat",
+              "{ar|دَخَلْتُ الْفَصْلَ وَالْمُدَرِّسُ جَالِسٌ.}",
+              "Je suis entré en classe alors que le professeur était assis."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur retient cette forme. En arabe, un verbe au présent peut aussi servir d'état sans {ar|وَ} (par exemple {ar|جَاءَ الْوَلَدُ يَبْكِي}, « le garçon est venu en pleurant ») : cela n'est pas au programme de ce cours."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l02.grammar-5#2",
+      "type": "tip",
+      "title": "Qui est décrit ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Souvent, un pronom reprend le nom décrit dans la phrase d'état. Il change selon la personne décrite (quand un nom est sujet de la phrase d'état, comme dans {ar|وَالشَّمْسُ تَطْلُعُ}, il n'y a pas de pronom) :"
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "Qui est décrit ?", "Traduction"],
+          "rows": [
+            ["{ar|كَتَبَ زَيْدٌ وَهُوَ جَالِسٌ.}", "{ar|هُوَ} : Zayd", "Zayd a écrit alors qu'il était assis."],
+            ["{ar|كَتَبْتُ وَأَنَا جَالِسٌ.}", "{ar|أَنَا} : moi", "J'ai écrit alors que j'étais assis."],
+            [
+              "{ar|كَتَبْتَ وَأَنْتَ جَالِسٌ.}",
+              "{ar|أَنْتَ} : toi (un homme)",
+              "Tu as écrit alors que tu étais assis."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le nom décrit peut être le sujet ({ar|كَتَبَ زَيْدٌ}) ou l'objet : {ar|رَأَيْتُ زَيْدًا وَهُوَ يَكْتُبُ} (« j'ai vu Zayd alors qu'il écrivait »). Avec un sujet et un objet, l'état d'un seul mot peut décrire l'un ou l'autre ({ar|رَأَيْتُ زَيْدًا مَسْرُورًا}) : l'accord (quand le genre ou le nombre diffère, comme dans {ar|رَأَيْتُ هِنْدًا مَسْرُورَةً}) ou une phrase d'état avec un pronom ({ar|وَهُوَ مَسْرُورٌ}) lève le doute."
+        }
+      ]
+    },
+    { "id": "medine-t3.l02.grammar-5#3", "type": "present", "item": "w:waw-hal" },
+    {
+      "id": "medine-t3.l02.grammar-5#4",
+      "type": "spot",
+      "instruction": "Touche le mot qui commence par le {ar|و} de l'état.",
+      "words": ["جَاءَ", "زَيْدٌ", "وَهُوَ", "مَسْرُورٌ."],
+      "answers": [2],
+      "fr": "Zayd est venu alors qu'il était content.",
+      "explain": "{ar|وَهُوَ مَسْرُورٌ} est l'état-phrase : il commence par {ar|وَاوُ الْحَالِ}."
+    },
+    {
+      "id": "medine-t3.l02.grammar-5#5",
+      "type": "fill_gap",
+      "sentence": "جَاءَتِ الطَّالِبَةُ {0} مَسْرُورَةٌ.",
+      "fr": "L'étudiante est venue alors qu'elle était contente.",
+      "gaps": [ { "answers": ["وَهِيَ"] } ],
+      "options": ["وَهِيَ", "وَهُوَ", "وَهُمْ"],
+      "explain": "{ar|الطَّالِبَةُ} est féminin singulier : le pronom qui la reprend est {ar|هِيَ}."
+    },
+    {
+      "id": "medine-t3.l02.grammar-5#6",
+      "type": "fill_gap",
+      "sentence": "جَاءَ الطُّلَّابُ {0} مَسْرُورُونَ.",
+      "fr": "Les étudiants sont venus alors qu'ils étaient contents.",
+      "gaps": [ { "answers": ["وَهُمْ"] } ],
+      "options": ["وَهُمْ", "وَهِيَ", "وَهُوَ"],
+      "explain": "{ar|الطُّلَّابُ} est un pluriel masculin (des hommes) : le pronom qui les reprend est {ar|هُمْ}."
+    },
+    {
+      "id": "medine-t3.l02.grammar-5#7",
+      "type": "order",
+      "fr": "J'ai vu Zayd alors qu'il écrivait.",
+      "answers": [["رَأَيْتُ", "زَيْدًا", "وَهُوَ", "يَكْتُبُ"]],
+      "punctuation": ".",
+      "explain": "{ar|زَيْدًا} est l'objet de {ar|رَأَيْتُ}, donc à l'accusatif ; {ar|وَهُوَ يَكْتُبُ} dit dans quel état il était."
+    },
+    {
+      "id": "medine-t3.l02.grammar-5#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je suis entré dans la mosquée alors que l'imam prononçait le sermon.",
+      "answers": ["دَخَلْتُ الْمَسْجِدَ وَالْإِمَامُ يَخْطُبُ."],
+      "explain": "{ar|وَالْإِمَامُ يَخْطُبُ} : {ar|وَ} + un nom + un verbe au présent. Ici, pas de pronom : le nom {ar|الْإِمَامُ} est dans la phrase d'état."
+    }
+  ]
+}

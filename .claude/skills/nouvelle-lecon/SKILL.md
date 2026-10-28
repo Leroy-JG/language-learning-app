@@ -151,6 +151,17 @@ Le `number` d'un chapitre est l'ordre des chapitres (affiché « Chapitre N »),
 - Une leçon de grammaire du tome 3 reprend beaucoup de points déjà enseignés (tomes 1 et 2) : chercher chaque terme **dans le contenu** (pas seulement dans `deja_enseigne.py`), mettre les rappels en `review` ou en astuce, et réserver les `grammar` aux notions nouvelles. Un terme du PDF déjà enseigné (même avec un article de plus ou de moins) est réutilisé sans carte ; un mot de même écriture mais d'un autre sens reçoit un id `-2` (`w:amil-2`, `w:naba-2`).
 - Pièges rencontrés : pas de tatweel `ـ` dans un `{ar|…}` ; le générateur remplace l'espace avant `:` par une espace insécable **même dans `{ar|…}`** (écrire `{ar|الْعَامِلُ: كَلِمَةٌ…}` sans espace avant les deux-points) ; un `label` de `compare` est du français : l'arabe doit y être balisé ; un exercice sur une voyelle finale se pose en `question` française, jamais en choix arabes qui ne diffèrent que par les harakat.
 
+## 2 octies. Tome 3, cours 2 (`medine-t3/l02`, l'état) : pièges rencontrés
+
+- **Ids déjà pris par un autre mot** : le validateur refuse un id en double, mais seulement après coup. Avant d'écrire `items.json`, chercher chaque id (`grep -rn '"id": "w:xxx"' app/src/main/assets/content/ar --include=items.json`) : `w:wadaa` (`وَضَعَ`), `w:matar` (`مَطَارٌ`) et `w:hajja` (`حَجَّ`) existaient ; les mots de même écriture mais d'un autre sens reçoivent `-2` ou un nom qui dit la différence (`w:matar-rain`, `w:hajjat`).
+- **Savoir ce qui est déjà enseigné** : `deja_enseigne.py` ne voit que les éléments `present`. Pour une leçon qui reprend beaucoup de mots (textes, exercices), comparer **les squelettes sans harakat** de chaque mot du PDF à tout le contenu (items, astuces, dialogues) : on évite de redéfinir un mot (`w:sira`, `w:fiqh`, `w:mahja`… existaient).
+- **Arabe balisé partout** : même un **titre** (de chapitre, de partie, d'activité, d'astuce) ou une consigne qui contient une lettre arabe seule doit utiliser `{ar|و}` ; la lettre seule `{ar|و}` est acceptée.
+- **Rythme** : le validateur ne le contrôle pas. Jamais plus de 3 écrans de présentation d'affilée (un `tip` compte comme une présentation : `tip, tip, present, present` = 4) ni 3 exercices du même type ; vérifier avec un petit script avant la relecture.
+- **Une consigne du livre qui demande une production libre** (« complète comme tu veux », « donne un exemple ») : choisir la bonne fin parmi des options (`fill_gap`), remettre une phrase modèle dans l'ordre (`order`) ou écrire une phrase imposée par le français (`typing`) ; les distracteurs doivent être faux **par rapport au français donné**.
+- **Un « toujours » ou un exemple douteux du professeur** : ne pas le recopier tel quel (par exemple `وَ` + présent seul comme état, noté dans `docs/sources-t3-lecon-2.md`) ; écrire « le professeur dit… » et préciser, avec une règle classique certaine.
+- **Fautes de copie du PDF** : une ligne de tableau recopiée à la mauvaise rangée (`الطَّيِّبَةُ` pour « Cantine »), un `ز` sans point (`وَيدٍ`), `لعلى` pour `لَعَلَّ`, un impératif en `أُ` pour `اُ` : les corriger dans l'app et les noter dans `docs/sources-t3-lecon-N.md`.
+- **Versets et hadiths** : les citer entre « » avec la référence (`Coran 2:161`) ; les ornements ﴿ ﴾ sont interdits (formes de présentation arabes). Convention de traduction : « (que la prière et la paix d'Allah soient sur lui) », « (qu'Allah l'agrée) ».
+
 ## 3. Vérifications automatiques
 
 ```

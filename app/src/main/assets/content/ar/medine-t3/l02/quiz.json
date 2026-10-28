@@ -1,0 +1,153 @@
+{
+  "id": "medine-t3.l02.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t3.l02.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Qu'est-ce que l'état ({ar|الْحَالُ}) ?" },
+      "choices": [
+        { "fr": "Le mot ou la phrase qui dit dans quel état est quelqu'un quand il agit" },
+        { "fr": "Le mot qui dit qui fait l'action" },
+        { "fr": "Le mot qui dit où se passe l'action" }
+      ],
+      "answer": 0,
+      "explain": "L'état répond à {ar|كَيْفَ؟} (« comment ? »)."
+    },
+    {
+      "id": "medine-t3.l02.quiz#2",
+      "type": "spot",
+      "instruction": "Touche le mot d'état.",
+      "words": ["جَلَسَ", "الْمُدَرِّسُ", "حَزِينًا"],
+      "answers": [2],
+      "fr": "Le professeur s'est assis, triste.",
+      "explain": "{ar|حَزِينًا} dit comment le professeur s'est assis : état, à l'accusatif."
+    },
+    {
+      "id": "medine-t3.l02.quiz#3",
+      "type": "sort",
+      "categories": [ { "ar": "وَاوُ الْحَالِ" }, { "ar": "وَاوُ الْعَطْفِ" }, { "ar": "وَاوُ الْقَسَمِ" } ],
+      "cards": [
+        { "ar": "وَاللَّهِ لَقَدْ فَهِمْتُ الدَّرْسَ.", "category": 2 },
+        { "ar": "رَأَيْتُ زَيْدًا وَهُوَ يَقْرَأُ.", "category": 0 },
+        { "ar": "قَرَأْتُ الدَّرْسَ وَكَتَبْتُ.", "category": 1 },
+        { "ar": "خَرَجْتُ وَأَنَا مَسْرُورٌ.", "category": 0 },
+        { "ar": "جَاءَ مُدَرِّسٌ وَطَالِبٌ.", "category": 1 },
+        { "ar": "وَاللَّهِ مَا ذَهَبْتُ.", "category": 2 }
+      ],
+      "instruction": "Quelle sorte de {ar|وَ} ?",
+      "explain": "Serment : {ar|وَاللَّهِ}. État : {ar|وَ} + une phrase qui dit dans quel état on est (« alors que »). Coordination : {ar|وَ} qui relie."
+    },
+    {
+      "id": "medine-t3.l02.quiz#4",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|جَاءَ رَجُلٌ مَسْرُورٌ}, le mot {ar|مَسْرُورٌ} est un état." },
+      "answer": false,
+      "explain": "{ar|رَجُلٌ} est indéfini : {ar|مَسْرُورٌ} est un simple adjectif, au nominatif comme {ar|رَجُلٌ}."
+    },
+    {
+      "id": "medine-t3.l02.quiz#5",
+      "type": "fill_gap",
+      "sentence": "جَاءَتِ الطَّالِبَةُ {0}.",
+      "fr": "L'étudiante est venue contente.",
+      "gaps": [ { "answers": ["مَسْرُورَةً"] } ],
+      "options": ["مَسْرُورَةً", "مَسْرُورًا", "مَسْرُورِينَ"],
+      "explain": "L'état s'accorde : féminin singulier, accusatif : {ar|مَسْرُورَةً}."
+    },
+    {
+      "id": "medine-t3.l02.quiz#6",
+      "type": "order",
+      "fr": "J'ai vu le professeur alors qu'il sortait de la classe.",
+      "answers": [["رَأَيْتُ", "الْمُدَرِّسَ", "وَهُوَ", "يَخْرُجُ", "مِنَ", "الْفَصْلِ"]],
+      "punctuation": ".",
+      "explain": "La phrase complète, puis l'état-phrase {ar|وَهُوَ يَخْرُجُ مِنَ الْفَصْلِ}."
+    },
+    {
+      "id": "medine-t3.l02.quiz#7",
+      "type": "question",
+      "prompt": { "fr": "De quelle sorte est le {ar|وَ} dans {ar|وَاللَّهِ مَا رَأَيْتُهُ} ?" },
+      "choices": [ { "ar": "وَاوُ الْقَسَمِ" }, { "ar": "وَاوُ الْحَالِ" }, { "ar": "وَاوُ الْعَطْفِ" } ],
+      "answer": 0,
+      "explain": "Au début de la phrase, devant le nom d'Allah : {ar|وَاوُ الْقَسَمِ}."
+    },
+    {
+      "id": "medine-t3.l02.quiz#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd a mangé et a bu.",
+      "answers": ["أَكَلَ زَيْدٌ وَشَرِبَ.", "زَيْدٌ أَكَلَ وَشَرِبَ."],
+      "explain": "{ar|وَ} relie deux verbes : coordination."
+    },
+    {
+      "id": "medine-t3.l02.quiz#9",
+      "type": "question",
+      "prompt": { "fr": "Un étudiant dit à un camarade {ar|لَعَلَّكَ رَاسِبٌ}. Que veut-il dire ?" },
+      "choices": [
+        { "fr": "Je crains que tu échoues" },
+        { "fr": "J'espère que tu échoues" },
+        { "fr": "Tu as certainement échoué" }
+      ],
+      "answer": 0,
+      "explain": "On ne désire pas échouer : {ar|لَعَلَّ} exprime ici la crainte."
+    },
+    {
+      "id": "medine-t3.l02.quiz#10",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:sakran",
+      "distractors": ["w:ghadban", "w:hazin"]
+    },
+    {
+      "id": "medine-t3.l02.quiz#11",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:matar-rain",
+      "distractors": ["w:sayd", "w:hizb"]
+    },
+    {
+      "id": "medine-t3.l02.quiz#12",
+      "type": "match",
+      "mode": "sing-plur",
+      "items": ["w:malak", "w:hizb", "w:qasam"]
+    },
+    {
+      "id": "medine-t3.l02.quiz#13",
+      "type": "spot",
+      "instruction": "Touche les deux mots reliés par {ar|وَ}.",
+      "words": ["قَرَأَ", "زَيْدٌ", "الْكِتَابَ", "وَالصَّحِيفَةَ."],
+      "answers": [2, 3],
+      "fr": "Zayd a lu le livre et le journal.",
+      "explain": "{ar|الْكِتَابَ} et {ar|الصَّحِيفَةَ} sont deux objets à l'accusatif."
+    },
+    {
+      "id": "medine-t3.l02.quiz#14",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|مَسْرُورًا} a-t-il le tanwin fatha dans {ar|جَاءَ زَيْدٌ مَسْرُورًا} ?" },
+      "choices": [
+        { "fr": "Parce que c'est un état, à l'accusatif" },
+        { "fr": "Parce que {ar|زَيْدٌ} est au nominatif" },
+        { "fr": "Parce que c'est le sujet" }
+      ],
+      "answer": 0,
+      "explain": "L'état est à l'accusatif : le tanwin fatha en est la marque."
+    },
+    {
+      "id": "medine-t3.l02.quiz#15",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "des bâtiments",
+      "answers": ["مَبَانٍ"],
+      "explain": "Le pluriel de {ar|مَبْنًى} est {ar|مَبَانٍ} : tanwin kasra, sans {ar|ي}."
+    },
+    {
+      "id": "medine-t3.l02.quiz#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je suis entré dans la classe alors que le professeur expliquait la leçon.",
+      "answers": ["دَخَلْتُ الْفَصْلَ وَالْمُدَرِّسُ يَشْرَحُ الدَّرْسَ."],
+      "explain": "{ar|دَخَلْتُ الْفَصْلَ} + l'état-phrase {ar|وَالْمُدَرِّسُ يَشْرَحُ الدَّرْسَ}."
+    }
+  ]
+}

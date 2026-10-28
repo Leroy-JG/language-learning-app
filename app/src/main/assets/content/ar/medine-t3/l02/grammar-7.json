@@ -1,0 +1,98 @@
+{
+  "id": "medine-t3.l02.grammar-7",
+  "type": "grammar",
+  "title": "Le {ar|و} qui veut dire « et »",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l02.grammar-7#1",
+      "type": "tip",
+      "title": "Relier deux éléments",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "C'est le {ar|وَ} que tu connais depuis le tome 1 : il relie deux éléments. Le professeur l'appelle {ar|وَاوُ الْعَطْفِ}."
+        },
+        {
+          "type": "example",
+          "ar": "وَاوُ الْعَطْفِ: حَرْفٌ تَدُلُّ عَلَى مُشَارَكَةِ مَا بَعْدَهَا لِمَا قَبْلَهَا.",
+          "fr": "C'est une particule qui indique la coordination entre ce qui la précède et ce qui la suit."
+        },
+        { "type": "example", "ar": "جَاءَ زَيْدٌ وَعَمْرٌو.", "fr": "Zayd et ʿAmr sont venus." },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le {ar|و} final de {ar|عَمْرٌو} ne se prononce pas : on l'écrit pour ne pas confondre ce nom avec {ar|عُمَرُ}. Il n'existe qu'au nominatif et au génitif ; à l'accusatif, on écrit {ar|عَمْرًا}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l02.grammar-7#2",
+      "type": "tip",
+      "title": "Ce qui suit prend le même cas",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le mot qui suit {ar|وَ} partage la fonction du mot qui précède : il prend **le même cas**."
+        },
+        {
+          "type": "table",
+          "header": ["Le cas", "Exemple", "Traduction"],
+          "rows": [
+            ["nominatif", "{ar|جَاءَ زَيْدٌ وَحَامِدٌ.}", "Zayd et Ḥāmid sont venus."],
+            ["accusatif", "{ar|رَأَيْتُ زَيْدًا وَحَامِدًا.}", "J'ai vu Zayd et Ḥāmid."],
+            ["génitif", "{ar|سَلَّمْتُ عَلَى زَيْدٍ وَحَامِدٍ.}", "J'ai salué Zayd et Ḥāmid."]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Il peut aussi relier deux verbes : {ar|أَكَلْتُ وَشَرِبْتُ} (« j'ai mangé et j'ai bu »)."
+        }
+      ]
+    },
+    { "id": "medine-t3.l02.grammar-7#3", "type": "present", "item": "w:waw-atf" },
+    {
+      "id": "medine-t3.l02.grammar-7#4",
+      "type": "spot",
+      "instruction": "Touche les deux mots reliés par {ar|وَ}.",
+      "words": ["دَرَسْنَا", "الْيَوْمَ", "السِّيرَةَ", "وَالْفِقْهَ."],
+      "answers": [2, 3],
+      "fr": "Nous avons étudié aujourd'hui la biographie (du Prophète) et la jurisprudence.",
+      "explain": "{ar|السِّيرَةَ} et {ar|الْفِقْهَ} sont tous deux à l'accusatif : ce sont les objets de {ar|دَرَسْنَا}."
+    },
+    {
+      "id": "medine-t3.l02.grammar-7#5",
+      "type": "fill_gap",
+      "sentence": "رَأَيْتُ زَيْدًا {0}.",
+      "fr": "J'ai vu Zayd et Ḥāmid.",
+      "gaps": [ { "answers": ["وَحَامِدًا"] } ],
+      "options": ["وَحَامِدًا", "وَحَامِدٌ"],
+      "explain": "{ar|زَيْدًا} est à l'accusatif : le mot relié par {ar|وَ} l'est aussi ({ar|حَامِدًا})."
+    },
+    {
+      "id": "medine-t3.l02.grammar-7#6",
+      "type": "fill_gap",
+      "sentence": "جَاءَ زَيْدٌ {0}.",
+      "fr": "Zayd et Ḥāmid sont venus.",
+      "gaps": [ { "answers": ["وَحَامِدٌ"] } ],
+      "options": ["وَحَامِدٌ", "وَحَامِدًا"],
+      "explain": "{ar|زَيْدٌ} est au nominatif : le mot relié par {ar|وَ} l'est aussi ({ar|حَامِدٌ})."
+    },
+    {
+      "id": "medine-t3.l02.grammar-7#7",
+      "type": "order",
+      "fr": "J'ai mangé et j'ai bu.",
+      "answers": [["أَكَلْتُ", "وَشَرِبْتُ"]],
+      "punctuation": ".",
+      "explain": "Deux verbes reliés par {ar|وَ}."
+    },
+    {
+      "id": "medine-t3.l02.grammar-7#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd et Ḥāmid sont venus.",
+      "answers": ["جَاءَ زَيْدٌ وَحَامِدٌ."],
+      "explain": "Les deux noms sont au nominatif : {ar|زَيْدٌ} et {ar|حَامِدٌ}."
+    }
+  ]
+}

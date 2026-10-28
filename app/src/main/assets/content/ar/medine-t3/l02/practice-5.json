@@ -1,0 +1,114 @@
+{
+  "id": "medine-t3.l02.practice-5",
+  "type": "grammar",
+  "title": "Exercices 6 et 7 : faire une phrase d'état",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l02.practice-5#1",
+      "type": "tip",
+      "title": "Exercice 6 : de la phrase à l'état",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne six phrases. À toi d'en faire des états-phrases, dans une phrase de ton choix :"
+        },
+        {
+          "type": "table",
+          "header": ["La phrase donnée", "Traduction"],
+          "rows": [
+            ["{ar|أَنْتَ تَمْشِي فِي الشَّارِعِ.}", "Tu marches dans la rue."],
+            ["{ar|أَنَا طِفْلٌ.}", "Je suis un enfant."],
+            [
+              "{ar|الْمُدَرِّسُ يَكْتُبُ الدَّرْسَ عَلَى السَّبُّورَةِ.}",
+              "Le professeur écrit la leçon au tableau."
+            ],
+            ["{ar|الْمَطَرُ يَنْزِلُ.}", "La pluie tombe."],
+            ["{ar|الشَّمْسُ تَغْرُبُ.}", "Le soleil se couche."],
+            ["{ar|الْمُؤَذِّنُ يُقِيمُ.}", "Le muezzin fait l'iqāma."]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans l'app, tu construis des phrases modèles : la phrase donnée devient l'état, après {ar|وَ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l02.practice-5#2",
+      "type": "order",
+      "fr": "Je suis sorti de la ville alors que la pluie tombait.",
+      "answers": [["خَرَجْتُ", "مِنَ", "الْمَدِينَةِ", "وَالْمَطَرُ", "يَنْزِلُ"]],
+      "punctuation": ".",
+      "explain": "La phrase donnée, {ar|الْمَطَرُ يَنْزِلُ}, vient après {ar|وَ}."
+    },
+    {
+      "id": "medine-t3.l02.practice-5#3",
+      "type": "order",
+      "fr": "L'avion est arrivé à l'aéroport de Djeddah alors que le soleil se couchait.",
+      "answers": [["وَصَلَتِ", "الطَّائِرَةُ", "مَطَارَ", "جُدَّةَ", "وَالشَّمْسُ", "تَغْرُبُ"]],
+      "punctuation": ".",
+      "explain": "{ar|وَالشَّمْسُ تَغْرُبُ} : la phrase donnée, après {ar|وَ}."
+    },
+    {
+      "id": "medine-t3.l02.practice-5#4",
+      "type": "true_false",
+      "statement": {
+        "fr": "Dans {ar|وَصَلْتُ الرِّيَاضَ وَالْمُؤَذِّنُ يُقِيمُ}, la phrase {ar|الْمُؤَذِّنُ يُقِيمُ} est devenue un état."
+      },
+      "answer": true,
+      "explain": "Elle vient après {ar|وَ} et dit ce que faisait le muezzin quand je suis arrivé à Riyad."
+    },
+    {
+      "id": "medine-t3.l02.practice-5#5",
+      "type": "order",
+      "fr": "Je suis arrivé à Riyad alors que le muezzin faisait l'iqāma.",
+      "answers": [["وَصَلْتُ", "الرِّيَاضَ", "وَالْمُؤَذِّنُ", "يُقِيمُ"]],
+      "punctuation": ".",
+      "explain": "{ar|وَصَلْتُ} prend directement son objet {ar|الرِّيَاضَ}, à l'accusatif."
+    },
+    {
+      "id": "medine-t3.l02.practice-5#6",
+      "type": "tip",
+      "title": "Exercice 7 : lire debout, lire assis",
+      "blocks": [
+        { "type": "paragraph", "text": "Le livre dit :" },
+        {
+          "type": "example",
+          "ar": "يَطْلُبُ الْمُدَرِّسُ إِلَى كُلِّ طَالِبٍ أَنْ يَقْرَأَ الدَّرْسَ وَهُوَ جَالِسٌ، ثُمَّ وَهُوَ وَاقِفٌ، لِلتَّأَكُّدِ مِنْ فَهْمِهِ لِلْجُمْلَةِ.",
+          "fr": "Le professeur demande à chaque étudiant de lire la leçon alors qu'il est assis, puis alors qu'il est debout, pour s'assurer qu'il a compris la phrase."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l02.practice-5#7",
+      "type": "question",
+      "prompt": { "fr": "Que demande le professeur à chaque étudiant ?" },
+      "choices": [
+        { "fr": "Lire la leçon assis, puis debout" },
+        { "fr": "Écrire la leçon sur le tableau" },
+        { "fr": "Apprendre la leçon par cœur" }
+      ],
+      "answer": 0,
+      "explain": "{ar|وَهُوَ جَالِسٌ} et {ar|وَهُوَ وَاقِفٌ} sont deux états-phrases : le professeur veut voir si l'étudiant les comprend."
+    },
+    {
+      "id": "medine-t3.l02.practice-5#8",
+      "type": "order",
+      "fr": "J'ai vu le professeur alors qu'il écrivait la leçon au tableau.",
+      "answers": [["رَأَيْتُ", "الْمُدَرِّسَ", "وَهُوَ", "يَكْتُبُ", "الدَّرْسَ", "عَلَى", "السَّبُّورَةِ"]],
+      "punctuation": ".",
+      "instruction": "Fais de {ar|الْمُدَرِّسُ يَكْتُبُ الدَّرْسَ عَلَى السَّبُّورَةِ} un état : « j'ai vu le professeur alors qu'il écrivait la leçon au tableau ».",
+      "explain": "{ar|رَأَيْتُ الْمُدَرِّسَ} (objet à l'accusatif) + {ar|وَهُوَ يَكْتُبُ الدَّرْسَ عَلَى السَّبُّورَةِ}."
+    },
+    {
+      "id": "medine-t3.l02.practice-5#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Lis la leçon alors que tu es assis.",
+      "answers": ["اِقْرَأِ الدَّرْسَ وَأَنْتَ جَالِسٌ."],
+      "explain": "{ar|اِقْرَأِ} : l'impératif, avec la kasra devant {ar|الْ} ; puis l'état-phrase {ar|وَأَنْتَ جَالِسٌ}."
+    }
+  ]
+}

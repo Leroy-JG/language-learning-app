@@ -1,0 +1,59 @@
+{
+  "id": "medine-t3.l02.vocab-3",
+  "type": "vocabulary",
+  "title": "Des mots du texte",
+  "icon": "books",
+  "screens": [
+    { "id": "medine-t3.l02.vocab-3#1", "type": "present", "item": "w:maktub" },
+    { "id": "medine-t3.l02.vocab-3#2", "type": "present", "item": "w:sakran" },
+    {
+      "id": "medine-t3.l02.vocab-3#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:sakran",
+      "distractors": ["w:ghadban", "w:hazin"]
+    },
+    { "id": "medine-t3.l02.vocab-3#4", "type": "present", "item": "w:rasib" },
+    { "id": "medine-t3.l02.vocab-3#5", "type": "present", "item": "w:didd" },
+    {
+      "id": "medine-t3.l02.vocab-3#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:maktub", "w:sakran", "w:rasib", "w:didd"]
+    },
+    { "id": "medine-t3.l02.vocab-3#7", "type": "present", "item": "w:lada" },
+    { "id": "medine-t3.l02.vocab-3#8", "type": "present", "item": "w:fatiha" },
+    {
+      "id": "medine-t3.l02.vocab-3#9",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:lada",
+      "distractors": ["w:amama", "w:qabla"]
+    },
+    {
+      "id": "medine-t3.l02.vocab-3#10",
+      "type": "fill_gap",
+      "sentence": "{0} سُؤَالٌ.",
+      "fr": "J'ai une question.",
+      "gaps": [ { "answers": ["لَدَيَّ", "عِنْدِي"] } ],
+      "options": ["لَدَيَّ", "عِنْدِي", "لَدَيْكَ"],
+      "explain": "{ar|لَدَيَّ} (ou {ar|عِنْدِي}) : « j'ai ». {ar|لَدَيْكَ} voudrait dire « tu as »."
+    },
+    {
+      "id": "medine-t3.l02.vocab-3#11",
+      "type": "order",
+      "fr": "Le contraire de « grand » est « petit ».",
+      "answers": [["ضِدُّ", "الْكَبِيرِ", "الصَّغِيرُ"], ["الصَّغِيرُ", "ضِدُّ", "الْكَبِيرِ"]],
+      "punctuation": ".",
+      "explain": "{ar|ضِدُّ} est annexé à {ar|الْكَبِيرِ} (génitif) : « le contraire du grand »."
+    },
+    {
+      "id": "medine-t3.l02.vocab-3#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd est recalé à l'examen.",
+      "answers": ["زَيْدٌ رَاسِبٌ فِي الِاخْتِبَارِ.", "زَيْدٌ رَاسِبٌ فِي الِامْتِحَانِ."],
+      "explain": "{ar|رَاسِبٌ} : « qui échoue ». Son contraire : {ar|نَاجِحٌ}."
+    }
+  ]
+}

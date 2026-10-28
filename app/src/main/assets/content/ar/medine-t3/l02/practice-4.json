@@ -1,0 +1,116 @@
+{
+  "id": "medine-t3.l02.practice-4",
+  "type": "grammar",
+  "title": "Exercices 4 et 5 : le serment, l'état",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l02.practice-4#1",
+      "type": "tip",
+      "title": "Exercice 4 : trois {ar|وَ} dans une phrase",
+      "blocks": [
+        { "type": "paragraph", "text": "Le livre demande la sorte de chaque {ar|وَ} dans cette phrase :" },
+        {
+          "type": "example",
+          "ar": "وَاللَّهِ مَا غِبْتُ يَوْمًا وَأَنَا صَحِيحٌ، لَا هٰذِهِ السَّنَةَ وَلَا السَّنَةَ الْمَاضِيَةَ.",
+          "fr": "Par Allah, je ne me suis pas absenté un seul jour alors que j'étais en bonne santé, ni cette année ni l'année dernière."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l02.practice-4#2",
+      "type": "sort",
+      "categories": [ { "ar": "وَاوُ الْحَالِ" }, { "ar": "وَاوُ الْعَطْفِ" }, { "ar": "وَاوُ الْقَسَمِ" } ],
+      "cards": [
+        { "ar": "وَاللَّهِ", "category": 2 },
+        { "ar": "وَأَنَا صَحِيحٌ", "category": 0 },
+        { "ar": "وَلَا السَّنَةَ الْمَاضِيَةَ", "category": 1 }
+      ],
+      "instruction": "Quelle sorte de {ar|وَ} dans chaque groupe de mots ?",
+      "explain": "Serment : {ar|وَاللَّهِ}. État : {ar|وَأَنَا صَحِيحٌ} (j'étais en bonne santé). Coordination : {ar|وَلَا السَّنَةَ الْمَاضِيَةَ} relie « cette année » et « l'année dernière »."
+    },
+    {
+      "id": "medine-t3.l02.practice-4#3",
+      "type": "spot",
+      "instruction": "Touche le mot qui commence par le {ar|وَ} de l'état.",
+      "words": [
+        "وَاللَّهِ",
+        "مَا",
+        "غِبْتُ",
+        "يَوْمًا",
+        "وَأَنَا",
+        "صَحِيحٌ،",
+        "لَا",
+        "هٰذِهِ",
+        "السَّنَةَ",
+        "وَلَا",
+        "السَّنَةَ",
+        "الْمَاضِيَةَ."
+      ],
+      "answers": [4],
+      "fr": "Par Allah, je ne me suis pas absenté un seul jour alors que j'étais en bonne santé, ni cette année ni l'année dernière.",
+      "explain": "{ar|وَأَنَا صَحِيحٌ} : « alors que j'étais en bonne santé »."
+    },
+    {
+      "id": "medine-t3.l02.practice-4#4",
+      "type": "tip",
+      "title": "Exercice 5 : compléter par un état-phrase",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne le début de sept phrases, à terminer par un état-phrase ({ar|وَ} + une phrase nominale). Ici, tu travailles sur plusieurs d'entre elles : tu choisis ou tu écris la fin qui correspond au français."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l02.practice-4#5",
+      "type": "fill_gap",
+      "sentence": "دَخَلْتُ الْمَسْجِدَ {0}.",
+      "fr": "Je suis entré dans la mosquée alors que les gens priaient.",
+      "gaps": [ { "answers": ["وَالنَّاسُ يُصَلُّونَ"] } ],
+      "options": ["وَالنَّاسُ يُصَلُّونَ", "وَصَلَّى النَّاسُ", "وَالنَّاسُ يَخْرُجُونَ"],
+      "instruction": "Choisis la fin qui est un état-phrase et qui correspond au français.",
+      "explain": "{ar|وَالنَّاسُ يُصَلُّونَ} : {ar|وَ} + un nom + un verbe au présent. {ar|وَصَلَّى النَّاسُ} relie deux actions."
+    },
+    {
+      "id": "medine-t3.l02.practice-4#6",
+      "type": "fill_gap",
+      "sentence": "وَصَلَتِ الطَّائِرَةُ مَطَارَ جُدَّةَ {0}.",
+      "fr": "L'avion est arrivé à l'aéroport de Djeddah alors que le soleil se couchait.",
+      "gaps": [ { "answers": ["وَالشَّمْسُ تَغْرُبُ"] } ],
+      "options": ["وَالشَّمْسُ تَغْرُبُ", "وَالشَّمْسُ تَطْلُعُ", "وَغَرَبَتِ الشَّمْسُ"],
+      "instruction": "Choisis la fin qui est un état-phrase et qui correspond au français.",
+      "explain": "« Se coucher » : {ar|تَغْرُبُ}. {ar|تَطْلُعُ} voudrait dire « se lever »."
+    },
+    {
+      "id": "medine-t3.l02.practice-4#7",
+      "type": "order",
+      "fr": "J'ai fait le pèlerinage alors que j'étais marié.",
+      "answers": [["حَجَجْتُ", "وَأَنَا", "مُتَزَوِّجٌ"]],
+      "punctuation": ".",
+      "explain": "{ar|حَجَجْتُ} + l'état-phrase {ar|وَأَنَا مُتَزَوِّجٌ}."
+    },
+    {
+      "id": "medine-t3.l02.practice-4#8",
+      "type": "fill_gap",
+      "sentence": "رَأَيْتُ الْمُدَرِّسَ {0}.",
+      "fr": "J'ai vu le professeur alors qu'il écrivait au tableau.",
+      "gaps": [ { "answers": ["وَهُوَ يَكْتُبُ عَلَى السَّبُّورَةِ"] } ],
+      "options": [
+        "وَهُوَ يَكْتُبُ عَلَى السَّبُّورَةِ",
+        "وَهِيَ تَكْتُبُ عَلَى السَّبُّورَةِ",
+        "وَأَنَا أَكْتُبُ عَلَى السَّبُّورَةِ"
+      ],
+      "instruction": "Choisis la fin qui est un état-phrase et qui correspond au français.",
+      "explain": "Le professeur est masculin singulier : le pronom est {ar|هُوَ}."
+    },
+    {
+      "id": "medine-t3.l02.practice-4#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Mon oncle paternel est mort alors que j'étais petit.",
+      "answers": ["مَاتَ عَمِّي وَأَنَا صَغِيرٌ.", "عَمِّي مَاتَ وَأَنَا صَغِيرٌ."],
+      "explain": "{ar|مَاتَ عَمِّي} + l'état-phrase {ar|وَأَنَا صَغِيرٌ}."
+    }
+  ]
+}
