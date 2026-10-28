@@ -43,8 +43,7 @@ Trois PDF du cours 17 (`TOME1-17a.pdf`, `17b`, `17c`), lus page par page :
 - **Exercices déjà repris au chapitre 15** : l'exercice « pronom de celui qui parle » (17a, page 15 : `أَنَا` / `نَحْنُ`) est identique à
   l'exercice 6 de la leçon 15 (`l15/practice-2`) : il n'est pas répété. L'exercice 2 de 17b (« mets la question au féminin ») est repris
   dans `practice-2`, car il travaille précisément le pluriel masculin → féminin.
-- **`مَوْعِدٌ`** : le PDF donne `مَوَاعِدُ`. Je n'ai pas pu confirmer cette forme dans un dictionnaire ; l'app met `مَوَاعِيدُ` (forme usuelle).
-  **À confirmer avec le professeur.**
+- **`مَوْعِدٌ`** : le PDF donne `مَوَاعِدُ`. C'est le pluriel régulier de ce type de nom (`مَفْعِلٌ` → `مَفَاعِلُ`) ; le Wasīṭ et le Rāʾid le donnent aussi (d'après des pages Almaany, non relues dans les dictionnaires eux-mêmes), alors que le relecteur n'a trouvé de pluriel de ce mot ni dans le Qāmūs ni dans le Lisān. `مَوَاعِيدُ` est le pluriel de `مِيعَادٌ`. **Décision** : l'app suit le PDF (`مَوَاعِدُ`, dans `w:mawid`, `plurals-1` et le distracteur du bilan) ; la note du mot dit « pluriel donné par le professeur » et signale `مَوَاعِيدُ`, très employé aussi pour `مَوْعِدٌ` (au départ, l'app mettait `مَوَاعِيدُ`).
 - **`حَافِلَةٌ`, exemple** : le PDF donne `الْحَافِلَةُ مُسْرِعَةٌ` ; `مُسْرِعَةٌ` n'est pas enseigné, l'app met `الْحَافِلَةُ سَرِيعَةٌ`.
 - **Autres exemples du vocabulaire remplacés** par des phrases sans mot non enseigné : `الْوَقْتُ الْمُحَدَّدُ سَاعَةٌ وَاحِدَةٌ` → `الْمَوْعِدُ الْمُحَدَّدُ يَوْمُ الْخَمِيسِ` ;
   `السَّائِقُ فِي سَيَّارَتِهِ` → `السَّائِقُ فِي الْحَافِلَةِ` ; `الْفَلَّاحُ يَعْمَلُ فِي الْحُقُولِ` (présent, non enseigné) : pas repris.
@@ -58,7 +57,7 @@ Trois PDF du cours 17 (`TOME1-17a.pdf`, `17b`, `17c`), lus page par page :
 - **Pluriel masculin, exemples du PDF** : `أَفْلَحَ الْمُؤْمِنُونَ` (verbe non enseigné) → `ذَهَبَ الْمُدَرِّسُونَ` et `نَجَحَ الْمُجْتَهِدُونَ` ;
   `صَلَّى الْمُسْلِمُونَ` (verbe non enseigné) → `الْمُسْلِمُونَ فِي الْمَسْجِدِ` ; `أُحِبُّ الْمُسْلِمِينَ` et `السَّلَامُ عَلَى الْمُسْلِمِينَ` sont repris tels quels.
 - **Pluriel féminin, exemples du PDF non repris** : `الْحَمْزَاتُ`, `الطَّلْحَاتُ` (noms masculins en `ة` : leur pluriel suit la règle des noms de forme `فَعْلَةٌ`,
-  dont la voyelle du milieu change : le PDF écrit un sukūn, point à confirmer avec le professeur) ; `شَجَرَاتٌ` (le chapitre 12 donne `شَجَرٌ`).
+  dont la voyelle du milieu change : le PDF écrit un sukūn ; exemples non repris, rien à confirmer) ; `شَجَرَاتٌ` (le chapitre 12 donne `شَجَرٌ`).
   `الْمُسْلِمَاتُ عَفِيفَاتٌ` est repris dans une astuce.
 - **Treize phrases du livre** : phrase 6 (`فِي الْمَكْتَبَةِ`) → `فِي الْفَصْلِ` (`مَكْتَبَةٌ` n'est pas enseigné) ; phrase 8 (`السَّاعَةُ الْيَابَانِيَّةُ`, adjectif de
   relation non enseigné) → `هٰذِهِ السَّاعَةُ رَخِيصَةٌ` ; phrase 9 : `الْحُمُرُ (الْحَمِيرُ)` : les deux pluriels sont acceptés en réponse.

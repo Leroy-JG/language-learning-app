@@ -10,7 +10,7 @@ Deux PDF de diapositives, « Livre de Médine, Tome 2 », « مُرَاجَعَ�
   les trois marques de base, `الْإِعْرَابُ الْفَرْعِيُّ` (les trois pronoms `ي`, `ا`, `و` ; les trois lettres finales `و`, `ي`, `ى`), `الْأَفْعَالُ الْخَمْسَةُ`, `الْفِعْلُ الْمُعْتَلُّ الْآخِرِ`, le grand schéma et le tableau du présent aux trois états, puis **deux exercices** : conjuguer `كَتَبَ`, `دَرَسَ`, `ذَهَبَ` à tous les pronoms aux trois états (page 24, avec le modèle de `كَتَبَ`),
   et conjuguer `يَدْعُو`, `يَقْضِي`, `يَنْهَى`, `يَمْشِي`, `يَتْلُو` aux trois états (page 34, avec le modèle `زَيْدٌ يَسْعَى`). **Tout cela, sauf les deux exercices, a déjà été enseigné** (chapitres 11 à 13 du tome 2, `r01.revue-1` à `revue-5`, `r02.revue-1` et `revue-2`).
 - **Deuxième semaine** (« الْأُسْبُوعُ الثَّانِي », 31 pages) : `إِعْرَابُ الْفِعْلِ الْمُضَارِعِ` (base `مَرْفُوعٌ`, changement par `النَّاصِبُ` ou `الْجَازِمُ`), `النَّوَاصِبُ` (`أَنْ`, `لَامُ التَّعْلِيلِ`, `لَنْ`, avec une page d'analyse pour chacune), `الْجَوَازِمُ` (un seul verbe : `لَا النَّاهِيَةُ`, `لَمْ`, `لَمَّا` ; deux verbes : non détaillé),
-  puis **le texte du livre** « مَنْ كَسَرَ الْأَصْنَامَ؟ » (trois parties : `بَائِعُ الْأَصْنَامِ`, `وَلَدُ آزَرَ`, `نَصِيحَةُ إِبْرَاهِيمَ`, extrait de `قِصَصُ النَّبِيِّينَ`, pages de livre en images : lues au zoom, 200 dpi). **Les particules ont déjà été enseignées** (`l15`, `l17`, `l19`, `l21`) ; seul le texte est nouveau, avec son vocabulaire. Pas d'exercice du livre dans cette semaine.
+  puis **le texte du livre** « مَنْ كَسَرَ الْأَصْنَامَ؟ » (trois parties : `بَائِعُ الْأَصْنَامِ`, `وَلَدُ آزَرَ`, `نَصِيحَةُ إِبْرَاهِيمَ`, extrait de `قَصَصُ النَّبِيِّينَ`, pages de livre en images : lues au zoom, 200 dpi). **Les particules ont déjà été enseignées** (`l15`, `l17`, `l19`, `l21`) ; seul le texte est nouveau, avec son vocabulaire. Pas d'exercice du livre dans cette semaine.
 
 ## Plan du chapitre
 
@@ -42,7 +42,7 @@ Outils de la palette : `sort` dans presque chaque activité (variable ou invaria
 
 - **Numérotation** : chapitre 31, dossier `r03`, sans `label` (voir plus haut). Une demande de « Révision 2 » comme libellé reste possible, mais la règle du projet est de ne garder ce libellé que pour une pure révision.
 - **`آزَرَ` et `إِبْرَاهِيمَ` après `وَكَانَ اسْمُ هٰذَا …`** : le livre écrit la fatha, et il a raison : `اسْمُ` est le nom de `كَانَ` (nominatif), le nom propre est son **prédicat**, donc à l'accusatif, et sans tanwin on ne voit que la fatha. L'app reprend le livre (une première rédaction avait mis la damma par erreur ; corrigé après la relecture). Quand `آزَرُ` ou `إِبْرَاهِيمُ` est lui-même le nom de `كَانَ`, c'est la damma.
-- **Titre du livre** : la diapositive écrit `قَصَصُ النَّبِيِّينَ` (fatha sur le `ق`) ; `r03` la suit. Le chapitre 22 (`r02`) écrit `قِصَصُ` (pluriel de `قِصَّةٌ`) : à harmoniser avec le professeur, rien n'est modifié dans `r02`.
+- **Titre du livre** : la diapositive écrit `قَصَصُ النَّبِيِّينَ` (fatha sur le `ق`) ; `r03` la suit. Le chapitre 22 (`r02`) écrivait `قِصَصُ` (pluriel de `قِصَّةٌ`) ; il a été aligné ensuite : c'est le livre d'an-Nadwī, dont la diapositive écrit la fatha ; `قَصَصٌ` (« récits ») et `قِصَصٌ` (pluriel de `قِصَّةٌ`) sont deux mots de la même famille, et la note de `w:qissa` (`r02`) le dit.
 - **Texte du livre** : le PDF n'est vocalisé que partiellement ; revocalisé entièrement et coupé en trois dialogues (un par partie). `وَكَانَ آزَرُ لَهُ وَلَدٌ رَشِيدٌ` est repris tel quel du livre (`كَانَ` + nom + phrase nominale `لَهُ وَلَدٌ`, où `آزَرُ` est bien le nom de `كَانَ`). Le titre `مَنْ كَسَرَ الْأَصْنَامَ؟` n'est pas une ligne de dialogue : il est cité dans l'introduction de `dialogue-1`.
 - **`كَانَ` + présent** (imparfait : « vendait », « se prosternait ») n'est pas enseigné dans le tome 2 comme construction ; il est cité en aperçu dans l'astuce de `dialogue-1`, avec la traduction à l'imparfait, et **aucun exercice ne l'exige** : les exercices de construction se font au présent (`آزَرُ يَبِيعُ الْأَصْنَامَ`) ; le reste est de la compréhension et des dictées (qui reprennent `كَانَ` : on recopie ce qu'on entend).
 - **Pluriel de choses** (`الْأَصْنَامُ لَا تَتَكَلَّمُ`, `أَصْنَامٌ كَثِيرَةٌ`, `هٰذِهِ الْأَصْنَامُ`, `لَهَا`) : expliqué en astuce, « en général » au féminin singulier (le féminin pluriel est possible aussi) (déjà vu pour le pronom `هَا`, `l10` et suivants).
@@ -63,11 +63,11 @@ Outils de la palette : `sort` dans presque chaque activité (variable ou invaria
 - **`أَيّ`** : « quel ? », suivi d'un nom au génitif ; avec `لِ`, `لِأَيِّ`.
 - **`ضَرَّ`** : verbe doublé (la shadda remplace les deux lettres identiques).
 
-## À confirmer avec le professeur
+## Décisions prises (anciennement « à confirmer avec le professeur »)
 
-- Le titre `قَصَصُ النَّبِيِّينَ` (diapositive) face à `قِصَصُ` (chapitre 22).
-- Le sens visé de `رَشِيدٌ` (« sensé ») dans `وَلَدٌ رَشِيدٌ`.
-- Le pluriel `بَاعَةٌ` de `بَائِعٌ` et l'emploi de `نَصَحَ` sans `لِ` (`نَصَحَهُ`) : donnés par les dictionnaires, absents du PDF.
+- Le titre `قَصَصُ النَّبِيِّينَ` : fatha (diapositive), `r02` aligné.
+- Le sens visé de `رَشِيدٌ` (« sensé ») dans `وَلَدٌ رَشِيدٌ` : « sensé, avisé, bien guidé » convient ; rien à changer.
+- Le pluriel `بَاعَةٌ` de `بَائِعٌ` et l'emploi de `نَصَحَ` sans `لِ` (`نَصَحَهُ`) : formes correctes des dictionnaires ; rien à changer.
 
 ## Corrections faites après la relecture
 

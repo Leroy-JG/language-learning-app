@@ -168,6 +168,8 @@ première à exiger le complément d'objet. Ce qui n'y est pas encore vu ne doit
 3. Y a-t-il des quiz du professeur (défis) et un examen final pour le tome 2 ?
 4. Où est la « Révision 1 » du tome 2 (absente de la copie) ?
 
+**Réponses** : (1) et (2) réglées par les PDF reçus (cours 6 et 12 à 15 confirmés, pages du livre présentes en images) ; (3) les défis `q01` à `q11` et le grand défi `exam` sont publiés (voir `docs/sources-quiz-t2.md`) ; (4) la « Révision 1 » est le chapitre `r01` (voir §19).
+
 ## 8. Avancement et conventions posées par le chapitre 1 (`medine-t2.l01`)
 
 Le cours 1 (PDF « 1a » et « 1b », fournis ensemble comme « le premier chapitre ») est publié :
@@ -314,7 +316,7 @@ Le chapitre les réunit : `l21.revue-1` (rappel `review`, sans carte), `grammar-
 
 ## 28. Avancement : la « Révision 2 » (`medine-t2.r02`)
 
-Les cours 22 et 23 (un seul PDF de 29 pages, tous deux intitulés « révision ») sont publiés ensemble en un seul chapitre (d'abord libellé « Révision 2 », **renuméroté chapitre 22** ensuite car il contient du vocabulaire, un point de grammaire, un texte et des exercices nouveaux ; dossier `r02`, `number` 22, placé après le chapitre 21) : `docs/sources-t2-revision-2.md`. Le cours 22 (`إِعْرَابُ الْفِعْلِ الْمُضَارِعِ`) reprend la partie 2 de la « Révision 1 » et ajoute une page du livre (le présent de `ذَهَبَ` aux trois états) ; le cours 23 (`إِعْرَابُ جَمْعِ الْمُذَكَّرِ السَّالِمِ`) reprend `l20` et ajoute un texte du livre (les nouveaux enseignants, le livre « قِصَصُ النَّبِيِّينَ », le prix des sacs), les exercices 1 à 12 et un vocabulaire nouveau (neuf noms, deux verbes, dont `نَجَحَ`, déjà enseigné).
+Les cours 22 et 23 (un seul PDF de 29 pages, tous deux intitulés « révision ») sont publiés ensemble en un seul chapitre (d'abord libellé « Révision 2 », **renuméroté chapitre 22** ensuite car il contient du vocabulaire, un point de grammaire, un texte et des exercices nouveaux ; dossier `r02`, `number` 22, placé après le chapitre 21) : `docs/sources-t2-revision-2.md`. Le cours 22 (`إِعْرَابُ الْفِعْلِ الْمُضَارِعِ`) reprend la partie 2 de la « Révision 1 » et ajoute une page du livre (le présent de `ذَهَبَ` aux trois états) ; le cours 23 (`إِعْرَابُ جَمْعِ الْمُذَكَّرِ السَّالِمِ`) reprend `l20` et ajoute un texte du livre (les nouveaux enseignants, le livre « قَصَصُ النَّبِيِّينَ », le prix des sacs), les exercices 1 à 12 et un vocabulaire nouveau (neuf noms, deux verbes, dont `نَجَحَ`, déjà enseigné).
 Le chapitre les réunit : `r02.revue-1` à `revue-3` (rappels `review`, sans carte), `vocab-1` à `vocab-4` (douze éléments nouveaux), `grammar-1` (`لَا` devant un verbe au passé, à répéter quand on rapporte un fait), `dialogue-1`, `dialogue-2`, `practice-1` à `practice-8` (exercices 1 à 12), `quiz`. **`لَا` + passé (répétée), le pluriel masculin régulier et les dizaines (`عُقُودٌ`) sont maintenant exercés** ; les chapitres suivants peuvent s'y appuyer (jamais `لَا` + passé sans répétition, qui reste « pas encore enseigné »).
 **Numérotation affichée** : c'est l'ordre des chapitres du tome, pas le numéro du cours. `r02` (cours 22 et 23) est le chapitre 22, le cours 24 (dossier `l24`) est le chapitre 23, le cours 25 sera le chapitre 24 (dossier `l25`, `number` 24), etc. Les dossiers et les ids ne changent jamais.
 
@@ -369,7 +371,7 @@ Le chapitre les réunit : `grammar-1` à `grammar-5`, `vocab-1` et `vocab-2` (7 
 
 ## 37. Avancement : le chapitre 31, semaine de révision 2 (`medine-t2.r03`)
 
-La semaine de révision 2 (deux PDF : 38 et 31 pages) est publiée : `docs/sources-t2-revision-3.md`. La première semaine reprend `إِعْرَابُ الْفِعْلِ الْمُضَارِعِ` (déjà enseigné aux chapitres 11 à 13, en `r01` et `r02`) et ajoute **deux exercices de conjugaison** (`كَتَبَ`, `دَرَسَ`, `ذَهَبَ` à tous les pronoms ; cinq verbes à finale défectueuse) ; la seconde reprend `النَّوَاصِبُ` et `الْجَوَازِمُ` (`l15`, `l17`, `l19`, `l21`) et donne le **texte du livre** « Qui a brisé les idoles ? » (histoire d'Ibrāhīm et de son père Āzar, extrait de `قِصَصُ النَّبِيِّينَ`).
+La semaine de révision 2 (deux PDF : 38 et 31 pages) est publiée : `docs/sources-t2-revision-3.md`. La première semaine reprend `إِعْرَابُ الْفِعْلِ الْمُضَارِعِ` (déjà enseigné aux chapitres 11 à 13, en `r01` et `r02`) et ajoute **deux exercices de conjugaison** (`كَتَبَ`, `دَرَسَ`, `ذَهَبَ` à tous les pronoms ; cinq verbes à finale défectueuse) ; la seconde reprend `النَّوَاصِبُ` et `الْجَوَازِمُ` (`l15`, `l17`, `l19`, `l21`) et donne le **texte du livre** « Qui a brisé les idoles ? » (histoire d'Ibrāhīm et de son père Āzar, extrait de `قَصَصُ النَّبِيِّينَ`).
 Le chapitre les réunit (dossier `r03`, `number` 31, **sans `label`** : il a quatorze éléments nouveaux et un texte) : `revue-1` à `revue-7` (rappels sans carte), `practice-1` et `practice-2` (les deux exercices), `vocab-1` à `vocab-3`, `dialogue-1` à `dialogue-3`, `quiz`. **`كَانَ` + présent (l'imparfait) reste « pas encore enseigné »** : il est cité en aperçu dans `dialogue-1`, rien n'est exigé.
 
 **Numérotation affichée** : le chapitre `r03` est le chapitre 31 ; la suite du tome 2 est celle des autres semaines de révision (`الظُّرُوفُ`, `التَّمْيِيزُ`, les nombres, les noms et les compléments) et de l'examen final.
@@ -380,3 +382,7 @@ Les deux PDF suivants de la série (`مُرَاجَعَةٌ ٣` et `مُرَاج
 Le chapitre les réunit (dossier `r04`, `number` 32, **sans `label`** : il a vingt-sept éléments nouveaux et trois textes) : `revue-1` à `revue-7` (rappels sans carte : les noms et leurs cas, les nombres), `vocab-1` à `vocab-6`, `dialogue-1` à `dialogue-4` (le texte 7 est coupé en deux), `quiz`. **`كَانَ` + présent, `لَمَّا` + passé, `يُقَالُ` et la condition `إِنْ` restent « pas encore enseignés »** : ils sont cités en aperçu dans les astuces des textes, rien n'est exigé en exercice.
 
 **Numérotation affichée** : le chapitre `r04` est le chapitre 32 ; la suite du tome 2 est celle des autres textes du livre (« ٦ » et la suite de l'histoire d'Ibrāhīm), des défis et de l'examen final.
+
+## 39. Fin du tome 2
+
+Tout ce que contiennent les PDF du professeur est publié : les 31 cours, la « Révision 1 » (`r01`), les deux semaines de révision (`r02`, `r03`, `r04`), les onze défis et le grand défi final. Le texte « ٦ » et la suite de l'histoire d'Ibrāhīm n'existent pas dans les supports : ils ne seront pas ajoutés (voir `docs/sources-t2-revision-4.md`). Les points de langue qui restaient « à confirmer avec le professeur » ont été tranchés par l'assistant, avec les dictionnaires (voir `docs/roadmap.md`, point 1). Si de nouveaux PDF arrivent, suivre `.claude/skills/nouvelle-lecon/SKILL.md` ; le découpage reste décidé par l'utilisateur.
