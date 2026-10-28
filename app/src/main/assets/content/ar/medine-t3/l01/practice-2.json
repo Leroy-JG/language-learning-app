@@ -1,0 +1,93 @@
+{
+  "id": "medine-t3.l01.practice-2",
+  "type": "grammar",
+  "title": "Exercices 2 à 5 : les marques du nom",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t3.l01.practice-2#1",
+      "type": "sort",
+      "categories": [ { "fr": "nominatif" }, { "fr": "accusatif" }, { "fr": "génitif" } ],
+      "cards": [
+        { "fr": "la damma", "category": 0 },
+        { "fr": "la fatha", "category": 1 },
+        { "fr": "la kasra", "category": 2 },
+        { "fr": "le {ar|و} des cinq noms", "category": 0 },
+        { "fr": "le {ar|ا} des cinq noms", "category": 1 },
+        { "fr": "le {ar|ي} des cinq noms", "category": 2 }
+      ],
+      "instruction": "À quel cas appartient chaque marque ? (marques de base, puis lettres des cinq noms)",
+      "explain": "Les marques de base : la damma (nominatif), la fatha (accusatif), la kasra (génitif). Les cinq noms prennent {ar|و}, {ar|ا} et {ar|ي} dans le même ordre."
+    },
+    {
+      "id": "medine-t3.l01.practice-2#2",
+      "type": "question",
+      "prompt": { "fr": "Quelles sont les marques secondaires des cinq noms, au nominatif, à l'accusatif puis au génitif ?" },
+      "choices": [ { "fr": "{ar|و}, {ar|ا}, {ar|ي}" }, { "fr": "{ar|ا}, {ar|و}, {ar|ي}" }, { "fr": "{ar|ي}, {ar|ا}, {ar|و}" } ],
+      "answer": 0,
+      "explain": "{ar|أَبُوكَ} (nominatif), {ar|أَبَاكَ} (accusatif), {ar|أَبِيكَ} (génitif)."
+    },
+    {
+      "id": "medine-t3.l01.practice-2#3",
+      "type": "question",
+      "prompt": {
+        "fr": "Quelles sont les marques du pluriel masculin régulier, au nominatif, à l'accusatif puis au génitif ?"
+      },
+      "choices": [ { "fr": "{ar|و}, {ar|ي}, {ar|ي}" }, { "fr": "{ar|ا}, {ar|ي}, {ar|ي}" }, { "fr": "{ar|و}, {ar|ا}, {ar|ي}" } ],
+      "answer": 0,
+      "explain": "{ar|الْمُسْلِمُونَ}, {ar|الْمُسْلِمِينَ}, {ar|الْمُسْلِمِينَ} : le {ar|و} au nominatif, le {ar|ي} aux deux autres cas."
+    },
+    {
+      "id": "medine-t3.l01.practice-2#4",
+      "type": "question",
+      "prompt": { "fr": "Quelles sont les marques du duel, au nominatif, à l'accusatif puis au génitif ?" },
+      "choices": [ { "fr": "{ar|ا}, {ar|ي}, {ar|ي}" }, { "fr": "{ar|و}, {ar|ي}, {ar|ي}" }, { "fr": "{ar|ا}, {ar|ا}, {ar|ي}" } ],
+      "answer": 0,
+      "explain": "{ar|الْمُسْلِمَانِ}, {ar|الْمُسْلِمَيْنِ}, {ar|الْمُسْلِمَيْنِ} : le {ar|ا} au nominatif, le {ar|ي} aux deux autres cas."
+    },
+    {
+      "id": "medine-t3.l01.practice-2#5",
+      "type": "question",
+      "prompt": {
+        "fr": "Quelle est la marque du génitif d'un nom sans tanwin (comme {ar|فِرْعَوْنُ}), sans article ni annexion ?"
+      },
+      "choices": [ { "fr": "La fatha" }, { "fr": "La kasra" }, { "fr": "Le {ar|ي}" } ],
+      "answer": 0,
+      "explain": "{ar|اِذْهَبْ إِلَى فِرْعَوْنَ} : la fatha remplace la kasra."
+    },
+    {
+      "id": "medine-t3.l01.practice-2#6",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la marque de l'accusatif du pluriel féminin régulier ?" },
+      "choices": [ { "fr": "La kasra" }, { "fr": "La fatha" }, { "fr": "Le {ar|ا}" } ],
+      "answer": 0,
+      "explain": "{ar|خَلَقَ اللَّهُ السَّمَاوَاتِ} : la kasra, à la place de la fatha."
+    },
+    {
+      "id": "medine-t3.l01.practice-2#7",
+      "type": "fill_gap",
+      "sentence": "سَلَّمْتُ عَلَى {0}.",
+      "fr": "J'ai salué les deux étudiants.",
+      "gaps": [ { "answers": ["الطَّالِبَيْنِ"] } ],
+      "options": ["الطَّالِبَيْنِ", "الطَّالِبَانِ", "الطَّالِبُونَ"],
+      "explain": "Après {ar|عَلَى}, le duel est au génitif : le {ar|ي}."
+    },
+    {
+      "id": "medine-t3.l01.practice-2#8",
+      "type": "spot",
+      "instruction": "Touche le nom qui a la fatha au génitif.",
+      "words": ["السَّلَامُ", "عَلَى", "إِبْرَاهِيمَ."],
+      "answers": [2],
+      "fr": "Que la paix soit sur Ibrāhīm.",
+      "explain": "{ar|إِبْرَاهِيمَ} est un nom sans tanwin : au génitif, il prend la fatha."
+    },
+    {
+      "id": "medine-t3.l01.practice-2#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les musulmans sont venus.",
+      "answers": ["جَاءَ الْمُسْلِمُونَ.", "حَضَرَ الْمُسْلِمُونَ."],
+      "explain": "Le sujet du verbe est au nominatif : le pluriel masculin régulier prend le {ar|و}."
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "medine-t3.l01.grammar-6",
+  "type": "grammar",
+  "title": "Le cas local",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l01.grammar-6#1",
+      "type": "tip",
+      "title": "Un mot invariable a pourtant un rôle",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un mot invariable n'a aucune marque de cas. Mais il joue bien un rôle dans la phrase : sujet, objet… Le professeur le dit par sa **place** : « {ar|فِي مَحَلِّ رَفْعٍ} » (à la place du nominatif), « {ar|فِي مَحَلِّ نَصْبٍ} » (à la place de l'accusatif), « {ar|فِي مَحَلِّ جَرٍّ} » (à la place du génitif)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**La règle :** on dit d'un mot invariable qu'il est « à la place de… » de telle sorte que, si un nom variable était à sa place, la marque serait visible."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Dans {ar|جَاءَ هٰذَا}, remplace {ar|هٰذَا} par {ar|زَيْدٌ} : on verrait une damma. Donc {ar|هٰذَا} est « à la place du nominatif »."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l01.grammar-6#2",
+      "type": "tip",
+      "title": "Les exemples du professeur",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Phrase", "Le mot", "L'analyse"],
+          "rows": [
+            [
+              "{ar|جَاءَ هٰذَا.}",
+              "{ar|هٰذَا}",
+              "{ar|اسْمُ إِشَارَةٍ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ الرَّفْعِ فَاعِلٌ}"
+            ],
+            [
+              "{ar|كَتَبْتُ الدَّرْسَ.}",
+              "{ar|تُ}",
+              "{ar|ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى الضَّمِّ فِي مَحَلِّ الرَّفْعِ فَاعِلٌ}"
+            ],
+            [
+              "{ar|نَحْنُ فِي الْفَصْلِ.}",
+              "{ar|نَحْنُ}",
+              "{ar|ضَمِيرٌ مُنْفَصِلٌ مَبْنِيٌّ عَلَى الضَّمِّ فِي مَحَلِّ الرَّفْعِ مُبْتَدَأٌ}"
+            ],
+            [
+              "{ar|السَّلَامُ عَلَيْكُمْ.}",
+              "{ar|كُمْ}",
+              "{ar|ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ الْجَرِّ اسْمٌ مَجْرُورٌ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Chaque analyse suit la même recette : la sorte du mot, {ar|مَبْنِيٌّ عَلَى} + sa fin, {ar|فِي مَحَلِّ} + le cas, puis son rôle."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l01.grammar-6#3",
+      "type": "tip",
+      "title": "Trois façons de voir le cas : le résumé",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Le mot est…", "La marque du cas est…", "Le professeur dit"],
+          "rows": [
+            ["variable", "visible", "{ar|لَفْظِيٌّ}"],
+            ["variable", "sous-entendue (alif long, par exemple)", "{ar|مُقَدَّرٌ}"],
+            ["invariable", "absente : on donne la place du mot", "{ar|مَحَلِّيٌّ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l01.grammar-6#4",
+      "type": "sort",
+      "categories": [ { "fr": "{ar|لَفْظِيٌّ}" }, { "fr": "{ar|مُقَدَّرٌ}" }, { "fr": "{ar|مَحَلِّيٌّ}" } ],
+      "cards": [
+        { "ar": "جَاءَ زَيْدٌ", "category": 0 },
+        { "ar": "جَاءَ مُوسَى", "category": 1 },
+        { "ar": "جَاءَ هٰذَا", "category": 2 },
+        { "ar": "جَاءَ الْفَتَى", "category": 1 },
+        { "ar": "جَاءَ الْمُدَرِّسُ", "category": 0 },
+        { "ar": "جَاءَ هٰؤُلَاءِ", "category": 2 }
+      ],
+      "instruction": "Prononcé, sous-entendu ou local ?",
+      "explain": "Un nom variable avec une marque visible ({ar|زَيْدٌ}, {ar|الْمُدَرِّسُ}) : prononcé. Un nom variable terminé par un alif long ({ar|مُوسَى}, {ar|الْفَتَى}) : sous-entendu. Un démonstratif ({ar|هٰذَا}, {ar|هٰؤُلَاءِ}) est invariable : local."
+    },
+    {
+      "id": "medine-t3.l01.grammar-6#5",
+      "type": "spot",
+      "instruction": "Touche le nom qui est « à la place d'un nominatif » (sans en montrer la marque).",
+      "words": ["نَحْنُ", "فِي", "الْمَسْجِدِ."],
+      "answers": [0],
+      "fr": "Nous sommes à la mosquée.",
+      "explain": "{ar|نَحْنُ} est un pronom invariable : il est à la place du nominatif. {ar|فِي} est une particule, et {ar|الْمَسْجِدِ} montre sa kasra."
+    },
+    {
+      "id": "medine-t3.l01.grammar-6#6",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|السَّلَامُ عَلَيْكُمْ}, le pronom {ar|كُمْ} est invariable. À quelle place est-il ?" },
+      "choices": [
+        { "fr": "À la place d'un génitif, après la préposition {ar|عَلَى}" },
+        { "fr": "À la place d'un nominatif" },
+        { "fr": "À la place d'un accusatif" }
+      ],
+      "answer": 0,
+      "explain": "Après une préposition, le nom est au génitif : {ar|كُمْ} est {ar|فِي مَحَلِّ الْجَرِّ}."
+    },
+    {
+      "id": "medine-t3.l01.grammar-6#7",
+      "type": "fill_gap",
+      "sentence": "تُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى الضَّمِّ فِي مَحَلِّ {0} فَاعِلٌ.",
+      "fr": "Dans {ar|كَتَبْتُ}, le {ar|تُ} est le sujet : il est à la place du nominatif.",
+      "gaps": [ { "answers": ["الرَّفْعِ"] } ],
+      "options": ["الرَّفْعِ", "النَّصْبِ", "الْجَرِّ"],
+      "explain": "Le {ar|تُ} est le sujet du verbe : il est {ar|فِي مَحَلِّ الرَّفْعِ}."
+    },
+    {
+      "id": "medine-t3.l01.grammar-6#8",
+      "type": "question",
+      "prompt": { "fr": "Quelle analyse correspond à {ar|نَحْنُ} dans {ar|نَحْنُ فِي الْفَصْلِ} ?" },
+      "choices": [
+        { "ar": "ضَمِيرٌ مُنْفَصِلٌ مَبْنِيٌّ عَلَى الضَّمِّ فِي مَحَلِّ الرَّفْعِ مُبْتَدَأٌ" },
+        { "ar": "ضَمِيرٌ مُنْفَصِلٌ مَبْنِيٌّ عَلَى الضَّمِّ فِي مَحَلِّ الْجَرِّ" },
+        { "ar": "اسْمُ إِشَارَةٍ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ الرَّفْعِ مُبْتَدَأٌ" }
+      ],
+      "answer": 0,
+      "explain": "{ar|نَحْنُ} est un pronom isolé, invariable sur la damma, à la place du nominatif : c'est le sujet de la phrase nominale ({ar|مُبْتَدَأٌ})."
+    },
+    {
+      "id": "medine-t3.l01.grammar-6#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "{ar|هٰذَا} est un démonstratif invariable sur le sukūn.",
+      "answers": ["هٰذَا اسْمُ إِشَارَةٍ مَبْنِيٌّ عَلَى السُّكُونِ."],
+      "explain": "Le mot, sa sorte ({ar|اسْمُ إِشَارَةٍ}), puis {ar|مَبْنِيٌّ عَلَى السُّكُونِ}."
+    }
+  ]
+}

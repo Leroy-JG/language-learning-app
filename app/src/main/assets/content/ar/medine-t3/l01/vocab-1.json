@@ -1,0 +1,45 @@
+{
+  "id": "medine-t3.l01.vocab-1",
+  "type": "vocabulary",
+  "title": "Apparent, sous-entendu, local",
+  "icon": "star",
+  "screens": [
+    { "id": "medine-t3.l01.vocab-1#1", "type": "present", "item": "w:zahir" },
+    { "id": "medine-t3.l01.vocab-1#2", "type": "present", "item": "w:lafzi" },
+    {
+      "id": "medine-t3.l01.vocab-1#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:zahir",
+      "distractors": ["w:mabni", "w:irab"]
+    },
+    { "id": "medine-t3.l01.vocab-1#4", "type": "present", "item": "w:muqaddar" },
+    { "id": "medine-t3.l01.vocab-1#5", "type": "present", "item": "w:mahalli" },
+    {
+      "id": "medine-t3.l01.vocab-1#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:zahir", "w:lafzi", "w:muqaddar", "w:mahalli"]
+    },
+    { "id": "medine-t3.l01.vocab-1#7", "type": "present", "item": "w:mahall" },
+    { "id": "medine-t3.l01.vocab-1#8", "type": "present", "item": "w:mawqi" },
+    {
+      "id": "medine-t3.l01.vocab-1#9",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:mahall",
+      "distractors": ["w:zahir", "w:muqaddar"]
+    },
+    { "id": "medine-t3.l01.vocab-1#10", "type": "build", "item": "w:zahir", "extra": ["ط"] },
+    {
+      "id": "medine-t3.l01.vocab-1#11",
+      "type": "fill_gap",
+      "sentence": "الْإِعْرَابُ اللَّفْظِيُّ {0}.",
+      "fr": "La marque prononcée est apparente.",
+      "gaps": [ { "answers": ["ظَاهِرٌ"] } ],
+      "options": ["ظَاهِرٌ", "مُقَدَّرٌ", "مَحَلِّيٌّ"],
+      "explain": "Une marque {ar|لَفْظِيَّةٌ} est prononcée : elle est {ar|ظَاهِرٌ}."
+    },
+    { "id": "medine-t3.l01.vocab-1#12", "type": "typing", "ask": "fr", "item": "w:muqaddar" }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "id": "medine-t3.l01.revue-2",
+  "type": "review",
+  "title": "Revoir : le verbe",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t3.l01.revue-2#1",
+      "type": "tip",
+      "title": "Le plan du professeur : le verbe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur résume l'{ar|إِعْرَابُ} du verbe dans un arbre. Tu connais déjà chaque branche (tome 2, chapitres 12 et 13) :"
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Variable ou invariable ?", "Exemple"],
+          "rows": [
+            ["le passé ({ar|الْمَاضِي})", "toujours invariable ({ar|مَبْنِيٌّ})", "{ar|كَتَبَ}"],
+            ["l'impératif ({ar|الْأَمْرُ})", "toujours invariable ({ar|مَبْنِيٌّ})", "{ar|اُكْتُبْ}"],
+            [
+              "le présent avec le {ar|نَ} des femmes ({ar|نُونُ النِّسْوَةِ})",
+              "invariable",
+              "{ar|تَكْتُبْنَ}, {ar|يَكْتُبْنَ}"
+            ],
+            [
+              "le présent avec le {ar|نَّ} d'insistance ({ar|نُونُ التَّوْكِيدِ}) collé à sa fin",
+              "invariable",
+              "{ar|تَكْتُبَنَّ}, {ar|يَكْتُبَنَّ}"
+            ],
+            ["tous les autres présents", "variable ({ar|مُعْرَبٌ})", "{ar|يَكْتُبُ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l01.revue-2#2",
+      "type": "tip",
+      "title": "Les marques du présent variable",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Marque", "Quand ?", "Nominatif", "Accusatif", "Jussif"],
+          "rows": [
+            [
+              "de base ({ar|أَصْلِيٌّ})",
+              "rien ne s'est joint à la fin, pas de lettre défectueuse",
+              "la damma",
+              "la fatha",
+              "le sukūn"
+            ],
+            [
+              "secondaire : les cinq verbes",
+              "avec {ar|ي}, {ar|ا} ou {ar|و} + {ar|ن}",
+              "le {ar|ن} reste ({ar|ثُبُوتُ النُّونِ})",
+              "le {ar|ن} tombe ({ar|حَذْفُ النُّونِ})",
+              "le {ar|ن} tombe"
+            ],
+            [
+              "secondaire : le verbe à finale défectueuse",
+              "la racine finit par {ar|و}, {ar|ي} ou {ar|ى}",
+              "la damma",
+              "la fatha",
+              "la lettre tombe ({ar|حَذْفُ حَرْفِ الْعِلَّةِ})"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Les mots {ar|ثُبُوتٌ} (« le maintien ») et {ar|حَذْفٌ} (« la chute ») viennent des verbes {ar|ثَبَتَ} et {ar|حَذَفَ}, que tu vas apprendre."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l01.revue-2#3",
+      "type": "sort",
+      "categories": [ { "fr": "variable ({ar|مُعْرَبٌ})" }, { "fr": "invariable ({ar|مَبْنِيٌّ})" } ],
+      "cards": [
+        { "ar": "كَتَبَ", "category": 1 },
+        { "ar": "اُدْخُلْ", "category": 1 },
+        { "ar": "يَدْخُلُ", "category": 0 },
+        { "ar": "تَدْخُلْنَ", "category": 1 },
+        { "ar": "تَدْخُلُونَ", "category": 0 },
+        { "ar": "نَدْخُلُ", "category": 0 },
+        { "ar": "دَخَلَتْ", "category": 1 }
+      ],
+      "instruction": "Variable ou invariable ?",
+      "explain": "Invariables : les passés ({ar|كَتَبَ}, {ar|دَخَلَتْ}), l'impératif ({ar|اُدْخُلْ}) et le présent avec le {ar|نَ} des femmes ({ar|تَدْخُلْنَ}). Les présents {ar|يَدْخُلُ}, {ar|تَدْخُلُونَ} et {ar|نَدْخُلُ} sont variables."
+    },
+    {
+      "id": "medine-t3.l01.revue-2#4",
+      "type": "sort",
+      "categories": [
+        { "fr": "la damma (marque de base)" },
+        { "fr": "le {ar|ن} final (les cinq verbes)" },
+        { "fr": "la damma sous-entendue (finale défectueuse)" }
+      ],
+      "cards": [
+        { "ar": "يَكْتُبُ", "category": 0 },
+        { "ar": "تَكْتُبِينَ", "category": 1 },
+        { "ar": "يَسْعَى", "category": 2 },
+        { "ar": "أَكْتُبُ", "category": 0 },
+        { "ar": "يَلْعَبُونَ", "category": 1 },
+        { "ar": "يَمْشِي", "category": 2 }
+      ],
+      "instruction": "Quelle est la marque du nominatif ?",
+      "explain": "Le présent ordinaire a la damma ({ar|يَكْتُبُ}, {ar|أَكْتُبُ}). Les cinq verbes gardent un {ar|ن} ({ar|تَكْتُبِينَ}, {ar|يَلْعَبُونَ}). Les verbes à finale défectueuse ({ar|يَسْعَى}, {ar|يَمْشِي}) ont une damma qu'on ne voit pas."
+    },
+    {
+      "id": "medine-t3.l01.revue-2#5",
+      "type": "fill_gap",
+      "sentence": "يَكْتُبُ فِعْلٌ مُضَارِعٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ {0}.",
+      "fr": "{ar|يَكْتُبُ} est un présent au nominatif : sa marque est la damma.",
+      "gaps": [ { "answers": ["الضَّمَّةُ"] } ],
+      "options": ["الضَّمَّةُ", "ثُبُوتُ النُّونِ", "حَذْفُ النُّونِ"],
+      "explain": "Un présent sans particule est au nominatif ; sa marque de base est la damma."
+    },
+    {
+      "id": "medine-t3.l01.revue-2#6",
+      "type": "fill_gap",
+      "sentence": "يَكْتُبُونَ فِعْلٌ مُضَارِعٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ {0}.",
+      "fr": "{ar|يَكْتُبُونَ} est un présent au nominatif : sa marque est le maintien du {ar|ن}.",
+      "gaps": [ { "answers": ["ثُبُوتُ النُّونِ"] } ],
+      "options": ["الضَّمَّةُ", "ثُبُوتُ النُّونِ", "حَذْفُ النُّونِ"],
+      "explain": "Avec le {ar|و} du groupe, le présent garde son {ar|ن} au nominatif : c'est la marque secondaire."
+    },
+    {
+      "id": "medine-t3.l01.revue-2#7",
+      "type": "fill_gap",
+      "sentence": "لَنْ يَكْتُبُوا: يَكْتُبُوا فِعْلٌ مُضَارِعٌ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ {0}.",
+      "fr": "Après {ar|لَنْ}, le {ar|ن} tombe : c'est la marque de l'accusatif.",
+      "gaps": [ { "answers": ["حَذْفُ النُّونِ"] } ],
+      "options": ["الْفَتْحَةُ", "ثُبُوتُ النُّونِ", "حَذْفُ النُّونِ"],
+      "explain": "Pour les cinq verbes, la marque de l'accusatif est la chute du {ar|ن}, pas la fatha."
+    },
+    {
+      "id": "medine-t3.l01.revue-2#8",
+      "type": "true_false",
+      "statement": { "fr": "Le verbe au passé est variable." },
+      "answer": false,
+      "explain": "Le passé est toujours invariable : sa terminaison ne dépend pas de l'agent."
+    },
+    {
+      "id": "medine-t3.l01.revue-2#9",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la marque du jussif d'un verbe comme {ar|يَسْعَى} ?" },
+      "choices": [ { "fr": "La chute de la lettre défectueuse" }, { "fr": "Le sukūn" }, { "fr": "La chute du {ar|ن}" } ],
+      "answer": 0,
+      "explain": "{ar|لَمْ يَسْعَ} : le {ar|ى} tombe. C'est la marque secondaire des verbes à finale défectueuse."
+    },
+    {
+      "id": "medine-t3.l01.revue-2#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Elles n'ont pas compris.",
+      "answers": ["لَمْ يَفْهَمْنَ."],
+      "explain": "Avec le {ar|نَ} des femmes, le verbe est invariable : même après {ar|لَمْ}, la terminaison {ar|يَفْهَمْنَ} reste la même."
+    }
+  ]
+}

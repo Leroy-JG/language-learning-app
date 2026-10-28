@@ -1,0 +1,169 @@
+{
+  "id": "medine-t3.l01.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t3.l01.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Qu'est-ce qu'un mot invariable ({ar|مَبْنِيٌّ}) ?" },
+      "choices": [
+        { "fr": "Un mot dont la terminaison ne change pas, quel que soit l'agent" },
+        { "fr": "Un mot qui n'a aucun rôle dans la phrase" },
+        { "fr": "Un mot dont la terminaison change selon l'agent" }
+      ],
+      "answer": 0,
+      "explain": "Le mot invariable garde sa terminaison. Il a bien un rôle, mais sa fin ne le montre pas."
+    },
+    {
+      "id": "medine-t3.l01.quiz#2",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:amil-2", "w:maamul", "w:mahalli", "w:muqaddar"]
+    },
+    {
+      "id": "medine-t3.l01.quiz#3",
+      "type": "sort",
+      "categories": [ { "fr": "variable ({ar|مُعْرَبٌ})" }, { "fr": "invariable ({ar|مَبْنِيٌّ})" } ],
+      "cards": [
+        { "ar": "أَنْتُمْ", "category": 1 },
+        { "ar": "كِتَابٌ", "category": 0 },
+        { "ar": "مَتَى", "category": 1 },
+        { "ar": "الْمُدَرِّسُ", "category": 0 },
+        { "ar": "اللَّذَانِ", "category": 0 },
+        { "ar": "هٰؤُلَاءِ", "category": 1 },
+        { "ar": "ضَرَبَ", "category": 1 },
+        { "ar": "يَضْرِبُ", "category": 0 }
+      ],
+      "instruction": "Variable ou invariable ?",
+      "explain": "Invariables : les pronoms ({ar|أَنْتُمْ}), les interrogatifs ({ar|مَتَى}), les démonstratifs ({ar|هٰؤُلَاءِ}) et le passé ({ar|ضَرَبَ}). Variables : les noms, le duel {ar|اللَّذَانِ} et le présent {ar|يَضْرِبُ}."
+    },
+    {
+      "id": "medine-t3.l01.quiz#4",
+      "type": "question",
+      "prompt": { "fr": "Sur quelle marque le démonstratif {ar|هٰؤُلَاءِ} est-il invariable ?" },
+      "choices": [ { "fr": "La kasra" }, { "fr": "La damma" }, { "fr": "La fatha" }, { "fr": "Le sukūn" } ],
+      "answer": 0,
+      "explain": "{ar|هٰؤُلَاءِ اسْمُ إِشَارَةٍ مَبْنِيٌّ عَلَى الْكَسْرِ}."
+    },
+    {
+      "id": "medine-t3.l01.quiz#5",
+      "type": "fill_gap",
+      "sentence": "سَلَّمْتُ عَلَى {0}.",
+      "fr": "J'ai salué ton père.",
+      "gaps": [ { "answers": ["أَبِيكَ"] } ],
+      "options": ["أَبِيكَ", "أَبُوكَ", "أَبَاكَ"],
+      "explain": "Après {ar|عَلَى}, le génitif. {ar|أَبٌ} fait partie des cinq noms : sa marque est le {ar|ي}."
+    },
+    {
+      "id": "medine-t3.l01.quiz#6",
+      "type": "sort",
+      "categories": [ { "fr": "maqṣūr" }, { "fr": "manqūṣ" }, { "fr": "annexé au {ar|ي} de « mon »" } ],
+      "cards": [
+        { "ar": "الْأَفْعَى", "category": 0 },
+        { "ar": "الْجَانِي", "category": 1 },
+        { "ar": "زَمِيلِي", "category": 2 },
+        { "ar": "الْعَصَا", "category": 0 },
+        { "ar": "الثَّانِي", "category": 1 },
+        { "ar": "جَدِّي", "category": 2 }
+      ],
+      "instruction": "Quelle sorte de nom ?",
+      "explain": "Maqṣūr : alif long final ({ar|الْأَفْعَى}, {ar|الْعَصَا}). Manqūṣ : {ar|ي} précédé d'une kasra ({ar|الْجَانِي}, {ar|الثَّانِي}). Annexé à « mon » : {ar|زَمِيلِي}, {ar|جَدِّي}."
+    },
+    {
+      "id": "medine-t3.l01.quiz#7",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la marque du nominatif de {ar|الْقَاضِي} dans {ar|جَاءَ الْقَاضِي} ?" },
+      "choices": [ { "fr": "La damma, sous-entendue" }, { "fr": "La damma, visible" }, { "fr": "Le {ar|و}" } ],
+      "answer": 0,
+      "explain": "Un nom manqūṣ a sa damma sous-entendue. Seule sa fatha se voit."
+    },
+    {
+      "id": "medine-t3.l01.quiz#8",
+      "type": "spot",
+      "instruction": "Touche le nom dont la marque est sous-entendue.",
+      "words": ["رَأَيْتُ", "الْفَتَى", "وَالْمُدَرِّسَ."],
+      "answers": [1],
+      "fr": "J'ai vu le jeune homme et le professeur.",
+      "explain": "{ar|الْفَتَى} se termine par un alif long : sa fatha est sous-entendue. {ar|الْمُدَرِّسَ} montre sa fatha."
+    },
+    {
+      "id": "medine-t3.l01.quiz#9",
+      "type": "question",
+      "prompt": { "fr": "{ar|جَاءَ الْفَتَى.} Quelle est l'analyse de {ar|الْفَتَى} ?" },
+      "choices": [
+        { "ar": "فَاعِلٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الْمُقَدَّرَةُ" },
+        { "ar": "فَاعِلٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ" },
+        { "ar": "مَفْعُولٌ بِهِ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الْمُقَدَّرَةُ" }
+      ],
+      "answer": 0,
+      "explain": "{ar|الْفَتَى} est le sujet : nominatif. Le nom est maqṣūr : la damma est sous-entendue."
+    },
+    {
+      "id": "medine-t3.l01.quiz#10",
+      "type": "sort",
+      "categories": [ { "fr": "{ar|لَفْظِيٌّ}" }, { "fr": "{ar|مُقَدَّرٌ}" }, { "fr": "{ar|مَحَلِّيٌّ}" } ],
+      "cards": [
+        { "ar": "الْمُدِيرُ فِي الْفَصْلِ", "category": 0 },
+        { "ar": "أَخِي فِي الْفَصْلِ", "category": 1 },
+        { "ar": "نَحْنُ فِي الْفَصْلِ", "category": 2 },
+        { "ar": "هٰؤُلَاءِ فِي الْفَصْلِ", "category": 2 },
+        { "ar": "مُوسَى فِي الْفَصْلِ", "category": 1 },
+        { "ar": "زَيْدٌ فِي الْفَصْلِ", "category": 0 }
+      ],
+      "instruction": "Prononcé, sous-entendu ou local ?",
+      "explain": "Le sujet est visible ({ar|الْمُدِيرُ}, {ar|زَيْدٌ}) : prononcé. Il est sous-entendu avec « mon » ({ar|أَخِي}) ou un alif long ({ar|مُوسَى}). Un pronom ou un démonstratif est invariable : local."
+    },
+    {
+      "id": "medine-t3.l01.quiz#11",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|إِنَّ زَيْدًا جَالِسٌ}, quel mot est au nominatif ?" },
+      "choices": [ { "ar": "جَالِسٌ" }, { "ar": "زَيْدًا" }, { "ar": "إِنَّ" } ],
+      "answer": 0,
+      "explain": "{ar|زَيْدًا} est le nom de {ar|إِنَّ} : accusatif. Son prédicat {ar|جَالِسٌ} est au nominatif. {ar|إِنَّ} est une particule."
+    },
+    {
+      "id": "medine-t3.l01.quiz#12",
+      "type": "spot",
+      "instruction": "Touche le mot qui suit {ar|الطَّالِبَ} et prend son cas.",
+      "words": ["يَطْلُبُ", "الْمُدِيرُ", "الطَّالِبَ", "الْجَدِيدَ."],
+      "answers": [3],
+      "fr": "Le directeur demande le nouvel étudiant.",
+      "explain": "{ar|الْجَدِيدَ} est l'adjectif de {ar|الطَّالِبَ} : un « suiveur ». Comme lui, il est à l'accusatif."
+    },
+    {
+      "id": "medine-t3.l01.quiz#13",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la marque du nominatif de {ar|يَكْتُبُونَ} ?" },
+      "choices": [ { "fr": "Le maintien du {ar|ن}" }, { "fr": "La damma" }, { "fr": "La chute du {ar|ن}" } ],
+      "answer": 0,
+      "explain": "{ar|يَكْتُبُونَ} est l'un des cinq verbes : au nominatif, il garde son {ar|ن}."
+    },
+    {
+      "id": "medine-t3.l01.quiz#14",
+      "type": "fill_gap",
+      "sentence": "لَمْ يَقْضِ: يَقْضِ فِعْلٌ مُضَارِعٌ مَجْزُومٌ وَعَلَامَةُ جَزْمِهِ {0}.",
+      "fr": "Après {ar|لَمْ}, la lettre défectueuse de {ar|يَقْضِي} tombe.",
+      "gaps": [ { "answers": ["حَذْفُ حَرْفِ الْعِلَّةِ"] } ],
+      "options": ["حَذْفُ حَرْفِ الْعِلَّةِ", "حَذْفُ النُّونِ", "السُّكُونُ"],
+      "explain": "{ar|يَقْضِي} est un verbe à finale défectueuse : au jussif, sa marque est la chute de la lettre."
+    },
+    {
+      "id": "medine-t3.l01.quiz#15",
+      "type": "question",
+      "prompt": { "fr": "Quel est l'agent de {ar|الْفَصْلِ} dans {ar|زَيْدٌ فِي الْفَصْلِ} ?" },
+      "choices": [ { "ar": "فِي" }, { "ar": "زَيْدٌ" }, { "ar": "الْفَصْلِ" } ],
+      "answer": 0,
+      "explain": "La préposition {ar|فِي} agit sur {ar|الْفَصْلِ} : elle le met au génitif."
+    },
+    {
+      "id": "medine-t3.l01.quiz#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Mon professeur est venu.",
+      "answers": ["جَاءَ أُسْتَاذِي.", "حَضَرَ أُسْتَاذِي."],
+      "explain": "{ar|أُسْتَاذِي} est le sujet : nominatif, damma sous-entendue."
+    }
+  ]
+}

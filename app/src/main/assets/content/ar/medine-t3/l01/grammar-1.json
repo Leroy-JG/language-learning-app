@@ -1,0 +1,157 @@
+{
+  "id": "medine-t3.l01.grammar-1",
+  "type": "grammar",
+  "title": "L'agent et le mot variable",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l01.grammar-1#1",
+      "type": "tip",
+      "title": "Le même nom, trois terminaisons",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Regarde le même nom, {ar|الْمُدَرِّسُ}, dans trois phrases du livre. Sa dernière voyelle change :"
+        },
+        {
+          "type": "table",
+          "header": ["Phrase", "Le nom", "Sa terminaison", "Le cas"],
+          "rows": [
+            [
+              "{ar|جَاءَ الْمُدَرِّسُ.} « Le professeur est venu. »",
+              "{ar|الْمُدَرِّسُ}",
+              "la damma",
+              "{ar|مَرْفُوعٌ} (nominatif)"
+            ],
+            [
+              "{ar|سَأَلْتُ الْمُدَرِّسَ.} « J'ai interrogé le professeur. »",
+              "{ar|الْمُدَرِّسَ}",
+              "la fatha",
+              "{ar|مَنْصُوبٌ} (accusatif)"
+            ],
+            [
+              "{ar|سَلَّمْتُ عَلَى الْمُدَرِّسِ.} « J'ai salué le professeur. »",
+              "{ar|الْمُدَرِّسِ}",
+              "la kasra",
+              "{ar|مَجْرُورٌ} (génitif)"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Tu connais ces trois cas depuis les chapitres 4 et 5 du tome 1. Le professeur pose maintenant une question : **qui** fait changer la voyelle ?"
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l01.grammar-1#2",
+      "type": "tip",
+      "title": "Qui fait changer la terminaison ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans chaque phrase, un autre mot décide de la terminaison de {ar|الْمُدَرِّسُ} : le verbe {ar|جَاءَ} (nominatif), le verbe {ar|سَأَلْتُ} (accusatif), la préposition {ar|عَلَى} (génitif). Ce mot s'appelle l'**agent** : {ar|الْعَامِلُ}."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Définition du professeur :** {ar|الْعَامِلُ: كَلِمَةٌ تَكُونُ سَبَبًا فِي تَغَيُّرِ إِعْرَابِ كَلِمَةٍ أُخْرَى.} C'est « un mot qui est la cause du changement de l'{ar|إِعْرَابُ} d'un autre mot »."
+        },
+        { "type": "paragraph", "text": "Le mot qui **subit** l'action de l'agent s'appelle {ar|مَعْمُولٌ}." },
+        {
+          "type": "note",
+          "text": "Le verbe {ar|تَغَيَّرَ} (« changer ») fait partie des mots de ce chapitre : tu l'apprendras plus loin."
+        }
+      ]
+    },
+    { "id": "medine-t3.l01.grammar-1#3", "type": "present", "item": "w:amil-2" },
+    {
+      "id": "medine-t3.l01.grammar-1#4",
+      "type": "spot",
+      "instruction": "Touche l'agent qui met le nom au génitif.",
+      "words": ["السَّلَامُ", "عَلَى", "زَيْدٍ."],
+      "answers": [1],
+      "fr": "Que la paix soit sur Zayd.",
+      "explain": "{ar|عَلَى} est une préposition : c'est l'agent. Elle met le nom qui la suit, {ar|زَيْدٍ}, au génitif."
+    },
+    { "id": "medine-t3.l01.grammar-1#5", "type": "present", "item": "w:maamul" },
+    {
+      "id": "medine-t3.l01.grammar-1#6",
+      "type": "tip",
+      "title": "L'agent : un verbe, une préposition, une particule",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "L'agent n'est pas toujours un verbe. Voici les exemples du professeur, avec un troisième :"
+        },
+        {
+          "type": "table",
+          "header": ["Phrase", "L'agent", "Le mot qui subit son action"],
+          "rows": [
+            ["{ar|زَيْدٌ فِي الْفَصْلِ.}", "{ar|فِي} (une préposition)", "{ar|الْفَصْلِ} : au génitif"],
+            ["{ar|أُرِيدُ أَنْ أَكْتُبَ.}", "{ar|أَنْ} (une particule)", "{ar|أَكْتُبَ} : à l'accusatif"],
+            ["{ar|جَاءَ الْمُدَرِّسُ.}", "{ar|جَاءَ} (un verbe)", "{ar|الْمُدَرِّسُ} : au nominatif"]
+          ]
+        },
+        { "type": "example", "ar": "عَامِلُ الْفَاعِلِ الْفِعْلُ.", "fr": "L'agent du sujet, c'est le verbe." },
+        {
+          "type": "note",
+          "text": "C'est ce lien entre les mots qui donne à chacun son {ar|إِعْرَابٌ}, selon sa place dans la phrase."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l01.grammar-1#7",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:amil-2",
+      "distractors": ["w:maamul", "w:irab", "w:mabni"],
+      "explain": "{ar|الْعَامِلُ} est l'agent. {ar|مَعْمُولٌ} est le mot qui subit son action ; {ar|الْإِعْرَابُ} est la variation de la terminaison."
+    },
+    {
+      "id": "medine-t3.l01.grammar-1#8",
+      "type": "tip",
+      "title": "Le mot variable : {ar|مُعْرَبٌ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tu connais {ar|مُعْرَبٌ} depuis le tome 1. Voici sa définition exacte, qui vaut pour tous les mots :"
+        },
+        { "type": "paragraph", "text": "{ar|الْمُعْرَبُ: هُوَ الَّذِي يَتَغَيَّرُ آخِرُهُ بِسَبَبِ الْعَامِلِ.}" },
+        {
+          "type": "paragraph",
+          "text": "« Le mot variable est celui dont la terminaison change à cause de l'agent qui agit sur lui. »"
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "{ar|الْمُدَرِّسُ}, {ar|الْمُدَرِّسَ}, {ar|الْمُدَرِّسِ} : c'est le même nom, mais sa fin change selon l'agent. Il est donc variable."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l01.grammar-1#9",
+      "type": "question",
+      "prompt": { "fr": "Quelle voyelle finale la préposition {ar|عَلَى} donne-t-elle au nom qui la suit ?" },
+      "choices": [ { "fr": "La kasra (le génitif)" }, { "fr": "La damma (le nominatif)" }, { "fr": "La fatha (l'accusatif)" } ],
+      "answer": 0,
+      "explain": "Après une préposition, le nom est au génitif ({ar|الْجَرُّ}) : il prend la kasra."
+    },
+    {
+      "id": "medine-t3.l01.grammar-1#10",
+      "type": "true_false",
+      "statement": { "fr": "Un mot variable ({ar|مُعْرَبٌ}) change de terminaison à cause de l'agent qui agit sur lui." },
+      "answer": true,
+      "explain": "C'est la définition du professeur : la terminaison change « à cause de l'agent »."
+    },
+    {
+      "id": "medine-t3.l01.grammar-1#11",
+      "type": "fill_gap",
+      "sentence": "الْمُعْرَبُ هُوَ الَّذِي {0} آخِرُهُ بِسَبَبِ الْعَامِلِ.",
+      "fr": "Le mot variable est celui dont la terminaison change à cause de l'agent.",
+      "gaps": [ { "answers": ["يَتَغَيَّرُ"] } ],
+      "options": ["يَتَغَيَّرُ", "لَا يَتَغَيَّرُ"],
+      "explain": "Un mot variable est un mot dont la fin **change** : {ar|يَتَغَيَّرُ}. Avec {ar|لَا}, ce serait la définition du mot invariable."
+    },
+    { "id": "medine-t3.l01.grammar-1#12", "type": "typing", "ask": "fr", "item": "w:amil-2" }
+  ]
+}

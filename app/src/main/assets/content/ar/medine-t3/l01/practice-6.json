@@ -1,0 +1,114 @@
+{
+  "id": "medine-t3.l01.practice-6",
+  "type": "grammar",
+  "title": "Les exercices du livre : le verbe",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t3.l01.practice-6#1",
+      "type": "tip",
+      "title": "Les exercices sur le verbe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre pose sept questions sur le verbe. La première te demande de ranger les verbes en variables et invariables ({ar|عَيِّنِ الْمُعْرَبَ مِنَ الْمَبْنِيِّ}). Les autres portent sur les marques."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l01.practice-6#2",
+      "type": "sort",
+      "categories": [ { "fr": "variable ({ar|مُعْرَبٌ})" }, { "fr": "invariable ({ar|مَبْنِيٌّ})" } ],
+      "cards": [
+        { "ar": "دَخَلَ", "category": 1 },
+        { "ar": "اِجْلِسْ", "category": 1 },
+        { "ar": "يَذْهَبُ", "category": 0 },
+        { "ar": "تَفْهَمْنَ", "category": 1 },
+        { "ar": "يَخْرُجُونَ", "category": 0 },
+        { "ar": "تَشْرَبِينَ", "category": 0 },
+        { "ar": "يَكْتُبْنَ", "category": 1 }
+      ],
+      "instruction": "Variable ou invariable ?",
+      "explain": "Invariables : le passé {ar|دَخَلَ}, l'impératif {ar|اِجْلِسْ} et les présents avec le {ar|نَ} des femmes ({ar|تَفْهَمْنَ}, {ar|يَكْتُبْنَ}). Variables : {ar|يَذْهَبُ}, {ar|يَخْرُجُونَ} et {ar|تَشْرَبِينَ}."
+    },
+    {
+      "id": "medine-t3.l01.practice-6#3",
+      "type": "question",
+      "prompt": { "fr": "Quelles sont les marques de base du présent variable ?" },
+      "choices": [
+        { "fr": "La damma (nominatif), la fatha (accusatif), le sukūn (jussif)" },
+        { "fr": "La damma, la fatha, la kasra" },
+        { "fr": "Le maintien du {ar|ن}, la chute du {ar|ن}, la chute de la lettre" }
+      ],
+      "answer": 0,
+      "explain": "{ar|يَكْتُبُ} → {ar|لَنْ يَكْتُبَ} → {ar|لَمْ يَكْتُبْ}."
+    },
+    {
+      "id": "medine-t3.l01.practice-6#4",
+      "type": "question",
+      "prompt": { "fr": "Quelles sont les marques secondaires des cinq verbes ?" },
+      "choices": [
+        { "fr": "Le maintien du {ar|ن} (nominatif), la chute du {ar|ن} (accusatif et jussif)" },
+        { "fr": "La chute du {ar|ن} (nominatif), le maintien du {ar|ن} (accusatif et jussif)" },
+        { "fr": "La chute de la lettre défectueuse (jussif) seulement" }
+      ],
+      "answer": 0,
+      "explain": "{ar|تَكْتُبُونَ} → {ar|لَنْ تَكْتُبُوا} → {ar|لَمْ تَكْتُبُوا}."
+    },
+    {
+      "id": "medine-t3.l01.practice-6#5",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la marque secondaire du jussif d'un verbe à finale défectueuse ?" },
+      "choices": [ { "fr": "La chute de la lettre défectueuse" }, { "fr": "La chute du {ar|ن}" }, { "fr": "Le sukūn" } ],
+      "answer": 0,
+      "explain": "{ar|لَمْ يَسْعَ}, {ar|لَمْ يَقْضِ}, {ar|لَمْ يَدْعُ}."
+    },
+    {
+      "id": "medine-t3.l01.practice-6#6",
+      "type": "question",
+      "prompt": {
+        "fr": "Quelle est la marque du nominatif d'un verbe à finale défectueuse ({ar|يَمْشِي}, {ar|يَدْعُو}, {ar|يَنْسَى}) ?"
+      },
+      "choices": [ { "fr": "La damma, sous-entendue" }, { "fr": "La damma, visible" }, { "fr": "Le maintien du {ar|ن}" } ],
+      "answer": 0,
+      "explain": "On ne voit aucune damma à la fin de ces verbes : elle est sous-entendue."
+    },
+    {
+      "id": "medine-t3.l01.practice-6#7",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la marque de l'accusatif d'un verbe comme {ar|يَنْسَى}, dans {ar|لَنْ أَنْسَى} ?" },
+      "choices": [
+        { "fr": "La fatha, sous-entendue" },
+        { "fr": "La fatha, visible" },
+        { "fr": "La chute de la lettre défectueuse" }
+      ],
+      "answer": 0,
+      "explain": "Le {ar|ى} final ne porte aucune voyelle : la fatha est sous-entendue."
+    },
+    {
+      "id": "medine-t3.l01.practice-6#8",
+      "type": "question",
+      "prompt": { "fr": "Selon le professeur, quelle est la marque du jussif de {ar|أَحُجَّ} dans {ar|لَمْ أَحُجَّ} ?" },
+      "choices": [ { "fr": "Un sukūn sous-entendu" }, { "fr": "La chute d'une lettre" }, { "fr": "Une fatha visible" } ],
+      "answer": 0,
+      "explain": "La shadda reste : le professeur dit que le sukūn du jussif est sous-entendu ({ar|سُكُونٌ مُقَدَّرٌ})."
+    },
+    {
+      "id": "medine-t3.l01.practice-6#9",
+      "type": "fill_gap",
+      "sentence": "يَمْشِي فِعْلٌ مُضَارِعٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ {0}.",
+      "fr": "La damma de {ar|يَمْشِي} est sous-entendue.",
+      "gaps": [ { "answers": ["الْمُقَدَّرَةُ"] } ],
+      "options": ["الْمُقَدَّرَةُ", "الظَّاهِرَةُ"],
+      "explain": "Le {ar|ي} final empêche de prononcer la damma : elle est sous-entendue."
+    },
+    {
+      "id": "medine-t3.l01.practice-6#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je n'oublierai pas.",
+      "answers": ["لَنْ أَنْسَى."],
+      "explain": "{ar|لَنْ} met le verbe à l'accusatif : la fatha est sous-entendue sur le {ar|ى}."
+    }
+  ]
+}

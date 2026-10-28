@@ -1,0 +1,100 @@
+{
+  "id": "medine-t3.l01.practice-4",
+  "type": "grammar",
+  "title": "Exercice 10 : analyser (1 à 5)",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t3.l01.practice-4#1",
+      "type": "tip",
+      "title": "Analyser un mot",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre te demande d'analyser les mots soulignés ({ar|أَعْرِبْ مَا تَحْتَهُ خَطٌّ}). Pour chaque mot, choisis la bonne analyse : son rôle, son cas, puis la marque."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "La recette : {ar|الْمَعْنَى} → le rôle ({ar|فَاعِلٌ}, {ar|مَفْعُولٌ بِهِ}…), le cas ({ar|مَرْفُوعٌ}, {ar|مَنْصُوبٌ}, {ar|مَجْرُورٌ}), puis {ar|وَعَلَامَةُ} + le cas + la marque."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l01.practice-4#2",
+      "type": "question",
+      "prompt": { "fr": "{ar|يُحِبُّ اللَّهُ الْمُتَّقِينَ.} Quelle est l'analyse de {ar|الْمُتَّقِينَ} ?" },
+      "choices": [
+        { "ar": "مَفْعُولٌ بِهِ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْيَاءُ" },
+        { "ar": "مَفْعُولٌ بِهِ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ" },
+        { "ar": "فَاعِلٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الْوَاوُ" }
+      ],
+      "answer": 0,
+      "explain": "« Dieu aime les pieux. » {ar|الْمُتَّقِينَ} est l'objet de {ar|يُحِبُّ} : accusatif. C'est un pluriel masculin régulier : sa marque est le {ar|ي}."
+    },
+    {
+      "id": "medine-t3.l01.practice-4#3",
+      "type": "question",
+      "prompt": { "fr": "{ar|خَلَقَ اللَّهُ السَّمَاوَاتِ وَالْأَرْضَ.} Quelle est l'analyse de {ar|السَّمَاوَاتِ} ?" },
+      "choices": [
+        { "ar": "مَفْعُولٌ بِهِ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْكَسْرَةُ" },
+        { "ar": "مَفْعُولٌ بِهِ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ" },
+        { "ar": "مَجْرُورٌ وَعَلَامَةُ جَرِّهِ الْكَسْرَةُ" }
+      ],
+      "answer": 0,
+      "explain": "« Dieu a créé les cieux et la terre. » {ar|السَّمَاوَاتِ} est l'objet : accusatif. C'est un pluriel féminin régulier : sa marque est la kasra."
+    },
+    {
+      "id": "medine-t3.l01.practice-4#4",
+      "type": "question",
+      "prompt": { "fr": "{ar|اِفْتَحْ فَاكَ.} Quelle est l'analyse de {ar|فَاكَ} ?" },
+      "choices": [
+        { "ar": "مَفْعُولٌ بِهِ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْأَلِفُ" },
+        { "ar": "مَفْعُولٌ بِهِ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ" },
+        { "ar": "مَفْعُولٌ بِهِ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْيَاءُ" }
+      ],
+      "answer": 0,
+      "explain": "« Ouvre la bouche. » {ar|فُوكَ} est l'un des cinq noms, annexé à {ar|كَ} : à l'accusatif, sa marque est le {ar|ا}."
+    },
+    {
+      "id": "medine-t3.l01.practice-4#5",
+      "type": "question",
+      "prompt": { "fr": "{ar|أَيْنَ سَيَّارَةُ أَبِيكَ؟} Quelle est l'analyse de {ar|أَبِيكَ} ?" },
+      "choices": [
+        { "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ وَعَلَامَةُ جَرِّهِ الْيَاءُ" },
+        { "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ وَعَلَامَةُ جَرِّهِ الْكَسْرَةُ" },
+        { "ar": "فَاعِلٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الْوَاوُ" }
+      ],
+      "answer": 0,
+      "explain": "« Où est la voiture de ton père ? » {ar|أَبِيكَ} est le second terme de l'annexion : génitif. C'est l'un des cinq noms : sa marque est le {ar|ي}."
+    },
+    {
+      "id": "medine-t3.l01.practice-4#6",
+      "type": "question",
+      "prompt": { "fr": "{ar|حَفِظْتُ سُورَتَيْنِ.} Quelle est l'analyse de {ar|سُورَتَيْنِ} ?" },
+      "choices": [
+        { "ar": "مَفْعُولٌ بِهِ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْيَاءُ" },
+        { "ar": "مَفْعُولٌ بِهِ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْأَلِفُ" },
+        { "ar": "مَفْعُولٌ بِهِ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ" }
+      ],
+      "answer": 0,
+      "explain": "« J'ai mémorisé deux sourates. » {ar|سُورَتَيْنِ} est un duel, objet du verbe : accusatif, avec le {ar|ي}."
+    },
+    {
+      "id": "medine-t3.l01.practice-4#7",
+      "type": "spot",
+      "instruction": "Touche le nom dont la marque est une lettre.",
+      "words": ["حَفِظْتُ", "سُورَتَيْنِ."],
+      "answers": [1],
+      "fr": "J'ai mémorisé deux sourates.",
+      "explain": "{ar|سُورَتَيْنِ} est un duel : sa marque est le {ar|ي}."
+    },
+    {
+      "id": "medine-t3.l01.practice-4#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai mémorisé deux sourates.",
+      "answers": ["حَفِظْتُ سُورَتَيْنِ."]
+    }
+  ]
+}

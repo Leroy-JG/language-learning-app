@@ -1,0 +1,164 @@
+{
+  "id": "medine-t3.l01.grammar-7",
+  "type": "grammar",
+  "title": "Le nom qui se termine par un alif long",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l01.grammar-7#1",
+      "type": "tip",
+      "title": "Le nom {ar|مَقْصُورٌ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tu connais déjà {ar|الِاسْمُ الْمَقْصُورُ} (tome 1, chapitre 8). Voici la définition du professeur :"
+        },
+        {
+          "type": "paragraph",
+          "text": "{ar|الْمَقْصُورُ: هُوَ الِاسْمُ الْمُعْرَبُ الَّذِي آخِرُهُ أَلِفٌ لَازِمَةٌ.}"
+        },
+        { "type": "paragraph", "text": "« C'est le nom variable dont la fin est un alif fixe. »" },
+        {
+          "type": "table",
+          "header": ["Exemple", "Sens", "L'alif s'écrit…"],
+          "rows": [
+            ["{ar|الْمُسْتَشْفَى}", "l'hôpital", "{ar|ى}"],
+            ["{ar|الْفَتَى}", "le jeune homme", "{ar|ى}"],
+            ["{ar|الْعَصَا}", "le bâton", "{ar|ا}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Au tome 1, tes exemples se terminaient par {ar|ى}. L'alif long peut aussi s'écrire {ar|ا}, comme dans {ar|الْعَصَا}."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "« Variable » : un mot comme {ar|هٰذَا} se termine aussi par un alif, mais il est invariable. Ce n'est donc pas un nom maqṣūr."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l01.grammar-7#2",
+      "type": "tip",
+      "title": "Les trois marques sont sous-entendues",
+      "blocks": [
+        { "type": "paragraph", "text": "Le professeur donne une phrase où les trois cas apparaissent :" },
+        {
+          "type": "example",
+          "ar": "قَتَلَ الْفَتَى الْأَفْعَى بِالْعَصَا.",
+          "fr": "Le jeune homme a tué la vipère avec le bâton."
+        },
+        {
+          "type": "table",
+          "header": ["Le nom", "L'analyse du professeur"],
+          "rows": [
+            ["{ar|الْفَتَى}", "{ar|فَاعِلٌ مَرْفُوعٌ، عَلَامَةُ رَفْعِهِ ضَمَّةٌ مُقَدَّرَةٌ}"],
+            ["{ar|الْأَفْعَى}", "{ar|مَفْعُولٌ بِهِ مَنْصُوبٌ، عَلَامَةُ نَصْبِهِ فَتْحَةٌ مُقَدَّرَةٌ}"],
+            ["{ar|الْعَصَا}", "{ar|مَجْرُورٌ بِالْبَاءِ، عَلَامَةُ جَرِّهِ كَسْرَةٌ مُقَدَّرَةٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Avec un nom maqṣūr, les **trois** marques sont sous-entendues : la damma, la fatha et la kasra. On ne voit rien à la fin du mot."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l01.grammar-7#3",
+      "type": "tip",
+      "title": "Une phrase pour chaque cas",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Cas", "Phrase", "La marque"],
+          "rows": [
+            ["nominatif", "{ar|مُوسَى فِي الْفَصْلِ.} « Mūsā est en classe. »", "la damma, sous-entendue"],
+            ["accusatif", "{ar|رَأَيْتُ مُوسَى.} « J'ai vu Mūsā. »", "la fatha, sous-entendue"],
+            ["génitif", "{ar|سَلَّمْتُ عَلَى مُوسَى.} « J'ai salué Mūsā. »", "la kasra, sous-entendue"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le même mot, {ar|مُوسَى}, dans les trois phrases : sa fin ne bouge pas. C'est la phrase qui te dit son cas."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l01.grammar-7#4",
+      "type": "sort",
+      "categories": [ { "fr": "nom maqṣūr (alif long final)" }, { "fr": "autre nom variable" } ],
+      "cards": [
+        { "ar": "الْفَتَى", "category": 0 },
+        { "ar": "الْعَصَا", "category": 0 },
+        { "ar": "الْمُسْتَشْفَى", "category": 0 },
+        { "ar": "الْمُدَرِّسُ", "category": 1 },
+        { "ar": "كِتَابٌ", "category": 1 },
+        { "ar": "مُوسَى", "category": 0 },
+        { "ar": "بَيْتٌ", "category": 1 },
+        { "ar": "الْأَفْعَى", "category": 0 }
+      ],
+      "instruction": "Nom maqṣūr ou autre nom variable ?",
+      "explain": "Un nom maqṣūr se termine par un alif long ({ar|ى} ou {ar|ا}) : {ar|الْفَتَى}, {ar|الْعَصَا}, {ar|الْمُسْتَشْفَى}, {ar|مُوسَى}, {ar|الْأَفْعَى}."
+    },
+    {
+      "id": "medine-t3.l01.grammar-7#5",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la marque du nominatif de {ar|الْفَتَى} dans {ar|قَتَلَ الْفَتَى الْأَفْعَى} ?" },
+      "choices": [ { "fr": "La damma, sous-entendue" }, { "fr": "La fatha, visible" }, { "fr": "La kasra, sous-entendue" } ],
+      "answer": 0,
+      "explain": "{ar|الْفَتَى} est le sujet : nominatif. Sa damma est sous-entendue, car le nom se termine par un alif long."
+    },
+    {
+      "id": "medine-t3.l01.grammar-7#6",
+      "type": "fill_gap",
+      "sentence": "الْأَفْعَى مَفْعُولٌ بِهِ مَنْصُوبٌ، عَلَامَةُ نَصْبِهِ {0}.",
+      "fr": "Dans {ar|قَتَلَ الْفَتَى الْأَفْعَى}, {ar|الْأَفْعَى} est l'objet : sa marque est la fatha, sous-entendue.",
+      "gaps": [ { "answers": ["فَتْحَةٌ مُقَدَّرَةٌ"] } ],
+      "options": ["فَتْحَةٌ مُقَدَّرَةٌ", "ضَمَّةٌ مُقَدَّرَةٌ", "فَتْحَةٌ ظَاهِرَةٌ"],
+      "explain": "L'objet du verbe est à l'accusatif : la fatha. Elle est sous-entendue, car {ar|الْأَفْعَى} se termine par un alif long."
+    },
+    {
+      "id": "medine-t3.l01.grammar-7#7",
+      "type": "sort",
+      "categories": [ { "fr": "nominatif" }, { "fr": "accusatif" }, { "fr": "génitif" } ],
+      "cards": [
+        { "ar": "جَاءَ الْفَتَى", "category": 0 },
+        { "ar": "رَأَيْتُ الْفَتَى", "category": 1 },
+        { "ar": "سَلَّمْتُ عَلَى الْفَتَى", "category": 2 },
+        { "ar": "ذَهَبَ مُوسَى", "category": 0 },
+        { "ar": "رَأَيْتُ مُوسَى", "category": 1 },
+        { "ar": "سَلَّمْتُ عَلَى مُوسَى", "category": 2 }
+      ],
+      "instruction": "Quel est le cas du dernier mot ? (même si on ne le voit pas)",
+      "explain": "Le verbe {ar|جَاءَ} ou {ar|ذَهَبَ} appelle un sujet (nominatif), {ar|رَأَيْتُ} un objet (accusatif), et {ar|عَلَى} un génitif."
+    },
+    {
+      "id": "medine-t3.l01.grammar-7#8",
+      "type": "true_false",
+      "statement": { "fr": "À l'accusatif, on voit une fatha à la fin de {ar|الْفَتَى} : {ar|رَأَيْتُ الْفَتَى}." },
+      "answer": false,
+      "explain": "Faux : avec un nom maqṣūr, même la fatha est sous-entendue."
+    },
+    {
+      "id": "medine-t3.l01.grammar-7#9",
+      "type": "spot",
+      "instruction": "Touche les noms maqṣūr.",
+      "words": ["قَتَلَ", "الْفَتَى", "الْأَفْعَى", "بِالْعَصَا."],
+      "answers": [1, 2, 3],
+      "fr": "Le jeune homme a tué la vipère avec le bâton.",
+      "explain": "{ar|الْفَتَى}, {ar|الْأَفْعَى} et {ar|الْعَصَا} se terminent par un alif long : ce sont des noms maqṣūr."
+    },
+    {
+      "id": "medine-t3.l01.grammar-7#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai salué le jeune homme.",
+      "answers": ["سَلَّمْتُ عَلَى الْفَتَى."],
+      "explain": "Après {ar|عَلَى}, le nom est au génitif ; avec {ar|الْفَتَى}, la kasra est sous-entendue."
+    }
+  ]
+}
