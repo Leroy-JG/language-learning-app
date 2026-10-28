@@ -45,6 +45,7 @@ un nouveau type d'écran si aucun ne convient). Historique des choix de contenu 
 
 ## Autres règles
 
+- **Tome 3 (à venir, rien n'est encore créé dans l'app)** : la carte du tome (17 cours, fils rouges, pièges de la copie du PDF, questions ouvertes) est dans `docs/tome3-vue-densemble.md` ; à lire avant de créer le niveau `medine-t3` ou son premier chapitre.
 - **Numérotation du tome 2** : le numéro affiché (« Chapitre N ») est l'ordre des chapitres, pas le numéro du cours : chapitre 22 = dossier `r02` (cours 22 et 23), chapitre 23 = dossier `l24`, chapitre 24 = dossier `l25` (cours 25), chapitre 25 = dossier `l26` (cours 26), chapitre 26 = dossier `l27` (cours 27), chapitre 27 = dossier `l28` (cours 28), chapitre 28 = dossier `l29` (cours 29), chapitre 29 = dossier `l30` (cours 30), chapitre 30 = dossier `l31` (cours 31, `number` 30, dernier cours du tome), chapitre 31 = dossier `r03` (semaine de révision 2 du professeur, `number` 31, sans `label` car il a du vocabulaire et un texte), chapitre 32 = dossier `r04` (suite de la semaine de révision 2 : textes 4, 5 et 7 du livre, `number` 32, sans `label` pour la même raison). Un chapitre n'est « Révision » (`label`) que s'il ne contient que des rappels : dès qu'il a du vocabulaire, de la grammaire ou des exercices nouveaux, c'est un chapitre numéroté. Les dossiers et les ids ne sont jamais renommés.
 - Format du contenu : `docs/content-format.md` (ids stables, **jamais renommés ni réutilisés** : la
   progression et les révisions sont enregistrées par id). Pour insérer un écran entre deux autres,
