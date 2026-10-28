@@ -1,0 +1,92 @@
+{
+  "id": "medine-t3.l02.grammar-6",
+  "type": "grammar",
+  "title": "Le {ar|و} de serment",
+  "icon": "speech",
+  "screens": [
+    {
+      "id": "medine-t3.l02.grammar-6#1",
+      "type": "tip",
+      "title": "Jurer par Allah",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "On peut commencer une phrase par {ar|وَ} suivi du nom d'Allah pour **jurer**. Le professeur l'appelle {ar|وَاوُ الْقَسَمِ} : « le {ar|و} de serment »."
+        },
+        { "type": "example", "ar": "وَاللَّهِ مَا رَأَيْتُهُ.", "fr": "Par Allah, je ne l'ai pas vu." },
+        {
+          "type": "breakdown",
+          "ar": "وَاللَّهِ",
+          "fr": "par Allah",
+          "parts": [ { "ar": "وَ", "fr": "le {ar|و} de serment (« par »)" }, { "ar": "اللَّهِ", "fr": "Allah, au génitif" } ]
+        }
+      ]
+    },
+    { "id": "medine-t3.l02.grammar-6#2", "type": "present", "item": "w:waw-qasam" },
+    {
+      "id": "medine-t3.l02.grammar-6#3",
+      "type": "tip",
+      "title": "La définition du professeur",
+      "blocks": [
+        {
+          "type": "example",
+          "ar": "وَاوُ الْقَسَمِ: حَرْفُ جَرٍّ تَدْخُلُ عَلَى الِاسْمِ الظَّاهِرِ لِدَلَالَةٍ عَلَى الْقَسَمِ وَالْحَلْفِ.",
+          "fr": "C'est une particule (une préposition) qui s'emploie avec un nom pour indiquer un serment."
+        },
+        {
+          "type": "paragraph",
+          "text": "Comme toute préposition ({ar|حَرْفُ جَرٍّ}), elle met le nom qui la suit au **génitif** : {ar|اللَّهِ}. Le professeur précise qu'elle s'emploie avec un nom « apparent » ({ar|الِاسْمُ الظَّاهِرُ}) : un vrai nom, pas un pronom."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l02.grammar-6#4",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|وَاللَّهِ} au début d'une phrase ?" },
+      "choices": [ { "fr": "Par Allah" }, { "fr": "Et Allah" }, { "fr": "Alors qu'Allah" } ],
+      "answer": 0,
+      "explain": "Au début d'une phrase, suivi d'Allah, le {ar|وَ} est le {ar|وَاوُ الْقَسَمِ} : il veut dire « par »."
+    },
+    { "id": "medine-t3.l02.grammar-6#5", "type": "present", "item": "w:qasam" },
+    {
+      "id": "medine-t3.l02.grammar-6#6",
+      "type": "question",
+      "prompt": { "fr": "Quel est le cas de {ar|اللَّهِ} dans {ar|وَاللَّهِ مَا غِبْتُ} ?" },
+      "choices": [ { "fr": "Le génitif" }, { "fr": "Le nominatif" }, { "fr": "L'accusatif" } ],
+      "answer": 0,
+      "explain": "Le {ar|وَ} de serment est une préposition : le nom qui le suit est au génitif (kasra)."
+    },
+    {
+      "id": "medine-t3.l02.grammar-6#7",
+      "type": "true_false",
+      "statement": { "fr": "Le {ar|وَ} de serment s'emploie devant un pronom." },
+      "answer": false,
+      "explain": "Il s'emploie avec un nom apparent, comme {ar|اللَّهِ} : pas avec un pronom."
+    },
+    {
+      "id": "medine-t3.l02.grammar-6#8",
+      "type": "fill_gap",
+      "sentence": "{0} مَا غِبْتُ قَطُّ.",
+      "fr": "Par Allah, je ne me suis jamais absenté.",
+      "gaps": [ { "answers": ["وَاللَّهِ"] } ],
+      "options": ["وَاللَّهِ", "وَأَنَا", "وَهُوَ"],
+      "explain": "Pour jurer : {ar|وَاللَّهِ}. {ar|وَأَنَا} et {ar|وَهُوَ} introduiraient un état."
+    },
+    {
+      "id": "medine-t3.l02.grammar-6#9",
+      "type": "order",
+      "fr": "Par Allah, je ne l'ai pas vu.",
+      "answers": [["وَاللَّهِ", "مَا", "رَأَيْتُهُ"]],
+      "punctuation": ".",
+      "explain": "Le serment d'abord, puis la phrase : {ar|مَا رَأَيْتُهُ}."
+    },
+    {
+      "id": "medine-t3.l02.grammar-6#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Par Allah, je ne me suis jamais absenté.",
+      "answers": ["وَاللَّهِ مَا غِبْتُ قَطُّ."],
+      "explain": "{ar|وَاللَّهِ} + {ar|مَا غِبْتُ} (« je ne me suis pas absenté ») + {ar|قَطُّ} (« jamais »)."
+    }
+  ]
+}

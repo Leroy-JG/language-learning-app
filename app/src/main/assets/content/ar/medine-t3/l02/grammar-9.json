@@ -1,0 +1,111 @@
+{
+  "id": "medine-t3.l02.grammar-9",
+  "type": "grammar",
+  "title": "{ar|لَعَلَّ} : l'espoir ou la crainte",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t3.l02.grammar-9#1",
+      "type": "tip",
+      "title": "Deux sens pour {ar|لَعَلَّ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tu connais {ar|لَعَلَّ} (« peut-être, j'espère que »). Dans le texte, Muʿāwiya dit {ar|لَعَلَّهُ مَرِيضٌ}. Le professeur montre que {ar|لَعَلَّ} a deux sens, selon ce qu'on désire :"
+        },
+        {
+          "type": "table",
+          "header": ["Le sens", "Exemple", "Le professeur l'explique"],
+          "rows": [
+            [
+              "l'espoir ({ar|التَّرَجِّي}) : on désire la chose",
+              "{ar|لَعَلَّهُ بِخَيْرٍ.} « J'espère qu'il va bien. »",
+              "{ar|أَرْجُو أَنْ يَكُونَ بِخَيْرٍ} : « j'espère qu'il va bien »"
+            ],
+            [
+              "la crainte ({ar|الْإِشْفَاقُ}) : on redoute la chose",
+              "{ar|لَعَلَّهُ مَرِيضٌ.} « Je crains qu'il ne soit malade. »",
+              "{ar|أَخْشَى أَنْ يَكُونَ مَرِيضًا} : « je crains qu'il soit malade »"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l02.grammar-9#2",
+      "type": "tip",
+      "title": "Comment savoir ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "C'est le sens de la phrase qui le dit : on espère qu'un examen est facile, on craint qu'il soit difficile ; on espère qu'on réussit, on craint qu'on échoue."
+        },
+        {
+          "type": "paragraph",
+          "text": "Pour la forme, {ar|لَعَلَّ} se comporte comme {ar|إِنَّ} : le nom qui la suit est à l'accusatif ({ar|لَعَلَّكَ}, {ar|لَعَلَّهُ}, {ar|لَعَلَّ الِامْتِحَانَ}) et le prédicat reste au nominatif ({ar|نَاجِحٌ}, {ar|مَرِيضٌ}, {ar|سَهْلٌ})."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l02.grammar-9#3",
+      "type": "sort",
+      "categories": [ { "fr": "espoir" }, { "fr": "crainte" } ],
+      "cards": [
+        { "ar": "لَعَلَّكَ نَاجِحٌ.", "category": 0 },
+        { "ar": "لَعَلَّكَ رَاسِبٌ.", "category": 1 },
+        { "ar": "لَعَلَّ الِامْتِحَانَ سَهْلٌ.", "category": 0 },
+        { "ar": "لَعَلَّ الِامْتِحَانَ صَعْبٌ.", "category": 1 },
+        { "ar": "لَعَلَّهُ بِخَيْرٍ.", "category": 0 },
+        { "ar": "لَعَلَّهُ مَرِيضٌ.", "category": 1 }
+      ],
+      "instruction": "On espère la chose, ou on la redoute ?",
+      "explain": "On espère qu'on réussit, que l'examen est facile, qu'il va bien. On craint qu'on échoue, que l'examen est difficile, qu'il est malade."
+    },
+    {
+      "id": "medine-t3.l02.grammar-9#4",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|لَعَلَّ الِامْتِحَانَ صَعْبٌ} ?" },
+      "choices": [
+        { "fr": "Je crains que l'examen soit difficile" },
+        { "fr": "J'espère que l'examen est difficile" },
+        { "fr": "L'examen est certainement difficile" }
+      ],
+      "answer": 0,
+      "explain": "{ar|لَعَلَّ} n'affirme rien : elle exprime ici la crainte. Un étudiant ne désire pas un examen difficile."
+    },
+    {
+      "id": "medine-t3.l02.grammar-9#5",
+      "type": "spot",
+      "instruction": "Touche le nom que {ar|لَعَلَّ} met à l'accusatif.",
+      "words": ["لَعَلَّ", "الِامْتِحَانَ", "سَهْلٌ."],
+      "answers": [1],
+      "fr": "J'espère que l'examen est facile.",
+      "explain": "{ar|الِامْتِحَانَ} est à l'accusatif (fatha). Le prédicat {ar|سَهْلٌ} reste au nominatif."
+    },
+    {
+      "id": "medine-t3.l02.grammar-9#6",
+      "type": "fill_gap",
+      "sentence": "{0} الِامْتِحَانَ سَهْلٌ.",
+      "fr": "J'espère que l'examen est facile.",
+      "gaps": [ { "answers": ["لَعَلَّ"] } ],
+      "options": ["لَعَلَّ", "إِنَّ"],
+      "explain": "{ar|إِنَّ} affirme (« l'examen est facile »). {ar|لَعَلَّ} exprime l'espoir."
+    },
+    {
+      "id": "medine-t3.l02.grammar-9#7",
+      "type": "order",
+      "fr": "J'espère que tu réussis.",
+      "answers": [["لَعَلَّكَ", "نَاجِحٌ"]],
+      "punctuation": ".",
+      "explain": "{ar|لَعَلَّ} + {ar|كَ} (« toi », à l'accusatif) + le prédicat {ar|نَاجِحٌ} (nominatif)."
+    },
+    {
+      "id": "medine-t3.l02.grammar-9#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je crains qu'il ne soit malade.",
+      "answers": ["لَعَلَّهُ مَرِيضٌ."],
+      "explain": "{ar|لَعَلَّ} + {ar|هُ} (« lui », à l'accusatif) + {ar|مَرِيضٌ} (nominatif)."
+    }
+  ]
+}

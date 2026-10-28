@@ -1,0 +1,125 @@
+{
+  "id": "medine-t3.l02.grammar-1",
+  "type": "grammar",
+  "title": "Qu'est-ce que l'état ?",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t3.l02.grammar-1#1",
+      "type": "tip",
+      "title": "Une phrase, puis une précision",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Prends une phrase simple. Tu peux lui ajouter un mot qui dit **comment** est la personne quand elle agit :"
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "جَاءَ زَيْدٌ", "fr": "Zayd est venu" },
+              "to": { "ar": "جَاءَ زَيْدٌ مَسْرُورًا", "fr": "Zayd est venu content" },
+              "label": "on précise comment"
+            },
+            {
+              "from": { "ar": "زَيْدٌ يَقْرَأُ", "fr": "Zayd lit" },
+              "to": { "ar": "زَيْدٌ يَقْرَأُ قَائِمًا", "fr": "Zayd lit debout" },
+              "label": "on précise comment"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Le mot ajouté ({ar|مَسْرُورًا}, {ar|قَائِمًا}) dit **dans quel état** se trouve Zayd quand il fait l'action. En grammaire, on l'appelle {ar|الْحَالُ} : « l'état ». Tu connais déjà le mot {ar|حَالٌ} : {ar|كَيْفَ حَالُكَ؟} (« comment vas-tu ? »)."
+        }
+      ]
+    },
+    { "id": "medine-t3.l02.grammar-1#2", "type": "present", "item": "w:hal-2" },
+    {
+      "id": "medine-t3.l02.grammar-1#3",
+      "type": "tip",
+      "title": "La définition du professeur",
+      "blocks": [
+        { "type": "paragraph", "text": "Le professeur donne cette définition :" },
+        {
+          "type": "example",
+          "ar": "الْحَالُ: هُوَ الِاسْمُ الْمَنْصُوبُ الْمُبَيِّنُ لِلْهَيْئَةِ.",
+          "fr": "L'état est le nom à l'accusatif qui indique l'aspect d'une chose (sa manière d'être) ou son état."
+        },
+        {
+          "type": "table",
+          "header": ["Morceau", "Ce que cela veut dire"],
+          "rows": [
+            ["{ar|الِاسْمُ}", "un nom (au sens large : un mot qui n'est ni un verbe ni une particule)"],
+            ["{ar|الْمَنْصُوبُ}", "à l'accusatif : dans nos exemples, le tanwin fatha ({ar|◌ً})"],
+            ["{ar|الْمُبَيِّنُ}", "qui précise"],
+            ["{ar|لِلْهَيْئَةِ}", "la manière d'être, l'état"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Pour reconnaître l'état, pose la question {ar|كَيْفَ؟} (« comment ? ») : {ar|جَاءَ زَيْدٌ} — comment ? — {ar|مَسْرُورًا} (content)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l02.grammar-1#4",
+      "type": "spot",
+      "instruction": "Touche le mot d'état (celui qui répond à « comment ? »).",
+      "words": ["جَاءَ", "زَيْدٌ", "مَسْرُورًا."],
+      "answers": [2],
+      "fr": "Zayd est venu content.",
+      "explain": "{ar|مَسْرُورًا} dit comment Zayd est venu : c'est l'état. Il est à l'accusatif (tanwin fatha)."
+    },
+    { "id": "medine-t3.l02.grammar-1#5", "type": "present", "item": "w:haya" },
+    { "id": "medine-t3.l02.grammar-1#6", "type": "present", "item": "w:qaim" },
+    {
+      "id": "medine-t3.l02.grammar-1#7",
+      "type": "spot",
+      "instruction": "Touche le mot d'état.",
+      "words": ["زَيْدٌ", "يَقْرَأُ", "قَائِمًا."],
+      "answers": [2],
+      "fr": "Zayd lit debout.",
+      "explain": "{ar|قَائِمًا} dit dans quel état Zayd lit : debout. C'est l'état."
+    },
+    {
+      "id": "medine-t3.l02.grammar-1#8",
+      "type": "question",
+      "prompt": { "fr": "À quoi sert le mot d'état ?" },
+      "choices": [
+        { "fr": "Il dit dans quel état est la personne quand elle agit" },
+        { "fr": "Il dit qui fait l'action" },
+        { "fr": "Il dit où se passe l'action" }
+      ],
+      "answer": 0,
+      "explain": "L'état répond à {ar|كَيْفَ؟} (« comment ? »). Le sujet répond à « qui ? », et un complément de lieu à « où ? »."
+    },
+    {
+      "id": "medine-t3.l02.grammar-1#9",
+      "type": "spot",
+      "instruction": "Touche le mot d'état.",
+      "words": ["جَلَسَ", "الْمُدَرِّسُ", "فَرِحًا", "فِي", "الْفَصْلِ."],
+      "answers": [2],
+      "fr": "Le professeur s'est assis, content, dans la classe.",
+      "explain": "{ar|فَرِحًا} dit comment le professeur s'est assis. {ar|فِي الْفَصْلِ} dit où : ce n'est pas un état."
+    },
+    {
+      "id": "medine-t3.l02.grammar-1#10",
+      "type": "order",
+      "fr": "Zayd est venu content.",
+      "answers": [["جَاءَ", "زَيْدٌ", "مَسْرُورًا"]],
+      "punctuation": ".",
+      "instruction": "Remets les mots dans l'ordre (l'état à la fin).",
+      "explain": "Le verbe, puis le sujet, puis l'état."
+    },
+    {
+      "id": "medine-t3.l02.grammar-1#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd lit debout.",
+      "answers": ["زَيْدٌ يَقْرَأُ قَائِمًا."],
+      "explain": "Le sujet {ar|زَيْدٌ}, le verbe {ar|يَقْرَأُ}, puis l'état {ar|قَائِمًا} (accusatif)."
+    }
+  ]
+}

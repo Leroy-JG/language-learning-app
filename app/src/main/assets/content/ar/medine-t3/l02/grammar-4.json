@@ -1,0 +1,134 @@
+{
+  "id": "medine-t3.l02.grammar-4",
+  "type": "grammar",
+  "title": "L'état qui est une phrase",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l02.grammar-4#1",
+      "type": "tip",
+      "title": "Deux sortes d'états",
+      "blocks": [
+        { "type": "paragraph", "text": "L'état peut être un seul mot (un nom), ou toute une phrase." },
+        {
+          "type": "table",
+          "header": ["La sorte", "Exemple", "Traduction"],
+          "rows": [
+            ["un nom ({ar|اِسْمٌ})", "{ar|جَاءَ زَيْدٌ فَرِحًا.}", "Zayd est venu content."],
+            [
+              "une phrase ({ar|جُمْلَةٌ})",
+              "{ar|جَاءَ زَيْدٌ وَهُوَ فَرِحٌ.}",
+              "Zayd est venu alors qu'il était content."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l02.grammar-4#2",
+      "type": "tip",
+      "title": "La définition du professeur",
+      "blocks": [
+        { "type": "paragraph", "text": "Pour l'état qui est une phrase, le professeur dit :" },
+        {
+          "type": "example",
+          "ar": "الْحَالُ الْجُمْلَةُ: هُوَ أَنْ تَقَعَ الْجُمْلَةُ مَوْقِعَ الْحَالِ.",
+          "fr": "C'est une phrase qui vient à la place de l'état et qui a la même fonction que lui."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Une phrase n'a pas de terminaison variable. Son cas est donc « local » ({ar|مَحَلِّيٌّ}, chapitre 1) : on dit qu'elle est {ar|فِي مَحَلِّ نَصْبٍ} (« en position d'accusatif »), comme le mot d'état qu'elle remplace."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l02.grammar-4#3",
+      "type": "tip",
+      "title": "Un mot ou une phrase : la même fonction",
+      "blocks": [
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "جَاءَ زَيْدٌ مَسْرُورًا", "fr": "Zayd est venu content" },
+              "to": { "ar": "جَاءَ زَيْدٌ وَهُوَ مَسْرُورٌ", "fr": "Zayd est venu alors qu'il était content" },
+              "label": "un mot → une phrase"
+            },
+            {
+              "from": { "ar": "زَيْدٌ يَقْرَأُ قَائِمًا", "fr": "Zayd lit debout" },
+              "to": { "ar": "زَيْدٌ يَقْرَأُ وَهُوَ قَائِمٌ", "fr": "Zayd lit alors qu'il est debout" },
+              "label": "un mot → une phrase"
+            }
+          ]
+        },
+        {
+          "type": "breakdown",
+          "ar": "وَهُوَ مَسْرُورٌ",
+          "fr": "alors qu'il est content",
+          "parts": [
+            { "ar": "وَ", "fr": "le {ar|و} de l'état (« alors que »)" },
+            { "ar": "هُوَ", "fr": "il : c'est Zayd, le nom décrit" },
+            { "ar": "مَسْرُورٌ", "fr": "content" }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "{ar|هُوَ مَسْرُورٌ} est une phrase complète (sujet + prédicat). Le pronom {ar|هُوَ} reprend {ar|زَيْدٌ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l02.grammar-4#4",
+      "type": "spot",
+      "instruction": "Touche les mots de la phrase qui sert d'état.",
+      "words": ["جَاءَ", "زَيْدٌ", "وَهُوَ", "مَسْرُورٌ."],
+      "answers": [2, 3],
+      "fr": "Zayd est venu alors qu'il était content.",
+      "explain": "{ar|جَاءَ زَيْدٌ} est la phrase complète ; {ar|وَهُوَ مَسْرُورٌ} dit dans quel état il est venu."
+    },
+    {
+      "id": "medine-t3.l02.grammar-4#5",
+      "type": "sort",
+      "categories": [ { "fr": "un mot" }, { "fr": "une phrase" } ],
+      "cards": [
+        { "ar": "جَاءَ زَيْدٌ مَسْرُورًا.", "category": 0 },
+        { "ar": "جَاءَ زَيْدٌ وَهُوَ مَسْرُورٌ.", "category": 1 },
+        { "ar": "زَيْدٌ يَقْرَأُ قَائِمًا.", "category": 0 },
+        { "ar": "زَيْدٌ يَقْرَأُ وَهُوَ قَائِمٌ.", "category": 1 },
+        { "ar": "جَلَسَ حَامِدٌ حَزِينًا.", "category": 0 },
+        { "ar": "جَلَسَ حَامِدٌ وَهُوَ حَزِينٌ.", "category": 1 }
+      ],
+      "instruction": "L'état est un mot ou une phrase ?",
+      "explain": "Quand l'état est une phrase, il commence par {ar|وَ} suivi d'un pronom ({ar|وَهُوَ}) : c'est la phrase {ar|هُوَ حَزِينٌ}."
+    },
+    {
+      "id": "medine-t3.l02.grammar-4#6",
+      "type": "question",
+      "prompt": { "fr": "Quelle phrase contient un état qui est une phrase ?" },
+      "choices": [
+        { "ar": "زَيْدٌ يَقْرَأُ وَهُوَ قَائِمٌ." },
+        { "ar": "زَيْدٌ يَقْرَأُ قَائِمًا." },
+        { "ar": "زَيْدٌ يَقْرَأُ الْكِتَابَ." }
+      ],
+      "answer": 0,
+      "explain": "{ar|وَهُوَ قَائِمٌ} est une phrase. Dans {ar|يَقْرَأُ قَائِمًا}, l'état est un seul mot. {ar|يَقْرَأُ الْكِتَابَ} n'a pas d'état."
+    },
+    {
+      "id": "medine-t3.l02.grammar-4#7",
+      "type": "order",
+      "fr": "Zayd est venu alors qu'il était content.",
+      "answers": [["جَاءَ", "زَيْدٌ", "وَهُوَ", "مَسْرُورٌ"]],
+      "punctuation": ".",
+      "explain": "La phrase complète d'abord, puis l'état : {ar|وَهُوَ مَسْرُورٌ}."
+    },
+    {
+      "id": "medine-t3.l02.grammar-4#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd lit alors qu'il est debout.",
+      "answers": ["زَيْدٌ يَقْرَأُ وَهُوَ قَائِمٌ."],
+      "explain": "L'état-phrase est {ar|وَهُوَ قَائِمٌ} : {ar|وَ} + {ar|هُوَ} + le prédicat."
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "id": "medine-t3.l02.vocab-5",
+  "type": "vocabulary",
+  "title": "Des verbes (2)",
+  "icon": "pointing",
+  "screens": [
+    { "id": "medine-t3.l02.vocab-5#1", "type": "present", "item": "w:kafara" },
+    { "id": "medine-t3.l02.vocab-5#2", "type": "present", "item": "w:qariba" },
+    { "id": "medine-t3.l02.vocab-5#3", "type": "present", "item": "w:aqama" },
+    {
+      "id": "medine-t3.l02.vocab-5#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:aqama",
+      "distractors": ["w:hamala", "w:gharaba"]
+    },
+    { "id": "medine-t3.l02.vocab-5#5", "type": "present", "item": "w:afada" },
+    { "id": "medine-t3.l02.vocab-5#6", "type": "present", "item": "w:fadda" },
+    {
+      "id": "medine-t3.l02.vocab-5#7",
+      "type": "tip",
+      "title": "Six verbes : leurs quatre formes",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action", "Sens"],
+          "rows": [
+            ["{ar|كَفَرَ}", "{ar|يَكْفُرُ}", "{ar|اُكْفُرْ}", "{ar|كُفْرًا}", "mécroire"],
+            ["{ar|قَرِبَ}", "{ar|يَقْرَبُ}", "{ar|اِقْرَبْ}", "{ar|قُرْبًا}", "approcher"],
+            ["{ar|أَقَامَ}", "{ar|يُقِيمُ}", "{ar|أَقِمْ}", "{ar|إِقَامَةً}", "établir, accomplir (la prière)"],
+            ["{ar|نَطَقَ}", "{ar|يَنْطِقُ}", "{ar|اِنْطِقْ}", "{ar|نُطْقًا}", "prononcer (déjà vu)"],
+            ["{ar|أَفَادَ}", "{ar|يُفِيدُ}", "{ar|أَفِدْ}", "{ar|إِفَادَةً}", "servir, profiter"],
+            ["{ar|فَضَّ}", "{ar|يَفُضُّ}", "{ar|فُضَّ}", "{ar|فَضًّا}", "briser"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "La hamza de liaison de l'impératif prend la **damma** quand la lettre du milieu du présent a la damma ({ar|يَكْفُرُ} → {ar|اُكْفُرْ}), sinon la **kasra** ({ar|يَقْرَبُ} → {ar|اِقْرَبْ}, {ar|يَنْطِقُ} → {ar|اِنْطِقْ}). Les verbes qui commencent par {ar|أَ} au passé ({ar|أَقَامَ}, {ar|أَفَادَ}) gardent leur hamza : {ar|أَقِمْ}, {ar|أَفِدْ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l02.vocab-5#8",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:kafara", "w:qariba", "w:aqama", "w:afada"]
+    },
+    {
+      "id": "medine-t3.l02.vocab-5#9",
+      "type": "sort",
+      "categories": [ { "fr": "passé" }, { "fr": "présent" }, { "fr": "impératif" } ],
+      "cards": [
+        { "ar": "أَقَامَ", "category": 0 },
+        { "ar": "يُقِيمُ", "category": 1 },
+        { "ar": "أَقِمْ", "category": 2 },
+        { "ar": "أَفَادَ", "category": 0 },
+        { "ar": "يُفِيدُ", "category": 1 },
+        { "ar": "أَفِدْ", "category": 2 }
+      ],
+      "instruction": "Passé, présent ou impératif ?",
+      "explain": "Le passé est la forme de base. Le présent commence par {ar|يُ} ici. L'impératif se termine par un sukūn."
+    },
+    {
+      "id": "medine-t3.l02.vocab-5#10",
+      "type": "fill_gap",
+      "sentence": "لَا {0} النَّارَ.",
+      "fr": "N'approche pas du feu.",
+      "gaps": [ { "answers": ["تَقْرَبِ"] } ],
+      "options": ["تَقْرَبِ", "تَقْبَلِ", "تَكْتُبِ"],
+      "explain": "« Approcher » : {ar|قَرِبَ}, présent {ar|يَقْرَبُ}. Après {ar|لَا} de l'interdiction, {ar|تَقْرَبْ} prend une kasra devant {ar|الْ}."
+    },
+    {
+      "id": "medine-t3.l02.vocab-5#11",
+      "type": "fill_gap",
+      "sentence": "الْمُؤَذِّنُ {0} الصَّلَاةَ.",
+      "fr": "Le muezzin fait l'iqāma (le second appel à la prière).",
+      "gaps": [ { "answers": ["يُقِيمُ"] } ],
+      "options": ["يُقِيمُ", "يُفِيدُ", "يَقْرَبُ"],
+      "explain": "{ar|أَقَامَ الصَّلَاةَ} : « accomplir la prière » ; le muezzin {ar|يُقِيمُ} l'appel qui la précède."
+    },
+    {
+      "id": "medine-t3.l02.vocab-5#12",
+      "type": "order",
+      "fr": "La leçon m'a été utile.",
+      "answers": [["أَفَادَنِي", "الدَّرْسُ"], ["الدَّرْسُ", "أَفَادَنِي"]],
+      "punctuation": ".",
+      "explain": "{ar|أَفَادَنِي} : {ar|أَفَادَ} + {ar|نِي} (« moi »). Le sujet peut aussi venir en premier."
+    },
+    {
+      "id": "medine-t3.l02.vocab-5#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le soleil s'est couché.",
+      "answers": ["غَرَبَتِ الشَّمْسُ."],
+      "explain": "{ar|غَرَبَتِ} : {ar|غَرَبَ} + {ar|تِ} (le soleil est féminin)."
+    }
+  ]
+}

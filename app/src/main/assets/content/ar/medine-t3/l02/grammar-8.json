@@ -1,0 +1,120 @@
+{
+  "id": "medine-t3.l02.grammar-8",
+  "type": "grammar",
+  "title": "Quel {ar|و} ? Les trois sortes",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l02.grammar-8#1",
+      "type": "tip",
+      "title": "Trois {ar|و} à ne pas confondre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le même signe {ar|و} peut avoir trois rôles. Voici les trois exemples du professeur :"
+        },
+        {
+          "type": "table",
+          "header": ["Le {ar|و}", "Il sert à…", "Exemple", "Traduction"],
+          "rows": [
+            [
+              "{ar|وَاوُ الْحَالِ}",
+              "introduire un état : « alors que »",
+              "{ar|كَتَبَ زَيْدٌ وَهُوَ جَالِسٌ.}",
+              "Zayd a écrit alors qu'il était assis."
+            ],
+            ["{ar|وَاوُ الْعَطْفِ}", "relier : « et »", "{ar|كَتَبَ زَيْدٌ وَقَرَأَ.}", "Zayd a écrit et a lu."],
+            ["{ar|وَاوُ الْقَسَمِ}", "jurer : « par »", "{ar|وَاللَّهِ كَتَبَ زَيْدٌ.}", "Par Allah, Zayd a écrit."]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Après un serment, on met souvent {ar|لَقَدْ} devant un verbe au passé : {ar|وَاللَّهِ لَقَدْ كَتَبَ زَيْدٌ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l02.grammar-8#2",
+      "type": "tip",
+      "title": "Comment choisir ?",
+      "blocks": [
+        { "type": "paragraph", "text": "Pose-toi trois questions :" },
+        {
+          "type": "table",
+          "header": ["La question", "La réponse"],
+          "rows": [
+            ["Le {ar|وَ} est au début de la phrase, suivi du nom d'Allah ?", "serment ({ar|وَاوُ الْقَسَمِ})"],
+            [
+              "La phrase après le {ar|وَ} dit dans quel état est quelqu'un pendant l'action (« alors que ») ?",
+              "état ({ar|وَاوُ الْحَالِ})"
+            ],
+            [
+              "Le {ar|وَ} relie deux éléments de même sorte, ou une suite d'actions (« et ») ?",
+              "coordination ({ar|وَاوُ الْعَطْفِ})"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Si tu hésites entre l'état et la coordination, essaie de traduire : « alors que » = état ; « et » = coordination."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l02.grammar-8#3",
+      "type": "sort",
+      "categories": [ { "ar": "وَاوُ الْحَالِ" }, { "ar": "وَاوُ الْعَطْفِ" }, { "ar": "وَاوُ الْقَسَمِ" } ],
+      "cards": [
+        { "ar": "وَاللَّهِ مَا رَأَيْتُهُ.", "category": 2 },
+        { "ar": "جَاءَ زَيْدٌ وَهُوَ مَسْرُورٌ.", "category": 0 },
+        { "ar": "أَكَلْتُ وَشَرِبْتُ.", "category": 1 },
+        { "ar": "دَخَلْتُ الْمَسْجِدَ وَالْإِمَامُ يَخْطُبُ.", "category": 0 },
+        { "ar": "جَاءَ زَيْدٌ وَحَامِدٌ.", "category": 1 },
+        { "ar": "وَاللَّهِ مَا غِبْتُ قَطُّ.", "category": 2 }
+      ],
+      "instruction": "Quel {ar|و} ?",
+      "explain": "Serment : {ar|وَاللَّهِ}. État : {ar|وَ} + une phrase complète (« alors que »). Coordination : {ar|وَ} qui relie deux éléments."
+    },
+    {
+      "id": "medine-t3.l02.grammar-8#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|جَاءَ زَيْدٌ وَهُوَ مَسْرُورٌ}, de quelle sorte est le {ar|وَ} ?" },
+      "choices": [ { "ar": "وَاوُ الْحَالِ" }, { "ar": "وَاوُ الْعَطْفِ" }, { "ar": "وَاوُ الْقَسَمِ" } ],
+      "answer": 0,
+      "explain": "{ar|وَهُوَ مَسْرُورٌ} est une phrase qui dit dans quel état Zayd est venu : c'est {ar|وَاوُ الْحَالِ}."
+    },
+    {
+      "id": "medine-t3.l02.grammar-8#5",
+      "type": "spot",
+      "instruction": "Touche le mot qui commence par le {ar|و} de l'état.",
+      "words": ["خَرَجَ", "زَيْدٌ", "وَهُوَ", "مَسْرُورٌ", "وَذَهَبَ", "إِلَى", "الْمَسْجِدِ."],
+      "answers": [2],
+      "fr": "Zayd est sorti alors qu'il était content, et il est allé à la mosquée.",
+      "explain": "{ar|وَهُوَ مَسْرُورٌ} est l'état. {ar|وَذَهَبَ} relie deux actions : c'est la coordination."
+    },
+    {
+      "id": "medine-t3.l02.grammar-8#6",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|أَكَلْتُ وَشَرِبْتُ}, le {ar|وَ} est un {ar|وَاوُ الْحَالِ}." },
+      "answer": false,
+      "explain": "Il relie deux verbes (« j'ai mangé et j'ai bu ») : c'est {ar|وَاوُ الْعَطْفِ}."
+    },
+    {
+      "id": "medine-t3.l02.grammar-8#7",
+      "type": "order",
+      "fr": "Zayd a écrit alors qu'il était assis.",
+      "answers": [["كَتَبَ", "زَيْدٌ", "وَهُوَ", "جَالِسٌ"]],
+      "punctuation": "."
+    },
+    {
+      "id": "medine-t3.l02.grammar-8#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd a écrit et a lu.",
+      "answers": ["كَتَبَ زَيْدٌ وَقَرَأَ."],
+      "explain": "Pas de pronom, pas de phrase nouvelle : {ar|وَ} relie les deux verbes."
+    }
+  ]
+}

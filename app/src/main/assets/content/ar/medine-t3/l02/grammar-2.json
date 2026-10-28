@@ -1,0 +1,133 @@
+{
+  "id": "medine-t3.l02.grammar-2",
+  "type": "grammar",
+  "title": "Les deux conditions de l'état",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l02.grammar-2#1",
+      "type": "tip",
+      "title": "Condition 1 : le nom décrit est défini",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur pose deux conditions. La première : **la personne ou la chose que l'on décrit doit être définie**."
+        },
+        {
+          "type": "table",
+          "header": ["Ce qu'on décrit", "Exemple"],
+          "rows": [
+            ["un nom propre", "{ar|جَاءَ زَيْدٌ مَسْرُورًا.}"],
+            ["un nom avec {ar|الْ}", "{ar|جَاءَ الْمُدَرِّسُ مَسْرُورًا.}"],
+            ["un pronom", "{ar|أَنَا أَقْرَأُ قَائِمًا.}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans {ar|أَنَا أَقْرَأُ قَائِمًا} (« je lis debout »), celui qui est décrit est {ar|أَنَا} : un pronom est défini."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l02.grammar-2#2",
+      "type": "tip",
+      "title": "Et si le nom est indéfini ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Si le nom est indéfini ({ar|رَجُلٌ}), le mot qui le suit n'est plus un état : c'est un simple adjectif. Il prend le **même cas** que le nom (ici le nominatif), alors que l'état est à l'accusatif."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "جَاءَ زَيْدٌ مَسْرُورًا", "fr": "Zayd est venu content" },
+              "to": { "ar": "جَاءَ رَجُلٌ مَسْرُورٌ", "fr": "Un homme content est venu" },
+              "label": "état → adjectif"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Il existe de rares exceptions, que le cours ne traite pas : retiens la règle du professeur. Le nom décrit est défini."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l02.grammar-2#3",
+      "type": "tip",
+      "title": "Condition 2 : une phrase complète",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La deuxième condition : l'état **s'ajoute à une phrase déjà complète**. Ses deux piliers sont là sans lui."
+        },
+        {
+          "type": "table",
+          "header": ["Phrase complète", "Ses deux piliers", "Avec l'état"],
+          "rows": [
+            ["{ar|جَاءَ زَيْدٌ}", "le verbe + le sujet", "{ar|جَاءَ زَيْدٌ مَسْرُورًا}"],
+            ["{ar|زَيْدٌ يَقْرَأُ}", "le sujet + le prédicat", "{ar|زَيْدٌ يَقْرَأُ قَائِمًا}"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "L'état est donc un complément : si tu l'enlèves, la phrase reste complète."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l02.grammar-2#4",
+      "type": "question",
+      "prompt": { "fr": "Dans quelle phrase y a-t-il un état ?" },
+      "choices": [
+        { "ar": "جَاءَ زَيْدٌ مَسْرُورًا." },
+        { "ar": "جَاءَ رَجُلٌ مَسْرُورٌ." },
+        { "ar": "الْمُدَرِّسُ مَسْرُورٌ." }
+      ],
+      "answer": 0,
+      "explain": "Dans {ar|جَاءَ رَجُلٌ مَسْرُورٌ}, {ar|رَجُلٌ} est indéfini : {ar|مَسْرُورٌ} est un adjectif. Dans {ar|الْمُدَرِّسُ مَسْرُورٌ}, {ar|مَسْرُورٌ} est le prédicat : sans lui, la phrase ne serait pas complète."
+    },
+    {
+      "id": "medine-t3.l02.grammar-2#5",
+      "type": "sort",
+      "categories": [ { "fr": "avec un état" }, { "fr": "sans état" } ],
+      "cards": [
+        { "ar": "جَاءَ الطَّالِبُ مَسْرُورًا.", "category": 0 },
+        { "ar": "الطَّالِبُ مَسْرُورٌ.", "category": 1 },
+        { "ar": "جَاءَ طَالِبٌ مَسْرُورٌ.", "category": 1 },
+        { "ar": "جَلَسَ الْمُدَرِّسُ حَزِينًا.", "category": 0 },
+        { "ar": "الْمُدَرِّسُ يَشْرَبُ الْمَاءَ.", "category": 1 },
+        { "ar": "أَنَا أَقْرَأُ جَالِسًا.", "category": 0 }
+      ],
+      "instruction": "Avec un état, ou sans état ?",
+      "explain": "L'état est à l'accusatif et décrit un nom défini : {ar|مَسْرُورًا}, {ar|حَزِينًا}, {ar|جَالِسًا}. {ar|جَاءَ طَالِبٌ مَسْرُورٌ} : le nom est indéfini."
+    },
+    {
+      "id": "medine-t3.l02.grammar-2#6",
+      "type": "fill_gap",
+      "sentence": "جَاءَ الْمُدَرِّسُ {0}.",
+      "fr": "Le professeur est venu content.",
+      "gaps": [ { "answers": ["مَسْرُورًا"] } ],
+      "options": ["مَسْرُورًا", "مَسْرُورٌ"],
+      "explain": "Le professeur est défini : le mot qui dit comment il est venu est un état, à l'accusatif ({ar|مَسْرُورًا})."
+    },
+    {
+      "id": "medine-t3.l02.grammar-2#7",
+      "type": "order",
+      "fr": "Le professeur est venu content.",
+      "answers": [["جَاءَ", "الْمُدَرِّسُ", "مَسْرُورًا"]],
+      "punctuation": "."
+    },
+    {
+      "id": "medine-t3.l02.grammar-2#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je lis debout.",
+      "answers": ["أَنَا أَقْرَأُ قَائِمًا.", "أَقْرَأُ قَائِمًا."],
+      "explain": "{ar|أَنَا} peut se dire ou se taire : le pronom est défini, l'état {ar|قَائِمًا} est à l'accusatif."
+    }
+  ]
+}

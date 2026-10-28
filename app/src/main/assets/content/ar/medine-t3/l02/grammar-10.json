@@ -1,0 +1,116 @@
+{
+  "id": "medine-t3.l02.grammar-10",
+  "type": "grammar",
+  "title": "Le pluriel {ar|مَعَانٍ} et le diminutif",
+  "icon": "books",
+  "screens": [
+    {
+      "id": "medine-t3.l02.grammar-10#1",
+      "type": "tip",
+      "title": "Le pluriel {ar|مَعَانٍ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans le texte, le professeur dit {ar|تَأْتِي الْوَاوُ لِمَعَانٍ كَثِيرَةٍ} : « la lettre {ar|و} a de nombreux sens ». {ar|مَعَانٍ} est le pluriel de {ar|مَعْنًى} (« un sens »)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ce pluriel est de la forme {ar|مَفَاعِلُ}, un diptote (comme {ar|مَسَاجِدُ}), mais il se termine par un {ar|ي}. Comme le nom manqūṣ {ar|قَاضٍ} (chapitre 1), il perd ce {ar|ي} au nominatif et au génitif indéfinis, et il prend alors un tanwin kasra. À l'accusatif, le {ar|ي} revient, avec la fatha et sans tanwin."
+        },
+        {
+          "type": "table",
+          "header": ["Le cas", "Sans article", "Avec {ar|الْ}"],
+          "rows": [
+            ["nominatif", "{ar|مَعَانٍ}", "{ar|الْمَعَانِي}"],
+            ["génitif", "{ar|لِمَعَانٍ كَثِيرَةٍ}", "{ar|لِلْمَعَانِي}"],
+            ["accusatif", "{ar|مَعَانِيَ}", "{ar|الْمَعَانِيَ}"]
+          ]
+        }
+      ]
+    },
+    { "id": "medine-t3.l02.grammar-10#2", "type": "present", "item": "w:mabna" },
+    { "id": "medine-t3.l02.grammar-10#3", "type": "present", "item": "w:maqha" },
+    {
+      "id": "medine-t3.l02.grammar-10#4",
+      "type": "match",
+      "mode": "sing-plur",
+      "items": ["w:maana", "w:mabna", "w:maqha"]
+    },
+    {
+      "id": "medine-t3.l02.grammar-10#5",
+      "type": "sort",
+      "categories": [ { "fr": "nominatif ou génitif" }, { "fr": "accusatif" } ],
+      "cards": [
+        { "ar": "مَعَانٍ", "category": 0 },
+        { "ar": "مَبَانٍ", "category": 0 },
+        { "ar": "مَقَاهٍ", "category": 0 },
+        { "ar": "مَعَانِيَ", "category": 1 },
+        { "ar": "مَبَانِيَ", "category": 1 },
+        { "ar": "مَقَاهِيَ", "category": 1 }
+      ],
+      "instruction": "Quel cas ? (sans article)",
+      "explain": "Au nominatif et au génitif indéfinis, le {ar|ي} tombe : tanwin kasra ({ar|مَبَانٍ}). À l'accusatif, il revient : {ar|مَبَانِيَ}."
+    },
+    {
+      "id": "medine-t3.l02.grammar-10#6",
+      "type": "fill_gap",
+      "sentence": "هٰذِهِ {0} كَبِيرَةٌ.",
+      "fr": "Ce sont de grands bâtiments.",
+      "gaps": [ { "answers": ["مَبَانٍ"] } ],
+      "options": ["مَبَانٍ", "مَبَانِيَ", "مَبْنًى"],
+      "explain": "{ar|مَبَانٍ} est ici le prédicat de {ar|هٰذِهِ} : nominatif indéfini, donc tanwin kasra. Le pluriel d'une chose se construit avec un adjectif au féminin singulier : {ar|كَبِيرَةٌ}."
+    },
+    {
+      "id": "medine-t3.l02.grammar-10#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "des cafés",
+      "answers": ["مَقَاهٍ"],
+      "explain": "Le pluriel de {ar|مَقْهًى} est {ar|مَقَاهٍ} (nominatif ou génitif indéfini)."
+    },
+    { "id": "medine-t3.l02.grammar-10#8", "type": "present", "item": "w:tasghir" },
+    {
+      "id": "medine-t3.l02.grammar-10#9",
+      "type": "tip",
+      "title": "Le diminutif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans le texte, le professeur appelle un étudiant {ar|عُبَيْدَ اللَّهِ}. Son prénom est un **diminutif**. Le diminutif ({ar|التَّصْغِيرُ}) se fait sur le modèle {ar|فُعَيْلٌ} : il rend le nom « petit »."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "عَبْدٌ", "fr": "un serviteur" },
+              "to": { "ar": "عُبَيْدٌ", "fr": "un petit serviteur" },
+              "label": "le diminutif"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le prénom {ar|عُبَيْدُ اللَّهِ} est le diminutif de {ar|عَبْدُ اللَّهِ}. Quand on appelle quelqu'un, le nom annexé est à l'accusatif : {ar|يَا عُبَيْدَ اللَّهِ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l02.grammar-10#10",
+      "type": "question",
+      "prompt": { "fr": "Comment s'appelle la forme {ar|عُبَيْدٌ} par rapport à {ar|عَبْدٌ} ?" },
+      "choices": [ { "fr": "Le diminutif" }, { "fr": "Le duel" }, { "fr": "Le pluriel brisé" } ],
+      "answer": 0,
+      "explain": "{ar|عُبَيْدٌ} est le diminutif ({ar|التَّصْغِيرُ}) de {ar|عَبْدٌ}."
+    },
+    {
+      "id": "medine-t3.l02.grammar-10#11",
+      "type": "fill_gap",
+      "sentence": "عُبَيْدٌ تَصْغِيرُ {0}.",
+      "fr": "{ar|عُبَيْدٌ} est le diminutif de {ar|عَبْدٌ}.",
+      "gaps": [ { "answers": ["عَبْدٍ"] } ],
+      "options": ["عَبْدٍ", "بَيْتٍ", "كِتَابٍ"],
+      "explain": "{ar|عَبْدٌ} → {ar|عُبَيْدٌ}. Le mot {ar|تَصْغِيرُ} est annexé : {ar|عَبْدٍ} est au génitif."
+    }
+  ]
+}

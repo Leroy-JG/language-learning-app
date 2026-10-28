@@ -1,0 +1,78 @@
+{
+  "id": "medine-t3.l02.vocab-4",
+  "type": "vocabulary",
+  "title": "Des verbes (1)",
+  "icon": "pointing",
+  "screens": [
+    { "id": "medine-t3.l02.vocab-4#1", "type": "present", "item": "w:qabila" },
+    { "id": "medine-t3.l02.vocab-4#2", "type": "present", "item": "w:taqabbala" },
+    { "id": "medine-t3.l02.vocab-4#3", "type": "present", "item": "w:hamala" },
+    {
+      "id": "medine-t3.l02.vocab-4#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:hamala",
+      "distractors": ["w:nazala", "w:akala"]
+    },
+    { "id": "medine-t3.l02.vocab-4#5", "type": "present", "item": "w:gharaba" },
+    {
+      "id": "medine-t3.l02.vocab-4#6",
+      "type": "tip",
+      "title": "Six verbes : leurs quatre formes",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action", "Sens"],
+          "rows": [
+            ["{ar|قَبِلَ}", "{ar|يَقْبَلُ}", "{ar|اِقْبَلْ}", "{ar|قَبُولًا}", "accepter"],
+            ["{ar|حَمَلَ}", "{ar|يَحْمِلُ}", "{ar|اِحْمِلْ}", "{ar|حَمْلًا}", "porter"],
+            ["{ar|تَقَبَّلَ}", "{ar|يَتَقَبَّلُ}", "{ar|تَقَبَّلْ}", "{ar|تَقَبُّلًا}", "agréer, accepter"],
+            ["{ar|خَطَبَ}", "{ar|يَخْطُبُ}", "{ar|اُخْطُبْ}", "{ar|خُطْبَةً}", "prononcer un sermon (déjà vu)"],
+            ["{ar|ذَكَرَ}", "{ar|يَذْكُرُ}", "{ar|اُذْكُرْ}", "{ar|ذِكْرًا}", "mentionner, se rappeler (déjà vu)"],
+            ["{ar|غَرَبَ}", "{ar|يَغْرُبُ}", "{ar|اُغْرُبْ}", "{ar|غُرُوبًا}", "se coucher (le soleil)"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l02.vocab-4#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:hamala", "w:gharaba", "w:khataba", "w:dhakara"]
+    },
+    {
+      "id": "medine-t3.l02.vocab-4#8",
+      "type": "fill_gap",
+      "sentence": "{0} حَمْزَةُ كُتُبَهُ.",
+      "fr": "Ḥamza a porté ses livres.",
+      "gaps": [ { "answers": ["حَمَلَ"] } ],
+      "options": ["حَمَلَ", "غَرَبَ", "قَبِلَ"],
+      "explain": "« Porter » : {ar|حَمَلَ}. {ar|غَرَبَ} se dit du soleil, et {ar|قَبِلَ} veut dire « accepter »."
+    },
+    {
+      "id": "medine-t3.l02.vocab-4#9",
+      "type": "fill_gap",
+      "sentence": "{0} الشَّمْسُ.",
+      "fr": "Le soleil s'est couché.",
+      "gaps": [ { "answers": ["غَرَبَتِ"] } ],
+      "options": ["غَرَبَتِ", "طَلَعَتِ", "حَمَلَتِ"],
+      "explain": "« Se coucher » : {ar|غَرَبَ}, avec {ar|تِ} pour le féminin ({ar|الشَّمْسُ} est féminin). {ar|طَلَعَتِ} voudrait dire « s'est levé »."
+    },
+    {
+      "id": "medine-t3.l02.vocab-4#10",
+      "type": "true_false",
+      "statement": { "fr": "{ar|تَقَبَّلَ} et {ar|قَبِلَ} veulent tous deux dire « accepter »." },
+      "answer": true,
+      "explain": "Les deux ont le même sens de base. On entend {ar|تَقَبَّلَ} dans {ar|تَقَبَّلَ اللَّهُ عُمْرَتَكُمْ}."
+    },
+    {
+      "id": "medine-t3.l02.vocab-4#11",
+      "type": "order",
+      "fr": "Qu'Allah accepte votre ʿumra.",
+      "answers": [["تَقَبَّلَ", "اللَّهُ", "عُمْرَتَكُمْ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le sujet ({ar|اللَّهُ}), puis l'objet avec {ar|كُمْ} (« votre »)."
+    },
+    { "id": "medine-t3.l02.vocab-4#12", "type": "typing", "ask": "fr", "item": "w:hamala" }
+  ]
+}
