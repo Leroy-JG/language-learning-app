@@ -26,10 +26,17 @@
         { "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ وَعَلَامَةُ جَرِّهِ الْيَاءُ" }
       ],
       "answer": 0,
-      "explain": "{ar|مَكَّةَ} est le second terme de l'annexion : génitif. Un nom propre féminin n'a pas de tanwin : sa marque est la fatha."
+      "explain": "{ar|مَكَّةَ} est le second terme de l'annexion : génitif. Un nom propre féminin terminé par {ar|ة} (comme {ar|مَكَّةُ}) n'a pas de tanwin : sa marque est la fatha."
     },
     {
       "id": "medine-t3.l01.practice-5#3",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|أَعْرِفُ قَاضِيَ مَكَّةَ}, la fatha de {ar|قَاضِيَ} est sous-entendue." },
+      "answer": false,
+      "explain": "Non : un nom manqūṣ montre sa fatha à l'accusatif."
+    },
+    {
+      "id": "medine-t3.l01.practice-5#4",
       "type": "question",
       "prompt": { "fr": "{ar|خَرَجَ الْجَرْحَى مِنَ الْمُسْتَشْفَى.} Quelle est l'analyse de {ar|الْجَرْحَى} ?" },
       "choices": [
@@ -41,19 +48,28 @@
       "explain": "« Les blessés sont sortis de l'hôpital. » {ar|الْجَرْحَى} est le sujet : nominatif. Il se termine par un alif long (nom maqṣūr) : la damma est sous-entendue."
     },
     {
-      "id": "medine-t3.l01.practice-5#4",
+      "id": "medine-t3.l01.practice-5#5",
       "type": "question",
       "prompt": { "fr": "{ar|خَرَجَ الْجَرْحَى مِنَ الْمُسْتَشْفَى.} Quelle est l'analyse de {ar|الْمُسْتَشْفَى} ?" },
       "choices": [
-        { "ar": "اسْمٌ مَجْرُورٌ بِمِنْ وَعَلَامَةُ جَرِّهِ الْكَسْرَةُ الْمُقَدَّرَةُ" },
-        { "ar": "اسْمٌ مَجْرُورٌ بِمِنْ وَعَلَامَةُ جَرِّهِ الْكَسْرَةُ الظَّاهِرَةُ" },
-        { "ar": "اسْمٌ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الْمُقَدَّرَةُ" }
+        { "ar": "اِسْمٌ مَجْرُورٌ بِمِنْ وَعَلَامَةُ جَرِّهِ الْكَسْرَةُ الْمُقَدَّرَةُ" },
+        { "ar": "اِسْمٌ مَجْرُورٌ بِمِنْ وَعَلَامَةُ جَرِّهِ الْكَسْرَةُ الظَّاهِرَةُ" },
+        { "ar": "اِسْمٌ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الْمُقَدَّرَةُ" }
       ],
       "answer": 0,
       "explain": "Après la préposition {ar|مِنْ}, le nom est au génitif. {ar|الْمُسْتَشْفَى} est un nom maqṣūr : la kasra est sous-entendue."
     },
     {
-      "id": "medine-t3.l01.practice-5#5",
+      "id": "medine-t3.l01.practice-5#6",
+      "type": "fill_gap",
+      "sentence": "الْجَرْحَى فَاعِلٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ {0}.",
+      "fr": "La damma de {ar|الْجَرْحَى} est sous-entendue.",
+      "gaps": [ { "answers": ["الْمُقَدَّرَةُ"] } ],
+      "options": ["الْمُقَدَّرَةُ", "الظَّاهِرَةُ"],
+      "explain": "{ar|الْجَرْحَى} se termine par un alif long : la damma est sous-entendue."
+    },
+    {
+      "id": "medine-t3.l01.practice-5#7",
       "type": "question",
       "prompt": { "fr": "{ar|أَخَذَ صَدِيقِي كِتَابِي مِنْ حَقِيبَتِي.} Quelle est l'analyse de {ar|صَدِيقِي} ?" },
       "choices": [
@@ -65,7 +81,7 @@
       "explain": "« Mon ami a pris mon livre de mon sac. » {ar|صَدِيقِي} est le sujet : nominatif. Avec le {ar|ي} de « mon », la damma est sous-entendue."
     },
     {
-      "id": "medine-t3.l01.practice-5#6",
+      "id": "medine-t3.l01.practice-5#8",
       "type": "question",
       "prompt": { "fr": "{ar|أَخَذَ صَدِيقِي كِتَابِي مِنْ حَقِيبَتِي.} Quelle est l'analyse de {ar|كِتَابِي} ?" },
       "choices": [
@@ -77,31 +93,49 @@
       "explain": "{ar|كِتَابِي} est l'objet de {ar|أَخَذَ} : accusatif. Avec le {ar|ي} de « mon », la fatha est sous-entendue."
     },
     {
-      "id": "medine-t3.l01.practice-5#7",
-      "type": "question",
-      "prompt": { "fr": "{ar|اشْتَرَيْتُ هٰذَا بِخَمْسَةَ عَشَرَ رِيَالًا.} Quelle est l'analyse de {ar|هٰذَا} ?" },
-      "choices": [
-        { "ar": "اسْمُ إِشَارَةٍ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ" },
-        { "ar": "اسْمُ إِشَارَةٍ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ فَاعِلٌ" },
-        { "ar": "اسْمُ إِشَارَةٍ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ" }
-      ],
-      "answer": 0,
-      "explain": "« J'ai acheté cela pour quinze riyals. » {ar|هٰذَا} est invariable : il n'a pas de marque, on donne sa place. C'est l'objet de {ar|اشْتَرَيْتُ} : à la place de l'accusatif."
+      "id": "medine-t3.l01.practice-5#9",
+      "type": "spot",
+      "instruction": "Touche les noms annexés au {ar|ي} de « mon ».",
+      "words": ["أَخَذَ", "صَدِيقِي", "كِتَابِي", "مِنْ", "حَقِيبَتِي."],
+      "answers": [1, 2, 4],
+      "fr": "Mon ami a pris mon livre de mon sac.",
+      "explain": "{ar|صَدِيقِي}, {ar|كِتَابِي} et {ar|حَقِيبَتِي} se terminent par le {ar|ي} de « mon »."
     },
     {
-      "id": "medine-t3.l01.practice-5#8",
+      "id": "medine-t3.l01.practice-5#10",
       "type": "question",
-      "prompt": { "fr": "{ar|اشْتَرَيْتُ هٰذَا بِخَمْسَةَ عَشَرَ رِيَالًا.} Quelle est l'analyse de {ar|خَمْسَةَ عَشَرَ} ?" },
+      "prompt": { "fr": "{ar|اِشْتَرَيْتُ هٰذَا بِخَمْسَةَ عَشَرَ رِيَالًا.} Quelle est l'analyse de {ar|هٰذَا} ?" },
       "choices": [
-        { "ar": "اسْمٌ مَبْنِيٌّ عَلَى فَتْحِ الْجُزْأَيْنِ فِي مَحَلِّ جَرٍّ" },
-        { "ar": "اسْمٌ مَجْرُورٌ وَعَلَامَةُ جَرِّهِ الْكَسْرَةُ" },
-        { "ar": "اسْمٌ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ" }
+        { "ar": "اِسْمُ إِشَارَةٍ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ" },
+        { "ar": "اِسْمُ إِشَارَةٍ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ فَاعِلٌ" },
+        { "ar": "اِسْمُ إِشَارَةٍ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ" }
+      ],
+      "answer": 0,
+      "explain": "« J'ai acheté cela pour quinze riyals. » {ar|هٰذَا} est invariable : il n'a pas de marque, on donne sa place. C'est l'objet de {ar|اِشْتَرَيْتُ} : à la place de l'accusatif."
+    },
+    {
+      "id": "medine-t3.l01.practice-5#11",
+      "type": "question",
+      "prompt": { "fr": "{ar|اِشْتَرَيْتُ هٰذَا بِخَمْسَةَ عَشَرَ رِيَالًا.} Quelle est l'analyse de {ar|خَمْسَةَ عَشَرَ} ?" },
+      "choices": [
+        { "ar": "اِسْمٌ مَبْنِيٌّ عَلَى فَتْحِ الْجُزْأَيْنِ فِي مَحَلِّ جَرٍّ" },
+        { "ar": "اِسْمٌ مَجْرُورٌ وَعَلَامَةُ جَرِّهِ الْكَسْرَةُ" },
+        { "ar": "اِسْمٌ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ" }
       ],
       "answer": 0,
       "explain": "Après la préposition {ar|بِ}, le nom est au génitif. Mais un nombre composé est invariable : ses deux parties ({ar|الْجُزْأَيْنِ}) gardent la fatha, et on dit qu'il est à la place du génitif."
     },
     {
-      "id": "medine-t3.l01.practice-5#9",
+      "id": "medine-t3.l01.practice-5#12",
+      "type": "true_false",
+      "statement": {
+        "fr": "Dans {ar|اِشْتَرَيْتُ هٰذَا بِخَمْسَةَ عَشَرَ رِيَالًا}, le nombre {ar|خَمْسَةَ عَشَرَ} prend une kasra, car il suit la préposition {ar|بِ}."
+      },
+      "answer": false,
+      "explain": "Non : un nombre composé est invariable. Il garde sa fatha et on dit qu'il est à la place du génitif."
+    },
+    {
+      "id": "medine-t3.l01.practice-5#13",
       "type": "question",
       "prompt": { "fr": "{ar|أَنَا مُحَامٍ.} Quelle est l'analyse de {ar|مُحَامٍ} ?" },
       "choices": [
@@ -113,9 +147,9 @@
       "explain": "« Je suis avocat. » {ar|مُحَامٍ} est le prédicat : nominatif. C'est un nom manqūṣ indéfini : son {ar|ي} est tombé, et la damma est sous-entendue sur lui."
     },
     {
-      "id": "medine-t3.l01.practice-5#10",
+      "id": "medine-t3.l01.practice-5#14",
       "type": "typing",
-      "ask": "fr",
+      "ask": "audio",
       "fr": "Les blessés sont sortis de l'hôpital.",
       "answers": ["خَرَجَ الْجَرْحَى مِنَ الْمُسْتَشْفَى."]
     }

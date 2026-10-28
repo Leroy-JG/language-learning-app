@@ -55,24 +55,31 @@
     { "id": "medine-t3.l01.grammar-2#3", "type": "present", "item": "w:bina" },
     {
       "id": "medine-t3.l01.grammar-2#4",
+      "type": "true_false",
+      "statement": { "fr": "Un mot invariable n'a aucun rôle dans la phrase." },
+      "answer": false,
+      "explain": "Il a bien un rôle (sujet, objet…), mais sa terminaison ne le montre pas."
+    },
+    {
+      "id": "medine-t3.l01.grammar-2#5",
       "type": "tip",
       "title": "Quatre façons d'être invariable",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Un mot invariable garde toujours la même fin. Le professeur la nomme : « sur le sukūn », « sur la fatha », « sur la kasra » ou « sur la damma »."
+          "text": "La fin d'un mot invariable ne change pas à cause de l'agent. Le professeur la nomme : « sur le sukūn », « sur la fatha », « sur la kasra » ou « sur la damma »."
         },
         {
           "type": "table",
           "header": ["Sa fin", "Exemple", "L'analyse du professeur"],
           "rows": [
             ["le sukūn ({ar|السُّكُونُ})", "{ar|فِي}", "{ar|فِي حَرْفٌ مَبْنِيٌّ عَلَى السُّكُونِ}"],
-            ["le sukūn", "{ar|هٰذَا}", "{ar|هٰذَا اسْمُ إِشَارَةٍ مَبْنِيٌّ عَلَى السُّكُونِ}"],
+            ["le sukūn", "{ar|هٰذَا}", "{ar|هٰذَا اِسْمُ إِشَارَةٍ مَبْنِيٌّ عَلَى السُّكُونِ}"],
             ["la fatha ({ar|الْفَتْحُ})", "{ar|ضَرَبَ}", "{ar|ضَرَبَ فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ}"],
             [
               "la kasra ({ar|الْكَسْرُ})",
               "{ar|هٰؤُلَاءِ}",
-              "{ar|هٰؤُلَاءِ اسْمُ إِشَارَةٍ مَبْنِيٌّ عَلَى الْكَسْرِ}"
+              "{ar|هٰؤُلَاءِ اِسْمُ إِشَارَةٍ مَبْنِيٌّ عَلَى الْكَسْرِ}"
             ],
             ["la damma ({ar|الضَّمُّ})", "{ar|نَحْنُ}", "{ar|نَحْنُ ضَمِيرٌ مُنْفَصِلٌ مَبْنِيٌّ عَلَى الضَّمِّ}"]
           ]
@@ -89,7 +96,7 @@
       ]
     },
     {
-      "id": "medine-t3.l01.grammar-2#5",
+      "id": "medine-t3.l01.grammar-2#6",
       "type": "question",
       "prompt": { "fr": "Sur quelle marque le verbe {ar|ضَرَبَ} est-il invariable ?" },
       "choices": [ { "fr": "La fatha" }, { "fr": "Le sukūn" }, { "fr": "La kasra" }, { "fr": "La damma" } ],
@@ -97,7 +104,7 @@
       "explain": "{ar|ضَرَبَ} se termine par une fatha : {ar|ضَرَبَ فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ}."
     },
     {
-      "id": "medine-t3.l01.grammar-2#6",
+      "id": "medine-t3.l01.grammar-2#7",
       "type": "sort",
       "categories": [ { "fr": "variable ({ar|مُعْرَبٌ})" }, { "fr": "invariable ({ar|مَبْنِيٌّ})" } ],
       "cards": [
@@ -114,7 +121,7 @@
       "explain": "Sont invariables : la particule {ar|فِي}, le verbe au passé {ar|جَلَسَ}, le pronom {ar|نَحْنُ} et le démonstratif {ar|هٰؤُلَاءِ}. {ar|كِتَابٌ}, {ar|الْمُدَرِّسُ} et {ar|طَالِبٌ} sont des noms variables, et {ar|يَكْتُبُ} est un présent variable."
     },
     {
-      "id": "medine-t3.l01.grammar-2#7",
+      "id": "medine-t3.l01.grammar-2#8",
       "type": "spot",
       "instruction": "Touche les mots invariables.",
       "words": ["جَاءَ", "هٰؤُلَاءِ", "الطُّلَّابُ."],
@@ -123,20 +130,13 @@
       "explain": "{ar|جَاءَ} (un verbe au passé) et {ar|هٰؤُلَاءِ} (un démonstratif) sont invariables. {ar|الطُّلَّابُ} est un nom variable."
     },
     {
-      "id": "medine-t3.l01.grammar-2#8",
-      "type": "true_false",
-      "statement": { "fr": "Un mot invariable n'a aucun rôle dans la phrase." },
-      "answer": false,
-      "explain": "Il a bien un rôle (sujet, objet…), mais sa terminaison ne le montre pas."
-    },
-    {
       "id": "medine-t3.l01.grammar-2#9",
       "type": "fill_gap",
       "sentence": "ضَرَبَ فِعْلٌ مَاضٍ {0} عَلَى الْفَتْحِ.",
       "fr": "{ar|ضَرَبَ} est un verbe au passé, invariable sur la fatha.",
       "gaps": [ { "answers": ["مَبْنِيٌّ"] } ],
       "options": ["مَبْنِيٌّ", "مُعْرَبٌ"],
-      "explain": "Un verbe au passé ne change jamais de terminaison : il est {ar|مَبْنِيٌّ}."
+      "explain": "La fin d'un verbe au passé ne change pas à cause de l'agent (elle ne dépend que du sujet : {ar|ضَرَبَ}, {ar|ضَرَبُوا}, {ar|ضَرَبْتُ}) : il est {ar|مَبْنِيٌّ}."
     },
     {
       "id": "medine-t3.l01.grammar-2#10",

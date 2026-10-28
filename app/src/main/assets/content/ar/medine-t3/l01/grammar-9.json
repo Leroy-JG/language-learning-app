@@ -28,10 +28,22 @@
     { "id": "medine-t3.l01.grammar-9#2", "type": "present", "item": "w:mudaf-ya" },
     {
       "id": "medine-t3.l01.grammar-9#3",
+      "type": "spot",
+      "instruction": "Touche le nom annexé au {ar|ي} de « mon ».",
+      "words": ["كِتَابِي", "جَدِيدٌ."],
+      "answers": [0],
+      "fr": "Mon livre est neuf.",
+      "explain": "{ar|كِتَابِي} se termine par le {ar|ي} de « mon »."
+    },
+    {
+      "id": "medine-t3.l01.grammar-9#4",
       "type": "tip",
       "title": "Les trois marques sont sous-entendues",
       "blocks": [
-        { "type": "paragraph", "text": "Le professeur prend une phrase avec trois noms de ce genre :" },
+        {
+          "type": "paragraph",
+          "text": "Pour un nom ordinaire, les trois marques sont sous-entendues. Le professeur prend une phrase avec trois noms de ce genre :"
+        },
         {
           "type": "example",
           "ar": "دَعَا جَدِّي أُسْتَاذِي مَعَ زُمَلَائِي.",
@@ -57,13 +69,18 @@
         },
         {
           "type": "note",
+          "tone": "info",
+          "text": "Dans {ar|مَعَ زُمَلَائِي}, le mot {ar|مَعَ} est lui-même un nom (un adverbe) annexé : {ar|زُمَلَائِي} en est le second terme, donc au génitif."
+        },
+        {
+          "type": "note",
           "tone": "memo",
           "text": "Pourquoi ne voit-on pas la marque ? Parce que la lettre finale du nom porte déjà la kasra qu'exige le {ar|ي} de « mon » : la place est occupée."
         }
       ]
     },
     {
-      "id": "medine-t3.l01.grammar-9#4",
+      "id": "medine-t3.l01.grammar-9#5",
       "type": "tip",
       "title": "Toujours la même fin",
       "blocks": [
@@ -88,7 +105,7 @@
       ]
     },
     {
-      "id": "medine-t3.l01.grammar-9#5",
+      "id": "medine-t3.l01.grammar-9#6",
       "type": "sort",
       "categories": [ { "fr": "nominatif" }, { "fr": "accusatif" }, { "fr": "génitif" } ],
       "cards": [
@@ -99,11 +116,11 @@
         { "ar": "قَرَأْتُ كِتَابِي", "category": 1 },
         { "ar": "فِي بَيْتِي", "category": 2 }
       ],
-      "instruction": "À quel cas est le nom ?",
+      "instruction": "À quel cas est le nom annexé à « mon » ?",
       "explain": "On ne voit aucune marque : c'est le verbe ou la préposition qui donne le cas."
     },
     {
-      "id": "medine-t3.l01.grammar-9#6",
+      "id": "medine-t3.l01.grammar-9#7",
       "type": "question",
       "prompt": { "fr": "Pourquoi n'entend-on pas la marque du cas à la fin de {ar|جَدِّي} ?" },
       "choices": [
@@ -115,7 +132,7 @@
       "explain": "La lettre qui précède le {ar|ي} de « mon » porte une kasra : elle ne peut pas porter aussi la marque du cas."
     },
     {
-      "id": "medine-t3.l01.grammar-9#7",
+      "id": "medine-t3.l01.grammar-9#8",
       "type": "fill_gap",
       "sentence": "أُسْتَاذِي مَفْعُولٌ بِهِ مَنْصُوبٌ، عَلَامَةُ نَصْبِهِ {0}.",
       "fr": "Mon professeur est l'objet du verbe : la marque est la fatha, sous-entendue.",
@@ -124,14 +141,14 @@
       "explain": "Un objet est à l'accusatif : la fatha. Avec le {ar|ي} de « mon », elle est sous-entendue."
     },
     {
-      "id": "medine-t3.l01.grammar-9#8",
+      "id": "medine-t3.l01.grammar-9#9",
       "type": "true_false",
       "statement": { "fr": "Dans {ar|رَأَيْتُ أَخِي}, on voit une fatha à la fin de {ar|أَخِي}." },
       "answer": false,
       "explain": "Non : la fatha est sous-entendue. On voit seulement la kasra du {ar|ي} de « mon »."
     },
     {
-      "id": "medine-t3.l01.grammar-9#9",
+      "id": "medine-t3.l01.grammar-9#10",
       "type": "spot",
       "instruction": "Touche les noms annexés au {ar|ي} de « mon ».",
       "words": ["دَعَا", "جَدِّي", "أُسْتَاذِي", "مَعَ", "زُمَلَائِي."],
@@ -140,7 +157,7 @@
       "explain": "{ar|جَدِّي}, {ar|أُسْتَاذِي} et {ar|زُمَلَائِي} se terminent par le {ar|ي} de « mon »."
     },
     {
-      "id": "medine-t3.l01.grammar-9#10",
+      "id": "medine-t3.l01.grammar-9#11",
       "type": "typing",
       "ask": "audio",
       "fr": "Mon grand-père a invité mon professeur avec mes collègues.",

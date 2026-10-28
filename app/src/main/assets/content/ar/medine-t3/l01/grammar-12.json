@@ -20,7 +20,7 @@
         {
           "type": "note",
           "tone": "info",
-          "text": "Dans ces trois verbes, les marques sont sous-entendues, **sauf la fatha quand le verbe se termine par un {ar|و} ou un {ar|ي}**."
+          "text": "Dans ces trois verbes, la damma est sous-entendue, et la fatha aussi, **sauf quand le verbe se termine par un {ar|و} ou un {ar|ي}** : là, elle se voit. Au jussif, la lettre tombe."
         }
       ]
     },
@@ -56,6 +56,14 @@
     },
     {
       "id": "medine-t3.l01.grammar-12#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la marque du nominatif de {ar|يَسْعَى} dans {ar|زَيْدٌ يَسْعَى} ?" },
+      "choices": [ { "fr": "La damma, sous-entendue" }, { "fr": "La fatha" }, { "fr": "La chute de la lettre défectueuse" } ],
+      "answer": 0,
+      "explain": "Au nominatif, la marque est la damma. Le {ar|ى} final empêche de la voir : elle est sous-entendue."
+    },
+    {
+      "id": "medine-t3.l01.grammar-12#4",
       "type": "tip",
       "title": "À l'accusatif : la fatha, visible ou non",
       "blocks": [
@@ -83,7 +91,14 @@
       ]
     },
     {
-      "id": "medine-t3.l01.grammar-12#4",
+      "id": "medine-t3.l01.grammar-12#5",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|لَنْ يَقْضِيَ}, la fatha se voit sur le {ar|ي}." },
+      "answer": true,
+      "explain": "Oui : sur le {ar|ي} et sur le {ar|و}, la fatha est prononcée. Seul le {ar|ى} la cache."
+    },
+    {
+      "id": "medine-t3.l01.grammar-12#6",
       "type": "tip",
       "title": "Au jussif : la lettre tombe",
       "blocks": [
@@ -113,7 +128,7 @@
       ]
     },
     {
-      "id": "medine-t3.l01.grammar-12#5",
+      "id": "medine-t3.l01.grammar-12#7",
       "type": "tip",
       "title": "Le résumé du professeur",
       "blocks": [
@@ -129,7 +144,7 @@
       ]
     },
     {
-      "id": "medine-t3.l01.grammar-12#6",
+      "id": "medine-t3.l01.grammar-12#8",
       "type": "sort",
       "categories": [ { "fr": "prononcée ({ar|لَفْظِيٌّ})" }, { "fr": "sous-entendue ({ar|مُقَدَّرٌ})" } ],
       "cards": [
@@ -144,7 +159,7 @@
       "explain": "Sous-entendue : le nominatif ({ar|يَسْعَى}, {ar|يَدْعُو}) et l'accusatif de {ar|يَسْعَى}. Prononcée : la fatha sur {ar|ي} ({ar|لَنْ يَقْضِيَ}) et la chute de la lettre au jussif ({ar|لَمْ يَدْعُ}, {ar|لَمْ يَسْعَ})."
     },
     {
-      "id": "medine-t3.l01.grammar-12#7",
+      "id": "medine-t3.l01.grammar-12#9",
       "type": "fill_gap",
       "sentence": "زَيْدٌ لَنْ يَسْعَى: يَسْعَى فِعْلٌ مُضَارِعٌ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ {0}.",
       "fr": "La fatha de {ar|لَنْ يَسْعَى} est sous-entendue.",
@@ -153,7 +168,7 @@
       "explain": "Le {ar|ى} final ne porte aucune voyelle : la fatha est sous-entendue."
     },
     {
-      "id": "medine-t3.l01.grammar-12#8",
+      "id": "medine-t3.l01.grammar-12#10",
       "type": "fill_gap",
       "sentence": "زَيْدٌ لَنْ يَدْعُوَ: يَدْعُوَ فِعْلٌ مُضَارِعٌ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ {0}.",
       "fr": "La fatha de {ar|لَنْ يَدْعُوَ} est visible sur le {ar|و}.",
@@ -162,7 +177,7 @@
       "explain": "Sur le {ar|و} (et sur le {ar|ي}), la fatha est assez légère pour être prononcée : elle est apparente."
     },
     {
-      "id": "medine-t3.l01.grammar-12#9",
+      "id": "medine-t3.l01.grammar-12#11",
       "type": "question",
       "prompt": { "fr": "Pourquoi la fatha de {ar|لَنْ يَسْعَى} est-elle sous-entendue ?" },
       "choices": [
@@ -174,7 +189,7 @@
       "explain": "C'est la même raison que pour les noms terminés par un alif long."
     },
     {
-      "id": "medine-t3.l01.grammar-12#10",
+      "id": "medine-t3.l01.grammar-12#12",
       "type": "tip",
       "title": "Un cas à part : le verbe doublé",
       "blocks": [
@@ -185,22 +200,22 @@
         {
           "type": "note",
           "tone": "info",
-          "text": "Rappel (chapitre 28 du tome 2) : après {ar|لَمْ}, un verbe doublé a deux formes. Avec la shadda ({ar|لَمْ أَحُجَّ}), le sukūn est sous-entendu. Quand la shadda se défait ({ar|لَمْ أَحْجُجْ}), le sukūn se voit."
+          "text": "Rappel (chapitre 28 du tome 2) : après {ar|لَمْ}, un verbe doublé peut avoir deux formes, à la personne où sa dernière lettre serait sākina (comme avec {ar|أَنَا}). Avec la shadda ({ar|لَمْ أَحُجَّ}), le sukūn est sous-entendu. Quand la shadda se défait ({ar|لَمْ أَحْجُجْ}), le sukūn se voit."
         }
       ]
     },
     {
-      "id": "medine-t3.l01.grammar-12#11",
+      "id": "medine-t3.l01.grammar-12#13",
       "type": "true_false",
       "statement": { "fr": "Dans {ar|لَمْ يَدْعُ}, la marque du jussif est la chute du {ar|و}." },
       "answer": true,
       "explain": "Oui : {ar|يَدْعُو} perd sa lettre défectueuse au jussif."
     },
     {
-      "id": "medine-t3.l01.grammar-12#12",
+      "id": "medine-t3.l01.grammar-12#14",
       "type": "typing",
       "ask": "fr",
-      "fr": "Zayd n'a pas appelé.",
+      "fr": "Zayd n'a pas appelé (avec {ar|لَمْ}).",
       "answers": ["زَيْدٌ لَمْ يَدْعُ.", "لَمْ يَدْعُ زَيْدٌ."],
       "explain": "Après {ar|لَمْ}, le {ar|و} de {ar|يَدْعُو} tombe : {ar|لَمْ يَدْعُ}."
     }

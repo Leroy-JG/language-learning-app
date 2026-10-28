@@ -65,6 +65,15 @@
     },
     {
       "id": "medine-t3.l01.grammar-11#4",
+      "type": "true_false",
+      "statement": {
+        "fr": "Dans {ar|أَحَضَرَ الطَّالِبُ الْجَدِيدُ؟}, le mot {ar|الْجَدِيدُ} est au nominatif, comme {ar|الطَّالِبُ}."
+      },
+      "answer": true,
+      "explain": "Oui : l'adjectif prend le cas du nom qu'il décrit."
+    },
+    {
+      "id": "medine-t3.l01.grammar-11#5",
       "type": "tip",
       "title": "Les quatre sortes de suiveurs",
       "blocks": [
@@ -74,9 +83,22 @@
           "rows": [
             ["{ar|النَّعْتُ}", "l'adjectif : il décrit le nom", "{ar|الطَّالِبُ الْجَدِيدُ}"],
             ["{ar|الْعَطْفُ}", "la coordination : il ajoute un nom avec {ar|وَ}", "{ar|حَامِدٌ وَصَدِيقُهُ}"],
-            ["{ar|التَّوْكِيدُ}", "la confirmation : il insiste sur le nom", "{ar|الطُّلَّابُ كُلُّهُمْ}"],
-            ["{ar|الْبَدَلُ}", "l'apposition : il redit le nom autrement", "{ar|أَخُوكَ هَاشِمٌ}"]
+            [
+              "{ar|التَّوْكِيدُ}",
+              "la confirmation : il insiste sur le nom",
+              "{ar|الطُّلَّابُ كُلُّهُمْ}, {ar|الْمُدِيرُ نَفْسُهُ}"
+            ],
+            [
+              "{ar|الْبَدَلُ}",
+              "le substitutif (l'apposition) : il remplace ou précise le nom précédent",
+              "{ar|أَخُوكَ هَاشِمٌ}"
+            ]
           ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|كُلُّهُمْ} veut dire « eux tous » et {ar|نَفْسُهُ} « lui-même » : ce sont les deux mots de confirmation du livre."
         },
         {
           "type": "note",
@@ -86,7 +108,7 @@
       ]
     },
     {
-      "id": "medine-t3.l01.grammar-11#5",
+      "id": "medine-t3.l01.grammar-11#6",
       "type": "tip",
       "title": "Un exemple pour chaque cas",
       "blocks": [
@@ -122,7 +144,7 @@
       ]
     },
     {
-      "id": "medine-t3.l01.grammar-11#6",
+      "id": "medine-t3.l01.grammar-11#7",
       "type": "spot",
       "instruction": "Touche le mot qui confirme {ar|الطُّلَّابُ} (le suiveur).",
       "words": ["حَضَرَ", "الطُّلَّابُ", "كُلُّهُمْ."],
@@ -131,7 +153,7 @@
       "explain": "{ar|كُلُّهُمْ} insiste sur {ar|الطُّلَّابُ} : c'est une confirmation. Il prend le même cas, le nominatif."
     },
     {
-      "id": "medine-t3.l01.grammar-11#7",
+      "id": "medine-t3.l01.grammar-11#8",
       "type": "spot",
       "instruction": "Touche l'adjectif, le mot qui suit {ar|الطَّالِبَ}.",
       "words": ["يَطْلُبُ", "الْمُدِيرُ", "الطَّالِبَ", "الْجَدِيدَ."],
@@ -140,7 +162,7 @@
       "explain": "{ar|الْجَدِيدَ} décrit {ar|الطَّالِبَ} : c'est un adjectif. Comme lui, il est à l'accusatif."
     },
     {
-      "id": "medine-t3.l01.grammar-11#8",
+      "id": "medine-t3.l01.grammar-11#9",
       "type": "sort",
       "categories": [
         { "fr": "l'adjectif ({ar|نَعْتٌ})" },
@@ -159,9 +181,9 @@
       "explain": "L'adjectif décrit ({ar|جَدِيدٌ}). La coordination relie avec {ar|وَ}. La confirmation insiste avec {ar|كُلُّهُمْ} (« tous ») ou {ar|نَفْسُهُ} (« lui-même »)."
     },
     {
-      "id": "medine-t3.l01.grammar-11#9",
+      "id": "medine-t3.l01.grammar-11#10",
       "type": "question",
-      "prompt": { "fr": "Qu'ont en commun l'adjectif, la coordination, la confirmation et l'apposition ?" },
+      "prompt": { "fr": "Qu'ont en commun l'adjectif, la coordination, la confirmation et le substitutif ?" },
       "choices": [
         { "fr": "Ils prennent le même cas que le mot qui les précède" },
         { "fr": "Ils sont toujours au nominatif" },
@@ -171,7 +193,7 @@
       "explain": "Ce sont les quatre sortes de « suiveurs » : ils partagent l'{ar|إِعْرَابُ} du mot précédent."
     },
     {
-      "id": "medine-t3.l01.grammar-11#10",
+      "id": "medine-t3.l01.grammar-11#11",
       "type": "true_false",
       "statement": {
         "fr": "Dans {ar|سَلَّمْتُ عَلَى الطُّلَّابِ كُلِّهِمْ}, le mot {ar|كُلِّهِمْ} est au génitif, comme {ar|الطُّلَّابِ}."
@@ -180,14 +202,17 @@
       "explain": "Oui : le suiveur prend le cas du mot précédent, ici le génitif (après {ar|عَلَى})."
     },
     {
-      "id": "medine-t3.l01.grammar-11#11",
+      "id": "medine-t3.l01.grammar-11#12",
       "type": "order",
       "fr": "Le directeur demande le nouvel étudiant.",
-      "answers": [["يَطْلُبُ", "الْمُدِيرُ", "الطَّالِبَ", "الْجَدِيدَ"]],
+      "answers": [
+        ["يَطْلُبُ", "الْمُدِيرُ", "الطَّالِبَ", "الْجَدِيدَ"],
+        ["الْمُدِيرُ", "يَطْلُبُ", "الطَّالِبَ", "الْجَدِيدَ"]
+      ],
       "punctuation": "."
     },
     {
-      "id": "medine-t3.l01.grammar-11#12",
+      "id": "medine-t3.l01.grammar-11#13",
       "type": "typing",
       "ask": "audio",
       "fr": "Je connais ton frère Hāshim.",
