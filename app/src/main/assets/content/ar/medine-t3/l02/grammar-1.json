@@ -108,7 +108,7 @@
       "id": "medine-t3.l02.grammar-1#10",
       "type": "order",
       "fr": "Zayd est venu content.",
-      "answers": [["جَاءَ", "زَيْدٌ", "مَسْرُورًا"]],
+      "answers": [["جَاءَ", "زَيْدٌ", "مَسْرُورًا"], ["زَيْدٌ", "جَاءَ", "مَسْرُورًا"]],
       "punctuation": ".",
       "instruction": "Remets les mots dans l'ordre (l'état à la fin).",
       "explain": "Le verbe, puis le sujet, puis l'état."
@@ -118,7 +118,12 @@
       "type": "typing",
       "ask": "fr",
       "fr": "Zayd lit debout.",
-      "answers": ["زَيْدٌ يَقْرَأُ قَائِمًا."],
+      "answers": [
+        "زَيْدٌ يَقْرَأُ قَائِمًا.",
+        "زَيْدٌ يَقْرَأُ وَاقِفًا.",
+        "يَقْرَأُ زَيْدٌ قَائِمًا.",
+        "يَقْرَأُ زَيْدٌ وَاقِفًا."
+      ],
       "explain": "Le sujet {ar|زَيْدٌ}, le verbe {ar|يَقْرَأُ}, puis l'état {ar|قَائِمًا} (accusatif)."
     }
   ]

@@ -44,7 +44,10 @@
           "type": "table",
           "header": ["La question", "La réponse"],
           "rows": [
-            ["Le {ar|وَ} est au début de la phrase, suivi du nom d'Allah ?", "serment ({ar|وَاوُ الْقَسَمِ})"],
+            [
+              "Le {ar|وَ} est au début de la phrase, suivi surtout du nom d'Allah ?",
+              "serment ({ar|وَاوُ الْقَسَمِ})"
+            ],
             [
               "La phrase après le {ar|وَ} dit dans quel état est quelqu'un pendant l'action (« alors que ») ?",
               "état ({ar|وَاوُ الْحَالِ})"
@@ -70,7 +73,7 @@
         { "ar": "وَاللَّهِ مَا رَأَيْتُهُ.", "category": 2 },
         { "ar": "جَاءَ زَيْدٌ وَهُوَ مَسْرُورٌ.", "category": 0 },
         { "ar": "أَكَلْتُ وَشَرِبْتُ.", "category": 1 },
-        { "ar": "دَخَلْتُ الْمَسْجِدَ وَالْإِمَامُ يَخْطُبُ.", "category": 0 },
+        { "ar": "رَأَيْتُ حَامِدًا وَهُوَ يَدْخُلُ الْحَمَّامَ.", "category": 0 },
         { "ar": "جَاءَ زَيْدٌ وَحَامِدٌ.", "category": 1 },
         { "ar": "وَاللَّهِ مَا غِبْتُ قَطُّ.", "category": 2 }
       ],
@@ -105,7 +108,7 @@
       "id": "medine-t3.l02.grammar-8#7",
       "type": "order",
       "fr": "Zayd a écrit alors qu'il était assis.",
-      "answers": [["كَتَبَ", "زَيْدٌ", "وَهُوَ", "جَالِسٌ"]],
+      "answers": [["كَتَبَ", "زَيْدٌ", "وَهُوَ", "جَالِسٌ"], ["زَيْدٌ", "كَتَبَ", "وَهُوَ", "جَالِسٌ"]],
       "punctuation": "."
     },
     {
@@ -113,7 +116,7 @@
       "type": "typing",
       "ask": "fr",
       "fr": "Zayd a écrit et a lu.",
-      "answers": ["كَتَبَ زَيْدٌ وَقَرَأَ."],
+      "answers": ["كَتَبَ زَيْدٌ وَقَرَأَ.", "زَيْدٌ كَتَبَ وَقَرَأَ."],
       "explain": "Pas de pronom, pas de phrase nouvelle : {ar|وَ} relie les deux verbes."
     }
   ]
