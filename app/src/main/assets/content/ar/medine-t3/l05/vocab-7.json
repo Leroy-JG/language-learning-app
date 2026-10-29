@@ -1,0 +1,96 @@
+{
+  "id": "medine-t3.l05.vocab-7",
+  "type": "vocabulary",
+  "title": "Des verbes creux du livre",
+  "icon": "pen",
+  "screens": [
+    { "id": "medine-t3.l05.vocab-7#1", "type": "present", "item": "w:lama" },
+    { "id": "medine-t3.l05.vocab-7#2", "type": "present", "item": "w:mala" },
+    { "id": "medine-t3.l05.vocab-7#3", "type": "present", "item": "w:saala-flow" },
+    {
+      "id": "medine-t3.l05.vocab-7#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:saala-flow",
+      "distractors": ["w:saala", "w:lama"]
+    },
+    { "id": "medine-t3.l05.vocab-7#5", "type": "present", "item": "w:sana-protect" },
+    {
+      "id": "medine-t3.l05.vocab-7#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:lama", "w:mala", "w:saala-flow", "w:sana-protect"]
+    },
+    {
+      "id": "medine-t3.l05.vocab-7#7",
+      "type": "tip",
+      "title": "Quatre verbes creux",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne ces verbes dans ses exercices. Observe leur présent : il te dit si le verbe est de type {ar|وَاوِيٌّ} ou {ar|يَائِيٌّ}."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Type", "Nom d'action"],
+          "rows": [
+            ["{ar|لَامَ}", "{ar|يَلُومُ}", "{ar|وَاوِيٌّ}", "{ar|لَوْمًا}"],
+            ["{ar|مَالَ}", "{ar|يَمِيلُ}", "{ar|يَائِيٌّ}", "{ar|مَيْلًا}"],
+            ["{ar|سَالَ}", "{ar|يَسِيلُ}", "{ar|يَائِيٌّ}", "{ar|سَيْلًا}"],
+            ["{ar|صَانَ}", "{ar|يَصُونُ}", "{ar|وَاوِيٌّ}", "{ar|صَوْنًا}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l05.vocab-7#8",
+      "type": "sort",
+      "categories": [ { "fr": "présent en {ar|◌ُو}" }, { "fr": "présent en {ar|◌ِي}" } ],
+      "cards": [
+        { "ar": "يَلُومُ", "category": 0 },
+        { "ar": "يَصُونُ", "category": 0 },
+        { "ar": "يَقُولُ", "category": 0 },
+        { "ar": "يَمِيلُ", "category": 1 },
+        { "ar": "يَسِيلُ", "category": 1 },
+        { "ar": "يَبِيعُ", "category": 1 }
+      ],
+      "instruction": "Le présent montre-t-il un {ar|و} ou un {ar|ي} ?",
+      "explain": "Le {ar|و} de {ar|يَلُومُ}, {ar|يَصُونُ}, {ar|يَقُولُ} et le {ar|ي} de {ar|يَمِيلُ}, {ar|يَسِيلُ}, {ar|يَبِيعُ} sont la lettre cachée par l'alif du passé."
+    },
+    {
+      "id": "medine-t3.l05.vocab-7#9",
+      "type": "fill_gap",
+      "sentence": "{0} الْمُدَرِّسُ الطَّالِبَ.",
+      "fr": "L'enseignant a blâmé l'étudiant.",
+      "gaps": [ { "answers": ["لَامَ"] } ],
+      "options": ["لَامَ", "صَانَ", "سَالَ"],
+      "explain": "« Blâmer » : {ar|لَامَ}. {ar|صَانَ} est « protéger », {ar|سَالَ} « couler »."
+    },
+    {
+      "id": "medine-t3.l05.vocab-7#10",
+      "type": "fill_gap",
+      "sentence": "{0} الْمَاءُ عَلَى الْأَرْضِ.",
+      "fr": "L'eau a coulé sur le sol.",
+      "gaps": [ { "answers": ["سَالَ"] } ],
+      "options": ["سَالَ", "مَالَ", "سَأَلَ"],
+      "explain": "Un liquide qui coule : {ar|سَالَ}. {ar|سَأَلَ} (avec une hamza) veut dire « demander »."
+    },
+    {
+      "id": "medine-t3.l05.vocab-7#11",
+      "type": "true_false",
+      "statement": { "fr": "{ar|سَالَ} et {ar|سَأَلَ} sont le même verbe." },
+      "answer": false,
+      "explain": "Non : {ar|سَالَ} (« couler ») est un verbe creux ; {ar|سَأَلَ} (« demander ») est un verbe à hamza."
+    },
+    {
+      "id": "medine-t3.l05.vocab-7#12",
+      "type": "typing",
+      "ask": "question",
+      "question": "صَانَ",
+      "answers": ["يَصُونُ"],
+      "fr": "il protège",
+      "instruction": "Écris le présent de ce verbe.",
+      "explain": "{ar|صَانَ} est un verbe creux de type {ar|وَاوِيٌّ} : son présent est {ar|يَصُونُ}."
+    }
+  ]
+}

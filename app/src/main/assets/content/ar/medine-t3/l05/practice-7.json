@@ -1,0 +1,107 @@
+{
+  "id": "medine-t3.l05.practice-7",
+  "type": "grammar",
+  "title": "Exercice 11 : participe passif des verbes en yā",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l05.practice-7#1",
+      "type": "tip",
+      "title": "Exercice 11 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Même exercice, avec des verbes creux de type {ar|يَائِيٌّ}. La première ligne est faite :"
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe au passif", "Participe passif", "Son origine"],
+          "rows": [["{ar|بِيعَ} ({ar|بَاعَ} {ar|يَبِيعُ})", "{ar|مَبِيعٌ}", "{ar|مَبْيُوعٌ}"]]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l05.practice-7#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "كِيلَ",
+      "answers": ["مَكِيلٌ"],
+      "fr": "ce qui est mesuré",
+      "instruction": "Écris le participe passif de ce verbe au passif ({ar|كَالَ} {ar|يَكِيلُ}).",
+      "explain": "La 2ᵉ lettre revient comme au présent {ar|يَكِيلُ} : un {ar|ي}. D'où {ar|مَكِيلٌ}."
+    },
+    {
+      "id": "medine-t3.l05.practice-7#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la forme d'origine de {ar|مَكِيلٌ} ?" },
+      "choices": [ { "ar": "مَكْيُولٌ" }, { "ar": "مَكْوُولٌ" }, { "ar": "مَكْيُلٌ" } ],
+      "answer": 0,
+      "explain": "Le modèle {ar|مَفْعُولٌ} sans changement, avec le {ar|ي} de la racine : {ar|مَكْيُولٌ}."
+    },
+    {
+      "id": "medine-t3.l05.practice-7#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "زِيدَ",
+      "answers": ["مَزِيدٌ"],
+      "fr": "un supplément",
+      "instruction": "Écris le participe passif de ce verbe au passif ({ar|زَادَ} {ar|يَزِيدُ}).",
+      "explain": "{ar|زِيدَ} est le passé passif de {ar|زَادَ} ; le participe passif est {ar|مَزِيدٌ}."
+    },
+    {
+      "id": "medine-t3.l05.practice-7#5",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la forme d'origine de {ar|مَزِيدٌ} ?" },
+      "choices": [ { "ar": "مَزْيُودٌ" }, { "ar": "مَزْوُودٌ" }, { "ar": "مَزْيُدٌ" } ],
+      "answer": 0,
+      "explain": "{ar|مَزْيُودٌ} : le {ar|ي} de la racine ({ar|ز ي د}) porte la damma, puis vient le {ar|و} long du modèle."
+    },
+    {
+      "id": "medine-t3.l05.practice-7#6",
+      "type": "sort",
+      "categories": [ { "ar": "وَاوِيٌّ" }, { "ar": "يَائِيٌّ" } ],
+      "cards": [
+        { "ar": "مَقُولٌ", "category": 0 },
+        { "ar": "مَزُورٌ", "category": 0 },
+        { "ar": "مَلُومٌ", "category": 0 },
+        { "ar": "مَبِيعٌ", "category": 1 },
+        { "ar": "مَكِيلٌ", "category": 1 },
+        { "ar": "مَزِيدٌ", "category": 1 }
+      ],
+      "instruction": "Le participe passif d'un verbe {ar|وَاوِيٌّ} ou {ar|يَائِيٌّ} ?",
+      "explain": "La lettre du participe passif est celle de la racine : {ar|و} pour {ar|قَالَ}, {ar|زَارَ}, {ar|لَامَ} ; {ar|ي} pour {ar|بَاعَ}, {ar|كَالَ}, {ar|زَادَ}."
+    },
+    {
+      "id": "medine-t3.l05.practice-7#7",
+      "type": "question",
+      "prompt": { "fr": "Dans le texte, le serveur dit {ar|مَزِيدًا مِنَ الْقَهْوَةِ}. D'où vient {ar|مَزِيدٌ} ?" },
+      "choices": [
+        { "fr": "Du verbe {ar|زَادَ} : c'est son participe passif" },
+        { "fr": "Du verbe {ar|زَارَ} : c'est son participe actif" },
+        { "fr": "Du verbe {ar|سَارَ} : c'est son participe passif" }
+      ],
+      "answer": 0,
+      "explain": "{ar|مَزِيدٌ} est le participe passif de {ar|زَادَ} : « ce qui est ajouté », donc « un supplément, du plus ».",
+      "context": { "dialogue": "medine-t3.l05.dialogue-2#1" }
+    },
+    {
+      "id": "medine-t3.l05.practice-7#8",
+      "type": "fill_gap",
+      "sentence": "هَلْ تُرِيدُ {0} مِنَ الْقَهْوَةِ؟",
+      "fr": "Veux-tu encore du café ?",
+      "gaps": [ { "answers": ["مَزِيدًا"] } ],
+      "options": ["مَزِيدًا", "مَقُولًا", "مَبِيعًا"],
+      "explain": "{ar|مَزِيدًا} est l'objet de {ar|تُرِيدُ}, donc à l'accusatif : « un supplément de café »."
+    },
+    {
+      "id": "medine-t3.l05.practice-7#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "كَالَ يَكِيلُ",
+      "answers": ["كَائِلٌ"],
+      "fr": "celui qui mesure",
+      "instruction": "Écris le participe actif de ce verbe.",
+      "explain": "{ar|كَالَ} → {ar|كَائِلٌ} (origine {ar|كَايِلٌ}) : une hamza à la place du {ar|ي}."
+    }
+  ]
+}

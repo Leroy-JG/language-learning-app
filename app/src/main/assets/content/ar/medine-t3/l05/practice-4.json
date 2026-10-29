@@ -1,0 +1,110 @@
+{
+  "id": "medine-t3.l05.practice-4",
+  "type": "grammar",
+  "title": "Exercice 5 : participe actif des verbes en wāw",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t3.l05.practice-4#1",
+      "type": "tip",
+      "title": "Exercice 5 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne un verbe creux de type {ar|وَاوِيٌّ} et demande son participe actif, puis sa **forme d'origine** ({ar|أَصْلُهُ}). La première ligne est faite :"
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Participe actif", "Son origine"],
+          "rows": [["{ar|قَالَ} {ar|يَقُولُ}", "{ar|قَائِلٌ}", "{ar|قَاوِلٌ}"]]
+        },
+        {
+          "type": "note",
+          "text": "Pour {ar|نَامَ}, le livre ajoute un indice : sa 2ᵉ lettre est un {ar|و}, qui se voit dans le nom d'action {ar|نَوْمٌ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l05.practice-4#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "زَارَ يَزُورُ",
+      "answers": ["زَائِرٌ"],
+      "fr": "celui qui visite",
+      "instruction": "Écris le participe actif de ce verbe.",
+      "explain": "Modèle {ar|فَاعِلٌ}, avec une hamza à la place du {ar|و} : {ar|زَائِرٌ}."
+    },
+    {
+      "id": "medine-t3.l05.practice-4#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la forme d'origine de {ar|زَائِرٌ} ?" },
+      "choices": [ { "ar": "زَاوِرٌ" }, { "ar": "زَايِرٌ" }, { "ar": "زَارِرٌ" } ],
+      "answer": 0,
+      "explain": "La hamza remplace le {ar|و} de la racine ({ar|ز و ر}, le présent {ar|يَزُورُ} le montre) : {ar|زَاوِرٌ}."
+    },
+    {
+      "id": "medine-t3.l05.practice-4#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "صَامَ يَصُومُ",
+      "answers": ["صَائِمٌ"],
+      "fr": "celui qui jeûne",
+      "instruction": "Écris le participe actif de ce verbe.",
+      "explain": "{ar|صَامَ} → {ar|صَائِمٌ} : modèle {ar|فَاعِلٌ}, avec une hamza."
+    },
+    {
+      "id": "medine-t3.l05.practice-4#5",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la forme d'origine de {ar|صَائِمٌ} ?" },
+      "choices": [ { "ar": "صَاوِمٌ" }, { "ar": "صَايِمٌ" }, { "ar": "صَامِمٌ" } ],
+      "answer": 0,
+      "explain": "La racine de {ar|صَامَ} est {ar|ص و م} (présent {ar|يَصُومُ}) : {ar|صَاوِمٌ}."
+    },
+    {
+      "id": "medine-t3.l05.practice-4#6",
+      "type": "sort",
+      "categories": [ { "fr": "la forme employée (avec une hamza)" }, { "fr": "la forme d'origine (avec un {ar|و})" } ],
+      "cards": [
+        { "ar": "قَائِلٌ", "category": 0 },
+        { "ar": "زَائِرٌ", "category": 0 },
+        { "ar": "صَائِمٌ", "category": 0 },
+        { "ar": "قَاوِلٌ", "category": 1 },
+        { "ar": "زَاوِرٌ", "category": 1 },
+        { "ar": "صَاوِمٌ", "category": 1 }
+      ],
+      "instruction": "Forme employée ou forme d'origine ?",
+      "explain": "La forme d'origine garde le {ar|و} de la racine ; la forme employée le remplace par une hamza."
+    },
+    {
+      "id": "medine-t3.l05.practice-4#7",
+      "type": "fill_gap",
+      "sentence": "هَلْ أَنْتَ {0}؟",
+      "fr": "Es-tu en train de jeûner ?",
+      "gaps": [ { "answers": ["صَائِمٌ"] } ],
+      "options": ["صَائِمٌ", "قَائِلٌ", "نَائِمٌ"],
+      "explain": "« Qui jeûne » : {ar|صَائِمٌ}. {ar|قَائِلٌ} est « qui dit », {ar|نَائِمٌ} « qui dort »."
+    },
+    {
+      "id": "medine-t3.l05.practice-4#8",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi la forme d'origine de {ar|نَائِمٌ} est-elle {ar|نَاوِمٌ} et non {ar|نَايِمٌ} ?" },
+      "choices": [
+        { "fr": "Parce que le nom d'action {ar|نَوْمٌ} montre un {ar|و}" },
+        { "fr": "Parce que le présent {ar|يَنَامُ} montre un {ar|و}" },
+        { "fr": "Parce que le passé {ar|نَامَ} montre un {ar|و}" }
+      ],
+      "answer": 0,
+      "explain": "Le passé et le présent de {ar|نَامَ} montrent un alif. Seul le nom d'action {ar|نَوْمٌ} montre la lettre cachée : un {ar|و}."
+    },
+    {
+      "id": "medine-t3.l05.practice-4#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "نَامَ يَنَامُ",
+      "answers": ["نَائِمٌ"],
+      "fr": "celui qui dort",
+      "instruction": "Écris le participe actif de ce verbe.",
+      "explain": "{ar|نَامَ} → {ar|نَائِمٌ} (origine {ar|نَاوِمٌ})."
+    }
+  ]
+}

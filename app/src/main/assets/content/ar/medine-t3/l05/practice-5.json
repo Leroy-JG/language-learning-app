@@ -1,0 +1,107 @@
+{
+  "id": "medine-t3.l05.practice-5",
+  "type": "grammar",
+  "title": "Exercice 6 : participe actif des verbes en yā",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t3.l05.practice-5#1",
+      "type": "tip",
+      "title": "Exercice 6 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Même exercice, avec des verbes creux de type {ar|يَائِيٌّ}. La première ligne est faite :"
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Participe actif", "Son origine"],
+          "rows": [["{ar|بَاعَ} {ar|يَبِيعُ}", "{ar|بَائِعٌ}", "{ar|بَايِعٌ}"]]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l05.practice-5#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَالَ يَمِيلُ",
+      "answers": ["مَائِلٌ"],
+      "fr": "qui penche",
+      "instruction": "Écris le participe actif de ce verbe.",
+      "explain": "{ar|مَالَ} → {ar|مَائِلٌ} : une hamza sur un {ar|ي} à la place du {ar|ي} de la racine."
+    },
+    {
+      "id": "medine-t3.l05.practice-5#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la forme d'origine de {ar|مَائِلٌ} ?" },
+      "choices": [ { "ar": "مَايِلٌ" }, { "ar": "مَاوِلٌ" }, { "ar": "مَالِلٌ" } ],
+      "answer": 0,
+      "explain": "La racine de {ar|مَالَ} est {ar|م ي ل} (présent {ar|يَمِيلُ}) : {ar|مَايِلٌ}."
+    },
+    {
+      "id": "medine-t3.l05.practice-5#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "سَارَ يَسِيرُ",
+      "answers": ["سَائِرٌ"],
+      "fr": "qui avance",
+      "instruction": "Écris le participe actif de ce verbe.",
+      "explain": "{ar|سَارَ} → {ar|سَائِرٌ}."
+    },
+    {
+      "id": "medine-t3.l05.practice-5#5",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la forme d'origine de {ar|سَائِرٌ} ?" },
+      "choices": [ { "ar": "سَايِرٌ" }, { "ar": "سَاوِرٌ" }, { "ar": "سَارِرٌ" } ],
+      "answer": 0,
+      "explain": "La racine de {ar|سَارَ} est {ar|س ي ر} (présent {ar|يَسِيرُ}) : {ar|سَايِرٌ}. {ar|سَارِرٌ} serait l'origine d'un verbe doublé, comme {ar|سَرَّ}."
+    },
+    {
+      "id": "medine-t3.l05.practice-5#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "عَاشَ يَعِيشُ",
+      "answers": ["عَائِشٌ"],
+      "fr": "qui vit",
+      "instruction": "Écris le participe actif de ce verbe.",
+      "explain": "{ar|عَاشَ} → {ar|عَائِشٌ} (origine {ar|عَايِشٌ})."
+    },
+    {
+      "id": "medine-t3.l05.practice-5#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "سَالَ يَسِيلُ",
+      "answers": ["سَائِلٌ"],
+      "fr": "liquide (qui coule)",
+      "instruction": "Écris le participe actif de ce verbe.",
+      "explain": "{ar|سَالَ} → {ar|سَائِلٌ} (origine {ar|سَايِلٌ}) : « liquide »."
+    },
+    {
+      "id": "medine-t3.l05.practice-5#8",
+      "type": "question",
+      "prompt": { "fr": "{ar|سَائِلٌ} peut venir de deux verbes. Lesquels ?" },
+      "choices": [
+        { "fr": "{ar|سَأَلَ} (demander) et {ar|سَالَ} (couler)" },
+        { "fr": "{ar|سَالَ} (couler) et {ar|سَارَ} (avancer)" },
+        { "fr": "{ar|سَأَلَ} (demander) et {ar|سَارَ} (avancer)" }
+      ],
+      "answer": 0,
+      "explain": "{ar|سَائِلٌ} (« un mendiant », au chapitre 4) vient de {ar|سَأَلَ} ; {ar|سَائِلٌ} (« liquide ») vient de {ar|سَالَ}."
+    },
+    {
+      "id": "medine-t3.l05.practice-5#9",
+      "type": "sort",
+      "categories": [ { "ar": "وَاوِيٌّ" }, { "ar": "يَائِيٌّ" } ],
+      "cards": [
+        { "ar": "قَائِلٌ", "category": 0 },
+        { "ar": "زَائِرٌ", "category": 0 },
+        { "ar": "صَائِمٌ", "category": 0 },
+        { "ar": "بَائِعٌ", "category": 1 },
+        { "ar": "مَائِلٌ", "category": 1 },
+        { "ar": "عَائِشٌ", "category": 1 }
+      ],
+      "instruction": "Ce participe vient-il d'un verbe {ar|وَاوِيٌّ} ou {ar|يَائِيٌّ} ?",
+      "explain": "{ar|قَالَ}, {ar|زَارَ}, {ar|صَامَ} ont un {ar|و} dans leur racine ; {ar|بَاعَ}, {ar|مَالَ}, {ar|عَاشَ} ont un {ar|ي}."
+    }
+  ]
+}

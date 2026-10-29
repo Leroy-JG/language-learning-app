@@ -10,8 +10,9 @@ Niveau `medine-t3` (« Tome de Médine 3 »). Dossiers et ids en `lNN` (le numé
 | 2 | `l02` | 2 | `الْحَالُ` : l'état (mot ou phrase), `وَاوُ الْحَالِ`, `وَاوُ الْقَسَمِ`, `وَاوُ الْعَطْفِ`, `لَعَلَّ`, le texte du livre | `docs/sources-t3-lecon-2.md` |
 | 3 | `l03` | 3 | `الْفِعْلُ الْمَبْنِيُّ لِلْمَجْهُولِ` : le passif, le substitut du sujet (`نَائِبُ الْفَاعِلِ`), ses voyelles et son accord, le tableau de `سُئِلَ`, les mois de l'hégire, `إِمَّا`, le texte du livre | `docs/sources-t3-lecon-3.md` |
 | 4 | `l04` | 4 | `اِسْمُ الْفَاعِلِ وَاسْمُ الْمَفْعُولِ` : le participe actif (modèle `فَاعِلٌ`) et le participe passif (modèle `مَفْعُولٌ`), leur accord, l'annexion, les prénoms-participes, le texte du livre (le résultat de l'examen, le verset du voleur, le hadith de l'orphelin), les exercices 1 à 7 | `docs/sources-t3-lecon-4.md` |
+| 5 | `l05` | 5 | `الْفِعْلُ الْأَجْوَفُ` : le verbe creux : retrouver la lettre cachée, le passif (`قِيلَ`, `يُقَالُ`), le participe actif (`قَائِلٌ`) et passif (`مَقُولٌ`), le tableau des participes de tous les types de verbes, le texte du livre (un visiteur à l'institut), les exercices 1, 2, 3, 5, 6, 10, 11, 15 et 16 | `docs/sources-t3-lecon-5.md` |
 
-Les cours suivants ne sont pas encore fournis (le cours 4 est le dernier publié ; les exercices 9 à 13 du cours 2, 7 à 9 et 11 à 17 du cours 3 manquent dans les PDF, et le PDF du cours 4 s'arrête à l'exercice 7). Pour en ajouter un : suivre `.claude/skills/nouvelle-lecon/SKILL.md` (partie « Tome 3 »), puis ajouter le dossier à la fin de `chapters` dans `medine-t3/level.json` et une ligne au tableau ci-dessus.
+Les cours suivants ne sont pas encore fournis (le cours 5 est le dernier publié ; les exercices 9 à 13 du cours 2, 7 à 9 et 11 à 17 du cours 3 manquent dans les PDF, le PDF du cours 4 s'arrête à l'exercice 7, et celui du cours 5 ne contient pas les exercices 4, 7 à 9 et 12 à 14). Pour en ajouter un : suivre `.claude/skills/nouvelle-lecon/SKILL.md` (partie « Tome 3 »), puis ajouter le dossier à la fin de `chapters` dans `medine-t3/level.json` et une ligne au tableau ci-dessus.
 
 ## Particularités du tome 3
 

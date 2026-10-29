@@ -1,0 +1,144 @@
+{
+  "id": "medine-t3.l05.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t3.l05.quiz#1",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:zair",
+      "distractors": ["w:muhadir", "w:daris"]
+    },
+    {
+      "id": "medine-t3.l05.quiz#2",
+      "type": "question",
+      "prompt": { "fr": "Quel est le passé passif de {ar|زَادَ} ?" },
+      "choices": [ { "ar": "زِيدَ" }, { "ar": "زَادَ" }, { "ar": "يُزَادُ" } ],
+      "answer": 0,
+      "explain": "Le passé passif d'un verbe creux : un {ar|ي} précédé d'une kasra, et une kasra sur la première lettre : {ar|زِيدَ}."
+    },
+    {
+      "id": "medine-t3.l05.quiz#3",
+      "type": "sort",
+      "categories": [ { "fr": "à l'actif" }, { "fr": "au passif" } ],
+      "cards": [
+        { "ar": "خَافَ", "category": 0 },
+        { "ar": "خِيفَ", "category": 1 },
+        { "ar": "يُسَاقُ", "category": 1 },
+        { "ar": "يَسُوقُ", "category": 0 },
+        { "ar": "بِيعَ", "category": 1 },
+        { "ar": "يَبِيعُ", "category": 0 }
+      ],
+      "instruction": "Ce verbe est-il à l'actif ou au passif ?",
+      "explain": "Au passif, un verbe creux montre un {ar|ي} au passé ({ar|خِيفَ}, {ar|بِيعَ}) et un alif au présent ({ar|يُسَاقُ})."
+    },
+    {
+      "id": "medine-t3.l05.quiz#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "يَبِيعُ",
+      "answers": ["يُبَاعُ"],
+      "fr": "il est vendu",
+      "instruction": "Écris le présent passif de ce verbe.",
+      "explain": "{ar|يَبِيعُ} → {ar|يُبَاعُ} : un alif précédé d'une fatha."
+    },
+    {
+      "id": "medine-t3.l05.quiz#5",
+      "type": "fill_gap",
+      "sentence": "أَنَا {0} فِي الْمَعْهَدِ.",
+      "fr": "Je suis visiteur à l'institut.",
+      "gaps": [ { "answers": ["زَائِرٌ"] } ],
+      "options": ["زَائِرٌ", "زَارَ", "مَزُورٌ"],
+      "explain": "« Visiteur » : le participe actif {ar|زَائِرٌ}."
+    },
+    {
+      "id": "medine-t3.l05.quiz#6",
+      "type": "question",
+      "prompt": { "fr": "Quel est le participe passif de {ar|لَامَ} ?" },
+      "choices": [ { "ar": "مَلُومٌ" }, { "ar": "لَائِمٌ" }, { "ar": "مَلْوُومٌ" } ],
+      "answer": 0,
+      "explain": "La 2ᵉ lettre revient comme au présent {ar|يَلُومُ} : {ar|مَلُومٌ}. {ar|لَائِمٌ} est le participe actif. {ar|مَلْوُومٌ} est la forme d'origine, qu'on n'emploie pas."
+    },
+    {
+      "id": "medine-t3.l05.quiz#7",
+      "type": "spot",
+      "instruction": "Touche les participes actifs de verbes creux.",
+      "words": ["الْبَائِعُ", "نَائِمٌ", "وَالزَّائِرُ", "جَالِسٌ."],
+      "answers": [0, 1, 2],
+      "fr": "Le vendeur dort et le visiteur est assis.",
+      "explain": "{ar|الْبَائِعُ}, {ar|نَائِمٌ} et {ar|الزَّائِرُ} ont une hamza à la place de la lettre du milieu. {ar|جَالِسٌ} vient d'un verbe sain, {ar|جَلَسَ}."
+    },
+    {
+      "id": "medine-t3.l05.quiz#8",
+      "type": "true_false",
+      "statement": { "fr": "Au participe actif de {ar|هَدَى}, on met une hamza à la place de la 2ᵉ lettre." },
+      "answer": false,
+      "explain": "Faux : {ar|هَدَى} est un verbe défectueux, non un verbe creux. Son participe actif est {ar|هَادٍ}. La hamza remplace la lettre du milieu d'un verbe creux seulement."
+    },
+    {
+      "id": "medine-t3.l05.quiz#9",
+      "type": "order",
+      "fr": "Cette voiture a été vendue.",
+      "answers": [["بِيعَتْ", "هٰذِهِ", "السَّيَّارَةُ"], ["هٰذِهِ", "السَّيَّارَةُ", "بِيعَتْ"]],
+      "punctuation": ".",
+      "explain": "Le passé passif au féminin, {ar|بِيعَتْ}, s'accorde avec {ar|السَّيَّارَةُ}, féminin. Le verbe peut aussi venir après le sujet."
+    },
+    {
+      "id": "medine-t3.l05.quiz#10",
+      "type": "sort",
+      "categories": [ { "ar": "الصَّحِيحُ" }, { "ar": "الْأَجْوَفُ" }, { "ar": "النَّاقِصُ" } ],
+      "cards": [
+        { "ar": "كَاتِبٌ", "category": 0 },
+        { "ar": "قَارِئٌ", "category": 0 },
+        { "ar": "قَائِلٌ", "category": 1 },
+        { "ar": "بَائِعٌ", "category": 1 },
+        { "ar": "دَاعٍ", "category": 2 },
+        { "ar": "هَادٍ", "category": 2 }
+      ],
+      "instruction": "De quel type est le verbe d'où vient ce participe ?",
+      "explain": "Une hamza au milieu d'un participe actif ({ar|قَائِلٌ}, {ar|بَائِعٌ}) : verbe creux. Un participe qui finit par un tanwin sur une kasra ({ar|دَاعٍ}, {ar|هَادٍ}) : verbe défectueux. {ar|كَاتِبٌ} et {ar|قَارِئٌ} (hamza à la fin de la racine) : verbes sains."
+    },
+    {
+      "id": "medine-t3.l05.quiz#11",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|مَبِيعٌ} ?" },
+      "choices": [ { "fr": "ce qui est vendu" }, { "fr": "celui qui vend" }, { "fr": "il a été vendu" } ],
+      "answer": 0,
+      "explain": "{ar|مَبِيعٌ} est le participe passif de {ar|بَاعَ} : « ce qui est vendu »."
+    },
+    { "id": "medine-t3.l05.quiz#12", "type": "build", "item": "w:muhadir", "extra": ["ص"] },
+    {
+      "id": "medine-t3.l05.quiz#13",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:manhaj", "w:fursa", "w:majjanan", "w:shira", "w:tarhal"]
+    },
+    {
+      "id": "medine-t3.l05.quiz#14",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:sahiba",
+      "distractors": ["w:taraqa", "w:istadhana"]
+    },
+    {
+      "id": "medine-t3.l05.quiz#15",
+      "type": "typing",
+      "ask": "question",
+      "question": "نَامَ",
+      "answers": ["نَائِمٌ"],
+      "fr": "celui qui dort",
+      "instruction": "Écris le participe actif de ce verbe.",
+      "explain": "{ar|نَامَ} → {ar|نَائِمٌ} : une hamza à la place du {ar|و} de la racine."
+    },
+    {
+      "id": "medine-t3.l05.quiz#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ces livres ne se vendent pas.",
+      "answers": ["هٰذِهِ الْكُتُبُ لَا تُبَاعُ."],
+      "explain": "{ar|هٰذِهِ الْكُتُبُ}, puis {ar|لَا تُبَاعُ} : le présent passif au féminin, car {ar|الْكُتُبُ} est un pluriel d'objets."
+    }
+  ]
+}

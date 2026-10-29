@@ -1,0 +1,107 @@
+{
+  "id": "medine-t3.l05.practice-2",
+  "type": "grammar",
+  "title": "Exercice 2 : le passif de six verbes creux",
+  "icon": "pen",
+  "screens": [
+    {
+      "id": "medine-t3.l05.practice-2#1",
+      "type": "tip",
+      "title": "Exercice 2 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne le passé et le présent de six verbes creux, à l'actif et au passif. Deux lignes sont faites ; à toi de compléter les quatre autres."
+        },
+        {
+          "type": "table",
+          "header": ["Passé actif", "Passé passif", "Présent actif", "Présent passif"],
+          "rows": [
+            ["{ar|قَالَ}", "{ar|قِيلَ}", "{ar|يَقُولُ}", "{ar|يُقَالُ}"],
+            ["{ar|بَاعَ}", "{ar|بِيعَ}", "{ar|يَبِيعُ}", "{ar|يُبَاعُ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l05.practice-2#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "سَاقَ",
+      "answers": ["سِيقَ"],
+      "fr": "il a été conduit",
+      "instruction": "Écris le passé passif de ce verbe.",
+      "explain": "{ar|سَاقَ} → {ar|سِيقَ} : un {ar|ي} précédé d'une kasra, et une kasra sur la première lettre."
+    },
+    {
+      "id": "medine-t3.l05.practice-2#3",
+      "type": "typing",
+      "ask": "question",
+      "question": "يَسُوقُ",
+      "answers": ["يُسَاقُ"],
+      "fr": "il est conduit",
+      "instruction": "Écris le présent passif de ce verbe.",
+      "explain": "{ar|يَسُوقُ} → {ar|يُسَاقُ} : un alif précédé d'une fatha, et une damma sur la première lettre."
+    },
+    {
+      "id": "medine-t3.l05.practice-2#4",
+      "type": "question",
+      "prompt": { "fr": "Quel est le passé passif de {ar|زَارَ} ?" },
+      "choices": [ { "ar": "زِيرَ" }, { "ar": "زَارَ" }, { "ar": "يُزَارُ" } ],
+      "answer": 0,
+      "explain": "Le passé passif : {ar|زِيرَ} (« il a été visité »). {ar|يُزَارُ} est le présent passif."
+    },
+    {
+      "id": "medine-t3.l05.practice-2#5",
+      "type": "question",
+      "prompt": { "fr": "Quel est le présent passif de {ar|يَزُورُ} ?" },
+      "choices": [ { "ar": "يُزَارُ" }, { "ar": "يَزُورُ" }, { "ar": "زِيرَ" } ],
+      "answer": 0,
+      "explain": "Le présent passif : {ar|يُزَارُ} (« il est visité »). {ar|يَزُورُ} est l'actif, {ar|زِيرَ} le passé passif."
+    },
+    {
+      "id": "medine-t3.l05.practice-2#6",
+      "type": "sort",
+      "categories": [ { "fr": "passé passif" }, { "fr": "présent passif" } ],
+      "cards": [
+        { "ar": "سِيقَ", "category": 0 },
+        { "ar": "زِيدَ", "category": 0 },
+        { "ar": "خِيفَ", "category": 0 },
+        { "ar": "يُسَاقُ", "category": 1 },
+        { "ar": "يُزَادُ", "category": 1 },
+        { "ar": "يُخَافُ", "category": 1 }
+      ],
+      "instruction": "Passé passif ou présent passif ?",
+      "explain": "Au passé passif, le verbe creux montre un {ar|ي} ; au présent passif, un alif."
+    },
+    {
+      "id": "medine-t3.l05.practice-2#7",
+      "type": "true_false",
+      "statement": {
+        "fr": "{ar|يُخَافُ} est le présent passif de {ar|خَافَ}, et seule la voyelle de la première lettre change."
+      },
+      "answer": true,
+      "explain": "{ar|يَخَافُ} (« il craint ») → {ar|يُخَافُ} (« il est craint ») : une fatha devient une damma. L'alif était déjà là."
+    },
+    {
+      "id": "medine-t3.l05.practice-2#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "زَادَ",
+      "answers": ["زِيدَ"],
+      "fr": "il a été ajouté",
+      "instruction": "Écris le passé passif de ce verbe.",
+      "explain": "{ar|زَادَ} → {ar|زِيدَ}."
+    },
+    {
+      "id": "medine-t3.l05.practice-2#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "يَخَافُ",
+      "answers": ["يُخَافُ"],
+      "fr": "il est craint",
+      "instruction": "Écris le présent passif de ce verbe.",
+      "explain": "{ar|يَخَافُ} → {ar|يُخَافُ}."
+    }
+  ]
+}

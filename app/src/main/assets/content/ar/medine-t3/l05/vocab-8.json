@@ -1,0 +1,70 @@
+{
+  "id": "medine-t3.l05.vocab-8",
+  "type": "vocabulary",
+  "title": "Des mots des phrases du livre",
+  "icon": "mountain",
+  "screens": [
+    { "id": "medine-t3.l05.vocab-8#1", "type": "present", "item": "w:shawa" },
+    { "id": "medine-t3.l05.vocab-8#2", "type": "present", "item": "w:qalaa" },
+    { "id": "medine-t3.l05.vocab-8#3", "type": "present", "item": "w:qada-judge" },
+    {
+      "id": "medine-t3.l05.vocab-8#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:qalaa",
+      "distractors": ["w:shawa", "w:qada-judge"]
+    },
+    { "id": "medine-t3.l05.vocab-8#5", "type": "present", "item": "w:madaa" },
+    { "id": "medine-t3.l05.vocab-8#6", "type": "present", "item": "w:sirr" },
+    { "id": "medine-t3.l05.vocab-8#7", "type": "present", "item": "w:madoww" },
+    {
+      "id": "medine-t3.l05.vocab-8#8",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:shawa", "w:qalaa", "w:qada-judge", "w:madaa", "w:sirr"]
+    },
+    {
+      "id": "medine-t3.l05.vocab-8#9",
+      "type": "fill_gap",
+      "sentence": "شَوَى الرَّجُلُ {0}.",
+      "fr": "L'homme a grillé la viande.",
+      "gaps": [ { "answers": ["اللَّحْمَ"] } ],
+      "options": ["اللَّحْمَ", "الْبَيْتَ", "الْبَابَ"],
+      "explain": "On grille {ar|اللَّحْمَ} (« la viande »), à l'accusatif."
+    },
+    {
+      "id": "medine-t3.l05.vocab-8#10",
+      "type": "fill_gap",
+      "sentence": "{0} أُسْبُوعٌ.",
+      "fr": "Une semaine est passée.",
+      "gaps": [ { "answers": ["مَضَى"] } ],
+      "options": ["مَضَى", "شَوَى", "قَلَى"],
+      "explain": "« Passer, s'écouler » : {ar|مَضَى}."
+    },
+    {
+      "id": "medine-t3.l05.vocab-8#11",
+      "type": "true_false",
+      "statement": { "fr": "{ar|مَدْعُوٌّ} est le participe passif de {ar|دَعَا}." },
+      "answer": true,
+      "explain": "{ar|دَعَا} (« appeler, inviter ») → {ar|مَدْعُوٌّ} (« invité »)."
+    },
+    {
+      "id": "medine-t3.l05.vocab-8#12",
+      "type": "fill_gap",
+      "sentence": "هٰذَا {0} كَبِيرٌ.",
+      "fr": "C'est un grand secret.",
+      "gaps": [ { "answers": ["سِرٌّ"] } ],
+      "options": ["سِرٌّ", "مَزَادٌ", "مُؤْتَمَرٌ"],
+      "explain": "« Un secret » : {ar|سِرٌّ}."
+    },
+    {
+      "id": "medine-t3.l05.vocab-8#13",
+      "type": "order",
+      "fr": "Le juge a tranché entre les gens.",
+      "answers": [["قَضَى", "الْقَاضِي", "بَيْنَ", "النَّاسِ"]],
+      "punctuation": ".",
+      "explain": "Verbe, sujet ({ar|الْقَاضِي}), puis {ar|بَيْنَ النَّاسِ} (« entre les gens »)."
+    },
+    { "id": "medine-t3.l05.vocab-8#14", "type": "typing", "ask": "fr", "item": "w:sirr" }
+  ]
+}

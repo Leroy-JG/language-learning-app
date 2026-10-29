@@ -1,0 +1,62 @@
+{
+  "id": "medine-t3.l05.vocab-2",
+  "type": "vocabulary",
+  "title": "À l'institut",
+  "icon": "school",
+  "screens": [
+    { "id": "medine-t3.l05.vocab-2#1", "type": "present", "item": "w:manhaj" },
+    { "id": "medine-t3.l05.vocab-2#2", "type": "present", "item": "w:fursa" },
+    { "id": "medine-t3.l05.vocab-2#3", "type": "present", "item": "w:taalim" },
+    {
+      "id": "medine-t3.l05.vocab-2#4",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:fursa",
+      "distractors": ["w:manhaj", "w:taalim"]
+    },
+    { "id": "medine-t3.l05.vocab-2#5", "type": "present", "item": "w:lahur" },
+    { "id": "medine-t3.l05.vocab-2#6", "type": "present", "item": "w:imada" },
+    { "id": "medine-t3.l05.vocab-2#7", "type": "present", "item": "w:mujtama" },
+    {
+      "id": "medine-t3.l05.vocab-2#8",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:manhaj", "w:fursa", "w:taalim", "w:imada", "w:mujtama"]
+    },
+    {
+      "id": "medine-t3.l05.vocab-2#9",
+      "type": "fill_gap",
+      "sentence": "هٰذَا {0} جَيِّدٌ.",
+      "fr": "C'est un bon programme.",
+      "gaps": [ { "answers": ["مَنْهَجٌ"] } ],
+      "options": ["مَنْهَجٌ", "تَعْلِيمٌ", "مُجْتَمَعٌ"],
+      "explain": "« Un programme » : {ar|مَنْهَجٌ}. Le mot est masculin : {ar|هٰذَا}, {ar|جَيِّدٌ}."
+    },
+    {
+      "id": "medine-t3.l05.vocab-2#10",
+      "type": "fill_gap",
+      "sentence": "أَنَا مِنْ {0}.",
+      "fr": "Je suis de Lahore.",
+      "gaps": [ { "answers": ["لَاهُورَ"] } ],
+      "options": ["لَاهُورَ", "مَكَّةَ", "بَاكِسْتَانَ"],
+      "explain": "Lahore est une ville du Pakistan : {ar|لَاهُورَ}, avec la fatha d'un nom étranger de plus de trois lettres."
+    },
+    {
+      "id": "medine-t3.l05.vocab-2#11",
+      "type": "true_false",
+      "statement": { "fr": "{ar|عِمَادَةٌ} est un service dirigé par un {ar|عَمِيدٌ}, un doyen." },
+      "answer": true,
+      "explain": "Les deux mots ont la même racine : {ar|عَمِيدٌ} dirige une {ar|عِمَادَةٌ}."
+    },
+    {
+      "id": "medine-t3.l05.vocab-2#12",
+      "type": "order",
+      "fr": "Les programmes de l'institut sont bons.",
+      "answers": [["مَنَاهِجُ", "الْمَعْهَدِ", "جَيِّدَةٌ"]],
+      "punctuation": ".",
+      "explain": "{ar|مَنَاهِجُ الْمَعْهَدِ} est une annexion : sujet. {ar|مَنَاهِجُ} est un pluriel brisé d'objets : l'adjectif est au féminin singulier, {ar|جَيِّدَةٌ}."
+    },
+    { "id": "medine-t3.l05.vocab-2#13", "type": "build", "item": "w:fursa", "extra": ["ه"] },
+    { "id": "medine-t3.l05.vocab-2#14", "type": "typing", "ask": "fr", "item": "w:manhaj" }
+  ]
+}

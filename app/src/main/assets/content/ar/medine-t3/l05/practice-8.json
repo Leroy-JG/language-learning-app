@@ -1,0 +1,108 @@
+{
+  "id": "medine-t3.l05.practice-8",
+  "type": "grammar",
+  "title": "Exercice 15 : les participes du cours",
+  "icon": "books",
+  "screens": [
+    {
+      "id": "medine-t3.l05.practice-8#1",
+      "type": "tip",
+      "title": "Exercice 15 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre demande de relever les participes du cours, de dire de quel verbe ils viennent et de quel type est ce verbe. Voici les participes des deux textes, à classer et à analyser."
+        },
+        {
+          "type": "table",
+          "header": ["Participe du texte", "Sens", "Il vient de"],
+          "rows": [
+            ["{ar|زَائِرٌ}", "visiteur", "{ar|زَارَ}"],
+            ["{ar|مُحَاضِرٌ}", "conférencier", "{ar|حَاضَرَ}"],
+            ["{ar|نَاطِقٌ}", "qui parle", "{ar|نَطَقَ}"],
+            ["{ar|دَارِسٌ}", "étudiant", "{ar|دَرَسَ}"],
+            ["{ar|حَاجٌّ}", "pèlerin", "{ar|حَجَّ}"],
+            ["{ar|سَاقٍ}", "serveur", "{ar|سَقَى}"],
+            ["{ar|مَدْعُوٌّ}", "invité", "{ar|دَعَا}"],
+            ["{ar|مَزِيدٌ}", "supplément", "{ar|زَادَ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l05.practice-8#2",
+      "type": "sort",
+      "categories": [ { "fr": "participe actif" }, { "fr": "participe passif" } ],
+      "cards": [
+        { "ar": "زَائِرٌ", "category": 0 },
+        { "ar": "نَاطِقٌ", "category": 0 },
+        { "ar": "دَارِسٌ", "category": 0 },
+        { "ar": "مُحَاضِرٌ", "category": 0 },
+        { "ar": "مَدْعُوٌّ", "category": 1 },
+        { "ar": "مَزِيدٌ", "category": 1 }
+      ],
+      "instruction": "Participe actif ou participe passif ?",
+      "explain": "{ar|مَدْعُوٌّ} et {ar|مَزِيدٌ} commencent par {ar|مَ} : ce sont des participes passifs. Les autres sont des participes actifs."
+    },
+    {
+      "id": "medine-t3.l05.practice-8#3",
+      "type": "question",
+      "prompt": { "fr": "De quel verbe vient {ar|دَارِسٌ} ?" },
+      "choices": [ { "ar": "دَرَسَ" }, { "ar": "دَارَ" }, { "ar": "دَخَلَ" } ],
+      "answer": 0,
+      "explain": "{ar|دَارِسٌ} : le participe actif de {ar|دَرَسَ} (« étudier »), modèle {ar|فَاعِلٌ} sans hamza : {ar|دَرَسَ} est un verbe sain."
+    },
+    {
+      "id": "medine-t3.l05.practice-8#4",
+      "type": "question",
+      "prompt": { "fr": "De quel verbe vient {ar|حَاجٌّ} ?" },
+      "choices": [ { "ar": "حَجَّ" }, { "ar": "حَاجَ" }, { "ar": "حَجَا" } ],
+      "answer": 0,
+      "explain": "{ar|حَاجٌّ} : le participe actif de {ar|حَجَّ}, un verbe doublé : les deux {ar|ج} se fondent avec une shadda."
+    },
+    {
+      "id": "medine-t3.l05.practice-8#5",
+      "type": "sort",
+      "categories": [ { "ar": "الصَّحِيحُ" }, { "ar": "الْأَجْوَفُ" }, { "ar": "النَّاقِصُ" } ],
+      "cards": [
+        { "ar": "نَطَقَ", "category": 0 },
+        { "ar": "دَرَسَ", "category": 0 },
+        { "ar": "حَجَّ", "category": 0 },
+        { "ar": "زَارَ", "category": 1 },
+        { "ar": "زَادَ", "category": 1 },
+        { "ar": "دَعَا", "category": 2 },
+        { "ar": "سَقَى", "category": 2 }
+      ],
+      "instruction": "De quel type est le verbe d'où vient ce participe ?",
+      "explain": "Un verbe sain (y compris doublé) n'a pas de lettre défectueuse. Un verbe creux en a une au milieu ({ar|زَارَ}, {ar|زَادَ}). Un verbe défectueux en a une à la fin ({ar|دَعَا}, {ar|سَقَى})."
+    },
+    {
+      "id": "medine-t3.l05.practice-8#6",
+      "type": "question",
+      "prompt": {
+        "fr": "Le serveur du texte est {ar|سَاقٍ} (ou {ar|السَّاقِي} avec l'article). De quel verbe est-il le participe actif ?"
+      },
+      "choices": [ { "ar": "سَقَى" }, { "ar": "سَاقَ" }, { "ar": "سَأَلَ" } ],
+      "answer": 0,
+      "explain": "C'est celui qui donne à boire : {ar|سَقَى}, un verbe défectueux. Le participe actif de {ar|سَاقَ} (« conduire ») est {ar|سَائِقٌ}.",
+      "context": { "dialogue": "medine-t3.l05.dialogue-2#1" }
+    },
+    {
+      "id": "medine-t3.l05.practice-8#7",
+      "type": "true_false",
+      "statement": { "fr": "{ar|مَدْعُوٌّ} est le participe passif d'un verbe creux." },
+      "answer": false,
+      "explain": "Faux : {ar|دَعَا} est un verbe défectueux, avec la lettre défectueuse à la fin ({ar|د ع و})."
+    },
+    {
+      "id": "medine-t3.l05.practice-8#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "دَعَا",
+      "answers": ["مَدْعُوٌّ"],
+      "fr": "invité",
+      "instruction": "Écris le participe passif de ce verbe (tu l'as vu dans le tableau et dans le texte).",
+      "explain": "{ar|دَعَا} → {ar|مَدْعُوٌّ} : un {ar|و} doublé."
+    }
+  ]
+}
