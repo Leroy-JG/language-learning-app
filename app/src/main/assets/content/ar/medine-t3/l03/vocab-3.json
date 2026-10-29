@@ -1,0 +1,94 @@
+{
+  "id": "medine-t3.l03.vocab-3",
+  "type": "vocabulary",
+  "title": "La guerre et le crime",
+  "icon": "mountain",
+  "screens": [
+    { "id": "medine-t3.l03.vocab-3#1", "type": "present", "item": "w:jasus" },
+    { "id": "medine-t3.l03.vocab-3#2", "type": "present", "item": "w:jundi" },
+    { "id": "medine-t3.l03.vocab-3#3", "type": "present", "item": "w:sariq" },
+    {
+      "id": "medine-t3.l03.vocab-3#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:jasus",
+      "distractors": ["w:jundi", "w:sariq"]
+    },
+    { "id": "medine-t3.l03.vocab-3#5", "type": "present", "item": "w:musaddas" },
+    { "id": "medine-t3.l03.vocab-3#6", "type": "present", "item": "w:harb" },
+    {
+      "id": "medine-t3.l03.vocab-3#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:jasus", "w:jundi", "w:sariq", "w:musaddas", "w:harb"]
+    },
+    { "id": "medine-t3.l03.vocab-3#8", "type": "present", "item": "w:dhanb" },
+    {
+      "id": "medine-t3.l03.vocab-3#9",
+      "type": "tip",
+      "title": "Des pluriels brisés",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ces noms ont un pluriel brisé : on ne peut pas le deviner, il faut l'apprendre avec le mot."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            { "from": { "ar": "جَاسُوسٌ", "fr": "un espion" }, "to": { "ar": "جَوَاسِيسُ", "fr": "des espions" } },
+            { "from": { "ar": "جُنْدِيٌّ", "fr": "un soldat" }, "to": { "ar": "جُنُودٌ", "fr": "des soldats" } },
+            { "from": { "ar": "حَرْبٌ", "fr": "une guerre" }, "to": { "ar": "حُرُوبٌ", "fr": "des guerres" } },
+            { "from": { "ar": "ذَنْبٌ", "fr": "un péché" }, "to": { "ar": "ذُنُوبٌ", "fr": "des péchés" } }
+          ]
+        },
+        { "type": "note", "tone": "warning", "text": "{ar|حَرْبٌ} est un nom féminin : on dit {ar|هٰذِهِ حَرْبٌ}." }
+      ]
+    },
+    {
+      "id": "medine-t3.l03.vocab-3#10",
+      "type": "match",
+      "mode": "sing-plur",
+      "items": ["w:jasus", "w:jundi", "w:harb", "w:dhanb"]
+    },
+    {
+      "id": "medine-t3.l03.vocab-3#11",
+      "type": "fill_gap",
+      "sentence": "هٰذِهِ {0} كَبِيرَةٌ.",
+      "fr": "C'est une grande guerre.",
+      "gaps": [ { "answers": ["حَرْبٌ"] } ],
+      "options": ["حَرْبٌ", "جَاسُوسٌ", "مُسَدَّسٌ"],
+      "explain": "{ar|كَبِيرَةٌ} est au féminin : le nom est {ar|حَرْبٌ}, féminin. {ar|جَاسُوسٌ} et {ar|مُسَدَّسٌ} sont masculins."
+    },
+    {
+      "id": "medine-t3.l03.vocab-3#12",
+      "type": "fill_gap",
+      "sentence": "هٰذَا {0} صَغِيرٌ.",
+      "fr": "C'est un petit pistolet.",
+      "gaps": [ { "answers": ["مُسَدَّسٌ"] } ],
+      "options": ["مُسَدَّسٌ", "حَرْبٌ", "جُنْدِيٌّ"],
+      "explain": "{ar|مُسَدَّسٌ} est masculin, comme l'adjectif {ar|صَغِيرٌ}."
+    },
+    {
+      "id": "medine-t3.l03.vocab-3#13",
+      "type": "order",
+      "fr": "Le soldat a tué l'espion.",
+      "answers": [["قَتَلَ", "الْجُنْدِيُّ", "الْجَاسُوسَ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le sujet ({ar|الْجُنْدِيُّ}, nominatif), puis l'objet ({ar|الْجَاسُوسَ}, accusatif)."
+    },
+    {
+      "id": "medine-t3.l03.vocab-3#14",
+      "type": "true_false",
+      "statement": { "fr": "{ar|سَارِقٌ} veut dire « celui qui vole » : c'est un voleur." },
+      "answer": true,
+      "explain": "Tu connais déjà {ar|لِصٌّ}, qui a le même sens."
+    },
+    {
+      "id": "medine-t3.l03.vocab-3#15",
+      "type": "memory",
+      "mode": "ar-fr",
+      "items": ["w:jasus", "w:jundi", "w:musaddas", "w:harb", "w:dhanb"]
+    },
+    { "id": "medine-t3.l03.vocab-3#16", "type": "typing", "ask": "fr", "item": "w:dhanb" }
+  ]
+}

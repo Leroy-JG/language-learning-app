@@ -1,0 +1,132 @@
+{
+  "id": "medine-t3.l03.grammar-1",
+  "type": "grammar",
+  "title": "Qui a agi ?",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t3.l03.grammar-1#1",
+      "type": "tip",
+      "title": "Le verbe, le sujet, l'objet",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans une phrase verbale, il y a d'ordinaire un verbe, son sujet ({ar|الْفَاعِلُ}) et son complément d'objet ({ar|الْمَفْعُولُ بِهِ}). Le professeur les range dans cet ordre : {ar|فِعْلٌ}, puis {ar|فَاعِلٌ}, puis {ar|مَفْعُولٌ بِهِ}."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Le sujet", "L'objet"],
+          "rows": [["{ar|كَتَبَ}", "{ar|زَيْدٌ}", "{ar|الدَّرْسَ}"]]
+        },
+        { "type": "example", "ar": "كَتَبَ زَيْدٌ الدَّرْسَ.", "fr": "Zayd a écrit la leçon." },
+        {
+          "type": "paragraph",
+          "text": "Mais que faire si on **ignore qui** a fait l'action, ou si on ne veut pas le dire ? Le professeur répond : {ar|نَجْعَلُ الْمَفْعُولَ بِهِ فِي مَكَانِ الْفَاعِلِ وَنُعْطِيهِ حُكْمَهُ} (« nous mettons l'objet à la place du sujet et nous lui donnons son jugement »). Son « jugement », c'est son cas : le nominatif."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l03.grammar-1#2",
+      "type": "tip",
+      "title": "Ce qui change",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "On supprime le sujet, l'objet prend sa place, et le verbe change de forme. C'est ce qu'on appelle en français **la forme passive**."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "كَتَبَ زَيْدٌ الدَّرْسَ", "fr": "Zayd a écrit la leçon" },
+              "to": { "ar": "كُتِبَ الدَّرْسُ", "fr": "La leçon a été écrite" },
+              "label": "le sujet disparaît, l'objet passe au nominatif"
+            },
+            {
+              "from": { "ar": "شَرِبَ زَيْدٌ الْمَاءَ", "fr": "Zayd a bu l'eau" },
+              "to": { "ar": "شُرِبَ الْمَاءُ", "fr": "L'eau a été bue" },
+              "label": "même chose"
+            },
+            {
+              "from": { "ar": "فَتَحَ زَيْدٌ الْبَابَ", "fr": "Zayd a ouvert la porte" },
+              "to": { "ar": "فُتِحَ الْبَابُ", "fr": "La porte a été ouverte" },
+              "label": "même chose"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "En arabe, on ne dit pas « par qui » : une fois le verbe au passif, le sujet n'est plus nommé."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l03.grammar-1#3",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|كُتِبَ الدَّرْسُ} (« la leçon a été écrite »), dit-on qui a écrit ?" },
+      "choices": [
+        { "fr": "Non : le sujet n'est pas nommé" },
+        { "fr": "Oui : c'est Zayd" },
+        { "fr": "Oui : c'est le professeur" }
+      ],
+      "answer": 0,
+      "explain": "Un verbe au passif ne nomme pas son sujet : la phrase dit seulement ce qui est arrivé à la leçon."
+    },
+    { "id": "medine-t3.l03.grammar-1#4", "type": "present", "item": "w:maluum" },
+    { "id": "medine-t3.l03.grammar-1#5", "type": "present", "item": "w:majhul" },
+    {
+      "id": "medine-t3.l03.grammar-1#6",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:majhul",
+      "distractors": ["w:maluum", "w:madi"]
+    },
+    { "id": "medine-t3.l03.grammar-1#7", "type": "present", "item": "w:fil-maluum" },
+    { "id": "medine-t3.l03.grammar-1#8", "type": "present", "item": "w:fil-majhul" },
+    {
+      "id": "medine-t3.l03.grammar-1#9",
+      "type": "sort",
+      "categories": [ { "fr": "à l'actif : le sujet est nommé" }, { "fr": "au passif : le sujet n'est pas nommé" } ],
+      "cards": [
+        { "fr": "Zayd a ouvert la porte.", "category": 0 },
+        { "fr": "La porte a été ouverte.", "category": 1 },
+        { "fr": "Le professeur a expliqué la leçon.", "category": 0 },
+        { "fr": "La leçon a été expliquée.", "category": 1 },
+        { "fr": "Les étudiants ont lu le livre.", "category": 0 },
+        { "fr": "Le livre a été lu.", "category": 1 },
+        { "fr": "Zayd a mangé le pain.", "category": 0 },
+        { "fr": "Le pain a été mangé.", "category": 1 }
+      ],
+      "instruction": "Actif ou passif ? Range chaque phrase.",
+      "explain": "À l'actif, on dit qui agit ; au passif, on ne le dit pas."
+    },
+    {
+      "id": "medine-t3.l03.grammar-1#10",
+      "type": "question",
+      "prompt": { "fr": "Dans quel cas emploie-t-on le passif ?" },
+      "choices": [
+        { "fr": "Quand on ignore qui a fait l'action, ou qu'on ne veut pas le nommer" },
+        { "fr": "Quand l'action se passe au futur" },
+        { "fr": "Quand le verbe est à l'impératif" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur le dit ainsi : « si nous ignorons qui est le sujet ». On peut aussi taire le sujet quand on ne veut pas le nommer."
+    },
+    {
+      "id": "medine-t3.l03.grammar-1#11",
+      "type": "order",
+      "fr": "La porte a été ouverte aujourd'hui.",
+      "answers": [["فُتِحَ", "الْبَابُ", "الْيَوْمَ"], ["الْبَابُ", "فُتِحَ", "الْيَوْمَ"]],
+      "punctuation": ".",
+      "explain": "Le verbe passif, puis son substitut ({ar|الْبَابُ}), puis le complément de temps."
+    },
+    {
+      "id": "medine-t3.l03.grammar-1#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "La leçon a été écrite.",
+      "answers": ["كُتِبَ الدَّرْسُ.", "الدَّرْسُ كُتِبَ."],
+      "explain": "Le verbe {ar|كُتِبَ}, puis le substitut du sujet {ar|الدَّرْسُ}, au nominatif."
+    }
+  ]
+}

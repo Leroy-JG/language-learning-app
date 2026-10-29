@@ -1,0 +1,120 @@
+{
+  "id": "medine-t3.l03.grammar-6",
+  "type": "grammar",
+  "title": "Féminin et pluriel",
+  "icon": "door",
+  "screens": [
+    {
+      "id": "medine-t3.l03.grammar-6#1",
+      "type": "tip",
+      "title": "Le verbe s'accorde avec le substitut",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un verbe au passif s'accorde avec son substitut du sujet comme un verbe à l'actif avec son sujet : si le substitut est féminin, le verbe est au féminin ; devant un pluriel, il reste au singulier."
+        },
+        {
+          "type": "table",
+          "header": ["Le substitut du sujet", "Le verbe", "Exemple"],
+          "rows": [
+            ["masculin singulier", "au masculin", "{ar|فُتِحَ الْبَابُ} : « la porte a été ouverte »"],
+            ["féminin singulier", "au féminin", "{ar|فُتِحَتِ الْمَكْتَبَةُ} : « la bibliothèque a été ouverte »"],
+            [
+              "pluriel de choses",
+              "au féminin singulier (le plus souvent)",
+              "{ar|تُفْتَحُ الْأَبْوَابُ} : « les portes sont ouvertes »"
+            ],
+            [
+              "pluriel de personnes",
+              "au singulier, au genre des personnes",
+              "{ar|سُئِلَ الطُّلَّابُ} : « les étudiants ont été interrogés »"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Dans {ar|فُتِحَتِ الْمَكْتَبَةُ}, la kasra sur le {ar|ت} vient du sukūn de {ar|فُتِحَتْ} : devant l'article {ar|الْ}, on évite deux sukūn de suite."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l03.grammar-6#2",
+      "type": "tip",
+      "title": "L'adjectif suit le substitut",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un mot qui qualifie le substitut du sujet (un adjectif) se met, lui aussi, au nominatif."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": {
+                "ar": "فَتَحَ الْمُدَرِّسُ الْمَكْتَبَةَ الْجَدِيدَةَ",
+                "fr": "L'enseignant a ouvert la nouvelle bibliothèque"
+              },
+              "to": { "ar": "فُتِحَتِ الْمَكْتَبَةُ الْجَدِيدَةُ", "fr": "La nouvelle bibliothèque a été ouverte" },
+              "label": "l'objet et son adjectif passent ensemble au nominatif"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l03.grammar-6#3",
+      "type": "sort",
+      "categories": [ { "fr": "verbe au masculin" }, { "fr": "verbe au féminin" } ],
+      "cards": [
+        { "ar": "فُتِحَ الْبَابُ", "category": 0 },
+        { "ar": "فُتِحَتِ الْمَكْتَبَةُ", "category": 1 },
+        { "ar": "كُسِرَ الْقَلَمُ", "category": 0 },
+        { "ar": "كُسِرَتِ النَّافِذَةُ", "category": 1 },
+        { "ar": "يُفْتَحُ الْبَابُ", "category": 0 },
+        { "ar": "تُفْتَحُ الْأَبْوَابُ", "category": 1 }
+      ],
+      "instruction": "Le verbe est-il au masculin ou au féminin ?",
+      "explain": "Le verbe suit le substitut : {ar|الْبَابُ} et {ar|الْقَلَمُ} sont masculins ; {ar|الْمَكْتَبَةُ} et {ar|النَّافِذَةُ} sont féminins ; {ar|الْأَبْوَابُ} est un pluriel de choses : verbe au féminin."
+    },
+    {
+      "id": "medine-t3.l03.grammar-6#4",
+      "type": "fill_gap",
+      "sentence": "{0} الْمَكْتَبَةُ.",
+      "fr": "La bibliothèque a été ouverte.",
+      "gaps": [ { "answers": ["فُتِحَتِ"] } ],
+      "options": ["فُتِحَتِ", "فُتِحَ", "فُتِحُوا"],
+      "explain": "{ar|الْمَكْتَبَةُ} est féminin : le verbe prend le {ar|ت} du féminin."
+    },
+    {
+      "id": "medine-t3.l03.grammar-6#5",
+      "type": "fill_gap",
+      "sentence": "{0} الطُّلَّابُ.",
+      "fr": "Les étudiants ont été interrogés.",
+      "gaps": [ { "answers": ["سُئِلَ"] } ],
+      "options": ["سُئِلَ", "سُئِلُوا", "سُئِلَتْ"],
+      "explain": "Devant un pluriel de personnes, le verbe reste au singulier : {ar|سُئِلَ} (masculin, pour des hommes)."
+    },
+    {
+      "id": "medine-t3.l03.grammar-6#6",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi dit-on {ar|فُتِحَتِ الْأَبْوَابُ} avec un verbe au féminin singulier ?" },
+      "choices": [
+        { "fr": "Parce que le substitut est un pluriel de choses" },
+        { "fr": "Parce que le verbe est au présent" },
+        { "fr": "Parce que le substitut est un pluriel de personnes" }
+      ],
+      "answer": 0,
+      "explain": "Le pluriel de choses se traite le plus souvent comme un féminin singulier. Pour des personnes, on garde le verbe au singulier, avec le genre des personnes."
+    },
+    {
+      "id": "medine-t3.l03.grammar-6#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "فَتَحَ الْمُدَرِّسُ الْمَكْتَبَةَ.",
+      "answers": ["فُتِحَتِ الْمَكْتَبَةُ.", "الْمَكْتَبَةُ فُتِحَتْ."],
+      "fr": "La bibliothèque a été ouverte.",
+      "instruction": "Mets cette phrase au passif.",
+      "explain": "L'objet {ar|الْمَكْتَبَةَ} devient le substitut du sujet (nominatif), et le verbe passe au féminin : {ar|فُتِحَتِ}."
+    }
+  ]
+}

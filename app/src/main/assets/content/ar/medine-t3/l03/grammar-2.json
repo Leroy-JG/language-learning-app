@@ -1,0 +1,161 @@
+{
+  "id": "medine-t3.l03.grammar-2",
+  "type": "grammar",
+  "title": "Le substitut du sujet",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t3.l03.grammar-2#1",
+      "type": "tip",
+      "title": "La définition du professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le mot qui prend la place du sujet s'appelle {ar|نَائِبُ الْفَاعِلِ} : « le substitut du sujet ». Voici sa définition :"
+        },
+        {
+          "type": "example",
+          "ar": "هُوَ الِاسْمُ الْمَرْفُوعُ الْوَاقِعُ بَعْدَ الْفِعْلِ الَّذِي لَمْ يُذْكَرْ فَاعِلُهُ.",
+          "fr": "C'est le nom au nominatif qui vient après le verbe dont le sujet n'a pas été mentionné."
+        },
+        {
+          "type": "table",
+          "header": ["Morceau", "Ce que cela veut dire"],
+          "rows": [
+            ["{ar|الِاسْمُ الْمَرْفُوعُ}", "un nom au nominatif (la damma)"],
+            ["{ar|الْوَاقِعُ بَعْدَ الْفِعْلِ}", "qui vient après le verbe"],
+            ["{ar|الَّذِي لَمْ يُذْكَرْ فَاعِلُهُ}", "dont le sujet n'a pas été mentionné"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Le verbe {ar|يُذْكَرْ} (« être mentionné ») est lui-même un verbe au passif, au jussif : il est précédé de {ar|لَمْ}."
+        }
+      ]
+    },
+    { "id": "medine-t3.l03.grammar-2#2", "type": "present", "item": "w:naib-fail" },
+    {
+      "id": "medine-t3.l03.grammar-2#3",
+      "type": "tip",
+      "title": "Trois changements",
+      "blocks": [
+        { "type": "paragraph", "text": "Le professeur donne deux exemples :" },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "ضَرَبَ زَيْدٌ يَاسِرًا", "fr": "Zayd a frappé Yāsir" },
+              "to": { "ar": "ضُرِبَ يَاسِرٌ", "fr": "Yāsir a été frappé" }
+            },
+            {
+              "from": { "ar": "قَرَأَ زَيْدٌ الْكِتَابَ", "fr": "Zayd a lu le livre" },
+              "to": { "ar": "قُرِئَ الْكِتَابُ", "fr": "Le livre a été lu" }
+            }
+          ]
+        },
+        { "type": "paragraph", "text": "**1.** L'objet prend la place du sujet et devient le substitut du sujet." },
+        {
+          "type": "paragraph",
+          "text": "**2.** Il prend le même jugement que le sujet : le nominatif (on passe de {ar|يَاسِرًا} à {ar|يَاسِرٌ})."
+        },
+        { "type": "paragraph", "text": "**3.** Le verbe change de forme (voyelles) pour montrer ce changement." }
+      ]
+    },
+    {
+      "id": "medine-t3.l03.grammar-2#4",
+      "type": "spot",
+      "instruction": "Touche le substitut du sujet.",
+      "words": ["قُرِئَ", "الْكِتَابُ"],
+      "answers": [1],
+      "fr": "Le livre a été lu.",
+      "explain": "{ar|الْكِتَابُ} est l'ancien complément d'objet. Il a pris la place du sujet : c'est le substitut du sujet, au nominatif."
+    },
+    {
+      "id": "medine-t3.l03.grammar-2#5",
+      "type": "spot",
+      "instruction": "Touche le substitut du sujet.",
+      "words": ["ضُرِبَ", "يَاسِرٌ"],
+      "answers": [1],
+      "fr": "Yāsir a été frappé.",
+      "explain": "{ar|يَاسِرٌ} était l'objet ({ar|يَاسِرًا}). Maintenant, il est au nominatif."
+    },
+    {
+      "id": "medine-t3.l03.grammar-2#6",
+      "type": "tip",
+      "title": "Analyser deux phrases",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur analyse ainsi la phrase à l'actif, puis la phrase au passif :"
+        },
+        { "type": "paragraph", "text": "**Zayd a mangé le pain.**" },
+        {
+          "type": "table",
+          "header": ["Mot", "Analyse"],
+          "rows": [
+            ["{ar|أَكَلَ}", "{ar|فِعْلٌ مَاضٍ مَبْنِيٌّ لِلْمَعْلُومِ}"],
+            ["{ar|زَيْدٌ}", "{ar|فَاعِلٌ مَرْفُوعٌ}"],
+            ["{ar|الْخُبْزَ}", "{ar|مَفْعُولٌ بِهِ مَنْصُوبٌ}"]
+          ]
+        },
+        { "type": "paragraph", "text": "**Le pain a été mangé.**" },
+        {
+          "type": "table",
+          "header": ["Mot", "Analyse"],
+          "rows": [
+            ["{ar|أُكِلَ}", "{ar|فِعْلٌ مَاضٍ مَبْنِيٌّ لِلْمَجْهُولِ}"],
+            ["{ar|الْخُبْزُ}", "{ar|نَائِبٌ عَنِ الْفَاعِلِ مَرْفُوعٌ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l03.grammar-2#7",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|أُكِلَ الْخُبْزُ} (« le pain a été mangé »), que dit-on du mot {ar|الْخُبْزُ} ?" },
+      "choices": [ { "ar": "نَائِبُ فَاعِلٍ مَرْفُوعٌ" }, { "ar": "فَاعِلٌ مَرْفُوعٌ" }, { "ar": "مَفْعُولٌ بِهِ مَنْصُوبٌ" } ],
+      "answer": 0,
+      "explain": "Le verbe est au passif : le mot qui le suit est un {ar|نَائِبُ فَاعِلٍ}, au nominatif ({ar|مَرْفُوعٌ})."
+    },
+    {
+      "id": "medine-t3.l03.grammar-2#8",
+      "type": "question",
+      "prompt": { "fr": "Et du verbe {ar|أُكِلَ} (« a été mangé ») ?" },
+      "choices": [
+        { "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ لِلْمَجْهُولِ" },
+        { "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ لِلْمَعْلُومِ" },
+        { "ar": "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ" }
+      ],
+      "answer": 0,
+      "explain": "C'est un verbe au passé ({ar|مَاضٍ}), au passif ({ar|لِلْمَجْهُولِ}). À l'actif, on aurait dit {ar|لِلْمَعْلُومِ}."
+    },
+    {
+      "id": "medine-t3.l03.grammar-2#9",
+      "type": "fill_gap",
+      "sentence": "ضُرِبَ {0}.",
+      "fr": "Yāsir a été frappé.",
+      "gaps": [ { "answers": ["يَاسِرٌ"] } ],
+      "options": ["يَاسِرٌ", "زَيْدٌ", "يَاسِرًا"],
+      "instruction": "« Zayd a frappé Yāsir » : mets la phrase au passif.",
+      "explain": "C'est l'ancien objet ({ar|يَاسِرًا}) qui devient le substitut du sujet, au nominatif : {ar|يَاسِرٌ}."
+    },
+    {
+      "id": "medine-t3.l03.grammar-2#10",
+      "type": "order",
+      "fr": "Le pain a été mangé hier.",
+      "answers": [["أُكِلَ", "الْخُبْزُ", "أَمْسِ"]],
+      "punctuation": ".",
+      "explain": "Le verbe passif, le substitut du sujet, puis {ar|أَمْسِ} (« hier »)."
+    },
+    {
+      "id": "medine-t3.l03.grammar-2#11",
+      "type": "typing",
+      "ask": "question",
+      "question": "قَرَأَ زَيْدٌ الْكِتَابَ.",
+      "answers": ["قُرِئَ الْكِتَابُ."],
+      "fr": "Le livre a été lu.",
+      "instruction": "Mets cette phrase au passif.",
+      "explain": "On supprime {ar|زَيْدٌ}, le verbe devient {ar|قُرِئَ} et l'objet passe au nominatif : {ar|الْكِتَابُ}."
+    }
+  ]
+}

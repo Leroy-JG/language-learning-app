@@ -1,0 +1,148 @@
+{
+  "id": "medine-t3.l03.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t3.l03.quiz#1",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:naib-fail",
+      "distractors": ["w:fil-majhul", "w:fil-maluum"]
+    },
+    {
+      "id": "medine-t3.l03.quiz#2",
+      "type": "question",
+      "prompt": { "fr": "Dans « La porte a été ouverte » ({ar|فُتِحَ الْبَابُ}), le mot {ar|الْبَابُ} est…" },
+      "choices": [
+        { "fr": "le substitut du sujet, au nominatif" },
+        { "fr": "le sujet d'un verbe à l'actif" },
+        { "fr": "un complément d'objet, à l'accusatif" }
+      ],
+      "answer": 0,
+      "explain": "Le verbe est au passif : le mot qui le suit est le substitut du sujet, et il est au nominatif."
+    },
+    {
+      "id": "medine-t3.l03.quiz#3",
+      "type": "sort",
+      "categories": [ { "fr": "à l'actif" }, { "fr": "au passif" } ],
+      "cards": [
+        { "fr": "Le soldat a pris le pistolet.", "category": 0 },
+        { "fr": "Le pistolet a été pris.", "category": 1 },
+        { "fr": "Idrīs a perdu son livre.", "category": 0 },
+        { "fr": "Son livre a été perdu.", "category": 1 },
+        { "fr": "Le portier a fermé la porte.", "category": 0 },
+        { "fr": "La porte a été fermée.", "category": 1 }
+      ],
+      "instruction": "Actif ou passif ?",
+      "explain": "À l'actif, le sujet agit et il est nommé ; au passif, il n'est pas nommé."
+    },
+    {
+      "id": "medine-t3.l03.quiz#4",
+      "type": "spot",
+      "instruction": "Touche le substitut du sujet.",
+      "words": ["أُكِلَ", "الْخُبْزُ", "أَمْسِ."],
+      "answers": [1],
+      "fr": "Le pain a été mangé hier.",
+      "explain": "{ar|الْخُبْزُ} est l'ancien objet, devenu substitut du sujet. {ar|أَمْسِ} est un complément de temps."
+    },
+    {
+      "id": "medine-t3.l03.quiz#5",
+      "type": "question",
+      "prompt": { "fr": "Au passé passif, quelle voyelle prend la première lettre du verbe ?" },
+      "choices": [ { "fr": "une damma" }, { "fr": "une fatha" }, { "fr": "une kasra" } ],
+      "answer": 0,
+      "explain": "{ar|فَعَلَ} devient {ar|فُعِلَ} : damma sur la première lettre, kasra sur l'avant-dernière."
+    },
+    {
+      "id": "medine-t3.l03.quiz#6",
+      "type": "fill_gap",
+      "sentence": "{0} النَّافِذَةُ.",
+      "fr": "La fenêtre a été cassée.",
+      "gaps": [ { "answers": ["كُسِرَتِ"] } ],
+      "options": ["كُسِرَتِ", "كُسِرَ", "كُسِرُوا"],
+      "explain": "{ar|النَّافِذَةُ} est féminin : le verbe prend le {ar|ت} du féminin, avec une kasra devant l'article."
+    },
+    {
+      "id": "medine-t3.l03.quiz#7",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:siwar",
+      "distractors": ["w:habba", "w:musaddas"]
+    },
+    {
+      "id": "medine-t3.l03.quiz#8",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:saraqa", "w:istataa", "w:samma", "w:awwada", "w:halla"]
+    },
+    {
+      "id": "medine-t3.l03.quiz#9",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|ضُرِبْتَ} (« tu as été frappé »), le {ar|تَ} est un pronom du nominatif." },
+      "answer": true,
+      "explain": "Le substitut du sujet est toujours au nominatif : le pronom de l'objet ({ar|كَ}) est devenu {ar|تَ}."
+    },
+    {
+      "id": "medine-t3.l03.quiz#10",
+      "type": "question",
+      "prompt": { "fr": "Comment dit-on « vous avez été interrogés » ?" },
+      "choices": [ { "ar": "سُئِلْتُمْ" }, { "ar": "سُئِلُوا" }, { "ar": "سُئِلْنَ" } ],
+      "answer": 0,
+      "explain": "« Vous » : {ar|تُمْ}. {ar|سُئِلُوا} veut dire « ils ont été interrogés », et {ar|سُئِلْنَ} « elles ont été interrogées »."
+    },
+    {
+      "id": "medine-t3.l03.quiz#11",
+      "type": "order",
+      "fr": "Le livre a été volé hier.",
+      "answers": [["سُرِقَ", "الْكِتَابُ", "الْبَارِحَةَ"], ["الْكِتَابُ", "سُرِقَ", "الْبَارِحَةَ"]],
+      "punctuation": ".",
+      "explain": "Le verbe passif, son substitut ({ar|الْكِتَابُ}), puis {ar|الْبَارِحَةَ} (« hier »)."
+    },
+    {
+      "id": "medine-t3.l03.quiz#12",
+      "type": "question",
+      "prompt": { "fr": "Quel mois est le neuvième de l'année de l'hégire ?" },
+      "choices": [ { "ar": "رَمَضَانُ" }, { "ar": "رَجَبٌ" }, { "ar": "شَعْبَانُ" } ],
+      "answer": 0,
+      "explain": "{ar|رَجَبٌ} est le septième, {ar|شَعْبَانُ} le huitième, et {ar|رَمَضَانُ} le neuvième."
+    },
+    {
+      "id": "medine-t3.l03.quiz#13",
+      "type": "fill_gap",
+      "sentence": "الِاسْمُ {0} مُذَكَّرٌ وَإِمَّا مُؤَنَّثٌ.",
+      "fr": "Le nom est soit masculin, soit féminin.",
+      "gaps": [ { "answers": ["إِمَّا"] } ],
+      "options": ["إِمَّا", "ثُمَّ", "لَمْ"],
+      "explain": "On répète {ar|إِمَّا} devant chacun des deux choix."
+    },
+    {
+      "id": "medine-t3.l03.quiz#14",
+      "type": "typing",
+      "ask": "question",
+      "question": "كَتَبَ الطَّالِبُ الدَّرْسَ.",
+      "answers": ["كُتِبَ الدَّرْسُ."],
+      "fr": "La leçon a été écrite.",
+      "instruction": "Mets cette phrase au passif.",
+      "explain": "On supprime {ar|الطَّالِبُ} ; {ar|الدَّرْسَ} devient {ar|الدَّرْسُ} ; {ar|كَتَبَ} devient {ar|كُتِبَ}."
+    },
+    {
+      "id": "medine-t3.l03.quiz#15",
+      "type": "spot",
+      "instruction": "Touche le substitut du sujet.",
+      "words": ["يُسْمَعُ", "الْأَذَانُ", "بِوُضُوحٍ."],
+      "answers": [1],
+      "fr": "L'appel à la prière est entendu clairement.",
+      "explain": "{ar|الْأَذَانُ} est le substitut du sujet de {ar|يُسْمَعُ}. {ar|بِوُضُوحٍ} (« clairement ») est un complément."
+    },
+    {
+      "id": "medine-t3.l03.quiz#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les portes ont été ouvertes.",
+      "answers": ["فُتِحَتِ الْأَبْوَابُ."],
+      "explain": "{ar|الْأَبْوَابُ} est un pluriel de choses : le verbe passif est au féminin singulier, {ar|فُتِحَتِ}."
+    }
+  ]
+}

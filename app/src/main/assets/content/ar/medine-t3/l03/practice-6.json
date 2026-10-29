@@ -1,0 +1,173 @@
+{
+  "id": "medine-t3.l03.practice-6",
+  "type": "grammar",
+  "title": "Mettre les phrases au passif",
+  "icon": "speech",
+  "screens": [
+    {
+      "id": "medine-t3.l03.practice-6#1",
+      "type": "tip",
+      "title": "Exercice 6 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne quatre modèles, puis dix phrases à mettre au passif. Une fois le verbe au passif, on supprime le sujet, l'objet prend sa place au nominatif, et le verbe s'accorde avec lui."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "فَهِمَ الطُّلَّابُ الدَّرْسَ", "fr": "Les étudiants ont compris la leçon" },
+              "to": { "ar": "فُهِمَ الدَّرْسُ", "fr": "La leçon a été comprise" }
+            },
+            {
+              "from": { "ar": "فَتَحَ الْبَوَّابُ الْبَابَ", "fr": "Le portier a ouvert la porte" },
+              "to": { "ar": "فُتِحَ الْبَابُ", "fr": "La porte a été ouverte" }
+            },
+            {
+              "from": { "ar": "سَرَقَ اللِّصُّ السَّاعَةَ", "fr": "Le voleur a volé la montre" },
+              "to": { "ar": "سُرِقَتِ السَّاعَةُ", "fr": "La montre a été volée" },
+              "label": "verbe féminin : {ar|السَّاعَةُ} est féminin"
+            },
+            {
+              "from": {
+                "ar": "يَفْتَحُ التُّجَّارُ الدَّكَاكِينَ الْآنَ",
+                "fr": "Les commerçants ouvrent les boutiques maintenant"
+              },
+              "to": { "ar": "تُفْتَحُ الدَّكَاكِينُ الْآنَ", "fr": "Les boutiques sont ouvertes maintenant" },
+              "label": "pluriel de choses : verbe féminin singulier"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l03.practice-6#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "يَشْرَحُ الْمُدَرِّسُ الدَّرْسَ مَرَّتَيْنِ.",
+      "answers": ["يُشْرَحُ الدَّرْسُ مَرَّتَيْنِ."],
+      "fr": "La leçon est expliquée deux fois.",
+      "instruction": "Mets cette phrase au passif.",
+      "explain": "On supprime {ar|الْمُدَرِّسُ} ; {ar|الدَّرْسَ} devient {ar|الدَّرْسُ} ; {ar|يَشْرَحُ} devient {ar|يُشْرَحُ}."
+    },
+    {
+      "id": "medine-t3.l03.practice-6#3",
+      "type": "order",
+      "fr": "Le Messie n'a pas été crucifié.",
+      "answers": [["مَا", "صُلِبَ", "الْمَسِيحُ"]],
+      "punctuation": ".",
+      "instruction": "Mets au passif : {ar|مَا صَلَبَ الْيَهُودُ الْمَسِيحَ}.",
+      "explain": "{ar|الْيَهُودُ} disparaît ; {ar|الْمَسِيحَ} devient {ar|الْمَسِيحُ}, et {ar|صَلَبَ} devient {ar|صُلِبَ}."
+    },
+    {
+      "id": "medine-t3.l03.practice-6#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "يَقْرَأُ الطَّالِبُ الدَّرْسَ بِصَوْتٍ عَالٍ.",
+      "answers": ["يُقْرَأُ الدَّرْسُ بِصَوْتٍ عَالٍ."],
+      "fr": "La leçon est lue à voix haute.",
+      "instruction": "Mets cette phrase au passif.",
+      "explain": "{ar|بِصَوْتٍ عَالٍ} ne change pas : c'est un complément, pas le sujet."
+    },
+    {
+      "id": "medine-t3.l03.practice-6#5",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi le verbe est-il au féminin dans {ar|تُعْبَدُ الْأَوْثَانُ} ?" },
+      "choices": [
+        { "fr": "Parce que {ar|الْأَوْثَانُ} est un pluriel de choses" },
+        { "fr": "Parce que {ar|الْأَوْثَانُ} est un nom féminin singulier" },
+        { "fr": "Parce que le verbe est au passé" }
+      ],
+      "answer": 0,
+      "explain": "Un pluriel de choses se traite le plus souvent comme un féminin singulier : {ar|تُعْبَدُ}."
+    },
+    {
+      "id": "medine-t3.l03.practice-6#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "يَعْبُدُ النَّاسُ الْأَوْثَانَ فِي كَثِيرٍ مِنَ الْبِلَادِ.",
+      "answers": ["تُعْبَدُ الْأَوْثَانُ فِي كَثِيرٍ مِنَ الْبِلَادِ."],
+      "fr": "Les idoles sont adorées dans beaucoup de pays.",
+      "instruction": "Mets cette phrase au passif.",
+      "explain": "{ar|الْأَوْثَانَ} devient {ar|الْأَوْثَانُ} ; le verbe passe au féminin : {ar|تُعْبَدُ}."
+    },
+    {
+      "id": "medine-t3.l03.practice-6#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَنَعَ الْمُدِيرُ الطُّلَّابَ الْمُتَأَخِّرِينَ مِنَ الدُّخُولِ.",
+      "answers": ["مُنِعَ الطُّلَّابُ الْمُتَأَخِّرُونَ مِنَ الدُّخُولِ."],
+      "fr": "Les étudiants en retard ont été empêchés d'entrer.",
+      "instruction": "Mets cette phrase au passif.",
+      "explain": "{ar|الطُّلَّابَ} devient {ar|الطُّلَّابُ}, et l'adjectif {ar|الْمُتَأَخِّرِينَ} devient {ar|الْمُتَأَخِّرُونَ} : lui aussi passe au nominatif. Le verbe reste au singulier masculin devant un pluriel de personnes."
+    },
+    {
+      "id": "medine-t3.l03.practice-6#8",
+      "type": "spot",
+      "instruction": "Touche l'adjectif qui qualifie le substitut du sujet.",
+      "words": ["مُنِعَ", "الطُّلَّابُ", "الْمُتَأَخِّرُونَ", "مِنَ", "الدُّخُولِ."],
+      "answers": [2],
+      "fr": "Les étudiants en retard ont été empêchés d'entrer.",
+      "explain": "{ar|الْمُتَأَخِّرُونَ} qualifie {ar|الطُّلَّابُ} : il est lui aussi au nominatif (pluriel régulier en {ar|◌ُونَ})."
+    },
+    {
+      "id": "medine-t3.l03.practice-6#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "لَمْ يَخْلُقِ اللَّهُ مِثْلَهُمْ فِي الْبِلَادِ.",
+      "answers": ["لَمْ يُخْلَقْ مِثْلُهُمْ فِي الْبِلَادِ."],
+      "fr": "On n'a pas créé leur pareil dans les pays.",
+      "instruction": "Mets cette phrase au passif.",
+      "explain": "{ar|اللَّهُ} disparaît ; {ar|مِثْلَهُمْ} devient {ar|مِثْلُهُمْ} (le pronom {ar|هُمْ} ne change pas) ; {ar|يَخْلُقِ} devient {ar|يُخْلَقْ}, toujours au jussif après {ar|لَمْ}."
+    },
+    {
+      "id": "medine-t3.l03.practice-6#10",
+      "type": "order",
+      "fr": "Une belle mosquée est construite dans notre quartier.",
+      "answers": [["يُبْنَى", "مَسْجِدٌ", "جَمِيلٌ", "فِي", "حَيِّنَا"]],
+      "punctuation": ".",
+      "instruction": "Mets au passif : {ar|تَبْنِي الْحُكُومَةُ مَسْجِدًا جَمِيلًا فِي حَيِّنَا}.",
+      "explain": "{ar|مَسْجِدًا جَمِيلًا} passe au nominatif, avec son adjectif : {ar|مَسْجِدٌ جَمِيلٌ}. Le verbe devient {ar|يُبْنَى}."
+    },
+    {
+      "id": "medine-t3.l03.practice-6#11",
+      "type": "typing",
+      "ask": "question",
+      "question": "صَبَّ الرَّجُلُ الْقَهْوَةَ فِي الْفَنَاجِينِ.",
+      "answers": ["صُبَّتِ الْقَهْوَةُ فِي الْفَنَاجِينِ."],
+      "fr": "Le café a été versé dans les tasses.",
+      "instruction": "Mets cette phrase au passif.",
+      "explain": "{ar|صَبَّ} devient {ar|صُبَّ}, au féminin devant {ar|الْقَهْوَةُ} : {ar|صُبَّتِ}."
+    },
+    {
+      "id": "medine-t3.l03.practice-6#12",
+      "type": "spot",
+      "instruction": "Touche le substitut du sujet.",
+      "words": ["صُبَّتِ", "الْقَهْوَةُ", "فِي", "الْفَنَاجِينِ."],
+      "answers": [1],
+      "fr": "Le café a été versé dans les tasses.",
+      "explain": "{ar|الْقَهْوَةُ} est le substitut du sujet, au nominatif. {ar|فِي الْفَنَاجِينِ} dit où."
+    },
+    {
+      "id": "medine-t3.l03.practice-6#13",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا عَرَفَ الطُّلَّابُ اسْمَهُ.",
+      "answers": ["مَا عُرِفَ اسْمُهُ."],
+      "fr": "Son nom n'a pas été connu.",
+      "instruction": "Mets cette phrase au passif.",
+      "explain": "{ar|اسْمَهُ} devient {ar|اسْمُهُ} ; le verbe devient {ar|عُرِفَ}."
+    },
+    {
+      "id": "medine-t3.l03.practice-6#14",
+      "type": "typing",
+      "ask": "question",
+      "question": "لَا يَجِدُ النَّاسُ السَّمَكَ فِي السُّوقِ هٰذِهِ الْأَيَّامَ.",
+      "answers": ["لَا يُوجَدُ السَّمَكُ فِي السُّوقِ هٰذِهِ الْأَيَّامَ."],
+      "fr": "On ne trouve pas de poisson au marché ces jours-ci.",
+      "instruction": "Mets cette phrase au passif.",
+      "explain": "{ar|يَجِدُ} devient {ar|يُوجَدُ} (le {ar|و} revient) ; {ar|السَّمَكَ} devient {ar|السَّمَكُ}."
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "medine-t3.l03.vocab-5",
+  "type": "vocabulary",
+  "title": "Les piliers et la foi",
+  "icon": "mosque",
+  "screens": [
+    { "id": "medine-t3.l03.vocab-5#1", "type": "present", "item": "w:shahada" },
+    { "id": "medine-t3.l03.vocab-5#2", "type": "present", "item": "w:zakat" },
+    { "id": "medine-t3.l03.vocab-5#3", "type": "present", "item": "w:itaa" },
+    {
+      "id": "medine-t3.l03.vocab-5#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:zakat",
+      "distractors": ["w:shahada", "w:itaa"]
+    },
+    { "id": "medine-t3.l03.vocab-5#5", "type": "present", "item": "w:sawm" },
+    {
+      "id": "medine-t3.l03.vocab-5#6",
+      "type": "tip",
+      "title": "Cinq piliers",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans un hadith, le Prophète (que la prière et la paix d'Allah soient sur lui) dit que l'islam est bâti sur cinq choses. Plusieurs mots de cette activité y figurent :"
+        },
+        {
+          "type": "table",
+          "header": ["Le pilier", "En arabe"],
+          "rows": [
+            [
+              "l'attestation de foi",
+              "{ar|شَهَادَةُ أَنْ لَا إِلٰهَ إِلَّا اللَّهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللَّهِ}"
+            ],
+            ["la prière", "{ar|إِقَامُ الصَّلَاةِ}"],
+            ["l'aumône légale", "{ar|إِيتَاءُ الزَّكَاةِ}"],
+            ["le pèlerinage", "{ar|الْحَجُّ}"],
+            ["le jeûne de Ramadan", "{ar|صَوْمُ رَمَضَانَ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "{ar|إِقَامٌ} est une forme du nom d'action {ar|إِقَامَةٌ} (sans le {ar|ة}) : on la trouve aussi dans le Coran, {ar|وَإِقَامَ الصَّلَاةِ} (21:73)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l03.vocab-5#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:shahada", "w:zakat", "w:itaa", "w:sawm"]
+    },
+    { "id": "medine-t3.l03.vocab-5#8", "type": "present", "item": "w:wathan" },
+    { "id": "medine-t3.l03.vocab-5#9", "type": "present", "item": "w:sabil" },
+    {
+      "id": "medine-t3.l03.vocab-5#10",
+      "type": "fill_gap",
+      "sentence": "إِيتَاءُ {0}.",
+      "fr": "Le fait de donner la zakāt.",
+      "gaps": [ { "answers": ["الزَّكَاةِ"] } ],
+      "options": ["الزَّكَاةِ", "الصَّوْمِ", "الْأَوْثَانِ"],
+      "explain": "On « donne » la zakāt : {ar|إِيتَاءُ الزَّكَاةِ}. {ar|الزَّكَاةِ} est au génitif, après le nom d'action {ar|إِيتَاءُ}."
+    },
+    { "id": "medine-t3.l03.vocab-5#11", "type": "build", "item": "w:zakat", "extra": ["ه", "ص"] },
+    {
+      "id": "medine-t3.l03.vocab-5#12",
+      "type": "true_false",
+      "statement": { "fr": "{ar|سَبِيلٌ} peut être masculin ou féminin." },
+      "answer": true,
+      "explain": "Les dictionnaires l'admettent : le Coran dit {ar|هٰذِهِ سَبِيلِي} (12:108). Dans ce cours, on l'emploie au masculin."
+    },
+    {
+      "id": "medine-t3.l03.vocab-5#13",
+      "type": "order",
+      "fr": "Dans la voie d'Allah.",
+      "answers": [["فِي", "سَبِيلِ", "اللَّهِ"]],
+      "punctuation": ".",
+      "explain": "{ar|سَبِيلِ} est au génitif après {ar|فِي}, et {ar|اللَّهِ} est au génitif après lui (annexion)."
+    },
+    { "id": "medine-t3.l03.vocab-5#14", "type": "typing", "ask": "fr", "item": "w:sawm" }
+  ]
+}

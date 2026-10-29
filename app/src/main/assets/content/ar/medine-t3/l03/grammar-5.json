@@ -1,0 +1,171 @@
+{
+  "id": "medine-t3.l03.grammar-5",
+  "type": "grammar",
+  "title": "« Interroger » à toutes les personnes",
+  "icon": "teacher",
+  "screens": [
+    {
+      "id": "medine-t3.l03.grammar-5#1",
+      "type": "tip",
+      "title": "Le passé : il, ils, elle, elles",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur prend le verbe {ar|سَأَلَ} (« interroger ») et le met au passif à toutes les personnes. À gauche, la phrase à l'actif ; au milieu, le verbe qu'on obtient quand le pronom-objet devient le substitut du sujet."
+        },
+        {
+          "type": "table",
+          "header": ["À l'actif", "Au passif", "Sens"],
+          "rows": [
+            ["{ar|سَأَلَهُ الْمُدَرِّسُ}", "{ar|سُئِلَ}", "il a été interrogé"],
+            ["{ar|سَأَلَهُمُ الْمُدَرِّسُ}", "{ar|سُئِلُوا}", "ils ont été interrogés"],
+            ["{ar|سَأَلَهَا الْأَبُ}", "{ar|سُئِلَتْ}", "elle a été interrogée"],
+            ["{ar|سَأَلَهُنَّ الْأَبُ}", "{ar|سُئِلْنَ}", "elles ont été interrogées"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "La hamza de {ar|سَأَلَ} s'écrit sur un {ar|ا} à l'actif, et sur un {ar|ئ} au passif : {ar|سُئِلَ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l03.grammar-5#2",
+      "type": "tip",
+      "title": "Le passé : tu, vous, je, nous",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["À l'actif", "Au passif", "Sens"],
+          "rows": [
+            ["{ar|سَأَلَكَ الْمُدَرِّسُ}", "{ar|سُئِلْتَ}", "tu as été interrogé"],
+            ["{ar|سَأَلَكُمُ الْمُدَرِّسُ}", "{ar|سُئِلْتُمْ}", "vous avez été interrogés"],
+            ["{ar|سَأَلَكِ الْأَبُ}", "{ar|سُئِلْتِ}", "tu as été interrogée"],
+            ["{ar|سَأَلَكُنَّ الْأَبُ}", "{ar|سُئِلْتُنَّ}", "vous (femmes) avez été interrogées"],
+            ["{ar|سَأَلَنِي الْمُدَرِّسُ}", "{ar|سُئِلْتُ}", "j'ai été interrogé(e)"],
+            ["{ar|سَأَلَنَا الْمُدَرِّسُ}", "{ar|سُئِلْنَا}", "nous avons été interrogés"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l03.grammar-5#3",
+      "type": "tip",
+      "title": "Quel est le substitut du sujet ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans chaque verbe passif, le substitut du sujet est soit un pronom caché, soit la terminaison qu'on voit à la fin du verbe. Le professeur la nomme :"
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Son substitut du sujet"],
+          "rows": [
+            ["{ar|سُئِلَ}", "un pronom caché ({ar|هُوَ})"],
+            ["{ar|سُئِلَتْ}", "un pronom caché ({ar|هِيَ})"],
+            ["{ar|سُئِلُوا}", "le {ar|و} ({ar|الْوَاوُ})"],
+            ["{ar|سُئِلْنَ}", "le {ar|ن} ({ar|النُّونُ}) : « elles »"],
+            ["{ar|سُئِلْتَ}, {ar|سُئِلْتِ}, {ar|سُئِلْتُ}", "le {ar|ت} ({ar|التَّاءُ})"],
+            ["{ar|سُئِلْتُمْ}", "{ar|تُمْ}"],
+            ["{ar|سُئِلْتُنَّ}", "{ar|تُنَّ}"],
+            ["{ar|سُئِلْنَا}", "{ar|نَا}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Ce sont exactement les terminaisons du passé à l'actif, que tu connais : {ar|كَتَبْتُمْ}, {ar|كَتَبُوا}, {ar|كَتَبْنَ}…"
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l03.grammar-5#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|سُئِلُوا} (« ils ont été interrogés »), quel est le substitut du sujet ?" },
+      "choices": [ { "fr": "le {ar|و} final" }, { "fr": "le {ar|ل}" }, { "fr": "un pronom caché" } ],
+      "answer": 0,
+      "explain": "Le {ar|و} de {ar|سُئِلُوا} est le pronom « ils » : c'est le substitut du sujet."
+    },
+    {
+      "id": "medine-t3.l03.grammar-5#5",
+      "type": "sort",
+      "categories": [ { "fr": "un pronom caché" }, { "fr": "un pronom écrit à la fin du verbe" } ],
+      "cards": [
+        { "ar": "سُئِلَ", "category": 0 },
+        { "ar": "يُسْأَلُ", "category": 0 },
+        { "ar": "تُسْأَلُ", "category": 0 },
+        { "ar": "أُسْأَلُ", "category": 0 },
+        { "ar": "سُئِلُوا", "category": 1 },
+        { "ar": "سُئِلْتُمْ", "category": 1 },
+        { "ar": "يُسْأَلُونَ", "category": 1 },
+        { "ar": "تُسْأَلِينَ", "category": 1 }
+      ],
+      "instruction": "Le substitut du sujet est-il caché ou écrit ?",
+      "explain": "Un pronom écrit se voit à la fin : {ar|◌ُوا}, {ar|تُمْ}, {ar|◌ُونَ}, {ar|◌ِينَ}. Quand rien n'est écrit, le pronom est caché."
+    },
+    {
+      "id": "medine-t3.l03.grammar-5#6",
+      "type": "tip",
+      "title": "Le présent : les dix personnes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au présent, la lettre du début ({ar|يُ}, {ar|تُ}, {ar|أُ}, {ar|نُ}) dit la personne, et la damma qu'elle porte est la marque du passif."
+        },
+        {
+          "type": "table",
+          "header": ["À l'actif", "Au passif", "Sens"],
+          "rows": [
+            ["{ar|يَسْأَلُهُ الْمُدَرِّسُ}", "{ar|يُسْأَلُ}", "il est interrogé"],
+            ["{ar|يَسْأَلُهُمُ الْمُدَرِّسُ}", "{ar|يُسْأَلُونَ}", "ils sont interrogés"],
+            ["{ar|يَسْأَلُهَا الْأَبُ}", "{ar|تُسْأَلُ}", "elle est interrogée"],
+            ["{ar|يَسْأَلُهُنَّ الْأَبُ}", "{ar|يُسْأَلْنَ}", "elles sont interrogées"],
+            ["{ar|يَسْأَلُكَ الْمُدَرِّسُ}", "{ar|تُسْأَلُ}", "tu es interrogé"],
+            ["{ar|يَسْأَلُكُمُ الْمُدَرِّسُ}", "{ar|تُسْأَلُونَ}", "vous êtes interrogés"],
+            ["{ar|يَسْأَلُكِ الْأَبُ}", "{ar|تُسْأَلِينَ}", "tu es interrogée"],
+            ["{ar|يَسْأَلُكُنَّ الْأَبُ}", "{ar|تُسْأَلْنَ}", "vous (femmes) êtes interrogées"],
+            ["{ar|يَسْأَلُنِي الْمُدَرِّسُ}", "{ar|أُسْأَلُ}", "je suis interrogé(e)"],
+            ["{ar|يَسْأَلُنَا الْمُدَرِّسُ}", "{ar|نُسْأَلُ}", "nous sommes interrogés"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Remarque : {ar|تُسْأَلُ} veut dire à la fois « elle est interrogée » et « tu es interrogé » : seul le contexte les distingue."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l03.grammar-5#7",
+      "type": "fill_gap",
+      "sentence": "هُمْ {0}.",
+      "fr": "Ils ont été interrogés.",
+      "gaps": [ { "answers": ["سُئِلُوا"] } ],
+      "options": ["سُئِلُوا", "سُئِلَ", "سُئِلْنَ"],
+      "explain": "{ar|هُمْ} (« ils ») : le pronom qui correspond est le {ar|و} de {ar|سُئِلُوا}."
+    },
+    {
+      "id": "medine-t3.l03.grammar-5#8",
+      "type": "question",
+      "prompt": { "fr": "Comment dit-on « vous êtes interrogés » (à plusieurs hommes) ?" },
+      "choices": [ { "ar": "تُسْأَلُونَ" }, { "ar": "يُسْأَلُونَ" }, { "ar": "تُسْأَلِينَ" } ],
+      "answer": 0,
+      "explain": "« Vous » commence par {ar|تُ} et la fin {ar|ونَ} montre le pluriel masculin. {ar|يُسْأَلُونَ} veut dire « ils sont interrogés », et {ar|تُسْأَلِينَ} « tu es interrogée »."
+    },
+    {
+      "id": "medine-t3.l03.grammar-5#9",
+      "type": "fill_gap",
+      "sentence": "نَحْنُ {0}.",
+      "fr": "Nous avons été interrogés.",
+      "gaps": [ { "answers": ["سُئِلْنَا"] } ],
+      "options": ["سُئِلْنَا", "سُئِلُوا", "سُئِلَتْ"],
+      "explain": "{ar|نَحْنُ} (« nous ») : le pronom qui correspond est {ar|نَا}."
+    },
+    {
+      "id": "medine-t3.l03.grammar-5#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Elle est interrogée.",
+      "answers": ["تُسْأَلُ.", "هِيَ تُسْأَلُ."],
+      "explain": "Au présent, la 3ᵉ personne du féminin commence par {ar|تُ} : {ar|تُسْأَلُ}."
+    }
+  ]
+}

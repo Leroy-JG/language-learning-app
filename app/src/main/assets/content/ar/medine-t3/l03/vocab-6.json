@@ -1,0 +1,64 @@
+{
+  "id": "medine-t3.l03.vocab-6",
+  "type": "vocabulary",
+  "title": "Dans les récits",
+  "icon": "kaaba",
+  "screens": [
+    { "id": "medine-t3.l03.vocab-6#1", "type": "present", "item": "w:masih" },
+    { "id": "medine-t3.l03.vocab-6#2", "type": "present", "item": "w:kufa" },
+    { "id": "medine-t3.l03.vocab-6#3", "type": "present", "item": "w:mawud" },
+    {
+      "id": "medine-t3.l03.vocab-6#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:kufa",
+      "distractors": ["w:masih", "w:mawud"]
+    },
+    { "id": "medine-t3.l03.vocab-6#5", "type": "present", "item": "w:juhr" },
+    { "id": "medine-t3.l03.vocab-6#6", "type": "present", "item": "w:musafir" },
+    {
+      "id": "medine-t3.l03.vocab-6#7",
+      "type": "tip",
+      "title": "Deux versets du Coran",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans la sourate {ar|التَّكْوِيرُ}, Allah parle du Jour du Jugement : la fillette enterrée vivante sera interrogée."
+        },
+        {
+          "type": "example",
+          "ar": "وَإِذَا الْمَوْءُودَةُ سُئِلَتْ",
+          "fr": "Et quand on interrogera la fillette enterrée vivante (81:8)"
+        },
+        { "type": "example", "ar": "بِأَيِّ ذَنْبٍ قُتِلَتْ", "fr": "pour quel péché elle a été tuée ? (81:9)" },
+        {
+          "type": "note",
+          "text": "Les deux verbes, {ar|سُئِلَتْ} et {ar|قُتِلَتْ}, sont au passif, au féminin : le substitut du sujet est {ar|الْمَوْءُودَةُ}. Ils sont au passé, mais ils parlent de l'avenir : après {ar|إِذَا}, un verbe au passé peut avoir un sens de futur."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l03.vocab-6#8",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:masih", "w:kufa", "w:mawud", "w:juhr", "w:musafir"]
+    },
+    {
+      "id": "medine-t3.l03.vocab-6#9",
+      "type": "fill_gap",
+      "sentence": "هٰذَا الرَّجُلُ {0}.",
+      "fr": "Cet homme est en voyage.",
+      "gaps": [ { "answers": ["مُسَافِرٌ"] } ],
+      "options": ["مُسَافِرٌ", "مَوْءُودٌ", "جُحْرٌ"],
+      "explain": "« En voyage » : {ar|مُسَافِرٌ}. {ar|مَوْءُودٌ} veut dire « enterré vivant »."
+    },
+    {
+      "id": "medine-t3.l03.vocab-6#10",
+      "type": "true_false",
+      "statement": { "fr": "{ar|الْكُوفَةُ} est une ville d'Irak." },
+      "answer": true,
+      "explain": "C'est une ville d'Irak. ʿAlī, le quatrième calife, y a été tué."
+    },
+    { "id": "medine-t3.l03.vocab-6#11", "type": "typing", "ask": "fr", "item": "w:juhr" }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "medine-t3.l03.vocab-8",
+  "type": "vocabulary",
+  "title": "Des verbes (2)",
+  "icon": "pointing",
+  "screens": [
+    { "id": "medine-t3.l03.vocab-8#1", "type": "present", "item": "w:sarra" },
+    { "id": "medine-t3.l03.vocab-8#2", "type": "present", "item": "w:saqa-drive" },
+    { "id": "medine-t3.l03.vocab-8#3", "type": "present", "item": "w:istataa" },
+    {
+      "id": "medine-t3.l03.vocab-8#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:istataa",
+      "distractors": ["w:sarra", "w:saqa-drive"]
+    },
+    { "id": "medine-t3.l03.vocab-8#5", "type": "present", "item": "w:nasaba" },
+    { "id": "medine-t3.l03.vocab-8#6", "type": "present", "item": "w:sataha" },
+    {
+      "id": "medine-t3.l03.vocab-8#7",
+      "type": "tip",
+      "title": "Cinq verbes : leurs quatre formes",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action", "Sens"],
+          "rows": [
+            ["{ar|سَرَّ}", "{ar|يَسُرُّ}", "{ar|سُرَّ}", "{ar|سُرُورًا}", "réjouir"],
+            ["{ar|سَاقَ}", "{ar|يَسُوقُ}", "{ar|سُقْ}", "{ar|سِيَاقَةً}", "conduire"],
+            ["{ar|اِسْتَطَاعَ}", "{ar|يَسْتَطِيعُ}", "{ar|اِسْتَطِعْ}", "{ar|اِسْتِطَاعَةً}", "pouvoir"],
+            ["{ar|نَصَبَ}", "{ar|يَنْصِبُ}", "{ar|اِنْصِبْ}", "{ar|نَصْبًا}", "élever, dresser"],
+            ["{ar|سَطَحَ}", "{ar|يَسْطَحُ}", "{ar|اِسْطَحْ}", "{ar|سَطْحًا}", "aplanir"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l03.vocab-8#8",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:sarra", "w:saqa-drive", "w:istataa", "w:nasaba", "w:sataha"]
+    },
+    {
+      "id": "medine-t3.l03.vocab-8#9",
+      "type": "fill_gap",
+      "sentence": "سَاقَ أَبِي {0}.",
+      "fr": "Mon père a conduit la voiture.",
+      "gaps": [ { "answers": ["السَّيَّارَةَ"] } ],
+      "options": ["السَّيَّارَةَ", "الْبَابَ", "الْقَلَمَ"],
+      "explain": "On « conduit » une voiture : {ar|السَّيَّارَةَ}, à l'accusatif (c'est l'objet)."
+    },
+    {
+      "id": "medine-t3.l03.vocab-8#10",
+      "type": "order",
+      "fr": "Peux-tu lire ?",
+      "answers": [["أَتَسْتَطِيعُ", "أَنْ", "تَقْرَأَ"]],
+      "punctuation": "؟",
+      "explain": "{ar|أَتَسْتَطِيعُ} (avec {ar|أَ}, la question), puis {ar|أَنْ} et le verbe à l'accusatif."
+    },
+    {
+      "id": "medine-t3.l03.vocab-8#11",
+      "type": "true_false",
+      "statement": { "fr": "{ar|مَسْرُورٌ} (« content ») vient du verbe {ar|سَرَّ}." },
+      "answer": true,
+      "explain": "{ar|مَسْرُورٌ} veut dire « celui qu'on a réjoui »."
+    },
+    { "id": "medine-t3.l03.vocab-8#12", "type": "typing", "ask": "fr", "item": "w:istataa" }
+  ]
+}

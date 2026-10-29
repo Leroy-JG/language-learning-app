@@ -1,0 +1,73 @@
+{
+  "id": "medine-t3.l03.vocab-1",
+  "type": "vocabulary",
+  "title": "Des mots de grammaire",
+  "icon": "books",
+  "screens": [
+    { "id": "medine-t3.l03.vocab-1#1", "type": "present", "item": "w:qaida" },
+    { "id": "medine-t3.l03.vocab-1#2", "type": "present", "item": "w:nahwi" },
+    { "id": "medine-t3.l03.vocab-1#3", "type": "present", "item": "w:muhimm" },
+    {
+      "id": "medine-t3.l03.vocab-1#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:qaida",
+      "distractors": ["w:nahwi", "w:muhimm"]
+    },
+    { "id": "medine-t3.l03.vocab-1#5", "type": "present", "item": "w:jadwal" },
+    { "id": "medine-t3.l03.vocab-1#6", "type": "present", "item": "w:wudhuh" },
+    {
+      "id": "medine-t3.l03.vocab-1#7",
+      "type": "tip",
+      "title": "Une règle de grammaire importante",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur dit : {ar|أَشْرَحُ الْآنَ قَاعِدَةً نَحْوِيَّةً مُهِمَّةً} (« j'explique maintenant une règle de grammaire importante »). Les deux adjectifs suivent le nom {ar|قَاعِدَةٌ}, qui est féminin : ils sont donc au féminin."
+        },
+        {
+          "type": "breakdown",
+          "ar": "قَاعِدَةٌ نَحْوِيَّةٌ مُهِمَّةٌ",
+          "fr": "une règle de grammaire importante",
+          "parts": [
+            { "ar": "قَاعِدَةٌ", "fr": "une règle" },
+            { "ar": "نَحْوِيَّةٌ", "fr": "de grammaire" },
+            { "ar": "مُهِمَّةٌ", "fr": "importante" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l03.vocab-1#8",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:qaida", "w:nahwi", "w:muhimm", "w:jadwal", "w:wudhuh"]
+    },
+    {
+      "id": "medine-t3.l03.vocab-1#9",
+      "type": "fill_gap",
+      "sentence": "هٰذِهِ قَاعِدَةٌ {0}.",
+      "fr": "C'est une règle importante.",
+      "gaps": [ { "answers": ["مُهِمَّةٌ"] } ],
+      "options": ["مُهِمَّةٌ", "مُهِمٌّ", "مَفْتُوحَةٌ"],
+      "explain": "{ar|قَاعِدَةٌ} est féminin : l'adjectif prend le {ar|ة}. {ar|مُهِمٌّ} est le masculin."
+    },
+    { "id": "medine-t3.l03.vocab-1#10", "type": "build", "item": "w:jadwal", "extra": ["ذ"] },
+    {
+      "id": "medine-t3.l03.vocab-1#11",
+      "type": "true_false",
+      "statement": { "fr": "{ar|بِوُضُوحٍ} veut dire « clairement »." },
+      "answer": true,
+      "explain": "{ar|وُضُوحٌ} est « la clarté » : {ar|بِوُضُوحٍ} veut dire « avec clarté »."
+    },
+    {
+      "id": "medine-t3.l03.vocab-1#12",
+      "type": "order",
+      "fr": "L'enseignant a parlé clairement.",
+      "answers": [["تَكَلَّمَ", "الْمُدَرِّسُ", "بِوُضُوحٍ"], ["الْمُدَرِّسُ", "تَكَلَّمَ", "بِوُضُوحٍ"]],
+      "punctuation": ".",
+      "explain": "Le verbe et son sujet, puis {ar|بِوُضُوحٍ} (« avec clarté »)."
+    },
+    { "id": "medine-t3.l03.vocab-1#13", "type": "typing", "ask": "fr", "item": "w:qaida" }
+  ]
+}
