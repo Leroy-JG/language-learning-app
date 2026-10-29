@@ -1,0 +1,81 @@
+{
+  "id": "medine-t3.l03.grammar-7",
+  "type": "grammar",
+  "title": "Soit… soit…",
+  "icon": "puzzle",
+  "screens": [
+    { "id": "medine-t3.l03.grammar-7#1", "type": "present", "item": "w:imma" },
+    {
+      "id": "medine-t3.l03.grammar-7#2",
+      "type": "tip",
+      "title": "Deux choix",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "On met {ar|إِمَّا} devant chacun des deux choix. Le second est presque toujours précédé de {ar|وَ} : {ar|وَإِمَّا}. Les deux choix ont le même rôle dans la phrase, donc le même cas."
+        },
+        {
+          "type": "example",
+          "ar": "الْفِعْلُ إِمَّا مَبْنِيٌّ لِلْمَعْلُومِ وَإِمَّا مَبْنِيٌّ لِلْمَجْهُولِ.",
+          "fr": "Le verbe est soit à l'actif, soit au passif."
+        },
+        {
+          "type": "example",
+          "ar": "الِاسْمُ فِي اللُّغَةِ الْعَرَبِيَّةِ إِمَّا مُذَكَّرٌ وَإِمَّا مُؤَنَّثٌ.",
+          "fr": "Le nom, en arabe, est soit masculin, soit féminin."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Ne la confonds pas avec {ar|أَمَّا} (« quant à »), que le professeur emploie aussi dans ce texte."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l03.grammar-7#3",
+      "type": "spot",
+      "instruction": "Touche les deux choix.",
+      "words": ["الِاسْمُ", "إِمَّا", "مُذَكَّرٌ", "وَإِمَّا", "مُؤَنَّثٌ"],
+      "answers": [2, 4],
+      "fr": "Le nom est soit masculin, soit féminin.",
+      "explain": "{ar|مُذَكَّرٌ} et {ar|مُؤَنَّثٌ} sont les deux choix, chacun précédé de {ar|إِمَّا}."
+    },
+    {
+      "id": "medine-t3.l03.grammar-7#4",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|إِبْرَاهِيمُ إِمَّا مَرِيضٌ وَإِمَّا مُسَافِرٌ} ?" },
+      "choices": [
+        { "fr": "Ibrāhīm est soit malade, soit en voyage" },
+        { "fr": "Ibrāhīm est malade et en voyage" },
+        { "fr": "Ibrāhīm n'est ni malade ni en voyage" }
+      ],
+      "answer": 0,
+      "explain": "{ar|إِمَّا} … {ar|وَإِمَّا} annonce deux possibilités : l'une ou l'autre."
+    },
+    {
+      "id": "medine-t3.l03.grammar-7#5",
+      "type": "fill_gap",
+      "sentence": "الْفِعْلُ إِمَّا مَبْنِيٌّ لِلْمَعْلُومِ {0} مَبْنِيٌّ لِلْمَجْهُولِ.",
+      "fr": "Le verbe est soit à l'actif, soit au passif.",
+      "gaps": [ { "answers": ["وَإِمَّا"] } ],
+      "options": ["وَإِمَّا", "وَلَا", "وَقَدْ"],
+      "explain": "Le second choix est annoncé par {ar|وَإِمَّا}."
+    },
+    {
+      "id": "medine-t3.l03.grammar-7#6",
+      "type": "order",
+      "fr": "Soit tu me rends visite, soit je te rends visite.",
+      "answers": [["إِمَّا", "تَزُورُنِي", "وَإِمَّا", "أَزُورُكَ"]],
+      "punctuation": ".",
+      "explain": "Un verbe après chaque {ar|إِمَّا} : {ar|تَزُورُنِي} (« tu me rends visite »), {ar|أَزُورُكَ} (« je te rends visite »)."
+    },
+    {
+      "id": "medine-t3.l03.grammar-7#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le nom est soit masculin, soit féminin.",
+      "answers": ["الِاسْمُ إِمَّا مُذَكَّرٌ وَإِمَّا مُؤَنَّثٌ."],
+      "explain": "{ar|الِاسْمُ} (le nom), puis {ar|إِمَّا مُذَكَّرٌ وَإِمَّا مُؤَنَّثٌ}."
+    }
+  ]
+}

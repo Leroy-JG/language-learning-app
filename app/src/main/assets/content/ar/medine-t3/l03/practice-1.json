@@ -1,0 +1,122 @@
+{
+  "id": "medine-t3.l03.practice-1",
+  "type": "grammar",
+  "title": "Questions sur le texte",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t3.l03.practice-1#1",
+      "type": "tip",
+      "title": "Exercice 1 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre pose huit questions sur le texte. Réponds-y en t'aidant du dialogue : tu peux le réécouter avec le bouton de l'écran."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l03.practice-1#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "لِمَ تَأَخَّرَ الطُّلَّابُ؟",
+      "answers": ["لِأَنَّ الْمَطْعَمَ فُتِحَ الْيَوْمَ مُتَأَخِّرًا.", "لِأَنَّ الْمَطْعَمَ فُتِحَ مُتَأَخِّرًا."],
+      "fr": "Parce que le restaurant a été ouvert tard aujourd'hui.",
+      "instruction": "Réponds comme Zubayr.",
+      "context": { "dialogue": "medine-t3.l03.dialogue-1#1" },
+      "explain": "{ar|لِأَنَّ} + le nom à l'accusatif ({ar|الْمَطْعَمَ}), puis le verbe passif {ar|فُتِحَ} et l'état {ar|مُتَأَخِّرًا}."
+    },
+    {
+      "id": "medine-t3.l03.practice-1#3",
+      "type": "question",
+      "prompt": { "ar": "فِي أَيِّ سَاعَةٍ يُفْتَحُ الْمَطْعَمُ كُلَّ يَوْمٍ؟ وَمَتَى فُتِحَ الْيَوْمَ؟" },
+      "choices": [
+        { "ar": "يُفْتَحُ السَّاعَةَ السَّادِسَةَ إِلَّا رُبْعًا، وَفُتِحَ الْيَوْمَ السَّاعَةَ السَّادِسَةَ." },
+        { "ar": "يُفْتَحُ السَّاعَةَ السَّادِسَةَ، وَفُتِحَ الْيَوْمَ السَّاعَةَ السَّادِسَةَ إِلَّا رُبْعًا." },
+        { "ar": "يُفْتَحُ السَّاعَةَ السَّابِعَةَ، وَفُتِحَ الْيَوْمَ السَّاعَةَ السَّادِسَةَ." }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t3.l03.dialogue-1#1" },
+      "explain": "Chaque jour : à six heures moins le quart. Aujourd'hui : à six heures, donc un quart d'heure en retard."
+    },
+    {
+      "id": "medine-t3.l03.practice-1#4",
+      "type": "question",
+      "prompt": { "ar": "فِي أَيِّ شَهْرٍ وُلِدَ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ؟" },
+      "choices": [
+        { "ar": "فِي شَهْرِ رَبِيعٍ الْأَوَّلِ." },
+        { "ar": "فِي شَهْرِ رَجَبٍ." },
+        { "ar": "فِي شَهْرِ رَمَضَانَ." }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t3.l03.dialogue-2#1" },
+      "explain": "Aḥmad répond : {ar|وُلِدَ فِي شَهْرِ رَبِيعٍ الْأَوَّلِ}."
+    },
+    {
+      "id": "medine-t3.l03.practice-1#5",
+      "type": "true_false",
+      "statement": { "fr": "Le Prophète est né en l'an 570 de l'hégire." },
+      "answer": false,
+      "context": { "dialogue": "medine-t3.l03.dialogue-2#1" },
+      "explain": "Il est né en l'an 570 de l'ère chrétienne ({ar|لِلْمِيلَادِ}). L'hégire, c'est son émigration à Médine, bien plus tard."
+    },
+    {
+      "id": "medine-t3.l03.practice-1#6",
+      "type": "question",
+      "prompt": { "ar": "فِي أَيِّ عَامٍ وُلِدَ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ؟" },
+      "choices": [
+        { "ar": "عَامَ سَبْعِينَ وَخَمْسِمِائَةٍ لِلْمِيلَادِ." },
+        { "ar": "عَامَ سَبْعَةٍ وَسِتِّينَ وَتِسْعِمِائَةٍ وَأَلْفٍ لِلْمِيلَادِ." },
+        { "ar": "عَامَ خَمْسَةٍ وَثَمَانِينَ وَثَلَاثِمِائَةٍ وَأَلْفٍ لِلْهِجْرَةِ." }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t3.l03.dialogue-2#1" },
+      "explain": "Idrīs répond : « en l'an 570 de l'ère chrétienne ». Les deux autres dates sont celles de la naissance d'Aḥmad et d'Idrīs."
+    },
+    {
+      "id": "medine-t3.l03.practice-1#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَيُّ سُورَةٍ تُقْرَأُ فِي كُلِّ رَكْعَةٍ؟",
+      "answers": ["سُورَةُ الْفَاتِحَةِ.", "الْفَاتِحَةُ.", "تُقْرَأُ سُورَةُ الْفَاتِحَةِ."],
+      "fr": "La sourate al-Fātiḥa.",
+      "context": { "dialogue": "medine-t3.l03.dialogue-3#1" },
+      "explain": "Jābir : {ar|تُقْرَأُ سُورَةُ الْفَاتِحَةِ فِي كُلِّ رَكْعَةٍ}."
+    },
+    {
+      "id": "medine-t3.l03.practice-1#8",
+      "type": "question",
+      "prompt": { "fr": "Quelle question demande à un homme l'année de sa naissance ?" },
+      "choices": [
+        { "ar": "فِي أَيِّ عَامٍ وُلِدْتَ؟" },
+        { "ar": "فِي أَيِّ شَهْرٍ وُلِدْتَ؟" },
+        { "ar": "أَيْنَ وُلِدْتَ؟" }
+      ],
+      "answer": 0,
+      "explain": "{ar|عَامٌ} est « une année » ; {ar|شَهْرٌ} est « un mois », et {ar|أَيْنَ} veut dire « où »."
+    },
+    {
+      "id": "medine-t3.l03.practice-1#9",
+      "type": "question",
+      "prompt": { "ar": "مَنِ الَّذِي سُرِقَ كِتَابُهُ؟" },
+      "choices": [ { "ar": "إِدْرِيسُ" }, { "ar": "جَابِرٌ" }, { "ar": "أَحْمَدُ" } ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t3.l03.dialogue-1#1" },
+      "explain": "{ar|سُرِقَ كِتَابِي يَا أُسْتَاذُ} : c'est Idrīs qui parle."
+    },
+    {
+      "id": "medine-t3.l03.practice-1#10",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَيْنَ قُتِلَ عُمَرُ رَضِيَ اللَّهُ عَنْهُ؟",
+      "answers": [
+        "قُتِلَ فِي الْمَسْجِدِ النَّبَوِيِّ.",
+        "فِي الْمَسْجِدِ النَّبَوِيِّ.",
+        "قُتِلَ عُمَرُ فِي الْمَسْجِدِ النَّبَوِيِّ."
+      ],
+      "fr": "Dans la mosquée du Prophète.",
+      "context": { "dialogue": "medine-t3.l03.dialogue-3#1" },
+      "explain": "Idrīs : {ar|قُتِلَ عُمَرُ} … {ar|فِي الْمَسْجِدِ النَّبَوِيِّ}."
+    }
+  ]
+}

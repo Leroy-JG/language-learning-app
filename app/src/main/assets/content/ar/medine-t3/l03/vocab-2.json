@@ -1,0 +1,62 @@
+{
+  "id": "medine-t3.l03.vocab-2",
+  "type": "vocabulary",
+  "title": "Dates et mots du texte",
+  "icon": "book",
+  "screens": [
+    { "id": "medine-t3.l03.vocab-2#1", "type": "present", "item": "w:milad" },
+    { "id": "medine-t3.l03.vocab-2#2", "type": "present", "item": "w:hijra" },
+    {
+      "id": "medine-t3.l03.vocab-2#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:hijra",
+      "distractors": ["w:milad", "w:sana"]
+    },
+    { "id": "medine-t3.l03.vocab-2#4", "type": "present", "item": "w:ikhwan" },
+    { "id": "medine-t3.l03.vocab-2#5", "type": "present", "item": "w:muzam" },
+    { "id": "medine-t3.l03.vocab-2#6", "type": "present", "item": "w:awn" },
+    {
+      "id": "medine-t3.l03.vocab-2#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:milad", "w:hijra", "w:ikhwan", "w:muzam", "w:awn"]
+    },
+    { "id": "medine-t3.l03.vocab-2#8", "type": "present", "item": "w:mutaakhkhir" },
+    { "id": "medine-t3.l03.vocab-2#9", "type": "present", "item": "w:ali" },
+    { "id": "medine-t3.l03.vocab-2#10", "type": "present", "item": "p:ma-adri" },
+    {
+      "id": "medine-t3.l03.vocab-2#11",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|مَا أَدْرِي} ?" },
+      "choices": [ { "fr": "Je ne sais pas" }, { "fr": "Je ne comprends pas" }, { "fr": "Je n'ai pas étudié" } ],
+      "answer": 0,
+      "explain": "{ar|أَدْرِي} vient du verbe {ar|دَرَى} (« savoir ») : {ar|مَا أَدْرِي} veut dire « je ne sais pas »."
+    },
+    {
+      "id": "medine-t3.l03.vocab-2#12",
+      "type": "fill_gap",
+      "sentence": "{0} الطُّلَّابِ فِي الْفَصْلِ.",
+      "fr": "La plupart des étudiants sont dans la classe.",
+      "gaps": [ { "answers": ["مُعْظَمُ"] } ],
+      "options": ["مُعْظَمُ", "عَوْنُ", "إِخْوَانُ"],
+      "explain": "« La plupart de » : {ar|مُعْظَمُ}, suivi d'un nom au génitif ({ar|الطُّلَّابِ}). Il n'a pas de tanwin."
+    },
+    {
+      "id": "medine-t3.l03.vocab-2#13",
+      "type": "true_false",
+      "statement": { "fr": "{ar|لِلْمِيلَادِ} veut dire « de l'hégire »." },
+      "answer": false,
+      "explain": "{ar|لِلْمِيلَادِ} veut dire « de l'ère de la naissance (du Christ) ». Pour l'hégire, on dit {ar|لِلْهِجْرَةِ}."
+    },
+    {
+      "id": "medine-t3.l03.vocab-2#14",
+      "type": "order",
+      "fr": "Mes frères, écoutez.",
+      "answers": [["يَا", "إِخْوَانُ", "اِسْمَعُوا"]],
+      "punctuation": ".",
+      "explain": "Le mot d'appel {ar|يَا}, le nom appelé ({ar|إِخْوَانُ}, avec la damma), puis l'impératif."
+    },
+    { "id": "medine-t3.l03.vocab-2#15", "type": "typing", "ask": "fr", "item": "p:ma-adri" }
+  ]
+}

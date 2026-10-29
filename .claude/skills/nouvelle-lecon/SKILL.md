@@ -162,6 +162,16 @@ Le `number` d'un chapitre est l'ordre des chapitres (affiché « Chapitre N »),
 - **Fautes de copie du PDF** : une ligne de tableau recopiée à la mauvaise rangée (`الطَّيِّبَةُ` pour « Cantine »), un `ز` sans point (`وَيدٍ`), `لعلى` pour `لَعَلَّ`, un impératif en `أُ` pour `اُ` : les corriger dans l'app et les noter dans `docs/sources-t3-lecon-N.md`.
 - **Versets et hadiths** : les citer entre « » avec la référence (`Coran 2:161`) ; les ornements ﴿ ﴾ sont interdits (formes de présentation arabes). Convention de traduction : « (que la prière et la paix d'Allah soient sur lui) », « (qu'Allah l'agrée) ».
 
+## 2 nonies. Tome 3, cours 3 (`medine-t3/l03`, le passif) : pièges rencontrés
+
+- **Caractères interdits dans un texte arabe** (même dans un `{ar|…}` de note ou d'explication) : `+`, `=`, `…`, le tatweel (donc l'abréviation `هـ` : écrire `ه`), `?` et `,` latins. Les chiffres `٥٧٠` passent mais ne sont pas lus : écrire les dates en lettres. Un `order` n'accepte pas d'étiquette à espace (`رَبِيعٌ الْأَوَّلُ`) ; une cellule de tableau ne peut pas être vide.
+- **Ordre des sections** : avec `grammar` avant `vocab`, un exemple de grammaire ne peut employer que des mots déjà enseignés (tomes précédents) ; les verbes nouveaux (`سَرَقَ`, `وَلَدَ`) n'apparaissent qu'après leur `present`. Contrôle automatique utile : comparer chaque mot arabe de chaque écran (squelette sans harakat, avec ou sans préfixes) au reste du contenu et aux `present` précédents, activité par activité.
+- **Ids déjà pris** : `w:saqa` (`سَقَى`) existait ; `سَاقَ` est `w:saqa-drive`. Toujours chercher chaque id avec `grep` avant d'écrire `items.json`.
+- **Un passif ne se lit que sur les harakat** : voyelles masquées, `فَتَحَ الْبَابَ` et `فُتِحَ الْبَابُ` sont identiques. Poser le passif en cartes françaises (`sort`), avec la traduction affichée (`spot`, `fill_gap`), ou avec des options qui diffèrent par une lettre ; les voyelles elles-mêmes, en `question` française et en `typing`.
+- **Rythme** : le validateur ne contrôle ni les trois exercices du même type d'affilée ni les trois présentations d'affilée ; un petit script le fait (`tip` compte comme une présentation).
+- **PDF fautif** : la diapositive qui analyse `ضُرِبْتَ` écrit `فَاعِلٌ` au lieu de `نَائِبُ فَاعِلٍ` ; le texte du livre n'est pas vocalisé (`فتح` du premier dialogue) : déduire la lecture de la grammaire et le noter dans `docs/sources-t3-lecon-N.md`.
+- **Gradle** : `./gradlew -p core … -I miroir.init.gradle` (voir `CLAUDE.md`) ; le premier lancement télécharge Gradle et peut recevoir un 429 : relancer.
+
 ## 3. Vérifications automatiques
 
 ```

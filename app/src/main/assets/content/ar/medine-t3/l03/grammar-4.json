@@ -1,0 +1,163 @@
+{
+  "id": "medine-t3.l03.grammar-4",
+  "type": "grammar",
+  "title": "Les voyelles du verbe passif",
+  "icon": "pen",
+  "screens": [
+    {
+      "id": "medine-t3.l03.grammar-4#1",
+      "type": "tip",
+      "title": "Le passé passif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne le modèle du verbe de trois lettres au passif : {ar|فُعِلَ}. Par rapport à {ar|فَعَلَ}, deux voyelles changent : la **première lettre** prend une damma, et l'**avant-dernière** prend une kasra."
+        },
+        {
+          "type": "table",
+          "header": ["À l'actif", "Au passif", "Sens"],
+          "rows": [
+            ["{ar|كَتَبَ}", "{ar|كُتِبَ}", "il a été écrit"],
+            ["{ar|ضَرَبَ}", "{ar|ضُرِبَ}", "il a été frappé"],
+            ["{ar|فَهِمَ}", "{ar|فُهِمَ}", "il a été compris"],
+            ["{ar|شَرِبَ}", "{ar|شُرِبَ}", "il a été bu"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Pour un verbe sain plus long, c'est la même idée : l'avant-dernière lettre prend une kasra, et chaque lettre voyellée avant elle prend une damma."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Les verbes doublés et les verbes creux changent davantage. Un verbe doublé fusionne ses deux lettres identiques : {ar|صَبَّ} devient {ar|صُبَّ} (présent {ar|يُصَبُّ}). Un verbe creux change sa voyelle longue : {ar|قَالَ} devient {ar|قِيلَ}, {ar|بَاعَ} devient {ar|بِيعَ} (présent {ar|يُقَالُ}, {ar|يُبَاعُ})."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l03.grammar-4#2",
+      "type": "tip",
+      "title": "Le présent passif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au présent, la lettre du présent ({ar|يَ}, {ar|تَ}, {ar|أَ}, {ar|نَ}) prend une **damma**, et l'**avant-dernière** lettre prend une **fatha**. Le modèle est {ar|يُفْعَلُ}."
+        },
+        {
+          "type": "table",
+          "header": ["À l'actif", "Au passif", "Sens"],
+          "rows": [
+            ["{ar|يَكْتُبُ}", "{ar|يُكْتَبُ}", "il est écrit"],
+            ["{ar|يَشْرَبُ}", "{ar|يُشْرَبُ}", "il est bu"],
+            ["{ar|يَفْهَمُ}", "{ar|يُفْهَمُ}", "il est compris"],
+            ["{ar|يَفْتَحُ}", "{ar|يُفْتَحُ}", "il est ouvert"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Les deux modèles du professeur : {ar|فَعَلَ} devient {ar|فُعِلَ}, et {ar|يَفْعَلُ} devient {ar|يُفْعَلُ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l03.grammar-4#3",
+      "type": "question",
+      "prompt": { "fr": "Au passé, quelle voyelle prend la première lettre d'un verbe passif ?" },
+      "choices": [ { "fr": "une damma" }, { "fr": "une fatha" }, { "fr": "une kasra" } ],
+      "answer": 0,
+      "explain": "{ar|كَتَبَ} devient {ar|كُتِبَ} : la première lettre prend une damma."
+    },
+    {
+      "id": "medine-t3.l03.grammar-4#4",
+      "type": "question",
+      "prompt": { "fr": "Au passé, quelle voyelle prend l'avant-dernière lettre d'un verbe passif ?" },
+      "choices": [ { "fr": "une kasra" }, { "fr": "une fatha" }, { "fr": "une damma" } ],
+      "answer": 0,
+      "explain": "{ar|ضَرَبَ} devient {ar|ضُرِبَ} : l'avant-dernière lettre ({ar|ر}) prend une kasra."
+    },
+    {
+      "id": "medine-t3.l03.grammar-4#5",
+      "type": "sort",
+      "categories": [ { "fr": "passé" }, { "fr": "présent" } ],
+      "cards": [
+        { "ar": "كُتِبَ", "category": 0 },
+        { "ar": "يُكْتَبُ", "category": 1 },
+        { "ar": "شُرِبَ", "category": 0 },
+        { "ar": "يُشْرَبُ", "category": 1 },
+        { "ar": "فُهِمَ", "category": 0 },
+        { "ar": "يُفْهَمُ", "category": 1 }
+      ],
+      "instruction": "Passé ou présent ?",
+      "explain": "Au présent, le verbe commence par {ar|يُ} (ou une autre lettre du présent)."
+    },
+    {
+      "id": "medine-t3.l03.grammar-4#6",
+      "type": "question",
+      "prompt": { "fr": "Au présent, quelle voyelle prend l'avant-dernière lettre d'un verbe passif ?" },
+      "choices": [ { "fr": "une fatha" }, { "fr": "une kasra" }, { "fr": "une damma" } ],
+      "answer": 0,
+      "explain": "{ar|يَكْتُبُ} devient {ar|يُكْتَبُ} : l'avant-dernière lettre ({ar|ت}) prend une fatha."
+    },
+    {
+      "id": "medine-t3.l03.grammar-4#7",
+      "type": "tip",
+      "title": "Des verbes qui changent un peu plus",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans les exercices du livre, certains verbes ont une petite particularité :"
+        },
+        {
+          "type": "table",
+          "header": ["À l'actif", "Au passif", "À remarquer"],
+          "rows": [
+            ["{ar|بَنَى}", "{ar|بُنِيَ}", "passé : le {ar|ى} final devient {ar|ي}"],
+            ["{ar|يَبْنِي}", "{ar|يُبْنَى}", "présent : le {ar|ي} final devient {ar|ى}"],
+            ["{ar|وَجَدَ} / {ar|يَجِدُ}", "{ar|وُجِدَ} / {ar|يُوجَدُ}", "au présent, le {ar|و} du début revient"],
+            [
+              "{ar|سَأَلَ} / {ar|يَسْأَلُ}",
+              "{ar|سُئِلَ} / {ar|يُسْأَلُ}",
+              "au passé, la hamza s'écrit sur un {ar|ي}"
+            ],
+            [
+              "{ar|قَرَأَ} / {ar|يَقْرَأُ}",
+              "{ar|قُرِئَ} / {ar|يُقْرَأُ}",
+              "au passé, la hamza s'écrit sur un {ar|ي}"
+            ],
+            [
+              "{ar|أَخَذَ} / {ar|يَأْخُذُ}",
+              "{ar|أُخِذَ} / {ar|يُؤْخَذُ}",
+              "au présent, la hamza s'écrit sur un {ar|و}"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l03.grammar-4#8",
+      "type": "question",
+      "prompt": { "fr": "Quel est le présent passif de {ar|يَجِدُ} (« il trouve ») ?" },
+      "choices": [ { "ar": "يُوجَدُ" }, { "ar": "يُجَدُ" } ],
+      "answer": 0,
+      "explain": "Au passif, le {ar|و} du début de la racine revient : {ar|يُوجَدُ} (« il est trouvé, il existe »)."
+    },
+    {
+      "id": "medine-t3.l03.grammar-4#9",
+      "type": "fill_gap",
+      "sentence": "{0} الْكِتَابُ.",
+      "fr": "Le livre a été lu.",
+      "gaps": [ { "answers": ["قُرِئَ"] } ],
+      "options": ["قُرِئَ", "جَلَسَ", "ذَهَبَ"],
+      "explain": "« A été lu » : {ar|قُرِئَ}, le passif de {ar|قَرَأَ}. Le substitut du sujet est {ar|الْكِتَابُ}."
+    },
+    {
+      "id": "medine-t3.l03.grammar-4#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Il a été trouvé.",
+      "answers": ["وُجِدَ."],
+      "explain": "Le passif de {ar|وَجَدَ} (« trouver ») : {ar|وُجِدَ}, avec une damma sur le {ar|و} et une kasra sur le {ar|ج}."
+    }
+  ]
+}

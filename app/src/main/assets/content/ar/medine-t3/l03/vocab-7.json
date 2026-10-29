@@ -1,0 +1,86 @@
+{
+  "id": "medine-t3.l03.vocab-7",
+  "type": "vocabulary",
+  "title": "Des verbes (1)",
+  "icon": "pointing",
+  "screens": [
+    { "id": "medine-t3.l03.vocab-7#1", "type": "present", "item": "w:saraqa" },
+    { "id": "medine-t3.l03.vocab-7#2", "type": "present", "item": "w:walada" },
+    { "id": "medine-t3.l03.vocab-7#3", "type": "present", "item": "w:halla" },
+    {
+      "id": "medine-t3.l03.vocab-7#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:saraqa",
+      "distractors": ["w:walada", "w:halla"]
+    },
+    { "id": "medine-t3.l03.vocab-7#5", "type": "present", "item": "w:hawa" },
+    { "id": "medine-t3.l03.vocab-7#6", "type": "present", "item": "w:qabada" },
+    {
+      "id": "medine-t3.l03.vocab-7#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:saraqa", "w:walada", "w:halla", "w:hawa", "w:qabada"]
+    },
+    { "id": "medine-t3.l03.vocab-7#8", "type": "present", "item": "w:salaba" },
+    {
+      "id": "medine-t3.l03.vocab-7#9",
+      "type": "tip",
+      "title": "Six verbes : leurs quatre formes",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action", "Sens"],
+          "rows": [
+            ["{ar|سَرَقَ}", "{ar|يَسْرِقُ}", "{ar|اِسْرِقْ}", "{ar|سَرِقَةً}", "voler"],
+            ["{ar|وَلَدَ}", "{ar|يَلِدُ}", "{ar|لِدْ}", "{ar|وِلَادَةً}", "mettre au monde"],
+            ["{ar|حَلَّ}", "{ar|يَحُلُّ}", "{ar|حُلَّ}", "{ar|حُلُولًا}", "prendre la place"],
+            ["{ar|حَوَى}", "{ar|يَحْوِي}", "{ar|اِحْوِ}", "{ar|حَيًّا}", "contenir"],
+            [
+              "{ar|قَبَضَ}",
+              "{ar|يَقْبِضُ}",
+              "{ar|اِقْبِضْ}",
+              "{ar|قَبْضًا}",
+              "saisir (avec {ar|عَلَى} : arrêter quelqu'un)"
+            ],
+            ["{ar|صَلَبَ}", "{ar|يَصْلِبُ}", "{ar|اِصْلِبْ}", "{ar|صَلْبًا}", "crucifier"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l03.vocab-7#10",
+      "type": "fill_gap",
+      "sentence": "{0} اللِّصُّ السَّاعَةَ.",
+      "fr": "Le voleur a volé la montre.",
+      "gaps": [ { "answers": ["سَرَقَ"] } ],
+      "options": ["سَرَقَ", "وَلَدَ", "حَوَى"],
+      "explain": "« Voler » : {ar|سَرَقَ}. {ar|وَلَدَ} veut dire « mettre au monde », et {ar|حَوَى} « contenir »."
+    },
+    {
+      "id": "medine-t3.l03.vocab-7#11",
+      "type": "fill_gap",
+      "sentence": "قَبَضَ الشُّرْطِيُّ {0} اللِّصِّ.",
+      "fr": "Le policier a arrêté le voleur.",
+      "gaps": [ { "answers": ["عَلَى"] } ],
+      "options": ["عَلَى", "مِنْ", "فِي"],
+      "explain": "Pour « arrêter quelqu'un », {ar|قَبَضَ} se construit avec {ar|عَلَى}, puis un nom au génitif."
+    },
+    {
+      "id": "medine-t3.l03.vocab-7#12",
+      "type": "order",
+      "fr": "Fāṭima a mis au monde un garçon.",
+      "answers": [["وَلَدَتْ", "فَاطِمَةُ", "وَلَدًا"], ["فَاطِمَةُ", "وَلَدَتْ", "وَلَدًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe au féminin ({ar|وَلَدَتْ}), le sujet, puis l'objet à l'accusatif ({ar|وَلَدًا})."
+    },
+    {
+      "id": "medine-t3.l03.vocab-7#13",
+      "type": "true_false",
+      "statement": { "fr": "Le verbe {ar|وَلَدَ} garde son {ar|و} au présent : {ar|يَوْلِدُ}." },
+      "answer": false,
+      "explain": "Le {ar|و} du début tombe au présent : {ar|يَلِدُ}, et à l'impératif : {ar|لِدْ}."
+    },
+    { "id": "medine-t3.l03.vocab-7#14", "type": "typing", "ask": "fr", "item": "w:saraqa" }
+  ]
+}

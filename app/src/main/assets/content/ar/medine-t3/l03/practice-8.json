@@ -1,0 +1,73 @@
+{
+  "id": "medine-t3.l03.practice-8",
+  "type": "grammar",
+  "title": "Les mois et « soit… soit »",
+  "icon": "moon",
+  "screens": [
+    {
+      "id": "medine-t3.l03.practice-8#1",
+      "type": "question",
+      "prompt": { "fr": "Quel mois ouvre l'année de l'hégire ?" },
+      "choices": [ { "ar": "الْمُحَرَّمُ" }, { "ar": "صَفَرٌ" }, { "ar": "رَجَبٌ" } ],
+      "answer": 0,
+      "explain": "{ar|الْمُحَرَّمُ} est le premier mois, {ar|صَفَرٌ} le deuxième, {ar|رَجَبٌ} le septième."
+    },
+    {
+      "id": "medine-t3.l03.practice-8#2",
+      "type": "order",
+      "fr": "Du septième au neuvième mois.",
+      "answers": [["رَجَبٌ", "شَعْبَانُ", "رَمَضَانُ"]],
+      "punctuation": ".",
+      "instruction": "Remets ces mois dans l'ordre de l'année.",
+      "explain": "{ar|رَجَبٌ}, puis {ar|شَعْبَانُ}, puis {ar|رَمَضَانُ}, le mois du jeûne."
+    },
+    {
+      "id": "medine-t3.l03.practice-8#3",
+      "type": "question",
+      "prompt": { "fr": "Quel mois vient juste après {ar|رَمَضَانُ} ?" },
+      "choices": [ { "ar": "شَوَّالٌ" }, { "ar": "رَجَبٌ" }, { "ar": "ذُو الْحِجَّةِ" } ],
+      "answer": 0,
+      "explain": "Après Ramadan vient {ar|شَوَّالٌ}, le dixième mois : l'Aïd al-Fiṭr a lieu à son début."
+    },
+    {
+      "id": "medine-t3.l03.practice-8#4",
+      "type": "true_false",
+      "statement": { "fr": "{ar|جُمَادَى الْأُولَى} et {ar|جُمَادَى الْآخِرَةُ} sont deux mois différents." },
+      "answer": true,
+      "explain": "Ce sont le cinquième et le sixième mois de l'année de l'hégire."
+    },
+    {
+      "id": "medine-t3.l03.practice-8#5",
+      "type": "question",
+      "prompt": { "fr": "Quel est le dernier mois de l'année de l'hégire ?" },
+      "choices": [ { "ar": "ذُو الْحِجَّةِ" }, { "ar": "ذُو الْقَعْدَةِ" }, { "ar": "الْمُحَرَّمُ" } ],
+      "answer": 0,
+      "explain": "{ar|ذُو الْحِجَّةِ}, le douzième : celui du pèlerinage. {ar|ذُو الْقَعْدَةِ} est le onzième, et {ar|الْمُحَرَّمُ} le premier."
+    },
+    {
+      "id": "medine-t3.l03.practice-8#6",
+      "type": "fill_gap",
+      "sentence": "إِبْرَاهِيمُ {0} مَرِيضٌ {1} مُسَافِرٌ.",
+      "fr": "Ibrāhīm est soit malade, soit en voyage.",
+      "gaps": [ { "answers": ["إِمَّا"] }, { "answers": ["وَإِمَّا"] } ],
+      "options": ["إِمَّا", "وَإِمَّا", "وَلَا"],
+      "explain": "On met {ar|إِمَّا} devant le premier choix et {ar|وَإِمَّا} devant le second."
+    },
+    {
+      "id": "medine-t3.l03.practice-8#7",
+      "type": "order",
+      "fr": "Ibrāhīm est soit malade, soit en voyage.",
+      "answers": [["إِبْرَاهِيمُ", "إِمَّا", "مَرِيضٌ", "وَإِمَّا", "مُسَافِرٌ"]],
+      "punctuation": ".",
+      "explain": "Le nom, puis {ar|إِمَّا} et le premier choix, puis {ar|وَإِمَّا} et le second."
+    },
+    {
+      "id": "medine-t3.l03.practice-8#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ibrāhīm est soit malade, soit en voyage.",
+      "answers": ["إِبْرَاهِيمُ إِمَّا مَرِيضٌ وَإِمَّا مُسَافِرٌ."],
+      "explain": "{ar|إِبْرَاهِيمُ إِمَّا مَرِيضٌ وَإِمَّا مُسَافِرٌ} : les deux choix sont au nominatif, comme des prédicats."
+    }
+  ]
+}

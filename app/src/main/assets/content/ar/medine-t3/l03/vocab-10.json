@@ -1,0 +1,109 @@
+{
+  "id": "medine-t3.l03.vocab-10",
+  "type": "vocabulary",
+  "title": "Les mois de l'hégire",
+  "icon": "moon",
+  "screens": [
+    {
+      "id": "medine-t3.l03.vocab-10#1",
+      "type": "tip",
+      "title": "Douze mois lunaires",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "L'année de l'hégire compte douze mois lunaires. Quatre d'entre eux sont des mois sacrés ({ar|الْأَشْهُرُ الْحُرُمُ}), que le Coran met à part (9:36)."
+        },
+        {
+          "type": "table",
+          "header": ["N°", "Le mois", "Sacré ?"],
+          "rows": [
+            ["1", "{ar|الْمُحَرَّمُ}", "oui"],
+            ["2", "{ar|صَفَرٌ}", "non"],
+            ["3", "{ar|رَبِيعٌ الْأَوَّلُ}", "non"],
+            ["4", "{ar|رَبِيعٌ الْآخِرُ}", "non"],
+            ["5", "{ar|جُمَادَى الْأُولَى}", "non"],
+            ["6", "{ar|جُمَادَى الْآخِرَةُ}", "non"],
+            ["7", "{ar|رَجَبٌ}", "oui"],
+            ["8", "{ar|شَعْبَانُ}", "non"],
+            ["9", "{ar|رَمَضَانُ}", "non (déjà vu)"],
+            ["10", "{ar|شَوَّالٌ}", "non"],
+            ["11", "{ar|ذُو الْقَعْدَةِ}", "oui (déjà vu)"],
+            ["12", "{ar|ذُو الْحِجَّةِ}", "oui"]
+          ]
+        }
+      ]
+    },
+    { "id": "medine-t3.l03.vocab-10#2", "type": "present", "item": "w:muharram" },
+    { "id": "medine-t3.l03.vocab-10#3", "type": "present", "item": "w:safar" },
+    {
+      "id": "medine-t3.l03.vocab-10#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:muharram",
+      "distractors": ["w:safar", "w:ramadan"]
+    },
+    { "id": "medine-t3.l03.vocab-10#5", "type": "present", "item": "w:rabi-awwal" },
+    { "id": "medine-t3.l03.vocab-10#6", "type": "present", "item": "w:rabi-akhir" },
+    { "id": "medine-t3.l03.vocab-10#7", "type": "present", "item": "w:jumada-ula" },
+    {
+      "id": "medine-t3.l03.vocab-10#8",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:muharram", "w:safar", "w:rabi-awwal", "w:rabi-akhir", "w:jumada-ula"]
+    },
+    { "id": "medine-t3.l03.vocab-10#9", "type": "present", "item": "w:jumada-akhira" },
+    { "id": "medine-t3.l03.vocab-10#10", "type": "present", "item": "w:rajab" },
+    { "id": "medine-t3.l03.vocab-10#11", "type": "present", "item": "w:shaban" },
+    {
+      "id": "medine-t3.l03.vocab-10#12",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:shaban",
+      "distractors": ["w:rajab", "w:ramadan"]
+    },
+    { "id": "medine-t3.l03.vocab-10#13", "type": "present", "item": "w:shawwal" },
+    { "id": "medine-t3.l03.vocab-10#14", "type": "present", "item": "w:dhul-hijja" },
+    {
+      "id": "medine-t3.l03.vocab-10#15",
+      "type": "sort",
+      "categories": [ { "fr": "un mois sacré" }, { "fr": "pas un mois sacré" } ],
+      "cards": [
+        { "item": "w:muharram", "category": 0 },
+        { "item": "w:rajab", "category": 0 },
+        { "item": "w:dhul-hijja", "category": 0 },
+        { "item": "w:dhul-qada", "category": 0 },
+        { "item": "w:safar", "category": 1 },
+        { "item": "w:shaban", "category": 1 },
+        { "item": "w:ramadan", "category": 1 },
+        { "item": "w:shawwal", "category": 1 }
+      ],
+      "instruction": "Ce mois est-il un mois sacré ?",
+      "explain": "Les quatre mois sacrés sont {ar|ذُو الْقَعْدَةِ}, {ar|ذُو الْحِجَّةِ}, {ar|الْمُحَرَّمُ} et {ar|رَجَبٌ}."
+    },
+    {
+      "id": "medine-t3.l03.vocab-10#16",
+      "type": "fill_gap",
+      "sentence": "{0} هُوَ شَهْرُ الصَّوْمِ.",
+      "fr": "Ramadan est le mois du jeûne.",
+      "gaps": [ { "answers": ["رَمَضَانُ"] } ],
+      "options": ["رَمَضَانُ", "رَجَبٌ", "شَوَّالٌ"],
+      "explain": "Le jeûne ({ar|الصَّوْمُ}) a lieu en {ar|رَمَضَانُ}, le neuvième mois."
+    },
+    {
+      "id": "medine-t3.l03.vocab-10#17",
+      "type": "fill_gap",
+      "sentence": "ذُو الْحِجَّةِ هُوَ شَهْرُ {0}.",
+      "fr": "Dhū l-ḥijja est le mois du pèlerinage.",
+      "gaps": [ { "answers": ["الْحَجِّ"] } ],
+      "options": ["الْحَجِّ", "الصَّوْمِ", "الْمِيلَادِ"],
+      "explain": "{ar|الْحَجُّ} est le pèlerinage : il a lieu en {ar|ذُو الْحِجَّةِ}."
+    },
+    {
+      "id": "medine-t3.l03.vocab-10#18",
+      "type": "memory",
+      "mode": "ar-fr",
+      "items": ["w:rajab", "w:shaban", "w:shawwal", "w:muharram", "w:safar", "w:rabi-awwal"]
+    },
+    { "id": "medine-t3.l03.vocab-10#19", "type": "typing", "ask": "fr", "item": "w:shawwal" }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "medine-t3.l03.vocab-4",
+  "type": "vocabulary",
+  "title": "Dans la rue",
+  "icon": "shop",
+  "screens": [
+    { "id": "medine-t3.l03.vocab-4#1", "type": "present", "item": "w:bawwab" },
+    { "id": "medine-t3.l03.vocab-4#2", "type": "present", "item": "w:hukuma" },
+    { "id": "medine-t3.l03.vocab-4#3", "type": "present", "item": "w:shahina" },
+    {
+      "id": "medine-t3.l03.vocab-4#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:shahina",
+      "distractors": ["w:bawwab", "w:hukuma"]
+    },
+    { "id": "medine-t3.l03.vocab-4#5", "type": "present", "item": "w:siwar" },
+    { "id": "medine-t3.l03.vocab-4#6", "type": "present", "item": "w:habba" },
+    { "id": "medine-t3.l03.vocab-4#7", "type": "present", "item": "w:radi" },
+    {
+      "id": "medine-t3.l03.vocab-4#8",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:bawwab", "w:hukuma", "w:shahina", "w:siwar", "w:habba"]
+    },
+    {
+      "id": "medine-t3.l03.vocab-4#9",
+      "type": "fill_gap",
+      "sentence": "هٰذَا خُبْزٌ {0}.",
+      "fr": "C'est du mauvais pain.",
+      "gaps": [ { "answers": ["رَدِيءٌ"] } ],
+      "options": ["رَدِيءٌ", "رَدِيئَةٌ", "جَدِيدٌ"],
+      "explain": "{ar|خُبْزٌ} est masculin : l'adjectif reste au masculin, {ar|رَدِيءٌ}. Le féminin serait {ar|رَدِيئَةٌ}."
+    },
+    { "id": "medine-t3.l03.vocab-4#10", "type": "build", "item": "w:shahina", "extra": ["ه"] },
+    {
+      "id": "medine-t3.l03.vocab-4#11",
+      "type": "true_false",
+      "statement": { "fr": "{ar|حُكُومَةٌ} est un nom masculin." },
+      "answer": false,
+      "explain": "Comme la plupart des noms qui se terminent par {ar|ة}, {ar|حُكُومَةٌ} est féminin. On dit {ar|هٰذِهِ حُكُومَةٌ جَدِيدَةٌ}."
+    },
+    {
+      "id": "medine-t3.l03.vocab-4#12",
+      "type": "order",
+      "fr": "C'est une petite graine.",
+      "answers": [["هٰذِهِ", "حَبَّةٌ", "صَغِيرَةٌ"]],
+      "punctuation": ".",
+      "explain": "{ar|حَبَّةٌ} est féminin : {ar|هٰذِهِ} et {ar|صَغِيرَةٌ}."
+    },
+    { "id": "medine-t3.l03.vocab-4#13", "type": "typing", "ask": "fr", "item": "w:siwar" }
+  ]
+}

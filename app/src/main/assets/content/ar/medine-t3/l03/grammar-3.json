@@ -1,0 +1,139 @@
+{
+  "id": "medine-t3.l03.grammar-3",
+  "type": "grammar",
+  "title": "Quand le substitut est un pronom",
+  "icon": "speech",
+  "screens": [
+    {
+      "id": "medine-t3.l03.grammar-3#1",
+      "type": "tip",
+      "title": "Le pronom de l'objet devient un pronom du sujet",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand l'objet est un pronom collé au verbe ({ar|كَ}, {ar|كُمْ}…), il devient un pronom au nominatif. Le professeur le dit ainsi : {ar|لَا يَكُونُ إِلَّا ضَمِيرًا مَرْفُوعًا} (« il ne peut être qu'un pronom au nominatif »)."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "ضَرَبَكَ يَاسِرٌ", "fr": "Yāsir t'a frappé" },
+              "to": { "ar": "ضُرِبْتَ", "fr": "tu as été frappé" },
+              "label": "{ar|كَ} (objet) devient {ar|تَ}"
+            },
+            {
+              "from": { "ar": "ضَرَبْتُكُمْ", "fr": "je vous ai frappés" },
+              "to": { "ar": "ضُرِبْتُمْ", "fr": "vous avez été frappés" },
+              "label": "{ar|كُمْ} devient {ar|تُمْ}"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Ces terminaisons ({ar|تَ}, {ar|تُمْ}…) sont celles que tu connais déjà au passé : {ar|كَتَبْتَ}, {ar|كَتَبْتُمْ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l03.grammar-3#2",
+      "type": "question",
+      "prompt": { "fr": "Quand {ar|ضَرَبَكَ يَاسِرٌ} devient {ar|ضُرِبْتَ}, que devient le pronom {ar|كَ} ?" },
+      "choices": [
+        { "fr": "Il devient {ar|تَ}, un pronom au nominatif" },
+        { "fr": "Il reste {ar|كَ}" },
+        { "fr": "Il disparaît" }
+      ],
+      "answer": 0,
+      "explain": "Le substitut du sujet est toujours au nominatif. Le pronom de l'objet ({ar|كَ}) est remplacé par le pronom du sujet ({ar|تَ})."
+    },
+    {
+      "id": "medine-t3.l03.grammar-3#3",
+      "type": "tip",
+      "title": "Analyser ces deux phrases",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Mot", "Analyse"],
+          "rows": [
+            ["{ar|ضَرَبَ}", "{ar|فِعْلٌ مَاضٍ مَبْنِيٌّ لِلْمَعْلُومِ}"],
+            ["{ar|زَيْدٌ}", "{ar|فَاعِلٌ مَرْفُوعٌ}"],
+            ["{ar|كَ}", "{ar|ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ النَّصْبِ مَفْعُولٌ بِهِ}"]
+          ]
+        },
+        { "type": "example", "ar": "ضَرَبَكَ زَيْدٌ.", "fr": "Zayd t'a frappé." },
+        {
+          "type": "breakdown",
+          "ar": "ضُرِبْتَ",
+          "fr": "tu as été frappé",
+          "parts": [ { "ar": "ضُرِبْ", "fr": "le verbe au passif" }, { "ar": "تَ", "fr": "le substitut du sujet : « tu »" } ]
+        },
+        {
+          "type": "table",
+          "header": ["Mot", "Analyse"],
+          "rows": [
+            ["{ar|ضُرِبْ}", "{ar|فِعْلٌ مَاضٍ مَبْنِيٌّ لِلْمَجْهُولِ}"],
+            ["{ar|تَ}", "{ar|ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ الرَّفْعِ نَائِبُ فَاعِلٍ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l03.grammar-3#4",
+      "type": "question",
+      "prompt": { "fr": "Que dit-on du pronom {ar|تَ} dans {ar|ضُرِبْتَ} (« tu as été frappé ») ?" },
+      "choices": [
+        { "ar": "ضَمِيرٌ مُتَّصِلٌ فِي مَحَلِّ الرَّفْعِ نَائِبُ فَاعِلٍ" },
+        { "ar": "ضَمِيرٌ مُتَّصِلٌ فِي مَحَلِّ النَّصْبِ مَفْعُولٌ بِهِ" }
+      ],
+      "answer": 0,
+      "explain": "Le verbe est au passif : le pronom est un {ar|نَائِبُ فَاعِلٍ}, à la place du nominatif ({ar|فِي مَحَلِّ الرَّفْعِ}). À l'actif, {ar|كَ} était un objet, à la place de l'accusatif."
+    },
+    {
+      "id": "medine-t3.l03.grammar-3#5",
+      "type": "sort",
+      "categories": [ { "fr": "l'objet (verbe à l'actif)" }, { "fr": "le substitut du sujet (verbe au passif)" } ],
+      "cards": [
+        { "fr": "Yāsir t'a frappé.", "category": 0 },
+        { "fr": "Tu as été frappé.", "category": 1 },
+        { "fr": "Le professeur vous a interrogés.", "category": 0 },
+        { "fr": "Vous avez été interrogés.", "category": 1 },
+        { "fr": "Zayd nous a vus.", "category": 0 },
+        { "fr": "Nous avons été vus.", "category": 1 }
+      ],
+      "instruction": "Le pronom est-il l'objet, ou le substitut du sujet ?",
+      "explain": "À l'actif, le pronom est l'objet (« t' », « vous », « nous »). Au passif, il devient le sujet (« tu », « vous », « nous »)."
+    },
+    {
+      "id": "medine-t3.l03.grammar-3#6",
+      "type": "true_false",
+      "statement": { "fr": "Le substitut du sujet peut être un pronom à l'accusatif, comme {ar|كَ}." },
+      "answer": false,
+      "explain": "Le substitut du sujet est toujours au nominatif : si c'est un pronom, ce doit être un pronom du nominatif ({ar|تَ}, {ar|تُمْ}…)."
+    },
+    {
+      "id": "medine-t3.l03.grammar-3#7",
+      "type": "fill_gap",
+      "sentence": "أَنْتُمْ {0}.",
+      "fr": "Vous avez été frappés.",
+      "gaps": [ { "answers": ["ضُرِبْتُمْ"] } ],
+      "options": ["ضُرِبْتُمْ", "ضُرِبُوا", "ضُرِبْنَ"],
+      "explain": "Le substitut du sujet est {ar|أَنْتُمْ} : « vous ». Le pronom qui lui correspond est {ar|تُمْ}."
+    },
+    {
+      "id": "medine-t3.l03.grammar-3#8",
+      "type": "question",
+      "prompt": { "fr": "Comment dit-on « nous avons été frappés » ?" },
+      "choices": [ { "ar": "ضُرِبْنَا" }, { "ar": "ضُرِبْتُمْ" }, { "ar": "ضُرِبُوا" } ],
+      "answer": 0,
+      "explain": "« Nous » : {ar|نَا}. {ar|ضُرِبْتُمْ} veut dire « vous avez été frappés », et {ar|ضُرِبُوا} « ils ont été frappés »."
+    },
+    {
+      "id": "medine-t3.l03.grammar-3#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Vous avez été frappés.",
+      "answers": ["ضُرِبْتُمْ.", "أَنْتُمْ ضُرِبْتُمْ."],
+      "explain": "Le verbe {ar|ضُرِبْ} + {ar|تُمْ} (le pronom du nominatif pour « vous »)."
+    }
+  ]
+}

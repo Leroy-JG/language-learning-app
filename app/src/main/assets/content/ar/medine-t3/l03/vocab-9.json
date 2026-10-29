@@ -1,0 +1,79 @@
+{
+  "id": "medine-t3.l03.vocab-9",
+  "type": "vocabulary",
+  "title": "Des verbes (3)",
+  "icon": "pointing",
+  "screens": [
+    { "id": "medine-t3.l03.vocab-9#1", "type": "present", "item": "w:samma" },
+    { "id": "medine-t3.l03.vocab-9#2", "type": "present", "item": "w:ittadaha" },
+    { "id": "medine-t3.l03.vocab-9#3", "type": "present", "item": "w:awwada" },
+    {
+      "id": "medine-t3.l03.vocab-9#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:awwada",
+      "distractors": ["w:samma", "w:ittadaha"]
+    },
+    { "id": "medine-t3.l03.vocab-9#5", "type": "present", "item": "w:ladagha" },
+    { "id": "medine-t3.l03.vocab-9#6", "type": "present", "item": "w:rawa" },
+    {
+      "id": "medine-t3.l03.vocab-9#7",
+      "type": "tip",
+      "title": "Des verbes de plus : leurs quatre formes",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action", "Sens"],
+          "rows": [
+            ["{ar|سَمَّى}", "{ar|يُسَمِّي}", "{ar|سَمِّ}", "{ar|تَسْمِيَةً}", "nommer"],
+            ["{ar|اِتَّضَحَ}", "{ar|يَتَّضِحُ}", "{ar|اِتَّضِحْ}", "{ar|اِتِّضَاحًا}", "s'éclaircir"],
+            ["{ar|عَوَّضَ}", "{ar|يُعَوِّضُ}", "{ar|عَوِّضْ}", "{ar|تَعْوِيضًا}", "remplacer"],
+            ["{ar|تَأَخَّرَ}", "{ar|يَتَأَخَّرُ}", "{ar|تَأَخَّرْ}", "{ar|تَأَخُّرًا}", "tarder, reculer (déjà vu)"],
+            ["{ar|لَدَغَ}", "{ar|يَلْدَغُ}", "{ar|اِلْدَغْ}", "{ar|لَدْغًا}", "piquer (vu dans le texte)"],
+            ["{ar|رَوَى}", "{ar|يَرْوِي}", "{ar|اِرْوِ}", "{ar|رِوَايَةً}", "rapporter (vu dans le texte)"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l03.vocab-9#8",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:samma", "w:ittadaha", "w:awwada", "w:ladagha", "w:rawa"]
+    },
+    {
+      "id": "medine-t3.l03.vocab-9#9",
+      "type": "fill_gap",
+      "sentence": "{0} الرَّجُلُ ابْنَهُ مُحَمَّدًا.",
+      "fr": "L'homme a nommé son fils Muḥammad.",
+      "gaps": [ { "answers": ["سَمَّى"] } ],
+      "options": ["سَمَّى", "عَوَّضَ", "لَدَغَ"],
+      "explain": "« Nommer » : {ar|سَمَّى}, avec deux compléments à l'accusatif : {ar|ابْنَهُ} et {ar|مُحَمَّدًا}."
+    },
+    {
+      "id": "medine-t3.l03.vocab-9#10",
+      "type": "fill_gap",
+      "sentence": "{0} الْمَعْنَى.",
+      "fr": "Le sens est devenu clair.",
+      "gaps": [ { "answers": ["اِتَّضَحَ"] } ],
+      "options": ["اِتَّضَحَ", "سَمَّى", "رَوَى"],
+      "explain": "« Devenir clair » : {ar|اِتَّضَحَ}. Ce verbe vient de la même racine que {ar|وُضُوحٌ} (« la clarté »)."
+    },
+    {
+      "id": "medine-t3.l03.vocab-9#11",
+      "type": "order",
+      "fr": "Qu'Allah t'en dédommage.",
+      "answers": [["عَوَّضَكَ", "اللَّهُ", "مِنْهَا"]],
+      "punctuation": ".",
+      "explain": "Un verbe au passé pour exprimer un souhait : {ar|عَوَّضَكَ} (« il t'a dédommagé »), puis le sujet {ar|اللَّهُ}."
+    },
+    {
+      "id": "medine-t3.l03.vocab-9#12",
+      "type": "true_false",
+      "statement": { "fr": "{ar|رَوَاهُ الْبُخَارِيُّ} veut dire « al-Bukhārī l'a rapporté »." },
+      "answer": true,
+      "explain": "On l'écrit à la fin d'un hadith, pour dire qui l'a transmis."
+    },
+    { "id": "medine-t3.l03.vocab-9#13", "type": "typing", "ask": "fr", "item": "w:rawa" }
+  ]
+}
