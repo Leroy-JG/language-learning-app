@@ -1,0 +1,127 @@
+{
+  "id": "medine-t3.l04.grammar-5",
+  "type": "grammar",
+  "title": "Former le participe passif",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l04.grammar-5#1",
+      "type": "tip",
+      "title": "Le modèle {ar|مَفْعُولٌ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour un verbe de trois lettres, le participe passif suit le modèle {ar|مَفْعُولٌ} : on met {ar|مَ} devant, la première lettre du verbe avec un sukūn, la deuxième avec une damma suivie d'un {ar|و}, et la troisième avec le tanwin."
+        },
+        {
+          "type": "breakdown",
+          "ar": "مَكْتُوبٌ",
+          "fr": "écrit",
+          "parts": [
+            { "ar": "مَ", "fr": "mim + fatha" },
+            { "ar": "كْ", "fr": "première lettre + sukūn" },
+            { "ar": "تُ", "fr": "deuxième lettre + damma" },
+            { "ar": "و", "fr": "wāw long" },
+            { "ar": "بٌ", "fr": "troisième lettre + tanwin" }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Les lettres {ar|ف} {ar|ع} {ar|ل} du modèle représentent encore les trois lettres du verbe."
+        }
+      ]
+    },
+    { "id": "medine-t3.l04.grammar-5#2", "type": "present", "item": "w:mujarrad" },
+    {
+      "id": "medine-t3.l04.grammar-5#3",
+      "type": "question",
+      "prompt": {
+        "fr": "Quelle lettre se place entre la deuxième et la troisième lettre du verbe dans le modèle {ar|مَفْعُولٌ} ?"
+      },
+      "choices": [ { "fr": "un {ar|و}" }, { "fr": "un {ar|ا}" }, { "fr": "un {ar|ي}" } ],
+      "answer": 0,
+      "explain": "Le modèle {ar|مَفْعُولٌ} a un {ar|و} long : {ar|مَكْتُوبٌ}, {ar|مَضْرُوبٌ}."
+    },
+    {
+      "id": "medine-t3.l04.grammar-5#4",
+      "type": "tip",
+      "title": "Des exemples",
+      "blocks": [
+        {
+          "type": "compare",
+          "rows": [
+            { "from": { "ar": "ذُبِحَ", "fr": "il a été égorgé" }, "to": { "ar": "مَذْبُوحٌ", "fr": "égorgé" } },
+            { "from": { "ar": "سُرِقَ", "fr": "il a été volé" }, "to": { "ar": "مَسْرُوقٌ", "fr": "volé" } },
+            { "from": { "ar": "سُمِعَ", "fr": "il a été entendu" }, "to": { "ar": "مَسْمُوعٌ", "fr": "entendu" } },
+            { "from": { "ar": "مُنِعَ", "fr": "il a été interdit" }, "to": { "ar": "مَمْنُوعٌ", "fr": "interdit" } }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Dans {ar|مَمْنُوعٌ}, deux {ar|م} se suivent : le {ar|م} du modèle, puis le {ar|م} du verbe {ar|مَنَعَ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l04.grammar-5#5",
+      "type": "sort",
+      "categories": [ { "fr": "participe actif" }, { "fr": "participe passif" } ],
+      "cards": [
+        { "ar": "كَاتِبٌ", "category": 0 },
+        { "ar": "مَكْتُوبٌ", "category": 1 },
+        { "ar": "ضَارِبٌ", "category": 0 },
+        { "ar": "مَضْرُوبٌ", "category": 1 },
+        { "ar": "جَالِسٌ", "category": 0 },
+        { "ar": "مَفْتُوحٌ", "category": 1 }
+      ],
+      "instruction": "Qui fait ? Qui subit ?",
+      "explain": "Le participe actif a un alif long ({ar|كَاتِبٌ}) ; le participe passif commence par {ar|مَ} et a un {ar|و} long ({ar|مَكْتُوبٌ})."
+    },
+    {
+      "id": "medine-t3.l04.grammar-5#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "ضُرِبَ",
+      "answers": ["مَضْرُوبٌ"],
+      "fr": "frappé",
+      "instruction": "Écris le participe passif de ce verbe au passif.",
+      "explain": "{ar|ضُرِبَ} devient {ar|مَضْرُوبٌ}."
+    },
+    {
+      "id": "medine-t3.l04.grammar-5#7",
+      "type": "question",
+      "prompt": { "fr": "Quelle voyelle porte la deuxième lettre du verbe ({ar|ر}) dans {ar|مَضْرُوبٌ} ?" },
+      "choices": [ { "fr": "une damma" }, { "fr": "une kasra" }, { "fr": "une fatha" } ],
+      "answer": 0,
+      "explain": "Le modèle est {ar|مَفْعُولٌ} : damma sur la deuxième lettre, puis {ar|و}."
+    },
+    {
+      "id": "medine-t3.l04.grammar-5#8",
+      "type": "fill_gap",
+      "sentence": "الرِّسَالَةُ {0}.",
+      "fr": "La lettre est écrite.",
+      "gaps": [ { "answers": ["مَكْتُوبَةٌ"] } ],
+      "options": ["مَكْتُوبَةٌ", "مَكْتُوبٌ", "كَاتِبَةٌ"],
+      "explain": "{ar|رِسَالَةٌ} est féminin : le participe passif prend le {ar|◌َةٌ}, comme un adjectif."
+    },
+    {
+      "id": "medine-t3.l04.grammar-5#9",
+      "type": "order",
+      "fr": "La porte est ouverte et la fenêtre est cassée.",
+      "answers": [["الْبَابُ", "مَفْتُوحٌ", "وَالنَّافِذَةُ", "مَكْسُورَةٌ"]],
+      "punctuation": ".",
+      "explain": "{ar|النَّافِذَةُ} est féminin : {ar|مَكْسُورَةٌ}."
+    },
+    {
+      "id": "medine-t3.l04.grammar-5#10",
+      "type": "typing",
+      "ask": "question",
+      "question": "سُرِقَ",
+      "answers": ["مَسْرُوقٌ"],
+      "fr": "volé",
+      "instruction": "Écris le participe passif de ce verbe au passif.",
+      "explain": "{ar|سُرِقَ} devient {ar|مَسْرُوقٌ}."
+    },
+    { "id": "medine-t3.l04.grammar-5#11", "type": "build", "item": "w:maksur", "extra": ["ز"] }
+  ]
+}

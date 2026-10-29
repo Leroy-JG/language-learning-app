@@ -1,0 +1,143 @@
+{
+  "id": "medine-t3.l04.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t3.l04.quiz#1",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:ism-fail",
+      "distractors": ["w:ism-mafuul", "w:mushtaqq"]
+    },
+    {
+      "id": "medine-t3.l04.quiz#2",
+      "type": "question",
+      "prompt": { "fr": "Quel est le participe actif de {ar|خَرَجَ} ?" },
+      "choices": [ { "ar": "خَارِجٌ" }, { "ar": "مَفْتُوحٌ" }, { "ar": "كَاتِبٌ" } ],
+      "answer": 0,
+      "explain": "{ar|خَرَجَ} → {ar|خَارِجٌ} : fatha, alif, kasra (modèle {ar|فَاعِلٌ})."
+    },
+    {
+      "id": "medine-t3.l04.quiz#3",
+      "type": "sort",
+      "categories": [ { "fr": "participe actif" }, { "fr": "participe passif" } ],
+      "cards": [
+        { "ar": "كَاتِبٌ", "category": 0 },
+        { "ar": "مَكْتُوبٌ", "category": 1 },
+        { "ar": "قَاتِلٌ", "category": 0 },
+        { "ar": "مَقْتُولٌ", "category": 1 },
+        { "ar": "جَالِسٌ", "category": 0 },
+        { "ar": "مَكْسُورٌ", "category": 1 }
+      ],
+      "instruction": "Celui qui fait ou celui qui subit ?",
+      "explain": "Le participe actif suit le modèle {ar|فَاعِلٌ} ; le participe passif suit le modèle {ar|مَفْعُولٌ}."
+    },
+    {
+      "id": "medine-t3.l04.quiz#4",
+      "type": "spot",
+      "instruction": "Touche les participes passifs.",
+      "words": ["الْبَابُ", "مَفْتُوحٌ", "وَالْقُفْلُ", "مَكْسُورٌ."],
+      "answers": [1, 3],
+      "fr": "La porte est ouverte et le cadenas est cassé.",
+      "explain": "{ar|مَفْتُوحٌ} (de {ar|فُتِحَ}) et {ar|مَكْسُورٌ} (de {ar|كُسِرَ}) sont des participes passifs."
+    },
+    {
+      "id": "medine-t3.l04.quiz#5",
+      "type": "fill_gap",
+      "sentence": "النَّافِذَةُ {0}.",
+      "fr": "La fenêtre est cassée.",
+      "gaps": [ { "answers": ["مَكْسُورَةٌ"] } ],
+      "options": ["مَكْسُورَةٌ", "مَكْسُورٌ", "كَاسِرَةٌ"],
+      "explain": "{ar|نَافِذَةٌ} est féminin : le participe passif prend le {ar|◌َةٌ}."
+    },
+    {
+      "id": "medine-t3.l04.quiz#6",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|مَضْرُوبٌ} ?" },
+      "choices": [ { "fr": "celui qui est frappé" }, { "fr": "celui qui frappe" }, { "fr": "il a frappé" } ],
+      "answer": 0,
+      "explain": "Le participe passif dit celui qui subit l'action : {ar|مَضْرُوبٌ}, « frappé »."
+    },
+    {
+      "id": "medine-t3.l04.quiz#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "ذُبِحَ",
+      "answers": ["مَذْبُوحٌ"],
+      "fr": "égorgé",
+      "instruction": "Écris le participe passif de ce verbe au passif.",
+      "explain": "{ar|ذُبِحَ} devient {ar|مَذْبُوحٌ}."
+    },
+    {
+      "id": "medine-t3.l04.quiz#8",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:sabbaba",
+      "distractors": ["w:wusta", "w:mankib"]
+    },
+    {
+      "id": "medine-t3.l04.quiz#9",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:katib", "w:dhahib", "w:samiu", "w:fahim", "w:sabiq"]
+    },
+    {
+      "id": "medine-t3.l04.quiz#10",
+      "type": "true_false",
+      "statement": { "fr": "Un participe actif peut être le premier terme d'une annexion : alors il n'a ni article ni tanwin." },
+      "answer": true,
+      "explain": "Comme {ar|فَاتِحُ الْبَابِ} : « celui qui ouvre la porte »."
+    },
+    {
+      "id": "medine-t3.l04.quiz#11",
+      "type": "order",
+      "fr": "Voici celui qui prend l'orphelin en charge.",
+      "answers": [["هٰذَا", "كَافِلُ", "الْيَتِيمِ"]],
+      "punctuation": ".",
+      "explain": "{ar|كَافِلُ الْيَتِيمِ} est une annexion : « celui qui prend l'orphelin en charge »."
+    },
+    {
+      "id": "medine-t3.l04.quiz#12",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:ashara", "w:farraja", "w:jahila", "w:nahara", "w:dafana"]
+    },
+    {
+      "id": "medine-t3.l04.quiz#13",
+      "type": "question",
+      "prompt": { "fr": "Quel est le participe passif de {ar|فُتِحَ} ?" },
+      "choices": [ { "ar": "مَفْتُوحٌ" }, { "ar": "فَاتِحٌ" }, { "ar": "فَتَحَ" } ],
+      "answer": 0,
+      "explain": "{ar|فُتِحَ} → {ar|مَفْتُوحٌ} (« ouvert »). {ar|فَاتِحٌ} est celui qui ouvre."
+    },
+    {
+      "id": "medine-t3.l04.quiz#14",
+      "type": "spot",
+      "instruction": "Touche le participe actif.",
+      "words": ["هٰذَا", "الرَّجُلُ", "سَامِعٌ", "لِلدَّرْسِ."],
+      "answers": [2],
+      "fr": "Cet homme écoute la leçon.",
+      "explain": "{ar|سَامِعٌ} est le participe actif de {ar|سَمِعَ}."
+    },
+    {
+      "id": "medine-t3.l04.quiz#15",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire le prénom {ar|غَالِبٌ} ?" },
+      "choices": [ { "fr": "celui qui l'emporte" }, { "fr": "celui qui a été vaincu" }, { "fr": "celui qui a été frappé" } ],
+      "answer": 0,
+      "explain": "{ar|غَالِبٌ} est le participe actif de {ar|غَلَبَ} (« vaincre ») : celui qui l'emporte."
+    },
+    {
+      "id": "medine-t3.l04.quiz#16",
+      "type": "typing",
+      "ask": "question",
+      "question": "سَمِعَ",
+      "answers": ["سَامِعٌ"],
+      "fr": "celui qui entend",
+      "instruction": "Écris le participe actif de ce verbe.",
+      "explain": "{ar|سَمِعَ} devient {ar|سَامِعٌ}."
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "medine-t3.l04.practice-9",
+  "type": "grammar",
+  "title": "Faire et subir (1)",
+  "icon": "pen",
+  "screens": [
+    {
+      "id": "medine-t3.l04.practice-9#1",
+      "type": "tip",
+      "title": "Exercice 7 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre demande de souligner une fois les participes actifs et deux fois les participes passifs de dix phrases. Ici, tu touches d'abord celui qui fait, puis celui qui subit. Voici d'abord deux verbes nouveaux pour la phrase 2."
+        }
+      ]
+    },
+    { "id": "medine-t3.l04.practice-9#2", "type": "present", "item": "w:farra" },
+    { "id": "medine-t3.l04.practice-9#3", "type": "present", "item": "w:naqala" },
+    {
+      "id": "medine-t3.l04.practice-9#4",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|نُقِلَ} ?" },
+      "choices": [ { "fr": "il a été transporté" }, { "fr": "il a transporté" }, { "fr": "il a fui" } ],
+      "answer": 0,
+      "explain": "{ar|نُقِلَ} est le passif de {ar|نَقَلَ} : « il a été transporté »."
+    },
+    {
+      "id": "medine-t3.l04.practice-9#5",
+      "type": "spot",
+      "instruction": "Touche celui qui frappe.",
+      "words": ["قَالَ", "الْمُدِيرُ", "لِلطَّالِبَيْنِ", "مَنْ", "مِنْكُمَا", "الضَّارِبُ", "وَمَنِ", "الْمَضْرُوبُ؟"],
+      "answers": [5],
+      "fr": "Le directeur a dit aux deux étudiants : lequel de vous deux est celui qui a frappé, et qui est celui qui a été frappé ?",
+      "explain": "{ar|الضَّارِبُ} est le participe actif de {ar|ضَرَبَ} : celui qui frappe."
+    },
+    {
+      "id": "medine-t3.l04.practice-9#6",
+      "type": "spot",
+      "instruction": "Touche celui qui est frappé.",
+      "words": ["قَالَ", "الْمُدِيرُ", "لِلطَّالِبَيْنِ", "مَنْ", "مِنْكُمَا", "الضَّارِبُ", "وَمَنِ", "الْمَضْرُوبُ؟"],
+      "answers": [7],
+      "fr": "Le directeur a dit aux deux étudiants : lequel de vous deux est celui qui a frappé, et qui est celui qui a été frappé ?",
+      "explain": "{ar|الْمَضْرُوبُ} est le participe passif de {ar|ضُرِبَ} : celui qui est frappé."
+    },
+    {
+      "id": "medine-t3.l04.practice-9#7",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|فَرَّ الْقَاتِلُ}, c'est le meurtrier qui a fui." },
+      "answer": true,
+      "explain": "{ar|الْقَاتِلُ} est celui qui tue ; {ar|فَرَّ} veut dire « il a fui »."
+    },
+    {
+      "id": "medine-t3.l04.practice-9#8",
+      "type": "spot",
+      "instruction": "Touche celui qui a tué.",
+      "words": ["فَرَّ", "الْقَاتِلُ", "وَنُقِلَ", "الْمَقْتُولُ", "إِلَى", "الْمُسْتَشْفَى."],
+      "answers": [1],
+      "fr": "Le meurtrier a fui et le tué a été transporté à l'hôpital.",
+      "explain": "{ar|الْقَاتِلُ} est le participe actif de {ar|قَتَلَ}."
+    },
+    {
+      "id": "medine-t3.l04.practice-9#9",
+      "type": "spot",
+      "instruction": "Touche celui qui a été tué.",
+      "words": ["فَرَّ", "الْقَاتِلُ", "وَنُقِلَ", "الْمَقْتُولُ", "إِلَى", "الْمُسْتَشْفَى."],
+      "answers": [3],
+      "fr": "Le meurtrier a fui et le tué a été transporté à l'hôpital.",
+      "explain": "{ar|الْمَقْتُولُ} est le participe passif de {ar|قُتِلَ}. C'est lui, le substitut du sujet de {ar|نُقِلَ}."
+    },
+    {
+      "id": "medine-t3.l04.practice-9#10",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|وَنُقِلَ الْمَقْتُولُ}, {ar|الْمَقْتُولُ} est celui qui a été transporté." },
+      "answer": true,
+      "explain": "{ar|الْمَقْتُولُ} est le substitut du sujet du verbe passif {ar|نُقِلَ}."
+    },
+    {
+      "id": "medine-t3.l04.practice-9#11",
+      "type": "spot",
+      "instruction": "Touche celui qui a volé.",
+      "words": [
+        "قَبَضْنَا",
+        "عَلَى",
+        "السَّارِقِ،",
+        "وَلٰكِنَّنَا",
+        "لَمْ",
+        "نَجِدْ",
+        "لَدَيْهِ",
+        "الْمَالَ",
+        "الْمَسْرُوقَ."
+      ],
+      "answers": [2],
+      "fr": "Nous avons arrêté le voleur, mais nous n'avons pas trouvé sur lui l'argent volé.",
+      "explain": "{ar|السَّارِقِ} est le participe actif de {ar|سَرَقَ}, au génitif après {ar|عَلَى}."
+    },
+    {
+      "id": "medine-t3.l04.practice-9#12",
+      "type": "spot",
+      "instruction": "Touche ce qui a été volé.",
+      "words": [
+        "قَبَضْنَا",
+        "عَلَى",
+        "السَّارِقِ،",
+        "وَلٰكِنَّنَا",
+        "لَمْ",
+        "نَجِدْ",
+        "لَدَيْهِ",
+        "الْمَالَ",
+        "الْمَسْرُوقَ."
+      ],
+      "answers": [8],
+      "fr": "Nous avons arrêté le voleur, mais nous n'avons pas trouvé sur lui l'argent volé.",
+      "explain": "{ar|الْمَسْرُوقَ} est le participe passif de {ar|سُرِقَ} ; il décrit {ar|الْمَالَ}, à l'accusatif."
+    },
+    {
+      "id": "medine-t3.l04.practice-9#13",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|الْمَالَ الْمَسْرُوقَ} ?" },
+      "choices": [ { "fr": "l'argent volé" }, { "fr": "l'argent du voleur" }, { "fr": "le voleur de l'argent" } ],
+      "answer": 0,
+      "explain": "{ar|الْمَسْرُوقَ} est un participe passif : il décrit {ar|الْمَالَ} et s'accorde avec lui (accusatif, défini)."
+    },
+    {
+      "id": "medine-t3.l04.practice-9#14",
+      "type": "spot",
+      "instruction": "Touche ce qui est entendu.",
+      "words": ["أَذَانُ", "الْمَسْجِدِ", "النَّبَوِيِّ", "مَسْمُوعٌ", "فِي", "أَحْيَاءِ", "الْمَدِينَةِ", "الْمُنَوَّرَةِ."],
+      "answers": [3],
+      "fr": "L'appel à la prière de la mosquée du Prophète est entendu dans les quartiers de Médine la lumineuse.",
+      "explain": "{ar|مَسْمُوعٌ} est le participe passif de {ar|سُمِعَ}. {ar|الْمُنَوَّرَةِ} (« éclairée ») est aussi un participe passif, mais d'un verbe de plus de trois lettres : il commence par {ar|مُ}."
+    },
+    {
+      "id": "medine-t3.l04.practice-9#15",
+      "type": "sort",
+      "categories": [ { "fr": "celui qui fait" }, { "fr": "celui qui subit" } ],
+      "cards": [
+        { "ar": "الضَّارِبُ", "category": 0 },
+        { "ar": "الْمَضْرُوبُ", "category": 1 },
+        { "ar": "الْقَاتِلُ", "category": 0 },
+        { "ar": "الْمَقْتُولُ", "category": 1 },
+        { "ar": "السَّارِقُ", "category": 0 },
+        { "ar": "الْمَسْرُوقُ", "category": 1 }
+      ],
+      "instruction": "Celui qui fait ou celui qui subit ?",
+      "explain": "Les participes actifs ont un alif long après la première lettre ; les participes passifs commencent par {ar|مَ}."
+    }
+  ]
+}

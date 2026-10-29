@@ -1,0 +1,88 @@
+{
+  "id": "medine-t3.l04.vocab-2",
+  "type": "vocabulary",
+  "title": "Qui fait quoi ?",
+  "icon": "student",
+  "screens": [
+    { "id": "medine-t3.l04.vocab-2#1", "type": "present", "item": "w:katib" },
+    { "id": "medine-t3.l04.vocab-2#2", "type": "present", "item": "w:dhahib" },
+    { "id": "medine-t3.l04.vocab-2#3", "type": "present", "item": "w:nasikh-2" },
+    {
+      "id": "medine-t3.l04.vocab-2#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:katib",
+      "distractors": ["w:dhahib", "w:nasikh-2"]
+    },
+    { "id": "medine-t3.l04.vocab-2#5", "type": "present", "item": "w:samiu" },
+    { "id": "medine-t3.l04.vocab-2#6", "type": "present", "item": "w:fahim" },
+    {
+      "id": "medine-t3.l04.vocab-2#7",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:fahim",
+      "distractors": ["w:samiu", "w:katib"]
+    },
+    { "id": "medine-t3.l04.vocab-2#8", "type": "present", "item": "w:warid" },
+    { "id": "medine-t3.l04.vocab-2#9", "type": "present", "item": "w:sabiq" },
+    {
+      "id": "medine-t3.l04.vocab-2#10",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:dhahib", "w:samiu", "w:fahim", "w:warid", "w:sabiq"]
+    },
+    {
+      "id": "medine-t3.l04.vocab-2#11",
+      "type": "tip",
+      "title": "Les verbes derrière les participes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ces sept mots sont des participes actifs. Chacun vient d'un verbe de trois lettres et suit le modèle {ar|فَاعِلٌ}."
+        },
+        {
+          "type": "table",
+          "header": ["Le participe actif", "Le verbe", "Le sens du verbe"],
+          "rows": [
+            ["{ar|كَاتِبٌ}", "{ar|كَتَبَ}", "écrire"],
+            ["{ar|ذَاهِبٌ}", "{ar|ذَهَبَ}", "partir"],
+            ["{ar|نَاسِخٌ}", "{ar|نَسَخَ}", "recopier"],
+            ["{ar|سَامِعٌ}", "{ar|سَمِعَ}", "entendre"],
+            ["{ar|فَاهِمٌ}", "{ar|فَهِمَ}", "comprendre"],
+            ["{ar|وَارِدٌ}", "{ar|وَرَدَ}", "arriver, venir"],
+            ["{ar|سَابِقٌ}", "{ar|سَبَقَ}", "devancer"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l04.vocab-2#12",
+      "type": "fill_gap",
+      "sentence": "أَنَا {0} إِلَى السُّوقِ.",
+      "fr": "Je vais au marché.",
+      "gaps": [ { "answers": ["ذَاهِبٌ"] } ],
+      "options": ["ذَاهِبٌ", "كَاتِبٌ", "سَابِقٌ"],
+      "explain": "« Qui va » : {ar|ذَاهِبٌ}, le participe actif de {ar|ذَهَبَ}."
+    },
+    {
+      "id": "medine-t3.l04.vocab-2#13",
+      "type": "fill_gap",
+      "sentence": "هٰذِهِ الْآيَةُ {0} فِي الدَّرْسِ.",
+      "fr": "Ce verset est mentionné dans la leçon.",
+      "gaps": [ { "answers": ["وَارِدَةٌ"] } ],
+      "options": ["وَارِدَةٌ", "وَارِدٌ", "وَارِدُونَ"],
+      "explain": "{ar|آيَةٌ} est féminin : le participe prend le {ar|◌َةٌ}, {ar|وَارِدَةٌ}."
+    },
+    {
+      "id": "medine-t3.l04.vocab-2#14",
+      "type": "spot",
+      "instruction": "Touche le participe actif.",
+      "words": ["الْوَلَدُ", "فَاهِمٌ", "لِلدَّرْسِ."],
+      "answers": [1],
+      "fr": "Le garçon comprend la leçon.",
+      "explain": "{ar|فَاهِمٌ} est le participe actif de {ar|فَهِمَ} (« comprendre »)."
+    },
+    { "id": "medine-t3.l04.vocab-2#15", "type": "build", "item": "w:dhahib", "extra": ["ز"] },
+    { "id": "medine-t3.l04.vocab-2#16", "type": "typing", "ask": "fr", "item": "w:katib" }
+  ]
+}

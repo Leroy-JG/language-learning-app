@@ -1,0 +1,77 @@
+{
+  "id": "medine-t3.l04.vocab-5",
+  "type": "vocabulary",
+  "title": "Des verbes (1)",
+  "icon": "pointing",
+  "screens": [
+    { "id": "medine-t3.l04.vocab-5#1", "type": "present", "item": "w:ashara" },
+    { "id": "medine-t3.l04.vocab-5#2", "type": "present", "item": "w:farraja" },
+    {
+      "id": "medine-t3.l04.vocab-5#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:ashara",
+      "distractors": ["w:farraja", "w:qabada"]
+    },
+    { "id": "medine-t3.l04.vocab-5#4", "type": "present", "item": "w:jahila" },
+    { "id": "medine-t3.l04.vocab-5#5", "type": "present", "item": "w:kariha-2" },
+    {
+      "id": "medine-t3.l04.vocab-5#6",
+      "type": "tip",
+      "title": "Le tableau du professeur",
+      "blocks": [
+        { "type": "paragraph", "text": "Voici les quatre formes de ces verbes, comme le professeur les donne." },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action"],
+          "rows": [
+            ["{ar|أَشَارَ}", "{ar|يُشِيرُ}", "{ar|أَشِرْ}", "{ar|إِشَارَةً}"],
+            ["{ar|فَرَّجَ}", "{ar|يُفَرِّجُ}", "{ar|فَرِّجْ}", "{ar|تَفْرِيجًا}"],
+            ["{ar|جَهِلَ}", "{ar|يَجْهَلُ}", "{ar|اِجْهَلْ}", "{ar|جَهْلًا}"],
+            ["{ar|كَرِهَ}", "{ar|يَكْرَهُ}", "{ar|اِكْرَهْ}", "{ar|كُرْهًا}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l04.vocab-5#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:ashara", "w:farraja", "w:jahila", "w:kariha-2"]
+    },
+    {
+      "id": "medine-t3.l04.vocab-5#8",
+      "type": "fill_gap",
+      "sentence": "{0} الطَّالِبُ الِاخْتِبَارَ.",
+      "fr": "L'étudiant a détesté l'examen.",
+      "gaps": [ { "answers": ["كَرِهَ"] } ],
+      "options": ["كَرِهَ", "جَهِلَ", "أَشَارَ"],
+      "explain": "« A détesté » : {ar|كَرِهَ}. {ar|جَهِلَ} voudrait dire qu'il ignorait l'examen."
+    },
+    {
+      "id": "medine-t3.l04.vocab-5#9",
+      "type": "fill_gap",
+      "sentence": "{0} الْمُدَرِّسُ إِلَى الْبَابِ.",
+      "fr": "L'enseignant a indiqué la porte.",
+      "gaps": [ { "answers": ["أَشَارَ"] } ],
+      "options": ["أَشَارَ", "فَرَّجَ", "كَرِهَ"],
+      "explain": "{ar|أَشَارَ إِلَى} veut dire « il a indiqué »."
+    },
+    {
+      "id": "medine-t3.l04.vocab-5#10",
+      "type": "true_false",
+      "statement": { "fr": "{ar|جَهِلَ} est le contraire de {ar|عَلِمَ} (« savoir »)." },
+      "answer": true,
+      "explain": "{ar|جَهِلَ} veut dire « ne pas savoir »."
+    },
+    {
+      "id": "medine-t3.l04.vocab-5#11",
+      "type": "order",
+      "fr": "L'étudiant a détesté l'examen.",
+      "answers": [["كَرِهَ", "الطَّالِبُ", "الِاخْتِبَارَ"], ["الطَّالِبُ", "كَرِهَ", "الِاخْتِبَارَ"]],
+      "punctuation": ".",
+      "explain": "Le verbe peut venir avant ou après le sujet."
+    },
+    { "id": "medine-t3.l04.vocab-5#12", "type": "typing", "ask": "fr", "item": "w:jahila" }
+  ]
+}

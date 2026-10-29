@@ -9,8 +9,9 @@ Niveau `medine-t3` (« Tome de Médine 3 »). Dossiers et ids en `lNN` (le numé
 | 1 | `l01` | 1 | `الْمَبْنِيُّ وَالْمُعْرَبُ` : variable et invariable, marques de l'`إِعْرَابُ` des noms et des verbes | `docs/sources-t3-lecon-1.md` |
 | 2 | `l02` | 2 | `الْحَالُ` : l'état (mot ou phrase), `وَاوُ الْحَالِ`, `وَاوُ الْقَسَمِ`, `وَاوُ الْعَطْفِ`, `لَعَلَّ`, le texte du livre | `docs/sources-t3-lecon-2.md` |
 | 3 | `l03` | 3 | `الْفِعْلُ الْمَبْنِيُّ لِلْمَجْهُولِ` : le passif, le substitut du sujet (`نَائِبُ الْفَاعِلِ`), ses voyelles et son accord, le tableau de `سُئِلَ`, les mois de l'hégire, `إِمَّا`, le texte du livre | `docs/sources-t3-lecon-3.md` |
+| 4 | `l04` | 4 | `اِسْمُ الْفَاعِلِ وَاسْمُ الْمَفْعُولِ` : le participe actif (modèle `فَاعِلٌ`) et le participe passif (modèle `مَفْعُولٌ`), leur accord, l'annexion, les prénoms-participes, le texte du livre (le résultat de l'examen, le verset du voleur, le hadith de l'orphelin), les exercices 1 à 7 | `docs/sources-t3-lecon-4.md` |
 
-Les cours suivants ne sont pas encore fournis (le cours 3 est le dernier publié ; les exercices 9 à 13 du cours 2 et 7 à 9 et 11 à 17 du cours 3 manquent dans les PDF). Pour en ajouter un : suivre `.claude/skills/nouvelle-lecon/SKILL.md` (partie « Tome 3 »), puis ajouter le dossier à la fin de `chapters` dans `medine-t3/level.json` et une ligne au tableau ci-dessus.
+Les cours suivants ne sont pas encore fournis (le cours 4 est le dernier publié ; les exercices 9 à 13 du cours 2, 7 à 9 et 11 à 17 du cours 3 manquent dans les PDF, et le PDF du cours 4 s'arrête à l'exercice 7). Pour en ajouter un : suivre `.claude/skills/nouvelle-lecon/SKILL.md` (partie « Tome 3 »), puis ajouter le dossier à la fin de `chapters` dans `medine-t3/level.json` et une ligne au tableau ci-dessus.
 
 ## Particularités du tome 3
 

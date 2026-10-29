@@ -1,0 +1,67 @@
+{
+  "id": "medine-t3.l04.vocab-3",
+  "type": "vocabulary",
+  "title": "L'orphelin et la main",
+  "icon": "hand",
+  "screens": [
+    { "id": "medine-t3.l04.vocab-3#1", "type": "present", "item": "w:yatim" },
+    { "id": "medine-t3.l04.vocab-3#2", "type": "present", "item": "w:kafil" },
+    {
+      "id": "medine-t3.l04.vocab-3#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:yatim",
+      "distractors": ["w:kafil", "w:natija"]
+    },
+    { "id": "medine-t3.l04.vocab-3#4", "type": "present", "item": "w:sabbaba" },
+    { "id": "medine-t3.l04.vocab-3#5", "type": "present", "item": "w:wusta" },
+    { "id": "medine-t3.l04.vocab-3#6", "type": "present", "item": "w:mankib" },
+    {
+      "id": "medine-t3.l04.vocab-3#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:yatim", "w:kafil", "w:sabbaba", "w:wusta", "w:mankib"]
+    },
+    { "id": "medine-t3.l04.vocab-3#8", "type": "present", "item": "w:qabid" },
+    {
+      "id": "medine-t3.l04.vocab-3#9",
+      "type": "true_false",
+      "statement": { "fr": "{ar|مَنْكِبٌ} veut dire « un orphelin »." },
+      "answer": false,
+      "explain": "{ar|مَنْكِبٌ} est une épaule. Un orphelin se dit {ar|يَتِيمٌ}."
+    },
+    {
+      "id": "medine-t3.l04.vocab-3#10",
+      "type": "memory",
+      "mode": "ar-fr",
+      "items": ["w:yatim", "w:kafil", "w:sabbaba", "w:wusta", "w:mankib"]
+    },
+    {
+      "id": "medine-t3.l04.vocab-3#11",
+      "type": "fill_gap",
+      "sentence": "الشُّرْطِيُّ {0} عَلَى اللِّصِّ.",
+      "fr": "Le policier tient le voleur.",
+      "gaps": [ { "answers": ["قَابِضٌ"] } ],
+      "options": ["قَابِضٌ", "كَافِلٌ", "سَامِعٌ"],
+      "explain": "« Qui tient fermement » : {ar|قَابِضٌ}, le participe actif de {ar|قَبَضَ}."
+    },
+    {
+      "id": "medine-t3.l04.vocab-3#12",
+      "type": "fill_gap",
+      "sentence": "هٰذِهِ {0}.",
+      "fr": "Voici l'index.",
+      "gaps": [ { "answers": ["السَّبَّابَةُ"] } ],
+      "options": ["السَّبَّابَةُ", "الْوُسْطَى", "الْمَنْكِبُ"],
+      "explain": "L'index se dit {ar|السَّبَّابَةُ} ; {ar|الْوُسْطَى} est le majeur."
+    },
+    {
+      "id": "medine-t3.l04.vocab-3#13",
+      "type": "order",
+      "fr": "L'index et le majeur.",
+      "answers": [["السَّبَّابَةُ", "وَالْوُسْطَى"]],
+      "punctuation": ".",
+      "explain": "Les deux noms sont reliés par {ar|وَ}, collé au second."
+    },
+    { "id": "medine-t3.l04.vocab-3#14", "type": "typing", "ask": "fr", "item": "w:mankib" }
+  ]
+}

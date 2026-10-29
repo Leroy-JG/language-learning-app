@@ -1,0 +1,108 @@
+{
+  "id": "medine-t3.l04.grammar-3",
+  "type": "grammar",
+  "title": "Le participe actif dans la phrase",
+  "icon": "pen",
+  "screens": [
+    {
+      "id": "medine-t3.l04.grammar-3#1",
+      "type": "tip",
+      "title": "Un participe s'accorde",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le participe actif se comporte comme un adjectif : il s'accorde avec la personne dont il parle."
+        },
+        {
+          "type": "table",
+          "header": ["Masculin", "Féminin", "Pluriel masculin", "Pluriel féminin"],
+          "rows": [
+            ["{ar|كَاتِبٌ}", "{ar|كَاتِبَةٌ}", "{ar|كَاتِبُونَ}", "{ar|كَاتِبَاتٌ}"],
+            ["{ar|ذَاهِبٌ}", "{ar|ذَاهِبَةٌ}", "{ar|ذَاهِبُونَ}", "{ar|ذَاهِبَاتٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Le féminin prend {ar|◌َةٌ}. Le pluriel en {ar|◌ُونَ} se dit en général d'hommes (ou d'un groupe mixte), celui en {ar|◌َاتٌ} de femmes."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l04.grammar-3#2",
+      "type": "fill_gap",
+      "sentence": "الطَّالِبَةُ {0} فِي الْفَصْلِ.",
+      "fr": "L'étudiante est assise dans la classe.",
+      "gaps": [ { "answers": ["جَالِسَةٌ"] } ],
+      "options": ["جَالِسَةٌ", "جَالِسٌ", "جَالِسُونَ"],
+      "explain": "{ar|الطَّالِبَةُ} est féminin singulier : le participe prend le {ar|◌َةٌ}."
+    },
+    {
+      "id": "medine-t3.l04.grammar-3#3",
+      "type": "fill_gap",
+      "sentence": "الطُّلَّابُ {0} فِي الْفَصْلِ.",
+      "fr": "Les étudiants sont assis dans la classe.",
+      "gaps": [ { "answers": ["جَالِسُونَ"] } ],
+      "options": ["جَالِسُونَ", "جَالِسٌ", "جَالِسَاتٌ"],
+      "explain": "{ar|الطُّلَّابُ} désigne des étudiants hommes : le participe est au pluriel masculin, {ar|جَالِسُونَ}."
+    },
+    {
+      "id": "medine-t3.l04.grammar-3#4",
+      "type": "tip",
+      "title": "Un participe devant un nom",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un participe actif peut être le premier terme d'une annexion : il dit celui qui fait l'action, et le second terme dit sur quoi elle porte."
+        },
+        {
+          "type": "table",
+          "header": ["L'annexion", "Le sens"],
+          "rows": [
+            ["{ar|فَاتِحُ الْبَابِ}", "celui qui ouvre la porte"],
+            ["{ar|سَارِقُ الْمَالِ}", "le voleur de l'argent"],
+            ["{ar|كَاتِبُ الرِّسَالَةِ}", "celui qui écrit la lettre"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Comme tout premier terme d'une annexion, le participe n'a ni article ni tanwin, et le second terme est au génitif."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l04.grammar-3#5",
+      "type": "order",
+      "fr": "Voici celui qui ouvre la porte.",
+      "answers": [["هٰذَا", "فَاتِحُ", "الْبَابِ"]],
+      "punctuation": ".",
+      "explain": "{ar|فَاتِحُ الْبَابِ} est une annexion : « celui qui ouvre la porte »."
+    },
+    {
+      "id": "medine-t3.l04.grammar-3#6",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|سَارِقُ} n'a-t-il pas de tanwin dans {ar|سَارِقُ الْمَالِ} ?" },
+      "choices": [
+        { "fr": "Parce qu'il est le premier terme d'une annexion" },
+        { "fr": "Parce qu'il est au féminin" },
+        { "fr": "Parce qu'il est au pluriel" }
+      ],
+      "answer": 0,
+      "explain": "Le premier terme d'une annexion n'a jamais de tanwin ni d'article."
+    },
+    {
+      "id": "medine-t3.l04.grammar-3#7",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|فَاتِحُ الْبَابِ}, le mot {ar|الْبَابِ} est au génitif." },
+      "answer": true,
+      "explain": "Le second terme d'une annexion est toujours au génitif."
+    },
+    {
+      "id": "medine-t3.l04.grammar-3#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le voleur de l'argent.",
+      "answers": ["سَارِقُ الْمَالِ."],
+      "explain": "{ar|سَارِقُ} (premier terme, sans tanwin) + {ar|الْمَالِ} (génitif)."
+    }
+  ]
+}
