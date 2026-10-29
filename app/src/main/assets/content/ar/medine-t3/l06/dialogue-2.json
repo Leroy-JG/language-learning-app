@@ -1,0 +1,117 @@
+{
+  "id": "medine-t3.l06.dialogue-2",
+  "type": "dialogue",
+  "title": "Au parking",
+  "icon": "car",
+  "screens": [
+    {
+      "id": "medine-t3.l06.dialogue-2#1",
+      "type": "dialogue",
+      "title": "Au parking",
+      "intro": "Le responsable explique où se retrouver. Écoute les noms de lieu et de temps : {ar|مَوْقِفِ}, {ar|مَوْعِدِ}, {ar|مَدْخَلِ}, {ar|مَحَطَّةِ}, {ar|الْمَطَافِ}, {ar|الْمَسْعَى}.",
+      "speakers": {
+        "S": { "name": "Le responsable", "voice": "m1" },
+        "N": { "name": "Nāʾif", "voice": "m2" },
+        "I": { "name": "Ibrāhīm", "voice": "m2" },
+        "R": { "name": "ʿAmr", "voice": "m2" }
+      },
+      "lines": [
+        {
+          "speaker": "S",
+          "ar": "نَلْتَقِي فِي مَوْقِفِ السَّيَّارَاتِ بِالْجَامِعَةِ. يَجِبُ أَنْ تَكُونُوا هُنَاكَ قَبْلَ مَوْعِدِ السَّفَرِ بِنِصْفِ سَاعَةٍ. هَاتُوا حَقَائِبَكُمْ، وَضَعُوهَا فِي السَّيَّارَةِ الْوَاقِفَةِ أَمَامَ مَدْخَلِ الْمَهْجَعِ.",
+          "fr": "Nous nous retrouvons au parking de l'université. Vous devez être là une demi-heure avant l'heure du voyage. Apportez vos sacs et mettez-les dans la voiture garée devant l'entrée du dortoir."
+        },
+        {
+          "speaker": "N",
+          "ar": "لَمَّا يَأْتِ زُمَلَاؤُنَا السَّاكِنُونَ فِي الْمَهْجَعِ الثَّانِي.",
+          "fr": "Nos camarades qui habitent dans le deuxième dortoir ne sont pas encore venus."
+        },
+        {
+          "speaker": "S",
+          "ar": "أُولَئِكَ سَيَلْحَقُونَ بِنَا عِنْدَ مَحَطَّةِ الْقِطَارِ الْقَدِيمِ.",
+          "fr": "Ceux-là nous rejoindront à la gare du vieux train."
+        },
+        { "speaker": "I", "ar": "كَمْ هُمْ؟", "fr": "Combien sont-ils ?" },
+        { "speaker": "S", "ar": "هُمْ عَشَرَةٌ.", "fr": "Ils sont dix." },
+        {
+          "speaker": "R",
+          "ar": "نَحْنُ ذَاهِبُونَ فِي الْيَوْمِ السَّابِعِ. أَخْشَى أَنْ يَكُونَ الزِّحَامُ شَدِيدًا فِي الْمَطَافِ وَالْمَسْعَى.",
+          "fr": "Nous partons le septième jour. Je crains que la foule soit dense au lieu du ṭawāf et au lieu du saʿy."
+        },
+        {
+          "speaker": "S",
+          "ar": "لَا تَخَفْ. اللَّهُ الْمُيَسِّرُ. أَنَا ذَاهِبٌ إِلَى مَكْتَبِي. لَا تَنْسَوْا أَنَّ مَوْعِدَنَا السَّاعَةُ الثَّانِيَةُ وَالنِّصْفُ فِي مَوْقِفِ السَّيَّارَاتِ إِنْ شَاءَ اللَّهُ.",
+          "fr": "N'aie pas peur. Allah est Celui qui facilite. Je vais à mon bureau. N'oubliez pas que notre rendez-vous est à deux heures et demie au parking, si Allah le veut."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l06.dialogue-2#2",
+      "type": "spot",
+      "instruction": "Touche les mots formés comme un nom de lieu (ils commencent par {ar|مَ}).",
+      "words": ["نَلْتَقِي", "فِي", "مَوْقِفِ", "السَّيَّارَاتِ", "بِالْجَامِعَةِ."],
+      "answers": [2],
+      "fr": "Nous nous retrouvons au parking de l'université.",
+      "explain": "{ar|مَوْقِفٌ} est le nom de lieu de {ar|وَقَفَ} {ar|يَقِفُ} : le lieu où l'on s'arrête."
+    },
+    {
+      "id": "medine-t3.l06.dialogue-2#3",
+      "type": "spot",
+      "instruction": "Touche les deux noms de lieu.",
+      "words": ["السَّيَّارَةِ", "الْوَاقِفَةِ", "أَمَامَ", "مَدْخَلِ", "الْمَهْجَعِ."],
+      "answers": [3, 4],
+      "fr": "La voiture garée devant l'entrée du dortoir.",
+      "explain": "{ar|مَدْخَلٌ} (de {ar|دَخَلَ} {ar|يَدْخُلُ}) est le lieu par où l'on entre, {ar|مَهْجَعٌ} (de {ar|هَجَعَ}) le lieu où l'on dort."
+    },
+    {
+      "id": "medine-t3.l06.dialogue-2#4",
+      "type": "sort",
+      "categories": [ { "fr": "un moment" }, { "fr": "un endroit" } ],
+      "cards": [
+        { "ar": "قَبْلَ مَوْعِدِ السَّفَرِ", "category": 0 },
+        { "ar": "مَوْعِدُنَا السَّاعَةُ الثَّانِيَةُ وَالنِّصْفُ", "category": 0 },
+        { "ar": "فِي مَوْقِفِ السَّيَّارَاتِ", "category": 1 },
+        { "ar": "أَمَامَ مَدْخَلِ الْمَهْجَعِ", "category": 1 },
+        { "ar": "عِنْدَ مَحَطَّةِ الْقِطَارِ", "category": 1 },
+        { "ar": "فِي الْمَطَافِ وَالْمَسْعَى", "category": 1 }
+      ],
+      "instruction": "Un moment ou un endroit ?",
+      "explain": "{ar|مَوْعِدٌ} dit ici le moment (avant le voyage, à deux heures et demie). {ar|مَوْقِفٌ}, {ar|مَدْخَلٌ}, {ar|مَحَطَّةٌ}, {ar|مَطَافٌ} et {ar|مَسْعًى} disent des lieux."
+    },
+    {
+      "id": "medine-t3.l06.dialogue-2#5",
+      "type": "order",
+      "fr": "Ils nous rejoindront à la gare du vieux train.",
+      "answers": [["أُولَئِكَ", "سَيَلْحَقُونَ", "بِنَا", "عِنْدَ", "مَحَطَّةِ", "الْقِطَارِ", "الْقَدِيمِ"]],
+      "punctuation": ".",
+      "explain": "{ar|سَيَلْحَقُونَ بِنَا} : « ils nous rejoindront ». {ar|الْقَدِيمِ} qualifie {ar|الْقِطَارِ} (le train)."
+    },
+    {
+      "id": "medine-t3.l06.dialogue-2#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "كَمْ هُمْ؟",
+      "answers": ["هُمْ عَشَرَةٌ.", "عَشَرَةٌ."],
+      "fr": "Ils sont dix.",
+      "instruction": "Réponds à la question comme dans le texte.",
+      "context": { "dialogue": "medine-t3.l06.dialogue-2#1" },
+      "explain": "{ar|عَشَرَةٌ} : « dix ». Le responsable répond {ar|هُمْ عَشَرَةٌ}."
+    },
+    {
+      "id": "medine-t3.l06.dialogue-2#7",
+      "type": "true_false",
+      "statement": { "fr": "ʿAmr craint que la foule soit dense au parking." },
+      "answer": false,
+      "context": { "dialogue": "medine-t3.l06.dialogue-2#1" },
+      "explain": "ʿAmr craint la foule « au lieu du ṭawāf et au lieu du saʿy » ({ar|فِي الْمَطَافِ وَالْمَسْعَى}), pas au parking."
+    },
+    {
+      "id": "medine-t3.l06.dialogue-2#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je vais à mon bureau.",
+      "answers": ["أَنَا ذَاهِبٌ إِلَى مَكْتَبِي."],
+      "explain": "{ar|أَنَا ذَاهِبٌ} (« je vais »), {ar|إِلَى} puis {ar|مَكْتَبِي} : « mon bureau »."
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "id": "medine-t3.l06.dialogue-1",
+  "type": "dialogue",
+  "title": "Avant le départ",
+  "icon": "mosque",
+  "screens": [
+    {
+      "id": "medine-t3.l06.dialogue-1#1",
+      "type": "dialogue",
+      "title": "Avant le départ",
+      "intro": "Avant de partir en pèlerinage, un responsable compte les participants. Écoute les noms de lieu : {ar|الْمَطْعَمِ} et {ar|الْمَصْرِفِ}. Écoute aussi {ar|مُسْتَعِدُّونَ} et {ar|نَلْتَقِي}.",
+      "speakers": {
+        "N": { "name": "Le récit", "voice": "m1" },
+        "S": { "name": "Le responsable", "voice": "m1" },
+        "A": { "name": "Aḥmad", "voice": "m2" },
+        "B": { "name": "Al-Barāʾ", "voice": "m2" },
+        "H": { "name": "Al-Ḥasan", "voice": "m2" },
+        "L": { "name": "ʿAlī", "voice": "m2" }
+      },
+      "lines": [
+        {
+          "speaker": "N",
+          "ar": "بَعْدَ التَّحِيَّةِ يَسْأَلُ الْمُشْرِفُ.",
+          "fr": "Après les salutations, le responsable demande."
+        },
+        {
+          "speaker": "S",
+          "ar": "أَأَنْتُمُ الْمُشْتَرِكُونَ فِي رِحْلَةِ الْحَجِّ؟",
+          "fr": "Êtes-vous les participants au voyage du pèlerinage ?"
+        },
+        { "speaker": "A", "ar": "نَعَمْ.", "fr": "Oui." },
+        {
+          "speaker": "N",
+          "ar": "يَعُدُّهُمْ وَيُنَادِيهِمْ، ثُمَّ يَقُولُ.",
+          "fr": "Il les compte et les appelle, puis il dit :"
+        },
+        {
+          "speaker": "S",
+          "ar": "أَنْتُمُ الْآنَ ثَمَانِيَةَ عَشَرَ. أَيْنَ حَامِدٌ وَعَبْدُ الْهَادِي؟",
+          "fr": "Vous êtes maintenant dix-huit. Où sont Ḥāmid et ʿAbd al-Hādī ?"
+        },
+        {
+          "speaker": "B",
+          "ar": "حَامِدٌ فِي الْمَطْعَمِ، أَمَّا عَبْدُ الْهَادِي فَقَدْ ذَهَبَ إِلَى الْمَصْرِفِ. سَيَأْتِيَانِ بَعْدَ عَشْرِ دَقَائِقَ إِنْ شَاءَ اللَّهُ.",
+          "fr": "Ḥāmid est au restaurant, quant à ʿAbd al-Hādī, il est allé à la banque. Ils viendront dans dix minutes, si Allah le veut."
+        },
+        { "speaker": "S", "ar": "أَمُسْتَعِدُّونَ أَنْتُمْ؟", "fr": "Êtes-vous prêts ?" },
+        { "speaker": "H", "ar": "إِنْ شَاءَ اللَّهُ.", "fr": "Si Allah le veut." },
+        {
+          "speaker": "L",
+          "ar": "مَتَى السَّفَرُ إِنْ شَاءَ اللَّهُ؟",
+          "fr": "Quand est le voyage, si Allah le veut ?"
+        },
+        {
+          "speaker": "S",
+          "ar": "فِي السَّاعَةِ الثَّالِثَةِ بِإِذْنِ اللَّهِ.",
+          "fr": "À trois heures, avec la permission d'Allah."
+        },
+        { "speaker": "A", "ar": "أَيْنَ نَلْتَقِي؟", "fr": "Où nous retrouvons-nous ?" }
+      ]
+    },
+    {
+      "id": "medine-t3.l06.dialogue-1#2",
+      "type": "spot",
+      "instruction": "Touche les noms de lieu.",
+      "words": [
+        "حَامِدٌ",
+        "فِي",
+        "الْمَطْعَمِ،",
+        "أَمَّا",
+        "عَبْدُ",
+        "الْهَادِي",
+        "فَقَدْ",
+        "ذَهَبَ",
+        "إِلَى",
+        "الْمَصْرِفِ."
+      ],
+      "answers": [2, 9],
+      "fr": "Ḥāmid est au restaurant, quant à ʿAbd al-Hādī, il est allé à la banque.",
+      "explain": "{ar|الْمَطْعَمُ} (de {ar|طَعِمَ}) et {ar|الْمَصْرِفُ} (de {ar|صَرَفَ}) sont des noms de lieu : on y mange, on y dépense ou change de l'argent."
+    },
+    {
+      "id": "medine-t3.l06.dialogue-1#3",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire la question {ar|أَمُسْتَعِدُّونَ أَنْتُمْ؟} ?" },
+      "choices": [ { "fr": "Êtes-vous prêts ?" }, { "fr": "Êtes-vous nombreux ?" }, { "fr": "Êtes-vous arrivés ?" } ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t3.l06.dialogue-1#1" },
+      "explain": "{ar|مُسْتَعِدُّونَ} est le pluriel de {ar|مُسْتَعِدٌّ} (prêt). {ar|أَ} pose la question."
+    },
+    {
+      "id": "medine-t3.l06.dialogue-1#4",
+      "type": "fill_gap",
+      "sentence": "مَتَى {0} إِنْ شَاءَ اللَّهُ؟",
+      "fr": "Quand est le voyage, si Allah le veut ?",
+      "gaps": [ { "answers": ["السَّفَرُ"] } ],
+      "options": ["السَّفَرُ", "الْمَطْعَمُ", "الْمَصْرِفُ"],
+      "context": { "dialogue": "medine-t3.l06.dialogue-1#1" },
+      "explain": "{ar|مَتَى} (« quand ») demande un moment : {ar|السَّفَرُ} (le voyage). Le restaurant et la banque sont des lieux."
+    },
+    {
+      "id": "medine-t3.l06.dialogue-1#5",
+      "type": "true_false",
+      "statement": { "fr": "Le voyage est à deux heures et demie." },
+      "answer": false,
+      "context": { "dialogue": "medine-t3.l06.dialogue-1#1" },
+      "explain": "Le voyage est à trois heures ({ar|فِي السَّاعَةِ الثَّالِثَةِ}). Deux heures et demie, c'est l'heure du rendez-vous au parking, dans le deuxième texte."
+    },
+    {
+      "id": "medine-t3.l06.dialogue-1#6",
+      "type": "order",
+      "fr": "Où nous retrouvons-nous ?",
+      "answers": [["أَيْنَ", "نَلْتَقِي"]],
+      "punctuation": "؟",
+      "explain": "{ar|أَيْنَ} (« où ») puis {ar|نَلْتَقِي} (« nous nous retrouvons »)."
+    },
+    {
+      "id": "medine-t3.l06.dialogue-1#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَيْنَ حَامِدٌ؟",
+      "answers": ["حَامِدٌ فِي الْمَطْعَمِ.", "فِي الْمَطْعَمِ."],
+      "fr": "Ḥāmid est au restaurant.",
+      "instruction": "Réponds à la question comme dans le texte.",
+      "context": { "dialogue": "medine-t3.l06.dialogue-1#1" },
+      "explain": "Le responsable demande où est Ḥāmid, et Al-Barāʾ répond : {ar|حَامِدٌ فِي الْمَطْعَمِ}."
+    },
+    {
+      "id": "medine-t3.l06.dialogue-1#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Êtes-vous prêts ?",
+      "answers": ["أَمُسْتَعِدُّونَ أَنْتُمْ؟"],
+      "explain": "{ar|أَمُسْتَعِدُّونَ} (la question et « prêts »), puis le sujet {ar|أَنْتُمْ}."
+    }
+  ]
+}

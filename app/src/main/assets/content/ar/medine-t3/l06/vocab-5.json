@@ -1,0 +1,85 @@
+{
+  "id": "medine-t3.l06.vocab-5",
+  "type": "vocabulary",
+  "title": "Des noms en alif maqṣūra",
+  "icon": "puzzle",
+  "screens": [
+    { "id": "medine-t3.l06.vocab-5#1", "type": "present", "item": "w:malha" },
+    { "id": "medine-t3.l06.vocab-5#2", "type": "present", "item": "w:marma" },
+    {
+      "id": "medine-t3.l06.vocab-5#3",
+      "type": "tip",
+      "title": "Les noms de lieu qui finissent par un alif maqṣūra",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ces noms viennent de verbes à finale défectueuse : le nom de lieu est en {ar|مَفْعَلٌ} et se termine par un alif maqṣūra (chapitre 1)."
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "Présent", "Nom de lieu"],
+          "rows": [
+            ["{ar|لَهَا}", "{ar|يَلْهُو}", "{ar|مَلْهًى}"],
+            ["{ar|رَمَى}", "{ar|يَرْمِي}", "{ar|مَرْمًى}"],
+            ["{ar|أَوَى}", "{ar|يَأْوِي}", "{ar|مَأْوًى}"],
+            ["{ar|نَفَى}", "{ar|يَنْفِي}", "{ar|مَنْفًى}"],
+            ["{ar|ثَوَى}", "{ar|يَثْوِي}", "{ar|مَثْوًى}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Indéfini, le tanwin s'écrit sur la lettre qui précède le {ar|ى} : {ar|مَلْهًى}. Avec l'article, il n'y a pas de tanwin : {ar|الْمَلْهَى}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l06.vocab-5#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:marma",
+      "distractors": ["w:malha", "w:mabna"]
+    },
+    { "id": "medine-t3.l06.vocab-5#5", "type": "present", "item": "w:maawa" },
+    { "id": "medine-t3.l06.vocab-5#6", "type": "present", "item": "w:manfa" },
+    { "id": "medine-t3.l06.vocab-5#7", "type": "present", "item": "w:mathwa" },
+    {
+      "id": "medine-t3.l06.vocab-5#8",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:malha", "w:marma", "w:maawa", "w:manfa", "w:mathwa"]
+    },
+    {
+      "id": "medine-t3.l06.vocab-5#9",
+      "type": "sort",
+      "categories": [ { "fr": "verbe incomplet (nom en alif maqṣūra)" }, { "fr": "autre verbe" } ],
+      "cards": [
+        { "ar": "مَرْمًى", "category": 0 },
+        { "ar": "مَبْنًى", "category": 0 },
+        { "ar": "مَلْهًى", "category": 0 },
+        { "ar": "مَطْبَخٌ", "category": 1 },
+        { "ar": "مَدْخَلٌ", "category": 1 },
+        { "ar": "مَوْقِفٌ", "category": 1 }
+      ],
+      "instruction": "Le verbe est-il incomplet ?",
+      "explain": "Les noms de lieu des verbes incomplets finissent par un alif maqṣūra ({ar|مَرْمًى}, {ar|مَبْنًى}, {ar|مَلْهًى}). Les autres finissent par une lettre ordinaire."
+    },
+    {
+      "id": "medine-t3.l06.vocab-5#10",
+      "type": "fill_gap",
+      "sentence": "هٰذَا {0} لِلْأَوْلَادِ.",
+      "fr": "Ceci est un lieu de divertissement pour les enfants.",
+      "gaps": [ { "answers": ["مَلْهًى"] } ],
+      "options": ["مَلْهًى", "مَرْمًى", "مَنْفًى"],
+      "explain": "{ar|مَلْهًى} : l'endroit où l'on s'amuse ({ar|لَهَا} {ar|يَلْهُو})."
+    },
+    { "id": "medine-t3.l06.vocab-5#11", "type": "build", "item": "w:manfa", "extra": ["ي"] },
+    {
+      "id": "medine-t3.l06.vocab-5#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ceci est un abri.",
+      "answers": ["هٰذَا مَأْوًى."],
+      "explain": "{ar|هٰذَا} (ceci), puis {ar|مَأْوًى} avec le tanwin sur le {ar|و} (indéfini)."
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "id": "medine-t3.l06.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t3.l06.quiz#1",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:mawlid",
+      "distractors": ["w:mawrid", "w:mawdi"]
+    },
+    {
+      "id": "medine-t3.l06.quiz#2",
+      "type": "question",
+      "prompt": { "fr": "Qu'est-ce qu'un nom de lieu ?" },
+      "choices": [
+        { "fr": "Un nom qui dit où l'action a lieu" },
+        { "fr": "Un nom qui dit qui fait l'action" },
+        { "fr": "Un nom qui dit ce qui subit l'action" }
+      ],
+      "answer": 0,
+      "explain": "Le nom de lieu ({ar|اِسْمُ الْمَكَانِ}) dit où l'action a lieu. Celui qui fait est le participe actif, ce qui subit est le participe passif."
+    },
+    {
+      "id": "medine-t3.l06.quiz#3",
+      "type": "sort",
+      "categories": [ { "fr": "un nom de lieu" }, { "fr": "un participe passif" } ],
+      "cards": [
+        { "ar": "مَطْبَخٌ", "category": 0 },
+        { "ar": "مَكْتُوبٌ", "category": 1 },
+        { "ar": "مَلْعَبٌ", "category": 0 },
+        { "ar": "مَفْتُوحٌ", "category": 1 },
+        { "ar": "مَكْتَبٌ", "category": 0 },
+        { "ar": "مَمْنُوعٌ", "category": 1 }
+      ],
+      "instruction": "Un nom de lieu ou un participe passif ?",
+      "explain": "Le participe passif a un {ar|و} long avant sa dernière lettre. Le nom de lieu n'en a pas."
+    },
+    {
+      "id": "medine-t3.l06.quiz#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "وَلَدَ يَلِدُ",
+      "answers": ["مَوْلِدٌ"],
+      "fr": "une naissance",
+      "instruction": "Écris le nom de lieu ou de temps de ce verbe.",
+      "explain": "Verbe {ar|مِثَالٌ} : le {ar|و} revient et le nom est en {ar|مَفْعِلٌ} : {ar|مَوْلِدٌ}."
+    },
+    {
+      "id": "medine-t3.l06.quiz#5",
+      "type": "fill_gap",
+      "sentence": "{0} الْكُتُبِ كَبِيرٌ.",
+      "fr": "L'exposition de livres est grande.",
+      "gaps": [ { "answers": ["مَعْرِضُ"] } ],
+      "options": ["مَعْرِضُ", "مَرْجِعُ", "مَقَرُّ"],
+      "explain": "{ar|مَعْرِضٌ} (de {ar|عَرَضَ}) : le lieu où l'on expose."
+    },
+    {
+      "id": "medine-t3.l06.quiz#6",
+      "type": "question",
+      "prompt": {
+        "fr": "Le présent de {ar|رَمَى} est {ar|يَرْمِي} (une kasra). Quelle voyelle sur la 2ᵉ lettre de son nom de lieu ?"
+      },
+      "choices": [
+        { "fr": "Une fatha, car le verbe est incomplet" },
+        { "fr": "Une kasra, comme au présent" },
+        { "fr": "Une damma" }
+      ],
+      "answer": 0,
+      "explain": "Pour un verbe incomplet, le nom de lieu est en {ar|مَفْعَلٌ} : {ar|مَرْمًى}."
+    },
+    {
+      "id": "medine-t3.l06.quiz#7",
+      "type": "spot",
+      "instruction": "Touche les deux noms de lieu.",
+      "words": ["ذَهَبْنَا", "إِلَى", "الْمَصْرِفِ", "ثُمَّ", "إِلَى", "الْمَطْعَمِ."],
+      "answers": [2, 5],
+      "fr": "Nous sommes allés à la banque, puis au restaurant.",
+      "explain": "{ar|مَصْرِفٌ} (de {ar|صَرَفَ}) et {ar|مَطْعَمٌ} (de {ar|طَعِمَ}) sont des noms de lieu."
+    },
+    {
+      "id": "medine-t3.l06.quiz#8",
+      "type": "true_false",
+      "statement": { "fr": "{ar|مَسْجِدٌ} suit la règle : le présent de {ar|سَجَدَ} a une damma, donc le nom a une fatha." },
+      "answer": false,
+      "explain": "C'est une exception connue : le présent est {ar|يَسْجُدُ} (damma), mais le nom est {ar|مَسْجِدٌ}, avec une kasra."
+    },
+    {
+      "id": "medine-t3.l06.quiz#9",
+      "type": "order",
+      "fr": "Où est la bibliothèque ?",
+      "answers": [["أَيْنَ", "الْمَكْتَبَةُ"]],
+      "punctuation": "؟",
+      "explain": "{ar|أَيْنَ} (« où ») puis {ar|الْمَكْتَبَةُ} (sujet, avec l'article)."
+    },
+    {
+      "id": "medine-t3.l06.quiz#10",
+      "type": "sort",
+      "categories": [ { "fr": "une fatha" }, { "fr": "une kasra" } ],
+      "cards": [
+        { "ar": "ذَهَبَ يَذْهَبُ", "category": 0 },
+        { "ar": "دَخَلَ يَدْخُلُ", "category": 0 },
+        { "ar": "بَنَى يَبْنِي", "category": 0 },
+        { "ar": "وَقَفَ يَقِفُ", "category": 1 },
+        { "ar": "جَلَسَ يَجْلِسُ", "category": 1 },
+        { "ar": "نَزَلَ يَنْزِلُ", "category": 1 }
+      ],
+      "instruction": "Fatha ou kasra dans le nom de lieu ?",
+      "explain": "{ar|ذَهَبَ} et {ar|دَخَلَ} : fatha (présent en fatha ou en damma). {ar|بَنَى} : verbe incomplet, donc fatha. {ar|وَقَفَ} (verbe {ar|مِثَالٌ}), {ar|جَلَسَ} et {ar|نَزَلَ} (présent en kasra) : kasra."
+    },
+    {
+      "id": "medine-t3.l06.quiz#11",
+      "type": "question",
+      "prompt": { "fr": "Quel mot est le nom de lieu du verbe {ar|سَكَنَ} (« habiter ») ?" },
+      "choices": [ { "ar": "مَسْكَنٌ" }, { "ar": "سَاكِنٌ" }, { "ar": "مَسْكُونٌ" } ],
+      "answer": 0,
+      "explain": "{ar|مَسْكَنٌ} est le lieu où l'on habite. {ar|سَاكِنٌ} est celui qui habite (participe actif) et {ar|مَسْكُونٌ} ce qui est habité (participe passif)."
+    },
+    { "id": "medine-t3.l06.quiz#12", "type": "build", "item": "w:mamarr", "extra": ["ن"] },
+    {
+      "id": "medine-t3.l06.quiz#13",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:madkhal", "w:mazar", "w:maqarr", "w:marji", "w:maskan"]
+    },
+    {
+      "id": "medine-t3.l06.quiz#14",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:majlis",
+      "distractors": ["w:manzil", "w:maqam"]
+    },
+    {
+      "id": "medine-t3.l06.quiz#15",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Notre rendez-vous est au parking.",
+      "answers": ["مَوْعِدُنَا فِي مَوْقِفِ السَّيَّارَاتِ."],
+      "explain": "{ar|مَوْعِدُنَا} (« notre rendez-vous ») puis {ar|فِي مَوْقِفِ السَّيَّارَاتِ} : ici, {ar|مَوْعِدٌ} dit l'endroit."
+    },
+    {
+      "id": "medine-t3.l06.quiz#16",
+      "type": "typing",
+      "ask": "question",
+      "question": "لَهَا يَلْهُو",
+      "answers": ["مَلْهًى"],
+      "fr": "un lieu de divertissement",
+      "instruction": "Écris le nom de lieu de ce verbe.",
+      "explain": "Verbe incomplet : {ar|مَفْعَلٌ} avec un alif maqṣūra : {ar|مَلْهًى}."
+    }
+  ]
+}

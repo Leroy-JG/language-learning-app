@@ -1,0 +1,202 @@
+{
+  "id": "medine-t3.l06.grammar-3",
+  "type": "grammar",
+  "title": "Fatha ou kasra ? (1)",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t3.l06.grammar-3#1",
+      "type": "tip",
+      "title": "Deux modèles",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le nom de lieu (ou de temps) a **deux modèles** : {ar|مَفْعَلٌ} (une fatha sur la 2ᵉ lettre) et {ar|مَفْعِلٌ} (une kasra). Comment savoir lequel employer ? Le professeur regarde **le présent** du verbe : la voyelle de sa 2ᵉ lettre ({ar|عَيْنُ الْفِعْلِ}) décide."
+        },
+        {
+          "type": "table",
+          "header": ["Présent du verbe", "Voyelle de la 2ᵉ lettre", "Modèle du nom"],
+          "rows": [
+            ["{ar|يَفْعَلُ}", "fatha", "{ar|مَفْعَلٌ}"],
+            ["{ar|يَفْعُلُ}", "damma", "{ar|مَفْعَلٌ}"],
+            ["{ar|يَفْعِلُ}", "kasra", "{ar|مَفْعِلٌ}"]
+          ]
+        },
+        {
+          "type": "compare",
+          "title": "Du présent au nom",
+          "rows": [
+            {
+              "from": { "ar": "يَكْتُبُ", "fr": "il écrit" },
+              "to": { "ar": "مَكْتَبٌ", "fr": "un bureau" },
+              "label": "damma, donc fatha dans le nom"
+            },
+            {
+              "from": { "ar": "يَلْعَبُ", "fr": "il joue" },
+              "to": { "ar": "مَلْعَبٌ", "fr": "un terrain de jeu" },
+              "label": "fatha, donc fatha dans le nom"
+            },
+            {
+              "from": { "ar": "يَجْلِسُ", "fr": "il s'assoit" },
+              "to": { "ar": "مَجْلِسٌ", "fr": "un lieu où l'on s'assoit" },
+              "label": "kasra, donc kasra dans le nom"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "La 2ᵉ lettre est celle du milieu de la racine : dans {ar|يَكْتُبُ} (racine {ar|ك ت ب}), c'est le {ar|ت}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l06.grammar-3#2",
+      "type": "question",
+      "prompt": { "fr": "Le présent de {ar|ذَهَبَ} est {ar|يَذْهَبُ}. Quelle voyelle aura la 2ᵉ lettre de son nom de lieu ?" },
+      "choices": [ { "fr": "Une fatha" }, { "fr": "Une kasra" }, { "fr": "Un sukūn" } ],
+      "answer": 0,
+      "explain": "La 2ᵉ lettre de {ar|يَذْهَبُ} porte une fatha : le nom est en {ar|مَفْعَلٌ}, c'est {ar|مَذْهَبٌ}."
+    },
+    {
+      "id": "medine-t3.l06.grammar-3#3",
+      "type": "sort",
+      "categories": [ { "fr": "une fatha" }, { "fr": "une kasra" } ],
+      "cards": [
+        { "ar": "يَكْتُبُ", "category": 0 },
+        { "ar": "يَلْعَبُ", "category": 0 },
+        { "ar": "يَذْهَبُ", "category": 0 },
+        { "ar": "يَجْلِسُ", "category": 1 },
+        { "ar": "يَنْزِلُ", "category": 1 },
+        { "ar": "يَرْجِعُ", "category": 1 }
+      ],
+      "instruction": "Quelle voyelle sur la 2ᵉ lettre du nom de lieu ?",
+      "explain": "Une damma ou une fatha au présent ({ar|يَكْتُبُ}, {ar|يَلْعَبُ}, {ar|يَذْهَبُ}) donnent {ar|مَفْعَلٌ} ; une kasra ({ar|يَجْلِسُ}, {ar|يَنْزِلُ}, {ar|يَرْجِعُ}) donne {ar|مَفْعِلٌ}."
+    },
+    {
+      "id": "medine-t3.l06.grammar-3#4",
+      "type": "tip",
+      "title": "Les verbes à finale défectueuse",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Si la dernière lettre du verbe est défectueuse (c'est un {ar|الْفِعْلُ النَّاقِصُ}), le professeur dit que le nom est en {ar|مَفْعَلٌ}, **même si le présent a une kasra**."
+        },
+        {
+          "type": "compare",
+          "title": "Du verbe incomplet au nom",
+          "rows": [
+            {
+              "from": { "ar": "رَمَى", "fr": "il a jeté" },
+              "to": { "ar": "مَرْمًى", "fr": "une cible" },
+              "label": "présent {ar|يَرْمِي} (kasra), pourtant fatha"
+            },
+            {
+              "from": { "ar": "بَنَى", "fr": "il a construit" },
+              "to": { "ar": "مَبْنًى", "fr": "un bâtiment" },
+              "label": "présent {ar|يَبْنِي} (kasra), pourtant fatha"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne l'exemple {ar|مَجْرًى} (de {ar|جَرَى} {ar|يَجْرِي}) : le lieu où quelque chose court ou coule, comme le cours d'une rivière."
+        },
+        {
+          "type": "note",
+          "text": "La fin s'écrit avec un alif maqṣūra, comme pour tous les noms maqṣūrs du chapitre 1. Indéfini : {ar|مَرْمًى} (avec le tanwin) ; avec l'article : {ar|الْمَرْمَى}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l06.grammar-3#5",
+      "type": "question",
+      "prompt": {
+        "fr": "Le présent de {ar|بَنَى} est {ar|يَبْنِي} (une kasra). Quelle voyelle aura la 2ᵉ lettre de son nom de lieu ?"
+      },
+      "choices": [
+        { "fr": "Une fatha, car le verbe est incomplet" },
+        { "fr": "Une kasra, comme au présent" },
+        { "fr": "Un sukūn" }
+      ],
+      "answer": 0,
+      "explain": "Pour un verbe incomplet, le nom de lieu est en {ar|مَفْعَلٌ} : {ar|مَبْنًى}."
+    },
+    {
+      "id": "medine-t3.l06.grammar-3#6",
+      "type": "tip",
+      "title": "Le verbe creux",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le verbe creux suit lui aussi la voyelle du présent. Quand elle est une damma ({ar|يَقُومُ}, {ar|يَكُونُ}, {ar|يَطُوفُ}, {ar|يَزُورُ}), le nom est en {ar|مَفْعَلٌ} et **un alif remplace la lettre défectueuse** :"
+        },
+        {
+          "type": "compare",
+          "title": "Du verbe creux au nom",
+          "rows": [
+            {
+              "from": { "ar": "قَامَ", "fr": "il s'est levé" },
+              "to": { "ar": "مَقَامٌ", "fr": "un lieu où l'on se tient" },
+              "label": "présent {ar|يَقُومُ}"
+            },
+            {
+              "from": { "ar": "كَانَ", "fr": "il a été" },
+              "to": { "ar": "مَكَانٌ", "fr": "un lieu" },
+              "label": "présent {ar|يَكُونُ}"
+            },
+            {
+              "from": { "ar": "طَافَ", "fr": "il a fait le tour" },
+              "to": { "ar": "مَطَافٌ", "fr": "le lieu du ṭawāf" },
+              "label": "présent {ar|يَطُوفُ}"
+            },
+            {
+              "from": { "ar": "زَارَ", "fr": "il a visité" },
+              "to": { "ar": "مَزَارٌ", "fr": "un lieu de visite" },
+              "label": "présent {ar|يَزُورُ}"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Comme pour {ar|قَالَ} au chapitre 5, la forme d'origine ({ar|مَقْوَمٌ}) n'est pas employée : c'est seulement une forme de travail qui explique l'alif. Ce cours ne traite pas les verbes creux dont le présent a une kasra."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l06.grammar-3#7",
+      "type": "sort",
+      "categories": [ { "fr": "une fatha" }, { "fr": "une kasra" } ],
+      "cards": [
+        { "ar": "بَنَى يَبْنِي", "category": 0 },
+        { "ar": "قَامَ يَقُومُ", "category": 0 },
+        { "ar": "لَعِبَ يَلْعَبُ", "category": 0 },
+        { "ar": "رَمَى يَرْمِي", "category": 0 },
+        { "ar": "جَلَسَ يَجْلِسُ", "category": 1 },
+        { "ar": "نَزَلَ يَنْزِلُ", "category": 1 }
+      ],
+      "instruction": "Fatha ou kasra dans le nom de lieu ?",
+      "explain": "Un verbe incomplet ({ar|بَنَى}, {ar|رَمَى}) donne une fatha, même avec un présent en kasra. Les autres suivent leur présent : {ar|يَقُومُ} et {ar|يَلْعَبُ} donnent une fatha, {ar|يَجْلِسُ} et {ar|يَنْزِلُ} une kasra."
+    },
+    {
+      "id": "medine-t3.l06.grammar-3#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "قَامَ يَقُومُ",
+      "answers": ["مَقَامٌ"],
+      "fr": "un lieu où l'on se tient",
+      "instruction": "Écris le nom de lieu de ce verbe.",
+      "explain": "Le présent {ar|يَقُومُ} a une damma : modèle {ar|مَفْعَلٌ}, avec un alif à la place du {ar|و} : {ar|مَقَامٌ}."
+    },
+    {
+      "id": "medine-t3.l06.grammar-3#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "رَمَى يَرْمِي",
+      "answers": ["مَرْمًى"],
+      "fr": "une cible (le lieu où l'on lance)",
+      "instruction": "Écris le nom de lieu de ce verbe.",
+      "explain": "Le verbe est incomplet : le nom est en {ar|مَفْعَلٌ}, avec un alif maqṣūra à la fin : {ar|مَرْمًى}."
+    }
+  ]
+}

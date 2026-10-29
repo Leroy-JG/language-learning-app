@@ -1,0 +1,72 @@
+{
+  "id": "medine-t3.l06.vocab-7",
+  "type": "vocabulary",
+  "title": "Des verbes (1)",
+  "icon": "pointing",
+  "screens": [
+    { "id": "medine-t3.l06.vocab-7#1", "type": "present", "item": "w:saaa" },
+    { "id": "medine-t3.l06.vocab-7#2", "type": "present", "item": "w:laha" },
+    { "id": "medine-t3.l06.vocab-7#3", "type": "present", "item": "w:awa" },
+    {
+      "id": "medine-t3.l06.vocab-7#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:saaa",
+      "distractors": ["w:laha", "w:awa"]
+    },
+    { "id": "medine-t3.l06.vocab-7#5", "type": "present", "item": "w:nafa" },
+    { "id": "medine-t3.l06.vocab-7#6", "type": "present", "item": "w:taima" },
+    { "id": "medine-t3.l06.vocab-7#7", "type": "present", "item": "w:hajaa" },
+    {
+      "id": "medine-t3.l06.vocab-7#8",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:saaa", "w:laha", "w:awa", "w:nafa", "w:taima"]
+    },
+    {
+      "id": "medine-t3.l06.vocab-7#9",
+      "type": "tip",
+      "title": "Le présent de ces verbes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ces verbes viennent des exercices du livre. Pour chacun, retiens le présent : la voyelle de la 2ᵉ lettre décide du modèle du nom de lieu."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent"],
+          "rows": [
+            ["{ar|سَعَى}", "{ar|يَسْعَى}"],
+            ["{ar|لَهَا}", "{ar|يَلْهُو}"],
+            ["{ar|أَوَى}", "{ar|يَأْوِي}"],
+            ["{ar|نَفَى}", "{ar|يَنْفِي}"],
+            ["{ar|طَعِمَ}", "{ar|يَطْعَمُ}"],
+            ["{ar|هَجَعَ}", "{ar|يَهْجَعُ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Les quatre premiers sont des verbes à finale défectueuse (la dernière lettre est une lettre défectueuse)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l06.vocab-7#10",
+      "type": "fill_gap",
+      "sentence": "هُمْ {0} فِي الْمَطْعَمِ.",
+      "fr": "Ils ont mangé au restaurant.",
+      "gaps": [ { "answers": ["طَعِمُوا"] } ],
+      "options": ["طَعِمُوا", "هَجَعُوا", "نَفَوْا"],
+      "explain": "{ar|طَعِمُوا} : « ils ont mangé ». {ar|هَجَعُوا} veut dire « ils ont dormi » et {ar|نَفَوْا} « ils ont exilé »."
+    },
+    {
+      "id": "medine-t3.l06.vocab-7#11",
+      "type": "true_false",
+      "statement": { "fr": "{ar|هَجَعَ} veut dire « il a mangé »." },
+      "answer": false,
+      "explain": "{ar|هَجَعَ} veut dire « il a dormi » (pendant la nuit). Manger se dit {ar|طَعِمَ}."
+    },
+    { "id": "medine-t3.l06.vocab-7#12", "type": "build", "item": "w:hajaa", "extra": ["ح"] },
+    { "id": "medine-t3.l06.vocab-7#13", "type": "typing", "ask": "fr", "item": "w:awa" }
+  ]
+}

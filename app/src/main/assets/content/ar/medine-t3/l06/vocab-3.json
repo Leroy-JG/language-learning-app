@@ -1,0 +1,53 @@
+{
+  "id": "medine-t3.l06.vocab-3",
+  "type": "vocabulary",
+  "title": "Des lieux à connaître",
+  "icon": "house",
+  "screens": [
+    { "id": "medine-t3.l06.vocab-3#1", "type": "present", "item": "w:majlis" },
+    { "id": "medine-t3.l06.vocab-3#2", "type": "present", "item": "w:manzil" },
+    { "id": "medine-t3.l06.vocab-3#3", "type": "present", "item": "w:maqam" },
+    {
+      "id": "medine-t3.l06.vocab-3#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:manzil",
+      "distractors": ["w:majlis", "w:maqam"]
+    },
+    { "id": "medine-t3.l06.vocab-3#5", "type": "present", "item": "w:mazar" },
+    { "id": "medine-t3.l06.vocab-3#6", "type": "present", "item": "w:maarid" },
+    { "id": "medine-t3.l06.vocab-3#7", "type": "present", "item": "w:maqarr" },
+    {
+      "id": "medine-t3.l06.vocab-3#8",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:majlis", "w:manzil", "w:mazar", "w:maarid", "w:maqarr"]
+    },
+    {
+      "id": "medine-t3.l06.vocab-3#9",
+      "type": "fill_gap",
+      "sentence": "هٰذَا {0} الْجَامِعَةِ.",
+      "fr": "Ceci est le siège de l'université.",
+      "gaps": [ { "answers": ["مَقَرُّ"] } ],
+      "options": ["مَقَرُّ", "مَجْلِسُ", "مَعْرِضُ"],
+      "explain": "{ar|مَقَرُّ الْجَامِعَةِ} : le siège de l'université (annexion : le premier nom reste au nominatif, le second est au génitif)."
+    },
+    {
+      "id": "medine-t3.l06.vocab-3#10",
+      "type": "true_false",
+      "statement": { "fr": "{ar|مَنْزِلَةٌ}, avec un {ar|ة}, veut dire « un rang, une position »." },
+      "answer": true,
+      "explain": "Le {ar|ة} donne un autre mot : {ar|مَنْزِلٌ} est un logis, {ar|مَنْزِلَةٌ} un rang."
+    },
+    {
+      "id": "medine-t3.l06.vocab-3#11",
+      "type": "order",
+      "fr": "Ceci est le logis du professeur.",
+      "answers": [["هٰذَا", "مَنْزِلُ", "الْمُدَرِّسِ"]],
+      "punctuation": ".",
+      "explain": "{ar|هٰذَا} (ceci), {ar|مَنْزِلُ} au nominatif, puis {ar|الْمُدَرِّسِ} au génitif (annexion)."
+    },
+    { "id": "medine-t3.l06.vocab-3#12", "type": "build", "item": "w:majlis", "extra": ["ح"] },
+    { "id": "medine-t3.l06.vocab-3#13", "type": "typing", "ask": "fr", "item": "w:maqam" }
+  ]
+}

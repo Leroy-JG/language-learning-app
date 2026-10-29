@@ -1,0 +1,108 @@
+{
+  "id": "medine-t3.l06.grammar-2",
+  "type": "grammar",
+  "title": "Le nom de temps",
+  "icon": "watch",
+  "screens": [
+    {
+      "id": "medine-t3.l06.grammar-2#1",
+      "type": "tip",
+      "title": "Le moment de l'action",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne la définition du **nom de temps** ({ar|اِسْمُ الزَّمَانِ}) sur le même modèle :"
+        },
+        {
+          "type": "example",
+          "ar": "اِسْمٌ يَدُلُّ عَلَى زَمَانِ وُقُوعِ الْفِعْلِ.",
+          "fr": "C'est un nom qui indique le moment où l'action a lieu."
+        },
+        {
+          "type": "paragraph",
+          "text": "Il se forme **exactement comme** le nom de lieu : à partir du même verbe, sur les deux mêmes modèles ({ar|مَفْعَلٌ} ou {ar|مَفْعِلٌ}, que tu vas voir dans les activités suivantes). Le professeur reprend d'ailleurs les mêmes verbes :"
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "Nom", "Sens"],
+          "rows": [
+            ["{ar|جَلَسَ}", "{ar|مَجْلِسٌ}", "le lieu ou le moment où l'on s'assoit"],
+            ["{ar|كَتَبَ}", "{ar|مَكْتَبٌ}", "le lieu ou le moment où l'on écrit"],
+            ["{ar|ذَهَبَ}", "{ar|مَذْهَبٌ}", "le lieu ou le moment où l'on va"]
+          ]
+        }
+      ]
+    },
+    { "id": "medine-t3.l06.grammar-2#2", "type": "present", "item": "w:ism-zaman" },
+    {
+      "id": "medine-t3.l06.grammar-2#3",
+      "type": "tip",
+      "title": "Même forme, deux sens",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un même mot peut donc dire **le lieu ou le moment** : c'est la phrase qui tranche. Prends {ar|مَوْعِدٌ} (un rendez-vous), formé sur {ar|وَعَدَ} (« promettre ») :"
+        },
+        {
+          "type": "example",
+          "ar": "مَوْعِدُنَا السَّاعَةُ الثَّالِثَةُ.",
+          "fr": "Notre rendez-vous est à trois heures."
+        },
+        { "type": "paragraph", "text": "Ici, {ar|مَوْعِدٌ} dit **le moment** : c'est un nom de temps." },
+        { "type": "example", "ar": "مَوْعِدُنَا فِي الْمَطْعَمِ.", "fr": "Notre rendez-vous est au restaurant." },
+        {
+          "type": "paragraph",
+          "text": "Ici, {ar|مَوْعِدٌ} dit **l'endroit** : c'est un nom de lieu. Le professeur le dit lui-même : le mot sert « à indiquer le moment de la promesse, ou son lieu »."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l06.grammar-2#4",
+      "type": "question",
+      "prompt": { "fr": "Dans cette phrase, que dit le mot {ar|مَوْعِدٌ} ?" },
+      "choices": [ { "fr": "Un moment" }, { "fr": "Un endroit" }, { "fr": "Une personne" } ],
+      "answer": 0,
+      "instruction": "Lis la phrase : {ar|مَوْعِدُنَا يَوْمَ الْجُمُعَةِ} (« notre rendez-vous est vendredi »).",
+      "explain": "« Vendredi » est un moment : {ar|مَوْعِدٌ} est ici un nom de temps."
+    },
+    {
+      "id": "medine-t3.l06.grammar-2#5",
+      "type": "sort",
+      "categories": [ { "fr": "le moment" }, { "fr": "l'endroit" } ],
+      "cards": [
+        { "ar": "مَوْعِدُنَا السَّاعَةُ الثَّالِثَةُ.", "category": 0 },
+        { "ar": "مَوْعِدُنَا فِي الْمَطْعَمِ.", "category": 1 },
+        { "ar": "مَوْعِدُنَا يَوْمَ الْجُمُعَةِ.", "category": 0 },
+        { "ar": "مَوْعِدُنَا أَمَامَ الْمَسْجِدِ.", "category": 1 },
+        { "ar": "مَوْعِدُنَا بَعْدَ نِصْفِ سَاعَةٍ.", "category": 0 },
+        { "ar": "مَوْعِدُنَا فِي الْمَكْتَبِ.", "category": 1 }
+      ],
+      "instruction": "Le rendez-vous : un moment ou un endroit ?",
+      "explain": "Une heure, un jour, « dans une demi-heure » sont des moments (nom de temps). « Au restaurant », « devant la mosquée », « au bureau » sont des endroits (nom de lieu)."
+    },
+    {
+      "id": "medine-t3.l06.grammar-2#6",
+      "type": "true_false",
+      "statement": { "fr": "Le nom de temps et le nom de lieu ont deux modèles différents." },
+      "answer": false,
+      "explain": "Ils ont les mêmes modèles, {ar|مَفْعَلٌ} et {ar|مَفْعِلٌ}. C'est le sens de la phrase qui dit si le mot est un nom de lieu ou un nom de temps."
+    },
+    {
+      "id": "medine-t3.l06.grammar-2#7",
+      "type": "order",
+      "fr": "Notre rendez-vous est au restaurant.",
+      "answers": [["مَوْعِدُنَا", "فِي", "الْمَطْعَمِ"]],
+      "punctuation": ".",
+      "distractors": ["أَمَامَ"],
+      "explain": "Phrase nominale : {ar|مَوْعِدُنَا} (sujet), puis {ar|فِي الْمَطْعَمِ}."
+    },
+    {
+      "id": "medine-t3.l06.grammar-2#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Notre rendez-vous est à trois heures.",
+      "answers": ["مَوْعِدُنَا السَّاعَةُ الثَّالِثَةُ."],
+      "explain": "{ar|مَوْعِدُنَا} (« notre rendez-vous »), puis {ar|السَّاعَةُ الثَّالِثَةُ} (« la troisième heure », trois heures)."
+    }
+  ]
+}

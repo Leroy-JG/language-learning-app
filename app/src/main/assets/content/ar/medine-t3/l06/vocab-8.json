@@ -1,0 +1,66 @@
+{
+  "id": "medine-t3.l06.vocab-8",
+  "type": "vocabulary",
+  "title": "Des verbes (2)",
+  "icon": "pointing",
+  "screens": [
+    { "id": "medine-t3.l06.vocab-8#1", "type": "present", "item": "w:qarra" },
+    { "id": "medine-t3.l06.vocab-8#2", "type": "present", "item": "w:hatta" },
+    { "id": "medine-t3.l06.vocab-8#3", "type": "present", "item": "w:warada" },
+    {
+      "id": "medine-t3.l06.vocab-8#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:hatta",
+      "distractors": ["w:qarra", "w:warada"]
+    },
+    { "id": "medine-t3.l06.vocab-8#5", "type": "present", "item": "w:sarafa" },
+    { "id": "medine-t3.l06.vocab-8#6", "type": "present", "item": "w:arada-expose" },
+    {
+      "id": "medine-t3.l06.vocab-8#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:qarra", "w:hatta", "w:warada", "w:sarafa", "w:arada-expose"]
+    },
+    {
+      "id": "medine-t3.l06.vocab-8#8",
+      "type": "tip",
+      "title": "Le présent de ces verbes",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Type de verbe"],
+          "rows": [
+            ["{ar|قَرَّ}", "{ar|يَقَرُّ}", "doublé"],
+            ["{ar|حَطَّ}", "{ar|يَحُطُّ}", "doublé"],
+            ["{ar|وَرَدَ}", "{ar|يَرِدُ}", "{ar|مِثَالٌ}"],
+            ["{ar|صَرَفَ}", "{ar|يَصْرِفُ}", "sain"],
+            ["{ar|عَرَضَ}", "{ar|يَعْرِضُ}", "sain"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Observe : {ar|وَرَدَ} perd son {ar|و} au présent ({ar|يَرِدُ}), comme {ar|وَقَفَ} et {ar|وَضَعَ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l06.vocab-8#9",
+      "type": "fill_gap",
+      "sentence": "{0} الطَّالِبُ الْكِتَابَ هُنَا.",
+      "fr": "L'étudiant a posé le livre ici.",
+      "gaps": [ { "answers": ["حَطَّ"] } ],
+      "options": ["حَطَّ", "قَرَّ", "وَرَدَ"],
+      "explain": "{ar|حَطَّ} : « il a posé ». {ar|قَرَّ} veut dire « il s'est établi » et {ar|وَرَدَ} « il est arrivé »."
+    },
+    {
+      "id": "medine-t3.l06.vocab-8#10",
+      "type": "true_false",
+      "statement": { "fr": "{ar|عَرَضَ} veut dire « il est arrivé »." },
+      "answer": false,
+      "explain": "{ar|عَرَضَ} veut dire « il a exposé ». « Il est arrivé » se dit {ar|وَرَدَ}."
+    },
+    { "id": "medine-t3.l06.vocab-8#11", "type": "build", "item": "w:sarafa", "extra": ["س"] },
+    { "id": "medine-t3.l06.vocab-8#12", "type": "typing", "ask": "fr", "item": "w:arada-expose" }
+  ]
+}

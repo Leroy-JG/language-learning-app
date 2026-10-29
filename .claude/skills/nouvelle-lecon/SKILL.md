@@ -181,6 +181,17 @@ Le `number` d'un chapitre est l'ordre des chapitres (affiché « Chapitre N »),
 - **Deux réponses de `typing` qui ne diffèrent que par la ponctuation finale** comptent comme doublon (`["X.", "X"]` est refusé).
 - **Rythme** : `tip, present, present, tip` = 4 présentations d'affilée ; plus de 3 `spot` ou `question` d'affilée est aussi à éviter (script de contrôle écrit hors du dépôt).
 
+## 2 undecies. Tome 3, cours 6 (`medine-t3/l06`, le nom de lieu et le nom de temps) : pièges rencontrés
+
+- **Un nom dérivé dont la voyelle dépend du verbe** : ne jamais poser la voyelle du nom (`مَفْعَلٌ` / `مَفْعِلٌ`) en choix arabes (ils ne diffèrent que par les harakat) ; poser **« une fatha / une kasra »** en français, et faire ranger des cartes **verbe + présent** (`وَضَعَ يَضَعُ`). Écrire `typing` « question » avec le verbe et son présent comme énoncé.
+- **Des mots en `مَ` qui ne sont pas des noms de lieu** : participes passifs (`مَكْتُوبٌ`), `مَسْرُورٌ`… ; le piège est le but d'un `sort`. Éviter aussi les noms de lieu douteux (`مَطَارٌ` n'est pas régulier : il vient d'un verbe creux à présent en kasra).
+- **Les exceptions classiques** (`مَسْجِدٌ`, `مَشْرِقٌ`, `مَغْرِبٌ`) : ne pas écrire « toujours » ; les nommer.
+- **Le texte du livre est partiellement vocalisé** : lire les images zoomées (`pdftoppm -r 500`, puis recadrer avec Pillow) ; une marque sous le mim peut être la kasra du génitif en fin de mot.
+- **Versets du livre** : comparer au texte du Coran (lecture de Ḥafṣ) ; le livre fait des fautes de copie (`أَلَا` ajouté en 11:81, `لِسَبَأٍ` en 34:15). Le site de la Tanzil n'est pas accessible depuis le conteneur (proxy) : en cas de doute, citer le fragment sûr ou le signaler.
+- **Une question du livre à réponse ambiguë** (« combien sont-ils ? » alors que deux groupes arrivent) : la poser en français avec une consigne précise.
+- **Gradle dans un conteneur neuf** : le premier lancement télécharge tout ; `miroir.init.gradle` avec les deux blocs (dépôts et plugins) suffit.
+- **Typographie du générateur** : un `{ar|…}` dans un **titre** (activité, astuce) est refusé s'il n'est pas balisé, et un titre d'activité avec du texte arabe balisé est risqué à l'affichage : écrire « alif maqṣūra » en français plutôt que `ى` dans un titre d'activité. `…` (U+2026) est interdit même dans un `{ar|…}`.
+
 ## 3. Vérifications automatiques
 
 ```

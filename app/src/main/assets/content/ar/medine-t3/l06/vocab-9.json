@@ -1,0 +1,81 @@
+{
+  "id": "medine-t3.l06.vocab-9",
+  "type": "vocabulary",
+  "title": "Quatre verbes à quatre formes",
+  "icon": "speech",
+  "screens": [
+    { "id": "medine-t3.l06.vocab-9#1", "type": "present", "item": "w:nada" },
+    { "id": "medine-t3.l06.vocab-9#2", "type": "present", "item": "w:lahiqa" },
+    {
+      "id": "medine-t3.l06.vocab-9#3",
+      "type": "tip",
+      "title": "Les quatre formes de ces verbes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour chaque verbe, le professeur donne le passé, le présent, l'impératif et le nom d'action. Deux de ces verbes, {ar|اِلْتَقَى} et {ar|عَدَّ}, te sont déjà connus."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action"],
+          "rows": [
+            ["{ar|نَادَى}", "{ar|يُنَادِي}", "{ar|نَادِ}", "{ar|نِدَاءً}"],
+            ["{ar|اِلْتَقَى}", "{ar|يَلْتَقِي}", "{ar|اِلْتَقِ}", "{ar|اِلْتِقَاءً}"],
+            ["{ar|لَحِقَ بِهِ}", "{ar|يَلْحَقُ}", "{ar|اِلْحَقْ}", "{ar|لَحَقًا}"],
+            ["{ar|عَدَّ}", "{ar|يَعُدُّ}", "{ar|عُدَّ}", "{ar|عَدًّا}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Rattraper, rejoindre quelqu'un : {ar|لَحِقَ بِهِ} (« il l'a rejoint »). On dit {ar|لَحِقَ بِ} + la personne."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l06.vocab-9#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:lahiqa",
+      "distractors": ["w:nada", "w:iltaqa"]
+    },
+    {
+      "id": "medine-t3.l06.vocab-9#5",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:nada", "w:iltaqa", "w:lahiqa", "w:adda"]
+    },
+    {
+      "id": "medine-t3.l06.vocab-9#6",
+      "type": "fill_gap",
+      "sentence": "{0} الْمُدَرِّسُ الطُّلَّابَ.",
+      "fr": "Le professeur a appelé les étudiants.",
+      "gaps": [ { "answers": ["نَادَى"] } ],
+      "options": ["نَادَى", "لَحِقَ", "عَدَّ"],
+      "explain": "{ar|نَادَى} : « il a appelé ». {ar|لَحِقَ} veut dire « il a rejoint » et {ar|عَدَّ} « il a compté »."
+    },
+    {
+      "id": "medine-t3.l06.vocab-9#7",
+      "type": "fill_gap",
+      "sentence": "سَيَلْحَقُ زَيْدٌ {0}.",
+      "fr": "Zayd nous rejoindra.",
+      "gaps": [ { "answers": ["بِنَا"] } ],
+      "options": ["بِنَا", "لَنَا", "مِنَّا"],
+      "explain": "On dit {ar|لَحِقَ بِ} : {ar|بِنَا} (« nous »). Avec {ar|لَنَا} ce serait « pour nous »."
+    },
+    {
+      "id": "medine-t3.l06.vocab-9#8",
+      "type": "true_false",
+      "statement": { "fr": "Le nom d'action de {ar|نَادَى} est {ar|نِدَاءً}." },
+      "answer": true,
+      "explain": "Tu connais déjà {ar|النِّدَاءُ} : l'interpellation, le fait d'appeler."
+    },
+    {
+      "id": "medine-t3.l06.vocab-9#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Nous nous retrouvons au parking.",
+      "answers": ["نَلْتَقِي فِي مَوْقِفِ السَّيَّارَاتِ."],
+      "explain": "{ar|نَلْتَقِي} (« nous nous retrouvons ») puis {ar|فِي مَوْقِفِ السَّيَّارَاتِ}."
+    }
+  ]
+}

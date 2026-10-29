@@ -1,0 +1,100 @@
+{
+  "id": "medine-t3.l06.practice-8",
+  "type": "grammar",
+  "title": "Exercice 5 : dans le texte",
+  "icon": "books",
+  "screens": [
+    {
+      "id": "medine-t3.l06.practice-8#1",
+      "type": "tip",
+      "title": "Exercice 5 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre demande de chercher dans le texte de la leçon les noms de lieu et de temps, de donner le modèle de chacun et le verbe dont il vient. Fais-le sur quelques phrases du texte."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l06.practice-8#2",
+      "type": "spot",
+      "instruction": "Touche les deux noms de lieu ou de temps.",
+      "words": ["نَلْتَقِي", "فِي", "مَوْقِفِ", "السَّيَّارَاتِ", "قَبْلَ", "مَوْعِدِ", "السَّفَرِ"],
+      "answers": [2, 5],
+      "fr": "Nous nous retrouvons au parking, avant l'heure du voyage.",
+      "explain": "{ar|مَوْقِفٌ} (de {ar|وَقَفَ}) est un lieu, {ar|مَوْعِدٌ} (de {ar|وَعَدَ}) un moment."
+    },
+    {
+      "id": "medine-t3.l06.practice-8#3",
+      "type": "spot",
+      "instruction": "Touche les deux noms de lieu.",
+      "words": ["الزِّحَامُ", "شَدِيدًا", "فِي", "الْمَطَافِ", "وَالْمَسْعَى."],
+      "answers": [3, 4],
+      "fr": "La foule est dense au lieu du ṭawāf et au lieu du saʿy.",
+      "explain": "{ar|مَطَافٌ} (de {ar|طَافَ}) et {ar|مَسْعًى} (de {ar|سَعَى}) sont des noms de lieu. {ar|الزِّحَامُ} n'en est pas un."
+    },
+    {
+      "id": "medine-t3.l06.practice-8#4",
+      "type": "sort",
+      "categories": [ { "fr": "une fatha" }, { "fr": "une kasra" } ],
+      "cards": [
+        { "item": "w:mawqif", "category": 1 },
+        { "item": "w:mawid", "category": 1 },
+        { "item": "w:masrif", "category": 1 },
+        { "item": "w:madkhal", "category": 0 },
+        { "item": "w:matam", "category": 0 },
+        { "item": "w:mahja", "category": 0 },
+        { "item": "w:mataf", "category": 0 },
+        { "item": "w:masaa", "category": 0 }
+      ],
+      "instruction": "Fatha ou kasra dans les noms du texte ?",
+      "explain": "Kasra : {ar|مَوْقِفٌ} et {ar|مَوْعِدٌ} (verbes {ar|مِثَالٌ}), {ar|مَصْرِفٌ} ({ar|يَصْرِفُ}). Fatha : {ar|مَدْخَلٌ} ({ar|يَدْخُلُ}), {ar|مَطْعَمٌ} ({ar|يَطْعَمُ}), {ar|مَهْجَعٌ} ({ar|يَهْجَعُ}), {ar|مَطَافٌ} (verbe creux) et {ar|مَسْعًى} (verbe incomplet)."
+    },
+    {
+      "id": "medine-t3.l06.practice-8#5",
+      "type": "question",
+      "prompt": { "fr": "De quel verbe vient {ar|مَصْرِفٌ} ?" },
+      "choices": [ { "ar": "صَرَفَ" }, { "ar": "صَرَخَ" }, { "ar": "صَرَّحَ" } ],
+      "answer": 0,
+      "explain": "{ar|صَرَفَ} {ar|يَصْرِفُ} (« dépenser, changer de l'argent ») donne {ar|مَصْرِفٌ}."
+    },
+    {
+      "id": "medine-t3.l06.practice-8#6",
+      "type": "true_false",
+      "statement": { "fr": "{ar|مَحَطَّةٌ} (la gare) est un nom de lieu de {ar|حَطَّ}, avec un {ar|ة}." },
+      "answer": true,
+      "explain": "{ar|حَطَّ} {ar|يَحُطُّ} donne {ar|مَحَطٌّ}, et avec un {ar|ة} : {ar|مَحَطَّةٌ}. Le {ar|ة} fait de ce nom un nom féminin."
+    },
+    {
+      "id": "medine-t3.l06.practice-8#7",
+      "type": "tip",
+      "title": "Les noms du texte en un tableau",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Nom", "Modèle", "Verbe"],
+          "rows": [
+            ["{ar|مَوْقِفٌ}", "{ar|مَفْعِلٌ}", "{ar|وَقَفَ} {ar|يَقِفُ}"],
+            ["{ar|مَوْعِدٌ}", "{ar|مَفْعِلٌ}", "{ar|وَعَدَ} {ar|يَعِدُ}"],
+            ["{ar|مَصْرِفٌ}", "{ar|مَفْعِلٌ}", "{ar|صَرَفَ} {ar|يَصْرِفُ}"],
+            ["{ar|مَدْخَلٌ}", "{ar|مَفْعَلٌ}", "{ar|دَخَلَ} {ar|يَدْخُلُ}"],
+            ["{ar|مَطْعَمٌ}", "{ar|مَفْعَلٌ}", "{ar|طَعِمَ} {ar|يَطْعَمُ}"],
+            ["{ar|مَهْجَعٌ}", "{ar|مَفْعَلٌ}", "{ar|هَجَعَ} {ar|يَهْجَعُ}"],
+            ["{ar|مَطَافٌ}", "{ar|مَفْعَلٌ}", "{ar|طَافَ} {ar|يَطُوفُ}"],
+            ["{ar|مَسْعًى}", "{ar|مَفْعَلٌ}", "{ar|سَعَى} {ar|يَسْعَى}"],
+            ["{ar|مَحَطَّةٌ}", "{ar|مَفْعَلَةٌ}", "{ar|حَطَّ} {ar|يَحُطُّ}"],
+            ["{ar|مَكْتَبٌ}", "{ar|مَفْعَلٌ}", "{ar|كَتَبَ} {ar|يَكْتُبُ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l06.practice-8#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "la gare du train",
+      "answers": ["مَحَطَّةُ الْقِطَارِ"],
+      "explain": "{ar|مَحَطَّةُ الْقِطَارِ} : annexion (le premier nom sans article, le second au génitif)."
+    }
+  ]
+}
