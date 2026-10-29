@@ -69,3 +69,13 @@ Outils de la palette : `compare` (du verbe au passif, au participe actif, au nom
 ## Notions hors programme laissées de côté
 
 La formation des participes des verbes défectueux au-delà du tableau, les participes des verbes de plus de trois lettres (sauf la remarque sur `مُحَاضِرٌ`), l'action du participe sur un complément, le passif des verbes de plus de trois lettres, les exercices du livre absents du PDF.
+
+## Corrections faites après la relecture
+
+Trois relecteurs indépendants (arabe et fidélité au PDF, exercices, français et pédagogie), remarques vérifiées une à une (un relecteur a corrigé une lecture erronée du PDF faite par l'auteur du chapitre : `مَهْدِيُّ بْنُ عَبْدِ الْهَادِي`). Aucune erreur dans les formes verbales, les participes, leurs origines, le tableau final, le texte du livre ni le vocabulaire. Corrigé :
+
+- **Nom du visiteur** : `مَهْدِيُّ بْنُ عَبْدِ الْهَادِي` (damma, sans tanwin : entre deux noms propres, `بْنُ` est une apposition), comme le PDF ; `مَهْدِيٌّ` seul garde son tanwin.
+- **Généralisations adoucies** : la kasra de la première lettre au passé passif vaut pour les verbes creux de base à trois lettres (`أَقَامَ` donne `أُقِيمَ`) ; le `ي` final du participe actif d'un verbe défectueux tombe au nominatif et au génitif indéfinis, mais revient à l'accusatif (`دَاعِيًا`) ; « le participe passif garde la lettre de la racine » (et non « du présent », à cause de `خَافَ` → `مَخُوفٌ`) ; les verbes de `vocab-5` ont des lettres ajoutées au début **et** au milieu (`اِغْتَنَمَ`, `تَرَاوَحَ`) ; on reconnaît le passif à l'œil à la 3ᵉ personne (`بِعْتُ` est à la fois actif et passif).
+- **Hamza** : le siège de la hamza dépend de la voyelle seule (`قَائِلٌ` : kasra) ; dans `مُؤْتَمَرٌ`, la hamza est sans voyelle et se pose sur un `و` parce que la lettre précédente porte une damma. Explication d'oral ajoutée : la lettre défectueuse placée juste après l'alif de `فَاعِلٌ` se change en hamza.
+- **Exercices** : réponses acceptées ajoutées (`يُمْكِنُكَ…`, ordres des mots avec le sujet avant le verbe, `لِأَنَّ`, `فَ`, `مَدْعُوٌّ إِلَى`, phrase sans pronom) ; distracteur `قِيلَ` retiré de `practice-6` (`هٰذَا الْكَلَامُ قِيلَ` est une phrase juste) ; consigne de `practice-1` précisée (« Réponds par son nom ») ; la colonne « Il vient de » du tableau de `practice-8` est retirée (elle donnait la réponse des écrans suivants) ; consigne du tri `grammar-5` : le verbe sain comprend le doublé et le verbe à hamza ; « pour dix mille riyals » dans la traduction de `practice-3`.
+- **Divers** : `صَحِيفَةٌ` glosé « une page, un journal » ; `سَالَ` / `سَأَلَ` : « en arabe standard, deux verbes » (`سَالَ` sans hamza est aussi une variante dialectale attestée de `سَأَلَ`) ; « verbe assimilé » à la place de « verbe `مِثَالٌ` ».
