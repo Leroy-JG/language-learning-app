@@ -188,7 +188,7 @@
       "id": "medine-t3.l05.dialogue-2#10",
       "type": "order",
       "fr": "Ces livres ne se vendent pas.",
-      "answers": [["هٰذِهِ", "الْكُتُبُ", "لَا", "تُبَاعُ"]],
+      "answers": [["هٰذِهِ", "الْكُتُبُ", "لَا", "تُبَاعُ"], ["لَا", "تُبَاعُ", "هٰذِهِ", "الْكُتُبُ"]],
       "punctuation": ".",
       "explain": "Sujet ({ar|هٰذِهِ الْكُتُبُ}), puis {ar|لَا} et le présent passif {ar|تُبَاعُ}."
     },
@@ -197,7 +197,11 @@
       "type": "typing",
       "ask": "fr",
       "fr": "Je suis invité à visiter l'institut.",
-      "answers": ["أَنَا مَدْعُوٌّ لِزِيَارَةِ الْمَعْهَدِ."],
+      "answers": [
+        "أَنَا مَدْعُوٌّ لِزِيَارَةِ الْمَعْهَدِ.",
+        "مَدْعُوٌّ لِزِيَارَةِ الْمَعْهَدِ.",
+        "أَنَا مَدْعُوٌّ إِلَى زِيَارَةِ الْمَعْهَدِ."
+      ],
       "explain": "{ar|مَدْعُوٌّ} (invité), puis {ar|لِزِيَارَةِ الْمَعْهَدِ} : « pour visiter l'institut »."
     }
   ]
