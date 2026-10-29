@@ -1,0 +1,52 @@
+{
+  "id": "medine-t3.l05.vocab-3",
+  "type": "vocabulary",
+  "title": "Acheter et obtenir",
+  "icon": "shop",
+  "screens": [
+    { "id": "medine-t3.l05.vocab-3#1", "type": "present", "item": "w:mutamar" },
+    { "id": "medine-t3.l05.vocab-3#2", "type": "present", "item": "w:shira" },
+    { "id": "medine-t3.l05.vocab-3#3", "type": "present", "item": "w:majjanan" },
+    {
+      "id": "medine-t3.l05.vocab-3#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:majjanan",
+      "distractors": ["w:shira", "w:mutamar"]
+    },
+    { "id": "medine-t3.l05.vocab-3#5", "type": "present", "item": "w:husul" },
+    { "id": "medine-t3.l05.vocab-3#6", "type": "present", "item": "w:mazad" },
+    {
+      "id": "medine-t3.l05.vocab-3#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:mutamar", "w:shira", "w:majjanan", "w:husul", "w:mazad"]
+    },
+    {
+      "id": "medine-t3.l05.vocab-3#8",
+      "type": "fill_gap",
+      "sentence": "يُمْكِنُكَ الْحُصُولُ عَلَى الْكِتَابِ {0}.",
+      "fr": "Tu peux obtenir le livre gratuitement.",
+      "gaps": [ { "answers": ["مَجَّانًا"] } ],
+      "options": ["مَجَّانًا", "بِالْمَزَادِ", "جَيِّدًا"],
+      "explain": "« Gratuitement » : {ar|مَجَّانًا}. {ar|بِالْمَزَادِ} voudrait dire « aux enchères »."
+    },
+    {
+      "id": "medine-t3.l05.vocab-3#9",
+      "type": "true_false",
+      "statement": { "fr": "{ar|مَزَادٌ} veut dire « un achat »." },
+      "answer": false,
+      "explain": "{ar|مَزَادٌ} est une vente aux enchères. Un achat se dit {ar|شِرَاءٌ}."
+    },
+    {
+      "id": "medine-t3.l05.vocab-3#10",
+      "type": "order",
+      "fr": "Où puis-je acheter ces livres ?",
+      "answers": [["أَيْنَ", "يُمْكِنُنِي", "شِرَاءُ", "هٰذِهِ", "الْكُتُبِ"]],
+      "punctuation": "؟",
+      "explain": "C'est la question de Mahdī dans le texte. {ar|شِرَاءُ هٰذِهِ الْكُتُبِ} : « l'achat de ces livres »."
+    },
+    { "id": "medine-t3.l05.vocab-3#11", "type": "build", "item": "w:mutamar", "extra": ["ا"] },
+    { "id": "medine-t3.l05.vocab-3#12", "type": "typing", "ask": "fr", "item": "w:majjanan" }
+  ]
+}

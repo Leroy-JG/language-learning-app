@@ -1,0 +1,96 @@
+{
+  "id": "medine-t3.l05.practice-3",
+  "type": "grammar",
+  "title": "Exercice 3 : trouver les verbes creux",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t3.l05.practice-3#1",
+      "type": "tip",
+      "title": "Exercice 3 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne cinq phrases et demande de relever les verbes creux. Ils sont presque tous au passif : cherche le {ar|ي} du passé passif et l'alif du présent passif. Attention : un verbe qui ressemble à un verbe creux n'en est pas toujours un."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l05.practice-3#2",
+      "type": "spot",
+      "instruction": "Touche les verbes creux.",
+      "words": ["بِكَمْ", "بِيعَتْ", "سَيَّارَتُكَ", "يَا", "زُبَيْرُ؟", "بِيعَتْ", "بِعَشَرَةِ", "آلَافِ", "رِيَالٍ."],
+      "answers": [1, 5],
+      "fr": "Pour combien ta voiture a-t-elle été vendue, Zubayr ? Elle a été vendue pour dix mille riyals.",
+      "explain": "{ar|بِيعَتْ} est le passé passif de {ar|بَاعَ}, au féminin ({ar|سَيَّارَتُكَ} est féminin). Le {ar|ي} reste, car la dernière lettre garde sa fatha avant le {ar|تْ}."
+    },
+    {
+      "id": "medine-t3.l05.practice-3#3",
+      "type": "spot",
+      "instruction": "Touche le verbe creux.",
+      "words": ["هُنَا", "تُبَاعُ", "الصُّحُفُ", "وَالْمَجَلَّاتُ."],
+      "answers": [1],
+      "fr": "Ici, on vend les journaux et les revues.",
+      "explain": "{ar|تُبَاعُ} est le présent passif de {ar|بَاعَ}, au féminin car {ar|الصُّحُفُ} et {ar|الْمَجَلَّاتُ} sont des pluriels d'objets. {ar|الصُّحُفُ} est le pluriel de {ar|صَحِيفَةٌ} (« une page », et aussi « un journal »)."
+    },
+    {
+      "id": "medine-t3.l05.practice-3#4",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|بِيعَتْ} ?" },
+      "choices": [ { "fr": "elle a été vendue" }, { "fr": "il a vendu" }, { "fr": "elle a vendu" } ],
+      "answer": 0,
+      "explain": "{ar|بِيعَتْ} est un passé passif, avec {ar|تْ} pour le féminin : « elle a été vendue »."
+    },
+    {
+      "id": "medine-t3.l05.practice-3#5",
+      "type": "spot",
+      "instruction": "Touche les verbes creux.",
+      "words": ["يُقَالُ", "إِنَّ", "هٰذِهِ", "الْأَرْضَ", "سَتُبَاعُ", "بِالْمَزَادِ."],
+      "answers": [0, 4],
+      "fr": "On dit que ce terrain sera vendu aux enchères.",
+      "explain": "{ar|يُقَالُ} (« on dit ») est le présent passif de {ar|قَالَ} ; {ar|سَتُبَاعُ} (« sera vendue ») est le futur passif de {ar|بَاعَ}, avec {ar|سَ}."
+    },
+    {
+      "id": "medine-t3.l05.practice-3#6",
+      "type": "spot",
+      "instruction": "Touche le verbe creux.",
+      "words": ["أَيُكَالُ", "التَّمْرُ", "أَمْ", "يُوزَنُ؟"],
+      "answers": [0],
+      "fr": "Mesure-t-on les dattes au volume, ou les pèse-t-on ?",
+      "explain": "{ar|يُكَالُ} est le présent passif de {ar|كَالَ} (« mesurer »). {ar|يُوزَنُ} vient de {ar|وَزَنَ} : sa lettre défectueuse est la première, pas la deuxième."
+    },
+    {
+      "id": "medine-t3.l05.practice-3#7",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|يُوزَنُ} n'est-il pas un verbe creux ?" },
+      "choices": [
+        { "fr": "Sa lettre défectueuse est la première, pas la deuxième" },
+        { "fr": "Parce qu'il est au passif" },
+        { "fr": "Parce qu'il n'a pas de {ar|ي}" }
+      ],
+      "answer": 0,
+      "explain": "{ar|وَزَنَ} est un verbe {ar|مِثَالٌ} : la lettre défectueuse ({ar|و}) est au début. Dans un verbe creux, elle est au milieu."
+    },
+    {
+      "id": "medine-t3.l05.practice-3#8",
+      "type": "spot",
+      "instruction": "Touche le verbe creux.",
+      "words": ["وَإِذَا", "قِيلَ", "لَهُمُ", "ارْكَعُوا", "لَا", "يَرْكَعُونَ."],
+      "answers": [1],
+      "fr": "« Et quand on leur dit : Inclinez-vous ! ils ne s'inclinent pas. » (Coran 77:48)",
+      "explain": "{ar|قِيلَ} est le passé passif de {ar|قَالَ}. Le livre introduit le verset par {ar|وَفِي التَّنْزِيلِ} : « et dans la Révélation (le Coran) ». {ar|ارْكَعُوا} et {ar|يَرْكَعُونَ} viennent de {ar|رَكَعَ} : un verbe sain."
+    },
+    {
+      "id": "medine-t3.l05.practice-3#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ici, on vend les journaux et les revues.",
+      "answers": [
+        "هُنَا تُبَاعُ الصُّحُفُ وَالْمَجَلَّاتُ.",
+        "تُبَاعُ الصُّحُفُ وَالْمَجَلَّاتُ هُنَا.",
+        "الصُّحُفُ وَالْمَجَلَّاتُ تُبَاعُ هُنَا."
+      ],
+      "explain": "{ar|تُبَاعُ} au féminin, car le sujet est un pluriel d'objets."
+    }
+  ]
+}

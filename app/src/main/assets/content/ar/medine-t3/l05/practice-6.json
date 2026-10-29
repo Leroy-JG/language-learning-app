@@ -1,0 +1,91 @@
+{
+  "id": "medine-t3.l05.practice-6",
+  "type": "grammar",
+  "title": "Exercice 10 : participe passif des verbes en wāw",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l05.practice-6#1",
+      "type": "tip",
+      "title": "Exercice 10 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne un verbe creux de type {ar|وَاوِيٌّ} au passif (avec le verbe actif entre parenthèses) et demande le participe passif, puis sa forme d'origine. La première ligne est faite :"
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe au passif", "Participe passif", "Son origine"],
+          "rows": [["{ar|قِيلَ} ({ar|قَالَ} {ar|يَقُولُ})", "{ar|مَقُولٌ}", "{ar|مَقْوُولٌ}"]]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l05.practice-6#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "زِيرَ",
+      "answers": ["مَزُورٌ"],
+      "fr": "celui qui est visité",
+      "instruction": "Écris le participe passif de ce verbe au passif ({ar|زَارَ} {ar|يَزُورُ}).",
+      "explain": "La 2ᵉ lettre revient comme au présent {ar|يَزُورُ} : un {ar|و}. D'où {ar|مَزُورٌ}."
+    },
+    {
+      "id": "medine-t3.l05.practice-6#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la forme d'origine de {ar|مَزُورٌ} ?" },
+      "choices": [ { "ar": "مَزْوُورٌ" }, { "ar": "مَزْيُورٌ" }, { "ar": "مَزْرُورٌ" } ],
+      "answer": 0,
+      "explain": "Le modèle {ar|مَفْعُولٌ} sans changement, avec le {ar|و} de la racine : {ar|مَزْوُورٌ}."
+    },
+    {
+      "id": "medine-t3.l05.practice-6#4",
+      "type": "sort",
+      "categories": [ { "fr": "participe actif" }, { "fr": "participe passif" } ],
+      "cards": [
+        { "ar": "زَائِرٌ", "category": 0 },
+        { "ar": "لَائِمٌ", "category": 0 },
+        { "ar": "قَائِلٌ", "category": 0 },
+        { "ar": "مَزُورٌ", "category": 1 },
+        { "ar": "مَلُومٌ", "category": 1 },
+        { "ar": "مَقُولٌ", "category": 1 }
+      ],
+      "instruction": "Participe actif ou participe passif ?",
+      "explain": "Le participe actif a une hamza ; le participe passif commence par {ar|مَ} et garde le {ar|و} du présent."
+    },
+    {
+      "id": "medine-t3.l05.practice-6#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "لِيمَ",
+      "answers": ["مَلُومٌ"],
+      "fr": "celui qui est blâmé",
+      "instruction": "Écris le participe passif de ce verbe au passif ({ar|لَامَ} {ar|يَلُومُ}).",
+      "explain": "{ar|لِيمَ} est le passé passif de {ar|لَامَ} ; le participe passif est {ar|مَلُومٌ}."
+    },
+    {
+      "id": "medine-t3.l05.practice-6#6",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la forme d'origine de {ar|مَلُومٌ} ?" },
+      "choices": [ { "ar": "مَلْوُومٌ" }, { "ar": "مَلْيُومٌ" }, { "ar": "مَلْلُومٌ" } ],
+      "answer": 0,
+      "explain": "{ar|مَلْوُومٌ} : le {ar|و} de la racine ({ar|ل و م}) porte la damma, puis vient le {ar|و} long du modèle."
+    },
+    {
+      "id": "medine-t3.l05.practice-6#7",
+      "type": "true_false",
+      "statement": { "fr": "{ar|مَلُومٌ} vient de {ar|لِيمَ}, le passé passif de {ar|لَامَ}." },
+      "answer": true,
+      "explain": "{ar|لَامَ} (« blâmer ») → {ar|لِيمَ} (« il a été blâmé ») → {ar|مَلُومٌ} (« blâmé »)."
+    },
+    {
+      "id": "medine-t3.l05.practice-6#8",
+      "type": "fill_gap",
+      "sentence": "هٰذَا الْكَلَامُ {0}.",
+      "fr": "Ces paroles sont dites.",
+      "gaps": [ { "answers": ["مَقُولٌ"] } ],
+      "options": ["مَقُولٌ", "قَائِلٌ", "مَزُورٌ"],
+      "explain": "Le participe passif {ar|مَقُولٌ} (« dit »), comme prédicat de {ar|هٰذَا الْكَلَامُ}."
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "id": "medine-t3.l05.grammar-1",
+  "type": "grammar",
+  "title": "Le verbe creux : la lettre cachée",
+  "icon": "eye",
+  "screens": [
+    {
+      "id": "medine-t3.l05.grammar-1#1",
+      "type": "tip",
+      "title": "Un verbe creux",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au tome 2, tu as appris que le verbe creux ({ar|الْفِعْلُ الْأَجْوَفُ}) est un verbe dont la **lettre du milieu est défectueuse**. Le professeur le définit ainsi :"
+        },
+        {
+          "type": "example",
+          "ar": "هُوَ الْفِعْلُ الَّذِي عَيْنُهُ حَرْفُ عِلَّةٍ.",
+          "fr": "C'est le verbe dont la lettre du milieu est une lettre défectueuse."
+        },
+        {
+          "type": "paragraph",
+          "text": "Les lettres défectueuses ({ar|حُرُوفُ الْعِلَّةِ}) sont le {ar|و}, l'alif et le {ar|ي}. Le professeur explique leur nom :"
+        },
+        {
+          "type": "example",
+          "ar": "وَسُمِّيَتْ حُرُوفَ عِلَّةٍ لِأَنَّهَا يَحْصُلُ فِيهَا تَغْيِيرٌ.",
+          "fr": "On les a appelées « lettres défectueuses » parce qu'il se produit des changements en elles."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Sens"],
+          "rows": [
+            ["{ar|قَامَ}", "{ar|يَقُومُ}", "se lever"],
+            ["{ar|نَامَ}", "{ar|يَنَامُ}", "dormir"],
+            ["{ar|بَاعَ}", "{ar|يَبِيعُ}", "vendre"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l05.grammar-1#2",
+      "type": "tip",
+      "title": "Les trois lettres du verbe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour parler des lettres d'un verbe, le professeur se sert du modèle {ar|فَعَلَ}. Chaque lettre du modèle donne son nom à la lettre du verbe qui est à la même place :"
+        },
+        {
+          "type": "table",
+          "header": ["Place", "Nom", "Dans {ar|كَتَبَ}"],
+          "rows": [
+            ["1ʳᵉ lettre", "{ar|الْفَاءُ} (le {ar|ف})", "{ar|ك}"],
+            ["2ᵉ lettre", "{ar|الْعَيْنُ} (le {ar|ع})", "{ar|ت}"],
+            ["3ᵉ lettre", "{ar|اللَّامُ} (le {ar|ل})", "{ar|ب}"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Un verbe creux est donc un verbe dont la {ar|عَيْنُ} (la 2ᵉ lettre) est une lettre défectueuse."
+        },
+        {
+          "type": "note",
+          "text": "Dans {ar|قَالَ}, la racine est {ar|ق و ل} : la 2ᵉ lettre est un {ar|و}, mais au passé l'alif la cache."
+        }
+      ]
+    },
+    { "id": "medine-t3.l05.grammar-1#3", "type": "present", "item": "w:ayn-fil" },
+    {
+      "id": "medine-t3.l05.grammar-1#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|قَالَ} (racine {ar|ق و ل}), quelle lettre est la {ar|عَيْنُ الْفِعْلِ} ?" },
+      "choices": [ { "fr": "le {ar|و}" }, { "fr": "le {ar|ق}" }, { "fr": "le {ar|ل}" } ],
+      "answer": 0,
+      "explain": "La {ar|عَيْنُ} est la 2ᵉ lettre de la racine : {ar|ق} (la {ar|فَاءُ}), {ar|و} (la {ar|عَيْنُ}), {ar|ل} (la {ar|لَامُ}). Dans {ar|قَالَ}, l'alif cache ce {ar|و}."
+    },
+    {
+      "id": "medine-t3.l05.grammar-1#5",
+      "type": "tip",
+      "title": "Retrouver la lettre qui se cache",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au passé, l'alif d'un verbe creux cache une lettre. Le professeur donne un moyen de la retrouver : **revenir au nom d'action** ({ar|الْمَصْدَرُ}) et regarder quelle est la {ar|عَيْنُ}."
+        },
+        {
+          "type": "example",
+          "ar": "تَرْجِعُ إِلَى الْمَصْدَرِ وَتَنْظُرُ مَا هِيَ عَيْنُ الْفِعْلِ.",
+          "fr": "Tu reviens au nom d'action et tu regardes quelle est la 2ᵉ lettre du verbe."
+        },
+        {
+          "type": "compare",
+          "title": "Du verbe à son nom d'action",
+          "rows": [
+            {
+              "from": { "ar": "قَالَ", "fr": "il a dit" },
+              "to": { "ar": "قَوْلًا", "fr": "le fait de dire" },
+              "label": "la lettre cachée est un {ar|و}"
+            },
+            {
+              "from": { "ar": "بَاعَ", "fr": "il a vendu" },
+              "to": { "ar": "بَيْعًا", "fr": "le fait de vendre" },
+              "label": "la lettre cachée est un {ar|ي}"
+            },
+            {
+              "from": { "ar": "نَامَ", "fr": "il a dormi" },
+              "to": { "ar": "نَوْمًا", "fr": "le fait de dormir" },
+              "label": "la lettre cachée est un {ar|و}"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Ce moyen marche quand le nom d'action garde la lettre d'origine : {ar|قَوْلًا}, {ar|بَيْعًا}, {ar|نَوْمًا}. Mais ce n'est pas toujours le cas : le nom d'action de {ar|قَامَ} est {ar|قِيَامٌ}, avec un {ar|ي}, alors que la racine de {ar|قَامَ} est {ar|ق و م} (le présent {ar|يَقُومُ} montre bien le {ar|و}). Dans le doute, regarde aussi le présent."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l05.grammar-1#6",
+      "type": "question",
+      "prompt": { "fr": "Le nom d'action de {ar|نَامَ} est {ar|نَوْمٌ}. Quelle lettre l'alif de {ar|نَامَ} cache-t-il ?" },
+      "choices": [ { "fr": "un {ar|و}" }, { "fr": "un {ar|ي}" }, { "fr": "rien : c'est un vrai alif" } ],
+      "answer": 0,
+      "explain": "Dans {ar|نَوْمٌ}, la 2ᵉ lettre est un {ar|و} : c'est lui que l'alif de {ar|نَامَ} cache, même si le présent {ar|يَنَامُ} montre un alif."
+    },
+    { "id": "medine-t3.l05.grammar-1#7", "type": "present", "item": "w:wawi" },
+    { "id": "medine-t3.l05.grammar-1#8", "type": "present", "item": "w:yaii" },
+    {
+      "id": "medine-t3.l05.grammar-1#9",
+      "type": "question",
+      "prompt": { "fr": "Le nom d'action de {ar|بَاعَ} est {ar|بَيْعٌ}. De quel type est le verbe {ar|بَاعَ} ?" },
+      "choices": [ { "fr": "{ar|يَائِيٌّ} (sa racine a un {ar|ي})" }, { "fr": "{ar|وَاوِيٌّ} (sa racine a un {ar|و})" } ],
+      "answer": 0,
+      "shuffle": false,
+      "explain": "Le nom d'action {ar|بَيْعٌ} montre un {ar|ي} : la racine de {ar|بَاعَ} est {ar|ب ي ع}. Le verbe est {ar|يَائِيٌّ}."
+    },
+    {
+      "id": "medine-t3.l05.grammar-1#10",
+      "type": "sort",
+      "categories": [ { "ar": "وَاوِيٌّ" }, { "ar": "يَائِيٌّ" } ],
+      "cards": [
+        { "ar": "قَوْلٌ", "category": 0 },
+        { "ar": "نَوْمٌ", "category": 0 },
+        { "ar": "صَوْمٌ", "category": 0 },
+        { "ar": "بَيْعٌ", "category": 1 },
+        { "ar": "عَيْشٌ", "category": 1 },
+        { "ar": "كَيْلٌ", "category": 1 }
+      ],
+      "instruction": "Le nom d'action montre la lettre cachée : de quel type est le verbe creux dont voici le nom d'action ?",
+      "explain": "Le {ar|و} de {ar|قَوْلٌ}, {ar|نَوْمٌ}, {ar|صَوْمٌ} vient d'un verbe {ar|وَاوِيٌّ} ({ar|قَالَ}, {ar|نَامَ}, {ar|صَامَ}) ; le {ar|ي} de {ar|بَيْعٌ}, {ar|عَيْشٌ}, {ar|كَيْلٌ} d'un verbe {ar|يَائِيٌّ} ({ar|بَاعَ}, {ar|عَاشَ}, {ar|كَالَ})."
+    },
+    {
+      "id": "medine-t3.l05.grammar-1#11",
+      "type": "typing",
+      "ask": "question",
+      "question": "بَاعَ",
+      "answers": ["بَيْعًا", "الْبَيْعُ"],
+      "fr": "le fait de vendre",
+      "instruction": "Écris le nom d'action de ce verbe, comme dans la leçon (à l'accusatif : {ar|بَيْعًا}).",
+      "explain": "Le nom d'action de {ar|بَاعَ} est {ar|بَيْعٌ} : le {ar|ي} se montre."
+    }
+  ]
+}

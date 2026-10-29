@@ -1,0 +1,113 @@
+{
+  "id": "medine-t3.l05.practice-1",
+  "type": "grammar",
+  "title": "Exercice 1 : questions sur le texte",
+  "icon": "speech",
+  "screens": [
+    {
+      "id": "medine-t3.l05.practice-1#1",
+      "type": "tip",
+      "title": "Exercice 1 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre pose deux questions sur le texte, la première en trois parties : qui est le visiteur, comment s'appelle-t-il, pourquoi a-t-il visité l'institut ? Les livres de l'institut sont-ils vendus, et où peut-on les obtenir ? Réponds en t'aidant des dialogues : tu peux les réécouter avec le bouton de l'écran."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l05.practice-1#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَنِ الزَّائِرُ؟",
+      "answers": [
+        "الزَّائِرُ هُوَ مَهْدِيُّ بْنُ عَبْدِ الْهَادِي.",
+        "الزَّائِرُ مَهْدِيُّ بْنُ عَبْدِ الْهَادِي.",
+        "هُوَ مَهْدِيُّ بْنُ عَبْدِ الْهَادِي.",
+        "مَهْدِيُّ بْنُ عَبْدِ الْهَادِي.",
+        "الزَّائِرُ هُوَ مَهْدِيٌّ.",
+        "الزَّائِرُ مَهْدِيٌّ.",
+        "هُوَ مَهْدِيٌّ.",
+        "مَهْدِيٌّ."
+      ],
+      "fr": "Le visiteur est Mahdī, fils de ʿAbd al-Hādī.",
+      "instruction": "Réponds par son nom, en une phrase.",
+      "context": { "dialogue": "medine-t3.l05.dialogue-1#1" },
+      "explain": "Mahdī dit : {ar|أَنَا زَائِرٌ}, puis : {ar|اِسْمِي مَهْدِيُّ بْنُ عَبْدِ الْهَادِي}."
+    },
+    {
+      "id": "medine-t3.l05.practice-1#3",
+      "type": "question",
+      "prompt": { "ar": "مَا اسْمُ الزَّائِرِ؟" },
+      "choices": [
+        { "ar": "اِسْمُهُ مَهْدِيُّ بْنُ عَبْدِ الْهَادِي." },
+        { "ar": "اِسْمُهُ عَبْدُ الْهَادِي بْنُ مَهْدِيٍّ." },
+        { "ar": "اِسْمُهُ مَنْصُورٌ." }
+      ],
+      "answer": 0,
+      "explain": "Il dit : {ar|اِسْمِي مَهْدِيُّ بْنُ عَبْدِ الْهَادِي}. Son père s'appelle {ar|عَبْدُ الْهَادِي}.",
+      "context": { "dialogue": "medine-t3.l05.dialogue-1#1" }
+    },
+    {
+      "id": "medine-t3.l05.practice-1#4",
+      "type": "question",
+      "prompt": { "ar": "لِمَ زَارَ الْمَعْهَدَ؟" },
+      "choices": [
+        { "ar": "لِأَنَّهُ جَاءَ حَاجًّا وَأَحَبَّ أَنْ يَطَّلِعَ عَلَى مَنَاهِجِهِ وَكُتُبِهِ." },
+        { "ar": "لِأَنَّهُ طَالِبٌ جَدِيدٌ فِي الْمَعْهَدِ." },
+        { "ar": "لِأَنَّهُ مَدْعُوٌّ لِحُضُورِ مُؤْتَمَرٍ." }
+      ],
+      "answer": 0,
+      "explain": "Il dit : {ar|جِئْتُ حَاجًّا، فَاغْتَنَمْتُ هٰذِهِ الْفُرْصَةَ لِزِيَارَةِ مَعْهَدِكُمُ}, et il aimerait connaître ses programmes et ses livres. C'est le directeur qui est invité à une conférence.",
+      "context": { "dialogue": "medine-t3.l05.dialogue-1#1" }
+    },
+    {
+      "id": "medine-t3.l05.practice-1#5",
+      "type": "true_false",
+      "statement": { "fr": "Les livres de l'institut s'obtiennent gratuitement." },
+      "answer": true,
+      "explain": "Le directeur dit : {ar|يُمْكِنُكَ الْحُصُولُ عَلَيْهَا مَجَّانًا}.",
+      "context": { "dialogue": "medine-t3.l05.dialogue-2#1" }
+    },
+    {
+      "id": "medine-t3.l05.practice-1#6",
+      "type": "fill_gap",
+      "sentence": "هٰذِهِ الْكُتُبُ لَا {0}.",
+      "fr": "Ces livres ne se vendent pas.",
+      "gaps": [ { "answers": ["تُبَاعُ"] } ],
+      "options": ["تُبَاعُ", "يُبَاعُ", "تَبِيعُ"],
+      "explain": "Le présent passif de {ar|بَاعَ}, au féminin car {ar|الْكُتُبُ} est un pluriel d'objets : {ar|تُبَاعُ}."
+    },
+    {
+      "id": "medine-t3.l05.practice-1#7",
+      "type": "question",
+      "prompt": { "ar": "أَتُبَاعُ كُتُبُ الْمَعْهَدِ؟" },
+      "choices": [
+        { "ar": "لَا، لَا تُبَاعُ." },
+        { "ar": "نَعَمْ، تُبَاعُ." },
+        { "ar": "نَعَمْ، فِي عِمَادَةِ خِدْمَةِ الْمُجْتَمَعِ." }
+      ],
+      "answer": 0,
+      "explain": "Le directeur dit : {ar|هٰذِهِ الْكُتُبُ لَا تُبَاعُ}. On les obtient gratuitement.",
+      "context": { "dialogue": "medine-t3.l05.dialogue-2#1" }
+    },
+    {
+      "id": "medine-t3.l05.practice-1#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "مِنْ أَيْنَ يُمْكِنُ الْحُصُولُ عَلَيْهَا؟",
+      "answers": [
+        "يُمْكِنُ الْحُصُولُ عَلَيْهَا مِنْ عِمَادَةِ خِدْمَةِ الْمُجْتَمَعِ.",
+        "يُمْكِنُ الْحُصُولُ عَلَيْهَا مَجَّانًا مِنْ عِمَادَةِ خِدْمَةِ الْمُجْتَمَعِ.",
+        "يُمْكِنُكَ الْحُصُولُ عَلَيْهَا مِنْ عِمَادَةِ خِدْمَةِ الْمُجْتَمَعِ.",
+        "يُمْكِنُكَ الْحُصُولُ عَلَيْهَا مَجَّانًا مِنْ عِمَادَةِ خِدْمَةِ الْمُجْتَمَعِ.",
+        "مِنْ عِمَادَةِ خِدْمَةِ الْمُجْتَمَعِ.",
+        "مِنْ عِمَادَةِ خِدْمَةِ الْمُجْتَمَعِ مَجَّانًا."
+      ],
+      "fr": "On peut les obtenir auprès de l'administration du service à la société.",
+      "instruction": "Réponds par une phrase.",
+      "context": { "dialogue": "medine-t3.l05.dialogue-2#1" },
+      "explain": "Le directeur dit : {ar|يُمْكِنُكَ الْحُصُولُ عَلَيْهَا مَجَّانًا مِنْ عِمَادَةِ خِدْمَةِ الْمُجْتَمَعِ}."
+    }
+  ]
+}

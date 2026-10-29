@@ -1,0 +1,89 @@
+{
+  "id": "medine-t3.l05.vocab-6",
+  "type": "vocabulary",
+  "title": "Des verbes (2)",
+  "icon": "door",
+  "screens": [
+    { "id": "medine-t3.l05.vocab-6#1", "type": "present", "item": "w:istadhana" },
+    { "id": "medine-t3.l05.vocab-6#2", "type": "present", "item": "w:sahiba" },
+    { "id": "medine-t3.l05.vocab-6#3", "type": "present", "item": "w:taraqa" },
+    {
+      "id": "medine-t3.l05.vocab-6#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:taraqa",
+      "distractors": ["w:istadhana", "w:sahiba"]
+    },
+    { "id": "medine-t3.l05.vocab-6#5", "type": "present", "item": "w:tarq" },
+    {
+      "id": "medine-t3.l05.vocab-6#6",
+      "type": "tip",
+      "title": "Les quatre formes de ces verbes",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action"],
+          "rows": [
+            ["{ar|سَلَّمَ}", "{ar|يُسَلِّمُ}", "{ar|سَلِّمْ}", "{ar|تَسْلِيمًا}"],
+            ["{ar|اِسْتَأْذَنَ}", "{ar|يَسْتَأْذِنُ}", "{ar|اِسْتَأْذِنْ}", "{ar|اِسْتِئْذَانًا}"],
+            ["{ar|صَحِبَ}", "{ar|يَصْحَبُ}", "{ar|اِصْحَبْ}", "{ar|صُحْبَةً}"],
+            ["{ar|طَرَقَ}", "{ar|يَطْرُقُ}", "{ar|اُطْرُقْ}", "{ar|طَرْقًا}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "{ar|سَلَّمَ} (« saluer ») est dans le tableau du professeur : tu le connais déjà. Pour {ar|طَرَقَ}, l'impératif commence par {ar|اُ} avec une damma, comme la voyelle du présent ({ar|يَطْرُقُ})."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l05.vocab-6#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:istadhana", "w:sahiba", "w:taraqa", "w:sallama"]
+    },
+    {
+      "id": "medine-t3.l05.vocab-6#8",
+      "type": "fill_gap",
+      "sentence": "طَرَقَ الزَّائِرُ {0}.",
+      "fr": "Le visiteur a frappé à la porte.",
+      "gaps": [ { "answers": ["الْبَابَ"] } ],
+      "options": ["الْبَابَ", "الْمَنْهَجَ", "الْفُرْصَةَ"],
+      "explain": "{ar|طَرَقَ الْبَابَ} : « frapper à la porte »."
+    },
+    {
+      "id": "medine-t3.l05.vocab-6#9",
+      "type": "fill_gap",
+      "sentence": "أَسْتَأْذِنُكَ {0} يَا أُسْتَاذُ.",
+      "fr": "Je te demande la permission maintenant, professeur.",
+      "gaps": [ { "answers": ["الْآنَ"] } ],
+      "options": ["الْآنَ", "أَمْسِ", "غَدًا"],
+      "explain": "Ici, le français dit « maintenant » : {ar|الْآنَ}. Un présent ne va pas avec {ar|أَمْسِ} (« hier »)."
+    },
+    {
+      "id": "medine-t3.l05.vocab-6#10",
+      "type": "true_false",
+      "statement": { "fr": "{ar|طَرْقٌ} est le nom d'action de {ar|طَرَقَ}." },
+      "answer": true,
+      "explain": "Le professeur donne {ar|طَرْقًا} comme nom d'action de {ar|طَرَقَ}, et {ar|طَرْقٌ} dans la liste des noms."
+    },
+    {
+      "id": "medine-t3.l05.vocab-6#11",
+      "type": "order",
+      "fr": "L'étudiant a accompagné son ami.",
+      "answers": [["صَحِبَ", "الطَّالِبُ", "صَدِيقَهُ"], ["الطَّالِبُ", "صَحِبَ", "صَدِيقَهُ"]],
+      "punctuation": ".",
+      "explain": "Verbe, sujet ({ar|الطَّالِبُ}), puis l'objet à l'accusatif : {ar|صَدِيقَهُ}."
+    },
+    {
+      "id": "medine-t3.l05.vocab-6#12",
+      "type": "typing",
+      "ask": "question",
+      "question": "طَرَقَ",
+      "answers": ["يَطْرُقُ"],
+      "fr": "il frappe",
+      "instruction": "Écris le présent de ce verbe.",
+      "explain": "{ar|طَرَقَ} → {ar|يَطْرُقُ} : une damma sur la 2ᵉ lettre."
+    }
+  ]
+}
