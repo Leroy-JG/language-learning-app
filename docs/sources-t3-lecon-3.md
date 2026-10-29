@@ -56,8 +56,9 @@ Outils de la palette : `compare` (de l'actif au passif), `breakdown` (`ضُرِ�
 
 - Le passif est aussi utilisé quand on ne veut pas nommer le sujet (pas seulement quand on l'ignore) ; en arabe on ne dit pas « par qui ».
 - Le substitut du sujet est toujours au nominatif ; son adjectif aussi (`مُنِعَ الطُّلَّابُ الْمُتَأَخِّرُونَ`).
-- Le verbe passif s'accorde avec son substitut : féminin pour un nom féminin (`فُتِحَتِ الْمَكْتَبَةُ`, kasra devant `ال`), féminin singulier le plus souvent devant un pluriel de choses (`تُفْتَحُ الدَّكَاكِينُ`), singulier devant un pluriel de personnes (`سُئِلَ الطُّلَّابُ`).
-- Pour un verbe de plus de trois lettres : kasra sur l'avant-dernière lettre, damma sur chaque lettre voyellée qui la précède (`كَتَبَ` → `كُتِبَ`).
+- Le verbe passif s'accorde avec son substitut : normalement au féminin pour un nom féminin (`فُتِحَتِ الْمَكْتَبَةُ`, kasra devant `ال`) ; devant un pluriel brisé, le masculin comme le féminin sont permis (Ibn ʿAqīl, Alfiyya ; Coran 49:14 `قَالَتِ الْأَعْرَابُ`), le féminin singulier étant le plus courant pour des choses (`تُفْتَحُ الدَّكَاكِينُ`) et le masculin pour des personnes (`سُئِلَ الطُّلَّابُ`) ; devant un pluriel masculin sain, toujours le masculin singulier. Les exercices acceptent donc `يُعْبَدُ الْأَوْثَانُ` et `فُتِحَ الْأَبْوَابُ`.
+- Les verbes doublés fusionnent (`صَبَّ` → `صُبَّ`, `يُصَبُّ`) et les verbes creux changent de voyelle longue (`قَالَ` → `قِيلَ`, `بَاعَ` → `بِيعَ`) : dit en note, sans exercice.
+- Pour un verbe sain de plus de trois lettres : kasra sur l'avant-dernière lettre, damma sur chaque lettre voyellée qui la précède (`كَتَبَ` → `كُتِبَ`).
 - Particularités : `بَنَى` → `بُنِيَ`, `يَبْنِي` → `يُبْنَى`, le `و` de `وَلَدَ` / `وَجَدَ` qui revient au présent, les sièges de la hamza (`سُئِلَ`, `قُرِئَ`, `يُؤْخَذُ`).
 - Les terminaisons du passif sont celles du passé actif (`سُئِلْتُمْ`, `سُئِلُوا`, `سُئِلْنَ`).
 - Après `إِذَا`, un verbe au passé peut avoir un sens de futur : `وَإِذَا الْمَوْءُودَةُ سُئِلَتْ` (81:8), deux verbes passifs, au féminin.
@@ -68,5 +69,12 @@ Outils de la palette : `compare` (de l'actif au passif), `breakdown` (`ضُرِ�
 
 ## Notions hors programme laissées de côté
 
-- Le passif des verbes creux (`قَالَ` → `قِيلَ`) et d'autres cas particuliers ; le substitut du sujet qui n'est pas un objet (un groupe prépositionnel : `ذُهِبَ بِهِ`).
+- Le passif des autres verbes irréguliers (hamza initiale + weak, verbes à forme dérivée) et d'autres cas particuliers ; le substitut du sujet qui n'est pas un objet (un groupe prépositionnel : `ذُهِبَ بِهِ`).
 - Les exercices 7, 8, 9 et 11 à 17 du livre (absents du PDF).
+
+## Corrections après la relecture (trois relecteurs, remarques vérifiées une à une)
+
+- **Aucune erreur d'arabe vocalisé** (harakat, hamza, passifs, accords, genres, dates, versets et hadiths conformes au PDF, hors les écarts voulus ci-dessus).
+- **Corrigé** : « deux verbes à hamza » → trois (`أَخَذَ`, `سَأَلَ`, `قَرَأَ`) ; `فُتِحَ` du texte trois fois et non deux ; `وَإِمَّا` « presque toujours » précédé de `وَ` ; la note des versets 81:8-9 (seul `سُئِلَتْ`, après `إِذَا`, a un sens de futur ; le substitut de `قُتِلَتْ` est un pronom caché) ; `شَهْرٍ` n'est pas un complément de temps à lui seul (c'est `فِي أَيِّ شَهْرٍ`) ; `هٰذَا` est « à la place du nominatif » ; « comme la plupart des noms en `ة` » ; formules « (qu'Allah l'agrée) » et référence du hadith des cinq piliers ; traduction « Leur pareil n'a pas été créé dans les pays ».
+- **Réponses acceptées ajoutées** : verbe au masculin devant un pluriel brisé (`يُعْبَدُ الْأَوْثَانُ`, `فُتِحَ الْأَبْوَابُ`) ; ordre sujet-verbe dans plusieurs `order` et `typing` (phrase nominale, toujours juste). Le distracteur `سُئِلَتْ` (acceptable avec un pluriel brisé) est remplacé par `سُئِلْنَ`.
+- **Non retenu** : accepter que la remarque « voyelles fausses » compte comme faux dans les `typing` de passifs (réglage du moteur : le correcteur ne teste que les lettres) ; les questions en français sur damma / kasra / fatha compensent. Genre des noms propres (`الْكُوفَةُ`, les mois) : pas de `gender`, comme pour les pays.
