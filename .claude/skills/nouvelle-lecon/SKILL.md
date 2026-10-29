@@ -172,6 +172,15 @@ Le `number` d'un chapitre est l'ordre des chapitres (affiché « Chapitre N »),
 - **PDF fautif** : la diapositive qui analyse `ضُرِبْتَ` écrit `فَاعِلٌ` au lieu de `نَائِبُ فَاعِلٍ` ; le texte du livre n'est pas vocalisé (`فتح` du premier dialogue) : déduire la lecture de la grammaire et le noter dans `docs/sources-t3-lecon-N.md`.
 - **Gradle** : `./gradlew -p core … -I miroir.init.gradle` (voir `CLAUDE.md`) ; le premier lancement télécharge Gradle et peut recevoir un 429 : relancer.
 
+## 2 decies. Tome 3, cours 4 (`medine-t3/l04`, les participes actif et passif) : pièges rencontrés
+
+- **Ids déjà pris par le même mot ou un homographe** : `w:khuruj` (`خُرُوجٌ`) et `w:aqil` (`الْعَاقِلُ`) existaient déjà (réutilisés) ; `w:nasikh` est `النَّاسِخُ` du tome 2 (le copiste est `w:nasikh-2`), `w:kariha` est `كَرِيهَةٌ` (le verbe est `w:kariha-2`). Chercher avec un outil qui compare les **squelettes sans harakat** à tous les `items.json` (y compris les formes à article) avant d'écrire `items.json`.
+- **Une expression régulière d'arabe qui avale `؟` `،` `؛`** (`[\u0600-\u06FF]+`) fait croire qu'un mot est inconnu : borner la classe à `[\u0620-\u065F\u0670-\u06D3]`.
+- **Mots qui sont eux-mêmes des participes** : `طَالِبٌ`, `الْمُدِيرُ`, `الْمُدَرِّسُ`, `مُسْتَشْفًى`, les prénoms `طَارِقٌ`, `مَنْصُورٌ`… Dans un `spot` « touche le participe », préciser **le verbe** ou le sens (`celui qui frappe`) pour que la réponse soit unique, ou écrire « qui n'est pas un prénom ».
+- **`ReviewTest` (core)** : une activité `grammar` dont tous les exercices ont un `context.dialogue` n'a aucun exercice de révision (« aucun exercice pour… ») : y mettre au moins un exercice sans contexte de dialogue.
+- **Deux réponses de `typing` qui ne diffèrent que par la ponctuation finale** comptent comme doublon (`["X.", "X"]` est refusé).
+- **Rythme** : `tip, present, present, tip` = 4 présentations d'affilée ; plus de 3 `spot` ou `question` d'affilée est aussi à éviter (script de contrôle écrit hors du dépôt).
+
 ## 3. Vérifications automatiques
 
 ```

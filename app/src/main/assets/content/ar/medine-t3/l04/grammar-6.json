@@ -1,0 +1,97 @@
+{
+  "id": "medine-t3.l04.grammar-6",
+  "type": "grammar",
+  "title": "Qui fait ? Qui subit ?",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t3.l04.grammar-6#1",
+      "type": "tip",
+      "title": "Même racine, deux sens",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un même verbe donne deux participes : l'un dit celui qui fait, l'autre celui qui subit."
+        },
+        {
+          "type": "note",
+          "text": "Avec l'article, le participe se traduit par « celui qui… » : {ar|الضَّارِبُ} veut dire « celui qui frappe », {ar|الْمَضْرُوبُ} « celui qui est frappé »."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Participe actif", "Participe passif"],
+          "rows": [
+            ["{ar|كَتَبَ}", "{ar|كَاتِبٌ} (celui qui écrit)", "{ar|مَكْتُوبٌ} (ce qui est écrit)"],
+            ["{ar|ضَرَبَ}", "{ar|ضَارِبٌ} (celui qui frappe)", "{ar|مَضْرُوبٌ} (celui qui est frappé)"],
+            ["{ar|قَتَلَ}", "{ar|قَاتِلٌ} (celui qui tue)", "{ar|مَقْتُولٌ} (celui qui est tué)"],
+            ["{ar|فَتَحَ}", "{ar|فَاتِحٌ} (celui qui ouvre)", "{ar|مَفْتُوحٌ} (ce qui est ouvert)"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l04.grammar-6#2",
+      "type": "question",
+      "prompt": { "fr": "Quel mot veut dire « celui qui a été tué » ?" },
+      "choices": [ { "ar": "مَقْتُولٌ" }, { "ar": "قَاتِلٌ" }, { "ar": "قَتَلَ" } ],
+      "answer": 0,
+      "explain": "{ar|مَقْتُولٌ} est le participe passif de {ar|قَتَلَ}. {ar|قَاتِلٌ} est celui qui tue."
+    },
+    {
+      "id": "medine-t3.l04.grammar-6#3",
+      "type": "true_false",
+      "statement": { "fr": "{ar|الضَّارِبُ} est celui qui frappe, et {ar|الْمَضْرُوبُ} est celui qui est frappé." },
+      "answer": true,
+      "explain": "Le premier est un participe actif, le second un participe passif."
+    },
+    {
+      "id": "medine-t3.l04.grammar-6#4",
+      "type": "sort",
+      "categories": [ { "fr": "celui qui fait" }, { "fr": "celui qui subit" } ],
+      "cards": [
+        { "ar": "فَاتِحٌ", "category": 0 },
+        { "ar": "مَفْتُوحٌ", "category": 1 },
+        { "ar": "قَاتِلٌ", "category": 0 },
+        { "ar": "مَقْتُولٌ", "category": 1 },
+        { "ar": "كَاتِبٌ", "category": 0 },
+        { "ar": "مَكْتُوبٌ", "category": 1 }
+      ],
+      "instruction": "Celui qui fait ou celui qui subit ?",
+      "explain": "Le participe passif commence par {ar|مَ} et a un {ar|و} long."
+    },
+    {
+      "id": "medine-t3.l04.grammar-6#5",
+      "type": "spot",
+      "instruction": "Touche les participes passifs.",
+      "words": ["الْكِتَابُ", "مَكْتُوبٌ", "وَالْقَلَمُ", "مَكْسُورٌ."],
+      "answers": [1, 3],
+      "fr": "Le livre est écrit et le stylo est cassé.",
+      "explain": "{ar|مَكْتُوبٌ} et {ar|مَكْسُورٌ} sont des participes passifs. {ar|الْكِتَابُ} et {ar|الْقَلَمُ} ne le sont pas."
+    },
+    {
+      "id": "medine-t3.l04.grammar-6#6",
+      "type": "fill_gap",
+      "sentence": "مَنِ الضَّارِبُ وَمَنِ {0}؟",
+      "fr": "Qui est celui qui frappe, et qui est celui qui est frappé ?",
+      "gaps": [ { "answers": ["الْمَضْرُوبُ"] } ],
+      "options": ["الْمَضْرُوبُ", "الْمَقْتُولُ", "الْمَكْتُوبُ"],
+      "explain": "« Celui qui est frappé » : {ar|الْمَضْرُوبُ}. {ar|الْمَقْتُولُ} est celui qui est tué."
+    },
+    {
+      "id": "medine-t3.l04.grammar-6#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Celui qui est frappé.",
+      "answers": ["الْمَضْرُوبُ", "مَضْرُوبٌ"],
+      "explain": "Le participe passif de {ar|ضَرَبَ} : {ar|مَضْرُوبٌ}."
+    },
+    {
+      "id": "medine-t3.l04.grammar-6#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Celui qui frappe.",
+      "answers": ["الضَّارِبُ", "ضَارِبٌ"],
+      "explain": "Le participe actif de {ar|ضَرَبَ} : {ar|ضَارِبٌ}."
+    }
+  ]
+}

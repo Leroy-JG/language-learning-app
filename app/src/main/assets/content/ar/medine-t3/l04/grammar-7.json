@@ -1,0 +1,83 @@
+{
+  "id": "medine-t3.l04.grammar-7",
+  "type": "grammar",
+  "title": "Des prénoms qui sont des participes",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t3.l04.grammar-7#1",
+      "type": "tip",
+      "title": "Les prénoms du texte",
+      "blocks": [
+        { "type": "paragraph", "text": "Dans le texte, plusieurs prénoms sont eux-mêmes des participes." },
+        {
+          "type": "table",
+          "header": ["Le prénom", "Son sens", "Il vient de"],
+          "rows": [
+            ["{ar|عَارِفٌ}", "celui qui connaît", "{ar|عَرَفَ}"],
+            ["{ar|حَامِدٌ}", "celui qui loue", "{ar|حَمِدَ}"],
+            ["{ar|غَالِبٌ}", "celui qui l'emporte", "{ar|غَلَبَ}"],
+            ["{ar|خَالِدٌ}", "celui qui demeure (éternel)", "{ar|خَلَدَ}"],
+            ["{ar|حَارِثٌ}", "celui qui cultive la terre", "{ar|حَرَثَ}"],
+            ["{ar|مَنْصُورٌ}", "celui qui a été secouru (victorieux)", "{ar|نُصِرَ}, le passif de {ar|نَصَرَ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Les cinq premiers sont des participes actifs (modèle {ar|فَاعِلٌ}). {ar|مَنْصُورٌ} est un participe passif (modèle {ar|مَفْعُولٌ}) : celui à qui on a donné la victoire."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l04.grammar-7#2",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire le prénom {ar|مَنْصُورٌ} ?" },
+      "choices": [
+        { "fr": "celui qui a été secouru (victorieux)" },
+        { "fr": "celui qui secourt" },
+        { "fr": "celui qui a été frappé" }
+      ],
+      "answer": 0,
+      "explain": "{ar|مَنْصُورٌ} suit le modèle {ar|مَفْعُولٌ} : c'est celui qui subit l'action de {ar|نَصَرَ} (secourir)."
+    },
+    {
+      "id": "medine-t3.l04.grammar-7#3",
+      "type": "sort",
+      "categories": [ { "fr": "participe actif" }, { "fr": "participe passif" } ],
+      "cards": [
+        { "ar": "حَامِدٌ", "category": 0 },
+        { "ar": "غَالِبٌ", "category": 0 },
+        { "ar": "عَارِفٌ", "category": 0 },
+        { "ar": "مَنْصُورٌ", "category": 1 },
+        { "ar": "مَحْمُودٌ", "category": 1 }
+      ],
+      "instruction": "Participe actif ou participe passif ?",
+      "explain": "{ar|مَحْمُودٌ} (« loué ») est le participe passif de {ar|حَمِدَ}, comme {ar|حَامِدٌ} (« celui qui loue ») en est le participe actif."
+    },
+    {
+      "id": "medine-t3.l04.grammar-7#4",
+      "type": "question",
+      "prompt": { "fr": "Quel participe passif vient du même verbe que {ar|حَامِدٌ} ?" },
+      "choices": [ { "ar": "مَحْمُودٌ" }, { "ar": "مَنْصُورٌ" }, { "ar": "مَكْتُوبٌ" } ],
+      "answer": 0,
+      "explain": "{ar|حَامِدٌ} et {ar|مَحْمُودٌ} viennent tous deux de {ar|حَمِدَ} (« louer »)."
+    },
+    {
+      "id": "medine-t3.l04.grammar-7#5",
+      "type": "true_false",
+      "statement": { "fr": "Le prénom {ar|حَامِدٌ} est un participe passif." },
+      "answer": false,
+      "explain": "{ar|حَامِدٌ} suit le modèle {ar|فَاعِلٌ} : c'est un participe actif (« celui qui loue »)."
+    },
+    {
+      "id": "medine-t3.l04.grammar-7#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "عَرَفَ",
+      "answers": ["عَارِفٌ"],
+      "fr": "celui qui connaît",
+      "instruction": "Écris le participe actif de ce verbe.",
+      "explain": "{ar|عَرَفَ} devient {ar|عَارِفٌ} : c'est le prénom de l'étudiant qui lit le verset."
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "id": "medine-t3.l04.grammar-4",
+  "type": "grammar",
+  "title": "Celui qui subit l'action",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l04.grammar-4#1",
+      "type": "tip",
+      "title": "Celui qui subit l'action",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le participe actif dit **celui qui fait** l'action. Le **participe passif**, {ar|اِسْمُ الْمَفْعُولِ}, dit **celui qui la subit**, ou **ce sur quoi elle porte**. Il est tiré d'un verbe au passif ({ar|الْمَبْنِيُّ لِلْمَجْهُولِ}, chapitre 3)."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "كُتِبَ", "fr": "il a été écrit" },
+              "to": { "ar": "مَكْتُوبٌ", "fr": "écrit, ce qui est écrit" }
+            },
+            {
+              "from": { "ar": "ضُرِبَ", "fr": "il a été frappé" },
+              "to": { "ar": "مَضْرُوبٌ", "fr": "frappé, celui qui est frappé" }
+            },
+            {
+              "from": { "ar": "قُتِلَ", "fr": "il a été tué" },
+              "to": { "ar": "مَقْتُولٌ", "fr": "tué, celui qui est tué" }
+            }
+          ]
+        }
+      ]
+    },
+    { "id": "medine-t3.l04.grammar-4#2", "type": "present", "item": "w:ism-mafuul" },
+    {
+      "id": "medine-t3.l04.grammar-4#3",
+      "type": "tip",
+      "title": "La définition du professeur",
+      "blocks": [
+        { "type": "paragraph", "text": "Voici la définition du professeur :" },
+        {
+          "type": "example",
+          "ar": "هُوَ الِاسْمُ الْمُشْتَقُّ الَّذِي يَدُلُّ عَلَى الْحَدَثِ وَمَنْ وَقَعَ عَلَيْهِ.",
+          "fr": "C'est le nom dérivé qui indique l'action et celui sur qui elle porte."
+        },
+        {
+          "type": "paragraph",
+          "text": "{ar|وَقَعَ عَلَيْهِ} veut dire mot à mot « (l'action) est tombée sur lui » : tu connais déjà le verbe {ar|وَقَعَ} (« tomber »). Pour une chose, on dit {ar|مَا} au lieu de {ar|مَنْ}."
+        },
+        {
+          "type": "example",
+          "ar": "هُوَ مُشْتَقٌّ مِنَ الْفِعْلِ الْمَبْنِيِّ لِلْمَجْهُولِ.",
+          "fr": "Il est tiré du verbe au passif."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l04.grammar-4#4",
+      "type": "question",
+      "prompt": { "fr": "Dans « Zayd est frappé » ({ar|زَيْدٌ مَضْرُوبٌ}), Zayd fait-il l'action ?" },
+      "choices": [ { "fr": "Non : il la subit" }, { "fr": "Oui : c'est lui qui frappe" } ],
+      "answer": 0,
+      "shuffle": false,
+      "explain": "{ar|مَضْرُوبٌ} dit celui qui est frappé : Zayd subit l'action."
+    },
+    {
+      "id": "medine-t3.l04.grammar-4#5",
+      "type": "tip",
+      "title": "Les exemples du professeur",
+      "blocks": [
+        { "type": "example", "ar": "هٰذَا مَكْتُوبٌ.", "fr": "Ceci est écrit." },
+        {
+          "type": "paragraph",
+          "text": "{ar|مَكْتُوبٌ يَدُلُّ عَلَى الْكِتَابَةِ وَمَا وَقَعَ عَلَيْهِ فِعْلُ الْكِتَابَةِ} : « {ar|مَكْتُوبٌ} indique l'écriture et ce sur quoi l'action d'écrire est tombée »."
+        },
+        { "type": "example", "ar": "زَيْدٌ مَضْرُوبٌ.", "fr": "Zayd est frappé." }
+      ]
+    },
+    {
+      "id": "medine-t3.l04.grammar-4#6",
+      "type": "true_false",
+      "statement": { "fr": "{ar|مَضْرُوبٌ} veut dire « celui qui frappe »." },
+      "answer": false,
+      "explain": "{ar|مَضْرُوبٌ} est celui qui est frappé. Celui qui frappe est {ar|ضَارِبٌ}."
+    },
+    {
+      "id": "medine-t3.l04.grammar-4#7",
+      "type": "sort",
+      "categories": [ { "fr": "participe actif" }, { "fr": "participe passif" } ],
+      "cards": [
+        { "fr": "celui qui frappe", "category": 0 },
+        { "fr": "celui qui est frappé", "category": 1 },
+        { "fr": "celui qui tue", "category": 0 },
+        { "fr": "celui qui est tué", "category": 1 },
+        { "fr": "celui qui écrit", "category": 0 },
+        { "fr": "ce qui est écrit", "category": 1 }
+      ],
+      "instruction": "Qui fait ? Qui subit ?",
+      "explain": "Le participe actif fait l'action ; le participe passif la subit."
+    },
+    {
+      "id": "medine-t3.l04.grammar-4#8",
+      "type": "tip",
+      "title": "Des participes passifs que tu connais déjà",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tu connais déjà plusieurs participes passifs : ils portent tous le modèle {ar|مَفْعُولٌ}."
+        },
+        {
+          "type": "gallery",
+          "title": "Des participes passifs que tu connais déjà",
+          "items": ["w:maftuh", "w:maksur", "w:maktub", "w:masrur", "w:mawjud", "w:mashghul", "w:mashhur", "w:majhul"]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Chacun vient d'un verbe au passif : {ar|فُتِحَ} → {ar|مَفْتُوحٌ}, {ar|كُسِرَ} → {ar|مَكْسُورٌ}, {ar|كُتِبَ} → {ar|مَكْتُوبٌ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l04.grammar-4#9",
+      "type": "spot",
+      "instruction": "Touche les participes passifs.",
+      "words": ["هٰذَا", "مَكْتُوبٌ", "وَذٰلِكَ", "مَفْتُوحٌ."],
+      "answers": [1, 3],
+      "fr": "Ceci est écrit et cela est ouvert.",
+      "explain": "{ar|مَكْتُوبٌ} (« écrit ») et {ar|مَفْتُوحٌ} (« ouvert ») sont des participes passifs."
+    },
+    {
+      "id": "medine-t3.l04.grammar-4#10",
+      "type": "fill_gap",
+      "sentence": "الْبَابُ {0}.",
+      "fr": "La porte est ouverte.",
+      "gaps": [ { "answers": ["مَفْتُوحٌ"] } ],
+      "options": ["مَفْتُوحٌ", "فَاتِحٌ", "فَتَحَ"],
+      "explain": "« Ouverte » : {ar|مَفْتُوحٌ}. {ar|فَاتِحٌ} est celui qui ouvre."
+    },
+    {
+      "id": "medine-t3.l04.grammar-4#11",
+      "type": "typing",
+      "ask": "question",
+      "question": "كُتِبَ",
+      "answers": ["مَكْتُوبٌ"],
+      "fr": "écrit",
+      "instruction": "Écris le participe passif tiré de ce verbe au passif.",
+      "explain": "{ar|كُتِبَ} devient {ar|مَكْتُوبٌ}."
+    }
+  ]
+}

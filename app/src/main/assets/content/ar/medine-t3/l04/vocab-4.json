@@ -1,0 +1,60 @@
+{
+  "id": "medine-t3.l04.vocab-4",
+  "type": "vocabulary",
+  "title": "Du grain au noyau",
+  "icon": "tree",
+  "screens": [
+    { "id": "medine-t3.l04.vocab-4#1", "type": "present", "item": "w:masluq" },
+    { "id": "medine-t3.l04.vocab-4#2", "type": "present", "item": "w:nawat" },
+    { "id": "medine-t3.l04.vocab-4#3", "type": "present", "item": "w:habb" },
+    {
+      "id": "medine-t3.l04.vocab-4#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:nawat",
+      "distractors": ["w:habb", "w:masluq"]
+    },
+    { "id": "medine-t3.l04.vocab-4#5", "type": "present", "item": "w:faliq" },
+    {
+      "id": "medine-t3.l04.vocab-4#6",
+      "type": "tip",
+      "title": "Un verset sur le grain et le noyau",
+      "blocks": [
+        {
+          "type": "example",
+          "ar": "إِنَّ اللَّهَ فَالِقُ الْحَبِّ وَالنَّوَى.",
+          "fr": "Allah est Celui qui fend le grain et le noyau."
+        },
+        {
+          "type": "note",
+          "tone": "culture",
+          "text": "C'est un verset du Coran (6:95). Tu le retrouveras dans les exercices du livre."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l04.vocab-4#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:masluq", "w:nawat", "w:habb", "w:faliq"]
+    },
+    {
+      "id": "medine-t3.l04.vocab-4#8",
+      "type": "fill_gap",
+      "sentence": "هٰذَا بَيْضٌ {0}.",
+      "fr": "Ce sont des œufs bouillis.",
+      "gaps": [ { "answers": ["مَسْلُوقٌ"] } ],
+      "options": ["مَسْلُوقٌ", "فَالِقٌ", "نَوَاةٌ"],
+      "explain": "« Bouilli » : {ar|مَسْلُوقٌ}, le participe passif de {ar|سَلَقَ}."
+    },
+    {
+      "id": "medine-t3.l04.vocab-4#9",
+      "type": "true_false",
+      "statement": { "fr": "{ar|نَوَاةٌ} est le noyau d'un fruit." },
+      "answer": true,
+      "explain": "Par exemple le noyau d'une datte."
+    },
+    { "id": "medine-t3.l04.vocab-4#10", "type": "build", "item": "w:nawat", "extra": ["ك"] },
+    { "id": "medine-t3.l04.vocab-4#11", "type": "typing", "ask": "fr", "item": "w:habb" }
+  ]
+}

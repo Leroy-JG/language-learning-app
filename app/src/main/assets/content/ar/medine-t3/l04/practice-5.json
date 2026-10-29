@@ -1,0 +1,82 @@
+{
+  "id": "medine-t3.l04.practice-5",
+  "type": "grammar",
+  "title": "Repérer les participes actifs (2)",
+  "icon": "pen",
+  "screens": [
+    {
+      "id": "medine-t3.l04.practice-5#1",
+      "type": "tip",
+      "title": "Exercice 4 du livre, suite",
+      "blocks": [ { "type": "paragraph", "text": "Voici les phrases 7 à 9. Quelques mots nouveaux d'abord." } ]
+    },
+    { "id": "medine-t3.l04.practice-5#2", "type": "present", "item": "w:zann" },
+    { "id": "medine-t3.l04.practice-5#3", "type": "present", "item": "w:yaqin" },
+    {
+      "id": "medine-t3.l04.practice-5#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:yaqin",
+      "distractors": ["w:zann", "w:natija"]
+    },
+    { "id": "medine-t3.l04.practice-5#5", "type": "present", "item": "w:karih" },
+    { "id": "medine-t3.l04.practice-5#6", "type": "present", "item": "w:andalus" },
+    { "id": "medine-t3.l04.practice-5#7", "type": "present", "item": "w:fatih" },
+    {
+      "id": "medine-t3.l04.practice-5#8",
+      "type": "spot",
+      "instruction": "Touche les participes actifs.",
+      "words": ["ظَنُّ", "الْعَاقِلِ", "خَيْرٌ", "مِنْ", "يَقِينِ", "الْجَاهِلِ."],
+      "answers": [1, 5],
+      "fr": "La supposition d'un homme sensé vaut mieux que la certitude d'un ignorant.",
+      "explain": "{ar|الْعَاقِلِ} (de {ar|عَقَلَ}) et {ar|الْجَاهِلِ} (de {ar|جَهِلَ}) sont des participes actifs. {ar|ظَنُّ} et {ar|يَقِينِ} sont des noms d'action."
+    },
+    {
+      "id": "medine-t3.l04.practice-5#9",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|ظَنُّ الْعَاقِلِ خَيْرٌ مِنْ يَقِينِ الْجَاهِلِ}, qu'est-ce qui vaut mieux ?" },
+      "choices": [
+        { "fr": "La supposition de l'homme sensé" },
+        { "fr": "La certitude de l'ignorant" },
+        { "fr": "Les deux valent pareil" }
+      ],
+      "answer": 0,
+      "explain": "{ar|خَيْرٌ مِنْ} veut dire « vaut mieux que » : la supposition de l'homme sensé vaut mieux que la certitude de l'ignorant."
+    },
+    {
+      "id": "medine-t3.l04.practice-5#10",
+      "type": "spot",
+      "instruction": "Touche le participe actif.",
+      "words": ["فَعَلْتُ", "ذٰلِكَ", "وَأَنَا", "كَارِهٌ", "لَهُ."],
+      "answers": [3],
+      "fr": "J'ai fait cela alors que je le détestais.",
+      "explain": "{ar|كَارِهٌ} est le participe actif de {ar|كَرِهَ}. {ar|وَأَنَا كَارِهٌ لَهُ} est un état (chapitre 2)."
+    },
+    {
+      "id": "medine-t3.l04.practice-5#11",
+      "type": "spot",
+      "instruction": "Touche le participe actif qui n'est pas un prénom.",
+      "words": ["فَاتِحُ", "الْأَنْدَلُسِ", "طَارِقُ", "بْنُ", "زِيَادٍ."],
+      "answers": [0],
+      "fr": "Le conquérant d'al-Andalus est Ṭāriq ibn Ziyād.",
+      "explain": "{ar|فَاتِحُ} est le participe actif de {ar|فَتَحَ}. {ar|طَارِقُ} est ici un prénom ; c'est aussi un participe actif, de {ar|طَرَقَ} (« frapper à la porte »)."
+    },
+    {
+      "id": "medine-t3.l04.practice-5#12",
+      "type": "fill_gap",
+      "sentence": "{0} الْأَنْدَلُسِ.",
+      "fr": "Le conquérant d'al-Andalus.",
+      "gaps": [ { "answers": ["فَاتِحُ"] } ],
+      "options": ["فَاتِحُ", "كَاتِبُ", "ذَاهِبُ"],
+      "explain": "« Le conquérant » : {ar|فَاتِحُ}, premier terme d'une annexion."
+    },
+    {
+      "id": "medine-t3.l04.practice-5#13",
+      "type": "order",
+      "fr": "Voici le conquérant d'al-Andalus.",
+      "answers": [["هٰذَا", "فَاتِحُ", "الْأَنْدَلُسِ"]],
+      "punctuation": ".",
+      "explain": "{ar|فَاتِحُ الْأَنْدَلُسِ} est une annexion : « le conquérant d'al-Andalus »."
+    }
+  ]
+}
