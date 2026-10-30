@@ -46,6 +46,7 @@ Outils de la palette : `sort` (indéfini / défini, les sortes de noms définis 
 - **Exercice 4 (oral)** : repris en `order`, `typing` et `sort` (`أَعْطِنِي` / `أَعْطِهِ`) avec `قَلَمَكَ`, `كِتَابَكَ`, `دَفْتَرَكَ` et `مِبْرَاتَكَ` (le `ة` devient `ت` devant `كَ`).
 - **Exercice 5 (les verbes)** : `نَادَى يُنَادِي نَادِ`, `دَفَعَ يَدْفَعُ`, `نَفِدَ يَنْفَدُ` (avec la phrase des exemplaires épuisés), `سَلَّمَ` (remettre et saluer), `سَلِمَ يَسْلَمُ` (avec la phrase de la voiture renversée). `سَلَّمَ` « remettre » et `سَلِمَ` ne sont jamais deux choix d'un même exercice (identiques sans harakat).
 - **Exercice 6 (les pluriels)** : `كِيسٌ` → `أَكْيَاسٌ`, `لَوْحَةٌ` → `لَوْحَاتٌ`, `خَرِيطَةٌ` → `خَرَائِطُ` (donnés par le tableau du PDF), `غِلَافٌ` → `غُلُفٌ` et `لِسَانٌ` → `أَلْسِنَةٌ` (déjà enseignés). Pour `يَدٌ` (le PDF ne le donne pas), l'app accepte `أَيْدٍ` et `أَيَادِي` (`أَيَادٍ` à l'indéfini), que les dictionnaires donnent tous les deux.
+- **Voyelle du présent de `نَفِدَ`** : le tableau (page 15) et l'exercice 5 du PDF écrivent `يَنْفُدُ` et `إِنْفُدْ` (damma). L'app écrit **`يَنْفَدُ`** et **`اِنْفَدْ`** (fatha), forme du Coran (16:96, `مَا عِنْدَكُمْ يَنْفَدُ`, présent dans le texte du même chapitre) et du Lisān al-ʿArab (`نَفِدَ يَنْفَدُ نَفَادًا`). À signaler à l'utilisateur.
 - **Impératifs** : le tableau du PDF écrit `إِنْفَدْ` et `إِسْلَمْ` ; l'app écrit **`اِنْفَدْ`** et **`اِسْلَمْ`** (alif de liaison, jamais une hamza).
 - **Noms d'action** : le tableau du PDF donne `إِعْطَاءً`, `نَفَادًا`, `سَلَامَةً`, `إِعْدَادًا`, `تَسْلِيمًا` (avec le tanwin à la fatha) ; l'app les recopie tels quels dans les tableaux.
 - **`قَلَمُ حِبْرٍ`, `قَلَمٌ جَافٌّ`, `قَلَمُ رَصَاصٍ`** : le PDF donne « stylo », « stylo à bille », « crayon de papier » et laisse le pluriel en blanc. L'app traduit `قَلَمُ حِبْرٍ` par « un stylo à encre » (littéralement « un stylo d'encre ») et donne le pluriel de la première partie, comme le texte du livre (`أَقْلَامُ حِبْرٍ`, `أَقْلَامٌ جَافَّةٌ`).
@@ -70,3 +71,14 @@ Outils de la palette : `sort` (indéfini / défini, les sortes de noms définis 
 ## Notions hors programme laissées de côté
 
 La classification de `مَتَى`, de `مَا` interrogatif et de `أَيُّ` (noms d'interrogation) ; les cas du nom appelé annexé (l'accusatif de `يَا رَسُولَ اللَّهِ` n'est cité que comme une remarque) ; les autres sortes de nakira dans le Coran ou chez les grammairiens.
+
+## Corrections faites après la relecture
+
+Trois relecteurs indépendants (arabe et fidélité au PDF, exercices, français et pédagogie), remarques vérifiées une à une. Aucune erreur d'harakat, de cas, de pluriel ni de genre ; le dialogue, le hadith d'Anas, le verset 16:96, le hadith « الْمُسْلِمُ مَنْ سَلِمَ… », les sept sortes et les tableaux sont fidèles au PDF aux écarts notés près. Corrigé :
+
+- **Voyelle du présent** : « une damma sur la 2ᵉ lettre » (`يَدْفَعُ`) et « une fatha à la 2ᵉ lettre » (`يَنْفَدُ`, `يَسْلَمُ`) étaient imprécis : la voyelle porte sur la **2ᵉ lettre de la racine** (`ف`, `ف`, `ل`), pas sur la 2ᵉ lettre du mot.
+- **Généralisations** : « le premier terme ne prend jamais l'article » devient « dans ces annexions… » (l'annexion impropre `الضَّارِبُ الرَّجُلِ` l'admet) ; « un nom propre est défini sans article » devient « sans avoir besoin de l'article » (`الْهِنْدُ`) ; « on ne place pas `يَا` devant `الْ` » devient « en général » (exception : `يَا اللَّهُ`) ; « on ajoute `يٌّ` » devient « on retire l'article et la terminaison, puis on ajoute `◌ِيٌّ` » (nisba) ; `مَا` relatif : « ce que, ce qui » ; `عَلَمٌ` : « en grammaire, un nom propre » ; « la mine d'un crayon ressemble à du plomb » devient « comme en français « mine de plomb » » ; « pluriel d'un nom de chose : en général l'adjectif au féminin singulier ».
+- **Réponses acceptées** : `مَنْ` pour « celui qui » (`practice-2`), `قَلَمُهَا` pour « son stylo » (`practice-3`), `تَحْوِي…` et `اللَّوْحَةُ تَحْوِي…` pour « l'affiche contient » (`practice-1`).
+- **Français** : le hadith « celui qui… » est traduit pareil partout (« Le musulman est celui de la langue et de la main duquel les musulmans sont à l'abri » ; « Tu es avec celui que tu as aimé »).
+- **Explications d'oral ajoutées** (certaines) : `أَعْدَدْتَ` / `أَعْدَدْتُ` (le verbe doublé sépare ses deux `د` devant `تَ` / `تُ`, vu au tome 2) ; `ذُو` (nominatif), `ذَا` (accusatif), `ذِي` (génitif), toujours suivi d'un second terme.
+- **Remarque écartée** : la phrase du chapitre 1 du tome 1 sur `يَا` + `الْ` n'est pas modifiée (déjà publiée ; la précision « en général » est dans ce chapitre).
