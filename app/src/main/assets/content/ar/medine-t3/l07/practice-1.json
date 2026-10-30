@@ -1,0 +1,97 @@
+{
+  "id": "medine-t3.l07.practice-1",
+  "type": "grammar",
+  "title": "Exercice 1 : le texte",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t3.l07.practice-1#1",
+      "type": "tip",
+      "title": "Exercice 1 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre pose trois questions sur le texte : ce qu'Umm Aḥmad demande au marché, ce que demande Aḥmad, et le verset que Hishām veut réciter à l'épicier."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l07.practice-1#2",
+      "type": "question",
+      "prompt": { "fr": "Quels outils Umm Aḥmad demande-t-elle à Hishām ?" },
+      "choices": [
+        { "fr": "Une louche, une poêle, un fer à repasser et des ciseaux" },
+        { "fr": "Une règle, une gomme et un taille-crayon" },
+        { "fr": "Une scie, un marteau et une lime" }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t3.l07.dialogue-1#1" },
+      "explain": "Elle dit : {ar|أُرِيدُ مِغْرَفَةً وَمِقْلَاةً وَمِكْوَاةً وَمِقَصًّا}. Elle ajoute ensuite le blé et les lentilles, qu'elle avait oubliés."
+    },
+    {
+      "id": "medine-t3.l07.practice-1#3",
+      "type": "spot",
+      "instruction": "Touche les trois noms d'outil qu'Aḥmad demande.",
+      "words": ["أُرِيدُ", "مِسْطَرَةً", "وَمِمْحَاةً", "وَمِبْرَاةً."],
+      "answers": [1, 2, 3],
+      "fr": "Je veux une règle, une gomme et un taille-crayon.",
+      "explain": "Aḥmad demande {ar|مِسْطَرَةً} (une règle), {ar|مِمْحَاةً} (une gomme) et {ar|مِبْرَاةً} (un taille-crayon)."
+    },
+    {
+      "id": "medine-t3.l07.practice-1#4",
+      "type": "true_false",
+      "statement": { "fr": "Aḥmad demande une règle, une gomme et une scie." },
+      "answer": false,
+      "explain": "Il demande une règle, une gomme et un **taille-crayon** ({ar|مِبْرَاةٌ}), pas une scie."
+    },
+    {
+      "id": "medine-t3.l07.practice-1#5",
+      "type": "question",
+      "prompt": { "fr": "Quel verset Hishām veut-il réciter à l'épicier, et pourquoi ?" },
+      "choices": [
+        {
+          "fr": "« Ne diminuez pas la mesure et la balance », parce que l'épicier triche sur les poids et les mesures"
+        },
+        { "fr": "« Ne diminuez pas la mesure et la balance », parce que l'épicier vend trop cher" },
+        { "fr": "Un verset sur la prière, parce que l'épicier ne prie pas" }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t3.l07.dialogue-2#1" },
+      "explain": "Hishām dit : {ar|وَأَتْلُو عَلَيْهِ قَوْلَهُ تَعَالَى: وَلَا تَنْقُصُوا الْمِكْيَالَ وَالْمِيزَانَ} (Coran 11:84). Umm Aḥmad a trouvé le fromage et le blé en moins : l'épicier triche."
+    },
+    {
+      "id": "medine-t3.l07.practice-1#6",
+      "type": "true_false",
+      "statement": { "fr": "Umm Aḥmad a oublié de dire qu'elle veut des ciseaux." },
+      "answer": false,
+      "context": { "dialogue": "medine-t3.l07.dialogue-1#1" },
+      "explain": "Les ciseaux ({ar|مِقَصٌّ}) font partie de sa première liste. Ce qu'elle a oublié de mentionner, c'est le blé et les lentilles."
+    },
+    {
+      "id": "medine-t3.l07.practice-1#7",
+      "type": "fill_gap",
+      "sentence": "نَسِيَتْ أُمُّ أَحْمَدَ أَنْ تَذْكُرَ {0} وَالْعَدَسَ.",
+      "fr": "Umm Aḥmad a oublié de mentionner le blé et les lentilles.",
+      "gaps": [ { "answers": ["الْقَمْحَ"] } ],
+      "options": ["الْقَمْحَ", "الْمِيزَانَ", "الْجُبْنَ"],
+      "explain": "Elle dit : {ar|نَسِيتُ أَنْ أَذْكُرَ الْقَمْحَ وَالْعَدَسَ}. Le fromage, elle l'a déjà acheté chez l'épicier."
+    },
+    {
+      "id": "medine-t3.l07.practice-1#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَاذَا طَلَبَ أَحْمَدُ؟",
+      "answers": [
+        "طَلَبَ أَحْمَدُ مِسْطَرَةً وَمِمْحَاةً وَمِبْرَاةً.",
+        "أَرَادَ أَحْمَدُ مِسْطَرَةً وَمِمْحَاةً وَمِبْرَاةً.",
+        "أَحْمَدُ طَلَبَ مِسْطَرَةً وَمِمْحَاةً وَمِبْرَاةً.",
+        "أَحْمَدُ أَرَادَ مِسْطَرَةً وَمِمْحَاةً وَمِبْرَاةً.",
+        "مِسْطَرَةً وَمِمْحَاةً وَمِبْرَاةً.",
+        "أُرِيدُ مِسْطَرَةً وَمِمْحَاةً وَمِبْرَاةً."
+      ],
+      "fr": "Aḥmad a demandé une règle, une gomme et un taille-crayon.",
+      "instruction": "Réponds à la question du livre : « Qu'a demandé Aḥmad ? »",
+      "explain": "{ar|مَاذَا} (« quoi ? ») : on répond avec {ar|طَلَبَ} ou {ar|أَرَادَ}, puis les trois noms d'outil à l'accusatif indéfini."
+    }
+  ]
+}

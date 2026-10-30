@@ -1,0 +1,66 @@
+{
+  "id": "medine-t3.l07.vocab-3",
+  "type": "vocabulary",
+  "title": "Dans la cuisine",
+  "icon": "pot",
+  "screens": [
+    { "id": "medine-t3.l07.vocab-3#1", "type": "present", "item": "w:mighrafa" },
+    { "id": "medine-t3.l07.vocab-3#2", "type": "present", "item": "w:miqlat" },
+    { "id": "medine-t3.l07.vocab-3#3", "type": "present", "item": "w:miqass" },
+    {
+      "id": "medine-t3.l07.vocab-3#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:mighrafa",
+      "distractors": ["w:miqlat", "w:miqass"]
+    },
+    {
+      "id": "medine-t3.l07.vocab-3#5",
+      "type": "tip",
+      "title": "Des outils et leur verbe",
+      "blocks": [
+        { "type": "paragraph", "text": "Ces trois noms d'outil viennent de verbes que tu viens de voir :" },
+        {
+          "type": "table",
+          "header": ["Outil", "Verbe", "Ce par quoi on…"],
+          "rows": [
+            ["{ar|مِغْرَفَةٌ}", "{ar|غَرَفَ}", "puise"],
+            ["{ar|مِقْلَاةٌ}", "{ar|قَلَى}", "fait frire"],
+            ["{ar|مِقَصٌّ}", "{ar|قَصَّ}", "coupe"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l07.vocab-3#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:mighrafa", "w:miqlat", "w:miqass", "w:milaqa", "w:miknasa"]
+    },
+    {
+      "id": "medine-t3.l07.vocab-3#7",
+      "type": "fill_gap",
+      "sentence": "قَصَّ الْوَلَدُ الْوَرَقَةَ بِ{0}.",
+      "fr": "Le garçon a coupé la feuille avec les ciseaux.",
+      "gaps": [ { "answers": ["الْمِقَصِّ"] } ],
+      "options": ["الْمِقَصِّ", "الْمِغْرَفَةِ", "الْمِقْلَاةِ"],
+      "explain": "On coupe avec des ciseaux ({ar|مِقَصٌّ}, de {ar|قَصَّ}). Après {ar|بِ}, le génitif : {ar|الْمِقَصِّ}."
+    },
+    {
+      "id": "medine-t3.l07.vocab-3#8",
+      "type": "true_false",
+      "statement": { "fr": "{ar|مِغْرَفَةٌ} veut dire « une poêle »." },
+      "answer": false,
+      "explain": "{ar|مِغْرَفَةٌ} est une louche. Une poêle se dit {ar|مِقْلَاةٌ}."
+    },
+    {
+      "id": "medine-t3.l07.vocab-3#9",
+      "type": "order",
+      "fr": "La poêle est dans la cuisine.",
+      "answers": [["الْمِقْلَاةُ", "فِي", "الْمَطْبَخِ"]],
+      "explain": "Une phrase sans verbe : le sujet {ar|الْمِقْلَاةُ}, puis {ar|فِي الْمَطْبَخِ}."
+    },
+    { "id": "medine-t3.l07.vocab-3#10", "type": "build", "item": "w:miqlat", "extra": ["و"] },
+    { "id": "medine-t3.l07.vocab-3#11", "type": "typing", "ask": "fr", "item": "w:mighrafa" }
+  ]
+}

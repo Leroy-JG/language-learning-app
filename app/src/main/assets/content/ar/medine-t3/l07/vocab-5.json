@@ -1,0 +1,67 @@
+{
+  "id": "medine-t3.l07.vocab-5",
+  "type": "vocabulary",
+  "title": "Au marché",
+  "icon": "shop",
+  "screens": [
+    { "id": "medine-t3.l07.vocab-5#1", "type": "present", "item": "w:tiraz" },
+    { "id": "medine-t3.l07.vocab-5#2", "type": "present", "item": "w:hadith-2" },
+    { "id": "medine-t3.l07.vocab-5#3", "type": "present", "item": "w:ajwad" },
+    {
+      "id": "medine-t3.l07.vocab-5#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:ajwad",
+      "distractors": ["w:tiraz", "w:hadith-2"]
+    },
+    { "id": "medine-t3.l07.vocab-5#5", "type": "present", "item": "w:talab" },
+    { "id": "medine-t3.l07.vocab-5#6", "type": "present", "item": "w:qamh" },
+    { "id": "medine-t3.l07.vocab-5#7", "type": "present", "item": "w:burr" },
+    {
+      "id": "medine-t3.l07.vocab-5#8",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:tiraz", "w:hadith-2", "w:ajwad", "w:talab", "w:qamh"]
+    },
+    {
+      "id": "medine-t3.l07.vocab-5#9",
+      "type": "tip",
+      "title": "Deux mots pour le blé",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "{ar|قَمْحٌ} et {ar|بُرٌّ} veulent dire tous les deux « du blé » : ce sont des synonymes. Le livre emploie les deux."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "{ar|حَدِيثٌ} peut aussi dire « un hadith ». Quand il décrit un nom (une voiture, un modèle), il veut dire « récent » : c'est la phrase qui donne le sens."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l07.vocab-5#10",
+      "type": "true_false",
+      "statement": { "fr": "{ar|قَمْحٌ} et {ar|بُرٌّ} veulent dire la même chose." },
+      "answer": true,
+      "explain": "Ce sont deux mots pour « du blé »."
+    },
+    {
+      "id": "medine-t3.l07.vocab-5#11",
+      "type": "fill_gap",
+      "sentence": "هٰذَا الْقَمْحُ {0} مِنْ ذٰلِكَ.",
+      "fr": "Ce blé est de meilleure qualité que celui-là.",
+      "gaps": [ { "answers": ["أَجْوَدُ"] } ],
+      "options": ["أَجْوَدُ", "طِرَازٌ", "طَلَبٌ"],
+      "explain": "{ar|أَجْوَدُ مِنْ} : « de meilleure qualité que »."
+    },
+    {
+      "id": "medine-t3.l07.vocab-5#12",
+      "type": "order",
+      "fr": "Ceci est un nouveau modèle.",
+      "answers": [["هٰذَا", "طِرَازٌ", "جَدِيدٌ"]],
+      "explain": "{ar|هٰذَا} (« ceci »), le nom {ar|طِرَازٌ} (masculin), puis l'adjectif {ar|جَدِيدٌ}."
+    },
+    { "id": "medine-t3.l07.vocab-5#13", "type": "typing", "ask": "fr", "item": "w:ajwad" }
+  ]
+}

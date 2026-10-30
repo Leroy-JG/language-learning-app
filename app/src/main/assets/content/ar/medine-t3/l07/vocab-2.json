@@ -1,0 +1,81 @@
+{
+  "id": "medine-t3.l07.vocab-2",
+  "type": "vocabulary",
+  "title": "Des verbes (2)",
+  "icon": "pen",
+  "screens": [
+    { "id": "medine-t3.l07.vocab-2#1", "type": "present", "item": "w:qassa" },
+    { "id": "medine-t3.l07.vocab-2#2", "type": "present", "item": "w:hakka" },
+    { "id": "medine-t3.l07.vocab-2#3", "type": "present", "item": "w:laqa" },
+    {
+      "id": "medine-t3.l07.vocab-2#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:qassa",
+      "distractors": ["w:hakka", "w:laqa"]
+    },
+    { "id": "medine-t3.l07.vocab-2#5", "type": "present", "item": "w:satara" },
+    { "id": "medine-t3.l07.vocab-2#6", "type": "present", "item": "w:asara" },
+    { "id": "medine-t3.l07.vocab-2#7", "type": "present", "item": "w:gharafa" },
+    {
+      "id": "medine-t3.l07.vocab-2#8",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:qassa", "w:hakka", "w:laqa", "w:satara", "w:asara"]
+    },
+    { "id": "medine-t3.l07.vocab-2#9", "type": "present", "item": "w:baraa" },
+    { "id": "medine-t3.l07.vocab-2#10", "type": "present", "item": "w:naqasa" },
+    {
+      "id": "medine-t3.l07.vocab-2#11",
+      "type": "tip",
+      "title": "Le présent de ces verbes",
+      "blocks": [
+        { "type": "paragraph", "text": "Encore des verbes des exercices du livre, avec leur présent :" },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent"],
+          "rows": [
+            ["{ar|قَصَّ}", "{ar|يَقُصُّ}"],
+            ["{ar|حَكَّ}", "{ar|يَحُكُّ}"],
+            ["{ar|لَعِقَ}", "{ar|يَلْعَقُ}"],
+            ["{ar|سَطَرَ}", "{ar|يَسْطُرُ}"],
+            ["{ar|عَصَرَ}", "{ar|يَعْصِرُ}"],
+            ["{ar|غَرَفَ}", "{ar|يَغْرِفُ}"],
+            ["{ar|بَرَى}", "{ar|يَبْرِي}"],
+            ["{ar|نَقَصَ}", "{ar|يَنْقُصُ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|قَصَّ} et {ar|حَكَّ} sont des verbes doublés (les deux dernières lettres sont identiques) ; {ar|بَرَى} est un verbe à finale défectueuse."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l07.vocab-2#12",
+      "type": "fill_gap",
+      "sentence": "{0} الْوَلَدُ الْمَاءَ.",
+      "fr": "Le garçon a puisé de l'eau.",
+      "gaps": [ { "answers": ["غَرَفَ"] } ],
+      "options": ["غَرَفَ", "قَصَّ", "حَكَّ"],
+      "explain": "{ar|غَرَفَ} : « puiser » (de l'eau, avec la main ou une louche). {ar|قَصَّ} veut dire « couper » et {ar|حَكَّ} « gratter »."
+    },
+    {
+      "id": "medine-t3.l07.vocab-2#13",
+      "type": "order",
+      "fr": "L'étudiant a taillé le crayon.",
+      "answers": [["بَرَى", "الطَّالِبُ", "الْقَلَمَ"], ["الطَّالِبُ", "بَرَى", "الْقَلَمَ"]],
+      "explain": "{ar|بَرَى} (« tailler »), le sujet {ar|الطَّالِبُ}, puis {ar|الْقَلَمَ} à l'accusatif."
+    },
+    {
+      "id": "medine-t3.l07.vocab-2#14",
+      "type": "true_false",
+      "statement": { "fr": "{ar|نَقَصَ} veut dire « il a augmenté »." },
+      "answer": false,
+      "explain": "{ar|نَقَصَ} veut dire « il a diminué »."
+    },
+    { "id": "medine-t3.l07.vocab-2#15", "type": "build", "item": "w:naqasa", "extra": ["ع"] },
+    { "id": "medine-t3.l07.vocab-2#16", "type": "typing", "ask": "fr", "item": "w:gharafa" }
+  ]
+}

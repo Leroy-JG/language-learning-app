@@ -1,0 +1,162 @@
+{
+  "id": "medine-t3.l07.practice-7",
+  "type": "grammar",
+  "title": "Exercices 7 et 8",
+  "icon": "books",
+  "screens": [
+    {
+      "id": "medine-t3.l07.practice-7#1",
+      "type": "tip",
+      "title": "Exercice 7 du livre : les noms d'outil de la leçon",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre demande de retrouver les noms d'outil de la leçon, leur modèle et le verbe dont ils viennent. Voici le tableau :"
+        },
+        {
+          "type": "table",
+          "header": ["Nom d'outil", "Modèle", "Verbe"],
+          "rows": [
+            ["{ar|مِفْتَاحٌ}", "{ar|مِفْعَالٌ}", "{ar|فَتَحَ}"],
+            ["{ar|مِكْيَالٌ}", "{ar|مِفْعَالٌ}", "{ar|كَالَ}"],
+            ["{ar|مِيزَانٌ}", "{ar|مِفْعَالٌ}", "{ar|وَزَنَ}"],
+            ["{ar|مِغْرَفَةٌ}", "{ar|مِفْعَلَةٌ}", "{ar|غَرَفَ}"],
+            ["{ar|مِقْلَاةٌ}", "{ar|مِفْعَلَةٌ}", "{ar|قَلَى}"],
+            ["{ar|مِكْوَاةٌ}", "{ar|مِفْعَلَةٌ}", "{ar|كَوَى}"],
+            ["{ar|مِسْطَرَةٌ}", "{ar|مِفْعَلَةٌ}", "{ar|سَطَرَ}"],
+            ["{ar|مِمْحَاةٌ}", "{ar|مِفْعَلَةٌ}", "{ar|مَحَا}"],
+            ["{ar|مِبْرَاةٌ}", "{ar|مِفْعَلَةٌ}", "{ar|بَرَى}"],
+            ["{ar|مِقَصٌّ}", "{ar|مِفْعَلٌ}", "{ar|قَصَّ}"],
+            ["{ar|مِصْعَدٌ}", "{ar|مِفْعَلٌ}", "{ar|صَعِدَ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur donne aussi {ar|مِسْوَاكٌ} ({ar|مِفْعَالٌ}, de {ar|سَاكَ}) dans sa définition."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l07.practice-7#2",
+      "type": "question",
+      "prompt": { "fr": "De quel verbe vient {ar|مِبْرَاةٌ} ?" },
+      "choices": [ { "ar": "بَرَى" }, { "ar": "بَرَدَ" }, { "ar": "قَصَّ" } ],
+      "answer": 0,
+      "explain": "{ar|مِبْرَاةٌ} (un taille-crayon) vient de {ar|بَرَى} (« tailler »). {ar|بَرَدَ} donne {ar|مِبْرَدٌ} (une lime)."
+    },
+    {
+      "id": "medine-t3.l07.practice-7#3",
+      "type": "sort",
+      "categories": [ { "ar": "مِفْعَلٌ" }, { "ar": "مِفْعَالٌ" }, { "ar": "مِفْعَلَةٌ" } ],
+      "cards": [
+        { "ar": "مِيزَانٌ", "category": 1 },
+        { "ar": "مِقَصٌّ", "category": 0 },
+        { "ar": "مِبْرَاةٌ", "category": 2 },
+        { "ar": "مِصْعَدٌ", "category": 0 },
+        { "ar": "مِكْيَالٌ", "category": 1 },
+        { "ar": "مِمْحَاةٌ", "category": 2 },
+        { "ar": "مِفْتَاحٌ", "category": 1 },
+        { "ar": "مِغْرَفَةٌ", "category": 2 }
+      ],
+      "instruction": "Range chaque nom d'outil selon son modèle.",
+      "explain": "Alif long : {ar|مِيزَانٌ}, {ar|مِكْيَالٌ}, {ar|مِفْتَاحٌ}. Rien d'ajouté : {ar|مِقَصٌّ}, {ar|مِصْعَدٌ}. Finale en {ar|ة} : {ar|مِبْرَاةٌ}, {ar|مِمْحَاةٌ}, {ar|مِغْرَفَةٌ}."
+    },
+    {
+      "id": "medine-t3.l07.practice-7#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَحَا يَمْحُو",
+      "answers": ["مِمْحَاةٌ"],
+      "fr": "une gomme",
+      "instruction": "Écris le nom d'outil de ce verbe, sur le modèle {ar|مِفْعَلَةٌ}.",
+      "explain": "Verbe à finale défectueuse : le nom d'outil finit par {ar|اةٌ} : {ar|مِمْحَاةٌ}."
+    },
+    {
+      "id": "medine-t3.l07.practice-7#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "كَوَى يَكْوِي",
+      "answers": ["مِكْوَاةٌ"],
+      "fr": "un fer à repasser",
+      "instruction": "Écris le nom d'outil de ce verbe, sur le modèle {ar|مِفْعَلَةٌ}.",
+      "explain": "{ar|مِكْوَاةٌ} : ce par quoi on repasse, avec la fin en {ar|اةٌ}."
+    },
+    {
+      "id": "medine-t3.l07.practice-7#6",
+      "type": "tip",
+      "title": "Exercice 8 du livre : de quelle famille est ce mot ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne des groupes de mots formés du même verbe et demande la nature de chacun. Voici les mots, avec leur sens :"
+        },
+        {
+          "type": "table",
+          "header": ["Mot", "Nature", "Sens"],
+          "rows": [
+            ["{ar|مَرْئِيٌّ}", "participe passif de {ar|رَأَى}", "ce qui est vu"],
+            ["{ar|مَرْأًى}", "nom de lieu de {ar|رَأَى}", "le lieu d'où l'on voit"],
+            ["{ar|مِرْآةٌ}", "nom d'outil de {ar|رَأَى}", "ce par quoi on voit : un miroir"],
+            ["{ar|مَكِيلٌ}", "participe passif de {ar|كَالَ}", "ce qui est mesuré"],
+            ["{ar|مِكْيَالٌ}", "nom d'outil de {ar|كَالَ}", "ce par quoi on mesure"],
+            ["{ar|فَاتِحٌ}", "participe actif de {ar|فَتَحَ}", "celui qui ouvre"],
+            ["{ar|مَوْلِدٌ}", "nom de lieu ou de temps de {ar|وَلَدَ}", "le lieu ou le moment de la naissance"],
+            ["{ar|مَوْلُودٌ}", "participe passif de {ar|وَلَدَ}", "celui qui est né"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l07.practice-7#7",
+      "type": "sort",
+      "categories": [ { "fr": "un nom d'outil" }, { "fr": "un nom de lieu ou de temps" }, { "fr": "un participe passif" } ],
+      "cards": [
+        { "ar": "مِرْآةٌ", "category": 0 },
+        { "ar": "مَرْأًى", "category": 1 },
+        { "ar": "مَرْئِيٌّ", "category": 2 },
+        { "ar": "مِكْيَالٌ", "category": 0 },
+        { "ar": "مَكِيلٌ", "category": 2 },
+        { "ar": "مَوْلِدٌ", "category": 1 },
+        { "ar": "مَوْلُودٌ", "category": 2 },
+        { "ar": "مِفْتَاحٌ", "category": 0 }
+      ],
+      "instruction": "Range chaque mot selon sa famille.",
+      "explain": "Le nom d'outil commence par {ar|مِ}. Le nom de lieu ou de temps est en {ar|مَفْعَلٌ} ou {ar|مَفْعِلٌ}. Le participe passif est de la forme {ar|مَفْعُولٌ} ; avec un verbe creux ou à finale défectueuse, la forme change un peu ({ar|مَكِيلٌ}, {ar|مَرْئِيٌّ})."
+    },
+    {
+      "id": "medine-t3.l07.practice-7#8",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la nature de {ar|فَاتِحٌ} ?" },
+      "choices": [ { "fr": "Un participe actif" }, { "fr": "Un nom d'outil" }, { "fr": "Un participe passif" } ],
+      "answer": 0,
+      "explain": "{ar|فَاتِحٌ} est de la forme {ar|فَاعِلٌ} : celui qui ouvre. L'outil est {ar|مِفْتَاحٌ}, et ce qui est ouvert {ar|مَفْتُوحٌ}."
+    },
+    {
+      "id": "medine-t3.l07.practice-7#9",
+      "type": "spot",
+      "instruction": "Touche le nom d'outil.",
+      "words": ["الْبَابُ", "مَفْتُوحٌ", "وَالْمِفْتَاحُ", "عَلَى", "الطَّاوِلَةِ."],
+      "answers": [2],
+      "fr": "La porte est ouverte et la clé est sur la table.",
+      "explain": "{ar|مَفْتُوحٌ} est un participe passif (ce qui est ouvert). {ar|الْمِفْتَاحُ} est le nom d'outil."
+    },
+    {
+      "id": "medine-t3.l07.practice-7#10",
+      "type": "fill_gap",
+      "sentence": "الْبَابُ {0}.",
+      "fr": "La porte est ouverte.",
+      "gaps": [ { "answers": ["مَفْتُوحٌ"] } ],
+      "options": ["مَفْتُوحٌ", "مِفْتَاحٌ", "فَاتِحٌ"],
+      "explain": "« Ouvert » se dit avec le participe passif : {ar|مَفْتُوحٌ}. {ar|مِفْتَاحٌ} est la clé, {ar|فَاتِحٌ} celui qui ouvre."
+    },
+    {
+      "id": "medine-t3.l07.practice-7#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ceci est un taille-crayon.",
+      "answers": ["هٰذِهِ مِبْرَاةٌ."],
+      "explain": "{ar|مِبْرَاةٌ} est féminin : on dit {ar|هٰذِهِ}."
+    }
+  ]
+}

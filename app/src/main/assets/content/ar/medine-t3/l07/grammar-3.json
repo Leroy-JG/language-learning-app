@@ -1,0 +1,179 @@
+{
+  "id": "medine-t3.l07.grammar-3",
+  "type": "grammar",
+  "title": "Quand le verbe est spécial",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l07.grammar-3#1",
+      "type": "tip",
+      "title": "Le {ar|و} devient {ar|ي}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans l'exercice 3, le livre donne {ar|وَزَنَ يَزِنُ} (« peser ») et note l'**origine** du nom d'outil : {ar|أَصْلُهُ مِوْزَانٌ}."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "مِوْزَانٌ", "fr": "la forme d'origine" },
+              "to": { "ar": "مِيزَانٌ", "fr": "une balance" },
+              "label": "le {ar|و} devient {ar|ي}"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Un {ar|و} sans voyelle placé après une kasra devient {ar|ي}. Au pluriel, la kasra disparaît et le {ar|و} revient : {ar|مَوَازِينُ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l07.grammar-3#2",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|مِيزَانٌ} s'écrit-il avec un {ar|ي} ?" },
+      "choices": [
+        { "fr": "Le {ar|و} d'origine ({ar|مِوْزَانٌ}) est devenu {ar|ي} après la kasra" },
+        { "fr": "Parce que le verbe {ar|وَزَنَ} est un verbe creux" },
+        { "fr": "Parce que le modèle {ar|مِفْعَالٌ} ajoute toujours un {ar|ي}" }
+      ],
+      "answer": 0,
+      "explain": "{ar|وَزَنَ} commence par un {ar|و} (c'est un verbe {ar|مِثَالٌ}, pas un verbe creux). Après la kasra du {ar|مِ}, ce {ar|و} sans voyelle devient {ar|ي}."
+    },
+    {
+      "id": "medine-t3.l07.grammar-3#3",
+      "type": "tip",
+      "title": "Les verbes à finale défectueuse",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand la dernière lettre du verbe est une lettre faible ({ar|و} ou {ar|ي}), le nom d'outil en {ar|مِفْعَلَةٌ} se termine par {ar|اةٌ}. Le livre donne l'origine de {ar|مِقْلَاةٌ} :"
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "مِقْلَيَةٌ", "fr": "la forme d'origine" },
+              "to": { "ar": "مِقْلَاةٌ", "fr": "une poêle" },
+              "label": "le {ar|ي} après une fatha devient un alif"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "Nom d'outil"],
+          "rows": [
+            ["{ar|قَلَى}", "{ar|مِقْلَاةٌ}"],
+            ["{ar|بَرَى}", "{ar|مِبْرَاةٌ}"],
+            ["{ar|مَحَا}", "{ar|مِمْحَاةٌ}"],
+            ["{ar|كَوَى}", "{ar|مِكْوَاةٌ}"],
+            ["{ar|رَقِيَ}", "{ar|مِرْقَاةٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans ces exemples, la dernière lettre faible du verbe devient un alif devant le {ar|ة}. Au pluriel, le {ar|ي} final tombe et un tanwin le remplace : {ar|مَقَالٍ}, {ar|مَبَارٍ}, {ar|مَمَاحٍ}, {ar|مَكَاوٍ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l07.grammar-3#4",
+      "type": "tip",
+      "title": "Les verbes doublés",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand les deux dernières lettres du verbe sont identiques, elles se fondent en une seule avec une shadda, comme pour les verbes doublés du tome 2."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "مِقْصَصٌ", "fr": "la forme d'origine" },
+              "to": { "ar": "مِقَصٌّ", "fr": "des ciseaux" },
+              "label": "les deux {ar|ص} se fondent"
+            },
+            {
+              "from": { "ar": "مِحْكَكٌ", "fr": "la forme d'origine" },
+              "to": { "ar": "مِحَكٌّ", "fr": "une pierre de touche" },
+              "label": "les deux {ar|ك} se fondent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l07.grammar-3#5",
+      "type": "spot",
+      "instruction": "Touche les noms d'outil.",
+      "words": ["عِنْدَ", "الْبَقَّالِ", "مِيزَانٌ", "وَمِكْيَالٌ."],
+      "answers": [2, 3],
+      "fr": "Chez l'épicier, il y a une balance et une mesure.",
+      "explain": "{ar|مِيزَانٌ} (de {ar|وَزَنَ}) et {ar|مِكْيَالٌ} (de {ar|كَالَ}) sont des noms d'outil."
+    },
+    {
+      "id": "medine-t3.l07.grammar-3#6",
+      "type": "tip",
+      "title": "Les verbes creux",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour un verbe creux, la lettre cachée du milieu reste dans le nom d'outil. Pour la retrouver, regarde le présent, comme pour les participes du verbe creux :"
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "Présent", "Nom d'outil"],
+          "rows": [
+            ["{ar|قَاسَ}", "{ar|يَقِيسُ}", "{ar|مِقْيَاسٌ}"],
+            ["{ar|كَالَ}", "{ar|يَكِيلُ}", "{ar|مِكْيَالٌ}"],
+            ["{ar|قَادَ}", "{ar|يَقُودُ}", "{ar|مِقْوَدٌ}"],
+            ["{ar|سَاكَ}", "{ar|يَسُوكُ}", "{ar|مِسْوَاكٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "culture",
+          "text": "{ar|مِسْوَاكٌ} est l'un des exemples du professeur : c'est le bâtonnet que l'on utilise pour se nettoyer les dents ({ar|سَاكَ} : « se nettoyer les dents avec ce bâtonnet »)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l07.grammar-3#7",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|مِكْيَالٌ}, quelle lettre se trouve à la place de l'alif de {ar|كَالَ} ?" },
+      "choices": [ { "fr": "Un {ar|ي}, comme dans {ar|يَكِيلُ}" }, { "fr": "Un {ar|و}" }, { "fr": "Une hamza" } ],
+      "answer": 0,
+      "explain": "Le présent {ar|يَكِيلُ} montre la lettre cachée : un {ar|ي}. Elle reste dans le nom : {ar|مِكْيَالٌ}."
+    },
+    {
+      "id": "medine-t3.l07.grammar-3#8",
+      "type": "sort",
+      "categories": [ { "fr": "un verbe doublé" }, { "fr": "un verbe creux" }, { "fr": "un verbe à finale défectueuse" } ],
+      "cards": [
+        { "ar": "مِقَصٌّ", "category": 0 },
+        { "ar": "مِحَكٌّ", "category": 0 },
+        { "ar": "مِقْيَاسٌ", "category": 1 },
+        { "ar": "مِكْيَالٌ", "category": 1 },
+        { "ar": "مِقْلَاةٌ", "category": 2 },
+        { "ar": "مِمْحَاةٌ", "category": 2 },
+        { "ar": "مِبْرَاةٌ", "category": 2 },
+        { "ar": "مِقْوَدٌ", "category": 1 }
+      ],
+      "instruction": "Range chaque nom d'outil selon le type de verbe dont il vient.",
+      "explain": "{ar|مِقَصٌّ} et {ar|مِحَكٌّ} ont une shadda (verbes doublés). {ar|مِقْيَاسٌ}, {ar|مِكْيَالٌ} et {ar|مِقْوَدٌ} gardent la lettre cachée {ar|ي} ou {ar|و} (verbes creux). {ar|مِقْلَاةٌ}, {ar|مِمْحَاةٌ} et {ar|مِبْرَاةٌ} finissent par {ar|اةٌ} (verbes à finale défectueuse)."
+    },
+    {
+      "id": "medine-t3.l07.grammar-3#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "بَرَى يَبْرِي",
+      "answers": ["مِبْرَاةٌ"],
+      "fr": "un taille-crayon",
+      "instruction": "Écris le nom d'outil de ce verbe, sur le modèle {ar|مِفْعَلَةٌ}.",
+      "explain": "{ar|بَرَى} finit par une lettre faible : le nom d'outil en {ar|مِفْعَلَةٌ} finit par {ar|اةٌ} : {ar|مِبْرَاةٌ}."
+    }
+  ]
+}

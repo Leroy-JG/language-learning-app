@@ -1,0 +1,75 @@
+{
+  "id": "medine-t3.l07.vocab-6",
+  "type": "vocabulary",
+  "title": "À l'école et à l'ascenseur",
+  "icon": "school",
+  "screens": [
+    { "id": "medine-t3.l07.vocab-6#1", "type": "present", "item": "w:mibrat" },
+    { "id": "medine-t3.l07.vocab-6#2", "type": "present", "item": "w:mimhat" },
+    { "id": "medine-t3.l07.vocab-6#3", "type": "present", "item": "w:misad" },
+    {
+      "id": "medine-t3.l07.vocab-6#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:mimhat",
+      "distractors": ["w:mibrat", "w:mistara"]
+    },
+    { "id": "medine-t3.l07.vocab-6#5", "type": "present", "item": "p:lada-bab-misad" },
+    {
+      "id": "medine-t3.l07.vocab-6#6",
+      "type": "tip",
+      "title": "Des outils d'écolier",
+      "blocks": [
+        { "type": "paragraph", "text": "Ces outils viennent de verbes que tu connais :" },
+        {
+          "type": "table",
+          "header": ["Outil", "Verbe", "Ce par quoi on…"],
+          "rows": [
+            ["{ar|مِسْطَرَةٌ}", "{ar|سَطَرَ}", "trace des lignes"],
+            ["{ar|مِمْحَاةٌ}", "{ar|مَحَا}", "efface"],
+            ["{ar|مِبْرَاةٌ}", "{ar|بَرَى}", "taille"],
+            ["{ar|مِصْعَدٌ}", "{ar|صَعِدَ}", "monte"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l07.vocab-6#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:mibrat", "w:mimhat", "w:misad", "w:mistara", "p:lada-bab-misad"]
+    },
+    {
+      "id": "medine-t3.l07.vocab-6#8",
+      "type": "true_false",
+      "statement": { "fr": "{ar|مِمْحَاةٌ} veut dire « un taille-crayon »." },
+      "answer": false,
+      "explain": "{ar|مِمْحَاةٌ} est une gomme (ce par quoi on efface). Le taille-crayon est {ar|مِبْرَاةٌ}."
+    },
+    {
+      "id": "medine-t3.l07.vocab-6#9",
+      "type": "order",
+      "fr": "L'étudiant a acheté une gomme.",
+      "answers": [["اِشْتَرَى", "الطَّالِبُ", "مِمْحَاةً"], ["الطَّالِبُ", "اِشْتَرَى", "مِمْحَاةً"]],
+      "explain": "{ar|اِشْتَرَى} (« il a acheté »), le sujet {ar|الطَّالِبُ}, puis {ar|مِمْحَاةً} à l'accusatif (indéfini)."
+    },
+    {
+      "id": "medine-t3.l07.vocab-6#10",
+      "type": "fill_gap",
+      "sentence": "أَبْرِي الْقَلَمَ بِ{0}.",
+      "fr": "Je taille le crayon avec le taille-crayon.",
+      "gaps": [ { "answers": ["الْمِبْرَاةِ"] } ],
+      "options": ["الْمِبْرَاةِ", "الْمِمْحَاةِ", "الْمِسْطَرَةِ"],
+      "explain": "{ar|أَبْرِي} : « je taille » ({ar|بَرَى}). L'outil est {ar|الْمِبْرَاةِ}, au génitif après {ar|بِ}."
+    },
+    { "id": "medine-t3.l07.vocab-6#11", "type": "build", "item": "w:mimhat", "extra": ["ك"] },
+    {
+      "id": "medine-t3.l07.vocab-6#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je suis à côté de la porte de l'ascenseur.",
+      "answers": ["أَنَا لَدَى بَابِ الْمِصْعَدِ.", "لَدَى بَابِ الْمِصْعَدِ."],
+      "explain": "{ar|أَنَا} (« je »), {ar|لَدَى} (« auprès de »), puis {ar|بَابِ} et {ar|الْمِصْعَدِ} au génitif."
+    }
+  ]
+}

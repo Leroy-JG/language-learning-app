@@ -1,0 +1,77 @@
+{
+  "id": "medine-t3.l07.vocab-4",
+  "type": "vocabulary",
+  "title": "Peser et mesurer",
+  "icon": "shop",
+  "screens": [
+    { "id": "medine-t3.l07.vocab-4#1", "type": "present", "item": "w:mizan" },
+    { "id": "medine-t3.l07.vocab-4#2", "type": "present", "item": "w:mikyal" },
+    {
+      "id": "medine-t3.l07.vocab-4#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:mizan",
+      "distractors": ["w:mikyal", "w:miqass"]
+    },
+    { "id": "medine-t3.l07.vocab-4#4", "type": "present", "item": "w:mutaffif" },
+    { "id": "medine-t3.l07.vocab-4#5", "type": "present", "item": "w:wayl" },
+    { "id": "medine-t3.l07.vocab-4#6", "type": "present", "item": "w:naqis-2" },
+    {
+      "id": "medine-t3.l07.vocab-4#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:mizan", "w:mikyal", "w:mutaffif", "w:wayl", "w:naqis-2"]
+    },
+    {
+      "id": "medine-t3.l07.vocab-4#8",
+      "type": "tip",
+      "title": "Deux versets du Coran",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Deux versets parlent de la balance et de la mesure. Tu les retrouveras dans le texte du livre :"
+        },
+        {
+          "type": "example",
+          "ar": "وَيْلٌ لِلْمُطَفِّفِينَ",
+          "fr": "Malheur à ceux qui trichent sur la mesure ! (Coran 83:1)"
+        },
+        {
+          "type": "example",
+          "ar": "وَلَا تَنْقُصُوا الْمِكْيَالَ وَالْمِيزَانَ",
+          "fr": "Ne diminuez pas la mesure et la balance. (Coran 11:84)"
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans le deuxième verset, {ar|لَا} suivi du présent exprime l'interdiction : « ne… pas »."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l07.vocab-4#9",
+      "type": "fill_gap",
+      "sentence": "هٰذَا الْبَقَّالُ {0}.",
+      "fr": "Cet épicier triche sur les mesures.",
+      "gaps": [ { "answers": ["مُطَفِّفٌ"] } ],
+      "options": ["مُطَفِّفٌ", "مِيزَانٌ", "مِكْيَالٌ"],
+      "explain": "{ar|مُطَفِّفٌ} est celui qui triche sur la mesure. {ar|مِيزَانٌ} et {ar|مِكْيَالٌ} sont des outils, pas des personnes."
+    },
+    {
+      "id": "medine-t3.l07.vocab-4#10",
+      "type": "true_false",
+      "statement": { "fr": "{ar|وَيْلٌ} veut dire « un bonheur »." },
+      "answer": false,
+      "explain": "{ar|وَيْلٌ} est un malheur : « malheur à… » se dit {ar|وَيْلٌ} suivi de {ar|لِ} et d'un nom."
+    },
+    {
+      "id": "medine-t3.l07.vocab-4#11",
+      "type": "order",
+      "fr": "Le livre est incomplet.",
+      "answers": [["الْكِتَابُ", "نَاقِصٌ"]],
+      "explain": "Le sujet {ar|الْكِتَابُ}, puis le prédicat {ar|نَاقِصٌ}."
+    },
+    { "id": "medine-t3.l07.vocab-4#12", "type": "build", "item": "w:mikyal", "extra": ["ن"] },
+    { "id": "medine-t3.l07.vocab-4#13", "type": "typing", "ask": "fr", "item": "w:mizan" }
+  ]
+}

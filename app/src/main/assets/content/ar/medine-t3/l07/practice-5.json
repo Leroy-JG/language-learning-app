@@ -1,0 +1,147 @@
+{
+  "id": "medine-t3.l07.practice-5",
+  "type": "grammar",
+  "title": "Exercice 5 : le modèle mifʿala",
+  "icon": "key",
+  "screens": [
+    {
+      "id": "medine-t3.l07.practice-5#1",
+      "type": "tip",
+      "title": "Exercice 5 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dernier modèle : **{ar|مِفْعَلَةٌ}** : {ar|مِ}, la 1ʳᵉ lettre sans voyelle, la 2ᵉ avec une fatha, la 3ᵉ avec une fatha, puis {ar|ة}."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "قَلَى يَقْلِي", "fr": "il a frit" },
+              "to": { "ar": "مِقْلَاةٌ", "fr": "une poêle" },
+              "label": "origine : {ar|مِقْلَيَةٌ}"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le livre donne déjà cette réponse pour {ar|قَلَى يَقْلِي}, et précise {ar|أَصْلُهَا مِقْلَيَةٌ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l07.practice-5#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "كَنَسَ يَكْنُسُ",
+      "answers": ["مِكْنَسَةٌ"],
+      "fr": "un balai",
+      "instruction": "Écris le nom d'outil de ce verbe, sur le modèle {ar|مِفْعَلَةٌ}.",
+      "explain": "{ar|مِ} + {ar|ك} + {ar|نَ} + {ar|سَ} + {ar|ة} : {ar|مِكْنَسَةٌ}."
+    },
+    {
+      "id": "medine-t3.l07.practice-5#3",
+      "type": "typing",
+      "ask": "question",
+      "question": "لَعِقَ يَلْعَقُ",
+      "answers": ["مِلْعَقَةٌ"],
+      "fr": "une cuillère",
+      "instruction": "Écris le nom d'outil de ce verbe, sur le modèle {ar|مِفْعَلَةٌ}.",
+      "explain": "{ar|مِلْعَقَةٌ} : une cuillère. Le présent {ar|يَلْعَقُ} a une fatha, mais le modèle ne dépend pas du présent."
+    },
+    {
+      "id": "medine-t3.l07.practice-5#4",
+      "type": "sort",
+      "categories": [ { "fr": "masculin" }, { "fr": "féminin" } ],
+      "cards": [
+        { "ar": "مِطْرَقَةٌ", "category": 1 },
+        { "ar": "مِنْشَارٌ", "category": 0 },
+        { "ar": "مِعْصَرَةٌ", "category": 1 },
+        { "ar": "مِبْرَدٌ", "category": 0 },
+        { "ar": "مِسْطَرَةٌ", "category": 1 },
+        { "ar": "مِقْبَضٌ", "category": 0 }
+      ],
+      "instruction": "Range chaque nom d'outil : masculin ou féminin ?",
+      "explain": "Ici, les noms d'outil en {ar|ة} ({ar|مِطْرَقَةٌ}, {ar|مِعْصَرَةٌ}, {ar|مِسْطَرَةٌ}) sont féminins ; {ar|مِنْشَارٌ}, {ar|مِبْرَدٌ} et {ar|مِقْبَضٌ} sont masculins."
+    },
+    {
+      "id": "medine-t3.l07.practice-5#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "طَرَقَ يَطْرُقُ",
+      "answers": ["مِطْرَقَةٌ"],
+      "fr": "un marteau",
+      "instruction": "Écris le nom d'outil de ce verbe, sur le modèle {ar|مِفْعَلَةٌ}.",
+      "explain": "{ar|مِطْرَقَةٌ} : ce par quoi on frappe."
+    },
+    {
+      "id": "medine-t3.l07.practice-5#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "سَطَرَ يَسْطُرُ",
+      "answers": ["مِسْطَرَةٌ"],
+      "fr": "une règle",
+      "instruction": "Écris le nom d'outil de ce verbe, sur le modèle {ar|مِفْعَلَةٌ}.",
+      "explain": "{ar|مِسْطَرَةٌ} : ce par quoi on trace des lignes."
+    },
+    {
+      "id": "medine-t3.l07.practice-5#7",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom d'outil de {ar|عَصَرَ} {ar|يَعْصِرُ} (« presser ») ?" },
+      "choices": [ { "ar": "مِعْصَرَةٌ" }, { "ar": "عَاصِرٌ" }, { "ar": "مَعْصُورٌ" } ],
+      "answer": 0,
+      "explain": "{ar|مِعْصَرَةٌ} est le pressoir. {ar|عَاصِرٌ} est celui qui presse et {ar|مَعْصُورٌ} ce qui est pressé."
+    },
+    {
+      "id": "medine-t3.l07.practice-5#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "عَصَرَ يَعْصِرُ",
+      "answers": ["مِعْصَرَةٌ"],
+      "fr": "un pressoir",
+      "instruction": "Écris le nom d'outil de ce verbe, sur le modèle {ar|مِفْعَلَةٌ}.",
+      "explain": "{ar|مِعْصَرَةٌ} : ce par quoi on presse."
+    },
+    {
+      "id": "medine-t3.l07.practice-5#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "غَرَفَ يَغْرِفُ",
+      "answers": ["مِغْرَفَةٌ"],
+      "fr": "une louche",
+      "instruction": "Écris le nom d'outil de ce verbe, sur le modèle {ar|مِفْعَلَةٌ}.",
+      "explain": "{ar|مِغْرَفَةٌ} : ce par quoi on puise."
+    },
+    {
+      "id": "medine-t3.l07.practice-5#10",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|مِقْلَاةٌ} se termine-t-elle par {ar|اةٌ} ?" },
+      "choices": [
+        { "fr": "Le {ar|ي} final de {ar|قَلَى} (dans {ar|مِقْلَيَةٌ}) est devenu un alif" },
+        { "fr": "Parce que {ar|قَلَى} est un verbe creux" },
+        { "fr": "Parce que le modèle {ar|مِفْعَلَةٌ} ajoute toujours un alif" }
+      ],
+      "answer": 0,
+      "explain": "{ar|قَلَى} finit par une lettre faible. Dans l'origine {ar|مِقْلَيَةٌ}, le {ar|ي} placé après une fatha devient un alif."
+    },
+    {
+      "id": "medine-t3.l07.practice-5#11",
+      "type": "typing",
+      "ask": "question",
+      "question": "قَلَى يَقْلِي",
+      "answers": ["مِقْلَاةٌ"],
+      "fr": "une poêle",
+      "instruction": "Écris le nom d'outil de ce verbe, sur le modèle {ar|مِفْعَلَةٌ}.",
+      "explain": "Le livre donne cette réponse : {ar|مِقْلَاةٌ}, d'origine {ar|مِقْلَيَةٌ}."
+    },
+    {
+      "id": "medine-t3.l07.practice-5#12",
+      "type": "order",
+      "fr": "La mère a puisé de l'eau avec la louche.",
+      "answers": [["غَرَفَتِ", "الْأُمُّ", "الْمَاءَ", "بِالْمِغْرَفَةِ"]],
+      "explain": "{ar|غَرَفَتِ} (« elle a puisé »), le sujet {ar|الْأُمُّ}, {ar|الْمَاءَ} à l'accusatif, puis {ar|بِالْمِغْرَفَةِ} (« avec la louche »)."
+    },
+    { "id": "medine-t3.l07.practice-5#13", "type": "build", "item": "w:mighrafa", "extra": ["ص"] }
+  ]
+}

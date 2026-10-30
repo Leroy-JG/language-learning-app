@@ -1,0 +1,157 @@
+{
+  "id": "medine-t3.l07.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t3.l07.quiz#1",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:mizan",
+      "distractors": ["w:mighrafa", "w:mimhat"]
+    },
+    {
+      "id": "medine-t3.l07.quiz#2",
+      "type": "question",
+      "prompt": { "fr": "Que dit un nom d'outil comme {ar|مِفْتَاحٌ} ?" },
+      "choices": [ { "fr": "Ce par quoi on fait l'action" }, { "fr": "Où l'action a lieu" }, { "fr": "Qui fait l'action" } ],
+      "answer": 0,
+      "explain": "Le nom d'outil dit **par quoi** l'action se fait : la clé est ce par quoi on ouvre."
+    },
+    {
+      "id": "medine-t3.l07.quiz#3",
+      "type": "sort",
+      "categories": [ { "fr": "un nom d'outil" }, { "fr": "un nom de lieu" }, { "fr": "un participe passif" } ],
+      "cards": [
+        { "ar": "مِكْنَسَةٌ", "category": 0 },
+        { "ar": "مَطْبَخٌ", "category": 1 },
+        { "ar": "مَكْتُوبٌ", "category": 2 },
+        { "ar": "مِبْرَدٌ", "category": 0 },
+        { "ar": "مَلْعَبٌ", "category": 1 },
+        { "ar": "مَفْتُوحٌ", "category": 2 }
+      ],
+      "instruction": "Range chaque mot selon sa famille.",
+      "explain": "Le nom d'outil commence par {ar|مِ} ; le nom de lieu ({ar|مَطْبَخٌ}, {ar|مَلْعَبٌ}) et le participe passif ({ar|مَكْتُوبٌ}, {ar|مَفْتُوحٌ}) par {ar|مَ}."
+    },
+    {
+      "id": "medine-t3.l07.quiz#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "حَرَثَ يَحْرُثُ",
+      "answers": ["مِحْرَاثٌ"],
+      "fr": "une charrue",
+      "instruction": "Écris le nom d'outil de ce verbe, sur le modèle {ar|مِفْعَالٌ}.",
+      "explain": "{ar|مِحْرَاثٌ} : alif long avant la dernière lettre."
+    },
+    {
+      "id": "medine-t3.l07.quiz#5",
+      "type": "question",
+      "prompt": { "fr": "Quel est le modèle de {ar|مِطْرَقَةٌ} ?" },
+      "choices": [ { "ar": "مِفْعَلٌ" }, { "ar": "مِفْعَالٌ" }, { "ar": "مِفْعَلَةٌ" } ],
+      "answer": 2,
+      "explain": "{ar|مِطْرَقَةٌ} finit par un {ar|ة} : c'est le modèle {ar|مِفْعَلَةٌ}."
+    },
+    {
+      "id": "medine-t3.l07.quiz#6",
+      "type": "spot",
+      "instruction": "Touche le nom d'outil.",
+      "words": ["وَزَنَ", "الْبَقَّالُ", "الْقَمْحَ", "بِالْمِيزَانِ."],
+      "answers": [3],
+      "fr": "L'épicier a pesé le blé avec la balance.",
+      "explain": "{ar|الْمِيزَانُ} est ce par quoi on pèse : c'est le nom d'outil de {ar|وَزَنَ}."
+    },
+    {
+      "id": "medine-t3.l07.quiz#7",
+      "type": "question",
+      "prompt": { "fr": "Que devient la dernière lettre faible d'un verbe dans un nom d'outil en {ar|مِفْعَلَةٌ} ?" },
+      "choices": [
+        { "fr": "Elle devient un alif, comme dans {ar|مِقْلَاةٌ}" },
+        { "fr": "Elle disparaît sans laisser de trace" },
+        { "fr": "Elle devient une hamza" }
+      ],
+      "answer": 0,
+      "explain": "Le {ar|ي} final de {ar|قَلَى} devient un alif : {ar|مِقْلَاةٌ}. C'est aussi le cas de {ar|مِبْرَاةٌ} et de {ar|مِمْحَاةٌ}."
+    },
+    {
+      "id": "medine-t3.l07.quiz#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "قَبَضَ يَقْبِضُ",
+      "answers": ["مِقْبَضٌ"],
+      "fr": "une poignée",
+      "instruction": "Écris le nom d'outil de ce verbe, sur le modèle {ar|مِفْعَلٌ}.",
+      "explain": "{ar|مِقْبَضٌ} : la 2ᵉ lettre a une fatha, même si le présent a une kasra."
+    },
+    {
+      "id": "medine-t3.l07.quiz#9",
+      "type": "true_false",
+      "statement": { "fr": "Pour le nom d'outil, la voyelle du présent décide entre fatha et kasra." },
+      "answer": false,
+      "explain": "C'est le cas du nom de lieu. Pour le nom d'outil, la 2ᵉ lettre de la racine porte toujours une fatha."
+    },
+    {
+      "id": "medine-t3.l07.quiz#10",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:mutaffif",
+      "distractors": ["w:wayl", "w:naqis-2"]
+    },
+    {
+      "id": "medine-t3.l07.quiz#11",
+      "type": "order",
+      "fr": "L'ascenseur est dans le bâtiment.",
+      "answers": [["الْمِصْعَدُ", "فِي", "الْمَبْنَى"]],
+      "explain": "Le sujet {ar|الْمِصْعَدُ}, puis {ar|فِي الْمَبْنَى}."
+    },
+    {
+      "id": "medine-t3.l07.quiz#12",
+      "type": "question",
+      "prompt": { "fr": "Qui demande une règle, une gomme et un taille-crayon ?" },
+      "choices": [ { "fr": "Aḥmad" }, { "fr": "Hishām" }, { "fr": "Umm Aḥmad" } ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t3.l07.dialogue-2#1" },
+      "explain": "C'est Aḥmad : {ar|أُرِيدُ مِسْطَرَةً وَمِمْحَاةً وَمِبْرَاةً}."
+    },
+    {
+      "id": "medine-t3.l07.quiz#13",
+      "type": "fill_gap",
+      "sentence": "وَلَا تَنْقُصُوا {0} وَالْمِيزَانَ.",
+      "fr": "Ne diminuez pas la mesure et la balance.",
+      "gaps": [ { "answers": ["الْمِكْيَالَ"] } ],
+      "options": ["الْمِكْيَالَ", "الْمِفْتَاحَ", "الْمِقَصَّ"],
+      "explain": "Coran 11:84 : {ar|وَلَا تَنْقُصُوا الْمِكْيَالَ وَالْمِيزَانَ}."
+    },
+    {
+      "id": "medine-t3.l07.quiz#14",
+      "type": "sort",
+      "categories": [ { "fr": "un nom d'outil" }, { "fr": "un participe actif" }, { "fr": "un participe passif" } ],
+      "cards": [
+        { "ar": "مِفْتَاحٌ", "category": 0 },
+        { "ar": "فَاتِحٌ", "category": 1 },
+        { "ar": "مَفْتُوحٌ", "category": 2 },
+        { "ar": "مِكْنَسَةٌ", "category": 0 },
+        { "ar": "كَانِسٌ", "category": 1 },
+        { "ar": "مَكْنُوسٌ", "category": 2 }
+      ],
+      "instruction": "Range chaque mot : nom d'outil, participe actif ou participe passif ?",
+      "explain": "{ar|مِفْتَاحٌ} et {ar|مِكْنَسَةٌ} sont des outils. {ar|فَاتِحٌ} et {ar|كَانِسٌ} sont des participes actifs ({ar|فَاعِلٌ}). {ar|مَفْتُوحٌ} et {ar|مَكْنُوسٌ} sont des participes passifs ({ar|مَفْعُولٌ})."
+    },
+    {
+      "id": "medine-t3.l07.quiz#15",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ceci est une scie.",
+      "answers": ["هٰذَا مِنْشَارٌ."],
+      "explain": "{ar|مِنْشَارٌ} est masculin : on dit {ar|هٰذَا}."
+    },
+    {
+      "id": "medine-t3.l07.quiz#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai mesuré le blé.",
+      "answers": ["كِلْتُ الْبُرَّ.", "كِلْتُ الْقَمْحَ."],
+      "explain": "{ar|كِلْتُ} (« j'ai mesuré une quantité », de {ar|كَالَ}), puis {ar|الْبُرَّ} ou {ar|الْقَمْحَ} à l'accusatif."
+    }
+  ]
+}

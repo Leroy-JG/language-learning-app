@@ -1,0 +1,151 @@
+{
+  "id": "medine-t3.l07.grammar-2",
+  "type": "grammar",
+  "title": "Trois modèles",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l07.grammar-2#1",
+      "type": "tip",
+      "title": "Trois modèles",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne **trois modèles** pour le nom d'outil. Tous commencent par un {ar|مِ} à kasra :"
+        },
+        {
+          "type": "table",
+          "header": ["Modèle", "Exemple", "Sens"],
+          "rows": [
+            ["{ar|مِفْعَلٌ}", "{ar|مِنْبَرٌ}", "un minbar"],
+            ["{ar|مِفْعَالٌ}", "{ar|مِفْتَاحٌ}", "une clé"],
+            ["{ar|مِفْعَلَةٌ}", "{ar|مِكْنَسَةٌ}", "un balai"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Les lettres {ar|ف ع ل} représentent les trois lettres du verbe, comme pour tous les modèles. Le premier modèle n'a rien d'ajouté ; le deuxième a un alif long avant la dernière lettre ; le troisième finit par un {ar|ة}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l07.grammar-2#2",
+      "type": "question",
+      "prompt": { "fr": "Quel est le modèle de {ar|مِكْنَسَةٌ} ?" },
+      "choices": [ { "ar": "مِفْعَلٌ" }, { "ar": "مِفْعَالٌ" }, { "ar": "مِفْعَلَةٌ" } ],
+      "answer": 2,
+      "explain": "{ar|مِكْنَسَةٌ} finit par un {ar|ة} : c'est le modèle {ar|مِفْعَلَةٌ}."
+    },
+    {
+      "id": "medine-t3.l07.grammar-2#3",
+      "type": "question",
+      "prompt": { "fr": "Quel est le modèle de {ar|مِفْتَاحٌ} ?" },
+      "choices": [ { "ar": "مِفْعَلٌ" }, { "ar": "مِفْعَالٌ" }, { "ar": "مِفْعَلَةٌ" } ],
+      "answer": 1,
+      "explain": "{ar|مِفْتَاحٌ} a un alif long avant la dernière lettre : c'est le modèle {ar|مِفْعَالٌ}."
+    },
+    {
+      "id": "medine-t3.l07.grammar-2#4",
+      "type": "sort",
+      "categories": [ { "ar": "مِفْعَلٌ" }, { "ar": "مِفْعَالٌ" }, { "ar": "مِفْعَلَةٌ" } ],
+      "cards": [
+        { "ar": "مِفْتَاحٌ", "category": 1 },
+        { "ar": "مِنْبَرٌ", "category": 0 },
+        { "ar": "مِكْنَسَةٌ", "category": 2 },
+        { "ar": "مِلْعَقَةٌ", "category": 2 },
+        { "ar": "مِسْطَرَةٌ", "category": 2 }
+      ],
+      "instruction": "Range chaque nom d'outil selon son modèle.",
+      "explain": "{ar|مِنْبَرٌ} n'a rien d'ajouté ({ar|مِفْعَلٌ}), {ar|مِفْتَاحٌ} a un alif long ({ar|مِفْعَالٌ}), et {ar|مِكْنَسَةٌ}, {ar|مِلْعَقَةٌ}, {ar|مِسْطَرَةٌ} finissent par {ar|ة} ({ar|مِفْعَلَةٌ})."
+    },
+    {
+      "id": "medine-t3.l07.grammar-2#5",
+      "type": "tip",
+      "title": "Le présent ne décide pas du modèle",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour le nom de lieu d'un verbe sain, tu regardais la voyelle de la 2ᵉ lettre du présent : fatha ou damma donnaient {ar|مَفْعَلٌ}, kasra donnait {ar|مَفْعِلٌ}. **Pour le nom d'outil, ce n'est pas le cas** : quelle que soit cette voyelle, la 2ᵉ lettre de la racine porte une **fatha** dans le nom."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "فَتَحَ يَفْتَحُ", "fr": "présent à la fatha" },
+              "to": { "ar": "مِفْتَاحٌ", "fr": "une clé" }
+            },
+            {
+              "from": { "ar": "كَنَسَ يَكْنُسُ", "fr": "présent à la damma" },
+              "to": { "ar": "مِكْنَسَةٌ", "fr": "un balai" }
+            },
+            {
+              "from": { "ar": "كَوَى يَكْوِي", "fr": "présent à la kasra" },
+              "to": { "ar": "مِكْوَاةٌ", "fr": "un fer à repasser" }
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le choix entre les trois modèles ne suit pas de règle donnée par le professeur : on apprend le modèle avec le mot. Dans les exercices du livre, la consigne te dit toujours lequel employer."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l07.grammar-2#6",
+      "type": "question",
+      "prompt": {
+        "fr": "Le présent de {ar|كَنَسَ} est {ar|يَكْنُسُ} (damma). Quelle voyelle porte la 2ᵉ lettre de la racine dans {ar|مِكْنَسَةٌ} ?"
+      },
+      "choices": [
+        { "fr": "Une fatha, comme dans tous les noms d'outil" },
+        { "fr": "Une damma, comme au présent" },
+        { "fr": "Une kasra, comme le {ar|مِ}" }
+      ],
+      "answer": 0,
+      "explain": "La 2ᵉ lettre de la racine ({ar|ن}) porte une fatha. Le présent n'a pas d'influence sur le nom d'outil."
+    },
+    {
+      "id": "medine-t3.l07.grammar-2#7",
+      "type": "sort",
+      "categories": [ { "fr": "un nom d'outil" }, { "fr": "un nom de lieu" } ],
+      "cards": [
+        { "ar": "مِفْتَاحٌ", "category": 0 },
+        { "ar": "مَكْتَبٌ", "category": 1 },
+        { "ar": "مِلْعَقَةٌ", "category": 0 },
+        { "ar": "مَطْبَخٌ", "category": 1 },
+        { "ar": "مِكْوَاةٌ", "category": 0 },
+        { "ar": "مَدْرَسَةٌ", "category": 1 }
+      ],
+      "instruction": "Range chaque mot : outil ou lieu ?",
+      "explain": "Les outils ({ar|مِفْتَاحٌ}, {ar|مِلْعَقَةٌ}, {ar|مِكْوَاةٌ}) commencent par {ar|مِ} ; les lieux ({ar|مَكْتَبٌ}, {ar|مَطْبَخٌ}, {ar|مَدْرَسَةٌ}) par {ar|مَ}."
+    },
+    {
+      "id": "medine-t3.l07.grammar-2#8",
+      "type": "spot",
+      "instruction": "Touche les noms d'outil.",
+      "words": ["فِي", "الْمَطْبَخِ", "مِلْعَقَةٌ", "وَمِكْنَسَةٌ."],
+      "answers": [2, 3],
+      "fr": "Dans la cuisine, il y a une cuillère et un balai.",
+      "explain": "{ar|مِلْعَقَةٌ} et {ar|مِكْنَسَةٌ} sont des outils. {ar|الْمَطْبَخُ} est un nom de lieu."
+    },
+    {
+      "id": "medine-t3.l07.grammar-2#9",
+      "type": "true_false",
+      "statement": { "fr": "Le nom d'outil se forme à partir d'un verbe de trois lettres." },
+      "answer": true,
+      "explain": "Comme le nom de lieu : le professeur le définit comme un nom formé du verbe de trois lettres (« {ar|الْفِعْلُ الثُّلَاثِيُّ} »)."
+    },
+    {
+      "id": "medine-t3.l07.grammar-2#10",
+      "type": "typing",
+      "ask": "question",
+      "question": "فَتَحَ يَفْتَحُ",
+      "answers": ["مِفْتَاحٌ"],
+      "fr": "une clé",
+      "instruction": "Écris le nom d'outil de ce verbe, sur le modèle {ar|مِفْعَالٌ}.",
+      "explain": "{ar|مِ} + les trois lettres {ar|ف ت ح}, avec un alif long avant la dernière : {ar|مِفْتَاحٌ}."
+    }
+  ]
+}
