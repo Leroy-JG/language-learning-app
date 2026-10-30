@@ -1,0 +1,127 @@
+{
+  "id": "medine-t3.l07.dialogue-2",
+  "type": "dialogue",
+  "title": "Le nouvel épicier",
+  "icon": "speech",
+  "screens": [
+    {
+      "id": "medine-t3.l07.dialogue-2#1",
+      "type": "dialogue",
+      "title": "Le nouvel épicier",
+      "intro": "Umm Aḥmad vient de dire que le nouvel épicier triche sur les mesures. Hishām réagit, puis il parle à Aḥmad. Écoute ce que demande Aḥmad.",
+      "speakers": {
+        "H": { "name": "Hishām", "voice": "m1" },
+        "U": { "name": "Umm Aḥmad", "voice": "f1" },
+        "A": { "name": "Aḥmad", "voice": "m2" }
+      },
+      "lines": [
+        {
+          "speaker": "H",
+          "ar": "وَيْلٌ لِلْمُطَفِّفِينَ. وَلٰكِنْ كَيْفَ عَرَفْتِ ذٰلِكَ؟",
+          "fr": "Malheur à ceux qui trichent sur la mesure (Coran 83:1) ! Mais comment as-tu su cela ?"
+        },
+        {
+          "speaker": "U",
+          "ar": "إِنَّ الْجُبْنَ الَّذِي اشْتَرَيْتُ مِنْهُ قَبْلَ أَيَّامٍ وَزَنْتُهُ بِمِيزَانِنَا، فَوَجَدْتُهُ نَاقِصًا. وَكَذٰلِكَ كِلْتُ الْبُرَّ، فَوَجَدْتُهُ أَيْضًا نَاقِصًا.",
+          "fr": "Le fromage que j'ai acheté chez lui il y a quelques jours, je l'ai pesé avec notre balance et je l'ai trouvé en moins. De même, j'ai mesuré le blé, et je l'ai trouvé lui aussi en moins."
+        },
+        {
+          "speaker": "H",
+          "ar": "سَأَنْصَحُهُ وَأَتْلُو عَلَيْهِ قَوْلَهُ تَعَالَى: وَلَا تَنْقُصُوا الْمِكْيَالَ وَالْمِيزَانَ. لَعَلَّ اللَّهَ يَهْدِيهِ.",
+          "fr": "Je le conseillerai et je lui réciterai la parole du Très-Haut : « Ne diminuez pas la mesure et la balance » (Coran 11:84). Peut-être qu'Allah le guidera."
+        },
+        {
+          "speaker": "H",
+          "ar": "أَتُرِيدُ أَنْتَ شَيْئًا يَا أَحْمَدُ؟",
+          "fr": "Veux-tu quelque chose, toi, Aḥmad ?"
+        },
+        {
+          "speaker": "A",
+          "ar": "نَعَمْ. أُرِيدُ مِسْطَرَةً وَمِمْحَاةً وَمِبْرَاةً.",
+          "fr": "Oui. Je veux une règle, une gomme et un taille-crayon."
+        },
+        {
+          "speaker": "H",
+          "ar": "هَاتِ مِفْتَاحَ السَّيَّارَةِ مِنْ غُرْفَتِي. أَنَا لَدَى بَابِ الْمِصْعَدِ.",
+          "fr": "Apporte la clé de la voiture, qui est dans ma chambre. Je suis à côté de la porte de l'ascenseur."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l07.dialogue-2#2",
+      "type": "spot",
+      "instruction": "Touche le nom d'outil.",
+      "words": ["وَزَنْتُهُ", "بِمِيزَانِنَا،", "فَوَجَدْتُهُ", "نَاقِصًا."],
+      "answers": [1],
+      "fr": "Je l'ai pesé avec notre balance et je l'ai trouvé en moins.",
+      "explain": "{ar|مِيزَانٌ} (de {ar|وَزَنَ}) est ce par quoi on pèse : c'est un nom d'outil. {ar|بِمِيزَانِنَا} : « avec notre balance »."
+    },
+    {
+      "id": "medine-t3.l07.dialogue-2#3",
+      "type": "question",
+      "prompt": { "fr": "Comment Umm Aḥmad sait-elle que l'épicier triche ?" },
+      "choices": [
+        { "fr": "Elle a pesé le fromage et mesuré le blé : il en manquait" },
+        { "fr": "Elle l'a vu tricher" },
+        { "fr": "Aḥmad le lui a dit" }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t3.l07.dialogue-2#1" },
+      "explain": "Elle a pesé le fromage avec sa balance et mesuré le blé : dans les deux cas, elle l'a trouvé {ar|نَاقِصًا} (« en moins »)."
+    },
+    {
+      "id": "medine-t3.l07.dialogue-2#4",
+      "type": "true_false",
+      "statement": { "fr": "Hishām veut conseiller le nouvel épicier." },
+      "answer": true,
+      "context": { "dialogue": "medine-t3.l07.dialogue-2#1" },
+      "explain": "Il dit {ar|سَأَنْصَحُهُ} (« je le conseillerai ») et veut lui réciter un verset."
+    },
+    {
+      "id": "medine-t3.l07.dialogue-2#5",
+      "type": "fill_gap",
+      "sentence": "وَلَا تَنْقُصُوا الْمِكْيَالَ وَ{0}.",
+      "fr": "Ne diminuez pas la mesure et la balance.",
+      "gaps": [ { "answers": ["الْمِيزَانَ"] } ],
+      "options": ["الْمِيزَانَ", "الْقَمْحَ", "الْجُبْنَ"],
+      "explain": "C'est le verset 11:84 du Coran : {ar|وَلَا تَنْقُصُوا الْمِكْيَالَ وَالْمِيزَانَ}."
+    },
+    {
+      "id": "medine-t3.l07.dialogue-2#6",
+      "type": "question",
+      "prompt": { "fr": "Qui est à côté de la porte de l'ascenseur ?" },
+      "choices": [ { "fr": "Hishām" }, { "fr": "Aḥmad" }, { "fr": "Umm Aḥmad" } ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t3.l07.dialogue-2#1" },
+      "explain": "C'est Hishām qui dit : {ar|أَنَا لَدَى بَابِ الْمِصْعَدِ}."
+    },
+    {
+      "id": "medine-t3.l07.dialogue-2#7",
+      "type": "order",
+      "fr": "Apporte la clé de la voiture.",
+      "answers": [["هَاتِ", "مِفْتَاحَ", "السَّيَّارَةِ"]],
+      "explain": "{ar|هَاتِ} (« apporte »), puis {ar|مِفْتَاحَ السَّيَّارَةِ} (« la clé de la voiture »), à l'accusatif."
+    },
+    {
+      "id": "medine-t3.l07.dialogue-2#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je veux une règle, une gomme et un taille-crayon.",
+      "answers": [
+        "أُرِيدُ مِسْطَرَةً وَمِمْحَاةً وَمِبْرَاةً.",
+        "أَنَا أُرِيدُ مِسْطَرَةً وَمِمْحَاةً وَمِبْرَاةً.",
+        "أُرِيدُ مِسْطَرَةً وَمِبْرَاةً وَمِمْحَاةً.",
+        "أَنَا أُرِيدُ مِسْطَرَةً وَمِبْرَاةً وَمِمْحَاةً.",
+        "أُرِيدُ مِمْحَاةً وَمِسْطَرَةً وَمِبْرَاةً.",
+        "أَنَا أُرِيدُ مِمْحَاةً وَمِسْطَرَةً وَمِبْرَاةً.",
+        "أُرِيدُ مِمْحَاةً وَمِبْرَاةً وَمِسْطَرَةً.",
+        "أَنَا أُرِيدُ مِمْحَاةً وَمِبْرَاةً وَمِسْطَرَةً.",
+        "أُرِيدُ مِبْرَاةً وَمِسْطَرَةً وَمِمْحَاةً.",
+        "أَنَا أُرِيدُ مِبْرَاةً وَمِسْطَرَةً وَمِمْحَاةً.",
+        "أُرِيدُ مِبْرَاةً وَمِمْحَاةً وَمِسْطَرَةً.",
+        "أَنَا أُرِيدُ مِبْرَاةً وَمِمْحَاةً وَمِسْطَرَةً."
+      ],
+      "explain": "{ar|أُرِيدُ} (« je veux »), puis trois noms d'outil à l'accusatif indéfini, liés par {ar|وَ}."
+    }
+  ]
+}

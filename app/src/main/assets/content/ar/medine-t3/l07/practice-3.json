@@ -1,0 +1,131 @@
+{
+  "id": "medine-t3.l07.practice-3",
+  "type": "grammar",
+  "title": "Exercice 3 : le modèle mifʿāl",
+  "icon": "key",
+  "screens": [
+    {
+      "id": "medine-t3.l07.practice-3#1",
+      "type": "tip",
+      "title": "Exercice 3 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne sept verbes, avec leur présent, et demande le nom d'outil de chacun **sur le modèle {ar|مِفْعَالٌ}**. On met {ar|مِ} devant la 1ʳᵉ lettre du verbe, puis la 2ᵉ lettre avec une fatha, un alif long, et la 3ᵉ lettre."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "فَتَحَ يَفْتَحُ", "fr": "il a ouvert" },
+              "to": { "ar": "مِفْتَاحٌ", "fr": "une clé" },
+              "label": "{ar|مِ} + {ar|ف} + {ar|تَ} + {ar|ا} + {ar|ح}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l07.practice-3#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "فَتَحَ يَفْتَحُ",
+      "answers": ["مِفْتَاحٌ"],
+      "fr": "une clé",
+      "instruction": "Écris le nom d'outil de ce verbe, sur le modèle {ar|مِفْعَالٌ}.",
+      "explain": "{ar|مِفْتَاحٌ} : le nom d'outil de {ar|فَتَحَ}."
+    },
+    {
+      "id": "medine-t3.l07.practice-3#3",
+      "type": "typing",
+      "ask": "question",
+      "question": "نَشَرَ يَنْشُرُ",
+      "answers": ["مِنْشَارٌ"],
+      "fr": "une scie",
+      "instruction": "Écris le nom d'outil de ce verbe, sur le modèle {ar|مِفْعَالٌ}.",
+      "explain": "{ar|مِ} + {ar|ن} + {ar|شَ} + alif + {ar|ر} : {ar|مِنْشَارٌ}."
+    },
+    {
+      "id": "medine-t3.l07.practice-3#4",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom d'outil de {ar|حَرَثَ} {ar|يَحْرُثُ} (« labourer ») ?" },
+      "choices": [ { "ar": "مِحْرَاثٌ" }, { "ar": "حَارِثٌ" }, { "ar": "مَحْرُوثٌ" } ],
+      "answer": 0,
+      "explain": "{ar|مِحْرَاثٌ} est la charrue (ce par quoi on laboure). {ar|حَارِثٌ} est celui qui laboure et {ar|مَحْرُوثٌ} ce qui est labouré."
+    },
+    {
+      "id": "medine-t3.l07.practice-3#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "حَرَثَ يَحْرُثُ",
+      "answers": ["مِحْرَاثٌ"],
+      "fr": "une charrue",
+      "instruction": "Écris le nom d'outil de ce verbe, sur le modèle {ar|مِفْعَالٌ}.",
+      "explain": "{ar|مِحْرَاثٌ}, même si le présent {ar|يَحْرُثُ} a une damma : le modèle ne change pas."
+    },
+    {
+      "id": "medine-t3.l07.practice-3#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "زَلَجَ يَزْلِجُ",
+      "answers": ["مِزْلَاجٌ"],
+      "fr": "un verrou",
+      "instruction": "Écris le nom d'outil de ce verbe, sur le modèle {ar|مِفْعَالٌ}.",
+      "explain": "{ar|مِزْلَاجٌ}, même si le présent {ar|يَزْلِجُ} a une kasra."
+    },
+    {
+      "id": "medine-t3.l07.practice-3#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:minshar", "w:mihrath", "w:mizlaj", "w:miqyas", "w:mikyal"]
+    },
+    {
+      "id": "medine-t3.l07.practice-3#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "قَاسَ يَقِيسُ",
+      "answers": ["مِقْيَاسٌ"],
+      "fr": "un instrument de mesure",
+      "instruction": "Écris le nom d'outil de ce verbe, sur le modèle {ar|مِفْعَالٌ}.",
+      "explain": "Verbe creux : le présent {ar|يَقِيسُ} montre la lettre cachée, un {ar|ي}, qui reste dans le nom : {ar|مِقْيَاسٌ}."
+    },
+    {
+      "id": "medine-t3.l07.practice-3#9",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|مِقْيَاسٌ}, quelle lettre remplace l'alif de {ar|قَاسَ} ?" },
+      "choices": [ { "fr": "Un {ar|ي}, comme dans {ar|يَقِيسُ}" }, { "fr": "Un {ar|و}" }, { "fr": "Une hamza" } ],
+      "answer": 0,
+      "explain": "Le présent {ar|يَقِيسُ} montre la lettre cachée du verbe : un {ar|ي}."
+    },
+    {
+      "id": "medine-t3.l07.practice-3#10",
+      "type": "typing",
+      "ask": "question",
+      "question": "كَالَ يَكِيلُ",
+      "answers": ["مِكْيَالٌ"],
+      "fr": "une mesure de capacité",
+      "instruction": "Écris le nom d'outil de ce verbe, sur le modèle {ar|مِفْعَالٌ}.",
+      "explain": "Verbe creux : le {ar|ي} de {ar|يَكِيلُ} reste dans le nom : {ar|مِكْيَالٌ}."
+    },
+    {
+      "id": "medine-t3.l07.practice-3#11",
+      "type": "typing",
+      "ask": "question",
+      "question": "وَزَنَ يَزِنُ",
+      "answers": ["مِيزَانٌ"],
+      "fr": "une balance",
+      "instruction": "Écris le nom d'outil de ce verbe, sur le modèle {ar|مِفْعَالٌ}.",
+      "explain": "Le livre donne cette réponse et son origine {ar|مِوْزَانٌ} : le {ar|و} sans voyelle après la kasra devient {ar|ي}."
+    },
+    {
+      "id": "medine-t3.l07.practice-3#12",
+      "type": "fill_gap",
+      "sentence": "وَزَنْتُ الْجُبْنَ بِ{0}.",
+      "fr": "J'ai pesé le fromage avec la balance.",
+      "gaps": [ { "answers": ["الْمِيزَانِ"] } ],
+      "options": ["الْمِيزَانِ", "الْمِنْشَارِ", "الْمِفْتَاحِ"],
+      "explain": "On pèse avec une balance ({ar|مِيزَانٌ}, de {ar|وَزَنَ})."
+    },
+    { "id": "medine-t3.l07.practice-3#13", "type": "build", "item": "w:mizan", "extra": ["و"] }
+  ]
+}

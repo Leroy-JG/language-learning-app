@@ -1,0 +1,99 @@
+{
+  "id": "medine-t3.l07.practice-2",
+  "type": "grammar",
+  "title": "Exercice 2 : la règle",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t3.l07.practice-2#1",
+      "type": "tip",
+      "title": "Exercice 2 du livre : la règle du professeur",
+      "blocks": [
+        { "type": "paragraph", "text": "Cet exercice contient la règle, en arabe. Lis-la phrase par phrase :" },
+        {
+          "type": "example",
+          "ar": "كَلِمَةُ مِفْتَاحٍ مَأْخُوذَةٌ مِنْ مَصْدَرِ فَتَحَ يَفْتَحُ لِلدَّلَالَةِ عَلَى آلَةِ الْفَتْحِ، وَتُسَمَّى اسْمَ آلَةٍ.",
+          "fr": "Le mot « miftāḥ » est pris du nom d'action de {ar|فَتَحَ يَفْتَحُ} pour indiquer l'outil de l'ouverture ; on l'appelle « nom d'outil »."
+        },
+        {
+          "type": "example",
+          "ar": "اِسْمُ الْآلَةِ اسْمٌ مَصُوغٌ مِنَ الْفِعْلِ الثُّلَاثِيِّ لِلدَّلَالَةِ عَلَى مَا وَقَعَ الْفِعْلُ بِوَاسِطَتِهِ.",
+          "fr": "Le nom d'outil est un nom formé du verbe de trois lettres pour indiquer ce par quoi l'action se produit."
+        },
+        {
+          "type": "example",
+          "ar": "لِاسْمِ الْآلَةِ ثَلَاثَةُ أَوْزَانٍ: مِفْعَالٌ وَمِفْعَلٌ وَمِفْعَلَةٌ، نَحْوُ: مِفْتَاحٍ وَمِبْرَدٍ وَمِكْنَسَةٍ.",
+          "fr": "Le nom d'outil a trois modèles : {ar|مِفْعَالٌ}, {ar|مِفْعَلٌ} et {ar|مِفْعَلَةٌ}, comme {ar|مِفْتَاحٌ}, {ar|مِبْرَدٌ} et {ar|مِكْنَسَةٌ}."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Les mots {ar|مَصْدَرٌ} (« nom d'action ») et {ar|فِعْلٌ} (« verbe ») : le livre dit que {ar|مِفْتَاحٌ} est pris du nom d'action {ar|فَتْحٌ}, la définition dit qu'il est formé du verbe. Dans les deux cas, tout part de la même racine {ar|ف ت ح}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l07.practice-2#2",
+      "type": "question",
+      "prompt": { "fr": "Selon le professeur, de quoi est pris le mot {ar|مِفْتَاحٌ} ?" },
+      "choices": [
+        { "fr": "Du nom d'action de {ar|فَتَحَ يَفْتَحُ}" },
+        { "fr": "Du participe actif de {ar|فَتَحَ}" },
+        { "fr": "Du nom d'un lieu" }
+      ],
+      "answer": 0,
+      "explain": "Le livre dit : {ar|مَأْخُوذَةٌ مِنْ مَصْدَرِ فَتَحَ يَفْتَحُ}."
+    },
+    {
+      "id": "medine-t3.l07.practice-2#3",
+      "type": "question",
+      "prompt": { "fr": "Quels sont les trois modèles du nom d'outil, selon le professeur ?" },
+      "choices": [
+        { "ar": "مِفْعَالٌ وَمِفْعَلٌ وَمِفْعَلَةٌ" },
+        { "ar": "مَفْعَلٌ وَمَفْعِلٌ وَمَفْعَلَةٌ" },
+        { "ar": "فَاعِلٌ وَمَفْعُولٌ وَمِفْعَالٌ" }
+      ],
+      "answer": 0,
+      "explain": "Les trois modèles du nom d'outil sont {ar|مِفْعَالٌ}, {ar|مِفْعَلٌ} et {ar|مِفْعَلَةٌ}. Les autres propositions mélangent des modèles de noms de lieu ou de participes ({ar|مَفْعَلٌ}, {ar|فَاعِلٌ}…) : seules les trois formes de la première sont celles du nom d'outil."
+    },
+    {
+      "id": "medine-t3.l07.practice-2#4",
+      "type": "sort",
+      "categories": [ { "ar": "مِفْعَلٌ" }, { "ar": "مِفْعَالٌ" }, { "ar": "مِفْعَلَةٌ" } ],
+      "cards": [
+        { "ar": "مِفْتَاحٌ", "category": 1 },
+        { "ar": "مِبْرَدٌ", "category": 0 },
+        { "ar": "مِكْنَسَةٌ", "category": 2 },
+        { "ar": "مِكْيَالٌ", "category": 1 },
+        { "ar": "مِقَصٌّ", "category": 0 },
+        { "ar": "مِغْرَفَةٌ", "category": 2 }
+      ],
+      "instruction": "Range chaque exemple selon son modèle.",
+      "explain": "{ar|مِفْتَاحٌ} et {ar|مِكْيَالٌ} ont un alif long ({ar|مِفْعَالٌ}). {ar|مِبْرَدٌ} et {ar|مِقَصٌّ} n'ont rien d'ajouté ({ar|مِفْعَلٌ}). {ar|مِكْنَسَةٌ} et {ar|مِغْرَفَةٌ} finissent par {ar|ة} ({ar|مِفْعَلَةٌ})."
+    },
+    {
+      "id": "medine-t3.l07.practice-2#5",
+      "type": "true_false",
+      "statement": { "fr": "Le professeur donne quatre modèles pour le nom d'outil." },
+      "answer": false,
+      "explain": "Il en donne trois : {ar|مِفْعَالٌ}, {ar|مِفْعَلٌ} et {ar|مِفْعَلَةٌ}."
+    },
+    {
+      "id": "medine-t3.l07.practice-2#6",
+      "type": "order",
+      "fr": "Le nom d'outil a trois modèles.",
+      "answers": [["لِاسْمِ", "الْآلَةِ", "ثَلَاثَةُ", "أَوْزَانٍ"]],
+      "explain": "{ar|لِ} + {ar|اسْمِ الْآلَةِ} (« au nom d'outil ») puis {ar|ثَلَاثَةُ أَوْزَانٍ} (« trois modèles ») : « il y a, pour le nom d'outil, trois modèles »."
+    },
+    {
+      "id": "medine-t3.l07.practice-2#7",
+      "type": "fill_gap",
+      "sentence": "اِسْمُ الْآلَةِ اسْمٌ مَصُوغٌ مِنَ {0} الثُّلَاثِيِّ.",
+      "fr": "Le nom d'outil est un nom formé du verbe de trois lettres.",
+      "gaps": [ { "answers": ["الْفِعْلِ"] } ],
+      "options": ["الْفِعْلِ", "الْحَرْفِ", "الْمَكَانِ"],
+      "explain": "Le nom d'outil est formé du **verbe** ({ar|الْفِعْلِ}) de trois lettres."
+    },
+    { "id": "medine-t3.l07.practice-2#8", "type": "typing", "ask": "fr", "item": "w:miftah" }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "medine-t3.l07.vocab-9",
+  "type": "vocabulary",
+  "title": "Dans les hadiths",
+  "icon": "mosque",
+  "screens": [
+    { "id": "medine-t3.l07.vocab-9#1", "type": "present", "item": "w:mirqat" },
+    { "id": "medine-t3.l07.vocab-9#2", "type": "present", "item": "w:mihjan" },
+    { "id": "medine-t3.l07.vocab-9#3", "type": "present", "item": "w:mikhlab" },
+    {
+      "id": "medine-t3.l07.vocab-9#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:mikhlab",
+      "distractors": ["w:mihjan", "w:mirqat"]
+    },
+    {
+      "id": "medine-t3.l07.vocab-9#5",
+      "type": "tip",
+      "title": "Des outils dans les hadiths",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ces trois noms d'outil se trouvent dans les hadiths de l'exercice 6 du livre. Tu connais déjà deux autres noms d'outil qui y figurent :"
+        },
+        {
+          "type": "table",
+          "header": ["Outil", "Sens"],
+          "rows": [
+            ["{ar|مِرْقَاةٌ}", "une marche"],
+            ["{ar|مِحْجَنٌ}", "un bâton recourbé"],
+            ["{ar|مِخْلَبٌ}", "une griffe"],
+            ["{ar|مِرْآةٌ}", "un miroir (déjà vu)"],
+            ["{ar|مِنْبَرٌ}", "un minbar (déjà vu)"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l07.vocab-9#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:mirqat", "w:mihjan", "w:mikhlab", "w:mira", "w:minbar"]
+    },
+    {
+      "id": "medine-t3.l07.vocab-9#7",
+      "type": "true_false",
+      "statement": { "fr": "{ar|مِخْلَبٌ} veut dire « une griffe »." },
+      "answer": true,
+      "explain": "C'est la griffe d'un fauve ou la serre d'un oiseau."
+    },
+    { "id": "medine-t3.l07.vocab-9#8", "type": "build", "item": "w:mihjan", "extra": ["ب"] },
+    { "id": "medine-t3.l07.vocab-9#9", "type": "typing", "ask": "fr", "item": "w:mirqat" }
+  ]
+}

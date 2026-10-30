@@ -1,0 +1,161 @@
+{
+  "id": "medine-t3.l07.grammar-1",
+  "type": "grammar",
+  "title": "Le nom d'outil",
+  "icon": "key",
+  "screens": [
+    {
+      "id": "medine-t3.l07.grammar-1#1",
+      "type": "tip",
+      "title": "Tu en connais déjà !",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Regarde ces mots que tu connais déjà. Chacun dit **un outil**, et chacun commence par {ar|مِ}."
+        },
+        {
+          "type": "gallery",
+          "title": "Des outils que tu connais",
+          "items": ["w:miftah", "w:milaqa", "w:miknasa", "w:mikwat", "w:mistara"]
+        },
+        {
+          "type": "paragraph",
+          "text": "Ce n'est pas un hasard : ce sont des **noms d'outil**. Le professeur en donne la définition :"
+        },
+        {
+          "type": "example",
+          "ar": "اِسْمٌ مَصُوغٌ مِنَ الْفِعْلِ الثُّلَاثِيِّ لِمَا وَقَعَ الْفِعْلُ بِوَاسِطَتِهِ.",
+          "fr": "C'est un nom dérivé du verbe de trois lettres, qui indique ce par quoi l'action se produit."
+        },
+        {
+          "type": "paragraph",
+          "text": "{ar|مَصُوغٌ} veut dire « formé » et {ar|بِوَاسِطَتِهِ} « par son moyen ». Pour {ar|مِفْتَاحٌ} : l'action est « ouvrir » ({ar|فَتَحَ}) et l'outil est la clé."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Tous les noms d'objets ne sont pas des noms d'outil : seul compte le nom formé à partir d'un verbe sur l'un des trois modèles que tu vas voir."
+        }
+      ]
+    },
+    { "id": "medine-t3.l07.grammar-1#2", "type": "present", "item": "w:alat" },
+    { "id": "medine-t3.l07.grammar-1#3", "type": "present", "item": "w:ism-ala" },
+    {
+      "id": "medine-t3.l07.grammar-1#4",
+      "type": "question",
+      "prompt": { "fr": "Qu'est-ce qu'un nom d'outil ?" },
+      "choices": [
+        { "fr": "Un nom qui dit ce par quoi l'action se fait" },
+        { "fr": "Un nom qui dit où l'action a lieu" },
+        { "fr": "Un nom qui dit qui fait l'action" }
+      ],
+      "answer": 0,
+      "explain": "Le nom d'outil ({ar|اِسْمُ الْآلَةِ}) dit **par quoi** l'action se produit. Celui qui dit où est le nom de lieu ; celui qui dit qui fait est le participe actif."
+    },
+    {
+      "id": "medine-t3.l07.grammar-1#5",
+      "type": "tip",
+      "title": "Il vient d'un verbe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le nom d'outil est un **dérivé** ({ar|مُشْتَقٌّ}) : on le forme à partir d'un verbe de trois lettres, comme le nom de lieu."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "فَتَحَ", "fr": "il a ouvert" },
+              "to": { "ar": "مِفْتَاحٌ", "fr": "une clé" },
+              "label": "ce par quoi on ouvre"
+            },
+            {
+              "from": { "ar": "كَنَسَ", "fr": "il a balayé" },
+              "to": { "ar": "مِكْنَسَةٌ", "fr": "un balai" },
+              "label": "ce par quoi on balaie"
+            },
+            {
+              "from": { "ar": "كَوَى", "fr": "il a repassé" },
+              "to": { "ar": "مِكْوَاةٌ", "fr": "un fer à repasser" },
+              "label": "ce par quoi on repasse"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l07.grammar-1#6",
+      "type": "question",
+      "prompt": { "fr": "Le mot {ar|مِكْنَسَةٌ} vient du verbe {ar|كَنَسَ} (« balayer »). Que désigne-t-il ?" },
+      "choices": [ { "fr": "Ce par quoi on balaie" }, { "fr": "Le lieu où l'on balaie" }, { "fr": "Celui qui balaie" } ],
+      "answer": 0,
+      "explain": "Le nom d'outil dit **par quoi** l'action se fait. Celui qui balaie serait un participe actif ({ar|كَانِسٌ}) ; le lieu, un nom de lieu."
+    },
+    {
+      "id": "medine-t3.l07.grammar-1#7",
+      "type": "tip",
+      "title": "Ne le confonds pas avec les autres dérivés",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "À partir d'un même verbe, on forme plusieurs noms. Prends {ar|فَتَحَ} (« ouvrir ») :"
+        },
+        {
+          "type": "table",
+          "header": ["Mot", "Nature", "Sens"],
+          "rows": [
+            ["{ar|فَاتِحٌ}", "participe actif", "celui qui ouvre"],
+            ["{ar|مَفْتُوحٌ}", "participe passif", "ce qui est ouvert"],
+            ["{ar|مِفْتَاحٌ}", "nom d'outil", "ce par quoi on ouvre"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Les trois modèles du livre commencent par un {ar|مِ} à **kasra**. Le nom de lieu et le participe passif commencent par un {ar|مَ} à **fatha** : {ar|مَكْتَبٌ}, {ar|مَكْتُوبٌ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l07.grammar-1#8",
+      "type": "sort",
+      "categories": [ { "fr": "un nom d'outil" }, { "fr": "un nom de lieu ou un participe passif" } ],
+      "cards": [
+        { "ar": "مِفْتَاحٌ", "category": 0 },
+        { "ar": "مَفْتُوحٌ", "category": 1 },
+        { "ar": "مِكْنَسَةٌ", "category": 0 },
+        { "ar": "مَطْبَخٌ", "category": 1 },
+        { "ar": "مِكْوَاةٌ", "category": 0 },
+        { "ar": "مَكْتُوبٌ", "category": 1 }
+      ],
+      "instruction": "Range chaque mot : nom d'outil ou autre ?",
+      "explain": "{ar|مِفْتَاحٌ}, {ar|مِكْنَسَةٌ} et {ar|مِكْوَاةٌ} sont des outils ({ar|مِ} à kasra). {ar|مَفْتُوحٌ} et {ar|مَكْتُوبٌ} sont des participes passifs, et {ar|مَطْبَخٌ} est un nom de lieu ({ar|مَ} à fatha)."
+    },
+    {
+      "id": "medine-t3.l07.grammar-1#9",
+      "type": "spot",
+      "instruction": "Touche le nom d'outil.",
+      "words": ["فَتَحَ", "زَيْدٌ", "الْبَابَ", "بِالْمِفْتَاحِ."],
+      "answers": [3],
+      "fr": "Zayd a ouvert la porte avec la clé.",
+      "explain": "{ar|الْمِفْتَاحُ} est ce par quoi on ouvre : c'est le nom d'outil de {ar|فَتَحَ}."
+    },
+    {
+      "id": "medine-t3.l07.grammar-1#10",
+      "type": "fill_gap",
+      "sentence": "كَنَسَتِ الْأُمُّ الْأَرْضَ بِ{0}.",
+      "fr": "La mère a balayé le sol avec le balai.",
+      "gaps": [ { "answers": ["الْمِكْنَسَةِ"] } ],
+      "options": ["الْمِكْنَسَةِ", "الْمِكْوَاةِ", "الْمِفْتَاحِ"],
+      "explain": "{ar|مِكْنَسَةٌ} est ce par quoi on balaie ({ar|كَنَسَ}). Après {ar|بِ}, le nom est au génitif : {ar|الْمِكْنَسَةِ}."
+    },
+    {
+      "id": "medine-t3.l07.grammar-1#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ouvre la porte avec la clé.",
+      "answers": ["أَفْتَحُ الْبَابَ بِالْمِفْتَاحِ.", "أَنَا أَفْتَحُ الْبَابَ بِالْمِفْتَاحِ."],
+      "explain": "{ar|أَفْتَحُ} (« j'ouvre »), {ar|الْبَابَ} à l'accusatif, puis {ar|بِالْمِفْتَاحِ} (« avec la clé »)."
+    }
+  ]
+}
