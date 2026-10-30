@@ -1,0 +1,164 @@
+{
+  "id": "medine-t3.l08.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t3.l08.quiz#1",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:qalam-rasas",
+      "distractors": ["w:qalam-hibr", "w:qalam-jaff"]
+    },
+    {
+      "id": "medine-t3.l08.quiz#2",
+      "type": "question",
+      "prompt": { "fr": "Qu'est-ce qu'un nom défini ({ar|مَعْرِفَةٌ}) ?" },
+      "choices": [
+        { "fr": "Un nom qui indique quelque chose de précis" },
+        { "fr": "Un nom qui n'a jamais d'article" },
+        { "fr": "Un nom qui porte toujours un tanwin" }
+      ],
+      "answer": 0,
+      "explain": "Le défini indique quelque chose de précis ({ar|مُعَيَّنٌ}). Un nom propre est défini sans article, et il peut porter un tanwin."
+    },
+    {
+      "id": "medine-t3.l08.quiz#3",
+      "type": "sort",
+      "categories": [ { "fr": "indéfini" }, { "fr": "défini" } ],
+      "cards": [
+        { "ar": "كِتَابُ طَالِبٍ", "category": 0 },
+        { "ar": "كِتَابُ زَيْدٍ", "category": 1 },
+        { "ar": "رَجُلٌ", "category": 0 },
+        { "ar": "أَنْتَ", "category": 1 },
+        { "ar": "الَّذِي", "category": 1 },
+        { "ar": "بَيْتُ مُدَرِّسٍ", "category": 0 },
+        { "ar": "هٰذِهِ", "category": 1 },
+        { "ar": "يَا وَلَدُ", "category": 1 }
+      ],
+      "instruction": "Range chaque nom : indéfini ou défini ?",
+      "explain": "Une annexion à un indéfini reste indéfinie ({ar|كِتَابُ طَالِبٍ}). Le pronom, le relatif, le démonstratif, l'annexion à un défini et le nom appelé sont définis."
+    },
+    {
+      "id": "medine-t3.l08.quiz#4",
+      "type": "question",
+      "prompt": { "fr": "Quelle sorte de nom défini est {ar|الَّذِينَ} ?" },
+      "choices": [
+        { "fr": "Un relatif ({ar|الِاسْمُ الْمَوْصُولُ})" },
+        { "fr": "Un pronom ({ar|الضَّمِيرُ})" },
+        { "fr": "Un démonstratif ({ar|اِسْمُ الْإِشَارَةِ})" }
+      ],
+      "answer": 0,
+      "explain": "{ar|الَّذِينَ} (« ceux qui ») relie un nom à une phrase : c'est un relatif."
+    },
+    {
+      "id": "medine-t3.l08.quiz#5",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|بَابُ مَدْرَسَةٍ}, la porte est définie." },
+      "answer": false,
+      "explain": "{ar|مَدْرَسَةٍ} est indéfini : l'annexion veut dire « une porte d'école »."
+    },
+    {
+      "id": "medine-t3.l08.quiz#6",
+      "type": "spot",
+      "instruction": "Touche les noms définis.",
+      "words": ["هٰذَا", "قَلَمُ", "طَالِبٍ", "وَكِتَابُ", "الْمُدَرِّسِ."],
+      "answers": [0, 3, 4],
+      "fr": "Voici un stylo d'étudiant et le livre de l'enseignant.",
+      "explain": "{ar|هٰذَا} est un démonstratif ; {ar|كِتَابُ الْمُدَرِّسِ} est défini (annexé à un nom avec l'article). {ar|قَلَمُ طَالِبٍ} est indéfini."
+    },
+    {
+      "id": "medine-t3.l08.quiz#7",
+      "type": "question",
+      "prompt": { "fr": "Tu appelles un garçon précis, celui qui est devant toi. Que devient le nom {ar|وَلَدٌ} ?" },
+      "choices": [
+        { "fr": "{ar|يَا وَلَدُ} : le tanwin disparaît et le nom est défini" },
+        { "fr": "{ar|يَا وَلَدًا} : le nom reste indéfini" }
+      ],
+      "answer": 0,
+      "shuffle": false,
+      "explain": "Un indéfini qu'on vise en l'appelant devient défini. On garde l'indéfini et le tanwin quand on n'appelle personne de précis ({ar|يَا رَجُلًا})."
+    },
+    {
+      "id": "medine-t3.l08.quiz#8",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:kis",
+      "distractors": ["w:lawha", "w:kharita"]
+    },
+    {
+      "id": "medine-t3.l08.quiz#9",
+      "type": "fill_gap",
+      "sentence": "هٰذِهِ {0} الْعَالَمِ.",
+      "fr": "Voici la carte du monde.",
+      "gaps": [ { "answers": ["خَرِيطَةُ"] } ],
+      "options": ["خَرِيطَةُ", "الْخَرِيطَةُ", "لَوْحَةُ"],
+      "explain": "Le premier terme d'une annexion n'a pas d'article : {ar|خَرِيطَةُ الْعَالَمِ}."
+    },
+    {
+      "id": "medine-t3.l08.quiz#10",
+      "type": "sort",
+      "categories": [ { "fr": "défini par l'article" }, { "fr": "annexé à un défini" }, { "fr": "défini par l'appel" } ],
+      "cards": [
+        { "ar": "الْكِتَابُ", "category": 0 },
+        { "ar": "الْبَابُ", "category": 0 },
+        { "ar": "كِتَابُ زَيْدٍ", "category": 1 },
+        { "ar": "قَلَمُهُ", "category": 1 },
+        { "ar": "يَا وَلَدُ", "category": 2 },
+        { "ar": "يَا شَيْخُ", "category": 2 }
+      ],
+      "instruction": "De quelle sorte est ce nom défini ?",
+      "explain": "{ar|الْكِتَابُ} et {ar|الْبَابُ} portent l'article. {ar|كِتَابُ زَيْدٍ} et {ar|قَلَمُهُ} sont annexés à un défini (un prénom, un pronom). {ar|يَا وَلَدُ} et {ar|يَا شَيْخُ} sont des indéfinis devenus définis par l'appel."
+    },
+    {
+      "id": "medine-t3.l08.quiz#11",
+      "type": "typing",
+      "ask": "question",
+      "question": "سَيَّارَةٌ",
+      "answers": ["سَيَّارَةُ الْمُدِيرِ"],
+      "fr": "la voiture du directeur",
+      "instruction": "Mets {ar|سَيَّارَةٌ} en annexion avec {ar|الْمُدِيرُ} pour dire « la voiture du directeur ».",
+      "explain": "Le premier terme perd son tanwin ; {ar|الْمُدِيرِ} est au génitif."
+    },
+    {
+      "id": "medine-t3.l08.quiz#12",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|سَلِمَ} ?" },
+      "choices": [ { "fr": "il a été sain et sauf" }, { "fr": "il a remis" }, { "fr": "il s'est épuisé" } ],
+      "answer": 0,
+      "explain": "{ar|سَلِمَ} : « être sain et sauf ». « Remettre » se dit {ar|سَلَّمَ}, et « s'épuiser » {ar|نَفِدَ}."
+    },
+    {
+      "id": "medine-t3.l08.quiz#13",
+      "type": "order",
+      "fr": "Dans le sac de Zayd, il y a de la nourriture.",
+      "answers": [["فِي", "كِيسِ", "زَيْدٍ", "طَعَامٌ"]],
+      "punctuation": ".",
+      "explain": "{ar|فِي كِيسِ زَيْدٍ} (annexion, au génitif après {ar|فِي}), puis {ar|طَعَامٌ}."
+    },
+    {
+      "id": "medine-t3.l08.quiz#14",
+      "type": "true_false",
+      "statement": { "fr": "{ar|نَفِدَ} veut dire « il a donné »." },
+      "answer": false,
+      "explain": "{ar|نَفِدَ} veut dire « il s'est épuisé ». « Donner » se dit {ar|أَعْطَى}."
+    },
+    {
+      "id": "medine-t3.l08.quiz#15",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je veux un stylo à bille.",
+      "answers": ["أُرِيدُ قَلَمًا جَافًّا.", "أَنَا أُرِيدُ قَلَمًا جَافًّا."],
+      "explain": "{ar|قَلَمًا جَافًّا} : le nom et son adjectif, tous deux à l'accusatif indéfini."
+    },
+    {
+      "id": "medine-t3.l08.quiz#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Garçon, donne-moi ton cahier !",
+      "answers": ["يَا وَلَدُ، أَعْطِنِي دَفْتَرَكَ."],
+      "explain": "{ar|يَا وَلَدُ} (sans tanwin), puis {ar|أَعْطِنِي دَفْتَرَكَ}."
+    }
+  ]
+}

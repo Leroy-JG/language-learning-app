@@ -192,6 +192,16 @@ Le `number` d'un chapitre est l'ordre des chapitres (affiché « Chapitre N »),
 - **Gradle dans un conteneur neuf** : le premier lancement télécharge tout ; `miroir.init.gradle` avec les deux blocs (dépôts et plugins) suffit.
 - **Typographie du générateur** : un `{ar|…}` dans un **titre** (activité, astuce) est refusé s'il n'est pas balisé, et un titre d'activité avec du texte arabe balisé est risqué à l'affichage : écrire « alif maqṣūra » en français plutôt que `ى` dans un titre d'activité. `…` (U+2026) est interdit même dans un `{ar|…}`.
 
+## 2 duodecies. Tome 3, cours 8 (`medine-t3/l08`, le défini et l'indéfini) : pièges rencontrés
+
+- **Une leçon surtout de rappel** : cinq des sept sortes de noms définis étaient déjà enseignées. Chercher dans `deja_enseigne.py` **et** dans le contenu (`w:ism-ishara`, `w:ism-mawsul`, `w:alam`, `w:damir`, `w:nida`, `w:munada`, `w:mudaf` existaient) avant de créer un terme ; ne créer de carte que pour les noms arabes vraiment nouveaux (`الْمُحَلَّى بِأَلْ`…).
+- **Deux mots identiques sans harakat dans un même exercice** : le validateur refuse `سَلِمَ` / `سَلَّمَ` (et `w:sallama` / `w:sallama-2`) dans un `match`, un `fill_gap` ou un `sort`, comme `بَابُ` / `بَابٌ` dans les options d'un `fill_gap`. Écrire un petit script de contrôle ou lancer le validateur après chaque activité.
+- **Plus de trois catégories** : les sept sortes de noms définis ne tiennent pas dans un `sort` (maximum 3) ; les couper en deux séries.
+- **Un hadith ou un verset dans une activité de pratique** : l'insérer en blocs `example` d'une astuce (le `dialogue` ne sert que pour les vrais échanges) ; ne demander en exercice que des mots dont le classement ne prête pas à discussion (les noms d'interrogation `مَتَى`, `مَا` : classement débattu, à ne pas demander).
+- **Un exemple de nom propre du PDF** (`والهِنْد`) peut se lire de deux façons ; trancher avec l'élément connu (`الْهِنْدُ`, l'Inde) et le noter dans `docs/sources-t3-lecon-N.md`.
+- **Une imprécision du PDF** : la diapositive écrit `النَّكِرَةُ هُوَ الْأَصْلُ…` ; ne citer que le fragment sûr.
+- **Pluriel absent du PDF** (`يَدٌ`) : accepter tous les pluriels des dictionnaires (`أَيْدٍ`, `أَيَادِي`) et le dire dans l'explication.
+
 ## 3. Vérifications automatiques
 
 ```

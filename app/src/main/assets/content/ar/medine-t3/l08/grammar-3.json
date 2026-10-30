@@ -1,0 +1,160 @@
+{
+  "id": "medine-t3.l08.grammar-3",
+  "type": "grammar",
+  "title": "Le nom annexé : défini ou indéfini ?",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t3.l08.grammar-3#1",
+      "type": "tip",
+      "title": "Le second terme décide",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand on annexe un nom à un nom **défini**, toute l'annexion est définie. Le second terme peut être de plusieurs sortes :"
+        },
+        {
+          "type": "table",
+          "header": ["Le second terme est…", "Exemple"],
+          "rows": [
+            ["un pronom", "{ar|كِتَابُهُ} (« son livre »)"],
+            ["un nom propre", "{ar|كِتَابُ حَامِدٍ} (« le livre de Ḥāmid »)"],
+            ["un démonstratif", "{ar|كِتَابُ هٰذَا} (« le livre de celui-ci »)"],
+            [
+              "un relatif",
+              "{ar|كِتَابُ الَّذِي خَرَجَ مِنَ الْفَصْلِ قَبْلَ قَلِيلٍ} (« le livre de celui qui est sorti de la classe il y a un instant »)"
+            ],
+            ["un nom avec l'article", "{ar|كِتَابُ الْمُدَرِّسِ} (« le livre de l'enseignant »)"]
+          ]
+        },
+        { "type": "note", "text": "{ar|قَبْلَ قَلِيلٍ} veut dire « il y a un instant »." }
+      ]
+    },
+    {
+      "id": "medine-t3.l08.grammar-3#2",
+      "type": "tip",
+      "title": "Annexé à un indéfini, il reste indéfini",
+      "blocks": [
+        { "type": "paragraph", "text": "Si le second terme est **indéfini**, toute l'annexion reste indéfinie." },
+        {
+          "type": "table",
+          "header": ["Annexion", "Sens"],
+          "rows": [
+            ["{ar|كِتَابُ طَالِبٍ}", "**un** livre d'étudiant"],
+            ["{ar|بَيْتُ مُدَرِّسٍ}", "**une** maison d'enseignant"]
+          ]
+        },
+        {
+          "type": "breakdown",
+          "ar": "كِتَابُ طَالِبٍ",
+          "fr": "un livre d'étudiant",
+          "parts": [
+            { "ar": "كِتَابُ", "fr": "le premier terme : sans article, sans tanwin" },
+            { "ar": "طَالِبٍ", "fr": "le second terme : indéfini, au génitif" }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Le premier terme ne prend jamais l'article, que le second terme soit défini ou indéfini."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l08.grammar-3#3",
+      "type": "question",
+      "prompt": { "fr": "Comment traduire {ar|بَابُ مَدْرَسَةٍ} ?" },
+      "choices": [ { "fr": "une porte d'école" }, { "fr": "la porte de l'école" } ],
+      "answer": 0,
+      "explain": "Le second terme {ar|مَدْرَسَةٍ} est indéfini (tanwin, pas d'article) : l'annexion l'est aussi. « La porte de l'école » se dit {ar|بَابُ الْمَدْرَسَةِ}."
+    },
+    {
+      "id": "medine-t3.l08.grammar-3#4",
+      "type": "sort",
+      "categories": [ { "fr": "indéfinie" }, { "fr": "définie" } ],
+      "cards": [
+        { "ar": "كِتَابُ زَيْدٍ", "category": 1 },
+        { "ar": "كِتَابُ طَالِبٍ", "category": 0 },
+        { "ar": "بَابُ الْمَدْرَسَةِ", "category": 1 },
+        { "ar": "بَابُ مَدْرَسَةٍ", "category": 0 },
+        { "ar": "كِتَابُهُ", "category": 1 },
+        { "ar": "بَيْتُ مُدَرِّسٍ", "category": 0 },
+        { "ar": "كِتَابُ هٰذَا", "category": 1 },
+        { "ar": "قَلَمُ الْمُدَرِّسِ", "category": 1 }
+      ],
+      "instruction": "Cette annexion est-elle indéfinie ou définie ?",
+      "explain": "Le second terme donne sa valeur à l'ensemble : un prénom, un pronom, un démonstratif ou un nom avec l'article rendent l'annexion définie ; un nom avec tanwin la laisse indéfinie."
+    },
+    {
+      "id": "medine-t3.l08.grammar-3#5",
+      "type": "tip",
+      "title": "Rendre un indéfini défini",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Annexer un nom à un défini est une façon de le rendre défini, comme l'article :"
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "كِتَابٌ", "fr": "un livre" },
+              "to": { "ar": "كِتَابُ زَيْدٍ", "fr": "le livre de Zayd" },
+              "label": "annexé à un prénom"
+            },
+            {
+              "from": { "ar": "بَابٌ", "fr": "une porte" },
+              "to": { "ar": "بَابُ الْبَيْتِ", "fr": "la porte de la maison" },
+              "label": "annexé à un nom avec l'article"
+            },
+            {
+              "from": { "ar": "قَلَمٌ", "fr": "un stylo" },
+              "to": { "ar": "قَلَمُهُ", "fr": "son stylo" },
+              "label": "annexé à un pronom"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l08.grammar-3#6",
+      "type": "spot",
+      "instruction": "Touche le second terme de l'annexion.",
+      "words": ["هٰذَا", "بَابُ", "الْمَدْرَسَةِ."],
+      "answers": [2],
+      "fr": "Voici la porte de l'école.",
+      "explain": "{ar|بَابُ} est le premier terme ; {ar|الْمَدْرَسَةِ} est le second terme, défini par l'article : toute l'annexion est définie."
+    },
+    {
+      "id": "medine-t3.l08.grammar-3#7",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|كِتَابُ طَالِبٍ}, le livre est un livre précis (défini)." },
+      "answer": false,
+      "explain": "{ar|طَالِبٍ} est indéfini : l'annexion veut dire « un livre d'étudiant »."
+    },
+    {
+      "id": "medine-t3.l08.grammar-3#8",
+      "type": "fill_gap",
+      "sentence": "هٰذَا {0} الْمَسْجِدِ.",
+      "fr": "Voici la porte de la mosquée.",
+      "gaps": [ { "answers": ["بَابُ"] } ],
+      "options": ["بَابُ", "الْبَابُ", "قَلَمُ"],
+      "explain": "Le premier terme n'a ni article ni tanwin : {ar|بَابُ الْمَسْجِدِ}."
+    },
+    {
+      "id": "medine-t3.l08.grammar-3#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "le livre de Ḥāmid",
+      "answers": ["كِتَابُ حَامِدٍ"],
+      "explain": "Le premier terme sans article ni tanwin, puis le prénom au génitif."
+    },
+    {
+      "id": "medine-t3.l08.grammar-3#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "un livre d'étudiant",
+      "answers": ["كِتَابُ طَالِبٍ"],
+      "explain": "Le second terme est indéfini : {ar|طَالِبٍ} avec le tanwin à la kasra."
+    }
+  ]
+}

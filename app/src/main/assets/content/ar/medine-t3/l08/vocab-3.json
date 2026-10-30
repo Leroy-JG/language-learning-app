@@ -1,0 +1,106 @@
+{
+  "id": "medine-t3.l08.vocab-3",
+  "type": "vocabulary",
+  "title": "Donner, remettre, préparer",
+  "icon": "hand",
+  "screens": [
+    { "id": "medine-t3.l08.vocab-3#1", "type": "present", "item": "w:aata" },
+    { "id": "medine-t3.l08.vocab-3#2", "type": "present", "item": "w:aadda" },
+    {
+      "id": "medine-t3.l08.vocab-3#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:aata",
+      "distractors": ["w:aadda", "w:ishtara"]
+    },
+    { "id": "medine-t3.l08.vocab-3#4", "type": "present", "item": "w:sallama-2" },
+    {
+      "id": "medine-t3.l08.vocab-3#5",
+      "type": "tip",
+      "title": "Les quatre formes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Retiens, pour chacun de ces verbes, le passé, le présent, l'impératif et le nom d'action :"
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action"],
+          "rows": [
+            ["{ar|أَعْطَى}", "{ar|يُعْطِي}", "{ar|أَعْطِ}", "{ar|إِعْطَاءً}"],
+            ["{ar|أَعَدَّ}", "{ar|يُعِدُّ}", "{ar|أَعِدَّ}", "{ar|إِعْدَادًا}"],
+            ["{ar|سَلَّمَ}", "{ar|يُسَلِّمُ}", "{ar|سَلِّمْ}", "{ar|تَسْلِيمًا}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Le nom d'action est écrit avec le tanwin à la fatha, comme dans le tableau du professeur."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l08.vocab-3#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:aata", "w:aadda", "w:sallama-2", "w:ishtara"]
+    },
+    {
+      "id": "medine-t3.l08.vocab-3#7",
+      "type": "tip",
+      "title": "Remettre ou saluer ?",
+      "blocks": [
+        { "type": "paragraph", "text": "Le verbe {ar|سَلَّمَ} a deux emplois. Ce qui le suit change :" },
+        {
+          "type": "table",
+          "header": ["Phrase", "Sens"],
+          "rows": [
+            ["{ar|سَلَّمْتُ الدَّفْتَرَ لِلْمُدَرِّسِ.}", "J'ai **remis** le cahier à l'enseignant."],
+            ["{ar|سَلَّمْتُ عَلَى الْمُدَرِّسِ.}", "J'ai **salué** l'enseignant."]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Pour remettre, on met la chose, puis {ar|لِ} et la personne. Pour saluer, on met {ar|عَلَى} et la personne : {ar|سَلَّمَ عَلَيْهِ} veut dire qu'on lui a dit {ar|السَّلَامُ عَلَيْكَ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l08.vocab-3#8",
+      "type": "true_false",
+      "statement": { "fr": "{ar|سَلَّمْتُ عَلَى الْمُدَرِّسِ} veut dire « j'ai remis quelque chose à l'enseignant »." },
+      "answer": false,
+      "explain": "Avec {ar|عَلَى}, {ar|سَلَّمَ} veut dire « saluer » : « j'ai salué l'enseignant »."
+    },
+    {
+      "id": "medine-t3.l08.vocab-3#9",
+      "type": "fill_gap",
+      "sentence": "{0} الْأُمُّ الْغَدَاءَ.",
+      "fr": "La mère a préparé le déjeuner.",
+      "gaps": [ { "answers": ["أَعَدَّتِ"] } ],
+      "options": ["أَعَدَّتِ", "أَعْطَتِ", "سَلَّمَتِ"],
+      "explain": "Préparer un repas se dit {ar|أَعَدَّ}. Le sujet {ar|الْأُمُّ} est féminin : {ar|أَعَدَّتِ}."
+    },
+    {
+      "id": "medine-t3.l08.vocab-3#10",
+      "type": "order",
+      "fr": "Donne-moi un cahier.",
+      "answers": [["أَعْطِنِي", "دَفْتَرًا"]],
+      "punctuation": ".",
+      "explain": "L'impératif {ar|أَعْطِ} et le pronom {ar|نِي} (« moi ») forment {ar|أَعْطِنِي}, puis l'objet à l'accusatif."
+    },
+    {
+      "id": "medine-t3.l08.vocab-3#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai remis le cahier à l'enseignant.",
+      "answers": [
+        "سَلَّمْتُ الدَّفْتَرَ لِلْمُدَرِّسِ.",
+        "أَنَا سَلَّمْتُ الدَّفْتَرَ لِلْمُدَرِّسِ.",
+        "أَعْطَيْتُ الدَّفْتَرَ لِلْمُدَرِّسِ.",
+        "أَنَا أَعْطَيْتُ الدَّفْتَرَ لِلْمُدَرِّسِ."
+      ],
+      "explain": "{ar|سَلَّمْتُ} (j'ai remis), puis la chose, puis {ar|لِلْمُدَرِّسِ} (à l'enseignant). Le professeur dit que {ar|سَلَّمَ الشَّيْءَ لَهُ} veut dire « le lui donner » : {ar|أَعْطَيْتُ} est donc accepté aussi."
+    },
+    { "id": "medine-t3.l08.vocab-3#12", "type": "typing", "ask": "fr", "item": "w:aadda" }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "id": "medine-t3.l08.grammar-2",
+  "type": "grammar",
+  "title": "Les sept sortes de noms définis",
+  "icon": "books",
+  "screens": [
+    {
+      "id": "medine-t3.l08.grammar-2#1",
+      "type": "tip",
+      "title": "Sept sortes de noms définis",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur répartit les noms définis ({ar|الْمَعَارِفُ}) en **sept sortes**. Tu en connais déjà la plupart."
+        },
+        {
+          "type": "table",
+          "header": ["Sorte", "Exemple du professeur"],
+          "rows": [
+            ["1. le pronom ({ar|الضَّمِيرُ})", "{ar|أَنْتَ زَيْدٌ.} (« Tu es Zayd. »)"],
+            ["2. le nom propre ({ar|الْعَلَمُ})", "{ar|زَيْدٌ فِي الْبَيْتِ.} (« Zayd est dans la maison. »)"],
+            ["3. le démonstratif ({ar|اِسْمُ الْإِشَارَةِ})", "{ar|هٰذَا زَيْدٌ.} (« Voici Zayd. »)"],
+            [
+              "4. le relatif ({ar|الِاسْمُ الْمَوْصُولُ})",
+              "{ar|جَاءَ الَّذِي ضَرَبَ زَيْدًا.} (« Celui qui a frappé Zayd est venu. »)"
+            ],
+            [
+              "5. le nom défini par l'article ({ar|الْمُحَلَّى بِأَلْ})",
+              "{ar|الْكِتَابُ فِي الْبَيْتِ.} (« Le livre est dans la maison. »)"
+            ],
+            [
+              "6. le nom annexé à un défini ({ar|الْمُضَافُ إِلَى مَعْرِفَةٍ})",
+              "{ar|هٰذَا كِتَابُ زَيْدٍ.} (« Voici le livre de Zayd. »)"
+            ],
+            ["7. le nom défini par l'appel ({ar|الْمُعَرَّفُ بِالنِّدَاءِ})", "{ar|يَا رَجُلُ.} (« Ô homme. »)"]
+          ]
+        }
+      ]
+    },
+    { "id": "medine-t3.l08.grammar-2#2", "type": "present", "item": "w:muhalla" },
+    {
+      "id": "medine-t3.l08.grammar-2#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle sorte de nom défini est {ar|الْكِتَابُ} ?" },
+      "choices": [
+        { "fr": "Un nom défini par l'article ({ar|الْمُحَلَّى بِأَلْ})" },
+        { "fr": "Un pronom ({ar|الضَّمِيرُ})" },
+        { "fr": "Un nom propre ({ar|الْعَلَمُ})" }
+      ],
+      "answer": 0,
+      "explain": "{ar|الْكِتَابُ} porte l'article {ar|الْ} : c'est un {ar|الْمُحَلَّى بِأَلْ}."
+    },
+    {
+      "id": "medine-t3.l08.grammar-2#4",
+      "type": "tip",
+      "title": "Le pronom et le nom propre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le pronom ({ar|الضَّمِيرُ}) n'est pas toujours un mot séparé comme {ar|أَنَا}, {ar|أَنْتَ} ou {ar|هُوَ}. Il peut aussi être **collé au verbe** :"
+        },
+        {
+          "type": "table",
+          "header": ["Mot", "Le pronom", "Sens"],
+          "rows": [
+            ["{ar|كَتَبْتَ}", "la lettre {ar|ت}", "tu (à un homme)"],
+            ["{ar|يَكْتُبُونَ}", "la lettre {ar|و}", "ils"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Le nom propre ({ar|الْعَلَمُ}) désigne une personne, un pays ou une ville : {ar|أَحْمَدُ}, {ar|الْهِنْدُ} (l'Inde), {ar|مَكَّةُ} (La Mecque)."
+        },
+        {
+          "type": "note",
+          "text": "Un nom propre est défini sans article : {ar|زَيْدٌ} porte un tanwin et reste défini."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l08.grammar-2#5",
+      "type": "sort",
+      "categories": [ { "fr": "pronom" }, { "fr": "nom propre" }, { "fr": "démonstratif" } ],
+      "cards": [
+        { "ar": "أَنَا", "category": 0 },
+        { "ar": "هُوَ", "category": 0 },
+        { "ar": "مَكَّةُ", "category": 1 },
+        { "ar": "أَحْمَدُ", "category": 1 },
+        { "ar": "هٰذِهِ", "category": 2 },
+        { "ar": "ذٰلِكَ", "category": 2 }
+      ],
+      "instruction": "Range chaque nom défini selon sa sorte.",
+      "explain": "{ar|أَنَا} et {ar|هُوَ} sont des pronoms ; {ar|مَكَّةُ} et {ar|أَحْمَدُ} sont des noms propres ; {ar|هٰذِهِ} et {ar|ذٰلِكَ} montrent quelque chose."
+    },
+    {
+      "id": "medine-t3.l08.grammar-2#6",
+      "type": "tip",
+      "title": "Le démonstratif, le relatif et l'article",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le démonstratif ({ar|اِسْمُ الْإِشَارَةِ}) montre quelque chose : {ar|هٰذَا}, {ar|ذٰلِكَ}, {ar|هٰذِهِ}, {ar|تِلْكَ}, {ar|هٰؤُلَاءِ}."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le relatif ({ar|الِاسْمُ الْمَوْصُولُ}) relie un nom à une phrase : {ar|الَّذِي}, {ar|الَّذِينَ}, {ar|الَّتِي}, {ar|اللَّاتِي}. Le professeur y range aussi {ar|مَا} (« ce que ») et {ar|مَنْ} (« celui qui »)."
+        },
+        { "type": "example", "ar": "أَفْهَمُ مَا تَقُولُ.", "fr": "Je comprends ce que tu dis." },
+        { "type": "example", "ar": "أُحِبُّ مَنْ يُسَاعِدُنِي.", "fr": "J'aime celui qui m'aide." },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "{ar|مَا} et {ar|مَنْ} ne sont des relatifs que s'ils veulent dire « ce que » et « celui qui ». Dans une question, ils interrogent : {ar|مَا هٰذَا؟} (« qu'est-ce que c'est ? »), {ar|مَنْ هٰذَا؟} (« qui est-ce ? »)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le nom défini par l'article ({ar|الْمُحَلَّى بِأَلْ}) : {ar|الْكِتَابُ}, {ar|الرَّجُلُ}."
+        }
+      ]
+    },
+    { "id": "medine-t3.l08.grammar-2#7", "type": "present", "item": "w:mudaf-marifa" },
+    { "id": "medine-t3.l08.grammar-2#8", "type": "present", "item": "w:muarraf-nida" },
+    {
+      "id": "medine-t3.l08.grammar-2#9",
+      "type": "sort",
+      "categories": [ { "fr": "relatif" }, { "fr": "nom défini par l'article" }, { "fr": "nom annexé à un défini" } ],
+      "cards": [
+        { "ar": "الَّذِي", "category": 0 },
+        { "ar": "الَّتِي", "category": 0 },
+        { "ar": "الْكِتَابُ", "category": 1 },
+        { "ar": "الرَّجُلُ", "category": 1 },
+        { "ar": "كِتَابُ زَيْدٍ", "category": 2 },
+        { "ar": "بَابُ الْمَدْرَسَةِ", "category": 2 }
+      ],
+      "instruction": "Range chaque nom défini selon sa sorte.",
+      "explain": "{ar|الَّذِي} et {ar|الَّتِي} sont des relatifs. {ar|الْكِتَابُ} et {ar|الرَّجُلُ} portent l'article. {ar|كِتَابُ زَيْدٍ} et {ar|بَابُ الْمَدْرَسَةِ} sont des annexions dont le second terme est défini."
+    },
+    {
+      "id": "medine-t3.l08.grammar-2#10",
+      "type": "question",
+      "prompt": { "fr": "Quelle sorte de nom défini est {ar|كِتَابُ زَيْدٍ} ?" },
+      "choices": [
+        { "fr": "Un nom annexé à un défini ({ar|الْمُضَافُ إِلَى مَعْرِفَةٍ})" },
+        { "fr": "Un nom défini par l'article ({ar|الْمُحَلَّى بِأَلْ})" },
+        { "fr": "Un nom défini par l'appel ({ar|الْمُعَرَّفُ بِالنِّدَاءِ})" }
+      ],
+      "answer": 0,
+      "explain": "Le premier terme n'a pas d'article : il est défini parce que le second terme, un prénom, l'est."
+    },
+    {
+      "id": "medine-t3.l08.grammar-2#11",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|مَا هٰذَا؟}, le mot {ar|مَا} est un relatif." },
+      "answer": false,
+      "explain": "Ici {ar|مَا} interroge (« qu'est-ce que ? »). Le relatif {ar|مَا} veut dire « ce que » : {ar|أَفْهَمُ مَا تَقُولُ}."
+    },
+    {
+      "id": "medine-t3.l08.grammar-2#12",
+      "type": "spot",
+      "instruction": "Touche les noms définis.",
+      "words": ["كِتَابُ", "زَيْدٍ", "فِي", "الْبَيْتِ."],
+      "answers": [0, 1, 3],
+      "fr": "Le livre de Zayd est dans la maison.",
+      "explain": "{ar|كِتَابُ} est défini parce qu'il est annexé au prénom {ar|زَيْدٍ} ; {ar|الْبَيْتِ} porte l'article ; seule la préposition {ar|فِي} n'est pas un nom."
+    },
+    {
+      "id": "medine-t3.l08.grammar-2#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Voici le livre de Zayd.",
+      "answers": ["هٰذَا كِتَابُ زَيْدٍ."],
+      "explain": "Le premier terme {ar|كِتَابُ} n'a ni article ni tanwin ; {ar|زَيْدٍ} est au génitif."
+    }
+  ]
+}

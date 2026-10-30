@@ -1,0 +1,101 @@
+{
+  "id": "medine-t3.l08.practice-5",
+  "type": "grammar",
+  "title": "Exercice 4 : parler à un camarade",
+  "icon": "speech",
+  "screens": [
+    {
+      "id": "medine-t3.l08.practice-5#1",
+      "type": "tip",
+      "title": "Exercice 4 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre propose deux exercices oraux : demander à un camarade de te donner son stylo, son livre ou son cahier, puis demander à un camarade de donner quelque chose à un autre."
+        },
+        { "type": "example", "ar": "أَعْطِنِي قَلَمَكَ.", "fr": "Donne-moi ton stylo." },
+        { "type": "example", "ar": "أَعْطِهِ كِتَابَكَ.", "fr": "Donne-lui ton livre." },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "قَلَمٌ", "fr": "un stylo" },
+              "to": { "ar": "قَلَمَكَ", "fr": "ton stylo" },
+              "label": "annexé au pronom {ar|كَ}"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Le pronom collé {ar|كَ} est défini : {ar|قَلَمَكَ} est donc défini. L'objet est à l'accusatif (fatha), après l'impératif."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l08.practice-5#2",
+      "type": "sort",
+      "categories": [ { "ar": "أَعْطِنِي" }, { "ar": "أَعْطِهِ" } ],
+      "cards": [
+        { "fr": "Donne-moi ton stylo.", "category": 0 },
+        { "fr": "Donne-lui ton livre.", "category": 1 },
+        { "fr": "Donne-moi ton cahier.", "category": 0 },
+        { "fr": "Donne-lui ton taille-crayon.", "category": 1 }
+      ],
+      "instruction": "À qui donne-t-on ?",
+      "explain": "{ar|نِي} veut dire « moi » ; {ar|هِ} veut dire « lui »."
+    },
+    {
+      "id": "medine-t3.l08.practice-5#3",
+      "type": "order",
+      "fr": "Donne-moi ton stylo.",
+      "answers": [["أَعْطِنِي", "قَلَمَكَ"]],
+      "punctuation": ".",
+      "explain": "L'impératif avec {ar|نِي}, puis l'objet avec {ar|كَ}."
+    },
+    {
+      "id": "medine-t3.l08.practice-5#4",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Donne-moi ton livre.",
+      "answers": ["أَعْطِنِي كِتَابَكَ."],
+      "explain": "{ar|أَعْطِنِي} puis {ar|كِتَابَكَ}, à l'accusatif."
+    },
+    {
+      "id": "medine-t3.l08.practice-5#5",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|قَلَمَكَ} est-il un nom défini ?" },
+      "choices": [
+        { "fr": "Il est annexé au pronom {ar|كَ}, qui est défini" },
+        { "fr": "Il porte l'article {ar|الْ}" },
+        { "fr": "C'est un nom propre" }
+      ],
+      "answer": 0,
+      "explain": "Annexé à un défini (ici un pronom), le nom devient défini."
+    },
+    {
+      "id": "medine-t3.l08.practice-5#6",
+      "type": "order",
+      "fr": "Donne-lui ton cahier.",
+      "answers": [["أَعْطِهِ", "دَفْتَرَكَ"]],
+      "punctuation": ".",
+      "explain": "{ar|هِ} (« lui ») est collé à l'impératif : {ar|أَعْطِهِ}."
+    },
+    {
+      "id": "medine-t3.l08.practice-5#7",
+      "type": "fill_gap",
+      "sentence": "{0} كِتَابَكَ.",
+      "fr": "Donne-lui ton livre.",
+      "gaps": [ { "answers": ["أَعْطِهِ"] } ],
+      "options": ["أَعْطِهِ", "أَعْطِنِي", "أَعْطَى"],
+      "explain": "« Lui » : {ar|هِ}. {ar|أَعْطِنِي كِتَابَكَ} voudrait dire « donne-moi ton livre »."
+    },
+    {
+      "id": "medine-t3.l08.practice-5#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Donne-lui ton taille-crayon.",
+      "answers": ["أَعْطِهِ مِبْرَاتَكَ."],
+      "explain": "{ar|مِبْرَاةٌ} perd son {ar|ة} devant {ar|كَ} : le {ar|ة} devient {ar|ت}."
+    }
+  ]
+}

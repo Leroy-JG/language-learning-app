@@ -1,0 +1,140 @@
+{
+  "id": "medine-t3.l08.dialogue-2",
+  "type": "dialogue",
+  "title": "Le cadeau",
+  "icon": "books",
+  "screens": [
+    {
+      "id": "medine-t3.l08.dialogue-2#1",
+      "type": "dialogue",
+      "title": "Le cadeau",
+      "intro": "Le marchand offre une affiche à Mālik. Mālik lit ce qu'elle contient : un verset du Coran et un hadith.",
+      "speakers": {
+        "C": { "name": "Mālik", "voice": "m2" },
+        "M": { "name": "Le marchand", "voice": "m1" },
+        "N": { "name": "Le narrateur", "voice": "f1" }
+      },
+      "lines": [
+        {
+          "speaker": "N",
+          "ar": "يُسَلِّمُ لَهُ الْوَلَدُ الْأَشْيَاءَ فِي كِيسٍ، وَيَدْفَعُ مَالِكٌ قِيمَتَهَا، وَيَخْرُجُ.",
+          "fr": "Le garçon lui remet les affaires dans un sachet, Mālik en paie le prix et sort."
+        },
+        {
+          "speaker": "M",
+          "ar": "يَا مَالِكُ، تَعَالَ. هٰذِهِ لَوْحَةٌ جَمِيلَةٌ تَحْوِي آيَاتٍ وَأَحَادِيثَ. هِيَ هَدِيَّةٌ لَكَ.",
+          "fr": "Mālik, viens. Voici une belle affiche qui contient des versets et des hadiths. C'est un cadeau pour toi."
+        },
+        { "speaker": "C", "ar": "شُكْرًا.", "fr": "Merci." },
+        { "speaker": "N", "ar": "يَقْرَأُ.", "fr": "Il lit." },
+        {
+          "speaker": "C",
+          "ar": "مَا عِنْدَكُمْ يَنْفَدُ وَمَا عِنْدَ اللَّهِ بَاقٍ.",
+          "fr": "« Ce qui est auprès de vous s'épuise, et ce qui est auprès d'Allah demeure. » (Coran 16:96)"
+        },
+        {
+          "speaker": "C",
+          "ar": "الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ.",
+          "fr": "« Le musulman est celui dont les musulmans sont à l'abri de la langue et de la main. »"
+        },
+        {
+          "speaker": "N",
+          "ar": "رَوَاهُ الشَّيْخَانِ.",
+          "fr": "Rapporté par les deux cheikhs (al-Bukhārī et Muslim)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l08.dialogue-2#2",
+      "type": "tip",
+      "title": "Un verset et un hadith",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur cite un verset (Coran 16:96) et un hadith que {ar|الشَّيْخَانِ} (« les deux cheikhs », c'est-à-dire al-Bukhārī et Muslim) ont rapporté. Ils emploient deux verbes de cette leçon :"
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "Dans le texte"],
+          "rows": [
+            ["{ar|نَفِدَ} (s'épuiser)", "{ar|مَا عِنْدَكُمْ يَنْفَدُ} : « ce qui est auprès de vous s'épuise »"],
+            [
+              "{ar|سَلِمَ} (être sain et sauf)",
+              "{ar|سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ} : « les musulmans sont à l'abri de sa langue et de sa main »"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Dans le hadith, {ar|مَنْ} est un relatif : {ar|الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ} veut dire « le musulman est **celui qui**… »."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l08.dialogue-2#3",
+      "type": "spot",
+      "instruction": "Touche le verbe qui veut dire « s'épuiser ».",
+      "words": ["مَا", "عِنْدَكُمْ", "يَنْفَدُ", "وَمَا", "عِنْدَ", "اللَّهِ", "بَاقٍ"],
+      "answers": [2],
+      "fr": "Ce qui est auprès de vous s'épuise, et ce qui est auprès d'Allah demeure.",
+      "explain": "{ar|يَنْفَدُ} est le présent de {ar|نَفِدَ}. {ar|بَاقٍ} (« qui demeure ») est un participe actif, pas un verbe."
+    },
+    {
+      "id": "medine-t3.l08.dialogue-2#4",
+      "type": "fill_gap",
+      "sentence": "الْمُسْلِمُ مَنْ {0} الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ.",
+      "fr": "Le musulman est celui dont les musulmans sont à l'abri de sa langue et de sa main.",
+      "gaps": [ { "answers": ["سَلِمَ"] } ],
+      "options": ["سَلِمَ", "نَفِدَ", "أَعَدَّ"],
+      "context": { "dialogue": "medine-t3.l08.dialogue-2#1" },
+      "explain": "{ar|سَلِمَ مِنْ} : « être à l'abri de, échapper à »."
+    },
+    {
+      "id": "medine-t3.l08.dialogue-2#5",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|مَنْ} dans {ar|الْمُسْلِمُ مَنْ سَلِمَ} ?" },
+      "choices": [ { "fr": "« celui qui » (relatif)" }, { "fr": "« qui ? » (interrogatif)" } ],
+      "answer": 0,
+      "shuffle": false,
+      "context": { "dialogue": "medine-t3.l08.dialogue-2#1" },
+      "explain": "Il n'y a pas de question ici : {ar|مَنْ} relie {ar|الْمُسْلِمُ} à la phrase {ar|سَلِمَ الْمُسْلِمُونَ}. C'est un relatif, donc un nom défini."
+    },
+    {
+      "id": "medine-t3.l08.dialogue-2#6",
+      "type": "question",
+      "prompt": { "fr": "Dans le hadith, de quoi les musulmans sont-ils à l'abri ?" },
+      "choices": [
+        { "fr": "de la langue et de la main du musulman" },
+        { "fr": "de sa richesse et de sa maison" },
+        { "fr": "de son livre et de son stylo" }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t3.l08.dialogue-2#1" },
+      "explain": "{ar|مِنْ لِسَانِهِ وَيَدِهِ} : de sa langue et de sa main."
+    },
+    {
+      "id": "medine-t3.l08.dialogue-2#7",
+      "type": "true_false",
+      "statement": { "fr": "Le verset dit que ce qui est auprès d'Allah s'épuise." },
+      "answer": false,
+      "context": { "dialogue": "medine-t3.l08.dialogue-2#1" },
+      "explain": "Il dit le contraire : ce qui est auprès de vous s'épuise ({ar|يَنْفَدُ}), mais ce qui est auprès d'Allah demeure ({ar|بَاقٍ})."
+    },
+    {
+      "id": "medine-t3.l08.dialogue-2#8",
+      "type": "order",
+      "fr": "Et ce qui est auprès d'Allah demeure.",
+      "answers": [["وَمَا", "عِنْدَ", "اللَّهِ", "بَاقٍ"]],
+      "punctuation": ".",
+      "explain": "Coran 16:96 : {ar|وَمَا عِنْدَ اللَّهِ بَاقٍ}."
+    },
+    {
+      "id": "medine-t3.l08.dialogue-2#9",
+      "type": "typing",
+      "ask": "audio",
+      "fr": "Ce qui est auprès de vous s'épuise.",
+      "answers": ["مَا عِنْدَكُمْ يَنْفَدُ."],
+      "explain": "Coran 16:96 : {ar|مَا عِنْدَكُمْ يَنْفَدُ}."
+    }
+  ]
+}

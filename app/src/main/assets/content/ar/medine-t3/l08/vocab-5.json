@@ -1,0 +1,84 @@
+{
+  "id": "medine-t3.l08.vocab-5",
+  "type": "vocabulary",
+  "title": "Les mots du texte",
+  "icon": "shop",
+  "screens": [
+    { "id": "medine-t3.l08.vocab-5#1", "type": "present", "item": "w:nawa" },
+    { "id": "medine-t3.l08.vocab-5#2", "type": "present", "item": "w:qima" },
+    {
+      "id": "medine-t3.l08.vocab-5#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:nawa",
+      "distractors": ["w:qima", "w:daftar"]
+    },
+    { "id": "medine-t3.l08.vocab-5#4", "type": "present", "item": "w:islami" },
+    {
+      "id": "medine-t3.l08.vocab-5#5",
+      "type": "tip",
+      "title": "L'adjectif de relation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le mot {ar|إِسْلَامِيٌّ} vient de {ar|الْإِسْلَامُ} : on ajoute {ar|يٌّ} à la fin. C'est l'adjectif de relation (la nisba)."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            { "from": { "ar": "الْإِسْلَامُ", "fr": "l'islam" }, "to": { "ar": "إِسْلَامِيٌّ", "fr": "islamique" } },
+            { "from": { "ar": "الْيَابَانُ", "fr": "le Japon" }, "to": { "ar": "يَابَانِيٌّ", "fr": "japonais" } }
+          ]
+        },
+        { "type": "example", "ar": "الْعَالَمُ الْإِسْلَامِيُّ.", "fr": "Le monde islamique." },
+        {
+          "type": "note",
+          "text": "L'adjectif suit le nom et s'accorde avec lui : le nom a l'article, l'adjectif aussi."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l08.vocab-5#6",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|أَيَّ نَوْعٍ تُرِيدُ؟} ?" },
+      "choices": [ { "fr": "Quelle sorte veux-tu ?" }, { "fr": "Quel prix veux-tu ?" }, { "fr": "Où veux-tu aller ?" } ],
+      "answer": 0,
+      "explain": "{ar|أَيُّ} veut dire « quel » et {ar|نَوْعٌ} « une sorte » : « quelle sorte veux-tu ? »."
+    },
+    { "id": "medine-t3.l08.vocab-5#7", "type": "present", "item": "w:sadaqa" },
+    { "id": "medine-t3.l08.vocab-5#8", "type": "present", "item": "w:fadl" },
+    {
+      "id": "medine-t3.l08.vocab-5#9",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:nawa", "w:qima", "w:islami", "w:sadaqa", "w:fadl"]
+    },
+    {
+      "id": "medine-t3.l08.vocab-5#10",
+      "type": "fill_gap",
+      "sentence": "الدَّفَاتِرُ {0} مُخْتَلِفَةٌ.",
+      "fr": "Les cahiers sont de sortes différentes.",
+      "gaps": [ { "answers": ["أَنْوَاعٌ"] } ],
+      "options": ["أَنْوَاعٌ", "نَوْعٌ", "قِيمَةٌ"],
+      "explain": "« Des sortes » se dit {ar|أَنْوَاعٌ}, le pluriel de {ar|نَوْعٌ}."
+    },
+    {
+      "id": "medine-t3.l08.vocab-5#11",
+      "type": "fill_gap",
+      "sentence": "سَلِمَ زَيْدٌ بِ{0} اللَّهِ.",
+      "fr": "Zayd est sain et sauf grâce à Allah.",
+      "gaps": [ { "answers": ["فَضْلِ"] } ],
+      "options": ["فَضْلِ", "قِيمَةِ", "صَدَقَةِ"],
+      "explain": "{ar|بِفَضْلِ اللَّهِ} : « par la grâce d'Allah »."
+    },
+    {
+      "id": "medine-t3.l08.vocab-5#12",
+      "type": "true_false",
+      "statement": { "fr": "{ar|صَدَقَةٌ} veut dire « une valeur »." },
+      "answer": false,
+      "explain": "{ar|صَدَقَةٌ} est une aumône. La valeur, le prix d'une chose, se dit {ar|قِيمَةٌ}."
+    },
+    { "id": "medine-t3.l08.vocab-5#13", "type": "build", "item": "w:sadaqa", "extra": ["ه"] },
+    { "id": "medine-t3.l08.vocab-5#14", "type": "typing", "ask": "fr", "item": "w:nawa" }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "id": "medine-t3.l08.practice-6",
+  "type": "grammar",
+  "title": "Exercice 5 : les verbes",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l08.practice-6#1",
+      "type": "tip",
+      "title": "Exercice 5 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre fait apprendre les verbes de la leçon avec leur présent, dans des phrases :"
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent"],
+          "rows": [
+            ["{ar|نَادَى}", "{ar|يُنَادِي}"],
+            ["{ar|دَفَعَ}", "{ar|يَدْفَعُ}"],
+            ["{ar|نَفِدَ}", "{ar|يَنْفَدُ}"],
+            ["{ar|سَلَّمَ}", "{ar|يُسَلِّمُ}"],
+            ["{ar|سَلِمَ}", "{ar|يَسْلَمُ}"]
+          ]
+        },
+        {
+          "type": "example",
+          "ar": "نَفِدَتْ نُسَخُ هٰذَا الْكِتَابِ مِنَ الْمَكْتَبَةِ.",
+          "fr": "Les exemplaires de ce livre sont épuisés à la bibliothèque."
+        },
+        {
+          "type": "example",
+          "ar": "سَلَّمْتُ الدَّفْتَرَ لِلْمُدَرِّسِ.",
+          "fr": "J'ai remis le cahier à l'enseignant."
+        },
+        {
+          "type": "example",
+          "ar": "اِنْقَلَبَتْ سَيَّارَتُهُ وَلٰكِنَّهُ سَلِمَ بِفَضْلِ اللَّهِ.",
+          "fr": "Sa voiture s'est renversée, mais il est sain et sauf grâce à Allah."
+        },
+        { "type": "note", "text": "L'impératif de {ar|نَادَى} est {ar|نَادِ} : le {ar|ي} final tombe." }
+      ]
+    },
+    {
+      "id": "medine-t3.l08.practice-6#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "نَادَى",
+      "answers": ["يُنَادِي"],
+      "fr": "il appelle",
+      "instruction": "Écris le présent de ce verbe.",
+      "explain": "Présent de {ar|نَادَى} : {ar|يُنَادِي}."
+    },
+    {
+      "id": "medine-t3.l08.practice-6#3",
+      "type": "fill_gap",
+      "sentence": "نَفِدَتْ {0} هٰذَا الْكِتَابِ مِنَ الْمَكْتَبَةِ.",
+      "fr": "Les exemplaires de ce livre sont épuisés à la bibliothèque.",
+      "gaps": [ { "answers": ["نُسَخُ"] } ],
+      "options": ["نُسَخُ", "قِيمَةُ", "أَنْوَاعُ"],
+      "explain": "{ar|نُسَخُ} est le pluriel de {ar|نُسْخَةٌ} (« un exemplaire »). Ce sont les exemplaires qui s'épuisent."
+    },
+    {
+      "id": "medine-t3.l08.practice-6#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "دَفَعَ",
+      "answers": ["يَدْفَعُ"],
+      "fr": "il pousse (il paie)",
+      "instruction": "Écris le présent de ce verbe.",
+      "explain": "Présent de {ar|دَفَعَ} : {ar|يَدْفَعُ}, avec une damma sur la 2ᵉ lettre."
+    },
+    {
+      "id": "medine-t3.l08.practice-6#5",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|سَلَّمَ عَلَيْهِ} ?" },
+      "choices": [ { "fr": "Il l'a salué" }, { "fr": "Il lui a remis quelque chose" }, { "fr": "Il s'est épuisé" } ],
+      "answer": 0,
+      "explain": "Avec {ar|عَلَى}, {ar|سَلَّمَ} veut dire « saluer » : on lui a dit {ar|السَّلَامُ عَلَيْكَ}."
+    },
+    {
+      "id": "medine-t3.l08.practice-6#6",
+      "type": "true_false",
+      "statement": { "fr": "L'impératif de {ar|نَادَى} est {ar|نَادِ}." },
+      "answer": true,
+      "explain": "Le {ar|ي} final du verbe tombe à l'impératif : {ar|نَادِ}."
+    },
+    {
+      "id": "medine-t3.l08.practice-6#7",
+      "type": "order",
+      "fr": "Sa voiture s'est renversée, mais il est sain et sauf grâce à Allah.",
+      "answers": [["اِنْقَلَبَتْ", "سَيَّارَتُهُ", "وَلٰكِنَّهُ", "سَلِمَ", "بِفَضْلِ", "اللَّهِ"]],
+      "punctuation": ".",
+      "explain": "{ar|اِنْقَلَبَتْ سَيَّارَتُهُ} : le verbe au féminin, puis son sujet ; {ar|وَلٰكِنَّهُ سَلِمَ} ; {ar|بِفَضْلِ اللَّهِ}."
+    },
+    {
+      "id": "medine-t3.l08.practice-6#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "يَسْلَمُ",
+      "answers": ["سَلِمَ"],
+      "fr": "il a été sain et sauf",
+      "instruction": "Écris le passé de ce verbe.",
+      "explain": "Passé de {ar|يَسْلَمُ} : {ar|سَلِمَ}."
+    }
+  ]
+}

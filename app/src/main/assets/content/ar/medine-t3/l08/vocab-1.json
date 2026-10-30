@@ -1,0 +1,100 @@
+{
+  "id": "medine-t3.l08.vocab-1",
+  "type": "vocabulary",
+  "title": "Les stylos",
+  "icon": "pen",
+  "screens": [
+    { "id": "medine-t3.l08.vocab-1#1", "type": "present", "item": "w:qalam-hibr" },
+    { "id": "medine-t3.l08.vocab-1#2", "type": "present", "item": "w:qalam-jaff" },
+    {
+      "id": "medine-t3.l08.vocab-1#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:qalam-hibr",
+      "distractors": ["w:qalam-jaff", "w:qalam"]
+    },
+    {
+      "id": "medine-t3.l08.vocab-1#4",
+      "type": "tip",
+      "title": "Annexion ou adjectif ?",
+      "blocks": [
+        { "type": "paragraph", "text": "Ces deux stylos se ressemblent, mais le second mot n'a pas le même rôle :" },
+        {
+          "type": "table",
+          "header": ["Expression", "Le second mot", "Le premier mot…"],
+          "rows": [
+            ["{ar|قَلَمُ حِبْرٍ}", "un nom : {ar|حِبْرٌ} (de l'encre)", "n'a pas de tanwin (annexion)"],
+            ["{ar|قَلَمٌ جَافٌّ}", "un adjectif : {ar|جَافٌّ} (sec)", "garde son tanwin"]
+          ]
+        },
+        {
+          "type": "breakdown",
+          "ar": "قَلَمُ حِبْرٍ",
+          "fr": "un stylo à encre",
+          "parts": [
+            { "ar": "قَلَمُ", "fr": "le premier terme : le stylo" },
+            { "ar": "حِبْرٍ", "fr": "le second terme : l'encre, indéfini, au génitif" }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Les deux expressions sont indéfinies : pas d'article, et une annexion à un indéfini reste indéfinie."
+        }
+      ]
+    },
+    { "id": "medine-t3.l08.vocab-1#5", "type": "present", "item": "w:qalam-rasas" },
+    {
+      "id": "medine-t3.l08.vocab-1#6",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:qalam-rasas",
+      "distractors": ["w:qalam-hibr", "w:qalam-jaff"]
+    },
+    {
+      "id": "medine-t3.l08.vocab-1#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:qalam-hibr", "w:qalam-jaff", "w:qalam-rasas", "w:qalam"]
+    },
+    {
+      "id": "medine-t3.l08.vocab-1#8",
+      "type": "sort",
+      "categories": [ { "fr": "annexion" }, { "fr": "nom + adjectif" } ],
+      "cards": [
+        { "ar": "قَلَمُ حِبْرٍ", "category": 0 },
+        { "ar": "قَلَمٌ جَافٌّ", "category": 1 },
+        { "ar": "كِتَابُ طَالِبٍ", "category": 0 },
+        { "ar": "كِتَابٌ جَدِيدٌ", "category": 1 },
+        { "ar": "بَيْتُ مُدَرِّسٍ", "category": 0 },
+        { "ar": "بَيْتٌ كَبِيرٌ", "category": 1 }
+      ],
+      "instruction": "Le second mot dit-il « de quoi, à qui » (annexion) ou « comment » (adjectif) ?",
+      "explain": "{ar|حِبْرٍ}, {ar|طَالِبٍ} et {ar|مُدَرِّسٍ} sont des noms (de l'encre, d'un étudiant, d'un enseignant) : annexion, premier mot sans tanwin. {ar|جَافٌّ}, {ar|جَدِيدٌ} et {ar|كَبِيرٌ} disent comment est la chose : adjectifs, tanwin sur les deux mots."
+    },
+    {
+      "id": "medine-t3.l08.vocab-1#9",
+      "type": "fill_gap",
+      "sentence": "يَكْتُبُ زَيْدٌ {0}.",
+      "fr": "Zayd écrit avec un crayon de papier.",
+      "gaps": [ { "answers": ["بِقَلَمِ رَصَاصٍ"] } ],
+      "options": ["بِقَلَمِ رَصَاصٍ", "بِقَلَمِ حِبْرٍ", "بِقَلَمٍ جَافٍّ"],
+      "explain": "Un crayon de papier se dit {ar|قَلَمُ رَصَاصٍ} ; après {ar|بِ}, le premier terme est au génitif."
+    },
+    {
+      "id": "medine-t3.l08.vocab-1#10",
+      "type": "true_false",
+      "statement": { "fr": "{ar|قَلَمٌ جَافٌّ} veut dire « un crayon de papier »." },
+      "answer": false,
+      "explain": "{ar|قَلَمٌ جَافٌّ} est un stylo à bille. Le crayon de papier se dit {ar|قَلَمُ رَصَاصٍ}."
+    },
+    { "id": "medine-t3.l08.vocab-1#11", "type": "typing", "ask": "fr", "item": "w:qalam-jaff" },
+    {
+      "id": "medine-t3.l08.vocab-1#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd écrit avec un stylo à encre.",
+      "answers": ["يَكْتُبُ زَيْدٌ بِقَلَمِ حِبْرٍ.", "زَيْدٌ يَكْتُبُ بِقَلَمِ حِبْرٍ."],
+      "explain": "{ar|بِقَلَمِ حِبْرٍ} : le premier terme sans tanwin, à la kasra après {ar|بِ}."
+    }
+  ]
+}
