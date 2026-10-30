@@ -1,0 +1,51 @@
+{
+  "id": "medine-t3.l06.vocab-10",
+  "type": "vocabulary",
+  "title": "Des mots du texte",
+  "icon": "speech",
+  "screens": [
+    { "id": "medine-t3.l06.vocab-10#1", "type": "present", "item": "w:mushrif" },
+    { "id": "medine-t3.l06.vocab-10#2", "type": "present", "item": "w:sakin" },
+    { "id": "medine-t3.l06.vocab-10#3", "type": "present", "item": "p:bi-idhn-allah" },
+    {
+      "id": "medine-t3.l06.vocab-10#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:mushrif",
+      "distractors": ["w:sakin", "w:mudarris"]
+    },
+    {
+      "id": "medine-t3.l06.vocab-10#5",
+      "type": "fill_gap",
+      "sentence": "هُوَ {0} فِي الْمَهْجَعِ الثَّانِي.",
+      "fr": "Il habite dans le deuxième dortoir.",
+      "gaps": [ { "answers": ["سَاكِنٌ"] } ],
+      "options": ["سَاكِنٌ", "مُشْرِفٌ", "مُسْتَعِدٌّ"],
+      "explain": "{ar|سَاكِنٌ} : « qui habite » (participe actif de {ar|سَكَنَ}). {ar|مُشْرِفٌ} est un responsable."
+    },
+    {
+      "id": "medine-t3.l06.vocab-10#6",
+      "type": "order",
+      "fr": "Le responsable est dans son bureau.",
+      "answers": [["الْمُشْرِفُ", "فِي", "مَكْتَبِهِ"]],
+      "punctuation": ".",
+      "explain": "{ar|الْمُشْرِفُ} (sujet), {ar|فِي}, puis {ar|مَكْتَبِهِ} : « son bureau »."
+    },
+    {
+      "id": "medine-t3.l06.vocab-10#7",
+      "type": "true_false",
+      "statement": { "fr": "{ar|بِإِذْنِ اللَّهِ} veut dire « avec la permission d'Allah »." },
+      "answer": true,
+      "explain": "{ar|إِذْنٌ} veut dire « permission ». On le dit, comme {ar|إِنْ شَاءَ اللَّهُ}, pour parler de l'avenir."
+    },
+    { "id": "medine-t3.l06.vocab-10#8", "type": "build", "item": "w:sakin", "extra": ["ش"] },
+    {
+      "id": "medine-t3.l06.vocab-10#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Nous nous retrouverons, avec la permission d'Allah.",
+      "answers": ["سَنَلْتَقِي بِإِذْنِ اللَّهِ.", "بِإِذْنِ اللَّهِ سَنَلْتَقِي."],
+      "explain": "{ar|سَنَلْتَقِي} : « nous nous retrouverons » (futur avec {ar|سَ}), puis {ar|بِإِذْنِ اللَّهِ}."
+    }
+  ]
+}

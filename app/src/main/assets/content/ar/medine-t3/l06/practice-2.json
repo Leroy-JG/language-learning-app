@@ -1,0 +1,113 @@
+{
+  "id": "medine-t3.l06.practice-2",
+  "type": "grammar",
+  "title": "Exercice 2 : la règle",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t3.l06.practice-2#1",
+      "type": "tip",
+      "title": "Exercice 2 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre explique que {ar|مَوْعِدٌ} vient de {ar|وَعَدَ} {ar|يَعِدُ} et sert à dire le moment de la promesse ou son lieu : on l'appelle nom de temps dans le premier cas, nom de lieu dans le second. Puis il rappelle la règle, en arabe. Lis-la : tu en connais chaque idée."
+        },
+        {
+          "type": "example",
+          "ar": "اِسْمَا الزَّمَانِ وَالْمَكَانِ اسْمَانِ مَصُوغَانِ لِلدَّلَالَةِ عَلَى زَمَانِ الْفِعْلِ أَوْ مَكَانِهِ.",
+          "fr": "Le nom de temps et le nom de lieu sont deux noms formés pour indiquer le moment ou le lieu de l'action."
+        },
+        {
+          "type": "example",
+          "ar": "وَيُصَاغَانِ مِنَ الْفِعْلِ الثُّلَاثِيِّ الْمُجَرَّدِ عَلَى وَزْنِ مَفْعَلٍ وَمَفْعِلٍ.",
+          "fr": "Ils sont formés à partir du verbe de trois lettres sans lettre ajoutée, sur les modèles mafʿal et mafʿil."
+        },
+        {
+          "type": "example",
+          "ar": "وَيَأْتِيَانِ عَلَى وَزْنِ مَفْعَلٍ إِذَا كَانَ الْفِعْلُ نَاقِصًا، أَوْ كَانَ الْمُضَارِعُ مَفْتُوحَ الْعَيْنِ أَوْ مَضْمُومَهَا.",
+          "fr": "Ils ont le modèle mafʿal si le verbe est incomplet, ou si la 2ᵉ lettre du présent a une fatha ou une damma."
+        },
+        {
+          "type": "example",
+          "ar": "وَيَأْتِيَانِ عَلَى وَزْنِ مَفْعِلٍ إِذَا كَانَ الْفِعْلُ الصَّحِيحُ الْآخِرِ مَكْسُورَ الْعَيْنِ فِي الْمُضَارِعِ، أَوْ كَانَ مِثَالًا صَحِيحَ الْآخِرِ.",
+          "fr": "Ils ont le modèle mafʿil si le verbe à finale saine a la 2ᵉ lettre à la kasra au présent, ou si c'est un verbe mithāl à finale saine."
+        },
+        {
+          "type": "example",
+          "ar": "وَقَدْ تَلْحَقُ مَفْعِلًا وَمَفْعَلًا هَاءُ التَّأْنِيثِ كَمَا فِي مَدْرَسَةٍ وَمَحْكَمَةٍ وَمَكْتَبَةٍ وَمَنْزِلَةٍ.",
+          "fr": "Un {ar|ة} peut s'ajouter à mafʿil et à mafʿal, comme dans madrasa, maḥkama, maktaba et manzila."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l06.practice-2#2",
+      "type": "question",
+      "prompt": { "fr": "Selon le professeur, à partir de quel verbe forme-t-on le nom de lieu et le nom de temps ?" },
+      "choices": [
+        { "fr": "D'un verbe de trois lettres sans lettre ajoutée" },
+        { "fr": "D'un verbe de quatre lettres" },
+        { "fr": "De n'importe quel verbe" }
+      ],
+      "answer": 0,
+      "explain": "Ils sont formés de {ar|الْفِعْلِ الثُّلَاثِيِّ الْمُجَرَّدِ} : le verbe de trois lettres sans lettre ajoutée."
+    },
+    {
+      "id": "medine-t3.l06.practice-2#3",
+      "type": "fill_gap",
+      "sentence": "يُصَاغَانِ مِنَ الْفِعْلِ {0} الْمُجَرَّدِ.",
+      "fr": "Ils sont formés à partir du verbe de trois lettres sans lettre ajoutée.",
+      "gaps": [ { "answers": ["الثُّلَاثِيِّ"] } ],
+      "options": ["الثُّلَاثِيِّ", "الْمَاضِي", "الْمُضَارِعِ"],
+      "explain": "{ar|الثُّلَاثِيُّ} veut dire « de trois lettres »."
+    },
+    {
+      "id": "medine-t3.l06.practice-2#4",
+      "type": "fill_gap",
+      "sentence": "يَأْتِيَانِ عَلَى وَزْنِ مَفْعَلٍ إِذَا كَانَ الْفِعْلُ {0}.",
+      "fr": "Ils ont le modèle mafʿal si le verbe est incomplet.",
+      "gaps": [ { "answers": ["نَاقِصًا"] } ],
+      "options": ["نَاقِصًا", "مِثَالًا"],
+      "explain": "Un verbe incomplet ({ar|نَاقِصٌ}) donne {ar|مَفْعَلٌ}. Un verbe {ar|مِثَالٌ} à finale saine donne {ar|مَفْعِلٌ}."
+    },
+    {
+      "id": "medine-t3.l06.practice-2#5",
+      "type": "question",
+      "prompt": {
+        "fr": "Un verbe sain à la fin a un présent à la kasra (comme {ar|يَجْلِسُ}). Quelle voyelle sur la 2ᵉ lettre de son nom de lieu ?"
+      },
+      "choices": [ { "fr": "Une kasra" }, { "fr": "Une fatha" }, { "fr": "Une damma" } ],
+      "answer": 0,
+      "explain": "Selon le professeur : verbe à finale saine et 2ᵉ lettre du présent à la kasra, donc {ar|مَفْعِلٌ} : {ar|مَجْلِسٌ}."
+    },
+    {
+      "id": "medine-t3.l06.practice-2#6",
+      "type": "sort",
+      "categories": [ { "fr": "une fatha" }, { "fr": "une kasra" } ],
+      "cards": [
+        { "fr": "le verbe est incomplet", "category": 0 },
+        { "fr": "le présent est à la damma", "category": 0 },
+        { "fr": "le présent est à la fatha", "category": 0 },
+        { "fr": "le présent est à la kasra (verbe sain)", "category": 1 },
+        { "fr": "le verbe est mithāl (finale saine)", "category": 1 }
+      ],
+      "instruction": "Quelle voyelle sur la 2ᵉ lettre du nom ?",
+      "explain": "Fatha : verbe incomplet, ou présent à la fatha ou à la damma. Kasra : verbe sain au présent à la kasra, ou verbe {ar|مِثَالٌ} à finale saine."
+    },
+    {
+      "id": "medine-t3.l06.practice-2#7",
+      "type": "true_false",
+      "statement": { "fr": "Le professeur dit qu'un {ar|ة} peut s'ajouter aux deux modèles du nom de lieu." },
+      "answer": true,
+      "explain": "Il cite {ar|مَدْرَسَةٌ}, {ar|مَحْكَمَةٌ}, {ar|مَكْتَبَةٌ} et {ar|مَنْزِلَةٌ}."
+    },
+    {
+      "id": "medine-t3.l06.practice-2#8",
+      "type": "order",
+      "fr": "Ils sont formés à partir du verbe de trois lettres.",
+      "answers": [["يُصَاغَانِ", "مِنَ", "الْفِعْلِ", "الثُّلَاثِيِّ"]],
+      "punctuation": ".",
+      "explain": "{ar|يُصَاغَانِ} est un verbe au passif (« ils sont formés »)."
+    }
+  ]
+}

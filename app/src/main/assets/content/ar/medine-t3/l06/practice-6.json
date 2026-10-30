@@ -1,0 +1,102 @@
+{
+  "id": "medine-t3.l06.practice-6",
+  "type": "grammar",
+  "title": "Exercice 4 : phrases 1 à 3",
+  "icon": "eye",
+  "screens": [
+    {
+      "id": "medine-t3.l06.practice-6#1",
+      "type": "tip",
+      "title": "Exercice 4 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne sept phrases (un propos, quatre versets et un hadith). Pour chacune, il faut trouver les noms de lieu ou de temps, leur modèle et le verbe dont ils viennent. Les versets sont cités entre « » avec leur référence."
+        },
+        {
+          "type": "note",
+          "text": "Les mots {ar|بِحَيْثُ} (« là où ») et {ar|أَيْ} (« c'est-à-dire ») servent à expliquer la phrase."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l06.practice-6#2",
+      "type": "spot",
+      "instruction": "Touche les deux noms de lieu.",
+      "words": ["هُوَ", "مِنِّي", "بِمَرْأًى", "وَمَسْمَعٍ،", "أَيْ", "بِحَيْثُ", "أَرَاهُ", "وَأَسْمَعُ", "كَلَامَهُ."],
+      "answers": [2, 3],
+      "fr": "On dit : « il est à ma vue et à mon ouïe », c'est-à-dire là où je le vois et où j'entends ses paroles.",
+      "explain": "{ar|مَرْأًى} (de {ar|رَأَى}) : le lieu d'où l'on voit. {ar|مَسْمَعٌ} (de {ar|سَمِعَ}) : le lieu d'où l'on entend."
+    },
+    {
+      "id": "medine-t3.l06.practice-6#3",
+      "type": "question",
+      "prompt": { "fr": "De quels verbes viennent {ar|مَرْأًى} et {ar|مَسْمَعٌ} ?" },
+      "choices": [
+        { "fr": "{ar|رَأَى} et {ar|سَمِعَ}" },
+        { "fr": "{ar|رَوَى} et {ar|سَمِعَ}" },
+        { "fr": "{ar|رَأَى} et {ar|سَكَنَ}" }
+      ],
+      "answer": 0,
+      "explain": "{ar|رَأَى} (« voir », présent {ar|يَرَى}) et {ar|سَمِعَ} (« entendre », présent {ar|يَسْمَعُ}) : les deux noms sont en {ar|مَفْعَلٌ}."
+    },
+    {
+      "id": "medine-t3.l06.practice-6#4",
+      "type": "spot",
+      "instruction": "Touche le nom de temps.",
+      "words": ["إِنَّ", "مَوْعِدَهُمُ", "الصُّبْحُ", "أَلَيْسَ", "الصُّبْحُ", "بِقَرِيبٍ؟"],
+      "answers": [1],
+      "fr": "Coran 11:81 : « Leur rendez-vous est pour le matin. Le matin n'est-il pas proche ? »",
+      "explain": "{ar|مَوْعِدٌ} (de {ar|وَعَدَ} {ar|يَعِدُ}, un verbe {ar|مِثَالٌ}) est ici un nom de temps : le moment promis, le matin."
+    },
+    {
+      "id": "medine-t3.l06.practice-6#5",
+      "type": "question",
+      "prompt": { "fr": "Dans ce verset, {ar|مَوْعِدٌ} est un nom…" },
+      "choices": [ { "fr": "de temps" }, { "fr": "de lieu" } ],
+      "answer": 0,
+      "explain": "Le moment promis est « le matin » ({ar|الصُّبْحُ}) : c'est un nom de temps."
+    },
+    {
+      "id": "medine-t3.l06.practice-6#6",
+      "type": "spot",
+      "instruction": "Touche le nom de lieu.",
+      "words": ["لَقَدْ", "كَانَ", "لِسَبَإٍ", "فِي", "مَسْكَنِهِمْ", "آيَةٌ"],
+      "answers": [4],
+      "fr": "Coran 34:15 : « Il y avait pour Saba, dans leur habitation, un signe. »",
+      "explain": "{ar|مَسْكَنٌ} (de {ar|سَكَنَ} {ar|يَسْكُنُ}) : le lieu où l'on habite. {ar|سَبَأٌ} (Saba) est un nom propre."
+    },
+    {
+      "id": "medine-t3.l06.practice-6#7",
+      "type": "question",
+      "prompt": { "fr": "De quel verbe vient {ar|مَسْكَنٌ} ?" },
+      "choices": [ { "ar": "سَكَنَ" }, { "ar": "سَكَتَ" }, { "ar": "سَكَبَ" } ],
+      "answer": 0,
+      "explain": "{ar|سَكَنَ} (« habiter », présent {ar|يَسْكُنُ} : damma) donne {ar|مَسْكَنٌ}."
+    },
+    {
+      "id": "medine-t3.l06.practice-6#8",
+      "type": "sort",
+      "categories": [ { "fr": "une fatha" }, { "fr": "une kasra" } ],
+      "cards": [
+        { "ar": "مَسْمَعٌ", "category": 0 },
+        { "ar": "مَرْأًى", "category": 0 },
+        { "ar": "مَسْكَنٌ", "category": 0 },
+        { "ar": "مَوْعِدٌ", "category": 1 },
+        { "ar": "مَوْقِفٌ", "category": 1 }
+      ],
+      "instruction": "Fatha ou kasra ?",
+      "explain": "{ar|مَسْمَعٌ} ({ar|يَسْمَعُ}), {ar|مَرْأًى} (verbe incomplet) et {ar|مَسْكَنٌ} ({ar|يَسْكُنُ}) ont une fatha. {ar|مَوْعِدٌ} et {ar|مَوْقِفٌ} viennent de verbes {ar|مِثَالٌ} : kasra."
+    },
+    {
+      "id": "medine-t3.l06.practice-6#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "سَمِعَ يَسْمَعُ",
+      "answers": ["مَسْمَعٌ"],
+      "fr": "un lieu d'où l'on entend",
+      "instruction": "Écris le nom de lieu de ce verbe.",
+      "explain": "Le présent {ar|يَسْمَعُ} a une fatha : {ar|مَفْعَلٌ} : {ar|مَسْمَعٌ}."
+    }
+  ]
+}

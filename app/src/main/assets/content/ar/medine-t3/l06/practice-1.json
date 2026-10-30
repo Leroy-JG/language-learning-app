@@ -1,0 +1,105 @@
+{
+  "id": "medine-t3.l06.practice-1",
+  "type": "grammar",
+  "title": "Exercice 1 : le texte",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t3.l06.practice-1#1",
+      "type": "tip",
+      "title": "Exercice 1 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre pose cinq questions sur le texte. Retourne au texte (le bouton « réécouter ») si tu as oublié un détail."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l06.practice-1#2",
+      "type": "question",
+      "prompt": { "fr": "Quand il les appelle, combien de personnes le responsable compte-t-il ?" },
+      "choices": [ { "fr": "Huit" }, { "fr": "Dix" }, { "fr": "Dix-huit" } ],
+      "answer": 2,
+      "context": { "dialogue": "medine-t3.l06.dialogue-1#1" },
+      "explain": "Il dit {ar|أَنْتُمُ الْآنَ ثَمَانِيَةَ عَشَرَ} : « vous êtes maintenant dix-huit »."
+    },
+    {
+      "id": "medine-t3.l06.practice-1#3",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَتَى مَوْعِدُ السَّفَرِ؟",
+      "answers": [
+        "مَوْعِدُ السَّفَرِ فِي السَّاعَةِ الثَّالِثَةِ.",
+        "فِي السَّاعَةِ الثَّالِثَةِ.",
+        "السَّاعَةُ الثَّالِثَةُ.",
+        "مَوْعِدُ السَّفَرِ السَّاعَةُ الثَّالِثَةُ."
+      ],
+      "fr": "À trois heures.",
+      "instruction": "Réponds à la question du livre.",
+      "context": { "dialogue": "medine-t3.l06.dialogue-1#1" },
+      "explain": "Le responsable répond {ar|فِي السَّاعَةِ الثَّالِثَةِ بِإِذْنِ اللَّهِ} : à trois heures."
+    },
+    {
+      "id": "medine-t3.l06.practice-1#4",
+      "type": "true_false",
+      "statement": { "fr": "Ḥāmid est allé à la banque." },
+      "answer": false,
+      "context": { "dialogue": "medine-t3.l06.dialogue-1#1" },
+      "explain": "Ḥāmid est au restaurant ({ar|فِي الْمَطْعَمِ}). C'est ʿAbd al-Hādī qui est allé à la banque ({ar|إِلَى الْمَصْرِفِ})."
+    },
+    {
+      "id": "medine-t3.l06.practice-1#5",
+      "type": "question",
+      "prompt": { "ar": "أَيْنَ ذَهَبَ حَامِدٌ وَعَبْدُ الْهَادِي؟" },
+      "choices": [
+        { "fr": "Ḥāmid est au restaurant et ʿAbd al-Hādī est allé à la banque" },
+        { "fr": "Ḥāmid est allé à la banque et ʿAbd al-Hādī est au restaurant" },
+        { "fr": "Ils sont tous les deux au parking" }
+      ],
+      "answer": 0,
+      "instruction": "Choisis la bonne réponse.",
+      "context": { "dialogue": "medine-t3.l06.dialogue-1#1" },
+      "explain": "{ar|حَامِدٌ فِي الْمَطْعَمِ} (Ḥāmid est au restaurant), {ar|عَبْدُ الْهَادِي فَقَدْ ذَهَبَ إِلَى الْمَصْرِفِ} (ʿAbd al-Hādī est allé à la banque)."
+    },
+    {
+      "id": "medine-t3.l06.practice-1#6",
+      "type": "question",
+      "prompt": { "ar": "أَيْنَ يَلْتَقِي الطُّلَّابُ؟ وَفِي أَيِّ سَاعَةٍ؟" },
+      "choices": [
+        { "fr": "Au parking de l'université, à deux heures et demie" },
+        { "fr": "Au parking de l'université, à trois heures" },
+        { "fr": "À la gare du vieux train, à deux heures et demie" }
+      ],
+      "answer": 0,
+      "instruction": "Choisis la bonne réponse.",
+      "context": { "dialogue": "medine-t3.l06.dialogue-2#1" },
+      "explain": "Le responsable dit {ar|نَلْتَقِي فِي مَوْقِفِ السَّيَّارَاتِ} et {ar|مَوْعِدَنَا السَّاعَةُ الثَّانِيَةُ وَالنِّصْفُ}."
+    },
+    {
+      "id": "medine-t3.l06.practice-1#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَيْنَ يَلْحَقُ بِهِمْ طُلَّابُ الْمَهْجَعِ الثَّانِي؟",
+      "answers": [
+        "يَلْحَقُونَ بِهِمْ عِنْدَ مَحَطَّةِ الْقِطَارِ الْقَدِيمِ.",
+        "عِنْدَ مَحَطَّةِ الْقِطَارِ الْقَدِيمِ.",
+        "عِنْدَ مَحَطَّةِ الْقِطَارِ.",
+        "سَيَلْحَقُونَ بِنَا عِنْدَ مَحَطَّةِ الْقِطَارِ الْقَدِيمِ.",
+        "يَلْحَقُونَ بِهِمْ عِنْدَ مَحَطَّةِ الْقِطَارِ."
+      ],
+      "fr": "À la gare du vieux train.",
+      "instruction": "Réponds à la question du livre.",
+      "context": { "dialogue": "medine-t3.l06.dialogue-2#1" },
+      "explain": "Le responsable dit {ar|سَيَلْحَقُونَ بِنَا عِنْدَ مَحَطَّةِ الْقِطَارِ الْقَدِيمِ}."
+    },
+    {
+      "id": "medine-t3.l06.practice-1#8",
+      "type": "order",
+      "fr": "Ḥāmid est au restaurant.",
+      "answers": [["حَامِدٌ", "فِي", "الْمَطْعَمِ"]],
+      "punctuation": ".",
+      "explain": "Phrase nominale : {ar|حَامِدٌ} (sujet), puis {ar|فِي الْمَطْعَمِ}."
+    }
+  ]
+}

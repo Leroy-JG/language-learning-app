@@ -1,0 +1,119 @@
+{
+  "id": "medine-t3.l06.practice-4",
+  "type": "grammar",
+  "title": "Exercice 3 : séries c et d",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t3.l06.practice-4#1",
+      "type": "tip",
+      "title": "Exercice 3 du livre : la suite",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Deux séries : des verbes creux (c) et des verbes doublés (d). Le livre donne la première ligne de chaque série :"
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "Présent", "Nom de lieu"],
+          "rows": [["{ar|كَانَ}", "{ar|يَكُونُ}", "{ar|مَكَانٌ}"], ["{ar|مَرَّ}", "{ar|يَمُرُّ}", "{ar|مَمَرٌّ}"]]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Dans les deux cas, le présent a une damma, donc le nom est en {ar|مَفْعَلٌ} : alif à la place du {ar|و} pour le verbe creux, shadda pour le verbe doublé."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l06.practice-4#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "قَامَ يَقُومُ",
+      "answers": ["مَقَامٌ"],
+      "fr": "un lieu où l'on se tient",
+      "instruction": "Écris le nom de lieu de ce verbe.",
+      "explain": "Verbe creux, présent en damma : {ar|مَفْعَلٌ} avec un alif : {ar|مَقَامٌ}."
+    },
+    {
+      "id": "medine-t3.l06.practice-4#3",
+      "type": "typing",
+      "ask": "question",
+      "question": "طَافَ يَطُوفُ",
+      "answers": ["مَطَافٌ"],
+      "fr": "le lieu du ṭawāf",
+      "instruction": "Écris le nom de lieu de ce verbe.",
+      "explain": "Verbe creux, présent en damma : {ar|مَطَافٌ}."
+    },
+    {
+      "id": "medine-t3.l06.practice-4#4",
+      "type": "question",
+      "prompt": { "fr": "Quel mot est le nom de lieu du verbe {ar|زَارَ} (« visiter ») ?" },
+      "choices": [ { "ar": "مَزَارٌ" }, { "ar": "زَائِرٌ" }, { "ar": "مَزُورٌ" } ],
+      "answer": 0,
+      "explain": "{ar|مَزَارٌ} est le lieu que l'on visite. {ar|زَائِرٌ} est le visiteur (participe actif) et {ar|مَزُورٌ} celui qui est visité (participe passif)."
+    },
+    {
+      "id": "medine-t3.l06.practice-4#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "حَلَّ يَحُلُّ",
+      "answers": ["مَحَلٌّ"],
+      "fr": "un lieu où l'on s'installe",
+      "instruction": "Écris le nom de lieu de ce verbe.",
+      "explain": "Verbe doublé, présent en damma : {ar|مَفْعَلٌ} avec une shadda : {ar|مَحَلٌّ}. Tu connais déjà ce mot (la place d'un mot dans la phrase)."
+    },
+    {
+      "id": "medine-t3.l06.practice-4#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "قَرَّ يَقَرُّ",
+      "answers": ["مَقَرٌّ"],
+      "fr": "un siège (le lieu où l'on s'établit)",
+      "instruction": "Écris le nom de lieu de ce verbe.",
+      "explain": "Verbe doublé, présent en fatha : {ar|مَفْعَلٌ} avec une shadda : {ar|مَقَرٌّ}."
+    },
+    {
+      "id": "medine-t3.l06.practice-4#7",
+      "type": "sort",
+      "categories": [ { "fr": "un verbe creux" }, { "fr": "un verbe doublé" } ],
+      "cards": [
+        { "ar": "مَقَامٌ", "category": 0 },
+        { "ar": "مَمَرٌّ", "category": 1 },
+        { "ar": "مَطَافٌ", "category": 0 },
+        { "ar": "مَحَلٌّ", "category": 1 },
+        { "ar": "مَزَارٌ", "category": 0 },
+        { "ar": "مَقَرٌّ", "category": 1 }
+      ],
+      "instruction": "De quel type de verbe vient ce nom de lieu ?",
+      "explain": "Un nom avec un alif au milieu vient d'un verbe creux ({ar|قَامَ}, {ar|طَافَ}, {ar|زَارَ}). Un nom avec une shadda sur la dernière lettre vient d'un verbe doublé ({ar|مَرَّ}, {ar|حَلَّ}, {ar|قَرَّ})."
+    },
+    {
+      "id": "medine-t3.l06.practice-4#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "حَطَّ يَحُطُّ",
+      "answers": ["مَحَطٌّ", "مَحَطَّةٌ"],
+      "fr": "un lieu où l'on dépose (une station)",
+      "instruction": "Écris le nom de lieu de ce verbe.",
+      "explain": "Verbe doublé, présent en damma : {ar|مَحَطٌّ}. Avec un {ar|ة}, c'est {ar|مَحَطَّةٌ}, la station ou la gare que tu connais."
+    },
+    {
+      "id": "medine-t3.l06.practice-4#9",
+      "type": "fill_gap",
+      "sentence": "الْقِطَارُ فِي {0}.",
+      "fr": "Le train est à la gare.",
+      "gaps": [ { "answers": ["الْمَحَطَّةِ"] } ],
+      "options": ["الْمَحَطَّةِ", "الْمَمَرِّ", "الْمَقَرِّ"],
+      "explain": "{ar|مَحَطَّةٌ} (de {ar|حَطَّ}) : la gare. {ar|مَمَرٌّ} est un couloir et {ar|مَقَرٌّ} un siège."
+    },
+    {
+      "id": "medine-t3.l06.practice-4#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le couloir est long.",
+      "answers": ["الْمَمَرُّ طَوِيلٌ."],
+      "explain": "{ar|الْمَمَرُّ} (sujet, avec l'article), puis {ar|طَوِيلٌ} (prédicat, sans article)."
+    }
+  ]
+}

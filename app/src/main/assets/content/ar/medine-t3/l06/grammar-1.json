@@ -1,0 +1,149 @@
+{
+  "id": "medine-t3.l06.grammar-1",
+  "type": "grammar",
+  "title": "Le nom de lieu",
+  "icon": "house",
+  "screens": [
+    {
+      "id": "medine-t3.l06.grammar-1#1",
+      "type": "tip",
+      "title": "Tu en connais déjà !",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Regarde ces mots que tu connais déjà. Chacun dit **un lieu**, et chacun commence par {ar|مَ}."
+        },
+        {
+          "type": "gallery",
+          "title": "Des noms de lieu que tu connais",
+          "items": ["w:maktab", "w:matbakh", "w:matam", "w:malab", "w:madrasa", "w:masna"]
+        },
+        {
+          "type": "paragraph",
+          "text": "Ce n'est pas un hasard : ce sont des **noms de lieu** ({ar|اِسْمُ الْمَكَانِ}). Le professeur en donne la définition :"
+        },
+        {
+          "type": "example",
+          "ar": "اِسْمٌ يَدُلُّ عَلَى مَكَانِ وُقُوعِ الْفِعْلِ.",
+          "fr": "C'est un nom qui indique le lieu où l'action a lieu."
+        },
+        {
+          "type": "paragraph",
+          "text": "{ar|وُقُوعٌ} veut dire « le fait d'avoir lieu ». Pour {ar|مَطْبَخٌ} : l'action est « cuisiner » ({ar|طَبَخَ}) et le lieu où elle se passe est la cuisine."
+        }
+      ]
+    },
+    { "id": "medine-t3.l06.grammar-1#2", "type": "present", "item": "w:ism-makan" },
+    {
+      "id": "medine-t3.l06.grammar-1#3",
+      "type": "tip",
+      "title": "Il vient d'un verbe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le nom de lieu est un **dérivé** ({ar|مُشْتَقٌّ}) : on le forme à partir d'un verbe. Pour l'instant, retiens qu'on part d'un verbe de trois lettres, sans lettre ajoutée ({ar|الْفِعْلُ الثُّلَاثِيُّ الْمُجَرَّدُ})."
+        },
+        {
+          "type": "compare",
+          "title": "Du verbe au nom de lieu",
+          "rows": [
+            {
+              "from": { "ar": "كَتَبَ", "fr": "il a écrit" },
+              "to": { "ar": "مَكْتَبٌ", "fr": "un bureau" },
+              "label": "le lieu où l'on écrit"
+            },
+            {
+              "from": { "ar": "طَبَخَ", "fr": "il a cuisiné" },
+              "to": { "ar": "مَطْبَخٌ", "fr": "une cuisine" },
+              "label": "le lieu où l'on cuisine"
+            },
+            {
+              "from": { "ar": "لَعِبَ", "fr": "il a joué" },
+              "to": { "ar": "مَلْعَبٌ", "fr": "un terrain de jeu" },
+              "label": "le lieu où l'on joue"
+            },
+            {
+              "from": { "ar": "قَعَدَ", "fr": "il s'est assis" },
+              "to": { "ar": "مَقْعَدٌ", "fr": "un siège" },
+              "label": "le lieu où l'on s'assoit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l06.grammar-1#4",
+      "type": "question",
+      "prompt": { "fr": "Le mot {ar|مَطْبَخٌ} vient du verbe {ar|طَبَخَ} (« cuisiner »). Que désigne-t-il ?" },
+      "choices": [ { "fr": "Le lieu où l'on cuisine" }, { "fr": "Celui qui cuisine" }, { "fr": "Ce qui est cuisiné" } ],
+      "answer": 0,
+      "explain": "Le nom de lieu dit **où** l'action a lieu. Celui qui cuisine serait un participe actif ({ar|طَابِخٌ}), ce qui est cuisiné un participe passif ({ar|مَطْبُوخٌ})."
+    },
+    {
+      "id": "medine-t3.l06.grammar-1#5",
+      "type": "tip",
+      "title": "Attention : tout mot en {ar|مَ} n'est pas un nom de lieu",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Beaucoup de mots commencent par {ar|مَ} sans dire un lieu. Au chapitre 4, tu as vu le participe passif ({ar|اِسْمُ الْمَفْعُولِ}) : il commence lui aussi par {ar|مَ}."
+        },
+        {
+          "type": "table",
+          "header": ["Mot", "Nature", "Sens"],
+          "rows": [
+            ["{ar|مَكْتَبٌ}", "nom de lieu", "le lieu où l'on écrit"],
+            ["{ar|مَكْتُوبٌ}", "participe passif", "ce qui est écrit"],
+            ["{ar|مَفْتُوحٌ}", "participe passif", "ce qui est ouvert"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Dans ces exemples, le participe passif a un {ar|و} long avant sa dernière lettre ({ar|مَفْعُولٌ}), alors que le nom de lieu n'en a pas."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l06.grammar-1#6",
+      "type": "sort",
+      "categories": [ { "fr": "un nom de lieu" }, { "fr": "un participe passif" } ],
+      "cards": [
+        { "ar": "مَكْتَبٌ", "category": 0 },
+        { "ar": "مَكْتُوبٌ", "category": 1 },
+        { "ar": "مَطْبَخٌ", "category": 0 },
+        { "ar": "مَفْتُوحٌ", "category": 1 },
+        { "ar": "مَلْعَبٌ", "category": 0 },
+        { "ar": "مَكْسُورٌ", "category": 1 }
+      ],
+      "instruction": "Range chaque mot : lieu ou participe passif ?",
+      "explain": "Ces trois participes passifs viennent de verbes sains : ils ont un {ar|و} long ({ar|مَكْتُوبٌ}, {ar|مَفْتُوحٌ}, {ar|مَكْسُورٌ}). Les noms de lieu n'en ont pas ({ar|مَكْتَبٌ}, {ar|مَطْبَخٌ}, {ar|مَلْعَبٌ})."
+    },
+    {
+      "id": "medine-t3.l06.grammar-1#7",
+      "type": "spot",
+      "instruction": "Touche les noms de lieu.",
+      "words": ["ذَهَبَ", "الطُّلَّابُ", "إِلَى", "الْمَدْرَسَةِ", "ثُمَّ", "إِلَى", "الْمَطْعَمِ."],
+      "answers": [3, 6],
+      "fr": "Les étudiants sont allés à l'école, puis au restaurant.",
+      "explain": "{ar|مَدْرَسَةٌ} est le lieu où l'on étudie, {ar|مَطْعَمٌ} le lieu où l'on mange."
+    },
+    {
+      "id": "medine-t3.l06.grammar-1#8",
+      "type": "fill_gap",
+      "sentence": "نَكْتُبُ الدَّرْسَ فِي {0}.",
+      "fr": "Nous écrivons la leçon au bureau.",
+      "gaps": [ { "answers": ["الْمَكْتَبِ"] } ],
+      "options": ["الْمَكْتَبِ", "الْمَطْبَخِ", "الْمَلْعَبِ"],
+      "explain": "{ar|مَكْتَبٌ} est le lieu où l'on écrit ({ar|كَتَبَ}). Après {ar|فِي}, le nom est au génitif : {ar|الْمَكْتَبِ}."
+    },
+    {
+      "id": "medine-t3.l06.grammar-1#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je cuisine dans la cuisine.",
+      "answers": ["أَطْبُخُ فِي الْمَطْبَخِ.", "أَنَا أَطْبُخُ فِي الْمَطْبَخِ."],
+      "explain": "{ar|أَطْبُخُ} (« je cuisine »), puis {ar|فِي} et {ar|الْمَطْبَخِ} au génitif."
+    }
+  ]
+}

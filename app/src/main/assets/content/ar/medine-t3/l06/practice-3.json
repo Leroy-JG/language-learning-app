@@ -1,0 +1,151 @@
+{
+  "id": "medine-t3.l06.practice-3",
+  "type": "grammar",
+  "title": "Exercice 3 : séries a et b",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t3.l06.practice-3#1",
+      "type": "tip",
+      "title": "Exercice 3 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne des verbes avec leur présent et demande **le nom de lieu ou de temps** de chacun. Pense à la voyelle de la 2ᵉ lettre du présent, et au type du verbe. Première série : des verbes incomplets (a), puis des verbes sains (b)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l06.practice-3#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "سَعَى يَسْعَى",
+      "answers": ["مَسْعًى"],
+      "fr": "le lieu du saʿy",
+      "instruction": "Écris le nom de lieu de ce verbe.",
+      "explain": "Verbe incomplet : modèle {ar|مَفْعَلٌ}, avec un alif maqṣūra à la fin : {ar|مَسْعًى}."
+    },
+    {
+      "id": "medine-t3.l06.practice-3#3",
+      "type": "typing",
+      "ask": "question",
+      "question": "لَهَا يَلْهُو",
+      "answers": ["مَلْهًى"],
+      "fr": "un lieu de divertissement",
+      "instruction": "Écris le nom de lieu de ce verbe.",
+      "explain": "Verbe incomplet : {ar|مَفْعَلٌ} avec un alif maqṣūra : {ar|مَلْهًى}."
+    },
+    {
+      "id": "medine-t3.l06.practice-3#4",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi les noms de lieu de {ar|سَعَى} et de {ar|لَهَا} finissent-ils par un alif maqṣūra ?" },
+      "choices": [
+        { "fr": "Parce que ces verbes sont incomplets (leur dernière lettre est défectueuse)" },
+        { "fr": "Parce que leur présent a une kasra" },
+        { "fr": "Parce que ce sont des verbes creux" }
+      ],
+      "answer": 0,
+      "explain": "La dernière lettre du verbe est défectueuse : le nom de lieu est en {ar|مَفْعَلٌ} et se termine par un {ar|ى}."
+    },
+    {
+      "id": "medine-t3.l06.practice-3#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "رَمَى يَرْمِي",
+      "answers": ["مَرْمًى"],
+      "fr": "une cible",
+      "instruction": "Écris le nom de lieu de ce verbe.",
+      "explain": "Verbe incomplet : même avec une kasra au présent, le nom est en {ar|مَفْعَلٌ} : {ar|مَرْمًى}."
+    },
+    {
+      "id": "medine-t3.l06.practice-3#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَوَى يَأْوِي",
+      "answers": ["مَأْوًى"],
+      "fr": "un abri",
+      "instruction": "Écris le nom de lieu de ce verbe.",
+      "explain": "Verbe incomplet : {ar|مَفْعَلٌ} : {ar|مَأْوًى}. La hamza est la 1ʳᵉ lettre de la racine."
+    },
+    {
+      "id": "medine-t3.l06.practice-3#7",
+      "type": "sort",
+      "categories": [ { "fr": "oui (verbe incomplet)" }, { "fr": "non (verbe sain)" } ],
+      "cards": [
+        { "ar": "سَعَى يَسْعَى", "category": 0 },
+        { "ar": "طَعِمَ يَطْعَمُ", "category": 1 },
+        { "ar": "لَهَا يَلْهُو", "category": 0 },
+        { "ar": "قَعَدَ يَقْعُدُ", "category": 1 },
+        { "ar": "أَوَى يَأْوِي", "category": 0 },
+        { "ar": "طَبَخَ يَطْبُخُ", "category": 1 }
+      ],
+      "instruction": "Le nom finit-il par un alif maqṣūra ?",
+      "explain": "Les verbes qui finissent par une lettre défectueuse ({ar|سَعَى}, {ar|لَهَا}, {ar|أَوَى}) donnent un nom en {ar|ى}. Les autres, non."
+    },
+    {
+      "id": "medine-t3.l06.practice-3#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "نَفَى يَنْفِي",
+      "answers": ["مَنْفًى"],
+      "fr": "un lieu d'exil",
+      "instruction": "Écris le nom de lieu de ce verbe.",
+      "explain": "Verbe incomplet : {ar|مَفْعَلٌ} : {ar|مَنْفًى}."
+    },
+    {
+      "id": "medine-t3.l06.practice-3#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "لَعِبَ يَلْعَبُ",
+      "answers": ["مَلْعَبٌ"],
+      "fr": "un terrain de jeu",
+      "instruction": "Écris le nom de lieu de ce verbe.",
+      "explain": "Le présent {ar|يَلْعَبُ} a une fatha : {ar|مَفْعَلٌ} : {ar|مَلْعَبٌ}."
+    },
+    {
+      "id": "medine-t3.l06.practice-3#10",
+      "type": "question",
+      "prompt": { "fr": "Quel mot est le nom de lieu du verbe {ar|طَعِمَ} (« manger ») ?" },
+      "choices": [ { "ar": "مَطْعَمٌ" }, { "ar": "طَاعِمٌ" }, { "ar": "مَطْعُومٌ" } ],
+      "answer": 0,
+      "explain": "{ar|مَطْعَمٌ} est le lieu où l'on mange (le présent {ar|يَطْعَمُ} a une fatha). {ar|طَاعِمٌ} est celui qui mange (participe actif) et {ar|مَطْعُومٌ} ce qui est mangé (participe passif)."
+    },
+    {
+      "id": "medine-t3.l06.practice-3#11",
+      "type": "typing",
+      "ask": "question",
+      "question": "طَبَخَ يَطْبُخُ",
+      "answers": ["مَطْبَخٌ"],
+      "fr": "une cuisine",
+      "instruction": "Écris le nom de lieu de ce verbe.",
+      "explain": "Le présent {ar|يَطْبُخُ} a une damma : {ar|مَفْعَلٌ} : {ar|مَطْبَخٌ}."
+    },
+    {
+      "id": "medine-t3.l06.practice-3#12",
+      "type": "typing",
+      "ask": "question",
+      "question": "قَعَدَ يَقْعُدُ",
+      "answers": ["مَقْعَدٌ"],
+      "fr": "un siège",
+      "instruction": "Écris le nom de lieu de ce verbe.",
+      "explain": "Le présent {ar|يَقْعُدُ} a une damma : {ar|مَفْعَلٌ} : {ar|مَقْعَدٌ}."
+    },
+    {
+      "id": "medine-t3.l06.practice-3#13",
+      "type": "fill_gap",
+      "sentence": "نَنَامُ فِي {0}.",
+      "fr": "Nous dormons dans le dortoir.",
+      "gaps": [ { "answers": ["الْمَهْجَعِ"] } ],
+      "options": ["الْمَهْجَعِ", "الْمَطْعَمِ", "الْمَلْعَبِ"],
+      "explain": "{ar|هَجَعَ} {ar|يَهْجَعُ} (« dormir la nuit ») donne {ar|مَهْجَعٌ} : le dortoir (fatha, car le présent a une fatha)."
+    },
+    {
+      "id": "medine-t3.l06.practice-3#14",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Nous mangeons au restaurant.",
+      "answers": ["نَأْكُلُ فِي الْمَطْعَمِ.", "نَحْنُ نَأْكُلُ فِي الْمَطْعَمِ."],
+      "explain": "{ar|نَأْكُلُ} (« nous mangeons »), {ar|فِي} puis {ar|الْمَطْعَمِ} (le lieu où l'on mange)."
+    }
+  ]
+}

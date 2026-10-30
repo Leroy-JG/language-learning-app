@@ -1,0 +1,131 @@
+{
+  "id": "medine-t3.l06.grammar-5",
+  "type": "grammar",
+  "title": "Le tableau de la règle",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l06.grammar-5#1",
+      "type": "tip",
+      "title": "Quel modèle choisir ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Voici toute la règle du professeur en un tableau. Pour trouver le nom de lieu ou de temps d'un verbe de trois lettres, regarde dans cet ordre :"
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Le nom", "Exemple"],
+          "rows": [
+            ["incomplet (finale défectueuse)", "{ar|مَفْعَلٌ}", "{ar|رَمَى} {ar|يَرْمِي} : {ar|مَرْمًى}"],
+            ["{ar|مِثَالٌ} à finale saine", "{ar|مَفْعِلٌ}", "{ar|وَقَفَ} {ar|يَقِفُ} : {ar|مَوْقِفٌ}"],
+            ["autre, présent en fatha ou en damma", "{ar|مَفْعَلٌ}", "{ar|كَتَبَ} {ar|يَكْتُبُ} : {ar|مَكْتَبٌ}"],
+            ["sain, présent en kasra", "{ar|مَفْعِلٌ}", "{ar|جَلَسَ} {ar|يَجْلِسُ} : {ar|مَجْلِسٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Un verbe doublé suit lui aussi la voyelle du présent, et ses deux lettres identiques se fondent en une shadda : {ar|مَرَّ} {ar|يَمُرُّ} (damma) donne {ar|مَمَرٌّ}."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Exceptions à apprendre : {ar|مَسْجِدٌ}, {ar|مَشْرِقٌ}, {ar|مَغْرِبٌ} (et quelques autres). Un {ar|ة} peut s'ajouter au mot ({ar|مَدْرَسَةٌ})."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l06.grammar-5#2",
+      "type": "sort",
+      "categories": [
+        { "fr": "verbe incomplet (nom en fatha)" },
+        { "fr": "verbe mithāl (nom en kasra)" },
+        { "fr": "ni incomplet ni mithāl : la voyelle du présent décide" }
+      ],
+      "cards": [
+        { "ar": "رَمَى يَرْمِي", "category": 0 },
+        { "ar": "سَعَى يَسْعَى", "category": 0 },
+        { "ar": "وَقَفَ يَقِفُ", "category": 1 },
+        { "ar": "وَضَعَ يَضَعُ", "category": 1 },
+        { "ar": "كَتَبَ يَكْتُبُ", "category": 2 },
+        { "ar": "جَلَسَ يَجْلِسُ", "category": 2 },
+        { "ar": "لَعِبَ يَلْعَبُ", "category": 2 }
+      ],
+      "instruction": "Pourquoi ce modèle ?",
+      "explain": "Les verbes incomplets ({ar|رَمَى}, {ar|سَعَى}) donnent {ar|مَفْعَلٌ}. Les verbes {ar|مِثَالٌ} ({ar|وَقَفَ}, {ar|وَضَعَ}) donnent {ar|مَفْعِلٌ}. Pour les autres, c'est la voyelle du présent."
+    },
+    {
+      "id": "medine-t3.l06.grammar-5#3",
+      "type": "question",
+      "prompt": { "fr": "Quel mot est le nom de lieu du verbe {ar|كَتَبَ} ?" },
+      "choices": [ { "ar": "مَكْتَبٌ" }, { "ar": "مَكْتُوبٌ" }, { "ar": "كَاتِبٌ" } ],
+      "answer": 0,
+      "explain": "{ar|مَكْتَبٌ} est le nom de lieu. {ar|مَكْتُوبٌ} est le participe passif (ce qui est écrit) et {ar|كَاتِبٌ} le participe actif (celui qui écrit)."
+    },
+    {
+      "id": "medine-t3.l06.grammar-5#4",
+      "type": "question",
+      "prompt": { "fr": "Quel mot est le nom de lieu du verbe {ar|وَضَعَ} ?" },
+      "choices": [ { "ar": "مَوْضِعٌ" }, { "ar": "مَوْضُوعٌ" }, { "ar": "وَاضِعٌ" } ],
+      "answer": 0,
+      "explain": "{ar|مَوْضِعٌ} est le nom de lieu. {ar|مَوْضُوعٌ} est le participe passif (ce qui est posé, un sujet) et {ar|وَاضِعٌ} le participe actif (celui qui pose)."
+    },
+    {
+      "id": "medine-t3.l06.grammar-5#5",
+      "type": "tip",
+      "title": "Le pluriel du nom de lieu",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le pluriel d'un nom de lieu ou de temps est en général un pluriel brisé sur le modèle {ar|مَفَاعِلُ} :"
+        },
+        {
+          "type": "table",
+          "header": ["Singulier", "Pluriel"],
+          "rows": [
+            ["{ar|مَكْتَبٌ}", "{ar|مَكَاتِبُ}"],
+            ["{ar|مَسْجِدٌ}", "{ar|مَسَاجِدُ}"],
+            ["{ar|مَوْقِفٌ}", "{ar|مَوَاقِفُ}"],
+            ["{ar|مَوْعِدٌ}", "{ar|مَوَاعِدُ}"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne ces pluriels dans le vocabulaire : {ar|مَدَاخِلُ}, {ar|مَوَاقِفُ}, {ar|مَوَاعِدُ}."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Ce n'est pas une règle sans exception : certains noms ont un autre pluriel, comme {ar|مَقَامٌ} ({ar|مَقَامَاتٌ}) ou {ar|مَكَانٌ} ({ar|أَمَاكِنُ}). On apprend le pluriel avec le mot."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l06.grammar-5#6",
+      "type": "match",
+      "mode": "sing-plur",
+      "items": ["w:maktab", "w:matbakh", "w:malab", "w:masjid", "w:masna"]
+    },
+    {
+      "id": "medine-t3.l06.grammar-5#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "ذَهَبَ يَذْهَبُ",
+      "answers": ["مَذْهَبٌ"],
+      "fr": "un lieu (ou un moment) où l'on va",
+      "instruction": "Écris le nom de lieu de ce verbe.",
+      "explain": "Le présent {ar|يَذْهَبُ} a une fatha : modèle {ar|مَفْعَلٌ}, donc {ar|مَذْهَبٌ}."
+    },
+    {
+      "id": "medine-t3.l06.grammar-5#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَرَّ يَمُرُّ",
+      "answers": ["مَمَرٌّ"],
+      "fr": "un passage",
+      "instruction": "Écris le nom de lieu de ce verbe.",
+      "explain": "Le présent {ar|يَمُرُّ} a une damma : modèle {ar|مَفْعَلٌ}. Les deux {ar|ر} se fondent en une shadda : {ar|مَمَرٌّ}."
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "medine-t3.l06.vocab-6",
+  "type": "vocabulary",
+  "title": "Dans les versets",
+  "icon": "eye",
+  "screens": [
+    { "id": "medine-t3.l06.vocab-6#1", "type": "present", "item": "w:maran" },
+    { "id": "medine-t3.l06.vocab-6#2", "type": "present", "item": "w:masma" },
+    { "id": "medine-t3.l06.vocab-6#3", "type": "present", "item": "w:maskan" },
+    {
+      "id": "medine-t3.l06.vocab-6#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:masma",
+      "distractors": ["w:maran", "w:maskan"]
+    },
+    { "id": "medine-t3.l06.vocab-6#5", "type": "present", "item": "w:mashrab" },
+    { "id": "medine-t3.l06.vocab-6#6", "type": "present", "item": "w:maljaa" },
+    {
+      "id": "medine-t3.l06.vocab-6#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:maran", "w:masma", "w:maskan", "w:mashrab", "w:maljaa"]
+    },
+    {
+      "id": "medine-t3.l06.vocab-6#8",
+      "type": "fill_gap",
+      "sentence": "هٰذَا {0} الطُّلَّابِ.",
+      "fr": "Ceci est l'habitation des étudiants.",
+      "gaps": [ { "answers": ["مَسْكَنُ"] } ],
+      "options": ["مَسْكَنُ", "مَشْرَبُ", "مَسْمَعُ"],
+      "explain": "{ar|مَسْكَنُ الطُّلَّابِ} : le lieu où habitent les étudiants ({ar|سَكَنَ} {ar|يَسْكُنُ})."
+    },
+    {
+      "id": "medine-t3.l06.vocab-6#9",
+      "type": "true_false",
+      "statement": { "fr": "{ar|مَسْكَنٌ} est le lieu où l'on boit." },
+      "answer": false,
+      "explain": "Le lieu où l'on boit est {ar|مَشْرَبٌ} (de {ar|شَرِبَ}). {ar|مَسْكَنٌ} vient de {ar|سَكَنَ} : le lieu où l'on habite."
+    },
+    {
+      "id": "medine-t3.l06.vocab-6#10",
+      "type": "order",
+      "fr": "Il est à ma vue et à mon ouïe.",
+      "answers": [["هُوَ", "مِنِّي", "بِمَرْأًى", "وَمَسْمَعٍ"], ["هُوَ", "بِمَرْأًى", "وَمَسْمَعٍ", "مِنِّي"]],
+      "punctuation": ".",
+      "explain": "{ar|هُوَ مِنِّي بِمَرْأًى وَمَسْمَعٍ} : « il est à ma vue et à mon ouïe », c'est-à-dire là où je le vois et où j'entends ses paroles."
+    },
+    { "id": "medine-t3.l06.vocab-6#11", "type": "typing", "ask": "fr", "item": "w:mashrab" }
+  ]
+}

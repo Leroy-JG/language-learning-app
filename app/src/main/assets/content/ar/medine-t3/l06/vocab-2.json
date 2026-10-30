@@ -1,0 +1,51 @@
+{
+  "id": "medine-t3.l06.vocab-2",
+  "type": "vocabulary",
+  "title": "Les lieux du pèlerinage",
+  "icon": "kaaba",
+  "screens": [
+    { "id": "medine-t3.l06.vocab-2#1", "type": "present", "item": "w:mataf" },
+    { "id": "medine-t3.l06.vocab-2#2", "type": "present", "item": "w:masaa" },
+    { "id": "medine-t3.l06.vocab-2#3", "type": "present", "item": "w:madkhal" },
+    {
+      "id": "medine-t3.l06.vocab-2#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:mataf",
+      "distractors": ["w:masaa", "w:madkhal"]
+    },
+    { "id": "medine-t3.l06.vocab-2#5", "type": "present", "item": "w:mawqif" },
+    { "id": "medine-t3.l06.vocab-2#6", "type": "present", "item": "w:mamarr" },
+    {
+      "id": "medine-t3.l06.vocab-2#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:mataf", "w:masaa", "w:madkhal", "w:mawqif", "w:mamarr"]
+    },
+    {
+      "id": "medine-t3.l06.vocab-2#8",
+      "type": "fill_gap",
+      "sentence": "نَلْتَقِي فِي {0} السَّيَّارَاتِ.",
+      "fr": "Nous nous retrouvons au parking.",
+      "gaps": [ { "answers": ["مَوْقِفِ"] } ],
+      "options": ["مَوْقِفِ", "مَدْخَلِ", "مَمَرِّ"],
+      "explain": "{ar|مَوْقِفُ السَّيَّارَاتِ} : le parking. Après {ar|فِي}, {ar|مَوْقِفِ} est au génitif, et {ar|السَّيَّارَاتِ} aussi (annexion)."
+    },
+    {
+      "id": "medine-t3.l06.vocab-2#9",
+      "type": "order",
+      "fr": "La foule est dense au lieu du ṭawāf.",
+      "answers": [["الزِّحَامُ", "شَدِيدٌ", "فِي", "الْمَطَافِ"], ["الزِّحَامُ", "فِي", "الْمَطَافِ", "شَدِيدٌ"]],
+      "punctuation": ".",
+      "explain": "Phrase nominale : {ar|الزِّحَامُ} (sujet), {ar|شَدِيدٌ} (prédicat), puis {ar|فِي الْمَطَافِ}."
+    },
+    {
+      "id": "medine-t3.l06.vocab-2#10",
+      "type": "memory",
+      "mode": "ar-fr",
+      "items": ["w:mataf", "w:masaa", "w:madkhal", "w:mawqif", "w:mamarr"]
+    },
+    { "id": "medine-t3.l06.vocab-2#11", "type": "build", "item": "w:masaa", "extra": ["ي"] },
+    { "id": "medine-t3.l06.vocab-2#12", "type": "typing", "ask": "fr", "item": "w:mawqif" }
+  ]
+}

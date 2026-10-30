@@ -1,0 +1,172 @@
+{
+  "id": "medine-t3.l06.grammar-4",
+  "type": "grammar",
+  "title": "Fatha ou kasra ? (2)",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t3.l06.grammar-4#1",
+      "type": "tip",
+      "title": "Deux cas où le nom est en {ar|مَفْعِلٌ}",
+      "blocks": [
+        { "type": "paragraph", "text": "Le professeur donne deux cas où le nom de lieu est en {ar|مَفْعِلٌ} :" },
+        {
+          "type": "paragraph",
+          "text": "**1.** un verbe dont la dernière lettre est saine ({ar|صَحِيحُ الْآخِرِ}) et dont le présent a une **kasra** sur la 2ᵉ lettre."
+        },
+        {
+          "type": "paragraph",
+          "text": "**2.** un verbe {ar|مِثَالٌ} (sa 1ʳᵉ lettre est un {ar|و}) dont la dernière lettre est saine : **même si le présent a une fatha**."
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "Présent", "Nom de lieu"],
+          "rows": [
+            ["{ar|جَلَسَ}", "{ar|يَجْلِسُ}", "{ar|مَجْلِسٌ}"],
+            ["{ar|نَزَلَ}", "{ar|يَنْزِلُ}", "{ar|مَنْزِلٌ}"],
+            ["{ar|وَقَفَ}", "{ar|يَقِفُ}", "{ar|مَوْقِفٌ}"],
+            ["{ar|وَضَعَ}", "{ar|يَضَعُ}", "{ar|مَوْضِعٌ}"]
+          ]
+        },
+        {
+          "type": "compare",
+          "title": "Le verbe mithāl",
+          "rows": [
+            {
+              "from": { "ar": "وَقَفَ", "fr": "il s'est arrêté" },
+              "to": { "ar": "مَوْقِفٌ", "fr": "un stationnement" },
+              "label": "le {ar|و} tombe au présent ({ar|يَقِفُ}), mais revient"
+            },
+            {
+              "from": { "ar": "وَعَدَ", "fr": "il a promis" },
+              "to": { "ar": "مَوْعِدٌ", "fr": "un rendez-vous" },
+              "label": "le {ar|و} tombe au présent ({ar|يَعِدُ}), mais revient"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l06.grammar-4#2",
+      "type": "question",
+      "prompt": { "fr": "Le présent de {ar|وَقَفَ} est {ar|يَقِفُ} : le {ar|و} tombe. Que devient-il dans le nom de lieu ?" },
+      "choices": [
+        { "fr": "Il revient : {ar|مَوْقِفٌ}" },
+        { "fr": "Il tombe aussi : {ar|مَقِفٌ}" },
+        { "fr": "Il devient un alif : {ar|مَاقِفٌ}" }
+      ],
+      "answer": 0,
+      "explain": "Dans le nom de lieu d'un verbe {ar|مِثَالٌ}, le {ar|و} revient : {ar|مَوْقِفٌ} (avec une kasra)."
+    },
+    {
+      "id": "medine-t3.l06.grammar-4#3",
+      "type": "sort",
+      "categories": [ { "fr": "une fatha" }, { "fr": "une kasra" } ],
+      "cards": [
+        { "ar": "وَقَفَ يَقِفُ", "category": 1 },
+        { "ar": "وَضَعَ يَضَعُ", "category": 1 },
+        { "ar": "كَتَبَ يَكْتُبُ", "category": 0 },
+        { "ar": "جَلَسَ يَجْلِسُ", "category": 1 },
+        { "ar": "لَعِبَ يَلْعَبُ", "category": 0 },
+        { "ar": "ذَهَبَ يَذْهَبُ", "category": 0 }
+      ],
+      "instruction": "Fatha ou kasra dans le nom de lieu ?",
+      "explain": "Le piège est {ar|وَضَعَ} : son présent {ar|يَضَعُ} a une fatha, mais comme c'est un verbe {ar|مِثَالٌ}, le nom est en {ar|مَفْعِلٌ} : {ar|مَوْضِعٌ}."
+    },
+    {
+      "id": "medine-t3.l06.grammar-4#4",
+      "type": "tip",
+      "title": "Une exception connue : {ar|مَسْجِدٌ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quelques noms ne suivent pas la règle. Le plus connu, tu l'as déjà : {ar|مَسْجِدٌ}. Il vient de {ar|سَجَدَ} {ar|يَسْجُدُ} : le présent a une damma, on attendrait {ar|مَسْجَدٌ}, mais le mot a une kasra."
+        },
+        {
+          "type": "paragraph",
+          "text": "{ar|الْمَشْرِقُ} (de {ar|شَرَقَ} {ar|يَشْرُقُ}, « se lever », pour le soleil) et {ar|الْمَغْرِبُ} (de {ar|غَرَبَ} {ar|يَغْرُبُ}, « se coucher ») sont dans le même cas. Il y en a encore quelques autres, comme {ar|مَطْلِعٌ} (le lieu où le soleil se lève)."
+        },
+        {
+          "type": "paragraph",
+          "text": "La forme régulière {ar|مَسْجَدٌ} (avec une fatha) existe aussi : elle désigne la partie du corps sur laquelle on se prosterne, le front."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Ces mots sont des exceptions : on les apprend avec leur voyelle."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l06.grammar-4#5",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|مَسْجِدٌ} a-t-il une kasra alors que le présent de {ar|سَجَدَ} est {ar|يَسْجُدُ} ?" },
+      "choices": [
+        { "fr": "C'est une exception qu'il faut apprendre" },
+        { "fr": "Parce que c'est un verbe creux" },
+        { "fr": "Parce que le verbe est incomplet" }
+      ],
+      "answer": 0,
+      "explain": "Ni verbe creux ni verbe incomplet : {ar|مَسْجِدٌ} est une exception connue."
+    },
+    {
+      "id": "medine-t3.l06.grammar-4#6",
+      "type": "tip",
+      "title": "Un {ar|ة} à la fin",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Parfois un {ar|ة} s'ajoute à ces deux modèles, et le nom devient féminin : {ar|مَدْرَسَةٌ} (de {ar|دَرَسَ} {ar|يَدْرُسُ}), {ar|مَحْكَمَةٌ} (de {ar|حَكَمَ} {ar|يَحْكُمُ}), {ar|مَكْتَبَةٌ} (de {ar|كَتَبَ} {ar|يَكْتُبُ})."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Ne confonds pas {ar|مَكْتَبٌ} (le bureau, masculin) et {ar|مَكْتَبَةٌ} (la bibliothèque, féminin) : les deux viennent de {ar|كَتَبَ}. Le {ar|ة} ne se devine pas : on l'apprend avec le mot."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l06.grammar-4#7",
+      "type": "true_false",
+      "statement": { "fr": "{ar|مَكْتَبَةٌ} et {ar|مَكْتَبٌ} viennent du même verbe." },
+      "answer": true,
+      "explain": "Les deux viennent de {ar|كَتَبَ} : le bureau est le lieu où l'on écrit, la bibliothèque (ou librairie) le lieu où l'on garde ou vend des livres."
+    },
+    {
+      "id": "medine-t3.l06.grammar-4#8",
+      "type": "tip",
+      "title": "Et si le verbe a plus de trois lettres ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ce cours ne traite que des verbes de trois lettres. Pour un verbe de plus de trois lettres, le nom de lieu prend la forme du participe passif. Tu en connais : {ar|مُسْتَشْفًى} (un hôpital, le lieu où l'on cherche la guérison, de {ar|اِسْتَشْفَى}) et {ar|مُجْتَمَعٌ} (de {ar|اِجْتَمَعَ}, « se réunir »). Pour ces verbes, le nom de lieu et le participe passif ont la même forme : c'est le sens de la phrase qui tranche."
+        },
+        {
+          "type": "note",
+          "tone": "culture",
+          "text": "Ce complément ne vient pas du livre : c'est une règle classique."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l06.grammar-4#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "وَضَعَ يَضَعُ",
+      "answers": ["مَوْضِعٌ"],
+      "fr": "un emplacement (l'endroit où l'on met quelque chose)",
+      "instruction": "Écris le nom de lieu de ce verbe.",
+      "explain": "Verbe {ar|مِثَالٌ} : le {ar|و} revient et le nom est en {ar|مَفْعِلٌ} : {ar|مَوْضِعٌ}."
+    },
+    {
+      "id": "medine-t3.l06.grammar-4#10",
+      "type": "typing",
+      "ask": "question",
+      "question": "وَلَدَ يَلِدُ",
+      "answers": ["مَوْلِدٌ"],
+      "fr": "une naissance (le lieu ou le moment de la naissance)",
+      "instruction": "Écris le nom de lieu ou de temps de ce verbe.",
+      "explain": "Verbe {ar|مِثَالٌ} : {ar|مَوْلِدٌ}, lieu ou moment de la naissance."
+    }
+  ]
+}
