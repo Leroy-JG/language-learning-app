@@ -29,7 +29,7 @@ Outils de la palette : `compare` (du verbe au nom d'outil, la forme d'origine, l
 - **Termes de grammaire** (2) : `آلَةٌ` (`w:alat`), `اِسْمُ الْآلَةِ` (`w:ism-ala`).
 - **Verbes** (14) : `نَشَرَ`, `حَرَثَ`, `قَاسَ`, `بَرَدَ`, `حَلَبَ`, `قَادَ`, `قَصَّ`, `حَكَّ`, `لَعِقَ`, `سَطَرَ`, `عَصَرَ`, `غَرَفَ`, `بَرَى`, `نَقَصَ`.
 - **Noms d'outil** (22) : `مِغْرَفَةٌ`, `مِقْلَاةٌ`, `مِقَصٌّ`, `مِيزَانٌ`, `مِكْيَالٌ`, `مِصْعَدٌ`, `مِبْرَاةٌ`, `مِمْحَاةٌ`, `مِنْشَارٌ`, `مِحْرَاثٌ`, `مِزْلَاجٌ`, `مِطْرَقَةٌ`, `مِعْصَرَةٌ`, `مِقْيَاسٌ`, `مِبْرَدٌ`, `مِحْلَبٌ`, `مِقْبَضٌ`, `مِقْوَدٌ`, `مِحَكٌّ`, `مِرْقَاةٌ`, `مِحْجَنٌ`, `مِخْلَبٌ`.
-- **Autres mots du PDF** (9) : `طِرَازٌ`, `حَدِيثٌ` (« récent », id `w:hadith-2` car `w:hadith` est « un hadith »), `مُطَفِّفٌ`, `وَيْلٌ`, `نَاقِصٌ` (id `w:naqis-2`, car `w:naqis` est `الْفِعْلُ النَّاقِصُ`), `بُرٌّ`, `قَمْحٌ`, `أَجْوَدُ`, `لَدَى بَابِ الْمِصْعَدِ` (phrase) ; plus `طَلَبٌ`, du texte du livre.
+- **Autres mots du PDF** (9, plus `طَلَبٌ` du texte) : `طِرَازٌ`, `حَدِيثٌ` (« récent », id `w:hadith-2` car `w:hadith` est « un hadith »), `مُطَفِّفٌ`, `وَيْلٌ`, `نَاقِصٌ` (id `w:naqis-2`, car `w:naqis` est `الْفِعْلُ النَّاقِصُ`), `بُرٌّ`, `قَمْحٌ`, `أَجْوَدُ`, `لَدَى بَابِ الْمِصْعَدِ` (phrase) .
 - **Déjà enseignés et réutilisés sans nouvelle carte** : `مِفْتَاحٌ`, `مِسْطَرَةٌ`, `مِلْعَقَةٌ`, `مِكْنَسَةٌ`, `مِكْوَاةٌ`, `مِرْآةٌ`, `مِنْبَرٌ`, `لَدَى`, `أَحْسَنُ`, `جَيِّدٌ`, `عَدَسٌ`, `جُبْنٌ`, `بَقَّالٌ`, `سُوقٌ`, `اِشْتَرَى`, `ذَكَرَ`, `نَسِيَ`, `طَبْعًا`, `نَصَحَ`, `تَلَا`, `هَدَى`, `لَعَلَّ`, `هَاتِ`, `الْمَصْدَرُ` et les verbes `فَتَحَ`, `كَالَ`, `وَزَنَ`, `صَعِدَ`, `قَبَضَ`, `كَنَسَ`, `طَرَقَ`, `قَلَى`, `مَحَا`, `كَوَى`.
 
 ## Écarts avec le PDF et choix faits
@@ -65,3 +65,16 @@ Outils de la palette : `compare` (du verbe au nom d'outil, la forme d'origine, l
 ## Notions hors programme laissées de côté
 
 Les autres formes de noms d'outil (le professeur n'en donne que trois), le nom d'outil des verbes de plus de trois lettres, les noms d'outil dont le modèle ne se déduit pas du verbe (aucune règle n'est donnée) et les exceptions.
+
+## Corrections faites après la relecture
+
+Trois relecteurs indépendants (arabe et fidélité au PDF, exercices, français et pédagogie), remarques vérifiées une à une. Aucune erreur d'arabe : les 48 mots, le texte du livre, les hadiths, les versets, les formes d'origine et les réponses des exercices 3 à 5 sont fidèles au PDF. Corrigé :
+
+- **Fidélité** : le hadith 4 reprend la chaîne complète du livre (`عَنْ عَبْدِ اللَّهِ بْنِ عَبَّاسٍ`) ; `مُتَّفَقٌ عَلَيْهِ` est traduit « rapporté par al-Bukhārī et Muslim ».
+- **Pluriels défectueux** (`مَقَالٍ`, `مَبَارٍ`, `مَمَاحٍ`, `مَكَاوٍ`) : la condition est écrite (à l'indéfini, au nominatif et au génitif ; avec l'article, le `ي` reste : `الْمَقَالِي`).
+- **Généralisations** : « tous les noms d'outil » et « toujours une fatha » deviennent « les trois modèles du livre » (il existe d'autres formes d'outils en arabe, que le livre ne traite pas) ; `وَيْلٌ` est « le plus souvent » suivi de `لِ`.
+- **Français** : « acheté **pour** Umm Aḥmad » (et non « à ») ; traduction plus claire de « des modèles récents sont arrivés » et de « apporte la clé de la voiture, qui est dans ma chambre » ; « J'ai mesuré le blé (une quantité) » pour que `كِلْتُ` soit la seule réponse (`قَاسَ` mesure une taille) ; « Deux passages du Coran » (11:84 est un extrait) ; « une grosse commande ».
+- **Réponses acceptées** (`answers`) : l'ordre libre des listes d'outils (`أُرِيدُ مِقْلَاةً وَمِغْرَفَةً`, les six ordres des trois noms d'Aḥmad), `يُرِيدُ أَحْمَدُ…`, `طَلَبَ…`, `أَنَا كِلْتُ…`. L'ordre `غَرَفَتِ الْأُمُّ بِالْمِغْرَفَةِ الْمَاءَ` n'est pas accepté (ordre non standard).
+- **Explications d'oral ajoutées** (certaines) : les pluriels réguliers des trois modèles (`مَفَاعِيلُ`, `مَفَاعِلُ`), le genre (en `ة` : féminin, dans ce cours), et le fait que tous les noms d'objets ne sont pas des noms d'outil (seul compte le nom formé d'un verbe sur l'un des trois modèles).
+- **Remarques écartées** : « Je lui donnerai un conseil » (préférence de style, `سَأَنْصَحُهُ` est bien « je le conseillerai ») ; le pluriel `مَسَاطِرُ` de `مِسْطَرَةٌ` (item du chapitre 18 du tome 1, hors de ce chapitre ; `مِسْطَرَاتٌ` est aussi correct) ; le sens classique « rêne » de `مِقْوَدٌ` (« volant, guidon » est le sens moderne du dictionnaire al-Muʿjam al-Wasīṭ).
+- **Point à trancher (signalé à l'utilisateur)** : `اسمع` sans hamza dans le texte du livre, lu `أَسْمَعُ` (voir plus haut).
