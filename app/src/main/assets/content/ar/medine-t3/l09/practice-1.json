@@ -1,0 +1,148 @@
+{
+  "id": "medine-t3.l09.practice-1",
+  "type": "grammar",
+  "title": "Exercices 1 à 3 : le texte",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t3.l09.practice-1#1",
+      "type": "question",
+      "prompt": { "ar": "مَنِ الَّذِي نَسِيَ دَفْتَرَيْهِ؟" },
+      "choices": [ { "ar": "مَاجِدٌ" }, { "ar": "هِشَامٌ" }, { "ar": "حَارِثٌ" } ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t3.l09.dialogue-1#1" },
+      "explain": "C'est Mājid : {ar|إِنِّي نَسِيتُ أَنْ آتِيَ بِهِمَا} (« j'ai oublié de les apporter »)."
+    },
+    {
+      "id": "medine-t3.l09.practice-1#2",
+      "type": "question",
+      "prompt": { "ar": "لِمَ لَا يَحْضُرُ أَخَوَا مَسْعُودٍ؟" },
+      "choices": [
+        { "ar": "لِأَنَّهُمَا مَرِيضَانِ" },
+        { "ar": "لِأَنَّهُمَا فِي الْمَدْرَسَةِ" },
+        { "ar": "لِأَنَّهُمَا فِي اجْتِمَاعٍ" }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t3.l09.dialogue-1#1" },
+      "explain": "Les deux frères sont malades : {ar|كِلَاهُمَا مَرِيضٌ}."
+    },
+    {
+      "id": "medine-t3.l09.practice-1#3",
+      "type": "tip",
+      "title": "Exercice 2 : observe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur te fait comparer des phrases avant et après l'annexion. Dans chaque paire, regarde ce qui disparaît."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "هٰذَا كِتَابٌ", "fr": "Voici un livre" },
+              "to": { "ar": "هٰذَا كِتَابُ اللَّهِ", "fr": "Voici le livre d'Allah" },
+              "label": "le tanwin tombe"
+            },
+            {
+              "from": { "ar": "أَيْنَ الْبِنْتَانِ؟", "fr": "Où sont les deux filles ?" },
+              "to": { "ar": "أَيْنَ بِنْتَا حَامِدٍ؟", "fr": "Où sont les deux filles de Ḥāmid ?" },
+              "label": "le nûn du duel tombe"
+            },
+            {
+              "from": { "ar": "رَأَيْتُ بِنْتَيْنِ", "fr": "J'ai vu deux filles" },
+              "to": { "ar": "رَأَيْتُ بِنْتَيْ حَامِدٍ", "fr": "J'ai vu les deux filles de Ḥāmid" },
+              "label": "le nûn du duel tombe"
+            },
+            {
+              "from": { "ar": "جَاءَ الْمُدَرِّسُونَ", "fr": "Les enseignants sont venus" },
+              "to": { "ar": "جَاءَ مُدَرِّسُو الْفِقْهِ", "fr": "Les enseignants de fiqh sont venus" },
+              "label": "le nûn du pluriel tombe"
+            },
+            {
+              "from": { "ar": "أَبْحَثُ عَنِ الْمُدَرِّسِينَ", "fr": "Je cherche les enseignants" },
+              "to": { "ar": "أَبْحَثُ عَنْ مُدَرِّسِي الْفِقْهِ", "fr": "Je cherche les enseignants de fiqh" },
+              "label": "le nûn du pluriel tombe"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l09.practice-1#4",
+      "type": "sort",
+      "categories": [ { "fr": "tanwin ou nûn présent" }, { "fr": "tanwin ou nûn tombé (annexion)" } ],
+      "cards": [
+        { "ar": "كِتَابٌ", "category": 0 },
+        { "ar": "كِتَابُ اللَّهِ", "category": 1 },
+        { "ar": "بِنْتَانِ", "category": 0 },
+        { "ar": "بِنْتَا حَامِدٍ", "category": 1 },
+        { "ar": "الْمُدَرِّسُونَ", "category": 0 },
+        { "ar": "مُدَرِّسُو الْفِقْهِ", "category": 1 },
+        { "ar": "بِنْتَيْنِ", "category": 0 },
+        { "ar": "بِنْتَيْ حَامِدٍ", "category": 1 }
+      ],
+      "instruction": "Le tanwin ou le nûn est-il tombé ?",
+      "explain": "Dans l'annexion, le premier terme perd son tanwin ({ar|كِتَابُ اللَّهِ}), le nûn du duel ({ar|بِنْتَا}, {ar|بِنْتَيْ}) et celui du pluriel régulier ({ar|مُدَرِّسُو})."
+    },
+    {
+      "id": "medine-t3.l09.practice-1#5",
+      "type": "question",
+      "prompt": { "ar": "أَيْنَ مُدَرِّسُو الْقُرْآنِ الْكَرِيمِ؟" },
+      "choices": [ { "ar": "فِي اجْتِمَاعٍ مَعَ الْمُدِيرِ" }, { "ar": "فِي الْفُسْحَةِ" }, { "ar": "فِي الْمَهْجَعِ" } ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t3.l09.dialogue-2#1" },
+      "explain": "Le surveillant le dit : {ar|مُدَرِّسُو الْقُرْآنِ الْكَرِيمِ فِي اجْتِمَاعٍ مَعَ الْمُدِيرِ}."
+    },
+    {
+      "id": "medine-t3.l09.practice-1#6",
+      "type": "spot",
+      "instruction": "Exercice 3 : touche le duel dont le nûn est tombé.",
+      "words": ["رَكْعَتَا", "الْفَجْرِ", "خَيْرٌ", "مِنَ", "الدُّنْيَا"],
+      "answers": [0],
+      "fr": "Les deux rakʿas de l'aube valent mieux que la vie d'ici-bas.",
+      "explain": "{ar|رَكْعَتَا} (de {ar|رَكْعَتَانِ}) est le premier terme de l'annexion {ar|رَكْعَتَا الْفَجْرِ}."
+    },
+    {
+      "id": "medine-t3.l09.practice-1#7",
+      "type": "spot",
+      "instruction": "Touche les deux duels dont le nûn est tombé.",
+      "words": ["هٰذَانِ", "دَفْتَرَايَ،", "وَهٰذَانِ", "دَفْتَرَا", "حَامِدٍ."],
+      "answers": [1, 3],
+      "fr": "Voici mes deux cahiers, et voici les deux cahiers de Ḥāmid.",
+      "explain": "{ar|دَفْتَرَايَ} (annexé à « mon ») et {ar|دَفْتَرَا} (annexé à {ar|حَامِدٍ}) ont perdu leur {ar|ن}. {ar|هٰذَانِ} et {ar|وَهٰذَانِ} sont des démonstratifs : ils gardent le leur."
+    },
+    {
+      "id": "medine-t3.l09.practice-1#8",
+      "type": "fill_gap",
+      "sentence": "رَأَيْتُ {0} حَامِدٍ.",
+      "fr": "J'ai vu les deux filles de Ḥāmid.",
+      "gaps": [ { "answers": ["بِنْتَيْ"] } ],
+      "options": ["بِنْتَيْ", "بِنْتَيْنِ", "بِنْتَا"],
+      "explain": "Après {ar|رَأَيْتُ}, le duel est à l'accusatif : {ar|بِنْتَيْنِ} ; premier terme d'une annexion, il perd son {ar|ن} : {ar|بِنْتَيْ}."
+    },
+    {
+      "id": "medine-t3.l09.practice-1#9",
+      "type": "spot",
+      "instruction": "Touche le pluriel dont le nûn est tombé.",
+      "words": ["مُدَرِّسُو", "الْقُرْآنِ", "الْكَرِيمِ", "فِي", "اجْتِمَاعٍ", "مَعَ", "الْمُدِيرِ."],
+      "answers": [0],
+      "fr": "Les enseignants du Coran sont en réunion avec le directeur.",
+      "explain": "{ar|مُدَرِّسُو} (de {ar|مُدَرِّسُونَ}) est le premier terme de l'annexion {ar|مُدَرِّسُو الْقُرْآنِ}."
+    },
+    {
+      "id": "medine-t3.l09.practice-1#10",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|هٰذَا كِتَابُ اللَّهِ}, le premier terme perd son tanwin." },
+      "answer": true,
+      "explain": "Oui : {ar|كِتَابٌ} devient {ar|كِتَابُ} dans l'annexion."
+    },
+    {
+      "id": "medine-t3.l09.practice-1#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les enseignants de fiqh sont venus.",
+      "answers": ["جَاءَ مُدَرِّسُو الْفِقْهِ."],
+      "explain": "Le verbe reste au singulier devant le sujet ; {ar|مُدَرِّسُو} a perdu son {ar|ن}, et le second terme est au génitif."
+    }
+  ]
+}

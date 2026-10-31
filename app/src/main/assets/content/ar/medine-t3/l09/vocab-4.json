@@ -1,0 +1,112 @@
+{
+  "id": "medine-t3.l09.vocab-4",
+  "type": "vocabulary",
+  "title": "Ôter, partir, retirer, fermer",
+  "icon": "door",
+  "screens": [
+    { "id": "medine-t3.l09.vocab-4#1", "type": "present", "item": "w:khalaa" },
+    { "id": "medine-t3.l09.vocab-4#2", "type": "present", "item": "w:insarafa" },
+    {
+      "id": "medine-t3.l09.vocab-4#3",
+      "type": "tip",
+      "title": "Les quatre formes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Retiens, pour chacun de ces verbes, le passé, le présent, l'impératif et le nom d'action :"
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action"],
+          "rows": [
+            ["{ar|خَلَعَ}", "{ar|يَخْلَعُ}", "{ar|اِخْلَعْ}", "{ar|خَلْعًا}"],
+            ["{ar|اِنْصَرَفَ}", "{ar|يَنْصَرِفُ}", "{ar|اِنْصَرِفْ}", "{ar|اِنْصِرَافًا}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le nom d'action est écrit avec le tanwin à la fatha, comme dans le tableau du professeur."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l09.vocab-4#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:khalaa",
+      "distractors": ["w:insarafa", "w:rafaa"]
+    },
+    { "id": "medine-t3.l09.vocab-4#5", "type": "present", "item": "w:sahaba" },
+    { "id": "medine-t3.l09.vocab-4#6", "type": "present", "item": "w:ghammada" },
+    {
+      "id": "medine-t3.l09.vocab-4#7",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:ghammada",
+      "distractors": ["w:khalaa", "w:sahaba"]
+    },
+    { "id": "medine-t3.l09.vocab-4#8", "type": "present", "item": "w:daa-lost" },
+    {
+      "id": "medine-t3.l09.vocab-4#9",
+      "type": "tip",
+      "title": "Les formes des trois autres verbes",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action"],
+          "rows": [
+            ["{ar|سَحَبَ}", "{ar|يَسْحَبُ}", "{ar|اِسْحَبْ}", "{ar|سَحْبًا}"],
+            ["{ar|غَمَّضَ}", "{ar|يُغَمِّضُ}", "{ar|غَمِّضْ}", "{ar|تَغْمِيضًا}"],
+            ["{ar|ضَاعَ}", "{ar|يَضِيعُ}", "{ar|ضِعْ}", "{ar|ضَيَاعًا}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|ضَاعَ} est un verbe creux, comme {ar|بَاعَ} : l'alif du passé cache un {ar|ي}, qu'on retrouve au présent ({ar|يَضِيعُ})."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l09.vocab-4#10",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:khalaa", "w:insarafa", "w:sahaba", "w:ghammada", "w:daa-lost"]
+    },
+    {
+      "id": "medine-t3.l09.vocab-4#11",
+      "type": "fill_gap",
+      "sentence": "{0} الرَّجُلُ نَعْلَيْهِ.",
+      "fr": "L'homme a ôté ses sandales.",
+      "gaps": [ { "answers": ["خَلَعَ"] } ],
+      "options": ["خَلَعَ", "اِنْصَرَفَ", "سَحَبَ"],
+      "explain": "On ôte ses sandales : {ar|خَلَعَ}."
+    },
+    {
+      "id": "medine-t3.l09.vocab-4#12",
+      "type": "fill_gap",
+      "sentence": "{0} الطُّلَّابُ بَعْدَ الْحِصَّةِ.",
+      "fr": "Les élèves sont partis après la séance.",
+      "gaps": [ { "answers": ["اِنْصَرَفَ"] } ],
+      "options": ["اِنْصَرَفَ", "ضَاعَ", "غَمَّضَ"],
+      "explain": "Partir, s'en aller : {ar|اِنْصَرَفَ}."
+    },
+    {
+      "id": "medine-t3.l09.vocab-4#13",
+      "type": "order",
+      "fr": "Mon stylo s'est perdu.",
+      "answers": [["ضَاعَ", "قَلَمِي"]],
+      "punctuation": ".",
+      "explain": "Le sujet est la chose perdue : {ar|ضَاعَ قَلَمِي}."
+    },
+    {
+      "id": "medine-t3.l09.vocab-4#14",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le malade a fermé les yeux.",
+      "answers": ["غَمَّضَ الْمَرِيضُ عَيْنَيْهِ."],
+      "explain": "{ar|غَمَّضَ} (il a fermé les yeux), puis le sujet {ar|الْمَرِيضُ}, puis l'objet {ar|عَيْنَيْهِ} (ses deux yeux, à l'accusatif)."
+    }
+  ]
+}

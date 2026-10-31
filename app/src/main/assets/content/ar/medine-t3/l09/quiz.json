@@ -1,0 +1,149 @@
+{
+  "id": "medine-t3.l09.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t3.l09.quiz#1",
+      "type": "true_false",
+      "statement": { "fr": "Le second terme d'une annexion ({ar|مُضَافٌ إِلَيْهِ}) est toujours au génitif." },
+      "answer": true,
+      "explain": "Oui : le premier terme suit sa fonction dans la phrase, le second terme est toujours au génitif."
+    },
+    {
+      "id": "medine-t3.l09.quiz#2",
+      "type": "spot",
+      "instruction": "Touche le premier terme de l'annexion.",
+      "words": ["قَرَأْتُ", "كِتَابَ", "الْمُدَرِّسِ."],
+      "answers": [1],
+      "fr": "J'ai lu le livre de l'enseignant.",
+      "explain": "{ar|كِتَابَ} est le premier terme (à l'accusatif, objet de {ar|قَرَأْتُ}) ; {ar|الْمُدَرِّسِ} est le second terme, au génitif."
+    },
+    {
+      "id": "medine-t3.l09.quiz#3",
+      "type": "question",
+      "prompt": { "fr": "Comment dit-on « une porte de fer » ?" },
+      "choices": [ { "ar": "بَابُ حَدِيدٍ" }, { "ar": "بَابَا حَدِيدٍ" }, { "ar": "أَبْوَابُ حَدِيدٍ" } ],
+      "answer": 0,
+      "explain": "Une porte (singulier), premier terme sans tanwin : {ar|بَابُ حَدِيدٍ}. {ar|بَابَا} serait « les deux portes », {ar|أَبْوَابُ} « les portes »."
+    },
+    {
+      "id": "medine-t3.l09.quiz#4",
+      "type": "fill_gap",
+      "sentence": "رَأَيْتُ {0} الْمُدِيرِ.",
+      "fr": "J'ai vu les deux fils du directeur.",
+      "gaps": [ { "answers": ["اِبْنَيْ"] } ],
+      "options": ["اِبْنَيْ", "اِبْنَا", "اِبْنَانِ"],
+      "explain": "Objet de {ar|رَأَيْتُ} : accusatif ; le duel perd son {ar|ن} dans l'annexion : {ar|اِبْنَيْ الْمُدِيرِ}."
+    },
+    {
+      "id": "medine-t3.l09.quiz#5",
+      "type": "spot",
+      "instruction": "Touche le pluriel dont le nûn est tombé.",
+      "words": ["سَلَّمْتُ", "عَلَى", "مُدَرِّسِي", "الْمَدْرَسَةِ."],
+      "answers": [2],
+      "fr": "J'ai salué les enseignants de l'école.",
+      "explain": "Après {ar|عَلَى}, le nom est au génitif : {ar|مُدَرِّسِينَ} perd son {ar|ن} : {ar|مُدَرِّسِي الْمَدْرَسَةِ}."
+    },
+    {
+      "id": "medine-t3.l09.quiz#6",
+      "type": "question",
+      "prompt": { "fr": "Comment dit-on « tes deux mains » (sujet de la phrase) ?" },
+      "choices": [ { "ar": "يَدَاكَ" }, { "ar": "يَدَانِكَ" }, { "ar": "يَدَيْكَ" } ],
+      "answer": 0,
+      "explain": "Sujet : nominatif. Le duel perd son {ar|ن} devant le pronom : {ar|يَدَاكَ}. {ar|يَدَيْكَ} serait l'accusatif ou le génitif."
+    },
+    {
+      "id": "medine-t3.l09.quiz#7",
+      "type": "fill_gap",
+      "sentence": "{0} فِي الْمَدْرَسَةِ.",
+      "fr": "Mes deux camarades sont à l'école.",
+      "gaps": [ { "answers": ["زَمِيلَايَ"] } ],
+      "options": ["زَمِيلَايَ", "زَمِيلَيَّ", "زَمِيلَانِ"],
+      "explain": "Sujet : nominatif ; l'alif reste, et le {ar|ي} de « mon » prend la fatha : {ar|زَمِيلَايَ}."
+    },
+    {
+      "id": "medine-t3.l09.quiz#8",
+      "type": "fill_gap",
+      "sentence": "سَأَلْتُ {0}.",
+      "fr": "J'ai interrogé mes deux enseignants.",
+      "gaps": [ { "answers": ["مُدَرِّسَيَّ"] } ],
+      "options": ["مُدَرِّسَيَّ", "مُدَرِّسَايَ", "مُدَرِّسَانِ"],
+      "explain": "Objet : accusatif ; le {ar|ن} tombe, puis les deux {ar|ي} se fondent : {ar|مُدَرِّسَيَّ}."
+    },
+    {
+      "id": "medine-t3.l09.quiz#9",
+      "type": "question",
+      "prompt": { "fr": "Quelle fin prend {ar|قَاضٍ} (un juge) avec « mon » ?" },
+      "choices": [
+        { "fr": "Un {ar|ي} doublé, avec la fatha" },
+        { "fr": "Un alif, puis un {ar|ي} avec la fatha" },
+        { "fr": "Un {ar|ي} simple avec la kasra" }
+      ],
+      "answer": 0,
+      "explain": "Le {ar|ي} du nom manqūṣ et le {ar|ي} de « mon » se fondent : {ar|قَاضِيَّ}."
+    },
+    {
+      "id": "medine-t3.l09.quiz#10",
+      "type": "sort",
+      "categories": [ { "fr": "masculin" }, { "fr": "féminin" } ],
+      "cards": [
+        { "ar": "كِلَاكُمَا", "category": 0 },
+        { "ar": "كِلْتَاكُمَا", "category": 1 },
+        { "ar": "كِلَا الْمُدَرِّسَيْنِ", "category": 0 },
+        { "ar": "كِلْتَا الْمُدَرِّسَتَيْنِ", "category": 1 },
+        { "ar": "كِلَيْهِمَا", "category": 0 }
+      ],
+      "instruction": "Masculin ou féminin ?",
+      "explain": "{ar|كِلَا} pour deux masculins, {ar|كِلْتَا} pour deux féminins."
+    },
+    {
+      "id": "medine-t3.l09.quiz#11",
+      "type": "fill_gap",
+      "sentence": "{0} الطَّالِبَيْنِ جَدِيدٌ.",
+      "fr": "Les deux étudiants sont nouveaux, l'un et l'autre.",
+      "gaps": [ { "answers": ["كِلَا"] } ],
+      "options": ["كِلَا", "كِلْتَا", "كُلُّ"],
+      "explain": "Deux étudiants : masculin, donc {ar|كِلَا}, annexé à un duel."
+    },
+    {
+      "id": "medine-t3.l09.quiz#12",
+      "type": "question",
+      "prompt": { "fr": "Après {ar|كِلَاهُمَا}, comment accorde-t-on le plus souvent le prédicat ?" },
+      "choices": [ { "fr": "Au singulier" }, { "fr": "Au duel" }, { "fr": "Au pluriel" } ],
+      "answer": 0,
+      "explain": "{ar|كِلَا} a la forme d'un singulier : {ar|كِلَاهُمَا جَدِيدٌ}. Le duel est possible aussi (accord avec le sens), mais moins fréquent."
+    },
+    {
+      "id": "medine-t3.l09.quiz#13",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|مُصَابٌ بِإِسْهَالٍ} ?" },
+      "choices": [ { "fr": "atteint d'une diarrhée" }, { "fr": "guéri d'une maladie" }, { "fr": "fatigué par le voyage" } ],
+      "answer": 0,
+      "explain": "{ar|مُصَابٌ بِ} veut dire « atteint de » ; {ar|إِسْهَالٌ} est une diarrhée."
+    },
+    {
+      "id": "medine-t3.l09.quiz#14",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:khalaa", "w:insarafa", "w:sahaba", "w:ghammada", "w:daa-lost"]
+    },
+    {
+      "id": "medine-t3.l09.quiz#15",
+      "type": "question",
+      "prompt": { "fr": "Quel est le pluriel régulier de {ar|اِبْنٌ} ?" },
+      "choices": [ { "ar": "بَنُونَ" }, { "ar": "أَبْنَاءٌ" }, { "ar": "أَبْنِيَةٌ" } ],
+      "answer": 0,
+      "explain": "{ar|بَنُونَ} est régulier. {ar|أَبْنَاءٌ} est un pluriel brisé (aussi pluriel de {ar|اِبْنٌ}). {ar|أَبْنِيَةٌ} est le pluriel de {ar|بِنَاءٌ} (une construction)."
+    },
+    {
+      "id": "medine-t3.l09.quiz#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Voici les deux cahiers de Ḥāmid.",
+      "answers": ["هٰذَانِ دَفْتَرَا حَامِدٍ."],
+      "explain": "{ar|هٰذَانِ} (ces deux-ci), puis {ar|دَفْتَرَا حَامِدٍ} : le duel a perdu son {ar|ن}."
+    }
+  ]
+}

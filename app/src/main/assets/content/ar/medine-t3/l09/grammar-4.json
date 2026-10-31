@@ -1,0 +1,191 @@
+{
+  "id": "medine-t3.l09.grammar-4",
+  "type": "grammar",
+  "title": "Tous les deux",
+  "icon": "boy",
+  "screens": [
+    {
+      "id": "medine-t3.l09.grammar-4#1",
+      "type": "tip",
+      "title": "Deux mots qui s'annexent toujours",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur présente deux noms qui ne s'emploient **qu'annexés** : ils ont toujours un second terme. Ils servent à parler de **deux** personnes ou de deux choses, ensemble."
+        },
+        {
+          "type": "table",
+          "header": ["Mot", "Pour un duel…", "Sens"],
+          "rows": [
+            ["{ar|كِلَا}", "masculin", "tous les deux, l'un et l'autre"],
+            ["{ar|كِلْتَا}", "féminin", "toutes les deux, l'une et l'autre"]
+          ]
+        }
+      ]
+    },
+    { "id": "medine-t3.l09.grammar-4#2", "type": "present", "item": "w:kila" },
+    { "id": "medine-t3.l09.grammar-4#3", "type": "present", "item": "w:kilta" },
+    {
+      "id": "medine-t3.l09.grammar-4#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:kilta",
+      "distractors": ["w:kila", "w:kull"]
+    },
+    {
+      "id": "medine-t3.l09.grammar-4#5",
+      "type": "tip",
+      "title": "Le second terme : un duel ou un pronom duel",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Leur second terme est toujours un **duel** : un nom au duel avec l'article, ou un pronom collé (de la 2ᵉ ou de la 3ᵉ personne du duel)."
+        },
+        {
+          "type": "table",
+          "header": ["Second terme", "Masculin", "Féminin"],
+          "rows": [
+            [
+              "un nom au duel",
+              "{ar|كِلَا الطَّالِبَيْنِ} (les deux étudiants, tous les deux)",
+              "{ar|كِلْتَا الطَّالِبَتَيْنِ} (les deux étudiantes, toutes les deux)"
+            ],
+            ["{ar|كُمَا} (vous deux)", "{ar|كِلَاكُمَا}", "{ar|كِلْتَاكُمَا}"],
+            ["{ar|هُمَا} (eux deux)", "{ar|كِلَاهُمَا}", "{ar|كِلْتَاهُمَا}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l09.grammar-4#6",
+      "type": "sort",
+      "categories": [ { "fr": "masculin ({ar|كِلَا})" }, { "fr": "féminin ({ar|كِلْتَا})" } ],
+      "cards": [
+        { "ar": "كِلَاهُمَا", "category": 0 },
+        { "ar": "كِلْتَاهُمَا", "category": 1 },
+        { "ar": "كِلَا الطَّالِبَيْنِ", "category": 0 },
+        { "ar": "كِلْتَا الطَّالِبَتَيْنِ", "category": 1 },
+        { "ar": "كِلَيْهِمَا", "category": 0 },
+        { "ar": "كِلْتَيْهِمَا", "category": 1 }
+      ],
+      "instruction": "Masculin ou féminin ?",
+      "explain": "{ar|كِلَا} s'emploie pour deux êtres ou deux choses masculins ; {ar|كِلْتَا} pour deux féminins."
+    },
+    {
+      "id": "medine-t3.l09.grammar-4#7",
+      "type": "tip",
+      "title": "Leur terminaison",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Annexés à un **pronom**, ils se déclinent comme un duel : l'alif au nominatif, {ar|يْ} à l'accusatif et au génitif. Annexés à un **nom**, ils se comportent comme un nom maqṣūr : l'alif ne change jamais."
+        },
+        {
+          "type": "table",
+          "header": ["Cas", "Annexé à un pronom", "Annexé à un nom"],
+          "rows": [
+            [
+              "nominatif",
+              "{ar|كِلَاهُمَا} / {ar|كِلْتَاهُمَا}",
+              "{ar|كِلَا الطَّالِبَيْنِ} / {ar|كِلْتَا الطَّالِبَتَيْنِ}"
+            ],
+            [
+              "accusatif",
+              "{ar|رَأَيْتُ كِلَيْهِمَا} / {ar|رَأَيْتُ كِلْتَيْهِمَا}",
+              "{ar|رَأَيْتُ كِلَا الطَّالِبَيْنِ} / {ar|رَأَيْتُ كِلْتَا الطَّالِبَتَيْنِ}"
+            ],
+            [
+              "génitif",
+              "{ar|سَلَّمْتُ عَلَى كِلَيْهِمَا} / {ar|سَلَّمْتُ عَلَى كِلْتَيْهِمَا}",
+              "{ar|سَلَّمْتُ عَلَى كِلَا الطَّالِبَيْنِ} / {ar|سَلَّمْتُ عَلَى كِلْتَا الطَّالِبَتَيْنِ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le second terme, un duel, est au génitif comme tout second terme : {ar|الطَّالِبَيْنِ}, avec son {ar|ن}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l09.grammar-4#8",
+      "type": "fill_gap",
+      "sentence": "رَأَيْتُ {0}.",
+      "fr": "J'ai vu les deux étudiants, l'un et l'autre.",
+      "gaps": [ { "answers": ["كِلَيْهِمَا"] } ],
+      "options": ["كِلَيْهِمَا", "كِلَاهُمَا", "كِلْتَيْهِمَا", "كِلْتَاهُمَا"],
+      "explain": "Deux étudiants : masculin, donc {ar|كِلَا}. Il est l'objet de {ar|رَأَيْتُ} (accusatif), annexé au pronom {ar|هُمَا} : {ar|كِلَيْهِمَا}."
+    },
+    {
+      "id": "medine-t3.l09.grammar-4#9",
+      "type": "fill_gap",
+      "sentence": "{0} فِي دِمَشْقَ.",
+      "fr": "Les deux frères sont à Damas, tous les deux.",
+      "gaps": [ { "answers": ["كِلَاهُمَا"] } ],
+      "options": ["كِلَاهُمَا", "كِلَيْهِمَا", "كِلْتَاهُمَا"],
+      "explain": "Deux frères : masculin ; le mot est le sujet (nominatif), annexé au pronom {ar|هُمَا} : {ar|كِلَاهُمَا}."
+    },
+    {
+      "id": "medine-t3.l09.grammar-4#10",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|كِلْتَاهُمَا فِي الْمَدْرَسَةِ} ?" },
+      "choices": [
+        { "fr": "Elles sont à l'école, toutes les deux" },
+        { "fr": "Elle est à l'école" },
+        { "fr": "Elles sont toutes à l'école, il y en a beaucoup" }
+      ],
+      "answer": 0,
+      "explain": "{ar|كِلْتَاهُمَا} désigne deux femmes ou deux choses féminines, ensemble : « toutes les deux »."
+    },
+    {
+      "id": "medine-t3.l09.grammar-4#11",
+      "type": "fill_gap",
+      "sentence": "{0} الطَّالِبَتَيْنِ مُجْتَهِدَةٌ.",
+      "fr": "Les deux étudiantes sont studieuses, toutes les deux.",
+      "gaps": [ { "answers": ["كِلْتَا"] } ],
+      "options": ["كِلْتَا", "كِلَا", "كُلُّ"],
+      "explain": "Deux étudiantes : féminin, donc {ar|كِلْتَا}, annexé à un nom au duel."
+    },
+    {
+      "id": "medine-t3.l09.grammar-4#12",
+      "type": "tip",
+      "title": "Un mot singulier, un sens dual",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur précise : {ar|كِلَا} et {ar|كِلْتَا} sont des noms dont **la forme est au singulier** et dont **le sens est un duel**. On accorde le plus souvent avec la forme, donc au **singulier**. Mais on peut aussi accorder avec le sens."
+        },
+        {
+          "type": "table",
+          "header": ["Accord avec la forme (le plus fréquent)", "Accord avec le sens (possible)"],
+          "rows": [
+            ["{ar|كِلَاهُمَا جَدِيدٌ.}", "{ar|كِلَاهُمَا جَدِيدَانِ.}"],
+            ["{ar|كِلْتَاهُمَا مُجْتَهِدَةٌ.}", "{ar|كِلْتَاهُمَا مُجْتَهِدَتَانِ.}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "culture",
+          "text": "Dans le Coran, on lit {ar|كِلْتَا الْجَنَّتَيْنِ آتَتْ أُكُلَهَا} (18:33) : « les deux jardins ont donné leurs fruits ». Le verbe {ar|آتَتْ} est au féminin **singulier**."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l09.grammar-4#13",
+      "type": "order",
+      "fr": "Ils sont à Damas, tous les deux.",
+      "answers": [["كِلَاهُمَا", "فِي", "دِمَشْقَ"]],
+      "punctuation": ".",
+      "explain": "Le sujet {ar|كِلَاهُمَا} vient en premier ; le prédicat {ar|فِي دِمَشْقَ} suit."
+    },
+    {
+      "id": "medine-t3.l09.grammar-4#14",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Elles sont toutes les deux chez la directrice.",
+      "answers": ["كِلْتَاهُمَا عِنْدَ الْمُدِيرَةِ."],
+      "explain": "{ar|كِلْتَاهُمَا} (deux féminins, nominatif), puis le prédicat {ar|عِنْدَ الْمُدِيرَةِ}."
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "id": "medine-t3.l09.grammar-2",
+  "type": "grammar",
+  "title": "Deux livres de Zayd",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t3.l09.grammar-2#1",
+      "type": "tip",
+      "title": "Le nûn tombe aussi",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un duel ou un pluriel masculin régulier finit par un **{ar|ن}** : {ar|كِتَابَانِ}, {ar|مُسْلِمُونَ}. Quand ce nom est le premier terme d'une annexion, ce {ar|ن} tombe, comme le tanwin. La lettre qui le précède reste."
+        },
+        {
+          "type": "table",
+          "header": ["Cas", "Seul", "Premier terme d'une annexion"],
+          "rows": [
+            ["duel au nominatif", "{ar|كِتَابَانِ}", "{ar|كِتَابَا زَيْدٍ} (les deux livres de Zayd)"],
+            ["duel à l'accusatif ou au génitif", "{ar|كِتَابَيْنِ}", "{ar|كِتَابَيْ زَيْدٍ}"],
+            [
+              "pluriel régulier au nominatif",
+              "{ar|مُسْلِمُونَ}",
+              "{ar|مُسْلِمُو فَرَنْسَا} (les musulmans de France)"
+            ],
+            ["pluriel régulier à l'accusatif ou au génitif", "{ar|مُسْلِمِينَ}", "{ar|مُسْلِمِي فَرَنْسَا}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l09.grammar-2#2",
+      "type": "tip",
+      "title": "Avant et après",
+      "blocks": [
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "الْمُسْلِمُونَ", "fr": "les musulmans" },
+              "to": { "ar": "مُسْلِمُو فَرَنْسَا", "fr": "les musulmans de France" },
+              "label": "pluriel au nominatif : le {ar|ن} tombe"
+            },
+            {
+              "from": { "ar": "الطَّالِبَانِ", "fr": "les deux étudiants" },
+              "to": { "ar": "طَالِبَا الْجَامِعَةِ", "fr": "les deux étudiants de l'université" },
+              "label": "duel au nominatif : le {ar|ن} tombe"
+            },
+            {
+              "from": { "ar": "الْمُدَرِّسِينَ", "fr": "les enseignants" },
+              "to": { "ar": "مُدَرِّسِي الْمَدْرَسَةِ", "fr": "les enseignants de l'école" },
+              "label": "pluriel à l'accusatif ou au génitif : le {ar|ن} tombe"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "L'article tombe aussi : le premier terme d'une annexion ne le porte pas. C'est le second terme qui dit de quelle école, de quelle université…"
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l09.grammar-2#3",
+      "type": "tip",
+      "title": "La règle classique",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Les grammairiens résument la règle dans un vers de l'{ar|الْأَلْفِيَّةُ} d'Ibn Mālik : « {ar|نُونًا تَلِي الْإِعْرَابَ أَوْ تَنْوِينَا مِمَّا تُضِيفُ احْذِفْ كَطُورِ سِينَا} » (« enlève, du mot que tu annexes, le nûn qui suit la marque du cas, ou le tanwin »)."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "« Le nûn qui suit la marque du cas », c'est celui du duel et du pluriel régulier ({ar|مُسْلِمُونَ} : le {ar|ن} suit le {ar|و}). Le tanwin et ce nûn disparaissent donc de la même façon."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l09.grammar-2#4",
+      "type": "sort",
+      "categories": [ { "fr": "au nominatif" }, { "fr": "à l'accusatif ou au génitif" } ],
+      "cards": [
+        { "ar": "كِتَابَا زَيْدٍ", "category": 0 },
+        { "ar": "كِتَابَيْ زَيْدٍ", "category": 1 },
+        { "ar": "مُسْلِمُو فَرَنْسَا", "category": 0 },
+        { "ar": "مُسْلِمِي فَرَنْسَا", "category": 1 },
+        { "ar": "طَالِبَا الْجَامِعَةِ", "category": 0 },
+        { "ar": "مُدَرِّسِي الْمَدْرَسَةِ", "category": 1 }
+      ],
+      "instruction": "Quel est le cas du premier terme ?",
+      "explain": "Le duel en {ar|ا} et le pluriel en {ar|و} sont au nominatif. Le duel en {ar|يْ} et le pluriel en {ar|ي} sont à l'accusatif ou au génitif."
+    },
+    {
+      "id": "medine-t3.l09.grammar-2#5",
+      "type": "fill_gap",
+      "sentence": "جَاءَ {0} الْمَدْرَسَةِ.",
+      "fr": "Les deux étudiants de l'école sont venus.",
+      "gaps": [ { "answers": ["طَالِبَا"] } ],
+      "options": ["طَالِبَا", "طَالِبَانِ", "طَالِبَيْ"],
+      "explain": "Le sujet est au nominatif, et c'est le premier terme d'une annexion : {ar|طَالِبَانِ} perd son {ar|ن} et devient {ar|طَالِبَا}. Le verbe reste au singulier."
+    },
+    {
+      "id": "medine-t3.l09.grammar-2#6",
+      "type": "fill_gap",
+      "sentence": "سَأَلْتُ عَنْ {0} الْمَدْرَسَةِ.",
+      "fr": "J'ai demandé des nouvelles des enseignants de l'école.",
+      "gaps": [ { "answers": ["مُدَرِّسِي"] } ],
+      "options": ["مُدَرِّسِي", "مُدَرِّسِينَ", "مُدَرِّسُو"],
+      "explain": "Après {ar|عَنْ}, le nom est au génitif : le pluriel prend le {ar|ي}. Comme il est premier terme d'une annexion, le {ar|ن} tombe : {ar|مُدَرِّسِي}."
+    },
+    {
+      "id": "medine-t3.l09.grammar-2#7",
+      "type": "true_false",
+      "statement": { "fr": "Le duel {ar|كِتَابَانِ} garde son {ar|ن} dans {ar|كِتَابَا زَيْدٍ}." },
+      "answer": false,
+      "explain": "Non : dans une annexion, le premier terme perd le {ar|ن} du duel."
+    },
+    {
+      "id": "medine-t3.l09.grammar-2#8",
+      "type": "tip",
+      "title": "Annexé à un pronom",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un pronom collé ({ar|كَ}, {ar|هُ}, {ar|هَا}…) est lui aussi un second terme : le premier terme perd son {ar|ن}."
+        },
+        {
+          "type": "table",
+          "header": ["Avec un nom", "Avec un pronom"],
+          "rows": [
+            ["{ar|يَدَا الرَّجُلِ} (les deux mains de l'homme)", "{ar|يَدَاكَ} (tes deux mains)"],
+            ["{ar|عَيْنَا الْمَرْأَةِ} (les deux yeux de la femme)", "{ar|عَيْنَاهَا} (ses deux yeux)"],
+            ["{ar|مُدَرِّسُو الْمَدْرَسَةِ} (les enseignants de l'école)", "{ar|مُدَرِّسُوهَا} (ses enseignants)"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Au nominatif, le duel finit par {ar|ا} et le pluriel par {ar|و} : {ar|يَدَاكَ}, {ar|مُدَرِّسُوهَا}. À l'accusatif ou au génitif, ils finissent par {ar|يْ} et {ar|ي} : {ar|يَدَيْكَ}, {ar|مُدَرِّسِيهَا}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l09.grammar-2#9",
+      "type": "order",
+      "fr": "Où sont les deux filles de Ḥāmid ?",
+      "answers": [["أَيْنَ", "بِنْتَا", "حَامِدٍ"]],
+      "punctuation": "؟",
+      "explain": "{ar|بِنْتَانِ} (deux filles) perd son {ar|ن} : {ar|بِنْتَا}, puis le second terme au génitif, {ar|حَامِدٍ}."
+    },
+    {
+      "id": "medine-t3.l09.grammar-2#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les enseignants de l'école",
+      "answers": ["مُدَرِّسُو الْمَدْرَسَةِ", "مُدَرِّسِي الْمَدْرَسَةِ"],
+      "explain": "Le {ar|ن} de {ar|مُدَرِّسُونَ} tombe : {ar|مُدَرِّسُو الْمَدْرَسَةِ} au nominatif, {ar|مُدَرِّسِي الْمَدْرَسَةِ} à l'accusatif ou au génitif."
+    }
+  ]
+}
