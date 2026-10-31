@@ -1,0 +1,77 @@
+{
+  "id": "medine-t3.l08.vocab-4",
+  "type": "vocabulary",
+  "title": "S'épuiser, être sain et sauf",
+  "icon": "puzzle",
+  "screens": [
+    { "id": "medine-t3.l08.vocab-4#1", "type": "present", "item": "w:nafida" },
+    { "id": "medine-t3.l08.vocab-4#2", "type": "present", "item": "w:salima" },
+    {
+      "id": "medine-t3.l08.vocab-4#3",
+      "type": "tip",
+      "title": "Les quatre formes",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action"],
+          "rows": [
+            ["{ar|نَفِدَ}", "{ar|يَنْفَدُ}", "{ar|اِنْفَدْ}", "{ar|نَفَادًا}"],
+            ["{ar|سَلِمَ}", "{ar|يَسْلَمُ}", "{ar|اِسْلَمْ}", "{ar|سَلَامَةً}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Les deux verbes prennent une fatha sur la 2ᵉ lettre de leur racine au présent ({ar|ف} dans {ar|يَنْفَدُ}, {ar|ل} dans {ar|يَسْلَمُ}). On écrit ici l'impératif avec l'alif de liaison {ar|اِ}, sans hamza : c'est la graphie usuelle."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l08.vocab-4#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:nafida",
+      "distractors": ["w:salima", "w:aadda"]
+    },
+    {
+      "id": "medine-t3.l08.vocab-4#5",
+      "type": "question",
+      "prompt": { "fr": "Quel verbe dit que quelque chose s'épuise ?" },
+      "choices": [ { "ar": "نَفِدَ" }, { "ar": "سَلِمَ" }, { "ar": "أَعَدَّ" } ],
+      "answer": 0,
+      "explain": "{ar|نَفِدَ} : « s'épuiser, disparaître ». {ar|سَلِمَ} veut dire « être sain et sauf » et {ar|أَعَدَّ} « préparer »."
+    },
+    {
+      "id": "medine-t3.l08.vocab-4#6",
+      "type": "fill_gap",
+      "sentence": "{0} الْمَاءُ.",
+      "fr": "L'eau s'est épuisée.",
+      "gaps": [ { "answers": ["نَفِدَ"] } ],
+      "options": ["نَفِدَ", "سَلِمَ", "أَعَدَّ"],
+      "explain": "L'eau qui s'épuise : {ar|نَفِدَ الْمَاءُ}."
+    },
+    {
+      "id": "medine-t3.l08.vocab-4#7",
+      "type": "fill_gap",
+      "sentence": "اِنْقَلَبَتِ السَّيَّارَةُ وَلٰكِنَّ زَيْدًا {0}.",
+      "fr": "La voiture s'est renversée, mais Zayd est sain et sauf.",
+      "gaps": [ { "answers": ["سَلِمَ"] } ],
+      "options": ["سَلِمَ", "نَفِدَ", "أَعْطَى"],
+      "explain": "Zayd est sain et sauf : {ar|سَلِمَ}."
+    },
+    {
+      "id": "medine-t3.l08.vocab-4#8",
+      "type": "true_false",
+      "statement": { "fr": "{ar|سَلِمَ} et {ar|سَلَّمَ} sont le même verbe." },
+      "answer": false,
+      "explain": "Ils s'écrivent presque pareil, mais {ar|سَلِمَ} veut dire « être sain et sauf » et {ar|سَلَّمَ} « remettre » (ou « saluer »)."
+    },
+    { "id": "medine-t3.l08.vocab-4#9", "type": "build", "item": "w:nafida", "extra": ["ذ"] },
+    {
+      "id": "medine-t3.l08.vocab-4#10",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:aata", "w:aadda", "w:nafida", "w:salima"]
+    },
+    { "id": "medine-t3.l08.vocab-4#11", "type": "typing", "ask": "fr", "item": "w:salima" }
+  ]
+}

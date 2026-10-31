@@ -1,0 +1,91 @@
+{
+  "id": "medine-t3.l08.practice-4",
+  "type": "grammar",
+  "title": "Exercice 3 : retrouver dans le texte",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t3.l08.practice-4#1",
+      "type": "tip",
+      "title": "Exercice 3 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre demande de retrouver dans le texte deux annexions à un défini et deux à un indéfini, trois participes actifs de verbes à trois lettres et un adjectif de relation (la nisba)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l08.practice-4#2",
+      "type": "sort",
+      "categories": [ { "fr": "annexée à un indéfini" }, { "fr": "annexée à un défini" } ],
+      "cards": [
+        { "ar": "قَلَمُ رَصَاصٍ", "category": 0 },
+        { "ar": "أَقْلَامُ حِبْرٍ", "category": 0 },
+        { "ar": "خَرِيطَةُ الْعَالَمِ", "category": 1 },
+        { "ar": "مَدْرَسَةُ عُمَرَ", "category": 1 },
+        { "ar": "غِلَافُهُ", "category": 1 },
+        { "ar": "قِيمَتُهَا", "category": 1 }
+      ],
+      "instruction": "Cette annexion est-elle à un indéfini ou à un défini ?",
+      "explain": "{ar|رَصَاصٍ} et {ar|حِبْرٍ} sont indéfinis. {ar|الْعَالَمِ} porte l'article, {ar|عُمَرَ} est un prénom, et {ar|هُ} et {ar|هَا} sont des pronoms : ces annexions sont définies."
+    },
+    {
+      "id": "medine-t3.l08.practice-4#3",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces mots est un participe actif d'un verbe de trois lettres ?" },
+      "choices": [ { "ar": "جَافٌّ" }, { "ar": "مُخْتَلِفٌ" }, { "ar": "مُسَطَّرٌ" } ],
+      "answer": 0,
+      "explain": "{ar|جَافٌّ} vient de {ar|جَفَّ} (« être sec ») sur le modèle {ar|فَاعِلٌ}. {ar|مُخْتَلِفٌ} vient de {ar|اِخْتَلَفَ} (plus de trois lettres) et {ar|مُسَطَّرٌ} est un participe passif."
+    },
+    {
+      "id": "medine-t3.l08.practice-4#4",
+      "type": "fill_gap",
+      "sentence": "هٰذِهِ لَوْحَةٌ {0} تَحْوِي آيَاتٍ وَأَحَادِيثَ.",
+      "fr": "Voici une belle affiche qui contient des versets et des hadiths.",
+      "gaps": [ { "answers": ["جَمِيلَةٌ"] } ],
+      "options": ["جَمِيلَةٌ", "جَمِيلٌ", "كَبِيرَةٌ"],
+      "explain": "L'adjectif s'accorde avec {ar|لَوْحَةٌ}, féminin et indéfini : {ar|جَمِيلَةٌ}. Le français dit « belle »."
+    },
+    {
+      "id": "medine-t3.l08.practice-4#5",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces mots est aussi un participe actif d'un verbe de trois lettres ?" },
+      "choices": [ { "ar": "بَاقٍ" }, { "ar": "نَوْعٌ" }, { "ar": "قِيمَةٌ" } ],
+      "answer": 0,
+      "explain": "{ar|بَاقٍ} vient de {ar|بَقِيَ} (« rester ») : participe actif d'un verbe à finale défectueuse. {ar|نَوْعٌ} et {ar|قِيمَةٌ} ne sont pas des participes."
+    },
+    {
+      "id": "medine-t3.l08.practice-4#6",
+      "type": "order",
+      "fr": "Voici la carte du monde islamique.",
+      "answers": [["هٰذِهِ", "خَرِيطَةُ", "الْعَالَمِ", "الْإِسْلَامِيِّ"]],
+      "punctuation": ".",
+      "explain": "{ar|الْإِسْلَامِيِّ} qualifie {ar|الْعَالَمِ} : même article, même cas (génitif)."
+    },
+    {
+      "id": "medine-t3.l08.practice-4#7",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces mots est un adjectif de relation (une nisba) ?" },
+      "choices": [ { "ar": "الْإِسْلَامِيِّ" }, { "ar": "الْعَالَمِ" }, { "ar": "الْأَشْيَاءَ" } ],
+      "answer": 0,
+      "explain": "{ar|الْإِسْلَامِيِّ} vient de {ar|الْإِسْلَامُ} : on a retiré l'article {ar|الْ} et la terminaison, puis ajouté {ar|◌ِيٌّ}."
+    },
+    {
+      "id": "medine-t3.l08.practice-4#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "le monde islamique",
+      "answers": ["الْعَالَمُ الْإِسْلَامِيُّ"],
+      "explain": "Le nom puis l'adjectif, tous deux avec l'article."
+    },
+    {
+      "id": "medine-t3.l08.practice-4#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "la carte du monde",
+      "answers": ["خَرِيطَةُ الْعَالَمِ"],
+      "explain": "Le premier terme sans article ni tanwin, puis {ar|الْعَالَمِ} au génitif."
+    }
+  ]
+}

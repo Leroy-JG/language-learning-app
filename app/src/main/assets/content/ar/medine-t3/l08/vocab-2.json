@@ -1,0 +1,67 @@
+{
+  "id": "medine-t3.l08.vocab-2",
+  "type": "vocabulary",
+  "title": "Le sac, l'affiche et la carte",
+  "icon": "bag",
+  "screens": [
+    { "id": "medine-t3.l08.vocab-2#1", "type": "present", "item": "w:kis" },
+    { "id": "medine-t3.l08.vocab-2#2", "type": "present", "item": "w:lawha" },
+    {
+      "id": "medine-t3.l08.vocab-2#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:kis",
+      "distractors": ["w:lawha", "w:daftar"]
+    },
+    { "id": "medine-t3.l08.vocab-2#4", "type": "present", "item": "w:alam-world" },
+    { "id": "medine-t3.l08.vocab-2#5", "type": "present", "item": "w:kharita" },
+    {
+      "id": "medine-t3.l08.vocab-2#6",
+      "type": "tip",
+      "title": "Trois pluriels",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Singulier", "Pluriel", "Sorte de pluriel"],
+          "rows": [
+            ["{ar|كِيسٌ}", "{ar|أَكْيَاسٌ}", "pluriel brisé"],
+            ["{ar|لَوْحَةٌ}", "{ar|لَوْحَاتٌ}", "pluriel régulier féminin"],
+            ["{ar|خَرِيطَةٌ}", "{ar|خَرَائِطُ}", "pluriel brisé"]
+          ]
+        },
+        { "type": "note", "text": "{ar|خَرَائِطُ} ne prend jamais de tanwin." }
+      ]
+    },
+    {
+      "id": "medine-t3.l08.vocab-2#7",
+      "type": "memory",
+      "mode": "ar-fr",
+      "items": ["w:kis", "w:lawha", "w:alam-world", "w:kharita"]
+    },
+    {
+      "id": "medine-t3.l08.vocab-2#8",
+      "type": "fill_gap",
+      "sentence": "فِي {0} زَيْدٍ طَعَامٌ.",
+      "fr": "Dans le sac de Zayd, il y a de la nourriture.",
+      "gaps": [ { "answers": ["كِيسِ"] } ],
+      "options": ["كِيسِ", "الْكِيسِ", "لَوْحَةِ"],
+      "explain": "Le premier terme n'a pas d'article ; après {ar|فِي}, il est au génitif : {ar|كِيسِ زَيْدٍ}."
+    },
+    {
+      "id": "medine-t3.l08.vocab-2#9",
+      "type": "true_false",
+      "statement": { "fr": "{ar|كِيسٌ} veut dire « une affiche »." },
+      "answer": false,
+      "explain": "{ar|كِيسٌ} est un sachet. Une affiche se dit {ar|لَوْحَةٌ}."
+    },
+    {
+      "id": "medine-t3.l08.vocab-2#10",
+      "type": "order",
+      "fr": "La carte du monde est belle.",
+      "answers": [["خَرِيطَةُ", "الْعَالَمِ", "جَمِيلَةٌ"]],
+      "explain": "{ar|خَرِيطَةُ الْعَالَمِ} est une annexion (le premier terme sans article ni tanwin), puis {ar|جَمِيلَةٌ}, au féminin comme {ar|خَرِيطَةُ}."
+    },
+    { "id": "medine-t3.l08.vocab-2#11", "type": "build", "item": "w:kharita", "extra": ["ه"] },
+    { "id": "medine-t3.l08.vocab-2#12", "type": "typing", "ask": "fr", "item": "w:lawha" }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "id": "medine-t3.l08.practice-2",
+  "type": "grammar",
+  "title": "Exercice 2 : les sortes de noms",
+  "icon": "books",
+  "screens": [
+    {
+      "id": "medine-t3.l08.practice-2#1",
+      "type": "tip",
+      "title": "Exercice 2 du livre (1 à 4)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre demande des exemples d'indéfinis et de définis, puis de les retrouver dans le texte, en disant de quelle sorte est chaque défini. Ici, tu les repères dans les phrases de Mālik et du marchand."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l08.practice-2#2",
+      "type": "sort",
+      "categories": [ { "fr": "indéfini" }, { "fr": "défini" } ],
+      "cards": [
+        { "ar": "أَقْلَامٌ", "category": 0 },
+        { "ar": "دَفْتَرًا", "category": 0 },
+        { "ar": "كِيسٍ", "category": 0 },
+        { "ar": "قَلَمَ رَصَاصٍ", "category": 0 },
+        { "ar": "اِسْمِي", "category": 1 },
+        { "ar": "الْأَشْيَاءَ", "category": 1 },
+        { "ar": "مَالِكٌ", "category": 1 },
+        { "ar": "خَرِيطَةُ الْعَالَمِ", "category": 1 }
+      ],
+      "instruction": "Range chaque nom du texte : indéfini ou défini ?",
+      "explain": "{ar|قَلَمَ رَصَاصٍ} est annexé à un indéfini : il reste indéfini. {ar|اِسْمِي} est annexé au pronom {ar|ي} ; {ar|خَرِيطَةُ الْعَالَمِ} à un nom avec l'article ; {ar|مَالِكٌ} est un prénom ; {ar|الْأَشْيَاءَ} porte l'article."
+    },
+    {
+      "id": "medine-t3.l08.practice-2#3",
+      "type": "spot",
+      "instruction": "Touche les noms indéfinis.",
+      "words": ["أُرِيدُ", "دَفْتَرًا", "وَقَلَمَ", "رَصَاصٍ."],
+      "answers": [1, 2, 3],
+      "fr": "Je veux un cahier et un crayon de papier.",
+      "explain": "{ar|دَفْتَرًا} et {ar|رَصَاصٍ} portent un tanwin et pas d'article. {ar|قَلَمَ} est annexé à {ar|رَصَاصٍ}, indéfini : l'annexion reste indéfinie. {ar|أُرِيدُ} est un verbe."
+    },
+    {
+      "id": "medine-t3.l08.practice-2#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|عَلَى غِلَافِهِ}, de quelle sorte est le nom défini {ar|غِلَافِهِ} ?" },
+      "choices": [
+        { "fr": "Un nom annexé à un défini (le pronom {ar|هِ})" },
+        { "fr": "Un nom défini par l'article" },
+        { "fr": "Un nom propre" }
+      ],
+      "answer": 0,
+      "explain": "{ar|غِلَافِهِ} : le premier terme {ar|غِلَافِ} est annexé au pronom {ar|هِ} (« sa couverture »)."
+    },
+    {
+      "id": "medine-t3.l08.practice-2#5",
+      "type": "spot",
+      "instruction": "Touche le relatif.",
+      "words": ["لَا،", "الَّذِي", "فَوْقَهُ."],
+      "answers": [1],
+      "fr": "Non, celui qui est au-dessus.",
+      "explain": "{ar|الَّذِي} (« celui qui ») est un relatif : il relie un nom à la suite de la phrase."
+    },
+    {
+      "id": "medine-t3.l08.practice-2#6",
+      "type": "question",
+      "prompt": {
+        "fr": "Dans {ar|يَا وَلَدُ، ضَعْ هٰذِهِ الْأَشْيَاءَ فِي كِيسٍ}, de quelle sorte est le nom défini {ar|وَلَدُ} ?"
+      },
+      "choices": [ { "fr": "Un nom défini par l'appel" }, { "fr": "Un nom défini par l'article" }, { "fr": "Un pronom" } ],
+      "answer": 0,
+      "explain": "Le marchand appelle son fils : l'indéfini {ar|وَلَدٌ} est devenu défini par l'appel."
+    },
+    {
+      "id": "medine-t3.l08.practice-2#7",
+      "type": "spot",
+      "instruction": "Touche le pronom séparé.",
+      "words": ["أَتِلْمِيذٌ", "أَنْتَ؟"],
+      "answers": [1],
+      "fr": "Es-tu élève ?",
+      "explain": "{ar|أَنْتَ} est un pronom. {ar|تِلْمِيذٌ} est un nom indéfini (un élève)."
+    },
+    {
+      "id": "medine-t3.l08.practice-2#8",
+      "type": "question",
+      "prompt": {
+        "fr": "Dans {ar|الدَّفَاتِرُ أَنْوَاعٌ مُخْتَلِفَةٌ}, de quelle sorte est le nom défini {ar|الدَّفَاتِرُ} ?"
+      },
+      "choices": [
+        { "fr": "Un nom défini par l'article ({ar|الْمُحَلَّى بِأَلْ})" },
+        { "fr": "Un nom propre" },
+        { "fr": "Un démonstratif" }
+      ],
+      "answer": 0,
+      "explain": "{ar|الدَّفَاتِرُ} porte l'article {ar|الْ}."
+    },
+    {
+      "id": "medine-t3.l08.practice-2#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "celui qui",
+      "answers": ["الَّذِي", "مَنْ"],
+      "explain": "{ar|الَّذِي} est le relatif du masculin singulier ; {ar|مَنْ} (« celui qui ») est accepté aussi."
+    },
+    {
+      "id": "medine-t3.l08.practice-2#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je veux un cahier et un crayon de papier.",
+      "answers": ["أُرِيدُ دَفْتَرًا وَقَلَمَ رَصَاصٍ.", "أَنَا أُرِيدُ دَفْتَرًا وَقَلَمَ رَصَاصٍ."],
+      "explain": "Deux noms indéfinis, à l'accusatif : {ar|دَفْتَرًا} et {ar|قَلَمَ رَصَاصٍ}."
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "id": "medine-t3.l08.grammar-1",
+  "type": "grammar",
+  "title": "Défini ou indéfini ?",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t3.l08.grammar-1#1",
+      "type": "tip",
+      "title": "Deux sortes de noms",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tu connais déjà l'indéfini ({ar|نَكِرَةٌ}) et le défini ({ar|مَعْرِفَةٌ}) depuis le tome 1. Cette leçon les reprend en entier. Le professeur commence par un schéma : tout nom ({ar|اِسْمٌ}) est ou bien indéfini, ou bien défini."
+        },
+        {
+          "type": "table",
+          "header": ["Indéfini", "Défini"],
+          "rows": [["{ar|نَكِرَةٌ}", "{ar|مَعْرِفَةٌ}"], ["{ar|رَجُلٌ}, {ar|كِتَابٌ}", "{ar|زَيْدٌ}, {ar|الْكِتَابُ}"]]
+        }
+      ]
+    },
+    { "id": "medine-t3.l08.grammar-1#2", "type": "present", "item": "w:muayyan" },
+    {
+      "id": "medine-t3.l08.grammar-1#3",
+      "type": "tip",
+      "title": "L'indéfini : {ar|النَّكِرَةُ}",
+      "blocks": [
+        { "type": "paragraph", "text": "Voici la définition du professeur :" },
+        {
+          "type": "example",
+          "ar": "الَّذِي لَا يَدُلُّ عَلَى مُعَيَّنٍ.",
+          "fr": "Le nom qui n'indique rien de précis."
+        },
+        {
+          "type": "paragraph",
+          "text": "Par exemple, {ar|رَجُلٌ} (« un homme ») convient à **n'importe quel homme** : le professeur dit que tous les individus de son espèce y entrent ({ar|يَدْخُلُ فِيهِ جَمِيعُ أَفْرَادِ جِنْسِهِ})."
+        },
+        {
+          "type": "paragraph",
+          "text": "L'indéfini est la **forme de base** des noms (le professeur dit {ar|الْأَصْلُ فِي الْأَسْمَاءِ}). Beaucoup de noms définis s'obtiennent en ajoutant quelque chose à un indéfini : l'article, un second terme d'annexion…"
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l08.grammar-1#4",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces noms désigne une personne précise ?" },
+      "choices": [ { "ar": "رَجُلٌ" }, { "ar": "زَيْدٌ" }, { "ar": "طَالِبٌ" } ],
+      "answer": 1,
+      "explain": "{ar|زَيْدٌ} est un prénom : il désigne une personne précise. {ar|رَجُلٌ} (un homme) et {ar|طَالِبٌ} (un étudiant) conviennent à n'importe qui."
+    },
+    {
+      "id": "medine-t3.l08.grammar-1#5",
+      "type": "tip",
+      "title": "Le défini : {ar|الْمَعْرِفَةُ}",
+      "blocks": [
+        { "type": "paragraph", "text": "Voici la définition du professeur :" },
+        {
+          "type": "example",
+          "ar": "الَّذِي يَدُلُّ عَلَى مُعَيَّنٍ.",
+          "fr": "Le nom qui indique quelque chose de précis."
+        },
+        {
+          "type": "paragraph",
+          "text": "Par exemple, {ar|الْكِتَابُ} est le livre dont on parle, et {ar|زَيْدٌ} est cette personne-là."
+        },
+        {
+          "type": "note",
+          "text": "Le défini a **sept sortes**. Tu en connais déjà la plupart : tu les revois dans l'activité suivante."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l08.grammar-1#6",
+      "type": "sort",
+      "categories": [ { "fr": "indéfini" }, { "fr": "défini" } ],
+      "cards": [
+        { "ar": "كِتَابٌ", "category": 0 },
+        { "ar": "الْكِتَابُ", "category": 1 },
+        { "ar": "مُحَمَّدٌ", "category": 1 },
+        { "ar": "بَيْتٌ", "category": 0 },
+        { "ar": "هٰذَا", "category": 1 },
+        { "ar": "وَلَدٌ", "category": 0 },
+        { "ar": "الْبَابُ", "category": 1 },
+        { "ar": "قَلَمٌ", "category": 0 }
+      ],
+      "instruction": "Range chaque nom : indéfini ou défini ?",
+      "explain": "{ar|مُحَمَّدٌ} porte un tanwin, mais c'est un prénom : il est défini. {ar|هٰذَا} désigne quelque chose de précis : il est défini aussi."
+    },
+    {
+      "id": "medine-t3.l08.grammar-1#7",
+      "type": "true_false",
+      "statement": { "fr": "Un nom qui porte un tanwin est toujours indéfini." },
+      "answer": false,
+      "explain": "Non : {ar|مُحَمَّدٌ} et {ar|زَيْدٌ} portent un tanwin et sont pourtant définis, car ce sont des noms propres."
+    },
+    {
+      "id": "medine-t3.l08.grammar-1#8",
+      "type": "spot",
+      "instruction": "Touche le nom indéfini.",
+      "words": ["هٰذَا", "رَجُلٌ", "وَهٰذَا", "زَيْدٌ."],
+      "answers": [1],
+      "fr": "Voici un homme et voici Zayd.",
+      "explain": "{ar|رَجُلٌ} : un homme quelconque. {ar|زَيْدٌ} est défini, et {ar|هٰذَا} aussi."
+    },
+    {
+      "id": "medine-t3.l08.grammar-1#9",
+      "type": "fill_gap",
+      "sentence": "هٰذَا {0}.",
+      "fr": "Voici Zayd.",
+      "gaps": [ { "answers": ["زَيْدٌ"] } ],
+      "options": ["زَيْدٌ", "رَجُلٌ", "كِتَابٌ"],
+      "explain": "Le français dit « Zayd » : une personne précise. {ar|رَجُلٌ} serait « un homme »."
+    },
+    {
+      "id": "medine-t3.l08.grammar-1#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ceci est un cahier.",
+      "answers": ["هٰذَا دَفْتَرٌ."],
+      "explain": "{ar|دَفْتَرٌ} est masculin : on dit {ar|هٰذَا}."
+    }
+  ]
+}

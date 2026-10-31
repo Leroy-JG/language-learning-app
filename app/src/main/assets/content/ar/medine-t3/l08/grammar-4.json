@@ -1,0 +1,140 @@
+{
+  "id": "medine-t3.l08.grammar-4",
+  "type": "grammar",
+  "title": "Appeler quelqu'un : défini ou pas ?",
+  "icon": "speech",
+  "screens": [
+    {
+      "id": "medine-t3.l08.grammar-4#1",
+      "type": "tip",
+      "title": "Appeler une personne précise",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tu sais appeler quelqu'un avec {ar|يَا} : {ar|يَا زَيْدُ}. On peut aussi appeler avec un nom **indéfini** : {ar|يَا وَلَدُ}, {ar|يَا شَيْخُ}."
+        },
+        {
+          "type": "paragraph",
+          "text": "Si on appelle **un garçon précis** ou **un cheikh précis**, celui qu'on a devant soi, le nom devient **défini** : c'est l'appel qui le définit, même sans article."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "وَلَدٌ", "fr": "un garçon" },
+              "to": { "ar": "يَا وَلَدُ", "fr": "Garçon ! (celui que j'ai devant moi)" },
+              "label": "le tanwin disparaît"
+            },
+            {
+              "from": { "ar": "شَيْخٌ", "fr": "un cheikh" },
+              "to": { "ar": "يَا شَيْخُ", "fr": "Cheikh ! (celui que j'ai devant moi)" }
+            },
+            {
+              "from": { "ar": "رَجُلٌ", "fr": "un homme" },
+              "to": { "ar": "يَا رَجُلُ", "fr": "Homme ! (celui que j'ai devant moi)" }
+            }
+          ]
+        }
+      ]
+    },
+    { "id": "medine-t3.l08.grammar-4#2", "type": "present", "item": "w:nakira-maqsuda" },
+    {
+      "id": "medine-t3.l08.grammar-4#3",
+      "type": "question",
+      "prompt": { "fr": "Quand on dit {ar|يَا وَلَدُ} à un garçon précis, le nom {ar|وَلَدُ} est…" },
+      "choices": [ { "fr": "défini" }, { "fr": "indéfini" } ],
+      "answer": 0,
+      "shuffle": false,
+      "explain": "L'appel le rend défini : on vise un garçon précis, celui qu'on a devant soi."
+    },
+    {
+      "id": "medine-t3.l08.grammar-4#4",
+      "type": "tip",
+      "title": "Quand on n'appelle personne de précis",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Parfois, on n'a personne de précis en vue. Le professeur donne l'exemple d'un **aveugle** qui appelle au hasard :"
+        },
+        { "type": "example", "ar": "يَا رَجُلًا خُذْ بِيَدِي.", "fr": "Ô homme, prends-moi par la main !" },
+        {
+          "type": "paragraph",
+          "text": "L'aveugle ne sait pas qui est là : le nom reste **indéfini**, et il garde son tanwin, à l'accusatif : {ar|رَجُلًا}."
+        },
+        {
+          "type": "note",
+          "text": "{ar|خُذْ} est l'impératif de {ar|أَخَذَ} (« prendre ») : {ar|خُذْ بِيَدِي}, « prends-moi par la main »."
+        }
+      ]
+    },
+    { "id": "medine-t3.l08.grammar-4#5", "type": "present", "item": "w:aama" },
+    { "id": "medine-t3.l08.grammar-4#6", "type": "present", "item": "w:nakira-ghayr-maqsuda" },
+    {
+      "id": "medine-t3.l08.grammar-4#7",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|رَجُلًا} reste-t-il indéfini dans {ar|يَا رَجُلًا خُذْ بِيَدِي} ?" },
+      "choices": [
+        { "fr": "L'aveugle n'appelle personne de précis" },
+        { "fr": "Parce qu'il porte l'article" },
+        { "fr": "Parce que c'est un nom propre" }
+      ],
+      "answer": 0,
+      "explain": "Seul l'indéfini qu'on **vise** devient défini. Ici, personne n'est visé : {ar|رَجُلًا} reste indéfini, avec son tanwin."
+    },
+    {
+      "id": "medine-t3.l08.grammar-4#8",
+      "type": "tip",
+      "title": "Un nom déjà défini ne change pas",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un nom qui est déjà défini ne change pas de nature quand on l'appelle : {ar|يَا خَالِدُ}, {ar|يَا هٰذَا}. Seul l'indéfini qu'on vise devient défini grâce à l'appel."
+        },
+        {
+          "type": "table",
+          "header": ["Mot appelé", "Avant l'appel", "Après l'appel"],
+          "rows": [
+            ["{ar|يَا وَلَدُ}", "indéfini", "défini"],
+            ["{ar|يَا رَجُلًا}", "indéfini", "reste indéfini"],
+            ["{ar|يَا خَالِدُ}", "défini (nom propre)", "défini"],
+            ["{ar|يَا هٰذَا}", "défini (démonstratif)", "défini"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Rappel : en général, on ne place pas {ar|يَا} directement devant un nom qui porte l'article {ar|الْ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l08.grammar-4#9",
+      "type": "sort",
+      "categories": [ { "fr": "devient défini par l'appel" }, { "fr": "reste indéfini" }, { "fr": "était déjà défini" } ],
+      "cards": [
+        { "ar": "يَا وَلَدُ", "category": 0 },
+        { "ar": "يَا شَيْخُ", "category": 0 },
+        { "ar": "يَا رَجُلًا", "category": 1 },
+        { "ar": "يَا خَالِدُ", "category": 2 },
+        { "ar": "يَا هٰذَا", "category": 2 },
+        { "ar": "يَا مُحَمَّدُ", "category": 2 }
+      ],
+      "instruction": "Que devient le nom appelé ?",
+      "explain": "{ar|يَا وَلَدُ} et {ar|يَا شَيْخُ} visent une personne précise : l'indéfini devient défini. {ar|يَا رَجُلًا} n'en vise aucune : il reste indéfini (tanwin). {ar|خَالِدُ}, {ar|هٰذَا} et {ar|مُحَمَّدُ} étaient déjà définis."
+    },
+    {
+      "id": "medine-t3.l08.grammar-4#10",
+      "type": "true_false",
+      "statement": { "fr": "Un nom propre appelé avec {ar|يَا} devient défini grâce à l'appel." },
+      "answer": false,
+      "explain": "Il était déjà défini : {ar|زَيْدٌ}, {ar|خَالِدٌ}… sont des noms propres."
+    },
+    {
+      "id": "medine-t3.l08.grammar-4#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Garçon, où est ton cahier ?",
+      "answers": ["يَا وَلَدُ، أَيْنَ دَفْتَرُكَ؟"],
+      "explain": "{ar|يَا وَلَدُ} (sans tanwin), puis {ar|أَيْنَ دَفْتَرُكَ؟}."
+    }
+  ]
+}

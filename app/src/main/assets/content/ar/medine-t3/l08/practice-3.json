@@ -1,0 +1,122 @@
+{
+  "id": "medine-t3.l08.practice-3",
+  "type": "grammar",
+  "title": "Exercice 2 : le hadith",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t3.l08.practice-3#1",
+      "type": "tip",
+      "title": "Exercice 2 du livre (5 à 7)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre demande de dire lequel, de {ar|يَا وَلَدُ} et {ar|يَا مَالِكُ}, est devenu défini grâce à l'appel, d'analyser un hadith d'Anas ibn Mālik, puis de rendre définis deux indéfinis. Voici le hadith (rapporté par al-Bukhārī et Muslim) :"
+        },
+        {
+          "type": "example",
+          "ar": "عَنْ أَنَسِ بْنِ مَالِكٍ رَضِيَ اللَّهُ عَنْهُ أَنَّ رَجُلًا سَأَلَ النَّبِيَّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: مَتَى السَّاعَةُ يَا رَسُولَ اللَّهِ؟",
+          "fr": "D'après Anas ibn Mālik (qu'Allah l'agrée), un homme demanda au Prophète (que la prière et la paix d'Allah soient sur lui) : « Quand viendra l'Heure, ô Messager d'Allah ? »"
+        },
+        {
+          "type": "example",
+          "ar": "قَالَ: مَا أَعْدَدْتَ لَهَا؟",
+          "fr": "Il dit : « Qu'as-tu préparé pour elle ? »"
+        },
+        {
+          "type": "example",
+          "ar": "قَالَ: مَا أَعْدَدْتُ لَهَا مِنْ كَثِيرِ صَلَاةٍ وَلَا صَوْمٍ وَلَا صَدَقَةٍ وَلٰكِنِّي أُحِبُّ اللَّهَ وَرَسُولَهُ.",
+          "fr": "Il répondit : « Je n'ai pas préparé pour elle beaucoup de prière, de jeûne ni d'aumône, mais j'aime Allah et Son Messager. »"
+        },
+        {
+          "type": "example",
+          "ar": "قَالَ: أَنْتَ مَعَ مَنْ أَحْبَبْتَ.",
+          "fr": "Il dit : « Tu es avec celui que tu as aimé. »"
+        },
+        {
+          "type": "note",
+          "text": "{ar|أَعْدَدْتَ} et {ar|أَعْدَدْتُ} viennent du verbe doublé {ar|أَعَدَّ} (« préparer ») : devant le pronom sujet {ar|تَ} ou {ar|تُ}, les deux {ar|د} se séparent."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l08.practice-3#2",
+      "type": "question",
+      "prompt": {
+        "fr": "Dans le texte, le marchand dit {ar|يَا وَلَدُ} à son fils, puis {ar|يَا مَالِكُ} à Mālik. Lequel de ces deux noms est devenu défini grâce à l'appel ?"
+      },
+      "choices": [ { "ar": "يَا وَلَدُ" }, { "ar": "يَا مَالِكُ" } ],
+      "answer": 0,
+      "explain": "{ar|مَالِكٌ} est un prénom : il était déjà défini. {ar|وَلَدٌ} était indéfini (« un garçon ») : l'appel l'a rendu défini."
+    },
+    {
+      "id": "medine-t3.l08.practice-3#3",
+      "type": "spot",
+      "instruction": "Touche le nom indéfini.",
+      "words": ["أَنَّ", "رَجُلًا", "سَأَلَ", "النَّبِيَّ"],
+      "answers": [1],
+      "fr": "qu'un homme a interrogé le Prophète",
+      "explain": "{ar|رَجُلًا} (« un homme ») est indéfini. {ar|النَّبِيَّ} porte l'article ; {ar|أَنَّ} est une particule ; {ar|سَأَلَ} est un verbe."
+    },
+    {
+      "id": "medine-t3.l08.practice-3#4",
+      "type": "spot",
+      "instruction": "Touche le relatif.",
+      "words": ["أَنْتَ", "مَعَ", "مَنْ", "أَحْبَبْتَ."],
+      "answers": [2],
+      "fr": "Tu es avec celui que tu as aimé.",
+      "explain": "{ar|مَنْ} veut dire ici « celui que » : c'est un relatif."
+    },
+    {
+      "id": "medine-t3.l08.practice-3#5",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|يَا رَسُولَ اللَّهِ}, de quelle sorte est le nom défini {ar|رَسُولَ} ?" },
+      "choices": [
+        { "fr": "Un nom annexé à un défini (le nom propre {ar|اللَّهِ})" },
+        { "fr": "Un nom défini par l'article" },
+        { "fr": "Un pronom" }
+      ],
+      "answer": 0,
+      "explain": "{ar|رَسُولَ} est le premier terme d'une annexion : il est défini parce que {ar|اللَّهِ} l'est. Après {ar|يَا}, un nom annexé prend la fatha."
+    },
+    {
+      "id": "medine-t3.l08.practice-3#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "سَيَّارَةٌ",
+      "answers": ["سَيَّارَةُ زَيْدٍ"],
+      "fr": "la voiture de Zayd",
+      "instruction": "Rends {ar|سَيَّارَةٌ} défini par l'annexion à {ar|زَيْدٌ} : « la voiture de Zayd ».",
+      "explain": "Le premier terme perd son tanwin ; {ar|زَيْدٍ} est au génitif."
+    },
+    {
+      "id": "medine-t3.l08.practice-3#7",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|مَنْ} dans {ar|أَنْتَ مَعَ مَنْ أَحْبَبْتَ} ?" },
+      "choices": [ { "fr": "« celui que » (relatif)" }, { "fr": "« qui ? » (interrogatif)" } ],
+      "answer": 0,
+      "shuffle": false,
+      "explain": "Ce n'est pas une question : {ar|مَنْ} relie {ar|مَعَ} à {ar|أَحْبَبْتَ} (« avec celui que tu as aimé »)."
+    },
+    {
+      "id": "medine-t3.l08.practice-3#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "رَسُولٌ",
+      "answers": ["الرَّسُولُ"],
+      "fr": "le messager",
+      "instruction": "Rends {ar|رَسُولٌ} défini avec l'article : « le messager ».",
+      "explain": "L'article remplace le tanwin : {ar|الرَّسُولُ} (lettre solaire : le lām s'assimile, avec une shadda sur le {ar|ر})."
+    },
+    {
+      "id": "medine-t3.l08.practice-3#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "قَلَمٌ",
+      "answers": ["قَلَمُهُ", "قَلَمُهَا"],
+      "fr": "son stylo",
+      "instruction": "Rends {ar|قَلَمٌ} défini avec un pronom collé : « son stylo ».",
+      "explain": "Le pronom {ar|هُ} (ou {ar|هَا}, « son » à elle) est défini : {ar|قَلَمُهُ} (ou {ar|قَلَمُهَا}) l'est aussi."
+    }
+  ]
+}

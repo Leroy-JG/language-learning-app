@@ -1,0 +1,92 @@
+{
+  "id": "medine-t3.l08.practice-7",
+  "type": "grammar",
+  "title": "Exercices 6 et 7 : pluriels et contraire",
+  "icon": "books",
+  "screens": [
+    {
+      "id": "medine-t3.l08.practice-7#1",
+      "type": "tip",
+      "title": "Exercices 6 et 7 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre demande le pluriel de six noms, puis le contraire de {ar|فَوْقَ}."
+        },
+        {
+          "type": "note",
+          "text": "Le pluriel de {ar|يَدٌ} est irrégulier : à l'indéfini, on écrit {ar|أَيْدٍ} (avec l'article : {ar|الْأَيْدِي}). On dit aussi {ar|أَيَادِي}, écrit {ar|أَيَادٍ} à l'indéfini. Dans les deux cas, le {ar|ي} final tombe quand le nom est indéfini, comme dans {ar|مَقَالٍ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l08.practice-7#2",
+      "type": "match",
+      "mode": "sing-plur",
+      "items": ["w:kis", "w:kharita", "w:lawha", "w:ghilaf", "w:lisan"]
+    },
+    {
+      "id": "medine-t3.l08.practice-7#3",
+      "type": "typing",
+      "ask": "question",
+      "question": "كِيسٌ",
+      "answers": ["أَكْيَاسٌ"],
+      "fr": "des sachets",
+      "instruction": "Écris le pluriel de ce nom.",
+      "explain": "Le pluriel brisé de {ar|كِيسٌ} est {ar|أَكْيَاسٌ}."
+    },
+    {
+      "id": "medine-t3.l08.practice-7#4",
+      "type": "sort",
+      "categories": [ { "fr": "pluriel brisé" }, { "fr": "pluriel régulier" } ],
+      "cards": [
+        { "ar": "أَكْيَاسٌ", "category": 0 },
+        { "ar": "لَوْحَاتٌ", "category": 1 },
+        { "ar": "خَرَائِطُ", "category": 0 },
+        { "ar": "غُلُفٌ", "category": 0 },
+        { "ar": "مُدَرِّسُونَ", "category": 1 },
+        { "ar": "أَلْسِنَةٌ", "category": 0 }
+      ],
+      "instruction": "Pluriel brisé ou pluriel régulier ?",
+      "explain": "Un pluriel régulier se forme en ajoutant la terminaison du féminin ({ar|◌َاتٌ}) ou du masculin ({ar|◌ُونَ}) au singulier. Les autres changent la forme du mot : ce sont des pluriels brisés."
+    },
+    {
+      "id": "medine-t3.l08.practice-7#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "خَرِيطَةٌ",
+      "answers": ["خَرَائِطُ"],
+      "fr": "des cartes",
+      "instruction": "Écris le pluriel de ce nom.",
+      "explain": "Le pluriel brisé de {ar|خَرِيطَةٌ} est {ar|خَرَائِطُ}, sans tanwin."
+    },
+    {
+      "id": "medine-t3.l08.practice-7#6",
+      "type": "question",
+      "prompt": { "fr": "Quel est le contraire de {ar|فَوْقَ} ?" },
+      "choices": [ { "ar": "تَحْتَ" }, { "ar": "فِي" }, { "ar": "مِنْ" } ],
+      "answer": 0,
+      "explain": "{ar|فَوْقَ} veut dire « au-dessus de » ; son contraire {ar|تَحْتَ} veut dire « sous »."
+    },
+    {
+      "id": "medine-t3.l08.practice-7#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "يَدٌ",
+      "answers": ["أَيْدٍ", "أَيَادِي", "أَيَادٍ"],
+      "fr": "des mains",
+      "instruction": "Écris le pluriel de ce nom.",
+      "explain": "Les dictionnaires donnent {ar|أَيْدٍ} et {ar|أَيَادِي}."
+    },
+    {
+      "id": "medine-t3.l08.practice-7#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "فَوْقَ",
+      "answers": ["تَحْتَ"],
+      "fr": "sous (le contraire de « au-dessus de »)",
+      "instruction": "Écris le contraire de ce mot.",
+      "explain": "Le contraire de {ar|فَوْقَ} est {ar|تَحْتَ}."
+    }
+  ]
+}

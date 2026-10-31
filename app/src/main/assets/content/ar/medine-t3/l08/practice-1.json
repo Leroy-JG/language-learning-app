@@ -1,0 +1,104 @@
+{
+  "id": "medine-t3.l08.practice-1",
+  "type": "grammar",
+  "title": "Exercice 1 : le texte",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t3.l08.practice-1#1",
+      "type": "tip",
+      "title": "Exercice 1 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre pose trois questions sur le texte : ce que Mālik a acheté, où il étudie et ce que contient l'affiche."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l08.practice-1#2",
+      "type": "question",
+      "prompt": { "ar": "مَا الْأَشْيَاءُ الَّتِي اشْتَرَاهَا مَالِكٌ؟" },
+      "choices": [
+        { "ar": "اِشْتَرَى قَلَمًا وَقَلَمَ رَصَاصٍ وَدَفْتَرًا." },
+        { "ar": "اِشْتَرَى كِيسًا وَلَوْحَةً وَخَرِيطَةً." },
+        { "ar": "اِشْتَرَى دَفْتَرَيْنِ وَمِبْرَاةً." }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t3.l08.dialogue-1#1" },
+      "explain": "Mālik prend un stylo, un crayon de papier et un cahier. L'affiche est un cadeau, et le sachet sert à emballer ses achats."
+    },
+    {
+      "id": "medine-t3.l08.practice-1#3",
+      "type": "sort",
+      "categories": [ { "fr": "acheté" }, { "fr": "offert" } ],
+      "cards": [
+        { "fr": "un stylo", "category": 0 },
+        { "fr": "un crayon de papier", "category": 0 },
+        { "fr": "un cahier à pages lignées", "category": 0 },
+        { "fr": "une affiche avec un verset et un hadith", "category": 1 }
+      ],
+      "instruction": "Qu'est-ce que Mālik a acheté, et qu'est-ce qu'on lui a offert ?",
+      "explain": "Le marchand dit de l'affiche : {ar|هِيَ هَدِيَّةٌ لَكَ} (« c'est un cadeau pour toi »)."
+    },
+    {
+      "id": "medine-t3.l08.practice-1#4",
+      "type": "question",
+      "prompt": { "ar": "أَيْنَ يَدْرُسُ مَالِكٌ؟" },
+      "choices": [
+        { "ar": "يَدْرُسُ فِي مَدْرَسَةِ عُمَرَ بْنِ الْخَطَّابِ الثَّانَوِيَّةِ." },
+        { "ar": "يَدْرُسُ فِي الْجَامِعَةِ." },
+        { "ar": "يَدْرُسُ فِي مَدْرَسَةِ الْبَقَّالِ." }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t3.l08.dialogue-1#1" },
+      "explain": "Mālik répond : {ar|فِي مَدْرَسَةِ عُمَرَ بْنِ الْخَطَّابِ الثَّانَوِيَّةِ}."
+    },
+    {
+      "id": "medine-t3.l08.practice-1#5",
+      "type": "order",
+      "fr": "Il étudie au lycée ʿUmar ibn al-Khaṭṭāb.",
+      "answers": [["يَدْرُسُ", "فِي", "مَدْرَسَةِ", "عُمَرَ", "بْنِ", "الْخَطَّابِ", "الثَّانَوِيَّةِ"]],
+      "punctuation": ".",
+      "instruction": "Réponds à la question {ar|أَيْنَ يَدْرُسُ مَالِكٌ؟} en remettant les mots dans l'ordre.",
+      "explain": "Le verbe, puis {ar|فِي مَدْرَسَةِ عُمَرَ بْنِ الْخَطَّابِ}, puis {ar|الثَّانَوِيَّةِ}, qui qualifie {ar|مَدْرَسَةِ}."
+    },
+    {
+      "id": "medine-t3.l08.practice-1#6",
+      "type": "question",
+      "prompt": { "ar": "مَاذَا حَوَتِ اللَّوْحَةُ؟" },
+      "choices": [
+        { "ar": "حَوَتْ آيَاتٍ وَأَحَادِيثَ." },
+        { "ar": "حَوَتْ خَرِيطَةً وَقَلَمًا." },
+        { "ar": "حَوَتْ كُتُبًا وَدَفَاتِرَ." }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t3.l08.dialogue-2#1" },
+      "explain": "{ar|هٰذِهِ لَوْحَةٌ جَمِيلَةٌ تَحْوِي آيَاتٍ وَأَحَادِيثَ} : l'affiche contient des versets et des hadiths."
+    },
+    {
+      "id": "medine-t3.l08.practice-1#7",
+      "type": "true_false",
+      "statement": { "fr": "Le marchand offre l'affiche à Mālik." },
+      "answer": true,
+      "context": { "dialogue": "medine-t3.l08.dialogue-2#1" },
+      "explain": "Il dit : {ar|هِيَ هَدِيَّةٌ لَكَ}."
+    },
+    {
+      "id": "medine-t3.l08.practice-1#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَاذَا حَوَتِ اللَّوْحَةُ؟",
+      "answers": [
+        "حَوَتِ اللَّوْحَةُ آيَاتٍ وَأَحَادِيثَ.",
+        "حَوَتْ آيَاتٍ وَأَحَادِيثَ.",
+        "تَحْوِي آيَاتٍ وَأَحَادِيثَ.",
+        "اللَّوْحَةُ تَحْوِي آيَاتٍ وَأَحَادِيثَ.",
+        "آيَاتٍ وَأَحَادِيثَ."
+      ],
+      "fr": "L'affiche contient des versets et des hadiths.",
+      "context": { "dialogue": "medine-t3.l08.dialogue-2#1" },
+      "explain": "{ar|آيَاتٍ} et {ar|أَحَادِيثَ} sont à l'accusatif : compléments de {ar|حَوَتْ}."
+    }
+  ]
+}
