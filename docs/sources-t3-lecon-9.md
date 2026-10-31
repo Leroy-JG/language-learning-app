@@ -36,6 +36,9 @@ Outils de la palette : `compare` (avec ou sans nûn, singulier vers duel), `brea
 - **Exercice 5** : absent du PDF (il passe de l'exercice 4 à l'exercice 6). L'app ne le contient pas.
 - **Ordre des notions** : le PDF place les diapositives, puis le texte, puis les exercices, puis le vocabulaire. L'app enseigne d'abord la notion (`grammar-1` à `grammar-4`, avec des mots connus des tomes précédents), puis le vocabulaire, puis le texte et les exercices. `كِلَا` et `كِلْتَا`, qui sont dans le tableau de vocabulaire, sont présentés dans `grammar-4`, avec leur règle.
 - **Une leçon qui reprend l'annexion** : l'annexion est connue depuis le chapitre 5 du tome 1, et l'annexion au `ي` de « mon » depuis le chapitre 1 du tome 3. Sont nouveaux : le nûn du duel et du pluriel régulier qui tombe, la perte du tanwin dite comme une règle, les cinq règles du `ي` de « mon » avec un maqṣūr, un manqūṣ, un duel et un pluriel régulier, et `كِلَا وَكِلْتَا`.
+- **`عُكَّاشَةُ`** : le livre écrit `عُكَاشَةُ` (sans shadda) ; l'app écrit `عُكَّاشَةُ`, graphie usuelle du Compagnon (les deux existent dans les dictionnaires).
+- **`أَرِيكَةٌ`** : le livre écrit `إِرِيكَةٌ` (kasra) ; l'app écrit `أَرِيكَةٌ` (pluriel `أَرَائِكُ`), forme des dictionnaires.
+- **`أَيُّ`** : le livre écrit `أَيَّ` (fatha) dans l'exercice 11, items 1, 4 et 7, où `أَيّ` est sujet ; l'app écrit `أَيُّ` (nominatif).
 - **Mots ajoutés au vocabulaire du PDF** : le texte et les exercices emploient des mots qui n'étaient pas enseignés ; ils reçoivent une carte : `أَرِيكَةٌ`, `عُمْلَةٌ`, `الْفَارِسِيَّةُ`, `مَقَالٌ` (exercices 4 et 11), `وَادٍ`, `قَلْبٌ`, `مَوْتٌ` (versets et hadith), `أَبَوَانِ` (exercices 4, 6 et 8), `سَحَبَ`, `غَمَّضَ`, `ضَاعَ` (exercices 4 et 11).
 - **Texte du livre** : peu vocalisé ; l'app écrit les voyelles d'après la grammaire. Les didascalies du livre deviennent des répliques du narrateur (`بِصَوْتٍ عَالٍ`, `الطُّلَّابُ يُسَلِّمُونَ لَهُ دَفَاتِرَهُمْ`, `يَدْخُلُ الْمُرَاقِبُ وَيُسَلِّمُ ثُمَّ يَقُولُ`, `رَوَاهُ مُسْلِمٌ وَالتِّرْمِذِيُّ`, `مُتَّفَقٌ عَلَيْهِ`) ; les parenthèses et les points de suspension sont supprimés (interdits). Les ornements ﴿ ﴾ des versets sont supprimés, la référence est donnée dans la traduction française.
   - `هَا هُمَا ذَانِ` : le livre écrit `هاهماذان` ; lu `هَا` + `هُمَا` + `ذَانِ` (« les voici, tous les deux »), construit comme `هَا أَنَا ذَا`.
@@ -53,7 +56,7 @@ Outils de la palette : `compare` (avec ou sans nûn, singulier vers duel), `brea
 - **Exercice 6 (annexer deux mots)** : `typing` à deux réponses (nominatif, accusatif ou génitif) et `fill_gap`. Pour `بَنُونَ` et `إِسْرَائِيلُ`, la réponse est `بَنُو إِسْرَائِيلَ` : `إِسْرَائِيلَ` est un nom propre étranger sans tanwin, qui prend la fatha au génitif. Les trois dernières paires (`يَدَانِ` et `أَنْتَ`, `أَبَوَانِ` et `أَنَا`, `عَيْنَانِ` et `هِيَ`) se font avec le pronom collé (`يَدَاكَ`, `أَبَوَايَ`, `عَيْنَاهَا`).
 - **Exercice 7 (mettre au duel)** : `typing` et `fill_gap`. L'item 5 (`أَهٰذَا تِلْمِيذُكَ؟`) est repris en `أَهٰذَانِ تِلْمِيذَاكَ؟` : le démonstratif doit être mis au duel, sinon la phrase n'est pas juste. L'item 8 (`هٰذَا السِّوَارُ`) devient `هٰذَانِ السِّوَارَانِ`.
 - **Exercices 8 et 9 (« mon »)** : un `compare`, un `sort` (nominatif, accusatif ou génitif), des `fill_gap` et des `typing`. Les sept duels de l'exercice 8 sont tous au nominatif (`أَخَوَايَ`…). Pour l'exercice 9, les phrases du livre qui avaient un duel souligné deviennent des phrases à écrire.
-- **Exercices 10 et 11 (`كِلَا` et `كِلْتَا`)** : les réponses libres deviennent des `fill_gap` à quatre options (la question arabe est dans la phrase, la traduction française lève l'ambiguïté du genre). Les questions 4 et 6 de l'exercice 11 sont gardées (`سُرِقَتْ كِلْتَاهُمَا`, `ضَاعَ كِلَاهُمَا`) ; `عُمْلَتَانِ` étant féminin, la réponse de l'exercice 11 (6) est `كِلْتَاهُمَا` (non retenue en exercice).
+- **Exercices 10 et 11 (`كِلَا` et `كِلْتَا`)** : les réponses libres deviennent des `fill_gap` à quatre options (la question arabe est dans la phrase, la traduction française lève l'ambiguïté du genre). Les questions 1, 3, 4, 7 et 10 de l'exercice 11 sont gardées (`ضَاعَ كِلَاهُمَا`, `قَرَأْتُ كِلْتَيْهِمَا`, `سُرِقَتْ كِلْتَاهُمَا`…), avec `كِلَانَا` (exercice 10, 2) ; les autres sont omises.
 - **Pas d'audio** : les fichiers sont générés plus tard (voir `docs/roadmap.md`).
 
 ## Explications d'oral ajoutées (certaines)
@@ -68,3 +71,17 @@ Outils de la palette : `compare` (avec ou sans nûn, singulier vers duel), `brea
 ## Notions hors programme laissées de côté
 
 L'annexion « impropre » (`إِضَافَةٌ لَفْظِيَّةٌ`, `الضَّارِبُ الرَّجُلِ`) ; les trois sens de l'annexion (`لِ`, `مِنْ`, `فِي`) au-delà des deux exemples du livre ; la voyelle facultative du `ي` de « mon » après un nom ordinaire (`كِتَابِي`, `كِتَابِيَ`) ; l'exercice 5 (absent du PDF).
+
+## Corrections faites après la relecture
+
+Trois relecteurs indépendants (arabe et fidélité au PDF, exercices, français et pédagogie), remarques vérifiées une à une. Les deux versets, les deux hadiths, le vers de l'Alfiyya et le texte du livre sont conformes. Corrigé :
+
+- **`أَيُّ` / `أَيَّ`** (exercice 11) et **`أَرِيكَةٌ`** : coquilles du livre (voir plus haut).
+- **`كِلَانَا`** : exigé par l'exercice 10 avant d'être enseigné ; ajouté à la table de `grammar-4` (avec `كِلْتَانَا`), avec la règle « le second terme est un duel défini ou un pronom (vous deux, eux deux, nous deux) » et l'emploi du masculin pour un homme et une femme.
+- **Manqūṣ** : « perd son `ي` quand il est indéfini » était faux à l'accusatif (`قَاضِيًا`) : précisé « au nominatif et au génitif » (et pour `وَادٍ`).
+- **`اِبْنَيِ الْمُدِيرِ`** : kasra sur le `ي` devant l'alif waṣla.
+- **Deux pluriels** : le tableau du professeur ne donne qu'un pluriel de plus (`بَنُونَ`, `شُهَدَاءُ`) ; c'est dans le texte qu'il dit que le fils en a deux.
+- **Généralisations** : « ne porte pas l'article » devient « en général » ; les sens de l'annexion : `لِ`, `مِنْ`, parfois `فِي`.
+- **Réponses acceptées** : `بَابٌ مِنْ حَدِيدٍ`, `قَلَمِي ضَاعَ`, `الْمَرِيضُ غَمَّضَ عَيْنَيْهِ`, `مُدَرِّسُو الْفِقْهِ جَاءُوا`, les pluriels brisés de « ses fils (à lui) » ; « tes deux oncles paternels » (`خَالَاكَ` est aussi juste pour « maternels »).
+- **Ordre et rythme** : `practice-4` finit sur une production ; plus de trois exercices du même type d'affilée ni de quatre présentations d'affilée ; traductions précisées (« camarades », `سَحَبَ`, genre des deux frères et des deux étudiants donné comme contexte).
+- **Diarrhée** : l'exemple de `مُصَابٌ` est à l'indéfini (`بِإِسْهَالٍ`, « d'une diarrhée »), comme le français.
