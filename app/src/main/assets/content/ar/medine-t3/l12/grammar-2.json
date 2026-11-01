@@ -1,0 +1,104 @@
+{
+  "id": "medine-t3.l12.grammar-2",
+  "type": "grammar",
+  "title": "Le temps : vague ou précis",
+  "icon": "watch",
+  "screens": [
+    {
+      "id": "medine-t3.l12.grammar-2#1",
+      "type": "tip",
+      "title": "Deux familles d'adverbes de temps",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur range l'adverbe de temps en deux familles, selon que le temps a des limites connues ou non."
+        },
+        {
+          "type": "table",
+          "header": ["Famille", "Définition", "Exemples"],
+          "rows": [
+            [
+              "{ar|الْمُبْهَمُ} (vague)",
+              "un temps dont le début et la fin ne sont pas fixés",
+              "{ar|حِينٌ} (un moment), {ar|وَقْتٌ} (un temps), {ar|مُدَّةٌ} (une période), {ar|زَمَنٌ} (un temps)"
+            ],
+            [
+              "{ar|الْمُخْتَصُّ} (précis)",
+              "un temps dont le début et la fin sont connus",
+              "{ar|يَوْمٌ} (un jour), {ar|لَيْلَةٌ} (une nuit), {ar|أُسْبُوعٌ} (une semaine), {ar|شَهْرٌ} (un mois), {ar|سَنَةٌ} (une année)"
+            ]
+          ]
+        },
+        {
+          "type": "example",
+          "ar": "يَقْبَلُ ظَرْفُ الزَّمَانِ النَّصْبَ مُبْهَمًا كَانَ أَوْ مُخْتَصًّا.",
+          "fr": "L'adverbe de temps accepte l'accusatif, qu'il soit vague ou précis."
+        }
+      ]
+    },
+    { "id": "medine-t3.l12.grammar-2#2", "type": "present", "item": "w:mubham" },
+    { "id": "medine-t3.l12.grammar-2#3", "type": "present", "item": "w:mukhtass" },
+    {
+      "id": "medine-t3.l12.grammar-2#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:mubham",
+      "distractors": ["w:mukhtass", "w:shart"],
+      "explain": "{ar|مُبْهَمٌ} : vague, sans limites précises. {ar|مُخْتَصٌّ} veut dire « précis »."
+    },
+    { "id": "medine-t3.l12.grammar-2#5", "type": "present", "item": "w:hin" },
+    {
+      "id": "medine-t3.l12.grammar-2#6",
+      "type": "sort",
+      "categories": [ { "fr": "vague" }, { "fr": "précis" } ],
+      "cards": [
+        { "ar": "حِينٌ", "category": 0 },
+        { "ar": "أُسْبُوعٌ", "category": 1 },
+        { "ar": "وَقْتٌ", "category": 0 },
+        { "ar": "لَيْلَةٌ", "category": 1 },
+        { "ar": "مُدَّةٌ", "category": 0 },
+        { "ar": "شَهْرٌ", "category": 1 }
+      ],
+      "instruction": "Cet adverbe de temps est-il vague ou précis ?",
+      "explain": "Un moment, un temps, une période n'ont pas de limites fixes : ils sont vagues. Une nuit, une semaine, un mois ont un début et une fin connus : ils sont précis."
+    },
+    {
+      "id": "medine-t3.l12.grammar-2#7",
+      "type": "true_false",
+      "statement": { "fr": "{ar|سَنَةٌ} est un adverbe de temps précis : on sait quand une année commence et quand elle finit." },
+      "answer": true,
+      "explain": "Une année a des limites connues : c'est un temps {ar|مُخْتَصٌّ}."
+    },
+    {
+      "id": "medine-t3.l12.grammar-2#8",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces adverbes de temps est précis ?" },
+      "choices": [ { "ar": "يَوْمًا" }, { "ar": "حِينًا" }, { "ar": "وَقْتًا" } ],
+      "answer": 0,
+      "explain": "{ar|يَوْمًا} (un jour) a des limites connues. {ar|حِينًا} et {ar|وَقْتًا} ne disent pas la durée."
+    },
+    {
+      "id": "medine-t3.l12.grammar-2#9",
+      "type": "fill_gap",
+      "sentence": "اِنْتَظَرْتُ {0} ثُمَّ ذَهَبْتُ.",
+      "fr": "J'ai attendu un moment, puis je suis parti.",
+      "gaps": [ { "answers": ["حِينًا"] } ],
+      "options": ["حِينًا", "يَوْمًا", "شَهْرًا"],
+      "explain": "« Un moment » : {ar|حِينًا}, un temps vague. {ar|يَوْمًا} veut dire « un jour » et {ar|شَهْرًا} « un mois »."
+    },
+    {
+      "id": "medine-t3.l12.grammar-2#10",
+      "type": "true_false",
+      "statement": { "fr": "L'adverbe de temps vague ne peut pas se mettre à l'accusatif." },
+      "answer": false,
+      "explain": "L'adverbe de temps accepte l'accusatif, qu'il soit vague ou précis : {ar|اِنْتَظَرْتُ حِينًا}, {ar|اِنْتَظَرْتُ يَوْمًا}."
+    },
+    {
+      "id": "medine-t3.l12.grammar-2#11",
+      "type": "order",
+      "fr": "J'ai attendu un moment.",
+      "answers": [["اِنْتَظَرْتُ", "حِينًا"], ["حِينًا", "اِنْتَظَرْتُ"]],
+      "punctuation": "."
+    }
+  ]
+}

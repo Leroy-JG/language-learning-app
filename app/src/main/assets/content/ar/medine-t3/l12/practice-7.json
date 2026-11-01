@@ -1,0 +1,112 @@
+{
+  "id": "medine-t3.l12.practice-7",
+  "type": "grammar",
+  "title": "Compléter des phrases avec « si »",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l12.practice-7#1",
+      "type": "tip",
+      "title": "Exercices 10 et 11 : compléter, puis écrire",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne quatre phrases à compléter (exercice 10), puis demande d'écrire deux phrases avec {ar|لَوْ} : une dont la réponse est affirmative, l'autre dont la réponse est négative (exercice 11). Voici des réponses possibles :"
+        },
+        {
+          "type": "table",
+          "header": ["Exercice", "Phrase complète", "Sens"],
+          "rows": [
+            ["10 (1)", "{ar|لَوِ اجْتَهَدْتُ مَا رَسَبْتُ.}", "Si je m'étais appliqué, je n'aurais pas échoué."],
+            [
+              "10 (2)",
+              "{ar|لَوْ عَرَفْتُ أَنَّكَ تَأْتِي إِلَى الْمَدِينَةِ لَاسْتَقْبَلْتُكَ.}",
+              "Si j'avais su que tu venais en ville, je t'aurais accueilli."
+            ],
+            [
+              "10 (3)",
+              "{ar|لَوْ أَكَلْتَ هٰذَا الطَّعَامَ الْفَاسِدَ لَمَرِضْتَ.}",
+              "Si tu avais mangé cette nourriture avariée, tu serais tombé malade."
+            ],
+            [
+              "10 (4)",
+              "{ar|لَوْ نِمْنَا لَفَاتَتْنَا رَكْعَةٌ.}",
+              "Si nous avions dormi, nous aurions manqué une rakʿa."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Plusieurs réponses sont possibles : le livre laisse chacun compléter à sa façon. Ici, le français guide chaque choix."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l12.practice-7#2",
+      "type": "fill_gap",
+      "sentence": "لَوِ {0} مَا رَسَبْتُ.",
+      "fr": "Si je m'étais appliqué, je n'aurais pas échoué.",
+      "gaps": [ { "answers": ["اجْتَهَدْتُ"] } ],
+      "options": ["اجْتَهَدْتُ", "سَافَرْتُ", "اِمْتَنَعْتُ"],
+      "explain": "« Si je m'étais appliqué » : {ar|اجْتَهَدْتُ}. La réponse {ar|مَا رَسَبْتُ} est négative : pas de {ar|لَ}."
+    },
+    {
+      "id": "medine-t3.l12.practice-7#3",
+      "type": "fill_gap",
+      "sentence": "لَوْ عَرَفْتُ أَنَّكَ تَأْتِي إِلَى الْمَدِينَةِ {0}.",
+      "fr": "Si j'avais su que tu venais en ville, je t'aurais accueilli.",
+      "gaps": [ { "answers": ["لَاسْتَقْبَلْتُكَ"] } ],
+      "options": ["لَاسْتَقْبَلْتُكَ", "مَا اسْتَقْبَلْتُكَ"],
+      "explain": "La réponse est affirmative : {ar|لَاسْتَقْبَلْتُكَ}, avec {ar|لَ}."
+    },
+    {
+      "id": "medine-t3.l12.practice-7#4",
+      "type": "order",
+      "fr": "Si je m'étais appliqué, je n'aurais pas échoué.",
+      "answers": [["لَوِ", "اجْتَهَدْتُ", "مَا", "رَسَبْتُ"]],
+      "punctuation": "."
+    },
+    {
+      "id": "medine-t3.l12.practice-7#5",
+      "type": "fill_gap",
+      "sentence": "لَوْ {0} لَمَرِضْتَ.",
+      "fr": "Si tu avais mangé cette nourriture avariée, tu serais tombé malade.",
+      "gaps": [ { "answers": ["أَكَلْتَ هٰذَا الطَّعَامَ الْفَاسِدَ"] } ],
+      "options": ["أَكَلْتَ هٰذَا الطَّعَامَ الْفَاسِدَ", "سَاعَدْتَنِي", "نَجَحْتَ"],
+      "explain": "« Si tu avais mangé cette nourriture avariée » : {ar|أَكَلْتَ هٰذَا الطَّعَامَ الْفَاسِدَ}."
+    },
+    {
+      "id": "medine-t3.l12.practice-7#6",
+      "type": "fill_gap",
+      "sentence": "لَوْ {0} لَفَاتَتْنَا رَكْعَةٌ.",
+      "fr": "Si nous avions dormi, nous aurions manqué une rakʿa.",
+      "gaps": [ { "answers": ["نِمْنَا"] } ],
+      "options": ["نِمْنَا", "سَافَرْنَا", "اِجْتَهَدْنَا"],
+      "explain": "« Si nous avions dormi » : {ar|نِمْنَا} (de {ar|نَامَ})."
+    },
+    {
+      "id": "medine-t3.l12.practice-7#7",
+      "type": "question",
+      "prompt": { "fr": "Quelle phrase veut dire « Si je l'avais su, je ne serais pas venu » ?" },
+      "choices": [ { "ar": "لَوْ عَرَفْتُ مَا جِئْتُ." }, { "ar": "لَوْ عَرَفْتُ لَجِئْتُ." } ],
+      "answer": 0,
+      "explain": "La réponse négative commence par {ar|مَا}, sans {ar|لَ}. {ar|لَجِئْتُ} voudrait dire « je serais venu »."
+    },
+    {
+      "id": "medine-t3.l12.practice-7#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Si j'avais su, je serais venu.",
+      "answers": ["لَوْ عَرَفْتُ لَجِئْتُ."],
+      "explain": "Réponse affirmative : {ar|لَجِئْتُ}, avec {ar|لَ}."
+    },
+    {
+      "id": "medine-t3.l12.practice-7#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Si j'avais su, je ne serais pas venu.",
+      "answers": ["لَوْ عَرَفْتُ مَا جِئْتُ."],
+      "explain": "Réponse négative : {ar|مَا جِئْتُ}, sans {ar|لَ}."
+    }
+  ]
+}

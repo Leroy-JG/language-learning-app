@@ -1,0 +1,136 @@
+{
+  "id": "medine-t3.l12.grammar-4",
+  "type": "grammar",
+  "title": "Sept adverbes qui ne changent jamais",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t3.l12.grammar-4#1",
+      "type": "tip",
+      "title": "Les adverbes invariables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Certains adverbes sont **invariables** ({ar|مَبْنِيٌّ}) : leur terminaison ne change jamais. Ils sont pourtant à l'accusatif : on dit qu'ils sont « en position d'accusatif » ({ar|فِي مَحَلِّ نَصْبٍ}). Le livre en cite sept :"
+        },
+        {
+          "type": "table",
+          "header": ["Adverbe", "Terminaison invariable", "Exemple du livre"],
+          "rows": [
+            ["{ar|مَتَى} (quand ?)", "sukūn", "{ar|مَتَى خَرَجْتَ؟} : Quand es-tu sorti ?"],
+            ["{ar|أَيْنَ} (où ?)", "fatha", "{ar|أَيْنَ تَدْرُسُ؟} : Où étudies-tu ?"],
+            ["{ar|أَمْسِ} (hier)", "kasra", "{ar|لَمْ أَغِبْ أَمْسِ.} : Je ne me suis pas absenté hier."],
+            [
+              "{ar|قَطُّ} (jamais)",
+              "damma",
+              "{ar|لَمْ أَذُقْ هٰذِهِ الْفَاكِهَةَ قَطُّ.} : Je n'ai jamais goûté ce fruit."
+            ],
+            ["{ar|هُنَا} (ici)", "sukūn", "{ar|اِجْلِسْ هُنَا.} : Assieds-toi ici."],
+            ["{ar|الْآنَ} (maintenant)", "fatha", "{ar|الْآنَ جِئْتَ؟} : Tu es venu maintenant ?"],
+            ["{ar|حَيْثُ} (là où)", "damma", "{ar|اِجْلِسْ حَيْثُ شِئْتَ.} : Assieds-toi où tu veux."]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Le professeur écrit à chaque fois : {ar|مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ نَصْبٍ} (« invariable sur la fatha, en position d'accusatif ») et ainsi de suite. {ar|مَتَى} et {ar|هُنَا} finissent par une lettre longue : le livre dit simplement « sukūn »."
+        },
+        {
+          "type": "note",
+          "text": "{ar|شِئْتَ} veut dire « tu as voulu » : c'est le passé de {ar|شَاءَ}, comme dans {ar|إِنْ شَاءَ اللَّهُ}."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "En règle générale, {ar|أَمْسِ} garde sa kasra quand il veut dire « hier »."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l12.grammar-4#2",
+      "type": "sort",
+      "categories": [ { "fr": "le temps" }, { "fr": "le lieu" } ],
+      "cards": [
+        { "ar": "مَتَى", "category": 0 },
+        { "ar": "أَيْنَ", "category": 1 },
+        { "ar": "أَمْسِ", "category": 0 },
+        { "ar": "هُنَا", "category": 1 },
+        { "ar": "قَطُّ", "category": 0 },
+        { "ar": "حَيْثُ", "category": 1 },
+        { "ar": "الْآنَ", "category": 0 }
+      ],
+      "instruction": "Cet adverbe dit-il le temps ou le lieu ?",
+      "explain": "Temps : {ar|مَتَى}, {ar|أَمْسِ}, {ar|قَطُّ}, {ar|الْآنَ}. Lieu : {ar|أَيْنَ}, {ar|هُنَا}, {ar|حَيْثُ}."
+    },
+    {
+      "id": "medine-t3.l12.grammar-4#3",
+      "type": "sort",
+      "categories": [ { "fr": "fatha" }, { "fr": "kasra" }, { "fr": "damma" } ],
+      "cards": [
+        { "ar": "أَيْنَ", "category": 0 },
+        { "ar": "أَمْسِ", "category": 1 },
+        { "ar": "قَطُّ", "category": 2 },
+        { "ar": "الْآنَ", "category": 0 },
+        { "ar": "حَيْثُ", "category": 2 }
+      ],
+      "instruction": "Quelle est la voyelle finale invariable ?",
+      "explain": "Fatha : {ar|أَيْنَ}, {ar|الْآنَ}. Kasra : {ar|أَمْسِ}. Damma : {ar|قَطُّ}, {ar|حَيْثُ}."
+    },
+    {
+      "id": "medine-t3.l12.grammar-4#4",
+      "type": "question",
+      "prompt": { "fr": "Comment le livre analyse-t-il {ar|أَيْنَ} dans {ar|أَيْنَ تَدْرُسُ؟} ?" },
+      "choices": [
+        { "ar": "ظَرْفُ مَكَانٍ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ نَصْبٍ" },
+        { "ar": "ظَرْفُ زَمَانٍ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ نَصْبٍ" },
+        { "ar": "ظَرْفُ مَكَانٍ مَبْنِيٌّ عَلَى الضَّمِّ فِي مَحَلِّ نَصْبٍ" }
+      ],
+      "answer": 0,
+      "explain": "{ar|أَيْنَ} dit le lieu et finit par une fatha qui ne change jamais."
+    },
+    {
+      "id": "medine-t3.l12.grammar-4#5",
+      "type": "question",
+      "prompt": { "fr": "Comment le livre analyse-t-il {ar|قَطُّ} dans {ar|لَمْ أَذُقْ هٰذِهِ الْفَاكِهَةَ قَطُّ} ?" },
+      "choices": [
+        { "ar": "ظَرْفُ زَمَانٍ مَبْنِيٌّ عَلَى الضَّمِّ فِي مَحَلِّ نَصْبٍ" },
+        { "ar": "ظَرْفُ مَكَانٍ مَبْنِيٌّ عَلَى الضَّمِّ فِي مَحَلِّ نَصْبٍ" },
+        { "ar": "ظَرْفُ زَمَانٍ مَبْنِيٌّ عَلَى الْكَسْرِ فِي مَحَلِّ نَصْبٍ" }
+      ],
+      "answer": 0,
+      "explain": "{ar|قَطُّ} dit le temps (« jamais ») et garde sa damma."
+    },
+    {
+      "id": "medine-t3.l12.grammar-4#6",
+      "type": "spot",
+      "instruction": "Touche l'adverbe de temps invariable.",
+      "words": ["لَمْ", "أَغِبْ", "أَمْسِ."],
+      "answers": [2],
+      "fr": "Je ne me suis pas absenté hier.",
+      "explain": "{ar|أَمْسِ} (hier) garde sa kasra. {ar|أَغِبْ} est un verbe."
+    },
+    {
+      "id": "medine-t3.l12.grammar-4#7",
+      "type": "fill_gap",
+      "sentence": "لَمْ أَذُقْ هٰذِهِ الْفَاكِهَةَ {0}.",
+      "fr": "Je n'ai jamais goûté ce fruit.",
+      "gaps": [ { "answers": ["قَطُّ"] } ],
+      "options": ["قَطُّ", "أَمْسِ", "الْآنَ"],
+      "explain": "« Jamais » dit du passé : {ar|قَطُّ}. {ar|أَمْسِ} voudrait dire « hier » et {ar|الْآنَ} « maintenant »."
+    },
+    {
+      "id": "medine-t3.l12.grammar-4#8",
+      "type": "order",
+      "fr": "Assieds-toi où tu veux.",
+      "answers": [["اِجْلِسْ", "حَيْثُ", "شِئْتَ"]],
+      "punctuation": "."
+    },
+    {
+      "id": "medine-t3.l12.grammar-4#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Quand es-tu sorti ? (à un homme)",
+      "answers": ["مَتَى خَرَجْتَ؟"],
+      "explain": "{ar|مَتَى} se place en tête de la question et reste toujours le même."
+    }
+  ]
+}

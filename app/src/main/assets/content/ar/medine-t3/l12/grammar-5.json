@@ -1,0 +1,110 @@
+{
+  "id": "medine-t3.l12.grammar-5",
+  "type": "grammar",
+  "title": "Avant et après, sans rien derrière",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l12.grammar-5#1",
+      "type": "tip",
+      "title": "Quand le mot qui suit disparaît",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "{ar|قَبْلَ} (avant) et {ar|بَعْدَ} (après) sont d'ordinaire suivis d'un nom au génitif : {ar|قَبْلَ الْأَذَانِ}, {ar|بَعْدَ الصَّلَاةِ}. Mais parfois on ne dit pas ce nom, tout en le comprenant : « avant (cela) », « après (cela) ». Les deux mots prennent alors une **damma invariable**."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "مِنْ قَبْلِ الْأَذَانِ", "fr": "avant l'appel à la prière" },
+              "to": { "ar": "مِنْ قَبْلُ", "fr": "auparavant" },
+              "label": "on ne dit plus le second terme : la damma"
+            },
+            {
+              "from": { "ar": "مِنْ بَعْدِ الْأَذَانِ", "fr": "après l'appel à la prière" },
+              "to": { "ar": "مِنْ بَعْدُ", "fr": "par la suite" },
+              "label": "même chose"
+            }
+          ]
+        },
+        {
+          "type": "example",
+          "ar": "لِلَّهِ الْأَمْرُ مِنْ قَبْلُ وَمِنْ بَعْدُ.",
+          "fr": "À Allah appartient le commandement, avant et après (Coran 30:4)."
+        },
+        {
+          "type": "note",
+          "text": "Le professeur dit que ces mots sont alors invariables sur la damma lorsqu'ils sont coupés de l'annexion en forme mais pas en sens : {ar|قُطِعَ عَنِ الْإِضَافَةِ لَفْظًا لَا مَعْنًى}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l12.grammar-5#2",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|قَبْلُ} prend-il une damma dans {ar|مِنْ قَبْلُ} ?" },
+      "choices": [
+        { "fr": "Parce que le mot qui le suivait n'est plus dit, mais qu'on le comprend" },
+        { "fr": "Parce qu'il est le sujet de la phrase" },
+        { "fr": "Parce que {ar|مِنْ} met toujours une damma" }
+      ],
+      "answer": 0,
+      "explain": "Le mot qui suivait est sous-entendu : {ar|مِنْ قَبْلِ هٰذَا}, « avant cela ». Après {ar|مِنْ}, on aurait une kasra si le second terme était dit."
+    },
+    {
+      "id": "medine-t3.l12.grammar-5#3",
+      "type": "sort",
+      "categories": [ { "fr": "dit" }, { "fr": "sous-entendu" } ],
+      "cards": [
+        { "ar": "مِنْ قَبْلِ الْأَذَانِ", "category": 0 },
+        { "ar": "مِنْ قَبْلُ", "category": 1 },
+        { "ar": "بَعْدَ الصَّلَاةِ", "category": 0 },
+        { "ar": "مِنْ بَعْدُ", "category": 1 }
+      ],
+      "instruction": "Le second terme est-il dit ou sous-entendu ?",
+      "explain": "Quand le second terme est dit ({ar|الْأَذَانِ}, {ar|الصَّلَاةِ}), {ar|قَبْلَ} et {ar|بَعْدَ} s'accordent avec lui. Quand il est sous-entendu, ils gardent la damma."
+    },
+    {
+      "id": "medine-t3.l12.grammar-5#4",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|قَبْلَ الْأَذَانِ}, {ar|قَبْلَ} est un adverbe de temps à l'accusatif." },
+      "answer": true,
+      "explain": "Le second terme est dit : {ar|قَبْلَ} est un adverbe de temps à l'accusatif et {ar|الْأَذَانِ} est au génitif."
+    },
+    {
+      "id": "medine-t3.l12.grammar-5#5",
+      "type": "spot",
+      "instruction": "Touche le mot invariable à damma.",
+      "words": ["أَلَمْ", "تَزُرْ", "هٰذِهِ", "الْمَدِينَةَ", "مِنْ", "قَبْلُ؟"],
+      "answers": [5],
+      "fr": "N'as-tu pas visité cette ville auparavant ?",
+      "explain": "{ar|قَبْلُ} est coupé de son second terme (« avant cela ») : il garde la damma."
+    },
+    {
+      "id": "medine-t3.l12.grammar-5#6",
+      "type": "fill_gap",
+      "sentence": "ذَهَبْتُ إِلَى الْمَسْجِدِ {0} الْأَذَانِ.",
+      "fr": "Je suis allé à la mosquée avant l'appel à la prière.",
+      "gaps": [ { "answers": ["قَبْلَ"] } ],
+      "options": ["قَبْلَ", "بَعْدَ", "عِنْدَ"],
+      "explain": "« Avant » : {ar|قَبْلَ}. {ar|بَعْدَ} voudrait dire « après »."
+    },
+    {
+      "id": "medine-t3.l12.grammar-5#7",
+      "type": "order",
+      "fr": "Je suis allé à la mosquée après l'appel à la prière.",
+      "answers": [
+        ["ذَهَبْتُ", "إِلَى", "الْمَسْجِدِ", "بَعْدَ", "الْأَذَانِ"],
+        ["بَعْدَ", "الْأَذَانِ", "ذَهَبْتُ", "إِلَى", "الْمَسْجِدِ"]
+      ],
+      "punctuation": "."
+    },
+    {
+      "id": "medine-t3.l12.grammar-5#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je n'ai pas visité cette ville auparavant.",
+      "answers": ["لَمْ أَزُرْ هٰذِهِ الْمَدِينَةَ مِنْ قَبْلُ."]
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "id": "medine-t3.l12.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "screens": [
+    {
+      "id": "medine-t3.l12.quiz#1",
+      "type": "sort",
+      "categories": [ { "fr": "le temps" }, { "fr": "le lieu" } ],
+      "cards": [
+        { "ar": "الْآنَ", "category": 0 },
+        { "ar": "هُنَا", "category": 1 },
+        { "ar": "حَيْثُ", "category": 1 },
+        { "ar": "مَتَى", "category": 0 },
+        { "ar": "عِنْدَ", "category": 1 },
+        { "ar": "الْبَارِحَةَ", "category": 0 }
+      ],
+      "instruction": "Cet adverbe dit-il le temps ou le lieu ?",
+      "explain": "Temps : {ar|الْآنَ}, {ar|مَتَى}, {ar|الْبَارِحَةَ}. Lieu : {ar|هُنَا}, {ar|حَيْثُ}, {ar|عِنْدَ}."
+    },
+    {
+      "id": "medine-t3.l12.quiz#2",
+      "type": "sort",
+      "categories": [ { "fr": "vague" }, { "fr": "précis" } ],
+      "cards": [
+        { "ar": "يَوْمٌ", "category": 1 },
+        { "ar": "فَوْقَ", "category": 0 },
+        { "ar": "حِينٌ", "category": 0 },
+        { "ar": "مَطْبَخٌ", "category": 1 },
+        { "ar": "أُسْبُوعٌ", "category": 1 },
+        { "ar": "تَحْتَ", "category": 0 }
+      ],
+      "instruction": "Ce temps ou ce lieu est-il vague ou précis ?",
+      "explain": "Vagues : {ar|فَوْقَ}, {ar|تَحْتَ}, {ar|حِينٌ}. Précis : {ar|يَوْمٌ}, {ar|مَطْبَخٌ}, {ar|أُسْبُوعٌ}."
+    },
+    {
+      "id": "medine-t3.l12.quiz#3",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces lieux peut se mettre à l'accusatif sans préposition ?" },
+      "choices": [ { "ar": "أَمَامَ" }, { "ar": "غُرْفَةٌ" }, { "ar": "مَدْرَسَةٌ" } ],
+      "answer": 0,
+      "explain": "Seul le lieu vague ({ar|أَمَامَ}) accepte l'accusatif comme adverbe. Une chambre ou une école se disent avec {ar|فِي}."
+    },
+    {
+      "id": "medine-t3.l12.quiz#4",
+      "type": "fill_gap",
+      "sentence": "جَلَسْنَا {0} الْغُرْفَةِ.",
+      "fr": "Nous nous sommes assis dans la chambre.",
+      "gaps": [ { "answers": ["فِي"] } ],
+      "options": ["فِي", "فَوْقَ", "تَحْتَ"],
+      "explain": "Une chambre est un lieu précis : on dit {ar|فِي الْغُرْفَةِ}."
+    },
+    {
+      "id": "medine-t3.l12.quiz#5",
+      "type": "sort",
+      "categories": [ { "fr": "fatha" }, { "fr": "kasra" }, { "fr": "damma" } ],
+      "cards": [
+        { "ar": "الْآنَ", "category": 0 },
+        { "ar": "أَمْسِ", "category": 1 },
+        { "ar": "حَيْثُ", "category": 2 },
+        { "ar": "قَطُّ", "category": 2 },
+        { "ar": "أَيْنَ", "category": 0 }
+      ],
+      "instruction": "Quelle est la voyelle finale invariable ?",
+      "explain": "Fatha : {ar|الْآنَ}, {ar|أَيْنَ}. Kasra : {ar|أَمْسِ}. Damma : {ar|حَيْثُ}, {ar|قَطُّ}."
+    },
+    {
+      "id": "medine-t3.l12.quiz#6",
+      "type": "question",
+      "prompt": { "fr": "Comment analyser {ar|أَمْسِ} dans {ar|لَمْ أَغِبْ أَمْسِ} ?" },
+      "choices": [
+        { "ar": "ظَرْفُ زَمَانٍ مَبْنِيٌّ عَلَى الْكَسْرِ فِي مَحَلِّ نَصْبٍ" },
+        { "ar": "ظَرْفُ زَمَانٍ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ نَصْبٍ" },
+        { "ar": "ظَرْفُ مَكَانٍ مَبْنِيٌّ عَلَى الْكَسْرِ فِي مَحَلِّ نَصْبٍ" }
+      ],
+      "answer": 0,
+      "explain": "{ar|أَمْسِ} dit le temps et garde sa kasra."
+    },
+    {
+      "id": "medine-t3.l12.quiz#7",
+      "type": "spot",
+      "instruction": "Touche le mot qui prend la place de l'adverbe.",
+      "words": ["اِنْتَظَرْتُكَ", "رُبْعَ", "سَاعَةٍ."],
+      "answers": [1],
+      "fr": "Je t'ai attendu un quart d'heure.",
+      "explain": "{ar|رُبْعَ} est annexé à {ar|سَاعَةٍ} : à eux deux, ils disent combien de temps."
+    },
+    {
+      "id": "medine-t3.l12.quiz#8",
+      "type": "true_false",
+      "statement": { "fr": "Après la préposition {ar|فِي}, un nom est un adverbe à l'accusatif." },
+      "answer": false,
+      "explain": "Après {ar|فِي}, le nom est au génitif : ce n'est pas un adverbe."
+    },
+    {
+      "id": "medine-t3.l12.quiz#9",
+      "type": "question",
+      "prompt": { "fr": "Dans quel cas {ar|قَبْلُ} garde-t-il une damma invariable ?" },
+      "choices": [
+        { "fr": "Quand le mot qui le suivait n'est plus dit, mais qu'on le comprend" },
+        { "fr": "Quand il est suivi d'un nom au génitif" },
+        { "fr": "Quand il est le sujet de la phrase" }
+      ],
+      "answer": 0,
+      "explain": "{ar|مِنْ قَبْلُ} : le second terme est sous-entendu. Avec un second terme dit, on a {ar|قَبْلَ الْأَذَانِ}."
+    },
+    {
+      "id": "medine-t3.l12.quiz#10",
+      "type": "question",
+      "prompt": { "fr": "Que dit une phrase en {ar|لَوْ} ?" },
+      "choices": [
+        { "fr": "La condition ne s'est pas produite, donc le résultat non plus" },
+        { "fr": "La condition s'est produite, donc le résultat aussi" },
+        { "fr": "Un ordre qu'on donne à quelqu'un" }
+      ],
+      "answer": 0,
+      "explain": "{ar|لَوْ} : « si… (mais non) » : la condition ne s'est pas réalisée."
+    },
+    {
+      "id": "medine-t3.l12.quiz#11",
+      "type": "spot",
+      "instruction": "Touche la réponse de la phrase conditionnelle.",
+      "words": ["لَوْ", "حَضَرْتَ", "أَمْسِ", "لَأَكْرَمْتُكَ."],
+      "answers": [3],
+      "fr": "Si tu étais venu hier, je t'aurais honoré.",
+      "explain": "La réponse ({ar|جَوَابُ الشَّرْطِ}) est {ar|لَأَكْرَمْتُكَ}, jointe à {ar|لَ}."
+    },
+    {
+      "id": "medine-t3.l12.quiz#12",
+      "type": "sort",
+      "categories": [ { "fr": "avec un lām" }, { "fr": "sans lām" } ],
+      "cards": [
+        { "ar": "لَنَجَحْتَ", "category": 0 },
+        { "ar": "مَا شَكَوْتُكَ", "category": 1 },
+        { "ar": "لَمَرِضُوا", "category": 0 },
+        { "ar": "مَا رَسَبْتُ", "category": 1 }
+      ],
+      "instruction": "La réponse prend-elle un lām ?",
+      "explain": "Affirmative : {ar|لَنَجَحْتَ}, {ar|لَمَرِضُوا}. Négative, avec {ar|مَا} : {ar|مَا شَكَوْتُكَ}, {ar|مَا رَسَبْتُ}."
+    },
+    {
+      "id": "medine-t3.l12.quiz#13",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:mani",
+      "distractors": ["w:mil", "w:qayd"],
+      "explain": "{ar|مَانِعٌ} : un empêchement. {ar|مِيلٌ} est un mille et {ar|قَيْدٌ} une inscription."
+    },
+    {
+      "id": "medine-t3.l12.quiz#14",
+      "type": "fill_gap",
+      "sentence": "{0} حَضَرْتَ أَمْسِ مَا شَكَوْتُكَ إِلَى الْمُدِيرِ.",
+      "fr": "Si tu étais venu hier, je ne me serais pas plaint de toi au directeur.",
+      "gaps": [ { "answers": ["لَوْ"] } ],
+      "options": ["لَوْ", "لَمْ", "لَنْ"],
+      "explain": "{ar|لَوْ} : « si… ». {ar|لَمْ} et {ar|لَنْ} sont des négations."
+    },
+    {
+      "id": "medine-t3.l12.quiz#15",
+      "type": "order",
+      "fr": "Je suis resté une semaine à Médine.",
+      "answers": [["مَكَثْتُ", "فِي", "الْمَدِينَةِ", "أُسْبُوعًا"], ["مَكَثْتُ", "أُسْبُوعًا", "فِي", "الْمَدِينَةِ"]],
+      "punctuation": "."
+    },
+    {
+      "id": "medine-t3.l12.quiz#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Si tu avais fait des efforts, tu aurais réussi à l'examen. (à un homme)",
+      "answers": ["لَوِ اجْتَهَدْتَ لَنَجَحْتَ فِي الِاخْتِبَارِ."],
+      "explain": "{ar|لَوِ اجْتَهَدْتَ} : la condition ; {ar|لَنَجَحْتَ} : la réponse, jointe à {ar|لَ}."
+    }
+  ]
+}

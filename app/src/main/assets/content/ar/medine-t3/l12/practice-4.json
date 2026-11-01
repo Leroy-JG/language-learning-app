@@ -1,0 +1,99 @@
+{
+  "id": "medine-t3.l12.practice-4",
+  "type": "grammar",
+  "title": "Un nombre, un démonstratif",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l12.practice-4#1",
+      "type": "tip",
+      "title": "Exercices 6 et 7 : des phrases à faire",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre demande trois phrases où un nombre prend la place de l'adverbe (exercice 6), puis trois où c'est un démonstratif (exercice 7). Voici des modèles :"
+        },
+        {
+          "type": "table",
+          "header": ["Ce qui remplace l'adverbe", "Phrase", "Sens"],
+          "rows": [
+            ["un nombre", "{ar|مَكَثْتُ فِي بَغْدَادَ أَرْبَعَةَ أَيَّامٍ}", "Je suis resté quatre jours à Bagdad"],
+            ["un nombre", "{ar|سَافَرْتُ ثَلَاثَةَ أَسَابِيعَ}", "J'ai voyagé trois semaines"],
+            ["un démonstratif", "{ar|جِئْتُ هٰذَا الْأُسْبُوعَ}", "Je suis venu cette semaine"],
+            ["un démonstratif", "{ar|سَافَرْتُ هٰذَا الشَّهْرَ}", "J'ai voyagé ce mois-ci"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Le nombre est à l'accusatif ({ar|أَرْبَعَةَ}) et le nom compté est au génitif ({ar|أَيَّامٍ}) : un nombre de 3 à 10 se construit ainsi, avec un nom au pluriel."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l12.practice-4#2",
+      "type": "fill_gap",
+      "sentence": "مَكَثْتُ فِي بَغْدَادَ {0} أَيَّامٍ.",
+      "fr": "J'ai séjourné à Bagdad quatre jours.",
+      "gaps": [ { "answers": ["أَرْبَعَةَ"] } ],
+      "options": ["أَرْبَعَةَ", "ثَلَاثَةَ", "خَمْسَةَ"],
+      "explain": "« Quatre » : {ar|أَرْبَعَةَ}. Le nombre est à l'accusatif : il tient lieu d'adverbe de temps."
+    },
+    {
+      "id": "medine-t3.l12.practice-4#3",
+      "type": "spot",
+      "instruction": "Touche le nombre qui prend la place de l'adverbe.",
+      "words": ["مَكَثْتُ", "فِي", "بَغْدَادَ", "أَرْبَعَةَ", "أَيَّامٍ."],
+      "answers": [3],
+      "fr": "J'ai séjourné quatre jours à Bagdad.",
+      "explain": "{ar|أَرْبَعَةَ} est le nombre. {ar|أَيَّامٍ} est le nom compté, au génitif."
+    },
+    {
+      "id": "medine-t3.l12.practice-4#4",
+      "type": "order",
+      "fr": "J'ai voyagé trois semaines.",
+      "answers": [["سَافَرْتُ", "ثَلَاثَةَ", "أَسَابِيعَ"]],
+      "punctuation": "."
+    },
+    {
+      "id": "medine-t3.l12.practice-4#5",
+      "type": "spot",
+      "instruction": "Touche le démonstratif qui prend la place de l'adverbe.",
+      "words": ["سَافَرْتُ", "هٰذَا", "الشَّهْرَ."],
+      "answers": [1],
+      "fr": "J'ai voyagé ce mois-ci.",
+      "explain": "{ar|هٰذَا} est le démonstratif ; {ar|الشَّهْرَ} est son nom, à l'accusatif. Ensemble, ils disent quand."
+    },
+    {
+      "id": "medine-t3.l12.practice-4#6",
+      "type": "fill_gap",
+      "sentence": "جِئْتُ {0} الْأُسْبُوعَ.",
+      "fr": "Je suis venu cette semaine.",
+      "gaps": [ { "answers": ["هٰذَا"] } ],
+      "options": ["هٰذَا", "هٰذِهِ", "هٰذَانِ"],
+      "explain": "{ar|الْأُسْبُوعَ} est masculin : le démonstratif est {ar|هٰذَا}."
+    },
+    {
+      "id": "medine-t3.l12.practice-4#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je suis venu cette semaine.",
+      "answers": ["جِئْتُ هٰذَا الْأُسْبُوعَ."]
+    },
+    {
+      "id": "medine-t3.l12.practice-4#8",
+      "type": "fill_gap",
+      "sentence": "نِمْتُ {0} سَاعَاتٍ.",
+      "fr": "J'ai dormi quatre heures.",
+      "gaps": [ { "answers": ["أَرْبَعَ"] } ],
+      "options": ["أَرْبَعَ", "ثَلَاثَ", "خَمْسَ"],
+      "explain": "{ar|سَاعَةٌ} est féminin : le nombre est à la forme sans {ar|ة} ({ar|أَرْبَعَ}). Il tient lieu d'adverbe de temps, donc il est à l'accusatif."
+    },
+    {
+      "id": "medine-t3.l12.practice-4#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai séjourné à Bagdad quatre jours.",
+      "answers": ["مَكَثْتُ فِي بَغْدَادَ أَرْبَعَةَ أَيَّامٍ."]
+    }
+  ]
+}

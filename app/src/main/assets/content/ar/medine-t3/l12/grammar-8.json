@@ -1,0 +1,107 @@
+{
+  "id": "medine-t3.l12.grammar-8",
+  "type": "grammar",
+  "title": "Le lām de la réponse",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l12.grammar-8#1",
+      "type": "tip",
+      "title": "Avec ou sans {ar|لَ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Avec {ar|لَوْ}, la réponse affirmative ({ar|الْمُثْبَتُ}) prend en général un {ar|لَ}. La réponse négative ({ar|الْمَنْفِيُّ}) n'en prend pas. Le contraire est possible, mais rare, dit le professeur."
+        },
+        {
+          "type": "table",
+          "header": ["Réponse", "Exemple du livre", "Sens"],
+          "rows": [
+            [
+              "affirmative, avec {ar|لَ}",
+              "{ar|لَوْ سَمِعْتَ قِصَّتَهُ لَبَكَيْتَ.}",
+              "Si tu avais entendu son histoire, tu aurais pleuré."
+            ],
+            [
+              "négative, sans {ar|لَ}",
+              "{ar|لَوْ حَضَرْتَ أَمْسِ مَا شَكَوْتُكَ إِلَى الْمُدِيرِ.}",
+              "Si tu étais venu hier, je ne me serais pas plaint de toi au directeur."
+            ],
+            [
+              "affirmative, avec {ar|لَ}",
+              "{ar|هٰذَا طَعَامٌ فَاسِدٌ. لَوْ أَكَلَهُ النَّاسُ لَمَرِضُوا.}",
+              "C'est une nourriture avariée. Si les gens l'avaient mangée, ils seraient tombés malades."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Le {ar|لَ} se colle au mot qui suit : {ar|لَبَكَيْتَ}, {ar|لَنَجَحْتَ}, {ar|لَأَكْرَمْتُكَ}. On ne l'écrit pas à part."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l12.grammar-8#2",
+      "type": "sort",
+      "categories": [ { "fr": "avec un lām" }, { "fr": "sans lām" } ],
+      "cards": [
+        { "ar": "لَبَكَيْتَ", "category": 0 },
+        { "ar": "مَا شَكَوْتُكَ", "category": 1 },
+        { "ar": "لَمَرِضُوا", "category": 0 },
+        { "ar": "مَا جِئْتُ", "category": 1 },
+        { "ar": "لَنَجَحْتَ", "category": 0 },
+        { "ar": "مَا رَسَبْتُ", "category": 1 }
+      ],
+      "instruction": "La réponse prend-elle un lām ?",
+      "explain": "La réponse affirmative prend {ar|لَ} : {ar|لَبَكَيْتَ}, {ar|لَمَرِضُوا}, {ar|لَنَجَحْتَ}. La réponse négative, introduite par {ar|مَا}, n'en prend pas."
+    },
+    {
+      "id": "medine-t3.l12.grammar-8#3",
+      "type": "spot",
+      "instruction": "Touche la réponse.",
+      "words": ["لَوْ", "أَكَلَهُ", "النَّاسُ", "لَمَرِضُوا."],
+      "answers": [3],
+      "fr": "Si les gens l'avaient mangé, ils seraient tombés malades.",
+      "explain": "La réponse est {ar|لَمَرِضُوا}, un verbe affirmatif qui commence par {ar|لَ}."
+    },
+    {
+      "id": "medine-t3.l12.grammar-8#4",
+      "type": "question",
+      "prompt": { "fr": "Laquelle de ces phrases veut dire « Si tu étais venu hier, je ne t'aurais pas aidé » ?" },
+      "choices": [ { "ar": "لَوْ حَضَرْتَ أَمْسِ مَا سَاعَدْتُكَ." }, { "ar": "لَوْ حَضَرْتَ أَمْسِ لَسَاعَدْتُكَ." } ],
+      "answer": 0,
+      "explain": "La réponse négative commence par {ar|مَا}, sans {ar|لَ}. L'autre phrase veut dire « je t'aurais aidé »."
+    },
+    {
+      "id": "medine-t3.l12.grammar-8#5",
+      "type": "fill_gap",
+      "sentence": "لَوْ سَمِعْتَ قِصَّتَهُ {0}.",
+      "fr": "Si tu avais entendu son histoire, tu aurais pleuré.",
+      "gaps": [ { "answers": ["لَبَكَيْتَ"] } ],
+      "options": ["لَبَكَيْتَ", "مَا بَكَيْتُ"],
+      "explain": "« Tu aurais pleuré » : une réponse affirmative, jointe à {ar|لَ}. {ar|مَا بَكَيْتُ} voudrait dire « je n'ai pas pleuré »."
+    },
+    {
+      "id": "medine-t3.l12.grammar-8#6",
+      "type": "order",
+      "fr": "Si les gens l'avaient mangé, ils seraient tombés malades.",
+      "answers": [["لَوْ", "أَكَلَهُ", "النَّاسُ", "لَمَرِضُوا"]],
+      "punctuation": "."
+    },
+    {
+      "id": "medine-t3.l12.grammar-8#7",
+      "type": "order",
+      "fr": "Si tu étais venu hier, je ne me serais pas plaint de toi au directeur.",
+      "answers": [["لَوْ", "حَضَرْتَ", "أَمْسِ", "مَا", "شَكَوْتُكَ", "إِلَى", "الْمُدِيرِ"]],
+      "punctuation": "."
+    },
+    {
+      "id": "medine-t3.l12.grammar-8#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Si tu avais entendu son histoire, tu aurais pleuré. (à un homme)",
+      "answers": ["لَوْ سَمِعْتَ قِصَّتَهُ لَبَكَيْتَ."]
+    }
+  ]
+}
