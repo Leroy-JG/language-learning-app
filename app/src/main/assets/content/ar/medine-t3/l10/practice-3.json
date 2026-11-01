@@ -1,0 +1,122 @@
+{
+  "id": "medine-t3.l10.practice-3",
+  "type": "grammar",
+  "title": "Exercice 2 : le nom d'action reconstitué",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l10.practice-3#1",
+      "type": "tip",
+      "title": "Remplacer un nom d'action par {ar|أَنْ} + verbe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne des phrases avec un nom d'action ordinaire et demande de les écrire avec un nom d'action reconstitué. Prends l'exemple {ar|بَقَاؤُكَ هُنَا فِي الْعُطْلَةِ أَحْسَنُ لَكَ} (« ton séjour ici pendant les vacances est mieux pour toi ») :"
+        },
+        {
+          "type": "table",
+          "header": ["Étape", "Exemple"],
+          "rows": [
+            ["1. retrouver le verbe du nom d'action", "{ar|بَقَاءٌ} vient de {ar|بَقِيَ}"],
+            ["2. le mettre au présent, à la personne du pronom collé", "{ar|كَ} (« toi ») : {ar|تَبْقَى}"],
+            ["3. mettre {ar|أَنْ} devant", "{ar|أَنْ تَبْقَى}"],
+            ["4. garder le reste de la phrase", "{ar|أَنْ تَبْقَى هُنَا فِي الْعُطْلَةِ أَحْسَنُ لَكَ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l10.practice-3#2",
+      "type": "question",
+      "prompt": { "fr": "Comment écrit-on {ar|بَقَاؤُكَ} (« ton séjour ») avec {ar|أَنْ} + un verbe ?" },
+      "choices": [ { "ar": "أَنْ تَبْقَى" }, { "ar": "أَنْ أَبْقَى" }, { "ar": "أَنْ يَبْقَى" } ],
+      "answer": 0,
+      "explain": "Le pronom collé {ar|كَ} (« ton ») devient le sujet « tu » : {ar|تَبْقَى}. {ar|أَبْقَى} voudrait dire « que je reste »."
+    },
+    {
+      "id": "medine-t3.l10.practice-3#3",
+      "type": "typing",
+      "ask": "question",
+      "question": "بَقَاؤُكَ هُنَا فِي الْعُطْلَةِ أَحْسَنُ لَكَ.",
+      "answers": ["أَنْ تَبْقَى هُنَا فِي الْعُطْلَةِ أَحْسَنُ لَكَ.", "أَحْسَنُ لَكَ أَنْ تَبْقَى هُنَا فِي الْعُطْلَةِ."],
+      "fr": "Que tu restes ici pendant les vacances est mieux pour toi.",
+      "instruction": "Remplace le nom d'action par {ar|أَنْ} + un verbe.",
+      "explain": "{ar|بَقَاؤُكَ} équivaut à {ar|أَنْ تَبْقَى}. Les deux ordres sont justes."
+    },
+    {
+      "id": "medine-t3.l10.practice-3#4",
+      "type": "question",
+      "prompt": {
+        "fr": "Comment écrit-on {ar|كِتَابَتُكُمْ نِصْفَ صَفْحَةٍ} (« votre écriture d'une demi-page ») avec {ar|أَنْ} + un verbe ?"
+      },
+      "choices": [
+        { "ar": "أَنْ تَكْتُبُوا نِصْفَ صَفْحَةٍ" },
+        { "ar": "أَنْ يَكْتُبُوا نِصْفَ صَفْحَةٍ" },
+        { "ar": "أَنْ أَكْتُبَ نِصْفَ صَفْحَةٍ" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur de calligraphie parle à ses étudiants : {ar|كُمْ} (« votre ») devient « vous » : {ar|تَكْتُبُوا}, sans {ar|ن} après {ar|أَنْ}."
+    },
+    {
+      "id": "medine-t3.l10.practice-3#5",
+      "type": "tip",
+      "title": "Dans le Coran, encore",
+      "blocks": [
+        { "type": "paragraph", "text": "Un autre verset commence par un nom d'action reconstitué :" },
+        {
+          "type": "example",
+          "ar": "وَأَنْ تَعْفُوا أَقْرَبُ لِلتَّقْوَى.",
+          "fr": "« Et que vous pardonniez est plus proche de la piété » (Coran 2:237)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le livre demande par quel nom d'action on peut remplacer {ar|أَنْ تَعْفُوا}. Il donne un indice : {ar|عَفَا يَعْفُو} a pour nom d'action {ar|عَفْوٌ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l10.practice-3#6",
+      "type": "question",
+      "prompt": { "fr": "Quel nom d'action équivaut à {ar|أَنْ تَعْفُوا} ?" },
+      "choices": [ { "ar": "عَفْوُكُمْ" }, { "ar": "عَفْوُهُمْ" }, { "ar": "عَفْوِي" } ],
+      "answer": 0,
+      "explain": "Le sujet de {ar|تَعْفُوا} est « vous » : {ar|عَفْوُكُمْ}, « votre pardon »."
+    },
+    {
+      "id": "medine-t3.l10.practice-3#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَنْ تَعْفُوا",
+      "answers": ["عَفْوُكُمْ"],
+      "fr": "votre pardon",
+      "instruction": "Écris le nom d'action qui équivaut à {ar|أَنْ تَعْفُوا}.",
+      "explain": "{ar|عَفْوٌ} + {ar|كُمْ} : {ar|عَفْوُكُمْ}."
+    },
+    {
+      "id": "medine-t3.l10.practice-3#8",
+      "type": "fill_gap",
+      "sentence": "{0} أَقْرَبُ لِلتَّقْوَى.",
+      "fr": "Votre pardon est plus proche de la piété.",
+      "gaps": [ { "answers": ["أَنْ تَعْفُوا", "عَفْوُكُمْ"] } ],
+      "options": ["أَنْ تَعْفُوا", "عَفْوُكُمْ", "أَنْ تَعْفُونَ"],
+      "explain": "Les deux premières formes sont justes. Après {ar|أَنْ}, le verbe perd son {ar|ن}."
+    },
+    {
+      "id": "medine-t3.l10.practice-3#9",
+      "type": "spot",
+      "instruction": "Touche les deux mots qui valent un nom d'action.",
+      "words": ["وَأَنْ", "تَعْفُوا", "أَقْرَبُ", "لِلتَّقْوَى."],
+      "answers": [0, 1],
+      "fr": "Et que vous pardonniez est plus proche de la piété.",
+      "explain": "{ar|أَنْ تَعْفُوا} équivaut à {ar|عَفْوُكُمْ} ; le {ar|وَ} qui précède est une particule."
+    },
+    {
+      "id": "medine-t3.l10.practice-3#10",
+      "type": "order",
+      "fr": "Votre pardon est plus proche de la piété.",
+      "answers": [["عَفْوُكُمْ", "أَقْرَبُ", "لِلتَّقْوَى"]],
+      "punctuation": ".",
+      "explain": "Le nom d'action {ar|عَفْوُكُمْ} est le début de la phrase nominale ; {ar|أَقْرَبُ لِلتَّقْوَى} en est le prédicat."
+    }
+  ]
+}

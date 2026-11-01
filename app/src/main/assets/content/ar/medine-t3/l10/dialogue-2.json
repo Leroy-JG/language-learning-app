@@ -1,0 +1,127 @@
+{
+  "id": "medine-t3.l10.dialogue-2",
+  "type": "dialogue",
+  "title": "Rendre visite à l'enseignant ?",
+  "icon": "school",
+  "screens": [
+    {
+      "id": "medine-t3.l10.dialogue-2#1",
+      "type": "dialogue",
+      "title": "Rendre visite à l'enseignant ?",
+      "intro": "Les étudiants sortent de l'institut. Certains veulent rendre visite à leur enseignant malade.",
+      "speakers": { "N": { "name": "L'étudiant", "voice": "m2" }, "C": { "name": "Les camarades", "voice": "m1" } },
+      "lines": [
+        {
+          "speaker": "N",
+          "ar": "خَرَجْنَا مِنْ مَبْنَى الْمَعْهَدِ. كَانَتِ السَّاعَةُ الثَّانِيَةَ عَشْرَةَ وَالنِّصْفَ.",
+          "fr": "Nous sommes sortis du bâtiment de l'institut. Il était midi et demi."
+        },
+        {
+          "speaker": "N",
+          "ar": "رَأَى بَعْضُ زُمَلَائِي أَنْ نَعُودَ مُدَرِّسَنَا الْمَرِيضَ.",
+          "fr": "Certains de mes camarades ont jugé bon que nous rendions visite à notre enseignant malade."
+        },
+        {
+          "speaker": "N",
+          "ar": "فَقُلْتُ لَهُمْ: لَيْسَ الْوَقْتُ مُنَاسِبًا لِلْعِيَادَةِ. سَنَعُودُ بَعْدَ صَلَاةِ الْعَصْرِ إِنْ شَاءَ اللَّهُ.",
+          "fr": "Je leur ai dit : ce n'est pas le bon moment pour la visite. Nous reviendrons après la prière de l'après-midi, s'il plaît à Allah."
+        },
+        { "speaker": "C", "ar": "الرَّأْيُ رَأْيُكَ.", "fr": "C'est ton avis qui compte." }
+      ]
+    },
+    {
+      "id": "medine-t3.l10.dialogue-2#2",
+      "type": "tip",
+      "title": "Des petites formes à repérer",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Dans le texte", "À savoir"],
+          "rows": [
+            [
+              "{ar|كَانَتِ السَّاعَةُ الثَّانِيَةَ عَشْرَةَ وَالنِّصْفَ}",
+              "« il était midi et demi » : {ar|كَانَ} est un verbe incomplet ; son prédicat est à l'accusatif"
+            ],
+            [
+              "{ar|رَأَى بَعْضُ زُمَلَائِي أَنْ نَعُودَ}",
+              "{ar|رَأَى أَنْ} : « juger bon que » ; {ar|أَنْ نَعُودَ} est un nom d'action reconstitué"
+            ],
+            [
+              "{ar|نَعُودَ مُدَرِّسَنَا الْمَرِيضَ}",
+              "{ar|عَادَ} + un complément d'objet : « rendre visite à » ; {ar|مُدَرِّسَنَا} est à l'accusatif"
+            ],
+            [
+              "{ar|لَيْسَ الْوَقْتُ مُنَاسِبًا}",
+              "{ar|لَيْسَ} nie : « le moment n'est pas approprié » ; son prédicat {ar|مُنَاسِبًا} est à l'accusatif"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l10.dialogue-2#3",
+      "type": "question",
+      "prompt": { "fr": "Que proposent certains camarades ?" },
+      "choices": [
+        { "fr": "Rendre visite à l'enseignant malade" },
+        { "fr": "Retourner en classe" },
+        { "fr": "Aller à la bibliothèque" }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t3.l10.dialogue-2#1" },
+      "explain": "{ar|رَأَى بَعْضُ زُمَلَائِي أَنْ نَعُودَ مُدَرِّسَنَا الْمَرِيضَ}."
+    },
+    {
+      "id": "medine-t3.l10.dialogue-2#4",
+      "type": "true_false",
+      "statement": { "fr": "Le narrateur propose de rendre visite à l'enseignant tout de suite." },
+      "answer": false,
+      "context": { "dialogue": "medine-t3.l10.dialogue-2#1" },
+      "explain": "Non : il dit que ce n'est pas le bon moment et propose de revenir après la prière de l'après-midi."
+    },
+    {
+      "id": "medine-t3.l10.dialogue-2#5",
+      "type": "question",
+      "prompt": { "fr": "Quelle heure était-il quand ils sont sortis de l'institut ?" },
+      "choices": [ { "fr": "Midi et demi" }, { "fr": "Midi" }, { "fr": "Une heure et demie" } ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t3.l10.dialogue-2#1" },
+      "explain": "{ar|كَانَتِ السَّاعَةُ الثَّانِيَةَ عَشْرَةَ وَالنِّصْفَ} : il était douze heures et demie."
+    },
+    {
+      "id": "medine-t3.l10.dialogue-2#6",
+      "type": "fill_gap",
+      "sentence": "{0} الْوَقْتُ مُنَاسِبًا لِلْعِيَادَةِ.",
+      "fr": "Ce n'est pas le bon moment pour la visite.",
+      "gaps": [ { "answers": ["لَيْسَ"] } ],
+      "options": ["لَيْسَ", "كَانَ", "إِنَّ"],
+      "context": { "dialogue": "medine-t3.l10.dialogue-2#1" },
+      "explain": "La phrase nie : {ar|لَيْسَ}. {ar|كَانَ} voudrait dire « était » ; {ar|إِنَّ} demanderait {ar|الْوَقْتَ} à l'accusatif."
+    },
+    {
+      "id": "medine-t3.l10.dialogue-2#7",
+      "type": "spot",
+      "instruction": "Touche le verbe incomplet.",
+      "words": ["لَيْسَ", "الْوَقْتُ", "مُنَاسِبًا", "لِلْعِيَادَةِ."],
+      "answers": [0],
+      "fr": "Ce n'est pas le bon moment pour la visite.",
+      "explain": "{ar|لَيْسَ} est un verbe incomplet : son nom est {ar|الْوَقْتُ}, son prédicat {ar|مُنَاسِبًا}."
+    },
+    {
+      "id": "medine-t3.l10.dialogue-2#8",
+      "type": "order",
+      "fr": "C'est ton avis qui compte.",
+      "answers": [["الرَّأْيُ", "رَأْيُكَ"]],
+      "punctuation": ".",
+      "explain": "Phrase nominale : {ar|الرَّأْيُ رَأْيُكَ}, littéralement « l'avis est ton avis »."
+    },
+    {
+      "id": "medine-t3.l10.dialogue-2#9",
+      "type": "typing",
+      "ask": "audio",
+      "fr": "Nous reviendrons après la prière de l'après-midi, s'il plaît à Allah.",
+      "answers": ["سَنَعُودُ بَعْدَ صَلَاةِ الْعَصْرِ إِنْ شَاءَ اللَّهُ."],
+      "explain": "{ar|سَنَعُودُ} : le {ar|سَ} met le présent {ar|نَعُودُ} au futur."
+    }
+  ]
+}

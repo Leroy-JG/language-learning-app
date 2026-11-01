@@ -1,0 +1,107 @@
+{
+  "id": "medine-t3.l10.practice-2",
+  "type": "grammar",
+  "title": "Exercice 2 : les phrases du texte",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t3.l10.practice-2#1",
+      "type": "tip",
+      "title": "Chercher le début de chaque phrase",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre demande de chercher dans le texte les phrases nominales et les phrases verbales, et de dire de quelle sorte est leur début. Une particule devant ({ar|لَمْ}, {ar|هَلْ}, {ar|وَ}…) ne change pas la sorte de la phrase ; {ar|إِنَّ} et ses sœurs annoncent, elles, une phrase nominale."
+        },
+        {
+          "type": "table",
+          "header": ["Sorte de phrase", "Début"],
+          "rows": [
+            ["nominale", "un nom explicite, un nom reconstitué ou une particule assimilée au verbe"],
+            ["verbale", "un verbe complet ou un verbe incomplet"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l10.practice-2#2",
+      "type": "sort",
+      "categories": [ { "fr": "un nom explicite" }, { "fr": "{ar|أَنْ} + verbe" }, { "fr": "{ar|إِنَّ} ou {ar|كَأَنَّ}" } ],
+      "cards": [
+        { "ar": "أَمْرُكُمْ فَوْضَى", "category": 0 },
+        { "ar": "أَنْ تَذْهَبُوا إِلَى الْمَكْتَبَةِ خَيْرٌ لَكُمْ", "category": 1 },
+        { "ar": "كَأَنَّ الْفَصْلَ سُوقٌ", "category": 2 },
+        { "ar": "إِنَّ مُدَرِّسَكُمْ مَرِيضٌ", "category": 2 },
+        { "ar": "الرَّأْيُ رَأْيُكَ", "category": 0 }
+      ],
+      "instruction": "Quel est le début de cette phrase nominale du texte ?",
+      "explain": "{ar|أَمْرُكُمْ} et {ar|الرَّأْيُ} sont des noms ; {ar|أَنْ تَذْهَبُوا} équivaut à un nom ; {ar|كَأَنَّ} et {ar|إِنَّ} sont des particules assimilées au verbe."
+    },
+    {
+      "id": "medine-t3.l10.practice-2#3",
+      "type": "spot",
+      "instruction": "Touche la particule assimilée au verbe.",
+      "words": ["إِنَّ", "مُدَرِّسَكُمْ", "مَرِيضٌ،", "فَلَمْ", "يَحْضُرِ", "الْيَوْمَ."],
+      "answers": [0],
+      "fr": "Votre enseignant est malade : il n'est donc pas venu aujourd'hui.",
+      "explain": "{ar|إِنَّ} est la particule. {ar|لَمْ} est une autre sorte de particule : elle agit sur le verbe."
+    },
+    {
+      "id": "medine-t3.l10.practice-2#4",
+      "type": "question",
+      "prompt": { "fr": "{ar|لَمْ يَأْتِ الْمُدَرِّسُ} est une phrase…" },
+      "choices": [
+        {
+          "fr": "verbale : elle commence par un verbe ; la particule {ar|لَمْ} ne change pas la sorte de la phrase"
+        },
+        { "fr": "nominale : elle commence par {ar|لَمْ}" },
+        { "fr": "nominale : le sujet est {ar|الْمُدَرِّسُ}" }
+      ],
+      "answer": 0,
+      "explain": "{ar|لَمْ} est une particule qui précède le verbe {ar|يَأْتِ}. Un verbe au début : phrase verbale."
+    },
+    {
+      "id": "medine-t3.l10.practice-2#5",
+      "type": "sort",
+      "categories": [ { "fr": "verbe complet" }, { "fr": "verbe incomplet" } ],
+      "cards": [
+        { "ar": "رَنَّ الْجَرَسُ", "category": 0 },
+        { "ar": "مَرَّتْ عَشْرُ دَقَائِقَ", "category": 0 },
+        { "ar": "سَئِمَ الطُّلَّابُ الِانْتِظَارَ", "category": 0 },
+        { "ar": "طَفِقُوا يَتَحَرَّكُونَ", "category": 1 },
+        { "ar": "كَانَتِ السَّاعَةُ الثَّانِيَةَ عَشْرَةَ", "category": 1 },
+        { "ar": "دَخَلَ الْمُرَاقِبُ فَجْأَةً", "category": 0 },
+        { "ar": "جَعَلَ يَكْتُبُ عَلَى السَّبُّورَةِ", "category": 1 },
+        { "ar": "لَيْسَ الْوَقْتُ مُنَاسِبًا", "category": 1 }
+      ],
+      "instruction": "Verbe complet ou verbe incomplet ? (phrases du texte)",
+      "explain": "{ar|طَفِقَ}, {ar|جَعَلَ}, {ar|كَانَ} et {ar|لَيْسَ} attendent un prédicat : ils sont incomplets. Les autres verbes se suffisent avec leur sujet."
+    },
+    {
+      "id": "medine-t3.l10.practice-2#6",
+      "type": "spot",
+      "instruction": "Touche le sujet du verbe complet.",
+      "words": ["سَئِمَ", "الطُّلَّابُ", "الِانْتِظَارَ."],
+      "answers": [1],
+      "fr": "Les étudiants se sont lassés d'attendre.",
+      "explain": "{ar|سَئِمَ} est un verbe complet : son sujet est {ar|الطُّلَّابُ}, au nominatif. {ar|الِانْتِظَارَ} est son complément d'objet."
+    },
+    {
+      "id": "medine-t3.l10.practice-2#7",
+      "type": "fill_gap",
+      "sentence": "{0} الطُّلَّابُ يَتَحَرَّكُونَ.",
+      "fr": "Les étudiants se sont mis à bouger.",
+      "gaps": [ { "answers": ["طَفِقَ"] } ],
+      "options": ["طَفِقَ", "سَئِمَ", "دَخَلَ"],
+      "explain": "Un verbe de commencement devant un verbe au présent : {ar|طَفِقَ}. {ar|سَئِمَ} et {ar|دَخَلَ} ne peuvent pas être suivis d'un prédicat."
+    },
+    {
+      "id": "medine-t3.l10.practice-2#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le surveillant est entré soudain.",
+      "answers": ["دَخَلَ الْمُرَاقِبُ فَجْأَةً."],
+      "explain": "{ar|دَخَلَ} est un verbe complet : il se suffit avec son sujet {ar|الْمُرَاقِبُ}."
+    }
+  ]
+}

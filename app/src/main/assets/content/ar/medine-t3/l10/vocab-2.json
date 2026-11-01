@@ -1,0 +1,77 @@
+{
+  "id": "medine-t3.l10.vocab-2",
+  "type": "vocabulary",
+  "title": "Soudain, le désordre, le pardon",
+  "icon": "star",
+  "screens": [
+    { "id": "medine-t3.l10.vocab-2#1", "type": "present", "item": "w:fajaa" },
+    { "id": "medine-t3.l10.vocab-2#2", "type": "present", "item": "w:fawda" },
+    { "id": "medine-t3.l10.vocab-2#3", "type": "present", "item": "w:munasib" },
+    {
+      "id": "medine-t3.l10.vocab-2#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:fajaa",
+      "distractors": ["w:fawda", "w:munasib"],
+      "explain": "{ar|فَجْأَةً} : soudain. {ar|فَوْضَى} est un désordre ; {ar|مُنَاسِبٌ} veut dire « approprié »."
+    },
+    { "id": "medine-t3.l10.vocab-2#5", "type": "present", "item": "w:afw" },
+    { "id": "medine-t3.l10.vocab-2#6", "type": "present", "item": "w:insiraf" },
+    {
+      "id": "medine-t3.l10.vocab-2#7",
+      "type": "tip",
+      "title": "Des mots que tu connais déjà",
+      "blocks": [
+        { "type": "paragraph", "text": "Le tableau du professeur reprend trois mots déjà vus, avec leur pluriel :" },
+        {
+          "type": "table",
+          "header": ["Mot", "Pluriel", "Sens"],
+          "rows": [
+            ["{ar|مَبْنًى}", "{ar|مَبَانٍ}", "un bâtiment"],
+            ["{ar|رَأْيٌ}", "{ar|آرَاءٌ}", "un avis, une opinion"],
+            ["{ar|صَدْرٌ}", "{ar|صُدُورٌ}", "une poitrine ; le début (d'une phrase)"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|مَبَانٍ} (sans article) devient {ar|الْمَبَانِي} avec l'article : le {ar|ي} revient, comme pour {ar|الْقَاضِي}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l10.vocab-2#8",
+      "type": "match",
+      "mode": "sing-plur",
+      "items": ["w:mabna", "w:ray", "w:makan", "w:daqiqa"]
+    },
+    { "id": "medine-t3.l10.vocab-2#9", "type": "build", "item": "w:fawda", "extra": ["ي"] },
+    {
+      "id": "medine-t3.l10.vocab-2#10",
+      "type": "fill_gap",
+      "sentence": "فِي الْفَصْلِ {0}.",
+      "fr": "Il y a du désordre dans la classe.",
+      "gaps": [ { "answers": ["فَوْضَى"] } ],
+      "options": ["فَوْضَى", "فَجْأَةً", "مُنَاسِبٌ"],
+      "explain": "« Il y a du désordre » : {ar|فِي الْفَصْلِ فَوْضَى}. {ar|فَجْأَةً} (soudain) et {ar|مُنَاسِبٌ} (approprié) n'ont pas de sens ici."
+    },
+    {
+      "id": "medine-t3.l10.vocab-2#11",
+      "type": "fill_gap",
+      "sentence": "جَاءَ الْمُدِيرُ {0}.",
+      "fr": "Le directeur est venu soudain.",
+      "gaps": [ { "answers": ["فَجْأَةً"] } ],
+      "options": ["فَجْأَةً", "فَوْضَى", "عَفْوٌ"],
+      "explain": "{ar|فَجْأَةً} : soudain. {ar|فَوْضَى} et {ar|عَفْوٌ} sont des noms : on ne peut pas dire « il est venu un désordre »."
+    },
+    {
+      "id": "medine-t3.l10.vocab-2#12",
+      "type": "order",
+      "fr": "Ce livre te convient.",
+      "answers": [["هٰذَا", "الْكِتَابُ", "مُنَاسِبٌ", "لَكَ"]],
+      "punctuation": ".",
+      "explain": "{ar|مُنَاسِبٌ لَكَ} : « approprié pour toi »."
+    },
+    { "id": "medine-t3.l10.vocab-2#13", "type": "typing", "ask": "fr", "item": "w:insiraf" }
+  ]
+}

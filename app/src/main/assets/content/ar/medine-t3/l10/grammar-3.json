@@ -1,0 +1,171 @@
+{
+  "id": "medine-t3.l10.grammar-3",
+  "type": "grammar",
+  "title": "La phrase nominale",
+  "icon": "speech",
+  "screens": [
+    {
+      "id": "medine-t3.l10.grammar-3#1",
+      "type": "tip",
+      "title": "Le premier mot décide",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tu sais (tome 1, chapitre 8) qu'une phrase complète est **nominale** quand elle commence par un nom et **verbale** quand elle commence par un verbe. Le professeur appelle ce début {ar|صَدْرُ الْجُمْلَةِ}."
+        },
+        {
+          "type": "example",
+          "ar": "الْجُمْلَةُ الِاسْمِيَّةُ هِيَ الَّتِي صَدْرُهَا اسْمٌ.",
+          "fr": "La phrase nominale est celle dont le début est un nom."
+        },
+        {
+          "type": "example",
+          "ar": "الْجُمْلَةُ الْفِعْلِيَّةُ هِيَ الَّتِي صَدْرُهَا فِعْلٌ.",
+          "fr": "La phrase verbale est celle dont le début est un verbe."
+        }
+      ]
+    },
+    { "id": "medine-t3.l10.grammar-3#2", "type": "present", "item": "w:sadr-jumla" },
+    {
+      "id": "medine-t3.l10.grammar-3#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:sadr-jumla",
+      "distractors": ["w:jumla-mufida", "w:fil"],
+      "explain": "{ar|صَدْرُ الْجُمْلَةِ} : le début de la phrase, son premier mot. {ar|الْجُمْلَةُ الْمُفِيدَةُ} est la phrase complète ; {ar|فِعْلٌ} est un verbe."
+    },
+    {
+      "id": "medine-t3.l10.grammar-3#4",
+      "type": "tip",
+      "title": "Un nom au début",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ce premier mot est un nom, mais pas forcément un nom « ordinaire » : un pronom, un démonstratif, un relatif ou un nom d'interrogation comptent aussi."
+        },
+        {
+          "type": "table",
+          "header": ["Début de la phrase", "Exemple", "Sens"],
+          "rows": [
+            ["un nom propre", "{ar|زَيْدٌ فِي الْبَيْتِ}", "Zayd est dans la maison"],
+            ["un pronom", "{ar|أَنْتَ زَيْدٌ}", "Tu es Zayd"],
+            ["un démonstratif", "{ar|هٰذَا زَيْدٌ}", "C'est Zayd"],
+            ["un relatif", "{ar|الَّذِي جَاءَ زَيْدٌ}", "Celui qui est venu, c'est Zayd"],
+            ["un nom d'interrogation", "{ar|مَنْ زَيْدٌ؟}", "Qui est Zayd ?"]
+          ]
+        }
+      ]
+    },
+    { "id": "medine-t3.l10.grammar-3#5", "type": "present", "item": "w:ism-sarih" },
+    {
+      "id": "medine-t3.l10.grammar-3#6",
+      "type": "sort",
+      "categories": [ { "fr": "phrase nominale" }, { "fr": "phrase verbale" } ],
+      "cards": [
+        { "ar": "زَيْدٌ فِي الْبَيْتِ", "category": 0 },
+        { "ar": "كَتَبَ زَيْدٌ الدَّرْسَ", "category": 1 },
+        { "ar": "أَنْتَ زَيْدٌ", "category": 0 },
+        { "ar": "هٰذَا زَيْدٌ", "category": 0 },
+        { "ar": "خَرَجَ زَيْدٌ مِنَ الْمَسْجِدِ", "category": 1 },
+        { "ar": "مَنْ زَيْدٌ؟", "category": 0 }
+      ],
+      "instruction": "Phrase nominale ou phrase verbale ?",
+      "explain": "Le premier mot décide : un nom ({ar|زَيْدٌ}, {ar|أَنْتَ}, {ar|هٰذَا}, {ar|مَنْ}) donne une phrase nominale ; un verbe ({ar|كَتَبَ}, {ar|خَرَجَ}) une phrase verbale."
+    },
+    {
+      "id": "medine-t3.l10.grammar-3#7",
+      "type": "tip",
+      "title": "Une particule devant ne change rien",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur le dit : la phrase reste nominale même si une particule la précède. La particule ne change pas la sorte de la phrase."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "زَيْدٌ فِي الْبَيْتِ", "fr": "Zayd est dans la maison" },
+              "to": { "ar": "إِنَّ زَيْدًا فِي الْبَيْتِ", "fr": "Certes, Zayd est dans la maison" }
+            },
+            {
+              "from": { "ar": "زَيْدٌ فِي الْفَصْلِ", "fr": "Zayd est dans la classe" },
+              "to": { "ar": "أَزَيْدٌ فِي الْفَصْلِ؟", "fr": "Zayd est-il dans la classe ?" }
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Il appelle {ar|إِنَّ} et ses sœurs {ar|الْحُرُوفُ الْمُشَبَّهَةُ بِالْفِعْلِ}. Tu les connais déjà :"
+        },
+        {
+          "type": "table",
+          "header": ["Particule", "Sens"],
+          "rows": [
+            ["{ar|إِنَّ}", "certes"],
+            ["{ar|أَنَّ}", "que"],
+            ["{ar|كَأَنَّ}", "comme si"],
+            ["{ar|لَكِنَّ}", "mais"],
+            ["{ar|لَيْتَ}", "si seulement"],
+            ["{ar|لَعَلَّ}", "peut-être"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Avec {ar|إِنَّ}, le nom qui suit passe à l'accusatif ({ar|زَيْدًا}), mais la phrase reste nominale. Le livre range d'ailleurs ces particules parmi les débuts d'une phrase nominale : c'est le troisième début possible, après le nom explicite et le nom reconstitué (tu vas le voir)."
+        }
+      ]
+    },
+    { "id": "medine-t3.l10.grammar-3#8", "type": "present", "item": "w:mushabbah" },
+    { "id": "medine-t3.l10.grammar-3#9", "type": "present", "item": "w:harf-mushabbah" },
+    {
+      "id": "medine-t3.l10.grammar-3#10",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:harf-mushabbah",
+      "distractors": ["w:afal-muqaraba", "w:ism-sarih"],
+      "explain": "{ar|الْحَرْفُ الْمُشَبَّهُ بِالْفِعْلِ} : la particule « assimilée au verbe », c'est-à-dire {ar|إِنَّ} et ses sœurs."
+    },
+    {
+      "id": "medine-t3.l10.grammar-3#11",
+      "type": "fill_gap",
+      "sentence": "{0} اللَّهَ غَفُورٌ رَحِيمٌ.",
+      "fr": "Certes, Allah est très pardonneur, très miséricordieux.",
+      "gaps": [ { "answers": ["إِنَّ"] } ],
+      "options": ["إِنَّ", "كَانَ", "شَرَعَ"],
+      "explain": "Le nom {ar|اللَّهَ} est à l'accusatif : il suit une particule comme {ar|إِنَّ}. {ar|كَانَ} et {ar|شَرَعَ} sont des verbes ; ils garderaient le nom au nominatif."
+    },
+    {
+      "id": "medine-t3.l10.grammar-3#12",
+      "type": "spot",
+      "instruction": "Touche le mot qui décide si la phrase est nominale ou verbale.",
+      "words": ["هَلْ", "زَيْدٌ", "فِي", "الْفَصْلِ؟"],
+      "answers": [1],
+      "fr": "Zayd est-il dans la classe ?",
+      "explain": "{ar|هَلْ} est une particule : elle ne change pas la sorte de la phrase. C'est {ar|زَيْدٌ}, un nom, qui décide : la phrase est nominale."
+    },
+    {
+      "id": "medine-t3.l10.grammar-3#13",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|إِنَّ اللَّهَ غَفُورٌ} est-elle une phrase nominale ?" },
+      "choices": [
+        {
+          "fr": "Parce qu'une particule devant un nom ne change pas la sorte de la phrase : après {ar|إِنَّ} vient un nom"
+        },
+        { "fr": "Parce qu'elle commence par un verbe" },
+        { "fr": "Parce que {ar|إِنَّ} est un verbe incomplet" }
+      ],
+      "answer": 0,
+      "explain": "{ar|إِنَّ} est une particule, pas un verbe. Après elle vient un nom : la phrase est nominale."
+    },
+    {
+      "id": "medine-t3.l10.grammar-3#14",
+      "type": "typing",
+      "ask": "audio",
+      "fr": "Certes, Zayd est dans la maison.",
+      "answers": ["إِنَّ زَيْدًا فِي الْبَيْتِ."],
+      "explain": "{ar|إِنَّ} met {ar|زَيْدًا} à l'accusatif ; {ar|فِي الْبَيْتِ} est le prédicat."
+    }
+  ]
+}

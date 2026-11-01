@@ -1,0 +1,168 @@
+{
+  "id": "medine-t3.l10.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t3.l10.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Quel verbe faut-il mettre devant {ar|زَيْدٌ يَكْتُبُ} pour dire « Zayd a commencé à écrire » ?" },
+      "choices": [ { "ar": "شَرَعَ" }, { "ar": "كَادَ" }, { "ar": "لَيْسَ" } ],
+      "answer": 0,
+      "explain": "{ar|شَرَعَ} dit que l'action commence. {ar|كَادَ} dirait « a failli » et {ar|لَيْسَ} nierait la phrase."
+    },
+    {
+      "id": "medine-t3.l10.quiz#2",
+      "type": "true_false",
+      "statement": { "fr": "Le verbe qui suit un verbe de commencement est au passé." },
+      "answer": false,
+      "explain": "Non : le verbe de commencement est au passé, mais le verbe qui le suit (son prédicat) est au présent."
+    },
+    {
+      "id": "medine-t3.l10.quiz#3",
+      "type": "sort",
+      "categories": [ { "fr": "l'action a commencé" }, { "fr": "l'action a failli avoir lieu" } ],
+      "cards": [
+        { "ar": "جَعَلَ الْوَلَدُ يَبْكِي", "category": 0 },
+        { "ar": "كَادَ الْوَلَدُ يَبْكِي", "category": 1 },
+        { "ar": "طَفِقَ الطَّالِبُ يَكْتُبُ", "category": 0 },
+        { "ar": "كَادَ الطَّالِبُ يَنْجَحُ", "category": 1 },
+        { "ar": "أَخَذَ الْمُدَرِّسُ يَشْرَحُ", "category": 0 }
+      ],
+      "instruction": "Il a commencé ou il a failli ?",
+      "explain": "{ar|جَعَلَ}, {ar|طَفِقَ} et {ar|أَخَذَ} disent que l'action a commencé ; {ar|كَادَ} dit qu'elle a failli avoir lieu."
+    },
+    {
+      "id": "medine-t3.l10.quiz#4",
+      "type": "fill_gap",
+      "sentence": "جَعَلَ الطُّلَّابُ {0} فِي الْفَصْلِ.",
+      "fr": "Les étudiants se sont mis à parler dans la classe.",
+      "gaps": [ { "answers": ["يَتَكَلَّمُونَ"] } ],
+      "options": ["يَتَكَلَّمُونَ", "يَتَكَلَّمُ", "تَكَلَّمُوا"],
+      "explain": "Le prédicat est au présent et s'accorde avec le sujet pluriel : {ar|يَتَكَلَّمُونَ}."
+    },
+    {
+      "id": "medine-t3.l10.quiz#5",
+      "type": "spot",
+      "instruction": "Touche le nom de {ar|شَرَعَ}.",
+      "words": ["شَرَعَ", "الْمُدَرِّسُ", "يَكْتُبُ"],
+      "answers": [1],
+      "fr": "L'enseignant a commencé à écrire.",
+      "explain": "{ar|الْمُدَرِّسُ} est {ar|اِسْمُ شَرَعَ} : il est au nominatif. {ar|يَكْتُبُ} est son prédicat."
+    },
+    {
+      "id": "medine-t3.l10.quiz#6",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|أَخَذَ الْوَلَدُ يَبْكِي}, quelle est l'analyse de {ar|يَبْكِي} ?" },
+      "choices": [
+        { "ar": "جُمْلَةٌ فِعْلِيَّةٌ فِي مَحَلِّ نَصْبٍ خَبَرُ أَخَذَ" },
+        { "ar": "فَاعِلٌ مَرْفُوعٌ" },
+        { "ar": "مَفْعُولٌ بِهِ مَنْصُوبٌ" }
+      ],
+      "answer": 0,
+      "explain": "Après un verbe de commencement, le verbe au présent est le prédicat : une phrase verbale en position d'accusatif."
+    },
+    {
+      "id": "medine-t3.l10.quiz#7",
+      "type": "sort",
+      "categories": [ { "fr": "phrase nominale" }, { "fr": "phrase verbale" } ],
+      "cards": [
+        { "ar": "هَلْ زَيْدٌ فِي الْفَصْلِ؟", "category": 0 },
+        { "ar": "أَنْتَ مُجْتَهِدٌ", "category": 0 },
+        { "ar": "لَمْ يَحْضُرِ الْمُدَرِّسُ", "category": 1 },
+        { "ar": "إِنَّ الْمُدَرِّسَ مَرِيضٌ", "category": 0 },
+        { "ar": "وَكَانَ الْجَوُّ بَارِدًا", "category": 1 },
+        { "ar": "دَخَلَ الْمُرَاقِبُ", "category": 1 }
+      ],
+      "instruction": "Phrase nominale ou phrase verbale ?",
+      "explain": "Une particule devant ({ar|هَلْ}, {ar|لَمْ}, {ar|وَ}) ne change pas la sorte de la phrase : un nom ou {ar|إِنَّ} : nominale ; un verbe : verbale."
+    },
+    {
+      "id": "medine-t3.l10.quiz#8",
+      "type": "spot",
+      "instruction": "Touche le mot qui décide si la phrase est nominale ou verbale.",
+      "words": ["هَلْ", "ذَهَبَ", "زَيْدٌ", "إِلَى", "الْمَكْتَبَةِ؟"],
+      "answers": [1],
+      "fr": "Zayd est-il allé à la bibliothèque ?",
+      "explain": "{ar|هَلْ} est une particule : elle ne change pas la sorte de la phrase. Le verbe {ar|ذَهَبَ} décide : la phrase est verbale."
+    },
+    {
+      "id": "medine-t3.l10.quiz#9",
+      "type": "sort",
+      "categories": [ { "fr": "phrase nominale" }, { "fr": "verbe complet" }, { "fr": "verbe incomplet" } ],
+      "cards": [
+        { "ar": "الرَّأْيُ رَأْيُكَ", "category": 0 },
+        { "ar": "سَئِمَ الطُّلَّابُ الِانْتِظَارَ", "category": 1 },
+        { "ar": "لَيْسَ الْوَقْتُ مُنَاسِبًا", "category": 2 },
+        { "ar": "أَنْ تَصُومُوا خَيْرٌ لَكُمْ", "category": 0 },
+        { "ar": "رَنَّ الْجَرَسُ", "category": 1 },
+        { "ar": "طَفِقُوا يَتَحَرَّكُونَ", "category": 2 }
+      ],
+      "instruction": "Nominale, verbe complet ou verbe incomplet ?",
+      "explain": "Un verbe qui se suffit avec son sujet est complet ; {ar|لَيْسَ} et les verbes de commencement attendent un prédicat."
+    },
+    {
+      "id": "medine-t3.l10.quiz#10",
+      "type": "question",
+      "prompt": { "fr": "Quel nom d'action équivaut à {ar|أَنْ تَذْهَبُوا} ?" },
+      "choices": [ { "ar": "ذَهَابُكُمْ" }, { "ar": "ذَهَابُنَا" }, { "ar": "ذَاهِبُونَ" } ],
+      "answer": 0,
+      "explain": "Le sujet « vous » devient le pronom collé {ar|كُمْ} : {ar|ذَهَابُكُمْ}."
+    },
+    {
+      "id": "medine-t3.l10.quiz#11",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la différence entre un verbe complet et un verbe incomplet ?" },
+      "choices": [
+        { "fr": "Le complet se suffit avec son sujet ; l'incomplet attend un prédicat" },
+        { "fr": "Le complet est au passé ; l'incomplet est au présent" },
+        { "fr": "Le complet prend un complément d'objet ; l'incomplet n'en prend jamais" }
+      ],
+      "answer": 0,
+      "explain": "{ar|طَلَعَتِ الشَّمْسُ} est une phrase entière ; {ar|كَانَ الْجَوُّ} attend {ar|بَارِدًا}."
+    },
+    {
+      "id": "medine-t3.l10.quiz#12",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:sa-ima", "w:abitha", "w:fajaa", "w:fawda", "w:munasib"]
+    },
+    {
+      "id": "medine-t3.l10.quiz#13",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|طَفِقُوا يَتَحَرَّكُونَ} ?" },
+      "choices": [ { "fr": "Ils se sont mis à bouger" }, { "fr": "Ils ont failli bouger" }, { "fr": "Ils ne bougent pas" } ],
+      "answer": 0,
+      "explain": "{ar|طَفِقُوا} + un verbe au présent : l'action commence."
+    },
+    {
+      "id": "medine-t3.l10.quiz#14",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|أَنْ تَصُومُوا خَيْرٌ لَكُمْ}, quel est le début de la phrase ?" },
+      "choices": [
+        { "fr": "un nom d'action reconstitué" },
+        { "fr": "un verbe incomplet" },
+        { "fr": "une particule assimilée au verbe" }
+      ],
+      "answer": 0,
+      "explain": "{ar|أَنْ تَصُومُوا} équivaut à {ar|صِيَامُكُمْ} : un nom. La phrase est nominale."
+    },
+    {
+      "id": "medine-t3.l10.quiz#15",
+      "type": "order",
+      "fr": "Les étudiants se sont mis à s'amuser.",
+      "answers": [["طَفِقَ", "الطُّلَّابُ", "يَعْبَثُونَ"]],
+      "punctuation": ".",
+      "explain": "Le verbe de commencement reste au singulier devant le nom ; le prédicat s'accorde : {ar|يَعْبَثُونَ}."
+    },
+    {
+      "id": "medine-t3.l10.quiz#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les étudiants se sont lassés d'attendre.",
+      "answers": ["سَئِمَ الطُّلَّابُ الِانْتِظَارَ."],
+      "explain": "{ar|سَئِمَ الِانْتِظَارَ} : « il s'est lassé d'attendre »."
+    }
+  ]
+}

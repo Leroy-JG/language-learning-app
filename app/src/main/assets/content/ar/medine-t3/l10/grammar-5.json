@@ -1,0 +1,162 @@
+{
+  "id": "medine-t3.l10.grammar-5",
+  "type": "grammar",
+  "title": "Un verbe au début de la phrase",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l10.grammar-5#1",
+      "type": "tip",
+      "title": "Un verbe au début : complet ou incomplet",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La phrase **verbale** est celle dont le début est un verbe. Le professeur distingue deux sortes de verbes :"
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "Exemple", "Sens"],
+          "rows": [
+            ["complet ({ar|تَامٌّ})", "{ar|طَلَعَتِ الشَّمْسُ}", "Le soleil s'est levé"],
+            ["incomplet ({ar|نَاقِصٌ})", "{ar|كَانَ الْجَوُّ بَارِدًا}", "Le temps était froid"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Les verbes incomplets sont {ar|كَانَ وَأَخَوَاتُهَا}, dit le professeur ; tu as vu qu'ils comptent aussi les verbes de commencement."
+        }
+      ]
+    },
+    { "id": "medine-t3.l10.grammar-5#2", "type": "present", "item": "w:fil-tamm" },
+    {
+      "id": "medine-t3.l10.grammar-5#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:fil-tamm",
+      "distractors": ["w:naqis-3", "w:jumla-filiyya"],
+      "explain": "{ar|الْفِعْلُ التَّامُّ} : le verbe complet, qui se suffit avec celui qui fait l'action. {ar|الْفِعْلُ النَّاقِصُ} est l'incomplet."
+    },
+    {
+      "id": "medine-t3.l10.grammar-5#4",
+      "type": "tip",
+      "title": "Le test du verbe complet",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un verbe **complet** donne une phrase entière avec son seul sujet : {ar|طَلَعَتِ الشَّمْسُ}. Il n'y a rien à ajouter."
+        },
+        {
+          "type": "paragraph",
+          "text": "Un verbe **incomplet** laisse la phrase en suspens : {ar|كَانَ الْجَوُّ}… Il faut le prédicat : {ar|بَارِدًا}."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Pour un verbe complet, le nom qui suit est le **sujet** ({ar|فَاعِلٌ}), au nominatif. Pour un verbe incomplet, c'est le **nom du verbe** ({ar|اِسْمُ كَانَ}…), au nominatif aussi, mais le prédicat est à l'accusatif."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l10.grammar-5#5",
+      "type": "sort",
+      "categories": [ { "fr": "verbe complet" }, { "fr": "verbe incomplet" } ],
+      "cards": [
+        { "ar": "كَتَبَ زَيْدٌ الدَّرْسَ", "category": 0 },
+        { "ar": "كَانَ الْجَوُّ بَارِدًا", "category": 1 },
+        { "ar": "طَلَعَتِ الشَّمْسُ", "category": 0 },
+        { "ar": "لَيْسَ زَيْدٌ قَائِمًا", "category": 1 },
+        { "ar": "شَرَعَ زَيْدٌ يَكْتُبُ", "category": 1 },
+        { "ar": "رَنَّ الْجَرَسُ", "category": 0 },
+        { "ar": "وَكَانَ اللَّهُ غَفُورًا رَحِيمًا", "category": 1 },
+        { "ar": "خَرَجَ الْمُدِيرُ مِنَ الْمَسْجِدِ", "category": 0 }
+      ],
+      "instruction": "Verbe complet ou verbe incomplet ?",
+      "explain": "{ar|كَانَ}, {ar|لَيْسَ} et les verbes de commencement ont besoin d'un prédicat : ils sont incomplets. {ar|كَتَبَ}, {ar|طَلَعَ}, {ar|رَنَّ} et {ar|خَرَجَ} se suffisent."
+    },
+    {
+      "id": "medine-t3.l10.grammar-5#6",
+      "type": "spot",
+      "instruction": "Touche le prédicat du verbe incomplet.",
+      "words": ["كَانَ", "الْجَوُّ", "بَارِدًا."],
+      "answers": [2],
+      "fr": "Le temps était froid.",
+      "explain": "{ar|بَارِدًا} est le prédicat de {ar|كَانَ}, à l'accusatif."
+    },
+    {
+      "id": "medine-t3.l10.grammar-5#7",
+      "type": "tip",
+      "title": "Le résumé du professeur",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Phrase", "Début", "Exemple"],
+          "rows": [
+            ["nominale", "un nom explicite", "{ar|اللَّهُ غَفُورٌ}"],
+            ["nominale", "un nom reconstitué", "{ar|أَنْ تَصُومُوا خَيْرٌ لَكُمْ}"],
+            ["nominale", "une particule assimilée au verbe", "{ar|إِنَّ اللَّهَ غَفُورٌ رَحِيمٌ}"],
+            ["verbale", "un verbe complet", "{ar|طَلَعَتِ الشَّمْسُ}"],
+            ["verbale", "un verbe incomplet", "{ar|كَانَ الْجَوُّ بَارِدًا}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Une particule comme {ar|وَ} devant le verbe ne change rien : {ar|وَكَانَ اللَّهُ غَفُورًا رَحِيمًا} est verbale."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l10.grammar-5#8",
+      "type": "sort",
+      "categories": [ { "fr": "phrase nominale" }, { "fr": "verbe complet" }, { "fr": "verbe incomplet" } ],
+      "cards": [
+        { "ar": "اللَّهُ غَفُورٌ", "category": 0 },
+        { "ar": "طَلَعَتِ الشَّمْسُ", "category": 1 },
+        { "ar": "كَانَ الْجَوُّ بَارِدًا", "category": 2 },
+        { "ar": "إِنَّ اللَّهَ غَفُورٌ رَحِيمٌ", "category": 0 },
+        { "ar": "رَنَّ الْجَرَسُ", "category": 1 },
+        { "ar": "لَيْسَ زَيْدٌ قَائِمًا", "category": 2 }
+      ],
+      "instruction": "Nominale, verbe complet ou verbe incomplet ?",
+      "explain": "Un nom ou une particule comme {ar|إِنَّ} au début : nominale. Un verbe : verbale ; complet s'il se suffit, incomplet s'il attend un prédicat."
+    },
+    {
+      "id": "medine-t3.l10.grammar-5#9",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|كَانَ الْجَوُّ بَارِدًا}, quelle est l'analyse de {ar|كَانَ} ?" },
+      "choices": [
+        { "ar": "فِعْلٌ مَاضٍ نَاقِصٌ" },
+        { "ar": "فِعْلٌ مَاضٍ تَامٌّ" },
+        { "ar": "حَرْفٌ مُشَبَّهٌ بِالْفِعْلِ" }
+      ],
+      "answer": 0,
+      "explain": "{ar|كَانَ} est un verbe au passé, incomplet : il attend son prédicat {ar|بَارِدًا}."
+    },
+    {
+      "id": "medine-t3.l10.grammar-5#10",
+      "type": "fill_gap",
+      "sentence": "{0} الْجَوُّ بَارِدًا.",
+      "fr": "Le temps était froid.",
+      "gaps": [ { "answers": ["كَانَ"] } ],
+      "options": ["كَانَ", "لَيْسَ", "إِنَّ"],
+      "explain": "« Était » : {ar|كَانَ}. {ar|لَيْسَ} voudrait dire « n'est pas » ; {ar|إِنَّ} demanderait {ar|الْجَوَّ} à l'accusatif."
+    },
+    {
+      "id": "medine-t3.l10.grammar-5#11",
+      "type": "order",
+      "fr": "Le temps était froid.",
+      "answers": [["كَانَ", "الْجَوُّ", "بَارِدًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe incomplet, puis son nom (au nominatif), puis le prédicat (à l'accusatif)."
+    },
+    {
+      "id": "medine-t3.l10.grammar-5#12",
+      "type": "typing",
+      "ask": "audio",
+      "fr": "Le soleil s'est levé.",
+      "answers": ["طَلَعَتِ الشَّمْسُ."],
+      "explain": "{ar|طَلَعَتِ} est au féminin, comme {ar|الشَّمْسُ} ; la kasra s'ajoute au {ar|تْ} devant l'article."
+    }
+  ]
+}
