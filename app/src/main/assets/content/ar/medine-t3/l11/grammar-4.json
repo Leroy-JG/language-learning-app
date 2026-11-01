@@ -1,0 +1,130 @@
+{
+  "id": "medine-t3.l11.grammar-4",
+  "type": "grammar",
+  "title": "L'accord du prédicat",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t3.l11.grammar-4#1",
+      "type": "tip",
+      "title": "Le prédicat s'accorde avec le sujet",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "En général, le prédicat s'accorde avec le sujet en **nombre** (singulier, duel, pluriel) et en **genre** (masculin, féminin). Le professeur appelle cet accord {ar|الْمُطَابَقَةُ}."
+        },
+        {
+          "type": "table",
+          "header": ["Sujet", "Prédicat", "Accord"],
+          "rows": [
+            ["{ar|الْمُدَرِّسُ}", "{ar|وَاقِفٌ}", "singulier masculin"],
+            ["{ar|الطُّلَّابُ}", "{ar|جَالِسُونَ}", "pluriel masculin"],
+            ["{ar|بَابَا الْفَصْلِ}", "{ar|مُغْلَقَانِ}", "duel masculin"],
+            ["{ar|نَافِذَتَاهُ}", "{ar|مَفْتُوحَتَانِ}", "duel féminin"]
+          ]
+        },
+        {
+          "type": "example",
+          "ar": "بَابَا الْفَصْلِ مُغْلَقَانِ، وَنَافِذَتَاهُ مَفْتُوحَتَانِ.",
+          "fr": "Les deux portes de la salle de classe sont fermées, et ses deux fenêtres sont ouvertes."
+        }
+      ]
+    },
+    { "id": "medine-t3.l11.grammar-4#2", "type": "present", "item": "w:mutabaqa" },
+    {
+      "id": "medine-t3.l11.grammar-4#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:mutabaqa",
+      "distractors": ["w:rabit", "w:rukn"],
+      "explain": "{ar|مُطَابَقَةٌ} : l'accord, la conformité. Le prédicat « se conforme » au sujet."
+    },
+    {
+      "id": "medine-t3.l11.grammar-4#4",
+      "type": "tip",
+      "title": "Masculin et féminin",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne une famille entière : le féminin du prédicat suit le féminin du sujet, et chaque prédicat reprend le nombre de son sujet."
+        },
+        {
+          "type": "example",
+          "ar": "حَامِدٌ مُهَنْدِسٌ، وَزَوْجَتُهُ طَبِيبَةٌ، وَابْنَاهُمَا تَاجِرَانِ، وَبِنْتَاهُمَا مُدَرِّسَتَانِ.",
+          "fr": "Ḥāmid est ingénieur, sa femme est médecin, leurs deux fils sont commerçants et leurs deux filles sont enseignantes."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Une exception que tu connais : en général, le pluriel de choses se met au féminin singulier. {ar|الْمَدَارِسُ كَثِيرَةٌ} : « les écoles sont nombreuses » ; l'adjectif est au singulier, pas au pluriel (le féminin pluriel est parfois admis, mais le singulier est le plus courant)."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "L'accord ne concerne que le prédicat mot seul. Quand le prédicat est une phrase ou une quasi-phrase, il ne s'accorde pas avec le sujet comme le fait un adjectif : {ar|الطُّلَّابُ فِي الْمَلْعَبِ} (la quasi-phrase ne change pas) ; un verbe, lui, s'accorde avec son propre sujet : {ar|الطُّلَّابُ يَلْعَبُونَ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l11.grammar-4#5",
+      "type": "fill_gap",
+      "sentence": "مَنَارَتَا الْمَسْجِدِ {0}.",
+      "fr": "Les deux minarets de la mosquée sont beaux.",
+      "gaps": [ { "answers": ["جَمِيلَتَانِ"] } ],
+      "options": ["جَمِيلَتَانِ", "جَمِيلٌ", "جَمِيلَةٌ"],
+      "explain": "{ar|مَنَارَتَا} est un duel féminin : le prédicat est au duel féminin, {ar|جَمِيلَتَانِ}."
+    },
+    {
+      "id": "medine-t3.l11.grammar-4#6",
+      "type": "fill_gap",
+      "sentence": "الطَّالِبَاتُ {0}.",
+      "fr": "Les étudiantes sont studieuses.",
+      "gaps": [ { "answers": ["مُجْتَهِدَاتٌ"] } ],
+      "options": ["مُجْتَهِدَاتٌ", "مُجْتَهِدُونَ", "مُجْتَهِدَةٌ"],
+      "explain": "{ar|الطَّالِبَاتُ} désigne des femmes, au pluriel : le prédicat est au pluriel féminin, {ar|مُجْتَهِدَاتٌ}."
+    },
+    {
+      "id": "medine-t3.l11.grammar-4#7",
+      "type": "sort",
+      "categories": [ { "fr": "singulier" }, { "fr": "duel" }, { "fr": "pluriel" } ],
+      "cards": [
+        { "ar": "مُغْلَقَانِ", "category": 1 },
+        { "ar": "جَالِسُونَ", "category": 2 },
+        { "ar": "وَاقِفٌ", "category": 0 },
+        { "ar": "مَفْتُوحَتَانِ", "category": 1 },
+        { "ar": "مُجْتَهِدُونَ", "category": 2 },
+        { "ar": "مَرِيضٌ", "category": 0 }
+      ],
+      "instruction": "Le prédicat est au singulier, au duel ou au pluriel ?",
+      "explain": "Le duel finit par {ar|◌َانِ} ; le pluriel masculin par {ar|◌ُونَ} ; le singulier par un tanwin."
+    },
+    {
+      "id": "medine-t3.l11.grammar-4#8",
+      "type": "question",
+      "prompt": {
+        "fr": "Dans {ar|حَامِدٌ مُهَنْدِسٌ، وَزَوْجَتُهُ طَبِيبَةٌ}, pourquoi {ar|طَبِيبَةٌ} porte-t-il un {ar|ة} ?"
+      },
+      "choices": [
+        { "fr": "Parce que le sujet {ar|زَوْجَتُهُ} est féminin" },
+        { "fr": "Parce que {ar|حَامِدٌ} est masculin" },
+        { "fr": "Parce que le prédicat est un mot seul" }
+      ],
+      "answer": 0,
+      "explain": "Le prédicat s'accorde avec son sujet : {ar|زَوْجَتُهُ} (« sa femme ») est féminin, donc {ar|طَبِيبَةٌ}."
+    },
+    {
+      "id": "medine-t3.l11.grammar-4#9",
+      "type": "order",
+      "fr": "Ses deux fenêtres sont ouvertes.",
+      "answers": [["نَافِذَتَاهُ", "مَفْتُوحَتَانِ"]],
+      "punctuation": "."
+    },
+    {
+      "id": "medine-t3.l11.grammar-4#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les deux filles sont enseignantes.",
+      "answers": ["الْبِنْتَانِ مُدَرِّسَتَانِ."]
+    }
+  ]
+}

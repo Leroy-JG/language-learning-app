@@ -1,0 +1,104 @@
+{
+  "id": "medine-t3.l11.practice-7",
+  "type": "grammar",
+  "title": "Le tableau du prédicat",
+  "icon": "puzzle",
+  "screens": [
+    { "id": "medine-t3.l11.practice-7#1", "type": "present", "item": "w:yusr" },
+    { "id": "medine-t3.l11.practice-7#2", "type": "present", "item": "w:niyya" },
+    { "id": "medine-t3.l11.practice-7#3", "type": "present", "item": "w:jabba" },
+    {
+      "id": "medine-t3.l11.practice-7#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:jabba",
+      "distractors": ["w:sa-ima", "w:abitha"],
+      "explain": "{ar|جَبَّ} : il a coupé net, il a fait disparaître. {ar|سَئِمَ} veut dire « il s'est lassé » et {ar|عَبِثَ} « il s'est amusé »."
+    },
+    { "id": "medine-t3.l11.practice-7#5", "type": "present", "item": "w:zill" },
+    { "id": "medine-t3.l11.practice-7#6", "type": "present", "item": "w:sayf" },
+    {
+      "id": "medine-t3.l11.practice-7#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:yusr", "w:niyya", "w:zill", "w:sayf", "w:jabba"]
+    },
+    {
+      "id": "medine-t3.l11.practice-7#8",
+      "type": "tip",
+      "title": "Le tableau des états du prédicat",
+      "blocks": [
+        { "type": "paragraph", "text": "Le professeur donne cinq phrases et la sorte de leur prédicat :" },
+        {
+          "type": "table",
+          "header": ["Phrase", "Prédicat", "Sorte"],
+          "rows": [
+            ["{ar|الدِّينُ يُسْرٌ}", "{ar|يُسْرٌ}", "un mot seul"],
+            ["{ar|الْمُدَرِّسُ عِنْدَ الْمُدِيرِ}", "{ar|عِنْدَ الْمُدِيرِ}", "une quasi-phrase (adverbe)"],
+            ["{ar|الطُّلَّابُ فِي الْمَلْعَبِ}", "{ar|فِي الْمَلْعَبِ}", "une quasi-phrase (préposition + nom)"],
+            ["{ar|النِّيَّةُ مَحَلُّهَا الْقَلْبُ}", "{ar|مَحَلُّهَا الْقَلْبُ}", "une phrase nominale"],
+            [
+              "{ar|الْإِسْلَامُ يَجُبُّ مَا كَانَ قَبْلَهُ}",
+              "{ar|يَجُبُّ مَا كَانَ قَبْلَهُ}",
+              "une phrase verbale"
+            ]
+          ]
+        },
+        {
+          "type": "example",
+          "ar": "الْجَنَّةُ تَحْتَ ظِلَالِ السُّيُوفِ.",
+          "fr": "Le Paradis est à l'ombre des épées. (Le prédicat {ar|تَحْتَ ظِلَالِ السُّيُوفِ} est une quasi-phrase : l'adverbe {ar|تَحْتَ} et son nom.)"
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l11.practice-7#9",
+      "type": "sort",
+      "categories": [ { "fr": "un mot seul" }, { "fr": "une phrase" }, { "fr": "une quasi-phrase" } ],
+      "cards": [
+        { "ar": "الدِّينُ يُسْرٌ", "category": 0 },
+        { "ar": "النِّيَّةُ مَحَلُّهَا الْقَلْبُ", "category": 1 },
+        { "ar": "الْإِسْلَامُ يَجُبُّ مَا كَانَ قَبْلَهُ", "category": 1 },
+        { "ar": "الْجَنَّةُ تَحْتَ ظِلَالِ السُّيُوفِ", "category": 2 },
+        { "ar": "الطُّلَّابُ فِي الْمَلْعَبِ", "category": 2 },
+        { "ar": "الْمُؤْمِنُ مِرْآةُ الْمُؤْمِنِ", "category": 0 }
+      ],
+      "instruction": "Quelle sorte de prédicat est-ce ?",
+      "explain": "{ar|مِرْآةُ الْمُؤْمِنِ} est une annexion, pas une phrase : un mot seul pour le professeur. {ar|مَحَلُّهَا الْقَلْبُ} et {ar|يَجُبُّ مَا كَانَ قَبْلَهُ} sont des phrases."
+    },
+    {
+      "id": "medine-t3.l11.practice-7#10",
+      "type": "spot",
+      "instruction": "Touche le lien (le pronom qui renvoie au sujet).",
+      "words": ["النِّيَّةُ", "مَحَلُّهَا", "الْقَلْبُ."],
+      "answers": [1],
+      "fr": "L'intention a son siège dans le cœur.",
+      "explain": "Le {ar|هَا} de {ar|مَحَلُّهَا} renvoie à {ar|النِّيَّةُ}, féminin."
+    },
+    {
+      "id": "medine-t3.l11.practice-7#11",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|النِّيَّةُ مَحَلُّهَا الْقَلْبُ}, quel est le prédicat de toute la phrase ?" },
+      "choices": [ { "ar": "مَحَلُّهَا الْقَلْبُ" }, { "ar": "الْقَلْبُ" }, { "ar": "النِّيَّةُ" } ],
+      "answer": 0,
+      "explain": "Le prédicat est la phrase nominale {ar|مَحَلُّهَا الْقَلْبُ} : son sujet est {ar|مَحَلُّهَا}, son prédicat {ar|الْقَلْبُ}."
+    },
+    {
+      "id": "medine-t3.l11.practice-7#12",
+      "type": "question",
+      "prompt": {
+        "fr": "Dans {ar|الْإِسْلَامُ يَجُبُّ مَا كَانَ قَبْلَهُ}, quelle sorte de phrase est le prédicat {ar|يَجُبُّ مَا كَانَ قَبْلَهُ} ?"
+      },
+      "choices": [ { "fr": "Une phrase verbale" }, { "fr": "Une phrase nominale" }, { "fr": "Une quasi-phrase" } ],
+      "answer": 0,
+      "explain": "Elle commence par le verbe {ar|يَجُبُّ} : c'est une phrase verbale, avec le « il » caché comme lien."
+    },
+    {
+      "id": "medine-t3.l11.practice-7#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'intention a son siège dans le cœur.",
+      "answers": ["النِّيَّةُ مَحَلُّهَا الْقَلْبُ.", "النِّيَّةُ مَحَلُّهَا فِي الْقَلْبِ."]
+    }
+  ]
+}

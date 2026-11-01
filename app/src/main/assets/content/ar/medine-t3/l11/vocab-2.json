@@ -1,0 +1,112 @@
+{
+  "id": "medine-t3.l11.vocab-2",
+  "type": "vocabulary",
+  "title": "Parler, s'achever, devancer, être permis",
+  "icon": "speech",
+  "screens": [
+    { "id": "medine-t3.l11.vocab-2#1", "type": "present", "item": "w:tahaddatha" },
+    { "id": "medine-t3.l11.vocab-2#2", "type": "present", "item": "w:tamma" },
+    {
+      "id": "medine-t3.l11.vocab-2#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:tahaddatha",
+      "distractors": ["w:sa-ima", "w:abitha"],
+      "explain": "{ar|تَحَدَّثَ} : il a discuté, il a parlé. {ar|سَئِمَ} veut dire « il s'est lassé » et {ar|عَبِثَ} « il s'est amusé »."
+    },
+    { "id": "medine-t3.l11.vocab-2#4", "type": "present", "item": "w:taqaddama" },
+    { "id": "medine-t3.l11.vocab-2#5", "type": "present", "item": "w:jaza-2" },
+    {
+      "id": "medine-t3.l11.vocab-2#6",
+      "type": "tip",
+      "title": "Quatre formes de chaque verbe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Comme au chapitre 10, le professeur donne pour chaque verbe le passé, le présent, l'impératif et le nom d'action."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action", "Sens"],
+          "rows": [
+            ["{ar|تَحَدَّثَ}", "{ar|يَتَحَدَّثُ}", "{ar|تَحَدَّثْ}", "{ar|تَحَدُّثٌ}", "discuter, parler"],
+            ["{ar|تَمَّ}", "{ar|يَتِمُّ}", "{ar|تِمَّ}", "{ar|تَمَامٌ}", "s'achever, être complet"],
+            ["{ar|تَقَدَّمَ عَلَى}", "{ar|يَتَقَدَّمُ}", "{ar|تَقَدَّمْ}", "{ar|تَقَدُّمٌ}", "devancer, précéder"],
+            ["{ar|جَازَ}", "{ar|يَجُوزُ}", "{ar|جُزْ}", "{ar|جَوَازٌ}", "être permis"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Les noms d'action sont écrits ici au nominatif ; le livre les écrit avec le tanwin à la fatha ({ar|تَحَدُّثًا})."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l11.vocab-2#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:tahaddatha", "w:tamma", "w:taqaddama", "w:jaza-2"]
+    },
+    {
+      "id": "medine-t3.l11.vocab-2#8",
+      "type": "sort",
+      "categories": [ { "fr": "passé" }, { "fr": "présent" } ],
+      "cards": [
+        { "ar": "تَحَدَّثَ", "category": 0 },
+        { "ar": "يَتَحَدَّثُ", "category": 1 },
+        { "ar": "تَمَّ", "category": 0 },
+        { "ar": "يَتِمُّ", "category": 1 },
+        { "ar": "جَازَ", "category": 0 },
+        { "ar": "يَجُوزُ", "category": 1 }
+      ],
+      "instruction": "Passé ou présent ?",
+      "explain": "Le présent commence par {ar|يَ}."
+    },
+    {
+      "id": "medine-t3.l11.vocab-2#9",
+      "type": "fill_gap",
+      "sentence": "{0} الْمُدَرِّسُ عَنِ الْقَمَرِ.",
+      "fr": "L'enseignant a parlé de la lune.",
+      "gaps": [ { "answers": ["تَحَدَّثَ"] } ],
+      "options": ["تَحَدَّثَ", "تَمَّ", "جَازَ"],
+      "explain": "{ar|تَحَدَّثَ عَنِ الْقَمَرِ} : « il a parlé de la lune »."
+    },
+    {
+      "id": "medine-t3.l11.vocab-2#10",
+      "type": "fill_gap",
+      "sentence": "{0} الدَّرْسُ.",
+      "fr": "Le cours s'est achevé.",
+      "gaps": [ { "answers": ["تَمَّ"] } ],
+      "options": ["تَمَّ", "تَقَدَّمَ", "تَحَدَّثَ"],
+      "explain": "{ar|تَمَّ الدَّرْسُ} : « le cours s'est achevé »."
+    },
+    {
+      "id": "medine-t3.l11.vocab-2#11",
+      "type": "order",
+      "fr": "Le sujet précède le prédicat.",
+      "answers": [
+        ["الْمُبْتَدَأُ", "يَتَقَدَّمُ", "عَلَى", "الْخَبَرِ"],
+        ["يَتَقَدَّمُ", "الْمُبْتَدَأُ", "عَلَى", "الْخَبَرِ"]
+      ],
+      "punctuation": ".",
+      "explain": "{ar|يَتَقَدَّمُ عَلَى} : « il précède »."
+    },
+    {
+      "id": "medine-t3.l11.vocab-2#12",
+      "type": "fill_gap",
+      "sentence": "{0} حَذْفُ الْمُبْتَدَأِ.",
+      "fr": "Il est permis de supprimer le sujet.",
+      "gaps": [ { "answers": ["يَجُوزُ"] } ],
+      "options": ["يَجُوزُ", "يَتِمُّ", "يَتَحَدَّثُ"],
+      "explain": "{ar|يَجُوزُ} : « il est permis »."
+    },
+    {
+      "id": "medine-t3.l11.vocab-2#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Il est permis de supprimer le sujet.",
+      "answers": ["يَجُوزُ حَذْفُ الْمُبْتَدَأِ."]
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "id": "medine-t3.l11.grammar-3",
+  "type": "grammar",
+  "title": "Quand le prédicat est une phrase",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l11.grammar-3#1",
+      "type": "tip",
+      "title": "Le lien avec le sujet",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand le prédicat est une **phrase**, elle doit se rattacher au sujet. En général, c'est un **pronom** qui le fait : il renvoie au sujet. Le professeur l'appelle le lien ({ar|الرَّابِطُ})."
+        },
+        {
+          "type": "table",
+          "header": ["Phrase", "Le sujet", "Le prédicat (une phrase)", "Le lien"],
+          "rows": [
+            [
+              "{ar|الزُّبَيْرُ أَخُوهُ مَرِيضٌ}",
+              "{ar|الزُّبَيْرُ}",
+              "{ar|أَخُوهُ مَرِيضٌ} (phrase nominale)",
+              "{ar|هُ} dans {ar|أَخُوهُ} (« son frère »)"
+            ],
+            [
+              "{ar|الْمُدِيرُ مَا اسْمُهُ؟}",
+              "{ar|الْمُدِيرُ}",
+              "{ar|مَا اسْمُهُ؟} (phrase nominale)",
+              "{ar|هُ} dans {ar|اسْمُهُ} (« son nom »)"
+            ],
+            [
+              "{ar|وَاللَّهُ خَلَقَكُمْ}",
+              "{ar|اللَّهُ}",
+              "{ar|خَلَقَكُمْ} (phrase verbale)",
+              "le « il » caché dans le verbe {ar|خَلَقَ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans les trois cas, le prédicat est une phrase entière, mais il tient la place d'un prédicat au nominatif : {ar|فِي مَحَلِّ رَفْعٍ} (« à la place d'un nominatif »)."
+        }
+      ]
+    },
+    { "id": "medine-t3.l11.grammar-3#2", "type": "present", "item": "w:rabit" },
+    {
+      "id": "medine-t3.l11.grammar-3#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:rabit",
+      "distractors": ["w:damir", "w:jumla"],
+      "explain": "{ar|رَابِطٌ} : un lien, ce qui relie. Ici, c'est le pronom qui relie la phrase prédicat au sujet."
+    },
+    {
+      "id": "medine-t3.l11.grammar-3#4",
+      "type": "tip",
+      "title": "Une phrase nominale ou verbale",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le prédicat-phrase peut être de deux sortes, selon son premier mot (chapitre 10) :"
+        },
+        {
+          "type": "table",
+          "header": ["Sorte de phrase", "Exemple", "Sens"],
+          "rows": [
+            [
+              "nominale (elle commence par un nom)",
+              "{ar|زَيْدٌ أَبُوهُ مُدَرِّسٌ}",
+              "Zayd, son père est enseignant"
+            ],
+            ["verbale (elle commence par un verbe)", "{ar|زَيْدٌ يَكْتُبُ}", "Zayd écrit"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Une phrase est nominale ou verbale selon **son propre** premier mot. {ar|زَيْدٌ يَكْتُبُ} est une phrase nominale (elle commence par {ar|زَيْدٌ}), mais son prédicat {ar|يَكْتُبُ} est une phrase verbale."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l11.grammar-3#5",
+      "type": "spot",
+      "instruction": "Touche le mot qui contient le lien (le pronom qui renvoie au sujet).",
+      "words": ["الزُّبَيْرُ", "أَخُوهُ", "مَرِيضٌ."],
+      "answers": [1],
+      "fr": "Zubayr, son frère est malade.",
+      "explain": "Le pronom collé {ar|هُ} de {ar|أَخُوهُ} renvoie à {ar|الزُّبَيْرُ} : c'est le lien."
+    },
+    {
+      "id": "medine-t3.l11.grammar-3#6",
+      "type": "fill_gap",
+      "sentence": "أَحْمَدُ {0} مُدَرِّسٌ.",
+      "fr": "Aḥmad, son frère est enseignant.",
+      "gaps": [ { "answers": ["أَخُوهُ"] } ],
+      "options": ["أَخُوهُ", "أَخُوكَ", "أَخِي"],
+      "explain": "Le prédicat est la phrase {ar|أَخُوهُ مُدَرِّسٌ}. Elle a besoin d'un pronom qui renvoie à {ar|أَحْمَدُ} : {ar|هُ} (« son »)."
+    },
+    {
+      "id": "medine-t3.l11.grammar-3#7",
+      "type": "fill_gap",
+      "sentence": "الْكُتُبُ الْأَجْنَبِيَّةُ {0} قَلِيلٌ.",
+      "fr": "Les livres étrangers, leur prix est bas.",
+      "gaps": [ { "answers": ["ثَمَنُهَا"] } ],
+      "options": ["ثَمَنُهَا", "ثَمَنُهُ", "ثَمَنُهُمْ"],
+      "explain": "En général, le pluriel de choses se reprend par {ar|هَا} (féminin singulier, tome 1). {ar|ثَمَنُهَا} = « leur prix »."
+    },
+    {
+      "id": "medine-t3.l11.grammar-3#8",
+      "type": "order",
+      "fr": "Le nouvel étudiant, son nom est Munīr.",
+      "answers": [["الطَّالِبُ", "الْجَدِيدُ", "اسْمُهُ", "مُنِيرٌ"]],
+      "punctuation": ".",
+      "explain": "Le sujet est {ar|الطَّالِبُ الْجَدِيدُ}. Le prédicat est la phrase nominale {ar|اسْمُهُ مُنِيرٌ}, avec le lien {ar|هُ}."
+    },
+    {
+      "id": "medine-t3.l11.grammar-3#9",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|وَاللَّهُ خَلَقَكُمْ}, où est le lien qui renvoie à {ar|اللَّهُ} ?" },
+      "choices": [
+        { "fr": "Le « il » caché dans le verbe {ar|خَلَقَ}" },
+        { "fr": "Le pronom collé {ar|كُمْ}" },
+        { "fr": "Il n'y a pas de lien" }
+      ],
+      "answer": 0,
+      "explain": "Le verbe {ar|خَلَقَ} contient « il » : c'est Allah. {ar|كُمْ} veut dire « vous » : c'est le complément du verbe, pas le lien."
+    },
+    {
+      "id": "medine-t3.l11.grammar-3#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd, son frère est malade.",
+      "answers": ["زَيْدٌ أَخُوهُ مَرِيضٌ."]
+    }
+  ]
+}

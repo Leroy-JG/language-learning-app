@@ -1,0 +1,107 @@
+{
+  "id": "medine-t3.l11.grammar-8",
+  "type": "grammar",
+  "title": "Le sujet qu'on ne dit pas",
+  "icon": "speech",
+  "screens": [
+    {
+      "id": "medine-t3.l11.grammar-8#1",
+      "type": "tip",
+      "title": "On peut supprimer le sujet",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur dit qu'on peut **supprimer le sujet quand il est connu**, c'est-à-dire quand on le comprend sans le dire. C'est fréquent quand on répond à une question."
+        },
+        {
+          "type": "compare",
+          "title": "Répondre à {ar|مَا اسْمُكَ؟}",
+          "rows": [
+            {
+              "from": { "ar": "اسْمِي حَامِدٌ", "fr": "Mon nom est Ḥāmid" },
+              "to": { "ar": "حَامِدٌ", "fr": "Ḥāmid (le sujet {ar|اسْمِي} est sous-entendu)" },
+              "label": "on ne dit que le prédicat"
+            }
+          ]
+        }
+      ]
+    },
+    { "id": "medine-t3.l11.grammar-8#2", "type": "present", "item": "w:hadhf" },
+    {
+      "id": "medine-t3.l11.grammar-8#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:hadhf",
+      "distractors": ["w:tartib", "w:rabit"],
+      "explain": "{ar|حَذْفٌ} : la suppression, le fait de ne pas dire un mot."
+    },
+    {
+      "id": "medine-t3.l11.grammar-8#4",
+      "type": "tip",
+      "title": "Le sujet sous-entendu",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Question", "Réponse", "Phrase complète"],
+          "rows": [
+            ["{ar|مَا اسْمُكَ؟}", "{ar|حَامِدٌ}", "{ar|اسْمِي حَامِدٌ}"],
+            ["{ar|مَنْ أَنْتَ؟}", "{ar|طَالِبٌ}", "{ar|أَنَا طَالِبٌ}"],
+            ["{ar|مَنْ هٰذَا؟}", "{ar|طَالِبٌ جَدِيدٌ}", "{ar|هٰذَا طَالِبٌ جَدِيدٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans la réponse, on ne dit que le prédicat : le sujet est « sous-entendu ». C'est permis, pas obligatoire."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l11.grammar-8#5",
+      "type": "question",
+      "prompt": { "fr": "Que manque-t-il dans la réponse {ar|حَامِدٌ} à la question {ar|مَا اسْمُكَ؟} ?" },
+      "choices": [ { "fr": "Le sujet, {ar|اسْمِي}, qu'on sous-entend" }, { "fr": "Le prédicat" }, { "fr": "Un verbe" } ],
+      "answer": 0,
+      "explain": "La réponse complète est {ar|اسْمِي حَامِدٌ}. Dans {ar|حَامِدٌ}, seul le prédicat est dit."
+    },
+    {
+      "id": "medine-t3.l11.grammar-8#6",
+      "type": "sort",
+      "categories": [ { "fr": "phrase complète" }, { "fr": "sujet sous-entendu" } ],
+      "cards": [
+        { "ar": "اسْمِي حَامِدٌ", "category": 0 },
+        { "ar": "حَامِدٌ", "category": 1 },
+        { "ar": "أَنَا طَالِبٌ", "category": 0 },
+        { "ar": "طَالِبٌ", "category": 1 },
+        { "ar": "هٰذَا طَالِبٌ جَدِيدٌ", "category": 0 },
+        { "ar": "طَالِبٌ جَدِيدٌ", "category": 1 }
+      ],
+      "instruction": "Phrase complète ou réponse courte (sujet sous-entendu) ?",
+      "explain": "Dans les réponses courtes, le sujet ({ar|اسْمِي}, {ar|أَنَا}, {ar|هٰذَا}) n'est pas dit."
+    },
+    {
+      "id": "medine-t3.l11.grammar-8#7",
+      "type": "true_false",
+      "statement": { "fr": "Quand on supprime le sujet, il faut aussi supprimer le prédicat." },
+      "answer": false,
+      "explain": "C'est l'inverse : on garde le prédicat, qui porte l'information, et on supprime le sujet qu'on connaît déjà."
+    },
+    {
+      "id": "medine-t3.l11.grammar-8#8",
+      "type": "order",
+      "fr": "Mon nom est Ḥāmid.",
+      "answers": [["اسْمِي", "حَامِدٌ"]],
+      "punctuation": "."
+    },
+    {
+      "id": "medine-t3.l11.grammar-8#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا اسْمُكَ؟",
+      "answers": ["حَامِدٌ.", "اسْمِي حَامِدٌ."],
+      "fr": "Mon nom est Ḥāmid.",
+      "instruction": "Réponds que ton nom est Ḥāmid (une réponse courte ou complète est acceptée).",
+      "explain": "{ar|حَامِدٌ} suffit : le sujet {ar|اسْمِي} est sous-entendu."
+    }
+  ]
+}

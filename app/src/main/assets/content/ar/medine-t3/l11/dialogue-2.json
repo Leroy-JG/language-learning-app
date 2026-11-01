@@ -1,0 +1,173 @@
+{
+  "id": "medine-t3.l11.dialogue-2",
+  "type": "dialogue",
+  "title": "Un nouvel étudiant",
+  "icon": "school",
+  "screens": [
+    {
+      "id": "medine-t3.l11.dialogue-2#1",
+      "type": "dialogue",
+      "title": "Un nouvel étudiant",
+      "intro": "Le surveillant amène un nouvel étudiant. L'enseignant fait sa connaissance.",
+      "speakers": {
+        "M": { "name": "L'enseignant", "voice": "m1" },
+        "S": { "name": "Le surveillant", "voice": "m2" },
+        "U": { "name": "Le nouvel étudiant", "voice": "m2" },
+        "N": { "name": "La scène", "voice": "f1" }
+      },
+      "lines": [
+        {
+          "speaker": "N",
+          "ar": "يَدْخُلُ الْمُرَاقِبُ وَمَعَهُ طَالِبٌ جَدِيدٌ، وَيُسَلِّمَانِ.",
+          "fr": "Le surveillant entre avec un nouvel étudiant, et ils saluent."
+        },
+        { "speaker": "S", "ar": "هٰذَا طَالِبٌ جَدِيدٌ.", "fr": "Voici un nouvel étudiant." },
+        { "speaker": "M", "ar": "أَهْلًا وَسَهْلًا. كَيْفَ حَالُكَ؟", "fr": "Bienvenue. Comment vas-tu ?" },
+        { "speaker": "U", "ar": "بِخَيْرٍ وَالْحَمْدُ لِلَّهِ.", "fr": "Bien, louange à Allah." },
+        { "speaker": "M", "ar": "مَا اسْمُكَ؟", "fr": "Quel est ton nom ?" },
+        { "speaker": "U", "ar": "مُنِيرٌ.", "fr": "Munīr." },
+        { "speaker": "M", "ar": "أَأَلْمَانِيٌّ أَنْتَ؟", "fr": "Es-tu allemand ?" },
+        { "speaker": "U", "ar": "لَا. بِرِيطَانِيٌّ.", "fr": "Non. Britannique." },
+        {
+          "speaker": "M",
+          "ar": "أَيْنَ دَرَسْتَ اللُّغَةَ الْعَرَبِيَّةَ يَا مُنِيرُ؟",
+          "fr": "Où as-tu étudié la langue arabe, Munīr ?"
+        },
+        {
+          "speaker": "U",
+          "ar": "دَرَسْتُهَا فِي مَدْرَسَةٍ إِسْلَامِيَّةٍ.",
+          "fr": "Je l'ai étudiée dans une école islamique."
+        },
+        {
+          "speaker": "M",
+          "ar": "أَفِي بِرِيطَانِيَا مَدَارِسُ إِسْلَامِيَّةٌ؟",
+          "fr": "Y a-t-il des écoles islamiques en Grande-Bretagne ?"
+        },
+        { "speaker": "U", "ar": "نَعَمْ.", "fr": "Oui." },
+        { "speaker": "M", "ar": "كَمْ مَدْرَسَةً هُنَاكَ؟", "fr": "Combien d'écoles y a-t-il là-bas ?" },
+        {
+          "speaker": "U",
+          "ar": "لَا أَدْرِي بِالضَّبْطِ. الْمَدَارِسُ كَثِيرَةٌ.",
+          "fr": "Je ne sais pas exactement. Les écoles sont nombreuses."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l11.dialogue-2#2",
+      "type": "tip",
+      "title": "Des petites formes à repérer",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Dans le texte", "À savoir"],
+          "rows": [
+            [
+              "{ar|مَا اسْمُكَ؟} ; {ar|كَيْفَ حَالُكَ؟}",
+              "le prédicat est un nom d'interrogation ({ar|مَا}, {ar|كَيْفَ}) : il passe devant le sujet"
+            ],
+            [
+              "{ar|مُنِيرٌ} ; {ar|بِرِيطَانِيٌّ} ; {ar|بِخَيْرٍ}",
+              "le sujet est sous-entendu : {ar|اسْمِي} {ar|مُنِيرٌ}, {ar|أَنَا} {ar|بِرِيطَانِيٌّ}, {ar|أَنَا} {ar|بِخَيْرٍ}"
+            ],
+            [
+              "{ar|أَأَلْمَانِيٌّ أَنْتَ؟}",
+              "{ar|أَ} (« est-ce que ») + le prédicat {ar|أَلْمَانِيٌّ} + le sujet {ar|أَنْتَ} : le prédicat passe devant"
+            ],
+            [
+              "{ar|أَفِي بِرِيطَانِيَا مَدَارِسُ إِسْلَامِيَّةٌ؟}",
+              "le prédicat {ar|فِي بِرِيطَانِيَا} vient d'abord ; le sujet, {ar|مَدَارِسُ}, est indéfini"
+            ],
+            [
+              "{ar|كَمْ مَدْرَسَةً هُنَاكَ؟}",
+              "le sujet est le nom d'interrogation {ar|كَمْ} ; le prédicat est l'adverbe {ar|هُنَاكَ}"
+            ],
+            [
+              "{ar|الْمَدَارِسُ كَثِيرَةٌ}",
+              "en général, le pluriel de choses est suivi d'un adjectif au féminin singulier"
+            ],
+            ["{ar|دَرَسْتُهَا}", "{ar|دَرَسَ} + {ar|تُ} (« j'ai ») + {ar|هَا} (« la ») : « je l'ai étudiée »"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l11.dialogue-2#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la nationalité de Munīr ?" },
+      "choices": [ { "fr": "Britannique" }, { "fr": "Allemand" }, { "fr": "Français" } ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t3.l11.dialogue-2#1" },
+      "explain": "{ar|أَأَلْمَانِيٌّ أَنْتَ؟} (« es-tu allemand ? ») — {ar|لَا. بِرِيطَانِيٌّ.}"
+    },
+    {
+      "id": "medine-t3.l11.dialogue-2#4",
+      "type": "true_false",
+      "statement": { "fr": "Munīr a étudié l'arabe dans une école islamique." },
+      "answer": true,
+      "context": { "dialogue": "medine-t3.l11.dialogue-2#1" },
+      "explain": "{ar|دَرَسْتُهَا فِي مَدْرَسَةٍ إِسْلَامِيَّةٍ} : « je l'ai étudiée dans une école islamique »."
+    },
+    {
+      "id": "medine-t3.l11.dialogue-2#5",
+      "type": "spot",
+      "instruction": "Touche le sujet (le nom d'interrogation).",
+      "words": ["كَمْ", "مَدْرَسَةً", "هُنَاكَ؟"],
+      "answers": [0],
+      "fr": "Combien d'écoles y a-t-il là-bas ?",
+      "explain": "Le sujet est le nom d'interrogation {ar|كَمْ}, indéfini ; le prédicat est l'adverbe {ar|هُنَاكَ}."
+    },
+    {
+      "id": "medine-t3.l11.dialogue-2#6",
+      "type": "question",
+      "prompt": { "fr": "Que répond Munīr à la question sur le nombre d'écoles islamiques ?" },
+      "choices": [
+        { "fr": "Il ne sait pas exactement ; elles sont nombreuses" },
+        { "fr": "Il y en a une seule" },
+        { "fr": "Il n'y en a aucune" }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t3.l11.dialogue-2#1" },
+      "explain": "{ar|لَا أَدْرِي بِالضَّبْطِ. الْمَدَارِسُ كَثِيرَةٌ.}"
+    },
+    {
+      "id": "medine-t3.l11.dialogue-2#7",
+      "type": "sort",
+      "categories": [ { "fr": "le sujet est dit" }, { "fr": "le sujet est sous-entendu" } ],
+      "cards": [
+        { "ar": "مُنِيرٌ", "category": 1 },
+        { "ar": "بِرِيطَانِيٌّ", "category": 1 },
+        { "ar": "بِخَيْرٍ", "category": 1 },
+        { "ar": "الْمَدَارِسُ كَثِيرَةٌ", "category": 0 },
+        { "ar": "هٰذَا طَالِبٌ جَدِيدٌ", "category": 0 },
+        { "ar": "كَمْ مَدْرَسَةً هُنَاكَ؟", "category": 0 }
+      ],
+      "instruction": "Le sujet de ces phrases est-il dit ou sous-entendu ?",
+      "explain": "Munīr répond en un seul mot : le sujet ({ar|اسْمِي}, {ar|أَنَا}) est connu, donc on ne le dit pas."
+    },
+    {
+      "id": "medine-t3.l11.dialogue-2#8",
+      "type": "fill_gap",
+      "sentence": "{0} دَرَسْتَ اللُّغَةَ الْعَرَبِيَّةَ يَا مُنِيرُ؟",
+      "fr": "Où as-tu étudié la langue arabe, Munīr ?",
+      "gaps": [ { "answers": ["أَيْنَ"] } ],
+      "options": ["أَيْنَ", "مَتَى", "كَيْفَ"],
+      "context": { "dialogue": "medine-t3.l11.dialogue-2#1" },
+      "explain": "L'enseignant demande le lieu : {ar|أَيْنَ}."
+    },
+    {
+      "id": "medine-t3.l11.dialogue-2#9",
+      "type": "order",
+      "fr": "Les écoles sont nombreuses.",
+      "answers": [["الْمَدَارِسُ", "كَثِيرَةٌ"]],
+      "punctuation": ".",
+      "explain": "En général, le pluriel de choses ({ar|الْمَدَارِسُ}) s'accorde avec un adjectif féminin singulier."
+    },
+    {
+      "id": "medine-t3.l11.dialogue-2#10",
+      "type": "typing",
+      "ask": "audio",
+      "fr": "Je ne sais pas exactement.",
+      "answers": ["لَا أَدْرِي بِالضَّبْطِ."]
+    }
+  ]
+}
