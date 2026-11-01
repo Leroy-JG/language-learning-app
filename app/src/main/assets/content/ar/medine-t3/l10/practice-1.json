@@ -1,0 +1,118 @@
+{
+  "id": "medine-t3.l10.practice-1",
+  "type": "grammar",
+  "title": "Exercice 1 : questions sur le texte",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t3.l10.practice-1#1",
+      "type": "tip",
+      "title": "Les trois questions du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre pose trois questions sur le texte. Lis-les, puis réponds en arabe."
+        },
+        {
+          "type": "example",
+          "ar": "لِمَ لَمْ يَحْضُرِ الْمُدَرِّسُ؟",
+          "fr": "Pourquoi l'enseignant n'est-il pas venu ?"
+        },
+        {
+          "type": "example",
+          "ar": "مَنِ الَّذِي سَمَحَ لِلطُّلَّابِ بِالِانْصِرَافِ؟",
+          "fr": "Qui a autorisé les étudiants à partir ?"
+        },
+        {
+          "type": "example",
+          "ar": "كَمْ كَانَتِ السَّاعَةُ عِنْدَمَا خَرَجُوا مِنْ مَبْنَى الْمَعْهَدِ؟",
+          "fr": "Quelle heure était-il quand ils sont sortis du bâtiment de l'institut ?"
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l10.practice-1#2",
+      "type": "question",
+      "prompt": { "ar": "لِمَ لَمْ يَحْضُرِ الْمُدَرِّسُ؟" },
+      "choices": [
+        { "ar": "لِأَنَّهُ مَرِيضٌ" },
+        { "ar": "لِأَنَّهُ فِي الْمَكْتَبَةِ" },
+        { "ar": "لِأَنَّ الْجَرَسَ رَنَّ" }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t3.l10.dialogue-1#1" },
+      "explain": "Le surveillant l'a dit : {ar|إِنَّ مُدَرِّسَكُمْ مَرِيضٌ}."
+    },
+    {
+      "id": "medine-t3.l10.practice-1#3",
+      "type": "typing",
+      "ask": "question",
+      "question": "لِمَ لَمْ يَحْضُرِ الْمُدَرِّسُ؟",
+      "answers": ["لِأَنَّهُ مَرِيضٌ.", "لِأَنَّ الْمُدَرِّسَ مَرِيضٌ.", "لِأَنَّ مُدَرِّسَنَا مَرِيضٌ."],
+      "fr": "Parce qu'il est malade.",
+      "context": { "dialogue": "medine-t3.l10.dialogue-1#1" },
+      "explain": "{ar|لِمَ} (« pourquoi ») appelle une réponse en {ar|لِأَنَّ} (« parce que »)."
+    },
+    {
+      "id": "medine-t3.l10.practice-1#4",
+      "type": "question",
+      "prompt": { "ar": "مَنِ الَّذِي سَمَحَ لِلطُّلَّابِ بِالِانْصِرَافِ؟" },
+      "choices": [ { "ar": "الْمُرَاقِبُ" }, { "ar": "الْمُدَرِّسُ" }, { "ar": "الْمُدِيرُ" } ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t3.l10.dialogue-1#1" },
+      "explain": "C'est le surveillant qui a dit : {ar|يُمْكِنُكُمُ الذَّهَابُ إِلَى الْمَكْتَبَةِ، أَوِ الِانْصِرَافُ إِلَى الْمَهَاجِعِ}."
+    },
+    {
+      "id": "medine-t3.l10.practice-1#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَنِ الَّذِي سَمَحَ لِلطُّلَّابِ بِالِانْصِرَافِ؟",
+      "answers": ["الْمُرَاقِبُ.", "هُوَ الْمُرَاقِبُ.", "الْمُرَاقِبُ هُوَ الَّذِي سَمَحَ لَهُمْ بِالِانْصِرَافِ."],
+      "fr": "Le surveillant.",
+      "context": { "dialogue": "medine-t3.l10.dialogue-1#1" },
+      "explain": "{ar|مَنِ الَّذِي} (« qui est celui qui ») : la réponse est le nom de la personne, {ar|الْمُرَاقِبُ}."
+    },
+    {
+      "id": "medine-t3.l10.practice-1#6",
+      "type": "question",
+      "prompt": { "ar": "كَمْ كَانَتِ السَّاعَةُ عِنْدَمَا خَرَجُوا مِنْ مَبْنَى الْمَعْهَدِ؟" },
+      "choices": [
+        { "ar": "الثَّانِيَةَ عَشْرَةَ وَالنِّصْفَ" },
+        { "ar": "الثَّانِيَةَ عَشْرَةَ إِلَّا رُبْعًا" },
+        { "ar": "الْوَاحِدَةَ وَالنِّصْفَ" }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t3.l10.dialogue-2#1" },
+      "explain": "{ar|كَانَتِ السَّاعَةُ الثَّانِيَةَ عَشْرَةَ وَالنِّصْفَ} : midi et demi."
+    },
+    {
+      "id": "medine-t3.l10.practice-1#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "كَمْ كَانَتِ السَّاعَةُ عِنْدَمَا خَرَجُوا مِنْ مَبْنَى الْمَعْهَدِ؟",
+      "answers": [
+        "كَانَتِ السَّاعَةُ الثَّانِيَةَ عَشْرَةَ وَالنِّصْفَ.",
+        "الثَّانِيَةَ عَشْرَةَ وَالنِّصْفَ.",
+        "كَانَتِ الثَّانِيَةَ عَشْرَةَ وَالنِّصْفَ."
+      ],
+      "fr": "Il était midi et demi.",
+      "context": { "dialogue": "medine-t3.l10.dialogue-2#1" },
+      "explain": "{ar|كَانَ} est un verbe incomplet : le prédicat {ar|الثَّانِيَةَ عَشْرَةَ} est à l'accusatif."
+    },
+    {
+      "id": "medine-t3.l10.practice-1#8",
+      "type": "sort",
+      "categories": [ { "fr": "phrase nominale" }, { "fr": "phrase verbale" } ],
+      "cards": [
+        { "ar": "اللَّهُ غَفُورٌ", "category": 0 },
+        { "ar": "طَلَعَتِ الشَّمْسُ", "category": 1 },
+        { "ar": "أَنْ تَصُومُوا خَيْرٌ لَكُمْ", "category": 0 },
+        { "ar": "كَانَ الْجَوُّ بَارِدًا", "category": 1 },
+        { "ar": "إِنَّ اللَّهَ غَفُورٌ رَحِيمٌ", "category": 0 },
+        { "ar": "وَكَانَ اللَّهُ غَفُورًا رَحِيمًا", "category": 1 }
+      ],
+      "instruction": "Phrase nominale ou phrase verbale ? (le tableau du livre)",
+      "explain": "Début par un nom, un nom d'action reconstitué ou {ar|إِنَّ} : phrase nominale. Début par un verbe (même {ar|كَانَ}, même précédé de {ar|وَ}) : phrase verbale."
+    }
+  ]
+}

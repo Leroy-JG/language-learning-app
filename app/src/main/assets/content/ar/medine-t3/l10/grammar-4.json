@@ -1,0 +1,151 @@
+{
+  "id": "medine-t3.l10.grammar-4",
+  "type": "grammar",
+  "title": "Un verbe qui vaut un nom",
+  "icon": "books",
+  "screens": [
+    {
+      "id": "medine-t3.l10.grammar-4#1",
+      "type": "tip",
+      "title": "Un verbe qui vaut un nom",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au tome 2, tu as vu que {ar|أَنْ} + un verbe peut remplacer un nom d'action : {ar|أُرِيدُ أَنْ أَذْهَبَ} veut dire presque {ar|أُرِيدُ الذَّهَابَ}."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne un nom à cela : {ar|أَنْ} + un verbe est un **nom d'action reconstitué** ({ar|مَصْدَرٌ مُؤَوَّلٌ}). On peut donc ouvrir une phrase nominale avec lui."
+        },
+        {
+          "type": "table",
+          "header": ["{ar|أَنْ} + verbe", "Nom d'action", "Sens"],
+          "rows": [
+            ["{ar|أَنْ تَصُومُوا}", "{ar|صِيَامُكُمْ}", "votre jeûne"],
+            ["{ar|أَنْ تَذْهَبُوا}", "{ar|ذَهَابُكُمْ}", "votre départ, le fait que vous alliez"]
+          ]
+        }
+      ]
+    },
+    { "id": "medine-t3.l10.grammar-4#2", "type": "present", "item": "w:masdar-muawwal" },
+    {
+      "id": "medine-t3.l10.grammar-4#3",
+      "type": "tip",
+      "title": "Comment passer de l'un à l'autre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "On cherche le nom d'action du verbe, puis on met le sujet en **pronom collé** à la fin."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "أَنْ تَصُومُوا", "fr": "que vous jeûniez" },
+              "to": { "ar": "صِيَامُكُمْ", "fr": "votre jeûne" }
+            },
+            {
+              "from": { "ar": "أَنْ تَذْهَبُوا", "fr": "que vous alliez" },
+              "to": { "ar": "ذَهَابُكُمْ", "fr": "votre départ" }
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le nom d'action ordinaire ({ar|صِيَامٌ}) est un nom explicite ({ar|اِسْمٌ صَرِيحٌ}), comme n'importe quel autre nom. Le « reconstitué » est écrit avec {ar|أَنْ} et un verbe, mais il joue le même rôle dans la phrase."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l10.grammar-4#4",
+      "type": "question",
+      "prompt": { "fr": "Quel nom d'action équivaut à {ar|أَنْ تَصُومُوا} ?" },
+      "choices": [ { "ar": "صِيَامُكُمْ" }, { "ar": "صِيَامُهُمْ" }, { "ar": "صَائِمُونَ" } ],
+      "answer": 0,
+      "explain": "Le sujet de {ar|تَصُومُوا} est « vous » : le pronom collé est {ar|كُمْ}. {ar|صِيَامُهُمْ} voudrait dire « leur jeûne »."
+    },
+    {
+      "id": "medine-t3.l10.grammar-4#5",
+      "type": "tip",
+      "title": "Dans le Coran",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans le verset sur le jeûne, la phrase commence par un nom d'action reconstitué :"
+        },
+        {
+          "type": "example",
+          "ar": "وَأَنْ تَصُومُوا خَيْرٌ لَكُمْ.",
+          "fr": "« Et que vous jeûniez est meilleur pour vous » (Coran 2:184)."
+        },
+        {
+          "type": "paragraph",
+          "text": "{ar|أَنْ تَصُومُوا} équivaut à {ar|صِيَامُكُمْ} : le début de la phrase est donc un nom, et la phrase est **nominale**. Le {ar|وَ} du début est une particule, qui ne compte pas."
+        },
+        { "type": "note", "tone": "info", "text": "Le même sens se dit aussi : {ar|خَيْرٌ لَكُمْ أَنْ تَصُومُوا}." }
+      ]
+    },
+    {
+      "id": "medine-t3.l10.grammar-4#6",
+      "type": "spot",
+      "instruction": "Touche les deux mots qui valent un nom d'action.",
+      "words": ["أَنْ", "تَصُومُوا", "خَيْرٌ", "لَكُمْ."],
+      "answers": [0, 1],
+      "fr": "Jeûner est meilleur pour vous.",
+      "explain": "{ar|أَنْ تَصُومُوا} équivaut à {ar|صِيَامُكُمْ}."
+    },
+    {
+      "id": "medine-t3.l10.grammar-4#7",
+      "type": "sort",
+      "categories": [ { "fr": "nom d'action ordinaire" }, { "fr": "{ar|أَنْ} + verbe" } ],
+      "cards": [
+        { "ar": "صِيَامُكُمْ", "category": 0 },
+        { "ar": "أَنْ تَصُومُوا", "category": 1 },
+        { "ar": "ذَهَابُنَا", "category": 0 },
+        { "ar": "أَنْ نَذْهَبَ", "category": 1 },
+        { "ar": "ذَهَابُكُمْ", "category": 0 },
+        { "ar": "أَنْ تَذْهَبُوا", "category": 1 }
+      ],
+      "instruction": "Nom d'action ordinaire ou reconstitué ?",
+      "explain": "Le nom d'action ordinaire est un seul mot ; le reconstitué s'écrit avec {ar|أَنْ} et un verbe."
+    },
+    {
+      "id": "medine-t3.l10.grammar-4#8",
+      "type": "fill_gap",
+      "sentence": "{0} خَيْرٌ لَكُمْ.",
+      "fr": "Jeûner est meilleur pour vous.",
+      "gaps": [ { "answers": ["أَنْ تَصُومُوا", "صِيَامُكُمْ"] } ],
+      "options": ["أَنْ تَصُومُوا", "صِيَامُكُمْ", "أَنْ تَصُومُونَ"],
+      "explain": "Les deux premières formes sont justes et veulent dire la même chose. Après {ar|أَنْ}, le verbe perd son {ar|ن} : {ar|أَنْ تَصُومُونَ} est faux."
+    },
+    {
+      "id": "medine-t3.l10.grammar-4#9",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|أَنْ تَذْهَبُوا إِلَى الْمَكْتَبَةِ خَيْرٌ لَكُمْ}, quel est le prédicat ?" },
+      "choices": [ { "ar": "خَيْرٌ لَكُمْ" }, { "ar": "إِلَى الْمَكْتَبَةِ" }, { "ar": "تَذْهَبُوا" } ],
+      "answer": 0,
+      "explain": "Le début est le nom d'action reconstitué {ar|أَنْ تَذْهَبُوا إِلَى الْمَكْتَبَةِ} (« aller à la bibliothèque »). Ce que la phrase en dit, c'est {ar|خَيْرٌ لَكُمْ}."
+    },
+    {
+      "id": "medine-t3.l10.grammar-4#10",
+      "type": "order",
+      "fr": "Aller à la bibliothèque est meilleur pour vous.",
+      "answers": [
+        ["أَنْ", "تَذْهَبُوا", "إِلَى", "الْمَكْتَبَةِ", "خَيْرٌ", "لَكُمْ"],
+        ["خَيْرٌ", "لَكُمْ", "أَنْ", "تَذْهَبُوا", "إِلَى", "الْمَكْتَبَةِ"]
+      ],
+      "punctuation": ".",
+      "explain": "Les deux ordres sont justes : le nom d'action reconstitué d'abord, ou le prédicat {ar|خَيْرٌ لَكُمْ} d'abord."
+    },
+    {
+      "id": "medine-t3.l10.grammar-4#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Votre jeûne est meilleur pour vous.",
+      "answers": ["صِيَامُكُمْ خَيْرٌ لَكُمْ."],
+      "instruction": "Écris la phrase avec le nom d'action ordinaire.",
+      "explain": "{ar|صِيَامُكُمْ} remplace {ar|أَنْ تَصُومُوا}."
+    }
+  ]
+}

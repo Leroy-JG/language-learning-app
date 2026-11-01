@@ -1,0 +1,101 @@
+{
+  "id": "medine-t3.l10.practice-6",
+  "type": "grammar",
+  "title": "Exercice 4 : le présent des verbes",
+  "icon": "notebook",
+  "screens": [
+    {
+      "id": "medine-t3.l10.practice-6#1",
+      "type": "tip",
+      "title": "Du passé au présent",
+      "blocks": [
+        { "type": "paragraph", "text": "Le livre demande le présent de trois verbes. Quelques repères :" },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Repère"],
+          "rows": [
+            [
+              "{ar|سَمِعَ}",
+              "{ar|يَسْمَعُ}",
+              "un verbe en {ar|فَعِلَ} a, dans la plupart des cas, un présent en {ar|يَفْعَلُ}"
+            ],
+            ["{ar|فَهِمَ}", "{ar|يَفْهَمُ}", "même repère"],
+            ["{ar|تَعَلَّمَ}", "{ar|يَتَعَلَّمُ}", "un verbe qui commence par {ar|تَ} garde ce {ar|تَ} au présent"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "« Dans la plupart des cas » : il y a des exceptions, qu'on apprend avec le verbe."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l10.practice-6#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَحَرَّكَ",
+      "answers": ["يَتَحَرَّكُ"],
+      "fr": "il bouge",
+      "instruction": "Écris le présent de ce verbe (« il »).",
+      "explain": "{ar|تَحَرَّكَ} commence par {ar|تَ} : au présent, {ar|يَ} + {ar|تَحَرَّكُ}, soit {ar|يَتَحَرَّكُ}."
+    },
+    {
+      "id": "medine-t3.l10.practice-6#3",
+      "type": "question",
+      "prompt": { "fr": "Au présent de {ar|عَبِثَ}, quelle voyelle porte la lettre {ar|ب} ?" },
+      "choices": [
+        { "fr": "une fatha ({ar|يَعْبَثُ})" },
+        { "fr": "une kasra ({ar|يَعْبِثُ})" },
+        { "fr": "une damma ({ar|يَعْبُثُ})" }
+      ],
+      "answer": 0,
+      "explain": "Le présent est {ar|يَعْبَثُ}, avec une fatha : c'est ce que donne le tableau du professeur."
+    },
+    {
+      "id": "medine-t3.l10.practice-6#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "عَبِثَ",
+      "answers": ["يَعْبَثُ"],
+      "fr": "il s'amuse",
+      "instruction": "Écris le présent de ce verbe (« il »).",
+      "explain": "{ar|عَبِثَ} est un verbe en {ar|فَعِلَ} : présent {ar|يَعْبَثُ}."
+    },
+    {
+      "id": "medine-t3.l10.practice-6#5",
+      "type": "fill_gap",
+      "sentence": "الطُّلَّابُ {0} فِي الْفَصْلِ.",
+      "fr": "Les étudiants s'amusent dans la classe.",
+      "gaps": [ { "answers": ["يَعْبَثُونَ"] } ],
+      "options": ["يَعْبَثُونَ", "عَبِثُوا", "يَعْبَثُ"],
+      "explain": "Le présent pluriel masculin : {ar|يَعْبَثُونَ}. {ar|عَبِثُوا} est au passé."
+    },
+    {
+      "id": "medine-t3.l10.practice-6#6",
+      "type": "sort",
+      "categories": [ { "fr": "passé" }, { "fr": "présent" } ],
+      "cards": [
+        { "ar": "تَحَرَّكَ", "category": 0 },
+        { "ar": "يَتَحَرَّكُ", "category": 1 },
+        { "ar": "سَئِمَ", "category": 0 },
+        { "ar": "يَسْأَمُ", "category": 1 },
+        { "ar": "عَبِثَ", "category": 0 },
+        { "ar": "يَعْبَثُ", "category": 1 }
+      ],
+      "instruction": "Passé ou présent ?",
+      "explain": "Le présent commence par {ar|يَ} (pour « il »)."
+    },
+    { "id": "medine-t3.l10.practice-6#7", "type": "build", "item": "w:sa-ima", "extra": ["أ"] },
+    {
+      "id": "medine-t3.l10.practice-6#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "سَئِمَ",
+      "answers": ["يَسْأَمُ"],
+      "fr": "il se lasse",
+      "instruction": "Écris le présent de ce verbe (« il »).",
+      "explain": "{ar|سَئِمَ} est un verbe en {ar|فَعِلَ} : présent {ar|يَسْأَمُ}."
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "id": "medine-t3.l10.grammar-2",
+  "type": "grammar",
+  "title": "Ce que fait un verbe de commencement",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l10.grammar-2#1",
+      "type": "tip",
+      "title": "Un verbe « incomplet »",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Comme {ar|كَانَ}, un verbe de commencement ne forme pas une phrase avec son seul sujet : {ar|شَرَعَ زَيْدٌ} ne dit pas ce que Zayd a commencé. Il lui faut un prédicat : {ar|يَكْتُبُ}."
+        },
+        {
+          "type": "paragraph",
+          "text": "C'est pourquoi le professeur appelle ces verbes {ar|أَفْعَالٌ نَاقِصَةٌ}, des verbes « incomplets »."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Ne le confonds pas avec le verbe « incomplet » du tome 2 ({ar|مَشَى}, {ar|دَعَا}…), dont la dernière lettre est défectueuse : c'est le même nom pour une autre notion."
+        }
+      ]
+    },
+    { "id": "medine-t3.l10.grammar-2#2", "type": "present", "item": "w:naqis-3" },
+    {
+      "id": "medine-t3.l10.grammar-2#3",
+      "type": "tip",
+      "title": "Ce que fait un verbe de commencement",
+      "blocks": [
+        { "type": "paragraph", "text": "Il agit comme {ar|كَانَ} sur la phrase nominale :" },
+        {
+          "type": "table",
+          "header": ["Mot", "Rôle", "Cas"],
+          "rows": [
+            ["{ar|شَرَعَ}", "le verbe de commencement", "—"],
+            ["{ar|زَيْدٌ}", "{ar|اِسْمُ شَرَعَ} (son nom, le sujet)", "nominatif"],
+            ["{ar|يَكْتُبُ}", "{ar|خَبَرُ شَرَعَ} (son prédicat : un verbe au présent)", "en position d'accusatif"]
+          ]
+        },
+        { "type": "paragraph", "text": "Voici l'analyse que donne le professeur :" },
+        {
+          "type": "example",
+          "ar": "شَرَعَ : فِعْلٌ مَاضٍ نَاقِصٌ مَبْنِيٌّ عَلَى الْفَتْحِ.",
+          "fr": "« {ar|شَرَعَ} : un verbe au passé, incomplet, invariable, terminé par une fatha »."
+        },
+        {
+          "type": "example",
+          "ar": "زَيْدٌ : اِسْمُ شَرَعَ مَرْفُوعٌ.",
+          "fr": "« {ar|زَيْدٌ} : le nom de {ar|شَرَعَ}, au nominatif »."
+        },
+        {
+          "type": "example",
+          "ar": "يَكْتُبُ : جُمْلَةٌ فِعْلِيَّةٌ فِي مَحَلِّ نَصْبٍ خَبَرُ شَرَعَ.",
+          "fr": "« {ar|يَكْتُبُ} : une phrase verbale, en position d'accusatif, prédicat de {ar|شَرَعَ} »."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Comme avec {ar|كَادَ}, on ne voit rien changer sur le prédicat : un verbe au présent à la damma garde sa damma."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l10.grammar-2#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|شَرَعَ زَيْدٌ يَكْتُبُ}, quelle est l'analyse de {ar|زَيْدٌ} ?" },
+      "choices": [ { "ar": "اِسْمُ شَرَعَ مَرْفُوعٌ" }, { "ar": "خَبَرُ شَرَعَ مَنْصُوبٌ" }, { "ar": "فَاعِلٌ مَرْفُوعٌ" } ],
+      "answer": 0,
+      "explain": "{ar|شَرَعَ} est un verbe incomplet : le nom qui le suit est {ar|اِسْمُ شَرَعَ}, au nominatif. Ce n'est pas un {ar|فَاعِلٌ}, car le verbe ne se suffit pas."
+    },
+    {
+      "id": "medine-t3.l10.grammar-2#5",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|شَرَعَ زَيْدٌ يَكْتُبُ}, quelle est l'analyse de {ar|يَكْتُبُ} ?" },
+      "choices": [
+        { "ar": "جُمْلَةٌ فِعْلِيَّةٌ فِي مَحَلِّ نَصْبٍ خَبَرُ شَرَعَ" },
+        { "ar": "فَاعِلٌ مَرْفُوعٌ" },
+        { "ar": "اِسْمُ شَرَعَ مَرْفُوعٌ" }
+      ],
+      "answer": 0,
+      "explain": "{ar|يَكْتُبُ} est un prédicat : une phrase verbale (le sujet caché est « il »), en position d'accusatif."
+    },
+    {
+      "id": "medine-t3.l10.grammar-2#6",
+      "type": "tip",
+      "title": "Un seul temps : le passé",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur précise : quand ces verbes disent « commencer à », on n'emploie que leur **passé**. Le verbe qui les suit est, lui, au **présent**."
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "Temps"],
+          "rows": [
+            ["le verbe de commencement ({ar|شَرَعَ}, {ar|طَفِقَ}, {ar|جَعَلَ}, {ar|أَخَذَ})", "passé"],
+            ["le prédicat ({ar|يَكْتُبُ}, {ar|يُصَلِّي}…)", "présent"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans son tableau de verbes, le professeur ne donne d'ailleurs pour ces quatre verbes que la colonne du passé. Dans ce cours, tu ne les verras qu'au passé."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l10.grammar-2#7",
+      "type": "spot",
+      "instruction": "Touche le verbe au présent.",
+      "words": ["طَفِقَ", "زَيْدٌ", "يُصَلِّي."],
+      "answers": [2],
+      "fr": "Zayd s'est mis à prier.",
+      "explain": "{ar|يُصَلِّي} est le prédicat, au présent. {ar|طَفِقَ} est au passé."
+    },
+    {
+      "id": "medine-t3.l10.grammar-2#8",
+      "type": "tip",
+      "title": "Le sujet peut être dans le verbe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand le sujet est un pronom, il n'est pas écrit à part : il est la fin du verbe de commencement, comme dans le texte du livre ({ar|وَطَفِقُوا يَتَحَرَّكُونَ}). Le verbe qui suit s'accorde avec ce sujet."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "هُمْ يَتَحَرَّكُونَ", "fr": "Ils bougent" },
+              "to": { "ar": "طَفِقُوا يَتَحَرَّكُونَ", "fr": "Ils se sont mis à bouger" }
+            },
+            {
+              "from": { "ar": "هِيَ تَكْتُبُ", "fr": "Elle écrit" },
+              "to": { "ar": "طَفِقَتْ تَكْتُبُ", "fr": "Elle s'est mise à écrire" }
+            },
+            {
+              "from": { "ar": "أَنْتَ تَكْتُبُ", "fr": "Tu écris" },
+              "to": { "ar": "شَرَعْتَ تَكْتُبُ", "fr": "Tu as commencé à écrire" }
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Avec un nom écrit après le verbe, le verbe de commencement reste au singulier ({ar|طَفِقَ الطُّلَّابُ}), mais le prédicat s'accorde avec le sujet : {ar|يَتَحَرَّكُونَ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l10.grammar-2#9",
+      "type": "fill_gap",
+      "sentence": "طَفِقَ الطُّلَّابُ {0}.",
+      "fr": "Les étudiants se sont mis à bouger.",
+      "gaps": [ { "answers": ["يَتَحَرَّكُونَ"] } ],
+      "options": ["يَتَحَرَّكُونَ", "يَتَحَرَّكُ", "تَحَرَّكُوا"],
+      "explain": "Le sujet {ar|الطُّلَّابُ} est un pluriel masculin : le prédicat s'accorde, {ar|يَتَحَرَّكُونَ}. Un verbe au passé comme {ar|تَحَرَّكُوا} ne convient pas après un verbe de commencement."
+    },
+    {
+      "id": "medine-t3.l10.grammar-2#10",
+      "type": "fill_gap",
+      "sentence": "طَفِقَتِ الْبِنْتُ {0}.",
+      "fr": "La fille s'est mise à écrire.",
+      "gaps": [ { "answers": ["تَكْتُبُ"] } ],
+      "options": ["تَكْتُبُ", "يَكْتُبُ", "يَكْتُبُونَ"],
+      "explain": "Le sujet {ar|الْبِنْتُ} est féminin singulier : {ar|تَكْتُبُ}. Le verbe de commencement est lui aussi au féminin : {ar|طَفِقَتِ}."
+    },
+    {
+      "id": "medine-t3.l10.grammar-2#11",
+      "type": "order",
+      "fr": "Ils se sont mis à bouger.",
+      "answers": [["طَفِقُوا", "يَتَحَرَّكُونَ"]],
+      "punctuation": ".",
+      "explain": "Le sujet « ils » est la fin du verbe {ar|طَفِقُوا} : il n'y a pas de pronom à part."
+    },
+    {
+      "id": "medine-t3.l10.grammar-2#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Elle s'est mise à écrire.",
+      "answers": ["طَفِقَتْ تَكْتُبُ.", "هِيَ طَفِقَتْ تَكْتُبُ."],
+      "instruction": "Écris la phrase avec {ar|طَفِقَ}.",
+      "explain": "{ar|طَفِقَتْ} : le {ar|تْ} dit « elle » ; le prédicat est au présent féminin : {ar|تَكْتُبُ}."
+    }
+  ]
+}

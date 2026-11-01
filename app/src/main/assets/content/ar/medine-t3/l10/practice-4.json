@@ -1,0 +1,102 @@
+{
+  "id": "medine-t3.l10.practice-4",
+  "type": "grammar",
+  "title": "Exercice 2 : des exemples",
+  "icon": "pen",
+  "screens": [
+    {
+      "id": "medine-t3.l10.practice-4#1",
+      "type": "tip",
+      "title": "Donner des exemples",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre demande ensuite trois exemples de chaque sorte de phrase. Voici un modèle de chaque :"
+        },
+        {
+          "type": "table",
+          "header": ["Début", "Modèle", "Sens"],
+          "rows": [
+            [
+              "une particule assimilée au verbe",
+              "{ar|إِنَّ الطَّالِبَ مُجْتَهِدٌ}",
+              "Certes, l'étudiant est assidu"
+            ],
+            ["un verbe complet", "{ar|خَرَجَ الْمُدِيرُ}", "Le directeur est sorti"],
+            ["un verbe incomplet", "{ar|كَانَ الْمُدِيرُ مَرِيضًا}", "Le directeur était malade"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l10.practice-4#2",
+      "type": "fill_gap",
+      "sentence": "{0} الْمُدَرِّسَ مَرِيضٌ.",
+      "fr": "Peut-être que l'enseignant est malade.",
+      "gaps": [ { "answers": ["لَعَلَّ"] } ],
+      "options": ["لَعَلَّ", "لَكِنَّ", "كَأَنَّ"],
+      "explain": "« Peut-être » : {ar|لَعَلَّ}. {ar|لَكِنَّ} veut dire « mais » et {ar|كَأَنَّ} « comme si »."
+    },
+    {
+      "id": "medine-t3.l10.practice-4#3",
+      "type": "order",
+      "fr": "Certes, l'étudiant est assidu.",
+      "answers": [["إِنَّ", "الطَّالِبَ", "مُجْتَهِدٌ"]],
+      "punctuation": ".",
+      "explain": "{ar|إِنَّ}, puis son nom à l'accusatif ({ar|الطَّالِبَ}), puis le prédicat au nominatif."
+    },
+    {
+      "id": "medine-t3.l10.practice-4#4",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le directeur est sorti.",
+      "answers": ["خَرَجَ الْمُدِيرُ.", "الْمُدِيرُ خَرَجَ."],
+      "instruction": "Écris une phrase verbale avec un verbe complet.",
+      "explain": "{ar|خَرَجَ} est un verbe complet : il se suffit avec son sujet."
+    },
+    {
+      "id": "medine-t3.l10.practice-4#5",
+      "type": "sort",
+      "categories": [ { "fr": "verbe complet" }, { "fr": "verbe incomplet" } ],
+      "cards": [
+        { "ar": "جَلَسَ الطَّالِبُ", "category": 0 },
+        { "ar": "لَيْسَ الطَّالِبُ مَرِيضًا", "category": 1 },
+        { "ar": "ذَهَبَ الْمُدَرِّسُ", "category": 0 },
+        { "ar": "كَانَ الْمُدِيرُ مَرِيضًا", "category": 1 },
+        { "ar": "رَجَعَ زَيْدٌ", "category": 0 }
+      ],
+      "instruction": "Verbe complet ou verbe incomplet ?",
+      "explain": "{ar|لَيْسَ} et {ar|كَانَ} attendent un prédicat : ils sont incomplets."
+    },
+    {
+      "id": "medine-t3.l10.practice-4#6",
+      "type": "fill_gap",
+      "sentence": "{0} الْمُدِيرُ مَرِيضًا.",
+      "fr": "Le directeur était malade.",
+      "gaps": [ { "answers": ["كَانَ"] } ],
+      "options": ["كَانَ", "ذَهَبَ", "إِنَّ"],
+      "explain": "« Était » : {ar|كَانَ}, un verbe incomplet qui met son prédicat {ar|مَرِيضًا} à l'accusatif."
+    },
+    {
+      "id": "medine-t3.l10.practice-4#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le directeur n'est pas malade.",
+      "answers": ["لَيْسَ الْمُدِيرُ مَرِيضًا.", "الْمُدِيرُ لَيْسَ مَرِيضًا."],
+      "instruction": "Écris une phrase verbale avec un verbe incomplet.",
+      "explain": "{ar|لَيْسَ} : verbe incomplet ; son prédicat {ar|مَرِيضًا} est à l'accusatif."
+    },
+    {
+      "id": "medine-t3.l10.practice-4#8",
+      "type": "question",
+      "prompt": { "fr": "Laquelle de ces phrases commence par une particule assimilée au verbe ?" },
+      "choices": [
+        { "ar": "إِنَّ الطَّالِبَ مُجْتَهِدٌ" },
+        { "ar": "كَانَ الطَّالِبُ مُجْتَهِدًا" },
+        { "ar": "الطَّالِبُ مُجْتَهِدٌ" }
+      ],
+      "answer": 0,
+      "explain": "{ar|إِنَّ} est une particule assimilée au verbe. {ar|كَانَ} est un verbe, et la dernière phrase commence par un nom."
+    }
+  ]
+}

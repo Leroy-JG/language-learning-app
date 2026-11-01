@@ -1,0 +1,107 @@
+{
+  "id": "medine-t3.l10.practice-5",
+  "type": "grammar",
+  "title": "Exercice 3 : commencer à…",
+  "icon": "pen",
+  "screens": [
+    {
+      "id": "medine-t3.l10.practice-5#1",
+      "type": "tip",
+      "title": "Trois verbes qui agissent comme {ar|كَانَ}",
+      "blocks": [
+        { "type": "paragraph", "text": "Le livre explique :" },
+        {
+          "type": "example",
+          "ar": "طَفِقَ يَفْعَلُ كَذَا، جَعَلَ يَفْعَلُ كَذَا، أَخَذَ يَفْعَلُ كَذَا أَيْ شَرَعَ بِفِعْلِهِ.",
+          "fr": "« Il s'est mis à faire ceci » : {ar|أَخَذَ يَفْعَلُ كَذَا} veut dire {ar|شَرَعَ بِفِعْلِهِ}, « il a commencé à le faire »."
+        },
+        {
+          "type": "example",
+          "ar": "هٰذِهِ الْأَفْعَالُ الثَّلَاثَةُ تَعْمَلُ عَمَلَ كَانَ إِلَّا أَنَّ خَبَرَهَا يَجِبُ أَنْ يَكُونَ جُمْلَةً فِعْلِيَّةً فِعْلُهَا مُضَارِعٌ.",
+          "fr": "Ces trois verbes agissent comme {ar|كَانَ}, mais leur prédicat doit être une phrase verbale dont le verbe est au présent."
+        },
+        {
+          "type": "paragraph",
+          "text": "Puis il demande de mettre chacun des quatre verbes ({ar|طَفِقَ}, {ar|جَعَلَ}, {ar|أَخَذَ}, {ar|شَرَعَ}) dans une phrase."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l10.practice-5#2",
+      "type": "fill_gap",
+      "sentence": "طَفِقَ الْمُدَرِّسُ {0}.",
+      "fr": "L'enseignant s'est mis à écrire.",
+      "gaps": [ { "answers": ["يَكْتُبُ"] } ],
+      "options": ["يَكْتُبُ", "كَتَبَ", "كَاتِبٌ"],
+      "explain": "Le prédicat d'un verbe de commencement est un verbe au présent : {ar|يَكْتُبُ}. Un verbe au passé ({ar|كَتَبَ}) ou un nom ({ar|كَاتِبٌ}) ne convient pas."
+    },
+    {
+      "id": "medine-t3.l10.practice-5#3",
+      "type": "fill_gap",
+      "sentence": "جَعَلَ الْوَلَدُ {0}.",
+      "fr": "Le garçon s'est mis à pleurer.",
+      "gaps": [ { "answers": ["يَبْكِي"] } ],
+      "options": ["يَبْكِي", "بَكَى", "بَاكٍ"],
+      "explain": "Même règle : le verbe au présent {ar|يَبْكِي}."
+    },
+    {
+      "id": "medine-t3.l10.practice-5#4",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les étudiants ont commencé à écrire.",
+      "answers": ["شَرَعَ الطُّلَّابُ يَكْتُبُونَ.", "الطُّلَّابُ شَرَعُوا يَكْتُبُونَ."],
+      "instruction": "Écris la phrase avec {ar|شَرَعَ}.",
+      "explain": "{ar|شَرَعَ} reste au singulier devant le nom ; le prédicat {ar|يَكْتُبُونَ} s'accorde avec {ar|الطُّلَّابُ}."
+    },
+    {
+      "id": "medine-t3.l10.practice-5#5",
+      "type": "order",
+      "fr": "L'enseignant a commencé à écrire au tableau.",
+      "answers": [
+        ["أَخَذَ", "الْمُدَرِّسُ", "يَكْتُبُ", "عَلَى", "السَّبُّورَةِ"],
+        ["الْمُدَرِّسُ", "أَخَذَ", "يَكْتُبُ", "عَلَى", "السَّبُّورَةِ"]
+      ],
+      "punctuation": ".",
+      "explain": "Verbe de commencement d'abord ({ar|أَخَذَ الْمُدَرِّسُ يَكْتُبُ}) ou nom d'abord ({ar|الْمُدَرِّسُ أَخَذَ يَكْتُبُ}) : les deux ordres sont justes."
+    },
+    {
+      "id": "medine-t3.l10.practice-5#6",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le garçon s'est mis à pleurer.",
+      "answers": ["جَعَلَ الْوَلَدُ يَبْكِي.", "الْوَلَدُ جَعَلَ يَبْكِي."],
+      "instruction": "Écris la phrase avec {ar|جَعَلَ}.",
+      "explain": "{ar|جَعَلَ}, puis {ar|الْوَلَدُ}, puis le verbe au présent {ar|يَبْكِي}."
+    },
+    {
+      "id": "medine-t3.l10.practice-5#7",
+      "type": "question",
+      "prompt": { "fr": "Laquelle de ces phrases est juste pour dire « le garçon s'est mis à pleurer » ?" },
+      "choices": [
+        { "ar": "جَعَلَ الْوَلَدُ يَبْكِي" },
+        { "ar": "جَعَلَ الْوَلَدُ بَكَى" },
+        { "ar": "جَعَلَ الْوَلَدُ بَاكٍ" }
+      ],
+      "answer": 0,
+      "explain": "Le prédicat de {ar|جَعَلَ} doit être un verbe au présent."
+    },
+    {
+      "id": "medine-t3.l10.practice-5#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai commencé à écrire la leçon.",
+      "answers": ["أَخَذْتُ أَكْتُبُ الدَّرْسَ.", "أَنَا أَخَذْتُ أَكْتُبُ الدَّرْسَ."],
+      "instruction": "Écris la phrase avec {ar|أَخَذَ}.",
+      "explain": "Le sujet « je » est la fin du verbe : {ar|أَخَذْتُ} ; le prédicat s'accorde : {ar|أَكْتُبُ}."
+    },
+    {
+      "id": "medine-t3.l10.practice-5#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Elles se sont mises à écrire.",
+      "answers": ["طَفِقْنَ يَكْتُبْنَ.", "هُنَّ طَفِقْنَ يَكْتُبْنَ."],
+      "instruction": "Écris la phrase avec {ar|طَفِقَ}.",
+      "explain": "« Elles » : {ar|نَ} à la fin du verbe de commencement, et {ar|يَكْتُبْنَ} au présent féminin pluriel."
+    }
+  ]
+}
