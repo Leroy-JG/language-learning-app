@@ -1,0 +1,133 @@
+{
+  "id": "medine-t3.l09.practice-3",
+  "type": "grammar",
+  "title": "Exercice 6 : annexer deux mots",
+  "icon": "notebook",
+  "screens": [
+    {
+      "id": "medine-t3.l09.practice-3#1",
+      "type": "tip",
+      "title": "Annexer le premier mot au second",
+      "blocks": [
+        { "type": "paragraph", "text": "Le livre demande d'annexer deux mots. Pour chaque paire :" },
+        {
+          "type": "table",
+          "header": ["Étape", "Exemple : {ar|اِبْنَانِ} + {ar|حَامِدٌ}"],
+          "rows": [
+            ["1. retirer le {ar|ن} du premier mot", "{ar|اِبْنَا}"],
+            ["2. mettre le second mot au génitif", "{ar|حَامِدٍ}"],
+            ["3. les écrire l'un après l'autre", "{ar|اِبْنَا حَامِدٍ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Si le second mot est un pronom ({ar|أَنْتَ}, {ar|أَنَا}, {ar|هِيَ}), on emploie le pronom collé : {ar|كَ}, {ar|ي}, {ar|هَا}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l09.practice-3#2",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "les deux filles de Rāshid",
+      "answers": ["بِنْتَا رَاشِدٍ", "بِنْتَيْ رَاشِدٍ"],
+      "explain": "Le duel perd son {ar|ن} : {ar|بِنْتَا} (nominatif) ou {ar|بِنْتَيْ} (accusatif ou génitif), puis {ar|رَاشِدٍ} au génitif."
+    },
+    {
+      "id": "medine-t3.l09.practice-3#3",
+      "type": "fill_gap",
+      "sentence": "{0} الْغُرْفَةِ مَفْتُوحَتَانِ.",
+      "fr": "Les deux fenêtres de la pièce sont ouvertes.",
+      "gaps": [ { "answers": ["نَافِذَتَا"] } ],
+      "options": ["نَافِذَتَا", "نَافِذَتَانِ", "نَافِذَتَيْ"],
+      "explain": "Sujet au nominatif et premier terme d'une annexion : {ar|نَافِذَتَانِ} devient {ar|نَافِذَتَا}."
+    },
+    {
+      "id": "medine-t3.l09.practice-3#4",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "les musulmans du Japon",
+      "answers": ["مُسْلِمُو الْيَابَانِ", "مُسْلِمِي الْيَابَانِ"],
+      "explain": "Le pluriel perd son {ar|ن} : {ar|مُسْلِمُو} au nominatif, {ar|مُسْلِمِي} à l'accusatif ou au génitif ; {ar|الْيَابَانِ} au génitif."
+    },
+    {
+      "id": "medine-t3.l09.practice-3#5",
+      "type": "question",
+      "prompt": { "fr": "« Les fils d'Israël sont venus » : quel groupe écrit-on pour « les fils d'Israël » ?" },
+      "choices": [ { "ar": "بَنُو إِسْرَائِيلَ" }, { "ar": "بَنُونَ إِسْرَائِيلَ" }, { "ar": "بَنِي إِسْرَائِيلَ" } ],
+      "answer": 0,
+      "explain": "Le groupe est sujet : nominatif, donc {ar|بَنُو} (sans {ar|ن}). {ar|إِسْرَائِيلَ} est le second terme (génitif) ; ce nom propre étranger est un nom sans tanwin : au génitif, il prend la fatha."
+    },
+    {
+      "id": "medine-t3.l09.practice-3#6",
+      "type": "fill_gap",
+      "sentence": "{0} الْمَدْرَسَةِ مَفْتُوحَانِ.",
+      "fr": "Les deux portes de l'école sont ouvertes.",
+      "gaps": [ { "answers": ["بَابَا"] } ],
+      "options": ["بَابَا", "بَابَانِ", "بَابَيْ"],
+      "explain": "{ar|بَابَانِ} (sujet) perd son {ar|ن} : {ar|بَابَا الْمَدْرَسَةِ}. L'adjectif {ar|مَفْتُوحَانِ} garde le sien."
+    },
+    {
+      "id": "medine-t3.l09.practice-3#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "les directeurs des écoles",
+      "answers": ["مُدِيرُو الْمَدَارِسِ", "مُدِيرِي الْمَدَارِسِ"],
+      "explain": "{ar|مُدِيرُونَ} perd son {ar|ن}. {ar|الْمَدَارِسِ} est au génitif (kasra, car il porte l'article)."
+    },
+    {
+      "id": "medine-t3.l09.practice-3#8",
+      "type": "tip",
+      "title": "Annexer à un pronom",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Premier mot", "Pronom", "Annexion"],
+          "rows": [
+            ["{ar|يَدَانِ}", "{ar|أَنْتَ} → {ar|كَ}", "{ar|يَدَاكَ} (tes deux mains)"],
+            ["{ar|أَبَوَانِ}", "{ar|أَنَا} → {ar|ي}", "{ar|أَبَوَايَ} (mes parents)"],
+            ["{ar|عَيْنَانِ}", "{ar|هِيَ} → {ar|هَا}", "{ar|عَيْنَاهَا} (ses deux yeux)"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Avec {ar|ي} (« mon »), le duel garde son alif au nominatif ({ar|أَبَوَايَ}). Au nominatif, le duel finit par {ar|ا}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l09.practice-3#9",
+      "type": "question",
+      "prompt": { "fr": "Comment dit-on « ses deux yeux » (ceux d'une femme), au nominatif ?" },
+      "choices": [ { "ar": "عَيْنَاهَا" }, { "ar": "عَيْنَاهُ" }, { "ar": "عَيْنَانِهَا" } ],
+      "answer": 0,
+      "explain": "Le {ar|ن} de {ar|عَيْنَانِ} tombe devant le pronom ; « d'elle » se dit {ar|هَا} : {ar|عَيْنَاهَا}. {ar|عَيْنَاهُ} voudrait dire « ses deux yeux (à lui) »."
+    },
+    {
+      "id": "medine-t3.l09.practice-3#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "tes deux mains (à un homme)",
+      "answers": ["يَدَاكَ", "يَدَيْكَ"],
+      "explain": "{ar|يَدَاكَ} au nominatif, {ar|يَدَيْكَ} à l'accusatif ou au génitif."
+    },
+    {
+      "id": "medine-t3.l09.practice-3#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "mes parents",
+      "answers": ["أَبَوَايَ", "أَبَوَيَّ"],
+      "explain": "{ar|أَبَوَايَ} au nominatif, {ar|أَبَوَيَّ} à l'accusatif ou au génitif."
+    },
+    {
+      "id": "medine-t3.l09.practice-3#12",
+      "type": "order",
+      "fr": "Ses deux yeux sont beaux.",
+      "answers": [["عَيْنَاهَا", "جَمِيلَتَانِ"]],
+      "punctuation": ".",
+      "explain": "{ar|عَيْنَاهَا} est le sujet ; l'adjectif {ar|جَمِيلَتَانِ} est un duel féminin, qui garde son {ar|ن}."
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "id": "medine-t3.l09.vocab-1",
+  "type": "vocabulary",
+  "title": "À l'école et à l'infirmerie",
+  "icon": "school",
+  "screens": [
+    { "id": "medine-t3.l09.vocab-1#1", "type": "present", "item": "w:fusha" },
+    { "id": "medine-t3.l09.vocab-1#2", "type": "present", "item": "w:musab" },
+    {
+      "id": "medine-t3.l09.vocab-1#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:fusha",
+      "distractors": ["w:hissa", "w:ijtimaa"]
+    },
+    { "id": "medine-t3.l09.vocab-1#4", "type": "present", "item": "w:ishal" },
+    {
+      "id": "medine-t3.l09.vocab-1#5",
+      "type": "tip",
+      "title": "Atteint de… : {ar|مُصَابٌ بِ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "{ar|مُصَابٌ} est un adjectif : il s'accorde avec la personne. On le suit de la préposition {ar|بِ}, puis de la maladie."
+        },
+        {
+          "type": "table",
+          "header": ["Forme", "Sens"],
+          "rows": [
+            ["{ar|مُصَابٌ}", "atteint (un homme)"],
+            ["{ar|مُصَابَةٌ}", "atteinte (une femme)"],
+            ["{ar|مُصَابُونَ}", "atteints (des hommes)"],
+            ["{ar|مُصَابَاتٌ}", "atteintes (des femmes)"]
+          ]
+        },
+        { "type": "example", "ar": "زَيْدٌ مُصَابٌ بِإِسْهَالٍ.", "fr": "Zayd est atteint d'une diarrhée." }
+      ]
+    },
+    {
+      "id": "medine-t3.l09.vocab-1#6",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:ishal",
+      "distractors": ["w:hissa", "w:ijtimaa"]
+    },
+    { "id": "medine-t3.l09.vocab-1#7", "type": "present", "item": "w:maqal" },
+    {
+      "id": "medine-t3.l09.vocab-1#8",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:fusha", "w:musab", "w:ishal", "w:maqal"]
+    },
+    {
+      "id": "medine-t3.l09.vocab-1#9",
+      "type": "fill_gap",
+      "sentence": "قَرَأْتُ {0} فِي الْمَجَلَّةِ.",
+      "fr": "J'ai lu un article dans la revue.",
+      "gaps": [ { "answers": ["مَقَالًا"] } ],
+      "options": ["مَقَالًا", "إِسْهَالًا", "فُسْحَةً"],
+      "explain": "Ce qu'on lit dans une revue, c'est un article : {ar|مَقَالًا}, à l'accusatif (objet de {ar|قَرَأْتُ})."
+    },
+    {
+      "id": "medine-t3.l09.vocab-1#10",
+      "type": "fill_gap",
+      "sentence": "زَيْدٌ {0} بِإِسْهَالٍ.",
+      "fr": "Zayd est atteint d'une diarrhée.",
+      "gaps": [ { "answers": ["مُصَابٌ"] } ],
+      "options": ["مُصَابٌ", "مُدَرِّسٌ", "مُدِيرٌ"],
+      "explain": "« Atteint de » se dit {ar|مُصَابٌ بِ}."
+    },
+    { "id": "medine-t3.l09.vocab-1#11", "type": "build", "item": "w:ishal", "extra": ["ع"] },
+    {
+      "id": "medine-t3.l09.vocab-1#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "une pause (une récréation)",
+      "answers": ["فُسْحَةٌ"],
+      "explain": "{ar|فُسْحَةٌ} : le moment libre entre deux séances."
+    }
+  ]
+}

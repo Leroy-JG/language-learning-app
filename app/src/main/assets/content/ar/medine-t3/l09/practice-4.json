@@ -1,0 +1,129 @@
+{
+  "id": "medine-t3.l09.practice-4",
+  "type": "grammar",
+  "title": "Exercice 7 : mettre au duel",
+  "icon": "hand",
+  "screens": [
+    {
+      "id": "medine-t3.l09.practice-4#1",
+      "type": "tip",
+      "title": "Du singulier au duel, avec un pronom",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre te demande de mettre au duel le mot souligné. Le pronom collé reste, et le duel perd son {ar|ن} devant lui."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "عَمُّكَ", "fr": "ton oncle" },
+              "to": { "ar": "عَمَّاكَ", "fr": "tes deux oncles" },
+              "label": "nominatif : le duel finit par {ar|ا}"
+            },
+            {
+              "from": { "ar": "يَدَكَ", "fr": "ta main" },
+              "to": { "ar": "يَدَيْكَ", "fr": "tes deux mains" },
+              "label": "accusatif : le duel finit par {ar|يْ}"
+            },
+            {
+              "from": { "ar": "رِجْلِي", "fr": "ma jambe" },
+              "to": { "ar": "رِجْلَيَّ", "fr": "mes deux jambes" },
+              "label": "accusatif, avec « mon » : {ar|ي} doublé"
+            },
+            {
+              "from": { "ar": "بَيْتَهُ", "fr": "sa maison" },
+              "to": { "ar": "بَيْتَيْهِ", "fr": "ses deux maisons" },
+              "label": "accusatif : le duel finit par {ar|يْ}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l09.practice-4#2",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Où sont tes deux oncles paternels, Ibrāhīm ?",
+      "answers": ["أَيْنَ عَمَّاكَ يَا إِبْرَاهِيمُ؟"],
+      "explain": "{ar|عَمَّانِ} (deux oncles) perd son {ar|ن} devant le pronom {ar|كَ} : {ar|عَمَّاكَ}. Le sujet est au nominatif."
+    },
+    {
+      "id": "medine-t3.l09.practice-4#3",
+      "type": "fill_gap",
+      "sentence": "اِرْفَعْ {0}.",
+      "fr": "Lève tes deux mains.",
+      "gaps": [ { "answers": ["يَدَيْكَ"] } ],
+      "options": ["يَدَيْكَ", "يَدَكَ", "يَدَاكَ"],
+      "explain": "Objet de {ar|اِرْفَعْ} : accusatif ; le duel finit par {ar|يْ} : {ar|يَدَيْكَ}."
+    },
+    {
+      "id": "medine-t3.l09.practice-4#4",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Qu'a dit la femme à ses deux filles ?",
+      "answers": ["مَاذَا قَالَتِ الْمَرْأَةُ لِبِنْتَيْهَا؟"],
+      "explain": "Après la préposition {ar|لِ}, le duel est au génitif : {ar|بِنْتَيْنِ} perd son {ar|ن} devant le pronom {ar|هَا} : {ar|بِنْتَيْهَا}."
+    },
+    {
+      "id": "medine-t3.l09.practice-4#5",
+      "type": "fill_gap",
+      "sentence": "غَسَلْتُ {0}.",
+      "fr": "J'ai lavé mes deux pieds.",
+      "gaps": [ { "answers": ["رِجْلَيَّ"] } ],
+      "options": ["رِجْلَيَّ", "رِجْلَايَ", "رِجْلَانِ"],
+      "explain": "Objet de {ar|غَسَلْتُ} : accusatif ; le duel perd son {ar|ن}, puis les deux {ar|ي} se fondent : {ar|رِجْلَيَّ}."
+    },
+    {
+      "id": "medine-t3.l09.practice-4#6",
+      "type": "fill_gap",
+      "sentence": "أَهٰذَانِ {0}؟",
+      "fr": "Sont-ce là tes deux élèves ?",
+      "gaps": [ { "answers": ["تِلْمِيذَاكَ"] } ],
+      "options": ["تِلْمِيذَاكَ", "تِلْمِيذُكَ", "تِلْمِيذَيْكَ"],
+      "explain": "Le prédicat est un duel au nominatif, en accord avec {ar|هٰذَانِ} : {ar|تِلْمِيذَاكَ}."
+    },
+    {
+      "id": "medine-t3.l09.practice-4#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Prends tes deux lettres.",
+      "answers": ["خُذْ رِسَالَتَيْكَ."],
+      "explain": "Objet de {ar|خُذْ} : accusatif. {ar|رِسَالَتَانِ} perd son {ar|ن} devant {ar|كَ} : {ar|رِسَالَتَيْكَ}."
+    },
+    {
+      "id": "medine-t3.l09.practice-4#8",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi écrit-on {ar|رِسَالَتَيْكَ} et non {ar|رِسَالَتَيْنِكَ} ?" },
+      "choices": [
+        { "fr": "Le {ar|ن} du duel tombe devant le pronom collé" },
+        { "fr": "Parce que {ar|رِسَالَةٌ} n'a pas de duel" },
+        { "fr": "Parce que le pronom prend la place de la voyelle" }
+      ],
+      "answer": 0,
+      "explain": "Le pronom {ar|كَ} est le second terme de l'annexion : le premier terme perd son {ar|ن}, comme devant un nom."
+    },
+    {
+      "id": "medine-t3.l09.practice-4#9",
+      "type": "true_false",
+      "statement": { "fr": "Devant un pronom collé, le duel garde son {ar|ن}." },
+      "answer": false,
+      "explain": "Non : le pronom est un second terme d'annexion, le duel perd son {ar|ن} : {ar|يَدَاكَ}."
+    },
+    {
+      "id": "medine-t3.l09.practice-4#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "ʿUkkāsha a vendu ses deux maisons.",
+      "answers": ["بَاعَ عُكَّاشَةُ بَيْتَيْهِ."],
+      "explain": "Objet de {ar|بَاعَ} : accusatif ; {ar|بَيْتَيْنِ} perd son {ar|ن} devant {ar|هِ} : {ar|بَيْتَيْهِ}."
+    },
+    {
+      "id": "medine-t3.l09.practice-4#11",
+      "type": "order",
+      "fr": "ces deux bracelets",
+      "answers": [["هٰذَانِ", "السِّوَارَانِ"]],
+      "explain": "Le démonstratif {ar|هٰذَانِ} et le nom {ar|السِّوَارَانِ} sont tous deux au duel, au nominatif."
+    }
+  ]
+}

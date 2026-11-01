@@ -1,0 +1,84 @@
+{
+  "id": "medine-t3.l09.vocab-3",
+  "type": "vocabulary",
+  "title": "Chez soi, en ville",
+  "icon": "house",
+  "screens": [
+    { "id": "medine-t3.l09.vocab-3#1", "type": "present", "item": "w:irika" },
+    { "id": "medine-t3.l09.vocab-3#2", "type": "present", "item": "w:umla" },
+    {
+      "id": "medine-t3.l09.vocab-3#3",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:irika",
+      "distractors": ["w:umla", "w:nal"]
+    },
+    { "id": "medine-t3.l09.vocab-3#4", "type": "present", "item": "w:farisiyya" },
+    { "id": "medine-t3.l09.vocab-3#5", "type": "present", "item": "w:abawan" },
+    {
+      "id": "medine-t3.l09.vocab-3#6",
+      "type": "tip",
+      "title": "Deux duels avec un {ar|و}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La plupart des noms prennent le duel de façon régulière ({ar|أُخْتٌ} : {ar|أُخْتَانِ}). Mais {ar|أَخٌ} et {ar|أَبٌ} gardent le {ar|و} de leur racine."
+        },
+        {
+          "type": "table",
+          "header": ["Singulier", "Duel"],
+          "rows": [
+            ["{ar|أُخْتٌ} (une sœur)", "{ar|أُخْتَانِ} (deux sœurs)"],
+            ["{ar|أَخٌ} (un frère)", "{ar|أَخَوَانِ} (deux frères)"],
+            ["{ar|أَبٌ} (un père)", "{ar|أَبَوَانِ} (les parents)"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|أَبَوَانِ} veut dire « le père et la mère » ; au sens strict, c'est le duel de « père »."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l09.vocab-3#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:irika", "w:umla", "w:farisiyya", "w:abawan"]
+    },
+    {
+      "id": "medine-t3.l09.vocab-3#8",
+      "type": "fill_gap",
+      "sentence": "الدُّولَارُ {0}.",
+      "fr": "Le dollar est une monnaie.",
+      "gaps": [ { "answers": ["عُمْلَةٌ"] } ],
+      "options": ["عُمْلَةٌ", "أَرِيكَةٌ", "فُسْحَةٌ"],
+      "explain": "Le dollar, la livre égyptienne… sont des monnaies : {ar|عُمْلَةٌ}."
+    },
+    {
+      "id": "medine-t3.l09.vocab-3#9",
+      "type": "fill_gap",
+      "sentence": "{0} فِي الْبَيْتِ.",
+      "fr": "Mes parents sont à la maison.",
+      "gaps": [ { "answers": ["أَبَوَايَ"] } ],
+      "options": ["أَبَوَايَ", "أَبَوَانِ", "أَبَوَيَّ"],
+      "explain": "« Mes parents » est le sujet : le duel est au nominatif, l'alif reste et le {ar|ي} de « mon » prend la fatha : {ar|أَبَوَايَ}."
+    },
+    {
+      "id": "medine-t3.l09.vocab-3#10",
+      "type": "order",
+      "fr": "Le persan est une belle langue.",
+      "answers": [["الْفَارِسِيَّةُ", "لُغَةٌ", "جَمِيلَةٌ"]],
+      "punctuation": ".",
+      "explain": "{ar|الْفَارِسِيَّةُ} est le sujet, défini ; le prédicat {ar|لُغَةٌ جَمِيلَةٌ} est indéfini."
+    },
+    {
+      "id": "medine-t3.l09.vocab-3#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "une monnaie (une devise)",
+      "answers": ["عُمْلَةٌ"],
+      "explain": "{ar|عُمْلَةٌ} : féminin, pluriel {ar|عُمُلَاتٌ}."
+    }
+  ]
+}

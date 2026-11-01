@@ -1,0 +1,108 @@
+{
+  "id": "medine-t3.l09.vocab-5",
+  "type": "vocabulary",
+  "title": "Les fils et les témoins",
+  "icon": "man",
+  "screens": [
+    {
+      "id": "medine-t3.l09.vocab-5#1",
+      "type": "tip",
+      "title": "Deux pluriels pour un fils",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le tableau du professeur donne un pluriel de plus pour {ar|اِبْنٌ} (un fils) et pour {ar|شَاهِدٌ} (un témoin) : {ar|بَنُونَ} et {ar|شُهَدَاءُ}. Tu connaissais déjà {ar|أَبْنَاءٌ} et {ar|شُهُودٌ}. Dans le texte, le professeur dit que le fils a deux pluriels."
+        },
+        {
+          "type": "table",
+          "header": ["Singulier", "Premier pluriel", "Second pluriel"],
+          "rows": [
+            ["{ar|اِبْنٌ}", "{ar|أَبْنَاءٌ} (pluriel brisé)", "{ar|بَنُونَ} (pluriel régulier)"],
+            ["{ar|شَاهِدٌ}", "{ar|شُهُودٌ}", "{ar|شُهَدَاءُ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|شُهَدَاءُ} n'a jamais de tanwin : ce pluriel finit par {ar|ء} après un alif. On le lit dans le verset du texte."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l09.vocab-5#2",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces deux pluriels de {ar|اِبْنٌ} est un pluriel régulier ?" },
+      "choices": [ { "ar": "بَنُونَ" }, { "ar": "أَبْنَاءٌ" } ],
+      "answer": 0,
+      "explain": "{ar|بَنُونَ} se termine par {ar|ونَ}, comme {ar|مُسْلِمُونَ}. {ar|أَبْنَاءٌ} est un pluriel brisé."
+    },
+    {
+      "id": "medine-t3.l09.vocab-5#3",
+      "type": "sort",
+      "categories": [ { "fr": "régulier" }, { "fr": "brisé" } ],
+      "cards": [
+        { "ar": "بَنُونَ", "category": 0 },
+        { "ar": "مُسْلِمُونَ", "category": 0 },
+        { "ar": "أَبْنَاءٌ", "category": 1 },
+        { "ar": "شُهَدَاءُ", "category": 1 },
+        { "ar": "شُهُودٌ", "category": 1 },
+        { "ar": "كُتُبٌ", "category": 1 }
+      ],
+      "instruction": "Pluriel régulier ou brisé ?",
+      "explain": "{ar|بَنُونَ} et {ar|مُسْلِمُونَ} se terminent par {ar|ونَ} (pluriel régulier). Les autres changent la forme du mot."
+    },
+    {
+      "id": "medine-t3.l09.vocab-5#4",
+      "type": "match",
+      "mode": "sing-plur",
+      "items": ["w:fusha", "w:nal", "w:qalb", "w:wadi", "w:ibn"]
+    },
+    {
+      "id": "medine-t3.l09.vocab-5#5",
+      "type": "tip",
+      "title": "Le pluriel régulier en annexion",
+      "blocks": [
+        { "type": "paragraph", "text": "{ar|بَنُونَ} perd son {ar|ن} dans une annexion, comme {ar|مُسْلِمُونَ} :" },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "بَنُونَ", "fr": "des fils" },
+              "to": { "ar": "بَنُو الْمُدِيرِ", "fr": "les fils du directeur" },
+              "label": "nominatif : le {ar|ن} tombe"
+            },
+            {
+              "from": { "ar": "بَنِينَ", "fr": "des fils" },
+              "to": { "ar": "بَنِيهِ", "fr": "ses fils" },
+              "label": "accusatif ou génitif : le {ar|ن} tombe, puis le pronom {ar|هِ}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l09.vocab-5#6",
+      "type": "fill_gap",
+      "sentence": "جَاءَ {0} الْمُدِيرِ.",
+      "fr": "Les fils du directeur sont venus.",
+      "gaps": [ { "answers": ["بَنُو"] } ],
+      "options": ["بَنُو", "بَنُونَ", "بَنِي"],
+      "explain": "Sujet au nominatif et premier terme d'une annexion : {ar|بَنُونَ} perd son {ar|ن} : {ar|بَنُو}."
+    },
+    {
+      "id": "medine-t3.l09.vocab-5#7",
+      "type": "true_false",
+      "statement": { "fr": "{ar|بَنُونَ} et {ar|أَبْنَاءٌ} sont deux pluriels de {ar|اِبْنٌ}." },
+      "answer": true,
+      "explain": "Oui : le professeur dit que le fils a deux pluriels, {ar|بَنُونَ} et {ar|أَبْنَاءٌ}."
+    },
+    {
+      "id": "medine-t3.l09.vocab-5#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "ses fils (à lui)",
+      "answers": ["بَنُوهُ", "بَنِيهِ", "أَبْنَاؤُهُ", "أَبْنَاءَهُ", "أَبْنَائِهِ"],
+      "explain": "Le {ar|ن} tombe devant le pronom : {ar|بَنُوهُ} au nominatif, {ar|بَنِيهِ} à l'accusatif ou au génitif. Le pluriel brisé est juste aussi : {ar|أَبْنَاؤُهُ}, {ar|أَبْنَاءَهُ}, {ar|أَبْنَائِهِ}."
+    }
+  ]
+}

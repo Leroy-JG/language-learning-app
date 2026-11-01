@@ -1,0 +1,155 @@
+{
+  "id": "medine-t3.l09.practice-5",
+  "type": "grammar",
+  "title": "Exercices 8 et 9 : « mon » avec un duel",
+  "icon": "eye",
+  "screens": [
+    {
+      "id": "medine-t3.l09.practice-5#1",
+      "type": "tip",
+      "title": "Ajouter « mon » à un duel",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Exercice 8 : les duels sont au nominatif, l'alif reste et le {ar|ي} de « mon » prend la fatha."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "أَخَوَانِ", "fr": "deux frères" },
+              "to": { "ar": "أَخَوَايَ", "fr": "mes deux frères" },
+              "label": "nominatif : l'alif reste"
+            },
+            {
+              "from": { "ar": "أُخْتَانِ", "fr": "deux sœurs" },
+              "to": { "ar": "أُخْتَايَ", "fr": "mes deux sœurs" },
+              "label": "nominatif : l'alif reste"
+            },
+            {
+              "from": { "ar": "صَدِيقَانِ", "fr": "deux amis" },
+              "to": { "ar": "صَدِيقَايَ", "fr": "mes deux amis" },
+              "label": "nominatif : l'alif reste"
+            },
+            {
+              "from": { "ar": "زَمِيلَانِ", "fr": "deux camarades" },
+              "to": { "ar": "زَمِيلَايَ", "fr": "mes deux camarades" },
+              "label": "nominatif : l'alif reste"
+            },
+            {
+              "from": { "ar": "يَدَانِ", "fr": "deux mains" },
+              "to": { "ar": "يَدَايَ", "fr": "mes deux mains" },
+              "label": "nominatif : l'alif reste"
+            },
+            {
+              "from": { "ar": "عَيْنَانِ", "fr": "deux yeux" },
+              "to": { "ar": "عَيْنَايَ", "fr": "mes deux yeux" },
+              "label": "nominatif : l'alif reste"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Exercice 9 : quand le duel est à l'accusatif ou au génitif ({ar|يَدَيْنِ}), le {ar|ن} tombe et les deux {ar|ي} se fondent : {ar|يَدَيَّ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l09.practice-5#2",
+      "type": "sort",
+      "categories": [ { "fr": "nominatif" }, { "fr": "accusatif ou génitif" } ],
+      "cards": [
+        { "ar": "أَخَوَايَ", "category": 0 },
+        { "ar": "أُخْتَايَ", "category": 0 },
+        { "ar": "أَبَوَيَّ", "category": 1 },
+        { "ar": "صَدِيقَيَّ", "category": 1 },
+        { "ar": "زَمِيلَايَ", "category": 0 },
+        { "ar": "يَدَيَّ", "category": 1 },
+        { "ar": "عَيْنَايَ", "category": 0 },
+        { "ar": "دَفْتَرَيَّ", "category": 1 }
+      ],
+      "instruction": "À quel cas est le duel ?",
+      "explain": "Avec l'alif ({ar|◌َايَ}), le duel est au nominatif ; avec le {ar|ي} doublé ({ar|◌َيَّ}), il est à l'accusatif ou au génitif."
+    },
+    {
+      "id": "medine-t3.l09.practice-5#3",
+      "type": "fill_gap",
+      "sentence": "أَيْنَ {0}؟",
+      "fr": "Où sont mes deux frères ?",
+      "gaps": [ { "answers": ["أَخَوَايَ"] } ],
+      "options": ["أَخَوَايَ", "أَخَوَيَّ", "أَخَوَانِ"],
+      "explain": "Sujet de la phrase : nominatif ; l'alif reste : {ar|أَخَوَايَ}."
+    },
+    {
+      "id": "medine-t3.l09.practice-5#4",
+      "type": "fill_gap",
+      "sentence": "{0} مِنْ مِصْرَ.",
+      "fr": "Mes deux professeurs sont d'Égypte.",
+      "gaps": [ { "answers": ["أُسْتَاذَايَ"] } ],
+      "options": ["أُسْتَاذَايَ", "أُسْتَاذَيَّ", "أُسْتَاذَانِ"],
+      "explain": "« Mes deux professeurs » est le sujet : nominatif, donc {ar|أُسْتَاذَايَ}."
+    },
+    {
+      "id": "medine-t3.l09.practice-5#5",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai fermé mes deux yeux.",
+      "answers": ["غَمَّضْتُ عَيْنَيَّ."],
+      "explain": "Objet de {ar|غَمَّضْتُ} : accusatif. {ar|عَيْنَيْنِ} perd son {ar|ن} et les deux {ar|ي} se fondent : {ar|عَيْنَيَّ}."
+    },
+    {
+      "id": "medine-t3.l09.practice-5#6",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi écrit-on {ar|دَعَوْتُ صَدِيقَيَّ} avec un {ar|ي} doublé ?" },
+      "choices": [
+        { "fr": "Le duel est à l'accusatif : son {ar|ن} tombe et les deux {ar|ي} se fondent" },
+        { "fr": "Parce que le duel est au nominatif" },
+        { "fr": "Parce que {ar|صَدِيقٌ} est un nom manqūṣ" }
+      ],
+      "answer": 0,
+      "explain": "{ar|صَدِيقَيْنِ} est l'objet de {ar|دَعَوْتُ} : accusatif. Il perd son {ar|ن}, puis le {ar|ي} du duel et le {ar|ي} de « mon » n'en forment qu'un, doublé."
+    },
+    {
+      "id": "medine-t3.l09.practice-5#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai invité mes deux amis.",
+      "answers": ["دَعَوْتُ صَدِيقَيَّ."],
+      "explain": "{ar|دَعَوْتُ} (j'ai invité) et l'objet {ar|صَدِيقَيَّ}."
+    },
+    {
+      "id": "medine-t3.l09.practice-5#8",
+      "type": "fill_gap",
+      "sentence": "رَأَيْتُ {0} الْيَوْمَ.",
+      "fr": "J'ai vu mes deux frères aujourd'hui.",
+      "gaps": [ { "answers": ["أَخَوَيَّ"] } ],
+      "options": ["أَخَوَيَّ", "أَخَوَايَ", "أَخَوَيْنِ"],
+      "explain": "Objet de {ar|رَأَيْتُ} : accusatif ; le {ar|ن} tombe et les deux {ar|ي} se fondent : {ar|أَخَوَيَّ}."
+    },
+    {
+      "id": "medine-t3.l09.practice-5#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai interrogé mes deux camarades.",
+      "answers": ["سَأَلْتُ زَمِيلَيَّ."],
+      "explain": "{ar|سَأَلْتُ} (j'ai interrogé) et l'objet {ar|زَمِيلَيَّ}."
+    },
+    {
+      "id": "medine-t3.l09.practice-5#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Où as-tu trouvé mes deux cahiers ?",
+      "answers": ["أَيْنَ وَجَدْتَ دَفْتَرَيَّ؟"],
+      "explain": "{ar|دَفْتَرَيَّ} : objet de {ar|وَجَدْتَ}, accusatif, avec le {ar|ي} doublé."
+    },
+    {
+      "id": "medine-t3.l09.practice-5#11",
+      "type": "order",
+      "fr": "Où sont mes deux sœurs ?",
+      "answers": [["أَيْنَ", "أُخْتَايَ"]],
+      "punctuation": "؟",
+      "explain": "{ar|أُخْتَانِ} (sujet, nominatif) perd son {ar|ن} ; l'alif reste, et le {ar|ي} de « mon » prend la fatha : {ar|أُخْتَايَ}."
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "id": "medine-t3.l09.grammar-3",
+  "type": "grammar",
+  "title": "Mes deux livres",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t3.l09.grammar-3#1",
+      "type": "tip",
+      "title": "Rappel : « mon » et le {ar|ي}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tu sais que « mon livre » se dit {ar|كِتَابِي} : la dernière lettre du nom prend la kasra, puis vient le {ar|ي} de « mon » ({ar|يَاءُ الْمُتَكَلِّمِ}). Cela marche pour les noms ordinaires."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne maintenant cinq cas particuliers, qui changent la forme de la fin du mot. Dans tous, **le {ar|ي} de « mon » reçoit la fatha**."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l09.grammar-3#2",
+      "type": "tip",
+      "title": "Règle 1 : l'alif reste",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Si le nom est **maqṣūr**, ou si c'est un **duel au nominatif**, l'alif ne change pas, et le {ar|ي} prend la fatha."
+        },
+        {
+          "type": "table",
+          "header": ["Le nom", "Avec « mon »"],
+          "rows": [
+            ["{ar|عَصًا} (un bâton)", "{ar|عَصَايَ} (mon bâton)"],
+            ["{ar|كِتَابَانِ} (deux livres)", "{ar|كِتَابَايَ} (mes deux livres)"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "culture",
+          "text": "On trouve {ar|عَصَايَ} dans le Coran, à propos de Mūsā : {ar|هِيَ عَصَايَ} (Coran 20:18)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l09.grammar-3#3",
+      "type": "tip",
+      "title": "Règle 2 : le nom manqūṣ",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un nom **manqūṣ** indéfini ({ar|قَاضٍ}) perd son {ar|ي} au nominatif et au génitif (il le garde à l'accusatif : {ar|قَاضِيًا}). Avec « mon », le {ar|ي} du nom revient et se fond avec le {ar|ي} de « mon » en un seul {ar|ي} doublé (avec la shadda), qui prend la fatha."
+        },
+        {
+          "type": "breakdown",
+          "ar": "قَاضِيَّ",
+          "fr": "mon juge",
+          "parts": [
+            { "ar": "قَاضِ", "fr": "le nom manqūṣ, sans son {ar|ي}" },
+            { "ar": "يَّ", "fr": "le {ar|ي} du nom et le {ar|ي} de « mon », fondus (shadda + fatha)" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l09.grammar-3#4",
+      "type": "fill_gap",
+      "sentence": "هِيَ {0}.",
+      "fr": "C'est mon bâton.",
+      "gaps": [ { "answers": ["عَصَايَ"] } ],
+      "options": ["عَصَايَ", "عَصَاكَ", "عَصَاهُ"],
+      "explain": "« Mon bâton » : le nom maqṣūr garde son alif, puis le {ar|ي} de « mon » avec la fatha : {ar|عَصَايَ}."
+    },
+    {
+      "id": "medine-t3.l09.grammar-3#5",
+      "type": "tip",
+      "title": "Règles 3 à 5 : le duel et le pluriel régulier",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le duel et le pluriel régulier perdent leur {ar|ن} (on les annexe à « mon »). Puis les deux {ar|ي} se fondent en un {ar|ي} doublé, avec la fatha."
+        },
+        {
+          "type": "table",
+          "header": ["Le nom", "Étapes", "Avec « mon »"],
+          "rows": [
+            [
+              "duel à l'accusatif ou au génitif : {ar|كِتَابَيْنِ}",
+              "le {ar|ن} tombe : {ar|كِتَابَيْ}",
+              "{ar|كِتَابَيَّ}"
+            ],
+            [
+              "pluriel à l'accusatif ou au génitif : {ar|أَهْلِينَ}",
+              "le {ar|ن} tombe : {ar|أَهْلِي}",
+              "{ar|أَهْلِيَّ}"
+            ],
+            [
+              "pluriel au nominatif : {ar|أَهْلُونَ}",
+              "le {ar|ن} tombe, le {ar|و} devient {ar|ي} avec une kasra avant lui : {ar|أَهْلِي}",
+              "{ar|أَهْلِيَّ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Au nominatif, le duel garde son alif ({ar|كِتَابَايَ}). Le pluriel régulier, lui, ne garde pas son {ar|و} : à tous les cas, il finit par {ar|◌ِيَّ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l09.grammar-3#6",
+      "type": "sort",
+      "categories": [ { "fr": "{ar|ي} avec la fatha (l'alif reste)" }, { "fr": "{ar|ي} doublé (avec la shadda)" } ],
+      "cards": [
+        { "ar": "عَصَايَ", "category": 0 },
+        { "ar": "كِتَابَايَ", "category": 0 },
+        { "ar": "يَدَايَ", "category": 0 },
+        { "ar": "قَاضِيَّ", "category": 1 },
+        { "ar": "كِتَابَيَّ", "category": 1 },
+        { "ar": "أَهْلِيَّ", "category": 1 },
+        { "ar": "عَيْنَيَّ", "category": 1 }
+      ],
+      "instruction": "Quelle fin prend le nom avec « mon » ?",
+      "explain": "L'alif reste dans {ar|عَصَايَ}, {ar|كِتَابَايَ} et {ar|يَدَايَ} (maqṣūr ou duel au nominatif). Les autres ont un {ar|ي} doublé : {ar|قَاضِيَّ}, {ar|كِتَابَيَّ}, {ar|أَهْلِيَّ}, {ar|عَيْنَيَّ}."
+    },
+    {
+      "id": "medine-t3.l09.grammar-3#7",
+      "type": "fill_gap",
+      "sentence": "رَفَعْتُ {0}.",
+      "fr": "J'ai levé mes deux mains.",
+      "gaps": [ { "answers": ["يَدَيَّ"] } ],
+      "options": ["يَدَيَّ", "يَدَايَ", "يَدَانِ"],
+      "explain": "{ar|يَدَيْنِ} est à l'accusatif (objet de {ar|رَفَعْتُ}) : il perd son {ar|ن}, puis les deux {ar|ي} se fondent : {ar|يَدَيَّ}."
+    },
+    {
+      "id": "medine-t3.l09.grammar-3#8",
+      "type": "fill_gap",
+      "sentence": "{0} جَدِيدَانِ.",
+      "fr": "Mes deux livres sont neufs.",
+      "gaps": [ { "answers": ["كِتَابَايَ"] } ],
+      "options": ["كِتَابَايَ", "كِتَابَيَّ", "كِتَابَانِ"],
+      "explain": "Ici, « mes deux livres » est le sujet : le duel est au nominatif, donc l'alif reste : {ar|كِتَابَايَ}."
+    },
+    {
+      "id": "medine-t3.l09.grammar-3#9",
+      "type": "question",
+      "prompt": {
+        "fr": "Pourquoi {ar|مُدَرِّسُونَ} (nominatif) et {ar|مُدَرِّسِينَ} (accusatif) donnent-ils la même forme avec « mon » ?"
+      },
+      "choices": [
+        { "fr": "Le {ar|ن} tombe, puis le {ar|و} devient {ar|ي} : on obtient {ar|مُدَرِّسِيَّ} dans les deux cas" },
+        { "fr": "Parce qu'un pluriel n'est jamais annexé à « mon »" },
+        { "fr": "Parce que le {ar|و} reste : {ar|مُدَرِّسُوَّ}" }
+      ],
+      "answer": 0,
+      "explain": "Après la chute du {ar|ن}, {ar|مُدَرِّسُو} devient {ar|مُدَرِّسِي} (le {ar|و} se change en {ar|ي}) ; avec {ar|مُدَرِّسِي} et le {ar|ي} de « mon », on obtient {ar|مُدَرِّسِيَّ}."
+    },
+    {
+      "id": "medine-t3.l09.grammar-3#10",
+      "type": "order",
+      "fr": "Où sont mes deux stylos ?",
+      "answers": [["أَيْنَ", "قَلَمَايَ"]],
+      "punctuation": "؟",
+      "explain": "« Mes deux stylos » est le sujet (nominatif) : {ar|قَلَمَانِ} perd son {ar|ن}, l'alif reste, et le {ar|ي} de « mon » prend la fatha : {ar|قَلَمَايَ}."
+    },
+    {
+      "id": "medine-t3.l09.grammar-3#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Mes deux livres sont neufs.",
+      "answers": ["كِتَابَايَ جَدِيدَانِ."],
+      "explain": "{ar|كِتَابَايَ} au nominatif, puis l'adjectif au duel nominatif : {ar|جَدِيدَانِ}."
+    },
+    {
+      "id": "medine-t3.l09.grammar-3#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai levé mes deux mains.",
+      "answers": ["رَفَعْتُ يَدَيَّ."],
+      "explain": "Après {ar|رَفَعْتُ}, le duel est à l'accusatif : {ar|يَدَيَّ}."
+    }
+  ]
+}

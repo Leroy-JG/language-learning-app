@@ -1,0 +1,141 @@
+{
+  "id": "medine-t3.l09.practice-6",
+  "type": "grammar",
+  "title": "Exercices 10 et 11 : tous les deux",
+  "icon": "boy",
+  "screens": [
+    {
+      "id": "medine-t3.l09.practice-6#1",
+      "type": "tip",
+      "title": "Les exemples du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans l'exercice 10, le professeur montre des questions et leurs réponses avec {ar|كِلَا} et {ar|كِلْتَا}. Observe la forme choisie :"
+        },
+        {
+          "type": "table",
+          "header": ["Question", "Réponse"],
+          "rows": [
+            ["{ar|أَيْنَ أَخَوَاكَ؟}", "{ar|كِلَاهُمَا فِي دِمَشْقَ.}"],
+            ["{ar|أَرَأَيْتَ الْمُدَرِّسَيْنِ؟}", "{ar|نَعَمْ، رَأَيْتُ كِلَيْهِمَا.}"],
+            ["{ar|أَيْنَ الطَّالِبَتَانِ الْجَدِيدَتَانِ؟}", "{ar|كِلْتَاهُمَا عِنْدَ الْمُدِيرَةِ.}"],
+            ["{ar|أَيَّ السُّورَتَيْنِ حَفِظْتَ؟}", "{ar|حَفِظْتُ كِلْتَيْهِمَا.}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le masculin ({ar|كِلَا}) ou le féminin ({ar|كِلْتَا}) se choisit selon le genre des deux êtres ou des deux choses ; le cas (nominatif, ou accusatif et génitif) selon leur rôle dans la phrase."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l09.practice-6#2",
+      "type": "question",
+      "prompt": { "ar": "أَيْنَ أَخَوَاكَ؟" },
+      "choices": [
+        { "ar": "كِلَاهُمَا فِي دِمَشْقَ" },
+        { "ar": "كِلْتَاهُمَا فِي دِمَشْقَ" },
+        { "ar": "كِلَيْهِمَا فِي دِمَشْقَ" }
+      ],
+      "answer": 0,
+      "explain": "Deux frères : masculin. Le mot est le sujet : nominatif, donc {ar|كِلَاهُمَا}."
+    },
+    {
+      "id": "medine-t3.l09.practice-6#3",
+      "type": "fill_gap",
+      "sentence": "أَيُّ الْقَلَمَيْنِ ضَاعَ؟ ضَاعَ {0}.",
+      "fr": "Lequel des deux stylos s'est perdu ? Les deux se sont perdus.",
+      "gaps": [ { "answers": ["كِلَاهُمَا"] } ],
+      "options": ["كِلَاهُمَا", "كِلَيْهِمَا", "كِلْتَاهُمَا"],
+      "explain": "Deux stylos : masculin. {ar|كِلَاهُمَا} est le sujet de {ar|ضَاعَ} : nominatif."
+    },
+    {
+      "id": "medine-t3.l09.practice-6#4",
+      "type": "fill_gap",
+      "sentence": "أَيَّ الْمَجَلَّتَيْنِ قَرَأْتَ؟ قَرَأْتُ {0}.",
+      "fr": "Laquelle des deux revues as-tu lue ? Je les ai lues toutes les deux.",
+      "gaps": [ { "answers": ["كِلْتَيْهِمَا"] } ],
+      "options": ["كِلْتَيْهِمَا", "كِلْتَاهُمَا", "كِلَيْهِمَا"],
+      "explain": "Deux revues : féminin. {ar|كِلْتَيْهِمَا} est l'objet de {ar|قَرَأْتُ} : accusatif."
+    },
+    {
+      "id": "medine-t3.l09.practice-6#5",
+      "type": "true_false",
+      "statement": {
+        "fr": "Dans {ar|كِلْتَاهُمَا مُجْتَهِدَةٌ}, le prédicat est au singulier parce qu'on s'accorde avec la forme du mot."
+      },
+      "answer": true,
+      "explain": "Oui : {ar|كِلْتَا} a la forme d'un singulier. L'accord avec le sens ({ar|مُجْتَهِدَتَانِ}) est possible aussi."
+    },
+    {
+      "id": "medine-t3.l09.practice-6#6",
+      "type": "fill_gap",
+      "sentence": "أَيُّ السَّاعَتَيْنِ سُرِقَتْ؟ سُرِقَتْ {0}.",
+      "fr": "Laquelle des deux montres a été volée ? Les deux ont été volées.",
+      "gaps": [ { "answers": ["كِلْتَاهُمَا"] } ],
+      "options": ["كِلْتَاهُمَا", "كِلْتَيْهِمَا", "كِلَاهُمَا"],
+      "explain": "Deux montres : féminin. {ar|كِلْتَاهُمَا} est le substitut du sujet de {ar|سُرِقَتْ} : nominatif."
+    },
+    {
+      "id": "medine-t3.l09.practice-6#7",
+      "type": "fill_gap",
+      "sentence": "أَبِالْعَرَبِيَّةِ كَتَبْتَ الْعُنْوَانَ أَمْ بِالْفَرَنْسِيَّةِ؟ كَتَبْتُ بِ{0}.",
+      "fr": "L'as-tu écrit en arabe ou en français ? Je l'ai écrit dans les deux.",
+      "gaps": [ { "answers": ["كِلْتَيْهِمَا"] } ],
+      "options": ["كِلْتَيْهِمَا", "كِلْتَاهُمَا", "كِلَيْهِمَا"],
+      "explain": "{ar|الْعَرَبِيَّةُ} et {ar|الْفَرَنْسِيَّةُ} sont féminins. Après {ar|بِ}, on est au génitif : {ar|كِلْتَيْهِمَا}."
+    },
+    {
+      "id": "medine-t3.l09.practice-6#8",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|كِلَانَا} dans {ar|كِلَانَا مَرِيضٌ} ?" },
+      "choices": [ { "fr": "Nous deux" }, { "fr": "Vous deux" }, { "fr": "Eux deux" } ],
+      "answer": 0,
+      "explain": "{ar|كِلَا} + {ar|نَا} (« nous »), avec le sens du duel : « nous deux, l'un et l'autre »."
+    },
+    {
+      "id": "medine-t3.l09.practice-6#9",
+      "type": "fill_gap",
+      "sentence": "مَنْ مِنْكُمَا مَرِيضٌ الْيَوْمَ؟ {0} مَرِيضٌ.",
+      "fr": "Lequel de vous deux est malade aujourd'hui ? Nous le sommes tous les deux.",
+      "gaps": [ { "answers": ["كِلَانَا"] } ],
+      "options": ["كِلَانَا", "كِلَاهُمَا", "كِلَاكُمَا"],
+      "explain": "On parle de soi-même et d'un autre : « nous deux », donc {ar|كِلَانَا}."
+    },
+    {
+      "id": "medine-t3.l09.practice-6#10",
+      "type": "fill_gap",
+      "sentence": "أَيُّ النَّافِذَتَيْنِ مَفْتُوحَةٌ؟ {0} مَفْتُوحَةٌ.",
+      "fr": "Laquelle des deux fenêtres est ouverte ? Les deux le sont.",
+      "gaps": [ { "answers": ["كِلْتَاهُمَا"] } ],
+      "options": ["كِلْتَاهُمَا", "كِلَاهُمَا", "كِلْتَيْهِمَا"],
+      "explain": "Deux fenêtres : féminin. {ar|كِلْتَاهُمَا} est le sujet : nominatif."
+    },
+    {
+      "id": "medine-t3.l09.practice-6#11",
+      "type": "order",
+      "fr": "Elles sont toutes les deux de Riyad.",
+      "answers": [["كِلْتَاهُمَا", "مِنَ", "الرِّيَاضِ"]],
+      "punctuation": ".",
+      "explain": "{ar|كِلْتَاهُمَا} est le sujet ; {ar|مِنَ الرِّيَاضِ} le prédicat."
+    },
+    {
+      "id": "medine-t3.l09.practice-6#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je les ai interrogés tous les deux.",
+      "answers": ["سَأَلْتُ كِلَيْهِمَا."],
+      "explain": "Objet de {ar|سَأَلْتُ} : accusatif. Deux personnes de sexe masculin : {ar|كِلَيْهِمَا}."
+    },
+    {
+      "id": "medine-t3.l09.practice-6#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Nous sommes malades tous les deux.",
+      "answers": ["كِلَانَا مَرِيضٌ.", "كِلَانَا مَرِيضَانِ."],
+      "explain": "{ar|كِلَانَا} (nous deux) ; le prédicat s'accorde le plus souvent avec la forme (singulier) mais le duel est possible."
+    }
+  ]
+}

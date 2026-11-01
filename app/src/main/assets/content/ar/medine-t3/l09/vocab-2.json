@@ -1,0 +1,90 @@
+{
+  "id": "medine-t3.l09.vocab-2",
+  "type": "vocabulary",
+  "title": "Dans le Coran et le hadith",
+  "icon": "book",
+  "screens": [
+    { "id": "medine-t3.l09.vocab-2#1", "type": "present", "item": "w:wadi" },
+    { "id": "medine-t3.l09.vocab-2#2", "type": "present", "item": "w:muqaddas" },
+    {
+      "id": "medine-t3.l09.vocab-2#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:wadi",
+      "distractors": ["w:madina", "w:shari"]
+    },
+    { "id": "medine-t3.l09.vocab-2#4", "type": "present", "item": "w:nal" },
+    {
+      "id": "medine-t3.l09.vocab-2#5",
+      "type": "tip",
+      "title": "Une sandale, deux sandales",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "{ar|نَعْلٌ} est féminin. Son pluriel est brisé ({ar|نِعَالٌ}). Pour parler d'une paire, on emploie le duel."
+        },
+        {
+          "type": "table",
+          "header": ["Forme", "Sens"],
+          "rows": [
+            ["{ar|نَعْلٌ}", "une sandale"],
+            ["{ar|نَعْلَانِ}", "deux sandales (une paire)"],
+            ["{ar|نِعَالٌ}", "des sandales"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Pour dire « mes deux sandales », le duel perd son {ar|ن} : {ar|نَعْلَايَ} au nominatif, {ar|نَعْلَيَّ} à l'accusatif ou au génitif (règles 1 et 3 de « mon »)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l09.vocab-2#6",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:nal",
+      "distractors": ["w:wadi", "w:muqaddas"]
+    },
+    { "id": "medine-t3.l09.vocab-2#7", "type": "present", "item": "w:qalb" },
+    { "id": "medine-t3.l09.vocab-2#8", "type": "present", "item": "w:mawt" },
+    {
+      "id": "medine-t3.l09.vocab-2#9",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:wadi", "w:muqaddas", "w:nal", "w:qalb", "w:mawt"]
+    },
+    {
+      "id": "medine-t3.l09.vocab-2#10",
+      "type": "sort",
+      "categories": [ { "fr": "masculin" }, { "fr": "féminin" } ],
+      "cards": [
+        { "item": "w:nal", "category": 1 },
+        { "item": "w:wadi", "category": 0 },
+        { "item": "w:qalb", "category": 0 },
+        { "item": "w:mawt", "category": 0 },
+        { "item": "w:fusha", "category": 1 }
+      ],
+      "instruction": "Masculin ou féminin ?",
+      "explain": "{ar|نَعْلٌ} est féminin bien qu'il n'ait pas de {ar|ة} ; {ar|فُسْحَةٌ} l'est avec son {ar|ة}. {ar|وَادٍ}, {ar|قَلْبٌ} et {ar|مَوْتٌ} sont masculins."
+    },
+    {
+      "id": "medine-t3.l09.vocab-2#11",
+      "type": "fill_gap",
+      "sentence": "نَعْلِي {0}.",
+      "fr": "Ma sandale est neuve.",
+      "gaps": [ { "answers": ["جَدِيدَةٌ"] } ],
+      "options": ["جَدِيدَةٌ", "جَدِيدٌ", "جَدِيدَانِ"],
+      "explain": "{ar|نَعْلٌ} est féminin : l'adjectif prend le {ar|ة}."
+    },
+    { "id": "medine-t3.l09.vocab-2#12", "type": "build", "item": "w:wadi", "extra": ["ن"] },
+    {
+      "id": "medine-t3.l09.vocab-2#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "une sandale",
+      "answers": ["نَعْلٌ"],
+      "explain": "{ar|نَعْلٌ} : féminin, pluriel {ar|نِعَالٌ}."
+    }
+  ]
+}

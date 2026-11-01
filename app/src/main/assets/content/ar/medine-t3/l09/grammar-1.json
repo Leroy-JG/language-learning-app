@@ -1,0 +1,211 @@
+{
+  "id": "medine-t3.l09.grammar-1",
+  "type": "grammar",
+  "title": "Le livre de Zayd",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t3.l09.grammar-1#1",
+      "type": "tip",
+      "title": "L'annexion, selon le professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tu connais l'annexion ({ar|الْإِضَافَةُ}) depuis le chapitre 5 du tome 1. Le professeur la définit ainsi : « {ar|نِسْبَةُ اسْمٍ إِلَى اسْمٍ آخَرَ} », c'est-à-dire mettre un nom **en rapport** avec un autre nom. Le premier nom est le {ar|مُضَافٌ}, le second est le {ar|مُضَافٌ إِلَيْهِ}. On s'en sert pour dire la possession, ou autre chose."
+        },
+        {
+          "type": "table",
+          "header": ["Annexion", "Sens", "Avec une préposition"],
+          "rows": [
+            ["{ar|كِتَابُ زَيْدٍ}", "le livre de Zayd", "{ar|كِتَابٌ لِزَيْدٍ} (un livre à Zayd)"],
+            ["{ar|بَابُ حَدِيدٍ}", "une porte de fer", "{ar|بَابٌ مِنْ حَدِيدٍ} (une porte en fer)"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l09.grammar-1#2",
+      "type": "tip",
+      "title": "La préposition est sous-entendue",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans l'annexion, la préposition ({ar|لِ} ou {ar|مِنْ}, parfois {ar|فِي}, selon le sens) n'est pas écrite : elle est sous-entendue. Les deux noms se suivent, tout simplement."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "كِتَابٌ لِزَيْدٍ", "fr": "un livre à Zayd" },
+              "to": { "ar": "كِتَابُ زَيْدٍ", "fr": "le livre de Zayd" },
+              "label": "la possession : {ar|لِ}"
+            },
+            {
+              "from": { "ar": "بَابٌ مِنْ حَدِيدٍ", "fr": "une porte en fer" },
+              "to": { "ar": "بَابُ حَدِيدٍ", "fr": "une porte de fer" },
+              "label": "la matière : {ar|مِنْ}"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Comme tu l'as vu au chapitre précédent, une annexion à un défini est définie ({ar|كِتَابُ زَيْدٍ} : « le livre de Zayd »), et une annexion à un indéfini reste indéfinie ({ar|بَابُ حَدِيدٍ} : « une porte de fer »)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l09.grammar-1#3",
+      "type": "tip",
+      "title": "Les deux termes",
+      "blocks": [
+        {
+          "type": "breakdown",
+          "ar": "كِتَابُ زَيْدٍ",
+          "fr": "le livre de Zayd",
+          "parts": [
+            { "ar": "كِتَابُ", "fr": "le premier terme : {ar|مُضَافٌ}" },
+            { "ar": "زَيْدٍ", "fr": "le second terme : {ar|مُضَافٌ إِلَيْهِ}" }
+          ]
+        },
+        {
+          "type": "breakdown",
+          "ar": "بَابُ حَدِيدٍ",
+          "fr": "une porte de fer",
+          "parts": [
+            { "ar": "بَابُ", "fr": "le premier terme : {ar|مُضَافٌ}" },
+            { "ar": "حَدِيدٍ", "fr": "le second terme : {ar|مُضَافٌ إِلَيْهِ}" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l09.grammar-1#4",
+      "type": "spot",
+      "instruction": "Touche le premier terme de l'annexion ({ar|مُضَافٌ}).",
+      "words": ["هٰذَا", "كِتَابُ", "زَيْدٍ."],
+      "answers": [1],
+      "fr": "Voici le livre de Zayd.",
+      "explain": "{ar|كِتَابُ} est le premier terme, {ar|زَيْدٍ} le second. {ar|هٰذَا} n'appartient pas à l'annexion."
+    },
+    {
+      "id": "medine-t3.l09.grammar-1#5",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|بَابُ حَدِيدٍ}, quel mot est le second terme ({ar|مُضَافٌ إِلَيْهِ}) ?" },
+      "choices": [ { "ar": "حَدِيدٍ" }, { "ar": "بَابُ" } ],
+      "answer": 0,
+      "explain": "Le second terme est le nom qui complète le premier : {ar|حَدِيدٍ} (« de fer »)."
+    },
+    {
+      "id": "medine-t3.l09.grammar-1#6",
+      "type": "tip",
+      "title": "Règle 1 : le second terme est toujours au génitif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le premier terme prend le cas que sa fonction lui donne. Mais le second terme ({ar|مُضَافٌ إِلَيْهِ}) est **toujours au génitif**, quoi que fasse le premier."
+        },
+        {
+          "type": "table",
+          "header": ["Phrase", "Le premier terme", "Le second terme"],
+          "rows": [
+            ["{ar|هٰذَا كِتَابُ زَيْدٍ.}", "nominatif ({ar|كِتَابُ})", "génitif ({ar|زَيْدٍ})"],
+            ["{ar|قَرَأْتُ كِتَابَ زَيْدٍ.}", "accusatif ({ar|كِتَابَ})", "génitif ({ar|زَيْدٍ})"],
+            ["{ar|فِي كِتَابِ زَيْدٍ}", "génitif ({ar|كِتَابِ})", "génitif ({ar|زَيْدٍ})"],
+            [
+              "{ar|هٰذَا بَيْتُ الْمُسْلِمِينَ.}",
+              "nominatif ({ar|بَيْتُ})",
+              "génitif ({ar|الْمُسْلِمِينَ}, avec le {ar|ي} du pluriel régulier)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l09.grammar-1#7",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|قَرَأْتُ كِتَابَ زَيْدٍ}, pourquoi {ar|كِتَابَ} a-t-il la fatha et {ar|زَيْدٍ} la kasra ?" },
+      "choices": [
+        { "fr": "{ar|كِتَابَ} est l'objet du verbe (accusatif) ; {ar|زَيْدٍ} est le second terme (génitif)" },
+        { "fr": "Les deux mots sont des objets du verbe" },
+        { "fr": "Les deux mots sont au génitif" }
+      ],
+      "answer": 0,
+      "explain": "Le premier terme suit sa fonction : ici il est l'objet de {ar|قَرَأْتُ}, donc à l'accusatif. Le second terme est toujours au génitif."
+    },
+    {
+      "id": "medine-t3.l09.grammar-1#8",
+      "type": "fill_gap",
+      "sentence": "هٰذَا بَيْتُ {0}.",
+      "fr": "Voici la maison des musulmans.",
+      "gaps": [ { "answers": ["الْمُسْلِمِينَ"] } ],
+      "options": ["الْمُسْلِمِينَ", "الْمُسْلِمُونَ", "الْمُسْلِمَانِ"],
+      "explain": "Le second terme est au génitif : le pluriel régulier prend alors le {ar|ي} ({ar|الْمُسْلِمِينَ}), pas le {ar|و}."
+    },
+    {
+      "id": "medine-t3.l09.grammar-1#9",
+      "type": "tip",
+      "title": "Règle 2 : le premier terme perd son tanwin",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le premier terme ne porte jamais de tanwin : le tanwin est la marque d'un nom seul, qu'on ne complète pas. Il garde seulement la voyelle du cas. En général, il n'a pas non plus l'article : on dit {ar|كِتَابُ زَيْدٍ}, pas {ar|الْكِتَابُ زَيْدٍ}."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "كِتَابٌ", "fr": "un livre" },
+              "to": { "ar": "كِتَابُ زَيْدٍ", "fr": "le livre de Zayd" },
+              "label": "le tanwin tombe"
+            },
+            {
+              "from": { "ar": "بَابٌ", "fr": "une porte" },
+              "to": { "ar": "بَابُ حَدِيدٍ", "fr": "une porte de fer" },
+              "label": "le tanwin tombe"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le second terme, lui, garde son tanwin quand il est indéfini : {ar|حَدِيدٍ} (« de fer »)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l09.grammar-1#10",
+      "type": "question",
+      "prompt": { "fr": "Que devient le tanwin de {ar|بَابٌ} dans {ar|بَابُ حَدِيدٍ} ?" },
+      "choices": [
+        { "fr": "Il disparaît : {ar|بَابُ} ne garde que la damma" },
+        { "fr": "Il reste : le premier terme garde son tanwin" },
+        { "fr": "Il devient une fatha" }
+      ],
+      "answer": 0,
+      "explain": "Un premier terme n'a pas de tanwin : {ar|بَابٌ} devient {ar|بَابُ}. Le tanwin que tu vois à la fin est celui du second terme, {ar|حَدِيدٍ}."
+    },
+    {
+      "id": "medine-t3.l09.grammar-1#11",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|كِتَابُ زَيْدٍ}, le premier terme, {ar|كِتَابُ}, porte un tanwin." },
+      "answer": false,
+      "explain": "Non : le premier terme d'une annexion perd son tanwin."
+    },
+    {
+      "id": "medine-t3.l09.grammar-1#12",
+      "type": "order",
+      "fr": "Voici la porte de la mosquée.",
+      "answers": [["هٰذَا", "بَابُ", "الْمَسْجِدِ"]],
+      "punctuation": ".",
+      "explain": "{ar|بَابُ الْمَسْجِدِ} est l'annexion : le second terme est au génitif."
+    },
+    {
+      "id": "medine-t3.l09.grammar-1#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Une porte de fer",
+      "answers": ["بَابُ حَدِيدٍ", "بَابٌ مِنْ حَدِيدٍ"],
+      "explain": "Le premier terme sans tanwin ({ar|بَابُ}), puis le second au génitif ({ar|حَدِيدٍ})."
+    }
+  ]
+}
