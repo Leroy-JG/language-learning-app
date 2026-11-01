@@ -71,3 +71,14 @@ Outils de la palette : `compare` (du présent au commencement, du nom d'action a
 ## Notions hors programme laissées de côté
 
 Les autres verbes de commencement (`أَنْشَأَ`, `عَلِقَ`, `هَبَّ`, `اِبْتَدَأَ`…) et les verbes d'imminence (`أَوْشَكَ`, `عَسَى`) ; l'emploi du présent de ces verbes ; l'emploi de `كَانَ` comme verbe complet ; les autres sortes de noms d'action reconstitués (`أَنَّ` + nom, `مَا` + verbe) ; l'exercice 2 (3) (ب) (voir plus haut).
+
+## Corrections faites après la relecture
+
+Deux relecteurs indépendants (arabe et fidélité au PDF ; français et pédagogie), remarques vérifiées une à une. Les citations (Coran 2:184, 2:237, 7:22), l'analyse du professeur, les formes verbales et les pluriels sont conformes. Corrigé :
+
+- **Citation du professeur** (exercice 3, page 16 du PDF) : le livre écrit `أَخَذَ يَفْعَلُ كَذَا أَيْ شَرَعَ بِفِعْلِهِ` (et non `شَرَعَ يَفْعَلُهُ`) ; corrigé dans `practice-5`, `grammar-1` et la carte `w:shara-a`.
+- **`اِسْمَعُوا`** (texte du livre, réplique du surveillant) : la kasra de l'alif de liaison de l'impératif manquait.
+- **Ordre des mots** : `الطَّالِبُ شَرَعَ يَكْتُبُ` (nom d'abord) est aussi juste ; ajouté aux réponses de `grammar-1`, `grammar-2`, `practice-4`, `practice-5`, `practice-2` et du bilan.
+- **Explication fausse** (`practice-2`, `fill_gap` avec `سَئِمَ` / `دَخَلَ`) : ces verbes « ne peuvent pas être suivis d'un prédicat » était faux (`دَخَلَ الطُّلَّابُ يَتَحَرَّكُونَ` est correct, le présent y est un état) ; remplacé par « ne disent pas « se mettre à » ».
+- **Réserves** : « selon le professeur » ajouté à la note mémo « le verbe de commencement est au passé » (`grammar-1`) et « dans ce cours » dans le bilan ; « toujours » retiré de la note de `فَجْأَةً` ; l'appréciation « surtout dans les textes soignés » retirée de `طَفِقَ` ; `فَوْضَى` traduit « du désordre » (indéfini, comme l'arabe).
+- **Ajouts** : une note dans `grammar-1` (les grammairiens citent d'autres verbes de commencement : `أَنْشَأَ`, `عَلِقَ`, `هَبَّ`) ; `practice-2` reformulé pour `لَمْ يَأْتِ` (« après la particule `لَمْ`, le premier mot est un verbe ») ; `vocab-1` : « ici, l'impératif commence par `اِ` ».
