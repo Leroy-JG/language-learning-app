@@ -1,0 +1,65 @@
+{
+  "id": "medine-t3.l11.vocab-1",
+  "type": "vocabulary",
+  "title": "Les mots du cours",
+  "icon": "book",
+  "screens": [
+    { "id": "medine-t3.l11.vocab-1#1", "type": "present", "item": "w:wudu" },
+    { "id": "medine-t3.l11.vocab-1#2", "type": "present", "item": "w:sihha" },
+    { "id": "medine-t3.l11.vocab-1#3", "type": "present", "item": "w:shart" },
+    {
+      "id": "medine-t3.l11.vocab-1#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:shart",
+      "distractors": ["w:rabit", "w:tartib"],
+      "explain": "{ar|شَرْطٌ} : une condition. {ar|رَابِطٌ} est un lien et {ar|تَرْتِيبٌ} un ordre."
+    },
+    { "id": "medine-t3.l11.vocab-1#5", "type": "present", "item": "w:matlub" },
+    { "id": "medine-t3.l11.vocab-1#6", "type": "present", "item": "w:ijtihad" },
+    { "id": "medine-t3.l11.vocab-1#7", "type": "present", "item": "w:maghas" },
+    {
+      "id": "medine-t3.l11.vocab-1#8",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:matlub",
+      "distractors": ["w:mufid", "w:mujtahid"],
+      "explain": "{ar|مَطْلُوبٌ} : demandé, requis. {ar|مُفِيدٌ} veut dire « utile » et {ar|مُجْتَهِدٌ} « studieux »."
+    },
+    { "id": "medine-t3.l11.vocab-1#9", "type": "present", "item": "w:bi-dabt" },
+    { "id": "medine-t3.l11.vocab-1#10", "type": "present", "item": "w:ajib" },
+    {
+      "id": "medine-t3.l11.vocab-1#11",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:wudu", "w:sihha", "w:shart", "w:ijtihad", "w:maghas"]
+    },
+    {
+      "id": "medine-t3.l11.vocab-1#12",
+      "type": "fill_gap",
+      "sentence": "الْوُضُوءُ {0} صِحَّةِ الصَّلَاةِ.",
+      "fr": "Les ablutions sont une condition de la validité de la prière.",
+      "gaps": [ { "answers": ["شَرْطُ"] } ],
+      "options": ["شَرْطُ", "مَطْلُوبٌ", "اجْتِهَادٌ"],
+      "explain": "{ar|شَرْطُ صِحَّةِ الصَّلَاةِ} : « une condition de la validité de la prière » (une annexion, avec {ar|شَرْطُ} sans tanwin)."
+    },
+    {
+      "id": "medine-t3.l11.vocab-1#13",
+      "type": "fill_gap",
+      "sentence": "الِاجْتِهَادُ {0}.",
+      "fr": "L'application est requise.",
+      "gaps": [ { "answers": ["مَطْلُوبٌ"] } ],
+      "options": ["مَطْلُوبٌ", "عَجِيبٌ", "مَغَصٌ"],
+      "explain": "{ar|الِاجْتِهَادُ مَطْلُوبٌ} : « l'application est requise »."
+    },
+    { "id": "medine-t3.l11.vocab-1#14", "type": "build", "item": "w:maghas", "extra": ["ع"] },
+    { "id": "medine-t3.l11.vocab-1#15", "type": "typing", "ask": "fr", "item": "w:ajib" },
+    {
+      "id": "medine-t3.l11.vocab-1#16",
+      "type": "typing",
+      "ask": "audio",
+      "fr": "Je ne sais pas exactement.",
+      "answers": ["لَا أَدْرِي بِالضَّبْطِ."]
+    }
+  ]
+}

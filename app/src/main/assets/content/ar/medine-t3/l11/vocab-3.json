@@ -1,0 +1,71 @@
+{
+  "id": "medine-t3.l11.vocab-3",
+  "type": "vocabulary",
+  "title": "Au club et en classe",
+  "icon": "school",
+  "screens": [
+    { "id": "medine-t3.l11.vocab-3#1", "type": "present", "item": "w:nadi" },
+    { "id": "medine-t3.l11.vocab-3#2", "type": "present", "item": "w:riyadi" },
+    {
+      "id": "medine-t3.l11.vocab-3#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:nadi",
+      "distractors": ["w:malab", "w:madrasa"],
+      "explain": "{ar|نَادٍ} : un club. {ar|مَلْعَبٌ} est un terrain de jeu et {ar|مَدْرَسَةٌ} une école."
+    },
+    { "id": "medine-t3.l11.vocab-3#4", "type": "present", "item": "w:tabashir" },
+    { "id": "medine-t3.l11.vocab-3#5", "type": "present", "item": "w:britaniya" },
+    {
+      "id": "medine-t3.l11.vocab-3#6",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:britaniya",
+      "distractors": ["w:almaniya", "w:ghurfa"],
+      "explain": "{ar|بِرِيطَانِيَا} : la Grande-Bretagne. {ar|أَلْمَانِيَا} est l'Allemagne."
+    },
+    { "id": "medine-t3.l11.vocab-3#7", "type": "present", "item": "w:britani" },
+    { "id": "medine-t3.l11.vocab-3#8", "type": "present", "item": "w:almani" },
+    { "id": "medine-t3.l11.vocab-3#9", "type": "present", "item": "w:bi-khayr" },
+    {
+      "id": "medine-t3.l11.vocab-3#10",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:nadi", "w:tabashir", "w:britani", "w:almani", "w:bi-khayr"]
+    },
+    {
+      "id": "medine-t3.l11.vocab-3#11",
+      "type": "fill_gap",
+      "sentence": "هُوَ {0}، مِنْ أَلْمَانِيَا.",
+      "fr": "Il est allemand, d'Allemagne.",
+      "gaps": [ { "answers": ["أَلْمَانِيٌّ"] } ],
+      "options": ["أَلْمَانِيٌّ", "بِرِيطَانِيٌّ", "رِيَاضِيٌّ"],
+      "explain": "{ar|أَلْمَانِيَا} (l'Allemagne) donne {ar|أَلْمَانِيٌّ} (allemand)."
+    },
+    {
+      "id": "medine-t3.l11.vocab-3#12",
+      "type": "fill_gap",
+      "sentence": "هٰذَا نَادٍ {0}.",
+      "fr": "Ceci est un club sportif.",
+      "gaps": [ { "answers": ["رِيَاضِيٌّ"] } ],
+      "options": ["رِيَاضِيٌّ", "بِرِيطَانِيٌّ", "أَلْمَانِيٌّ"],
+      "explain": "{ar|رِيَاضِيٌّ} veut dire « sportif »."
+    },
+    { "id": "medine-t3.l11.vocab-3#13", "type": "build", "item": "w:tabashir", "extra": ["ت"] },
+    {
+      "id": "medine-t3.l11.vocab-3#14",
+      "type": "order",
+      "fr": "Il y a de la craie dans la boîte.",
+      "answers": [["فِي", "الْعُلْبَةِ", "طَبَاشِيرُ"]],
+      "punctuation": ".",
+      "explain": "Le prédicat {ar|فِي الْعُلْبَةِ} vient d'abord ; le sujet indéfini {ar|طَبَاشِيرُ} vient après."
+    },
+    {
+      "id": "medine-t3.l11.vocab-3#15",
+      "type": "typing",
+      "ask": "audio",
+      "fr": "Je viens de Grande-Bretagne.",
+      "answers": ["أَنَا مِنْ بِرِيطَانِيَا."]
+    }
+  ]
+}

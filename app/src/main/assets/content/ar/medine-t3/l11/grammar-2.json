@@ -1,0 +1,155 @@
+{
+  "id": "medine-t3.l11.grammar-2",
+  "type": "grammar",
+  "title": "Trois sortes de prédicat",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t3.l11.grammar-2#1",
+      "type": "tip",
+      "title": "Le prédicat a trois formes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur range le prédicat en trois sortes : un mot seul, une phrase, ou une quasi-phrase."
+        },
+        {
+          "type": "table",
+          "header": ["Sorte de prédicat", "Exemple", "Sens"],
+          "rows": [
+            ["{ar|مُفْرَدٌ} (un mot seul)", "{ar|زَيْدٌ طَالِبٌ}", "Zayd est étudiant"],
+            [
+              "{ar|جُمْلَةٌ} (une phrase)",
+              "{ar|زَيْدٌ أَبُوهُ مُدَرِّسٌ} ; {ar|زَيْدٌ يَكْتُبُ}",
+              "Zayd, son père est enseignant ; Zayd écrit"
+            ],
+            [
+              "{ar|شِبْهُ جُمْلَةٍ} (une quasi-phrase)",
+              "{ar|زَيْدٌ فِي الْفَصْلِ}",
+              "Zayd est dans la salle de classe"
+            ]
+          ]
+        }
+      ]
+    },
+    { "id": "medine-t3.l11.grammar-2#2", "type": "present", "item": "w:mufrad-2" },
+    {
+      "id": "medine-t3.l11.grammar-2#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:mufrad-2",
+      "distractors": ["w:jumla", "w:kalima"],
+      "explain": "{ar|مُفْرَدٌ} : un mot seul, qui n'est pas une phrase. Ne le confonds pas avec « singulier »."
+    },
+    {
+      "id": "medine-t3.l11.grammar-2#4",
+      "type": "tip",
+      "title": "La quasi-phrase",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Une quasi-phrase n'est pas une vraie phrase (elle n'a ni verbe ni sujet), mais elle peut servir de prédicat. Tu connais déjà ses deux sortes (tome 1, chapitre 8) :"
+        },
+        {
+          "type": "table",
+          "header": ["Sorte", "Exemple", "Sens"],
+          "rows": [
+            [
+              "l'adverbe de lieu ou de temps ({ar|الظَّرْفُ})",
+              "{ar|الْمُدَرِّسُ عِنْدَ الْمُدِيرِ}",
+              "L'enseignant est chez le directeur"
+            ],
+            [
+              "la préposition et son nom ({ar|الْجَارُّ وَالْمَجْرُورُ})",
+              "{ar|الطُّلَّابُ فِي الْمَلْعَبِ}",
+              "Les étudiants sont sur le terrain de jeu"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Ni la phrase ni la quasi-phrase ne portent de damma, mais elles tiennent la place d'un prédicat au nominatif : le professeur dit qu'elles sont {ar|فِي مَحَلِّ رَفْعٍ}. L'adverbe garde sa fatha et le nom après la préposition sa kasra."
+        }
+      ]
+    },
+    { "id": "medine-t3.l11.grammar-2#5", "type": "present", "item": "w:shibh" },
+    { "id": "medine-t3.l11.grammar-2#6", "type": "present", "item": "w:shibh-jumla" },
+    {
+      "id": "medine-t3.l11.grammar-2#7",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:shibh-jumla",
+      "distractors": ["w:jumla", "w:rukn"],
+      "explain": "{ar|شِبْهُ الْجُمْلَةِ} : « ce qui ressemble à une phrase » : un adverbe de lieu ou de temps, ou une préposition avec son nom."
+    },
+    { "id": "medine-t3.l11.grammar-2#8", "type": "present", "item": "w:jar-majrur" },
+    {
+      "id": "medine-t3.l11.grammar-2#9",
+      "type": "sort",
+      "categories": [ { "fr": "un mot seul" }, { "fr": "une phrase" }, { "fr": "une quasi-phrase" } ],
+      "cards": [
+        { "ar": "طَالِبٌ", "category": 0 },
+        { "ar": "يَكْتُبُ", "category": 1 },
+        { "ar": "فِي الْفَصْلِ", "category": 2 },
+        { "ar": "أَبُوهُ مُدَرِّسٌ", "category": 1 },
+        { "ar": "عِنْدَ الْمُدِيرِ", "category": 2 },
+        { "ar": "مُجْتَهِدُونَ", "category": 0 }
+      ],
+      "instruction": "Quelle sorte de prédicat est-ce ?",
+      "explain": "{ar|يَكْتُبُ} contient « il » : c'est une phrase verbale. {ar|مُجْتَهِدُونَ} est un mot seul, même au pluriel."
+    },
+    {
+      "id": "medine-t3.l11.grammar-2#10",
+      "type": "true_false",
+      "statement": { "fr": "Un prédicat au pluriel, comme {ar|جَالِسُونَ}, n'est pas un {ar|مُفْرَدٌ}." },
+      "answer": false,
+      "explain": "{ar|مُفْرَدٌ} s'oppose à {ar|جُمْلَةٌ} : un mot seul est un {ar|مُفْرَدٌ} même s'il est au duel ou au pluriel."
+    },
+    {
+      "id": "medine-t3.l11.grammar-2#11",
+      "type": "spot",
+      "instruction": "Touche le prédicat : c'est une quasi-phrase.",
+      "words": ["الْمُدَرِّسُ", "عِنْدَ", "الْمُدِيرِ."],
+      "answers": [1, 2],
+      "fr": "L'enseignant est chez le directeur.",
+      "explain": "{ar|عِنْدَ الْمُدِيرِ} est un adverbe suivi de son nom : une quasi-phrase."
+    },
+    {
+      "id": "medine-t3.l11.grammar-2#12",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|الْمُؤْمِنُ مِرْآةُ الْمُؤْمِنِ}, quelle sorte de prédicat est {ar|مِرْآةُ الْمُؤْمِنِ} ?" },
+      "choices": [
+        { "fr": "Un mot seul ({ar|مُفْرَدٌ}) : ce n'est pas une phrase" },
+        { "fr": "Une phrase" },
+        { "fr": "Une quasi-phrase" }
+      ],
+      "answer": 0,
+      "explain": "C'est une annexion (deux noms), mais ce n'est pas une phrase : pas de verbe. Le professeur la range parmi les {ar|مُفْرَدٌ}."
+    },
+    {
+      "id": "medine-t3.l11.grammar-2#13",
+      "type": "fill_gap",
+      "sentence": "الطُّلَّابُ {0}.",
+      "fr": "Les étudiants sont dans le terrain de jeu.",
+      "gaps": [ { "answers": ["فِي الْمَلْعَبِ"] } ],
+      "options": ["فِي الْمَلْعَبِ", "جَالِسُونَ", "يَكْتُبُونَ"],
+      "instruction": "Choisis le prédicat qui est une quasi-phrase (une préposition avec son nom).",
+      "explain": "{ar|جَالِسُونَ} est un mot seul et {ar|يَكْتُبُونَ} une phrase verbale. Seul {ar|فِي الْمَلْعَبِ} est une quasi-phrase."
+    },
+    {
+      "id": "medine-t3.l11.grammar-2#14",
+      "type": "order",
+      "fr": "Zayd est dans la salle de classe.",
+      "answers": [["زَيْدٌ", "فِي", "الْفَصْلِ"]],
+      "punctuation": "."
+    },
+    {
+      "id": "medine-t3.l11.grammar-2#15",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les étudiants sont sur le terrain de jeu.",
+      "answers": ["الطُّلَّابُ فِي الْمَلْعَبِ."]
+    }
+  ]
+}

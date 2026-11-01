@@ -1,0 +1,161 @@
+{
+  "id": "medine-t3.l11.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "screens": [
+    {
+      "id": "medine-t3.l11.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Combien de piliers la phrase nominale a-t-elle, et lesquels ?" },
+      "choices": [
+        { "fr": "Deux : le sujet et le prédicat" },
+        { "fr": "Trois : le verbe, le sujet et le complément" },
+        { "fr": "Un seul : le sujet" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur le dit : {ar|الْجُمْلَةُ الِاسْمِيَّةُ لَهَا رُكْنَانِ}, le sujet et le prédicat."
+    },
+    {
+      "id": "medine-t3.l11.quiz#2",
+      "type": "true_false",
+      "statement": { "fr": "En principe, le sujet est au début de la phrase, au nominatif et défini." },
+      "answer": true,
+      "explain": "C'est le principe ({ar|الْأَصْلُ}) ; on a vu les cas où le sujet est indéfini ou passe après le prédicat."
+    },
+    {
+      "id": "medine-t3.l11.quiz#3",
+      "type": "sort",
+      "categories": [ { "fr": "un mot seul" }, { "fr": "une phrase" }, { "fr": "une quasi-phrase" } ],
+      "cards": [
+        { "ar": "وَاقِفٌ", "category": 0 },
+        { "ar": "يَذْهَبُ", "category": 1 },
+        { "ar": "عِنْدَ الْمُدِيرِ", "category": 2 },
+        { "ar": "اسْمُهُ مُنِيرٌ", "category": 1 },
+        { "ar": "فِي الْمَسْجِدِ", "category": 2 },
+        { "ar": "جَالِسُونَ", "category": 0 }
+      ],
+      "instruction": "Quelle sorte de prédicat est-ce ?",
+      "explain": "Un mot seul, même au pluriel ; une phrase (verbale ou nominale) ; une quasi-phrase (adverbe ou préposition, avec leur nom)."
+    },
+    {
+      "id": "medine-t3.l11.quiz#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|الزُّبَيْرُ أَخُوهُ مَرِيضٌ}, quel est le lien entre la phrase prédicat et le sujet ?" },
+      "choices": [
+        { "fr": "Le pronom {ar|هُ} de {ar|أَخُوهُ}" },
+        { "fr": "Le mot {ar|مَرِيضٌ}" },
+        { "fr": "Il n'y a pas de lien" }
+      ],
+      "answer": 0,
+      "explain": "Le pronom collé {ar|هُ} renvoie à {ar|الزُّبَيْرُ}."
+    },
+    {
+      "id": "medine-t3.l11.quiz#5",
+      "type": "fill_gap",
+      "sentence": "الطُّلَّابُ {0}.",
+      "fr": "Les étudiants sont assis.",
+      "gaps": [ { "answers": ["جَالِسُونَ"] } ],
+      "options": ["جَالِسُونَ", "جَالِسٌ", "جَالِسَةٌ"],
+      "explain": "Le prédicat s'accorde avec le sujet : pluriel masculin."
+    },
+    {
+      "id": "medine-t3.l11.quiz#6",
+      "type": "spot",
+      "instruction": "Touche le sujet indéfini.",
+      "words": ["فِي", "الْمَسْجِدِ", "رَجُلٌ."],
+      "answers": [2],
+      "fr": "Il y a un homme dans la mosquée.",
+      "explain": "Le prédicat {ar|فِي الْمَسْجِدِ} passe devant, donc le sujet {ar|رَجُلٌ} peut être indéfini."
+    },
+    {
+      "id": "medine-t3.l11.quiz#7",
+      "type": "question",
+      "prompt": { "fr": "Quand le sujet peut-il être indéfini ?" },
+      "choices": [
+        { "fr": "Quand le prédicat est une quasi-phrase placée avant lui" },
+        { "fr": "Toujours, sans condition" },
+        { "fr": "Quand c'est un nom propre" }
+      ],
+      "answer": 0,
+      "explain": "Aussi quand le sujet est un nom d'interrogation."
+    },
+    {
+      "id": "medine-t3.l11.quiz#8",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|مَنْ مَرِيضٌ؟}, le sujet {ar|مَنْ} est devant parce que c'est un nom d'interrogation." },
+      "answer": true,
+      "explain": "Un nom d'interrogation sujet doit être devant ; un nom d'interrogation prédicat aussi."
+    },
+    {
+      "id": "medine-t3.l11.quiz#9",
+      "type": "sort",
+      "categories": [ { "fr": "le sujet" }, { "fr": "le prédicat" } ],
+      "cards": [
+        { "ar": "مَا بِهِ؟", "category": 0 },
+        { "ar": "مَنْ نَاجِحٌ؟", "category": 0 },
+        { "ar": "مَا اسْمُهُ؟", "category": 1 },
+        { "ar": "كَيْفَ حَالُهُ؟", "category": 1 },
+        { "ar": "مَنْ هُوَ؟", "category": 1 }
+      ],
+      "instruction": "Dans cette question, le nom d'interrogation est-il le sujet ou le prédicat ?",
+      "explain": "{ar|مَا بِهِ؟} et {ar|مَنْ نَاجِحٌ؟} : le nom d'interrogation est le sujet. Dans les trois autres, c'est le prédicat."
+    },
+    {
+      "id": "medine-t3.l11.quiz#10",
+      "type": "question",
+      "prompt": { "fr": "On demande {ar|كَيْفَ حَالُكَ؟} et on répond {ar|بِخَيْرٍ}. Qu'est-ce qui est sous-entendu ?" },
+      "choices": [ { "fr": "Le sujet {ar|أَنَا}" }, { "fr": "Le prédicat" }, { "fr": "Un verbe" } ],
+      "answer": 0,
+      "explain": "La phrase complète est {ar|أَنَا بِخَيْرٍ} : on a supprimé le sujet, qui est connu."
+    },
+    {
+      "id": "medine-t3.l11.quiz#11",
+      "type": "order",
+      "fr": "Les deux portes sont fermées.",
+      "answers": [["الْبَابَانِ", "مُغْلَقَانِ"]],
+      "punctuation": ".",
+      "explain": "Le sujet est au duel, le prédicat aussi."
+    },
+    {
+      "id": "medine-t3.l11.quiz#12",
+      "type": "question",
+      "prompt": { "fr": "Que vaut {ar|أَنْ تَقْرَأَ} dans {ar|أَنْ تَقْرَأَ مُفِيدٌ} ?" },
+      "choices": [
+        { "fr": "Un nom d'action reconstitué, qui est le sujet" },
+        { "fr": "Un verbe, qui est le prédicat" },
+        { "fr": "Une quasi-phrase" }
+      ],
+      "answer": 0,
+      "explain": "{ar|أَنْ تَقْرَأَ} équivaut à « la lecture » : c'est le sujet. Le prédicat est {ar|مُفِيدٌ}."
+    },
+    {
+      "id": "medine-t3.l11.quiz#13",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:rukn", "w:shibh-jumla", "w:rabit", "w:mutabaqa", "w:muqaddam"]
+    },
+    {
+      "id": "medine-t3.l11.quiz#14",
+      "type": "fill_gap",
+      "sentence": "الْحَمْدُ {0}.",
+      "fr": "La louange est à Allah.",
+      "gaps": [ { "answers": ["لِلَّهِ"] } ],
+      "options": ["لِلَّهِ", "اللَّهُ", "بِاللَّهِ"],
+      "explain": "{ar|لِلَّهِ} : le prédicat est une préposition avec son nom."
+    },
+    {
+      "id": "medine-t3.l11.quiz#15",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Quel est ton nom ?",
+      "answers": ["مَا اسْمُكَ؟"]
+    },
+    {
+      "id": "medine-t3.l11.quiz#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les écoles sont nombreuses.",
+      "answers": ["الْمَدَارِسُ كَثِيرَةٌ."]
+    }
+  ]
+}

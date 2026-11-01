@@ -1,0 +1,131 @@
+{
+  "id": "medine-t3.l11.practice-6",
+  "type": "grammar",
+  "title": "Le tableau du sujet",
+  "icon": "puzzle",
+  "screens": [
+    { "id": "medine-t3.l11.practice-6#1", "type": "present", "item": "w:shakk" },
+    {
+      "id": "medine-t3.l11.practice-6#2",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:shakk",
+      "distractors": ["w:shart", "w:maghas"],
+      "explain": "{ar|شَكٌّ} : un doute. {ar|شَرْطٌ} est une condition et {ar|مَغَصٌ} un mal de ventre."
+    },
+    {
+      "id": "medine-t3.l11.practice-6#3",
+      "type": "tip",
+      "title": "Le tableau des états du sujet",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur analyse sept phrases : le sujet est-il défini, devant ou après, et pourquoi ?"
+        },
+        {
+          "type": "table",
+          "header": ["Phrase", "Sujet", "Place", "Raison"],
+          "rows": [
+            ["{ar|اللَّهُ غَفُورٌ}", "défini", "devant", "c'est le principe"],
+            ["{ar|عَجِيبٌ كَلَامُهُ}", "défini", "après", "c'est permis : le prédicat {ar|عَجِيبٌ} est devant"],
+            [
+              "{ar|عِنْدَكَ سَيَّارَةٌ}",
+              "indéfini",
+              "après",
+              "le sujet est indéfini et le prédicat est une quasi-phrase"
+            ],
+            [
+              "{ar|أَفِي اللَّهِ شَكٌّ؟}",
+              "indéfini",
+              "après",
+              "le sujet est indéfini et le prédicat est une quasi-phrase"
+            ],
+            ["{ar|مَنْ غَائِبٌ؟}", "indéfini", "devant", "le sujet est un nom d'interrogation"],
+            ["{ar|مَنْ أَنْتَ؟}", "défini", "après", "le prédicat est un nom d'interrogation"],
+            [
+              "{ar|وَأَنْ تَصُومُوا خَيْرٌ لَكُمْ}",
+              "défini",
+              "devant",
+              "c'est le principe : {ar|أَنْ تَصُومُوا} équivaut à {ar|صِيَامُكُمْ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le dernier sujet est défini parce que {ar|أَنْ تَصُومُوا} équivaut à {ar|صِيَامُكُمْ} (« votre jeûne »), un nom défini par son pronom. L'exemple {ar|أَفِي اللَّهِ شَكٌّ؟} est un verset (Coran 14:10)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l11.practice-6#4",
+      "type": "sort",
+      "categories": [ { "fr": "le sujet est devant" }, { "fr": "le sujet est après le prédicat" } ],
+      "cards": [
+        { "ar": "اللَّهُ غَفُورٌ", "category": 0 },
+        { "ar": "عِنْدَكَ سَيَّارَةٌ", "category": 1 },
+        { "ar": "مَنْ غَائِبٌ؟", "category": 0 },
+        { "ar": "أَفِي اللَّهِ شَكٌّ؟", "category": 1 },
+        { "ar": "مَنْ أَنْتَ؟", "category": 1 },
+        { "ar": "عَجِيبٌ كَلَامُهُ", "category": 1 }
+      ],
+      "instruction": "Le sujet est-il devant ou après le prédicat ?",
+      "explain": "Après : un sujet indéfini avec une quasi-phrase devant ; un prédicat interrogatif ; un prédicat avancé comme {ar|عَجِيبٌ}."
+    },
+    {
+      "id": "medine-t3.l11.practice-6#5",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi le sujet {ar|شَكٌّ} est-il indéfini dans {ar|أَفِي اللَّهِ شَكٌّ؟} ?" },
+      "choices": [
+        { "fr": "Parce que le prédicat {ar|فِي اللَّهِ} est une quasi-phrase placée avant" },
+        { "fr": "Parce que c'est un nom d'interrogation" },
+        { "fr": "Parce que c'est un nom propre" }
+      ],
+      "answer": 0,
+      "explain": "Un sujet indéfini est permis quand le prédicat est une quasi-phrase placée avant lui."
+    },
+    {
+      "id": "medine-t3.l11.practice-6#6",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|عَجِيبٌ كَلَامُهُ}, le professeur dit que mettre le prédicat devant est permis." },
+      "answer": true,
+      "explain": "Le tableau précise : {ar|هٰذَا جَائِزٌ} (« c'est permis »)."
+    },
+    {
+      "id": "medine-t3.l11.practice-6#7",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|مَنْ أَنْتَ؟}, pourquoi le sujet {ar|أَنْتَ} est-il après le prédicat ?" },
+      "choices": [
+        { "fr": "Parce que le prédicat est un nom d'interrogation, qui doit passer devant" },
+        { "fr": "Parce que {ar|أَنْتَ} est indéfini" },
+        { "fr": "Parce qu'il y a un verbe" }
+      ],
+      "answer": 0,
+      "explain": "Un nom d'interrogation prédicat passe toujours devant : {ar|مَنْ} est le prédicat, {ar|أَنْتَ} le sujet."
+    },
+    {
+      "id": "medine-t3.l11.practice-6#8",
+      "type": "fill_gap",
+      "sentence": "أَفِي اللَّهِ {0}؟",
+      "fr": "Y a-t-il un doute au sujet d'Allah ?",
+      "gaps": [ { "answers": ["شَكٌّ"] } ],
+      "options": ["شَكٌّ", "شَرْطٌ", "مَغَصٌ"],
+      "explain": "{ar|شَكٌّ} est le sujet indéfini ; {ar|فِي اللَّهِ} le prédicat, devant."
+    },
+    {
+      "id": "medine-t3.l11.practice-6#9",
+      "type": "order",
+      "fr": "Ses paroles sont étonnantes.",
+      "answers": [["عَجِيبٌ", "كَلَامُهُ"], ["كَلَامُهُ", "عَجِيبٌ"]],
+      "punctuation": ".",
+      "explain": "Les deux ordres sont justes : le plus courant est {ar|كَلَامُهُ عَجِيبٌ} ; le professeur donne aussi {ar|عَجِيبٌ كَلَامُهُ}."
+    },
+    {
+      "id": "medine-t3.l11.practice-6#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Qui es-tu ?",
+      "answers": ["مَنْ أَنْتَ؟"]
+    }
+  ]
+}

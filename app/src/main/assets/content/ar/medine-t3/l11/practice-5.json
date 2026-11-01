@@ -1,0 +1,99 @@
+{
+  "id": "medine-t3.l11.practice-5",
+  "type": "grammar",
+  "title": "Le sujet et le prédicat du texte",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t3.l11.practice-5#1",
+      "type": "tip",
+      "title": "Exercices 7 et 8 : chercher dans le texte",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre demande de relever dans le texte des phrases nominales dont le sujet est supprimé (exercice 7), puis tous les sujets et prédicats avec la sorte de chaque prédicat (exercice 8)."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans le texte, les réponses d'un mot ({ar|مُنِيرٌ}, {ar|بِرِيطَانِيٌّ}, {ar|بِخَيْرٍ}) sont des phrases nominales dont le sujet est sous-entendu."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l11.practice-5#2",
+      "type": "sort",
+      "categories": [ { "fr": "un mot seul" }, { "fr": "une phrase" }, { "fr": "une quasi-phrase" } ],
+      "cards": [
+        { "ar": "أَنَا مَطْلُوبٌ", "category": 0 },
+        { "ar": "الْمَدَارِسُ كَثِيرَةٌ", "category": 0 },
+        { "ar": "بِهِ مَغَصٌ", "category": 2 },
+        { "ar": "لَدَيْكَ سُؤَالٌ", "category": 2 },
+        { "ar": "الزُّبَيْرُ أَخُوهُ مَرِيضٌ", "category": 1 },
+        { "ar": "الْحَسَنُ ذَهَبَ إِلَى غُرْفَةِ الْمُرَاقِبِ", "category": 1 },
+        { "ar": "حَامِدٌ عِنْدَ الْمُدِيرِ", "category": 2 },
+        { "ar": "عُمَرُ غَائِبٌ", "category": 0 }
+      ],
+      "instruction": "Quelle sorte de prédicat contient cette phrase du texte ?",
+      "explain": "Dans {ar|بِهِ مَغَصٌ} et {ar|لَدَيْكَ سُؤَالٌ}, le prédicat ({ar|بِهِ}, {ar|لَدَيْكَ}) est une quasi-phrase placée avant le sujet."
+    },
+    {
+      "id": "medine-t3.l11.practice-5#3",
+      "type": "spot",
+      "instruction": "Touche le prédicat (une quasi-phrase).",
+      "words": ["هَلْ", "لَدَيْكَ", "سُؤَالٌ؟"],
+      "answers": [1],
+      "fr": "As-tu une question ?",
+      "explain": "{ar|لَدَيْكَ} (« chez toi ») est le prédicat ; le sujet indéfini est {ar|سُؤَالٌ}."
+    },
+    {
+      "id": "medine-t3.l11.practice-5#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|أَنَا مَطْلُوبٌ الْآنَ فِي النَّادِي}, quel est le sujet ?" },
+      "choices": [ { "ar": "أَنَا" }, { "ar": "مَطْلُوبٌ" }, { "ar": "النَّادِي" } ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t3.l11.dialogue-1#1" },
+      "explain": "Le sujet est le pronom {ar|أَنَا}. Le prédicat est {ar|مَطْلُوبٌ}, un mot seul."
+    },
+    {
+      "id": "medine-t3.l11.practice-5#5",
+      "type": "true_false",
+      "statement": { "fr": "Dans la réponse {ar|بِخَيْرٍ}, le sujet {ar|أَنَا} est sous-entendu." },
+      "answer": true,
+      "context": { "dialogue": "medine-t3.l11.dialogue-2#1" },
+      "explain": "Munīr répond à {ar|كَيْفَ حَالُكَ؟} : {ar|(أَنَا) بِخَيْرٍ}."
+    },
+    {
+      "id": "medine-t3.l11.practice-5#6",
+      "type": "question",
+      "prompt": { "fr": "Dans la réponse {ar|مُنِيرٌ} à la question {ar|مَا اسْمُكَ؟}, quel est le sujet sous-entendu ?" },
+      "choices": [ { "ar": "اسْمِي" }, { "ar": "أَنَا" }, { "ar": "هٰذَا" } ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t3.l11.dialogue-2#1" },
+      "explain": "La phrase complète est {ar|اسْمِي مُنِيرٌ}."
+    },
+    {
+      "id": "medine-t3.l11.practice-5#7",
+      "type": "question",
+      "prompt": { "fr": "Dans la réponse {ar|لَا. بِرِيطَانِيٌّ}, quel est le sujet sous-entendu ?" },
+      "choices": [ { "ar": "أَنَا" }, { "ar": "اسْمِي" }, { "ar": "هُوَ" } ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t3.l11.dialogue-2#1" },
+      "explain": "Munīr parle de lui : {ar|(أَنَا) بِرِيطَانِيٌّ}."
+    },
+    {
+      "id": "medine-t3.l11.practice-5#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je suis britannique.",
+      "answers": ["أَنَا بِرِيطَانِيٌّ."]
+    },
+    {
+      "id": "medine-t3.l11.practice-5#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Mon nom est Munīr.",
+      "answers": ["اسْمِي مُنِيرٌ."]
+    }
+  ]
+}

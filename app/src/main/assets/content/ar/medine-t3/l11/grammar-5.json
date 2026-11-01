@@ -1,0 +1,166 @@
+{
+  "id": "medine-t3.l11.grammar-5",
+  "type": "grammar",
+  "title": "Le sujet : nature et état",
+  "icon": "pointing",
+  "screens": [
+    { "id": "medine-t3.l11.grammar-5#1", "type": "present", "item": "w:qiraa" },
+    { "id": "medine-t3.l11.grammar-5#2", "type": "present", "item": "w:julus" },
+    {
+      "id": "medine-t3.l11.grammar-5#3",
+      "type": "tip",
+      "title": "Un nom, ou un nom d'action reconstitué",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le sujet est un **nom explicite** ({ar|اِسْمٌ صَرِيحٌ}) ou un **nom d'action reconstitué** ({ar|مَصْدَرٌ مُؤَوَّلٌ}), deux termes du chapitre 10."
+        },
+        {
+          "type": "table",
+          "header": ["Sorte de sujet", "Exemple", "Sens"],
+          "rows": [
+            ["nom explicite", "{ar|اللَّهُ رَبُّنَا}", "Allah est notre Seigneur"],
+            ["nom explicite", "{ar|نَحْنُ طُلَّابٌ}", "Nous sommes étudiants"],
+            ["nom explicite", "{ar|الْقِرَاءَةُ مُفِيدَةٌ}", "La lecture est utile"],
+            ["nom explicite", "{ar|الْجُلُوسُ هُنَا مَمْنُوعٌ}", "S'asseoir ici est interdit"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Pour le nom d'action reconstitué, le professeur cite deux versets où {ar|أَنْ} et un verbe ouvrent la phrase :"
+        },
+        {
+          "type": "example",
+          "ar": "وَأَنْ تَصُومُوا خَيْرٌ لَكُمْ.",
+          "fr": "Et que vous jeûniez est meilleur pour vous (Coran 2:184)."
+        },
+        {
+          "type": "example",
+          "ar": "وَأَنْ تَعْفُوا أَقْرَبُ لِلتَّقْوَى.",
+          "fr": "Et que vous pardonniez est plus proche de la piété (Coran 2:237)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l11.grammar-5#4",
+      "type": "sort",
+      "categories": [ { "fr": "un nom explicite" }, { "fr": "un nom d'action reconstitué" } ],
+      "cards": [
+        { "ar": "الْقِرَاءَةُ", "category": 0 },
+        { "ar": "أَنْ تَقْرَأَ", "category": 1 },
+        { "ar": "نَحْنُ", "category": 0 },
+        { "ar": "أَنْ تَجْلِسُوا هُنَا", "category": 1 },
+        { "ar": "الْجُلُوسُ", "category": 0 },
+        { "ar": "أَنْ نَصُومَ", "category": 1 }
+      ],
+      "instruction": "Le sujet est-il un nom explicite ou un nom d'action reconstitué ?",
+      "explain": "Un nom explicite est un seul nom (ou un pronom) ; le nom d'action reconstitué s'écrit avec {ar|أَنْ} et un verbe."
+    },
+    {
+      "id": "medine-t3.l11.grammar-5#5",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|أَنْ تَقْرَأَ مُفِيدٌ}, le sujet est un nom d'action reconstitué." },
+      "answer": true,
+      "explain": "{ar|أَنْ تَقْرَأَ} équivaut à « le fait de lire » : un nom d'action reconstitué. Le prédicat est {ar|مُفِيدٌ}."
+    },
+    {
+      "id": "medine-t3.l11.grammar-5#6",
+      "type": "spot",
+      "instruction": "Touche les mots qui valent un nom d'action (le sujet).",
+      "words": ["أَنْ", "تَحْضُرَ", "الدَّرْسَ", "خَيْرٌ", "لَكَ."],
+      "answers": [0, 1, 2],
+      "fr": "Que tu assistes au cours est meilleur pour toi.",
+      "explain": "{ar|أَنْ تَحْضُرَ الدَّرْسَ} veut dire « le fait d'assister au cours » : c'est le sujet. {ar|خَيْرٌ لَكَ} est le prédicat."
+    },
+    { "id": "medine-t3.l11.grammar-5#7", "type": "present", "item": "w:mushrik" },
+    {
+      "id": "medine-t3.l11.grammar-5#8",
+      "type": "tip",
+      "title": "Le sujet est, en principe, défini",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur souligne, dans chaque exemple, le sujet. Tu connais ces sortes de noms définis (chapitre 8) :"
+        },
+        {
+          "type": "table",
+          "header": ["Sujet", "Sorte de nom défini", "Phrase du livre"],
+          "rows": [
+            ["{ar|مُحَمَّدٌ}", "nom propre", "{ar|مُحَمَّدٌ رَسُولُ اللَّهِ} : Muḥammad est le messager d'Allah"],
+            ["{ar|أَنَا}", "pronom", "{ar|أَنَا مُدَرِّسٌ} : je suis enseignant"],
+            ["{ar|هٰذَا}", "démonstratif", "{ar|هٰذَا مَسْجِدٌ} : ceci est une mosquée"],
+            [
+              "{ar|الَّذِي}",
+              "relatif (avec la phrase qui le suit)",
+              "{ar|الَّذِي يَعْبُدُ غَيْرَ اللَّهِ مُشْرِكٌ} : celui qui adore autre qu'Allah est un polythéiste"
+            ],
+            [
+              "{ar|الْقُرْآنُ}",
+              "nom avec {ar|الْ}",
+              "{ar|الْقُرْآنُ كِتَابُ اللَّهِ} : le Coran est le livre d'Allah"
+            ],
+            [
+              "{ar|مِفْتَاحُ الْجَنَّةِ}",
+              "nom annexé à un défini",
+              "{ar|مِفْتَاحُ الْجَنَّةِ الصَّلَاةُ} : la clé du Paradis, c'est la prière"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans la dernière phrase, les deux noms sont définis : le professeur souligne comme sujet {ar|مِفْتَاحُ الْجَنَّةِ}, le nom dont on parle."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l11.grammar-5#9",
+      "type": "question",
+      "prompt": {
+        "fr": "Dans {ar|الَّذِي يَعْبُدُ غَيْرَ اللَّهِ مُشْرِكٌ}, quel mot le professeur souligne-t-il comme sujet ?"
+      },
+      "choices": [ { "ar": "الَّذِي" }, { "ar": "يَعْبُدُ" }, { "ar": "مُشْرِكٌ" } ],
+      "answer": 0,
+      "explain": "Le sujet est le relatif {ar|الَّذِي}, un nom défini. La phrase {ar|يَعْبُدُ غَيْرَ اللَّهِ} le complète ; le prédicat est {ar|مُشْرِكٌ}."
+    },
+    {
+      "id": "medine-t3.l11.grammar-5#10",
+      "type": "sort",
+      "categories": [ { "fr": "un pronom" }, { "fr": "un démonstratif" }, { "fr": "un nom avec {ar|الْ}" } ],
+      "cards": [
+        { "ar": "أَنَا", "category": 0 },
+        { "ar": "هٰذَا", "category": 1 },
+        { "ar": "الْقُرْآنُ", "category": 2 },
+        { "ar": "نَحْنُ", "category": 0 },
+        { "ar": "هٰذِهِ", "category": 1 },
+        { "ar": "الْمَسْجِدُ", "category": 2 },
+        { "ar": "هُوَ", "category": 0 }
+      ],
+      "instruction": "Quelle sorte de nom défini est le sujet ?",
+      "explain": "{ar|أَنَا}, {ar|نَحْنُ} et {ar|هُوَ} sont des pronoms ; {ar|هٰذَا} et {ar|هٰذِهِ} des démonstratifs ; {ar|الْقُرْآنُ} et {ar|الْمَسْجِدُ} portent l'article."
+    },
+    {
+      "id": "medine-t3.l11.grammar-5#11",
+      "type": "fill_gap",
+      "sentence": "{0} رَسُولُ اللَّهِ.",
+      "fr": "Muḥammad est le messager d'Allah.",
+      "gaps": [ { "answers": ["مُحَمَّدٌ"] } ],
+      "options": ["مُحَمَّدٌ", "رَجُلٌ", "طَالِبٌ"],
+      "explain": "Le sujet est un nom propre, donc défini : {ar|مُحَمَّدٌ}. {ar|رَجُلٌ} et {ar|طَالِبٌ} sont indéfinis."
+    },
+    {
+      "id": "medine-t3.l11.grammar-5#12",
+      "type": "order",
+      "fr": "Je suis enseignant.",
+      "answers": [["أَنَا", "مُدَرِّسٌ"]],
+      "punctuation": "."
+    },
+    {
+      "id": "medine-t3.l11.grammar-5#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "La lecture est utile.",
+      "answers": ["الْقِرَاءَةُ مُفِيدَةٌ."]
+    }
+  ]
+}

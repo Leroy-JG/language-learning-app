@@ -1,0 +1,125 @@
+{
+  "id": "medine-t3.l11.grammar-1",
+  "type": "grammar",
+  "title": "Les deux piliers",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l11.grammar-1#1",
+      "type": "tip",
+      "title": "Deux piliers",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La phrase nominale (tome 1, chapitre 8) a deux **piliers** : le sujet {ar|الْمُبْتَدَأُ} et le prédicat {ar|الْخَبَرُ}. Le professeur le dit ainsi :"
+        },
+        {
+          "type": "example",
+          "ar": "الْجُمْلَةُ الِاسْمِيَّةُ لَهَا رُكْنَانِ.",
+          "fr": "La phrase nominale a deux piliers."
+        },
+        {
+          "type": "paragraph",
+          "text": "On part d'un nom dont on parle (le sujet), puis on dit quelque chose de lui (le prédicat)."
+        },
+        {
+          "type": "table",
+          "header": ["Pilier", "Ce qu'il fait", "Dans {ar|الْقَمَرُ جَمِيلٌ}"],
+          "rows": [
+            ["{ar|الْمُبْتَدَأُ}", "le nom dont on parle", "{ar|الْقَمَرُ} (la lune)"],
+            ["{ar|الْخَبَرُ}", "ce qu'on dit du sujet", "{ar|جَمِيلٌ} (beau)"]
+          ]
+        }
+      ]
+    },
+    { "id": "medine-t3.l11.grammar-1#2", "type": "present", "item": "w:rukn" },
+    {
+      "id": "medine-t3.l11.grammar-1#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:rukn",
+      "distractors": ["w:jumla", "w:kalima"],
+      "explain": "{ar|رُكْنٌ} : un pilier, un élément indispensable. {ar|جُمْلَةٌ} est une phrase et {ar|كَلِمَةٌ} un mot."
+    },
+    {
+      "id": "medine-t3.l11.grammar-1#4",
+      "type": "tip",
+      "title": "Le principe : ce qui est normal",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur appelle {ar|الْأَصْلُ} (« l'origine », vu au chapitre 5 de ce tome) ce qui est **normal** pour chaque pilier."
+        },
+        {
+          "type": "table",
+          "header": ["Pilier", "Ce qui est normal"],
+          "rows": [
+            ["le sujet", "1. il est au début de la phrase nominale ; 2. il est au nominatif ; 3. il est défini"],
+            ["le prédicat", "1. il vient après le sujet ; 2. il complète le sens de la phrase avec le sujet"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "C'est le principe, pas une obligation : dans ce chapitre, tu vas voir quand le sujet peut être indéfini, quand le prédicat passe devant, et quand on supprime le sujet."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l11.grammar-1#5",
+      "type": "spot",
+      "instruction": "Touche le sujet (le nom dont on parle).",
+      "words": ["اللَّهُ", "غَفُورٌ."],
+      "answers": [0],
+      "fr": "Allah est très pardonneur.",
+      "explain": "On parle d'Allah : {ar|اللَّهُ} est le sujet. {ar|غَفُورٌ} dit ce qu'il est : c'est le prédicat."
+    },
+    {
+      "id": "medine-t3.l11.grammar-1#6",
+      "type": "spot",
+      "instruction": "Touche le prédicat (ce qu'on dit du sujet).",
+      "words": ["الْمَدْرَسَةُ", "جَدِيدَةٌ."],
+      "answers": [1],
+      "fr": "L'école est neuve.",
+      "explain": "{ar|جَدِيدَةٌ} complète le sens : c'est le prédicat. {ar|الْمَدْرَسَةُ} est le sujet."
+    },
+    {
+      "id": "medine-t3.l11.grammar-1#7",
+      "type": "sort",
+      "categories": [ { "fr": "le sujet" }, { "fr": "le prédicat" } ],
+      "cards": [
+        { "fr": "Le nom dont on parle", "category": 0 },
+        { "fr": "Ce qu'on dit du sujet", "category": 1 },
+        { "fr": "En principe, il est défini", "category": 0 },
+        { "fr": "Il complète le sens de la phrase", "category": 1 },
+        { "fr": "En principe, il commence la phrase", "category": 0 },
+        { "fr": "En principe, il vient après le sujet", "category": 1 }
+      ],
+      "instruction": "Range chaque phrase : de quel pilier parle-t-elle ?",
+      "explain": "Le sujet ouvre la phrase et il est défini ; le prédicat le suit et complète le sens."
+    },
+    {
+      "id": "medine-t3.l11.grammar-1#8",
+      "type": "true_false",
+      "statement": { "fr": "En principe, le sujet d'une phrase nominale est indéfini." },
+      "answer": false,
+      "explain": "Le principe est qu'il soit défini ({ar|مَعْرِفَةٌ}) : on sait de qui on parle. L'indéfini n'est permis que dans certains cas, qu'on verra plus loin."
+    },
+    {
+      "id": "medine-t3.l11.grammar-1#9",
+      "type": "order",
+      "fr": "La lune est belle.",
+      "answers": [["الْقَمَرُ", "جَمِيلٌ"]],
+      "punctuation": ".",
+      "instruction": "Remets les mots dans l'ordre normal (le principe).",
+      "explain": "Le sujet d'abord, puis le prédicat : c'est l'ordre normal."
+    },
+    {
+      "id": "medine-t3.l11.grammar-1#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Allah est très pardonneur.",
+      "answers": ["اللَّهُ غَفُورٌ."]
+    }
+  ]
+}

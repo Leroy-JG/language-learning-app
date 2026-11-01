@@ -1,0 +1,94 @@
+{
+  "id": "medine-t3.l11.practice-4",
+  "type": "grammar",
+  "title": "Un prédicat qui est une phrase",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l11.practice-4#1",
+      "type": "tip",
+      "title": "Exercice 6 : le nom entre parenthèses",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne un sujet et un nom entre parenthèses : ce nom ouvre la phrase-prédicat, et son pronom est le lien."
+        },
+        {
+          "type": "table",
+          "header": ["Sujet", "Nom donné", "Phrase obtenue"],
+          "rows": [
+            ["{ar|أَحْمَدُ}", "{ar|أَخُوهُ}", "{ar|أَحْمَدُ أَخُوهُ مُجْتَهِدٌ}"],
+            ["{ar|سَيَّارَتُكَ}", "{ar|لَوْنُهَا}", "{ar|سَيَّارَتُكَ لَوْنُهَا جَمِيلٌ}"],
+            [
+              "{ar|الْكُتُبُ الْأَجْنَبِيَّةُ}",
+              "{ar|ثَمَنُهَا}",
+              "{ar|الْكُتُبُ الْأَجْنَبِيَّةُ ثَمَنُهَا قَلِيلٌ}"
+            ],
+            ["{ar|الطَّالِبُ الْجَدِيدُ}", "{ar|اسْمُهُ}", "{ar|الطَّالِبُ الْجَدِيدُ اسْمُهُ مُنِيرٌ}"],
+            ["{ar|اللَّهُ}", "{ar|فَضْلُهُ}", "{ar|اللَّهُ فَضْلُهُ كَبِيرٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le livre laisse le choix du prédicat final ; les phrases ci-dessus sont des modèles."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l11.practice-4#2",
+      "type": "order",
+      "fr": "Aḥmad, son frère est studieux.",
+      "answers": [["أَحْمَدُ", "أَخُوهُ", "مُجْتَهِدٌ"]],
+      "punctuation": ".",
+      "explain": "Le sujet {ar|أَحْمَدُ} ; le prédicat, la phrase {ar|أَخُوهُ مُجْتَهِدٌ} ; le lien est le {ar|هُ}."
+    },
+    {
+      "id": "medine-t3.l11.practice-4#3",
+      "type": "fill_gap",
+      "sentence": "سَيَّارَتُكَ {0} جَمِيلٌ.",
+      "fr": "Ta voiture, sa couleur est belle.",
+      "gaps": [ { "answers": ["لَوْنُهَا"] } ],
+      "options": ["لَوْنُهَا", "لَوْنُهُ", "لَوْنُكَ"],
+      "explain": "Le lien doit renvoyer à {ar|سَيَّارَتُكَ}, féminin : {ar|هَا}. {ar|لَوْنُهُ} serait « sa couleur à lui » ; {ar|لَوْنُكَ} « ta couleur »."
+    },
+    {
+      "id": "medine-t3.l11.practice-4#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|الْكُتُبُ الْأَجْنَبِيَّةُ ثَمَنُهَا قَلِيلٌ}, quel est le prédicat de toute la phrase ?" },
+      "choices": [ { "ar": "ثَمَنُهَا قَلِيلٌ" }, { "ar": "قَلِيلٌ" }, { "ar": "الْكُتُبُ الْأَجْنَبِيَّةُ" } ],
+      "answer": 0,
+      "explain": "Le prédicat est la phrase entière {ar|ثَمَنُهَا قَلِيلٌ}, avec son propre sujet {ar|ثَمَنُهَا} et son propre prédicat {ar|قَلِيلٌ}."
+    },
+    {
+      "id": "medine-t3.l11.practice-4#5",
+      "type": "order",
+      "fr": "Allah, sa faveur est grande.",
+      "answers": [["اللَّهُ", "فَضْلُهُ", "كَبِيرٌ"]],
+      "punctuation": "."
+    },
+    {
+      "id": "medine-t3.l11.practice-4#6",
+      "type": "spot",
+      "instruction": "Touche le lien.",
+      "words": ["اللَّهُ", "فَضْلُهُ", "كَبِيرٌ."],
+      "answers": [1],
+      "fr": "Allah, sa faveur est grande.",
+      "explain": "Le pronom {ar|هُ} de {ar|فَضْلُهُ} renvoie à {ar|اللَّهُ} : c'est le lien."
+    },
+    {
+      "id": "medine-t3.l11.practice-4#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les livres étrangers, leur prix est bas.",
+      "answers": ["الْكُتُبُ الْأَجْنَبِيَّةُ ثَمَنُهَا قَلِيلٌ."]
+    },
+    {
+      "id": "medine-t3.l11.practice-4#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ta voiture, sa couleur est belle.",
+      "answers": ["سَيَّارَتُكَ لَوْنُهَا جَمِيلٌ."]
+    }
+  ]
+}
