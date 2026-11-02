@@ -64,3 +64,12 @@ Outils de la palette : `sort` (quel mot met le verbe au jussif, kasra ou sukūn,
 ## Notions hors programme laissées de côté
 
 La `نُدْبَةٌ` complète (les particules `وَا` et `يَا`, les noms annexés, le `ه` du silence) ; le lām de l'ordre avec la deuxième personne (`لِتَقُمْ`) ; la kasra possible après `ثُمَّ` ; le jussif après d'autres demandes (question, souhait, proposition) ; le lām de l'ordre précédé de `أَوْ` ; le sukūn du lām de l'ordre après `لَ` ; les verbes doublés au jussif (`يَسُبَّ`) ; la différence entre `لَا` qui interdit et `لَا` qui nie, au-delà du sukūn.
+
+## Remarques des relecteurs, traitées
+
+- **Français** : « alors que » (= « tandis que ») remplacé par « donc » ou « alors, » ; `فَلْيَذْهَبْ مَعِي عَدْنَانُ` se traduit « que ʿAdnān **aille** avec moi » (`يَذْهَبْ`, pas « vienne ») ; `لَا يَسْخَرْ بَعْضُكُمْ مِنْ بَعْضٍ` et `لَا يَضْرِبْ بَعْضُكُمْ بَعْضًا` se traduisent à la 3ᵉ personne (« que certains d'entre vous ne se moquent pas des autres ») ; « Qui va la lire ? » (présent).
+- **Règle du lām** : le sukūn après `وَ` / `فَ` / `ثُمَّ` est présenté comme la règle du professeur (« en général ») ; les vrai/faux commencent par « Selon le professeur ».
+- **Jussif en réponse à une demande** : la condition est précisée (le verbe dit le résultat) ; dans l'exercice 12, `قِفْ أَشْتَرِ كِتَابًا` et `تَعَالَ أَقُلْ لَكَ شَيْئًا` se traduisent au futur (« Arrête-toi : j'achèterai un livre », « Viens : je te dirai quelque chose »), avec une note sur la première personne.
+- **Tableau toi / lui / elle / eux / nous** (`grammar-3`) : `لِتَكْتُبْ` et `لِيَكْتُبُوا` ajoutés, avec une note d'accord.
+- **Ordres de mots acceptés** : vocatif en tête (`يَا أُسْتَاذُ لَمْ أَجِدْ دَفْتَرِي`), complément avant le sujet (`لَا يَنَمْ فِي الْفَصْلِ أَحَدٌ`, `فَلْيَذْهَبْ عَدْنَانُ مَعِي`), phrase nominale à verbe (`الطَّالِبُ كَتَبَ…`).
+- **`w:sakan`** : le français (« un logement, une résidence ») se distingue de `w:maskan` (tome 3, chapitre 6 : « une habitation ») ; l'élément n'est plus demandé seul en saisie (on aurait refusé `مَسْكَنٌ`), mais dans une phrase.
