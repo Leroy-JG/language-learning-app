@@ -1,0 +1,61 @@
+{
+  "id": "medine-t3.l12.vocab-1",
+  "type": "vocabulary",
+  "title": "Accomplir, vide, empêchement",
+  "icon": "school",
+  "screens": [
+    { "id": "medine-t3.l12.vocab-1#1", "type": "present", "item": "w:ada" },
+    { "id": "medine-t3.l12.vocab-1#2", "type": "present", "item": "w:khali" },
+    {
+      "id": "medine-t3.l12.vocab-1#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:ada",
+      "distractors": ["w:khali", "w:shart"],
+      "explain": "{ar|أَدَاءٌ} : l'accomplissement. {ar|خَالٍ} veut dire « vide » et {ar|شَرْطٌ} « une condition »."
+    },
+    { "id": "medine-t3.l12.vocab-1#4", "type": "present", "item": "w:qayd" },
+    { "id": "medine-t3.l12.vocab-1#5", "type": "present", "item": "w:mani" },
+    {
+      "id": "medine-t3.l12.vocab-1#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:ada", "w:khali", "w:qayd", "w:mani"]
+    },
+    {
+      "id": "medine-t3.l12.vocab-1#7",
+      "type": "fill_gap",
+      "sentence": "الْبَيْتُ {0} مِنْ سُكَّانِهِ.",
+      "fr": "La maison est vide de ses habitants.",
+      "gaps": [ { "answers": ["خَالٍ"] } ],
+      "options": ["خَالٍ", "قَيْدٌ", "مَانِعٌ"],
+      "explain": "« Vide de ses habitants » : {ar|خَالٍ مِنْ}. {ar|سُكَّانٌ} est le pluriel de {ar|سَاكِنٌ} (« un habitant »)."
+    },
+    {
+      "id": "medine-t3.l12.vocab-1#8",
+      "type": "fill_gap",
+      "sentence": "ذَهَبْتُ إِلَى مَكَّةَ {0} الْعُمْرَةِ.",
+      "fr": "Je suis allé à La Mecque pour accomplir la ʿumra.",
+      "gaps": [ { "answers": ["لِأَدَاءِ"] } ],
+      "options": ["لِأَدَاءِ", "لِقَيْدِ", "لِمَانِعِ"],
+      "explain": "{ar|لِأَدَاءِ الْعُمْرَةِ} : « pour accomplir la ʿumra ». Le mot {ar|أَدَاءِ} est au génitif après {ar|لِ}."
+    },
+    { "id": "medine-t3.l12.vocab-1#9", "type": "build", "item": "w:ada", "extra": ["ب"] },
+    {
+      "id": "medine-t3.l12.vocab-1#10",
+      "type": "order",
+      "fr": "Je n'y vois aucun inconvénient.",
+      "answers": [["لَا", "مَانِعَ", "لَدَيَّ"]],
+      "punctuation": ".",
+      "explain": "{ar|لَا مَانِعَ} : « il n'y a aucun empêchement » ; {ar|لَدَيَّ} : « de mon côté »."
+    },
+    {
+      "id": "medine-t3.l12.vocab-1#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Son inscription a été « pliée » (annulée) l'année dernière.",
+      "answers": ["طُوِيَ قَيْدُهُ الْعَامَ الْمَاضِيَ."],
+      "explain": "{ar|طُوِيَ} est le passif de {ar|طَوَى} (« plier ») ; {ar|قَيْدُهُ} est le substitut du sujet. {ar|الْعَامَ الْمَاضِيَ} est un adverbe de temps à l'accusatif."
+    }
+  ]
+}

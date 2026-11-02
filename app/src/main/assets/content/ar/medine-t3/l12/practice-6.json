@@ -1,0 +1,121 @@
+{
+  "id": "medine-t3.l12.practice-6",
+  "type": "grammar",
+  "title": "Ajouter « si » à sept phrases",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t3.l12.practice-6#1",
+      "type": "tip",
+      "title": "Exercice 9 : ajouter {ar|لَوْ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne sept paires de phrases. On met {ar|لَوْ} devant la première (la condition), puis on change ce qu'il faut pour que la seconde devienne la réponse : on y ajoute {ar|لَ} si elle est affirmative."
+        },
+        {
+          "type": "table",
+          "header": ["Les deux phrases", "Phrase complète"],
+          "rows": [
+            [
+              "{ar|ضَرَبَنِي ذَاكَ الْوَلَدُ} / {ar|ضَرَبْتُهُ}",
+              "{ar|لَوْ ضَرَبَنِي ذَاكَ الْوَلَدُ لَضَرَبْتُهُ.}"
+            ],
+            [
+              "{ar|عَرَفْتُ أَنَّ الْمُدَرِّسَ مُسَافِرٌ} / {ar|مَا جِئْتُ}",
+              "{ar|لَوْ عَرَفْتُ أَنَّ الْمُدَرِّسَ مُسَافِرٌ مَا جِئْتُ.}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Dans la deuxième paire, la réponse est négative ({ar|مَا جِئْتُ}) : elle ne prend pas de {ar|لَ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l12.practice-6#2",
+      "type": "order",
+      "fr": "Si ce garçon m'avait frappé, je l'aurais frappé.",
+      "answers": [["لَوْ", "ضَرَبَنِي", "ذَاكَ", "الْوَلَدُ", "لَضَرَبْتُهُ"]],
+      "punctuation": "."
+    },
+    {
+      "id": "medine-t3.l12.practice-6#3",
+      "type": "order",
+      "fr": "Si j'avais su que l'enseignant voyageait, je ne serais pas venu.",
+      "answers": [["لَوْ", "عَرَفْتُ", "أَنَّ", "الْمُدَرِّسَ", "مُسَافِرٌ", "مَا", "جِئْتُ"]],
+      "punctuation": "."
+    },
+    {
+      "id": "medine-t3.l12.practice-6#4",
+      "type": "sort",
+      "categories": [ { "fr": "avec un lām" }, { "fr": "sans lām" } ],
+      "cards": [
+        { "ar": "لَضَرَبْتُهُ", "category": 0 },
+        { "ar": "مَا جِئْتُ", "category": 1 },
+        { "ar": "لَفَاتَتْنِي الطَّائِرَةُ", "category": 0 },
+        { "ar": "لَبَكَيْتُ", "category": 0 },
+        { "ar": "مَا سَاعَدْتُهُ", "category": 1 },
+        { "ar": "لَنَجَحْتُ", "category": 0 }
+      ],
+      "instruction": "La réponse prend-elle un lām ?",
+      "explain": "Une réponse affirmative prend {ar|لَ}. Une réponse introduite par {ar|مَا} (négative) n'en prend pas."
+    },
+    {
+      "id": "medine-t3.l12.practice-6#5",
+      "type": "order",
+      "fr": "Si j'avais eu deux minutes de retard, l'avion m'aurait échappé.",
+      "answers": [["لَوْ", "تَأَخَّرْتُ", "دَقِيقَتَيْنِ", "لَفَاتَتْنِي", "الطَّائِرَةُ"]],
+      "punctuation": "."
+    },
+    {
+      "id": "medine-t3.l12.practice-6#6",
+      "type": "spot",
+      "instruction": "Touche la réponse.",
+      "words": ["لَوْ", "سَمِعْتُ", "تِلَاوَةَ", "هٰذَا", "الْقَارِئِ", "لَبَكَيْتُ."],
+      "answers": [5],
+      "fr": "Si j'avais écouté la récitation de ce récitant, j'aurais pleuré.",
+      "explain": "La réponse est {ar|لَبَكَيْتُ}, jointe à {ar|لَ}."
+    },
+    {
+      "id": "medine-t3.l12.practice-6#7",
+      "type": "fill_gap",
+      "sentence": "لَوْ عَرَفْتُ أَنَّهُ يَكْذِبُ {0}.",
+      "fr": "Si j'avais su qu'il mentait, je ne l'aurais pas aidé.",
+      "gaps": [ { "answers": ["مَا سَاعَدْتُهُ"] } ],
+      "options": ["مَا سَاعَدْتُهُ", "لَسَاعَدْتُهُ"],
+      "explain": "La réponse est négative : {ar|مَا سَاعَدْتُهُ}, sans {ar|لَ}. {ar|لَسَاعَدْتُهُ} voudrait dire « je l'aurais aidé »."
+    },
+    {
+      "id": "medine-t3.l12.practice-6#8",
+      "type": "order",
+      "fr": "Si j'avais lu cette histoire, j'aurais beaucoup ri.",
+      "answers": [["لَوْ", "قَرَأْتُ", "هٰذِهِ", "الْقِصَّةَ", "لَضَحِكْتُ", "كَثِيرًا"]],
+      "punctuation": "."
+    },
+    {
+      "id": "medine-t3.l12.practice-6#9",
+      "type": "fill_gap",
+      "sentence": "لَوْ سَمِعْتُ تِلَاوَةَ هٰذَا الْقَارِئِ {0}.",
+      "fr": "Si j'avais écouté la récitation de ce récitant, j'aurais pleuré.",
+      "gaps": [ { "answers": ["لَبَكَيْتُ"] } ],
+      "options": ["لَبَكَيْتُ", "مَا بَكَيْتُ"],
+      "explain": "La réponse est affirmative : elle prend {ar|لَ}."
+    },
+    {
+      "id": "medine-t3.l12.practice-6#10",
+      "type": "order",
+      "fr": "Si mes notes avaient augmenté d'un demi-point, j'aurais réussi avec une mention excellente.",
+      "answers": [["لَوْ", "زَادَتْ", "دَرَجَاتِي", "بِنِصْفِ", "دَرَجَةٍ", "لَنَجَحْتُ", "بِتَقْدِيرٍ", "مُمْتَازٍ"]],
+      "punctuation": "."
+    },
+    {
+      "id": "medine-t3.l12.practice-6#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Si j'avais su qu'il mentait, je ne l'aurais pas aidé.",
+      "answers": ["لَوْ عَرَفْتُ أَنَّهُ يَكْذِبُ مَا سَاعَدْتُهُ."]
+    }
+  ]
+}

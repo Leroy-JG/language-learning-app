@@ -1,0 +1,106 @@
+{
+  "id": "medine-t3.l12.practice-3",
+  "type": "grammar",
+  "title": "Des adverbes dans le Coran",
+  "icon": "books",
+  "screens": [
+    {
+      "id": "medine-t3.l12.practice-3#1",
+      "type": "tip",
+      "title": "Exercice 5 : trois versets",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne cinq versets pour y repérer les adverbes de temps et de lieu. Le PDF en contient trois (le premier, le quatrième et le cinquième) :"
+        },
+        {
+          "type": "example",
+          "ar": "وَجَاءُوا أَبَاهُمْ عِشَاءً يَبْكُونَ.",
+          "fr": "Et ils vinrent à leur père, le soir, en pleurant (Coran 12:16)."
+        },
+        {
+          "type": "example",
+          "ar": "وَمَا تَدْرِي نَفْسٌ مَاذَا تَكْسِبُ غَدًا.",
+          "fr": "Et nul ne sait ce qu'il acquerra demain (Coran 31:34)."
+        },
+        {
+          "type": "example",
+          "ar": "وَقِيلَ الْيَوْمَ نَنْسَاكُمْ كَمَا نَسِيتُمْ لِقَاءَ يَوْمِكُمْ هٰذَا.",
+          "fr": "Et il sera dit : « Aujourd'hui Nous vous oublions, comme vous avez oublié la rencontre de ce jour qui est le vôtre » (Coran 45:34)."
+        },
+        {
+          "type": "note",
+          "text": "Ces versets contiennent des mots que tu n'as pas encore appris : leur traduction est donnée à chaque fois. Seuls les adverbes de temps t'intéressent ici."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l12.practice-3#2",
+      "type": "spot",
+      "instruction": "Touche l'adverbe de temps.",
+      "words": ["وَجَاءُوا", "أَبَاهُمْ", "عِشَاءً", "يَبْكُونَ."],
+      "answers": [2],
+      "fr": "Et ils vinrent à leur père, le soir, en pleurant.",
+      "explain": "{ar|عِشَاءً} (« le soir, à la tombée de la nuit ») est un adverbe de temps à l'accusatif."
+    },
+    {
+      "id": "medine-t3.l12.practice-3#3",
+      "type": "question",
+      "prompt": { "fr": "Comment analyser {ar|عِشَاءً} dans ce verset ?" },
+      "choices": [
+        { "ar": "ظَرْفُ زَمَانٍ مَنْصُوبٌ" },
+        { "ar": "ظَرْفُ مَكَانٍ مَنْصُوبٌ" },
+        { "ar": "مَفْعُولٌ بِهِ مَنْصُوبٌ" }
+      ],
+      "answer": 0,
+      "explain": "{ar|عِشَاءً} dit quand ils sont venus : un adverbe de temps à l'accusatif."
+    },
+    {
+      "id": "medine-t3.l12.practice-3#4",
+      "type": "spot",
+      "instruction": "Touche l'adverbe de temps.",
+      "words": ["وَمَا", "تَدْرِي", "نَفْسٌ", "مَاذَا", "تَكْسِبُ", "غَدًا."],
+      "answers": [5],
+      "fr": "Et nul ne sait ce qu'il acquerra demain.",
+      "explain": "{ar|غَدًا} (« demain ») est un adverbe de temps à l'accusatif."
+    },
+    {
+      "id": "medine-t3.l12.practice-3#5",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|وَقِيلَ الْيَوْمَ نَنْسَاكُمْ}, {ar|الْيَوْمَ} est un adverbe de temps à l'accusatif." },
+      "answer": true,
+      "explain": "{ar|الْيَوْمَ} (« aujourd'hui ») dit quand : un adverbe de temps, à l'accusatif (fatha)."
+    },
+    {
+      "id": "medine-t3.l12.practice-3#6",
+      "type": "spot",
+      "instruction": "Touche l'adverbe de temps.",
+      "words": ["وَقِيلَ", "الْيَوْمَ", "نَنْسَاكُمْ", "كَمَا", "نَسِيتُمْ", "لِقَاءَ", "يَوْمِكُمْ", "هٰذَا."],
+      "answers": [1],
+      "fr": "Et il sera dit : « Aujourd'hui Nous vous oublions, comme vous avez oublié la rencontre de ce jour qui est le vôtre ».",
+      "explain": "{ar|الْيَوْمَ} est l'adverbe. {ar|يَوْمِكُمْ} est au génitif : c'est le second terme de l'annexion {ar|لِقَاءَ يَوْمِكُمْ}."
+    },
+    {
+      "id": "medine-t3.l12.practice-3#7",
+      "type": "fill_gap",
+      "sentence": "وَمَا تَدْرِي نَفْسٌ مَاذَا تَكْسِبُ {0}.",
+      "fr": "Et nul ne sait ce qu'il acquerra demain.",
+      "gaps": [ { "answers": ["غَدًا"] } ],
+      "options": ["غَدًا", "أَمْسِ", "قَطُّ"],
+      "explain": "« Demain » : {ar|غَدًا}."
+    },
+    {
+      "id": "medine-t3.l12.practice-3#8",
+      "type": "order",
+      "fr": "Et il sera dit : « Aujourd'hui Nous vous oublions ».",
+      "answers": [["وَقِيلَ", "الْيَوْمَ", "نَنْسَاكُمْ"]]
+    },
+    {
+      "id": "medine-t3.l12.practice-3#9",
+      "type": "order",
+      "fr": "Et ils vinrent à leur père, le soir, en pleurant.",
+      "answers": [["وَجَاءُوا", "أَبَاهُمْ", "عِشَاءً", "يَبْكُونَ"], ["وَجَاءُوا", "عِشَاءً", "أَبَاهُمْ", "يَبْكُونَ"]],
+      "punctuation": "."
+    }
+  ]
+}

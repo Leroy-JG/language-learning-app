@@ -1,0 +1,152 @@
+{
+  "id": "medine-t3.l12.grammar-7",
+  "type": "grammar",
+  "title": "« Si » pour ce qui n'a pas eu lieu",
+  "icon": "question",
+  "screens": [
+    { "id": "medine-t3.l12.grammar-7#1", "type": "present", "item": "w:ijtahada" },
+    { "id": "medine-t3.l12.grammar-7#2", "type": "present", "item": "w:lau" },
+    {
+      "id": "medine-t3.l12.grammar-7#3",
+      "type": "tip",
+      "title": "{ar|لَوْ} : « si… » (mais non)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "{ar|لَوْ} est une particule de condition ({ar|حَرْفُ شَرْطٍ}). En général, elle dit « si… » à propos de quelque chose qui **ne s'est pas produit** : le résultat ne s'est donc pas produit non plus."
+        },
+        {
+          "type": "example",
+          "ar": "لَوِ اجْتَهَدْتَ لَنَجَحْتَ فِي الِاخْتِبَارِ.",
+          "fr": "Si tu avais fait des efforts, tu aurais réussi à l'examen."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur explique le sens ainsi : {ar|لَمْ تَجْتَهِدْ فَلَمْ تَنْجَحْ}, « tu n'as pas fait d'efforts, donc tu n'as pas réussi »."
+        },
+        {
+          "type": "note",
+          "text": "Elle s'écrit {ar|لَوِ} devant un mot qui commence par une alif de liaison ({ar|اجْتَهَدْتَ}) : le sukūn devient une kasra."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l12.grammar-7#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:lau",
+      "distractors": ["w:inna", "w:mata"],
+      "explain": "{ar|لَوْ} : « si » (pour ce qui n'a pas eu lieu). {ar|إِنَّ} veut dire « certes » et {ar|مَتَى} « quand ? »."
+    },
+    {
+      "id": "medine-t3.l12.grammar-7#5",
+      "type": "tip",
+      "title": "Les deux piliers : la condition et la réponse",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Une phrase conditionnelle a deux piliers ({ar|رُكْنَانِ}) : la particule (ou le nom) de condition, puis la réponse ({ar|جَوَابُ الشَّرْطِ}). Avec {ar|لَوْ}, la réponse affirmative est en général **jointe à un {ar|لَ}** (la réponse négative n'en prend pas : voir plus loin)."
+        },
+        {
+          "type": "table",
+          "header": ["Pilier", "Dans l'exemple", "Sens"],
+          "rows": [
+            ["la condition ({ar|الشَّرْطُ})", "{ar|لَوِ اجْتَهَدْتَ}", "si tu avais fait des efforts"],
+            ["la réponse ({ar|جَوَابُ الشَّرْطِ})", "{ar|لَنَجَحْتَ}", "tu aurais réussi"]
+          ]
+        }
+      ]
+    },
+    { "id": "medine-t3.l12.grammar-7#6", "type": "present", "item": "w:jawab-shart" },
+    {
+      "id": "medine-t3.l12.grammar-7#7",
+      "type": "spot",
+      "instruction": "Touche le verbe de la condition.",
+      "words": ["لَوِ", "اجْتَهَدْتَ", "لَنَجَحْتَ", "فِي", "الِاخْتِبَارِ."],
+      "answers": [1],
+      "fr": "Si tu avais fait des efforts, tu aurais réussi à l'examen.",
+      "explain": "La condition est {ar|لَوِ اجْتَهَدْتَ} : le verbe est {ar|اجْتَهَدْتَ}. La réponse est {ar|لَنَجَحْتَ}."
+    },
+    {
+      "id": "medine-t3.l12.grammar-7#8",
+      "type": "spot",
+      "instruction": "Touche la réponse.",
+      "words": ["لَوْ", "جِئْتَ", "لَأَكْرَمْتُكَ."],
+      "answers": [2],
+      "fr": "Si tu étais venu, je t'aurais honoré.",
+      "explain": "La réponse ({ar|جَوَابُ الشَّرْطِ}) est {ar|لَأَكْرَمْتُكَ} : elle commence par {ar|لَ}."
+    },
+    {
+      "id": "medine-t3.l12.grammar-7#9",
+      "type": "tip",
+      "title": "Trois choses que {ar|لَوْ} apporte",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur dit que {ar|لَوْ} « apporte trois choses » ({ar|تُفِيدُ ثَلَاثَةَ أُمُورٍ}) :"
+        },
+        {
+          "type": "table",
+          "header": ["Ce qu'elle apporte", "Sens"],
+          "rows": [
+            ["{ar|الشَّرْطِيَّةُ}", "elle fait une phrase conditionnelle (« si… »)"],
+            [
+              "{ar|تَقْيِيدُ الشَّرْطِيَّةِ بِالزَّمَنِ الْمَاضِي}",
+              "elle limite la condition au temps passé : en général, le verbe qui suit est au passé"
+            ],
+            ["{ar|الِامْتِنَاعُ}", "la condition ne s'est pas produite, donc la réponse non plus"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Le professeur la définit ainsi : {ar|لَوْ حَرْفُ شَرْطٍ وَامْتِنَاعٍ لِامْتِنَاعٍ}. En français : une particule de condition qui dit que quelque chose ne s'est pas produit **à cause** d'une autre chose qui ne s'est pas produite."
+        }
+      ]
+    },
+    { "id": "medine-t3.l12.grammar-7#10", "type": "present", "item": "w:shartiyya" },
+    { "id": "medine-t3.l12.grammar-7#11", "type": "present", "item": "w:imtina" },
+    {
+      "id": "medine-t3.l12.grammar-7#12",
+      "type": "question",
+      "prompt": { "fr": "Que dit la phrase {ar|لَوِ اجْتَهَدْتَ لَنَجَحْتَ} ?" },
+      "choices": [
+        { "fr": "Tu n'as pas fait d'efforts, donc tu n'as pas réussi." },
+        { "fr": "Tu as fait des efforts, donc tu as réussi." },
+        { "fr": "Tu as réussi sans faire d'efforts." }
+      ],
+      "answer": 0,
+      "explain": "Avec {ar|لَوْ}, la condition ne s'est pas produite : tu n'as pas fait d'efforts, et le résultat non plus."
+    },
+    {
+      "id": "medine-t3.l12.grammar-7#13",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|لَوْ جَاءَ زَيْدٌ لَأَكْرَمْتُهُ}, Zayd est venu." },
+      "answer": false,
+      "explain": "Avec {ar|لَوْ}, la condition ne s'est pas réalisée : « si Zayd était venu, je l'aurais honoré » (mais il n'est pas venu)."
+    },
+    {
+      "id": "medine-t3.l12.grammar-7#14",
+      "type": "fill_gap",
+      "sentence": "{0} سَمِعْتَ قِصَّتَهُ لَبَكَيْتَ.",
+      "fr": "Si tu avais entendu son histoire, tu aurais pleuré.",
+      "gaps": [ { "answers": ["لَوْ"] } ],
+      "options": ["لَوْ", "لَمْ", "لَنْ"],
+      "explain": "Le début de la phrase est {ar|لَوْ} : « si… ». {ar|لَمْ} et {ar|لَنْ} sont des négations."
+    },
+    {
+      "id": "medine-t3.l12.grammar-7#15",
+      "type": "order",
+      "fr": "Si tu avais fait des efforts, tu aurais réussi à l'examen.",
+      "answers": [["لَوِ", "اجْتَهَدْتَ", "لَنَجَحْتَ", "فِي", "الِاخْتِبَارِ"]],
+      "punctuation": "."
+    },
+    {
+      "id": "medine-t3.l12.grammar-7#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Si tu m'avais rendu visite, je t'aurais honoré. (à un homme)",
+      "answers": ["لَوْ زُرْتَنِي لَأَكْرَمْتُكَ."],
+      "explain": "{ar|لَوْ} + un verbe au passé ({ar|زُرْتَنِي}) ; la réponse commence par {ar|لَ} : {ar|لَأَكْرَمْتُكَ}."
+    }
+  ]
+}

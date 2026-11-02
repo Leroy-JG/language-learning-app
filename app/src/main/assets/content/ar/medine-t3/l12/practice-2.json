@@ -1,0 +1,116 @@
+{
+  "id": "medine-t3.l12.practice-2",
+  "type": "grammar",
+  "title": "Dix phrases : où, quand ?",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l12.practice-2#1",
+      "type": "tip",
+      "title": "Exercice 4 : trouver les adverbes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne dix phrases et demande d'y trouver les adverbes de temps et de lieu. Tu les rencontres ici une par une, avec leur traduction."
+        },
+        {
+          "type": "note",
+          "text": "Dans les phrases du livre, un adverbe peut aussi être **un mot qui prend la place de l'adverbe** : un nombre, un adjectif ou un mot annexé. Un mot comme {ar|زُوَّارٌ} est le pluriel de {ar|زَائِرٌ} (« un visiteur »)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l12.practice-2#2",
+      "type": "spot",
+      "instruction": "Touche l'adverbe de temps.",
+      "words": ["اِنْتَظِرْ", "لَحْظَةً."],
+      "answers": [1],
+      "fr": "Attends un instant.",
+      "explain": "{ar|لَحْظَةً} (« un instant ») dit combien de temps : un adverbe de temps, avec le tanwin à la fatha."
+    },
+    {
+      "id": "medine-t3.l12.practice-2#3",
+      "type": "fill_gap",
+      "sentence": "قِفْ {0} أَمَرْتُكَ.",
+      "fr": "Arrête-toi là où je te l'ai ordonné.",
+      "gaps": [ { "answers": ["حَيْثُ"] } ],
+      "options": ["حَيْثُ", "هُنَا", "قَطُّ"],
+      "explain": "{ar|حَيْثُ} : « là où ». C'est un adverbe de lieu invariable, à damma."
+    },
+    {
+      "id": "medine-t3.l12.practice-2#4",
+      "type": "spot",
+      "instruction": "Touche l'adverbe de lieu.",
+      "words": ["جَلَسَ", "الزُّوَّارُ", "عِنْدَ", "الْمُدِيرِ", "نِصْفَ", "سَاعَةٍ."],
+      "answers": [2],
+      "fr": "Les visiteurs sont restés assis chez le directeur une demi-heure.",
+      "explain": "{ar|عِنْدَ} est un adverbe de lieu. {ar|الْمُدِيرِ} est le nom qu'il met au génitif."
+    },
+    {
+      "id": "medine-t3.l12.practice-2#5",
+      "type": "question",
+      "prompt": { "fr": "Dans la même phrase, quels mots disent combien de temps ?" },
+      "choices": [ { "ar": "نِصْفَ سَاعَةٍ" }, { "ar": "عِنْدَ الْمُدِيرِ" }, { "ar": "جَلَسَ الزُّوَّارُ" } ],
+      "answer": 0,
+      "explain": "{ar|نِصْفَ سَاعَةٍ} : « une demi-heure ». {ar|نِصْفَ} est annexé à {ar|سَاعَةٍ} et prend la place d'un adverbe de temps."
+    },
+    {
+      "id": "medine-t3.l12.practice-2#6",
+      "type": "spot",
+      "instruction": "Touche le groupe qui dit quand.",
+      "words": ["أَتُسَافِرُ", "إِلَى", "الرِّيَاضِ", "هٰذَا", "الشَّهْرَ؟"],
+      "answers": [3, 4],
+      "fr": "Voyages-tu à Riyad ce mois-ci ?",
+      "explain": "{ar|هٰذَا الشَّهْرَ} : « ce mois-ci ». Le démonstratif prend la place de l'adverbe de temps."
+    },
+    {
+      "id": "medine-t3.l12.practice-2#7",
+      "type": "spot",
+      "instruction": "Touche les deux adverbes de temps.",
+      "words": ["أَقَبْلَ", "الْأَذَانِ", "ذَهَبْتَ", "إِلَى", "الْمَسْجِدِ", "أَمْ", "بَعْدَهُ؟"],
+      "answers": [0, 6],
+      "fr": "Es-tu allé à la mosquée avant l'appel à la prière ou après ?",
+      "explain": "{ar|قَبْلَ} (dans {ar|أَقَبْلَ}, avec la hamza de la question) et {ar|بَعْدَ} (dans {ar|بَعْدَهُ}, avec le pronom « lui ») sont des adverbes de temps."
+    },
+    {
+      "id": "medine-t3.l12.practice-2#8",
+      "type": "true_false",
+      "statement": {
+        "fr": "Dans {ar|صَبَرْتُ طَوِيلًا}, {ar|طَوِيلًا} est un adjectif qui prend la place d'un adverbe de temps."
+      },
+      "answer": true,
+      "explain": "{ar|صَبَرْتُ طَوِيلًا} = {ar|صَبَرْتُ وَقْتًا طَوِيلًا} : « j'ai patienté longtemps »."
+    },
+    {
+      "id": "medine-t3.l12.practice-2#9",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|أَيْنَ مَكَثْتَ هٰذِهِ الْمُدَّةَ؟}, quel mot est l'adverbe de lieu ?" },
+      "choices": [ { "ar": "أَيْنَ" }, { "ar": "مَكَثْتَ" }, { "ar": "الْمُدَّةَ" } ],
+      "answer": 0,
+      "explain": "{ar|أَيْنَ} : « où ? ». {ar|هٰذِهِ الْمُدَّةَ} (« cette durée ») dit le temps."
+    },
+    {
+      "id": "medine-t3.l12.practice-2#10",
+      "type": "spot",
+      "instruction": "Touche le groupe qui dit combien de temps.",
+      "words": ["أَيْنَ", "مَكَثْتَ", "هٰذِهِ", "الْمُدَّةَ؟"],
+      "answers": [2, 3],
+      "fr": "Où es-tu resté pendant ce temps ?",
+      "explain": "{ar|هٰذِهِ الْمُدَّةَ} : « cette période ». Le démonstratif et son nom prennent la place d'un adverbe de temps."
+    },
+    {
+      "id": "medine-t3.l12.practice-2#11",
+      "type": "order",
+      "fr": "Attends un instant.",
+      "answers": [["اِنْتَظِرْ", "لَحْظَةً"]],
+      "punctuation": "."
+    },
+    {
+      "id": "medine-t3.l12.practice-2#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai patienté longtemps.",
+      "answers": ["صَبَرْتُ طَوِيلًا."]
+    }
+  ]
+}

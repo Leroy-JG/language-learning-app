@@ -1,0 +1,60 @@
+{
+  "id": "medine-t3.l12.vocab-4",
+  "type": "vocabulary",
+  "title": "Blessé, notes et nourriture",
+  "icon": "books",
+  "screens": [
+    { "id": "medine-t3.l12.vocab-4#1", "type": "present", "item": "w:jarih" },
+    { "id": "medine-t3.l12.vocab-4#2", "type": "present", "item": "w:daraja" },
+    {
+      "id": "medine-t3.l12.vocab-4#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:daraja",
+      "distractors": ["w:saa", "w:shahr"],
+      "explain": "{ar|دَرَجَةٌ} : un degré, un point d'une note. {ar|سَاعَةٌ} est une heure et {ar|شَهْرٌ} un mois."
+    },
+    { "id": "medine-t3.l12.vocab-4#4", "type": "present", "item": "w:taqdir" },
+    { "id": "medine-t3.l12.vocab-4#5", "type": "present", "item": "w:mumtaz" },
+    { "id": "medine-t3.l12.vocab-4#6", "type": "present", "item": "w:fasid" },
+    {
+      "id": "medine-t3.l12.vocab-4#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:jarih", "w:daraja", "w:taqdir", "w:mumtaz", "w:fasid"]
+    },
+    {
+      "id": "medine-t3.l12.vocab-4#8",
+      "type": "fill_gap",
+      "sentence": "هٰذَا طَعَامٌ {0}.",
+      "fr": "C'est une nourriture avariée.",
+      "gaps": [ { "answers": ["فَاسِدٌ"] } ],
+      "options": ["فَاسِدٌ", "مُمْتَازٌ", "جَرِيحٌ"],
+      "explain": "{ar|فَاسِدٌ} : avarié. {ar|مُمْتَازٌ} veut dire « excellent » et {ar|جَرِيحٌ} « un blessé »."
+    },
+    {
+      "id": "medine-t3.l12.vocab-4#9",
+      "type": "fill_gap",
+      "sentence": "هٰذَا طَالِبٌ {0}.",
+      "fr": "C'est un excellent étudiant.",
+      "gaps": [ { "answers": ["مُمْتَازٌ"] } ],
+      "options": ["مُمْتَازٌ", "فَاسِدٌ", "جَرِيحٌ"],
+      "explain": "{ar|مُمْتَازٌ} : excellent."
+    },
+    {
+      "id": "medine-t3.l12.vocab-4#10",
+      "type": "order",
+      "fr": "Le blessé est à l'hôpital.",
+      "answers": [["الْجَرِيحُ", "فِي", "الْمُسْتَشْفَى"]],
+      "punctuation": "."
+    },
+    {
+      "id": "medine-t3.l12.vocab-4#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai réussi avec une mention excellente.",
+      "answers": ["نَجَحْتُ بِتَقْدِيرٍ مُمْتَازٍ."],
+      "explain": "{ar|بِتَقْدِيرٍ مُمْتَازٍ} : « avec une mention excellente ». Les deux mots sont au génitif après {ar|بِ}."
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "id": "medine-t3.l12.grammar-6",
+  "type": "grammar",
+  "title": "Des mots qui prennent la place de l'adverbe",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t3.l12.grammar-6#1",
+      "type": "tip",
+      "title": "Quatre mots qui remplacent l'adverbe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un adverbe n'est pas toujours un mot de la liste. Quatre sortes de mots peuvent **prendre sa place** ({ar|تَنُوبُ عَنِ الظَّرْفِ}) : ils se mettent alors à l'accusatif, comme lui."
+        },
+        {
+          "type": "table",
+          "header": ["Ce qui remplace l'adverbe", "Exemple", "Sens"],
+          "rows": [
+            [
+              "un mot annexé à un adverbe, qui dit le tout ou une partie du temps ou du lieu ({ar|كُلٌّ}, {ar|رُبْعٌ}, {ar|نِصْفٌ}…)",
+              "{ar|نِمْنَا كُلَّ النَّهَارِ}",
+              "Nous avons dormi toute la journée"
+            ],
+            ["son adjectif", "{ar|جَلَسْتُ طَوِيلًا}", "Je suis resté assis longtemps"],
+            ["un démonstratif", "{ar|جِئْتُ هٰذَا الْأُسْبُوعَ}", "Je suis venu cette semaine"],
+            [
+              "un nombre",
+              "{ar|نِمْتُ ثَلَاثَ سَاعَاتٍ} ; {ar|سِرْنَا مِائَةَ كِيلُومِتْرٍ}",
+              "J'ai dormi trois heures ; nous avons marché cent kilomètres"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Dans {ar|جَلَسْتُ طَوِيلًا}, le nom est sous-entendu : {ar|جَلَسْتُ وَقْتًا طَوِيلًا}. Le mot {ar|طَوِيلًا} est l'adjectif d'un adverbe qu'on ne dit pas : c'est lui qui prend sa place."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l12.grammar-6#2",
+      "type": "sort",
+      "categories": [ { "fr": "un mot annexé" }, { "fr": "un adjectif" }, { "fr": "un nombre" } ],
+      "cards": [
+        { "ar": "نِمْنَا كُلَّ النَّهَارِ", "category": 0 },
+        { "ar": "جَلَسْتُ طَوِيلًا", "category": 1 },
+        { "ar": "نِمْتُ ثَلَاثَ سَاعَاتٍ", "category": 2 },
+        { "ar": "اِنْتَظَرْتُكَ رُبْعَ سَاعَةٍ", "category": 0 },
+        { "ar": "سِرْنَا مِائَةَ كِيلُومِتْرٍ", "category": 2 },
+        { "ar": "نَامَ الْوَلَدُ طَوِيلًا", "category": 1 }
+      ],
+      "instruction": "Quel mot remplace l'adverbe ?",
+      "explain": "{ar|كُلَّ} et {ar|رُبْعَ} sont annexés à un adverbe. {ar|طَوِيلًا} est un adjectif. {ar|ثَلَاثَ} et {ar|مِائَةَ} sont des nombres."
+    },
+    {
+      "id": "medine-t3.l12.grammar-6#3",
+      "type": "spot",
+      "instruction": "Touche le mot qui prend la place de l'adverbe.",
+      "words": ["نِمْتُ", "كُلَّ", "اللَّيْلِ."],
+      "answers": [1],
+      "fr": "J'ai dormi toute la nuit.",
+      "explain": "{ar|كُلَّ} est annexé à {ar|اللَّيْلِ} : à eux deux, ils disent quand."
+    },
+    {
+      "id": "medine-t3.l12.grammar-6#4",
+      "type": "spot",
+      "instruction": "Touche le groupe qui joue le rôle d'adverbe de temps.",
+      "words": ["جِئْتُ", "هٰذَا", "الْأُسْبُوعَ."],
+      "answers": [1, 2],
+      "fr": "Je suis venu cette semaine.",
+      "explain": "{ar|هٰذَا الْأُسْبُوعَ} dit quand : le démonstratif tient lieu d'adverbe, comme le dit le professeur."
+    },
+    {
+      "id": "medine-t3.l12.grammar-6#5",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|مَشَيْتُ نِصْفَ كِيلُومِتْرٍ}, que dit {ar|نِصْفَ} ?" },
+      "choices": [
+        { "fr": "Il remplace un adverbe de lieu : il dit quelle distance on a parcourue" },
+        { "fr": "Il remplace un adverbe de temps" },
+        { "fr": "Il est le sujet du verbe" }
+      ],
+      "answer": 0,
+      "explain": "Marcher un demi-kilomètre, c'est une distance : un lieu. {ar|نِصْفَ} est annexé à {ar|كِيلُومِتْرٍ} et prend la place d'un adverbe de lieu."
+    },
+    {
+      "id": "medine-t3.l12.grammar-6#6",
+      "type": "fill_gap",
+      "sentence": "جَلَسْتُ {0} فِي الْمَكْتَبَةِ.",
+      "fr": "Je suis resté assis longtemps à la bibliothèque.",
+      "gaps": [ { "answers": ["طَوِيلًا"] } ],
+      "options": ["طَوِيلًا", "قَلِيلًا", "جَدِيدًا"],
+      "explain": "« Longtemps » : {ar|طَوِيلًا}, un adjectif à l'accusatif qui prend la place de l'adverbe. {ar|قَلِيلًا} veut dire « un peu, peu de temps »."
+    },
+    {
+      "id": "medine-t3.l12.grammar-6#7",
+      "type": "order",
+      "fr": "J'ai dormi trois heures.",
+      "answers": [["نِمْتُ", "ثَلَاثَ", "سَاعَاتٍ"]],
+      "punctuation": "."
+    },
+    {
+      "id": "medine-t3.l12.grammar-6#8",
+      "type": "order",
+      "fr": "Nous avons marché cent kilomètres.",
+      "answers": [["سِرْنَا", "مِائَةَ", "كِيلُومِتْرٍ"]],
+      "punctuation": "."
+    },
+    {
+      "id": "medine-t3.l12.grammar-6#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai attendu un quart d'heure.",
+      "answers": ["اِنْتَظَرْتُ رُبْعَ سَاعَةٍ."]
+    }
+  ]
+}

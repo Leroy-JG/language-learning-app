@@ -1,0 +1,68 @@
+{
+  "id": "medine-t3.l12.vocab-5",
+  "type": "vocabulary",
+  "title": "Rater, le soir et deux villes",
+  "icon": "kaaba",
+  "screens": [
+    { "id": "medine-t3.l12.vocab-5#1", "type": "present", "item": "w:fata-miss" },
+    { "id": "medine-t3.l12.vocab-5#2", "type": "present", "item": "w:isha-nightfall" },
+    {
+      "id": "medine-t3.l12.vocab-5#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:fata-miss",
+      "distractors": ["w:saada", "w:nasiya"],
+      "explain": "{ar|فَاتَ} : il a échappé (rater). {ar|سَاعَدَ} veut dire « il a aidé » et {ar|نَسِيَ} « il a oublié »."
+    },
+    { "id": "medine-t3.l12.vocab-5#4", "type": "present", "item": "w:kuala-lumpur" },
+    { "id": "medine-t3.l12.vocab-5#5", "type": "present", "item": "w:singafura" },
+    {
+      "id": "medine-t3.l12.vocab-5#6",
+      "type": "tip",
+      "title": "Deux mots qui s'écrivent pareil",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Mot", "Sens"],
+          "rows": [["{ar|عِشَاءٌ}", "la tombée de la nuit, le soir"], ["{ar|عَشَاءٌ}", "le dîner"]]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Sans les voyelles, les deux s'écrivent pareil : seule la voyelle de la première lettre les distingue. {ar|وَصَلْنَا عِشَاءً} : « nous sommes arrivés à la tombée de la nuit »."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l12.vocab-5#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:fata-miss", "w:isha-nightfall", "w:kuala-lumpur", "w:singafura"]
+    },
+    {
+      "id": "medine-t3.l12.vocab-5#8",
+      "type": "fill_gap",
+      "sentence": "{0} الطَّائِرَةُ.",
+      "fr": "J'ai raté l'avion.",
+      "gaps": [ { "answers": ["فَاتَتْنِي"] } ],
+      "options": ["فَاتَتْنِي", "فَاتَتْكَ", "فَاتَتْهُ"],
+      "explain": "{ar|فَاتَتْنِي الطَّائِرَةُ} : « l'avion m'a échappé ». Le {ar|نِي} final veut dire « moi »."
+    },
+    {
+      "id": "medine-t3.l12.vocab-5#9",
+      "type": "fill_gap",
+      "sentence": "وَصَلْنَا {0}.",
+      "fr": "Nous sommes arrivés à la tombée de la nuit.",
+      "gaps": [ { "answers": ["عِشَاءً"] } ],
+      "options": ["عِشَاءً", "غَدًا", "أَمْسِ"],
+      "explain": "{ar|عِشَاءً} : la tombée de la nuit, un adverbe de temps à l'accusatif."
+    },
+    {
+      "id": "medine-t3.l12.vocab-5#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai raté l'avion.",
+      "answers": ["فَاتَتْنِي الطَّائِرَةُ."]
+    }
+  ]
+}

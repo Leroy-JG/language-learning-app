@@ -1,0 +1,141 @@
+{
+  "id": "medine-t3.l12.grammar-1",
+  "type": "grammar",
+  "title": "Quand ? Où ?",
+  "icon": "watch",
+  "screens": [
+    {
+      "id": "medine-t3.l12.grammar-1#1",
+      "type": "tip",
+      "title": "Un mot qui dit quand ou où",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans {ar|أَزُورُكَ غَدًا}, le mot {ar|غَدًا} dit **quand** l'action a lieu. Dans {ar|أَكَلَ زَيْدٌ تَحْتَ الشَّجَرَةِ}, le mot {ar|تَحْتَ} dit **où** elle a lieu. Tu connais ces mots depuis le tome 1 : ce sont des adverbes de temps et de lieu ({ar|الظَّرْفُ}). Le professeur en donne ici deux définitions."
+        },
+        {
+          "type": "table",
+          "header": ["Sorte", "Définition du professeur", "Sens"],
+          "rows": [
+            [
+              "{ar|ظَرْفُ الزَّمَانِ}",
+              "{ar|الِاسْمُ الْمَنْصُوبُ الَّذِي وَقَعَ الْفِعْلُ فِي زَمَانِهِ}",
+              "le nom à l'accusatif dans le temps duquel l'action a eu lieu"
+            ],
+            [
+              "{ar|ظَرْفُ الْمَكَانِ}",
+              "{ar|الِاسْمُ الْمَنْصُوبُ الَّذِي وَقَعَ الْفِعْلُ فِي مَكَانِهِ}",
+              "le nom à l'accusatif dans le lieu duquel l'action a eu lieu"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Le professeur appelle aussi l'adverbe {ar|الْمَفْعُولُ فِيهِ} : « ce dans quoi l'action a lieu ». C'est le même schéma que {ar|الْمَفْعُولُ بِهِ} (« ce sur quoi l'action porte »)."
+        }
+      ]
+    },
+    { "id": "medine-t3.l12.grammar-1#2", "type": "present", "item": "w:zarf-zaman" },
+    { "id": "medine-t3.l12.grammar-1#3", "type": "present", "item": "w:zarf-makan" },
+    {
+      "id": "medine-t3.l12.grammar-1#4",
+      "type": "sort",
+      "categories": [ { "fr": "le temps" }, { "fr": "le lieu" } ],
+      "cards": [
+        { "ar": "غَدًا", "category": 0 },
+        { "ar": "تَحْتَ", "category": 1 },
+        { "ar": "لَيْلًا", "category": 0 },
+        { "ar": "أَمَامَ", "category": 1 },
+        { "ar": "أَمْسِ", "category": 0 },
+        { "ar": "فَوْقَ", "category": 1 }
+      ],
+      "instruction": "Cet adverbe dit-il quand ou où ?",
+      "explain": "{ar|غَدًا} (demain), {ar|لَيْلًا} (de nuit) et {ar|أَمْسِ} (hier) disent le temps. {ar|تَحْتَ} (sous), {ar|أَمَامَ} (devant) et {ar|فَوْقَ} (au-dessus de) disent le lieu."
+    },
+    { "id": "medine-t3.l12.grammar-1#5", "type": "present", "item": "w:mafulfih" },
+    {
+      "id": "medine-t3.l12.grammar-1#6",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:zarf-makan",
+      "distractors": ["w:maful-bih", "w:hal-2"],
+      "explain": "{ar|ظَرْفُ الْمَكَانِ} : l'adverbe de lieu. {ar|الْمَفْعُولُ بِهِ} est le complément d'objet direct et {ar|الْحَالُ} le complément d'état."
+    },
+    {
+      "id": "medine-t3.l12.grammar-1#7",
+      "type": "tip",
+      "title": "Les six accusatifs du professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur rappelle que l'adverbe est l'un des mots qui se mettent à l'accusatif ({ar|الْمَنْصُوبَاتُ}). Voici les six qu'il a écrits au tableau (la liste n'est pas complète : le chapitre 1 de ce tome en a donné d'autres) :"
+        },
+        {
+          "type": "table",
+          "header": ["Nom arabe", "Sens"],
+          "rows": [
+            ["{ar|الْحَالُ}", "l'état"],
+            ["{ar|التَّمْيِيزُ}", "la précision"],
+            ["{ar|الْمَفْعُولُ بِهِ}", "le complément d'objet direct"],
+            ["{ar|الظَّرْفُ}", "l'adverbe de temps ou de lieu"],
+            ["{ar|اسْمُ إِنَّ}", "le nom de {ar|إِنَّ}"],
+            ["{ar|خَبَرُ كَانَ}", "le prédicat de {ar|كَانَ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "L'accusatif ne se voit pas toujours : un adverbe invariable comme {ar|أَيْنَ} est seulement « en position d'accusatif » ({ar|فِي مَحَلِّ نَصْبٍ}). Tu le verras dans quelques écrans."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l12.grammar-1#8",
+      "type": "question",
+      "prompt": { "fr": "Quel autre nom le professeur donne-t-il à l'adverbe ?" },
+      "choices": [
+        { "ar": "الْمَفْعُولُ فِيهِ" },
+        { "ar": "الْمَفْعُولُ بِهِ" },
+        { "ar": "الْحَالُ" },
+        { "ar": "التَّمْيِيزُ" }
+      ],
+      "answer": 0,
+      "explain": "{ar|الْمَفْعُولُ فِيهِ} : « ce dans quoi l'action a lieu »."
+    },
+    {
+      "id": "medine-t3.l12.grammar-1#9",
+      "type": "question",
+      "prompt": { "fr": "Comment analyser {ar|غَدًا} dans {ar|أَزُورُكَ غَدًا} ?" },
+      "choices": [
+        { "ar": "ظَرْفُ زَمَانٍ مَنْصُوبٌ" },
+        { "ar": "ظَرْفُ مَكَانٍ مَنْصُوبٌ" },
+        { "ar": "مَفْعُولٌ بِهِ مَنْصُوبٌ" }
+      ],
+      "answer": 0,
+      "explain": "{ar|غَدًا} dit quand la visite aura lieu : c'est un adverbe de temps à l'accusatif (le tanwin à la fatha est la marque de l'accusatif)."
+    },
+    {
+      "id": "medine-t3.l12.grammar-1#10",
+      "type": "spot",
+      "instruction": "Touche l'adverbe de lieu.",
+      "words": ["جَلَسْتُ", "عِنْدَ", "الْمُدِيرِ."],
+      "answers": [1],
+      "fr": "Je me suis assis chez le directeur.",
+      "explain": "{ar|عِنْدَ} est l'adverbe de lieu, à l'accusatif (fatha). {ar|الْمُدِيرِ} est le nom qui le suit, au génitif."
+    },
+    {
+      "id": "medine-t3.l12.grammar-1#11",
+      "type": "order",
+      "fr": "Je te rendrai visite demain.",
+      "answers": [["أَزُورُكَ", "غَدًا"], ["غَدًا", "أَزُورُكَ"]],
+      "punctuation": "."
+    },
+    {
+      "id": "medine-t3.l12.grammar-1#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd a mangé sous l'arbre.",
+      "answers": ["أَكَلَ زَيْدٌ تَحْتَ الشَّجَرَةِ.", "زَيْدٌ أَكَلَ تَحْتَ الشَّجَرَةِ."],
+      "explain": "{ar|تَحْتَ} est un adverbe de lieu ; {ar|الشَّجَرَةِ} est au génitif, car c'est le second terme d'une annexion."
+    }
+  ]
+}

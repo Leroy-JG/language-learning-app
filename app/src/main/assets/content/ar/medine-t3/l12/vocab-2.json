@@ -1,0 +1,100 @@
+{
+  "id": "medine-t3.l12.vocab-2",
+  "type": "vocabulary",
+  "title": "Distances et là-bas",
+  "icon": "road",
+  "screens": [
+    { "id": "medine-t3.l12.vocab-2#1", "type": "present", "item": "w:mil" },
+    { "id": "medine-t3.l12.vocab-2#2", "type": "present", "item": "w:farsakh" },
+    {
+      "id": "medine-t3.l12.vocab-2#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:mil",
+      "distractors": ["w:farsakh", "w:masafa"],
+      "explain": "{ar|مِيلٌ} : un mille. {ar|فَرْسَخٌ} est une parasange et {ar|مَسَافَةٌ} une distance."
+    },
+    { "id": "medine-t3.l12.vocab-2#4", "type": "present", "item": "w:thamma" },
+    {
+      "id": "medine-t3.l12.vocab-2#5",
+      "type": "tip",
+      "title": "Ici et là-bas",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Mot", "Sens", "Remarque"],
+          "rows": [
+            ["{ar|هُنَا}", "ici", "près de celui qui parle"],
+            ["{ar|هُنَاكَ}", "là-bas", "plus loin"],
+            ["{ar|ثَمَّ} ; {ar|ثَمَّةَ}", "là-bas", "même sens ; on les rencontre surtout dans les textes soignés"]
+          ]
+        },
+        {
+          "type": "example",
+          "ar": "فَأَيْنَمَا تُوَلُّوا فَثَمَّ وَجْهُ اللَّهِ.",
+          "fr": "Où que vous vous tourniez, là est la Face d'Allah (Coran 2:115)."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Ne confonds pas {ar|ثَمَّ} (« là-bas ») et {ar|ثُمَّ} (« puis ») : sans les voyelles, les deux s'écrivent pareil. Seule la voyelle de la première lettre les distingue."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l12.vocab-2#6",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:thamma",
+      "distractors": ["w:huna", "w:alan"],
+      "explain": "{ar|ثَمَّ} : « là-bas ». {ar|هُنَا} veut dire « ici » et {ar|الْآنَ} « maintenant »."
+    },
+    {
+      "id": "medine-t3.l12.vocab-2#7",
+      "type": "fill_gap",
+      "sentence": "مَشَيْتُ {0}.",
+      "fr": "J'ai marché un mille.",
+      "gaps": [ { "answers": ["مِيلًا"] } ],
+      "options": ["مِيلًا", "فَرْسَخًا", "حِينًا"],
+      "explain": "{ar|مِيلًا} : un mille, à l'accusatif (tanwin à la fatha). {ar|فَرْسَخًا} serait « un farsakh »."
+    },
+    {
+      "id": "medine-t3.l12.vocab-2#8",
+      "type": "fill_gap",
+      "sentence": "جَرَيْتُ {0}.",
+      "fr": "J'ai couru un farsakh.",
+      "gaps": [ { "answers": ["فَرْسَخًا"] } ],
+      "options": ["فَرْسَخًا", "مِيلًا", "حِينًا"],
+      "explain": "{ar|فَرْسَخًا} : un farsakh, à l'accusatif."
+    },
+    {
+      "id": "medine-t3.l12.vocab-2#9",
+      "type": "question",
+      "prompt": { "fr": "Un farsakh vaut combien de milles, selon les anciens ?" },
+      "choices": [ { "fr": "Trois" }, { "fr": "Deux" }, { "fr": "Dix" } ],
+      "answer": 0,
+      "explain": "Les anciens comptaient trois milles pour un {ar|فَرْسَخٌ}."
+    },
+    {
+      "id": "medine-t3.l12.vocab-2#10",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:mil", "w:farsakh", "w:thamma", "w:hin"]
+    },
+    {
+      "id": "medine-t3.l12.vocab-2#11",
+      "type": "order",
+      "fr": "Là-bas, il y a une grande mosquée.",
+      "answers": [["ثَمَّ", "مَسْجِدٌ", "كَبِيرٌ"]],
+      "punctuation": ".",
+      "explain": "{ar|ثَمَّ} est le prédicat (un adverbe de lieu) placé avant le sujet indéfini {ar|مَسْجِدٌ}, comme au chapitre 11."
+    },
+    {
+      "id": "medine-t3.l12.vocab-2#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai marché un mille.",
+      "answers": ["مَشَيْتُ مِيلًا."]
+    }
+  ]
+}

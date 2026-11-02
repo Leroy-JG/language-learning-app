@@ -1,0 +1,120 @@
+{
+  "id": "medine-t3.l12.vocab-3",
+  "type": "vocabulary",
+  "title": "Voyager, rester, accueillir",
+  "icon": "airplane",
+  "screens": [
+    { "id": "medine-t3.l12.vocab-3#1", "type": "present", "item": "w:safara" },
+    { "id": "medine-t3.l12.vocab-3#2", "type": "present", "item": "w:makatha" },
+    {
+      "id": "medine-t3.l12.vocab-3#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:makatha",
+      "distractors": ["w:safara", "w:rajaa"],
+      "explain": "{ar|مَكَثَ} : il est resté. {ar|سَافَرَ} veut dire « il a voyagé » et {ar|رَجَعَ} « il est revenu »."
+    },
+    { "id": "medine-t3.l12.vocab-3#4", "type": "present", "item": "w:labitha" },
+    { "id": "medine-t3.l12.vocab-3#5", "type": "present", "item": "w:imtanaa" },
+    { "id": "medine-t3.l12.vocab-3#6", "type": "present", "item": "w:rahhaba" },
+    {
+      "id": "medine-t3.l12.vocab-3#7",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:imtanaa",
+      "distractors": ["w:safara", "w:makatha"],
+      "explain": "{ar|اِمْتَنَعَ} : il s'est refusé, il s'est interdit. {ar|سَافَرَ} veut dire « il a voyagé » et {ar|مَكَثَ} « il est resté »."
+    },
+    {
+      "id": "medine-t3.l12.vocab-3#8",
+      "type": "tip",
+      "title": "Quatre formes de chaque verbe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Comme dans les chapitres précédents, le professeur donne pour chaque verbe le passé, le présent, l'impératif et le nom d'action."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action", "Sens"],
+          "rows": [
+            ["{ar|رَحَّبَ بِهِ}", "{ar|يُرَحِّبُ}", "{ar|رَحِّبْ}", "{ar|تَرْحِيبٌ}", "souhaiter la bienvenue"],
+            ["{ar|ضَرَّ}", "{ar|يَضُرُّ}", "{ar|ضُرَّ}", "{ar|ضَرَرٌ}", "nuire"],
+            ["{ar|سَافَرَ}", "{ar|يُسَافِرُ}", "{ar|سَافِرْ}", "{ar|مُسَافَرَةٌ}", "voyager"],
+            ["{ar|مَكَثَ}", "{ar|يَمْكُثُ}", "{ar|اُمْكُثْ}", "{ar|مُكُوثٌ}", "rester"],
+            ["{ar|لَبِثَ}", "{ar|يَلْبَثُ}", "{ar|اِلْبَثْ}", "{ar|لَبْثٌ}", "rester, séjourner"],
+            ["{ar|اِسْتَقْبَلَ}", "{ar|يَسْتَقْبِلُ}", "{ar|اِسْتَقْبِلْ}", "{ar|اِسْتِقْبَالٌ}", "accueillir"],
+            [
+              "{ar|اِمْتَنَعَ}",
+              "{ar|يَمْتَنِعُ}",
+              "{ar|اِمْتَنِعْ}",
+              "{ar|اِمْتِنَاعٌ}",
+              "se refuser, s'interdire, être impossible"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Les noms d'action sont écrits ici au nominatif ; le livre les écrit avec le tanwin à la fatha ({ar|تَرْحِيبًا})."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l12.vocab-3#9",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:safara", "w:imtanaa", "w:rahhaba", "w:darra"]
+    },
+    {
+      "id": "medine-t3.l12.vocab-3#10",
+      "type": "sort",
+      "categories": [ { "fr": "passé" }, { "fr": "présent" } ],
+      "cards": [
+        { "ar": "سَافَرَ", "category": 0 },
+        { "ar": "يُسَافِرُ", "category": 1 },
+        { "ar": "مَكَثَ", "category": 0 },
+        { "ar": "يَمْكُثُ", "category": 1 },
+        { "ar": "لَبِثَ", "category": 0 },
+        { "ar": "يَلْبَثُ", "category": 1 }
+      ],
+      "instruction": "Passé ou présent ?",
+      "explain": "Le présent commence par {ar|يَ} ou {ar|يُ}."
+    },
+    {
+      "id": "medine-t3.l12.vocab-3#11",
+      "type": "fill_gap",
+      "sentence": "{0} الطَّالِبُ فِي الْمَكْتَبَةِ سَاعَةً.",
+      "fr": "L'étudiant est resté une heure à la bibliothèque.",
+      "gaps": [ { "answers": ["لَبِثَ", "مَكَثَ"] } ],
+      "options": ["لَبِثَ", "مَكَثَ", "سَافَرَ"],
+      "explain": "{ar|لَبِثَ} et {ar|مَكَثَ} veulent tous les deux dire « rester ». {ar|سَافَرَ} veut dire « voyager »."
+    },
+    {
+      "id": "medine-t3.l12.vocab-3#12",
+      "type": "fill_gap",
+      "sentence": "{0} أَخِي إِلَى الرِّيَاضِ.",
+      "fr": "Mon frère a voyagé à Riyad.",
+      "gaps": [ { "answers": ["سَافَرَ"] } ],
+      "options": ["سَافَرَ", "اِمْتَنَعَ", "رَحَّبَ"],
+      "explain": "« Il a voyagé » : {ar|سَافَرَ}."
+    },
+    { "id": "medine-t3.l12.vocab-3#13", "type": "build", "item": "w:makatha", "extra": ["ح"] },
+    {
+      "id": "medine-t3.l12.vocab-3#14",
+      "type": "fill_gap",
+      "sentence": "{0} الْمُدَرِّسُ بِالطُّلَّابِ.",
+      "fr": "L'enseignant a souhaité la bienvenue aux étudiants.",
+      "gaps": [ { "answers": ["رَحَّبَ"] } ],
+      "options": ["رَحَّبَ", "سَافَرَ", "لَبِثَ"],
+      "explain": "{ar|رَحَّبَ بِ} : « souhaiter la bienvenue à ». La préposition {ar|بِ} met {ar|الطُّلَّابِ} au génitif."
+    },
+    {
+      "id": "medine-t3.l12.vocab-3#15",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'étudiant s'est abstenu de parler (avec {ar|عَنْ}).",
+      "answers": ["اِمْتَنَعَ الطَّالِبُ عَنِ الْكَلَامِ."],
+      "explain": "{ar|اِمْتَنَعَ عَنْ} : « s'abstenir de ». {ar|الْكَلَامِ} est au génitif après {ar|عَنْ}."
+    }
+  ]
+}

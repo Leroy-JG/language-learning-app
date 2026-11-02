@@ -1,0 +1,145 @@
+{
+  "id": "medine-t3.l12.grammar-3",
+  "type": "grammar",
+  "title": "Le lieu : vague ou précis",
+  "icon": "road",
+  "screens": [
+    {
+      "id": "medine-t3.l12.grammar-3#1",
+      "type": "tip",
+      "title": "Deux familles d'adverbes de lieu",
+      "blocks": [
+        { "type": "paragraph", "text": "Pour le lieu aussi, le professeur distingue le vague et le précis." },
+        {
+          "type": "table",
+          "header": ["Famille", "Définition", "Exemples"],
+          "rows": [
+            [
+              "{ar|الْمُبْهَمُ} (vague)",
+              "un lieu sans limites précises ; les six directions en font partie",
+              "{ar|فَوْقَ} (au-dessus), {ar|تَحْتَ} (en dessous), {ar|يَمِينَ} (à droite), {ar|يَسَارَ} (à gauche), {ar|أَمَامَ} (devant), {ar|خَلْفَ} (derrière) ; le professeur y range aussi {ar|عِنْدَ} (chez) et {ar|مَعَ} (avec)"
+            ],
+            [
+              "{ar|الْمُخْتَصُّ} (précis)",
+              "un lieu aux limites connues",
+              "{ar|بَيْتٌ} (une maison), {ar|غُرْفَةٌ} (une chambre), {ar|مَطْبَخٌ} (une cuisine), {ar|مَدْرَسَةٌ} (une école)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l12.grammar-3#2",
+      "type": "tip",
+      "title": "Une règle importante",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour le temps, l'accusatif est permis dans les deux cas. Pour le lieu, le professeur est plus strict :"
+        },
+        {
+          "type": "example",
+          "ar": "لَا يَقْبَلُ مِنْ ظَرْفِ الْمَكَانِ النَّصْبَ إِلَّا الْمُبْهَمُ.",
+          "fr": "Parmi les adverbes de lieu, seul le lieu vague accepte l'accusatif."
+        },
+        {
+          "type": "table",
+          "header": ["Lieu", "Comment le dire", "Exemple"],
+          "rows": [
+            [
+              "vague",
+              "accusatif, sans préposition",
+              "{ar|جَلَسْتُ تَحْتَ الشَّجَرَةِ} : Je me suis assis sous l'arbre"
+            ],
+            [
+              "précis",
+              "préposition {ar|فِي} + génitif",
+              "{ar|جَلَسْتُ فِي الْمَطْبَخِ} : Je me suis assis dans la cuisine"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Pourquoi {ar|فِي} disparaît-il avec un adverbe ? Les grammairiens disent que l'adverbe « contient » le sens de {ar|فِي} (« dans, en ») sans le dire. Quand on écrit {ar|فِي}, le nom n'est plus qu'un simple nom au génitif."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "En règle générale, on ne dit donc pas {ar|جَلَسْتُ الْمَطْبَخَ} : un lieu précis se met après {ar|فِي}, et il n'est alors plus un adverbe, mais un nom précédé d'une préposition, donc au génitif. Quelques verbes (comme « entrer » ou « habiter ») admettent un lieu précis sans préposition ({ar|دَخَلْتُ الْبَيْتَ}) : les grammairiens en discutent l'analyse, ce n'est pas au programme."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l12.grammar-3#3",
+      "type": "sort",
+      "categories": [ { "fr": "vague" }, { "fr": "précis" } ],
+      "cards": [
+        { "ar": "فَوْقَ", "category": 0 },
+        { "ar": "بَيْتٌ", "category": 1 },
+        { "ar": "تَحْتَ", "category": 0 },
+        { "ar": "غُرْفَةٌ", "category": 1 },
+        { "ar": "أَمَامَ", "category": 0 },
+        { "ar": "مَدْرَسَةٌ", "category": 1 }
+      ],
+      "instruction": "Cet adverbe de lieu est-il vague ou précis ?",
+      "explain": "Les directions ({ar|فَوْقَ}, {ar|تَحْتَ}, {ar|أَمَامَ}) sont vagues. Une maison, une chambre, une école ont des limites connues : elles sont précises."
+    },
+    {
+      "id": "medine-t3.l12.grammar-3#4",
+      "type": "fill_gap",
+      "sentence": "جَلَسْنَا {0} الْمَطْبَخِ.",
+      "fr": "Nous nous sommes assis dans la cuisine.",
+      "gaps": [ { "answers": ["فِي"] } ],
+      "options": ["فِي", "فَوْقَ", "تَحْتَ"],
+      "explain": "La cuisine est un lieu précis : on dit {ar|فِي الْمَطْبَخِ}, avec la préposition."
+    },
+    {
+      "id": "medine-t3.l12.grammar-3#5",
+      "type": "fill_gap",
+      "sentence": "الْقِطُّ {0} الْكُرْسِيِّ.",
+      "fr": "Le chat est sous la chaise.",
+      "gaps": [ { "answers": ["تَحْتَ"] } ],
+      "options": ["تَحْتَ", "فَوْقَ", "أَمَامَ"],
+      "explain": "{ar|تَحْتَ} (sous) est un lieu vague : il se met à l'accusatif et se passe de préposition."
+    },
+    {
+      "id": "medine-t3.l12.grammar-3#6",
+      "type": "question",
+      "prompt": { "fr": "Laquelle de ces phrases veut dire « Je me suis assis dans la maison » ?" },
+      "choices": [ { "ar": "جَلَسْتُ فِي الْبَيْتِ." }, { "ar": "جَلَسْتُ الْبَيْتَ." } ],
+      "answer": 0,
+      "explain": "La maison est un lieu précis : on ne la met pas à l'accusatif sans préposition, on dit {ar|فِي الْبَيْتِ}."
+    },
+    {
+      "id": "medine-t3.l12.grammar-3#7",
+      "type": "true_false",
+      "statement": {
+        "fr": "On peut dire {ar|جَلَسْتُ أَمَامَ الْبَيْتِ} sans préposition : {ar|أَمَامَ} est un adverbe de lieu vague."
+      },
+      "answer": true,
+      "explain": "{ar|أَمَامَ} fait partie des six directions : un lieu vague, qui se met à l'accusatif."
+    },
+    {
+      "id": "medine-t3.l12.grammar-3#8",
+      "type": "true_false",
+      "statement": { "fr": "{ar|مَطْبَخٌ} est un adverbe de lieu vague." },
+      "answer": false,
+      "explain": "Une cuisine a des limites connues : c'est un lieu précis ({ar|مُخْتَصٌّ})."
+    },
+    {
+      "id": "medine-t3.l12.grammar-3#9",
+      "type": "order",
+      "fr": "Le chat est sous la chaise.",
+      "answers": [["الْقِطُّ", "تَحْتَ", "الْكُرْسِيِّ"]],
+      "punctuation": "."
+    },
+    {
+      "id": "medine-t3.l12.grammar-3#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le stylo est au-dessus du bureau.",
+      "answers": ["الْقَلَمُ فَوْقَ الْمَكْتَبِ."]
+    }
+  ]
+}
