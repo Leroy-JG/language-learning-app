@@ -1,0 +1,68 @@
+{
+  "id": "medine-t3.l13.vocab-3",
+  "type": "vocabulary",
+  "title": "Se plaindre",
+  "icon": "speech",
+  "screens": [
+    { "id": "medine-t3.l13.vocab-3#1", "type": "present", "item": "w:ah" },
+    { "id": "medine-t3.l13.vocab-3#2", "type": "present", "item": "p:wa-rasah" },
+    {
+      "id": "medine-t3.l13.vocab-3#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "p:wa-rasah",
+      "distractors": ["p:salam", "p:alayk-salam"],
+      "explain": "{ar|وَا رَأْسَاهْ} : « Comme j'ai mal à la tête ! », un cri de douleur. Les deux autres sont des salutations."
+    },
+    { "id": "medine-t3.l13.vocab-3#4", "type": "present", "item": "w:batn" },
+    { "id": "medine-t3.l13.vocab-3#5", "type": "present", "item": "w:nudba" },
+    {
+      "id": "medine-t3.l13.vocab-3#6",
+      "type": "tip",
+      "title": "La nudba : appeler ce qui fait mal",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand on a mal, on peut crier en « appelant » l'endroit qui fait mal : c'est {ar|النُّدْبَةُ}. On met {ar|وَا} devant le mot, le {ar|ي} de « mon » disparaît, et le mot se termine par un alif long suivi d'un {ar|هْ} muet."
+        },
+        {
+          "type": "table",
+          "header": ["Le mot", "Avec « mon »", "Le cri de plainte"],
+          "rows": [
+            ["{ar|رَأْسٌ}", "{ar|رَأْسِي} : ma tête", "{ar|وَا رَأْسَاهْ}"],
+            ["{ar|يَدٌ}", "{ar|يَدِي} : ma main", "{ar|وَا يَدَاهْ}"],
+            ["{ar|بَطْنٌ}", "{ar|بَطْنِي} : mon ventre", "{ar|وَا بَطْنَاهْ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Dans ces exemples du professeur, la voyelle qui précède l'alif est une fatha. Le professeur écrit parfois {ar|وَا} collé au mot ({ar|وَارَأْسَاهْ}), parfois séparé."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l13.vocab-3#7",
+      "type": "question",
+      "prompt": { "fr": "Comment crie-t-on sa douleur au ventre (« mon ventre ») ?" },
+      "choices": [ { "ar": "وَا بَطْنَاهْ" }, { "ar": "بَطْنِي" }, { "ar": "وَا بَطْنٌ" } ],
+      "answer": 0,
+      "explain": "On met {ar|وَا} devant le mot, on enlève le {ar|ي} de {ar|بَطْنِي} et on ajoute l'alif long et le {ar|هْ} muet : {ar|وَا بَطْنَاهْ}."
+    },
+    {
+      "id": "medine-t3.l13.vocab-3#8",
+      "type": "order",
+      "fr": "Aïe, j'ai un violent mal de tête.",
+      "answers": [["آهِ،", "بِي", "صُدَاعٌ", "شَدِيدٌ"]],
+      "punctuation": "."
+    },
+    { "id": "medine-t3.l13.vocab-3#9", "type": "build", "item": "w:batn", "extra": ["ت"] },
+    {
+      "id": "medine-t3.l13.vocab-3#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Comme j'ai mal à la tête !",
+      "answers": ["وَا رَأْسَاهْ!"],
+      "explain": "{ar|وَا} + {ar|رَأْسَ} + alif long + {ar|هْ} muet. On peut écrire {ar|وَا} séparé ou collé."
+    }
+  ]
+}

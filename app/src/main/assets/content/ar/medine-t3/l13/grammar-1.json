@@ -1,0 +1,117 @@
+{
+  "id": "medine-t3.l13.grammar-1",
+  "type": "grammar",
+  "title": "Quatre mots, un seul verbe",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l13.grammar-1#1",
+      "type": "tip",
+      "title": "Un quatrième mot pour le jussif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tu connais déjà trois mots qui mettent un verbe au présent au jussif ({ar|الْجَزْمُ}) : {ar|لَمْ}, {ar|لَمَّا} et le {ar|لَا} de l'interdiction. Ce sont des {ar|الْجَوَازِمُ} qui agissent sur **un seul** verbe ({ar|مَا يَجْزِمُ فِعْلًا وَاحِدًا}). Le professeur en ajoute aujourd'hui un quatrième : {ar|لَامُ الْأَمْرِ}, « le lām de l'ordre »."
+        },
+        {
+          "type": "table",
+          "header": ["Le mot", "Ce qu'il dit", "Exemple"],
+          "rows": [
+            ["{ar|لَمْ}", "nie le passé", "{ar|لَمْ يَكْتُبْ} : il n'a pas écrit"],
+            ["{ar|لَمَّا}", "« pas encore »", "{ar|لَمَّا يَكْتُبْ} : il n'a pas encore écrit"],
+            ["{ar|لَا النَّاهِيَةُ}", "interdit", "{ar|لَا تَكْتُبْ} : n'écris pas !"],
+            ["{ar|لَامُ الْأَمْرِ}", "ordonne", "{ar|لِيَكْتُبْ} : qu'il écrive !"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "D'autres {ar|الْجَوَازِمُ} mettent **deux** verbes au jussif ({ar|مَا يَجْزِمُ فِعْلَيْنِ}), comme {ar|إِنْ} (« si ») : ils viendront dans un prochain cours."
+        }
+      ]
+    },
+    { "id": "medine-t3.l13.grammar-1#2", "type": "present", "item": "w:lam-amr" },
+    {
+      "id": "medine-t3.l13.grammar-1#3",
+      "type": "sort",
+      "categories": [ { "ar": "لَمْ" }, { "ar": "لَا" }, { "ar": "لِ" } ],
+      "cards": [
+        { "fr": "il n'a pas étudié", "category": 0 },
+        { "fr": "n'étudie pas !", "category": 1 },
+        { "fr": "qu'il étudie !", "category": 2 },
+        { "fr": "il n'a pas mangé", "category": 0 },
+        { "fr": "ne mange pas !", "category": 1 },
+        { "fr": "qu'il mange !", "category": 2 }
+      ],
+      "instruction": "Que dit ce verbe ? Choisis le mot qui convient.",
+      "explain": "{ar|لَمْ} nie le passé ; {ar|لَا} interdit ; {ar|لِ} (le lām de l'ordre) ordonne. Après chacun des trois, le verbe est au jussif."
+    },
+    {
+      "id": "medine-t3.l13.grammar-1#4",
+      "type": "tip",
+      "title": "Un même verbe, quatre façons de le mettre au jussif",
+      "blocks": [
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "يَكْتُبُ", "fr": "il écrit" },
+              "to": { "ar": "لَمْ يَكْتُبْ", "fr": "il n'a pas écrit" },
+              "label": "{ar|لَمْ} : nie le passé"
+            },
+            {
+              "from": { "ar": "يَكْتُبُ", "fr": "il écrit" },
+              "to": { "ar": "لَمَّا يَكْتُبْ", "fr": "il n'a pas encore écrit" },
+              "label": "{ar|لَمَّا} : « pas encore »"
+            },
+            {
+              "from": { "ar": "تَكْتُبُ", "fr": "tu écris" },
+              "to": { "ar": "لَا تَكْتُبْ", "fr": "n'écris pas !" },
+              "label": "{ar|لَا} qui interdit"
+            },
+            {
+              "from": { "ar": "يَكْتُبُ", "fr": "il écrit" },
+              "to": { "ar": "لِيَكْتُبْ", "fr": "qu'il écrive !" },
+              "label": "{ar|لِ} qui ordonne"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Dans les quatre cas, la damma de {ar|يَكْتُبُ} est remplacée par le sukūn, la marque du jussif."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l13.grammar-1#5",
+      "type": "question",
+      "prompt": { "fr": "Un verbe sain (sans lettre faible) après {ar|لِ} qui ordonne finit par…" },
+      "choices": [ { "fr": "un sukūn" }, { "fr": "une damma" }, { "fr": "une fatha" } ],
+      "answer": 0,
+      "explain": "Le jussif prend le sukūn : {ar|لِيَكْتُبْ}. Les verbes à lettre faible et les « cinq verbes » ont une autre marque : on y revient."
+    },
+    {
+      "id": "medine-t3.l13.grammar-1#6",
+      "type": "spot",
+      "instruction": "Touche le mot qui met le verbe au jussif.",
+      "words": ["لَمَّا", "يَذْهَبْ", "زَيْدٌ", "إِلَى", "الْفَصْلِ."],
+      "answers": [0],
+      "fr": "Zayd n'est pas encore allé en classe.",
+      "explain": "C'est {ar|لَمَّا} (« pas encore ») qui met {ar|يَذْهَبْ} au jussif."
+    },
+    {
+      "id": "medine-t3.l13.grammar-1#7",
+      "type": "true_false",
+      "statement": { "fr": "{ar|لِيَكْتُبْ} se traduit « qu'il écrive ! »." },
+      "answer": true,
+      "explain": "Oui : {ar|لِ} + le présent au jussif exprime l'ordre à la troisième personne."
+    },
+    {
+      "id": "medine-t3.l13.grammar-1#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Que Zayd écrive.",
+      "answers": ["لِيَكْتُبْ زَيْدٌ."],
+      "explain": "{ar|لِ} + {ar|يَكْتُبْ} (jussif) + le sujet {ar|زَيْدٌ}."
+    }
+  ]
+}

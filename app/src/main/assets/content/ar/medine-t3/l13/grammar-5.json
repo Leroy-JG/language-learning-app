@@ -1,0 +1,102 @@
+{
+  "id": "medine-t3.l13.grammar-5",
+  "type": "grammar",
+  "title": "La fin du verbe",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l13.grammar-5#1",
+      "type": "tip",
+      "title": "Rappel : ce que devient la fin du verbe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tu as vu dans les chapitres précédents ce qui arrive à la fin d'un verbe au jussif. Il en va de même après {ar|لِ}."
+        },
+        {
+          "type": "table",
+          "header": ["Présent", "Avec {ar|لِ}", "Ce qui change"],
+          "rows": [
+            ["{ar|يَكْتُبُ}", "{ar|لِيَكْتُبْ}", "la damma devient un sukūn"],
+            ["{ar|يَذْهَبُونَ}", "{ar|لِيَذْهَبُوا}", "le {ar|ن} final tombe"],
+            ["{ar|يَمْشِي}", "{ar|لِيَمْشِ}", "le {ar|ي} final tombe"],
+            ["{ar|يَنْسَى}", "{ar|لِيَنْسَ}", "le {ar|ى} final tombe"],
+            ["{ar|نَدْعُو}", "{ar|لِنَدْعُ}", "le {ar|و} final tombe"],
+            ["{ar|يَقُولُ}", "{ar|لِيَقُلْ}", "la lettre faible du milieu tombe"],
+            ["{ar|يَبِيعُ}", "{ar|لِيَبِعْ}", "la lettre faible du milieu tombe"],
+            ["{ar|نَنَامُ}", "{ar|لِنَنَمْ}", "la lettre faible du milieu tombe"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "À la première personne du pluriel, c'est le même verbe avec {ar|نَ} : {ar|نَجْلِسُ} → {ar|لِنَجْلِسْ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l13.grammar-5#2",
+      "type": "sort",
+      "categories": [ { "fr": "un sukūn" }, { "fr": "une lettre faible tombe" }, { "fr": "le nūn final tombe" } ],
+      "cards": [
+        { "ar": "لِيَكْتُبْ", "category": 0 },
+        { "ar": "لِيَأْكُلْ", "category": 0 },
+        { "ar": "لِيَمْشِ", "category": 1 },
+        { "ar": "لِيَنْسَ", "category": 1 },
+        { "ar": "لِيَذْهَبُوا", "category": 2 },
+        { "ar": "لِيَجْلِسُوا", "category": 2 }
+      ],
+      "instruction": "Qu'arrive-t-il à la fin du verbe après {ar|لِ} ?",
+      "explain": "{ar|لِيَكْتُبْ}, {ar|لِيَأْكُلْ} : un simple sukūn. {ar|لِيَمْشِ}, {ar|لِيَنْسَ} : la lettre faible finale tombe. {ar|لِيَذْهَبُوا}, {ar|لِيَجْلِسُوا} : le {ar|ن} de {ar|يَذْهَبُونَ} et de {ar|يَجْلِسُونَ} tombe."
+    },
+    {
+      "id": "medine-t3.l13.grammar-5#3",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدٌ إِلَى الْمَدْرَسَةِ.",
+      "fr": "Que Zayd marche jusqu'à l'école.",
+      "gaps": [ { "answers": ["لِيَمْشِ"] } ],
+      "options": ["لِيَمْشِ", "لِيَمْشِي"],
+      "explain": "{ar|يَمْشِي} perd son {ar|ي} au jussif : {ar|لِيَمْشِ}."
+    },
+    {
+      "id": "medine-t3.l13.grammar-5#4",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدٌ هٰذَا.",
+      "fr": "Que Zayd dise cela.",
+      "gaps": [ { "answers": ["لِيَقُلْ"] } ],
+      "options": ["لِيَقُلْ", "لِيَقُولُ"],
+      "explain": "{ar|يَقُولُ} perd sa lettre faible ({ar|و}) au jussif : {ar|لِيَقُلْ}."
+    },
+    {
+      "id": "medine-t3.l13.grammar-5#5",
+      "type": "order",
+      "fr": "Qu'ils entrent ensemble.",
+      "answers": [["لِيَدْخُلُوا", "مَعًا"]],
+      "punctuation": "."
+    },
+    {
+      "id": "medine-t3.l13.grammar-5#6",
+      "type": "fill_gap",
+      "sentence": "{0} إِلَى الْفَصْلِ.",
+      "fr": "Qu'ils aillent en classe.",
+      "gaps": [ { "answers": ["لِيَذْهَبُوا"] } ],
+      "options": ["لِيَذْهَبُوا", "لِيَذْهَبُونَ"],
+      "explain": "Au jussif, le {ar|ن} de {ar|يَذْهَبُونَ} tombe et on écrit un alif après le {ar|و} : {ar|لِيَذْهَبُوا}."
+    },
+    {
+      "id": "medine-t3.l13.grammar-5#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Qu'il achète un livre.",
+      "answers": ["لِيَشْتَرِ كِتَابًا."],
+      "explain": "{ar|يَشْتَرِي} perd son {ar|ي} final : {ar|لِيَشْتَرِ}."
+    },
+    {
+      "id": "medine-t3.l13.grammar-5#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Que Zayd dorme.",
+      "answers": ["لِيَنَمْ زَيْدٌ."],
+      "explain": "{ar|يَنَامُ} perd son alif au jussif : {ar|لِيَنَمْ}."
+    }
+  ]
+}

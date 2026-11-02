@@ -1,0 +1,96 @@
+{
+  "id": "medine-t3.l13.grammar-6",
+  "type": "grammar",
+  "title": "Ordre, puis résultat",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t3.l13.grammar-6#1",
+      "type": "tip",
+      "title": "Un verbe au présent qui répond à une demande",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne une dernière règle : si un verbe au présent vient **en réponse à une demande** ({ar|جَوَابُ الطَّلَبِ}), il est au jussif. La demande peut être un ordre ({ar|الْأَمْرُ}) ou une interdiction ({ar|النَّهْيُ}), parmi les sortes de demandes ({ar|الطَّلَبُ})."
+        },
+        {
+          "type": "table",
+          "header": ["La demande", "La réponse", "Le sens"],
+          "rows": [
+            ["{ar|اِقْرَأْهُ مَرَّةً أُخْرَى}", "{ar|تَفْهَمْهُ}", "Lis-le encore une fois : tu le comprendras."],
+            [
+              "{ar|اِعْمَلْ عَمَلًا صَالِحًا}",
+              "{ar|تَدْخُلِ الْجَنَّةَ}",
+              "Fais une bonne action : tu entreras au Paradis."
+            ],
+            ["{ar|لَا تَكْسَلْ}", "{ar|تَنْجَحْ}", "Ne sois pas paresseux : tu réussiras."]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Le second verbe dit ce qui arrivera si on suit la demande : c'est le sens d'une condition (« si tu fais cela, alors… »). Dans ces exemples, il suit la demande sans mot de liaison."
+        },
+        { "type": "note", "text": "{ar|كَسِلَ} veut dire « être paresseux » ; son présent est {ar|يَكْسَلُ}." }
+      ]
+    },
+    { "id": "medine-t3.l13.grammar-6#2", "type": "present", "item": "w:jawab-talab" },
+    {
+      "id": "medine-t3.l13.grammar-6#3",
+      "type": "sort",
+      "categories": [ { "fr": "la demande" }, { "fr": "la réponse" } ],
+      "cards": [
+        { "ar": "اِقْرَأْهُ مَرَّةً أُخْرَى", "category": 0 },
+        { "ar": "تَفْهَمْهُ", "category": 1 },
+        { "ar": "اِعْمَلْ عَمَلًا صَالِحًا", "category": 0 },
+        { "ar": "تَدْخُلِ الْجَنَّةَ", "category": 1 },
+        { "ar": "لَا تَكْسَلْ", "category": 0 },
+        { "ar": "تَنْجَحْ", "category": 1 }
+      ],
+      "instruction": "Dans chaque exemple, est-ce la demande ou la réponse ?",
+      "explain": "La demande est un ordre ou une interdiction ; la réponse est le verbe au jussif qui dit le résultat."
+    },
+    {
+      "id": "medine-t3.l13.grammar-6#4",
+      "type": "spot",
+      "instruction": "Touche le verbe qui est la réponse à la demande.",
+      "words": ["اِقْرَأْهُ", "مَرَّةً", "أُخْرَى", "تَفْهَمْهُ."],
+      "answers": [3],
+      "fr": "Lis-le encore une fois, tu le comprendras.",
+      "explain": "{ar|تَفْهَمْهُ} est la réponse : un présent au jussif qui dit le résultat."
+    },
+    {
+      "id": "medine-t3.l13.grammar-6#5",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|تَفْهَمْ} a-t-il un sukūn dans {ar|اِقْرَأْهُ مَرَّةً أُخْرَى تَفْهَمْهُ} ?" },
+      "choices": [
+        { "fr": "parce qu'il répond à une demande (un ordre)" },
+        { "fr": "parce qu'il suit {ar|لَمْ}" },
+        { "fr": "parce que c'est un impératif" }
+      ],
+      "answer": 0,
+      "explain": "Un verbe au présent qui répond à une demande est au jussif. Aucun mot comme {ar|لَمْ} ne le précède, et ce n'est pas un impératif."
+    },
+    {
+      "id": "medine-t3.l13.grammar-6#6",
+      "type": "true_false",
+      "statement": { "fr": "Le verbe au présent qui répond à un ordre garde sa damma." },
+      "answer": false,
+      "explain": "Non : il est au jussif, avec un sukūn ({ar|تَفْهَمْهُ})."
+    },
+    {
+      "id": "medine-t3.l13.grammar-6#7",
+      "type": "order",
+      "fr": "Fais une bonne action, tu entreras au Paradis.",
+      "answers": [["اِعْمَلْ", "عَمَلًا", "صَالِحًا", "تَدْخُلِ", "الْجَنَّةَ"]],
+      "punctuation": "."
+    },
+    {
+      "id": "medine-t3.l13.grammar-6#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Lis-le encore une fois, tu le comprendras.",
+      "answers": ["اِقْرَأْهُ مَرَّةً أُخْرَى تَفْهَمْهُ."],
+      "explain": "{ar|اِقْرَأْهُ} (la demande) + {ar|مَرَّةً أُخْرَى} + {ar|تَفْهَمْهُ} (la réponse, au jussif)."
+    }
+  ]
+}

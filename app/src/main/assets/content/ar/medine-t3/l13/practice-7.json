@@ -1,0 +1,139 @@
+{
+  "id": "medine-t3.l13.practice-7",
+  "type": "grammar",
+  "title": "Résultat d'une demande, cri de plainte",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l13.practice-7#1",
+      "type": "tip",
+      "title": "Exercice 12 : l'ordre, puis le résultat",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour chaque phrase, le livre donne un verbe au présent : on le met au jussif, comme réponse à la demande. Voici les réponses :"
+        },
+        {
+          "type": "table",
+          "header": ["La demande", "La réponse", "Le sens"],
+          "rows": [
+            ["(1) {ar|قِفْ}", "{ar|أَشْتَرِ كِتَابًا}", "Arrête-toi, que j'achète un livre."],
+            ["(2) {ar|تَعَالَ}", "{ar|أَقُلْ لَكَ شَيْئًا}", "Viens, que je te dise quelque chose."],
+            [
+              "(3) {ar|اِبْحَثْ عَنْ هٰذَا الْكِتَابِ فِي الْمَكْتَبَاتِ}",
+              "{ar|تَجِدْهُ}",
+              "Cherche ce livre dans les bibliothèques, tu le trouveras."
+            ],
+            [
+              "(4) {ar|اِسْأَلِ الْمُدَرِّسَ عَنْ هٰذِهِ الْمَسْأَلَةِ}",
+              "{ar|يَشْرَحْهَا}",
+              "Interroge le professeur sur cette question, il l'expliquera."
+            ],
+            ["(5) {ar|اُدْعُ اللَّهَ}", "{ar|يَسْتَجِبْ لَكَ}", "Invoque Allah, il t'exaucera."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l13.practice-7#2",
+      "type": "fill_gap",
+      "sentence": "قِفْ {0} كِتَابًا.",
+      "fr": "Arrête-toi, que j'achète un livre.",
+      "gaps": [ { "answers": ["أَشْتَرِ"] } ],
+      "options": ["أَشْتَرِ", "أَشْتَرِي"],
+      "explain": "{ar|أَشْتَرِي} perd son {ar|ي} final au jussif : {ar|أَشْتَرِ}."
+    },
+    {
+      "id": "medine-t3.l13.practice-7#3",
+      "type": "fill_gap",
+      "sentence": "تَعَالَ {0} لَكَ شَيْئًا.",
+      "fr": "Viens, que je te dise quelque chose.",
+      "gaps": [ { "answers": ["أَقُلْ"] } ],
+      "options": ["أَقُلْ", "أَقُولُ"],
+      "explain": "{ar|أَقُولُ} perd sa lettre faible au jussif : {ar|أَقُلْ}."
+    },
+    {
+      "id": "medine-t3.l13.practice-7#4",
+      "type": "order",
+      "fr": "Interroge le professeur sur cette question, il l'expliquera.",
+      "answers": [["اِسْأَلِ", "الْمُدَرِّسَ", "عَنْ", "هٰذِهِ", "الْمَسْأَلَةِ", "يَشْرَحْهَا"]],
+      "punctuation": "."
+    },
+    {
+      "id": "medine-t3.l13.practice-7#5",
+      "type": "fill_gap",
+      "sentence": "اِبْحَثْ عَنْ هٰذَا الْكِتَابِ فِي الْمَكْتَبَاتِ {0}.",
+      "fr": "Cherche ce livre dans les bibliothèques, tu le trouveras.",
+      "gaps": [ { "answers": ["تَجِدْهُ"] } ],
+      "options": ["تَجِدْهُ", "تَجِدُونَهُ"],
+      "explain": "« Tu le trouveras » : {ar|تَجِدْهُ}, au jussif, car il répond à l'ordre {ar|اِبْحَثْ}."
+    },
+    {
+      "id": "medine-t3.l13.practice-7#6",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|يَسْتَجِبْ} perd-il sa lettre faible dans {ar|اُدْعُ اللَّهَ يَسْتَجِبْ لَكَ} ?" },
+      "choices": [
+        { "fr": "parce qu'il est au jussif, en réponse à un ordre" },
+        { "fr": "parce qu'il est au passé" },
+        { "fr": "parce qu'il suit {ar|لَنْ}" }
+      ],
+      "answer": 0,
+      "explain": "{ar|يَسْتَجِيبُ} répond à l'ordre {ar|اُدْعُ} : il est au jussif, et la lettre faible du milieu tombe."
+    },
+    {
+      "id": "medine-t3.l13.practice-7#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Invoque Allah, il t'exaucera.",
+      "answers": ["اُدْعُ اللَّهَ يَسْتَجِبْ لَكَ."],
+      "explain": "{ar|اُدْعُ} (l'ordre) + {ar|يَسْتَجِبْ} (la réponse, au jussif) + {ar|لَكَ}."
+    },
+    {
+      "id": "medine-t3.l13.practice-7#8",
+      "type": "tip",
+      "title": "Exercice 13 : crier sa douleur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne trois cris de plainte, et demande de compléter les trois suivants (« mon cœur », « mon dos », « mon œil »)."
+        },
+        {
+          "type": "table",
+          "header": ["Le mot avec « mon »", "Le cri de plainte"],
+          "rows": [
+            ["{ar|رَأْسِي}", "{ar|وَا رَأْسَاهْ}"],
+            ["{ar|يَدِي}", "{ar|وَا يَدَاهْ}"],
+            ["{ar|بَطْنِي}", "{ar|وَا بَطْنَاهْ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Le livre écrit ces cris en un seul bloc ({ar|وَابَطْنَاهْ}). Dans l'application, {ar|وَا} est séparé, comme dans la diapositive du vocabulaire."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l13.practice-7#9",
+      "type": "fill_gap",
+      "sentence": "{0}!",
+      "fr": "Mon cœur me fait si mal !",
+      "gaps": [ { "answers": ["وَا قَلْبَاهْ"] } ],
+      "options": ["وَا قَلْبَاهْ", "وَا قَلْبِي", "قَلْبَاهْ"],
+      "explain": "« Mon cœur » : {ar|قَلْبِي} perd son {ar|ي} ; on met {ar|وَا} devant, un alif long et un {ar|هْ} muet derrière : {ar|وَا قَلْبَاهْ}."
+    },
+    {
+      "id": "medine-t3.l13.practice-7#10",
+      "type": "order",
+      "fr": "Comme j'ai mal au dos !",
+      "answers": [["وَا", "ظَهْرَاهْ"]]
+    },
+    {
+      "id": "medine-t3.l13.practice-7#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Comme j'ai mal à l'œil !",
+      "answers": ["وَا عَيْنَاهْ!"],
+      "explain": "{ar|عَيْنِي} → {ar|وَا عَيْنَاهْ}."
+    }
+  ]
+}

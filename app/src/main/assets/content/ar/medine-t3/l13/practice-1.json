@@ -1,0 +1,131 @@
+{
+  "id": "medine-t3.l13.practice-1",
+  "type": "grammar",
+  "title": "Questions sur le texte",
+  "icon": "books",
+  "screens": [
+    {
+      "id": "medine-t3.l13.practice-1#1",
+      "type": "tip",
+      "title": "Exercices 1 à 3 : trois questions",
+      "blocks": [
+        { "type": "paragraph", "text": "Le livre pose trois questions sur le texte :" },
+        {
+          "type": "table",
+          "header": ["La question", "Le sens"],
+          "rows": [
+            ["{ar|لِمَاذَا جَاءَ الْمُمَرِّضُ إِلَى الْفَصْلِ؟}", "Pourquoi l'infirmier est-il venu en classe ?"],
+            [
+              "{ar|مِنْ أَيْنَ يَأْتِي الْوَفْدُ إِلَى الْمَعْهَدِ؟}",
+              "D'où vient la délégation qui rend visite à l'institut ?"
+            ],
+            [
+              "{ar|مَنِ الَّذِي كَتَبَ الْآيَةَ عَلَى السَّبُّورَةِ، وَمَنِ الَّذِي قَرَأَهَا؟}",
+              "Qui a écrit le verset au tableau, et qui l'a lu ?"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l13.practice-1#2",
+      "type": "question",
+      "prompt": { "ar": "لِمَاذَا جَاءَ الْمُمَرِّضُ إِلَى الْفَصْلِ؟" },
+      "choices": [
+        { "fr": "pour emmener les nouveaux étudiants à la vaccination" },
+        { "fr": "pour soigner az-Zubayr" },
+        { "fr": "pour voir le directeur" }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t3.l13.dialogue-1#1" },
+      "explain": "{ar|أُرِيدُ أَنْ آخُذَ الطُّلَّابَ الْجُدُدَ لِلتَّطْعِيمِ} : « je veux emmener les nouveaux étudiants pour la vaccination »."
+    },
+    {
+      "id": "medine-t3.l13.practice-1#3",
+      "type": "question",
+      "prompt": { "ar": "مِنْ أَيْنَ يَأْتِي الْوَفْدُ إِلَى الْمَعْهَدِ؟" },
+      "choices": [
+        { "fr": "d'une des universités du Nigeria" },
+        { "fr": "d'une des universités d'Égypte" },
+        { "fr": "de l'hôpital de l'université" }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t3.l13.dialogue-2#1" },
+      "explain": "{ar|وَفْدٌ مِنْ إِحْدَى جَامِعَاتِ نَيْجِيرِيَا} : « une délégation d'une des universités du Nigeria »."
+    },
+    {
+      "id": "medine-t3.l13.practice-1#4",
+      "type": "fill_gap",
+      "sentence": "كَتَبَ {0} الْآيَةَ عَلَى السَّبُّورَةِ وَقَرَأَهَا {1}.",
+      "fr": "ʿAlī a écrit le verset au tableau et Muḥammad l'a lu.",
+      "gaps": [ { "answers": ["عَلِيٌّ"] }, { "answers": ["مُحَمَّدٌ"] } ],
+      "options": ["عَلِيٌّ", "مُحَمَّدٌ", "عَدْنَانُ"],
+      "context": { "dialogue": "medine-t3.l13.dialogue-2#1" },
+      "explain": "ʿAdnān a proposé ʿAlī pour écrire ({ar|لِيَكْتُبْ عَلِيٌّ}) ; al-Ḥasan a proposé Muḥammad pour lire ({ar|لِيَقْرَأْهَا مُحَمَّدٌ})."
+    },
+    {
+      "id": "medine-t3.l13.practice-1#5",
+      "type": "tip",
+      "title": "Exercice 4 : les lām de l'ordre du texte",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre demande de relever les exemples de {ar|لَامُ الْأَمْرِ} dans le texte. Les voici :"
+        },
+        {
+          "type": "table",
+          "header": ["Dans le texte", "Le sens"],
+          "rows": [
+            ["{ar|لِيَدْخُلْ}", "qu'il entre"],
+            [
+              "{ar|لِيَذْهَبِ الطُّلَّابُ الْجُدُدُ إِلَى الْمُسْتَشْفَى}",
+              "que les nouveaux étudiants aillent à l'hôpital"
+            ],
+            ["{ar|وَلْيَرْجِعُوا بَعْدَ التَّطْعِيمِ}", "et qu'ils reviennent après la vaccination"],
+            ["{ar|وَلْيَلْبَسْ كُلُّ طَالِبٍ ثَوْبًا جَمِيلًا}", "et que chaque étudiant porte un bel habit"],
+            ["{ar|لِنَقْرَأِ الدَّرْسَ الْآنَ}", "lisons la leçon maintenant"],
+            ["{ar|لِيَكْتُبْ عَلِيٌّ}", "que ʿAlī écrive"],
+            ["{ar|لِيَقْرَأْهَا مُحَمَّدٌ}", "que Muḥammad la lise"],
+            ["{ar|فَلْيَنْظُرِ الْإِنْسَانُ إِلَى طَعَامِهِ}", "que l'homme regarde donc sa nourriture"],
+            ["{ar|وَلْيَذْهَبْ مَعَكَ أَحَدُ زُمَلَائِكَ}", "et qu'un de tes camarades aille avec toi"],
+            ["{ar|فَلْيَذْهَبْ مَعِي عَدْنَانُ}", "alors que ʿAdnān vienne avec moi"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l13.practice-1#6",
+      "type": "spot",
+      "instruction": "Touche le verbe qui porte le lām de l'ordre.",
+      "words": ["لِنَقْرَأِ", "الدَّرْسَ", "الْآنَ.", "تَعَالَ", "يَا", "عَدْنَانُ", "وَاكْتُبْ", "هٰذِهِ", "الْآيَةَ"],
+      "answers": [0],
+      "fr": "Lisons la leçon maintenant. Viens, ʿAdnān, et écris ce verset.",
+      "explain": "{ar|لِنَقْرَأِ} est au jussif après le lām de l'ordre. {ar|تَعَالَ} et {ar|وَاكْتُبْ} sont des impératifs : ils parlent à « toi »."
+    },
+    {
+      "id": "medine-t3.l13.practice-1#7",
+      "type": "sort",
+      "categories": [ { "ar": "لِ" }, { "ar": "لَا" }, { "ar": "لَمْ" } ],
+      "cards": [
+        { "ar": "لِيَدْخُلْ", "category": 0 },
+        { "ar": "فَلْيَنْظُرِ", "category": 0 },
+        { "ar": "لَا يَغِبْ", "category": 1 },
+        { "ar": "لَا يَخْرُجْ", "category": 1 },
+        { "ar": "لَمْ أَفْهَمْ", "category": 2 },
+        { "ar": "لَمْ أَجِدْ", "category": 2 }
+      ],
+      "instruction": "Quel mot met ce verbe au jussif ?",
+      "explain": "Ordre : {ar|لِيَدْخُلْ}, {ar|فَلْيَنْظُرِ}. Interdiction : {ar|لَا يَغِبْ}, {ar|لَا يَخْرُجْ}. Négation du passé : {ar|لَمْ أَفْهَمْ}, {ar|لَمْ أَجِدْ}."
+    },
+    {
+      "id": "medine-t3.l13.practice-1#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَنِ الَّذِي قَرَأَ الْآيَةَ؟",
+      "answers": ["مُحَمَّدٌ.", "قَرَأَهَا مُحَمَّدٌ.", "قَرَأَ مُحَمَّدٌ الْآيَةَ."],
+      "fr": "Qui a lu le verset ?",
+      "context": { "dialogue": "medine-t3.l13.dialogue-2#1" },
+      "explain": "{ar|لِيَقْرَأْهَا مُحَمَّدٌ} : c'est Muḥammad qui l'a lu."
+    }
+  ]
+}

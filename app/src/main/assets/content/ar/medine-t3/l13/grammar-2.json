@@ -1,0 +1,110 @@
+{
+  "id": "medine-t3.l13.grammar-2",
+  "type": "grammar",
+  "title": "Ordonner à « il »",
+  "icon": "watch",
+  "screens": [
+    {
+      "id": "medine-t3.l13.grammar-2#1",
+      "type": "tip",
+      "title": "Ordonner à quelqu'un d'absent",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour dire « qu'il écrive ! », l'arabe met {ar|لِ} devant le verbe au présent et lui donne le sukūn. On demande que la personne fasse l'action. Le {ar|لِ} se colle au verbe : {ar|لِيَكْتُبْ} s'écrit en un seul mot."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "يَكْتُبُ زَيْدٌ", "fr": "Zayd écrit." },
+              "to": { "ar": "لِيَكْتُبْ زَيْدٌ", "fr": "Que Zayd écrive !" },
+              "label": "{ar|لِ} + le verbe au jussif"
+            },
+            {
+              "from": { "ar": "يَجْتَهِدُ زَيْدٌ", "fr": "Zayd s'applique." },
+              "to": { "ar": "لِيَجْتَهِدْ زَيْدٌ", "fr": "Que Zayd s'applique !" },
+              "label": "{ar|لِ} + le verbe au jussif"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l13.grammar-2#2",
+      "type": "question",
+      "prompt": { "fr": "Laquelle de ces phrases veut dire « Que Zayd écrive ! » ?" },
+      "choices": [ { "ar": "لِيَكْتُبْ زَيْدٌ." }, { "ar": "يَكْتُبُ زَيْدٌ." } ],
+      "answer": 0,
+      "explain": "{ar|لِيَكْتُبْ زَيْدٌ} est un ordre. {ar|يَكْتُبُ زَيْدٌ} est un simple constat : « Zayd écrit »."
+    },
+    {
+      "id": "medine-t3.l13.grammar-2#3",
+      "type": "tip",
+      "title": "L'analyse du professeur",
+      "blocks": [
+        { "type": "paragraph", "text": "Le professeur analyse {ar|لِيَكْتُبْ زَيْدٌ} ainsi :" },
+        {
+          "type": "table",
+          "header": ["Le mot", "Le professeur dit", "Cela veut dire"],
+          "rows": [
+            [
+              "{ar|يَكْتُبْ}",
+              "{ar|فِعْلٌ مُضَارِعٌ مَجْزُومٌ وَعَلَامَةُ جَزْمِهِ السُّكُونُ}",
+              "un verbe au présent, au jussif, dont la marque est le sukūn"
+            ],
+            [
+              "Le sens",
+              "{ar|طَلَبُ فِعْلِ الْكِتَابَةِ مِنْ زَيْدٍ}",
+              "la demande que Zayd fasse l'action d'écrire"
+            ]
+          ]
+        },
+        { "type": "note", "text": "Le professeur nomme ce sens {ar|الْأَمْرُ} : l'ordre." }
+      ]
+    },
+    {
+      "id": "medine-t3.l13.grammar-2#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|لِيَكْتُبْ زَيْدٌ}, comment le professeur décrit-il {ar|يَكْتُبْ} ?" },
+      "choices": [
+        { "ar": "فِعْلٌ مُضَارِعٌ مَجْزُومٌ وَعَلَامَةُ جَزْمِهِ السُّكُونُ" },
+        { "ar": "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ" },
+        { "ar": "فِعْلٌ مُضَارِعٌ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ" }
+      ],
+      "answer": 0,
+      "explain": "Après {ar|لِ}, le verbe est {ar|مَجْزُومٌ} (au jussif) et sa marque est {ar|السُّكُونُ}."
+    },
+    {
+      "id": "medine-t3.l13.grammar-2#5",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدٌ إِلَى الْمَدْرَسَةِ.",
+      "fr": "Que Zayd aille à l'école !",
+      "gaps": [ { "answers": ["لِيَذْهَبْ"] } ],
+      "options": ["لِيَذْهَبْ", "يَذْهَبُ", "لَمْ يَذْهَبْ"],
+      "explain": "« Que… aille » : {ar|لِيَذْهَبْ}. {ar|يَذْهَبُ} dirait « Zayd va » et {ar|لَمْ يَذْهَبْ} « il n'est pas allé »."
+    },
+    {
+      "id": "medine-t3.l13.grammar-2#6",
+      "type": "order",
+      "fr": "Que Zayd entre !",
+      "answers": [["لِيَدْخُلْ", "زَيْدٌ"]],
+      "punctuation": "!"
+    },
+    {
+      "id": "medine-t3.l13.grammar-2#7",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|لِيَكْتُبْ زَيْدٌ}, le verbe {ar|يَكْتُبْ} garde sa damma." },
+      "answer": false,
+      "explain": "Non : {ar|لِ} met le verbe au jussif, donc la damma devient un sukūn."
+    },
+    {
+      "id": "medine-t3.l13.grammar-2#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Que Zayd s'applique !",
+      "answers": ["لِيَجْتَهِدْ زَيْدٌ."],
+      "explain": "{ar|لِ} + {ar|يَجْتَهِدْ} (au jussif) + {ar|زَيْدٌ}."
+    }
+  ]
+}

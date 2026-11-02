@@ -1,0 +1,126 @@
+{
+  "id": "medine-t3.l13.practice-3",
+  "type": "grammar",
+  "title": "Ajouter le lām",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t3.l13.practice-3#1",
+      "type": "tip",
+      "title": "Exercice 6 : mettre le lām de l'ordre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne des verbes au présent et demande d'y ajouter le lām de l'ordre, en les vocalisant. Voici les réponses :"
+        },
+        {
+          "type": "table",
+          "header": ["Présent", "Avec le lām de l'ordre", "Sens"],
+          "rows": [
+            ["{ar|يَدْخُلُ}", "{ar|لِيَدْخُلْ}", "qu'il entre"],
+            ["{ar|يَقْرَأُ وَيَكْتُبُ}", "{ar|لِيَقْرَأْ وَلْيَكْتُبْ}", "qu'il lise et qu'il écrive"],
+            ["{ar|يَأْكُلُ}", "{ar|لِيَأْكُلْ}", "qu'il mange"],
+            ["{ar|يَرْكَعُ وَيَسْجُدُ}", "{ar|لِيَرْكَعْ وَلْيَسْجُدْ}", "qu'il s'incline et qu'il se prosterne"],
+            ["{ar|نَنَامُ}", "{ar|لِنَنَمْ}", "dormons"],
+            [
+              "{ar|نَجْلِسُ هُنَا وَنَقْرَأُ الْقُرْآنَ}",
+              "{ar|لِنَجْلِسْ هُنَا وَلْنَقْرَأِ الْقُرْآنَ}",
+              "asseyons-nous ici et lisons le Coran"
+            ],
+            ["{ar|يَذْهَبُونَ}", "{ar|لِيَذْهَبُوا}", "qu'ils aillent"],
+            ["{ar|فَنَأْكُلُ}", "{ar|فَلْنَأْكُلْ}", "alors mangeons"],
+            ["{ar|يَمْشِي}", "{ar|لِيَمْشِ}", "qu'il marche"],
+            ["{ar|يَقُولُ}", "{ar|لِيَقُلْ}", "qu'il dise"],
+            ["{ar|يَنْسَى}", "{ar|لِيَنْسَ}", "qu'il oublie"],
+            ["{ar|يَبِيعُ}", "{ar|لِيَبِعْ}", "qu'il vende"],
+            ["{ar|نَدْعُو}", "{ar|لِنَدْعُ}", "invoquons"],
+            ["{ar|يَشْتَرِي}", "{ar|لِيَشْتَرِ}", "qu'il achète"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l13.practice-3#2",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la forme de {ar|يَبِيعُ} avec le lām de l'ordre ?" },
+      "choices": [ { "ar": "لِيَبِعْ" }, { "ar": "لِيَبِيعْ" }, { "ar": "لِتَبِعْ" } ],
+      "answer": 0,
+      "explain": "La lettre faible du milieu tombe au jussif : {ar|يَبِيعُ} → {ar|لِيَبِعْ}. {ar|لِتَبِعْ} parlerait de « elle » ou de « toi »."
+    },
+    {
+      "id": "medine-t3.l13.practice-3#3",
+      "type": "fill_gap",
+      "sentence": "{0} {1}.",
+      "fr": "Qu'il s'incline et qu'il se prosterne.",
+      "gaps": [ { "answers": ["لِيَرْكَعْ"] }, { "answers": ["وَلْيَسْجُدْ"] } ],
+      "options": ["لِيَرْكَعْ", "وَلْيَسْجُدْ", "لِيَسْجُدْ", "وَلْيَرْكَعْ"],
+      "explain": "« Qu'il s'incline » d'abord : {ar|لِيَرْكَعْ} ; puis « et qu'il se prosterne » : {ar|وَلْيَسْجُدْ}, avec un sukūn après {ar|وَ}."
+    },
+    {
+      "id": "medine-t3.l13.practice-3#4",
+      "type": "fill_gap",
+      "sentence": "{0} هُنَا {1} الْقُرْآنَ.",
+      "fr": "Asseyons-nous ici et lisons le Coran.",
+      "gaps": [ { "answers": ["لِنَجْلِسْ"] }, { "answers": ["وَلْنَقْرَأِ"] } ],
+      "options": ["لِنَجْلِسْ", "وَلْنَقْرَأِ", "وَنَجْلِسُ", "وَنَقْرَأُ"],
+      "explain": "{ar|وَلْنَقْرَأِ} : un lām avec un sukūn après {ar|وَ}, et le sukūn de {ar|نَقْرَأْ} devient une kasra devant {ar|الْ}."
+    },
+    {
+      "id": "medine-t3.l13.practice-3#5",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Dormons. (à partir de {ar|نَنَامُ})",
+      "answers": ["لِنَنَمْ"],
+      "explain": "{ar|نَنَامُ} perd son alif au jussif : {ar|لِنَنَمْ}."
+    },
+    {
+      "id": "medine-t3.l13.practice-3#6",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Invoquons Allah. (à partir de {ar|نَدْعُو})",
+      "answers": ["لِنَدْعُ اللَّهَ."],
+      "explain": "{ar|نَدْعُو} perd son {ar|و} final : {ar|لِنَدْعُ}."
+    },
+    {
+      "id": "medine-t3.l13.practice-3#7",
+      "type": "tip",
+      "title": "Exercice 7 : cinq phrases à toi",
+      "blocks": [
+        { "type": "paragraph", "text": "Le livre demande cinq phrases avec le lām de l'ordre. Voici des modèles :" },
+        {
+          "type": "table",
+          "header": ["Une phrase", "Le sens"],
+          "rows": [
+            ["{ar|لِيَدْخُلِ الطُّلَّابُ الْفَصْلَ.}", "Que les étudiants entrent dans la classe."],
+            ["{ar|لِنَذْهَبْ إِلَى الْمَسْجِدِ.}", "Allons à la mosquée."],
+            ["{ar|لِيَقْرَأْ زَيْدٌ الدَّرْسَ.}", "Que Zayd lise la leçon."],
+            ["{ar|لِنَدْرُسْ مَعًا.}", "Étudions ensemble."],
+            ["{ar|لِيَكْتُبْ كُلُّ طَالِبٍ اسْمَهُ.}", "Que chaque étudiant écrive son nom."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l13.practice-3#8",
+      "type": "order",
+      "fr": "Que les étudiants aillent à la mosquée.",
+      "answers": [["لِيَذْهَبِ", "الطُّلَّابُ", "إِلَى", "الْمَسْجِدِ"]],
+      "punctuation": "."
+    },
+    {
+      "id": "medine-t3.l13.practice-3#9",
+      "type": "order",
+      "fr": "Étudions ensemble.",
+      "answers": [["لِنَدْرُسْ", "مَعًا"]],
+      "punctuation": "."
+    },
+    {
+      "id": "medine-t3.l13.practice-3#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Que chaque étudiant écrive son nom.",
+      "answers": ["لِيَكْتُبْ كُلُّ طَالِبٍ اسْمَهُ."],
+      "explain": "{ar|لِيَكْتُبْ} + le sujet {ar|كُلُّ طَالِبٍ} + l'objet {ar|اسْمَهُ}."
+    }
+  ]
+}
