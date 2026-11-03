@@ -1,0 +1,148 @@
+{
+  "id": "medine-t3.l14.grammar-2",
+  "type": "grammar",
+  "title": "Ce qui tombe avant le yāʾ",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l14.grammar-2#1",
+      "type": "tip",
+      "title": "Ce qui tombe avant le yāʾ",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Avant d'ajouter le {ar|ي}, il faut parfois retirer la fin du nom. Le professeur donne trois cas."
+        },
+        {
+          "type": "table",
+          "header": ["Ce qui tombe", "Exemple", "À savoir"],
+          "rows": [
+            ["le tāʾ du féminin ({ar|ة})", "{ar|مَكَّةُ} → {ar|مَكِّيٌّ}", "le tāʾ qui porte une voyelle"],
+            [
+              "l'alif final d'un nom de plus de quatre lettres",
+              "{ar|فَرَنْسَا} → {ar|فَرَنْسِيٌّ}",
+              "{ar|فَرَنْسَا} a cinq lettres"
+            ],
+            [
+              "le yāʾ final d'un nom manqūṣ de plus de quatre lettres",
+              "{ar|الْمُعْتَدِي} → {ar|الْمُعْتَدِيُّ}",
+              "{ar|الْمُعْتَدِي} a cinq lettres, le {ar|ي} compris (le professeur ne traduit pas cet exemple)"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Le professeur parle de l'alif du féminin {ar|الْمَقْصُورُ} ; son exemple est {ar|فَرَنْسَا}. Pour les noms plus courts, d'autres règles existent : on ne les voit pas ici."
+        }
+      ]
+    },
+    { "id": "medine-t3.l14.grammar-2#2", "type": "present", "item": "w:ta-taanith" },
+    {
+      "id": "medine-t3.l14.grammar-2#3",
+      "type": "tip",
+      "title": "Les quatre exemples du professeur",
+      "blocks": [
+        {
+          "type": "compare",
+          "title": "Ce qui tombe, ou rien",
+          "rows": [
+            {
+              "from": { "ar": "كِتَابٌ", "fr": "un livre" },
+              "to": { "ar": "كِتَابِيٌّ", "fr": "écrit" },
+              "label": "rien ne tombe : on ajoute le yāʾ"
+            },
+            {
+              "from": { "ar": "مَكَّةُ", "fr": "La Mecque" },
+              "to": { "ar": "مَكِّيٌّ", "fr": "mecquois" },
+              "label": "le tāʾ tombe"
+            },
+            {
+              "from": { "ar": "فَرَنْسَا", "fr": "la France" },
+              "to": { "ar": "فَرَنْسِيٌّ", "fr": "français" },
+              "label": "l'alif final tombe"
+            },
+            {
+              "from": { "ar": "الْمُعْتَدِي", "fr": "l'agresseur" },
+              "to": { "ar": "الْمُعْتَدِيُّ", "fr": "forme donnée sans traduction" },
+              "label": "le yāʾ du manqūṣ tombe"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Dans {ar|مَكِّيٌّ}, la lettre {ar|ك} est déjà doublée : elle garde sa shadda et prend la kasra."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l14.grammar-2#4",
+      "type": "sort",
+      "categories": [ { "fr": "le tāʾ ({ar|ة})" }, { "fr": "l'alif final" }, { "fr": "rien" } ],
+      "cards": [
+        { "ar": "مَدْرَسَةٌ", "category": 0 },
+        { "ar": "جَامِعَةٌ", "category": 0 },
+        { "ar": "أَمْرِيكَا", "category": 1 },
+        { "ar": "فَرَنْسَا", "category": 1 },
+        { "ar": "كِتَابٌ", "category": 2 },
+        { "ar": "شَهْرٌ", "category": 2 }
+      ],
+      "instruction": "Que faut-il retirer avant d'ajouter le yāʾ ?",
+      "explain": "{ar|مَدْرَسَةٌ} et {ar|جَامِعَةٌ} perdent leur {ar|ة} ; {ar|أَمْرِيكَا} et {ar|فَرَنْسَا} (cinq lettres) perdent leur alif ; {ar|كِتَابٌ} et {ar|شَهْرٌ} ne perdent rien."
+    },
+    { "id": "medine-t3.l14.grammar-2#5", "type": "present", "item": "w:makki" },
+    {
+      "id": "medine-t3.l14.grammar-2#6",
+      "type": "fill_gap",
+      "sentence": "زَيْدٌ {0}.",
+      "fr": "Zayd est mecquois.",
+      "gaps": [ { "answers": ["مَكِّيٌّ"] } ],
+      "options": ["مَكِّيٌّ", "مَكَّةُ", "مَكَّتِيٌّ"],
+      "explain": "Le tāʾ de {ar|مَكَّةُ} tombe : {ar|مَكِّيٌّ}. {ar|مَكَّتِيٌّ} garderait le tāʾ, ce qui est faux."
+    },
+    { "id": "medine-t3.l14.grammar-2#7", "type": "present", "item": "w:madrasi" },
+    { "id": "medine-t3.l14.grammar-2#8", "type": "present", "item": "w:jamii" },
+    { "id": "medine-t3.l14.grammar-2#9", "type": "build", "item": "w:madrasi", "extra": ["ة"] },
+    {
+      "id": "medine-t3.l14.grammar-2#10",
+      "type": "order",
+      "fr": "C'est un dictionnaire scolaire.",
+      "answers": [["هٰذَا", "مُعْجَمٌ", "مَدْرَسِيٌّ"]],
+      "punctuation": ".",
+      "explain": "{ar|مَدْرَسِيٌّ} : le tāʾ de {ar|مَدْرَسَةٌ} est tombé."
+    },
+    { "id": "medine-t3.l14.grammar-2#11", "type": "present", "item": "w:amriki" },
+    {
+      "id": "medine-t3.l14.grammar-2#12",
+      "type": "spot",
+      "instruction": "Touche les deux noms de relation.",
+      "words": ["جَاءَ", "طَالِبٌ", "جَامِعِيٌّ", "أَمْرِيكِيٌّ", "إِلَى", "الْمَدْرَسَةِ."],
+      "answers": [2, 3],
+      "fr": "Un étudiant universitaire américain est venu à l'école.",
+      "explain": "{ar|جَامِعِيٌّ} (de {ar|جَامِعَةٌ}) et {ar|أَمْرِيكِيٌّ} (de {ar|أَمْرِيكَا}). {ar|الْمَدْرَسَةِ} est le nom de départ, pas un nom de relation."
+    },
+    {
+      "id": "medine-t3.l14.grammar-2#13",
+      "type": "question",
+      "prompt": { "fr": "Que devient le {ar|ة} de {ar|مَكَّةُ} quand on forme {ar|مَكِّيٌّ} ?" },
+      "choices": [ { "fr": "il tombe" }, { "fr": "il reste" }, { "fr": "il devient un {ar|ي}" } ],
+      "answer": 0,
+      "explain": "Le tāʾ du féminin qui porte une voyelle tombe : on ne dit pas {ar|مَكَّتِيٌّ}."
+    },
+    {
+      "id": "medine-t3.l14.grammar-2#14",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|فَرَنْسِيٌّ}, l'alif final de {ar|فَرَنْسَا} a disparu." },
+      "answer": true,
+      "explain": "Oui : {ar|فَرَنْسَا} a plus de quatre lettres, son alif tombe avant l'ajout du yāʾ."
+    },
+    {
+      "id": "medine-t3.l14.grammar-2#15",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Un étudiant universitaire.",
+      "answers": ["طَالِبٌ جَامِعِيٌّ"],
+      "explain": "{ar|جَامِعِيٌّ} : de {ar|جَامِعَةٌ}, le tāʾ tombe puis on ajoute le yāʾ."
+    }
+  ]
+}

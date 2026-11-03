@@ -1,0 +1,120 @@
+{
+  "id": "medine-t3.l14.grammar-3",
+  "type": "grammar",
+  "title": "Quand… alors…",
+  "icon": "watch",
+  "screens": [
+    {
+      "id": "medine-t3.l14.grammar-3#1",
+      "type": "tip",
+      "title": "Un adverbe qui pose une condition",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Voici un nouvel adverbe de temps. Le professeur le définit : {ar|ظَرْفُ زَمَانٍ يُفِيدُ الشَّرْطَ}, un adverbe de temps qui exprime la condition. C'est {ar|إِذَا}, « quand, si »."
+        },
+        {
+          "type": "paragraph",
+          "text": "Tu connais déjà {ar|لَوْ} (chapitre 12) : « si » pour ce qui n'a pas eu lieu. {ar|إِذَا} dit « quand, si » pour ce qui doit arriver."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur le range parmi les mots invariables : {ar|إِذَا} est {ar|مَبْنِيٌّ عَلَى السُّكُونِ دَائِمًا}, sa fin ne change jamais."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Ne le confonds pas avec {ar|إِذَاعَةٌ} (« une émission de radio ») : le début est le même, mais c'est un autre mot."
+        }
+      ]
+    },
+    { "id": "medine-t3.l14.grammar-3#2", "type": "present", "item": "w:hilal" },
+    { "id": "medine-t3.l14.grammar-3#3", "type": "present", "item": "w:idha-zarf" },
+    {
+      "id": "medine-t3.l14.grammar-3#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:idha-zarf",
+      "distractors": ["w:kadhalika", "w:aydan"],
+      "explain": "{ar|إِذَا} : quand, lorsque, si. {ar|كَذٰلِكَ} veut dire « ainsi » et {ar|أَيْضًا} « aussi »."
+    },
+    {
+      "id": "medine-t3.l14.grammar-3#5",
+      "type": "tip",
+      "title": "La condition et sa réponse",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Après {ar|إِذَا}, une phrase dit la condition, puis une autre dit la réponse. Le professeur analyse un exemple :"
+        },
+        {
+          "type": "breakdown",
+          "ar": "إِذَا رَأَى النَّاسُ الْهِلَالَ دَخَلَ رَمَضَانُ",
+          "fr": "Lorsque les gens verront la nouvelle lune, Ramadan commencera.",
+          "parts": [
+            { "ar": "إِذَا", "fr": "quand" },
+            { "ar": "رَأَى النَّاسُ الْهِلَالَ", "fr": "la condition" },
+            { "ar": "دَخَلَ رَمَضَانُ", "fr": "la réponse" }
+          ]
+        },
+        {
+          "type": "table",
+          "header": ["Mot", "Analyse du professeur", "En français"],
+          "rows": [
+            ["{ar|إِذَا}", "{ar|ظَرْفُ زَمَانٍ مَبْنِيٌّ عَلَى السُّكُونِ}", "un adverbe de temps invariable"],
+            ["{ar|رَأَى}", "{ar|فِعْلُ الشَّرْطِ}", "le verbe de la condition"],
+            ["{ar|دَخَلَ رَمَضَانُ}", "{ar|جَوَابُ الشَّرْطِ}", "la réponse de la condition"]
+          ]
+        }
+      ]
+    },
+    { "id": "medine-t3.l14.grammar-3#6", "type": "present", "item": "w:fil-shart" },
+    {
+      "id": "medine-t3.l14.grammar-3#7",
+      "type": "question",
+      "prompt": { "fr": "Que dit le professeur de {ar|إِذَا} dans {ar|إِذَا رَأَى النَّاسُ الْهِلَالَ دَخَلَ رَمَضَانُ} ?" },
+      "choices": [
+        { "ar": "ظَرْفُ زَمَانٍ مَبْنِيٌّ عَلَى السُّكُونِ" },
+        { "ar": "ظَرْفُ مَكَانٍ مَبْنِيٌّ عَلَى السُّكُونِ" },
+        { "ar": "فِعْلُ الشَّرْطِ" }
+      ],
+      "answer": 0,
+      "explain": "{ar|إِذَا} est un adverbe de temps (pas de lieu) invariable. {ar|فِعْلُ الشَّرْطِ}, c'est le verbe qui le suit."
+    },
+    {
+      "id": "medine-t3.l14.grammar-3#8",
+      "type": "spot",
+      "instruction": "Touche le verbe de la condition ({ar|فِعْلُ الشَّرْطِ}).",
+      "words": ["إِذَا", "جَاءَ", "الْأُسْتَاذُ", "قُمْنَا."],
+      "answers": [1],
+      "fr": "Quand le professeur viendra, nous nous lèverons.",
+      "explain": "{ar|جَاءَ} est le verbe qui suit {ar|إِذَا}. {ar|قُمْنَا} est la réponse."
+    },
+    {
+      "id": "medine-t3.l14.grammar-3#9",
+      "type": "spot",
+      "instruction": "Touche le verbe de la réponse ({ar|جَوَابُ الشَّرْطِ}).",
+      "words": ["إِذَا", "دَخَلَ", "الْمُدِيرُ", "الْفَصْلَ", "قَامَ", "الطُّلَّابُ."],
+      "answers": [4],
+      "fr": "Quand le directeur entrera dans la classe, les étudiants se lèveront.",
+      "explain": "{ar|دَخَلَ} est le verbe de la condition ; {ar|قَامَ} est le verbe de la réponse."
+    },
+    {
+      "id": "medine-t3.l14.grammar-3#10",
+      "type": "order",
+      "fr": "Quand les gens verront la nouvelle lune, Ramadan commencera.",
+      "answers": [["إِذَا", "رَأَى", "النَّاسُ", "الْهِلَالَ", "دَخَلَ", "رَمَضَانُ"]],
+      "punctuation": ".",
+      "explain": "{ar|إِذَا} + le verbe de la condition ({ar|رَأَى}) + la réponse ({ar|دَخَلَ رَمَضَانُ})."
+    },
+    {
+      "id": "medine-t3.l14.grammar-3#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Quand le directeur viendra, les étudiants se lèveront.",
+      "answers": ["إِذَا جَاءَ الْمُدِيرُ قَامَ الطُّلَّابُ."],
+      "explain": "{ar|إِذَا} + {ar|جَاءَ الْمُدِيرُ} (la condition) + {ar|قَامَ الطُّلَّابُ} (la réponse)."
+    }
+  ]
+}

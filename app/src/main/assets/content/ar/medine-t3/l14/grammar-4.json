@@ -1,0 +1,115 @@
+{
+  "id": "medine-t3.l14.grammar-4",
+  "type": "grammar",
+  "title": "Le verbe après « quand »",
+  "icon": "watch",
+  "screens": [
+    {
+      "id": "medine-t3.l14.grammar-4#1",
+      "type": "tip",
+      "title": "Un passé qui parle de l'avenir",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Après {ar|إِذَا}, on trouve le plus souvent un verbe au passé. Mais le sens est celui du futur, ou d'une règle générale : {ar|إِذَا} change le sens du passé en futur."
+        },
+        {
+          "type": "example",
+          "ar": "إِذَا جَاءَ رَمَضَانُ فُتِحَتْ أَبْوَابُ الْجَنَّةِ.",
+          "fr": "Quand Ramadan viendra, les portes du Paradis seront ouvertes. (Hadith rapporté par al-Bukhārī et Muslim.)"
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Les deux verbes sont au passé ({ar|جَاءَ}, et le passif {ar|فُتِحَتْ}, chapitre 3), mais le sens est celui du futur."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l14.grammar-4#2",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|إِذَا جَاءَ رَمَضَانُ فُتِحَتْ أَبْوَابُ الْجَنَّةِ}, de quand parle {ar|فُتِحَتْ} ?" },
+      "choices": [ { "fr": "de l'avenir (ou d'une règle générale)" }, { "fr": "du passé : les portes sont déjà ouvertes" } ],
+      "answer": 0,
+      "explain": "Après {ar|إِذَا}, un verbe au passé a le sens du futur : « quand Ramadan viendra, les portes seront ouvertes »."
+    },
+    {
+      "id": "medine-t3.l14.grammar-4#3",
+      "type": "tip",
+      "title": "Et un présent ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur ajoute que {ar|إِذَا} peut aussi se trouver devant un verbe au présent. Il cite un vers :"
+        },
+        {
+          "type": "example",
+          "ar": "وَالنَّفْسُ رَاغِبَةٌ إِذَا رَغَّبْتَهَا وَإِذَا تُرَدُّ إِلَى قَلِيلٍ تَقْنَعُ",
+          "fr": "L'âme est désireuse quand tu lui donnes envie ; et quand on la ramène à peu, elle se contente."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Dans la seconde partie, les deux verbes au présent ({ar|تُرَدُّ}, {ar|تَقْنَعُ}) gardent leur damma : en prose, {ar|إِذَا} ne met pas le verbe au jussif, à la différence de {ar|لَمْ}, {ar|لَمَّا}, {ar|لَا} et {ar|لِ} du chapitre précédent."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Les mots {ar|رَاغِبَةٌ}, {ar|رَغَّبْتَهَا} et {ar|تَقْنَعُ} du vers sont présentés juste après."
+        }
+      ]
+    },
+    { "id": "medine-t3.l14.grammar-4#4", "type": "present", "item": "w:raghib" },
+    { "id": "medine-t3.l14.grammar-4#5", "type": "present", "item": "w:raghghaba" },
+    {
+      "id": "medine-t3.l14.grammar-4#6",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:raghghaba",
+      "distractors": ["w:kadhalika", "w:aydan"],
+      "explain": "{ar|رَغَّبَ} : il a donné envie. {ar|رَاغِبٌ} est « désireux »."
+    },
+    { "id": "medine-t3.l14.grammar-4#7", "type": "present", "item": "w:qania" },
+    {
+      "id": "medine-t3.l14.grammar-4#8",
+      "type": "true_false",
+      "statement": { "fr": "Après {ar|إِذَا}, le verbe au présent est mis au jussif." },
+      "answer": false,
+      "explain": "Non : dans le vers du professeur, {ar|تُرَدُّ} et {ar|تَقْنَعُ} gardent la damma. Parmi les mots vus jusqu'ici, seuls {ar|لَمْ}, {ar|لَمَّا}, {ar|لَا} (qui interdit) et {ar|لِ} mettent un seul verbe au jussif."
+    },
+    {
+      "id": "medine-t3.l14.grammar-4#9",
+      "type": "spot",
+      "instruction": "Touche les deux verbes au présent.",
+      "words": ["وَإِذَا", "تُرَدُّ", "إِلَى", "قَلِيلٍ", "تَقْنَعُ."],
+      "answers": [1, 4],
+      "fr": "Et quand on la ramène à peu, elle se contente.",
+      "explain": "{ar|تُرَدُّ} (passif de {ar|رَدَّ}, ici « ramener ») et {ar|تَقْنَعُ} sont au présent ; ils gardent leur damma."
+    },
+    {
+      "id": "medine-t3.l14.grammar-4#10",
+      "type": "fill_gap",
+      "sentence": "{0} جَاءَ الْأُسْتَاذُ قُمْنَا.",
+      "fr": "Quand le professeur viendra, nous nous lèverons.",
+      "gaps": [ { "answers": ["إِذَا"] } ],
+      "options": ["إِذَا", "لِمَاذَا", "كَيْفَ"],
+      "explain": "{ar|إِذَا} pose la condition. {ar|لِمَاذَا} et {ar|كَيْفَ} sont des mots de question."
+    },
+    {
+      "id": "medine-t3.l14.grammar-4#11",
+      "type": "order",
+      "fr": "Quand tu viendras, je me lèverai.",
+      "answers": [["إِذَا", "جِئْتَ", "قُمْتُ"]],
+      "punctuation": ".",
+      "explain": "Condition ({ar|جِئْتَ}), puis réponse ({ar|قُمْتُ}), deux verbes au passé : le sens est celui du futur."
+    },
+    {
+      "id": "medine-t3.l14.grammar-4#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Quand Ramadan viendra, les portes du Paradis seront ouvertes.",
+      "answers": ["إِذَا جَاءَ رَمَضَانُ فُتِحَتْ أَبْوَابُ الْجَنَّةِ."],
+      "explain": "{ar|فُتِحَتْ} : le passif de {ar|فَتَحَ}, avec son substitut du sujet {ar|أَبْوَابُ} (féminin pluriel de choses : verbe au féminin singulier)."
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "id": "medine-t3.l14.practice-2",
+  "type": "grammar",
+  "title": "Condition et réponse (1)",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l14.practice-2#1",
+      "type": "tip",
+      "title": "Exercice 1 : la condition, la réponse et le fāʾ",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour chaque phrase, le livre demande de trouver la condition et la réponse, et d'expliquer pourquoi la réponse est liée par {ar|فَ}. Voici les quatre premières que nous reprenons."
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "La condition", "La réponse", "Pourquoi le fāʾ ?"],
+          "rows": [
+            [
+              "{ar|وَإِذَا مَرِضْتُ فَهُوَ يَشْفِينِ} (Coran 26:80) : « et quand je suis malade, c'est Lui qui me guérit »",
+              "{ar|مَرِضْتُ}",
+              "{ar|هُوَ يَشْفِينِ}",
+              "une phrase nominale"
+            ],
+            [
+              "{ar|إِذَا نُودِيَ لِلصَّلَاةِ مِنْ يَوْمِ الْجُمُعَةِ فَاسْعَوْا إِلَى ذِكْرِ اللَّهِ} (Coran 62:9) : « quand on appelle à la prière du vendredi, empressez-vous vers le rappel d'Allah »",
+              "{ar|نُودِيَ}",
+              "{ar|اِسْعَوْا}",
+              "un ordre"
+            ],
+            [
+              "{ar|إِذَا دَخَلَ أَحَدُكُمُ الْمَسْجِدَ فَلْيَرْكَعْ رَكْعَتَيْنِ قَبْلَ أَنْ يَجْلِسَ} (hadith) : « quand l'un de vous entre dans la mosquée, qu'il prie deux rakʿas avant de s'asseoir »",
+              "{ar|دَخَلَ}",
+              "{ar|فَلْيَرْكَعْ}",
+              "le lām de l'ordre"
+            ],
+            [
+              "{ar|إِذَا شَرِبَ الْكَلْبُ فِي إِنَاءِ أَحَدِكُمْ فَلْيَغْسِلْهُ سَبْعًا} (hadith) : « quand un chien boit dans le récipient de l'un de vous, qu'il le lave sept fois »",
+              "{ar|شَرِبَ}",
+              "{ar|فَلْيَغْسِلْهُ}",
+              "le lām de l'ordre"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|نُودِيَ} est le passif de {ar|نَادَى} (chapitre 3) : « on a appelé »."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l14.practice-2#2",
+      "type": "spot",
+      "instruction": "Touche le verbe de la condition.",
+      "words": ["وَإِذَا", "مَرِضْتُ", "فَهُوَ", "يَشْفِينِ."],
+      "answers": [1],
+      "fr": "Et quand je suis malade, c'est Lui qui me guérit.",
+      "explain": "{ar|مَرِضْتُ} suit {ar|إِذَا}. La réponse est {ar|هُوَ يَشْفِينِ}."
+    },
+    {
+      "id": "medine-t3.l14.practice-2#3",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi la réponse {ar|هُوَ يَشْفِينِ} est-elle liée par {ar|فَ} ?" },
+      "choices": [
+        { "fr": "parce que c'est une phrase nominale" },
+        { "fr": "parce que c'est un ordre" },
+        { "fr": "parce que c'est une interdiction" }
+      ],
+      "answer": 0,
+      "explain": "{ar|هُوَ يَشْفِينِ} commence par un pronom : c'est une phrase nominale."
+    },
+    {
+      "id": "medine-t3.l14.practice-2#4",
+      "type": "spot",
+      "instruction": "Touche le verbe de la condition.",
+      "words": [
+        "إِذَا",
+        "نُودِيَ",
+        "لِلصَّلَاةِ",
+        "مِنْ",
+        "يَوْمِ",
+        "الْجُمُعَةِ",
+        "فَاسْعَوْا",
+        "إِلَى",
+        "ذِكْرِ",
+        "اللَّهِ."
+      ],
+      "answers": [1],
+      "fr": "Quand on appelle à la prière du vendredi, empressez-vous vers le rappel d'Allah.",
+      "explain": "{ar|نُودِيَ} (« on a appelé ») suit {ar|إِذَا}. La réponse est {ar|فَاسْعَوْا}."
+    },
+    {
+      "id": "medine-t3.l14.practice-2#5",
+      "type": "fill_gap",
+      "sentence": "إِذَا نُودِيَ لِلصَّلَاةِ مِنْ يَوْمِ الْجُمُعَةِ {0} إِلَى ذِكْرِ اللَّهِ.",
+      "fr": "Quand on appelle à la prière du vendredi, empressez-vous vers le rappel d'Allah.",
+      "gaps": [ { "answers": ["فَاسْعَوْا"] } ],
+      "options": ["فَاسْعَوْا", "سَعَى", "يَسْعَى"],
+      "explain": "La réponse est un ordre : {ar|فَ} + l'impératif {ar|اِسْعَوْا} (le {ar|ا} de liaison ne se prononce plus après {ar|فَ})."
+    },
+    {
+      "id": "medine-t3.l14.practice-2#6",
+      "type": "order",
+      "fr": "Quand l'un de vous entre dans la mosquée, qu'il prie deux rakʿas avant de s'asseoir.",
+      "answers": [
+        [
+          "إِذَا",
+          "دَخَلَ",
+          "أَحَدُكُمُ",
+          "الْمَسْجِدَ",
+          "فَلْيَرْكَعْ",
+          "رَكْعَتَيْنِ",
+          "قَبْلَ",
+          "أَنْ",
+          "يَجْلِسَ"
+        ]
+      ],
+      "punctuation": ".",
+      "explain": "{ar|فَلْيَرْكَعْ} : {ar|فَ} + le lām de l'ordre + le jussif."
+    },
+    {
+      "id": "medine-t3.l14.practice-2#7",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi la réponse {ar|فَلْيَرْكَعْ رَكْعَتَيْنِ} est-elle liée par {ar|فَ} ?" },
+      "choices": [
+        { "fr": "parce que c'est une demande (un ordre avec le lām de l'ordre)" },
+        { "fr": "parce que c'est un verbe au passé" },
+        { "fr": "parce que c'est un présent qui nie" }
+      ],
+      "answer": 0,
+      "explain": "Le lām de l'ordre exprime une demande : la réponse est liée par {ar|فَ}."
+    },
+    {
+      "id": "medine-t3.l14.practice-2#8",
+      "type": "spot",
+      "instruction": "Touche le verbe de la réponse.",
+      "words": ["إِذَا", "شَرِبَ", "الْكَلْبُ", "فِي", "إِنَاءِ", "أَحَدِكُمْ", "فَلْيَغْسِلْهُ", "سَبْعًا."],
+      "answers": [6],
+      "fr": "Quand un chien boit dans le récipient de l'un de vous, qu'il le lave sept fois.",
+      "explain": "{ar|شَرِبَ} est le verbe de la condition ; {ar|فَلْيَغْسِلْهُ} est la réponse."
+    },
+    {
+      "id": "medine-t3.l14.practice-2#9",
+      "type": "fill_gap",
+      "sentence": "إِذَا شَرِبَ الْكَلْبُ فِي إِنَاءِ أَحَدِكُمْ {0} سَبْعًا.",
+      "fr": "Quand un chien boit dans le récipient de l'un de vous, qu'il le lave sept fois.",
+      "gaps": [ { "answers": ["فَلْيَغْسِلْهُ"] } ],
+      "options": ["فَلْيَغْسِلْهُ", "غَسَلَهُ", "يَغْسِلُهُ"],
+      "explain": "Le sens est un ordre (« qu'il le lave ») : {ar|فَ} + le lām de l'ordre + le jussif."
+    },
+    {
+      "id": "medine-t3.l14.practice-2#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Quand un chien boit dans le récipient de l'un de vous, qu'il le lave sept fois.",
+      "answers": ["إِذَا شَرِبَ الْكَلْبُ فِي إِنَاءِ أَحَدِكُمْ فَلْيَغْسِلْهُ سَبْعًا."],
+      "explain": "{ar|إِنَاءِ أَحَدِكُمْ} : annexion au génitif après {ar|فِي}."
+    }
+  ]
+}

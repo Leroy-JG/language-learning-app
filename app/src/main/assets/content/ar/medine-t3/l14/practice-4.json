@@ -1,0 +1,147 @@
+{
+  "id": "medine-t3.l14.practice-4",
+  "type": "grammar",
+  "title": "Écrire avec « quand »",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l14.practice-4#1",
+      "type": "tip",
+      "title": "Exercices 2 et 3 : écrire ses propres phrases",
+      "blocks": [
+        { "type": "paragraph", "text": "Le livre demande d'écrire des phrases avec {ar|إِذَا}. Voici des modèles." },
+        {
+          "type": "table",
+          "header": ["La consigne", "Un modèle", "En français"],
+          "rows": [
+            [
+              "2 : une réponse sans {ar|فَ}",
+              "{ar|إِذَا جَاءَ الْأُسْتَاذُ قُمْنَا.}",
+              "Quand le professeur viendra, nous nous lèverons."
+            ],
+            [
+              "2 : une réponse sans {ar|فَ}",
+              "{ar|إِذَا سَمِعْنَا الْأَذَانَ ذَهَبْنَا إِلَى الْمَسْجِدِ.}",
+              "Quand nous entendrons l'appel à la prière, nous irons à la mosquée."
+            ],
+            [
+              "3 : une phrase nominale",
+              "{ar|إِذَا جَاءَ زَيْدٌ فَهُوَ ضَيْفِي.}",
+              "Quand Zayd viendra, il sera mon invité."
+            ],
+            ["3 : un ordre", "{ar|إِذَا جَاءَ ضَيْفٌ فَأَكْرِمْهُ.}", "Quand un invité viendra, honore-le."],
+            [
+              "3 : le lām de l'ordre",
+              "{ar|إِذَا جَاءَ الْمُدَرِّسُ فَلْيَجْلِسِ الطُّلَّابُ.}",
+              "Quand l'enseignant viendra, que les étudiants s'asseyent."
+            ],
+            [
+              "3 : {ar|لَا} qui interdit",
+              "{ar|إِذَا دَخَلَ الْمُدِيرُ فَلَا تَتَكَلَّمْ.}",
+              "Quand le directeur entrera, ne parle pas."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l14.practice-4#2",
+      "type": "sort",
+      "categories": [
+        { "fr": "sans {ar|فَ}" },
+        { "fr": "avec {ar|فَ} : un ordre ou une interdiction" },
+        { "fr": "avec {ar|فَ} : une phrase nominale" }
+      ],
+      "cards": [
+        { "ar": "إِذَا جَاءَ الْأُسْتَاذُ قُمْنَا", "category": 0 },
+        { "ar": "إِذَا سَمِعْنَا الْأَذَانَ ذَهَبْنَا إِلَى الْمَسْجِدِ", "category": 0 },
+        { "ar": "إِذَا جَاءَ زَيْدٌ فَهُوَ ضَيْفِي", "category": 2 },
+        { "ar": "إِذَا جَاءَ ضَيْفٌ فَأَكْرِمْهُ", "category": 1 },
+        { "ar": "إِذَا دَخَلَ الْمُدِيرُ فَلَا تَتَكَلَّمْ", "category": 1 },
+        { "ar": "إِذَا جَاءَ الْمُدَرِّسُ فَلْيَجْلِسِ الطُّلَّابُ", "category": 1 }
+      ],
+      "instruction": "Quelle sorte de réponse ?",
+      "explain": "Sans {ar|فَ} : un verbe au passé ({ar|قُمْنَا}, {ar|ذَهَبْنَا}). Avec {ar|فَ} : une phrase nominale ({ar|هُوَ ضَيْفِي}), un ordre ({ar|أَكْرِمْهُ}, {ar|لْيَجْلِسِ}) ou une interdiction ({ar|لَا تَتَكَلَّمْ})."
+    },
+    {
+      "id": "medine-t3.l14.practice-4#3",
+      "type": "order",
+      "fr": "Quand le professeur viendra, nous nous lèverons.",
+      "answers": [["إِذَا", "جَاءَ", "الْأُسْتَاذُ", "قُمْنَا"]],
+      "punctuation": ".",
+      "explain": "La réponse est un verbe au passé : pas de {ar|فَ}."
+    },
+    {
+      "id": "medine-t3.l14.practice-4#4",
+      "type": "fill_gap",
+      "sentence": "إِذَا جَاءَ زَيْدٌ {0} ضَيْفِي.",
+      "fr": "Quand Zayd viendra, il sera mon invité.",
+      "gaps": [ { "answers": ["فَهُوَ"] } ],
+      "options": ["فَهُوَ", "هُوَ", "فَ"],
+      "explain": "La réponse {ar|هُوَ ضَيْفِي} est une phrase nominale : elle est liée par {ar|فَ}."
+    },
+    {
+      "id": "medine-t3.l14.practice-4#5",
+      "type": "order",
+      "fr": "Quand nous entendrons l'appel à la prière, nous irons à la mosquée.",
+      "answers": [
+        ["إِذَا", "سَمِعْنَا", "الْأَذَانَ", "ذَهَبْنَا", "إِلَى", "الْمَسْجِدِ"],
+        ["ذَهَبْنَا", "إِلَى", "الْمَسْجِدِ", "إِذَا", "سَمِعْنَا", "الْأَذَانَ"]
+      ],
+      "punctuation": ".",
+      "explain": "La condition peut aussi venir après la réponse."
+    },
+    {
+      "id": "medine-t3.l14.practice-4#6",
+      "type": "fill_gap",
+      "sentence": "إِذَا جَاءَ ضَيْفٌ {0}.",
+      "fr": "Quand un invité viendra, honore-le.",
+      "gaps": [ { "answers": ["فَأَكْرِمْهُ"] } ],
+      "options": ["فَأَكْرِمْهُ", "أَكْرِمْهُ", "أَكْرَمْتُهُ"],
+      "explain": "La réponse est un ordre : {ar|فَ} + l'impératif de {ar|أَكْرَمَ}."
+    },
+    {
+      "id": "medine-t3.l14.practice-4#7",
+      "type": "spot",
+      "instruction": "Touche le verbe qui porte le lām de l'ordre.",
+      "words": ["إِذَا", "جَاءَ", "الْمُدَرِّسُ", "فَلْيَجْلِسِ", "الطُّلَّابُ."],
+      "answers": [3],
+      "fr": "Quand l'enseignant viendra, que les étudiants s'asseyent.",
+      "explain": "{ar|فَلْيَجْلِسِ} : {ar|فَ} + le lām de l'ordre + le jussif (kasra devant {ar|الْ})."
+    },
+    {
+      "id": "medine-t3.l14.practice-4#8",
+      "type": "fill_gap",
+      "sentence": "إِذَا جَاءَ الْمُدَرِّسُ {0} الطُّلَّابُ.",
+      "fr": "Quand l'enseignant viendra, que les étudiants s'asseyent.",
+      "gaps": [ { "answers": ["فَلْيَجْلِسِ"] } ],
+      "options": ["فَلْيَجْلِسِ", "يَجْلِسُ", "جَلَسَ"],
+      "explain": "« Que les étudiants s'asseyent » : le lām de l'ordre. Le sukūn de {ar|يَجْلِسْ} devient une kasra devant {ar|الْ}."
+    },
+    {
+      "id": "medine-t3.l14.practice-4#9",
+      "type": "fill_gap",
+      "sentence": "إِذَا دَخَلَ الْمُدِيرُ {0} تَتَكَلَّمْ.",
+      "fr": "Quand le directeur entrera, ne parle pas.",
+      "gaps": [ { "answers": ["فَلَا"] } ],
+      "options": ["فَلَا", "لَا", "لَمْ"],
+      "explain": "L'interdiction est une demande : elle est liée par {ar|فَ}."
+    },
+    {
+      "id": "medine-t3.l14.practice-4#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Quand un invité viendra, honore-le.",
+      "answers": ["إِذَا جَاءَ ضَيْفٌ فَأَكْرِمْهُ."],
+      "explain": "{ar|فَأَكْرِمْهُ} : le {ar|فَ} attache l'ordre {ar|أَكْرِمْهُ}."
+    },
+    {
+      "id": "medine-t3.l14.practice-4#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Quand le directeur entrera, ne parle pas.",
+      "answers": ["إِذَا دَخَلَ الْمُدِيرُ فَلَا تَتَكَلَّمْ."],
+      "explain": "{ar|فَلَا تَتَكَلَّمْ} : le {ar|فَ} attache l'interdiction."
+    }
+  ]
+}
