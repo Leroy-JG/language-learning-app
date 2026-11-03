@@ -1,0 +1,71 @@
+{
+  "id": "medine-t3.l17.vocab-1",
+  "type": "vocabulary",
+  "title": "Activités et lettres",
+  "icon": "books",
+  "screens": [
+    { "id": "medine-t3.l17.vocab-1#1", "type": "present", "item": "w:nashat" },
+    { "id": "medine-t3.l17.vocab-1#2", "type": "present", "item": "w:thaqafi" },
+    {
+      "id": "medine-t3.l17.vocab-1#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:thaqafi",
+      "distractors": ["w:jadid", "w:jamil"],
+      "explain": "{ar|ثَقَافِيٌّ} : culturel. {ar|جَدِيدٌ} veut dire « nouveau » et {ar|جَمِيلٌ} « beau »."
+    },
+    { "id": "medine-t3.l17.vocab-1#4", "type": "present", "item": "w:khitab" },
+    { "id": "medine-t3.l17.vocab-1#5", "type": "present", "item": "w:ghiyab" },
+    {
+      "id": "medine-t3.l17.vocab-1#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:nashat", "w:thaqafi", "w:khitab", "w:ghiyab"]
+    },
+    { "id": "medine-t3.l17.vocab-1#7", "type": "present", "item": "w:farid" },
+    {
+      "id": "medine-t3.l17.vocab-1#8",
+      "type": "fill_gap",
+      "sentence": "هٰذَا نَشَاطٌ {0}.",
+      "fr": "C'est une activité culturelle.",
+      "gaps": [ { "answers": ["ثَقَافِيٌّ"] } ],
+      "options": ["ثَقَافِيٌّ", "فَرِيدٌ", "جَدِيدٌ"],
+      "explain": "{ar|ثَقَافِيٌّ} : culturel. {ar|فَرِيدٌ} veut dire « unique » et {ar|جَدِيدٌ} « nouveau »."
+    },
+    {
+      "id": "medine-t3.l17.vocab-1#9",
+      "type": "fill_gap",
+      "sentence": "قَرَأَ الْمُدَرِّسُ {0}.",
+      "fr": "Le professeur a lu la lettre.",
+      "gaps": [ { "answers": ["الْخِطَابَ"] } ],
+      "options": ["الْخِطَابَ", "الْغِيَابَ", "النَّشَاطَ"],
+      "explain": "On lit une lettre : {ar|الْخِطَابَ} (accusatif, complément d'objet). {ar|غِيَابٌ} est une absence et {ar|نَشَاطٌ} une activité."
+    },
+    {
+      "id": "medine-t3.l17.vocab-1#10",
+      "type": "spot",
+      "instruction": "Touche le mot qui veut dire « une absence ».",
+      "words": ["وَرَقَةُ", "الْغِيَابِ", "عِنْدَ", "الْمُرَاقِبِ."],
+      "answers": [1],
+      "fr": "La feuille d'absence est chez le surveillant.",
+      "explain": "{ar|الْغِيَابِ} : l'absence (au génitif, second terme de l'annexion {ar|وَرَقَةُ الْغِيَابِ})."
+    },
+    { "id": "medine-t3.l17.vocab-1#11", "type": "build", "item": "w:khitab", "extra": ["ت"] },
+    {
+      "id": "medine-t3.l17.vocab-1#12",
+      "type": "order",
+      "fr": "Voici une université unique en son genre.",
+      "answers": [["هٰذِهِ", "جَامِعَةٌ", "فَرِيدَةٌ"]],
+      "punctuation": ".",
+      "explain": "{ar|جَامِعَةٌ} est féminin : {ar|هٰذِهِ} et {ar|فَرِيدَةٌ} (avec le {ar|ة})."
+    },
+    {
+      "id": "medine-t3.l17.vocab-1#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "C'est une activité culturelle.",
+      "answers": ["هٰذَا نَشَاطٌ ثَقَافِيٌّ."],
+      "explain": "{ar|هٰذَا} + {ar|نَشَاطٌ} (masculin) + {ar|ثَقَافِيٌّ}."
+    }
+  ]
+}

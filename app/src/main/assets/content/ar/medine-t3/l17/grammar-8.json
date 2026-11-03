@@ -1,0 +1,150 @@
+{
+  "id": "medine-t3.l17.grammar-8",
+  "type": "grammar",
+  "title": "Deux petits mots : mā et wa-law",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t3.l17.grammar-8#1",
+      "type": "tip",
+      "title": "{ar|مَا} : « un certain… »",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Après un nom **indéfini**, le petit mot {ar|مَا} veut dire « un certain », « quelque » : on ne précise pas. Le professeur l'appelle {ar|النَّكِرَةُ التَّامَّةُ الْمُبْهَمَةُ} et dit qu'il sert d'adjectif au nom qui le précède."
+        },
+        {
+          "type": "table",
+          "header": ["Exemple", "Sens"],
+          "rows": [
+            [
+              "{ar|سَافَرْتُ إِلَى الرِّيَاضِ لِسَبَبٍ مَا.}",
+              "J'ai voyagé à Riyad pour une raison ou pour une autre."
+            ],
+            ["{ar|أَعْطِنِي كِتَابًا مَا.}", "Donne-moi un livre (n'importe lequel)."],
+            ["{ar|رَأَيْتُهُ فِي مَكَانٍ مَا.}", "Je l'ai vu quelque part."],
+            [
+              "{ar|قَرَأْتُ هٰذَا الْخَبَرَ فِي صَحِيفَةٍ مَا.}",
+              "J'ai lu cette nouvelle dans un journal (sans dire lequel)."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|مَا} ne change pas : c'est le nom indéfini qui prend la voyelle de sa fonction ({ar|كِتَابًا} accusatif, {ar|مَكَانٍ} génitif après {ar|فِي}). {ar|صَحِيفَةٌ} veut dire « une page » et, aujourd'hui, « un journal »."
+        }
+      ]
+    },
+    { "id": "medine-t3.l17.grammar-8#2", "type": "present", "item": "w:nakira-tamma" },
+    {
+      "id": "medine-t3.l17.grammar-8#3",
+      "type": "spot",
+      "instruction": "Touche le petit mot qui veut dire « quelque ».",
+      "words": ["رَأَيْتُهُ", "فِي", "مَكَانٍ", "مَا."],
+      "answers": [3],
+      "fr": "Je l'ai vu quelque part.",
+      "explain": "Après le nom indéfini {ar|مَكَانٍ}, {ar|مَا} veut dire « quelque » : « quelque part »."
+    },
+    {
+      "id": "medine-t3.l17.grammar-8#4",
+      "type": "sort",
+      "categories": [
+        { "fr": "interrogatif (« que ? »)" },
+        { "fr": "négatif (« ne… pas »)" },
+        { "fr": "indéfini (« quelque »)" }
+      ],
+      "cards": [
+        { "ar": "مَا اسْمُكَ؟", "category": 0 },
+        { "ar": "مَا هٰذَا؟", "category": 0 },
+        { "ar": "مَا حَضَرَ الْمُدِيرُ.", "category": 1 },
+        { "ar": "مَا ذَهَبَ زَيْدٌ إِلَى الْمَدْرَسَةِ.", "category": 1 },
+        { "ar": "سَافَرْتُ لِسَبَبٍ مَا.", "category": 2 },
+        { "ar": "قَرَأْتُ الْخَبَرَ فِي صَحِيفَةٍ مَا.", "category": 2 }
+      ],
+      "instruction": "Quel {ar|مَا} est-ce ?",
+      "explain": "Interrogatif : il ouvre la question ({ar|مَا اسْمُكَ؟}). Négatif : il nie un verbe au passé ({ar|مَا حَضَرَ}). Indéfini : il suit un nom indéfini ({ar|سَبَبٍ مَا})."
+    },
+    {
+      "id": "medine-t3.l17.grammar-8#5",
+      "type": "question",
+      "prompt": { "fr": "Après quoi trouve-t-on le {ar|مَا} qui veut dire « quelque » ?" },
+      "choices": [ { "fr": "Après un nom indéfini" }, { "fr": "Après un nom défini" }, { "fr": "Après un verbe" } ],
+      "answer": 0,
+      "explain": "Il suit un nom indéfini ({ar|لِسَبَبٍ مَا}, {ar|فِي مَكَانٍ مَا}) et le rend vague."
+    },
+    {
+      "id": "medine-t3.l17.grammar-8#6",
+      "type": "order",
+      "fr": "Je l'ai vu quelque part.",
+      "answers": [["رَأَيْتُهُ", "فِي", "مَكَانٍ", "مَا"]],
+      "punctuation": ".",
+      "explain": "Le nom indéfini {ar|مَكَانٍ} (génitif après {ar|فِي}), puis {ar|مَا}."
+    },
+    {
+      "id": "medine-t3.l17.grammar-8#7",
+      "type": "tip",
+      "title": "{ar|وَلَوْ} : « même si »",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur fait observer des phrases avec {ar|وَلَوْ}. Ce n'est pas le {ar|لَوْ} du chapitre 12 (« si… » pour ce qui n'a pas eu lieu) : {ar|وَ} + {ar|لَوْ} veut dire « **même si** »."
+        },
+        {
+          "type": "table",
+          "header": ["Exemple", "Sens"],
+          "rows": [
+            ["{ar|اُحْضُرِ الِامْتِحَانَ وَلَوْ كُنْتَ مَرِيضًا.}", "Viens à l'examen, même si tu es malade."],
+            [
+              "{ar|اِشْتَرِ هٰذَا الْمُعْجَمَ وَلَوْ كَانَ غَالِيًا.}",
+              "Achète ce dictionnaire, même s'il est cher."
+            ],
+            [
+              "{ar|لَنْ أَسْكُنَ هٰذَا الْبَيْتَ وَلَوْ أَعْطَيْتَنِيهِ مَجَّانًا.}",
+              "Je n'habiterai pas cette maison, même si tu me la donnes gratuitement."
+            ],
+            [
+              "{ar|وَاللَّهُ مُتِمُّ نُورِهِ وَلَوْ كَرِهَ الْكَافِرُونَ}",
+              "Allah parachèvera sa lumière, même si les incroyants le détestent (Coran 61:8)."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Dans les deux premiers exemples, tu reconnais {ar|كَانَ} : {ar|كُنْتَ مَرِيضًا}, {ar|كَانَ غَالِيًا} (prédicat à l'accusatif). Dans le troisième, {ar|أَعْطَيْتَنِيهِ} porte les deux pronoms de {ar|أَعْطَى}."
+        }
+      ]
+    },
+    { "id": "medine-t3.l17.grammar-8#8", "type": "present", "item": "p:wa-law" },
+    {
+      "id": "medine-t3.l17.grammar-8#9",
+      "type": "fill_gap",
+      "sentence": "اُحْضُرِ الِامْتِحَانَ {0} كُنْتَ مَرِيضًا.",
+      "fr": "Viens à l'examen, même si tu es malade.",
+      "gaps": [ { "answers": ["وَلَوْ"] } ],
+      "options": ["وَلَوْ", "فَإِنْ", "لِأَنَّكَ"],
+      "explain": "« même si » : {ar|وَلَوْ}. {ar|فَإِنْ} dirait « et si » et {ar|لِأَنَّكَ} « parce que tu »."
+    },
+    {
+      "id": "medine-t3.l17.grammar-8#10",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|اِشْتَرِ هٰذَا الْمُعْجَمَ وَلَوْ كَانَ غَالِيًا} ?" },
+      "choices": [
+        { "fr": "Achète ce dictionnaire, même s'il est cher" },
+        { "fr": "Achète ce dictionnaire parce qu'il est cher" },
+        { "fr": "N'achète pas ce dictionnaire s'il est cher" }
+      ],
+      "answer": 0,
+      "explain": "{ar|وَلَوْ} : « même si » : on achète malgré le prix."
+    },
+    {
+      "id": "medine-t3.l17.grammar-8#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Achète ce dictionnaire, même s'il est cher.",
+      "answers": ["اِشْتَرِ هٰذَا الْمُعْجَمَ وَلَوْ كَانَ غَالِيًا."],
+      "explain": "{ar|اِشْتَرِ} + {ar|هٰذَا الْمُعْجَمَ} + {ar|وَلَوْ} + {ar|كَانَ غَالِيًا} (prédicat à l'accusatif)."
+    }
+  ]
+}

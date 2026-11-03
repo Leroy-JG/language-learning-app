@@ -1,0 +1,145 @@
+{
+  "id": "medine-t3.l17.grammar-1",
+  "type": "grammar",
+  "title": "Une famille de verbes",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l17.grammar-1#1",
+      "type": "tip",
+      "title": "La définition du professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tu connais déjà trois verbes de la famille {ar|كَانَ وَأَخَوَاتُهَا} : {ar|كَانَ}, {ar|لَيْسَ} et {ar|مَا زَالَ}. Le professeur en donne maintenant la définition complète."
+        },
+        {
+          "type": "example",
+          "ar": "أَفْعَالٌ نَاقِصَةٌ نَاسِخَةٌ تَدْخُلُ عَلَى الْمُبْتَدَأِ وَالْخَبَرِ فَتَرْفَعُ الْمُبْتَدَأَ اسْمًا لَهَا وَتَنْصِبُ الْخَبَرَ خَبَرًا لَهَا.",
+          "fr": "Des verbes incomplets et abrogeants qui entrent sur le sujet et le prédicat : ils mettent le sujet au nominatif, comme leur nom, et le prédicat à l'accusatif, comme leur prédicat."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Incomplets** ({ar|نَاقِصَةٌ}) : dans ce rôle, {ar|كَانَ زَيْدٌ} n'est pas une phrase complète, il faut ajouter le prédicat. **Abrogeants** ({ar|نَاسِخَةٌ}) : ils entrent sur une phrase nominale et en changent les cas."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "زَيْدٌ طَالِبٌ", "fr": "Zayd est étudiant" },
+              "to": { "ar": "كَانَ زَيْدٌ طَالِبًا", "fr": "Zayd était étudiant" }
+            },
+            {
+              "from": { "ar": "الْبَابُ مَفْتُوحٌ", "fr": "La porte est ouverte" },
+              "to": { "ar": "كَانَ الْبَابُ مَفْتُوحًا", "fr": "La porte était ouverte" }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l17.grammar-1#2",
+      "type": "tip",
+      "title": "Le schéma des abrogeants",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur range tous les {ar|نَوَاسِخُ} (les mots qui changent une phrase nominale) dans un schéma. Il y a des **verbes** et des **particules**."
+        },
+        {
+          "type": "table",
+          "header": ["Famille", "Mots", "Exemple"],
+          "rows": [
+            [
+              "Les verbes : {ar|كَانَ وَأَخَوَاتُهَا}",
+              "{ar|لَيْسَ}, {ar|كَانَ}, {ar|مَا زَالَ}, {ar|صَارَ}, {ar|أَصْبَحَ}",
+              "{ar|لَيْسَ زَيْدٌ قَائِمًا}"
+            ],
+            ["Les verbes : {ar|كَادَ وَأَخَوَاتُهَا}", "{ar|كَادَ}", "{ar|كَادَ زَيْدٌ يَنْجَحُ}"],
+            ["Les particules : {ar|إِنَّ وَأَخَوَاتُهَا}", "{ar|إِنَّ}", "{ar|إِنَّ زَيْدًا جَالِسٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans la première famille, trois verbes te sont connus ({ar|لَيْسَ}, {ar|كَانَ}, {ar|مَا زَالَ}) ; **{ar|صَارَ}** et **{ar|أَصْبَحَ}** sont nouveaux : ce chapitre les présente. Cette famille compte d'autres verbes que le livre ne présente pas ici."
+        }
+      ]
+    },
+    { "id": "medine-t3.l17.grammar-1#3", "type": "present", "item": "w:kana" },
+    {
+      "id": "medine-t3.l17.grammar-1#4",
+      "type": "sort",
+      "categories": [ { "ar": "كَانَ وَأَخَوَاتُهَا" }, { "ar": "كَادَ وَأَخَوَاتُهَا" }, { "ar": "إِنَّ وَأَخَوَاتُهَا" } ],
+      "cards": [
+        { "ar": "كَانَ", "category": 0 },
+        { "ar": "لَيْسَ", "category": 0 },
+        { "ar": "مَا زَالَ", "category": 0 },
+        { "ar": "كَادَ", "category": 1 },
+        { "ar": "إِنَّ", "category": 2 },
+        { "ar": "لَكِنَّ", "category": 2 },
+        { "ar": "لَعَلَّ", "category": 2 }
+      ],
+      "instruction": "Range chaque mot dans sa famille.",
+      "explain": "{ar|كَانَ} et ses sœurs sont des verbes qui mettent le prédicat à l'accusatif ; {ar|كَادَ} se construit avec un verbe au présent ; {ar|إِنَّ} et ses sœurs sont des particules (elles mettent le sujet à l'accusatif)."
+    },
+    {
+      "id": "medine-t3.l17.grammar-1#5",
+      "type": "question",
+      "prompt": { "fr": "Que font {ar|كَانَ} et ses sœurs au sujet et au prédicat ?" },
+      "choices": [
+        { "fr": "Le sujet reste au nominatif et le prédicat passe à l'accusatif" },
+        { "fr": "Le sujet passe à l'accusatif et le prédicat reste au nominatif" },
+        { "fr": "Le sujet et le prédicat passent au génitif" }
+      ],
+      "answer": 0,
+      "explain": "{ar|كَانَ} : le sujet reste au nominatif ({ar|اِسْمُ كَانَ}) et le prédicat passe à l'accusatif ({ar|خَبَرُ كَانَ}). C'est {ar|إِنَّ} qui fait l'inverse."
+    },
+    {
+      "id": "medine-t3.l17.grammar-1#6",
+      "type": "spot",
+      "instruction": "Touche les deux mots du prédicat de {ar|كَانَ}.",
+      "words": ["كَانَ", "الْمُدِيرُ", "رَجُلًا", "غَنِيًّا."],
+      "answers": [2, 3],
+      "fr": "Le directeur était un homme riche.",
+      "explain": "Le sujet {ar|الْمُدِيرُ} reste au nominatif ; le prédicat, {ar|رَجُلًا غَنِيًّا}, est tout entier à l'accusatif."
+    },
+    {
+      "id": "medine-t3.l17.grammar-1#7",
+      "type": "question",
+      "prompt": { "fr": "Quelle est l'analyse de {ar|طَالِبًا} dans {ar|كَانَ زَيْدٌ طَالِبًا} ?" },
+      "choices": [
+        { "ar": "خَبَرُ كَانَ مَنْصُوبٌ" },
+        { "ar": "اِسْمُ كَانَ مَرْفُوعٌ" },
+        { "ar": "مَفْعُولٌ بِهِ مَنْصُوبٌ" }
+      ],
+      "answer": 0,
+      "explain": "{ar|طَالِبًا} est le prédicat de {ar|كَانَ} ({ar|خَبَرُ كَانَ}), à l'accusatif. Ce n'est pas un complément d'objet : {ar|كَانَ} n'est pas un verbe d'action."
+    },
+    {
+      "id": "medine-t3.l17.grammar-1#8",
+      "type": "fill_gap",
+      "sentence": "كَانَ زَيْدٌ {0}.",
+      "fr": "Zayd était étudiant.",
+      "gaps": [ { "answers": ["طَالِبًا"] } ],
+      "options": ["طَالِبًا", "طَالِبٌ"],
+      "explain": "Après {ar|كَانَ}, le prédicat est à l'accusatif : {ar|طَالِبًا}, avec l'alif du tanwin fatha."
+    },
+    {
+      "id": "medine-t3.l17.grammar-1#9",
+      "type": "order",
+      "fr": "Le directeur était malade.",
+      "answers": [["كَانَ", "الْمُدِيرُ", "مَرِيضًا"]],
+      "punctuation": ".",
+      "explain": "{ar|كَانَ} + le sujet au nominatif + le prédicat à l'accusatif."
+    },
+    {
+      "id": "medine-t3.l17.grammar-1#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "La porte était ouverte.",
+      "answers": ["كَانَ الْبَابُ مَفْتُوحًا.", "الْبَابُ كَانَ مَفْتُوحًا."],
+      "explain": "{ar|كَانَ} + {ar|الْبَابُ} (nominatif) + {ar|مَفْتُوحًا} (accusatif)."
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "id": "medine-t3.l17.vocab-5",
+  "type": "vocabulary",
+  "title": "Plaire, louer, achever",
+  "icon": "star",
+  "screens": [
+    { "id": "medine-t3.l17.vocab-5#1", "type": "present", "item": "w:aajaba" },
+    { "id": "medine-t3.l17.vocab-5#2", "type": "present", "item": "w:athna" },
+    {
+      "id": "medine-t3.l17.vocab-5#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:aajaba",
+      "distractors": ["w:athna", "w:aghlaqa"],
+      "explain": "{ar|أَعْجَبَ} : il a plu à. {ar|أَثْنَى عَلَيْهِ} veut dire « il l'a complimenté » et {ar|أَغْلَقَ} « il a fermé »."
+    },
+    { "id": "medine-t3.l17.vocab-5#4", "type": "present", "item": "w:atamma" },
+    { "id": "medine-t3.l17.vocab-5#5", "type": "present", "item": "w:azhara" },
+    {
+      "id": "medine-t3.l17.vocab-5#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:aajaba", "w:athna", "w:atamma", "w:azhara"]
+    },
+    { "id": "medine-t3.l17.vocab-5#7", "type": "present", "item": "w:aba" },
+    {
+      "id": "medine-t3.l17.vocab-5#8",
+      "type": "tip",
+      "title": "Les formes de ces verbes",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action"],
+          "rows": [
+            ["{ar|أَعْجَبَ}", "{ar|يُعْجِبُ}", "{ar|أَعْجِبْ}", "{ar|إِعْجَابٌ}"],
+            ["{ar|أَثْنَى}", "{ar|يُثْنِي}", "{ar|أَثْنِ}", "{ar|إِثْنَاءٌ}"],
+            ["{ar|أَتَمَّ}", "{ar|يُتِمُّ}", "{ar|أَتِمَّ}", "{ar|إِتْمَامٌ}"],
+            ["{ar|أَظْهَرَ}", "{ar|يُظْهِرُ}", "{ar|أَظْهِرْ}", "{ar|إِظْهَارٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|أَبَى} n'est pas de la forme {ar|أَفْعَلَ} : sa hamza fait partie de la racine. Son présent est {ar|يَأْبَى}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l17.vocab-5#9",
+      "type": "fill_gap",
+      "sentence": "{0} الْمُدِيرُ عَلَى الطَّالِبِ.",
+      "fr": "Le directeur a fait l'éloge de l'étudiant.",
+      "gaps": [ { "answers": ["أَثْنَى"] } ],
+      "options": ["أَثْنَى", "أَتَمَّ", "أَظْهَرَ"],
+      "explain": "{ar|أَثْنَى عَلَى} : il a fait l'éloge de. Le verbe est suivi de {ar|عَلَى}."
+    },
+    {
+      "id": "medine-t3.l17.vocab-5#10",
+      "type": "fill_gap",
+      "sentence": "{0} الطَّالِبُ الدَّرْسَ.",
+      "fr": "L'étudiant a achevé le cours.",
+      "gaps": [ { "answers": ["أَتَمَّ"] } ],
+      "options": ["أَتَمَّ", "أَبَى", "أَثْنَى"],
+      "explain": "{ar|أَتَمَّ} : il a achevé. {ar|أَبَى} veut dire « il a refusé » et {ar|أَثْنَى} « il a loué »."
+    },
+    {
+      "id": "medine-t3.l17.vocab-5#11",
+      "type": "spot",
+      "instruction": "Touche le verbe qui veut dire « refuse ».",
+      "words": ["وَيَأْبَى", "اللَّهُ", "إِلَّا", "أَنْ", "يُتِمَّ", "نُورَهُ."],
+      "answers": [0],
+      "fr": "Et Allah refuse tout autre chose que de parachever sa lumière.",
+      "explain": "{ar|يَأْبَى} : il refuse. {ar|يُتِمَّ} est le présent de {ar|أَتَمَّ} (« parachever »)."
+    },
+    {
+      "id": "medine-t3.l17.vocab-5#12",
+      "type": "fill_gap",
+      "sentence": "{0} الطَّالِبُ أَنْ يَجْلِسَ.",
+      "fr": "L'étudiant a refusé de s'asseoir.",
+      "gaps": [ { "answers": ["أَبَى"] } ],
+      "options": ["أَبَى", "أَتَمَّ", "أَوْشَكَ"],
+      "explain": "{ar|أَبَى أَنْ} : il a refusé de. {ar|أَوْشَكَ أَنْ} dirait « il a été sur le point de »."
+    },
+    {
+      "id": "medine-t3.l17.vocab-5#13",
+      "type": "order",
+      "fr": "Ce livre m'a plu.",
+      "answers": [["أَعْجَبَنِي", "هٰذَا", "الْكِتَابُ"]],
+      "punctuation": ".",
+      "explain": "{ar|أَعْجَبَنِي} : le verbe avec le pronom {ar|نِي} (« moi », celui à qui il plaît), puis le sujet {ar|هٰذَا الْكِتَابُ}."
+    },
+    {
+      "id": "medine-t3.l17.vocab-5#14",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'étudiant a achevé le cours.",
+      "answers": ["أَتَمَّ الطَّالِبُ الدَّرْسَ.", "الطَّالِبُ أَتَمَّ الدَّرْسَ."],
+      "explain": "{ar|أَتَمَّ} + le sujet + {ar|الدَّرْسَ} (accusatif)."
+    },
+    {
+      "id": "medine-t3.l17.vocab-5#15",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le directeur a fait l'éloge de l'étudiant.",
+      "answers": ["أَثْنَى الْمُدِيرُ عَلَى الطَّالِبِ.", "الْمُدِيرُ أَثْنَى عَلَى الطَّالِبِ."],
+      "explain": "{ar|أَثْنَى} + le sujet + {ar|عَلَى الطَّالِبِ}."
+    }
+  ]
+}

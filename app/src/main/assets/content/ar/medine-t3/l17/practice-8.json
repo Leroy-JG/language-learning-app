@@ -1,0 +1,108 @@
+{
+  "id": "medine-t3.l17.practice-8",
+  "type": "grammar",
+  "title": "Pluriels, passé et phrases",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t3.l17.practice-8#1",
+      "type": "tip",
+      "title": "Exercices 15 à 17 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Exercice 15** : donner le pluriel de quatre noms. **Exercice 16** : donner le passé de {ar|يَأْبَى}. **Exercice 17** : faire entrer chaque mot ou expression dans une phrase utile."
+        },
+        {
+          "type": "table",
+          "header": ["Singulier", "Pluriel brisé"],
+          "rows": [
+            ["{ar|مُصْحَفٌ}", "{ar|مَصَاحِفُ}"],
+            ["{ar|فِنَاءٌ}", "{ar|أَفْنِيَةٌ}"],
+            ["{ar|نَشَاطٌ}", "{ar|أَنْشِطَةٌ}"],
+            ["{ar|جَانِبٌ}", "{ar|جَوَانِبُ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l17.practice-8#2",
+      "type": "match",
+      "mode": "sing-plur",
+      "items": ["w:mushaf", "w:fina", "w:nashat", "w:janib"]
+    },
+    {
+      "id": "medine-t3.l17.practice-8#3",
+      "type": "typing",
+      "ask": "question",
+      "question": "فِنَاءٌ",
+      "answers": ["أَفْنِيَةٌ", "الْأَفْنِيَةُ"],
+      "fr": "des cours",
+      "instruction": "Écris le pluriel de ce nom.",
+      "explain": "{ar|فِنَاءٌ} → {ar|أَفْنِيَةٌ} : un pluriel brisé, sans la voyelle longue de {ar|فِنَاءٌ}."
+    },
+    {
+      "id": "medine-t3.l17.practice-8#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "جَانِبٌ",
+      "answers": ["جَوَانِبُ", "الْجَوَانِبُ"],
+      "fr": "des côtés",
+      "instruction": "Écris le pluriel de ce nom.",
+      "explain": "{ar|جَانِبٌ} → {ar|جَوَانِبُ} : un pluriel brisé sans tanwin."
+    },
+    {
+      "id": "medine-t3.l17.practice-8#5",
+      "type": "question",
+      "prompt": { "fr": "Quel est le pluriel de {ar|نَشَاطٌ} ?" },
+      "choices": [ { "ar": "أَنْشِطَةٌ" }, { "ar": "نَاشِطٌ" }, { "ar": "نَشِيطٌ" } ],
+      "answer": 0,
+      "explain": "Le pluriel brisé de {ar|نَشَاطٌ} est {ar|أَنْشِطَةٌ}. {ar|نَشِيطٌ} est un adjectif (« actif »)."
+    },
+    {
+      "id": "medine-t3.l17.practice-8#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "يَأْبَى",
+      "answers": ["أَبَى"],
+      "fr": "il a refusé",
+      "instruction": "Écris le **passé** de ce verbe.",
+      "explain": "{ar|يَأْبَى} → {ar|أَبَى} : il a refusé."
+    },
+    {
+      "id": "medine-t3.l17.practice-8#7",
+      "type": "order",
+      "fr": "Cette voiture m'a plu.",
+      "answers": [["أَعْجَبَتْنِي", "هٰذِهِ", "السَّيَّارَةُ"]],
+      "punctuation": ".",
+      "explain": "{ar|السَّيَّارَةُ} est féminin : le verbe prend {ar|ت}, avec le pronom {ar|نِي} (« moi »)."
+    },
+    {
+      "id": "medine-t3.l17.practice-8#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le malade est atteint d'une forte diarrhée.",
+      "answers": ["الْمَرِيضُ مُصَابٌ بِإِسْهَالٍ شَدِيدٍ."],
+      "explain": "{ar|الْمَرِيضُ} + {ar|مُصَابٌ} + {ar|بِ} + {ar|إِسْهَالٍ شَدِيدٍ} (génitif après {ar|بِ})."
+    },
+    {
+      "id": "medine-t3.l17.practice-8#9",
+      "type": "order",
+      "fr": "Après un instant, le professeur est entré.",
+      "answers": [["بَعْدَ", "هُنَيْهَةٍ", "دَخَلَ", "الْمُدَرِّسُ"], ["دَخَلَ", "الْمُدَرِّسُ", "بَعْدَ", "هُنَيْهَةٍ"]],
+      "punctuation": ".",
+      "explain": "{ar|بَعْدَ هُنَيْهَةٍ} (annexion : {ar|هُنَيْهَةٍ} au génitif) peut venir avant ou après le verbe."
+    },
+    {
+      "id": "medine-t3.l17.practice-8#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les étudiants sont venus de l'orient et de l'occident de la terre.",
+      "answers": [
+        "جَاءَ الطَّلَبَةُ مِنْ مَشَارِقِ الْأَرْضِ وَمَغَارِبِهَا.",
+        "جَاءَ الطُّلَّابُ مِنْ مَشَارِقِ الْأَرْضِ وَمَغَارِبِهَا."
+      ],
+      "explain": "{ar|مَشَارِقُ} et {ar|مَغَارِبُ} : les pluriels de {ar|مَشْرِقٌ} et de {ar|مَغْرِبٌ}, au génitif sans tanwin."
+    }
+  ]
+}

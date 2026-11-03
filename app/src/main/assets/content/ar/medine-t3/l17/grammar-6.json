@@ -1,0 +1,159 @@
+{
+  "id": "medine-t3.l17.grammar-6",
+  "type": "grammar",
+  "title": "Une hamza devant, même quand la racine est faible",
+  "icon": "pen",
+  "screens": [
+    {
+      "id": "medine-t3.l17.grammar-6#1",
+      "type": "tip",
+      "title": "Un verbe creux ou doublé",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au chapitre 16, tu as vu {ar|أَفْعَلَ} avec des verbes **sains** ({ar|أَرْسَلَ}, {ar|أَطْعَمَ}). Que devient-il quand la racine a une lettre faible ou une lettre doublée ? Le professeur compare."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Nom d'action", "Sens"],
+          "rows": [
+            ["{ar|أَرْسَلَ}", "{ar|يُرْسِلُ}", "{ar|إِرْسَالٌ}", "envoyer (verbe sain)"],
+            ["{ar|أَجَابَ}", "{ar|يُجِيبُ}", "{ar|إِجَابَةٌ}", "répondre (verbe creux)"],
+            ["{ar|أَقَامَ}", "{ar|يُقِيمُ}", "{ar|إِقَامَةٌ}", "établir (verbe creux)"],
+            ["{ar|أَتَمَّ}", "{ar|يُتِمُّ}", "{ar|إِتْمَامٌ}", "achever (verbe doublé)"],
+            ["{ar|أَعَدَّ}", "{ar|يُعِدُّ}", "{ar|إِعْدَادٌ}", "préparer (verbe doublé)"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur donne l'origine de {ar|إِجَابَةٌ} : {ar|إِجْوَابٌ}, avec le {ar|و} de la racine. Ce {ar|و} devient un alif long et un {ar|ة} s'ajoute à la fin."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le verbe doublé réunit ses deux lettres identiques par une shadda au passé et au présent ({ar|أَتَمَّ}, {ar|يُتِمُّ}) ; elles se séparent dans le nom d'action, où l'alif long s'intercale ({ar|إِتْمَامٌ}, {ar|إِعْدَادٌ})."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l17.grammar-6#2",
+      "type": "tip",
+      "title": "Une finale défectueuse ou une hamza",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Nom d'action", "Sens"],
+          "rows": [
+            ["{ar|أَلْقَى}", "{ar|يُلْقِي}", "{ar|إِلْقَاءٌ}", "jeter, lancer (finale défectueuse)"],
+            ["{ar|آمَنَ}", "{ar|يُؤْمِنُ}", "{ar|إِيمَانٌ}", "croire (hamza au début)"],
+            ["{ar|أَطْفَأَ}", "{ar|يُطْفِئُ}", "{ar|إِطْفَاءٌ}", "éteindre (hamza à la fin)"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur donne les origines. {ar|إِلْقَاءٌ} était {ar|إِلْقَايٌ} : le {ar|ي} final, après un alif, devient une hamza. {ar|آمَنَ} était {ar|أَأْمَنَ} : de deux hamzas de suite, la seconde devient un alif long ; le nom d'action vient de {ar|إِئْمَانٌ} (la seconde hamza devient {ar|ي}) : {ar|إِيمَانٌ}."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Dans tous ces verbes, la 1ʳᵉ lettre du présent a une damma et la lettre avant la dernière lettre de la racine a une kasra : {ar|يُجِيبُ}, {ar|يُتِمُّ}, {ar|يُلْقِي}, {ar|يُؤْمِنُ}. La hamza de {ar|أَفْعَلَ} tombe au présent."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l17.grammar-6#3",
+      "type": "sort",
+      "categories": [ { "fr": "verbe creux" }, { "fr": "verbe doublé" }, { "fr": "verbe à finale défectueuse" } ],
+      "cards": [
+        { "ar": "أَجَابَ", "category": 0 },
+        { "ar": "أَقَامَ", "category": 0 },
+        { "ar": "أَتَمَّ", "category": 1 },
+        { "ar": "أَعَدَّ", "category": 1 },
+        { "ar": "أَلْقَى", "category": 2 },
+        { "item": "w:aata", "category": 2 }
+      ],
+      "instruction": "Quel type de verbe est-ce ?",
+      "explain": "Creux : une lettre faible au milieu ({ar|أَجَابَ}, {ar|أَقَامَ}). Doublé : deux lettres identiques ({ar|أَتَمَّ}, {ar|أَعَدَّ}). Finale défectueuse : le verbe finit par {ar|ى} ({ar|أَلْقَى}, {ar|أَعْطَى})."
+    },
+    {
+      "id": "medine-t3.l17.grammar-6#4",
+      "type": "question",
+      "prompt": { "fr": "Quelle lettre se trouve à la fin du nom d'action de {ar|أَجَابَ} et de {ar|أَقَامَ} ?" },
+      "choices": [ { "fr": "un {ar|ة}" }, { "fr": "un {ar|ن}" }, { "fr": "un {ar|ى}" } ],
+      "answer": 0,
+      "explain": "{ar|إِجَابَةٌ} et {ar|إِقَامَةٌ} : le {ar|ة} remplace le deuxième alif de l'origine ({ar|إِجْوَابٌ} devient {ar|إِجَابَةٌ})."
+    },
+    {
+      "id": "medine-t3.l17.grammar-6#5",
+      "type": "fill_gap",
+      "sentence": "{0} الطَّالِبُ عَنِ السُّؤَالِ.",
+      "fr": "L'étudiant répond à la question.",
+      "gaps": [ { "answers": ["يُجِيبُ"] } ],
+      "options": ["يُجِيبُ", "أَجَابَ", "إِجَابَةٌ"],
+      "explain": "Le présent de {ar|أَجَابَ} est {ar|يُجِيبُ}. {ar|أَجَابَ} serait le passé (« a répondu ») et {ar|إِجَابَةٌ} le nom d'action."
+    },
+    {
+      "id": "medine-t3.l17.grammar-6#6",
+      "type": "tip",
+      "title": "Les participes de ces verbes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Comme pour {ar|فَاعَلَ} et {ar|فَعَّلَ}, on part du présent : le participe actif prend {ar|مُ} et une kasra avant la dernière lettre ; le participe passif prend {ar|مُ} et une fatha."
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "Participe actif", "Participe passif"],
+          "rows": [
+            ["{ar|أَرْسَلَ}", "{ar|مُرْسِلٌ}", "{ar|مُرْسَلٌ}"],
+            ["{ar|أَجَابَ}", "{ar|مُجِيبٌ}", "{ar|مُجَابٌ}"],
+            ["{ar|أَعَدَّ}", "{ar|مُعِدٌّ}", "{ar|مُعَدٌّ}"],
+            ["{ar|أَصَابَ}", "{ar|مُصِيبٌ}", "{ar|مُصَابٌ}"],
+            ["{ar|أَلْقَى}", "{ar|مُلْقٍ}", "{ar|مُلْقًى}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "culture",
+          "text": "{ar|مُصَابٌ} (« atteint », chapitre 9) est le participe passif de {ar|أَصَابَ} (« atteindre »). Le mot {ar|مُدِيرٌ} (« un directeur ») est le participe actif de {ar|أَدَارَ} (« diriger »)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l17.grammar-6#7",
+      "type": "question",
+      "prompt": { "fr": "Quel est le participe passif de {ar|أَصَابَ} (« atteint ») ?" },
+      "choices": [ { "ar": "مُصَابٌ" }, { "ar": "مُصِيبٌ" }, { "ar": "إِصَابَةٌ" } ],
+      "answer": 0,
+      "explain": "Participe passif : {ar|مُ} + fatha avant la dernière lettre, l'alif du verbe creux reste : {ar|مُصَابٌ}. {ar|مُصِيبٌ} est le participe actif et {ar|إِصَابَةٌ} le nom d'action."
+    },
+    {
+      "id": "medine-t3.l17.grammar-6#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَعَدَّ",
+      "answers": ["مُعِدٌّ", "الْمُعِدُّ"],
+      "fr": "celui qui prépare",
+      "instruction": "Écris le participe **actif** de ce verbe.",
+      "explain": "Présent {ar|يُعِدُّ} → {ar|مُ} + kasra avant la dernière lettre : {ar|مُعِدٌّ}."
+    },
+    {
+      "id": "medine-t3.l17.grammar-6#9",
+      "type": "question",
+      "prompt": { "fr": "De quel verbe vient {ar|مُدِيرٌ} (« un directeur ») ?" },
+      "choices": [ { "ar": "أَدَارَ" }, { "ar": "دَارَ" }, { "ar": "أَرَادَ" } ],
+      "answer": 0,
+      "explain": "{ar|أَدَارَ} (« diriger ») fait {ar|يُدِيرُ} au présent : {ar|مُ} + kasra, soit {ar|مُدِيرٌ}, celui qui dirige."
+    },
+    {
+      "id": "medine-t3.l17.grammar-6#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd répond à la question.",
+      "answers": ["يُجِيبُ زَيْدٌ عَنِ السُّؤَالِ.", "زَيْدٌ يُجِيبُ عَنِ السُّؤَالِ."],
+      "explain": "Le présent {ar|يُجِيبُ} + le sujet + {ar|عَنِ السُّؤَالِ} (kasra devant {ar|الْ})."
+    }
+  ]
+}

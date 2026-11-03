@@ -1,0 +1,158 @@
+{
+  "id": "medine-t3.l17.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "screens": [
+    {
+      "id": "medine-t3.l17.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Après {ar|كَانَ} et ses sœurs, comment est le prédicat ?" },
+      "choices": [ { "fr": "À l'accusatif" }, { "fr": "Au nominatif" }, { "fr": "Au génitif" } ],
+      "answer": 0,
+      "explain": "Le sujet reste au nominatif et le prédicat passe à l'accusatif : {ar|كَانَ زَيْدٌ طَالِبًا}."
+    },
+    {
+      "id": "medine-t3.l17.quiz#2",
+      "type": "sort",
+      "categories": [ { "ar": "كَانَ وَأَخَوَاتُهَا" }, { "ar": "إِنَّ وَأَخَوَاتُهَا" } ],
+      "cards": [
+        { "ar": "صَارَ", "category": 0 },
+        { "ar": "أَصْبَحَ", "category": 0 },
+        { "ar": "لَيْسَ", "category": 0 },
+        { "ar": "لَكِنَّ", "category": 1 },
+        { "ar": "إِنَّ", "category": 1 },
+        { "ar": "لَعَلَّ", "category": 1 }
+      ],
+      "instruction": "Range chaque mot dans sa famille.",
+      "explain": "{ar|صَارَ}, {ar|أَصْبَحَ} et {ar|لَيْسَ} sont des verbes (prédicat à l'accusatif) ; {ar|إِنَّ}, {ar|لَكِنَّ} et {ar|لَعَلَّ} sont des particules (sujet à l'accusatif)."
+    },
+    {
+      "id": "medine-t3.l17.quiz#3",
+      "type": "fill_gap",
+      "sentence": "{0} الْجَوُّ حَارًّا.",
+      "fr": "Le temps est devenu chaud.",
+      "gaps": [ { "answers": ["صَارَ"] } ],
+      "options": ["صَارَ", "لَنْ", "إِنَّ"],
+      "explain": "« est devenu » : {ar|صَارَ}, avec le prédicat {ar|حَارًّا} à l'accusatif."
+    },
+    {
+      "id": "medine-t3.l17.quiz#4",
+      "type": "spot",
+      "instruction": "Touche le prédicat de {ar|أَصْبَحَ}.",
+      "words": ["أَصْبَحَ", "الطَّالِبُ", "مَسْرُورًا."],
+      "answers": [2],
+      "fr": "L'étudiant est ravi ce matin.",
+      "explain": "Le prédicat est à l'accusatif (tanwin fatha) : {ar|مَسْرُورًا}."
+    },
+    {
+      "id": "medine-t3.l17.quiz#5",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|أَصْبَحْنَا بِخَيْرٍ} ?" },
+      "choices": [ { "fr": "Nous allons bien ce matin" }, { "fr": "Nous étions en retard" }, { "fr": "Nous partons demain" } ],
+      "answer": 0,
+      "explain": "{ar|أَصْبَحْنَا} : « nous sommes, ce matin » ; {ar|بِخَيْرٍ} : « bien »."
+    },
+    {
+      "id": "medine-t3.l17.quiz#6",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ḥāmid est devenu médecin.",
+      "answers": ["صَارَ حَامِدٌ طَبِيبًا.", "أَصْبَحَ حَامِدٌ طَبِيبًا."],
+      "explain": "{ar|صَارَ} (ou {ar|أَصْبَحَ}) + {ar|حَامِدٌ} (nominatif) + {ar|طَبِيبًا} (accusatif)."
+    },
+    {
+      "id": "medine-t3.l17.quiz#7",
+      "type": "question",
+      "prompt": { "fr": "À quoi sert le lām d'insistance ?" },
+      "choices": [ { "fr": "À confirmer la phrase" }, { "fr": "À nier la phrase" }, { "fr": "À poser une question" } ],
+      "answer": 0,
+      "explain": "Il se place devant le sujet et dit « bel et bien » : {ar|لَزَيْدٌ فِي الْفَصْلِ}."
+    },
+    {
+      "id": "medine-t3.l17.quiz#8",
+      "type": "order",
+      "fr": "Ceci est vraiment un grand livre.",
+      "answers": [["لَهٰذَا", "كِتَابٌ", "كَبِيرٌ"]],
+      "punctuation": ".",
+      "explain": "Le lām d'insistance (avec une fatha) se colle au sujet {ar|هٰذَا}."
+    },
+    {
+      "id": "medine-t3.l17.quiz#9",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom d'action de {ar|أَطْفَأَ} ?" },
+      "choices": [ { "ar": "إِطْفَاءٌ" }, { "ar": "مُطْفِئٌ" }, { "ar": "يُطْفِئُ" } ],
+      "answer": 0,
+      "explain": "Nom d'action de {ar|أَفْعَلَ} : {ar|إِفْعَالٌ}, soit {ar|إِطْفَاءٌ}. {ar|مُطْفِئٌ} est le participe actif et {ar|يُطْفِئُ} le présent."
+    },
+    {
+      "id": "medine-t3.l17.quiz#10",
+      "type": "sort",
+      "categories": [ { "fr": "verbe creux" }, { "fr": "verbe doublé" }, { "fr": "verbe à finale défectueuse" } ],
+      "cards": [
+        { "ar": "أَقَامَ", "category": 0 },
+        { "ar": "أَجَابَ", "category": 0 },
+        { "ar": "أَتَمَّ", "category": 1 },
+        { "ar": "أَعَدَّ", "category": 1 },
+        { "ar": "أَلْقَى", "category": 2 },
+        { "ar": "أَثْنَى", "category": 2 }
+      ],
+      "instruction": "Quel type de verbe est-ce ?",
+      "explain": "Creux : {ar|أَقَامَ}, {ar|أَجَابَ}. Doublé : {ar|أَتَمَّ}, {ar|أَعَدَّ}. Finale défectueuse : {ar|أَلْقَى}, {ar|أَثْنَى}."
+    },
+    {
+      "id": "medine-t3.l17.quiz#11",
+      "type": "fill_gap",
+      "sentence": "مَنْ أَعْطَاكَ الْقَلَمَ؟ {0} أَبِي.",
+      "fr": "Mon père me l'a donné (le stylo).",
+      "gaps": [ { "answers": ["أَعْطَانِيهِ"] } ],
+      "options": ["أَعْطَانِيهِ", "أَعْطَانِيهَا", "أَعْطَانِيهِمَا"],
+      "explain": "{ar|الْقَلَمُ} est masculin singulier : le second pronom est {ar|هِ}."
+    },
+    {
+      "id": "medine-t3.l17.quiz#12",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|لِسَبَبٍ مَا} ?" },
+      "choices": [
+        { "fr": "pour une raison ou pour une autre" },
+        { "fr": "pour quelle raison ?" },
+        { "fr": "pour aucune raison" }
+      ],
+      "answer": 0,
+      "explain": "Après un nom indéfini ({ar|سَبَبٍ}), {ar|مَا} veut dire « quelque » : une raison quelconque."
+    },
+    {
+      "id": "medine-t3.l17.quiz#13",
+      "type": "fill_gap",
+      "sentence": "اِشْتَرِ هٰذَا الْكِتَابَ {0} كَانَ غَالِيًا.",
+      "fr": "Achète ce livre, même s'il est cher.",
+      "gaps": [ { "answers": ["وَلَوْ"] } ],
+      "options": ["وَلَوْ", "لِأَنَّ", "فَإِنْ"],
+      "explain": "« même si » : {ar|وَلَوْ}."
+    },
+    {
+      "id": "medine-t3.l17.quiz#14",
+      "type": "fill_gap",
+      "sentence": "زَيْدُ {0} حَامِدٍ.",
+      "fr": "Zayd fils de Ḥāmid.",
+      "gaps": [ { "answers": ["بْنُ"] } ],
+      "options": ["بْنُ", "ابْنُ"],
+      "explain": "Entre deux noms propres, sur la même ligne : {ar|بْنُ}, sans alif."
+    },
+    {
+      "id": "medine-t3.l17.quiz#15",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:awshaka",
+      "distractors": ["w:aba", "w:atamma"],
+      "explain": "{ar|أَوْشَكَ} : il a été sur le point de. {ar|أَبَى} veut dire « il a refusé » et {ar|أَتَمَّ} « il a achevé »."
+    },
+    {
+      "id": "medine-t3.l17.quiz#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai informé mon père de l'arrivée de mon frère.",
+      "answers": ["أَخْبَرْتُ أَبِي بِوُصُولِ أَخِي."],
+      "explain": "{ar|أَخْبَرْتُ} + {ar|أَبِي} (accusatif) + {ar|بِ} + {ar|وُصُولِ أَخِي} (annexion au génitif)."
+    }
+  ]
+}

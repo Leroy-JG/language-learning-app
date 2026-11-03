@@ -1,0 +1,89 @@
+{
+  "id": "medine-t3.l17.vocab-3",
+  "type": "vocabulary",
+  "title": "Admirer, adresser, inviter",
+  "icon": "speech",
+  "screens": [
+    { "id": "medine-t3.l17.vocab-3#1", "type": "present", "item": "p:mujab" },
+    { "id": "medine-t3.l17.vocab-3#2", "type": "present", "item": "w:muwajjah" },
+    {
+      "id": "medine-t3.l17.vocab-3#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "p:mujab",
+      "distractors": ["w:muwajjah", "w:taqwim"],
+      "explain": "{ar|مُعْجَبٌ بِكَذَا} : impressionné par… {ar|مُوَجَّهٌ} veut dire « adressé à » et {ar|تَقْوِيمٌ} « un calendrier »."
+    },
+    { "id": "medine-t3.l17.vocab-3#4", "type": "present", "item": "w:haa" },
+    { "id": "medine-t3.l17.vocab-3#5", "type": "present", "item": "w:tafaddala" },
+    {
+      "id": "medine-t3.l17.vocab-3#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["p:mujab", "w:muwajjah", "w:haa", "w:tafaddala"]
+    },
+    {
+      "id": "medine-t3.l17.vocab-3#7",
+      "type": "question",
+      "prompt": { "fr": "Quelle différence y a-t-il entre {ar|مُوَجِّهٌ} et {ar|مُوَجَّهٌ} ?" },
+      "choices": [
+        { "fr": "{ar|مُوَجِّهٌ} est celui qui dirige (un conseiller) ; {ar|مُوَجَّهٌ} est ce qui est adressé" },
+        { "fr": "{ar|مُوَجِّهٌ} est ce qui est adressé ; {ar|مُوَجَّهٌ} est celui qui dirige" },
+        { "fr": "Aucune : ce sont deux écritures du même mot" }
+      ],
+      "answer": 0,
+      "explain": "Participe actif ({ar|مُوَجِّهٌ}, kasra) : celui qui dirige. Participe passif ({ar|مُوَجَّهٌ}, fatha) : ce qui est dirigé, adressé."
+    },
+    {
+      "id": "medine-t3.l17.vocab-3#8",
+      "type": "fill_gap",
+      "sentence": "{0} وَاجْلِسْ هُنَا.",
+      "fr": "Je t'en prie, assieds-toi ici.",
+      "gaps": [ { "answers": ["تَفَضَّلْ"] } ],
+      "options": ["تَفَضَّلْ", "هَاءَ", "مَعْذِرَةً"],
+      "explain": "{ar|تَفَضَّلْ} : je t'en prie. {ar|هَاءَ} veut dire « prends ! » et {ar|مَعْذِرَةً} « excusez-moi »."
+    },
+    {
+      "id": "medine-t3.l17.vocab-3#9",
+      "type": "fill_gap",
+      "sentence": "إِنِّي {0} بِكَ.",
+      "fr": "Je suis impressionné par toi.",
+      "gaps": [ { "answers": ["مُعْجَبٌ"] } ],
+      "options": ["مُعْجَبٌ", "مُوَجَّهٌ", "فَرِيدٌ"],
+      "explain": "{ar|مُعْجَبٌ بِ} : impressionné par. On ne dit pas {ar|فَرِيدٌ بِ} ni {ar|مُوَجَّهٌ بِ} avec ce sens."
+    },
+    {
+      "id": "medine-t3.l17.vocab-3#10",
+      "type": "spot",
+      "instruction": "Touche le mot qui veut dire « adressé ».",
+      "words": ["هٰذَا", "الْخِطَابُ", "مُوَجَّهٌ", "إِلَى", "الْمُدِيرِ."],
+      "answers": [2],
+      "fr": "Cette lettre est adressée au directeur.",
+      "explain": "{ar|مُوَجَّهٌ إِلَى} : adressé à."
+    },
+    {
+      "id": "medine-t3.l17.vocab-3#11",
+      "type": "order",
+      "fr": "Prends le livre, Ḥāmid.",
+      "answers": [["هَاءَ", "الْكِتَابَ", "يَا", "حَامِدُ"]],
+      "punctuation": ".",
+      "explain": "{ar|هَاءَ} est suivi de ce qu'on tend, à l'accusatif : {ar|الْكِتَابَ}."
+    },
+    {
+      "id": "medine-t3.l17.vocab-3#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je t'en prie, assieds-toi ici.",
+      "answers": ["تَفَضَّلْ وَاجْلِسْ هُنَا.", "تَفَضَّلِ اجْلِسْ هُنَا."],
+      "explain": "{ar|تَفَضَّلْ} + {ar|وَاجْلِسْ} + {ar|هُنَا}."
+    },
+    {
+      "id": "medine-t3.l17.vocab-3#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Cette lettre est adressée au directeur.",
+      "answers": ["هٰذَا الْخِطَابُ مُوَجَّهٌ إِلَى الْمُدِيرِ."],
+      "explain": "{ar|هٰذَا الْخِطَابُ} + {ar|مُوَجَّهٌ} + {ar|إِلَى الْمُدِيرِ}."
+    }
+  ]
+}

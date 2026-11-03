@@ -1,0 +1,88 @@
+{
+  "id": "medine-t3.l17.vocab-2",
+  "type": "vocabulary",
+  "title": "L'orient, l'occident et le calendrier",
+  "icon": "sun",
+  "screens": [
+    { "id": "medine-t3.l17.vocab-2#1", "type": "present", "item": "w:taqwim" },
+    { "id": "medine-t3.l17.vocab-2#2", "type": "present", "item": "w:maghrib" },
+    {
+      "id": "medine-t3.l17.vocab-2#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:maghrib",
+      "distractors": ["w:mashriq", "w:taqwim"],
+      "explain": "{ar|الْمَغْرِبُ} : l'Occident, le couchant. {ar|الْمَشْرِقُ} est l'Orient, le levant, et {ar|تَقْوِيمٌ} un calendrier."
+    },
+    { "id": "medine-t3.l17.vocab-2#4", "type": "present", "item": "w:janib" },
+    { "id": "medine-t3.l17.vocab-2#5", "type": "present", "item": "w:fina" },
+    {
+      "id": "medine-t3.l17.vocab-2#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:taqwim", "w:maghrib", "w:janib", "w:fina"]
+    },
+    {
+      "id": "medine-t3.l17.vocab-2#7",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|التَّقْوِيمُ الْمِيلَادِيُّ} ?" },
+      "choices": [
+        { "fr": "le calendrier grégorien (celui de la naissance du Christ)" },
+        { "fr": "le calendrier de l'hégire" },
+        { "fr": "le calendrier de l'école" }
+      ],
+      "answer": 0,
+      "explain": "{ar|مِيلَادٌ} est la naissance ; {ar|الْمِيلَادِيُّ} se rapporte à la naissance du Christ, d'où le calendrier grégorien. Le calendrier de l'hégire est {ar|التَّقْوِيمُ الْهِجْرِيُّ}."
+    },
+    { "id": "medine-t3.l17.vocab-2#8", "type": "present", "item": "w:madhira" },
+    {
+      "id": "medine-t3.l17.vocab-2#9",
+      "type": "match",
+      "mode": "sing-plur",
+      "items": ["w:taqwim", "w:maghrib", "w:janib", "w:fina"]
+    },
+    {
+      "id": "medine-t3.l17.vocab-2#10",
+      "type": "fill_gap",
+      "sentence": "الطَّلَبَةُ فِي {0} الْمَدْرَسَةِ.",
+      "fr": "Les étudiants sont dans la cour de l'école.",
+      "gaps": [ { "answers": ["فِنَاءِ"] } ],
+      "options": ["فِنَاءِ", "تَقْوِيمِ", "غِيَابِ"],
+      "explain": "{ar|فِنَاءٌ} : une cour. On ne peut pas être « dans le calendrier de l'école » ni « dans l'absence de l'école »."
+    },
+    {
+      "id": "medine-t3.l17.vocab-2#11",
+      "type": "fill_gap",
+      "sentence": "الْعُنْوَانُ فِي {0} الْأَيْمَنِ مِنَ الظَّرْفِ.",
+      "fr": "L'adresse est du côté droit de l'enveloppe.",
+      "gaps": [ { "answers": ["الْجَانِبِ"] } ],
+      "options": ["الْجَانِبِ", "التَّقْوِيمِ", "الْفِنَاءِ"],
+      "explain": "{ar|الْجَانِبُ الْأَيْمَنُ} : le côté droit. L'adresse s'écrit d'un côté de l'enveloppe, pas dans une cour ni dans un calendrier."
+    },
+    {
+      "id": "medine-t3.l17.vocab-2#12",
+      "type": "spot",
+      "instruction": "Touche le mot qui veut dire « calendrier ».",
+      "words": ["اِشْتَرَيْتُ", "تَقْوِيمًا", "جَدِيدًا."],
+      "answers": [1],
+      "fr": "J'ai acheté un nouveau calendrier.",
+      "explain": "{ar|تَقْوِيمًا} : un calendrier (accusatif, complément d'objet)."
+    },
+    {
+      "id": "medine-t3.l17.vocab-2#13",
+      "type": "order",
+      "fr": "Excusez-moi, monsieur, je suis en retard.",
+      "answers": [["مَعْذِرَةً", "يَا", "أُسْتَاذُ،", "تَأَخَّرْتُ"]],
+      "punctuation": ".",
+      "explain": "{ar|مَعْذِرَةً} (« excusez-moi »), l'appel {ar|يَا أُسْتَاذُ}, puis {ar|تَأَخَّرْتُ} (« j'ai été en retard »)."
+    },
+    {
+      "id": "medine-t3.l17.vocab-2#14",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les étudiants sont dans la cour de l'école.",
+      "answers": ["الطَّلَبَةُ فِي فِنَاءِ الْمَدْرَسَةِ.", "الطُّلَّابُ فِي فِنَاءِ الْمَدْرَسَةِ."],
+      "explain": "{ar|الطَّلَبَةُ} (ou {ar|الطُّلَّابُ}) + {ar|فِي} + {ar|فِنَاءِ الْمَدْرَسَةِ} (annexion au génitif)."
+    }
+  ]
+}
