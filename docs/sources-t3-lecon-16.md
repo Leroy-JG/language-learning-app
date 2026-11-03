@@ -66,7 +66,7 @@ Un PDF de diapositives et de pages du livre (« Livre de Médine, Tome 3 », le�
 - `مُحَمَّدٌ` est le participe passif de `حَمَّدَ` : « celui qu'on loue beaucoup ».
 - Le présent d'un verbe de trois lettres ne se devine pas toujours (seul `فَعُلَ` a toujours `يَفْعُلُ`) : dans un dictionnaire, on donne chaque verbe avec son présent.
 - Le 3ᵉ modèle `فَعَلَ يَفْعَلُ` s'emploie le plus souvent quand la 2ᵉ ou la 3ᵉ lettre de la racine est une lettre de la gorge (`ذَهَبَ`, `فَتَحَ`, `سَأَلَ`, `قَرَأَ`), avec de rares exceptions ; le 5ᵉ modèle `فَعُلَ` dit une qualité durable et ses verbes sont intransitifs.
-- La règle de l'impératif (hamza de liaison, sukūn final) vaut pour le verbe sain ; les verbes à hamza, creux et défectueux ont des impératifs particuliers (`كُلْ`, `خُذْ`, `قُلْ`, `اِرْمِ`).
+- La règle de l'impératif (hamza de liaison, sukūn final) vaut pour le verbe sain ; les verbes à hamza, creux et défectueux ont des impératifs particuliers (`كُلْ`, `خُذْ`, `قُلْ`) ; un verbe à finale défectueuse perd sa dernière lettre (`اِرْمِ`, de `يَرْمِي`).
 - La hamza de `أَفْعَلَ` est une hamza de coupure : elle se prononce toujours, contrairement à la hamza de liaison de `اِجْلِسْ`.
 
 ## Notions hors programme laissées de côté
