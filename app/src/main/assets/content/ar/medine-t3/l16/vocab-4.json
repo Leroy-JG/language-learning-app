@@ -1,0 +1,86 @@
+{
+  "id": "medine-t3.l16.vocab-4",
+  "type": "vocabulary",
+  "title": "Hériter, mettre en marche",
+  "icon": "sun",
+  "screens": [
+    { "id": "medine-t3.l16.vocab-4#1", "type": "present", "item": "w:waritha" },
+    { "id": "medine-t3.l16.vocab-4#2", "type": "present", "item": "w:shaghghala" },
+    {
+      "id": "medine-t3.l16.vocab-4#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:waritha",
+      "distractors": ["w:shaghghala", "w:allafa"],
+      "explain": "{ar|وَرِثَ} : il a hérité. {ar|شَغَّلَ} veut dire « il a mis en marche » et {ar|أَلَّفَ} « il a composé (un livre) »."
+    },
+    { "id": "medine-t3.l16.vocab-4#4", "type": "present", "item": "w:bada-2" },
+    { "id": "medine-t3.l16.vocab-4#5", "type": "present", "item": "w:ishtadda" },
+    {
+      "id": "medine-t3.l16.vocab-4#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:waritha", "w:shaghghala", "w:bada-2", "w:ishtadda"]
+    },
+    {
+      "id": "medine-t3.l16.vocab-4#7",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدٌ بَيْتًا مِنْ أَبِيهِ.",
+      "fr": "Zayd a hérité d'une maison de son père.",
+      "gaps": [ { "answers": ["وَرِثَ"] } ],
+      "options": ["وَرِثَ", "شَغَّلَ", "اِشْتَدَّ"],
+      "explain": "{ar|وَرِثَ} + l'objet ({ar|بَيْتًا}) + {ar|مِنْ} + la personne dont on hérite."
+    },
+    {
+      "id": "medine-t3.l16.vocab-4#8",
+      "type": "fill_gap",
+      "sentence": "{0} أَنَّ الْمُؤَذِّنَ غَيْرُ مَوْجُودٍ.",
+      "fr": "Il semble que le muezzin n'est pas là.",
+      "gaps": [ { "answers": ["يَبْدُو"] } ],
+      "options": ["يَبْدُو", "يَرِثُ", "يُشَغِّلُ"],
+      "explain": "{ar|يَبْدُو أَنَّ} + une phrase : « il semble que… »."
+    },
+    {
+      "id": "medine-t3.l16.vocab-4#9",
+      "type": "spot",
+      "instruction": "Touche le verbe qui veut dire « mettre en marche ».",
+      "words": ["شَغَّلَ", "الطَّالِبُ", "الْمُكَيِّفَ."],
+      "answers": [0],
+      "fr": "L'étudiant a mis le climatiseur en marche.",
+      "explain": "{ar|شَغَّلَ} : il a mis en marche, il a fait fonctionner. On met en marche un appareil : {ar|شَغَّلَ الْمُكَيِّفَ}."
+    },
+    {
+      "id": "medine-t3.l16.vocab-4#10",
+      "type": "fill_gap",
+      "sentence": "{0} الْحَرَارَةُ.",
+      "fr": "La chaleur s'est intensifiée.",
+      "gaps": [ { "answers": ["اِشْتَدَّتِ"] } ],
+      "options": ["اِشْتَدَّتِ", "بَدَتِ", "وَرِثَتِ"],
+      "explain": "{ar|اِشْتَدَّ} + {ar|تْ} (féminin : {ar|الْحَرَارَةُ}). Devant {ar|الْ}, le sukūn du {ar|تْ} devient une kasra : {ar|اِشْتَدَّتِ الْحَرَارَةُ}."
+    },
+    {
+      "id": "medine-t3.l16.vocab-4#11",
+      "type": "order",
+      "fr": "Zayd a hérité d'une maison de son père.",
+      "answers": [["وَرِثَ", "زَيْدٌ", "بَيْتًا", "مِنْ", "أَبِيهِ"], ["زَيْدٌ", "وَرِثَ", "بَيْتًا", "مِنْ", "أَبِيهِ"]],
+      "punctuation": ".",
+      "explain": "Le verbe {ar|وَرِثَ}, {ar|زَيْدٌ}, l'objet {ar|بَيْتًا}, puis {ar|مِنْ أَبِيهِ}."
+    },
+    {
+      "id": "medine-t3.l16.vocab-4#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "La chaleur s'est intensifiée.",
+      "answers": ["اِشْتَدَّتِ الْحَرَارَةُ."],
+      "explain": "{ar|اِشْتَدَّتِ} (verbe féminin, avec une kasra devant {ar|الْ}) + {ar|الْحَرَارَةُ}."
+    },
+    {
+      "id": "medine-t3.l16.vocab-4#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd a mis le climatiseur en marche.",
+      "answers": ["شَغَّلَ زَيْدٌ الْمُكَيِّفَ.", "زَيْدٌ شَغَّلَ الْمُكَيِّفَ."],
+      "explain": "{ar|شَغَّلَ} + {ar|زَيْدٌ} + {ar|الْمُكَيِّفَ} à l'accusatif."
+    }
+  ]
+}

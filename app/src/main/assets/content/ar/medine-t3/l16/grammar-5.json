@@ -1,0 +1,140 @@
+{
+  "id": "medine-t3.l16.grammar-5",
+  "type": "grammar",
+  "title": "La 2ᵉ lettre doublée",
+  "icon": "pen",
+  "screens": [
+    {
+      "id": "medine-t3.l16.grammar-5#1",
+      "type": "tip",
+      "title": "Le verbe {ar|فَعَّلَ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Avec {ar|فَعَّلَ}, la **2ᵉ lettre est doublée** (la shadda). Le professeur l'appelle {ar|الْعَيْنُ الْمُكَرَّرَةُ} (« la ʿayn répétée ») : {ar|فَعَلَ} s'écrit {ar|ف} {ar|ع} {ar|ل}, et {ar|فَعَّلَ} s'écrit {ar|ف} {ar|ع} {ar|ع} {ar|ل}."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action"],
+          "rows": [["{ar|فَعَّلَ}", "{ar|يُفَعِّلُ}", "{ar|فَعِّلْ}", "{ar|تَفْعِيلًا}"]]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Comme pour {ar|فَاعَلَ}, la 1ʳᵉ lettre du présent porte une **damma** ({ar|يُ}) et la lettre avant la dernière, ici la 2ᵉ lettre doublée, une **kasra**."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Souvent, la lettre doublée **rend le verbe plus fort** ou **fait faire** l'action : {ar|عَلِمَ} (« savoir ») devient {ar|عَلَّمَ} (« enseigner », c'est-à-dire « faire savoir »)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l16.grammar-5#2",
+      "type": "tip",
+      "title": "Des exemples que tu connais",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action"],
+          "rows": [
+            ["{ar|وَحَّدَ}", "{ar|يُوَحِّدُ}", "{ar|وَحِّدْ}", "{ar|تَوْحِيدًا}"],
+            ["{ar|سَجَّلَ}", "{ar|يُسَجِّلُ}", "{ar|سَجِّلْ}", "{ar|تَسْجِيلًا}"],
+            ["{ar|نَظَّفَ}", "{ar|يُنَظِّفُ}", "{ar|نَظِّفْ}", "{ar|تَنْظِيفًا}"],
+            ["{ar|قَدَّمَ}", "{ar|يُقَدِّمُ}", "{ar|قَدِّمْ}", "{ar|تَقْدِيمًا}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le nom d'action est sur {ar|تَفْعِيلٌ} : un {ar|ت} au début, un sukūn sur la 1ʳᵉ lettre de la racine, une kasra sur la 2ᵉ, puis un {ar|ي}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l16.grammar-5#3",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|فَعَّلَ}, quelle lettre de la racine est doublée ?" },
+      "choices": [ { "fr": "la 2ᵉ (la {ar|عَيْنُ})" }, { "fr": "la 1ʳᵉ (la {ar|فَاءُ})" }, { "fr": "la 3ᵉ (la {ar|لَامُ})" } ],
+      "answer": 0,
+      "explain": "{ar|الْعَيْنُ الْمُكَرَّرَةُ} : la 2ᵉ lettre est répétée. Dans {ar|سَجَّلَ}, c'est le {ar|ج}."
+    },
+    {
+      "id": "medine-t3.l16.grammar-5#4",
+      "type": "fill_gap",
+      "sentence": "زَيْدٌ {0} اسْمَهُ فِي الْمُسَابَقَةِ.",
+      "fr": "Zayd est en train d'inscrire son nom au concours.",
+      "gaps": [ { "answers": ["يُسَجِّلُ"] } ],
+      "options": ["يُسَجِّلُ", "سَجَّلَ", "تَسْجِيلٌ"],
+      "explain": "Le présent de {ar|سَجَّلَ} est {ar|يُسَجِّلُ}. {ar|سَجَّلَ} serait le passé (« a inscrit ») ; {ar|تَسْجِيلٌ} est un nom."
+    },
+    {
+      "id": "medine-t3.l16.grammar-5#5",
+      "type": "fill_gap",
+      "sentence": "{0} اسْمَكَ فِي الْمُسَابَقَةِ يَا زَيْدُ.",
+      "fr": "Inscris ton nom au concours, Zayd !",
+      "gaps": [ { "answers": ["سَجِّلْ"] } ],
+      "options": ["سَجِّلْ", "يُسَجِّلُ", "تَسْجِيلًا"],
+      "explain": "L'impératif de {ar|سَجَّلَ} est {ar|سَجِّلْ} : une seule fois le {ar|ج}, avec une kasra et une shadda, et un sukūn final."
+    },
+    {
+      "id": "medine-t3.l16.grammar-5#6",
+      "type": "tip",
+      "title": "Le nom d'action : {ar|تَفْعِيلٌ} ou {ar|تَفْعِلَةٌ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le nom d'action de {ar|فَعَّلَ} est {ar|تَفْعِيلٌ}. Mais, dit le professeur, il est sur {ar|تَفْعِلَةٌ} quand le verbe est **à finale défectueuse** ({ar|نَاقِصٌ}) ou quand sa **dernière lettre est une hamza** ({ar|مَهْمُوزُ اللَّامِ})."
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "Sorte", "Nom d'action"],
+          "rows": [
+            ["{ar|وَحَّدَ}", "verbe sain", "{ar|تَوْحِيدٌ}"],
+            ["{ar|سَمَّى}", "finale défectueuse (alif maqṣūra)", "{ar|تَسْمِيَةٌ}"],
+            ["{ar|هَنَّأَ}", "dernière lettre : hamza", "{ar|تَهْنِئَةٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Pour un verbe à finale défectueuse, on n'écrit pas {ar|تَسْمِيٌّ} : la dernière lettre devient {ar|ة} et le {ar|ي} est gardé."
+        }
+      ]
+    },
+    { "id": "medine-t3.l16.grammar-5#7", "type": "present", "item": "w:hannaa" },
+    {
+      "id": "medine-t3.l16.grammar-5#8",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom d'action de {ar|سَمَّى} ?" },
+      "choices": [ { "ar": "تَسْمِيَةٌ" }, { "ar": "تَسْمِيٌّ" }, { "ar": "إِسْمَاءٌ" } ],
+      "answer": 0,
+      "explain": "{ar|سَمَّى} est un verbe à finale défectueuse : son nom d'action est sur {ar|تَفْعِلَةٌ}, {ar|تَسْمِيَةٌ}. {ar|تَسْمِيٌّ} serait la forme régulière, qu'on n'emploie pas ici."
+    },
+    {
+      "id": "medine-t3.l16.grammar-5#9",
+      "type": "sort",
+      "categories": [ { "ar": "تَفْعِيلٌ" }, { "ar": "تَفْعِلَةٌ" } ],
+      "cards": [
+        { "ar": "تَوْحِيدٌ", "category": 0 },
+        { "ar": "تَسْجِيلٌ", "category": 0 },
+        { "ar": "تَقْدِيمٌ", "category": 0 },
+        { "ar": "تَسْمِيَةٌ", "category": 1 },
+        { "ar": "تَهْنِئَةٌ", "category": 1 }
+      ],
+      "instruction": "Range chaque nom d'action selon son modèle.",
+      "explain": "{ar|تَوْحِيدٌ}, {ar|تَسْجِيلٌ}, {ar|تَقْدِيمٌ} ont un {ar|ي} long avant la dernière lettre ({ar|تَفْعِيلٌ}). {ar|تَسْمِيَةٌ} et {ar|تَهْنِئَةٌ} se terminent par {ar|ة} après une kasra ({ar|تَفْعِلَةٌ})."
+    },
+    {
+      "id": "medine-t3.l16.grammar-5#10",
+      "type": "typing",
+      "ask": "question",
+      "question": "سَجَّلَ",
+      "answers": ["تَسْجِيلًا", "تَسْجِيلٌ", "التَّسْجِيلُ"],
+      "fr": "l'enregistrement, l'inscription",
+      "instruction": "Voici un verbe. Écris son nom d'action, comme dans l'activité (à l'accusatif : {ar|تَسْجِيلًا}).",
+      "explain": "Nom d'action de {ar|فَعَّلَ} : {ar|تَفْعِيلٌ}. Pour {ar|سَجَّلَ} : {ar|تَسْجِيلٌ}."
+    }
+  ]
+}

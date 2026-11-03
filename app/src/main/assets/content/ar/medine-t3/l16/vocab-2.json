@@ -1,0 +1,70 @@
+{
+  "id": "medine-t3.l16.vocab-2",
+  "type": "vocabulary",
+  "title": "Au camp et au climat",
+  "icon": "school",
+  "screens": [
+    { "id": "medine-t3.l16.vocab-2#1", "type": "present", "item": "w:mukayyif" },
+    { "id": "medine-t3.l16.vocab-2#2", "type": "present", "item": "w:mulawwan" },
+    {
+      "id": "medine-t3.l16.vocab-2#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:mukayyif",
+      "distractors": ["w:mulawwan", "w:mukhayyam"],
+      "explain": "{ar|مُكَيِّفٌ} : un climatiseur. {ar|مُلَوَّنٌ} veut dire « coloré » et {ar|مُخَيَّمٌ} « un camp »."
+    },
+    { "id": "medine-t3.l16.vocab-2#4", "type": "present", "item": "w:mutaaddid" },
+    { "id": "medine-t3.l16.vocab-2#5", "type": "present", "item": "w:fawz" },
+    {
+      "id": "medine-t3.l16.vocab-2#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:mukayyif", "w:mulawwan", "w:mutaaddid", "w:fawz"]
+    },
+    { "id": "medine-t3.l16.vocab-2#7", "type": "present", "item": "p:hadith-ahd" },
+    { "id": "medine-t3.l16.vocab-2#8", "type": "present", "item": "w:harara" },
+    {
+      "id": "medine-t3.l16.vocab-2#9",
+      "type": "fill_gap",
+      "sentence": "هٰذِهِ صُورَةٌ {0}.",
+      "fr": "Ceci est une image en couleurs.",
+      "gaps": [ { "answers": ["مُلَوَّنَةٌ"] } ],
+      "options": ["مُلَوَّنَةٌ", "مُتَعَدِّدَةٌ", "مَفْتُوحَةٌ"],
+      "explain": "{ar|مُلَوَّنَةٌ} : « en couleurs ». C'est le féminin de {ar|مُلَوَّنٌ}, car {ar|صُورَةٌ} est féminin."
+    },
+    {
+      "id": "medine-t3.l16.vocab-2#10",
+      "type": "fill_gap",
+      "sentence": "فِي الْغُرْفَةِ {0}.",
+      "fr": "Dans la chambre, il y a un climatiseur.",
+      "gaps": [ { "answers": ["مُكَيِّفٌ"] } ],
+      "options": ["مُكَيِّفٌ", "مُخَيَّمٌ", "مُؤَلِّفٌ"],
+      "explain": "{ar|مُكَيِّفٌ} : un climatiseur. {ar|مُخَيَّمٌ} est un camp et {ar|مُؤَلِّفٌ} un auteur."
+    },
+    {
+      "id": "medine-t3.l16.vocab-2#11",
+      "type": "order",
+      "fr": "Je me suis converti il y a peu.",
+      "answers": [["أَنَا", "حَدِيثُ", "عَهْدٍ", "بِالْإِسْلَامِ"]],
+      "punctuation": ".",
+      "explain": "{ar|أَنَا} puis {ar|حَدِيثُ عَهْدٍ بِ} + {ar|الْإِسْلَامِ} au génitif : « récent de lien avec l'islam »."
+    },
+    {
+      "id": "medine-t3.l16.vocab-2#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Il y a un climatiseur dans la chambre.",
+      "answers": ["فِي الْغُرْفَةِ مُكَيِّفٌ."],
+      "explain": "{ar|فِي الْغُرْفَةِ} (le complément de lieu) passe devant le sujet indéfini {ar|مُكَيِّفٌ}."
+    },
+    {
+      "id": "medine-t3.l16.vocab-2#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "La chaleur est forte aujourd'hui.",
+      "answers": ["الْحَرَارَةُ شَدِيدَةٌ الْيَوْمَ."],
+      "explain": "{ar|الْحَرَارَةُ} (sujet défini, féminin), {ar|شَدِيدَةٌ} (prédicat féminin), puis {ar|الْيَوْمَ}."
+    }
+  ]
+}
