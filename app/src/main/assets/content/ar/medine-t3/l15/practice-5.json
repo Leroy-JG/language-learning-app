@@ -1,0 +1,131 @@
+{
+  "id": "medine-t3.l15.practice-5",
+  "type": "grammar",
+  "title": "Le fāʾ : l'exercice 1",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t3.l15.practice-5#1",
+      "type": "tip",
+      "title": "L'exercice 1 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre demande : **ajoute {ar|فَ} à la réponse quand il est obligatoire, et dis pourquoi**. Pour décider, cherche la réponse et regarde comment elle commence."
+        },
+        {
+          "type": "table",
+          "header": ["La réponse est…", "{ar|فَ} ?"],
+          "rows": [
+            ["un verbe au passé ou au présent tout simple", "non (le présent est au jussif)"],
+            ["une phrase nominale, un ordre, une interdiction, une question", "oui"],
+            [
+              "un verbe figé ({ar|لَيْسَ}), ou commence par {ar|قَدْ}, {ar|مَا}, {ar|لَنْ}, {ar|سَ}, {ar|سَوْفَ}, {ar|كَأَنَّمَا}",
+              "oui"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l15.practice-5#2",
+      "type": "true_false",
+      "statement": { "fr": "{ar|مَنْ جَدَّ وَجَدَ} : la réponse a besoin d'un {ar|فَ}." },
+      "answer": false,
+      "explain": "{ar|وَجَدَ} est un simple verbe au passé : pas de {ar|فَ}."
+    },
+    {
+      "id": "medine-t3.l15.practice-5#3",
+      "type": "fill_gap",
+      "sentence": "ضَاعَ مِنِّي أَلْفُ رِيَالٍ. مَنْ يَجِدْهُ وَيَأْتِنِي بِهِ {0} عُشْرُهُ.",
+      "fr": "J'ai perdu mille riyals. Celui qui les trouve et me les rapporte aura un dixième.",
+      "gaps": [ { "answers": ["فَلَهُ"] } ],
+      "options": ["فَلَهُ", "لَهُ", "فَسَوْفَ"],
+      "explain": "La réponse est une phrase nominale ({ar|لَهُ عُشْرُهُ}) : {ar|فَ} est obligatoire."
+    },
+    {
+      "id": "medine-t3.l15.practice-5#4",
+      "type": "fill_gap",
+      "sentence": "مَهْمَا يَكُنْ سَبَبُ غِيَابِكَ {0} فَاتَكَ دَرْسٌ مُهِمٌّ.",
+      "fr": "Quelle que soit la raison de ton absence, tu as certes manqué un cours important.",
+      "gaps": [ { "answers": ["فَقَدْ"] } ],
+      "options": ["فَقَدْ", "فَلَنْ", "فَهَلْ"],
+      "explain": "La réponse commence par {ar|قَدْ} : {ar|فَقَدْ}."
+    },
+    {
+      "id": "medine-t3.l15.practice-5#5",
+      "type": "question",
+      "prompt": {
+        "fr": "{ar|اِنْتَهَى الدَّرْسُ، فَمَنْ أَرَادَ أَنْ يَخْرُجَ لِيَخْرُجْ} : quelle est la réponse, et que lui manque-t-il ?"
+      },
+      "choices": [
+        { "fr": "c'est un ordre ({ar|لِيَخْرُجْ}) : il lui faut {ar|فَ}, d'où {ar|فَلْيَخْرُجْ}" },
+        { "fr": "c'est un passé : il ne lui manque rien" },
+        { "fr": "c'est une question : il lui faut {ar|هَلْ}" }
+      ],
+      "answer": 0,
+      "explain": "Le lām de l'ordre (chapitre 13) donne une demande : la réponse est liée par {ar|فَ} ({ar|فَلْيَخْرُجْ}). Le lām prend un sukūn après {ar|فَ}."
+    },
+    {
+      "id": "medine-t3.l15.practice-5#6",
+      "type": "fill_gap",
+      "sentence": "إِنْ تَكُنْ مَشْغُولًا الْآنَ {0} غَدًا.",
+      "fr": "Si tu es occupé maintenant, je viendrai te voir demain.",
+      "gaps": [ { "answers": ["فَسَآتِيكَ"] } ],
+      "options": ["فَسَآتِيكَ", "آتِيكَ", "فَلَنْ"],
+      "explain": "La réponse commence par {ar|سَ} : {ar|فَسَآتِيكَ} (« alors je viendrai chez toi »)."
+    },
+    {
+      "id": "medine-t3.l15.practice-5#7",
+      "type": "true_false",
+      "statement": {
+        "fr": "{ar|إِنْ تَأْتِ السَّاعَةَ الْعَاشِرَةَ تَجِدْنِي فِي الْبَيْتِ} : la réponse a besoin d'un {ar|فَ}."
+      },
+      "answer": false,
+      "explain": "{ar|تَجِدْنِي} est un présent au jussif qui répond tout simplement : pas de {ar|فَ}."
+    },
+    {
+      "id": "medine-t3.l15.practice-5#8",
+      "type": "fill_gap",
+      "sentence": "مَهْمَا تَقُلْ لِي {0} أُصَدِّقَكَ.",
+      "fr": "Quoi que tu me dises, je ne te croirai pas.",
+      "gaps": [ { "answers": ["فَلَنْ"] } ],
+      "options": ["فَلَنْ", "فَقَدْ", "فَسَوْفَ"],
+      "explain": "« Je ne te croirai pas » (au futur) : {ar|فَلَنْ أُصَدِّقَكَ}."
+    },
+    {
+      "id": "medine-t3.l15.practice-5#9",
+      "type": "order",
+      "fr": "Celui qui arrive en retard, ne le laisse pas entrer.",
+      "answers": [["مَنْ", "جَاءَ", "مُتَأَخِّرًا", "فَلَا", "تَسْمَحْ", "لَهُ", "بِالدُّخُولِ"]],
+      "punctuation": ".",
+      "explain": "La réponse est une interdiction ({ar|لَا تَسْمَحْ}) : elle est liée par {ar|فَ}."
+    },
+    {
+      "id": "medine-t3.l15.practice-5#10",
+      "type": "fill_gap",
+      "sentence": "إِنْ أَنْجَحْ بِتَقْدِيرٍ مُمْتَازٍ {0} أَحْصُلُ عَلَى جَائِزَةٍ؟",
+      "fr": "Si je réussis avec la mention excellent, obtiendrai-je un prix ?",
+      "gaps": [ { "answers": ["فَهَلْ"] } ],
+      "options": ["فَهَلْ", "فَقَدْ", "فَسَوْفَ"],
+      "explain": "La réponse est une question : elle est liée par {ar|فَ}."
+    },
+    {
+      "id": "medine-t3.l15.practice-5#11",
+      "type": "fill_gap",
+      "sentence": "إِنْ تَرَهُ صَحِيحًا {0} أَرَاهُ صَحِيحًا.",
+      "fr": "Si tu le vois en bonne santé, moi je ne le vois pas en bonne santé.",
+      "gaps": [ { "answers": ["فَمَا"] } ],
+      "options": ["فَمَا", "فَلَنْ", "فَقَدْ"],
+      "explain": "La réponse commence par {ar|مَا} qui nie : {ar|فَمَا أَرَاهُ صَحِيحًا}."
+    },
+    {
+      "id": "medine-t3.l15.practice-5#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Celui qui le trouve et me le rapporte (l'argent perdu) aura un dixième.",
+      "answers": ["فَمَنْ يَجِدْهُ وَيَأْتِنِي بِهِ فَلَهُ عُشْرُهُ.", "مَنْ يَجِدْهُ وَيَأْتِنِي بِهِ فَلَهُ عُشْرُهُ."],
+      "explain": "{ar|مَنْ} + deux verbes liés par {ar|وَ} (la condition) + {ar|فَلَهُ عُشْرُهُ} (la réponse, nominale)."
+    }
+  ]
+}

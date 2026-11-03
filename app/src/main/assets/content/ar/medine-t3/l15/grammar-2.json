@@ -1,0 +1,136 @@
+{
+  "id": "medine-t3.l15.grammar-2",
+  "type": "grammar",
+  "title": "Qui ? Quoi ? Quand ?",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t3.l15.grammar-2#1",
+      "type": "tip",
+      "title": "Des mots que tu connais déjà",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tu connais {ar|مَنْ}, {ar|مَا}, {ar|مَتَى} et {ar|أَيْنَ} comme mots pour **poser une question**. Le professeur t'apprend qu'ils servent aussi d'outils de condition : ils ne demandent plus rien, ils annoncent une condition et mettent deux verbes au jussif."
+        },
+        {
+          "type": "table",
+          "header": ["Une question", "Une condition"],
+          "rows": [
+            [
+              "{ar|مَنْ هٰذَا؟} : Qui est-ce ?",
+              "{ar|مَنْ يَجْتَهِدْ يَنْجَحْ.} : Quiconque se donne du mal réussit."
+            ],
+            ["{ar|مَا هٰذَا؟} : Qu'est-ce que c'est ?", "{ar|مَا تَأْكُلْ آكُلْ.} : Ce que tu manges, je le mange."],
+            [
+              "{ar|مَتَى الدَّرْسُ؟} : Quand est le cours ?",
+              "{ar|مَتَى تَدْرُسْ أَدْرُسْ.} : Quand tu étudies, j'étudie."
+            ],
+            [
+              "{ar|أَيْنَ الْكِتَابُ؟} : Où est le livre ?",
+              "{ar|أَيْنَ تَذْهَبْ أَذْهَبْ.} : Où que tu ailles, j'irai."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Pour les distinguer : quand les verbes sont au présent et sans {ar|فَ}, une condition a deux verbes au jussif (un sukūn à la fin de chacun) ; une question n'a pas de jussif : le mot interrogatif ne met pas le verbe au jussif, il garde sa damma. Compare {ar|مَتَى تَذْهَبُ؟} (« quand pars-tu ? », avec une damma) et {ar|مَتَى تَذْهَبْ أَذْهَبْ} (« quand tu pars, je pars », avec un sukūn). Et avec une damma et un seul verbe, comme {ar|مَنْ يَجْتَهِدُ هُنَا طَالِبٌ} (« celui qui travaille ici est étudiant »), {ar|مَنْ} veut dire « celui qui » : ce n'est pas une condition."
+        }
+      ]
+    },
+    { "id": "medine-t3.l15.grammar-2#2", "type": "present", "item": "w:man-shart" },
+    { "id": "medine-t3.l15.grammar-2#3", "type": "present", "item": "w:ma-shart" },
+    {
+      "id": "medine-t3.l15.grammar-2#4",
+      "type": "question",
+      "prompt": { "fr": "Quel outil de condition sert pour **une personne** ?" },
+      "choices": [ { "ar": "مَنْ" }, { "ar": "مَتَى" }, { "ar": "أَيْنَ" } ],
+      "answer": 0,
+      "explain": "{ar|مَنْ} est pour les personnes ({ar|لِلْعَاقِلِ}). {ar|مَتَى} est pour le temps et {ar|أَيْنَ} pour le lieu."
+    },
+    { "id": "medine-t3.l15.grammar-2#5", "type": "present", "item": "w:mahma" },
+    {
+      "id": "medine-t3.l15.grammar-2#6",
+      "type": "tip",
+      "title": "Une chose : deux outils",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne deux outils pour ce qui n'est pas une personne ({ar|غَيْرُ الْعَاقِلِ}) : {ar|مَا} et {ar|مَهْمَا}. Il leur donne la même phrase en exemple."
+        },
+        {
+          "type": "table",
+          "header": ["Outil", "Pour qui ?", "Exemple"],
+          "rows": [
+            [
+              "{ar|مَنْ}",
+              "{ar|لِلْعَاقِلِ} : une personne",
+              "{ar|مَنْ يُؤْمِنْ بِاللَّهِ يُفْلِحْ.} : Quiconque croit en Allah réussira."
+            ],
+            [
+              "{ar|مَا}",
+              "{ar|لِغَيْرِ الْعَاقِلِ} : une chose, un animal",
+              "{ar|مَا تَقْرَأْ مِنْ كُتُبٍ أَقْرَأْ.} : Tous les livres que tu lis, je les lis."
+            ],
+            [
+              "{ar|مَهْمَا}",
+              "{ar|لِغَيْرِ الْعَاقِلِ} : une chose, un animal",
+              "{ar|مَهْمَا تَقْرَأْ مِنْ كُتُبٍ أَقْرَأْ.} : Quels que soient les livres que tu lis, je les lis."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l15.grammar-2#7",
+      "type": "sort",
+      "categories": [ { "fr": "une personne" }, { "fr": "une chose" } ],
+      "cards": [
+        { "ar": "مَنْ يَجْتَهِدْ يَنْجَحْ", "category": 0 },
+        { "ar": "مَنْ يَدْرُسْ يَنْجَحْ", "category": 0 },
+        { "ar": "مَا تَأْكُلْ آكُلْ", "category": 1 },
+        { "ar": "مَهْمَا تَقْرَأْ أَقْرَأْ", "category": 1 },
+        { "ar": "مَهْمَا تَأْكُلْ آكُلْ", "category": 1 }
+      ],
+      "instruction": "Une personne ou une chose ?",
+      "explain": "{ar|مَنْ} pour une personne ; {ar|مَا} et {ar|مَهْمَا} pour une chose."
+    },
+    { "id": "medine-t3.l15.grammar-2#8", "type": "present", "item": "w:mata-shart" },
+    { "id": "medine-t3.l15.grammar-2#9", "type": "present", "item": "w:ayyan-shart" },
+    {
+      "id": "medine-t3.l15.grammar-2#10",
+      "type": "fill_gap",
+      "sentence": "{0} تَدْرُسْ أَدْرُسْ.",
+      "fr": "Quand tu étudies, j'étudie.",
+      "gaps": [ { "answers": ["مَتَى", "أَيَّانَ"] } ],
+      "options": ["مَتَى", "أَيَّانَ", "مَنْ"],
+      "explain": "Pour le temps, le professeur donne {ar|مَتَى} et {ar|أَيَّانَ}, avec le même exemple. {ar|مَنْ} est pour une personne."
+    },
+    {
+      "id": "medine-t3.l15.grammar-2#11",
+      "type": "fill_gap",
+      "sentence": "{0} يَجْتَهِدْ يَنْجَحْ.",
+      "fr": "Quiconque se donne du mal réussit.",
+      "gaps": [ { "answers": ["مَنْ"] } ],
+      "options": ["مَنْ", "مَتَى", "مَا"],
+      "explain": "Le français dit « quiconque » : c'est une personne, donc {ar|مَنْ}."
+    },
+    {
+      "id": "medine-t3.l15.grammar-2#12",
+      "type": "order",
+      "fr": "Quoi que tu manges, je le mange.",
+      "answers": [["مَهْمَا", "تَأْكُلْ", "آكُلْ"]],
+      "punctuation": ".",
+      "explain": "Pour une chose : {ar|مَهْمَا} (ou {ar|مَا}), suivi de deux verbes au jussif."
+    },
+    {
+      "id": "medine-t3.l15.grammar-2#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Quiconque se donne du mal réussit.",
+      "answers": ["مَنْ يَجْتَهِدْ يَنْجَحْ."],
+      "explain": "{ar|مَنْ} + {ar|يَجْتَهِدْ} (la condition) + {ar|يَنْجَحْ} (la réponse)."
+    }
+  ]
+}

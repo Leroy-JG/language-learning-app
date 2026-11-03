@@ -1,0 +1,146 @@
+{
+  "id": "medine-t3.l15.grammar-4",
+  "type": "grammar",
+  "title": "Passé ou présent ?",
+  "icon": "watch",
+  "screens": [
+    {
+      "id": "medine-t3.l15.grammar-4#1",
+      "type": "tip",
+      "title": "Quatre façons de combiner",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur le dit : le verbe de la condition et la réponse peuvent être **tous deux au présent**, **tous deux au passé**, ou **différents** ({ar|مُتَخَالِفَيْنِ}). Il donne quatre exemples avec {ar|إِنْ} :"
+        },
+        {
+          "type": "table",
+          "header": ["Condition", "Réponse", "Exemple"],
+          "rows": [
+            ["présent", "présent", "{ar|إِنْ يَدْرُسْ زَيْدٌ يَنْجَحْ.}"],
+            ["passé", "passé", "{ar|إِنْ دَرَسَ زَيْدٌ نَجَحَ.}"],
+            ["présent", "passé", "{ar|إِنْ يَدْرُسْ زَيْدٌ نَجَحَ.}"],
+            ["passé", "présent", "{ar|إِنْ دَرَسَ زَيْدٌ يَنْجَحْ.}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans les quatre cas, le sens est le plus souvent celui du futur : « si Zayd étudie, il réussira ». Un verbe au passé ne parle donc pas du passé quand il suit un outil de condition (avec {ar|كَانَ}, par exemple, ce n'est pas toujours le cas)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l15.grammar-4#2",
+      "type": "sort",
+      "categories": [ { "fr": "présent + présent" }, { "fr": "passé + passé" }, { "fr": "un de chaque" } ],
+      "cards": [
+        { "ar": "إِنْ تَذْهَبْ أَذْهَبْ", "category": 0 },
+        { "ar": "إِنْ يَدْرُسْ زَيْدٌ يَنْجَحْ", "category": 0 },
+        { "ar": "إِنْ ذَهَبْتَ ذَهَبْتُ", "category": 1 },
+        { "ar": "إِنْ دَرَسَ زَيْدٌ نَجَحَ", "category": 1 },
+        { "ar": "إِنْ دَرَسَ زَيْدٌ يَنْجَحْ", "category": 2 },
+        { "ar": "إِنْ ذَهَبْتَ أَذْهَبْ", "category": 2 }
+      ],
+      "instruction": "Quelle combinaison ?",
+      "explain": "Regarde chaque verbe : présent (il commence par une lettre du présent) ou passé."
+    },
+    {
+      "id": "medine-t3.l15.grammar-4#3",
+      "type": "tip",
+      "title": "Où est le jussif d'un verbe au passé ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un verbe au passé ne change pas de forme : on **ne voit pas** le jussif. Pourtant, après un outil de condition, il joue le rôle d'un verbe au jussif. On dit qu'il est **en position de jussif**."
+        },
+        {
+          "type": "example",
+          "ar": "إِنْ دَرَسَ زَيْدٌ نَجَحَ.",
+          "fr": "Si Zayd étudie, il réussira. (aucun des deux verbes ne porte de sukūn : on ne voit pas le jussif)"
+        }
+      ]
+    },
+    { "id": "medine-t3.l15.grammar-4#4", "type": "present", "item": "p:fi-mahall-jazm" },
+    {
+      "id": "medine-t3.l15.grammar-4#5",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|إِنْ دَرَسَ زَيْدٌ نَجَحَ}, quelle est la marque du jussif sur {ar|دَرَسَ} ?" },
+      "choices": [ { "fr": "on ne la voit pas : le verbe garde sa forme" }, { "fr": "un sukūn" }, { "fr": "une damma" } ],
+      "answer": 0,
+      "explain": "Le verbe au passé ne change pas de forme : il est « en position de jussif », sans marque visible."
+    },
+    {
+      "id": "medine-t3.l15.grammar-4#6",
+      "type": "tip",
+      "title": "Les exemples du livre",
+      "blocks": [
+        { "type": "paragraph", "text": "Le livre donne un exemple pour chaque combinaison :" },
+        {
+          "type": "table",
+          "header": ["Combinaison", "Exemple", "En français"],
+          "rows": [
+            [
+              "présent + présent",
+              "{ar|وَإِنْ تَعُودُوا نَعُدْ} (Coran 8:19)",
+              "Et si vous revenez, Nous reviendrons."
+            ],
+            ["passé + passé", "{ar|وَإِنْ عُدْتُمْ عُدْنَا} (Coran 17:8)", "Et si vous revenez, Nous reviendrons."],
+            [
+              "passé + présent",
+              "{ar|مَنْ كَانَ يُرِيدُ حَرْثَ الْآخِرَةِ نَزِدْ لَهُ فِي حَرْثِهِ} (Coran 42:20)",
+              "Celui qui veut la moisson de l'au-delà, Nous lui augmenterons sa moisson."
+            ],
+            [
+              "présent + passé",
+              "{ar|مَنْ يَقُمْ لَيْلَةَ الْقَدْرِ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ} (hadith)",
+              "Celui qui passe en prière la nuit du Destin avec foi et en espérant la récompense, ses péchés lui seront pardonnés."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Le livre précise que la dernière combinaison (présent puis passé) est **rare** ({ar|وَهٰذَا قَلِيلٌ})."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l15.grammar-4#7",
+      "type": "spot",
+      "instruction": "Touche le verbe de la réponse.",
+      "words": ["إِنْ", "دَرَسَ", "زَيْدٌ", "نَجَحَ"],
+      "answers": [3],
+      "fr": "Si Zayd étudie, il réussira.",
+      "explain": "{ar|دَرَسَ} est le verbe de la condition ; {ar|نَجَحَ} est la réponse."
+    },
+    {
+      "id": "medine-t3.l15.grammar-4#8",
+      "type": "true_false",
+      "statement": { "fr": "Après {ar|إِنْ}, un verbe au passé garde toujours le sens du passé." },
+      "answer": false,
+      "explain": "Après un outil de condition, le verbe au passé a le plus souvent le sens du futur : {ar|إِنْ دَرَسَ زَيْدٌ نَجَحَ} veut dire « si Zayd étudie, il réussira »."
+    },
+    {
+      "id": "medine-t3.l15.grammar-4#9",
+      "type": "order",
+      "fr": "Si Zayd étudie, il réussira.",
+      "answers": [["إِنْ", "دَرَسَ", "زَيْدٌ", "نَجَحَ"]],
+      "punctuation": ".",
+      "explain": "Tous deux au passé : {ar|إِنْ دَرَسَ زَيْدٌ نَجَحَ}. Le sens est celui du futur."
+    },
+    {
+      "id": "medine-t3.l15.grammar-4#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Si Zayd étudie, il réussira.",
+      "answers": [
+        "إِنْ يَدْرُسْ زَيْدٌ يَنْجَحْ.",
+        "إِنْ دَرَسَ زَيْدٌ نَجَحَ.",
+        "إِنْ يَدْرُسْ زَيْدٌ نَجَحَ.",
+        "إِنْ دَرَسَ زَيْدٌ يَنْجَحْ."
+      ],
+      "explain": "Les quatre combinaisons du professeur sont justes."
+    }
+  ]
+}

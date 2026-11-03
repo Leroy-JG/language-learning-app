@@ -1,0 +1,117 @@
+{
+  "id": "medine-t3.l15.practice-2",
+  "type": "grammar",
+  "title": "Deux phrases en une (1)",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l15.practice-2#1",
+      "type": "tip",
+      "title": "L'exercice 1 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne des couples de phrases et demande : **fais du verbe de la première la condition avec {ar|إِنْ}, et du verbe de la seconde sa réponse**. Il faut donc mettre les deux verbes au jussif."
+        },
+        {
+          "type": "table",
+          "header": ["Ce qui arrive au verbe", "Exemple"],
+          "rows": [
+            ["un verbe sain : le sukūn", "{ar|تَأْكُلُ} → {ar|تَأْكُلْ}"],
+            [
+              "les cinq verbes : le {ar|ن} tombe",
+              "{ar|تُسَافِرِينَ} → {ar|تُسَافِرِي} · {ar|تَكْتُبُونَ} → {ar|تَكْتُبُوا}"
+            ],
+            ["un verbe creux : la lettre longue tombe", "{ar|تَنَامُ} → {ar|تَنَمْ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Garde les verbes **au présent**, comme dans le livre. (Un verbe au passé serait possible aussi, mais ces exercices travaillent le jussif.)"
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l15.practice-2#2",
+      "type": "order",
+      "fr": "Si tu me secours, je te secourrai.",
+      "answers": [["إِنْ", "تَنْصُرْنِي", "أَنْصُرْكَ"]],
+      "punctuation": ".",
+      "explain": "{ar|تَنْصُرُنِي} → {ar|تَنْصُرْنِي} : le jussif remplace la damma par un sukūn ; {ar|أَنْصُرُكَ} → {ar|أَنْصُرْكَ}."
+    },
+    {
+      "id": "medine-t3.l15.practice-2#3",
+      "type": "question",
+      "prompt": {
+        "fr": "{ar|تَأْكُلُ طَعَامًا فَاسِدًا} puis {ar|تَمْرَضُ} : comment dire « si tu manges de la nourriture avariée, tu tomberas malade » ?"
+      },
+      "choices": [
+        { "ar": "إِنْ تَأْكُلْ طَعَامًا فَاسِدًا تَمْرَضْ" },
+        { "ar": "إِنْ تَأْكُلْ طَعَامًا فَاسِدًا سَتَمْرَضُ" },
+        { "ar": "لَمْ تَأْكُلْ طَعَامًا فَاسِدًا تَمْرَضْ" }
+      ],
+      "answer": 0,
+      "explain": "Les deux verbes passent au jussif. La deuxième phrase met {ar|سَ} sans {ar|فَ} : il faudrait {ar|فَسَتَمْرَضُ}. La troisième nie avec {ar|لَمْ} : ce n'est plus une condition."
+    },
+    {
+      "id": "medine-t3.l15.practice-2#4",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Si tu manges de la nourriture avariée, tu tomberas malade.",
+      "answers": ["إِنْ تَأْكُلْ طَعَامًا فَاسِدًا تَمْرَضْ."],
+      "explain": "{ar|إِنْ} + {ar|تَأْكُلْ طَعَامًا فَاسِدًا} + {ar|تَمْرَضْ} : deux verbes au jussif."
+    },
+    {
+      "id": "medine-t3.l15.practice-2#5",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Si tu ne te donnes pas de mal, tu échoueras.",
+      "answers": ["إِنْ لَا تَجْتَهِدْ تَرْسُبْ.", "إِنْ لَمْ تَجْتَهِدْ تَرْسُبْ."],
+      "explain": "On peut nier la condition avec {ar|لَا} ou {ar|لَمْ} ; les deux verbes restent au jussif (le livre part de {ar|لَا تَجْتَهِدُ}, d'où {ar|إِنْ لَا تَجْتَهِدْ})."
+    },
+    {
+      "id": "medine-t3.l15.practice-2#6",
+      "type": "fill_gap",
+      "sentence": "إِنْ {0} أُسَافِرْ.",
+      "fr": "Si tu voyages (à une femme), je voyagerai.",
+      "gaps": [ { "answers": ["تُسَافِرِي"] } ],
+      "options": ["تُسَافِرِي", "تُسَافِرِينَ", "تُسَافِرْ"],
+      "explain": "À une femme, {ar|تُسَافِرِينَ} perd son {ar|ن} au jussif : {ar|تُسَافِرِي}."
+    },
+    {
+      "id": "medine-t3.l15.practice-2#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Si tu dors tôt, tu te réveilleras tôt.",
+      "answers": ["إِنْ تَنَمْ مُبَكِّرًا تَسْتَيْقِظْ مُبَكِّرًا."],
+      "explain": "{ar|تَنَامُ} est un verbe creux : au jussif, l'alif tombe ({ar|تَنَمْ}). {ar|تَسْتَيْقِظُ} → {ar|تَسْتَيْقِظْ}."
+    },
+    {
+      "id": "medine-t3.l15.practice-2#8",
+      "type": "question",
+      "prompt": {
+        "fr": "{ar|تَكْتُبُونَ إِلَيَّ} puis {ar|أَكْتُبُ إِلَيْكُمْ} : que devient {ar|تَكْتُبُونَ} après {ar|إِنْ} ?"
+      },
+      "choices": [ { "ar": "تَكْتُبُوا" }, { "ar": "تَكْتُبُونَ" }, { "ar": "تَكْتُبْ" } ],
+      "answer": 0,
+      "explain": "Un des cinq verbes : le {ar|ن} tombe ({ar|تَكْتُبُوا}). Le {ar|ا} après le {ar|و} s'écrit."
+    },
+    {
+      "id": "medine-t3.l15.practice-2#9",
+      "type": "order",
+      "fr": "Si vous m'écrivez, je vous écrirai.",
+      "answers": [["إِنْ", "تَكْتُبُوا", "إِلَيَّ", "أَكْتُبْ", "إِلَيْكُمْ"]],
+      "punctuation": ".",
+      "explain": "{ar|إِنْ تَكْتُبُوا إِلَيَّ} (la condition) + {ar|أَكْتُبْ إِلَيْكُمْ} (la réponse)."
+    },
+    {
+      "id": "medine-t3.l15.practice-2#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Si nous faisons de bonnes œuvres, nous entrerons au Paradis.",
+      "answers": ["إِنْ نَعْمَلْ صَالِحًا نَدْخُلِ الْجَنَّةَ.", "إِنْ نَعْمَلْ خَيْرًا نَدْخُلِ الْجَنَّةَ."],
+      "explain": "{ar|نَدْخُلْ} + {ar|الْجَنَّةَ} : le sukūn devient une kasra devant l'alif de liaison ({ar|نَدْخُلِ الْجَنَّةَ})."
+    }
+  ]
+}

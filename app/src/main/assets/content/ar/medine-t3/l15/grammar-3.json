@@ -1,0 +1,187 @@
+{
+  "id": "medine-t3.l15.grammar-3",
+  "type": "grammar",
+  "title": "Où ? Quel… ? Si…",
+  "icon": "pointing",
+  "screens": [
+    { "id": "medine-t3.l15.grammar-3#1", "type": "present", "item": "w:ayna-shart" },
+    { "id": "medine-t3.l15.grammar-3#2", "type": "present", "item": "w:haythuma" },
+    { "id": "medine-t3.l15.grammar-3#3", "type": "present", "item": "w:anna-shart" },
+    {
+      "id": "medine-t3.l15.grammar-3#4",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces outils de condition sert pour **le lieu** ?" },
+      "choices": [ { "ar": "حَيْثُمَا" }, { "ar": "مَتَى" }, { "ar": "مَنْ" } ],
+      "answer": 0,
+      "explain": "{ar|حَيْثُمَا} est pour le lieu ({ar|لِلْمَكَانِ}), comme {ar|أَيْنَ} et {ar|أَنَّى}. {ar|مَتَى} est pour le temps et {ar|مَنْ} pour une personne."
+    },
+    {
+      "id": "medine-t3.l15.grammar-3#5",
+      "type": "tip",
+      "title": "Trois outils pour le lieu",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne trois outils pour le lieu ({ar|لِلْمَكَانِ}), avec le même exemple :"
+        },
+        {
+          "type": "table",
+          "header": ["Outil", "Exemple du professeur", "En français"],
+          "rows": [
+            ["{ar|أَيْنَ}", "{ar|أَيْنَ تَذْهَبْ أَذْهَبْ.}", "Où que tu ailles, j'irai."],
+            ["{ar|حَيْثُمَا}", "{ar|حَيْثُمَا تَذْهَبْ أَذْهَبْ.}", "Où que tu ailles, j'irai."],
+            ["{ar|أَنَّى}", "{ar|أَنَّى تَذْهَبْ أَذْهَبْ.}", "Où que tu ailles, j'irai."]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Sans {ar|مَا}, {ar|حَيْثُ} (chapitre 27 du tome 2) ne met pas les verbes au jussif : seul {ar|حَيْثُمَا} est un outil de condition."
+        }
+      ]
+    },
+    { "id": "medine-t3.l15.grammar-3#6", "type": "present", "item": "w:ayy-shart" },
+    {
+      "id": "medine-t3.l15.grammar-3#7",
+      "type": "tip",
+      "title": "Un mot dont le sens dépend du nom qui suit",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "{ar|أَيٌّ} s'annexe à un nom, et c'est ce nom qui dit de quoi on parle : une personne, une chose, un moment ou un lieu. Le professeur dit : {ar|بِحَسَبِ مَا أُضِيفَ إِلَيْهِ}, « selon ce à quoi on l'annexe »."
+        },
+        {
+          "type": "example",
+          "ar": "أَيَّ مُعْجَمٍ نَجِدْ فِي الْمَكْتَبَةِ نَشْتَرِهِ.",
+          "fr": "Quel que soit le dictionnaire que nous trouvons à la librairie, nous l'achetons."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ici {ar|أَيَّ} est à l'accusatif : c'est le complément d'objet de {ar|نَجِدْ} (« nous trouvons »). Le nom annexé, {ar|مُعْجَمٍ}, est au génitif."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Ne le confonds pas avec {ar|أَيُّ} du chapitre 14 du tome 1 (« quel… ? ») : ici, il ne pose aucune question et il est suivi de deux verbes au jussif."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l15.grammar-3#8",
+      "type": "question",
+      "prompt": {
+        "fr": "Dans {ar|أَيَّ مُعْجَمٍ نَجِدْ فِي الْمَكْتَبَةِ نَشْتَرِهِ}, quel mot dit de quoi on parle (une chose, une personne…) ?"
+      },
+      "choices": [ { "ar": "مُعْجَمٍ" }, { "ar": "نَجِدْ" }, { "ar": "نَشْتَرِهِ" } ],
+      "answer": 0,
+      "explain": "Le nom auquel {ar|أَيٌّ} est annexé ({ar|مُعْجَمٍ}, un dictionnaire) donne son sens : ici, une chose."
+    },
+    { "id": "medine-t3.l15.grammar-3#9", "type": "present", "item": "w:idhma" },
+    {
+      "id": "medine-t3.l15.grammar-3#10",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:idhma",
+      "distractors": ["w:inna", "w:lamma"],
+      "explain": "{ar|إِذْمَا} : « si », comme {ar|إِنْ}. {ar|إِنَّ} veut dire « certes » et {ar|لَمَّا} « pas encore »."
+    },
+    { "id": "medine-t3.l15.grammar-3#11", "type": "present", "item": "w:ma-zaida" },
+    {
+      "id": "medine-t3.l15.grammar-3#12",
+      "type": "tip",
+      "title": "Le petit mot qu'on ajoute",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur dit : {ar|كَثِيرًا مَا تَلْحَقُهَا مَا الزَّائِدَةُ لِلتَّأْكِيدِ}. Très souvent, on colle un {ar|مَا} à l'outil de condition pour insister. Il ne change pas le sens."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "أَيْنَ", "fr": "où que" },
+              "to": { "ar": "أَيْنَمَا", "fr": "où que (avec insistance)" }
+            }
+          ]
+        },
+        {
+          "type": "example",
+          "ar": "أَيْنَمَا تَكُونُوا يُدْرِكْكُمُ الْمَوْتُ.",
+          "fr": "Où que vous soyez, la mort vous atteindra. (Coran 4:78)"
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l15.grammar-3#13",
+      "type": "tip",
+      "title": "Les onze outils",
+      "blocks": [
+        { "type": "paragraph", "text": "La diapositive du professeur montre **neuf noms et deux particules** :" },
+        {
+          "type": "table",
+          "header": ["Pour…", "Outils"],
+          "rows": [
+            ["une personne", "{ar|مَنْ}"],
+            ["une chose", "{ar|مَا}, {ar|مَهْمَا}"],
+            ["le temps", "{ar|مَتَى}, {ar|أَيَّانَ}"],
+            ["le lieu", "{ar|أَيْنَ}, {ar|حَيْثُمَا}, {ar|أَنَّى}"],
+            ["selon le nom qui suit", "{ar|أَيٌّ}"],
+            ["les deux particules", "{ar|إِنْ}, {ar|إِذْمَا}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Les neuf premiers sont des noms ({ar|اسْمٌ}), les deux derniers des particules ({ar|حَرْفٌ}) : dans {ar|إِنْ تَجْتَهِدْ تَنْجَحْ}, {ar|إِنْ} est une particule ; dans {ar|مَنْ يَجْتَهِدْ يَنْجَحْ}, {ar|مَنْ} est un nom."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l15.grammar-3#14",
+      "type": "sort",
+      "categories": [ { "fr": "une personne ou une chose" }, { "fr": "le temps" }, { "fr": "le lieu" } ],
+      "cards": [
+        { "ar": "مَنْ يَجْتَهِدْ يَنْجَحْ", "category": 0 },
+        { "ar": "مَهْمَا تَأْكُلْ آكُلْ", "category": 0 },
+        { "ar": "مَتَى تَدْرُسْ أَدْرُسْ", "category": 1 },
+        { "ar": "أَيَّانَ تَدْرُسْ أَدْرُسْ", "category": 1 },
+        { "ar": "أَيْنَ تَذْهَبْ أَذْهَبْ", "category": 2 },
+        { "ar": "حَيْثُمَا تَجْلِسْ أَجْلِسْ", "category": 2 },
+        { "ar": "أَنَّى تَذْهَبْ أَذْهَبْ", "category": 2 }
+      ],
+      "instruction": "Personne ou chose, temps, lieu ?",
+      "explain": "{ar|مَنْ} et {ar|مَهْمَا} (personne ou chose), {ar|مَتَى} et {ar|أَيَّانَ} (temps), {ar|أَيْنَ}, {ar|حَيْثُمَا} et {ar|أَنَّى} (lieu)."
+    },
+    {
+      "id": "medine-t3.l15.grammar-3#15",
+      "type": "fill_gap",
+      "sentence": "{0} تَجْلِسْ أَجْلِسْ.",
+      "fr": "Là où tu t'assieds, je m'assieds.",
+      "gaps": [ { "answers": ["أَيْنَ", "حَيْثُمَا", "أَنَّى"] } ],
+      "options": ["أَيْنَ", "حَيْثُمَا", "أَنَّى", "مَتَى"],
+      "explain": "Pour le lieu, trois outils conviennent : {ar|أَيْنَ}, {ar|حَيْثُمَا} et {ar|أَنَّى}. {ar|مَتَى} est pour le temps."
+    },
+    {
+      "id": "medine-t3.l15.grammar-3#16",
+      "type": "fill_gap",
+      "sentence": "{0} مُعْجَمٍ نَجِدْ فِي الْمَكْتَبَةِ نَشْتَرِهِ.",
+      "fr": "Quel que soit le dictionnaire que nous trouvons à la librairie, nous l'achetons.",
+      "gaps": [ { "answers": ["أَيَّ"] } ],
+      "options": ["أَيَّ", "مَنْ", "مَتَى"],
+      "explain": "{ar|أَيَّ} s'annexe à {ar|مُعْجَمٍ} et dit « quel que soit le dictionnaire »."
+    },
+    {
+      "id": "medine-t3.l15.grammar-3#17",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Où que tu ailles, j'irai.",
+      "answers": [
+        "أَيْنَ تَذْهَبْ أَذْهَبْ.",
+        "أَنَّى تَذْهَبْ أَذْهَبْ.",
+        "حَيْثُمَا تَذْهَبْ أَذْهَبْ.",
+        "أَيْنَمَا تَذْهَبْ أَذْهَبْ."
+      ],
+      "explain": "Les quatre outils du lieu conviennent : {ar|أَيْنَ}, {ar|أَنَّى}, {ar|حَيْثُمَا} et {ar|أَيْنَمَا}."
+    }
+  ]
+}

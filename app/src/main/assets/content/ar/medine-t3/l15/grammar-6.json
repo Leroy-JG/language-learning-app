@@ -1,0 +1,119 @@
+{
+  "id": "medine-t3.l15.grammar-6",
+  "type": "grammar",
+  "title": "Combien de… !",
+  "icon": "books",
+  "screens": [
+    {
+      "id": "medine-t3.l15.grammar-6#1",
+      "type": "tip",
+      "title": "Deux sortes de « combien »",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tu connais {ar|كَمْ} qui **demande** : {ar|كَمْ كِتَابًا عِنْدَكَ؟} (« combien de livres as-tu ? »). Le professeur t'apprend l'autre {ar|كَمْ}, celui qui **s'exclame** : {ar|كَمْ مَرَّةٍ قُلْتَ لِي هٰكَذَا!}, c'est-à-dire « tu m'as dit cela bien des fois ! »."
+        },
+        {
+          "type": "table",
+          "header": ["Pour demander", "Pour s'exclamer"],
+          "rows": [
+            ["{ar|كَمْ كِتَابًا عِنْدَكَ؟}", "{ar|كَمْ كِتَابٍ عِنْدَكَ!}"],
+            ["Combien de livres as-tu ?", "Que de livres tu as !"]
+          ]
+        }
+      ]
+    },
+    { "id": "medine-t3.l15.grammar-6#2", "type": "present", "item": "w:kam-khabariyya" },
+    {
+      "id": "medine-t3.l15.grammar-6#3",
+      "type": "tip",
+      "title": "Le nom qui suit « combien »",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le nom qui suit {ar|كَمْ} s'appelle le {ar|تَمْيِيزٌ} (la précision). Il n'est pas le même pour les deux :"
+        },
+        {
+          "type": "table",
+          "header": ["Point", "Pour demander", "Pour s'exclamer"],
+          "rows": [
+            [
+              "le nom suivant",
+              "à l'accusatif, au singulier : {ar|كَمْ كِتَابًا عِنْدَكَ؟}",
+              "au génitif, au singulier ou au pluriel : {ar|كَمْ كِتَابٍ عِنْدَكَ!} · {ar|كَمْ كُتُبٍ عِنْدَكَ!}"
+            ],
+            ["avec {ar|مِنْ}", "—", "possible : {ar|كَمْ مِنْ كِتَابٍ عِنْدَكَ!}"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur ajoute que le singulier est plus fréquent et plus expressif ({ar|وَالْإِفْرَادُ أَكْثَرُ وَأَبْلَغُ}). Un exemple du Coran avec {ar|مِنْ} : {ar|كَمْ مِنْ فِئَةٍ قَلِيلَةٍ غَلَبَتْ فِئَةً كَثِيرَةً بِإِذْنِ اللَّهِ} (2:249), « que de petits groupes ont vaincu un grand groupe, avec la permission d'Allah ! »."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Pour le {ar|كَمْ} qui demande, le nom peut aussi être au génitif quand {ar|كَمْ} suit une préposition : {ar|بِكَمْ رِيَالًا} ou {ar|بِكَمْ رِيَالٍ هٰذَا الْقَلَمُ؟} (« à combien de riyals est ce stylo ? »)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l15.grammar-6#4",
+      "type": "question",
+      "prompt": { "fr": "Laquelle de ces phrases veut dire « Que de livres tu as lus ! » ?" },
+      "choices": [
+        { "ar": "كَمْ كِتَابًا قَرَأْتَ؟" },
+        { "ar": "كَمْ كِتَابٍ قَرَأْتَ!" },
+        { "ar": "كَمْ يَوْمًا قَرَأْتَ؟" }
+      ],
+      "answer": 1,
+      "explain": "L'exclamation prend le nom au génitif ({ar|كِتَابٍ}) et se termine par un point d'exclamation."
+    },
+    {
+      "id": "medine-t3.l15.grammar-6#5",
+      "type": "sort",
+      "categories": [ { "fr": "une question" }, { "fr": "une exclamation" } ],
+      "cards": [
+        { "ar": "كَمْ كِتَابًا عِنْدَكَ؟", "category": 0 },
+        { "ar": "كَمْ يَوْمًا فِي الْأُسْبُوعِ؟", "category": 0 },
+        { "ar": "كَمْ كِتَابٍ عِنْدَكَ!", "category": 1 },
+        { "ar": "كَمْ نَجْمٍ فِي السَّمَاءِ!", "category": 1 },
+        { "ar": "كَمْ مِنْ مَسْجِدٍ فِي الْمَدِينَةِ!", "category": 1 }
+      ],
+      "instruction": "Une question ou une exclamation ?",
+      "explain": "Un nom à l'accusatif singulier : une question. Un nom au génitif (parfois avec {ar|مِنْ}) : une exclamation."
+    },
+    {
+      "id": "medine-t3.l15.grammar-6#6",
+      "type": "fill_gap",
+      "sentence": "كَمْ {0} لِلْمَسْجِدِ الْحَرَامِ؟",
+      "fr": "Combien de portes la Mosquée sacrée a-t-elle ?",
+      "gaps": [ { "answers": ["بَابًا"] } ],
+      "options": ["بَابًا", "بَابٍ", "الْبَابُ"],
+      "explain": "Une question : le nom est à l'accusatif singulier ({ar|بَابًا}). Pour une exclamation, on aurait {ar|كَمْ بَابٍ} au génitif."
+    },
+    {
+      "id": "medine-t3.l15.grammar-6#7",
+      "type": "order",
+      "fr": "Que de portes pour la Mosquée sacrée !",
+      "answers": [["كَمْ", "بَابٍ", "لِلْمَسْجِدِ", "الْحَرَامِ"]],
+      "punctuation": "!",
+      "explain": "L'exclamation : {ar|كَمْ} + un nom au génitif ({ar|بَابٍ})."
+    },
+    {
+      "id": "medine-t3.l15.grammar-6#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Combien de mosquées y a-t-il dans cette ville ?",
+      "answers": ["كَمْ مَسْجِدًا فِي هٰذِهِ الْمَدِينَةِ؟"],
+      "explain": "Une question : {ar|مَسْجِدًا} à l'accusatif singulier. Le livre propose de transformer {ar|كَمْ مِنْ مَسْجِدٍ فِي هٰذِهِ الْمَدِينَةِ!}."
+    },
+    {
+      "id": "medine-t3.l15.grammar-6#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Combien de médicaments prends-tu ?",
+      "answers": ["كَمْ دَوَاءً تَتَنَاوَلُ؟", "كَمْ دَوَاءً تَأْخُذُ؟"],
+      "explain": "Une question : {ar|دَوَاءً} à l'accusatif singulier. Le livre propose de transformer {ar|كَمْ دَوَاءٍ تَتَنَاوَلُ!}."
+    }
+  ]
+}

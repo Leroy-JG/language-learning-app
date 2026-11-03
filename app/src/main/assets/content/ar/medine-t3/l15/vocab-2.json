@@ -1,0 +1,82 @@
+{
+  "id": "medine-t3.l15.vocab-2",
+  "type": "vocabulary",
+  "title": "Stipuler, inscrire, participer",
+  "icon": "books",
+  "screens": [
+    { "id": "medine-t3.l15.vocab-2#1", "type": "present", "item": "w:nassa" },
+    { "id": "medine-t3.l15.vocab-2#2", "type": "present", "item": "w:sajjala" },
+    {
+      "id": "medine-t3.l15.vocab-2#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:nassa",
+      "distractors": ["w:sajjala", "w:nasara"],
+      "explain": "{ar|نَصَّ} : il a stipulé. {ar|سَجَّلَ} veut dire « il a inscrit » et {ar|نَصَرَ} « il a secouru »."
+    },
+    { "id": "medine-t3.l15.vocab-2#4", "type": "present", "item": "w:ishtaraka" },
+    { "id": "medine-t3.l15.vocab-2#5", "type": "present", "item": "w:malum" },
+    {
+      "id": "medine-t3.l15.vocab-2#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:nassa", "w:sajjala", "w:ishtaraka", "w:malum"]
+    },
+    { "id": "medine-t3.l15.vocab-2#7", "type": "present", "item": "w:idafi" },
+    { "id": "medine-t3.l15.vocab-2#8", "type": "present", "item": "w:hasala" },
+    {
+      "id": "medine-t3.l15.vocab-2#9",
+      "type": "spot",
+      "instruction": "Touche le verbe qui veut dire « participer ».",
+      "words": ["اِشْتَرَكَ", "زَيْدٌ", "فِي", "الْمُسَابَقَةِ."],
+      "answers": [0],
+      "fr": "Zayd a participé au concours.",
+      "explain": "{ar|اِشْتَرَكَ} veut dire « il a participé » ; on le construit avec {ar|فِي}."
+    },
+    {
+      "id": "medine-t3.l15.vocab-2#10",
+      "type": "fill_gap",
+      "sentence": "تَنُصُّ اللَّائِحَةُ {0} ذٰلِكَ.",
+      "fr": "Le règlement le stipule.",
+      "gaps": [ { "answers": ["عَلَى"] } ],
+      "options": ["عَلَى", "فِي", "مِنْ"],
+      "explain": "{ar|نَصَّ} se construit avec {ar|عَلَى} : {ar|نَصَّ عَلَى كَذَا}, « stipuler quelque chose »."
+    },
+    {
+      "id": "medine-t3.l15.vocab-2#11",
+      "type": "fill_gap",
+      "sentence": "لِي دَرْسٌ {0} الْيَوْمَ.",
+      "fr": "J'ai un cours supplémentaire aujourd'hui.",
+      "gaps": [ { "answers": ["إِضَافِيٌّ"] } ],
+      "options": ["إِضَافِيٌّ", "مَلُومٌ", "مُسَابَقَةٌ"],
+      "explain": "{ar|إِضَافِيٌّ} : « supplémentaire ». C'est un adjectif : il suit {ar|دَرْسٌ} et s'accorde avec lui."
+    },
+    {
+      "id": "medine-t3.l15.vocab-2#12",
+      "type": "order",
+      "fr": "Zayd a inscrit son nom au concours.",
+      "answers": [
+        ["سَجَّلَ", "زَيْدٌ", "اسْمَهُ", "فِي", "الْمُسَابَقَةِ"],
+        ["زَيْدٌ", "سَجَّلَ", "اسْمَهُ", "فِي", "الْمُسَابَقَةِ"]
+      ],
+      "punctuation": ".",
+      "explain": "{ar|سَجَّلَ} + celui qui fait l'action + {ar|اسْمَهُ} + {ar|فِي الْمُسَابَقَةِ}."
+    },
+    {
+      "id": "medine-t3.l15.vocab-2#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd a obtenu un prix.",
+      "answers": ["حَصَلَ زَيْدٌ عَلَى جَائِزَةٍ."],
+      "explain": "{ar|حَصَلَ} + {ar|زَيْدٌ} + {ar|عَلَى جَائِزَةٍ} : on obtient quelque chose avec {ar|عَلَى}."
+    },
+    {
+      "id": "medine-t3.l15.vocab-2#14",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Tu n'es pas à blâmer.",
+      "answers": ["لَسْتَ بِمَلُومٍ.", "لَسْتَ مَلُومًا."],
+      "explain": "{ar|لَسْتَ} (« tu n'es pas ») + {ar|بِ} + {ar|مَلُومٍ} au génitif."
+    }
+  ]
+}

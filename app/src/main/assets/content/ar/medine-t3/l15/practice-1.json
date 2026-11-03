@@ -1,0 +1,108 @@
+{
+  "id": "medine-t3.l15.practice-1",
+  "type": "grammar",
+  "title": "Questions sur le texte",
+  "icon": "books",
+  "screens": [
+    {
+      "id": "medine-t3.l15.practice-1#1",
+      "type": "question",
+      "prompt": { "fr": "Qui a été absent deux semaines ?" },
+      "choices": [ { "fr": "Yāsir" }, { "fr": "Nuʿmān" }, { "fr": "Ibrāhīm" } ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t3.l15.dialogue-1#1" },
+      "explain": "{ar|يَا يَاسِرُ، إِنَّكَ غِبْتَ أُسْبُوعَيْنِ كَامِلَيْنِ} : le professeur le dit à Yāsir."
+    },
+    {
+      "id": "medine-t3.l15.practice-1#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَنِ الَّذِي غَابَ أُسْبُوعَيْنِ؟",
+      "answers": ["يَاسِرٌ.", "غَابَ يَاسِرٌ.", "غَابَ يَاسِرٌ أُسْبُوعَيْنِ."],
+      "fr": "Qui a été absent deux semaines ?",
+      "context": { "dialogue": "medine-t3.l15.dialogue-1#1" },
+      "explain": "C'est Yāsir : {ar|غَابَ يَاسِرٌ أُسْبُوعَيْنِ}."
+    },
+    {
+      "id": "medine-t3.l15.practice-1#3",
+      "type": "question",
+      "prompt": { "fr": "Qui est arrivé en retard ?" },
+      "choices": [ { "fr": "Nuʿmān" }, { "fr": "Yāsir" }, { "fr": "Aḥmad" } ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t3.l15.dialogue-1#1" },
+      "explain": "{ar|يَدْخُلُ النُّعْمَانُ} : Nuʿmān entre après le début du cours."
+    },
+    {
+      "id": "medine-t3.l15.practice-1#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَنِ الَّذِي جَاءَ مُتَأَخِّرًا؟",
+      "answers": [
+        "النُّعْمَانُ.",
+        "جَاءَ النُّعْمَانُ.",
+        "جَاءَ النُّعْمَانُ مُتَأَخِّرًا.",
+        "نُعْمَانُ.",
+        "جَاءَ نُعْمَانُ.",
+        "جَاءَ نُعْمَانُ مُتَأَخِّرًا."
+      ],
+      "fr": "Qui est arrivé en retard ?",
+      "context": { "dialogue": "medine-t3.l15.dialogue-1#1" },
+      "explain": "C'est Nuʿmān."
+    },
+    {
+      "id": "medine-t3.l15.practice-1#5",
+      "type": "question",
+      "prompt": { "fr": "Que dit le professeur à celui qui arrive en retard ?" },
+      "choices": [
+        { "fr": "qu'il n'entre pas avant d'avoir demandé la permission" },
+        { "fr": "qu'il sera renvoyé" },
+        { "fr": "qu'il entre tout de suite" }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t3.l15.dialogue-1#1" },
+      "explain": "{ar|مَنْ جَاءَ مُتَأَخِّرًا فَلَا يَدْخُلْ حَتَّى يَسْتَأْذِنَ}."
+    },
+    {
+      "id": "medine-t3.l15.practice-1#6",
+      "type": "true_false",
+      "statement": { "fr": "Le cours supplémentaire a lieu le matin." },
+      "answer": false,
+      "context": { "dialogue": "medine-t3.l15.dialogue-2#1" },
+      "explain": "{ar|لِي دَرْسٌ إِضَافِيٌّ هٰذَا الْمَسَاءَ} : le cours a lieu ce soir."
+    },
+    {
+      "id": "medine-t3.l15.practice-1#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "فِي أَيِّ سَاعَةٍ يَأْتِي الْمُدَرِّسُ لِلدَّرْسِ الْإِضَافِيِّ؟",
+      "answers": [
+        "فِي السَّاعَةِ الرَّابِعَةِ.",
+        "فِي الرَّابِعَةِ.",
+        "الرَّابِعَةَ.",
+        "يَأْتِي فِي الرَّابِعَةِ.",
+        "سَيَأْتِي الْمُدَرِّسُ فِي السَّاعَةِ الرَّابِعَةِ.",
+        "السَّاعَةَ الرَّابِعَةَ.",
+        "يَأْتِي فِي السَّاعَةِ الرَّابِعَةِ.",
+        "يَأْتِي السَّاعَةَ الرَّابِعَةَ.",
+        "يَأْتِي الْمُدَرِّسُ فِي السَّاعَةِ الرَّابِعَةِ.",
+        "يَأْتِي الْمُدَرِّسُ السَّاعَةَ الرَّابِعَةَ."
+      ],
+      "fr": "À quelle heure le professeur vient-il pour le cours supplémentaire ?",
+      "context": { "dialogue": "medine-t3.l15.dialogue-2#1" },
+      "explain": "{ar|سَآتِي السَّاعَةَ الرَّابِعَةَ} : « je viendrai à la quatrième heure »."
+    },
+    {
+      "id": "medine-t3.l15.practice-1#8",
+      "type": "sort",
+      "categories": [ { "fr": "le professeur" }, { "fr": "un étudiant" } ],
+      "cards": [
+        { "ar": "مَنْ جَاءَ مُتَأَخِّرًا فَلَا يَدْخُلْ حَتَّى يَسْتَأْذِنَ", "category": 0 },
+        { "ar": "مَهْمَا يَكُنِ الْعُذْرُ فَلَنْ يُقْبَلَ بَعْدَ الْآنَ", "category": 0 },
+        { "ar": "لَنْ أَغِيبَ بَعْدَ هٰذَا إِنْ شَاءَ اللَّهُ", "category": 1 },
+        { "ar": "أَنَا آسِفٌ", "category": 1 }
+      ],
+      "instruction": "Qui parle ?",
+      "explain": "Le professeur rappelle le règlement ; les étudiants promettent ou s'excusent."
+    }
+  ]
+}
