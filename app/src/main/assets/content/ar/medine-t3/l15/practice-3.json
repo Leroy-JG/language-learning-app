@@ -1,0 +1,82 @@
+{
+  "id": "medine-t3.l15.practice-3",
+  "type": "grammar",
+  "title": "Deux phrases en une (2)",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l15.practice-3#1",
+      "type": "question",
+      "prompt": {
+        "fr": "{ar|تَبْقَيَانِ فِي مَكَّةَ} puis {ar|أَبْقَى مَعَكُمَا} : que devient {ar|تَبْقَيَانِ} après {ar|إِنْ} ?"
+      },
+      "choices": [ { "ar": "تَبْقَيَا" }, { "ar": "تَبْقَيَانِ" }, { "ar": "تَبْقَى" } ],
+      "answer": 0,
+      "explain": "Le duel : le {ar|نِ} tombe au jussif ({ar|تَبْقَيَا})."
+    },
+    {
+      "id": "medine-t3.l15.practice-3#2",
+      "type": "order",
+      "fr": "Si vous restez tous deux à La Mecque, je resterai avec vous.",
+      "answers": [["إِنْ", "تَبْقَيَا", "فِي", "مَكَّةَ", "أَبْقَ", "مَعَكُمَا"]],
+      "punctuation": ".",
+      "explain": "{ar|أَبْقَى} perd son alif au jussif : {ar|أَبْقَ}."
+    },
+    {
+      "id": "medine-t3.l15.practice-3#3",
+      "type": "question",
+      "prompt": { "fr": "{ar|أَنْسَى} (« j'oublie ») : que devient-il au jussif ?" },
+      "choices": [ { "ar": "أَنْسَ" }, { "ar": "أَنْسَى" }, { "ar": "أَنْسِي" } ],
+      "answer": 0,
+      "explain": "Un verbe à finale défectueuse : la lettre longue finale tombe au jussif ({ar|أَنْسَ})."
+    },
+    {
+      "id": "medine-t3.l15.practice-3#4",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Si je n'écris pas, j'oublierai.",
+      "answers": ["إِنْ لَا أَكْتُبْ أَنْسَ."],
+      "explain": "{ar|إِنْ لَا أَكْتُبْ} (la condition niée) + {ar|أَنْسَ} (la réponse : le {ar|ى} tombe)."
+    },
+    {
+      "id": "medine-t3.l15.practice-3#5",
+      "type": "question",
+      "prompt": { "fr": "{ar|تَصُومُ غَدًا} puis {ar|أَصُومُ} : que devient {ar|تَصُومُ} après {ar|إِنْ} ?" },
+      "choices": [ { "ar": "تَصُمْ" }, { "ar": "تَصُومْ" } ],
+      "answer": 0,
+      "explain": "Un verbe creux : la lettre longue tombe au jussif ({ar|تَصُمْ})."
+    },
+    {
+      "id": "medine-t3.l15.practice-3#6",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Si tu jeûnes demain, je jeûnerai.",
+      "answers": ["إِنْ تَصُمْ غَدًا أَصُمْ."],
+      "explain": "{ar|تَصُومُ} → {ar|تَصُمْ} ; {ar|أَصُومُ} → {ar|أَصُمْ}."
+    },
+    {
+      "id": "medine-t3.l15.practice-3#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Si tu me rends visite, je te rendrai visite.",
+      "answers": ["إِنْ تَزُرْنِي أَزُرْكَ."],
+      "explain": "{ar|تَزُورُنِي} → {ar|تَزُرْنِي} ; {ar|أَزُورُكَ} → {ar|أَزُرْكَ} (verbes creux)."
+    },
+    {
+      "id": "medine-t3.l15.practice-3#8",
+      "type": "sort",
+      "categories": [ { "fr": "rien ne tombe" }, { "fr": "une lettre longue tombe" }, { "fr": "le {ar|ن} tombe" } ],
+      "cards": [
+        { "ar": "تَأْكُلُ", "category": 0 },
+        { "ar": "تَنَامُ", "category": 1 },
+        { "ar": "أَنْسَى", "category": 1 },
+        { "ar": "تَصُومُ", "category": 1 },
+        { "ar": "تُسَافِرِينَ", "category": 2 },
+        { "ar": "تَكْتُبُونَ", "category": 2 },
+        { "ar": "تَبْقَيَانِ", "category": 2 }
+      ],
+      "instruction": "Que devient la fin du verbe au jussif ?",
+      "explain": "Verbe sain : un sukūn. Verbe creux ou défectueux : la lettre longue tombe. Les cinq verbes et le duel : le {ar|ن} tombe."
+    }
+  ]
+}

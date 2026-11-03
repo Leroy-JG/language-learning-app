@@ -1,0 +1,98 @@
+{
+  "id": "medine-t3.l15.vocab-3",
+  "type": "vocabulary",
+  "title": "S'excuser, croire, rattraper",
+  "icon": "notebook",
+  "screens": [
+    { "id": "medine-t3.l15.vocab-3#1", "type": "present", "item": "w:itadhara" },
+    { "id": "medine-t3.l15.vocab-3#2", "type": "present", "item": "w:thabbata" },
+    {
+      "id": "medine-t3.l15.vocab-3#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:itadhara",
+      "distractors": ["w:thabbata", "w:ghaba"],
+      "explain": "{ar|اِعْتَذَرَ} : il s'est excusé. {ar|ثَبَّتَ} veut dire « il a raffermi » et {ar|غَابَ} « il a été absent »."
+    },
+    { "id": "medine-t3.l15.vocab-3#4", "type": "present", "item": "w:saddaqa" },
+    { "id": "medine-t3.l15.vocab-3#5", "type": "present", "item": "w:adraka" },
+    {
+      "id": "medine-t3.l15.vocab-3#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:itadhara", "w:thabbata", "w:saddaqa", "w:adraka"]
+    },
+    { "id": "medine-t3.l15.vocab-3#7", "type": "present", "item": "w:istafada" },
+    {
+      "id": "medine-t3.l15.vocab-3#8",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:istafada",
+      "distractors": ["w:adraka", "w:saddaqa"],
+      "explain": "« Il a profité » : {ar|اِسْتَفَادَ}. {ar|أَدْرَكَ} veut dire « il a rattrapé » et {ar|صَدَّقَ} « il a cru »."
+    },
+    {
+      "id": "medine-t3.l15.vocab-3#9",
+      "type": "tip",
+      "title": "Des verbes de la même famille",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Verbe", "Même famille que", "Sens"],
+          "rows": [
+            ["{ar|اِعْتَذَرَ}", "{ar|عُذْرٌ}", "s'excuser, c'est donner une excuse"],
+            ["{ar|اِسْتَفَادَ}", "{ar|مُفِيدٌ}", "profiter, c'est tirer ce qui est utile"],
+            ["{ar|ثَبَّتَ}", "{ar|ثَبَتَ}", "raffermir, c'est rendre ferme"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Attention : {ar|صَدَّقَ} (« croire quelqu'un ») ne s'écrit pas comme {ar|صَدَقَةٌ} (« une aumône »)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l15.vocab-3#10",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدٌ إِلَى الْمُدَرِّسِ.",
+      "fr": "Zayd s'est excusé auprès du professeur.",
+      "gaps": [ { "answers": ["اِعْتَذَرَ"] } ],
+      "options": ["اِعْتَذَرَ", "اِشْتَرَى", "صَدَّقَ"],
+      "explain": "« S'excuser auprès de » : {ar|اِعْتَذَرَ إِلَى}."
+    },
+    {
+      "id": "medine-t3.l15.vocab-3#11",
+      "type": "fill_gap",
+      "sentence": "{0} الطَّالِبُ مِنَ الدَّرْسِ.",
+      "fr": "L'étudiant a profité du cours.",
+      "gaps": [ { "answers": ["اِسْتَفَادَ"] } ],
+      "options": ["اِسْتَفَادَ", "أَدْرَكَ", "ثَبَّتَ"],
+      "explain": "« Profiter de » : {ar|اِسْتَفَادَ مِنْ}."
+    },
+    {
+      "id": "medine-t3.l15.vocab-3#12",
+      "type": "order",
+      "fr": "Allah raffermit nos pas.",
+      "answers": [["يُثَبِّتُ", "اللَّهُ", "أَقْدَامَنَا"]],
+      "punctuation": ".",
+      "explain": "{ar|يُثَبِّتُ} (présent de {ar|ثَبَّتَ}) + {ar|اللَّهُ} + {ar|أَقْدَامَنَا} (« nos pas, nos pieds »)."
+    },
+    {
+      "id": "medine-t3.l15.vocab-3#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai cru mon frère.",
+      "answers": ["صَدَّقْتُ أَخِي."],
+      "explain": "{ar|صَدَّقْتُ} (je l'ai cru) + {ar|أَخِي} (mon frère)."
+    },
+    {
+      "id": "medine-t3.l15.vocab-3#14",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd a rattrapé une rakʿa de la prière.",
+      "answers": ["أَدْرَكَ زَيْدٌ رَكْعَةً مِنَ الصَّلَاةِ."],
+      "explain": "{ar|أَدْرَكَ} + {ar|زَيْدٌ} + {ar|رَكْعَةً} (accusatif : complément d'objet) + {ar|مِنَ الصَّلَاةِ}."
+    }
+  ]
+}

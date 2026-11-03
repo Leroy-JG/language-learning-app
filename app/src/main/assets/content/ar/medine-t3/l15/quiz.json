@@ -1,0 +1,154 @@
+{
+  "id": "medine-t3.l15.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "screens": [
+    {
+      "id": "medine-t3.l15.quiz#1",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:man-shart",
+      "distractors": ["w:ma-shart", "w:mata-shart"],
+      "explain": "« Quiconque » : {ar|مَنْ}, pour une personne. {ar|مَا} est pour une chose et {ar|مَتَى} pour le temps."
+    },
+    {
+      "id": "medine-t3.l15.quiz#2",
+      "type": "question",
+      "prompt": { "fr": "Quel outil de condition sert pour **le temps** ?" },
+      "choices": [ { "ar": "أَيَّانَ" }, { "ar": "حَيْثُمَا" }, { "ar": "مَنْ" } ],
+      "answer": 0,
+      "explain": "{ar|أَيَّانَ} (comme {ar|مَتَى}) est pour le temps. {ar|حَيْثُمَا} est pour le lieu et {ar|مَنْ} pour une personne."
+    },
+    {
+      "id": "medine-t3.l15.quiz#3",
+      "type": "fill_gap",
+      "sentence": "{0} تَذْهَبُوا أَذْهَبْ.",
+      "fr": "Où que vous alliez, j'irai.",
+      "gaps": [ { "answers": ["أَيْنَمَا", "حَيْثُمَا", "أَنَّى"] } ],
+      "options": ["أَيْنَمَا", "حَيْثُمَا", "أَنَّى", "مَنْ"],
+      "explain": "Le lieu : {ar|أَيْنَمَا}, {ar|حَيْثُمَا} ou {ar|أَنَّى}. {ar|تَذْهَبُونَ} perd son {ar|ن} : {ar|تَذْهَبُوا}."
+    },
+    {
+      "id": "medine-t3.l15.quiz#4",
+      "type": "order",
+      "fr": "Si tu m'écris, je t'écrirai.",
+      "answers": [["إِنْ", "تَكْتُبْ", "إِلَيَّ", "أَكْتُبْ", "إِلَيْكَ"]],
+      "punctuation": ".",
+      "explain": "{ar|إِنْ تَكْتُبْ إِلَيَّ} (la condition) + {ar|أَكْتُبْ إِلَيْكَ} (la réponse)."
+    },
+    {
+      "id": "medine-t3.l15.quiz#5",
+      "type": "question",
+      "prompt": { "fr": "Que devient {ar|تَكْتُبِينَ} (à une femme) après {ar|إِنْ} ?" },
+      "choices": [ { "ar": "تَكْتُبِي" }, { "ar": "تَكْتُبِينَ" }, { "ar": "تَكْتُبْ" } ],
+      "answer": 0,
+      "explain": "Un des cinq verbes : le {ar|ن} tombe, le {ar|ي} reste : {ar|تَكْتُبِي}."
+    },
+    {
+      "id": "medine-t3.l15.quiz#6",
+      "type": "question",
+      "prompt": { "fr": "Quel est le jussif du verbe creux {ar|يَقُولُ} ?" },
+      "choices": [ { "ar": "يَقُلْ" }, { "ar": "يَقُولْ" } ],
+      "answer": 0,
+      "explain": "Un verbe creux : la lettre longue tombe au jussif ({ar|يَقُلْ})."
+    },
+    {
+      "id": "medine-t3.l15.quiz#7",
+      "type": "true_false",
+      "statement": { "fr": "Après {ar|إِذَا} (« quand »), les verbes se mettent au jussif, comme après {ar|إِذْمَا}." },
+      "answer": false,
+      "explain": "{ar|إِذَا} ne met pas le verbe au jussif (chapitre 14) ; {ar|إِذْمَا}, qui a le sens de {ar|إِنْ}, le fait."
+    },
+    {
+      "id": "medine-t3.l15.quiz#8",
+      "type": "sort",
+      "categories": [
+        { "fr": "phrase nominale" },
+        { "fr": "demande (ordre, interdiction, question)" },
+        { "fr": "un mot devant le verbe" }
+      ],
+      "cards": [
+        { "ar": "فَالْبَابُ مَفْتُوحٌ", "category": 0 },
+        { "ar": "فَاجْلِسْ", "category": 1 },
+        { "ar": "فَلَا تَخْرُجْ", "category": 1 },
+        { "ar": "فَلَنْ أَذْهَبَ", "category": 2 },
+        { "ar": "فَسَأَذْهَبُ", "category": 2 }
+      ],
+      "instruction": "Pourquoi un {ar|فَ} ?",
+      "explain": "Phrase nominale ; ordre ou interdiction ; ou {ar|لَنْ} / {ar|سَ} devant un verbe."
+    },
+    {
+      "id": "medine-t3.l15.quiz#9",
+      "type": "fill_gap",
+      "sentence": "إِنْ غَابَ زَيْدٌ {0} عَنْهُ.",
+      "fr": "Si Zayd est absent, demande de ses nouvelles.",
+      "gaps": [ { "answers": ["فَاسْأَلْ"] } ],
+      "options": ["فَاسْأَلْ", "اسْأَلْ", "فَلَنْ"],
+      "explain": "La réponse est un ordre : elle est liée par {ar|فَ}."
+    },
+    {
+      "id": "medine-t3.l15.quiz#10",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|كَمْ مَرَّةٍ قُلْتَ لِي هٰكَذَا!} ?" },
+      "choices": [
+        { "fr": "Tu m'as dit cela bien des fois !" },
+        { "fr": "Tu ne m'as jamais dit cela." },
+        { "fr": "Tu me le diras demain." }
+      ],
+      "answer": 0,
+      "explain": "C'est le {ar|كَمْ} d'exclamation : {ar|مَرَّةٍ} au génitif, point d'exclamation. Il dit « beaucoup »."
+    },
+    {
+      "id": "medine-t3.l15.quiz#11",
+      "type": "fill_gap",
+      "sentence": "كَمْ {0} فِي الْمَكْتَبَةِ؟",
+      "fr": "Combien de livres y a-t-il à la bibliothèque ?",
+      "gaps": [ { "answers": ["كِتَابًا"] } ],
+      "options": ["كِتَابًا", "كِتَابٍ", "الْكِتَابُ"],
+      "explain": "Une question : le nom est à l'accusatif singulier ({ar|كِتَابًا})."
+    },
+    {
+      "id": "medine-t3.l15.quiz#12",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:adraka",
+      "distractors": ["w:istafada", "w:thabbata"],
+      "explain": "« Il a rattrapé » : {ar|أَدْرَكَ}. {ar|اِسْتَفَادَ} veut dire « il a profité » et {ar|ثَبَّتَ} « il a raffermi »."
+    },
+    {
+      "id": "medine-t3.l15.quiz#13",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:nassa", "w:sajjala", "w:itadhara", "w:saddaqa"]
+    },
+    {
+      "id": "medine-t3.l15.quiz#14",
+      "type": "order",
+      "fr": "J'ai un cours supplémentaire ce soir.",
+      "answers": [["لِي", "دَرْسٌ", "إِضَافِيٌّ", "هٰذَا", "الْمَسَاءَ"]],
+      "punctuation": ".",
+      "explain": "{ar|لِي} + {ar|دَرْسٌ إِضَافِيٌّ} + {ar|هٰذَا الْمَسَاءَ} (« ce soir », à l'accusatif)."
+    },
+    {
+      "id": "medine-t3.l15.quiz#15",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Où que tu sois, je serai avec toi.",
+      "answers": [
+        "أَيْنَمَا تَكُنْ أَكُنْ مَعَكَ.",
+        "أَيْنَ تَكُنْ أَكُنْ مَعَكَ.",
+        "حَيْثُمَا تَكُنْ أَكُنْ مَعَكَ.",
+        "أَنَّى تَكُنْ أَكُنْ مَعَكَ."
+      ],
+      "explain": "{ar|كَانَ} au jussif : {ar|تَكُنْ} et {ar|أَكُنْ} (le verbe creux perd sa lettre longue)."
+    },
+    {
+      "id": "medine-t3.l15.quiz#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Celui qui ne vient pas n'est pas à blâmer.",
+      "answers": ["مَنْ لَمْ يَحْضُرْ فَلَيْسَ بِمَلُومٍ."],
+      "explain": "{ar|مَنْ لَمْ يَحْضُرْ} (la condition) + {ar|فَلَيْسَ بِمَلُومٍ} (la réponse, liée par {ar|فَ} : verbe figé)."
+    }
+  ]
+}

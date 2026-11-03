@@ -1,0 +1,119 @@
+{
+  "id": "medine-t3.l15.practice-7",
+  "type": "grammar",
+  "title": "Dix modèles de réponse",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t3.l15.practice-7#1",
+      "type": "tip",
+      "title": "L'exercice 4 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre demande : **donne dix exemples de condition et de réponse, où la réponse est…** et il énumère les dix cas du {ar|فَ}. Voici un modèle pour chacun :"
+        },
+        {
+          "type": "table",
+          "header": ["La réponse est…", "Modèle"],
+          "rows": [
+            ["1. une phrase nominale", "{ar|إِنْ جَاءَ الْمُدَرِّسُ فَالدَّرْسُ مُفِيدٌ.}"],
+            ["2. un ordre", "{ar|إِنْ جَاءَ ضَيْفٌ فَأَكْرِمْهُ.}"],
+            ["3. une interdiction", "{ar|إِنْ سَافَرَ زَيْدٌ فَلَا تَذْهَبْ مَعَهُ.}"],
+            ["4. une question", "{ar|إِنْ جَاءَ زَيْدٌ فَمَاذَا أَقُولُ لَهُ؟}"],
+            ["5. {ar|لَنْ}", "{ar|إِنْ لَمْ تَدْرُسْ فَلَنْ تَنْجَحَ.}"],
+            ["6. {ar|مَا} qui nie", "{ar|إِنْ سَافَرْتَ فَمَا أَذْهَبُ.}"],
+            ["7. {ar|سَوْفَ}", "{ar|إِنْ دَرَسْتَ فَسَوْفَ تَنْجَحُ.}"],
+            ["8. {ar|سَ}", "{ar|إِنْ دَرَسْتَ فَسَتَنْجَحُ.}"],
+            ["9. un verbe figé", "{ar|إِنْ غِبْتَ فَلَسْتَ بِمَلُومٍ.}"],
+            ["10. {ar|قَدْ}", "{ar|إِنْ دَرَسَ زَيْدٌ فَقَدْ نَجَحَ.}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Ces modèles sont écrits pour l'app : le livre laisse l'élève inventer ses phrases."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l15.practice-7#2",
+      "type": "sort",
+      "categories": [
+        { "fr": "phrase nominale ou verbe figé" },
+        { "fr": "ordre, interdiction ou question" },
+        { "fr": "un mot devant le verbe" }
+      ],
+      "cards": [
+        { "ar": "فَالدَّرْسُ مُفِيدٌ", "category": 0 },
+        { "ar": "فَلَسْتَ بِمَلُومٍ", "category": 0 },
+        { "ar": "فَأَكْرِمْهُ", "category": 1 },
+        { "ar": "فَلَا تَذْهَبْ مَعَهُ", "category": 1 },
+        { "ar": "فَمَاذَا أَقُولُ لَهُ", "category": 1 },
+        { "ar": "فَلَنْ تَنْجَحَ", "category": 2 },
+        { "ar": "فَمَا أَذْهَبُ", "category": 2 },
+        { "ar": "فَقَدْ نَجَحَ", "category": 2 }
+      ],
+      "instruction": "Quel type de réponse ?",
+      "explain": "Chaque réponse se range selon son début : une phrase nominale ou {ar|لَيْسَ} ; une demande ; ou {ar|لَنْ}, {ar|مَا}, {ar|سَوْفَ}, {ar|قَدْ} devant le verbe."
+    },
+    {
+      "id": "medine-t3.l15.practice-7#3",
+      "type": "order",
+      "fr": "Si le professeur vient, le cours est utile.",
+      "answers": [["إِنْ", "جَاءَ", "الْمُدَرِّسُ", "فَالدَّرْسُ", "مُفِيدٌ"]],
+      "punctuation": ".",
+      "explain": "La réponse est une phrase nominale ({ar|الدَّرْسُ مُفِيدٌ}) : elle est liée par {ar|فَ}."
+    },
+    {
+      "id": "medine-t3.l15.practice-7#4",
+      "type": "fill_gap",
+      "sentence": "إِنْ سَافَرَ زَيْدٌ {0} تَذْهَبْ مَعَهُ.",
+      "fr": "Si Zayd voyage, ne pars pas avec lui.",
+      "gaps": [ { "answers": ["فَلَا"] } ],
+      "options": ["فَلَا", "فَلَنْ", "فَقَدْ"],
+      "explain": "Une interdiction : {ar|فَلَا تَذْهَبْ}."
+    },
+    {
+      "id": "medine-t3.l15.practice-7#5",
+      "type": "order",
+      "fr": "Si tu n'étudies pas, tu ne réussiras pas.",
+      "answers": [["إِنْ", "لَمْ", "تَدْرُسْ", "فَلَنْ", "تَنْجَحَ"]],
+      "punctuation": ".",
+      "explain": "{ar|إِنْ لَمْ تَدْرُسْ} (la condition) + {ar|فَلَنْ تَنْجَحَ} (la réponse : {ar|لَنْ} + accusatif)."
+    },
+    {
+      "id": "medine-t3.l15.practice-7#6",
+      "type": "fill_gap",
+      "sentence": "إِنْ دَرَسْتَ {0} تَنْجَحُ.",
+      "fr": "Si tu étudies, tu réussiras bientôt.",
+      "gaps": [ { "answers": ["فَسَوْفَ"] } ],
+      "options": ["فَسَوْفَ", "فَلَنْ", "فَمَا"],
+      "explain": "« Bientôt, plus tard » : {ar|سَوْفَ}, lié par {ar|فَ}."
+    },
+    {
+      "id": "medine-t3.l15.practice-7#7",
+      "type": "order",
+      "fr": "Si Zayd étudie, il a certes réussi.",
+      "answers": [["إِنْ", "دَرَسَ", "زَيْدٌ", "فَقَدْ", "نَجَحَ"]],
+      "punctuation": ".",
+      "explain": "{ar|إِنْ دَرَسَ زَيْدٌ} + {ar|فَقَدْ نَجَحَ} : la réponse commence par {ar|قَدْ}."
+    },
+    {
+      "id": "medine-t3.l15.practice-7#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Si tu es absent, tu n'es pas à blâmer.",
+      "answers": ["إِنْ غِبْتَ فَلَسْتَ بِمَلُومٍ."],
+      "explain": "{ar|لَسْتَ} est une forme de {ar|لَيْسَ} : un verbe figé, donc {ar|فَ}."
+    },
+    {
+      "id": "medine-t3.l15.practice-7#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Si tu voyages, je n'irai pas.",
+      "answers": ["إِنْ سَافَرْتَ فَمَا أَذْهَبُ."],
+      "explain": "La réponse commence par {ar|مَا} qui nie : {ar|فَمَا أَذْهَبُ}."
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "medine-t3.l15.vocab-1",
+  "type": "vocabulary",
+  "title": "Règlement, excuse, concours",
+  "icon": "school",
+  "screens": [
+    { "id": "medine-t3.l15.vocab-1#1", "type": "present", "item": "w:laiha" },
+    { "id": "medine-t3.l15.vocab-1#2", "type": "present", "item": "w:udhr" },
+    {
+      "id": "medine-t3.l15.vocab-1#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:laiha",
+      "distractors": ["w:udhr", "w:jaiza"],
+      "explain": "{ar|لَائِحَةٌ} : un règlement. {ar|عُذْرٌ} veut dire « une excuse » et {ar|جَائِزَةٌ} « une récompense »."
+    },
+    { "id": "medine-t3.l15.vocab-1#4", "type": "present", "item": "w:musabaqa" },
+    { "id": "medine-t3.l15.vocab-1#5", "type": "present", "item": "w:mithqal" },
+    {
+      "id": "medine-t3.l15.vocab-1#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:laiha", "w:udhr", "w:musabaqa", "w:mithqal"]
+    },
+    { "id": "medine-t3.l15.vocab-1#7", "type": "present", "item": "w:dharra" },
+    {
+      "id": "medine-t3.l15.vocab-1#8",
+      "type": "tip",
+      "title": "Le poids d'un atome",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur cite le Coran (99:7) : {ar|فَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ}, « celui qui fait le poids d'un atome de bien le verra »."
+        },
+        {
+          "type": "paragraph",
+          "text": "{ar|مِثْقَالَ ذَرَّةٍ} est une annexion : {ar|مِثْقَالٌ} (le poids) + {ar|ذَرَّةٍ} (d'un atome, au génitif). On l'emploie pour dire « la moindre quantité »."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "C'est la phrase de condition que tu viens d'étudier : {ar|مَنْ} + {ar|يَعْمَلْ} (la condition) + {ar|يَرَهُ} (la réponse). Le jussif de {ar|يَرَى} perd son {ar|ى} : {ar|يَرَهُ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l15.vocab-1#9",
+      "type": "fill_gap",
+      "sentence": "غَابَ زَيْدٌ {0}.",
+      "fr": "Zayd a été absent avec une excuse.",
+      "gaps": [ { "answers": ["بِعُذْرٍ"] } ],
+      "options": ["بِعُذْرٍ", "بِلَائِحَةٍ", "بِمُسَابَقَةٍ"],
+      "explain": "{ar|بِعُذْرٍ} : avec une excuse, pour une bonne raison."
+    },
+    {
+      "id": "medine-t3.l15.vocab-1#10",
+      "type": "fill_gap",
+      "sentence": "قَرَأْتُ {0} الْمَدْرَسَةِ.",
+      "fr": "J'ai lu le règlement de l'école.",
+      "gaps": [ { "answers": ["لَائِحَةَ"] } ],
+      "options": ["لَائِحَةَ", "عُذْرَ", "مُسَابَقَةَ"],
+      "explain": "{ar|لَائِحَةَ الْمَدْرَسَةِ} : le règlement de l'école. Le premier terme de l'annexion est à l'accusatif (complément d'objet) et sans tanwin."
+    },
+    { "id": "medine-t3.l15.vocab-1#11", "type": "build", "item": "w:musabaqa", "extra": ["ض"] },
+    {
+      "id": "medine-t3.l15.vocab-1#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le règlement de l'école",
+      "answers": ["لَائِحَةُ الْمَدْرَسَةِ"],
+      "explain": "Une annexion : {ar|لَائِحَةُ} (sans tanwin) + {ar|الْمَدْرَسَةِ} (au génitif)."
+    }
+  ]
+}

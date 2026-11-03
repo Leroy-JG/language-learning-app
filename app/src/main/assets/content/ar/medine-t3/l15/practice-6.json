@@ -1,0 +1,135 @@
+{
+  "id": "medine-t3.l15.practice-6",
+  "type": "grammar",
+  "title": "Outil, condition, réponse",
+  "icon": "telescope",
+  "screens": [
+    {
+      "id": "medine-t3.l15.practice-6#1",
+      "type": "tip",
+      "title": "L'exercice 3 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne des versets et des hadiths et demande : **repère l'outil de condition, la condition et la réponse** (un trait sous l'outil, deux sous la condition, trois sous la réponse), et dis pourquoi la réponse est liée par {ar|فَ} quand elle l'est. Tu n'as pas besoin de connaître tous les mots : seule la construction compte."
+        },
+        {
+          "type": "table",
+          "header": ["Phrase", "En français"],
+          "rows": [
+            [
+              "{ar|وَمَنْ يَتَّقِ اللَّهَ يَجْعَلْ لَهُ مَخْرَجًا}",
+              "Et quiconque craint Allah, Il lui donnera une issue. (Coran 65:2)"
+            ],
+            [
+              "{ar|فَمَنْ تَطَوَّعَ خَيْرًا فَهُوَ خَيْرٌ لَهُ}",
+              "Celui qui fait volontairement un bien, c'est meilleur pour lui. (Coran 2:184)"
+            ],
+            [
+              "{ar|مَنْ أَدْرَكَ رَكْعَةً مِنَ الصَّلَاةِ فَقَدْ أَدْرَكَ الصَّلَاةَ}",
+              "Celui qui rattrape une rakʿa de la prière a rattrapé la prière. (hadith)"
+            ],
+            [
+              "{ar|مَنْ قُتِلَ دُونَ مَالِهِ فَهُوَ شَهِيدٌ}",
+              "Celui qui est tué en défendant son bien est un martyr. (hadith)"
+            ],
+            ["{ar|مَنْ أَطَاعَنِي فَقَدْ أَطَاعَ اللَّهَ}", "Celui qui m'obéit a obéi à Allah. (hadith)"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l15.practice-6#2",
+      "type": "spot",
+      "instruction": "Touche l'outil de condition.",
+      "words": ["وَمَنْ", "يَتَّقِ", "اللَّهَ", "يَجْعَلْ", "لَهُ", "مَخْرَجًا"],
+      "answers": [0],
+      "fr": "Et quiconque craint Allah, Il lui donnera une issue.",
+      "explain": "L'outil est {ar|مَنْ} (avec le {ar|وَ} qui le précède). Il met deux verbes au jussif."
+    },
+    {
+      "id": "medine-t3.l15.practice-6#3",
+      "type": "spot",
+      "instruction": "Touche le verbe de la réponse.",
+      "words": ["وَمَنْ", "يَتَّقِ", "اللَّهَ", "يَجْعَلْ", "لَهُ", "مَخْرَجًا"],
+      "answers": [3],
+      "fr": "Et quiconque craint Allah, Il lui donnera une issue.",
+      "explain": "{ar|يَتَّقِ} est le verbe de la condition ; la réponse est {ar|يَجْعَلْ}. Elle n'a pas de {ar|فَ} : c'est un présent au jussif."
+    },
+    {
+      "id": "medine-t3.l15.practice-6#4",
+      "type": "question",
+      "prompt": {
+        "fr": "Pourquoi la réponse de {ar|مَنْ أَدْرَكَ رَكْعَةً مِنَ الصَّلَاةِ فَقَدْ أَدْرَكَ الصَّلَاةَ} est-elle liée par {ar|فَ} ?"
+      },
+      "choices": [
+        { "fr": "elle commence par {ar|قَدْ}" },
+        { "fr": "c'est une phrase nominale" },
+        { "fr": "c'est une question" }
+      ],
+      "answer": 0,
+      "explain": "{ar|فَقَدْ أَدْرَكَ} : la réponse commence par {ar|قَدْ}."
+    },
+    {
+      "id": "medine-t3.l15.practice-6#5",
+      "type": "spot",
+      "instruction": "Touche le mot qui lie la réponse.",
+      "words": ["فَمَنْ", "تَطَوَّعَ", "خَيْرًا", "فَهُوَ", "خَيْرٌ", "لَهُ"],
+      "answers": [3],
+      "fr": "Celui qui fait volontairement un bien, c'est meilleur pour lui.",
+      "explain": "Le premier {ar|فَ} est celui du verset, collé à {ar|مَنْ} ; celui de la réponse est dans {ar|فَهُوَ}, car la réponse est une phrase nominale."
+    },
+    {
+      "id": "medine-t3.l15.practice-6#6",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi la réponse de {ar|مَنْ قُتِلَ دُونَ مَالِهِ فَهُوَ شَهِيدٌ} est-elle liée par {ar|فَ} ?" },
+      "choices": [
+        { "fr": "c'est une phrase nominale ({ar|هُوَ شَهِيدٌ})" },
+        { "fr": "elle commence par {ar|لَنْ}" },
+        { "fr": "c'est un ordre" }
+      ],
+      "answer": 0,
+      "explain": "{ar|هُوَ شَهِيدٌ} : un sujet et un prédicat, sans verbe : une phrase nominale."
+    },
+    {
+      "id": "medine-t3.l15.practice-6#7",
+      "type": "sort",
+      "categories": [ { "fr": "phrase nominale" }, { "ar": "قَدْ" }, { "fr": "verbe figé" } ],
+      "cards": [
+        { "ar": "فَهُوَ خَيْرٌ لَهُ", "category": 0 },
+        { "ar": "فَهُوَ شَهِيدٌ", "category": 0 },
+        { "ar": "فَلَهُ جَائِزَةٌ", "category": 0 },
+        { "ar": "فَقَدْ أَدْرَكَ الصَّلَاةَ", "category": 1 },
+        { "ar": "فَقَدْ أَطَاعَ اللَّهَ", "category": 1 },
+        { "ar": "فَلَيْسَ مِنَّا", "category": 2 }
+      ],
+      "instruction": "Pourquoi un {ar|فَ} ?",
+      "explain": "Phrase nominale ({ar|هُوَ خَيْرٌ}, {ar|هُوَ شَهِيدٌ}, {ar|لَهُ جَائِزَةٌ}) ; {ar|قَدْ} devant le verbe ; verbe figé ({ar|لَيْسَ})."
+    },
+    {
+      "id": "medine-t3.l15.practice-6#8",
+      "type": "fill_gap",
+      "sentence": "مَنْ أَطَاعَنِي {0} أَطَاعَ اللَّهَ.",
+      "fr": "Celui qui m'obéit a certes obéi à Allah.",
+      "gaps": [ { "answers": ["فَقَدْ"] } ],
+      "options": ["فَقَدْ", "فَلَنْ", "فَهَلْ"],
+      "explain": "« A certes obéi » : {ar|فَقَدْ} devant un verbe au passé."
+    },
+    {
+      "id": "medine-t3.l15.practice-6#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Celui qui rattrape une rakʿa de la prière a rattrapé la prière.",
+      "answers": ["مَنْ أَدْرَكَ رَكْعَةً مِنَ الصَّلَاةِ فَقَدْ أَدْرَكَ الصَّلَاةَ."],
+      "explain": "{ar|مَنْ} + {ar|أَدْرَكَ رَكْعَةً مِنَ الصَّلَاةِ} (la condition) + {ar|فَقَدْ أَدْرَكَ الصَّلَاةَ} (la réponse)."
+    },
+    {
+      "id": "medine-t3.l15.practice-6#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Celui qui m'obéit a obéi à Allah.",
+      "answers": ["مَنْ أَطَاعَنِي فَقَدْ أَطَاعَ اللَّهَ."],
+      "explain": "{ar|مَنْ أَطَاعَنِي} (la condition) + {ar|فَقَدْ أَطَاعَ اللَّهَ} (la réponse, liée par {ar|فَ})."
+    }
+  ]
+}

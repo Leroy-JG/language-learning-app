@@ -1,0 +1,179 @@
+{
+  "id": "medine-t3.l15.grammar-1",
+  "type": "grammar",
+  "title": "Deux verbes au jussif",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l15.grammar-1#1",
+      "type": "tip",
+      "title": "Un seul verbe, ou deux ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au chapitre 13, tu as vu quatre mots qui mettent **un seul** verbe au jussif : {ar|لَمْ}, {ar|لَمَّا}, {ar|لَا النَّاهِيَةُ} et {ar|لَامُ الْأَمْرِ}."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur présente maintenant ceux qui en mettent **deux** à la fois : les outils de la condition. Ce sont des particules et des noms qui expriment la condition, et qui mettent au jussif le verbe de la condition **et** la réponse."
+        },
+        {
+          "type": "table",
+          "header": ["Un seul verbe au jussif", "Deux verbes au jussif"],
+          "rows": [["{ar|لَمْ}, {ar|لَمَّا}, {ar|لَا النَّاهِيَةُ}, {ar|لَامُ الْأَمْرِ}", "les outils de la condition"]]
+        }
+      ]
+    },
+    { "id": "medine-t3.l15.grammar-1#2", "type": "present", "item": "w:adat-shart" },
+    { "id": "medine-t3.l15.grammar-1#3", "type": "present", "item": "w:uslub-shart" },
+    {
+      "id": "medine-t3.l15.grammar-1#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:adat-shart",
+      "distractors": ["w:jawab-shart", "w:fil-shart"],
+      "explain": "{ar|أَدَاةُ الشَّرْطِ} : l'outil qui lance la condition. {ar|جَوَابُ الشَّرْطِ} est la réponse, et {ar|فِعْلُ الشَّرْطِ} le verbe de la condition."
+    },
+    {
+      "id": "medine-t3.l15.grammar-1#5",
+      "type": "tip",
+      "title": "Les trois piliers de la condition",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur définit la construction de la condition ({ar|أُسْلُوبُ الشَّرْطِ}) : c'est **faire dépendre qu'une chose ait lieu du fait qu'une autre ait lieu**, au moyen d'un outil."
+        },
+        {
+          "type": "table",
+          "header": ["Pilier", "Nom arabe", "Rôle"],
+          "rows": [
+            ["1", "{ar|أَدَاةُ الشَّرْطِ}", "l'outil qui lance la condition"],
+            ["2", "{ar|فِعْلُ الشَّرْطِ}", "le verbe de la condition (au jussif)"],
+            [
+              "3",
+              "{ar|جَوَابُ الشَّرْطِ}",
+              "la réponse (au jussif, sauf quand un {ar|فَ} la lie : on le verra plus loin)"
+            ]
+          ]
+        },
+        {
+          "type": "example",
+          "ar": "أَدَوَاتُ الشَّرْطِ تَجْزِمُ فِعْلَيْنِ: الْأَوَّلُ فِعْلُ الشَّرْطِ وَالثَّانِي جَوَابُ الشَّرْطِ.",
+          "fr": "Les outils de la condition mettent deux verbes au jussif : le premier est le verbe de la condition, le second la réponse."
+        }
+      ]
+    },
+    { "id": "medine-t3.l15.grammar-1#6", "type": "present", "item": "w:in-shart" },
+    {
+      "id": "medine-t3.l15.grammar-1#7",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:in-shart",
+      "distractors": ["w:lamma", "w:laysa"],
+      "explain": "{ar|إِنْ} : « si ». {ar|لَمَّا} veut dire « pas encore » et {ar|لَيْسَ} « ne… pas »."
+    },
+    {
+      "id": "medine-t3.l15.grammar-1#8",
+      "type": "tip",
+      "title": "L'analyse du professeur",
+      "blocks": [
+        { "type": "paragraph", "text": "Le professeur analyse une phrase de condition, mot par mot :" },
+        {
+          "type": "breakdown",
+          "ar": "إِنْ يَجْتَهِدْ زَيْدٌ يَنْجَحْ",
+          "fr": "Si Zayd se donne du mal, il réussira.",
+          "parts": [
+            { "ar": "إِنْ", "fr": "l'outil" },
+            { "ar": "يَجْتَهِدْ", "fr": "le verbe de la condition" },
+            { "ar": "زَيْدٌ", "fr": "celui qui fait l'action" },
+            { "ar": "يَنْجَحْ", "fr": "la réponse" }
+          ]
+        },
+        {
+          "type": "table",
+          "header": ["Mot", "Analyse du professeur", "En français"],
+          "rows": [
+            [
+              "{ar|إِنْ}",
+              "{ar|أَدَاةُ شَرْطٍ مَبْنِيٌّ عَلَى السُّكُونِ}",
+              "un outil de condition invariable : il finit toujours par un sukūn"
+            ],
+            [
+              "{ar|يَجْتَهِدْ}",
+              "{ar|فِعْلُ شَرْطٍ مُضَارِعٌ مَجْزُومٌ وَعَلَامَةُ جَزْمِهِ السُّكُونُ}",
+              "le verbe de la condition, au présent jussif ; sa marque est le sukūn"
+            ],
+            [
+              "{ar|يَنْجَحْ}",
+              "{ar|جَوَابُ شَرْطٍ مُضَارِعٌ مَجْزُومٌ وَعَلَامَةُ جَزْمِهِ السُّكُونُ}",
+              "la réponse, au présent jussif ; sa marque est le sukūn"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le sujet {ar|زَيْدٌ} se place **entre** le verbe de la condition et la réponse : le verbe vient d'abord, comme dans toute phrase verbale."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l15.grammar-1#9",
+      "type": "spot",
+      "instruction": "Touche le verbe de la condition ({ar|فِعْلُ الشَّرْطِ}).",
+      "words": ["إِنْ", "تَذْهَبْ", "إِلَى", "السُّوقِ", "أَذْهَبْ", "مَعَكَ."],
+      "answers": [1],
+      "fr": "Si tu vas au marché, j'irai avec toi.",
+      "explain": "{ar|تَذْهَبْ} suit {ar|إِنْ} : c'est le verbe de la condition. {ar|أَذْهَبْ} est la réponse."
+    },
+    {
+      "id": "medine-t3.l15.grammar-1#10",
+      "type": "spot",
+      "instruction": "Touche la réponse ({ar|جَوَابُ الشَّرْطِ}).",
+      "words": ["إِنْ", "تَجْلِسْ", "هُنَا", "أَجْلِسْ"],
+      "answers": [3],
+      "fr": "Si tu t'assieds ici, je m'assieds.",
+      "explain": "{ar|تَجْلِسْ} est le verbe de la condition ; la réponse est {ar|أَجْلِسْ}."
+    },
+    {
+      "id": "medine-t3.l15.grammar-1#11",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la marque de fin de {ar|يَجْتَهِدْ} dans {ar|إِنْ يَجْتَهِدْ زَيْدٌ يَنْجَحْ} ?" },
+      "choices": [ { "fr": "un sukūn" }, { "fr": "une damma" }, { "fr": "une fatha" } ],
+      "answer": 0,
+      "explain": "Après {ar|إِنْ}, le présent est au jussif : la marque est le sukūn, pour le verbe de la condition comme pour la réponse."
+    },
+    {
+      "id": "medine-t3.l15.grammar-1#12",
+      "type": "sort",
+      "categories": [ { "fr": "un seul verbe" }, { "fr": "deux verbes" } ],
+      "cards": [
+        { "ar": "لَمْ يَكْتُبْ زَيْدٌ", "category": 0 },
+        { "ar": "لَا تَذْهَبْ", "category": 0 },
+        { "ar": "لِيَجْلِسْ زَيْدٌ", "category": 0 },
+        { "ar": "لَمَّا يَحْضُرْ زَيْدٌ", "category": 0 },
+        { "ar": "إِنْ تَذْهَبْ أَذْهَبْ", "category": 1 },
+        { "ar": "إِنْ تَجْلِسْ أَجْلِسْ", "category": 1 },
+        { "ar": "إِنْ يَجْتَهِدْ زَيْدٌ يَنْجَحْ", "category": 1 }
+      ],
+      "instruction": "Un seul verbe au jussif, ou deux ?",
+      "explain": "{ar|لَمْ}, {ar|لَمَّا}, {ar|لَا} et {ar|لِ} mettent un seul verbe au jussif ; {ar|إِنْ} en met deux : celui de la condition et la réponse."
+    },
+    {
+      "id": "medine-t3.l15.grammar-1#13",
+      "type": "order",
+      "fr": "Si tu vas au marché, j'irai avec toi.",
+      "answers": [["إِنْ", "تَذْهَبْ", "إِلَى", "السُّوقِ", "أَذْهَبْ", "مَعَكَ"]],
+      "punctuation": ".",
+      "explain": "{ar|إِنْ} + le verbe de la condition ({ar|تَذْهَبْ إِلَى السُّوقِ}) + la réponse ({ar|أَذْهَبْ مَعَكَ})."
+    },
+    {
+      "id": "medine-t3.l15.grammar-1#14",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Si Zayd se donne du mal, il réussira.",
+      "answers": ["إِنْ يَجْتَهِدْ زَيْدٌ يَنْجَحْ."],
+      "explain": "{ar|إِنْ} + {ar|يَجْتَهِدْ زَيْدٌ} (la condition) + {ar|يَنْجَحْ} (la réponse). Les deux verbes portent le sukūn."
+    }
+  ]
+}
