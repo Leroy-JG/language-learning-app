@@ -28,11 +28,13 @@
     },
     {
       "id": "medine-t3.l16.practice-1#3",
-      "type": "typing",
-      "ask": "fr",
-      "fr": "Qui ne fait pas miséricorde ne recevra pas miséricorde.",
-      "answers": ["مَنْ لَا يَرْحَمْ لَا يُرْحَمْ."],
-      "explain": "Une condition : {ar|مَنْ} + {ar|لَا يَرْحَمْ} (le verbe de la condition, au jussif) + {ar|لَا يُرْحَمْ} (la réponse, au passif et au jussif). Chapitre 15."
+      "type": "fill_gap",
+      "sentence": "إِنَّ لِي {0} مِنَ الْوَلَدِ.",
+      "fr": "J'ai dix enfants.",
+      "gaps": [ { "answers": ["عَشَرَةً"] } ],
+      "options": ["عَشَرَةً", "ثَلَاثَةً", "أَرْبَعَةً"],
+      "context": { "dialogue": "medine-t3.l16.dialogue-2#1" },
+      "explain": "{ar|عَشَرَةً} : « dix », avec {ar|مِنَ الْوَلَدِ} (« parmi les enfants »). {ar|ثَلَاثَةً} et {ar|أَرْبَعَةً} veulent dire « trois » et « quatre »."
     },
     {
       "id": "medine-t3.l16.practice-1#4",
@@ -49,16 +51,6 @@
     },
     {
       "id": "medine-t3.l16.practice-1#5",
-      "type": "fill_gap",
-      "sentence": "إِنَّ لِي {0} مِنَ الْوَلَدِ.",
-      "fr": "J'ai dix enfants.",
-      "gaps": [ { "answers": ["عَشَرَةً"] } ],
-      "options": ["عَشَرَةً", "ثَلَاثَةً", "أَرْبَعَةً"],
-      "context": { "dialogue": "medine-t3.l16.dialogue-2#1" },
-      "explain": "{ar|عَشَرَةً} : « dix », avec {ar|مِنَ الْوَلَدِ} (« parmi les enfants »). {ar|ثَلَاثَةً} et {ar|أَرْبَعَةً} veulent dire « trois » et « quatre »."
-    },
-    {
-      "id": "medine-t3.l16.practice-1#6",
       "type": "true_false",
       "statement": { "fr": "Le Prophète a embrassé al-Ḥasan ibn ʿAlī." },
       "answer": true,
@@ -66,20 +58,28 @@
       "explain": "{ar|قَبَّلَ النَّبِيُّ الْحَسَنَ بْنَ عَلِيٍّ}."
     },
     {
-      "id": "medine-t3.l16.practice-1#7",
-      "type": "typing",
-      "ask": "fr",
-      "fr": "Je n'en ai embrassé aucun.",
-      "answers": ["مَا قَبَّلْتُ مِنْهُمْ أَحَدًا."],
-      "explain": "{ar|مَا} (négation du passé) + {ar|قَبَّلْتُ} (« j'ai embrassé ») + {ar|مِنْهُمْ} (« parmi eux ») + {ar|أَحَدًا} (« aucun »)."
-    },
-    {
-      "id": "medine-t3.l16.practice-1#8",
+      "id": "medine-t3.l16.practice-1#6",
       "type": "true_false",
       "statement": { "fr": "Al-Aqraʿ avait embrassé ses dix enfants." },
       "answer": false,
       "context": { "dialogue": "medine-t3.l16.dialogue-2#1" },
       "explain": "Au contraire : {ar|مَا قَبَّلْتُ مِنْهُمْ أَحَدًا}, « je n'en ai embrassé aucun »."
+    },
+    {
+      "id": "medine-t3.l16.practice-1#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Qui ne fait pas miséricorde ne recevra pas miséricorde.",
+      "answers": ["مَنْ لَا يَرْحَمْ لَا يُرْحَمْ."],
+      "explain": "Une condition : {ar|مَنْ} + {ar|لَا يَرْحَمْ} (le verbe de la condition, au jussif) + {ar|لَا يُرْحَمْ} (la réponse, au passif et au jussif). Chapitre 15."
+    },
+    {
+      "id": "medine-t3.l16.practice-1#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je n'en ai embrassé aucun.",
+      "answers": ["مَا قَبَّلْتُ مِنْهُمْ أَحَدًا."],
+      "explain": "{ar|مَا} (négation du passé) + {ar|قَبَّلْتُ} (« j'ai embrassé ») + {ar|مِنْهُمْ} (« parmi eux ») + {ar|أَحَدًا} (« aucun »)."
     }
   ]
 }

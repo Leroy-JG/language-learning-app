@@ -57,14 +57,17 @@ Un PDF de diapositives et de pages du livre (« Livre de Médine, Tome 3 », le�
 
 ## Explications d'oral ajoutées (certaines)
 
-- La plupart des mots arabes (pas tous) ont une racine de trois lettres, et une lettre doublée par une shadda compte pour une lettre ajoutée.
+- La plupart des mots arabes (pas tous) ont une racine de trois lettres. Dans un verbe de trois lettres comme `سَجَّلَ`, la lettre doublée par une shadda est la lettre ajoutée ; mais dans un verbe doublé (`مَدَّ`, `اِشْتَدَّ`), les deux lettres identiques sont de la racine.
 - Dans `فَعَّلَ`, la deuxième lettre est la `عَيْنُ` répétée (le professeur : `الْعَيْنُ الْمُكَرَّرَةُ`) ; la forme sert souvent à renforcer le sens ou à « faire faire » (`عَلِمَ` → `عَلَّمَ`).
 - `أَفْعَلَ` fait souvent faire l'action (`خَرَجَ` → `أَخْرَجَ`, `دَخَلَ` → `أَدْخَلَ`) ; `فَاعَلَ` dirige souvent l'action vers quelqu'un ou la fait avec quelqu'un (`كَاتَبَ`, `قَاتَلَ`).
 - Au présent des trois formes, la première lettre a une damma et la lettre avant la dernière une kasra ; la hamza de `أَفْعَلَ` tombe au présent.
-- Le participe actif et le participe passif d'un verbe augmenté ne diffèrent que par la voyelle de l'avant-dernière lettre (kasra ou fatha).
+- Pour un verbe sain, le participe actif et le participe passif d'un verbe augmenté ne diffèrent que par la voyelle de l'avant-dernière lettre (kasra ou fatha) ; si la dernière lettre est défectueuse, la finale change (`صَلَّى` : `مُصَلٍّ` et `مُصَلًّى`).
 - Le même mot peut être participe passif, nom de lieu ou nom de temps : le sens de la phrase décide (`مُخَيَّمٌ`, `مُصَلًّى`, `مُسْتَشْفًى`).
 - `مُحَمَّدٌ` est le participe passif de `حَمَّدَ` : « celui qu'on loue beaucoup ».
-- Le présent d'un verbe de trois lettres ne se devine pas : dans un dictionnaire, on donne chaque verbe avec son présent.
+- Le présent d'un verbe de trois lettres ne se devine pas toujours (seul `فَعُلَ` a toujours `يَفْعُلُ`) : dans un dictionnaire, on donne chaque verbe avec son présent.
+- Le 3ᵉ modèle `فَعَلَ يَفْعَلُ` s'emploie le plus souvent quand la 2ᵉ ou la 3ᵉ lettre de la racine est une lettre de la gorge (`ذَهَبَ`, `فَتَحَ`, `سَأَلَ`, `قَرَأَ`), avec de rares exceptions ; le 5ᵉ modèle `فَعُلَ` dit une qualité durable et ses verbes sont intransitifs.
+- La règle de l'impératif (hamza de liaison, sukūn final) vaut pour le verbe sain ; les verbes à hamza, creux et défectueux ont des impératifs particuliers (`كُلْ`, `خُذْ`, `قُلْ`, `اِرْمِ`).
+- La hamza de `أَفْعَلَ` est une hamza de coupure : elle se prononce toujours, contrairement à la hamza de liaison de `اِجْلِسْ`.
 
 ## Notions hors programme laissées de côté
 
@@ -72,4 +75,15 @@ Les formes à deux et trois lettres une à une (`تَفَعَّلَ`, `تَفَ�
 
 ## Remarques des relecteurs, traitées
 
-(à compléter après la relecture)
+Trois relecteurs indépendants (arabe, exercices, français et pédagogie), puis un relecteur sur le diff des corrections. Chaque remarque a été vérifiée avant correction.
+
+- **Arabe** : aucune erreur de voyelle, de hamza, de cas, de verbe ni de genre ; seul doute : `تَكَاتَبَ` traduit « ils ont correspondu » (la forme est au singulier) : remplacé par « s'écrire mutuellement ».
+- **Génitif après `وَزْنِ`** : `quiz#3` demandait `مَفْعَلٌ` après `عَلَى وَزْنِ` ; corrigé en `مَفْعَلٍ` (les verbes diptotes comme `فَاعَلَ` gardent leur forme).
+- **Kasra devant une hamza de liaison** : `grammar-5#5` demandait `سَجِّلْ` devant `اسْمَكَ` ; corrigé en `سَجِّلِ`.
+- **Affirmations trop générales** (corrigées) : « une shadda = lettre ajoutée » (faux pour le verbe doublé), « le participe actif et le passif ne diffèrent que par… » (vrai pour le verbe sain seulement), la règle de l'impératif (verbe sain), « le présent ne se devine pas » (pas toujours), « les lettres de la racine restent dans toute la famille du mot » (en général).
+- **Consignes ambiguës** : « la 2ᵉ lettre du présent » remplacé par « la `عَيْنُ` (la 2ᵉ lettre de la racine) au présent » dans `grammar-3` (dans `يَكْتُبُ`, la 2ᵉ lettre écrite est le `ك`, pas le `ت`).
+- **Réponses justes ajoutées** dans les `typing` et `order` : autre ordre des mots (`أَرْسَلَ زَيْدٌ إِلَى صَدِيقِهِ كِتَابًا`, `وَرِثَ زَيْدٌ مِنْ أَبِيهِ بَيْتًا`), `هَلْ عِنْدَكَ`, `هُنَاكَ مُكَيِّفٌ فِي الْغُرْفَةِ`, phrase verbale `يُدَرِّسُ الْمُدَرِّسُ`, `لِ` au lieu de `إِلَى`.
+- **Français** : « Zayd inscrit son nom » (et non « est en train d'inscrire »), `بَسْمَلَ` glosé, `حَدِيثُ عَهْدٍ بِكَذَا` = « nouveau dans… (depuis peu en contact avec…) », « allons-nous mettre en marche… ? », « tes absences se sont multipliées », « shaykh al-Islām », titre de `practice-5` : « Participe passif et lieu », `يُؤَرْسِلُ` (graphie de la hamza), explication de `تَفْعِلَةٌ` (« une kasra sur la 2ᵉ lettre, puis `يَةٌ` »).
+- **Rythme** : `practice-1` finissait par un vrai/faux : réordonnée pour finir par une production ; trois questions d'affilée dans `dialogue-2` : intercalées.
+- **Ajouts d'oral** (certains) : lettres de la gorge pour `فَعَلَ يَفْعَلُ`, `فَعُلَ` (qualité durable, sans objet), hamza de coupure de `أَفْعَلَ`, impératifs exceptionnels.
+- **Laissés tels quels** : `grammar-8#5` et `quiz#13` : le distracteur (`الْمُسْتَشْفَى`) donne une phrase arabe possible, mais la traduction française affichée désigne la seule bonne réponse (règle habituelle du livre).

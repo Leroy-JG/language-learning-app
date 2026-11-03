@@ -11,7 +11,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Le verbe de trois lettres **sans lettre ajoutée** ({ar|ثُلَاثِيٌّ مُجَرَّدٌ}) a **six modèles**. Ils dépendent de la voyelle de sa 2ᵉ lettre au **passé** puis au **présent**."
+          "text": "Le verbe de trois lettres **sans lettre ajoutée** ({ar|ثُلَاثِيٌّ مُجَرَّدٌ}) a **six modèles**. Ils dépendent de la voyelle de sa 2ᵉ lettre de racine (la {ar|عَيْنُ}) au **passé** puis au **présent**."
         },
         {
           "type": "paragraph",
@@ -49,14 +49,21 @@
         {
           "type": "note",
           "tone": "warning",
-          "text": "Le présent ne se devine pas : il s'apprend avec le verbe. Dans un dictionnaire, on donne chaque verbe avec son présent."
+          "text": "Le présent ne se devine pas toujours : il s'apprend avec le verbe (seul le verbe en {ar|فَعُلَ} a toujours {ar|يَفْعُلُ}). Dans un dictionnaire, on donne chaque verbe avec son présent."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le 3ᵉ modèle ({ar|فَعَلَ يَفْعَلُ}) s'emploie le plus souvent quand la 2ᵉ ou la 3ᵉ lettre de la racine est une lettre de la gorge ({ar|ء} {ar|ه} {ar|ع} {ar|ح} {ar|غ} {ar|خ}) : {ar|ذَهَبَ}, {ar|فَتَحَ}, {ar|سَأَلَ}, {ar|قَرَأَ}. Il y a de rares exceptions. Le 5ᵉ modèle ({ar|فَعُلَ}) dit une qualité durable ({ar|كَبُرَ}, {ar|كَثُرَ}) et ses verbes n'ont pas de complément d'objet."
         }
       ]
     },
     {
       "id": "medine-t3.l16.grammar-3#4",
       "type": "question",
-      "prompt": { "fr": "Pour le verbe {ar|كَتَبَ يَكْتُبُ}, quelle voyelle porte la 2ᵉ lettre au passé, puis au présent ?" },
+      "prompt": {
+        "fr": "Pour le verbe {ar|كَتَبَ يَكْتُبُ}, quelle voyelle porte la {ar|عَيْنُ} (la 2ᵉ lettre de la racine) au passé, puis au présent ?"
+      },
       "choices": [
         { "fr": "une fatha, puis une damma" },
         { "fr": "une damma, puis une fatha" },
@@ -77,7 +84,7 @@
         { "ar": "شَرِبَ يَشْرَبُ", "category": 2 },
         { "ar": "وَرِثَ يَرِثُ", "category": 1 }
       ],
-      "instruction": "Range chaque verbe selon la voyelle de la 2ᵉ lettre de son présent.",
+      "instruction": "Range chaque verbe selon la voyelle de la {ar|عَيْنُ} (la 2ᵉ lettre de la racine) à son présent.",
       "explain": "Damma : {ar|يَكْتُبُ}, {ar|يَخْرُجُ}. Kasra : {ar|يَجْلِسُ}, {ar|يَرِثُ}. Fatha : {ar|يَذْهَبُ}, {ar|يَشْرَبُ}."
     },
     {
@@ -87,7 +94,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "L'impératif se forme sur le présent : on enlève {ar|يَ}, on met devant une **hamza de liaison**, et la dernière lettre prend un **sukūn**. La voyelle de la hamza dépend de la 2ᵉ lettre du présent : **damma** si elle a une damma, **kasra** sinon."
+          "text": "L'impératif se forme sur le présent : on enlève {ar|يَ}, on met devant une **hamza de liaison**, et la dernière lettre prend un **sukūn**. La voyelle de la hamza dépend de la {ar|عَيْنُ} (la 2ᵉ lettre de la racine) au présent : **damma** si elle a une damma, **kasra** sinon. Cette règle vaut pour le verbe sain."
         },
         {
           "type": "table",
@@ -102,6 +109,11 @@
           "type": "note",
           "tone": "warning",
           "text": "Avec une fatha au présent, l'impératif prend quand même une kasra : {ar|اِذْهَبْ}, {ar|اِفْتَحْ}."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Quelques verbes font exception : {ar|كُلْ} (« mange ! »), {ar|خُذْ} (« prends ! »), {ar|قُلْ} (« dis ! »), {ar|اِرْمِ} (« lance ! »). Ce sont des verbes à hamza, creux ou à finale défectueuse (tome 2)."
         }
       ]
     },
@@ -113,7 +125,7 @@
       },
       "choices": [ { "fr": "une kasra" }, { "fr": "une damma" }, { "fr": "une fatha" } ],
       "answer": 0,
-      "explain": "La 2ᵉ lettre du présent {ar|يَجْلِسُ} a une kasra : l'impératif commence par une hamza de liaison à kasra, {ar|اِجْلِسْ}."
+      "explain": "La {ar|عَيْنُ} du présent {ar|يَجْلِسُ} a une kasra : l'impératif commence par une hamza de liaison à kasra, {ar|اِجْلِسْ}."
     },
     {
       "id": "medine-t3.l16.grammar-3#8",
@@ -121,11 +133,11 @@
       "prompt": { "fr": "Pourquoi l'impératif de {ar|يَذْهَبُ} est-il {ar|اِذْهَبْ} (avec une kasra au début) ?" },
       "choices": [
         { "fr": "Quand le présent a une fatha, l'impératif commence par une kasra" },
-        { "fr": "Parce que la 2ᵉ lettre du présent a une damma" },
+        { "fr": "Parce que la {ar|عَيْنُ} du présent a une damma" },
         { "fr": "Parce que le verbe est au passif" }
       ],
       "answer": 0,
-      "explain": "La damma de la hamza n'apparaît que si la 2ᵉ lettre du présent porte une damma ({ar|يَكْتُبُ} → {ar|اُكْتُبْ}). Dans les autres cas, c'est une kasra."
+      "explain": "La damma de la hamza n'apparaît que si la {ar|عَيْنُ} du présent porte une damma ({ar|يَكْتُبُ} → {ar|اُكْتُبْ}). Dans les autres cas, c'est une kasra."
     },
     {
       "id": "medine-t3.l16.grammar-3#9",
@@ -144,7 +156,7 @@
       "answers": ["يَكْتُبُ", "هُوَ يَكْتُبُ"],
       "fr": "il écrit (le présent de ce verbe)",
       "instruction": "Voici un impératif. Écris le présent du même verbe, à la 3ᵉ personne du masculin.",
-      "explain": "{ar|اُكْتُبْ} : la hamza a une damma, donc le présent a une damma sur la 2ᵉ lettre : {ar|يَكْتُبُ}."
+      "explain": "{ar|اُكْتُبْ} : la hamza a une damma, donc le présent a une damma sur la {ar|عَيْنُ} : {ar|يَكْتُبُ}."
     }
   ]
 }
