@@ -58,8 +58,8 @@ Un PDF de diapositives et de pages du livre (« Livre de Médine, Tome 3 », le�
 - Une condition se reconnaît à ses deux verbes au jussif ; une question avec les mêmes mots (`مَتَى تَذْهَبُ؟`) n'a pas de jussif.
 - `مَا الزَّائِدَةُ` : `أَيْنَ` devient `أَيْنَمَا`, même sens, avec insistance (le professeur : `لِلتَّأْكِيدِ`).
 - `إِذَا` ne met pas le verbe au jussif, `إِذْمَا` le fait.
-- Un verbe au passé après un outil de condition a le sens du futur ; son jussif ne se voit pas.
-- La réponse liée par `فَ` n'est jamais mise au jussif (« en position de jussif ») ; `سَ` et `سَوْفَ` précisent le futur ; `لَيْسَ` est le verbe figé du livre.
+- Un verbe au passé après un outil de condition a le plus souvent le sens du futur (pas toujours : `كَانَ` garde parfois le sens du passé) ; son jussif ne se voit pas.
+- L'outil de condition ne met pas au jussif la réponse liée par `فَ` (« en position de jussif » ; un sukūn peut venir d'ailleurs, comme celui de `فَلْيَحْضُرْ`, dû au lām de l'ordre) ; `سَ` et `سَوْفَ` précisent le futur ; `لَيْسَ` est le verbe figé du livre.
 - Un `لَا` qui nie ne bloque pas le jussif (`مَنْ لَا يَرْحَمْ لَا يُرْحَمْ`).
 - Devant l'alif de liaison, le sukūn d'un jussif devient une kasra : `يَتُبِ اللَّهُ`, `نَدْخُلِ الْجَنَّةَ`, `إِنِ اعْتَذَرَ`.
 
@@ -69,4 +69,9 @@ Un PDF de diapositives et de pages du livre (« Livre de Médine, Tome 3 », le�
 
 ## Remarques des relecteurs, traitées
 
-(à compléter après la relecture)
+Trois relecteurs indépendants (arabe, exercices, français et pédagogie). Aucune erreur de voyelle, de cas, de jussif ni de genre n'a été trouvée par le relecteur de l'arabe ; chaque remarque a été vérifiée avant correction.
+
+- **Réponses justes manquantes** (le plus fréquent) : ajoutées dans les `typing` et `order` (`بَعْدَ ذٰلِكَ`, `إِنْ لَمْ أَكْتُبْ`, `لَسْتَ مَلُومًا`, la réponse sans `فَ` initial, `فَلَنْ أَذْهَبَ`, les variantes au passé du quiz, `كَمْ دَوَاءً تَأْخُذُ؟`, `نُعْمَانُ` sans article…). Les exercices « Si… » au présent portent une note : « Garde les verbes au présent, comme dans le livre ».
+- **Énoncés français corrigés** : `practice-5` (un ordre avec « Le surveillant a dit » qu'aucun mot arabe ne rend ; la phrase des mille riyals, avec « (l'argent perdu) »), « bientôt » remplacé par « par la suite » pour `سَوْفَ`, « motif valable » pour `عُذْرٌ`, « de bonnes œuvres », `الْمَكْتَبَةُ` = « librairie » partout.
+- **Explications précisées** : le passé après un outil de condition « le plus souvent » futur (exception de `كَانَ`) ; « l'outil de condition ne met pas la réponse liée par `فَ` au jussif » (le sukūn de `فَلْيَحْضُرْ` vient du lām) ; « une question : le mot interrogatif ne met pas le verbe au jussif » ; `مَنْ` + damma + un seul verbe = relatif ; `حَتَّى` = « jusqu'à ce que, pour que » ; `صَدَّقَ` de la même famille que `صَدَقَةٌ` ; `إِذَا` : « en prose ».
+- **Doutes laissés tels quels** : `يُدْرِكْكُمُ` est écrit avec deux kāf pleins (graphie du livre ; le mushaf de Ḥafṣ assimile) ; `يُطْوَ قَيْدُهُ` = « voit son inscription annulée » (sens du chapitre 12) ; `صَحِيحًا` de `فَمَا أَرَاهُ صَحِيحًا` (« en bonne santé » : le livre ne donne pas le contexte).
