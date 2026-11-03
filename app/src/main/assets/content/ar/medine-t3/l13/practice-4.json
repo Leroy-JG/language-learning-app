@@ -1,0 +1,151 @@
+{
+  "id": "medine-t3.l13.practice-4",
+  "type": "grammar",
+  "title": "Interdire à « il »",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t3.l13.practice-4#1",
+      "type": "tip",
+      "title": "Exercice 8 : vocaliser le verbe après {ar|لَا}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne des phrases avec le {ar|لَا} de l'interdiction suivi d'un verbe à la troisième personne : il faut vocaliser le verbe. Voici les réponses :"
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "Le sens"],
+          "rows": [
+            [
+              "(1) {ar|لَا يَدْخُلْ أَحَدُكُمُ الْفَصْلَ فِي أَثْنَاءِ الدَّرْسِ.}",
+              "Qu'aucun de vous n'entre dans la classe pendant le cours."
+            ],
+            ["(2) {ar|لَا يَضْرِبْ بَعْضُكُمْ بَعْضًا.}", "Que certains d'entre vous ne frappent pas les autres."],
+            [
+              "(3) {ar|لَا تَدْخُلِ الْجَامِعَةَ سَيَّارَةُ الْأُجْرَةِ.}",
+              "Que le taxi n'entre pas dans l'université."
+            ],
+            [
+              "(4) {ar|لَا يَكْتُبْ أَحَدٌ عَلَى السَّبُّورَةِ بِغَيْرِ إِذْنِ الْمُدَرِّسِ.}",
+              "Que personne n'écrive au tableau sans la permission du professeur."
+            ],
+            [
+              "(5) {ar|لَا يَكْتُبِ الطُّلَّابُ الْأَجْوِبَةَ بِالْحِبْرِ الْأَحْمَرِ.}",
+              "Que les étudiants n'écrivent pas les réponses à l'encre rouge."
+            ],
+            [
+              "(7) {ar|لَا يَأْخُذْ أَحَدٌ الْمَجَلَّاتِ خَارِجَ الْمَكْتَبَةِ.}",
+              "Que personne ne prenne les revues hors de la bibliothèque."
+            ],
+            ["(8) {ar|لَا يَسْخَرْ أَحَدٌ مِنْ أَحَدٍ.}", "Que personne ne se moque de quelqu'un d'autre."],
+            ["(10) {ar|لَا يَنْسَ أَحَدٌ جَوَازَ سَفَرِهِ.}", "Que personne n'oublie son passeport."],
+            [
+              "(11) {ar|لَا يَقُلْ لِي أَحَدٌ فِي الْمُسْتَقْبَلِ}: {ar|إِنِّي نَسِيتُ الْكِتَابَ أَوِ الدَّفْتَرَ.}",
+              "Que personne ne me dise à l'avenir : « J'ai oublié le livre ou le cahier. »"
+            ]
+          ]
+        },
+        { "type": "note", "text": "Le livre contient aussi les phrases (6) et (9), qu'on ne reprend pas ici." }
+      ]
+    },
+    {
+      "id": "medine-t3.l13.practice-4#2",
+      "type": "question",
+      "prompt": { "fr": "Quelle voyelle finale porte {ar|يَدْخُلْ} dans {ar|لَا يَدْخُلْ أَحَدُكُمُ الْفَصْلَ} ?" },
+      "choices": [ { "fr": "un sukūn" }, { "fr": "une damma" }, { "fr": "une fatha" } ],
+      "answer": 0,
+      "explain": "Après le {ar|لَا} de l'interdiction, le verbe est au jussif : un sukūn."
+    },
+    {
+      "id": "medine-t3.l13.practice-4#3",
+      "type": "question",
+      "prompt": {
+        "fr": "Pourquoi {ar|يَكْتُبِ} a-t-il une kasra dans {ar|لَا يَكْتُبِ الطُّلَّابُ الْأَجْوِبَةَ بِالْحِبْرِ الْأَحْمَرِ} ?"
+      },
+      "choices": [
+        { "fr": "parce que le sukūn devient une kasra devant {ar|الْ}" },
+        { "fr": "parce que le verbe est au génitif" },
+        { "fr": "parce que {ar|لَا} est la négation" }
+      ],
+      "answer": 0,
+      "explain": "Devant l'article, on évite deux sukūn de suite. Un verbe n'est jamais au génitif, et ici {ar|لَا} interdit."
+    },
+    {
+      "id": "medine-t3.l13.practice-4#4",
+      "type": "fill_gap",
+      "sentence": "لَا {0} لِي أَحَدٌ فِي الْمُسْتَقْبَلِ.",
+      "fr": "Que personne ne me dise à l'avenir…",
+      "gaps": [ { "answers": ["يَقُلْ"] } ],
+      "options": ["يَقُلْ", "يَقُولُ"],
+      "explain": "Au jussif, la lettre faible de {ar|يَقُولُ} tombe : {ar|لَا يَقُلْ}."
+    },
+    {
+      "id": "medine-t3.l13.practice-4#5",
+      "type": "fill_gap",
+      "sentence": "لَا {0} أَحَدٌ جَوَازَ سَفَرِهِ.",
+      "fr": "Que personne n'oublie son passeport.",
+      "gaps": [ { "answers": ["يَنْسَ"] } ],
+      "options": ["يَنْسَ", "يَنْسَى"],
+      "explain": "{ar|يَنْسَى} perd son {ar|ى} final au jussif : {ar|لَا يَنْسَ}."
+    },
+    {
+      "id": "medine-t3.l13.practice-4#6",
+      "type": "true_false",
+      "statement": { "fr": "{ar|لَا يَدْخُلْ أَحَدُكُمُ الْفَصْلَ} est une interdiction, car le verbe est au jussif." },
+      "answer": true,
+      "explain": "Oui : {ar|لَا} qui interdit + un verbe au jussif. Avec une damma, ce serait une négation."
+    },
+    {
+      "id": "medine-t3.l13.practice-4#7",
+      "type": "tip",
+      "title": "Un hadith",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre cite un hadith où le verbe est précédé de {ar|لَا} de l'interdiction :"
+        },
+        {
+          "type": "example",
+          "ar": "لَا تُسَافِرِ الْمَرْأَةُ ثَلَاثَةَ أَيَّامٍ إِلَّا مَعَ ذِي مَحْرَمٍ.",
+          "fr": "Que la femme ne voyage pas trois jours, sauf avec un mahram."
+        },
+        {
+          "type": "note",
+          "text": "Rapporté par al-Bukhārī d'après Ibn ʿUmar (qu'Allah les agrée, lui et son père) : le Prophète (que la prière et la paix d'Allah soient sur lui) a dit cela. Un {ar|مَحْرَمٌ} est un proche parent avec qui le mariage est interdit."
+        },
+        {
+          "type": "note",
+          "text": "Le sukūn de {ar|تُسَافِرْ} est devenu une kasra devant {ar|الْمَرْأَةُ}, qui commence par {ar|الْ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l13.practice-4#8",
+      "type": "question",
+      "prompt": { "fr": "Quelle voyelle finale porte {ar|تُسَافِرِ} dans ce hadith, et pourquoi ?" },
+      "choices": [
+        { "fr": "une kasra, devant l'article {ar|الْ}" },
+        { "fr": "une damma, car c'est un nominatif" },
+        { "fr": "un sukūn, car le verbe est au jussif" }
+      ],
+      "answer": 0,
+      "explain": "Le verbe est au jussif (sukūn), mais devant {ar|الْمَرْأَةُ}, le sukūn devient une kasra."
+    },
+    {
+      "id": "medine-t3.l13.practice-4#9",
+      "type": "order",
+      "fr": "Que personne n'écrive au tableau sans la permission du professeur.",
+      "answers": [["لَا", "يَكْتُبْ", "أَحَدٌ", "عَلَى", "السَّبُّورَةِ", "بِغَيْرِ", "إِذْنِ", "الْمُدَرِّسِ"]],
+      "punctuation": "."
+    },
+    {
+      "id": "medine-t3.l13.practice-4#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Que personne n'oublie son passeport.",
+      "answers": ["لَا يَنْسَ أَحَدٌ جَوَازَ سَفَرِهِ."],
+      "explain": "{ar|لَا} + {ar|يَنْسَ} (jussif) + {ar|أَحَدٌ} + {ar|جَوَازَ سَفَرِهِ}."
+    }
+  ]
+}

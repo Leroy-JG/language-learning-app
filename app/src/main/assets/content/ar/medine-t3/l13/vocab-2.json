@@ -1,0 +1,120 @@
+{
+  "id": "medine-t3.l13.vocab-2",
+  "type": "vocabulary",
+  "title": "Chercher refuge, dire bismillāh",
+  "icon": "books",
+  "screens": [
+    { "id": "medine-t3.l13.vocab-2#1", "type": "present", "item": "w:istaadha" },
+    { "id": "medine-t3.l13.vocab-2#2", "type": "present", "item": "w:basmala" },
+    {
+      "id": "medine-t3.l13.vocab-2#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:basmala",
+      "distractors": ["w:istaadha", "w:qala"],
+      "explain": "{ar|بَسْمَلَ} : il a dit « bismillāh ». {ar|اِسْتَعَاذَ} veut dire « il a cherché refuge » et {ar|قَالَ} « il a dit »."
+    },
+    { "id": "medine-t3.l13.vocab-2#4", "type": "present", "item": "w:sakkana" },
+    { "id": "medine-t3.l13.vocab-2#5", "type": "present", "item": "w:sakhira" },
+    {
+      "id": "medine-t3.l13.vocab-2#6",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:sakhira",
+      "distractors": ["w:sakkana", "w:basmala"],
+      "explain": "{ar|سَخِرَ} : il s'est moqué. {ar|سَكَّنَ} veut dire « il a mis un sukūn » et {ar|بَسْمَلَ} « il a dit bismillāh »."
+    },
+    { "id": "medine-t3.l13.vocab-2#7", "type": "present", "item": "w:istajaba" },
+    { "id": "medine-t3.l13.vocab-2#8", "type": "present", "item": "w:faragh" },
+    {
+      "id": "medine-t3.l13.vocab-2#9",
+      "type": "tip",
+      "title": "Quatre formes de chaque verbe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne, comme d'habitude, le passé, le présent, l'impératif et le nom d'action."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action", "Sens"],
+          "rows": [
+            [
+              "{ar|اِسْتَعَاذَ}",
+              "{ar|يَسْتَعِيذُ}",
+              "{ar|اِسْتَعِذْ}",
+              "{ar|اِسْتِعَاذَةٌ}",
+              "chercher refuge : {ar|أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ}"
+            ],
+            [
+              "{ar|بَسْمَلَ}",
+              "{ar|يُبَسْمِلُ}",
+              "{ar|بَسْمِلْ}",
+              "{ar|بَسْمَلَةٌ}",
+              "dire {ar|بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيمِ}"
+            ],
+            [
+              "{ar|سَكَّنَ}",
+              "{ar|يُسَكِّنُ}",
+              "{ar|سَكِّنْ}",
+              "{ar|تَسْكِينٌ}",
+              "mettre un sukūn à une lettre ou à un mot"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Avant de lire le Coran, on dit d'abord {ar|الِاسْتِعَاذَةُ} puis {ar|الْبَسْمَلَةُ}. Les deux noms d'action sont féminins ; le livre écrit : {ar|بَعْدَ الِاسْتِعَاذَةِ وَالْبَسْمَلَةِ} (« après avoir cherché refuge et dit bismillāh »)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l13.vocab-2#10",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:istaadha", "w:basmala", "w:sakkana", "w:sakhira", "w:istajaba"]
+    },
+    {
+      "id": "medine-t3.l13.vocab-2#11",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدٌ ثُمَّ أَكَلَ.",
+      "fr": "Zayd a dit « bismillāh », puis il a mangé.",
+      "gaps": [ { "answers": ["بَسْمَلَ"] } ],
+      "options": ["بَسْمَلَ", "اِسْتَعَاذَ", "سَخِرَ"],
+      "explain": "« Il a dit bismillāh » : {ar|بَسْمَلَ}. {ar|اِسْتَعَاذَ} est « il a cherché refuge » et {ar|سَخِرَ} « il s'est moqué »."
+    },
+    {
+      "id": "medine-t3.l13.vocab-2#12",
+      "type": "order",
+      "fr": "L'étudiant a mis un sukūn à la fin du mot.",
+      "answers": [["سَكَّنَ", "الطَّالِبُ", "آخِرَ", "الْكَلِمَةِ"], ["الطَّالِبُ", "سَكَّنَ", "آخِرَ", "الْكَلِمَةِ"]],
+      "punctuation": "."
+    },
+    {
+      "id": "medine-t3.l13.vocab-2#13",
+      "type": "fill_gap",
+      "sentence": "{0} اللَّهُ لَهُ.",
+      "fr": "Allah a exaucé sa demande.",
+      "gaps": [ { "answers": ["اِسْتَجَابَ"] } ],
+      "options": ["اِسْتَجَابَ", "سَخِرَ", "سَكَّنَ"],
+      "explain": "{ar|اِسْتَجَابَ اللَّهُ لَهُ} : « Allah a exaucé sa demande »."
+    },
+    {
+      "id": "medine-t3.l13.vocab-2#14",
+      "type": "fill_gap",
+      "sentence": "ضَعْهُ فِي {0}.",
+      "fr": "Mets-le dans l'espace vide.",
+      "gaps": [ { "answers": ["الْفَرَاغِ"] } ],
+      "options": ["الْفَرَاغِ", "الْوَفْدِ", "الْحِبْرِ"],
+      "explain": "{ar|الْفَرَاغُ} : le vide, l'espace libre. {ar|فِي} met le mot au génitif : {ar|فِي الْفَرَاغِ}."
+    },
+    {
+      "id": "medine-t3.l13.vocab-2#15",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ses camarades se sont moqués de lui.",
+      "answers": ["سَخِرَ مِنْهُ زُمَلَاؤُهُ.", "سَخِرَ زُمَلَاؤُهُ مِنْهُ.", "زُمَلَاؤُهُ سَخِرُوا مِنْهُ."],
+      "explain": "{ar|سَخِرَ مِنْ} : se moquer de. Le sujet {ar|زُمَلَاؤُهُ} est au nominatif."
+    }
+  ]
+}

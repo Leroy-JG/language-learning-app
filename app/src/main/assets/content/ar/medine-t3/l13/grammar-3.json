@@ -1,0 +1,131 @@
+{
+  "id": "medine-t3.l13.grammar-3",
+  "type": "grammar",
+  "title": "Toi, lui ou nous ?",
+  "icon": "road",
+  "screens": [
+    {
+      "id": "medine-t3.l13.grammar-3#1",
+      "type": "tip",
+      "title": "À qui donne-t-on l'ordre ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur dit qu'on emploie {ar|لَامُ الْأَمْرِ} avec la troisième personne ({ar|الْغَائِبُ}) et avec la première ({ar|الْمُتَكَلِّمُ}), et seulement rarement avec la deuxième ({ar|الْمُخَاطَبُ}). Pour dire un ordre à « toi », l'arabe a déjà l'impératif."
+        },
+        {
+          "type": "table",
+          "header": ["À qui", "Comment", "Exemple"],
+          "rows": [
+            ["« toi » ({ar|أَنْتَ})", "l'impératif", "{ar|اُكْتُبْ} : écris !"],
+            ["« lui »", "{ar|لِ} + le présent", "{ar|لِيَكْتُبْ} : qu'il écrive !"],
+            ["« elle »", "{ar|لِ} + le présent", "{ar|لِتَكْتُبْ} : qu'elle écrive !"],
+            ["« eux »", "{ar|لِ} + le présent", "{ar|لِيَكْتُبُوا} : qu'ils écrivent !"],
+            ["« nous » ({ar|نَحْنُ})", "{ar|لِ} + le présent", "{ar|لِنَكْتُبْ} : écrivons !"]
+          ]
+        },
+        {
+          "type": "example",
+          "ar": "لِيَجْلِسْ كُلُّ طَالِبٍ فِي مَكَانِهِ.",
+          "fr": "Que chaque étudiant s'asseye à sa place."
+        },
+        { "type": "example", "ar": "لِنَجْلِسْ مَعًا.", "fr": "Asseyons-nous ensemble." },
+        {
+          "type": "note",
+          "text": "Le verbe s'accorde avec celui dont on parle : {ar|يَكْتُبُ}, {ar|تَكْتُبُ}, {ar|يَكْتُبُونَ}, {ar|نَكْتُبُ}… avec le jussif ({ar|لِيَكْتُبُوا} : le {ar|ن} tombe)."
+        },
+        {
+          "type": "note",
+          "text": "Avec « nous », celui qui parle s'inclut dans l'ordre : {ar|لِنَجْلِسْ} se traduit « asseyons-nous ! »."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l13.grammar-3#2",
+      "type": "sort",
+      "categories": [ { "fr": "l'impératif" }, { "fr": "le lām de l'ordre" } ],
+      "cards": [
+        { "ar": "اُكْتُبْ", "category": 0 },
+        { "ar": "لِيَكْتُبْ", "category": 1 },
+        { "ar": "اِجْلِسْ", "category": 0 },
+        { "ar": "لِنَجْلِسْ", "category": 1 },
+        { "ar": "اُدْخُلْ", "category": 0 },
+        { "ar": "لِيَدْخُلْ", "category": 1 }
+      ],
+      "instruction": "Cet ordre vient-il de l'impératif ou du lām de l'ordre ?",
+      "explain": "L'impératif ({ar|اُكْتُبْ}, {ar|اِجْلِسْ}, {ar|اُدْخُلْ}) parle à « toi ». Le {ar|لِ} de l'ordre ({ar|لِيَكْتُبْ}, {ar|لِنَجْلِسْ}, {ar|لِيَدْخُلْ}) s'emploie pour « lui » et pour « nous »."
+    },
+    {
+      "id": "medine-t3.l13.grammar-3#3",
+      "type": "tip",
+      "title": "L'interdiction : « toi » ou « lui »",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le {ar|لَا} de l'interdiction, que tu connais, s'emploie avec « toi » **et** avec « lui » : le professeur le rappelle."
+        },
+        {
+          "type": "table",
+          "header": ["À qui", "Ordre", "Interdiction"],
+          "rows": [
+            ["« toi »", "{ar|اُكْتُبْ} : écris !", "{ar|لَا تَكْتُبْ} : n'écris pas !"],
+            ["« lui »", "{ar|لِيَكْتُبْ} : qu'il écrive !", "{ar|لَا يَكْتُبْ} : qu'il n'écrive pas !"]
+          ]
+        },
+        {
+          "type": "example",
+          "ar": "لَا يَخْرُجْ أَحَدُهُمْ مِنَ الْفَصْلِ.",
+          "fr": "Qu'aucun d'eux ne sorte de la classe."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Fais attention à la voyelle : {ar|لَا يَكْتُبْ} (sukūn) interdit ; {ar|لَا يَكْتُبُ} (damma) nie : « il n'écrit pas »."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l13.grammar-3#4",
+      "type": "question",
+      "prompt": { "fr": "À qui s'adresse l'ordre {ar|لِنَجْلِسْ مَعًا} ?" },
+      "choices": [
+        { "fr": "à « nous » : celui qui parle s'inclut" },
+        { "fr": "à « toi » : un seul homme" },
+        { "fr": "à « vous » : plusieurs hommes" }
+      ],
+      "answer": 0,
+      "explain": "{ar|لِنَجْلِسْ} est à la première personne du pluriel : « asseyons-nous ». Pour « toi », ce serait {ar|اِجْلِسْ}."
+    },
+    {
+      "id": "medine-t3.l13.grammar-3#5",
+      "type": "fill_gap",
+      "sentence": "يَا زَيْدُ، {0} إِلَى الْمَدْرَسَةِ.",
+      "fr": "Zayd, va à l'école !",
+      "gaps": [ { "answers": ["اِذْهَبْ"] } ],
+      "options": ["اِذْهَبْ", "لِيَذْهَبْ", "يَذْهَبُ"],
+      "explain": "On parle à Zayd (« toi ») : l'impératif {ar|اِذْهَبْ}. {ar|لِيَذْهَبْ} parle de quelqu'un d'absent."
+    },
+    {
+      "id": "medine-t3.l13.grammar-3#6",
+      "type": "order",
+      "fr": "Asseyons-nous ensemble.",
+      "answers": [["لِنَجْلِسْ", "مَعًا"]],
+      "punctuation": "."
+    },
+    {
+      "id": "medine-t3.l13.grammar-3#7",
+      "type": "true_false",
+      "statement": { "fr": "{ar|لَا يَكْتُبْ}, avec un sukūn, est une interdiction." },
+      "answer": true,
+      "explain": "Oui : le {ar|لَا} de l'interdiction met le verbe au jussif. Avec une damma ({ar|لَا يَكْتُبُ}), c'est une négation."
+    },
+    {
+      "id": "medine-t3.l13.grammar-3#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Que chaque étudiant s'asseye à sa place.",
+      "answers": ["لِيَجْلِسْ كُلُّ طَالِبٍ فِي مَكَانِهِ."],
+      "explain": "{ar|لِيَجْلِسْ} (jussif) + le sujet {ar|كُلُّ طَالِبٍ} + {ar|فِي مَكَانِهِ}."
+    }
+  ]
+}

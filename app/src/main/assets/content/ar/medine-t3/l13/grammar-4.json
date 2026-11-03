@@ -1,0 +1,122 @@
+{
+  "id": "medine-t3.l13.grammar-4",
+  "type": "grammar",
+  "title": "Kasra ou sukūn ?",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t3.l13.grammar-4#1",
+      "type": "tip",
+      "title": "Une kasra, sauf après trois particules",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le {ar|لِ} de l'ordre porte une kasra : {ar|لِيَكْتُبْ}. Mais quand il est précédé de {ar|وَ}, de {ar|فَ} ou de {ar|ثُمَّ} (la particule de liaison, {ar|الْعَاطِفَةُ}), il porte en général un sukūn : c'est la règle du professeur."
+        },
+        {
+          "type": "table",
+          "header": ["Précédé de", "Le lām porte", "Exemple"],
+          "rows": [
+            ["rien", "une kasra", "{ar|لِيَكْتُبْ}"],
+            ["{ar|وَ}", "un sukūn", "{ar|وَلْيَكْتُبْ}"],
+            ["{ar|فَ}", "un sukūn", "{ar|فَلْيَكْتُبْ}"],
+            ["{ar|ثُمَّ}", "un sukūn", "{ar|ثُمَّ لْيَكْتُبْ}"]
+          ]
+        },
+        {
+          "type": "breakdown",
+          "ar": "وَلْيَكْتُبْ",
+          "fr": "et qu'il écrive",
+          "parts": [
+            { "ar": "وَ", "fr": "et" },
+            { "ar": "لْ", "fr": "le lām de l'ordre, avec un sukūn" },
+            { "ar": "يَكْتُبْ", "fr": "il écrit (au jussif)" }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Le professeur retient le sukūn après ces trois mots ; l'usage connaît d'autres lectures, mais ce chapitre suit sa règle."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l13.grammar-4#2",
+      "type": "sort",
+      "categories": [ { "fr": "une kasra" }, { "fr": "un sukūn" } ],
+      "cards": [
+        { "ar": "لِيَكْتُبْ", "category": 0 },
+        { "ar": "وَلْيَكْتُبْ", "category": 1 },
+        { "ar": "لِنَذْهَبْ", "category": 0 },
+        { "ar": "فَلْنَذْهَبْ", "category": 1 },
+        { "ar": "لِيَدْخُلْ", "category": 0 },
+        { "ar": "وَلْيَدْخُلْ", "category": 1 }
+      ],
+      "instruction": "Le lām de l'ordre porte-t-il une kasra ou un sukūn ?",
+      "explain": "Seul, le lām de l'ordre a une kasra. Après {ar|وَ} ou {ar|فَ}, il porte un sukūn."
+    },
+    {
+      "id": "medine-t3.l13.grammar-4#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle voyelle porte le lām de {ar|فَلْيَدْخُلْ} ?" },
+      "choices": [ { "fr": "un sukūn" }, { "fr": "une kasra" }, { "fr": "une fatha" } ],
+      "answer": 0,
+      "explain": "Après {ar|فَ}, le lām de l'ordre porte un sukūn : {ar|فَلْيَدْخُلْ}."
+    },
+    {
+      "id": "medine-t3.l13.grammar-4#4",
+      "type": "tip",
+      "title": "Devant l'article : le sukūn devient une kasra",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Rappel du chapitre 14 du tome 2 : devant {ar|الْ}, on évite deux sukūn de suite. Le sukūn du verbe devient donc une kasra."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "لِيَذْهَبْ زَيْدٌ", "fr": "Que Zayd aille." },
+              "to": { "ar": "لِيَذْهَبِ الطَّالِبُ", "fr": "Que l'étudiant aille." },
+              "label": "devant {ar|الْ} : sukūn → kasra"
+            },
+            {
+              "from": { "ar": "لِنَقْرَأْ مَعًا", "fr": "Lisons ensemble." },
+              "to": { "ar": "لِنَقْرَأِ الدَّرْسَ", "fr": "Lisons la leçon." },
+              "label": "devant {ar|الْ} : sukūn → kasra"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l13.grammar-4#5",
+      "type": "question",
+      "prompt": { "fr": "Que devient le sukūn de {ar|لِيَدْخُلْ} dans {ar|لِيَدْخُلِ الطُّلَّابُ} ?" },
+      "choices": [ { "fr": "une kasra, devant l'article" }, { "fr": "une fatha" }, { "fr": "il reste un sukūn" } ],
+      "answer": 0,
+      "explain": "Devant {ar|الْ}, le sukūn du jussif devient une kasra : {ar|لِيَدْخُلِ الطُّلَّابُ}."
+    },
+    {
+      "id": "medine-t3.l13.grammar-4#6",
+      "type": "true_false",
+      "statement": { "fr": "Selon le professeur, le lām de l'ordre garde sa kasra après {ar|وَ}." },
+      "answer": false,
+      "explain": "Non : le professeur donne le sukūn ({ar|وَلْيَكْتُبْ}), comme après {ar|فَ}."
+    },
+    {
+      "id": "medine-t3.l13.grammar-4#7",
+      "type": "order",
+      "fr": "Et que Zayd s'asseye avec nous.",
+      "answers": [["وَلْيَجْلِسْ", "زَيْدٌ", "مَعَنَا"], ["وَلْيَجْلِسْ", "مَعَنَا", "زَيْدٌ"]],
+      "punctuation": "."
+    },
+    {
+      "id": "medine-t3.l13.grammar-4#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Que Zayd entre donc.",
+      "answers": ["فَلْيَدْخُلْ زَيْدٌ."],
+      "explain": "{ar|فَ} + {ar|لْيَدْخُلْ} (lām avec sukūn) + {ar|زَيْدٌ}."
+    }
+  ]
+}

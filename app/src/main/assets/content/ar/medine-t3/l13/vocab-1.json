@@ -1,0 +1,64 @@
+{
+  "id": "medine-t3.l13.vocab-1",
+  "type": "vocabulary",
+  "title": "À l'institut",
+  "icon": "school",
+  "screens": [
+    { "id": "medine-t3.l13.vocab-1#1", "type": "present", "item": "w:tatim" },
+    { "id": "medine-t3.l13.vocab-1#2", "type": "present", "item": "w:wafd" },
+    {
+      "id": "medine-t3.l13.vocab-1#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:tatim",
+      "distractors": ["w:wafd", "w:jamia"],
+      "explain": "{ar|تَطْعِيمٌ} : un vaccin, une vaccination. {ar|وَفْدٌ} est une délégation et {ar|جَامِعَةٌ} une université."
+    },
+    { "id": "medine-t3.l13.vocab-1#4", "type": "present", "item": "w:muqabala" },
+    { "id": "medine-t3.l13.vocab-1#5", "type": "present", "item": "w:idhn" },
+    {
+      "id": "medine-t3.l13.vocab-1#6",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:idhn",
+      "distractors": ["w:muqabala", "w:tatim"],
+      "explain": "{ar|إِذْنٌ} : une permission. {ar|مُقَابَلَةٌ} est une rencontre et {ar|تَطْعِيمٌ} un vaccin."
+    },
+    { "id": "medine-t3.l13.vocab-1#7", "type": "present", "item": "w:hibr" },
+    { "id": "medine-t3.l13.vocab-1#8", "type": "present", "item": "w:sakan" },
+    {
+      "id": "medine-t3.l13.vocab-1#9",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:wafd", "w:tatim", "w:idhn", "w:hibr", "w:sakan"]
+    },
+    {
+      "id": "medine-t3.l13.vocab-1#10",
+      "type": "fill_gap",
+      "sentence": "جَاءَ {0} مِنْ نَيْجِيرِيَا.",
+      "fr": "Une délégation du Nigeria est venue.",
+      "gaps": [ { "answers": ["وَفْدٌ"] } ],
+      "options": ["وَفْدٌ", "تَطْعِيمٌ", "حِبْرٌ"],
+      "explain": "« Une délégation » : {ar|وَفْدٌ}. {ar|تَطْعِيمٌ} est un vaccin et {ar|حِبْرٌ} de l'encre."
+    },
+    {
+      "id": "medine-t3.l13.vocab-1#11",
+      "type": "order",
+      "fr": "L'étudiant a écrit à l'encre bleue.",
+      "answers": [
+        ["كَتَبَ", "الطَّالِبُ", "بِالْحِبْرِ", "الْأَزْرَقِ"],
+        ["الطَّالِبُ", "كَتَبَ", "بِالْحِبْرِ", "الْأَزْرَقِ"]
+      ],
+      "punctuation": "."
+    },
+    { "id": "medine-t3.l13.vocab-1#12", "type": "build", "item": "w:wafd", "extra": ["ق"] },
+    {
+      "id": "medine-t3.l13.vocab-1#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'habite dans la résidence des étudiants.",
+      "answers": ["أَسْكُنُ فِي سَكَنِ الطُّلَّابِ.", "أَنَا أَسْكُنُ فِي سَكَنِ الطُّلَّابِ."],
+      "explain": "{ar|أَسْكُنُ} (j'habite) + {ar|فِي سَكَنِ الطُّلَّابِ} : {ar|سَكَنٌ} est annexé à {ar|الطُّلَّابِ}, au génitif."
+    }
+  ]
+}

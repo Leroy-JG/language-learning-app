@@ -1,0 +1,125 @@
+{
+  "id": "medine-t3.l13.practice-2",
+  "type": "grammar",
+  "title": "Trouver le lām",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l13.practice-2#1",
+      "type": "tip",
+      "title": "Exercice 5 : sept phrases à vocaliser",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne sept phrases sans voyelles : on y trouve le lām de l'ordre et on le vocalise. Voici les phrases vocalisées :"
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "Le sens"],
+          "rows": [
+            [
+              "(1) {ar|لِيَذْهَبِ الطُّلَّابُ الْجُدُدُ إِلَى الْمُدِيرِ، وَلْيَرْجِعُوا بَعْدَ مُقَابَلَتِهِ.}",
+              "Que les nouveaux étudiants aillent chez le directeur et qu'ils reviennent après l'avoir rencontré."
+            ],
+            [
+              "(2) {ar|لِيَكْتُبِ الطُّلَّابُ الْأَجْوِبَةَ بِالْحِبْرِ الْأَزْرَقِ أَوِ الْأَسْوَدِ.}",
+              "Que les étudiants écrivent les réponses à l'encre bleue ou noire."
+            ],
+            [
+              "(3) {ar|لِنَذْهَبْ إِلَى الْمَكْتَبَةِ وَلْنَقْرَأِ الصُّحُفَ وَالْمَجَلَّاتِ.}",
+              "Allons à la bibliothèque et lisons les journaux et les revues."
+            ],
+            [
+              "(4) {ar|لِيَقْرَأْ كُلُّ طَالِبٍ هٰذَا الدَّرْسَ وَلْيَكْتُبْهُ.}",
+              "Que chaque étudiant lise cette leçon et qu'il l'écrive."
+            ],
+            [
+              "(5) {ar|لِيُسَاعِدِ الطُّلَّابُ الْقُدَامَى الطُّلَّابَ الْجُدُدَ.}",
+              "Que les anciens étudiants aident les nouveaux étudiants."
+            ],
+            ["(6) {ar|لِيَبْقَ كُلُّ وَاحِدٍ فِي مَكَانِهِ.}", "Que chacun reste à sa place."],
+            [
+              "(7) {ar|لِنَجْلِسِ الْآنَ فِي الْحَدِيقَةِ، ثُمَّ لْنَذْهَبْ إِلَى الْمَسْجِدِ.}",
+              "Asseyons-nous maintenant dans le jardin, puis allons à la mosquée."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "{ar|الصُّحُفُ} est le pluriel de {ar|صَحِيفَةٌ}, qui veut dire « une page » et aussi « un journal ». Dans la phrase (7), le lām porte un sukūn après {ar|ثُمَّ}, selon la règle du professeur."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l13.practice-2#2",
+      "type": "spot",
+      "instruction": "Touche les deux verbes qui portent le lām de l'ordre.",
+      "words": ["لِنَذْهَبْ", "إِلَى", "الْمَكْتَبَةِ", "وَلْنَقْرَأِ", "الصُّحُفَ", "وَالْمَجَلَّاتِ."],
+      "answers": [0, 3],
+      "fr": "Allons à la bibliothèque et lisons les journaux et les revues.",
+      "explain": "{ar|لِنَذْهَبْ} et {ar|وَلْنَقْرَأِ} : le lām de l'ordre avec « nous »."
+    },
+    {
+      "id": "medine-t3.l13.practice-2#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle voyelle porte le lām de {ar|وَلْنَقْرَأِ} ?" },
+      "choices": [ { "fr": "un sukūn" }, { "fr": "une kasra" }, { "fr": "une fatha" } ],
+      "answer": 0,
+      "explain": "Après {ar|وَ}, le lām de l'ordre porte un sukūn."
+    },
+    {
+      "id": "medine-t3.l13.practice-2#4",
+      "type": "spot",
+      "instruction": "Touche le verbe qui porte le lām de l'ordre.",
+      "words": ["لِيُسَاعِدِ", "الطُّلَّابُ", "الْقُدَامَى", "الطُّلَّابَ", "الْجُدُدَ."],
+      "answers": [0],
+      "fr": "Que les anciens étudiants aident les nouveaux étudiants.",
+      "explain": "{ar|لِيُسَاعِدِ} : {ar|لِ} + {ar|يُسَاعِدْ} (jussif)."
+    },
+    {
+      "id": "medine-t3.l13.practice-2#5",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|لِيُسَاعِدِ} finit-il par une kasra ?" },
+      "choices": [
+        { "fr": "parce que le sukūn devient une kasra devant l'article {ar|الْ}" },
+        { "fr": "parce que le sujet est au génitif" },
+        { "fr": "parce que le verbe est au passé" }
+      ],
+      "answer": 0,
+      "explain": "Devant {ar|الْ} ({ar|الطُّلَّابُ}), on évite deux sukūn de suite : le sukūn du jussif devient une kasra."
+    },
+    {
+      "id": "medine-t3.l13.practice-2#6",
+      "type": "fill_gap",
+      "sentence": "{0} كُلُّ وَاحِدٍ فِي مَكَانِهِ.",
+      "fr": "Que chacun reste à sa place.",
+      "gaps": [ { "answers": ["لِيَبْقَ"] } ],
+      "options": ["لِيَبْقَ", "لِيَبْقَى"],
+      "explain": "{ar|يَبْقَى} perd son {ar|ى} final au jussif : {ar|لِيَبْقَ}."
+    },
+    {
+      "id": "medine-t3.l13.practice-2#7",
+      "type": "fill_gap",
+      "sentence": "{0} كُلُّ طَالِبٍ هٰذَا الدَّرْسَ {1}.",
+      "fr": "Que chaque étudiant lise cette leçon et qu'il l'écrive.",
+      "gaps": [ { "answers": ["لِيَقْرَأْ"] }, { "answers": ["وَلْيَكْتُبْهُ"] } ],
+      "options": ["لِيَقْرَأْ", "وَلْيَكْتُبْهُ", "يَقْرَأُ", "وَيَكْتُبُهُ"],
+      "explain": "Le premier lām a une kasra ; celui de {ar|وَلْيَكْتُبْهُ} a un sukūn, car il suit {ar|وَ}."
+    },
+    {
+      "id": "medine-t3.l13.practice-2#8",
+      "type": "order",
+      "fr": "Asseyons-nous maintenant dans le jardin, puis allons à la mosquée.",
+      "answers": [["لِنَجْلِسِ", "الْآنَ", "فِي", "الْحَدِيقَةِ،", "ثُمَّ", "لْنَذْهَبْ", "إِلَى", "الْمَسْجِدِ"]],
+      "punctuation": "."
+    },
+    {
+      "id": "medine-t3.l13.practice-2#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Que les étudiants écrivent les réponses à l'encre bleue ou noire.",
+      "answers": ["لِيَكْتُبِ الطُّلَّابُ الْأَجْوِبَةَ بِالْحِبْرِ الْأَزْرَقِ أَوِ الْأَسْوَدِ."],
+      "explain": "{ar|لِيَكْتُبِ} : le sukūn devient une kasra devant {ar|الطُّلَّابُ}."
+    }
+  ]
+}
