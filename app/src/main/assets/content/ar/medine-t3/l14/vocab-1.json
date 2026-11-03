@@ -1,0 +1,74 @@
+{
+  "id": "medine-t3.l14.vocab-1",
+  "type": "vocabulary",
+  "title": "Terminé, maintes fois, éternuer",
+  "icon": "books",
+  "screens": [
+    { "id": "medine-t3.l14.vocab-1#1", "type": "present", "item": "w:makhtum" },
+    { "id": "medine-t3.l14.vocab-1#2", "type": "present", "item": "w:mirar" },
+    {
+      "id": "medine-t3.l14.vocab-1#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:makhtum",
+      "distractors": ["w:mirar", "w:jiddan"],
+      "explain": "{ar|مَخْتُومٌ} : terminé (par). {ar|مِرَارًا} veut dire « maintes fois » et {ar|جِدًّا} « très »."
+    },
+    { "id": "medine-t3.l14.vocab-1#4", "type": "present", "item": "w:baal" },
+    { "id": "medine-t3.l14.vocab-1#5", "type": "present", "item": "w:ghaliban" },
+    {
+      "id": "medine-t3.l14.vocab-1#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:makhtum", "w:mirar", "w:baal", "w:ghaliban"]
+    },
+    { "id": "medine-t3.l14.vocab-1#7", "type": "present", "item": "w:utas" },
+    { "id": "medine-t3.l14.vocab-1#8", "type": "present", "item": "w:atasa" },
+    {
+      "id": "medine-t3.l14.vocab-1#9",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:atasa",
+      "distractors": ["w:utas", "w:kadhalika"],
+      "explain": "« Il a éternué » : {ar|عَطَسَ}. {ar|عُطَاسٌ} est le nom de l'éternuement."
+    },
+    {
+      "id": "medine-t3.l14.vocab-1#10",
+      "type": "fill_gap",
+      "sentence": "رَاجَعْتُ الدَّرْسَ {0}.",
+      "fr": "J'ai révisé la leçon maintes fois.",
+      "gaps": [ { "answers": ["مِرَارًا"] } ],
+      "options": ["مِرَارًا", "غَالِبًا", "مَخْتُومٌ"],
+      "explain": "« Maintes fois » : {ar|مِرَارًا}. {ar|غَالِبًا} veut dire « le plus souvent »."
+    },
+    { "id": "medine-t3.l14.vocab-1#11", "type": "build", "item": "w:ghaliban", "extra": ["ن"] },
+    {
+      "id": "medine-t3.l14.vocab-1#12",
+      "type": "order",
+      "fr": "Je révise le Coran le plus souvent.",
+      "answers": [
+        ["أُرَاجِعُ", "الْقُرْآنَ", "غَالِبًا"],
+        ["غَالِبًا", "أُرَاجِعُ", "الْقُرْآنَ"],
+        ["أُرَاجِعُ", "غَالِبًا", "الْقُرْآنَ"]
+      ],
+      "punctuation": ".",
+      "explain": "L'adverbe {ar|غَالِبًا} peut se mettre à la fin, au début ou au milieu."
+    },
+    {
+      "id": "medine-t3.l14.vocab-1#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Qu'est-ce qui t'arrive ?",
+      "answers": ["مَا بَالُكَ؟"],
+      "explain": "{ar|بَالُكَ} : {ar|بَالٌ} + {ar|كَ} (« ton »)."
+    },
+    {
+      "id": "medine-t3.l14.vocab-1#14",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Un nom terminé par le tāʾ du féminin.",
+      "answers": ["اِسْمٌ مَخْتُومٌ بِتَاءِ التَّأْنِيثِ"],
+      "explain": "{ar|مَخْتُومٌ بِ} : « terminé par ». {ar|تَاءِ} est au génitif (après {ar|بِ}) ; c'est le premier terme de l'annexion, {ar|التَّأْنِيثِ} en est le second terme."
+    }
+  ]
+}

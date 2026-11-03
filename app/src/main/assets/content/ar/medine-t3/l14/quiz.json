@@ -1,0 +1,155 @@
+{
+  "id": "medine-t3.l14.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "screens": [
+    {
+      "id": "medine-t3.l14.quiz#1",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:makki",
+      "distractors": ["w:madrasi", "w:jamii"],
+      "explain": "« Mecquois » : {ar|مَكِّيٌّ}, de {ar|مَكَّةُ}. {ar|مَدْرَسِيٌّ} est « scolaire » et {ar|جَامِعِيٌّ} « universitaire »."
+    },
+    {
+      "id": "medine-t3.l14.quiz#2",
+      "type": "fill_gap",
+      "sentence": "هٰذَا طَالِبٌ {0}.",
+      "fr": "C'est un étudiant universitaire.",
+      "gaps": [ { "answers": ["جَامِعِيٌّ"] } ],
+      "options": ["جَامِعِيٌّ", "جَامِعَةٌ", "جَامِعِيَّةٌ"],
+      "explain": "{ar|جَامِعِيٌّ} : le tāʾ de {ar|جَامِعَةٌ} est tombé ; il est masculin comme {ar|طَالِبٌ}."
+    },
+    {
+      "id": "medine-t3.l14.quiz#3",
+      "type": "sort",
+      "categories": [ { "fr": "le tāʾ ({ar|ة})" }, { "fr": "l'alif final" }, { "fr": "rien" } ],
+      "cards": [
+        { "ar": "مَكَّةُ", "category": 0 },
+        { "ar": "جَامِعَةٌ", "category": 0 },
+        { "ar": "أَمْرِيكَا", "category": 1 },
+        { "ar": "فَرَنْسَا", "category": 1 },
+        { "ar": "مِصْرُ", "category": 2 },
+        { "ar": "كِتَابٌ", "category": 2 }
+      ],
+      "instruction": "Que faut-il retirer avant d'ajouter le yāʾ ?",
+      "explain": "Le tāʾ tombe ({ar|مَكِّيٌّ}, {ar|جَامِعِيٌّ}), l'alif des noms de plus de quatre lettres tombe ({ar|أَمْرِيكِيٌّ}, {ar|فَرَنْسِيٌّ}), et {ar|مِصْرِيٌّ}, {ar|كِتَابِيٌّ} ne perdent rien."
+    },
+    {
+      "id": "medine-t3.l14.quiz#4",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi l'alif final de {ar|فَرَنْسَا} n'apparaît-il pas dans {ar|فَرَنْسِيٌّ} ?" },
+      "choices": [
+        { "fr": "parce que l'alif final d'un nom de plus de quatre lettres tombe" },
+        { "fr": "parce que c'est un tāʾ du féminin" },
+        { "fr": "parce que le yāʾ ne s'ajoute pas aux noms de pays" }
+      ],
+      "answer": 0,
+      "explain": "{ar|فَرَنْسَا} a cinq lettres : son alif final tombe, puis on ajoute le yāʾ."
+    },
+    {
+      "id": "medine-t3.l14.quiz#5",
+      "type": "spot",
+      "instruction": "Touche les deux noms de relation.",
+      "words": ["جَاءَ", "مُهَنْدِسٌ", "مِصْرِيٌّ", "وَطَالِبٌ", "أَمْرِيكِيٌّ."],
+      "answers": [2, 4],
+      "fr": "Un ingénieur égyptien et un étudiant américain sont venus.",
+      "explain": "{ar|مِصْرِيٌّ} (de {ar|مِصْرُ}) et {ar|أَمْرِيكِيٌّ} (de {ar|أَمْرِيكَا})."
+    },
+    {
+      "id": "medine-t3.l14.quiz#6",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:idha-zarf",
+      "distractors": ["w:mirar", "w:ghaliban"],
+      "explain": "{ar|إِذَا} : quand, lorsque, si. {ar|مِرَارًا} veut dire « maintes fois » et {ar|غَالِبًا} « le plus souvent »."
+    },
+    {
+      "id": "medine-t3.l14.quiz#7",
+      "type": "spot",
+      "instruction": "Touche le verbe de la réponse.",
+      "words": ["إِذَا", "سَمِعْنَا", "الْأَذَانَ", "ذَهَبْنَا", "إِلَى", "الْمَسْجِدِ."],
+      "answers": [3],
+      "fr": "Quand nous entendrons l'appel à la prière, nous irons à la mosquée.",
+      "explain": "{ar|سَمِعْنَا} est le verbe de la condition ; {ar|ذَهَبْنَا} est la réponse."
+    },
+    {
+      "id": "medine-t3.l14.quiz#8",
+      "type": "true_false",
+      "statement": {
+        "fr": "Dans {ar|إِذَا جَاءَ الْأُسْتَاذُ قُمْنَا}, le verbe {ar|قُمْنَا} est au passé mais il parle de l'avenir."
+      },
+      "answer": true,
+      "explain": "Oui : après {ar|إِذَا}, un verbe au passé a le sens du futur."
+    },
+    {
+      "id": "medine-t3.l14.quiz#9",
+      "type": "fill_gap",
+      "sentence": "إِذَا جَاءَ الْمَرِيضُ {0} الطَّبِيبُ؟",
+      "fr": "Quand le malade viendra, où sera le médecin ?",
+      "gaps": [ { "answers": ["فَأَيْنَ"] } ],
+      "options": ["فَأَيْنَ", "أَيْنَ", "لَمْ"],
+      "explain": "La réponse est une question : elle est liée par {ar|فَ}."
+    },
+    {
+      "id": "medine-t3.l14.quiz#10",
+      "type": "question",
+      "prompt": { "fr": "Quelle réponse n'a pas besoin de {ar|فَ} ?" },
+      "choices": [ { "fr": "un verbe au passé tout simple" }, { "fr": "un ordre" }, { "fr": "une question" } ],
+      "answer": 0,
+      "explain": "Un verbe au passé suit directement la condition ({ar|إِذَا جَاءَ رَمَضَانُ فُتِحَتْ أَبْوَابُ الْجَنَّةِ}). L'ordre et la question sont liés par {ar|فَ}."
+    },
+    {
+      "id": "medine-t3.l14.quiz#11",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:makhtum", "w:mirar", "w:ghaliban", "w:iqtarana"]
+    },
+    {
+      "id": "medine-t3.l14.quiz#12",
+      "type": "question",
+      "prompt": {
+        "fr": "Dans {ar|إِذَا مَرِضَ الْعَبْدُ أَوْ سَافَرَ كُتِبَ لَهُ}, quels sont les deux verbes de la condition ?"
+      },
+      "choices": [
+        { "fr": "{ar|مَرِضَ} et {ar|سَافَرَ}" },
+        { "fr": "{ar|سَافَرَ} et {ar|كُتِبَ}" },
+        { "fr": "{ar|مَرِضَ} et {ar|كُتِبَ}" }
+      ],
+      "answer": 0,
+      "explain": "Les deux verbes qui suivent {ar|إِذَا} sont {ar|مَرِضَ} et {ar|سَافَرَ} ; la réponse est {ar|كُتِبَ لَهُ}."
+    },
+    {
+      "id": "medine-t3.l14.quiz#13",
+      "type": "order",
+      "fr": "Quand je verrai Bilāl, que lui dirai-je ?",
+      "answers": [["إِذَا", "رَأَيْتُ", "بِلَالًا", "فَمَاذَا", "أَقُولُ", "لَهُ"]],
+      "punctuation": "؟",
+      "explain": "La réponse est une question : elle est liée par {ar|فَ}."
+    },
+    {
+      "id": "medine-t3.l14.quiz#14",
+      "type": "order",
+      "fr": "Zayd est américain.",
+      "answers": [["زَيْدٌ", "أَمْرِيكِيٌّ"]],
+      "punctuation": ".",
+      "explain": "{ar|أَمْرِيكِيٌّ} : le nom de relation de {ar|أَمْرِيكَا}."
+    },
+    {
+      "id": "medine-t3.l14.quiz#15",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Un dictionnaire scolaire.",
+      "answers": ["مُعْجَمٌ مَدْرَسِيٌّ"],
+      "explain": "{ar|مَدْرَسِيٌّ} : de {ar|مَدْرَسَةٌ}, le tāʾ tombe."
+    },
+    {
+      "id": "medine-t3.l14.quiz#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Quand tu éternues, loue Allah.",
+      "answers": ["إِذَا عَطَسْتَ فَاحْمَدِ اللَّهَ."],
+      "explain": "{ar|إِذَا عَطَسْتَ} (la condition) + {ar|فَاحْمَدِ اللَّهَ} (la réponse, un ordre lié par {ar|فَ})."
+    }
+  ]
+}

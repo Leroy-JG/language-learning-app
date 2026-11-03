@@ -1,0 +1,63 @@
+{
+  "id": "medine-t3.l14.vocab-2",
+  "type": "vocabulary",
+  "title": "Rattacher, lier, transformer",
+  "icon": "school",
+  "screens": [
+    { "id": "medine-t3.l14.vocab-2#1", "type": "present", "item": "w:nasaba-2" },
+    { "id": "medine-t3.l14.vocab-2#2", "type": "present", "item": "w:aslaha" },
+    {
+      "id": "medine-t3.l14.vocab-2#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:nasaba-2",
+      "distractors": ["w:aslaha", "w:kadhalika"],
+      "explain": "{ar|نَسَبَ} : il a rattaché, attribué. {ar|أَصْلَحَ} veut dire « il a amélioré, arrangé »."
+    },
+    { "id": "medine-t3.l14.vocab-2#4", "type": "present", "item": "w:tadammana" },
+    { "id": "medine-t3.l14.vocab-2#5", "type": "present", "item": "w:hawwala" },
+    {
+      "id": "medine-t3.l14.vocab-2#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:nasaba-2", "w:aslaha", "w:tadammana", "w:hawwala"]
+    },
+    { "id": "medine-t3.l14.vocab-2#7", "type": "present", "item": "w:iqtarana" },
+    { "id": "medine-t3.l14.vocab-2#8", "type": "present", "item": "w:muqtarin" },
+    { "id": "medine-t3.l14.vocab-2#9", "type": "present", "item": "p:binnisba-ila" },
+    {
+      "id": "medine-t3.l14.vocab-2#10",
+      "type": "fill_gap",
+      "sentence": "جَوَابُ الشَّرْطِ {0} بِالْفَاءِ.",
+      "fr": "La réponse de la condition est liée au {ar|فَ}.",
+      "gaps": [ { "answers": ["مُقْتَرِنٌ"] } ],
+      "options": ["مُقْتَرِنٌ", "مَخْتُومٌ", "مِرَارًا"],
+      "explain": "« Lié à » : {ar|مُقْتَرِنٌ بِ}. {ar|مَخْتُومٌ بِ} voudrait dire « terminé par »."
+    },
+    {
+      "id": "medine-t3.l14.vocab-2#11",
+      "type": "order",
+      "fr": "Zayd est savant par rapport à ses amis.",
+      "answers": [["زَيْدٌ", "عَالِمٌ", "بِالنِّسْبَةِ", "إِلَى", "أَصْدِقَائِهِ"]],
+      "punctuation": ".",
+      "explain": "{ar|بِالنِّسْبَةِ إِلَى} est suivi d'un nom au génitif : {ar|أَصْدِقَائِهِ}."
+    },
+    {
+      "id": "medine-t3.l14.vocab-2#12",
+      "type": "spot",
+      "instruction": "Touche le verbe qui veut dire « contenir ».",
+      "words": ["ظَرْفٌ", "تَضَمَّنَ", "مَعْنَى", "الشَّرْطِ."],
+      "answers": [1],
+      "fr": "Un adverbe qui contient le sens de la condition.",
+      "explain": "{ar|تَضَمَّنَ} : il a contenu. {ar|مَعْنَى} est un nom (« le sens »)."
+    },
+    {
+      "id": "medine-t3.l14.vocab-2#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Un adverbe qui contient le sens de la condition.",
+      "answers": ["ظَرْفٌ تَضَمَّنَ مَعْنَى الشَّرْطِ"],
+      "explain": "{ar|ظَرْفٌ} (nom indéfini) + {ar|تَضَمَّنَ} + {ar|مَعْنَى الشَّرْطِ}."
+    }
+  ]
+}

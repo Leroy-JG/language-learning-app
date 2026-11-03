@@ -1,0 +1,107 @@
+{
+  "id": "medine-t3.l14.practice-1",
+  "type": "grammar",
+  "title": "Questions sur le texte",
+  "icon": "books",
+  "screens": [
+    {
+      "id": "medine-t3.l14.practice-1#1",
+      "type": "tip",
+      "title": "Les trois questions du livre",
+      "blocks": [
+        { "type": "paragraph", "text": "Le livre pose trois questions sur le texte :" },
+        {
+          "type": "table",
+          "header": ["La question", "Le sens"],
+          "rows": [
+            ["{ar|عَمَّنْ سَأَلَ الْمُرَاقِبُ؟}", "De qui le surveillant a-t-il demandé des nouvelles ?"],
+            [
+              "{ar|مَاذَا قَالَ الْمُرَاقِبُ لِلْمُدَرِّسِ بِالنِّسْبَةِ إِلَى إِبْرَاهِيمَ؟}",
+              "Qu'a dit le surveillant au professeur à propos d'Ibrāhīm ?"
+            ],
+            [
+              "{ar|مَنِ الَّذِي عَطَسَ؟ بِمَ أَمَرَهُ الْمُدَرِّسُ بَعْدَ الْعُطَاسِ؟}",
+              "Qui a éternué ? Que lui a ordonné le professeur après l'éternuement ?"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "{ar|عَمَّنْ} = {ar|عَنْ} + {ar|مَنْ} (« au sujet de qui ? »). {ar|بِمَ} = {ar|بِ} + {ar|مَا} : le {ar|ا} de {ar|مَا} tombe après une préposition."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l14.practice-1#2",
+      "type": "question",
+      "prompt": { "ar": "عَمَّنْ سَأَلَ الْمُرَاقِبُ؟" },
+      "choices": [
+        { "fr": "d'al-Ḥusayn et d'Ibrāhīm" },
+        { "fr": "de Hishām et d'Abū Bakr" },
+        { "fr": "de ʿAbd al-Hādī et d'al-Ḥusayn" }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t3.l14.dialogue-1#1" },
+      "explain": "{ar|أَلَمْ يَأْتِ الْحُسَيْنُ؟} puis {ar|أَيْنَ إِبْرَاهِيمُ؟} : il demande des nouvelles de ces deux étudiants."
+    },
+    {
+      "id": "medine-t3.l14.practice-1#3",
+      "type": "question",
+      "prompt": { "ar": "مَاذَا قَالَ الْمُرَاقِبُ لِلْمُدَرِّسِ بِالنِّسْبَةِ إِلَى إِبْرَاهِيمَ؟" },
+      "choices": [
+        { "fr": "de ne pas le laisser entrer, et qu'il aille chez le directeur" },
+        { "fr": "de le laisser entrer et de lui donner un télégramme" },
+        { "fr": "de lui dire de venir à son bureau" }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t3.l14.dialogue-1#1" },
+      "explain": "{ar|إِذَا جَاءَ فَلَا تَسْمَحْ لَهُ بِالدُّخُولِ، وَلْيَذْهَبْ إِلَى الْمُدِيرِ}. Le télégramme et le bureau concernent al-Ḥusayn."
+    },
+    {
+      "id": "medine-t3.l14.practice-1#4",
+      "type": "true_false",
+      "statement": { "fr": "Le surveillant dit au professeur de laisser Ibrāhīm entrer s'il vient." },
+      "answer": false,
+      "context": { "dialogue": "medine-t3.l14.dialogue-1#1" },
+      "explain": "Non : {ar|إِذَا جَاءَ فَلَا تَسْمَحْ لَهُ بِالدُّخُولِ} : « s'il vient, ne lui permets pas d'entrer »."
+    },
+    {
+      "id": "medine-t3.l14.practice-1#5",
+      "type": "question",
+      "prompt": { "ar": "مَنِ الَّذِي عَطَسَ؟" },
+      "choices": [ { "fr": "ʿAbd al-Hādī" }, { "fr": "Hishām" }, { "fr": "Abū Bakr" } ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t3.l14.dialogue-2#1" },
+      "explain": "{ar|أَنَا} : c'est ʿAbd al-Hādī qui répond au professeur."
+    },
+    {
+      "id": "medine-t3.l14.practice-1#6",
+      "type": "question",
+      "prompt": { "ar": "بِمَ أَمَرَهُ الْمُدَرِّسُ بَعْدَ الْعُطَاسِ؟" },
+      "choices": [ { "fr": "de louer Allah" }, { "fr": "de sortir de la classe" }, { "fr": "de réciter un verset" } ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t3.l14.dialogue-2#1" },
+      "explain": "{ar|إِذَا عَطَسْتَ فَاحْمَدِ اللَّهَ} : « quand tu éternues, loue Allah »."
+    },
+    {
+      "id": "medine-t3.l14.practice-1#7",
+      "type": "fill_gap",
+      "sentence": "سَأَلَ الْمُرَاقِبُ عَنِ {0} وَعَنْ {1}.",
+      "fr": "Le surveillant a demandé des nouvelles d'al-Ḥusayn et d'Ibrāhīm.",
+      "gaps": [ { "answers": ["الْحُسَيْنِ"] }, { "answers": ["إِبْرَاهِيمَ"] } ],
+      "options": ["الْحُسَيْنِ", "إِبْرَاهِيمَ", "هِشَامٍ"],
+      "explain": "Après {ar|عَنْ}, le nom est au génitif : {ar|عَنِ الْحُسَيْنِ} (kasra devant {ar|الْ}) et {ar|عَنْ إِبْرَاهِيمَ}."
+    },
+    {
+      "id": "medine-t3.l14.practice-1#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَنِ الَّذِي عَطَسَ؟",
+      "answers": ["عَبْدُ الْهَادِي.", "عَطَسَ عَبْدُ الْهَادِي."],
+      "fr": "Qui a éternué ?",
+      "context": { "dialogue": "medine-t3.l14.dialogue-2#1" },
+      "explain": "C'est ʿAbd al-Hādī qui a éternué."
+    }
+  ]
+}

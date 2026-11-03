@@ -1,0 +1,53 @@
+{
+  "id": "medine-t3.l14.vocab-3",
+  "type": "vocabulary",
+  "title": "Récipient, peste, somnoler",
+  "icon": "books",
+  "screens": [
+    { "id": "medine-t3.l14.vocab-3#1", "type": "present", "item": "w:inaa" },
+    { "id": "medine-t3.l14.vocab-3#2", "type": "present", "item": "w:taun" },
+    {
+      "id": "medine-t3.l14.vocab-3#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:inaa",
+      "distractors": ["w:taun", "w:jiddan"],
+      "explain": "{ar|إِنَاءٌ} : un récipient. {ar|طَاعُونٌ} est la peste."
+    },
+    { "id": "medine-t3.l14.vocab-3#4", "type": "present", "item": "w:naasa" },
+    { "id": "medine-t3.l14.vocab-3#5", "type": "match", "mode": "ar-fr", "items": ["w:inaa", "w:taun", "w:naasa"] },
+    {
+      "id": "medine-t3.l14.vocab-3#6",
+      "type": "fill_gap",
+      "sentence": "شَرِبَ الْكَلْبُ فِي {0} زَيْدٍ.",
+      "fr": "Le chien a bu dans le récipient de Zayd.",
+      "gaps": [ { "answers": ["إِنَاءِ"] } ],
+      "options": ["إِنَاءِ", "طَاعُونِ", "كِتَابِ"],
+      "explain": "« Dans le récipient de Zayd » : {ar|فِي إِنَاءِ زَيْدٍ}, l'annexion au génitif après la préposition."
+    },
+    {
+      "id": "medine-t3.l14.vocab-3#7",
+      "type": "true_false",
+      "statement": { "fr": "{ar|طَاعُونٌ} veut dire « la peste, une épidémie mortelle »." },
+      "answer": true,
+      "explain": "Oui : le hadith des exercices du livre parle de la peste ({ar|بِالطَّاعُونِ}) dans un pays."
+    },
+    { "id": "medine-t3.l14.vocab-3#8", "type": "build", "item": "w:inaa", "extra": ["ب"] },
+    {
+      "id": "medine-t3.l14.vocab-3#9",
+      "type": "order",
+      "fr": "Nous avons entendu parler de la peste dans le pays.",
+      "answers": [["سَمِعْنَا", "بِالطَّاعُونِ", "فِي", "الْبَلَدِ"]],
+      "punctuation": ".",
+      "explain": "{ar|سَمِعَ بِ} : « entendre parler de »."
+    },
+    {
+      "id": "medine-t3.l14.vocab-3#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'étudiant a somnolé en classe.",
+      "answers": ["نَعَسَ الطَّالِبُ فِي الْفَصْلِ."],
+      "explain": "{ar|نَعَسَ} : il a somnolé ; {ar|فِي الْفَصْلِ} : en classe."
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "id": "medine-t3.l14.grammar-5",
+  "type": "grammar",
+  "title": "Le fāʾ de la réponse",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t3.l14.grammar-5#1",
+      "type": "tip",
+      "title": "Une réponse qui a besoin du fāʾ",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Parfois, la réponse ne suit pas directement la condition : elle est attachée par un {ar|فَ}. Le professeur dit que la réponse est alors « liée » au {ar|فَ}. Premier cas : quand la réponse est une phrase nominale."
+        },
+        {
+          "type": "example",
+          "ar": "وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ.",
+          "fr": "Et quand Mes serviteurs t'interrogent sur Moi, Je suis proche. (Coran 2:186)"
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Ici la réponse ({ar|إِنِّي قَرِيبٌ}) est une phrase nominale : elle ne commence pas par un verbe ; après {ar|إِنَّ} viennent un sujet et son prédicat."
+        }
+      ]
+    },
+    { "id": "medine-t3.l14.grammar-5#2", "type": "present", "item": "w:safar-2" },
+    { "id": "medine-t3.l14.grammar-5#3", "type": "present", "item": "w:ayqaza" },
+    {
+      "id": "medine-t3.l14.grammar-5#4",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:safar-2",
+      "distractors": ["w:kadhalika", "w:aydan"],
+      "explain": "« Un voyage » : {ar|سَفَرٌ}."
+    },
+    {
+      "id": "medine-t3.l14.grammar-5#5",
+      "type": "tip",
+      "title": "Ordre, interdiction, question",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Deuxième cas : quand la réponse est une demande. Le professeur donne trois exemples, avec trois sortes de demandes."
+        },
+        {
+          "type": "table",
+          "header": ["La réponse est…", "Exemple", "En français"],
+          "rows": [
+            [
+              "un ordre",
+              "{ar|إِذَا رَأَيْتَ حَامِدًا فَاسْأَلْهُ عَنْ مَوْعِدِ السَّفَرِ.}",
+              "Quand tu verras Ḥāmid, demande-lui la date du voyage."
+            ],
+            [
+              "une interdiction",
+              "{ar|إِذَا وَجَدْتَ الْمَرِيضَ نَائِمًا فَلَا تُوقِظْهُ.}",
+              "Quand tu trouveras le malade endormi, ne le réveille pas."
+            ],
+            [
+              "une question",
+              "{ar|إِذَا رَأَيْتُ بِلَالًا فَمَاذَا أَقُولُ لَهُ؟}",
+              "Quand je verrai Bilāl, que lui dirai-je ?"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "L'ordre et l'interdiction, tu les connais depuis le chapitre précédent ; le professeur y ajoute la question."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l14.grammar-5#6",
+      "type": "tip",
+      "title": "Et sans fāʾ ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand la réponse est un verbe au passé tout simple, il n'y a en général pas de {ar|فَ} : {ar|إِذَا رَأَى النَّاسُ الْهِلَالَ دَخَلَ رَمَضَانُ}. Le professeur donne aussi un verset où la réponse est un présent qui nie avec {ar|لَا} :"
+        },
+        {
+          "type": "example",
+          "ar": "فَإِذَا جَاءَ أَجَلُهُمْ لَا يَسْتَأْخِرُونَ سَاعَةً وَلَا يَسْتَقْدِمُونَ.",
+          "fr": "Quand leur terme arrive, ils ne peuvent ni le retarder d'une heure ni l'avancer. (Coran 16:61)"
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Le {ar|فَ} au début du verset n'est pas celui de la réponse : il relie ce verset à celui d'avant. La réponse, {ar|لَا يَسْتَأْخِرُونَ}, n'a pas de {ar|فَ}."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Deux {ar|لَا} à ne pas confondre : {ar|لَا تُوقِظْهُ} est une interdiction (le verbe est au jussif, avec un sukūn), donc une demande ; {ar|لَا يَسْتَأْخِرُونَ} est une simple négation (le verbe garde sa terminaison de présent, ici le {ar|نَ} du pluriel)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l14.grammar-5#7",
+      "type": "sort",
+      "categories": [ { "fr": "avec {ar|فَ}" }, { "fr": "sans {ar|فَ}" } ],
+      "cards": [
+        { "fr": "une phrase nominale", "category": 0 },
+        { "fr": "un ordre", "category": 0 },
+        { "fr": "une interdiction", "category": 0 },
+        { "fr": "une question", "category": 0 },
+        { "fr": "un verbe au passé tout simple", "category": 1 },
+        { "fr": "un présent qui nie avec {ar|لَا}", "category": 1 }
+      ],
+      "instruction": "Cette réponse a-t-elle besoin d'un {ar|فَ} ?",
+      "explain": "La phrase nominale et les demandes (ordre, interdiction, question) sont attachées par {ar|فَ} ; un verbe au passé tout simple ou un présent qui nie avec {ar|لَا} n'en ont en général pas besoin."
+    },
+    {
+      "id": "medine-t3.l14.grammar-5#8",
+      "type": "spot",
+      "instruction": "Touche le mot qui porte le {ar|فَ} de la réponse.",
+      "words": ["إِذَا", "رَأَيْتَ", "حَامِدًا", "فَاسْأَلْهُ", "عَنْ", "مَوْعِدِ", "السَّفَرِ."],
+      "answers": [3],
+      "fr": "Quand tu verras Ḥāmid, demande-lui la date du voyage.",
+      "explain": "{ar|فَاسْأَلْهُ} : {ar|فَ} + l'ordre {ar|اِسْأَلْهُ}."
+    },
+    {
+      "id": "medine-t3.l14.grammar-5#9",
+      "type": "fill_gap",
+      "sentence": "إِذَا وَجَدْتَ الْمَرِيضَ نَائِمًا {0} تُوقِظْهُ.",
+      "fr": "Quand tu trouveras le malade endormi, ne le réveille pas.",
+      "gaps": [ { "answers": ["فَلَا"] } ],
+      "options": ["فَلَا", "لَا", "فَ"],
+      "explain": "La réponse est une interdiction : elle prend le {ar|فَ}, et l'interdiction {ar|لَا تُوقِظْهُ} reste au jussif."
+    },
+    {
+      "id": "medine-t3.l14.grammar-5#10",
+      "type": "order",
+      "fr": "Quand tu trouveras le malade endormi, ne le réveille pas.",
+      "answers": [["إِذَا", "وَجَدْتَ", "الْمَرِيضَ", "نَائِمًا", "فَلَا", "تُوقِظْهُ"]],
+      "punctuation": ".",
+      "explain": "{ar|نَائِمًا} est l'état du malade (chapitre 2)."
+    },
+    {
+      "id": "medine-t3.l14.grammar-5#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Quand tu verras Ḥāmid, demande-lui la date du voyage.",
+      "answers": ["إِذَا رَأَيْتَ حَامِدًا فَاسْأَلْهُ عَنْ مَوْعِدِ السَّفَرِ."],
+      "explain": "{ar|فَاسْأَلْهُ} : le {ar|فَ} attache la réponse, qui est un ordre."
+    }
+  ]
+}
