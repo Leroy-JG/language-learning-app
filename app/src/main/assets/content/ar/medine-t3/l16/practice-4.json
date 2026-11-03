@@ -1,0 +1,116 @@
+{
+  "id": "medine-t3.l16.practice-4",
+  "type": "grammar",
+  "title": "Celui qui fait",
+  "icon": "pen",
+  "screens": [
+    {
+      "id": "medine-t3.l16.practice-4#1",
+      "type": "tip",
+      "title": "Exercice 3 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre rappelle la méthode : le participe actif d'un verbe à lettres ajoutées se forme sur le présent, avec un {ar|مُ} et une kasra avant la dernière lettre. Exemple : {ar|يُعَلِّمُ} → {ar|مُعَلِّمٌ}."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Sens"],
+          "rows": [
+            ["{ar|أَذَّنَ}", "{ar|يُؤَذِّنُ}", "il a lancé l'appel à la prière"],
+            ["{ar|دَرَّسَ}", "{ar|يُدَرِّسُ}", "il a enseigné"],
+            ["{ar|سَجَّلَ}", "{ar|يُسَجِّلُ}", "il a enregistré"],
+            ["{ar|صَوَّرَ}", "{ar|يُصَوِّرُ}", "il a photographié, il a dessiné"],
+            ["{ar|حَدَّثَ}", "{ar|يُحَدِّثُ}", "il a raconté, il a rapporté"],
+            ["{ar|سَبَّحَ}", "{ar|يُسَبِّحُ}", "il a dit « Subḥān Allāh »"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l16.practice-4#2",
+      "type": "question",
+      "prompt": { "fr": "Quel est le participe actif de {ar|دَرَّسَ} ?" },
+      "choices": [ { "ar": "مُدَرِّسٌ" }, { "ar": "تَدْرِيسٌ" }, { "ar": "مَدْرَسَةٌ" } ],
+      "answer": 0,
+      "explain": "Présent {ar|يُدَرِّسُ} → {ar|مُدَرِّسٌ} : celui qui enseigne. {ar|تَدْرِيسٌ} est le nom d'action et {ar|مَدْرَسَةٌ} une école."
+    },
+    {
+      "id": "medine-t3.l16.practice-4#3",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَذَّنَ",
+      "answers": ["مُؤَذِّنٌ", "الْمُؤَذِّنُ"],
+      "fr": "celui qui lance l'appel (un muezzin)",
+      "instruction": "Écris le participe **actif** de ce verbe.",
+      "explain": "Présent {ar|يُؤَذِّنُ} → {ar|مُؤَذِّنٌ}. Tu connais ce mot : c'est le muezzin."
+    },
+    {
+      "id": "medine-t3.l16.practice-4#4",
+      "type": "question",
+      "prompt": { "fr": "Quel est le participe actif de {ar|صَوَّرَ} ?" },
+      "choices": [ { "ar": "مُصَوِّرٌ" }, { "ar": "تَصْوِيرٌ" }, { "ar": "صُورَةٌ" } ],
+      "answer": 0,
+      "explain": "Présent {ar|يُصَوِّرُ} → {ar|مُصَوِّرٌ} : celui qui photographie. {ar|تَصْوِيرٌ} est le nom d'action et {ar|صُورَةٌ} une image."
+    },
+    {
+      "id": "medine-t3.l16.practice-4#5",
+      "type": "sort",
+      "categories": [ { "fr": "celui qui fait l'action" }, { "fr": "ce qui subit l'action" } ],
+      "cards": [
+        { "ar": "مُدَرِّسٌ", "category": 0 },
+        { "ar": "مُؤَذِّنٌ", "category": 0 },
+        { "ar": "مُصَوِّرٌ", "category": 0 },
+        { "ar": "مُسَجَّلٌ", "category": 1 },
+        { "ar": "مُؤَلَّفٌ", "category": 1 },
+        { "ar": "مُلَوَّنٌ", "category": 1 }
+      ],
+      "instruction": "Range chaque participe : celui qui fait ou ce qui subit ?",
+      "explain": "{ar|مُدَرِّسٌ} (enseignant), {ar|مُؤَذِّنٌ} (muezzin) et {ar|مُصَوِّرٌ} (photographe) font l'action : kasra avant la dernière lettre. {ar|مُسَجَّلٌ} (enregistré), {ar|مُؤَلَّفٌ} (un ouvrage) et {ar|مُلَوَّنٌ} (coloré) la subissent : fatha."
+    },
+    {
+      "id": "medine-t3.l16.practice-4#6",
+      "type": "question",
+      "prompt": { "fr": "Quel est le participe actif de {ar|حَدَّثَ} ?" },
+      "choices": [ { "ar": "مُحَدِّثٌ" }, { "ar": "تَحْدِيثٌ" }, { "ar": "حَدِيثٌ" } ],
+      "answer": 0,
+      "explain": "Présent {ar|يُحَدِّثُ} → {ar|مُحَدِّثٌ} : celui qui rapporte les hadiths. {ar|حَدِيثٌ} est un hadith, {ar|تَحْدِيثٌ} un nom d'action."
+    },
+    {
+      "id": "medine-t3.l16.practice-4#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "سَجَّلَ",
+      "answers": ["مُسَجِّلٌ", "الْمُسَجِّلُ"],
+      "fr": "celui qui enregistre (un magnétophone)",
+      "instruction": "Écris le participe **actif** de ce verbe.",
+      "explain": "Présent {ar|يُسَجِّلُ} → {ar|مُسَجِّلٌ} : l'appareil qui enregistre."
+    },
+    {
+      "id": "medine-t3.l16.practice-4#8",
+      "type": "fill_gap",
+      "sentence": "الْمُؤَذِّنُ {0} فِي الْمَسْجِدِ.",
+      "fr": "Le muezzin lance l'appel dans la mosquée.",
+      "gaps": [ { "answers": ["يُؤَذِّنُ"] } ],
+      "options": ["يُؤَذِّنُ", "أَذَّنَ", "كَاتِبٌ"],
+      "explain": "Le présent de {ar|أَذَّنَ} est {ar|يُؤَذِّنُ}. {ar|أَذَّنَ} serait le passé (« a lancé »)."
+    },
+    {
+      "id": "medine-t3.l16.practice-4#9",
+      "type": "spot",
+      "instruction": "Touche les participes actifs.",
+      "words": ["الْمُدَرِّسُ", "يُدَرِّسُ", "وَالْمُصَوِّرُ", "يُصَوِّرُ."],
+      "answers": [0, 2],
+      "fr": "L'enseignant enseigne et le photographe photographie.",
+      "explain": "{ar|الْمُدَرِّسُ} et {ar|الْمُصَوِّرُ} sont des participes actifs. {ar|يُدَرِّسُ} et {ar|يُصَوِّرُ} sont des verbes au présent."
+    },
+    {
+      "id": "medine-t3.l16.practice-4#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'enseignant enseigne.",
+      "answers": ["الْمُدَرِّسُ يُدَرِّسُ."],
+      "explain": "Le participe {ar|الْمُدَرِّسُ} (sujet) puis son verbe au présent, {ar|يُدَرِّسُ}."
+    }
+  ]
+}

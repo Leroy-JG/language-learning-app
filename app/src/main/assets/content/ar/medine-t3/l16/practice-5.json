@@ -1,0 +1,105 @@
+{
+  "id": "medine-t3.l16.practice-5",
+  "type": "grammar",
+  "title": "Ce qui subit, et où",
+  "icon": "mosque",
+  "screens": [
+    {
+      "id": "medine-t3.l16.practice-5#1",
+      "type": "tip",
+      "title": "Exercices 4 et 5 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Exercice 4** : le livre part du présent pour écrire le participe actif, puis le participe passif. Exemple : {ar|يُسَجِّلُ} → {ar|مُسَجِّلٌ} → {ar|مُسَجَّلٌ}. **Exercice 5** : le nom de lieu ou de temps d'un verbe à lettres ajoutées a la forme du participe passif. Exemple : {ar|صَلَّى يُصَلِّي} → {ar|مُصَلًّى}, le lieu de la prière."
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "Sens"],
+          "rows": [
+            ["{ar|أَلَّفَ}", "composer (un livre)"],
+            ["{ar|سَلَّحَ}", "armer"],
+            ["{ar|عَلَّقَ}", "accrocher"],
+            ["{ar|جَلَّدَ}", "relier (un livre)"],
+            ["{ar|لَوَّنَ}", "colorier"],
+            ["{ar|حَمَّدَ}", "louer (beaucoup)"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "culture",
+          "text": "Le nom {ar|مُحَمَّدٌ} est le participe passif de {ar|حَمَّدَ} : « celui qu'on loue beaucoup »."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l16.practice-5#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَلَّفَ",
+      "answers": ["مُؤَلَّفٌ", "الْمُؤَلَّفُ"],
+      "fr": "un ouvrage (ce qui a été composé)",
+      "instruction": "Écris le participe **passif** de ce verbe.",
+      "explain": "Présent {ar|يُؤَلِّفُ} → {ar|مُ} + fatha avant la dernière lettre : {ar|مُؤَلَّفٌ}."
+    },
+    {
+      "id": "medine-t3.l16.practice-5#3",
+      "type": "question",
+      "prompt": { "fr": "Quel est le participe passif de {ar|لَوَّنَ} ?" },
+      "choices": [ { "ar": "مُلَوَّنٌ" }, { "ar": "تَلْوِينٌ" }, { "ar": "لَوْنٌ" } ],
+      "answer": 0,
+      "explain": "Présent {ar|يُلَوِّنُ} → {ar|مُلَوَّنٌ} : coloré. {ar|لَوْنٌ} est une couleur et {ar|تَلْوِينٌ} le nom d'action."
+    },
+    {
+      "id": "medine-t3.l16.practice-5#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "عَلَّقَ",
+      "answers": ["مُعَلِّقٌ", "الْمُعَلِّقُ"],
+      "fr": "celui qui accroche",
+      "instruction": "Écris le participe **actif** de ce verbe.",
+      "explain": "Présent {ar|يُعَلِّقُ} → {ar|مُعَلِّقٌ} (kasra avant la dernière lettre)."
+    },
+    {
+      "id": "medine-t3.l16.practice-5#5",
+      "type": "question",
+      "prompt": { "fr": "Quel est le participe passif de {ar|عَلَّقَ} ?" },
+      "choices": [ { "ar": "مُعَلَّقٌ" }, { "ar": "تَعْلِيقٌ" }, { "ar": "عَلَمٌ" } ],
+      "answer": 0,
+      "explain": "Présent {ar|يُعَلِّقُ} → {ar|مُعَلَّقٌ} : ce qui est accroché. {ar|تَعْلِيقٌ} est le nom d'action."
+    },
+    {
+      "id": "medine-t3.l16.practice-5#6",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire à l'origine le nom {ar|مُحَمَّدٌ} ?" },
+      "choices": [ { "fr": "celui qu'on loue beaucoup" }, { "fr": "celui qui loue" }, { "fr": "le lieu de la louange" } ],
+      "answer": 0,
+      "explain": "{ar|مُحَمَّدٌ} est le participe passif de {ar|حَمَّدَ} : celui qu'on loue beaucoup."
+    },
+    {
+      "id": "medine-t3.l16.practice-5#7",
+      "type": "sort",
+      "categories": [ { "fr": "ce qui subit l'action" }, { "fr": "le lieu de l'action" } ],
+      "cards": [
+        { "ar": "مُؤَلَّفٌ", "category": 0 },
+        { "ar": "مُلَوَّنٌ", "category": 0 },
+        { "ar": "مُسَجَّلٌ", "category": 0 },
+        { "ar": "مُصَلًّى", "category": 1 },
+        { "ar": "مُخَيَّمٌ", "category": 1 },
+        { "ar": "مُسْتَشْفًى", "category": 1 }
+      ],
+      "instruction": "Range chaque mot : ce qui subit l'action, ou le lieu de l'action ?",
+      "explain": "{ar|مُؤَلَّفٌ} (un ouvrage), {ar|مُلَوَّنٌ} (coloré) et {ar|مُسَجَّلٌ} (enregistré) subissent l'action. {ar|مُصَلًّى} (lieu de prière), {ar|مُخَيَّمٌ} (camp) et {ar|مُسْتَشْفًى} (hôpital) en sont le lieu : ils ont pourtant la même forme."
+    },
+    {
+      "id": "medine-t3.l16.practice-5#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "خَيَّمَ",
+      "answers": ["مُخَيَّمٌ", "الْمُخَيَّمُ"],
+      "fr": "un camp",
+      "instruction": "Écris le nom du **lieu** où l'on fait l'action.",
+      "explain": "Présent {ar|يُخَيِّمُ} → {ar|مُخَيَّمٌ} (fatha avant la dernière lettre) : le lieu où l'on campe."
+    }
+  ]
+}

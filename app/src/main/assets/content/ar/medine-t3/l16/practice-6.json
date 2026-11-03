@@ -1,0 +1,117 @@
+{
+  "id": "medine-t3.l16.practice-6",
+  "type": "grammar",
+  "title": "Reconnaître la forme (1)",
+  "icon": "telescope",
+  "screens": [
+    {
+      "id": "medine-t3.l16.practice-6#1",
+      "type": "tip",
+      "title": "Exercice 6 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne des phrases et demande de repérer, pour la forme {ar|فَعَّلَ}, le passé, le présent, l'impératif, le nom d'action, les participes et les noms de lieu et de temps."
+        },
+        {
+          "type": "table",
+          "header": ["Phrase", "Sens"],
+          "rows": [
+            ["{ar|قَبَّلَ الطِّفْلُ أُمَّهُ.}", "L'enfant a embrassé sa mère."],
+            [
+              "{ar|أَذِّنْ لِلظُّهْرِ يَا عَلِيُّ، فَقَدْ حَانَ الْوَقْتُ.}",
+              "Lance l'appel pour la prière de midi, ʿAlī : l'heure est arrivée."
+            ],
+            ["{ar|هٰذِهِ الْكُتُبُ لِلتَّوْزِيعِ عَلَى الْحُجَّاجِ.}", "Ces livres sont à distribuer aux pèlerins."],
+            [
+              "{ar|أَعِنْدَكَ صُورَةٌ مُلَوَّنَةٌ لِلْكَعْبَةِ الْمُشَرَّفَةِ؟}",
+              "As-tu une image en couleurs de la Kaaba honorée ?"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l16.practice-6#2",
+      "type": "spot",
+      "instruction": "Touche le verbe au passé.",
+      "words": ["قَبَّلَ", "الطِّفْلُ", "أُمَّهُ."],
+      "answers": [0],
+      "fr": "L'enfant a embrassé sa mère.",
+      "explain": "{ar|قَبَّلَ} est le passé de {ar|قَبَّلَ يُقَبِّلُ} (« embrasser »)."
+    },
+    {
+      "id": "medine-t3.l16.practice-6#3",
+      "type": "typing",
+      "ask": "question",
+      "question": "قَبَّلَ",
+      "answers": ["تَقْبِيلًا", "تَقْبِيلٌ", "التَّقْبِيلُ"],
+      "fr": "le fait d'embrasser",
+      "instruction": "Écris le nom d'action de ce verbe (à l'accusatif : {ar|تَقْبِيلًا}).",
+      "explain": "Forme {ar|فَعَّلَ} : nom d'action sur {ar|تَفْعِيلٌ} : {ar|تَقْبِيلٌ}."
+    },
+    {
+      "id": "medine-t3.l16.practice-6#4",
+      "type": "spot",
+      "instruction": "Touche l'impératif.",
+      "words": ["أَذِّنْ", "لِلظُّهْرِ", "يَا", "عَلِيُّ،", "فَقَدْ", "حَانَ", "الْوَقْتُ."],
+      "answers": [0],
+      "fr": "Lance l'appel pour la prière de midi, ʿAlī : l'heure est arrivée.",
+      "explain": "{ar|أَذِّنْ} est l'impératif de {ar|أَذَّنَ} : un ordre, avec un sukūn final."
+    },
+    {
+      "id": "medine-t3.l16.practice-6#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَذَّنَ",
+      "answers": ["يُؤَذِّنُ", "هُوَ يُؤَذِّنُ"],
+      "fr": "il lance l'appel",
+      "instruction": "Écris le **présent** de ce verbe (3ᵉ personne du masculin).",
+      "explain": "Passé {ar|فَعَّلَ} → présent {ar|يُفَعِّلُ} : {ar|يُؤَذِّنُ}."
+    },
+    {
+      "id": "medine-t3.l16.practice-6#6",
+      "type": "spot",
+      "instruction": "Touche le nom d'action.",
+      "words": ["هٰذِهِ", "الْكُتُبُ", "لِلتَّوْزِيعِ", "عَلَى", "الْحُجَّاجِ."],
+      "answers": [2],
+      "fr": "Ces livres sont à distribuer aux pèlerins.",
+      "explain": "{ar|التَّوْزِيعُ} est le nom d'action de {ar|وَزَّعَ} ; il est au génitif après {ar|لِ}."
+    },
+    {
+      "id": "medine-t3.l16.practice-6#7",
+      "type": "question",
+      "prompt": { "fr": "Quel est le verbe dont {ar|التَّوْزِيعُ} est le nom d'action ?" },
+      "choices": [ { "ar": "وَزَّعَ" }, { "ar": "وَضَعَ" }, { "ar": "وَقَفَ" } ],
+      "answer": 0,
+      "explain": "{ar|التَّوْزِيعُ} est sur {ar|تَفْعِيلٌ} : son verbe est {ar|وَزَّعَ} (distribuer)."
+    },
+    {
+      "id": "medine-t3.l16.practice-6#8",
+      "type": "spot",
+      "instruction": "Touche les deux participes passifs.",
+      "words": ["أَعِنْدَكَ", "صُورَةٌ", "مُلَوَّنَةٌ", "لِلْكَعْبَةِ", "الْمُشَرَّفَةِ؟"],
+      "answers": [2, 4],
+      "fr": "As-tu une image en couleurs de la Kaaba honorée ?",
+      "explain": "{ar|مُلَوَّنَةٌ} (de {ar|لَوَّنَ}) et {ar|الْمُشَرَّفَةِ} (de {ar|شَرَّفَ}, « honorer ») sont des participes passifs au féminin : {ar|مُ} + fatha avant la dernière lettre."
+    },
+    {
+      "id": "medine-t3.l16.practice-6#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "لَوَّنَ",
+      "answers": ["مُلَوَّنٌ", "الْمُلَوَّنُ"],
+      "fr": "coloré",
+      "instruction": "Écris le participe **passif** de ce verbe.",
+      "explain": "Présent {ar|يُلَوِّنُ} → {ar|مُلَوَّنٌ}."
+    },
+    {
+      "id": "medine-t3.l16.practice-6#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "As-tu une image en couleurs ?",
+      "answers": ["أَعِنْدَكَ صُورَةٌ مُلَوَّنَةٌ؟"],
+      "explain": "{ar|أَعِنْدَكَ} (« as-tu ? ») + {ar|صُورَةٌ} + {ar|مُلَوَّنَةٌ} (féminin, comme {ar|صُورَةٌ})."
+    }
+  ]
+}

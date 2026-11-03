@@ -1,0 +1,100 @@
+{
+  "id": "medine-t3.l16.practice-3",
+  "type": "grammar",
+  "title": "La 2ᵉ lettre doublée",
+  "icon": "pen",
+  "screens": [
+    {
+      "id": "medine-t3.l16.practice-3#1",
+      "type": "tip",
+      "title": "Exercice 2 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne trois exemples de la forme {ar|فَعَّلَ} et demande d'écrire le présent, l'impératif et le nom d'action de cinq autres verbes."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action"],
+          "rows": [
+            ["{ar|سَلَّمَ} (saluer)", "{ar|يُسَلِّمُ}", "{ar|سَلِّمْ}", "{ar|تَسْلِيمًا}"],
+            ["{ar|قَبَّلَ} (embrasser)", "{ar|يُقَبِّلُ}", "{ar|قَبِّلْ}", "{ar|تَقْبِيلًا}"],
+            ["{ar|سَبَّحَ} (dire « Subḥān Allāh »)", "{ar|يُسَبِّحُ}", "{ar|سَبِّحْ}", "{ar|تَسْبِيحًا}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Les verbes à compléter : {ar|كَبَّرَ} (dire « Allāhu akbar »), {ar|عَلَّمَ} (enseigner), {ar|وَضَّحَ} (éclaircir), {ar|وَزَّعَ} (distribuer) et {ar|سَجَّلَ} (enregistrer)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l16.practice-3#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "كَبَّرَ",
+      "answers": ["يُكَبِّرُ", "هُوَ يُكَبِّرُ"],
+      "fr": "il dit « Allāhu akbar »",
+      "instruction": "Écris le **présent** de ce verbe (3ᵉ personne du masculin).",
+      "explain": "Passé {ar|فَعَّلَ} → présent {ar|يُفَعِّلُ} : {ar|يُكَبِّرُ}."
+    },
+    {
+      "id": "medine-t3.l16.practice-3#3",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدًا الْقُرْآنَ.",
+      "fr": "Enseigne le Coran à Zayd.",
+      "gaps": [ { "answers": ["عَلِّمْ"] } ],
+      "options": ["عَلِّمْ", "يُعَلِّمُ", "تَعْلِيمًا"],
+      "explain": "L'impératif de {ar|عَلَّمَ} est {ar|عَلِّمْ} (modèle {ar|فَعِّلْ}). {ar|عَلَّمَ} prend deux objets : la personne ({ar|زَيْدًا}) et ce qu'on enseigne ({ar|الْقُرْآنَ})."
+    },
+    {
+      "id": "medine-t3.l16.practice-3#4",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom d'action de {ar|وَضَّحَ} (« éclaircir ») ?" },
+      "choices": [ { "ar": "تَوْضِيحٌ" }, { "ar": "إِيضَاحٌ" }, { "ar": "وُضُوحٌ" } ],
+      "answer": 0,
+      "explain": "{ar|وَضَّحَ} est de la forme {ar|فَعَّلَ} : son nom d'action est sur {ar|تَفْعِيلٌ}, {ar|تَوْضِيحٌ}. {ar|إِيضَاحٌ} est celui de {ar|أَوْضَحَ} (forme {ar|أَفْعَلَ}) et {ar|وُضُوحٌ} celui de {ar|وَضَحَ} (« être clair »)."
+    },
+    {
+      "id": "medine-t3.l16.practice-3#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "وَزَّعَ",
+      "answers": ["وَزِّعْ"],
+      "fr": "distribue !",
+      "instruction": "Écris l'**impératif** de ce verbe.",
+      "explain": "Passé {ar|فَعَّلَ} → impératif {ar|فَعِّلْ} : {ar|وَزِّعْ}. Une seule fois le {ar|ز}, avec une kasra et une shadda."
+    },
+    {
+      "id": "medine-t3.l16.practice-3#6",
+      "type": "sort",
+      "categories": [ { "ar": "الْمُضَارِعُ" }, { "ar": "الْأَمْرُ" }, { "ar": "الْمَصْدَرُ" } ],
+      "cards": [
+        { "ar": "يُسَجِّلُ", "category": 0 },
+        { "ar": "سَجِّلْ", "category": 1 },
+        { "ar": "تَسْجِيلًا", "category": 2 },
+        { "ar": "يُوَزِّعُ", "category": 0 },
+        { "ar": "وَزِّعْ", "category": 1 },
+        { "ar": "تَوْزِيعًا", "category": 2 }
+      ],
+      "instruction": "Range chaque forme de {ar|سَجَّلَ} et de {ar|وَزَّعَ}.",
+      "explain": "Le présent commence par {ar|يُ} ; l'impératif n'a pas de lettre de présent et finit par un sukūn ; le nom d'action commence par {ar|تَ} et a un {ar|ي} long."
+    },
+    {
+      "id": "medine-t3.l16.practice-3#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd a distribué les livres.",
+      "answers": ["وَزَّعَ زَيْدٌ الْكُتُبَ.", "زَيْدٌ وَزَّعَ الْكُتُبَ."],
+      "explain": "{ar|وَزَّعَ} (« il a distribué ») + {ar|زَيْدٌ} + {ar|الْكُتُبَ} à l'accusatif."
+    },
+    {
+      "id": "medine-t3.l16.practice-3#8",
+      "type": "order",
+      "fr": "Enregistre ton nom, Zayd !",
+      "answers": [["سَجِّلِ", "اسْمَكَ", "يَا", "زَيْدُ"]],
+      "punctuation": "!",
+      "explain": "L'impératif {ar|سَجِّلْ} devient {ar|سَجِّلِ} devant {ar|اسْمَكَ}, qui commence par une hamza de liaison. Puis l'appel : {ar|يَا زَيْدُ}."
+    }
+  ]
+}
