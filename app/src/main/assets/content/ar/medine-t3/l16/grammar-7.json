@@ -1,0 +1,146 @@
+{
+  "id": "medine-t3.l16.grammar-7",
+  "type": "grammar",
+  "title": "Celui qui fait, ce qui subit",
+  "icon": "pen",
+  "screens": [
+    {
+      "id": "medine-t3.l16.grammar-7#1",
+      "type": "tip",
+      "title": "Les participes des verbes à lettres ajoutées",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au chapitre 4, tu as vu que le verbe de trois lettres sans lettre ajoutée donne {ar|فَاعِلٌ} (celui qui fait) et {ar|مَفْعُولٌ} (ce qui subit). Pour **les autres verbes** (ici, des verbes sains), le professeur donne une seule méthode :"
+        },
+        {
+          "type": "paragraph",
+          "text": "**1.** Pars du **présent** : {ar|يُكَاتِبُ}.  **2.** Remplace la lettre du présent ({ar|يُ}) par un **mīm à damma** : {ar|مُ}.  **3.** La lettre avant la dernière prend une **kasra** pour le participe actif (celui qui fait), une **fatha** pour le participe passif (ce qui subit)."
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "Présent", "Participe actif", "Participe passif"],
+          "rows": [
+            ["{ar|كَاتَبَ}", "{ar|يُكَاتِبُ}", "{ar|مُكَاتِبٌ}", "{ar|مُكَاتَبٌ}"],
+            ["{ar|أَكْرَمَ}", "{ar|يُكْرِمُ}", "{ar|مُكْرِمٌ}", "{ar|مُكْرَمٌ}"],
+            ["{ar|سَجَّلَ}", "{ar|يُسَجِّلُ}", "{ar|مُسَجِّلٌ}", "{ar|مُسَجَّلٌ}"],
+            ["{ar|اِسْتَغْفَرَ}", "{ar|يَسْتَغْفِرُ}", "{ar|مُسْتَغْفِرٌ}", "{ar|مُسْتَغْفَرٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Pour un verbe sain, le participe actif et le participe passif d'un même verbe ne diffèrent que par **la voyelle de l'avant-dernière lettre** : kasra pour celui qui fait, fatha pour ce qui subit."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Quand la dernière lettre du verbe est défectueuse, la finale change : pour {ar|صَلَّى}, le participe actif est {ar|مُصَلٍّ} (« celui qui prie ») et le participe passif {ar|مُصَلًّى}."
+        }
+      ]
+    },
+    { "id": "medine-t3.l16.grammar-7#2", "type": "present", "item": "w:musajjil" },
+    { "id": "medine-t3.l16.grammar-7#3", "type": "present", "item": "w:musajjal" },
+    {
+      "id": "medine-t3.l16.grammar-7#4",
+      "type": "question",
+      "prompt": { "fr": "Par quoi remplace-t-on la lettre du présent ({ar|يُ}) pour former le participe ?" },
+      "choices": [
+        { "fr": "un {ar|مُ} (mīm avec une damma)" },
+        { "fr": "un {ar|مَ} (mīm avec une fatha)" },
+        { "fr": "rien : on la supprime" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur : « on remplace la lettre du présent par un mīm à damma ». Le mīm à fatha ({ar|مَ}) est celui de {ar|مَفْعُولٌ}, le participe passif du verbe de trois lettres."
+    },
+    {
+      "id": "medine-t3.l16.grammar-7#5",
+      "type": "question",
+      "prompt": {
+        "fr": "Qu'est-ce qui distingue {ar|مُسَجِّلٌ} (« celui qui enregistre ») de {ar|مُسَجَّلٌ} (« enregistré ») ?"
+      },
+      "choices": [
+        { "fr": "la voyelle de l'avant-dernière lettre" },
+        { "fr": "la voyelle de la 1ʳᵉ lettre" },
+        { "fr": "la voyelle de la dernière lettre" }
+      ],
+      "answer": 0,
+      "explain": "{ar|مُسَجِّلٌ} : kasra sous le {ar|ج} doublé (participe actif). {ar|مُسَجَّلٌ} : fatha (participe passif). Le {ar|مُ} du début et le tanwin final sont les mêmes."
+    },
+    {
+      "id": "medine-t3.l16.grammar-7#6",
+      "type": "tip",
+      "title": "Les trois formes, les deux participes",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Forme du verbe", "Participe actif", "Participe passif"],
+          "rows": [
+            ["{ar|فَاعَلَ}", "{ar|مُفَاعِلٌ}", "{ar|مُفَاعَلٌ}"],
+            ["{ar|فَعَّلَ}", "{ar|مُفَعِّلٌ}", "{ar|مُفَعَّلٌ}"],
+            ["{ar|أَفْعَلَ}", "{ar|مُفْعِلٌ}", "{ar|مُفْعَلٌ}"]
+          ]
+        },
+        { "type": "example", "ar": "الْمُسَجِّلُ فِي الْغُرْفَةِ.", "fr": "Le magnétophone est dans la chambre." },
+        { "type": "example", "ar": "هٰذَا حَدِيثٌ مُسَجَّلٌ.", "fr": "Ceci est un hadith enregistré." },
+        {
+          "type": "note",
+          "text": "Tu connais déjà plusieurs participes actifs de ce genre : {ar|مُدَرِّسٌ} (de {ar|يُدَرِّسُ}), {ar|مُؤَذِّنٌ}, {ar|مُرَاقِبٌ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l16.grammar-7#7",
+      "type": "fill_gap",
+      "sentence": "هٰذَا حَدِيثٌ {0}.",
+      "fr": "Ceci est un hadith enregistré.",
+      "gaps": [ { "answers": ["مُسَجَّلٌ"] } ],
+      "options": ["مُسَجَّلٌ", "مَكْتَبٌ", "كَاتِبٌ"],
+      "explain": "« Enregistré » est le participe passif de {ar|سَجَّلَ} : {ar|مُسَجَّلٌ}, avec une fatha. {ar|مَكْتَبٌ} est un bureau, {ar|كَاتِبٌ} celui qui écrit."
+    },
+    {
+      "id": "medine-t3.l16.grammar-7#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "سَجَّلَ",
+      "answers": ["مُسَجَّلٌ", "الْمُسَجَّلُ"],
+      "fr": "enregistré",
+      "instruction": "Voici un verbe. Écris son participe **passif** (ce qui a été enregistré).",
+      "explain": "Présent {ar|يُسَجِّلُ} → {ar|مُ} + {ar|سَجِّلُ} avec une fatha avant la dernière lettre : {ar|مُسَجَّلٌ}."
+    },
+    {
+      "id": "medine-t3.l16.grammar-7#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَكْرَمَ",
+      "answers": ["مُكْرِمٌ", "الْمُكْرِمُ"],
+      "fr": "celui qui honore",
+      "instruction": "Voici un verbe. Écris son participe **actif** (celui qui fait l'action).",
+      "explain": "Présent {ar|يُكْرِمُ} → {ar|مُ} + {ar|كْرِمُ} avec une kasra avant la dernière lettre : {ar|مُكْرِمٌ}."
+    },
+    {
+      "id": "medine-t3.l16.grammar-7#10",
+      "type": "true_false",
+      "statement": { "fr": "Le participe actif de {ar|كَاتَبَ} est {ar|مُكَاتِبٌ} et son participe passif {ar|مُكَاتَبٌ}." },
+      "answer": true,
+      "explain": "Présent {ar|يُكَاتِبُ} : {ar|مُ} + kasra avant la dernière lettre pour l'actif ({ar|مُكَاتِبٌ}), fatha pour le passif ({ar|مُكَاتَبٌ})."
+    },
+    {
+      "id": "medine-t3.l16.grammar-7#11",
+      "type": "spot",
+      "instruction": "Touche les mots qui désignent **celui qui fait** l'action (participes actifs).",
+      "words": ["الْمُدَرِّسُ", "وَالْمُرَاقِبُ", "وَالْمُؤَذِّنُ", "هُنَا."],
+      "answers": [0, 1, 2],
+      "fr": "L'enseignant, le surveillant et le muezzin sont ici.",
+      "explain": "{ar|الْمُدَرِّسُ} (celui qui enseigne), {ar|الْمُرَاقِبُ} (celui qui surveille) et {ar|الْمُؤَذِّنُ} (celui qui lance l'appel) sont des participes actifs. {ar|هُنَا} est un adverbe."
+    },
+    {
+      "id": "medine-t3.l16.grammar-7#12",
+      "type": "order",
+      "fr": "Le magnétophone est dans la chambre.",
+      "answers": [["الْمُسَجِّلُ", "فِي", "الْغُرْفَةِ"]],
+      "punctuation": ".",
+      "explain": "Phrase nominale : {ar|الْمُسَجِّلُ} (sujet), puis {ar|فِي الْغُرْفَةِ}."
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "id": "medine-t3.l16.grammar-1",
+  "type": "grammar",
+  "title": "La balance des mots",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l16.grammar-1#1",
+      "type": "tip",
+      "title": "Une mesure pour peser les mots",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La plupart des mots arabes ont une **racine de trois lettres**. S'il y a d'autres lettres dans le mot, elles ont été **ajoutées** à la racine : {ar|كَاتِبٌ} (« celui qui écrit ») a pour racine {ar|ك} {ar|ت} {ar|ب}, avec un alif en plus."
+        },
+        {
+          "type": "paragraph",
+          "text": "Pour séparer la racine des lettres ajoutées, les savants ont choisi une **mesure fixe**, que tu connais déjà par les chapitres 4 à 7 : le {ar|وَزْنٌ}. Elle s'écrit avec trois lettres : {ar|فَعَلَ}."
+        },
+        {
+          "type": "table",
+          "header": ["Place dans le mot", "Lettre de la mesure", "Son nom"],
+          "rows": [
+            ["1ʳᵉ lettre de la racine", "{ar|ف}", "{ar|الْفَاءُ}"],
+            ["2ᵉ lettre de la racine", "{ar|ع}", "{ar|الْعَيْنُ}"],
+            ["3ᵉ lettre de la racine", "{ar|ل}", "{ar|اللَّامُ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Tu as déjà vu ces trois noms au chapitre 5 : la {ar|عَيْنُ الْفِعْلِ} est la 2ᵉ lettre du verbe."
+        }
+      ]
+    },
+    { "id": "medine-t3.l16.grammar-1#2", "type": "present", "item": "w:mizan-sarfi" },
+    {
+      "id": "medine-t3.l16.grammar-1#3",
+      "type": "question",
+      "prompt": { "fr": "Dans la mesure {ar|فَعَلَ}, quelle lettre représente la 3ᵉ lettre de la racine ?" },
+      "choices": [
+        { "fr": "le {ar|ل} ({ar|اللَّامُ})" },
+        { "fr": "le {ar|ف} ({ar|الْفَاءُ})" },
+        { "fr": "le {ar|ع} ({ar|الْعَيْنُ})" }
+      ],
+      "answer": 0,
+      "explain": "{ar|ف} pour la 1ʳᵉ lettre, {ar|ع} pour la 2ᵉ, {ar|ل} pour la 3ᵉ. Dans {ar|كَتَبَ}, la {ar|لَامُ} est donc le {ar|ب}."
+    },
+    {
+      "id": "medine-t3.l16.grammar-1#4",
+      "type": "tip",
+      "title": "Chaque voyelle est recopiée",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "On compare un mot à la mesure **lettre par lettre**, et aussi **voyelle par voyelle** : chaque voyelle du mot doit se retrouver à l'identique dans la mesure."
+        },
+        {
+          "type": "compare",
+          "title": "La voyelle de la 2ᵉ lettre change la mesure",
+          "rows": [
+            {
+              "from": { "ar": "كَتَبَ", "fr": "il a écrit" },
+              "to": { "ar": "فَعَلَ", "fr": "la mesure" },
+              "label": "fatha sur la 2ᵉ lettre"
+            },
+            {
+              "from": { "ar": "شَرِبَ", "fr": "il a bu" },
+              "to": { "ar": "فَعِلَ", "fr": "la mesure" },
+              "label": "kasra sur la 2ᵉ lettre"
+            },
+            {
+              "from": { "ar": "كَبُرَ", "fr": "il est devenu grand" },
+              "to": { "ar": "فَعُلَ", "fr": "la mesure" },
+              "label": "damma sur la 2ᵉ lettre"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le professeur écrit {ar|كَرُمَ} = {ar|فَعُلَ} : c'est la même idée avec un autre verbe."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l16.grammar-1#5",
+      "type": "question",
+      "prompt": { "fr": "Le verbe {ar|كَبُرَ} s'écrit sur la mesure {ar|فَعُلَ}. Quelle voyelle porte sa 2ᵉ lettre ?" },
+      "choices": [ { "fr": "une damma" }, { "fr": "une fatha" }, { "fr": "une kasra" } ],
+      "answer": 0,
+      "explain": "La voyelle de la mesure est celle du mot : {ar|فَعُلَ} a une damma sur le {ar|ع}, donc {ar|كَبُرَ} a une damma sur le {ar|ب}."
+    },
+    {
+      "id": "medine-t3.l16.grammar-1#6",
+      "type": "tip",
+      "title": "Les lettres ajoutées restent dans la mesure",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Une lettre qui **n'est pas de la racine** est recopiée **telle quelle**, à la même place. Seules les lettres de la racine sont remplacées par {ar|ف} {ar|ع} {ar|ل}."
+        },
+        {
+          "type": "compare",
+          "title": "Des lettres ajoutées",
+          "rows": [
+            {
+              "from": { "ar": "كَاتَبَ", "fr": "il a écrit à" },
+              "to": { "ar": "فَاعَلَ", "fr": "la mesure" },
+              "label": "l'alif est une lettre ajoutée"
+            },
+            {
+              "from": { "ar": "تَكَاتَبَ", "fr": "s'écrire mutuellement" },
+              "to": { "ar": "تَفَاعَلَ", "fr": "la mesure" },
+              "label": "le tāʾ et l'alif sont ajoutés"
+            },
+            {
+              "from": { "ar": "مَكْتَبٌ", "fr": "un bureau" },
+              "to": { "ar": "مَفْعَلٌ", "fr": "la mesure" },
+              "label": "le mīm est ajouté"
+            },
+            {
+              "from": { "ar": "كِتَابٌ", "fr": "un livre" },
+              "to": { "ar": "فِعَالٌ", "fr": "la mesure" },
+              "label": "l'alif est ajouté"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Tu t'es déjà servi de cette idée : {ar|كَاتِبٌ} = {ar|فَاعِلٌ} (chapitre 4), {ar|مَكْتَبٌ} = {ar|مَفْعَلٌ} (chapitre 6)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l16.grammar-1#7",
+      "type": "question",
+      "prompt": {
+        "fr": "Dans {ar|كَاتَبَ} (mesure {ar|فَاعَلَ}), quelle lettre **n'est pas** de la racine {ar|ك} {ar|ت} {ar|ب} ?"
+      },
+      "choices": [ { "fr": "l'alif" }, { "fr": "le {ar|ك}" }, { "fr": "le {ar|ب}" } ],
+      "answer": 0,
+      "explain": "L'alif est recopié tel quel dans la mesure ({ar|فَاعَلَ}) : c'est la lettre ajoutée. Les trois autres lettres sont celles de la racine."
+    },
+    {
+      "id": "medine-t3.l16.grammar-1#8",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la mesure de {ar|مَكْتَبٌ} ?" },
+      "choices": [ { "ar": "مَفْعَلٌ" }, { "ar": "مَفْعُولٌ" }, { "ar": "فَاعِلٌ" } ],
+      "answer": 0,
+      "explain": "{ar|مَكْتَبٌ} = {ar|مَ} (ajouté) + {ar|ك} {ar|ت} {ar|ب} (la racine) : {ar|مَفْعَلٌ}. {ar|مَفْعُولٌ} aurait un {ar|و} après la 2ᵉ lettre ({ar|مَكْتُوبٌ})."
+    },
+    {
+      "id": "medine-t3.l16.grammar-1#9",
+      "type": "sort",
+      "categories": [ { "ar": "فَاعِلٌ" }, { "ar": "مَفْعُولٌ" }, { "ar": "مَفْعَلٌ" } ],
+      "cards": [
+        { "ar": "كَاتِبٌ", "category": 0 },
+        { "ar": "عَالِمٌ", "category": 0 },
+        { "ar": "مَكْتُوبٌ", "category": 1 },
+        { "ar": "مَفْتُوحٌ", "category": 1 },
+        { "ar": "مَكْتَبٌ", "category": 2 },
+        { "ar": "مَطْبَخٌ", "category": 2 }
+      ],
+      "instruction": "Range chaque mot selon sa mesure.",
+      "explain": "{ar|كَاتِبٌ} et {ar|عَالِمٌ} ont un alif après la 1ʳᵉ lettre ({ar|فَاعِلٌ}). {ar|مَكْتُوبٌ} et {ar|مَفْتُوحٌ} ont un {ar|و} après la 2ᵉ ({ar|مَفْعُولٌ}). {ar|مَكْتَبٌ} et {ar|مَطْبَخٌ} commencent par {ar|مَ} sans {ar|و} ({ar|مَفْعَلٌ})."
+    },
+    {
+      "id": "medine-t3.l16.grammar-1#10",
+      "type": "fill_gap",
+      "sentence": "كَاتَبَ عَلَى وَزْنِ {0}.",
+      "fr": "« Kātaba » est sur la mesure « fāʿala ».",
+      "gaps": [ { "answers": ["فَاعَلَ"] } ],
+      "options": ["فَاعَلَ", "فَعَلَ", "تَفَاعَلَ"],
+      "explain": "{ar|كَاتَبَ} = {ar|فَ} + alif + {ar|عَ} + {ar|لَ} : {ar|فَاعَلَ}. {ar|فَعَلَ} n'a pas d'alif ; {ar|تَفَاعَلَ} commence par un {ar|ت}."
+    },
+    {
+      "id": "medine-t3.l16.grammar-1#11",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا وَزْنُ مَكْتُوبٍ؟",
+      "answers": ["وَزْنُهُ مَفْعُولٌ.", "مَفْعُولٌ", "عَلَى وَزْنِ مَفْعُولٍ."],
+      "fr": "Sa mesure est « mafʿūl ».",
+      "explain": "{ar|مَكْتُوبٌ} : {ar|مَ} + {ar|ك} (la {ar|فَاءُ}) + {ar|ت} (la {ar|عَيْنُ}) + {ar|و} + {ar|ب} (la {ar|لَامُ}) = {ar|مَفْعُولٌ}."
+    }
+  ]
+}

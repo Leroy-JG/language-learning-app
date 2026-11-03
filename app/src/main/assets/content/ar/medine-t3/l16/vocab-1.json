@@ -1,0 +1,78 @@
+{
+  "id": "medine-t3.l16.vocab-1",
+  "type": "vocabulary",
+  "title": "Livres et auteurs",
+  "icon": "books",
+  "screens": [
+    { "id": "medine-t3.l16.vocab-1#1", "type": "present", "item": "w:mujallad" },
+    { "id": "medine-t3.l16.vocab-1#2", "type": "present", "item": "w:dakhm" },
+    {
+      "id": "medine-t3.l16.vocab-1#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:mujallad",
+      "distractors": ["w:dakhm", "w:nuskha"],
+      "explain": "{ar|مُجَلَّدٌ} : un volume, un tome. {ar|ضَخْمٌ} veut dire « volumineux » et {ar|نُسْخَةٌ} « une copie »."
+    },
+    { "id": "medine-t3.l16.vocab-1#4", "type": "present", "item": "w:waafi" },
+    { "id": "medine-t3.l16.vocab-1#5", "type": "present", "item": "w:muallif" },
+    {
+      "id": "medine-t3.l16.vocab-1#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:mujallad", "w:dakhm", "w:waafi", "w:muallif"]
+    },
+    { "id": "medine-t3.l16.vocab-1#7", "type": "present", "item": "w:muallaf" },
+    {
+      "id": "medine-t3.l16.vocab-1#8",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:muallaf",
+      "distractors": ["w:mujallad", "w:dakhm"],
+      "explain": "{ar|مُؤَلَّفٌ} : un ouvrage. Celui qui l'écrit est {ar|مُؤَلِّفٌ} (un auteur, avec une kasra) ; un tome est {ar|مُجَلَّدٌ}."
+    },
+    {
+      "id": "medine-t3.l16.vocab-1#9",
+      "type": "spot",
+      "instruction": "Touche l'adjectif qui veut dire « volumineux ».",
+      "words": ["هٰذَا", "مُعْجَمٌ", "ضَخْمٌ."],
+      "answers": [2],
+      "fr": "Ceci est un dictionnaire volumineux.",
+      "explain": "{ar|ضَخْمٌ} veut dire « volumineux ». C'est un adjectif : il suit le nom {ar|مُعْجَمٌ} et s'accorde avec lui."
+    },
+    {
+      "id": "medine-t3.l16.vocab-1#10",
+      "type": "fill_gap",
+      "sentence": "الْمُعْجَمُ فِي {0} ضَخْمَيْنِ.",
+      "fr": "Le dictionnaire est en deux gros volumes.",
+      "gaps": [ { "answers": ["مُجَلَّدَيْنِ"] } ],
+      "options": ["مُجَلَّدَيْنِ", "مُؤَلِّفَيْنِ", "نُسْخَتَيْنِ"],
+      "explain": "{ar|مُجَلَّدَيْنِ} est le duel de {ar|مُجَلَّدٌ} (après {ar|فِي}, le duel est en {ar|يْنِ}). L'adjectif {ar|ضَخْمَيْنِ} s'accorde au duel."
+    },
+    {
+      "id": "medine-t3.l16.vocab-1#11",
+      "type": "fill_gap",
+      "sentence": "مَنْ {0} هٰذَا الْكِتَابِ؟",
+      "fr": "Qui est l'auteur de ce livre ?",
+      "gaps": [ { "answers": ["مُؤَلِّفُ"] } ],
+      "options": ["مُؤَلِّفُ", "مُجَلَّدُ", "نُسْخَةُ"],
+      "explain": "{ar|مُؤَلِّفُ هٰذَا الْكِتَابِ} : « l'auteur de ce livre ». Le premier terme de l'annexion n'a pas de tanwin."
+    },
+    {
+      "id": "medine-t3.l16.vocab-1#12",
+      "type": "order",
+      "fr": "Ceci est un livre volumineux.",
+      "answers": [["هٰذَا", "كِتَابٌ", "ضَخْمٌ"]],
+      "punctuation": ".",
+      "explain": "{ar|هٰذَا} + le nom {ar|كِتَابٌ} + l'adjectif {ar|ضَخْمٌ}."
+    },
+    {
+      "id": "medine-t3.l16.vocab-1#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le livre est complet.",
+      "answers": ["الْكِتَابُ وَافٍ."],
+      "explain": "{ar|وَافٍ} est un nom à finale défectueuse : indéfini, il perd son {ar|ي} et prend un tanwin kasra."
+    }
+  ]
+}

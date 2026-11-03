@@ -1,0 +1,154 @@
+{
+  "id": "medine-t3.l16.grammar-4",
+  "type": "grammar",
+  "title": "Un alif après la 1ʳᵉ lettre",
+  "icon": "pen",
+  "screens": [
+    {
+      "id": "medine-t3.l16.grammar-4#1",
+      "type": "tip",
+      "title": "Trois façons d'ajouter une lettre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un verbe de trois lettres peut recevoir **une seule lettre** de plus de **trois** façons. Le professeur en donne les trois mesures :"
+        },
+        {
+          "type": "table",
+          "header": ["Mesure", "Lettre ajoutée", "Exemple"],
+          "rows": [
+            ["{ar|فَاعَلَ}", "un alif après la 1ʳᵉ lettre", "{ar|كَاتَبَ}"],
+            ["{ar|فَعَّلَ}", "la 2ᵉ lettre est doublée", "{ar|سَجَّلَ}"],
+            ["{ar|أَفْعَلَ}", "une hamza au début", "{ar|أَكْرَمَ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Cette activité étudie {ar|فَاعَلَ}. {ar|فَعَّلَ} et {ar|أَفْعَلَ} ont chacune la leur."
+        }
+      ]
+    },
+    { "id": "medine-t3.l16.grammar-4#2", "type": "present", "item": "w:kaataba" },
+    { "id": "medine-t3.l16.grammar-4#3", "type": "present", "item": "w:qaatala" },
+    {
+      "id": "medine-t3.l16.grammar-4#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|كَاتَبَ} (mesure {ar|فَاعَلَ}), où est la lettre ajoutée ?" },
+      "choices": [
+        { "fr": "un alif entre la 1ʳᵉ et la 2ᵉ lettre de la racine" },
+        { "fr": "une hamza au début" },
+        { "fr": "la 2ᵉ lettre est doublée" }
+      ],
+      "answer": 0,
+      "explain": "{ar|فَاعَلَ} : l'alif vient après la {ar|فَاءُ}. La hamza au début est la marque de {ar|أَفْعَلَ} ; la lettre doublée, celle de {ar|فَعَّلَ}."
+    },
+    {
+      "id": "medine-t3.l16.grammar-4#5",
+      "type": "tip",
+      "title": "Les quatre formes de {ar|فَاعَلَ}",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action"],
+          "rows": [
+            ["{ar|فَاعَلَ}", "{ar|يُفَاعِلُ}", "{ar|فَاعِلْ}", "{ar|مُفَاعَلَةٌ} ou {ar|فِعَالٌ}"],
+            ["{ar|كَاتَبَ}", "{ar|يُكَاتِبُ}", "{ar|كَاتِبْ}", "{ar|مُكَاتَبَةٌ}"],
+            ["{ar|سَافَرَ}", "{ar|يُسَافِرُ}", "{ar|سَافِرْ}", "{ar|مُسَافَرَةٌ}"],
+            ["{ar|قَاتَلَ}", "{ar|يُقَاتِلُ}", "{ar|قَاتِلْ}", "{ar|قِتَالٌ}"],
+            ["{ar|عَالَجَ}", "{ar|يُعَالِجُ}", "{ar|عَالِجْ}", "{ar|عِلَاجٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Au présent, la 1ʳᵉ lettre porte une **damma** ({ar|يُ}) et la lettre avant la dernière une **kasra** ({ar|يُكَاتِبُ})."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Souvent, le verbe en {ar|فَاعَلَ} dit que l'action est **dirigée vers quelqu'un** ou faite **avec quelqu'un** : {ar|كَاتَبَ} (écrire à), {ar|قَاتَلَ} (combattre quelqu'un)."
+        }
+      ]
+    },
+    { "id": "medine-t3.l16.grammar-4#6", "type": "present", "item": "w:aalaja" },
+    {
+      "id": "medine-t3.l16.grammar-4#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:kaataba", "w:qaatala", "w:aalaja", "w:safara"]
+    },
+    {
+      "id": "medine-t3.l16.grammar-4#8",
+      "type": "question",
+      "prompt": { "fr": "Au présent de {ar|فَاعَلَ}, quelle voyelle porte la lettre **avant la dernière** ?" },
+      "choices": [ { "fr": "une kasra" }, { "fr": "une fatha" }, { "fr": "une damma" } ],
+      "answer": 0,
+      "explain": "{ar|يُكَاتِبُ}, {ar|يُسَافِرُ}, {ar|يُقَاتِلُ} : la lettre avant la dernière a une kasra. La damma est sur la 1ʳᵉ lettre ({ar|يُ})."
+    },
+    {
+      "id": "medine-t3.l16.grammar-4#9",
+      "type": "fill_gap",
+      "sentence": "زَيْدٌ {0} صَدِيقَهُ.",
+      "fr": "Zayd écrit à son ami.",
+      "gaps": [ { "answers": ["يُكَاتِبُ"] } ],
+      "options": ["يُكَاتِبُ", "كَتَبَ", "اُكْتُبْ"],
+      "explain": "Le présent de {ar|كَاتَبَ} est {ar|يُكَاتِبُ}. {ar|كَتَبَ} est le passé du verbe simple ; {ar|اُكْتُبْ} est l'impératif de ce verbe simple."
+    },
+    {
+      "id": "medine-t3.l16.grammar-4#10",
+      "type": "fill_gap",
+      "sentence": "{0} صَدِيقَكَ يَا زَيْدُ.",
+      "fr": "Écris à ton ami, Zayd !",
+      "gaps": [ { "answers": ["كَاتِبْ"] } ],
+      "options": ["كَاتِبْ", "كَتَبَ", "يُكَاتِبُ"],
+      "explain": "L'impératif de {ar|كَاتَبَ} est {ar|كَاتِبْ} : on garde l'alif, la lettre avant la dernière a une kasra, et la dernière un sukūn."
+    },
+    {
+      "id": "medine-t3.l16.grammar-4#11",
+      "type": "tip",
+      "title": "Le nom d'action de {ar|فَاعَلَ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne **deux modèles** pour le nom d'action de {ar|فَاعَلَ} : {ar|مُفَاعَلَةٌ} et {ar|فِعَالٌ}."
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "Nom d'action", "Modèle"],
+          "rows": [
+            ["{ar|كَاتَبَ}", "{ar|مُكَاتَبَةٌ}", "{ar|مُفَاعَلَةٌ}"],
+            ["{ar|سَافَرَ}", "{ar|مُسَافَرَةٌ}", "{ar|مُفَاعَلَةٌ}"],
+            ["{ar|قَاتَلَ}", "{ar|قِتَالٌ}", "{ar|فِعَالٌ}"],
+            ["{ar|عَالَجَ}", "{ar|عِلَاجٌ}", "{ar|فِعَالٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Pour chaque verbe, c'est l'usage qui décide lequel des deux modèles (ou les deux) existe : vérifie dans un dictionnaire."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l16.grammar-4#12",
+      "type": "sort",
+      "categories": [ { "ar": "مُفَاعَلَةٌ" }, { "ar": "فِعَالٌ" } ],
+      "cards": [
+        { "ar": "مُكَاتَبَةٌ", "category": 0 },
+        { "ar": "مُسَافَرَةٌ", "category": 0 },
+        { "ar": "قِتَالٌ", "category": 1 },
+        { "ar": "عِلَاجٌ", "category": 1 }
+      ],
+      "instruction": "Range chaque nom d'action selon son modèle.",
+      "explain": "{ar|مُكَاتَبَةٌ} et {ar|مُسَافَرَةٌ} commencent par {ar|مُ} et finissent par {ar|ة} ({ar|مُفَاعَلَةٌ}). {ar|قِتَالٌ} et {ar|عِلَاجٌ} ont une kasra puis un alif ({ar|فِعَالٌ})."
+    },
+    {
+      "id": "medine-t3.l16.grammar-4#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd a écrit à son ami.",
+      "answers": ["كَاتَبَ زَيْدٌ صَدِيقَهُ.", "زَيْدٌ كَاتَبَ صَدِيقَهُ."],
+      "explain": "{ar|كَاتَبَ} (« il a écrit à »), puis {ar|زَيْدٌ} (celui qui fait l'action), puis {ar|صَدِيقَهُ} à l'accusatif."
+    }
+  ]
+}

@@ -202,6 +202,17 @@ Le `number` d'un chapitre est l'ordre des chapitres (affiché « Chapitre N »),
 - **Une imprécision du PDF** : la diapositive écrit `النَّكِرَةُ هُوَ الْأَصْلُ…` ; ne citer que le fragment sûr.
 - **Pluriel absent du PDF** (`يَدٌ`) : accepter tous les pluriels des dictionnaires (`أَيْدٍ`, `أَيَادِي`) et le dire dans l'explication.
 
+## 2 terdecies. Tome 3, cours 16 (`medine-t3/l16`, la balance morphologique) : pièges rencontrés
+
+- **Des choix qui ne diffèrent que par les harakat** sont partout dans une leçon de morphologie (`يَجْلِسُ` / `يَجْلَسُ`, `مُسَجِّلٌ` / `مُسَجَّلٌ`, `يَرْحَمْ` / `يُرْحَمْ`) : le validateur refuse deux choix, deux étiquettes d'`order` ou un distracteur de `mcq` de même squelette. Poser la voyelle en `question` française (« une kasra ? »), la forme en `typing` (`typ_q`), et choisir des distracteurs de squelette différent (nom d'action, autre racine).
+- **Un mot de mesure après `عَلَى وَزْنِ`** est au génitif (`مَفْعَلٍ`, `مَفْعُولٍ`) ; les formes de verbe (`فَاعَلَ`, `أَفْعَلَ`) sont diptotes et ne changent pas.
+- **L'impératif devant un mot à hamza de liaison** prend une kasra (`سَجِّلِ اسْمَكَ`) : vérifier chaque `fill_gap` d'impératif et ce qui suit.
+- **Les règles de morphologie sont presque toutes « pour le verbe sain »** : shadda = lettre ajoutée (pas pour `مَدَّ`, `اِشْتَدَّ`), participes actif et passif (finale défectueuse : `مُصَلٍّ` / `مُصَلًّى`), impératif (`كُلْ`, `خُذْ`, `قُلْ`), présent d'un verbe (`فَعُلَ` seul est sûr). Écrire « pour un verbe sain », « en général », « souvent ».
+- **« La 2ᵉ lettre du présent »** est ambigu (dans `يَكْتُبُ`, la 2ᵉ lettre écrite est le `ك`) : dire « la `عَيْنُ` (la 2ᵉ lettre de la racine) ».
+- **Un verbe augmenté est un participe** : `مُكَيِّفٌ`, `مُلَوَّنٌ`, `مُؤَلِّفٌ`, `مُخَيَّمٌ`… ; le vocabulaire du livre se prête à des exercices de forme (participe actif / passif / lieu).
+- **Hamza** : `هَنَّأَ` → `يُهَنِّئُ`, `تَهْنِئَةٌ` (hamza sur yāʾ après une kasra), `يُؤَرْسِلُ` (hamza à fatha après damma, sur wāw) ; ne jamais écrire `يُأَرْسِلُ`.
+- **Le livre écrit `لِنَسْمَعَ`** (fatha) pour un lām de l'ordre : lire le jussif et le noter dans `docs/sources-t3-lecon-N.md`.
+
 ## 3. Vérifications automatiques
 
 ```

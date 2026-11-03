@@ -1,0 +1,114 @@
+{
+  "id": "medine-t3.l16.practice-2",
+  "type": "grammar",
+  "title": "Trois lettres ou quatre",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l16.practice-2#1",
+      "type": "tip",
+      "title": "Exercice 1 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre demande deux choses : distinguer le verbe de trois lettres du verbe de quatre lettres, puis le verbe dépouillé du verbe augmenté."
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "Sens"],
+          "rows": [
+            ["{ar|تَرْجَمَ}", "il a traduit"],
+            ["{ar|هَرْوَلَ}", "il a marché d'un pas pressé, il a trottiné"],
+            ["{ar|بَعْثَرَ}", "il a éparpillé, il a dispersé"],
+            ["{ar|حَفِظَ}", "il a mémorisé"],
+            ["{ar|نَامَ}", "il a dormi (racine {ar|ن} {ar|و} {ar|م})"],
+            ["{ar|دَعَا}", "il a invoqué (racine {ar|د} {ar|ع} {ar|و})"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Dans {ar|نَامَ} et {ar|دَعَا}, un alif cache une lettre de la racine ({ar|و}) : il y a bien **trois** lettres de racine."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l16.practice-2#2",
+      "type": "sort",
+      "categories": [ { "ar": "ثُلَاثِيٌّ" }, { "ar": "رُبَاعِيٌّ" } ],
+      "cards": [
+        { "ar": "حَفِظَ", "category": 0 },
+        { "ar": "نَامَ", "category": 0 },
+        { "ar": "خَرَجَ", "category": 0 },
+        { "ar": "دَعَا", "category": 0 },
+        { "ar": "تَرْجَمَ", "category": 1 },
+        { "ar": "هَرْوَلَ", "category": 1 },
+        { "ar": "بَعْثَرَ", "category": 1 }
+      ],
+      "instruction": "Range chaque verbe : trois lettres de racine ou quatre ?",
+      "explain": "{ar|حَفِظَ} ({ar|ح ف ظ}), {ar|نَامَ} ({ar|ن و م}), {ar|خَرَجَ} ({ar|خ ر ج}), {ar|دَعَا} ({ar|د ع و}) : trois lettres. {ar|تَرْجَمَ} ({ar|ت ر ج م}), {ar|هَرْوَلَ} ({ar|ه ر و ل}), {ar|بَعْثَرَ} ({ar|ب ع ث ر}) : quatre."
+    },
+    {
+      "id": "medine-t3.l16.practice-2#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la racine de {ar|دَعَا} ?" },
+      "choices": [ { "fr": "{ar|د} {ar|ع} {ar|و}" }, { "fr": "{ar|د} {ar|ع} seulement" }, { "fr": "{ar|د} {ar|ع} {ar|ا}" } ],
+      "answer": 0,
+      "explain": "L'alif final de {ar|دَعَا} est la trace d'un {ar|و} (on le voit dans {ar|يَدْعُو}) : trois lettres de racine, {ar|د} {ar|ع} {ar|و}."
+    },
+    {
+      "id": "medine-t3.l16.practice-2#4",
+      "type": "sort",
+      "categories": [ { "ar": "مُجَرَّدٌ" }, { "ar": "مَزِيدٌ فِيهِ" } ],
+      "cards": [
+        { "ar": "صَدَّقَ", "category": 1 },
+        { "ar": "قَرَأَ", "category": 0 },
+        { "ar": "فَتَحَ", "category": 0 },
+        { "ar": "أَسْلَمَ", "category": 1 },
+        { "ar": "تَقَبَّلَ", "category": 1 }
+      ],
+      "instruction": "Range chaque verbe : dépouillé ou augmenté ?",
+      "explain": "{ar|صَدَّقَ} (le {ar|د} doublé), {ar|أَسْلَمَ} (la hamza) et {ar|تَقَبَّلَ} (le {ar|ت} et le {ar|ب} doublé) ont des lettres ajoutées. {ar|قَرَأَ} et {ar|فَتَحَ} n'ont que les trois lettres de leur racine."
+    },
+    {
+      "id": "medine-t3.l16.practice-2#5",
+      "type": "sort",
+      "categories": [ { "ar": "مُجَرَّدٌ" }, { "ar": "مَزِيدٌ فِيهِ" } ],
+      "cards": [
+        { "ar": "سَمِعَ", "category": 0 },
+        { "ar": "اِسْتَقْبَلَ", "category": 1 },
+        { "ar": "كَوَى", "category": 0 },
+        { "ar": "وَقَفَ", "category": 0 },
+        { "ar": "اِشْتَرَى", "category": 1 }
+      ],
+      "instruction": "Encore cinq verbes : dépouillé ou augmenté ?",
+      "explain": "{ar|اِسْتَقْبَلَ} (hamza de liaison, {ar|س}, {ar|ت}) et {ar|اِشْتَرَى} (hamza de liaison et {ar|ت}) sont augmentés. {ar|سَمِعَ}, {ar|كَوَى} et {ar|وَقَفَ} sont dépouillés."
+    },
+    {
+      "id": "medine-t3.l16.practice-2#6",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|أَسْلَمَ}, quelle lettre est ajoutée à la racine {ar|س} {ar|ل} {ar|م} ?" },
+      "choices": [ { "fr": "la hamza du début" }, { "fr": "le {ar|س}" }, { "fr": "le {ar|م}" } ],
+      "answer": 0,
+      "explain": "{ar|أَسْلَمَ} = hamza + {ar|س} {ar|ل} {ar|م} : la mesure {ar|أَفْعَلَ}."
+    },
+    {
+      "id": "medine-t3.l16.practice-2#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا وَزْنُ بَسْمَلَ؟",
+      "answers": ["وَزْنُهُ فَعْلَلَ.", "فَعْلَلَ", "عَلَى وَزْنِ فَعْلَلَ."],
+      "fr": "Sa mesure est « faʿlala ».",
+      "explain": "{ar|بَسْمَلَ} a quatre lettres de racine : {ar|ب} ({ar|فَ}), {ar|س} ({ar|عْ}), {ar|م} ({ar|لْ}), {ar|ل} (le deuxième {ar|لَ}) : {ar|فَعْلَلَ}."
+    },
+    {
+      "id": "medine-t3.l16.practice-2#8",
+      "type": "fill_gap",
+      "sentence": "تَرْجَمَ فِعْلٌ {0}.",
+      "fr": "« Tarjama » est un verbe de quatre lettres.",
+      "gaps": [ { "answers": ["رُبَاعِيٌّ"] } ],
+      "options": ["رُبَاعِيٌّ", "ثُلَاثِيٌّ", "مَزِيدٌ فِيهِ"],
+      "explain": "{ar|تَرْجَمَ} a quatre lettres de racine ({ar|ت} {ar|ر} {ar|ج} {ar|م}) : il est {ar|رُبَاعِيٌّ}. Il n'a aucune lettre ajoutée, donc il n'est pas {ar|مَزِيدٌ فِيهِ}."
+    }
+  ]
+}

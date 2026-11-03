@@ -1,0 +1,158 @@
+{
+  "id": "medine-t3.l16.grammar-2",
+  "type": "grammar",
+  "title": "Dépouillé ou augmenté",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t3.l16.grammar-2#1",
+      "type": "tip",
+      "title": "Le verbe dépouillé et le verbe augmenté",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur partage les verbes en deux familles : celui dont **toutes les lettres** sont de la racine, et celui à qui on a **ajouté** des lettres."
+        },
+        {
+          "type": "table",
+          "header": ["Sorte de verbe", "Définition du livre", "Exemples"],
+          "rows": [
+            [
+              "{ar|مُجَرَّدٌ} (dépouillé)",
+              "{ar|مَا كَانَتْ جَمِيعُ أَحْرُفِهِ أَصْلِيَّةً} : toutes ses lettres sont de la racine",
+              "{ar|كَتَبَ}"
+            ],
+            [
+              "{ar|مَزِيدٌ فِيهِ} (augmenté)",
+              "{ar|مَا زِيدَ فِيهِ حَرْفٌ أَوْ أَكْثَرُ عَلَى أَحْرُفِهِ الْأَصْلِيَّةِ} : on lui a ajouté une lettre ou plus",
+              "{ar|كَاتَبَ}, {ar|تَكَاتَبَ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "{ar|مُجَرَّدٌ} se lit « dépouillé de toute addition » : le professeur écrit {ar|مُجَرَّدٌ عَنْ زِيَادَةٍ}."
+        }
+      ]
+    },
+    { "id": "medine-t3.l16.grammar-2#2", "type": "present", "item": "w:mazid-fih" },
+    { "id": "medine-t3.l16.grammar-2#3", "type": "present", "item": "w:harf-asli" },
+    {
+      "id": "medine-t3.l16.grammar-2#4",
+      "type": "question",
+      "prompt": { "fr": "Le verbe {ar|كَتَبَ} a trois lettres, toutes de la racine. Est-il dépouillé ou augmenté ?" },
+      "choices": [ { "fr": "{ar|مُجَرَّدٌ}" }, { "fr": "{ar|مَزِيدٌ فِيهِ}" } ],
+      "answer": 0,
+      "shuffle": false,
+      "explain": "Aucune lettre n'a été ajoutée à {ar|ك} {ar|ت} {ar|ب} : il est {ar|مُجَرَّدٌ}. {ar|كَاتَبَ}, avec son alif ajouté, est {ar|مَزِيدٌ فِيهِ}."
+    },
+    {
+      "id": "medine-t3.l16.grammar-2#5",
+      "type": "tip",
+      "title": "Trois lettres de racine, ou quatre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "On classe aussi le verbe d'après le **nombre de lettres de sa racine** (et non de lettres écrites) :"
+        },
+        {
+          "type": "table",
+          "header": ["Sorte", "Définition du livre", "Exemples", "Mesure"],
+          "rows": [
+            [
+              "{ar|ثُلَاثِيٌّ}",
+              "{ar|مَا كَانَ فِيهِ ثَلَاثَةُ أَحْرُفٍ أَصْلِيَّةٍ} : trois lettres de racine",
+              "{ar|دَخَلَ}, {ar|كَتَبَ}, {ar|شَرِبَ}",
+              "{ar|فَعَلَ}"
+            ],
+            [
+              "{ar|رُبَاعِيٌّ}",
+              "{ar|مَا كَانَ فِيهِ أَرْبَعَةُ أَحْرُفٍ أَصْلِيَّةٍ} : quatre lettres de racine",
+              "{ar|تَرْجَمَ} (« traduire »), {ar|هَرْوَلَ} (« trottiner »), {ar|بَسْمَلَ} (dire « bismillāh »)",
+              "{ar|فَعْلَلَ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "{ar|كَاتَبَ} s'écrit avec quatre lettres, mais sa racine n'en a que trois : c'est un verbe {ar|ثُلَاثِيٌّ} augmenté, pas un verbe {ar|رُبَاعِيٌّ}."
+        }
+      ]
+    },
+    { "id": "medine-t3.l16.grammar-2#6", "type": "present", "item": "w:ruba-i" },
+    {
+      "id": "medine-t3.l16.grammar-2#7",
+      "type": "question",
+      "prompt": { "fr": "Combien de lettres de racine a le verbe {ar|بَسْمَلَ} ?" },
+      "choices": [ { "fr": "quatre" }, { "fr": "trois" }, { "fr": "cinq" } ],
+      "answer": 0,
+      "explain": "{ar|ب} {ar|س} {ar|م} {ar|ل} : quatre lettres, toutes de la racine. C'est un verbe {ar|رُبَاعِيٌّ}, sur la mesure {ar|فَعْلَلَ}."
+    },
+    {
+      "id": "medine-t3.l16.grammar-2#8",
+      "type": "sort",
+      "categories": [ { "ar": "ثُلَاثِيٌّ" }, { "ar": "رُبَاعِيٌّ" } ],
+      "cards": [
+        { "ar": "كَتَبَ", "category": 0 },
+        { "ar": "دَخَلَ", "category": 0 },
+        { "ar": "شَرِبَ", "category": 0 },
+        { "ar": "بَسْمَلَ", "category": 1 },
+        { "ar": "تَرْجَمَ", "category": 1 },
+        { "ar": "هَرْوَلَ", "category": 1 }
+      ],
+      "instruction": "Range chaque verbe : trois lettres de racine ou quatre ?",
+      "explain": "{ar|كَتَبَ}, {ar|دَخَلَ}, {ar|شَرِبَ} ont trois lettres de racine. {ar|بَسْمَلَ}, {ar|تَرْجَمَ} (traduire) et {ar|هَرْوَلَ} (trottiner : le {ar|و} fait partie de la racine) en ont quatre."
+    },
+    {
+      "id": "medine-t3.l16.grammar-2#9",
+      "type": "tip",
+      "title": "Séparer la racine des lettres ajoutées",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour savoir si un verbe est augmenté, retrouve sa racine, puis regarde ce qui reste :"
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "Racine", "Lettres ajoutées"],
+          "rows": [
+            ["{ar|كَاتَبَ}", "{ar|ك} {ar|ت} {ar|ب}", "un alif après la 1ʳᵉ lettre"],
+            ["{ar|أَكْرَمَ}", "{ar|ك} {ar|ر} {ar|م}", "une hamza au début"],
+            ["{ar|سَجَّلَ}", "{ar|س} {ar|ج} {ar|ل}", "le {ar|ج} est doublé (shadda)"],
+            ["{ar|اِسْتَغْفَرَ}", "{ar|غ} {ar|ف} {ar|ر}", "{ar|اِسْتَ} au début (trois lettres)"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Dans un verbe de trois lettres comme {ar|سَجَّلَ}, une **shadda** sur la 2ᵉ lettre veut dire que cette lettre est écrite deux fois : la deuxième est la lettre ajoutée. Attention au verbe doublé ({ar|مَدَّ}, {ar|اِشْتَدَّ}) : ses deux lettres identiques sont toutes les deux de la racine."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l16.grammar-2#10",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|سَجَّلَ}, la lettre ajoutée à la racine est le {ar|ج} doublé." },
+      "answer": true,
+      "explain": "La racine est {ar|س} {ar|ج} {ar|ل} ; la shadda double le {ar|ج} : c'est la lettre ajoutée. Le verbe est {ar|مَزِيدٌ فِيهِ}."
+    },
+    {
+      "id": "medine-t3.l16.grammar-2#11",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|أَكْرَمَ}, quelle lettre est ajoutée à la racine {ar|ك} {ar|ر} {ar|م} ?" },
+      "choices": [ { "fr": "la hamza du début" }, { "fr": "le {ar|ر}" }, { "fr": "le {ar|م}" } ],
+      "answer": 0,
+      "explain": "{ar|أَكْرَمَ} = hamza + {ar|ك} {ar|ر} {ar|م}. La hamza est la lettre ajoutée : c'est la mesure {ar|أَفْعَلَ}."
+    },
+    {
+      "id": "medine-t3.l16.grammar-2#12",
+      "type": "fill_gap",
+      "sentence": "الْفِعْلُ {0} مَا كَانَ فِيهِ ثَلَاثَةُ أَحْرُفٍ أَصْلِيَّةٍ.",
+      "fr": "Le verbe « de trois lettres » est celui qui a trois lettres de racine.",
+      "gaps": [ { "answers": ["الثُّلَاثِيُّ"] } ],
+      "options": ["الثُّلَاثِيُّ", "الرُّبَاعِيُّ", "الْمَزِيدُ"],
+      "explain": "C'est la définition du professeur : {ar|الثُّلَاثِيُّ} a trois lettres de racine ; {ar|الرُّبَاعِيُّ} en a quatre."
+    }
+  ]
+}

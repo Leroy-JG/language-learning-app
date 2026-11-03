@@ -1,0 +1,160 @@
+{
+  "id": "medine-t3.l16.grammar-6",
+  "type": "grammar",
+  "title": "Une hamza devant",
+  "icon": "pen",
+  "screens": [
+    {
+      "id": "medine-t3.l16.grammar-6#1",
+      "type": "tip",
+      "title": "Le verbe {ar|أَفْعَلَ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Avec {ar|أَفْعَلَ}, une **hamza** s'ajoute **devant** les trois lettres de la racine."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action"],
+          "rows": [
+            ["{ar|أَفْعَلَ}", "{ar|يُفْعِلُ}", "{ar|أَفْعِلْ}", "{ar|إِفْعَالًا}"],
+            ["{ar|أَرْسَلَ}", "{ar|يُرْسِلُ}", "{ar|أَرْسِلْ}", "{ar|إِرْسَالًا}"],
+            ["{ar|أَطْعَمَ}", "{ar|يُطْعِمُ}", "{ar|أَطْعِمْ}", "{ar|إِطْعَامًا}"],
+            ["{ar|أَحْسَنَ}", "{ar|يُحْسِنُ}", "{ar|أَحْسِنْ}", "{ar|إِحْسَانًا}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "La hamza de {ar|أَفْعَلَ} est une **hamza de coupure** : elle se prononce toujours, contrairement à la hamza de liaison de {ar|اِجْلِسْ} ou {ar|اُكْتُبْ}. Les formes {ar|فَاعَلَ} et {ar|فَعَّلَ} n'ont aucune hamza à l'impératif."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Au présent, **la hamza tombe** : {ar|يُرْسِلُ}, et non {ar|يُؤَرْسِلُ}. La 1ʳᵉ lettre a une damma et la lettre avant la dernière une kasra, comme pour {ar|فَاعَلَ} et {ar|فَعَّلَ}."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Souvent, {ar|أَفْعَلَ} **fait faire** l'action : {ar|خَرَجَ} (« sortir ») devient {ar|أَخْرَجَ} (« faire sortir »), {ar|دَخَلَ} (« entrer ») devient {ar|أَدْخَلَ} (« faire entrer »)."
+        }
+      ]
+    },
+    { "id": "medine-t3.l16.grammar-6#2", "type": "present", "item": "w:arsala" },
+    { "id": "medine-t3.l16.grammar-6#3", "type": "present", "item": "w:atama" },
+    {
+      "id": "medine-t3.l16.grammar-6#4",
+      "type": "question",
+      "prompt": { "fr": "Que devient la hamza de {ar|أَرْسَلَ} au présent ?" },
+      "choices": [ { "fr": "Elle tombe" }, { "fr": "Elle reste" }, { "fr": "Elle se transforme en alif" } ],
+      "answer": 0,
+      "explain": "Au présent, la hamza du début disparaît : {ar|يُرْسِلُ}. Elle réapparaît à l'impératif ({ar|أَرْسِلْ}) et au nom d'action ({ar|إِرْسَالًا})."
+    },
+    {
+      "id": "medine-t3.l16.grammar-6#5",
+      "type": "fill_gap",
+      "sentence": "زَيْدٌ {0} كِتَابًا إِلَى صَدِيقِهِ.",
+      "fr": "Zayd envoie un livre à son ami.",
+      "gaps": [ { "answers": ["يُرْسِلُ"] } ],
+      "options": ["يُرْسِلُ", "أَرْسَلَ", "إِرْسَالٌ"],
+      "explain": "Le présent de {ar|أَرْسَلَ} est {ar|يُرْسِلُ} : plus de hamza. {ar|أَرْسَلَ} est le passé (« a envoyé ») ; {ar|إِرْسَالٌ} est un nom."
+    },
+    {
+      "id": "medine-t3.l16.grammar-6#6",
+      "type": "fill_gap",
+      "sentence": "{0} هٰذَا الْكِتَابَ إِلَى صَدِيقِكَ.",
+      "fr": "Envoie ce livre à ton ami.",
+      "gaps": [ { "answers": ["أَرْسِلْ"] } ],
+      "options": ["أَرْسِلْ", "يُرْسِلُ", "إِرْسَالًا"],
+      "explain": "L'impératif de {ar|أَرْسَلَ} est {ar|أَرْسِلْ} : la hamza est de retour, avec une fatha, et la lettre avant la dernière a une kasra."
+    },
+    {
+      "id": "medine-t3.l16.grammar-6#7",
+      "type": "tip",
+      "title": "Les noms d'action des trois formes",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Forme", "Nom d'action", "Exemple"],
+          "rows": [
+            ["{ar|فَاعَلَ}", "{ar|مُفَاعَلَةٌ} ou {ar|فِعَالٌ}", "{ar|مُكَاتَبَةٌ}, {ar|قِتَالٌ}"],
+            ["{ar|فَعَّلَ}", "{ar|تَفْعِيلٌ} (ou {ar|تَفْعِلَةٌ})", "{ar|تَسْجِيلٌ}, {ar|تَسْمِيَةٌ}"],
+            ["{ar|أَفْعَلَ}", "{ar|إِفْعَالٌ}", "{ar|إِرْسَالٌ}, {ar|إِحْسَانٌ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l16.grammar-6#8",
+      "type": "sort",
+      "categories": [ { "ar": "فَاعَلَ" }, { "ar": "فَعَّلَ" }, { "ar": "أَفْعَلَ" } ],
+      "cards": [
+        { "ar": "مُكَاتَبَةٌ", "category": 0 },
+        { "ar": "تَسْجِيلٌ", "category": 1 },
+        { "ar": "تَقْدِيمٌ", "category": 1 },
+        { "ar": "إِرْسَالٌ", "category": 2 },
+        { "ar": "إِحْسَانٌ", "category": 2 },
+        { "ar": "قِتَالٌ", "category": 0 }
+      ],
+      "instruction": "Range chaque nom d'action selon la forme de son verbe.",
+      "explain": "{ar|مُكَاتَبَةٌ} et {ar|قِتَالٌ} : verbes en {ar|فَاعَلَ}. {ar|تَسْجِيلٌ} et {ar|تَقْدِيمٌ} : verbes en {ar|فَعَّلَ}. {ar|إِرْسَالٌ} et {ar|إِحْسَانٌ} : verbes en {ar|أَفْعَلَ}."
+    },
+    {
+      "id": "medine-t3.l16.grammar-6#9",
+      "type": "tip",
+      "title": "Et quand on ajoute deux ou trois lettres ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur annonce aussi les formes qui reçoivent **deux** ou **trois** lettres. Tu en connais déjà beaucoup de verbes :"
+        },
+        {
+          "type": "table",
+          "header": ["Lettres ajoutées", "Mesure", "Un verbe que tu connais"],
+          "rows": [
+            ["deux", "{ar|تَفَعَّلَ}", "{ar|تَكَلَّمَ} (parler)"],
+            ["deux", "{ar|تَفَاعَلَ}", "{ar|تَنَاوَلَ} (prendre)"],
+            ["deux", "{ar|اِفْتَعَلَ}", "{ar|اِشْتَرَى} (acheter)"],
+            ["deux", "{ar|اِنْفَعَلَ}", "{ar|اِنْصَرَفَ} (partir)"],
+            ["deux", "{ar|اِفْعَلَّ}", "{ar|اِحْمَرَّ} (devenir rouge)"],
+            ["trois", "{ar|اِسْتَفْعَلَ}", "{ar|اِسْتَقْبَلَ} (se diriger vers)"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Tu verras ces formes une à une dans les prochains cours : ici, on les repère seulement."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l16.grammar-6#10",
+      "type": "sort",
+      "categories": [ { "fr": "une lettre" }, { "fr": "deux lettres" }, { "fr": "trois lettres" } ],
+      "cards": [
+        { "ar": "كَاتَبَ", "category": 0 },
+        { "ar": "أَرْسَلَ", "category": 0 },
+        { "ar": "تَكَلَّمَ", "category": 1 },
+        { "ar": "اِشْتَرَى", "category": 1 },
+        { "ar": "اِسْتَقْبَلَ", "category": 2 },
+        { "ar": "اِسْتَفَادَ", "category": 2 }
+      ],
+      "instruction": "Range chaque verbe : combien de lettres ont été ajoutées à sa racine ?",
+      "explain": "{ar|كَاتَبَ} (alif) et {ar|أَرْسَلَ} (hamza) : une lettre. {ar|تَكَلَّمَ} (un {ar|ت} et un doublement) et {ar|اِشْتَرَى} (une hamza de liaison et un {ar|ت}) : deux. {ar|اِسْتَقْبَلَ} et {ar|اِسْتَفَادَ} (une hamza de liaison, un {ar|س} et un {ar|ت}) : trois."
+    },
+    {
+      "id": "medine-t3.l16.grammar-6#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd a envoyé un livre à son ami.",
+      "answers": [
+        "أَرْسَلَ زَيْدٌ كِتَابًا إِلَى صَدِيقِهِ.",
+        "زَيْدٌ أَرْسَلَ كِتَابًا إِلَى صَدِيقِهِ.",
+        "أَرْسَلَ زَيْدٌ كِتَابًا لِصَدِيقِهِ.",
+        "أَرْسَلَ زَيْدٌ إِلَى صَدِيقِهِ كِتَابًا.",
+        "أَرْسَلَ زَيْدٌ لِصَدِيقِهِ كِتَابًا."
+      ],
+      "explain": "{ar|أَرْسَلَ} (« il a envoyé »), {ar|زَيْدٌ}, {ar|كِتَابًا} (complément d'objet à l'accusatif), puis {ar|إِلَى صَدِيقِهِ}."
+    }
+  ]
+}

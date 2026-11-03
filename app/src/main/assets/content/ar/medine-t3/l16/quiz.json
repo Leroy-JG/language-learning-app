@@ -1,0 +1,164 @@
+{
+  "id": "medine-t3.l16.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "screens": [
+    {
+      "id": "medine-t3.l16.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la mesure du verbe de trois lettres sans lettre ajoutée ?" },
+      "choices": [ { "ar": "فَعَلَ" }, { "ar": "فَاعَلَ" }, { "ar": "أَفْعَلَ" } ],
+      "answer": 0,
+      "explain": "{ar|فَعَلَ} : les trois lettres de la racine, sans rien d'ajouté. {ar|فَاعَلَ} a un alif en plus et {ar|أَفْعَلَ} une hamza."
+    },
+    {
+      "id": "medine-t3.l16.quiz#2",
+      "type": "sort",
+      "categories": [ { "ar": "ثُلَاثِيٌّ" }, { "ar": "رُبَاعِيٌّ" } ],
+      "cards": [
+        { "ar": "جَلَسَ", "category": 0 },
+        { "ar": "فَتَحَ", "category": 0 },
+        { "ar": "تَرْجَمَ", "category": 1 },
+        { "ar": "هَرْوَلَ", "category": 1 }
+      ],
+      "instruction": "Range chaque verbe : trois lettres de racine ou quatre ?",
+      "explain": "{ar|جَلَسَ} et {ar|فَتَحَ} ont trois lettres de racine. {ar|تَرْجَمَ} et {ar|هَرْوَلَ} en ont quatre."
+    },
+    {
+      "id": "medine-t3.l16.quiz#3",
+      "type": "fill_gap",
+      "sentence": "مَكْتَبٌ عَلَى وَزْنِ {0}.",
+      "fr": "« Maktab » est sur la mesure « mafʿal ».",
+      "gaps": [ { "answers": ["مَفْعَلٍ"] } ],
+      "options": ["مَفْعَلٍ", "مَفْعُولٍ", "فَاعِلٍ"],
+      "explain": "{ar|مَكْتَبٌ} : {ar|مَ} + les trois lettres de la racine = {ar|مَفْعَلٌ}, au génitif après {ar|وَزْنِ} : {ar|مَفْعَلٍ}. {ar|مَفْعُولٍ} aurait un {ar|و} ; {ar|فَاعِلٍ} un alif."
+    },
+    {
+      "id": "medine-t3.l16.quiz#4",
+      "type": "question",
+      "prompt": { "fr": "Combien de modèles a le verbe de trois lettres sans lettre ajoutée ?" },
+      "choices": [ { "fr": "six" }, { "fr": "trois" }, { "fr": "dix" } ],
+      "answer": 0,
+      "explain": "Six : {ar|فَعَلَ يَفْعُلُ}, {ar|فَعَلَ يَفْعِلُ}, {ar|فَعَلَ يَفْعَلُ}, {ar|فَعِلَ يَفْعَلُ}, {ar|فَعُلَ يَفْعُلُ} et {ar|فَعِلَ يَفْعِلُ}."
+    },
+    {
+      "id": "medine-t3.l16.quiz#5",
+      "type": "fill_gap",
+      "sentence": "{0} الْمَاءَ يَا زَيْدُ.",
+      "fr": "Bois l'eau, Zayd !",
+      "gaps": [ { "answers": ["اِشْرَبِ"] } ],
+      "options": ["اِشْرَبِ", "شَرِبَ", "يَشْرَبُ"],
+      "explain": "Le présent de {ar|شَرِبَ} est {ar|يَشْرَبُ} : l'impératif est {ar|اِشْرَبْ}, avec une kasra de liaison, et devant {ar|الْ} le sukūn devient une kasra : {ar|اِشْرَبِ الْمَاءَ}."
+    },
+    {
+      "id": "medine-t3.l16.quiz#6",
+      "type": "sort",
+      "categories": [ { "ar": "فَاعَلَ" }, { "ar": "فَعَّلَ" }, { "ar": "أَفْعَلَ" } ],
+      "cards": [
+        { "ar": "سَاعَدَ", "category": 0 },
+        { "ar": "نَظَّفَ", "category": 1 },
+        { "ar": "قَدَّمَ", "category": 1 },
+        { "ar": "أَكْرَمَ", "category": 2 },
+        { "ar": "أَقْبَلَ", "category": 2 },
+        { "ar": "شَارَكَ", "category": 0 }
+      ],
+      "instruction": "Range chaque verbe selon sa forme.",
+      "explain": "{ar|سَاعَدَ} et {ar|شَارَكَ} ont un alif après la 1ʳᵉ lettre ({ar|فَاعَلَ}). {ar|نَظَّفَ} et {ar|قَدَّمَ} ont la 2ᵉ lettre doublée ({ar|فَعَّلَ}). {ar|أَكْرَمَ} et {ar|أَقْبَلَ} commencent par une hamza ({ar|أَفْعَلَ})."
+    },
+    {
+      "id": "medine-t3.l16.quiz#7",
+      "type": "question",
+      "prompt": { "fr": "Au présent de {ar|فَعَّلَ}, quelle voyelle porte la lettre avant la dernière ?" },
+      "choices": [ { "fr": "une kasra" }, { "fr": "une fatha" }, { "fr": "une damma" } ],
+      "answer": 0,
+      "explain": "{ar|يُنَظِّفُ}, {ar|يُقَدِّمُ} : le {ar|ظ} et le {ar|د} doublés ont une kasra. La 1ʳᵉ lettre du présent ({ar|يُ}) a une damma."
+    },
+    {
+      "id": "medine-t3.l16.quiz#8",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:ishtadda",
+      "distractors": ["w:waritha", "w:bada-2"],
+      "explain": "{ar|اِشْتَدَّ} : il s'est intensifié. {ar|وَرِثَ} veut dire « il a hérité » et {ar|بَدَا} « il est apparu »."
+    },
+    {
+      "id": "medine-t3.l16.quiz#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "سَاعَدَ",
+      "answers": ["مُسَاعِدٌ", "الْمُسَاعِدُ"],
+      "fr": "celui qui aide",
+      "instruction": "Écris le participe **actif** de ce verbe.",
+      "explain": "Présent {ar|يُسَاعِدُ} → {ar|مُ} + kasra avant la dernière lettre : {ar|مُسَاعِدٌ}."
+    },
+    {
+      "id": "medine-t3.l16.quiz#10",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom d'action de {ar|أَقْبَلَ} ?" },
+      "choices": [ { "ar": "إِقْبَالٌ" }, { "ar": "تَقْبِيلٌ" }, { "ar": "مُقَابَلَةٌ" } ],
+      "answer": 0,
+      "explain": "{ar|أَقْبَلَ} est de la forme {ar|أَفْعَلَ} : son nom d'action est sur {ar|إِفْعَالٌ}, {ar|إِقْبَالٌ}. {ar|تَقْبِيلٌ} est celui de {ar|قَبَّلَ} (« embrasser »)."
+    },
+    {
+      "id": "medine-t3.l16.quiz#11",
+      "type": "sort",
+      "categories": [ { "fr": "celui qui fait l'action" }, { "fr": "ce qui subit l'action" } ],
+      "cards": [
+        { "ar": "مُرْسِلٌ", "category": 0 },
+        { "ar": "مُقَاتِلٌ", "category": 0 },
+        { "ar": "مُعَالِجٌ", "category": 0 },
+        { "ar": "مُكْرَمٌ", "category": 1 },
+        { "ar": "مُجَلَّدٌ", "category": 1 },
+        { "ar": "مُلَوَّنٌ", "category": 1 }
+      ],
+      "instruction": "Range chaque participe : celui qui fait ou ce qui subit ?",
+      "explain": "{ar|مُرْسِلٌ} (celui qui envoie), {ar|مُقَاتِلٌ} (le combattant) et {ar|مُعَالِجٌ} (celui qui soigne) : kasra avant la dernière lettre. {ar|مُكْرَمٌ} (honoré), {ar|مُجَلَّدٌ} (relié) et {ar|مُلَوَّنٌ} (coloré) : fatha."
+    },
+    {
+      "id": "medine-t3.l16.quiz#12",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom d'action de {ar|نَظَّفَ} ?" },
+      "choices": [ { "ar": "تَنْظِيفٌ" }, { "ar": "نَظَافَةٌ" }, { "ar": "نَظِيفٌ" } ],
+      "answer": 0,
+      "explain": "{ar|نَظَّفَ} est de la forme {ar|فَعَّلَ} : nom d'action sur {ar|تَفْعِيلٌ}, {ar|تَنْظِيفٌ}."
+    },
+    {
+      "id": "medine-t3.l16.quiz#13",
+      "type": "fill_gap",
+      "sentence": "ذَهَبَ الْمَرِيضُ إِلَى {0}.",
+      "fr": "Le malade est allé à l'hôpital.",
+      "gaps": [ { "answers": ["الْمُسْتَشْفَى"] } ],
+      "options": ["الْمُسْتَشْفَى", "الْمُصَلَّى", "الْمُخَيَّمِ"],
+      "explain": "{ar|الْمُسْتَشْفَى} est le lieu où l'on cherche la guérison : sa forme est celle du participe passif de {ar|اِسْتَشْفَى}."
+    },
+    {
+      "id": "medine-t3.l16.quiz#14",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:waqqafa",
+      "distractors": ["w:qabbala", "w:waddaa"],
+      "explain": "{ar|وَقَّفَ} : il a arrêté (quelque chose). {ar|قَبَّلَ} veut dire « il a embrassé » et {ar|وَدَّعَ} « il a fait ses adieux »."
+    },
+    {
+      "id": "medine-t3.l16.quiz#15",
+      "type": "order",
+      "fr": "Nous écoutons le hadith enregistré.",
+      "answers": [["نَسْمَعُ", "الْحَدِيثَ", "الْمُسَجَّلَ"]],
+      "punctuation": ".",
+      "explain": "Le verbe {ar|نَسْمَعُ}, puis son objet {ar|الْحَدِيثَ}, puis l'adjectif {ar|الْمُسَجَّلَ} (participe passif de {ar|سَجَّلَ})."
+    },
+    {
+      "id": "medine-t3.l16.quiz#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai envoyé un livre à mon ami.",
+      "answers": [
+        "أَرْسَلْتُ كِتَابًا إِلَى صَدِيقِي.",
+        "أَرْسَلْتُ كِتَابًا لِصَدِيقِي.",
+        "أَرْسَلْتُ إِلَى صَدِيقِي كِتَابًا.",
+        "أَرْسَلْتُ لِصَدِيقِي كِتَابًا."
+      ],
+      "explain": "{ar|أَرْسَلْتُ} (« j'ai envoyé ») + {ar|كِتَابًا} (objet à l'accusatif) + {ar|إِلَى صَدِيقِي}."
+    }
+  ]
+}

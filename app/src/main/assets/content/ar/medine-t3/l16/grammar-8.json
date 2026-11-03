@@ -1,0 +1,102 @@
+{
+  "id": "medine-t3.l16.grammar-8",
+  "type": "grammar",
+  "title": "Le lieu des verbes augmentés",
+  "icon": "mosque",
+  "screens": [
+    {
+      "id": "medine-t3.l16.grammar-8#1",
+      "type": "tip",
+      "title": "Même forme que le participe passif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au chapitre 6, tu as vu que le nom de lieu et le nom de temps d'un verbe de trois lettres sont sur {ar|مَفْعَلٌ} ou {ar|مَفْعِلٌ}. Pour les autres verbes, c'est plus simple, dit le professeur : ils ont **la même forme que le participe passif**."
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "Participe passif", "Nom de lieu ou de temps"],
+          "rows": [
+            ["{ar|خَيَّمَ} (camper)", "{ar|مُخَيَّمٌ}", "{ar|مُخَيَّمٌ} (le lieu où l'on campe : un camp)"],
+            ["{ar|صَلَّى}", "{ar|مُصَلًّى}", "{ar|مُصَلًّى} (le lieu de la prière)"],
+            ["{ar|اِسْتَشْفَى}", "{ar|مُسْتَشْفًى}", "{ar|مُسْتَشْفًى} (le lieu où l'on cherche la guérison)"]
+          ]
+        },
+        {
+          "type": "example",
+          "ar": "صَلَّى يُصَلِّي: مُصَلًّى، أَيْ مَكَانُ الصَّلَاةِ.",
+          "fr": "Il a prié, il prie : « muṣallā », c'est-à-dire le lieu de la prière."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Le même mot peut donc être un participe passif, un nom de lieu ou un nom de temps : c'est le **sens de la phrase** qui décide."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l16.grammar-8#2",
+      "type": "question",
+      "prompt": { "fr": "Comment reconnaît-on le nom de lieu d'un verbe à lettres ajoutées ?" },
+      "choices": [
+        { "fr": "Il a la même forme que le participe passif" },
+        { "fr": "Il commence par {ar|مَ} (avec une fatha)" },
+        { "fr": "Il commence par {ar|مِ} (avec une kasra)" }
+      ],
+      "answer": 0,
+      "explain": "Pour un verbe de trois lettres, le lieu commence par {ar|مَ} ({ar|مَكْتَبٌ}) ; pour les autres verbes, il commence par {ar|مُ} comme le participe passif ({ar|مُصَلًّى}, {ar|مُسْتَشْفًى})."
+    },
+    { "id": "medine-t3.l16.grammar-8#3", "type": "present", "item": "w:mukhayyam" },
+    {
+      "id": "medine-t3.l16.grammar-8#4",
+      "type": "sort",
+      "categories": [ { "fr": "un lieu (où l'action a lieu)" }, { "fr": "une personne (qui fait l'action)" } ],
+      "cards": [
+        { "ar": "مُصَلًّى", "category": 0 },
+        { "ar": "مُخَيَّمٌ", "category": 0 },
+        { "ar": "مُسْتَشْفًى", "category": 0 },
+        { "ar": "مُدَرِّسٌ", "category": 1 },
+        { "ar": "مُؤَذِّنٌ", "category": 1 },
+        { "ar": "مُرَاقِبٌ", "category": 1 }
+      ],
+      "instruction": "Range chaque mot : un lieu ou une personne ?",
+      "explain": "{ar|مُصَلًّى} (lieu de prière), {ar|مُخَيَّمٌ} (camp) et {ar|مُسْتَشْفًى} (hôpital) sont des lieux : leur forme est celle du participe passif. {ar|مُدَرِّسٌ}, {ar|مُؤَذِّنٌ} et {ar|مُرَاقِبٌ} sont des personnes : leur forme est celle du participe actif."
+    },
+    {
+      "id": "medine-t3.l16.grammar-8#5",
+      "type": "fill_gap",
+      "sentence": "زَيْدٌ فِي {0}.",
+      "fr": "Zayd est au camp.",
+      "gaps": [ { "answers": ["الْمُخَيَّمِ"] } ],
+      "options": ["الْمُخَيَّمِ", "الْمُدَرِّسِ", "الْمُسْتَشْفَى"],
+      "explain": "{ar|الْمُخَيَّمُ} est le lieu où l'on campe. Après {ar|فِي}, il est au génitif : {ar|الْمُخَيَّمِ}."
+    },
+    {
+      "id": "medine-t3.l16.grammar-8#6",
+      "type": "fill_gap",
+      "sentence": "نُصَلِّي فِي {0}.",
+      "fr": "Nous prions dans le lieu de prière.",
+      "gaps": [ { "answers": ["الْمُصَلَّى"] } ],
+      "options": ["الْمُصَلَّى", "الْمُخَيَّمِ", "الْمُرَاقِبِ"],
+      "explain": "{ar|الْمُصَلَّى} est le lieu où l'on prie. {ar|الْمُخَيَّمِ} est un camp et {ar|الْمُرَاقِبِ} un surveillant."
+    },
+    {
+      "id": "medine-t3.l16.grammar-8#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "صَلَّى",
+      "answers": ["مُصَلًّى", "الْمُصَلَّى"],
+      "fr": "le lieu de prière",
+      "instruction": "Voici un verbe. Écris le nom du **lieu** où l'on fait l'action.",
+      "explain": "Présent {ar|يُصَلِّي} → {ar|مُ} + fatha avant la dernière lettre, et le {ar|ي} final devient {ar|ى} : {ar|مُصَلًّى}."
+    },
+    {
+      "id": "medine-t3.l16.grammar-8#8",
+      "type": "order",
+      "fr": "Zayd est au camp.",
+      "answers": [["زَيْدٌ", "فِي", "الْمُخَيَّمِ"]],
+      "punctuation": ".",
+      "explain": "Phrase nominale : {ar|زَيْدٌ} (sujet), puis {ar|فِي الْمُخَيَّمِ}."
+    }
+  ]
+}
