@@ -184,6 +184,14 @@
     },
     {
       "id": "medine-t3.l16.dialogue-2#5",
+      "type": "true_false",
+      "statement": { "fr": "Dans la prière sur le défunt que décrit le professeur, on dit « Allāhu akbar » quatre fois." },
+      "answer": true,
+      "context": { "dialogue": "medine-t3.l16.dialogue-2#1" },
+      "explain": "Le professeur répète {ar|تُكَبِّرُ} quatre fois : avant la Fātiḥa, avant la prière sur le Prophète, avant l'invocation pour le défunt et avant le salut."
+    },
+    {
+      "id": "medine-t3.l16.dialogue-2#6",
       "type": "question",
       "prompt": { "fr": "Que veut dire « muttafaq ʿalayh » ?" },
       "choices": [
@@ -196,15 +204,17 @@
       "explain": "{ar|رَوَاهُ الْمُحَدِّثَانِ الْجَلِيلَانِ الْإِمَامُ الْبُخَارِيُّ وَالْإِمَامُ مُسْلِمٌ} : les deux grands spécialistes l'ont rapporté dans leurs recueils."
     },
     {
-      "id": "medine-t3.l16.dialogue-2#6",
-      "type": "true_false",
-      "statement": { "fr": "Dans la prière sur le défunt que décrit le professeur, on dit « Allāhu akbar » quatre fois." },
-      "answer": true,
+      "id": "medine-t3.l16.dialogue-2#7",
+      "type": "fill_gap",
+      "sentence": "فَلْيَخْرُجْ عَلِيٌّ إِلَى {0} وَلْيُؤَذِّنْ.",
+      "fr": "Que ʿAlī sorte vers le lieu de prière et qu'il lance l'appel.",
+      "gaps": [ { "answers": ["الْمُصَلَّى"] } ],
+      "options": ["الْمُصَلَّى", "الْمُخَيَّمِ", "الْمُسْتَشْفَى"],
       "context": { "dialogue": "medine-t3.l16.dialogue-2#1" },
-      "explain": "Le professeur répète {ar|تُكَبِّرُ} quatre fois : avant la Fātiḥa, avant la prière sur le Prophète, avant l'invocation pour le défunt et avant le salut."
+      "explain": "{ar|الْمُصَلَّى} est le lieu de prière, nom de lieu de {ar|صَلَّى}. {ar|الْمُخَيَّمُ} est un camp et {ar|الْمُسْتَشْفَى} un hôpital."
     },
     {
-      "id": "medine-t3.l16.dialogue-2#7",
+      "id": "medine-t3.l16.dialogue-2#8",
       "type": "question",
       "prompt": { "fr": "Où se trouve le verset {ar|وَوَرِثَ سُلَيْمَانُ دَاوُودَ} ?" },
       "choices": [
@@ -217,7 +227,7 @@
       "explain": "{ar|هِيَ الْآيَةُ السَّادِسَةَ عَشْرَةَ مِنْ سُورَةِ النَّمْلِ}."
     },
     {
-      "id": "medine-t3.l16.dialogue-2#8",
+      "id": "medine-t3.l16.dialogue-2#9",
       "type": "question",
       "prompt": { "fr": "Que demande le professeur à la fin du texte ?" },
       "choices": [
@@ -228,16 +238,6 @@
       "answer": 0,
       "context": { "dialogue": "medine-t3.l16.dialogue-2#1" },
       "explain": "{ar|فَلْيَخْرُجْ عَلِيٌّ إِلَى الْمُصَلَّى وَلْيُؤَذِّنْ} : « que ʿAlī sorte vers le lieu de prière et qu'il lance l'appel »."
-    },
-    {
-      "id": "medine-t3.l16.dialogue-2#9",
-      "type": "fill_gap",
-      "sentence": "فَلْيَخْرُجْ عَلِيٌّ إِلَى {0} وَلْيُؤَذِّنْ.",
-      "fr": "Que ʿAlī sorte vers le lieu de prière et qu'il lance l'appel.",
-      "gaps": [ { "answers": ["الْمُصَلَّى"] } ],
-      "options": ["الْمُصَلَّى", "الْمُخَيَّمِ", "الْمُسْتَشْفَى"],
-      "context": { "dialogue": "medine-t3.l16.dialogue-2#1" },
-      "explain": "{ar|الْمُصَلَّى} est le lieu de prière, nom de lieu de {ar|صَلَّى}. {ar|الْمُخَيَّمُ} est un camp et {ar|الْمُسْتَشْفَى} un hôpital."
     },
     {
       "id": "medine-t3.l16.dialogue-2#10",
