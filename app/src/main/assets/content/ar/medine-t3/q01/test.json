@@ -1,0 +1,436 @@
+{
+  "id": "medine-t3.q01.test",
+  "type": "test",
+  "title": "Défi 1",
+  "icon": "notebook",
+  "screens": [
+    {
+      "id": "medine-t3.q01.test#1",
+      "type": "multi",
+      "prompt": {
+        "fr": "Du point de vue de la visibilité de la marque, l'{ar|الْإِعْرَابُ} se classe en trois catégories. Lesquelles ?"
+      },
+      "choices": [
+        { "ar": "الْإِعْرَابُ اللَّفْظِيُّ" },
+        { "ar": "الْإِعْرَابُ الْحَرْفِيُّ" },
+        { "ar": "الْإِعْرَابُ الْمَجَازِيُّ" },
+        { "ar": "الْإِعْرَابُ الْمَحَلِّيُّ" },
+        { "ar": "الْإِعْرَابُ الْجُمَلِيُّ" },
+        { "ar": "الْإِعْرَابُ الْمُقَدَّرُ" }
+      ],
+      "answers": [0, 3, 5],
+      "shuffle": false,
+      "points": 5,
+      "explain": "La marque est soit prononcée ({ar|لَفْظِيٌّ}), soit sous-entendue ({ar|مُقَدَّرٌ}, qu'on appelle aussi {ar|تَقْدِيرِيٌّ}), soit « locale » ({ar|مَحَلِّيٌّ}) : c'est le cas d'un mot invariable, dont on dit seulement à la place de quel cas il se trouve. Les trois autres noms ne désignent pas des catégories de l'{ar|إِعْرَابٌ}."
+    },
+    {
+      "id": "medine-t3.q01.test#2",
+      "type": "multi",
+      "prompt": {
+        "fr": "La marque sous-entendue ({ar|الْإِعْرَابُ الْمُقَدَّرُ}) se trouve dans trois sortes de noms. Lesquelles ?"
+      },
+      "choices": [
+        { "ar": "الِاسْمُ الْمُضَافُ إِلَى يَاءِ الْمُتَكَلِّمِ" },
+        { "ar": "الْمُثَنَّى" },
+        { "ar": "الِاسْمُ الْمَنْقُوصُ" },
+        { "ar": "الْجَمْعُ" },
+        { "ar": "الِاسْمُ الْمَقْصُورُ" }
+      ],
+      "answers": [0, 2, 4],
+      "shuffle": false,
+      "points": 4,
+      "explain": "La marque est sous-entendue dans le nom annexé au {ar|ي} de « mon » ({ar|كِتَابِي}), dans le nom manqūṣ ({ar|قَاضٍ}) et dans le nom maqṣūr ({ar|مُوسَى}). Dans le duel et le pluriel, la marque se voit ou s'entend ({ar|كِتَابَانِ}, {ar|مُسْلِمُونَ})."
+    },
+    {
+      "id": "medine-t3.q01.test#3",
+      "type": "multi",
+      "prompt": {
+        "fr": "Les marques secondaires ({ar|عَلَامَةُ الْإِعْرَابِ الْفَرْعِيَّةُ}) se trouvent dans quatre sortes de noms de cette liste. Lesquelles ? (Les cinq noms ne figurent pas dans la liste.)"
+      },
+      "choices": [
+        { "ar": "الْمُفْرَدُ" },
+        { "ar": "الْمُثَنَّى" },
+        { "ar": "جَمْعُ التَّكْسِيرِ" },
+        { "ar": "جَمْعُ الْمُذَكَّرِ السَّالِمُ" },
+        { "ar": "الْمَمْنُوعُ مِنَ الصَّرْفِ" },
+        { "ar": "الْمُضَافُ إِلَيْهِ" },
+        { "ar": "جَمْعُ الْمُؤَنَّثِ السَّالِمُ" }
+      ],
+      "answers": [1, 3, 4, 6],
+      "shuffle": false,
+      "points": 5,
+      "explain": "Ont des marques secondaires : le duel ({ar|ا} / {ar|ي}), le pluriel masculin régulier ({ar|و} / {ar|ي}), le pluriel féminin régulier (la kasra à l'accusatif) et le nom diptote (la fatha au génitif). Le nom singulier et le pluriel brisé ont les marques de base ; un nom en position de second terme d'une annexion est simplement au génitif."
+    },
+    {
+      "id": "medine-t3.q01.test#4",
+      "type": "question",
+      "prompt": { "fr": "Dans quelle sorte de mots trouve-t-on l'{ar|الْإِعْرَابُ الْمَحَلِّيُّ} (la marque « locale ») ?" },
+      "choices": [ { "ar": "الْأَسْمَاءُ الْمُعْرَبَةُ" }, { "ar": "الْأَسْمَاءُ الْمَبْنِيَّةُ" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Un mot invariable ({ar|مَبْنِيٌّ}) ne change pas de terminaison : on dit seulement qu'il est « à la place » d'un nominatif, d'un accusatif ou d'un génitif ({ar|فِي مَحَلِّ رَفْعٍ}…). Un nom variable a une marque prononcée ou sous-entendue."
+    },
+    {
+      "id": "medine-t3.q01.test#5",
+      "type": "multi",
+      "prompt": { "fr": "Pour qu'un nom soit manqūṣ ({ar|مَنْقُوصٌ}), il faut réunir trois conditions. Lesquelles ?" },
+      "choices": [
+        { "ar": "أَنْ يَكُونَ مُفْرَدًا" },
+        { "ar": "أَنْ يَكُونَ فِي آخِرِهِ يَاءٌ لَازِمَةٌ" },
+        { "ar": "أَنْ تَكُونَ الْيَاءُ مُشَدَّدَةً" },
+        { "ar": "أَنْ تَكُونَ الْيَاءُ غَيْرَ مُشَدَّدَةٍ" },
+        { "ar": "أَنْ يَكُونَ قَبْلَ الْيَاءِ سُكُونٌ" },
+        { "ar": "أَنْ يَكُونَ قَبْلَ الْيَاءِ كَسْرَةٌ" }
+      ],
+      "answers": [1, 3, 5],
+      "shuffle": false,
+      "points": 5,
+      "explain": "Les trois conditions de la définition : un {ar|ي} fixe à la fin du nom, sans shadda, précédé d'une kasra ({ar|الْقَاضِي}). Avec une shadda ({ar|كُرْسِيٌّ}) ou un sukūn avant le {ar|ي} ({ar|هَدْيٌ}), le nom n'est pas manqūṣ. Être au singulier ne fait pas partie des trois conditions de la définition."
+    },
+    {
+      "id": "medine-t3.q01.test#6",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|تَحَيَّرَ} ?" },
+      "choices": [ { "fr": "Être content" }, { "fr": "Être stupéfait" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|تَحَيَّرَ} : il est resté perplexe, stupéfait."
+    },
+    {
+      "id": "medine-t3.q01.test#7",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|نَارٌ} ?" },
+      "choices": [ { "fr": "Froid" }, { "fr": "Feu" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 4,
+      "explain": "{ar|نَارٌ} : un feu. Le froid se dit {ar|بَرْدٌ}."
+    },
+    {
+      "id": "medine-t3.q01.test#8",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|بَرْدٌ} ?" },
+      "choices": [ { "fr": "Feu" }, { "fr": "Froid" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|بَرْدٌ} : le froid. Le feu se dit {ar|نَارٌ}."
+    },
+    {
+      "id": "medine-t3.q01.test#9",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|أَلْقَى} ?" },
+      "choices": [ { "fr": "Prendre" }, { "fr": "Jeter" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|أَلْقَى} : il a jeté, il a lancé."
+    },
+    {
+      "id": "medine-t3.q01.test#10",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|أَصْنَامٌ} ?" },
+      "choices": [ { "fr": "Des idoles" }, { "fr": "Un lieu de culte" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|أَصْنَامٌ} est le pluriel de {ar|صَنَمٌ} : des idoles. Un lieu de culte se dit {ar|مَعْبَدٌ}."
+    },
+    {
+      "id": "medine-t3.q01.test#11",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|عَبَدَ} ?" },
+      "choices": [ { "fr": "Associé" }, { "fr": "Adorer" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|عَبَدَ} : il a adoré."
+    },
+    {
+      "id": "medine-t3.q01.test#12",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|الْمَشْرِقُ} ?" },
+      "choices": [ { "fr": "Le Levant (l'Orient)" }, { "fr": "Le Couchant (l'Occident)" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|الْمَشْرِقُ} : le Levant, l'endroit où le soleil se lève. Le couchant se dit {ar|الْمَغْرِبُ}."
+    },
+    {
+      "id": "medine-t3.q01.test#13",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|الْمَغْرِبُ} ?" },
+      "choices": [ { "fr": "Le Couchant (l'Occident)" }, { "fr": "Le Levant (l'Orient)" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|الْمَغْرِبُ} : le couchant, l'endroit où le soleil se couche. Le levant se dit {ar|الْمَشْرِقُ}."
+    },
+    {
+      "id": "medine-t3.q01.test#14",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|لَفْظِيٌّ} ?" },
+      "choices": [ { "fr": "Prononcé" }, { "fr": "Sous-entendu" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|لَفْظِيٌّ} : prononcé (qu'on entend). Le sous-entendu se dit {ar|مُقَدَّرٌ}."
+    },
+    {
+      "id": "medine-t3.q01.test#15",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|مُقَدَّرٌ} ?" },
+      "choices": [ { "fr": "Sous-entendu" }, { "fr": "Prononcé" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|مُقَدَّرٌ} : sous-entendu (qu'on ne voit pas, mais qu'on suppose là). Le prononcé se dit {ar|لَفْظِيٌّ}."
+    },
+    {
+      "id": "medine-t3.q01.test#16",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|عِقَابٌ} ?" },
+      "choices": [ { "fr": "Châtiment" }, { "fr": "Récompense" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|عِقَابٌ} : un châtiment, une punition."
+    },
+    {
+      "id": "medine-t3.q01.test#17",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|عَدُوٌّ} ?" },
+      "choices": [ { "fr": "Ennemi" }, { "fr": "Allié" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|عَدُوٌّ} : un ennemi."
+    },
+    {
+      "id": "medine-t3.q01.test#18",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|أَحْيَا} ?" },
+      "choices": [ { "fr": "Faire vivre" }, { "fr": "Faire mourir" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|أَحْيَا} : il a fait vivre, il a donné la vie. Le contraire est {ar|أَمَاتَ}."
+    },
+    {
+      "id": "medine-t3.q01.test#19",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|أَمَاتَ} ?" },
+      "choices": [ { "fr": "Faire mourir" }, { "fr": "Faire vivre" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 4,
+      "explain": "{ar|أَمَاتَ} : il a fait mourir. Le contraire est {ar|أَحْيَا}."
+    },
+    {
+      "id": "medine-t3.q01.test#20",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|أَطْعَمَ} ?" },
+      "choices": [ { "fr": "Nourrir" }, { "fr": "Abreuver" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 4,
+      "explain": "{ar|أَطْعَمَ} : il a donné à manger, il a nourri. Donner à boire se dit {ar|سَقَى}."
+    },
+    {
+      "id": "medine-t3.q01.test#21",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|سَقَى} ?" },
+      "choices": [ { "fr": "Abreuver" }, { "fr": "Nourrir" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 4,
+      "explain": "{ar|سَقَى} : il a donné à boire, il a abreuvé. Donner à manger se dit {ar|أَطْعَمَ}."
+    },
+    {
+      "id": "medine-t3.q01.test#22",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la définition de {ar|الصَّرْفُ} ?" },
+      "choices": [
+        { "ar": "عِلْمٌ يُعْرَفُ بِهِ أَبْنِيَةُ الْكَلِمَاتِ" },
+        { "ar": "عِلْمٌ يُعْرَفُ بِهِ أَوَاخِرُ الْكَلِمَاتِ" }
+      ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 10,
+      "explain": "{ar|الصَّرْفُ} est la science de la forme des mots (leurs modèles, {ar|أَبْنِيَةُ الْكَلِمَاتِ}). La science des terminaisons des mots est {ar|النَّحْوُ}."
+    },
+    {
+      "id": "medine-t3.q01.test#23",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la définition de {ar|النَّحْوُ} ?" },
+      "choices": [
+        { "ar": "عِلْمٌ يُعْرَفُ بِهِ أَبْنِيَةُ الْكَلِمَاتِ" },
+        { "ar": "عِلْمٌ يُعْرَفُ بِهِ أَوَاخِرُ الْكَلِمَاتِ" }
+      ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 10,
+      "explain": "{ar|النَّحْوُ} est la science des terminaisons des mots ({ar|أَوَاخِرُ الْكَلِمَاتِ}) : leur {ar|إِعْرَابٌ}. La science de la forme des mots est {ar|الصَّرْفُ}."
+    },
+    {
+      "id": "medine-t3.q01.test#24",
+      "type": "question",
+      "prompt": { "fr": "Dans quels verbes la marque est-elle sous-entendue ({ar|الْإِعْرَابُ الْمُقَدَّرُ}) ?" },
+      "choices": [ { "ar": "الْأَفْعَالُ الْخَمْسَةُ" }, { "ar": "الْفِعْلُ الْمُعْتَلُّ الْآخِرِ" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 10,
+      "explain": "Dans les verbes à finale défectueuse ({ar|الْفِعْلُ الْمُعْتَلُّ الْآخِرِ}) comme {ar|يَسْعَى}, {ar|يَقْضِي} ou {ar|يَدْعُو}, la damma est sous-entendue. Les cinq verbes ({ar|الْأَفْعَالُ الْخَمْسَةُ}) ont des marques secondaires (le {ar|نُونٌ} ou sa chute), qui se voient."
+    },
+    {
+      "id": "medine-t3.q01.test#25",
+      "type": "multi",
+      "prompt": {
+        "fr": "La fatha de l'accusatif se voit à la fin d'un verbe terminé par quelle lettre ? (Plusieurs réponses possibles.)"
+      },
+      "choices": [ { "ar": "ى" }, { "ar": "ي" }, { "ar": "و" } ],
+      "answers": [1, 2],
+      "shuffle": false,
+      "points": 5,
+      "explain": "Sur le {ar|ي} et sur le {ar|و}, la fatha est prononcée : {ar|لَنْ يَقْضِيَ}, {ar|لَنْ يَدْعُوَ}. Sur le {ar|ى} (alif maqṣūra), elle est sous-entendue : {ar|لَنْ يَسْعَى}."
+    },
+    {
+      "id": "medine-t3.q01.test#26",
+      "type": "question",
+      "prompt": { "fr": "Par quelle mesure représente-t-on la racine d'un mot dans le {ar|الصَّرْفُ} ?" },
+      "choices": [ { "ar": "فَعَلَ" }, { "ar": "كَتَبَ" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "La balance de tous les mots est {ar|فَعَلَ} : le {ar|ف} représente la première lettre de la racine, le {ar|ع} la deuxième et le {ar|ل} la troisième. {ar|كَتَبَ} est un verbe ordinaire, pas la mesure."
+    },
+    {
+      "id": "medine-t3.q01.test#27",
+      "type": "question",
+      "prompt": { "fr": "Qu'est-ce que le nom augmenté ({ar|الِاسْمُ الْمَزِيدُ}) ?" },
+      "choices": [
+        { "fr": "Le mot qui possède au moins une lettre ajoutée" },
+        { "fr": "Le mot dépouillé de toute lettre ajoutée" }
+      ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|الْمَزِيدُ} est le mot qui porte au moins une lettre ajoutée à sa racine. Le mot dépouillé de toute lettre ajoutée est {ar|الْمُجَرَّدُ}."
+    },
+    {
+      "id": "medine-t3.q01.test#28",
+      "type": "question",
+      "prompt": { "fr": "Qu'est-ce que le nom dépouillé ({ar|الِاسْمُ الْمُجَرَّدُ}) ?" },
+      "choices": [
+        { "fr": "Le mot qui possède au moins une lettre ajoutée" },
+        { "fr": "Le mot dépouillé de toute lettre ajoutée" }
+      ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|الْمُجَرَّدُ} est le mot dépouillé de toute lettre ajoutée : il ne garde que les lettres de sa racine. Le mot qui a une lettre ajoutée est {ar|الْمَزِيدُ}."
+    },
+    {
+      "id": "medine-t3.q01.test#29",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|وَدَّعَ} ?" },
+      "choices": [ { "fr": "Poser" }, { "fr": "Faire ses adieux" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|وَدَّعَ} : il a fait ses adieux, il a dit au revoir. Poser se dit {ar|وَضَعَ}."
+    },
+    {
+      "id": "medine-t3.q01.test#30",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|بَشَرٌ} ?" },
+      "choices": [ { "fr": "Une rivière" }, { "fr": "Un être humain" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|بَشَرٌ} : l'être humain, les humains (le mot s'emploie aussi pour un groupe)."
+    },
+    {
+      "id": "medine-t3.q01.test#31",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|أَضَاعَ} ?" },
+      "choices": [ { "fr": "Trouver" }, { "fr": "Perdre" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|أَضَاعَ} : il a perdu, il a gaspillé."
+    },
+    {
+      "id": "medine-t3.q01.test#32",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|تَأَسَّفَ} ?" },
+      "choices": [ { "fr": "Être désolé" }, { "fr": "Être perplexe" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|تَأَسَّفَ} : il a été navré, il a regretté. Être perplexe se dit {ar|تَحَيَّرَ}."
+    },
+    {
+      "id": "medine-t3.q01.test#33",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|اِضْطَجَعَ} ?" },
+      "choices": [ { "fr": "Se coucher" }, { "fr": "Brûler" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|اِضْطَجَعَ} : il s'est allongé, il s'est couché."
+    },
+    {
+      "id": "medine-t3.q01.test#34",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|حُلْقُومٌ} ?" },
+      "choices": [ { "fr": "Une gorge" }, { "fr": "Une épaule" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|حُلْقُومٌ} : la gorge."
+    },
+    {
+      "id": "medine-t3.q01.test#35",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|أَوْقَدَ} ?" },
+      "choices": [ { "fr": "Allumer" }, { "fr": "Humilier" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|أَوْقَدَ} : il a allumé (un feu)."
+    },
+    {
+      "id": "medine-t3.q01.test#36",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|سَقَى} ?" },
+      "choices": [ { "fr": "Abreuver" }, { "fr": "Nourrir" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|سَقَى} : il a donné à boire, il a abreuvé."
+    },
+    {
+      "id": "medine-t3.q01.test#37",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|خَجِلَ} ?" },
+      "choices": [ { "fr": "Être gêné" }, { "fr": "Être désolé" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|خَجِلَ} : il a été gêné, il a eu honte. Être désolé se dit {ar|تَأَسَّفَ}."
+    },
+    {
+      "id": "medine-t3.q01.test#38",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|أَلْقَى} ?" },
+      "choices": [ { "fr": "Jeter" }, { "fr": "Poser" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|أَلْقَى} : il a jeté, il a lancé. Poser se dit {ar|وَضَعَ}."
+    }
+  ]
+}
