@@ -1,0 +1,206 @@
+{
+  "id": "medine-t3.q06.test",
+  "type": "test",
+  "title": "Défi 6",
+  "icon": "notebook",
+  "screens": [
+    {
+      "id": "medine-t3.q06.test#1",
+      "type": "question",
+      "prompt": { "fr": "Quel est le présent du modèle {ar|فَعْلَلَ} ?" },
+      "choices": [ { "ar": "يَفَعْلَلُ" }, { "ar": "يُفَعْلِلُ" }, { "ar": "يَتَفِعْلِلُ" }, { "ar": "يَتَفَعْلَلُ" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 6,
+      "explain": "Le présent de {ar|فَعْلَلَ} est {ar|يُفَعْلِلُ} ; par exemple {ar|دَحْرَجَ يُدَحْرِجُ دَحْرَجَةً}."
+    },
+    {
+      "id": "medine-t3.q06.test#2",
+      "type": "question",
+      "prompt": { "fr": "Quel est le présent du modèle {ar|تَفَعْلَلَ} ?" },
+      "choices": [ { "ar": "يَفَعْلَلُ" }, { "ar": "يُفَعْلِلُ" }, { "ar": "يَتَفِعْلِلُ" }, { "ar": "يَتَفَعْلَلُ" } ],
+      "answer": 3,
+      "shuffle": false,
+      "points": 7,
+      "explain": "Le présent de {ar|تَفَعْلَلَ} est {ar|يَتَفَعْلَلُ} ; par exemple {ar|تَدَحْرَجَ يَتَدَحْرَجُ تَدَحْرُجًا}."
+    },
+    {
+      "id": "medine-t3.q06.test#3",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom d'action du modèle {ar|فَعْلَلَ} ?" },
+      "choices": [ { "ar": "تَفَعْلَلًا" }, { "ar": "تَفَعْلُلًا" }, { "ar": "فَعْلَلَةً" }, { "ar": "فَعْلُلَةً" } ],
+      "answer": 2,
+      "shuffle": false,
+      "points": 7,
+      "explain": "Le nom d'action de {ar|فَعْلَلَ} est {ar|فَعْلَلَةً} ; par exemple {ar|دَحْرَجَ يُدَحْرِجُ دَحْرَجَةً}."
+    },
+    {
+      "id": "medine-t3.q06.test#4",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom d'action du modèle {ar|تَفَعْلَلَ} ?" },
+      "choices": [ { "ar": "تَفَعْلَلًا" }, { "ar": "تَفَعْلُلًا" }, { "ar": "فَعْلَلَةً" }, { "ar": "فَعْلُلَةً" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 7,
+      "explain": "Le nom d'action de {ar|تَفَعْلَلَ} est {ar|تَفَعْلُلًا} ; par exemple {ar|تَدَحْرَجَ يَتَدَحْرَجُ تَدَحْرُجًا}."
+    },
+    {
+      "id": "medine-t3.q06.test#5",
+      "type": "multi",
+      "prompt": {
+        "fr": "Quels sont les modèles ({ar|أَوْزَانٌ}) du nom de lieu et de temps formé sur un verbe de trois lettres sans lettre ajoutée ?"
+      },
+      "choices": [
+        { "ar": "مَفْعُلٌ" },
+        { "ar": "مِفْعِلٌ" },
+        { "ar": "مَفْعِلٌ" },
+        { "ar": "مُفْعَلٌ" },
+        { "ar": "مَفْعَلٌ" }
+      ],
+      "answers": [2, 4],
+      "shuffle": false,
+      "points": 7,
+      "explain": "Pour un verbe de trois lettres sans lettre ajoutée, le nom de lieu et de temps a deux modèles : {ar|مَفْعَلٌ} (par exemple {ar|مَكْتَبٌ}) et {ar|مَفْعِلٌ} (par exemple {ar|مَجْلِسٌ}). Les autres choix ne sont pas des modèles réguliers de ce nom."
+    },
+    {
+      "id": "medine-t3.q06.test#6",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom de lieu et de temps du verbe {ar|عَلِمَ} ?" },
+      "choices": [ { "ar": "مَعْلَمٌ" }, { "ar": "مَعْلِمٌ" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 4,
+      "explain": "{ar|عَلِمَ يَعْلَمُ} : le présent a une fatha sur la deuxième lettre, donc le nom de lieu est {ar|مَعْلَمٌ} (modèle {ar|مَفْعَلٌ})."
+    },
+    {
+      "id": "medine-t3.q06.test#7",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom de lieu et de temps du verbe {ar|أَكَلَ} ?" },
+      "choices": [ { "ar": "مَأْكَلٌ" }, { "ar": "مَأْكِلٌ" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 4,
+      "explain": "{ar|أَكَلَ يَأْكُلُ} : le présent a une damma sur la deuxième lettre, donc le nom de lieu est {ar|مَأْكَلٌ} (modèle {ar|مَفْعَلٌ})."
+    },
+    {
+      "id": "medine-t3.q06.test#8",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom de lieu et de temps du verbe {ar|سَعَى} ?" },
+      "choices": [ { "ar": "مَسْعًى" }, { "ar": "مَسْعِيَ" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 4,
+      "explain": "Un verbe dont la dernière lettre est défectueuse donne toujours le modèle {ar|مَفْعَلٌ} : {ar|مَسْعًى} (le lieu où l'on s'efforce). Comme {ar|مَرْمًى} de {ar|رَمَى}."
+    },
+    {
+      "id": "medine-t3.q06.test#9",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom de lieu et de temps du verbe {ar|وَعَظَ} ?" },
+      "choices": [ { "ar": "مَوْعِظٌ" }, { "ar": "مَوْعَظٌ" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 4,
+      "explain": "{ar|وَعَظَ يَعِظُ} : le présent a une kasra sur la deuxième lettre, donc {ar|مَوْعِظٌ} (modèle {ar|مَفْعِلٌ}). Comme {ar|مَوْعِدٌ} de {ar|وَعَدَ}."
+    },
+    {
+      "id": "medine-t3.q06.test#10",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|رَضِيَ} ?" },
+      "choices": [ { "fr": "Rejeter" }, { "fr": "Agréer (être satisfait)" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|رَضِيَ} : il a agréé, il a été satisfait."
+    },
+    {
+      "id": "medine-t3.q06.test#11",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|خَانَ} ?" },
+      "choices": [ { "fr": "Trahir" }, { "fr": "Être loyal" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|خَانَ} : il a trahi."
+    },
+    {
+      "id": "medine-t3.q06.test#12",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|فَتَّشَ} ?" },
+      "choices": [ { "fr": "Trouver" }, { "fr": "Inspecter (fouiller)" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|فَتَّشَ} : il a fouillé, il a inspecté."
+    },
+    {
+      "id": "medine-t3.q06.test#13",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|اِسْتَحْيَا} ?" },
+      "choices": [ { "fr": "Vivre" }, { "fr": "Être gêné (avoir honte)" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|اِسْتَحْيَا} : il a été gêné, il a eu honte (par pudeur)."
+    },
+    {
+      "id": "medine-t3.q06.test#14",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|أَنْكَرَ} ?" },
+      "choices": [ { "fr": "Reconnaître" }, { "fr": "Ne pas reconnaître (nier)" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|أَنْكَرَ} : il n'a pas reconnu, il a nié, il a désavoué."
+    },
+    {
+      "id": "medine-t3.q06.test#15",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|مَجَاعَةٌ} ?" },
+      "choices": [ { "fr": "Une sécheresse" }, { "fr": "Une famine" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|مَجَاعَةٌ} : une famine. La sécheresse se dit {ar|قَحْطٌ}."
+    },
+    {
+      "id": "medine-t3.q06.test#16",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|نَفْسٌ} ?" },
+      "choices": [ { "fr": "Une âme" }, { "fr": "Un souffle" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|نَفْسٌ} : une âme, soi-même. Le souffle est {ar|نَفَسٌ} (avec une fatha sur le {ar|ف})."
+    },
+    {
+      "id": "medine-t3.q06.test#17",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|أَبِيٌّ} ?" },
+      "choices": [ { "fr": "Un père" }, { "fr": "Digne (fier)" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|أَبِيٌّ} : digne, fier, qui refuse l'humiliation. Le père se dit {ar|أَبٌ}."
+    },
+    {
+      "id": "medine-t3.q06.test#18",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|اِسْتَرَاحَ} ?" },
+      "choices": [ { "fr": "Fatigué" }, { "fr": "Se reposer" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|اِسْتَرَاحَ} : il s'est reposé."
+    },
+    {
+      "id": "medine-t3.q06.test#19",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|جَاعَ} ?" },
+      "choices": [ { "fr": "Avoir faim" }, { "fr": "Avoir soif" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|جَاعَ} : il a eu faim. Avoir soif se dit {ar|عَطِشَ}."
+    }
+  ]
+}

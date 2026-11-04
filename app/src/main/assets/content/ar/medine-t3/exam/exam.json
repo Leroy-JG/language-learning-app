@@ -1,0 +1,656 @@
+{
+  "id": "medine-t3.exam.exam",
+  "type": "exam",
+  "title": "Le grand défi du tome 3",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t3.exam.exam#1",
+      "type": "multi",
+      "prompt": {
+        "fr": "La marque sous-entendue ({ar|الْإِعْرَابُ الْمُقَدَّرُ}) se trouve dans trois sortes de noms. Lesquelles ?"
+      },
+      "choices": [
+        { "ar": "الِاسْمُ الْمُضَافُ إِلَى يَاءِ الْمُتَكَلِّمِ" },
+        { "ar": "الْمُثَنَّى" },
+        { "ar": "الِاسْمُ الْمَنْقُوصُ" },
+        { "ar": "الْجَمْعُ" },
+        { "ar": "الِاسْمُ الْمَقْصُورُ" }
+      ],
+      "answers": [0, 2, 4],
+      "shuffle": false,
+      "points": 3,
+      "explain": "La marque est sous-entendue dans le nom annexé au {ar|ي} de « mon » ({ar|كِتَابِي}), dans le nom manqūṣ ({ar|قَاضٍ}) et dans le nom maqṣūr ({ar|مُوسَى}). Dans le duel et le pluriel régulier, la marque se voit ou s'entend ({ar|كِتَابَانِ}, {ar|مُسْلِمُونَ})."
+    },
+    {
+      "id": "medine-t3.exam.exam#2",
+      "type": "multi",
+      "prompt": {
+        "fr": "Les marques secondaires ({ar|عَلَامَةُ الْإِعْرَابِ الْفَرْعِيَّةُ}) se trouvent dans quatre sortes de noms de cette liste. Lesquelles ? (Les cinq noms, {ar|الْأَسْمَاءُ الْخَمْسَةُ}, qui ont aussi des marques secondaires, ne figurent pas dans la liste.)"
+      },
+      "choices": [
+        { "ar": "الْمُفْرَدُ" },
+        { "ar": "الْمُثَنَّى" },
+        { "ar": "جَمْعُ التَّكْسِيرِ" },
+        { "ar": "جَمْعُ الْمُذَكَّرِ السَّالِمُ" },
+        { "ar": "الْمَمْنُوعُ مِنَ الصَّرْفِ" },
+        { "ar": "الْمُضَافُ إِلَيْهِ" },
+        { "ar": "جَمْعُ الْمُؤَنَّثِ السَّالِمُ" }
+      ],
+      "answers": [1, 3, 4, 6],
+      "shuffle": false,
+      "points": 3,
+      "explain": "Ont des marques secondaires : le duel ({ar|ا} / {ar|ي}), le pluriel masculin régulier ({ar|و} / {ar|ي}), le pluriel féminin régulier (la kasra à l'accusatif) et le nom diptote (la fatha au génitif, quand il n'a ni article ni annexion). Le nom singulier et le pluriel brisé ont les marques de base (beaucoup de pluriels brisés, comme {ar|مَسَاجِدُ}, sont diptotes : on les compte avec {ar|الْمَمْنُوعُ مِنَ الصَّرْفِ}) ; un nom en position de second terme d'une annexion est simplement au génitif."
+    },
+    {
+      "id": "medine-t3.exam.exam#3",
+      "type": "question",
+      "prompt": { "fr": "Dans quelle sorte de mots trouve-t-on l'{ar|الْإِعْرَابُ الْمَحَلِّيُّ} (la marque « locale ») ?" },
+      "choices": [ { "ar": "الْأَسْمَاءُ الْمُعْرَبَةُ" }, { "ar": "الْأَسْمَاءُ الْمَبْنِيَّةُ" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 2,
+      "explain": "Un mot invariable ({ar|مَبْنِيٌّ}) ne change pas de terminaison : on dit seulement qu'il est « à la place » d'un nominatif, d'un accusatif ou d'un génitif ({ar|فِي مَحَلِّ رَفْعٍ}…). Un nom variable a une marque prononcée ou sous-entendue."
+    },
+    {
+      "id": "medine-t3.exam.exam#4",
+      "type": "multi",
+      "prompt": { "fr": "Pour qu'un nom soit manqūṣ ({ar|مَنْقُوصٌ}), il faut réunir trois conditions. Lesquelles ?" },
+      "choices": [
+        { "ar": "أَنْ يَكُونَ مُفْرَدًا" },
+        { "ar": "أَنْ يَكُونَ فِي آخِرِهِ يَاءٌ لَازِمَةٌ" },
+        { "ar": "أَنْ تَكُونَ الْيَاءُ مُشَدَّدَةً" },
+        { "ar": "أَنْ تَكُونَ الْيَاءُ غَيْرَ مُشَدَّدَةٍ" },
+        { "ar": "أَنْ يَكُونَ قَبْلَ الْيَاءِ سُكُونٌ" },
+        { "ar": "أَنْ يَكُونَ قَبْلَ الْيَاءِ كَسْرَةٌ" }
+      ],
+      "answers": [1, 3, 5],
+      "shuffle": false,
+      "points": 3,
+      "explain": "Les trois conditions de la définition : un {ar|ي} fixe à la fin du nom, sans shadda, précédé d'une kasra ({ar|الْقَاضِي}). Avec une shadda ({ar|كُرْسِيٌّ}) ou un sukūn avant le {ar|ي} ({ar|هَدْيٌ}), le nom n'est pas manqūṣ. Être au singulier ne fait pas partie des trois conditions de la définition."
+    },
+    {
+      "id": "medine-t3.exam.exam#5",
+      "type": "question",
+      "prompt": { "fr": "Le verbe dépouillé ({ar|الْفِعْلُ الْمُجَرَّدُ}) est…" },
+      "choices": [
+        { "ar": "الَّذِي فِيهِ حَرْفٌ زَائِدٌ أَوْ أَكْثَرُ مِنْ حَرْفٍ" },
+        { "ar": "الَّذِي لَيْسَ فِيهِ حَرْفٌ زَائِدٌ" }
+      ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 2,
+      "explain": "Le verbe dépouillé n'a aucune lettre ajoutée : il ne garde que les lettres de sa racine ({ar|كَتَبَ}). Le verbe augmenté a une lettre ajoutée ou plus ({ar|كَاتَبَ})."
+    },
+    {
+      "id": "medine-t3.exam.exam#6",
+      "type": "question",
+      "prompt": { "fr": "Le verbe augmenté ({ar|الْفِعْلُ الْمَزِيدُ}) est…" },
+      "choices": [
+        { "ar": "الَّذِي فِيهِ حَرْفٌ زَائِدٌ أَوْ أَكْثَرُ مِنْ حَرْفٍ" },
+        { "ar": "الَّذِي لَيْسَ فِيهِ حَرْفٌ زَائِدٌ" }
+      ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 2,
+      "explain": "Le verbe augmenté a une lettre ajoutée ou plus ({ar|كَاتَبَ}, {ar|اِسْتَغْفَرَ}). Le verbe sans lettre ajoutée est dépouillé ({ar|مُجَرَّدٌ})."
+    },
+    {
+      "id": "medine-t3.exam.exam#7",
+      "type": "question",
+      "prompt": { "fr": "Quel est, le plus souvent, le modèle du présent d'un verbe de forme {ar|فَعِلَ} au passé ?" },
+      "choices": [ { "ar": "يَفْعِلُ" }, { "ar": "يَفْعَلُ" }, { "ar": "يَفْعُلُ" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 2,
+      "explain": "Le plus souvent, {ar|فَعِلَ} donne {ar|يَفْعَلُ} : {ar|شَرِبَ يَشْرَبُ}, {ar|عَلِمَ يَعْلَمُ}. Quelques verbes font exception, comme {ar|وَرِثَ يَرِثُ}."
+    },
+    {
+      "id": "medine-t3.exam.exam#8",
+      "type": "question",
+      "prompt": { "fr": "Quel est le modèle du présent d'un verbe de forme {ar|فَعُلَ} au passé ?" },
+      "choices": [ { "ar": "يَفْعِلُ" }, { "ar": "يَفْعَلُ" }, { "ar": "يَفْعُلُ" } ],
+      "answer": 2,
+      "shuffle": false,
+      "points": 2,
+      "explain": "{ar|فَعُلَ} donne {ar|يَفْعُلُ} : {ar|كَرُمَ يَكْرُمُ}, {ar|حَسُنَ يَحْسُنُ}. C'est la règle de ce modèle (de rares verbes ont aussi une autre forme)."
+    },
+    {
+      "id": "medine-t3.exam.exam#9",
+      "type": "question",
+      "prompt": { "fr": "Quel est le présent du modèle {ar|فَاعَلَ} ?" },
+      "choices": [ { "ar": "يُفَاعِلُ" }, { "ar": "يُفَعِّلُ" }, { "ar": "يُفْعِلُ" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 2,
+      "explain": "Le présent de {ar|فَاعَلَ} est {ar|يُفَاعِلُ} ; par exemple {ar|كَاتَبَ يُكَاتِبُ مُكَاتَبَةً}."
+    },
+    {
+      "id": "medine-t3.exam.exam#10",
+      "type": "question",
+      "prompt": { "fr": "Quel est le présent du modèle {ar|فَعَّلَ} ?" },
+      "choices": [ { "ar": "يُفَاعِلُ" }, { "ar": "يُفَعِّلُ" }, { "ar": "يُفْعِلُ" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 2,
+      "explain": "Le présent de {ar|فَعَّلَ} est {ar|يُفَعِّلُ} ; par exemple {ar|عَلَّمَ يُعَلِّمُ تَعْلِيمًا}."
+    },
+    {
+      "id": "medine-t3.exam.exam#11",
+      "type": "question",
+      "prompt": { "fr": "Quel est le présent du modèle {ar|أَفْعَلَ} ?" },
+      "choices": [ { "ar": "يُفَاعِلُ" }, { "ar": "يُفَعِّلُ" }, { "ar": "يُفْعِلُ" } ],
+      "answer": 2,
+      "shuffle": false,
+      "points": 2,
+      "explain": "Le présent de {ar|أَفْعَلَ} est {ar|يُفْعِلُ} ; par exemple {ar|أَخْرَجَ يُخْرِجُ إِخْرَاجًا}."
+    },
+    {
+      "id": "medine-t3.exam.exam#12",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom d'action du modèle {ar|فَاعَلَ} ?" },
+      "choices": [ { "ar": "تَفْعِيلًا" }, { "ar": "مُفَاعَلَةً" }, { "ar": "إِفْعَالًا" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 2,
+      "explain": "Le nom d'action de {ar|فَاعَلَ} est {ar|مُفَاعَلَةً} ; par exemple {ar|كَاتَبَ يُكَاتِبُ مُكَاتَبَةً}. Certains verbes de ce modèle ont aussi le nom d'action {ar|فِعَالٌ} ({ar|قِتَالٌ})."
+    },
+    {
+      "id": "medine-t3.exam.exam#13",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom d'action du modèle {ar|فَعَّلَ} ?" },
+      "choices": [ { "ar": "تَفْعِيلًا" }, { "ar": "مُفَاعَلَةً" }, { "ar": "إِفْعَالًا" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 2,
+      "explain": "Le nom d'action de {ar|فَعَّلَ} est {ar|تَفْعِيلًا} ; par exemple {ar|عَلَّمَ يُعَلِّمُ تَعْلِيمًا}."
+    },
+    {
+      "id": "medine-t3.exam.exam#14",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom d'action du modèle {ar|أَفْعَلَ} ?" },
+      "choices": [ { "ar": "تَفْعِيلًا" }, { "ar": "مُفَاعَلَةً" }, { "ar": "إِفْعَالًا" } ],
+      "answer": 2,
+      "shuffle": false,
+      "points": 7,
+      "explain": "Le nom d'action de {ar|أَفْعَلَ} est {ar|إِفْعَالًا} ; par exemple {ar|أَخْرَجَ يُخْرِجُ إِخْرَاجًا}."
+    },
+    {
+      "id": "medine-t3.exam.exam#15",
+      "type": "question",
+      "prompt": {
+        "fr": "Quel est le modèle du verbe de trois lettres au passif ({ar|الْمَبْنِيُّ لِلْمَجْهُولِ}, celui dont on ne nomme pas le sujet) ?"
+      },
+      "choices": [ { "ar": "فُعُلَ" }, { "ar": "فُعَلَ" }, { "ar": "فُعِلَ" } ],
+      "answer": 2,
+      "shuffle": false,
+      "points": 2,
+      "explain": "Au passif, la première lettre prend une damma et la deuxième une kasra : {ar|فُعِلَ} ({ar|كُتِبَ}, {ar|ضُرِبَ})."
+    },
+    {
+      "id": "medine-t3.exam.exam#16",
+      "type": "question",
+      "prompt": { "fr": "Quel est le présent du modèle {ar|تَفَعَّلَ} ?" },
+      "choices": [
+        { "ar": "يَفْتَعِلُ" },
+        { "ar": "يِفْتَعَلُ" },
+        { "ar": "يَنْفَعِلُ" },
+        { "ar": "يِفْتِعِلُ" },
+        { "ar": "يَتَفَعَّلُ" },
+        { "ar": "يَتَفِعِّعِلُ" }
+      ],
+      "answer": 4,
+      "shuffle": false,
+      "points": 2,
+      "explain": "Le présent de {ar|تَفَعَّلَ} est {ar|يَتَفَعَّلُ} ; par exemple {ar|تَعَلَّمَ يَتَعَلَّمُ تَعَلُّمًا}."
+    },
+    {
+      "id": "medine-t3.exam.exam#17",
+      "type": "question",
+      "prompt": { "fr": "Quel est le présent du modèle {ar|اِفْتَعَلَ} ?" },
+      "choices": [
+        { "ar": "يَفْتَعِلُ" },
+        { "ar": "يِفْتَعَلُ" },
+        { "ar": "يَنْفَعِلُ" },
+        { "ar": "يِفْتِعِلُ" },
+        { "ar": "يَتَفَعَّلُ" },
+        { "ar": "يَتَفِعِّعِلُ" }
+      ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 2,
+      "explain": "Le présent de {ar|اِفْتَعَلَ} est {ar|يَفْتَعِلُ} ; par exemple {ar|اِجْتَمَعَ يَجْتَمِعُ اِجْتِمَاعًا}."
+    },
+    {
+      "id": "medine-t3.exam.exam#18",
+      "type": "question",
+      "prompt": { "fr": "Quel est le présent du modèle {ar|اِنْفَعَلَ} ?" },
+      "choices": [
+        { "ar": "يَفْتَعِلُ" },
+        { "ar": "يِفْتَعَلُ" },
+        { "ar": "يَنْفَعِلُ" },
+        { "ar": "يِفْتِعِلُ" },
+        { "ar": "يَتَفَعَّلُ" },
+        { "ar": "يَتَفِعِّعِلُ" }
+      ],
+      "answer": 2,
+      "shuffle": false,
+      "points": 2,
+      "explain": "Le présent de {ar|اِنْفَعَلَ} est {ar|يَنْفَعِلُ} ; par exemple {ar|اِنْكَسَرَ يَنْكَسِرُ اِنْكِسَارًا}."
+    },
+    {
+      "id": "medine-t3.exam.exam#19",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom d'action du modèle {ar|اِنْفَعَلَ} ?" },
+      "choices": [
+        { "ar": "اِنْفَعِيلَا" },
+        { "ar": "اِنْفِعَالًا" },
+        { "ar": "اِفَعَلًا" },
+        { "ar": "اِفْتِعَالًا" },
+        { "ar": "تَفَعَّلَا" },
+        { "ar": "تَفَعُّلًا" }
+      ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 2,
+      "explain": "Le nom d'action de {ar|اِنْفَعَلَ} est {ar|اِنْفِعَالًا} ; par exemple {ar|اِنْكَسَرَ يَنْكَسِرُ اِنْكِسَارًا}."
+    },
+    {
+      "id": "medine-t3.exam.exam#20",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom d'action du modèle {ar|اِفْتَعَلَ} ?" },
+      "choices": [
+        { "ar": "اِنْفَعِيلَا" },
+        { "ar": "اِنْفِعَالًا" },
+        { "ar": "اِفَعَلًا" },
+        { "ar": "اِفْتِعَالًا" },
+        { "ar": "تَفَعَّلَا" },
+        { "ar": "تَفَعُّلًا" }
+      ],
+      "answer": 3,
+      "shuffle": false,
+      "points": 2,
+      "explain": "Le nom d'action de {ar|اِفْتَعَلَ} est {ar|اِفْتِعَالًا} ; par exemple {ar|اِجْتَمَعَ يَجْتَمِعُ اِجْتِمَاعًا}."
+    },
+    {
+      "id": "medine-t3.exam.exam#21",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom d'action du modèle {ar|تَفَعَّلَ} ?" },
+      "choices": [
+        { "ar": "اِنْفَعِيلَا" },
+        { "ar": "اِنْفِعَالًا" },
+        { "ar": "اِفَعَلًا" },
+        { "ar": "اِفْتِعَالًا" },
+        { "ar": "تَفَعَّلَا" },
+        { "ar": "تَفَعُّلًا" }
+      ],
+      "answer": 5,
+      "shuffle": false,
+      "points": 2,
+      "explain": "Le nom d'action de {ar|تَفَعَّلَ} est {ar|تَفَعُّلًا} ; par exemple {ar|تَعَلَّمَ يَتَعَلَّمُ تَعَلُّمًا}."
+    },
+    {
+      "id": "medine-t3.exam.exam#22",
+      "type": "question",
+      "prompt": { "fr": "Quel est le modèle du participe actif ({ar|اسْمُ الْفَاعِلِ}) d'un verbe de trois lettres ?" },
+      "choices": [ { "ar": "فَاعِلٌ" }, { "ar": "مَفْعُولٌ" }, { "ar": "فِعَالٌ" }, { "ar": "مَفْعَلٌ" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 2,
+      "explain": "Le participe actif d'un verbe de trois lettres a le modèle {ar|فَاعِلٌ} : {ar|كَاتِبٌ}, {ar|ضَارِبٌ}. {ar|مَفْعُولٌ} est le modèle du participe passif."
+    },
+    {
+      "id": "medine-t3.exam.exam#23",
+      "type": "question",
+      "prompt": { "fr": "Quel est le modèle du participe passif ({ar|اسْمُ الْمَفْعُولِ}) d'un verbe de trois lettres ?" },
+      "choices": [ { "ar": "فَاعِلٌ" }, { "ar": "مَفْعُولٌ" }, { "ar": "فِعَالٌ" }, { "ar": "مَفْعَلٌ" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 2,
+      "explain": "Le participe passif d'un verbe de trois lettres a le modèle {ar|مَفْعُولٌ} : {ar|مَكْتُوبٌ}, {ar|مَضْرُوبٌ}. {ar|فَاعِلٌ} est le modèle du participe actif."
+    },
+    {
+      "id": "medine-t3.exam.exam#24",
+      "type": "question",
+      "prompt": { "fr": "Quel est le présent du modèle {ar|تَفَاعَلَ} ?" },
+      "choices": [
+        { "ar": "يَتَفَاعَلُ" },
+        { "ar": "يَتَفَعَّلُ" },
+        { "ar": "يَفْعِلُّ" },
+        { "ar": "يَسْتَفِعْلُ" },
+        { "ar": "يَسْتَفْعِلُ" },
+        { "ar": "يَفْعَلُّ" }
+      ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 2,
+      "explain": "Le présent de {ar|تَفَاعَلَ} est {ar|يَتَفَاعَلُ} ; par exemple {ar|تَكَاتَبَ يَتَكَاتَبُ تَكَاتُبًا}."
+    },
+    {
+      "id": "medine-t3.exam.exam#25",
+      "type": "question",
+      "prompt": { "fr": "Quel est le présent du modèle {ar|اِسْتَفْعَلَ} ?" },
+      "choices": [
+        { "ar": "يَتَفَاعَلُ" },
+        { "ar": "يَتَفَعَّلُ" },
+        { "ar": "يَفْعِلُّ" },
+        { "ar": "يَسْتَفِعْلُ" },
+        { "ar": "يَسْتَفْعِلُ" },
+        { "ar": "يَفْعَلُّ" }
+      ],
+      "answer": 4,
+      "shuffle": false,
+      "points": 2,
+      "explain": "Le présent de {ar|اِسْتَفْعَلَ} est {ar|يَسْتَفْعِلُ} ; par exemple {ar|اِسْتَغْفَرَ يَسْتَغْفِرُ اِسْتِغْفَارًا}."
+    },
+    {
+      "id": "medine-t3.exam.exam#26",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom d'action du modèle {ar|اِفْعَلَّ} ?" },
+      "choices": [
+        { "ar": "اِسْتِفْعَالًا" },
+        { "ar": "تَفَعُّلًا" },
+        { "ar": "تَفَاعُلًا" },
+        { "ar": "إِفْعَالًا" },
+        { "ar": "اِفْعِلَالًا" }
+      ],
+      "answer": 4,
+      "shuffle": false,
+      "points": 2,
+      "explain": "Le nom d'action de {ar|اِفْعَلَّ} est {ar|اِفْعِلَالًا} ; par exemple {ar|اِحْمَرَّ يَحْمَرُّ اِحْمِرَارًا}."
+    },
+    {
+      "id": "medine-t3.exam.exam#27",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom d'action du modèle {ar|اِسْتَفْعَلَ} ?" },
+      "choices": [
+        { "ar": "اِسْتِفْعَالًا" },
+        { "ar": "تَفَعُّلًا" },
+        { "ar": "تَفَاعُلًا" },
+        { "ar": "إِفْعَالًا" },
+        { "ar": "اِفْعِلَالًا" }
+      ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 2,
+      "explain": "Le nom d'action de {ar|اِسْتَفْعَلَ} est {ar|اِسْتِفْعَالًا} ; par exemple {ar|اِسْتَغْفَرَ يَسْتَغْفِرُ اِسْتِغْفَارًا}."
+    },
+    {
+      "id": "medine-t3.exam.exam#28",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom d'action du modèle {ar|تَفَاعَلَ} ?" },
+      "choices": [
+        { "ar": "اِسْتِفْعَالًا" },
+        { "ar": "تَفَعُّلًا" },
+        { "ar": "تَفَاعُلًا" },
+        { "ar": "إِفْعَالًا" },
+        { "ar": "اِفْعِلَالًا" }
+      ],
+      "answer": 2,
+      "shuffle": false,
+      "points": 2,
+      "explain": "Le nom d'action de {ar|تَفَاعَلَ} est {ar|تَفَاعُلًا} ; par exemple {ar|تَكَاتَبَ يَتَكَاتَبُ تَكَاتُبًا}."
+    },
+    {
+      "id": "medine-t3.exam.exam#29",
+      "type": "question",
+      "prompt": { "fr": "Quel est le présent du modèle {ar|فَعْلَلَ} ?" },
+      "choices": [ { "ar": "يَفَعْلَلُ" }, { "ar": "يُفَعْلِلُ" }, { "ar": "يَتَفِعْلِلُ" }, { "ar": "يَتَفَعْلَلُ" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 2,
+      "explain": "Le présent de {ar|فَعْلَلَ} est {ar|يُفَعْلِلُ} ; par exemple {ar|دَحْرَجَ يُدَحْرِجُ دَحْرَجَةً}."
+    },
+    {
+      "id": "medine-t3.exam.exam#30",
+      "type": "question",
+      "prompt": { "fr": "Quel est le présent du modèle {ar|تَفَعْلَلَ} ?" },
+      "choices": [ { "ar": "يَفَعْلَلُ" }, { "ar": "يُفَعْلِلُ" }, { "ar": "يَتَفِعْلِلُ" }, { "ar": "يَتَفَعْلَلُ" } ],
+      "answer": 3,
+      "shuffle": false,
+      "points": 2,
+      "explain": "Le présent de {ar|تَفَعْلَلَ} est {ar|يَتَفَعْلَلُ} ; par exemple {ar|تَدَحْرَجَ يَتَدَحْرَجُ تَدَحْرُجًا}."
+    },
+    {
+      "id": "medine-t3.exam.exam#31",
+      "type": "multi",
+      "prompt": {
+        "fr": "Quels sont les modèles ({ar|أَوْزَانٌ}) du nom de lieu et de temps formé sur un verbe de trois lettres sans lettre ajoutée ?"
+      },
+      "choices": [
+        { "ar": "مَفْعُلٌ" },
+        { "ar": "مِفْعِلٌ" },
+        { "ar": "مَفْعِلٌ" },
+        { "ar": "مُفْعَلٌ" },
+        { "ar": "مَفْعَلٌ" }
+      ],
+      "answers": [2, 4],
+      "shuffle": false,
+      "points": 3,
+      "explain": "Pour un verbe de trois lettres sans lettre ajoutée, le nom de lieu et de temps a deux modèles : {ar|مَفْعَلٌ} (par exemple {ar|مَكْتَبٌ}) et {ar|مَفْعِلٌ} (par exemple {ar|مَجْلِسٌ}). Les autres choix ne sont pas des modèles réguliers de ce nom."
+    },
+    {
+      "id": "medine-t3.exam.exam#32",
+      "type": "multi",
+      "prompt": { "fr": "En principe ({ar|الْأَصْلُ}), le sujet ({ar|الْمُبْتَدَأُ}) est… (Plusieurs réponses possibles.)" },
+      "choices": [
+        { "ar": "مَعْرِفَةً" },
+        { "ar": "نَكِرَةً" },
+        { "ar": "فِي بِدَايَةِ الْجُمْلَةِ" },
+        { "ar": "فِي آخِرِ الْجُمْلَةِ" }
+      ],
+      "answers": [0, 2],
+      "shuffle": false,
+      "points": 2,
+      "explain": "En principe, le sujet est défini ({ar|مَعْرِفَةٌ}) et se place au début de la phrase."
+    },
+    {
+      "id": "medine-t3.exam.exam#33",
+      "type": "multi",
+      "prompt": { "fr": "Le sujet peut être indéfini dans deux cas. Lesquels ?" },
+      "choices": [
+        { "ar": "إِذَا كَانَ الْخَبَرُ شِبْهَ جُمْلَةٍ مُقَدَّمًا عَلَيْهِ" },
+        { "ar": "إِذَا كَانَ الْخَبَرُ جُمْلَةً فِعْلِيَّةً" },
+        { "ar": "إِذَا كَانَ الْمُبْتَدَأُ اسْمَ اسْتِفْهَامٍ" },
+        { "ar": "إِذَا كَانَ الْخَبَرُ اسْمَ اسْتِفْهَامٍ" }
+      ],
+      "answers": [0, 2],
+      "shuffle": false,
+      "points": 2,
+      "explain": "Le sujet peut être indéfini quand le prédicat est une quasi-phrase placée avant lui ({ar|فِي الْفَصْلِ طَالِبٌ}) et quand le sujet est un nom d'interrogation ({ar|مَنْ مَرِيضٌ؟})."
+    },
+    {
+      "id": "medine-t3.exam.exam#34",
+      "type": "question",
+      "prompt": { "fr": "Quand le sujet ({ar|الْمُبْتَدَأُ}) doit-il se placer en premier ?" },
+      "choices": [ { "ar": "إِذَا كَانَ اسْمَ اسْتِفْهَامٍ" }, { "ar": "إِذَا كَانَ نَكِرَةً" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 2,
+      "explain": "Un sujet qui est un nom d'interrogation se place en tête ({ar|مَنْ مَرِيضٌ؟}). Un sujet indéfini, lui, vient après un prédicat quasi-phrase ({ar|فِي الْفَصْلِ طَالِبٌ})."
+    },
+    {
+      "id": "medine-t3.exam.exam#35",
+      "type": "question",
+      "prompt": { "fr": "Quand le prédicat ({ar|الْخَبَرُ}) doit-il se placer en premier ?" },
+      "choices": [ { "ar": "إِذَا كَانَ اسْمَ اسْتِفْهَامٍ" }, { "ar": "إِذَا كَانَ جُمْلَةً فِعْلِيَّةً" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 2,
+      "explain": "Un prédicat qui est un nom d'interrogation se place en tête ({ar|أَيْنَ زَيْدٌ؟}, {ar|مَتَى الدَّرْسُ؟}). Un prédicat qui est une phrase verbale vient après le sujet ({ar|زَيْدٌ يَكْتُبُ})."
+    },
+    {
+      "id": "medine-t3.exam.exam#36",
+      "type": "multi",
+      "prompt": { "fr": "Les mots qui mettent au jussif ({ar|الْجَوَازِمُ}) sont de deux sortes. Lesquelles ?" },
+      "choices": [
+        { "ar": "مَا يَجْزِمُ فِعْلًا وَاحِدًا" },
+        { "ar": "مَا يَجْزِمُ فِعْلَيْنِ" },
+        { "ar": "مَا يَجْزِمُ ثَلَاثَةَ أَفْعَالٍ" }
+      ],
+      "answers": [0, 1],
+      "shuffle": false,
+      "points": 2,
+      "explain": "Certains mettent un seul verbe au jussif ({ar|لَمْ}), d'autres deux verbes ({ar|إِنْ} : la condition et la réponse). Aucun n'en met trois."
+    },
+    {
+      "id": "medine-t3.exam.exam#37",
+      "type": "multi",
+      "prompt": { "fr": "Quels sont les quatre mots qui mettent un seul verbe au jussif ?" },
+      "choices": [
+        { "ar": "لَا النَّافِيَةُ" },
+        { "ar": "لَا النَّاهِيَةُ" },
+        { "ar": "لَمْ" },
+        { "ar": "قَدْ" },
+        { "ar": "لَمَّا" },
+        { "ar": "مَا النَّافِيَةُ" },
+        { "ar": "لَامُ الْأَمْرِ" }
+      ],
+      "answers": [1, 2, 4, 6],
+      "shuffle": false,
+      "points": 3,
+      "explain": "Les quatre mots sont {ar|لَا النَّاهِيَةُ} (l'interdiction), {ar|لَمْ}, {ar|لَمَّا} (la négation du passé) et {ar|لَامُ الْأَمْرِ} (l'ordre). {ar|لَا النَّافِيَةُ} et {ar|مَا النَّافِيَةُ} ne mettent pas le verbe au jussif ; {ar|قَدْ} non plus."
+    },
+    {
+      "id": "medine-t3.exam.exam#38",
+      "type": "multi",
+      "prompt": { "fr": "Parmi ces mots, lesquels sont des outils de la condition qui mettent deux verbes au jussif ?" },
+      "choices": [
+        { "ar": "أَنْ" },
+        { "ar": "مَنْ" },
+        { "ar": "إِنْ" },
+        { "ar": "إِنَّ" },
+        { "ar": "قَدْ" },
+        { "ar": "إِذْمَا" },
+        { "ar": "أَيْنَ" },
+        { "ar": "حَيْثُمَا" },
+        { "ar": "كُلَّمَا" },
+        { "ar": "مَا" },
+        { "ar": "مَهْمَا" },
+        { "ar": "سَ" }
+      ],
+      "answers": [1, 2, 5, 6, 7, 9, 10],
+      "shuffle": false,
+      "points": 4,
+      "explain": "Mettent deux verbes au jussif : {ar|مَنْ}, {ar|إِنْ}, {ar|إِذْمَا}, {ar|أَيْنَ}, {ar|حَيْثُمَا}, {ar|مَا} et {ar|مَهْمَا}. {ar|أَنْ} met un verbe à l'accusatif, {ar|إِنَّ} met son sujet à l'accusatif, {ar|قَدْ} et {ar|سَ} se placent devant le verbe, et {ar|كُلَّمَا} (« chaque fois que ») lie deux phrases sans jussif."
+    },
+    {
+      "id": "medine-t3.exam.exam#39",
+      "type": "multi",
+      "prompt": {
+        "fr": "Le verbe de la condition et sa réponse (un verbe simple, sans {ar|فَ}) forment quatre combinaisons de temps. Lesquelles ?"
+      },
+      "choices": [
+        { "ar": "الْفِعْلَانِ مَاضِيَانِ" },
+        { "ar": "الْفِعْلَانِ مُضَارِعَانِ" },
+        { "ar": "الْأَوَّلُ أَمْرٌ وَالثَّانِي مُضَارِعٌ" },
+        { "ar": "الْأَوَّلُ مَاضٍ وَالثَّانِي مُضَارِعٌ" },
+        { "ar": "الْأَوَّلُ مُضَارِعٌ وَالثَّانِي أَمْرٌ" },
+        { "ar": "الْأَوَّلُ مُضَارِعٌ وَالثَّانِي مَاضٍ" }
+      ],
+      "answers": [0, 1, 3, 5],
+      "shuffle": false,
+      "points": 2,
+      "explain": "Les quatre combinaisons sont passé + passé, présent + présent, passé + présent et présent + passé. Un impératif ne peut pas être le verbe de la condition, et une réponse à l'impératif est liée par {ar|فَ}."
+    },
+    {
+      "id": "medine-t3.exam.exam#40",
+      "type": "multi",
+      "prompt": {
+        "fr": "La réponse de la condition (sans négation ; les verbes figés comme {ar|لَيْسَ} mis à part) doit être liée par {ar|فَ} quand elle est…"
+      },
+      "choices": [
+        { "ar": "جُمْلَةً اسْمِيَّةً" },
+        { "ar": "فِعْلَ أَمْرٍ" },
+        { "ar": "فِعْلًا مُضَارِعًا" },
+        { "ar": "فِعْلًا مَعَ قَدْ أَوْ سَ أَوْ سَوْفَ" },
+        { "ar": "فِعْلًا مَاضِيًا" }
+      ],
+      "answers": [0, 1, 3],
+      "shuffle": false,
+      "points": 2,
+      "explain": "Le {ar|فَ} est nécessaire pour une phrase nominale, un ordre, ou un verbe précédé de {ar|قَدْ}, {ar|سَ} ou {ar|سَوْفَ}. Un simple verbe au présent se met au jussif sans {ar|فَ}, et un simple verbe au passé n'en a pas besoin."
+    },
+    {
+      "id": "medine-t3.exam.exam#41",
+      "type": "question",
+      "prompt": { "fr": "Qu'est-ce que le nom de relation ({ar|النَّسَبُ}) ?" },
+      "choices": [
+        { "ar": "الِاسْمُ الَّذِي وَقَعَ فِيهِ الْفِعْلُ" },
+        { "ar": "نِسْبَةُ شَيْءٍ إِلَى آخَرَ بِزِيَادَةِ يَاءٍ مُشَدَّدَةٍ" }
+      ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 1,
+      "explain": "Le nom de relation rattache un nom à un autre en ajoutant un {ar|ي} à shadda à la fin : {ar|مِصْرُ} → {ar|مِصْرِيٌّ}. Le premier choix décrit l'adverbe de temps et de lieu."
+    },
+    {
+      "id": "medine-t3.exam.exam#42",
+      "type": "multi",
+      "prompt": { "fr": "Dans la formation du nom de relation, qu'est-ce qui tombe du nom ?" },
+      "choices": [
+        { "ar": "أَلِفُ التَّأْنِيثِ الْمَقْصُورُ الزَّائِدُ عَلَى أَرْبَعَةِ أَحْرُفٍ" },
+        { "ar": "تَاءُ التَّأْنِيثِ" },
+        { "ar": "الدَّالُ فِي آخِرِهِ" },
+        { "ar": "يَاءُ الْمَنْقُوصِ الزَّائِدُ عَلَى أَرْبَعَةِ أَحْرُفٍ" }
+      ],
+      "answers": [0, 1, 3],
+      "shuffle": false,
+      "points": 1,
+      "explain": "Tombent : l'alif final d'un nom de plus de quatre lettres ({ar|مُصْطَفَى} → {ar|مُصْطَفِيٌّ}), le {ar|ة} du féminin ({ar|مَكَّةُ} → {ar|مَكِّيٌّ}) et le {ar|ي} d'un nom manqūṣ de plus de quatre lettres. Une lettre comme le {ar|د} ne tombe pas."
+    },
+    {
+      "id": "medine-t3.exam.exam#43",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom de relation de {ar|مُصْطَفَى} ?" },
+      "choices": [ { "ar": "مُصْطَفَايٌّ" }, { "ar": "مُصْطَفِيٌّ" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 1,
+      "explain": "{ar|مُصْطَفَى} a plus de quatre lettres : l'alif final tombe, et la lettre qui précède le {ar|ي} prend une kasra : {ar|مُصْطَفِيٌّ}."
+    },
+    {
+      "id": "medine-t3.exam.exam#44",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom de relation de {ar|مَلِكَةٌ} (« une reine ») ?" },
+      "choices": [ { "ar": "مَلَكِيٌّ" }, { "ar": "مَلَكَتِيٌّ" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 1,
+      "explain": "Le {ar|ة} tombe : {ar|مَلَكِيٌّ} (« royal »). (Pour les noms de la forme {ar|فَعِلٌ} ou {ar|فَعِلَةٌ}, la kasra de la deuxième lettre devient une fatha au nom de relation : {ar|نَمِرٌ} → {ar|نَمَرِيٌّ}, {ar|نَمِرَةٌ} → {ar|نَمَرِيٌّ}.)"
+    },
+    {
+      "id": "medine-t3.exam.exam#45",
+      "type": "question",
+      "prompt": { "fr": "Qu'est-ce que l'adverbe de temps et de lieu ({ar|الْمَفْعُولُ فِيهِ}) ?" },
+      "choices": [
+        { "ar": "الِاسْمُ الَّذِي وَقَعَ عَلَيْهِ الْفِعْلُ" },
+        { "ar": "الِاسْمُ الَّذِي وَقَعَ فِيهِ الْفِعْلُ" }
+      ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 1,
+      "explain": "{ar|الْمَفْعُولُ فِيهِ} est le nom dans lequel (quand, où) l'action a lieu. Le premier choix décrit le complément d'objet."
+    },
+    {
+      "id": "medine-t3.exam.exam#46",
+      "type": "question",
+      "prompt": { "fr": "Parmi les adverbes de temps, lesquels se mettent à l'accusatif ?" },
+      "choices": [ { "ar": "الْمُخْتَصُّ" }, { "ar": "الْمُبْهَمُ" }, { "ar": "الِاثْنَانِ" } ],
+      "answer": 2,
+      "shuffle": false,
+      "points": 1,
+      "explain": "Un adverbe de temps se met à l'accusatif qu'il soit vague ({ar|يَوْمًا}) ou précis ({ar|يَوْمَ الْجُمُعَةِ}) : les deux."
+    },
+    {
+      "id": "medine-t3.exam.exam#47",
+      "type": "question",
+      "prompt": { "fr": "Parmi les adverbes de lieu, lequel se met à l'accusatif ?" },
+      "choices": [ { "ar": "الْمُخْتَصُّ" }, { "ar": "الْمُبْهَمُ" }, { "ar": "الِاثْنَانِ" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 2,
+      "explain": "Seul l'adverbe de lieu vague se met à l'accusatif ({ar|أَمَامَ}, {ar|فَوْقَ}). Un lieu précis demande en général une préposition : {ar|فِي الْمَسْجِدِ}."
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "id": "medine-t3.q09.test",
+  "type": "test",
+  "title": "Défi 9",
+  "icon": "notebook",
+  "screens": [
+    {
+      "id": "medine-t3.q09.test#1",
+      "type": "question",
+      "prompt": { "fr": "Qu'est-ce que le sujet de la phrase nominale ({ar|الْمُبْتَدَأُ}) ?" },
+      "choices": [
+        { "ar": "الِاسْمُ الْمَنْصُوبُ الَّذِي يَقَعُ عَلَيْهِ الْفِعْلُ" },
+        { "ar": "اللَّفْظُ الَّذِي يُكْمِلُ مَعْنَى الْجُمْلَةِ الِاسْمِيَّةِ" },
+        { "ar": "الِاسْمُ الْمَرْفُوعُ الَّذِي يَقَعُ فِي بِدَايَةِ الْجُمْلَةِ" }
+      ],
+      "answer": 2,
+      "shuffle": false,
+      "points": 7,
+      "explain": "{ar|الْمُبْتَدَأُ} est le nom au nominatif placé au début de la phrase nominale. Le premier choix décrit le complément d'objet ; le deuxième décrit le prédicat."
+    },
+    {
+      "id": "medine-t3.q09.test#2",
+      "type": "question",
+      "prompt": { "fr": "Qu'est-ce que le prédicat de la phrase nominale ({ar|الْخَبَرُ}) ?" },
+      "choices": [
+        { "ar": "الِاسْمُ الْمَنْصُوبُ الَّذِي يَقَعُ عَلَيْهِ الْفِعْلُ" },
+        { "ar": "اللَّفْظُ الَّذِي يُكْمِلُ مَعْنَى الْجُمْلَةِ الِاسْمِيَّةِ" },
+        { "ar": "الِاسْمُ الْمَرْفُوعُ الَّذِي يَقَعُ فِي بِدَايَةِ الْجُمْلَةِ" }
+      ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 7,
+      "explain": "{ar|الْخَبَرُ} est le mot qui complète le sens de la phrase nominale ({ar|زَيْدٌ طَالِبٌ}). Le troisième choix décrit le sujet."
+    },
+    {
+      "id": "medine-t3.q09.test#3",
+      "type": "multi",
+      "prompt": { "fr": "Le prédicat ({ar|الْخَبَرُ}) a trois sortes. Lesquelles ?" },
+      "choices": [
+        { "ar": "مُفْرَدٌ" },
+        { "ar": "مُرَكَّبٌ" },
+        { "ar": "جُمْلَةٌ" },
+        { "ar": "مَنْصُوبٌ" },
+        { "ar": "فَاعِلٌ" },
+        { "ar": "شِبْهُ الْجُمْلَةِ" }
+      ],
+      "answers": [0, 2, 5],
+      "shuffle": false,
+      "points": 6,
+      "explain": "Le prédicat est un mot seul ({ar|مُفْرَدٌ} : {ar|زَيْدٌ طَالِبٌ}), une phrase ({ar|جُمْلَةٌ} : {ar|زَيْدٌ أَبُوهُ جَالِسٌ}) ou une quasi-phrase ({ar|شِبْهُ الْجُمْلَةِ} : {ar|زَيْدٌ فِي الْفَصْلِ})."
+    },
+    {
+      "id": "medine-t3.q09.test#4",
+      "type": "multi",
+      "prompt": { "fr": "En principe ({ar|الْأَصْلُ}), le sujet ({ar|الْمُبْتَدَأُ}) est… (Plusieurs réponses possibles.)" },
+      "choices": [
+        { "ar": "مَعْرِفَةً" },
+        { "ar": "نَكِرَةً" },
+        { "ar": "فِي بِدَايَةِ الْجُمْلَةِ" },
+        { "ar": "فِي آخِرِ الْجُمْلَةِ" }
+      ],
+      "answers": [0, 2],
+      "shuffle": false,
+      "points": 5,
+      "explain": "En principe, le sujet est défini ({ar|مَعْرِفَةٌ}) et se place au début de la phrase."
+    },
+    {
+      "id": "medine-t3.q09.test#5",
+      "type": "multi",
+      "prompt": { "fr": "Le sujet peut être indéfini dans deux cas. Lesquels ?" },
+      "choices": [
+        { "ar": "إِذَا كَانَ الْخَبَرُ شِبْهَ جُمْلَةٍ مُقَدَّمًا عَلَيْهِ" },
+        { "ar": "إِذَا كَانَ الْخَبَرُ جُمْلَةً فِعْلِيَّةً" },
+        { "ar": "إِذَا كَانَ الْمُبْتَدَأُ اسْمَ اسْتِفْهَامٍ" },
+        { "ar": "إِذَا كَانَ الْخَبَرُ اسْمَ اسْتِفْهَامٍ" }
+      ],
+      "answers": [0, 2],
+      "shuffle": false,
+      "points": 6,
+      "explain": "Le sujet peut être indéfini quand le prédicat est une quasi-phrase placée avant lui ({ar|فِي الْفَصْلِ طَالِبٌ}) et quand le sujet est un nom d'interrogation ({ar|مَنْ مَرِيضٌ؟})."
+    },
+    {
+      "id": "medine-t3.q09.test#6",
+      "type": "question",
+      "prompt": { "fr": "Quand le sujet ({ar|الْمُبْتَدَأُ}) doit-il se placer en premier ?" },
+      "choices": [ { "ar": "إِذَا كَانَ اسْمَ اسْتِفْهَامٍ" }, { "ar": "إِذَا كَانَ نَكِرَةً" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Un sujet qui est un nom d'interrogation se place en tête ({ar|مَنْ مَرِيضٌ؟}). Un sujet indéfini, lui, vient après un prédicat quasi-phrase ({ar|فِي الْفَصْلِ طَالِبٌ})."
+    },
+    {
+      "id": "medine-t3.q09.test#7",
+      "type": "question",
+      "prompt": { "fr": "Quand le prédicat ({ar|الْخَبَرُ}) doit-il se placer en premier ?" },
+      "choices": [ { "ar": "إِذَا كَانَ اسْمَ اسْتِفْهَامٍ" }, { "ar": "إِذَا كَانَ جُمْلَةً فِعْلِيَّةً" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Un prédicat qui est un nom d'interrogation se place en tête ({ar|أَيْنَ زَيْدٌ؟}, {ar|مَتَى الدَّرْسُ؟}). Un prédicat qui est une phrase verbale vient après le sujet ({ar|زَيْدٌ يَكْتُبُ})."
+    },
+    {
+      "id": "medine-t3.q09.test#8",
+      "type": "question",
+      "prompt": { "fr": "Quel mot est le sujet ({ar|الْمُبْتَدَأُ}) dans {ar|زَيْدٌ فِي الْفَصْلِ} ?" },
+      "choices": [ { "ar": "زَيْدٌ" }, { "ar": "فِي الْفَصْلِ" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|زَيْدٌ} est le sujet ; {ar|فِي الْفَصْلِ} est le prédicat (une quasi-phrase)."
+    },
+    {
+      "id": "medine-t3.q09.test#9",
+      "type": "question",
+      "prompt": { "fr": "Quel mot est le sujet ({ar|الْمُبْتَدَأُ}) dans {ar|فِي الْفَصْلِ طَالِبٌ} ?" },
+      "choices": [ { "ar": "فِي الْفَصْلِ" }, { "ar": "طَالِبٌ" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Le prédicat {ar|فِي الْفَصْلِ} est avancé ; le sujet est {ar|طَالِبٌ} (indéfini, c'est permis dans ce cas)."
+    },
+    {
+      "id": "medine-t3.q09.test#10",
+      "type": "question",
+      "prompt": { "fr": "Quel mot est le sujet ({ar|الْمُبْتَدَأُ}) dans {ar|الدَّرْسُ غَدًا} ?" },
+      "choices": [ { "ar": "الدَّرْسُ" }, { "ar": "غَدًا" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|الدَّرْسُ} est le sujet ; {ar|غَدًا} (« demain ») est le prédicat, une quasi-phrase."
+    },
+    {
+      "id": "medine-t3.q09.test#11",
+      "type": "question",
+      "prompt": { "fr": "Quel mot est le sujet ({ar|الْمُبْتَدَأُ}) dans {ar|مَا اسْمُكَ} ?" },
+      "choices": [ { "ar": "مَا" }, { "ar": "اسْمُكَ" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Le sujet est {ar|اسْمُكَ} (« ton nom »), dont on parle ; {ar|مَا} (« quoi ? ») est le prédicat, avancé parce que c'est un nom d'interrogation, comme dans {ar|مَنْ أَنْتَ؟}."
+    },
+    {
+      "id": "medine-t3.q09.test#12",
+      "type": "question",
+      "prompt": { "fr": "Quel mot est le sujet ({ar|الْمُبْتَدَأُ}) dans {ar|أَيْنَ زَيْدٌ} ?" },
+      "choices": [ { "ar": "أَيْنَ" }, { "ar": "زَيْدٌ" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Le sujet est {ar|زَيْدٌ} ; {ar|أَيْنَ} (« où ? ») est le prédicat, avancé."
+    },
+    {
+      "id": "medine-t3.q09.test#13",
+      "type": "question",
+      "prompt": { "fr": "Quel mot est le sujet ({ar|الْمُبْتَدَأُ}) dans {ar|مَتَى الدَّرْسُ} ?" },
+      "choices": [ { "ar": "مَتَى" }, { "ar": "الدَّرْسُ" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Le sujet est {ar|الدَّرْسُ} ; {ar|مَتَى} (« quand ? ») est le prédicat, avancé."
+    },
+    {
+      "id": "medine-t3.q09.test#14",
+      "type": "question",
+      "prompt": { "fr": "Quel mot est le prédicat ({ar|الْخَبَرُ}) dans {ar|مَتَى الِاخْتِبَارُ} ?" },
+      "choices": [ { "ar": "مَتَى" }, { "ar": "الِاخْتِبَارُ" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Le prédicat est {ar|مَتَى} (« quand ? »), avancé ; le sujet est {ar|الِاخْتِبَارُ}."
+    },
+    {
+      "id": "medine-t3.q09.test#15",
+      "type": "question",
+      "prompt": { "fr": "Quel mot est le prédicat ({ar|الْخَبَرُ}) dans {ar|عِنْدَكَ زَيْدٌ} ?" },
+      "choices": [ { "ar": "عِنْدَكَ" }, { "ar": "زَيْدٌ" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Le prédicat est la quasi-phrase {ar|عِنْدَكَ} (« chez toi »), avancée ; le sujet est {ar|زَيْدٌ}."
+    },
+    {
+      "id": "medine-t3.q09.test#16",
+      "type": "question",
+      "prompt": { "fr": "Quel mot est le prédicat ({ar|الْخَبَرُ}) dans {ar|فِي الْفَصْلِ كِتَابٌ} ?" },
+      "choices": [ { "ar": "فِي الْفَصْلِ" }, { "ar": "كِتَابٌ" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Le prédicat est la quasi-phrase {ar|فِي الْفَصْلِ}, avancée ; le sujet est {ar|كِتَابٌ}."
+    },
+    {
+      "id": "medine-t3.q09.test#17",
+      "type": "question",
+      "prompt": { "fr": "Quel mot est le prédicat ({ar|الْخَبَرُ}) dans {ar|زَيْدٌ أَبُوهُ جَالِسٌ} ?" },
+      "choices": [ { "ar": "زَيْدٌ" }, { "ar": "أَبُوهُ جَالِسٌ" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 4,
+      "explain": "Le prédicat est la phrase nominale {ar|أَبُوهُ جَالِسٌ} ; le sujet est {ar|زَيْدٌ}. Le {ar|هُ} de {ar|أَبُوهُ} est le lien qui renvoie à {ar|زَيْدٌ}."
+    },
+    {
+      "id": "medine-t3.q09.test#18",
+      "type": "question",
+      "prompt": { "fr": "Quel mot est le prédicat ({ar|الْخَبَرُ}) dans {ar|زَيْدٌ يَكْتُبُ} ?" },
+      "choices": [ { "ar": "يَكْتُبُ" }, { "ar": "زَيْدٌ" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Le prédicat est la phrase verbale {ar|يَكْتُبُ} (le sujet caché du verbe renvoie à {ar|زَيْدٌ}) ; le sujet est {ar|زَيْدٌ}."
+    },
+    {
+      "id": "medine-t3.q09.test#19",
+      "type": "question",
+      "prompt": { "fr": "Quel mot est le prédicat ({ar|الْخَبَرُ}) dans {ar|أَيْنَ الْمَدْرَسَةُ} ?" },
+      "choices": [ { "ar": "الْمَدْرَسَةُ" }, { "ar": "أَيْنَ" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Le prédicat est {ar|أَيْنَ} (« où ? »), avancé ; le sujet est {ar|الْمَدْرَسَةُ}."
+    }
+  ]
+}
