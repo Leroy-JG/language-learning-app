@@ -1,0 +1,141 @@
+{
+  "id": "medine-t3.l17.practice-5",
+  "type": "grammar",
+  "title": "Reconnaître la forme",
+  "icon": "telescope",
+  "screens": [
+    {
+      "id": "medine-t3.l17.practice-5#1",
+      "type": "tip",
+      "title": "Exercices 6 et 7 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "L'exercice 6 donne des phrases et demande d'y trouver le passé, le présent, l'impératif, les participes, le nom d'action et les noms de lieu. L'exercice 7 demande de relever dans le cours les verbes {ar|أَفْعَلَ} et leurs dérivés."
+        },
+        {
+          "type": "table",
+          "header": ["Phrase", "Sens"],
+          "rows": [
+            [
+              "{ar|أَغْلِقِ الْبَابَ، وَلَا تُغْلِقِ النَّوَافِذَ.}",
+              "Ferme la porte, et ne ferme pas les fenêtres."
+            ],
+            [
+              "{ar|أَطْفِئِ الْأَنْوَارَ قَبْلَ إِغْلَاقِ الْغُرْفَةِ.}",
+              "Éteins les lumières avant la fermeture de la pièce."
+            ],
+            [
+              "{ar|يُكْتَبُ اسْمُ الْمُرْسَلِ إِلَيْهِ وَعُنْوَانُهُ فِي الْجَانِبِ الْأَيْمَنِ مِنَ الظَّرْفِ.}",
+              "On écrit le nom du destinataire et son adresse du côté droit de l'enveloppe."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l17.practice-5#2",
+      "type": "spot",
+      "instruction": "Touche le verbe à l'impératif (un ordre).",
+      "words": ["أَغْلِقِ", "الْبَابَ،", "وَلَا", "تُغْلِقِ", "النَّوَافِذَ."],
+      "answers": [0],
+      "fr": "Ferme la porte, et ne ferme pas les fenêtres.",
+      "explain": "{ar|أَغْلِقْ} est l'impératif. {ar|تُغْلِقِ} est un présent : après {ar|لَا} (interdiction), il est au jussif."
+    },
+    {
+      "id": "medine-t3.l17.practice-5#3",
+      "type": "spot",
+      "instruction": "Touche le verbe au présent.",
+      "words": ["أَغْلِقِ", "الْبَابَ،", "وَلَا", "تُغْلِقِ", "النَّوَافِذَ."],
+      "answers": [3],
+      "fr": "Ferme la porte, et ne ferme pas les fenêtres.",
+      "explain": "{ar|تُغْلِقِ} : le présent de {ar|أَغْلَقَ}, ici au jussif après {ar|لَا} d'interdiction (« ne ferme pas »)."
+    },
+    {
+      "id": "medine-t3.l17.practice-5#4",
+      "type": "sort",
+      "categories": [ { "fr": "un verbe" }, { "fr": "un participe" }, { "fr": "un nom d'action" } ],
+      "cards": [
+        { "ar": "أَغْلَقَ", "category": 0 },
+        { "ar": "يُطْفِئُ", "category": 0 },
+        { "ar": "مُغْلَقٌ", "category": 1 },
+        { "ar": "مُرْسِلٌ", "category": 1 },
+        { "ar": "إِغْلَاقٌ", "category": 2 },
+        { "ar": "إِرْسَالٌ", "category": 2 }
+      ],
+      "instruction": "Quelle sorte de mot est-ce ?",
+      "explain": "Les verbes : {ar|أَغْلَقَ} (passé), {ar|يُطْفِئُ} (présent). Les participes commencent par {ar|مُ}. Les noms d'action des verbes en {ar|أَفْعَلَ} ont la forme {ar|إِفْعَالٌ}."
+    },
+    {
+      "id": "medine-t3.l17.practice-5#5",
+      "type": "spot",
+      "instruction": "Touche le nom d'action.",
+      "words": ["أَطْفِئِ", "الْأَنْوَارَ", "قَبْلَ", "إِغْلَاقِ", "الْغُرْفَةِ."],
+      "answers": [3],
+      "fr": "Éteins les lumières avant la fermeture de la pièce.",
+      "explain": "{ar|إِغْلَاقِ} : le nom d'action de {ar|أَغْلَقَ}, au génitif (second terme après {ar|قَبْلَ})."
+    },
+    {
+      "id": "medine-t3.l17.practice-5#6",
+      "type": "spot",
+      "instruction": "Touche le participe passif (celui à qui on envoie).",
+      "words": [
+        "يُكْتَبُ",
+        "اسْمُ",
+        "الْمُرْسَلِ",
+        "إِلَيْهِ",
+        "وَعُنْوَانُهُ",
+        "فِي",
+        "الْجَانِبِ",
+        "الْأَيْمَنِ",
+        "مِنَ",
+        "الظَّرْفِ."
+      ],
+      "answers": [2],
+      "fr": "On écrit le nom du destinataire et son adresse du côté droit de l'enveloppe.",
+      "explain": "{ar|الْمُرْسَلِ إِلَيْهِ} : « celui à qui on envoie », le destinataire. {ar|الْمُرْسَلِ} est le participe passif de {ar|أَرْسَلَ}."
+    },
+    {
+      "id": "medine-t3.l17.practice-5#7",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|الْمُرْسِلِ} (l'expéditeur), quelle voyelle porte la lettre avant la dernière ?" },
+      "choices": [ { "fr": "une kasra" }, { "fr": "une fatha" }, { "fr": "une damma" } ],
+      "answer": 0,
+      "explain": "Participe actif : une kasra ({ar|الْمُرْسِلُ}, celui qui envoie). Avec une fatha, ce serait le participe passif {ar|الْمُرْسَلُ}."
+    },
+    {
+      "id": "medine-t3.l17.practice-5#8",
+      "type": "spot",
+      "instruction": "Touche le participe actif (celui qui envoie).",
+      "words": ["وَاسْمُ", "الْمُرْسِلِ", "وَعُنْوَانُهُ"],
+      "answers": [1],
+      "fr": "et le nom de l'expéditeur et son adresse",
+      "explain": "{ar|الْمُرْسِلِ} : celui qui envoie, l'expéditeur (au génitif, second terme de l'annexion)."
+    },
+    {
+      "id": "medine-t3.l17.practice-5#9",
+      "type": "spot",
+      "instruction": "Touche le verbe de la forme {ar|أَفْعَلَ} (exercice 7).",
+      "words": ["هُوَ", "الَّذِي", "أَرْسَلَ", "رَسُولَهُ", "بِالْهُدَى"],
+      "answers": [2],
+      "fr": "C'est lui qui a envoyé son messager avec la guidance.",
+      "explain": "{ar|أَرْسَلَ} : le passé de la forme {ar|أَفْعَلَ} (une hamza devant les trois lettres de la racine). Les autres mots ne sont pas des verbes."
+    },
+    {
+      "id": "medine-t3.l17.practice-5#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Éteins les lumières avant la fermeture de la pièce.",
+      "answers": ["أَطْفِئِ الْأَنْوَارَ قَبْلَ إِغْلَاقِ الْغُرْفَةِ."],
+      "explain": "{ar|أَطْفِئِ} (kasra devant {ar|الْ}) + {ar|الْأَنْوَارَ} + {ar|قَبْلَ} + {ar|إِغْلَاقِ الْغُرْفَةِ}."
+    },
+    {
+      "id": "medine-t3.l17.practice-5#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ferme la porte, et ne ferme pas les fenêtres.",
+      "answers": ["أَغْلِقِ الْبَابَ، وَلَا تُغْلِقِ النَّوَافِذَ."],
+      "explain": "{ar|أَغْلِقِ} (impératif) + {ar|وَلَا تُغْلِقِ} (interdiction : présent au jussif)."
+    }
+  ]
+}

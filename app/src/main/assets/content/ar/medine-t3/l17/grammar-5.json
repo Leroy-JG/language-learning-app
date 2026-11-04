@@ -1,0 +1,167 @@
+{
+  "id": "medine-t3.l17.grammar-5",
+  "type": "grammar",
+  "title": "Un lām pour insister",
+  "icon": "pen",
+  "screens": [
+    {
+      "id": "medine-t3.l17.grammar-5#1",
+      "type": "tip",
+      "title": "Un petit lām devant le sujet",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur présente un petit mot : le **lām d'insistance** ({ar|لَامُ الِابْتِدَاءِ}). On le met devant le sujet pour **confirmer** la phrase."
+        },
+        {
+          "type": "example",
+          "ar": "لَامٌ تَدْخُلُ عَلَى الْمُبْتَدَأِ لِإِفَادَةِ التَّوْكِيدِ.",
+          "fr": "Un lām qui entre sur le sujet pour exprimer l'insistance."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "زَيْدٌ فِي الْفَصْلِ", "fr": "Zayd est dans la classe" },
+              "to": { "ar": "لَزَيْدٌ فِي الْفَصْلِ", "fr": "Zayd est bel et bien dans la classe" }
+            },
+            {
+              "from": { "ar": "هٰذَا مَسْجِدٌ جَمِيلٌ", "fr": "Ceci est une belle mosquée" },
+              "to": { "ar": "لَهٰذَا مَسْجِدٌ جَمِيلٌ", "fr": "Ceci est vraiment une belle mosquée" }
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Il ne change aucun cas : le sujet garde sa damma. Il a une **fatha** et se colle à un **nom** (le sujet). Ne le confonds pas avec le {ar|لِ} de but et le lām de l'ordre (chapitre 13), qui ont une kasra et se placent devant un **verbe**."
+        }
+      ]
+    },
+    { "id": "medine-t3.l17.grammar-5#2", "type": "present", "item": "w:lam-ibtida" },
+    {
+      "id": "medine-t3.l17.grammar-5#3",
+      "type": "tip",
+      "title": "Dans le Coran et le hadith",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne des exemples du Coran et du hadith. Repère le lām au début du sujet (avec un {ar|وَ} devant, on lit {ar|وَلَ}) :"
+        },
+        {
+          "type": "table",
+          "header": ["Exemple", "Sens", "Source"],
+          "rows": [
+            [
+              "{ar|وَلَأَجْرُ الْآخِرَةِ أَكْبَرُ}",
+              "et la rétribution de la vie future est plus grande",
+              "Coran 16:41"
+            ],
+            ["{ar|وَلَذِكْرُ اللَّهِ أَكْبَرُ}", "et le rappel d'Allah est plus grand", "Coran 29:45"],
+            [
+              "{ar|وَلَعَذَابُ الْآخِرَةِ أَكْبَرُ}",
+              "et le châtiment de la vie future est plus grand",
+              "Coran 39:26"
+            ],
+            [
+              "{ar|وَلَأَمَةٌ مُؤْمِنَةٌ خَيْرٌ مِنْ مُشْرِكَةٍ}",
+              "une servante croyante vaut mieux qu'une polythéiste",
+              "Coran 2:221"
+            ],
+            [
+              "{ar|لَغَدْوَةٌ فِي سَبِيلِ اللَّهِ أَوْ رَوْحَةٌ خَيْرٌ مِنَ الدُّنْيَا وَمَا فِيهَا}",
+              "une sortie, le matin ou le soir, dans la voie d'Allah vaut mieux que la vie d'ici-bas et ce qu'elle contient",
+              "hadith rapporté par al-Bukhārī"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Rien de ces exemples n'est à apprendre par cœur : ils montrent seulement que le lām se met devant le sujet ({ar|أَجْرُ}, {ar|ذِكْرُ}, {ar|عَذَابُ}, {ar|أَمَةٌ}, {ar|غَدْوَةٌ}), toujours au nominatif."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l17.grammar-5#4",
+      "type": "question",
+      "prompt": { "fr": "Quelle voyelle porte le lām d'insistance ?" },
+      "choices": [ { "fr": "une fatha" }, { "fr": "une kasra" }, { "fr": "une damma" } ],
+      "answer": 0,
+      "explain": "Le lām d'insistance a une fatha : {ar|لَزَيْدٌ}. Le {ar|لِ} de but et le lām de l'ordre ont une kasra ({ar|لِيَكْتُبْ})."
+    },
+    {
+      "id": "medine-t3.l17.grammar-5#5",
+      "type": "question",
+      "prompt": { "fr": "Que devient le cas du sujet après le lām d'insistance ?" },
+      "choices": [
+        { "fr": "Rien : le sujet garde sa damma" },
+        { "fr": "Il passe à l'accusatif" },
+        { "fr": "Il passe au génitif" }
+      ],
+      "answer": 0,
+      "explain": "Le lām d'insistance ne change aucun cas : {ar|لَزَيْدٌ فِي الْفَصْلِ}, {ar|زَيْدٌ} garde sa damma."
+    },
+    {
+      "id": "medine-t3.l17.grammar-5#6",
+      "type": "spot",
+      "instruction": "Touche le sujet qui porte le lām d'insistance.",
+      "words": ["وَلَأَمَةٌ", "مُؤْمِنَةٌ", "خَيْرٌ", "مِنْ", "مُشْرِكَةٍ"],
+      "answers": [0],
+      "fr": "Une servante croyante vaut mieux qu'une polythéiste.",
+      "explain": "{ar|وَلَأَمَةٌ} : le {ar|وَ} (« et »), puis le lām d'insistance devant le sujet {ar|أَمَةٌ}."
+    },
+    {
+      "id": "medine-t3.l17.grammar-5#7",
+      "type": "spot",
+      "instruction": "Touche le sujet qui porte le lām d'insistance.",
+      "words": [
+        "لَغَدْوَةٌ",
+        "فِي",
+        "سَبِيلِ",
+        "اللَّهِ",
+        "أَوْ",
+        "رَوْحَةٌ",
+        "خَيْرٌ",
+        "مِنَ",
+        "الدُّنْيَا",
+        "وَمَا",
+        "فِيهَا."
+      ],
+      "answers": [0],
+      "fr": "Une sortie le matin ou le soir dans la voie d'Allah vaut mieux que la vie d'ici-bas et ce qu'elle contient.",
+      "explain": "Le lām d'insistance est devant le sujet {ar|غَدْوَةٌ}. Le {ar|ل} de {ar|اللَّهِ} et de {ar|الدُّنْيَا} fait partie du mot."
+    },
+    {
+      "id": "medine-t3.l17.grammar-5#8",
+      "type": "sort",
+      "categories": [ { "ar": "لَامُ الِابْتِدَاءِ" }, { "ar": "لَامُ التَّعْلِيلِ" }, { "ar": "لَامُ الْأَمْرِ" } ],
+      "cards": [
+        { "fr": "Il confirme la phrase : « bel et bien ».", "category": 0 },
+        { "fr": "Il se met devant le sujet, avec une fatha.", "category": 0 },
+        { "fr": "Il dit le but : « pour lire ».", "category": 1 },
+        { "fr": "Il met le verbe qui suit à l'accusatif.", "category": 1 },
+        { "fr": "Il donne un ordre à « il » ou à « nous ».", "category": 2 },
+        { "fr": "Il met le verbe qui suit au jussif.", "category": 2 }
+      ],
+      "instruction": "Quel lām est-ce ?",
+      "explain": "Le lām d'insistance affirme ; le lām de but ({ar|لِ} + verbe à l'accusatif) dit « pour » ; le lām de l'ordre ({ar|لِيَكْتُبْ}) commande."
+    },
+    {
+      "id": "medine-t3.l17.grammar-5#9",
+      "type": "order",
+      "fr": "Zayd est bel et bien dans la classe.",
+      "answers": [["لَزَيْدٌ", "فِي", "الْفَصْلِ"]],
+      "punctuation": ".",
+      "explain": "Le lām se colle au sujet : {ar|لَزَيْدٌ}."
+    },
+    {
+      "id": "medine-t3.l17.grammar-5#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ceci est vraiment une belle mosquée.",
+      "answers": ["لَهٰذَا مَسْجِدٌ جَمِيلٌ."],
+      "explain": "Le lām d'insistance se colle à {ar|هٰذَا}, le sujet : {ar|لَهٰذَا مَسْجِدٌ جَمِيلٌ}."
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "id": "medine-t3.l17.practice-1",
+  "type": "grammar",
+  "title": "Les questions sur le texte",
+  "icon": "books",
+  "screens": [
+    {
+      "id": "medine-t3.l17.practice-1#1",
+      "type": "tip",
+      "title": "Exercice 1 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre pose trois questions sur le texte. Voici les questions avec leur sens :"
+        },
+        {
+          "type": "table",
+          "header": ["Question", "Sens"],
+          "rows": [
+            ["{ar|لِمَ لَمْ يَحْضُرْ عُثْمَانُ؟}", "Pourquoi ʿUthmān n'est-il pas venu ?"],
+            ["{ar|مَتَى أَسْلَمَ مُحَمَّدٌ؟}", "Quand Muḥammad s'est-il converti ?"],
+            ["{ar|لِمَ تَأَخَّرَ إِسْحَاقُ؟}", "Pourquoi Isḥāq a-t-il été en retard ?"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|لِمَ} (« pourquoi ? ») est {ar|لِ} + {ar|مَا} : le {ar|ا} de {ar|مَا} est tombé."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l17.practice-1#2",
+      "type": "spot",
+      "instruction": "Touche le mot qui veut dire « pourquoi ».",
+      "words": ["لِمَ", "تَأَخَّرَ", "إِسْحَاقُ؟"],
+      "answers": [0],
+      "fr": "Pourquoi Isḥāq a-t-il été en retard ?",
+      "explain": "{ar|لِمَ} : pourquoi ? On y répond souvent par {ar|لِأَنَّ} (« parce que »)."
+    },
+    {
+      "id": "medine-t3.l17.practice-1#3",
+      "type": "question",
+      "prompt": { "ar": "لِمَ لَمْ يَحْضُرْ عُثْمَانُ؟" },
+      "choices": [
+        { "ar": "لِأَنَّهُ مُصَابٌ بِإِسْهَالٍ شَدِيدٍ." },
+        { "ar": "لِأَنَّهُ فِي مَكْتَبِ الْبَرِيدِ." },
+        { "ar": "لِأَنَّهُ مَعَ الْمُدِيرِ." }
+      ],
+      "answer": 0,
+      "explain": "{ar|لِأَنَّهُ مُصَابٌ بِإِسْهَالٍ شَدِيدٍ} : « parce qu'il est atteint d'une forte diarrhée »."
+    },
+    {
+      "id": "medine-t3.l17.practice-1#4",
+      "type": "order",
+      "fr": "Parce qu'il est atteint d'une forte diarrhée.",
+      "answers": [["لِأَنَّهُ", "مُصَابٌ", "بِإِسْهَالٍ", "شَدِيدٍ"]],
+      "punctuation": ".",
+      "explain": "{ar|لِأَنَّهُ} + {ar|مُصَابٌ} + {ar|بِ} + {ar|إِسْهَالٍ شَدِيدٍ} (au génitif après {ar|بِ})."
+    },
+    {
+      "id": "medine-t3.l17.practice-1#5",
+      "type": "question",
+      "prompt": { "ar": "مَتَى أَسْلَمَ مُحَمَّدٌ؟" },
+      "choices": [
+        { "ar": "أَسْلَمَ مُحَمَّدٌ عَامَ أَلْفٍ وَتِسْعِمِائَةٍ وَوَاحِدٍ وَثَمَانِينَ." },
+        { "ar": "أَسْلَمَ مُحَمَّدٌ مُنْذُ أُسْبُوعٍ." },
+        { "ar": "لَمْ يُسْلِمْ مُحَمَّدٌ بَعْدُ." }
+      ],
+      "answer": 0,
+      "explain": "Muḥammad dit : {ar|أَسْلَمْتُ عَامَ أَلْفٍ وَتِسْعِمِائَةٍ وَوَاحِدٍ وَثَمَانِينَ} : en 1981."
+    },
+    {
+      "id": "medine-t3.l17.practice-1#6",
+      "type": "true_false",
+      "statement": {
+        "ar": "أَسْلَمَ مُحَمَّدٌ بِالتَّقْوِيمِ الْمِيلَادِيِّ عَامَ أَلْفٍ وَتِسْعِمِائَةٍ وَوَاحِدٍ وَثَمَانِينَ.",
+        "fr": "Muḥammad s'est converti en 1981, selon le calendrier grégorien."
+      },
+      "answer": true,
+      "context": { "dialogue": "medine-t3.l17.dialogue-2#1" },
+      "explain": "C'est ce qu'il répond à la question du professeur."
+    },
+    {
+      "id": "medine-t3.l17.practice-1#7",
+      "type": "question",
+      "prompt": { "ar": "لِمَ تَأَخَّرَ إِسْحَاقُ؟" },
+      "choices": [
+        { "ar": "تَأَخَّرَ إِسْحَاقُ لِأَنَّهُ ذَهَبَ إِلَى مَكْتَبِ الْبَرِيدِ لِإِرْسَالِ بَرْقِيَّةٍ." },
+        { "ar": "تَأَخَّرَ إِسْحَاقُ لِأَنَّهُ كَانَ مَرِيضًا." },
+        { "ar": "تَأَخَّرَ إِسْحَاقُ لِأَنَّهُ كَانَ عِنْدَ الْمُدِيرِ." }
+      ],
+      "answer": 0,
+      "explain": "Isḥāq est allé au bureau de poste pour envoyer un télégramme à son père."
+    },
+    {
+      "id": "medine-t3.l17.practice-1#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "لِمَ تَأَخَّرَ إِسْحَاقُ؟",
+      "answers": [
+        "ذَهَبَ إِلَى مَكْتَبِ الْبَرِيدِ لِإِرْسَالِ بَرْقِيَّةٍ.",
+        "لِأَنَّهُ ذَهَبَ إِلَى مَكْتَبِ الْبَرِيدِ لِإِرْسَالِ بَرْقِيَّةٍ.",
+        "تَأَخَّرَ لِأَنَّهُ ذَهَبَ إِلَى مَكْتَبِ الْبَرِيدِ لِإِرْسَالِ بَرْقِيَّةٍ.",
+        "تَأَخَّرَ إِسْحَاقُ لِأَنَّهُ ذَهَبَ إِلَى مَكْتَبِ الْبَرِيدِ لِإِرْسَالِ بَرْقِيَّةٍ."
+      ],
+      "fr": "Il est allé au bureau de poste pour envoyer un télégramme.",
+      "instruction": "Réponds en arabe : il est allé au bureau de poste pour envoyer un télégramme.",
+      "explain": "{ar|ذَهَبَ إِلَى مَكْتَبِ الْبَرِيدِ لِإِرْسَالِ بَرْقِيَّةٍ} : « il est allé au bureau de poste pour envoyer un télégramme »."
+    }
+  ]
+}

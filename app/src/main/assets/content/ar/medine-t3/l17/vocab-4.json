@@ -1,0 +1,101 @@
+{
+  "id": "medine-t3.l17.vocab-4",
+  "type": "vocabulary",
+  "title": "Éteindre, fermer, annoncer",
+  "icon": "door",
+  "screens": [
+    { "id": "medine-t3.l17.vocab-4#1", "type": "present", "item": "w:aghlaqa" },
+    { "id": "medine-t3.l17.vocab-4#2", "type": "present", "item": "w:atfaa" },
+    {
+      "id": "medine-t3.l17.vocab-4#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:aghlaqa",
+      "distractors": ["w:atfaa", "w:kataba"],
+      "explain": "{ar|أَغْلَقَ} : il a fermé. {ar|أَطْفَأَ} veut dire « il a éteint » et {ar|كَتَبَ} « il a écrit »."
+    },
+    { "id": "medine-t3.l17.vocab-4#4", "type": "present", "item": "w:akhbara" },
+    { "id": "medine-t3.l17.vocab-4#5", "type": "present", "item": "w:aslama" },
+    {
+      "id": "medine-t3.l17.vocab-4#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:aghlaqa", "w:atfaa", "w:akhbara", "w:aslama"]
+    },
+    { "id": "medine-t3.l17.vocab-4#7", "type": "present", "item": "w:awshaka" },
+    {
+      "id": "medine-t3.l17.vocab-4#8",
+      "type": "tip",
+      "title": "Les formes de ces verbes",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action"],
+          "rows": [
+            ["{ar|أَغْلَقَ}", "{ar|يُغْلِقُ}", "{ar|أَغْلِقْ}", "{ar|إِغْلَاقٌ}"],
+            ["{ar|أَطْفَأَ}", "{ar|يُطْفِئُ}", "{ar|أَطْفِئْ}", "{ar|إِطْفَاءٌ}"],
+            ["{ar|أَخْبَرَ}", "{ar|يُخْبِرُ}", "{ar|أَخْبِرْ}", "{ar|إِخْبَارٌ}"],
+            ["{ar|أَسْلَمَ}", "{ar|يُسْلِمُ}", "{ar|أَسْلِمْ}", "{ar|إِسْلَامٌ}"],
+            ["{ar|أَوْشَكَ}", "{ar|يُوشِكُ}", "{ar|أَوْشِكْ}", "{ar|إِيشَاكٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Ce sont tous des verbes de la forme {ar|أَفْعَلَ} (chapitre 16) : la hamza du début tombe au présent, la 1ʳᵉ lettre du présent a une damma et la lettre avant la dernière une kasra."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l17.vocab-4#9",
+      "type": "fill_gap",
+      "sentence": "{0} النَّافِذَةَ يَا زَيْدُ.",
+      "fr": "Ferme la fenêtre, Zayd.",
+      "gaps": [ { "answers": ["أَغْلِقِ"] } ],
+      "options": ["أَغْلِقِ", "أَطْفِئِ", "أَخْبِرِ"],
+      "explain": "{ar|أَغْلِقْ} : ferme. Devant {ar|الْ}, le sukūn devient une kasra : {ar|أَغْلِقِ النَّافِذَةَ}. {ar|أَطْفِئْ} veut dire « éteins »."
+    },
+    {
+      "id": "medine-t3.l17.vocab-4#10",
+      "type": "fill_gap",
+      "sentence": "أَطْفَأَ زَيْدٌ {0}.",
+      "fr": "Zayd a éteint le feu.",
+      "gaps": [ { "answers": ["النَّارَ"] } ],
+      "options": ["النَّارَ", "النَّافِذَةَ", "الْبَابَ"],
+      "explain": "On éteint le feu : {ar|النَّارَ}. On ferme une fenêtre ou une porte."
+    },
+    {
+      "id": "medine-t3.l17.vocab-4#11",
+      "type": "spot",
+      "instruction": "Touche le verbe qui veut dire « s'est converti à l'islam ».",
+      "words": ["أَسْلَمَ", "الرَّجُلُ", "ثُمَّ", "ذَهَبَ", "إِلَى", "الْمَسْجِدِ."],
+      "answers": [0],
+      "fr": "L'homme s'est converti à l'islam, puis il est allé à la mosquée.",
+      "explain": "{ar|أَسْلَمَ} : il s'est converti à l'islam. {ar|ذَهَبَ} veut dire « il est allé »."
+    },
+    {
+      "id": "medine-t3.l17.vocab-4#12",
+      "type": "order",
+      "fr": "J'ai informé mon père de la nouvelle.",
+      "answers": [["أَخْبَرْتُ", "أَبِي", "بِالْخَبَرِ"]],
+      "punctuation": ".",
+      "explain": "{ar|أَخْبَرْتُ} + la personne à l'accusatif ({ar|أَبِي}) + {ar|بِ} + ce qu'on annonce."
+    },
+    {
+      "id": "medine-t3.l17.vocab-4#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ferme la fenêtre.",
+      "answers": ["أَغْلِقِ النَّافِذَةَ."],
+      "explain": "L'impératif {ar|أَغْلِقْ} devient {ar|أَغْلِقِ} devant {ar|الْ}."
+    },
+    {
+      "id": "medine-t3.l17.vocab-4#14",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le cours est sur le point de finir.",
+      "answers": ["أَوْشَكَ الدَّرْسُ أَنْ يَنْتَهِيَ."],
+      "explain": "{ar|أَوْشَكَ} + le sujet + {ar|أَنْ} + le présent à l'accusatif ({ar|يَنْتَهِيَ})."
+    }
+  ]
+}

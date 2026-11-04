@@ -1,0 +1,115 @@
+{
+  "id": "medine-t3.l17.practice-3",
+  "type": "grammar",
+  "title": "Celui qui fait",
+  "icon": "teacher",
+  "screens": [
+    {
+      "id": "medine-t3.l17.practice-3#1",
+      "type": "tip",
+      "title": "Exercice 4 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne le passé et le présent de huit verbes en {ar|أَفْعَلَ} et demande le participe actif. Règle : {ar|مُ} + le présent sans sa lettre de début, avec une kasra avant la dernière lettre."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Sens"],
+          "rows": [
+            ["{ar|أَسْلَمَ}", "{ar|يُسْلِمُ}", "se convertir"],
+            ["{ar|أَرْسَلَ}", "{ar|يُرْسِلُ}", "envoyer"],
+            ["{ar|آمَنَ}", "{ar|يُؤْمِنُ}", "croire"],
+            ["{ar|أَدَارَ}", "{ar|يُدِيرُ}", "diriger"],
+            ["{ar|أَحْرَمَ}", "{ar|يُحْرِمُ}", "entrer en état de sacralisation (l'{ar|إِحْرَامٌ} du pèlerin)"],
+            ["{ar|أَمْكَنَ}", "{ar|يُمْكِنُ}", "être possible"],
+            ["{ar|أَتَمَّ}", "{ar|يُتِمُّ}", "achever"],
+            ["{ar|أَلْقَى}", "{ar|يُلْقِي}", "jeter, lancer"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l17.practice-3#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَسْلَمَ",
+      "answers": ["مُسْلِمٌ", "الْمُسْلِمُ"],
+      "fr": "celui qui s'est converti : un musulman",
+      "instruction": "Écris le participe **actif** de ce verbe.",
+      "explain": "Présent {ar|يُسْلِمُ} → {ar|مُ} + kasra avant la dernière lettre : {ar|مُسْلِمٌ}."
+    },
+    {
+      "id": "medine-t3.l17.practice-3#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle voyelle porte la lettre avant la dernière dans le participe actif ?" },
+      "choices": [ { "fr": "une kasra" }, { "fr": "une fatha" }, { "fr": "une damma" } ],
+      "answer": 0,
+      "explain": "Participe actif : {ar|مُسْلِمٌ}, {ar|مُرْسِلٌ} : une kasra. Participe passif : {ar|مُرْسَلٌ} : une fatha."
+    },
+    {
+      "id": "medine-t3.l17.practice-3#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَرْسَلَ",
+      "answers": ["مُرْسِلٌ", "الْمُرْسِلُ"],
+      "fr": "celui qui envoie : l'expéditeur",
+      "instruction": "Écris le participe **actif** de ce verbe.",
+      "explain": "Présent {ar|يُرْسِلُ} → {ar|مُرْسِلٌ}."
+    },
+    {
+      "id": "medine-t3.l17.practice-3#5",
+      "type": "question",
+      "prompt": { "fr": "Quel est le participe actif de {ar|أَدَارَ} ?" },
+      "choices": [ { "ar": "مُدِيرٌ" }, { "ar": "مُدَارٌ" }, { "ar": "إِدَارَةٌ" } ],
+      "answer": 0,
+      "explain": "Présent {ar|يُدِيرُ} → {ar|مُدِيرٌ} : celui qui dirige. {ar|مُدَارٌ} est le participe passif et {ar|إِدَارَةٌ} le nom d'action."
+    },
+    {
+      "id": "medine-t3.l17.practice-3#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "آمَنَ",
+      "answers": ["مُؤْمِنٌ", "الْمُؤْمِنُ"],
+      "fr": "celui qui croit : un croyant",
+      "instruction": "Écris le participe **actif** de ce verbe.",
+      "explain": "Présent {ar|يُؤْمِنُ} → {ar|مُؤْمِنٌ} : la hamza sur le {ar|و}, comme au présent."
+    },
+    {
+      "id": "medine-t3.l17.practice-3#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَتَمَّ",
+      "answers": ["مُتِمٌّ", "الْمُتِمُّ"],
+      "fr": "celui qui achève",
+      "instruction": "Écris le participe **actif** de ce verbe.",
+      "explain": "Présent {ar|يُتِمُّ} → {ar|مُتِمٌّ}, avec la shadda (verbe doublé)."
+    },
+    {
+      "id": "medine-t3.l17.practice-3#8",
+      "type": "question",
+      "prompt": { "fr": "Quel est le participe actif de {ar|أَمْكَنَ} ?" },
+      "choices": [ { "ar": "مُمْكِنٌ" }, { "ar": "إِمْكَانٌ" }, { "ar": "مَكَانٌ" } ],
+      "answer": 0,
+      "explain": "Présent {ar|يُمْكِنُ} → {ar|مُمْكِنٌ} : « possible ». {ar|إِمْكَانٌ} est le nom d'action et {ar|مَكَانٌ} un lieu."
+    },
+    {
+      "id": "medine-t3.l17.practice-3#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَلْقَى",
+      "answers": ["مُلْقٍ", "الْمُلْقِي"],
+      "fr": "celui qui jette",
+      "instruction": "Écris le participe **actif** de ce verbe.",
+      "explain": "Présent {ar|يُلْقِي} → {ar|مُلْقٍ} : au nominatif indéfini, le {ar|ي} final tombe ({ar|مُلْقٍ}) ; avec l'article ou en annexion, il revient ({ar|الْمُلْقِي})."
+    },
+    {
+      "id": "medine-t3.l17.practice-3#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'expéditeur est Zayd.",
+      "answers": ["الْمُرْسِلُ زَيْدٌ."],
+      "explain": "{ar|الْمُرْسِلُ} (celui qui envoie) + {ar|زَيْدٌ}."
+    }
+  ]
+}

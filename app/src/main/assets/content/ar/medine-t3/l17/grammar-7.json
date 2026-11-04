@@ -1,0 +1,135 @@
+{
+  "id": "medine-t3.l17.grammar-7",
+  "type": "grammar",
+  "title": "Donner : deux compléments",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t3.l17.grammar-7#1",
+      "type": "tip",
+      "title": "Un verbe, deux compléments d'objet",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Certains verbes ont **deux** compléments d'objet. {ar|أَعْطَى} (« donner ») en fait partie : on donne **quelque chose** à **quelqu'un**."
+        },
+        { "type": "example", "ar": "أَعْطَيْتُ حَامِدًا كِتَابًا.", "fr": "J'ai donné un livre à Ḥāmid." },
+        {
+          "type": "table",
+          "header": ["Mot", "Rôle", "Cas"],
+          "rows": [
+            ["{ar|حَامِدًا} (celui qui reçoit)", "{ar|الْمَفْعُولُ الْأَوَّلُ}", "accusatif (tanwin fatha)"],
+            ["{ar|كِتَابًا} (ce qu'on donne)", "{ar|الْمَفْعُولُ الثَّانِي}", "accusatif (tanwin fatha)"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Ici, celui qui reçoit se dit directement, à l'accusatif, sans préposition. Avec {ar|أَرْسَلَ} (« envoyer »), il prend {ar|إِلَى} (chapitre 16) : ne mélange pas les deux verbes."
+        }
+      ]
+    },
+    { "id": "medine-t3.l17.grammar-7#2", "type": "present", "item": "w:maful-awwal" },
+    { "id": "medine-t3.l17.grammar-7#3", "type": "present", "item": "w:maful-thani" },
+    {
+      "id": "medine-t3.l17.grammar-7#4",
+      "type": "spot",
+      "instruction": "Touche le premier complément d'objet (celui qui reçoit).",
+      "words": ["أَعْطَى", "الْمُدِيرُ", "الطَّالِبَ", "كِتَابًا."],
+      "answers": [2],
+      "fr": "Le directeur a donné un livre à l'étudiant.",
+      "explain": "{ar|الْمُدِيرُ} est le sujet (nominatif) ; {ar|الطَّالِبَ} reçoit : c'est le premier complément ; {ar|كِتَابًا} est le second."
+    },
+    {
+      "id": "medine-t3.l17.grammar-7#5",
+      "type": "sort",
+      "categories": [ { "fr": "celui qui reçoit (1ᵉʳ complément)" }, { "fr": "ce qu'on donne (2ᵉ complément)" } ],
+      "cards": [
+        { "ar": "حَامِدًا", "category": 0 },
+        { "ar": "الطَّالِبَ", "category": 0 },
+        { "ar": "الْمُدَرِّسَ", "category": 0 },
+        { "ar": "كِتَابًا", "category": 1 },
+        { "ar": "قَلَمًا", "category": 1 },
+        { "ar": "سَاعَةً", "category": 1 }
+      ],
+      "instruction": "Quel est le rôle de ce mot après {ar|أَعْطَى} ?",
+      "explain": "Celui qui reçoit (une personne) vient en premier ; ce qu'on donne (une chose) vient en second. Les deux sont à l'accusatif."
+    },
+    {
+      "id": "medine-t3.l17.grammar-7#6",
+      "type": "tip",
+      "title": "Les deux pronoms collés",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand les deux compléments sont des pronoms, ils se collent au verbe, l'un après l'autre : d'abord celui qui reçoit, puis ce qu'on donne."
+        },
+        {
+          "type": "table",
+          "header": ["Phrase", "Premier pronom", "Second pronom", "Sens"],
+          "rows": [
+            ["{ar|أَعْطَانِي}", "{ar|نِي} (moi)", "—", "il m'a donné"],
+            ["{ar|أَعْطَانِيهِ}", "{ar|نِي} (moi)", "{ar|هِ} (le, masculin)", "il me l'a donné"],
+            ["{ar|أَعْطَانِيهَا}", "{ar|نِي} (moi)", "{ar|هَا} (la, féminin)", "il me l'a donnée"],
+            ["{ar|أَعْطَانِيهِمَا}", "{ar|نِي} (moi)", "{ar|هِمَا} (les deux)", "il me les a donnés (deux choses)"],
+            ["{ar|أَعْطَاكَهُ}", "{ar|كَ} (toi, un homme)", "{ar|هُ} (le, masculin)", "il te l'a donné"],
+            ["{ar|أَعْطَانَاهَا}", "{ar|نَا} (nous)", "{ar|هَا} (la, féminin)", "il nous l'a donnée"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le second pronom prend la voyelle qui convient à ce qui le précède : une kasra après {ar|نِي} ({ar|هِ}), une damma après {ar|كَ} ({ar|هُ}). Un nom pluriel de choses est en général repris par le pronom féminin singulier {ar|هَا}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l17.grammar-7#7",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|أَعْطَانِيهِ}, que représente le {ar|نِي} ?" },
+      "choices": [
+        { "fr": "celui qui reçoit : « moi »" },
+        { "fr": "ce qu'on donne : « le »" },
+        { "fr": "celui qui donne : « il »" }
+      ],
+      "answer": 0,
+      "explain": "{ar|نِي} est le premier pronom : celui qui reçoit (« moi »). {ar|هِ} est le second : ce qu'on donne (« le »). Celui qui donne est sous-entendu dans le verbe."
+    },
+    {
+      "id": "medine-t3.l17.grammar-7#8",
+      "type": "fill_gap",
+      "sentence": "{0} الْمُدِيرُ.",
+      "fr": "Le directeur me l'a donné (le livre).",
+      "gaps": [ { "answers": ["أَعْطَانِيهِ"] } ],
+      "options": ["أَعْطَانِيهِ", "أَعْطَانِيهَا", "أَعْطَانِيهِمَا"],
+      "explain": "« Le livre » est masculin et singulier : {ar|هِ}. {ar|هَا} serait féminin et {ar|هِمَا} « les deux »."
+    },
+    {
+      "id": "medine-t3.l17.grammar-7#9",
+      "type": "fill_gap",
+      "sentence": "{0} الْمُدِيرُ.",
+      "fr": "Le directeur me l'a donnée (la montre).",
+      "gaps": [ { "answers": ["أَعْطَانِيهَا"] } ],
+      "options": ["أَعْطَانِيهِ", "أَعْطَانِيهَا", "أَعْطَانِيهِمَا"],
+      "explain": "{ar|سَاعَةٌ} est féminin : le second pronom est {ar|هَا}."
+    },
+    {
+      "id": "medine-t3.l17.grammar-7#10",
+      "type": "order",
+      "fr": "Le directeur m'a donné le livre.",
+      "answers": [["أَعْطَانِي", "الْمُدِيرُ", "الْكِتَابَ"], ["الْمُدِيرُ", "أَعْطَانِي", "الْكِتَابَ"]],
+      "punctuation": ".",
+      "explain": "Le verbe avec le pronom {ar|نِي}, puis le sujet, puis le second complément ({ar|الْكِتَابَ}, accusatif)."
+    },
+    {
+      "id": "medine-t3.l17.grammar-7#11",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَنْ أَعْطَاكَ الْكِتَابَ؟",
+      "answers": ["أَعْطَانِيهِ أَبِي.", "أَبِي أَعْطَانِيهِ."],
+      "fr": "Mon père me l'a donné.",
+      "instruction": "Qui t'a donné le livre ? Réponds : c'est ton père (un seul mot pour « me l'a donné »).",
+      "explain": "{ar|أَعْطَانِيهِ} (« il me l'a donné ») + le sujet {ar|أَبِي} (« mon père »)."
+    }
+  ]
+}

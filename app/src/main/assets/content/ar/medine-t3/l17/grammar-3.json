@@ -1,0 +1,145 @@
+{
+  "id": "medine-t3.l17.grammar-3",
+  "type": "grammar",
+  "title": "Ce matin, il est…",
+  "icon": "sun",
+  "screens": [
+    {
+      "id": "medine-t3.l17.grammar-3#1",
+      "type": "tip",
+      "title": "{ar|أَصْبَحَ} : le matin et le changement",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "{ar|أَصْبَحَ} vient de {ar|صَبَاحٌ} (le matin). Le professeur lui donne deux sens :"
+        },
+        {
+          "type": "example",
+          "ar": "يَدُلُّ عَلَى اتِّصَافِ الْمُبْتَدَأِ بِالْخَبَرِ فِي الصَّبَاحِ وَأَحْيَانًا لَهُ مَعْنَى صَارَ.",
+          "fr": "Il indique que le sujet a la qualité du prédicat le matin, et parfois il a le sens de « devenir »."
+        },
+        {
+          "type": "paragraph",
+          "text": "Comme {ar|كَانَ} et {ar|صَارَ}, il garde le sujet au nominatif ({ar|اِسْمُ أَصْبَحَ}) et met le prédicat à l'accusatif ({ar|خَبَرُ أَصْبَحَ})."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "حَامِدٌ مَرِيضٌ", "fr": "Ḥāmid est malade" },
+              "to": { "ar": "أَصْبَحَ حَامِدٌ مَرِيضًا", "fr": "Ḥāmid s'est retrouvé malade au matin" }
+            },
+            {
+              "from": { "ar": "الْجَوُّ بَارِدٌ", "fr": "Le temps est froid" },
+              "to": { "ar": "أَصْبَحَ الْجَوُّ بَارِدًا", "fr": "Ce matin, le temps est froid" }
+            },
+            {
+              "from": { "ar": "أَنَا مَرِيضٌ", "fr": "Je suis malade" },
+              "to": { "ar": "أَصْبَحْتُ مَرِيضًا", "fr": "Je suis devenu malade" }
+            }
+          ]
+        }
+      ]
+    },
+    { "id": "medine-t3.l17.grammar-3#2", "type": "present", "item": "w:asbaha" },
+    {
+      "id": "medine-t3.l17.grammar-3#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:asbaha",
+      "distractors": ["w:kana", "w:laysa"],
+      "explain": "{ar|أَصْبَحَ} : il a passé le matin, il s'est retrouvé au matin (dans tel état). {ar|كَانَ} veut dire « il était » et {ar|لَيْسَ} « n'est pas »."
+    },
+    { "id": "medine-t3.l17.grammar-3#4", "type": "present", "item": "w:ism-asbaha" },
+    { "id": "medine-t3.l17.grammar-3#5", "type": "present", "item": "w:khabar-asbaha" },
+    {
+      "id": "medine-t3.l17.grammar-3#6",
+      "type": "tip",
+      "title": "Avec un pronom : {ar|أَصْبَحْتُ}, {ar|أَصْبَحْنَا}…",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand le sujet est un pronom, il se colle à la fin du verbe. On le retrouve dans la salutation du matin : {ar|كَيْفَ أَصْبَحْتَ؟} (« comment vas-tu ce matin ? »)."
+        },
+        {
+          "type": "table",
+          "header": ["Pronom", "Verbe", "Sens"],
+          "rows": [
+            ["{ar|أَنَا}", "{ar|أَصْبَحْتُ}", "je suis (ce matin)"],
+            ["{ar|أَنْتَ}", "{ar|أَصْبَحْتَ}", "tu es (à un homme)"],
+            ["{ar|أَنْتِ}", "{ar|أَصْبَحْتِ}", "tu es (à une femme)"],
+            ["{ar|نَحْنُ}", "{ar|أَصْبَحْنَا}", "nous sommes"],
+            ["{ar|أَنْتُمْ}", "{ar|أَصْبَحْتُمْ}", "vous êtes"]
+          ]
+        },
+        { "type": "example", "ar": "أَصْبَحْنَا بِخَيْرٍ.", "fr": "Nous allons bien ce matin." },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans {ar|أَصْبَحْنَا بِخَيْرٍ}, le prédicat est « préposition + nom » ({ar|بِخَيْرٍ}) : il garde sa kasra (chapitre 11). Le pronom collé {ar|نَا} est le nom de {ar|أَصْبَحَ}. La réponse habituelle à {ar|كَيْفَ أَصْبَحْتَ؟} est {ar|أَصْبَحْتُ بِخَيْرٍ} (« je vais bien »)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l17.grammar-3#7",
+      "type": "sort",
+      "categories": [ { "fr": "je" }, { "fr": "nous" }, { "fr": "vous" } ],
+      "cards": [
+        { "ar": "أَصْبَحْتُ", "category": 0 },
+        { "ar": "كُنْتُ", "category": 0 },
+        { "ar": "أَصْبَحْنَا", "category": 1 },
+        { "ar": "كُنَّا", "category": 1 },
+        { "ar": "أَصْبَحْتُمْ", "category": 2 },
+        { "ar": "كُنْتُمْ", "category": 2 }
+      ],
+      "instruction": "Range chaque verbe selon le sujet qu'il porte.",
+      "explain": "La fin du verbe dit le sujet : {ar|تُ} = « je », {ar|نَا} = « nous », {ar|تُمْ} = « vous » (plusieurs personnes). C'est la même chose avec {ar|كَانَ}."
+    },
+    {
+      "id": "medine-t3.l17.grammar-3#8",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|أَصْبَحَ حَامِدٌ مَرِيضًا} ?" },
+      "choices": [
+        { "fr": "Ḥāmid s'est retrouvé malade au matin" },
+        { "fr": "Ḥāmid n'est pas malade" },
+        { "fr": "Ḥāmid était malade hier soir" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur l'explique ainsi : le matin l'a trouvé alors qu'il était malade. Le verbe peut aussi vouloir dire « il est devenu malade »."
+    },
+    {
+      "id": "medine-t3.l17.grammar-3#9",
+      "type": "spot",
+      "instruction": "Touche le prédicat de {ar|أَصْبَحَ}.",
+      "words": ["أَصْبَحَتِ", "الْمُدِيرَةُ", "مَرِيضَةً."],
+      "answers": [2],
+      "fr": "La directrice s'est retrouvée malade au matin.",
+      "explain": "Le prédicat est à l'accusatif (tanwin fatha) : {ar|مَرِيضَةً}. Le verbe s'accorde avec le sujet féminin : {ar|أَصْبَحَتِ}."
+    },
+    {
+      "id": "medine-t3.l17.grammar-3#10",
+      "type": "fill_gap",
+      "sentence": "كَيْفَ {0} يَا أُسْتَاذُ؟",
+      "fr": "Comment vas-tu ce matin, monsieur ?",
+      "gaps": [ { "answers": ["أَصْبَحْتَ"] } ],
+      "options": ["أَصْبَحْتَ", "أَصْبَحْنَا", "أَصْبَحْتُمْ"],
+      "explain": "On parle à une seule personne (un homme) : {ar|أَصْبَحْتَ}. {ar|أَصْبَحْنَا} serait « nous » et {ar|أَصْبَحْتُمْ} « vous » (plusieurs personnes)."
+    },
+    {
+      "id": "medine-t3.l17.grammar-3#11",
+      "type": "order",
+      "fr": "Nous allons bien ce matin, louange à Allah.",
+      "answers": [["أَصْبَحْنَا", "بِخَيْرٍ،", "وَالْحَمْدُ", "لِلَّهِ"]],
+      "punctuation": ".",
+      "explain": "{ar|أَصْبَحْنَا} + le prédicat {ar|بِخَيْرٍ} + {ar|وَالْحَمْدُ لِلَّهِ}."
+    },
+    {
+      "id": "medine-t3.l17.grammar-3#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je suis devenu malade.",
+      "answers": ["أَصْبَحْتُ مَرِيضًا.", "صِرْتُ مَرِيضًا."],
+      "explain": "{ar|أَصْبَحْتُ مَرِيضًا} ou {ar|صِرْتُ مَرِيضًا} : le sujet est le pronom {ar|تُ} (« je »), le prédicat est à l'accusatif. {ar|صَارَ} est un verbe creux ({ar|يَصِيرُ}) : devant {ar|تُ}, l'alif tombe et la 1ʳᵉ lettre prend une kasra."
+    }
+  ]
+}

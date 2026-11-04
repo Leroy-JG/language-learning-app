@@ -1,0 +1,131 @@
+{
+  "id": "medine-t3.l17.grammar-2",
+  "type": "grammar",
+  "title": "Devenir",
+  "icon": "door",
+  "screens": [
+    {
+      "id": "medine-t3.l17.grammar-2#1",
+      "type": "tip",
+      "title": "{ar|صَارَ} : deux rôles",
+      "blocks": [
+        { "type": "paragraph", "text": "Le professeur donne à {ar|صَارَ} deux rôles :" },
+        { "type": "paragraph", "text": "**1.** Il dit le **passage d'un état à un autre** : « devenir »." },
+        {
+          "type": "example",
+          "ar": "يَدُلُّ عَلَى الِانْتِقَالِ وَالتَّحَوُّلِ مِنْ حَالٍ إِلَى حَالٍ.",
+          "fr": "Il indique le passage et la transformation d'un état à un autre."
+        },
+        {
+          "type": "paragraph",
+          "text": "**2.** Il fait comme {ar|كَانَ} : le sujet reste au nominatif ({ar|اِسْمُ صَارَ}), le prédicat passe à l'accusatif ({ar|خَبَرُ صَارَ})."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "زَيْدٌ طَالِبٌ", "fr": "Zayd est étudiant" },
+              "to": { "ar": "صَارَ زَيْدٌ طَالِبًا", "fr": "Zayd est devenu étudiant" }
+            },
+            {
+              "from": { "ar": "الْمَاءُ بَارِدٌ", "fr": "L'eau est froide" },
+              "to": { "ar": "صَارَ الْمَاءُ بَارِدًا", "fr": "L'eau est devenue froide" }
+            },
+            {
+              "from": { "ar": "الْمُدِيرَةُ مَسْرُورَةٌ", "fr": "La directrice est ravie" },
+              "to": { "ar": "صَارَتِ الْمُدِيرَةُ مَسْرُورَةً", "fr": "La directrice est devenue ravie" }
+            }
+          ]
+        }
+      ]
+    },
+    { "id": "medine-t3.l17.grammar-2#2", "type": "present", "item": "w:sara-become" },
+    {
+      "id": "medine-t3.l17.grammar-2#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:sara-become",
+      "distractors": ["w:sara", "w:laysa"],
+      "explain": "{ar|صَارَ} : il est devenu. {ar|سَارَ} (avec un {ar|س}) veut dire « il a avancé » et {ar|لَيْسَ} « n'est pas »."
+    },
+    { "id": "medine-t3.l17.grammar-2#4", "type": "present", "item": "w:ism-sara" },
+    { "id": "medine-t3.l17.grammar-2#5", "type": "present", "item": "w:khabar-sara" },
+    {
+      "id": "medine-t3.l17.grammar-2#6",
+      "type": "tip",
+      "title": "Analyser la phrase",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Mot", "Rôle", "Cas"],
+          "rows": [
+            ["{ar|صَارَ}", "le verbe « il est devenu »", "—"],
+            ["{ar|زَيْدٌ}", "{ar|اِسْمُ صَارَ}", "nominatif (damma)"],
+            ["{ar|طَالِبًا}", "{ar|خَبَرُ صَارَ}", "accusatif (tanwin fatha)"]
+          ]
+        },
+        {
+          "type": "example",
+          "ar": "زَيْدٌ : اِسْمُ صَارَ مَرْفُوعٌ.",
+          "fr": "Zayd : le nom de « devenir », au nominatif."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "C'est la même analyse que pour {ar|كَانَ}, {ar|لَيْسَ} et {ar|مَا زَالَ} : le sujet reste au nominatif, le prédicat va à l'accusatif."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l17.grammar-2#7",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|صَارَ زَيْدٌ طَالِبًا} ?" },
+      "choices": [ { "fr": "Zayd est devenu étudiant" }, { "fr": "Zayd était étudiant" }, { "fr": "Zayd n'est pas étudiant" } ],
+      "answer": 0,
+      "explain": "{ar|صَارَ} dit le passage à un nouvel état : « il est devenu ». {ar|كَانَ} dirait « était » et {ar|لَيْسَ} « n'est pas »."
+    },
+    {
+      "id": "medine-t3.l17.grammar-2#8",
+      "type": "spot",
+      "instruction": "Touche le prédicat de {ar|صَارَ}.",
+      "words": ["صَارَ", "الْمَاءُ", "بَارِدًا."],
+      "answers": [2],
+      "fr": "L'eau est devenue froide.",
+      "explain": "Le prédicat est à l'accusatif (tanwin fatha) : {ar|بَارِدًا}."
+    },
+    {
+      "id": "medine-t3.l17.grammar-2#9",
+      "type": "fill_gap",
+      "sentence": "صَارَ الْمَاءُ {0}.",
+      "fr": "L'eau est devenue froide.",
+      "gaps": [ { "answers": ["بَارِدًا"] } ],
+      "options": ["بَارِدًا", "بَارِدٌ"],
+      "explain": "Après {ar|صَارَ}, le prédicat est à l'accusatif : {ar|بَارِدًا}."
+    },
+    {
+      "id": "medine-t3.l17.grammar-2#10",
+      "type": "fill_gap",
+      "sentence": "{0} الْمُدِيرَةُ مَسْرُورَةً.",
+      "fr": "La directrice est devenue ravie.",
+      "gaps": [ { "answers": ["صَارَتِ"] } ],
+      "options": ["صَارَتِ", "صَارَ"],
+      "explain": "{ar|الْمُدِيرَةُ} est féminin : le verbe s'accorde, {ar|صَارَتِ}, avec une kasra devant {ar|الْ}."
+    },
+    {
+      "id": "medine-t3.l17.grammar-2#11",
+      "type": "order",
+      "fr": "Le médecin est devenu riche.",
+      "answers": [["صَارَ", "الطَّبِيبُ", "غَنِيًّا"], ["الطَّبِيبُ", "صَارَ", "غَنِيًّا"]],
+      "punctuation": ".",
+      "explain": "{ar|صَارَ} + le sujet au nominatif + le prédicat à l'accusatif."
+    },
+    {
+      "id": "medine-t3.l17.grammar-2#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ḥāmid est devenu directeur.",
+      "answers": ["صَارَ حَامِدٌ مُدِيرًا.", "حَامِدٌ صَارَ مُدِيرًا."],
+      "explain": "{ar|صَارَ} + {ar|حَامِدٌ} (nominatif) + {ar|مُدِيرًا} (accusatif)."
+    }
+  ]
+}

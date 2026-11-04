@@ -1,0 +1,115 @@
+{
+  "id": "medine-t3.l17.grammar-4",
+  "type": "grammar",
+  "title": "Les cinq sœurs ensemble",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t3.l17.grammar-4#1",
+      "type": "tip",
+      "title": "Cinq verbes, un même mécanisme",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Verbe", "Ce qu'il dit", "Exemple"],
+          "rows": [
+            ["{ar|كَانَ}", "le passé : « était »", "{ar|كَانَ زَيْدٌ طَالِبًا}"],
+            ["{ar|لَيْسَ}", "la négation : « n'est pas »", "{ar|لَيْسَ زَيْدٌ طَالِبًا}"],
+            ["{ar|مَا زَالَ}", "la continuité : « est encore »", "{ar|مَا زَالَ زَيْدٌ طَالِبًا}"],
+            ["{ar|صَارَ}", "le changement : « est devenu »", "{ar|صَارَ زَيْدٌ طَالِبًا}"],
+            ["{ar|أَصْبَحَ}", "l'état au matin, ou le changement", "{ar|أَصْبَحَ زَيْدٌ طَالِبًا}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Pour tous : le sujet reste au nominatif, le prédicat passe à l'accusatif. Seule différence : sans verbe de cette famille ({ar|زَيْدٌ طَالِبٌ}), le prédicat reste au nominatif."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Après {ar|لَيْسَ}, le prédicat peut aussi être introduit par {ar|بِ}, et il est alors au génitif ({ar|لَيْسَ زَيْدٌ بِطَالِبٍ}) : tu l'as vu au tome 2."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l17.grammar-4#2",
+      "type": "sort",
+      "categories": [ { "ar": "كَانَ" }, { "ar": "صَارَ" }, { "ar": "لَيْسَ" } ],
+      "cards": [
+        { "fr": "Zayd était malade.", "category": 0 },
+        { "fr": "Le temps était froid.", "category": 0 },
+        { "fr": "Zayd est devenu malade.", "category": 1 },
+        { "fr": "Le temps est devenu froid.", "category": 1 },
+        { "fr": "Zayd n'est pas malade.", "category": 2 },
+        { "fr": "Le temps n'est pas froid.", "category": 2 }
+      ],
+      "instruction": "Quel verbe dit cela ?",
+      "explain": "« était » : {ar|كَانَ} ; « est devenu » : {ar|صَارَ} ; « n'est pas » : {ar|لَيْسَ}."
+    },
+    {
+      "id": "medine-t3.l17.grammar-4#3",
+      "type": "fill_gap",
+      "sentence": "{0} الْجَوُّ بَارِدًا.",
+      "fr": "Le temps est devenu froid.",
+      "gaps": [ { "answers": ["صَارَ"] } ],
+      "options": ["صَارَ", "لَيْسَ", "كَانَ"],
+      "explain": "« est devenu » : {ar|صَارَ}. {ar|لَيْسَ} nie et {ar|كَانَ} dit « était »."
+    },
+    {
+      "id": "medine-t3.l17.grammar-4#4",
+      "type": "question",
+      "prompt": { "fr": "Dans quelle phrase le prédicat est-il au nominatif ?" },
+      "choices": [ { "ar": "الْمَاءُ بَارِدٌ" }, { "ar": "كَانَ الْمَاءُ بَارِدًا" }, { "ar": "صَارَ الْمَاءُ بَارِدًا" } ],
+      "answer": 0,
+      "explain": "Sans verbe de la famille de {ar|كَانَ}, la phrase nominale garde ses deux piliers au nominatif. Avec {ar|كَانَ} ou {ar|صَارَ}, le prédicat passe à l'accusatif ({ar|بَارِدًا})."
+    },
+    {
+      "id": "medine-t3.l17.grammar-4#5",
+      "type": "true_false",
+      "statement": { "ar": "صَارَ الْمَاءُ بَارِدٌ.", "fr": "L'eau est devenue froide." },
+      "answer": false,
+      "explain": "Après {ar|صَارَ}, le prédicat doit être à l'accusatif : {ar|صَارَ الْمَاءُ بَارِدًا}."
+    },
+    {
+      "id": "medine-t3.l17.grammar-4#6",
+      "type": "fill_gap",
+      "sentence": "{0} الطَّبِيبُ {1}.",
+      "fr": "Le médecin n'est pas malade.",
+      "gaps": [ { "answers": ["لَيْسَ"] }, { "answers": ["مَرِيضًا"] } ],
+      "options": ["لَيْسَ", "كَانَ", "مَرِيضًا", "مَرِيضٌ"],
+      "explain": "« n'est pas » : {ar|لَيْسَ}, puis le prédicat à l'accusatif : {ar|مَرِيضًا}."
+    },
+    {
+      "id": "medine-t3.l17.grammar-4#7",
+      "type": "sort",
+      "categories": [ { "ar": "مَا زَالَ" }, { "ar": "أَصْبَحَ" }, { "ar": "كَانَ" } ],
+      "cards": [
+        { "fr": "Zayd est encore malade.", "category": 0 },
+        { "fr": "Zayd est toujours étudiant.", "category": 0 },
+        { "fr": "Ce matin, Zayd est malade.", "category": 1 },
+        { "fr": "Ce matin, le temps est froid.", "category": 1 },
+        { "fr": "Zayd était étudiant.", "category": 2 },
+        { "fr": "Zayd était malade.", "category": 2 }
+      ],
+      "instruction": "Quel verbe dit cela ?",
+      "explain": "« encore, toujours » : {ar|مَا زَالَ} ; « ce matin » : {ar|أَصْبَحَ} ; « était » : {ar|كَانَ}."
+    },
+    {
+      "id": "medine-t3.l17.grammar-4#8",
+      "type": "order",
+      "fr": "Le médecin n'est pas malade.",
+      "answers": [["لَيْسَ", "الطَّبِيبُ", "مَرِيضًا"], ["الطَّبِيبُ", "لَيْسَ", "مَرِيضًا"]],
+      "punctuation": ".",
+      "explain": "{ar|لَيْسَ} + le sujet au nominatif + le prédicat à l'accusatif."
+    },
+    {
+      "id": "medine-t3.l17.grammar-4#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "ʿAlī est encore étudiant.",
+      "answers": ["مَا زَالَ عَلِيٌّ طَالِبًا.", "لَا يَزَالُ عَلِيٌّ طَالِبًا."],
+      "explain": "{ar|مَا زَالَ} (ou {ar|لَا يَزَالُ}) + {ar|عَلِيٌّ} (nominatif) + {ar|طَالِبًا} (accusatif)."
+    }
+  ]
+}

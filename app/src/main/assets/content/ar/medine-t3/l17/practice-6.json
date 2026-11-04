@@ -1,0 +1,129 @@
+{
+  "id": "medine-t3.l17.practice-6",
+  "type": "grammar",
+  "title": "Qui te l'a donné ?",
+  "icon": "hand",
+  "screens": [
+    {
+      "id": "medine-t3.l17.practice-6#1",
+      "type": "tip",
+      "title": "Exercice 8 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre montre que {ar|أَعْطَى} met deux compléments à l'accusatif : {ar|أَعْطَيْتُ حَامِدًا كِتَابًا} (le premier : {ar|حَامِدًا} ; le second : {ar|كِتَابًا}). Dans {ar|مَنْ أَعْطَاكَ الْكِتَابَ؟}, le premier complément est le pronom collé {ar|كَ} et le second {ar|الْكِتَابَ}. Réponds comme dans le modèle : {ar|أَعْطَانِيهِ أَبِي}."
+        },
+        {
+          "type": "table",
+          "header": ["Question", "Qui ?", "Réponse"],
+          "rows": [
+            ["{ar|مَنْ أَعْطَاكَ الْكِتَابَ؟}", "{ar|أَبِي}", "{ar|أَعْطَانِيهِ أَبِي.}"],
+            ["{ar|مَنْ أَعْطَاكَ السَّاعَةَ؟}", "{ar|خَالِي}", "{ar|أَعْطَانِيهَا خَالِي.}"],
+            ["{ar|مَنْ أَعْطَاكَ هٰذَا الْقَلَمَ؟}", "{ar|أُمِّي}", "{ar|أَعْطَتْنِيهِ أُمِّي.}"],
+            ["{ar|مَنْ أَعْطَاكُمُ الْكُتُبَ؟}", "{ar|الْمُدِيرُ}", "{ar|أَعْطَانَاهَا الْمُدِيرُ.}"],
+            ["{ar|مَنْ أَعْطَاكَ الْكِتَابَ وَالدَّفْتَرَ؟}", "{ar|زَمِيلِي}", "{ar|أَعْطَانِيهِمَا زَمِيلِي.}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Avec {ar|أُمِّي} (sujet féminin placé après le verbe), le verbe prend le {ar|ت} du féminin : {ar|أَعْطَتْنِيهِ}. Le livre pose aussi la question {ar|مَنْ أَعْطَاهُ الدَّفْتَرَ؟} avec la réponse « toi » : elle demande les deux pronoms de la 3ᵉ personne, dont le second se sépare ({ar|إِيَّاهُ}) : elle n'est pas reprise ici."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l17.practice-6#2",
+      "type": "spot",
+      "instruction": "Touche le mot qui contient le premier complément d'objet (le pronom collé).",
+      "words": ["مَنْ", "أَعْطَاكَ", "الْكِتَابَ؟"],
+      "answers": [1],
+      "fr": "Qui t'a donné le livre ?",
+      "explain": "{ar|أَعْطَاكَ} : le verbe + {ar|كَ} (« toi », celui qui reçoit). {ar|الْكِتَابَ} est le second complément."
+    },
+    {
+      "id": "medine-t3.l17.practice-6#3",
+      "type": "fill_gap",
+      "sentence": "مَنْ أَعْطَاكَ الْكِتَابَ؟ {0} أَبِي.",
+      "fr": "Mon père me l'a donné (le livre).",
+      "gaps": [ { "answers": ["أَعْطَانِيهِ"] } ],
+      "options": ["أَعْطَانِيهِ", "أَعْطَانِيهَا", "أَعْطَانِيهِمَا"],
+      "explain": "« Le livre » est masculin singulier : {ar|هِ}."
+    },
+    {
+      "id": "medine-t3.l17.practice-6#4",
+      "type": "fill_gap",
+      "sentence": "مَنْ أَعْطَاكَ السَّاعَةَ؟ {0} خَالِي.",
+      "fr": "Mon oncle maternel me l'a donnée (la montre).",
+      "gaps": [ { "answers": ["أَعْطَانِيهَا"] } ],
+      "options": ["أَعْطَانِيهِ", "أَعْطَانِيهَا", "أَعْطَانِيهِمَا"],
+      "explain": "{ar|السَّاعَةُ} est féminin : le second pronom est {ar|هَا}."
+    },
+    {
+      "id": "medine-t3.l17.practice-6#5",
+      "type": "order",
+      "fr": "Mon père me l'a donné.",
+      "answers": [["أَعْطَانِيهِ", "أَبِي"], ["أَبِي", "أَعْطَانِيهِ"]],
+      "punctuation": ".",
+      "explain": "Le verbe avec ses deux pronoms, puis le sujet {ar|أَبِي}."
+    },
+    {
+      "id": "medine-t3.l17.practice-6#6",
+      "type": "fill_gap",
+      "sentence": "مَنْ أَعْطَاكَ هٰذَا الْقَلَمَ؟ {0} أُمِّي.",
+      "fr": "Ma mère me l'a donné (le stylo).",
+      "gaps": [ { "answers": ["أَعْطَتْنِيهِ"] } ],
+      "options": ["أَعْطَتْنِيهِ", "أَعْطَانِيهِ", "أَعْطَتْنِيهَا"],
+      "explain": "{ar|أُمِّي} est une femme : le verbe prend {ar|ت}. {ar|الْقَلَمُ} est masculin : le second pronom est {ar|هِ}."
+    },
+    {
+      "id": "medine-t3.l17.practice-6#7",
+      "type": "fill_gap",
+      "sentence": "مَنْ أَعْطَاكُمُ الْكُتُبَ؟ {0} الْمُدِيرُ.",
+      "fr": "Le directeur nous les a données (les livres).",
+      "gaps": [ { "answers": ["أَعْطَانَاهَا"] } ],
+      "options": ["أَعْطَانَاهَا", "أَعْطَانِيهَا", "أَعْطَاكَهَا"],
+      "explain": "« Nous » : {ar|نَا}. Un pluriel de choses est en général repris par le féminin singulier {ar|هَا}."
+    },
+    {
+      "id": "medine-t3.l17.practice-6#8",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi dit-on {ar|أَعْطَتْنِيهِ أُمِّي} avec un {ar|ت} ?" },
+      "choices": [
+        { "fr": "Parce que le sujet {ar|أُمِّي} est féminin" },
+        { "fr": "Parce que l'objet est féminin" },
+        { "fr": "Parce que le verbe est au présent" }
+      ],
+      "answer": 0,
+      "explain": "Le {ar|ت} accorde le verbe avec son sujet féminin. L'objet {ar|الْقَلَمُ} est masculin ({ar|هِ})."
+    },
+    {
+      "id": "medine-t3.l17.practice-6#9",
+      "type": "fill_gap",
+      "sentence": "مَنْ أَعْطَاكَ الْكِتَابَ وَالدَّفْتَرَ؟ {0} زَمِيلِي.",
+      "fr": "Mon camarade me les a donnés (le livre et le cahier).",
+      "gaps": [ { "answers": ["أَعْطَانِيهِمَا"] } ],
+      "options": ["أَعْطَانِيهِمَا", "أَعْطَانِيهِ", "أَعْطَانِيهَا"],
+      "explain": "Deux choses : le pronom du duel {ar|هِمَا}."
+    },
+    {
+      "id": "medine-t3.l17.practice-6#10",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَنْ أَعْطَاكَ السَّاعَةَ؟",
+      "answers": ["أَعْطَانِيهَا خَالِي.", "خَالِي أَعْطَانِيهَا."],
+      "fr": "Mon oncle maternel me l'a donnée.",
+      "instruction": "Qui t'a donné la montre ? Réponds : c'est ton oncle maternel ({ar|خَالِي}).",
+      "explain": "{ar|أَعْطَانِيهَا} (« il me l'a donnée ») + {ar|خَالِي}."
+    },
+    {
+      "id": "medine-t3.l17.practice-6#11",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَنْ أَعْطَاكَ هٰذَا الْقَلَمَ؟",
+      "answers": ["أَعْطَتْنِيهِ أُمِّي.", "أُمِّي أَعْطَتْنِيهِ."],
+      "fr": "Ma mère me l'a donné.",
+      "instruction": "Qui t'a donné ce stylo ? Réponds : c'est ta mère ({ar|أُمِّي}). Pense à l'accord du verbe.",
+      "explain": "{ar|أَعْطَتْنِيهِ} (avec {ar|ت}) + {ar|أُمِّي}."
+    }
+  ]
+}

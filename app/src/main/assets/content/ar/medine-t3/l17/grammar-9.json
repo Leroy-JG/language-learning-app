@@ -1,0 +1,108 @@
+{
+  "id": "medine-t3.l17.grammar-9",
+  "type": "grammar",
+  "title": "Muḥammad fils de ʿAbd Allāh",
+  "icon": "man",
+  "screens": [
+    {
+      "id": "medine-t3.l17.grammar-9#1",
+      "type": "tip",
+      "title": "{ar|ابْنٌ} sans alif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans le texte du livre, le jeune homme se présente : {ar|مُحَمَّدُ بْنُ وِلْيَمَ}. Le mot {ar|ابْنٌ} (« fils ») s'écrit ici **sans alif** : {ar|بْنُ}. Le professeur donne la règle d'écriture :"
+        },
+        {
+          "type": "paragraph",
+          "text": "L'alif (et sa hamza) de {ar|ابْنٌ} tombe quand le mot est l'adjectif d'un **nom propre** et qu'il est annexé au **nom du père**, comme dans {ar|مُحَمَّدُ بْنُ عَبْدِ اللَّهِ بْنِ عَبْدِ الْمُطَّلِبِ}. Il faut que les trois mots soient écrits sur **la même ligne**."
+        },
+        {
+          "type": "table",
+          "header": ["Écriture", "Pourquoi"],
+          "rows": [
+            ["{ar|مُحَمَّدُ بْنُ عَبْدِ اللَّهِ}", "entre deux noms propres, sur une ligne : l'alif tombe"],
+            [
+              "{ar|الْحَسَنُ ابْنُ عَلِيٍّ}",
+              "si les mots sont répartis sur deux lignes, on écrit {ar|ابْنُ} avec l'alif"
+            ],
+            [
+              "{ar|حَامِدٌ ابْنُ الشَّيْخِ إِبْرَاهِيمَ}",
+              "{ar|ابْنُ} n'est pas entre deux noms propres ({ar|الشَّيْخُ} s'intercale) : l'alif reste"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "C'est une règle d'**écriture** : à l'oral, on prononce {ar|ابْنُ} et {ar|بْنُ} de la même façon, à la suite du mot précédent. Dans {ar|مُحَمَّدُ بْنُ عَبْدِ اللَّهِ}, le premier nom ne prend en général pas de tanwin : {ar|مُحَمَّدُ}, et non {ar|مُحَمَّدٌ}. Il le garde quand {ar|ابْنُ} n'est pas entre deux noms propres : {ar|حَامِدٌ ابْنُ الشَّيْخِ إِبْرَاهِيمَ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l17.grammar-9#2",
+      "type": "question",
+      "prompt": { "fr": "Quand l'alif de {ar|ابْنٌ} tombe-t-il ?" },
+      "choices": [
+        { "fr": "Quand {ar|ابْنٌ} est entre deux noms propres, sur une même ligne" },
+        { "fr": "Toujours, quel que soit le mot" },
+        { "fr": "Quand {ar|ابْنٌ} est le premier mot de la phrase" }
+      ],
+      "answer": 0,
+      "explain": "L'alif tombe quand {ar|ابْنٌ} décrit un nom propre et se place devant le nom du père, les trois mots étant sur la même ligne."
+    },
+    {
+      "id": "medine-t3.l17.grammar-9#3",
+      "type": "fill_gap",
+      "sentence": "مُحَمَّدُ {0} عَبْدِ اللَّهِ.",
+      "fr": "Muḥammad fils de ʿAbd Allāh.",
+      "gaps": [ { "answers": ["بْنُ"] } ],
+      "options": ["بْنُ", "ابْنُ"],
+      "explain": "Entre deux noms propres, sur une ligne : {ar|بْنُ}, sans alif."
+    },
+    {
+      "id": "medine-t3.l17.grammar-9#4",
+      "type": "fill_gap",
+      "sentence": "حَامِدٌ {0} الشَّيْخِ إِبْرَاهِيمَ.",
+      "fr": "Ḥāmid, fils du cheikh Ibrāhīm.",
+      "gaps": [ { "answers": ["ابْنُ"] } ],
+      "options": ["بْنُ", "ابْنُ"],
+      "explain": "{ar|الشَّيْخِ} s'intercale : {ar|ابْنُ} n'est pas entre deux noms propres, l'alif reste."
+    },
+    {
+      "id": "medine-t3.l17.grammar-9#5",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|الْحَسَنُ ابْنُ عَلِيٍّ} écrit sur deux lignes, on garde l'alif de {ar|ابْنُ}." },
+      "answer": true,
+      "explain": "Quand les trois mots ne sont pas sur la même ligne, {ar|ابْنُ} s'écrit avec l'alif."
+    },
+    {
+      "id": "medine-t3.l17.grammar-9#6",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi écrit-on {ar|حَامِدٌ ابْنُ الشَّيْخِ إِبْرَاهِيمَ} avec l'alif ?" },
+      "choices": [
+        { "fr": "Parce qu'{ar|ابْنُ} n'est pas entre deux noms propres" },
+        { "fr": "Parce que {ar|حَامِدٌ} est un nom étranger" },
+        { "fr": "Parce que le premier mot est un verbe" }
+      ],
+      "answer": 0,
+      "explain": "Entre {ar|حَامِدٌ} et {ar|إِبْرَاهِيمَ}, il y a {ar|الشَّيْخِ} : {ar|ابْنُ} ne se trouve donc pas entre deux noms propres."
+    },
+    {
+      "id": "medine-t3.l17.grammar-9#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Muḥammad fils de ʿAbd Allāh.",
+      "answers": ["مُحَمَّدُ بْنُ عَبْدِ اللَّهِ."],
+      "explain": "{ar|مُحَمَّدُ بْنُ عَبْدِ اللَّهِ} : {ar|بْنُ} sans alif, entre deux noms propres."
+    },
+    {
+      "id": "medine-t3.l17.grammar-9#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ḥāmid, fils du cheikh Ibrāhīm.",
+      "answers": ["حَامِدٌ ابْنُ الشَّيْخِ إِبْرَاهِيمَ."],
+      "explain": "{ar|ابْنُ} garde son alif : {ar|حَامِدٌ ابْنُ الشَّيْخِ إِبْرَاهِيمَ}."
+    }
+  ]
+}
