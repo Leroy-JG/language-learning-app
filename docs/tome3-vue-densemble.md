@@ -31,4 +31,4 @@ Les cours suivants ne sont pas encore fournis (le cours 17 est le dernier publi�
 - Les supports sont des diapositives (comme au tome 2), avec des pages du livre : zoomer les pages du livre (`pdftoppm -r 220 -f N -l N -png`) pour lire les harakat.
 - Le cours 1 reprend beaucoup du tome 1 et du tome 2 : avant d'écrire, chercher chaque terme dans le contenu (`python3 tools/deja_enseigne.py` ne voit que les éléments `present` ; un terme peut aussi être dans une astuce).
 - Les ids d'éléments (`w:` / `p:`) restent uniques dans tout le cours : un mot déjà présent en `w:xxx` reçoit `w:xxx-2` s'il s'agit d'un autre mot de même écriture (`w:amil-2`, `w:naba-2`).
-- Défis du professeur : `q01` à `q07` (après les chapitres 1 à 7, voir `docs/sources-quiz-t3.md`). Pas d'examen final pour l'instant (`level_validated` ne s'affiche que lorsque l'examen d'un tome est réussi).
+- Défis du professeur : `q01` à `q11` (après les chapitres 1 à 7, 9, 11, 13 et 15) et le grand défi `exam` (après le chapitre 17, il valide le tome), voir `docs/sources-quiz-t3.md`. Les cours suivants s'ajoutent avant `exam` dans `level.json`.

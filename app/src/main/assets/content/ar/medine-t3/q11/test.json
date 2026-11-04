@@ -1,0 +1,253 @@
+{
+  "id": "medine-t3.q11.test",
+  "type": "test",
+  "title": "Défi 11",
+  "icon": "notebook",
+  "screens": [
+    {
+      "id": "medine-t3.q11.test#1",
+      "type": "multi",
+      "prompt": { "fr": "Les mots qui mettent au jussif ({ar|الْجَوَازِمُ}) sont de deux sortes. Lesquelles ?" },
+      "choices": [
+        { "ar": "مَا يَجْزِمُ فِعْلًا وَاحِدًا" },
+        { "ar": "مَا يَجْزِمُ فِعْلَيْنِ" },
+        { "ar": "مَا يَجْزِمُ ثَلَاثَةَ أَفْعَالٍ" }
+      ],
+      "answers": [0, 1],
+      "shuffle": false,
+      "points": 7,
+      "explain": "Certains mettent un seul verbe au jussif ({ar|لَمْ}), d'autres deux verbes ({ar|إِنْ} : la condition et la réponse). Aucun n'en met trois."
+    },
+    {
+      "id": "medine-t3.q11.test#2",
+      "type": "multi",
+      "prompt": { "fr": "Quels sont les quatre mots qui mettent un seul verbe au jussif ?" },
+      "choices": [
+        { "ar": "لَا النَّافِيَةُ" },
+        { "ar": "لَا النَّاهِيَةُ" },
+        { "ar": "لَمْ" },
+        { "ar": "قَدْ" },
+        { "ar": "لَمَّا" },
+        { "ar": "مَا النَّافِيَةُ" },
+        { "ar": "لَامُ الْأَمْرِ" }
+      ],
+      "answers": [1, 2, 4, 6],
+      "shuffle": false,
+      "points": 9,
+      "explain": "Les quatre mots sont {ar|لَا النَّاهِيَةُ} (l'interdiction), {ar|لَمْ}, {ar|لَمَّا} (la négation du passé) et {ar|لَامُ الْأَمْرِ} (l'ordre). {ar|لَا النَّافِيَةُ} et {ar|مَا النَّافِيَةُ} ne mettent pas le verbe au jussif ; {ar|قَدْ} non plus."
+    },
+    {
+      "id": "medine-t3.q11.test#3",
+      "type": "question",
+      "prompt": { "fr": "Quels sont les mots qui mettent deux verbes au jussif ?" },
+      "choices": [ { "ar": "أَدَوَاتُ الشَّرْطِ" }, { "ar": "أَدَوَاتُ الِاسْتِفْهَامِ" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 7,
+      "explain": "Ce sont les outils de la condition ({ar|أَدَوَاتُ الشَّرْطِ}) : ils mettent au jussif le verbe de la condition et la réponse ({ar|مَنْ يَدْرُسْ يَنْجَحْ})."
+    },
+    {
+      "id": "medine-t3.q11.test#4",
+      "type": "question",
+      "prompt": { "fr": "Qu'est-ce que la condition ({ar|الشَّرْطُ}) ?" },
+      "choices": [
+        { "ar": "تَعْلِيقُ حُصُولِ فِعْلٍ بِامْتِنَاعِ حُصُولِ فِعْلٍ آخَرَ" },
+        { "ar": "تَعْلِيقُ حُصُولِ فِعْلٍ بِحُصُولِ فِعْلٍ آخَرَ" }
+      ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "La condition lie l'accomplissement d'une action à l'accomplissement d'une autre : si la première a lieu, la seconde a lieu. La première définition est celle de {ar|لَوْ} (une action qui n'a pas lieu parce qu'une autre n'a pas lieu)."
+    },
+    {
+      "id": "medine-t3.q11.test#5",
+      "type": "question",
+      "prompt": { "fr": "Les outils de la condition sont, soit des particules, soit des noms." },
+      "choices": [ { "fr": "Vrai" }, { "fr": "Faux" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Parmi les onze outils de la condition, deux sont des particules ({ar|إِنْ}, {ar|إِذْمَا}) et neuf sont des noms."
+    },
+    {
+      "id": "medine-t3.q11.test#6",
+      "type": "multi",
+      "prompt": { "fr": "Parmi ces mots, lesquels sont des outils de la condition qui mettent deux verbes au jussif ?" },
+      "choices": [
+        { "ar": "أَنْ" },
+        { "ar": "مَنْ" },
+        { "ar": "إِنْ" },
+        { "ar": "إِنَّ" },
+        { "ar": "قَدْ" },
+        { "ar": "إِذْمَا" },
+        { "ar": "أَيْنَ" },
+        { "ar": "حَيْثُمَا" },
+        { "ar": "كُلَّمَا" },
+        { "ar": "مَا" },
+        { "ar": "مَهْمَا" },
+        { "ar": "سَ" }
+      ],
+      "answers": [1, 2, 5, 6, 7, 9, 10],
+      "shuffle": false,
+      "points": 10,
+      "explain": "Mettent deux verbes au jussif : {ar|مَنْ}, {ar|إِنْ}, {ar|إِذْمَا}, {ar|أَيْنَ}, {ar|حَيْثُمَا}, {ar|مَا} et {ar|مَهْمَا}. {ar|أَنْ} met un verbe à l'accusatif, {ar|إِنَّ} change le sujet, {ar|قَدْ} et {ar|سَ} se placent devant le verbe, et {ar|كُلَّمَا} (« chaque fois que ») lie deux phrases sans jussif."
+    },
+    {
+      "id": "medine-t3.q11.test#7",
+      "type": "multi",
+      "prompt": { "fr": "Parmi ces outils de la condition, lesquels sont des particules ({ar|حُرُوفٌ}) ?" },
+      "choices": [
+        { "ar": "إِنْ" },
+        { "ar": "مَنْ" },
+        { "ar": "مَا" },
+        { "ar": "مَهْمَا" },
+        { "ar": "أَيَّانَ" },
+        { "ar": "أَيْنَ" },
+        { "ar": "حَيْثُمَا" },
+        { "ar": "أَيٌّ" },
+        { "ar": "إِذْمَا" }
+      ],
+      "answers": [0, 8],
+      "shuffle": false,
+      "points": 7,
+      "explain": "Seuls {ar|إِنْ} et {ar|إِذْمَا} sont des particules ; les autres sont des noms."
+    },
+    {
+      "id": "medine-t3.q11.test#8",
+      "type": "multi",
+      "prompt": { "fr": "La condition a trois piliers ({ar|أَرْكَانٌ}). Lesquels ?" },
+      "choices": [
+        { "ar": "فِعْلُ الشَّرْطِ" },
+        { "ar": "جَوَابُ الْقَسَمِ" },
+        { "ar": "جَوَابُ الشَّرْطِ" },
+        { "ar": "أَدَاةُ الِاسْتِفْهَامِ" },
+        { "ar": "أَدَاةُ الشَّرْطِ" }
+      ],
+      "answers": [0, 2, 4],
+      "shuffle": false,
+      "points": 7,
+      "explain": "Les trois piliers sont l'outil de la condition ({ar|أَدَاةُ الشَّرْطِ}), le verbe de la condition ({ar|فِعْلُ الشَّرْطِ}) et la réponse ({ar|جَوَابُ الشَّرْطِ})."
+    },
+    {
+      "id": "medine-t3.q11.test#9",
+      "type": "multi",
+      "prompt": {
+        "fr": "Le verbe de la condition et sa réponse (un verbe simple, sans {ar|فَ}) forment quatre combinaisons de temps. Lesquelles ?"
+      },
+      "choices": [
+        { "ar": "الْفِعْلَانِ مَاضِيَانِ" },
+        { "ar": "الْفِعْلَانِ مُضَارِعَانِ" },
+        { "ar": "الْأَوَّلُ أَمْرٌ وَالثَّانِي مُضَارِعٌ" },
+        { "ar": "الْأَوَّلُ مَاضٍ وَالثَّانِي مُضَارِعٌ" },
+        { "ar": "الْأَوَّلُ مُضَارِعٌ وَالثَّانِي أَمْرٌ" },
+        { "ar": "الْأَوَّلُ مُضَارِعٌ وَالثَّانِي مَاضٍ" }
+      ],
+      "answers": [0, 1, 3, 5],
+      "shuffle": false,
+      "points": 5,
+      "explain": "Les quatre combinaisons sont passé + passé, présent + présent, passé + présent et présent + passé. Un impératif ne peut pas être le verbe de la condition, et une réponse à l'impératif est liée par {ar|فَ}."
+    },
+    {
+      "id": "medine-t3.q11.test#10",
+      "type": "multi",
+      "prompt": {
+        "fr": "La réponse de la condition (un verbe ordinaire, sans négation) doit être liée par {ar|فَ} quand elle est…"
+      },
+      "choices": [
+        { "ar": "جُمْلَةً اسْمِيَّةً" },
+        { "ar": "فِعْلَ أَمْرٍ" },
+        { "ar": "فِعْلًا مُضَارِعًا" },
+        { "ar": "فِعْلًا مَعَ قَدْ أَوْ سَ أَوْ سَوْفَ" },
+        { "ar": "فِعْلًا مَاضِيًا" }
+      ],
+      "answers": [0, 1, 3],
+      "shuffle": false,
+      "points": 7,
+      "explain": "Le {ar|فَ} est nécessaire pour une phrase nominale, un ordre, ou un verbe précédé de {ar|قَدْ}, {ar|سَ} ou {ar|سَوْفَ}. Un simple verbe au présent se met au jussif sans {ar|فَ}, et un simple verbe au passé n'en a pas besoin."
+    },
+    {
+      "id": "medine-t3.q11.test#11",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|مَنْ يَدْرُسْ يَنْجَحْ}, quelle est l'analyse de {ar|يَدْرُسْ} ?" },
+      "choices": [ { "ar": "يَدْرُسْ فِعْلٌ مُضَارِعٌ مَرْفُوعٌ" }, { "ar": "يَدْرُسْ فِعْلٌ مُضَارِعٌ مَجْزُومٌ" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|يَدْرُسْ} est le verbe de la condition : l'outil {ar|مَنْ} le met au jussif."
+    },
+    {
+      "id": "medine-t3.q11.test#12",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|مَنْ يَدْرُسْ يَنْجَحْ}, quelle est l'analyse de {ar|يَنْجَحْ} ?" },
+      "choices": [ { "ar": "يَنْجَحْ فِعْلٌ مُضَارِعٌ مَرْفُوعٌ" }, { "ar": "يَنْجَحْ فِعْلٌ مُضَارِعٌ مَجْزُومٌ" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|يَنْجَحْ} est la réponse : elle est aussi au jussif, car elle n'est pas liée par {ar|فَ}."
+    },
+    {
+      "id": "medine-t3.q11.test#13",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|مَهْمَا تَأْكُلْ آكُلْ}, quelle est l'analyse de {ar|آكُلْ} ?" },
+      "choices": [ { "ar": "آكُلْ فِعْلٌ مُضَارِعٌ مَرْفُوعٌ" }, { "ar": "آكُلْ فِعْلٌ مُضَارِعٌ مَجْزُومٌ" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|آكُلْ} est la réponse de {ar|مَهْمَا تَأْكُلْ} : elle est au jussif."
+    },
+    {
+      "id": "medine-t3.q11.test#14",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|أَيَّ دَرْسٍ تَحْفَظْ أَحْفَظْ}, quelle est l'analyse de {ar|تَحْفَظْ} ?" },
+      "choices": [
+        { "ar": "تَحْفَظْ فِعْلٌ مُضَارِعٌ مَنْصُوبٌ" },
+        { "ar": "تَحْفَظْ فِعْلٌ مُضَارِعٌ مَجْزُومٌ" },
+        { "ar": "تَحْفَظْ فِعْلٌ مُضَارِعٌ مَرْفُوعٌ" }
+      ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|تَحْفَظْ} est le verbe de la condition de {ar|أَيَّ دَرْسٍ تَحْفَظْ} : l'outil {ar|أَيٌّ} le met au jussif ; {ar|أَيَّ دَرْسٍ} est son complément d'objet."
+    },
+    {
+      "id": "medine-t3.q11.test#15",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|اِسْتَوَى} ?" },
+      "choices": [ { "fr": "S'élever, s'établir" }, { "fr": "Conquérir" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 4,
+      "explain": "{ar|اِسْتَوَى} : il s'est élevé, il s'est établi (sur)."
+    },
+    {
+      "id": "medine-t3.q11.test#16",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|عَصَمَ} ?" },
+      "choices": [ { "fr": "Protéger" }, { "fr": "Presser" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 2,
+      "explain": "{ar|عَصَمَ} : il a protégé, il a préservé."
+    },
+    {
+      "id": "medine-t3.q11.test#17",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|نَبَعَ} ?" },
+      "choices": [ { "fr": "Jaillir" }, { "fr": "S'infiltrer" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 2,
+      "explain": "{ar|نَبَعَ} : il a jailli (une source)."
+    },
+    {
+      "id": "medine-t3.q11.test#18",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|أَوَى} ?" },
+      "choices": [ { "fr": "S'abriter" }, { "fr": "Refuser" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 3,
+      "explain": "{ar|أَوَى} : il s'est abrité, il s'est réfugié."
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 Même principe que `docs/sources-quiz.md` (tome 1) et `docs/sources-quiz-t2.md` (tome 2) : les QCM viennent des formulaires du
 professeur, collés par l'utilisateur dans la conversation (pas de PDF). Aucune clé de réponse n'a été fournie : chaque réponse a
 été établie par la grammaire, puis relue par trois relecteurs indépendants. Règles des défis : `docs/content-format.md` §9.15
-(une seule tentative, voyelles toujours affichées, note sur 20, réussi à 12/20). Le tome 3 n'a pas encore de grand défi final.
+(une seule tentative, voyelles toujours affichées, note sur 20, réussi à 12/20). Le tome 3 a un grand défi final (`exam`), placé après le chapitre 17 : sa réussite valide le tome.
 
 ## Place dans le parcours
 
@@ -16,9 +16,14 @@ professeur, collés par l'utilisateur dans la conversation (pas de PDF). Aucune 
 | `q05` | Défi 5 | chapitre 5 (`l05`) | 105 (voir plus bas) |
 | `q06` | Défi 6 | chapitre 6 (`l06`) | 100 |
 | `q07` | Défi 7 | chapitre 7 (`l07`) | 100 |
+| `q08` | Défi 8 | chapitre 9 (`l09`) | 100 |
+| `q09` | Défi 9 | chapitre 11 (`l11`) | 100 |
+| `q10` | Défi 10 | chapitre 13 (`l13`) | 100 |
+| `q11` | Défi 11 | chapitre 15 (`l15`) | 100 |
+| `exam` | Le grand défi (valide le tome 3) | chapitre 17 (fin du tome) | 100 |
 
 Les dossiers `q01` à `q07` ont leur `number` égal au chapitre après lequel ils sont placés (`label` « Défi N », donc hors du
-contrôle de numérotation). Les suivants s'ajoutent après le chapitre demandé dans `medine-t3/level.json`.
+contrôle de numérotation). Les suivants s'ajoutent après le chapitre demandé dans `medine-t3/level.json` ; `exam` (`number` 17, `label` « Le grand défi ») est le dernier.
 
 ## Décision de l'utilisateur : des questions avant la leçon qui les enseigne
 
@@ -68,3 +73,16 @@ pourront reprendre ces explications.
   اثنان » est posé « selon le nombre de lettres de sa racine » (trois ou quatre lettres) pour qu'il n'y ait qu'une réponse.
 - **Vocabulaire** : fautes de français du formulaire corrigées (« Nourir » → « Nourrir », « Brûler », « Reconnaître ») ; les mots sont
   vocalisés (`عِقَابٌ`, `بَشَرٌ`, `حُلْقُومٌ`, `أَوْقَدَ`…).
+
+## Défis 8 à 11 et grand défi (formulaires reçus ensuite)
+
+- **Défi 8 (chapitre 9), « ajoute le `ي` de “mon” »** : les consignes sont écrites en français (« Ajoute le `ي` de « mon » à `قَلَمَانِ` »), car le signe `+` est interdit dans un texte arabe. Le choix `قَلَمَايْ` (sukūn sur le `ي`) du formulaire est **retiré** : il existe dans une lecture du Coran (`مَحْيَايْ`, Nāfiʿ), alors que le cours (chapitre 9) enseigne la fatha (`كِتَابَايَ`).
+- **Défi 8, noms définis** : le choix `اسْمُ الِاسْتِفْهَامِ` du formulaire est **retiré** (le classement des noms d'interrogation est discuté, voir `docs/sources-t3-lecon-8.md`) ; restent les cinq noms définis (nom propre, démonstratif, relatif, nom annexé à un défini, pronom), le nom annexé à un indéfini et `الصَّرْفُ` en mauvais choix.
+- **Défi 8, `اسْمُ التَّفْضِيلِ`** : compté parmi les noms dérivés (c'est le nom de comparaison, `أَكْبَرُ`) ; il n'est pas enseigné dans l'app avant ce défi, l'explication le définit (choix de l'utilisateur de tout poser).
+- **Défi 8, vocabulaire** : `مُصِبَة` du formulaire est `مُصِيبَةٌ` ; `قَرَّ عَيْنُهُ` est `قَرَّتْ عَيْنُهُ` (`عَيْنٌ` est féminin).
+- **Défi 9 (chapitre 11), `مَنْ زَيْدٌ؟`** : comme `مَنْ أَنْتَ؟` au chapitre 11, `مَنْ` est le prédicat et `زَيْدٌ` le sujet. `أَيْنَ زَيْدٌ؟` : sujet `زَيْدٌ` ; `مَتَى الدَّرْسُ؟` : sujet `الدَّرْسُ`.
+- **Défi 9, « en principe »** : posé en `multi` (défini **et** au début de la phrase), la question du formulaire pouvant se lire des deux façons.
+- **Défi 10 (chapitre 13)** : « marque du jussif » = sukūn, chute du `نُونٌ`, chute de la lettre défectueuse ; la lām de l'ordre a, **d'habitude**, la kasra (la fatha existe dans certains parlers) ; adverbe de temps : vague **et** précis à l'accusatif ; adverbe de lieu : seulement le vague. Les formulaires disent « نصب الفعل المضارع » (faute) : corrigé en `تَجْزِمُ`. Les accords du formulaire (`حَرْفٌ جَازِمَةٌ`) sont corrigés.
+- **Défi 11 (chapitre 15)** : « outils de la condition » est posé « qui mettent deux verbes au jussif » (`كُلَّمَا`, `إِذَا`… sont des outils de la condition sans jussif). Les quatre combinaisons sont posées pour « un verbe simple, sans `فَ` » (une réponse à l'impératif est possible, mais liée par `فَ`). Le `فَ` : « verbe ordinaire, sans négation » (les neuf cas du chapitre 15 incluent `لَنْ`, `مَا` et le verbe figé). L'analyse de `أَيَّ دَرْسٍ تَحْفَظْ` porte sur `تَحْفَظْ` (jussif, après `أَيٌّ`).
+- **Grand défi** : 47 questions, 100 points ; les questions déjà posées dans les défis sont reprises à l'identique avec les points de l'examen. Le formulaire met le `س` seul parmi les outils de la condition (devenu `سَ`). Nom de relation : `مَلِكَةٌ` → `مَلَكِيٌّ` (la kasra de la deuxième lettre d'un nom de la forme `فَعِلَة` devient une fatha, comme `نَمِرٌ` → `نَمَرِيٌّ`) ; `مُصْطَفَى` → `مُصْطَفِيٌّ`. La question « qu'est-ce qui tombe » est posée en `multi` (l'alif final d'un nom de plus de quatre lettres, le `ة`, le `ي` du manqūṣ de plus de quatre lettres ; pas le `د`).
+- **Message de fin d'examen** : « Tu as validé le tome 1 ! » était écrit en dur (même pour le tome 2) ; il dit maintenant « Tu as validé ce tome ! Mabrouk ! ».

@@ -97,7 +97,7 @@ class TestScoringTest {
     fun `chaque quiz noté du cours est réussi avec toutes les bonnes réponses et raté sans aucune`() {
         val course = io.github.leroyjg.arabe.TestContent.course
         val graded = course.activities.filter { it.file.type.isGraded }
-        assertEquals(29, graded.size, "tome 1 : neuf quiz et l'examen final ; tome 2 : onze défis et le grand défi ; tome 3 : sept défis")
+        assertEquals(34, graded.size, "tome 1 : neuf quiz et l'examen final ; tome 2 : onze défis et le grand défi ; tome 3 : onze défis et le grand défi")
         for (activity in graded) {
             val screens = activity.screens
             val total = TestScoring.totalPoints(screens)
@@ -106,8 +106,7 @@ class TestScoringTest {
             assertTrue(TestScoring.passed(total, total), activity.id)
             assertFalse(TestScoring.passed(TestScoring.earnedPoints(screens, screens.map { it.id }.toSet()), total), activity.id)
         }
-        // le tome 3 n'a pas encore d'examen final : on contrôle le dernier défi des tomes 1 et 2
-        assertEquals(io.github.leroyjg.arabe.content.ActivityType.EXAM, graded.last { !it.id.startsWith("medine-t3.") }.file.type, "l'examen final est le dernier")
+        assertEquals(io.github.leroyjg.arabe.content.ActivityType.EXAM, graded.last().file.type, "l'examen final est le dernier")
     }
 
     @Test

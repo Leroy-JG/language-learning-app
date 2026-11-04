@@ -1,0 +1,216 @@
+{
+  "id": "medine-t3.q10.test",
+  "type": "test",
+  "title": "Défi 10",
+  "icon": "notebook",
+  "screens": [
+    {
+      "id": "medine-t3.q10.test#1",
+      "type": "multi",
+      "prompt": { "fr": "Quelles sont les marques du jussif ({ar|الْجَزْمُ}) du verbe au présent ?" },
+      "choices": [
+        { "ar": "السُّكُونُ" },
+        { "ar": "الْفَتْحَةُ" },
+        { "ar": "حَذْفُ النُّونِ" },
+        { "ar": "الضَّمَّةُ" },
+        { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ" }
+      ],
+      "answers": [0, 2, 4],
+      "shuffle": false,
+      "points": 7,
+      "explain": "Les marques du jussif sont le sukūn ({ar|لَمْ يَكْتُبْ}), la chute du {ar|نُونٌ} des cinq verbes ({ar|لَمْ يَكْتُبُوا}) et la chute de la lettre défectueuse ({ar|لَمْ يَدْعُ}). La fatha est la marque de l'accusatif, la damma celle du nominatif."
+    },
+    {
+      "id": "medine-t3.q10.test#2",
+      "type": "question",
+      "prompt": { "fr": "Que sont les mots qui mettent au jussif ({ar|الْجَوَازِمُ}) ?" },
+      "choices": [
+        { "ar": "أَسْمَاءٌ وَحُرُوفٌ تَنْصِبُ الْفِعْلَ الْمُضَارِعَ" },
+        { "ar": "أَسْمَاءٌ وَحُرُوفٌ تَرْفَعُ الْفِعْلَ الْمُضَارِعَ" },
+        { "ar": "أَسْمَاءٌ وَحُرُوفٌ تَجْزِمُ الْفِعْلَ الْمُضَارِعَ" }
+      ],
+      "answer": 2,
+      "shuffle": false,
+      "points": 7,
+      "explain": "{ar|الْجَوَازِمُ} sont les noms et les particules qui mettent le présent au jussif ({ar|تَجْزِمُ}). Ceux qui le mettent à l'accusatif sont {ar|النَّوَاصِبُ}."
+    },
+    {
+      "id": "medine-t3.q10.test#3",
+      "type": "multi",
+      "prompt": { "fr": "Les mots qui mettent au jussif ({ar|الْجَوَازِمُ}) sont de deux sortes. Lesquelles ?" },
+      "choices": [
+        { "ar": "مَا يَجْزِمُ فِعْلًا وَاحِدًا" },
+        { "ar": "مَا يَجْزِمُ فِعْلَيْنِ" },
+        { "ar": "مَا يَجْزِمُ ثَلَاثَةَ أَفْعَالٍ" }
+      ],
+      "answers": [0, 1],
+      "shuffle": false,
+      "points": 7,
+      "explain": "Certains mettent un seul verbe au jussif ({ar|لَمْ}), d'autres deux verbes ({ar|إِنْ} : la condition et la réponse). Aucun n'en met trois."
+    },
+    {
+      "id": "medine-t3.q10.test#4",
+      "type": "multi",
+      "prompt": { "fr": "Quels sont les quatre mots qui mettent un seul verbe au jussif ?" },
+      "choices": [
+        { "ar": "لَا النَّافِيَةُ" },
+        { "ar": "لَا النَّاهِيَةُ" },
+        { "ar": "لَمْ" },
+        { "ar": "قَدْ" },
+        { "ar": "لَمَّا" },
+        { "ar": "مَا النَّافِيَةُ" },
+        { "ar": "لَامُ الْأَمْرِ" }
+      ],
+      "answers": [1, 2, 4, 6],
+      "shuffle": false,
+      "points": 9,
+      "explain": "Les quatre mots sont {ar|لَا النَّاهِيَةُ} (l'interdiction), {ar|لَمْ}, {ar|لَمَّا} (la négation du passé) et {ar|لَامُ الْأَمْرِ} (l'ordre). {ar|لَا النَّافِيَةُ} et {ar|مَا النَّافِيَةُ} ne mettent pas le verbe au jussif ; {ar|قَدْ} non plus."
+    },
+    {
+      "id": "medine-t3.q10.test#5",
+      "type": "question",
+      "prompt": { "fr": "Qu'est-ce que la lām de l'ordre ({ar|لَامُ الْأَمْرِ}) ?" },
+      "choices": [
+        { "ar": "حَرْفٌ جَازِمٌ يَجْزِمُ الْفِعْلَ الْمُضَارِعَ لِلدَّلَالَةِ عَلَى طَلَبِ وُقُوعِ الْفِعْلِ" },
+        {
+          "ar": "حَرْفٌ جَازِمٌ يَجْزِمُ الْفِعْلَ الْمُضَارِعَ لِلدَّلَالَةِ عَلَى نَهْيِ وُقُوعِ الْفِعْلِ وَالْكَفِّ عَنْهُ"
+        }
+      ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 7,
+      "explain": "La lām de l'ordre met le présent au jussif pour demander que l'action ait lieu ({ar|لِيَكْتُبْ}, « qu'il écrive »). La seconde définition est celle de {ar|لَا النَّاهِيَةُ} (« ne… pas », l'interdiction)."
+    },
+    {
+      "id": "medine-t3.q10.test#6",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la voyelle habituelle de la lām de l'ordre ({ar|لَامُ الْأَمْرِ}) ?" },
+      "choices": [ { "ar": "مَكْسُورَةٌ" }, { "ar": "مَفْتُوحَةٌ" }, { "ar": "مَضْمُومَةٌ" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "La lām de l'ordre est d'habitude avec une kasra : {ar|لِيَكْتُبْ}, {ar|لِنَجْلِسْ}."
+    },
+    {
+      "id": "medine-t3.q10.test#7",
+      "type": "multi",
+      "prompt": { "fr": "La lām de l'ordre prend un sukūn quand elle est précédée de…" },
+      "choices": [ { "ar": "الْوَاوِ" }, { "ar": "قَدْ" }, { "ar": "الْفَاءِ" }, { "ar": "لَكِنْ" }, { "ar": "ثُمَّ" } ],
+      "answers": [0, 2, 4],
+      "shuffle": false,
+      "points": 7,
+      "explain": "Après {ar|وَ}, {ar|فَ} et {ar|ثُمَّ}, la lām a un sukūn : {ar|وَلْيَكْتُبْ}, {ar|فَلْيَكْتُبْ}, {ar|ثُمَّ لْيَكْتُبْ}."
+    },
+    {
+      "id": "medine-t3.q10.test#8",
+      "type": "question",
+      "prompt": { "fr": "Qu'est-ce que l'adverbe de temps et de lieu ({ar|ظَرْفُ الزَّمَانِ وَالْمَكَانِ}) ?" },
+      "choices": [
+        { "ar": "اسْمٌ مَنْصُوبٌ وَقَعَ عَلَيْهِ الْفِعْلُ" },
+        { "ar": "اسْمٌ مَنْصُوبٌ وَقَعَ الْفِعْلُ فِيهِ" },
+        { "ar": "اسْمٌ مَنْصُوبٌ وَقَعَ الْفِعْلُ مَعَهُ" }
+      ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 8,
+      "explain": "L'adverbe de temps et de lieu est le nom à l'accusatif dans lequel (quand, où) l'action a lieu. Le premier choix décrit le complément d'objet ; le troisième, le complément d'accompagnement ({ar|الْمَفْعُولُ مَعَهُ})."
+    },
+    {
+      "id": "medine-t3.q10.test#9",
+      "type": "multi",
+      "prompt": { "fr": "Parmi les adverbes de temps, lesquels se mettent à l'accusatif ?" },
+      "choices": [ { "ar": "الْمُبْهَمُ" }, { "ar": "الْمُخْتَصُّ" } ],
+      "answers": [0, 1],
+      "shuffle": false,
+      "points": 7,
+      "explain": "Un adverbe de temps se met à l'accusatif qu'il soit vague ({ar|يَوْمًا}) ou précis ({ar|يَوْمَ الْجُمُعَةِ})."
+    },
+    {
+      "id": "medine-t3.q10.test#10",
+      "type": "question",
+      "prompt": { "fr": "Parmi les adverbes de lieu, lequel se met à l'accusatif ?" },
+      "choices": [ { "ar": "الْمُبْهَمُ" }, { "ar": "الْمُخْتَصُّ" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 7,
+      "explain": "Seul l'adverbe de lieu vague se met à l'accusatif ({ar|أَمَامَ}, {ar|فَوْقَ}). Un lieu précis demande une préposition : {ar|فِي الْمَسْجِدِ}."
+    },
+    {
+      "id": "medine-t3.q10.test#11",
+      "type": "question",
+      "prompt": { "fr": "Comment appelle-t-on aussi l'adverbe de temps et de lieu ?" },
+      "choices": [ { "ar": "الْمَفْعُولُ مَعَهُ" }, { "ar": "الْمَفْعُولُ بِهِ" }, { "ar": "الْمَفْعُولُ فِيهِ" } ],
+      "answer": 2,
+      "shuffle": false,
+      "points": 7,
+      "explain": "On l'appelle {ar|الْمَفْعُولُ فِيهِ} : « celui dans lequel l'action a lieu ». {ar|الْمَفْعُولُ بِهِ} est le complément d'objet."
+    },
+    {
+      "id": "medine-t3.q10.test#12",
+      "type": "question",
+      "prompt": { "fr": "Quelle est l'analyse de {ar|صَبَاحًا} dans {ar|جَاءَ زَيْدٌ صَبَاحًا} ?" },
+      "choices": [ { "ar": "مَفْعُولٌ بِهِ" }, { "ar": "ظَرْفُ زَمَانٍ" }, { "ar": "حَالٌ" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 7,
+      "explain": "{ar|صَبَاحًا} dit quand Zayd est venu : c'est un adverbe de temps ({ar|ظَرْفُ زَمَانٍ}), à l'accusatif."
+    },
+    {
+      "id": "medine-t3.q10.test#13",
+      "type": "question",
+      "prompt": { "fr": "Quelle est l'analyse de {ar|تَكْتُبُوا} dans {ar|لَا تَكْتُبُوا عَلَى السَّبُّورَةِ} ?" },
+      "choices": [
+        {
+          "ar": "فِعْلٌ مُضَارِعٌ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ حَذْفُ النُّونِ لِأَنَّهُ مِنَ الْأَفْعَالِ الْخَمْسَةِ"
+        },
+        {
+          "ar": "فِعْلٌ مُضَارِعٌ مَجْزُومٌ وَعَلَامَةُ جَزْمِهِ حَذْفُ النُّونِ لِأَنَّهُ مِنَ الْأَفْعَالِ الْخَمْسَةِ"
+        }
+      ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 7,
+      "explain": "{ar|لَا} est ici la particule d'interdiction ({ar|لَا النَّاهِيَةُ}) : elle met le verbe au jussif. Pour les cinq verbes, la marque du jussif est la chute du {ar|نُونٌ} ({ar|تَكْتُبُونَ} → {ar|تَكْتُبُوا})."
+    },
+    {
+      "id": "medine-t3.q10.test#14",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|سِرَاجٌ} ?" },
+      "choices": [ { "fr": "Une ascension" }, { "fr": "Une lampe (une lanterne)" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 2,
+      "explain": "{ar|سِرَاجٌ} : une lampe, une lanterne."
+    },
+    {
+      "id": "medine-t3.q10.test#15",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|بِسَاطٌ} ?" },
+      "choices": [ { "fr": "La terre" }, { "fr": "Un tapis" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 2,
+      "explain": "{ar|بِسَاطٌ} : un tapis."
+    },
+    {
+      "id": "medine-t3.q10.test#16",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|نَالَ} ?" },
+      "choices": [ { "fr": "Vendre" }, { "fr": "Acquérir (obtenir)" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 2,
+      "explain": "{ar|نَالَ} : il a obtenu, il a acquis."
+    },
+    {
+      "id": "medine-t3.q10.test#17",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|صَارَ} ?" },
+      "choices": [ { "fr": "Être" }, { "fr": "Devenir" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 2,
+      "explain": "{ar|صَارَ} : il est devenu. Être se dit {ar|كَانَ}."
+    }
+  ]
+}
