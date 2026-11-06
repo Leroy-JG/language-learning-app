@@ -3,6 +3,7 @@
 Usage (depuis la racine du dépôt) :
     python3 tools/consignes_arabes.py l04 l05 l06 l07            # affiche seulement (rien n'est écrit)
     python3 tools/consignes_arabes.py l04 l05 l06 l07 --ecrire   # écrit `instructionAr` dans les fichiers
+    ... --ecrire --remplacer   # recalcule aussi les `instructionAr` déjà écrites si la table a changé
 
 Principe (voir docs/plan-immersion-arabe-t3.md) : correspondance EXACTE entre une consigne française connue et sa
 consigne arabe, écrite une fois pour toutes dans CONSIGNES ci-dessous et relue par des relecteurs indépendants.
@@ -63,7 +64,8 @@ CONSIGNES = {
 
 # « Écris le nom d'outil de ce verbe, sur le modèle {ar|مِفْعَلَةٌ}. » : le modèle est repris tel quel.
 MODELE = re.compile(r"^Écris le nom d'outil de ce verbe, sur le modèle \{ar\|([^}]+)\}\.$")
-MODELES_OUTIL = {"مِفْعَلٌ", "مِفْعَالٌ", "مِفْعَلَةٌ"}
+# Le modèle cité, au génitif : il complète وَزْنِ (« sur le modèle de … »).
+MODELES_OUTIL = {"مِفْعَلٌ": "مِفْعَلٍ", "مِفْعَالٌ": "مِفْعَالٍ", "مِفْعَلَةٌ": "مِفْعَلَةٍ"}
 
 
 def arabe_pour(francais: str):
@@ -73,11 +75,11 @@ def arabe_pour(francais: str):
         return CONSIGNES[clef]
     m = MODELE.match(clef)
     if m and m.group(1) in MODELES_OUTIL:
-        return f"اُكْتُبِ {NOM_OUTIL} مِنْ هٰذَا الْفِعْلِ، وَزْنُهُ {m.group(1)}."
+        return f"اُكْتُبِ {NOM_OUTIL} مِنْ هٰذَا الْفِعْلِ عَلَى وَزْنِ {MODELES_OUTIL[m.group(1)]}."
     return None
 
 
-def traiter(chapitre: str, ecrire: bool):
+def traiter(chapitre: str, ecrire: bool, remplacer: bool = False):
     faits, restes = 0, {}
     for chemin in sorted((RACINE / chapitre).glob("*.json")):
         if chemin.name in ("chapter.json", "items.json"):
@@ -87,19 +89,27 @@ def traiter(chapitre: str, ecrire: bool):
         change = False
         for ecran in donnees.get("screens", []):
             fr = ecran.get("instruction")
-            if not fr or "instructionAr" in ecran:
+            if not fr:
+                continue
+            deja = "instructionAr" in ecran
+            if deja and not remplacer:
                 continue
             ar = arabe_pour(fr)
             if ar is None:
                 restes[fr] = restes.get(fr, 0) + 1
                 continue
-            neuf = {}
-            for k, v in ecran.items():
-                neuf[k] = v
-                if k == "instruction":
-                    neuf["instructionAr"] = ar
-            ecran.clear()
-            ecran.update(neuf)
+            if deja:
+                if ecran["instructionAr"] == ar:
+                    continue
+                ecran["instructionAr"] = ar
+            else:
+                neuf = {}
+                for k, v in ecran.items():
+                    neuf[k] = v
+                    if k == "instruction":
+                        neuf["instructionAr"] = ar
+                ecran.clear()
+                ecran.update(neuf)
             faits += 1
             change = True
         if change and ecrire:
@@ -109,11 +119,12 @@ def traiter(chapitre: str, ecrire: bool):
 
 def main():
     ecrire = "--ecrire" in sys.argv
+    remplacer = "--remplacer" in sys.argv
     chapitres = [a for a in sys.argv[1:] if not a.startswith("--")]
     if not chapitres:
         sys.exit(__doc__)
     for chapitre in chapitres:
-        faits, restes = traiter(chapitre, ecrire)
+        faits, restes = traiter(chapitre, ecrire, remplacer)
         verbe = "écrites" if ecrire else "à écrire"
         print(f"{chapitre} : {faits} consignes arabes {verbe} ; {sum(restes.values())} restent en français")
         for fr, n in sorted(restes.items(), key=lambda x: -x[1])[:60]:
