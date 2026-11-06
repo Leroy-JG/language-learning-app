@@ -54,8 +54,12 @@ jobs:
       - name: Préparer l'APK
         run: cp app/build/outputs/apk/release/app-release.apk loura.apk
 
+      # Les dépôts d'artefacts sont des copies de confort : le lien de téléchargement est la release ci-dessous.
+      # Si le quota de stockage des Actions est plein ("Artifact storage quota has been hit"), ils ne doivent
+      # pas empêcher la publication de la version.
       # Schéma de la base de progression (versionné ensuite dans app/schemas pour tester les migrations).
       - uses: actions/upload-artifact@v4
+        continue-on-error: true
         with:
           name: schemas-0.1.${{ github.run_number }}
           path: app/schemas
@@ -63,6 +67,7 @@ jobs:
           retention-days: 30
 
       - uses: actions/upload-artifact@v4
+        continue-on-error: true
         with:
           name: loura-0.1.${{ github.run_number }}
           path: loura.apk
