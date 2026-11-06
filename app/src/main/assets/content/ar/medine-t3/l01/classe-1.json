@@ -22,9 +22,18 @@
             ["{ar|أَكْمِلِ الْجُمْلَةَ.}", "Complète la phrase."],
             ["{ar|رَتِّبِ الْكَلِمَاتِ.}", "Remets les mots dans l'ordre."],
             ["{ar|اُكْتُبْ بِالْعَرَبِيَّةِ.}", "Écris en arabe."],
-            ["{ar|صَحِيحٌ أَمْ خَطَأٌ؟}", "Vrai ou faux ?"],
-            ["{ar|صِلْ بَيْنَ الْأَزْوَاجِ.}", "Associe les paires."]
+            ["{ar|أَصَحِيحٌ أَمْ خَطَأٌ؟}", "Vrai ou faux ?"],
+            ["{ar|صِلْ كُلَّ بِطَاقَةٍ بِزَوْجِهَا.}", "Associe les paires."]
           ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Devant un mot qui porte l'article, la fin sans voyelle d'un impératif prend en général une kasra : {ar|اِخْتَرْ} devient {ar|اِخْتَرِ الْجَوَابَ}."
+        },
+        {
+          "type": "note",
+          "text": "Les verbes d'ordre de ces consignes sont au masculin singulier, comme dans les livres : on parle à un homme. À une femme ou à plusieurs personnes, la fin change ; par exemple {ar|اُكْتُبْ} devient {ar|اُكْتُبِي} (à une femme) ou {ar|اُكْتُبُوا} (à plusieurs)."
         },
         {
           "type": "note",
@@ -50,7 +59,8 @@
       "id": "medine-t3.l01.classe-1#9",
       "type": "match",
       "mode": "ar-fr",
-      "items": ["w:uktub", "w:ajib-2", "w:akmil", "w:rattib", "w:sil"]
+      "items": ["w:uktub", "w:ajib-2", "w:akmil", "w:rattib", "w:sil"],
+      "instruction": "Associe chaque verbe à son sens."
     },
     {
       "id": "medine-t3.l01.classe-1#10",
@@ -63,11 +73,11 @@
     {
       "id": "medine-t3.l01.classe-1#11",
       "type": "fill_gap",
-      "sentence": "{0} الْجُمْلَةَ.",
-      "fr": "Complète la phrase.",
-      "gaps": [ { "answers": ["أَكْمِلِ"] } ],
-      "options": ["أَكْمِلِ", "اُكْتُبِ", "رَتِّبِ"],
-      "explain": "« Complète la phrase » se dit {ar|أَكْمِلِ الْجُمْلَةَ}. Les deux autres verbes ({ar|اُكْتُبِ} « écris », {ar|رَتِّبِ} « mets en ordre ») ne veulent pas dire « complète »."
+      "sentence": "{0} الْكَلِمَاتِ.",
+      "fr": "Mets les mots en ordre.",
+      "gaps": [ { "answers": ["رَتِّبِ"] } ],
+      "options": ["رَتِّبِ", "أَكْمِلِ", "اُكْتُبِ"],
+      "explain": "« Mets les mots en ordre » se dit {ar|رَتِّبِ الْكَلِمَاتِ}. Les deux autres verbes ({ar|أَكْمِلِ} « complète », {ar|اُكْتُبِ} « écris ») ne veulent pas dire « mets en ordre »."
     },
     {
       "id": "medine-t3.l01.classe-1#12",
@@ -77,6 +87,6 @@
       "punctuation": ".",
       "explain": "{ar|اِخْتَرِ الْجَوَابَ الصَّحِيحَ} : « choisis la bonne réponse »."
     },
-    { "id": "medine-t3.l01.classe-1#13", "type": "typing", "ask": "fr", "item": "w:uktub" }
+    { "id": "medine-t3.l01.classe-1#13", "type": "typing", "ask": "fr", "item": "w:akmil" }
   ]
 }
