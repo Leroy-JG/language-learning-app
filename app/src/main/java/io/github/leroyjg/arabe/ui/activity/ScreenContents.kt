@@ -70,6 +70,7 @@ import io.github.leroyjg.arabe.content.DialogueScreen
 import io.github.leroyjg.arabe.content.ExampleBlock
 import io.github.leroyjg.arabe.content.Exercise
 import io.github.leroyjg.arabe.content.GalleryBlock
+import io.github.leroyjg.arabe.content.ResumeBlock
 import io.github.leroyjg.arabe.content.Item
 import io.github.leroyjg.arabe.content.MatchMode
 import io.github.leroyjg.arabe.content.McqMode
@@ -206,6 +207,33 @@ fun TipContent(screen: TipScreen, playback: Playback) {
             is CompareBlock -> CompareView(block, playback)
             is BreakdownBlock -> BreakdownView(block, playback)
             is GalleryBlock -> GalleryView(block, playback)
+            is ResumeBlock -> ResumeView(block, playback)
+        }
+    }
+}
+
+/** Résumé arabe de fin d'astuce : la règle en une phrase, la traduction sur un appui (« FR »). */
+@Composable
+private fun ResumeView(block: ResumeBlock, playback: Playback) {
+    val scheme = MaterialTheme.colorScheme
+    var showFrench by remember { mutableStateOf(false) }
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = scheme.primaryContainer),
+    ) {
+        Column(
+            Modifier.padding(14.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            ArabicText(stringResource(R.string.resume_title_ar), size = 20.sp, color = scheme.primary, keepHarakat = true)
+            SpokenArabic(block.ar, onPlay = { playback.play(Sound.OfText(block.ar)) }, size = 28)
+            if (showFrench) {
+                RichText(block.fr, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center, keepHarakat = true)
+            } else {
+                TextButton(onClick = { showFrench = true }) { Text(stringResource(R.string.instruction_help_fr)) }
+            }
         }
     }
 }

@@ -430,6 +430,14 @@ data class Part(val ar: String, val fr: String)
 @SerialName("breakdown")
 data class BreakdownBlock(val ar: String, val fr: String, val parts: List<Part>) : Block
 
+/**
+ * Résumé arabe de fin d'astuce (immersion, palier 3 et plus) : la règle en une phrase simple, en arabe,
+ * avec sa traduction française sur un appui (bouton « FR »). Il n'emploie que des termes déjà enseignés.
+ */
+@Serializable
+@SerialName("resume")
+data class ResumeBlock(val ar: String, val fr: String) : Block
+
 /** Galerie d'éléments déjà présentés (icône, arabe, traduction), à écouter : rappel visuel. */
 @Serializable
 @SerialName("gallery")

@@ -335,6 +335,11 @@ class Validator(
                         ar("$bw.ar", b.ar)
                         fr("$bw.fr", b.fr, vocalized = false)
                     }
+                    is ResumeBlock -> {
+                        if ('{' in b.ar || '}' in b.ar) err(bw, "résumé arabe : arabe seul, sans balise")
+                        ar("$bw.ar", b.ar)
+                        fr("$bw.fr", b.fr, vocalized = false)
+                    }
                     is TableBlock -> {
                         if (b.header.isEmpty() || b.rows.isEmpty()) err(bw, "tableau vide")
                         b.header.forEach { fr("$bw.header", it, vocalized = false) }
