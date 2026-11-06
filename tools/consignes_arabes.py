@@ -60,6 +60,28 @@ CONSIGNES = {
     "Écris le présent passif de ce verbe.": f"اُكْتُبِ الْمُضَارِعَ {PASSIF_ACC} مِنْ هٰذَا الْفِعْلِ.",
     "Écris le passé passif de ce verbe.": f"اُكْتُبِ الْمَاضِيَ {PASSIF_ACC} مِنْ هٰذَا الْفِعْلِ.",
     "Écris le nom de lieu ou de temps de ce verbe.": "اُكْتُبِ اسْمَ الْمَكَانِ أَوِ الزَّمَانِ مِنْ هٰذَا الْفِعْلِ.",
+    # ---- palier 3 (chapitres 8 à 12) : seuls les termes enseignés (voir docs/sources-immersion-t3.md)
+    "Touche l'adverbe de temps.": "عَيِّنْ ظَرْفَ الزَّمَانِ.",
+    "Touche l'adverbe de lieu.": "عَيِّنْ ظَرْفَ الْمَكَانِ.",
+    "Touche l'adverbe de temps invariable.": "عَيِّنْ ظَرْفَ الزَّمَانِ الْمَبْنِيَّ.",
+    "Touche l'adverbe de lieu invariable.": "عَيِّنْ ظَرْفَ الْمَكَانِ الْمَبْنِيَّ.",
+    "Touche les deux adverbes de temps.": "عَيِّنْ ظَرْفَيِ الزَّمَانِ.",
+    "Touche le nom indéfini.": "عَيِّنِ النَّكِرَةَ.",
+    "Touche les noms définis.": "عَيِّنِ الْمَعَارِفَ.",
+    "Touche le relatif.": "عَيِّنِ الِاسْمَ الْمَوْصُولَ.",
+    "Touche le premier terme de l'annexion.": "عَيِّنِ الْمُضَافَ.",
+    "Touche le second terme de l'annexion.": "عَيِّنِ الْمُضَافَ إِلَيْهِ.",
+    "Touche le lien.": "عَيِّنِ الرَّابِطَ.",
+    "Touche le verbe au présent.": "عَيِّنِ الْفِعْلَ الْمُضَارِعَ.",
+    "Écris le pluriel de ce nom.": "اُكْتُبْ جَمْعَ هٰذَا الِاسْمِ.",
+    "Écris le passé de ce verbe.": "اُكْتُبِ الْمَاضِيَ مِنْ هٰذَا الْفِعْلِ.",
+    # ---- classements (sort) : la question posée, avec les termes enseignés
+    "Passé ou présent ?": "مَاضٍ أَمْ مُضَارِعٌ؟",
+    "Passé, présent ou impératif ?": "مَاضٍ أَمْ مُضَارِعٌ أَمْ أَمْرٌ؟",
+    "Masculin ou féminin ?": "مُذَكَّرٌ أَمْ مُؤَنَّثٌ؟",
+    "Phrase nominale ou phrase verbale ?": "جُمْلَةٌ اسْمِيَّةٌ أَمْ جُمْلَةٌ فِعْلِيَّةٌ؟",
+    "Cet adverbe dit-il le temps ou le lieu ?": "هَلْ هٰذَا الظَّرْفُ ظَرْفُ زَمَانٍ أَمْ ظَرْفُ مَكَانٍ؟",
+    "Quelle sorte de prédicat est-ce ?": "مَا نَوْعُ الْخَبَرِ؟",
 }
 
 # « Écris le nom d'outil de ce verbe, sur le modèle {ar|مِفْعَلَةٌ}. » : le modèle est repris tel quel.
