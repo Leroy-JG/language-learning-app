@@ -234,15 +234,20 @@ logique ») :
     `تَعَالَمَ` ; `Nqtqtion` pour `سِبَاحَةٌ`). Adapter la traduction au sens exact, comme au tome 2
     (piège n° 5).
 
-## 8. Questions ouvertes pour l'utilisateur
+## 8. Questions ouvertes pour l'utilisateur (réponses reçues)
 
-1. Le PDF reçu semble être le tome complet (cours 1 à 17 et révisions 1 à 4). Les **textes du livre** et
-   les **exercices** de chaque cours existent-ils en images, comme aux tomes précédents ?
-2. Le cours 1 (ouverture sur le variable et l'invariable, puis le verbe transitif) est-il **un** chapitre
-   ou deux ?
-3. Les **défis** (quiz du professeur) et le **grand défi final** existent-ils pour le tome 4 ?
-4. Les **révisions 1 à 4** sont-elles à publier en fin de tome (comme `r01` à `r04` du tome 2) ?
+1. **Textes du livre et exercices** : oui, ils existent en images dans les PDF de chaque cours, comme aux
+   tomes précédents. L'utilisateur enverra **le contenu de chaque cours au moment de le travailler** :
+   c'est lui qui dit ce qu'on traite, cours par cours.
+2. **Le cours 1 est un seul chapitre** (ouverture sur le variable et l'invariable, puis le verbe
+   transitif et intransitif).
+3. **Défis et grand défi** : il y en aura, mais **on ne s'en occupe pas pour l'instant** (même méthode
+   qu'aux tomes 2 et 3 : `qNN` après les cours demandés, `exam` en dernier, le moment venu).
+4. **Révisions 1 à 4** : probablement à publier, mais la question n'est pas urgente : l'utilisateur
+   donnera le contenu quand ce sera leur tour.
 
 ## 9. Avancement
 
-Rien n'est encore créé dans l'app pour le tome 4.
+Rien n'est encore créé dans l'app pour le tome 4 (ni niveau `medine-t4`, ni chapitre, ni entrée dans
+le menu des tomes). Prochaine étape, quand l'utilisateur la demande : créer le niveau et son entrée
+dans le menu défilant (voir §6), puis écrire le cours 1 à partir de ses PDF.
