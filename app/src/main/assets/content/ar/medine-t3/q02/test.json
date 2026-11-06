@@ -1,0 +1,234 @@
+{
+  "id": "medine-t3.q02.test",
+  "type": "test",
+  "title": "Défi 2",
+  "icon": "notebook",
+  "screens": [
+    {
+      "id": "medine-t3.q02.test#1",
+      "type": "question",
+      "prompt": { "fr": "Le verbe dépouillé ({ar|الْفِعْلُ الْمُجَرَّدُ}) est…" },
+      "choices": [
+        { "ar": "الَّذِي فِيهِ حَرْفٌ زَائِدٌ أَوْ أَكْثَرُ مِنْ حَرْفٍ" },
+        { "ar": "الَّذِي لَيْسَ فِيهِ حَرْفٌ زَائِدٌ" }
+      ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 7,
+      "explain": "Le verbe dépouillé n'a aucune lettre ajoutée : il ne garde que les lettres de sa racine ({ar|كَتَبَ}). Le verbe augmenté a une lettre ajoutée ou plus ({ar|كَاتَبَ})."
+    },
+    {
+      "id": "medine-t3.q02.test#2",
+      "type": "question",
+      "prompt": { "fr": "Le verbe augmenté ({ar|الْفِعْلُ الْمَزِيدُ}) est…" },
+      "choices": [
+        { "ar": "الَّذِي فِيهِ حَرْفٌ زَائِدٌ أَوْ أَكْثَرُ مِنْ حَرْفٍ" },
+        { "ar": "الَّذِي لَيْسَ فِيهِ حَرْفٌ زَائِدٌ" }
+      ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 7,
+      "explain": "Le verbe augmenté a une lettre ajoutée ou plus ({ar|كَاتَبَ}, {ar|اِسْتَغْفَرَ}). Le verbe sans lettre ajoutée est dépouillé ({ar|مُجَرَّدٌ})."
+    },
+    {
+      "id": "medine-t3.q02.test#3",
+      "type": "multi",
+      "prompt": { "fr": "Le verbe dépouillé ({ar|الْفِعْلُ الْمُجَرَّدُ}) a deux sortes. Lesquelles ?" },
+      "choices": [ { "ar": "الثُّنَائِيُّ" }, { "ar": "الثُّلَاثِيُّ" }, { "ar": "الرُّبَاعِيُّ" }, { "ar": "الْخُمَاسِيُّ" } ],
+      "answers": [1, 2],
+      "shuffle": false,
+      "points": 7,
+      "explain": "Un verbe a une racine de trois lettres ({ar|ثُلَاثِيٌّ} : {ar|كَتَبَ}) ou de quatre lettres ({ar|رُبَاعِيٌّ} : {ar|دَحْرَجَ})."
+    },
+    {
+      "id": "medine-t3.q02.test#4",
+      "type": "multi",
+      "prompt": { "fr": "Quels sont les modèles ({ar|أَوْزَانٌ}) du verbe de trois lettres au passé ?" },
+      "choices": [
+        { "ar": "فَعَلَ" },
+        { "ar": "فِعِلَ" },
+        { "ar": "فَعِلَ" },
+        { "ar": "عَفِلَ" },
+        { "ar": "لَفَعَ" },
+        { "ar": "فَعُلَ" }
+      ],
+      "answers": [0, 2, 5],
+      "shuffle": false,
+      "points": 7,
+      "explain": "Le verbe de trois lettres a trois modèles au passé, selon la voyelle de la deuxième lettre : {ar|فَعَلَ} ({ar|كَتَبَ}), {ar|فَعِلَ} ({ar|شَرِبَ}) et {ar|فَعُلَ} ({ar|كَرُمَ}). Les autres choix ne sont pas des modèles."
+    },
+    {
+      "id": "medine-t3.q02.test#5",
+      "type": "question",
+      "prompt": { "fr": "Quel est, le plus souvent, le modèle du présent d'un verbe de forme {ar|فَعِلَ} au passé ?" },
+      "choices": [ { "ar": "يَفْعِلُ" }, { "ar": "يَفْعَلُ" }, { "ar": "يَفْعُلُ" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 7,
+      "explain": "Le plus souvent, {ar|فَعِلَ} donne {ar|يَفْعَلُ} : {ar|شَرِبَ يَشْرَبُ}, {ar|عَلِمَ يَعْلَمُ}. Quelques verbes font exception, comme {ar|وَرِثَ يَرِثُ}."
+    },
+    {
+      "id": "medine-t3.q02.test#6",
+      "type": "question",
+      "prompt": { "fr": "Quel est le modèle du présent d'un verbe de forme {ar|فَعُلَ} au passé ?" },
+      "choices": [ { "ar": "يَفْعِلُ" }, { "ar": "يَفْعَلُ" }, { "ar": "يَفْعُلُ" } ],
+      "answer": 2,
+      "shuffle": false,
+      "points": 7,
+      "explain": "{ar|فَعُلَ} donne {ar|يَفْعُلُ} : {ar|كَرُمَ يَكْرُمُ}, {ar|حَسُنَ يَحْسُنُ}. C'est la règle de ce modèle (de rares verbes ont aussi une autre forme)."
+    },
+    {
+      "id": "medine-t3.q02.test#7",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la définition de l'état ({ar|الْحَالُ}) ?" },
+      "choices": [
+        { "ar": "هُوَ الِاسْمُ الْمَنْصُوبُ الْمُبَيِّنُ لِلْهَيْئَةِ" },
+        { "ar": "الِاسْمُ الْمَنْصُوبُ الَّذِي يَقَعُ عَلَيْهِ الْفِعْلُ" }
+      ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 7,
+      "explain": "{ar|الْحَالُ} est le mot à l'accusatif qui précise l'état, la manière d'être ({ar|الْهَيْئَةُ}) de quelqu'un pendant l'action. Le mot à l'accusatif sur lequel tombe le verbe est le complément d'objet ({ar|الْمَفْعُولُ بِهِ})."
+    },
+    {
+      "id": "medine-t3.q02.test#8",
+      "type": "question",
+      "prompt": {
+        "fr": "Dans {ar|ضَرَبَ زَيْدٌ يَاسِرًا قَائِمًا} (« Zayd a frappé Yāsir, debout »), quel mot est l'état ({ar|الْحَالُ}) ?"
+      },
+      "choices": [ { "ar": "زَيْدٌ" }, { "ar": "يَاسِرًا" }, { "ar": "قَائِمًا" } ],
+      "answer": 2,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|قَائِمًا} (debout) est à l'accusatif et dit dans quel état se trouvait l'un des deux au moment du coup : c'est l'état. {ar|زَيْدٌ} est le sujet et {ar|يَاسِرًا} le complément d'objet."
+    },
+    {
+      "id": "medine-t3.q02.test#9",
+      "type": "question",
+      "prompt": {
+        "fr": "Dans {ar|جَاءَ زَيْدٌ مَسْرُورًا صَبَاحًا} (« Zayd est venu content, le matin »), quel mot est l'état ({ar|الْحَالُ}) ?"
+      },
+      "choices": [ { "ar": "زَيْدٌ" }, { "ar": "مَسْرُورًا" }, { "ar": "صَبَاحًا" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 7,
+      "explain": "{ar|مَسْرُورًا} (content) dit dans quel état Zayd est venu : c'est l'état. {ar|صَبَاحًا} (le matin) dit quand il est venu, pas dans quel état."
+    },
+    {
+      "id": "medine-t3.q02.test#10",
+      "type": "multi",
+      "prompt": { "fr": "Quelles sont les sortes de {ar|وَاو} étudiées dans le cours ?" },
+      "choices": [
+        { "ar": "وَاوُ الْعَطْفِ" },
+        { "ar": "وَاوُ التَّوْكِيدِ" },
+        { "ar": "وَاوُ الْحَالِ" },
+        { "ar": "وَاوُ الْقَسَمِ" },
+        { "ar": "وَاوُ الْبَدَلِ" }
+      ],
+      "answers": [0, 2, 3],
+      "shuffle": false,
+      "points": 5,
+      "explain": "Le cours étudie le {ar|وَاوُ الْعَطْفِ} (« et »), le {ar|وَاوُ الْحَالِ} (qui introduit un état) et le {ar|وَاوُ الْقَسَمِ} (« par… ! »). Le « wāw de l'insistance » et le « wāw du remplacement » n'en font pas partie."
+    },
+    {
+      "id": "medine-t3.q02.test#11",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|تَوَجَّهَ} ?" },
+      "choices": [ { "fr": "Se diriger vers" }, { "fr": "Regarder" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 4,
+      "explain": "{ar|تَوَجَّهَ} : il s'est dirigé vers."
+    },
+    {
+      "id": "medine-t3.q02.test#12",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|حَمَلَ} ?" },
+      "choices": [ { "fr": "Poser" }, { "fr": "Porter" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 4,
+      "explain": "{ar|حَمَلَ} : il a porté. Poser se dit {ar|وَضَعَ}."
+    },
+    {
+      "id": "medine-t3.q02.test#13",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|قَبِلَ} ?" },
+      "choices": [ { "fr": "Échouer" }, { "fr": "Accepter" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 4,
+      "explain": "{ar|قَبِلَ} : il a accepté. Ne le confonds pas avec {ar|قَبَّلَ} (il a embrassé)."
+    },
+    {
+      "id": "medine-t3.q02.test#14",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|وَدَاعٌ} ?" },
+      "choices": [ { "fr": "Un pèlerinage" }, { "fr": "Un adieu" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 4,
+      "explain": "{ar|وَدَاعٌ} : un adieu. Le pèlerinage se dit {ar|حَجٌّ}."
+    },
+    {
+      "id": "medine-t3.q02.test#15",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|مَطَرٌ} ?" },
+      "choices": [ { "fr": "Un nuage" }, { "fr": "De la pluie" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 3,
+      "explain": "{ar|مَطَرٌ} : de la pluie."
+    },
+    {
+      "id": "medine-t3.q02.test#16",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|أَفَادَ} ?" },
+      "choices": [ { "fr": "Être utile, profiter" }, { "fr": "Nuire" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 3,
+      "explain": "{ar|أَفَادَ} : il a été utile, il a profité."
+    },
+    {
+      "id": "medine-t3.q02.test#17",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|غُلَامٌ} ?" },
+      "choices": [ { "fr": "Un vieillard" }, { "fr": "Un jeune homme (un garçon)" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 3,
+      "explain": "{ar|غُلَامٌ} : un garçon, un jeune homme."
+    },
+    {
+      "id": "medine-t3.q02.test#18",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|طَبِيعَةٌ} ?" },
+      "choices": [ { "fr": "La nature, le caractère" }, { "fr": "Imprimer" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 3,
+      "explain": "{ar|طَبِيعَةٌ} : la nature, le caractère (d'une personne ou d'une chose)."
+    },
+    {
+      "id": "medine-t3.q02.test#19",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|أَخْبَرَ} ?" },
+      "choices": [ { "fr": "Porter" }, { "fr": "Informer" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 3,
+      "explain": "{ar|أَخْبَرَ} : il a informé."
+    },
+    {
+      "id": "medine-t3.q02.test#20",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|أَنْعَمَ} ?" },
+      "choices": [ { "fr": "Combler de bienfaits" }, { "fr": "Guérir" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 3,
+      "explain": "{ar|أَنْعَمَ} : il a comblé de bienfaits, il a fait une faveur."
+    }
+  ]
+}

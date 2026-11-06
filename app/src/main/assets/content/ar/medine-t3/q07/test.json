@@ -1,0 +1,418 @@
+{
+  "id": "medine-t3.q07.test",
+  "type": "test",
+  "title": "Défi 7",
+  "icon": "notebook",
+  "screens": [
+    {
+      "id": "medine-t3.q07.test#1",
+      "type": "multi",
+      "prompt": { "fr": "Selon le nombre de lettres de sa racine, le verbe est de deux sortes. Lesquelles ?" },
+      "choices": [ { "ar": "الثُّنَائِيُّ" }, { "ar": "الثُّلَاثِيُّ" }, { "ar": "الرُّبَاعِيُّ" } ],
+      "answers": [1, 2],
+      "shuffle": false,
+      "points": 1,
+      "explain": "Un verbe a une racine de trois lettres ({ar|ثُلَاثِيٌّ} : {ar|كَتَبَ}) ou de quatre lettres ({ar|رُبَاعِيٌّ} : {ar|دَحْرَجَ}). Un verbe n'a pas de racine de deux lettres."
+    },
+    {
+      "id": "medine-t3.q07.test#2",
+      "type": "question",
+      "prompt": { "fr": "Quel est le verbe augmenté ({ar|الْفِعْلُ الْمَزِيدُ فِيهِ}) ?" },
+      "choices": [
+        { "ar": "الْفِعْلُ الَّذِي لَيْسَ فِيهِ حُرُوفٌ زَائِدَةٌ" },
+        { "ar": "الْفِعْلُ الَّذِي فِيهِ حَرْفٌ زَائِدٌ أَوْ حَرْفَانِ أَوْ ثَلَاثَةُ أَحْرُفٍ" }
+      ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 1,
+      "explain": "Le verbe augmenté porte une, deux ou trois lettres ajoutées à sa racine ({ar|كَاتَبَ}, {ar|اِنْكَسَرَ}, {ar|اِسْتَغْفَرَ}). Le verbe sans lettre ajoutée est dépouillé."
+    },
+    {
+      "id": "medine-t3.q07.test#3",
+      "type": "question",
+      "prompt": { "fr": "Quel est le présent du modèle {ar|تَفَعَّلَ} ?" },
+      "choices": [
+        { "ar": "يَفْتَعِلُ" },
+        { "ar": "يِفْتَعَلُ" },
+        { "ar": "يَنْفَعِلُ" },
+        { "ar": "يِفْتِعِلُ" },
+        { "ar": "يَتَفَعَّلُ" },
+        { "ar": "يَتَفِعِّعِلُ" }
+      ],
+      "answer": 4,
+      "shuffle": false,
+      "points": 3,
+      "explain": "Le présent de {ar|تَفَعَّلَ} est {ar|يَتَفَعَّلُ} ; par exemple {ar|تَعَلَّمَ يَتَعَلَّمُ تَعَلُّمًا}."
+    },
+    {
+      "id": "medine-t3.q07.test#4",
+      "type": "question",
+      "prompt": { "fr": "Quel est le présent du modèle {ar|اِفْعَلَلَّ} ?" },
+      "choices": [
+        { "ar": "يَفْتَعِلُ" },
+        { "ar": "يِفْتَعَلُ" },
+        { "ar": "يَفْعَلِلُّ" },
+        { "ar": "يِفْتِعِلُ" },
+        { "ar": "يَتَفَعَّلُ" },
+        { "ar": "يَتَفِعِّعِلُ" }
+      ],
+      "answer": 2,
+      "shuffle": false,
+      "points": 3,
+      "explain": "Le présent de {ar|اِفْعَلَلَّ} est {ar|يَفْعَلِلُّ} ; par exemple {ar|اِقْشَعَرَّ يَقْشَعِرُّ اِقْشِعْرَارًا}."
+    },
+    {
+      "id": "medine-t3.q07.test#5",
+      "type": "question",
+      "prompt": { "fr": "Quel est le présent du modèle {ar|اِفْعَنْلَلَ} ?" },
+      "choices": [
+        { "ar": "يَفْتَعِلُ" },
+        { "ar": "يِفْتَعَلُ" },
+        { "ar": "يَفْعَلِلُّ" },
+        { "ar": "يَفْعَنْلِلُ" },
+        { "ar": "يَتَفَعَّلُ" },
+        { "ar": "يَتَفِعِّعِلُ" }
+      ],
+      "answer": 3,
+      "shuffle": false,
+      "points": 3,
+      "explain": "Le présent de {ar|اِفْعَنْلَلَ} est {ar|يَفْعَنْلِلُ} ; par exemple {ar|اِحْرَنْجَمَ يَحْرَنْجِمُ اِحْرِنْجَامًا}."
+    },
+    {
+      "id": "medine-t3.q07.test#6",
+      "type": "question",
+      "prompt": { "fr": "Quel est le présent du modèle {ar|فَاعَلَ} ?" },
+      "choices": [ { "ar": "يُفَاعِلُ" }, { "ar": "يُفَعِّلُ" }, { "ar": "يُفْعِلُ" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Le présent de {ar|فَاعَلَ} est {ar|يُفَاعِلُ} ; par exemple {ar|كَاتَبَ يُكَاتِبُ مُكَاتَبَةً}."
+    },
+    {
+      "id": "medine-t3.q07.test#7",
+      "type": "question",
+      "prompt": { "fr": "Quel est le présent du modèle {ar|تَفَاعَلَ} ?" },
+      "choices": [
+        { "ar": "يَتَفَاعَلُ" },
+        { "ar": "يَتَفَعَّلُ" },
+        { "ar": "يَفْعِلُّ" },
+        { "ar": "يَسْتَفِعْلُ" },
+        { "ar": "يَسْتَفْعِلُ" },
+        { "ar": "يَفْعَلُّ" }
+      ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 3,
+      "explain": "Le présent de {ar|تَفَاعَلَ} est {ar|يَتَفَاعَلُ} ; par exemple {ar|تَكَاتَبَ يَتَكَاتَبُ تَكَاتُبًا}."
+    },
+    {
+      "id": "medine-t3.q07.test#8",
+      "type": "question",
+      "prompt": { "fr": "Quel est le présent du modèle {ar|فَعْلَلَ} ?" },
+      "choices": [ { "ar": "يَفَعْلَلُ" }, { "ar": "يُفَعْلِلُ" }, { "ar": "يَتَفِعْلِلُ" }, { "ar": "يَتَفَعْلَلُ" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 3,
+      "explain": "Le présent de {ar|فَعْلَلَ} est {ar|يُفَعْلِلُ} ; par exemple {ar|دَحْرَجَ يُدَحْرِجُ دَحْرَجَةً}."
+    },
+    {
+      "id": "medine-t3.q07.test#9",
+      "type": "question",
+      "prompt": { "fr": "Quel est le présent du modèle {ar|تَفَعْلَلَ} ?" },
+      "choices": [ { "ar": "يَفَعْلَلُ" }, { "ar": "يُفَعْلِلُ" }, { "ar": "يَتَفِعْلِلُ" }, { "ar": "يَتَفَعْلَلُ" } ],
+      "answer": 3,
+      "shuffle": false,
+      "points": 3,
+      "explain": "Le présent de {ar|تَفَعْلَلَ} est {ar|يَتَفَعْلَلُ} ; par exemple {ar|تَدَحْرَجَ يَتَدَحْرَجُ تَدَحْرُجًا}."
+    },
+    {
+      "id": "medine-t3.q07.test#10",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom d'action du modèle {ar|فَعْلَلَ} ?" },
+      "choices": [ { "ar": "تَفَعْلَلًا" }, { "ar": "تَفَعْلُلًا" }, { "ar": "فَعْلَلَةً" }, { "ar": "فَعْلُلَةً" } ],
+      "answer": 2,
+      "shuffle": false,
+      "points": 3,
+      "explain": "Le nom d'action de {ar|فَعْلَلَ} est {ar|فَعْلَلَةً} ; par exemple {ar|دَحْرَجَ يُدَحْرِجُ دَحْرَجَةً}."
+    },
+    {
+      "id": "medine-t3.q07.test#11",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom d'action du modèle {ar|اِفْعَنْلَلَ} ?" },
+      "choices": [ { "ar": "تَفَعْلَلًا" }, { "ar": "تَفَعْلُلًا" }, { "ar": "اِفْعِنْلَالًا" }, { "ar": "فَعْلُلَةً" } ],
+      "answer": 2,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Le nom d'action de {ar|اِفْعَنْلَلَ} est {ar|اِفْعِنْلَالًا} ; par exemple {ar|اِحْرَنْجَمَ يَحْرَنْجِمُ اِحْرِنْجَامًا}."
+    },
+    {
+      "id": "medine-t3.q07.test#12",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom d'action du modèle {ar|تَفَعْلَلَ} ?" },
+      "choices": [ { "ar": "تَفَعْلَلًا" }, { "ar": "تَفَعْلُلًا" }, { "ar": "فَعْلَلَةً" }, { "ar": "فَعْلُلَةً" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 3,
+      "explain": "Le nom d'action de {ar|تَفَعْلَلَ} est {ar|تَفَعْلُلًا} ; par exemple {ar|تَدَحْرَجَ يَتَدَحْرَجُ تَدَحْرُجًا}."
+    },
+    {
+      "id": "medine-t3.q07.test#13",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom d'action du modèle {ar|اِفْعَلَلَّ} ?" },
+      "choices": [ { "ar": "تَفَعْلَلًا" }, { "ar": "اِفْعِلَّالًا" }, { "ar": "اِفْعَلَلَّا" }, { "ar": "فَعْلُلَةً" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 3,
+      "explain": "Le nom d'action de {ar|اِفْعَلَلَّ} est {ar|اِفْعِلَّالًا} ; par exemple {ar|اِقْشَعَرَّ يَقْشَعِرُّ اِقْشِعْرَارًا}."
+    },
+    {
+      "id": "medine-t3.q07.test#14",
+      "type": "multi",
+      "prompt": {
+        "fr": "Quels sont les modèles ({ar|أَوْزَانٌ}) du nom de lieu et de temps formé sur un verbe de trois lettres sans lettre ajoutée ?"
+      },
+      "choices": [
+        { "ar": "مَفْعُلٌ" },
+        { "ar": "مِفْعِلٌ" },
+        { "ar": "مَفْعِلٌ" },
+        { "ar": "مُفْعَلٌ" },
+        { "ar": "مَفْعَلٌ" }
+      ],
+      "answers": [2, 4],
+      "shuffle": false,
+      "points": 3,
+      "explain": "Pour un verbe de trois lettres sans lettre ajoutée, le nom de lieu et de temps a deux modèles : {ar|مَفْعَلٌ} (par exemple {ar|مَكْتَبٌ}) et {ar|مَفْعِلٌ} (par exemple {ar|مَجْلِسٌ}). Les autres choix ne sont pas des modèles réguliers de ce nom."
+    },
+    {
+      "id": "medine-t3.q07.test#15",
+      "type": "question",
+      "prompt": { "fr": "Quel est le présent du modèle {ar|اِسْتَفْعَلَ} ?" },
+      "choices": [
+        { "ar": "يَتَفَاعَلُ" },
+        { "ar": "يَتَفَعَّلُ" },
+        { "ar": "يَفْعِلُّ" },
+        { "ar": "يَسْتَفِعْلُ" },
+        { "ar": "يَسْتَفْعِلُ" },
+        { "ar": "يَفْعَلُّ" }
+      ],
+      "answer": 4,
+      "shuffle": false,
+      "points": 3,
+      "explain": "Le présent de {ar|اِسْتَفْعَلَ} est {ar|يَسْتَفْعِلُ} ; par exemple {ar|اِسْتَغْفَرَ يَسْتَغْفِرُ اِسْتِغْفَارًا}."
+    },
+    {
+      "id": "medine-t3.q07.test#16",
+      "type": "question",
+      "prompt": { "fr": "Quel est le présent du modèle {ar|اِفْعَلَّ} ?" },
+      "choices": [
+        { "ar": "يَتَفَاعَلُ" },
+        { "ar": "يَتَفَعَّلُ" },
+        { "ar": "يَفْعِلُّ" },
+        { "ar": "يَسْتَفِعْلُ" },
+        { "ar": "يَسْتَفْعِلُ" },
+        { "ar": "يَفْعَلُّ" }
+      ],
+      "answer": 5,
+      "shuffle": false,
+      "points": 3,
+      "explain": "Le présent de {ar|اِفْعَلَّ} est {ar|يَفْعَلُّ} ; par exemple {ar|اِحْمَرَّ يَحْمَرُّ اِحْمِرَارًا}."
+    },
+    {
+      "id": "medine-t3.q07.test#17",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom d'action du modèle {ar|اِفْعَلَّ} ?" },
+      "choices": [ { "ar": "اِسْتِفْعَالًا" }, { "ar": "تَفَعُّلًا" }, { "ar": "تَفَاعُلًا" }, { "ar": "اِفْعِلَالًا" } ],
+      "answer": 3,
+      "shuffle": false,
+      "points": 3,
+      "explain": "Le nom d'action de {ar|اِفْعَلَّ} est {ar|اِفْعِلَالًا} ; par exemple {ar|اِحْمَرَّ يَحْمَرُّ اِحْمِرَارًا}."
+    },
+    {
+      "id": "medine-t3.q07.test#18",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom d'action du modèle {ar|اِسْتَفْعَلَ} ?" },
+      "choices": [
+        { "ar": "اِسْتِفْعَالًا" },
+        { "ar": "تَفَعُّلًا" },
+        { "ar": "تَفَاعُلًا" },
+        { "ar": "إِفْعَالًا" },
+        { "ar": "اِفْعِلَالًا" }
+      ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 3,
+      "explain": "Le nom d'action de {ar|اِسْتَفْعَلَ} est {ar|اِسْتِفْعَالًا} ; par exemple {ar|اِسْتَغْفَرَ يَسْتَغْفِرُ اِسْتِغْفَارًا}."
+    },
+    {
+      "id": "medine-t3.q07.test#19",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom d'action du modèle {ar|تَفَاعَلَ} ?" },
+      "choices": [
+        { "ar": "اِسْتِفْعَالًا" },
+        { "ar": "تَفَعُّلًا" },
+        { "ar": "تَفَاعُلًا" },
+        { "ar": "إِفْعَالًا" },
+        { "ar": "اِفْعِلَالًا" }
+      ],
+      "answer": 2,
+      "shuffle": false,
+      "points": 3,
+      "explain": "Le nom d'action de {ar|تَفَاعَلَ} est {ar|تَفَاعُلًا} ; par exemple {ar|تَكَاتَبَ يَتَكَاتَبُ تَكَاتُبًا}."
+    },
+    {
+      "id": "medine-t3.q07.test#20",
+      "type": "question",
+      "prompt": { "fr": "Quel est le passif du verbe creux {ar|قَالَ} ?" },
+      "choices": [ { "ar": "قَالَ" }, { "ar": "قُوِلَ" }, { "ar": "قِيلَ" } ],
+      "answer": 2,
+      "shuffle": false,
+      "points": 3,
+      "explain": "Le passif de {ar|قَالَ} est {ar|قِيلَ} : la voyelle de la première lettre devient une kasra et le {ar|و} caché devient un {ar|ي} (« il a été dit »)."
+    },
+    {
+      "id": "medine-t3.q07.test#21",
+      "type": "question",
+      "prompt": { "fr": "Quel est le passif du verbe creux {ar|بَاعَ} ?" },
+      "choices": [ { "ar": "بِيعَ" }, { "ar": "بَاعَ" }, { "ar": "بُيِعَ" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 3,
+      "explain": "Le passif de {ar|بَاعَ} est {ar|بِيعَ} (« il a été vendu ») : kasra sur la première lettre, puis un {ar|ي} long."
+    },
+    {
+      "id": "medine-t3.q07.test#22",
+      "type": "question",
+      "prompt": { "fr": "Quel est le présent du modèle {ar|فَعَّلَ} ?" },
+      "choices": [ { "ar": "يُفَاعِلُ" }, { "ar": "يُفَعِّلُ" }, { "ar": "يُفْعِلُ" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 3,
+      "explain": "Le présent de {ar|فَعَّلَ} est {ar|يُفَعِّلُ} ; par exemple {ar|عَلَّمَ يُعَلِّمُ تَعْلِيمًا}."
+    },
+    {
+      "id": "medine-t3.q07.test#23",
+      "type": "question",
+      "prompt": { "fr": "Quel est le présent du modèle {ar|أَفْعَلَ} ?" },
+      "choices": [ { "ar": "يُفَاعِلُ" }, { "ar": "يُفَعِّلُ" }, { "ar": "يُفْعِلُ" } ],
+      "answer": 2,
+      "shuffle": false,
+      "points": 3,
+      "explain": "Le présent de {ar|أَفْعَلَ} est {ar|يُفْعِلُ} ; par exemple {ar|أَخْرَجَ يُخْرِجُ إِخْرَاجًا}."
+    },
+    {
+      "id": "medine-t3.q07.test#24",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom d'action du modèle {ar|فَاعَلَ} ?" },
+      "choices": [ { "ar": "تَفْعِيلًا" }, { "ar": "مُفَاعَلَةً" }, { "ar": "إِفْعَالًا" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 3,
+      "explain": "Le nom d'action de {ar|فَاعَلَ} est {ar|مُفَاعَلَةً} ; par exemple {ar|كَاتَبَ يُكَاتِبُ مُكَاتَبَةً}. Certains verbes de ce modèle ont aussi le nom d'action {ar|فِعَالٌ} ({ar|قِتَالٌ})."
+    },
+    {
+      "id": "medine-t3.q07.test#25",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom d'action du modèle {ar|فَعَّلَ} ?" },
+      "choices": [ { "ar": "تَفْعِيلًا" }, { "ar": "مُفَاعَلَةً" }, { "ar": "إِفْعَالًا" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 3,
+      "explain": "Le nom d'action de {ar|فَعَّلَ} est {ar|تَفْعِيلًا} ; par exemple {ar|عَلَّمَ يُعَلِّمُ تَعْلِيمًا}."
+    },
+    {
+      "id": "medine-t3.q07.test#26",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom d'action du modèle {ar|أَفْعَلَ} ?" },
+      "choices": [ { "ar": "تَفْعِيلًا" }, { "ar": "مُفَاعَلَةً" }, { "ar": "إِفْعَالًا" } ],
+      "answer": 2,
+      "shuffle": false,
+      "points": 3,
+      "explain": "Le nom d'action de {ar|أَفْعَلَ} est {ar|إِفْعَالًا} ; par exemple {ar|أَخْرَجَ يُخْرِجُ إِخْرَاجًا}."
+    },
+    {
+      "id": "medine-t3.q07.test#27",
+      "type": "question",
+      "prompt": { "fr": "Quel est le présent du modèle {ar|اِفْتَعَلَ} ?" },
+      "choices": [
+        { "ar": "يَفْتَعِلُ" },
+        { "ar": "يِفْتَعَلُ" },
+        { "ar": "يَنْفَعِلُ" },
+        { "ar": "يِفْتِعِلُ" },
+        { "ar": "يَتَفَعَّلُ" },
+        { "ar": "يَتَفِعِّعِلُ" }
+      ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 3,
+      "explain": "Le présent de {ar|اِفْتَعَلَ} est {ar|يَفْتَعِلُ} ; par exemple {ar|اِجْتَمَعَ يَجْتَمِعُ اِجْتِمَاعًا}."
+    },
+    {
+      "id": "medine-t3.q07.test#28",
+      "type": "question",
+      "prompt": { "fr": "Quel est le présent du modèle {ar|اِنْفَعَلَ} ?" },
+      "choices": [
+        { "ar": "يَفْتَعِلُ" },
+        { "ar": "يِفْتَعَلُ" },
+        { "ar": "يَنْفَعِلُ" },
+        { "ar": "يِفْتِعِلُ" },
+        { "ar": "يَتَفَعَّلُ" },
+        { "ar": "يَتَفِعِّعِلُ" }
+      ],
+      "answer": 2,
+      "shuffle": false,
+      "points": 3,
+      "explain": "Le présent de {ar|اِنْفَعَلَ} est {ar|يَنْفَعِلُ} ; par exemple {ar|اِنْكَسَرَ يَنْكَسِرُ اِنْكِسَارًا}."
+    },
+    {
+      "id": "medine-t3.q07.test#29",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom d'action du modèle {ar|اِنْفَعَلَ} ?" },
+      "choices": [
+        { "ar": "اِنْفَعِيلَا" },
+        { "ar": "اِنْفِعَالًا" },
+        { "ar": "اِفَعَلًا" },
+        { "ar": "اِفْتِعَالًا" },
+        { "ar": "تَفَعَّلَا" },
+        { "ar": "تَفَعُّلًا" }
+      ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 3,
+      "explain": "Le nom d'action de {ar|اِنْفَعَلَ} est {ar|اِنْفِعَالًا} ; par exemple {ar|اِنْكَسَرَ يَنْكَسِرُ اِنْكِسَارًا}."
+    },
+    {
+      "id": "medine-t3.q07.test#30",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom d'action du modèle {ar|اِفْتَعَلَ} ?" },
+      "choices": [
+        { "ar": "اِنْفَعِيلَا" },
+        { "ar": "اِنْفِعَالًا" },
+        { "ar": "اِفَعَلًا" },
+        { "ar": "اِفْتِعَالًا" },
+        { "ar": "تَفَعَّلَا" },
+        { "ar": "تَفَعُّلًا" }
+      ],
+      "answer": 3,
+      "shuffle": false,
+      "points": 3,
+      "explain": "Le nom d'action de {ar|اِفْتَعَلَ} est {ar|اِفْتِعَالًا} ; par exemple {ar|اِجْتَمَعَ يَجْتَمِعُ اِجْتِمَاعًا}."
+    },
+    {
+      "id": "medine-t3.q07.test#31",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom d'action du modèle {ar|تَفَعَّلَ} ?" },
+      "choices": [
+        { "ar": "اِنْفَعِيلَا" },
+        { "ar": "اِنْفِعَالًا" },
+        { "ar": "اِفَعَلًا" },
+        { "ar": "اِفْتِعَالًا" },
+        { "ar": "تَفَعَّلَا" },
+        { "ar": "تَفَعُّلًا" }
+      ],
+      "answer": 5,
+      "shuffle": false,
+      "points": 10,
+      "explain": "Le nom d'action de {ar|تَفَعَّلَ} est {ar|تَفَعُّلًا} ; par exemple {ar|تَعَلَّمَ يَتَعَلَّمُ تَعَلُّمًا}."
+    }
+  ]
+}
