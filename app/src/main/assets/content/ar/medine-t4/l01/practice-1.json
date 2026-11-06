@@ -1,0 +1,127 @@
+{
+  "id": "medine-t4.l01.practice-1",
+  "type": "grammar",
+  "title": "Les questions sur le texte",
+  "icon": "books",
+  "screens": [
+    {
+      "id": "medine-t4.l01.practice-1#1",
+      "type": "tip",
+      "title": "Exercice 1 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre pose quatre questions sur le texte. Voici les questions avec leur sens :"
+        },
+        {
+          "type": "table",
+          "header": ["Question", "Sens"],
+          "rows": [
+            [
+              "{ar|لِمَاذَا أَخْرَجَ أُسَامَةُ السَّبُّورَةَ مِنَ الْفَصْلِ؟}",
+              "Pourquoi Usāma a-t-il sorti le tableau de la classe ?"
+            ],
+            ["{ar|كَمْ بَلَغَتْ نِسْبَةُ النَّجَاحِ؟}", "À combien s'est élevé le taux de réussite ?"],
+            [
+              "{ar|لِمَاذَا أَرَادَ عَلِيٌّ أَنْ يَذْهَبَ إِلَى غُرْفَتِهِ؟}",
+              "Pourquoi ʿAlī a-t-il voulu aller dans sa chambre ?"
+            ],
+            [
+              "{ar|مَاذَا يُرِيدُ الْمُدَرِّسُ أَنْ يُرِيَ الْمُدِيرَ؟}",
+              "Que veut montrer l'enseignant au directeur ?"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l01.practice-1#2",
+      "type": "question",
+      "prompt": { "ar": "لِمَاذَا أَخْرَجَ أُسَامَةُ السَّبُّورَةَ مِنَ الْفَصْلِ؟" },
+      "choices": [
+        { "ar": "لِأَنَّهُ أَرَادَ أَنْ يُنَظِّفَهَا." },
+        { "ar": "لِأَنَّ الْمُدِيرَ طَلَبَهَا." },
+        { "ar": "لِأَنَّهُ غَضِبَ مِنَ الطُّلَّابِ." }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t4.l01.dialogue-1#1" },
+      "explain": "Usāma dit : {ar|أَخْرَجْتُهَا لِأُنَظِّفَهَا} (« je l'ai sortie pour la nettoyer »)."
+    },
+    {
+      "id": "medine-t4.l01.practice-1#3",
+      "type": "order",
+      "fr": "Il l'a sortie pour la nettoyer.",
+      "answers": [["أَخْرَجَهَا", "لِيُنَظِّفَهَا"]],
+      "punctuation": ".",
+      "explain": "Le verbe {ar|أَخْرَجَ} + {ar|هَا} (« la »), puis le but : {ar|لِيُنَظِّفَهَا} (« pour la nettoyer »)."
+    },
+    {
+      "id": "medine-t4.l01.practice-1#4",
+      "type": "question",
+      "prompt": { "ar": "كَمْ بَلَغَتْ نِسْبَةُ النَّجَاحِ؟" },
+      "choices": [
+        { "ar": "بَلَغَتْ سَبْعَةً وَتِسْعِينَ بِالْمِائَةِ." },
+        { "ar": "بَلَغَتْ تِسْعَةً وَسَبْعِينَ بِالْمِائَةِ." },
+        { "ar": "بَلَغَتْ سَبْعَةً وَثَمَانِينَ بِالْمِائَةِ." }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t4.l01.dialogue-1#1" },
+      "explain": "L'enseignant : {ar|بَلَغَتْ نِسْبَتُهَا سَبْعَةً وَتِسْعِينَ بِالْمِائَةِ} (97 %)."
+    },
+    {
+      "id": "medine-t4.l01.practice-1#5",
+      "type": "true_false",
+      "statement": {
+        "ar": "بَلَغَتْ نِسْبَةُ النَّجَاحِ سَبْعَةً وَتِسْعِينَ بِالْمِائَةِ.",
+        "fr": "Le taux de réussite a atteint 97 %."
+      },
+      "answer": true,
+      "context": { "dialogue": "medine-t4.l01.dialogue-1#1" },
+      "explain": "C'est ce que dit l'enseignant."
+    },
+    {
+      "id": "medine-t4.l01.practice-1#6",
+      "type": "question",
+      "prompt": { "ar": "لِمَاذَا أَرَادَ عَلِيٌّ أَنْ يَذْهَبَ إِلَى غُرْفَتِهِ؟" },
+      "choices": [
+        { "ar": "لِأَنَّ بِهِ صُدَاعًا شَدِيدًا." },
+        { "ar": "لِأَنَّهُ يُرِيدُ أَنْ يَكْتُبَ الدَّرْسَ." },
+        { "ar": "لِأَنَّهُ أَحْضَرَ دَفَاتِرَ النَّحْوِ." }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t4.l01.dialogue-1#1" },
+      "explain": "ʿAlī dit : {ar|فَإِنَّ بِي صُدَاعًا شَدِيدًا} (« car j'ai un fort mal de tête »)."
+    },
+    {
+      "id": "medine-t4.l01.practice-1#7",
+      "type": "true_false",
+      "statement": { "ar": "إِبْرَاهِيمُ يَظُنُّ أَنَّ عَلِيًّا صَادِقٌ.", "fr": "Ibrāhīm pense que ʿAlī dit la vérité." },
+      "answer": false,
+      "context": { "dialogue": "medine-t4.l01.dialogue-1#1" },
+      "explain": "Ibrāhīm dit : {ar|إِنَّمَا يَكْذِبُ} (« il ment seulement »)."
+    },
+    {
+      "id": "medine-t4.l01.practice-1#8",
+      "type": "question",
+      "prompt": { "ar": "مَاذَا يُرِيدُ الْمُدَرِّسُ أَنْ يُرِيَ الْمُدِيرَ؟" },
+      "choices": [ { "ar": "دَفَاتِرَ النَّحْوِ." }, { "ar": "السَّبُّورَةَ." }, { "ar": "بَيْتَ الشِّعْرِ." } ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t4.l01.dialogue-1#1" },
+      "explain": "L'enseignant : {ar|هَاتُوهَا. أُرِيدُ أَنْ أُرِيَهَا الْمُدِيرَ} : il veut montrer les cahiers de grammaire au directeur."
+    },
+    {
+      "id": "medine-t4.l01.practice-1#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَاذَا يُرِيدُ الْمُدَرِّسُ أَنْ يُرِيَ الْمُدِيرَ؟",
+      "answers": [
+        "دَفَاتِرَ النَّحْوِ.",
+        "يُرِيدُ أَنْ يُرِيَهُ دَفَاتِرَ النَّحْوِ.",
+        "يُرِيدُ أَنْ يُرِيَ الْمُدِيرَ دَفَاتِرَ النَّحْوِ."
+      ],
+      "fr": "Les cahiers de grammaire.",
+      "context": { "dialogue": "medine-t4.l01.dialogue-1#1" },
+      "explain": "{ar|دَفَاتِرَ} est un diptote : à l'accusatif, la fatha sans tanwin. C'est le second complément d'{ar|أَرَى}."
+    }
+  ]
+}

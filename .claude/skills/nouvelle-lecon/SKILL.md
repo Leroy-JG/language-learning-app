@@ -213,6 +213,16 @@ Le `number` d'un chapitre est l'ordre des chapitres (affiché « Chapitre N »),
 - **Hamza** : `هَنَّأَ` → `يُهَنِّئُ`, `تَهْنِئَةٌ` (hamza sur yāʾ après une kasra), `يُؤَرْسِلُ` (hamza à fatha après damma, sur wāw) ; ne jamais écrire `يُأَرْسِلُ`.
 - **Le livre écrit `لِنَسْمَعَ`** (fatha) pour un lām de l'ordre : lire le jussif et le noter dans `docs/sources-t3-lecon-N.md`.
 
+## 2 quaterdecies. Tome 4 (niveau `medine-t4`, cours 1 écrit en premier)
+
+- Chapitre `medine-t4.lNN` (dossier `medine-t4/lNN/`, `number` = ordre d'affichage), ajouté à la fin de `chapters` de `medine-t4/level.json`. Outils : `LURATA_NIVEAU=medine-t4 LURATA_CHAPITRE=02 python3 mon_script.py`, `LURATA_NIVEAU=medine-t4 python3 tools/lire_chapitre.py 02 grammar-1.json`, `LURATA_NIVEAU=medine-t4 python3 tools/controle_qualite.py l02`. Vue d'ensemble : `docs/tome4-vue-densemble.md` ; modèle : `docs/sources-t4-lecon-1.md`. Créer un niveau ne demande aucun code : `course.json` (liste `levels`) et `level.json` suffisent, le menu des tomes lit la liste.
+- Deux PDF par cours (`1a`, `1b`) : le premier reprend souvent un cours du tome précédent. Reprendre ces rappels en `review` (aucun `present`), et ne créer de `grammar` que pour ce qui est vraiment nouveau (ici : les conditions des cinq noms).
+- Les pages du livre sont des images de 1500 à 2000 px : `pdfimages -png -f N -l M <pdf> préfixe`, puis Read sur chaque PNG (la page de diapositive se lit mieux avec `pdftoppm -r 260` et un recadrage Pillow en deux moitiés).
+- **Pièges du validateur rencontrés** : un id déjà pris (`w:suaal` = « une question » ; le mot « toux » est `w:sual-toux`) casse aussi les activités des autres tomes (`sing-plur` sans pluriel) ; le signe `٪` (U+066A) est interdit (écrire le pourcentage en lettres : `سَبْعَةً وَتِسْعِينَ بِالْمِائَةِ`) ; un tatweel dans un `fill_gap` (`فَـ{0}`) est refusé (poser la phrase sans le préfixe collé) ; une cellule d'en-tête de tableau vide est refusée ; deux cartes de `sort` de même squelette (`تَكْتُبْنَ` / `تَكْتُبَنَّ`) sont refusées ; un `qst` dont l'énoncé est de l'arabe se pose avec `{"ar": …}` comme `prompt` ; un `order` n'accepte que des réponses qui emploient les mêmes étiquettes.
+- **Piège du générateur** : l'espace avant `:` devient une espace insécable **même dans `{ar|…}`** : écrire `{ar|التَّحْذِيرُ: …}` sans espace avant les deux-points. Pas de « » dans un `{ar|…}` (le contrôle qualité signale « espace manquante »).
+- **Voyelles masquées** : le doublement `فَعَّلَ` ne se voit qu'avec la shadda (`نَزَّلْتُ` / `نَزَلْتُ`) : dans un exercice sur la hamza ou le doublement, mettre toujours le sens français dans l'énoncé ; ne jamais poser un `sort` de formes arabes seules.
+- **Rythme** : le validateur ne le contrôle pas ; un petit script hors du dépôt (jamais trois exercices du même type d'affilée, jamais plus de trois `tip` / `present` d'affilée, jamais d'activité de moins de 8 écrans sauf un dialogue) a trouvé une dizaine de corrections.
+
 ## 3. Vérifications automatiques
 
 ```

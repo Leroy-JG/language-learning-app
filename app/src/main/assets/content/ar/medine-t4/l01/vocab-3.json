@@ -1,0 +1,59 @@
+{
+  "id": "medine-t4.l01.vocab-3",
+  "type": "vocabulary",
+  "title": "Bonnes actions, péchés et vérité",
+  "icon": "star",
+  "screens": [
+    { "id": "medine-t4.l01.vocab-3#1", "type": "present", "item": "w:ithm" },
+    { "id": "medine-t4.l01.vocab-3#2", "type": "present", "item": "w:sayyia" },
+    { "id": "medine-t4.l01.vocab-3#3", "type": "present", "item": "w:hasana" },
+    {
+      "id": "medine-t4.l01.vocab-3#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:hasana",
+      "distractors": ["w:sual-toux", "w:duwar"]
+    },
+    {
+      "id": "medine-t4.l01.vocab-3#5",
+      "type": "sort",
+      "categories": [ { "fr": "du bien" }, { "fr": "du mal" } ],
+      "cards": [
+        { "item": "w:hasana", "category": 0 },
+        { "item": "w:taa", "category": 0 },
+        { "item": "w:ithm", "category": 1 },
+        { "item": "w:sayyia", "category": 1 },
+        { "item": "w:dhanb", "category": 1 },
+        { "item": "w:maasiya", "category": 1 }
+      ],
+      "instruction": "Du bien ou du mal ?",
+      "explain": "Le professeur donne comme contraires de {ar|إِثْمٌ} : {ar|طَاعَةٌ} et {ar|حَسَنَةٌ}. Ses synonymes sont {ar|ذَنْبٌ}, {ar|مَعْصِيَةٌ} et {ar|سَيِّئَةٌ}."
+    },
+    { "id": "medine-t4.l01.vocab-3#6", "type": "present", "item": "w:akdhab" },
+    { "id": "medine-t4.l01.vocab-3#7", "type": "present", "item": "w:asdaq" },
+    {
+      "id": "medine-t4.l01.vocab-3#8",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:akdhab", "w:asdaq", "w:hasana", "w:sayyia"]
+    },
+    {
+      "id": "medine-t4.l01.vocab-3#9",
+      "type": "fill_gap",
+      "sentence": "الظَّنُّ {0} الْحَدِيثِ.",
+      "fr": "La conjecture est le plus mensonger des discours.",
+      "gaps": [ { "answers": ["أَكْذَبُ"] } ],
+      "options": ["أَكْذَبُ", "أَصْدَقُ"],
+      "explain": "C'est la phrase du hadith : {ar|الظَّنُّ أَكْذَبُ الْحَدِيثِ}."
+    },
+    { "id": "medine-t4.l01.vocab-3#10", "type": "typing", "ask": "fr", "item": "w:ithm" },
+    {
+      "id": "medine-t4.l01.vocab-3#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le discours le plus véridique est le Livre d'Allah.",
+      "answers": ["أَصْدَقُ الْحَدِيثِ كِتَابُ اللَّهِ."],
+      "explain": "{ar|أَصْدَقُ} est annexé à {ar|الْحَدِيثِ}, qui est au génitif."
+    }
+  ]
+}

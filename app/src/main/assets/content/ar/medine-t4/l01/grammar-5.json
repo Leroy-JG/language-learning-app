@@ -1,0 +1,208 @@
+{
+  "id": "medine-t4.l01.grammar-5",
+  "type": "grammar",
+  "title": "La hamza et le doublement",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l01.grammar-5#1",
+      "type": "tip",
+      "title": "Rendre un verbe transitif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne une autre façon de rendre transitif un verbe intransitif : {ar|مِنْ مَعَانِي وَزْنِ أَفْعَلَ وَفَعَّلَ: صَيْرُورَةُ الْفِعْلِ اللَّازِمِ الثُّلَاثِيِّ مُتَعَدِّيًا}. Le verbe de trois lettres reçoit une hamza ({ar|أَفْعَلَ}) ou son deuxième radical est doublé ({ar|فَعَّلَ}) :"
+        },
+        {
+          "type": "table",
+          "header": ["Verbe intransitif", "Verbe transitif"],
+          "rows": [
+            [
+              "{ar|خَرَجَ زَيْدٌ.} « Zayd est sorti. »",
+              "{ar|أَخْرَجَ زَيْدٌ عَمْرًا.} « Zayd a fait sortir ʿAmr. »"
+            ],
+            [
+              "{ar|ذَهَبَ زَيْدٌ.} « Zayd est parti. »",
+              "{ar|أَذْهَبَ زَيْدٌ عَمْرًا.} « Zayd a fait partir ʿAmr. »"
+            ],
+            [
+              "{ar|غَضِبَ زَيْدٌ.} « Zayd s'est mis en colère. »",
+              "{ar|أَغْضَبَ زَيْدٌ عَمْرًا.} « Zayd a mis ʿAmr en colère. »"
+            ],
+            [
+              "{ar|نَزَلَ زَيْدٌ.} « Zayd est descendu. »",
+              "{ar|نَزَّلَ زَيْدٌ عَمْرًا.} « Zayd a fait descendre ʿAmr. »"
+            ],
+            [
+              "{ar|رَحَلَ زَيْدٌ.} « Zayd est parti en voyage. »",
+              "{ar|رَحَّلَ زَيْدٌ عَمْرًا.} « Zayd a fait partir ʿAmr. »"
+            ]
+          ]
+        }
+      ]
+    },
+    { "id": "medine-t4.l01.grammar-5#2", "type": "present", "item": "w:hamzat-taadiya" },
+    {
+      "id": "medine-t4.l01.grammar-5#3",
+      "type": "question",
+      "prompt": { "fr": "Que fait la hamza de {ar|أَخْرَجَ}, par rapport à {ar|خَرَجَ} ?" },
+      "choices": [
+        { "fr": "Elle rend le verbe transitif (« faire sortir »)" },
+        { "fr": "Elle met le verbe au passif" },
+        { "fr": "Elle met le verbe au pluriel" }
+      ],
+      "answer": 0,
+      "explain": "{ar|خَرَجَ} (« sortir ») est intransitif. Avec la hamza, {ar|أَخْرَجَ} (« faire sortir ») a un complément d'objet : c'est la {ar|هَمْزَةُ التَّعْدِيَةِ}."
+    },
+    {
+      "id": "medine-t4.l01.grammar-5#4",
+      "type": "tip",
+      "title": "Un exemple en deux phrases : la hamza",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne trois exemples. Le sujet de la première phrase devient le complément d'objet de la seconde, et un nouveau sujet apparaît :"
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "خَرَجَ حَامِدٌ مِنَ الْفَصْلِ", "fr": "Ḥāmid est sorti de la classe" },
+              "to": {
+                "ar": "أَخْرَجَ الْمُرَاقِبُ حَامِدًا مِنَ الْفَصْلِ",
+                "fr": "Le surveillant a fait sortir Ḥāmid de la classe"
+              }
+            },
+            {
+              "from": {
+                "ar": "نَزَلَ الْجَرِيحُ مِنْ سَيَّارَةِ الْإِسْعَافِ",
+                "fr": "Le blessé est descendu de l'ambulance"
+              },
+              "to": {
+                "ar": "أَنْزَلَ الْمُمَرِّضُونَ الْجَرِيحَ مِنْ سَيَّارَةِ الْإِسْعَافِ",
+                "fr": "Les infirmiers ont fait descendre le blessé de l'ambulance"
+              }
+            },
+            {
+              "from": {
+                "ar": "جَلَسَ الطَّالِبُ الْجَدِيدُ أَمَامَ الْمُدَرِّسِ",
+                "fr": "Le nouvel étudiant s'est assis devant l'enseignant"
+              },
+              "to": {
+                "ar": "أَجْلَسَ الْمُدَرِّسُ الطَّالِبَ الْجَدِيدَ أَمَامَهُ",
+                "fr": "L'enseignant a fait asseoir le nouvel étudiant devant lui"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l01.grammar-5#5",
+      "type": "fill_gap",
+      "sentence": "{0} الْمُدَرِّسُ زَيْدًا مِنَ الْفَصْلِ.",
+      "fr": "L'enseignant a fait sortir Zayd de la classe.",
+      "gaps": [ { "answers": ["أَخْرَجَ"] } ],
+      "options": ["أَخْرَجَ", "خَرَجَ", "دَخَلَ"],
+      "explain": "Un nouveau sujet (l'enseignant) fait sortir Zayd, devenu complément d'objet : {ar|أَخْرَجَ}."
+    },
+    {
+      "id": "medine-t4.l01.grammar-5#6",
+      "type": "tip",
+      "title": "Un exemple en deux phrases : le doublement",
+      "blocks": [
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "نَزَلَ الطِّفْلُ مِنَ الطَّائِرَةِ", "fr": "L'enfant est descendu de l'avion" },
+              "to": { "ar": "نَزَّلْتُ الطِّفْلَ مِنَ الطَّائِرَةِ", "fr": "J'ai fait descendre l'enfant de l'avion" }
+            },
+            {
+              "from": { "ar": "نَامَ الْمَرِيضُ", "fr": "Le malade a dormi" },
+              "to": { "ar": "نَوَّمَ الدَّوَاءُ الْمَرِيضَ", "fr": "Le médicament a fait dormir le malade" }
+            },
+            {
+              "from": {
+                "ar": "نَجَا رُكَّابُ السَّيَّارَةِ الَّتِي انْقَلَبَتْ",
+                "fr": "Les passagers de la voiture qui s'est renversée ont été sauvés"
+              },
+              "to": {
+                "ar": "نَجَّى اللَّهُ رُكَّابَ السَّيَّارَةِ الَّتِي انْقَلَبَتْ",
+                "fr": "Allah a sauvé les passagers de la voiture qui s'est renversée"
+              }
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Certains verbes prennent la hamza ({ar|أَخْرَجَ}), d'autres le doublement ({ar|نَوَّمَ}) : ce n'est pas la règle qui choisit, c'est l'usage. Retiens chaque verbe avec sa forme."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l01.grammar-5#7",
+      "type": "fill_gap",
+      "sentence": "{0} الدَّوَاءُ الْمَرِيضَ.",
+      "fr": "Le médicament a fait dormir le malade.",
+      "gaps": [ { "answers": ["نَوَّمَ"] } ],
+      "options": ["نَوَّمَ", "نَامَ", "جَلَسَ"],
+      "explain": "{ar|نَامَ} (« dormir ») devient {ar|نَوَّمَ} (« faire dormir »), avec le doublement du {ar|و}."
+    },
+    {
+      "id": "medine-t4.l01.grammar-5#8",
+      "type": "tip",
+      "title": "Quand le verbe est déjà transitif : deux compléments",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "{ar|وَإِنْ كَانَ الثُّلَاثِيُّ مُتَعَدِّيًا تَعَدَّى إِلَى مَفْعُولَيْنِ} : si le verbe de trois lettres avait déjà un complément, il en a deux. L'ancien sujet devient le premier complément."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "سَمِعَ الْمُدَرِّسُ الْقُرْآنَ", "fr": "L'enseignant a entendu le Coran" },
+              "to": {
+                "ar": "أَسْمَعَ الطُّلَّابُ الْمُدَرِّسَ الْقُرْآنَ",
+                "fr": "Les étudiants ont fait entendre le Coran à l'enseignant"
+              }
+            },
+            {
+              "from": { "ar": "فَهِمَ الطَّالِبُ الدَّرْسَ", "fr": "L'étudiant a compris la leçon" },
+              "to": {
+                "ar": "فَهَّمَ الْمُدَرِّسُ الطَّالِبَ الدَّرْسَ",
+                "fr": "L'enseignant a fait comprendre la leçon à l'étudiant"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l01.grammar-5#9",
+      "type": "question",
+      "prompt": { "fr": "Combien de compléments a {ar|فَهَّمَ} dans {ar|فَهَّمَ الْمُدَرِّسُ الطَّالِبَ الدَّرْسَ} ?" },
+      "choices": [ { "fr": "Deux" }, { "fr": "Un" }, { "fr": "Trois" } ],
+      "answer": 0,
+      "explain": "{ar|الطَّالِبَ} et {ar|الدَّرْسَ} : deux compléments d'objet à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l01.grammar-5#10",
+      "type": "order",
+      "fr": "L'enseignant a fait asseoir le nouvel étudiant.",
+      "answers": [["أَجْلَسَ", "الْمُدَرِّسُ", "الطَّالِبَ", "الْجَدِيدَ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, puis le nouveau sujet, puis l'ancien sujet devenu complément, puis son adjectif."
+    },
+    {
+      "id": "medine-t4.l01.grammar-5#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le médicament a fait dormir le malade.",
+      "answers": ["نَوَّمَ الدَّوَاءُ الْمَرِيضَ."],
+      "explain": "{ar|نَامَ} → {ar|نَوَّمَ} : le doublement rend le verbe transitif."
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "id": "medine-t4.l01.grammar-8",
+  "type": "grammar",
+  "title": "Le verbe {ar|أَمْسَى}",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t4.l01.grammar-8#1",
+      "type": "tip",
+      "title": "Une sœur de {ar|كَانَ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "{ar|أَمْسَى: فِعْلٌ نَاسِخٌ مِنْ أَخَوَاتِ كَانَ.} Ce verbe fait partie des sœurs de {ar|كَانَ}, que tu as vues au chapitre 17 du tome 3. Il sert à dire dans quel état est quelqu'un au moment du soir."
+        },
+        {
+          "type": "table",
+          "header": ["Ce que fait {ar|أَمْسَى}", "En arabe"],
+          "rows": [
+            [
+              "il dit qu'un nom a une qualité le soir",
+              "{ar|يُفِيدُ اتِّصَافَ الِاسْمِ بِالْخَبَرِ فِي وَقْتِ الْمَسَاءِ}"
+            ],
+            [
+              "il met le sujet au nominatif : c'est son {ar|اِسْمٌ}",
+              "{ar|يَرْفَعُ الْمُبْتَدَأَ عَلَى أَنَّهُ اسْمٌ لَهُ}"
+            ],
+            [
+              "il met le prédicat à l'accusatif : c'est son {ar|خَبَرٌ}",
+              "{ar|وَيَنْصِبُ الْخَبَرَ عَلَى أَنَّهُ خَبَرٌ لَهُ}"
+            ]
+          ]
+        }
+      ]
+    },
+    { "id": "medine-t4.l01.grammar-8#2", "type": "present", "item": "w:amsa" },
+    {
+      "id": "medine-t4.l01.grammar-8#3",
+      "type": "tip",
+      "title": "Un exemple du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre explique : {ar|تَقُولُ: أَمْسَيْتُ مَرِيضًا، أَيْ أَدْرَكَنِي الْمَسَاءُ وَأَنَا مَرِيضٌ.} (« Tu dis : je me suis retrouvé malade au soir, c'est-à-dire : le soir m'a surpris alors que j'étais malade. »)"
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "الطَّالِبُ مُتْعَبٌ", "fr": "L'étudiant est fatigué" },
+              "to": { "ar": "أَمْسَى الطَّالِبُ مُتْعَبًا", "fr": "L'étudiant s'est retrouvé fatigué au soir" }
+            },
+            {
+              "from": { "ar": "الْمَرِيضُ ضَعِيفٌ", "fr": "Le malade est faible" },
+              "to": { "ar": "أَمْسَى الْمَرِيضُ ضَعِيفًا", "fr": "Le malade s'est retrouvé faible au soir" }
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le sujet reste au nominatif ({ar|الطَّالِبُ}), et le prédicat passe de la damma à la fatha ({ar|مُتْعَبٌ} → {ar|مُتْعَبًا})."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l01.grammar-8#4",
+      "type": "question",
+      "prompt": { "fr": "Quel est le cas du prédicat après {ar|أَمْسَى} ?" },
+      "choices": [ { "fr": "L'accusatif" }, { "fr": "Le nominatif" }, { "fr": "Le génitif" } ],
+      "answer": 0,
+      "explain": "{ar|أَمْسَى} met son {ar|خَبَرٌ} à l'accusatif : {ar|أَمْسَى الطَّالِبُ مُتْعَبًا}."
+    },
+    {
+      "id": "medine-t4.l01.grammar-8#5",
+      "type": "sort",
+      "categories": [ { "fr": "le matin ({ar|أَصْبَحَ})" }, { "fr": "le soir ({ar|أَمْسَى})" } ],
+      "cards": [
+        { "ar": "أَصْبَحَ الْجَوُّ مُعْتَدِلًا.", "category": 0 },
+        { "ar": "أَمْسَى الْجَوُّ مُعْتَدِلًا.", "category": 1 },
+        { "ar": "أَمْسَيْنَا بِخَيْرٍ.", "category": 1 },
+        { "ar": "أَصْبَحْنَا بِخَيْرٍ.", "category": 0 },
+        { "ar": "أَمْسَى الْمَرِيضُ ضَعِيفًا.", "category": 1 },
+        { "ar": "أَصْبَحَ الْمَرِيضُ ضَعِيفًا.", "category": 0 }
+      ],
+      "instruction": "Ce verbe dit-il le matin ou le soir ?",
+      "explain": "{ar|أَصْبَحَ} (« être au matin ») et {ar|أَمْسَى} (« être au soir ») sont deux sœurs de {ar|كَانَ}, avec la même construction."
+    },
+    {
+      "id": "medine-t4.l01.grammar-8#6",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:amsa",
+      "distractors": ["w:nama", "w:jalasa"]
+    },
+    {
+      "id": "medine-t4.l01.grammar-8#7",
+      "type": "spot",
+      "instruction": "Touche le verbe de la famille de {ar|كَانَ}.",
+      "words": ["أَمْسَى", "الْجَوُّ", "مُعْتَدِلًا."],
+      "answers": [0],
+      "fr": "Le temps s'est retrouvé doux au soir.",
+      "explain": "{ar|أَمْسَى} est le verbe, avec {ar|الْجَوُّ} pour sujet et {ar|مُعْتَدِلًا} pour prédicat."
+    },
+    {
+      "id": "medine-t4.l01.grammar-8#8",
+      "type": "true_false",
+      "statement": { "fr": "{ar|أَمْسَى} sert à dire dans quel état on est le matin." },
+      "answer": false,
+      "explain": "Pour le matin, on emploie {ar|أَصْبَحَ}."
+    },
+    {
+      "id": "medine-t4.l01.grammar-8#9",
+      "type": "order",
+      "fr": "L'étudiant s'est retrouvé fatigué au soir.",
+      "answers": [["أَمْسَى", "الطَّالِبُ", "مُتْعَبًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe, puis son sujet au nominatif, puis son prédicat à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l01.grammar-8#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le malade s'est retrouvé faible au soir.",
+      "answers": ["أَمْسَى الْمَرِيضُ ضَعِيفًا."],
+      "explain": "{ar|الْمَرِيضُ} (nominatif) et {ar|ضَعِيفًا} (accusatif)."
+    }
+  ]
+}

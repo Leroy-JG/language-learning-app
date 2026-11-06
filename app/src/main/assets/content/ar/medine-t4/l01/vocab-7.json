@@ -1,0 +1,42 @@
+{
+  "id": "medine-t4.l01.vocab-7",
+  "type": "vocabulary",
+  "title": "Pour les exercices du livre",
+  "icon": "books",
+  "screens": [
+    { "id": "medine-t4.l01.vocab-7#1", "type": "present", "item": "w:hashara" },
+    { "id": "medine-t4.l01.vocab-7#2", "type": "present", "item": "w:samm" },
+    { "id": "medine-t4.l01.vocab-7#3", "type": "present", "item": "w:muatadil" },
+    {
+      "id": "medine-t4.l01.vocab-7#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:hashara",
+      "distractors": ["w:sual-toux", "w:taraf"]
+    },
+    {
+      "id": "medine-t4.l01.vocab-7#5",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:hashara", "w:samm", "w:muatadil"]
+    },
+    {
+      "id": "medine-t4.l01.vocab-7#6",
+      "type": "fill_gap",
+      "sentence": "الْجَوُّ {0}.",
+      "fr": "Le temps est doux.",
+      "gaps": [ { "answers": ["مُعْتَدِلٌ"] } ],
+      "options": ["مُعْتَدِلٌ", "سَامٌّ", "قَبِيحٌ"],
+      "explain": "On dit du temps qu'il est {ar|مُعْتَدِلٌ}, « tempéré »."
+    },
+    {
+      "id": "medine-t4.l01.vocab-7#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai vu un insecte venimeux.",
+      "answers": ["رَأَيْتُ حَشَرَةً سَامَّةً."],
+      "explain": "{ar|حَشَرَةً} est le complément d'objet : accusatif avec tanwin ; l'adjectif {ar|سَامَّةً} s'accorde avec lui."
+    },
+    { "id": "medine-t4.l01.vocab-7#8", "type": "typing", "ask": "fr", "item": "w:hashara" }
+  ]
+}

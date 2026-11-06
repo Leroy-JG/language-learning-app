@@ -1,0 +1,183 @@
+{
+  "id": "medine-t4.l01.grammar-7",
+  "type": "grammar",
+  "title": "Mettre en garde : {ar|إِيَّاكَ}",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t4.l01.grammar-7#1",
+      "type": "tip",
+      "title": "{ar|التَّحْذِيرُ} : la mise en garde",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "{ar|التَّحْذِيرُ: تَنْبِيهُ الْمُخَاطَبِ عَلَى أَمْرٍ مَكْرُوهٍ لِيَتَجَنَّبَهُ.} C'est une expression qui sert à avertir son interlocuteur d'une chose qu'il doit éviter."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne une façon de le faire : {ar|إِيَّاكَ وَكَذَا}, c'est-à-dire {ar|إِيَّاكَ} + {ar|وَ} + le nom de ce qu'on évite."
+        }
+      ]
+    },
+    { "id": "medine-t4.l01.grammar-7#2", "type": "present", "item": "w:tahdhir" },
+    { "id": "medine-t4.l01.grammar-7#3", "type": "present", "item": "w:iyyaka" },
+    {
+      "id": "medine-t4.l01.grammar-7#4",
+      "type": "question",
+      "prompt": { "fr": "À quoi sert l'expression {ar|إِيَّاكَ وَكَذَا} ?" },
+      "choices": [
+        { "fr": "À mettre en garde contre quelque chose" },
+        { "fr": "À remercier quelqu'un" },
+        { "fr": "À poser une question" }
+      ],
+      "answer": 0,
+      "explain": "C'est la façon, donnée par le professeur, de faire un {ar|تَحْذِيرٌ} : « garde-toi de… »."
+    },
+    { "id": "medine-t4.l01.grammar-7#5", "type": "present", "item": "p:iyyaka-wal-zann" },
+    {
+      "id": "medine-t4.l01.grammar-7#6",
+      "type": "tip",
+      "title": "Les quatre formes d'{ar|إِيَّاكَ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "{ar|إِيَّاكَ} change selon la personne à qui l'on parle, et le mot qu'on évite est toujours à l'accusatif :"
+        },
+        {
+          "type": "table",
+          "header": ["À qui ?", "Exemple du livre"],
+          "rows": [
+            [
+              "à un homme : {ar|إِيَّاكَ}",
+              "{ar|إِيَّاكَ وَالْكِلَابَ يَا بُنَيَّ.} « Garde-toi des chiens, mon fils ! »"
+            ],
+            [
+              "à une femme : {ar|إِيَّاكِ}",
+              "{ar|إِيَّاكِ وَالْكِلَابَ يَا بِنْتِي.} « Garde-toi des chiens, ma fille ! »"
+            ],
+            [
+              "à plusieurs personnes : {ar|إِيَّاكُمْ}",
+              "{ar|إِيَّاكُمْ وَالْكِلَابَ يَا أَبْنَائِي.} « Gardez-vous des chiens, mes enfants ! »"
+            ],
+            [
+              "à plusieurs femmes : {ar|إِيَّاكُنَّ}",
+              "{ar|إِيَّاكُنَّ وَالْكِلَابَ يَا بَنَاتِي.} « Gardez-vous des chiens, mes filles ! »"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l01.grammar-7#7",
+      "type": "tip",
+      "title": "Pourquoi l'accusatif ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur analyse : {ar|الضَّمِيرُ مَنْصُوبٌ بِفِعْلٍ مَحْذُوفٍ تَقْدِيرُهُ أُحَذِّرُ، وَالِاسْمُ الْمُحَذَّرُ مِنْهُ مَنْصُوبٌ بِفِعْلٍ مَحْذُوفٍ.}"
+        },
+        {
+          "type": "paragraph",
+          "text": "En clair : la phrase est courte parce qu'un verbe est sous-entendu (« je te mets en garde contre… »). Le pronom et le nom qu'on évite sont à l'accusatif, comme des compléments de ce verbe qu'on ne dit pas."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l01.grammar-7#8",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|إِيَّاكَ وَالْكِلَابَ}, pourquoi {ar|الْكِلَابَ} a-t-il la fatha ?" },
+      "choices": [
+        { "fr": "Il est à l'accusatif : le complément d'un verbe sous-entendu" },
+        { "fr": "Il est le sujet de la phrase" },
+        { "fr": "Il est annexé à {ar|إِيَّاكَ}" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur : le nom dont on se garde est « accusatif par un verbe sous-entendu »."
+    },
+    {
+      "id": "medine-t4.l01.grammar-7#9",
+      "type": "fill_gap",
+      "sentence": "{0} وَالْكِلَابَ يَا بِنْتِي.",
+      "fr": "Garde-toi des chiens, ma fille !",
+      "gaps": [ { "answers": ["إِيَّاكِ"] } ],
+      "options": ["إِيَّاكِ", "إِيَّاكُمْ", "إِيَّاكُنَّ"],
+      "explain": "On parle à une seule fille : {ar|إِيَّاكِ}, avec le {ar|كِ} du féminin."
+    },
+    {
+      "id": "medine-t4.l01.grammar-7#10",
+      "type": "question",
+      "prompt": { "fr": "À qui parle-t-on avec {ar|إِيَّاكُنَّ} ?" },
+      "choices": [ { "fr": "À plusieurs femmes" }, { "fr": "À une femme" }, { "fr": "À plusieurs hommes" } ],
+      "answer": 0,
+      "explain": "{ar|كُنَّ} est la marque de « vous » au féminin pluriel."
+    },
+    {
+      "id": "medine-t4.l01.grammar-7#11",
+      "type": "spot",
+      "instruction": "Touche le mot dont on doit se garder.",
+      "words": ["إِيَّاكِ", "وَالْكَسَلَ", "يَا", "زَيْنَبُ."],
+      "answers": [1],
+      "fr": "Garde-toi de la paresse, Zaynab !",
+      "explain": "Le mot qu'on évite vient après {ar|إِيَّاكِ} et {ar|وَ} : {ar|الْكَسَلَ}, « la paresse ». {ar|زَيْنَبُ} est la personne qu'on appelle."
+    },
+    {
+      "id": "medine-t4.l01.grammar-7#12",
+      "type": "true_false",
+      "statement": { "fr": "Après {ar|إِيَّاكَ وَ}, le mot dont on se garde est au nominatif." },
+      "answer": false,
+      "explain": "Il est à l'accusatif, comme dans {ar|إِيَّاكَ وَالظَّنَّ}."
+    },
+    {
+      "id": "medine-t4.l01.grammar-7#13",
+      "type": "tip",
+      "title": "Les autres exemples du livre",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Phrase", "Sens"],
+          "rows": [
+            [
+              "{ar|يَا عَلِيُّ، إِيَّاكَ وَهٰذَا الْوَلَدَ فَإِنَّهُ كَذَّابٌ.}",
+              "ʿAlī, garde-toi de ce garçon, car c'est un menteur."
+            ],
+            [
+              "{ar|إِيَّاكُمْ وَالتَّدْخِينَ فَإِنَّهُ سَبَبُ أَمْرَاضٍ مُهْلِكَةٍ.}",
+              "Gardez-vous du tabac, car il est la cause de maladies mortelles."
+            ],
+            ["{ar|إِيَّاكُنَّ وَهٰذِهِ الْمَجَلَّاتِ يَا أَخَوَاتِي.}", "Mes sœurs, gardez-vous de ces magazines !"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Le livre cite aussi deux hadiths du Prophète (que la prière et la paix d'Allah soient sur lui) :"
+        },
+        {
+          "type": "example",
+          "ar": "إِيَّاكُمْ وَالْحَسَدَ، فَإِنَّ الْحَسَدَ يَأْكُلُ الْحَسَنَاتِ كَمَا تَأْكُلُ النَّارُ الْحَطَبَ.",
+          "fr": "Gardez-vous de l'envie, car l'envie dévore les bonnes actions comme le feu dévore le bois."
+        },
+        {
+          "type": "example",
+          "ar": "إِيَّاكُمْ وَالْجُلُوسَ بِالطُّرُقَاتِ.",
+          "fr": "Gardez-vous de vous asseoir sur les routes."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l01.grammar-7#14",
+      "type": "order",
+      "fr": "Garde-toi des chiens, mon fils !",
+      "answers": [["إِيَّاكَ", "وَالْكِلَابَ", "يَا", "بُنَيَّ"]],
+      "punctuation": ".",
+      "explain": "{ar|إِيَّاكَ}, puis {ar|وَ} collé au nom qu'on évite, puis le nom de la personne qu'on appelle."
+    },
+    {
+      "id": "medine-t4.l01.grammar-7#15",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Garde-toi de la conjecture, Ibrāhīm !",
+      "answers": ["إِيَّاكَ وَالظَّنَّ يَا إِبْرَاهِيمُ."],
+      "explain": "{ar|الظَّنَّ} est à l'accusatif ; {ar|إِبْرَاهِيمُ} est appelé : sans tanwin, avec la damma."
+    }
+  ]
+}

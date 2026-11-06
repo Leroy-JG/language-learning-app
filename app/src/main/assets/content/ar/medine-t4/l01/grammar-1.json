@@ -1,0 +1,184 @@
+{
+  "id": "medine-t4.l01.grammar-1",
+  "type": "grammar",
+  "title": "Les cinq noms : quand gardent-ils leurs lettres ?",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l01.grammar-1#1",
+      "type": "tip",
+      "title": "Les conditions du professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tu connais {ar|الْأَسْمَاءُ الْخَمْسَةُ} : {ar|أَبٌ}, {ar|أَخٌ}, {ar|حَمٌ}, {ar|فُو} et {ar|ذُو}. Ils prennent le {ar|و}, le {ar|ا} ou le {ar|ي} à trois conditions, que le professeur appelle {ar|الشُّرُوطُ الْعَامَّةُ} :"
+        },
+        {
+          "type": "table",
+          "header": ["Condition", "En arabe"],
+          "rows": [
+            ["le nom est au singulier", "{ar|أَنْ يَكُونَ الِاسْمُ مُفْرَدًا}"],
+            [
+              "il est annexé à autre chose que le {ar|ي} de « mon »",
+              "{ar|أَنْ يَكُونَ الِاسْمُ مُضَافًا إِلَى غَيْرِ يَاءِ الْمُتَكَلِّمِ}"
+            ],
+            ["il n'est pas un diminutif", "{ar|أَنْ يَكُونَ الِاسْمُ مُكَبَّرًا غَيْرَ مُصَغَّرٍ}"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Deux autres conditions sont propres à un nom : {ar|ذُو} doit vouloir dire « possesseur de » ({ar|بِمَعْنَى صَاحِبٍ}), et {ar|فُو} doit s'écrire sans {ar|م} (sans {ar|مِيمٍ}, comme {ar|فَم})."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l01.grammar-1#2",
+      "type": "tip",
+      "title": "Les formes aux trois cas",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Le nom", "Nominatif", "Accusatif", "Génitif"],
+          "rows": [
+            ["{ar|أَبٌ}", "{ar|أَبُوكَ}", "{ar|أَبَاكَ}", "{ar|أَبِيكَ}"],
+            ["{ar|أَخٌ}", "{ar|أَخُوكَ}", "{ar|أَخَاكَ}", "{ar|أَخِيكَ}"],
+            ["{ar|حَمٌ}", "{ar|حَمُوكَ}", "{ar|حَمَاكَ}", "{ar|حَمِيكَ}"],
+            ["{ar|فُو}", "{ar|فُوكَ}", "{ar|فَاكَ}", "{ar|فِيكَ}"],
+            ["{ar|ذُو}", "{ar|ذُو مَالٍ}", "{ar|ذَا مَالٍ}", "{ar|ذِي مَالٍ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l01.grammar-1#3",
+      "type": "fill_gap",
+      "sentence": "رَأَيْتُ {0}.",
+      "fr": "J'ai vu ton frère.",
+      "gaps": [ { "answers": ["أَخَاكَ"] } ],
+      "options": ["أَخَاكَ", "أَخُوكَ", "إِخْوَتُكَ"],
+      "explain": "Un des cinq noms, annexé à « ton » et complément d'objet, prend le {ar|ا} à l'accusatif : {ar|أَخَاكَ}."
+    },
+    {
+      "id": "medine-t4.l01.grammar-1#4",
+      "type": "tip",
+      "title": "Quand une condition manque",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Si les conditions ne sont pas réunies, le nom reçoit les marques de base (la damma, la fatha, la kasra). Voici les exemples du professeur :"
+        },
+        {
+          "type": "table",
+          "header": ["Phrase", "Pourquoi pas de lettre ?"],
+          "rows": [
+            ["{ar|آبَاؤُكَ فِي الْفَصْلِ.} « Tes pères sont dans la classe. »", "un pluriel"],
+            ["{ar|إِخْوَتُكَ فِي الْفَصْلِ.} « Tes frères sont dans la classe. »", "un pluriel"],
+            [
+              "{ar|أَخِي فِي الْفَصْلِ.} « Mon frère est dans la classe. »",
+              "annexé au {ar|ي} de « mon » : la kasra est sous-entendue"
+            ],
+            ["{ar|أَبِي فِي الْفَصْلِ.} « Mon père est dans la classe. »", "annexé au {ar|ي} de « mon »"],
+            ["{ar|أُخَيُّ زَيْدٍ فِي الْفَصْلِ.} « Le petit frère de Zayd est dans la classe. »", "un diminutif"],
+            ["{ar|فَمُ زَيْدٍ كَبِيرٌ.} « La bouche de Zayd est grande. »", "{ar|فَم} avec un {ar|م}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l01.grammar-1#5",
+      "type": "tip",
+      "title": "Un cas à part : {ar|ذُو} qui veut dire « celui qui »",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur ajoute une exception. Dans le parler de la tribu de Ṭayyiʾ, {ar|ذُو} veut dire « celui qui » ({ar|الَّذِي}) : il n'est plus l'un des cinq noms, et il ne change en général pas de forme."
+        },
+        {
+          "type": "table",
+          "header": ["Phrase", "Sens"],
+          "rows": [
+            ["{ar|زَيْدٌ ذُو يَكْتُبُ.}", "Zayd est celui qui écrit."],
+            ["{ar|رَأَيْتُ زَيْدًا ذُو يَكْتُبُ.}", "J'ai vu Zayd, celui qui écrit."],
+            ["{ar|سَلَّمْتُ عَلَى زَيْدٍ ذُو يَكْتُبُ.}", "J'ai salué Zayd, celui qui écrit."]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans tout le reste du cours, {ar|ذُو} veut dire « possesseur de » ({ar|ذُو مَالٍ}) et se décline avec les lettres."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l01.grammar-1#6",
+      "type": "sort",
+      "categories": [ { "fr": "une lettre ({ar|و}, {ar|ا} ou {ar|ي})" }, { "fr": "une marque de base (damma, fatha, kasra)" } ],
+      "cards": [
+        { "ar": "جَاءَ أَبُوكَ", "category": 0 },
+        { "ar": "رَأَيْتُ أَخَاكَ", "category": 0 },
+        { "ar": "سَلَّمْتُ عَلَى أَبِيكَ", "category": 0 },
+        { "ar": "جَاءَ إِخْوَتُكَ", "category": 1 },
+        { "ar": "أَخِي فِي الْفَصْلِ", "category": 1 },
+        { "ar": "فَمُ زَيْدٍ كَبِيرٌ", "category": 1 },
+        { "ar": "جَاءَ آبَاؤُكَ", "category": 1 },
+        { "ar": "جَاءَ أَخُوكَ", "category": 0 }
+      ],
+      "instruction": "Ce nom prend-il une lettre ou une marque de base ?",
+      "explain": "Un singulier annexé à « ton » garde ses lettres. Un pluriel ({ar|إِخْوَتُكَ}, {ar|آبَاؤُكَ}), un nom annexé à « mon » ({ar|أَخِي}) ou {ar|فَمُ} avec un {ar|م} prennent les marques de base."
+    },
+    {
+      "id": "medine-t4.l01.grammar-1#7",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|أَخِي} n'a-t-il pas de {ar|و} dans {ar|أَخِي فِي الْفَصْلِ} ?" },
+      "choices": [
+        { "fr": "Il est annexé au {ar|ي} de « mon »" },
+        { "fr": "Il est au pluriel" },
+        { "fr": "C'est un diminutif" }
+      ],
+      "answer": 0,
+      "explain": "Annexé au {ar|ي} de « mon », le nom prend la marque de base, sous-entendue : la kasra du {ar|ي} occupe la place."
+    },
+    {
+      "id": "medine-t4.l01.grammar-1#8",
+      "type": "fill_gap",
+      "sentence": "رَأَيْتُ {0}.",
+      "fr": "J'ai vu tes frères.",
+      "gaps": [ { "answers": ["إِخْوَتَكَ"] } ],
+      "options": ["إِخْوَتَكَ", "أَخَاكَ", "أَخِيكَ"],
+      "explain": "{ar|إِخْوَةٌ} est un pluriel : il prend la fatha, la marque de base de l'accusatif. {ar|أَخَاكَ} est un singulier."
+    },
+    {
+      "id": "medine-t4.l01.grammar-1#9",
+      "type": "fill_gap",
+      "sentence": "سَلَّمْتُ عَلَى {0}.",
+      "fr": "J'ai salué mon père.",
+      "gaps": [ { "answers": ["أَبِي"] } ],
+      "options": ["أَبِي", "أَبِيكَ", "أَبَاكَ"],
+      "explain": "« Mon père » : {ar|أَبِي}. Après {ar|عَلَى}, c'est le génitif, mais la kasra est sous-entendue."
+    },
+    {
+      "id": "medine-t4.l01.grammar-1#10",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|فَمُ زَيْدٍ كَبِيرٌ}, le mot {ar|فَمُ} garde sa damma, car il s'écrit avec un {ar|م}." },
+      "answer": true,
+      "explain": "Seul {ar|فُو} (sans {ar|م}) prend les lettres. Avec le {ar|م}, {ar|فَمٌ} reçoit les marques de base."
+    },
+    {
+      "id": "medine-t4.l01.grammar-1#11",
+      "type": "spot",
+      "instruction": "Touche le nom qui change de lettre.",
+      "words": ["جَاءَ", "أَبُوكَ", "وَإِخْوَتُكَ."],
+      "answers": [1],
+      "fr": "Ton père et tes frères sont venus.",
+      "explain": "{ar|أَبُوكَ} est un singulier annexé à « ton » : il prend le {ar|و}. {ar|إِخْوَتُكَ} est un pluriel : la damma."
+    },
+    {
+      "id": "medine-t4.l01.grammar-1#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Mon frère est dans la classe.",
+      "answers": ["أَخِي فِي الْفَصْلِ."],
+      "explain": "{ar|أَخِي} : annexé à « mon », avec la kasra sous-entendue."
+    }
+  ]
+}

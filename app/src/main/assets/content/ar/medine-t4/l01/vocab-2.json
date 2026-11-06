@@ -1,0 +1,54 @@
+{
+  "id": "medine-t4.l01.vocab-2",
+  "type": "vocabulary",
+  "title": "Toux, vertige, mal de tête",
+  "icon": "doctor",
+  "screens": [
+    { "id": "medine-t4.l01.vocab-2#1", "type": "present", "item": "w:sual-toux" },
+    { "id": "medine-t4.l01.vocab-2#2", "type": "present", "item": "w:duwar" },
+    { "id": "medine-t4.l01.vocab-2#3", "type": "present", "item": "w:dawkha" },
+    {
+      "id": "medine-t4.l01.vocab-2#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:sual-toux",
+      "distractors": ["w:duwar", "w:suda"]
+    },
+    {
+      "id": "medine-t4.l01.vocab-2#5",
+      "type": "tip",
+      "title": "Les mots du professeur pour les petits maux",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne {ar|صُدَاعٌ} (« migraine ») comme mot du cours et note que {ar|دُوَارٌ} a pour synonyme {ar|دَوْخَةٌ}. Voici les quatre ensemble :"
+        },
+        { "type": "gallery", "items": ["w:suda", "w:sual-toux", "w:duwar", "w:dawkha"] }
+      ]
+    },
+    {
+      "id": "medine-t4.l01.vocab-2#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:suda", "w:sual-toux", "w:duwar", "w:dawkha"]
+    },
+    {
+      "id": "medine-t4.l01.vocab-2#7",
+      "type": "fill_gap",
+      "sentence": "بِي {0} شَدِيدٌ.",
+      "fr": "J'ai une forte toux.",
+      "gaps": [ { "answers": ["سُعَالٌ"] } ],
+      "options": ["سُعَالٌ", "دُوَارٌ", "صُدَاعٌ"],
+      "explain": "« Toux » se dit {ar|سُعَالٌ}."
+    },
+    { "id": "medine-t4.l01.vocab-2#8", "type": "build", "item": "w:duwar", "extra": ["ب"] },
+    {
+      "id": "medine-t4.l01.vocab-2#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai un mal de tête.",
+      "answers": ["بِي صُدَاعٌ."],
+      "explain": "{ar|بِي} : « il y a en moi ». On l'emploie pour dire ce dont on souffre."
+    }
+  ]
+}

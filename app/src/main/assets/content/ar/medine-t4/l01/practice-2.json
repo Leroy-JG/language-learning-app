@@ -1,0 +1,91 @@
+{
+  "id": "medine-t4.l01.practice-2",
+  "type": "grammar",
+  "title": "Intransitif ou transitif ?",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l01.practice-2#1",
+      "type": "tip",
+      "title": "L'exercice du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre demande : {ar|مَيِّزِ اللَّازِمَ مِنَ الْمُتَعَدِّي فِيمَا يَلِي} (« distingue l'intransitif du transitif »). Rappel : le verbe transitif accepte le pronom {ar|ه} qui reprend son complément d'objet."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l01.practice-2#2",
+      "type": "sort",
+      "categories": [ { "fr": "intransitif ({ar|لَازِمٌ})" }, { "fr": "transitif ({ar|مُتَعَدٍّ})" } ],
+      "cards": [
+        { "ar": "يَشْرَحُ الْمُدَرِّسُ الدَّرْسَ مَرَّتَيْنِ.", "category": 1 },
+        { "ar": "ضَحِكَ الطُّلَّابُ.", "category": 0 },
+        { "ar": "رَجَعَ أَبِي الْبَارِحَةَ.", "category": 0 },
+        { "ar": "حَفِظْتُ الْقُرْآنَ وَأَنَا صَغِيرٌ.", "category": 1 },
+        { "ar": "اِجْلِسْ هُنَا.", "category": 0 },
+        { "ar": "اِفْتَحِ الْبَابَ، وَأَغْلِقِ النَّوَافِذَ.", "category": 1 },
+        { "ar": "نَامَ الطِّفْلُ.", "category": 0 },
+        { "ar": "قُمْتُ مِنَ النَّوْمِ مُتَأَخِّرًا.", "category": 0 }
+      ],
+      "instruction": "Le verbe de cette phrase a-t-il un complément d'objet direct ?",
+      "explain": "{ar|شَرَحَ}, {ar|حَفِظَ}, {ar|فَتَحَ} et {ar|أَغْلَقَ} ont un complément d'objet direct. {ar|ضَحِكَ}, {ar|رَجَعَ}, {ar|جَلَسَ}, {ar|نَامَ} et {ar|قَامَ} n'en ont pas : {ar|الْبَارِحَةَ} est un adverbe de temps, {ar|مُتَأَخِّرًا} un complément d'état."
+    },
+    {
+      "id": "medine-t4.l01.practice-2#3",
+      "type": "question",
+      "prompt": {
+        "fr": "Dans {ar|رَجَعَ أَبِي الْبَارِحَةَ} (« mon père est revenu hier »), pourquoi {ar|الْبَارِحَةَ} n'est-il pas un complément d'objet ?"
+      },
+      "choices": [
+        { "fr": "C'est un adverbe de temps" },
+        { "fr": "C'est le sujet du verbe" },
+        { "fr": "C'est un nom au génitif" }
+      ],
+      "answer": 0,
+      "explain": "{ar|الْبَارِحَةَ} dit quand : c'est un adverbe de temps, à l'accusatif. Le verbe {ar|رَجَعَ} reste intransitif."
+    },
+    {
+      "id": "medine-t4.l01.practice-2#4",
+      "type": "fill_gap",
+      "sentence": "رَأَيْتُ حَشَرَةً سَامَّةً فَقَتَلْتُ{0}.",
+      "fr": "J'ai vu un insecte venimeux et je l'ai tué.",
+      "gaps": [ { "answers": ["هَا"] } ],
+      "options": ["هَا", "هُ", "نِي"],
+      "explain": "Le livre : le verbe transitif accepte le pronom qui reprend son complément. {ar|حَشَرَةٌ} est féminin : {ar|قَتَلْتُهَا}."
+    },
+    {
+      "id": "medine-t4.l01.practice-2#5",
+      "type": "true_false",
+      "statement": { "fr": "Un verbe intransitif peut recevoir le pronom {ar|ه} qui reprend un complément d'objet." },
+      "answer": false,
+      "explain": "Faux : il n'a pas de complément d'objet à reprendre."
+    },
+    {
+      "id": "medine-t4.l01.practice-2#6",
+      "type": "spot",
+      "instruction": "Touche le verbe transitif.",
+      "words": ["حَفِظْتُ", "الْقُرْآنَ", "وَأَنَا", "صَغِيرٌ."],
+      "answers": [0],
+      "fr": "J'ai mémorisé le Coran quand j'étais petit.",
+      "explain": "{ar|حَفِظْتُ} a un complément d'objet : {ar|الْقُرْآنَ}. {ar|وَأَنَا صَغِيرٌ} est un complément d'état."
+    },
+    {
+      "id": "medine-t4.l01.practice-2#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai mémorisé le Coran.",
+      "answers": ["حَفِظْتُ الْقُرْآنَ."],
+      "explain": "{ar|حَفِظَ} est transitif : {ar|الْقُرْآنَ} est son complément d'objet, à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l01.practice-2#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les étudiants ont ri.",
+      "answers": ["ضَحِكَ الطُّلَّابُ."],
+      "explain": "{ar|ضَحِكَ} est intransitif : un état du corps, du modèle {ar|فَعِلَ}."
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "id": "medine-t4.l01.practice-3",
+  "type": "grammar",
+  "title": "Le verbe et sa préposition",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l01.practice-3#1",
+      "type": "tip",
+      "title": "Les phrases du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne six phrases où le verbe intransitif agit sur un nom grâce à une préposition. Il appelle le nom qui suit {ar|مَفْعُولٌ بِهِ غَيْرُ صَرِيحٍ}."
+        },
+        {
+          "type": "table",
+          "header": ["Phrase", "Sens"],
+          "rows": [
+            [
+              "{ar|غَضِبَ الْمُدَرِّسُ عَلَى الطَّالِبِ الْكَسْلَانِ.}",
+              "L'enseignant s'est mis en colère contre l'étudiant paresseux."
+            ],
+            ["{ar|ذَهَبْتُ بِالْمَرِيضِ إِلَى الْمُسْتَشْفَى.}", "J'ai emmené le malade à l'hôpital."],
+            ["{ar|نَظَرْتُ إِلَى الْجَبَلِ.}", "J'ai regardé la montagne."],
+            [
+              "{ar|فَمَنْ رَغِبَ عَنْ سُنَّتِي فَلَيْسَ مِنِّي.}",
+              "Celui qui se détourne de ma voie (ma {ar|سُنَّة}) n'est pas des miens. (hadith)"
+            ],
+            [
+              "{ar|أُرِيدُ أَنْ أَطَّلِعَ عَلَى مَنْهَجِ مَدْرَسَتِكَ.}",
+              "Je veux prendre connaissance du programme de ton école."
+            ],
+            ["{ar|لَا أَرْغَبُ فِي السَّفَرِ هٰذَا الْأُسْبُوعَ.}", "Je n'ai pas envie de voyager cette semaine."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l01.practice-3#2",
+      "type": "fill_gap",
+      "sentence": "أُرِيدُ أَنْ أَطَّلِعَ {0} مَنْهَجِ مَدْرَسَتِكَ.",
+      "fr": "Je veux prendre connaissance du programme de ton école.",
+      "gaps": [ { "answers": ["عَلَى"] } ],
+      "options": ["عَلَى", "مِنْ", "إِلَى"],
+      "explain": "{ar|اِطَّلَعَ عَلَى} : « prendre connaissance de »."
+    },
+    {
+      "id": "medine-t4.l01.practice-3#3",
+      "type": "fill_gap",
+      "sentence": "لَا أَرْغَبُ {0} السَّفَرِ هٰذَا الْأُسْبُوعَ.",
+      "fr": "Je n'ai pas envie de voyager cette semaine.",
+      "gaps": [ { "answers": ["فِي"] } ],
+      "options": ["فِي", "إِلَى", "مِنْ"],
+      "explain": "{ar|رَغِبَ فِي} : « avoir envie de »."
+    },
+    {
+      "id": "medine-t4.l01.practice-3#4",
+      "type": "sort",
+      "categories": [ { "ar": "عَلَى" }, { "ar": "إِلَى" }, { "ar": "فِي" } ],
+      "cards": [
+        { "fr": "se mettre en colère contre quelqu'un", "category": 0 },
+        { "fr": "prendre connaissance de quelque chose", "category": 0 },
+        { "fr": "aller (à la mosquée)", "category": 1 },
+        { "fr": "regarder (la montagne)", "category": 1 },
+        { "fr": "avoir envie de (voyager)", "category": 2 }
+      ],
+      "instruction": "Quelle préposition ce verbe demande-t-il ?",
+      "explain": "{ar|غَضِبَ عَلَى}, {ar|اِطَّلَعَ عَلَى}, {ar|ذَهَبَ إِلَى}, {ar|نَظَرَ إِلَى}, {ar|رَغِبَ فِي}."
+    },
+    {
+      "id": "medine-t4.l01.practice-3#5",
+      "type": "fill_gap",
+      "sentence": "فَمَنْ رَغِبَ {0} سُنَّتِي فَلَيْسَ مِنِّي.",
+      "fr": "Celui qui se détourne de ma voie n'est pas des miens.",
+      "gaps": [ { "answers": ["عَنْ"] } ],
+      "options": ["عَنْ", "فِي", "إِلَى"],
+      "explain": "{ar|رَغِبَ عَنْ} veut dire « se détourner de », le contraire de {ar|رَغِبَ فِي} (« avoir envie de »)."
+    },
+    {
+      "id": "medine-t4.l01.practice-3#6",
+      "type": "order",
+      "fr": "J'ai emmené le malade à l'hôpital.",
+      "answers": [["ذَهَبْتُ", "بِالْمَرِيضِ", "إِلَى", "الْمُسْتَشْفَى"]],
+      "punctuation": ".",
+      "explain": "{ar|ذَهَبَ بِ} : « emmener ». Puis {ar|إِلَى} + le lieu, au génitif."
+    },
+    {
+      "id": "medine-t4.l01.practice-3#7",
+      "type": "spot",
+      "instruction": "Touche le complément d'objet indirect.",
+      "words": ["نَظَرْتُ", "إِلَى", "الْجَبَلِ."],
+      "answers": [2],
+      "fr": "J'ai regardé la montagne.",
+      "explain": "{ar|الْجَبَلِ} : au génitif à cause de {ar|إِلَى}, mais il joue le rôle d'un complément d'objet."
+    },
+    {
+      "id": "medine-t4.l01.practice-3#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'enseignant s'est mis en colère contre l'étudiant paresseux.",
+      "answers": ["غَضِبَ الْمُدَرِّسُ عَلَى الطَّالِبِ الْكَسْلَانِ."],
+      "explain": "{ar|الطَّالِبِ} et {ar|الْكَسْلَانِ} sont au génitif : {ar|الْكَسْلَانِ} est l'adjectif de {ar|الطَّالِبِ}."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "id": "medine-t4.l01.practice-8",
+  "type": "grammar",
+  "title": "Mettre {ar|أَمْسَى} dans les phrases",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t4.l01.practice-8#1",
+      "type": "tip",
+      "title": "L'exercice du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre demande : {ar|أَدْخِلْ أَمْسَى عَلَى الْجُمَلِ الْآتِيَةِ} (« mets {ar|أَمْسَى} devant les phrases suivantes »). Le sujet reste au nominatif, le prédicat passe à l'accusatif."
+        },
+        {
+          "type": "table",
+          "header": ["Phrase", "Sens"],
+          "rows": [
+            ["{ar|الْجَوُّ مُعْتَدِلٌ.}", "Le temps est doux."],
+            ["{ar|نَحْنُ مُتْعَبُونَ.}", "Nous sommes fatigués."],
+            ["{ar|الْمَرِيضَةُ ضَعِيفَةٌ.}", "La malade est faible."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l01.practice-8#2",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le temps s'est retrouvé doux au soir.",
+      "answers": ["أَمْسَى الْجَوُّ مُعْتَدِلًا."],
+      "explain": "{ar|الْجَوُّ} reste au nominatif ; {ar|مُعْتَدِلًا} est à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l01.practice-8#3",
+      "type": "question",
+      "prompt": { "fr": "Après {ar|أَمْسَى}, quel est le cas du sujet ({ar|الْجَوُّ}) ?" },
+      "choices": [ { "fr": "Le nominatif" }, { "fr": "L'accusatif" }, { "fr": "Le génitif" } ],
+      "answer": 0,
+      "explain": "Le sujet de {ar|أَمْسَى} est son {ar|اِسْمٌ}, au nominatif ; son {ar|خَبَرٌ} est à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l01.practice-8#4",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Nous nous sommes retrouvés fatigués au soir.",
+      "answers": ["أَمْسَيْنَا مُتْعَبِينَ."],
+      "explain": "Le sujet est le {ar|نَا} de {ar|أَمْسَيْنَا} ; le prédicat {ar|مُتْعَبِينَ} est un pluriel masculin régulier à l'accusatif : le {ar|ي}."
+    },
+    {
+      "id": "medine-t4.l01.practice-8#5",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi écrit-on {ar|أَمْسَتِ الْمَرِيضَةُ ضَعِيفَةً} avec {ar|ت} à la fin du verbe ?" },
+      "choices": [
+        { "fr": "Le sujet {ar|الْمَرِيضَةُ} est féminin" },
+        { "fr": "Le verbe est au pluriel" },
+        { "fr": "Le verbe est à l'impératif" }
+      ],
+      "answer": 0,
+      "explain": "Le verbe s'accorde avec un sujet féminin : le {ar|ت} de {ar|أَمْسَتْ}. Il porte une kasra devant l'article ({ar|أَمْسَتِ الْمَرِيضَةُ})."
+    },
+    {
+      "id": "medine-t4.l01.practice-8#6",
+      "type": "true_false",
+      "statement": { "fr": "Après {ar|أَمْسَى}, le prédicat est au nominatif." },
+      "answer": false,
+      "explain": "Le prédicat de {ar|أَمْسَى} est à l'accusatif : {ar|مُعْتَدِلًا}, {ar|ضَعِيفَةً}."
+    },
+    {
+      "id": "medine-t4.l01.practice-8#7",
+      "type": "spot",
+      "instruction": "Touche le prédicat de {ar|أَمْسَى}.",
+      "words": ["أَمْسَى", "الْجَوُّ", "مُعْتَدِلًا."],
+      "answers": [2],
+      "fr": "Le temps s'est retrouvé doux au soir.",
+      "explain": "{ar|الْجَوُّ} est son sujet (nominatif) ; {ar|مُعْتَدِلًا} est son prédicat (accusatif)."
+    },
+    {
+      "id": "medine-t4.l01.practice-8#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "La malade s'est retrouvée faible au soir.",
+      "answers": ["أَمْسَتِ الْمَرِيضَةُ ضَعِيفَةً."],
+      "explain": "Le verbe est féminin ({ar|أَمْسَتِ}), le sujet au nominatif, le prédicat à l'accusatif avec tanwin."
+    }
+  ]
+}

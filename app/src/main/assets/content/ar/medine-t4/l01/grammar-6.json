@@ -1,0 +1,128 @@
+{
+  "id": "medine-t4.l01.grammar-6",
+  "type": "grammar",
+  "title": "Le doublement pour dire « beaucoup »",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l01.grammar-6#1",
+      "type": "tip",
+      "title": "Un autre sens de {ar|فَعَّلَ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le doublement ne sert pas seulement à rendre un verbe transitif. Le professeur donne un autre sens du modèle {ar|فَعَّلَ} : {ar|التَّكْثِيرُ} (faire l'action beaucoup) ou {ar|الْمُبَالَغَةُ} (la faire à fond)."
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "Sens du professeur", "En français"],
+          "rows": [
+            ["{ar|جَوَّلَ}", "{ar|جَالَ كَثِيرًا}", "il a beaucoup circulé"],
+            ["{ar|طَوَّفَ}", "{ar|طَافَ كَثِيرًا}", "il a fait beaucoup de tours"],
+            ["{ar|قَتَّلَ}", "{ar|بَالَغَ فِي الْقَتْلِ}", "il a tué en masse"],
+            ["{ar|كَسَّرَ}", "{ar|بَالَغَ فِي الْكَسْرِ}", "il a brisé en morceaux"],
+            ["{ar|قَطَّعَ}", "{ar|بَالَغَ فِي الْقَطْعِ}", "il a coupé en morceaux"],
+            ["{ar|عَدَّدَ}", "{ar|عَدَّ كَثِيرًا}", "il a compté et recompté"]
+          ]
+        }
+      ]
+    },
+    { "id": "medine-t4.l01.grammar-6#2", "type": "present", "item": "w:takthir" },
+    { "id": "medine-t4.l01.grammar-6#3", "type": "present", "item": "w:mubalagha" },
+    {
+      "id": "medine-t4.l01.grammar-6#4",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|عَدَّدَ} ?" },
+      "choices": [ { "fr": "Compter beaucoup" }, { "fr": "Compter un peu" }, { "fr": "Ne pas compter" } ],
+      "answer": 0,
+      "explain": "{ar|عَدَّدَ} vient de {ar|عَدَّ} (« compter »), avec l'idée de « beaucoup » : {ar|عَدَّ كَثِيرًا}."
+    },
+    {
+      "id": "medine-t4.l01.grammar-6#5",
+      "type": "tip",
+      "title": "Beaucoup d'objets, ou un objet à fond",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Phrase", "Ce que dit le doublement"],
+          "rows": [
+            ["{ar|كَسَّرْتُ الْأَقْلَامَ.} « J'ai brisé les stylos. »", "{ar|التَّكْثِيرُ} : beaucoup de stylos"],
+            [
+              "{ar|كَسَّرْتُ الْقَلَمَ.} « J'ai brisé le stylo en mille morceaux. »",
+              "{ar|الْمُبَالَغَةُ} : un seul stylo, mais à fond"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l01.grammar-6#6",
+      "type": "tip",
+      "title": "Dans le Coran",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre cite six versets avec un verbe doublé. Dans chacun, la shadda dit « beaucoup » :"
+        },
+        {
+          "type": "table",
+          "header": ["Verset", "Verbe doublé", "Ce que dit la shadda"],
+          "rows": [
+            [
+              "Coran 7:40 : {ar|لَا تُفَتَّحُ لَهُمْ أَبْوَابُ السَّمَاءِ}",
+              "{ar|تُفَتَّحُ}",
+              "plusieurs portes qu'on ouvre"
+            ],
+            ["Coran 104:2 : {ar|الَّذِي جَمَعَ مَالًا وَعَدَّدَهُ}", "{ar|عَدَّدَ}", "compter et recompter"],
+            ["Coran 7:127 : {ar|سَنُقَتِّلُ أَبْنَاءَهُمْ}", "{ar|نُقَتِّلُ}", "tuer en grand nombre"],
+            ["Coran 12:23 : {ar|وَغَلَّقَتِ الْأَبْوَابَ}", "{ar|غَلَّقَتْ}", "fermer toutes les portes à fond"],
+            [
+              "Coran 34:19 : {ar|وَمَزَّقْنَاهُمْ كُلَّ مُمَزَّقٍ}",
+              "{ar|مَزَّقَ}",
+              "mettre en pièces de tous côtés"
+            ],
+            ["Coran 2:49 : {ar|يُذَبِّحُونَ أَبْنَاءَكُمْ}", "{ar|يُذَبِّحُونَ}", "égorger en masse"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l01.grammar-6#7",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|كَسَّرْتُ الْأَقْلَامَ}, que dit le doublement de {ar|كَسَّرْتُ} ?" },
+      "choices": [
+        { "fr": "J'ai brisé beaucoup de stylos ({ar|التَّكْثِيرُ})" },
+        { "fr": "J'ai brisé un seul stylo, doucement" },
+        { "fr": "Je n'ai brisé aucun stylo" }
+      ],
+      "answer": 0,
+      "explain": "Le pluriel {ar|الْأَقْلَامَ} et la shadda disent « beaucoup » : c'est {ar|التَّكْثِيرُ}."
+    },
+    {
+      "id": "medine-t4.l01.grammar-6#8",
+      "type": "fill_gap",
+      "sentence": "كَسَّرْتُ {0}.",
+      "fr": "J'ai brisé le stylo en mille morceaux.",
+      "gaps": [ { "answers": ["الْقَلَمَ"] } ],
+      "options": ["الْقَلَمَ", "الْأَقْلَامَ"],
+      "explain": "Un seul objet brisé à fond : {ar|الْمُبَالَغَةُ}. Pour plusieurs stylos, on dirait {ar|كَسَّرْتُ الْأَقْلَامَ}."
+    },
+    {
+      "id": "medine-t4.l01.grammar-6#9",
+      "type": "spot",
+      "instruction": "Touche le verbe qui dit « beaucoup ».",
+      "words": ["جَوَّلَ", "الطَّالِبُ", "فِي", "الْمَدِينَةِ."],
+      "answers": [0],
+      "fr": "L'étudiant a beaucoup circulé dans la ville.",
+      "explain": "{ar|جَوَّلَ} vient de {ar|جَالَ} (« circuler »), avec le doublement qui dit « beaucoup »."
+    },
+    {
+      "id": "medine-t4.l01.grammar-6#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd a beaucoup circulé.",
+      "answers": ["جَوَّلَ زَيْدٌ."],
+      "explain": "{ar|جَوَّلَ} : {ar|جَالَ كَثِيرًا}."
+    }
+  ]
+}
