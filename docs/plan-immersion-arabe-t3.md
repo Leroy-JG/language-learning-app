@@ -52,7 +52,11 @@ Le palier est un réglage par chapitre (`"immersion": 0 à 4` dans `chapter.json
 
 Le coût monte avec le palier, ce qui est voulu : le palier 1 est quasi gratuit et sert à vérifier que l'idée plaît avant d'investir.
 
-**Défis et grand défi** : leurs consignes par défaut suivent le palier du chapitre après lequel ils sont placés. Leurs énoncés viennent des formulaires du professeur : on les garde en français sauf décision contraire (voir § 8).
+**Défis et grand défi** : leurs consignes par défaut suivent le palier du chapitre après lequel ils sont placés. Leurs énoncés viennent des formulaires du professeur, **dont certains étaient déjà en arabe** (`ما أنواع الواو`, `ما أوزان اسم المكان والزمان`, `الفعل هو نوعان اثنان`, voir `docs/sources-quiz-t3.md`) ; dans l'app ils ont été réécrits en français précis pour que la réponse soit unique (235 énoncés de question, 143 courts du type « Quel est le sens de … ? » et 137 longs, tous en français aujourd'hui). Décision : **les énoncés repassent en arabe selon le palier**, le français actuel devenant l'aide « FR » (rien de la précision n'est perdu) :
+- énoncés courts (« Quel est le sens de `X` ? » → `مَا مَعْنَى X؟`) : dès le palier 2 (défi 4 et suivants) ;
+- énoncés longs et conceptuels : dès le palier 3 (défis 8 à 11 et grand défi) ;
+- un énoncé dont l'unicité de la réponse dépend du français (ex. le signe `+`, « selon le nombre de lettres de sa racine ») garde son français.
+Les formulaires collés par l'utilisateur ne sont pas conservés dans le dépôt (seulement les notes) : le sens de chaque énoncé vient du français actuel.
 
 ## 4. Le lexique de la classe (chapitre 1)
 
@@ -120,7 +124,7 @@ Prudence : ce code ne se compile pas ici. Petites étapes, relecture soignée de
 | Titres de sections | 124 → `titleAr` (≈ 8 titres récurrents : « Des mots nouveaux », « Le texte du livre », « Les exercices du livre », « Bilan du chapitre »…) | table fixe, relue une fois |
 | Résumés arabes `الْخُلَاصَةُ` | ≈ 40 (chapitres 8 à 17) | à la main, phrases courtes avec le vocabulaire déjà connu |
 | Introductions des exercices du livre | 1 par exercice du livre, palier 4 seulement | citation de la consigne du livre en arabe (+ français sur un appui) |
-| Défis et examen | consignes par défaut seulement | aucune réécriture |
+| Défis et examen | consignes par défaut (palier du chapitre) ; 143 énoncés courts dès le palier 2, 137 énoncés longs dès le palier 3, avec le français actuel en `hint` | modèle `مَا مَعْنَى X؟` pour les courts ; à la main, relus un par un pour les longs |
 
 ### 5.3 Documentation et procédure
 
@@ -147,12 +151,14 @@ Entre deux paliers, on peut s'arrêter : l'app reste cohérente, chaque palier e
 | Rendu de l'arabe (alignement, taille, thème sombre) | Test sur téléphone dès l'étape 2, `ArabicText` réutilisé |
 | Interface compilée seulement sur GitHub Actions | Petites livraisons, logs de la CI relus à chaque fois |
 | Progression perdue | Aucun id renommé, aucune migration : seuls des champs facultatifs sont ajoutés |
-| Texte français du professeur modifié par erreur | Défis et traductions non touchés ; écrans modifiés limités aux champs `instructionAr`, `hint`, `titleAr`, énoncés de questions de texte |
+| Texte français du professeur modifié par erreur | Traductions du vocabulaire et corrections non touchées ; le français actuel des défis est conservé dans `hint` ; écrans modifiés limités aux champs `instructionAr`, `hint`, `titleAr` et aux énoncés de questions (textes et défis) |
 
-## 8. Points à trancher avant de commencer
+## 8. Décisions de l'utilisateur
 
-1. **Découpage en paliers** (1–3 / 4–7 / 8–12 / 13–17) : on garde, ou on commence l'arabe plus tôt ou plus tard ?
-2. **Défis et grand défi** : garder les énoncés du professeur en français (proposé), ou les passer en arabe aussi dans les derniers paliers ?
-3. **Mots des titres** : comment les livres du professeur appellent-ils « exercice », « texte », « mots nouveaux » ? (Les PDF ne sont pas dans le dépôt : les mots proposés — `التَّمْرِينُ`, `النَّصُّ`, `الْمُفْرَدَاتُ`… — seront relus, mais l'idéal est d'utiliser les siens.)
-4. **Interface de l'app** (boutons, « Bravo ! », messages) : elle reste en français (règle du projet) ; on peut y ajouter à la fin quelques mots arabes d'encouragement (`أَحْسَنْتَ!`) si tu veux.
-5. **Genre de l'impératif** : masculin singulier par défaut (comme dans les livres). Si l'élève est une femme, on peut prévoir une option féminin (`اِخْتَارِي`…). À toi de dire.
+1. **Paliers** (1–3 / 4–7 / 8–12 / 13–17) : **validés**.
+2. **Défis et grand défi** : les énoncés du professeur étaient en partie en arabe ; ils repassent en arabe selon le palier (voir § 3).
+3. **Mots des titres** : laissés au choix de Claude. Mots retenus, ceux de tout livre d'arabe pour étrangers, **à faire relire** : `الْمُفْرَدَاتُ الْجَدِيدَةُ` (des mots nouveaux), `النَّصُّ` (le texte du livre), `التَّدْرِيبَاتُ` (les exercices du livre), `اِخْتِبَارُ الدَّرْسِ` (bilan du chapitre), `التَّمْرِينُ الْأَوَّلُ`… (exercice 1…). Si les livres du professeur emploient d'autres mots, on les prendra.
+4. **Interface de l'app** : elle reste en français ; pas d'arabe systématique dans les boutons ni les messages. On ne fait que ce qui est logique dans un livre d'exercices d'arabe de ce niveau (consignes, titres d'exercices, questions).
+5. **Mots d'encouragement arabes** : oui, **très légers et rares** (quelques `أَحْسَنْتَ!` par-ci par-là, pas à chaque exercice ; par exemple à la fin d'une activité réussie, tirés au hasard avec une faible probabilité). Impératif au masculin singulier par défaut, comme dans les livres ; pas d'option au féminin pour l'instant.
+
+Lecture à confirmer : les réponses 4 et 5 de l'utilisateur ont été comprises ainsi (interface : pas d'arabe systématique ; encouragements : oui mais rarement).
