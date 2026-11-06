@@ -511,6 +511,7 @@ fun McqContent(p: PreparedMcq, vm: PlayerViewModel, playback: Playback) {
                 McqMode.AUDIO_AR -> R.string.consigne_ar_mcq_audio_ar
                 McqMode.ICON_AR -> R.string.consigne_ar_mcq_icon_ar
             },
+            p.screen.instructionAr,
         )
         ContextView(p.screen, playback)
         when (mode) {
@@ -542,7 +543,7 @@ private fun choiceState(index: Int, selected: Int?, correct: Int, checked: Boole
 fun QuestionContent(p: PreparedQuestion, vm: PlayerViewModel, playback: Playback) {
     AutoPlay(vm.turn, playback, p.screen.prompt.ar?.let { Sound.OfText(it) })
     Column(verticalArrangement = Arrangement.spacedBy(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        InstructionLine(p.screen.instruction, R.string.instruction_question, R.string.consigne_ar_question)
+        InstructionLine(p.screen.instruction, R.string.instruction_question, R.string.consigne_ar_question, p.screen.instructionAr)
         ContextView(p.screen, playback)
         TxtView(p.screen.prompt, playback, prompt = true)
         Spacer(Modifier.height(4.dp))
@@ -562,7 +563,7 @@ fun QuestionContent(p: PreparedQuestion, vm: PlayerViewModel, playback: Playback
 fun MultiContent(p: PreparedMulti, vm: PlayerViewModel, playback: Playback) {
     AutoPlay(vm.turn, playback, p.screen.prompt.ar?.let { Sound.OfText(it) })
     Column(verticalArrangement = Arrangement.spacedBy(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        InstructionLine(p.screen.instruction, R.string.instruction_multi, R.string.consigne_ar_multi)
+        InstructionLine(p.screen.instruction, R.string.instruction_multi, R.string.consigne_ar_multi, p.screen.instructionAr)
         ContextView(p.screen, playback)
         TxtView(p.screen.prompt, playback, prompt = true)
         Spacer(Modifier.height(4.dp))
@@ -599,7 +600,7 @@ fun TrueFalseContent(p: PreparedTrueFalse, vm: PlayerViewModel, playback: Playba
     val st = p.screen.statement
     AutoPlay(vm.turn, playback, st.ar?.let { Sound.OfText(it) })
     Column(verticalArrangement = Arrangement.spacedBy(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        InstructionLine(p.screen.instruction, R.string.instruction_true_false, R.string.consigne_ar_true_false)
+        InstructionLine(p.screen.instruction, R.string.instruction_true_false, R.string.consigne_ar_true_false, p.screen.instructionAr)
         ContextView(p.screen, playback)
         if (st.ar != null) SpokenArabic(st.ar!!, onPlay = { playback.play(Sound.OfText(st.ar!!)) }, size = 32)
         else RichText(st.fr, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
@@ -645,6 +646,7 @@ fun TypingContent(p: PreparedTyping, vm: PlayerViewModel, playback: Playback) {
                 TypingAsk.AUDIO -> R.string.consigne_ar_typing_audio
                 TypingAsk.QUESTION -> R.string.consigne_ar_typing_question
             },
+            screen.instructionAr,
         )
         ContextView(screen, playback)
         when (screen.ask) {
@@ -688,7 +690,7 @@ fun TypingContent(p: PreparedTyping, vm: PlayerViewModel, playback: Playback) {
 fun FillGapContent(p: PreparedFillGap, vm: PlayerViewModel, playback: Playback) {
     val checked = vm.feedback != null
     Column(verticalArrangement = Arrangement.spacedBy(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        InstructionLine(p.screen.instruction, R.string.instruction_fill_gap, R.string.consigne_ar_fill_gap)
+        InstructionLine(p.screen.instruction, R.string.instruction_fill_gap, R.string.consigne_ar_fill_gap, p.screen.instructionAr)
         ContextView(p.screen, playback)
         RtlFlow {
             for (part in p.parts) when (part) {
@@ -745,7 +747,7 @@ fun OrderContent(p: PreparedOrder, vm: PlayerViewModel, playback: Playback) {
     val checked = vm.feedback != null
     val correct = vm.feedback?.verdict == AnswerMatcher.Verdict.CORRECT
     Column(verticalArrangement = Arrangement.spacedBy(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        InstructionLine(p.screen.instruction, R.string.instruction_order, R.string.consigne_ar_order)
+        InstructionLine(p.screen.instruction, R.string.instruction_order, R.string.consigne_ar_order, p.screen.instructionAr)
         ContextView(p.screen, playback)
         RichText(p.screen.fr, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
         Box(
@@ -799,7 +801,7 @@ fun MatchContent(p: PreparedMatch, vm: PlayerViewModel, playback: Playback) {
         }
     }
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        InstructionLine(p.screen.instruction, R.string.instruction_match, R.string.consigne_ar_match)
+        InstructionLine(p.screen.instruction, R.string.instruction_match, R.string.consigne_ar_match, p.screen.instructionAr)
         ContextView(p.screen, playback)
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) {

@@ -114,6 +114,10 @@ class ValidatorTest {
             "\"type\": \"quiz\"", "\"type\": \"test\"", "ne contient que des écrans question ou multi"),
         Mutation("palier d'immersion hors des bornes", "medine-t3/l01/chapter.json",
             "\"immersion\": 1", "\"immersion\": 9", "palier d'immersion"),
+        Mutation("consigne arabe non vocalisée", "medine-t3/l06/grammar-1.json",
+            "\"instructionAr\": \"عَيِّنْ أَسْمَاءَ الْمَكَانِ.\"", "\"instructionAr\": \"عين أسماء المكان.\"", "non vocalisé"),
+        Mutation("consigne arabe avec une balise", "medine-t3/l06/grammar-1.json",
+            "\"instructionAr\": \"عَيِّنْ أَسْمَاءَ الْمَكَانِ.\"", "\"instructionAr\": \"{ar|عَيِّنْ أَسْمَاءَ الْمَكَانِ.}\"", "sans balise"),
     )
 
     @TestFactory

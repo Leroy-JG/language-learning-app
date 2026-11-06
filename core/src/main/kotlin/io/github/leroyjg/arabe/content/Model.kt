@@ -128,6 +128,12 @@ sealed interface Screen {
 /** Écran qui attend une réponse (tous sauf présentation, astuce et dialogue). */
 sealed interface Exercise : Screen {
     val instruction: String?
+
+    /**
+     * La consigne en arabe (immersion progressive, voir [Immersion]) ; elle s'ajoute à [instruction], qui reste
+     * la version française et sert d'aide (bouton « FR »). Sans [instruction], elle est refusée.
+     */
+    val instructionAr: String?
     val context: ScreenContext?
     val explain: String?
 }
@@ -156,6 +162,7 @@ data class McqScreen(
     val item: String,
     val distractors: List<String>? = null,
     override val instruction: String? = null,
+    override val instructionAr: String? = null,
     override val context: ScreenContext? = null,
     override val explain: String? = null,
 ) : Exercise
@@ -174,6 +181,7 @@ data class MatchScreen(
     val mode: MatchMode,
     val items: List<String>,
     override val instruction: String? = null,
+    override val instructionAr: String? = null,
     override val context: ScreenContext? = null,
     override val explain: String? = null,
 ) : Exercise
@@ -190,6 +198,7 @@ data class FillGapScreen(
     val gaps: List<Gap>,
     val options: List<String>,
     override val instruction: String? = null,
+    override val instructionAr: String? = null,
     override val context: ScreenContext? = null,
     override val explain: String? = null,
 ) : Exercise
@@ -203,6 +212,7 @@ data class OrderScreen(
     val punctuation: String? = null,
     val distractors: List<String>? = null,
     override val instruction: String? = null,
+    override val instructionAr: String? = null,
     override val context: ScreenContext? = null,
     override val explain: String? = null,
 ) : Exercise
@@ -224,6 +234,7 @@ data class TypingScreen(
     val fr: String? = null,
     val question: String? = null,
     override val instruction: String? = null,
+    override val instructionAr: String? = null,
     override val context: ScreenContext? = null,
     override val explain: String? = null,
 ) : Exercise
@@ -238,6 +249,7 @@ data class TrueFalseScreen(
     val statement: Statement,
     val answer: Boolean,
     override val instruction: String? = null,
+    override val instructionAr: String? = null,
     override val context: ScreenContext? = null,
     override val explain: String? = null,
 ) : Exercise
@@ -253,6 +265,7 @@ data class QuestionScreen(
     /** Poids de la question dans un quiz noté (ignoré ailleurs). */
     val points: Int = 1,
     override val instruction: String? = null,
+    override val instructionAr: String? = null,
     override val context: ScreenContext? = null,
     override val explain: String? = null,
 ) : Exercise
@@ -268,6 +281,7 @@ data class MultiScreen(
     val shuffle: Boolean = true,
     val points: Int = 1,
     override val instruction: String? = null,
+    override val instructionAr: String? = null,
     override val context: ScreenContext? = null,
     override val explain: String? = null,
 ) : Exercise
@@ -289,6 +303,7 @@ data class SortScreen(
     val categories: List<Txt>,
     val cards: List<SortCard>,
     override val instruction: String? = null,
+    override val instructionAr: String? = null,
     override val context: ScreenContext? = null,
     override val explain: String? = null,
 ) : Exercise
@@ -299,6 +314,7 @@ data class SortScreen(
 data class SpotScreen(
     override val id: String,
     override val instruction: String,
+    override val instructionAr: String? = null,
     val words: List<String>,
     val answers: List<Int>,
     val fr: String? = null,
@@ -314,6 +330,7 @@ data class BuildScreen(
     val item: String,
     val extra: List<String> = emptyList(),
     override val instruction: String? = null,
+    override val instructionAr: String? = null,
     override val context: ScreenContext? = null,
     override val explain: String? = null,
 ) : Exercise
@@ -332,6 +349,7 @@ data class MemoryScreen(
     val mode: MemoryMode,
     val items: List<String>,
     override val instruction: String? = null,
+    override val instructionAr: String? = null,
     override val context: ScreenContext? = null,
     override val explain: String? = null,
 ) : Exercise

@@ -100,7 +100,7 @@ fun SortContent(p: PreparedSort, vm: PlayerViewModel, playback: Playback) {
         }
     }
     Column(verticalArrangement = Arrangement.spacedBy(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        InstructionLine(p.screen.instruction, R.string.instruction_sort, R.string.consigne_ar_sort)
+        InstructionLine(p.screen.instruction, R.string.instruction_sort, R.string.consigne_ar_sort, p.screen.instructionAr)
         ContextView(p.screen, playback)
         Text(
             if (current < p.cards.size) stringResource(R.string.sort_progress, current + 1, p.cards.size)
@@ -184,11 +184,6 @@ private fun CategoryLabel(t: Txt) {
     else RichText(t.fr.orEmpty(), style = MaterialTheme.typography.titleSmall, textAlign = TextAlign.Center)
 }
 
-@Composable
-private fun GameInstruction(text: String) {
-    RichText(text, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-}
-
 // ---------------------------------------------------------------- repérer
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -197,7 +192,7 @@ fun SpotContent(p: PreparedSpot, vm: PlayerViewModel, playback: Playback) {
     val checked = vm.feedback != null
     val answers = p.screen.answers.toSet()
     Column(verticalArrangement = Arrangement.spacedBy(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        GameInstruction(p.screen.instruction)
+        ExplicitInstruction(p.screen.instruction, p.screen.instructionAr)
         ContextView(p.screen, playback)
         SpeakerButton(onClick = { playback.play(Sound.OfText(p.sentence)) })
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
@@ -238,7 +233,7 @@ fun BuildContent(p: PreparedBuild, vm: PlayerViewModel, playback: Playback) {
     val haptics = rememberHaptics()
     val eraseLabel = stringResource(R.string.build_erase)
     Column(verticalArrangement = Arrangement.spacedBy(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        InstructionLine(p.screen.instruction, R.string.instruction_build, R.string.consigne_ar_build)
+        InstructionLine(p.screen.instruction, R.string.instruction_build, R.string.consigne_ar_build, p.screen.instructionAr)
         ContextView(p.screen, playback)
         if (p.screen.context == null) ContentIcon(p.target.icon, size = 96.dp)
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -320,7 +315,7 @@ fun MemoryContent(p: PreparedMemory, vm: PlayerViewModel, playback: Playback) {
     }
     val columns = if (p.cards.size % 3 == 0) 3 else 4
     Column(verticalArrangement = Arrangement.spacedBy(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        InstructionLine(p.screen.instruction, R.string.instruction_memory, R.string.consigne_ar_memory)
+        InstructionLine(p.screen.instruction, R.string.instruction_memory, R.string.consigne_ar_memory, p.screen.instructionAr)
         ContextView(p.screen, playback)
         Text(
             stringResource(R.string.memory_progress, vm.memoryFound.size, p.pairCount),

@@ -44,6 +44,17 @@ class ImmersionTest {
     }
 
     @Test
+    fun `les chapitres 4 à 7 du tome 3 sont au palier 2 et ont des consignes arabes écrites à la main`() {
+        for (code in listOf("l04", "l05", "l06", "l07")) {
+            val chapter = TestContent.course.chapter("medine-t3.$code")!!
+            assertEquals(2, chapter.file.immersion, code)
+            val exercises = chapter.activities.flatMap { it.screens }.filterIsInstance<Exercise>()
+            assertTrue(exercises.count { it.instructionAr != null } >= 20, "$code : consignes arabes attendues")
+            assertTrue(exercises.all { it.instructionAr == null || it.instruction != null }, "$code : arabe sans français")
+        }
+    }
+
+    @Test
     fun `les chapitres du tome 3 déjà en immersion ont un palier valide`() {
         val levels = TestContent.course.chapters.map { it.file.immersion }
         assertTrue(levels.all { it in Immersion.MIN..Immersion.MAX })

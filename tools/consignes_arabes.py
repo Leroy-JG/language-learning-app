@@ -1,0 +1,124 @@
+"""Ajoute la consigne en arabe (`instructionAr`) aux consignes écrites à la main d'un chapitre du tome 3.
+
+Usage (depuis la racine du dépôt) :
+    python3 tools/consignes_arabes.py l04 l05 l06 l07            # affiche seulement (rien n'est écrit)
+    python3 tools/consignes_arabes.py l04 l05 l06 l07 --ecrire   # écrit `instructionAr` dans les fichiers
+
+Principe (voir docs/plan-immersion-arabe-t3.md) : correspondance EXACTE entre une consigne française connue et sa
+consigne arabe, écrite une fois pour toutes dans CONSIGNES ci-dessous et relue par des relecteurs indépendants.
+Une consigne absente de la table reste en français (elle porte une information, ou son arabe n'est pas
+assez sûr) : on n'invente jamais une phrase arabe pour une consigne nouvelle. Pour en ajouter une, l'écrire dans
+la table, la faire relire, puis relancer le script. Les fichiers sont réécrits avec la même mise en forme
+(`generateur_contenu.dump`), donc seule la ligne `instructionAr` change.
+"""
+import json
+import os
+import pathlib
+import re
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+os.environ.setdefault("LURATA_NIVEAU", "medine-t3")
+os.environ.setdefault("LURATA_CHAPITRE", "04")
+import generateur_contenu as g  # noqa: E402
+
+RACINE = pathlib.Path(__file__).resolve().parent.parent / "app/src/main/assets/content/ar/medine-t3"
+NB = chr(0xA0)  # espace insécable
+
+# Lexique : un terme de grammaire, ses formes déclinées (déjà vocalisées) pour les phrases de consigne.
+# « اسْمَ الْفَاعِلِ » : objet de عَيِّنْ / اُكْتُبْ (accusatif) ; pluriel d'un nom annexé (أَسْمَاءَ …).
+PARTICIPE_ACTIF = "اسْمَ الْفَاعِلِ"
+PARTICIPE_PASSIF = "اسْمَ الْمَفْعُولِ"
+NOM_OUTIL = "اسْمَ الْآلَةِ"
+NOM_LIEU = "اسْمَ الْمَكَانِ"
+NOM_TEMPS = "اسْمَ الزَّمَانِ"
+VERBE_CREUX = "الْفِعْلَ الْأَجْوَفَ"
+PASSIF = "الْمَبْنِيِّ لِلْمَجْهُولِ"      # « le passif », après إِلَى / مِنْ : génitif
+PASSIF_ACC = "الْمَبْنِيَّ لِلْمَجْهُولِ"  # « passif », adjectif d'un nom à l'accusatif
+
+CONSIGNES = {
+    # ---- repérer (spot) : « Touche … » = عَيِّنْ
+    "Touche le participe actif.": f"عَيِّنِ {PARTICIPE_ACTIF}.",
+    "Touche le participe passif.": f"عَيِّنِ {PARTICIPE_PASSIF}.",
+    "Touche le nom d'outil.": f"عَيِّنِ {NOM_OUTIL}.",
+    "Touche le nom de lieu.": f"عَيِّنِ {NOM_LIEU}.",
+    "Touche le nom de temps.": f"عَيِّنِ {NOM_TEMPS}.",
+    "Touche le nom de lieu ou de temps.": "عَيِّنِ اسْمَ الْمَكَانِ أَوِ الزَّمَانِ.",
+    "Touche le verbe creux.": f"عَيِّنِ {VERBE_CREUX}.",
+    "Touche le verbe creux au passif.": f"عَيِّنِ {VERBE_CREUX} {PASSIF_ACC}.",
+    "Touche les participes actifs.": "عَيِّنْ أَسْمَاءَ الْفَاعِلِينَ.",
+    "Touche les participes passifs.": "عَيِّنْ أَسْمَاءَ الْمَفْعُولِينَ.",
+    "Touche les noms d'outil.": "عَيِّنْ أَسْمَاءَ الْآلَةِ.",
+    "Touche les noms de lieu.": "عَيِّنْ أَسْمَاءَ الْمَكَانِ.",
+    # ---- écrire (typing) : « Écris … » = اُكْتُبْ
+    "Écris le nom de lieu de ce verbe.": f"اُكْتُبِ {NOM_LIEU} مِنْ هٰذَا الْفِعْلِ.",
+    "Écris le participe actif de ce verbe.": f"اُكْتُبِ {PARTICIPE_ACTIF} مِنْ هٰذَا الْفِعْلِ.",
+    "Écris le participe actif tiré de ce verbe.": f"اُكْتُبِ {PARTICIPE_ACTIF} مِنْ هٰذَا الْفِعْلِ.",
+    "Écris le participe passif tiré de ce verbe au passif.": f"اُكْتُبِ {PARTICIPE_PASSIF} مِنْ هٰذَا الْفِعْلِ {PASSIF}.",
+    "Écris le présent de ce verbe.": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+    "Écris le présent passif de ce verbe.": f"اُكْتُبِ الْمُضَارِعَ {PASSIF_ACC} مِنْ هٰذَا الْفِعْلِ.",
+    "Écris le passé passif de ce verbe.": f"اُكْتُبِ الْمَاضِيَ {PASSIF_ACC} مِنْ هٰذَا الْفِعْلِ.",
+    "Écris le nom de lieu ou de temps de ce verbe.": "اُكْتُبِ اسْمَ الْمَكَانِ أَوِ الزَّمَانِ مِنْ هٰذَا الْفِعْلِ.",
+}
+
+# « Écris le nom d'outil de ce verbe, sur le modèle {ar|مِفْعَلَةٌ}. » : le modèle est repris tel quel.
+MODELE = re.compile(r"^Écris le nom d'outil de ce verbe, sur le modèle \{ar\|([^}]+)\}\.$")
+MODELES_OUTIL = {"مِفْعَلٌ", "مِفْعَالٌ", "مِفْعَلَةٌ"}
+
+
+def arabe_pour(francais: str):
+    """La consigne arabe qui correspond exactement à [francais], ou None."""
+    clef = francais.replace(NB, " ")
+    if clef in CONSIGNES:
+        return CONSIGNES[clef]
+    m = MODELE.match(clef)
+    if m and m.group(1) in MODELES_OUTIL:
+        return f"اُكْتُبِ {NOM_OUTIL} مِنْ هٰذَا الْفِعْلِ، وَزْنُهُ {m.group(1)}."
+    return None
+
+
+def traiter(chapitre: str, ecrire: bool):
+    faits, restes = 0, {}
+    for chemin in sorted((RACINE / chapitre).glob("*.json")):
+        if chemin.name in ("chapter.json", "items.json"):
+            continue
+        brut = chemin.read_text(encoding="utf-8")
+        donnees = json.loads(brut)
+        change = False
+        for ecran in donnees.get("screens", []):
+            fr = ecran.get("instruction")
+            if not fr or "instructionAr" in ecran:
+                continue
+            ar = arabe_pour(fr)
+            if ar is None:
+                restes[fr] = restes.get(fr, 0) + 1
+                continue
+            neuf = {}
+            for k, v in ecran.items():
+                neuf[k] = v
+                if k == "instruction":
+                    neuf["instructionAr"] = ar
+            ecran.clear()
+            ecran.update(neuf)
+            faits += 1
+            change = True
+        if change and ecrire:
+            chemin.write_text(g.dump(g.conv(donnees)) + "\n", encoding="utf-8")
+    return faits, restes
+
+
+def main():
+    ecrire = "--ecrire" in sys.argv
+    chapitres = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if not chapitres:
+        sys.exit(__doc__)
+    for chapitre in chapitres:
+        faits, restes = traiter(chapitre, ecrire)
+        verbe = "écrites" if ecrire else "à écrire"
+        print(f"{chapitre} : {faits} consignes arabes {verbe} ; {sum(restes.values())} restent en français")
+        for fr, n in sorted(restes.items(), key=lambda x: -x[1])[:60]:
+            print(f"    {n:3d} × {fr}")
+
+
+if __name__ == "__main__":
+    main()

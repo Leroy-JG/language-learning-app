@@ -71,7 +71,7 @@ class Validator(
         // ---------- textes ----------
 
         /** Texte arabe ; [vocalized] exige des harakat sur chaque mot de deux lettres ou plus. */
-        fun ar(where: String, text: String, vocalized: Boolean = true) {
+        fun ar(where: String, text: String, vocalized: Boolean = true, playable: Boolean = true) {
             ArabicScript.problems(text).forEach { err(where, it) }
             if (vocalized) {
                 for (word in ArabicScript.nfc(text).split(' ')) {
@@ -80,7 +80,7 @@ class Validator(
                     }
                 }
             }
-            if (!inGradedActivity) arabicTexts += where to text
+            if (playable && !inGradedActivity) arabicTexts += where to text
         }
 
         /** Texte français, éventuellement avec `{ar|…}` et `**gras**`. */
@@ -261,6 +261,11 @@ class Validator(
         fun checkCommon(screen: Exercise, pos: Position) {
             val w = screen.id
             screen.instruction?.let { fr("$w.instruction", it) }
+            screen.instructionAr?.let {
+                if (screen.instruction == null) err(w, "instructionAr sans instruction (le français sert d'aide)")
+                if ('{' in it || '}' in it) err(w, "instructionAr : arabe seul, sans balise")
+                ar("$w.instructionAr", it, playable = false)
+            }
             screen.explain?.let { fr("$w.explain", it) }
             val c = screen.context ?: return
             if (listOfNotNull(c.icon, c.item, c.dialogue).size != 1) err(w, "context doit avoir exactement un champ")

@@ -25,25 +25,46 @@ import io.github.leroyjg.arabe.ui.text.ArabicText
 import io.github.leroyjg.arabe.ui.text.RichText
 
 /**
- * Comment s'affichent les consignes **par défaut** de l'écran en cours : français seul, arabe puis
- * français, ou arabe avec le français sur un appui. Il vient du palier d'immersion du chapitre et du
- * réglage de l'utilisateur (voir [io.github.leroyjg.arabe.content.Immersion]).
+ * Comment s'affichent les consignes de l'écran en cours : français seul, arabe puis français, ou arabe
+ * avec le français sur un appui. Il vient du palier d'immersion du chapitre et du réglage de
+ * l'utilisateur (voir [io.github.leroyjg.arabe.content.Immersion]).
  */
 val LocalInstructionStyle = staticCompositionLocalOf { InstructionStyle.FRENCH }
 
 /**
- * La consigne d'un exercice. Une consigne écrite à la main dans le contenu ([explicit]) s'affiche
- * toujours en français, telle quelle ; sinon on prend la consigne par défaut du type d'exercice,
- * en français ([french]) ou en arabe ([arabic]) selon le style.
+ * La consigne d'un exercice. Si le contenu en écrit une à la main ([explicit], en français), c'est elle
+ * qui s'affiche, accompagnée de sa version arabe ([explicitAr]) quand le style le permet ; sinon on
+ * prend la consigne par défaut du type d'exercice, en français ([french]) ou en arabe ([arabic]).
  */
 @Composable
-fun InstructionLine(explicit: String?, @StringRes french: Int, @StringRes arabic: Int) {
-    val style = LocalInstructionStyle.current
-    if (explicit != null || style == InstructionStyle.FRENCH) {
-        Instruction(explicit ?: stringResource(french))
+fun InstructionLine(explicit: String?, @StringRes french: Int, @StringRes arabic: Int, explicitAr: String? = null) {
+    if (explicit != null) {
+        ExplicitInstruction(explicit, explicitAr)
         return
     }
+    val style = LocalInstructionStyle.current
     val textFr = stringResource(french)
+    if (style == InstructionStyle.FRENCH) {
+        Instruction(textFr)
+        return
+    }
+    ArabicInstruction(stringResource(arabic), textFr, style)
+}
+
+/** Une consigne écrite à la main : en français, ou en arabe avec le français en aide si elle a une version arabe. */
+@Composable
+fun ExplicitInstruction(explicit: String, explicitAr: String?) {
+    val style = LocalInstructionStyle.current
+    if (explicitAr == null || style == InstructionStyle.FRENCH) {
+        Instruction(explicit)
+        return
+    }
+    ArabicInstruction(explicitAr, explicit, style)
+}
+
+/** La consigne arabe en grand ; le français juste dessous (style [InstructionStyle.BOTH]) ou derrière un bouton « FR ». */
+@Composable
+private fun ArabicInstruction(arabic: String, french: String, style: InstructionStyle) {
     var helpOpen by remember { mutableStateOf(false) }
     Column(
         Modifier.fillMaxWidth(),
@@ -51,14 +72,14 @@ fun InstructionLine(explicit: String?, @StringRes french: Int, @StringRes arabic
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         ArabicText(
-            stringResource(arabic),
+            arabic,
             size = 22.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             keepHarakat = true,
         )
         if (style == InstructionStyle.BOTH || helpOpen) {
             RichText(
-                textFr,
+                french,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
