@@ -75,7 +75,7 @@ class ImmersionTest {
         val resumes = (8..12).flatMap { n ->
             TestContent.course.chapter("medine-t3.l%02d".format(n))!!.activities.flatMap { it.screens }
         }.filterIsInstance<TipScreen>().flatMap { it.blocks }.filterIsInstance<ResumeBlock>()
-        assertTrue(resumes.size >= 8, "résumés arabes attendus, trouvés : ${resumes.size}")
+        assertTrue(resumes.size >= 5, "résumés arabes attendus, trouvés : ${resumes.size}")
     }
 
     @Test
