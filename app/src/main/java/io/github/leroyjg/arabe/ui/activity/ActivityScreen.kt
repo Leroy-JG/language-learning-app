@@ -90,6 +90,7 @@ import io.github.leroyjg.arabe.audio.rememberHaptics
 import io.github.leroyjg.arabe.content.Course
 import io.github.leroyjg.arabe.content.DialogueScreen
 import io.github.leroyjg.arabe.content.Exercise
+import io.github.leroyjg.arabe.content.Immersion
 import io.github.leroyjg.arabe.content.PresentScreen
 import io.github.leroyjg.arabe.content.TipScreen
 import io.github.leroyjg.arabe.content.isGraded
@@ -159,7 +160,16 @@ fun ActivityScreen(activityId: String, onClose: () -> Unit) {
             // Dans un quiz noté, les voyelles sont toujours affichées : beaucoup de questions portent dessus.
             val prefs = LocalReadingPrefs.current
             val shown = if (activity.file.type.isGraded && prefs.hideHarakat) prefs.copy(hideHarakat = false) else prefs
-            CompositionLocalProvider(LocalReadingPrefs provides shown) {
+            // Consignes par défaut en arabe selon le palier d'immersion du chapitre et le réglage.
+            val settings by container.settings.state.collectAsStateWithLifecycle()
+            val instructionStyle = Immersion.styleFor(
+                ready.course.chapter(activity.chapterId)?.file?.immersion ?: 0,
+                settings.instructionSetting,
+            )
+            CompositionLocalProvider(
+                LocalReadingPrefs provides shown,
+                LocalInstructionStyle provides instructionStyle,
+            ) {
                 Player(vm, Playback(ready.course, container.audio), onClose)
             }
         }
@@ -215,7 +225,13 @@ fun ReviewSessionScreen(kind: String, topicId: String?, filter: String?, onClose
                     )
                 }
             }
-            Player(vm, Playback(course, container.audio), onClose)
+            // Une séance mélange des exercices de plusieurs chapitres : seul le réglage compte ici.
+            val settings by container.settings.state.collectAsStateWithLifecycle()
+            CompositionLocalProvider(
+                LocalInstructionStyle provides Immersion.styleFor(0, settings.instructionSetting),
+            ) {
+                Player(vm, Playback(course, container.audio), onClose)
+            }
         }
     }
 }

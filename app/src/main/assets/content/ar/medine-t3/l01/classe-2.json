@@ -1,0 +1,82 @@
+{
+  "id": "medine-t3.l01.classe-2",
+  "type": "vocabulary",
+  "title": "Les mots de la classe (2)",
+  "icon": "star",
+  "screens": [
+    { "id": "medine-t3.l01.classe-2#1", "type": "present", "item": "w:sannif" },
+    { "id": "medine-t3.l01.classe-2#2", "type": "present", "item": "w:ayyin" },
+    { "id": "medine-t3.l01.classe-2#3", "type": "present", "item": "w:kawwin" },
+    {
+      "id": "medine-t3.l01.classe-2#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:sannif",
+      "distractors": ["w:ayyin", "w:kawwin"],
+      "explain": "{ar|صَنِّفْ} veut dire « classe ! ». {ar|عَيِّنْ} veut dire « désigne ! » et {ar|كَوِّنْ} « forme ! »."
+    },
+    { "id": "medine-t3.l01.classe-2#5", "type": "present", "item": "w:iqlib" },
+    { "id": "medine-t3.l01.classe-2#6", "type": "present", "item": "w:ibhath" },
+    {
+      "id": "medine-t3.l01.classe-2#7",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:iqlib",
+      "distractors": ["w:ibhath", "w:kawwin"],
+      "explain": "{ar|اِقْلِبْ} veut dire « retourne ! ». {ar|اِبْحَثْ} veut dire « cherche ! » et {ar|كَوِّنْ} « forme ! »."
+    },
+    { "id": "medine-t3.l01.classe-2#8", "type": "present", "item": "w:harf-2" },
+    { "id": "medine-t3.l01.classe-2#9", "type": "present", "item": "w:zawj-2" },
+    {
+      "id": "medine-t3.l01.classe-2#10",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:kawwin", "w:iqlib", "w:ibhath", "w:harf-2", "w:zawj-2"]
+    },
+    {
+      "id": "medine-t3.l01.classe-2#11",
+      "type": "tip",
+      "title": "Lire une consigne",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Une consigne arabe est une petite phrase : un verbe à l'impératif, puis ce qu'il faut faire."
+        },
+        {
+          "type": "breakdown",
+          "ar": "اِخْتَرِ الْجَوَابَ الصَّحِيحَ",
+          "fr": "Choisis la bonne réponse",
+          "parts": [
+            { "ar": "اِخْتَرِ", "fr": "choisis" },
+            { "ar": "الْجَوَابَ", "fr": "la réponse" },
+            { "ar": "الصَّحِيحَ", "fr": "juste, correct" }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Devant un mot qui porte l'article, la fin sans voyelle d'un impératif prend en général une kasra : {ar|اِخْتَرْ} devient {ar|اِخْتَرِ الْجَوَابَ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t3.l01.classe-2#12",
+      "type": "fill_gap",
+      "sentence": "{0} عَنِ الْكَلِمَةِ.",
+      "fr": "Cherche le mot.",
+      "gaps": [ { "answers": ["اِبْحَثْ"] } ],
+      "options": ["اِبْحَثْ", "اِقْلِبْ", "كَوِّنْ"],
+      "explain": "« Cherche le mot » se dit {ar|اِبْحَثْ عَنِ الْكَلِمَةِ} : on cherche quelque chose avec {ar|عَنْ}."
+    },
+    {
+      "id": "medine-t3.l01.classe-2#13",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:ayyin",
+      "distractors": ["w:sannif", "w:kawwin"],
+      "explain": "« Désigne ! » se dit {ar|عَيِّنْ}. {ar|صَنِّفْ} veut dire « classe ! » et {ar|كَوِّنْ} « forme ! »."
+    },
+    { "id": "medine-t3.l01.classe-2#14", "type": "typing", "ask": "fr", "item": "w:ayyin" },
+    { "id": "medine-t3.l01.classe-2#15", "type": "build", "item": "w:rattib" }
+  ]
+}

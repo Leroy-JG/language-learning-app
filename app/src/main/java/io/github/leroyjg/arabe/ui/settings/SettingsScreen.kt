@@ -50,6 +50,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.leroyjg.arabe.BuildConfig
 import io.github.leroyjg.arabe.R
+import io.github.leroyjg.arabe.content.InstructionSetting
 import io.github.leroyjg.arabe.data.BackupFile
 import io.github.leroyjg.arabe.data.Settings
 import io.github.leroyjg.arabe.data.ThemeMode
@@ -156,6 +157,20 @@ fun SettingsScreen() {
                         ),
                         selected = settings.arabicScale,
                     ) { v -> repo.update { it.copy(arabicScale = v) } }
+                    ChoiceRow(
+                        title = stringResource(R.string.settings_instructions),
+                        options = InstructionSetting.entries.toList(),
+                        labels = listOf(
+                            stringResource(R.string.settings_instructions_auto),
+                            stringResource(R.string.settings_instructions_french),
+                            stringResource(R.string.settings_instructions_arabic),
+                        ),
+                        selected = settings.instructionSetting,
+                    ) { v -> repo.update { it.copy(instructionSetting = v) } }
+                    InfoRow(
+                        stringResource(R.string.settings_instructions_title),
+                        stringResource(R.string.settings_instructions_hint),
+                    )
                 }
 
                 Section(stringResource(R.string.settings_section_audio)) {

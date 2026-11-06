@@ -145,6 +145,9 @@ class Validator(
             f.label?.let { fr("$w.label", it) }
             f.description?.let { fr("$w.description", it) }
             f.source?.let { fr("$w.source", it) }
+            if (f.immersion !in Immersion.MIN..Immersion.MAX) {
+                err(w, "palier d'immersion ${f.immersion} hors de ${Immersion.MIN} à ${Immersion.MAX}")
+            }
             if (f.sections.isEmpty()) err(w, "aucune partie")
             val codes = mutableListOf<String>()
             f.sections.forEachIndexed { i, s ->

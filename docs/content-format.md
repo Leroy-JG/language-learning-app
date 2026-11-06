@@ -153,6 +153,12 @@ exercice est toujours possible : seul l'id reste figé.
 - `label` (facultatif) : libellé affiché à la place de « Chapitre N » dans le parcours et dans Réviser
   (ex. `"label": "Révision 1"` pour un chapitre de révision, dossier `r01`). Un chapitre avec `label` n'entre
   pas dans le contrôle des numéros (`number` strictement croissant) : les leçons gardent ainsi leur numéro du livre.
+- `immersion` (facultatif, 0 à 4, défaut 0) : palier d'**immersion en arabe** des consignes (tome 3 ; plan et paliers :
+  `docs/plan-immersion-arabe-t3.md`). 0 = consignes en français comme avant ; 1 = la consigne par défaut du type d'exercice
+  s'affiche en arabe puis en français juste dessous ; 2 à 4 = en arabe, le français derrière un bouton « FR ». Seules les
+  **consignes par défaut** (celles de l'app, `strings.xml`) changent : une consigne écrite à la main (`instruction`) reste telle
+  quelle. L'utilisateur peut tout forcer en français ou en arabe dans Paramètres › « Consignes des exercices ». Le validateur refuse
+  une valeur hors de 0 à 4. Les chapitres 1 à 3 et les défis 1 à 3 du tome 3 sont au palier 1.
 - Un chapitre de révision utilise des activités de type `review` pour revoir sans créer de cartes (aucun
   `present`) et ne présente que ses éléments nouveaux.
 - Un chapitre est découpé en **parties** (`sections`), chacune contenant des activités.
@@ -235,7 +241,7 @@ voyelles toujours affichées, note sur 20, réussi à 12/20.
 
 | Champ | Rôle |
 |---|---|
-| `instruction` | consigne en français ; sinon une consigne par défaut selon le type |
+| `instruction` | consigne en français ; sinon une consigne par défaut selon le type (en arabe selon le palier `immersion` du chapitre, voir §6) |
 | `context` | support affiché au-dessus de la question : `{ "icon": … }`, `{ "item": … }` ou `{ "dialogue": "<id d'écran>" }` (bouton « réécouter ») |
 | `explain` | explication en français affichée dans le panneau de correction |
 

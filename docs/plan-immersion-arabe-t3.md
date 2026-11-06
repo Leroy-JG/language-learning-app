@@ -1,6 +1,6 @@
 # Plan : passer progressivement à l'arabe dans la pédagogie du tome 3
 
-> **Statut : plan à valider, rien n'est encore modifié dans l'app.** Établi après relecture complète du tome 3 tel qu'il est sur `main`
+> **Statut : plan validé par l'utilisateur ; étape 2 (mécanique + palier 1) faite, paliers 2 à 4 à venir** (voir § 6 et `docs/roadmap.md`). Établi après relecture complète du tome 3 tel qu'il est sur `main`
 > (17 chapitres `l01`–`l17`, 11 défis `q01`–`q11`, le grand défi `exam`).
 > Les phrases arabes de ce document sont des **propositions**, pas du contenu validé : elles passeront par la règle n° 1 (relecteurs indépendants) avant d'entrer dans l'app.
 

@@ -1,6 +1,7 @@
 package io.github.leroyjg.arabe.data
 
 import android.content.Context
+import io.github.leroyjg.arabe.content.InstructionSetting
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -19,6 +20,8 @@ data class Settings(
     val typingInReview: Boolean = true,
     val reviewSize: Int = 12,
     val theme: ThemeMode = ThemeMode.SYSTEM,
+    /** Langue des consignes par défaut des exercices (voir docs/plan-immersion-arabe-t3.md). */
+    val instructionSetting: InstructionSetting = InstructionSetting.AUTO,
 ) {
     companion object {
         val ARABIC_SCALES = listOf(0.85f, 1f, 1.15f, 1.3f)
@@ -54,6 +57,8 @@ class SettingsRepository(context: Context) {
             typingInReview = prefs.getBoolean(TYPING_IN_REVIEW, d.typingInReview),
             reviewSize = prefs.getInt(REVIEW_SIZE, d.reviewSize).takeIf { it in Settings.REVIEW_SIZES } ?: d.reviewSize,
             theme = ThemeMode.entries.firstOrNull { it.name == prefs.getString(THEME, null) } ?: d.theme,
+            instructionSetting = InstructionSetting.entries.firstOrNull { it.name == prefs.getString(INSTRUCTIONS, null) }
+                ?: d.instructionSetting,
         )
     }
 
@@ -69,6 +74,7 @@ class SettingsRepository(context: Context) {
             .putBoolean(TYPING_IN_REVIEW, s.typingInReview)
             .putInt(REVIEW_SIZE, s.reviewSize)
             .putString(THEME, s.theme.name)
+            .putString(INSTRUCTIONS, s.instructionSetting.name)
             .apply()
     }
 
@@ -83,5 +89,6 @@ class SettingsRepository(context: Context) {
         const val TYPING_IN_REVIEW = "ecriture_revisions"
         const val REVIEW_SIZE = "taille_revisions"
         const val THEME = "theme"
+        const val INSTRUCTIONS = "consignes"
     }
 }

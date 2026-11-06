@@ -39,6 +39,8 @@ data class ChapterFile(
     val label: String? = null,
     val description: String? = null,
     val source: String? = null,
+    /** Palier d'immersion en arabe des consignes (0 à 4, 0 = tout en français) ; voir [Immersion]. */
+    val immersion: Int = 0,
     val sections: List<Section>,
 )
 
