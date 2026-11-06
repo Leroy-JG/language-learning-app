@@ -55,7 +55,10 @@ jobs:
         run: cp app/build/outputs/apk/release/app-release.apk loura.apk
 
       # Schéma de la base de progression (versionné ensuite dans app/schemas pour tester les migrations).
+      # Les copies en artefacts ne doivent pas empêcher la publication de la version : le quota de stockage
+      # d'artefacts de GitHub peut être plein (« Artifact storage quota has been hit »).
       - uses: actions/upload-artifact@v4
+        continue-on-error: true
         with:
           name: schemas-0.1.${{ github.run_number }}
           path: app/schemas
@@ -63,6 +66,7 @@ jobs:
           retention-days: 30
 
       - uses: actions/upload-artifact@v4
+        continue-on-error: true
         with:
           name: loura-0.1.${{ github.run_number }}
           path: loura.apk

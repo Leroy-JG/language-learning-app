@@ -1,0 +1,169 @@
+{
+  "id": "medine-t4.l01.grammar-4",
+  "type": "grammar",
+  "title": "Une préposition pour compléter le verbe",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l01.grammar-4#1",
+      "type": "tip",
+      "title": "Le verbe intransitif et sa préposition",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un verbe intransitif peut agir sur un autre nom grâce à une préposition : {ar|يُمْكِنُ أَنْ يَتَعَدَّى الْفِعْلُ اللَّازِمُ إِلَى غَيْرِ فَاعِلِهِ بِحَرْفِ جَرٍّ}. Voici les exemples du professeur :"
+        },
+        {
+          "type": "table",
+          "header": ["Sans préposition", "Avec une préposition"],
+          "rows": [
+            [
+              "{ar|عَجِبَ زَيْدٌ.} « Zayd s'est étonné. »",
+              "{ar|عَجِبَ زَيْدٌ مِنْ عَمْرٍو.} « Zayd s'est étonné de ʿAmr. »"
+            ],
+            [
+              "{ar|ذَهَبَ زَيْدٌ.} « Zayd est parti. »",
+              "{ar|ذَهَبَ زَيْدٌ إِلَى الْمَسْجِدِ.} « Zayd est allé à la mosquée. »"
+            ],
+            [
+              "{ar|غَضِبَ زَيْدٌ.} « Zayd s'est mis en colère. »",
+              "{ar|غَضِبَ زَيْدٌ عَلَى عَمْرٍو.} « Zayd s'est mis en colère contre ʿAmr. »"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "La préposition dépend du verbe : {ar|مِنْ}, {ar|إِلَى}, {ar|عَلَى}… Il faut apprendre chaque verbe avec sa préposition."
+        }
+      ]
+    },
+    { "id": "medine-t4.l01.grammar-4#2", "type": "present", "item": "w:taadiya" },
+    { "id": "medine-t4.l01.grammar-4#3", "type": "present", "item": "w:maful-ghayr-sarih" },
+    {
+      "id": "medine-t4.l01.grammar-4#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|عَجِبَ زَيْدٌ مِنْ عَمْرٍو}, que fait la préposition {ar|مِنْ} ?" },
+      "choices": [
+        { "fr": "Elle permet au verbe intransitif d'agir sur ʿAmr" },
+        { "fr": "Elle met le verbe au passif" },
+        { "fr": "Elle rend ʿAmr sujet du verbe" }
+      ],
+      "answer": 0,
+      "explain": "{ar|عَجِبَ} (« s'étonner ») est intransitif. Avec {ar|مِنْ}, l'action passe sur {ar|عَمْرٍو} : c'est la {ar|تَعْدِيَةٌ} par une préposition."
+    },
+    {
+      "id": "medine-t4.l01.grammar-4#5",
+      "type": "tip",
+      "title": "Le nom après la préposition",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur dit que le nom qui suit la préposition est {ar|مَجْرُورٌ لَفْظًا بِحَرْفِ الْجَرِّ، مَنْصُوبٌ مَحَلًّا عَلَى أَنَّهُ مَفْعُولٌ بِهِ غَيْرُ صَرِيحٍ}. En clair : il est au génitif à cause de la préposition, mais il joue le rôle d'un complément d'objet."
+        },
+        {
+          "type": "table",
+          "header": ["Phrase", "Le nom", "Son analyse"],
+          "rows": [
+            [
+              "{ar|غَضِبَ الْمُدَرِّسُ عَلَى الطَّالِبِ الْكَسْلَانِ.}",
+              "{ar|الطَّالِبِ}",
+              "génitif à la lettre ({ar|لَفْظًا}) ; accusatif par sa place ({ar|مَحَلًّا}) : complément d'objet indirect"
+            ],
+            [
+              "{ar|نَظَرْتُ إِلَى الْجَبَلِ.}",
+              "{ar|الْجَبَلِ}",
+              "génitif à la lettre ; accusatif par sa place : complément d'objet indirect"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Rappel : le cas « par la place » ({ar|مَحَلِّيٌّ}). Ici le nom est variable : sa terminaison montre le génitif, et son rôle de complément d'objet lui donne en plus un accusatif de place."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l01.grammar-4#6",
+      "type": "fill_gap",
+      "sentence": "غَضِبَ الْمُدَرِّسُ {0} الطَّالِبِ الْكَسْلَانِ.",
+      "fr": "L'enseignant s'est mis en colère contre l'étudiant paresseux.",
+      "gaps": [ { "answers": ["عَلَى"] } ],
+      "options": ["عَلَى", "إِلَى", "فِي"],
+      "explain": "On se met en colère contre quelqu'un : {ar|غَضِبَ عَلَى}."
+    },
+    {
+      "id": "medine-t4.l01.grammar-4#7",
+      "type": "fill_gap",
+      "sentence": "نَظَرْتُ {0} الْجَبَلِ.",
+      "fr": "J'ai regardé la montagne.",
+      "gaps": [ { "answers": ["إِلَى"] } ],
+      "options": ["إِلَى", "مِنْ", "عَلَى"],
+      "explain": "« Regarder quelque chose » : {ar|نَظَرَ إِلَى}."
+    },
+    {
+      "id": "medine-t4.l01.grammar-4#8",
+      "type": "spot",
+      "instruction": "Touche le nom au génitif qui complète le verbe.",
+      "words": ["نَظَرْتُ", "إِلَى", "الْجَبَلِ."],
+      "answers": [2],
+      "fr": "J'ai regardé la montagne.",
+      "explain": "{ar|الْجَبَلِ} est au génitif (kasra) à cause de {ar|إِلَى}, mais il joue le rôle d'un complément d'objet : c'est un complément d'objet indirect."
+    },
+    {
+      "id": "medine-t4.l01.grammar-4#9",
+      "type": "tip",
+      "title": "Une préposition peut changer le sens",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Avec une autre préposition, le même verbe peut changer de sens : {ar|ذَهَبَ إِلَى} veut dire « aller à », et {ar|ذَهَبَ بِ} veut dire « emmener » (« partir avec »)."
+        },
+        {
+          "type": "table",
+          "header": ["Phrase", "Sens"],
+          "rows": [
+            ["{ar|ذَهَبْتُ إِلَى الْمُسْتَشْفَى.}", "Je suis allé à l'hôpital."],
+            ["{ar|ذَهَبْتُ بِالْمَرِيضِ إِلَى الْمُسْتَشْفَى.}", "J'ai emmené le malade à l'hôpital."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l01.grammar-4#10",
+      "type": "true_false",
+      "statement": { "fr": "Le nom qui suit la préposition est au nominatif." },
+      "answer": false,
+      "explain": "Il est au génitif : c'est la préposition qui le met au génitif."
+    },
+    {
+      "id": "medine-t4.l01.grammar-4#11",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|الْمَرِيضِ} est-il à la kasra dans {ar|ذَهَبْتُ بِالْمَرِيضِ إِلَى الْمُسْتَشْفَى} ?" },
+      "choices": [
+        { "fr": "Il suit la préposition {ar|بِ}" },
+        { "fr": "Il est le sujet du verbe" },
+        { "fr": "Il est au pluriel" }
+      ],
+      "answer": 0,
+      "explain": "Après une préposition, le nom est au génitif. Mais il joue le rôle d'un complément d'objet : c'est lui qu'on emmène."
+    },
+    {
+      "id": "medine-t4.l01.grammar-4#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai regardé la montagne.",
+      "answers": ["نَظَرْتُ إِلَى الْجَبَلِ."],
+      "explain": "{ar|الْجَبَلِ} est au génitif après {ar|إِلَى}."
+    },
+    {
+      "id": "medine-t4.l01.grammar-4#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd est allé à la mosquée.",
+      "answers": ["ذَهَبَ زَيْدٌ إِلَى الْمَسْجِدِ."],
+      "explain": "{ar|إِلَى الْمَسْجِدِ} : après la préposition, le génitif."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "medine-t4.l01.vocab-5",
+  "type": "vocabulary",
+  "title": "Réjouir, faire comprendre, parcourir",
+  "icon": "school",
+  "screens": [
+    { "id": "medine-t4.l01.vocab-5#1", "type": "present", "item": "w:farraha" },
+    { "id": "medine-t4.l01.vocab-5#2", "type": "present", "item": "w:fahhama" },
+    { "id": "medine-t4.l01.vocab-5#3", "type": "present", "item": "w:jawwala" },
+    {
+      "id": "medine-t4.l01.vocab-5#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:jawwala",
+      "distractors": ["w:farraha", "w:fahhama"]
+    },
+    { "id": "medine-t4.l01.vocab-5#5", "type": "present", "item": "w:ittasafa" },
+    {
+      "id": "medine-t4.l01.vocab-5#6",
+      "type": "tip",
+      "title": "Des verbes déjà vus qui reviennent dans les tableaux du professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans son tableau, le professeur ajoute des verbes que tu connais déjà : {ar|هَنَّأَ}, {ar|ظَنَّ}, {ar|صَارَ}. Voici tous les verbes de ce tableau :"
+        },
+        {
+          "type": "gallery",
+          "items": ["w:hannaa", "w:zanna", "w:sara-become", "w:farraha", "w:fahhama", "w:jawwala", "w:ittasafa"]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l01.vocab-5#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:farraha", "w:fahhama", "w:jawwala", "w:ittasafa"]
+    },
+    {
+      "id": "medine-t4.l01.vocab-5#8",
+      "type": "fill_gap",
+      "sentence": "{0} الْمُدَرِّسُ الطُّلَّابَ الدَّرْسَ.",
+      "fr": "L'enseignant a fait comprendre la leçon aux étudiants.",
+      "gaps": [ { "answers": ["فَهَّمَ"] } ],
+      "options": ["فَهَّمَ", "فَرَّحَ", "جَوَّلَ"],
+      "explain": "{ar|فَهِمَ} (« comprendre ») devient {ar|فَهَّمَ} (« faire comprendre »)."
+    },
+    {
+      "id": "medine-t4.l01.vocab-5#9",
+      "type": "order",
+      "fr": "La réussite a rendu les étudiants contents.",
+      "answers": [["فَرَّحَ", "النَّجَاحُ", "الطُّلَّابَ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le sujet (nominatif), puis le complément d'objet (accusatif)."
+    },
+    {
+      "id": "medine-t4.l01.vocab-5#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'enseignant s'est caractérisé par la patience.",
+      "answers": ["اِتَّصَفَ الْمُدَرِّسُ بِالصَّبْرِ."],
+      "explain": "{ar|اِتَّصَفَ} se construit avec {ar|بِ} : {ar|بِالصَّبْرِ} est au génitif."
+    }
+  ]
+}

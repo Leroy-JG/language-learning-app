@@ -1,0 +1,88 @@
+{
+  "id": "medine-t4.l01.practice-5",
+  "type": "grammar",
+  "title": "Doubler la lettre du milieu",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l01.practice-5#1",
+      "type": "tip",
+      "title": "L'exercice 2 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre demande : {ar|أَدْخِلْ كُلَّ فِعْلٍ مِمَّا يَأْتِي فِي جُمْلَتَيْنِ، فِي الْأُولَى كَمَا هُوَ، وَفِي الثَّانِيَةِ بَعْدَ تَضْعِيفِهِ} (« après l'avoir doublé », c'est-à-dire l'avoir mis au modèle {ar|فَعَّلَ}). Les trois verbes sont {ar|دَرَسَ}, {ar|خَافَ} et {ar|نَامَ}."
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "Verbe doublé", "Sens"],
+          "rows": [
+            ["{ar|دَرَسَ}", "{ar|دَرَّسَ}", "étudier → enseigner (faire étudier)"],
+            ["{ar|خَافَ}", "{ar|خَوَّفَ}", "avoir peur → faire peur"],
+            ["{ar|نَامَ}", "{ar|نَوَّمَ}", "dormir → faire dormir"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l01.practice-5#2",
+      "type": "fill_gap",
+      "sentence": "{0} الْمُدَرِّسُ الطُّلَّابَ الْكِتَابَ.",
+      "fr": "L'enseignant a fait étudier le livre aux étudiants.",
+      "gaps": [ { "answers": ["دَرَّسَ"] } ],
+      "options": ["دَرَّسَ", "نَامَ", "خَافَ"],
+      "explain": "{ar|دَرَسَ} (« étudier ») devient {ar|دَرَّسَ} : {ar|دَرَّسَ الطُّلَّابَ الْكِتَابَ}, avec deux compléments."
+    },
+    {
+      "id": "medine-t4.l01.practice-5#3",
+      "type": "question",
+      "prompt": { "fr": "Quel verbe veut dire « faire peur » ?" },
+      "choices": [ { "ar": "خَوَّفَ" }, { "ar": "خَافَ" }, { "ar": "نَوَّمَ" } ],
+      "answer": 0,
+      "explain": "{ar|خَافَ} (« avoir peur ») devient {ar|خَوَّفَ} : le {ar|ا} (de {ar|خَوِفَ}) redevient un {ar|و} et se double."
+    },
+    {
+      "id": "medine-t4.l01.practice-5#4",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le médicament a fait dormir l'enfant.",
+      "answers": ["نَوَّمَ الدَّوَاءُ الطِّفْلَ.", "أَنَامَ الدَّوَاءُ الطِّفْلَ."],
+      "explain": "{ar|نَامَ} → {ar|نَوَّمَ} : le {ar|ا} revient à sa lettre d'origine, le {ar|و}, doublé."
+    },
+    {
+      "id": "medine-t4.l01.practice-5#5",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'enseignant a fait peur à l'enfant.",
+      "answers": ["خَوَّفَ الْمُدَرِّسُ الطِّفْلَ.", "أَخَافَ الْمُدَرِّسُ الطِّفْلَ."],
+      "explain": "{ar|خَافَ} → {ar|خَوَّفَ} : un verbe intransitif devient transitif."
+    },
+    {
+      "id": "medine-t4.l01.practice-5#6",
+      "type": "true_false",
+      "statement": { "fr": "{ar|خَوَّفَ} veut dire « avoir peur »." },
+      "answer": false,
+      "explain": "{ar|خَافَ} veut dire « avoir peur » ; {ar|خَوَّفَ} veut dire « faire peur »."
+    },
+    {
+      "id": "medine-t4.l01.practice-5#7",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|نَوَّمَ} s'écrit-il avec un {ar|و} alors que {ar|نَامَ} s'écrit avec un {ar|ا} ?" },
+      "choices": [
+        { "fr": "Le {ar|ا} de {ar|نَامَ} cache un {ar|و} qui réapparaît quand on double" },
+        { "fr": "C'est une faute d'écriture" },
+        { "fr": "Parce que le verbe est au présent" }
+      ],
+      "answer": 0,
+      "explain": "{ar|نَامَ} est un verbe creux : son {ar|ا} vient d'un {ar|و}. Quand la lettre du milieu est doublée, le {ar|و} réapparaît."
+    },
+    {
+      "id": "medine-t4.l01.practice-5#8",
+      "type": "order",
+      "fr": "L'enseignant a fait étudier la leçon aux étudiants.",
+      "answers": [["دَرَّسَ", "الْمُدَرِّسُ", "الطُّلَّابَ", "الدَّرْسَ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le sujet, le premier complément (celui qui étudie), puis le second (ce qu'on étudie)."
+    }
+  ]
+}

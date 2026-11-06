@@ -1,0 +1,139 @@
+{
+  "id": "medine-t4.l01.grammar-2",
+  "type": "grammar",
+  "title": "Le verbe qui a besoin d'un complément",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l01.grammar-2#1",
+      "type": "tip",
+      "title": "Intransitif ou transitif : le rappel",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur partage les verbes en deux familles, comme au tome 2 (chapitre 5) :"
+        },
+        {
+          "type": "table",
+          "header": ["Famille", "Définition du professeur", "Exemples"],
+          "rows": [
+            [
+              "intransitif ({ar|لَازِمٌ})",
+              "{ar|هُوَ الْفِعْلُ الَّذِي لَا يَطْلُبُ مَفْعُولًا بِهِ} : il n'a pas besoin d'un complément d'objet direct",
+              "{ar|كَرُمَ}, {ar|ذَهَبَ}, {ar|اِنْكَسَرَ}"
+            ],
+            [
+              "transitif ({ar|مُتَعَدٍّ})",
+              "{ar|هُوَ الْفِعْلُ الَّذِي يَطْلُبُ مَفْعُولًا بِهِ أَوْ أَكْثَرَ} : il a besoin d'un complément d'objet direct ou de plusieurs",
+              "{ar|كَتَبَ}, {ar|ضَرَبَ}, {ar|أَعْطَى}"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l01.grammar-2#2",
+      "type": "tip",
+      "title": "Un, deux ou trois compléments",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "{ar|أَكْثَرُ مَا يَتَعَدَّى الْفِعْلُ إِلَى ثَلَاثَةِ مَفَاعِيلَ} : un verbe transitif a un, deux ou, au maximum, trois compléments d'objet."
+        },
+        {
+          "type": "table",
+          "header": ["Nombre de compléments", "Exemple du professeur"],
+          "rows": [
+            ["un seul ({ar|إِلَى مَفْعُولٍ وَاحِدٍ})", "{ar|ضَرَبَ زَيْدٌ عَمْرًا.} « Zayd a frappé ʿAmr. »"],
+            [
+              "deux ({ar|إِلَى مَفْعُولَيْنِ})",
+              "{ar|أَعْطَى زَيْدٌ يَاسِرًا كِتَابًا.} « Zayd a donné un livre à Yāsir. »"
+            ],
+            [
+              "trois ({ar|إِلَى ثَلَاثَةِ مَفَاعِيلَ})",
+              "{ar|أَعْلَمَ زَيْدٌ عَمْرًا يَاسِرًا مَرِيضًا.} « Zayd a fait savoir à ʿAmr que Yāsir est malade. »"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l01.grammar-2#3",
+      "type": "sort",
+      "categories": [ { "fr": "un seul" }, { "fr": "deux" } ],
+      "cards": [
+        { "ar": "ضَرَبَ زَيْدٌ عَمْرًا.", "category": 0 },
+        { "ar": "أَعْطَى زَيْدٌ يَاسِرًا كِتَابًا.", "category": 1 },
+        { "ar": "فَتَحَ الْمُدِيرُ الْبَابَ.", "category": 0 },
+        { "ar": "أَعْطَيْتُ الطَّالِبَ كِتَابًا.", "category": 1 },
+        { "ar": "قَرَأَ الطَّالِبُ الدَّرْسَ.", "category": 0 },
+        { "ar": "أَعْطَى الْمُدَرِّسُ الطُّلَّابَ دَفَاتِرَ.", "category": 1 }
+      ],
+      "instruction": "Combien de compléments d'objet le verbe a-t-il ?",
+      "explain": "{ar|أَعْطَى} prend deux compléments : celui qui reçoit, puis ce qu'on donne. {ar|ضَرَبَ}, {ar|فَتَحَ} et {ar|قَرَأَ} en prennent un seul."
+    },
+    {
+      "id": "medine-t4.l01.grammar-2#4",
+      "type": "tip",
+      "title": "Le test du pronom {ar|ه}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Comment reconnaître un verbe transitif ? Le livre donne un test : un verbe transitif accepte le pronom {ar|ه} (« le », « la ») qui reprend son complément d'objet : {ar|عَلَامَتُهُ أَنْ يَقْبَلَ هَاءَ الضَّمِيرِ الَّتِي تَعُودُ إِلَى الْمَفْعُولِ بِهِ}."
+        },
+        {
+          "type": "table",
+          "header": ["Phrase", "Sens"],
+          "rows": [
+            ["{ar|قَرَأَ الدَّرْسَ وَفَهِمَهُ.}", "Il a lu la leçon et l'a comprise."],
+            ["{ar|فَتَحَ الْمُدِيرُ الْبَابَ وَأَغْلَقَهُ.}", "Le directeur a ouvert la porte et l'a fermée."]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Un verbe intransitif refuse ce pronom : on ne peut pas dire « il s'est assis-le ». {ar|جَلَسَ}, {ar|ذَهَبَ}, {ar|نَامَ} n'ont pas de complément à reprendre."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l01.grammar-2#5",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces verbes peut recevoir le pronom {ar|ه} qui reprend son complément d'objet ?" },
+      "choices": [ { "ar": "كَتَبَ" }, { "ar": "ذَهَبَ" }, { "ar": "جَلَسَ" } ],
+      "answer": 0,
+      "explain": "On écrit quelque chose : {ar|كَتَبَ الدَّرْسَ وَقَرَأَهُ}. On va, on s'assoit : {ar|ذَهَبَ} et {ar|جَلَسَ} n'ont pas de complément direct."
+    },
+    {
+      "id": "medine-t4.l01.grammar-2#6",
+      "type": "question",
+      "prompt": { "fr": "Combien de compléments d'objet a {ar|أَعْطَى} dans {ar|أَعْطَى زَيْدٌ يَاسِرًا كِتَابًا} ?" },
+      "choices": [ { "fr": "Deux" }, { "fr": "Un" }, { "fr": "Trois" } ],
+      "answer": 0,
+      "explain": "{ar|يَاسِرًا} (celui qui reçoit) et {ar|كِتَابًا} (ce qu'on donne) : deux compléments, tous les deux à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l01.grammar-2#7",
+      "type": "true_false",
+      "statement": { "fr": "Un verbe peut avoir plus de trois compléments d'objet." },
+      "answer": false,
+      "explain": "Le professeur dit : {ar|أَكْثَرُ مَا يَتَعَدَّى الْفِعْلُ إِلَى ثَلَاثَةِ مَفَاعِيلَ} : trois au maximum."
+    },
+    {
+      "id": "medine-t4.l01.grammar-2#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd a frappé ʿAmr.",
+      "answers": ["ضَرَبَ زَيْدٌ عَمْرًا.", "ضَرَبَ عَمْرًا زَيْدٌ."],
+      "explain": "{ar|عَمْرًا} est le complément d'objet : il est à l'accusatif (le {ar|و} d'{ar|عَمْرٌو} s'écrit seulement au nominatif et au génitif)."
+    },
+    {
+      "id": "medine-t4.l01.grammar-2#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd a donné un livre à Yāsir.",
+      "answers": ["أَعْطَى زَيْدٌ يَاسِرًا كِتَابًا.", "أَعْطَى زَيْدٌ كِتَابًا يَاسِرًا."],
+      "explain": "Les deux compléments sont à l'accusatif ; en général, on dit d'abord celui qui reçoit."
+    }
+  ]
+}
