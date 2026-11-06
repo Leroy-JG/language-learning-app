@@ -1,0 +1,135 @@
+{
+  "id": "medine-t4.l01.grammar-3",
+  "type": "grammar",
+  "title": "Des verbes qui n'ont pas de complément",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l01.grammar-3#1",
+      "type": "tip",
+      "title": "Trois sortes de verbes intransitifs",
+      "blocks": [
+        { "type": "paragraph", "text": "Le professeur donne trois sortes de verbes intransitifs :" },
+        {
+          "type": "table",
+          "header": ["Sorte", "En arabe", "Exemples"],
+          "rows": [
+            [
+              "les verbes du modèle {ar|فَعُلَ} (la lettre du milieu porte une damma)",
+              "{ar|كُلُّ فِعْلٍ عَلَى وَزْنِ فَعُلَ}",
+              "{ar|كَرُمَ زَيْدٌ}, {ar|جَمُلَ زَيْدٌ}, {ar|كَبُرَ زَيْدٌ}"
+            ],
+            [
+              "les verbes du modèle {ar|فَعِلَ} qui disent une qualité, un état ou une nature",
+              "{ar|كُلُّ فِعْلٍ يَدُلُّ عَلَى صِفَةٍ أَوْ هَيْئَةٍ أَوْ طَبِيعَةٍ عَلَى وَزْنِ فَعِلَ}",
+              "{ar|مَرِضَ زَيْدٌ}, {ar|غَضِبَ زَيْدٌ}, {ar|نَهِمَ زَيْدٌ}"
+            ],
+            [
+              "les verbes de résultat (la « docilité »)",
+              "{ar|كُلُّ فِعْلٍ جَاءَ مُطَاوَعَةً لِفِعْلٍ مُتَعَدٍّ}",
+              "{ar|اِنْكَسَرَ الْبَابُ}, {ar|اِمْتَدَّ الْحَبْلُ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Les exemples du professeur : « Zayd est généreux », « Zayd est beau », « Zayd a grandi » ; « Zayd est tombé malade », « Zayd s'est mis en colère », « Zayd est glouton » ; « la porte s'est cassée », « la corde s'est tendue »."
+        }
+      ]
+    },
+    { "id": "medine-t4.l01.grammar-3#2", "type": "present", "item": "w:mutawaa" },
+    {
+      "id": "medine-t4.l01.grammar-3#3",
+      "type": "tip",
+      "title": "La docilité : le résultat d'une action",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand un verbe transitif a pour résultat un verbe qui dit ce que l'objet devient, le second est un verbe de résultat. L'objet du premier devient le sujet du second :"
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "كَسَرَ زَيْدٌ الْبَابَ", "fr": "Zayd a cassé la porte" },
+              "to": { "ar": "اِنْكَسَرَ الْبَابُ", "fr": "la porte s'est cassée" }
+            },
+            {
+              "from": { "ar": "مَدَّ زَيْدٌ الْحَبْلَ", "fr": "Zayd a tendu la corde" },
+              "to": { "ar": "اِمْتَدَّ الْحَبْلُ", "fr": "la corde s'est tendue" }
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le verbe de résultat commence souvent par {ar|اِنْ} ou {ar|اِ}, comme {ar|اِنْكَسَرَ} et {ar|اِمْتَدَّ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l01.grammar-3#4",
+      "type": "sort",
+      "categories": [ { "fr": "une qualité ou un état" }, { "fr": "le résultat d'une action" } ],
+      "cards": [
+        { "fr": "Zayd est beau.", "category": 0 },
+        { "fr": "Zayd est tombé malade.", "category": 0 },
+        { "fr": "La porte s'est cassée.", "category": 1 },
+        { "fr": "Zayd s'est mis en colère.", "category": 0 },
+        { "fr": "La voiture s'est renversée.", "category": 1 },
+        { "fr": "La corde s'est tendue.", "category": 1 }
+      ],
+      "instruction": "Quelle idée dit ce verbe intransitif ?",
+      "explain": "{ar|جَمُلَ}, {ar|مَرِضَ} et {ar|غَضِبَ} disent une qualité ou un état. {ar|اِنْكَسَرَ}, {ar|اِنْقَلَبَ} et {ar|اِمْتَدَّ} disent le résultat d'une action."
+    },
+    {
+      "id": "medine-t4.l01.grammar-3#5",
+      "type": "question",
+      "prompt": { "fr": "Un verbe du modèle {ar|فَعُلَ}, comme {ar|كَرُمَ} (« être généreux »), est en général…" },
+      "choices": [ { "fr": "intransitif" }, { "fr": "transitif" }, { "fr": "tantôt l'un, tantôt l'autre" } ],
+      "answer": 0,
+      "explain": "{ar|كَرُمَ} est du modèle {ar|فَعُلَ} (la lettre du milieu porte une damma) : les verbes de ce modèle disent une qualité et n'ont en général pas de complément d'objet."
+    },
+    {
+      "id": "medine-t4.l01.grammar-3#6",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces verbes est intransitif ?" },
+      "choices": [ { "ar": "كَرُمَ" }, { "ar": "كَتَبَ" }, { "ar": "ضَرَبَ" } ],
+      "answer": 0,
+      "explain": "{ar|كَرُمَ} est du modèle {ar|فَعُلَ} : il n'a en général pas de complément d'objet. {ar|كَتَبَ} et {ar|ضَرَبَ} sont transitifs."
+    },
+    {
+      "id": "medine-t4.l01.grammar-3#7",
+      "type": "true_false",
+      "statement": { "fr": "Un verbe de résultat comme {ar|اِنْكَسَرَ} (« se casser ») est intransitif." },
+      "answer": true,
+      "explain": "Oui : la porte « subit » l'action, elle n'en est pas l'auteur. Le professeur range ces verbes parmi les intransitifs."
+    },
+    {
+      "id": "medine-t4.l01.grammar-3#8",
+      "type": "fill_gap",
+      "sentence": "{0} الْبَابُ.",
+      "fr": "La porte s'est cassée.",
+      "gaps": [ { "answers": ["اِنْكَسَرَ"] } ],
+      "options": ["اِنْكَسَرَ", "جَلَسَ", "نَامَ"],
+      "explain": "Le résultat de {ar|كَسَرَ} (« casser ») est {ar|اِنْكَسَرَ} (« se casser ») : son sujet est la chose cassée."
+    },
+    {
+      "id": "medine-t4.l01.grammar-3#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd est tombé malade.",
+      "answers": ["مَرِضَ زَيْدٌ."],
+      "explain": "{ar|مَرِضَ} dit un état : il est du modèle {ar|فَعِلَ}, intransitif."
+    },
+    {
+      "id": "medine-t4.l01.grammar-3#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'enfant a grandi.",
+      "answers": ["كَبُرَ الْوَلَدُ.", "كَبُرَ الطِّفْلُ."],
+      "explain": "{ar|كَبُرَ} est du modèle {ar|فَعُلَ} : intransitif."
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "id": "medine-t4.l01.practice-7",
+  "type": "grammar",
+  "title": "Les mises en garde du livre",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t4.l01.practice-7#1",
+      "type": "tip",
+      "title": "Les phrases du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne dix exemples de mises en garde, que tu as vus au point de grammaire. Ici, tu les emploies."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Le livre écrit {ar|إِيَّاكَ وَالْكَسَلَ يَا زَيْنَبُ} : mais Zaynab est une femme, on lui parle donc avec {ar|إِيَّاكِ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l01.practice-7#2",
+      "type": "fill_gap",
+      "sentence": "{0} وَهٰذِهِ الْمَجَلَّاتِ يَا أَخَوَاتِي.",
+      "fr": "Mes sœurs, gardez-vous de ces magazines !",
+      "gaps": [ { "answers": ["إِيَّاكُنَّ"] } ],
+      "options": ["إِيَّاكُنَّ", "إِيَّاكُمْ", "إِيَّاكِ"],
+      "explain": "On parle à plusieurs femmes ({ar|أَخَوَاتِي}) : {ar|إِيَّاكُنَّ}."
+    },
+    {
+      "id": "medine-t4.l01.practice-7#3",
+      "type": "spot",
+      "instruction": "Touche les mots dont on doit se garder.",
+      "words": ["يَا", "عَلِيُّ،", "إِيَّاكَ", "وَهٰذَا", "الْوَلَدَ", "فَإِنَّهُ", "كَذَّابٌ."],
+      "answers": [3, 4],
+      "fr": "ʿAlī, garde-toi de ce garçon, car c'est un menteur.",
+      "explain": "Ce qu'on évite suit {ar|إِيَّاكَ} : {ar|هٰذَا الْوَلَدَ} (« ce garçon »). La fin de la phrase, {ar|فَإِنَّهُ كَذَّابٌ}, donne la raison."
+    },
+    {
+      "id": "medine-t4.l01.practice-7#4",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|فَإِنَّهُ كَذَّابٌ}, la phrase explique pourquoi il faut se garder du garçon." },
+      "answer": true,
+      "explain": "{ar|فَإِنَّ} (« car ») introduit la raison de la mise en garde."
+    },
+    {
+      "id": "medine-t4.l01.practice-7#5",
+      "type": "question",
+      "prompt": { "fr": "À qui parle-t-on avec {ar|إِيَّاكِ} ?" },
+      "choices": [ { "fr": "À une femme" }, { "fr": "À un homme" }, { "fr": "À plusieurs personnes" } ],
+      "answer": 0,
+      "explain": "Le {ar|كِ} avec la kasra est la marque de « toi » au féminin."
+    },
+    {
+      "id": "medine-t4.l01.practice-7#6",
+      "type": "spot",
+      "instruction": "Touche ce dont on doit se garder.",
+      "words": ["إِيَّاكُمْ", "وَالْجُلُوسَ", "بِالطُّرُقَاتِ."],
+      "answers": [1],
+      "fr": "Gardez-vous de vous asseoir sur les routes.",
+      "explain": "Ce qu'on évite est à l'accusatif, avec {ar|وَ} : {ar|الْجُلُوسَ} (« le fait de s'asseoir »)."
+    },
+    {
+      "id": "medine-t4.l01.practice-7#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Garde-toi de la paresse, Zaynab !",
+      "answers": ["إِيَّاكِ وَالْكَسَلَ يَا زَيْنَبُ.", "يَا زَيْنَبُ إِيَّاكِ وَالْكَسَلَ."],
+      "explain": "On parle à une femme : {ar|إِيَّاكِ}. {ar|الْكَسَلَ} est à l'accusatif ; {ar|زَيْنَبُ} est appelée : la damma."
+    },
+    {
+      "id": "medine-t4.l01.practice-7#8",
+      "type": "order",
+      "fr": "Gardez-vous de l'envie.",
+      "answers": [["إِيَّاكُمْ", "وَالْحَسَدَ"]],
+      "punctuation": ".",
+      "explain": "Le hadith : {ar|إِيَّاكُمْ وَالْحَسَدَ، فَإِنَّ الْحَسَدَ يَأْكُلُ الْحَسَنَاتِ كَمَا تَأْكُلُ النَّارُ الْحَطَبَ}."
+    },
+    {
+      "id": "medine-t4.l01.practice-7#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Garde-toi de ce garçon !",
+      "answers": ["إِيَّاكَ وَهٰذَا الْوَلَدَ."],
+      "explain": "{ar|هٰذَا الْوَلَدَ} est à l'accusatif : le démonstratif est invariable, et {ar|الْوَلَدَ} a la fatha."
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "id": "medine-t4.l01.practice-4",
+  "type": "grammar",
+  "title": "Ajouter la hamza",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l01.practice-4#1",
+      "type": "tip",
+      "title": "L'exercice 1 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre demande : {ar|أَدْخِلْ كُلَّ فِعْلٍ مِمَّا يَأْتِي فِي جُمْلَتَيْنِ، فِي الْأُولَى كَمَا هُوَ، وَفِي الثَّانِيَةِ بَعْدَ إِدْخَالِ هَمْزَةِ التَّعْدِيَةِ عَلَيْهِ.} Mets chaque verbe dans deux phrases : d'abord tel quel, puis avec la hamza de transitivation."
+        },
+        {
+          "type": "compare",
+          "title": "L'exemple du livre",
+          "rows": [
+            {
+              "from": { "ar": "خَرَجَ حَامِدٌ مِنَ الْفَصْلِ", "fr": "Ḥāmid est sorti de la classe" },
+              "to": {
+                "ar": "أَخْرَجَ الْمُرَاقِبُ حَامِدًا مِنَ الْفَصْلِ",
+                "fr": "Le surveillant a fait sortir Ḥāmid de la classe"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l01.practice-4#2",
+      "type": "fill_gap",
+      "sentence": "{0} الْمُدَرِّسُ الطُّلَّابَ الْفَصْلَ.",
+      "fr": "L'enseignant a fait entrer les étudiants dans la classe.",
+      "gaps": [ { "answers": ["أَدْخَلَ"] } ],
+      "options": ["أَدْخَلَ", "دَخَلَ", "نَامَ"],
+      "explain": "{ar|دَخَلَ} (« entrer ») devient {ar|أَدْخَلَ} (« faire entrer »)."
+    },
+    {
+      "id": "medine-t4.l01.practice-4#3",
+      "type": "fill_gap",
+      "sentence": "{0} الْمُدَرِّسُ الطَّالِبَ.",
+      "fr": "L'enseignant a fait asseoir l'étudiant.",
+      "gaps": [ { "answers": ["أَجْلَسَ"] } ],
+      "options": ["أَجْلَسَ", "جَلَسَ", "قَامَ"],
+      "explain": "{ar|جَلَسَ} (« s'asseoir ») devient {ar|أَجْلَسَ} (« faire asseoir »)."
+    },
+    {
+      "id": "medine-t4.l01.practice-4#4",
+      "type": "question",
+      "prompt": { "fr": "Quel verbe veut dire « faire descendre » ?" },
+      "choices": [ { "ar": "أَنْزَلَ" }, { "ar": "نَزَلَ" }, { "ar": "أَخْرَجَ" } ],
+      "answer": 0,
+      "explain": "{ar|نَزَلَ} (« descendre ») devient {ar|أَنْزَلَ} avec la hamza."
+    },
+    {
+      "id": "medine-t4.l01.practice-4#5",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'enseignant a fait rire les étudiants.",
+      "answers": ["أَضْحَكَ الْمُدَرِّسُ الطُّلَّابَ."],
+      "explain": "{ar|ضَحِكَ} (« rire ») devient {ar|أَضْحَكَ} (« faire rire »)."
+    },
+    {
+      "id": "medine-t4.l01.practice-4#6",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'enseignant a fait entendre le Coran aux étudiants.",
+      "answers": ["أَسْمَعَ الْمُدَرِّسُ الطُّلَّابَ الْقُرْآنَ."],
+      "explain": "{ar|سَمِعَ} est déjà transitif : avec la hamza, {ar|أَسْمَعَ} a deux compléments."
+    },
+    {
+      "id": "medine-t4.l01.practice-4#7",
+      "type": "question",
+      "prompt": { "fr": "Combien de compléments a {ar|أَسْمَعَ} dans {ar|أَسْمَعَ الْمُدَرِّسُ الطُّلَّابَ الْقُرْآنَ} ?" },
+      "choices": [ { "fr": "Deux" }, { "fr": "Un" }, { "fr": "Trois" } ],
+      "answer": 0,
+      "explain": "{ar|الطُّلَّابَ} (celui qui entend) et {ar|الْقُرْآنَ} (ce qu'on fait entendre)."
+    },
+    {
+      "id": "medine-t4.l01.practice-4#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Qui a fait pleurer l'enfant ?",
+      "answers": ["مَنْ أَبْكَى الطِّفْلَ؟"],
+      "explain": "{ar|بَكَى} (« pleurer ») devient {ar|أَبْكَى} (« faire pleurer ») ; {ar|الطِّفْلَ} est son complément d'objet."
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "medine-t4.l01.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l01.quiz#1",
+      "type": "sort",
+      "categories": [ { "fr": "variable ({ar|مُعْرَبٌ})" }, { "fr": "invariable ({ar|مَبْنِيٌّ})" } ],
+      "cards": [
+        { "ar": "الطَّالِبُ", "category": 0 },
+        { "ar": "ذَهَبَ", "category": 1 },
+        { "ar": "إِلَى", "category": 1 },
+        { "ar": "يَدْرُسُ", "category": 0 },
+        { "ar": "هٰؤُلَاءِ", "category": 1 },
+        { "ar": "كِتَابٌ", "category": 0 }
+      ],
+      "instruction": "Ce mot est-il variable ou invariable ?",
+      "explain": "Le passé, les particules et la plupart des démonstratifs sont invariables ; le nom ordinaire et le présent (en général) sont variables."
+    },
+    {
+      "id": "medine-t4.l01.quiz#2",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|سَلَّمْتُ عَلَى أَبِيكَ}, quelle est la marque du génitif de {ar|أَبِيكَ} ?" },
+      "choices": [ { "fr": "Le {ar|ي}" }, { "fr": "La kasra" }, { "fr": "Le {ar|ا}" } ],
+      "answer": 0,
+      "explain": "Un des cinq noms, annexé à « ton », prend le {ar|ي} au génitif."
+    },
+    {
+      "id": "medine-t4.l01.quiz#3",
+      "type": "fill_gap",
+      "sentence": "{0} فِي الْفَصْلِ.",
+      "fr": "Mon frère est dans la classe.",
+      "gaps": [ { "answers": ["أَخِي"] } ],
+      "options": ["أَخِي", "أَخُوكَ", "إِخْوَتُكَ"],
+      "explain": "« Mon frère » : {ar|أَخِي}. Annexé au {ar|ي} de « mon », le nom prend les marques de base, sous-entendues."
+    },
+    {
+      "id": "medine-t4.l01.quiz#4",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces verbes est intransitif ?" },
+      "choices": [ { "ar": "جَلَسَ" }, { "ar": "قَرَأَ" }, { "ar": "فَتَحَ" } ],
+      "answer": 0,
+      "explain": "On s'assoit : {ar|جَلَسَ} n'a pas de complément d'objet. On lit, on ouvre quelque chose : {ar|قَرَأَ} et {ar|فَتَحَ} sont transitifs."
+    },
+    {
+      "id": "medine-t4.l01.quiz#5",
+      "type": "true_false",
+      "statement": { "fr": "Un verbe transitif a au plus trois compléments d'objet." },
+      "answer": true,
+      "explain": "Le professeur : {ar|أَكْثَرُ مَا يَتَعَدَّى الْفِعْلُ إِلَى ثَلَاثَةِ مَفَاعِيلَ}."
+    },
+    {
+      "id": "medine-t4.l01.quiz#6",
+      "type": "fill_gap",
+      "sentence": "غَضِبَ زَيْدٌ {0} عَمْرٍو.",
+      "fr": "Zayd s'est mis en colère contre ʿAmr.",
+      "gaps": [ { "answers": ["عَلَى"] } ],
+      "options": ["عَلَى", "إِلَى", "فِي"],
+      "explain": "{ar|غَضِبَ عَلَى} : « se mettre en colère contre »."
+    },
+    {
+      "id": "medine-t4.l01.quiz#7",
+      "type": "spot",
+      "instruction": "Touche le verbe qui a reçu la hamza de transitivation.",
+      "words": ["أَخْرَجَ", "الْمُدَرِّسُ", "الطَّالِبَ", "مِنَ", "الْفَصْلِ."],
+      "answers": [0],
+      "fr": "L'enseignant a fait sortir l'étudiant de la classe.",
+      "explain": "{ar|أَخْرَجَ} vient de {ar|خَرَجَ} : la hamza lui donne un complément d'objet ({ar|الطَّالِبَ})."
+    },
+    {
+      "id": "medine-t4.l01.quiz#8",
+      "type": "question",
+      "prompt": { "fr": "Que dit la shadda de {ar|كَسَّرْتُ الْأَقْلَامَ} ?" },
+      "choices": [
+        { "fr": "Que j'en ai brisé beaucoup" },
+        { "fr": "Que je n'en ai brisé aucun" },
+        { "fr": "Que le verbe est au passif" }
+      ],
+      "answer": 0,
+      "explain": "{ar|التَّكْثِيرُ} : le doublement dit « beaucoup »."
+    },
+    {
+      "id": "medine-t4.l01.quiz#9",
+      "type": "fill_gap",
+      "sentence": "{0} الْمُدَرِّسُ الطُّلَّابَ.",
+      "fr": "L'enseignant a fait rire les étudiants.",
+      "gaps": [ { "answers": ["أَضْحَكَ"] } ],
+      "options": ["أَضْحَكَ", "ضَحِكَ", "نَامَ"],
+      "explain": "{ar|ضَحِكَ} (« rire ») + la hamza : {ar|أَضْحَكَ} (« faire rire »)."
+    },
+    {
+      "id": "medine-t4.l01.quiz#10",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|إِيَّاكَ وَالظَّنَّ}, le mot {ar|الظَّنَّ} est à l'accusatif." },
+      "answer": true,
+      "explain": "Le mot dont on se garde est l'accusatif d'un verbe sous-entendu."
+    },
+    {
+      "id": "medine-t4.l01.quiz#11",
+      "type": "fill_gap",
+      "sentence": "{0} وَالْكِلَابَ يَا أَبْنَائِي.",
+      "fr": "Gardez-vous des chiens, mes enfants !",
+      "gaps": [ { "answers": ["إِيَّاكُمْ"] } ],
+      "options": ["إِيَّاكُمْ", "إِيَّاكَ", "إِيَّاكُنَّ"],
+      "explain": "On parle à plusieurs : {ar|إِيَّاكُمْ}."
+    },
+    {
+      "id": "medine-t4.l01.quiz#12",
+      "type": "question",
+      "prompt": { "fr": "{ar|أَمْسَى} sert à dire dans quel état est quelqu'un…" },
+      "choices": [ { "fr": "au moment du soir" }, { "fr": "au moment du matin" }, { "fr": "hier" } ],
+      "answer": 0,
+      "explain": "{ar|أَمْسَى} : « être au soir ». Pour le matin : {ar|أَصْبَحَ}."
+    },
+    {
+      "id": "medine-t4.l01.quiz#13",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:duwar",
+      "distractors": ["w:sual-toux", "w:hashara"]
+    },
+    {
+      "id": "medine-t4.l01.quiz#14",
+      "type": "order",
+      "fr": "L'enseignant s'est mis en colère contre l'étudiant.",
+      "answers": [["غَضِبَ", "الْمُدَرِّسُ", "عَلَى", "الطَّالِبِ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le sujet, {ar|عَلَى} et le nom au génitif."
+    },
+    {
+      "id": "medine-t4.l01.quiz#15",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Garde-toi de la conjecture !",
+      "answers": ["إِيَّاكَ وَالظَّنَّ."],
+      "explain": "{ar|إِيَّاكَ}, puis {ar|وَ} collé au nom qu'on évite, à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l01.quiz#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Qui a fait sortir l'étudiant ?",
+      "answers": ["مَنْ أَخْرَجَ الطَّالِبَ؟"],
+      "explain": "{ar|أَخْرَجَ} est transitif : {ar|الطَّالِبَ} est son complément d'objet, à l'accusatif."
+    }
+  ]
+}

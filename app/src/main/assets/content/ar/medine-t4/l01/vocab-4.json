@@ -1,0 +1,52 @@
+{
+  "id": "medine-t4.l01.vocab-4",
+  "type": "vocabulary",
+  "title": "Faire entrer, faire sortir, montrer",
+  "icon": "school",
+  "screens": [
+    { "id": "medine-t4.l01.vocab-4#1", "type": "present", "item": "w:ahdara" },
+    { "id": "medine-t4.l01.vocab-4#2", "type": "present", "item": "w:adkhala" },
+    { "id": "medine-t4.l01.vocab-4#3", "type": "present", "item": "w:akhraja" },
+    {
+      "id": "medine-t4.l01.vocab-4#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:akhraja",
+      "distractors": ["w:adkhala", "w:ahdara"]
+    },
+    { "id": "medine-t4.l01.vocab-4#5", "type": "present", "item": "w:adra" },
+    { "id": "medine-t4.l01.vocab-4#6", "type": "present", "item": "w:ara-show" },
+    {
+      "id": "medine-t4.l01.vocab-4#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:adkhala", "w:akhraja", "w:ahdara", "w:ara-show"]
+    },
+    {
+      "id": "medine-t4.l01.vocab-4#8",
+      "type": "fill_gap",
+      "sentence": "{0} الْمُدَرِّسُ الطُّلَّابَ الْفَصْلَ.",
+      "fr": "L'enseignant a fait entrer les étudiants dans la classe.",
+      "gaps": [ { "answers": ["أَدْخَلَ"] } ],
+      "options": ["أَدْخَلَ", "أَخْرَجَ", "أَحْضَرَ"],
+      "explain": "« Faire entrer » : {ar|أَدْخَلَ}. Son contraire est {ar|أَخْرَجَ}."
+    },
+    {
+      "id": "medine-t4.l01.vocab-4#9",
+      "type": "order",
+      "fr": "L'enseignant a montré un livre aux étudiants.",
+      "answers": [["أَرَى", "الْمُدَرِّسُ", "الطُّلَّابَ", "كِتَابًا"], ["أَرَى", "الْمُدَرِّسُ", "كِتَابًا", "الطُّلَّابَ"]],
+      "punctuation": ".",
+      "explain": "{ar|أَرَى} prend deux compléments : celui à qui l'on montre et ce qu'on montre, tous deux à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l01.vocab-4#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les étudiants ont apporté leurs cahiers.",
+      "answers": ["أَحْضَرَ الطُّلَّابُ دَفَاتِرَهُمْ."],
+      "explain": "{ar|أَحْضَرَ} est transitif : {ar|دَفَاتِرَهُمْ} est à l'accusatif, annexé à {ar|هُمْ} : la fatha, sans tanwin."
+    },
+    { "id": "medine-t4.l01.vocab-4#11", "type": "typing", "ask": "fr", "item": "w:akhraja" }
+  ]
+}

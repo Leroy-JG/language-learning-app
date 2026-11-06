@@ -54,10 +54,9 @@ jobs:
       - name: Préparer l'APK
         run: cp app/build/outputs/apk/release/app-release.apk loura.apk
 
-      # Les dépôts d'artefacts sont des copies de confort : le lien de téléchargement est la release ci-dessous.
-      # Si le quota de stockage des Actions est plein ("Artifact storage quota has been hit"), ils ne doivent
-      # pas empêcher la publication de la version.
       # Schéma de la base de progression (versionné ensuite dans app/schemas pour tester les migrations).
+      # Les copies en artefacts ne doivent pas empêcher la publication de la version : le quota de stockage
+      # d'artefacts de GitHub peut être plein (« Artifact storage quota has been hit »).
       - uses: actions/upload-artifact@v4
         continue-on-error: true
         with:
