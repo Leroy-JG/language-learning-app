@@ -282,6 +282,7 @@ Blocs (à combiner librement, dans l'ordre voulu ; voir `docs/pedagogie.md` pour
 | `note` | encadré ; `tone` (facultatif) : `info` (par défaut), `warning` (« Attention » : piège, exception), `memo` (« Pour retenir » : moyen mnémotechnique), `culture` (« Le savais-tu ? ») | `text`, `tone` |
 | `compare` | 1 à 6 lignes « avant → après », chaque forme écoutable (indéfini → défini, singulier → pluriel…) ; `label` facultatif sous la ligne | `rows: [{ from: {ar, fr}, to: {ar, fr}, label? }]`, `title?` |
 | `breakdown` | un mot ou une phrase décomposé en 2 à 6 morceaux, chacun avec son sens ; les morceaux mis bout à bout doivent redonner exactement les lettres du tout | `ar`, `fr`, `parts: [{ ar, fr }]` |
+| `resume` | résumé arabe de fin d'astuce (immersion, palier 3 et plus) : la règle en **une phrase simple**, entièrement vocalisée, sans balise, avec sa traduction `fr` sur un appui (bouton « FR ») ; elle n'emploie que des termes déjà enseignés et ne dit rien qui ait des exceptions non signalées | `ar`, `fr` |
 | `gallery` | 2 à 9 éléments **déjà présentés** (image, arabe, traduction), à toucher pour les écouter | `items`, `title?` |
 
 ```json

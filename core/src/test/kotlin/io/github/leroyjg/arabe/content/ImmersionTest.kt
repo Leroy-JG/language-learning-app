@@ -67,6 +67,18 @@ class ImmersionTest {
     }
 
     @Test
+    fun `les chapitres 8 à 12 du tome 3 sont au palier 3 et ont des résumés arabes`() {
+        for (code in listOf("l08", "l09", "l10", "l11", "l12")) {
+            val chapter = TestContent.course.chapter("medine-t3.$code")!!
+            assertEquals(3, chapter.file.immersion, code)
+        }
+        val resumes = (8..12).flatMap { n ->
+            TestContent.course.chapter("medine-t3.l%02d".format(n))!!.activities.flatMap { it.screens }
+        }.filterIsInstance<TipScreen>().flatMap { it.blocks }.filterIsInstance<ResumeBlock>()
+        assertTrue(resumes.size >= 8, "résumés arabes attendus, trouvés : ${resumes.size}")
+    }
+
+    @Test
     fun `les chapitres du tome 3 déjà en immersion ont un palier valide`() {
         val levels = TestContent.course.chapters.map { it.file.immersion }
         assertTrue(levels.all { it in Immersion.MIN..Immersion.MAX })

@@ -75,12 +75,13 @@ CONSIGNES = {
     "Touche le verbe au présent.": "عَيِّنِ الْفِعْلَ الْمُضَارِعَ.",
     "Écris le pluriel de ce nom.": "اُكْتُبْ جَمْعَ هٰذَا الِاسْمِ.",
     "Écris le passé de ce verbe.": "اُكْتُبِ الْمَاضِيَ مِنْ هٰذَا الْفِعْلِ.",
-    # ---- classements (sort) : la question posée, avec les termes enseignés
-    "Passé ou présent ?": "مَاضٍ أَمْ مُضَارِعٌ؟",
-    "Passé, présent ou impératif ?": "مَاضٍ أَمْ مُضَارِعٌ أَمْ أَمْرٌ؟",
-    "Masculin ou féminin ?": "مُذَكَّرٌ أَمْ مُؤَنَّثٌ؟",
-    "Phrase nominale ou phrase verbale ?": "جُمْلَةٌ اسْمِيَّةٌ أَمْ جُمْلَةٌ فِعْلِيَّةٌ؟",
-    "Cet adverbe dit-il le temps ou le lieu ?": "هَلْ هٰذَا الظَّرْفُ ظَرْفُ زَمَانٍ أَمْ ظَرْفُ مَكَانٍ؟",
+    # ---- classements (sort) : la question posée, avec les termes enseignés ; « X ou Y ? » = أَ + X + أَمْ + Y
+    # (la hamza d'interrogation précède أَمْ : forme stricte, comme أَصَحِيحٌ أَمْ خَطَأٌ؟)
+    "Passé ou présent ?": "أَمَاضٍ أَمْ مُضَارِعٌ؟",
+    "Passé, présent ou impératif ?": "أَمَاضٍ أَمْ مُضَارِعٌ أَمْ أَمْرٌ؟",
+    "Masculin ou féminin ?": "أَمُذَكَّرٌ أَمْ مُؤَنَّثٌ؟",
+    "Phrase nominale ou phrase verbale ?": "أَجُمْلَةٌ اسْمِيَّةٌ أَمْ جُمْلَةٌ فِعْلِيَّةٌ؟",
+    "Cet adverbe dit-il le temps ou le lieu ?": "أَهٰذَا الظَّرْفُ ظَرْفُ زَمَانٍ أَمْ ظَرْفُ مَكَانٍ؟",
     "Quelle sorte de prédicat est-ce ?": "مَا نَوْعُ الْخَبَرِ؟",
 }
 
