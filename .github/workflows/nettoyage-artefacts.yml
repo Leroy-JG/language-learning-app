@@ -1,0 +1,57 @@
+name: Nettoyage des artefacts
+
+# TEMPORAIRE : supprime les anciens artefacts de compilation (quota de stockage des Actions plein).
+# Ne touche que les artefacts « loura-0.1.N » et « schemas-0.1.N », et garde le plus récent de chaque sorte.
+# Les versions publiées (releases) et leurs APK ne sont pas concernés. Ce fichier est retiré après usage.
+on:
+  push:
+    branches: [claude/confident-wozniak-9q9b6a]
+    paths: [.github/workflows/nettoyage-artefacts.yml]
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  nettoyage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Supprimer les anciens artefacts de l'app
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" \
+            --jq '.artifacts[] | [.id, .name, .size_in_bytes, .created_at, .expired] | @tsv' > tous.tsv
+          total=$(wc -l < tous.tsv)
+          echo "Artefacts listés par GitHub : $total"
+          if [ "$total" -eq 0 ]; then echo "Rien à faire."; exit 0; fi
+
+          # Artefacts de l'app encore présents, du plus récent au plus ancien pour chaque sorte
+          awk -F'\t' '$5=="false" && $2 ~ /^(loura|schemas)-0\.1\.[0-9]+$/ { n=$2; sub(/.*\./,"",n); p=$2; sub(/-.*/,"",p); print p "\t" n "\t" $1 "\t" $2 "\t" $3 }' tous.tsv \
+            | sort -t"$(printf '\t')" -k1,1 -k2,2nr > app.tsv
+          echo "Artefacts de l'app : $(wc -l < app.tsv)"
+          # On garde le plus récent de chaque sorte (la première ligne de chaque groupe) ; le reste est à supprimer
+          awk -F'\t' '$1==last {print; next} {last=$1}' app.tsv > a_supprimer.tsv
+          a_supprimer=$(wc -l < a_supprimer.tsv)
+          octets=$(awk -F'\t' '{s+=$5} END {print s+0}' a_supprimer.tsv)
+          echo "Conservés : le plus récent de chaque sorte"
+          echo "À supprimer : $a_supprimer artefacts, $((octets / 1048576)) Mo"
+          if [ "$a_supprimer" -gt 3000 ]; then echo "Trop d'artefacts à supprimer, arrêt de sécurité."; exit 1; fi
+
+          ok=0; ko=0
+          while IFS="$(printf '\t')" read -r sorte num id name taille; do
+            if gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" > /dev/null 2>&1; then
+              ok=$((ok + 1))
+            else
+              ko=$((ko + 1)); echo "échec : $name ($id)"
+            fi
+          done < a_supprimer.tsv
+          echo "Supprimés : $ok, échecs : $ko"
+          {
+            echo "## Nettoyage des artefacts"
+            echo "- Artefacts listés : $total, dont de l'app : $(wc -l < app.tsv)"
+            echo "- Supprimés : $ok ($((octets / 1048576)) Mo à libérer), échecs : $ko"
+            echo "- Conservés : le plus récent de chaque sorte, et tout ce qui n'est pas un artefact de l'app"
+          } >> "$GITHUB_STEP_SUMMARY"
