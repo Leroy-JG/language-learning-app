@@ -74,6 +74,8 @@ import io.github.leroyjg.arabe.content.Activity
 import io.github.leroyjg.arabe.content.ActivityType
 import io.github.leroyjg.arabe.content.Chapter
 import io.github.leroyjg.arabe.content.Course
+import io.github.leroyjg.arabe.content.Immersion
+import io.github.leroyjg.arabe.content.InstructionStyle
 import io.github.leroyjg.arabe.content.Level
 import io.github.leroyjg.arabe.content.isGraded
 import io.github.leroyjg.arabe.engine.CourseProgress
@@ -441,6 +443,8 @@ private fun ChapterRing(fraction: Float, done: Boolean, expanded: Boolean) {
 /** Fil des leçons d'un chapitre, partie par partie, puis le bilan. */
 @Composable
 private fun ChapterPath(chapter: Chapter, progress: CourseProgress, next: Activity?, onOpenActivity: (String) -> Unit) {
+    val settings by LocalAppContainer.current.settings.state.collectAsStateWithLifecycle()
+    val titleStyle = Immersion.styleFor(chapter.file.immersion, settings.instructionSetting)
     val lessons = chapter.activities.filter { it.file.type != ActivityType.QUIZ }
     val quizzes = chapter.activities.filter { it.file.type == ActivityType.QUIZ }
     var previousSection = -1
@@ -448,12 +452,26 @@ private fun ChapterPath(chapter: Chapter, progress: CourseProgress, next: Activi
         if (activity.sectionIndex != previousSection) {
             previousSection = activity.sectionIndex
             chapter.file.sections.getOrNull(activity.sectionIndex)?.let { section ->
-                RichText(
-                    section.title,
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(top = if (i == 0) 0.dp else 6.dp, bottom = 8.dp),
-                )
+                Column(Modifier.fillMaxWidth().padding(top = if (i == 0) 0.dp else 6.dp, bottom = 8.dp)) {
+                    // Immersion : le titre arabe de la partie au-dessus du titre français.
+                    section.titleAr?.let { titleAr ->
+                        if (titleStyle != InstructionStyle.FRENCH) {
+                            ArabicText(
+                                titleAr,
+                                size = 20.sp,
+                                textAlign = TextAlign.Start,
+                                color = MaterialTheme.colorScheme.primary,
+                                keepHarakat = true,
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
+                    }
+                    RichText(
+                        section.title,
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
         }
         val nextInSection = lessons.getOrNull(i + 1)?.sectionIndex == activity.sectionIndex

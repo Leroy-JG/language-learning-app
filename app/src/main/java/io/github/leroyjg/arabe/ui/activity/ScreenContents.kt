@@ -546,6 +546,7 @@ fun QuestionContent(p: PreparedQuestion, vm: PlayerViewModel, playback: Playback
         InstructionLine(p.screen.instruction, R.string.instruction_question, R.string.consigne_ar_question, p.screen.instructionAr)
         ContextView(p.screen, playback)
         TxtView(p.screen.prompt, playback, prompt = true)
+        p.screen.hint?.let { hint -> if (p.screen.prompt.ar != null) HintLine(hint) }
         Spacer(Modifier.height(4.dp))
         p.order.forEachIndexed { position, choiceIndex ->
             ChoiceCard(
@@ -566,6 +567,7 @@ fun MultiContent(p: PreparedMulti, vm: PlayerViewModel, playback: Playback) {
         InstructionLine(p.screen.instruction, R.string.instruction_multi, R.string.consigne_ar_multi, p.screen.instructionAr)
         ContextView(p.screen, playback)
         TxtView(p.screen.prompt, playback, prompt = true)
+        p.screen.hint?.let { hint -> if (p.screen.prompt.ar != null) HintLine(hint) }
         Spacer(Modifier.height(4.dp))
         p.order.forEachIndexed { position, choiceIndex ->
             val checked = vm.feedback != null

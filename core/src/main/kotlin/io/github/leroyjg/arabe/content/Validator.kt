@@ -152,6 +152,10 @@ class Validator(
             val codes = mutableListOf<String>()
             f.sections.forEachIndexed { i, s ->
                 fr("$w.sections[$i].title", s.title)
+                s.titleAr?.let {
+                    if ('{' in it || '}' in it) err("$w.sections[$i]", "titleAr : arabe seul, sans balise")
+                    ar("$w.sections[$i].titleAr", it, playable = false)
+                }
                 if (s.activities.isEmpty()) err("$w.sections[$i]", "partie sans activité")
                 codes += s.activities
             }
@@ -450,6 +454,7 @@ class Validator(
         fun checkQuestion(w: String, screen: QuestionScreen, type: ActivityType) {
             val graded = type.isGraded
             txt("$w.prompt", screen.prompt, graded)
+            checkHint(w, screen.prompt, screen.hint)
             val keys = screen.choices.mapIndexed { i, c -> txt("$w.choices[$i]", c, graded) }
             if (screen.choices.size !in 2..(if (graded) MAX_GRADED_CHOICES else 4)) {
                 err(w, "il faut 2 à ${if (graded) MAX_GRADED_CHOICES else 4} choix")
@@ -461,9 +466,17 @@ class Validator(
             checkPoints(w, screen.points, graded)
         }
 
+        /** La traduction française d'un énoncé arabe : elle n'a de sens que si l'énoncé est en arabe. */
+        fun checkHint(w: String, prompt: Txt, hint: String?) {
+            if (hint == null) return
+            if (prompt.ar == null) err(w, "hint seulement avec un énoncé arabe (prompt.ar)")
+            fr("$w.hint", hint)
+        }
+
         fun checkMulti(w: String, screen: MultiScreen, type: ActivityType) {
             val graded = type.isGraded
             txt("$w.prompt", screen.prompt, graded)
+            checkHint(w, screen.prompt, screen.hint)
             val keys = screen.choices.mapIndexed { i, c -> txt("$w.choices[$i]", c, graded) }
             if (screen.choices.size !in 2..MAX_GRADED_CHOICES) err(w, "il faut 2 à $MAX_GRADED_CHOICES choix")
             if (keys.filterNotNull().toSet().size != keys.size) {

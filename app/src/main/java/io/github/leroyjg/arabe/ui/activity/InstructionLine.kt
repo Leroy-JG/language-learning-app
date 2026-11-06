@@ -89,3 +89,23 @@ private fun ArabicInstruction(arabic: String, french: String, style: Instruction
         }
     }
 }
+
+/**
+ * La traduction française d'un énoncé arabe ([hint]) : tout de suite visible en style « Français » ou
+ * « arabe puis français », sinon derrière un bouton « FR ».
+ */
+@Composable
+fun HintLine(hint: String) {
+    val style = LocalInstructionStyle.current
+    var helpOpen by remember { mutableStateOf(false) }
+    if (style != InstructionStyle.ARABIC || helpOpen) {
+        RichText(
+            hint,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+        )
+    } else {
+        TextButton(onClick = { helpOpen = true }) { Text(stringResource(R.string.instruction_help_fr)) }
+    }
+}

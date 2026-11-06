@@ -48,7 +48,12 @@ data class ChapterFile(
 data class BiText(val ar: String, val fr: String)
 
 @Serializable
-data class Section(val title: String, val activities: List<String>)
+data class Section(
+    val title: String,
+    /** Le titre en arabe (immersion progressive) : affiché au-dessus du titre français. */
+    val titleAr: String? = null,
+    val activities: List<String>,
+)
 
 @Serializable
 enum class ItemKind {
@@ -264,6 +269,8 @@ data class QuestionScreen(
     val shuffle: Boolean = true,
     /** Poids de la question dans un quiz noté (ignoré ailleurs). */
     val points: Int = 1,
+    /** Traduction française de l'énoncé quand il est en arabe ; s'ouvre sur un appui (bouton « FR »). */
+    val hint: String? = null,
     override val instruction: String? = null,
     override val instructionAr: String? = null,
     override val context: ScreenContext? = null,
@@ -280,6 +287,8 @@ data class MultiScreen(
     val answers: List<Int>,
     val shuffle: Boolean = true,
     val points: Int = 1,
+    /** Traduction française de l'énoncé quand il est en arabe ; s'ouvre sur un appui (bouton « FR »). */
+    val hint: String? = null,
     override val instruction: String? = null,
     override val instructionAr: String? = null,
     override val context: ScreenContext? = null,

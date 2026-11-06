@@ -55,6 +55,18 @@ class ImmersionTest {
     }
 
     @Test
+    fun `un énoncé arabe de question en immersion a son aide française`() {
+        val questions = TestContent.course.chapters
+            .filter { it.file.immersion >= 2 }
+            .flatMap { c -> c.activities.flatMap { it.screens } }
+            .filterIsInstance<QuestionScreen>()
+        val arabes = questions.filter { it.prompt.ar != null }
+        assertTrue(arabes.size >= 40, "des questions arabes attendues, trouvées : ${arabes.size}")
+        val sansAide = arabes.filter { it.hint == null }.map { it.id }
+        assertTrue(sansAide.isEmpty(), "énoncé arabe sans aide française : $sansAide")
+    }
+
+    @Test
     fun `les chapitres du tome 3 déjà en immersion ont un palier valide`() {
         val levels = TestContent.course.chapters.map { it.file.immersion }
         assertTrue(levels.all { it in Immersion.MIN..Immersion.MAX })

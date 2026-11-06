@@ -116,6 +116,12 @@ class ValidatorTest {
             "\"immersion\": 1", "\"immersion\": 9", "palier d'immersion"),
         Mutation("consigne arabe non vocalisée", "medine-t3/l06/grammar-1.json",
             "\"instructionAr\": \"عَيِّنْ أَسْمَاءَ الْمَكَانِ.\"", "\"instructionAr\": \"عين أسماء المكان.\"", "non vocalisé"),
+        Mutation("aide française sans énoncé arabe", "medine-t3/l04/dialogue-1.json",
+            "\"prompt\": { \"ar\": \"مَاذَا يُرِيدُ الطُّلَّابُ أَنْ يَعْرِفُوا؟\" }", "\"prompt\": { \"fr\": \"Que veulent-ils ?\" }", "énoncé arabe"),
+        Mutation("titre arabe de partie non vocalisé", "medine-t3/l05/chapter.json",
+            "\"titleAr\": \"الْفِعْلُ الْأَجْوَفُ\"", "\"titleAr\": \"الفعل الاجوف\"", "non vocalisé"),
+        Mutation("titre arabe de partie avec une balise", "medine-t3/l05/chapter.json",
+            "\"titleAr\": \"الْفِعْلُ الْأَجْوَفُ\"", "\"titleAr\": \"{ar|الْفِعْلُ الْأَجْوَفُ}\"", "sans balise"),
         Mutation("consigne arabe avec une balise", "medine-t3/l06/grammar-1.json",
             "\"instructionAr\": \"عَيِّنْ أَسْمَاءَ الْمَكَانِ.\"", "\"instructionAr\": \"{ar|عَيِّنْ أَسْمَاءَ الْمَكَانِ.}\"", "sans balise"),
     )
