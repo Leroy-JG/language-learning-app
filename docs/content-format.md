@@ -159,6 +159,7 @@ exercice est toujours possible : seul l'id reste figé.
   **consignes par défaut** (celles de l'app, `strings.xml`) changent : une consigne écrite à la main (`instruction`) reste telle
   quelle. L'utilisateur peut tout forcer en français ou en arabe dans Paramètres › « Consignes des exercices ». Le validateur refuse
   une valeur hors de 0 à 4. Les chapitres 1 à 3 et les défis 1 à 3 du tome 3 sont au palier 1.
+- Une partie (`sections[]`) peut avoir un `titleAr` : son titre **en arabe**, entièrement vocalisé, sans balise (immersion, palier 2 et plus). Il s'affiche au-dessus du titre français dans le parcours quand le style des consignes n'est pas « Français ». Seuls les titres sûrs en reçoivent un (les titres récurrents « Des mots nouveaux », « Le texte du livre », « Les exercices du livre » et les titres qui sont un terme de grammaire).
 - Un chapitre de révision utilise des activités de type `review` pour revoir sans créer de cartes (aucun
   `present`) et ne présente que ses éléments nouveaux.
 - Un chapitre est découpé en **parties** (`sections`), chacune contenant des activités.
@@ -243,6 +244,7 @@ voyelles toujours affichées, note sur 20, réussi à 12/20.
 |---|---|
 | `instruction` | consigne en français ; sinon une consigne par défaut selon le type (en arabe selon le palier `immersion` du chapitre, voir §6) |
 | `instructionAr` | la même consigne **en arabe**, entièrement vocalisée, sans balise (palier d'immersion 2 et plus, tome 3). Refusée sans `instruction` : le français sert d'aide (bouton « FR ») ; elle n'est affichée que si le style des consignes n'est pas « Français » (palier du chapitre ou réglage). On ne l'écrit pas à la main : `python3 tools/consignes_arabes.py lNN --ecrire` la déduit de la table `CONSIGNES` (correspondance exacte, relue par des relecteurs) ; une consigne absente de la table reste en français |
+| `hint` | (`question` et `multi` seulement) la **traduction française d'un énoncé arabe** (`prompt.ar`) : refusée si l'énoncé est en français ; affichée sous l'énoncé, tout de suite en style « Français » ou « arabe puis français », sinon derrière le bouton « FR » |
 | `context` | support affiché au-dessus de la question : `{ "icon": … }`, `{ "item": … }` ou `{ "dialogue": "<id d'écran>" }` (bouton « réécouter ») |
 | `explain` | explication en français affichée dans le panneau de correction |
 
