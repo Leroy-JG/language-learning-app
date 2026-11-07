@@ -105,7 +105,7 @@ CONSIGNES = {
     "Touche le verbe transitif.": "عَيِّنِ الْفِعْلَ الْمُتَعَدِّيَ.",
     "Touche les mots invariables.": "عَيِّنِ الْكَلِمَاتِ الْمَبْنِيَّةَ.",
     "Touche le nom dont le cas est local.": "عَيِّنِ الِاسْمَ الَّذِي إِعْرَابُهُ مَحَلِّيٌّ.",
-    "Touche le mot dont la marque est une lettre.": "عَيِّنِ الْكَلِمَةَ الَّتِي عَلَامَتُهَا حَرْفٌ.",
+    "Touche le mot dont la marque est une lettre.": "عَيِّنِ الْكَلِمَةَ الَّتِي تُعْرَبُ بِالْحُرُوفِ.",
     "Touche le complément d'objet indirect.": "عَيِّنِ الْمَفْعُولَ بِهِ غَيْرَ الصَّرِيحِ.",
     "Touche le verbe de la famille de {ar|كَانَ}.": "عَيِّنِ الْفِعْلَ مِنْ أَخَوَاتِ كَانَ.",
     "Touche le prédicat de {ar|أَمْسَى}.": "عَيِّنْ خَبَرَ أَمْسَى.",
