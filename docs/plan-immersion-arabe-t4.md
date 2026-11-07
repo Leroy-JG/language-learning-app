@@ -1,120 +1,139 @@
 # Plan : l'immersion en arabe du tome 4 (niveau « B2 »)
 
-> **Statut : plan proposé, à valider par l'utilisateur** (les décisions de Claude sont au § 8). Il prolonge `docs/plan-immersion-arabe-t3.md`
-> (paliers 1 à 4, faits et publiés) et les choix de `docs/sources-immersion-t3.md`. Les phrases arabes de ce document sont des **propositions** :
+> **Statut : plan proposé, à valider par l'utilisateur** (questions au § 8). Il prolonge `docs/plan-immersion-arabe-t3.md` (paliers 1 à 4, faits et publiés)
+> et les choix de `docs/sources-immersion-t3.md`. Revu par un relecteur indépendant avant d'être proposé. Les phrases arabes de ce document sont des **exemples** :
 > elles passent par la règle n° 1 (relecteurs indépendants) avant d'entrer dans l'app.
+
+## En bref
+
+- **But** : comme un cursus B2 (Busuu), l'élève lit, comprend et répond **en arabe** ; le français n'est jamais le premier texte à l'écran, sauf pour la traduction d'un mot nouveau et pour une règle vraiment nouvelle.
+- **Trois paliers de plus** (5, 6, 7) après le palier 4 du tome 3. Le chapitre 1 du tome 4 est déjà au palier 4.
+- **Cible de bascule : le chapitre 5** (palier 7). Elle est confirmée seulement quand trois étapes de code sont livrées et que les chapitres 2 à 4 ont été relus : si le professeur fournit des cours très denses, on décale d'un chapitre, sans toucher au code.
+- **Trois étapes de code** (A « les règles en arabe », B « les mots en arabe », C « le français seulement si besoin »), chacune livrée à part, avec un APK à essayer sur ton téléphone.
+- **Rien de ce qui n'est pas certain à 100 % n'est écrit en arabe** (règle n° 1) : une règle sans résumé arabe sûr garde son français ; la quantité d'arabe est donc **limitée par la certitude**, pas par une cible.
+
+### Ce que tu verras sur ton téléphone
+
+| Palier | Chapitres | Nouveauté visible |
+|---|---|---|
+| 4 (comme la fin du tome 3) | 1 | consignes, titres, questions du texte en arabe ; résumés arabes ; **questions de vocabulaire « B2 »** (synonyme, contraire, pluriel) |
+| 5 « les règles en arabe » | 2 et 3 | les rappels de règles (révision) s'ouvrent en **arabe**, le français derrière « FR » ; une règle nouvelle reste en français, avec son résumé arabe |
+| 6 « les mots en arabe » | 4 | chaque carte de vocabulaire montre l'arabe, puis ses **synonymes, contraires et pluriel** en arabe, puis la traduction française |
+| 7 « le français seulement si besoin » | 5 et la suite | tout le cadre est en arabe ; le français n'apparaît d'office que dans les trois cas du § 4 |
 
 ## 1. Où en est-on (fin du tome 3)
 
 Le tome 3 a installé quatre paliers, réglés **chapitre par chapitre** (`"immersion"` dans `chapter.json`, 0 à 4) :
 
-| Palier | Chapitres du tome 3 | Ce qui est en arabe |
-|---|---|---|
-| 1 | 1 à 3 | la consigne **par défaut** de chaque type d'exercice (arabe puis français dessous) |
-| 2 | 4 à 7 | consigne arabe + bouton « FR » ; consignes écrites à la main (`instructionAr`) ; titres de parties (`titleAr`) ; énoncés des questions sur les textes (`prompt.ar` + `hint`) ; défis « Quel est le sens de X ? » |
-| 3 | 8 à 12 | idem + choix arabes repris du texte ; **résumé arabe** `الْخُلَاصَةُ` en fin d'astuce (bloc `resume`) pour les règles sûres |
-| 4 | 13 à 17 | idem + vrai/faux arabes (`statement.ar` + `fr` derrière « FR »), mot d'encouragement arabe rare, grand défi |
+| Palier | Chapitres du tome 3 | Ce qui est en arabe | Volume réel |
+|---|---|---|---|
+| 1 | 1 à 3 | la consigne **par défaut** de chaque type d'exercice (arabe, français dessous) | ≈ 2 360 écrans, sans toucher au contenu |
+| 2 | 4 à 7 | consigne arabe + « FR » ; consignes écrites à la main (`instructionAr`) ; titres de parties (`titleAr`) ; énoncés des questions sur les textes (`prompt.ar` + `hint`) | 165 consignes sur 274 ; 16 énoncés de textes |
+| 3 | 8 à 12 | idem + choix arabes repris du texte ; résumé arabe `الْخُلَاصَةُ` (bloc `resume`) | 43 consignes sur 174 ; 19 énoncés ; **6 résumés** |
+| 4 | 13 à 17 | idem + vrai/faux arabes (`statement.ar` + `fr` derrière « FR »), mot d'encouragement arabe rare, grand défi | 40 consignes sur 175 ; 22 énoncés ; **2 résumés** |
 
-Ce qui est **resté en français** à la fin du tome 3, par principe : les **astuces** (règles nouvelles, 500 environ), les **cartes de vocabulaire**
-(traduction, notes, exemples), les **corrections** (`explain`), les consignes qui portent une information (un sens entre « », un indice), les
-questions de grammaire sur les textes, les titres de parties qui ne sont pas un terme de grammaire.
+Deux enseignements pilotent le plan :
 
-Le chapitre 1 du tome 4 (déjà publié) a été écrit **avant** de lire ce plan : il est tout en français. Il est remis au palier 4 dans la même livraison
-que ce document (§ 7).
+- **La quantité d'arabe écrite à la main est faible et reste faible**, parce que chaque phrase doit être certaine : le tome 3 a écarté plusieurs résumés pour doute.
+- **La ligne arabe en tête des corrections a été écartée** au tome 3 (`docs/sources-immersion-t3.md`) : le dépôt ne contient pas la formulation du professeur, et en écrire une pour chaque correction représenterait des centaines de phrases à vérifier une à une.
+
+Resté **en français** à la fin du tome 3 : les astuces (≈ 500), les cartes de vocabulaire (traduction, notes, exemples), les corrections, les consignes qui portent une information, les questions de grammaire sur les textes.
+
+Le code actuel : `Immersion.styleFor` traite **tous les paliers de 2 à 4 de la même façon** (consigne arabe, français derrière « FR ») ; la différence entre ces paliers est dans le contenu écrit à la main. Le réglage de l'utilisateur (Paramètres › « Consignes des exercices » : *Selon le chapitre* / *Français* / *Arabe*) peut tout forcer. Dans Réviser, les consignes par défaut sont **toujours en français** en mode *Selon le chapitre* (une séance mélange des chapitres).
 
 ## 2. L'objectif du tome 4
 
-Comme un cursus **B2** d'une langue européenne (Busuu, par exemple) : l'élève lit, comprend et répond **en arabe** ; le français n'est là que
-là où il est **nécessaire pour comprendre**. Le tome 4 doit s'y rendre **vite** : quatre chapitres de montée, puis l'immersion complète jusqu'à la fin du tome.
+Un cursus **B2** : l'élève lit, comprend et répond en arabe ; le français n'est là que là où il est **nécessaire pour comprendre**. Le tome 4 doit y arriver vite, mais **par marches** : chaque marche est testée sur le téléphone et relue avant la suivante.
 
-Le bon point d'appui : le **livre du professeur est lui-même entièrement en arabe**. Ses tableaux de vocabulaire donnent déjà, pour chaque mot, le
-singulier, le pluriel, le **synonyme** (`مُرَادِف`) et le **contraire** (`ضِدّ`) ; ses exercices sont des consignes arabes (`أَدْخِلْ…`, `مَيِّزِ…`,
-`كَيْفَ عُدِّيَتِ…`). L'app peut donc faire ce que fait un manuel B2 : définir un mot **par un autre mot arabe** plutôt que par sa traduction.
+Le bon point d'appui : le **livre du professeur est lui-même entièrement en arabe**. Ses tableaux de vocabulaire donnent pour chaque mot le singulier, le pluriel, le **synonyme** (`مُرَادِف`) et le **contraire** (`ضِدّ`) ; ses exercices sont des consignes arabes. L'app peut donc faire ce que fait un manuel B2 : définir un mot par un autre mot arabe plutôt que par sa traduction.
 
-## 3. L'échelle : trois nouveaux paliers (5 à 7)
+## 3. L'échelle : trois nouveaux paliers
 
-| Palier | Chapitres du tome 4 | L'élève voit |
-|---|---|---|
-| **4** | **1** (déjà au palier 4 du tome 3) | comme à la fin du tome 3, **plus** des questions de vocabulaire « B2 » (synonyme, contraire, pluriel) |
-| **5 · Je lis les règles en arabe** | **2 et 3** | les **astuces de rappel** et les résumés en arabe d'abord, le français derrière « FR » ; une règle **nouvelle** reste en français la première fois, puis son résumé arabe ; les corrections (`explain`) commencent par une ligne arabe |
-| **6 · Je comprends les mots en arabe** | **4** | les **cartes de vocabulaire** commencent par la **définition arabe** (synonyme, contraire, pluriel) ; les exercices de vocabulaire sont arabe → arabe ; la traduction française reste sur la carte (nécessaire) ; les textes sont lus avant leur traduction |
-| **7 · Immersion totale** | **5 → fin du tome 4** (+ ses défis et son grand défi) | **tout est en arabe** ; le français n'apparaît d'office que dans les cas de la règle du § 4, sinon derrière « FR » |
+| Palier | Nom | Chapitres | L'élève voit |
+|---|---|---|---|
+| 4 | (tome 3) | 1 | comme à la fin du tome 3, plus des questions de vocabulaire en arabe |
+| 5 | **les règles en arabe** | 2 et 3 | les astuces de **rappel** s'ouvrent en arabe (français derrière « FR ») ; une règle **nouvelle** reste en français la première fois, suivie de son résumé arabe quand il est sûr |
+| 6 | **les mots en arabe** | 4 | la carte d'un mot montre l'arabe, ses synonymes, contraires et pluriel en arabe, puis la traduction française ; des exercices de vocabulaire arabe → arabe |
+| 7 | **le français seulement si besoin** | 5 et la suite (défis et grand défi compris) | tout le cadre en arabe ; le français n'est jamais le premier texte, sauf dans les cas du § 4 |
 
-**Chapitre de bascule : le chapitre 5.** C'est le chapitre à partir duquel l'élève n'a, d'office à l'écran, du français que lorsque c'est nécessaire.
-Pourquoi 5 : un chapitre par marche (2–3 pour la lecture des règles, 4 pour les mots) laisse assez de temps pour que chaque nouveauté soit
-vue, testée sur le téléphone puis relue, sans qu'on ne traîne : le tome 3 a mis 17 chapitres pour monter de 0 à 4, le tome 4 en met 4 pour monter de 4 à 7.
-Si les cours de la leçon 2 ou 3 sont très denses en notions nouvelles, on peut décaler la bascule d'**un chapitre** : le plan ne change pas, seul
-le champ `immersion` des chapitres se règle (aucun code).
+**Le palier 7 se définit par critère, pas par un numéro.** Il commence au premier chapitre qui suit la livraison des étapes A, B et C **et** la relecture des chapitres 2 à 4 : **cible, le chapitre 5**. Pourquoi viser 5 : un chapitre par marche (2–3, puis 4) laisse le temps de tester et de relire sans traîner ; le tome 3 a mis 17 chapitres pour monter de 0 à 4, le tome 4 monte de 4 à 7 en 4 chapitres, ce qui est rapide mais demande que le code suive. Si l'une des marches prend du retard, le champ `immersion` des chapitres se règle (aucun code) et la bascule glisse d'un chapitre.
 
 ## 4. La règle du « français nécessaire » (palier 7)
 
-Le français **reste affiché d'office** seulement dans ces quatre cas :
+Le français reste **affiché d'office** dans **trois** cas seulement :
 
-1. **La traduction d'un mot nouveau** : la carte de vocabulaire montre l'arabe, la définition arabe, puis la traduction française (c'est le seul
-   endroit où le français est toujours là).
-2. **Une notion de grammaire vraiment nouvelle, la première fois**, quand ses termes arabes ne sont pas encore enseignés : l'explication est en
-   français, suivie du **résumé arabe** ; elle ne passe à l'arabe que dans les révisions et les chapitres suivants.
-3. **Un exercice dont le but est la traduction** (écrire en arabe une phrase donnée en français, comprendre le sens d'un mot que la définition arabe
-   n'éclaire pas). On les limite : au palier 7, on préfère « donne le contraire », « complète avec le synonyme », « réponds en arabe ».
-4. **Une consigne dont l'arabe n'est pas sûr** ou dont le sens est une information à garder (cas déjà rencontré au tome 3).
+1. **La traduction d'un mot nouveau**, sur sa carte, après l'arabe, les synonymes et le pluriel. Exemple : la carte de `بَاهِرٌ` montre `بَاهِرٌ`, `رَائِعٌ`, `جَمِيلٌ`, puis « éblouissant ».
+2. **Une règle de grammaire vraiment nouvelle, la première fois** : l'explication est en français, suivie d'un résumé arabe quand il est sûr. Les rappels et les chapitres suivants la citent en arabe.
+3. **Un exercice dont le but est la traduction** : écrire en arabe une phrase donnée en français (énoncé français par nature). On en garde peu au palier 7 ; on préfère « donne le contraire », « complète avec le synonyme », « réponds en arabe ».
 
-Tout le reste est en **arabe seul**, avec le français derrière « FR » : consignes, titres de parties, astuces de rappel, questions et choix sur les
-textes, vrai/faux, corrections, bilans, défis. **Le bouton « FR » reste partout**, et le réglage de Paramètres permet toujours de tout remettre en
-français (même principe que pour le palier 1 à 4).
+Tout le reste est en **arabe en premier**, le français derrière « FR » : consignes, titres, questions et choix sur les textes, vrai/faux, bilans, défis, rappels de règles. Le bouton « FR » reste partout et le réglage de Paramètres permet de tout remettre en français (il n'existe **pas** de réglage « jamais de français » : ce serait incompatible avec les deux premiers cas).
+
+Cas qui seront tranchés **dans le contenu** (3 exemples) :
+
+- **Un mot sans synonyme ni contraire dans le tableau du professeur** (beaucoup de noms concrets) : la carte montre l'arabe, son pluriel et une **phrase arabe d'exemple** (le champ `example` existe déjà), puis la traduction ; jamais une définition inventée.
+- **Une question de grammaire sur un texte** (« quel est le cas de X ? ») : l'énoncé est arabe **seulement si** les termes employés sont enseignés ; sinon il reste en français.
+- **La correction d'un exercice** : elle reste en français (avec, derrière « FR », rien de plus) ; elle donne toujours la **réponse juste en arabe**. Une ligne arabe systématique a été écartée au tome 3 et ne revient pas (§ 8, question 2).
+
+*Note interne, pas une règle pour l'élève* : une consigne dont l'arabe n'est pas sûr à 100 % reste en français. C'est une limite de l'auteur.
 
 ## 5. Ce que l'exercice B2 ajoute (contenu)
 
-- **Questions de vocabulaire en arabe** : `مَا مُرَادِفُ بَاهِرٍ؟`, `مَا ضِدُّ أَكْذَبَ؟`, `مَا جَمْعُ إِثْمٍ؟` (réponses prises dans le tableau du professeur ; une seule
-  réponse juste dans les choix). Elles démarrent **dès le chapitre 1**, avec le mot `مُرَادِفٌ` enseigné (`ضِدٌّ`, `جَمْعٌ`, `مُفْرَدٌ` le sont déjà).
-- **Réponses courtes en arabe** : `typing` en mode question (`أَجِبْ بِالْعَرَبِيَّةِ`), phrases à compléter avec un mot du texte, rangement de phrases du texte.
-- **Compréhension des textes** : énoncés **et** choix en arabe (palier 5 et plus), avec une réponse unique.
-- **L'analyse (`الْإِعْرَابُ`)** : consignes `أَعْرِبْ…` et réponses à choisir parmi des analyses arabes du professeur (déjà fait pour le tome 3, avec des choix arabes).
-- **Les verbes d'ordre de la classe 2** (introduits en `present`, peu à peu, avec `match`, avant leur emploi) : `اِسْتَخْرِجْ` (relève), `صَحِّحْ` (corrige),
-  `حَوِّلْ` (transforme), `عَلِّلْ` (justifie), `اِشْرَحْ` (explique), `قَارِنْ` (compare), `لَخِّصْ` (résume), `أَعْرِبْ` (analyse). Chaque verbe est présenté **le chapitre où
-  il sert pour la première fois** ; aucune consigne n'emploie un verbe pas encore enseigné.
+- **Questions de vocabulaire arabes** : `مَا مُرَادِفُ بَاهِرٍ؟`, `مَا ضِدُّ إِثْمٍ؟`, `مَا جَمْعُ إِثْمٍ؟`. Réponses prises dans le tableau du professeur (à vérifier **sur les PDF**, que le dépôt ne contient pas : relecteur + lecture visuelle), **un seul** mot de la liste du professeur parmi les choix, distracteurs écrits **à la main** (jamais les distracteurs automatiques de l'app, qui pourraient être un autre synonyme ou un autre pluriel du même mot). Elles démarrent **dès le chapitre 1** (`مُرَادِفٌ` y est enseigné ; `ضِدٌّ`, `جَمْعٌ`, `مُفْرَدٌ` l'étaient déjà).
+- **Réponses courtes en arabe** : saisie (`typing`) à **liste de réponses fermée** (une réponse attendue, ou deux ou trois formulations prévues) ; jamais une phrase libre, car une réponse juste non prévue serait refusée et apprendrait une faute.
+- **Compréhension des textes** : énoncés **et** choix en arabe repris du texte, avec une réponse unique (déjà pratiqué au palier 3 et 4).
+- **Verbes d'ordre de la « classe 2 »** : seulement ceux qui **commandent un exercice réel de l'app** : `أَعْرِبْ` (analyse), `اِسْتَخْرِجْ` (relève), `صَحِّحْ` (corrige), `حَوِّلْ` (transforme). Un verbe est enseigné (`present` + `match`) **le chapitre où il sert pour la première fois**. `قَارِنْ`, `عَلِّلْ`, `لَخِّصْ`, `اِشْرَحْ` ne correspondent à aucun exercice (l'app ne corrige pas un texte libre) : ils ne sont pas enseignés comme consignes.
 
-## 6. Ce que le code doit apprendre (à compiler sur GitHub Actions)
+## 6. Ce que le code doit apprendre (compilé sur GitHub Actions uniquement)
 
-Chaque étape est **une livraison séparée** (un push, un APK, un essai sur le téléphone), et le contenu qui en dépend n'est écrit qu'**après** elle.
-Aucune ne touche à la progression (champs facultatifs, pas de migration de base).
+Chaque étape est **une livraison** (un push, un APK) et le contenu qui en dépend n'est écrit **qu'après** elle. Aucune ne touche à la progression (champs facultatifs, pas de migration de base) ni aux tomes 1 à 3 (le comportement des paliers 0 à 4 est testé inchangé).
 
-| Étape | Pour quel palier | Ce qu'il faut |
-|---|---|---|
-| **A** | 5 | `immersion` jusqu'à 7 (`Immersion.MAX`) et leurs tests ; blocs d'astuce bilingues (un paragraphe a un `ar`, son `fr` s'affiche derrière « FR ») ; `explainAr` (ligne arabe en tête de la correction) |
-| **B** | 6 | une ligne arabe sur la carte de vocabulaire (`defAr` d'un élément : synonyme, contraire, pluriel) ; un mode d'exercice « de la définition au mot » (`mcq`) ; le texte lu avant sa traduction |
-| **C** | 7 | le français **derrière « FR » par défaut** pour tout bloc ayant un équivalent arabe ; réglage « Français : seulement si nécessaire / toujours / jamais » ; ajustement des défis |
+| Étape | Palier | Ce que tu verras | Ce qu'il faut (technique) |
+|---|---|---|---|
+| **A · Les règles en arabe** | 5 | des rappels de règles qui s'ouvrent en arabe | `Immersion.MAX` jusqu'à 7 et ses tests ; un **nouveau bloc d'astuce bilingue** (arabe + français derrière « FR », comme `resume`) : on n'ajoute **pas** un champ `ar` à chaque paragraphe |
+| **B · Les mots en arabe** | 6 | la carte d'un mot montre ses synonymes, contraires, pluriel en arabe | champs `synonyme` et `contraire` (listes) sur les éléments, à côté de `plural` ; affichage sur la carte ; **aucun nouveau type d'exercice** (une `question` à énoncé arabe suffit) ; règle de validation : un QCM de vocabulaire n'accepte pas deux mots de la même liste comme choix |
+| **C · Le français seulement si besoin** | 7 | tout le cadre en arabe, français derrière « FR » | le français passe derrière « FR » pour les blocs qui ont un équivalent arabe ; règle de validation du palier 7 ; mise à jour du texte d'aide du réglage « Consignes des exercices » (qui dit « au fil du tome 3 ») |
 
-Le contenu des chapitres 2 et 3 peut être écrit **avant** l'étape A au palier 4 (ce qui marche déjà), puis être « monté » au palier 5 quand l'étape A est livrée
-(les champs `ar` sont facultatifs). On ne sacrifie pas la cadence du contenu aux étapes du code.
+À faire **avec** ces étapes, pas après :
 
-## 7. Le chapitre 1 déjà fait : remise à niveau (cette livraison)
+- **Réviser** : aujourd'hui la séance force des consignes françaises (mode *Selon le chapitre*). Proposition : chaque exercice de révision suit le palier de **son chapitre d'origine** ; les cartes de vocabulaire de la séance montrent les synonymes si l'étape B est livrée. À valider (§ 8, question 3).
+- **Contrôle du lexique** : le plan du tome 3 annonçait un avertissement quand une consigne emploie un mot pas encore enseigné ; **il n'a pas été livré** (le validateur ne contrôle que la vocalisation). On l'ajoute (avertissement, puis erreur), sinon le « lexique fermé » ne repose que sur la relecture.
+- **Audio** : tout texte arabe nouveau (résumés, synonymes, exemples) entre dans la liste des audios attendus (`audioManifest`) ; à vérifier avant l'étape A.
+- **Tests** pour chaque étape (validateur, paliers, lecture du nouveau JSON) ; **outils** (`generateur_contenu.py`, `lire_chapitre.py`, `preview_content.py`, `controle_qualite.py`, `consignes_arabes.py`) et **documents** (`content-format.md`, `carte-du-code.md`, la procédure `nouvelle-lecon`) mis à jour avec les nouveaux champs.
 
-Le chapitre 1 passe au **palier 4**, avec les seuls outils existants (aucun code) :
+Le contenu des chapitres 2 et suivants peut s'écrire **avant** l'étape A au palier 4 (ce qui marche déjà), puis être « monté » au palier 5 quand l'étape A est livrée (les champs sont facultatifs).
 
-- `"immersion": 4` ; titres de parties arabes (`titleAr`) ;
-- consignes écrites à la main : **14 nouvelles formules** dans la table de `tools/consignes_arabes.py` (relues), le reste garde son français ;
-- les questions sur le texte du livre en arabe, avec leur aide française (`hint`), choix arabes repris du texte ;
-- des **résumés arabes** `الْخُلَاصَةُ` pour les règles sûres (celles que dit le professeur mot pour mot) ;
-- des **questions de vocabulaire B2** (synonyme, contraire, pluriel) et le mot `مُرَادِفٌ`.
+## 7. Le chapitre 1 : fait
 
-Ce qui reste en français, comme au tome 3 : les règles nouvelles, les cartes de vocabulaire, les corrections, les questions de grammaire.
-Détail : `docs/sources-t4-lecon-1.md`.
+Le chapitre 1 est au **palier 4** (livré avec ce plan, en relecture) : `"immersion": 4`, titres de parties arabes, **18 nouvelles formules** de consignes dans la table de `tools/consignes_arabes.py`, questions du texte en arabe avec aide française, **cinq résumés arabes** (phrases du professeur ou paraphrases directes), le mot `مُرَادِفٌ` et **six questions de vocabulaire B2** (synonyme, contraire, pluriel). Ce qui reste en français : les règles nouvelles, les cartes de vocabulaire, les corrections, les questions de grammaire. Détail : `docs/sources-t4-lecon-1.md`.
 
-## 8. Décisions de Claude (à valider)
+## 8. Décisions de Claude et questions pour toi
 
-1. **Chapitre de bascule : le 5** ; paliers : 4 (ch. 1), 5 (ch. 2–3), 6 (ch. 4), 7 (ch. 5 et suivants).
-2. **La traduction d'un mot nouveau reste d'office sur la carte** même au palier 7 (c'est le seul français permanent) ; tout le reste passe derrière « FR ».
-3. **Les règles nouvelles restent expliquées en français la première fois**, puis résumées en arabe (principe 1 du tome 3 conservé).
-4. **Les défis et le grand défi suivent le palier du chapitre qui les précède** (comme au tome 3).
-5. **L'interface de l'app** (menus, boutons, messages) **reste en français**, comme décidé pour le tome 3.
-6. **Ordre de travail** : le contenu des chapitres 2 et suivants s'écrit déjà avec leur palier cible ; le code des étapes A, B, C est livré avant le chapitre qui en a besoin.
+**Décisions prises (modifiables)** :
+
+1. Paliers 4 (ch. 1), 5 (ch. 2–3), 6 (ch. 4), 7 (ch. 5 et suivants, si les critères du § 3 sont remplis).
+2. La traduction d'un mot nouveau reste d'office sur la carte, même au palier 7.
+3. Les règles nouvelles sont expliquées en français la première fois, puis résumées en arabe quand le résumé est sûr.
+4. Les défis et le grand défi suivent le palier du chapitre qui les précède.
+5. L'interface de l'app (menus, boutons, messages) reste en français.
+6. Le contenu s'écrit avec le palier cible ; le code des étapes A, B, C est livré avant le chapitre qui en a besoin.
+
+**Questions à valider** :
+
+1. Veux-tu que les règles **nouvelles** restent en français la première fois, même au palier 7 (c'est la proposition), ou que le tome 4 tende vers « arabe d'abord » dès le début, avec moins de résumés puisqu'on ne les écrit que s'ils sont sûrs ?
+2. Les **corrections** (explication après une réponse) restent en français, avec la réponse juste en arabe, sans ligne arabe systématique : d'accord ?
+3. Dans **Réviser**, les consignes et les cartes suivent le palier du chapitre d'origine : d'accord ?
+4. La **bascule** : cible au chapitre 5, confirmée quand A, B, C sont livrés et les chapitres 2 à 4 relus ; veux-tu en décider avec moi quand tu m'auras donné les PDF des cours suivants ?
+5. Tes PDF donnent-ils un synonyme et un contraire pour **chaque** mot ? Sinon, les cartes de noms concrets n'auront que l'arabe, le pluriel et une phrase d'exemple (§ 4).
 
 ## 9. Risques et parades
 
 | Risque | Parade |
 |---|---|
-| Une faute d'arabe dans une consigne ou un résumé (règle n° 1) | lexique fermé, table de consignes relue par modèle, résumés limités aux phrases **du professeur** ou certaines à 100 %, relecteurs indépendants |
-| L'élève décroche en arrivant au palier 7 | trois marches progressives, « FR » partout, réglage « Toujours en français », bascule décalable d'un chapitre sans code |
-| Une définition arabe qui rend une réponse fausse juste (deux synonymes dans les choix) | un seul synonyme ou contraire par QCM, relecture « exercices » ; les listes du professeur donnent souvent deux mots : un seul est proposé dans les choix |
-| Trop de code d'un coup, non compilable ici | étapes A, B, C séparées, relecture des imports et des logs de la CI à chaque push |
-| Le tome 4 du professeur n'est pas encore connu en entier | le plan ne dépend d'aucun chapitre précis : seule la bascule est fixée (chapitre 5) |
+| Une faute d'arabe dans une consigne, un résumé, un synonyme (règle n° 1) | lexique fermé (avec le contrôle automatique du § 6), table de consignes relue par modèle, résumés limités aux phrases **du professeur** ou certaines à 100 %, relecteurs indépendants, lecture visuelle des PDF pour les synonymes et contraires |
+| Une réponse juste non prévue refusée (saisie libre) | réponses courtes à liste fermée ; sinon QCM |
+| Un QCM de vocabulaire dont deux choix sont justes | un seul mot de la liste du professeur parmi les choix, distracteurs écrits à la main ; contrôle de validation à l'étape B |
+| L'élève décroche au palier 7 | trois marches, « FR » partout, réglage « Toujours en français », bascule décalable |
+| Réviser reste en français ou change de sens | traité avec les étapes (§ 6), testé sur téléphone |
+| Trop de code non compilable ici | étapes A, B, C séparées, relecture des imports et des logs de la CI à chaque push |
+| Le tome 4 du professeur n'est connu que par son cours 1 | le plan ne dépend d'aucun chapitre précis : la bascule se décide par critère (§ 3) |
+| Une règle sans résumé arabe sûr | elle garde son français : la quantité d'arabe est limitée par la certitude, pas par un objectif |
