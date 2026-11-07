@@ -1,4 +1,4 @@
-"""Ajoute la consigne en arabe (`instructionAr`) aux consignes écrites à la main d'un chapitre du tome 3.
+"""Ajoute la consigne en arabe (`instructionAr`) aux consignes écrites à la main d'un chapitre du tome 3 (ou du tome 4 : `LURATA_NIVEAU=medine-t4`).
 
 Usage (depuis la racine du dépôt) :
     python3 tools/consignes_arabes.py l04 l05 l06 l07            # affiche seulement (rien n'est écrit)
@@ -23,7 +23,8 @@ os.environ.setdefault("LURATA_NIVEAU", "medine-t3")
 os.environ.setdefault("LURATA_CHAPITRE", "04")
 import generateur_contenu as g  # noqa: E402
 
-RACINE = pathlib.Path(__file__).resolve().parent.parent / "app/src/main/assets/content/ar/medine-t3"
+NIVEAU = os.environ.get("LURATA_NIVEAU", "medine-t3")  # medine-t4 pour le tome 4
+RACINE = pathlib.Path(__file__).resolve().parent.parent / ("app/src/main/assets/content/ar/" + NIVEAU)
 NB = chr(0xA0)  # espace insécable
 
 # Lexique : un terme de grammaire, ses formes déclinées (déjà vocalisées) pour les phrases de consigne.
@@ -100,6 +101,25 @@ CONSIGNES = {
     "Écris le participe **passif** de ce verbe.": f"اُكْتُبِ {PARTICIPE_PASSIF} مِنْ هٰذَا الْفِعْلِ.",
     "Écris le **présent** de ce verbe.": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
     "Écris le **présent** de ce verbe (3ᵉ personne du masculin).": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ لِلْغَائِبِ الْمُذَكَّرِ.",
+    # ---- tome 4, chapitre 1 (palier 4) : seuls les termes enseignés au tome 3 ou dans le chapitre, avant l'exercice
+    "Touche le verbe transitif.": "عَيِّنِ الْفِعْلَ الْمُتَعَدِّيَ.",
+    "Touche les mots invariables.": "عَيِّنِ الْكَلِمَاتِ الْمَبْنِيَّةَ.",
+    "Touche le nom dont le cas est local.": "عَيِّنِ الِاسْمَ الَّذِي إِعْرَابُهُ مَحَلِّيٌّ.",
+    "Touche le mot dont la marque est une lettre.": "عَيِّنِ الْكَلِمَةَ الَّتِي عَلَامَتُهَا حَرْفٌ.",
+    "Touche le complément d'objet indirect.": "عَيِّنِ الْمَفْعُولَ بِهِ غَيْرَ الصَّرِيحِ.",
+    "Touche le verbe de la famille de {ar|كَانَ}.": "عَيِّنِ الْفِعْلَ مِنْ أَخَوَاتِ كَانَ.",
+    "Touche le prédicat de {ar|أَمْسَى}.": "عَيِّنْ خَبَرَ أَمْسَى.",
+    "Touche le verbe qui a reçu la hamza de transitivation.": "عَيِّنِ الْفِعْلَ الَّذِي دَخَلَتْ عَلَيْهِ هَمْزَةُ التَّعْدِيَةِ.",
+    "Touche les mots dont on doit se garder.": "عَيِّنِ الْمُحَذَّرَ مِنْهُ.",
+    "Touche le mot dont on doit se garder.": "عَيِّنِ الْمُحَذَّرَ مِنْهُ.",
+    "Touche ce dont on doit se garder.": "عَيِّنِ الْمُحَذَّرَ مِنْهُ.",
+    "Ce mot est-il variable ou invariable ?": "أَهٰذِهِ الْكَلِمَةُ مُعْرَبَةٌ أَمْ مَبْنِيَّةٌ؟",
+    "Ce verbe est-il variable ou invariable ?": "أَهٰذَا الْفِعْلُ مُعْرَبٌ أَمْ مَبْنِيٌّ؟",
+    "Cette marque est-elle de base ou secondaire ?": "أَهٰذِهِ الْعَلَامَةُ أَصْلِيَّةٌ أَمْ فَرْعِيَّةٌ؟",
+    "Le verbe de cette phrase est-il intransitif ou transitif ?": "أَفِعْلُ هٰذِهِ الْجُمْلَةِ لَازِمٌ أَمْ مُتَعَدٍّ؟",
+    "Combien de compléments d'objet le verbe a-t-il ?": "كَمْ مَفْعُولًا بِهِ يَطْلُبُ الْفِعْلُ؟",
+    "Ce verbe dit-il le matin ou le soir ?": "أَيَدُلُّ هٰذَا الْفِعْلُ عَلَى الصَّبَاحِ أَمْ عَلَى الْمَسَاءِ؟",
+    "Ce nom prend-il une lettre ou une marque de base ?": "أَيُعْرَبُ هٰذَا الِاسْمُ بِالْحُرُوفِ أَمْ بِالْعَلَامَاتِ الْأَصْلِيَّةِ؟",
 }
 
 # Une consigne dont le terme arabe n'est enseigné qu'à partir d'un chapitre n'est écrite qu'à partir de celui-ci.
