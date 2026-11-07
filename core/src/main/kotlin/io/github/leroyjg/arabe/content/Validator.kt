@@ -71,7 +71,7 @@ class Validator(
         // ---------- textes ----------
 
         /** Texte arabe ; [vocalized] exige des harakat sur chaque mot de deux lettres ou plus. */
-        fun ar(where: String, text: String, vocalized: Boolean = true) {
+        fun ar(where: String, text: String, vocalized: Boolean = true, playable: Boolean = true) {
             ArabicScript.problems(text).forEach { err(where, it) }
             if (vocalized) {
                 for (word in ArabicScript.nfc(text).split(' ')) {
@@ -80,7 +80,7 @@ class Validator(
                     }
                 }
             }
-            if (!inGradedActivity) arabicTexts += where to text
+            if (playable && !inGradedActivity) arabicTexts += where to text
         }
 
         /** Texte français, éventuellement avec `{ar|…}` et `**gras**`. */
@@ -145,10 +145,17 @@ class Validator(
             f.label?.let { fr("$w.label", it) }
             f.description?.let { fr("$w.description", it) }
             f.source?.let { fr("$w.source", it) }
+            if (f.immersion !in Immersion.MIN..Immersion.MAX) {
+                err(w, "palier d'immersion ${f.immersion} hors de ${Immersion.MIN} à ${Immersion.MAX}")
+            }
             if (f.sections.isEmpty()) err(w, "aucune partie")
             val codes = mutableListOf<String>()
             f.sections.forEachIndexed { i, s ->
                 fr("$w.sections[$i].title", s.title)
+                s.titleAr?.let {
+                    if ('{' in it || '}' in it) err("$w.sections[$i]", "titleAr : arabe seul, sans balise")
+                    ar("$w.sections[$i].titleAr", it, playable = false)
+                }
                 if (s.activities.isEmpty()) err("$w.sections[$i]", "partie sans activité")
                 codes += s.activities
             }
@@ -258,6 +265,11 @@ class Validator(
         fun checkCommon(screen: Exercise, pos: Position) {
             val w = screen.id
             screen.instruction?.let { fr("$w.instruction", it) }
+            screen.instructionAr?.let {
+                if (screen.instruction == null) err(w, "instructionAr sans instruction (le français sert d'aide)")
+                if ('{' in it || '}' in it) err(w, "instructionAr : arabe seul, sans balise")
+                ar("$w.instructionAr", it, playable = false)
+            }
             screen.explain?.let { fr("$w.explain", it) }
             val c = screen.context ?: return
             if (listOfNotNull(c.icon, c.item, c.dialogue).size != 1) err(w, "context doit avoir exactement un champ")
@@ -320,6 +332,11 @@ class Validator(
                         b.items.forEach { presented(bw, it, pos) }
                     }
                     is ExampleBlock -> {
+                        ar("$bw.ar", b.ar)
+                        fr("$bw.fr", b.fr, vocalized = false)
+                    }
+                    is ResumeBlock -> {
+                        if ('{' in b.ar || '}' in b.ar) err(bw, "résumé arabe : arabe seul, sans balise")
                         ar("$bw.ar", b.ar)
                         fr("$bw.fr", b.fr, vocalized = false)
                     }
@@ -442,6 +459,7 @@ class Validator(
         fun checkQuestion(w: String, screen: QuestionScreen, type: ActivityType) {
             val graded = type.isGraded
             txt("$w.prompt", screen.prompt, graded)
+            checkHint(w, screen.prompt, screen.hint)
             val keys = screen.choices.mapIndexed { i, c -> txt("$w.choices[$i]", c, graded) }
             if (screen.choices.size !in 2..(if (graded) MAX_GRADED_CHOICES else 4)) {
                 err(w, "il faut 2 à ${if (graded) MAX_GRADED_CHOICES else 4} choix")
@@ -453,9 +471,17 @@ class Validator(
             checkPoints(w, screen.points, graded)
         }
 
+        /** La traduction française d'un énoncé arabe : elle n'a de sens que si l'énoncé est en arabe. */
+        fun checkHint(w: String, prompt: Txt, hint: String?) {
+            if (hint == null) return
+            if (prompt.ar == null) err(w, "hint seulement avec un énoncé arabe (prompt.ar)")
+            fr("$w.hint", hint)
+        }
+
         fun checkMulti(w: String, screen: MultiScreen, type: ActivityType) {
             val graded = type.isGraded
             txt("$w.prompt", screen.prompt, graded)
+            checkHint(w, screen.prompt, screen.hint)
             val keys = screen.choices.mapIndexed { i, c -> txt("$w.choices[$i]", c, graded) }
             if (screen.choices.size !in 2..MAX_GRADED_CHOICES) err(w, "il faut 2 à $MAX_GRADED_CHOICES choix")
             if (keys.filterNotNull().toSet().size != keys.size) {

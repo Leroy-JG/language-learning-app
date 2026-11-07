@@ -112,6 +112,22 @@ class ValidatorTest {
             "\"answer\": 0", "\"answer\": 0, \"points\": 5", "points seulement"),
         Mutation("quiz noté avec d'autres écrans que des questions", "medine-t1/l01/quiz.json",
             "\"type\": \"quiz\"", "\"type\": \"test\"", "ne contient que des écrans question ou multi"),
+        Mutation("palier d'immersion hors des bornes", "medine-t3/l01/chapter.json",
+            "\"immersion\": 1", "\"immersion\": 9", "palier d'immersion"),
+        Mutation("consigne arabe non vocalisée", "medine-t3/l06/grammar-1.json",
+            "\"instructionAr\": \"عَيِّنْ أَسْمَاءَ الْمَكَانِ.\"", "\"instructionAr\": \"عين أسماء المكان.\"", "non vocalisé"),
+        Mutation("aide française sans énoncé arabe", "medine-t3/l04/dialogue-1.json",
+            "\"prompt\": { \"ar\": \"مَاذَا يُرِيدُ الطُّلَّابُ أَنْ يَعْرِفُوا؟\" }", "\"prompt\": { \"fr\": \"Que veulent-ils ?\" }", "énoncé arabe"),
+        Mutation("résumé arabe non vocalisé", "medine-t3/l08/grammar-1.json",
+            "\"ar\": \"الِاسْمُ إِمَّا نَكِرَةٌ وَإِمَّا مَعْرِفَةٌ.\"", "\"ar\": \"الاسم اما نكرة واما معرفة.\"", "non vocalisé"),
+        Mutation("résumé arabe avec une balise", "medine-t3/l08/grammar-1.json",
+            "\"ar\": \"الِاسْمُ إِمَّا نَكِرَةٌ وَإِمَّا مَعْرِفَةٌ.\"", "\"ar\": \"{ar|الِاسْمُ إِمَّا نَكِرَةٌ وَإِمَّا مَعْرِفَةٌ.}\"", "sans balise"),
+        Mutation("titre arabe de partie non vocalisé", "medine-t3/l05/chapter.json",
+            "\"titleAr\": \"الْفِعْلُ الْأَجْوَفُ\"", "\"titleAr\": \"الفعل الاجوف\"", "non vocalisé"),
+        Mutation("titre arabe de partie avec une balise", "medine-t3/l05/chapter.json",
+            "\"titleAr\": \"الْفِعْلُ الْأَجْوَفُ\"", "\"titleAr\": \"{ar|الْفِعْلُ الْأَجْوَفُ}\"", "sans balise"),
+        Mutation("consigne arabe avec une balise", "medine-t3/l06/grammar-1.json",
+            "\"instructionAr\": \"عَيِّنْ أَسْمَاءَ الْمَكَانِ.\"", "\"instructionAr\": \"{ar|عَيِّنْ أَسْمَاءَ الْمَكَانِ.}\"", "sans balise"),
     )
 
     @TestFactory

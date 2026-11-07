@@ -1,0 +1,92 @@
+{
+  "id": "medine-t3.l01.classe-1",
+  "type": "vocabulary",
+  "title": "Les mots de la classe (1)",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t3.l01.classe-1#1",
+      "type": "tip",
+      "title": "Des consignes en arabe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "À partir de ce tome, les consignes des exercices commencent à s'écrire en arabe, comme dans les livres du professeur. Au début, le français reste juste en dessous. Plus loin, il se cache derrière un bouton « FR »."
+        },
+        { "type": "paragraph", "text": "Voici les consignes que tu rencontreras le plus souvent :" },
+        {
+          "type": "table",
+          "header": ["Consigne", "En français"],
+          "rows": [
+            ["{ar|اِخْتَرِ الْجَوَابَ الصَّحِيحَ.}", "Choisis la bonne réponse."],
+            ["{ar|أَكْمِلِ الْجُمْلَةَ.}", "Complète la phrase."],
+            ["{ar|رَتِّبِ الْكَلِمَاتِ.}", "Remets les mots dans l'ordre."],
+            ["{ar|اُكْتُبْ بِالْعَرَبِيَّةِ.}", "Écris en arabe."],
+            ["{ar|أَصَحِيحٌ أَمْ خَطَأٌ؟}", "Vrai ou faux ?"],
+            ["{ar|صِلْ كُلَّ بِطَاقَةٍ بِزَوْجِهَا.}", "Relie chaque carte à sa paire."]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Devant un mot qui commence par l'article {ar|الْ}, la fin sans voyelle d'un impératif prend en général une kasra : {ar|اِخْتَرْ} devient {ar|اِخْتَرِ الْجَوَابَ}."
+        },
+        {
+          "type": "note",
+          "text": "Les verbes d'ordre de ces consignes sont au masculin singulier : on s'adresse à une seule personne, avec la forme habituelle des livres. À une femme, à deux personnes ou à plusieurs, la fin change ; par exemple {ar|اُكْتُبْ} devient {ar|اُكْتُبِي} (à une femme), {ar|اُكْتُبَا} (à deux) ou {ar|اُكْتُبُوا} (à plusieurs hommes, ou à un groupe mixte)."
+        },
+        {
+          "type": "note",
+          "text": "Tu peux changer ça dans les Paramètres, à la ligne « Consignes des exercices » : Auto, Français ou Arabe."
+        }
+      ]
+    },
+    { "id": "medine-t3.l01.classe-1#2", "type": "present", "item": "w:ikhtar" },
+    { "id": "medine-t3.l01.classe-1#3", "type": "present", "item": "w:uktub" },
+    { "id": "medine-t3.l01.classe-1#4", "type": "present", "item": "w:ajib-2" },
+    {
+      "id": "medine-t3.l01.classe-1#5",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:ikhtar",
+      "distractors": ["w:uktub", "w:ajib-2"],
+      "explain": "{ar|اِخْتَرْ} veut dire « choisis ! ». {ar|اُكْتُبْ} veut dire « écris ! » et {ar|أَجِبْ} « réponds ! »."
+    },
+    { "id": "medine-t3.l01.classe-1#6", "type": "present", "item": "w:akmil" },
+    { "id": "medine-t3.l01.classe-1#7", "type": "present", "item": "w:rattib" },
+    { "id": "medine-t3.l01.classe-1#8", "type": "present", "item": "w:sil" },
+    {
+      "id": "medine-t3.l01.classe-1#9",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:uktub", "w:ajib-2", "w:akmil", "w:rattib", "w:sil"],
+      "instruction": "Associe chaque verbe à son sens."
+    },
+    {
+      "id": "medine-t3.l01.classe-1#10",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:sil",
+      "distractors": ["w:rattib", "w:akmil"],
+      "explain": "« Relie ! » se dit {ar|صِلْ}. {ar|رَتِّبْ} veut dire « mets en ordre ! » et {ar|أَكْمِلْ} « complète ! »."
+    },
+    {
+      "id": "medine-t3.l01.classe-1#11",
+      "type": "fill_gap",
+      "sentence": "{0} الْكَلِمَاتِ.",
+      "fr": "Mets les mots en ordre.",
+      "gaps": [ { "answers": ["رَتِّبِ"] } ],
+      "options": ["رَتِّبِ", "أَكْمِلِ", "اُكْتُبِ"],
+      "explain": "« Mets les mots en ordre » se dit {ar|رَتِّبِ الْكَلِمَاتِ}. Les deux autres verbes ({ar|أَكْمِلِ} « complète », {ar|اُكْتُبِ} « écris ») ne veulent pas dire « mets en ordre »."
+    },
+    {
+      "id": "medine-t3.l01.classe-1#12",
+      "type": "order",
+      "fr": "Choisis la bonne réponse.",
+      "answers": [["اِخْتَرِ", "الْجَوَابَ", "الصَّحِيحَ"]],
+      "punctuation": ".",
+      "explain": "{ar|اِخْتَرِ الْجَوَابَ الصَّحِيحَ} : « choisis la bonne réponse »."
+    },
+    { "id": "medine-t3.l01.classe-1#13", "type": "typing", "ask": "fr", "item": "w:akmil" }
+  ]
+}

@@ -39,6 +39,8 @@ data class ChapterFile(
     val label: String? = null,
     val description: String? = null,
     val source: String? = null,
+    /** Palier d'immersion en arabe des consignes (0 à 4, 0 = tout en français) ; voir [Immersion]. */
+    val immersion: Int = 0,
     val sections: List<Section>,
 )
 
@@ -46,7 +48,12 @@ data class ChapterFile(
 data class BiText(val ar: String, val fr: String)
 
 @Serializable
-data class Section(val title: String, val activities: List<String>)
+data class Section(
+    val title: String,
+    /** Le titre en arabe (immersion progressive) : affiché au-dessus du titre français. */
+    val titleAr: String? = null,
+    val activities: List<String>,
+)
 
 @Serializable
 enum class ItemKind {
@@ -126,6 +133,12 @@ sealed interface Screen {
 /** Écran qui attend une réponse (tous sauf présentation, astuce et dialogue). */
 sealed interface Exercise : Screen {
     val instruction: String?
+
+    /**
+     * La consigne en arabe (immersion progressive, voir [Immersion]) ; elle s'ajoute à [instruction], qui reste
+     * la version française et sert d'aide (bouton « FR »). Sans [instruction], elle est refusée.
+     */
+    val instructionAr: String?
     val context: ScreenContext?
     val explain: String?
 }
@@ -154,6 +167,7 @@ data class McqScreen(
     val item: String,
     val distractors: List<String>? = null,
     override val instruction: String? = null,
+    override val instructionAr: String? = null,
     override val context: ScreenContext? = null,
     override val explain: String? = null,
 ) : Exercise
@@ -172,6 +186,7 @@ data class MatchScreen(
     val mode: MatchMode,
     val items: List<String>,
     override val instruction: String? = null,
+    override val instructionAr: String? = null,
     override val context: ScreenContext? = null,
     override val explain: String? = null,
 ) : Exercise
@@ -188,6 +203,7 @@ data class FillGapScreen(
     val gaps: List<Gap>,
     val options: List<String>,
     override val instruction: String? = null,
+    override val instructionAr: String? = null,
     override val context: ScreenContext? = null,
     override val explain: String? = null,
 ) : Exercise
@@ -201,6 +217,7 @@ data class OrderScreen(
     val punctuation: String? = null,
     val distractors: List<String>? = null,
     override val instruction: String? = null,
+    override val instructionAr: String? = null,
     override val context: ScreenContext? = null,
     override val explain: String? = null,
 ) : Exercise
@@ -222,6 +239,7 @@ data class TypingScreen(
     val fr: String? = null,
     val question: String? = null,
     override val instruction: String? = null,
+    override val instructionAr: String? = null,
     override val context: ScreenContext? = null,
     override val explain: String? = null,
 ) : Exercise
@@ -236,6 +254,7 @@ data class TrueFalseScreen(
     val statement: Statement,
     val answer: Boolean,
     override val instruction: String? = null,
+    override val instructionAr: String? = null,
     override val context: ScreenContext? = null,
     override val explain: String? = null,
 ) : Exercise
@@ -250,7 +269,10 @@ data class QuestionScreen(
     val shuffle: Boolean = true,
     /** Poids de la question dans un quiz noté (ignoré ailleurs). */
     val points: Int = 1,
+    /** Traduction française de l'énoncé quand il est en arabe ; s'ouvre sur un appui (bouton « FR »). */
+    val hint: String? = null,
     override val instruction: String? = null,
+    override val instructionAr: String? = null,
     override val context: ScreenContext? = null,
     override val explain: String? = null,
 ) : Exercise
@@ -265,7 +287,10 @@ data class MultiScreen(
     val answers: List<Int>,
     val shuffle: Boolean = true,
     val points: Int = 1,
+    /** Traduction française de l'énoncé quand il est en arabe ; s'ouvre sur un appui (bouton « FR »). */
+    val hint: String? = null,
     override val instruction: String? = null,
+    override val instructionAr: String? = null,
     override val context: ScreenContext? = null,
     override val explain: String? = null,
 ) : Exercise
@@ -287,6 +312,7 @@ data class SortScreen(
     val categories: List<Txt>,
     val cards: List<SortCard>,
     override val instruction: String? = null,
+    override val instructionAr: String? = null,
     override val context: ScreenContext? = null,
     override val explain: String? = null,
 ) : Exercise
@@ -297,6 +323,7 @@ data class SortScreen(
 data class SpotScreen(
     override val id: String,
     override val instruction: String,
+    override val instructionAr: String? = null,
     val words: List<String>,
     val answers: List<Int>,
     val fr: String? = null,
@@ -312,6 +339,7 @@ data class BuildScreen(
     val item: String,
     val extra: List<String> = emptyList(),
     override val instruction: String? = null,
+    override val instructionAr: String? = null,
     override val context: ScreenContext? = null,
     override val explain: String? = null,
 ) : Exercise
@@ -330,6 +358,7 @@ data class MemoryScreen(
     val mode: MemoryMode,
     val items: List<String>,
     override val instruction: String? = null,
+    override val instructionAr: String? = null,
     override val context: ScreenContext? = null,
     override val explain: String? = null,
 ) : Exercise
@@ -400,6 +429,14 @@ data class Part(val ar: String, val fr: String)
 @Serializable
 @SerialName("breakdown")
 data class BreakdownBlock(val ar: String, val fr: String, val parts: List<Part>) : Block
+
+/**
+ * Résumé arabe de fin d'astuce (immersion, palier 3 et plus) : la règle en une phrase simple, en arabe,
+ * avec sa traduction française sur un appui (bouton « FR »). Il n'emploie que des termes déjà enseignés.
+ */
+@Serializable
+@SerialName("resume")
+data class ResumeBlock(val ar: String, val fr: String) : Block
 
 /** Galerie d'éléments déjà présentés (icône, arabe, traduction), à écouter : rappel visuel. */
 @Serializable

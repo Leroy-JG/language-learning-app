@@ -1,0 +1,189 @@
+"""Ajoute la consigne en arabe (`instructionAr`) aux consignes écrites à la main d'un chapitre du tome 3.
+
+Usage (depuis la racine du dépôt) :
+    python3 tools/consignes_arabes.py l04 l05 l06 l07            # affiche seulement (rien n'est écrit)
+    python3 tools/consignes_arabes.py l04 l05 l06 l07 --ecrire   # écrit `instructionAr` dans les fichiers
+    ... --ecrire --remplacer   # recalcule aussi les `instructionAr` déjà écrites si la table a changé
+
+Principe (voir docs/plan-immersion-arabe-t3.md) : correspondance EXACTE entre une consigne française connue et sa
+consigne arabe, écrite une fois pour toutes dans CONSIGNES ci-dessous et relue par des relecteurs indépendants.
+Une consigne absente de la table reste en français (elle porte une information, ou son arabe n'est pas
+assez sûr) : on n'invente jamais une phrase arabe pour une consigne nouvelle. Pour en ajouter une, l'écrire dans
+la table, la faire relire, puis relancer le script. Les fichiers sont réécrits avec la même mise en forme
+(`generateur_contenu.dump`), donc seule la ligne `instructionAr` change.
+"""
+import json
+import os
+import pathlib
+import re
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+os.environ.setdefault("LURATA_NIVEAU", "medine-t3")
+os.environ.setdefault("LURATA_CHAPITRE", "04")
+import generateur_contenu as g  # noqa: E402
+
+RACINE = pathlib.Path(__file__).resolve().parent.parent / "app/src/main/assets/content/ar/medine-t3"
+NB = chr(0xA0)  # espace insécable
+
+# Lexique : un terme de grammaire, ses formes déclinées (déjà vocalisées) pour les phrases de consigne.
+# « اسْمَ الْفَاعِلِ » : objet de عَيِّنْ / اُكْتُبْ (accusatif) ; pluriel d'un nom annexé (أَسْمَاءَ …).
+PARTICIPE_ACTIF = "اسْمَ الْفَاعِلِ"
+PARTICIPE_PASSIF = "اسْمَ الْمَفْعُولِ"
+NOM_OUTIL = "اسْمَ الْآلَةِ"
+NOM_LIEU = "اسْمَ الْمَكَانِ"
+NOM_TEMPS = "اسْمَ الزَّمَانِ"
+VERBE_CREUX = "الْفِعْلَ الْأَجْوَفَ"
+PASSIF = "الْمَبْنِيِّ لِلْمَجْهُولِ"      # « le passif », après إِلَى / مِنْ : génitif
+PASSIF_ACC = "الْمَبْنِيَّ لِلْمَجْهُولِ"  # « passif », adjectif d'un nom à l'accusatif
+
+CONSIGNES = {
+    # ---- repérer (spot) : « Touche … » = عَيِّنْ
+    "Touche le participe actif.": f"عَيِّنِ {PARTICIPE_ACTIF}.",
+    "Touche le participe passif.": f"عَيِّنِ {PARTICIPE_PASSIF}.",
+    "Touche le nom d'outil.": f"عَيِّنِ {NOM_OUTIL}.",
+    "Touche le nom de lieu.": f"عَيِّنِ {NOM_LIEU}.",
+    "Touche le nom de temps.": f"عَيِّنِ {NOM_TEMPS}.",
+    "Touche le nom de lieu ou de temps.": "عَيِّنِ اسْمَ الْمَكَانِ أَوِ الزَّمَانِ.",
+    "Touche le verbe creux.": f"عَيِّنِ {VERBE_CREUX}.",
+    "Touche le verbe creux au passif.": f"عَيِّنِ {VERBE_CREUX} {PASSIF_ACC}.",
+    "Touche les participes actifs.": "عَيِّنْ أَسْمَاءَ الْفَاعِلِينَ.",
+    "Touche les participes passifs.": "عَيِّنْ أَسْمَاءَ الْمَفْعُولِينَ.",
+    "Touche les noms d'outil.": "عَيِّنْ أَسْمَاءَ الْآلَةِ.",
+    "Touche les noms de lieu.": "عَيِّنْ أَسْمَاءَ الْمَكَانِ.",
+    # ---- écrire (typing) : « Écris … » = اُكْتُبْ
+    "Écris le nom de lieu de ce verbe.": f"اُكْتُبِ {NOM_LIEU} مِنْ هٰذَا الْفِعْلِ.",
+    "Écris le participe actif de ce verbe.": f"اُكْتُبِ {PARTICIPE_ACTIF} مِنْ هٰذَا الْفِعْلِ.",
+    "Écris le participe actif tiré de ce verbe.": f"اُكْتُبِ {PARTICIPE_ACTIF} مِنْ هٰذَا الْفِعْلِ.",
+    "Écris le participe passif tiré de ce verbe au passif.": f"اُكْتُبِ {PARTICIPE_PASSIF} مِنْ هٰذَا الْفِعْلِ {PASSIF}.",
+    "Écris le présent de ce verbe.": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+    "Écris le présent passif de ce verbe.": f"اُكْتُبِ الْمُضَارِعَ {PASSIF_ACC} مِنْ هٰذَا الْفِعْلِ.",
+    "Écris le passé passif de ce verbe.": f"اُكْتُبِ الْمَاضِيَ {PASSIF_ACC} مِنْ هٰذَا الْفِعْلِ.",
+    "Écris le nom de lieu ou de temps de ce verbe.": "اُكْتُبِ اسْمَ الْمَكَانِ أَوِ الزَّمَانِ مِنْ هٰذَا الْفِعْلِ.",
+    # ---- palier 3 (chapitres 8 à 12) : seuls les termes enseignés (voir docs/sources-immersion-t3.md)
+    "Touche l'adverbe de temps.": "عَيِّنْ ظَرْفَ الزَّمَانِ.",
+    "Touche l'adverbe de lieu.": "عَيِّنْ ظَرْفَ الْمَكَانِ.",
+    "Touche l'adverbe de temps invariable.": "عَيِّنْ ظَرْفَ الزَّمَانِ الْمَبْنِيَّ.",
+    "Touche l'adverbe de lieu invariable.": "عَيِّنْ ظَرْفَ الْمَكَانِ الْمَبْنِيَّ.",
+    "Touche les deux adverbes de temps.": "عَيِّنْ ظَرْفَيِ الزَّمَانِ.",
+    "Touche le nom indéfini.": "عَيِّنِ النَّكِرَةَ.",
+    "Touche les noms définis.": "عَيِّنِ الْمَعَارِفَ.",
+    "Touche le relatif.": "عَيِّنِ الِاسْمَ الْمَوْصُولَ.",
+    "Touche le premier terme de l'annexion.": "عَيِّنِ الْمُضَافَ.",
+    "Touche le second terme de l'annexion.": "عَيِّنِ الْمُضَافَ إِلَيْهِ.",
+    "Touche le lien.": "عَيِّنِ الرَّابِطَ.",
+    "Touche le verbe au présent.": "عَيِّنِ الْفِعْلَ الْمُضَارِعَ.",
+    "Écris le pluriel de ce nom.": "اُكْتُبْ جَمْعَ هٰذَا الِاسْمِ.",
+    "Écris le passé de ce verbe.": "اُكْتُبِ الْمَاضِيَ مِنْ هٰذَا الْفِعْلِ.",
+    # ---- classements (sort) : la question posée, avec les termes enseignés ; « X ou Y ? » = أَ + X + أَمْ + Y
+    # (la hamza d'interrogation précède أَمْ : forme stricte, comme أَصَحِيحٌ أَمْ خَطَأٌ؟)
+    "Passé ou présent ?": "أَمَاضٍ أَمْ مُضَارِعٌ؟",
+    "Passé, présent ou impératif ?": "أَمَاضٍ أَمْ مُضَارِعٌ أَمْ أَمْرٌ؟",
+    "Masculin ou féminin ?": "أَمُذَكَّرٌ أَمْ مُؤَنَّثٌ؟",
+    "Phrase nominale ou phrase verbale ?": "أَجُمْلَةٌ اسْمِيَّةٌ أَمْ جُمْلَةٌ فِعْلِيَّةٌ؟",
+    "Cet adverbe dit-il le temps ou le lieu ?": "أَهٰذَا الظَّرْفُ ظَرْفُ زَمَانٍ أَمْ ظَرْفُ مَكَانٍ؟",
+    "Quelle sorte de prédicat est-ce ?": "مَا نَوْعُ الْخَبَرِ؟",
+    # ---- palier 4 (chapitres 13 à 17) : seuls les termes enseignés
+    "Touche le verbe de la condition.": "عَيِّنْ فِعْلَ الشَّرْطِ.",
+    "Touche le verbe de la condition ({ar|فِعْلُ الشَّرْطِ}).": "عَيِّنْ فِعْلَ الشَّرْطِ.",
+    "Touche le verbe de la réponse.": "عَيِّنِ الْفِعْلَ فِي جَوَابِ الشَّرْطِ.",
+    "Touche le verbe de la réponse ({ar|جَوَابُ الشَّرْطِ}).": "عَيِّنِ الْفِعْلَ فِي جَوَابِ الشَّرْطِ.",
+    "Touche la réponse ({ar|جَوَابُ الشَّرْطِ}).": "عَيِّنْ جَوَابَ الشَّرْطِ.",
+    "Touche l'outil de condition.": "عَيِّنْ أَدَاةَ الشَّرْطِ.",
+    "Touche le nom d'action.": "عَيِّنِ الْمَصْدَرَ.",
+    "Touche le verbe au passé.": "عَيِّنِ الْفِعْلَ الْمَاضِيَ.",
+    "Touche l'impératif.": "عَيِّنْ فِعْلَ الْأَمْرِ.",
+    "Touche le prédicat de {ar|كَانَ}.": "عَيِّنْ خَبَرَ كَانَ.",
+    "Touche le prédicat de {ar|صَارَ}.": "عَيِّنْ خَبَرَ صَارَ.",
+    "Touche le prédicat de {ar|أَصْبَحَ}.": "عَيِّنْ خَبَرَ أَصْبَحَ.",
+    "Écris le participe **actif** de ce verbe.": f"اُكْتُبِ {PARTICIPE_ACTIF} مِنْ هٰذَا الْفِعْلِ.",
+    "Écris le participe **passif** de ce verbe.": f"اُكْتُبِ {PARTICIPE_PASSIF} مِنْ هٰذَا الْفِعْلِ.",
+    "Écris le **présent** de ce verbe.": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+    "Écris le **présent** de ce verbe (3ᵉ personne du masculin).": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ لِلْغَائِبِ الْمُذَكَّرِ.",
+}
+
+# Une consigne dont le terme arabe n'est enseigné qu'à partir d'un chapitre n'est écrite qu'à partir de celui-ci.
+A_PARTIR_DE = {
+    "Touche le verbe de la condition.": "l15",
+    "Touche le verbe de la condition ({ar|فِعْلُ الشَّرْطِ}).": "l15",
+    "Touche le verbe de la réponse.": "l15",
+    "Touche le verbe de la réponse ({ar|جَوَابُ الشَّرْطِ}).": "l15",
+    "Touche la réponse ({ar|جَوَابُ الشَّرْطِ}).": "l15",
+    "Touche l'outil de condition.": "l15",
+    "Touche le prédicat de {ar|صَارَ}.": "l17",
+    "Touche le prédicat de {ar|أَصْبَحَ}.": "l17",
+}
+
+# « Écris le nom d'outil de ce verbe, sur le modèle {ar|مِفْعَلَةٌ}. » : le modèle est repris tel quel.
+MODELE = re.compile(r"^Écris le nom d'outil de ce verbe, sur le modèle \{ar\|([^}]+)\}\.$")
+# Le modèle cité, au génitif : il complète وَزْنِ (« sur le modèle de … »).
+MODELES_OUTIL = {"مِفْعَلٌ": "مِفْعَلٍ", "مِفْعَالٌ": "مِفْعَالٍ", "مِفْعَلَةٌ": "مِفْعَلَةٍ"}
+
+
+def arabe_pour(francais: str, chapitre: str = "l99"):
+    """La consigne arabe qui correspond exactement à [francais] dans ce chapitre, ou None."""
+    clef = francais.replace(NB, " ")
+    if chapitre < A_PARTIR_DE.get(clef, "l00"):
+        return None
+    if clef in CONSIGNES:
+        return CONSIGNES[clef]
+    m = MODELE.match(clef)
+    if m and m.group(1) in MODELES_OUTIL:
+        return f"اُكْتُبِ {NOM_OUTIL} مِنْ هٰذَا الْفِعْلِ عَلَى وَزْنِ {MODELES_OUTIL[m.group(1)]}."
+    return None
+
+
+def traiter(chapitre: str, ecrire: bool, remplacer: bool = False):
+    faits, restes = 0, {}
+    for chemin in sorted((RACINE / chapitre).glob("*.json")):
+        if chemin.name in ("chapter.json", "items.json"):
+            continue
+        brut = chemin.read_text(encoding="utf-8")
+        donnees = json.loads(brut)
+        change = False
+        for ecran in donnees.get("screens", []):
+            fr = ecran.get("instruction")
+            if not fr:
+                continue
+            deja = "instructionAr" in ecran
+            if deja and not remplacer:
+                continue
+            ar = arabe_pour(fr, chapitre)
+            if ar is None:
+                restes[fr] = restes.get(fr, 0) + 1
+                continue
+            if deja:
+                if ecran["instructionAr"] == ar:
+                    continue
+                ecran["instructionAr"] = ar
+            else:
+                neuf = {}
+                for k, v in ecran.items():
+                    neuf[k] = v
+                    if k == "instruction":
+                        neuf["instructionAr"] = ar
+                ecran.clear()
+                ecran.update(neuf)
+            faits += 1
+            change = True
+        if change and ecrire:
+            chemin.write_text(g.dump(g.conv(donnees)) + "\n", encoding="utf-8")
+    return faits, restes
+
+
+def main():
+    ecrire = "--ecrire" in sys.argv
+    remplacer = "--remplacer" in sys.argv
+    chapitres = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if not chapitres:
+        sys.exit(__doc__)
+    for chapitre in chapitres:
+        faits, restes = traiter(chapitre, ecrire, remplacer)
+        verbe = "écrites" if ecrire else "à écrire"
+        print(f"{chapitre} : {faits} consignes arabes {verbe} ; {sum(restes.values())} restent en français")
+        for fr, n in sorted(restes.items(), key=lambda x: -x[1])[:60]:
+            print(f"    {n:3d} × {fr}")
+
+
+if __name__ == "__main__":
+    main()

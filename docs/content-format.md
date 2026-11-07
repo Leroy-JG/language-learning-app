@@ -153,6 +153,13 @@ exercice est toujours possible : seul l'id reste figé.
 - `label` (facultatif) : libellé affiché à la place de « Chapitre N » dans le parcours et dans Réviser
   (ex. `"label": "Révision 1"` pour un chapitre de révision, dossier `r01`). Un chapitre avec `label` n'entre
   pas dans le contrôle des numéros (`number` strictement croissant) : les leçons gardent ainsi leur numéro du livre.
+- `immersion` (facultatif, 0 à 4, défaut 0) : palier d'**immersion en arabe** des consignes (tome 3 ; plan et paliers :
+  `docs/plan-immersion-arabe-t3.md`). 0 = consignes en français comme avant ; 1 = la consigne par défaut du type d'exercice
+  s'affiche en arabe puis en français juste dessous ; 2 à 4 = en arabe, le français derrière un bouton « FR ». Seules les
+  **consignes par défaut** (celles de l'app, `strings.xml`) changent : une consigne écrite à la main (`instruction`) reste telle
+  quelle. L'utilisateur peut tout forcer en français ou en arabe dans Paramètres › « Consignes des exercices ». Le validateur refuse
+  une valeur hors de 0 à 4. Les chapitres 1 à 3 et les défis 1 à 3 du tome 3 sont au palier 1.
+- Une partie (`sections[]`) peut avoir un `titleAr` : son titre **en arabe**, entièrement vocalisé, sans balise (immersion, palier 2 et plus). Il s'affiche au-dessus du titre français dans le parcours quand le style des consignes n'est pas « Français ». Seuls les titres sûrs en reçoivent un (les titres récurrents « Des mots nouveaux », « Le texte du livre », « Les exercices du livre » et les titres qui sont un terme de grammaire).
 - Un chapitre de révision utilise des activités de type `review` pour revoir sans créer de cartes (aucun
   `present`) et ne présente que ses éléments nouveaux.
 - Un chapitre est découpé en **parties** (`sections`), chacune contenant des activités.
@@ -235,7 +242,9 @@ voyelles toujours affichées, note sur 20, réussi à 12/20.
 
 | Champ | Rôle |
 |---|---|
-| `instruction` | consigne en français ; sinon une consigne par défaut selon le type |
+| `instruction` | consigne en français ; sinon une consigne par défaut selon le type (en arabe selon le palier `immersion` du chapitre, voir §6) |
+| `instructionAr` | la même consigne **en arabe**, entièrement vocalisée, sans balise (palier d'immersion 2 et plus, tome 3). Refusée sans `instruction` : le français sert d'aide (bouton « FR ») ; elle n'est affichée que si le style des consignes n'est pas « Français » (palier du chapitre ou réglage). On ne l'écrit pas à la main : `python3 tools/consignes_arabes.py lNN --ecrire` la déduit de la table `CONSIGNES` (correspondance exacte, relue par des relecteurs) ; une consigne absente de la table reste en français |
+| `hint` | (`question` et `multi` seulement) la **traduction française d'un énoncé arabe** (`prompt.ar`) : refusée si l'énoncé est en français ; affichée sous l'énoncé, tout de suite en style « Français » ou « arabe puis français », sinon derrière le bouton « FR » |
 | `context` | support affiché au-dessus de la question : `{ "icon": … }`, `{ "item": … }` ou `{ "dialogue": "<id d'écran>" }` (bouton « réécouter ») |
 | `explain` | explication en français affichée dans le panneau de correction |
 
@@ -273,6 +282,7 @@ Blocs (à combiner librement, dans l'ordre voulu ; voir `docs/pedagogie.md` pour
 | `note` | encadré ; `tone` (facultatif) : `info` (par défaut), `warning` (« Attention » : piège, exception), `memo` (« Pour retenir » : moyen mnémotechnique), `culture` (« Le savais-tu ? ») | `text`, `tone` |
 | `compare` | 1 à 6 lignes « avant → après », chaque forme écoutable (indéfini → défini, singulier → pluriel…) ; `label` facultatif sous la ligne | `rows: [{ from: {ar, fr}, to: {ar, fr}, label? }]`, `title?` |
 | `breakdown` | un mot ou une phrase décomposé en 2 à 6 morceaux, chacun avec son sens ; les morceaux mis bout à bout doivent redonner exactement les lettres du tout | `ar`, `fr`, `parts: [{ ar, fr }]` |
+| `resume` | résumé arabe de fin d'astuce (immersion, palier 3 et plus) : la règle en **une phrase simple**, entièrement vocalisée, sans balise, avec sa traduction `fr` sur un appui (bouton « FR ») ; elle n'emploie que des termes déjà enseignés et ne dit rien qui ait des exceptions non signalées | `ar`, `fr` |
 | `gallery` | 2 à 9 éléments **déjà présentés** (image, arabe, traduction), à toucher pour les écouter | `items`, `title?` |
 
 ```json
@@ -366,6 +376,9 @@ mélangés à chaque fois.
 ```
 - `statement` est soit `{ ar, fr }` (l'arabe est affiché et lu ; la traduction n'apparaît
   qu'après la réponse), soit `{ fr }` seul (affirmation en français, ex. sur la grammaire).
+  Dans un chapitre en immersion (palier 1 et plus, ou réglage « Arabe »), le `fr` d'un énoncé `{ ar, fr }`
+  sert aussi d'aide : il s'affiche **toujours derrière le bouton « FR »** (jamais d'office, pour ne pas supprimer l'exercice de lecture). Hors immersion
+  rien ne change, l'exercice reste une lecture de l'arabe seul. Le `ar` et le `fr` doivent avoir la même valeur de vérité.
 
 ### 9.9 `question` : question à choix (compréhension, grammaire)
 ```json

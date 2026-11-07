@@ -241,6 +241,23 @@ réglage « masquer les harakat » les rendrait identiques. Pour faire travaille
 
 ---
 
+## 3 bis. Immersion progressive en arabe (tome 3 et suivants)
+
+Le tome 3 est le niveau « B1 » du parcours : la classe commence à se faire **en arabe**. Plan complet, volumes et paliers :
+`docs/plan-immersion-arabe-t3.md`. Principes à respecter pour tout contenu écrit à partir de maintenant :
+
+- **Arabe pour ce qui est connu, français pour ce qui est nouveau** : une règle nouvelle s'explique en français la première fois ;
+  les consignes et les questions passent en arabe quand leurs mots sont connus.
+- **Lexique fermé** : une consigne arabe n'emploie que les verbes d'ordre de « Les mots de la classe » (`medine-t3/l01`, activités
+  `classe-1` et `classe-2`), les termes de grammaire déjà enseignés et le vocabulaire déjà vu. Jamais de phrase arabe libre dans une consigne.
+- **Toujours un chemin de retour** : bouton « FR » sur chaque consigne arabe, et réglage « Toujours en français ». Une consigne qui porte
+  une information (un sens entre « », un indice, la réponse à traduire) garde son français : l'exercice repose dessus.
+- **Palier du chapitre** : champ `immersion` de `chapter.json` (0 à 4). Palier 1 : consigne arabe puis français. Paliers 2 à 4 :
+  arabe + bouton « FR », et le contenu met peu à peu en arabe les consignes écrites à la main, les questions sur les textes, les résumés
+  de fin d'astuce et les titres de sections. Les paliers se règlent chapitre par chapitre, sans toucher au code.
+- **Arabe de la classe** : impératif au masculin singulier, comme dans les livres du professeur ; harakat complètes ; vérifié comme
+  tout le reste (règle n° 1).
+
 ## 4. Étendre la palette (quand rien ne convient)
 
 On crée un nouveau type **seulement** si un vrai besoin pédagogique revient (au moins deux leçons) et

@@ -223,6 +223,16 @@ Le `number` d'un chapitre est l'ordre des chapitres (affiché « Chapitre N »),
 - **Voyelles masquées** : le doublement `فَعَّلَ` ne se voit qu'avec la shadda (`نَزَّلْتُ` / `نَزَلْتُ`) : dans un exercice sur la hamza ou le doublement, mettre toujours le sens français dans l'énoncé ; ne jamais poser un `sort` de formes arabes seules.
 - **Rythme** : le validateur ne le contrôle pas ; un petit script hors du dépôt (jamais trois exercices du même type d'affilée, jamais plus de trois `tip` / `present` d'affilée, jamais d'activité de moins de 8 écrans sauf un dialogue) a trouvé une dizaine de corrections.
 
+## 2 quaterdecies. Immersion en arabe (tome 3 et suivants)
+
+Les chapitres du tome 3 (et, sauf avis contraire de l'utilisateur, ceux des tomes suivants) sont écrits **en immersion progressive** : plan `docs/plan-immersion-arabe-t3.md`, choix `docs/sources-immersion-t3.md`, principes `docs/pedagogie.md` §3 bis. Pour un nouveau chapitre :
+1. **Palier** : `"immersion": N` dans `chapter.json` (palier 4 pour la suite du tome 3 ; le défi placé après lui reçoit le même palier).
+2. **Consignes** : après avoir écrit le chapitre, `python3 tools/consignes_arabes.py lNN --ecrire` ajoute `instructionAr` aux consignes de la table `CONSIGNES` (correspondance exacte). Une formule nouvelle n'est ajoutée à la table que si l'arabe est **certain** et si ses termes sont enseignés avant (`A_PARTIR_DE` règle le chapitre minimum) ; sinon la consigne reste en français.
+3. **Questions sur les textes** : énoncé arabe (`prompt.ar`) avec `hint` = traduction française exacte ; choix arabes seulement s'ils sont repris du texte, dans le même ordre ; vrai/faux : `statement.ar` + `statement.fr`. Toute question du livre déjà en arabe reçoit aussi son `hint` (le test `ImmersionTest` le contrôle).
+4. **Titres de parties** : `titleAr` pour les titres récurrents (`الْمُفْرَدَاتُ الْجَدِيدَةُ`, `النَّصُّ`, `التَّدْرِيبَاتُ`) et ceux qui sont un terme de grammaire enseigné.
+5. **Résumés `resume`** : un résumé n'est écrit que s'il est **certain à 100 %** : règle sans exception (reprendre les mots du professeur), termes enseignés avant, `fr` exact. En cas de doute : pas de résumé.
+6. **Relecture** : les relecteurs vérifient aussi l'ordre d'enseignement des termes arabes des consignes, l'unicité de la réponse après passage à l'arabe et l'équivalence arabe/français (cas déjà trouvés : `أَمْ` sans hamza d'interrogation, un énoncé devenu plus large que l'ancien, un résumé faux parce qu'une particule peut précéder la phrase nominale).
+
 ## 3. Vérifications automatiques
 
 ```

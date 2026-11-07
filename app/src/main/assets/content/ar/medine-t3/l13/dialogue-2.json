@@ -101,8 +101,9 @@
     {
       "id": "medine-t3.l13.dialogue-2#3",
       "type": "question",
-      "prompt": { "fr": "Quand la délégation viendra-t-elle à l'institut ?" },
-      "choices": [ { "fr": "demain" }, { "fr": "aujourd'hui" }, { "fr": "dans une semaine" } ],
+      "prompt": { "ar": "مَتَى يَزُورُ الْوَفْدُ الْمَعْهَدَ؟" },
+      "hint": "Quand la délégation visitera-t-elle l'institut ?",
+      "choices": [ { "ar": "غَدًا" }, { "ar": "الْيَوْمَ" }, { "ar": "بَعْدَ أُسْبُوعٍ" } ],
       "answer": 0,
       "context": { "dialogue": "medine-t3.l13.dialogue-2#1" },
       "explain": "{ar|سَيَزُورُ الْمَعْهَدَ غَدًا وَفْدٌ} : « demain, une délégation rendra visite à l'institut »."
@@ -110,7 +111,8 @@
     {
       "id": "medine-t3.l13.dialogue-2#4",
       "type": "question",
-      "prompt": { "fr": "Que doit faire chaque étudiant pour la visite ?" },
+      "prompt": { "ar": "مَاذَا يَجِبُ عَلَى كُلِّ طَالِبٍ أَنْ يَفْعَلَ؟" },
+      "hint": "Que doit faire chaque étudiant ?",
       "choices": [ { "fr": "porter un bel habit" }, { "fr": "écrire un verset" }, { "fr": "lire le Coran à voix haute" } ],
       "answer": 0,
       "context": { "dialogue": "medine-t3.l13.dialogue-2#1" },
@@ -119,7 +121,10 @@
     {
       "id": "medine-t3.l13.dialogue-2#5",
       "type": "true_false",
-      "statement": { "fr": "Anwar peut sortir pendant le cours." },
+      "statement": {
+        "fr": "Anwar peut sortir pendant le cours.",
+        "ar": "يُمْكِنُ لِأَنْوَرَ أَنْ يَخْرُجَ فِي أَثْنَاءِ الدَّرْسِ."
+      },
       "answer": false,
       "context": { "dialogue": "medine-t3.l13.dialogue-2#1" },
       "explain": "{ar|لَا يَخْرُجْ أَحَدٌ فِي أَثْنَاءِ الدَّرْسِ} : « que personne ne sorte pendant le cours »."
