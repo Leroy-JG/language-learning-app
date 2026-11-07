@@ -1,6 +1,6 @@
 # Plan : l'immersion en arabe du tome 4 (niveau « B2 »)
 
-> **Statut : plan proposé, à valider par l'utilisateur** (questions au § 8). Il prolonge `docs/plan-immersion-arabe-t3.md` (paliers 1 à 4, faits et publiés)
+> **Statut : plan validé par l'utilisateur (réponses du 7 novembre, § 8) ; code des étapes A, B, C pas commencé.** Il prolonge `docs/plan-immersion-arabe-t3.md` (paliers 1 à 4, faits et publiés)
 > et les choix de `docs/sources-immersion-t3.md`. Revu par un relecteur indépendant avant d'être proposé. Les phrases arabes de ce document sont des **exemples** :
 > elles passent par la règle n° 1 (relecteurs indépendants) avant d'entrer dans l'app.
 
@@ -72,7 +72,7 @@ Cas qui seront tranchés **dans le contenu** (3 exemples) :
 
 - **Un mot sans synonyme ni contraire dans le tableau du professeur** (beaucoup de noms concrets) : la carte montre l'arabe, son pluriel et une **phrase arabe d'exemple** (le champ `example` existe déjà), puis la traduction ; jamais une définition inventée.
 - **Une question de grammaire sur un texte** (« quel est le cas de X ? ») : l'énoncé est arabe **seulement si** les termes employés sont enseignés ; sinon il reste en français.
-- **La correction d'un exercice** : elle reste en français (avec, derrière « FR », rien de plus) ; elle donne toujours la **réponse juste en arabe**. Une ligne arabe systématique a été écartée au tome 3 et ne revient pas (§ 8, question 2).
+- **La correction d'un exercice** : jusqu'au palier 6, comme aujourd'hui (la réponse juste en arabe, puis l'explication en français). **Au palier 7**, la correction montre d'abord la **réponse juste en arabe**, et l'explication en français s'ouvre sur un appui (« Pourquoi ? ») : le français n'est plus le premier texte, mais il reste à un appui, sans qu'on écrive une explication arabe pour chaque exercice (une ligne arabe systématique a été écartée au tome 3 et ne revient pas).
 
 *Note interne, pas une règle pour l'élève* : une consigne dont l'arabe n'est pas sûr à 100 % reste en français. C'est une limite de l'auteur.
 
@@ -95,7 +95,7 @@ Chaque étape est **une livraison** (un push, un APK) et le contenu qui en dépe
 
 À faire **avec** ces étapes, pas après :
 
-- **Réviser** : aujourd'hui la séance force des consignes françaises (mode *Selon le chapitre*). Proposition : chaque exercice de révision suit le palier de **son chapitre d'origine** ; les cartes de vocabulaire de la séance montrent les synonymes si l'étape B est livrée. À valider (§ 8, question 3).
+- **Réviser** : aujourd'hui la séance force des consignes françaises (mode *Selon le chapitre*). **Décision** : chaque exercice de révision suit le palier de **son chapitre d'origine** (le mode Français/Arabe de Paramètres l'emporte toujours) ; les cartes de vocabulaire de la séance montrent les synonymes, contraires et pluriels si l'étape B est livrée.
 - **Contrôle du lexique** : le plan du tome 3 annonçait un avertissement quand une consigne emploie un mot pas encore enseigné ; **il n'a pas été livré** (le validateur ne contrôle que la vocalisation). On l'ajoute (avertissement, puis erreur), sinon le « lexique fermé » ne repose que sur la relecture.
 - **Audio** : tout texte arabe nouveau (résumés, synonymes, exemples) entre dans la liste des audios attendus (`audioManifest`) ; à vérifier avant l'étape A.
 - **Tests** pour chaque étape (validateur, paliers, lecture du nouveau JSON) ; **outils** (`generateur_contenu.py`, `lire_chapitre.py`, `preview_content.py`, `controle_qualite.py`, `consignes_arabes.py`) et **documents** (`content-format.md`, `carte-du-code.md`, la procédure `nouvelle-lecon`) mis à jour avec les nouveaux champs.
@@ -106,7 +106,7 @@ Le contenu des chapitres 2 et suivants peut s'écrire **avant** l'étape A au pa
 
 Le chapitre 1 est au **palier 4** (livré avec ce plan, en relecture) : `"immersion": 4`, titres de parties arabes, **18 nouvelles formules** de consignes dans la table de `tools/consignes_arabes.py`, questions du texte en arabe avec aide française, **cinq résumés arabes** (phrases du professeur ou paraphrases directes), le mot `مُرَادِفٌ` et **six questions de vocabulaire B2** (synonyme, contraire, pluriel). Ce qui reste en français : les règles nouvelles, les cartes de vocabulaire, les corrections, les questions de grammaire. Détail : `docs/sources-t4-lecon-1.md`.
 
-## 8. Décisions de Claude et questions pour toi
+## 8. Décisions et réponses de l'utilisateur
 
 **Décisions prises (modifiables)** :
 
@@ -117,13 +117,15 @@ Le chapitre 1 est au **palier 4** (livré avec ce plan, en relecture) : `"immers
 5. L'interface de l'app (menus, boutons, messages) reste en français.
 6. Le contenu s'écrit avec le palier cible ; le code des étapes A, B, C est livré avant le chapitre qui en a besoin.
 
-**Questions à valider** :
+**Réponses de l'utilisateur (7 novembre) et décisions qui en découlent** :
 
-1. Veux-tu que les règles **nouvelles** restent en français la première fois, même au palier 7 (c'est la proposition), ou que le tome 4 tende vers « arabe d'abord » dès le début, avec moins de résumés puisqu'on ne les écrit que s'ils sont sûrs ?
-2. Les **corrections** (explication après une réponse) restent en français, avec la réponse juste en arabe, sans ligne arabe systématique : d'accord ?
-3. Dans **Réviser**, les consignes et les cartes suivent le palier du chapitre d'origine : d'accord ?
-4. La **bascule** : cible au chapitre 5, confirmée quand A, B, C sont livrés et les chapitres 2 à 4 relus ; veux-tu en décider avec moi quand tu m'auras donné les PDF des cours suivants ?
-5. Tes PDF donnent-ils un synonyme et un contraire pour **chaque** mot ? Sinon, les cartes de noms concrets n'auront que l'arabe, le pluriel et une phrase d'exemple (§ 4).
+1. **Règles nouvelles** : **en français la première fois**, même au palier 7 (validé), puis résumées en arabe quand le résumé est sûr.
+2. **Corrections** : laissé à Claude. Décision : réponse juste **en arabe d'abord**, explication française sur un appui au palier 7 (§ 4) ; avant, comme aujourd'hui. Pédagogiquement : l'élève comprend ses erreurs grâce à l'explication, sans qu'elle soit le premier texte.
+3. **Réviser** : laissé à Claude. Décision : chaque exercice suit le palier de son chapitre d'origine (§ 6).
+4. **Bascule** : laissée à Claude. Décision : **cible au chapitre 5**, confirmée par les critères du § 3 (étapes A, B, C livrées, chapitres 2 à 4 relus).
+5. **Synonymes et contraires** : les PDF des cours suivants seront « du même type » que le cours 1. Or ses tableaux de vocabulaire ont des **cases vides** (`صُدَاعٌ`, `سُعَالٌ`, `الِامْتِحَانُ النِّصْفِيُّ`, `التَّحْذِيرُ` n'ont ni synonyme ni contraire). Décision : la carte d'un mot **sans** synonyme ni contraire n'a que l'arabe, le pluriel et une phrase d'exemple ; la définition arabe ne se rencontre que là où le professeur la donne.
+
+**Prochaine étape** : le contenu des chapitres 2 et suivants s'écrit dès que les PDF arrivent, au palier 4 (ce qui marche déjà) ; l'**étape A** (palier 5) est codée **avec** le chapitre 2, pour la tester sur du vrai contenu et sur ton téléphone.
 
 ## 9. Risques et parades
 
@@ -133,7 +135,7 @@ Le chapitre 1 est au **palier 4** (livré avec ce plan, en relecture) : `"immers
 | Une réponse juste non prévue refusée (saisie libre) | réponses courtes à liste fermée ; sinon QCM |
 | Un QCM de vocabulaire dont deux choix sont justes | un seul mot de la liste du professeur parmi les choix, distracteurs écrits à la main ; contrôle de validation à l'étape B |
 | L'élève décroche au palier 7 | trois marches, « FR » partout, réglage « Toujours en français », bascule décalable |
-| Réviser reste en français ou change de sens | traité avec les étapes (§ 6), testé sur téléphone |
+| Réviser reste en français ou change de sens | décision du § 6 (palier du chapitre d'origine), testé sur téléphone |
 | Trop de code non compilable ici | étapes A, B, C séparées, relecture des imports et des logs de la CI à chaque push |
 | Le tome 4 du professeur n'est connu que par son cours 1 | le plan ne dépend d'aucun chapitre précis : la bascule se décide par critère (§ 3) |
 | Une règle sans résumé arabe sûr | elle garde son français : la quantité d'arabe est limitée par la certitude, pas par un objectif |
