@@ -79,6 +79,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import io.github.leroyjg.arabe.content.InstructionStyle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -126,6 +127,7 @@ import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
 import io.github.leroyjg.arabe.ui.text.RichText
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 import kotlinx.coroutines.delay
+import kotlin.random.Random
 
 /** Types de séances de révision (route de navigation). */
 object ReviewKind {
@@ -616,6 +618,18 @@ private fun EndScreen(result: ActivityResult, onContinue: () -> Unit, onRetry: (
                 textAlign = TextAlign.Center,
             )
             Text(stringResource(encouragement), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+            // Immersion : de temps en temps (une fois sur quatre), un mot d'encouragement en arabe, jamais après un échec.
+            val inImmersion = LocalInstructionStyle.current != InstructionStyle.FRENCH
+            val praiseAr = remember(result) {
+                if (!failedQuiz && inImmersion && Random.nextInt(4) == 0) {
+                    listOf(R.string.praise_ar_1, R.string.praise_ar_2, R.string.praise_ar_3).random()
+                } else {
+                    null
+                }
+            }
+            if (praiseAr != null) {
+                ArabicText(stringResource(praiseAr), size = 28.sp, color = colors.correct, keepHarakat = true)
+            }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 StatTile(stringResource(R.string.end_stat_xp), "+${xp.value.toInt()}", scheme.secondary, Modifier.weight(1f))
                 if (result.exerciseCount > 0) {

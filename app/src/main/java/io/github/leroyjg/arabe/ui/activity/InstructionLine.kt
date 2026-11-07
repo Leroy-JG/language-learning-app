@@ -109,3 +109,17 @@ fun HintLine(hint: String) {
         TextButton(onClick = { helpOpen = true }) { Text(stringResource(R.string.instruction_help_fr)) }
     }
 }
+
+/**
+ * La traduction française d'un énoncé vrai/faux écrit en arabe ([french]). Elle n'est montrée que dans
+ * les chapitres en immersion (ou si l'utilisateur a choisi « Arabe ») : tout de suite en style « arabe puis
+ * français », derrière le bouton « FR » sinon. En style « Français », rien ne change : l'exercice reste
+ * une lecture de l'arabe seul, comme avant.
+ */
+@Composable
+fun StatementHintLine(french: String) {
+    val style = LocalInstructionStyle.current
+    if (style == InstructionStyle.FRENCH) return
+    HintLine(french)
+}
+

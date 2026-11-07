@@ -632,8 +632,12 @@ fun TrueFalseContent(p: PreparedTrueFalse, vm: PlayerViewModel, playback: Playba
     Column(verticalArrangement = Arrangement.spacedBy(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         InstructionLine(p.screen.instruction, R.string.instruction_true_false, R.string.consigne_ar_true_false, p.screen.instructionAr)
         ContextView(p.screen, playback)
-        if (st.ar != null) SpokenArabic(st.ar!!, onPlay = { playback.play(Sound.OfText(st.ar!!)) }, size = 32)
-        else RichText(st.fr, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
+        if (st.ar != null) {
+            SpokenArabic(st.ar!!, onPlay = { playback.play(Sound.OfText(st.ar!!)) }, size = 32)
+            StatementHintLine(st.fr)
+        } else {
+            RichText(st.fr, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
+        }
         Spacer(Modifier.height(4.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             for (value in listOf(true, false)) {

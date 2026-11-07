@@ -83,6 +83,35 @@ CONSIGNES = {
     "Phrase nominale ou phrase verbale ?": "أَجُمْلَةٌ اسْمِيَّةٌ أَمْ جُمْلَةٌ فِعْلِيَّةٌ؟",
     "Cet adverbe dit-il le temps ou le lieu ?": "أَهٰذَا الظَّرْفُ ظَرْفُ زَمَانٍ أَمْ ظَرْفُ مَكَانٍ؟",
     "Quelle sorte de prédicat est-ce ?": "مَا نَوْعُ الْخَبَرِ؟",
+    # ---- palier 4 (chapitres 13 à 17) : seuls les termes enseignés
+    "Touche le verbe de la condition.": "عَيِّنْ فِعْلَ الشَّرْطِ.",
+    "Touche le verbe de la condition ({ar|فِعْلُ الشَّرْطِ}).": "عَيِّنْ فِعْلَ الشَّرْطِ.",
+    "Touche le verbe de la réponse.": "عَيِّنِ الْفِعْلَ فِي جَوَابِ الشَّرْطِ.",
+    "Touche le verbe de la réponse ({ar|جَوَابُ الشَّرْطِ}).": "عَيِّنِ الْفِعْلَ فِي جَوَابِ الشَّرْطِ.",
+    "Touche la réponse ({ar|جَوَابُ الشَّرْطِ}).": "عَيِّنْ جَوَابَ الشَّرْطِ.",
+    "Touche l'outil de condition.": "عَيِّنْ أَدَاةَ الشَّرْطِ.",
+    "Touche le nom d'action.": "عَيِّنِ الْمَصْدَرَ.",
+    "Touche le verbe au passé.": "عَيِّنِ الْفِعْلَ الْمَاضِيَ.",
+    "Touche l'impératif.": "عَيِّنْ فِعْلَ الْأَمْرِ.",
+    "Touche le prédicat de {ar|كَانَ}.": "عَيِّنْ خَبَرَ كَانَ.",
+    "Touche le prédicat de {ar|صَارَ}.": "عَيِّنْ خَبَرَ صَارَ.",
+    "Touche le prédicat de {ar|أَصْبَحَ}.": "عَيِّنْ خَبَرَ أَصْبَحَ.",
+    "Écris le participe **actif** de ce verbe.": f"اُكْتُبِ {PARTICIPE_ACTIF} مِنْ هٰذَا الْفِعْلِ.",
+    "Écris le participe **passif** de ce verbe.": f"اُكْتُبِ {PARTICIPE_PASSIF} مِنْ هٰذَا الْفِعْلِ.",
+    "Écris le **présent** de ce verbe.": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+    "Écris le **présent** de ce verbe (3ᵉ personne du masculin).": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ لِلْغَائِبِ.",
+}
+
+# Une consigne dont le terme arabe n'est enseigné qu'à partir d'un chapitre n'est écrite qu'à partir de celui-ci.
+A_PARTIR_DE = {
+    "Touche le verbe de la condition.": "l15",
+    "Touche le verbe de la condition ({ar|فِعْلُ الشَّرْطِ}).": "l15",
+    "Touche le verbe de la réponse.": "l15",
+    "Touche le verbe de la réponse ({ar|جَوَابُ الشَّرْطِ}).": "l15",
+    "Touche la réponse ({ar|جَوَابُ الشَّرْطِ}).": "l15",
+    "Touche l'outil de condition.": "l15",
+    "Touche le prédicat de {ar|صَارَ}.": "l17",
+    "Touche le prédicat de {ar|أَصْبَحَ}.": "l17",
 }
 
 # « Écris le nom d'outil de ce verbe, sur le modèle {ar|مِفْعَلَةٌ}. » : le modèle est repris tel quel.
@@ -91,9 +120,11 @@ MODELE = re.compile(r"^Écris le nom d'outil de ce verbe, sur le modèle \{ar\|(
 MODELES_OUTIL = {"مِفْعَلٌ": "مِفْعَلٍ", "مِفْعَالٌ": "مِفْعَالٍ", "مِفْعَلَةٌ": "مِفْعَلَةٍ"}
 
 
-def arabe_pour(francais: str):
-    """La consigne arabe qui correspond exactement à [francais], ou None."""
+def arabe_pour(francais: str, chapitre: str = "l99"):
+    """La consigne arabe qui correspond exactement à [francais] dans ce chapitre, ou None."""
     clef = francais.replace(NB, " ")
+    if chapitre < A_PARTIR_DE.get(clef, "l00"):
+        return None
     if clef in CONSIGNES:
         return CONSIGNES[clef]
     m = MODELE.match(clef)
@@ -117,7 +148,7 @@ def traiter(chapitre: str, ecrire: bool, remplacer: bool = False):
             deja = "instructionAr" in ecran
             if deja and not remplacer:
                 continue
-            ar = arabe_pour(fr)
+            ar = arabe_pour(fr, chapitre)
             if ar is None:
                 restes[fr] = restes.get(fr, 0) + 1
                 continue

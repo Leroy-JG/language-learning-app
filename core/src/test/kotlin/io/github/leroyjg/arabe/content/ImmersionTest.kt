@@ -79,6 +79,18 @@ class ImmersionTest {
     }
 
     @Test
+    fun `les chapitres 13 à 17, les défis 10 et 11 et le grand défi du tome 3 sont au palier 4`() {
+        for (code in listOf("l13", "l14", "l15", "l16", "l17", "q10", "q11", "exam")) {
+            val chapter = TestContent.course.chapter("medine-t3.$code")!!
+            assertEquals(4, chapter.file.immersion, code)
+        }
+        val vraiFauxArabes = (13..17).flatMap { n ->
+            TestContent.course.chapter("medine-t3.l%02d".format(n))!!.activities.flatMap { it.screens }
+        }.filterIsInstance<TrueFalseScreen>().filter { it.statement.ar != null }
+        assertTrue(vraiFauxArabes.size >= 6, "vrai/faux arabes attendus, trouvés : ${vraiFauxArabes.size}")
+    }
+
+    @Test
     fun `les chapitres du tome 3 déjà en immersion ont un palier valide`() {
         val levels = TestContent.course.chapters.map { it.file.immersion }
         assertTrue(levels.all { it in Immersion.MIN..Immersion.MAX })
