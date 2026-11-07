@@ -12,6 +12,8 @@ Les cours suivants ne sont pas encore fournis. Pour en ajouter un : suivre `.cla
 
 ## Particularités du tome 4
 
+- **Immersion en arabe** : le tome 4 prolonge les quatre paliers du tome 3 par trois autres (5 à 7) et bascule en « arabe, sauf là où le français est nécessaire » au **chapitre 5** : plan dans `docs/plan-immersion-arabe-t4.md`. Le chapitre 1 est au palier 4.
+
 - Les supports sont des diapositives (comme aux tomes 2 et 3) et des pages du livre (images, peu vocalisées : les zoomer avec `pdfimages -png`, puis Read ; une page de diapositive se lit avec `pdftoppm -r 260`).
 - Le cours 1 a deux PDF (`1a` : rappel, `1b` : la leçon proprement dite). Le début de `1a` redonne presque tout le cours 1 du tome 3 : il est repris en trois activités `review` (`revue-1` à `revue-3`), sans aucune carte nouvelle ; la seule nouveauté de `1a` est le détail des conditions des cinq noms (`grammar-1`).
 - Les ids d'éléments (`w:` / `p:`) restent uniques dans tout le cours : chercher chaque id avec `grep` avant d'écrire `items.json` (`w:suaal` existait déjà : « une question », le mot « toux » est `w:sual-toux`).
