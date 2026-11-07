@@ -99,7 +99,7 @@ CONSIGNES = {
     "Écris le participe **actif** de ce verbe.": f"اُكْتُبِ {PARTICIPE_ACTIF} مِنْ هٰذَا الْفِعْلِ.",
     "Écris le participe **passif** de ce verbe.": f"اُكْتُبِ {PARTICIPE_PASSIF} مِنْ هٰذَا الْفِعْلِ.",
     "Écris le **présent** de ce verbe.": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
-    "Écris le **présent** de ce verbe (3ᵉ personne du masculin).": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ لِلْغَائِبِ.",
+    "Écris le **présent** de ce verbe (3ᵉ personne du masculin).": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ لِلْغَائِبِ الْمُذَكَّرِ.",
 }
 
 # Une consigne dont le terme arabe n'est enseigné qu'à partir d'un chapitre n'est écrite qu'à partir de celui-ci.

@@ -377,7 +377,7 @@ mélangés à chaque fois.
 - `statement` est soit `{ ar, fr }` (l'arabe est affiché et lu ; la traduction n'apparaît
   qu'après la réponse), soit `{ fr }` seul (affirmation en français, ex. sur la grammaire).
   Dans un chapitre en immersion (palier 1 et plus, ou réglage « Arabe »), le `fr` d'un énoncé `{ ar, fr }`
-  sert aussi d'aide : il s'affiche sous l'arabe (palier 1) ou derrière le bouton « FR » (paliers 2 à 4). Hors immersion
+  sert aussi d'aide : il s'affiche **toujours derrière le bouton « FR »** (jamais d'office, pour ne pas supprimer l'exercice de lecture). Hors immersion
   rien ne change, l'exercice reste une lecture de l'arabe seul. Le `ar` et le `fr` doivent avoir la même valeur de vérité.
 
 ### 9.9 `question` : question à choix (compréhension, grammaire)
