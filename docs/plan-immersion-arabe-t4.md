@@ -1,6 +1,6 @@
 # Plan : l'immersion en arabe du tome 4 (niveau « B2 »)
 
-> **Statut : plan validé par l'utilisateur (réponses du 7 novembre, § 8) ; code des étapes A, B, C pas commencé.** Il prolonge `docs/plan-immersion-arabe-t3.md` (paliers 1 à 4, faits et publiés)
+> **Statut : plan validé par l'utilisateur (réponses du 7 novembre, § 8) ; étape A du code livrée avec le chapitre 2 (palier 5, voir `docs/sources-t4-lecon-2.md`) ; étapes B et C pas commencées.** Il prolonge `docs/plan-immersion-arabe-t3.md` (paliers 1 à 4, faits et publiés)
 > et les choix de `docs/sources-immersion-t3.md`. Revu par un relecteur indépendant avant d'être proposé. Les phrases arabes de ce document sont des **exemples** :
 > elles passent par la règle n° 1 (relecteurs indépendants) avant d'entrer dans l'app.
 
@@ -125,7 +125,9 @@ Le chapitre 1 est au **palier 4** (livré avec ce plan, en relecture) : `"immers
 4. **Bascule** : laissée à Claude. Décision : **cible au chapitre 5**, confirmée par les critères du § 3 (étapes A, B, C livrées, chapitres 2 à 4 relus).
 5. **Synonymes et contraires** : les PDF des cours suivants seront « du même type » que le cours 1. Or ses tableaux de vocabulaire ont des **cases vides** (`صُدَاعٌ`, `سُعَالٌ`, `الِامْتِحَانُ النِّصْفِيُّ`, `التَّحْذِيرُ` n'ont ni synonyme ni contraire). Décision : la carte d'un mot **sans** synonyme ni contraire n'a que l'arabe, le pluriel et une phrase d'exemple ; la définition arabe ne se rencontre que là où le professeur la donne.
 
-**Prochaine étape** : le contenu des chapitres 2 et suivants s'écrit dès que les PDF arrivent, au palier 4 (ce qui marche déjà) ; l'**étape A** (palier 5) est codée **avec** le chapitre 2, pour la tester sur du vrai contenu et sur ton téléphone.
+**Fait (étape A)** : le chapitre 2 est écrit **au palier 5**, avec le code de l'étape A : nouveau bloc d'astuce `rappel` (arabe d'abord, français derrière « FR », réservé aux chapitres du palier 5 et plus), `Immersion.MAX` = 7, `Immersion.rulesInArabic`, tests. Les quatre activités de rappel (`review`) du chapitre 2 s'ouvrent sur des blocs `rappel` (les mots du professeur) ; les règles nouvelles (`قَدْ`, `ذَوُو`/`أُولُو`, `لَكِنْ`) restent en français, avec un résumé arabe quand il est sûr. **Réviser** (le palier du chapitre d'origine pour chaque exercice) est reporté à l'étape C : il ne concerne que les consignes, pas les blocs `rappel`, que Réviser ne montre pas.
+
+**Prochaine étape** : le chapitre 3 (palier 5), puis le code de l'étape B (cartes de vocabulaire avec synonymes, contraires et pluriel) avec le chapitre 4 (palier 6).
 
 ## 9. Risques et parades
 

@@ -1,0 +1,118 @@
+{
+  "id": "medine-t4.l02.grammar-5",
+  "type": "grammar",
+  "title": "Le nom d'action en {ar|فِعَالَةٌ}",
+  "icon": "books",
+  "screens": [
+    {
+      "id": "medine-t4.l02.grammar-5#1",
+      "type": "tip",
+      "title": "Un modèle de nom d'action : {ar|فِعَالَةٌ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne un exemple : {ar|عِيَادَةٌ} est le nom d'action de {ar|عَادَ يَعُودُ} quand il veut dire « rendre visite à un malade ». Il est sur la mesure {ar|فِعَالَةٌ} (une kasra sous la 1ʳᵉ lettre, un alif, puis un {ar|ة} final)."
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "Nom d'action", "Sens"],
+          "rows": [
+            ["{ar|عَادَ} (rendre visite à un malade)", "{ar|عِيَادَةٌ}", "une visite à un malade"],
+            ["{ar|زَارَ}", "{ar|زِيَارَةٌ}", "une visite"],
+            ["{ar|قَرَأَ}", "{ar|قِرَاءَةٌ}", "une lecture"],
+            ["{ar|كَتَبَ}", "{ar|كِتَابَةٌ}", "l'écriture"],
+            ["{ar|دَرَسَ}", "{ar|دِرَاسَةٌ}", "l'étude"],
+            ["{ar|وَلَدَ}", "{ar|وِلَادَةٌ}", "une naissance, un accouchement"],
+            ["{ar|رَوَى}", "{ar|رِوَايَةٌ}", "une transmission, un récit"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Pour un verbe de trois lettres, le nom d'action n'a pas de règle fixe : {ar|فِعَالَةٌ} est l'un des modèles les plus fréquents, mais pas le seul ({ar|دَرْسٌ}, {ar|كَتْبٌ}…). Dans un dictionnaire, on trouve le nom d'action de chaque verbe."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l02.grammar-5#2",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la mesure du nom d'action {ar|عِيَادَةٌ} ?" },
+      "choices": [ { "ar": "فِعَالَةٌ" }, { "ar": "فِعَالٌ" }, { "ar": "مُفَاعَلَةٌ" } ],
+      "answer": 0,
+      "explain": "{ar|عِيَادَةٌ} suit le modèle {ar|فِعَالَةٌ} : une kasra sous la 1ʳᵉ lettre, un alif, puis un {ar|ة} final. Le {ar|ي} du milieu vient du {ar|و} de {ar|يَعُودُ}."
+    },
+    {
+      "id": "medine-t4.l02.grammar-5#3",
+      "type": "typing",
+      "ask": "question",
+      "question": "زَارَ",
+      "answers": ["زِيَارَةٌ", "الزِّيَارَةُ"],
+      "fr": "une visite",
+      "instruction": "Écris le nom d'action de ce verbe, sur la mesure {ar|فِعَالَةٌ}.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ عَلَى وَزْنِ فِعَالَةٍ.",
+      "explain": "{ar|زَارَ} donne {ar|زِيَارَةٌ} : kasra, alif, {ar|ة} final."
+    },
+    {
+      "id": "medine-t4.l02.grammar-5#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "قَرَأَ",
+      "answers": ["قِرَاءَةٌ", "الْقِرَاءَةُ"],
+      "fr": "une lecture",
+      "instruction": "Écris le nom d'action de ce verbe, sur la mesure {ar|فِعَالَةٌ}.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ عَلَى وَزْنِ فِعَالَةٍ.",
+      "explain": "{ar|قَرَأَ} donne {ar|قِرَاءَةٌ} : la hamza reste, écrite sur la ligne après l'alif."
+    },
+    {
+      "id": "medine-t4.l02.grammar-5#5",
+      "type": "fill_gap",
+      "sentence": "سَافَرَ إِلَى مَكَّةَ {0} أَخِيهِ الْمَرِيضِ.",
+      "fr": "Il a voyagé à La Mecque pour rendre visite à son frère malade.",
+      "gaps": [ { "answers": ["لِعِيَادَةِ"] } ],
+      "options": ["لِعِيَادَةِ", "لِدِرَاسَةِ", "لِقِرَاءَةِ"],
+      "explain": "{ar|عِيَادَةُ الْمَرِيضِ} est la visite que l'on rend à un malade : c'est la phrase du texte."
+    },
+    {
+      "id": "medine-t4.l02.grammar-5#6",
+      "type": "sort",
+      "categories": [ { "ar": "فِعَالَةٌ" }, { "ar": "مُفَاعَلَةٌ" }, { "ar": "فِعَالٌ" } ],
+      "cards": [
+        { "ar": "عِيَادَةٌ", "category": 0 },
+        { "ar": "قِرَاءَةٌ", "category": 0 },
+        { "ar": "مُكَاتَبَةٌ", "category": 1 },
+        { "ar": "مُسَافَرَةٌ", "category": 1 },
+        { "ar": "قِتَالٌ", "category": 2 },
+        { "ar": "عِلَاجٌ", "category": 2 }
+      ],
+      "instruction": "Quelle mesure ?",
+      "instructionAr": "مَا الْوَزْنُ؟",
+      "explain": "{ar|فِعَالَةٌ} a un {ar|ة} final ; {ar|فِعَالٌ} n'en a pas ; {ar|مُفَاعَلَةٌ} commence par un {ar|مُ}."
+    },
+    {
+      "id": "medine-t4.l02.grammar-5#7",
+      "type": "true_false",
+      "statement": { "fr": "Le nom d'action de tout verbe de trois lettres suit la mesure {ar|فِعَالَةٌ}." },
+      "answer": false,
+      "explain": "Non : il n'y a pas de règle fixe. {ar|فِعَالَةٌ} est fréquent, mais d'autres modèles existent ({ar|دَرْسٌ}, {ar|ضَرْبٌ}…) : vérifie dans un dictionnaire."
+    },
+    {
+      "id": "medine-t4.l02.grammar-5#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "كَتَبَ",
+      "answers": ["كِتَابَةٌ", "الْكِتَابَةُ"],
+      "fr": "l'écriture",
+      "instruction": "Écris le nom d'action de ce verbe, sur la mesure {ar|فِعَالَةٌ}.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ عَلَى وَزْنِ فِعَالَةٍ.",
+      "explain": "{ar|كَتَبَ} donne {ar|كِتَابَةٌ}. Ne la confonds pas avec {ar|كِتَابٌ} (« un livre »), qui n'a pas de {ar|ة}."
+    },
+    {
+      "id": "medine-t4.l02.grammar-5#9",
+      "type": "order",
+      "fr": "La lecture est utile aux étudiants.",
+      "answers": [["الْقِرَاءَةُ", "مُفِيدَةٌ", "لِلطُّلَّابِ"]],
+      "punctuation": ".",
+      "explain": "{ar|الْقِرَاءَةُ} est féminin : l'adjectif est {ar|مُفِيدَةٌ}."
+    }
+  ]
+}

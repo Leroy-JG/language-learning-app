@@ -1,0 +1,110 @@
+{
+  "id": "medine-t4.l02.revue-4",
+  "type": "review",
+  "title": "Le jussif après un ordre",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t4.l02.revue-4#1",
+      "type": "tip",
+      "title": "Un présent qui répond à un ordre",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "الْفِعْلُ الْمُضَارِعُ الَّذِي يَأْتِي جَوَابًا لِلطَّلَبِ مَجْزُومٌ.",
+          "fr": "Le verbe au présent qui vient en réponse à une demande est au jussif."
+        },
+        {
+          "type": "rappel",
+          "ar": "يَغْفِرْ مَجْزُومٌ بِالطَّلَبِ، لِأَنَّ تُؤْمِنُونَ بِمَعْنَى آمِنُوا.",
+          "fr": "{ar|يَغْفِرْ} est au jussif à cause de la demande, parce que {ar|تُؤْمِنُونَ} a le sens de {ar|آمِنُوا} (« croyez ! »)."
+        },
+        {
+          "type": "table",
+          "header": ["Dans le verset (Coran 61:11-12)", "Le sens", "La réponse"],
+          "rows": [
+            [
+              "{ar|تُؤْمِنُونَ بِاللَّهِ وَرَسُولِهِ}",
+              "« croyez en Allah et en son messager »",
+              "{ar|يَغْفِرْ لَكُمْ ذُنُوبَكُمْ} (« il vous pardonnera vos péchés »)"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Le verbe {ar|تُؤْمِنُونَ} est un présent (« vous croyez »), mais ici il **vaut un ordre**. C'est le sens qui compte : le verbe qui répond à cet ordre est au jussif."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l02.revue-4#2",
+      "type": "sort",
+      "categories": [ { "fr": "la demande (un ordre, par le sens)" }, { "fr": "la réponse (au jussif)" } ],
+      "cards": [
+        { "ar": "اِعْمَلْ عَمَلًا صَالِحًا", "category": 0 },
+        { "ar": "تُؤْمِنُونَ بِاللَّهِ", "category": 0 },
+        { "ar": "اُدْرُسْ", "category": 0 },
+        { "ar": "تَدْخُلِ الْجَنَّةَ", "category": 1 },
+        { "ar": "يَغْفِرْ لَكُمْ", "category": 1 },
+        { "ar": "تَنْجَحْ", "category": 1 }
+      ],
+      "instruction": "La demande ou la réponse ?",
+      "instructionAr": "أَطَلَبٌ هٰذَا أَمْ جَوَابٌ؟",
+      "explain": "Les trois premiers sont des demandes ({ar|تُؤْمِنُونَ} a le sens d'un ordre) ; les trois autres disent le résultat, au jussif."
+    },
+    {
+      "id": "medine-t4.l02.revue-4#3",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|يَغْفِرْ} est-il au jussif dans le verset ?" },
+      "choices": [
+        { "fr": "Parce qu'il répond à une demande : {ar|تُؤْمِنُونَ} a le sens de {ar|آمِنُوا}." },
+        { "fr": "Parce qu'il suit {ar|لَمْ}." },
+        { "fr": "Parce que c'est un verbe au passé." }
+      ],
+      "answer": 0,
+      "explain": "Le verbe précédent {ar|تُؤْمِنُونَ} vaut un ordre ({ar|آمِنُوا}) : le verbe qui en dit le résultat est au jussif."
+    },
+    {
+      "id": "medine-t4.l02.revue-4#4",
+      "type": "true_false",
+      "statement": { "fr": "Dans le verset, {ar|تُؤْمِنُونَ} est au présent, mais il a le sens d'un ordre." },
+      "answer": true,
+      "explain": "Oui : {ar|تُؤْمِنُونَ بِاللَّهِ} équivaut à {ar|آمِنُوا بِاللَّهِ}."
+    },
+    {
+      "id": "medine-t4.l02.revue-4#5",
+      "type": "spot",
+      "instruction": "Touche le verbe de la réponse à la demande.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ فِي جَوَابِ الطَّلَبِ.",
+      "words": ["تُؤْمِنُونَ", "بِاللَّهِ", "وَرَسُولِهِ", "يَغْفِرْ", "لَكُمْ", "ذُنُوبَكُمْ."],
+      "answers": [3],
+      "fr": "Vous croyez en Allah et en son messager : il vous pardonnera vos péchés.",
+      "explain": "{ar|يَغْفِرْ} est la réponse : un présent au jussif (sukūn sur le {ar|ر}). {ar|تُؤْمِنُونَ} est la demande, par le sens."
+    },
+    {
+      "id": "medine-t4.l02.revue-4#6",
+      "type": "fill_gap",
+      "sentence": "اُدْرُسْ {0}.",
+      "fr": "Étudie, tu réussiras.",
+      "gaps": [ { "answers": ["تَنْجَحْ"] } ],
+      "options": ["تَنْجَحْ", "نَجَحَ", "نَاجِحٌ"],
+      "explain": "Un ordre ({ar|اُدْرُسْ}), puis la réponse au jussif : {ar|تَنْجَحْ}."
+    },
+    {
+      "id": "medine-t4.l02.revue-4#7",
+      "type": "order",
+      "fr": "Il vous pardonnera vos péchés et vous fera entrer dans des jardins.",
+      "answers": [["يَغْفِرْ", "لَكُمْ", "ذُنُوبَكُمْ", "وَيُدْخِلْكُمْ", "جَنَّاتٍ"]],
+      "punctuation": ".",
+      "explain": "Deux réponses au jussif, liées par {ar|وَ} : {ar|يَغْفِرْ} et {ar|يُدْخِلْكُمْ} (sukūn sur la dernière lettre)."
+    },
+    {
+      "id": "medine-t4.l02.revue-4#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Étudie, tu réussiras.",
+      "answers": ["اُدْرُسْ تَنْجَحْ."],
+      "explain": "L'ordre {ar|اُدْرُسْ}, puis la réponse {ar|تَنْجَحْ} au jussif, sans mot de liaison."
+    }
+  ]
+}

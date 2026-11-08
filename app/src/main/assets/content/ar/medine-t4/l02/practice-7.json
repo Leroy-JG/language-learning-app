@@ -1,0 +1,86 @@
+{
+  "id": "medine-t4.l02.practice-7",
+  "type": "grammar",
+  "title": "Le nom d'action en {ar|فِعَالَةٌ}",
+  "icon": "books",
+  "screens": [
+    {
+      "id": "medine-t4.l02.practice-7#1",
+      "type": "question",
+      "prompt": {
+        "fr": "Quel est le nom d'action de {ar|عَادَ} (« rendre visite à un malade »), sur la mesure {ar|فِعَالَةٌ} ?"
+      },
+      "choices": [ { "ar": "عِيَادَةٌ" }, { "ar": "عَوْدَةٌ" }, { "ar": "عَائِدٌ" } ],
+      "answer": 0,
+      "explain": "{ar|عِيَادَةٌ} suit le modèle {ar|فِعَالَةٌ}. {ar|عَوْدَةٌ} (« un retour ») est sur une autre mesure, et {ar|عَائِدٌ} est un participe."
+    },
+    {
+      "id": "medine-t4.l02.practice-7#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "دَرَسَ",
+      "answers": ["دِرَاسَةٌ", "الدِّرَاسَةُ"],
+      "fr": "l'étude",
+      "instruction": "Écris le nom d'action de ce verbe, sur la mesure {ar|فِعَالَةٌ}.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ عَلَى وَزْنِ فِعَالَةٍ.",
+      "explain": "{ar|دَرَسَ} donne {ar|دِرَاسَةٌ} : kasra, alif, {ar|ة}."
+    },
+    {
+      "id": "medine-t4.l02.practice-7#3",
+      "type": "typing",
+      "ask": "question",
+      "question": "وَلَدَ",
+      "answers": ["وِلَادَةٌ", "الْوِلَادَةُ"],
+      "fr": "une naissance",
+      "instruction": "Écris le nom d'action de ce verbe, sur la mesure {ar|فِعَالَةٌ}.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ عَلَى وَزْنِ فِعَالَةٍ.",
+      "explain": "{ar|وَلَدَ} donne {ar|وِلَادَةٌ} : le {ar|و} de la 1ʳᵉ lettre reste."
+    },
+    {
+      "id": "medine-t4.l02.practice-7#4",
+      "type": "fill_gap",
+      "sentence": "جِئْتَ بَعْدَ مُضِيِّ شَهْرٍ مِنْ بَدْءِ {0}.",
+      "fr": "Tu es venu un mois après le début des études.",
+      "gaps": [ { "answers": ["الدِّرَاسَةِ"] } ],
+      "options": ["الدِّرَاسَةِ", "الْمَسْجِدِ", "الطَّالِبِ"],
+      "explain": "« Le début des études » : {ar|بَدْءِ الدِّرَاسَةِ}, une annexion au génitif. {ar|الدِّرَاسَةُ} est le nom d'action de {ar|دَرَسَ} sur {ar|فِعَالَةٌ}."
+    },
+    {
+      "id": "medine-t4.l02.practice-7#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "رَوَى",
+      "answers": ["رِوَايَةٌ", "الرِّوَايَةُ"],
+      "fr": "une transmission, un récit",
+      "instruction": "Écris le nom d'action de ce verbe, sur la mesure {ar|فِعَالَةٌ}.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ عَلَى وَزْنِ فِعَالَةٍ.",
+      "explain": "{ar|رَوَى} donne {ar|رِوَايَةٌ} : le {ar|ي} vient de la finale défectueuse du verbe."
+    },
+    {
+      "id": "medine-t4.l02.practice-7#6",
+      "type": "true_false",
+      "statement": { "fr": "{ar|وِلَادَةٌ} est le nom d'action de {ar|وَلَدَ}, sur la mesure {ar|فِعَالَةٌ}." },
+      "answer": true,
+      "explain": "Oui : kasra sous la 1ʳᵉ lettre, alif, puis {ar|ة} final."
+    },
+    {
+      "id": "medine-t4.l02.practice-7#7",
+      "type": "order",
+      "fr": "L'étude à l'université est utile.",
+      "answers": [["الدِّرَاسَةُ", "فِي", "الْجَامِعَةِ", "مُفِيدَةٌ"]],
+      "punctuation": ".",
+      "explain": "{ar|الدِّرَاسَةُ} est féminin : l'adjectif est {ar|مُفِيدَةٌ}."
+    },
+    {
+      "id": "medine-t4.l02.practice-7#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "عَادَ",
+      "answers": ["عِيَادَةٌ", "الْعِيَادَةُ"],
+      "fr": "une visite à un malade",
+      "instruction": "Écris le nom d'action de ce verbe, sur la mesure {ar|فِعَالَةٌ}.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ عَلَى وَزْنِ فِعَالَةٍ.",
+      "explain": "{ar|عَادَ} (« rendre visite à un malade ») donne {ar|عِيَادَةٌ} : le {ar|ي} vient du {ar|و} de {ar|يَعُودُ}."
+    }
+  ]
+}

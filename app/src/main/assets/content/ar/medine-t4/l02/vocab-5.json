@@ -1,0 +1,70 @@
+{
+  "id": "medine-t4.l02.vocab-5",
+  "type": "vocabulary",
+  "title": "Pardonner, regarder, perdre",
+  "icon": "telescope",
+  "screens": [
+    { "id": "medine-t4.l02.vocab-5#1", "type": "present", "item": "w:saamaha" },
+    { "id": "medine-t4.l02.vocab-5#2", "type": "present", "item": "w:aakhadha" },
+    {
+      "id": "medine-t4.l02.vocab-5#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:aakhadha",
+      "distractors": ["w:saamaha", "w:qaabala"]
+    },
+    {
+      "id": "medine-t4.l02.vocab-5#4",
+      "type": "question",
+      "prompt": { "ar": "مَا ضِدُّ الْفِعْلِ آخَذَ؟" },
+      "choices": [ { "ar": "سَامَحَ" }, { "ar": "قَابَلَ" }, { "ar": "هَاجَرَ" } ],
+      "answer": 0,
+      "explain": "Le professeur donne {ar|سَامَحَ} (« pardonner ») et {ar|غَفَرَ} comme contraires de {ar|آخَذَ} (« tenir rigueur »).",
+      "hint": "Quel est le contraire du verbe {ar|آخَذَ} ?"
+    },
+    { "id": "medine-t4.l02.vocab-5#5", "type": "present", "item": "w:dayyaa" },
+    { "id": "medine-t4.l02.vocab-5#6", "type": "present", "item": "w:shaahada" },
+    { "id": "medine-t4.l02.vocab-5#7", "type": "present", "item": "w:shasha" },
+    {
+      "id": "medine-t4.l02.vocab-5#8",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:saamaha", "w:aakhadha", "w:dayyaa", "w:shaahada"]
+    },
+    { "id": "medine-t4.l02.vocab-5#9", "type": "present", "item": "w:baara" },
+    {
+      "id": "medine-t4.l02.vocab-5#10",
+      "type": "question",
+      "prompt": { "ar": "مَا جَمْعُ شَاشَةٍ؟" },
+      "choices": [ { "ar": "شَاشَاتٌ" }, { "ar": "أَقْلَامٌ" }, { "ar": "كُتُبٌ" } ],
+      "answer": 0,
+      "explain": "Le pluriel de {ar|شَاشَةٌ} est {ar|شَاشَاتٌ} (le professeur ne note que la terminaison {ar|◌َاتٌ}).",
+      "hint": "Quel est le pluriel de {ar|شَاشَةٌ} ?"
+    },
+    {
+      "id": "medine-t4.l02.vocab-5#11",
+      "type": "fill_gap",
+      "sentence": "شَاهَدْتُ {0} عَلَى شَاشَةِ التِّلْفَازِ.",
+      "fr": "J'ai regardé le match sur l'écran de télévision.",
+      "gaps": [ { "answers": ["الْمُبَارَاةَ"] } ],
+      "options": ["الْمُبَارَاةَ", "الْوَحْيَ", "الْمَسْجِدَ"],
+      "explain": "{ar|الْمُبَارَاةَ} (« le match ») est le nom d'action de {ar|بَارَى} : c'est ce qu'on regarde à la télévision."
+    },
+    {
+      "id": "medine-t4.l02.vocab-5#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ne gaspille pas ton temps.",
+      "answers": ["لَا تُضَيِّعْ وَقْتَكَ."],
+      "explain": "{ar|لَا} + le jussif {ar|تُضَيِّعْ} : une interdiction. {ar|وَقْتَكَ} (« ton temps ») est le complément."
+    },
+    {
+      "id": "medine-t4.l02.vocab-5#13",
+      "type": "order",
+      "fr": "Pardonne-moi, professeur.",
+      "answers": [["سَامِحْنِي", "يَا", "أُسْتَاذُ"]],
+      "punctuation": ".",
+      "explain": "{ar|سَامِحْ} (impératif) + {ar|نِي} (« moi ») ; on appelle {ar|أُسْتَاذُ} avec {ar|يَا}."
+    }
+  ]
+}

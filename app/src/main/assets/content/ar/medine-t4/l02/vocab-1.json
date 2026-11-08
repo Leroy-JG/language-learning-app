@@ -1,0 +1,54 @@
+{
+  "id": "medine-t4.l02.vocab-1",
+  "type": "vocabulary",
+  "title": "Partir et se rencontrer",
+  "icon": "speech",
+  "screens": [
+    { "id": "medine-t4.l02.vocab-1#1", "type": "present", "item": "w:ustraliya" },
+    { "id": "medine-t4.l02.vocab-1#2", "type": "present", "item": "w:hajara" },
+    {
+      "id": "medine-t4.l02.vocab-1#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:hajara",
+      "distractors": ["w:safara", "w:kaataba"]
+    },
+    { "id": "medine-t4.l02.vocab-1#4", "type": "present", "item": "w:rasala-3" },
+    { "id": "medine-t4.l02.vocab-1#5", "type": "present", "item": "w:qaabala" },
+    {
+      "id": "medine-t4.l02.vocab-1#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:hajara", "w:rasala-3", "w:qaabala", "w:ustraliya"]
+    },
+    { "id": "medine-t4.l02.vocab-1#7", "type": "present", "item": "w:laaqa" },
+    { "id": "medine-t4.l02.vocab-1#8", "type": "present", "item": "w:saafaha" },
+    {
+      "id": "medine-t4.l02.vocab-1#9",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ الْفِعْلِ قَابَلَ؟" },
+      "choices": [ { "ar": "لَاقَى" }, { "ar": "صَافَحَ" }, { "ar": "هَاجَرَ" } ],
+      "answer": 0,
+      "explain": "Le professeur donne {ar|لَاقَى} comme synonyme de {ar|قَابَلَ} (« rencontrer »). {ar|صَافَحَ} veut dire « serrer la main » et {ar|هَاجَرَ} « émigrer ».",
+      "hint": "Quel est le synonyme du verbe {ar|قَابَلَ} ?"
+    },
+    {
+      "id": "medine-t4.l02.vocab-1#10",
+      "type": "fill_gap",
+      "sentence": "{0} أَبِي مِنَ الْهِنْدِ إِلَى أُسْتُرَالِيَا.",
+      "fr": "Mon père a émigré de l'Inde en Australie.",
+      "gaps": [ { "answers": ["هَاجَرَ"] } ],
+      "options": ["هَاجَرَ", "قَابَلَ", "صَافَحَ"],
+      "explain": "« Émigrer » d'un pays vers un autre : {ar|هَاجَرَ}."
+    },
+    { "id": "medine-t4.l02.vocab-1#11", "type": "typing", "ask": "fr", "item": "w:rasala-3" },
+    {
+      "id": "medine-t4.l02.vocab-1#12",
+      "type": "order",
+      "fr": "Mon père correspond toujours avec son frère.",
+      "answers": [["يُرَاسِلُ", "أَبِي", "أَخَاهُ", "دَائِمًا"], ["أَبِي", "يُرَاسِلُ", "أَخَاهُ", "دَائِمًا"]],
+      "punctuation": ".",
+      "explain": "{ar|يُرَاسِلُ} est le présent de {ar|رَاسَلَ} ; {ar|أَخَاهُ} (« son frère ») est son complément, à l'accusatif. Le sujet peut aussi précéder le verbe."
+    }
+  ]
+}

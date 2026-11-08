@@ -1,0 +1,137 @@
+{
+  "id": "medine-t4.l02.grammar-3",
+  "type": "grammar",
+  "title": "{ar|لَكِنْ} sans shadda",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l02.grammar-3#1",
+      "type": "tip",
+      "title": "{ar|لَكِنَّ} et {ar|لَكِنْ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tu sais que {ar|لَكِنَّ} (avec une shadda) est l'une des sœurs de {ar|إِنَّ} : elle met le nom qui la suit à l'accusatif. Le professeur rappelle ce qui arrive quand on l'**allège** (on enlève la shadda : {ar|لَكِنْ}) : son action de sœur de {ar|إِنَّ} est **annulée**."
+        },
+        {
+          "type": "table",
+          "header": ["Point", "Avec la shadda", "Sans la shadda"],
+          "rows": [
+            ["le mot", "{ar|لَكِنَّ}", "{ar|لَكِنْ}"],
+            [
+              "le nom qui suit",
+              "à l'accusatif : {ar|لَكِنَّ صَدِيقَهُ كَسْلَانُ}",
+              "il garde son cas : {ar|لَكِنِ الطُّلَّابُ مَا جَاؤُوا} (nominatif)"
+            ],
+            ["la phrase qui suit", "une phrase nominale", "une phrase nominale **ou** une phrase verbale"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Devant une hamza de liaison ({ar|الْ}), le sukūn de {ar|لَكِنْ} devient une kasra : {ar|لَكِنِ الطُّلَّابُ}."
+        },
+        {
+          "type": "resume",
+          "ar": "لَكِنَّ تَعْمَلُ عَمَلَ إِنَّ، أَمَّا لَكِنْ فَلَا تَعْمَلُ، وَتَدْخُلُ عَلَى الْجُمْلَةِ الِاسْمِيَّةِ وَالْجُمْلَةِ الْفِعْلِيَّةِ.",
+          "fr": "{ar|لَكِنَّ} agit comme {ar|إِنَّ} ; quant à {ar|لَكِنْ}, elle n'agit pas, et elle entre devant la phrase nominale comme devant la phrase verbale."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l02.grammar-3#2",
+      "type": "question",
+      "prompt": {
+        "fr": "Dans {ar|جَاءَ الْمُدَرِّسُ، لَكِنِ الطُّلَّابُ مَا جَاؤُوا}, pourquoi {ar|الطُّلَّابُ} est-il au nominatif ?"
+      },
+      "choices": [
+        { "fr": "Parce que {ar|لَكِنْ}, sans shadda, n'agit plus comme {ar|إِنَّ}." },
+        { "fr": "Parce que {ar|لَكِنِ} met le mot suivant au nominatif." },
+        { "fr": "Parce que {ar|الطُّلَّابُ} est le complément du verbe." }
+      ],
+      "answer": 0,
+      "explain": "Avec la shadda, {ar|لَكِنَّ} aurait mis {ar|الطُّلَّابَ} à l'accusatif. Sans shadda, elle n'a plus d'effet : {ar|الطُّلَّابُ} reste le sujet de sa phrase, au nominatif."
+    },
+    {
+      "id": "medine-t4.l02.grammar-3#3",
+      "type": "tip",
+      "title": "Même mot, deux états",
+      "blocks": [
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "لَكِنَّ", "fr": "mais (agit comme {ar|إِنَّ})" },
+              "to": { "ar": "لَكِنْ", "fr": "mais (n'agit pas)" },
+              "label": "la shadda tombe : l'action sur le nom tombe aussi"
+            }
+          ]
+        },
+        {
+          "type": "example",
+          "ar": "جَاءَ الْمُدَرِّسُ، لَكِنِ الطُّلَّابُ مَا جَاؤُوا.",
+          "fr": "L'enseignant est venu, mais les étudiants ne sont pas venus."
+        },
+        {
+          "type": "example",
+          "ar": "غَابَ عَلِيٌّ لَكِنْ حَضَرَ أَحْمَدُ.",
+          "fr": "ʿAlī a été absent, mais Aḥmad est venu."
+        },
+        {
+          "type": "example",
+          "ar": "لَكِنِ الظَّالِمُونَ الْيَوْمَ فِي ضَلَالٍ مُبِينٍ.",
+          "fr": "Mais les injustes sont aujourd'hui dans un égarement évident. (Coran 19:38)"
+        },
+        {
+          "type": "note",
+          "text": "Dans le deuxième exemple, {ar|لَكِنْ} précède une **phrase verbale** ({ar|حَضَرَ أَحْمَدُ}) : avec la shadda, ce serait impossible."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l02.grammar-3#4",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la voyelle finale de {ar|الطُّلَّابُ} après {ar|لَكِنِ} (sans shadda) ?" },
+      "choices": [
+        { "fr": "une damma : il reste au nominatif" },
+        { "fr": "une fatha : il passe à l'accusatif" },
+        { "fr": "une kasra : il passe au génitif" }
+      ],
+      "answer": 0,
+      "explain": "Sans shadda, {ar|لَكِنْ} ne change rien : le nom garde sa damma. Avec la shadda ({ar|لَكِنَّ}), il aurait eu une fatha."
+    },
+    {
+      "id": "medine-t4.l02.grammar-3#5",
+      "type": "fill_gap",
+      "sentence": "غَابَ عَلِيٌّ لَكِنْ {0} أَحْمَدُ.",
+      "fr": "ʿAlī a été absent, mais Aḥmad est venu.",
+      "gaps": [ { "answers": ["حَضَرَ"] } ],
+      "options": ["حَضَرَ", "حُضُورٌ", "حَاضِرٌ"],
+      "explain": "{ar|لَكِنْ} peut précéder une phrase verbale : le verbe {ar|حَضَرَ} (« il est venu ») est devant son sujet {ar|أَحْمَدُ}."
+    },
+    {
+      "id": "medine-t4.l02.grammar-3#6",
+      "type": "true_false",
+      "statement": {
+        "fr": "Dans {ar|لَكِنِ الطُّلَّابُ مَا جَاؤُوا}, {ar|لَكِنْ} agit comme {ar|إِنَّ} : elle met {ar|الطُّلَّابُ} à l'accusatif."
+      },
+      "answer": false,
+      "explain": "Non : sans shadda, {ar|لَكِنْ} n'agit plus comme {ar|إِنَّ}. {ar|الطُّلَّابُ} est au nominatif."
+    },
+    {
+      "id": "medine-t4.l02.grammar-3#7",
+      "type": "order",
+      "fr": "ʿAlī a été absent, mais Aḥmad est venu.",
+      "answers": [["غَابَ", "عَلِيٌّ", "لَكِنْ", "حَضَرَ", "أَحْمَدُ"]],
+      "punctuation": ".",
+      "explain": "Une phrase verbale ({ar|غَابَ عَلِيٌّ}), puis {ar|لَكِنْ}, puis une autre phrase verbale ({ar|حَضَرَ أَحْمَدُ})."
+    },
+    {
+      "id": "medine-t4.l02.grammar-3#8",
+      "type": "order",
+      "fr": "L'enseignant est venu, mais les étudiants ne sont pas venus.",
+      "answers": [["جَاءَ", "الْمُدَرِّسُ", "لَكِنِ", "الطُّلَّابُ", "مَا", "جَاؤُوا"]],
+      "punctuation": ".",
+      "explain": "Après {ar|لَكِنِ}, une phrase nominale : {ar|الطُّلَّابُ} (sujet, nominatif) {ar|مَا جَاؤُوا} (« ils ne sont pas venus »)."
+    }
+  ]
+}

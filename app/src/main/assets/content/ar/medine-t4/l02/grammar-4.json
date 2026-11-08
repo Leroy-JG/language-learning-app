@@ -1,0 +1,109 @@
+{
+  "id": "medine-t4.l02.grammar-4",
+  "type": "grammar",
+  "title": "Le {ar|ك} de {ar|ذٰلِكَ}",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t4.l02.grammar-4#1",
+      "type": "tip",
+      "title": "Le {ar|ك} qui s'accorde avec celui à qui l'on parle",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans {ar|ذٰلِكَ} (« celui-là ») et {ar|تِلْكَ} (« celle-là »), la lettre finale {ar|ك} s'adresse à **la personne à qui l'on parle**. Elle peut donc changer, comme le {ar|ك} de « ton » ({ar|كِتَابُكَ}, {ar|كِتَابُكِ}, {ar|كِتَابُكُمْ}). Le professeur dit que l'on tient compte de celui à qui l'on s'adresse."
+        },
+        {
+          "type": "table",
+          "header": ["À qui je parle", "{ar|ذٰلِكَ} (celui-là)", "{ar|تِلْكَ} (celle-là)"],
+          "rows": [
+            ["un homme", "{ar|ذٰلِكَ}", "{ar|تِلْكَ}"],
+            ["une femme", "{ar|ذٰلِكِ}", "{ar|تِلْكِ}"],
+            ["deux personnes", "{ar|ذٰلِكُمَا}", "{ar|تِلْكُمَا}"],
+            ["plusieurs hommes", "{ar|ذٰلِكُمْ}", "{ar|تِلْكُمْ}"],
+            ["plusieurs femmes", "{ar|ذٰلِكُنَّ}", "{ar|تِلْكُنَّ}"]
+          ]
+        },
+        {
+          "type": "example",
+          "ar": "لِمَنْ ذٰلِكُمُ الدَّفْتَرُ يَا إِخْوَانُ؟",
+          "fr": "À qui est ce cahier, frères ?"
+        },
+        {
+          "type": "example",
+          "ar": "أَقَرَأْتِ تِلْكِ الْمَجَلَّةَ يَا آمِنَةُ؟",
+          "fr": "As-tu lu ce magazine, Āmina ?"
+        },
+        { "type": "example", "ar": "ذٰلِكُمْ خَيْرٌ لَكُمْ.", "fr": "Cela est meilleur pour vous. (Coran 61:11)" },
+        {
+          "type": "note",
+          "text": "Le {ar|ك} ne dit pas de quoi l'on parle, mais **à qui** l'on parle : {ar|ذٰلِكُمُ الدَّفْتَرُ} s'adresse à plusieurs hommes, alors que le cahier est un seul objet masculin."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l02.grammar-4#2",
+      "type": "question",
+      "prompt": { "fr": "Quelle voyelle porte le {ar|ك} de {ar|تِلْكَ} quand on parle à **une femme** ?" },
+      "choices": [ { "fr": "une kasra : {ar|تِلْكِ}" }, { "fr": "une fatha : {ar|تِلْكَ}" }, { "fr": "une damma" } ],
+      "answer": 0,
+      "explain": "À une femme, le {ar|ك} prend une kasra, comme dans {ar|أَنْتِ} et {ar|كِتَابُكِ} : {ar|تِلْكِ}."
+    },
+    {
+      "id": "medine-t4.l02.grammar-4#3",
+      "type": "fill_gap",
+      "sentence": "لِمَنْ {0} الدَّفْتَرُ يَا إِخْوَانُ؟",
+      "fr": "À qui est ce cahier, frères ?",
+      "gaps": [ { "answers": ["ذٰلِكُمُ"] } ],
+      "options": ["ذٰلِكُمُ", "ذٰلِكِ", "ذٰلِكُنَّ"],
+      "explain": "On parle à plusieurs hommes ({ar|يَا إِخْوَانُ}) : {ar|ذٰلِكُمُ}. Devant {ar|الدَّفْتَرُ} (hamza de liaison), le {ar|م} prend une damma."
+    },
+    {
+      "id": "medine-t4.l02.grammar-4#4",
+      "type": "fill_gap",
+      "sentence": "أَقَرَأْتِ {0} الْمَجَلَّةَ يَا آمِنَةُ؟",
+      "fr": "As-tu lu ce magazine, Āmina ?",
+      "gaps": [ { "answers": ["تِلْكِ"] } ],
+      "options": ["تِلْكِ", "تِلْكُمْ", "تِلْكُنَّ"],
+      "explain": "On parle à une seule femme ({ar|يَا آمِنَةُ}, {ar|أَقَرَأْتِ}) : {ar|تِلْكِ}. {ar|تِلْكُمْ} s'adresserait à plusieurs hommes et {ar|تِلْكُنَّ} à plusieurs femmes."
+    },
+    {
+      "id": "medine-t4.l02.grammar-4#5",
+      "type": "sort",
+      "categories": [ { "fr": "deux personnes" }, { "fr": "plusieurs hommes" }, { "fr": "plusieurs femmes" } ],
+      "cards": [
+        { "ar": "ذٰلِكُمَا", "category": 0 },
+        { "ar": "تِلْكُمَا", "category": 0 },
+        { "ar": "ذٰلِكُمْ", "category": 1 },
+        { "ar": "تِلْكُمْ", "category": 1 },
+        { "ar": "ذٰلِكُنَّ", "category": 2 },
+        { "ar": "تِلْكُنَّ", "category": 2 }
+      ],
+      "instruction": "À qui s'adresse-t-on ?",
+      "explain": "Comme le {ar|ك} de « ton » : {ar|كُمَا} pour deux, {ar|كُمْ} pour plusieurs hommes, {ar|كُنَّ} pour plusieurs femmes."
+    },
+    {
+      "id": "medine-t4.l02.grammar-4#6",
+      "type": "true_false",
+      "statement": { "fr": "Le {ar|ك} de {ar|ذٰلِكَ} change selon la personne à qui l'on parle." },
+      "answer": true,
+      "explain": "Oui : {ar|ذٰلِكَ} (à un homme), {ar|ذٰلِكِ} (à une femme), {ar|ذٰلِكُمْ} (à plusieurs hommes)…"
+    },
+    {
+      "id": "medine-t4.l02.grammar-4#7",
+      "type": "order",
+      "fr": "À qui est ce cahier, frères ?",
+      "answers": [["لِمَنْ", "ذٰلِكُمُ", "الدَّفْتَرُ", "يَا", "إِخْوَانُ"]],
+      "punctuation": "؟",
+      "explain": "{ar|لِمَنْ} (« à qui ? ») ouvre la question ; {ar|ذٰلِكُمُ الدَّفْتَرُ} (« ce cahier ») est le sujet ; on appelle les frères avec {ar|يَا إِخْوَانُ}."
+    },
+    {
+      "id": "medine-t4.l02.grammar-4#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "As-tu lu ce magazine, Āmina ?",
+      "answers": ["أَقَرَأْتِ تِلْكِ الْمَجَلَّةَ يَا آمِنَةُ؟"],
+      "explain": "{ar|أَقَرَأْتِ} : la hamza d'interrogation, puis {ar|قَرَأْتِ} (« tu as lu », à une femme) ; {ar|تِلْكِ} s'accorde avec elle."
+    }
+  ]
+}

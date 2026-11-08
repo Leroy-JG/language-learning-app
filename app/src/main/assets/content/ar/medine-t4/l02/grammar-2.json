@@ -1,0 +1,157 @@
+{
+  "id": "medine-t4.l02.grammar-2",
+  "type": "grammar",
+  "title": "{ar|ذَوُو} et {ar|أُولُو}",
+  "icon": "books",
+  "screens": [
+    {
+      "id": "medine-t4.l02.grammar-2#1",
+      "type": "tip",
+      "title": "{ar|ذَوُو} : le pluriel de {ar|ذُو}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tu connais {ar|ذُو} (« possesseur de »), l'un des cinq noms. Son pluriel est {ar|ذَوُو} (« les possesseurs de »). Il se décline comme le **pluriel masculin sain** : un {ar|و} au nominatif, un {ar|ي} à l'accusatif et au génitif."
+        },
+        {
+          "type": "table",
+          "header": ["Cas", "Forme", "Exemple"],
+          "rows": [
+            [
+              "nominatif (marque : le {ar|و})",
+              "{ar|ذَوُو}",
+              "{ar|ذَوُو الْقُرْبَى أَحَقُّ بِمُسَاعَدَتِكَ.} : « Les proches parents ont plus de droit à ton aide. »"
+            ],
+            [
+              "accusatif (marque : le {ar|ي})",
+              "{ar|ذَوِي}",
+              "{ar|أَكْرِمْ ذَوِي الْعِلْمِ.} : « Honore les gens de science. »"
+            ],
+            [
+              "génitif (marque : le {ar|ي})",
+              "{ar|ذَوِي}",
+              "{ar|هٰذِهِ مَسَاكِنُ الطُّلَّابِ ذَوِي الْعَائِلَاتِ.} : « Voici les logements des étudiants qui ont une famille. »"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Comme {ar|ذُو}, {ar|ذَوُو} n'est jamais seul : il est toujours annexé au nom qui le suit. C'est pourquoi il n'a ni {ar|ن} final, ni tanwin."
+        },
+        {
+          "type": "note",
+          "text": "{ar|أُولُو} (« les possesseurs de ») a **le même sens** et se décline de la même façon : nominatif {ar|أُولُو}, accusatif et génitif {ar|أُولِي}. Il n'a pas de singulier. Exemple, dans le Coran (27:33) : {ar|نَحْنُ أُولُو قُوَّةٍ وَأُولُو بَأْسٍ شَدِيدٍ} (« nous sommes dotés d'une grande force et d'un grand courage »)."
+        }
+      ]
+    },
+    { "id": "medine-t4.l02.grammar-2#2", "type": "present", "item": "w:dhawu" },
+    { "id": "medine-t4.l02.grammar-2#3", "type": "present", "item": "w:ulu" },
+    {
+      "id": "medine-t4.l02.grammar-2#4",
+      "type": "fill_gap",
+      "sentence": "{0} الْقُرْبَى أَحَقُّ بِمُسَاعَدَتِكَ.",
+      "fr": "Les proches parents ont plus de droit à ton aide.",
+      "gaps": [ { "answers": ["ذَوُو"] } ],
+      "options": ["ذَوُو", "ذَوِي", "ذُو"],
+      "explain": "{ar|ذَوُو الْقُرْبَى} est le sujet de la phrase : il est au nominatif, avec le {ar|و}."
+    },
+    {
+      "id": "medine-t4.l02.grammar-2#5",
+      "type": "fill_gap",
+      "sentence": "أَكْرِمْ {0} الْعِلْمِ.",
+      "fr": "Honore les gens de science.",
+      "gaps": [ { "answers": ["ذَوِي"] } ],
+      "options": ["ذَوُو", "ذَوِي", "ذُو"],
+      "explain": "{ar|ذَوِي الْعِلْمِ} est le complément de {ar|أَكْرِمْ} : il est à l'accusatif, avec le {ar|ي}."
+    },
+    {
+      "id": "medine-t4.l02.grammar-2#6",
+      "type": "tip",
+      "title": "Des mots qui se déclinent comme le pluriel masculin sain",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quelques noms ont les terminaisons du pluriel masculin sain ({ar|◌ُونَ} au nominatif, {ar|◌ِينَ} à l'accusatif et au génitif) **sans être le pluriel de mâles**. Le professeur les appelle {ar|الْمُلْحَقُ بِجَمْعِ الْمُذَكَّرِ السَّالِمِ} (« ce qui est rattaché au pluriel masculin sain »)."
+        },
+        {
+          "type": "table",
+          "header": ["Mot", "Sa forme rattachée au pluriel sain", "Sens"],
+          "rows": [
+            ["{ar|أَرْضٌ}", "{ar|أَرَضُونَ}", "des terres"],
+            ["{ar|سَنَةٌ}", "{ar|سِنُونَ}", "des années"],
+            ["{ar|أَهْلٌ}", "{ar|أَهْلُونَ}", "des proches, des gens"],
+            ["{ar|ذُو}", "{ar|ذَوُو}", "les possesseurs de"],
+            ["(sans singulier)", "{ar|أُولُو}", "les possesseurs de"],
+            ["les nombres de 20 à 99", "{ar|عِشْرُونَ}, {ar|ثَلَاثُونَ}…", "vingt, trente…"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Ce ne sont pas des pluriels d'hommes : {ar|سَنَةٌ} est féminin, {ar|أَرْضٌ} est une chose. Mais ils se déclinent comme eux : {ar|سِنُونَ} au nominatif, {ar|سِنِينَ} à l'accusatif et au génitif."
+        },
+        {
+          "type": "resume",
+          "ar": "بَعْضُ الْأَسْمَاءِ يُعْرَبُ إِعْرَابَ جَمْعِ الْمُذَكَّرِ السَّالِمِ وَلَيْسَتْ جَمْعًا لِلذُّكُورِ.",
+          "fr": "Certains noms se déclinent comme le pluriel masculin sain sans être le pluriel de mâles."
+        }
+      ]
+    },
+    { "id": "medine-t4.l02.grammar-2#7", "type": "present", "item": "w:mulhaq-jms" },
+    {
+      "id": "medine-t4.l02.grammar-2#8",
+      "type": "sort",
+      "categories": [
+        { "fr": "un vrai pluriel masculin sain (des hommes)" },
+        { "fr": "un mot rattaché au pluriel masculin sain" }
+      ],
+      "cards": [
+        { "ar": "مُسْلِمُونَ", "category": 0 },
+        { "ar": "مُدَرِّسُونَ", "category": 0 },
+        { "ar": "سِنُونَ", "category": 1 },
+        { "ar": "أَهْلُونَ", "category": 1 },
+        { "ar": "عِشْرُونَ", "category": 1 },
+        { "ar": "ثَلَاثُونَ", "category": 1 }
+      ],
+      "instruction": "Un vrai pluriel d'hommes, ou un mot rattaché ?",
+      "explain": "{ar|مُسْلِمُونَ} (des musulmans) et {ar|مُدَرِّسُونَ} (des enseignants) sont de vrais pluriels d'hommes. {ar|سِنُونَ} (des années), {ar|أَهْلُونَ} et les nombres de 20 à 99 ne le sont pas : ils sont seulement rattachés au pluriel sain."
+    },
+    {
+      "id": "medine-t4.l02.grammar-2#9",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi dit-on que {ar|سِنُونَ} est un mot {ar|مُلْحَقٌ بِجَمْعِ الْمُذَكَّرِ السَّالِمِ} ?" },
+      "choices": [
+        { "fr": "Il se décline comme un pluriel masculin sain sans être le pluriel de personnes de sexe masculin." },
+        { "fr": "Parce que c'est le pluriel d'un nom masculin de personnes." },
+        { "fr": "Parce qu'il ne se décline jamais." }
+      ],
+      "answer": 0,
+      "explain": "{ar|سِنُونَ} est le pluriel de {ar|سَنَةٌ} (un nom féminin, qui n'est pas une personne) : il a seulement les terminaisons du pluriel masculin sain."
+    },
+    {
+      "id": "medine-t4.l02.grammar-2#10",
+      "type": "fill_gap",
+      "sentence": "هٰذِهِ مَسَاكِنُ الطُّلَّابِ {0} الْعَائِلَاتِ.",
+      "fr": "Voici les logements des étudiants qui ont une famille.",
+      "gaps": [ { "answers": ["ذَوِي"] } ],
+      "options": ["ذَوُو", "ذَوِي", "ذُو"],
+      "explain": "{ar|ذَوِي الْعَائِلَاتِ} décrit {ar|الطُّلَّابِ}, qui est au génitif (annexé à {ar|مَسَاكِنُ}) : {ar|ذَوِي} prend donc le {ar|ي}."
+    },
+    {
+      "id": "medine-t4.l02.grammar-2#11",
+      "type": "order",
+      "fr": "Nous sommes dotés d'une grande force et d'un grand courage.",
+      "answers": [["نَحْنُ", "أُولُو", "قُوَّةٍ", "وَأُولُو", "بَأْسٍ", "شَدِيدٍ"]],
+      "punctuation": ".",
+      "explain": "{ar|أُولُو} est au nominatif : c'est le prédicat de {ar|نَحْنُ} ; {ar|قُوَّةٍ} et {ar|بَأْسٍ} sont ses compléments d'annexion, au génitif."
+    },
+    {
+      "id": "medine-t4.l02.grammar-2#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Nous sommes les possesseurs d'une force.",
+      "answers": ["نَحْنُ أُولُو قُوَّةٍ.", "نَحْنُ ذَوُو قُوَّةٍ."],
+      "explain": "{ar|أُولُو} et {ar|ذَوُو} ont le même sens et se mettent tous les deux au nominatif."
+    }
+  ]
+}

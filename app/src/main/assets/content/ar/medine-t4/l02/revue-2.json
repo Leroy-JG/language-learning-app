@@ -1,0 +1,152 @@
+{
+  "id": "medine-t4.l02.revue-2",
+  "type": "review",
+  "title": "Les trois formes à une lettre",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l02.revue-2#1",
+      "type": "tip",
+      "title": "{ar|فَاعَلَ} : un alif après la 1ʳᵉ lettre",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "فَاعَلَ: الْمُضَارِعُ يُفَاعِلُ، وَالْأَمْرُ فَاعِلْ، وَالْمَصْدَرُ مُفَاعَلَةٌ أَوْ فِعَالٌ.",
+          "fr": "{ar|فَاعَلَ} : le présent est {ar|يُفَاعِلُ}, l'impératif {ar|فَاعِلْ}, et le nom d'action {ar|مُفَاعَلَةٌ} ou {ar|فِعَالٌ}."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action"],
+          "rows": [
+            ["{ar|كَاتَبَ}", "{ar|يُكَاتِبُ}", "{ar|كَاتِبْ}", "{ar|مُكَاتَبَةٌ}"],
+            ["{ar|سَافَرَ}", "{ar|يُسَافِرُ}", "{ar|سَافِرْ}", "{ar|مُسَافَرَةٌ}"],
+            ["{ar|قَاتَلَ}", "{ar|يُقَاتِلُ}", "{ar|قَاتِلْ}", "{ar|قِتَالٌ}"],
+            ["{ar|عَالَجَ}", "{ar|يُعَالِجُ}", "{ar|عَالِجْ}", "{ar|عِلَاجٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Pour chaque verbe, l'usage décide du nom d'action ({ar|مُفَاعَلَةٌ} ou {ar|فِعَالٌ}, parfois les deux) : vérifie dans un dictionnaire."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l02.revue-2#2",
+      "type": "fill_gap",
+      "sentence": "أَبِي {0} إِلَى مَكَّةَ غَدًا.",
+      "fr": "Mon père voyage à La Mecque demain.",
+      "gaps": [ { "answers": ["يُسَافِرُ"] } ],
+      "options": ["يُسَافِرُ", "سَافَرَ", "مُسَافِرٌ"],
+      "explain": "{ar|غَدًا} (« demain ») appelle le présent : {ar|يُسَافِرُ}. {ar|سَافَرَ} est un passé."
+    },
+    {
+      "id": "medine-t4.l02.revue-2#3",
+      "type": "tip",
+      "title": "{ar|فَعَّلَ} : la 2ᵉ lettre est doublée",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "فَعَّلَ: الْمُضَارِعُ يُفَعِّلُ، وَالْأَمْرُ فَعِّلْ، وَالْمَصْدَرُ تَفْعِيلٌ.",
+          "fr": "{ar|فَعَّلَ} : le présent est {ar|يُفَعِّلُ}, l'impératif {ar|فَعِّلْ}, et le nom d'action {ar|تَفْعِيلٌ}."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action"],
+          "rows": [
+            ["{ar|جَوَّدَ}", "{ar|يُجَوِّدُ}", "{ar|جَوِّدْ}", "{ar|تَجْوِيدٌ}"],
+            ["{ar|وَحَّدَ}", "{ar|يُوَحِّدُ}", "{ar|وَحِّدْ}", "{ar|تَوْحِيدٌ}"],
+            ["{ar|كَبَّرَ}", "{ar|يُكَبِّرُ}", "{ar|كَبِّرْ}", "{ar|تَكْبِيرٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Le nom d'action de {ar|فَعَّلَ} est presque toujours {ar|تَفْعِيلٌ} : {ar|تَوْحِيدٌ}, {ar|تَكْبِيرٌ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l02.revue-2#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "وَحَّدَ",
+      "answers": ["تَوْحِيدٌ", "التَّوْحِيدُ"],
+      "fr": "l'unification, l'affirmation de l'unicité d'Allah",
+      "instruction": "Voici un verbe. Écris son nom d'action.",
+      "instructionAr": "هٰذَا فِعْلٌ. اُكْتُبْ مَصْدَرَهُ.",
+      "explain": "{ar|وَحَّدَ} est sur la mesure {ar|فَعَّلَ} : son nom d'action suit le modèle {ar|تَفْعِيلٌ}, donc {ar|تَوْحِيدٌ}."
+    },
+    {
+      "id": "medine-t4.l02.revue-2#5",
+      "type": "order",
+      "fr": "Le musulman proclame l'unicité d'Allah.",
+      "answers": [["الْمُسْلِمُ", "يُوَحِّدُ", "اللَّهَ"]],
+      "punctuation": ".",
+      "explain": "Phrase nominale : {ar|الْمُسْلِمُ} (le sujet), puis le présent {ar|يُوَحِّدُ} et son complément {ar|اللَّهَ} à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l02.revue-2#6",
+      "type": "tip",
+      "title": "{ar|أَفْعَلَ} : une hamza au début",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "أَفْعَلَ: الْمُضَارِعُ يُفْعِلُ، وَالْأَمْرُ أَفْعِلْ، وَالْمَصْدَرُ إِفْعَالٌ.",
+          "fr": "{ar|أَفْعَلَ} : le présent est {ar|يُفْعِلُ}, l'impératif {ar|أَفْعِلْ}, et le nom d'action {ar|إِفْعَالٌ}."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action"],
+          "rows": [
+            ["{ar|أَرْسَلَ}", "{ar|يُرْسِلُ}", "{ar|أَرْسِلْ}", "{ar|إِرْسَالٌ}"],
+            ["{ar|أَطْعَمَ}", "{ar|يُطْعِمُ}", "{ar|أَطْعِمْ}", "{ar|إِطْعَامٌ}"],
+            ["{ar|أَحْسَنَ}", "{ar|يُحْسِنُ}", "{ar|أَحْسِنْ}", "{ar|إِحْسَانٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Au présent, la hamza de {ar|أَفْعَلَ} **tombe** : {ar|أَرْسَلَ} donne {ar|يُرْسِلُ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l02.revue-2#7",
+      "type": "question",
+      "prompt": { "fr": "Au présent d'un verbe en {ar|أَفْعَلَ}, que devient la hamza du début ?" },
+      "choices": [
+        { "fr": "Elle tombe : il ne reste que le {ar|يُ} du présent." },
+        { "fr": "Elle reste devant le {ar|يُ}." },
+        { "fr": "Elle se change en {ar|ي}." }
+      ],
+      "answer": 0,
+      "explain": "{ar|أَرْسَلَ} donne {ar|يُرْسِلُ} : la hamza disparaît, remplacée par la lettre du présent."
+    },
+    {
+      "id": "medine-t4.l02.revue-2#8",
+      "type": "fill_gap",
+      "sentence": "{0} الرِّسَالَةَ إِلَى أَخِيكَ.",
+      "fr": "Envoie la lettre à ton frère !",
+      "gaps": [ { "answers": ["أَرْسِلِ"] } ],
+      "options": ["أَرْسِلِ", "يُرْسِلُ", "إِرْسَالٌ"],
+      "explain": "C'est un ordre : l'impératif {ar|أَرْسِلْ}. Devant {ar|الرِّسَالَةَ} (hamza de liaison), le sukūn final devient une kasra : {ar|أَرْسِلِ}."
+    },
+    {
+      "id": "medine-t4.l02.revue-2#9",
+      "type": "true_false",
+      "statement": {
+        "fr": "Au présent des trois formes ({ar|يُفَاعِلُ}, {ar|يُفَعِّلُ}, {ar|يُفْعِلُ}), la lettre avant la dernière porte une kasra."
+      },
+      "answer": true,
+      "explain": "Oui : {ar|يُكَاتِبُ}, {ar|يُوَحِّدُ}, {ar|يُرْسِلُ}… la lettre avant la dernière a toujours une kasra."
+    },
+    {
+      "id": "medine-t4.l02.revue-2#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le directeur appelle le surveillant.",
+      "answers": ["يُنَادِي الْمُدِيرُ الْمُرَاقِبَ.", "الْمُدِيرُ يُنَادِي الْمُرَاقِبَ."],
+      "explain": "{ar|يُنَادِي} est le présent de {ar|نَادَى} (« appeler ») ; {ar|الْمُرَاقِبَ} est son complément, à l'accusatif."
+    }
+  ]
+}

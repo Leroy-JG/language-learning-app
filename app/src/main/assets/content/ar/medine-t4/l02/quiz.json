@@ -1,0 +1,143 @@
+{
+  "id": "medine-t4.l02.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l02.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la mesure de {ar|أَرْسَلَ} ?" },
+      "choices": [ { "ar": "أَفْعَلَ" }, { "ar": "فَاعَلَ" }, { "ar": "فَعَّلَ" } ],
+      "answer": 0,
+      "explain": "{ar|أَرْسَلَ} commence par une hamza ajoutée : {ar|أَفْعَلَ}. {ar|فَاعَلَ} aurait un alif après la 1ʳᵉ lettre."
+    },
+    {
+      "id": "medine-t4.l02.quiz#2",
+      "type": "fill_gap",
+      "sentence": "قَدْ {0} عَلِيٌّ مِنَ السَّفَرِ غَدًا.",
+      "fr": "Il se peut que ʿAlī revienne de voyage demain.",
+      "gaps": [ { "answers": ["يَرْجِعُ"] } ],
+      "options": ["يَرْجِعُ", "اِرْجِعْ", "رَاجِعٌ"],
+      "explain": "{ar|قَدْ} + le présent : {ar|قَدْ يَرْجِعُ}. L'impératif {ar|اِرْجِعْ} et le participe {ar|رَاجِعٌ} ne conviennent pas."
+    },
+    {
+      "id": "medine-t4.l02.quiz#3",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces mots est un participe **passif** ?" },
+      "choices": [ { "ar": "مُخَاطَبٌ" }, { "ar": "مُرَاقِبٌ" }, { "ar": "مُجَاهِدٌ" } ],
+      "answer": 0,
+      "explain": "{ar|مُخَاطَبٌ} a une fatha avant la dernière lettre : c'est « celui à qui l'on parle ». {ar|مُرَاقِبٌ} et {ar|مُجَاهِدٌ} ont une kasra : participes actifs."
+    },
+    {
+      "id": "medine-t4.l02.quiz#4",
+      "type": "true_false",
+      "statement": { "fr": "On dit {ar|ذَوُو} au nominatif, et {ar|ذَوِي} à l'accusatif et au génitif." },
+      "answer": true,
+      "explain": "Oui : {ar|ذَوُو} se décline comme le pluriel masculin sain (le {ar|و} puis le {ar|ي})."
+    },
+    {
+      "id": "medine-t4.l02.quiz#5",
+      "type": "fill_gap",
+      "sentence": "نَحْنُ {0} قُوَّةٍ.",
+      "fr": "Nous sommes les possesseurs d'une force.",
+      "gaps": [ { "answers": ["أُولُو"] } ],
+      "options": ["أُولُو", "أُولِي", "ذُو"],
+      "explain": "{ar|أُولُو} est le prédicat de {ar|نَحْنُ} : il est au nominatif. {ar|ذُو} est un singulier."
+    },
+    {
+      "id": "medine-t4.l02.quiz#6",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|غَابَ عَلِيٌّ لَكِنْ حَضَرَ أَحْمَدُ}, qu'y a-t-il après {ar|لَكِنْ} ?" },
+      "choices": [ { "fr": "une phrase verbale" }, { "fr": "un nom à l'accusatif" }, { "fr": "un verbe à l'impératif" } ],
+      "answer": 0,
+      "explain": "{ar|لَكِنْ}, sans shadda, n'agit pas comme {ar|إِنَّ} : elle peut précéder une phrase verbale ({ar|حَضَرَ أَحْمَدُ})."
+    },
+    {
+      "id": "medine-t4.l02.quiz#7",
+      "type": "fill_gap",
+      "sentence": "لِمَنْ {0} الْكِتَابُ يَا إِخْوَانُ؟",
+      "fr": "À qui est ce livre, frères ?",
+      "gaps": [ { "answers": ["ذٰلِكُمُ"] } ],
+      "options": ["ذٰلِكُمُ", "ذٰلِكِ", "ذٰلِكُنَّ"],
+      "explain": "On parle à plusieurs hommes : le {ar|ك} devient {ar|كُمْ} ({ar|ذٰلِكُمُ})."
+    },
+    {
+      "id": "medine-t4.l02.quiz#8",
+      "type": "true_false",
+      "statement": { "fr": "Un verbe au présent qui répond à un ordre est au jussif." },
+      "answer": true,
+      "explain": "Oui : {ar|اُدْرُسْ تَنْجَحْ}. Dans le Coran, {ar|يَغْفِرْ لَكُمْ} répond à {ar|تُؤْمِنُونَ} (qui a le sens d'un ordre)."
+    },
+    {
+      "id": "medine-t4.l02.quiz#9",
+      "type": "spot",
+      "instruction": "Touche le nom d'action.",
+      "instructionAr": "عَيِّنِ الْمَصْدَرَ.",
+      "words": ["سَافَرَ", "زَيْدٌ", "لِعِيَادَةِ", "أَخِيهِ."],
+      "answers": [2],
+      "fr": "Zayd a voyagé pour rendre visite à son frère.",
+      "explain": "{ar|عِيَادَةٌ} est un nom d'action sur la mesure {ar|فِعَالَةٌ}."
+    },
+    {
+      "id": "medine-t4.l02.quiz#10",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ الْفِعْلِ ضَيَّعَ؟" },
+      "choices": [ { "ar": "فَوَّتَ" }, { "ar": "رَاسَلَ" }, { "ar": "قَابَلَ" } ],
+      "answer": 0,
+      "explain": "Le professeur donne {ar|فَوَّتَ} (« il a laissé passer ») comme synonyme de {ar|ضَيَّعَ}.",
+      "hint": "Quel est le synonyme du verbe {ar|ضَيَّعَ} ?"
+    },
+    {
+      "id": "medine-t4.l02.quiz#11",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:shasha",
+      "distractors": ["w:tilfaz", "w:maktab"]
+    },
+    {
+      "id": "medine-t4.l02.quiz#12",
+      "type": "fill_gap",
+      "sentence": "يُقَاتِلُونَ فِي {0}، وَيَثْبُتُونَ فِي أَمَاكِنِهِمْ.",
+      "fr": "Ils combattent en rangs, et ils tiennent fermes à leur place.",
+      "gaps": [ { "answers": ["صُفُوفٍ"] } ],
+      "options": ["صُفُوفٍ", "بُيُوتٍ", "كُتُبٍ"],
+      "explain": "{ar|صُفُوفٌ} est le pluriel de {ar|صَفٌّ} (« un rang ») : {ar|فِي صُفُوفٍ}, au génitif après {ar|فِي}."
+    },
+    {
+      "id": "medine-t4.l02.quiz#13",
+      "type": "typing",
+      "ask": "question",
+      "question": "نَافَقَ",
+      "answers": ["نِفَاقٌ", "النِّفَاقُ"],
+      "fr": "l'hypocrisie",
+      "instruction": "Écris le nom d'action de ce verbe, de la mesure {ar|فِعَالٌ}.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ عَلَى وَزْنِ فِعَالٍ.",
+      "explain": "{ar|نَافَقَ} donne {ar|نِفَاقٌ} (la mesure {ar|فِعَالٌ})."
+    },
+    {
+      "id": "medine-t4.l02.quiz#14",
+      "type": "order",
+      "fr": "La prière commence à l'instant.",
+      "answers": [["قَدْ", "قَامَتِ", "الصَّلَاةُ"]],
+      "punctuation": ".",
+      "explain": "{ar|قَدْ} + le verbe au passé {ar|قَامَتِ}, puis son sujet {ar|الصَّلَاةُ}."
+    },
+    {
+      "id": "medine-t4.l02.quiz#15",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Il se peut que le directeur revienne aujourd'hui.",
+      "answers": ["قَدْ يَعُودُ الْمُدِيرُ الْيَوْمَ.", "قَدْ يَعُودُ الْيَوْمَ الْمُدِيرُ."],
+      "explain": "{ar|قَدْ} + le présent {ar|يَعُودُ} + le sujet {ar|الْمُدِيرُ}."
+    },
+    {
+      "id": "medine-t4.l02.quiz#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les proches parents ont plus de droit à ton aide.",
+      "answers": ["ذَوُو الْقُرْبَى أَحَقُّ بِمُسَاعَدَتِكَ."],
+      "explain": "{ar|ذَوُو الْقُرْبَى} (sujet, nominatif) est suivi de {ar|أَحَقُّ بِ} (« qui a plus de droit à ») et de {ar|مُسَاعَدَتِكَ} (« ton aide »)."
+    }
+  ]
+}

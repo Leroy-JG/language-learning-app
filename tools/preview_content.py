@@ -120,6 +120,8 @@ def render_screen(sc, screens_by_id):
                 parts.append(f'<p class="ex">🔊 {ar(b["ar"])} — {fr(b["fr"])}</p>')
             elif b["type"] == "resume":
                 parts.append(f'<p class="ex">📝 الْخُلَاصَةُ : {ar(b["ar"])} — {fr(b["fr"])}</p>')
+            elif b["type"] == "rappel":
+                parts.append(f'<p class="ex">🔁 {ar(b["ar"])} — {fr(b["fr"])}</p>')
             elif b["type"] == "table":
                 h = "".join(f"<th>{fr(c)}</th>" for c in b["header"])
                 r = "".join("<tr>" + "".join(f"<td>{fr(c)}</td>" for c in row) + "</tr>" for row in b["rows"])

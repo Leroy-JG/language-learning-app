@@ -1,0 +1,61 @@
+{
+  "id": "medine-t4.l02.vocab-2",
+  "type": "vocabulary",
+  "title": "La famille et l'université",
+  "icon": "school",
+  "screens": [
+    { "id": "medine-t4.l02.vocab-2#1", "type": "present", "item": "w:qurba" },
+    { "id": "medine-t4.l02.vocab-2#2", "type": "present", "item": "w:aila" },
+    {
+      "id": "medine-t4.l02.vocab-2#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:aila",
+      "distractors": ["w:qarya", "w:bayt"]
+    },
+    { "id": "medine-t4.l02.vocab-2#4", "type": "present", "item": "w:ahaqq" },
+    { "id": "medine-t4.l02.vocab-2#5", "type": "present", "item": "w:musaada" },
+    {
+      "id": "medine-t4.l02.vocab-2#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:qurba", "w:aila", "w:ahaqq", "w:musaada"]
+    },
+    { "id": "medine-t4.l02.vocab-2#7", "type": "present", "item": "w:iltahaqa" },
+    { "id": "medine-t4.l02.vocab-2#8", "type": "present", "item": "w:waazaba" },
+    {
+      "id": "medine-t4.l02.vocab-2#9",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ قُرْبَى؟" },
+      "choices": [ { "ar": "قَرَابَةٌ" }, { "ar": "مَسْجِدٌ" }, { "ar": "مَطْعَمٌ" } ],
+      "answer": 0,
+      "explain": "Le professeur donne {ar|قَرَابَةٌ} comme synonyme de {ar|قُرْبَى} (« la parenté »).",
+      "hint": "Quel est le synonyme de {ar|قُرْبَى} ?"
+    },
+    {
+      "id": "medine-t4.l02.vocab-2#10",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدٌ بِالْجَامِعَةِ.",
+      "fr": "Zayd s'est inscrit à l'université.",
+      "gaps": [ { "answers": ["اِلْتَحَقَ"] } ],
+      "options": ["اِلْتَحَقَ", "قَابَلَ", "هَاجَرَ"],
+      "explain": "{ar|اِلْتَحَقَ} + {ar|بِ} veut dire « rejoindre, s'inscrire à »."
+    },
+    {
+      "id": "medine-t4.l02.vocab-2#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Voici ma famille.",
+      "answers": ["هٰذِهِ عَائِلَتِي."],
+      "explain": "{ar|عَائِلَةٌ} est féminin : {ar|هٰذِهِ}. Avec « ma », le {ar|ة} devient {ar|ت} : {ar|عَائِلَتِي}."
+    },
+    {
+      "id": "medine-t4.l02.vocab-2#12",
+      "type": "order",
+      "fr": "Merci de ton aide.",
+      "answers": [["شُكْرًا", "عَلَى", "مُسَاعَدَتِكَ"]],
+      "punctuation": ".",
+      "explain": "{ar|شُكْرًا عَلَى} + le nom annexé à {ar|كَ} (« ton ») : {ar|مُسَاعَدَتِكَ} (« ton aide »)."
+    }
+  ]
+}

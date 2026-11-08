@@ -1,0 +1,62 @@
+{
+  "id": "medine-t4.l02.vocab-4",
+  "type": "vocabulary",
+  "title": "Un édifice bien serré",
+  "icon": "mountain",
+  "screens": [
+    { "id": "medine-t4.l02.vocab-4#1", "type": "present", "item": "w:bunyan" },
+    { "id": "medine-t4.l02.vocab-4#2", "type": "present", "item": "w:marsus" },
+    {
+      "id": "medine-t4.l02.vocab-4#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:marsus",
+      "distractors": ["w:hulw", "w:qabih"]
+    },
+    { "id": "medine-t4.l02.vocab-4#4", "type": "present", "item": "w:saffa" },
+    { "id": "medine-t4.l02.vocab-4#5", "type": "present", "item": "w:anjaa" },
+    { "id": "medine-t4.l02.vocab-4#6", "type": "present", "item": "w:aafaa" },
+    {
+      "id": "medine-t4.l02.vocab-4#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:bunyan", "w:marsus", "w:saffa", "w:anjaa"]
+    },
+    {
+      "id": "medine-t4.l02.vocab-4#8",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ بُنْيَانٍ؟" },
+      "choices": [ { "ar": "مَبْنًى" }, { "ar": "طَرِيقٌ" }, { "ar": "قَلَمٌ" } ],
+      "answer": 0,
+      "explain": "Le professeur donne {ar|مَبْنًى} (« un bâtiment ») comme synonyme de {ar|بُنْيَانٌ}.",
+      "hint": "Quel est le synonyme de {ar|بُنْيَانٌ} ?"
+    },
+    {
+      "id": "medine-t4.l02.vocab-4#9",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ الْفِعْلِ عَافَى؟" },
+      "choices": [ { "ar": "شَفَى" }, { "ar": "نَامَ" }, { "ar": "كَتَبَ" } ],
+      "answer": 0,
+      "explain": "Le professeur donne {ar|شَفَى} (« guérir ») et {ar|أَبْرَأَ} comme synonymes de {ar|عَافَى}.",
+      "hint": "Quel est le synonyme du verbe {ar|عَافَى} ?"
+    },
+    {
+      "id": "medine-t4.l02.vocab-4#10",
+      "type": "fill_gap",
+      "sentence": "{0} اللَّهُ الْمَرِيضَ.",
+      "fr": "Allah a guéri le malade.",
+      "gaps": [ { "answers": ["عَافَى"] } ],
+      "options": ["عَافَى", "صَفَّ", "رَاسَلَ"],
+      "explain": "« Guérir » : {ar|عَافَى}. {ar|صَفَّ} veut dire « mettre en rang »."
+    },
+    {
+      "id": "medine-t4.l02.vocab-4#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Allah l'a sauvé de la maladie.",
+      "answers": ["أَنْجَاهُ اللَّهُ مِنَ الْمَرَضِ."],
+      "explain": "{ar|أَنْجَى} + {ar|هُ} (« le ») : {ar|أَنْجَاهُ}, puis le sujet {ar|اللَّهُ} ; {ar|مِنَ الْمَرَضِ} = « de la maladie »."
+    },
+    { "id": "medine-t4.l02.vocab-4#12", "type": "build", "item": "w:bunyan", "extra": ["ص"] }
+  ]
+}

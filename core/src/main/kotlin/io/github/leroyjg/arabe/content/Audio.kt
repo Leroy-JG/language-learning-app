@@ -54,6 +54,7 @@ object Audio {
                 when (b) {
                     is ExampleBlock -> add(b.ar)
                     is ResumeBlock -> add(b.ar)
+                    is RappelBlock -> add(b.ar)
                     is CompareBlock -> b.rows.forEach { add(it.from.ar); add(it.to.ar) }
                     is BreakdownBlock -> add(b.ar)
                     is ParagraphBlock, is TableBlock, is NoteBlock, is GalleryBlock -> Unit

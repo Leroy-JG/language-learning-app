@@ -120,6 +120,20 @@ CONSIGNES = {
     "Combien de compléments d'objet le verbe a-t-il ?": "كَمْ مَفْعُولًا بِهِ يَطْلُبُ الْفِعْلُ؟",
     "Ce verbe dit-il le matin ou le soir ?": "أَيَدُلُّ هٰذَا الْفِعْلُ عَلَى الصَّبَاحِ أَمْ عَلَى الْمَسَاءِ؟",
     "Ce nom prend-il une lettre ou une marque de base ?": "أَيُعْرَبُ هٰذَا الِاسْمُ بِالْحُرُوفِ أَمْ بِالْعَلَامَاتِ الْأَصْلِيَّةِ؟",
+    # ---- tome 4, chapitre 2 (palier 5) : seuls les termes enseignés au tome 3 ou dans le chapitre, avant l'exercice
+    "Dépouillé ou augmenté ?": "أَمُجَرَّدٌ أَمْ مَزِيدٌ فِيهِ؟",
+    "Participe actif ou participe passif ?": "أَفَاعِلٌ أَمْ مَفْعُولٌ؟",
+    "La demande ou la réponse ?": "أَطَلَبٌ هٰذَا أَمْ جَوَابٌ؟",
+    "Quelle mesure ?": "مَا الْوَزْنُ؟",
+    "Touche le verbe de la mesure {ar|فَاعَلَ}.": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ فَاعَلَ.",
+    "Touche les verbes de la mesure {ar|فَاعَلَ}.": "عَيِّنِ الْأَفْعَالَ الَّتِي عَلَى وَزْنِ فَاعَلَ.",
+    "Touche le verbe de la réponse à la demande.": "عَيِّنِ الْفِعْلَ فِي جَوَابِ الطَّلَبِ.",
+    "Écris l'impératif de ce verbe.": "اُكْتُبْ فِعْلَ الْأَمْرِ مِنْ هٰذَا الْفِعْلِ.",
+    "Écris le participe passif de ce verbe.": f"اُكْتُبِ {PARTICIPE_PASSIF} مِنْ هٰذَا الْفِعْلِ.",
+    "Écris le nom d'action de ce verbe.": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ.",
+    "Voici un verbe. Écris son nom d'action.": "هٰذَا فِعْلٌ. اُكْتُبْ مَصْدَرَهُ.",
+    "Écris le nom d'action de ce verbe, sur la mesure {ar|فِعَالَةٌ}.": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ عَلَى وَزْنِ فِعَالَةٍ.",
+    "Écris le nom d'action de ce verbe, de la mesure {ar|فِعَالٌ}.": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ عَلَى وَزْنِ فِعَالٍ.",
 }
 
 # Une consigne dont le terme arabe n'est enseigné qu'à partir d'un chapitre n'est écrite qu'à partir de celui-ci.

@@ -1,0 +1,123 @@
+{
+  "id": "medine-t4.l02.grammar-1",
+  "type": "grammar",
+  "title": "La particule {ar|قَدْ}",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l02.grammar-1#1",
+      "type": "tip",
+      "title": "{ar|قَدْ} devant un verbe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "{ar|قَدْ} est une particule invariable (elle se termine par un sukūn) qui se place **devant un verbe**, au passé ou au présent. Le professeur lui donne quatre sens :"
+        },
+        {
+          "type": "table",
+          "header": ["Devant le verbe…", "Sens", "Exemple"],
+          "rows": [
+            [
+              "au passé",
+              "{ar|التَّحْقِيقُ} : la confirmation (« certes »)",
+              "{ar|قَدْ أَفْلَحَ الْمُؤْمِنُونَ} : « Certes, les croyants ont réussi » (Coran 23:1)"
+            ],
+            [
+              "au passé",
+              "{ar|التَّقْرِيبُ} : le rapprochement (le fait est tout proche de maintenant)",
+              "{ar|قَدْ قَامَتِ الصَّلَاةُ} : « La prière commence à l'instant »"
+            ],
+            [
+              "au présent",
+              "{ar|التَّقْلِيلُ} : l'idée de « peu » (ce qui arrive rarement)",
+              "{ar|قَدْ يَصْدُقُ الْكَذُوبُ} : « Il arrive que le menteur dise vrai »"
+            ],
+            [
+              "au présent",
+              "{ar|التَّكْثِيرُ} : l'idée de « beaucoup »",
+              "{ar|قَدْ يَعْلَمُ اللَّهُ الْمُعَوِّقِينَ مِنْكُمْ} : « Allah connaît bien ceux d'entre vous qui retiennent les autres » (Coran 33:18)"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Quelques mots des exemples : {ar|أَفْلَحَ} (« il a réussi »), {ar|يَصْدُقُ} (« il dit vrai »), {ar|الْكَذُوبُ} (« le menteur », celui qui ment beaucoup), {ar|الْمُعَوِّقِينَ} (« ceux qui retiennent les autres »)."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Dans l'usage courant, {ar|قَدْ} + un verbe au présent se traduit surtout par « il se peut que », « peut-être » : {ar|قَدْ يَعُودُ الْيَوْمَ} (« il rentrera peut-être aujourd'hui »). Le sens exact se comprend par la phrase."
+        },
+        {
+          "type": "note",
+          "tone": "culture",
+          "text": "{ar|قَدْ قَامَتِ الصَّلَاةُ} fait partie de l'iqāma, l'appel qui annonce que la prière commence."
+        },
+        {
+          "type": "resume",
+          "ar": "قَدْ حَرْفٌ مَبْنِيٌّ عَلَى السُّكُونِ يَدْخُلُ عَلَى الْفِعْلِ الْمَاضِي وَعَلَى الْفِعْلِ الْمُضَارِعِ.",
+          "fr": "{ar|قَدْ} est une particule invariable (sukūn) qui entre devant le verbe au passé et devant le verbe au présent."
+        }
+      ]
+    },
+    { "id": "medine-t4.l02.grammar-1#2", "type": "present", "item": "w:qad" },
+    { "id": "medine-t4.l02.grammar-1#3", "type": "present", "item": "w:tahqiq-2" },
+    {
+      "id": "medine-t4.l02.grammar-1#4",
+      "type": "question",
+      "prompt": { "fr": "Devant quoi {ar|قَدْ} se place-t-il ?" },
+      "choices": [
+        { "fr": "devant un verbe, au passé ou au présent" },
+        { "fr": "devant un nom seulement" },
+        { "fr": "devant un verbe à l'impératif seulement" }
+      ],
+      "answer": 0,
+      "explain": "{ar|قَدْ} est une particule qui se met devant un verbe : au passé ({ar|قَدْ قَامَتِ}) ou au présent ({ar|قَدْ يَعُودُ})."
+    },
+    { "id": "medine-t4.l02.grammar-1#5", "type": "present", "item": "w:taqrib" },
+    { "id": "medine-t4.l02.grammar-1#6", "type": "present", "item": "w:taqlil" },
+    {
+      "id": "medine-t4.l02.grammar-1#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:tahqiq-2", "w:taqrib", "w:taqlil", "w:takthir"]
+    },
+    {
+      "id": "medine-t4.l02.grammar-1#8",
+      "type": "fill_gap",
+      "sentence": "قَدْ {0} الْمُدِيرُ الْيَوْمَ.",
+      "fr": "Il se peut que le directeur revienne aujourd'hui.",
+      "gaps": [ { "answers": ["يَعُودُ"] } ],
+      "options": ["يَعُودُ", "عُدْ", "عَائِدٌ"],
+      "explain": "{ar|قَدْ} se met devant un verbe : ici le présent {ar|يَعُودُ} (« il revient »). L'impératif {ar|عُدْ} et le participe {ar|عَائِدٌ} ne conviennent pas."
+    },
+    {
+      "id": "medine-t4.l02.grammar-1#9",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|قَدْ يَعُودُ الْمُدِيرُ} ?" },
+      "choices": [
+        { "fr": "Il se peut que le directeur revienne." },
+        { "fr": "Le directeur est revenu." },
+        { "fr": "Que le directeur revienne !" }
+      ],
+      "answer": 0,
+      "explain": "{ar|قَدْ} devant le présent {ar|يَعُودُ} : « il se peut que… ». Pour dire « le directeur est revenu », on emploierait le passé ({ar|عَادَ الْمُدِيرُ})."
+    },
+    {
+      "id": "medine-t4.l02.grammar-1#10",
+      "type": "order",
+      "fr": "Il se peut que l'enseignant voyage.",
+      "answers": [["قَدْ", "يُسَافِرُ", "الْمُدَرِّسُ"]],
+      "punctuation": ".",
+      "explain": "{ar|قَدْ} + le présent {ar|يُسَافِرُ}, puis le sujet {ar|الْمُدَرِّسُ} (nominatif) : le verbe est devant son sujet, comme d'habitude."
+    },
+    {
+      "id": "medine-t4.l02.grammar-1#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Il se peut que Zayd écrive.",
+      "answers": ["قَدْ يَكْتُبُ زَيْدٌ."],
+      "explain": "{ar|قَدْ} + le présent {ar|يَكْتُبُ} + le sujet {ar|زَيْدٌ}."
+    }
+  ]
+}

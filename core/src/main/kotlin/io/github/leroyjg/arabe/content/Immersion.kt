@@ -25,15 +25,22 @@ enum class InstructionStyle {
 }
 
 /**
- * Immersion progressive en arabe (voir docs/plan-immersion-arabe-t3.md). Chaque chapitre porte un
- * palier de 0 à 4 (`immersion` dans `chapter.json`) :
- * 0 = comme avant (tout en français), 1 = consigne arabe puis français, 2 à 4 = consigne arabe,
+ * Immersion progressive en arabe (voir docs/plan-immersion-arabe-t3.md et docs/plan-immersion-arabe-t4.md).
+ * Chaque chapitre porte un palier de 0 à 7 (`immersion` dans `chapter.json`) :
+ * 0 = comme avant (tout en français), 1 = consigne arabe puis français, 2 à 7 = consigne arabe,
  * français sur un appui. Les paliers 2 à 4 se distinguent par ce que le contenu du chapitre met en
  * arabe (consignes écrites à la main, questions, résumés), pas par l'affichage des consignes par défaut.
+ *
+ * Le palier 5 (tome 4, « les règles en arabe ») ajoute les **rappels de règles** en arabe : un bloc
+ * `rappel` d'astuce s'ouvre en arabe, le français derrière le bouton « FR » ([rulesInArabic]). Les
+ * paliers 6 (les mots en arabe) et 7 (le français seulement si besoin) viennent aux étapes B et C du plan.
  */
 object Immersion {
     const val MIN = 0
-    const val MAX = 4
+    const val MAX = 7
+
+    /** Premier palier où les rappels de règles (blocs `rappel`) s'ouvrent en arabe. */
+    const val RULES_IN_ARABIC_FROM = 5
 
     fun styleFor(level: Int, setting: InstructionSetting): InstructionStyle = when (setting) {
         InstructionSetting.FRENCH -> InstructionStyle.FRENCH
@@ -43,5 +50,12 @@ object Immersion {
             level == 1 -> InstructionStyle.BOTH
             else -> InstructionStyle.ARABIC
         }
+    }
+
+    /** Les rappels de règles s'ouvrent-ils en arabe (le français sur un appui) ou en français ? */
+    fun rulesInArabic(level: Int, setting: InstructionSetting): Boolean = when (setting) {
+        InstructionSetting.FRENCH -> false
+        InstructionSetting.ARABIC -> true
+        InstructionSetting.AUTO -> level >= RULES_IN_ARABIC_FROM
     }
 }

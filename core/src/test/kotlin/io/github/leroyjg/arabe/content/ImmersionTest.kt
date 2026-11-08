@@ -18,7 +18,7 @@ class ImmersionTest {
     }
 
     @Test
-    fun `selon le chapitre, les paliers 2 à 4 montrent l'arabe avec le français en aide`() {
+    fun `selon le chapitre, les paliers 2 à 7 montrent l'arabe avec le français en aide`() {
         for (level in 2..Immersion.MAX) {
             assertEquals(InstructionStyle.ARABIC, Immersion.styleFor(level, InstructionSetting.AUTO))
         }
@@ -41,6 +41,25 @@ class ImmersionTest {
     @Test
     fun `un palier négatif est traité comme le palier 0`() {
         assertEquals(InstructionStyle.FRENCH, Immersion.styleFor(-1, InstructionSetting.AUTO))
+    }
+
+    @Test
+    fun `l'échelle va jusqu'au palier 7 et les rappels de règles s'ouvrent en arabe dès le palier 5`() {
+        assertEquals(7, Immersion.MAX)
+        for (level in Immersion.MIN until Immersion.RULES_IN_ARABIC_FROM) {
+            assertEquals(false, Immersion.rulesInArabic(level, InstructionSetting.AUTO), "palier $level")
+        }
+        for (level in Immersion.RULES_IN_ARABIC_FROM..Immersion.MAX) {
+            assertEquals(true, Immersion.rulesInArabic(level, InstructionSetting.AUTO), "palier $level")
+        }
+    }
+
+    @Test
+    fun `le réglage des consignes l'emporte aussi sur les rappels de règles`() {
+        for (level in Immersion.MIN..Immersion.MAX) {
+            assertEquals(false, Immersion.rulesInArabic(level, InstructionSetting.FRENCH), "palier $level")
+            assertEquals(true, Immersion.rulesInArabic(level, InstructionSetting.ARABIC), "palier $level")
+        }
     }
 
     @Test
@@ -88,6 +107,30 @@ class ImmersionTest {
             TestContent.course.chapter("medine-t3.l%02d".format(n))!!.activities.flatMap { it.screens }
         }.filterIsInstance<TrueFalseScreen>().filter { it.statement.ar != null }
         assertTrue(vraiFauxArabes.size >= 6, "vrai/faux arabes attendus, trouvés : ${vraiFauxArabes.size}")
+    }
+
+    @Test
+    fun `le chapitre 2 du tome 4 est au palier 5 et ses rappels s'ouvrent par un bloc bilingue`() {
+        val chapter = TestContent.course.chapter("medine-t4.l02")!!
+        assertEquals(5, chapter.file.immersion)
+        val rappels = chapter.activities.flatMap { it.screens }
+            .filterIsInstance<TipScreen>().flatMap { it.blocks }.filterIsInstance<RappelBlock>()
+        assertTrue(rappels.size >= 8, "rappels bilingues attendus, trouvés : ${rappels.size}")
+        val revues = chapter.activities.filter { it.file.type == ActivityType.REVIEW }
+        assertTrue(revues.isNotEmpty(), "des activités de rappel attendues")
+        for (revue in revues) {
+            val premier = revue.screens.first() as TipScreen
+            assertTrue(premier.blocks.any { it is RappelBlock }, "${revue.file.id} : l'astuce d'ouverture n'a pas de rappel bilingue")
+        }
+        assertTrue(rappels.all { it.ar.isNotBlank() && it.fr.isNotBlank() })
+    }
+
+    @Test
+    fun `un bloc rappel n'existe que dans les chapitres du palier 5 et plus`() {
+        val interdits = TestContent.course.chapters.filter { it.file.immersion < Immersion.RULES_IN_ARABIC_FROM }.filter { c ->
+            c.activities.flatMap { it.screens }.filterIsInstance<TipScreen>().any { t -> t.blocks.any { it is RappelBlock } }
+        }
+        assertTrue(interdits.isEmpty(), "blocs rappel dans : ${interdits.map { it.id }}")
     }
 
     @Test

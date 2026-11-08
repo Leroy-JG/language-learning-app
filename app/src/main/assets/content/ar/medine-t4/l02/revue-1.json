@@ -1,0 +1,143 @@
+{
+  "id": "medine-t4.l02.revue-1",
+  "type": "review",
+  "title": "Le verbe augmenté",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l02.revue-1#1",
+      "type": "tip",
+      "title": "Le verbe dépouillé et le verbe augmenté",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "الْفِعْلُ الْمُجَرَّدُ: هُوَ الْفِعْلُ الَّذِي حُرُوفُهُ كُلُّهَا أَصْلِيَّةٌ، لَا زِيَادَةَ فِيهَا.",
+          "fr": "Le verbe dépouillé : c'est le verbe dont toutes les lettres sont de la racine ; rien n'y est ajouté."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْفِعْلُ الْمَزِيدُ: هُوَ الْفِعْلُ الَّذِي لَيْسَتْ حُرُوفُهُ كُلُّهَا أَصْلِيَّةً بَلْ زِيدَ فِيهِ حَرْفٌ أَوْ أَكْثَرُ.",
+          "fr": "Le verbe augmenté : c'est le verbe dont les lettres ne sont pas toutes de la racine : on lui a ajouté une lettre ou plus."
+        },
+        {
+          "type": "table",
+          "header": ["Sorte de verbe", "Exemple", "Pourquoi"],
+          "rows": [
+            ["dépouillé ({ar|مُجَرَّدٌ})", "{ar|كَتَبَ}", "aucune lettre ajoutée"],
+            ["augmenté ({ar|مَزِيدٌ فِيهِ})", "{ar|كَاتَبَ}", "un alif est ajouté à la racine"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l02.revue-1#2",
+      "type": "sort",
+      "categories": [ { "ar": "مُجَرَّدٌ" }, { "ar": "مَزِيدٌ فِيهِ" } ],
+      "cards": [
+        { "ar": "كَتَبَ", "category": 0 },
+        { "ar": "ذَهَبَ", "category": 0 },
+        { "ar": "دَخَلَ", "category": 0 },
+        { "ar": "كَاتَبَ", "category": 1 },
+        { "ar": "أَكْرَمَ", "category": 1 },
+        { "ar": "قَاتَلَ", "category": 1 }
+      ],
+      "instruction": "Dépouillé ou augmenté ?",
+      "instructionAr": "أَمُجَرَّدٌ أَمْ مَزِيدٌ فِيهِ؟",
+      "explain": "{ar|كَتَبَ}, {ar|ذَهَبَ} et {ar|دَخَلَ} n'ont que les trois lettres de leur racine. {ar|كَاتَبَ} (un alif), {ar|أَكْرَمَ} (une hamza) et {ar|قَاتَلَ} (un alif) ont une lettre ajoutée."
+    },
+    {
+      "id": "medine-t4.l02.revue-1#3",
+      "type": "tip",
+      "title": "L'arbre des verbes",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "الْفِعْلُ ثُلَاثِيٌّ أَوْ رُبَاعِيٌّ، وَكُلٌّ مِنْهُمَا مُجَرَّدٌ أَوْ مَزِيدٌ.",
+          "fr": "Le verbe est de trois lettres ou de quatre, et chacun des deux est dépouillé ou augmenté."
+        },
+        {
+          "type": "table",
+          "header": ["Sorte", "Racine", "Exemple dépouillé"],
+          "rows": [
+            ["trois lettres ({ar|ثُلَاثِيٌّ})", "{ar|ك} {ar|ت} {ar|ب}", "{ar|كَتَبَ}"],
+            ["quatre lettres ({ar|رُبَاعِيٌّ})", "{ar|ت} {ar|ر} {ar|ج} {ar|م}", "{ar|تَرْجَمَ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "On compte les lettres **de la racine**, pas les lettres écrites : {ar|كَاتَبَ} s'écrit avec quatre lettres, mais sa racine n'en a que trois."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l02.revue-1#4",
+      "type": "question",
+      "prompt": { "fr": "Combien de lettres de racine a le verbe {ar|كَاتَبَ} ?" },
+      "choices": [
+        { "fr": "trois : c'est un verbe de trois lettres, augmenté" },
+        { "fr": "quatre : c'est un verbe de quatre lettres" },
+        { "fr": "cinq" }
+      ],
+      "answer": 0,
+      "explain": "{ar|ك} {ar|ت} {ar|ب} : trois lettres de racine. L'alif est ajouté : {ar|كَاتَبَ} est un verbe {ar|ثُلَاثِيٌّ} augmenté, pas un verbe {ar|رُبَاعِيٌّ}."
+    },
+    {
+      "id": "medine-t4.l02.revue-1#5",
+      "type": "tip",
+      "title": "Une, deux ou trois lettres de plus",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "الْفِعْلُ الثُّلَاثِيُّ الْمَزِيدُ فِيهِ حَرْفٌ وَاحِدٌ لَهُ ثَلَاثَةُ أَوْزَانٍ: فَاعَلَ، فَعَّلَ، أَفْعَلَ.",
+          "fr": "Le verbe de trois lettres augmenté d'une seule lettre a trois mesures : {ar|فَاعَلَ}, {ar|فَعَّلَ}, {ar|أَفْعَلَ}."
+        },
+        {
+          "type": "table",
+          "header": ["Lettres ajoutées", "Mesures"],
+          "rows": [
+            ["une lettre", "{ar|فَاعَلَ}, {ar|فَعَّلَ}, {ar|أَفْعَلَ}"],
+            ["deux lettres", "{ar|تَفَاعَلَ}, {ar|تَفَعَّلَ}, {ar|اِنْفَعَلَ}, {ar|اِفْتَعَلَ}, {ar|اِفْعَلَّ}"],
+            ["trois lettres", "{ar|اِسْتَفْعَلَ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Ce cours étudie les trois mesures à **une seule** lettre ajoutée : un alif ({ar|فَاعَلَ}), la 2ᵉ lettre doublée ({ar|فَعَّلَ}), une hamza ({ar|أَفْعَلَ})."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l02.revue-1#6",
+      "type": "fill_gap",
+      "sentence": "كَاتَبَ عَلَى وَزْنِ {0}.",
+      "fr": "« Kātaba » est sur la mesure « fāʿala ».",
+      "gaps": [ { "answers": ["فَاعَلَ"] } ],
+      "options": ["فَاعَلَ", "فَعَّلَ", "أَفْعَلَ"],
+      "explain": "{ar|كَاتَبَ} = {ar|فَ} + alif + {ar|عَ} + {ar|لَ} : un alif après la 1ʳᵉ lettre, c'est {ar|فَاعَلَ}."
+    },
+    {
+      "id": "medine-t4.l02.revue-1#7",
+      "type": "fill_gap",
+      "sentence": "أَكْرَمَ عَلَى وَزْنِ {0}.",
+      "fr": "« Akrama » est sur la mesure « afʿala ».",
+      "gaps": [ { "answers": ["أَفْعَلَ"] } ],
+      "options": ["فَاعَلَ", "فَعَّلَ", "أَفْعَلَ"],
+      "explain": "{ar|أَكْرَمَ} commence par une hamza ajoutée : c'est {ar|أَفْعَلَ}."
+    },
+    {
+      "id": "medine-t4.l02.revue-1#8",
+      "type": "true_false",
+      "statement": { "fr": "Le verbe {ar|اِسْتَغْفَرَ} reçoit trois lettres en plus de sa racine {ar|غ} {ar|ف} {ar|ر}." },
+      "answer": true,
+      "explain": "Oui : {ar|اِسْتَ} ajoute trois lettres ({ar|ا}, {ar|س}, {ar|ت}). C'est la mesure {ar|اِسْتَفْعَلَ}."
+    },
+    {
+      "id": "medine-t4.l02.revue-1#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Il a trois mesures.",
+      "answers": ["لَهُ ثَلَاثَةُ أَوْزَانٍ."],
+      "explain": "{ar|لَهُ} (« il a », en parlant du verbe) + {ar|ثَلَاثَةُ أَوْزَانٍ} : le nombre {ar|ثَلَاثَةُ} est annexé au pluriel {ar|أَوْزَانٍ}, au génitif."
+    }
+  ]
+}
