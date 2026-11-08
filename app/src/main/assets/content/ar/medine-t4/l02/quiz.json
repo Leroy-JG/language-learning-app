@@ -24,10 +24,10 @@
     {
       "id": "medine-t4.l02.quiz#3",
       "type": "question",
-      "prompt": { "fr": "Lequel de ces mots est un participe **passif** ?" },
+      "prompt": { "fr": "Lequel de ces mots veut dire « celui à qui l'on parle » ?" },
       "choices": [ { "ar": "مُخَاطَبٌ" }, { "ar": "مُرَاقِبٌ" }, { "ar": "مُجَاهِدٌ" } ],
       "answer": 0,
-      "explain": "{ar|مُخَاطَبٌ} a une fatha avant la dernière lettre : c'est « celui à qui l'on parle ». {ar|مُرَاقِبٌ} et {ar|مُجَاهِدٌ} ont une kasra : participes actifs."
+      "explain": "{ar|مُخَاطَبٌ} est le participe passif de {ar|خَاطَبَ} (fatha avant la dernière lettre) : « celui à qui l'on parle ». {ar|مُرَاقِبٌ} est « celui qui surveille » et {ar|مُجَاهِدٌ} « celui qui lutte »."
     },
     {
       "id": "medine-t4.l02.quiz#4",
@@ -40,7 +40,7 @@
       "id": "medine-t4.l02.quiz#5",
       "type": "fill_gap",
       "sentence": "نَحْنُ {0} قُوَّةٍ.",
-      "fr": "Nous sommes les possesseurs d'une force.",
+      "fr": "Nous sommes dotés d'une force.",
       "gaps": [ { "answers": ["أُولُو"] } ],
       "options": ["أُولُو", "أُولِي", "ذُو"],
       "explain": "{ar|أُولُو} est le prédicat de {ar|نَحْنُ} : il est au nominatif. {ar|ذُو} est un singulier."
@@ -65,7 +65,9 @@
     {
       "id": "medine-t4.l02.quiz#8",
       "type": "true_false",
-      "statement": { "fr": "Un verbe au présent qui répond à un ordre est au jussif." },
+      "statement": {
+        "fr": "Un verbe au présent qui suit directement un ordre, sans mot de liaison, et en dit le résultat, est au jussif."
+      },
       "answer": true,
       "explain": "Oui : {ar|اُدْرُسْ تَنْجَحْ}. Dans le Coran, {ar|يَغْفِرْ لَكُمْ} répond à {ar|تُؤْمِنُونَ} (qui a le sens d'un ordre)."
     },
@@ -128,7 +130,12 @@
       "type": "typing",
       "ask": "fr",
       "fr": "Il se peut que le directeur revienne aujourd'hui.",
-      "answers": ["قَدْ يَعُودُ الْمُدِيرُ الْيَوْمَ.", "قَدْ يَعُودُ الْيَوْمَ الْمُدِيرُ."],
+      "answers": [
+        "قَدْ يَعُودُ الْمُدِيرُ الْيَوْمَ.",
+        "قَدْ يَعُودُ الْيَوْمَ الْمُدِيرُ.",
+        "قَدْ يَرْجِعُ الْمُدِيرُ الْيَوْمَ.",
+        "قَدْ يَرْجِعُ الْيَوْمَ الْمُدِيرُ."
+      ],
       "explain": "{ar|قَدْ} + le présent {ar|يَعُودُ} + le sujet {ar|الْمُدِيرُ}."
     },
     {
