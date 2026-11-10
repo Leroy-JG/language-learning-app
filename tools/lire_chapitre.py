@@ -14,6 +14,8 @@ def blk(b):
     if k=='note': return f"NOTE[{b.get('tone','info')}] {t(b['text'])}"
     if k=='compare': return 'COMPARE '+'; '.join(f"{r['from']['ar']} ({r['from']['fr']}) -> {r['to']['ar']} ({r['to']['fr']})"+(f" [{r['label']}]" if 'label' in r else '') for r in b['rows'])
     if k=='breakdown': return f"BREAK {b['ar']} = {b['fr']} :: "+' + '.join(f"{p['ar']}({p['fr']})" for p in b['parts'])
+    if k=='resume': return f"RESUME {b['ar']} = {b['fr']}"
+    if k=='rappel': return f"RAPPEL {b['ar']} = {t(b['fr'])}"
     return str(b)
 def scr(s):
     k=s['type']; i=s['id'].split('#')[1]

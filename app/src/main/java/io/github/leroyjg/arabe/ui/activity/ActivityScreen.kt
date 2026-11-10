@@ -164,13 +164,12 @@ fun ActivityScreen(activityId: String, onClose: () -> Unit) {
             val shown = if (activity.file.type.isGraded && prefs.hideHarakat) prefs.copy(hideHarakat = false) else prefs
             // Consignes par défaut en arabe selon le palier d'immersion du chapitre et le réglage.
             val settings by container.settings.state.collectAsStateWithLifecycle()
-            val instructionStyle = Immersion.styleFor(
-                ready.course.chapter(activity.chapterId)?.file?.immersion ?: 0,
-                settings.instructionSetting,
-            )
+            val immersion = ready.course.chapter(activity.chapterId)?.file?.immersion ?: 0
+            val instructionStyle = Immersion.styleFor(immersion, settings.instructionSetting)
             CompositionLocalProvider(
                 LocalReadingPrefs provides shown,
                 LocalInstructionStyle provides instructionStyle,
+                LocalRulesInArabic provides Immersion.rulesInArabic(immersion, settings.instructionSetting),
             ) {
                 Player(vm, Playback(ready.course, container.audio), onClose)
             }
@@ -231,6 +230,7 @@ fun ReviewSessionScreen(kind: String, topicId: String?, filter: String?, onClose
             val settings by container.settings.state.collectAsStateWithLifecycle()
             CompositionLocalProvider(
                 LocalInstructionStyle provides Immersion.styleFor(0, settings.instructionSetting),
+                LocalRulesInArabic provides Immersion.rulesInArabic(0, settings.instructionSetting),
             ) {
                 Player(vm, Playback(course, container.audio), onClose)
             }

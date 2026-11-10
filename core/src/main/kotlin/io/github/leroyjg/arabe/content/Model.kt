@@ -438,6 +438,16 @@ data class BreakdownBlock(val ar: String, val fr: String, val parts: List<Part>)
 @SerialName("resume")
 data class ResumeBlock(val ar: String, val fr: String) : Block
 
+/**
+ * Rappel de règle bilingue (immersion, palier 5 et plus) : un paragraphe d'astuce de **rappel** écrit en
+ * arabe (de préférence les mots du professeur), avec sa traduction française sur un appui (bouton « FR »).
+ * Quand les rappels ne s'ouvrent pas en arabe (palier plus bas, ou réglage « Français »), seule la
+ * traduction [fr] s'affiche, comme un paragraphe. Il n'emploie que des termes déjà enseignés.
+ */
+@Serializable
+@SerialName("rappel")
+data class RappelBlock(val ar: String, val fr: String) : Block
+
 /** Galerie d'éléments déjà présentés (icône, arabe, traduction), à écouter : rappel visuel. */
 @Serializable
 @SerialName("gallery")

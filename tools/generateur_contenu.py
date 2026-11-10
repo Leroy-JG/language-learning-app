@@ -74,6 +74,8 @@ def CMP(rows, title=None):
     if title: b["title"] = title
     b["rows"] = out
     return b
+def RES(ar, fr_): return {"type": "resume", "ar": ar, "fr": fr_}
+def RAPPEL(ar, fr_): return {"type": "rappel", "ar": ar, "fr": fr_}
 def BRK(ar, fr_, parts): return {"type": "breakdown", "ar": ar, "fr": fr_, "parts": [{"ar": a, "fr": f} for a, f in parts]}
 def GAL(items, title=None):
     b = {"type": "gallery"}

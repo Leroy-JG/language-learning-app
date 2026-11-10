@@ -70,6 +70,7 @@ import io.github.leroyjg.arabe.content.DialogueScreen
 import io.github.leroyjg.arabe.content.ExampleBlock
 import io.github.leroyjg.arabe.content.Exercise
 import io.github.leroyjg.arabe.content.GalleryBlock
+import io.github.leroyjg.arabe.content.RappelBlock
 import io.github.leroyjg.arabe.content.ResumeBlock
 import io.github.leroyjg.arabe.content.Item
 import io.github.leroyjg.arabe.content.MatchMode
@@ -208,6 +209,33 @@ fun TipContent(screen: TipScreen, playback: Playback) {
             is BreakdownBlock -> BreakdownView(block, playback)
             is GalleryBlock -> GalleryView(block, playback)
             is ResumeBlock -> ResumeView(block, playback)
+            is RappelBlock -> RappelView(block, playback)
+        }
+    }
+}
+
+/**
+ * Rappel de règle bilingue (palier 5 et plus) : l'arabe d'abord, le français sur un appui (« FR »). Quand les
+ * rappels ne sont pas en arabe (palier plus bas ou réglage « Français »), seul le français s'affiche.
+ */
+@Composable
+private fun RappelView(block: RappelBlock, playback: Playback) {
+    if (!LocalRulesInArabic.current) {
+        RichText(block.fr, style = MaterialTheme.typography.bodyLarge, keepHarakat = true)
+        return
+    }
+    var showFrench by remember(block.ar) { mutableStateOf(false) }
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        SpokenArabic(block.ar, onPlay = { playback.play(Sound.OfText(block.ar)) }, size = 24)
+        if (showFrench) {
+            RichText(
+                block.fr,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                keepHarakat = true,
+            )
+        } else {
+            TextButton(onClick = { showFrench = true }) { Text(stringResource(R.string.instruction_help_fr)) }
         }
     }
 }

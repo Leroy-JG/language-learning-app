@@ -1,0 +1,200 @@
+{
+  "id": "medine-t4.l02.practice-6",
+  "type": "grammar",
+  "title": "Analyser des phrases",
+  "icon": "books",
+  "screens": [
+    {
+      "id": "medine-t4.l02.practice-6#1",
+      "type": "tip",
+      "title": "Chercher les formes dans les phrases",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne neuf phrases où il faut repérer les formes de la mesure {ar|فَاعَلَ}. Voici comment les reconnaître :"
+        },
+        {
+          "type": "table",
+          "header": ["Forme", "Comment la reconnaître"],
+          "rows": [
+            ["le passé", "{ar|فَاعَلَ} : un alif après la 1ʳᵉ lettre"],
+            [
+              "le présent",
+              "{ar|يُفَاعِلُ} : un {ar|يُ} (ou {ar|تُ}, {ar|أُ}, {ar|نُ}) au début, une kasra avant la dernière lettre"
+            ],
+            ["l'impératif", "{ar|فَاعِلْ} : l'alif, la kasra, le sukūn final"],
+            ["le nom d'action", "{ar|مُفَاعَلَةٌ} ou {ar|فِعَالٌ}"],
+            ["le participe actif", "{ar|مُفَاعِلٌ} : un {ar|مُ}, une kasra avant la dernière lettre"],
+            ["le participe passif", "{ar|مُفَاعَلٌ} : un {ar|مُ}, une fatha avant la dernière lettre"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Quelques mots nouveaux dans ces phrases : {ar|بَرَامِجُ} (« des programmes »), {ar|أَخْطَأَ} (« il s'est trompé »), {ar|خَطَايَا} (« des fautes, des péchés »), {ar|بَاعَدَ} (« il a éloigné »)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l02.practice-6#2",
+      "type": "spot",
+      "instruction": "Touche le verbe de la mesure {ar|فَاعَلَ}.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ فَاعَلَ.",
+      "words": [
+        "هَاجَرَ",
+        "النَّبِيُّ",
+        "صَلَّى",
+        "اللَّهُ",
+        "عَلَيْهِ",
+        "وَسَلَّمَ",
+        "مِنْ",
+        "مَكَّةَ",
+        "إِلَى",
+        "الْمَدِينَةِ."
+      ],
+      "answers": [0],
+      "fr": "Le Prophète (que la prière et la paix d'Allah soient sur lui) a émigré de La Mecque à Médine.",
+      "explain": "{ar|هَاجَرَ} est au passé, de la mesure {ar|فَاعَلَ} (phrase 1 du livre, sans la date)."
+    },
+    {
+      "id": "medine-t4.l02.practice-6#3",
+      "type": "spot",
+      "instruction": "Touche le nom d'action.",
+      "instructionAr": "عَيِّنِ الْمَصْدَرَ.",
+      "words": ["سَافَرَ", "أَبِي", "إِلَى", "الرِّيَاضِ", "لِلْعِلَاجِ."],
+      "answers": [4],
+      "fr": "Mon père a voyagé à Riyad pour se soigner.",
+      "explain": "{ar|لِلْعِلَاجِ} = {ar|لِ} + {ar|الْعِلَاجِ}, le nom d'action de {ar|عَالَجَ}, sur la mesure {ar|فِعَالٌ}."
+    },
+    {
+      "id": "medine-t4.l02.practice-6#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|ذَهَبْتُ لِمُقَابَلَةِ الْمُدِيرِ}, que veut dire {ar|لِمُقَابَلَةِ} ?" },
+      "choices": [
+        { "fr": "« pour rencontrer » : {ar|لِ} + le nom d'action de {ar|قَابَلَ}" },
+        { "fr": "« il a rencontré » : un verbe au passé" },
+        { "fr": "« celui qui rencontre » : un participe actif" }
+      ],
+      "answer": 0,
+      "explain": "{ar|مُقَابَلَةٌ} est le nom d'action de {ar|قَابَلَ} (modèle {ar|مُفَاعَلَةٌ}) ; avec {ar|لِ}, « pour rencontrer »."
+    },
+    {
+      "id": "medine-t4.l02.practice-6#5",
+      "type": "spot",
+      "instruction": "Touche le nom d'action.",
+      "instructionAr": "عَيِّنِ الْمَصْدَرَ.",
+      "words": ["مَا", "عِنْدِي", "وَقْتٌ", "لِمُشَاهَدَةِ", "بَرَامِجِ", "التِّلْفَازِ."],
+      "answers": [3],
+      "fr": "Je n'ai pas le temps de regarder les programmes de télévision.",
+      "explain": "{ar|لِمُشَاهَدَةِ} = {ar|لِ} + {ar|مُشَاهَدَةِ}, le nom d'action de {ar|شَاهَدَ}."
+    },
+    {
+      "id": "medine-t4.l02.practice-6#6",
+      "type": "spot",
+      "instruction": "Touche l'impératif.",
+      "instructionAr": "عَيِّنْ فِعْلَ الْأَمْرِ.",
+      "words": ["نَادِ", "الْمُرَاقِبَ", "يَا", "عَلِيُّ."],
+      "answers": [0],
+      "fr": "Appelle le surveillant, ʿAlī.",
+      "explain": "{ar|نَادِ} est l'impératif de {ar|نَادَى} (verbe à finale défectueuse : le {ar|ي} est tombé)."
+    },
+    {
+      "id": "medine-t4.l02.practice-6#7",
+      "type": "sort",
+      "categories": [ { "ar": "الْمَاضِي" }, { "ar": "الْمُضَارِعُ" }, { "ar": "الْأَمْرُ" } ],
+      "cards": [
+        { "ar": "بَاعَدْتَ", "category": 0 },
+        { "ar": "قَابَلْتُ", "category": 0 },
+        { "ar": "يُرَاسِلُ", "category": 1 },
+        { "ar": "تُؤَاخِذْنَا", "category": 1 },
+        { "ar": "لَاقِ", "category": 2 },
+        { "ar": "نَادِ", "category": 2 }
+      ],
+      "instruction": "Passé, présent ou impératif ?",
+      "instructionAr": "أَمَاضٍ أَمْ مُضَارِعٌ أَمْ أَمْرٌ؟",
+      "explain": "{ar|بَاعَدْتَ} et {ar|قَابَلْتُ} sont au passé (avec {ar|تَ} et {ar|تُ}). {ar|يُرَاسِلُ} et {ar|تُؤَاخِذْنَا} commencent par une lettre du présent. {ar|لَاقِ} et {ar|نَادِ} sont des ordres : le {ar|ي} final du verbe défectueux est tombé."
+    },
+    {
+      "id": "medine-t4.l02.practice-6#8",
+      "type": "spot",
+      "instruction": "Touche le participe actif.",
+      "instructionAr": "عَيِّنِ اسْمَ الْفَاعِلِ.",
+      "words": ["أَنَا", "مُرَاسِلُ", "صَحِيفَةٍ."],
+      "answers": [1],
+      "fr": "Je suis correspondant d'un journal.",
+      "explain": "{ar|مُرَاسِلُ} est le participe actif de {ar|رَاسَلَ}, annexé à {ar|صَحِيفَةٍ}."
+    },
+    {
+      "id": "medine-t4.l02.practice-6#9",
+      "type": "spot",
+      "instruction": "Touche le verbe au présent.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الْمُضَارِعَ.",
+      "words": ["رَبَّنَا", "لَا", "تُؤَاخِذْنَا", "إِنْ", "نَسِينَا", "أَوْ", "أَخْطَأْنَا."],
+      "answers": [2],
+      "fr": "Notre Seigneur, ne nous tiens pas rigueur si nous oublions ou si nous nous trompons. (Coran 2:286)",
+      "explain": "{ar|تُؤَاخِذْنَا} est le présent (jussif après {ar|لَا}) de {ar|آخَذَ}. {ar|نَسِينَا} et {ar|أَخْطَأْنَا} sont au passé."
+    },
+    {
+      "id": "medine-t4.l02.practice-6#10",
+      "type": "question",
+      "prompt": {
+        "fr": "Dans la phrase {ar|أَكَانَتِ الْمُصَافَحَةُ فِي أَصْحَابِ النَّبِيِّ؟} (la phrase 9 du livre), que demande Qatāda à Anas ?"
+      },
+      "choices": [
+        { "fr": "si la poignée de main existait chez les compagnons du Prophète" },
+        { "fr": "s'il a rencontré le Prophète" },
+        { "fr": "si la prière était obligatoire" }
+      ],
+      "answer": 0,
+      "explain": "{ar|أَكَانَتِ الْمُصَافَحَةُ فِي أَصْحَابِ النَّبِيِّ؟} : « la poignée de main existait-elle chez les compagnons du Prophète ? ». Anas répond : {ar|نَعَمْ}. Rapporté par al-Bukhārī."
+    },
+    {
+      "id": "medine-t4.l02.practice-6#11",
+      "type": "spot",
+      "instruction": "Touche les verbes de la mesure {ar|فَاعَلَ}.",
+      "instructionAr": "عَيِّنِ الْأَفْعَالَ الَّتِي عَلَى وَزْنِ فَاعَلَ.",
+      "words": [
+        "اللَّهُمَّ",
+        "بَاعِدْ",
+        "بَيْنِي",
+        "وَبَيْنَ",
+        "خَطَايَايَ",
+        "كَمَا",
+        "بَاعَدْتَ",
+        "بَيْنَ",
+        "الْمَشْرِقِ",
+        "وَالْمَغْرِبِ."
+      ],
+      "answers": [1, 6],
+      "fr": "Ô Allah, éloigne mes péchés de moi comme Tu as éloigné l'Orient de l'Occident.",
+      "explain": "{ar|بَاعِدْ} (impératif) et {ar|بَاعَدْتَ} (passé) viennent du même verbe {ar|بَاعَدَ}, de la mesure {ar|فَاعَلَ}. C'est le début d'une invocation d'ouverture de la prière, rapportée par al-Bukhārī et Muslim."
+    },
+    {
+      "id": "medine-t4.l02.practice-6#12",
+      "type": "spot",
+      "instruction": "Touche le nom d'action.",
+      "instructionAr": "عَيِّنِ الْمَصْدَرَ.",
+      "words": [
+        "أَكَانَتِ",
+        "الْمُصَافَحَةُ",
+        "فِي",
+        "أَصْحَابِ",
+        "النَّبِيِّ",
+        "صَلَّى",
+        "اللَّهُ",
+        "عَلَيْهِ",
+        "وَسَلَّمَ؟"
+      ],
+      "answers": [1],
+      "fr": "La poignée de main existait-elle chez les compagnons du Prophète (que la prière et la paix d'Allah soient sur lui) ?",
+      "explain": "{ar|الْمُصَافَحَةُ} est le nom d'action de {ar|صَافَحَ}, sur la mesure {ar|مُفَاعَلَةٌ}."
+    },
+    {
+      "id": "medine-t4.l02.practice-6#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je n'ai pas le temps de regarder la télévision.",
+      "answers": ["مَا عِنْدِي وَقْتٌ لِمُشَاهَدَةِ التِّلْفَازِ.", "لَيْسَ عِنْدِي وَقْتٌ لِمُشَاهَدَةِ التِّلْفَازِ."],
+      "explain": "{ar|مَا عِنْدِي وَقْتٌ} (« je n'ai pas de temps »), puis {ar|لِمُشَاهَدَةِ التِّلْفَازِ} (« pour regarder la télévision »)."
+    }
+  ]
+}

@@ -32,6 +32,13 @@ import io.github.leroyjg.arabe.ui.text.RichText
 val LocalInstructionStyle = staticCompositionLocalOf { InstructionStyle.FRENCH }
 
 /**
+ * Les rappels de règles (blocs `rappel` des astuces) s'ouvrent-ils en arabe, le français sur un appui ?
+ * Vrai à partir du palier 5 du chapitre, ou si l'utilisateur a choisi « Arabe » (voir
+ * [io.github.leroyjg.arabe.content.Immersion.rulesInArabic]).
+ */
+val LocalRulesInArabic = staticCompositionLocalOf { false }
+
+/**
  * La consigne d'un exercice. Si le contenu en écrit une à la main ([explicit], en français), c'est elle
  * qui s'affiche, accompagnée de sa version arabe ([explicitAr]) quand le style le permet ; sinon on
  * prend la consigne par défaut du type d'exercice, en français ([french]) ou en arabe ([arabic]).

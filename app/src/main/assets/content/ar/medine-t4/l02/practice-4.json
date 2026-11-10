@@ -1,0 +1,103 @@
+{
+  "id": "medine-t4.l02.practice-4",
+  "type": "grammar",
+  "title": "Le nom d'action en {ar|فِعَالٌ}",
+  "icon": "books",
+  "screens": [
+    {
+      "id": "medine-t4.l02.practice-4#1",
+      "type": "tip",
+      "title": "Deux noms d'action pour {ar|فَاعَلَ}",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "لِبَابِ فَاعَلَ مَصْدَرَانِ: مُفَاعَلَةٌ وَفِعَالٌ.",
+          "fr": "Pour la mesure {ar|فَاعَلَ}, il y a deux noms d'action : {ar|مُفَاعَلَةٌ} et {ar|فِعَالٌ}."
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "Sur {ar|مُفَاعَلَةٌ}", "Sur {ar|فِعَالٌ}"],
+          "rows": [
+            ["{ar|قَاتَلَ}", "{ar|مُقَاتَلَةٌ}", "{ar|قِتَالٌ}"],
+            ["{ar|جَاهَدَ}", "{ar|مُجَاهَدَةٌ}", "{ar|جِهَادٌ}"],
+            ["{ar|عَالَجَ}", "{ar|مُعَالَجَةٌ}", "{ar|عِلَاجٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Le livre demande le nom d'action de la mesure {ar|فِعَالٌ} pour {ar|جَاهَدَ}, {ar|نَافَقَ}, {ar|عَالَجَ} et {ar|نَادَى}. Pour {ar|نَادَى}, il donne la réponse : {ar|نِدَاءٌ}, dont l'origine est {ar|نِدَايٌ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l02.practice-4#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "جَاهَدَ",
+      "answers": ["جِهَادٌ", "الْجِهَادُ"],
+      "fr": "le jihad, l'effort",
+      "instruction": "Écris le nom d'action de ce verbe, de la mesure {ar|فِعَالٌ}.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ عَلَى وَزْنِ فِعَالٍ.",
+      "explain": "{ar|جَاهَدَ} donne {ar|جِهَادٌ} : kasra, {ar|ه}, alif, {ar|د}. Le {ar|ج} et le {ar|ه} se suivent, sans l'alif de {ar|فَاعَلَ}."
+    },
+    {
+      "id": "medine-t4.l02.practice-4#3",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom d'action de {ar|نَافَقَ} sur la mesure {ar|فِعَالٌ} ?" },
+      "choices": [ { "ar": "نِفَاقٌ" }, { "ar": "مُنَافِقٌ" }, { "ar": "يُنَافِقُ" } ],
+      "answer": 0,
+      "explain": "{ar|نِفَاقٌ} (« l'hypocrisie ») est sur {ar|فِعَالٌ}. {ar|مُنَافِقٌ} est le participe actif (« un hypocrite »)."
+    },
+    {
+      "id": "medine-t4.l02.practice-4#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "عَالَجَ",
+      "answers": ["عِلَاجٌ", "الْعِلَاجُ"],
+      "fr": "un traitement",
+      "instruction": "Écris le nom d'action de ce verbe, de la mesure {ar|فِعَالٌ}.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ عَلَى وَزْنِ فِعَالٍ.",
+      "explain": "{ar|عَالَجَ} donne {ar|عِلَاجٌ} : kasra sous le {ar|ع}, puis l'alif, puis {ar|ج}."
+    },
+    {
+      "id": "medine-t4.l02.practice-4#5",
+      "type": "true_false",
+      "statement": { "fr": "Le livre dit que l'origine de {ar|نِدَاءٌ} est {ar|نِدَايٌ}." },
+      "answer": true,
+      "explain": "Oui : {ar|نِدَاءٌ} (le nom d'action de {ar|نَادَى}) a pour forme d'origine {ar|نِدَايٌ} ; le {ar|ي} final, après l'alif, se change en hamza (comme dans {ar|بِنَاءٌ}, qui vient de {ar|بِنَايٌ}) ; il en va de même pour un {ar|و} final."
+    },
+    {
+      "id": "medine-t4.l02.practice-4#6",
+      "type": "sort",
+      "categories": [ { "ar": "مُفَاعَلَةٌ" }, { "ar": "فِعَالٌ" } ],
+      "cards": [
+        { "ar": "جِهَادٌ", "category": 1 },
+        { "ar": "نِفَاقٌ", "category": 1 },
+        { "ar": "عِلَاجٌ", "category": 1 },
+        { "ar": "مُجَاهَدَةٌ", "category": 0 },
+        { "ar": "مُقَاتَلَةٌ", "category": 0 },
+        { "ar": "مُعَالَجَةٌ", "category": 0 }
+      ],
+      "instruction": "{ar|مُفَاعَلَةٌ} ou {ar|فِعَالٌ} ?",
+      "explain": "{ar|مُفَاعَلَةٌ} commence par {ar|مُ} et finit par {ar|ة}. {ar|فِعَالٌ} est un mot court avec un alif au milieu."
+    },
+    {
+      "id": "medine-t4.l02.practice-4#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "نَادَى",
+      "answers": ["نِدَاءٌ", "النِّدَاءُ"],
+      "fr": "un appel",
+      "instruction": "Écris le nom d'action de ce verbe, de la mesure {ar|فِعَالٌ}.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ عَلَى وَزْنِ فِعَالٍ.",
+      "explain": "{ar|نَادَى} donne {ar|نِدَاءٌ} (le livre précise : origine {ar|نِدَايٌ})."
+    },
+    {
+      "id": "medine-t4.l02.practice-4#8",
+      "type": "order",
+      "fr": "Le jihad dans la voie d'Allah.",
+      "answers": [["الْجِهَادُ", "فِي", "سَبِيلِ", "اللَّهِ"]],
+      "explain": "{ar|الْجِهَادُ} (nominatif), puis {ar|فِي سَبِيلِ اللَّهِ} (« dans la voie d'Allah »)."
+    }
+  ]
+}

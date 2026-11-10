@@ -1,0 +1,131 @@
+{
+  "id": "medine-t4.l02.revue-3",
+  "type": "review",
+  "title": "Celui qui fait, ce qui subit",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l02.revue-3#1",
+      "type": "tip",
+      "title": "Le participe actif et le participe passif",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "اِسْمُ الْفَاعِلِ: هُوَ الِاسْمُ الْمُشْتَقُّ الَّذِي يَدُلُّ عَلَى الْحَدَثِ وَفَاعِلِهِ.",
+          "fr": "Le participe actif : c'est le nom dérivé qui indique l'action et celui qui la fait."
+        },
+        {
+          "type": "rappel",
+          "ar": "اِسْمُ الْمَفْعُولِ: هُوَ الِاسْمُ الْمُشْتَقُّ الَّذِي يَدُلُّ عَلَى الْحَدَثِ وَمَنْ وَقَعَ عَلَيْهِ.",
+          "fr": "Le participe passif : c'est le nom dérivé qui indique l'action et celui qui la subit."
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "Participe actif", "Participe passif"],
+          "rows": [
+            ["{ar|كَتَبَ} (écrire)", "{ar|كَاتِبٌ} (celui qui écrit)", "{ar|مَكْتُوبٌ} (ce qui est écrit)"],
+            ["{ar|ضَرَبَ} (frapper)", "{ar|ضَارِبٌ} (celui qui frappe)", "{ar|مَضْرُوبٌ} (celui qui est frappé)"],
+            ["{ar|قَتَلَ} (tuer)", "{ar|قَاتِلٌ} (celui qui tue)", "{ar|مَقْتُولٌ} (celui qui est tué)"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Pour un verbe de trois lettres sans lettre ajoutée, la mesure est {ar|فَاعِلٌ} (actif) et {ar|مَفْعُولٌ} (passif)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l02.revue-3#2",
+      "type": "sort",
+      "categories": [ { "ar": "فَاعِلٌ" }, { "ar": "مَفْعُولٌ" } ],
+      "cards": [
+        { "ar": "كَاتِبٌ", "category": 0 },
+        { "ar": "ضَارِبٌ", "category": 0 },
+        { "ar": "قَاتِلٌ", "category": 0 },
+        { "ar": "مَكْتُوبٌ", "category": 1 },
+        { "ar": "مَضْرُوبٌ", "category": 1 },
+        { "ar": "مَقْتُولٌ", "category": 1 }
+      ],
+      "instruction": "Participe actif ou participe passif ?",
+      "instructionAr": "أَفَاعِلٌ أَمْ مَفْعُولٌ؟",
+      "explain": "Le participe actif a la mesure {ar|فَاعِلٌ} (un alif après la 1ʳᵉ lettre) ; le participe passif a la mesure {ar|مَفْعُولٌ} (un mīm au début et un {ar|و} avant la dernière lettre)."
+    },
+    {
+      "id": "medine-t4.l02.revue-3#3",
+      "type": "tip",
+      "title": "Quand le verbe a plus de trois lettres",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "اِسْمُ الْفَاعِلِ مِنْ غَيْرِ الْفِعْلِ الثُّلَاثِيِّ عَلَى صُورَةِ مُضَارِعِ الْفِعْلِ.",
+          "fr": "Le participe actif d'un verbe qui n'est pas de trois lettres a la forme du présent du verbe."
+        },
+        {
+          "type": "rappel",
+          "ar": "يَصِيرُ حَرْفُ الْمُضَارَعَةِ مِيمًا مَضْمُومَةً، وَمَا قَبْلَ الْآخِرِ مَكْسُورٌ فِي اسْمِ الْفَاعِلِ وَمَفْتُوحٌ فِي اسْمِ الْمَفْعُولِ.",
+          "fr": "La lettre du présent devient un mīm à damma, et la lettre avant la dernière a une kasra au participe actif, une fatha au participe passif."
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "Présent", "Participe actif", "Participe passif"],
+          "rows": [
+            ["{ar|كَاتَبَ}", "{ar|يُكَاتِبُ}", "{ar|مُكَاتِبٌ}", "{ar|مُكَاتَبٌ}"],
+            ["{ar|أَكْرَمَ}", "{ar|يُكْرِمُ}", "{ar|مُكْرِمٌ}", "{ar|مُكْرَمٌ}"],
+            ["{ar|اِسْتَغْفَرَ}", "{ar|يَسْتَغْفِرُ}", "{ar|مُسْتَغْفِرٌ}", "{ar|مُسْتَغْفَرٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Pour un verbe sain de plus de trois lettres, les deux participes d'un même verbe ne diffèrent que par **la voyelle de l'avant-dernière lettre** : {ar|مُكْرِمٌ} (kasra, celui qui honore) et {ar|مُكْرَمٌ} (fatha, celui qui est honoré)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l02.revue-3#4",
+      "type": "question",
+      "prompt": { "fr": "Quelle voyelle porte la lettre avant la dernière dans le participe **passif** de {ar|أَكْرَمَ} ?" },
+      "choices": [ { "fr": "une fatha" }, { "fr": "une kasra" }, { "fr": "une damma" } ],
+      "answer": 0,
+      "explain": "Le participe passif est {ar|مُكْرَمٌ} : fatha sur le {ar|ر}. Le participe actif {ar|مُكْرِمٌ} a une kasra."
+    },
+    {
+      "id": "medine-t4.l02.revue-3#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "سَاعَدَ",
+      "answers": ["مُسَاعِدٌ", "الْمُسَاعِدُ"],
+      "fr": "celui qui aide",
+      "instruction": "Écris le participe actif de ce verbe.",
+      "instructionAr": "اُكْتُبِ اسْمَ الْفَاعِلِ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Présent {ar|يُسَاعِدُ} : le {ar|يُ} devient {ar|مُ} et la lettre avant la dernière garde sa kasra : {ar|مُسَاعِدٌ}."
+    },
+    {
+      "id": "medine-t4.l02.revue-3#6",
+      "type": "spot",
+      "instruction": "Touche le participe passif.",
+      "instructionAr": "عَيِّنِ اسْمَ الْمَفْعُولِ.",
+      "words": ["هٰذَا", "الطَّالِبُ", "مُكْرَمٌ", "عِنْدَ", "الْمُدِيرِ."],
+      "answers": [2],
+      "fr": "Cet étudiant est honoré chez le directeur.",
+      "explain": "{ar|مُكْرَمٌ} (fatha avant la dernière lettre) est le participe passif de {ar|أَكْرَمَ}. {ar|الطَّالِبُ} est un participe actif."
+    },
+    {
+      "id": "medine-t4.l02.revue-3#7",
+      "type": "true_false",
+      "statement": {
+        "fr": "Pour un verbe sain de plus de trois lettres, le participe actif et le participe passif ne diffèrent que par la voyelle de l'avant-dernière lettre."
+      },
+      "answer": true,
+      "explain": "Oui : {ar|مُكَاتِبٌ} (kasra) et {ar|مُكَاتَبٌ} (fatha)."
+    },
+    {
+      "id": "medine-t4.l02.revue-3#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'enseignant est honoré.",
+      "answers": ["الْمُدَرِّسُ مُكْرَمٌ."],
+      "explain": "« Honoré » est le participe passif : {ar|مُكْرَمٌ}. Le participe actif {ar|مُكْرِمٌ} voudrait dire « qui honore »."
+    }
+  ]
+}

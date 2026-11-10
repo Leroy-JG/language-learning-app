@@ -340,6 +340,15 @@ class Validator(
                         ar("$bw.ar", b.ar)
                         fr("$bw.fr", b.fr, vocalized = false)
                     }
+                    is RappelBlock -> {
+                        if ('{' in b.ar || '}' in b.ar) err(bw, "rappel arabe : arabe seul, sans balise")
+                        ar("$bw.ar", b.ar)
+                        fr("$bw.fr", b.fr, vocalized = false)
+                        val level = course.chapter(course.activities[pos.activity].chapterId)?.file?.immersion ?: 0
+                        if (level < Immersion.RULES_IN_ARABIC_FROM) {
+                            err(bw, "bloc rappel réservé aux chapitres du palier ${Immersion.RULES_IN_ARABIC_FROM} et plus (ici : $level)")
+                        }
+                    }
                     is TableBlock -> {
                         if (b.header.isEmpty() || b.rows.isEmpty()) err(bw, "tableau vide")
                         b.header.forEach { fr("$bw.header", it, vocalized = false) }

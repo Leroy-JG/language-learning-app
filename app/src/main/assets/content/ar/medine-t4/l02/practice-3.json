@@ -1,0 +1,140 @@
+{
+  "id": "medine-t4.l02.practice-3",
+  "type": "grammar",
+  "title": "Présent, impératif, nom d'action",
+  "icon": "books",
+  "screens": [
+    {
+      "id": "medine-t4.l02.practice-3#1",
+      "type": "tip",
+      "title": "Les quatre formes de {ar|فَاعَلَ}, en exemple",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne deux exemples, puis demande le présent, l'impératif et le nom d'action de plusieurs verbes."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action"],
+          "rows": [
+            ["{ar|شَاهَدَ}", "{ar|يُشَاهِدُ}", "{ar|شَاهِدْ}", "{ar|مُشَاهَدَةٌ}"],
+            ["{ar|قَابَلَ}", "{ar|يُقَابِلُ}", "{ar|قَابِلْ}", "{ar|مُقَابَلَةٌ}"],
+            ["{ar|لَاقَى}", "{ar|يُلَاقِي}", "{ar|لَاقِ}", "{ar|مُلَاقَاةٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "{ar|آخَذَ} donne {ar|يُؤَاخِذُ} au présent : après une damma, la hamza à fatha s'écrit sur un {ar|و}. Son impératif est {ar|آخِذْ}, et son nom d'action {ar|مُؤَاخَذَةٌ} suit la même règle (la damma du {ar|مُ}, puis la hamza à fatha sur un {ar|و})."
+        },
+        {
+          "type": "note",
+          "text": "Pour un verbe à finale défectueuse comme {ar|لَاقَى} ou {ar|بَارَى}, le présent garde le {ar|ي} ({ar|يُلَاقِي}), l'impératif le perd ({ar|لَاقِ}), et le nom d'action est {ar|مُلَاقَاةٌ} (le livre précise que sa forme d'origine est {ar|مُلَاقَيَةٌ})."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l02.practice-3#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "سَامَحَ",
+      "answers": ["يُسَامِحُ"],
+      "fr": "il pardonne",
+      "instruction": "Écris le présent de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Le {ar|يُ} au début, puis {ar|سَامِحُ} : kasra sur la lettre avant la dernière."
+    },
+    {
+      "id": "medine-t4.l02.practice-3#3",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom d'action de {ar|حَاوَلَ} ?" },
+      "choices": [ { "ar": "مُحَاوَلَةٌ" }, { "ar": "مُحَاوِلٌ" }, { "ar": "يُحَاوِلُ" } ],
+      "answer": 0,
+      "explain": "{ar|مُحَاوَلَةٌ} suit le modèle {ar|مُفَاعَلَةٌ}. {ar|مُحَاوِلٌ} est un participe actif et {ar|يُحَاوِلُ} un présent."
+    },
+    {
+      "id": "medine-t4.l02.practice-3#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "سَاعَدَ",
+      "answers": ["سَاعِدْ"],
+      "fr": "aide !",
+      "instruction": "Écris l'impératif de ce verbe.",
+      "instructionAr": "اُكْتُبْ فِعْلَ الْأَمْرِ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "L'impératif de {ar|فَاعَلَ} est {ar|فَاعِلْ} : {ar|سَاعِدْ}, avec un sukūn final."
+    },
+    {
+      "id": "medine-t4.l02.practice-3#5",
+      "type": "fill_gap",
+      "sentence": "يَا زَيْدُ، {0} الدَّرْسَ.",
+      "fr": "Zayd, révise la leçon !",
+      "gaps": [ { "answers": ["رَاجِعِ"] } ],
+      "options": ["رَاجِعِ", "يُرَاجِعُ", "مُرَاجَعَةٌ"],
+      "explain": "C'est un ordre : l'impératif {ar|رَاجِعْ}. Devant {ar|الدَّرْسَ} (hamza de liaison), le sukūn devient une kasra : {ar|رَاجِعِ}."
+    },
+    {
+      "id": "medine-t4.l02.practice-3#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "رَاسَلَ",
+      "answers": ["مُرَاسَلَةٌ", "الْمُرَاسَلَةُ"],
+      "fr": "une correspondance",
+      "instruction": "Écris le nom d'action de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Le nom d'action suit le modèle {ar|مُفَاعَلَةٌ} : {ar|مُرَاسَلَةٌ}."
+    },
+    {
+      "id": "medine-t4.l02.practice-3#7",
+      "type": "true_false",
+      "statement": { "fr": "L'impératif de {ar|لَاقَى} est {ar|لَاقِ} : le {ar|ي} final tombe." },
+      "answer": true,
+      "explain": "Oui : le verbe a une finale défectueuse, et l'impératif perd sa dernière lettre : {ar|لَاقِ}."
+    },
+    {
+      "id": "medine-t4.l02.practice-3#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "آخَذَ",
+      "answers": ["يُؤَاخِذُ"],
+      "fr": "il tient rigueur",
+      "instruction": "Écris le présent de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|آخَذَ} = {ar|أَاخَذَ} : au présent, la hamza s'écrit sur un {ar|و} après la damma : {ar|يُؤَاخِذُ}."
+    },
+    {
+      "id": "medine-t4.l02.practice-3#9",
+      "type": "sort",
+      "categories": [ { "ar": "الْمَاضِي" }, { "ar": "الْمُضَارِعُ" }, { "ar": "الْأَمْرُ" } ],
+      "cards": [
+        { "ar": "لَاقَى", "category": 0 },
+        { "ar": "يُلَاقِي", "category": 1 },
+        { "ar": "لَاقِ", "category": 2 },
+        { "ar": "بَارَى", "category": 0 },
+        { "ar": "يُبَارِي", "category": 1 },
+        { "ar": "بَارِ", "category": 2 }
+      ],
+      "instruction": "Passé, présent ou impératif ?",
+      "instructionAr": "أَمَاضٍ أَمْ مُضَارِعٌ أَمْ أَمْرٌ؟",
+      "explain": "Le passé : {ar|لَاقَى}, {ar|بَارَى}. Le présent commence par {ar|يُ}. L'impératif perd la finale défectueuse : {ar|لَاقِ}, {ar|بَارِ}."
+    },
+    {
+      "id": "medine-t4.l02.practice-3#10",
+      "type": "typing",
+      "ask": "question",
+      "question": "بَارَى",
+      "answers": ["بَارِ"],
+      "fr": "rivalise !",
+      "instruction": "Écris l'impératif de ce verbe.",
+      "instructionAr": "اُكْتُبْ فِعْلَ الْأَمْرِ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Verbe à finale défectueuse : le présent est {ar|يُبَارِي}, l'impératif perd le {ar|ي} : {ar|بَارِ}."
+    },
+    {
+      "id": "medine-t4.l02.practice-3#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ne m'en veux pas, professeur.",
+      "answers": ["لَا تُؤَاخِذْنِي يَا أُسْتَاذُ.", "يَا أُسْتَاذُ لَا تُؤَاخِذْنِي."],
+      "explain": "{ar|لَا تُؤَاخِذْ} (interdiction : sukūn) + {ar|نِي} (« moi »), puis {ar|يَا أُسْتَاذُ}."
+    }
+  ]
+}

@@ -126,6 +126,12 @@ class ValidatorTest {
             "\"titleAr\": \"الْفِعْلُ الْأَجْوَفُ\"", "\"titleAr\": \"الفعل الاجوف\"", "non vocalisé"),
         Mutation("titre arabe de partie avec une balise", "medine-t3/l05/chapter.json",
             "\"titleAr\": \"الْفِعْلُ الْأَجْوَفُ\"", "\"titleAr\": \"{ar|الْفِعْلُ الْأَجْوَفُ}\"", "sans balise"),
+        Mutation("bloc rappel dans un chapitre de palier inférieur à 5", "medine-t4/l02/chapter.json",
+            "\"immersion\": 5", "\"immersion\": 4", "réservé aux chapitres du palier"),
+        Mutation("rappel arabe avec une balise", "medine-t4/l02/revue-1.json",
+            "\"ar\": \"الْفِعْلُ الْمُجَرَّدُ: هُوَ", "\"ar\": \"{ar|الْفِعْلُ} الْمُجَرَّدُ: هُوَ", "arabe seul"),
+        Mutation("rappel arabe non vocalisé", "medine-t4/l02/revue-1.json",
+            "\"ar\": \"الْفِعْلُ الْمُجَرَّدُ: هُوَ", "\"ar\": \"الفعل الْمُجَرَّدُ: هُوَ", "non vocalisé"),
         Mutation("consigne arabe avec une balise", "medine-t3/l06/grammar-1.json",
             "\"instructionAr\": \"عَيِّنْ أَسْمَاءَ الْمَكَانِ.\"", "\"instructionAr\": \"{ar|عَيِّنْ أَسْمَاءَ الْمَكَانِ.}\"", "sans balise"),
     )

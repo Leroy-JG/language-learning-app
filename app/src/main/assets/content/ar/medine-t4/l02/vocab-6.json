@@ -1,0 +1,51 @@
+{
+  "id": "medine-t4.l02.vocab-6",
+  "type": "vocabulary",
+  "title": "Des verbes pour les exercices",
+  "icon": "pen",
+  "screens": [
+    { "id": "medine-t4.l02.vocab-6#1", "type": "present", "item": "w:haawala" },
+    { "id": "medine-t4.l02.vocab-6#2", "type": "present", "item": "w:naafaqa" },
+    {
+      "id": "medine-t4.l02.vocab-6#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:haawala",
+      "distractors": ["w:safara", "w:kaataba"]
+    },
+    { "id": "medine-t4.l02.vocab-6#4", "type": "present", "item": "w:raaqaba" },
+    { "id": "medine-t4.l02.vocab-6#5", "type": "present", "item": "w:khaataba" },
+    {
+      "id": "medine-t4.l02.vocab-6#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:haawala", "w:naafaqa", "w:raaqaba", "w:khaataba"]
+    },
+    {
+      "id": "medine-t4.l02.vocab-6#7",
+      "type": "fill_gap",
+      "sentence": "{0} الْمُدِيرُ الطُّلَّابَ.",
+      "fr": "Le directeur s'est adressé aux étudiants.",
+      "gaps": [ { "answers": ["خَاطَبَ"] } ],
+      "options": ["خَاطَبَ", "رَاقَبَ", "نَافَقَ"],
+      "explain": "« S'adresser à » : {ar|خَاطَبَ}. {ar|رَاقَبَ} veut dire « surveiller »."
+    },
+    { "id": "medine-t4.l02.vocab-6#8", "type": "typing", "ask": "fr", "item": "w:raaqaba" },
+    {
+      "id": "medine-t4.l02.vocab-6#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai beaucoup essayé.",
+      "answers": ["حَاوَلْتُ كَثِيرًا."],
+      "explain": "{ar|حَاوَلَ} + {ar|تُ} (« j'ai ») : {ar|حَاوَلْتُ}. {ar|كَثِيرًا} (« beaucoup ») est à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l02.vocab-6#10",
+      "type": "order",
+      "fr": "Le surveillant surveille les étudiants.",
+      "answers": [["يُرَاقِبُ", "الْمُرَاقِبُ", "الطُّلَّابَ"], ["الْمُرَاقِبُ", "يُرَاقِبُ", "الطُّلَّابَ"]],
+      "punctuation": ".",
+      "explain": "Le verbe {ar|يُرَاقِبُ} puis son sujet {ar|الْمُرَاقِبُ} (nominatif) et son complément {ar|الطُّلَّابَ} (accusatif)."
+    }
+  ]
+}

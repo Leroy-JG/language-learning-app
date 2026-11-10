@@ -153,12 +153,12 @@ exercice est toujours possible : seul l'id reste figé.
 - `label` (facultatif) : libellé affiché à la place de « Chapitre N » dans le parcours et dans Réviser
   (ex. `"label": "Révision 1"` pour un chapitre de révision, dossier `r01`). Un chapitre avec `label` n'entre
   pas dans le contrôle des numéros (`number` strictement croissant) : les leçons gardent ainsi leur numéro du livre.
-- `immersion` (facultatif, 0 à 4, défaut 0) : palier d'**immersion en arabe** des consignes (tome 3 ; plan et paliers :
-  `docs/plan-immersion-arabe-t3.md`). 0 = consignes en français comme avant ; 1 = la consigne par défaut du type d'exercice
-  s'affiche en arabe puis en français juste dessous ; 2 à 4 = en arabe, le français derrière un bouton « FR ». Seules les
+- `immersion` (facultatif, 0 à 7, défaut 0) : palier d'**immersion en arabe** des consignes (tome 3 ; plan et paliers :
+  `docs/plan-immersion-arabe-t3.md` et, pour les paliers 5 à 7 du tome 4, `docs/plan-immersion-arabe-t4.md`). 0 = consignes en français comme avant ; 1 = la consigne par défaut du type d'exercice
+  s'affiche en arabe puis en français juste dessous ; 2 à 7 = en arabe, le français derrière un bouton « FR » ; **à partir du palier 5**, les blocs `rappel` des astuces s'ouvrent aussi en arabe. Seules les
   **consignes par défaut** (celles de l'app, `strings.xml`) changent : une consigne écrite à la main (`instruction`) reste telle
   quelle. L'utilisateur peut tout forcer en français ou en arabe dans Paramètres › « Consignes des exercices ». Le validateur refuse
-  une valeur hors de 0 à 4. Les chapitres 1 à 3 et les défis 1 à 3 du tome 3 sont au palier 1.
+  une valeur hors de 0 à 7. Les chapitres 1 à 3 et les défis 1 à 3 du tome 3 sont au palier 1.
 - Une partie (`sections[]`) peut avoir un `titleAr` : son titre **en arabe**, entièrement vocalisé, sans balise (immersion, palier 2 et plus). Il s'affiche au-dessus du titre français dans le parcours quand le style des consignes n'est pas « Français ». Seuls les titres sûrs en reçoivent un (les titres récurrents « Des mots nouveaux », « Le texte du livre », « Les exercices du livre » et les titres qui sont un terme de grammaire).
 - Un chapitre de révision utilise des activités de type `review` pour revoir sans créer de cartes (aucun
   `present`) et ne présente que ses éléments nouveaux.
@@ -283,6 +283,7 @@ Blocs (à combiner librement, dans l'ordre voulu ; voir `docs/pedagogie.md` pour
 | `compare` | 1 à 6 lignes « avant → après », chaque forme écoutable (indéfini → défini, singulier → pluriel…) ; `label` facultatif sous la ligne | `rows: [{ from: {ar, fr}, to: {ar, fr}, label? }]`, `title?` |
 | `breakdown` | un mot ou une phrase décomposé en 2 à 6 morceaux, chacun avec son sens ; les morceaux mis bout à bout doivent redonner exactement les lettres du tout | `ar`, `fr`, `parts: [{ ar, fr }]` |
 | `resume` | résumé arabe de fin d'astuce (immersion, palier 3 et plus) : la règle en **une phrase simple**, entièrement vocalisée, sans balise, avec sa traduction `fr` sur un appui (bouton « FR ») ; elle n'emploie que des termes déjà enseignés et ne dit rien qui ait des exceptions non signalées | `ar`, `fr` |
+| `rappel` | rappel de règle bilingue (immersion, **palier 5 et plus**, tome 4) : un paragraphe d'astuce de **rappel** (activité `review`) écrit en arabe — de préférence les mots du professeur —, entièrement vocalisé, sans balise, avec sa traduction `fr` (balisée comme un paragraphe) sur un appui (bouton « FR »). Quand les rappels ne s'ouvrent pas en arabe (palier inférieur à 5, ou réglage « Consignes des exercices » sur « Français »), seul le `fr` s'affiche, comme un paragraphe. Il n'emploie que des termes déjà enseignés ; le français traduit exactement l'arabe. Refusé dans un chapitre de palier inférieur à 5 | `ar`, `fr` |
 | `gallery` | 2 à 9 éléments **déjà présentés** (image, arabe, traduction), à toucher pour les écouter | `items`, `title?` |
 
 ```json
