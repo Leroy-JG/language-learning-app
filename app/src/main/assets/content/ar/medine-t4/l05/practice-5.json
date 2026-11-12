@@ -29,7 +29,7 @@
       "type": "typing",
       "ask": "question",
       "question": "كَسَرْتُ الْكُوبَ",
-      "answers": ["اِنْكَسَرَ الْكُوبُ."],
+      "answers": ["اِنْكَسَرَ الْكُوبُ.", "الْكُوبُ اِنْكَسَرَ."],
       "fr": "j'ai cassé le verre",
       "instruction": "Dis que le verre « subit » l'action : emploie le verbe de résultat.",
       "explain": "L'objet ({ar|الْكُوبَ}) devient le sujet ({ar|الْكُوبُ}, au nominatif) du verbe de résultat : {ar|اِنْكَسَرَ الْكُوبُ}."
@@ -38,18 +38,18 @@
       "id": "medine-t4.l05.practice-5#3",
       "type": "question",
       "prompt": { "ar": "قَطَعْتُ الْحَبْلَ." },
-      "choices": [ { "ar": "اِنْقَطَعَ الْحَبْلُ." }, { "ar": "اِنْقَطَعْتُ الْحَبْلَ." }, { "ar": "قَطَعَ الْحَبْلُ." } ],
+      "choices": [ { "ar": "اِنْقَطَعَ الْحَبْلُ." }, { "ar": "اِنْقَطَعْتُ الْحَبْلَ." }, { "ar": "قَطَعْنَا الْحَبْلَ." } ],
       "answer": 0,
       "hint": "J'ai coupé la corde.",
       "instruction": "Choisis la phrase qui dit le résultat.",
-      "explain": "Le résultat : {ar|اِنْقَطَعَ الْحَبْلُ} (« la corde s'est coupée »). {ar|قَطَعَ الْحَبْلُ} voudrait dire « la corde a coupé (quelque chose) »."
+      "explain": "Le résultat : {ar|اِنْقَطَعَ الْحَبْلُ} (« la corde s'est coupée »). {ar|قَطَعْنَا الْحَبْلَ} dit encore l'action (« nous avons coupé la corde »), pas son résultat."
     },
     {
       "id": "medine-t4.l05.practice-5#4",
       "type": "typing",
       "ask": "question",
       "question": "قَلَبْتُ الْكِتَابَ",
-      "answers": ["اِنْقَلَبَ الْكِتَابُ."],
+      "answers": ["اِنْقَلَبَ الْكِتَابُ.", "الْكِتَابُ اِنْقَلَبَ."],
       "fr": "j'ai retourné le livre",
       "instruction": "Dis que le livre « subit » l'action : emploie le verbe de résultat.",
       "explain": "{ar|قَلَبَ} → {ar|اِنْقَلَبَ} ; l'objet {ar|الْكِتَابَ} devient le sujet {ar|الْكِتَابُ}."
@@ -61,7 +61,7 @@
       "choices": [
         { "ar": "اِنْهَزَمَ الْكُفَّارُ." },
         { "ar": "اِنْهَزَمَ الْمُسْلِمُونَ الْكُفَّارَ." },
-        { "ar": "هَزَمَ الْكُفَّارُ." }
+        { "ar": "هَزَمَ الْمُسْلِمُونَ." }
       ],
       "answer": 0,
       "hint": "Les musulmans ont vaincu les incroyants.",
@@ -100,7 +100,7 @@
       "type": "typing",
       "ask": "question",
       "question": "قَطَّعْتُ الْحَبْلَ",
-      "answers": ["تَقَطَّعَ الْحَبْلُ."],
+      "answers": ["تَقَطَّعَ الْحَبْلُ.", "الْحَبْلُ تَقَطَّعَ."],
       "fr": "j'ai coupé la corde en morceaux",
       "instruction": "Dis que la corde « subit » l'action : emploie le verbe de résultat.",
       "explain": "{ar|قَطَّعَ} (avec le doublement) → {ar|تَقَطَّعَ} ; l'objet devient le sujet : {ar|تَقَطَّعَ الْحَبْلُ}."
@@ -132,7 +132,7 @@
       "id": "medine-t4.l05.practice-5#11",
       "type": "order",
       "fr": "La corde s'est coupée en morceaux.",
-      "answers": [["تَقَطَّعَ", "الْحَبْلُ"]],
+      "answers": [["تَقَطَّعَ", "الْحَبْلُ"], ["الْحَبْلُ", "تَقَطَّعَ"]],
       "punctuation": ".",
       "explain": "Le verbe de résultat d'abord, puis le sujet au nominatif : {ar|تَقَطَّعَ الْحَبْلُ}."
     }

@@ -69,4 +69,11 @@ Ordre des parties : rappel, la mesure, vocabulaire, `لَوْلَا` (son vocabu
 
 ## Relectures
 
-(à compléter après les relectures indépendantes)
+Trois relecteurs indépendants (arabe, exercices, français et pédagogie), puis une deuxième relecture sur le diff des corrections. Aucune erreur dans les harakat, les cas, les conjugaisons de `اِنْفَعَلَ`, les versets et le hadith, ni dans les traductions et les `resume`. Corrections faites après vérification de chaque remarque :
+
+- **`هٰذَا` / `هٰذِهِ`** : l'alif suscrit manquait dans plusieurs écrans (règle du projet).
+- **Distracteurs qui se lisent comme une bonne réponse sans voyelles** : `هَزَمَ الْكُفَّارُ` (lu `هُزِمَ`, le passif), `قَطَعَ الْحَبْلُ` (lu `قُطِعَ`), `أَفَتَحَ بَابُ…` (lu `أَفُتِحَ`), `قَطَعَتِ` (lu `قُطِعَتِ`, qui traduit « a été coupé ») : remplacés (`هَزَمَ الْمُسْلِمُونَ.`, `قَطَعْنَا الْحَبْلَ.`, `أَفَتَحْتَ بَابَ الْمَطْعَمِ؟`, `اِنْفَتَحَتِ` / `اِنْصَرَفَتِ`).
+- **Réponses justes ajoutées** : `قُطِعَتِ الْكَهْرَبَاءُ.` et `الْكَهْرَبَاءُ اِنْقَطَعَتْ.` (« l'électricité a été coupée »), `اِنْطَفَأَتْ` (passé féminin de `تَنْطَفِئُ`), le sujet en tête (`الْكُوبُ اِنْكَسَرَ.`, `الْحَبْلُ تَقَطَّعَ.`), `يَوْمَ` en tête de phrase (`يَوْمَ مَاتَ جَدِّي وُلِدْتُ.`).
+- **Accord avec un pluriel de choses** : avec le verbe avant le sujet, le masculin est aussi permis (Ibn Mālik) ; la question de `ظَهَرَ` est donc posée avec le sujet avant le verbe (`النَّتَائِجُ ظَهَرَتْ`), et les explications disent « de préférence au féminin ».
+- **Notes** : diptote des noms propres en `ة` (`مَارِيَةُ`, `طَلْحَةُ`, `مُعَاوِيَةُ`) et des noms étrangers de trois lettres (sukūn au milieu : `نُوحٌ`, `لُوطٌ`, tanwin en général) ; `لَوْلَا` : le sens « sans… » seulement devant une phrase nominale (devant un verbe, c'est la `لَوْلَا` d'incitation, plus tard) ; le hā de pause (qui demande `لِمَهْ` à qui ; pas à n'importe quel mot) ; la kasra de `لَمْ أَكْتُبِ` (rencontre de deux sukūns) ; `كَهْرَبَاءُ` féminin sans « dans ce texte ».
+- **Limite connue** : la correction des saisies de l'exercice 6 (hamza de question) tolère `ا` / `أ` : la phrase recopiée sans changement est acceptée « avec remarque ». Il n'existe pas d'option de correction stricte ; la hamza est vérifiée par les questions à choix (`practice-6` #3) et le `spot`.
