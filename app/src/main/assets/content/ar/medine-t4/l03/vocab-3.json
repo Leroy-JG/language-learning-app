@@ -1,0 +1,87 @@
+{
+  "id": "medine-t4.l03.vocab-3",
+  "type": "vocabulary",
+  "title": "Recevoir, soigner, se consacrer",
+  "icon": "speech",
+  "screens": [
+    { "id": "medine-t4.l03.vocab-3#1", "type": "present", "item": "w:talaqqa" },
+    { "id": "medine-t4.l03.vocab-3#2", "type": "present", "item": "w:haana" },
+    {
+      "id": "medine-t4.l03.vocab-3#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:talaqqa",
+      "distractors": ["w:arsala", "w:asraa"]
+    },
+    { "id": "medine-t4.l03.vocab-3#4", "type": "present", "item": "w:marrada" },
+    { "id": "medine-t4.l03.vocab-3#5", "type": "present", "item": "w:marad" },
+    { "id": "medine-t4.l03.vocab-3#6", "type": "present", "item": "w:ikhtassa" },
+    {
+      "id": "medine-t4.l03.vocab-3#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:talaqqa", "w:haana", "w:marrada", "w:ikhtassa"]
+    },
+    {
+      "id": "medine-t4.l03.vocab-3#8",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ الْفِعْلِ حَانَ؟" },
+      "choices": [ { "ar": "آنَ" }, { "ar": "ذَهَبَ" }, { "ar": "جَلَسَ" } ],
+      "answer": 0,
+      "explain": "Le professeur donne {ar|آنَ} comme synonyme de {ar|حَانَ} (« le moment est venu »). {ar|ذَهَبَ} veut dire « aller » et {ar|جَلَسَ} « s'asseoir ».",
+      "hint": "Quel est le synonyme du verbe {ar|حَانَ} ?"
+    },
+    {
+      "id": "medine-t4.l03.vocab-3#9",
+      "type": "fill_gap",
+      "sentence": "{0} وَقْتُ الصَّلَاةِ.",
+      "fr": "L'heure de la prière est venue.",
+      "gaps": [ { "answers": ["حَانَ"] } ],
+      "options": ["حَانَ", "حِينٌ", "مَرِضَ"],
+      "explain": "{ar|حَانَ} (« le moment est venu ») a pour sujet {ar|وَقْتُ الصَّلَاةِ}. {ar|حِينٌ} est un nom (« un moment ») et {ar|مَرِضَ} veut dire « être malade »."
+    },
+    {
+      "id": "medine-t4.l03.vocab-3#10",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَرَّضَ",
+      "answers": ["يُمَرِّضُ"],
+      "fr": "il soigne",
+      "instruction": "Écris le présent de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Le présent de {ar|فَعَّلَ} est {ar|يُفَعِّلُ} : {ar|يُمَرِّضُ}, avec une damma sur {ar|يُ} et une kasra sur le {ar|ر}."
+    },
+    {
+      "id": "medine-t4.l03.vocab-3#11",
+      "type": "true_false",
+      "statement": { "fr": "{ar|مَرَّضَ} (avec la shadda) veut dire « être malade »." },
+      "answer": false,
+      "explain": "Non : {ar|مَرَّضَ} veut dire « soigner un malade ». « Être malade » se dit {ar|مَرِضَ}, sans shadda."
+    },
+    {
+      "id": "medine-t4.l03.vocab-3#12",
+      "type": "fill_gap",
+      "sentence": "أَنَا فِي الْمُسْتَشْفَى بِسَبَبِ {0}.",
+      "fr": "Je suis à l'hôpital à cause d'une maladie.",
+      "gaps": [ { "answers": ["مَرَضٍ"] } ],
+      "options": ["مَرَضٍ", "بَابٍ", "قَلَمٍ"],
+      "explain": "{ar|مَرَضٌ} est « une maladie » : on va à l'hôpital à cause d'une maladie. Après {ar|بِسَبَبِ}, le nom est au génitif : {ar|مَرَضٍ}."
+    },
+    {
+      "id": "medine-t4.l03.vocab-3#13",
+      "type": "order",
+      "fr": "J'ai reçu une lettre.",
+      "answers": [["تَلَقَّيْتُ", "رِسَالَةً"]],
+      "punctuation": ".",
+      "explain": "{ar|تَلَقَّيْتُ} (passé, « je ») + {ar|رِسَالَةً} (accusatif : l'objet)."
+    },
+    {
+      "id": "medine-t4.l03.vocab-3#14",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai reçu une lettre de mon père.",
+      "answers": ["تَلَقَّيْتُ رِسَالَةً مِنْ أَبِي.", "تَلَقَّيْتُ رِسَالَةً مِنْ وَالِدِي."],
+      "explain": "{ar|تَلَقَّيْتُ} + {ar|رِسَالَةً} + {ar|مِنْ أَبِي} (« de mon père »)."
+    }
+  ]
+}

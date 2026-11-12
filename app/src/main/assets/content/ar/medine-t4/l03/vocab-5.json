@@ -1,0 +1,71 @@
+{
+  "id": "medine-t4.l03.vocab-5",
+  "type": "vocabulary",
+  "title": "Se souvenir, déjeuner, souhaiter",
+  "icon": "meal",
+  "screens": [
+    { "id": "medine-t4.l03.vocab-5#1", "type": "present", "item": "w:tadhakkara" },
+    { "id": "medine-t4.l03.vocab-5#2", "type": "present", "item": "w:taghadda" },
+    {
+      "id": "medine-t4.l03.vocab-5#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:taghadda",
+      "distractors": ["w:asraa", "w:insarafa"]
+    },
+    { "id": "medine-t4.l03.vocab-5#4", "type": "present", "item": "w:taashsha" },
+    { "id": "medine-t4.l03.vocab-5#5", "type": "present", "item": "w:tamanna" },
+    { "id": "medine-t4.l03.vocab-5#6", "type": "present", "item": "w:taanna" },
+    {
+      "id": "medine-t4.l03.vocab-5#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:tadhakkara", "w:taghadda", "w:taashsha", "w:tamanna"]
+    },
+    {
+      "id": "medine-t4.l03.vocab-5#8",
+      "type": "fill_gap",
+      "sentence": "الْآنَ {0} اسْمَهُ.",
+      "fr": "Maintenant, je me suis rappelé son nom.",
+      "gaps": [ { "answers": ["تَذَكَّرْتُ"] } ],
+      "options": ["تَذَكَّرْتُ", "يَتَذَكَّرُ", "تَذَكُّرٌ"],
+      "explain": "« Je me suis rappelé » : le passé avec {ar|تُ} pour « je » : {ar|تَذَكَّرْتُ}. {ar|يَتَذَكَّرُ} est un présent et {ar|تَذَكُّرٌ} un nom d'action."
+    },
+    {
+      "id": "medine-t4.l03.vocab-5#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَعَشَّى",
+      "answers": ["يَتَعَشَّى"],
+      "fr": "il dîne",
+      "instruction": "Écris le présent de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Le présent garde le {ar|ى} : {ar|يَتَعَشَّى} (voir la note de la fiche)."
+    },
+    {
+      "id": "medine-t4.l03.vocab-5#10",
+      "type": "order",
+      "fr": "Je te souhaite la réussite.",
+      "answers": [["أَتَمَنَّى", "لَكَ", "النَّجَاحَ"]],
+      "punctuation": ".",
+      "explain": "{ar|أَتَمَنَّى} (« je souhaite ») + {ar|لَكَ} (« à toi ») + {ar|النَّجَاحَ} (accusatif, objet)."
+    },
+    {
+      "id": "medine-t4.l03.vocab-5#11",
+      "type": "fill_gap",
+      "sentence": "أَنَا {0} فِي الْعَمَلِ.",
+      "fr": "Je prends mon temps dans le travail.",
+      "gaps": [ { "answers": ["أَتَأَنَّى"] } ],
+      "options": ["أَتَأَنَّى", "تَأَنَّى", "تَأَنٍّ"],
+      "explain": "« Je prends mon temps » : le présent avec {ar|أَ} pour « je » : {ar|أَتَأَنَّى}. {ar|تَأَنَّى} est un passé et {ar|تَأَنٍّ} un nom d'action."
+    },
+    {
+      "id": "medine-t4.l03.vocab-5#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je dîne avec mon père.",
+      "answers": ["أَتَعَشَّى مَعَ أَبِي.", "أَتَعَشَّى مَعَ وَالِدِي."],
+      "explain": "{ar|أَتَعَشَّى} (« je dîne ») + {ar|مَعَ أَبِي} (« avec mon père »)."
+    }
+  ]
+}

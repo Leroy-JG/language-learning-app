@@ -1,0 +1,120 @@
+{
+  "id": "medine-t4.l03.grammar-4",
+  "type": "grammar",
+  "title": "Un {ar|تَ} de moins",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t4.l03.grammar-4#1",
+      "type": "tip",
+      "title": "Quand deux {ar|تَ} se suivent",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au présent de {ar|تَفَعَّلَ}, la lettre du présent est parfois elle aussi un {ar|تَ} (avec « tu », « elle », « vous »…). On obtient alors **deux {ar|تَ} de suite** : {ar|تَتَنَزَّلُ}. Le professeur dit qu'on peut **n'en garder qu'un**, à l'écrit comme à l'oral : {ar|تَنَزَّلُ}."
+        },
+        {
+          "type": "table",
+          "header": ["Forme complète", "Forme courte", "Dans le Coran"],
+          "rows": [
+            [
+              "{ar|تَتَنَزَّلُ}",
+              "{ar|تَنَزَّلُ}",
+              "{ar|تَنَزَّلُ الْمَلَائِكَةُ وَالرُّوحُ} (97:4), « les anges et l'Esprit descendent »"
+            ],
+            ["{ar|تَتَجَسَّسُوا}", "{ar|تَجَسَّسُوا}", "{ar|وَلَا تَجَسَّسُوا} (49:12), « n'espionnez pas »"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "C'est **permis**, pas obligatoire. Le sens ne change pas : on peut écrire {ar|تَتَنَزَّلُ} ou {ar|تَنَزَّلُ}."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Ne confonds pas {ar|تَنَزَّلُ} (fatha sur le {ar|ت}) avec {ar|تُنَزِّلُ} (damma, puis kasra) : le premier est le présent de {ar|تَنَزَّلَ} (« descendre »), le second le présent de {ar|نَزَّلَ} (« tu fais descendre »)."
+        },
+        {
+          "type": "resume",
+          "ar": "يَجُوزُ حَذْفُ إِحْدَى التَّاءَيْنِ مِنْ تَتَفَعَّلُ.",
+          "fr": "On peut supprimer l'un des deux {ar|تَ} de {ar|تَتَفَعَّلُ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l03.grammar-4#2",
+      "type": "question",
+      "prompt": { "fr": "Que peut-on faire de deux {ar|تَ} qui se suivent au présent de {ar|تَفَعَّلَ} ?" },
+      "choices": [
+        { "fr": "On peut n'en garder qu'un seul" },
+        { "fr": "On doit toujours les écrire tous les deux" },
+        { "fr": "On doit les remplacer par un {ar|ث}" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur : {ar|يَجُوزُ حَذْفُ إِحْدَى التَّاءَيْنِ}, « on peut supprimer l'un des deux {ar|تَ} »."
+    },
+    {
+      "id": "medine-t4.l03.grammar-4#3",
+      "type": "spot",
+      "instruction": "Touche le verbe dont un {ar|تَ} a été supprimé.",
+      "words": ["تَنَزَّلُ", "الْمَلَائِكَةُ", "وَالرُّوحُ"],
+      "answers": [0],
+      "fr": "Les anges et l'Esprit descendent.",
+      "explain": "{ar|تَنَزَّلُ} est la forme courte de {ar|تَتَنَزَّلُ} : un seul {ar|تَ} a été écrit."
+    },
+    {
+      "id": "medine-t4.l03.grammar-4#4",
+      "type": "sort",
+      "categories": [ { "fr": "forme complète (deux {ar|تَ})" }, { "fr": "forme courte (un seul {ar|تَ})" } ],
+      "cards": [
+        { "ar": "تَتَنَزَّلُ", "category": 0 },
+        { "ar": "تَنَزَّلُ", "category": 1 },
+        { "ar": "تَتَجَسَّسُوا", "category": 0 },
+        { "ar": "تَجَسَّسُوا", "category": 1 }
+      ],
+      "instruction": "Forme complète ou forme courte ?",
+      "explain": "{ar|تَتَنَزَّلُ} et {ar|تَتَجَسَّسُوا} ont les deux {ar|تَ}. {ar|تَنَزَّلُ} et {ar|تَجَسَّسُوا} n'en ont qu'un."
+    },
+    {
+      "id": "medine-t4.l03.grammar-4#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَجَسَّسُوا",
+      "answers": ["تَتَجَسَّسُوا"],
+      "fr": "forme complète",
+      "instruction": "Écris la forme complète, avec les deux {ar|تَ}.",
+      "explain": "On remet le {ar|تَ} supprimé : {ar|تَجَسَّسُوا} devient {ar|تَتَجَسَّسُوا}."
+    },
+    {
+      "id": "medine-t4.l03.grammar-4#6",
+      "type": "true_false",
+      "statement": { "fr": "Quand on supprime un des deux {ar|تَ}, le sens du verbe change." },
+      "answer": false,
+      "explain": "Non : {ar|تَتَنَزَّلُ} et {ar|تَنَزَّلُ} veulent dire la même chose."
+    },
+    {
+      "id": "medine-t4.l03.grammar-4#7",
+      "type": "fill_gap",
+      "sentence": "{0} الْمَلَائِكَةُ.",
+      "fr": "Les anges descendent.",
+      "gaps": [ { "answers": ["تَنَزَّلُ"] } ],
+      "options": ["تَنَزَّلُ", "تَنَزَّلَتْ", "نَزَلْنَا"],
+      "explain": "C'est un présent : {ar|تَنَزَّلُ} (forme courte de {ar|تَتَنَزَّلُ}). {ar|تَنَزَّلَتْ} est un passé (« elles sont descendues »)."
+    },
+    {
+      "id": "medine-t4.l03.grammar-4#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les anges descendent.",
+      "answers": [
+        "تَنَزَّلُ الْمَلَائِكَةُ.",
+        "تَتَنَزَّلُ الْمَلَائِكَةُ.",
+        "يَتَنَزَّلُ الْمَلَائِكَةُ.",
+        "الْمَلَائِكَةُ تَنَزَّلُ.",
+        "الْمَلَائِكَةُ تَتَنَزَّلُ."
+      ],
+      "explain": "Devant un pluriel brisé comme {ar|الْمَلَائِكَةُ}, le verbe peut être au féminin ({ar|تَتَنَزَّلُ}, {ar|تَنَزَّلُ}) ou au masculin ({ar|يَتَنَزَّلُ}) ; avec le féminin, on peut écrire un ou deux {ar|تَ}."
+    }
+  ]
+}

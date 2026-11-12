@@ -1,0 +1,89 @@
+{
+  "id": "medine-t4.l03.vocab-9",
+  "type": "vocabulary",
+  "title": "Invocations, regret et précipitation",
+  "icon": "pointing",
+  "screens": [
+    { "id": "medine-t4.l03.vocab-9#1", "type": "present", "item": "w:dawa" },
+    { "id": "medine-t4.l03.vocab-9#2", "type": "present", "item": "w:nadama" },
+    {
+      "id": "medine-t4.l03.vocab-9#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:nadama",
+      "distractors": ["w:risala", "w:jaras"]
+    },
+    { "id": "medine-t4.l03.vocab-9#4", "type": "present", "item": "w:ajala-2" },
+    { "id": "medine-t4.l03.vocab-9#5", "type": "present", "item": "w:buayda" },
+    {
+      "id": "medine-t4.l03.vocab-9#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:dawa", "w:nadama", "w:ajala-2", "w:buayda"]
+    },
+    {
+      "id": "medine-t4.l03.vocab-9#7",
+      "type": "tip",
+      "title": "Un proverbe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne ce proverbe dans les exercices : la patience protège, la précipitation fait regretter."
+        },
+        {
+          "type": "example",
+          "ar": "فِي التَّأَنِّي السَّلَامَةُ وَفِي الْعَجَلَةِ النَّدَامَةُ.",
+          "fr": "Dans la patience, il y a la sécurité ; dans la précipitation, il y a le regret."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|التَّأَنِّي} est le nom d'action de {ar|تَأَنَّى} : tu verras sa forme un peu plus loin."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l03.vocab-9#8",
+      "type": "fill_gap",
+      "sentence": "فِي التَّأَنِّي السَّلَامَةُ وَفِي {0} النَّدَامَةُ.",
+      "fr": "Dans la patience, il y a la sécurité ; dans la précipitation, il y a le regret.",
+      "gaps": [ { "answers": ["الْعَجَلَةِ"] } ],
+      "options": ["الْعَجَلَةِ", "الصَّلَاةِ", "الْبَيْتِ"],
+      "explain": "La précipitation s'oppose à la patience : {ar|الْعَجَلَةِ}, au génitif après {ar|فِي}. {ar|الصَّلَاةِ} (« la prière ») et {ar|الْبَيْتِ} (« la maison ») ne conviennent pas."
+    },
+    {
+      "id": "medine-t4.l03.vocab-9#9",
+      "type": "fill_gap",
+      "sentence": "أَتَعَشَّى {0} صَلَاةِ الْمَغْرِبِ.",
+      "fr": "Je dîne juste après la prière du coucher du soleil.",
+      "gaps": [ { "answers": ["بُعَيْدَ"] } ],
+      "options": ["بُعَيْدَ", "قَبْلَ", "بَيْنَ"],
+      "explain": "« Juste après » : {ar|بُعَيْدَ}, suivi d'un génitif ({ar|صَلَاةِ}). {ar|قَبْلَ} veut dire « avant » et {ar|بَيْنَ} « entre »."
+    },
+    {
+      "id": "medine-t4.l03.vocab-9#10",
+      "type": "question",
+      "prompt": { "ar": "مَا جَمْعُ دَعْوَةٍ؟" },
+      "choices": [ { "ar": "دَعَوَاتٌ" }, { "ar": "مَعَارِكُ" }, { "ar": "خُلَفَاءُ" } ],
+      "answer": 0,
+      "explain": "Le pluriel de {ar|دَعْوَةٌ} est {ar|دَعَوَاتٌ}, comme dans {ar|فِي دَعَوَاتِكُمْ} (« dans vos invocations »).",
+      "hint": "Quel est le pluriel de {ar|دَعْوَةٌ} ?"
+    },
+    {
+      "id": "medine-t4.l03.vocab-9#11",
+      "type": "order",
+      "fr": "Je dîne peu après la prière du coucher du soleil.",
+      "answers": [["أَتَعَشَّى", "بُعَيْدَ", "صَلَاةِ", "الْمَغْرِبِ"]],
+      "punctuation": ".",
+      "explain": "{ar|أَتَعَشَّى} + {ar|بُعَيْدَ} + {ar|صَلَاةِ الْمَغْرِبِ} (annexion, au génitif après {ar|بُعَيْدَ})."
+    },
+    {
+      "id": "medine-t4.l03.vocab-9#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Dans la précipitation, il y a le regret.",
+      "answers": ["فِي الْعَجَلَةِ النَّدَامَةُ."],
+      "explain": "{ar|فِي الْعَجَلَةِ} (génitif après {ar|فِي}), puis le sujet {ar|النَّدَامَةُ} (nominatif) : la phrase commence par le complément, comme dans le proverbe."
+    }
+  ]
+}

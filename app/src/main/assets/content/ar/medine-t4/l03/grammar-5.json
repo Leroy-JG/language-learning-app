@@ -1,0 +1,103 @@
+{
+  "id": "medine-t4.l03.grammar-5",
+  "type": "grammar",
+  "title": "{ar|لَمَّا} : quand",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t4.l03.grammar-5#1",
+      "type": "tip",
+      "title": "{ar|لَمَّا} de temps",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur appelle {ar|لَمَّا الْحِينِيَّةُ} une {ar|لَمَّا} qui veut dire « **quand**, lorsque ». C'est un adverbe de temps ({ar|ظَرْفُ زَمَانٍ}). Elle se met devant un verbe au **passé**, et dans ses exemples la suite de la phrase est elle aussi un verbe au passé."
+        },
+        {
+          "type": "example",
+          "ar": "لَمَّا سَمِعْتُ الْأَذَانَ تَوَضَّأْتُ وَتَوَجَّهْتُ إِلَى الْمَسْجِدِ.",
+          "fr": "Quand j'ai entendu l'appel à la prière, j'ai fait mes ablutions et je me suis dirigé vers la mosquée."
+        },
+        {
+          "type": "example",
+          "ar": "لَمَّا وَصَلْنَا إِلَى مَكَّةَ أَسْرَعْنَا إِلَى بَيْتِ اللَّهِ الْحَرَامِ.",
+          "fr": "Quand nous sommes arrivés à La Mecque, nous nous sommes hâtés vers la Maison d'Allah."
+        },
+        {
+          "type": "example",
+          "ar": "فَلَمَّا رَأَى الْقَمَرَ بَازِغًا قَالَ هٰذَا رَبِّي.",
+          "fr": "Quand il vit la lune se lever, il dit : « Voici mon Seigneur » (Coran 6:77, histoire d'Ibrāhīm, que la paix soit sur lui)."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Ne la confonds pas avec {ar|لَمَّا} suivie d'un présent au jussif, qui veut dire « pas encore » ({ar|لَمَّا يَرْجِعْ}, tome 2)."
+        },
+        {
+          "type": "resume",
+          "ar": "هِيَ ظَرْفُ زَمَانٍ، وَتَخْتَصُّ بِالْمَاضِي.",
+          "fr": "C'est un adverbe de temps, et elle est propre au passé."
+        }
+      ]
+    },
+    { "id": "medine-t4.l03.grammar-5#2", "type": "present", "item": "w:lamma-hini" },
+    {
+      "id": "medine-t4.l03.grammar-5#3",
+      "type": "sort",
+      "categories": [ { "fr": "quand, lorsque" }, { "fr": "pas encore" } ],
+      "cards": [
+        { "ar": "لَمَّا وَصَلْنَا", "category": 0 },
+        { "ar": "لَمَّا يَرْجِعْ زَيْدٌ", "category": 1 },
+        { "ar": "لَمَّا سَمِعْتُ", "category": 0 },
+        { "ar": "لَمَّا يَدْخُلْ", "category": 1 }
+      ],
+      "instruction": "{ar|لَمَّا} : « quand » ou « pas encore » ?",
+      "explain": "{ar|لَمَّا} + un passé ({ar|وَصَلْنَا}, {ar|سَمِعْتُ}) : « quand ». {ar|لَمَّا} + un présent au jussif ({ar|يَرْجِعْ}, {ar|يَدْخُلْ}) : « pas encore »."
+    },
+    {
+      "id": "medine-t4.l03.grammar-5#4",
+      "type": "fill_gap",
+      "sentence": "{0} وَصَلْنَا إِلَى مَكَّةَ أَسْرَعْنَا إِلَى بَيْتِ اللَّهِ الْحَرَامِ.",
+      "fr": "Quand nous sommes arrivés à La Mecque, nous nous sommes hâtés vers la Maison d'Allah.",
+      "gaps": [ { "answers": ["لَمَّا"] } ],
+      "options": ["لَمَّا", "لَمْ", "لَنْ"],
+      "explain": "« Quand » + un passé : {ar|لَمَّا}. {ar|لَمْ} et {ar|لَنْ} sont des négations (elles se mettent devant un présent)."
+    },
+    {
+      "id": "medine-t4.l03.grammar-5#5",
+      "type": "spot",
+      "instruction": "Touche l'adverbe de temps.",
+      "instructionAr": "عَيِّنْ ظَرْفَ الزَّمَانِ.",
+      "words": ["لَمَّا", "سَمِعْتُ", "الْأَذَانَ", "تَوَضَّأْتُ"],
+      "answers": [0],
+      "fr": "Quand j'ai entendu l'appel à la prière, j'ai fait mes ablutions.",
+      "explain": "{ar|لَمَّا} est l'adverbe de temps (« quand »). Les deux autres verbes sont au passé."
+    },
+    {
+      "id": "medine-t4.l03.grammar-5#6",
+      "type": "true_false",
+      "statement": { "fr": "{ar|لَمَّا} + un verbe au passé veut dire « pas encore »." },
+      "answer": false,
+      "explain": "Non : devant un passé, elle veut dire « quand ». « Pas encore » se dit avec un présent au jussif : {ar|لَمَّا يَرْجِعْ}."
+    },
+    {
+      "id": "medine-t4.l03.grammar-5#7",
+      "type": "order",
+      "fr": "Quand j'ai entendu l'appel à la prière, je me suis dirigé vers la mosquée.",
+      "answers": [
+        ["لَمَّا", "سَمِعْتُ", "الْأَذَانَ", "تَوَجَّهْتُ", "إِلَى", "الْمَسْجِدِ"],
+        ["تَوَجَّهْتُ", "إِلَى", "الْمَسْجِدِ", "لَمَّا", "سَمِعْتُ", "الْأَذَانَ"]
+      ],
+      "punctuation": ".",
+      "explain": "{ar|لَمَّا سَمِعْتُ الْأَذَانَ} (le moment), puis {ar|تَوَجَّهْتُ إِلَى الْمَسْجِدِ} (ce qui s'est passé). On peut aussi commencer par la réponse."
+    },
+    {
+      "id": "medine-t4.l03.grammar-5#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Quand Zayd est arrivé, nous avons mangé.",
+      "answers": ["لَمَّا وَصَلَ زَيْدٌ أَكَلْنَا.", "لَمَّا جَاءَ زَيْدٌ أَكَلْنَا."],
+      "explain": "{ar|لَمَّا} + le passé {ar|وَصَلَ} (ou {ar|جَاءَ}) + {ar|زَيْدٌ}, puis la réponse au passé : {ar|أَكَلْنَا}."
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "id": "medine-t4.l03.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l03.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Que fait-on au verbe {ar|فَعَّلَ} pour obtenir {ar|تَفَعَّلَ} ?" },
+      "choices": [
+        { "fr": "On ajoute un {ar|تَ} devant" },
+        { "fr": "On ajoute un alif de liaison et un {ar|ن}" },
+        { "fr": "On ajoute une hamza devant" }
+      ],
+      "answer": 0,
+      "explain": "{ar|تَفَعَّلَ} est {ar|فَعَّلَ} (2ᵉ lettre déjà doublée) avec un {ar|تَ} devant : deux lettres sont ajoutées en tout par rapport à la racine."
+    },
+    {
+      "id": "medine-t4.l03.quiz#2",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:takhallafa",
+      "distractors": ["w:tanawala", "w:ishtara"]
+    },
+    {
+      "id": "medine-t4.l03.quiz#3",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ الْفِعْلِ تَفَوَّقَ؟" },
+      "choices": [ { "ar": "تَمَيَّزَ" }, { "ar": "تَذَكَّرَ" }, { "ar": "اِشْتَرَى" } ],
+      "answer": 0,
+      "explain": "Le professeur donne {ar|تَمَيَّزَ} (« se distinguer ») comme synonyme de {ar|تَفَوَّقَ}.",
+      "hint": "Quel est le synonyme du verbe {ar|تَفَوَّقَ} ?"
+    },
+    {
+      "id": "medine-t4.l03.quiz#4",
+      "type": "fill_gap",
+      "sentence": "أُرِيدُ أَنْ {0} إِلَيْكَ فِي مَوْضُوعٍ مُهِمٍّ.",
+      "fr": "Je veux te parler d'un sujet important.",
+      "gaps": [ { "answers": ["أَتَحَدَّثَ"] } ],
+      "options": ["أَتَحَدَّثَ", "تَحَدَّثَ", "مُتَحَدِّثٌ"],
+      "explain": "Après {ar|أَنْ}, un présent à la fatha : {ar|أَتَحَدَّثَ}."
+    },
+    {
+      "id": "medine-t4.l03.quiz#5",
+      "type": "spot",
+      "instruction": "Touche le nom de lieu.",
+      "instructionAr": "عَيِّنِ اسْمَ الْمَكَانِ.",
+      "words": ["نَذْهَبُ", "إِلَى", "الْمُصَلَّى"],
+      "answers": [2],
+      "fr": "Nous allons au lieu de prière.",
+      "explain": "{ar|الْمُصَلَّى} est le lieu où l'on prie. {ar|نَذْهَبُ} est un verbe."
+    },
+    {
+      "id": "medine-t4.l03.quiz#6",
+      "type": "true_false",
+      "statement": { "fr": "On peut écrire {ar|تَنَزَّلُ} à la place de {ar|تَتَنَزَّلُ}." },
+      "answer": true,
+      "explain": "Oui : le professeur dit qu'on peut supprimer l'un des deux {ar|تَ}."
+    },
+    {
+      "id": "medine-t4.l03.quiz#7",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|لَمَّا} dans {ar|لَمَّا وَصَلْنَا إِلَى مَكَّةَ} ?" },
+      "choices": [ { "fr": "Quand, lorsque" }, { "fr": "Pas encore" }, { "fr": "Peut-être" } ],
+      "answer": 0,
+      "explain": "Devant un verbe au passé ({ar|وَصَلْنَا}), {ar|لَمَّا} veut dire « quand »."
+    },
+    {
+      "id": "medine-t4.l03.quiz#8",
+      "type": "order",
+      "fr": "Quand l'heure de la prière est venue, nous avons fait nos ablutions.",
+      "answers": [["لَمَّا", "حَانَ", "وَقْتُ", "الصَّلَاةِ", "تَوَضَّأْنَا"]],
+      "punctuation": ".",
+      "explain": "{ar|لَمَّا حَانَ وَقْتُ الصَّلَاةِ} (le moment), puis {ar|تَوَضَّأْنَا} (la suite)."
+    },
+    {
+      "id": "medine-t4.l03.quiz#9",
+      "type": "fill_gap",
+      "sentence": "أَنَا {0} أَحُثُّ الطَّلَبَةَ عَلَى الِاجْتِهَادِ.",
+      "fr": "Moi, l'enseignant, j'encourage les élèves à s'appliquer.",
+      "gaps": [ { "answers": ["الْمُدَرِّسَ"] } ],
+      "options": ["الْمُدَرِّسَ", "الْمُسْلِمِينَ", "الْأَفَارِقَةَ"],
+      "instruction": "Complète par le nom spécifié (il est à l'accusatif).",
+      "explain": "C'est un seul enseignant qui parle (« moi ») : {ar|الْمُدَرِّسَ}, au singulier et à l'accusatif. Les deux autres noms sont au pluriel."
+    },
+    {
+      "id": "medine-t4.l03.quiz#10",
+      "type": "question",
+      "prompt": { "fr": "Quel verbe est sous-entendu avant le nom spécifié dans {ar|نَحْنُ الْمُسْلِمِينَ نُصَلِّي} ?" },
+      "choices": [
+        { "fr": "« je désigne » ({ar|أَخُصُّ}) ou « je veux dire » ({ar|أَعْنِي})" },
+        { "fr": "« je vais » ({ar|أَذْهَبُ})" },
+        { "fr": "« il a dit » ({ar|قَالَ})" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur : le verbe sous-entendu est {ar|أَخُصُّ أَوْ أَعْنِي}. On ne l'écrit jamais."
+    },
+    {
+      "id": "medine-t4.l03.quiz#11",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَوَضَّأَ",
+      "answers": ["مُتَوَضِّئٌ", "الْمُتَوَضِّئُ"],
+      "fr": "qui a fait ses ablutions",
+      "instruction": "Écris le participe actif de ce verbe.",
+      "instructionAr": "اُكْتُبِ اسْمَ الْفَاعِلِ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|يَتَوَضَّأُ} : {ar|يَ} devient {ar|مُ}, avec une kasra avant la dernière lettre : {ar|مُتَوَضِّئٌ}."
+    },
+    {
+      "id": "medine-t4.l03.quiz#12",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَغَدَّى",
+      "answers": ["التَّغَدِّي"],
+      "fr": "le fait de déjeuner",
+      "instruction": "Écris le nom d'action de ce verbe, avec l'article.",
+      "explain": "{ar|تَغَدٍّ} sans l'article, mais le {ar|ي} revient avec l'article : {ar|التَّغَدِّي}."
+    },
+    {
+      "id": "medine-t4.l03.quiz#13",
+      "type": "question",
+      "prompt": { "ar": "مَا جَمْعُ وَفَاةٍ؟" },
+      "choices": [ { "ar": "وَفَيَاتٌ" }, { "ar": "مَعَارِكُ" }, { "ar": "دَعَوَاتٌ" } ],
+      "answer": 0,
+      "explain": "Le pluriel de {ar|وَفَاةٌ} est {ar|وَفَيَاتٌ}.",
+      "hint": "Quel est le pluriel de {ar|وَفَاةٌ} ?"
+    },
+    {
+      "id": "medine-t4.l03.quiz#14",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Nous, les musulmans, nous prions.",
+      "answers": ["نَحْنُ الْمُسْلِمِينَ نُصَلِّي."],
+      "explain": "{ar|نَحْنُ} + {ar|الْمُسْلِمِينَ} (le nom spécifié, à l'accusatif) + {ar|نُصَلِّي}."
+    },
+    {
+      "id": "medine-t4.l03.quiz#15",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd a épousé Fāṭima.",
+      "answers": ["تَزَوَّجَ زَيْدٌ فَاطِمَةَ.", "زَيْدٌ تَزَوَّجَ فَاطِمَةَ."],
+      "explain": "{ar|تَزَوَّجَ} + le sujet {ar|زَيْدٌ} + l'objet {ar|فَاطِمَةَ} (accusatif, diptote : fatha)."
+    }
+  ]
+}

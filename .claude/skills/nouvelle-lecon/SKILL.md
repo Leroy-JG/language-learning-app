@@ -246,6 +246,17 @@ Les chapitres du tome 3 (et, sauf avis contraire de l'utilisateur, ceux des tome
 - **Faute de copie du PDF** : le nom d'action de `آخَذَ` est écrit `مُآخَذَةً` ; la forme correcte est `مُؤَاخَذَةٌ`. Le texte du livre est peu vocalisé : le vocaliser et noter ce qui est à confirmer (`لِنُرَاجِعِ`).
 - **Gradle** : `build.sh` hors dépôt qui enchaîne les scripts du chapitre, puis `tools/consignes_arabes.py lNN --ecrire`, puis `validateContent` ; relancer **tout** après chaque correction (le générateur réécrit les fichiers, donc les `instructionAr`).
 
+## 2 sexdecies. Tome 4, cours 3 (`medine-t4/l03`, palier 5) : pièges rencontrés
+
+- **Ids déjà pris par un autre mot** : `w:malak` (`مَلَكٌ`) et `w:taala` (`تَعَالَ`) existaient déjà (le validateur ne le dit qu'après coup). Comparer les **squelettes sans harakat** de chaque nouvelle fiche à tous les `items.json` avant d'écrire (script hors dépôt) ; les homographes reçoivent un id qui dit la différence (`w:marrada` / `w:marida`, `w:ballagha` / `w:balagha`, `w:ajala-2`).
+- **Une leçon de morphologie fabrique des options qui ne diffèrent que par les harakat** (`تَعَلَّمِ` / `تَعَلُّمٌ`, `تَذَكَّرَ` / `تَذَكُّرٌ`, `تَغَدَّ` / `تَغَدٍّ`) : le validateur les refuse ; prendre un distracteur de squelette différent (présent à préfixe `يَ` / `أَ`, participe en `مُ`, autre verbe de la même famille). Deux réponses de `typing` qui ne diffèrent que par le tanwin (`تَلَقُّيٌ` / `تَلَقُّي`) comptent comme doublon.
+- **Caractères interdits** : le tatweel dans `{ar|ـِينَ}` (écrire `{ar|◌ِينَ}`), `←` dans la phrase d'un `fill_gap` (mettre la phrase de départ dans la `instruction`, avec `{ar|…}`).
+- **Contrôle de l'ordre d'enseignement par script** : pour chaque écran, comparer les mots arabes (squelette, avec ou sans préfixes et suffixes) à tout le contenu des autres chapitres et aux écrans précédents du chapitre ; il a trouvé un tableau de `grammar-2` qui citait `تَطَهَّرَ` et `تَطَيَّبَ` avant leur carte (les deux `present` passent en tête de l'activité). Un verbe d'exemple du professeur peut se présenter dans l'activité de grammar elle-même.
+- **Les diapositives du professeur ont des fautes** : la légende française de la définition du nom de lieu décrit le participe actif ; une diapositive liste les modèles du nom d'outil sous « nom de lieu ». Les noter dans `docs/sources-t4-lecon-N.md` et suivre la diapositive qui donne la bonne règle.
+- **`fill_gap` d'un nom spécifié (`الِاخْتِصَاصُ`)** : le nominatif serait grammatical dans une autre phrase (« nous sommes les musulmans ») ; la `instruction` dit « il est à l'accusatif ». Pour un nom annexé (`طُلَّابَ الْمَعْهَدِ`), les distracteurs sont des mots avec l'article : ils ne peuvent pas être annexés.
+- **`spot` à réponse unique** : préciser le verbe ou la mesure (« Touche le nom d'action de `تَسَلَّقَ` ») quand plusieurs mots de la phrase sont des noms d'action (`السَّلَامَةُ`, `النَّدَامَةُ`).
+- **Hadith et versets** : ne citer que le fragment que donne le professeur ; ne pas préciser la source d'un hadith qu'il ne donne pas.
+
 ## 3. Vérifications automatiques
 
 ```

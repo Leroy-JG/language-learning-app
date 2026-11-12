@@ -1,0 +1,125 @@
+{
+  "id": "medine-t4.l03.practice-2",
+  "type": "grammar",
+  "title": "Les formes de {ar|تَفَعَّلَ}",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l03.practice-2#1",
+      "type": "tip",
+      "title": "Exercice 2 : les formes de {ar|تَفَعَّلَ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne un exemple, puis demande le présent, l'impératif, le participe actif et le nom d'action de quatre verbes."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Participe actif", "Nom d'action"],
+          "rows": [["{ar|تَعَلَّمَ}", "{ar|يَتَعَلَّمُ}", "{ar|تَعَلَّمْ}", "{ar|مُتَعَلِّمٌ}", "{ar|تَعَلُّمٌ}"]]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le participe actif : le {ar|يَ} du présent devient {ar|مُ}, et la lettre avant la dernière a une **kasra** : {ar|مُتَعَلِّمٌ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l03.practice-2#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَحَدَّثَ",
+      "answers": ["يَتَحَدَّثُ"],
+      "fr": "il parle",
+      "instruction": "Écris le présent de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|يَ} + {ar|تَحَدَّثُ} : {ar|يَتَحَدَّثُ}."
+    },
+    {
+      "id": "medine-t4.l03.practice-2#3",
+      "type": "sort",
+      "categories": [ { "ar": "الْمُضَارِعُ" }, { "ar": "الْأَمْرُ" }, { "ar": "اسْمُ الْفَاعِلِ" } ],
+      "cards": [
+        { "ar": "يَتَكَلَّمُ", "category": 0 },
+        { "ar": "تَكَلَّمْ", "category": 1 },
+        { "ar": "مُتَكَلِّمٌ", "category": 2 },
+        { "ar": "يَتَذَكَّرُ", "category": 0 },
+        { "ar": "تَذَكَّرْ", "category": 1 },
+        { "ar": "مُتَذَكِّرٌ", "category": 2 }
+      ],
+      "instruction": "Présent, impératif ou participe actif ?",
+      "explain": "Le présent commence par {ar|يَ}, l'impératif a un sukūn final, le participe actif commence par {ar|مُ}."
+    },
+    {
+      "id": "medine-t4.l03.practice-2#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَكَلَّمَ",
+      "answers": ["تَكَلَّمْ"],
+      "fr": "parle !",
+      "instruction": "Écris l'impératif de ce verbe.",
+      "instructionAr": "اُكْتُبْ فِعْلَ الْأَمْرِ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Le passé {ar|تَكَلَّمَ} perd sa fatha finale et prend un sukūn : {ar|تَكَلَّمْ}."
+    },
+    {
+      "id": "medine-t4.l03.practice-2#5",
+      "type": "question",
+      "prompt": { "fr": "Quelle voyelle y a-t-il juste avant la dernière lettre du participe actif de {ar|تَحَدَّثَ} ?" },
+      "choices": [
+        { "fr": "une kasra : {ar|مُتَحَدِّثٌ}" },
+        { "fr": "une fatha : {ar|مُتَحَدَّثٌ}" },
+        { "fr": "une damma : {ar|مُتَحَدُّثٌ}" }
+      ],
+      "answer": 0,
+      "explain": "Le participe actif a une kasra avant la dernière lettre : {ar|مُتَحَدِّثٌ}. Avec une fatha, ce serait la forme du participe passif (ou du nom de lieu)."
+    },
+    {
+      "id": "medine-t4.l03.practice-2#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَذَكَّرَ",
+      "answers": ["مُتَذَكِّرٌ", "الْمُتَذَكِّرُ"],
+      "fr": "celui qui se souvient",
+      "instruction": "Écris le participe actif de ce verbe.",
+      "instructionAr": "اُكْتُبِ اسْمَ الْفَاعِلِ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|يَتَذَكَّرُ} : le {ar|يَ} devient {ar|مُ} et une kasra avant la dernière lettre : {ar|مُتَذَكِّرٌ}."
+    },
+    {
+      "id": "medine-t4.l03.practice-2#7",
+      "type": "fill_gap",
+      "sentence": "أُرِيدُ أَنْ {0} إِلَيْكَ.",
+      "fr": "Je veux te parler.",
+      "gaps": [ { "answers": ["أَتَحَدَّثَ"] } ],
+      "options": ["أَتَحَدَّثَ", "تَحَدَّثَ", "مُتَحَدِّثٌ"],
+      "explain": "Après {ar|أَنْ}, un présent à la fatha : {ar|أَتَحَدَّثَ} (« que je parle »). {ar|تَحَدَّثَ} est un passé et {ar|مُتَحَدِّثٌ} un participe."
+    },
+    {
+      "id": "medine-t4.l03.practice-2#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَأَخَّرَ",
+      "answers": ["تَأَخُّرٌ", "تَأَخُّرًا", "التَّأَخُّرُ"],
+      "fr": "le retard",
+      "instruction": "Écris le nom d'action de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Le nom d'action de {ar|تَفَعَّلَ} est {ar|تَفَعُّلٌ} : {ar|تَأَخُّرٌ}, avec la damma sur la lettre doublée."
+    },
+    {
+      "id": "medine-t4.l03.practice-2#9",
+      "type": "order",
+      "fr": "Je veux te parler.",
+      "answers": [["أُرِيدُ", "أَنْ", "أَتَحَدَّثَ", "إِلَيْكَ"]],
+      "punctuation": ".",
+      "explain": "{ar|أُرِيدُ أَنْ} + le présent {ar|أَتَحَدَّثَ} + {ar|إِلَيْكَ}."
+    },
+    {
+      "id": "medine-t4.l03.practice-2#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je parle trois langues.",
+      "answers": ["أَتَكَلَّمُ ثَلَاثَ لُغَاتٍ.", "أَتَحَدَّثُ ثَلَاثَ لُغَاتٍ."],
+      "explain": "{ar|أَتَكَلَّمُ} + {ar|ثَلَاثَ لُغَاتٍ} : {ar|لُغَةٌ} est féminin, donc le nombre est sans {ar|ة} ({ar|ثَلَاثَ}), suivi du pluriel au génitif."
+    }
+  ]
+}
