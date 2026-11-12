@@ -1,0 +1,173 @@
+{
+  "id": "medine-t4.l05.practice-1",
+  "type": "grammar",
+  "title": "Les questions du livre",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t4.l05.practice-1#1",
+      "type": "tip",
+      "title": "Exercice 1 : six questions sur le texte",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre pose six questions sur le texte. Tu y réponds en choisissant la bonne réponse, puis, pour plusieurs d'entre elles, en l'écrivant."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l05.practice-1#2",
+      "type": "question",
+      "prompt": { "ar": "لِمَ لَمْ يَكْتُبِ الْحَسَنُ وَمُعَاوِيَةُ الْوَاجِبَاتِ؟" },
+      "choices": [
+        {
+          "ar": "لِأَنَّ نَظَّارَةَ الْحَسَنِ اِنْكَسَرَتْ، وَلِأَنَّ الْكَهْرَبَاءَ اِنْقَطَعَتْ فِي مَهْجَعِ مُعَاوِيَةَ."
+        },
+        { "ar": "لِأَنَّ نَظَّارَتَيْهِمَا اِنْكَسَرَتَا." },
+        { "ar": "لِأَنَّ الْمُدَرِّسَ لَمْ يَقْبَلْ عُذْرَهُمَا." }
+      ],
+      "answer": 0,
+      "hint": "Pourquoi Al-Ḥasan et Muʿāwiya n'ont-ils pas écrit les devoirs ?",
+      "context": { "dialogue": "medine-t4.l05.dialogue-1#1" },
+      "explain": "Al-Ḥasan dit : {ar|اِنْكَسَرَتْ نَظَّارَتِي}. Muʿāwiya répond {ar|لَا} quand on lui demande si ses lunettes se sont cassées : chez lui, {ar|اِنْقَطَعَتِ الْكَهْرَبَاءُ}."
+    },
+    {
+      "id": "medine-t4.l05.practice-1#3",
+      "type": "question",
+      "prompt": { "ar": "لِمَ تَأَخَّرَ عَدْنَانُ؟" },
+      "choices": [
+        { "ar": "لِأَنَّ سَيَّارَةً اِنْقَلَبَتْ فِي الطَّرِيقِ فَتَوَقَّفَ الْمُرُورُ." },
+        { "ar": "لِأَنَّ بَابَ الْمَعْهَدِ لَمْ يَنْفَتِحْ." },
+        { "ar": "لِأَنَّ الْكَهْرَبَاءَ اِنْقَطَعَتْ." }
+      ],
+      "answer": 0,
+      "hint": "Pourquoi ʿAdnān est-il arrivé en retard ?",
+      "context": { "dialogue": "medine-t4.l05.dialogue-1#1" },
+      "explain": "ʿAdnān dit : {ar|اِنْقَلَبَتْ سَيَّارَةٌ فِي الطَّرِيقِ، فَتَوَقَّفَ الْمُرُورُ}."
+    },
+    {
+      "id": "medine-t4.l05.practice-1#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "لِمَ تَأَخَّرَ عَدْنَانُ؟",
+      "answers": [
+        "اِنْقَلَبَتْ سَيَّارَةٌ فِي الطَّرِيقِ.",
+        "لِأَنَّ سَيَّارَةً اِنْقَلَبَتْ فِي الطَّرِيقِ.",
+        "لِأَنَّ سَيَّارَةً اِنْقَلَبَتْ.",
+        "اِنْقَلَبَتْ سَيَّارَةٌ."
+      ],
+      "fr": "Pourquoi ʿAdnān est-il arrivé en retard ?",
+      "instruction": "Réponds à la question.",
+      "context": { "dialogue": "medine-t4.l05.dialogue-1#1" },
+      "explain": "Il répond : {ar|اِنْقَلَبَتْ سَيَّارَةٌ فِي الطَّرِيقِ}. Le verbe de résultat est au féminin : {ar|سَيَّارَةٌ} est féminin."
+    },
+    {
+      "id": "medine-t4.l05.practice-1#5",
+      "type": "question",
+      "prompt": { "ar": "أَيْنَ اِنْقَلَبَتِ السَّيَّارَةُ؟" },
+      "choices": [
+        { "ar": "فِي الْمُنْعَطَفِ الَّذِي بَعْدَ الْجِسْرِ." },
+        { "ar": "فِي مَهْجَعِ الطُّلَّابِ." },
+        { "ar": "عِنْدَ بَابِ الْمَعْهَدِ." }
+      ],
+      "answer": 0,
+      "hint": "Où la voiture s'est-elle renversée ?",
+      "context": { "dialogue": "medine-t4.l05.dialogue-1#1" },
+      "explain": "ʿAdnān répond : {ar|فِي الْمُنْعَطَفِ الَّذِي بَعْدَ الْجِسْرِ} (« dans le virage qui est après le pont »)."
+    },
+    {
+      "id": "medine-t4.l05.practice-1#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَيْنَ اِنْقَلَبَتِ السَّيَّارَةُ؟",
+      "answers": [
+        "فِي الْمُنْعَطَفِ الَّذِي بَعْدَ الْجِسْرِ.",
+        "فِي الْمُنْعَطَفِ.",
+        "بَعْدَ الْجِسْرِ.",
+        "فِي الْمُنْعَطَفِ بَعْدَ الْجِسْرِ."
+      ],
+      "fr": "Où la voiture s'est-elle renversée ?",
+      "instruction": "Réponds à la question.",
+      "context": { "dialogue": "medine-t4.l05.dialogue-1#1" },
+      "explain": "{ar|فِي الْمُنْعَطَفِ الَّذِي بَعْدَ الْجِسْرِ} : « dans le virage qui est après le pont »."
+    },
+    {
+      "id": "medine-t4.l05.practice-1#7",
+      "type": "question",
+      "prompt": { "ar": "مَتَى اِنْكَسَفَتِ الشَّمْسُ؟" },
+      "choices": [
+        { "ar": "يَوْمَ مَاتَ إِبْرَاهِيمُ." },
+        { "ar": "يَوْمَ وُلِدَ إِبْرَاهِيمُ." },
+        { "ar": "بُعَيْدَ صَلَاةِ الْمَغْرِبِ." }
+      ],
+      "answer": 0,
+      "hint": "Quand le soleil s'est-il éclipsé ?",
+      "context": { "dialogue": "medine-t4.l05.dialogue-2#1" },
+      "explain": "Ṭalḥa lit : {ar|اِنْكَسَفَتِ الشَّمْسُ يَوْمَ مَاتَ إِبْرَاهِيمُ}."
+    },
+    {
+      "id": "medine-t4.l05.practice-1#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَتَى اِنْكَسَفَتِ الشَّمْسُ؟",
+      "answers": [
+        "يَوْمَ مَاتَ إِبْرَاهِيمُ.",
+        "اِنْكَسَفَتِ الشَّمْسُ يَوْمَ مَاتَ إِبْرَاهِيمُ.",
+        "يَوْمَ مَوْتِ إِبْرَاهِيمَ."
+      ],
+      "fr": "Quand le soleil s'est-il éclipsé ?",
+      "instruction": "Réponds à la question.",
+      "context": { "dialogue": "medine-t4.l05.dialogue-2#1" },
+      "explain": "{ar|يَوْمَ مَاتَ إِبْرَاهِيمُ}, ou avec un nom d'action : {ar|يَوْمَ مَوْتِ إِبْرَاهِيمَ}."
+    },
+    {
+      "id": "medine-t4.l05.practice-1#9",
+      "type": "question",
+      "prompt": { "ar": "مَاذَا قَالَ النَّاسُ؟" },
+      "choices": [
+        { "ar": "اِنْكَسَفَتْ لِمَوْتِ إِبْرَاهِيمَ." },
+        { "ar": "اِنْكَسَفَتْ لِحَيَاةِ إِبْرَاهِيمَ." },
+        { "ar": "اِنْقَلَبَتْ سَيَّارَةٌ." }
+      ],
+      "answer": 0,
+      "hint": "Qu'ont dit les gens ?",
+      "context": { "dialogue": "medine-t4.l05.dialogue-2#1" },
+      "explain": "Les gens disent : {ar|اِنْكَسَفَتْ لِمَوْتِ إِبْرَاهِيمَ}. Le Prophète leur répond que le soleil ne s'éclipse pour la mort de personne."
+    },
+    {
+      "id": "medine-t4.l05.practice-1#10",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَاذَا قَالَ النَّاسُ؟",
+      "answers": ["اِنْكَسَفَتْ لِمَوْتِ إِبْرَاهِيمَ.", "اِنْكَسَفَتِ الشَّمْسُ لِمَوْتِ إِبْرَاهِيمَ."],
+      "fr": "Qu'ont dit les gens ?",
+      "instruction": "Réponds à la question.",
+      "context": { "dialogue": "medine-t4.l05.dialogue-2#1" },
+      "explain": "{ar|اِنْكَسَفَتْ لِمَوْتِ إِبْرَاهِيمَ} : « elle s'est éclipsée pour la mort d'Ibrāhīm »."
+    },
+    {
+      "id": "medine-t4.l05.practice-1#11",
+      "type": "question",
+      "prompt": {
+        "ar": "بِمَاذَا أَمَرَنَا النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ عِنْدَ اِنْكِسَافِ الشَّمْسِ وَالْقَمَرِ؟"
+      },
+      "choices": [
+        { "ar": "أَمَرَنَا أَنْ نَدْعُوَ اللَّهَ وَنُصَلِّيَ حَتَّى يَنْجَلِيَ." },
+        { "ar": "أَمَرَنَا أَنْ نَذْهَبَ إِلَى الْمَعْهَدِ." },
+        { "ar": "أَمَرَنَا أَنْ نَكْتُبَ الْوَاجِبَاتِ." }
+      ],
+      "answer": 0,
+      "hint": "Que nous a ordonné le Prophète (que la prière et la paix d'Allah soient sur lui) quand le soleil et la lune s'éclipsent ?",
+      "context": { "dialogue": "medine-t4.l05.dialogue-2#1" },
+      "explain": "Le hadith dit : {ar|فَادْعُوا اللَّهَ، وَصَلُّوا حَتَّى يَنْجَلِيَ} : invoquer Allah et prier jusqu'à la fin de l'éclipse."
+    },
+    {
+      "id": "medine-t4.l05.practice-1#12",
+      "type": "order",
+      "fr": "Ils ne s'éclipsent ni pour la mort de quelqu'un, ni pour sa vie.",
+      "answers": [["لَا", "يَنْكَسِفَانِ", "لِمَوْتِ", "أَحَدٍ", "وَلَا", "لِحَيَاتِهِ"]],
+      "punctuation": ".",
+      "explain": "Les mots du hadith : {ar|لَا يَنْكَسِفَانِ لِمَوْتِ أَحَدٍ وَلَا لِحَيَاتِهِ}."
+    }
+  ]
+}

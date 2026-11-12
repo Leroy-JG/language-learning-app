@@ -1,0 +1,108 @@
+{
+  "id": "medine-t4.l05.grammar-4",
+  "type": "grammar",
+  "title": "{ar|لَوْلَا} : ce qui la suit",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l05.grammar-4#1",
+      "type": "tip",
+      "title": "Le mot après {ar|لَوْلَا}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur dit que {ar|لَوْلَا} ne s'emploie que devant une phrase nominale, et que le prédicat de cette phrase est en général supprimé : on le sous-entend. Ici, on sous-entend « présent, qui existe » ({ar|مَوْجُودٌ})."
+        },
+        {
+          "type": "table",
+          "header": ["On dit", "On sous-entend"],
+          "rows": [["{ar|لَوْلَا الْهَوَاءُ}", "{ar|لَوْلَا الْهَوَاءُ مَوْجُودٌ} (« l'air étant là »)"]]
+        },
+        {
+          "type": "note",
+          "text": "Le mot qui suit {ar|لَوْلَا} est donc un sujet ({ar|مُبْتَدَأٌ}), au nominatif."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l05.grammar-4#2",
+      "type": "spot",
+      "instruction": "Touche le mot qui suit {ar|لَوْلَا} : son prédicat est supprimé.",
+      "words": ["لَوْلَا", "الْمُدَرِّسُ", "مَا", "نَجَحَ", "الطُّلَّابُ"],
+      "answers": [1],
+      "fr": "Sans le professeur, les étudiants n'auraient pas réussi.",
+      "explain": "{ar|الْمُدَرِّسُ} est le sujet de la phrase nominale ; on sous-entend {ar|مَوْجُودٌ}. {ar|الطُّلَّابُ} est le sujet du verbe {ar|نَجَحَ}, dans la réponse."
+    },
+    {
+      "id": "medine-t4.l05.grammar-4#3",
+      "type": "tip",
+      "title": "{ar|لَوْلَا} + {ar|أَنَّ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Après {ar|لَوْلَا}, on peut aussi avoir {ar|أَنَّ}, son nom et son prédicat. Le professeur donne cet exemple :"
+        },
+        {
+          "type": "breakdown",
+          "ar": "لَوْلَا أَنَّنِي مَرِيضٌ لَسَافَرْتُ مَعَكَ",
+          "fr": "si je n'étais pas malade, je voyagerais avec toi",
+          "parts": [
+            { "ar": "لَوْلَا", "fr": "la particule" },
+            { "ar": "أَنَّنِي", "fr": "{ar|أَنَّ} + {ar|نِي} (« moi ») : le nom de {ar|أَنَّ}" },
+            { "ar": "مَرِيضٌ", "fr": "le prédicat de {ar|أَنَّ}" },
+            { "ar": "لَسَافَرْتُ مَعَكَ", "fr": "la réponse, avec {ar|لَ}" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l05.grammar-4#4",
+      "type": "fill_gap",
+      "sentence": "لَوْلَا {0} مَرِيضٌ لَسَافَرْتُ مَعَكَ.",
+      "fr": "Si je n'étais pas malade, je voyagerais avec toi.",
+      "gaps": [ { "answers": ["أَنَّنِي"] } ],
+      "options": ["أَنَّنِي", "أَنَّكَ", "أَنَّهُ"],
+      "explain": "C'est « moi » qui suis malade et qui voyagerais : {ar|أَنَّنِي}. {ar|أَنَّكَ} voudrait dire « si tu n'étais pas malade » et {ar|أَنَّهُ} « s'il n'était pas malade »."
+    },
+    {
+      "id": "medine-t4.l05.grammar-4#5",
+      "type": "tip",
+      "title": "Le {ar|لَ} de la réponse",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand la réponse est affirmative, le {ar|لَ} s'attache à son verbe : {ar|لَهَلَكَ}, {ar|لَسَافَرْتُ}, {ar|لَكُنَّا}. Le professeur cite le Coran (34:31) : « {ar|لَوْلَا أَنْتُمْ لَكُنَّا مُؤْمِنِينَ} », « sans vous, nous aurions été croyants »."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Si la réponse est négative, avec {ar|مَا} ou {ar|لَمْ}, on ne met pas de {ar|لَ} : {ar|لَوْلَا الْمُدَرِّسُ مَا نَجَحَ الطُّلَّابُ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l05.grammar-4#6",
+      "type": "fill_gap",
+      "sentence": "لَوْلَا الْمَطَرُ {0} إِلَى الْمَعْهَدِ.",
+      "fr": "Sans la pluie, nous serions allés à l'institut.",
+      "gaps": [ { "answers": ["لَذَهَبْنَا"] } ],
+      "options": ["لَذَهَبْنَا", "لَمْ نَذْهَبْ", "مَا ذَهَبْنَا"],
+      "explain": "La réponse est affirmative : « nous serions allés » prend le {ar|لَ}, {ar|لَذَهَبْنَا}. Les deux autres sont négatives : « nous ne sommes pas allés »."
+    },
+    {
+      "id": "medine-t4.l05.grammar-4#7",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|لَوْلَا الْمُدَرِّسُ مَا نَجَحَ الطُّلَّابُ}, il manque un {ar|لَ} : c'est une faute." },
+      "answer": false,
+      "explain": "Non : la réponse est négative ({ar|مَا نَجَحَ}), donc on n'ajoute pas de {ar|لَ}."
+    },
+    {
+      "id": "medine-t4.l05.grammar-4#8",
+      "type": "order",
+      "fr": "Sans le professeur, les étudiants n'auraient pas réussi.",
+      "answers": [["لَوْلَا", "الْمُدَرِّسُ", "مَا", "نَجَحَ", "الطُّلَّابُ"]],
+      "punctuation": ".",
+      "explain": "{ar|لَوْلَا} + le sujet ({ar|الْمُدَرِّسُ}), puis la réponse négative sans {ar|لَ} : {ar|مَا نَجَحَ الطُّلَّابُ}."
+    }
+  ]
+}

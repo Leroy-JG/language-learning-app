@@ -1,0 +1,94 @@
+{
+  "id": "medine-t4.l05.revue-1",
+  "type": "review",
+  "title": "Les cinq mesures",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l05.revue-1#1",
+      "type": "tip",
+      "title": "Deux lettres ajoutées, cinq mesures",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "الْفِعْلُ الثُّلَاثِيُّ الْمَزِيدُ فِيهِ حَرْفَانِ لَهُ خَمْسَةُ أَوْزَانٍ.",
+          "fr": "Le verbe de trois lettres augmenté de deux lettres a cinq mesures."
+        },
+        {
+          "type": "table",
+          "header": ["Mesure", "Un verbe que tu connais", "Étudiée"],
+          "rows": [
+            ["{ar|تَفَعَّلَ}", "{ar|تَكَلَّمَ}", "chapitre 3"],
+            ["{ar|تَفَاعَلَ}", "{ar|تَعَاوَنَ}", "chapitre 4"],
+            ["{ar|اِنْفَعَلَ}", "{ar|اِنْصَرَفَ}", "ce chapitre"],
+            ["{ar|اِفْتَعَلَ}", "{ar|اِشْتَرَى}", "pas encore en détail"],
+            ["{ar|اِفْعَلَّ}", "{ar|اِحْمَرَّ}", "pas encore en détail"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Dans ce chapitre : la mesure {ar|اِنْفَعَلَ}, qui sert à dire le résultat d'une action (« la porte s'est ouverte »)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l05.revue-1#2",
+      "type": "question",
+      "prompt": { "ar": "مَا وَزْنُ اِنْصَرَفَ؟" },
+      "choices": [ { "ar": "اِنْفَعَلَ" }, { "ar": "تَفَاعَلَ" }, { "ar": "تَفَعَّلَ" } ],
+      "answer": 0,
+      "hint": "Quelle est la mesure de {ar|اِنْصَرَفَ} ?",
+      "explain": "{ar|اِنْصَرَفَ} : la hamza et le {ar|ن} devant les trois lettres {ar|ص}, {ar|ر}, {ar|ف}. C'est la mesure {ar|اِنْفَعَلَ}."
+    },
+    {
+      "id": "medine-t4.l05.revue-1#3",
+      "type": "question",
+      "prompt": { "ar": "مَا وَزْنُ تَعَاوَنَ؟" },
+      "choices": [ { "ar": "تَفَاعَلَ" }, { "ar": "اِنْفَعَلَ" }, { "ar": "فَاعَلَ" } ],
+      "answer": 0,
+      "hint": "Quelle est la mesure de {ar|تَعَاوَنَ} ?",
+      "explain": "{ar|تَعَاوَنَ} : un {ar|تَ} devant, un alif après la 1ʳᵉ lettre ({ar|ع}) de la racine. C'est la mesure {ar|تَفَاعَلَ}."
+    },
+    {
+      "id": "medine-t4.l05.revue-1#4",
+      "type": "sort",
+      "categories": [ { "fr": "une lettre ajoutée" }, { "fr": "deux lettres ajoutées" } ],
+      "cards": [
+        { "ar": "كَاتَبَ", "category": 0 },
+        { "ar": "أَرْسَلَ", "category": 0 },
+        { "ar": "اِنْصَرَفَ", "category": 1 },
+        { "ar": "تَنَاوَلَ", "category": 1 },
+        { "ar": "اِشْتَرَى", "category": 1 },
+        { "ar": "تَكَلَّمَ", "category": 1 }
+      ],
+      "instruction": "Une lettre ajoutée ou deux ?",
+      "explain": "{ar|كَاتَبَ} ({ar|فَاعَلَ}) et {ar|أَرْسَلَ} ({ar|أَفْعَلَ}) n'ont qu'une lettre ajoutée. {ar|اِنْصَرَفَ}, {ar|تَنَاوَلَ}, {ar|اِشْتَرَى} et {ar|تَكَلَّمَ} en ont deux."
+    },
+    {
+      "id": "medine-t4.l05.revue-1#5",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:inqalaba", "w:takharraja", "w:taawana", "w:ishtara"]
+    },
+    {
+      "id": "medine-t4.l05.revue-1#6",
+      "type": "spot",
+      "instruction": "Touche le verbe de la mesure {ar|اِنْفَعَلَ}.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ اِنْفَعَلَ.",
+      "words": ["اِنْصَرَفَ", "الطُّلَّابُ", "بَعْدَ", "الدَّرْسِ"],
+      "answers": [0],
+      "fr": "Les étudiants sont partis après le cours.",
+      "explain": "{ar|اِنْصَرَفَ} : la hamza et le {ar|ن} devant les trois lettres {ar|ص}, {ar|ر}, {ar|ف}. Les trois autres mots ne sont pas des verbes."
+    },
+    {
+      "id": "medine-t4.l05.revue-1#7",
+      "type": "fill_gap",
+      "sentence": "{0} الطُّلَّابُ بَعْدَ الدَّرْسِ.",
+      "fr": "Les étudiants sont partis après le cours.",
+      "gaps": [ { "answers": ["اِنْصَرَفَ"] } ],
+      "options": ["اِنْصَرَفَ", "كَتَبَ", "شَرِبَ"],
+      "explain": "Le sens demandé est « partir » : {ar|اِنْصَرَفَ}."
+    },
+    { "id": "medine-t4.l05.revue-1#8", "type": "typing", "ask": "fr", "item": "w:inqalaba" }
+  ]
+}

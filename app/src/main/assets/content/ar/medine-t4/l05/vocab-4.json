@@ -1,0 +1,49 @@
+{
+  "id": "medine-t4.l05.vocab-4",
+  "type": "vocabulary",
+  "title": "La pudeur et la hâte",
+  "icon": "star",
+  "screens": [
+    { "id": "medine-t4.l05.vocab-4#1", "type": "present", "item": "w:halaka" },
+    { "id": "medine-t4.l05.vocab-4#2", "type": "present", "item": "w:hayaa" },
+    {
+      "id": "medine-t4.l05.vocab-4#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:halaka",
+      "distractors": ["w:nafaa", "w:waqaa"]
+    },
+    { "id": "medine-t4.l05.vocab-4#4", "type": "present", "item": "w:mustajil" },
+    {
+      "id": "medine-t4.l05.vocab-4#5",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:mustajil",
+      "distractors": ["w:marid", "w:tawil"]
+    },
+    { "id": "medine-t4.l05.vocab-4#6", "type": "present", "item": "w:dawa-2" },
+    { "id": "medine-t4.l05.vocab-4#7", "type": "present", "item": "w:wujud" },
+    {
+      "id": "medine-t4.l05.vocab-4#8",
+      "type": "fill_gap",
+      "sentence": "شُكْرًا عَلَى {0}.",
+      "fr": "Merci pour l'invitation.",
+      "gaps": [ { "answers": ["الدَّعْوَةِ"] } ],
+      "options": ["الدَّعْوَةِ", "الْحَيَاءِ", "الْجِسْرِ"],
+      "explain": "« L'invitation » : {ar|الدَّعْوَةِ}. {ar|الْحَيَاءِ} veut dire « la pudeur » et {ar|الْجِسْرِ} « le pont »."
+    },
+    { "id": "medine-t4.l05.vocab-4#9", "type": "typing", "ask": "fr", "item": "w:hayaa" },
+    {
+      "id": "medine-t4.l05.vocab-4#10",
+      "type": "order",
+      "fr": "Je suis pressé aujourd'hui.",
+      "answers": [
+        ["أَنَا", "مُسْتَعْجِلٌ", "الْيَوْمَ"],
+        ["الْيَوْمَ", "أَنَا", "مُسْتَعْجِلٌ"],
+        ["أَنَا", "الْيَوْمَ", "مُسْتَعْجِلٌ"]
+      ],
+      "punctuation": ".",
+      "explain": "Une phrase nominale : {ar|أَنَا} (le sujet) puis {ar|مُسْتَعْجِلٌ} (le prédicat). {ar|الْيَوْمَ} peut se placer au début ou après le sujet."
+    }
+  ]
+}

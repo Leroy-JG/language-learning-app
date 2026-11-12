@@ -1,0 +1,109 @@
+{
+  "id": "medine-t4.l05.grammar-2",
+  "type": "grammar",
+  "title": "La docilité : le résultat d'une action",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t4.l05.grammar-2#1",
+      "type": "tip",
+      "title": "{ar|مُطَاوَعَةٌ} : le résultat d'une action",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne un des sens de {ar|اِنْفَعَلَ} : {ar|الْمُطَاوَعَةُ}. Le verbe de l'action est transitif ({ar|مُتَعَدٍّ}) ; le verbe de résultat est intransitif ({ar|لَازِمٌ}) : l'objet du premier verbe devient le sujet du second, car c'est lui qui « obéit » et subit le résultat."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "كَسَرْتُ الْبَابَ", "fr": "j'ai cassé la porte" },
+              "to": { "ar": "اِنْكَسَرَ الْبَابُ", "fr": "la porte s'est cassée" }
+            },
+            {
+              "from": { "ar": "فَتَحْتُ النَّافِذَةَ", "fr": "j'ai ouvert la fenêtre" },
+              "to": { "ar": "اِنْفَتَحَتِ النَّافِذَةُ", "fr": "la fenêtre s'est ouverte" }
+            }
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "يُفِيدُ بَابُ اِنْفَعَلَ الْمُطَاوَعَةَ، تَقُولُ: فَتَحْتُ الْبَابَ، فَانْفَتَحَ.",
+          "fr": "Le verbe {ar|اِنْفَعَلَ} exprime la docilité : tu dis « j'ai ouvert la porte », et « elle s'est ouverte »."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Ce verbe de résultat s'emploie surtout avec des actions concrètes dont on voit l'effet sur l'objet : casser, ouvrir, couper."
+        }
+      ]
+    },
+    { "id": "medine-t4.l05.grammar-2#2", "type": "present", "item": "w:mutawii" },
+    {
+      "id": "medine-t4.l05.grammar-2#3",
+      "type": "question",
+      "prompt": { "ar": "مَا مُطَاوِعُ كَسَرَ؟" },
+      "choices": [ { "ar": "اِنْكَسَرَ" }, { "ar": "اِنْصَرَفَ" }, { "ar": "تَعَاوَنَ" } ],
+      "answer": 0,
+      "hint": "Quel est le verbe de résultat de {ar|كَسَرَ} ?",
+      "explain": "On casse le verre ({ar|كَسَرَ}), et le verre « se casse » : {ar|اِنْكَسَرَ}. {ar|اِنْصَرَفَ} veut dire « partir » et {ar|تَعَاوَنَ} « s'entraider »."
+    },
+    { "id": "medine-t4.l05.grammar-2#4", "type": "present", "item": "w:inqataa" },
+    {
+      "id": "medine-t4.l05.grammar-2#5",
+      "type": "question",
+      "prompt": { "ar": "مَا مُطَاوِعُ قَطَعَ؟" },
+      "choices": [ { "ar": "اِنْقَطَعَ" }, { "ar": "اِنْفَتَحَ" }, { "ar": "اِنْقَلَبَ" } ],
+      "answer": 0,
+      "hint": "Quel est le verbe de résultat de {ar|قَطَعَ} ?",
+      "explain": "On coupe la corde ({ar|قَطَعَ}), et la corde « se coupe » : {ar|اِنْقَطَعَ}. {ar|اِنْفَتَحَ} est le résultat de {ar|فَتَحَ} (« ouvrir ») et {ar|اِنْقَلَبَ} celui de {ar|قَلَبَ} (« retourner »)."
+    },
+    {
+      "id": "medine-t4.l05.grammar-2#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "فَتَحَ",
+      "answers": ["اِنْفَتَحَ"],
+      "fr": "il a ouvert",
+      "instruction": "Écris le verbe de résultat de ce verbe.",
+      "instructionAr": "اُكْتُبْ مُطَاوِعَ هٰذَا الْفِعْلِ.",
+      "explain": "La hamza et le {ar|ن} devant le verbe {ar|فَتَحَ} : {ar|اِنْفَتَحَ}."
+    },
+    { "id": "medine-t4.l05.grammar-2#7", "type": "present", "item": "w:inkhalaa" },
+    { "id": "medine-t4.l05.grammar-2#8", "type": "present", "item": "w:inshaqqa" },
+    {
+      "id": "medine-t4.l05.grammar-2#9",
+      "type": "sort",
+      "categories": [ { "fr": "l'action (on fait quelque chose à un objet)" }, { "fr": "le résultat (l'objet le subit)" } ],
+      "cards": [
+        { "ar": "كَسَرَ", "category": 0 },
+        { "ar": "فَتَحَ", "category": 0 },
+        { "ar": "قَطَعَ", "category": 0 },
+        { "ar": "خَلَعَ", "category": 0 },
+        { "ar": "اِنْكَسَرَ", "category": 1 },
+        { "ar": "اِنْفَتَحَ", "category": 1 },
+        { "ar": "اِنْقَطَعَ", "category": 1 },
+        { "ar": "اِنْخَلَعَ", "category": 1 }
+      ],
+      "instruction": "L'action ou son résultat ?",
+      "explain": "Le verbe de résultat a la hamza et le {ar|ن} devant : {ar|اِنْكَسَرَ}, {ar|اِنْفَتَحَ}, {ar|اِنْقَطَعَ}, {ar|اِنْخَلَعَ}. L'action est le verbe tout simple."
+    },
+    {
+      "id": "medine-t4.l05.grammar-2#10",
+      "type": "fill_gap",
+      "sentence": "{0} الْبَابُ.",
+      "fr": "La porte s'est ouverte.",
+      "gaps": [ { "answers": ["اِنْفَتَحَ"] } ],
+      "options": ["اِنْفَتَحَ", "فَتَحْتُ", "اِنْصَرَفَ"],
+      "explain": "« La porte s'est ouverte » : le verbe de résultat, {ar|اِنْفَتَحَ}. Après {ar|فَتَحْتُ}, la porte serait à l'accusatif : {ar|فَتَحْتُ الْبَابَ}."
+    },
+    {
+      "id": "medine-t4.l05.grammar-2#11",
+      "type": "order",
+      "fr": "La fenêtre s'est ouverte.",
+      "answers": [["اِنْفَتَحَتِ", "النَّافِذَةُ"]],
+      "punctuation": ".",
+      "explain": "Le verbe est au féminin ({ar|اِنْفَتَحَتِ}, avec une kasra devant l'article) comme {ar|النَّافِذَةُ}, qui est le sujet."
+    }
+  ]
+}

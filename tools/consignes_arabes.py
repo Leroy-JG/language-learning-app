@@ -128,6 +128,8 @@ CONSIGNES = {
     "Touche le verbe de la mesure {ar|فَاعَلَ}.": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ فَاعَلَ.",
     "Touche les verbes de la mesure {ar|فَاعَلَ}.": "عَيِّنِ الْأَفْعَالَ الَّتِي عَلَى وَزْنِ فَاعَلَ.",
     "Touche le verbe de la réponse à la demande.": "عَيِّنِ الْفِعْلَ فِي جَوَابِ الطَّلَبِ.",
+    "Touche le verbe de la mesure {ar|اِنْفَعَلَ}.": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ اِنْفَعَلَ.",
+    "Écris le verbe de résultat de ce verbe.": "اُكْتُبْ مُطَاوِعَ هٰذَا الْفِعْلِ.",
     "Écris l'impératif de ce verbe.": "اُكْتُبْ فِعْلَ الْأَمْرِ مِنْ هٰذَا الْفِعْلِ.",
     "Écris le participe passif de ce verbe.": f"اُكْتُبِ {PARTICIPE_PASSIF} مِنْ هٰذَا الْفِعْلِ.",
     "Écris le nom d'action de ce verbe.": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ.",
@@ -146,6 +148,8 @@ A_PARTIR_DE = {
     "Touche l'outil de condition.": "l15",
     "Touche le prédicat de {ar|صَارَ}.": "l17",
     "Touche le prédicat de {ar|أَصْبَحَ}.": "l17",
+    "Touche le verbe de la mesure {ar|اِنْفَعَلَ}.": "l05",
+    "Écris le verbe de résultat de ce verbe.": "l05",
 }
 
 # « Écris le nom d'outil de ce verbe, sur le modèle {ar|مِفْعَلَةٌ}. » : le modèle est repris tel quel.

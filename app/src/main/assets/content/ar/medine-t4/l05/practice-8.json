@@ -1,0 +1,89 @@
+{
+  "id": "medine-t4.l05.practice-8",
+  "type": "grammar",
+  "title": "« Le jour où… »",
+  "icon": "sun",
+  "screens": [
+    {
+      "id": "medine-t4.l05.practice-8#1",
+      "type": "tip",
+      "title": "Exercice 8 : {ar|يَوْمَ} et la phrase qui le suit",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre revient sur {ar|اِنْكَسَفَتِ الشَّمْسُ يَوْمَ مَاتَ إِبْرَاهِيمُ} : la phrase {ar|مَاتَ إِبْرَاهِيمُ} est le second terme de l'annexion et se trouve en place de génitif ; {ar|يَوْمَ} est le premier terme. Il ajoute un verset (Coran 5:119) où {ar|يَوْمُ} est suivi lui aussi d'une phrase."
+        },
+        {
+          "type": "example",
+          "ar": "هَذَا يَوْمُ يَنْفَعُ الصَّادِقِينَ صِدْقُهُمْ",
+          "fr": "C'est le jour où leur sincérité profitera aux véridiques."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l05.practice-8#2",
+      "type": "spot",
+      "instruction": "Touche le mot qui est annexé à la phrase.",
+      "words": ["هَذَا", "يَوْمُ", "يَنْفَعُ", "الصَّادِقِينَ", "صِدْقُهُمْ"],
+      "answers": [1],
+      "fr": "C'est le jour où leur sincérité profitera aux véridiques.",
+      "explain": "{ar|يَوْمُ} est le premier terme de l'annexion ; le second terme est la phrase {ar|يَنْفَعُ الصَّادِقِينَ صِدْقُهُمْ}."
+    },
+    {
+      "id": "medine-t4.l05.practice-8#3",
+      "type": "question",
+      "prompt": { "fr": "Dans ce verset, quel est le cas de {ar|يَوْمُ} ?" },
+      "choices": [
+        { "fr": "Le nominatif : c'est le prédicat de {ar|هَذَا}" },
+        { "fr": "L'accusatif : c'est un adverbe de temps" },
+        { "fr": "Le génitif : il suit une préposition" }
+      ],
+      "answer": 0,
+      "explain": "Ici {ar|يَوْمُ} a une damma : c'est le prédicat de {ar|هَذَا} (« ceci est le jour… »). Dans {ar|اِنْكَسَفَتِ الشَّمْسُ يَوْمَ مَاتَ إِبْرَاهِيمُ}, il est à l'accusatif, car c'est un adverbe de temps."
+    },
+    {
+      "id": "medine-t4.l05.practice-8#4",
+      "type": "order",
+      "fr": "J'ai voyagé le jour où les résultats sont sortis.",
+      "answers": [["سَافَرْتُ", "يَوْمَ", "ظَهَرَتِ", "النَّتَائِجُ"]],
+      "punctuation": ".",
+      "explain": "{ar|سَافَرْتُ} + {ar|يَوْمَ} + la phrase {ar|ظَهَرَتِ النَّتَائِجُ} (le verbe au féminin, car le sujet est un pluriel de choses)."
+    },
+    {
+      "id": "medine-t4.l05.practice-8#5",
+      "type": "order",
+      "fr": "Je suis tombé malade le jour où le ministre a visité l'université.",
+      "answers": [["مَرِضْتُ", "يَوْمَ", "زَارَ", "الْوَزِيرُ", "الْجَامِعَةَ"]],
+      "punctuation": ".",
+      "explain": "{ar|مَرِضْتُ} + {ar|يَوْمَ} + la phrase {ar|زَارَ الْوَزِيرُ الْجَامِعَةَ} (verbe, sujet, complément d'objet)."
+    },
+    {
+      "id": "medine-t4.l05.practice-8#6",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je suis né le jour où mon grand-père est mort.",
+      "answers": ["وُلِدْتُ يَوْمَ مَاتَ جَدِّي."],
+      "explain": "{ar|وُلِدْتُ} (passif : « je suis né ») + {ar|يَوْمَ} + la phrase {ar|مَاتَ جَدِّي}."
+    },
+    {
+      "id": "medine-t4.l05.practice-8#7",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|هَذَا يَوْمُ يَنْفَعُ الصَّادِقِينَ صِدْقُهُمْ}, {ar|يَوْمُ} est suivi d'une phrase." },
+      "answer": true,
+      "explain": "Oui : {ar|يَنْفَعُ الصَّادِقِينَ صِدْقُهُمْ} est une phrase entière (verbe, complément d'objet, sujet)."
+    },
+    {
+      "id": "medine-t4.l05.practice-8#8",
+      "type": "sort",
+      "categories": [ { "fr": "une phrase" }, { "fr": "un nom" } ],
+      "cards": [
+        { "ar": "يَوْمَ مَاتَ إِبْرَاهِيمُ", "category": 0 },
+        { "ar": "يَوْمَ زَارَ الْوَزِيرُ", "category": 0 },
+        { "ar": "يَوْمَ مَوْتِ إِبْرَاهِيمَ", "category": 1 },
+        { "ar": "يَوْمَ الْجُمُعَةِ", "category": 1 }
+      ],
+      "instruction": "Une phrase ou un nom après {ar|يَوْمَ} ?",
+      "explain": "{ar|مَاتَ إِبْرَاهِيمُ} et {ar|زَارَ الْوَزِيرُ} sont des phrases (un verbe et son sujet). {ar|مَوْتِ إِبْرَاهِيمَ} et {ar|الْجُمُعَةِ} sont des noms."
+    }
+  ]
+}

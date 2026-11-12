@@ -1,0 +1,101 @@
+{
+  "id": "medine-t4.l05.practice-6",
+  "type": "grammar",
+  "title": "La hamza de question",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t4.l05.practice-6#1",
+      "type": "tip",
+      "title": "Exercice 6 : la hamza de question",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "إِذَا دَخَلَتْ هَمْزَةُ الِاسْتِفْهَامِ عَلَى اِنْفَعَلَ حُذِفَتْ هَمْزَةُ الْوَصْلِ.",
+          "fr": "Quand la hamza de question entre sur {ar|اِنْفَعَلَ}, la hamza de liaison tombe."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "اِنْكَسَرَ الْكُوبُ", "fr": "le verre s'est cassé" },
+              "to": { "ar": "أَنْكَسَرَ الْكُوبُ؟", "fr": "le verre s'est-il cassé ?" }
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "On n'écrit qu'un seul alif : la hamza de question prend la place de la hamza de liaison. {ar|أَاِنْكَسَرَ} est faux."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l05.practice-6#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِنْقَلَبَتِ السَّيَّارَةُ.",
+      "answers": ["أَنْقَلَبَتِ السَّيَّارَةُ؟"],
+      "fr": "La voiture s'est renversée.",
+      "instruction": "Pose la question avec la hamza.",
+      "explain": "La hamza de question remplace la hamza de liaison : {ar|أَنْقَلَبَتِ السَّيَّارَةُ؟}."
+    },
+    {
+      "id": "medine-t4.l05.practice-6#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la bonne question : « La porte du restaurant s'est-elle ouverte ? »" },
+      "choices": [
+        { "ar": "أَنْفَتَحَ بَابُ الْمَطْعَمِ؟" },
+        { "ar": "أَاِنْفَتَحَ بَابُ الْمَطْعَمِ؟" },
+        { "ar": "أَفَتَحَ بَابُ الْمَطْعَمِ؟" }
+      ],
+      "answer": 0,
+      "explain": "{ar|أَنْفَتَحَ} : la hamza de question a pris la place de la hamza de liaison. {ar|أَاِنْفَتَحَ} a deux alifs, et {ar|أَفَتَحَ} vient d'un autre verbe (« a-t-il ouvert ? »)."
+    },
+    {
+      "id": "medine-t4.l05.practice-6#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِنْهَزَمَ الْمُشْرِكُونَ.",
+      "answers": ["أَنْهَزَمَ الْمُشْرِكُونَ؟"],
+      "fr": "Les polythéistes ont été vaincus.",
+      "instruction": "Pose la question avec la hamza.",
+      "explain": "{ar|اِنْهَزَمَ} devient {ar|أَنْهَزَمَ} : la hamza de liaison tombe."
+    },
+    {
+      "id": "medine-t4.l05.practice-6#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَسْلَمَ أَبُوكَ.",
+      "answers": ["أَأَسْلَمَ أَبُوكَ؟"],
+      "fr": "Ton père a embrassé l'islam.",
+      "instruction": "Pose la question avec la hamza (écris les deux hamzas).",
+      "explain": "{ar|أَسْلَمَ} commence déjà par une hamza qui ne tombe pas (ce n'est pas une hamza de liaison) : {ar|أَأَسْلَمَ أَبُوكَ؟}, qu'on écrit aussi {ar|آسْلَمَ}."
+    },
+    {
+      "id": "medine-t4.l05.practice-6#6",
+      "type": "spot",
+      "instruction": "Touche le verbe dont la hamza de liaison est tombée.",
+      "words": ["أَنْكَسَرَتْ", "نَظَّارَتُكَ", "أَيْضًا"],
+      "answers": [0],
+      "fr": "Tes lunettes se sont-elles cassées aussi ?",
+      "context": { "dialogue": "medine-t4.l05.dialogue-1#1" },
+      "explain": "{ar|أَنْكَسَرَتْ} est {ar|اِنْكَسَرَتْ} avec la hamza de question : on ne garde qu'un alif."
+    },
+    {
+      "id": "medine-t4.l05.practice-6#7",
+      "type": "true_false",
+      "statement": { "fr": "Devant {ar|أَسْلَمَ}, la hamza de question remplace une hamza de liaison." },
+      "answer": false,
+      "explain": "Non : la hamza de {ar|أَسْلَمَ} est une hamza qui se prononce toujours. Seule la hamza de liaison de {ar|اِنْفَعَلَ} tombe."
+    },
+    {
+      "id": "medine-t4.l05.practice-6#8",
+      "type": "order",
+      "fr": "Le verre s'est-il cassé ?",
+      "answers": [["أَنْكَسَرَ", "الْكُوبُ"]],
+      "punctuation": "؟",
+      "explain": "{ar|أَنْكَسَرَ} (une seule hamza) puis le sujet {ar|الْكُوبُ}."
+    }
+  ]
+}

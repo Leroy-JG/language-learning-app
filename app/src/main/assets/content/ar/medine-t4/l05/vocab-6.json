@@ -1,0 +1,45 @@
+{
+  "id": "medine-t4.l05.vocab-6",
+  "type": "vocabulary",
+  "title": "Des mots pour les exercices",
+  "icon": "pen",
+  "screens": [
+    { "id": "medine-t4.l05.vocab-6#1", "type": "present", "item": "w:qalaba" },
+    { "id": "medine-t4.l05.vocab-6#2", "type": "present", "item": "w:kassara" },
+    {
+      "id": "medine-t4.l05.vocab-6#3",
+      "type": "question",
+      "prompt": { "ar": "مَا مُطَاوِعُ قَلَبَ؟" },
+      "choices": [ { "ar": "اِنْقَلَبَ" }, { "ar": "اِنْقَطَعَ" }, { "ar": "اِنْكَسَرَ" } ],
+      "answer": 0,
+      "hint": "Quel est le verbe de résultat de {ar|قَلَبَ} ?",
+      "explain": "On retourne la voiture ({ar|قَلَبَ}), et elle « se retourne » : {ar|اِنْقَلَبَ}. {ar|اِنْقَطَعَ} est le résultat de {ar|قَطَعَ} et {ar|اِنْكَسَرَ} celui de {ar|كَسَرَ}."
+    },
+    { "id": "medine-t4.l05.vocab-6#4", "type": "present", "item": "w:qattaa" },
+    { "id": "medine-t4.l05.vocab-6#5", "type": "present", "item": "w:habl" },
+    {
+      "id": "medine-t4.l05.vocab-6#6",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:habl",
+      "distractors": ["w:kitab", "w:jidar"]
+    },
+    { "id": "medine-t4.l05.vocab-6#7", "type": "present", "item": "w:bidaa" },
+    {
+      "id": "medine-t4.l05.vocab-6#8",
+      "type": "fill_gap",
+      "sentence": "جَاءَ {0} وَثَلَاثُونَ طَالِبًا.",
+      "fr": "Trente et quelques étudiants sont venus.",
+      "gaps": [ { "answers": ["بِضْعَةٌ"] } ],
+      "options": ["بِضْعَةٌ", "حَبْلٌ", "غَزْوَةٌ"],
+      "explain": "« Quelques » dans « trente et quelques » : {ar|بِضْعَةٌ}. {ar|حَبْلٌ} veut dire « une corde » et {ar|غَزْوَةٌ} « une expédition »."
+    },
+    {
+      "id": "medine-t4.l05.vocab-6#9",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:qalaba", "w:kassara", "w:qattaa", "w:habl"]
+    },
+    { "id": "medine-t4.l05.vocab-6#10", "type": "typing", "ask": "fr", "item": "w:kassara" }
+  ]
+}

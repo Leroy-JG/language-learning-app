@@ -1,0 +1,113 @@
+{
+  "id": "medine-t4.l05.grammar-7",
+  "type": "grammar",
+  "title": "« Le jour où… » : {ar|يَوْمَ} + une phrase",
+  "icon": "sun",
+  "screens": [
+    {
+      "id": "medine-t4.l05.grammar-7#1",
+      "type": "tip",
+      "title": "{ar|يَوْمَ} suivi d'une phrase",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans le texte : {ar|اِنْكَسَفَتِ الشَّمْسُ يَوْمَ مَاتَ إِبْرَاهِيمُ} (« le soleil s'est éclipsé le jour où Ibrāhīm est mort »). Le professeur explique que {ar|يَوْمَ} est le premier terme d'une annexion et que le second terme est la phrase entière {ar|مَاتَ إِبْرَاهِيمُ}."
+        },
+        {
+          "type": "resume",
+          "ar": "الْجُمْلَةُ هُنَا مُضَافٌ إِلَيْهَا، وَهِيَ فِي مَحَلِّ جَرٍّ.",
+          "fr": "Ici, la phrase est le second terme de l'annexion ({ar|مُضَافٌ إِلَيْهِ}) et se trouve en place de génitif."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "يَوْمَ مَاتَ إِبْرَاهِيمُ", "fr": "le jour où Ibrāhīm est mort" },
+              "to": { "ar": "يَوْمَ مَوْتِ إِبْرَاهِيمَ", "fr": "le jour de la mort d'Ibrāhīm" }
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur donne l'équivalent avec un nom : {ar|يَوْمَ مَوْتِ إِبْرَاهِيمَ}. C'est la même annexion, mais avec un nom d'action au lieu d'une phrase."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l05.grammar-7#2",
+      "type": "tip",
+      "title": "Trois exemples du professeur",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Phrase", "Sens"],
+          "rows": [
+            ["{ar|سَافَرْتُ يَوْمَ ظَهَرَتِ النَّتَائِجُ.}", "J'ai voyagé le jour où les résultats sont sortis."],
+            [
+              "{ar|مَرِضْتُ يَوْمَ زَارَ الْوَزِيرُ الْجَامِعَةَ.}",
+              "Je suis tombé malade le jour où le ministre a visité l'université."
+            ],
+            ["{ar|وُلِدْتُ يَوْمَ مَاتَ جَدِّي.}", "Je suis né le jour où mon grand-père est mort."]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans les trois phrases, ce qui suit {ar|يَوْمَ} est un verbe avec son sujet. {ar|يَوْمَ} est à l'accusatif : c'est un adverbe de temps."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l05.grammar-7#3",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|وُلِدْتُ يَوْمَ مَاتَ جَدِّي}, quel mot est le premier terme de l'annexion ?" },
+      "choices": [ { "ar": "يَوْمَ" }, { "ar": "وُلِدْتُ" }, { "ar": "جَدِّي" } ],
+      "answer": 0,
+      "explain": "{ar|يَوْمَ} est annexé à la phrase {ar|مَاتَ جَدِّي}, qui est son second terme."
+    },
+    {
+      "id": "medine-t4.l05.grammar-7#4",
+      "type": "fill_gap",
+      "sentence": "مَرِضْتُ يَوْمَ {0} الْوَزِيرُ الْجَامِعَةَ.",
+      "fr": "Je suis tombé malade le jour où le ministre a visité l'université.",
+      "gaps": [ { "answers": ["زَارَ"] } ],
+      "options": ["زَارَ", "مَاتَ", "ظَهَرَتِ"],
+      "explain": "Le ministre a visité l'université : {ar|زَارَ}. {ar|مَاتَ} veut dire « mourir » et {ar|ظَهَرَتِ} « apparaître »."
+    },
+    {
+      "id": "medine-t4.l05.grammar-7#5",
+      "type": "spot",
+      "instruction": "Touche le verbe qui suit {ar|يَوْمَ}.",
+      "words": ["سَافَرْتُ", "يَوْمَ", "ظَهَرَتِ", "النَّتَائِجُ"],
+      "answers": [2],
+      "fr": "J'ai voyagé le jour où les résultats sont sortis.",
+      "explain": "{ar|ظَهَرَتِ} est le verbe de la phrase annexée à {ar|يَوْمَ}. {ar|سَافَرْتُ} est le verbe de la phrase principale."
+    },
+    {
+      "id": "medine-t4.l05.grammar-7#6",
+      "type": "true_false",
+      "statement": { "fr": "On ne peut mettre qu'un nom après {ar|يَوْمَ}, jamais une phrase." },
+      "answer": false,
+      "explain": "Non : le professeur donne des exemples avec une phrase entière, comme {ar|يَوْمَ مَاتَ إِبْرَاهِيمُ}."
+    },
+    {
+      "id": "medine-t4.l05.grammar-7#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "يَوْمَ مَاتَ إِبْرَاهِيمُ",
+      "answers": ["يَوْمَ مَوْتِ إِبْرَاهِيمَ"],
+      "fr": "le jour où Ibrāhīm est mort",
+      "instruction": "Dis-le avec un nom d'action au lieu du verbe.",
+      "explain": "{ar|مَاتَ} devient le nom d'action {ar|مَوْتٌ}, au génitif ({ar|مَوْتِ}) ; {ar|إِبْرَاهِيمَ}, diptote, prend la fatha."
+    },
+    {
+      "id": "medine-t4.l05.grammar-7#8",
+      "type": "order",
+      "fr": "Je suis né le jour où mon grand-père est mort.",
+      "answers": [["وُلِدْتُ", "يَوْمَ", "مَاتَ", "جَدِّي"]],
+      "punctuation": ".",
+      "explain": "{ar|وُلِدْتُ} (passif) + {ar|يَوْمَ} + la phrase {ar|مَاتَ جَدِّي}."
+    }
+  ]
+}

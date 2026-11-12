@@ -1,0 +1,54 @@
+{
+  "id": "medine-t4.l05.vocab-2",
+  "type": "vocabulary",
+  "title": "Des verres et des lumières",
+  "icon": "window",
+  "screens": [
+    { "id": "medine-t4.l05.vocab-2#1", "type": "present", "item": "w:zujaj" },
+    { "id": "medine-t4.l05.vocab-2#2", "type": "present", "item": "w:takassara" },
+    {
+      "id": "medine-t4.l05.vocab-2#3",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ تَكَسَّرَ؟" },
+      "choices": [ { "ar": "اِنْكَسَرَ" }, { "ar": "تَوَقَّفَ" }, { "ar": "تَكَلَّمَ" } ],
+      "answer": 0,
+      "hint": "Quel est le synonyme de {ar|تَكَسَّرَ} ?",
+      "explain": "Le professeur donne {ar|اِنْكَسَرَ} comme synonyme de {ar|تَكَسَّرَ} (« se briser »). {ar|تَوَقَّفَ} veut dire « s'arrêter » et {ar|تَكَلَّمَ} « parler »."
+    },
+    { "id": "medine-t4.l05.vocab-2#4", "type": "present", "item": "w:intafaa" },
+    { "id": "medine-t4.l05.vocab-2#5", "type": "present", "item": "w:infajara" },
+    {
+      "id": "medine-t4.l05.vocab-2#6",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:infajara",
+      "distractors": ["w:inqataa", "w:intafaa"]
+    },
+    { "id": "medine-t4.l05.vocab-2#7", "type": "present", "item": "w:insarama" },
+    {
+      "id": "medine-t4.l05.vocab-2#8",
+      "type": "fill_gap",
+      "sentence": "{0} النُّورُ فِي اللَّيْلِ.",
+      "fr": "La lumière s'est éteinte pendant la nuit.",
+      "gaps": [ { "answers": ["اِنْطَفَأَ"] } ],
+      "options": ["اِنْطَفَأَ", "اِنْفَجَرَ", "تَكَسَّرَ"],
+      "explain": "Le sens demandé est « s'éteindre » : {ar|اِنْطَفَأَ}. {ar|اِنْفَجَرَ} veut dire « exploser » et {ar|تَكَسَّرَ} « se briser »."
+    },
+    {
+      "id": "medine-t4.l05.vocab-2#9",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:takassara", "w:intafaa", "w:infajara", "w:insarama"]
+    },
+    {
+      "id": "medine-t4.l05.vocab-2#10",
+      "type": "fill_gap",
+      "sentence": "{0} الزُّجَاجُ.",
+      "fr": "Le verre s'est brisé en morceaux.",
+      "gaps": [ { "answers": ["تَكَسَّرَ"] } ],
+      "options": ["تَكَسَّرَ", "اِنْطَفَأَ", "اِنْصَرَمَ"],
+      "explain": "Le verre qui se brise : {ar|تَكَسَّرَ}. {ar|اِنْطَفَأَ} se dit d'une lumière et {ar|اِنْصَرَمَ} du temps."
+    },
+    { "id": "medine-t4.l05.vocab-2#11", "type": "typing", "ask": "fr", "item": "w:intafaa" }
+  ]
+}

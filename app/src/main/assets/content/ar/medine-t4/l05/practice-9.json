@@ -1,0 +1,105 @@
+{
+  "id": "medine-t4.l05.practice-9",
+  "type": "grammar",
+  "title": "Les exemples de {ar|لَوْلَا}",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l05.practice-9#1",
+      "type": "tip",
+      "title": "Quatre exemples du professeur",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Phrase", "Sens"],
+          "rows": [
+            [
+              "{ar|أَنَا مَرِيضٌ فَلَوْلَا الِاخْتِبَارُ مَا حَضَرْتُ الْيَوْمَ.}",
+              "Je suis malade : sans l'examen, je ne serais pas venu aujourd'hui."
+            ],
+            ["{ar|لَوْلَا الشَّمْسُ لَهَلَكَتِ الْأَرْضُ.}", "Sans le soleil, la terre périrait."],
+            ["{ar|لَوْلَا الْحَيَاءُ لَبَكَيْنَا.}", "Sans la pudeur, nous pleurerions."],
+            [
+              "{ar|لَوْلَا أَنَّكَ مُسْتَعْجِلٌ لَدَعَوْتُكَ إِلَى الْبَيْتِ.}",
+              "Si tu n'étais pas pressé, je t'inviterais chez moi."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l05.practice-9#2",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|أَنَا مَرِيضٌ فَلَوْلَا الِاخْتِبَارُ مَا حَضَرْتُ الْيَوْمَ} ?" },
+      "choices": [
+        { "fr": "Je suis malade : sans l'examen, je ne serais pas venu aujourd'hui." },
+        { "fr": "Je suis malade à cause de l'examen." },
+        { "fr": "Je viendrai à l'examen aujourd'hui." }
+      ],
+      "answer": 0,
+      "explain": "L'examen est là, donc je suis venu malgré la maladie. {ar|مَا حَضَرْتُ} dit ce qui ne serait pas arrivé sans l'examen."
+    },
+    {
+      "id": "medine-t4.l05.practice-9#3",
+      "type": "fill_gap",
+      "sentence": "أَنَا مَرِيضٌ فَلَوْلَا الِاخْتِبَارُ {0} الْيَوْمَ.",
+      "fr": "Je suis malade : sans l'examen, je ne serais pas venu aujourd'hui.",
+      "gaps": [ { "answers": ["مَا حَضَرْتُ"] } ],
+      "options": ["مَا حَضَرْتُ", "لَحَضَرْتُ", "حَضَرْتُ"],
+      "explain": "« Je ne serais pas venu » : une réponse négative, {ar|مَا حَضَرْتُ}, sans {ar|لَ}."
+    },
+    {
+      "id": "medine-t4.l05.practice-9#4",
+      "type": "order",
+      "fr": "Sans le soleil, la terre périrait.",
+      "answers": [["لَوْلَا", "الشَّمْسُ", "لَهَلَكَتِ", "الْأَرْضُ"]],
+      "punctuation": ".",
+      "explain": "{ar|لَوْلَا} + le sujet {ar|الشَّمْسُ} ; la réponse affirmative a le {ar|لَ} : {ar|لَهَلَكَتِ الْأَرْضُ}."
+    },
+    {
+      "id": "medine-t4.l05.practice-9#5",
+      "type": "spot",
+      "instruction": "Touche le mot dont le prédicat est supprimé.",
+      "words": ["لَوْلَا", "الْحَيَاءُ", "لَبَكَيْنَا"],
+      "answers": [1],
+      "fr": "Sans la pudeur, nous pleurerions.",
+      "explain": "{ar|الْحَيَاءُ} suit {ar|لَوْلَا} : c'est un sujet dont on sous-entend le prédicat ({ar|مَوْجُودٌ})."
+    },
+    {
+      "id": "medine-t4.l05.practice-9#6",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|لَبَكَيْنَا} a-t-il un {ar|لَ} alors que {ar|مَا حَضَرْتُ} n'en a pas ?" },
+      "choices": [
+        { "fr": "La réponse de {ar|لَبَكَيْنَا} est affirmative ; celle de {ar|مَا حَضَرْتُ} est négative." },
+        { "fr": "Parce que {ar|بَكَى} est un verbe à finale défectueuse." },
+        { "fr": "Parce que le sujet est au pluriel." }
+      ],
+      "answer": 0,
+      "explain": "Le {ar|لَ} s'attache à la réponse affirmative. Une réponse négative ({ar|مَا حَضَرْتُ}) n'en prend pas."
+    },
+    {
+      "id": "medine-t4.l05.practice-9#7",
+      "type": "fill_gap",
+      "sentence": "لَوْلَا {0} مُسْتَعْجِلٌ لَدَعَوْتُكَ إِلَى الْبَيْتِ.",
+      "fr": "Si tu n'étais pas pressé, je t'inviterais chez moi.",
+      "gaps": [ { "answers": ["أَنَّكَ"] } ],
+      "options": ["أَنَّكَ", "أَنَّنِي", "أَنَّهَا"],
+      "explain": "C'est « toi » qui es pressé : {ar|أَنَّكَ}. Avec {ar|أَنَّنِي}, ce serait « moi »."
+    },
+    {
+      "id": "medine-t4.l05.practice-9#8",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|لَوْلَا الْحَيَاءُ لَبَكَيْنَا}, on pleure." },
+      "answer": false,
+      "explain": "Non : la pudeur est là, donc on ne pleure pas. La phrase dit ce qui arriverait sans elle."
+    },
+    {
+      "id": "medine-t4.l05.practice-9#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Sans la pudeur, nous pleurerions.",
+      "answers": ["لَوْلَا الْحَيَاءُ لَبَكَيْنَا."],
+      "explain": "{ar|لَوْلَا} + {ar|الْحَيَاءُ} (sujet) + la réponse avec {ar|لَ} : {ar|لَبَكَيْنَا}."
+    }
+  ]
+}

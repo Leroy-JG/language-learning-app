@@ -1,0 +1,58 @@
+{
+  "id": "medine-t4.l05.vocab-3",
+  "type": "vocabulary",
+  "title": "Éclipses et batailles",
+  "icon": "sun",
+  "screens": [
+    { "id": "medine-t4.l05.vocab-3#1", "type": "present", "item": "w:kusuf" },
+    { "id": "medine-t4.l05.vocab-3#2", "type": "present", "item": "w:inkasafa" },
+    {
+      "id": "medine-t4.l05.vocab-3#3",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ اِنْكَسَفَ؟" },
+      "choices": [ { "ar": "اِنْخَسَفَ" }, { "ar": "تَوَقَّفَ" }, { "ar": "تَكَلَّمَ" } ],
+      "answer": 0,
+      "hint": "Quel est le synonyme de {ar|اِنْكَسَفَ} ?",
+      "explain": "Le professeur donne {ar|اِنْخَسَفَ} comme synonyme de {ar|اِنْكَسَفَ} (« s'éclipser »). {ar|تَوَقَّفَ} veut dire « s'arrêter » et {ar|تَكَلَّمَ} « parler »."
+    },
+    { "id": "medine-t4.l05.vocab-3#4", "type": "present", "item": "w:injala" },
+    {
+      "id": "medine-t4.l05.vocab-3#5",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ اِنْجَلَى؟" },
+      "choices": [ { "ar": "اِنْكَشَفَ" }, { "ar": "تَكَلَّمَ" }, { "ar": "تَكَسَّرَ" } ],
+      "answer": 0,
+      "hint": "Quel est le synonyme de {ar|اِنْجَلَى} ?",
+      "explain": "Le professeur donne {ar|اِنْكَشَفَ} comme synonyme de {ar|اِنْجَلَى} (« se dissiper »). {ar|تَكَلَّمَ} veut dire « parler » et {ar|تَكَسَّرَ} « se briser »."
+    },
+    { "id": "medine-t4.l05.vocab-3#6", "type": "present", "item": "w:hazama" },
+    { "id": "medine-t4.l05.vocab-3#7", "type": "present", "item": "w:inhazama" },
+    {
+      "id": "medine-t4.l05.vocab-3#8",
+      "type": "question",
+      "prompt": { "ar": "مَا مُطَاوِعُ هَزَمَ؟" },
+      "choices": [ { "ar": "اِنْهَزَمَ" }, { "ar": "اِنْفَتَحَ" }, { "ar": "اِنْجَلَى" } ],
+      "answer": 0,
+      "hint": "Quel est le verbe de résultat de {ar|هَزَمَ} ?",
+      "explain": "On vainc l'adversaire ({ar|هَزَمَ}), et il « est vaincu » : {ar|اِنْهَزَمَ}."
+    },
+    { "id": "medine-t4.l05.vocab-3#9", "type": "present", "item": "w:ghazwa" },
+    {
+      "id": "medine-t4.l05.vocab-3#10",
+      "type": "fill_gap",
+      "sentence": "هَزَمَ فَرِيقُنَا فَرِيقَهُمْ، وَ{0} فَرِيقُهُمْ.",
+      "fr": "Notre équipe a battu leur équipe, et leur équipe a été battue.",
+      "gaps": [ { "answers": ["اِنْهَزَمَ"] } ],
+      "options": ["اِنْهَزَمَ", "هَزَمَ", "اِنْطَفَأَ"],
+      "explain": "Leur équipe subit la défaite : le verbe de résultat, {ar|اِنْهَزَمَ}. {ar|هَزَمَ} exigerait un complément d'objet."
+    },
+    {
+      "id": "medine-t4.l05.vocab-3#11",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:kusuf",
+      "distractors": ["w:ghazwa", "w:jisr"]
+    },
+    { "id": "medine-t4.l05.vocab-3#12", "type": "typing", "ask": "fr", "item": "w:injala" }
+  ]
+}
