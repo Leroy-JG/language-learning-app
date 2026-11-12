@@ -1,0 +1,144 @@
+{
+  "id": "medine-t4.l04.grammar-7",
+  "type": "grammar",
+  "title": "Deux notes du livre",
+  "icon": "pen",
+  "screens": [
+    {
+      "id": "medine-t4.l04.grammar-7#1",
+      "type": "tip",
+      "title": "{ar|إِيَّاكَ} + un verbe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tu connais la mise en garde : {ar|إِيَّاكَ وَالْكَذِبَ} (« garde-toi du mensonge »). On peut remplacer le nom par un **verbe** précédé de {ar|أَنْ} : {ar|إِيَّاكَ أَنْ تَكْذِبَ}. Le {ar|وَ} disparaît alors."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "إِيَّاكَ وَالْكَذِبَ", "fr": "Garde-toi du mensonge." },
+              "to": { "ar": "إِيَّاكَ أَنْ تَكْذِبَ", "fr": "Garde-toi de mentir." }
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Le verbe suit la personne de {ar|إِيَّاكَ} (tu), et il est au subjonctif après {ar|أَنْ} : {ar|تَكْذِبَ}."
+        },
+        {
+          "type": "resume",
+          "ar": "تُحْذَفُ الْوَاوُ قَبْلَ الْمَصْدَرِ الْمُؤَوَّلِ.",
+          "fr": "Le {ar|وَ} se supprime devant le nom d'action reconstitué ({ar|أَنْ} + un verbe)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l04.grammar-7#2",
+      "type": "question",
+      "prompt": { "fr": "Que devient le {ar|وَ} de {ar|إِيَّاكَ وَالْكَذِبَ} quand on écrit {ar|أَنْ} + un verbe ?" },
+      "choices": [
+        { "fr": "Il disparaît : {ar|إِيَّاكَ أَنْ تَكْذِبَ}" },
+        { "fr": "Il devient {ar|فَ}" },
+        { "fr": "Il est remplacé par {ar|مِنْ}" }
+      ],
+      "answer": 0,
+      "shuffle": false,
+      "explain": "Le professeur : {ar|تُحْذَفُ الْوَاوُ قَبْلَ الْمَصْدَرِ الْمُؤَوَّلِ}."
+    },
+    {
+      "id": "medine-t4.l04.grammar-7#3",
+      "type": "fill_gap",
+      "sentence": "إِيَّاكَ {0} تَكْذِبَ.",
+      "fr": "Garde-toi de mentir.",
+      "gaps": [ { "answers": ["أَنْ"] } ],
+      "options": ["أَنْ", "لَنْ", "لَمْ"],
+      "explain": "{ar|أَنْ} sans {ar|وَ} : le professeur dit que le {ar|وَ} disparaît devant {ar|أَنْ} + un verbe. {ar|لَنْ} et {ar|لَمْ} sont des négations : elles ne vont pas ici."
+    },
+    {
+      "id": "medine-t4.l04.grammar-7#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "إِيَّاكَ وَالْكَذِبَ",
+      "answers": ["إِيَّاكَ أَنْ تَكْذِبَ"],
+      "fr": "garde-toi de mentir",
+      "instruction": "Remplace le nom par un verbe précédé de {ar|أَنْ}.",
+      "explain": "{ar|الْكَذِبَ} devient {ar|أَنْ تَكْذِبَ} et le {ar|وَ} disparaît : {ar|إِيَّاكَ أَنْ تَكْذِبَ}."
+    },
+    {
+      "id": "medine-t4.l04.grammar-7#5",
+      "type": "tip",
+      "title": "Une préposition de moins",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur ajoute une autre note. Devant un nom d'action reconstitué ({ar|أَنْ} + un verbe), on peut **supprimer la préposition**."
+        },
+        {
+          "type": "table",
+          "header": ["Avec un nom", "Avec {ar|أَنْ} + un verbe"],
+          "rows": [
+            [
+              "{ar|أَعُوذُ بِاللَّهِ مِنَ الْكَذِبِ}",
+              "{ar|أَعُوذُ بِاللَّهِ مِنْ أَنْ أَكُونَ مِنَ الْكَاذِبِينَ} ou {ar|أَعُوذُ بِاللَّهِ أَنْ أَكُونَ مِنَ الْكَاذِبِينَ}"
+            ],
+            [
+              "{ar|أَمَرَنَا اللَّهُ بِالصَّلَاةِ}",
+              "{ar|أَمَرَنَا اللَّهُ بِأَنْ نُصَلِّيَ} ou {ar|أَمَرَنَا اللَّهُ أَنْ نُصَلِّيَ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "{ar|الْكَاذِبِينَ} veut dire « les menteurs » : {ar|أَعُوذُ بِاللَّهِ أَنْ أَكُونَ مِنَ الْكَاذِبِينَ}, « je me réfugie auprès d'Allah de faire partie des menteurs ». Devant un nom ordinaire, la préposition reste obligatoire : {ar|أَعُوذُ بِاللَّهِ مِنَ الْكَذِبِ}."
+        },
+        {
+          "type": "resume",
+          "ar": "يَجُوزُ حَذْفُ حَرْفِ الْجَرِّ قَبْلَ الْمَصْدَرِ الْمُؤَوَّلِ.",
+          "fr": "On peut supprimer la préposition devant le nom d'action reconstitué."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l04.grammar-7#6",
+      "type": "true_false",
+      "statement": { "fr": "Devant un nom ordinaire, on peut supprimer la préposition : {ar|أَعُوذُ بِاللَّهِ الْكَذِبِ}." },
+      "answer": false,
+      "explain": "Non : la suppression n'est permise que devant {ar|أَنْ} + un verbe. Avec un nom, on garde la préposition : {ar|أَعُوذُ بِاللَّهِ مِنَ الْكَذِبِ}."
+    },
+    {
+      "id": "medine-t4.l04.grammar-7#7",
+      "type": "fill_gap",
+      "sentence": "أَمَرَنَا اللَّهُ {0} نُصَلِّيَ.",
+      "fr": "Allah nous a ordonné de prier.",
+      "gaps": [ { "answers": ["بِأَنْ", "أَنْ"] } ],
+      "options": ["بِأَنْ", "أَنْ", "لَمْ"],
+      "explain": "Les deux sont justes : {ar|أَمَرَنَا اللَّهُ بِأَنْ نُصَلِّيَ} (avec la préposition) et {ar|أَمَرَنَا اللَّهُ أَنْ نُصَلِّيَ} (sans elle)."
+    },
+    {
+      "id": "medine-t4.l04.grammar-7#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je me réfugie auprès d'Allah de mentir.",
+      "answers": ["أَعُوذُ بِاللَّهِ أَنْ أَكْذِبَ.", "أَعُوذُ بِاللَّهِ مِنْ أَنْ أَكْذِبَ."],
+      "explain": "{ar|أَعُوذُ بِاللَّهِ} + {ar|أَنْ أَكْذِبَ} (la préposition {ar|مِنْ} est facultative)."
+    },
+    {
+      "id": "medine-t4.l04.grammar-7#9",
+      "type": "order",
+      "fr": "Garde-toi de mentir.",
+      "answers": [["إِيَّاكَ", "أَنْ", "تَكْذِبَ"]],
+      "punctuation": ".",
+      "explain": "{ar|إِيَّاكَ} + {ar|أَنْ} + le verbe à la 2ᵉ personne, au subjonctif."
+    },
+    {
+      "id": "medine-t4.l04.grammar-7#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Gardez-vous de mentir.",
+      "answers": ["إِيَّاكُمْ أَنْ تَكْذِبُوا."],
+      "explain": "Pour « vous » : {ar|إِيَّاكُمْ}, puis {ar|أَنْ تَكْذِبُوا} (le {ar|ن} final tombe après {ar|أَنْ})."
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "id": "medine-t4.l04.revue-1",
+  "type": "review",
+  "title": "Deux lettres ajoutées",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l04.revue-1#1",
+      "type": "tip",
+      "title": "Trois groupes, cinq mesures",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "الْفِعْلُ الثُّلَاثِيُّ الْمَزِيدُ فِيهِ ثَلَاثَةُ أَقْسَامٍ: مَزِيدٌ فِيهِ حَرْفٌ، وَمَزِيدٌ فِيهِ حَرْفَانِ، وَمَزِيدٌ فِيهِ ثَلَاثَةُ أَحْرُفٍ.",
+          "fr": "Le verbe de trois lettres augmenté a trois sortes : une lettre ajoutée, deux lettres ajoutées, ou trois lettres ajoutées."
+        },
+        {
+          "type": "rappel",
+          "ar": "لَهُ خَمْسَةُ أَوْزَانٍ: اِنْفَعَلَ، وَاِفْتَعَلَ، وَتَفَعَّلَ، وَتَفَاعَلَ، وَاِفْعَلَّ.",
+          "fr": "Il a cinq mesures : {ar|اِنْفَعَلَ}, {ar|اِفْتَعَلَ}, {ar|تَفَعَّلَ}, {ar|تَفَاعَلَ} et {ar|اِفْعَلَّ}."
+        },
+        {
+          "type": "table",
+          "header": ["Lettres ajoutées", "Mesures", "Un verbe que tu connais"],
+          "rows": [
+            ["une", "{ar|فَاعَلَ}, {ar|فَعَّلَ}, {ar|أَفْعَلَ}", "{ar|كَاتَبَ}, {ar|أَرْسَلَ}"],
+            [
+              "deux",
+              "{ar|اِنْفَعَلَ}, {ar|اِفْتَعَلَ}, {ar|تَفَعَّلَ}, {ar|تَفَاعَلَ}, {ar|اِفْعَلَّ}",
+              "{ar|اِنْصَرَفَ}, {ar|اِشْتَرَى}, {ar|تَكَلَّمَ}, {ar|تَنَاوَلَ}"
+            ],
+            ["trois", "{ar|اِسْتَفْعَلَ}", "{ar|اِسْتَقْبَلَ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Ce chapitre prolonge le précédent : il s'attarde sur la mesure {ar|تَفَاعَلَ}. Il apporte aussi deux outils de la phrase nominale : {ar|لَيْتَ} et {ar|لَا} de négation du genre."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l04.revue-1#2",
+      "type": "sort",
+      "categories": [ { "ar": "حَرْفٌ" }, { "ar": "حَرْفَانِ" }, { "ar": "ثَلَاثَةُ أَحْرُفٍ" } ],
+      "cards": [
+        { "ar": "كَاتَبَ", "category": 0 },
+        { "ar": "أَرْسَلَ", "category": 0 },
+        { "ar": "تَنَاوَلَ", "category": 1 },
+        { "ar": "اِنْصَرَفَ", "category": 1 },
+        { "ar": "اِشْتَرَى", "category": 1 },
+        { "ar": "اِسْتَقْبَلَ", "category": 2 }
+      ],
+      "instruction": "Combien de lettres sont ajoutées ?",
+      "explain": "{ar|كَاتَبَ} (un alif) et {ar|أَرْسَلَ} (une hamza) : une lettre. {ar|تَنَاوَلَ} ({ar|ت} + alif), {ar|اِنْصَرَفَ} (alif de liaison + {ar|ن}) et {ar|اِشْتَرَى} (alif de liaison + {ar|ت}) : deux lettres. {ar|اِسْتَقْبَلَ} ({ar|اِسْتَ} devant la racine) : trois lettres."
+    },
+    {
+      "id": "medine-t4.l04.revue-1#3",
+      "type": "question",
+      "prompt": { "fr": "Quelles lettres s'ajoutent à la racine dans {ar|تَنَاوَلَ} ?" },
+      "choices": [
+        { "fr": "un {ar|ت} devant et un alif après la 1ʳᵉ lettre" },
+        { "fr": "un alif de liaison et un {ar|ن}" },
+        { "fr": "un {ar|ت} devant et le doublement de la 2ᵉ lettre" }
+      ],
+      "answer": 0,
+      "explain": "{ar|تَنَاوَلَ} : {ar|ت} + {ar|ن} {ar|و} {ar|ل} avec un alif après le {ar|ن}. C'est la mesure {ar|تَفَاعَلَ}. Le doublement de la 2ᵉ lettre est celui de {ar|تَفَعَّلَ}."
+    },
+    {
+      "id": "medine-t4.l04.revue-1#4",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:insarafa", "w:ishtara", "w:tanawala", "w:takallama"]
+    },
+    {
+      "id": "medine-t4.l04.revue-1#5",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|اِنْصَرَفَ}, le {ar|ن} est ajouté juste après l'alif de liaison." },
+      "answer": true,
+      "explain": "Oui : alif de liaison + {ar|ن} + la racine {ar|ص} {ar|ر} {ar|ف}. C'est la mesure {ar|اِنْفَعَلَ}."
+    },
+    {
+      "id": "medine-t4.l04.revue-1#6",
+      "type": "fill_gap",
+      "sentence": "الطَّالِبُ {0} الْكِتَابَ.",
+      "fr": "L'étudiant a acheté le livre.",
+      "gaps": [ { "answers": ["اِشْتَرَى"] } ],
+      "options": ["اِشْتَرَى", "اِنْصَرَفَ", "تَكَلَّمَ"],
+      "explain": "{ar|اِشْتَرَى} veut dire « acheter ». {ar|اِنْصَرَفَ} veut dire « partir » et {ar|تَكَلَّمَ} « parler »."
+    },
+    {
+      "id": "medine-t4.l04.revue-1#7",
+      "type": "order",
+      "fr": "L'étudiant a pris le stylo.",
+      "answers": [["تَنَاوَلَ", "الطَّالِبُ", "الْقَلَمَ"], ["الطَّالِبُ", "تَنَاوَلَ", "الْقَلَمَ"]],
+      "punctuation": ".",
+      "explain": "{ar|تَنَاوَلَ} + le sujet {ar|الطَّالِبُ} (nominatif) + {ar|الْقَلَمَ} (accusatif : c'est le complément d'objet). Le sujet peut aussi passer devant le verbe."
+    },
+    {
+      "id": "medine-t4.l04.revue-1#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'étudiant a parlé avec le professeur.",
+      "answers": [
+        "تَكَلَّمَ الطَّالِبُ مَعَ الْمُدَرِّسِ.",
+        "الطَّالِبُ تَكَلَّمَ مَعَ الْمُدَرِّسِ.",
+        "تَكَلَّمَ الطَّالِبُ مَعَ الْأُسْتَاذِ.",
+        "الطَّالِبُ تَكَلَّمَ مَعَ الْأُسْتَاذِ."
+      ],
+      "explain": "{ar|تَكَلَّمَ} + le sujet {ar|الطَّالِبُ} + {ar|مَعَ الْمُدَرِّسِ} (génitif après {ar|مَعَ})."
+    }
+  ]
+}

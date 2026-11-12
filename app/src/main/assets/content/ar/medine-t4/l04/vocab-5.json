@@ -1,0 +1,63 @@
+{
+  "id": "medine-t4.l04.vocab-5",
+  "type": "vocabulary",
+  "title": "L'examen",
+  "icon": "school",
+  "screens": [
+    { "id": "medine-t4.l04.vocab-5#1", "type": "present", "item": "p:tawala-al-am" },
+    { "id": "medine-t4.l04.vocab-5#2", "type": "present", "item": "w:qada-spend" },
+    {
+      "id": "medine-t4.l04.vocab-5#3",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ طَوَالَ الْعَامِ؟" },
+      "choices": [ { "ar": "طُولَ الْعَامِ" }, { "ar": "كُلَّ يَوْمٍ" }, { "ar": "بَعْدَ الظُّهْرِ" } ],
+      "answer": 0,
+      "hint": "Quel est le synonyme de {ar|طَوَالَ الْعَامِ} ?",
+      "explain": "Le professeur donne {ar|طُولَ الْعَامِ} comme synonyme de {ar|طَوَالَ الْعَامِ} (« toute l'année »). {ar|كُلَّ يَوْمٍ} veut dire « chaque jour » et {ar|بَعْدَ الظُّهْرِ} « après midi »."
+    },
+    { "id": "medine-t4.l04.vocab-5#4", "type": "present", "item": "w:bitaqdir" },
+    { "id": "medine-t4.l04.vocab-5#5", "type": "present", "item": "w:qubayla" },
+    {
+      "id": "medine-t4.l04.vocab-5#6",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|قُبَيْلَ الِامْتِحَانِ} ?" },
+      "choices": [ { "fr": "juste avant l'examen" }, { "fr": "juste après l'examen" }, { "fr": "pendant l'examen" } ],
+      "answer": 0,
+      "shuffle": false,
+      "explain": "{ar|قُبَيْلَ} est le petit de {ar|قَبْلَ} : « un peu avant ». {ar|بَعْدَ} voudrait dire « après »."
+    },
+    { "id": "medine-t4.l04.vocab-5#7", "type": "present", "item": "w:lahw" },
+    { "id": "medine-t4.l04.vocab-5#8", "type": "present", "item": "w:futur" },
+    {
+      "id": "medine-t4.l04.vocab-5#9",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:lahw", "w:futur", "w:bitaqdir", "w:qubayla"]
+    },
+    {
+      "id": "medine-t4.l04.vocab-5#10",
+      "type": "fill_gap",
+      "sentence": "نَجَحْتُ {0} مُمْتَازٍ.",
+      "fr": "J'ai réussi avec la mention excellent.",
+      "gaps": [ { "answers": ["بِتَقْدِيرٍ"] } ],
+      "options": ["بِتَقْدِيرٍ", "قُبَيْلَ", "طَوَالَ"],
+      "explain": "{ar|بِتَقْدِيرٍ مُمْتَازٍ} : « avec la mention excellent ». {ar|قُبَيْلَ} (« juste avant ») et {ar|طَوَالَ} (« tout au long de ») ne vont pas ici."
+    },
+    {
+      "id": "medine-t4.l04.vocab-5#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'étudiant a passé une année à l'université.",
+      "answers": ["قَضَى الطَّالِبُ سَنَةً فِي الْجَامِعَةِ.", "قَضَى الطَّالِبُ عَامًا فِي الْجَامِعَةِ."],
+      "explain": "{ar|قَضَى} + le sujet {ar|الطَّالِبُ} + {ar|سَنَةً} (accusatif : durée) + {ar|فِي الْجَامِعَةِ}. Le professeur donne {ar|سَنَةٌ} et {ar|عَامٌ} comme synonymes."
+    },
+    {
+      "id": "medine-t4.l04.vocab-5#12",
+      "type": "order",
+      "fr": "Nous nous sommes appliqués toute l'année.",
+      "answers": [["اِجْتَهَدْنَا", "طَوَالَ", "الْعَامِ"]],
+      "punctuation": ".",
+      "explain": "{ar|اِجْتَهَدْنَا} + {ar|طَوَالَ} (adverbe de temps, accusatif) + {ar|الْعَامِ} (génitif : complément de {ar|طَوَالَ})."
+    }
+  ]
+}

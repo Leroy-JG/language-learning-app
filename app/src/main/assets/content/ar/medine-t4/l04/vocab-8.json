@@ -1,0 +1,52 @@
+{
+  "id": "medine-t4.l04.vocab-8",
+  "type": "vocabulary",
+  "title": "Des ailes, un mensonge, un sommeil",
+  "icon": "star",
+  "screens": [
+    { "id": "medine-t4.l04.vocab-8#1", "type": "present", "item": "w:janah" },
+    { "id": "medine-t4.l04.vocab-8#2", "type": "present", "item": "w:kadhib" },
+    {
+      "id": "medine-t4.l04.vocab-8#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:janah",
+      "distractors": ["w:bayt", "w:dars"]
+    },
+    { "id": "medine-t4.l04.vocab-8#4", "type": "present", "item": "w:zina" },
+    { "id": "medine-t4.l04.vocab-8#5", "type": "present", "item": "w:hasad" },
+    {
+      "id": "medine-t4.l04.vocab-8#6",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:hasad",
+      "distractors": ["w:fikra", "w:imtihan"]
+    },
+    { "id": "medine-t4.l04.vocab-8#7", "type": "present", "item": "w:nawm" },
+    {
+      "id": "medine-t4.l04.vocab-8#8",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:janah", "w:kadhib", "w:zina", "w:hasad"]
+    },
+    {
+      "id": "medine-t4.l04.vocab-8#9",
+      "type": "question",
+      "prompt": { "ar": "مَا جَمْعُ جَنَاحٍ؟" },
+      "choices": [ { "ar": "أَجْنِحَةٌ" }, { "ar": "أَنْوَارٌ" }, { "ar": "أَقْلَامٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le pluriel de {ar|جَنَاحٍ} ?",
+      "explain": "Le pluriel de {ar|جَنَاحٌ} est {ar|أَجْنِحَةٌ}. {ar|أَنْوَارٌ} est le pluriel de {ar|نُورٌ} (« une lumière ») et {ar|أَقْلَامٌ} celui de {ar|قَلَمٌ} (« un stylo »)."
+    },
+    {
+      "id": "medine-t4.l04.vocab-8#10",
+      "type": "fill_gap",
+      "sentence": "لِلطَّائِرِ {0}.",
+      "fr": "L'oiseau a deux ailes.",
+      "gaps": [ { "answers": ["جَنَاحَانِ"] } ],
+      "options": ["جَنَاحَانِ", "جَنَاحٌ", "أَجْنِحَةٌ"],
+      "explain": "« Deux ailes » : le duel {ar|جَنَاحَانِ}. {ar|جَنَاحٌ} est une seule aile et {ar|أَجْنِحَةٌ} un pluriel (trois ailes ou plus)."
+    },
+    { "id": "medine-t4.l04.vocab-8#11", "type": "typing", "ask": "fr", "item": "w:nawm" }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "medine-t4.l04.vocab-3",
+  "type": "vocabulary",
+  "title": "Optimiste ou pessimiste",
+  "icon": "star",
+  "screens": [
+    { "id": "medine-t4.l04.vocab-3#1", "type": "present", "item": "w:tafaala" },
+    { "id": "medine-t4.l04.vocab-3#2", "type": "present", "item": "w:tashaama" },
+    {
+      "id": "medine-t4.l04.vocab-3#3",
+      "type": "question",
+      "prompt": { "ar": "مَا ضِدُّ تَفَاءَلَ؟" },
+      "choices": [ { "ar": "تَشَاءَمَ" }, { "ar": "تَكَلَّمَ" }, { "ar": "اِنْصَرَفَ" } ],
+      "answer": 0,
+      "hint": "Quel est le contraire de {ar|تَفَاءَلَ} ?",
+      "explain": "Le professeur donne {ar|تَشَاءَمَ} (« être pessimiste ») comme contraire de {ar|تَفَاءَلَ} (« être optimiste »). {ar|تَكَلَّمَ} veut dire « parler » et {ar|اِنْصَرَفَ} « partir »."
+    },
+    { "id": "medine-t4.l04.vocab-3#4", "type": "present", "item": "w:takasala" },
+    { "id": "medine-t4.l04.vocab-3#5", "type": "present", "item": "w:tathaaba" },
+    {
+      "id": "medine-t4.l04.vocab-3#6",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:takasala",
+      "distractors": ["w:najaha", "w:shariba"]
+    },
+    { "id": "medine-t4.l04.vocab-3#7", "type": "present", "item": "w:munawwim" },
+    { "id": "medine-t4.l04.vocab-3#8", "type": "present", "item": "w:taab" },
+    {
+      "id": "medine-t4.l04.vocab-3#9",
+      "type": "question",
+      "prompt": { "ar": "مَا ضِدُّ مُنَوِّمٍ؟" },
+      "choices": [ { "ar": "مُوقِظٌ" }, { "ar": "مُمْتَازٌ" }, { "ar": "سَهْلٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le contraire de {ar|مُنَوِّمٍ} ?",
+      "explain": "Le professeur donne {ar|مُوقِظٌ} (« qui réveille ») et {ar|مُنَشِّطٌ} (« qui stimule ») comme contraires de {ar|مُنَوِّمٌ}. {ar|مُمْتَازٌ} veut dire « excellent » et {ar|سَهْلٌ} « facile »."
+    },
+    {
+      "id": "medine-t4.l04.vocab-3#10",
+      "type": "question",
+      "prompt": { "ar": "مَا ضِدُّ تَكَاسَلَ؟" },
+      "choices": [ { "ar": "تَجَاهَدَ" }, { "ar": "تَنَاوَلَ" }, { "ar": "اِنْصَرَفَ" } ],
+      "answer": 0,
+      "hint": "Quel est le contraire de {ar|تَكَاسَلَ} ?",
+      "explain": "Le professeur donne {ar|تَجَاهَدَ} comme contraire de {ar|تَكَاسَلَ} : on se montre paresseux, ou on fait un effort. {ar|تَنَاوَلَ} veut dire « prendre » et {ar|اِنْصَرَفَ} « partir »."
+    },
+    {
+      "id": "medine-t4.l04.vocab-3#11",
+      "type": "fill_gap",
+      "sentence": "الطَّالِبُ {0} فِي الدَّرْسِ.",
+      "fr": "L'étudiant bâille pendant le cours.",
+      "gaps": [ { "answers": ["يَتَثَاءَبُ"] } ],
+      "options": ["يَتَثَاءَبُ", "يَتَكَاسَلُ", "يَتَفَاءَلُ"],
+      "explain": "Le sens demandé est « bâiller » : {ar|يَتَثَاءَبُ}. {ar|يَتَكَاسَلُ} veut dire « il fait le paresseux » et {ar|يَتَفَاءَلُ} « il est optimiste »."
+    },
+    { "id": "medine-t4.l04.vocab-3#12", "type": "typing", "ask": "fr", "item": "w:tashaama" }
+  ]
+}

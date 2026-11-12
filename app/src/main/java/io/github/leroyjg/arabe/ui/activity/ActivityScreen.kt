@@ -170,6 +170,7 @@ fun ActivityScreen(activityId: String, onClose: () -> Unit) {
                 LocalReadingPrefs provides shown,
                 LocalInstructionStyle provides instructionStyle,
                 LocalRulesInArabic provides Immersion.rulesInArabic(immersion, settings.instructionSetting),
+                LocalWordsInArabic provides Immersion.wordsInArabic(immersion, settings.instructionSetting),
             ) {
                 Player(vm, Playback(ready.course, container.audio), onClose)
             }
@@ -231,6 +232,7 @@ fun ReviewSessionScreen(kind: String, topicId: String?, filter: String?, onClose
             CompositionLocalProvider(
                 LocalInstructionStyle provides Immersion.styleFor(0, settings.instructionSetting),
                 LocalRulesInArabic provides Immersion.rulesInArabic(0, settings.instructionSetting),
+                LocalWordsInArabic provides Immersion.wordsInArabic(0, settings.instructionSetting),
             ) {
                 Player(vm, Playback(course, container.audio), onClose)
             }

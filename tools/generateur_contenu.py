@@ -27,7 +27,7 @@ def fr(s):
 
 def conv(o, key=None):
     if isinstance(o, str):
-        return o if key in ("ar", "id", "sentence", "answers", "words", "options", "distractors") else fr(o)
+        return o if key in ("ar", "id", "sentence", "answers", "words", "options", "distractors", "synonyms", "antonyms") else fr(o)
     if isinstance(o, list):
         return [conv(x, key) for x in o]
     if isinstance(o, dict):
@@ -106,14 +106,14 @@ def fill(sentence, fr_, answers, options, context=None, explain=None, instructio
     d = {"type": "fill_gap", "sentence": sentence, "fr": fr_, "gaps": [{"answers": g} for g in gaps], "options": options}
     return _extra(d, instruction, context, explain)
 
-def order(fr_, answers, punct=None, distractors=None, explain=None, instruction=None):
+def order(fr_, answers, punct=None, distractors=None, explain=None, instruction=None, context=None):
     d = {"type": "order", "fr": fr_, "answers": answers}
     if punct: d["punctuation"] = punct
     if distractors: d["distractors"] = distractors
-    return _extra(d, instruction, None, explain)
+    return _extra(d, instruction, context, explain)
 
 def typ_item(item): return {"type": "typing", "ask": "fr", "item": item}
-def typ_fr(fr_, answers, explain=None): return _extra({"type": "typing", "ask": "fr", "fr": fr_, "answers": answers}, None, None, explain)
+def typ_fr(fr_, answers, explain=None, context=None): return _extra({"type": "typing", "ask": "fr", "fr": fr_, "answers": answers}, None, context, explain)
 def typ_audio(fr_, answers, explain=None): return _extra({"type": "typing", "ask": "audio", "fr": fr_, "answers": answers}, None, None, explain)
 def typ_q(question, answers, fr_, context=None, instruction=None, explain=None):
     d = {"type": "typing", "ask": "question", "question": question, "answers": answers, "fr": fr_}
@@ -128,10 +128,11 @@ def _choice(c):
     if isinstance(c, tuple): return {"ar": c[1]}
     return {"fr": c}
 
-def qst(prompt, choices, answer, context=None, explain=None, shuffle=True, instruction=None):
+def qst(prompt, choices, answer, context=None, explain=None, shuffle=True, instruction=None, hint=None):
     pr = {"fr": prompt} if isinstance(prompt, str) else prompt
     d = {"type": "question", "prompt": pr, "choices": [_choice(c) for c in choices], "answer": answer}
     if not shuffle: d["shuffle"] = False
+    if hint: d["hint"] = hint
     return _extra(d, instruction, context, explain)
 
 def _cat(c):
@@ -146,9 +147,10 @@ def sort(instruction, categories, cards, explain=None):
         else: cs.append({"fr": c[1], "category": c[2]})
     return _extra({"type": "sort", "categories": cats, "cards": cs}, instruction, None, explain)
 
-def spot(instruction, words, answers, fr_=None, explain=None):
+def spot(instruction, words, answers, fr_=None, explain=None, context=None):
     d = {"type": "spot", "instruction": instruction, "words": words, "answers": answers}
     if fr_: d["fr"] = fr_
+    if context: d["context"] = context
     if explain: d["explain"] = explain
     return d
 
@@ -177,10 +179,12 @@ def activity(name, type_, title, icon, screens):
     write(f"{name}.json", obj)
     return obj
 
-def item(id_, ar, fr_, translit, gender=None, plural=None, icon=None, note=None, example=None):
+def item(id_, ar, fr_, translit, gender=None, plural=None, icon=None, note=None, example=None, synonyms=None, antonyms=None):
     kind = "phrase" if id_.startswith("p:") else "word"
     d = {"id": id_, "kind": kind, "ar": ar, "fr": fr_, "translit": translit}
     if plural: d["plural"] = plural
+    if synonyms: d["synonyms"] = list(synonyms)
+    if antonyms: d["antonyms"] = list(antonyms)
     if icon: d["icon"] = icon
     if gender: d["gender"] = gender
     if note: d["note"] = note

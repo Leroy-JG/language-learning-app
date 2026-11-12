@@ -1,0 +1,149 @@
+{
+  "id": "medine-t4.l04.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l04.quiz#1",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ تَشَاجَرَ؟" },
+      "choices": [ { "ar": "تَخَاصَمَ" }, { "ar": "تَنَاوَلَ" }, { "ar": "اِنْصَرَفَ" } ],
+      "answer": 0,
+      "hint": "Quel est le synonyme de {ar|تَشَاجَرَ} ?",
+      "explain": "Le professeur donne {ar|تَخَاصَمَ} comme synonyme de {ar|تَشَاجَرَ} (« se disputer »). {ar|تَنَاوَلَ} veut dire « prendre » et {ar|اِنْصَرَفَ} « partir »."
+    },
+    {
+      "id": "medine-t4.l04.quiz#2",
+      "type": "spot",
+      "instruction": "Touche le verbe de la mesure {ar|تَفَاعَلَ}.",
+      "words": ["تَصَافَحَ", "الطُّلَّابُ", "فِي", "الْفَصْلِ"],
+      "answers": [0],
+      "fr": "Les étudiants se sont serré la main en classe.",
+      "explain": "{ar|تَصَافَحَ} : {ar|ت} devant la racine et un alif après la 1ʳᵉ lettre. C'est la mesure {ar|تَفَاعَلَ}."
+    },
+    {
+      "id": "medine-t4.l04.quiz#3",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَضَارَبَ",
+      "answers": ["يَتَضَارَبُ"],
+      "fr": "il se bat",
+      "instruction": "Écris le présent de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|يَ} + le passé sans sa fatha finale : {ar|يَتَضَارَبُ}. Pas de damma : le passé a cinq lettres."
+    },
+    {
+      "id": "medine-t4.l04.quiz#4",
+      "type": "true_false",
+      "statement": { "fr": "Le présent de {ar|تَضَارَبَ} commence par {ar|يُ}, avec une damma." },
+      "answer": false,
+      "explain": "Non : {ar|تَضَارَبَ} a cinq lettres au passé, donc la première lettre du présent prend une fatha : {ar|يَتَضَارَبُ}. La damma est pour les verbes de quatre lettres."
+    },
+    {
+      "id": "medine-t4.l04.quiz#5",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|تَغَافَلَ} ?" },
+      "choices": [ { "fr": "il a fait le distrait" }, { "fr": "il a oublié" }, { "fr": "il a dormi" } ],
+      "answer": 0,
+      "explain": "La mesure {ar|تَفَاعَلَ} dit souvent « faire semblant » : {ar|تَغَافَلَ} (de {ar|غَافِلٌ}), « il a fait le distrait »."
+    },
+    {
+      "id": "medine-t4.l04.quiz#6",
+      "type": "question",
+      "prompt": { "ar": "مَا ضِدُّ تَفَاءَلَ؟" },
+      "choices": [ { "ar": "تَشَاءَمَ" }, { "ar": "تَكَلَّمَ" }, { "ar": "اِنْصَرَفَ" } ],
+      "answer": 0,
+      "hint": "Quel est le contraire de {ar|تَفَاءَلَ} ?",
+      "explain": "Le professeur donne {ar|تَشَاءَمَ} comme contraire de {ar|تَفَاءَلَ} : être pessimiste, être optimiste."
+    },
+    {
+      "id": "medine-t4.l04.quiz#7",
+      "type": "fill_gap",
+      "sentence": "{0} الْمُدَرِّسَ يَعُودُ.",
+      "fr": "Si seulement le professeur revenait !",
+      "gaps": [ { "answers": ["لَيْتَ"] } ],
+      "options": ["لَيْتَ", "إِنَّ", "كَأَنَّ"],
+      "explain": "Un souhait : {ar|لَيْتَ}. {ar|إِنَّ} dirait « certes » et {ar|كَأَنَّ} « comme si »."
+    },
+    {
+      "id": "medine-t4.l04.quiz#8",
+      "type": "order",
+      "fr": "Si seulement j'avais beaucoup d'argent !",
+      "answers": [["لَيْتَ", "لِي", "مَالًا", "كَثِيرًا"]],
+      "punctuation": "!",
+      "explain": "{ar|لَيْتَ} + {ar|لِي} (le prédicat) + le nom à l'accusatif {ar|مَالًا} + son adjectif {ar|كَثِيرًا} (accusatif aussi)."
+    },
+    {
+      "id": "medine-t4.l04.quiz#9",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|لَا رَجُلَ فِي الْبَيْتِ}, comment est {ar|رَجُلَ} ?" },
+      "choices": [
+        { "fr": "invariable, sur la marque de son accusatif (la fatha)" },
+        { "fr": "au nominatif" },
+        { "fr": "au génitif" }
+      ],
+      "answer": 0,
+      "shuffle": false,
+      "explain": "Le nom simple de la {ar|لَا} de négation du genre est invariable, sur ce qui marque son accusatif : la fatha, sans tanwin."
+    },
+    {
+      "id": "medine-t4.l04.quiz#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Il n'y a aucun désaccord sur cette question.",
+      "answers": ["لَا خِلَافَ فِي هٰذِهِ الْمَسْأَلَةِ.", "لَا خِلَافَ فِيهَا."],
+      "explain": "{ar|لَا} + {ar|خِلَافَ} (fatha, sans tanwin) + {ar|فِي هٰذِهِ الْمَسْأَلَةِ}."
+    },
+    {
+      "id": "medine-t4.l04.quiz#11",
+      "type": "true_false",
+      "statement": { "fr": "Pour que {ar|لَا} agisse comme {ar|إِنَّ}, son nom et son prédicat doivent être indéfinis." },
+      "answer": true,
+      "explain": "C'est la première des trois conditions du professeur."
+    },
+    {
+      "id": "medine-t4.l04.quiz#12",
+      "type": "question",
+      "prompt": { "ar": "مَا جَمْعُ أَعْرَجَ؟" },
+      "choices": [ { "ar": "عُرْجٌ" }, { "ar": "رِجَالٌ" }, { "ar": "طُلَّابٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le pluriel de {ar|أَعْرَجَ} ?",
+      "explain": "Le pluriel de {ar|أَعْرَجُ} est {ar|عُرْجٌ} (modèle {ar|فُعْلٌ}). {ar|رِجَالٌ} est le pluriel de {ar|رَجُلٌ} et {ar|طُلَّابٌ} celui de {ar|طَالِبٌ}."
+    },
+    {
+      "id": "medine-t4.l04.quiz#13",
+      "type": "fill_gap",
+      "sentence": "حَامِدٌ ذَكِيٌّ وَ{0} كَسْلَانُ.",
+      "fr": "Hāmid est intelligent, mais il est paresseux.",
+      "gaps": [ { "answers": ["لَكِنَّهُ"] } ],
+      "options": ["لَكِنَّهُ", "لَيْتَهُ", "إِنَّهُ"],
+      "explain": "« Mais » : {ar|لَكِنَّ}, avec le pronom {ar|هُ} : {ar|لَكِنَّهُ}. {ar|لَيْتَهُ} dirait « si seulement il… »."
+    },
+    {
+      "id": "medine-t4.l04.quiz#14",
+      "type": "fill_gap",
+      "sentence": "إِيَّاكُمْ {0} تَكْذِبُوا.",
+      "fr": "Gardez-vous de mentir.",
+      "gaps": [ { "answers": ["أَنْ"] } ],
+      "options": ["أَنْ", "لَنْ", "لَمْ"],
+      "explain": "Devant {ar|أَنْ} + un verbe, le {ar|وَ} de la mise en garde disparaît : {ar|إِيَّاكُمْ أَنْ تَكْذِبُوا}."
+    },
+    {
+      "id": "medine-t4.l04.quiz#15",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les deux étudiants se sont serré la main.",
+      "answers": ["تَصَافَحَ الطَّالِبَانِ.", "الطَّالِبَانِ تَصَافَحَا."],
+      "explain": "{ar|تَصَافَحَ} + le sujet au duel {ar|الطَّالِبَانِ}. Si le sujet vient d'abord, le verbe s'accorde au duel : {ar|تَصَافَحَا}."
+    },
+    {
+      "id": "medine-t4.l04.quiz#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Si seulement nous nous entraidions !",
+      "answers": ["لَيْتَنَا نَتَعَاوَنُ."],
+      "explain": "{ar|لَيْتَنَا} (« si seulement nous… ») + le présent {ar|نَتَعَاوَنُ} (le {ar|نَ} de « nous »)."
+    }
+  ]
+}

@@ -503,6 +503,18 @@ private fun WordRow(
                             ArabicText(plural, size = 22.sp)
                         }
                     }
+                    if (item.synonyms.isNotEmpty()) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(stringResource(R.string.synonym_label), style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
+                            ArabicText(item.synonyms.joinToString(" ، "), size = 22.sp)
+                        }
+                    }
+                    if (item.antonyms.isNotEmpty()) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(stringResource(R.string.antonym_label), style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
+                            ArabicText(item.antonyms.joinToString(" ، "), size = 22.sp)
+                        }
+                    }
                     item.example?.let { ex ->
                         Column(
                             Modifier.fillMaxWidth().background(scheme.surfaceVariant, RoundedCornerShape(12.dp)).padding(10.dp),

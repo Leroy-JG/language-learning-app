@@ -1,0 +1,115 @@
+{
+  "id": "medine-t4.l04.revue-3",
+  "type": "review",
+  "title": "Les six lettres de la famille de {ar|إِنَّ}",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l04.revue-3#1",
+      "type": "tip",
+      "title": "Les six lettres",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "هِيَ سِتَّةٌ، وَهِيَ: إِنَّ، وَأَنَّ، وَكَأَنَّ، وَلَكِنَّ، وَلَيْتَ، وَلَعَلَّ.",
+          "fr": "Elles sont six : {ar|إِنَّ}, {ar|أَنَّ}, {ar|كَأَنَّ}, {ar|لَكِنَّ}, {ar|لَيْتَ} et {ar|لَعَلَّ}."
+        },
+        {
+          "type": "rappel",
+          "ar": "تَدْخُلُ هٰذِهِ الْأَحْرُفُ عَلَى الْمُبْتَدَأِ وَالْخَبَرِ، فَتَنْصِبُ الْأَوَّلَ، وَيُسَمَّى اسْمَهَا، وَتَرْفَعُ الْآخَرَ، وَيُسَمَّى خَبَرَهَا.",
+          "fr": "Ces lettres entrent sur le sujet et le prédicat : elles mettent le premier à l'accusatif (on l'appelle leur nom) et le second au nominatif (on l'appelle leur prédicat)."
+        },
+        {
+          "type": "table",
+          "header": ["Lettre", "Sens", "Exemple du professeur"],
+          "rows": [
+            ["{ar|إِنَّ}, {ar|أَنَّ}", "confirmation ({ar|التَّوْكِيدُ})", "{ar|إِنَّ اللَّهَ شَدِيدُ الْعِقَابِ}"],
+            [
+              "{ar|كَأَنَّ}",
+              "comparaison ({ar|التَّشْبِيهُ}), parfois supposition ({ar|الظَّنُّ})",
+              "{ar|كَأَنَّ الْعِلْمَ نُورٌ} ; {ar|كَأَنِّي أَعْرِفُكَ}"
+            ],
+            ["{ar|لَكِنَّ}", "rectification ({ar|الِاسْتِدْرَاكُ})", "{ar|حَامِدٌ ذَكِيٌّ وَلَكِنَّهُ كَسْلَانُ}"],
+            ["{ar|لَيْتَ}", "souhait ({ar|التَّمَنِّي})", "{ar|لَيْتَ الشَّبَابَ يَعُودُ}"],
+            [
+              "{ar|لَعَلَّ}",
+              "espoir ({ar|التَّرَجِّي}) et crainte ({ar|الْإِشْفَاقُ})",
+              "{ar|لَعَلَّ اللَّهَ يَغْفِرُ لِي} ; {ar|لَعَلَّ الْجَرِيحَ يَمُوتُ}"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l04.revue-3#2",
+      "type": "sort",
+      "categories": [ { "fr": "confirmation" }, { "fr": "comparaison" }, { "fr": "rectification" } ],
+      "cards": [
+        { "ar": "إِنَّ اللَّهَ غَفُورٌ", "category": 0 },
+        { "ar": "كَأَنَّ الْعِلْمَ نُورٌ", "category": 1 },
+        { "ar": "حَامِدٌ ذَكِيٌّ وَلَكِنَّهُ كَسْلَانُ", "category": 2 }
+      ],
+      "instruction": "Quel sens ?",
+      "explain": "{ar|إِنَّ} confirme, {ar|كَأَنَّ} compare (« comme »), {ar|لَكِنَّ} rectifie (« mais »)."
+    },
+    {
+      "id": "medine-t4.l04.revue-3#3",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|لَعَلَّ} ?" },
+      "choices": [ { "fr": "peut-être, j'espère que" }, { "fr": "si seulement" }, { "fr": "comme si" } ],
+      "answer": 0,
+      "shuffle": false,
+      "explain": "{ar|لَعَلَّ} exprime l'espoir (ou la crainte). {ar|لَيْتَ} veut dire « si seulement » et {ar|كَأَنَّ} « comme si »."
+    },
+    {
+      "id": "medine-t4.l04.revue-3#4",
+      "type": "spot",
+      "instruction": "Touche le mot que {ar|إِنَّ} met à l'accusatif.",
+      "words": ["إِنَّ", "اللَّهَ", "غَفُورٌ"],
+      "answers": [1],
+      "fr": "Certes, Allah est Très Pardonneur.",
+      "explain": "{ar|اللَّهَ} est le nom de {ar|إِنَّ} (accusatif). {ar|غَفُورٌ} est son prédicat (nominatif)."
+    },
+    {
+      "id": "medine-t4.l04.revue-3#5",
+      "type": "fill_gap",
+      "sentence": "{0} الْعِلْمَ نُورٌ.",
+      "fr": "Le savoir est comme une lumière.",
+      "gaps": [ { "answers": ["كَأَنَّ"] } ],
+      "options": ["كَأَنَّ", "لَكِنَّ", "لَيْتَ"],
+      "explain": "« Comme » : {ar|كَأَنَّ}. {ar|لَيْتَ الْعِلْمَ نُورٌ} voudrait dire « si seulement le savoir était une lumière »."
+    },
+    {
+      "id": "medine-t4.l04.revue-3#6",
+      "type": "fill_gap",
+      "sentence": "{0} اللَّهَ يَغْفِرُ لِي.",
+      "fr": "J'espère qu'Allah me pardonnera.",
+      "gaps": [ { "answers": ["لَعَلَّ"] } ],
+      "options": ["لَعَلَّ", "لَيْتَ", "لَكِنَّ"],
+      "explain": "L'espoir se dit {ar|لَعَلَّ}. {ar|لَيْتَ} dirait « si seulement » et {ar|لَكِنَّ} « mais »."
+    },
+    {
+      "id": "medine-t4.l04.revue-3#7",
+      "type": "true_false",
+      "statement": { "fr": "{ar|كَأَنَّ} peut aussi exprimer la supposition : {ar|كَأَنِّي أَعْرِفُكَ}." },
+      "answer": true,
+      "explain": "Oui, le professeur le dit : {ar|وَقَدْ تُفِيدُ الظَّنَّ} ; {ar|كَأَنِّي أَعْرِفُكَ} veut dire « il me semble que je te connais »."
+    },
+    {
+      "id": "medine-t4.l04.revue-3#8",
+      "type": "order",
+      "fr": "Certes, Allah est Très Pardonneur.",
+      "answers": [["إِنَّ", "اللَّهَ", "غَفُورٌ"]],
+      "punctuation": ".",
+      "explain": "{ar|إِنَّ} + son nom à l'accusatif ({ar|اللَّهَ}) + son prédicat au nominatif ({ar|غَفُورٌ})."
+    },
+    {
+      "id": "medine-t4.l04.revue-3#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Il me semble que je te connais.",
+      "answers": ["كَأَنِّي أَعْرِفُكَ."],
+      "explain": "{ar|كَأَنِّي} (« comme si je… ») + {ar|أَعْرِفُكَ} (« je te connais »)."
+    }
+  ]
+}

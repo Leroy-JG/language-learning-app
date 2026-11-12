@@ -1,0 +1,55 @@
+{
+  "id": "medine-t4.l04.vocab-2",
+  "type": "vocabulary",
+  "title": "Les surnoms",
+  "icon": "speech",
+  "screens": [
+    { "id": "medine-t4.l04.vocab-2#1", "type": "present", "item": "w:tanabaza" },
+    { "id": "medine-t4.l04.vocab-2#2", "type": "present", "item": "w:laqab" },
+    {
+      "id": "medine-t4.l04.vocab-2#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:laqab",
+      "distractors": ["w:bayt", "w:kitab"]
+    },
+    { "id": "medine-t4.l04.vocab-2#4", "type": "present", "item": "w:suu" },
+    { "id": "medine-t4.l04.vocab-2#5", "type": "present", "item": "w:tadaraba" },
+    {
+      "id": "medine-t4.l04.vocab-2#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:tanabaza", "w:laqab", "w:suu", "w:tadaraba"]
+    },
+    {
+      "id": "medine-t4.l04.vocab-2#7",
+      "type": "question",
+      "prompt": { "ar": "مَا جَمْعُ لَقَبٍ؟" },
+      "choices": [ { "ar": "أَلْقَابٌ" }, { "ar": "أَلْوَانٌ" }, { "ar": "كُتُبٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le pluriel de {ar|لَقَبٍ} ?",
+      "explain": "Le pluriel de {ar|لَقَبٌ} est {ar|أَلْقَابٌ} (le professeur l'écrit dans son tableau). {ar|أَلْوَانٌ} est le pluriel de {ar|لَوْنٌ} (« une couleur ») et {ar|كُتُبٌ} celui de {ar|كِتَابٌ}."
+    },
+    { "id": "medine-t4.l04.vocab-2#8", "type": "present", "item": "w:aawar" },
+    { "id": "medine-t4.l04.vocab-2#9", "type": "present", "item": "w:aaraj" },
+    {
+      "id": "medine-t4.l04.vocab-2#10",
+      "type": "question",
+      "prompt": { "ar": "مَا جَمْعُ أَعْرَجَ؟" },
+      "choices": [ { "ar": "عُرْجٌ" }, { "ar": "رِجَالٌ" }, { "ar": "طُلَّابٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le pluriel de {ar|أَعْرَجَ} ?",
+      "explain": "Le pluriel de {ar|أَعْرَجُ} est {ar|عُرْجٌ}. {ar|رِجَالٌ} est le pluriel de {ar|رَجُلٌ} et {ar|طُلَّابٌ} celui de {ar|طَالِبٌ}."
+    },
+    {
+      "id": "medine-t4.l04.vocab-2#11",
+      "type": "fill_gap",
+      "sentence": "لَا تَقُلْ لِصَدِيقِكَ: يَا {0}!",
+      "fr": "Ne dis pas à ton ami : « Hé, le borgne ! »",
+      "gaps": [ { "answers": ["أَعْوَرُ"] } ],
+      "options": ["أَعْوَرُ", "أَعْرَجُ", "صَدِيقٌ"],
+      "explain": "Le sens demandé est « borgne » : {ar|أَعْوَرُ}. {ar|أَعْرَجُ} veut dire « boiteux » et {ar|صَدِيقٌ} « un ami »."
+    },
+    { "id": "medine-t4.l04.vocab-2#12", "type": "typing", "ask": "fr", "item": "w:laqab" }
+  ]
+}

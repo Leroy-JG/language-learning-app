@@ -1,0 +1,152 @@
+{
+  "id": "medine-t4.l04.grammar-6",
+  "type": "grammar",
+  "title": "Le nom de {ar|لَا}",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t4.l04.grammar-6#1",
+      "type": "tip",
+      "title": "Deux cas pour le nom de {ar|لَا}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le nom de {ar|لَا} peut être **simple** (il n'est pas annexé) ou **annexé**. Le professeur donne deux cas :"
+        },
+        {
+          "type": "table",
+          "header": ["Cas", "Exemple", "Le nom de {ar|لَا}"],
+          "rows": [
+            [
+              "un nom simple ({ar|مُفْرَدٌ} : non annexé)",
+              "{ar|لَا رَجُلَ فِي الْبَيْتِ}",
+              "{ar|رَجُلَ} : invariable, construit sur ce qui marque son accusatif (ici la fatha), sans tanwin"
+            ],
+            [
+              "un nom annexé ({ar|مُضَافٌ})",
+              "{ar|لَا طَالِبَ عِلْمٍ فِي الْبَيْتِ}",
+              "{ar|طَالِبَ} : variable, à l'accusatif, avec la fatha"
+            ]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "إِذَا كَانَ اسْمُ لَا مُفْرَدًا فَهُوَ مَبْنِيٌّ عَلَى مَا يُنْصَبُ بِهِ، وَإِذَا كَانَ مُضَافًا فَهُوَ مَنْصُوبٌ.",
+          "fr": "Si le nom de {ar|لَا} est simple, il est invariable, sur ce qui marque son accusatif ; s'il est annexé, il est à l'accusatif."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l04.grammar-6#2",
+      "type": "tip",
+      "title": "La marque du nom simple",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un nom simple se met sur la marque de son accusatif, **sans tanwin**. La marque dépend de la sorte de nom :"
+        },
+        {
+          "type": "table",
+          "header": ["Sorte de nom", "Exemple", "Marque"],
+          "rows": [
+            ["singulier", "{ar|لَا رَجُلَ فِي الْبَيْتِ}", "fatha"],
+            ["duel", "{ar|لَا رَجُلَيْنِ فِي الْبَيْتِ}", "{ar|ي} (comme à l'accusatif du duel)"],
+            [
+              "pluriel masculin sain",
+              "{ar|لَا مُسْلِمِينَ فِي هٰذَا الْبَيْتِ}",
+              "{ar|ي} (comme à l'accusatif de ce pluriel)"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le **nom annexé** garde sa forme d'accusatif normale : {ar|طَالِبَ} (fatha), et il perd son tanwin parce qu'il est annexé : {ar|طَالِبَ عِلْمٍ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l04.grammar-6#3",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|لَا رَجُلَ فِي الْبَيْتِ}, pourquoi {ar|رَجُلَ} porte-t-il une fatha sans tanwin ?" },
+      "choices": [
+        { "fr": "Il est invariable, construit sur la marque de son accusatif" },
+        { "fr": "Il est au génitif" },
+        { "fr": "C'est un nom propre" }
+      ],
+      "answer": 0,
+      "shuffle": false,
+      "explain": "Le nom simple de {ar|لَا} est {ar|مَبْنِيٌّ عَلَى مَا يُنْصَبُ بِهِ} : la fatha est la marque de son accusatif, et il n'a pas de tanwin."
+    },
+    {
+      "id": "medine-t4.l04.grammar-6#4",
+      "type": "sort",
+      "categories": [ { "fr": "nom simple" }, { "fr": "nom annexé" } ],
+      "cards": [
+        { "ar": "لَا رَجُلَ فِي الْبَيْتِ", "category": 0 },
+        { "ar": "لَا إِكْرَاهَ فِي الدِّينِ", "category": 0 },
+        { "ar": "لَا طَالِبَ فِي الْفَصْلِ", "category": 0 },
+        { "ar": "لَا طَالِبَ عِلْمٍ فِي الْبَيْتِ", "category": 1 },
+        { "ar": "لَا مُدَرِّسَ لُغَةٍ فِي الْفَصْلِ", "category": 1 }
+      ],
+      "instruction": "Nom simple ou nom annexé ?",
+      "explain": "Un nom annexé est suivi de son complément d'annexion au génitif : {ar|طَالِبَ عِلْمٍ}, {ar|مُدَرِّسَ لُغَةٍ}. Dans les autres phrases le nom est seul."
+    },
+    {
+      "id": "medine-t4.l04.grammar-6#5",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|لَا طَالِبَ عِلْمٍ فِي الْبَيْتِ}, comment est {ar|طَالِبَ} ?" },
+      "choices": [
+        { "fr": "variable, à l'accusatif, parce qu'il est annexé" },
+        { "fr": "invariable, construit sur la fatha" },
+        { "fr": "au nominatif" }
+      ],
+      "answer": 0,
+      "shuffle": false,
+      "explain": "Le professeur : {ar|طَالِبَ} est le nom de {ar|لَا}, {ar|مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ} (à l'accusatif, avec la fatha)."
+    },
+    {
+      "id": "medine-t4.l04.grammar-6#6",
+      "type": "spot",
+      "instruction": "Touche le nom indéfini.",
+      "instructionAr": "عَيِّنِ النَّكِرَةَ.",
+      "words": ["لَا", "مَثِيلَ", "لَهُ", "فِي", "الْجَامِعَةِ"],
+      "answers": [1],
+      "fr": "Il n'a pas son pareil à l'université.",
+      "explain": "{ar|مَثِيلَ} est le nom de {ar|لَا}, indéfini et à la fatha sans tanwin. {ar|الْجَامِعَةِ} est défini."
+    },
+    {
+      "id": "medine-t4.l04.grammar-6#7",
+      "type": "fill_gap",
+      "sentence": "لَا {0} فِي هٰذَا الطَّعَامِ.",
+      "fr": "Il n'y a pas de sel dans cette nourriture.",
+      "gaps": [ { "answers": ["مِلْحَ"] } ],
+      "options": ["مِلْحَ", "الْمِلْحُ", "طَعَامٌ"],
+      "explain": "Le nom de {ar|لَا} est indéfini : {ar|مِلْحَ}. {ar|الْمِلْحُ} a l'article : on ne peut pas le mettre ici."
+    },
+    {
+      "id": "medine-t4.l04.grammar-6#8",
+      "type": "order",
+      "fr": "Il n'y a aucun dommage en cela.",
+      "answers": [["لَا", "ضَرَرَ", "فِيهِ"]],
+      "punctuation": ".",
+      "explain": "Comme dans l'exemple du livre : {ar|لَا ضَرَرَ فِيهِ}."
+    },
+    {
+      "id": "medine-t4.l04.grammar-6#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Il n'y a aucun homme dans la maison.",
+      "answers": ["لَا رَجُلَ فِي الْبَيْتِ."],
+      "explain": "{ar|لَا} + {ar|رَجُلَ} (fatha, sans tanwin) + {ar|فِي الْبَيْتِ}."
+    },
+    {
+      "id": "medine-t4.l04.grammar-6#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Il n'y a aucun professeur de langue en classe.",
+      "answers": ["لَا مُدَرِّسَ لُغَةٍ فِي الْفَصْلِ."],
+      "explain": "Nom annexé : {ar|مُدَرِّسَ} (accusatif, fatha) + {ar|لُغَةٍ} (génitif, complément d'annexion), puis {ar|فِي الْفَصْلِ}."
+    }
+  ]
+}

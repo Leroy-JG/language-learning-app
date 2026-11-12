@@ -1,0 +1,153 @@
+{
+  "id": "medine-t4.l04.practice-6",
+  "type": "grammar",
+  "title": "Souhaiter et nier",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l04.practice-6#1",
+      "type": "tip",
+      "title": "Exercice 5 : mets {ar|لَيْتَ} devant la phrase",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne six phrases et demande d'y faire entrer {ar|لَيْتَ}. Le nom de la phrase nominale passe à l'**accusatif**, le prédicat reste au nominatif : {ar|حَامِدٌ حَيٌّ} devient {ar|لَيْتَ حَامِدًا حَيٌّ} (« si seulement Hāmid était vivant »)."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Avec un pronom : {ar|أَنَا} devient {ar|لَيْتَنِي}, {ar|نَحْنُ} devient {ar|لَيْتَنَا}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l04.practice-6#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "نَحْنُ أَطْفَالٌ",
+      "answers": ["لَيْتَنَا أَطْفَالٌ."],
+      "fr": "Si seulement nous étions des enfants !",
+      "instruction": "Fais entrer {ar|لَيْتَ} dans cette phrase.",
+      "explain": "{ar|نَحْنُ} devient {ar|لَيْتَنَا} (le pronom suffixe à l'accusatif) ; le prédicat {ar|أَطْفَالٌ} reste au nominatif."
+    },
+    {
+      "id": "medine-t4.l04.practice-6#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle phrase est la bonne : « Si seulement j'étais un jeune homme ! » ?" },
+      "choices": [ { "fr": "{ar|لَيْتَنِي شَابٌّ}" }, { "fr": "{ar|لَيْتَنَا شَابٌّ}" }, { "fr": "{ar|لَيْتَ أَنَا شَابٌّ}" } ],
+      "answer": 0,
+      "shuffle": false,
+      "explain": "« Moi » : {ar|لَيْتَنِي}. {ar|لَيْتَنَا} dirait « nous » et {ar|لَيْتَ أَنَا} n'est pas possible : le pronom suffixe s'attache à {ar|لَيْتَ}."
+    },
+    {
+      "id": "medine-t4.l04.practice-6#4",
+      "type": "order",
+      "fr": "Si seulement les vacances d'été ne finissaient pas !",
+      "answers": [["لَيْتَ", "عُطْلَةَ", "الصَّيْفِ", "لَا", "تَنْتَهِي"]],
+      "punctuation": "!",
+      "explain": "Le nom {ar|عُطْلَةَ} passe à l'accusatif ({ar|عُطْلَةُ} → {ar|عُطْلَةَ}) ; {ar|الصَّيْفِ} est son complément d'annexion au génitif ; le prédicat est le verbe {ar|لَا تَنْتَهِي}."
+    },
+    {
+      "id": "medine-t4.l04.practice-6#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "حَامِدٌ حَيٌّ",
+      "answers": ["لَيْتَ حَامِدًا حَيٌّ."],
+      "fr": "Si seulement Hāmid était vivant !",
+      "instruction": "Fais entrer {ar|لَيْتَ} dans cette phrase.",
+      "explain": "{ar|حَامِدٌ} devient {ar|حَامِدًا} (accusatif) ; le prédicat {ar|حَيٌّ} reste au nominatif."
+    },
+    {
+      "id": "medine-t4.l04.practice-6#6",
+      "type": "order",
+      "fr": "Si seulement j'avais deux ailes !",
+      "answers": [["لَيْتَ", "لِي", "جَنَاحَيْنِ"]],
+      "punctuation": "!",
+      "explain": "Dans {ar|لِي جَنَاحَانِ}, le sujet est {ar|جَنَاحَانِ}, placé après {ar|لِي}. Avec {ar|لَيْتَ}, il passe à l'accusatif du duel : {ar|جَنَاحَيْنِ}."
+    },
+    {
+      "id": "medine-t4.l04.practice-6#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "النُّجُومُ فِي مُتَنَاوَلِ أَيْدِينَا",
+      "answers": ["لَيْتَ النُّجُومَ فِي مُتَنَاوَلِ أَيْدِينَا."],
+      "fr": "Si seulement les étoiles étaient à portée de nos mains !",
+      "instruction": "Fais entrer {ar|لَيْتَ} dans cette phrase.",
+      "explain": "{ar|النُّجُومُ} devient {ar|النُّجُومَ} ; le prédicat {ar|فِي مُتَنَاوَلِ أَيْدِينَا} ne change pas."
+    },
+    {
+      "id": "medine-t4.l04.practice-6#8",
+      "type": "tip",
+      "title": "Exercice 6 : une phrase avec {ar|لَا} de négation du genre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne une phrase et un mot : tu construis la phrase avec {ar|لَا} de négation du genre. Le mot devient le nom de {ar|لَا} : indéfini, avec une fatha sans tanwin."
+        },
+        {
+          "type": "example",
+          "ar": "هٰذَا الدَّوَاءُ لَا ضَرَرَ فِيهِ.",
+          "fr": "Ce médicament n'a aucun inconvénient. (le modèle du livre)"
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le livre propose six phrases. On en pose cinq ici : la quatrième (avec le pluriel de {ar|كُرْسِيٌّ}) demande un pluriel que le cours n'explique pas."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l04.practice-6#9",
+      "type": "fill_gap",
+      "sentence": "هٰذَا الدَّوَاءُ لَا {0} فِيهِ.",
+      "fr": "Ce médicament n'a aucun inconvénient.",
+      "gaps": [ { "answers": ["ضَرَرَ"] } ],
+      "options": ["ضَرَرَ", "الضَّرَرُ", "فَائِدَةٌ"],
+      "explain": "Le nom de {ar|لَا} est indéfini : {ar|ضَرَرَ}. {ar|الضَّرَرُ} a l'article, et {ar|فَائِدَةٌ} veut dire « une utilité »."
+    },
+    {
+      "id": "medine-t4.l04.practice-6#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Cette revue n'a aucune utilité. (mot à employer : {ar|فَائِدَةٌ})",
+      "answers": [
+        "هٰذِهِ الْمَجَلَّةُ لَا فَائِدَةَ فِيهَا.",
+        "لَا فَائِدَةَ فِي هٰذِهِ الْمَجَلَّةِ.",
+        "هٰذِهِ الْمَجَلَّةُ لَا فَائِدَةَ مِنْهَا.",
+        "هٰذِهِ الْمَجَلَّةُ لَا فَائِدَةَ لَهَا."
+      ],
+      "explain": "{ar|هٰذِهِ الْمَجَلَّةُ} + {ar|لَا} + {ar|فَائِدَةَ} (fatha, sans tanwin) + {ar|فِيهَا} (« en elle », avec {ar|هَا} car {ar|مَجَلَّةٌ} est féminin)."
+    },
+    {
+      "id": "medine-t4.l04.practice-6#11",
+      "type": "order",
+      "fr": "Il n'y a aucun désaccord sur cette question.",
+      "answers": [["هٰذِهِ", "الْمَسْأَلَةُ", "لَا", "خِلَافَ", "فِيهَا"]],
+      "punctuation": ".",
+      "explain": "Comme le modèle : {ar|هٰذِهِ الْمَسْأَلَةُ لَا خِلَافَ فِيهَا} (mot à mot : « cette question, il n'y a pas de désaccord en elle »)."
+    },
+    {
+      "id": "medine-t4.l04.practice-6#12",
+      "type": "true_false",
+      "statement": { "fr": "{ar|لَا مِلْحَ فِي هٰذَا الطَّعَامِ} veut dire qu'il y a un peu de sel dans ce plat." },
+      "answer": false,
+      "explain": "Non : la négation du genre nie tout le genre : il n'y a pas de sel du tout dans ce plat."
+    },
+    {
+      "id": "medine-t4.l04.practice-6#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Il n'y a pas de sel dans cette nourriture. (mot à employer : {ar|مِلْحٌ})",
+      "answers": ["لَا مِلْحَ فِي هٰذَا الطَّعَامِ.", "هٰذَا الطَّعَامُ لَا مِلْحَ فِيهِ."],
+      "explain": "{ar|لَا} + {ar|مِلْحَ} (fatha, sans tanwin) + {ar|فِي هٰذَا الطَّعَامِ}."
+    },
+    {
+      "id": "medine-t4.l04.practice-6#14",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Cet étudiant n'a pas son pareil à l'université. (mot à employer : {ar|مَثِيلٌ})",
+      "answers": ["لَا مَثِيلَ لِهٰذَا الطَّالِبِ فِي الْجَامِعَةِ.", "هٰذَا الطَّالِبُ لَا مَثِيلَ لَهُ فِي الْجَامِعَةِ."],
+      "explain": "{ar|لَا} + {ar|مَثِيلَ} + {ar|لِهٰذَا الطَّالِبِ} (« pour cet étudiant ») + {ar|فِي الْجَامِعَةِ}."
+    }
+  ]
+}

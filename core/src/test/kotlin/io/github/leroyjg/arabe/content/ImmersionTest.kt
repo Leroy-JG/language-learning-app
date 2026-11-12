@@ -63,6 +63,20 @@ class ImmersionTest {
     }
 
     @Test
+    fun `les mots s'affichent d'abord en arabe dès le palier 6 et le réglage l'emporte`() {
+        for (level in Immersion.MIN until Immersion.WORDS_IN_ARABIC_FROM) {
+            assertEquals(false, Immersion.wordsInArabic(level, InstructionSetting.AUTO), "palier $level")
+        }
+        for (level in Immersion.WORDS_IN_ARABIC_FROM..Immersion.MAX) {
+            assertEquals(true, Immersion.wordsInArabic(level, InstructionSetting.AUTO), "palier $level")
+        }
+        for (level in Immersion.MIN..Immersion.MAX) {
+            assertEquals(false, Immersion.wordsInArabic(level, InstructionSetting.FRENCH), "palier $level")
+            assertEquals(true, Immersion.wordsInArabic(level, InstructionSetting.ARABIC), "palier $level")
+        }
+    }
+
+    @Test
     fun `les chapitres 4 à 7 du tome 3 sont au palier 2 et ont des consignes arabes écrites à la main`() {
         for (code in listOf("l04", "l05", "l06", "l07")) {
             val chapter = TestContent.course.chapter("medine-t3.$code")!!
