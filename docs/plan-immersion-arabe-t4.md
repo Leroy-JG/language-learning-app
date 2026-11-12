@@ -127,7 +127,9 @@ Le chapitre 1 est au **palier 4** (livré avec ce plan, en relecture) : `"immers
 
 **Fait (étape A)** : le chapitre 2 est écrit **au palier 5**, avec le code de l'étape A : nouveau bloc d'astuce `rappel` (arabe d'abord, français derrière « FR », réservé aux chapitres du palier 5 et plus), `Immersion.MAX` = 7, `Immersion.rulesInArabic`, tests. Les quatre activités de rappel (`review`) du chapitre 2 s'ouvrent sur des blocs `rappel` (les mots du professeur) ; les règles nouvelles (`قَدْ`, `ذَوُو`/`أُولُو`, `لَكِنْ`) restent en français, avec un résumé arabe quand il est sûr. **Réviser** (le palier du chapitre d'origine pour chaque exercice) est reporté à l'étape C : il ne concerne que les consignes, pas les blocs `rappel`, que Réviser ne montre pas.
 
-**Prochaine étape** : le chapitre 3 (palier 5), puis le code de l'étape B (cartes de vocabulaire avec synonymes, contraires et pluriel) avec le chapitre 4 (palier 6).
+**Fait (chapitre 3)** : le chapitre 3 est écrit au palier 5 (`docs/sources-t4-lecon-3.md`) : deux activités de rappel `review` à blocs `rappel` (l'arbre des verbes augmentés, le nom de lieu et de temps), les règles nouvelles en français avec un résumé arabe quand il est sûr (cinq mesures, un `تَ` supprimé, `لَمَّا`, `الِاخْتِصَاصُ`), questions de vocabulaire « B2 » (synonyme, contraire, pluriel) tirées des tableaux du professeur.
+
+**Prochaine étape** : le code de l'étape B (cartes de vocabulaire avec synonymes, contraires et pluriel) avec le chapitre 4 (palier 6).
 
 ## 9. Risques et parades
 

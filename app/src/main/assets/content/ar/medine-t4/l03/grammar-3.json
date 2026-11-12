@@ -1,0 +1,129 @@
+{
+  "id": "medine-t4.l03.grammar-3",
+  "type": "grammar",
+  "title": "Les verbes en {ar|ى}",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l03.grammar-3#1",
+      "type": "tip",
+      "title": "Quand le verbe finit par {ar|ى}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Beaucoup de verbes en {ar|تَفَعَّلَ} finissent par un {ar|ى} (verbes à finale défectueuse, tome 2), comme {ar|لَاقَى} au chapitre précédent. Leurs formes ont des particularités :"
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action", "Sa forme d'origine"],
+          "rows": [
+            [
+              "{ar|تَغَدَّى}",
+              "{ar|يَتَغَدَّى}",
+              "{ar|تَغَدَّ}",
+              "{ar|تَغَدٍّ} / {ar|التَّغَدِّي}",
+              "{ar|تَغَدُّيٌ}"
+            ],
+            [
+              "{ar|تَمَنَّى}",
+              "{ar|يَتَمَنَّى}",
+              "{ar|تَمَنَّ}",
+              "{ar|تَمَنٍّ} / {ar|التَّمَنِّي}",
+              "{ar|تَمَنُّيٌ}"
+            ],
+            [
+              "{ar|تَأَنَّى}",
+              "{ar|يَتَأَنَّى}",
+              "{ar|تَأَنَّ}",
+              "{ar|تَأَنٍّ} / {ar|التَّأَنِّي}",
+              "{ar|تَأَنُّيٌ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le présent garde le {ar|ى}. L'impératif le **perd** : {ar|تَغَدَّ}. Pour le nom d'action, la forme d'origine {ar|تَغَدُّيٌ} se simplifie : le {ar|ي} tombe avec le tanwin, et la damma devient une kasra : {ar|تَغَدٍّ}. Avec l'article, le {ar|ي} revient : {ar|التَّغَدِّي}."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "À l'accusatif, la fatha tanwin revient avec le {ar|ي} : {ar|تَلَقِّيًا}, comme dans le tableau de vocabulaire du professeur."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l03.grammar-3#2",
+      "type": "sort",
+      "categories": [ { "ar": "الْمَاضِي" }, { "ar": "الْمُضَارِعُ" }, { "ar": "الْأَمْرُ" } ],
+      "cards": [
+        { "ar": "تَغَدَّى", "category": 0 },
+        { "ar": "يَتَغَدَّى", "category": 1 },
+        { "ar": "تَغَدَّ", "category": 2 },
+        { "ar": "تَمَنَّى", "category": 0 },
+        { "ar": "يَتَمَنَّى", "category": 1 },
+        { "ar": "تَمَنَّ", "category": 2 }
+      ],
+      "instruction": "Passé, présent ou impératif ?",
+      "instructionAr": "أَمَاضٍ أَمْ مُضَارِعٌ أَمْ أَمْرٌ؟",
+      "explain": "Le passé finit par {ar|ى} ({ar|تَغَدَّى}), le présent commence par {ar|يَ} ({ar|يَتَغَدَّى}), l'impératif perd le {ar|ى} ({ar|تَغَدَّ})."
+    },
+    {
+      "id": "medine-t4.l03.grammar-3#3",
+      "type": "fill_gap",
+      "sentence": "أَنَا {0} مَعَ أُسْرَتِي.",
+      "fr": "Je déjeune avec ma famille.",
+      "gaps": [ { "answers": ["أَتَغَدَّى"] } ],
+      "options": ["أَتَغَدَّى", "تَغَدَّى", "يَتَغَدَّى"],
+      "explain": "« Je déjeune » : le présent avec {ar|أَ} pour « je » : {ar|أَتَغَدَّى}. {ar|تَغَدَّى} est un passé et {ar|يَتَغَدَّى} un présent à la 3ᵉ personne (« il »)."
+    },
+    {
+      "id": "medine-t4.l03.grammar-3#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَمَنَّى",
+      "answers": ["تَمَنَّ"],
+      "fr": "souhaite !",
+      "instruction": "Écris l'impératif de ce verbe.",
+      "instructionAr": "اُكْتُبْ فِعْلَ الْأَمْرِ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Le {ar|ى} final tombe à l'impératif : {ar|تَمَنَّ}."
+    },
+    {
+      "id": "medine-t4.l03.grammar-3#5",
+      "type": "question",
+      "prompt": { "fr": "Que devient le nom d'action {ar|تَمَنُّيٌ}, d'après le professeur ?" },
+      "choices": [
+        { "fr": "Le {ar|ي} tombe et la damma devient une kasra : {ar|تَمَنٍّ}" },
+        { "fr": "Il reste {ar|تَمَنُّيٌ}" },
+        { "fr": "Le {ar|ي} devient un alif : {ar|تَمَنَّا}" }
+      ],
+      "answer": 0,
+      "explain": "C'est la règle des noms défectueux : le {ar|ي} tombe avec le tanwin et la damma devient une kasra : {ar|تَمَنُّيٌ} donne {ar|تَمَنٍّ}."
+    },
+    {
+      "id": "medine-t4.l03.grammar-3#6",
+      "type": "true_false",
+      "statement": { "fr": "L'impératif de {ar|تَأَنَّى} est {ar|تَأَنَّ} : le {ar|ى} final tombe." },
+      "answer": true,
+      "explain": "Oui : comme pour {ar|تَغَدَّى} ({ar|تَغَدَّ}) et {ar|تَمَنَّى} ({ar|تَمَنَّ})."
+    },
+    {
+      "id": "medine-t4.l03.grammar-3#7",
+      "type": "order",
+      "fr": "Venez, déjeunons.",
+      "answers": [["تَعَالَوْا", "نَتَغَدَّ"]],
+      "punctuation": ".",
+      "explain": "{ar|تَعَالَوْا} (« venez ! ») est un ordre, donc le présent qui répond ({ar|نَتَغَدَّ}) est au jussif : il perd son {ar|ى} (chapitre 13 du tome 3 et chapitre 2)."
+    },
+    {
+      "id": "medine-t4.l03.grammar-3#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَأَنَّى",
+      "answers": ["التَّأَنِّي"],
+      "fr": "le fait de prendre son temps",
+      "instruction": "Écris le nom d'action de ce verbe, avec l'article.",
+      "explain": "{ar|تَأَنٍّ} sans l'article, mais avec l'article le {ar|ي} revient : {ar|التَّأَنِّي}."
+    }
+  ]
+}

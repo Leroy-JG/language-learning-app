@@ -1,0 +1,121 @@
+{
+  "id": "medine-t4.l03.practice-4",
+  "type": "grammar",
+  "title": "Repérer dans les phrases (1)",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t4.l03.practice-4#1",
+      "type": "tip",
+      "title": "Exercice 4 : repérer dans les phrases",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne des phrases avec des verbes en {ar|تَفَعَّلَ}. Pour chacune, il faut repérer le passé, le présent, l'impératif, le nom d'action, les participes ou le nom de lieu."
+        },
+        {
+          "type": "table",
+          "header": ["Je cherche…", "Exemple"],
+          "rows": [
+            ["le passé", "{ar|تَعَلَّمَ}"],
+            ["le présent", "{ar|يَتَعَلَّمُ}"],
+            ["l'impératif", "{ar|تَعَلَّمْ}"],
+            ["le nom d'action", "{ar|تَعَلُّمٌ}"],
+            ["le participe actif", "{ar|مُتَعَلِّمٌ}"],
+            ["le participe passif", "{ar|مُتَوَفًّى}"],
+            ["le nom de lieu", "{ar|مُتَوَضَّأٌ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l03.practice-4#2",
+      "type": "spot",
+      "instruction": "Touche le participe actif.",
+      "instructionAr": "عَيِّنِ اسْمَ الْفَاعِلِ.",
+      "words": ["أَنَا", "مُتَزَوِّجٌ"],
+      "answers": [1],
+      "fr": "Je suis marié.",
+      "explain": "{ar|مُتَزَوِّجٌ} est le participe actif de {ar|تَزَوَّجَ} : kasra avant la dernière lettre."
+    },
+    {
+      "id": "medine-t4.l03.practice-4#3",
+      "type": "spot",
+      "instruction": "Touche le verbe de la mesure {ar|تَفَعَّلَ}.",
+      "words": ["أُرِيدُ", "أَنْ", "أَتَحَدَّثَ", "إِلَيْكَ", "فِي", "مَوْضُوعٍ", "مُهِمٍّ"],
+      "answers": [2],
+      "fr": "Je veux te parler d'un sujet important.",
+      "explain": "{ar|أَتَحَدَّثَ} est le présent de {ar|تَحَدَّثَ}, après {ar|أَنْ} (fatha finale). {ar|أُرِيدُ} est aussi un présent, mais celui de {ar|أَرَادَ} (mesure {ar|أَفْعَلَ}), pas celui d'un verbe en {ar|تَفَعَّلَ}."
+    },
+    {
+      "id": "medine-t4.l03.practice-4#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|لَمْ أَتَلَقَّ رِسَالَةً}, que voit-on dans {ar|أَتَلَقَّ} ?" },
+      "choices": [
+        { "fr": "Un présent au jussif (après {ar|لَمْ}) : le {ar|ى} final est tombé" },
+        { "fr": "Un passé" },
+        { "fr": "Un impératif" }
+      ],
+      "answer": 0,
+      "explain": "{ar|لَمْ} se met devant un présent au jussif. Ici, le {ar|ى} final de {ar|أَتَلَقَّى} est tombé."
+    },
+    {
+      "id": "medine-t4.l03.practice-4#5",
+      "type": "spot",
+      "instruction": "Touche le nom d'action de {ar|تَأَنَّى}.",
+      "words": ["فِي", "التَّأَنِّي", "السَّلَامَةُ", "وَفِي", "الْعَجَلَةِ", "النَّدَامَةُ"],
+      "answers": [1],
+      "fr": "Dans la patience, il y a la sécurité ; dans la précipitation, il y a le regret.",
+      "explain": "{ar|التَّأَنِّي} est le nom d'action de {ar|تَأَنَّى}, avec l'article. {ar|السَّلَامَةُ} et {ar|النَّدَامَةُ} sont d'autres noms."
+    },
+    {
+      "id": "medine-t4.l03.practice-4#6",
+      "type": "sort",
+      "categories": [ { "ar": "اسْمُ الْفَاعِلِ" }, { "ar": "الْمَصْدَرُ" }, { "ar": "اسْمُ الْمَكَانِ" } ],
+      "cards": [
+        { "ar": "مُتَزَوِّجٌ", "category": 0 },
+        { "ar": "مُتَوَضِّئٌ", "category": 0 },
+        { "ar": "تَسَلُّقٌ", "category": 1 },
+        { "ar": "التَّأَنِّي", "category": 1 },
+        { "ar": "مُتَنَفَّسٌ", "category": 2 },
+        { "ar": "مُتَوَضَّأٌ", "category": 2 }
+      ],
+      "instruction": "Participe actif, nom d'action ou nom de lieu ?",
+      "explain": "Le participe actif : {ar|مُ} et une kasra avant la dernière lettre. Le nom d'action : {ar|تَفَعُّلٌ}. Le nom de lieu : {ar|مُ} et une fatha avant la dernière lettre."
+    },
+    {
+      "id": "medine-t4.l03.practice-4#7",
+      "type": "spot",
+      "instruction": "Touche le nom d'action de {ar|تَسَلَّقَ}.",
+      "words": ["حَاوَلَ", "اللِّصُّ", "دُخُولَ", "الْبَيْتِ", "بِتَسَلُّقِ", "الْجِدَارِ"],
+      "answers": [4],
+      "fr": "Le voleur a essayé d'entrer dans la maison en escaladant le mur.",
+      "explain": "{ar|تَسَلُّقٌ} est le nom d'action de {ar|تَسَلَّقَ}. Ici, avec {ar|بِ} : {ar|بِتَسَلُّقِ الْجِدَارِ} (« en escaladant le mur »). {ar|دُخُولَ} est le nom d'action d'un autre verbe."
+    },
+    {
+      "id": "medine-t4.l03.practice-4#8",
+      "type": "order",
+      "fr": "Le voleur a essayé d'entrer dans la maison en escaladant le mur.",
+      "answers": [["حَاوَلَ", "اللِّصُّ", "دُخُولَ", "الْبَيْتِ", "بِتَسَلُّقِ", "الْجِدَارِ"]],
+      "punctuation": ".",
+      "explain": "{ar|حَاوَلَ اللِّصُّ} + {ar|دُخُولَ الْبَيْتِ} (l'objet, à l'accusatif) + {ar|بِتَسَلُّقِ الْجِدَارِ} (« en escaladant le mur »)."
+    },
+    {
+      "id": "medine-t4.l03.practice-4#9",
+      "type": "spot",
+      "instruction": "Touche le verbe au passé de la mesure {ar|تَفَعَّلَ}.",
+      "words": ["الْآنَ", "تَذَكَّرْتُ", "اسْمَهُ"],
+      "answers": [1],
+      "fr": "Maintenant, je me suis rappelé son nom.",
+      "explain": "{ar|تَذَكَّرْتُ} est le passé de {ar|تَذَكَّرَ}, avec {ar|تُ} pour « je »."
+    },
+    {
+      "id": "medine-t4.l03.practice-4#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je suis marié.",
+      "answers": ["أَنَا مُتَزَوِّجٌ."],
+      "explain": "{ar|أَنَا} + {ar|مُتَزَوِّجٌ} (participe actif, nominatif : prédicat)."
+    }
+  ]
+}

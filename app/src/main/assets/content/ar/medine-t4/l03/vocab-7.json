@@ -1,0 +1,68 @@
+{
+  "id": "medine-t4.l03.vocab-7",
+  "type": "vocabulary",
+  "title": "Descendre, s'en remettre, transmettre",
+  "icon": "pen",
+  "screens": [
+    { "id": "medine-t4.l03.vocab-7#1", "type": "present", "item": "w:tanazzala" },
+    { "id": "medine-t4.l03.vocab-7#2", "type": "present", "item": "w:tawakkala" },
+    { "id": "medine-t4.l03.vocab-7#3", "type": "present", "item": "w:ashraka" },
+    {
+      "id": "medine-t4.l03.vocab-7#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:tawakkala",
+      "distractors": ["w:arsala", "w:asraa"]
+    },
+    { "id": "medine-t4.l03.vocab-7#5", "type": "present", "item": "w:ballagha" },
+    { "id": "medine-t4.l03.vocab-7#6", "type": "present", "item": "w:bazagha" },
+    {
+      "id": "medine-t4.l03.vocab-7#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:tanazzala", "w:tawakkala", "w:ballagha", "w:bazagha"]
+    },
+    { "id": "medine-t4.l03.vocab-7#8", "type": "present", "item": "w:tazawwaja" },
+    { "id": "medine-t4.l03.vocab-7#9", "type": "present", "item": "w:zawwaja" },
+    {
+      "id": "medine-t4.l03.vocab-7#10",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la différence entre {ar|تَزَوَّجَ} et {ar|زَوَّجَ} ?" },
+      "choices": [
+        { "fr": "{ar|زَوَّجَ} : donner quelqu'un en mariage ; {ar|تَزَوَّجَ} : se marier" },
+        { "fr": "{ar|زَوَّجَ} : se marier ; {ar|تَزَوَّجَ} : donner quelqu'un en mariage" },
+        { "fr": "Il n'y en a aucune : les deux veulent dire « se marier »" }
+      ],
+      "answer": 0,
+      "explain": "{ar|زَوَّجَ} (mesure {ar|فَعَّلَ}) fait faire l'action : « marier quelqu'un ». {ar|تَزَوَّجَ} (mesure {ar|تَفَعَّلَ}) en est l'effet : « se marier »."
+    },
+    {
+      "id": "medine-t4.l03.vocab-7#11",
+      "type": "fill_gap",
+      "sentence": "{0} الْأَبُ بِنْتَهُ.",
+      "fr": "Le père a marié sa fille.",
+      "gaps": [ { "answers": ["زَوَّجَ"] } ],
+      "options": ["زَوَّجَ", "تَزَوَّجَ", "مُتَزَوِّجٌ"],
+      "explain": "C'est le père qui donne sa fille en mariage : {ar|زَوَّجَ}. {ar|تَزَوَّجَ} voudrait dire que le père s'est marié avec sa fille, et {ar|مُتَزَوِّجٌ} veut dire « marié »."
+    },
+    {
+      "id": "medine-t4.l03.vocab-7#12",
+      "type": "typing",
+      "ask": "question",
+      "question": "بَلَّغَ",
+      "answers": ["بَلِّغْ"],
+      "fr": "transmets !",
+      "instruction": "Écris l'impératif de ce verbe.",
+      "instructionAr": "اُكْتُبْ فِعْلَ الْأَمْرِ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "L'impératif de {ar|فَعَّلَ} est {ar|فَعِّلْ} : {ar|بَلِّغْ}, avec un sukūn final."
+    },
+    {
+      "id": "medine-t4.l03.vocab-7#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Transmets-lui mes salutations.",
+      "answers": ["بَلِّغْهُ تَحِيَّاتِي."],
+      "explain": "{ar|بَلِّغْ} (impératif) + {ar|هُ} (« lui ») + {ar|تَحِيَّاتِي} (« mes salutations », accusatif)."
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "id": "medine-t4.l03.practice-1",
+  "type": "grammar",
+  "title": "Les questions du livre",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t4.l03.practice-1#1",
+      "type": "tip",
+      "title": "Exercice 1 : quatre questions sur le texte",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre pose quatre questions sur le texte. Tu y réponds en choisissant la bonne réponse, puis en l'écrivant."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l03.practice-1#2",
+      "type": "question",
+      "prompt": { "ar": "لِمَاذَا تَأَخَّرَ أُسَامَةُ؟" },
+      "choices": [
+        { "ar": "لِأَنَّهُ ذَهَبَ إِلَى الْمُتَوَضَّأِ لِيَتَوَضَّأَ." },
+        { "ar": "لِأَنَّهُ كَانَ مَرِيضًا." },
+        { "ar": "لِأَنَّهُ سَافَرَ إِلَى مَكَّةَ." }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t4.l03.dialogue-1#1" },
+      "explain": "Usāma explique : {ar|ذَهَبْتُ إِلَى الْمُتَوَضَّأِ لِأَتَوَضَّأَ، فَقَدْ حَانَ وَقْتُ الصَّلَاةِ} : il est allé faire ses ablutions parce que l'heure de la prière était venue.",
+      "hint": "Pourquoi Usāma est-il en retard ?"
+    },
+    {
+      "id": "medine-t4.l03.practice-1#3",
+      "type": "question",
+      "prompt": { "ar": "مَنِ الَّذِي تَلَقَّى رِسَالَةً مِنْ وَالِدِهِ؟" },
+      "choices": [ { "ar": "مُوسَى." }, { "ar": "أُسَامَةُ." }, { "ar": "عَلِيٌّ." } ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t4.l03.dialogue-1#1" },
+      "explain": "Mūsā dit : {ar|تَلَقَّيْتُ الْيَوْمَ رِسَالَةً مِنْ وَالِدِي}.",
+      "hint": "Qui a reçu une lettre de son père ?"
+    },
+    {
+      "id": "medine-t4.l03.practice-1#4",
+      "type": "order",
+      "fr": "Parce qu'il est allé au lieu des ablutions.",
+      "answers": [["لِأَنَّهُ", "ذَهَبَ", "إِلَى", "الْمُتَوَضَّأِ"]],
+      "punctuation": ".",
+      "explain": "{ar|لِأَنَّهُ} (« parce qu'il ») + {ar|ذَهَبَ} + {ar|إِلَى الْمُتَوَضَّأِ}."
+    },
+    {
+      "id": "medine-t4.l03.practice-1#5",
+      "type": "question",
+      "prompt": { "ar": "لِمَاذَا تَخَلَّفَ عُثْمَانُ عَنْ مَعْرَكَةِ بَدْرٍ؟" },
+      "choices": [
+        { "ar": "بِسَبَبِ مَرَضِ زَوْجَتِهِ رُقَيَّةَ." },
+        { "ar": "بِسَبَبِ السَّفَرِ إِلَى الْهِنْدِ." },
+        { "ar": "لِأَنَّهُ لَمْ يَكُنْ صَحَابِيًّا." }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t4.l03.dialogue-2#1" },
+      "explain": "Le professeur dit : {ar|تَخَلَّفَ عُثْمَانُ عَنِ الْمَعْرَكَةِ بِسَبَبِ مَرَضِهَا} : à cause de la maladie de Ruqayya, sur l'ordre du Messager d'Allah.",
+      "hint": "Pourquoi ʿUthmān est-il resté en arrière, loin de la bataille de Badr ?"
+    },
+    {
+      "id": "medine-t4.l03.practice-1#6",
+      "type": "fill_gap",
+      "sentence": "تَخَلَّفَ عُثْمَانُ عَنِ الْمَعْرَكَةِ بِسَبَبِ {0} رُقَيَّةَ.",
+      "fr": "ʿUthmān est resté en arrière, loin de la bataille, à cause de la maladie de Ruqayya.",
+      "gaps": [ { "answers": ["مَرَضِ"] } ],
+      "options": ["مَرَضِ", "وَفَاةِ", "سَفَرِ"],
+      "explain": "Ruqayya était malade : {ar|مَرَضِ رُقَيَّةَ} (annexion). Elle est morte plus tard (la mort est {ar|وَفَاةٌ}), et il n'est question d'aucun voyage."
+    },
+    {
+      "id": "medine-t4.l03.practice-1#7",
+      "type": "question",
+      "prompt": { "ar": "مَتَى تَزَوَّجَ عُثْمَانُ أُمَّ كُلْثُومٍ رَضِيَ اللَّهُ عَنْهَا؟" },
+      "choices": [
+        { "ar": "بَعْدَ وَفَاةِ أُخْتِهَا رُقَيَّةَ." },
+        { "ar": "قَبْلَ زَوَاجِهِ بِرُقَيَّةَ." },
+        { "ar": "فِي مَعْرَكَةِ بَدْرٍ." }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t4.l03.dialogue-2#1" },
+      "explain": "Le professeur dit qu'il a d'abord épousé Ruqayya ({ar|تَزَوَّجَ أَوَّلًا رُقَيَّةَ}), puis, {ar|وَبَعْدَ وَفَاتِهَا تَزَوَّجَ الْأُخْرَى} : « après sa mort, il a épousé l'autre ». Umm Kulthūm est la seconde.",
+      "hint": "Quand ʿUthmān a-t-il épousé Umm Kulthūm ?"
+    },
+    {
+      "id": "medine-t4.l03.practice-1#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Il a épousé Umm Kulthūm après la mort de sa sœur.",
+      "answers": ["تَزَوَّجَ أُمَّ كُلْثُومٍ بَعْدَ وَفَاةِ أُخْتِهَا.", "تَزَوَّجَ أُمَّ كُلْثُومٍ بَعْدَ مَوْتِ أُخْتِهَا."],
+      "explain": "{ar|تَزَوَّجَ} + {ar|أُمَّ كُلْثُومٍ} (accusatif : fatha sur {ar|أُمَّ}) + {ar|بَعْدَ وَفَاةِ أُخْتِهَا} (« après la mort de sa sœur »)."
+    },
+    {
+      "id": "medine-t4.l03.practice-1#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَنِ الَّذِي تَلَقَّى رِسَالَةً مِنْ وَالِدِهِ؟",
+      "answers": ["مُوسَى", "تَلَقَّى مُوسَى رِسَالَةً.", "تَلَقَّى مُوسَى رِسَالَةً مِنْ وَالِدِهِ."],
+      "fr": "Qui a reçu une lettre de son père ?",
+      "instruction": "Réponds à la question.",
+      "explain": "C'est Mūsā : {ar|تَلَقَّى مُوسَى رِسَالَةً مِنْ وَالِدِهِ}."
+    }
+  ]
+}

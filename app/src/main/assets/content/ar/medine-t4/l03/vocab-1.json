@@ -1,0 +1,62 @@
+{
+  "id": "medine-t4.l03.vocab-1",
+  "type": "vocabulary",
+  "title": "La mort et le décès",
+  "icon": "books",
+  "screens": [
+    { "id": "medine-t4.l03.vocab-1#1", "type": "present", "item": "w:tawaffa" },
+    { "id": "medine-t4.l03.vocab-1#2", "type": "present", "item": "w:tuwuffiya" },
+    {
+      "id": "medine-t4.l03.vocab-1#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:tuwuffiya",
+      "distractors": ["w:tahaddatha", "w:asraa"]
+    },
+    { "id": "medine-t4.l03.vocab-1#4", "type": "present", "item": "w:mutawaffa" },
+    { "id": "medine-t4.l03.vocab-1#5", "type": "present", "item": "w:wafat" },
+    { "id": "medine-t4.l03.vocab-1#6", "type": "present", "item": "w:waarith" },
+    {
+      "id": "medine-t4.l03.vocab-1#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:tuwuffiya", "w:mutawaffa", "w:wafat", "w:waarith"]
+    },
+    {
+      "id": "medine-t4.l03.vocab-1#8",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ الْفِعْلِ تُوُفِّيَ؟" },
+      "choices": [ { "ar": "مَاتَ" }, { "ar": "تَكَلَّمَ" }, { "ar": "اِشْتَرَى" } ],
+      "answer": 0,
+      "explain": "Le professeur donne {ar|مَاتَ} comme synonyme de {ar|تُوُفِّيَ} (« il est mort »). {ar|تَكَلَّمَ} veut dire « parler » et {ar|اِشْتَرَى} « acheter ».",
+      "hint": "Quel est le synonyme du verbe {ar|تُوُفِّيَ} ?"
+    },
+    {
+      "id": "medine-t4.l03.vocab-1#9",
+      "type": "question",
+      "prompt": { "ar": "مَا ضِدُّ مُتَوَفًّى؟" },
+      "choices": [ { "ar": "حَيٌّ" }, { "ar": "جَمِيلٌ" }, { "ar": "كَبِيرٌ" } ],
+      "answer": 0,
+      "explain": "Le contraire du défunt est le vivant : {ar|حَيٌّ}. {ar|جَمِيلٌ} veut dire « beau » et {ar|كَبِيرٌ} « grand ».",
+      "hint": "Quel est le contraire de {ar|مُتَوَفًّى} ?"
+    },
+    {
+      "id": "medine-t4.l03.vocab-1#10",
+      "type": "fill_gap",
+      "sentence": "{0} الرَّجُلُ الْبَارِحَةَ.",
+      "fr": "L'homme est mort hier.",
+      "gaps": [ { "answers": ["تُوُفِّيَ"] } ],
+      "options": ["تُوُفِّيَ", "يُتَوَفَّى", "مُتَوَفًّى"],
+      "explain": "Un fait passé : {ar|تُوُفِّيَ} (« il est mort »). {ar|يُتَوَفَّى} est un présent et {ar|مُتَوَفًّى} un participe."
+    },
+    { "id": "medine-t4.l03.vocab-1#11", "type": "build", "item": "w:wafat" },
+    {
+      "id": "medine-t4.l03.vocab-1#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'homme est mort hier.",
+      "answers": ["تُوُفِّيَ الرَّجُلُ الْبَارِحَةَ.", "مَاتَ الرَّجُلُ الْبَارِحَةَ."],
+      "explain": "{ar|تُوُفِّيَ} (ou {ar|مَاتَ}) + le sujet {ar|الرَّجُلُ} (nominatif) + {ar|الْبَارِحَةَ}."
+    }
+  ]
+}

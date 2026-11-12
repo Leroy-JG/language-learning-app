@@ -1,0 +1,109 @@
+{
+  "id": "medine-t4.l03.grammar-1",
+  "type": "grammar",
+  "title": "Cinq mesures à deux lettres",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l03.grammar-1#1",
+      "type": "tip",
+      "title": "Cinq mesures à deux lettres",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand on ajoute **deux** lettres à un verbe de trois lettres, on obtient **cinq mesures**. Le professeur les liste ainsi : {ar|لَهُ خَمْسَةُ أَوْزَانٍ}."
+        },
+        {
+          "type": "table",
+          "header": ["Mesure", "Lettres ajoutées", "Un verbe que tu connais"],
+          "rows": [
+            ["{ar|اِنْفَعَلَ}", "alif de liaison + {ar|ن}, devant la racine", "{ar|اِنْصَرَفَ} (partir)"],
+            ["{ar|اِفْتَعَلَ}", "alif de liaison devant, + {ar|ت} après la 1ʳᵉ lettre", "{ar|اِشْتَرَى} (acheter)"],
+            ["{ar|تَفَعَّلَ}", "{ar|ت} devant, + doublement de la 2ᵉ lettre", "{ar|تَكَلَّمَ} (parler)"],
+            ["{ar|تَفَاعَلَ}", "{ar|ت} devant, + alif après la 1ʳᵉ lettre", "{ar|تَنَاوَلَ} (prendre)"],
+            [
+              "{ar|اِفْعَلَّ}",
+              "alif de liaison devant, + doublement de la 3ᵉ lettre",
+              "{ar|اِحْمَرَّ} (devenir rouge)"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans {ar|اِنْفَعَلَ} et {ar|اِفْتَعَلَ}, l'alif du début est une hamza de liaison : on ne la prononce que si l'on commence le mot par elle."
+        },
+        {
+          "type": "resume",
+          "ar": "لَهُ خَمْسَةُ أَوْزَانٍ: اِنْفَعَلَ، وَاِفْتَعَلَ، وَتَفَعَّلَ، وَتَفَاعَلَ، وَاِفْعَلَّ.",
+          "fr": "Il a cinq mesures : {ar|اِنْفَعَلَ}, {ar|اِفْتَعَلَ}, {ar|تَفَعَّلَ}, {ar|تَفَاعَلَ} et {ar|اِفْعَلَّ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l03.grammar-1#2",
+      "type": "sort",
+      "categories": [ { "ar": "اِنْفَعَلَ" }, { "ar": "اِفْتَعَلَ" }, { "ar": "تَفَاعَلَ" } ],
+      "cards": [
+        { "ar": "اِنْصَرَفَ", "category": 0 },
+        { "ar": "اِنْقَلَبَ", "category": 0 },
+        { "ar": "اِشْتَرَى", "category": 1 },
+        { "ar": "اِجْتَهَدَ", "category": 1 },
+        { "ar": "تَنَاوَلَ", "category": 2 }
+      ],
+      "instruction": "Quelle mesure ?",
+      "instructionAr": "مَا الْوَزْنُ؟",
+      "explain": "{ar|اِنْصَرَفَ} et {ar|اِنْقَلَبَ} ont un {ar|ن} après l'alif de liaison : {ar|اِنْفَعَلَ}. {ar|اِشْتَرَى} et {ar|اِجْتَهَدَ} ont un {ar|ت} après la 1ʳᵉ lettre : {ar|اِفْتَعَلَ}. {ar|تَنَاوَلَ} commence par {ar|ت} et a un alif après la 1ʳᵉ lettre : {ar|تَفَاعَلَ}."
+    },
+    {
+      "id": "medine-t4.l03.grammar-1#3",
+      "type": "question",
+      "prompt": { "fr": "Quelles lettres s'ajoutent dans {ar|تَفَاعَلَ} ?" },
+      "choices": [
+        { "fr": "un {ar|ت} devant et un alif après la 1ʳᵉ lettre" },
+        { "fr": "un alif de liaison et un {ar|ن}" },
+        { "fr": "un {ar|ت} devant et le doublement de la 2ᵉ lettre" }
+      ],
+      "answer": 0,
+      "explain": "{ar|تَفَاعَلَ} : {ar|ت} + {ar|فَاعَلَ}. Le doublement de la 2ᵉ lettre est celui de {ar|تَفَعَّلَ}, et le {ar|ن} celui de {ar|اِنْفَعَلَ}."
+    },
+    {
+      "id": "medine-t4.l03.grammar-1#4",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|اِفْتَعَلَ}, le {ar|ت} s'ajoute entre la 1ʳᵉ et la 2ᵉ lettre de la racine." },
+      "answer": true,
+      "explain": "Oui : {ar|اِشْتَرَى} = alif de liaison + {ar|ش} + {ar|ت} + {ar|ر} + {ar|ى}. Le {ar|ت} est entre la 1ʳᵉ lettre ({ar|ش}) et la 2ᵉ ({ar|ر})."
+    },
+    {
+      "id": "medine-t4.l03.grammar-1#5",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:insarafa", "w:ishtara", "w:tanawala", "w:takallama"]
+    },
+    {
+      "id": "medine-t4.l03.grammar-1#6",
+      "type": "fill_gap",
+      "sentence": "هُوَ {0} إِلَى بَيْتِهِ.",
+      "fr": "Il est parti chez lui.",
+      "gaps": [ { "answers": ["اِنْصَرَفَ"] } ],
+      "options": ["اِنْصَرَفَ", "تَنَاوَلَ", "اِشْتَرَى"],
+      "explain": "{ar|اِنْصَرَفَ} veut dire « partir, s'en aller » : « il est parti chez lui ». {ar|تَنَاوَلَ} veut dire « prendre » et {ar|اِشْتَرَى} « acheter »."
+    },
+    {
+      "id": "medine-t4.l03.grammar-1#7",
+      "type": "order",
+      "fr": "Il a pris le livre.",
+      "answers": [["تَنَاوَلَ", "الْكِتَابَ"]],
+      "punctuation": ".",
+      "explain": "{ar|تَنَاوَلَ} + {ar|الْكِتَابَ} (accusatif : c'est le complément d'objet)."
+    },
+    {
+      "id": "medine-t4.l03.grammar-1#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Il parle avec le professeur.",
+      "answers": ["يَتَكَلَّمُ مَعَ الْمُدَرِّسِ.", "هُوَ يَتَكَلَّمُ مَعَ الْمُدَرِّسِ."],
+      "explain": "Le présent de {ar|تَكَلَّمَ} est {ar|يَتَكَلَّمُ}, puis {ar|مَعَ الْمُدَرِّسِ} (génitif après {ar|مَعَ})."
+    }
+  ]
+}

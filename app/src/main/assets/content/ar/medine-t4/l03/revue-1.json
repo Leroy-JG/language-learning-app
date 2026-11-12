@@ -1,0 +1,98 @@
+{
+  "id": "medine-t4.l03.revue-1",
+  "type": "review",
+  "title": "Une, deux ou trois lettres",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l03.revue-1#1",
+      "type": "tip",
+      "title": "Combien de lettres sont ajoutées ?",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "الْفِعْلُ الثُّلَاثِيُّ الْمَزِيدُ فِيهِ ثَلَاثَةُ أَقْسَامٍ: مَزِيدٌ فِيهِ حَرْفٌ، وَمَزِيدٌ فِيهِ حَرْفَانِ، وَمَزِيدٌ فِيهِ ثَلَاثَةُ أَحْرُفٍ.",
+          "fr": "Le verbe de trois lettres augmenté a trois sortes : une lettre ajoutée, deux lettres ajoutées, ou trois lettres ajoutées."
+        },
+        {
+          "type": "table",
+          "header": ["Lettres ajoutées", "Mesures", "Un verbe que tu connais"],
+          "rows": [
+            ["une", "{ar|فَاعَلَ}, {ar|فَعَّلَ}, {ar|أَفْعَلَ}", "{ar|كَاتَبَ}, {ar|أَرْسَلَ}"],
+            ["deux", "cinq mesures (ce chapitre)", "{ar|اِشْتَرَى}, {ar|تَكَلَّمَ}"],
+            ["trois", "{ar|اِسْتَفْعَلَ}", "{ar|اِسْتَقْبَلَ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Au chapitre précédent, tu as vu les verbes à **une** lettre ajoutée. Ce chapitre est consacré à ceux qui en reçoivent **deux**."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l03.revue-1#2",
+      "type": "sort",
+      "categories": [ { "fr": "une lettre" }, { "fr": "deux lettres" }, { "fr": "trois lettres" } ],
+      "cards": [
+        { "ar": "أَرْسَلَ", "category": 0 },
+        { "ar": "كَاتَبَ", "category": 0 },
+        { "ar": "اِشْتَرَى", "category": 1 },
+        { "ar": "اِنْصَرَفَ", "category": 1 },
+        { "ar": "اِسْتَقْبَلَ", "category": 2 },
+        { "ar": "اِسْتَطَاعَ", "category": 2 }
+      ],
+      "instruction": "Combien de lettres sont ajoutées ?",
+      "explain": "{ar|أَرْسَلَ} (une hamza) et {ar|كَاتَبَ} (un alif) : une lettre. {ar|اِشْتَرَى} (alif de liaison et {ar|ت}) et {ar|اِنْصَرَفَ} (alif de liaison et {ar|ن}) : deux lettres. {ar|اِسْتَقْبَلَ} et {ar|اِسْتَطَاعَ} : alif de liaison, {ar|س} et {ar|ت} : trois lettres."
+    },
+    {
+      "id": "medine-t4.l03.revue-1#3",
+      "type": "question",
+      "prompt": { "fr": "Combien de lettres sont ajoutées à la racine dans {ar|اِسْتَقْبَلَ} ?" },
+      "choices": [
+        { "fr": "trois : l'alif de liaison, le {ar|س} et le {ar|ت}" },
+        { "fr": "deux : l'alif de liaison et le {ar|س}" },
+        { "fr": "une : l'alif de liaison" }
+      ],
+      "answer": 0,
+      "explain": "{ar|اِسْتَقْبَلَ} est sur la mesure {ar|اِسْتَفْعَلَ} : sa racine est {ar|ق} {ar|ب} {ar|ل}, et trois lettres s'y ajoutent devant : l'alif de liaison, le {ar|س} et le {ar|ت}."
+    },
+    {
+      "id": "medine-t4.l03.revue-1#4",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|أَرْسَلَ}, une seule lettre est ajoutée à la racine : la hamza." },
+      "answer": true,
+      "explain": "Oui : la racine est {ar|ر} {ar|س} {ar|ل}, et la hamza de {ar|أَفْعَلَ} s'ajoute devant."
+    },
+    {
+      "id": "medine-t4.l03.revue-1#5",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:ishtara", "w:insarafa", "w:tanawala", "w:takallama"]
+    },
+    {
+      "id": "medine-t4.l03.revue-1#6",
+      "type": "fill_gap",
+      "sentence": "هُوَ {0} الْكِتَابَ مِنَ السُّوقِ.",
+      "fr": "Il a acheté le livre au marché.",
+      "gaps": [ { "answers": ["اِشْتَرَى"] } ],
+      "options": ["اِشْتَرَى", "يَشْتَرِي", "شِرَاءٌ"],
+      "explain": "C'est un fait passé, donc le passé {ar|اِشْتَرَى} (deux lettres ajoutées : alif de liaison et {ar|ت}). {ar|يَشْتَرِي} est un présent et {ar|شِرَاءٌ} un nom."
+    },
+    {
+      "id": "medine-t4.l03.revue-1#7",
+      "type": "order",
+      "fr": "Ils sont partis de la mosquée.",
+      "answers": [["اِنْصَرَفُوا", "مِنَ", "الْمَسْجِدِ"]],
+      "punctuation": ".",
+      "explain": "{ar|اِنْصَرَفُوا} (passé, avec l'alif muet du pluriel), puis {ar|مِنَ الْمَسْجِدِ} : {ar|الْمَسْجِدِ} est au génitif après {ar|مِنَ}."
+    },
+    {
+      "id": "medine-t4.l03.revue-1#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd a acheté un cahier.",
+      "answers": ["اِشْتَرَى زَيْدٌ دَفْتَرًا.", "زَيْدٌ اِشْتَرَى دَفْتَرًا."],
+      "explain": "{ar|اِشْتَرَى} + le sujet {ar|زَيْدٌ} + {ar|دَفْتَرًا} (accusatif, objet)."
+    }
+  ]
+}

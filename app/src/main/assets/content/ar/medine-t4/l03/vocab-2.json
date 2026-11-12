@@ -1,0 +1,77 @@
+{
+  "id": "medine-t4.l03.vocab-2",
+  "type": "vocabulary",
+  "title": "Briller et rester en arrière",
+  "icon": "star",
+  "screens": [
+    { "id": "medine-t4.l03.vocab-2#1", "type": "present", "item": "w:tafawwaqa" },
+    { "id": "medine-t4.l03.vocab-2#2", "type": "present", "item": "w:mutafawwiq" },
+    {
+      "id": "medine-t4.l03.vocab-2#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:mutafawwiq",
+      "distractors": ["w:mudarris", "w:tifl"]
+    },
+    { "id": "medine-t4.l03.vocab-2#4", "type": "present", "item": "w:takhallafa" },
+    { "id": "medine-t4.l03.vocab-2#5", "type": "present", "item": "w:maraka" },
+    {
+      "id": "medine-t4.l03.vocab-2#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:tafawwaqa", "w:mutafawwiq", "w:takhallafa", "w:maraka"]
+    },
+    {
+      "id": "medine-t4.l03.vocab-2#7",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ الْفِعْلِ تَخَلَّفَ؟" },
+      "choices": [ { "ar": "تَأَخَّرَ" }, { "ar": "اِشْتَرَى" }, { "ar": "تَوَجَّهَ" } ],
+      "answer": 0,
+      "explain": "Le professeur donne {ar|تَأَخَّرَ} comme synonyme de {ar|تَخَلَّفَ} (« rester en arrière »). {ar|اِشْتَرَى} veut dire « acheter ».",
+      "hint": "Quel est le synonyme du verbe {ar|تَخَلَّفَ} ?"
+    },
+    {
+      "id": "medine-t4.l03.vocab-2#8",
+      "type": "fill_gap",
+      "sentence": "تَخَلَّفَ زَيْدٌ {0} الدَّرْسِ.",
+      "fr": "Zayd a manqué le cours.",
+      "gaps": [ { "answers": ["عَنِ"] } ],
+      "options": ["عَنِ", "إِلَى", "بَعْدَ"],
+      "explain": "{ar|تَخَلَّفَ} se construit avec {ar|عَنْ} : {ar|تَخَلَّفَ عَنِ الدَّرْسِ}. Devant {ar|الدَّرْسِ}, le sukūn de {ar|عَنْ} devient une kasra."
+    },
+    {
+      "id": "medine-t4.l03.vocab-2#9",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ مُتَفَوِّقٍ؟" },
+      "choices": [ { "ar": "مُتَمَيِّزٌ" }, { "ar": "مُدَرِّسٌ" }, { "ar": "مَرِيضٌ" } ],
+      "answer": 0,
+      "explain": "Le professeur donne {ar|مُتَمَيِّزٌ} (« distingué ») comme synonyme de {ar|مُتَفَوِّقٌ}. {ar|مُدَرِّسٌ} est « un enseignant » et {ar|مَرِيضٌ} « malade ».",
+      "hint": "Quel est le synonyme de {ar|مُتَفَوِّقٌ} ?"
+    },
+    {
+      "id": "medine-t4.l03.vocab-2#10",
+      "type": "order",
+      "fr": "C'est un étudiant brillant.",
+      "answers": [["هُوَ", "طَالِبٌ", "مُتَفَوِّقٌ"]],
+      "punctuation": ".",
+      "explain": "{ar|هُوَ} (sujet) + {ar|طَالِبٌ} (prédicat) + {ar|مُتَفَوِّقٌ} (adjectif, nominatif comme {ar|طَالِبٌ})."
+    },
+    {
+      "id": "medine-t4.l03.vocab-2#11",
+      "type": "question",
+      "prompt": { "ar": "مَا جَمْعُ مَعْرَكَةٍ؟" },
+      "choices": [ { "ar": "مَعَارِكُ" }, { "ar": "مَعَاهِدُ" }, { "ar": "مَطَاعِمُ" } ],
+      "answer": 0,
+      "explain": "Le pluriel de {ar|مَعْرَكَةٌ} est {ar|مَعَارِكُ}. {ar|مَعَاهِدُ} est le pluriel de {ar|مَعْهَدٌ} (« institut ») et {ar|مَطَاعِمُ} celui de {ar|مَطْعَمٌ} (« restaurant »).",
+      "hint": "Quel est le pluriel de {ar|مَعْرَكَةٌ} ?"
+    },
+    {
+      "id": "medine-t4.l03.vocab-2#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd a excellé à l'université.",
+      "answers": ["تَفَوَّقَ زَيْدٌ فِي الْجَامِعَةِ."],
+      "explain": "{ar|تَفَوَّقَ} + le sujet {ar|زَيْدٌ} + {ar|فِي الْجَامِعَةِ} (génitif après {ar|فِي})."
+    }
+  ]
+}

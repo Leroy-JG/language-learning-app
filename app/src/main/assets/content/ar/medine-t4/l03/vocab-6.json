@@ -1,0 +1,66 @@
+{
+  "id": "medine-t4.l03.vocab-6",
+  "type": "vocabulary",
+  "title": "Se diriger, respirer, escalader",
+  "icon": "mountain",
+  "screens": [
+    { "id": "medine-t4.l03.vocab-6#1", "type": "present", "item": "w:tawajjaha" },
+    { "id": "medine-t4.l03.vocab-6#2", "type": "present", "item": "w:tajassasa" },
+    {
+      "id": "medine-t4.l03.vocab-6#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:tawajjaha",
+      "distractors": ["w:ishtara", "w:tanawala"]
+    },
+    { "id": "medine-t4.l03.vocab-6#4", "type": "present", "item": "w:tanaffasa" },
+    { "id": "medine-t4.l03.vocab-6#5", "type": "present", "item": "w:tasallaqa" },
+    { "id": "medine-t4.l03.vocab-6#6", "type": "present", "item": "w:takharraja" },
+    {
+      "id": "medine-t4.l03.vocab-6#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:tawajjaha", "w:tajassasa", "w:tanaffasa", "w:tasallaqa"]
+    },
+    {
+      "id": "medine-t4.l03.vocab-6#8",
+      "type": "fill_gap",
+      "sentence": "تَوَجَّهَ زَيْدٌ {0} الْمَسْجِدِ.",
+      "fr": "Zayd s'est dirigé vers la mosquée.",
+      "gaps": [ { "answers": ["إِلَى"] } ],
+      "options": ["إِلَى", "عَنْ", "بَعْدَ"],
+      "explain": "{ar|تَوَجَّهَ} se construit avec {ar|إِلَى} : {ar|تَوَجَّهَ إِلَى الْمَسْجِدِ}."
+    },
+    {
+      "id": "medine-t4.l03.vocab-6#9",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|وَلَا تَجَسَّسُوا} (Coran 49:12) ?" },
+      "choices": [ { "fr": "N'espionnez pas" }, { "fr": "Ne respirez pas" }, { "fr": "N'escaladez pas" } ],
+      "answer": 0,
+      "explain": "{ar|تَجَسَّسَ} veut dire « espionner » : {ar|وَلَا تَجَسَّسُوا} (« n'espionnez pas »)."
+    },
+    {
+      "id": "medine-t4.l03.vocab-6#10",
+      "type": "true_false",
+      "statement": { "fr": "{ar|تَخَرَّجَ} veut dire « être diplômé »." },
+      "answer": true,
+      "explain": "Oui : {ar|تَخَرَّجَ فِي الْكُلِّيَّةِ} (« il a obtenu son diplôme à la faculté »), d'où {ar|خَرِّيجٌ} (« un diplômé »)."
+    },
+    {
+      "id": "medine-t4.l03.vocab-6#11",
+      "type": "order",
+      "fr": "Zayd s'est dirigé vers la mosquée.",
+      "answers": [["تَوَجَّهَ", "زَيْدٌ", "إِلَى", "الْمَسْجِدِ"]],
+      "punctuation": ".",
+      "explain": "Le verbe {ar|تَوَجَّهَ}, son sujet {ar|زَيْدٌ}, puis {ar|إِلَى الْمَسْجِدِ}."
+    },
+    {
+      "id": "medine-t4.l03.vocab-6#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'enfant escalade le mur.",
+      "answers": ["يَتَسَلَّقُ الطِّفْلُ الْجِدَارَ.", "الطِّفْلُ يَتَسَلَّقُ الْجِدَارَ."],
+      "explain": "{ar|يَتَسَلَّقُ} + le sujet {ar|الطِّفْلُ} (nominatif) + {ar|الْجِدَارَ} (accusatif : l'objet)."
+    }
+  ]
+}

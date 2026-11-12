@@ -1,0 +1,62 @@
+{
+  "id": "medine-t4.l03.vocab-4",
+  "type": "vocabulary",
+  "title": "Des lieux et des gens",
+  "icon": "school",
+  "screens": [
+    { "id": "medine-t4.l03.vocab-4#1", "type": "present", "item": "w:mutawadda" },
+    { "id": "medine-t4.l03.vocab-4#2", "type": "present", "item": "w:mutanaffas" },
+    {
+      "id": "medine-t4.l03.vocab-4#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:mutawadda",
+      "distractors": ["w:mustashfa", "w:matbakh"]
+    },
+    { "id": "medine-t4.l03.vocab-4#4", "type": "present", "item": "w:balda" },
+    { "id": "medine-t4.l03.vocab-4#5", "type": "present", "item": "w:mutawaddi" },
+    {
+      "id": "medine-t4.l03.vocab-4#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:mutawadda", "w:mutanaffas", "w:balda", "w:mutawaddi"]
+    },
+    { "id": "medine-t4.l03.vocab-4#7", "type": "present", "item": "w:khariij" },
+    { "id": "medine-t4.l03.vocab-4#8", "type": "present", "item": "w:jidar" },
+    {
+      "id": "medine-t4.l03.vocab-4#9",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ مُتَوَضَّأٍ؟" },
+      "choices": [ { "ar": "مِيضَأَةٌ" }, { "ar": "مَطْبَخٌ" }, { "ar": "مُسْتَشْفًى" } ],
+      "answer": 0,
+      "explain": "Le professeur donne {ar|مِيضَأَةٌ} (le lieu où l'on fait les ablutions) comme synonyme de {ar|مُتَوَضَّأٌ}. {ar|مَطْبَخٌ} est « une cuisine » et {ar|مُسْتَشْفًى} « un hôpital ».",
+      "hint": "Quel est le synonyme de {ar|مُتَوَضَّأٌ} ?"
+    },
+    {
+      "id": "medine-t4.l03.vocab-4#10",
+      "type": "fill_gap",
+      "sentence": "أَنَا {0} الْجَامِعَةِ.",
+      "fr": "Je suis diplômé de l'université.",
+      "gaps": [ { "answers": ["خَرِّيجُ"] } ],
+      "options": ["خَرِّيجُ", "طَالِبُ", "مُدَرِّسُ"],
+      "explain": "{ar|خَرِّيجُ الْجَامِعَةِ} : « un diplômé de l'université ». {ar|طَالِبُ} est « un étudiant » et {ar|مُدَرِّسُ} « un enseignant »."
+    },
+    {
+      "id": "medine-t4.l03.vocab-4#11",
+      "type": "fill_gap",
+      "sentence": "هٰذِهِ الْحَدِيقَةُ {0} أَهْلِ الْبَلْدَةِ.",
+      "fr": "Ce jardin est l'endroit où les habitants de la ville prennent l'air.",
+      "gaps": [ { "answers": ["مُتَنَفَّسُ"] } ],
+      "options": ["مُتَنَفَّسُ", "مُتَوَضَّأُ", "جِدَارُ"],
+      "explain": "{ar|مُتَنَفَّسُ} est le nom de lieu de {ar|تَنَفَّسَ} : « l'endroit où l'on respire ». {ar|مُتَوَضَّأُ} est le lieu des ablutions et {ar|جِدَارُ} « un mur »."
+    },
+    {
+      "id": "medine-t4.l03.vocab-4#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je suis allé au lieu des ablutions.",
+      "answers": ["ذَهَبْتُ إِلَى الْمُتَوَضَّأِ."],
+      "explain": "{ar|ذَهَبْتُ} (« je suis allé ») + {ar|إِلَى الْمُتَوَضَّأِ} (génitif après {ar|إِلَى})."
+    }
+  ]
+}

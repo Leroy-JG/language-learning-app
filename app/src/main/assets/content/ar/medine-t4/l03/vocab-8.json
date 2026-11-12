@@ -1,0 +1,73 @@
+{
+  "id": "medine-t4.l03.vocab-8",
+  "type": "vocabulary",
+  "title": "Des compagnons et des peuples",
+  "icon": "mosque",
+  "screens": [
+    { "id": "medine-t4.l03.vocab-8#1", "type": "present", "item": "w:sahabi" },
+    { "id": "medine-t4.l03.vocab-8#2", "type": "present", "item": "w:jalil" },
+    { "id": "medine-t4.l03.vocab-8#3", "type": "present", "item": "w:khalifa" },
+    {
+      "id": "medine-t4.l03.vocab-8#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:khalifa",
+      "distractors": ["w:mudarris", "w:jar"]
+    },
+    { "id": "medine-t4.l03.vocab-8#5", "type": "present", "item": "w:masharan" },
+    { "id": "medine-t4.l03.vocab-8#6", "type": "present", "item": "w:nur" },
+    { "id": "medine-t4.l03.vocab-8#7", "type": "present", "item": "w:afriqi" },
+    {
+      "id": "medine-t4.l03.vocab-8#8",
+      "type": "match",
+      "mode": "sing-plur",
+      "items": ["w:khalifa", "w:masharan", "w:sahabi", "w:nur"]
+    },
+    {
+      "id": "medine-t4.l03.vocab-8#9",
+      "type": "question",
+      "prompt": { "ar": "مَا جَمْعُ خَلِيفَةٍ؟" },
+      "choices": [ { "ar": "خُلَفَاءُ" }, { "ar": "مَعَاشِرُ" }, { "ar": "أَنْوَارٌ" } ],
+      "answer": 0,
+      "explain": "Le pluriel de {ar|خَلِيفَةٌ} est {ar|خُلَفَاءُ} (modèle {ar|فُعَلَاءُ}). {ar|مَعَاشِرُ} est le pluriel de {ar|مَعْشَرٌ} et {ar|أَنْوَارٌ} celui de {ar|نُورٌ}.",
+      "hint": "Quel est le pluriel de {ar|خَلِيفَةٌ} ?"
+    },
+    {
+      "id": "medine-t4.l03.vocab-8#10",
+      "type": "fill_gap",
+      "sentence": "هُوَ {0} جَلِيلٌ.",
+      "fr": "C'est un éminent compagnon.",
+      "gaps": [ { "answers": ["صَحَابِيٌّ"] } ],
+      "options": ["صَحَابِيٌّ", "مُدَرِّسٌ", "مُسْتَشْفًى"],
+      "explain": "{ar|صَحَابِيٌّ جَلِيلٌ} : « un éminent compagnon ». Les deux autres mots ne veulent pas dire « compagnon » : {ar|مُدَرِّسٌ} est « un enseignant » et {ar|مُسْتَشْفًى} « un hôpital »."
+    },
+    {
+      "id": "medine-t4.l03.vocab-8#11",
+      "type": "question",
+      "prompt": { "ar": "مَا جَمْعُ مَعْشَرٍ؟" },
+      "choices": [ { "ar": "مَعَاشِرُ" }, { "ar": "خُلَفَاءُ" }, { "ar": "مَعَارِكُ" } ],
+      "answer": 0,
+      "explain": "Le pluriel de {ar|مَعْشَرٌ} est {ar|مَعَاشِرُ} (modèle {ar|مَفَاعِلُ}). {ar|خُلَفَاءُ} est le pluriel de {ar|خَلِيفَةٌ} et {ar|مَعَارِكُ} celui de {ar|مَعْرَكَةٌ}.",
+      "hint": "Quel est le pluriel de {ar|مَعْشَرٌ} ?"
+    },
+    {
+      "id": "medine-t4.l03.vocab-8#12",
+      "type": "order",
+      "fr": "C'est un éminent compagnon.",
+      "answers": [["هُوَ", "صَحَابِيٌّ", "جَلِيلٌ"]],
+      "punctuation": ".",
+      "explain": "{ar|هُوَ} + {ar|صَحَابِيٌّ} (prédicat) + {ar|جَلِيلٌ} (adjectif, nominatif)."
+    },
+    {
+      "id": "medine-t4.l03.vocab-8#13",
+      "type": "typing",
+      "ask": "question",
+      "question": "خَلِيفَةٌ",
+      "answers": ["خُلَفَاءُ", "الْخُلَفَاءُ"],
+      "fr": "des califes",
+      "instruction": "Écris le pluriel de ce nom.",
+      "instructionAr": "اُكْتُبْ جَمْعَ هٰذَا الِاسْمِ.",
+      "explain": "{ar|خَلِيفَةٌ} a pour pluriel {ar|خُلَفَاءُ}."
+    }
+  ]
+}
