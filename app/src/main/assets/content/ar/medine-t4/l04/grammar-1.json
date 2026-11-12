@@ -1,0 +1,151 @@
+{
+  "id": "medine-t4.l04.grammar-1",
+  "type": "grammar",
+  "title": "La première lettre du présent",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t4.l04.grammar-1#1",
+      "type": "tip",
+      "title": "Une damma, ou une fatha ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur rappelle une règle sur la **première lettre du présent** (le {ar|يَ} à la 3ᵉ personne, le {ar|تَ}, le {ar|أَ} ou le {ar|نَ} aux autres). Elle dépend du **nombre de lettres du verbe au passé**, qu'elles soient de la racine ou ajoutées."
+        },
+        {
+          "type": "table",
+          "header": ["Lettres au passé", "1ʳᵉ lettre du présent", "Exemples"],
+          "rows": [
+            [
+              "quatre",
+              "une **damma** : {ar|يُ}",
+              "{ar|كَاتَبَ} → {ar|يُكَاتِبُ} ; {ar|أَرْسَلَ} → {ar|يُرْسِلُ} ; {ar|عَلَّمَ} → {ar|يُعَلِّمُ}"
+            ],
+            [
+              "trois, cinq ou six",
+              "une **fatha** : {ar|يَ}",
+              "{ar|كَتَبَ} → {ar|يَكْتُبُ} ; {ar|تَنَاوَلَ} → {ar|يَتَنَاوَلُ} ; {ar|اِسْتَقْبَلَ} → {ar|يَسْتَقْبِلُ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Cette règle vaut pour le verbe à l'**actif**. Au passif, tous les présents prennent la damma : {ar|يُكْتَبُ}."
+        },
+        {
+          "type": "resume",
+          "ar": "يُضَمُّ أَوَّلُ الْفِعْلِ الْمُضَارِعِ إِذَا كَانَ مَاضِيهِ عَلَى أَرْبَعَةِ أَحْرُفٍ، أَصْلِيَّةً كَانَتْ أَمْ زَائِدَةً.",
+          "fr": "On met une damma sur la première lettre du présent quand le passé a quatre lettres, qu'elles soient de la racine ou ajoutées."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l04.grammar-1#2",
+      "type": "tip",
+      "title": "Les verbes à cinq lettres",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Les verbes de cette leçon, comme {ar|تَفَاعَلَ}, ont **cinq lettres** au passé : {ar|ت} + {ar|ف} + alif + {ar|ع} + {ar|ل}. Leur présent ne prend donc **pas** de damma : {ar|يَتَفَاعَلُ}."
+        },
+        {
+          "type": "table",
+          "header": ["Passé (5 lettres)", "Présent"],
+          "rows": [
+            ["{ar|تَنَاوَلَ}", "{ar|يَتَنَاوَلُ}"],
+            ["{ar|اِنْصَرَفَ}", "{ar|يَنْصَرِفُ}"],
+            ["{ar|اِشْتَرَى}", "{ar|يَشْتَرِي}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Ne confonds pas {ar|يُعَلِّمُ} (« il enseigne », de {ar|عَلَّمَ}, quatre lettres) avec {ar|يَتَعَلَّمُ} (« il apprend », de {ar|تَعَلَّمَ}, cinq lettres) : la première lettre n'a pas la même voyelle."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l04.grammar-1#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle voyelle porte la première lettre du présent de {ar|أَكْرَمَ} (quatre lettres) ?" },
+      "choices": [ { "fr": "une damma : {ar|يُكْرِمُ}" }, { "fr": "une fatha : {ar|يَكْرِمُ}" } ],
+      "answer": 0,
+      "shuffle": false,
+      "explain": "{ar|أَكْرَمَ} a quatre lettres au passé (hamza + {ar|ك} {ar|ر} {ar|م}) : le présent prend la damma, {ar|يُكْرِمُ}."
+    },
+    {
+      "id": "medine-t4.l04.grammar-1#4",
+      "type": "sort",
+      "categories": [ { "fr": "damma ({ar|يُ})" }, { "fr": "fatha ({ar|يَ})" } ],
+      "cards": [
+        { "ar": "كَاتَبَ", "category": 0 },
+        { "ar": "أَرْسَلَ", "category": 0 },
+        { "ar": "أَكْرَمَ", "category": 0 },
+        { "ar": "كَتَبَ", "category": 1 },
+        { "ar": "تَنَاوَلَ", "category": 1 },
+        { "ar": "اِنْصَرَفَ", "category": 1 },
+        { "ar": "اِسْتَقْبَلَ", "category": 1 }
+      ],
+      "instruction": "Damma ou fatha ?",
+      "explain": "{ar|كَاتَبَ}, {ar|أَرْسَلَ} et {ar|أَكْرَمَ} ont quatre lettres au passé : {ar|يُكَاتِبُ}, {ar|يُرْسِلُ}, {ar|يُكْرِمُ}. {ar|كَتَبَ} en a trois, {ar|تَنَاوَلَ} et {ar|اِنْصَرَفَ} cinq, {ar|اِسْتَقْبَلَ} six : la fatha."
+    },
+    {
+      "id": "medine-t4.l04.grammar-1#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَرْسَلَ",
+      "answers": ["يُرْسِلُ"],
+      "fr": "il envoie",
+      "instruction": "Écris le présent de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Quatre lettres au passé : une damma sur la 1ʳᵉ lettre, {ar|يُرْسِلُ}."
+    },
+    {
+      "id": "medine-t4.l04.grammar-1#6",
+      "type": "fill_gap",
+      "sentence": "الْمُدَرِّسُ {0} الطُّلَّابَ.",
+      "fr": "Le professeur honore les étudiants.",
+      "gaps": [ { "answers": ["يُكْرِمُ"] } ],
+      "options": ["يُكْرِمُ", "أَكْرَمَ", "مُكْرِمٌ"],
+      "explain": "Le sujet est {ar|الْمُدَرِّسُ} : il faut un présent, {ar|يُكْرِمُ} (damma, car {ar|أَكْرَمَ} a quatre lettres). {ar|أَكْرَمَ} est un passé et {ar|مُكْرِمٌ} un participe."
+    },
+    {
+      "id": "medine-t4.l04.grammar-1#7",
+      "type": "true_false",
+      "statement": { "fr": "Le présent de {ar|تَنَاوَلَ} commence par {ar|يَ} avec une fatha, car son passé a cinq lettres." },
+      "answer": true,
+      "explain": "Oui : {ar|تَنَاوَلَ} a cinq lettres, donc pas de damma : {ar|يَتَنَاوَلُ}."
+    },
+    {
+      "id": "medine-t4.l04.grammar-1#8",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi dit-on {ar|يَتَفَاعَلُ} et non {ar|يُتَفَاعِلُ} ?" },
+      "choices": [
+        { "fr": "Parce que {ar|تَفَاعَلَ} a cinq lettres au passé" },
+        { "fr": "Parce que {ar|تَفَاعَلَ} a quatre lettres au passé" },
+        { "fr": "Parce que {ar|تَفَاعَلَ} est un verbe au passif" }
+      ],
+      "answer": 0,
+      "shuffle": false,
+      "explain": "Cinq lettres au passé : la première lettre du présent prend la fatha. La damma est réservée aux verbes de quatre lettres."
+    },
+    {
+      "id": "medine-t4.l04.grammar-1#9",
+      "type": "order",
+      "fr": "L'étudiant prend le livre.",
+      "answers": [["يَتَنَاوَلُ", "الطَّالِبُ", "الْكِتَابَ"], ["الطَّالِبُ", "يَتَنَاوَلُ", "الْكِتَابَ"]],
+      "punctuation": ".",
+      "explain": "{ar|يَتَنَاوَلُ} (fatha : cinq lettres au passé) + {ar|الطَّالِبُ} + {ar|الْكِتَابَ} (accusatif)."
+    },
+    {
+      "id": "medine-t4.l04.grammar-1#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je prends le livre.",
+      "answers": ["أَتَنَاوَلُ الْكِتَابَ."],
+      "explain": "Le présent de {ar|تَنَاوَلَ} à la 1ʳᵉ personne : {ar|أَتَنَاوَلُ} (le {ar|أَ} de « je » prend une fatha). Puis {ar|الْكِتَابَ} à l'accusatif."
+    }
+  ]
+}

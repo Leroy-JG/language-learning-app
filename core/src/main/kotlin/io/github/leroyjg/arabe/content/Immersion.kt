@@ -34,6 +34,9 @@ enum class InstructionStyle {
  * Le palier 5 (tome 4, « les règles en arabe ») ajoute les **rappels de règles** en arabe : un bloc
  * `rappel` d'astuce s'ouvre en arabe, le français derrière le bouton « FR » ([rulesInArabic]). Les
  * paliers 6 (les mots en arabe) et 7 (le français seulement si besoin) viennent aux étapes B et C du plan.
+ *
+ * Le palier 6 (étape B, « les mots en arabe ») montre sur la carte d'un mot, avant la traduction française,
+ * ses synonymes, ses contraires et son pluriel en arabe ([wordsInArabic]).
  */
 object Immersion {
     const val MIN = 0
@@ -41,6 +44,9 @@ object Immersion {
 
     /** Premier palier où les rappels de règles (blocs `rappel`) s'ouvrent en arabe. */
     const val RULES_IN_ARABIC_FROM = 5
+
+    /** Premier palier où la carte d'un mot montre d'abord l'arabe (synonymes, contraires, pluriel), puis le français. */
+    const val WORDS_IN_ARABIC_FROM = 6
 
     fun styleFor(level: Int, setting: InstructionSetting): InstructionStyle = when (setting) {
         InstructionSetting.FRENCH -> InstructionStyle.FRENCH
@@ -57,5 +63,12 @@ object Immersion {
         InstructionSetting.FRENCH -> false
         InstructionSetting.ARABIC -> true
         InstructionSetting.AUTO -> level >= RULES_IN_ARABIC_FROM
+    }
+
+    /** La carte d'un mot montre-t-elle d'abord ses synonymes, contraires et pluriel en arabe, puis le français ? */
+    fun wordsInArabic(level: Int, setting: InstructionSetting): Boolean = when (setting) {
+        InstructionSetting.FRENCH -> false
+        InstructionSetting.ARABIC -> true
+        InstructionSetting.AUTO -> level >= WORDS_IN_ARABIC_FROM
     }
 }

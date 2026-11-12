@@ -1,0 +1,54 @@
+{
+  "id": "medine-t4.l04.vocab-4",
+  "type": "vocabulary",
+  "title": "Faire semblant, faire l'aumône",
+  "icon": "pointing",
+  "screens": [
+    { "id": "medine-t4.l04.vocab-4#1", "type": "present", "item": "w:tabaka" },
+    { "id": "medine-t4.l04.vocab-4#2", "type": "present", "item": "w:taama" },
+    {
+      "id": "medine-t4.l04.vocab-4#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:tabaka",
+      "distractors": ["w:najaha", "w:wasala"]
+    },
+    { "id": "medine-t4.l04.vocab-4#4", "type": "present", "item": "w:tasadaqa" },
+    { "id": "medine-t4.l04.vocab-4#5", "type": "present", "item": "w:mutanawal" },
+    {
+      "id": "medine-t4.l04.vocab-4#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:tabaka", "w:taama", "w:tasadaqa", "w:mutanawal"]
+    },
+    { "id": "medine-t4.l04.vocab-4#7", "type": "present", "item": "w:mashura" },
+    { "id": "medine-t4.l04.vocab-4#8", "type": "present", "item": "w:yanbaghi" },
+    {
+      "id": "medine-t4.l04.vocab-4#9",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|مَا يَنْبَغِي} ?" },
+      "choices": [ { "fr": "il ne convient pas" }, { "fr": "il est permis" }, { "fr": "il est obligatoire" } ],
+      "answer": 0,
+      "shuffle": false,
+      "explain": "{ar|يَنْبَغِي} veut dire « il convient » ; avec la négation {ar|مَا}, « il ne convient pas »."
+    },
+    {
+      "id": "medine-t4.l04.vocab-4#10",
+      "type": "fill_gap",
+      "sentence": "الْوَلَدُ لَا يَبْكِي، هُوَ {0}.",
+      "fr": "Le garçon ne pleure pas vraiment, il fait semblant de pleurer.",
+      "gaps": [ { "answers": ["يَتَبَاكَى"] } ],
+      "options": ["يَتَبَاكَى", "يَبْكِي", "يَنَامُ"],
+      "explain": "{ar|يَتَبَاكَى} (« il fait semblant de pleurer ») s'oppose à {ar|يَبْكِي} (« il pleure vraiment »). {ar|يَنَامُ} veut dire « il dort »."
+    },
+    { "id": "medine-t4.l04.vocab-4#11", "type": "typing", "ask": "fr", "item": "w:mashura" },
+    {
+      "id": "medine-t4.l04.vocab-4#12",
+      "type": "order",
+      "fr": "C'est un bon conseil.",
+      "answers": [["هٰذِهِ", "مَشُورَةٌ", "جَيِّدَةٌ"]],
+      "punctuation": ".",
+      "explain": "{ar|مَشُورَةٌ} est féminin : {ar|هٰذِهِ} (« celle-ci ») + {ar|مَشُورَةٌ} + {ar|جَيِّدَةٌ}, adjectif féminin au nominatif."
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "id": "medine-t4.l04.revue-2",
+  "type": "review",
+  "title": "Un {ar|تَ} de moins",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l04.revue-2#1",
+      "type": "tip",
+      "title": "Quand deux {ar|تَ} se suivent",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "يَجُوزُ حَذْفُ إِحْدَى التَّاءَيْنِ مِنْ تَتَفَاعَلُ.",
+          "fr": "On peut supprimer l'un des deux {ar|تَ} de {ar|تَتَفَاعَلُ}."
+        },
+        {
+          "type": "paragraph",
+          "text": "Au présent de {ar|تَفَاعَلَ}, avec « vous » ou « tu », la lettre du présent est elle aussi un {ar|تَ} : on obtient deux {ar|تَ} de suite. Le professeur donne trois exemples du Coran."
+        },
+        {
+          "type": "table",
+          "header": ["Forme complète", "Forme courte", "Dans le Coran"],
+          "rows": [
+            [
+              "{ar|تَتَنَابَزُوا}",
+              "{ar|تَنَابَزُوا}",
+              "{ar|وَلَا تَنَابَزُوا بِالْأَلْقَابِ} (49:11) : « ne vous lancez pas de sobriquets »"
+            ],
+            [
+              "{ar|تَتَعَاوَنُوا}",
+              "{ar|تَعَاوَنُوا}",
+              "{ar|وَلَا تَعَاوَنُوا عَلَى الْإِثْمِ وَالْعُدْوَانِ} (5:2) : « ne vous entraidez pas dans le péché et l'agression »"
+            ],
+            [
+              "{ar|تَتَعَارَفُوا}",
+              "{ar|تَعَارَفُوا}",
+              "{ar|لِتَعَارَفُوا} (49:13) : « afin que vous vous connaissiez »"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Dans le même verset 5:2, le premier {ar|وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَى} (« entraidez-vous dans le bien et la piété ») est un **impératif** : il n'a jamais eu de {ar|تَ} de présent, donc aucun n'a été supprimé."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l04.revue-2#2",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la forme complète de {ar|وَلَا تَعَاوَنُوا} ?" },
+      "choices": [
+        { "fr": "{ar|وَلَا تَتَعَاوَنُوا}" },
+        { "fr": "{ar|وَلَا تُعَاوِنُوا}" },
+        { "fr": "{ar|وَلَا يَتَعَاوَنُوا}" }
+      ],
+      "answer": 0,
+      "explain": "On remet le {ar|تَ} supprimé : {ar|لَا تَتَعَاوَنُوا}. {ar|تُعَاوِنُوا} est le présent de {ar|عَاوَنَ} (« aider »), un autre verbe, et {ar|يَتَعَاوَنُوا} s'adresse à « eux »."
+    },
+    {
+      "id": "medine-t4.l04.revue-2#3",
+      "type": "spot",
+      "instruction": "Touche le verbe dont un {ar|تَ} a été supprimé.",
+      "words": ["وَلَا", "تَنَابَزُوا", "بِالْأَلْقَابِ"],
+      "answers": [1],
+      "fr": "Ne vous lancez pas de sobriquets.",
+      "explain": "{ar|تَنَابَزُوا} est la forme courte de {ar|تَتَنَابَزُوا} : un seul {ar|تَ} a été écrit."
+    },
+    {
+      "id": "medine-t4.l04.revue-2#4",
+      "type": "sort",
+      "categories": [ { "fr": "forme complète (deux {ar|تَ})" }, { "fr": "forme courte (un seul {ar|تَ})" } ],
+      "cards": [
+        { "ar": "تَتَنَابَزُوا", "category": 0 },
+        { "ar": "تَنَابَزُوا", "category": 1 },
+        { "ar": "تَتَعَارَفُوا", "category": 0 },
+        { "ar": "تَعَارَفُوا", "category": 1 }
+      ],
+      "instruction": "Forme complète ou forme courte ?",
+      "explain": "{ar|تَتَنَابَزُوا} et {ar|تَتَعَارَفُوا} ont les deux {ar|تَ}. {ar|تَنَابَزُوا} et {ar|تَعَارَفُوا} n'en ont qu'un."
+    },
+    {
+      "id": "medine-t4.l04.revue-2#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَعَارَفُوا",
+      "answers": ["تَتَعَارَفُوا"],
+      "fr": "forme complète",
+      "instruction": "Écris la forme complète, avec les deux {ar|تَ}.",
+      "explain": "On remet le {ar|تَ} supprimé : {ar|تَعَارَفُوا} devient {ar|تَتَعَارَفُوا}."
+    },
+    {
+      "id": "medine-t4.l04.revue-2#6",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَى}, un {ar|تَ} a été supprimé." },
+      "answer": false,
+      "explain": "Non : c'est un impératif, qui se forme sans lettre du présent. Le professeur n'applique la suppression qu'au présent, comme dans {ar|وَلَا تَعَاوَنُوا}."
+    },
+    {
+      "id": "medine-t4.l04.revue-2#7",
+      "type": "fill_gap",
+      "sentence": "لَا {0} بِالْأَلْقَابِ.",
+      "fr": "Ne vous lancez pas de sobriquets.",
+      "gaps": [ { "answers": ["تَنَابَزُوا", "تَتَنَابَزُوا"] } ],
+      "options": ["تَنَابَزُوا", "تَتَنَابَزُوا", "تَنَابَزَ"],
+      "explain": "Les deux formes sont permises : la forme courte {ar|تَنَابَزُوا} (celle du Coran) et la forme complète {ar|تَتَنَابَزُوا}. {ar|تَنَابَزَ} est un passé : il ne va pas après {ar|لَا} de l'interdiction."
+    },
+    {
+      "id": "medine-t4.l04.revue-2#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Entraidez-vous en classe.",
+      "answers": ["تَعَاوَنُوا فِي الْفَصْلِ."],
+      "explain": "L'impératif pluriel de {ar|تَعَاوَنَ} : {ar|تَعَاوَنُوا}. Puis {ar|فِي الْفَصْلِ} (génitif)."
+    },
+    {
+      "id": "medine-t4.l04.revue-2#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ne vous disputez pas.",
+      "answers": ["لَا تَشَاجَرُوا.", "لَا تَتَشَاجَرُوا."],
+      "explain": "Après {ar|لَا} de l'interdiction, le présent de {ar|تَشَاجَرَ} perd son {ar|ن} final : {ar|لَا تَتَشَاجَرُوا}, ou, avec un {ar|تَ} de moins, {ar|لَا تَشَاجَرُوا}."
+    }
+  ]
+}

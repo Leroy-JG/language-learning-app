@@ -1,6 +1,6 @@
 # Plan : l'immersion en arabe du tome 4 (niveau « B2 »)
 
-> **Statut : plan validé par l'utilisateur (réponses du 7 novembre, § 8) ; étape A du code livrée avec le chapitre 2 (palier 5, voir `docs/sources-t4-lecon-2.md`) ; étapes B et C pas commencées.** Il prolonge `docs/plan-immersion-arabe-t3.md` (paliers 1 à 4, faits et publiés)
+> **Statut : plan validé par l'utilisateur (réponses du 7 novembre, § 8) ; étape A du code livrée avec le chapitre 2 (palier 5, voir `docs/sources-t4-lecon-2.md`) ; étape B livrée avec le chapitre 4 (palier 6, voir `docs/sources-t4-lecon-4.md`) ; étape C pas commencée.** Il prolonge `docs/plan-immersion-arabe-t3.md` (paliers 1 à 4, faits et publiés)
 > et les choix de `docs/sources-immersion-t3.md`. Revu par un relecteur indépendant avant d'être proposé. Les phrases arabes de ce document sont des **exemples** :
 > elles passent par la règle n° 1 (relecteurs indépendants) avant d'entrer dans l'app.
 
@@ -129,7 +129,9 @@ Le chapitre 1 est au **palier 4** (livré avec ce plan, en relecture) : `"immers
 
 **Fait (chapitre 3)** : le chapitre 3 est écrit au palier 5 (`docs/sources-t4-lecon-3.md`) : deux activités de rappel `review` à blocs `rappel` (l'arbre des verbes augmentés, le nom de lieu et de temps), les règles nouvelles en français avec un résumé arabe quand il est sûr (cinq mesures, un `تَ` supprimé, `لَمَّا`, `الِاخْتِصَاصُ`), questions de vocabulaire « B2 » (synonyme, contraire, pluriel) tirées des tableaux du professeur.
 
-**Prochaine étape** : le code de l'étape B (cartes de vocabulaire avec synonymes, contraires et pluriel) avec le chapitre 4 (palier 6).
+**Fait (étape B, chapitre 4)** : le chapitre 4 est écrit **au palier 6** (`docs/sources-t4-lecon-4.md`) et livre le code : champs `synonyms` et `antonyms` (listes de textes arabes vocalisés) sur les éléments, à côté de `plural` ; `Immersion.WORDS_IN_ARABIC_FROM = 6` et `Immersion.wordsInArabic` ; la carte d'un mot (`PresentContent`) montre **l'arabe d'abord** (le mot, puis `جَمْعٌ`, `مُرَادِفٌ`, `ضِدٌّ` en arabe avec le français à côté), **puis** la traduction, le genre, la note et l'exemple ; un mot sans synonyme ni contraire n'a que l'arabe, le pluriel (s'il en a un) et l'exemple. Le validateur refuse un synonyme ou un contraire non vocalisé, en double, à la fois synonyme et contraire, ou égal au mot ; `audioManifest` les compte. **Pas fait** : la règle de validation « un QCM de vocabulaire n'accepte pas deux mots de la même liste comme choix » (les questions « B2 » du chapitre 4 sont relues à la main : un seul mot de la liste du professeur parmi les choix) ; l'onglet Réviser montre les synonymes et contraires d'un mot dans sa liste, mais ses séances restent au palier 0 (étape C).
+
+**Prochaine étape** : le code de l'étape C (le français passe derrière « FR » pour les blocs qui ont un équivalent arabe ; règle de validation du palier 7 ; Réviser selon le palier du chapitre d'origine) avec le chapitre 5 (palier 7), si les chapitres 2 à 4 ont été relus.
 
 ## 9. Risques et parades
 

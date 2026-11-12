@@ -187,6 +187,11 @@ class Validator(
                 fr("$w.fr", item.fr)
                 frSeen.put(item.fr, item.id)?.let { err(w, "traduction identique à celle de $it") }
                 item.plural?.let { ar("$w.plural", it) }
+                item.synonyms.forEach { ar("$w.synonyms", it) }
+                item.antonyms.forEach { ar("$w.antonyms", it) }
+                val related = (item.synonyms + item.antonyms).map { letters(it) }
+                if (related.toSet().size != related.size) err(w, "synonyme ou contraire en double (ou à la fois synonyme et contraire)")
+                if (letters(item.ar) in related) err(w, "le mot est son propre synonyme ou contraire")
                 item.icon?.let { if (it !in Icons.NAMES) err(w, "icône inconnue : $it") }
                 item.note?.let { fr("$w.note", it) }
                 item.example?.let {

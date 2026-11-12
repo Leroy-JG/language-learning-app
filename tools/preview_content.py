@@ -90,6 +90,10 @@ def render_screen(sc, screens_by_id):
                 + (f' · <i>{html.escape(it["translit"])}</i>' if "translit" in it else "") + "</div>"]
         if "plural" in it:
             rows.append(f'<div>Pluriel : {ar(it["plural"])}</div>')
+        if it.get("synonyms"):
+            rows.append("<div>Synonymes : " + " ، ".join(ar(x) for x in it["synonyms"]) + "</div>")
+        if it.get("antonyms"):
+            rows.append("<div>Contraires : " + " ، ".join(ar(x) for x in it["antonyms"]) + "</div>")
         if "note" in it:
             rows.append(f'<div class="muted">{fr(it["note"])}</div>')
         if "example" in it:

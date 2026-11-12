@@ -2,6 +2,7 @@
 
 package io.github.leroyjg.arabe.ui.activity
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -156,17 +157,16 @@ fun PresentContent(item: Item, playback: Playback, turn: Int, saved: Boolean, on
         if (prefs.showTranslit && item.translit != null) {
             Text(item.translit!!, fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        RichText(item.fr, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
-        item.gender?.let { GenderTag(it) }
-        item.plural?.let { plural ->
-            InfoCard {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(stringResource(R.string.plural_label), style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
-                    ArabicText(plural, size = 24.sp)
-                    Spacer(Modifier.width(8.dp))
-                    SpeakerButton(onClick = { playback.play(Sound.OfText(plural, item.voice)) }, size = 36.dp)
-                }
-            }
+        // Palier 6 (« les mots en arabe ») : l'arabe d'abord (synonymes, contraires, pluriel), puis la traduction.
+        val wordsInArabic = LocalWordsInArabic.current
+        if (wordsInArabic) {
+            WordRelations(item, playback, arabicLabels = true)
+            RichText(item.fr, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
+            item.gender?.let { GenderTag(it) }
+        } else {
+            RichText(item.fr, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
+            item.gender?.let { GenderTag(it) }
+            WordRelations(item, playback, arabicLabels = false)
         }
         item.note?.let { note -> InfoCard { RichText(note, style = MaterialTheme.typography.bodyMedium) } }
         item.example?.let { ex ->
@@ -178,6 +178,64 @@ fun PresentContent(item: Item, playback: Playback, turn: Int, saved: Boolean, on
                     ArabicText(ex.ar, size = 24.sp, textAlign = TextAlign.End, modifier = Modifier.weight(1f))
                 }
                 RichText(ex.fr, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+    }
+}
+
+/** Le pluriel, les synonymes et les contraires d'un mot, chacun dans sa carte, avec son bouton d'écoute. */
+@Composable
+private fun WordRelations(item: Item, playback: Playback, arabicLabels: Boolean) {
+    item.plural?.let { plural ->
+        if (arabicLabels) {
+            RelationCard(R.string.plural_label, R.string.relation_plural_ar, listOf(plural), item, playback, true)
+        } else {
+            InfoCard {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(stringResource(R.string.plural_label), style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
+                    ArabicText(plural, size = 24.sp)
+                    Spacer(Modifier.width(8.dp))
+                    SpeakerButton(onClick = { playback.play(Sound.OfText(plural, item.voice)) }, size = 36.dp)
+                }
+            }
+        }
+    }
+    if (item.synonyms.isNotEmpty()) {
+        RelationCard(R.string.synonym_label, R.string.relation_synonym_ar, item.synonyms, item, playback, arabicLabels)
+    }
+    if (item.antonyms.isNotEmpty()) {
+        RelationCard(R.string.antonym_label, R.string.relation_antonym_ar, item.antonyms, item, playback, arabicLabels)
+    }
+}
+
+/** Une carte « libellé + mots arabes » : le libellé est en arabe (le français juste dessous) au palier 6. */
+@Composable
+private fun RelationCard(
+    @StringRes labelFr: Int,
+    @StringRes labelAr: Int,
+    words: List<String>,
+    item: Item,
+    playback: Playback,
+    arabicLabels: Boolean,
+) {
+    InfoCard {
+        if (arabicLabels) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                ArabicText(stringResource(labelAr), size = 20.sp)
+                Text(
+                    stringResource(labelFr),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        } else {
+            Text(stringResource(labelFr), style = MaterialTheme.typography.labelLarge)
+        }
+        for (word in words) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                SpeakerButton(onClick = { playback.play(Sound.OfText(word, item.voice)) }, size = 36.dp)
+                Spacer(Modifier.width(8.dp))
+                ArabicText(word, size = 24.sp, textAlign = TextAlign.End, modifier = Modifier.weight(1f))
             }
         }
     }

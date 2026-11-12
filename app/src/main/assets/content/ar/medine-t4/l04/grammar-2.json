@@ -1,0 +1,126 @@
+{
+  "id": "medine-t4.l04.grammar-2",
+  "type": "grammar",
+  "title": "La mesure {ar|تَفَاعَلَ}",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l04.grammar-2#1",
+      "type": "tip",
+      "title": "Les quatre formes de {ar|تَفَاعَلَ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne les quatre formes du verbe sur la mesure {ar|تَفَاعَلَ} : le passé, le présent, l'impératif et le nom d'action."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action"],
+          "rows": [["{ar|تَفَاعَلَ}", "{ar|يَتَفَاعَلُ}", "{ar|تَفَاعَلْ}", "{ar|تَفَاعُلٌ}"]]
+        },
+        {
+          "type": "breakdown",
+          "ar": "تَفَاعَلَ",
+          "fr": "la mesure à deux lettres ajoutées",
+          "parts": [
+            { "ar": "تَ", "fr": "la lettre ajoutée devant" },
+            { "ar": "فَاعَلَ", "fr": "la mesure du chapitre 2 (un alif après la 1ʳᵉ lettre)" }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur écrit le nom d'action à l'accusatif ({ar|تَفَاعُلًا}) dans ses diapositives. Ici on l'écrit au nominatif ({ar|تَفَاعُلٌ}), comme une carte de vocabulaire : le mot est le même."
+        }
+      ]
+    },
+    { "id": "medine-t4.l04.grammar-2#2", "type": "present", "item": "w:taalama" },
+    { "id": "medine-t4.l04.grammar-2#3", "type": "present", "item": "w:taqatala" },
+    {
+      "id": "medine-t4.l04.grammar-2#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَقَاتَلَ",
+      "answers": ["يَتَقَاتَلُ"],
+      "fr": "il se bat",
+      "instruction": "Écris le présent de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|يَ} + le passé sans sa fatha finale : {ar|يَتَقَاتَلُ}."
+    },
+    { "id": "medine-t4.l04.grammar-2#5", "type": "present", "item": "w:tanasara" },
+    {
+      "id": "medine-t4.l04.grammar-2#6",
+      "type": "tip",
+      "title": "Trois verbes du professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne trois exemples. On y retrouve toujours la même construction : le présent ajoute {ar|يَ}, l'impératif met un sukūn final, le nom d'action a une damma sur la lettre avant la dernière."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action"],
+          "rows": [
+            ["{ar|تَعَالَمَ}", "{ar|يَتَعَالَمُ}", "{ar|تَعَالَمْ}", "{ar|تَعَالُمٌ}"],
+            ["{ar|تَقَاتَلَ}", "{ar|يَتَقَاتَلُ}", "{ar|تَقَاتَلْ}", "{ar|تَقَاتُلٌ}"],
+            ["{ar|تَنَاصَرَ}", "{ar|يَتَنَاصَرُ}", "{ar|تَنَاصَرْ}", "{ar|تَنَاصُرٌ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l04.grammar-2#7",
+      "type": "fill_gap",
+      "sentence": "الْمُسْلِمُونَ {0}.",
+      "fr": "Les musulmans se soutiennent les uns les autres.",
+      "gaps": [ { "answers": ["يَتَنَاصَرُونَ"] } ],
+      "options": ["يَتَنَاصَرُونَ", "يَتَقَاتَلُونَ", "يَتَعَالَمُونَ"],
+      "explain": "Le sens demandé est « se soutenir » : {ar|يَتَنَاصَرُونَ}. {ar|يَتَقَاتَلُونَ} veut dire « ils se battent » et {ar|يَتَعَالَمُونَ} « ils font les savants »."
+    },
+    {
+      "id": "medine-t4.l04.grammar-2#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَعَالَمَ",
+      "answers": ["تَعَالَمْ"],
+      "fr": "fais le savant !",
+      "instruction": "Écris l'impératif de ce verbe.",
+      "instructionAr": "اُكْتُبْ فِعْلَ الْأَمْرِ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Le passé perd sa fatha finale et prend un sukūn : {ar|تَعَالَمْ}."
+    },
+    {
+      "id": "medine-t4.l04.grammar-2#9",
+      "type": "order",
+      "fr": "Les musulmans se soutiennent.",
+      "answers": [["الْمُسْلِمُونَ", "يَتَنَاصَرُونَ"]],
+      "punctuation": ".",
+      "explain": "Le sujet {ar|الْمُسْلِمُونَ} (nominatif pluriel) + le verbe {ar|يَتَنَاصَرُونَ}, qui s'accorde avec lui en nombre."
+    },
+    {
+      "id": "medine-t4.l04.grammar-2#10",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَقَاتَلَ",
+      "answers": ["تَقَاتُلٌ", "تَقَاتُلًا", "التَّقَاتُلُ"],
+      "fr": "le fait de se battre",
+      "instruction": "Écris le nom d'action de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Le nom d'action de {ar|تَفَاعَلَ} est {ar|تَفَاعُلٌ} : {ar|تَقَاتُلٌ}. Le professeur l'écrit au cas accusatif, {ar|تَقَاتُلًا} ; avec l'article, {ar|التَّقَاتُلُ}."
+    },
+    {
+      "id": "medine-t4.l04.grammar-2#11",
+      "type": "true_false",
+      "statement": { "fr": "Le nom d'action de {ar|تَنَاصَرَ} est {ar|تَنَاصُرٌ} : la lettre avant la dernière a une damma." },
+      "answer": true,
+      "explain": "Oui, c'est le modèle {ar|تَفَاعُلٌ} : {ar|تَنَاصُرٌ}."
+    },
+    {
+      "id": "medine-t4.l04.grammar-2#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ils se battent.",
+      "answers": ["يَتَقَاتَلُونَ.", "هُمْ يَتَقَاتَلُونَ."],
+      "explain": "Le présent pluriel de {ar|تَقَاتَلَ} : {ar|يَتَقَاتَلُونَ} (un {ar|ن} final)."
+    }
+  ]
+}

@@ -39,6 +39,13 @@ val LocalInstructionStyle = staticCompositionLocalOf { InstructionStyle.FRENCH }
 val LocalRulesInArabic = staticCompositionLocalOf { false }
 
 /**
+ * La carte d'un mot montre-t-elle d'abord ses synonymes, contraires et pluriel en arabe, puis la traduction
+ * française ? Vrai à partir du palier 6 du chapitre, ou si l'utilisateur a choisi « Arabe » (voir
+ * [io.github.leroyjg.arabe.content.Immersion.wordsInArabic]).
+ */
+val LocalWordsInArabic = staticCompositionLocalOf { false }
+
+/**
  * La consigne d'un exercice. Si le contenu en écrit une à la main ([explicit], en français), c'est elle
  * qui s'affiche, accompagnée de sa version arabe ([explicitAr]) quand le style le permet ; sinon on
  * prend la consigne par défaut du type d'exercice, en français ([french]) ou en arabe ([arabic]).

@@ -1,0 +1,168 @@
+{
+  "id": "medine-t4.l04.practice-1",
+  "type": "grammar",
+  "title": "Les questions du livre",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t4.l04.practice-1#1",
+      "type": "tip",
+      "title": "Exercice 1 : cinq questions sur le texte",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre pose cinq questions sur le texte. Tu y réponds en choisissant la bonne réponse, puis en l'écrivant."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l04.practice-1#2",
+      "type": "true_false",
+      "statement": { "fr": "{ar|عَمَّ} est la forme réunie de {ar|عَنْ مَا} : « à propos de quoi ? »." },
+      "answer": true,
+      "explain": "Oui : {ar|عَمَّ} est {ar|عَنْ} + {ar|مَا} réunis, comme l'explique le professeur dans son tableau de vocabulaire. Le {ar|ن} de {ar|عَنْ} s'assimile au {ar|م} de {ar|مَا}."
+    },
+    {
+      "id": "medine-t4.l04.practice-1#3",
+      "type": "question",
+      "prompt": { "ar": "عَمَّ يَتَسَاءَلُ الطُّلَّابُ؟" },
+      "choices": [ { "ar": "عَنِ الِامْتِحَانِ." }, { "ar": "عَنِ الْمُعْجَمِ." }, { "ar": "عَنِ الْفُطُورِ." } ],
+      "answer": 0,
+      "hint": "À propos de quoi les étudiants s'interrogent-ils ?",
+      "context": { "dialogue": "medine-t4.l04.dialogue-1#1" },
+      "explain": "Hāmid répond : {ar|نَتَسَاءَلُ عَنِ الِامْتِحَانِ كَيْفَ يَكُونُ؟} Ils s'interrogent sur l'examen."
+    },
+    {
+      "id": "medine-t4.l04.practice-1#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "عَمَّ يَتَسَاءَلُ الطُّلَّابُ؟",
+      "answers": ["عَنِ الِامْتِحَانِ.", "يَتَسَاءَلُ الطُّلَّابُ عَنِ الِامْتِحَانِ.", "يَتَسَاءَلُونَ عَنِ الِامْتِحَانِ."],
+      "fr": "À propos de quoi les étudiants s'interrogent-ils ?",
+      "instruction": "Réponds à la question.",
+      "context": { "dialogue": "medine-t4.l04.dialogue-1#1" },
+      "explain": "{ar|عَمَّ} = {ar|عَنْ مَا} : « à propos de quoi ? ». La réponse commence par {ar|عَنِ} + le nom au génitif : {ar|عَنِ الِامْتِحَانِ}."
+    },
+    {
+      "id": "medine-t4.l04.practice-1#5",
+      "type": "question",
+      "prompt": { "ar": "لِمَاذَا تَثَاءَبَ أَبُو بَكْرٍ؟" },
+      "choices": [
+        { "ar": "لِأَنَّهُ تَنَاوَلَ دَوَاءً بَعْدَ الْفُطُورِ." },
+        { "ar": "لِأَنَّهُ تَشَاجَرَ مَعَ عَبَّاسٍ." },
+        { "ar": "لِأَنَّهُ لَمْ يَذْهَبْ إِلَى الْفَصْلِ." }
+      ],
+      "answer": 0,
+      "hint": "Pourquoi Abū Bakr a-t-il bâillé ?",
+      "context": { "dialogue": "medine-t4.l04.dialogue-1#1" },
+      "explain": "Abū Bakr dit : {ar|تَنَاوَلْتُ دَوَاءً بَعْدَ الْفُطُورِ. يَبْدُو أَنَّهُ مُنَوِّمٌ.} Le médicament le fait dormir."
+    },
+    {
+      "id": "medine-t4.l04.practice-1#6",
+      "type": "true_false",
+      "statement": { "fr": "Abū Bakr bâille parce qu'il a pris un médicament soporifique." },
+      "answer": true,
+      "context": { "dialogue": "medine-t4.l04.dialogue-1#1" },
+      "explain": "Oui : il a pris un médicament après le petit-déjeuner, et il dit qu'il semble soporifique ({ar|مُنَوِّمٌ})."
+    },
+    {
+      "id": "medine-t4.l04.practice-1#7",
+      "type": "question",
+      "prompt": { "ar": "مَاذَا يَقُولُ عَبَّاسٌ لِحَامِدٍ، وَمَاذَا يَقُولُ حَامِدٌ لِعَبَّاسٍ؟" },
+      "choices": [
+        { "ar": "يَقُولُ عَبَّاسٌ لِحَامِدٍ: يَا أَعْوَرُ، وَيَقُولُ حَامِدٌ لِعَبَّاسٍ: يَا أَعْرَجُ." },
+        { "ar": "يَقُولُ عَبَّاسٌ لِحَامِدٍ: يَا أَعْرَجُ، وَيَقُولُ حَامِدٌ لِعَبَّاسٍ: يَا أَعْوَرُ." }
+      ],
+      "answer": 0,
+      "shuffle": false,
+      "hint": "Que dit ʿAbbās à Hāmid, et que dit Hāmid à ʿAbbās ?",
+      "context": { "dialogue": "medine-t4.l04.dialogue-2#1" },
+      "explain": "Hāmid se plaint : {ar|إِنَّ عَبَّاسًا يَقُولُ لِي دَائِمًا: يَا أَعْوَرُ}. ʿAbbās répond : {ar|هُوَ يَقُولُ لِي: يَا أَعْرَجُ}."
+    },
+    {
+      "id": "medine-t4.l04.practice-1#8",
+      "type": "fill_gap",
+      "sentence": "إِنَّ عَبَّاسًا يَقُولُ لِي دَائِمًا: يَا {0}.",
+      "fr": "ʿAbbās me dit tout le temps : « Hé, le borgne ! »",
+      "gaps": [ { "answers": ["أَعْوَرُ"] } ],
+      "options": ["أَعْوَرُ", "أَعْرَجُ", "أَعْمَى"],
+      "context": { "dialogue": "medine-t4.l04.dialogue-2#1" },
+      "explain": "C'est Hāmid qui parle, et ʿAbbās l'appelle {ar|أَعْوَرُ} (« borgne »). {ar|أَعْرَجُ} (« boiteux ») est ce que Hāmid dit à ʿAbbās."
+    },
+    {
+      "id": "medine-t4.l04.practice-1#9",
+      "type": "question",
+      "prompt": { "ar": "مَا التَّنَابُزُ؟" },
+      "choices": [
+        { "ar": "أَنْ يَدْعُوَ بَعْضُنَا بَعْضًا بِلَقَبِ السُّوءِ." },
+        { "ar": "أَنْ يَتَعَاوَنَ بَعْضُنَا مَعَ بَعْضٍ." },
+        { "ar": "أَنْ يَتَصَافَحَ الْمُسْلِمَانِ." }
+      ],
+      "answer": 0,
+      "hint": "Qu'est-ce que le fait de se lancer des sobriquets ?",
+      "context": { "dialogue": "medine-t4.l04.dialogue-2#1" },
+      "explain": "Le professeur définit : {ar|وَالتَّنَابُزُ هُوَ أَنْ يَدْعُوَ بَعْضُنَا بَعْضًا بِلَقَبِ السُّوءِ} (« c'est que l'un de nous appelle l'autre par un mauvais surnom »)."
+    },
+    {
+      "id": "medine-t4.l04.practice-1#10",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَاذَا سَمَّى اللَّهُ التَّنَابُزَ؟",
+      "answers": ["فُسُوقًا.", "فُسُوقٌ.", "سَمَّاهُ فُسُوقًا."],
+      "fr": "Comment Allah l'a-t-Il appelé ?",
+      "instruction": "Réponds à la question.",
+      "context": { "dialogue": "medine-t4.l04.dialogue-2#1" },
+      "explain": "Le professeur dit : {ar|وَسَمَّاهُ فُسُوقًا} : Allah l'a appelé « perversité »."
+    },
+    {
+      "id": "medine-t4.l04.practice-1#11",
+      "type": "question",
+      "prompt": { "ar": "فِي أَيِّ سُورَةٍ نَهَانَا اللَّهُ عَنْهُ؟" },
+      "choices": [
+        { "ar": "فِي سُورَةِ الْحُجُرَاتِ." },
+        { "ar": "فِي سُورَةِ النَّبَأِ." },
+        { "ar": "فِي سُورَةِ الصَّفِّ." }
+      ],
+      "answer": 0,
+      "hint": "Dans quelle sourate Allah nous l'a-t-Il interdit ?",
+      "context": { "dialogue": "medine-t4.l04.dialogue-2#1" },
+      "explain": "Le professeur : {ar|أَمَا سَمِعْتُمَا قَوْلَهُ تَعَالَى فِي سُورَةِ الْحُجُرَاتِ} : la sourate des Appartements (49)."
+    },
+    {
+      "id": "medine-t4.l04.practice-1#12",
+      "type": "typing",
+      "ask": "question",
+      "question": "اُذْكُرِ الْآيَةَ.",
+      "answers": ["وَلَا تَنَابَزُوا بِالْأَلْقَابِ.", "لَا تَنَابَزُوا بِالْأَلْقَابِ."],
+      "fr": "Cite le verset.",
+      "instruction": "Cite le verset.",
+      "context": { "dialogue": "medine-t4.l04.dialogue-2#1" },
+      "explain": "C'est le verset 49:11 : {ar|وَلَا تَنَابَزُوا بِالْأَلْقَابِ} (« ne vous lancez pas de sobriquets »)."
+    },
+    {
+      "id": "medine-t4.l04.practice-1#13",
+      "type": "question",
+      "prompt": { "ar": "مَا فِكْرَةُ مَسْعُودٍ؟" },
+      "choices": [
+        { "ar": "أَنْ يَتَعَلَّمُوا طَرِيقَةَ الْبَحْثِ عَنِ الْكَلِمَةِ فِي الْمُعْجَمِ." },
+        { "ar": "أَنْ يَذْهَبُوا إِلَى الْمَسْجِدِ." },
+        { "ar": "أَنْ يَتَنَاوَلُوا الدَّوَاءَ." }
+      ],
+      "answer": 0,
+      "hint": "Quelle est l'idée de Masʿūd ?",
+      "context": { "dialogue": "medine-t4.l04.dialogue-2#1" },
+      "explain": "Masʿūd dit : {ar|نُرِيدُ أَنْ نَتَعَلَّمَ طَرِيقَةَ الْبَحْثِ عَنِ الْكَلِمَةِ فِي الْمُعْجَمِ}."
+    },
+    {
+      "id": "medine-t4.l04.practice-1#14",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَقَبِلَ الْمُدَرِّسُ هٰذِهِ الْفِكْرَةَ؟",
+      "answers": ["نَعَمْ، قَبِلَ الْمُدَرِّسُ هٰذِهِ الْفِكْرَةَ.", "نَعَمْ، قَبِلَهَا.", "نَعَمْ."],
+      "fr": "Le professeur a-t-il accepté cette idée ?",
+      "instruction": "Réponds à la question.",
+      "context": { "dialogue": "medine-t4.l04.dialogue-2#1" },
+      "explain": "Oui : {ar|إِنَّ هٰذِهِ لَفِكْرَةٌ جَيِّدَةٌ. سَأَضَعُ فِي الْفَصْلِ مُعْجَمًا} (« c'est une bonne idée, je mettrai un dictionnaire en classe »)."
+    }
+  ]
+}

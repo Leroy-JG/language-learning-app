@@ -47,6 +47,8 @@ object Audio {
         for (item in course.itemsById.values) {
             if (item.audioFile == null) add(item.tts ?: item.ar, item.voice)
             add(item.plural, item.voice)
+            item.synonyms.forEach { add(it, item.voice) }
+            item.antonyms.forEach { add(it, item.voice) }
             add(item.example?.ar, item.voice)
         }
         for (activity in course.activities) for (screen in activity.screens) when (screen) {

@@ -1,0 +1,44 @@
+{
+  "id": "medine-t4.l04.vocab-9",
+  "type": "vocabulary",
+  "title": "Décrire, exhorter, se fier",
+  "icon": "pen",
+  "screens": [
+    { "id": "medine-t4.l04.vocab-9#1", "type": "present", "item": "w:wasafa" },
+    { "id": "medine-t4.l04.vocab-9#2", "type": "present", "item": "w:waaza" },
+    {
+      "id": "medine-t4.l04.vocab-9#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:wasafa",
+      "distractors": ["w:najaha", "w:shariba"]
+    },
+    { "id": "medine-t4.l04.vocab-9#4", "type": "present", "item": "w:wasama" },
+    { "id": "medine-t4.l04.vocab-9#5", "type": "present", "item": "w:wathiqa" },
+    {
+      "id": "medine-t4.l04.vocab-9#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:wasafa", "w:waaza", "w:wasama", "w:wathiqa"]
+    },
+    { "id": "medine-t4.l04.vocab-9#7", "type": "present", "item": "w:shurfa" },
+    { "id": "medine-t4.l04.vocab-9#8", "type": "present", "item": "w:khutwa" },
+    { "id": "medine-t4.l04.vocab-9#9", "type": "present", "item": "w:hujra" },
+    {
+      "id": "medine-t4.l04.vocab-9#10",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:shurfa", "w:khutwa", "w:hujra", "w:ghurfa"]
+    },
+    {
+      "id": "medine-t4.l04.vocab-9#11",
+      "type": "fill_gap",
+      "sentence": "هٰذِهِ {0} جَمِيلَةٌ.",
+      "fr": "C'est un beau balcon.",
+      "gaps": [ { "answers": ["شُرْفَةٌ"] } ],
+      "options": ["شُرْفَةٌ", "خُطْوَةٌ", "حُجْرَةٌ"],
+      "explain": "Le sens demandé est « un balcon » : {ar|شُرْفَةٌ}. {ar|خُطْوَةٌ} est « un pas » et {ar|حُجْرَةٌ} « une chambre »."
+    },
+    { "id": "medine-t4.l04.vocab-9#12", "type": "typing", "ask": "fr", "item": "w:hujra" }
+  ]
+}

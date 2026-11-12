@@ -1,0 +1,143 @@
+{
+  "id": "medine-t4.l04.grammar-4",
+  "type": "grammar",
+  "title": "Le souhait : {ar|لَيْتَ}",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l04.grammar-4#1",
+      "type": "tip",
+      "title": "Un souhait impossible",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "{ar|لَيْتَ} est une des six lettres de la famille de {ar|إِنَّ} (tome 2). Elle entre sur la **phrase nominale** et exprime un **souhait** : désirer une chose aimée, mais qui paraît impossible ou très difficile à obtenir."
+        },
+        {
+          "type": "paragraph",
+          "text": "Comme {ar|إِنَّ}, elle met le sujet de la phrase nominale à l'**accusatif** (on l'appelle son {ar|اسْمٌ}) et laisse le prédicat au **nominatif** (son {ar|خَبَرٌ})."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "الشَّبَابُ يَعُودُ", "fr": "La jeunesse revient." },
+              "to": { "ar": "لَيْتَ الشَّبَابَ يَعُودُ", "fr": "Si seulement la jeunesse revenait !" }
+            }
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "لَيْتَ تُفِيدُ التَّمَنِّيَ، وَتَنْصِبُ الِاسْمَ وَتَرْفَعُ الْخَبَرَ.",
+          "fr": "{ar|لَيْتَ} exprime le souhait, met le nom à l'accusatif et le prédicat au nominatif."
+        }
+      ]
+    },
+    { "id": "medine-t4.l04.grammar-4#2", "type": "present", "item": "w:layta" },
+    {
+      "id": "medine-t4.l04.grammar-4#3",
+      "type": "question",
+      "prompt": { "fr": "Laquelle de ces phrases exprime un souhait ?" },
+      "choices": [
+        { "fr": "{ar|لَيْتَ الشَّبَابَ يَعُودُ}" },
+        { "fr": "{ar|عَادَ الشَّبَابُ}" },
+        { "fr": "{ar|إِنَّ الشَّبَابَ يَعُودُ}" }
+      ],
+      "answer": 0,
+      "shuffle": false,
+      "explain": "{ar|لَيْتَ} : « si seulement ». {ar|عَادَ الشَّبَابُ} constate un fait (« la jeunesse est revenue »), et {ar|إِنَّ} confirme (« certes, la jeunesse revient »)."
+    },
+    { "id": "medine-t4.l04.grammar-4#4", "type": "present", "item": "p:yawm-al-qiyama" },
+    {
+      "id": "medine-t4.l04.grammar-4#5",
+      "type": "tip",
+      "title": "Les exemples du livre",
+      "blocks": [
+        { "type": "paragraph", "text": "Voici les cinq exemples du professeur :" },
+        { "type": "example", "ar": "لَيْتَ الشَّبَابَ يَعُودُ.", "fr": "Si seulement la jeunesse revenait !" },
+        {
+          "type": "example",
+          "ar": "لَيْتَ أُمِّي لَمْ تَلِدْنِي.",
+          "fr": "Si seulement ma mère ne m'avait pas mis au monde !"
+        },
+        {
+          "type": "example",
+          "ar": "لَيْتَنِي طَائِرٌ أَطِيرُ فِي الْجَوِّ.",
+          "fr": "Si seulement j'étais un oiseau qui vole dans l'air !"
+        },
+        {
+          "type": "example",
+          "ar": "لَيْتَ لِي مَالًا كَثِيرًا فَأَتَصَدَّقَ.",
+          "fr": "Si seulement j'avais beaucoup d'argent, pour que je fasse l'aumône !"
+        },
+        {
+          "type": "example",
+          "ar": "سَيَقُولُ الْكَافِرُ يَوْمَ الْقِيَامَةِ: يَا لَيْتَنِي كُنْتُ تُرَابًا.",
+          "fr": "L'incroyant dira le Jour de la Résurrection : « Hélas, si seulement j'étais poussière ! » (la fin est le verset 78:40)"
+        },
+        {
+          "type": "note",
+          "text": "Dans le quatrième exemple, le verbe {ar|فَأَتَصَدَّقَ} est au subjonctif : après un souhait, {ar|فَ} annonce la conséquence (« pour que… »)."
+        },
+        {
+          "type": "note",
+          "text": "Avec un pronom, on écrit {ar|لَيْتَنِي} (« si seulement j'étais ») ou {ar|لَيْتَنَا} (« si seulement nous étions ») : le pronom suffixe est à l'accusatif et joue le rôle du nom de {ar|لَيْتَ}. Dans le dernier exemple, le {ar|يَا} donne un ton d'exclamation (« hélas ! »)."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Ne confonds pas {ar|لَيْتَ} et {ar|لَعَلَّ} : {ar|لَعَلَّ} espère une chose qui peut arriver ; {ar|لَيْتَ} souhaite une chose qui paraît hors de portée."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l04.grammar-4#6",
+      "type": "question",
+      "prompt": { "fr": "Quel cas prend le nom placé juste après {ar|لَيْتَ} ?" },
+      "choices": [ { "fr": "l'accusatif : {ar|لَيْتَ الشَّبَابَ يَعُودُ}" }, { "fr": "le nominatif" }, { "fr": "le génitif" } ],
+      "answer": 0,
+      "shuffle": false,
+      "explain": "{ar|لَيْتَ} agit comme {ar|إِنَّ} : elle met son nom à l'accusatif ({ar|الشَّبَابَ}, avec une fatha)."
+    },
+    {
+      "id": "medine-t4.l04.grammar-4#7",
+      "type": "fill_gap",
+      "sentence": "{0} طَائِرٌ.",
+      "fr": "Si seulement j'étais un oiseau !",
+      "gaps": [ { "answers": ["لَيْتَنِي"] } ],
+      "options": ["لَيْتَنِي", "لَيْتَنَا", "لَيْتَهُ"],
+      "explain": "« Moi » : {ar|لَيْتَنِي}. {ar|لَيْتَنَا} dirait « nous » et {ar|لَيْتَهُ} « lui »."
+    },
+    {
+      "id": "medine-t4.l04.grammar-4#8",
+      "type": "order",
+      "fr": "Si seulement la jeunesse revenait !",
+      "answers": [["لَيْتَ", "الشَّبَابَ", "يَعُودُ"]],
+      "punctuation": "!",
+      "explain": "{ar|لَيْتَ} + son nom à l'accusatif ({ar|الشَّبَابَ}) + son prédicat, le verbe {ar|يَعُودُ}."
+    },
+    {
+      "id": "medine-t4.l04.grammar-4#9",
+      "type": "true_false",
+      "statement": { "fr": "On emploie {ar|لَيْتَ} pour un souhait impossible ou très difficile à réaliser." },
+      "answer": true,
+      "explain": "C'est la définition du professeur : le souhait porte sur une chose aimée, mais impossible ou très difficile à obtenir."
+    },
+    {
+      "id": "medine-t4.l04.grammar-4#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Si seulement le professeur revenait !",
+      "answers": ["لَيْتَ الْمُدَرِّسَ يَعُودُ.", "لَيْتَ الْأُسْتَاذَ يَعُودُ."],
+      "explain": "{ar|لَيْتَ} + le nom à l'accusatif ({ar|الْمُدَرِّسَ}) + {ar|يَعُودُ}."
+    },
+    {
+      "id": "medine-t4.l04.grammar-4#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Si seulement j'étais un étudiant !",
+      "answers": ["لَيْتَنِي طَالِبٌ."],
+      "explain": "{ar|لَيْتَنِي} (« si seulement j'étais ») + le prédicat au nominatif, {ar|طَالِبٌ}."
+    }
+  ]
+}

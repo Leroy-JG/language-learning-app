@@ -1,0 +1,52 @@
+{
+  "id": "medine-t4.l04.vocab-7",
+  "type": "vocabulary",
+  "title": "Un doute, un besoin, un désaccord",
+  "icon": "books",
+  "screens": [
+    { "id": "medine-t4.l04.vocab-7#1", "type": "present", "item": "w:rayb" },
+    { "id": "medine-t4.l04.vocab-7#2", "type": "present", "item": "w:ikrah" },
+    {
+      "id": "medine-t4.l04.vocab-7#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:rayb",
+      "distractors": ["w:fikra", "w:imtihan"]
+    },
+    { "id": "medine-t4.l04.vocab-7#4", "type": "present", "item": "w:darar" },
+    { "id": "medine-t4.l04.vocab-7#5", "type": "present", "item": "w:fida" },
+    {
+      "id": "medine-t4.l04.vocab-7#6",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:fida",
+      "distractors": ["w:bayt", "w:dars"]
+    },
+    { "id": "medine-t4.l04.vocab-7#7", "type": "present", "item": "w:masala" },
+    { "id": "medine-t4.l04.vocab-7#8", "type": "present", "item": "w:khilaf" },
+    {
+      "id": "medine-t4.l04.vocab-7#9",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:rayb", "w:ikrah", "w:darar", "w:fida"]
+    },
+    { "id": "medine-t4.l04.vocab-7#10", "type": "present", "item": "w:haja" },
+    { "id": "medine-t4.l04.vocab-7#11", "type": "present", "item": "w:mathil" },
+    {
+      "id": "medine-t4.l04.vocab-7#12",
+      "type": "question",
+      "prompt": { "fr": "Quel mot veut dire « un désaccord » ?" },
+      "choices": [ { "fr": "{ar|خِلَافٌ}" }, { "fr": "{ar|حَاجَةٌ}" }, { "fr": "{ar|فَائِدَةٌ}" } ],
+      "answer": 0,
+      "shuffle": false,
+      "explain": "{ar|خِلَافٌ} veut dire « un désaccord ». {ar|حَاجَةٌ} est « un besoin » et {ar|فَائِدَةٌ} « une utilité »."
+    },
+    {
+      "id": "medine-t4.l04.vocab-7#13",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:masala", "w:khilaf", "w:haja", "w:mathil"]
+    },
+    { "id": "medine-t4.l04.vocab-7#14", "type": "typing", "ask": "fr", "item": "w:mathil" }
+  ]
+}

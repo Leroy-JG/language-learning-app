@@ -75,6 +75,10 @@ data class Item(
     val fr: String,
     val translit: String? = null,
     val plural: String? = null,
+    /** Synonymes arabes (`مُرَادِف` du professeur), affichés sur la carte aux paliers 6 et 7 (voir [Immersion]). */
+    val synonyms: List<String> = emptyList(),
+    /** Contraires arabes (`ضِدّ` du professeur), affichés comme les synonymes. */
+    val antonyms: List<String> = emptyList(),
     val icon: String? = null,
     val gender: Gender? = null,
     val note: String? = null,

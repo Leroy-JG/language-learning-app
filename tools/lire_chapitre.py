@@ -21,7 +21,7 @@ def scr(s):
     k=s['type']; i=s['id'].split('#')[1]
     pre=f"  #{i} {k}"
     if k=='present': 
-        e=items[s['item']]; return f"{pre} {e['ar']} = {e['fr']} [{e.get('gender','')}] pl={e.get('plural','')}"
+        e=items[s['item']]; return f"{pre} {e['ar']} = {e['fr']} [{e.get('gender','')}] pl={e.get('plural','')}"+(f" syn={e['synonyms']}" if e.get('synonyms') else '')+(f" ant={e['antonyms']}" if e.get('antonyms') else '')
     if k=='tip': return f"{pre} «{t(s['title'])}»\n    "+'\n    '.join(blk(b) for b in s['blocks'])
     d={kk:v for kk,v in s.items() if kk not in('id','type')}
     return f"{pre} "+json.dumps(d,ensure_ascii=False)

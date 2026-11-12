@@ -1,0 +1,69 @@
+{
+  "id": "medine-t4.l04.vocab-1",
+  "type": "vocabulary",
+  "title": "S'entraider, se disputer",
+  "icon": "hand",
+  "screens": [
+    { "id": "medine-t4.l04.vocab-1#1", "type": "present", "item": "w:taawana" },
+    { "id": "medine-t4.l04.vocab-1#2", "type": "present", "item": "w:tasaala" },
+    {
+      "id": "medine-t4.l04.vocab-1#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:taawana",
+      "distractors": ["w:nama", "w:shariba"]
+    },
+    { "id": "medine-t4.l04.vocab-1#4", "type": "present", "item": "w:tasafaha" },
+    { "id": "medine-t4.l04.vocab-1#5", "type": "present", "item": "w:tashajara" },
+    {
+      "id": "medine-t4.l04.vocab-1#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:taawana", "w:tasaala", "w:tasafaha", "w:tashajara"]
+    },
+    {
+      "id": "medine-t4.l04.vocab-1#7",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ تَعَاوَنَ؟" },
+      "choices": [ { "ar": "تَسَاعَدَ" }, { "ar": "اِنْصَرَفَ" }, { "ar": "تَكَلَّمَ" } ],
+      "answer": 0,
+      "hint": "Quel est le synonyme de {ar|تَعَاوَنَ} ?",
+      "explain": "Le professeur donne {ar|تَسَاعَدَ} comme synonyme de {ar|تَعَاوَنَ} : tous deux veulent dire « s'entraider ». {ar|اِنْصَرَفَ} veut dire « partir » et {ar|تَكَلَّمَ} « parler »."
+    },
+    {
+      "id": "medine-t4.l04.vocab-1#8",
+      "type": "question",
+      "prompt": { "ar": "مَا ضِدُّ تَشَاجَرَ؟" },
+      "choices": [ { "ar": "تَصَالَحَ" }, { "ar": "تَنَاوَلَ" }, { "ar": "اِنْصَرَفَ" } ],
+      "answer": 0,
+      "hint": "Quel est le contraire de {ar|تَشَاجَرَ} ?",
+      "explain": "Le professeur donne {ar|تَصَالَحَ} (« se réconcilier ») comme contraire de {ar|تَشَاجَرَ} (« se disputer »). {ar|تَنَاوَلَ} veut dire « prendre » et {ar|اِنْصَرَفَ} « partir »."
+    },
+    {
+      "id": "medine-t4.l04.vocab-1#9",
+      "type": "fill_gap",
+      "sentence": "الطُّلَّابُ {0} فِي الْفَصْلِ.",
+      "fr": "Les étudiants se sont entraidés en classe.",
+      "gaps": [ { "answers": ["تَعَاوَنُوا"] } ],
+      "options": ["تَعَاوَنُوا", "تَشَاجَرُوا", "تَصَافَحُوا"],
+      "explain": "Le sens demandé est « s'entraider » : {ar|تَعَاوَنُوا}. {ar|تَشَاجَرُوا} veut dire « ils se sont disputés » et {ar|تَصَافَحُوا} « ils se sont serré la main »."
+    },
+    { "id": "medine-t4.l04.vocab-1#10", "type": "typing", "ask": "fr", "item": "w:tasaala" },
+    {
+      "id": "medine-t4.l04.vocab-1#11",
+      "type": "order",
+      "fr": "Hāmid et ʿAbbās se sont disputés.",
+      "answers": [["تَشَاجَرَ", "حَامِدٌ", "وَعَبَّاسٌ"]],
+      "punctuation": ".",
+      "explain": "Le verbe {ar|تَشَاجَرَ} vient en premier, au singulier, puis les deux sujets au nominatif : {ar|حَامِدٌ وَعَبَّاسٌ}."
+    },
+    {
+      "id": "medine-t4.l04.vocab-1#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les gens se sont serré la main.",
+      "answers": ["تَصَافَحَ النَّاسُ.", "النَّاسُ تَصَافَحُوا."],
+      "explain": "{ar|تَصَافَحَ} + le sujet {ar|النَّاسُ} (nominatif). Si le sujet vient d'abord, le verbe s'accorde : {ar|النَّاسُ تَصَافَحُوا}."
+    }
+  ]
+}

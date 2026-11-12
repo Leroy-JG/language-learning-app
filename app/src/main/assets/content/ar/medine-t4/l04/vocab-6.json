@@ -1,0 +1,66 @@
+{
+  "id": "medine-t4.l04.vocab-6",
+  "type": "vocabulary",
+  "title": "La confiance et la peur",
+  "icon": "question",
+  "screens": [
+    { "id": "medine-t4.l04.vocab-6#1", "type": "present", "item": "w:khawf" },
+    { "id": "medine-t4.l04.vocab-6#2", "type": "present", "item": "p:la-dai" },
+    {
+      "id": "medine-t4.l04.vocab-6#3",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|لَا دَاعِيَ لِلْخَوْفِ} ?" },
+      "choices": [
+        { "fr": "il n'y a pas de raison d'avoir peur" },
+        { "fr": "il y a de bonnes raisons d'avoir peur" },
+        { "fr": "il ne faut pas parler" }
+      ],
+      "answer": 0,
+      "shuffle": false,
+      "explain": "{ar|دَاعٍ} est « une raison » et {ar|الْخَوْفُ} « la peur » : « pas de raison de craindre »."
+    },
+    { "id": "medine-t4.l04.vocab-6#4", "type": "present", "item": "w:thiqa" },
+    { "id": "medine-t4.l04.vocab-6#5", "type": "present", "item": "p:la-budda" },
+    {
+      "id": "medine-t4.l04.vocab-6#6",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:thiqa",
+      "distractors": ["w:fikra", "w:imtihan"]
+    },
+    { "id": "medine-t4.l04.vocab-6#7", "type": "present", "item": "w:itmaanna" },
+    { "id": "medine-t4.l04.vocab-6#8", "type": "present", "item": "w:istaghfara" },
+    {
+      "id": "medine-t4.l04.vocab-6#9",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:khawf", "w:thiqa", "w:itmaanna", "w:istaghfara"]
+    },
+    { "id": "medine-t4.l04.vocab-6#10", "type": "present", "item": "w:wadda" },
+    {
+      "id": "medine-t4.l04.vocab-6#11",
+      "type": "fill_gap",
+      "sentence": "{0} أَنْ تَنْجَحَ.",
+      "fr": "Je voudrais que tu réussisses.",
+      "gaps": [ { "answers": ["أَوَدُّ"] } ],
+      "options": ["أَوَدُّ", "أَنَامُ", "أَكْتُبُ"],
+      "explain": "{ar|أَوَدُّ أَنْ} : « je voudrais que » (de {ar|وَدَّ}). Les autres verbes ne peuvent pas être suivis de {ar|أَنْ تَنْجَحَ} avec ce sens."
+    },
+    {
+      "id": "medine-t4.l04.vocab-6#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Rassure-toi, mon frère.",
+      "answers": ["اِطْمَئِنَّ يَا أَخِي."],
+      "explain": "L'impératif de {ar|اِطْمَأَنَّ} est {ar|اِطْمَئِنَّ} ; {ar|يَا أَخِي} : « mon frère »."
+    },
+    {
+      "id": "medine-t4.l04.vocab-6#13",
+      "type": "order",
+      "fr": "Il faut absolument avoir confiance.",
+      "answers": [["لَا", "بُدَّ", "مِنَ", "الثِّقَةِ"]],
+      "punctuation": ".",
+      "explain": "{ar|لَا بُدَّ مِنْ} + un nom au génitif : devant l'article, le {ar|نْ} de {ar|مِنْ} prend une fatha, {ar|مِنَ الثِّقَةِ}."
+    }
+  ]
+}

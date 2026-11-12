@@ -1,0 +1,146 @@
+{
+  "id": "medine-t4.l04.grammar-5",
+  "type": "grammar",
+  "title": "Trois sortes de {ar|لَا}",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t4.l04.grammar-5#1",
+      "type": "tip",
+      "title": "Trois sortes de {ar|لَا}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur classe {ar|لَا} en trois sortes. Chacune a son sens, et ce qui la suit n'est pas le même."
+        },
+        {
+          "type": "table",
+          "header": ["Sorte", "Exemple", "Sens"],
+          "rows": [
+            [
+              "{ar|النَّافِيَةُ} (la négation)",
+              "{ar|لَا آكُلُ التُّفَّاحَ}",
+              "Je ne mange pas de pommes. (présent)"
+            ],
+            [
+              "{ar|النَّاهِيَةُ} (l'interdiction)",
+              "{ar|لَا تَأْكُلِ التُّفَّاحَ}",
+              "Ne mange pas de pommes. (présent au jussif)"
+            ],
+            [
+              "{ar|النَّافِيَةُ لِلْجِنْسِ} (la négation du genre)",
+              "{ar|لَا طَالِبَ فِي الْفَصْلِ}",
+              "Il n'y a aucun étudiant en classe. (phrase nominale)"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur écrit {ar|لَا تَأْكُلْ التُّفَّاحَ} : devant l'article, le sukūn final devient une kasra, {ar|لَا تَأْكُلِ التُّفَّاحَ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l04.grammar-5#2",
+      "type": "sort",
+      "categories": [ { "fr": "négation simple" }, { "fr": "interdiction" }, { "fr": "négation du genre" } ],
+      "cards": [
+        { "ar": "لَا أَكْتُبُ الدَّرْسَ", "category": 0 },
+        { "ar": "لَا يَأْكُلُ الطِّفْلُ الْخُبْزَ", "category": 0 },
+        { "ar": "لَا تَكْتُبِ الدَّرْسَ", "category": 1 },
+        { "ar": "لَا تَذْهَبْ إِلَى الْبَيْتِ", "category": 1 },
+        { "ar": "لَا كِتَابَ فِي الْبَيْتِ", "category": 2 },
+        { "ar": "لَا طَالِبَ فِي الْفَصْلِ", "category": 2 }
+      ],
+      "instruction": "Quelle sorte de {ar|لَا} ?",
+      "explain": "{ar|لَا أَكْتُبُ} et {ar|لَا يَأْكُلُ} nient un fait (présent). {ar|لَا تَكْتُبِ} et {ar|لَا تَذْهَبْ} interdisent (jussif, « ne… pas ! »). {ar|لَا كِتَابَ فِي الْبَيْتِ} et {ar|لَا طَالِبَ فِي الْفَصْلِ} nient tout un genre : aucun livre, aucun étudiant."
+    },
+    {
+      "id": "medine-t4.l04.grammar-5#3",
+      "type": "tip",
+      "title": "La négation du genre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La {ar|لَا} de négation du genre est une lettre de la même famille que {ar|إِنَّ} : elle entre sur la phrase nominale, **agit comme {ar|إِنَّ}** (son nom est à l'accusatif, son prédicat au nominatif ; un nom simple est alors construit sur la marque de l'accusatif, voir la suite) et **nie le prédicat pour tous les individus** de l'espèce nommée : {ar|لَا طَالِبَ فِي الْفَصْلِ} veut dire qu'il n'y en a aucun, pas un seul."
+        },
+        { "type": "paragraph", "text": "Mais elle n'agit ainsi que sous **trois conditions** :" },
+        {
+          "type": "table",
+          "header": ["Condition", "Ce que cela veut dire"],
+          "rows": [
+            ["1", "son nom et son prédicat sont **indéfinis** : {ar|رَيْبٌ}, {ar|فِيهِ}…"],
+            ["2", "rien ne sépare {ar|لَا} de son nom"],
+            ["3", "{ar|لَا} n'est **pas répétée**"]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "لَا النَّافِيَةُ لِلْجِنْسِ لَا تَعْمَلُ عَمَلَ إِنَّ إِلَّا بِشُرُوطٍ ثَلَاثَةٍ.",
+          "fr": "La {ar|لَا} de négation du genre n'agit comme {ar|إِنَّ} que sous trois conditions."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l04.grammar-5#4",
+      "type": "question",
+      "prompt": { "fr": "Laquelle de ces propositions n'est PAS une condition de la {ar|لَا} de négation du genre ?" },
+      "choices": [ { "fr": "son nom est au pluriel" }, { "fr": "son nom est indéfini" }, { "fr": "elle n'est pas répétée" } ],
+      "answer": 0,
+      "shuffle": false,
+      "explain": "Le professeur donne trois conditions : nom et prédicat indéfinis, rien entre {ar|لَا} et son nom, pas de répétition de {ar|لَا}. Le nombre du nom n'en fait pas partie."
+    },
+    {
+      "id": "medine-t4.l04.grammar-5#5",
+      "type": "true_false",
+      "statement": { "fr": "{ar|لَا طَالِبَ فِي الْفَصْلِ} veut dire qu'il y a peut-être un étudiant en classe." },
+      "answer": false,
+      "explain": "Non : la négation du genre nie pour **tous** les individus : il n'y a aucun étudiant en classe."
+    },
+    {
+      "id": "medine-t4.l04.grammar-5#6",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|لَا رَيْبَ فِيهِ} ?" },
+      "choices": [ { "fr": "il n'y a aucun doute en cela" }, { "fr": "il y a un doute en cela" }, { "fr": "il ne doute pas" } ],
+      "answer": 0,
+      "shuffle": false,
+      "explain": "{ar|رَيْبٌ} est « un doute » : {ar|لَا رَيْبَ فِيهِ}, « il n'y a aucun doute en cela » (Coran 2:2)."
+    },
+    {
+      "id": "medine-t4.l04.grammar-5#7",
+      "type": "spot",
+      "instruction": "Touche le nom indéfini.",
+      "instructionAr": "عَيِّنِ النَّكِرَةَ.",
+      "words": ["ذٰلِكَ", "الْكِتَابُ", "لَا", "رَيْبَ", "فِيهِ"],
+      "answers": [3],
+      "fr": "Ce Livre, il n'y a aucun doute en lui.",
+      "explain": "{ar|رَيْبَ} est le nom de {ar|لَا} : indéfini (sans article). {ar|الْكِتَابُ} est défini."
+    },
+    {
+      "id": "medine-t4.l04.grammar-5#8",
+      "type": "fill_gap",
+      "sentence": "لَا {0} فِي الدِّينِ.",
+      "fr": "Il n'y a aucune contrainte en religion.",
+      "gaps": [ { "answers": ["إِكْرَاهَ"] } ],
+      "options": ["إِكْرَاهَ", "الْإِكْرَاهُ", "رَيْبٌ"],
+      "explain": "Le nom de {ar|لَا} doit être indéfini : {ar|إِكْرَاهَ} (Coran 2:256). {ar|الْإِكْرَاهُ} a l'article, et {ar|رَيْبٌ} veut dire « un doute »."
+    },
+    {
+      "id": "medine-t4.l04.grammar-5#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Il n'y a aucun doute en cela.",
+      "answers": ["لَا رَيْبَ فِيهِ."],
+      "explain": "{ar|لَا} + {ar|رَيْبَ} (nom indéfini, avec une fatha) + {ar|فِيهِ}."
+    },
+    {
+      "id": "medine-t4.l04.grammar-5#10",
+      "type": "order",
+      "fr": "Il n'y a aucun étudiant en classe.",
+      "answers": [["لَا", "طَالِبَ", "فِي", "الْفَصْلِ"]],
+      "punctuation": ".",
+      "explain": "{ar|لَا} + le nom indéfini {ar|طَالِبَ} + {ar|فِي الْفَصْلِ} (génitif après {ar|فِي})."
+    }
+  ]
+}

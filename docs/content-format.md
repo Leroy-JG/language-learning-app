@@ -153,6 +153,7 @@ exercice est toujours possible : seul l'id reste figé.
 - `label` (facultatif) : libellé affiché à la place de « Chapitre N » dans le parcours et dans Réviser
   (ex. `"label": "Révision 1"` pour un chapitre de révision, dossier `r01`). Un chapitre avec `label` n'entre
   pas dans le contrôle des numéros (`number` strictement croissant) : les leçons gardent ainsi leur numéro du livre.
+- **Palier 6 (« les mots en arabe »)** : sur la carte d'un mot (`present`), l'arabe vient d'abord (le mot, puis son **pluriel**, ses **synonymes** et ses **contraires** en arabe, chacun avec son bouton d'écoute, les libellés `جَمْعٌ`, `مُرَادِفٌ`, `ضِدٌّ` accompagnés du français), puis la traduction française et le genre ; avant le palier 6 (ou avec le réglage « Français »), l'ordre est l'ancien (traduction, pluriel, puis synonymes et contraires s'il y en a). Le réglage « Consignes des exercices » de Paramètres l'emporte (`Immersion.wordsInArabic`).
 - `immersion` (facultatif, 0 à 7, défaut 0) : palier d'**immersion en arabe** des consignes (tome 3 ; plan et paliers :
   `docs/plan-immersion-arabe-t3.md` et, pour les paliers 5 à 7 du tome 4, `docs/plan-immersion-arabe-t4.md`). 0 = consignes en français comme avant ; 1 = la consigne par défaut du type d'exercice
   s'affiche en arabe puis en français juste dessous ; 2 à 7 = en arabe, le français derrière un bouton « FR » ; **à partir du palier 5**, les blocs `rappel` des astuces s'ouvrent aussi en arabe. Seules les
@@ -195,6 +196,8 @@ exercice est toujours possible : seul l'id reste figé.
 | `fr` | oui | traduction affichée ; unique parmi les éléments d'un même chapitre (sinon un QCM pourrait avoir deux bonnes réponses) |
 | `translit` | non | translittération écrite à la main (jamais générée) |
 | `plural` | non | pluriel (texte arabe vocalisé, avec son audio) |
+| `synonyms` | non | liste de **synonymes arabes** (`مُرَادِف` du professeur), vocalisés, avec leur audio ; sur la carte du mot aux paliers 6 et 7 d'immersion, avant la traduction. Un mot n'est pas son propre synonyme et ne peut être à la fois synonyme et contraire |
+| `antonyms` | non | liste de **contraires arabes** (`ضِدّ` du professeur), mêmes règles que `synonyms` |
 | `icon` | non | nom d'une icône de l'app (permet les exercices « image → mot ») |
 | `gender` | non | `m` ou `f`, affiché sous la traduction (« masculin · مُذَكَّرٌ »). Obligatoire pour les noms ; absent pour les particules, adjectifs et phrases |
 | `note` | non | remarque en français affichée sous le mot |
@@ -548,6 +551,7 @@ Conséquences :
 - Blocs : `compare` 1 à 6 lignes ; `breakdown` 2 à 6 morceaux qui redonnent exactement le tout ;
   `gallery` 2 à 9 éléments déjà présentés.
 - Article vocalisé selon la règle lunaire / solaire (§3).
+- `synonyms` / `antonyms` d'un élément : textes arabes vocalisés, sans doublon (même sans harakat) ni synonyme à la fois contraire, et jamais le mot lui-même.
 - Pas de démonstratif masculin (`هٰذَا`, `ذٰلِكَ`) directement suivi d'un nom marqué féminin
   (`gender: "f"`), ni de `هٰذِهِ` directement suivi d'un nom marqué masculin (`gender: "m"`). Si deux
   éléments de genres différents s'écrivent pareil sans harakat (`رَجُلٌ` « un homme », `رِجْلٌ` « une
