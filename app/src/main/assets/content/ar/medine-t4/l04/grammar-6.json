@@ -49,14 +49,29 @@
           "type": "table",
           "header": ["Sorte de nom", "Exemple", "Marque"],
           "rows": [
-            ["singulier", "{ar|لَا رَجُلَ فِي الْبَيْتِ}", "fatha"],
+            ["singulier ou pluriel brisé", "{ar|لَا رَجُلَ فِي الْبَيْتِ}, {ar|لَا رِجَالَ فِي الْبَيْتِ}", "fatha"],
             ["duel", "{ar|لَا رَجُلَيْنِ فِي الْبَيْتِ}", "{ar|ي} (comme à l'accusatif du duel)"],
             [
               "pluriel masculin sain",
               "{ar|لَا مُسْلِمِينَ فِي هٰذَا الْبَيْتِ}",
               "{ar|ي} (comme à l'accusatif de ce pluriel)"
+            ],
+            [
+              "pluriel féminin sain",
+              "{ar|لَا مُسْلِمَاتِ فِي هٰذَا الْبَيْتِ}",
+              "kasra (la fatha est aussi admise)"
             ]
           ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le duel et le pluriel masculin sain **gardent leur {ar|ن}** : {ar|لَا رَجُلَيْنِ}, {ar|لَا مُسْلِمِينَ}. Le {ar|ن} ne tombe que dans l'annexion."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur annonce trois cas pour le nom de {ar|لَا} mais n'en détaille que deux ; le troisième (un nom qui ressemble à un nom annexé) n'est pas étudié ici."
         },
         {
           "type": "note",
@@ -145,7 +160,7 @@
       "type": "typing",
       "ask": "fr",
       "fr": "Il n'y a aucun professeur de langue en classe.",
-      "answers": ["لَا مُدَرِّسَ لُغَةٍ فِي الْفَصْلِ."],
+      "answers": ["لَا مُدَرِّسَ لُغَةٍ فِي الْفَصْلِ.", "لَا أُسْتَاذَ لُغَةٍ فِي الْفَصْلِ."],
       "explain": "Nom annexé : {ar|مُدَرِّسَ} (accusatif, fatha) + {ar|لُغَةٍ} (génitif, complément d'annexion), puis {ar|فِي الْفَصْلِ}."
     }
   ]
