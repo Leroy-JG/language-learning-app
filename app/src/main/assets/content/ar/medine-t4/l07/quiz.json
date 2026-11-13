@@ -1,0 +1,166 @@
+{
+  "id": "medine-t4.l07.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l07.quiz#1",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:isfarra",
+      "distractors": ["w:ikhdarra", "w:iswadda"]
+    },
+    {
+      "id": "medine-t4.l07.quiz#2",
+      "type": "question",
+      "prompt": { "ar": "مَا وَزْنُ اِخْضَرَّ؟" },
+      "choices": [ { "ar": "اِفْعَلَّ" }, { "ar": "اِفْعَالَّ" }, { "ar": "اِفْتَعَلَ" } ],
+      "answer": 0,
+      "hint": "Quelle est la mesure de {ar|اِخْضَرَّ} ?",
+      "explain": "{ar|اِخْضَرَّ} : la hamza devant et la dernière lettre doublée, sans alif : mesure {ar|اِفْعَلَّ}."
+    },
+    {
+      "id": "medine-t4.l07.quiz#3",
+      "type": "true_false",
+      "statement": { "fr": "{ar|اِعْوَجَّ} est un verbe de la mesure {ar|اِفْعَالَّ}." },
+      "answer": false,
+      "explain": "Non : {ar|اِعْوَجَّ} n'a pas d'alif après la 2ᵉ lettre : c'est la mesure {ar|اِفْعَلَّ}, qui dit aussi les défauts."
+    },
+    {
+      "id": "medine-t4.l07.quiz#4",
+      "type": "sort",
+      "categories": [ { "ar": "اِفْعَلَّ" }, { "ar": "اِفْعَالَّ" }, { "ar": "اِفْتَعَلَ" } ],
+      "cards": [
+        { "ar": "اِسْوَدَّ", "category": 0 },
+        { "ar": "اِبْيَضَّ", "category": 0 },
+        { "ar": "اِحْمَارَّ", "category": 1 },
+        { "ar": "اِصْفَارَّ", "category": 1 },
+        { "ar": "اِحْتَرَقَ", "category": 2 },
+        { "ar": "اِجْتَمَعَ", "category": 2 }
+      ],
+      "instruction": "Quelle mesure ?",
+      "instructionAr": "مَا الْوَزْنُ؟",
+      "explain": "{ar|اِسْوَدَّ} et {ar|اِبْيَضَّ} : lettre doublée, sans alif. {ar|اِحْمَارَّ} et {ar|اِصْفَارَّ} : avec un alif. {ar|اِحْتَرَقَ} et {ar|اِجْتَمَعَ} : un {ar|ت} après la 1ʳᵉ lettre."
+    },
+    {
+      "id": "medine-t4.l07.quiz#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِصْفَرَّ",
+      "answers": ["اِصْفِرَارٌ", "اِصْفِرَارًا"],
+      "fr": "il est devenu jaune",
+      "instruction": "Écris le nom d'action de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|اِفْعِلَالٌ} : une kasra sur la 2ᵉ lettre, puis la dernière lettre, un alif et encore la dernière lettre : {ar|اِصْفِرَارٌ}."
+    },
+    {
+      "id": "medine-t4.l07.quiz#6",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ سَخِرَ؟" },
+      "choices": [ { "ar": "اِسْتَهْزَأَ" }, { "ar": "اِجْتَهَدَ" }, { "ar": "اِنْفَتَحَ" } ],
+      "answer": 0,
+      "hint": "Quel est le synonyme de {ar|سَخِرَ} ?",
+      "explain": "Le professeur donne {ar|اِسْتَهْزَأَ} comme synonyme de {ar|سَخِرَ} : se moquer de."
+    },
+    {
+      "id": "medine-t4.l07.quiz#7",
+      "type": "question",
+      "prompt": { "fr": "Combien de lettres la mesure {ar|اِفْعَالَّ} ajoute-t-elle au verbe de trois lettres ?" },
+      "choices": [ { "fr": "deux" }, { "fr": "trois" }, { "fr": "quatre" } ],
+      "answer": 1,
+      "explain": "Trois : la hamza devant, un alif après la 2ᵉ lettre, et la dernière lettre doublée."
+    },
+    {
+      "id": "medine-t4.l07.quiz#8",
+      "type": "fill_gap",
+      "sentence": "يَوْمَ {0} وُجُوهٌ وَتَسْوَدُّ وُجُوهٌ.",
+      "fr": "Le jour où des visages blanchiront et où d'autres noirciront.",
+      "gaps": [ { "answers": ["تَبْيَضُّ"] } ],
+      "options": ["تَبْيَضُّ", "ابْيَضَّتْ", "مُبْيَضٌّ"],
+      "explain": "« Le jour où… blanchiront » : le présent, {ar|تَبْيَضُّ}, comme {ar|تَسْوَدُّ} juste après. {ar|ابْيَضَّتْ} est le passé et {ar|مُبْيَضٌّ} le participe."
+    },
+    {
+      "id": "medine-t4.l07.quiz#9",
+      "type": "spot",
+      "instruction": "Touche le prédicat de {ar|عَسَى}.",
+      "instructionAr": "عَيِّنْ خَبَرَ عَسَى.",
+      "words": ["عَسَى", "اللَّهُ", "أَنْ", "يَهْدِيَهُ"],
+      "answers": [2, 3],
+      "fr": "Il faut espérer qu'Allah le guide.",
+      "explain": "Le prédicat de {ar|عَسَى} est {ar|أَنْ يَهْدِيَهُ} : {ar|أَنْ} et le verbe au présent. {ar|اللَّهُ} est son sujet."
+    },
+    {
+      "id": "medine-t4.l07.quiz#10",
+      "type": "order",
+      "fr": "Il faut espérer que le professeur viendra demain.",
+      "answers": [
+        ["عَسَى", "الْمُدَرِّسُ", "أَنْ", "يَأْتِيَ", "غَدًا"],
+        ["عَسَى", "أَنْ", "يَأْتِيَ", "الْمُدَرِّسُ", "غَدًا"]
+      ],
+      "punctuation": ".",
+      "explain": "Deux ordres justes : {ar|عَسَى} incomplète (le sujet puis {ar|أَنْ يَأْتِيَ}) ou {ar|عَسَى} complète ({ar|أَنْ يَأْتِيَ الْمُدَرِّسُ})."
+    },
+    {
+      "id": "medine-t4.l07.quiz#11",
+      "type": "question",
+      "prompt": {
+        "fr": "Dans {ar|أَرَأَيْتَ الْمُدَرِّسَ؟} (« as-tu vu le professeur ? »), combien de compléments d'objet a {ar|رَأَى} ?"
+      },
+      "choices": [ { "fr": "un" }, { "fr": "deux" }, { "fr": "trois" } ],
+      "answer": 0,
+      "explain": "On a vu le professeur avec ses yeux : {ar|رَأَى} de la vue n'a qu'un complément d'objet. Avec le sens « penser », il en aurait deux."
+    },
+    {
+      "id": "medine-t4.l07.quiz#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je trouve Zayd malade.",
+      "answers": ["أَرَى زَيْدًا مَرِيضًا."],
+      "explain": "{ar|أَرَى} (« je trouve que ») + le 1ᵉʳ complément {ar|زَيْدًا} + le 2ᵉ {ar|مَرِيضًا}, tous deux à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l07.quiz#13",
+      "type": "question",
+      "prompt": { "ar": "مَاذَا قَالَ جَعْفَرٌ بَعْدَ الْآيَةِ؟" },
+      "choices": [
+        { "ar": "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ" },
+        { "ar": "إِنْ شَاءَ اللَّهُ" },
+        { "ar": "حَاوَلْنَا، وَلَمْ نَتَمَكَّنْ مِنْ ذٰلِكَ" }
+      ],
+      "answer": 0,
+      "hint": "Qu'a dit Jaʿfar après le verset ?",
+      "context": { "dialogue": "medine-t4.l07.dialogue-1#1" },
+      "explain": "Après le verset, Jaʿfar répond : « Si. Je demande pardon à Allah et je me repens devant Lui. »"
+    },
+    {
+      "id": "medine-t4.l07.quiz#14",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:thamara", "w:khalid", "w:faqada", "w:sukhriyya"]
+    },
+    {
+      "id": "medine-t4.l07.quiz#15",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِعْوَجَّ",
+      "answers": ["مُعْوَجٌّ"],
+      "fr": "il s'est tordu",
+      "instruction": "Écris le participe actif de ce verbe.",
+      "instructionAr": "اُكْتُبِ اسْمَ الْفَاعِلِ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "On remplace le {ar|يَ} du présent {ar|يَعْوَجُّ} par {ar|مُ} : {ar|مُعْوَجٌّ}."
+    },
+    {
+      "id": "medine-t4.l07.quiz#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les étudiants se sont moqués de leur camarade.",
+      "answers": [
+        "اِسْتَهْزَأَ الطُّلَّابُ بِزَمِيلِهِمْ.",
+        "سَخِرَ الطُّلَّابُ مِنْ زَمِيلِهِمْ.",
+        "سَخِرَ الطُّلَّابُ بِزَمِيلِهِمْ."
+      ],
+      "explain": "{ar|اِسْتَهْزَأَ} se construit avec {ar|بِ}, et {ar|سَخِرَ} le plus souvent avec {ar|مِنْ} (le professeur donne aussi {ar|سَخِرَ بِهِ}) : {ar|اِسْتَهْزَأَ الطُّلَّابُ بِزَمِيلِهِمْ}, {ar|سَخِرَ الطُّلَّابُ مِنْ زَمِيلِهِمْ}."
+    }
+  ]
+}

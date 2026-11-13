@@ -1,0 +1,110 @@
+{
+  "id": "medine-t4.l07.grammar-4",
+  "type": "grammar",
+  "title": "Une couleur qui passe",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l07.grammar-4#1",
+      "type": "tip",
+      "title": "Le sens de {ar|اِفْعَالَّ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur dit que cette mesure indique **une couleur qui n'est pas fixe** (« parmi les sens » : la couleur du sujet). {ar|ثَابِتٌ} veut dire « fixe, stable » : {ar|غَيْرُ ثَابِتٍ} est donc « qui n'est pas fixe »."
+        },
+        {
+          "type": "compare",
+          "title": "{ar|اِفْعَلَّ} → {ar|اِفْعَالَّ}",
+          "rows": [
+            {
+              "from": { "ar": "اِحْمَرَّ", "fr": "il est devenu rouge" },
+              "to": { "ar": "اِحْمَارَّ", "fr": "il est devenu rouge (couleur qui n'est pas fixe)" },
+              "label": "un alif de plus"
+            },
+            {
+              "from": { "ar": "اِبْيَضَّ", "fr": "il est devenu blanc" },
+              "to": { "ar": "اِبْيَاضَّ", "fr": "il est devenu blanc (couleur qui n'est pas fixe)" },
+              "label": "un alif de plus"
+            }
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "مِنْ مَعَانِي اِفْعَالَّ: الدَّلَالَةُ عَلَى لَوْنٍ غَيْرِ ثَابِتٍ.",
+          "fr": "Parmi les sens de {ar|اِفْعَالَّ} : l'indication d'une couleur qui n'est pas fixe."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Pour {ar|اِفْعَالَّ}, le professeur ne parle que des couleurs : « elle vient dans les couleurs ». Les défauts ({ar|اِعْوَجَّ}, {ar|اِعْوَرَّ}) sont de la mesure {ar|اِفْعَلَّ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l07.grammar-4#2",
+      "type": "question",
+      "prompt": { "fr": "Que dit le professeur de la mesure {ar|اِفْعَالَّ} ?" },
+      "choices": [
+        { "fr": "Elle indique une couleur qui n'est pas fixe" },
+        { "fr": "Elle indique un défaut du corps" },
+        { "fr": "Elle a deux lettres ajoutées" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur dit qu'elle indique une couleur qui n'est pas fixe. Elle a trois lettres ajoutées (la hamza, l'alif et la lettre doublée), et les défauts sont pour {ar|اِفْعَلَّ}."
+    },
+    {
+      "id": "medine-t4.l07.grammar-4#3",
+      "type": "sort",
+      "categories": [ { "fr": "le passé" }, { "fr": "le présent" }, { "fr": "le nom d'action" } ],
+      "cards": [
+        { "ar": "اِحْمَارَّ", "category": 0 },
+        { "ar": "اِبْيَاضَّ", "category": 0 },
+        { "ar": "يَحْمَارُّ", "category": 1 },
+        { "ar": "يَبْيَاضُّ", "category": 1 },
+        { "ar": "اِحْمِيرَارٌ", "category": 2 },
+        { "ar": "اِبْيِيضَاضٌ", "category": 2 }
+      ],
+      "instruction": "Passé, présent ou nom d'action ?",
+      "explain": "Le passé commence par la hamza. Le présent commence par {ar|يَ}. Le nom d'action a un {ar|ي} après la 2ᵉ lettre et un alif avant la dernière lettre."
+    },
+    {
+      "id": "medine-t4.l07.grammar-4#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِبْيَاضَّ",
+      "answers": ["اِبْيِيضَاضٌ", "اِبْيِيضَاضًا"],
+      "fr": "il est devenu blanc (couleur qui n'est pas fixe)",
+      "instruction": "Écris le nom d'action de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|اِفْعِيلَالٌ} : {ar|اِبْيِيضَاضٌ}, avec deux {ar|ي} (celui de la racine et celui de la mesure)."
+    },
+    {
+      "id": "medine-t4.l07.grammar-4#5",
+      "type": "question",
+      "prompt": { "ar": "مَا اسْمُ الْفَاعِلِ مِنْ اِحْمَارَّ؟" },
+      "choices": [ { "ar": "مُحْمَارٌّ" }, { "ar": "مُحْمَرٌّ" }, { "ar": "يَحْمَارُّ" } ],
+      "answer": 0,
+      "hint": "Quel est le participe actif de {ar|اِحْمَارَّ} ?",
+      "explain": "On remplace le {ar|يَ} du présent {ar|يَحْمَارُّ} par {ar|مُ} : {ar|مُحْمَارٌّ}. {ar|مُحْمَرٌّ} est le participe de {ar|اِحْمَرَّ}, sans alif."
+    },
+    {
+      "id": "medine-t4.l07.grammar-4#6",
+      "type": "true_false",
+      "statement": { "fr": "{ar|اِحْمَرَّ} et {ar|اِحْمَارَّ} ont la même racine : {ar|ح} {ar|م} {ar|ر}." },
+      "answer": true,
+      "explain": "Oui : {ar|اِحْمَارَّ} a seulement un alif de plus après la lettre du milieu. Les deux disent « devenir rouge »."
+    },
+    {
+      "id": "medine-t4.l07.grammar-4#7",
+      "type": "spot",
+      "instruction": "Touche le verbe de la mesure {ar|اِفْعَالَّ}.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ اِفْعَالَّ.",
+      "words": ["اِبْيَاضَّ", "وَجْهُ", "الْمَرِيضِ", "ثُمَّ", "جَلَسَ"],
+      "answers": [0],
+      "fr": "Le visage du malade est devenu blanc, puis il s'est assis.",
+      "explain": "{ar|اِبْيَاضَّ} : la hamza, un alif après la 2ᵉ lettre, la dernière lettre doublée. {ar|وَجْهُ الْمَرِيضِ} est le sujet, une annexion."
+    },
+    { "id": "medine-t4.l07.grammar-4#8", "type": "typing", "ask": "fr", "item": "w:ibyaadda" }
+  ]
+}

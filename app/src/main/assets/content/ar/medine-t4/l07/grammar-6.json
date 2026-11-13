@@ -1,0 +1,113 @@
+{
+  "id": "medine-t4.l07.grammar-6",
+  "type": "grammar",
+  "title": "{ar|عَسَى} sans prédicat",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l07.grammar-6#1",
+      "type": "tip",
+      "title": "{ar|عَسَى} complète",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand {ar|عَسَى} est directement suivie de {ar|أَنْ} et du verbe, comme dans {ar|عَسَى أَنْ يَنْجَحَ زَيْدٌ}, le professeur dit qu'elle est **complète** ({ar|تَامَّةٌ}). Elle se contente de son sujet ({ar|تَكْتَفِي بِمَرْفُوعِهَا}) et n'a pas de prédicat : son sujet est le groupe {ar|أَنْ} + verbe (le « nom d'action reconstitué »), et {ar|زَيْدٌ} est le sujet du verbe."
+        },
+        {
+          "type": "example",
+          "ar": "عَسَى أَنْ يَهْدِيَنِ رَبِّي",
+          "fr": "Il se peut que mon Seigneur me guide. (Coran 18:24)"
+        },
+        {
+          "type": "resume",
+          "ar": "وَتَأْتِي عَسَى تَامَّةً، أَيْ تَكْتَفِي بِمَرْفُوعِهَا، فَلَا تَحْتَاجُ إِلَى الْخَبَرِ.",
+          "fr": "{ar|عَسَى} peut être complète : elle se contente de son sujet et n'a pas besoin de prédicat."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l07.grammar-6#2",
+      "type": "tip",
+      "title": "Incomplète ou complète ?",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["{ar|عَسَى} incomplète (avec un prédicat)", "{ar|عَسَى} complète (sans prédicat)"],
+          "rows": [
+            ["{ar|عَسَى اللَّهُ أَنْ يَهْدِيَهُ}", "{ar|عَسَى أَنْ يَهْدِيَهُ اللَّهُ}"],
+            ["{ar|عَسَيْتُ أَنْ أَنْجَحَ}", "{ar|عَسَى أَنْ أَنْجَحَ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans {ar|عَسَيْتُ أَنْ أَنْجَحَ}, le {ar|تُ} est le sujet de {ar|عَسَى} (« moi ») et {ar|أَنْ أَنْجَحَ} son prédicat. Dans {ar|عَسَى أَنْ أَنْجَحَ}, {ar|عَسَى} reste telle quelle et {ar|أَنْ أَنْجَحَ} est son sujet."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Quand {ar|عَسَى} est complète, elle ne change jamais : elle reste à la 3ᵉ personne du masculin singulier, même si le sens est pluriel."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l07.grammar-6#3",
+      "type": "sort",
+      "categories": [ { "fr": "incomplète (avec un prédicat)" }, { "fr": "complète (sans prédicat)" } ],
+      "cards": [
+        { "ar": "عَسَى اللَّهُ أَنْ يَهْدِيَهُ", "category": 0 },
+        { "ar": "عَسَيْتُ أَنْ أَنْجَحَ", "category": 0 },
+        { "ar": "عَسَى الطَّالِبُ أَنْ يَنْجَحَ", "category": 0 },
+        { "ar": "عَسَى أَنْ يَهْدِيَهُ اللَّهُ", "category": 1 },
+        { "ar": "عَسَى أَنْ أَنْجَحَ", "category": 1 },
+        { "ar": "عَسَى أَنْ يَنْجَحَ الطَّالِبُ", "category": 1 }
+      ],
+      "instruction": "Incomplète ou complète ?",
+      "explain": "Si un sujet vient entre {ar|عَسَى} et {ar|أَنْ} (un nom ou le {ar|تُ} de {ar|عَسَيْتُ}), elle est incomplète. Dans les exemples de ce chapitre, si {ar|أَنْ} suit directement {ar|عَسَى}, elle est complète."
+    },
+    {
+      "id": "medine-t4.l07.grammar-6#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|عَسَى أَنْ يَهْدِيَهُ اللَّهُ}, qu'est-ce que {ar|اللَّهُ} ?" },
+      "choices": [
+        { "fr": "le sujet du verbe {ar|يَهْدِيَهُ}" },
+        { "fr": "le sujet de {ar|عَسَى}" },
+        { "fr": "le prédicat de {ar|عَسَى}" }
+      ],
+      "answer": 0,
+      "explain": "{ar|عَسَى} est complète : son sujet est {ar|أَنْ يَهْدِيَهُ اللَّهُ} tout entier. À l'intérieur, {ar|اللَّهُ} est le sujet du verbe {ar|يَهْدِيَ}."
+    },
+    {
+      "id": "medine-t4.l07.grammar-6#5",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|عَسَيْتُ أَنْ أَنْجَحَ}, le {ar|تُ} est le sujet de {ar|عَسَى}." },
+      "answer": true,
+      "explain": "Oui : {ar|عَسَى} est incomplète, son sujet est le {ar|تُ} (« moi ») et son prédicat {ar|أَنْ أَنْجَحَ}."
+    },
+    {
+      "id": "medine-t4.l07.grammar-6#6",
+      "type": "fill_gap",
+      "sentence": "عَسَيْتُ أَنْ {0}.",
+      "fr": "Peut-être réussirai-je.",
+      "gaps": [ { "answers": ["أَنْجَحَ"] } ],
+      "options": ["أَنْجَحَ", "تَنْجَحَ", "يَنْجَحَ"],
+      "explain": "Le sujet de {ar|عَسَى} est {ar|تُ} (« moi ») : le verbe qui suit est à la 1ʳᵉ personne, {ar|أَنْجَحَ}. {ar|تَنْجَحَ} serait « tu » et {ar|يَنْجَحَ} « il »."
+    },
+    {
+      "id": "medine-t4.l07.grammar-6#7",
+      "type": "order",
+      "fr": "Il faut espérer qu'Allah le guide.",
+      "answers": [["عَسَى", "اللَّهُ", "أَنْ", "يَهْدِيَهُ"], ["عَسَى", "أَنْ", "يَهْدِيَهُ", "اللَّهُ"]],
+      "punctuation": ".",
+      "explain": "Les deux ordres sont justes : {ar|عَسَى اللَّهُ أَنْ يَهْدِيَهُ} (incomplète) et {ar|عَسَى أَنْ يَهْدِيَهُ اللَّهُ} (complète)."
+    },
+    {
+      "id": "medine-t4.l07.grammar-6#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Il se peut que je réussisse.",
+      "answers": ["عَسَى أَنْ أَنْجَحَ.", "عَسَيْتُ أَنْ أَنْجَحَ."],
+      "explain": "Deux façons : {ar|عَسَى أَنْ أَنْجَحَ} (complète) ou {ar|عَسَيْتُ أَنْ أَنْجَحَ} (incomplète, avec le sujet {ar|تُ})."
+    }
+  ]
+}

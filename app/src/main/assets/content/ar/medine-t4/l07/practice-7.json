@@ -1,0 +1,92 @@
+{
+  "id": "medine-t4.l07.practice-7",
+  "type": "grammar",
+  "title": "Mettre {ar|رَأَى} devant la phrase",
+  "icon": "eye",
+  "screens": [
+    {
+      "id": "medine-t4.l07.practice-7#1",
+      "type": "tip",
+      "title": "Exercice 7 : ajouter {ar|رَأَى} du cœur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne trois phrases nominales et un verbe {ar|رَأَى}. Il faut mettre le verbe devant : le sujet et le prédicat passent à l'accusatif."
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "Phrase nominale", "Résultat attendu"],
+          "rows": [["{ar|أَرَى}", "{ar|أَنْتَ ضَعِيفٌ}", "{ar|أَرَاكَ ضَعِيفًا}"]]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Ce modèle est celui de la leçon. Les trois phrases du livre sont dans les exercices qui suivent."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l07.practice-7#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "هُوَ حَزِينٌ",
+      "answers": ["رَأَيْتُهُ حَزِينًا"],
+      "fr": "il est triste",
+      "instruction": "Mets {ar|رَأَيْتُ} devant cette phrase.",
+      "explain": "Le sujet {ar|هُوَ} devient le suffixe {ar|هُ} (1ᵉʳ complément) collé à {ar|رَأَيْتُ}, et le prédicat passe à l'accusatif : {ar|رَأَيْتُهُ حَزِينًا}."
+    },
+    {
+      "id": "medine-t4.l07.practice-7#3",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|رَأَيْتُهُ حَزِينًا}, que devient {ar|هُوَ} ?" },
+      "choices": [
+        { "fr": "le suffixe {ar|هُ}, premier complément" },
+        { "fr": "le sujet de {ar|رَأَى}" },
+        { "fr": "le deuxième complément" }
+      ],
+      "answer": 0,
+      "explain": "{ar|هُوَ} (le sujet de la phrase nominale) devient le premier complément d'objet : le suffixe {ar|هُ}. Le sujet de {ar|رَأَيْتُ} est le {ar|تُ} (« moi »)."
+    },
+    {
+      "id": "medine-t4.l07.practice-7#4",
+      "type": "fill_gap",
+      "sentence": "أَتَرَى {0} مُجْتَهِدِينَ؟",
+      "fr": "Penses-tu que les étudiants sont appliqués ?",
+      "gaps": [ { "answers": ["الطُّلَّابَ"] } ],
+      "options": ["الطُّلَّابَ", "الطَّالِبِ", "طَالِبٌ"],
+      "explain": "Le sujet de la phrase nominale (« les étudiants ») devient le premier complément d'objet : il passe à l'accusatif, {ar|الطُّلَّابَ}."
+    },
+    {
+      "id": "medine-t4.l07.practice-7#5",
+      "type": "question",
+      "prompt": { "ar": "مَا الْمَفْعُولُ بِهِ الثَّانِي فِي: رَأَيْتُهُ حَزِينًا؟" },
+      "choices": [ { "ar": "حَزِينًا" }, { "ar": "هُ" }, { "ar": "رَأَيْتُ" } ],
+      "answer": 0,
+      "hint": "Quel est le deuxième complément d'objet dans {ar|رَأَيْتُهُ حَزِينًا} ?",
+      "explain": "Le premier complément est {ar|هُ} (« lui »), le deuxième est {ar|حَزِينًا} : le prédicat de la phrase nominale d'origine."
+    },
+    {
+      "id": "medine-t4.l07.practice-7#6",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|أَتَرَى الطُّلَّابَ مُجْتَهِدِينَ؟}, {ar|مُجْتَهِدِينَ} est à l'accusatif." },
+      "answer": true,
+      "explain": "Oui : le deuxième complément est à l'accusatif, qui se marque par {ar|◌ِينَ} pour un pluriel masculin sain."
+    },
+    {
+      "id": "medine-t4.l07.practice-7#7",
+      "type": "order",
+      "fr": "Penses-tu que les étudiants sont appliqués ?",
+      "answers": [["أَتَرَى", "الطُّلَّابَ", "مُجْتَهِدِينَ"]],
+      "punctuation": "؟",
+      "explain": "{ar|أَتَرَى} (hamza de question + {ar|تَرَى}), le 1ᵉʳ complément {ar|الطُّلَّابَ}, le 2ᵉ {ar|مُجْتَهِدِينَ}."
+    },
+    {
+      "id": "medine-t4.l07.practice-7#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je te trouve pressé.",
+      "answers": ["أَرَاكَ مُسْتَعْجِلًا."],
+      "explain": "{ar|أَرَاكَ} (le {ar|ك} est le 1ᵉʳ complément) + {ar|مُسْتَعْجِلًا} (le 2ᵉ, à l'accusatif)."
+    }
+  ]
+}

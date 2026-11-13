@@ -1,0 +1,59 @@
+{
+  "id": "medine-t4.l07.vocab-4",
+  "type": "vocabulary",
+  "title": "Des mots du texte",
+  "icon": "pen",
+  "screens": [
+    { "id": "medine-t4.l07.vocab-4#1", "type": "present", "item": "w:khalid" },
+    { "id": "medine-t4.l07.vocab-4#2", "type": "present", "item": "p:surat-hujurat" },
+    {
+      "id": "medine-t4.l07.vocab-4#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:khalid",
+      "distractors": ["w:marid", "w:hazin"]
+    },
+    { "id": "medine-t4.l07.vocab-4#4", "type": "present", "item": "w:faqada" },
+    { "id": "medine-t4.l07.vocab-4#5", "type": "present", "item": "w:khafiya" },
+    { "id": "medine-t4.l07.vocab-4#6", "type": "present", "item": "p:yawm-qiyama" },
+    {
+      "id": "medine-t4.l07.vocab-4#7",
+      "type": "question",
+      "prompt": { "ar": "مَا ضِدُّ خَفِيَ؟" },
+      "choices": [ { "ar": "بَدَا" }, { "ar": "فَقَدَ" }, { "ar": "غَضِبَ" } ],
+      "answer": 0,
+      "hint": "Quel est le contraire de {ar|خَفِيَ} ?",
+      "explain": "Le professeur donne {ar|خَفِيَ} comme contraire de {ar|بَدَا} (apparaître). {ar|فَقَدَ} veut dire « perdre » et {ar|غَضِبَ} « se fâcher »."
+    },
+    {
+      "id": "medine-t4.l07.vocab-4#8",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:khalid", "w:faqada", "w:khafiya", "p:yawm-qiyama"]
+    },
+    {
+      "id": "medine-t4.l07.vocab-4#9",
+      "type": "true_false",
+      "statement": { "fr": "{ar|فُقِدَتْ سَاعَتُهُ} veut dire « il a trouvé sa montre »." },
+      "answer": false,
+      "explain": "Non : {ar|فُقِدَتْ} est le passif de {ar|فَقَدَ} (« perdre »). {ar|فُقِدَتْ سَاعَتُهُ} : « sa montre a été perdue »."
+    },
+    {
+      "id": "medine-t4.l07.vocab-4#10",
+      "type": "fill_gap",
+      "sentence": "هُمْ فِيهَا {0}.",
+      "fr": "Ils y demeureront éternellement.",
+      "gaps": [ { "answers": ["خَالِدُونَ"] } ],
+      "options": ["خَالِدُونَ", "خَالِدٌ", "خَالِدَةٌ"],
+      "explain": "Le sujet {ar|هُمْ} (« ils ») est un pluriel masculin de personnes : le participe prend le pluriel {ar|خَالِدُونَ}."
+    },
+    {
+      "id": "medine-t4.l07.vocab-4#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'étudiant a perdu son cahier.",
+      "answers": ["فَقَدَ الطَّالِبُ دَفْتَرَهُ."],
+      "explain": "{ar|فَقَدَ} + le sujet {ar|الطَّالِبُ} + le complément d'objet {ar|دَفْتَرَهُ} (« son cahier »), à l'accusatif."
+    }
+  ]
+}

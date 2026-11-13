@@ -1,0 +1,55 @@
+{
+  "id": "medine-t4.l07.vocab-3",
+  "type": "vocabulary",
+  "title": "La couleur d'un fruit",
+  "icon": "pen",
+  "screens": [
+    { "id": "medine-t4.l07.vocab-3#1", "type": "present", "item": "w:thamara" },
+    { "id": "medine-t4.l07.vocab-3#2", "type": "present", "item": "w:nakhl" },
+    {
+      "id": "medine-t4.l07.vocab-3#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:thamara",
+      "distractors": ["w:shajara", "w:hadiqa"]
+    },
+    { "id": "medine-t4.l07.vocab-3#4", "type": "present", "item": "w:bay" },
+    { "id": "medine-t4.l07.vocab-3#5", "type": "present", "item": "w:salah" },
+    {
+      "id": "medine-t4.l07.vocab-3#6",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|بَيْعُ الثَّمَرَةِ} ?" },
+      "choices": [
+        { "fr": "« la vente du fruit »" },
+        { "fr": "« l'achat du fruit »" },
+        { "fr": "« la cueillette du fruit »" }
+      ],
+      "answer": 0,
+      "explain": "{ar|بَيْعٌ} est le nom d'action de {ar|بَاعَ} (« vendre ») : {ar|بَيْعُ الثَّمَرَةِ}, c'est « la vente du fruit »."
+    },
+    { "id": "medine-t4.l07.vocab-3#7", "type": "present", "item": "w:zaha" },
+    { "id": "medine-t4.l07.vocab-3#8", "type": "present", "item": "w:isfaarra" },
+    {
+      "id": "medine-t4.l07.vocab-3#9",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:thamara", "w:nakhl", "w:bay", "w:zaha"]
+    },
+    {
+      "id": "medine-t4.l07.vocab-3#10",
+      "type": "true_false",
+      "statement": { "fr": "{ar|زَهَا} se dit d'un fruit ou d'un palmier qui prend sa couleur en mûrissant." },
+      "answer": true,
+      "explain": "Oui : le hadith que tu liras plus loin l'explique par la couleur : le fruit devient rouge ou jaune."
+    },
+    { "id": "medine-t4.l07.vocab-3#11", "type": "typing", "ask": "fr", "item": "w:thamara" },
+    {
+      "id": "medine-t4.l07.vocab-3#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les palmiers sont dans le jardin.",
+      "answers": ["النَّخْلُ فِي الْحَدِيقَةِ."],
+      "explain": "{ar|النَّخْلُ} est le sujet (nom collectif, au singulier) : il n'y a pas de verbe « être ». {ar|فِي الْحَدِيقَةِ} : préposition + génitif."
+    }
+  ]
+}

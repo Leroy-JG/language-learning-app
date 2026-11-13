@@ -1,0 +1,57 @@
+{
+  "id": "medine-t4.l07.vocab-5",
+  "type": "vocabulary",
+  "title": "Le bois, le savon et les joues",
+  "icon": "pen",
+  "screens": [
+    { "id": "medine-t4.l07.vocab-5#1", "type": "present", "item": "w:ihtaraqa" },
+    { "id": "medine-t4.l07.vocab-5#2", "type": "present", "item": "w:khashab" },
+    {
+      "id": "medine-t4.l07.vocab-5#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:ihtaraqa",
+      "distractors": ["w:ijtamaa", "w:iktasaba"]
+    },
+    { "id": "medine-t4.l07.vocab-5#4", "type": "present", "item": "w:wasikh" },
+    { "id": "medine-t4.l07.vocab-5#5", "type": "present", "item": "w:wajna" },
+    {
+      "id": "medine-t4.l07.vocab-5#6",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|وَجْنَتَاهُ} ?" },
+      "choices": [ { "fr": "« ses deux joues »" }, { "fr": "« ses deux mains »" }, { "fr": "« ses deux yeux »" } ],
+      "answer": 0,
+      "explain": "{ar|وَجْنَةٌ} (une joue) a un duel, {ar|وَجْنَتَانِ}, et {ar|هُ} veut dire « son » : {ar|وَجْنَتَاهُ}, « ses deux joues »."
+    },
+    {
+      "id": "medine-t4.l07.vocab-5#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:ihtaraqa", "w:khashab", "w:wasikh", "w:wajna"]
+    },
+    {
+      "id": "medine-t4.l07.vocab-5#8",
+      "type": "true_false",
+      "statement": { "fr": "{ar|وَسِخٌ} veut dire « propre »." },
+      "answer": false,
+      "explain": "Non : {ar|وَسِخٌ} veut dire « sale »."
+    },
+    {
+      "id": "medine-t4.l07.vocab-5#9",
+      "type": "fill_gap",
+      "sentence": "هٰذَا الْبَابُ مِنَ {0}.",
+      "fr": "Cette porte est en bois.",
+      "gaps": [ { "answers": ["الْخَشَبِ"] } ],
+      "options": ["الْخَشَبِ", "الْوَجْنَةِ", "الْغَسْلِ"],
+      "explain": "« En bois » : {ar|مِنَ الْخَشَبِ}. Une porte n'est pas faite de joue, ni de lavage."
+    },
+    {
+      "id": "medine-t4.l07.vocab-5#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "La maison a brûlé.",
+      "answers": ["اِحْتَرَقَ الْبَيْتُ."],
+      "explain": "{ar|اِحْتَرَقَ} (le verbe de résultat de {ar|حَرَقَ}) + le sujet {ar|الْبَيْتُ}."
+    }
+  ]
+}
