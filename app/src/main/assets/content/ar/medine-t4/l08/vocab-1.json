@@ -1,0 +1,89 @@
+{
+  "id": "medine-t4.l08.vocab-1",
+  "type": "vocabulary",
+  "title": "La fatigue et le repos",
+  "icon": "bed",
+  "screens": [
+    {
+      "id": "medine-t4.l08.vocab-1#1",
+      "type": "tip",
+      "title": "Le tableau de mots du professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Comme à chaque chapitre, le professeur donne un tableau de mots. Pour chacun, il écrit le singulier, le pluriel ({ar|جَمْعٌ}), un synonyme ({ar|مُرَادِفٌ}) et un contraire ({ar|ضِدٌّ}) quand il y en a. Ces mots apparaissent sur les cartes, avant le français."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Ce tableau commence par {ar|مُتْعَبٌ} (« fatigué »), que tu connais déjà. Ses deux voisins : {ar|مُرْهَقٌ} (synonyme) et {ar|نَاشِطٌ} (contraire)."
+        }
+      ]
+    },
+    { "id": "medine-t4.l08.vocab-1#2", "type": "present", "item": "w:murhaq" },
+    { "id": "medine-t4.l08.vocab-1#3", "type": "present", "item": "w:nashit" },
+    {
+      "id": "medine-t4.l08.vocab-1#4",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ مُتْعَبٍ؟" },
+      "choices": [ { "ar": "مُرْهَقٌ" }, { "ar": "جَدِيدٌ" }, { "ar": "بَارِدٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le synonyme de {ar|مُتْعَبٌ} ?",
+      "explain": "Le professeur donne {ar|مُرْهَقٌ} (« épuisé ») comme synonyme de {ar|مُتْعَبٌ}."
+    },
+    {
+      "id": "medine-t4.l08.vocab-1#5",
+      "type": "question",
+      "prompt": { "ar": "مَا ضِدُّ مُتْعَبٍ؟" },
+      "choices": [ { "ar": "نَاشِطٌ" }, { "ar": "قَرِيبٌ" }, { "ar": "كَبِيرٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le contraire de {ar|مُتْعَبٌ} ?",
+      "explain": "Le contraire de {ar|مُتْعَبٌ} (« fatigué ») est {ar|نَاشِطٌ} (« plein d'énergie »)."
+    },
+    { "id": "medine-t4.l08.vocab-1#6", "type": "present", "item": "w:istalqa" },
+    { "id": "medine-t4.l08.vocab-1#7", "type": "present", "item": "w:idtajaa" },
+    {
+      "id": "medine-t4.l08.vocab-1#8",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:istalqa",
+      "distractors": ["w:idtajaa", "w:murhaq"]
+    },
+    { "id": "medine-t4.l08.vocab-1#9", "type": "present", "item": "w:istajamma" },
+    { "id": "medine-t4.l08.vocab-1#10", "type": "present", "item": "w:mustarih" },
+    { "id": "medine-t4.l08.vocab-1#11", "type": "present", "item": "w:qafa" },
+    {
+      "id": "medine-t4.l08.vocab-1#12",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:istalqa", "w:idtajaa", "w:istajamma", "w:murhaq"]
+    },
+    {
+      "id": "medine-t4.l08.vocab-1#13",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ اِسْتَلْقَى؟" },
+      "choices": [ { "ar": "اِضْطَجَعَ" }, { "ar": "اِنْتَظَرَ" }, { "ar": "ذَهَبَ" } ],
+      "answer": 0,
+      "hint": "Quel est le synonyme de {ar|اِسْتَلْقَى} ?",
+      "explain": "Le professeur donne {ar|اِضْطَجَعَ} comme synonyme de {ar|اِسْتَلْقَى} (« s'allonger »)."
+    },
+    {
+      "id": "medine-t4.l08.vocab-1#14",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ اِسْتَرَاحَ؟" },
+      "choices": [ { "ar": "اِسْتَجَمَّ" }, { "ar": "كَتَبَ" }, { "ar": "نَزَلَ" } ],
+      "answer": 0,
+      "hint": "Quel est le synonyme de {ar|اِسْتَرَاحَ} ?",
+      "explain": "Le professeur donne {ar|اِسْتَجَمَّ} comme synonyme de {ar|اِسْتَرَاحَ} (« se reposer »)."
+    },
+    { "id": "medine-t4.l08.vocab-1#15", "type": "typing", "ask": "fr", "item": "w:istalqa" },
+    {
+      "id": "medine-t4.l08.vocab-1#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les étudiants étaient épuisés.",
+      "answers": ["كَانَ الطُّلَّابُ مُرْهَقِينَ.", "كَانَ الطُّلَّابُ مُتْعَبِينَ."],
+      "explain": "{ar|كَانَ} au singulier devant le sujet {ar|الطُّلَّابُ}, puis son prédicat à l'accusatif : {ar|مُرْهَقِينَ} (pluriel masculin sain). {ar|مُتْعَبِينَ} est juste aussi."
+    }
+  ]
+}

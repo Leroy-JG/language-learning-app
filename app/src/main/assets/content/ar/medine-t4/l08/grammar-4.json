@@ -1,0 +1,125 @@
+{
+  "id": "medine-t4.l08.grammar-4",
+  "type": "grammar",
+  "title": "Du verbe d'origine à la demande",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l08.grammar-4#1",
+      "type": "tip",
+      "title": "Six verbes de demande",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tu as maintenant presque tous les verbes de demande du texte. Voici le chemin du verbe d'origine au verbe sur {ar|اِسْتَفْعَلَ} : on **demande** ce que le verbe d'origine **fait**. Tu les retrouveras dans le hadith du texte."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "هَدَى", "fr": "il a guidé" },
+              "to": { "ar": "اِسْتَهْدَى", "fr": "il a demandé la guidance" },
+              "label": "{ar|هَدَى} → {ar|اِسْتَهْدَى}"
+            },
+            {
+              "from": { "ar": "أَطْعَمَ", "fr": "il a donné à manger" },
+              "to": { "ar": "اِسْتَطْعَمَ", "fr": "il a demandé à manger" },
+              "label": "{ar|أَطْعَمَ} → {ar|اِسْتَطْعَمَ}"
+            },
+            {
+              "from": { "ar": "كَسَا", "fr": "il a vêtu" },
+              "to": { "ar": "اِسْتَكْسَى", "fr": "il a demandé des vêtements" },
+              "label": "{ar|كَسَا} → {ar|اِسْتَكْسَى}"
+            },
+            {
+              "from": { "ar": "أَقْرَضَ", "fr": "il a prêté" },
+              "to": { "ar": "اِسْتَقْرَضَ", "fr": "il a demandé un prêt" },
+              "label": "{ar|أَقْرَضَ} → {ar|اِسْتَقْرَضَ}"
+            },
+            {
+              "from": { "ar": "غَفَرَ", "fr": "il a pardonné" },
+              "to": { "ar": "اِسْتَغْفَرَ", "fr": "il a demandé pardon" },
+              "label": "{ar|غَفَرَ} → {ar|اِسْتَغْفَرَ}"
+            },
+            {
+              "from": { "ar": "أَذِنَ", "fr": "il a permis" },
+              "to": { "ar": "اِسْتَأْذَنَ", "fr": "il a demandé la permission" },
+              "label": "{ar|أَذِنَ} → {ar|اِسْتَأْذَنَ}"
+            }
+          ]
+        }
+      ]
+    },
+    { "id": "medine-t4.l08.grammar-4#2", "type": "present", "item": "w:adhina" },
+    {
+      "id": "medine-t4.l08.grammar-4#3",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|اِسْتَطْعَمَ} par rapport à {ar|أَطْعَمَ} ?" },
+      "choices": [
+        { "fr": "Il demande à manger, alors que {ar|أَطْعَمَ} donne à manger." },
+        { "fr": "Il donne à manger, comme {ar|أَطْعَمَ}." },
+        { "fr": "Il mange, alors que {ar|أَطْعَمَ} donne à manger." }
+      ],
+      "answer": 0,
+      "explain": "La mesure {ar|اِسْتَفْعَلَ} a ici le sens de la demande : {ar|اِسْتَطْعَمَ} veut dire « demander à manger »."
+    },
+    {
+      "id": "medine-t4.l08.grammar-4#4",
+      "type": "sort",
+      "categories": [ { "fr": "le verbe d'origine" }, { "fr": "le verbe de demande" } ],
+      "cards": [
+        { "ar": "هَدَى", "category": 0 },
+        { "ar": "أَطْعَمَ", "category": 0 },
+        { "ar": "كَسَا", "category": 0 },
+        { "ar": "اِسْتَهْدَى", "category": 1 },
+        { "ar": "اِسْتَطْعَمَ", "category": 1 },
+        { "ar": "اِسْتَكْسَى", "category": 1 }
+      ],
+      "instruction": "Verbe d'origine ou verbe de demande ?",
+      "explain": "Les verbes de demande ont les trois lettres ajoutées devant la racine : hamza, {ar|س} et {ar|ت}."
+    },
+    {
+      "id": "medine-t4.l08.grammar-4#5",
+      "type": "fill_gap",
+      "sentence": "الْعَبْدُ {0} اللَّهَ.",
+      "fr": "Le serviteur demande pardon à Allah.",
+      "gaps": [ { "answers": ["يَسْتَغْفِرُ"] } ],
+      "options": ["يَسْتَغْفِرُ", "يَغْفِرُ", "اِسْتِغْفَارٌ"],
+      "explain": "« Demande pardon » : le présent {ar|يَسْتَغْفِرُ}. {ar|يَغْفِرُ} veut dire « pardonne » (c'est Allah qui pardonne) et {ar|اِسْتِغْفَارٌ} est un nom."
+    },
+    {
+      "id": "medine-t4.l08.grammar-4#6",
+      "type": "spot",
+      "instruction": "Touche le verbe qui dit la demande.",
+      "words": ["اِسْتَقْرَضَ", "الْوَلَدُ", "مِنْ", "أَبِيهِ"],
+      "answers": [0],
+      "fr": "Le garçon a demandé un prêt à son père.",
+      "explain": "{ar|اِسْتَقْرَضَ} : de {ar|أَقْرَضَ} (« prêter »), avec le sens de demande."
+    },
+    {
+      "id": "medine-t4.l08.grammar-4#7",
+      "type": "true_false",
+      "statement": { "fr": "{ar|أَقْرَضَ} et {ar|اِسْتَقْرَضَ} ont le même sens." },
+      "answer": false,
+      "explain": "Non : {ar|أَقْرَضَ} veut dire « prêter » ; {ar|اِسْتَقْرَضَ} veut dire « demander un prêt »."
+    },
+    {
+      "id": "medine-t4.l08.grammar-4#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَذِنَ",
+      "answers": ["اِسْتَأْذَنَ"],
+      "fr": "il a permis",
+      "instruction": "Écris le verbe de demande de la mesure {ar|اِسْتَفْعَلَ}.",
+      "explain": "{ar|اِسْتَأْذَنَ} (« demander la permission ») : la hamza, le {ar|س} et le {ar|ت} devant la racine {ar|أ ذ ن}."
+    },
+    {
+      "id": "medine-t4.l08.grammar-4#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je demande pardon à Allah.",
+      "answers": ["أَسْتَغْفِرُ اللَّهَ."],
+      "explain": "Le présent à la 1ʳᵉ personne : {ar|أَسْتَغْفِرُ} (le {ar|أَ} remplace le {ar|يَ}), puis {ar|اللَّهَ} à l'accusatif."
+    }
+  ]
+}

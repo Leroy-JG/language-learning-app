@@ -1,0 +1,78 @@
+{
+  "id": "medine-t4.l08.vocab-5",
+  "type": "vocabulary",
+  "title": "La guidance et l'argent",
+  "icon": "pointing",
+  "screens": [
+    { "id": "medine-t4.l08.vocab-5#1", "type": "present", "item": "w:dall" },
+    { "id": "medine-t4.l08.vocab-5#2", "type": "present", "item": "w:istahda" },
+    { "id": "medine-t4.l08.vocab-5#3", "type": "present", "item": "w:istarshada" },
+    {
+      "id": "medine-t4.l08.vocab-5#4",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ اِسْتَهْدَى؟" },
+      "choices": [ { "ar": "اِسْتَرْشَدَ" }, { "ar": "اِنْتَظَرَ" }, { "ar": "رَجَعَ" } ],
+      "answer": 0,
+      "hint": "Quel est le synonyme de {ar|اِسْتَهْدَى} ?",
+      "explain": "Le professeur donne {ar|اِسْتَرْشَدَ} comme synonyme de {ar|اِسْتَهْدَى} (« demander la guidance »)."
+    },
+    {
+      "id": "medine-t4.l08.vocab-5#5",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:istahda",
+      "distractors": ["w:hada", "w:dall"]
+    },
+    { "id": "medine-t4.l08.vocab-5#6", "type": "present", "item": "w:mablagh" },
+    { "id": "medine-t4.l08.vocab-5#7", "type": "present", "item": "w:iqtarada" },
+    { "id": "medine-t4.l08.vocab-5#8", "type": "present", "item": "w:aqrada" },
+    {
+      "id": "medine-t4.l08.vocab-5#9",
+      "type": "question",
+      "prompt": { "ar": "مَا جَمْعُ مَبْلَغٍ؟" },
+      "choices": [ { "ar": "مَبَالِغُ" }, { "ar": "مَسَاجِدُ" }, { "ar": "مَكَاتِبُ" } ],
+      "answer": 0,
+      "hint": "Quel est le pluriel de {ar|مَبْلَغٌ} ?",
+      "explain": "Le professeur donne {ar|مَبَالِغُ} comme pluriel de {ar|مَبْلَغٌ} (« une somme »)."
+    },
+    { "id": "medine-t4.l08.vocab-5#10", "type": "present", "item": "w:istaqrada" },
+    {
+      "id": "medine-t4.l08.vocab-5#11",
+      "type": "sort",
+      "categories": [ { "fr": "prêter" }, { "fr": "emprunter" }, { "fr": "demander un prêt" } ],
+      "cards": [
+        { "ar": "أَقْرَضَ أَبِي أَخِي مَبْلَغًا.", "category": 0 },
+        { "ar": "أَقْرَضْتُ زَمِيلِي مَبْلَغًا.", "category": 0 },
+        { "ar": "اِقْتَرَضَ أَخِي مَبْلَغًا مِنْ أَبِي.", "category": 1 },
+        { "ar": "اِقْتَرَضْتُ مَبْلَغًا مِنْ صَدِيقِي.", "category": 1 },
+        { "ar": "اِسْتَقْرَضَ أَخِي مِنْ أَبِي.", "category": 2 },
+        { "ar": "اِسْتَقْرَضْتُ مِنْ زَمِيلِي.", "category": 2 }
+      ],
+      "instruction": "Prêter, emprunter, ou demander un prêt ?",
+      "explain": "{ar|أَقْرَضَ} : celui qui **prête**. {ar|اِقْتَرَضَ} : celui qui **emprunte**. {ar|اِسْتَقْرَضَ} : celui qui **demande** un prêt (la demande de la mesure {ar|اِسْتَفْعَلَ})."
+    },
+    {
+      "id": "medine-t4.l08.vocab-5#12",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:istahda", "w:aqrada", "w:iqtarada", "w:istaqrada"]
+    },
+    {
+      "id": "medine-t4.l08.vocab-5#13",
+      "type": "fill_gap",
+      "sentence": "{0} أَخِي مَبْلَغًا مِنْ صَدِيقِهِ.",
+      "fr": "Mon frère a emprunté une somme à son ami.",
+      "gaps": [ { "answers": ["اِقْتَرَضَ"] } ],
+      "options": ["اِقْتَرَضَ", "أَقْرَضَ", "اِسْتَهْدَى"],
+      "explain": "« A emprunté » : {ar|اِقْتَرَضَ}. {ar|أَقْرَضَ} veut dire « a prêté » et {ar|اِسْتَهْدَى} « a demandé la guidance »."
+    },
+    {
+      "id": "medine-t4.l08.vocab-5#14",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai prêté une somme à mon camarade.",
+      "answers": ["أَقْرَضْتُ زَمِيلِي مَبْلَغًا."],
+      "explain": "{ar|أَقْرَضْتُ} (la 1ʳᵉ personne : {ar|تُ}) + {ar|زَمِيلِي} (« mon camarade ») + {ar|مَبْلَغًا} : deux compléments à l'accusatif."
+    }
+  ]
+}

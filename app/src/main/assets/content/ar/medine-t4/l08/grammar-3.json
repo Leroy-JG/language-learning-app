@@ -1,0 +1,159 @@
+{
+  "id": "medine-t4.l08.grammar-3",
+  "type": "grammar",
+  "title": "Quand la racine n'est pas saine",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l08.grammar-3#1",
+      "type": "tip",
+      "title": "Verbes creux, doublés, à finale défectueuse",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Sur la mesure {ar|اِسْتَفْعَلَ}, les verbes dont la racine est saine suivent le modèle du début du chapitre. Les verbes dont la racine a une lettre faible (creux, à finale défectueuse) ou une lettre doublée changent un peu. Voici les trois cas, avec les verbes du professeur :"
+        },
+        {
+          "type": "table",
+          "header": ["Type de racine", "Passé", "Présent", "Nom d'action"],
+          "rows": [
+            ["creux", "{ar|اِسْتَخَارَ}", "{ar|يَسْتَخِيرُ}", "{ar|اِسْتِخَارَةٌ}"],
+            ["creux", "{ar|اِسْتَطَاعَ}", "{ar|يَسْتَطِيعُ}", "{ar|اِسْتِطَاعَةٌ}"],
+            ["doublé", "{ar|اِسْتَحَمَّ}", "{ar|يَسْتَحِمُّ}", "{ar|اِسْتِحْمَامٌ}"],
+            ["doublé", "{ar|اِسْتَمَرَّ}", "{ar|يَسْتَمِرُّ}", "{ar|اِسْتِمْرَارٌ}"],
+            ["à finale défectueuse", "{ar|اِسْتَهْدَى}", "{ar|يَسْتَهْدِي}", "{ar|اِسْتِهْدَاءٌ}"],
+            ["à finale défectueuse", "{ar|اِسْتَكْسَى}", "{ar|يَسْتَكْسِي}", "{ar|اِسْتِكْسَاءٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|اِسْتَخَارَ} et {ar|اِسْتَطَاعَ} ont une lettre faible au milieu de leur racine (un {ar|ي} dans {ar|خ ي ر}, un {ar|و} dans {ar|ط و ع}) : ce sont des verbes creux. {ar|اِسْتَحَمَّ} et {ar|اِسْتَمَرَّ} ont deux fois la même lettre à la fin de leur racine. {ar|اِسْتَهْدَى} et {ar|اِسْتَكْسَى} finissent par une lettre faible."
+        }
+      ]
+    },
+    { "id": "medine-t4.l08.grammar-3#2", "type": "present", "item": "w:istakhara" },
+    {
+      "id": "medine-t4.l08.grammar-3#3",
+      "type": "tip",
+      "title": "Ce qui change, cas par cas",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Verbe creux** : l'alif du passé ({ar|اِسْتَخَارَ}) devient un {ar|ي} au présent, avec une kasra avant lui ({ar|يَسْتَخِيرُ}). Le nom d'action finit en général par une {ar|ة} : {ar|اِسْتِخَارَةٌ}. À l'impératif, la lettre faible tombe : {ar|اِسْتَخِرْ} (le professeur l'écrit ainsi)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Verbe doublé** : les deux lettres identiques se fondent en une seule, avec une shadda, au passé ({ar|اِسْتَحَمَّ}) et au présent ({ar|يَسْتَحِمُّ}). Au nom d'action, elles restent séparées par l'alif : {ar|اِسْتِحْمَامٌ}."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Verbe à finale défectueuse** : le passé finit par {ar|ى} ({ar|اِسْتَهْدَى}), le présent par {ar|ي} ({ar|يَسْتَهْدِي}). Au nom d'action, la lettre finale devient une hamza après l'alif : {ar|اِسْتِهْدَاءٌ}. À l'impératif, le {ar|ي} final tombe : {ar|اِسْتَهْدِ}."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur écrit tous ces noms d'action à l'accusatif (par exemple {ar|اِسْتِرَاحَةً}). On les écrit ici au nominatif."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l08.grammar-3#4",
+      "type": "sort",
+      "categories": [ { "fr": "creux" }, { "fr": "doublé" }, { "fr": "à finale défectueuse" } ],
+      "cards": [
+        { "ar": "اِسْتَخَارَ", "category": 0 },
+        { "ar": "اِسْتَطَاعَ", "category": 0 },
+        { "ar": "اِسْتَحَمَّ", "category": 1 },
+        { "ar": "اِسْتَمَرَّ", "category": 1 },
+        { "ar": "اِسْتَهْدَى", "category": 2 },
+        { "ar": "اِسْتَكْسَى", "category": 2 }
+      ],
+      "instruction": "Quel type de verbe ?",
+      "explain": "{ar|اِسْتَخَارَ} et {ar|اِسْتَطَاعَ} : un alif au milieu. {ar|اِسْتَحَمَّ} et {ar|اِسْتَمَرَّ} : la dernière lettre est doublée (shadda). {ar|اِسْتَهْدَى} et {ar|اِسْتَكْسَى} : un {ar|ى} à la fin."
+    },
+    {
+      "id": "medine-t4.l08.grammar-3#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِسْتَهْدَى",
+      "answers": ["يَسْتَهْدِي"],
+      "fr": "il a demandé la guidance",
+      "instruction": "Écris le présent de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|يَ} + le passé sans la hamza, avec une kasra sur la lettre du milieu de la racine, et la lettre finale devient {ar|ي} : {ar|يَسْتَهْدِي}."
+    },
+    {
+      "id": "medine-t4.l08.grammar-3#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِسْتَحَمَّ",
+      "answers": ["اِسْتِحْمَامٌ", "اِسْتِحْمَامًا"],
+      "fr": "il a pris une douche",
+      "instruction": "Écris le nom d'action de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Au nom d'action, les deux {ar|م} se séparent : {ar|اِسْتِحْمَامٌ} (la kasra sous le {ar|ت}, l'alif avant le dernier {ar|م})."
+    },
+    {
+      "id": "medine-t4.l08.grammar-3#7",
+      "type": "question",
+      "prompt": {
+        "fr": "Comment finit en général le nom d'action d'un verbe creux sur {ar|اِسْتَفْعَلَ}, comme {ar|اِسْتَخَارَ} ?"
+      },
+      "choices": [
+        { "fr": "par une {ar|ة} : {ar|اِسْتِخَارَةٌ}" },
+        { "fr": "par une hamza après l'alif, comme {ar|اِسْتِهْدَاءٌ}" },
+        { "fr": "par la lettre doublée" }
+      ],
+      "answer": 0,
+      "explain": "Les verbes creux ont un nom d'action en {ar|ة} : {ar|اِسْتِخَارَةٌ}, {ar|اِسْتِطَاعَةٌ}, {ar|اِسْتِرَاحَةٌ}. La hamza finale est celle des verbes à finale défectueuse."
+    },
+    {
+      "id": "medine-t4.l08.grammar-3#8",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|اِسْتَمَرَّ}, que deviennent les deux {ar|ر} de la racine ?" },
+      "choices": [
+        { "fr": "Ils se fondent en un seul {ar|ر} avec une shadda." },
+        { "fr": "Ils restent séparés par une voyelle." },
+        { "fr": "Le deuxième devient un {ar|ي}." }
+      ],
+      "answer": 0,
+      "explain": "Au passé, les deux lettres identiques se fondent : {ar|اِسْتَمَرَّ}. Au nom d'action, elles se séparent : {ar|اِسْتِمْرَارٌ}."
+    },
+    {
+      "id": "medine-t4.l08.grammar-3#9",
+      "type": "spot",
+      "instruction": "Touche le verbe à finale défectueuse.",
+      "words": ["اِسْتَكْسَى", "الْفَقِيرُ", "جَارَهُ"],
+      "answers": [0],
+      "fr": "Le pauvre a demandé des vêtements à son voisin.",
+      "explain": "{ar|اِسْتَكْسَى} finit par un {ar|ى} : c'est un verbe à finale défectueuse. Les autres mots sont des noms."
+    },
+    {
+      "id": "medine-t4.l08.grammar-3#10",
+      "type": "fill_gap",
+      "sentence": "{0} الْفَقِيرُ جَارَهُ فِي الشِّتَاءِ.",
+      "fr": "Le pauvre a demandé des vêtements à son voisin en hiver.",
+      "gaps": [ { "answers": ["اِسْتَكْسَى"] } ],
+      "options": ["اِسْتَكْسَى", "يَسْتَكْسِي", "اِسْتِكْسَاءٌ"],
+      "explain": "« A demandé » : le passé {ar|اِسْتَكْسَى}. {ar|يَسْتَكْسِي} est au présent et {ar|اِسْتِكْسَاءٌ} est un nom."
+    },
+    {
+      "id": "medine-t4.l08.grammar-3#11",
+      "type": "true_false",
+      "statement": {
+        "fr": "Le nom d'action de {ar|اِسْتَهْدَى} et de {ar|اِسْتَكْسَى} finit par {ar|اءٌ} : {ar|اِسْتِهْدَاءٌ}, {ar|اِسْتِكْسَاءٌ}."
+      },
+      "answer": true,
+      "explain": "Oui : pour les verbes à finale défectueuse, la lettre finale devient une hamza après l'alif."
+    },
+    {
+      "id": "medine-t4.l08.grammar-3#12",
+      "type": "order",
+      "fr": "Le serviteur demande la guidance à son Seigneur.",
+      "answers": [["يَسْتَهْدِي", "الْعَبْدُ", "رَبَّهُ"]],
+      "punctuation": ".",
+      "explain": "Le verbe au présent d'abord, puis le sujet {ar|الْعَبْدُ}, puis le complément {ar|رَبَّهُ} (accusatif)."
+    }
+  ]
+}

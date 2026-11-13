@@ -1,0 +1,76 @@
+{
+  "id": "medine-t4.l08.vocab-4",
+  "type": "vocabulary",
+  "title": "La nourriture et les vêtements",
+  "icon": "shirt",
+  "screens": [
+    { "id": "medine-t4.l08.vocab-4#1", "type": "present", "item": "w:jai" },
+    { "id": "medine-t4.l08.vocab-4#2", "type": "present", "item": "w:istatama" },
+    {
+      "id": "medine-t4.l08.vocab-4#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:istatama",
+      "distractors": ["w:atama", "w:jai"]
+    },
+    { "id": "medine-t4.l08.vocab-4#4", "type": "present", "item": "w:ar" },
+    { "id": "medine-t4.l08.vocab-4#5", "type": "present", "item": "w:labis" },
+    { "id": "medine-t4.l08.vocab-4#6", "type": "present", "item": "w:kasi" },
+    {
+      "id": "medine-t4.l08.vocab-4#7",
+      "type": "question",
+      "prompt": { "ar": "مَا ضِدُّ عَارٍ؟" },
+      "choices": [ { "ar": "لَابِسٌ" }, { "ar": "بَارِدٌ" }, { "ar": "قَرِيبٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le contraire de {ar|عَارٍ} ?",
+      "explain": "Le professeur donne {ar|لَابِسٌ} et {ar|كَاسٍ} comme contraires de {ar|عَارٍ} (« nu »)."
+    },
+    {
+      "id": "medine-t4.l08.vocab-4#8",
+      "type": "question",
+      "prompt": { "ar": "مَا جَمْعُ عَارٍ؟" },
+      "choices": [ { "ar": "عُرَاةٌ" }, { "ar": "كُتُبٌ" }, { "ar": "بُيُوتٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le pluriel de {ar|عَارٍ} ?",
+      "explain": "Le professeur donne {ar|عُرَاةٌ} comme pluriel de {ar|عَارٍ}."
+    },
+    { "id": "medine-t4.l08.vocab-4#9", "type": "present", "item": "w:kasa" },
+    { "id": "medine-t4.l08.vocab-4#10", "type": "present", "item": "w:istaksa" },
+    {
+      "id": "medine-t4.l08.vocab-4#11",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:istaksa",
+      "distractors": ["w:kasa", "w:labis"]
+    },
+    {
+      "id": "medine-t4.l08.vocab-4#12",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:jai", "w:istatama", "w:ar", "w:kasa"]
+    },
+    {
+      "id": "medine-t4.l08.vocab-4#13",
+      "type": "true_false",
+      "statement": { "fr": "{ar|كَسَا} prend deux compléments : la personne, puis le vêtement." },
+      "answer": true,
+      "explain": "Oui : {ar|كَسَا الرَّجُلُ الْفَقِيرَ ثَوْبًا} (« l'homme a habillé le pauvre d'un vêtement ») : {ar|الْفَقِيرَ} et {ar|ثَوْبًا} sont deux compléments à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l08.vocab-4#14",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'homme a habillé le pauvre d'un vêtement.",
+      "answers": ["كَسَا الرَّجُلُ الْفَقِيرَ ثَوْبًا."],
+      "explain": "{ar|كَسَا} + le sujet {ar|الرَّجُلُ} (nominatif) + deux compléments à l'accusatif : {ar|الْفَقِيرَ}, puis {ar|ثَوْبًا}."
+    },
+    {
+      "id": "medine-t4.l08.vocab-4#15",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'enfant avait faim.",
+      "answers": ["كَانَ الطِّفْلُ جَائِعًا."],
+      "explain": "{ar|كَانَ} + le sujet {ar|الطِّفْلُ} (nominatif) + le prédicat {ar|جَائِعًا} (accusatif)."
+    }
+  ]
+}

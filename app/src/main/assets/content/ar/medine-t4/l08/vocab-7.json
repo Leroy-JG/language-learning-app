@@ -1,0 +1,80 @@
+{
+  "id": "medine-t4.l08.vocab-7",
+  "type": "vocabulary",
+  "title": "Les mots du texte",
+  "icon": "speech",
+  "screens": [
+    {
+      "id": "medine-t4.l08.vocab-7#1",
+      "type": "tip",
+      "title": "Des mots et des expressions du texte",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le texte de ce chapitre commence en classe, par un retard, puis le professeur fait lire un hadith (une parole qu'Allah dit par la bouche du Prophète). Voici quelques mots que tu y rencontreras, en plus de ceux que tu connais déjà :"
+        },
+        {
+          "type": "table",
+          "header": ["Dans le texte", "Ce que cela veut dire"],
+          "rows": [
+            ["{ar|تَبَارَكَ وَتَعَالَى}", "qu'Il soit béni et exalté (on le dit d'Allah)"],
+            ["{ar|عِبَادِي}", "mes serviteurs : le pluriel de {ar|عَبْدٌ} + {ar|ي} (« mon »)"],
+            ["{ar|كُلُّكُمْ}", "vous tous"],
+            ["{ar|إِلَّا مَنْ}", "sauf celui qui"],
+            ["{ar|جَمِيعًا}", "tous ensemble, tous"],
+            [
+              "{ar|يَا فَضِيلَةَ الشَّيْخِ}",
+              "une façon respectueuse d'appeler un maître : « ô son honneur le cheikh »"
+            ]
+          ]
+        }
+      ]
+    },
+    { "id": "medine-t4.l08.vocab-7#2", "type": "present", "item": "w:istahya" },
+    { "id": "medine-t4.l08.vocab-7#3", "type": "present", "item": "w:ihtaja" },
+    {
+      "id": "medine-t4.l08.vocab-7#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:istahya",
+      "distractors": ["w:ihtaja", "w:adhina"]
+    },
+    { "id": "medine-t4.l08.vocab-7#5", "type": "present", "item": "w:tahur" },
+    {
+      "id": "medine-t4.l08.vocab-7#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:istahya", "w:ihtaja", "w:tahur", "w:adhina"]
+    },
+    {
+      "id": "medine-t4.l08.vocab-7#7",
+      "type": "question",
+      "prompt": { "fr": "Quand dit-on {ar|لَا بَأْسَ، طَهُورٌ إِنْ شَاءَ اللَّهُ} ?" },
+      "choices": [
+        { "fr": "à un malade" },
+        { "fr": "à quelqu'un qui part en voyage" },
+        { "fr": "à quelqu'un qui a réussi son examen" }
+      ],
+      "answer": 0,
+      "explain": "C'est ce que le professeur dit à ʿAbd al-Malik, qui est allé à l'hôpital : « pas de mal, (ce sera) une purification, si Allah le veut »."
+    },
+    {
+      "id": "medine-t4.l08.vocab-7#8",
+      "type": "fill_gap",
+      "sentence": "لَا {0} مِنَ السُّؤَالِ.",
+      "fr": "N'aie pas honte de poser une question.",
+      "gaps": [ { "answers": ["تَسْتَحْيِ"] } ],
+      "options": ["تَسْتَحْيِ", "تَسْتَحْيِينَ", "اِسْتَحْيَا"],
+      "explain": "Après {ar|لَا} de l'interdiction, le présent est au jussif : {ar|تَسْتَحْيِ}. {ar|تَسْتَحْيِينَ} est le présent du féminin et {ar|اِسْتَحْيَا} le passé."
+    },
+    {
+      "id": "medine-t4.l08.vocab-7#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai besoin d'un nouveau livre.",
+      "answers": ["أَحْتَاجُ إِلَى كِتَابٍ جَدِيدٍ."],
+      "explain": "{ar|أَحْتَاجُ} + {ar|إِلَى} + un nom au génitif : {ar|كِتَابٍ جَدِيدٍ} (le nom et son adjectif, avec le tanwin kasra)."
+    },
+    { "id": "medine-t4.l08.vocab-7#10", "type": "typing", "ask": "fr", "item": "w:istahya" }
+  ]
+}

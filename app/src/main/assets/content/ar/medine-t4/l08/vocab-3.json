@@ -1,0 +1,72 @@
+{
+  "id": "medine-t4.l08.vocab-3",
+  "type": "vocabulary",
+  "title": "Permis et défendu",
+  "icon": "book",
+  "screens": [
+    { "id": "medine-t4.l08.vocab-3#1", "type": "present", "item": "w:harrama" },
+    { "id": "medine-t4.l08.vocab-3#2", "type": "present", "item": "w:ahalla" },
+    {
+      "id": "medine-t4.l08.vocab-3#3",
+      "type": "question",
+      "prompt": { "ar": "مَا ضِدُّ حَرَّمَ؟" },
+      "choices": [ { "ar": "أَحَلَّ" }, { "ar": "نَزَلَ" }, { "ar": "جَلَسَ" } ],
+      "answer": 0,
+      "hint": "Quel est le contraire de {ar|حَرَّمَ} ?",
+      "explain": "Le professeur donne {ar|أَحَلَّ} comme contraire de {ar|حَرَّمَ} (« interdire »)."
+    },
+    { "id": "medine-t4.l08.vocab-3#4", "type": "present", "item": "w:hazara" },
+    {
+      "id": "medine-t4.l08.vocab-3#5",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ حَرَّمَ؟" },
+      "choices": [ { "ar": "حَظَرَ" }, { "ar": "ذَهَبَ" }, { "ar": "سَافَرَ" } ],
+      "answer": 0,
+      "hint": "Quel est le synonyme de {ar|حَرَّمَ} ?",
+      "explain": "Le professeur donne {ar|حَظَرَ} comme synonyme de {ar|حَرَّمَ}."
+    },
+    { "id": "medine-t4.l08.vocab-3#6", "type": "present", "item": "w:zulm" },
+    { "id": "medine-t4.l08.vocab-3#7", "type": "present", "item": "w:tazalama" },
+    { "id": "medine-t4.l08.vocab-3#8", "type": "present", "item": "w:tadala" },
+    {
+      "id": "medine-t4.l08.vocab-3#9",
+      "type": "question",
+      "prompt": { "ar": "مَا ضِدُّ تَظَالَمَ؟" },
+      "choices": [ { "ar": "تَعَادَلَ" }, { "ar": "اِنْتَظَرَ" }, { "ar": "نَزَلَ" } ],
+      "answer": 0,
+      "hint": "Quel est le contraire de {ar|تَظَالَمَ} ?",
+      "explain": "Le professeur donne {ar|تَعَادَلَ} comme contraire de {ar|تَظَالَمَ}."
+    },
+    {
+      "id": "medine-t4.l08.vocab-3#10",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:harrama", "w:ahalla", "w:tazalama", "w:tadala"]
+    },
+    {
+      "id": "medine-t4.l08.vocab-3#11",
+      "type": "fill_gap",
+      "sentence": "{0} اللَّهُ الْخَمْرَ.",
+      "fr": "Allah a interdit l'alcool.",
+      "gaps": [ { "answers": ["حَرَّمَ"] } ],
+      "options": ["حَرَّمَ", "أَحَلَّ", "نَوَّمَ"],
+      "explain": "« A interdit » : {ar|حَرَّمَ}. {ar|أَحَلَّ} veut dire « a permis » et {ar|نَوَّمَ} « a endormi »."
+    },
+    {
+      "id": "medine-t4.l08.vocab-3#12",
+      "type": "true_false",
+      "statement": { "fr": "{ar|تَظَالَمَ} est de la mesure {ar|تَفَاعَلَ} : l'action va dans les deux sens." },
+      "answer": true,
+      "explain": "Oui : {ar|تَظَالَمُوا} veut dire « ils se sont fait du tort les uns aux autres » ; c'est la mesure {ar|تَفَاعَلَ} (chapitre 4)."
+    },
+    {
+      "id": "medine-t4.l08.vocab-3#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Allah a permis la vente.",
+      "answers": ["أَحَلَّ اللَّهُ الْبَيْعَ."],
+      "explain": "{ar|أَحَلَّ} + le sujet {ar|اللَّهُ} (nominatif) + le complément d'objet {ar|الْبَيْعَ} (accusatif)."
+    },
+    { "id": "medine-t4.l08.vocab-3#14", "type": "typing", "ask": "fr", "item": "w:harrama" }
+  ]
+}

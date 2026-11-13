@@ -1,0 +1,106 @@
+{
+  "id": "medine-t4.l08.practice-8",
+  "type": "grammar",
+  "title": "Exercice 8 : le {ar|و} de l'état",
+  "icon": "eye",
+  "screens": [
+    {
+      "id": "medine-t4.l08.practice-8#1",
+      "type": "tip",
+      "title": "Exercice 8 : de la phrase nominale à {ar|قَدْ} + le passé",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne un exemple, puis cinq phrases à compléter : le {ar|وَ} de l'état suivi d'une phrase nominale devient {ar|وَ} + {ar|قَدْ} + un verbe au passé."
+        },
+        {
+          "type": "table",
+          "header": ["Phrase nominale", "Avec {ar|قَدْ} et le passé"],
+          "rows": [
+            [
+              "{ar|دَخَلْتُ الْمَسْجِدَ وَالْإِمَامُ يُسَلِّمُ.}",
+              "{ar|دَخَلْتُ الْمَسْجِدَ وَقَدْ سَلَّمَ الْإِمَامُ.}"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l08.practice-8#2",
+      "type": "fill_gap",
+      "sentence": "دَخَلْتُ الْمَسْجِدَ وَ{0} {1} الْإِمَامُ.",
+      "fr": "Je suis entré dans la mosquée alors que l'imam avait déjà dit « Allāhu akbar ».",
+      "gaps": [ { "answers": ["قَدْ"] }, { "answers": ["كَبَّرَ"] } ],
+      "options": ["قَدْ", "لَمْ", "كَبَّرَ", "يُكَبِّرُ"],
+      "instruction": "Passe de la phrase nominale à {ar|قَدْ} + le passé : {ar|دَخَلْتُ الْمَسْجِدَ وَالْإِمَامُ يُكَبِّرُ}.",
+      "explain": "{ar|وَ} + {ar|قَدْ} + un verbe au passé à l'affirmatif : {ar|كَبَّرَ}, puis le sujet {ar|الْإِمَامُ}."
+    },
+    {
+      "id": "medine-t4.l08.practice-8#3",
+      "type": "fill_gap",
+      "sentence": "دَخَلْنَا الْمَسْجِدَ وَ{0} {1} الْمُؤَذِّنُ.",
+      "fr": "Nous sommes entrés dans la mosquée alors que le muezzin avait déjà fait l'iqāma.",
+      "gaps": [ { "answers": ["قَدْ"] }, { "answers": ["أَقَامَ"] } ],
+      "options": ["قَدْ", "لَمْ", "أَقَامَ", "يُقِيمُ"],
+      "instruction": "Passe de la phrase nominale à {ar|قَدْ} + le passé : {ar|دَخَلْنَا الْمَسْجِدَ وَالْمُؤَذِّنُ يُقِيمُ}.",
+      "explain": "{ar|أَقَامَ} (« il a fait l'iqāma, l'appel qui annonce le début de la prière ») au passé, après {ar|قَدْ}."
+    },
+    {
+      "id": "medine-t4.l08.practice-8#4",
+      "type": "fill_gap",
+      "sentence": "وَصَلْنَا الْمَدِينَةَ الْمُنَوَّرَةَ وَ{0} {1} الشَّمْسُ.",
+      "fr": "Nous sommes arrivés à Médine alors que le soleil s'était déjà couché.",
+      "gaps": [ { "answers": ["قَدْ"] }, { "answers": ["غَرَبَتِ"] } ],
+      "options": ["قَدْ", "لَمْ", "غَرَبَتِ", "تَغْرُبُ"],
+      "instruction": "Passe de la phrase nominale à {ar|قَدْ} + le passé : {ar|وَصَلْنَا الْمَدِينَةَ الْمُنَوَّرَةَ وَالشَّمْسُ تَغْرُبُ}.",
+      "explain": "{ar|غَرَبَتِ} : le passé avec le {ar|تِ} du féminin ({ar|شَمْسٌ} est féminin), et la kasra devant l'article de {ar|الشَّمْسُ}."
+    },
+    {
+      "id": "medine-t4.l08.practice-8#5",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|وَقَدْ غَرَبَتِ الشَّمْسُ}, pourquoi le verbe finit-il par {ar|تِ} ?" },
+      "choices": [
+        { "fr": "Parce que le sujet {ar|الشَّمْسُ} est féminin." },
+        { "fr": "Parce que le verbe est au présent." },
+        { "fr": "Parce que {ar|قَدْ} l'exige." }
+      ],
+      "answer": 0,
+      "explain": "{ar|شَمْسٌ} est féminin : le verbe prend le {ar|تْ} du féminin, avec une kasra devant {ar|الْ} : {ar|غَرَبَتِ الشَّمْسُ}."
+    },
+    {
+      "id": "medine-t4.l08.practice-8#6",
+      "type": "fill_gap",
+      "sentence": "وَصَلْتُ الْمَطَارَ وَ{0} {1} الطَّائِرَةُ.",
+      "fr": "Je suis arrivé à l'aéroport alors que l'avion avait déjà atterri.",
+      "gaps": [ { "answers": ["قَدْ"] }, { "answers": ["هَبَطَتِ"] } ],
+      "options": ["قَدْ", "لَمْ", "هَبَطَتِ", "تَهْبِطُ"],
+      "instruction": "Passe de la phrase nominale à {ar|قَدْ} + le passé : {ar|وَصَلْتُ الْمَطَارَ وَالطَّائِرَةُ تَهْبِطُ}.",
+      "explain": "{ar|هَبَطَتِ} : le passé de {ar|هَبَطَ} avec le {ar|تِ} du féminin ({ar|طَائِرَةٌ} est féminin)."
+    },
+    {
+      "id": "medine-t4.l08.practice-8#7",
+      "type": "fill_gap",
+      "sentence": "دَخَلْتُ الْفَصْلَ وَ{0} {1} الْمُدَرِّسُ الدَّرْسَ.",
+      "fr": "Je suis entré en classe alors que le professeur avait déjà expliqué le cours.",
+      "gaps": [ { "answers": ["قَدْ"] }, { "answers": ["شَرَحَ"] } ],
+      "options": ["قَدْ", "لَمْ", "شَرَحَ", "يَشْرَحُ"],
+      "instruction": "Passe de la phrase nominale à {ar|قَدْ} + le passé : {ar|دَخَلْتُ الْفَصْلَ وَالْمُدَرِّسُ يَشْرَحُ الدَّرْسَ}.",
+      "explain": "{ar|شَرَحَ} : le passé, puis le sujet {ar|الْمُدَرِّسُ} et le complément {ar|الدَّرْسَ}."
+    },
+    {
+      "id": "medine-t4.l08.practice-8#8",
+      "type": "true_false",
+      "statement": { "fr": "Après {ar|قَدْ}, dans la phrase d'état, on peut mettre un verbe au présent." },
+      "answer": false,
+      "explain": "Non : le professeur dit que la phrase d'état est une phrase verbale dont le verbe est **au passé** et affirmatif ({ar|فِعْلُهَا مَاضٍ مُثْبَتٌ})."
+    },
+    {
+      "id": "medine-t4.l08.practice-8#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je suis arrivé à l'aéroport alors que l'avion avait déjà atterri.",
+      "answers": ["وَصَلْتُ الْمَطَارَ وَقَدْ هَبَطَتِ الطَّائِرَةُ."],
+      "explain": "{ar|وَصَلْتُ الْمَطَارَ} + {ar|وَقَدْ هَبَطَتِ الطَّائِرَةُ} : le {ar|وَ} de l'état, {ar|قَدْ}, le verbe au passé, le sujet."
+    }
+  ]
+}

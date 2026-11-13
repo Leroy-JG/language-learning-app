@@ -1,0 +1,146 @@
+{
+  "id": "medine-t4.l08.grammar-8",
+  "type": "grammar",
+  "title": "Les nawāṣib du présent",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l08.grammar-8#1",
+      "type": "tip",
+      "title": "Les quatre {ar|نَوَاصِبُ} du professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur range quatre particules sous le titre {ar|النَّوَاصِبُ} : {ar|أَنْ}, {ar|إِذَنْ}, {ar|لَنْ} et {ar|كَيْ}. Chacune a son exemple :"
+        },
+        {
+          "type": "resume",
+          "ar": "مِنَ النَّوَاصِبِ: أَنْ وَإِذَنْ وَلَنْ وَكَيْ.",
+          "fr": "Parmi les {ar|نَوَاصِبُ} : {ar|أَنْ}, {ar|إِذَنْ}, {ar|لَنْ} et {ar|كَيْ}."
+        },
+        {
+          "type": "table",
+          "header": ["Particule", "Exemple du professeur", "Traduction"],
+          "rows": [
+            ["{ar|أَنْ}", "{ar|أُرِيدُ أَنْ أُكْرِمَكَ.}", "Je veux t'honorer."],
+            ["{ar|إِذَنْ}", "{ar|إِذَنْ أُكْرِمَكَ.}", "Alors je t'honorerai."],
+            ["{ar|لَنْ}", "{ar|لَنْ أُكْرِمَ يَاسِرًا.}", "Je n'honorerai pas Yāsir."],
+            ["{ar|كَيْ}", "{ar|جِئْتُ لِكَيْ أُكْرِمَكَ.}", "Je suis venu afin de t'honorer."]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Ce n'est pas la liste complète des mots qui mettent le verbe à l'accusatif : le {ar|لِ} du but (tome 2) en est un autre, par exemple."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l08.grammar-8#2",
+      "type": "tip",
+      "title": "Leur définition, avec un verset",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Particule", "Ce que dit le professeur", "Un verset"],
+          "rows": [
+            [
+              "{ar|أَنْ}",
+              "{ar|حَرْفُ مَصْدَرِيَّةٍ وَنَصْبٍ وَاسْتِقْبَالٍ}",
+              "{ar|وَاللَّهُ يُرِيدُ أَنْ يَتُوبَ عَلَيْكُمْ} (Coran 4:27)"
+            ],
+            [
+              "{ar|لَنْ}",
+              "{ar|حَرْفُ نَفْيٍ وَنَصْبٍ وَاسْتِقْبَالٍ}",
+              "{ar|قَالَ إِنَّكَ لَنْ تَسْتَطِيعَ مَعِيَ صَبْرًا} (Coran 18:67)"
+            ],
+            [
+              "{ar|كَيْ}",
+              "{ar|حَرْفُ مَصْدَرِيَّةٍ وَنَصْبٍ وَاسْتِقْبَالٍ}",
+              "{ar|كَيْ نُسَبِّحَكَ كَثِيرًا} (Coran 20:33)"
+            ],
+            ["{ar|إِذَنْ}", "{ar|حَرْفُ جَوَابٍ وَجَزَاءٍ وَنَصْبٍ وَاسْتِقْبَالٍ}", "(les phrases du texte)"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le sens des trois versets : « Et Allah veut accepter votre repentir » (4:27) ; « Il dit : Tu ne pourras jamais être patient avec moi » (18:67) ; « afin que nous Te glorifiions beaucoup » (20:33). {ar|صَبْرًا} est un nom d'action : « de la patience » ; {ar|مَعِيَ} veut dire « avec moi » ; {ar|نُسَبِّحَكَ} : « nous Te glorifions », de {ar|سَبَّحَ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l08.grammar-8#3",
+      "type": "sort",
+      "categories": [ { "ar": "لَنْ" }, { "ar": "إِذَنْ" }, { "ar": "كَيْ" } ],
+      "cards": [
+        { "ar": "لَنْ أُكْرِمَ يَاسِرًا.", "category": 0 },
+        { "ar": "لَنْ يَذْهَبَ زَيْدٌ.", "category": 0 },
+        { "ar": "إِذَنْ أُكْرِمَكَ.", "category": 1 },
+        { "ar": "إِذَنْ نَشْتَرِيَهُ.", "category": 1 },
+        { "ar": "جِئْتُ لِكَيْ أُكْرِمَكَ.", "category": 2 },
+        { "ar": "اِجْتَهِدْ كَيْ تَنْجَحَ.", "category": 2 }
+      ],
+      "instruction": "Quelle particule ?",
+      "explain": "Chaque phrase contient l'une des trois particules : {ar|لَنْ} (« ne… pas »), {ar|إِذَنْ} (« alors ») ou {ar|كَيْ} (« afin que »)."
+    },
+    {
+      "id": "medine-t4.l08.grammar-8#4",
+      "type": "question",
+      "prompt": { "fr": "Quelle particule nie le futur et met le verbe à l'accusatif ?" },
+      "choices": [ { "fr": "{ar|لَنْ}" }, { "fr": "{ar|كَيْ}" }, { "fr": "{ar|إِذَنْ}" } ],
+      "answer": 0,
+      "explain": "{ar|لَنْ} est le {ar|حَرْفُ نَفْيٍ وَنَصْبٍ وَاسْتِقْبَالٍ} : une particule de négation, d'accusatif et de futur."
+    },
+    {
+      "id": "medine-t4.l08.grammar-8#5",
+      "type": "spot",
+      "instruction": "Touche la particule qui met le verbe à l'accusatif et nie le futur.",
+      "words": ["إِنَّكَ", "لَنْ", "تَسْتَطِيعَ", "مَعِيَ", "صَبْرًا"],
+      "answers": [1],
+      "fr": "Tu ne pourras jamais être patient avec moi.",
+      "explain": "{ar|لَنْ} nie le futur et met {ar|تَسْتَطِيعَ} à l'accusatif (Coran 18:67)."
+    },
+    {
+      "id": "medine-t4.l08.grammar-8#6",
+      "type": "spot",
+      "instruction": "Touche le verbe à l'accusatif.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الْمَنْصُوبَ.",
+      "words": ["كَيْ", "نُسَبِّحَكَ", "كَثِيرًا"],
+      "answers": [1],
+      "fr": "Afin que nous Te glorifiions beaucoup.",
+      "explain": "{ar|كَيْ} met {ar|نُسَبِّحَكَ} à l'accusatif (Coran 20:33)."
+    },
+    {
+      "id": "medine-t4.l08.grammar-8#7",
+      "type": "order",
+      "fr": "Je suis venu afin de t'honorer.",
+      "answers": [["جِئْتُ", "لِكَيْ", "أُكْرِمَكَ"]],
+      "punctuation": ".",
+      "explain": "L'exemple du professeur : {ar|جِئْتُ} + {ar|لِكَيْ} + le présent à l'accusatif {ar|أُكْرِمَكَ}."
+    },
+    {
+      "id": "medine-t4.l08.grammar-8#8",
+      "type": "true_false",
+      "statement": { "fr": "{ar|أُرِيدُ أَنْ أُكْرِمَكَ} : le verbe {ar|أُكْرِمَكَ} est à l'accusatif, à cause de {ar|أَنْ}." },
+      "answer": true,
+      "explain": "Oui : {ar|أَنْ} est aussi un {ar|نَاصِبٌ}. C'est l'exemple du professeur pour {ar|أَنْ}."
+    },
+    {
+      "id": "medine-t4.l08.grammar-8#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je n'honorerai pas Yāsir.",
+      "answers": ["لَنْ أُكْرِمَ يَاسِرًا."],
+      "explain": "{ar|لَنْ} + le présent à l'accusatif {ar|أُكْرِمَ} + {ar|يَاسِرًا} (le complément d'objet, à l'accusatif). C'est l'exemple du professeur."
+    },
+    {
+      "id": "medine-t4.l08.grammar-8#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Alors je t'honorerai.",
+      "answers": ["إِذَنْ أُكْرِمَكَ."],
+      "explain": "{ar|إِذَنْ} en tête, puis le présent à l'accusatif {ar|أُكْرِمَكَ}. C'est l'exemple du professeur."
+    }
+  ]
+}

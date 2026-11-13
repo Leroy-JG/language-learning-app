@@ -1,0 +1,110 @@
+{
+  "id": "medine-t4.l08.grammar-11",
+  "type": "grammar",
+  "title": "Le {ar|و} de l'état et {ar|قَدْ}",
+  "icon": "eye",
+  "screens": [
+    {
+      "id": "medine-t4.l08.grammar-11#1",
+      "type": "tip",
+      "title": "Deux formes après le {ar|و} de l'état",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au tome 3, tu as vu le {ar|وَاوُ الْحَالِ} (« alors que ») : il est suivi d'une phrase qui dit dans quel état se trouve quelqu'un. Le professeur la reprend et distingue deux cas :"
+        },
+        {
+          "type": "table",
+          "header": ["Après le {ar|و} de l'état", "Exemple du professeur", "Traduction"],
+          "rows": [
+            [
+              "une phrase **nominale** (un nom d'abord)",
+              "{ar|دَخَلْتُ الْمَسْجِدَ وَالْإِمَامُ يُسَلِّمُ.}",
+              "Je suis entré dans la mosquée alors que l'imam prononçait le salut final."
+            ],
+            [
+              "{ar|قَدْ} + une phrase **verbale** dont le verbe est **au passé, à l'affirmatif**",
+              "{ar|دَخَلْتُ الْمَسْجِدَ وَقَدْ سَلَّمَ الْإِمَامُ.}",
+              "Je suis entré dans la mosquée alors que l'imam avait déjà prononcé le salut final."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur appelle la 1ʳᵉ phrase d'état {ar|جُمْلَةٌ اِسْمِيَّةٌ} (nominale) et la 2ᵉ {ar|جُمْلَةٌ فِعْلِيَّةٌ فِعْلُهَا مَاضٍ مُثْبَتٌ} (verbale, au passé, à l'affirmatif)."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le sens change un peu : avec un verbe au présent, l'imam est en train de prononcer le salut ; avec {ar|قَدْ} + le passé, c'est déjà fait."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l08.grammar-11#2",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la sorte de la phrase d'état dans {ar|دَخَلْتُ الْمَسْجِدَ وَالْإِمَامُ يُسَلِّمُ} ?" },
+      "choices": [
+        { "fr": "une phrase nominale" },
+        { "fr": "{ar|قَدْ} + une phrase verbale au passé" },
+        { "fr": "un seul mot" }
+      ],
+      "answer": 0,
+      "explain": "Après le {ar|وَ}, il y a {ar|الْإِمَامُ} (un nom) d'abord : c'est une phrase nominale."
+    },
+    {
+      "id": "medine-t4.l08.grammar-11#3",
+      "type": "sort",
+      "categories": [ { "fr": "une phrase nominale" }, { "fr": "{ar|قَدْ} + un verbe au passé" } ],
+      "cards": [
+        { "ar": "وَصَلْنَا الْمَدِينَةَ وَالشَّمْسُ تَغْرُبُ.", "category": 0 },
+        { "ar": "دَخَلَ الطَّالِبُ وَالْمُدَرِّسُ يَشْرَحُ.", "category": 0 },
+        { "ar": "جِئْتُ وَقَدِ اِنْتَهَى الدَّرْسُ.", "category": 1 },
+        { "ar": "خَرَجْنَا وَقَدْ غَرَبَتِ الشَّمْسُ.", "category": 1 }
+      ],
+      "instruction": "Quelle forme de phrase d'état ?",
+      "explain": "Après le {ar|وَ} : un nom d'abord (phrase nominale), ou {ar|قَدْ} suivi d'un verbe au passé."
+    },
+    {
+      "id": "medine-t4.l08.grammar-11#4",
+      "type": "fill_gap",
+      "sentence": "رَجَعْتُ إِلَى الْبَيْتِ وَ{0} كَتَبَ الطَّالِبُ الدَّرْسَ.",
+      "fr": "Je suis rentré à la maison alors que l'étudiant avait déjà écrit le cours.",
+      "gaps": [ { "answers": ["قَدْ"] } ],
+      "options": ["قَدْ", "لَمْ", "لَنْ"],
+      "explain": "Un verbe au passé à l'affirmatif, après le {ar|وَ} de l'état, est précédé de {ar|قَدْ}. {ar|لَمْ} et {ar|لَنْ} sont suivies d'un présent."
+    },
+    {
+      "id": "medine-t4.l08.grammar-11#5",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|جِئْتُ وَقَدِ اِنْتَهَى الدَّرْسُ}, le verbe après {ar|قَدْ} est au passé." },
+      "answer": true,
+      "explain": "Oui : {ar|اِنْتَهَى} est au passé. La kasra de {ar|قَدِ} vient de la hamza de liaison de {ar|اِنْتَهَى}."
+    },
+    {
+      "id": "medine-t4.l08.grammar-11#6",
+      "type": "order",
+      "fr": "Je suis arrivé alors que le cours était fini.",
+      "answers": [["جِئْتُ", "وَقَدِ", "اِنْتَهَى", "الدَّرْسُ"]],
+      "punctuation": ".",
+      "explain": "{ar|جِئْتُ} + le {ar|وَ} de l'état avec {ar|قَدْ} + le verbe au passé + son sujet. {ar|قَدْ} prend une kasra devant la hamza de liaison : {ar|وَقَدِ اِنْتَهَى}."
+    },
+    {
+      "id": "medine-t4.l08.grammar-11#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je suis arrivé alors que le cours était fini.",
+      "answers": ["جِئْتُ وَقَدِ اِنْتَهَى الدَّرْسُ."],
+      "explain": "{ar|جِئْتُ} + {ar|وَقَدِ اِنْتَهَى الدَّرْسُ} : le {ar|وَ} de l'état, {ar|قَدْ}, le verbe au passé et son sujet."
+    },
+    {
+      "id": "medine-t4.l08.grammar-11#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je suis entré dans la mosquée alors que l'imam prononçait le salut final.",
+      "answers": ["دَخَلْتُ الْمَسْجِدَ وَالْإِمَامُ يُسَلِّمُ."],
+      "explain": "{ar|وَ} + un nom ({ar|الْإِمَامُ}, au nominatif) + un verbe au présent : une phrase nominale d'état. C'est l'exemple du professeur."
+    }
+  ]
+}

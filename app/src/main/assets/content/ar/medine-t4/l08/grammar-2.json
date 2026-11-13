@@ -1,0 +1,117 @@
+{
+  "id": "medine-t4.l08.grammar-2",
+  "type": "grammar",
+  "title": "Les sens de {ar|اِسْتَفْعَلَ}",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l08.grammar-2#1",
+      "type": "tip",
+      "title": "Demander, ou trouver tel",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne deux des sens de cette mesure. Il dit : « parmi les sens que l'on peut exprimer grâce à cette forme » : **demander l'action** du verbe d'origine, et **trouver** le complément d'objet **dans l'état** que dit le verbe d'origine."
+        },
+        {
+          "type": "table",
+          "header": ["Sens", "Le mot d'origine", "Le verbe sur {ar|اِسْتَفْعَلَ}"],
+          "rows": [
+            ["{ar|الطَّلَبُ} (la demande)", "{ar|غَفَرَ} (pardonner)", "{ar|اِسْتَغْفَرَ} (demander le pardon)"],
+            [
+              "{ar|الطَّلَبُ} (la demande)",
+              "{ar|فَهِمَ} (comprendre)",
+              "{ar|اِسْتَفْهَمَ} (demander des explications)"
+            ],
+            ["{ar|الْمُصَادَفَةُ} (trouver tel)", "{ar|حَسَنٌ} (bien)", "{ar|اِسْتَحْسَنَ} (trouver bien)"],
+            ["{ar|الْمُصَادَفَةُ} (trouver tel)", "{ar|كَرِيمٌ} (noble)", "{ar|اِسْتَكْرَمَ} (trouver noble)"],
+            ["{ar|الْمُصَادَفَةُ} (trouver tel)", "{ar|جَمِيلٌ} (beau)", "{ar|اِسْتَجْمَلَ} (trouver beau)"]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "مِنْ مَعَانِي اِسْتَفْعَلَ: الطَّلَبُ وَالْمُصَادَفَةُ.",
+          "fr": "Parmi les sens de {ar|اِسْتَفْعَلَ} : la demande et le fait de trouver (quelqu'un ou quelque chose) tel."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|الْمُصَادَفَةُ} : on **trouve** quelqu'un ou quelque chose dans un état. {ar|اِسْتَجْمَلَ زَيْدٌ يَاسِرًا} : Zayd a trouvé Yāsir beau."
+        }
+      ]
+    },
+    { "id": "medine-t4.l08.grammar-2#2", "type": "present", "item": "w:istahsana" },
+    { "id": "medine-t4.l08.grammar-2#3", "type": "present", "item": "w:istakrama" },
+    {
+      "id": "medine-t4.l08.grammar-2#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:istahsana",
+      "distractors": ["w:istakrama", "w:istafhama"]
+    },
+    { "id": "medine-t4.l08.grammar-2#5", "type": "present", "item": "w:istajmala" },
+    {
+      "id": "medine-t4.l08.grammar-2#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:istahsana", "w:istakrama", "w:istajmala", "w:istafhama"]
+    },
+    {
+      "id": "medine-t4.l08.grammar-2#7",
+      "type": "sort",
+      "categories": [ { "fr": "la demande" }, { "fr": "trouver tel" } ],
+      "cards": [
+        { "ar": "اِسْتَغْفَرَ", "category": 0 },
+        { "ar": "اِسْتَفْهَمَ", "category": 0 },
+        { "ar": "اِسْتَحْسَنَ", "category": 1 },
+        { "ar": "اِسْتَجْمَلَ", "category": 1 }
+      ],
+      "instruction": "Quel sens ?",
+      "explain": "{ar|اِسْتَغْفَرَ} (demander pardon) et {ar|اِسْتَفْهَمَ} (demander des explications) : la demande. {ar|اِسْتَحْسَنَ} (trouver bien) et {ar|اِسْتَجْمَلَ} (trouver beau) : on trouve quelque chose tel."
+    },
+    {
+      "id": "medine-t4.l08.grammar-2#8",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|اِسْتَكْرَمَ زَيْدٌ يَاسِرًا} ?" },
+      "choices": [
+        { "fr": "Zayd a trouvé Yāsir noble (généreux)." },
+        { "fr": "Zayd a donné de l'argent à Yāsir." },
+        { "fr": "Zayd a frappé Yāsir." }
+      ],
+      "answer": 0,
+      "explain": "{ar|اِسْتَكْرَمَ} vient de {ar|كَرِيمٌ} (« noble ») : c'est le sens « trouver tel ». Le professeur donne cet exemple."
+    },
+    {
+      "id": "medine-t4.l08.grammar-2#9",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدٌ الْكِتَابَ.",
+      "fr": "Zayd a trouvé le livre bien.",
+      "gaps": [ { "answers": ["اِسْتَحْسَنَ"] } ],
+      "options": ["اِسْتَحْسَنَ", "اِسْتَغْفَرَ", "اِسْتَفْهَمَ"],
+      "explain": "La phrase dit que Zayd trouve le livre bien : {ar|اِسْتَحْسَنَ}, de {ar|حَسَنٌ}. {ar|اِسْتَغْفَرَ} veut dire « demander pardon » et {ar|اِسْتَفْهَمَ} « demander des explications »."
+    },
+    {
+      "id": "medine-t4.l08.grammar-2#10",
+      "type": "true_false",
+      "statement": { "fr": "{ar|اِسْتَغْفَرَ} est de la même famille que {ar|غَفَرَ}, avec le sens de demande." },
+      "answer": true,
+      "explain": "Oui : {ar|غَفَرَ} (pardonner) devient {ar|اِسْتَغْفَرَ} (demander le pardon). C'est l'exemple du professeur pour le sens {ar|الطَّلَبُ}."
+    },
+    {
+      "id": "medine-t4.l08.grammar-2#11",
+      "type": "order",
+      "fr": "Zayd a trouvé le livre bien.",
+      "answers": [["اِسْتَحْسَنَ", "زَيْدٌ", "الْكِتَابَ"]],
+      "punctuation": ".",
+      "explain": "Le verbe d'abord, puis le sujet {ar|زَيْدٌ} (nominatif), puis le complément d'objet {ar|الْكِتَابَ} (accusatif)."
+    },
+    {
+      "id": "medine-t4.l08.grammar-2#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd a trouvé Yāsir beau.",
+      "answers": ["اِسْتَجْمَلَ زَيْدٌ يَاسِرًا."],
+      "explain": "{ar|اِسْتَجْمَلَ} (« trouver beau »), le sujet {ar|زَيْدٌ} au nominatif, puis {ar|يَاسِرًا} à l'accusatif : c'est l'exemple du professeur."
+    }
+  ]
+}
