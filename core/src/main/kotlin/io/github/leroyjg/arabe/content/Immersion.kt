@@ -37,6 +37,11 @@ enum class InstructionStyle {
  *
  * Le palier 6 (étape B, « les mots en arabe ») montre sur la carte d'un mot, avant la traduction française,
  * ses synonymes, ses contraires et son pluriel en arabe ([wordsInArabic]).
+ *
+ * Le palier 7 (étape C, « le français seulement si besoin ») ajoute la **correction** : la réponse juste
+ * reste affichée en arabe, et l'explication française s'ouvre sur un bouton « Pourquoi ? »
+ * ([explanationOnDemand]). Les autres blocs qui ont un équivalent arabe (consignes, rappels, résumés,
+ * énoncés des questions) gardent leur français derrière « FR » depuis les paliers précédents.
  */
 object Immersion {
     const val MIN = 0
@@ -65,10 +70,20 @@ object Immersion {
         InstructionSetting.AUTO -> level >= RULES_IN_ARABIC_FROM
     }
 
+    /** Premier palier où l'explication d'une correction (en français) s'ouvre sur un bouton « Pourquoi ? ». */
+    const val EXPLANATION_ON_DEMAND_FROM = 7
+
     /** La carte d'un mot montre-t-elle d'abord ses synonymes, contraires et pluriel en arabe, puis le français ? */
     fun wordsInArabic(level: Int, setting: InstructionSetting): Boolean = when (setting) {
         InstructionSetting.FRENCH -> false
         InstructionSetting.ARABIC -> true
         InstructionSetting.AUTO -> level >= WORDS_IN_ARABIC_FROM
+    }
+
+    /** L'explication d'une correction s'ouvre-t-elle sur un bouton « Pourquoi ? » (au lieu d'être affichée d'office) ? */
+    fun explanationOnDemand(level: Int, setting: InstructionSetting): Boolean = when (setting) {
+        InstructionSetting.FRENCH -> false
+        InstructionSetting.ARABIC -> true
+        InstructionSetting.AUTO -> level >= EXPLANATION_ON_DEMAND_FROM
     }
 }

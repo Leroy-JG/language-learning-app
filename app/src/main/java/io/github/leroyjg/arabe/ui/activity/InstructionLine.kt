@@ -46,6 +46,13 @@ val LocalRulesInArabic = staticCompositionLocalOf { false }
 val LocalWordsInArabic = staticCompositionLocalOf { false }
 
 /**
+ * L'explication française d'une correction s'ouvre-t-elle sur un bouton « Pourquoi ? » (la réponse juste, en
+ * arabe, reste affichée d'office) ? Vrai à partir du palier 7 du chapitre, ou si l'utilisateur a choisi
+ * « Arabe » (voir [io.github.leroyjg.arabe.content.Immersion.explanationOnDemand]).
+ */
+val LocalExplanationOnDemand = staticCompositionLocalOf { false }
+
+/**
  * La consigne d'un exercice. Si le contenu en écrit une à la main ([explicit], en français), c'est elle
  * qui s'affiche, accompagnée de sa version arabe ([explicitAr]) quand le style le permet ; sinon on
  * prend la consigne par défaut du type d'exercice, en français ([french]) ou en arabe ([arabic]).
