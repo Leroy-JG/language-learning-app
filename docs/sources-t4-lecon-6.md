@@ -35,7 +35,7 @@ Ordre des parties : rappel, la mesure, vocabulaire, les deux mesures qu'on confo
 
 ## Éléments nouveaux (80)
 
-- **Verbes de la mesure `اِفْتَعَلَ`** (46 environ) : `اِجْتَمَعَ`, `اِنْتَصَرَ`, `اِكْتَسَبَ`, `اِقْتَرَحَ`, `اِجْتَنَبَ`, `اِبْتَعَدَ`, `اِقْتَرَبَ`, `اِضْطَرَّ`, `اِغْتَابَ`, `اِكْتَظَّ`, `اِزْدَحَمَ`, `اِنْتَقَلَ`, `اِمْتَحَنَ`, `اِخْتَارَ`, `اِرْتَفَعَ`, `اِمْتَلَأَ`, `اِبْتَسَمَ`, `اِتَّخَذَ`, `اِتَّقَى`, `اِتَّحَدَ`, `اِتَّفَقَ`, `اِصْطَفَى`, `اِصْطَبَرَ`, `اِضْطَرَبَ`, `اِزْدَانَ`, `اِدَّكَرَ`, `اِدَّعَى`, `اِتَّجَهَ`, `اِسْتَمَعَ`, `اِحْتَسَبَ`, `اِفْتَرَشَ`, `اِخْتَتَمَ`, `اِتَّزَرَ`, `اِكْتَتَبَ`, `اِكْتَفَى`.
+- **Verbes de la mesure `اِفْتَعَلَ`** (35) : `اِجْتَمَعَ`, `اِنْتَصَرَ`, `اِكْتَسَبَ`, `اِقْتَرَحَ`, `اِجْتَنَبَ`, `اِبْتَعَدَ`, `اِقْتَرَبَ`, `اِضْطَرَّ`, `اِغْتَابَ`, `اِكْتَظَّ`, `اِزْدَحَمَ`, `اِنْتَقَلَ`, `اِمْتَحَنَ`, `اِخْتَارَ`, `اِرْتَفَعَ`, `اِمْتَلَأَ`, `اِبْتَسَمَ`, `اِتَّخَذَ`, `اِتَّقَى`, `اِتَّحَدَ`, `اِتَّفَقَ`, `اِصْطَفَى`, `اِصْطَبَرَ`, `اِضْطَرَبَ`, `اِزْدَانَ`, `اِدَّكَرَ`, `اِدَّعَى`, `اِتَّجَهَ`, `اِسْتَمَعَ`, `اِحْتَسَبَ`, `اِفْتَرَشَ`, `اِخْتَتَمَ`, `اِتَّزَرَ`, `اِكْتَتَبَ`, `اِكْتَفَى`.
 - **Verbes simples** : `زَحَمَ`, `زَانَ`, `صَفَا`, `مَلَأَ`, `عَبَسَ`, `عَضَّ`, `أَلْقَى`, `نَزَعَ`, `رَزَقَ`, `غَفَرَ`, `بَصُرَ`.
 - **Noms et adjectifs** : `اِقْتِرَاحٌ`, `الْغِيبَةُ`, `مُضْطَرٌّ`, `مُكْتَظٌّ`, `مُمْتَحِنٌ`, `عَابِسٌ`, `مُسْتَمِعٌ`, `تَعْمِيمٌ`, `سَمَاحٌ`, `مُفْتَرَقُ الطُّرُقِ`, `سَدِيدٌ`, `طَابِقٌ`, `شَفَوِيٌّ`, `حَقٌّ`, `لِسَانُ الْعَرَبِ`, `تِلَاوَةٌ`, `مُذِيعٌ`, `نَشْرَةٌ`, `الْمُلْتَزَمُ`, `مُشَرَّفَةٌ`, `هَاتِفِيًّا`, `مَخْرَجٌ`, `ظَالِمٌ`, `ثُعْبَانٌ`, `تَوَّابٌ`, `حَذِرٌ`, `مِعْطَاءٌ`, `إِزَارٌ`, `مُبِينٌ`, `نَاظِرٌ`, `فَوْجٌ`, `جَهَنَّمُ`, `بَنُونَ`.
 - **Expression** : `يَحِقُّ لِي أَنْ`.
@@ -69,4 +69,14 @@ Ordre des parties : rappel, la mesure, vocabulaire, les deux mesures qu'on confo
 
 ## Relectures
 
-(À compléter après les relectures.)
+Trois relecteurs indépendants (arabe, exercices, français et pédagogie), puis une deuxième relecture sur le diff des corrections. Aucune erreur dans les versets, le hadith, le texte du livre vocalisé, les règles du `ت` et les formes de verbes. Corrections faites après vérification de chaque remarque :
+
+- **Nom d'action de `اِفْتَعَلَ`** : la kasra est sur le `ت` **ajouté**, pas sur la 1ʳᵉ lettre de la racine (`اِنْتِصَارٌ`, `اِجْتِمَاعٌ` : le `ن` et le `ج` ont un sukūn). L'erreur était dans cinq explications et dans une question (`practice-3`, « quelle voyelle porte le `م` de `اِمْتِحَانٌ` ? ») : corrigées.
+- **`اِتَّقِ`** : la kasra du `ق` est celle du présent `يَتَّقِي`, qui reste quand la lettre faible tombe (l'explication parlait d'une rencontre de deux sukūns, fausse).
+- **`ظَنَّ`** : « pas certaine » retiré (le professeur dit seulement `رُجْحَانُ وُقُوعِ الشَّيْءِ`) ; on écrit « le plus souvent, ce n'est pas une certitude ».
+- **Cartes** : `الْغِيبَةُ` n'est pas le nom d'action de `اِغْتَابَ` (c'est `اِغْتِيَابٌ`, donné par le tableau du professeur) ; `اِمْتِحَانٌ` est le nom d'action de `اِمْتَحَنَ` (la note disait l'inverse) ; `اِخْتَتَمَ` : note sur l'usage courant (« clôturer ») ; `اِسْتَمَعَ` : précisé qu'il est de la mesure `اِفْتَعَلَ` ; `هَاتِفِيًّا` : le suffixe est `◌ِيّ` ; `بَنُونَ` « se décline comme le pluriel masculin sain » ; `اِكْتَتَبَ` : « il a copié » retiré (le PDF dit « écrire ») ; translittération de `مُشَرَّفَةٌ`.
+- **Traductions** : `فِي مُنْتَصَفِ` = « au milieu » (et non « vers »), « les cours se terminent » (le pronom `هَا` renvoie à `الدِّرَاسَةُ`), 65:3 « sa subsistance » (et non « ses biens »), `إِلَى ذٰلِكَ` = « y » (« j'y suis obligé »), « le présentateur parle maintenant ».
+- **Réponses acceptées ajoutées** : `الِاخْتِبَارَ` / `الِاخْتِبَارِ` (autre mot pour l'examen), `الْأُسْتَاذُ`, `أَطْلُبُ السَّمَاحَ`, `أَرْجُو الْإِذْنَ`, `إِلَى هٰذَا`, `اللَّهُ تَوَّابٌ رَحِيمٌ` (sans `إِنَّ`). Le destinataire d'un impératif est précisé dans la consigne (« au singulier masculin », « à un homme »).
+- **`practice-1` #6** : le choix `يَغْتَابُ` (négation, grammaticalement possible) est remplacé par `يَغْتَابَ`, et la traduction est une interdiction nette (« ne médisez pas »).
+- **Ajouts d'oral (certains)** : raison de l'accord du `ت` avec la lettre qui précède ; « pour la plupart des verbes à hamza initiale, la hamza reste (`اِئْتَمَرَ`) » ; le participe passif « se forme normalement » pour un verbe transitif.
+- **Écarts assumés** : `وَقَى` (le livre écrit `وَقِي`, forme `وَقِيَ` : les deux sont corrects, l'app prend `وَقَى`, « protéger ») ; `بَصُرَ` (le PDF écrit `بَصَرَ` sans voyelles) ; le genre de `إِزَارٌ` (masculin ; le Lisān dit qu'il s'emploie aussi au féminin : non repris).
