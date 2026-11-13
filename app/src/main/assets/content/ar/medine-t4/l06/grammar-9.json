@@ -1,0 +1,94 @@
+{
+  "id": "medine-t4.l06.grammar-9",
+  "type": "grammar",
+  "title": "L'intensité : {ar|فَعَّالٌ}…",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l06.grammar-9#1",
+      "type": "tip",
+      "title": "{ar|التَّوَّابُ} : celui qui revient beaucoup",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur explique {ar|التَّوَّابُ} : celui qui accepte beaucoup le repentir de ses serviteurs. Ce mot a la forme {ar|فَعَّالٌ} : c'est une forme d'intensité, qui part du participe actif ({ar|تَائِبٌ}) et dit qu'on fait l'action beaucoup."
+        },
+        {
+          "type": "resume",
+          "ar": "التَّوَّابُ أَيِ الَّذِي يَتُوبُ عَلَى عِبَادِهِ كَثِيرًا، وَهُوَ عَلَى وَزْنِ فَعَّالٍ، وَهُوَ مِنْ صِيَغِ مُبَالَغَةِ اسْمِ الْفَاعِلِ.",
+          "fr": "{ar|التَّوَّابُ} : celui qui accepte beaucoup le repentir de ses serviteurs ; il est de la forme {ar|فَعَّالٌ}, une des formes d'intensité du participe actif."
+        }
+      ]
+    },
+    { "id": "medine-t4.l06.grammar-9#2", "type": "present", "item": "w:tawwab" },
+    {
+      "id": "medine-t4.l06.grammar-9#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:tawwab",
+      "distractors": ["w:ghafur", "w:rahim"]
+    },
+    { "id": "medine-t4.l06.grammar-9#4", "type": "present", "item": "w:hadhir" },
+    { "id": "medine-t4.l06.grammar-9#5", "type": "present", "item": "w:mitaa" },
+    {
+      "id": "medine-t4.l06.grammar-9#6",
+      "type": "tip",
+      "title": "Cinq formes d'intensité",
+      "blocks": [
+        { "type": "paragraph", "text": "Le professeur donne cinq formes. Voici un exemple pour chacune :" },
+        {
+          "type": "table",
+          "header": ["Forme", "Exemple du professeur"],
+          "rows": [
+            ["{ar|فَعَّالٌ}", "{ar|تَوَّابٌ}"],
+            ["{ar|فَعِيلٌ}", "{ar|رَحِيمٌ}"],
+            ["{ar|فَعُولٌ}", "{ar|غَفُورٌ}"],
+            ["{ar|فَعِلٌ}", "{ar|حَذِرٌ}"],
+            ["{ar|مِفْعَالٌ}", "{ar|مِعْطَاءٌ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l06.grammar-9#7",
+      "type": "question",
+      "prompt": { "ar": "مَا وَزْنُ غَفُورٍ؟" },
+      "choices": [ { "ar": "فَعُولٌ" }, { "ar": "فَعِيلٌ" }, { "ar": "فَعَّالٌ" } ],
+      "answer": 0,
+      "hint": "Quelle est la forme de {ar|غَفُورٌ} ?",
+      "explain": "{ar|غَفُورٌ} a un {ar|و} avant la dernière lettre : c'est la forme {ar|فَعُولٌ} (« qui pardonne beaucoup »)."
+    },
+    {
+      "id": "medine-t4.l06.grammar-9#8",
+      "type": "question",
+      "prompt": { "ar": "مَا وَزْنُ رَحِيمٍ؟" },
+      "choices": [ { "ar": "فَعِيلٌ" }, { "ar": "فَعُولٌ" }, { "ar": "مِفْعَالٌ" } ],
+      "answer": 0,
+      "hint": "Quelle est la forme de {ar|رَحِيمٌ} ?",
+      "explain": "{ar|رَحِيمٌ} a un {ar|ي} avant la dernière lettre : c'est la forme {ar|فَعِيلٌ} (« très miséricordieux »)."
+    },
+    {
+      "id": "medine-t4.l06.grammar-9#9",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:tawwab", "w:hadhir", "w:mitaa", "w:ghafur"]
+    },
+    {
+      "id": "medine-t4.l06.grammar-9#10",
+      "type": "fill_gap",
+      "sentence": "إِنَّ اللَّهَ {0} رَحِيمٌ.",
+      "fr": "Allah accepte beaucoup le repentir, Il est très miséricordieux.",
+      "gaps": [ { "answers": ["تَوَّابٌ"] } ],
+      "options": ["تَوَّابٌ", "كَاتِبٌ", "مُدَرِّسٌ"],
+      "explain": "Le sens demandé est « celui qui accepte beaucoup le repentir » : {ar|تَوَّابٌ}. {ar|كَاتِبٌ} veut dire « écrivain » et {ar|مُدَرِّسٌ} « professeur »."
+    },
+    {
+      "id": "medine-t4.l06.grammar-9#11",
+      "type": "true_false",
+      "statement": { "fr": "Les formes comme {ar|فَعَّالٌ} et {ar|فَعُولٌ} disent qu'on fait l'action beaucoup." },
+      "answer": true,
+      "explain": "Oui : ce sont des formes d'intensité du participe actif ({ar|صِيَغُ الْمُبَالَغَةِ})."
+    },
+    { "id": "medine-t4.l06.grammar-9#12", "type": "typing", "ask": "fr", "item": "w:tawwab" }
+  ]
+}

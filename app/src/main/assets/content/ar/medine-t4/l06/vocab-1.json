@@ -1,0 +1,75 @@
+{
+  "id": "medine-t4.l06.vocab-1",
+  "type": "vocabulary",
+  "title": "Une proposition",
+  "icon": "speech",
+  "screens": [
+    { "id": "medine-t4.l06.vocab-1#1", "type": "present", "item": "w:iqtaraha" },
+    { "id": "medine-t4.l06.vocab-1#2", "type": "present", "item": "w:iqtirah" },
+    {
+      "id": "medine-t4.l06.vocab-1#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:iqtaraha",
+      "distractors": ["w:intazara", "w:ishtara"]
+    },
+    { "id": "medine-t4.l06.vocab-1#4", "type": "present", "item": "w:taamim" },
+    { "id": "medine-t4.l06.vocab-1#5", "type": "present", "item": "w:sadid" },
+    {
+      "id": "medine-t4.l06.vocab-1#6",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ سَدِيدٍ؟" },
+      "choices": [ { "ar": "صَحِيحٌ" }, { "ar": "كَبِيرٌ" }, { "ar": "قَرِيبٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le synonyme de {ar|سَدِيدٍ} ?",
+      "explain": "Le professeur donne {ar|صَحِيحٌ} comme synonyme de {ar|سَدِيدٌ} (un avis juste, judicieux). {ar|كَبِيرٌ} veut dire « grand » et {ar|قَرِيبٌ} « proche »."
+    },
+    { "id": "medine-t4.l06.vocab-1#7", "type": "present", "item": "w:intaqala" },
+    {
+      "id": "medine-t4.l06.vocab-1#8",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:intaqala",
+      "distractors": ["w:intazara", "w:intashara"]
+    },
+    { "id": "medine-t4.l06.vocab-1#9", "type": "present", "item": "w:tabiq" },
+    {
+      "id": "medine-t4.l06.vocab-1#10",
+      "type": "question",
+      "prompt": { "ar": "مَا جَمْعُ طَابِقٍ؟" },
+      "choices": [ { "ar": "طَوَابِقُ" }, { "ar": "طُرُقٌ" }, { "ar": "طُلَّابٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le pluriel de {ar|طَابِقٍ} ?",
+      "explain": "Le professeur donne {ar|طَوَابِقُ} comme pluriel de {ar|طَابِقٌ} (« un étage »). {ar|طُرُقٌ} est le pluriel de {ar|طَرِيقٌ} (« une route ») et {ar|طُلَّابٌ} celui de {ar|طَالِبٌ} (« un étudiant »)."
+    },
+    { "id": "medine-t4.l06.vocab-1#11", "type": "present", "item": "w:iktazza" },
+    { "id": "medine-t4.l06.vocab-1#12", "type": "present", "item": "w:muktazz" },
+    {
+      "id": "medine-t4.l06.vocab-1#13",
+      "type": "fill_gap",
+      "sentence": "{0} الْفَصْلُ بِالطُّلَّابِ.",
+      "fr": "La classe était bondée d'étudiants.",
+      "gaps": [ { "answers": ["اِكْتَظَّ"] } ],
+      "options": ["اِكْتَظَّ", "اِنْفَتَحَ", "اِنْكَسَرَ"],
+      "explain": "Le sens demandé est « être bondé » : {ar|اِكْتَظَّ}, qui se construit avec {ar|بِ}. {ar|اِنْفَتَحَ} veut dire « s'ouvrir » et {ar|اِنْكَسَرَ} « se casser »."
+    },
+    {
+      "id": "medine-t4.l06.vocab-1#14",
+      "type": "spot",
+      "instruction": "Touche le mot qui veut dire « une circulaire ».",
+      "words": ["قَرَأَ", "الْمُدِيرُ", "التَّعْمِيمَ"],
+      "answers": [2],
+      "fr": "Le directeur a lu la circulaire.",
+      "explain": "{ar|التَّعْمِيمَ} : « la circulaire », le complément d'objet de {ar|قَرَأَ} (accusatif). {ar|الْمُدِيرُ} est « le directeur »."
+    },
+    { "id": "medine-t4.l06.vocab-1#15", "type": "typing", "ask": "fr", "item": "w:iqtirah" },
+    {
+      "id": "medine-t4.l06.vocab-1#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai proposé que nous allions à la bibliothèque.",
+      "answers": ["اِقْتَرَحْتُ أَنْ نَذْهَبَ إِلَى الْمَكْتَبَةِ."],
+      "explain": "{ar|اِقْتَرَحْتُ} (j'ai proposé) + {ar|أَنْ} + le verbe au subjonctif {ar|نَذْهَبَ} (fatha finale)."
+    }
+  ]
+}

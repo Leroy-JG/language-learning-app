@@ -1,0 +1,103 @@
+{
+  "id": "medine-t4.l06.grammar-8",
+  "type": "grammar",
+  "title": "{ar|دَخَلَ} : un lieu ou pas ?",
+  "icon": "pointing",
+  "screens": [
+    { "id": "medine-t4.l06.grammar-8#1", "type": "present", "item": "w:fawj" },
+    {
+      "id": "medine-t4.l06.grammar-8#2",
+      "type": "tip",
+      "title": "{ar|دَخَلْتُ الْغُرْفَةَ} et {ar|دَخَلْتُ فِي الِامْتِحَانِ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand on entre dans un lieu, {ar|دَخَلَ} a un complément direct : {ar|دَخَلْتُ الْغُرْفَةَ}. Mais si ce dans quoi on entre n'est pas un lieu, le professeur dit {ar|دَخَلْتُ فِيهِ} : on ajoute {ar|فِي}."
+        },
+        {
+          "type": "table",
+          "header": ["Ce dans quoi on entre", "On dit", "Sens"],
+          "rows": [
+            ["un lieu", "{ar|دَخَلْتُ الْغُرْفَةَ}", "Je suis entré dans la chambre."],
+            ["autre chose qu'un lieu", "{ar|دَخَلْتُ فِي الْإِسْلَامِ}", "Je suis entré dans l'islam."],
+            [
+              "autre chose qu'un lieu",
+              "{ar|دَخَلْتُ فِي الِامْتِحَانِ}",
+              "Je suis entré dans l'examen (je l'ai passé)."
+            ]
+          ]
+        },
+        {
+          "type": "example",
+          "ar": "وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا",
+          "fr": "Tu verras les gens entrer en masse dans la religion d'Allah. (Coran 110:2)"
+        },
+        {
+          "type": "example",
+          "ar": "فَادْخُلِي فِي عِبَادِي وَادْخُلِي جَنَّتِي",
+          "fr": "Entre parmi Mes serviteurs et entre dans Mon Paradis. (Coran 89:29-30)"
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le deuxième verset réunit les deux emplois : {ar|فِي عِبَادِي} (ce n'est pas un lieu) et {ar|جَنَّتِي} (un lieu : complément direct)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l06.grammar-8#3",
+      "type": "fill_gap",
+      "sentence": "دَخَلْتُ {0} الِامْتِحَانِ.",
+      "fr": "Je suis entré dans l'examen (je l'ai passé).",
+      "gaps": [ { "answers": ["فِي"] } ],
+      "options": ["فِي", "مِنْ", "عَنْ"],
+      "explain": "Un examen n'est pas un lieu : on dit {ar|دَخَلْتُ فِي الِامْتِحَانِ}. {ar|مِنْ} veut dire « de » et {ar|عَنْ} « au sujet de »."
+    },
+    {
+      "id": "medine-t4.l06.grammar-8#4",
+      "type": "sort",
+      "categories": [ { "fr": "un lieu : complément direct" }, { "fr": "pas un lieu : avec {ar|فِي}" } ],
+      "cards": [
+        { "ar": "دَخَلْتُ الْغُرْفَةَ.", "category": 0 },
+        { "ar": "دَخَلْتُ الْفَصْلَ.", "category": 0 },
+        { "ar": "دَخَلْتُ الْمَسْجِدَ.", "category": 0 },
+        { "ar": "دَخَلْتُ فِي الِامْتِحَانِ.", "category": 1 },
+        { "ar": "دَخَلْتُ فِي الْإِسْلَامِ.", "category": 1 },
+        { "ar": "دَخَلُوا فِي دِينِ اللَّهِ.", "category": 1 }
+      ],
+      "instruction": "Un lieu ou pas ?",
+      "explain": "Une chambre, une classe, une mosquée sont des lieux : {ar|دَخَلَ} a un complément direct. Un examen, l'islam, la religion ne sont pas des lieux : on ajoute {ar|فِي}."
+    },
+    {
+      "id": "medine-t4.l06.grammar-8#5",
+      "type": "spot",
+      "instruction": "Touche le complément direct de {ar|دَخَلَ}.",
+      "words": ["دَخَلَ", "الْمُدِيرُ", "الْغُرْفَةَ"],
+      "answers": [2],
+      "fr": "Le directeur est entré dans la chambre.",
+      "explain": "{ar|الْغُرْفَةَ} : « la chambre », un lieu, donc complément direct (accusatif)."
+    },
+    {
+      "id": "medine-t4.l06.grammar-8#6",
+      "type": "true_false",
+      "statement": { "fr": "On dit {ar|دَخَلْتُ فِي الْإِسْلَامِ} parce que l'islam n'est pas un lieu." },
+      "answer": true,
+      "explain": "Oui : quand ce dans quoi on entre n'est pas un lieu, le professeur ajoute {ar|فِي} : {ar|دَخَلْتُ فِيهِ}."
+    },
+    {
+      "id": "medine-t4.l06.grammar-8#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je suis entré dans l'examen.",
+      "answers": ["دَخَلْتُ فِي الِامْتِحَانِ."],
+      "explain": "L'examen n'est pas un lieu : {ar|دَخَلْتُ} + {ar|فِي} + {ar|الِامْتِحَانِ} (génitif)."
+    },
+    {
+      "id": "medine-t4.l06.grammar-8#8",
+      "type": "order",
+      "fr": "Tu verras les gens entrer en masse dans la religion d'Allah.",
+      "answers": [["وَرَأَيْتَ", "النَّاسَ", "يَدْخُلُونَ", "فِي", "دِينِ", "اللَّهِ", "أَفْوَاجًا"]],
+      "explain": "Le verset 110:2 : {ar|رَأَيْتَ} + {ar|النَّاسَ} + {ar|يَدْخُلُونَ} + {ar|فِي دِينِ اللَّهِ} + {ar|أَفْوَاجًا}."
+    }
+  ]
+}

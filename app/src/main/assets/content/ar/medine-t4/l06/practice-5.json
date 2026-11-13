@@ -1,0 +1,127 @@
+{
+  "id": "medine-t4.l06.practice-5",
+  "type": "grammar",
+  "title": "Le {ar|ت} change en {ar|د} ou {ar|ط}",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l06.practice-5#1",
+      "type": "tip",
+      "title": "Les deux règles du livre",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "إِذَا كَانَتْ فَاءُ اِفْتَعَلَ دَالًا أَوْ ذَالًا أَوْ زَايًا أُبْدِلَتْ تَاؤُهُ دَالًا.",
+          "fr": "Si la 1ʳᵉ lettre de {ar|اِفْتَعَلَ} est un {ar|د}, un {ar|ذ} ou un {ar|ز}, son {ar|ت} est remplacé par un {ar|د}."
+        },
+        {
+          "type": "rappel",
+          "ar": "إِذَا كَانَتْ فَاءُ اِفْتَعَلَ صَادًا أَوْ ضَادًا أَوْ طَاءً أَوْ ظَاءً أُبْدِلَتْ تَاؤُهُ طَاءً.",
+          "fr": "Si la 1ʳᵉ lettre de {ar|اِفْتَعَلَ} est un {ar|ص}, un {ar|ض}, un {ar|ط} ou un {ar|ظ}, son {ar|ت} est remplacé par un {ar|ط}."
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "Le livre donne"],
+          "rows": [["{ar|زَحَمَ}", "{ar|اِزْدَحَمَ}"], ["{ar|صَبَرَ}", "{ar|اِصْطَبَرَ}"]]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l06.practice-5#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "زَانَ",
+      "answers": ["اِزْدَانَ"],
+      "fr": "il a orné",
+      "instruction": "Écris ce verbe à la mesure {ar|اِفْتَعَلَ}.",
+      "instructionAr": "اُكْتُبْ هٰذَا الْفِعْلَ عَلَى وَزْنِ اِفْتَعَلَ.",
+      "explain": "La racine commence par {ar|ز} : le {ar|ت} de la mesure devient {ar|د}. {ar|اِزْدَانَ}."
+    },
+    {
+      "id": "medine-t4.l06.practice-5#3",
+      "type": "typing",
+      "ask": "question",
+      "question": "ذَكَرَ",
+      "answers": ["اِدَّكَرَ", "اِذْدَكَرَ", "اِذَّكَرَ"],
+      "fr": "il a mentionné",
+      "instruction": "Écris ce verbe à la mesure {ar|اِفْتَعَلَ}.",
+      "instructionAr": "اُكْتُبْ هٰذَا الْفِعْلَ عَلَى وَزْنِ اِفْتَعَلَ.",
+      "explain": "La racine commence par {ar|ذ} : le {ar|ت} devient {ar|د} ({ar|اِذْدَكَرَ}), et l'usage fond souvent les deux lettres : {ar|اِدَّكَرَ} (ou {ar|اِذَّكَرَ})."
+    },
+    {
+      "id": "medine-t4.l06.practice-5#4",
+      "type": "question",
+      "prompt": { "ar": "مَا اِفْتَعَلَ مِنْ دَعَا؟" },
+      "choices": [ { "ar": "اِدَّعَى" }, { "ar": "اِتَّعَى" }, { "ar": "اِطَّعَى" } ],
+      "answer": 0,
+      "hint": "Quel est le verbe de la mesure {ar|اِفْتَعَلَ} qui vient de {ar|دَعَا} ?",
+      "explain": "La racine commence par {ar|د} : le {ar|ت} devient {ar|د}, et les deux {ar|د} se fondent : {ar|اِدَّعَى}."
+    },
+    {
+      "id": "medine-t4.l06.practice-5#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "دَعَا",
+      "answers": ["اِدَّعَى"],
+      "fr": "il a appelé",
+      "instruction": "Écris ce verbe à la mesure {ar|اِفْتَعَلَ}.",
+      "instructionAr": "اُكْتُبْ هٰذَا الْفِعْلَ عَلَى وَزْنِ اِفْتَعَلَ.",
+      "explain": "La racine commence par {ar|د} : le {ar|ت} devient {ar|د} et les deux lettres se fondent : {ar|اِدَّعَى}."
+    },
+    {
+      "id": "medine-t4.l06.practice-5#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "صَفَا",
+      "answers": ["اِصْطَفَى"],
+      "fr": "il a été pur",
+      "instruction": "Écris ce verbe à la mesure {ar|اِفْتَعَلَ}.",
+      "instructionAr": "اُكْتُبْ هٰذَا الْفِعْلَ عَلَى وَزْنِ اِفْتَعَلَ.",
+      "explain": "La racine commence par {ar|ص} : le {ar|ت} devient {ar|ط}. {ar|اِصْطَفَى} (la lettre finale {ar|ا} s'écrit {ar|ى})."
+    },
+    {
+      "id": "medine-t4.l06.practice-5#7",
+      "type": "question",
+      "prompt": { "ar": "مَا اِفْتَعَلَ مِنْ طَلَعَ؟" },
+      "choices": [ { "ar": "اِطَّلَعَ" }, { "ar": "اِتَّلَعَ" }, { "ar": "اِدَّلَعَ" } ],
+      "answer": 0,
+      "hint": "Quel est le verbe de la mesure {ar|اِفْتَعَلَ} qui vient de {ar|طَلَعَ} ?",
+      "explain": "La racine commence par {ar|ط} : le {ar|ت} devient {ar|ط}, et les deux {ar|ط} se fondent : {ar|اِطَّلَعَ}."
+    },
+    {
+      "id": "medine-t4.l06.practice-5#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "طَلَعَ",
+      "answers": ["اِطَّلَعَ"],
+      "fr": "il est apparu",
+      "instruction": "Écris ce verbe à la mesure {ar|اِفْتَعَلَ}.",
+      "instructionAr": "اُكْتُبْ هٰذَا الْفِعْلَ عَلَى وَزْنِ اِفْتَعَلَ.",
+      "explain": "La racine commence par {ar|ط} : le {ar|ت} devient {ar|ط} et les deux lettres se fondent : {ar|اِطَّلَعَ}."
+    },
+    {
+      "id": "medine-t4.l06.practice-5#9",
+      "type": "sort",
+      "categories": [ { "ar": "د" }, { "ar": "ط" } ],
+      "cards": [
+        { "ar": "اِزْدَانَ", "category": 0 },
+        { "ar": "اِدَّكَرَ", "category": 0 },
+        { "ar": "اِدَّعَى", "category": 0 },
+        { "ar": "اِصْطَفَى", "category": 1 },
+        { "ar": "اِطَّلَعَ", "category": 1 },
+        { "ar": "اِضْطَرَبَ", "category": 1 }
+      ],
+      "instruction": "Quelle lettre à la place du {ar|ت} ?",
+      "explain": "Racine en {ar|ز}, {ar|ذ} ou {ar|د} : le {ar|ت} devient {ar|د}. Racine en {ar|ص}, {ar|ض}, {ar|ط} ou {ar|ظ} : il devient {ar|ط}."
+    },
+    {
+      "id": "medine-t4.l06.practice-5#10",
+      "type": "fill_gap",
+      "sentence": "{0} الطَّالِبُ عَلَى الدَّرْسِ.",
+      "fr": "L'étudiant a pris connaissance de la leçon.",
+      "gaps": [ { "answers": ["اِطَّلَعَ"] } ],
+      "options": ["اِطَّلَعَ", "اِزْدَحَمَ", "اِصْطَبَرَ"],
+      "explain": "Le sens demandé est « prendre connaissance de » : {ar|اِطَّلَعَ}, qui se construit avec {ar|عَلَى}. {ar|اِزْدَحَمَ} veut dire « être plein de monde » et {ar|اِصْطَبَرَ} « patienter »."
+    }
+  ]
+}

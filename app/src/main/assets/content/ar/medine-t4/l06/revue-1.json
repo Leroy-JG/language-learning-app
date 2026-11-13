@@ -1,0 +1,96 @@
+{
+  "id": "medine-t4.l06.revue-1",
+  "type": "review",
+  "title": "Les cinq mesures",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l06.revue-1#1",
+      "type": "tip",
+      "title": "Où en est-on ? Quatre mesures sur cinq",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "الْفِعْلُ الثُّلَاثِيُّ الْمَزِيدُ فِيهِ حَرْفَانِ لَهُ خَمْسَةُ أَوْزَانٍ.",
+          "fr": "Le verbe de trois lettres augmenté de deux lettres a cinq mesures."
+        },
+        {
+          "type": "table",
+          "header": ["Mesure", "Un verbe que tu connais", "Étudiée"],
+          "rows": [
+            ["{ar|تَفَعَّلَ}", "{ar|تَكَلَّمَ}", "chapitre 3"],
+            ["{ar|تَفَاعَلَ}", "{ar|تَعَاوَنَ}", "chapitre 4"],
+            ["{ar|اِنْفَعَلَ}", "{ar|اِنْصَرَفَ}", "chapitre 5"],
+            ["{ar|اِفْتَعَلَ}", "{ar|اِنْتَظَرَ}", "ce chapitre"],
+            ["{ar|اِفْعَلَّ}", "{ar|اِحْمَرَّ}", "pas encore en détail"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans ce chapitre : la mesure {ar|اِفْتَعَلَ}, avec une hamza devant et un {ar|ت} après la 1ʳᵉ lettre de la racine."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l06.revue-1#2",
+      "type": "question",
+      "prompt": { "ar": "مَا وَزْنُ تَعَاوَنَ؟" },
+      "choices": [ { "ar": "تَفَاعَلَ" }, { "ar": "اِنْفَعَلَ" }, { "ar": "تَفَعَّلَ" } ],
+      "answer": 0,
+      "hint": "Quelle est la mesure de {ar|تَعَاوَنَ} ?",
+      "explain": "{ar|تَعَاوَنَ} : un {ar|تَ} devant, et un alif après la 1ʳᵉ lettre de la racine. C'est la mesure {ar|تَفَاعَلَ}."
+    },
+    {
+      "id": "medine-t4.l06.revue-1#3",
+      "type": "question",
+      "prompt": { "ar": "مَا وَزْنُ اِنْصَرَفَ؟" },
+      "choices": [ { "ar": "اِنْفَعَلَ" }, { "ar": "تَفَاعَلَ" }, { "ar": "تَفَعَّلَ" } ],
+      "answer": 0,
+      "hint": "Quelle est la mesure de {ar|اِنْصَرَفَ} ?",
+      "explain": "{ar|اِنْصَرَفَ} : la hamza et le {ar|ن} devant les trois lettres de la racine. C'est la mesure {ar|اِنْفَعَلَ}."
+    },
+    {
+      "id": "medine-t4.l06.revue-1#4",
+      "type": "sort",
+      "categories": [ { "ar": "تَفَعَّلَ" }, { "ar": "تَفَاعَلَ" }, { "ar": "اِنْفَعَلَ" } ],
+      "cards": [
+        { "ar": "تَكَلَّمَ", "category": 0 },
+        { "ar": "تَعَلَّمَ", "category": 0 },
+        { "ar": "تَعَاوَنَ", "category": 1 },
+        { "ar": "تَصَافَحَ", "category": 1 },
+        { "ar": "اِنْفَتَحَ", "category": 2 },
+        { "ar": "اِنْكَسَرَ", "category": 2 }
+      ],
+      "instruction": "Quelle mesure ?",
+      "instructionAr": "مَا الْوَزْنُ؟",
+      "explain": "{ar|تَكَلَّمَ} et {ar|تَعَلَّمَ} ont un {ar|تَ} devant et la lettre du milieu doublée. {ar|تَعَاوَنَ} et {ar|تَصَافَحَ} ont un alif après la 1ʳᵉ lettre. {ar|اِنْفَتَحَ} et {ar|اِنْكَسَرَ} commencent par la hamza et le {ar|ن}."
+    },
+    {
+      "id": "medine-t4.l06.revue-1#5",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:intazara", "w:taawana", "w:inkasara", "w:taallama"]
+    },
+    {
+      "id": "medine-t4.l06.revue-1#6",
+      "type": "spot",
+      "instruction": "Touche le verbe de la mesure {ar|تَفَاعَلَ}.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ تَفَاعَلَ.",
+      "words": ["تَعَاوَنَ", "الطُّلَّابُ", "فِي", "الْفَصْلِ"],
+      "answers": [0],
+      "fr": "Les étudiants se sont entraidés dans la classe.",
+      "explain": "{ar|تَعَاوَنَ} : un {ar|تَ} devant et un alif après la 1ʳᵉ lettre de la racine. Les autres mots ne sont pas des verbes."
+    },
+    {
+      "id": "medine-t4.l06.revue-1#7",
+      "type": "fill_gap",
+      "sentence": "{0} الْبَابُ بَعْدَ الدَّرْسِ.",
+      "fr": "La porte s'est ouverte après le cours.",
+      "gaps": [ { "answers": ["اِنْفَتَحَ"] } ],
+      "options": ["اِنْفَتَحَ", "تَكَلَّمَ", "تَعَاوَنَ"],
+      "explain": "Une porte « s'ouvre » : le verbe de résultat {ar|اِنْفَتَحَ} (mesure {ar|اِنْفَعَلَ}). {ar|تَكَلَّمَ} veut dire « parler » et {ar|تَعَاوَنَ} « s'entraider »."
+    },
+    { "id": "medine-t4.l06.revue-1#8", "type": "typing", "ask": "fr", "item": "w:intazara" }
+  ]
+}

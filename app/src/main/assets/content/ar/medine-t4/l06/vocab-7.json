@@ -1,0 +1,44 @@
+{
+  "id": "medine-t4.l06.vocab-7",
+  "type": "vocabulary",
+  "title": "Une surprise",
+  "icon": "eye",
+  "screens": [
+    { "id": "medine-t4.l06.vocab-7#1", "type": "present", "item": "w:thuban" },
+    { "id": "medine-t4.l06.vocab-7#2", "type": "present", "item": "w:alqa" },
+    {
+      "id": "medine-t4.l06.vocab-7#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:alqa",
+      "distractors": ["w:qalaba", "w:ibtasama"]
+    },
+    { "id": "medine-t4.l06.vocab-7#4", "type": "present", "item": "w:naza" },
+    { "id": "medine-t4.l06.vocab-7#5", "type": "present", "item": "w:mubin" },
+    { "id": "medine-t4.l06.vocab-7#6", "type": "present", "item": "w:nazir" },
+    {
+      "id": "medine-t4.l06.vocab-7#7",
+      "type": "spot",
+      "instruction": "Touche le mot qui veut dire « un serpent ».",
+      "words": ["رَأَيْتُ", "ثُعْبَانًا", "كَبِيرًا"],
+      "answers": [1],
+      "fr": "J'ai vu un grand serpent.",
+      "explain": "{ar|ثُعْبَانًا} : « un serpent » (un gros serpent), complément d'objet de {ar|رَأَيْتُ}. {ar|كَبِيرًا} veut dire « grand »."
+    },
+    {
+      "id": "medine-t4.l06.vocab-7#8",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:alqa", "w:naza", "w:mubin", "w:nazir"]
+    },
+    { "id": "medine-t4.l06.vocab-7#9", "type": "typing", "ask": "fr", "item": "w:thuban" },
+    {
+      "id": "medine-t4.l06.vocab-7#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Il a jeté son bâton.",
+      "answers": ["أَلْقَى عَصَاهُ."],
+      "explain": "{ar|أَلْقَى} (il a jeté) + {ar|عَصَاهُ} (son bâton) : {ar|عَصًا} + {ar|هُ}."
+    }
+  ]
+}

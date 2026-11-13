@@ -1,0 +1,104 @@
+{
+  "id": "medine-t4.l06.practice-11",
+  "type": "grammar",
+  "title": "Les formes d'intensité",
+  "icon": "star",
+  "screens": [
+    { "id": "medine-t4.l06.practice-11#1", "type": "present", "item": "w:ghafara" },
+    { "id": "medine-t4.l06.practice-11#2", "type": "present", "item": "w:basura" },
+    {
+      "id": "medine-t4.l06.practice-11#3",
+      "type": "typing",
+      "ask": "question",
+      "question": "رَزَقَ",
+      "answers": ["رَزَّاقٌ"],
+      "fr": "il a accordé",
+      "instruction": "Écris la forme {ar|فَعَّالٌ} de ce verbe.",
+      "explain": "La forme d'intensité {ar|فَعَّالٌ} : la lettre du milieu est doublée, et un alif la suit : {ar|رَزَّاقٌ} (« celui qui accorde beaucoup »)."
+    },
+    {
+      "id": "medine-t4.l06.practice-11#4",
+      "type": "question",
+      "prompt": { "ar": "مَا صِيغَةُ فَعَّالٍ مِنْ وَهَبَ؟" },
+      "choices": [ { "ar": "وَهَّابٌ" }, { "ar": "وَاهِبٌ" }, { "ar": "مَوْهُوبٌ" } ],
+      "answer": 0,
+      "hint": "Quelle est la forme {ar|فَعَّالٌ} de {ar|وَهَبَ} ?",
+      "explain": "{ar|وَهَّابٌ} : « celui qui donne beaucoup ». {ar|وَاهِبٌ} est le participe actif simple et {ar|مَوْهُوبٌ} le participe passif."
+    },
+    {
+      "id": "medine-t4.l06.practice-11#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "سَمِعَ",
+      "answers": ["سَمِيعٌ"],
+      "fr": "il a entendu",
+      "instruction": "Écris la forme {ar|فَعِيلٌ} de ce verbe.",
+      "explain": "La forme {ar|فَعِيلٌ} : une kasra sur la lettre du milieu et un {ar|ي} avant la dernière lettre : {ar|سَمِيعٌ} (« qui entend tout »)."
+    },
+    {
+      "id": "medine-t4.l06.practice-11#6",
+      "type": "question",
+      "prompt": { "ar": "مَا صِيغَةُ فَعِيلٍ مِنْ بَصُرَ؟" },
+      "choices": [ { "ar": "بَصِيرٌ" }, { "ar": "بَاصِرٌ" }, { "ar": "مَبْصُورٌ" } ],
+      "answer": 0,
+      "hint": "Quelle est la forme {ar|فَعِيلٌ} de {ar|بَصُرَ} ?",
+      "explain": "{ar|بَصِيرٌ} : « qui voit tout »."
+    },
+    {
+      "id": "medine-t4.l06.practice-11#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "شَكَرَ",
+      "answers": ["شَكُورٌ"],
+      "fr": "il a remercié",
+      "instruction": "Écris la forme {ar|فَعُولٌ} de ce verbe.",
+      "explain": "La forme {ar|فَعُولٌ} : un {ar|و} avant la dernière lettre : {ar|شَكُورٌ} (« très reconnaissant »)."
+    },
+    {
+      "id": "medine-t4.l06.practice-11#8",
+      "type": "question",
+      "prompt": { "ar": "مَا صِيغَةُ فَعُولٍ مِنْ صَبَرَ؟" },
+      "choices": [ { "ar": "صَبُورٌ" }, { "ar": "صَابِرٌ" }, { "ar": "مَصْبُورٌ" } ],
+      "answer": 0,
+      "hint": "Quelle est la forme {ar|فَعُولٌ} de {ar|صَبَرَ} ?",
+      "explain": "{ar|صَبُورٌ} : « très patient »."
+    },
+    {
+      "id": "medine-t4.l06.practice-11#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "قَدَرَ",
+      "answers": ["قَدِيرٌ"],
+      "fr": "il a pu",
+      "instruction": "Écris la forme {ar|فَعِيلٌ} de ce verbe.",
+      "explain": "{ar|قَدِيرٌ} : « très puissant ». La forme {ar|فَعِيلٌ} a un {ar|ي} avant la dernière lettre."
+    },
+    {
+      "id": "medine-t4.l06.practice-11#10",
+      "type": "sort",
+      "categories": [ { "ar": "فَعَّالٌ" }, { "ar": "فَعِيلٌ" }, { "ar": "فَعُولٌ" } ],
+      "cards": [
+        { "ar": "رَزَّاقٌ", "category": 0 },
+        { "ar": "وَهَّابٌ", "category": 0 },
+        { "ar": "قَدِيرٌ", "category": 1 },
+        { "ar": "عَلِيمٌ", "category": 1 },
+        { "ar": "شَكُورٌ", "category": 2 },
+        { "ar": "صَبُورٌ", "category": 2 }
+      ],
+      "instruction": "Quelle forme ?",
+      "explain": "{ar|فَعَّالٌ} : la lettre du milieu doublée et un alif. {ar|فَعِيلٌ} : un {ar|ي} avant la dernière lettre. {ar|فَعُولٌ} : un {ar|و} avant la dernière lettre."
+    },
+    {
+      "id": "medine-t4.l06.practice-11#11",
+      "type": "question",
+      "prompt": { "fr": "Quelle différence y a-t-il entre {ar|عَالِمٌ} et {ar|عَلَّامٌ} ?" },
+      "choices": [
+        { "fr": "{ar|عَلَّامٌ} dit qu'on sait beaucoup" },
+        { "fr": "{ar|عَالِمٌ} dit qu'on sait beaucoup" },
+        { "fr": "Il n'y a aucune différence" }
+      ],
+      "answer": 0,
+      "explain": "{ar|عَلَّامٌ} est une forme d'intensité de {ar|عَالِمٌ} : celui qui sait énormément."
+    }
+  ]
+}

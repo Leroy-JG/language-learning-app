@@ -1,0 +1,147 @@
+{
+  "id": "medine-t4.l06.grammar-4",
+  "type": "grammar",
+  "title": "Le {ar|ت} change : {ar|د} ou {ar|ط}",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l06.grammar-4#1",
+      "type": "tip",
+      "title": "Après {ar|د}, {ar|ذ} ou {ar|ز} : le {ar|ت} devient {ar|د}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans la mesure {ar|اِفْتَعَلَ}, le {ar|ت} ajouté vient juste après la 1ʳᵉ lettre de la racine. Quand cette lettre est un {ar|د}, un {ar|ذ} ou un {ar|ز}, le {ar|ت} devient {ar|د} : c'est plus facile à prononcer."
+        },
+        {
+          "type": "resume",
+          "ar": "إِذَا كَانَتْ فَاءُ اِفْتَعَلَ دَالًا أَوْ ذَالًا أَوْ زَايًا أُبْدِلَتْ تَاؤُهُ دَالًا.",
+          "fr": "Si la 1ʳᵉ lettre de {ar|اِفْتَعَلَ} est un {ar|د}, un {ar|ذ} ou un {ar|ز}, son {ar|ت} est remplacé par un {ar|د}."
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "Mesure {ar|اِفْتَعَلَ}", "Ce qui s'est passé"],
+          "rows": [
+            ["{ar|زَحَمَ}", "{ar|اِزْدَحَمَ}", "{ar|ز} + {ar|د}"],
+            ["{ar|زَانَ}", "{ar|اِزْدَانَ}", "{ar|ز} + {ar|د}"],
+            ["{ar|ذَكَرَ}", "{ar|اِدَّكَرَ}", "{ar|ذ} + {ar|د} : les deux lettres se fondent"],
+            ["{ar|دَعَا}", "{ar|اِدَّعَى}", "{ar|د} + {ar|د} : les deux lettres se fondent"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Pour {ar|ذَكَرَ}, on trouve aussi la forme sans fusion, {ar|اِذْدَكَرَ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l06.grammar-4#2",
+      "type": "tip",
+      "title": "Après {ar|ص}, {ar|ض}, {ar|ط} ou {ar|ظ} : le {ar|ت} devient {ar|ط}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand la 1ʳᵉ lettre de la racine est un {ar|ص}, un {ar|ض}, un {ar|ط} ou un {ar|ظ}, le {ar|ت} devient {ar|ط}."
+        },
+        {
+          "type": "resume",
+          "ar": "إِذَا كَانَتْ فَاءُ اِفْتَعَلَ صَادًا أَوْ ضَادًا أَوْ طَاءً أَوْ ظَاءً أُبْدِلَتْ تَاؤُهُ طَاءً.",
+          "fr": "Si la 1ʳᵉ lettre de {ar|اِفْتَعَلَ} est un {ar|ص}, un {ar|ض}, un {ar|ط} ou un {ar|ظ}, son {ar|ت} est remplacé par un {ar|ط}."
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "Mesure {ar|اِفْتَعَلَ}", "Ce qui s'est passé"],
+          "rows": [
+            ["{ar|صَبَرَ}", "{ar|اِصْطَبَرَ}", "{ar|ص} + {ar|ط}"],
+            ["{ar|صَفَا}", "{ar|اِصْطَفَى}", "{ar|ص} + {ar|ط}"],
+            ["{ar|ضَرَبَ}", "{ar|اِضْطَرَبَ}", "{ar|ض} + {ar|ط}"],
+            ["{ar|طَلَعَ}", "{ar|اِطَّلَعَ}", "{ar|ط} + {ar|ط} : les deux lettres se fondent"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l06.grammar-4#3",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|اِزْدَحَمَ}, d'où vient la lettre {ar|د} ?" },
+      "choices": [
+        { "fr": "Du {ar|ت} de la mesure, devenu {ar|د} après le {ar|ز}" },
+        { "fr": "C'est une lettre de la racine" },
+        { "fr": "Du {ar|ح}" }
+      ],
+      "answer": 0,
+      "explain": "La racine de {ar|اِزْدَحَمَ} est {ar|زَحَمَ} : {ar|ز} {ar|ح} {ar|م}. Le {ar|د} est le {ar|ت} de la mesure, changé après le {ar|ز}."
+    },
+    {
+      "id": "medine-t4.l06.grammar-4#4",
+      "type": "sort",
+      "categories": [ { "ar": "د" }, { "ar": "ط" } ],
+      "cards": [
+        { "ar": "اِزْدَانَ", "category": 0 },
+        { "ar": "اِدَّكَرَ", "category": 0 },
+        { "ar": "اِصْطَبَرَ", "category": 1 },
+        { "ar": "اِطَّلَعَ", "category": 1 },
+        { "ar": "اِضْطَرَبَ", "category": 1 },
+        { "ar": "اِزْدَحَمَ", "category": 0 }
+      ],
+      "instruction": "Quelle lettre à la place du {ar|ت} ?",
+      "explain": "Après {ar|ز}, {ar|ذ} ou {ar|د} : {ar|د} ({ar|اِزْدَانَ}, {ar|اِدَّكَرَ}, {ar|اِزْدَحَمَ}). Après {ar|ص}, {ar|ض}, {ar|ط} ou {ar|ظ} : {ar|ط} ({ar|اِصْطَبَرَ}, {ar|اِطَّلَعَ}, {ar|اِضْطَرَبَ})."
+    },
+    {
+      "id": "medine-t4.l06.grammar-4#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "ضَرَبَ",
+      "answers": ["اِضْطَرَبَ"],
+      "fr": "il a frappé",
+      "instruction": "Écris ce verbe à la mesure {ar|اِفْتَعَلَ}.",
+      "instructionAr": "اُكْتُبْ هٰذَا الْفِعْلَ عَلَى وَزْنِ اِفْتَعَلَ.",
+      "explain": "La 1ʳᵉ lettre de la racine est {ar|ض} : le {ar|ت} de la mesure devient {ar|ط}. On obtient {ar|اِضْطَرَبَ}."
+    },
+    {
+      "id": "medine-t4.l06.grammar-4#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "زَحَمَ",
+      "answers": ["اِزْدَحَمَ"],
+      "fr": "il a poussé",
+      "instruction": "Écris ce verbe à la mesure {ar|اِفْتَعَلَ}.",
+      "instructionAr": "اُكْتُبْ هٰذَا الْفِعْلَ عَلَى وَزْنِ اِفْتَعَلَ.",
+      "explain": "La 1ʳᵉ lettre de la racine est {ar|ز} : le {ar|ت} de la mesure devient {ar|د}. On obtient {ar|اِزْدَحَمَ}."
+    },
+    {
+      "id": "medine-t4.l06.grammar-4#7",
+      "type": "question",
+      "prompt": { "fr": "Quelle lettre remplace le {ar|ت} de la mesure dans {ar|اِصْطَفَى} ?" },
+      "choices": [ { "fr": "{ar|ط}" }, { "fr": "{ar|د}" }, { "fr": "{ar|ص}" } ],
+      "answer": 0,
+      "explain": "La racine {ar|صَفَا} commence par {ar|ص} : le {ar|ت} de la mesure devient {ar|ط}."
+    },
+    {
+      "id": "medine-t4.l06.grammar-4#8",
+      "type": "spot",
+      "instruction": "Touche le verbe dont le {ar|ت} est devenu {ar|د}.",
+      "words": ["اِزْدَحَمَ", "الشَّارِعُ", "بِالسَّيَّارَاتِ"],
+      "answers": [0],
+      "fr": "La rue était encombrée de voitures.",
+      "explain": "{ar|اِزْدَحَمَ} vient de {ar|زَحَمَ} : le {ar|ت} est devenu {ar|د} après le {ar|ز}."
+    },
+    {
+      "id": "medine-t4.l06.grammar-4#9",
+      "type": "fill_gap",
+      "sentence": "{0} الْبَحْرُ.",
+      "fr": "La mer s'est agitée.",
+      "gaps": [ { "answers": ["اِضْطَرَبَ"] } ],
+      "options": ["اِضْطَرَبَ", "اِزْدَحَمَ", "اِبْتَسَمَ"],
+      "explain": "Le sens demandé est « s'agiter » : {ar|اِضْطَرَبَ}. {ar|اِزْدَحَمَ} veut dire « être plein de monde » et {ar|اِبْتَسَمَ} « sourire »."
+    },
+    {
+      "id": "medine-t4.l06.grammar-4#10",
+      "type": "true_false",
+      "statement": { "fr": "Le {ar|ت} de la mesure {ar|اِفْتَعَلَ} devient toujours {ar|ط}." },
+      "answer": false,
+      "explain": "Non : il devient {ar|ط} seulement après {ar|ص}, {ar|ض}, {ar|ط} ou {ar|ظ}. Après {ar|ز}, {ar|ذ} ou {ar|د}, il devient {ar|د}, et dans les autres cas ({ar|اِنْتَظَرَ}, {ar|اِجْتَمَعَ}) il reste {ar|ت}."
+    }
+  ]
+}

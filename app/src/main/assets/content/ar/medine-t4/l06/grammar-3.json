@@ -1,0 +1,110 @@
+{
+  "id": "medine-t4.l06.grammar-3",
+  "type": "grammar",
+  "title": "{ar|اِفْتَعَلَ} ou {ar|اِنْفَعَلَ} ?",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t4.l06.grammar-3#1",
+      "type": "tip",
+      "title": "Deux mesures qui commencent par {ar|اِنْ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Certains verbes de la mesure {ar|اِفْتَعَلَ} commencent eux aussi par {ar|اِنْ} : quand la 1ʳᵉ lettre de la racine est un {ar|ن}, le {ar|ت} ajouté vient juste après. Pour savoir quelle mesure on a devant soi, on enlève les lettres ajoutées et on cherche le verbe de trois lettres qui reste."
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "On enlève", "Il reste", "Mesure"],
+          "rows": [
+            ["{ar|اِنْفَتَحَ}", "la hamza et le {ar|ن}", "{ar|فَتَحَ}", "{ar|اِنْفَعَلَ}"],
+            ["{ar|اِنْقَطَعَ}", "la hamza et le {ar|ن}", "{ar|قَطَعَ}", "{ar|اِنْفَعَلَ}"],
+            ["{ar|اِنْتَقَلَ}", "la hamza et le {ar|ت}", "{ar|نَقَلَ}", "{ar|اِفْتَعَلَ}"],
+            ["{ar|اِنْتَصَرَ}", "la hamza et le {ar|ت}", "{ar|نَصَرَ}", "{ar|اِفْتَعَلَ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans {ar|اِنْتَقَلَ}, le {ar|ن} fait partie de la racine ({ar|نَقَلَ} : « transporter »). Si on enlevait le {ar|ن}, il resterait {ar|تَقَلَ}, qui ne donne aucun verbe connu."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l06.grammar-3#2",
+      "type": "question",
+      "prompt": { "ar": "مَا أَصْلُ اِنْتَقَلَ؟" },
+      "choices": [ { "ar": "نَقَلَ" }, { "ar": "قَلَبَ" }, { "ar": "كَتَبَ" } ],
+      "answer": 0,
+      "hint": "Quelle est la racine de {ar|اِنْتَقَلَ} ?",
+      "explain": "On enlève la hamza et le {ar|ت} : il reste {ar|نَقَلَ} (« transporter »)."
+    },
+    {
+      "id": "medine-t4.l06.grammar-3#3",
+      "type": "sort",
+      "categories": [ { "ar": "اِفْتَعَلَ" }, { "ar": "اِنْفَعَلَ" } ],
+      "cards": [
+        { "ar": "اِنْتَقَلَ", "category": 0 },
+        { "ar": "اِنْتَصَرَ", "category": 0 },
+        { "ar": "اِنْتَشَرَ", "category": 0 },
+        { "ar": "اِنْفَتَحَ", "category": 1 },
+        { "ar": "اِنْقَطَعَ", "category": 1 },
+        { "ar": "اِنْكَسَرَ", "category": 1 }
+      ],
+      "instruction": "Quelle mesure ?",
+      "instructionAr": "مَا الْوَزْنُ؟",
+      "explain": "{ar|اِنْتَقَلَ}, {ar|اِنْتَصَرَ} et {ar|اِنْتَشَرَ} viennent de {ar|نَقَلَ}, {ar|نَصَرَ}, {ar|نَشَرَ} : le {ar|ت} est ajouté. {ar|اِنْفَتَحَ}, {ar|اِنْقَطَعَ} et {ar|اِنْكَسَرَ} viennent de {ar|فَتَحَ}, {ar|قَطَعَ}, {ar|كَسَرَ} : le {ar|ن} est ajouté."
+    },
+    {
+      "id": "medine-t4.l06.grammar-3#4",
+      "type": "spot",
+      "instruction": "Touche le verbe de la mesure {ar|اِفْتَعَلَ}.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ اِفْتَعَلَ.",
+      "words": ["اِنْتَشَرَ", "الْخَبَرُ", "فِي", "الْمَدِينَةِ"],
+      "answers": [0],
+      "fr": "La nouvelle s'est répandue dans la ville.",
+      "explain": "{ar|اِنْتَشَرَ} vient de {ar|نَشَرَ} avec un {ar|ت} ajouté. Les autres mots ne sont pas des verbes."
+    },
+    {
+      "id": "medine-t4.l06.grammar-3#5",
+      "type": "question",
+      "prompt": { "ar": "مَا وَزْنُ اِنْقَطَعَ؟" },
+      "choices": [ { "ar": "اِنْفَعَلَ" }, { "ar": "اِفْتَعَلَ" }, { "ar": "تَفَاعَلَ" } ],
+      "answer": 0,
+      "hint": "Quelle est la mesure de {ar|اِنْقَطَعَ} ?",
+      "explain": "On enlève la hamza et le {ar|ن} : il reste {ar|قَطَعَ}. C'est donc {ar|اِنْفَعَلَ}."
+    },
+    {
+      "id": "medine-t4.l06.grammar-3#6",
+      "type": "fill_gap",
+      "sentence": "{0} الطُّلَّابُ إِلَى فَصْلٍ وَاسِعٍ.",
+      "fr": "Les étudiants sont passés dans une classe spacieuse.",
+      "gaps": [ { "answers": ["اِنْتَقَلَ"] } ],
+      "options": ["اِنْتَقَلَ", "اِنْفَتَحَ", "اِنْكَسَرَ"],
+      "explain": "Le sens demandé est « se déplacer » : {ar|اِنْتَقَلَ}. {ar|اِنْفَتَحَ} veut dire « s'ouvrir » et {ar|اِنْكَسَرَ} « se casser »."
+    },
+    {
+      "id": "medine-t4.l06.grammar-3#7",
+      "type": "true_false",
+      "statement": { "fr": "{ar|اِنْتَصَرَ} est de la mesure {ar|اِنْفَعَلَ}, parce qu'il commence par {ar|اِنْ}." },
+      "answer": false,
+      "explain": "Non : si on enlève la hamza et le {ar|ت}, il reste {ar|نَصَرَ}. Le {ar|ن} fait partie de la racine, c'est donc la mesure {ar|اِفْتَعَلَ}."
+    },
+    {
+      "id": "medine-t4.l06.grammar-3#8",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:intaqala", "w:intasara", "w:intashara", "w:inqataa"]
+    },
+    {
+      "id": "medine-t4.l06.grammar-3#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِنْتَقَلَ",
+      "answers": ["نَقَلَ"],
+      "fr": "il s'est déplacé",
+      "instruction": "Écris le verbe de trois lettres dont il vient.",
+      "explain": "On enlève la hamza et le {ar|ت} : il reste {ar|نَقَلَ}."
+    }
+  ]
+}

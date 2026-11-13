@@ -1,0 +1,171 @@
+{
+  "id": "medine-t4.l06.grammar-2",
+  "type": "grammar",
+  "title": "Trois sens de {ar|اِفْتَعَلَ}",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l06.grammar-2#1",
+      "type": "tip",
+      "title": "Trois sens de {ar|اِفْتَعَلَ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur dit que la mesure {ar|اِفْتَعَلَ} peut exprimer plusieurs sens. En voici trois."
+        },
+        {
+          "type": "table",
+          "header": ["Sens", "Ce que cela veut dire"],
+          "rows": [
+            [
+              "la docilité ({ar|الْمُطَاوَعَةُ})",
+              "le résultat d'une action (« on réunit » → « ils se réunissent »)"
+            ],
+            [
+              "prendre pour soi",
+              "le sujet prend pour lui la chose que désigne la racine, ou s'en sert, ou s'en vêt"
+            ],
+            ["l'effort", "faire l'action avec beaucoup d'effort"]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "مِنْ مَعَانِي اِفْتَعَلَ: الْمُطَاوَعَةُ، وَاتِّخَاذُ الْفَاعِلِ شَيْئًا يَدُلُّ عَلَيْهِ أَصْلُ الْفِعْلِ، وَالِاجْتِهَادُ فِي الْفِعْلِ.",
+          "fr": "Parmi les sens de {ar|اِفْتَعَلَ} : la docilité, le fait que le sujet prenne pour lui une chose que désigne la racine du verbe, et l'effort dans l'action."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur dit « parmi les sens » : ce ne sont pas les seuls emplois de la mesure."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l06.grammar-2#2",
+      "type": "tip",
+      "title": "La docilité",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Comme avec {ar|اِنْفَعَلَ}, le verbe de résultat dit ce qui arrive à ce qu'on a fait : on réunit les étudiants, et les étudiants « se réunissent »."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "جَمَعْتُ الطُّلَّابَ.", "fr": "J'ai rassemblé les étudiants." },
+              "to": { "ar": "اِجْتَمَعَ الطُّلَّابُ.", "fr": "Les étudiants se sont réunis." },
+              "label": "le résultat"
+            },
+            {
+              "from": { "ar": "نَشَرْتُ الْخَبَرَ.", "fr": "J'ai publié la nouvelle." },
+              "to": { "ar": "اِنْتَشَرَ الْخَبَرُ.", "fr": "La nouvelle s'est répandue." },
+              "label": "le résultat"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Chaque verbe d'action a son propre verbe de résultat : {ar|جَمَعَ} donne {ar|اِجْتَمَعَ}, mais {ar|كَسَرَ} donne {ar|اِنْكَسَرَ}. On les apprend avec le verbe."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l06.grammar-2#3",
+      "type": "question",
+      "prompt": { "ar": "مَا مُطَاوِعُ جَمَعَ؟" },
+      "choices": [ { "ar": "اِجْتَمَعَ" }, { "ar": "اِنْكَسَرَ" }, { "ar": "اِنْفَتَحَ" } ],
+      "answer": 0,
+      "hint": "Quel est le verbe de résultat de {ar|جَمَعَ} ?",
+      "explain": "On rassemble les étudiants, et ils se réunissent : {ar|اِجْتَمَعَ}. {ar|اِنْكَسَرَ} est le résultat de {ar|كَسَرَ} et {ar|اِنْفَتَحَ} celui de {ar|فَتَحَ}."
+    },
+    { "id": "medine-t4.l06.grammar-2#4", "type": "present", "item": "w:iftarasha" },
+    { "id": "medine-t4.l06.grammar-2#5", "type": "present", "item": "w:ikhtatama" },
+    {
+      "id": "medine-t4.l06.grammar-2#6",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:ikhtatama",
+      "distractors": ["w:iftarasha", "w:iktasaba"]
+    },
+    { "id": "medine-t4.l06.grammar-2#7", "type": "present", "item": "w:ittazara" },
+    { "id": "medine-t4.l06.grammar-2#8", "type": "present", "item": "w:izar" },
+    {
+      "id": "medine-t4.l06.grammar-2#9",
+      "type": "tip",
+      "title": "Prendre pour soi",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le sujet prend pour lui la chose que le verbe désigne, l'utilise ou s'en vêt. Les trois exemples du professeur :"
+        },
+        {
+          "type": "table",
+          "header": ["Exemple du professeur", "Sens"],
+          "rows": [
+            ["{ar|اِفْتَرَشَ زَيْدٌ الْأَرْضَ}", "Zayd a pris la terre comme lit."],
+            ["{ar|اِخْتَتَمَ زَيْدٌ}", "Zayd a mis une bague."],
+            ["{ar|اِتَّزَرَ زَيْدٌ}", "Zayd s'est vêtu de l'izar."]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur résume : prendre en sa possession une chose (la base du verbe), l'utiliser, ou se vêtir de celle-ci."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l06.grammar-2#10",
+      "type": "question",
+      "prompt": { "fr": "Quel sens de {ar|اِفْتَعَلَ} y a-t-il dans {ar|اِتَّزَرَ زَيْدٌ} ?" },
+      "choices": [ { "fr": "Le sujet se vêt de la chose" }, { "fr": "Le résultat d'une action" }, { "fr": "Un grand effort" } ],
+      "answer": 0,
+      "explain": "Zayd met l'izar sur lui : le sujet prend pour lui la chose que désigne la racine, ici pour s'en vêtir."
+    },
+    { "id": "medine-t4.l06.grammar-2#11", "type": "present", "item": "w:iktataba" },
+    {
+      "id": "medine-t4.l06.grammar-2#12",
+      "type": "tip",
+      "title": "L'effort",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne aussi le sens de l'effort : accomplir l'action avec beaucoup d'application."
+        },
+        {
+          "type": "table",
+          "header": ["Exemple du professeur", "Sens"],
+          "rows": [
+            ["{ar|اِكْتَسَبَ زَيْدٌ}", "Zayd a acquis, il a gagné (par son effort)."],
+            ["{ar|اِكْتَتَبَ زَيْدٌ}", "Zayd a écrit (avec application)."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l06.grammar-2#13",
+      "type": "sort",
+      "categories": [ { "fr": "la docilité" }, { "fr": "prendre pour soi" }, { "fr": "l'effort" } ],
+      "cards": [
+        { "ar": "اِجْتَمَعَ الطُّلَّابُ.", "category": 0 },
+        { "ar": "اِنْتَشَرَ الْخَبَرُ.", "category": 0 },
+        { "ar": "اِخْتَتَمَ زَيْدٌ.", "category": 1 },
+        { "ar": "اِتَّزَرَ زَيْدٌ.", "category": 1 },
+        { "ar": "اِكْتَسَبَ زَيْدٌ.", "category": 2 },
+        { "ar": "اِكْتَتَبَ زَيْدٌ.", "category": 2 }
+      ],
+      "instruction": "Quel sens ?",
+      "explain": "{ar|اِجْتَمَعَ} et {ar|اِنْتَشَرَ} disent un résultat. {ar|اِخْتَتَمَ} et {ar|اِتَّزَرَ} : le sujet prend une bague ou un izar. {ar|اِكْتَسَبَ} et {ar|اِكْتَتَبَ} : une action faite avec effort."
+    },
+    {
+      "id": "medine-t4.l06.grammar-2#14",
+      "type": "true_false",
+      "statement": { "fr": "La mesure {ar|اِفْتَعَلَ} n'exprime que la docilité." },
+      "answer": false,
+      "explain": "Non : le professeur donne plusieurs sens (« parmi les sens ») : la docilité, prendre pour soi, l'effort."
+    },
+    { "id": "medine-t4.l06.grammar-2#15", "type": "typing", "ask": "fr", "item": "w:ikhtatama" }
+  ]
+}

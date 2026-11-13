@@ -1,0 +1,74 @@
+{
+  "id": "medine-t4.l06.vocab-3",
+  "type": "vocabulary",
+  "title": "Éviter, médire, obliger",
+  "icon": "eye",
+  "screens": [
+    { "id": "medine-t4.l06.vocab-3#1", "type": "present", "item": "w:ijtanaba" },
+    {
+      "id": "medine-t4.l06.vocab-3#2",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ اِجْتَنَبَ؟" },
+      "choices": [ { "ar": "اِبْتَعَدَ" }, { "ar": "اِقْتَرَبَ" }, { "ar": "اِجْتَمَعَ" } ],
+      "answer": 0,
+      "hint": "Quel est le synonyme de {ar|اِجْتَنَبَ} ?",
+      "explain": "Le professeur donne {ar|اِبْتَعَدَ} comme synonyme de {ar|اِجْتَنَبَ} (« s'éloigner de »). {ar|اِقْتَرَبَ} est son contraire (« s'approcher ») et {ar|اِجْتَمَعَ} veut dire « se réunir »."
+    },
+    { "id": "medine-t4.l06.vocab-3#3", "type": "present", "item": "w:ightaba" },
+    { "id": "medine-t4.l06.vocab-3#4", "type": "present", "item": "w:ghayba" },
+    {
+      "id": "medine-t4.l06.vocab-3#5",
+      "type": "true_false",
+      "statement": { "fr": "La médisance consiste à parler d'une personne en sa présence." },
+      "answer": false,
+      "explain": "Non : la médisance, c'est parler d'une personne en son absence, d'une manière qu'elle n'aimerait pas."
+    },
+    {
+      "id": "medine-t4.l06.vocab-3#6",
+      "type": "fill_gap",
+      "sentence": "لَا {0} أَخَاكَ.",
+      "fr": "Ne médis pas de ton frère.",
+      "gaps": [ { "answers": ["تَغْتَبْ"] } ],
+      "options": ["تَغْتَبْ", "تَضْرِبْ", "تَكْتُبْ"],
+      "explain": "Le sens demandé est « médire de » : {ar|تَغْتَبْ}, au jussif après {ar|لَا} (l'interdiction). {ar|تَضْرِبْ} veut dire « frapper » et {ar|تَكْتُبْ} « écrire »."
+    },
+    { "id": "medine-t4.l06.vocab-3#7", "type": "present", "item": "w:idtarra" },
+    { "id": "medine-t4.l06.vocab-3#8", "type": "present", "item": "w:mudtarr" },
+    {
+      "id": "medine-t4.l06.vocab-3#9",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ اِضْطَرَّ؟" },
+      "choices": [ { "ar": "أَجْبَرَ" }, { "ar": "اِنْتَقَلَ" }, { "ar": "اِجْتَمَعَ" } ],
+      "answer": 0,
+      "hint": "Quel est le synonyme de {ar|اِضْطَرَّ} ?",
+      "explain": "Le professeur donne {ar|أَجْبَرَ} comme synonyme de {ar|اِضْطَرَّ} (« contraindre, obliger »). {ar|اِنْتَقَلَ} veut dire « se déplacer » et {ar|اِجْتَمَعَ} « se réunir »."
+    },
+    {
+      "id": "medine-t4.l06.vocab-3#10",
+      "type": "fill_gap",
+      "sentence": "أَنَا {0} إِلَى السَّفَرِ.",
+      "fr": "Je suis obligé de voyager.",
+      "gaps": [ { "answers": ["مُضْطَرٌّ"] } ],
+      "options": ["مُضْطَرٌّ", "مُسَافِرٌ", "مُدَرِّسٌ"],
+      "explain": "Le sens demandé est « obligé » : {ar|مُضْطَرٌّ}, qui se construit avec {ar|إِلَى}. {ar|مُسَافِرٌ} veut dire « voyageur » et {ar|مُدَرِّسٌ} « professeur »."
+    },
+    { "id": "medine-t4.l06.vocab-3#11", "type": "present", "item": "w:ibtasama" },
+    { "id": "medine-t4.l06.vocab-3#12", "type": "present", "item": "w:abasa" },
+    { "id": "medine-t4.l06.vocab-3#13", "type": "present", "item": "w:abis" },
+    {
+      "id": "medine-t4.l06.vocab-3#14",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:ibtasama", "w:abasa", "w:ijtanaba", "w:ightaba"]
+    },
+    { "id": "medine-t4.l06.vocab-3#15", "type": "typing", "ask": "fr", "item": "w:ightaba" },
+    {
+      "id": "medine-t4.l06.vocab-3#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le professeur a souri.",
+      "answers": ["اِبْتَسَمَ الْمُدَرِّسُ."],
+      "explain": "{ar|اِبْتَسَمَ} (il a souri) + le sujet {ar|الْمُدَرِّسُ}, au nominatif."
+    }
+  ]
+}

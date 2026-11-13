@@ -1,0 +1,96 @@
+{
+  "id": "medine-t4.l06.practice-8",
+  "type": "grammar",
+  "title": "La docilité avec {ar|اِفْتَعَلَ}",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l06.practice-8#1",
+      "type": "tip",
+      "title": "Du verbe d'action au verbe de résultat",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre rappelle la docilité : {ar|رَفَعْتُ الصَّوْتَ} (j'ai élevé la voix) → {ar|اِرْتَفَعَ الصَّوْتُ} (la voix s'est élevée). À toi de faire de même avec deux autres phrases."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "رَفَعْتُ الصَّوْتَ.", "fr": "J'ai élevé la voix." },
+              "to": { "ar": "اِرْتَفَعَ الصَّوْتُ.", "fr": "La voix s'est élevée." },
+              "label": "le résultat"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l06.practice-8#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَلَأْتُ الْكُوبَ.",
+      "answers": ["اِمْتَلَأَ الْكُوبُ.", "الْكُوبُ اِمْتَلَأَ."],
+      "fr": "J'ai rempli le verre.",
+      "instruction": "Écris la phrase où le verre « se remplit » tout seul.",
+      "explain": "Le verbe de résultat de {ar|مَلَأَ} est {ar|اِمْتَلَأَ} ; l'ancien complément {ar|الْكُوبَ} devient le sujet : {ar|الْكُوبُ}."
+    },
+    {
+      "id": "medine-t4.l06.practice-8#3",
+      "type": "typing",
+      "ask": "question",
+      "question": "جَمَعْتُ الطُّلَّابَ.",
+      "answers": ["اِجْتَمَعَ الطُّلَّابُ.", "الطُّلَّابُ اِجْتَمَعُوا."],
+      "fr": "J'ai rassemblé les étudiants.",
+      "instruction": "Écris la phrase où les étudiants « se réunissent » d'eux-mêmes.",
+      "explain": "Le verbe de résultat de {ar|جَمَعَ} est {ar|اِجْتَمَعَ} ; l'ancien complément {ar|الطُّلَّابَ} devient le sujet : {ar|الطُّلَّابُ}."
+    },
+    {
+      "id": "medine-t4.l06.practice-8#4",
+      "type": "question",
+      "prompt": { "ar": "مَا مُطَاوِعُ رَفَعَ؟" },
+      "choices": [ { "ar": "اِرْتَفَعَ" }, { "ar": "اِنْكَسَرَ" }, { "ar": "اِنْصَرَفَ" } ],
+      "answer": 0,
+      "hint": "Quel est le verbe de résultat de {ar|رَفَعَ} ?",
+      "explain": "On élève la voix, et la voix s'élève : {ar|اِرْتَفَعَ}. {ar|اِنْكَسَرَ} est le résultat de {ar|كَسَرَ} et {ar|اِنْصَرَفَ} veut dire « partir »."
+    },
+    {
+      "id": "medine-t4.l06.practice-8#5",
+      "type": "fill_gap",
+      "sentence": "رَفَعْتُ الصَّوْتَ، {0} الصَّوْتُ.",
+      "fr": "J'ai élevé la voix, et la voix s'est élevée.",
+      "gaps": [ { "answers": ["اِرْتَفَعَ"] } ],
+      "options": ["اِرْتَفَعَ", "اِمْتَلَأَ", "اِجْتَمَعَ"],
+      "explain": "Le verbe de résultat de {ar|رَفَعَ} est {ar|اِرْتَفَعَ}. {ar|اِمْتَلَأَ} veut dire « se remplir » et {ar|اِجْتَمَعَ} « se réunir »."
+    },
+    {
+      "id": "medine-t4.l06.practice-8#6",
+      "type": "sort",
+      "categories": [ { "fr": "l'action" }, { "fr": "le résultat" } ],
+      "cards": [
+        { "ar": "جَمَعْتُ الطُّلَّابَ.", "category": 0 },
+        { "ar": "رَفَعْتُ الصَّوْتَ.", "category": 0 },
+        { "ar": "مَلَأْتُ الْكُوبَ.", "category": 0 },
+        { "ar": "اِجْتَمَعَ الطُّلَّابُ.", "category": 1 },
+        { "ar": "اِرْتَفَعَ الصَّوْتُ.", "category": 1 },
+        { "ar": "اِمْتَلَأَ الْكُوبُ.", "category": 1 }
+      ],
+      "instruction": "Action ou résultat ?",
+      "explain": "Dans la 1ʳᵉ colonne, quelqu'un fait l'action ({ar|جَمَعْتُ}, {ar|رَفَعْتُ}, {ar|مَلَأْتُ}). Dans la 2ᵉ, l'objet fait tout seul le résultat : il est devenu le sujet."
+    },
+    {
+      "id": "medine-t4.l06.practice-8#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:jamaa-2", "w:ijtamaa", "w:malaa", "w:imtalaa"]
+    },
+    {
+      "id": "medine-t4.l06.practice-8#8",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|اِمْتَلَأَ الْكُوبُ}, quelqu'un a rempli le verre." },
+      "answer": false,
+      "explain": "Non : le verbe de résultat dit seulement ce qui arrive au verre (« le verre s'est rempli »), sans nommer celui qui l'a rempli."
+    },
+    { "id": "medine-t4.l06.practice-8#9", "type": "typing", "ask": "fr", "item": "w:imtalaa" }
+  ]
+}
