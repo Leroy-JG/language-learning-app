@@ -1,0 +1,105 @@
+{
+  "id": "medine-t4.l07.grammar-2",
+  "type": "grammar",
+  "title": "Deux sens de {ar|اِفْعَلَّ}",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l07.grammar-2#1",
+      "type": "tip",
+      "title": "Les couleurs et les défauts",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne deux sens de la mesure {ar|اِفْعَلَّ} (« parmi les sens ») : **la force de la couleur** et **les défauts**."
+        },
+        {
+          "type": "table",
+          "header": ["Sens", "Exemples du professeur"],
+          "rows": [
+            [
+              "la force de la couleur (« devenir bien rouge »)",
+              "{ar|اِحْمَرَّ} (rougir), {ar|اِبْيَضَّ} (blanchir)"
+            ],
+            ["un défaut", "{ar|اِعْوَجَّ} (être tordu), {ar|اِعْوَرَّ} (être borgne)"]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "مِنْ مَعَانِي اِفْعَلَّ: الدَّلَالَةُ عَلَى قُوَّةِ اللَّوْنِ، وَالدَّلَالَةُ عَلَى الْعُيُوبِ.",
+          "fr": "Parmi les sens de {ar|اِفْعَلَّ} : l'indication de la force de la couleur et celle des défauts."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Les adjectifs de couleur et de défaut ont souvent la forme {ar|أَفْعَلُ} : {ar|أَحْمَرُ} (rouge), {ar|أَعْوَرُ} (borgne). Le verbe qui dit « devenir ainsi » est de la mesure {ar|اِفْعَلَّ} : {ar|اِحْمَرَّ}, {ar|اِعْوَرَّ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l07.grammar-2#2",
+      "type": "sort",
+      "categories": [ { "fr": "une couleur" }, { "fr": "un défaut" } ],
+      "cards": [
+        { "ar": "اِحْمَرَّ", "category": 0 },
+        { "ar": "اِبْيَضَّ", "category": 0 },
+        { "ar": "اِخْضَرَّ", "category": 0 },
+        { "ar": "اِعْوَجَّ", "category": 1 },
+        { "ar": "اِعْوَرَّ", "category": 1 }
+      ],
+      "instruction": "Une couleur ou un défaut ?",
+      "explain": "{ar|اِحْمَرَّ}, {ar|اِبْيَضَّ} et {ar|اِخْضَرَّ} disent une couleur. {ar|اِعْوَجَّ} (être tordu) et {ar|اِعْوَرَّ} (être borgne) disent un défaut."
+    },
+    {
+      "id": "medine-t4.l07.grammar-2#3",
+      "type": "true_false",
+      "statement": { "fr": "{ar|اِعْوَجَّ} est un verbe de défaut, comme {ar|اِعْوَرَّ}." },
+      "answer": true,
+      "explain": "Oui : le professeur range {ar|اِعْوَجَّ} et {ar|اِعْوَرَّ} parmi les défauts."
+    },
+    {
+      "id": "medine-t4.l07.grammar-2#4",
+      "type": "spot",
+      "instruction": "Touche le verbe de la mesure {ar|اِفْعَلَّ}.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ اِفْعَلَّ.",
+      "words": ["اِسْوَدَّتِ", "السَّمَاءُ", "قَبْلَ", "الْمَطَرِ"],
+      "answers": [0],
+      "fr": "Le ciel est devenu noir avant la pluie.",
+      "explain": "{ar|اِسْوَدَّتِ} : la hamza devant, et la dernière lettre doublée. C'est la mesure {ar|اِفْعَلَّ}."
+    },
+    {
+      "id": "medine-t4.l07.grammar-2#5",
+      "type": "fill_gap",
+      "sentence": "{0} الْقَمِيصُ بَعْدَ الْغَسْلِ.",
+      "fr": "La chemise est devenue blanche après le lavage.",
+      "gaps": [ { "answers": ["اِبْيَضَّ"] } ],
+      "options": ["اِبْيَضَّ", "اِسْوَدَّ", "اِعْوَجَّ"],
+      "explain": "Après le lavage, la chemise devient blanche : {ar|اِبْيَضَّ}. {ar|اِسْوَدَّ} veut dire « devenir noir » et {ar|اِعْوَجَّ} « se tordre »."
+    },
+    {
+      "id": "medine-t4.l07.grammar-2#6",
+      "type": "question",
+      "prompt": { "ar": "مَا ضِدُّ اِعْوَجَّ؟" },
+      "choices": [ { "ar": "اِسْتَقَامَ" }, { "ar": "اِحْمَرَّ" }, { "ar": "اِنْفَتَحَ" } ],
+      "answer": 0,
+      "hint": "Quel est le contraire de {ar|اِعْوَجَّ} ?",
+      "explain": "Le professeur donne {ar|اِسْتَقَامَ} comme contraire de {ar|اِعْوَجَّ} : se redresser, être droit."
+    },
+    {
+      "id": "medine-t4.l07.grammar-2#7",
+      "type": "order",
+      "fr": "Les cheveux de mon père ont blanchi.",
+      "answers": [["اِبْيَضَّ", "شَعْرُ", "أَبِي"]],
+      "punctuation": ".",
+      "explain": "Le verbe {ar|اِبْيَضَّ} est d'abord, puis le sujet {ar|شَعْرُ} annexé à {ar|أَبِي} (« mon père »)."
+    },
+    {
+      "id": "medine-t4.l07.grammar-2#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le ciel est devenu noir avant la pluie.",
+      "answers": ["اِسْوَدَّتِ السَّمَاءُ قَبْلَ الْمَطَرِ."],
+      "explain": "{ar|اِسْوَدَّتِ} (féminin, car {ar|سَمَاءٌ} est féminin) + {ar|السَّمَاءُ}, puis {ar|قَبْلَ الْمَطَرِ} (« avant la pluie »)."
+    }
+  ]
+}

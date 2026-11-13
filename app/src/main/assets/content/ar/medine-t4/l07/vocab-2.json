@@ -1,0 +1,71 @@
+{
+  "id": "medine-t4.l07.vocab-2",
+  "type": "vocabulary",
+  "title": "Une fenêtre qui ne s'ouvre pas",
+  "icon": "pen",
+  "screens": [
+    { "id": "medine-t4.l07.vocab-2#1", "type": "present", "item": "w:taqwim-2" },
+    { "id": "medine-t4.l07.vocab-2#2", "type": "present", "item": "w:tamakkana" },
+    {
+      "id": "medine-t4.l07.vocab-2#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:tamakkana",
+      "distractors": ["w:haawala", "w:intazara"]
+    },
+    { "id": "medine-t4.l07.vocab-2#4", "type": "present", "item": "w:muhmarr" },
+    { "id": "medine-t4.l07.vocab-2#5", "type": "present", "item": "w:aghdaba" },
+    {
+      "id": "medine-t4.l07.vocab-2#6",
+      "type": "question",
+      "prompt": { "ar": "مَا ضِدُّ تَمَكَّنَ؟" },
+      "choices": [ { "ar": "عَجَزَ عَنْ" }, { "ar": "حَاوَلَ" }, { "ar": "اِنْتَظَرَ" } ],
+      "answer": 0,
+      "hint": "Quel est le contraire de {ar|تَمَكَّنَ} ?",
+      "explain": "Le professeur donne {ar|عَجَزَ عَنْ} (être incapable de) comme contraire de {ar|تَمَكَّنَ مِنْ}. {ar|حَاوَلَ} veut dire « essayer » et {ar|اِنْتَظَرَ} « attendre »."
+    },
+    { "id": "medine-t4.l07.vocab-2#7", "type": "present", "item": "w:sukhriyya" },
+    { "id": "medine-t4.l07.vocab-2#8", "type": "present", "item": "w:istahzaa" },
+    {
+      "id": "medine-t4.l07.vocab-2#9",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ سَخِرَ؟" },
+      "choices": [ { "ar": "اِسْتَهْزَأَ" }, { "ar": "اِجْتَهَدَ" }, { "ar": "اِنْفَتَحَ" } ],
+      "answer": 0,
+      "hint": "Quel est le synonyme de {ar|سَخِرَ} ?",
+      "explain": "Le professeur donne {ar|اِسْتَهْزَأَ} comme synonyme de {ar|سَخِرَ} : se moquer de."
+    },
+    {
+      "id": "medine-t4.l07.vocab-2#10",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:taqwim-2", "w:muhmarr", "w:sukhriyya", "w:aghdaba"]
+    },
+    {
+      "id": "medine-t4.l07.vocab-2#11",
+      "type": "true_false",
+      "statement": {
+        "fr": "Dans la phrase {ar|أَلَا يُمْكِنُ تَقْوِيمُ اعْوِجَاجِهِ؟}, {ar|تَقْوِيمٌ} veut dire « un calendrier »."
+      },
+      "answer": false,
+      "explain": "Non : ici, c'est le nom d'action de {ar|قَوَّمَ} (« redresser ») : « ne peut-on pas redresser sa courbure ? ». Le calendrier est un autre sens du même mot."
+    },
+    {
+      "id": "medine-t4.l07.vocab-2#12",
+      "type": "fill_gap",
+      "sentence": "حَاوَلْنَا، وَلَمْ {0} مِنْ ذٰلِكَ.",
+      "fr": "Nous avons essayé, et nous n'avons pas pu le faire.",
+      "gaps": [ { "answers": ["نَتَمَكَّنْ"] } ],
+      "options": ["نَتَمَكَّنْ", "تَتَمَكَّنْ", "يَتَمَكَّنْ"],
+      "explain": "« Nous » : le présent commence par {ar|نَ}. Après {ar|لَمْ}, le verbe prend un sukūn final : {ar|نَتَمَكَّنْ}. {ar|تَتَمَكَّنْ} serait « tu » et {ar|يَتَمَكَّنْ} « il »."
+    },
+    {
+      "id": "medine-t4.l07.vocab-2#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je n'ai pas pu le faire.",
+      "answers": ["لَمْ أَتَمَكَّنْ مِنْ ذٰلِكَ.", "لَمْ أَتَمَكَّنْ مِنْ هٰذَا."],
+      "explain": "« Je » : {ar|أَ} devant le verbe ; après {ar|لَمْ}, un sukūn final ; {ar|تَمَكَّنَ} se construit avec {ar|مِنْ} : {ar|لَمْ أَتَمَكَّنْ مِنْ ذٰلِكَ}."
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "id": "medine-t4.l07.practice-5",
+  "type": "grammar",
+  "title": "La mesure de chaque verbe",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l07.practice-5#1",
+      "type": "tip",
+      "title": "Exercice 5 : quelle mesure ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne neuf verbes et demande la mesure de chacun. On repère les lettres ajoutées :"
+        },
+        {
+          "type": "table",
+          "header": ["Si le verbe a…", "La mesure est"],
+          "rows": [
+            [
+              "la hamza, un {ar|ت} après la 1ʳᵉ lettre de la racine",
+              "{ar|اِفْتَعَلَ} : {ar|اِشْتَدَّ}, {ar|اِشْتَقَّ}"
+            ],
+            ["la hamza, un {ar|ن} juste après", "{ar|اِنْفَعَلَ} : {ar|اِنْفَضَّ}, {ar|اِنْشَقَّ}"],
+            [
+              "la hamza et la dernière lettre doublée, sans alif",
+              "{ar|اِفْعَلَّ} : {ar|اِسْوَدَّ}, {ar|اِبْيَضَّ}, {ar|اِعْوَجَّ}"
+            ],
+            [
+              "la hamza, un alif après la 2ᵉ lettre, la dernière lettre doublée",
+              "{ar|اِفْعَالَّ} : {ar|اِحْمَارَّ}, {ar|اِدْهَامَّ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans {ar|اِشْتَدَّ} et {ar|اِنْفَضَّ}, la dernière lettre est doublée parce que la racine elle-même a deux lettres identiques ({ar|شَدَّ}, {ar|فَضَّ}). Ce n'est pas la même chose que la mesure {ar|اِفْعَلَّ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l07.practice-5#2",
+      "type": "sort",
+      "categories": [ { "ar": "اِفْعَلَّ" }, { "ar": "اِفْتَعَلَ" }, { "ar": "اِنْفَعَلَ" } ],
+      "cards": [
+        { "ar": "اِسْوَدَّ", "category": 0 },
+        { "ar": "اِبْيَضَّ", "category": 0 },
+        { "ar": "اِشْتَدَّ", "category": 1 },
+        { "ar": "اِشْتَقَّ", "category": 1 },
+        { "ar": "اِنْفَضَّ", "category": 2 },
+        { "ar": "اِنْشَقَّ", "category": 2 }
+      ],
+      "instruction": "Quelle mesure ?",
+      "instructionAr": "مَا الْوَزْنُ؟",
+      "explain": "{ar|اِسْوَدَّ} et {ar|اِبْيَضَّ} : la dernière lettre est doublée, sans {ar|ت} ni {ar|ن} ajoutés. {ar|اِشْتَدَّ} et {ar|اِشْتَقَّ} : un {ar|ت} après la 1ʳᵉ lettre. {ar|اِنْفَضَّ} et {ar|اِنْشَقَّ} : un {ar|ن} après la hamza."
+    },
+    {
+      "id": "medine-t4.l07.practice-5#3",
+      "type": "question",
+      "prompt": { "ar": "مَا وَزْنُ اِدْهَامَّ؟" },
+      "choices": [ { "ar": "اِفْعَالَّ" }, { "ar": "اِفْعَلَّ" }, { "ar": "اِفْتَعَلَ" } ],
+      "answer": 0,
+      "hint": "Quelle est la mesure de {ar|اِدْهَامَّ} ?",
+      "explain": "{ar|اِدْهَامَّ} : la hamza, un alif après la 2ᵉ lettre, la dernière lettre doublée : mesure {ar|اِفْعَالَّ}."
+    },
+    {
+      "id": "medine-t4.l07.practice-5#4",
+      "type": "sort",
+      "categories": [ { "ar": "اِفْعَلَّ" }, { "ar": "اِفْعَالَّ" } ],
+      "cards": [
+        { "ar": "اِعْوَجَّ", "category": 0 },
+        { "ar": "اِسْوَدَّ", "category": 0 },
+        { "ar": "اِحْمَارَّ", "category": 1 },
+        { "ar": "اِدْهَامَّ", "category": 1 },
+        { "ar": "اِصْفَارَّ", "category": 1 }
+      ],
+      "instruction": "Quelle mesure ?",
+      "instructionAr": "مَا الْوَزْنُ؟",
+      "explain": "Sans alif après la 2ᵉ lettre : {ar|اِفْعَلَّ}. Avec un alif : {ar|اِفْعَالَّ}."
+    },
+    {
+      "id": "medine-t4.l07.practice-5#5",
+      "type": "question",
+      "prompt": { "ar": "مَا وَزْنُ اِشْتَدَّ؟" },
+      "choices": [ { "ar": "اِفْتَعَلَ" }, { "ar": "اِفْعَلَّ" }, { "ar": "اِنْفَعَلَ" } ],
+      "answer": 0,
+      "hint": "Quelle est la mesure de {ar|اِشْتَدَّ} ?",
+      "explain": "{ar|اِشْتَدَّ} vient de {ar|شَدَّ} : la hamza, la 1ʳᵉ lettre {ar|ش}, un {ar|ت}, puis {ar|دَّ}. C'est la mesure {ar|اِفْتَعَلَ}."
+    },
+    {
+      "id": "medine-t4.l07.practice-5#6",
+      "type": "question",
+      "prompt": { "ar": "مَا أَصْلُ اِنْفَضَّ؟" },
+      "choices": [ { "ar": "فَضَّ" }, { "ar": "نَفَضَ" }, { "ar": "فَضَلَ" } ],
+      "answer": 0,
+      "hint": "Quelle est la racine de {ar|اِنْفَضَّ} ?",
+      "explain": "On enlève la hamza et le {ar|ن} : il reste {ar|فَضَّ}. C'est la mesure {ar|اِنْفَعَلَ}."
+    },
+    {
+      "id": "medine-t4.l07.practice-5#7",
+      "type": "spot",
+      "instruction": "Touche le verbe de la mesure {ar|اِنْفَعَلَ}.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ اِنْفَعَلَ.",
+      "words": ["اِنْشَقَّ", "الْقَمِيصُ", "أَمْسِ"],
+      "answers": [0],
+      "fr": "La chemise s'est déchirée hier.",
+      "explain": "{ar|اِنْشَقَّ} : la hamza et le {ar|ن} devant la racine {ar|شَقَّ}. C'est la mesure {ar|اِنْفَعَلَ}."
+    },
+    {
+      "id": "medine-t4.l07.practice-5#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِشْتَدَّ",
+      "answers": ["يَشْتَدُّ"],
+      "fr": "il est devenu intense",
+      "instruction": "Écris le présent de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|يَ} + le passé sans sa hamza : {ar|يَشْتَدُّ} (la dernière lettre doublée a une damma)."
+    }
+  ]
+}

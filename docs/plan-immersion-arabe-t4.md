@@ -1,6 +1,6 @@
 # Plan : l'immersion en arabe du tome 4 (niveau « B2 »)
 
-> **Statut : plan validé par l'utilisateur (réponses du 7 novembre, § 8) ; étape A du code livrée avec le chapitre 2 (palier 5, voir `docs/sources-t4-lecon-2.md`) ; étape B livrée avec le chapitre 4 (palier 6, voir `docs/sources-t4-lecon-4.md`) ; étape C pas commencée ; chapitres 5 et 6 écrits au palier 6.** Il prolonge `docs/plan-immersion-arabe-t3.md` (paliers 1 à 4, faits et publiés)
+> **Statut : plan validé par l'utilisateur (réponses du 7 novembre, § 8) ; étape A du code livrée avec le chapitre 2 (palier 5, voir `docs/sources-t4-lecon-2.md`) ; étape B livrée avec le chapitre 4 (palier 6, voir `docs/sources-t4-lecon-4.md`) ; étape C pas commencée ; chapitres 5 à 7 écrits au palier 6.** Il prolonge `docs/plan-immersion-arabe-t3.md` (paliers 1 à 4, faits et publiés)
 > et les choix de `docs/sources-immersion-t3.md`. Revu par un relecteur indépendant avant d'être proposé. Les phrases arabes de ce document sont des **exemples** :
 > elles passent par la règle n° 1 (relecteurs indépendants) avant d'entrer dans l'app.
 
@@ -134,6 +134,8 @@ Le chapitre 1 est au **palier 4** (livré avec ce plan, en relecture) : `"immers
 **Fait (chapitre 5)** : le chapitre 5 est écrit **au palier 6** (`docs/sources-t4-lecon-5.md`) : la bascule au palier 7 est **reportée** (le code de l'étape C n'est pas livré ; le plan prévoit ce glissement, § 3). **Prochaine étape** : le code de l'étape C (le français passe derrière « FR » pour les blocs qui ont un équivalent arabe ; règle de validation du palier 7 ; Réviser selon le palier du chapitre d'origine) avec le chapitre 5 (palier 7), si les chapitres 2 à 4 ont été relus.
 
 **Fait (chapitre 6)** : le chapitre 6 est écrit **au palier 6** (`docs/sources-t4-lecon-6.md`) : la bascule au palier 7 est **reportée une seconde fois** (l'étape C du code reste à livrer ; décision de la conversation du chapitre 6 : un chapitre dense (375 écrans) ne se mêle pas à une livraison Compose non compilable ici). Le chapitre est aussi riche en arabe que possible sans le code de l'étape C : cartes « arabe d'abord », blocs `rappel` et `resume` (phrases du professeur), consignes arabes (quatre formules nouvelles), questions de vocabulaire « B2 », questions du texte en arabe avec `hint`. **Prochaine étape** : l'étape C seule (ou avec le chapitre 7), puis la bascule au palier 7 au chapitre 7 si les chapitres 2 à 6 ont été relus.
+
+**Fait (chapitre 7)** : le chapitre 7 est écrit **au palier 6** (`docs/sources-t4-lecon-7.md`) : la bascule au palier 7 est **reportée une troisième fois** (l'étape C du code n'existe toujours pas). Le chapitre emploie tout ce que le palier 6 permet sans code nouveau : cartes « arabe d'abord » (synonymes, contraires, pluriel du tableau du professeur), blocs `rappel` (`revue-1`, `grammar-7`) et `resume` (phrases du professeur sur `اِفْعَلَّ`, `اِفْعَالَّ`, `عَسَى`, `رَأَى`), cinq formules ajoutées à la table de `tools/consignes_arabes.py`, `titleAr`, questions de vocabulaire « B2 » (contraire de `تَمَكَّنَ`, `خَفِيَ`, `اِعْوَجَّ` ; synonyme de `سَخِرَ`), questions du texte en arabe avec `hint`. **Prochaine étape** : l'étape C seule (ou avec le chapitre 8), puis la bascule au palier 7 au chapitre 8 si les chapitres 2 à 7 ont été relus.
 
 ## 9. Risques et parades
 

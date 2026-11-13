@@ -1,0 +1,115 @@
+{
+  "id": "medine-t4.l07.practice-3",
+  "type": "grammar",
+  "title": "Présent, nom d'action, participe (1)",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l07.practice-3#1",
+      "type": "tip",
+      "title": "Exercice 3 : le tableau du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne un modèle, {ar|اِحْمَرَّ}, et demande le présent, le nom d'action et le participe actif de cinq autres verbes."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Nom d'action", "Participe actif"],
+          "rows": [["{ar|اِحْمَرَّ}", "{ar|يَحْمَرُّ}", "{ar|اِحْمِرَارٌ}", "{ar|مُحْمَرٌّ}"]]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Ici, trois verbes (« jaunir », « blanchir », « noircir »). Les deux autres (« verdir » et « se tordre ») sont dans l'activité suivante."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l07.practice-3#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِصْفَرَّ",
+      "answers": ["يَصْفَرُّ"],
+      "fr": "il est devenu jaune",
+      "instruction": "Écris le présent de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|يَ} + le passé sans sa hamza, la dernière lettre doublée avec une damma : {ar|يَصْفَرُّ}."
+    },
+    {
+      "id": "medine-t4.l07.practice-3#3",
+      "type": "question",
+      "prompt": { "ar": "مَا مَصْدَرُ اِصْفَرَّ؟" },
+      "choices": [ { "ar": "اِصْفِرَارٌ" }, { "ar": "مُصْفَرٌّ" }, { "ar": "يَصْفَرُّ" } ],
+      "answer": 0,
+      "hint": "Quel est le nom d'action de {ar|اِصْفَرَّ} ?",
+      "explain": "Le nom d'action de la mesure {ar|اِفْعَلَّ} est {ar|اِفْعِلَالٌ} : {ar|اِصْفِرَارٌ}."
+    },
+    {
+      "id": "medine-t4.l07.practice-3#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِصْفَرَّ",
+      "answers": ["مُصْفَرٌّ"],
+      "fr": "il est devenu jaune",
+      "instruction": "Écris le participe actif de ce verbe.",
+      "instructionAr": "اُكْتُبِ اسْمَ الْفَاعِلِ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "On remplace le {ar|يَ} du présent {ar|يَصْفَرُّ} par {ar|مُ} : {ar|مُصْفَرٌّ}."
+    },
+    {
+      "id": "medine-t4.l07.practice-3#5",
+      "type": "sort",
+      "categories": [ { "fr": "le présent" }, { "fr": "le nom d'action" }, { "fr": "le participe actif" } ],
+      "cards": [
+        { "ar": "يَبْيَضُّ", "category": 0 },
+        { "ar": "يَسْوَدُّ", "category": 0 },
+        { "ar": "اِبْيِضَاضٌ", "category": 1 },
+        { "ar": "اِسْوِدَادٌ", "category": 1 },
+        { "ar": "مُبْيَضٌّ", "category": 2 },
+        { "ar": "مُسْوَدٌّ", "category": 2 }
+      ],
+      "instruction": "Présent, nom d'action ou participe ?",
+      "explain": "Le présent commence par {ar|يَ}. Le nom d'action finit par un alif avant la dernière lettre. Le participe commence par {ar|مُ}."
+    },
+    {
+      "id": "medine-t4.l07.practice-3#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِبْيَضَّ",
+      "answers": ["يَبْيَضُّ"],
+      "fr": "il est devenu blanc",
+      "instruction": "Écris le présent de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|يَ} + le passé sans sa hamza : {ar|يَبْيَضُّ}. Le {ar|ي} de la racine est gardé."
+    },
+    {
+      "id": "medine-t4.l07.practice-3#7",
+      "type": "true_false",
+      "statement": { "fr": "Le nom d'action de {ar|اِبْيَضَّ} est {ar|اِبْيِضَاضٌ}." },
+      "answer": true,
+      "explain": "Oui : {ar|اِفْعِلَالٌ} avec la racine {ar|ب} {ar|ي} {ar|ض} : {ar|اِبْيِضَاضٌ}. Il n'a qu'un seul {ar|ي} (la mesure {ar|اِفْعَالَّ} en aurait deux)."
+    },
+    {
+      "id": "medine-t4.l07.practice-3#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِبْيَضَّ",
+      "answers": ["اِبْيِضَاضٌ", "اِبْيِضَاضًا"],
+      "fr": "il est devenu blanc",
+      "instruction": "Écris le nom d'action de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|اِفْعِلَالٌ} : une kasra sur la 2ᵉ lettre ({ar|ي}), puis la dernière lettre, un alif et encore la dernière lettre : {ar|اِبْيِضَاضٌ}."
+    },
+    {
+      "id": "medine-t4.l07.practice-3#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِسْوَدَّ",
+      "answers": ["مُسْوَدٌّ"],
+      "fr": "il est devenu noir",
+      "instruction": "Écris le participe actif de ce verbe.",
+      "instructionAr": "اُكْتُبِ اسْمَ الْفَاعِلِ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "On remplace le {ar|يَ} du présent {ar|يَسْوَدُّ} par {ar|مُ} : {ar|مُسْوَدٌّ}."
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "id": "medine-t4.l07.practice-2",
+  "type": "grammar",
+  "title": "Relever les verbes des deux mesures",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l07.practice-2#1",
+      "type": "spot",
+      "instruction": "Touche le verbe de la mesure {ar|اِفْعَلَّ}.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ اِفْعَلَّ.",
+      "words": ["إِنَّهَا", "لَا", "تَنْفَتِحُ", "فَقَدِ", "اعْوَجَّ", "مِزْلَاجُهَا"],
+      "answers": [4],
+      "fr": "Elle ne s'ouvre pas : son verrou s'est tordu.",
+      "context": { "dialogue": "medine-t4.l07.dialogue-1#1" },
+      "explain": "{ar|اعْوَجَّ} est de la mesure {ar|اِفْعَلَّ}. {ar|تَنْفَتِحُ} est de la mesure {ar|اِنْفَعَلَ}."
+    },
+    {
+      "id": "medine-t4.l07.practice-2#2",
+      "type": "spot",
+      "instruction": "Touche les verbes de la mesure {ar|اِفْعَلَّ}.",
+      "instructionAr": "عَيِّنِ الْأَفْعَالَ الَّتِي عَلَى وَزْنِ اِفْعَلَّ.",
+      "words": ["يَوْمَ", "تَبْيَضُّ", "وُجُوهٌ", "وَتَسْوَدُّ", "وُجُوهٌ"],
+      "answers": [1, 3],
+      "fr": "Le jour où des visages blanchiront et où d'autres noirciront.",
+      "context": { "dialogue": "medine-t4.l07.dialogue-2#1" },
+      "explain": "{ar|تَبْيَضُّ} et {ar|تَسْوَدُّ} sont le présent de {ar|اِبْيَضَّ} et {ar|اِسْوَدَّ} : mesure {ar|اِفْعَلَّ}."
+    },
+    {
+      "id": "medine-t4.l07.practice-2#3",
+      "type": "true_false",
+      "statement": { "fr": "{ar|تَنْفَتِحُ} est un verbe de la mesure {ar|اِفْعَلَّ}." },
+      "answer": false,
+      "explain": "Non : {ar|تَنْفَتِحُ} est le présent de {ar|اِنْفَتَحَ}, de la mesure {ar|اِنْفَعَلَ} (le {ar|ن} après la hamza). Il n'a pas de lettre doublée."
+    },
+    {
+      "id": "medine-t4.l07.practice-2#4",
+      "type": "spot",
+      "instruction": "Touche le verbe de la mesure {ar|اِفْعَلَّ}.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ اِفْعَلَّ.",
+      "words": ["فَأَمَّا", "الَّذِينَ", "اسْوَدَّتْ", "وُجُوهُهُمْ"],
+      "answers": [2],
+      "fr": "Quant à ceux dont les visages auront noirci.",
+      "context": { "dialogue": "medine-t4.l07.dialogue-2#1" },
+      "explain": "{ar|اسْوَدَّتْ} est le passé de {ar|اِسْوَدَّ} avec le {ar|تْ} du féminin (le sujet {ar|وُجُوهُهُمْ} est un pluriel de choses). Mesure {ar|اِفْعَلَّ}."
+    },
+    {
+      "id": "medine-t4.l07.practice-2#5",
+      "type": "spot",
+      "instruction": "Touche le verbe de la mesure {ar|اِفْعَلَّ}.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ اِفْعَلَّ.",
+      "words": ["وَأَمَّا", "الَّذِينَ", "ابْيَضَّتْ", "وُجُوهُهُمْ"],
+      "answers": [2],
+      "fr": "Et quant à ceux dont les visages auront blanchi.",
+      "context": { "dialogue": "medine-t4.l07.dialogue-2#1" },
+      "explain": "{ar|ابْيَضَّتْ} est le passé de {ar|اِبْيَضَّ} avec le {ar|تْ} du féminin : mesure {ar|اِفْعَلَّ}."
+    },
+    {
+      "id": "medine-t4.l07.practice-2#6",
+      "type": "question",
+      "prompt": { "fr": "Dans le texte, combien de verbes sont de la mesure {ar|اِفْعَالَّ} ?" },
+      "choices": [ { "fr": "un" }, { "fr": "deux" }, { "fr": "trois" } ],
+      "answer": 1,
+      "context": { "dialogue": "medine-t4.l07.dialogue-2#1" },
+      "explain": "Il y en a deux, dans le hadith : {ar|يَحْمَارُّ} et {ar|يَصْفَارُّ}. Tous les autres verbes de couleur du texte sont de la mesure {ar|اِفْعَلَّ}."
+    },
+    {
+      "id": "medine-t4.l07.practice-2#7",
+      "type": "sort",
+      "categories": [ { "ar": "اِفْعَلَّ" }, { "ar": "اِفْعَالَّ" } ],
+      "cards": [
+        { "ar": "اعْوَجَّ", "category": 0 },
+        { "ar": "تَبْيَضُّ", "category": 0 },
+        { "ar": "تَسْوَدُّ", "category": 0 },
+        { "ar": "اسْوَدَّتْ", "category": 0 },
+        { "ar": "ابْيَضَّتْ", "category": 0 },
+        { "ar": "يَحْمَارُّ", "category": 1 },
+        { "ar": "يَصْفَارُّ", "category": 1 }
+      ],
+      "instruction": "Quelle mesure ?",
+      "instructionAr": "مَا الْوَزْنُ؟",
+      "explain": "Les verbes du texte : cinq sont de la mesure {ar|اِفْعَلَّ} (sans alif après la 2ᵉ lettre) et deux de la mesure {ar|اِفْعَالَّ} (avec un alif)."
+    },
+    {
+      "id": "medine-t4.l07.practice-2#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "يَحْمَارُّ",
+      "answers": ["اِحْمَارَّ"],
+      "fr": "il devient rouge (couleur qui n'est pas fixe)",
+      "instruction": "Écris le passé de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمَاضِيَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "On retire le {ar|يَ} et on met la hamza de liaison : {ar|اِحْمَارَّ}."
+    }
+  ]
+}
