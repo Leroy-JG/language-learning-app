@@ -1,0 +1,103 @@
+{
+  "id": "medine-t4.l05.grammar-3",
+  "type": "grammar",
+  "title": "{ar|لَوْلَا} : « sans… »",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t4.l05.grammar-3#1",
+      "type": "tip",
+      "title": "{ar|لَوْلَا} et {ar|لَوْمَا}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur présente la particule {ar|لَوْلَا} (et {ar|لَوْمَا}, qui a le même sens). Elle dit qu'une chose n'a pas lieu à cause de la présence d'une autre : « sans l'air, les gens périraient »."
+        },
+        {
+          "type": "resume",
+          "ar": "لَوْلَا حَرْفُ اِمْتِنَاعٍ لِوُجُودٍ.",
+          "fr": "{ar|لَوْلَا} est une particule d'empêchement due à la présence : une chose n'a pas lieu parce qu'une autre est là."
+        },
+        {
+          "type": "example",
+          "ar": "لَوْلَا الْهَوَاءُ لَهَلَكَ النَّاسُ.",
+          "fr": "Sans l'air, les gens périraient."
+        },
+        {
+          "type": "note",
+          "text": "Le professeur l'appelle {ar|حَرْفُ اِمْتِنَاعٍ لِوُجُودٍ} : {ar|اِمْتِنَاعٌ} (la non-réalisation) à cause de {ar|وُجُودٌ} (la présence)."
+        }
+      ]
+    },
+    { "id": "medine-t4.l05.grammar-3#2", "type": "present", "item": "w:lawla" },
+    {
+      "id": "medine-t4.l05.grammar-3#3",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:lawla",
+      "distractors": ["w:ila", "w:maa-2"]
+    },
+    { "id": "medine-t4.l05.grammar-3#4", "type": "present", "item": "w:lawma" },
+    {
+      "id": "medine-t4.l05.grammar-3#5",
+      "type": "tip",
+      "title": "Que dit la phrase ?",
+      "blocks": [
+        {
+          "type": "breakdown",
+          "ar": "لَوْلَا الْإِسْلَامُ لَهَلَكَ النَّاسُ",
+          "fr": "sans l'islam, les gens auraient péri",
+          "parts": [
+            { "ar": "لَوْلَا", "fr": "la particule : « sans… »" },
+            { "ar": "الْإِسْلَامُ", "fr": "ce qui est là : la condition ({ar|الشَّرْطُ})" },
+            { "ar": "لَهَلَكَ النَّاسُ", "fr": "ce qui n'arrive pas : la réponse ({ar|جَوَابُ الشَّرْطِ})" }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "C'est l'exemple du professeur. L'islam est là, donc les gens n'ont pas péri : la phrase dit le contraire de ce qui est arrivé."
+        },
+        {
+          "type": "note",
+          "text": "Le même exemple se dit avec {ar|لَوْمَا} : {ar|لَوْمَا الْإِسْلَامُ لَهَلَكَ النَّاسُ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l05.grammar-3#6",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|لَوْلَا الْهَوَاءُ لَهَلَكَ النَّاسُ} ?" },
+      "choices": [
+        { "fr": "Sans l'air, les gens périraient." },
+        { "fr": "Les gens ont péri à cause de l'air." },
+        { "fr": "L'air n'existe pas." }
+      ],
+      "answer": 0,
+      "explain": "L'air est là : les gens ne périssent donc pas. {ar|لَوْلَا} dit que la chose (ici la mort) n'a pas lieu à cause de la présence de l'air."
+    },
+    {
+      "id": "medine-t4.l05.grammar-3#7",
+      "type": "spot",
+      "instruction": "Touche la particule qui veut dire « sans… ».",
+      "words": ["لَوْلَا", "الْمَطَرُ", "لَذَهَبْنَا", "إِلَى", "الْمَعْهَدِ"],
+      "answers": [0],
+      "fr": "Sans la pluie, nous serions allés à l'institut.",
+      "explain": "{ar|لَوْلَا} : « sans… ». La pluie est là, donc nous ne sommes pas allés à l'institut."
+    },
+    {
+      "id": "medine-t4.l05.grammar-3#8",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|لَوْلَا الْمَاءُ لَهَلَكَ النَّاسُ}, les gens ont péri." },
+      "answer": false,
+      "explain": "Non : l'eau est là, donc les gens n'ont pas péri. La phrase dit ce qui serait arrivé sans l'eau."
+    },
+    {
+      "id": "medine-t4.l05.grammar-3#9",
+      "type": "order",
+      "fr": "Sans l'eau, les gens périraient.",
+      "answers": [["لَوْلَا", "الْمَاءُ", "لَهَلَكَ", "النَّاسُ"]],
+      "punctuation": ".",
+      "explain": "{ar|لَوْلَا} + le sujet ({ar|الْمَاءُ}, au nominatif) + la réponse avec {ar|لَ} ({ar|لَهَلَكَ النَّاسُ})."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "medine-t4.l05.vocab-1",
+  "type": "vocabulary",
+  "title": "Le courant et la route",
+  "icon": "road",
+  "screens": [
+    { "id": "medine-t4.l05.vocab-1#1", "type": "present", "item": "w:kahraba" },
+    { "id": "medine-t4.l05.vocab-1#2", "type": "present", "item": "w:munataf" },
+    {
+      "id": "medine-t4.l05.vocab-1#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:kahraba",
+      "distractors": ["w:nur", "w:jidar"]
+    },
+    { "id": "medine-t4.l05.vocab-1#4", "type": "present", "item": "w:jisr" },
+    {
+      "id": "medine-t4.l05.vocab-1#5",
+      "type": "question",
+      "prompt": { "ar": "مَا جَمْعُ جِسْرٍ؟" },
+      "choices": [ { "ar": "جُسُورٌ" }, { "ar": "جِدَارٌ" }, { "ar": "كَهْرَبَاءُ" } ],
+      "answer": 0,
+      "hint": "Quel est le pluriel de {ar|جِسْرٍ} ?",
+      "explain": "Le professeur donne {ar|جُسُورٌ} comme pluriel de {ar|جِسْرٌ} (« un pont »). {ar|جِدَارٌ} veut dire « un mur » et {ar|كَهْرَبَاءُ} « l'électricité »."
+    },
+    { "id": "medine-t4.l05.vocab-1#6", "type": "present", "item": "w:tawaqqafa" },
+    { "id": "medine-t4.l05.vocab-1#7", "type": "present", "item": "w:muruur" },
+    {
+      "id": "medine-t4.l05.vocab-1#8",
+      "type": "fill_gap",
+      "sentence": "{0} الْمُرُورُ فِي الطَّرِيقِ.",
+      "fr": "La circulation s'est arrêtée sur la route.",
+      "gaps": [ { "answers": ["تَوَقَّفَ"] } ],
+      "options": ["تَوَقَّفَ", "اِنْصَرَفَ", "اِنْفَتَحَ"],
+      "explain": "Le sens demandé est « s'arrêter » : {ar|تَوَقَّفَ}. {ar|اِنْصَرَفَ} veut dire « partir » et {ar|اِنْفَتَحَ} « s'ouvrir »."
+    },
+    { "id": "medine-t4.l05.vocab-1#9", "type": "present", "item": "w:anif" },
+    {
+      "id": "medine-t4.l05.vocab-1#10",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:muruur",
+      "distractors": ["w:jisr", "w:munataf"]
+    },
+    {
+      "id": "medine-t4.l05.vocab-1#11",
+      "type": "spot",
+      "instruction": "Touche le mot qui veut dire « un virage ».",
+      "words": ["بَعْدَ", "الْجِسْرِ", "مُنْعَطَفٌ"],
+      "answers": [2],
+      "fr": "Après le pont, il y a un virage.",
+      "explain": "{ar|مُنْعَطَفٌ} : « un virage ». {ar|الْجِسْرِ} est « le pont »."
+    },
+    { "id": "medine-t4.l05.vocab-1#12", "type": "typing", "ask": "fr", "item": "w:kahraba" }
+  ]
+}

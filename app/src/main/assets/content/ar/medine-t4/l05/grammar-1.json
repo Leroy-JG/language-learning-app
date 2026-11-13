@@ -1,0 +1,137 @@
+{
+  "id": "medine-t4.l05.grammar-1",
+  "type": "grammar",
+  "title": "La mesure {ar|اِنْفَعَلَ}",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l05.grammar-1#1",
+      "type": "tip",
+      "title": "La mesure {ar|اِنْفَعَلَ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur présente la mesure {ar|اِنْفَعَلَ} : c'est le verbe de trois lettres {ar|فَعَلَ} avec deux lettres ajoutées devant, la hamza et le {ar|ن}."
+        },
+        {
+          "type": "breakdown",
+          "ar": "اِنْفَعَلَ",
+          "fr": "la mesure à deux lettres ajoutées",
+          "parts": [
+            { "ar": "اِنْ", "fr": "les deux lettres ajoutées devant : la hamza et le nūn" },
+            { "ar": "فَعَلَ", "fr": "les trois lettres de la racine" }
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "فِي اِنْفَعَلَ حَرْفَانِ زَائِدَانِ: الْهَمْزَةُ وَالنُّونُ قَبْلَ الْفَاءِ.",
+          "fr": "Dans {ar|اِنْفَعَلَ}, il y a deux lettres ajoutées : la hamza et le nūn, avant le {ar|ف}."
+        },
+        {
+          "type": "note",
+          "text": "La hamza du début est une hamza de liaison : elle disparaît quand un mot la précède ({ar|وَانْكَسَرَ})."
+        }
+      ]
+    },
+    { "id": "medine-t4.l05.grammar-1#2", "type": "present", "item": "w:infataha" },
+    {
+      "id": "medine-t4.l05.grammar-1#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:infataha",
+      "distractors": ["w:insarafa", "w:inqalaba"]
+    },
+    { "id": "medine-t4.l05.grammar-1#4", "type": "present", "item": "w:inkasara" },
+    {
+      "id": "medine-t4.l05.grammar-1#5",
+      "type": "tip",
+      "title": "Les quatre formes de {ar|اِنْفَعَلَ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne les quatre formes avec trois exemples. Le présent met {ar|يَ} devant et une kasra sur la lettre du milieu de la racine (le {ar|ع} de {ar|فَعَلَ}) ; l'impératif garde la hamza ; le nom d'action prend une kasra sur le {ar|ف} et un alif avant la dernière lettre."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action"],
+          "rows": [
+            ["{ar|اِنْفَعَلَ}", "{ar|يَنْفَعِلُ}", "{ar|اِنْفَعِلْ}", "{ar|اِنْفِعَالٌ}"],
+            ["{ar|اِنْصَرَفَ}", "{ar|يَنْصَرِفُ}", "{ar|اِنْصَرِفْ}", "{ar|اِنْصِرَافٌ}"],
+            ["{ar|اِنْفَتَحَ}", "{ar|يَنْفَتِحُ}", "{ar|اِنْفَتِحْ}", "{ar|اِنْفِتَاحٌ}"],
+            ["{ar|اِنْكَسَرَ}", "{ar|يَنْكَسِرُ}", "{ar|اِنْكَسِرْ}", "{ar|اِنْكِسَارٌ}"]
+          ]
+        },
+        {
+          "type": "rappel",
+          "ar": "يُضَمُّ أَوَّلُ الْفِعْلِ الْمُضَارِعِ إِذَا كَانَ مَاضِيهِ عَلَى أَرْبَعَةِ أَحْرُفٍ.",
+          "fr": "On met une damma sur la première lettre du présent quand le passé a quatre lettres."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le passé {ar|اِنْفَعَلَ} a cinq lettres : le présent garde donc la fatha ({ar|يَنْفَعِلُ}), pas la damma."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur écrit le nom d'action à l'accusatif ({ar|اِنْفِعَالًا}) dans ses diapositives. Ici on l'écrit au nominatif, comme une carte de vocabulaire : le mot est le même."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l05.grammar-1#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِنْصَرَفَ",
+      "answers": ["يَنْصَرِفُ"],
+      "fr": "il est parti",
+      "instruction": "Écris le présent de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|يَ} + le passé sans sa hamza, avec une kasra sur la lettre du milieu de la racine : {ar|يَنْصَرِفُ}."
+    },
+    {
+      "id": "medine-t4.l05.grammar-1#7",
+      "type": "question",
+      "prompt": { "ar": "مَا فِعْلُ الْأَمْرِ مِنْ اِنْفَتَحَ؟" },
+      "choices": [ { "ar": "اِنْفَتِحْ" }, { "ar": "يَنْفَتِحُ" }, { "ar": "اِنْفِتَاحٌ" } ],
+      "answer": 0,
+      "hint": "Quel est l'impératif de {ar|اِنْفَتَحَ} ?",
+      "explain": "L'impératif garde la hamza et met un sukūn final : {ar|اِنْفَتِحْ}. {ar|يَنْفَتِحُ} est le présent et {ar|اِنْفِتَاحٌ} le nom d'action."
+    },
+    {
+      "id": "medine-t4.l05.grammar-1#8",
+      "type": "sort",
+      "categories": [ { "fr": "le passé" }, { "fr": "le présent" }, { "fr": "le nom d'action" } ],
+      "cards": [
+        { "ar": "اِنْصَرَفَ", "category": 0 },
+        { "ar": "اِنْفَتَحَ", "category": 0 },
+        { "ar": "يَنْصَرِفُ", "category": 1 },
+        { "ar": "يَنْكَسِرُ", "category": 1 },
+        { "ar": "اِنْصِرَافٌ", "category": 2 },
+        { "ar": "اِنْكِسَارٌ", "category": 2 }
+      ],
+      "instruction": "Passé, présent ou nom d'action ?",
+      "explain": "Le présent commence par {ar|يَ}. Le nom d'action a un alif avant la dernière lettre. Le passé est le verbe tout simple."
+    },
+    {
+      "id": "medine-t4.l05.grammar-1#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِنْكَسَرَ",
+      "answers": ["اِنْكِسَارٌ", "اِنْكِسَارًا"],
+      "fr": "il s'est cassé",
+      "instruction": "Écris le nom d'action de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Une kasra sur le {ar|ك} et un alif avant la dernière lettre : {ar|اِنْكِسَارٌ}. Le professeur l'écrit aussi à l'accusatif : {ar|اِنْكِسَارًا}."
+    },
+    {
+      "id": "medine-t4.l05.grammar-1#10",
+      "type": "fill_gap",
+      "sentence": "{0} مِنْ هُنَا يَا وَلَدُ.",
+      "fr": "Va-t'en d'ici, mon garçon !",
+      "gaps": [ { "answers": ["اِنْصَرِفْ"] } ],
+      "options": ["اِنْصَرِفْ", "يَنْصَرِفُ", "اِنْصِرَافٌ"],
+      "explain": "On parle à quelqu'un : il faut l'impératif, {ar|اِنْصَرِفْ}. Le présent et le nom d'action ne donnent pas un ordre."
+    },
+    { "id": "medine-t4.l05.grammar-1#11", "type": "typing", "ask": "fr", "item": "w:inkasara" }
+  ]
+}
