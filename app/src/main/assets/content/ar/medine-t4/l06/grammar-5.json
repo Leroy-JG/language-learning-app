@@ -1,0 +1,133 @@
+{
+  "id": "medine-t4.l06.grammar-5",
+  "type": "grammar",
+  "title": "Le {ar|و} et la hamza deviennent {ar|ت}",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l06.grammar-5#1",
+      "type": "tip",
+      "title": "Après {ar|و} : le {ar|و} devient {ar|ت}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand la 1ʳᵉ lettre de la racine est un {ar|و}, elle devient {ar|ت} et se fond dans le {ar|ت} de la mesure : on lit un seul {ar|ت} doublé (une shadda)."
+        },
+        {
+          "type": "resume",
+          "ar": "إِذَا كَانَتْ فَاءُ اِفْتَعَلَ وَاوًا أُبْدِلَتْ تَاءً.",
+          "fr": "Si la 1ʳᵉ lettre de {ar|اِفْتَعَلَ} est un {ar|و}, elle est remplacée par un {ar|ت}."
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "Mesure {ar|اِفْتَعَلَ}", "Ce qui s'est passé"],
+          "rows": [
+            ["{ar|وَقَى}", "{ar|اِتَّقَى}", "{ar|و} + {ar|ت} : {ar|ت} doublé"],
+            ["{ar|وَصَلَ}", "{ar|اِتَّصَلَ}", "{ar|و} + {ar|ت} : {ar|ت} doublé"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Les racines {ar|و} {ar|ح} {ar|د} et {ar|و} {ar|ف} {ar|ق} donnent de même {ar|اِتَّحَدَ} et {ar|اِتَّفَقَ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l06.grammar-5#2",
+      "type": "tip",
+      "title": "Une hamza peut aussi devenir {ar|ت}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne un exemple de verbe dont la 1ʳᵉ lettre est une hamza : {ar|اِتَّخَذَ}, de {ar|أَخَذَ}. À l'origine, c'était {ar|اِئْتَخَذَ} ; la hamza s'est fondue dans le {ar|ت}."
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "À l'origine", "Mesure {ar|اِفْتَعَلَ}"],
+          "rows": [["{ar|أَخَذَ}", "{ar|اِئْتَخَذَ}", "{ar|اِتَّخَذَ}"]]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Ce n'est pas le cas de tous les verbes à hamza : dans d'autres verbes, la hamza reste, par exemple {ar|اِئْتَمَرَ} (« se concerter »). Le professeur ne donne ici que l'exemple de {ar|اِتَّخَذَ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l06.grammar-5#3",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|اِتَّقَى}, quelle est la 1ʳᵉ lettre de la racine ?" },
+      "choices": [ { "fr": "{ar|و}" }, { "fr": "{ar|ت}" }, { "fr": "{ar|ق}" } ],
+      "answer": 0,
+      "explain": "La racine de {ar|اِتَّقَى} est {ar|وَقَى} : {ar|و} {ar|ق} {ar|ي}. Le {ar|و} est devenu {ar|ت} et s'est fondu dans le {ar|ت} de la mesure."
+    },
+    {
+      "id": "medine-t4.l06.grammar-5#4",
+      "type": "sort",
+      "categories": [ { "ar": "د" }, { "ar": "ط" }, { "ar": "ت" } ],
+      "cards": [
+        { "ar": "اِزْدَانَ", "category": 0 },
+        { "ar": "اِدَّكَرَ", "category": 0 },
+        { "ar": "اِصْطَبَرَ", "category": 1 },
+        { "ar": "اِطَّلَعَ", "category": 1 },
+        { "ar": "اِتَّحَدَ", "category": 2 },
+        { "ar": "اِتَّفَقَ", "category": 2 }
+      ],
+      "instruction": "Quel changement ?",
+      "explain": "Après {ar|ز} ou {ar|ذ} : {ar|د}. Après {ar|ص} ou {ar|ط} : {ar|ط}. Quand la racine commence par {ar|و} : {ar|ت} doublé."
+    },
+    {
+      "id": "medine-t4.l06.grammar-5#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "وَصَلَ",
+      "answers": ["اِتَّصَلَ"],
+      "fr": "il est arrivé",
+      "instruction": "Écris ce verbe à la mesure {ar|اِفْتَعَلَ}.",
+      "instructionAr": "اُكْتُبْ هٰذَا الْفِعْلَ عَلَى وَزْنِ اِفْتَعَلَ.",
+      "explain": "La 1ʳᵉ lettre de la racine est {ar|و} : elle devient {ar|ت}. On obtient {ar|اِتَّصَلَ}."
+    },
+    {
+      "id": "medine-t4.l06.grammar-5#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "وَقَى",
+      "answers": ["اِتَّقَى"],
+      "fr": "il a protégé",
+      "instruction": "Écris ce verbe à la mesure {ar|اِفْتَعَلَ}.",
+      "instructionAr": "اُكْتُبْ هٰذَا الْفِعْلَ عَلَى وَزْنِ اِفْتَعَلَ.",
+      "explain": "La 1ʳᵉ lettre de la racine est {ar|و} : elle devient {ar|ت}. On obtient {ar|اِتَّقَى}."
+    },
+    {
+      "id": "medine-t4.l06.grammar-5#7",
+      "type": "fill_gap",
+      "sentence": "{0} اللَّهَ يَا وَلَدُ.",
+      "fr": "Crains Allah, mon garçon !",
+      "gaps": [ { "answers": ["اِتَّقِ"] } ],
+      "options": ["اِتَّقِ", "اِتَّقَى", "يَتَّقِي"],
+      "explain": "On parle à quelqu'un : il faut l'impératif, {ar|اِتَّقِ}. Le passé et le présent ne donnent pas un ordre."
+    },
+    {
+      "id": "medine-t4.l06.grammar-5#8",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|اِتَّخَذَ}, que devient la hamza de la racine {ar|أَخَذَ} ?" },
+      "choices": [
+        { "fr": "Elle se fond dans le {ar|ت} de la mesure" },
+        { "fr": "Elle reste devant" },
+        { "fr": "Elle devient {ar|ط}" }
+      ],
+      "answer": 0,
+      "explain": "D'après le professeur, {ar|اِتَّخَذَ} vient de {ar|اِئْتَخَذَ} : la hamza s'est fondue dans le {ar|ت}."
+    },
+    { "id": "medine-t4.l06.grammar-5#9", "type": "typing", "ask": "fr", "item": "w:ittakhadha" },
+    {
+      "id": "medine-t4.l06.grammar-5#10",
+      "type": "order",
+      "fr": "Ils se sont mis d'accord sur le rendez-vous.",
+      "answers": [["اِتَّفَقُوا", "عَلَى", "الْمَوْعِدِ"]],
+      "punctuation": ".",
+      "explain": "Le verbe {ar|اِتَّفَقُوا} (au pluriel) + {ar|عَلَى} + {ar|الْمَوْعِدِ}."
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "id": "medine-t4.l06.practice-3",
+  "type": "grammar",
+  "title": "Présent, impératif, participe, nom d'action (1)",
+  "icon": "pen",
+  "screens": [
+    {
+      "id": "medine-t4.l06.practice-3#1",
+      "type": "tip",
+      "title": "Le tableau du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne une ligne modèle : {ar|اِنْتَظَرَ}. À toi de remplir les lignes de {ar|اِشْتَرَكَ}, {ar|اِمْتَحَنَ} et {ar|اِجْتَمَعَ}."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Participe actif", "Nom d'action"],
+          "rows": [["{ar|اِنْتَظَرَ}", "{ar|يَنْتَظِرُ}", "{ar|اِنْتَظِرْ}", "{ar|مُنْتَظِرٌ}", "{ar|اِنْتِظَارٌ}"]]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le livre écrit {ar|اِنْتِظَارٌ} ; les diapositives écrivent le nom d'action à l'accusatif ({ar|اِنْتِظَارًا}). Les deux sont acceptés."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l06.practice-3#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِشْتَرَكَ",
+      "answers": ["يَشْتَرِكُ"],
+      "fr": "il a participé",
+      "instruction": "Écris le présent de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|يَ} + le passé sans sa hamza, avec une kasra sur la lettre du milieu de la racine : {ar|يَشْتَرِكُ}."
+    },
+    {
+      "id": "medine-t4.l06.practice-3#3",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِشْتَرَكَ",
+      "answers": ["اِشْتَرِكْ"],
+      "fr": "il a participé",
+      "instruction": "Écris l'impératif de ce verbe (au singulier masculin).",
+      "explain": "L'impératif garde la hamza, met une kasra sur la lettre du milieu de la racine et un sukūn final : {ar|اِشْتَرِكْ}."
+    },
+    {
+      "id": "medine-t4.l06.practice-3#4",
+      "type": "question",
+      "prompt": { "ar": "مَا اسْمُ الْفَاعِلِ مِنْ اِشْتَرَكَ؟" },
+      "choices": [ { "ar": "مُشْتَرِكٌ" }, { "ar": "يَشْتَرِكُ" }, { "ar": "اِشْتِرَاكٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le participe actif de {ar|اِشْتَرَكَ} ?",
+      "explain": "Le participe actif : {ar|مُ} + le verbe sans sa hamza, avec une kasra sur la lettre du milieu de la racine : {ar|مُشْتَرِكٌ}. {ar|يَشْتَرِكُ} est le présent et {ar|اِشْتِرَاكٌ} le nom d'action."
+    },
+    {
+      "id": "medine-t4.l06.practice-3#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِمْتَحَنَ",
+      "answers": ["يَمْتَحِنُ"],
+      "fr": "il a fait passer un examen",
+      "instruction": "Écris le présent de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|يَ} + le passé sans sa hamza, avec une kasra : {ar|يَمْتَحِنُ}."
+    },
+    {
+      "id": "medine-t4.l06.practice-3#6",
+      "type": "sort",
+      "categories": [ { "fr": "le présent" }, { "fr": "l'impératif" }, { "fr": "le nom d'action" } ],
+      "cards": [
+        { "ar": "يَمْتَحِنُ", "category": 0 },
+        { "ar": "يَجْتَمِعُ", "category": 0 },
+        { "ar": "اِمْتَحِنْ", "category": 1 },
+        { "ar": "اِجْتَمِعْ", "category": 1 },
+        { "ar": "اِمْتِحَانٌ", "category": 2 },
+        { "ar": "اِجْتِمَاعٌ", "category": 2 }
+      ],
+      "instruction": "Quelle forme ?",
+      "explain": "Le présent commence par {ar|يَ}. L'impératif garde la hamza et finit par un sukūn. Le nom d'action a une kasra sur le {ar|ت} ajouté et un alif avant la dernière lettre."
+    },
+    {
+      "id": "medine-t4.l06.practice-3#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِجْتَمَعَ",
+      "answers": ["مُجْتَمِعٌ"],
+      "fr": "il s'est réuni",
+      "instruction": "Écris le participe actif de ce verbe.",
+      "instructionAr": "اُكْتُبِ اسْمَ الْفَاعِلِ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|مُ} + le verbe sans sa hamza, avec une kasra sur la lettre du milieu de la racine : {ar|مُجْتَمِعٌ}."
+    },
+    {
+      "id": "medine-t4.l06.practice-3#8",
+      "type": "question",
+      "prompt": { "fr": "Dans le nom d'action {ar|اِمْتِحَانٌ}, quelle voyelle porte le {ar|ت} ajouté ?" },
+      "choices": [ { "fr": "une kasra" }, { "fr": "une fatha" }, { "fr": "une damma" } ],
+      "answer": 0,
+      "explain": "Le nom d'action de {ar|اِفْتَعَلَ} est {ar|اِفْتِعَالٌ} : le {ar|ت} ajouté porte une kasra, et la 1ʳᵉ lettre de la racine ({ar|م}) un sukūn."
+    },
+    {
+      "id": "medine-t4.l06.practice-3#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِشْتَرَكَ",
+      "answers": ["اِشْتِرَاكٌ", "اِشْتِرَاكًا"],
+      "fr": "il a participé",
+      "instruction": "Écris le nom d'action de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Une kasra sur le {ar|ت} ajouté et un alif avant la dernière lettre : {ar|اِشْتِرَاكٌ}."
+    }
+  ]
+}

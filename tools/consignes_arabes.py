@@ -136,6 +136,11 @@ CONSIGNES = {
     "Voici un verbe. Écris son nom d'action.": "هٰذَا فِعْلٌ. اُكْتُبْ مَصْدَرَهُ.",
     "Écris le nom d'action de ce verbe, sur la mesure {ar|فِعَالَةٌ}.": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ عَلَى وَزْنِ فِعَالَةٍ.",
     "Écris le nom d'action de ce verbe, de la mesure {ar|فِعَالٌ}.": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ عَلَى وَزْنِ فِعَالٍ.",
+    # ---- tome 4, chapitre 6 (palier 6) : sur le modèle des formules du chapitre 5
+    "Touche le verbe de la mesure {ar|اِفْتَعَلَ}.": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ اِفْتَعَلَ.",
+    "Touche tous les verbes de la mesure {ar|اِفْتَعَلَ}.": "عَيِّنِ الْأَفْعَالَ الَّتِي عَلَى وَزْنِ اِفْتَعَلَ.",
+    "Touche le verbe de la mesure {ar|تَفَاعَلَ}.": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ تَفَاعَلَ.",
+    "Écris ce verbe à la mesure {ar|اِفْتَعَلَ}.": "اُكْتُبْ هٰذَا الْفِعْلَ عَلَى وَزْنِ اِفْتَعَلَ.",
 }
 
 # Une consigne dont le terme arabe n'est enseigné qu'à partir d'un chapitre n'est écrite qu'à partir de celui-ci.
@@ -150,6 +155,9 @@ A_PARTIR_DE = {
     "Touche le prédicat de {ar|أَصْبَحَ}.": "l17",
     "Touche le verbe de la mesure {ar|اِنْفَعَلَ}.": "l05",
     "Écris le verbe de résultat de ce verbe.": "l05",
+    "Touche le verbe de la mesure {ar|اِفْتَعَلَ}.": "l06",
+    "Touche tous les verbes de la mesure {ar|اِفْتَعَلَ}.": "l06",
+    "Écris ce verbe à la mesure {ar|اِفْتَعَلَ}.": "l06",
 }
 
 # « Écris le nom d'outil de ce verbe, sur le modèle {ar|مِفْعَلَةٌ}. » : le modèle est repris tel quel.

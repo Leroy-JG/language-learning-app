@@ -1,0 +1,122 @@
+{
+  "id": "medine-t4.l06.practice-10",
+  "type": "grammar",
+  "title": "Entrer {ar|ظَنَّ} sur la phrase",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t4.l06.practice-10#1",
+      "type": "tip",
+      "title": "Comment faire",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne une phrase nominale et la forme de {ar|ظَنَّ} à mettre devant. On met le verbe, puis le sujet à l'accusatif, puis le prédicat à l'accusatif. Si le sujet était un pronom séparé ({ar|أَنْتَ}, {ar|هُوَ}, {ar|أَنَا}), il devient un pronom attaché au verbe ({ar|أَظُنُّكَ}, {ar|أَظُنُّهُ}, {ar|أَظُنُّنِي})."
+        },
+        {
+          "type": "table",
+          "header": ["Phrase nominale", "Avec {ar|ظَنَّ}"],
+          "rows": [["{ar|حَامِدٌ مَرِيضٌ.}", "{ar|ظَنَنْتُ حَامِدًا مَرِيضًا.}"]]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l06.practice-10#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "الطَّائِرَةُ مُتَأَخِّرَةٌ.",
+      "answers": ["أَظُنُّ الطَّائِرَةَ مُتَأَخِّرَةً."],
+      "fr": "L'avion est en retard.",
+      "instruction": "Mets {ar|أَظُنُّ} devant la phrase.",
+      "explain": "Le sujet {ar|الطَّائِرَةَ} et le prédicat {ar|مُتَأَخِّرَةً} passent à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l06.practice-10#3",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَنْتَ مَرِيضٌ.",
+      "answers": ["أَظُنُّكَ مَرِيضًا."],
+      "fr": "Tu es malade.",
+      "instruction": "Mets {ar|أَظُنُّ} devant la phrase.",
+      "explain": "Le pronom séparé {ar|أَنْتَ} devient le pronom attaché {ar|كَ} (1ᵉʳ complément) ; {ar|مَرِيضًا} est le 2ᵉ complément."
+    },
+    {
+      "id": "medine-t4.l06.practice-10#4",
+      "type": "question",
+      "prompt": { "ar": "هُمْ رَاسِبُونَ. نَظُنُّ..." },
+      "choices": [
+        { "ar": "نَظُنُّهُمْ رَاسِبِينَ." },
+        { "ar": "نَظُنُّهُمْ رَاسِبُونَ." },
+        { "ar": "نَظُنُّهُمْ رَاسِبًا." }
+      ],
+      "answer": 0,
+      "hint": "« Ils sont recalés. » Mets {ar|نَظُنُّ} devant la phrase.",
+      "explain": "Le pronom {ar|هُمْ} devient attaché ({ar|نَظُنُّهُمْ}) et le prédicat passe à l'accusatif : le pluriel masculin sain prend {ar|◌ِينَ}."
+    },
+    {
+      "id": "medine-t4.l06.practice-10#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "هُوَ مُسْلِمٌ.",
+      "answers": ["أَتَظُنِّينَهُ مُسْلِمًا؟"],
+      "fr": "Il est musulman.",
+      "instruction": "Mets {ar|أَتَظُنِّينَ} devant la phrase.",
+      "explain": "{ar|أَتَظُنِّينَ} (tu penses, au féminin) + le pronom attaché {ar|هُ} + le prédicat {ar|مُسْلِمًا}, à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l06.practice-10#6",
+      "type": "question",
+      "prompt": { "ar": "زَمِيلَاكَ نَاجِحَانِ. أَظُنُّ..." },
+      "choices": [
+        { "ar": "زَمِيلَيْكَ نَاجِحَيْنِ." },
+        { "ar": "زَمِيلَاكَ نَاجِحَانِ." },
+        { "ar": "زَمِيلَيْكَ نَاجِحَانِ." }
+      ],
+      "answer": 0,
+      "hint": "« Tes deux camarades ont réussi. » Mets {ar|أَظُنُّ} devant la phrase.",
+      "explain": "Le sujet et le prédicat passent à l'accusatif. Au duel, l'accusatif se termine par {ar|◌َيْنِ} : {ar|زَمِيلَيْكَ نَاجِحَيْنِ}."
+    },
+    {
+      "id": "medine-t4.l06.practice-10#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "الِاخْتِبَارُ سَهْلٌ.",
+      "answers": ["أَتَظُنُّ الِاخْتِبَارَ سَهْلًا؟"],
+      "fr": "L'examen est facile.",
+      "instruction": "Mets {ar|أَتَظُنُّ} devant la phrase.",
+      "explain": "{ar|أَتَظُنُّ} (penses-tu ?) + {ar|الِاخْتِبَارَ} + {ar|سَهْلًا}, tous deux à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l06.practice-10#8",
+      "type": "question",
+      "prompt": {
+        "fr": "Dans {ar|أَظُنُّ الطَّالِبَاتِ مُجْتَهِدَاتٍ}, quelle terminaison a le pluriel féminin sain à l'accusatif ?"
+      },
+      "choices": [ { "fr": "une kasra avec tanwin" }, { "fr": "une fatha avec tanwin" }, { "fr": "une damma avec tanwin" } ],
+      "answer": 0,
+      "explain": "Le pluriel féminin sain a la kasra à l'accusatif : {ar|مُجْتَهِدَاتٍ} (la fatha est remplacée par la kasra), comme {ar|الطَّالِبَاتِ}."
+    },
+    {
+      "id": "medine-t4.l06.practice-10#9",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|ظَنَنْتُ الْمُدَرِّسَ يَتَأَخَّرُ الْيَوْمَ}, quel est le deuxième complément ?" },
+      "choices": [
+        { "fr": "la phrase {ar|يَتَأَخَّرُ الْيَوْمَ}" },
+        { "fr": "le mot {ar|الْيَوْمَ} seul" },
+        { "fr": "le mot {ar|الْمُدَرِّسَ}" }
+      ],
+      "answer": 0,
+      "explain": "Le prédicat de la phrase d'origine ({ar|الْمُدَرِّسُ يَتَأَخَّرُ الْيَوْمَ}) est la phrase verbale {ar|يَتَأَخَّرُ الْيَوْمَ} : c'est le deuxième complément."
+    },
+    {
+      "id": "medine-t4.l06.practice-10#10",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَنَا ضَعِيفٌ.",
+      "answers": ["أَتَظُنُّنِي ضَعِيفًا؟"],
+      "fr": "Je suis faible.",
+      "instruction": "Mets {ar|أَتَظُنُّ} devant la phrase.",
+      "explain": "{ar|أَتَظُنُّ} + le pronom attaché {ar|نِي} (avec le {ar|ن} de protection) + le prédicat {ar|ضَعِيفًا} à l'accusatif."
+    }
+  ]
+}

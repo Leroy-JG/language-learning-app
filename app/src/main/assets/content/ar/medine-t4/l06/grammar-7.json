@@ -1,0 +1,146 @@
+{
+  "id": "medine-t4.l06.grammar-7",
+  "type": "grammar",
+  "title": "{ar|ظَنَّ} et ses deux compléments",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t4.l06.grammar-7#1",
+      "type": "tip",
+      "title": "Un verbe à deux compléments : {ar|ظَنَّ}",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "أَكْثَرُ مَا يَتَعَدَّى الْفِعْلُ إِلَى ثَلَاثَةِ مَفَاعِيلَ.",
+          "fr": "Un verbe transitif a au plus trois compléments d'objet."
+        },
+        {
+          "type": "table",
+          "header": ["Nombre de compléments", "Exemple du professeur"],
+          "rows": [
+            ["un seul", "{ar|قَرَأْتُ الْكِتَابَ} (« j'ai lu le livre »)"],
+            ["deux", "{ar|ظَنَنْتُ زَيْدًا عَالِمًا} (« j'ai pensé que Zayd était savant »)"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Les deux compléments de {ar|ظَنَّ} ne sont pas deux choses différentes, comme dans « il a donné un livre à Yāsir » : ils forment à eux deux une phrase, « Zayd est savant »."
+        },
+        {
+          "type": "resume",
+          "ar": "ظَنَّ مِنْ أَفْعَالِ الْقُلُوبِ الَّتِي تَنْصِبُ مَفْعُولَيْنِ أَصْلُهُمَا مُبْتَدَأٌ وَخَبَرٌ.",
+          "fr": "{ar|ظَنَّ} fait partie des verbes de l'esprit, qui mettent deux compléments à l'accusatif ; ces deux compléments étaient à l'origine un sujet et son prédicat."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l06.grammar-7#2",
+      "type": "tip",
+      "title": "De la phrase nominale à {ar|أَظُنُّ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "On part d'une phrase nominale, on met {ar|ظَنَّ} devant : le sujet et le prédicat passent à l'accusatif. Le professeur dit que ce verbe indique qu'une chose est probable (« je pense que… ») ; le plus souvent, ce n'est pas une certitude."
+        },
+        {
+          "type": "table",
+          "header": ["Phrase nominale", "Avec {ar|ظَنَّ}", "Sens"],
+          "rows": [
+            ["{ar|زَيْدٌ مَرِيضٌ}", "{ar|أَظُنُّ زَيْدًا مَرِيضًا}", "Je pense que Zayd est malade."],
+            ["{ar|زَيْدٌ عَالِمٌ}", "{ar|أَظُنُّ زَيْدًا عَالِمًا}", "Je pense que Zayd est savant."],
+            [
+              "{ar|الِامْتِحَانُ قَرِيبٌ}",
+              "{ar|أَظُنُّ الِامْتِحَانَ قَرِيبًا}",
+              "Je pense que l'examen est proche."
+            ]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "وَيُفِيدُ رُجْحَانَ وُقُوعِ الشَّيْءِ.",
+          "fr": "Il indique qu'il est plus probable qu'une chose ait lieu."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le deuxième complément peut aussi être une phrase : {ar|أَظُنُّ الْمُدِيرَ يَأْتِي غَدًا} (« je pense que le directeur viendra demain »)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l06.grammar-7#3",
+      "type": "tip",
+      "title": "L'analyse du professeur",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Mot", "Dans {ar|زَيْدٌ مَرِيضٌ}", "Dans {ar|أَظُنُّ زَيْدًا مَرِيضًا}"],
+          "rows": [
+            ["{ar|زَيْدٌ} / {ar|زَيْدًا}", "{ar|مُبْتَدَأٌ}", "{ar|مَفْعُولٌ بِهِ أَوَّلُ}"],
+            ["{ar|مَرِيضٌ} / {ar|مَرِيضًا}", "{ar|خَبَرٌ}", "{ar|مَفْعُولٌ بِهِ ثَانٍ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le sujet devient le premier complément, le prédicat le deuxième. L'exemple du {ar|إِذَا} de surprise l'a déjà montré : {ar|ظَنَنْتُكَ مُدَرِّسًا} (le {ar|ك} est le premier complément, {ar|مُدَرِّسًا} le deuxième)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l06.grammar-7#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|أَظُنُّ زَيْدًا مَرِيضًا}, que sont {ar|زَيْدًا} et {ar|مَرِيضًا} ?" },
+      "choices": [
+        { "fr": "Deux compléments d'objet à l'accusatif" },
+        { "fr": "Un sujet et un prédicat au nominatif" },
+        { "fr": "Un complément d'objet et un état" }
+      ],
+      "answer": 0,
+      "explain": "Après {ar|ظَنَّ}, le sujet et le prédicat de la phrase d'origine deviennent deux compléments d'objet, tous les deux à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l06.grammar-7#5",
+      "type": "spot",
+      "instruction": "Touche le premier complément d'objet.",
+      "words": ["أَظُنُّ", "الِاخْتِبَارَ", "سَهْلًا"],
+      "answers": [1],
+      "fr": "Je pense que l'examen est facile.",
+      "explain": "{ar|الِاخْتِبَارَ} (« l'examen ») est le sujet de la phrase d'origine ({ar|الِاخْتِبَارُ سَهْلٌ}) : c'est le premier complément. {ar|سَهْلًا} est le deuxième."
+    },
+    {
+      "id": "medine-t4.l06.grammar-7#6",
+      "type": "spot",
+      "instruction": "Touche le deuxième complément d'objet.",
+      "words": ["ظَنَنْتُ", "حَامِدًا", "مَرِيضًا"],
+      "answers": [2],
+      "fr": "J'ai pensé que Ḥāmid était malade.",
+      "explain": "{ar|مَرِيضًا} est le prédicat de la phrase d'origine ({ar|حَامِدٌ مَرِيضٌ}) : c'est le deuxième complément. {ar|حَامِدًا} est le premier."
+    },
+    {
+      "id": "medine-t4.l06.grammar-7#7",
+      "type": "fill_gap",
+      "sentence": "{0} الِاخْتِبَارَ سَهْلًا.",
+      "fr": "Je pense que l'examen est facile.",
+      "gaps": [ { "answers": ["أَظُنُّ"] } ],
+      "options": ["أَظُنُّ", "أَذْهَبُ", "أَكْتُبُ"],
+      "explain": "Pour dire « je pense que », on met {ar|أَظُنُّ} devant la phrase : les deux mots restent à l'accusatif. {ar|أَذْهَبُ} veut dire « je vais » et {ar|أَكْتُبُ} « j'écris »."
+    },
+    {
+      "id": "medine-t4.l06.grammar-7#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je pense que l'examen est proche.",
+      "answers": ["أَظُنُّ الِامْتِحَانَ قَرِيبًا.", "أَظُنُّ الِاخْتِبَارَ قَرِيبًا."],
+      "explain": "{ar|أَظُنُّ} + {ar|الِامْتِحَانَ} (1ᵉʳ complément) + {ar|قَرِيبًا} (2ᵉ complément), tous deux à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l06.grammar-7#9",
+      "type": "order",
+      "fr": "J'ai pensé que Zayd était malade.",
+      "answers": [["ظَنَنْتُ", "زَيْدًا", "مَرِيضًا"]],
+      "punctuation": ".",
+      "explain": "{ar|ظَنَنْتُ} + le premier complément {ar|زَيْدًا} + le deuxième {ar|مَرِيضًا}."
+    }
+  ]
+}

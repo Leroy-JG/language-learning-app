@@ -1,0 +1,42 @@
+{
+  "id": "medine-t4.l06.vocab-9",
+  "type": "vocabulary",
+  "title": "Se remplir, s'élever",
+  "icon": "cup",
+  "screens": [
+    { "id": "medine-t4.l06.vocab-9#1", "type": "present", "item": "w:malaa" },
+    { "id": "medine-t4.l06.vocab-9#2", "type": "present", "item": "w:imtalaa" },
+    {
+      "id": "medine-t4.l06.vocab-9#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:imtalaa",
+      "distractors": ["w:inkasara", "w:infataha"]
+    },
+    { "id": "medine-t4.l06.vocab-9#4", "type": "present", "item": "w:irtafaa" },
+    {
+      "id": "medine-t4.l06.vocab-9#5",
+      "type": "fill_gap",
+      "sentence": "{0} الْكُوبُ.",
+      "fr": "Le verre s'est rempli.",
+      "gaps": [ { "answers": ["اِمْتَلَأَ"] } ],
+      "options": ["اِمْتَلَأَ", "اِنْكَسَرَ", "اِنْفَتَحَ"],
+      "explain": "Le sens demandé est « se remplir » : {ar|اِمْتَلَأَ}. {ar|اِنْكَسَرَ} veut dire « se casser » et {ar|اِنْفَتَحَ} « s'ouvrir »."
+    },
+    {
+      "id": "medine-t4.l06.vocab-9#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:malaa", "w:imtalaa", "w:irtafaa", "w:ibtasama"]
+    },
+    { "id": "medine-t4.l06.vocab-9#7", "type": "typing", "ask": "fr", "item": "w:irtafaa" },
+    {
+      "id": "medine-t4.l06.vocab-9#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le bruit a monté.",
+      "answers": ["اِرْتَفَعَ الصَّوْتُ."],
+      "explain": "{ar|اِرْتَفَعَ} (il s'est élevé) + le sujet {ar|الصَّوْتُ}, au nominatif."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": "medine-t4.l06.vocab-8",
+  "type": "vocabulary",
+  "title": "Dans la bibliothèque",
+  "icon": "books",
+  "screens": [
+    { "id": "medine-t4.l06.vocab-8#1", "type": "present", "item": "w:muftaraq" },
+    {
+      "id": "medine-t4.l06.vocab-8#2",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:muftaraq",
+      "distractors": ["w:shari", "w:tariq"]
+    },
+    { "id": "medine-t4.l06.vocab-8#3", "type": "present", "item": "w:lisan-arab" },
+    { "id": "medine-t4.l06.vocab-8#4", "type": "present", "item": "w:ikhtara" },
+    { "id": "medine-t4.l06.vocab-8#5", "type": "present", "item": "w:iktafa" },
+    {
+      "id": "medine-t4.l06.vocab-8#6",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدٌ كِتَابًا.",
+      "fr": "Zayd a choisi un livre.",
+      "gaps": [ { "answers": ["اِخْتَارَ"] } ],
+      "options": ["اِخْتَارَ", "اِبْتَسَمَ", "اِضْطَرَبَ"],
+      "explain": "Le sens demandé est « choisir » : {ar|اِخْتَارَ}. {ar|اِبْتَسَمَ} veut dire « sourire » et {ar|اِضْطَرَبَ} « s'agiter »."
+    },
+    {
+      "id": "medine-t4.l06.vocab-8#7",
+      "type": "spot",
+      "instruction": "Touche les mots qui veulent dire « un carrefour ».",
+      "words": ["الْمَكْتَبَةُ", "عَلَى", "مُفْتَرَقِ", "الطُّرُقِ"],
+      "answers": [2, 3],
+      "fr": "La bibliothèque est au carrefour.",
+      "explain": "{ar|مُفْتَرَقِ الطُّرُقِ} : « un carrefour », une annexion de deux mots (le second au génitif)."
+    },
+    {
+      "id": "medine-t4.l06.vocab-8#8",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:muftaraq", "w:iktafa", "w:ikhtara", "w:nuskha"]
+    },
+    { "id": "medine-t4.l06.vocab-8#9", "type": "typing", "ask": "fr", "item": "w:ikhtara" }
+  ]
+}

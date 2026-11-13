@@ -1,0 +1,53 @@
+{
+  "id": "medine-t4.l06.vocab-6",
+  "type": "vocabulary",
+  "title": "Le {ar|و} devient {ar|ت}",
+  "icon": "star",
+  "screens": [
+    { "id": "medine-t4.l06.vocab-6#1", "type": "present", "item": "w:ittaqa" },
+    { "id": "medine-t4.l06.vocab-6#2", "type": "present", "item": "w:ittahada" },
+    {
+      "id": "medine-t4.l06.vocab-6#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:ittaqa",
+      "distractors": ["w:ibtasama", "w:iqtaraba"]
+    },
+    { "id": "medine-t4.l06.vocab-6#4", "type": "present", "item": "w:ittafaqa" },
+    { "id": "medine-t4.l06.vocab-6#5", "type": "present", "item": "w:ittakhadha" },
+    {
+      "id": "medine-t4.l06.vocab-6#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:ittahada", "w:ittafaqa", "w:ittakhadha", "w:ittaqa"]
+    },
+    { "id": "medine-t4.l06.vocab-6#7", "type": "present", "item": "w:ittajaha" },
+    {
+      "id": "medine-t4.l06.vocab-6#8",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدٌ إِلَى الْمَسْجِدِ.",
+      "fr": "Zayd s'est dirigé vers la mosquée.",
+      "gaps": [ { "answers": ["اِتَّجَهَ"] } ],
+      "options": ["اِتَّجَهَ", "اِتَّحَدَ", "اِتَّفَقَ"],
+      "explain": "Le sens demandé est « se diriger » : {ar|اِتَّجَهَ}, avec {ar|إِلَى}. {ar|اِتَّحَدَ} veut dire « s'unir » et {ar|اِتَّفَقَ} « se mettre d'accord »."
+    },
+    {
+      "id": "medine-t4.l06.vocab-6#9",
+      "type": "spot",
+      "instruction": "Touche le verbe qui veut dire « se mettre d'accord ».",
+      "words": ["اِتَّفَقْنَا", "عَلَى", "الْمَوْعِدِ"],
+      "answers": [0],
+      "fr": "Nous nous sommes mis d'accord sur le rendez-vous.",
+      "explain": "{ar|اِتَّفَقْنَا} : « nous nous sommes mis d'accord ». {ar|الْمَوْعِدِ} est « le rendez-vous »."
+    },
+    { "id": "medine-t4.l06.vocab-6#10", "type": "typing", "ask": "fr", "item": "w:ittafaqa" },
+    {
+      "id": "medine-t4.l06.vocab-6#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Crains Allah (à un homme).",
+      "answers": ["اِتَّقِ اللَّهَ."],
+      "explain": "L'impératif de {ar|اِتَّقَى} est {ar|اِتَّقِ} : la lettre finale tombe et la kasra du {ar|ق} (celle du présent {ar|يَتَّقِي}) reste."
+    }
+  ]
+}

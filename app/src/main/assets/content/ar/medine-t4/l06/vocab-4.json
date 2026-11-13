@@ -1,0 +1,54 @@
+{
+  "id": "medine-t4.l06.vocab-4",
+  "type": "vocabulary",
+  "title": "Le {ar|ت} devient {ar|د}",
+  "icon": "pen",
+  "screens": [
+    { "id": "medine-t4.l06.vocab-4#1", "type": "present", "item": "w:zahama" },
+    { "id": "medine-t4.l06.vocab-4#2", "type": "present", "item": "w:izdahama" },
+    {
+      "id": "medine-t4.l06.vocab-4#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:izdahama",
+      "distractors": ["w:intazara", "w:ijtamaa"]
+    },
+    {
+      "id": "medine-t4.l06.vocab-4#4",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ اِزْدَحَمَ؟" },
+      "choices": [ { "ar": "اِكْتَظَّ" }, { "ar": "اِبْتَسَمَ" }, { "ar": "اِنْتَقَلَ" } ],
+      "answer": 0,
+      "hint": "Quel est le synonyme de {ar|اِزْدَحَمَ} ?",
+      "explain": "Le professeur donne {ar|اِزْدَحَمَ} comme synonyme de {ar|اِكْتَظَّ} (« être bondé »). {ar|اِبْتَسَمَ} veut dire « sourire » et {ar|اِنْتَقَلَ} « se déplacer »."
+    },
+    { "id": "medine-t4.l06.vocab-4#5", "type": "present", "item": "w:zana" },
+    { "id": "medine-t4.l06.vocab-4#6", "type": "present", "item": "w:izdana" },
+    {
+      "id": "medine-t4.l06.vocab-4#7",
+      "type": "fill_gap",
+      "sentence": "{0} الشَّارِعُ بِالسَّيَّارَاتِ.",
+      "fr": "La rue était encombrée de voitures.",
+      "gaps": [ { "answers": ["اِزْدَحَمَ"] } ],
+      "options": ["اِزْدَحَمَ", "اِنْتَقَلَ", "اِبْتَسَمَ"],
+      "explain": "Le sens demandé est « être plein de monde » : {ar|اِزْدَحَمَ}, qui se construit avec {ar|بِ}. {ar|اِنْتَقَلَ} veut dire « se déplacer » et {ar|اِبْتَسَمَ} « sourire »."
+    },
+    { "id": "medine-t4.l06.vocab-4#8", "type": "present", "item": "w:iddakara" },
+    { "id": "medine-t4.l06.vocab-4#9", "type": "present", "item": "w:iddaa" },
+    {
+      "id": "medine-t4.l06.vocab-4#10",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:zahama", "w:izdahama", "w:zana", "w:izdana"]
+    },
+    { "id": "medine-t4.l06.vocab-4#11", "type": "typing", "ask": "fr", "item": "w:iddaa" },
+    {
+      "id": "medine-t4.l06.vocab-4#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Il a revendiqué ce qui n'est pas à lui.",
+      "answers": ["اِدَّعَى مَا لَيْسَ لَهُ."],
+      "explain": "{ar|اِدَّعَى} (il a revendiqué) + {ar|مَا لَيْسَ لَهُ} (ce qui n'est pas à lui)."
+    }
+  ]
+}

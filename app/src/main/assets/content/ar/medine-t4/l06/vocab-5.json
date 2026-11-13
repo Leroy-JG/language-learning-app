@@ -1,0 +1,50 @@
+{
+  "id": "medine-t4.l06.vocab-5",
+  "type": "vocabulary",
+  "title": "Le {ar|ت} devient {ar|ط}",
+  "icon": "pen",
+  "screens": [
+    { "id": "medine-t4.l06.vocab-5#1", "type": "present", "item": "w:safa" },
+    { "id": "medine-t4.l06.vocab-5#2", "type": "present", "item": "w:istafa" },
+    {
+      "id": "medine-t4.l06.vocab-5#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:istafa",
+      "distractors": ["w:iqtaraha", "w:ibtasama"]
+    },
+    { "id": "medine-t4.l06.vocab-5#4", "type": "present", "item": "w:istabara" },
+    { "id": "medine-t4.l06.vocab-5#5", "type": "present", "item": "w:idtaraba" },
+    {
+      "id": "medine-t4.l06.vocab-5#6",
+      "type": "question",
+      "prompt": { "ar": "مَا أَصْلُ اِصْطَبَرَ؟" },
+      "choices": [ { "ar": "صَبَرَ" }, { "ar": "ضَرَبَ" }, { "ar": "صَفَا" } ],
+      "answer": 0,
+      "hint": "Quelle est la racine de {ar|اِصْطَبَرَ} ?",
+      "explain": "On enlève la hamza et le {ar|ط} (le {ar|ت} de la mesure, devenu {ar|ط}) : il reste {ar|صَبَرَ} (« être patient »). {ar|ضَرَبَ} est la racine de {ar|اِضْطَرَبَ}."
+    },
+    {
+      "id": "medine-t4.l06.vocab-5#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:safa", "w:istafa", "w:istabara", "w:idtaraba"]
+    },
+    {
+      "id": "medine-t4.l06.vocab-5#8",
+      "type": "true_false",
+      "statement": { "fr": "{ar|اِصْطَفَى} vient de {ar|صَفَا} : le {ar|ت} de la mesure est devenu {ar|ط}." },
+      "answer": true,
+      "explain": "Oui : après le {ar|ص}, le {ar|ت} de la mesure devient {ar|ط}. C'est la règle du livre."
+    },
+    { "id": "medine-t4.l06.vocab-5#9", "type": "typing", "ask": "fr", "item": "w:istabara" },
+    {
+      "id": "medine-t4.l06.vocab-5#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "La mer s'est agitée.",
+      "answers": ["اِضْطَرَبَ الْبَحْرُ."],
+      "explain": "{ar|اِضْطَرَبَ} (il s'est agité) + le sujet {ar|الْبَحْرُ}, au nominatif."
+    }
+  ]
+}

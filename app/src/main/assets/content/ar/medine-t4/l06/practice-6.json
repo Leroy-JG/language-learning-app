@@ -1,0 +1,95 @@
+{
+  "id": "medine-t4.l06.practice-6",
+  "type": "grammar",
+  "title": "Le {ar|و} devient {ar|ت} ; la hamza de question",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l06.practice-6#1",
+      "type": "tip",
+      "title": "La règle du livre et la hamza de question",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "إِذَا كَانَتْ فَاءُ اِفْتَعَلَ وَاوًا أُبْدِلَتْ تَاءً.",
+          "fr": "Si la 1ʳᵉ lettre de {ar|اِفْتَعَلَ} est un {ar|و}, elle est remplacée par un {ar|ت}."
+        },
+        { "type": "table", "header": ["Verbe", "Le livre donne"], "rows": [["{ar|وَقَى}", "{ar|اِتَّقَى}"]] },
+        {
+          "type": "rappel",
+          "ar": "إِذَا دَخَلَتْ هَمْزَةُ الِاسْتِفْهَامِ عَلَى اِنْفَعَلَ حُذِفَتْ هَمْزَةُ الْوَصْلِ.",
+          "fr": "Quand la hamza de question entre sur {ar|اِنْفَعَلَ}, la hamza de liaison tombe."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne la même règle pour {ar|اِفْتَعَلَ} : {ar|أَ} + {ar|اِفْتَعَلَ} = {ar|أَفْتَعَلَ ؟}. Dans le Coran : {ar|أَصْطَفَى الْبَنَاتِ عَلَى الْبَنِينَ} (« A-t-Il préféré les filles aux garçons ? », 37:153)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l06.practice-6#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "وَصَلَ",
+      "answers": ["اِتَّصَلَ"],
+      "fr": "il est arrivé",
+      "instruction": "Écris ce verbe à la mesure {ar|اِفْتَعَلَ}.",
+      "instructionAr": "اُكْتُبْ هٰذَا الْفِعْلَ عَلَى وَزْنِ اِفْتَعَلَ.",
+      "explain": "La 1ʳᵉ lettre de la racine est {ar|و} : elle devient {ar|ت}. {ar|اِتَّصَلَ}."
+    },
+    {
+      "id": "medine-t4.l06.practice-6#3",
+      "type": "question",
+      "prompt": { "fr": "Quel verbe de la mesure {ar|اِفْتَعَلَ} vient de la racine {ar|و} {ar|ح} {ar|د} ?" },
+      "choices": [ { "ar": "اِتَّحَدَ" }, { "ar": "اِتَّصَلَ" }, { "ar": "اِتَّفَقَ" } ],
+      "answer": 0,
+      "explain": "La racine {ar|و} {ar|ح} {ar|د} donne {ar|اِتَّحَدَ} (« s'unir »). {ar|اِتَّصَلَ} vient de {ar|و} {ar|ص} {ar|ل} et {ar|اِتَّفَقَ} de {ar|و} {ar|ف} {ar|ق}."
+    },
+    {
+      "id": "medine-t4.l06.practice-6#4",
+      "type": "spot",
+      "instruction": "Touche le verbe de la mesure {ar|اِفْتَعَلَ} précédé de la hamza de question.",
+      "words": ["أَصْطَفَى", "الْبَنَاتِ", "عَلَى", "الْبَنِينَ"],
+      "answers": [0],
+      "fr": "A-t-Il préféré les filles aux garçons ?",
+      "explain": "{ar|أَصْطَفَى} : la hamza de question + {ar|اصْطَفَى} (dont la hamza de liaison est tombée). Coran 37:153."
+    },
+    {
+      "id": "medine-t4.l06.practice-6#5",
+      "type": "question",
+      "prompt": { "fr": "Quel verbe de la mesure {ar|اِفْتَعَلَ} vient de la racine {ar|و} {ar|ف} {ar|ق} ?" },
+      "choices": [ { "ar": "اِتَّفَقَ" }, { "ar": "اِتَّحَدَ" }, { "ar": "اِتَّجَهَ" } ],
+      "answer": 0,
+      "explain": "La racine {ar|و} {ar|ف} {ar|ق} donne {ar|اِتَّفَقَ} (« se mettre d'accord »). {ar|اِتَّحَدَ} vient de {ar|و} {ar|ح} {ar|د} et {ar|اِتَّجَهَ} de {ar|و} {ar|ج} {ar|ه}."
+    },
+    {
+      "id": "medine-t4.l06.practice-6#6",
+      "type": "question",
+      "prompt": { "fr": "Que devient la hamza de liaison de {ar|اِصْطَفَى} après la hamza de question ?" },
+      "choices": [
+        { "fr": "Elle disparaît : on écrit un seul alif" },
+        { "fr": "Elle reste : on écrit deux alifs" },
+        { "fr": "Elle devient un {ar|ت}" }
+      ],
+      "answer": 0,
+      "explain": "La hamza de question remplace la hamza de liaison : {ar|أَصْطَفَى}."
+    },
+    {
+      "id": "medine-t4.l06.practice-6#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "A-t-Il préféré les filles aux garçons ?",
+      "answers": ["أَصْطَفَى الْبَنَاتِ عَلَى الْبَنِينَ؟"],
+      "explain": "La hamza de question + {ar|اِصْطَفَى} (hamza de liaison tombée) + {ar|الْبَنَاتِ} + {ar|عَلَى} + {ar|الْبَنِينَ}. Coran 37:153."
+    },
+    {
+      "id": "medine-t4.l06.practice-6#8",
+      "type": "fill_gap",
+      "sentence": "{0} اللَّهَ فِي كُلِّ أُمُورِكَ.",
+      "fr": "Crains Allah en toutes tes affaires.",
+      "gaps": [ { "answers": ["اِتَّقِ"] } ],
+      "options": ["اِتَّقِ", "اِتَّقَى", "يَتَّقِي"],
+      "explain": "On parle à quelqu'un : il faut l'impératif, {ar|اِتَّقِ}."
+    }
+  ]
+}
