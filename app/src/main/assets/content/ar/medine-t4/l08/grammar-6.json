@@ -1,0 +1,104 @@
+{
+  "id": "medine-t4.l08.grammar-6",
+  "type": "grammar",
+  "title": "{ar|لِكَيْ} et {ar|لِكَيْلَا}",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l08.grammar-6#1",
+      "type": "tip",
+      "title": "Le {ar|لِ} devant {ar|كَيْ}, et la négation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le plus souvent, {ar|كَيْ} est précédée du {ar|لِ} qui dit le but ({ar|لَامُ التَّعْلِيلِ}, tome 2). Quand il n'est pas écrit, il est sous-entendu : {ar|اِجْتَهِدْ كَيْ تَنْجَحَ} veut dire {ar|اِجْتَهِدْ لِكَيْ تَنْجَحَ}."
+        },
+        { "type": "paragraph", "text": "Le professeur emploie le verbe {ar|سَبَقَ} (« précéder »)." },
+        {
+          "type": "resume",
+          "ar": "وَالْغَالِبُ أَنْ تَسْبِقَهَا لَامُ الْجَرِّ الَّتِي تُفِيدُ التَّعْلِيلَ، فَإِنْ لَمْ تَسْبِقْهَا فَهِيَ مُقَدَّرَةٌ.",
+          "fr": "Le plus souvent, le {ar|لَامُ الْجَرِّ} qui exprime la cause (le but) précède {ar|كَيْ} ; si elle ne la précède pas, elle est sous-entendue."
+        },
+        {
+          "type": "paragraph",
+          "text": "Pour nier, on met {ar|لَا} après {ar|كَيْ} : les deux s'écrivent en un seul mot, {ar|كَيْلَا}, et avec le {ar|لِ} : {ar|لِكَيْلَا} (« afin de ne pas »). Le verbe qui suit est toujours à l'accusatif : {ar|أَسْرِعْ لِكَيْلَا تَتَأَخَّرَ عَنِ الدَّرْسِ}."
+        },
+        {
+          "type": "resume",
+          "ar": "إِذَا دَخَلَتْ لَا النَّافِيَةُ عَلَى الْفِعْلِ كُتِبَتْ مُتَّصِلَةً بِكَيْ: لِكَيْلَا.",
+          "fr": "Quand le {ar|لَا} de négation entre sur le verbe, on l'écrit attaché à {ar|كَيْ} : {ar|لِكَيْلَا}."
+        }
+      ]
+    },
+    { "id": "medine-t4.l08.grammar-6#2", "type": "present", "item": "w:likay" },
+    { "id": "medine-t4.l08.grammar-6#3", "type": "present", "item": "w:likayla" },
+    {
+      "id": "medine-t4.l08.grammar-6#4",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|لِكَيْلَا} ?" },
+      "choices": [ { "fr": "afin de ne pas" }, { "fr": "afin de" }, { "fr": "c'est pourquoi" } ],
+      "answer": 0,
+      "explain": "{ar|لِكَيْلَا} = {ar|لِكَيْ} + {ar|لَا} (la négation) : « afin de ne pas, pour que… ne… pas »."
+    },
+    {
+      "id": "medine-t4.l08.grammar-6#5",
+      "type": "spot",
+      "instruction": "Touche le verbe à l'accusatif après {ar|لِكَيْ}.",
+      "words": ["اِلْتَحَقْتُ", "بِالْجَامِعَةِ", "لِكَيْ", "أَتَعَلَّمَ", "اللُّغَةَ"],
+      "answers": [3],
+      "fr": "Je me suis inscrit à l'université pour apprendre la langue.",
+      "explain": "Après {ar|لِكَيْ}, le présent {ar|أَتَعَلَّمَ} est à l'accusatif (la fatha). {ar|اِلْتَحَقْتُ} est au passé."
+    },
+    {
+      "id": "medine-t4.l08.grammar-6#6",
+      "type": "fill_gap",
+      "sentence": "ذَهَبَ زُمَلَائِي إِلَى السُّوقِ لِكَيْ {0} الْحَوَائِجَ.",
+      "fr": "Mes camarades sont allés au marché pour acheter ce dont ils ont besoin.",
+      "gaps": [ { "answers": ["يَشْتَرُوا"] } ],
+      "options": ["يَشْتَرُوا", "يَشْتَرُونَ", "اِشْتَرَوْا"],
+      "instruction": "Complète la phrase. {ar|الْحَوَائِجُ} est le pluriel de {ar|حَاجَةٌ} : les affaires, ce dont on a besoin.",
+      "explain": "Après {ar|لِكَيْ}, le présent à la 3ᵉ personne du pluriel perd son {ar|ن} : {ar|يَشْتَرُوا}. {ar|الْحَوَائِجُ} est le pluriel de {ar|حَاجَةٌ} (« un besoin ») : les affaires, ce dont on a besoin."
+    },
+    {
+      "id": "medine-t4.l08.grammar-6#7",
+      "type": "fill_gap",
+      "sentence": "أَسْرِعُوا لِكَيْلَا {0} الطَّائِرَةُ.",
+      "fr": "Dépêchez-vous pour que l'avion ne nous échappe pas.",
+      "gaps": [ { "answers": ["تَفُوتَنَا"] } ],
+      "options": ["تَفُوتَنَا", "فَاتَتْنَا", "الْفَوْتُ"],
+      "explain": "Après {ar|لِكَيْلَا}, il faut un présent à l'accusatif : {ar|تَفُوتَنَا} (« nous échappe », avec {ar|نَا}, « nous »). {ar|فَاتَتْنَا} est au passé."
+    },
+    {
+      "id": "medine-t4.l08.grammar-6#8",
+      "type": "fill_gap",
+      "sentence": "اُكْتُبِي اسْمَهُ لِكَيْلَا {0}.",
+      "fr": "Écris son nom pour ne pas oublier (à une femme).",
+      "gaps": [ { "answers": ["تَنْسَيْ"] } ],
+      "options": ["تَنْسَيْ", "تَنْسَيْنَ", "نَسِيتِ"],
+      "explain": "Le présent à la 2ᵉ personne du féminin est {ar|تَنْسَيْنَ} ; après {ar|لِكَيْلَا}, il perd son {ar|ن} : {ar|تَنْسَيْ}. {ar|نَسِيتِ} est au passé."
+    },
+    {
+      "id": "medine-t4.l08.grammar-6#9",
+      "type": "order",
+      "fr": "Dépêchez-vous pour que l'avion ne nous échappe pas.",
+      "answers": [["أَسْرِعُوا", "لِكَيْلَا", "تَفُوتَنَا", "الطَّائِرَةُ"]],
+      "punctuation": ".",
+      "explain": "L'impératif {ar|أَسْرِعُوا}, puis {ar|لِكَيْلَا}, le présent à l'accusatif {ar|تَفُوتَنَا} et son sujet {ar|الطَّائِرَةُ}."
+    },
+    {
+      "id": "medine-t4.l08.grammar-6#10",
+      "type": "true_false",
+      "statement": { "fr": "Après {ar|لِكَيْلَا}, le verbe est à l'accusatif." },
+      "answer": true,
+      "explain": "Oui : {ar|لِكَيْلَا} est {ar|لِكَيْ} + {ar|لَا} ; c'est {ar|كَيْ} qui met le verbe à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l08.grammar-6#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Dépêche-toi pour ne pas être en retard au cours.",
+      "answers": ["أَسْرِعْ لِكَيْلَا تَتَأَخَّرَ عَنِ الدَّرْسِ.", "أَسْرِعْ كَيْلَا تَتَأَخَّرَ عَنِ الدَّرْسِ."],
+      "explain": "{ar|أَسْرِعْ} + {ar|لِكَيْلَا} (en un seul mot) + le présent à l'accusatif {ar|تَتَأَخَّرَ} + {ar|عَنِ الدَّرْسِ}. Sans le {ar|لِ}, {ar|كَيْلَا} est juste aussi."
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "id": "medine-t4.l08.practice-4",
+  "type": "grammar",
+  "title": "Exercice 4 : repérer la mesure (1)",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l08.practice-4#1",
+      "type": "tip",
+      "title": "Exercice 4 : le verbe et ses dérivés",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne dix phrases. Dans chacune, tu repères **le mot qui vient de la mesure {ar|اِسْتَفْعَلَ}** : un verbe (au passé, au présent, à l'impératif), un nom d'action ou un participe."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Les cinq premières phrases contiennent des verbes ; les cinq suivantes, un passif, un nom d'action, des participes et un verset."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l08.practice-4#2",
+      "type": "spot",
+      "instruction": "Touche le mot de la mesure {ar|اِسْتَفْعَلَ}.",
+      "words": ["أَسْتَحِمُّ", "بِالْمَاءِ", "الْبَارِدِ"],
+      "answers": [0],
+      "fr": "Je prends une douche à l'eau froide.",
+      "explain": "{ar|أَسْتَحِمُّ} : le présent à la 1ʳᵉ personne de {ar|اِسْتَحَمَّ}."
+    },
+    {
+      "id": "medine-t4.l08.practice-4#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la forme de {ar|أَسْتَحِمُّ} ?" },
+      "choices": [ { "fr": "le présent, à la 1ʳᵉ personne" }, { "fr": "le passé" }, { "fr": "l'impératif" } ],
+      "answer": 0,
+      "explain": "Le {ar|أَ} est la marque du présent à la 1ʳᵉ personne du singulier : « je prends une douche »."
+    },
+    {
+      "id": "medine-t4.l08.practice-4#4",
+      "type": "spot",
+      "instruction": "Touche le mot de la mesure {ar|اِسْتَفْعَلَ}.",
+      "words": ["اِسْتَأْجَرْتُ", "هٰذِهِ", "الشَّقَّةَ", "بِخَمْسَةَ", "عَشَرَ", "أَلْفَ", "رِيَالٍ"],
+      "answers": [0],
+      "fr": "J'ai loué cet appartement pour quinze mille riyals.",
+      "explain": "{ar|اِسْتَأْجَرْتُ} : le passé de {ar|اِسْتَأْجَرَ} avec {ar|تُ} (« je »)."
+    },
+    {
+      "id": "medine-t4.l08.practice-4#5",
+      "type": "spot",
+      "instruction": "Touche le mot de la mesure {ar|اِسْتَفْعَلَ}.",
+      "words": ["يَسْتَمِرُّ", "الِامْتِحَانُ", "أَكْثَرَ", "مِنْ", "يَوْمَيْنِ"],
+      "answers": [0],
+      "fr": "L'examen dure plus de deux jours.",
+      "explain": "{ar|يَسْتَمِرُّ} : le présent de {ar|اِسْتَمَرَّ} (« continuer, durer »), un verbe doublé."
+    },
+    {
+      "id": "medine-t4.l08.practice-4#6",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la forme de {ar|يَسْتَمِرُّ} ?" },
+      "choices": [ { "fr": "le présent, à la 3ᵉ personne du masculin" }, { "fr": "le passé" }, { "fr": "un nom d'action" } ],
+      "answer": 0,
+      "explain": "Le {ar|يَ} est la marque du présent à la 3ᵉ personne. Le sujet est {ar|الِامْتِحَانُ}."
+    },
+    {
+      "id": "medine-t4.l08.practice-4#7",
+      "type": "spot",
+      "instruction": "Touche le mot de la mesure {ar|اِسْتَفْعَلَ}.",
+      "words": ["اِسْتَعِدُّوا", "لِلِامْتِحَانِ", "فَإِنَّهُ", "قَرِيبٌ", "جِدًّا"],
+      "answers": [0],
+      "fr": "Préparez-vous pour l'examen, car il est très proche.",
+      "explain": "{ar|اِسْتَعِدُّوا} : l'impératif pluriel de {ar|اِسْتَعَدَّ} (le {ar|و} du pluriel)."
+    },
+    {
+      "id": "medine-t4.l08.practice-4#8",
+      "type": "spot",
+      "instruction": "Touche le mot de la mesure {ar|اِسْتَفْعَلَ}.",
+      "words": ["اِسْتَسْلَمَ", "الْمُجْرِمُ", "لِلشُّرْطَةِ"],
+      "answers": [0],
+      "fr": "Le criminel s'est rendu à la police.",
+      "explain": "{ar|اِسْتَسْلَمَ} : le passé de {ar|اِسْتَسْلَمَ} (« se rendre »)."
+    },
+    {
+      "id": "medine-t4.l08.practice-4#9",
+      "type": "sort",
+      "categories": [ { "fr": "le passé" }, { "fr": "le présent" }, { "fr": "l'impératif" } ],
+      "cards": [
+        { "ar": "اِسْتَأْجَرْتُ", "category": 0 },
+        { "ar": "اِسْتَسْلَمَ", "category": 0 },
+        { "ar": "أَسْتَحِمُّ", "category": 1 },
+        { "ar": "يَسْتَمِرُّ", "category": 1 },
+        { "ar": "اِسْتَعِدُّوا", "category": 2 },
+        { "ar": "اِسْتَغْفِرُوا", "category": 2 }
+      ],
+      "instruction": "Quelle forme du verbe ?",
+      "explain": "Le présent commence par {ar|أَ} ou {ar|يَ}. Ici, l'impératif pluriel commence par la hamza de liaison et finit par {ar|◌ُوا} ; le passé au singulier finit par une fatha ou par {ar|تُ} ; le présent commence par {ar|أَ} ou {ar|يَ}."
+    },
+    {
+      "id": "medine-t4.l08.practice-4#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le criminel s'est rendu à la police.",
+      "answers": ["اِسْتَسْلَمَ الْمُجْرِمُ لِلشُّرْطَةِ."],
+      "explain": "{ar|اِسْتَسْلَمَ} + le sujet {ar|الْمُجْرِمُ} (nominatif) + {ar|لِلشُّرْطَةِ} (« à la police »)."
+    },
+    {
+      "id": "medine-t4.l08.practice-4#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai loué cet appartement.",
+      "answers": ["اِسْتَأْجَرْتُ هٰذِهِ الشَّقَّةَ."],
+      "explain": "{ar|اِسْتَأْجَرْتُ} + {ar|هٰذِهِ الشَّقَّةَ} : le complément d'objet est à l'accusatif."
+    }
+  ]
+}

@@ -77,6 +77,18 @@ class ImmersionTest {
     }
 
     @Test
+    fun `l'explication d'une correction s'ouvre sur un appui dès le palier 7 et le réglage l'emporte`() {
+        for (level in Immersion.MIN until Immersion.EXPLANATION_ON_DEMAND_FROM) {
+            assertEquals(false, Immersion.explanationOnDemand(level, InstructionSetting.AUTO), "palier $level")
+        }
+        assertEquals(true, Immersion.explanationOnDemand(Immersion.EXPLANATION_ON_DEMAND_FROM, InstructionSetting.AUTO))
+        for (level in Immersion.MIN..Immersion.MAX) {
+            assertEquals(false, Immersion.explanationOnDemand(level, InstructionSetting.FRENCH), "palier $level")
+            assertEquals(true, Immersion.explanationOnDemand(level, InstructionSetting.ARABIC), "palier $level")
+        }
+    }
+
+    @Test
     fun `les chapitres 4 à 7 du tome 3 sont au palier 2 et ont des consignes arabes écrites à la main`() {
         for (code in listOf("l04", "l05", "l06", "l07")) {
             val chapter = TestContent.course.chapter("medine-t3.$code")!!

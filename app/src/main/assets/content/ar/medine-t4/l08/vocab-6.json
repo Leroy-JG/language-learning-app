@@ -1,0 +1,79 @@
+{
+  "id": "medine-t4.l08.vocab-6",
+  "type": "vocabulary",
+  "title": "Se tromper, un secret, un renvoi",
+  "icon": "question",
+  "screens": [
+    { "id": "medine-t4.l08.vocab-6#1", "type": "present", "item": "w:akhta" },
+    { "id": "medine-t4.l08.vocab-6#2", "type": "present", "item": "w:asaba" },
+    {
+      "id": "medine-t4.l08.vocab-6#3",
+      "type": "question",
+      "prompt": { "ar": "مَا ضِدُّ أَخْطَأَ؟" },
+      "choices": [ { "ar": "أَصَابَ" }, { "ar": "ذَهَبَ" }, { "ar": "رَجَعَ" } ],
+      "answer": 0,
+      "hint": "Quel est le contraire de {ar|أَخْطَأَ} ?",
+      "explain": "Le professeur donne {ar|أَصَابَ} comme contraire de {ar|أَخْطَأَ} (« se tromper »)."
+    },
+    { "id": "medine-t4.l08.vocab-6#4", "type": "present", "item": "w:asarra" },
+    { "id": "medine-t4.l08.vocab-6#5", "type": "present", "item": "p:abaha-sirran" },
+    {
+      "id": "medine-t4.l08.vocab-6#6",
+      "type": "question",
+      "prompt": { "ar": "مَا ضِدُّ أَسَرَّ إِلَيْهِ حَدِيثًا؟" },
+      "choices": [ { "ar": "أَبَاحَ سِرًّا" }, { "ar": "نَزَلَ مِنَ الْبَيْتِ" }, { "ar": "رَجَعَ إِلَى الْمَدِينَةِ" } ],
+      "answer": 0,
+      "hint": "Quel est le contraire de {ar|أَسَرَّ إِلَيْهِ حَدِيثًا} ?",
+      "explain": "Le professeur donne {ar|أَبَاحَ سِرًّا} (« divulguer un secret ») comme contraire de {ar|أَسَرَّ إِلَيْهِ حَدِيثًا}."
+    },
+    { "id": "medine-t4.l08.vocab-6#7", "type": "present", "item": "w:hawwala-2" },
+    {
+      "id": "medine-t4.l08.vocab-6#8",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:hawwala-2",
+      "distractors": ["w:hawwala", "w:asarra"]
+    },
+    {
+      "id": "medine-t4.l08.vocab-6#9",
+      "type": "true_false",
+      "statement": {
+        "fr": "Dans {ar|حَوَّلَنِي الطَّبِيبُ إِلَى الْمُسْتَشْفَى}, le verbe {ar|حَوَّلَ} veut dire « transformer »."
+      },
+      "answer": false,
+      "explain": "Non : ici, {ar|حَوَّلَ} + {ar|إِلَى} veut dire « renvoyer vers, adresser à » : le médecin m'a adressé à l'hôpital. Le sens « transformer » est celui du tome 3."
+    },
+    {
+      "id": "medine-t4.l08.vocab-6#10",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:akhta", "w:asaba", "w:asarra", "w:hawwala-2"]
+    },
+    {
+      "id": "medine-t4.l08.vocab-6#11",
+      "type": "fill_gap",
+      "sentence": "{0} الطَّالِبُ فِي الْجَوَابِ.",
+      "fr": "L'étudiant s'est trompé dans sa réponse.",
+      "gaps": [ { "answers": ["أَخْطَأَ"] } ],
+      "options": ["أَخْطَأَ", "أَصَابَ", "أَسَرَّ"],
+      "explain": "« S'est trompé » : {ar|أَخْطَأَ}. {ar|أَصَابَ} veut dire « a eu juste » : c'est son contraire."
+    },
+    {
+      "id": "medine-t4.l08.vocab-6#12",
+      "type": "order",
+      "fr": "Le médecin m'a adressé à l'hôpital.",
+      "answers": [["حَوَّلَنِي", "الطَّبِيبُ", "إِلَى", "الْمُسْتَشْفَى"]],
+      "punctuation": ".",
+      "explain": "{ar|حَوَّلَنِي} (le verbe + {ar|نِي}, « me »), puis le sujet {ar|الطَّبِيبُ}, puis {ar|إِلَى الْمُسْتَشْفَى}."
+    },
+    {
+      "id": "medine-t4.l08.vocab-6#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'étudiant a eu juste dans sa réponse.",
+      "answers": ["أَصَابَ الطَّالِبُ فِي جَوَابِهِ."],
+      "explain": "{ar|أَصَابَ} + le sujet {ar|الطَّالِبُ} + {ar|فِي جَوَابِهِ} (« dans sa réponse »)."
+    },
+    { "id": "medine-t4.l08.vocab-6#14", "type": "typing", "ask": "fr", "item": "w:akhta" }
+  ]
+}

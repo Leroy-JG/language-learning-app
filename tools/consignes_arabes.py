@@ -146,6 +146,12 @@ CONSIGNES = {
     "Touche le verbe de la mesure {ar|اِفْعَالَّ}.": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ اِفْعَالَّ.",
     "Touche tous les verbes de la mesure {ar|اِفْعَالَّ}.": "عَيِّنِ الْأَفْعَالَ الَّتِي عَلَى وَزْنِ اِفْعَالَّ.",
     "Touche le prédicat de {ar|عَسَى}.": "عَيِّنْ خَبَرَ عَسَى.",
+    # ---- tome 4, chapitre 8 (palier 6) : sur le même modèle
+    "Touche le verbe de la mesure {ar|اِسْتَفْعَلَ}.": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ اِسْتَفْعَلَ.",
+    "Touche tous les verbes de la mesure {ar|اِسْتَفْعَلَ}.": "عَيِّنِ الْأَفْعَالَ الَّتِي عَلَى وَزْنِ اِسْتَفْعَلَ.",
+    "Touche le verbe à l'accusatif.": "عَيِّنِ الْفِعْلَ الْمَنْصُوبَ.",
+    "Touche le 1ᵉʳ complément d'objet.": "عَيِّنِ الْمَفْعُولَ بِهِ الْأَوَّلَ.",
+    "Touche la particule qui met le verbe à l'accusatif.": "عَيِّنِ النَّاصِبَ.",
 }
 
 # Une consigne dont le terme arabe n'est enseigné qu'à partir d'un chapitre n'est écrite qu'à partir de celui-ci.
@@ -168,6 +174,11 @@ A_PARTIR_DE = {
     "Touche le verbe de la mesure {ar|اِفْعَالَّ}.": "l07",
     "Touche tous les verbes de la mesure {ar|اِفْعَالَّ}.": "l07",
     "Touche le prédicat de {ar|عَسَى}.": "l07",
+    "Touche le verbe de la mesure {ar|اِسْتَفْعَلَ}.": "l08",
+    "Touche tous les verbes de la mesure {ar|اِسْتَفْعَلَ}.": "l08",
+    "Touche le verbe à l'accusatif.": "l08",
+    "Touche le 1ᵉʳ complément d'objet.": "l08",
+    "Touche la particule qui met le verbe à l'accusatif.": "l08",
 }
 
 # « Écris le nom d'outil de ce verbe, sur le modèle {ar|مِفْعَلَةٌ}. » : le modèle est repris tel quel.

@@ -171,6 +171,7 @@ fun ActivityScreen(activityId: String, onClose: () -> Unit) {
                 LocalInstructionStyle provides instructionStyle,
                 LocalRulesInArabic provides Immersion.rulesInArabic(immersion, settings.instructionSetting),
                 LocalWordsInArabic provides Immersion.wordsInArabic(immersion, settings.instructionSetting),
+                LocalExplanationOnDemand provides Immersion.explanationOnDemand(immersion, settings.instructionSetting),
             ) {
                 Player(vm, Playback(ready.course, container.audio), onClose)
             }
@@ -233,6 +234,7 @@ fun ReviewSessionScreen(kind: String, topicId: String?, filter: String?, onClose
                 LocalInstructionStyle provides Immersion.styleFor(0, settings.instructionSetting),
                 LocalRulesInArabic provides Immersion.rulesInArabic(0, settings.instructionSetting),
                 LocalWordsInArabic provides Immersion.wordsInArabic(0, settings.instructionSetting),
+                LocalExplanationOnDemand provides Immersion.explanationOnDemand(0, settings.instructionSetting),
             ) {
                 Player(vm, Playback(course, container.audio), onClose)
             }
@@ -548,7 +550,15 @@ private fun FeedbackPanel(feedback: Feedback, turn: Int, playback: Playback, onC
             feedback.answerFr?.let { RichText(it, style = MaterialTheme.typography.bodyLarge) }
         }
         // L'explication parle souvent des signes eux-mêmes : on les montre toujours.
-        feedback.explain?.let { RichText(it, style = MaterialTheme.typography.bodyMedium, keepHarakat = true) }
+        // Au palier 7, la réponse juste (en arabe) passe d'abord ; l'explication française s'ouvre sur un appui.
+        feedback.explain?.let { explain ->
+            var whyOpen by remember(feedback) { mutableStateOf(false) }
+            if (!LocalExplanationOnDemand.current || whyOpen) {
+                RichText(explain, style = MaterialTheme.typography.bodyMedium, keepHarakat = true)
+            } else {
+                TextButton(onClick = { whyOpen = true }) { Text(stringResource(R.string.feedback_why), color = accent) }
+            }
+        }
         Spacer(Modifier.height(4.dp))
         BigButton(stringResource(R.string.continue_), enabled = true, onClick = onContinue, color = accent)
     }

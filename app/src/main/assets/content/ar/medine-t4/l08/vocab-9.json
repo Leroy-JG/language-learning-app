@@ -1,0 +1,81 @@
+{
+  "id": "medine-t4.l08.vocab-9",
+  "type": "vocabulary",
+  "title": "Des noms et un verset",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.l08.vocab-9#1",
+      "type": "tip",
+      "title": "Un verset : le refus d'Iblīs",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "L'exercice 4 cite un verset : Allah ordonne aux anges de se prosterner devant Adam. Voici ses mots :"
+        },
+        {
+          "type": "table",
+          "header": ["Dans le verset", "Ce que cela veut dire"],
+          "rows": [
+            ["{ar|وَإِذْ قُلْنَا لِلْمَلَائِكَةِ}", "et quand Nous avons dit aux anges"],
+            ["{ar|اسْجُدُوا لِآدَمَ}", "prosternez-vous devant Adam ({ar|آدَمُ} est le nom du premier homme)"],
+            [
+              "{ar|فَسَجَدُوا إِلَّا إِبْلِيسَ}",
+              "ils se sont prosternés, sauf Iblīs ({ar|إِبْلِيسُ} est le nom du diable)"
+            ],
+            ["{ar|أَبَى وَاسْتَكْبَرَ}", "il a refusé et il s'est enorgueilli"],
+            ["{ar|وَكَانَ مِنَ الْكَافِرِينَ}", "et il était parmi les incroyants"]
+          ]
+        },
+        { "type": "note", "tone": "info", "text": "C'est le verset 34 de la sourate Al-Baqara (Coran 2:34)." }
+      ]
+    },
+    { "id": "medine-t4.l08.vocab-9#2", "type": "present", "item": "w:shaqqa-flat" },
+    { "id": "medine-t4.l08.vocab-9#3", "type": "present", "item": "w:mujrim" },
+    {
+      "id": "medine-t4.l08.vocab-9#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:mujrim",
+      "distractors": ["w:shaqqa-flat", "w:aqrada"]
+    },
+    { "id": "medine-t4.l08.vocab-9#5", "type": "present", "item": "w:ghusl" },
+    { "id": "medine-t4.l08.vocab-9#6", "type": "present", "item": "w:ihram" },
+    {
+      "id": "medine-t4.l08.vocab-9#7",
+      "type": "question",
+      "prompt": { "ar": "مَا جَمْعُ مُجْرِمٍ؟" },
+      "choices": [ { "ar": "مُجْرِمُونَ" }, { "ar": "مَسَاجِدُ" }, { "ar": "كُتُبٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le pluriel de {ar|مُجْرِمٌ} ?",
+      "explain": "Le pluriel de {ar|مُجْرِمٌ} (« un criminel ») est {ar|مُجْرِمُونَ} : le pluriel masculin sain, pour des hommes."
+    },
+    { "id": "medine-t4.l08.vocab-9#8", "type": "present", "item": "w:zahir-2" },
+    { "id": "medine-t4.l08.vocab-9#9", "type": "present", "item": "w:qabul" },
+    { "id": "medine-t4.l08.vocab-9#10", "type": "present", "item": "w:habata" },
+    {
+      "id": "medine-t4.l08.vocab-9#11",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:shaqqa-flat", "w:mujrim", "w:ghusl", "w:ihram"]
+    },
+    {
+      "id": "medine-t4.l08.vocab-9#12",
+      "type": "fill_gap",
+      "sentence": "اِسْتَأْجَرَ الطَّالِبُ {0}.",
+      "fr": "L'étudiant a loué un appartement.",
+      "gaps": [ { "answers": ["شَقَّةً"] } ],
+      "options": ["شَقَّةً", "مُجْرِمًا", "إِحْرَامًا"],
+      "explain": "On loue un {ar|شَقَّةٌ} (« un appartement ») : le complément d'objet est à l'accusatif ({ar|شَقَّةً})."
+    },
+    {
+      "id": "medine-t4.l08.vocab-9#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'espère pour toi un avenir radieux.",
+      "answers": ["أَرْجُو لَكَ مُسْتَقْبَلًا زَاهِرًا."],
+      "explain": "{ar|أَرْجُو لَكَ} (« j'espère pour toi ») + {ar|مُسْتَقْبَلًا زَاهِرًا} : le nom et son adjectif à l'accusatif."
+    },
+    { "id": "medine-t4.l08.vocab-9#14", "type": "typing", "ask": "fr", "item": "w:shaqqa-flat" }
+  ]
+}

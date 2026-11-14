@@ -1,0 +1,89 @@
+{
+  "id": "medine-t4.l08.practice-7",
+  "type": "grammar",
+  "title": "Exercice 6 : {ar|إِذَنْ}",
+  "icon": "speech",
+  "screens": [
+    {
+      "id": "medine-t4.l08.practice-7#1",
+      "type": "question",
+      "prompt": { "fr": "Comment le professeur appelle-t-il {ar|إِذَنْ} ?" },
+      "choices": [
+        { "ar": "حَرْفُ جَوَابٍ وَجَزَاءٍ وَنَصْبٍ وَاسْتِقْبَالٍ" },
+        { "ar": "حَرْفُ نَفْيٍ وَنَصْبٍ وَاسْتِقْبَالٍ" },
+        { "ar": "حَرْفُ مَصْدَرِيَّةٍ وَنَصْبٍ وَاسْتِقْبَالٍ" }
+      ],
+      "answer": 0,
+      "explain": "{ar|إِذَنْ} est une particule de réponse, de conséquence, d'accusatif et de futur. {ar|لَنْ} est une particule de négation ; {ar|أَنْ} et {ar|كَيْ} sont des particules de maṣdar."
+    },
+    {
+      "id": "medine-t4.l08.practice-7#2",
+      "type": "true_false",
+      "statement": { "fr": "{ar|إِذَنْ} fait partie des {ar|نَوَاصِبُ} du présent." },
+      "answer": true,
+      "explain": "Oui : le livre écrit {ar|إِذَنْ أَنْتَظِرَكَ. (إِذَنْ) مِنْ نَوَاصِبِ الْمُضَارِعِ}."
+    },
+    {
+      "id": "medine-t4.l08.practice-7#3",
+      "type": "fill_gap",
+      "sentence": "سَأَكْتُبُ الدَّرْسَ. إِذَنْ {0}.",
+      "fr": "L'un dit : « Je vais écrire le cours. » L'autre répond : « Alors je t'aiderai. »",
+      "gaps": [ { "answers": ["أُسَاعِدَكَ"] } ],
+      "options": ["أُسَاعِدَكَ", "سَاعَدْتُكَ", "الْمُسَاعَدَةُ"],
+      "explain": "Après {ar|إِذَنْ}, le présent à l'accusatif : {ar|أُسَاعِدَكَ} (la fatha). {ar|سَاعَدْتُكَ} est au passé."
+    },
+    {
+      "id": "medine-t4.l08.practice-7#4",
+      "type": "spot",
+      "instruction": "Touche le verbe à l'accusatif.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الْمَنْصُوبَ.",
+      "words": ["إِذَنْ", "أَذْهَبَ", "مَعَكَ"],
+      "answers": [1],
+      "fr": "Alors j'irai avec toi.",
+      "explain": "{ar|أَذْهَبَ} est à l'accusatif (la fatha), car il suit {ar|إِذَنْ} en tête de la phrase, et parle de l'avenir."
+    },
+    {
+      "id": "medine-t4.l08.practice-7#5",
+      "type": "order",
+      "fr": "Alors je t'aiderai.",
+      "answers": [["إِذَنْ", "أُسَاعِدَكَ"]],
+      "punctuation": ".",
+      "explain": "{ar|إِذَنْ} est en tête, puis le verbe à l'accusatif avec le pronom {ar|كَ}."
+    },
+    {
+      "id": "medine-t4.l08.practice-7#6",
+      "type": "question",
+      "prompt": {
+        "fr": "À laquelle de ces phrases la réponse {ar|إِذَنْ نَشْتَرِيَهُ} (« alors nous l'achèterons ») répond-elle ?"
+      },
+      "choices": [
+        { "ar": "هٰذَا أَحْسَنُ مُعْجَمٍ مَدْرَسِيٍّ." },
+        { "ar": "سَأَزُورُكَ الْيَوْمَ بَعْدَ صَلَاةِ الْمَغْرِبِ." },
+        { "ar": "يَصِلُ أُسْتَاذُنَا غَدًا إِلَى الْمَدِينَةِ الْمُنَوَّرَةِ." }
+      ],
+      "answer": 0,
+      "explain": "On achète un dictionnaire : {ar|هٰذَا أَحْسَنُ مُعْجَمٍ مَدْرَسِيٍّ} (« voici le meilleur dictionnaire scolaire »). Les deux autres phrases appellent une autre réponse (attendre quelqu'un, l'accueillir)."
+    },
+    {
+      "id": "medine-t4.l08.practice-7#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je vais aller à l'aéroport. Alors j'irai avec toi.",
+      "answers": [
+        "سَأَذْهَبُ إِلَى الْمَطَارِ. إِذَنْ أَذْهَبَ مَعَكَ.",
+        "سَوْفَ أَذْهَبُ إِلَى الْمَطَارِ. إِذَنْ أَذْهَبَ مَعَكَ.",
+        "سَأَذْهَبُ إِلَى الْمَطَارِ. إِذًا أَذْهَبَ مَعَكَ.",
+        "سَوْفَ أَذْهَبُ إِلَى الْمَطَارِ. إِذًا أَذْهَبَ مَعَكَ."
+      ],
+      "explain": "Deux phrases : {ar|سَأَذْهَبُ إِلَى الْمَطَارِ} (le futur avec {ar|سَ}), puis {ar|إِذَنْ أَذْهَبَ مَعَكَ} avec le présent à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l08.practice-7#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Alors nous l'accueillerons à l'aéroport.",
+      "answers": ["إِذَنْ نَسْتَقْبِلَهُ فِي الْمَطَارِ.", "إِذًا نَسْتَقْبِلَهُ فِي الْمَطَارِ."],
+      "explain": "{ar|إِذَنْ} + le présent à l'accusatif {ar|نَسْتَقْبِلَهُ} (avec {ar|هُ}) + {ar|فِي الْمَطَارِ}."
+    }
+  ]
+}

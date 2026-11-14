@@ -1,0 +1,122 @@
+{
+  "id": "medine-t4.l08.practice-5",
+  "type": "grammar",
+  "title": "Exercice 4 : repérer la mesure (2)",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l08.practice-5#1",
+      "type": "tip",
+      "title": "Un passif, un nom d'action, des participes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Les cinq dernières phrases de l'exercice 4 cachent des dérivés de {ar|اِسْتَفْعَلَ} autres que le verbe actif :"
+        },
+        {
+          "type": "table",
+          "header": ["Le dérivé", "Sa forme", "Exemple"],
+          "rows": [
+            [
+              "le présent **passif**",
+              "{ar|يُسْتَفْعَلُ} (damma après le {ar|يَ})",
+              "{ar|يُسْتَحَبُّ} (de {ar|اِسْتَحَبَّ})"
+            ],
+            [
+              "le nom d'action",
+              "{ar|اِسْتِفْعَالٌ}",
+              "{ar|الِاسْتِعَانَةُ} (de {ar|اِسْتَعَانَ} : un verbe creux, en {ar|ة})"
+            ],
+            ["le participe actif", "{ar|مُسْتَفْعِلٌ}", "{ar|مُسْتَعِدٌّ} (de {ar|اِسْتَعَدَّ})"],
+            ["le participe passif", "{ar|مُسْتَفْعَلٌ}", "{ar|مُسْتَقْبَلٌ} (de {ar|اِسْتَقْبَلَ})"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l08.practice-5#2",
+      "type": "spot",
+      "instruction": "Touche le mot de la mesure {ar|اِسْتَفْعَلَ}.",
+      "words": ["يُسْتَحَبُّ", "الْغُسْلُ", "لِلْإِحْرَامِ"],
+      "answers": [0],
+      "fr": "Le bain rituel est recommandé pour l'iḥrām.",
+      "explain": "{ar|يُسْتَحَبُّ} : le présent passif de {ar|اِسْتَحَبَّ} (« il est recommandé »)."
+    },
+    {
+      "id": "medine-t4.l08.practice-5#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la forme de {ar|يُسْتَحَبُّ} ?" },
+      "choices": [ { "fr": "le présent passif" }, { "fr": "le présent actif" }, { "fr": "le nom d'action" } ],
+      "answer": 0,
+      "explain": "La damma après le {ar|يَ} et la fatha sur la lettre avant la dernière, c'est le passif : {ar|يُسْتَحَبُّ} (« est recommandé »)."
+    },
+    {
+      "id": "medine-t4.l08.practice-5#4",
+      "type": "spot",
+      "instruction": "Touche le mot de la mesure {ar|اِسْتَفْعَلَ}.",
+      "words": ["لَا", "يَجُوزُ", "الِاسْتِعَانَةُ", "بِغَيْرِ", "اللَّهِ"],
+      "answers": [2],
+      "fr": "Il n'est pas permis de demander l'aide d'un autre qu'Allah.",
+      "explain": "{ar|الِاسْتِعَانَةُ} : le nom d'action de {ar|اِسْتَعَانَ} (« demander l'aide »). {ar|يَجُوزُ} veut dire « il est permis »."
+    },
+    {
+      "id": "medine-t4.l08.practice-5#5",
+      "type": "question",
+      "prompt": { "fr": "Quelle sorte de mot est {ar|الِاسْتِعَانَةُ} ?" },
+      "choices": [ { "fr": "un nom d'action" }, { "fr": "un participe actif" }, { "fr": "un verbe" } ],
+      "answer": 0,
+      "explain": "C'est le nom d'action : {ar|اِسْتِفْعَالٌ} avec l'article. Il finit par {ar|ة} parce que le verbe est creux."
+    },
+    {
+      "id": "medine-t4.l08.practice-5#6",
+      "type": "spot",
+      "instruction": "Touche le mot de la mesure {ar|اِسْتَفْعَلَ}.",
+      "words": ["أَنَا", "مُسْتَعِدٌّ", "لِلسَّفَرِ"],
+      "answers": [1],
+      "fr": "Je suis prêt pour le voyage.",
+      "explain": "{ar|مُسْتَعِدٌّ} : le participe actif de {ar|اِسْتَعَدَّ} (« prêt »)."
+    },
+    {
+      "id": "medine-t4.l08.practice-5#7",
+      "type": "spot",
+      "instruction": "Touche le mot de la mesure {ar|اِسْتَفْعَلَ}.",
+      "words": ["أَرْجُو", "لَكَ", "مُسْتَقْبَلًا", "زَاهِرًا"],
+      "answers": [2],
+      "fr": "J'espère pour toi un avenir radieux.",
+      "explain": "{ar|مُسْتَقْبَلًا} : le participe passif de {ar|اِسْتَقْبَلَ}, devenu un nom : « un avenir »."
+    },
+    {
+      "id": "medine-t4.l08.practice-5#8",
+      "type": "sort",
+      "categories": [ { "fr": "un verbe" }, { "fr": "un nom d'action" }, { "fr": "un participe" } ],
+      "cards": [
+        { "ar": "يُسْتَحَبُّ", "category": 0 },
+        { "ar": "اِسْتَكْبَرَ", "category": 0 },
+        { "ar": "الِاسْتِعَانَةُ", "category": 1 },
+        { "ar": "اِسْتِحْمَامٌ", "category": 1 },
+        { "ar": "مُسْتَعِدٌّ", "category": 2 },
+        { "ar": "مُسْتَقْبَلٌ", "category": 2 }
+      ],
+      "instruction": "Quel mot ?",
+      "explain": "Le participe commence par {ar|مُ}. Le nom d'action a un alif avant la dernière lettre de la racine. Ici, les deux verbes sont un passé en {ar|اِ} ({ar|اِسْتَكْبَرَ}) et un présent passif en {ar|يُ} ({ar|يُسْتَحَبُّ})."
+    },
+    {
+      "id": "medine-t4.l08.practice-5#9",
+      "type": "spot",
+      "instruction": "Touche le verbe de la mesure {ar|اِسْتَفْعَلَ}.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ اِسْتَفْعَلَ.",
+      "words": ["فَسَجَدُوا", "إِلَّا", "إِبْلِيسَ", "أَبَى", "وَاسْتَكْبَرَ"],
+      "answers": [4],
+      "fr": "Ils se sont prosternés, sauf Iblīs : il a refusé et il s'est enorgueilli (Coran 2:34).",
+      "explain": "{ar|وَاسْتَكْبَرَ} : le {ar|وَ} (« et ») + {ar|اِسْتَكْبَرَ}, un verbe de la mesure {ar|اِسْتَفْعَلَ} (la hamza de liaison tombe après le {ar|وَ})."
+    },
+    {
+      "id": "medine-t4.l08.practice-5#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je suis prêt pour le voyage.",
+      "answers": ["أَنَا مُسْتَعِدٌّ لِلسَّفَرِ.", "مُسْتَعِدٌّ لِلسَّفَرِ."],
+      "explain": "Le sujet {ar|أَنَا} et le participe {ar|مُسْتَعِدٌّ} (nominatif, c'est le prédicat), puis {ar|لِلسَّفَرِ}."
+    }
+  ]
+}
