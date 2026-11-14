@@ -41,7 +41,7 @@ class AudioPlayer(context: Context, private val settings: SettingsRepository) {
     fun play(course: Course, sound: Sound, onDone: (() -> Unit)? = null) {
         stop()
         val (path, text) = when (sound) {
-            is Sound.OfItem -> Audio.itemPath(course, sound.item) to sound.item.ar
+            is Sound.OfItem -> Audio.itemPath(course, sound.item) to (sound.item.tts ?: sound.item.ar)
             is Sound.OfText -> Audio.path(
                 course,
                 AudioNeed(ArabicScript.nfc(sound.text), sound.voiceKey ?: course.file.defaultVoice),

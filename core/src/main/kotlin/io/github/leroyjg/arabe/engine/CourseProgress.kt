@@ -16,7 +16,7 @@ enum class LessonState { AVAILABLE, COMPLETED }
  */
 class CourseProgress(private val course: Course, completed: Set<String>) {
     private val order: List<Activity> = course.activities
-    private val completed: Set<String> = completed.filterTo(mutableSetOf()) { id -> order.any { it.id == id } }
+    private val completed: Set<String> = completed.filterTo(mutableSetOf()) { id -> course.activity(id) != null }
 
     fun state(activity: Activity): LessonState =
         if (activity.id in completed) LessonState.COMPLETED else LessonState.AVAILABLE

@@ -86,6 +86,8 @@ private data class ReviewRoute(val kind: String, val topicId: String? = null, va
 @Composable
 private fun AppNavHost() {
     val nav = rememberNavController()
+    // Retour au parcours : `popBackStack(MainRoute)` ne fait rien si on y est déjà (un double appui sur
+    // « Continuer » ne vide donc jamais la pile, ce qui laisserait un écran vide).
     NavHost(navController = nav, startDestination = MainRoute) {
         composable<MainRoute> {
             MainScreen(
@@ -95,11 +97,11 @@ private fun AppNavHost() {
             )
         }
         composable<ActivityRoute> { entry ->
-            ActivityScreen(activityId = entry.toRoute<ActivityRoute>().activityId, onClose = { nav.popBackStack() })
+            ActivityScreen(activityId = entry.toRoute<ActivityRoute>().activityId, onClose = { nav.popBackStack(MainRoute, inclusive = false) })
         }
         composable<ReviewRoute> { entry ->
             val route = entry.toRoute<ReviewRoute>()
-            ReviewSessionScreen(kind = route.kind, topicId = route.topicId, filter = route.filter, onClose = { nav.popBackStack() })
+            ReviewSessionScreen(kind = route.kind, topicId = route.topicId, filter = route.filter, onClose = { nav.popBackStack(MainRoute, inclusive = false) })
         }
     }
 }

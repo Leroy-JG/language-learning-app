@@ -504,7 +504,10 @@ fun ContextView(screen: Exercise, playback: Playback) {
             playback.course.item(id)?.let { item -> SpokenArabic(item.ar, onPlay = { playback.play(Sound.OfItem(item)) }, size = 30) }
         }
         ctx.dialogue?.let { id ->
-            val dialogue = playback.course.activities.flatMap { it.screens }.firstOrNull { it.id == id } as? DialogueScreen
+            // Cherché une seule fois par écran : le cours compte des milliers d'écrans.
+            val dialogue = remember(id) {
+                playback.course.activities.firstNotNullOfOrNull { a -> a.screens.firstOrNull { it.id == id } } as? DialogueScreen
+            }
             if (dialogue != null) DialogueReminder(dialogue, playback)
         }
     }

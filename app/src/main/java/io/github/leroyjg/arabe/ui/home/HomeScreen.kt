@@ -111,7 +111,8 @@ fun LearnScreen(onOpenActivity: (String) -> Unit) {
             }
             val course = ready.course
             val progress = remember(course, done) { CourseProgress(course, done) }
-            var chosenLevel by rememberSaveable { mutableStateOf<String?>(null) }
+            // Le tome choisi à la main est retenu d'un lancement de l'app à l'autre.
+            var chosenLevel by rememberSaveable { mutableStateOf(container.settings.current.chosenLevel) }
             val level = course.levels.firstOrNull { it.id == chosenLevel }
                 ?: levelOf(course, progress.next)
                 ?: course.levels.first()
@@ -142,7 +143,10 @@ fun LearnScreen(onOpenActivity: (String) -> Unit) {
                     level = level,
                     fraction = progress.fraction(level),
                     validated = validated,
-                    onChoose = { chosenLevel = it },
+                    onChoose = { id ->
+                        chosenLevel = id
+                        container.settings.update { s -> s.copy(chosenLevel = id) }
+                    },
                 )
                 LazyColumn(
                     state = listState,
