@@ -22,6 +22,8 @@ data class Settings(
     val theme: ThemeMode = ThemeMode.SYSTEM,
     /** Langue des consignes par défaut des exercices (voir docs/plan-immersion-arabe-t3.md). */
     val instructionSetting: InstructionSetting = InstructionSetting.AUTO,
+    /** Tome choisi à la main dans l'onglet « Apprendre » (null : celui de la prochaine leçon). */
+    val chosenLevel: String? = null,
 ) {
     companion object {
         val ARABIC_SCALES = listOf(0.85f, 1f, 1.15f, 1.3f)
@@ -59,6 +61,7 @@ class SettingsRepository(context: Context) {
             theme = ThemeMode.entries.firstOrNull { it.name == prefs.getString(THEME, null) } ?: d.theme,
             instructionSetting = InstructionSetting.entries.firstOrNull { it.name == prefs.getString(INSTRUCTIONS, null) }
                 ?: d.instructionSetting,
+            chosenLevel = prefs.getString(LEVEL, null),
         )
     }
 
@@ -75,6 +78,7 @@ class SettingsRepository(context: Context) {
             .putInt(REVIEW_SIZE, s.reviewSize)
             .putString(THEME, s.theme.name)
             .putString(INSTRUCTIONS, s.instructionSetting.name)
+            .putString(LEVEL, s.chosenLevel)
             .apply()
     }
 
@@ -90,5 +94,6 @@ class SettingsRepository(context: Context) {
         const val REVIEW_SIZE = "taille_revisions"
         const val THEME = "theme"
         const val INSTRUCTIONS = "consignes"
+        const val LEVEL = "tome"
     }
 }

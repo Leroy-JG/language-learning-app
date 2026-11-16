@@ -65,6 +65,7 @@ import io.github.leroyjg.arabe.engine.PreparedSpot
 import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.eightPointStar
 import io.github.leroyjg.arabe.ui.text.ArabicText
+import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
 import io.github.leroyjg.arabe.ui.text.RichText
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 import kotlinx.coroutines.delay
@@ -91,10 +92,11 @@ fun SortContent(p: PreparedSort, vm: PlayerViewModel, playback: Playback) {
             haptics.tick()
         }
     }
-    // Une carte en arabe se fait entendre dès qu'elle apparaît.
+    // Une carte en arabe se fait entendre dès qu'elle apparaît (si la lecture automatique est activée).
+    val autoPlay = LocalReadingPrefs.current.autoPlay
     LaunchedEffect(current) {
         val sound = p.cards.getOrNull(current)?.let { sortSound(it, p.items[current]) }
-        if (sound != null && vm.feedback == null) {
+        if (autoPlay && sound != null && vm.feedback == null) {
             delay(250)
             playback.play(sound)
         }

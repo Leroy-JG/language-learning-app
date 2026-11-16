@@ -105,7 +105,7 @@
       "sentence": "غَابَ عَلِيٌّ لَكِنْ {0} أَحْمَدُ.",
       "fr": "ʿAlī a été absent, mais Aḥmad est venu.",
       "gaps": [ { "answers": ["حَضَرَ"] } ],
-      "options": ["حَضَرَ", "حُضُورٌ", "حَاضِرٌ"],
+      "options": ["حَضَرَ", "حُضُورٌ", "حَاضِرًا"],
       "explain": "{ar|لَكِنْ} peut précéder une phrase verbale : le verbe {ar|حَضَرَ} (« il est venu ») est devant son sujet {ar|أَحْمَدُ}."
     },
     {
@@ -121,7 +121,12 @@
       "id": "medine-t4.l02.grammar-3#7",
       "type": "order",
       "fr": "ʿAlī a été absent, mais Aḥmad est venu.",
-      "answers": [["غَابَ", "عَلِيٌّ", "لَكِنْ", "حَضَرَ", "أَحْمَدُ"]],
+      "answers": [
+        ["غَابَ", "عَلِيٌّ", "لَكِنْ", "حَضَرَ", "أَحْمَدُ"],
+        ["عَلِيٌّ", "غَابَ", "لَكِنْ", "حَضَرَ", "أَحْمَدُ"],
+        ["غَابَ", "عَلِيٌّ", "لَكِنْ", "أَحْمَدُ", "حَضَرَ"],
+        ["عَلِيٌّ", "غَابَ", "لَكِنْ", "أَحْمَدُ", "حَضَرَ"]
+      ],
       "punctuation": ".",
       "explain": "Une phrase verbale ({ar|غَابَ عَلِيٌّ}), puis {ar|لَكِنْ}, puis une autre phrase verbale ({ar|حَضَرَ أَحْمَدُ})."
     },
@@ -129,7 +134,10 @@
       "id": "medine-t4.l02.grammar-3#8",
       "type": "order",
       "fr": "L'enseignant est venu, mais les étudiants ne sont pas venus.",
-      "answers": [["جَاءَ", "الْمُدَرِّسُ", "لَكِنِ", "الطُّلَّابُ", "مَا", "جَاؤُوا"]],
+      "answers": [
+        ["جَاءَ", "الْمُدَرِّسُ", "لَكِنِ", "الطُّلَّابُ", "مَا", "جَاؤُوا"],
+        ["الْمُدَرِّسُ", "جَاءَ", "لَكِنِ", "الطُّلَّابُ", "مَا", "جَاؤُوا"]
+      ],
       "punctuation": ".",
       "explain": "Après {ar|لَكِنِ}, une phrase nominale : {ar|الطُّلَّابُ} (sujet, nominatif) {ar|مَا جَاؤُوا} (« ils ne sont pas venus »)."
     }

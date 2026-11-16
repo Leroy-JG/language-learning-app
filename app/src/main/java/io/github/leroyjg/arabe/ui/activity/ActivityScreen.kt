@@ -510,53 +510,59 @@ private fun FeedbackPanel(feedback: Feedback, turn: Int, playback: Playback, onC
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                Modifier.size(34.dp).scale(iconScale.value).background(accent, CircleShape),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    if (feedback.verdict == Verdict.WRONG) Icons.Filled.Close else Icons.Filled.Check,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.surface,
-                    modifier = Modifier.size(22.dp),
+        // Une longue explication défile à l'intérieur du panneau : le bouton reste toujours à l'écran.
+        Column(
+            Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    Modifier.size(34.dp).scale(iconScale.value).background(accent, CircleShape),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        if (feedback.verdict == Verdict.WRONG) Icons.Filled.Close else Icons.Filled.Check,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.surface,
+                        modifier = Modifier.size(22.dp),
+                    )
+                }
+                Spacer(Modifier.width(10.dp))
+                Text(title, style = MaterialTheme.typography.titleLarge, color = accent, modifier = Modifier.weight(1f))
+            }
+            if (feedback.combo == 3 || (feedback.combo >= 5 && feedback.combo % 5 == 0)) {
+                Text(
+                    stringResource(R.string.feedback_combo, feedback.combo),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.secondary,
                 )
             }
-            Spacer(Modifier.width(10.dp))
-            Text(title, style = MaterialTheme.typography.titleLarge, color = accent, modifier = Modifier.weight(1f))
-        }
-        if (feedback.combo == 3 || (feedback.combo >= 5 && feedback.combo % 5 == 0)) {
-            Text(
-                stringResource(R.string.feedback_combo, feedback.combo),
-                style = MaterialTheme.typography.titleSmall,
-                color = MaterialTheme.colorScheme.secondary,
-            )
-        }
-        feedback.remarks.forEach { Text(stringResource(it.label()), color = accent, style = MaterialTheme.typography.bodyMedium) }
-        feedback.trueFalseAnswer?.let {
-            Text(stringResource(if (it) R.string.feedback_it_was_true else R.string.feedback_it_was_false), style = MaterialTheme.typography.bodyMedium)
-        }
-        if (feedback.answerAr != null || feedback.answerFr != null) {
-            if (feedback.verdict != Verdict.CORRECT) {
-                Text(stringResource(R.string.feedback_answer), style = MaterialTheme.typography.labelLarge, color = accent)
+            feedback.remarks.forEach { Text(stringResource(it.label()), color = accent, style = MaterialTheme.typography.bodyMedium) }
+            feedback.trueFalseAnswer?.let {
+                Text(stringResource(if (it) R.string.feedback_it_was_true else R.string.feedback_it_was_false), style = MaterialTheme.typography.bodyMedium)
             }
-            feedback.answerAr?.let { ar ->
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    feedback.sound?.let { s -> SpeakerButton(onClick = { playback.play(s) }, size = 38.dp) }
-                    Spacer(Modifier.width(10.dp))
-                    ArabicText(ar, size = 26.sp, textAlign = TextAlign.End, modifier = Modifier.weight(1f))
+            if (feedback.answerAr != null || feedback.answerFr != null) {
+                if (feedback.verdict != Verdict.CORRECT) {
+                    Text(stringResource(R.string.feedback_answer), style = MaterialTheme.typography.labelLarge, color = accent)
                 }
+                feedback.answerAr?.let { ar ->
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        feedback.sound?.let { s -> SpeakerButton(onClick = { playback.play(s) }, size = 38.dp) }
+                        Spacer(Modifier.width(10.dp))
+                        ArabicText(ar, size = 26.sp, textAlign = TextAlign.End, modifier = Modifier.weight(1f))
+                    }
+                }
+                feedback.answerFr?.let { RichText(it, style = MaterialTheme.typography.bodyLarge) }
             }
-            feedback.answerFr?.let { RichText(it, style = MaterialTheme.typography.bodyLarge) }
-        }
-        // L'explication parle souvent des signes eux-mêmes : on les montre toujours.
-        // Au palier 7, la réponse juste (en arabe) passe d'abord ; l'explication française s'ouvre sur un appui.
-        feedback.explain?.let { explain ->
-            var whyOpen by remember(feedback) { mutableStateOf(false) }
-            if (!LocalExplanationOnDemand.current || whyOpen) {
-                RichText(explain, style = MaterialTheme.typography.bodyMedium, keepHarakat = true)
-            } else {
-                TextButton(onClick = { whyOpen = true }) { Text(stringResource(R.string.feedback_why), color = accent) }
+            // L'explication parle souvent des signes eux-mêmes : on les montre toujours.
+            // Au palier 7, la réponse juste (en arabe) passe d'abord ; l'explication française s'ouvre sur un appui.
+            feedback.explain?.let { explain ->
+                var whyOpen by remember(feedback) { mutableStateOf(false) }
+                if (!LocalExplanationOnDemand.current || whyOpen) {
+                    RichText(explain, style = MaterialTheme.typography.bodyMedium, keepHarakat = true)
+                } else {
+                    TextButton(onClick = { whyOpen = true }) { Text(stringResource(R.string.feedback_why), color = accent) }
+                }
             }
         }
         Spacer(Modifier.height(4.dp))

@@ -286,7 +286,7 @@ Le validateur refuse هٰذَا ou ذٰلِكَ devant un nom marqué féminin, 
   - « salle de bains » (graphie de référence) et « salle de classe » partout ;
   - فِي = « dans, en, à (lieu ou temps) » et إِلَى = « vers, à (direction) » : le français « à » traduit les deux.
 - **Genre :**
-  - سُوقٌ (m) et سَمَاءٌ (f) existent aux deux genres en arabe classique : l'usage courant est retenu, avec une note pour chacun ;
+  - سُوقٌ (m) et سَمَاءٌ (f) existent aux deux genres en arabe classique : l'usage courant est retenu, avec une note pour chacun ; **Relecture générale de novembre :** `سُوقٌ` est désormais marqué féminin (genre le plus fréquent et le plus correct d'après al-Miṣbāḥ al-Munīr ; Wehr : « le plus souvent féminin »), sa note dit qu'on le rencontre aussi au masculin, et l'exercice du chapitre 9 accepte les deux accords.
   - pas de genre affiché pour les pays : l'usage varie, c'est donc une exception à la règle « chaque nom porte son genre » (à trancher avec l'utilisateur) ;
   - les prénoms ne sont pas des éléments (pas de cartes de révision) : ils sont dans des tableaux et des exercices.
 - **Écarts volontaires avec les diapositives :**
