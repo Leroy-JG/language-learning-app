@@ -1,0 +1,73 @@
+{
+  "id": "medine-t4.l09.vocab-4",
+  "type": "vocabulary",
+  "title": "Des mots des versets et des hadiths",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.l09.vocab-4#1",
+      "type": "tip",
+      "title": "Les mots des exercices",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Les exercices du livre citent des versets et des hadiths, et posent une question sur {ar|جَائِزٌ}. Voici les mots que tu n'as pas encore vus."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le verbe {ar|اِسْتَنْثَرَ} est dans un hadith : on le fait aux ablutions, après avoir rincé la bouche et aspiré l'eau par le nez."
+        }
+      ]
+    },
+    { "id": "medine-t4.l09.vocab-4#2", "type": "present", "item": "w:istanthara" },
+    { "id": "medine-t4.l09.vocab-4#3", "type": "present", "item": "w:khatia" },
+    {
+      "id": "medine-t4.l09.vocab-4#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:khatia",
+      "distractors": ["w:istanthara", "w:fam"]
+    },
+    { "id": "medine-t4.l09.vocab-4#5", "type": "present", "item": "w:tawba" },
+    { "id": "medine-t4.l09.vocab-4#6", "type": "present", "item": "w:faza" },
+    {
+      "id": "medine-t4.l09.vocab-4#7",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:faza",
+      "distractors": ["w:tawba", "w:khatia"]
+    },
+    { "id": "medine-t4.l09.vocab-4#8", "type": "present", "item": "w:jaiz" },
+    {
+      "id": "medine-t4.l09.vocab-4#9",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:khatia", "w:tawba", "w:faza", "w:jaiz", "w:istanthara"]
+    },
+    {
+      "id": "medine-t4.l09.vocab-4#10",
+      "type": "question",
+      "prompt": { "fr": "Quel mot veut dire « un péché, une faute » ?" },
+      "choices": [ { "ar": "خَطِيئَةٌ" }, { "ar": "تَوْبَةٌ" }, { "ar": "أَجْرٌ" } ],
+      "answer": 0,
+      "explain": "{ar|خَطِيئَةٌ} est un péché. {ar|تَوْبَةٌ} est le repentir et {ar|أَجْرٌ} la récompense."
+    },
+    {
+      "id": "medine-t4.l09.vocab-4#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Il a réussi.",
+      "answers": ["فَازَ", "نَجَحَ"],
+      "explain": "{ar|فَازَ} (présent {ar|يَفُوزُ}) ; {ar|نَجَحَ} (tome 2) est juste aussi : les deux veulent dire « réussir »."
+    },
+    {
+      "id": "medine-t4.l09.vocab-4#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Est-ce permis ?",
+      "answers": ["هَلْ هٰذَا جَائِزٌ؟", "أَهٰذَا جَائِزٌ؟", "هَلْ ذٰلِكَ جَائِزٌ؟", "أَذٰلِكَ جَائِزٌ؟", "هَلْ هُوَ جَائِزٌ؟"],
+      "explain": "{ar|هَلْ} (ou la hamza de question {ar|أَ}) + {ar|هٰذَا} + le prédicat {ar|جَائِزٌ}."
+    }
+  ]
+}

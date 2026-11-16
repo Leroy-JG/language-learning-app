@@ -1,0 +1,164 @@
+{
+  "id": "medine-t4.l09.grammar-3",
+  "type": "grammar",
+  "title": "La mesure {ar|تَفَعْلَلَ}",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l09.grammar-3#1",
+      "type": "tip",
+      "title": "Une lettre ajoutée : un {ar|تَ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Si on **ajoute un {ar|تَ}** devant un verbe de quatre lettres, on obtient la mesure {ar|تَفَعْلَلَ}. C'est la **seule** mesure du verbe de quatre lettres augmenté d'**une** lettre. Elle ressemble à {ar|تَفَعَّلَ}, que tu connais."
+        },
+        {
+          "type": "breakdown",
+          "ar": "تَزَلْزَلَ",
+          "fr": "il a tremblé",
+          "parts": [
+            { "ar": "تَ", "fr": "le {ar|ت} ajouté" },
+            { "ar": "زَ", "fr": "1ʳᵉ lettre de la racine" },
+            { "ar": "لْ", "fr": "2ᵉ lettre" },
+            { "ar": "زَ", "fr": "3ᵉ lettre" },
+            { "ar": "لَ", "fr": "4ᵉ lettre" }
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "الْفِعْلُ الرُّبَاعِيُّ الْمَزِيدُ فِيهِ حَرْفٌ وَاحِدٌ لَهُ وَزْنٌ وَاحِدٌ: تَفَعْلَلَ.",
+          "fr": "Le verbe de quatre lettres augmenté d'une lettre n'a qu'une seule mesure : {ar|تَفَعْلَلَ}."
+        }
+      ]
+    },
+    { "id": "medine-t4.l09.grammar-3#2", "type": "present", "item": "w:tazalzala" },
+    { "id": "medine-t4.l09.grammar-3#3", "type": "present", "item": "w:taraara" },
+    {
+      "id": "medine-t4.l09.grammar-3#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:taraara",
+      "distractors": ["w:tazalzala", "w:tarjama"]
+    },
+    {
+      "id": "medine-t4.l09.grammar-3#5",
+      "type": "tip",
+      "title": "Les quatre formes de {ar|تَفَعْلَلَ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Le présent** : {ar|يَ} (avec une fatha, car le passé a cinq lettres), puis le passé, avec une damma sur la dernière lettre. **L'impératif** : le présent sans le {ar|يَ}, avec un sukūn final. **Le nom d'action** : une damma sur l'avant-dernière lettre."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action"],
+          "rows": [
+            ["{ar|تَفَعْلَلَ}", "{ar|يَتَفَعْلَلُ}", "{ar|تَفَعْلَلْ}", "{ar|تَفَعْلُلٌ}"],
+            ["{ar|تَزَلْزَلَ}", "{ar|يَتَزَلْزَلُ}", "{ar|تَزَلْزَلْ}", "{ar|تَزَلْزُلٌ}"],
+            ["{ar|تَرَعْرَعَ}", "{ar|يَتَرَعْرَعُ}", "{ar|تَرَعْرَعْ}", "{ar|تَرَعْرُعٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur écrit les noms d'action à l'accusatif ({ar|تَزَلْزُلًا}). Ici, ils sont au nominatif, comme sur une carte de vocabulaire."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l09.grammar-3#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَرَعْرَعَ",
+      "answers": ["يَتَرَعْرَعُ"],
+      "fr": "il grandit",
+      "instruction": "Écris le présent de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Le présent de {ar|تَفَعْلَلَ} est {ar|يَتَفَعْلَلُ} : {ar|يَتَرَعْرَعُ}."
+    },
+    {
+      "id": "medine-t4.l09.grammar-3#7",
+      "type": "question",
+      "prompt": { "ar": "مَا مَصْدَرُ تَزَلْزَلَ؟" },
+      "choices": [ { "ar": "تَزَلْزُلٌ" }, { "ar": "يَتَزَلْزَلُ" }, { "ar": "زِلْزَالٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le nom d'action de {ar|تَزَلْزَلَ} ?",
+      "explain": "Le nom d'action de {ar|تَفَعْلَلَ} est {ar|تَفَعْلُلٌ} : {ar|تَزَلْزُلٌ}. {ar|يَتَزَلْزَلُ} est le présent ; {ar|زِلْزَالٌ} est le nom d'action de {ar|زَلْزَلَ}, le verbe sans {ar|تَ}."
+    },
+    {
+      "id": "medine-t4.l09.grammar-3#8",
+      "type": "tip",
+      "title": "Le sens : la docilité",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Comme {ar|اِنْفَعَلَ} au chapitre 5, la mesure {ar|تَفَعْلَلَ} exprime souvent la **docilité** ({ar|الْمُطَاوَعَةُ}) : le verbe de l'action ({ar|فَعْلَلَ}) a un complément d'objet ; le verbe de résultat ({ar|تَفَعْلَلَ}) n'en a pas, et c'est le complément d'objet du premier verbe qui devient son **sujet**."
+        },
+        {
+          "type": "resume",
+          "ar": "يُفِيدُ بَابُ تَفَعْلَلَ الْمُطَاوَعَةَ.",
+          "fr": "La mesure {ar|تَفَعْلَلَ} exprime la docilité."
+        }
+      ]
+    },
+    { "id": "medine-t4.l09.grammar-3#9", "type": "present", "item": "w:jalbaba" },
+    { "id": "medine-t4.l09.grammar-3#10", "type": "present", "item": "w:tajalbaba" },
+    {
+      "id": "medine-t4.l09.grammar-3#11",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:tajalbaba",
+      "distractors": ["w:tazalzala", "w:taraara"]
+    },
+    { "id": "medine-t4.l09.grammar-3#12", "type": "present", "item": "w:dahraja" },
+    { "id": "medine-t4.l09.grammar-3#13", "type": "present", "item": "w:tadahraja" },
+    {
+      "id": "medine-t4.l09.grammar-3#14",
+      "type": "tip",
+      "title": "De l'action au résultat",
+      "blocks": [
+        {
+          "type": "compare",
+          "title": "Action et résultat",
+          "rows": [
+            {
+              "from": { "ar": "جَلْبَبَ زَيْدٌ بِنْتَهُ", "fr": "Zayd a habillé sa fille d'un jilbāb." },
+              "to": { "ar": "تَجَلْبَبَتِ الْبِنْتُ", "fr": "La fille s'est vêtue d'un jilbāb." }
+            },
+            {
+              "from": { "ar": "دَحْرَجَ زَيْدٌ الْكُرَةَ", "fr": "Zayd a fait rouler le ballon." },
+              "to": { "ar": "تَدَحْرَجَتِ الْكُرَةُ", "fr": "Le ballon a roulé." }
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|بِنْتَهُ} (complément d'objet de {ar|جَلْبَبَ}) devient {ar|الْبِنْتُ} (sujet de {ar|تَجَلْبَبَتْ}). De même {ar|الْكُرَةَ} devient {ar|الْكُرَةُ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l09.grammar-3#15",
+      "type": "sort",
+      "categories": [ { "fr": "l'action (avec un complément d'objet)" }, { "fr": "le résultat (sans complément d'objet)" } ],
+      "cards": [
+        { "ar": "جَلْبَبَ", "category": 0 },
+        { "ar": "دَحْرَجَ", "category": 0 },
+        { "ar": "تَجَلْبَبَ", "category": 1 },
+        { "ar": "تَدَحْرَجَ", "category": 1 }
+      ],
+      "instruction": "Le verbe de l'action, ou le verbe du résultat ?",
+      "explain": "{ar|جَلْبَبَ} et {ar|دَحْرَجَ} (sans {ar|تَ}) sont les verbes de l'action : ils agissent sur un complément d'objet. {ar|تَجَلْبَبَ} et {ar|تَدَحْرَجَ} (avec {ar|تَ}) sont les verbes du résultat."
+    },
+    {
+      "id": "medine-t4.l09.grammar-3#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le ballon a roulé.",
+      "answers": ["تَدَحْرَجَتِ الْكُرَةُ.", "الْكُرَةُ تَدَحْرَجَتْ."],
+      "explain": "{ar|الْكُرَةُ} est féminin : le verbe prend {ar|تْ} (ici {ar|تَدَحْرَجَتِ}, avec une kasra devant {ar|الْ})."
+    }
+  ]
+}

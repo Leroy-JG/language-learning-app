@@ -1,0 +1,116 @@
+{
+  "id": "medine-t4.l09.grammar-10",
+  "type": "grammar",
+  "title": "Le cri « ô mon Seigneur ! »",
+  "icon": "speech",
+  "screens": [
+    {
+      "id": "medine-t4.l09.grammar-10#1",
+      "type": "tip",
+      "title": "Un nom appelé qui porte « mon »",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans le verset d'Ibrāhīm, {ar|رَبِّ أَرِنِي} (« mon Seigneur, montre-moi »), le mot {ar|رَبِّ} est un **appel**. À l'origine, c'est {ar|يَا رَبِّي} : on a supprimé le mot d'appel {ar|يَا} et le {ar|ي} de « mon ». C'est le cas d'un nom appelé ({ar|مُنَادًى}) annexé au {ar|ي} de celui qui parle : on a **cinq façons** de le dire."
+        },
+        {
+          "type": "resume",
+          "ar": "الْمُنَادَى الْمُضَافُ إِلَى يَاءِ الْمُتَكَلِّمِ يَجُوزُ فِي يَائِهِ خَمْسَةُ أَوْجُهٍ.",
+          "fr": "Le nom appelé annexé au {ar|ي} de celui qui parle : on a cinq façons de traiter son {ar|ي}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l09.grammar-10#2",
+      "type": "tip",
+      "title": "Les cinq formes de {ar|رَبِّ}",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Forme", "Ce qu'on fait du {ar|ي}", "Fréquence"],
+          "rows": [
+            ["{ar|رَبِّ}", "on le supprime ; la kasra reste", "la plus fréquente"],
+            ["{ar|رَبِّيْ}", "on le garde avec un sukūn", "moins fréquente que la première"],
+            ["{ar|رَبِّيَ}", "on le garde avec une fatha", "une autre façon possible"],
+            [
+              "{ar|رَبَّا}",
+              "il devient un alif (on peut ajouter un {ar|هْ} à la pause : {ar|يَا رَبَّاهْ})",
+              "une autre façon possible"
+            ],
+            [
+              "{ar|رَبَّ}",
+              "il devient un alif, puis on le supprime : il reste la fatha",
+              "une autre façon possible"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le professeur résume les cinq formes ainsi : {ar|رَبِّ، رَبِّيْ، رَبَّ، رَبَّا، رَبِّيَ}."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Ces cinq façons valent pour un nom appelé au singulier, dont la dernière lettre est saine. D'autres noms ont leurs propres formes, comme {ar|أَبٌ} et {ar|أُمٌّ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l09.grammar-10#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la forme la plus fréquente de « mon Seigneur ! » ?" },
+      "choices": [ { "ar": "رَبِّ" }, { "ar": "رَبِّيَ" }, { "ar": "رَبَّا" } ],
+      "answer": 0,
+      "shuffle": false,
+      "explain": "Le plus souvent, on supprime le {ar|ي} et on garde la kasra : {ar|رَبِّ}. C'est aussi la forme du verset."
+    },
+    {
+      "id": "medine-t4.l09.grammar-10#4",
+      "type": "spot",
+      "instruction": "Touche le nom appelé.",
+      "instructionAr": "عَيِّنِ الْمُنَادَى.",
+      "words": ["رَبِّ", "أَرِنِي", "كَيْفَ", "تُحْيِي", "الْمَوْتَى"],
+      "answers": [0],
+      "fr": "Mon Seigneur, montre-moi comment Tu ressuscites les morts.",
+      "explain": "{ar|رَبِّ} est l'appel (« mon Seigneur ! »). {ar|أَرِنِي} est un ordre (« montre-moi »)."
+    },
+    {
+      "id": "medine-t4.l09.grammar-10#5",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|رَبَّا}, que devient le {ar|ي} de « mon » ?" },
+      "choices": [
+        { "fr": "il devient un alif" },
+        { "fr": "il est supprimé sans autre trace" },
+        { "fr": "il est gardé avec un sukūn" }
+      ],
+      "answer": 0,
+      "explain": "Dans {ar|رَبَّا}, le {ar|ي} est remplacé par un alif, comme dans {ar|يَا رَبَّاهْ}."
+    },
+    {
+      "id": "medine-t4.l09.grammar-10#6",
+      "type": "true_false",
+      "statement": { "fr": "La forme {ar|رَبِّ} est la moins fréquente des cinq." },
+      "answer": false,
+      "explain": "C'est la plus fréquente : le {ar|ي} tombe et la kasra reste."
+    },
+    {
+      "id": "medine-t4.l09.grammar-10#7",
+      "type": "order",
+      "fr": "Mon Seigneur, montre-moi.",
+      "answers": [["رَبِّ", "أَرِنِي"]],
+      "punctuation": ".",
+      "explain": "L'appel {ar|رَبِّ}, puis l'ordre {ar|أَرِنِي} (« montre-moi »)."
+    },
+    {
+      "id": "medine-t4.l09.grammar-10#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "يَا رَبِّي",
+      "answers": ["رَبِّ"],
+      "fr": "ô mon Seigneur",
+      "instruction": "Écris la forme la plus fréquente (sans {ar|يَا} ni {ar|ي}).",
+      "explain": "On supprime {ar|يَا} et le {ar|ي} de « mon » : il reste {ar|رَبِّ}."
+    }
+  ]
+}

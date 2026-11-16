@@ -1,0 +1,159 @@
+{
+  "id": "medine-t4.l09.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l09.quiz#1",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:muaskar",
+      "distractors": ["w:sunduq", "w:birr"]
+    },
+    {
+      "id": "medine-t4.l09.quiz#2",
+      "type": "question",
+      "prompt": { "ar": "مَا وَزْنُ تَرْجَمَ؟" },
+      "choices": [ { "ar": "فَعْلَلَ" }, { "ar": "تَفَعْلَلَ" }, { "ar": "فَاعَلَ" } ],
+      "answer": 0,
+      "hint": "Quelle est la mesure de {ar|تَرْجَمَ} ?",
+      "explain": "{ar|تَرْجَمَ} : quatre lettres de racine, rien d'ajouté : {ar|فَعْلَلَ}. {ar|تَفَعْلَلَ} a un {ar|تَ} ajouté ; {ar|فَاعَلَ} est une mesure de verbe de trois lettres."
+    },
+    {
+      "id": "medine-t4.l09.quiz#3",
+      "type": "sort",
+      "categories": [ { "fr": "{ar|فَعْلَلَ}" }, { "fr": "{ar|تَفَعْلَلَ}" }, { "fr": "{ar|اِفْعَلَلَّ}" } ],
+      "cards": [
+        { "ar": "دَحْرَجَ", "category": 0 },
+        { "ar": "زَلْزَلَ", "category": 0 },
+        { "ar": "تَدَحْرَجَ", "category": 1 },
+        { "ar": "تَرَعْرَعَ", "category": 1 },
+        { "ar": "اِشْمَأَزَّ", "category": 2 },
+        { "ar": "اِقْشَعَرَّ", "category": 2 }
+      ],
+      "instruction": "Quelle mesure ?",
+      "instructionAr": "مَا الْوَزْنُ؟",
+      "explain": "{ar|دَحْرَجَ} et {ar|زَلْزَلَ} : quatre lettres de racine, rien d'ajouté. {ar|تَدَحْرَجَ} et {ar|تَرَعْرَعَ} : un {ar|تَ} ajouté. {ar|اِشْمَأَزَّ} et {ar|اِقْشَعَرَّ} : la hamza de liaison et la dernière lettre doublée."
+    },
+    {
+      "id": "medine-t4.l09.quiz#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "زَلْزَلَ",
+      "answers": ["يُزَلْزِلُ"],
+      "fr": "il secoue",
+      "instruction": "Écris le présent de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|فَعْلَلَ} → {ar|يُفَعْلِلُ} : {ar|زَلْزَلَ} → {ar|يُزَلْزِلُ} (damma, car le passé a quatre lettres)."
+    },
+    {
+      "id": "medine-t4.l09.quiz#5",
+      "type": "question",
+      "prompt": { "ar": "مَا مَصْدَرُ تَرَعْرَعَ؟" },
+      "choices": [ { "ar": "تَرَعْرُعٌ" }, { "ar": "تَرَعْرَعَةٌ" }, { "ar": "يَتَرَعْرَعُ" } ],
+      "answer": 0,
+      "hint": "Quel est le nom d'action de {ar|تَرَعْرَعَ} ?",
+      "explain": "Le nom d'action de {ar|تَفَعْلَلَ} est {ar|تَفَعْلُلٌ} : {ar|تَرَعْرُعٌ}. {ar|يَتَرَعْرَعُ} est le présent."
+    },
+    {
+      "id": "medine-t4.l09.quiz#6",
+      "type": "fill_gap",
+      "sentence": "{0} الْإِبِلُ.",
+      "fr": "Les chameaux se sont rassemblés.",
+      "gaps": [ { "answers": ["اِحْرَنْجَمَتِ"] } ],
+      "options": ["اِحْرَنْجَمَتِ", "يَحْرَنْجِمُ", "اِحْرِنْجَامٌ"],
+      "explain": "La phrase est au passé et le sujet {ar|الْإِبِلُ} est féminin : {ar|اِحْرَنْجَمَتِ}. {ar|يَحْرَنْجِمُ} est un présent et {ar|اِحْرِنْجَامٌ} un nom d'action."
+    },
+    {
+      "id": "medine-t4.l09.quiz#7",
+      "type": "true_false",
+      "statement": {
+        "fr": "La mesure {ar|تَفَعْلَلَ} exprime souvent la docilité : le complément d'objet du premier verbe devient le sujet du second."
+      },
+      "answer": true,
+      "explain": "Oui : {ar|جَلْبَبَ زَيْدٌ بِنْتَهُ} → {ar|تَجَلْبَبَتِ الْبِنْتُ}."
+    },
+    {
+      "id": "medine-t4.l09.quiz#8",
+      "type": "spot",
+      "instruction": "Touche le pronom de séparation.",
+      "instructionAr": "عَيِّنْ ضَمِيرَ الْفَصْلِ.",
+      "words": ["هٰؤُلَاءِ", "هُمُ", "النَّاجِحُونَ"],
+      "answers": [1],
+      "fr": "Ce sont ceux qui réussissent.",
+      "explain": "Le sujet est {ar|هٰؤُلَاءِ}, le prédicat {ar|النَّاجِحُونَ}. {ar|هُمُ} est le pronom de séparation."
+    },
+    {
+      "id": "medine-t4.l09.quiz#9",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|مِنَّا مَنْ يُرِيدُ} ?" },
+      "choices": [
+        { "fr": "parmi nous, il y a celui qui veut" },
+        { "fr": "il vient de nous" },
+        { "fr": "il veut à cause de nous" }
+      ],
+      "answer": 0,
+      "explain": "{ar|مِنْ} veut dire ici « parmi » : une partie du groupe."
+    },
+    {
+      "id": "medine-t4.l09.quiz#10",
+      "type": "question",
+      "prompt": { "fr": "Où se place la hamza de question quand il y a aussi {ar|فَ} ?" },
+      "choices": [ { "fr": "avant {ar|فَ} : {ar|أَفَعِشْتَ؟}" }, { "fr": "après {ar|فَ} : {ar|فَأَعِشْتَ؟}" } ],
+      "answer": 0,
+      "shuffle": false,
+      "explain": "La hamza de question passe avant {ar|وَ}, {ar|فَ} et {ar|ثُمَّ}."
+    },
+    {
+      "id": "medine-t4.l09.quiz#11",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَسْرَى",
+      "answers": ["أَسِيرٌ"],
+      "fr": "des prisonniers",
+      "instruction": "Écris le singulier de ce nom.",
+      "explain": "{ar|أَسْرَى} est le pluriel, sur la mesure {ar|فَعْلَى}, de {ar|أَسِيرٌ}."
+    },
+    {
+      "id": "medine-t4.l09.quiz#12",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la forme la plus fréquente de {ar|يَا رَبِّي} dans un appel ?" },
+      "choices": [ { "ar": "رَبِّ" }, { "ar": "رَبِّيَ" }, { "ar": "رَبَّا" } ],
+      "answer": 0,
+      "shuffle": false,
+      "explain": "On supprime {ar|يَا} et le {ar|ي} de « mon », et on garde la kasra : {ar|رَبِّ}."
+    },
+    {
+      "id": "medine-t4.l09.quiz#13",
+      "type": "question",
+      "prompt": { "fr": "Laquelle de ces formes est le jussif d'un verbe doublé **avec séparation** ?" },
+      "choices": [ { "ar": "لَمْ يَشْدُدْ" }, { "ar": "لَمْ يَشُدَّ" }, { "ar": "يَشُدُّ" } ],
+      "answer": 0,
+      "explain": "{ar|لَمْ يَشْدُدْ} sépare les deux {ar|د}. {ar|لَمْ يَشُدَّ} est le jussif avec contraction ; {ar|يَشُدُّ} est le présent."
+    },
+    {
+      "id": "medine-t4.l09.quiz#14",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|مَا لَمْ يُغَرْغِرْ}, {ar|مَا} veut dire « tant que »." },
+      "answer": true,
+      "explain": "C'est {ar|مَا} maṣdariyya de durée : « tant qu'il n'est pas au râle de l'agonie »."
+    },
+    {
+      "id": "medine-t4.l09.quiz#15",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Voici le professeur.",
+      "answers": ["هٰذَا هُوَ الْمُدَرِّسُ."],
+      "explain": "Le sujet {ar|هٰذَا}, le pronom de séparation {ar|هُوَ}, puis le prédicat défini {ar|الْمُدَرِّسُ}."
+    },
+    {
+      "id": "medine-t4.l09.quiz#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les blessés et les malades sont à l'hôpital.",
+      "answers": ["الْجَرْحَى وَالْمَرْضَى فِي الْمُسْتَشْفَى."],
+      "explain": "{ar|الْجَرْحَى} et {ar|الْمَرْضَى} sont des pluriels sur la mesure {ar|فَعْلَى} (sans tanwin), joints par {ar|وَ}."
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "id": "medine-t4.l09.vocab-2",
+  "type": "vocabulary",
+  "title": "Les mots du texte",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.l09.vocab-2#1",
+      "type": "tip",
+      "title": "Avant de lire le texte",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Voici les mots du texte que tu n'as pas encore rencontrés. Les noms propres du texte, {ar|عَمَّارٌ}, {ar|أَحْمَدُ}, {ar|حَامِدٌ} et {ar|إِبْرَاهِيمُ} (Abraham), n'ont pas de carte."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le texte du livre est presque sans voyelles : nous l'avons vocalisé. Le texte parle d'un cours où le professeur demande à ʿAmmār de traduire un petit livre."
+        }
+      ]
+    },
+    { "id": "medine-t4.l09.vocab-2#2", "type": "present", "item": "w:kutayyib" },
+    { "id": "medine-t4.l09.vocab-2#3", "type": "present", "item": "w:mumkin" },
+    {
+      "id": "medine-t4.l09.vocab-2#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:kutayyib",
+      "distractors": ["w:sunduq", "w:muaskar"]
+    },
+    { "id": "medine-t4.l09.vocab-2#5", "type": "present", "item": "w:nashaa" },
+    { "id": "medine-t4.l09.vocab-2#6", "type": "present", "item": "w:ajr" },
+    {
+      "id": "medine-t4.l09.vocab-2#7",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:ajr",
+      "distractors": ["w:birr", "w:sunduq"]
+    },
+    { "id": "medine-t4.l09.vocab-2#8", "type": "present", "item": "w:amin" },
+    { "id": "medine-t4.l09.vocab-2#9", "type": "present", "item": "w:ata-give" },
+    {
+      "id": "medine-t4.l09.vocab-2#10",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:kutayyib", "w:mumkin", "w:nashaa", "w:amin"]
+    },
+    {
+      "id": "medine-t4.l09.vocab-2#11",
+      "type": "question",
+      "prompt": { "fr": "Quel mot veut dire « possible » ?" },
+      "choices": [ { "ar": "مُمْكِنٌ" }, { "ar": "جَدِيدٌ" }, { "ar": "كَبِيرٌ" } ],
+      "answer": 0,
+      "explain": "{ar|مُمْكِنٌ} veut dire « possible ». {ar|جَدِيدٌ} veut dire « nouveau » et {ar|كَبِيرٌ} « grand »."
+    },
+    {
+      "id": "medine-t4.l09.vocab-2#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Il a donné.",
+      "answers": ["آتَى", "أَعْطَى"],
+      "explain": "{ar|آتَى} (présent {ar|يُؤْتِي}) ; {ar|أَعْطَى} (chapitre 8 du tome 3) est juste aussi : les deux veulent dire « donner »."
+    },
+    {
+      "id": "medine-t4.l09.vocab-2#13",
+      "type": "fill_gap",
+      "sentence": "وُلِدَ زَيْدٌ فِي الْقَاهِرَةِ وَ{0} فِيهَا.",
+      "fr": "Zayd est né au Caire et il y a été élevé.",
+      "gaps": [ { "answers": ["نَشَأَ"] } ],
+      "options": ["نَشَأَ", "أَجَادَ", "تَرْجَمَ"],
+      "explain": "« Il est né et il a grandi » : {ar|وُلِدَ} puis {ar|نَشَأَ}. {ar|أَجَادَ} veut dire « exceller » et {ar|تَرْجَمَ} « traduire »."
+    },
+    {
+      "id": "medine-t4.l09.vocab-2#14",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "C'est possible.",
+      "answers": ["هٰذَا مُمْكِنٌ.", "ذٰلِكَ مُمْكِنٌ.", "مُمْكِنٌ."],
+      "explain": "{ar|هٰذَا} (ou {ar|ذٰلِكَ}) + le prédicat {ar|مُمْكِنٌ}."
+    }
+  ]
+}
