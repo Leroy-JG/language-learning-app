@@ -157,6 +157,7 @@ CONSIGNES = {
     "Touche le verbe de la mesure {ar|اِفْعَلَلَّ}.": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ اِفْعَلَلَّ.",
     "Touche le pronom de séparation.": "عَيِّنْ ضَمِيرَ الْفَصْلِ.",
     "Touche le nom appelé.": "عَيِّنِ الْمُنَادَى.",
+    "Touche le nom d'action d'un verbe de quatre lettres.": "عَيِّنْ مَصْدَرَ فِعْلٍ رُبَاعِيٍّ.",
     "Touche le verbe à l'impératif.": "عَيِّنْ فِعْلَ الْأَمْرِ.",
     "Écris la mesure de ce verbe.": "اُكْتُبْ وَزْنَ هٰذَا الْفِعْلِ.",
     "Trois lettres de racine, ou quatre ?": "أَثُلَاثِيٌّ أَمْ رُبَاعِيٌّ؟",
@@ -192,6 +193,7 @@ A_PARTIR_DE = {
     "Touche le verbe de quatre lettres.": "l09",
     "Touche le verbe de la mesure {ar|اِفْعَلَلَّ}.": "l09",
     "Touche le pronom de séparation.": "l09",
+    "Touche le nom d'action d'un verbe de quatre lettres.": "l09",
 }
 
 # « Écris le nom d'outil de ce verbe, sur le modèle {ar|مِفْعَلَةٌ}. » : le modèle est repris tel quel.
