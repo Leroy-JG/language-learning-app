@@ -1,0 +1,104 @@
+{
+  "id": "medine-t4.l09.practice-1",
+  "type": "grammar",
+  "title": "Exercices 1 et 2 : le texte et les verbes",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t4.l09.practice-1#1",
+      "type": "question",
+      "prompt": { "ar": "لِمَاذَا يُرِيدُ الْمُدَرِّسُ تَرْجَمَةَ الْكُتَيِّبِ؟" },
+      "choices": [
+        { "fr": "pour le distribuer à des frères récemment convertis à l'islam" },
+        { "fr": "pour l'apprendre par cœur" },
+        { "fr": "pour le vendre à l'institut" }
+      ],
+      "answer": 0,
+      "hint": "Pourquoi le professeur veut-il faire traduire le petit livre ?",
+      "context": { "dialogue": "medine-t4.l09.dialogue-1#1" },
+      "explain": "Il dit : {ar|أُرِيدُ أَنْ أُوَزِّعَ الْكُتَيِّبَ الْمُتَرْجَمَ عَلَى إِخْوَانٍ حَدِيثِي الْعَهْدِ بِالْإِسْلَامِ}."
+    },
+    {
+      "id": "medine-t4.l09.practice-1#2",
+      "type": "question",
+      "prompt": { "ar": "أَيْنَ وُلِدَ عَمَّارٌ؟ وَأَيْنَ تَرَعْرَعَ؟" },
+      "choices": [
+        { "fr": "il est né à Paris et il y a grandi" },
+        { "fr": "il est né à Paris, mais il a grandi au Caire" },
+        { "fr": "il est né au Caire et il a grandi à Paris" }
+      ],
+      "answer": 0,
+      "hint": "Où ʿAmmār est-il né ? Et où a-t-il grandi ?",
+      "context": { "dialogue": "medine-t4.l09.dialogue-1#1" },
+      "explain": "ʿAmmār dit : {ar|وُلِدْتُ وَنَشَأْتُ وَتَرَعْرَعْتُ فِي بَارِيسَ} : il est né, il a été élevé et il a grandi à Paris."
+    },
+    {
+      "id": "medine-t4.l09.practice-1#3",
+      "type": "sort",
+      "categories": [ { "fr": "trois lettres" }, { "fr": "quatre lettres" } ],
+      "cards": [
+        { "ar": "وَزَّعَ", "category": 0 },
+        { "ar": "سَجَّلَ", "category": 0 },
+        { "ar": "اِشْتَرَكَ", "category": 0 },
+        { "ar": "تَرْجَمَ", "category": 1 },
+        { "ar": "تَرَعْرَعَ", "category": 1 },
+        { "ar": "اِشْمَأَزَّ", "category": 1 }
+      ],
+      "instruction": "Trois lettres de racine, ou quatre ?",
+      "instructionAr": "أَثُلَاثِيٌّ أَمْ رُبَاعِيٌّ؟",
+      "explain": "{ar|وَزَّعَ} (« distribuer »), {ar|سَجَّلَ} et {ar|اِشْتَرَكَ} ont trois lettres de racine : leurs lettres ajoutées ne comptent pas. {ar|تَرْجَمَ}, {ar|تَرَعْرَعَ} et {ar|اِشْمَأَزَّ} en ont quatre."
+    },
+    {
+      "id": "medine-t4.l09.practice-1#4",
+      "type": "question",
+      "prompt": { "ar": "كَمْ سَنَةً بَقِيَ أَبُو عَمَّارٍ فِي فَرَنْسَا؟" },
+      "choices": [ { "fr": "quinze ans" }, { "fr": "cinq ans" }, { "fr": "douze ans" } ],
+      "answer": 0,
+      "hint": "Combien d'années le père d'ʿAmmār est-il resté en France ?",
+      "context": { "dialogue": "medine-t4.l09.dialogue-1#1" },
+      "explain": "ʿAmmār dit : {ar|بَقِيَ فِي فَرَنْسَا خَمْسَ عَشْرَةَ سَنَةً} : quinze ans."
+    },
+    {
+      "id": "medine-t4.l09.practice-1#5",
+      "type": "spot",
+      "instruction": "Touche le verbe de quatre lettres.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الرُّبَاعِيَّ.",
+      "words": ["وُلِدْتُ", "وَنَشَأْتُ", "وَتَرَعْرَعْتُ", "فِي", "بَارِيسَ"],
+      "answers": [2],
+      "fr": "Je suis né, j'ai été élevé et j'ai grandi à Paris.",
+      "context": { "dialogue": "medine-t4.l09.dialogue-1#1" },
+      "explain": "{ar|تَرَعْرَعْتُ} : la racine est {ar|ر ع ر ع} (quatre lettres), avec un {ar|تَ} ajouté (mesure {ar|تَفَعْلَلَ}) et {ar|تُ} (« je »). {ar|وُلِدْتُ} et {ar|نَشَأْتُ} ont trois lettres de racine."
+    },
+    {
+      "id": "medine-t4.l09.practice-1#6",
+      "type": "true_false",
+      "statement": {
+        "ar": "أُوَزِّعُ فِعْلٌ رُبَاعِيٌّ.",
+        "fr": "Le verbe « uwazziʿu » (« je distribue ») est un verbe de quatre lettres."
+      },
+      "answer": false,
+      "explain": "Il vient de {ar|وَزَّعَ} : racine {ar|و ز ع}, trois lettres. La shadda marque la 2ᵉ lettre doublée : c'est un verbe de trois lettres, augmenté."
+    },
+    {
+      "id": "medine-t4.l09.practice-1#7",
+      "type": "question",
+      "prompt": { "ar": "مَا وَزْنُ تَرَعْرَعْتُ؟" },
+      "choices": [ { "ar": "تَفَعْلَلَ" }, { "ar": "فَعْلَلَ" }, { "ar": "تَفَعَّلَ" } ],
+      "answer": 0,
+      "hint": "Quelle est la mesure de {ar|تَرَعْرَعْتُ} ?",
+      "context": { "dialogue": "medine-t4.l09.dialogue-1#1" },
+      "explain": "{ar|تَرَعْرَعَ} : un {ar|تَ} ajouté devant la racine de quatre lettres : {ar|تَفَعْلَلَ}. {ar|تَرَعْرَعْتُ} est son passé avec {ar|تُ} (« je »)."
+    },
+    {
+      "id": "medine-t4.l09.practice-1#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَرْجَمْتُ",
+      "answers": ["فَعْلَلَ"],
+      "fr": "j'ai traduit",
+      "instruction": "Écris la mesure de ce verbe.",
+      "instructionAr": "اُكْتُبْ وَزْنَ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|تَرْجَمَ} : quatre lettres de racine, rien d'ajouté : {ar|فَعْلَلَ}."
+    }
+  ]
+}

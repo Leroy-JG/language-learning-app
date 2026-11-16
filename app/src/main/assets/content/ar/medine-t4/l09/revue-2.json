@@ -1,0 +1,155 @@
+{
+  "id": "medine-t4.l09.revue-2",
+  "type": "review",
+  "title": "Tous les verbes en un tableau",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l09.revue-2#1",
+      "type": "tip",
+      "title": "Le verbe de trois lettres, dépouillé",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur termine par un grand tableau qui réunit **tous les verbes** que tu as étudiés. Une première partie : le verbe de **trois lettres**, dépouillé. Il a **six** mesures, qui dépendent de la voyelle du passé et du présent :"
+        },
+        {
+          "type": "rappel",
+          "ar": "الْفِعْلُ نَوْعَانِ: ثُلَاثِيٌّ وَرُبَاعِيٌّ.",
+          "fr": "Le verbe est de deux sortes : de trois lettres et de quatre lettres."
+        },
+        {
+          "type": "table",
+          "header": ["Mesure", "Exemple"],
+          "rows": [
+            ["{ar|فَعَلَ يَفْعُلُ}", "{ar|كَتَبَ يَكْتُبُ}"],
+            ["{ar|فَعَلَ يَفْعِلُ}", "{ar|جَلَسَ يَجْلِسُ}"],
+            ["{ar|فَعَلَ يَفْعَلُ}", "{ar|ذَهَبَ يَذْهَبُ}"],
+            ["{ar|فَعِلَ يَفْعَلُ}", "{ar|سَمِعَ يَسْمَعُ}"],
+            ["{ar|فَعِلَ يَفْعِلُ}", "{ar|وَرِثَ يَرِثُ}"],
+            ["{ar|فَعُلَ يَفْعُلُ}", "{ar|كَثُرَ يَكْثُرُ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l09.revue-2#2",
+      "type": "tip",
+      "title": "Le verbe de trois lettres, augmenté",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le verbe de trois lettres **augmenté** a **douze** mesures, rangées selon le nombre de lettres ajoutées :"
+        },
+        {
+          "type": "table",
+          "header": ["Lettres ajoutées", "Mesure", "Exemple"],
+          "rows": [
+            ["une", "{ar|فَعَّلَ}", "{ar|سَلَّمَ}"],
+            ["une", "{ar|أَفْعَلَ}", "{ar|أَسْلَمَ}"],
+            ["une", "{ar|فَاعَلَ}", "{ar|جَاهَدَ}"],
+            ["deux", "{ar|تَفَعَّلَ}", "{ar|تَعَلَّمَ}"],
+            ["deux", "{ar|تَفَاعَلَ}", "{ar|تَنَاوَلَ}"],
+            ["deux", "{ar|اِنْفَعَلَ}", "{ar|اِنْكَسَرَ}"],
+            ["deux", "{ar|اِفْتَعَلَ}", "{ar|اِسْتَمَعَ}"],
+            ["deux", "{ar|اِفْعَلَّ}", "{ar|اِحْمَرَّ}"],
+            ["trois", "{ar|اِسْتَفْعَلَ}", "{ar|اِسْتَقْبَلَ}"],
+            ["trois", "{ar|اِفْعَالَّ}", "{ar|اِحْمَارَّ}"],
+            ["trois", "{ar|اِفْعَوْعَلَ}", "{ar|اِعْشَوْشَبَ}"],
+            ["trois", "{ar|اِفْعَوَّلَ}", "{ar|اِجْلَوَّذَ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Les deux dernières mesures, {ar|اِفْعَوْعَلَ} et {ar|اِفْعَوَّلَ}, sont **rares** : le professeur les cite dans son tableau sans les étudier. Tu connais les dix autres."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l09.revue-2#3",
+      "type": "tip",
+      "title": "Le verbe de quatre lettres",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le verbe de quatre lettres, enfin, a **quatre mesures** en tout : une pour le verbe dépouillé et trois pour le verbe augmenté. Ce sont celles de ce chapitre :"
+        },
+        {
+          "type": "table",
+          "header": ["Sorte", "Lettres ajoutées", "Mesure", "Exemple"],
+          "rows": [
+            ["dépouillé", "aucune", "{ar|فَعْلَلَ}", "{ar|تَرْجَمَ}"],
+            ["augmenté", "une", "{ar|تَفَعْلَلَ}", "{ar|تَرَعْرَعَ}"],
+            ["augmenté", "deux", "{ar|اِفْعَلَلَّ}", "{ar|اِطْمَأَنَّ}"],
+            ["augmenté", "deux", "{ar|اِفْعَنْلَلَ}", "{ar|اِحْرَنْجَمَ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l09.revue-2#4",
+      "type": "question",
+      "prompt": { "fr": "Combien de mesures le verbe de **trois** lettres augmenté a-t-il en tout ?" },
+      "choices": [ { "fr": "douze" }, { "fr": "six" }, { "fr": "quatre" } ],
+      "answer": 0,
+      "shuffle": false,
+      "explain": "Trois (une lettre ajoutée) + cinq (deux lettres) + quatre (trois lettres) = douze. «Six» est le nombre de mesures du verbe de trois lettres dépouillé ; «quatre», celui du verbe de quatre lettres."
+    },
+    {
+      "id": "medine-t4.l09.revue-2#5",
+      "type": "sort",
+      "categories": [ { "fr": "trois lettres, dépouillé" }, { "fr": "trois lettres, augmenté" }, { "fr": "quatre lettres" } ],
+      "cards": [
+        { "ar": "كَتَبَ", "category": 0 },
+        { "ar": "سَمِعَ", "category": 0 },
+        { "ar": "اِنْكَسَرَ", "category": 1 },
+        { "ar": "أَسْلَمَ", "category": 1 },
+        { "ar": "تَرْجَمَ", "category": 2 },
+        { "ar": "اِطْمَأَنَّ", "category": 2 }
+      ],
+      "instruction": "De quelle sorte est ce verbe ?",
+      "explain": "{ar|كَتَبَ} et {ar|سَمِعَ} n'ont que trois lettres de racine, sans addition. {ar|اِنْكَسَرَ} (racine {ar|ك س ر}) et {ar|أَسْلَمَ} (racine {ar|س ل م}) sont augmentés. {ar|تَرْجَمَ} et {ar|اِطْمَأَنَّ} ont quatre lettres de racine."
+    },
+    {
+      "id": "medine-t4.l09.revue-2#6",
+      "type": "fill_gap",
+      "sentence": "لِلْفِعْلِ الرُّبَاعِيِّ الْمُجَرَّدِ بَابٌ {0}.",
+      "fr": "Le verbe de quatre lettres dépouillé n'a qu'une seule mesure.",
+      "gaps": [ { "answers": ["وَاحِدٌ"] } ],
+      "options": ["وَاحِدٌ", "ثَلَاثَةٌ", "سِتَّةٌ"],
+      "explain": "Il n'a qu'une mesure, {ar|فَعْلَلَ}. C'est {ar|بَابٌ} (masculin) : {ar|وَاحِدٌ}."
+    },
+    {
+      "id": "medine-t4.l09.revue-2#7",
+      "type": "true_false",
+      "statement": {
+        "fr": "Le verbe de quatre lettres augmenté a trois mesures : {ar|تَفَعْلَلَ}, {ar|اِفْعَلَلَّ} et {ar|اِفْعَنْلَلَ}."
+      },
+      "answer": true,
+      "explain": "Oui : une avec une lettre ajoutée ({ar|تَفَعْلَلَ}) et deux avec deux lettres ajoutées."
+    },
+    {
+      "id": "medine-t4.l09.revue-2#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِحْرَنْجَمَ",
+      "answers": ["اِفْعَنْلَلَ"],
+      "fr": "il s'est rassemblé",
+      "instruction": "Écris la mesure de ce verbe.",
+      "instructionAr": "اُكْتُبْ وَزْنَ هٰذَا الْفِعْلِ.",
+      "explain": "Hamza de liaison, {ar|ح} {ar|ر}, un {ar|ن} ajouté, {ar|ج} {ar|م} : {ar|اِفْعَنْلَلَ}."
+    },
+    {
+      "id": "medine-t4.l09.revue-2#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَرَعْرَعَ",
+      "answers": ["تَفَعْلَلَ"],
+      "fr": "il a grandi",
+      "instruction": "Écris la mesure de ce verbe.",
+      "instructionAr": "اُكْتُبْ وَزْنَ هٰذَا الْفِعْلِ.",
+      "explain": "Un {ar|تَ} ajouté devant quatre lettres de racine : {ar|تَفَعْلَلَ}."
+    }
+  ]
+}

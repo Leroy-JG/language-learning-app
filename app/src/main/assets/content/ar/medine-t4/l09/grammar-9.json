@@ -1,0 +1,105 @@
+{
+  "id": "medine-t4.l09.grammar-9",
+  "type": "grammar",
+  "title": "Le pluriel en {ar|فَعْلَى}",
+  "icon": "books",
+  "screens": [
+    {
+      "id": "medine-t4.l09.grammar-9#1",
+      "type": "tip",
+      "title": "Un pluriel qui n'a pas de tanwin",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur note, dans le verset du texte, le mot {ar|الْمَوْتَى} : c'est le pluriel de {ar|مَيِّتٌ} (« un mort »). Il est sur la mesure {ar|فَعْلَى} et **n'a pas de tanwin**, car sa fin est un alif maqṣūra : c'est un nom {ar|مَمْنُوعٌ مِنَ الصَّرْفِ}. Ce pluriel s'emploie surtout pour des personnes **atteintes d'un mal, d'un malheur ou d'un défaut** (la mort, la maladie, une blessure, la captivité, la sottise)."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Tu connais déjà {ar|مَرْضَى} (pluriel de {ar|مَرِيضٌ}) et {ar|جَرْحَى} (pluriel de {ar|جَرِيحٌ}). Voici d'autres noms de la même famille."
+        }
+      ]
+    },
+    { "id": "medine-t4.l09.grammar-9#2", "type": "present", "item": "w:qatil" },
+    { "id": "medine-t4.l09.grammar-9#3", "type": "present", "item": "w:asir-captive" },
+    {
+      "id": "medine-t4.l09.grammar-9#4",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:qatil",
+      "distractors": ["w:marid", "w:jarih"]
+    },
+    { "id": "medine-t4.l09.grammar-9#5", "type": "present", "item": "w:ahmaq" },
+    { "id": "medine-t4.l09.grammar-9#6", "type": "present", "item": "w:sarii" },
+    {
+      "id": "medine-t4.l09.grammar-9#7",
+      "type": "tip",
+      "title": "Du singulier au pluriel",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Singulier", "Pluriel en {ar|فَعْلَى}", "Sens du pluriel"],
+          "rows": [
+            ["{ar|مَيِّتٌ}", "{ar|مَوْتَى}", "des morts"],
+            ["{ar|قَتِيلٌ}", "{ar|قَتْلَى}", "des tués"],
+            ["{ar|أَسِيرٌ}", "{ar|أَسْرَى}", "des prisonniers"],
+            ["{ar|أَحْمَقُ}", "{ar|حَمْقَى}", "des sots"],
+            ["{ar|جَرِيحٌ}", "{ar|جَرْحَى}", "des blessés"],
+            ["{ar|مَرِيضٌ}", "{ar|مَرْضَى}", "des malades"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|صَرِيعٌ} (« un terrassé ») fait de même : {ar|صَرْعَى}. Pour {ar|مَيِّتٌ}, on dit aussi {ar|أَمْوَاتٌ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l09.grammar-9#8",
+      "type": "match",
+      "mode": "sing-plur",
+      "items": ["w:qatil", "w:asir-captive", "w:ahmaq", "w:sarii"]
+    },
+    {
+      "id": "medine-t4.l09.grammar-9#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَرِيضٌ",
+      "answers": ["مَرْضَى"],
+      "fr": "un malade",
+      "instruction": "Écris le pluriel de ce nom, sur la mesure {ar|فَعْلَى}.",
+      "instructionAr": "اُكْتُبْ جَمْعَ هٰذَا الِاسْمِ عَلَى وَزْنِ فَعْلَى.",
+      "explain": "{ar|فَعِيلٌ} devient {ar|فَعْلَى} : {ar|مَرِيضٌ} → {ar|مَرْضَى}."
+    },
+    {
+      "id": "medine-t4.l09.grammar-9#10",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|الْمَوْتَى} n'a-t-il pas de tanwin ?" },
+      "choices": [
+        { "fr": "Parce qu'il finit par un alif maqṣūra : c'est un nom interdit de tanwin" },
+        { "fr": "Parce qu'il est au duel" },
+        { "fr": "Parce que c'est un verbe" }
+      ],
+      "answer": 0,
+      "explain": "Un nom qui finit par un alif maqṣūra de cette sorte ({ar|فَعْلَى}) est {ar|مَمْنُوعٌ مِنَ الصَّرْفِ} : pas de tanwin, et une seule marque de cas."
+    },
+    {
+      "id": "medine-t4.l09.grammar-9#11",
+      "type": "fill_gap",
+      "sentence": "فِي الْمُسْتَشْفَى كَثِيرٌ مِنَ {0}.",
+      "fr": "À l'hôpital, il y a beaucoup de malades.",
+      "gaps": [ { "answers": ["الْمَرْضَى"] } ],
+      "options": ["الْمَرْضَى", "الْمَرِيضِ", "الْمَرِيضَةِ"],
+      "explain": "Après {ar|كَثِيرٌ مِنَ}, il faut un pluriel défini : {ar|الْمَرْضَى} (sans tanwin, même avec l'article)."
+    },
+    {
+      "id": "medine-t4.l09.grammar-9#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les blessés sont à l'hôpital.",
+      "answers": ["الْجَرْحَى فِي الْمُسْتَشْفَى."],
+      "explain": "Le pluriel {ar|جَرْحَى} (de {ar|جَرِيحٌ}) avec l'article : {ar|الْجَرْحَى}, puis {ar|فِي الْمُسْتَشْفَى}."
+    }
+  ]
+}

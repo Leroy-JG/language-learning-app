@@ -1,0 +1,157 @@
+{
+  "id": "medine-t4.l09.grammar-4",
+  "type": "grammar",
+  "title": "La mesure {ar|اِفْعَلَلَّ}",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l09.grammar-4#1",
+      "type": "tip",
+      "title": "Deux lettres ajoutées : {ar|اِفْعَلَلَّ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le verbe de quatre lettres augmenté de **deux** lettres a deux mesures. La première est {ar|اِفْعَلَلَّ} : on ajoute une **hamza de liaison** au début, et on **double la dernière lettre** (une shadda). Tu connais déjà {ar|اِطْمَأَنَّ} (« se rassurer »), vu au chapitre 4."
+        },
+        {
+          "type": "breakdown",
+          "ar": "اِطْمَأَنَّ",
+          "fr": "il s'est rassuré",
+          "parts": [
+            { "ar": "اِ", "fr": "la hamza de liaison ajoutée" },
+            { "ar": "طْ", "fr": "1ʳᵉ lettre de la racine" },
+            { "ar": "مَ", "fr": "2ᵉ lettre" },
+            { "ar": "أَ", "fr": "3ᵉ lettre" },
+            { "ar": "نَّ", "fr": "4ᵉ lettre, doublée : le deuxième {ar|ن} est ajouté" }
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "الْفِعْلُ الرُّبَاعِيُّ الْمَزِيدُ فِيهِ حَرْفَانِ لَهُ وَزْنَانِ: اِفْعَلَلَّ وَاِفْعَنْلَلَ.",
+          "fr": "Le verbe de quatre lettres augmenté de deux lettres a deux mesures : {ar|اِفْعَلَلَّ} et {ar|اِفْعَنْلَلَ}."
+        }
+      ]
+    },
+    { "id": "medine-t4.l09.grammar-4#2", "type": "present", "item": "w:ishmaazza" },
+    { "id": "medine-t4.l09.grammar-4#3", "type": "present", "item": "w:iqshaarra" },
+    {
+      "id": "medine-t4.l09.grammar-4#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:ishmaazza",
+      "distractors": ["w:iqshaarra", "w:itmaanna"]
+    },
+    {
+      "id": "medine-t4.l09.grammar-4#5",
+      "type": "tip",
+      "title": "Les quatre formes de {ar|اِفْعَلَلَّ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Le présent** : {ar|يَ} (fatha), les quatre lettres de la racine, et la dernière doublée. **L'impératif** : le présent sans le {ar|يَ}, avec une hamza de liaison devant. **Le nom d'action** : {ar|اِفْعِلَّالٌ}."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action"],
+          "rows": [
+            ["{ar|اِفْعَلَلَّ}", "{ar|يَفْعَلِلُّ}", "{ar|اِفْعَلِلَّ}", "{ar|اِفْعِلَّالٌ}"],
+            ["{ar|اِطْمَأَنَّ}", "{ar|يَطْمَئِنُّ}", "{ar|اِطْمَئِنَّ}", "{ar|اِطْمِئْنَانٌ}"],
+            ["{ar|اِشْمَأَزَّ}", "{ar|يَشْمَئِزُّ}", "{ar|اِشْمَئِزَّ}", "{ar|اِشْمِئْزَازٌ}"],
+            ["{ar|اِقْشَعَرَّ}", "{ar|يَقْشَعِرُّ}", "{ar|اِقْشَعِرَّ}", "{ar|اِقْشِعْرَارٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Ici, la première lettre du présent porte une **fatha** ({ar|يَ}), pas une damma : le passé a plus de quatre lettres (règle du chapitre 4)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l09.grammar-4#6",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi dit-on {ar|يَطْمَئِنُّ} et non {ar|يُطْمَئِنُّ} ?" },
+      "choices": [
+        { "fr": "Parce que le passé {ar|اِطْمَأَنَّ} a plus de quatre lettres" },
+        { "fr": "Parce que {ar|اِطْمَأَنَّ} a quatre lettres exactement" },
+        { "fr": "Parce que le verbe est au passif" }
+      ],
+      "answer": 0,
+      "explain": "La damma est réservée aux verbes de quatre lettres au passé. {ar|اِطْمَأَنَّ} en a davantage : fatha."
+    },
+    {
+      "id": "medine-t4.l09.grammar-4#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِقْشَعَرَّ",
+      "answers": ["يَقْشَعِرُّ"],
+      "fr": "il frissonne",
+      "instruction": "Écris le présent de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|يَ} (fatha) + les quatre lettres {ar|قْشَعِرُّ} avec la dernière doublée : {ar|يَقْشَعِرُّ}."
+    },
+    {
+      "id": "medine-t4.l09.grammar-4#8",
+      "type": "question",
+      "prompt": { "ar": "مَا مَصْدَرُ اِشْمَأَزَّ؟" },
+      "choices": [ { "ar": "اِشْمِئْزَازٌ" }, { "ar": "يَشْمَئِزُّ" }, { "ar": "اِشْمَئِزَّ" } ],
+      "answer": 0,
+      "hint": "Quel est le nom d'action de {ar|اِشْمَأَزَّ} ?",
+      "explain": "Le nom d'action de {ar|اِفْعَلَلَّ} est {ar|اِفْعِلَّالٌ} : {ar|اِشْمِئْزَازٌ}. {ar|يَشْمَئِزُّ} est le présent et {ar|اِشْمَئِزَّ} l'impératif."
+    },
+    {
+      "id": "medine-t4.l09.grammar-4#9",
+      "type": "tip",
+      "title": "Le sens : l'exagération",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne un sens de {ar|اِفْعَلَلَّ} : **l'exagération** ({ar|الْمُبَالَغَةُ}). Le verbe dit quelque chose avec force : un frisson, un dégoût, un grand calme."
+        },
+        {
+          "type": "resume",
+          "ar": "مِنْ مَعَانِي اِفْعَلَلَّ: الْمُبَالَغَةُ.",
+          "fr": "Parmi les sens de {ar|اِفْعَلَلَّ} : l'exagération."
+        },
+        { "type": "example", "ar": "اِقْشَعَرَّ جِلْدُ زَيْدٍ.", "fr": "Zayd a eu la chair de poule." },
+        { "type": "example", "ar": "اِشْمَأَزَّتْ نَفْسُ زَيْدٍ.", "fr": "Zayd a éprouvé un grand dégoût." },
+        { "type": "example", "ar": "اِطْمَأَنَّ زَيْدٌ.", "fr": "Zayd s'est tranquillisé, il s'est détendu." }
+      ]
+    },
+    {
+      "id": "medine-t4.l09.grammar-4#10",
+      "type": "spot",
+      "instruction": "Touche le verbe de la mesure {ar|اِفْعَلَلَّ}.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ اِفْعَلَلَّ.",
+      "words": ["اِقْشَعَرَّ", "جِلْدُ", "الطِّفْلِ"],
+      "answers": [0],
+      "fr": "L'enfant a eu la chair de poule.",
+      "explain": "{ar|اِقْشَعَرَّ} a la hamza de liaison au début et la dernière lettre doublée. {ar|جِلْدُ} et {ar|الطِّفْلِ} sont des noms."
+    },
+    {
+      "id": "medine-t4.l09.grammar-4#11",
+      "type": "fill_gap",
+      "sentence": "{0} جِلْدُ الطِّفْلِ.",
+      "fr": "L'enfant a eu la chair de poule (la peau de l'enfant a frissonné).",
+      "gaps": [ { "answers": ["اِقْشَعَرَّ"] } ],
+      "options": ["اِقْشَعَرَّ", "يَقْشَعِرُّ", "اِقْشِعْرَارٌ"],
+      "explain": "La phrase est au passé : {ar|اِقْشَعَرَّ}. {ar|يَقْشَعِرُّ} est un présent et {ar|اِقْشِعْرَارٌ} un nom d'action."
+    },
+    {
+      "id": "medine-t4.l09.grammar-4#12",
+      "type": "order",
+      "fr": "Le cœur de l'enfant s'est apaisé.",
+      "answers": [["اِطْمَأَنَّ", "قَلْبُ", "الطِّفْلِ"], ["قَلْبُ", "الطِّفْلِ", "اِطْمَأَنَّ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, puis le sujet {ar|قَلْبُ} (nominatif), premier terme de l'annexion, et {ar|الطِّفْلِ} au génitif."
+    },
+    {
+      "id": "medine-t4.l09.grammar-4#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd a éprouvé du dégoût.",
+      "answers": ["اِشْمَأَزَّ زَيْدٌ.", "زَيْدٌ اِشْمَأَزَّ.", "اِشْمَأَزَّتْ نَفْسُ زَيْدٍ."],
+      "explain": "{ar|اِشْمَأَزَّ زَيْدٌ} (ou, comme dans l'exemple du professeur, {ar|اِشْمَأَزَّتْ نَفْسُ زَيْدٍ}, littéralement « l'âme de Zayd a éprouvé du dégoût »)."
+    }
+  ]
+}

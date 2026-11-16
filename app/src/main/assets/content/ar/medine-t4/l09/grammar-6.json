@@ -1,0 +1,135 @@
+{
+  "id": "medine-t4.l09.grammar-6",
+  "type": "grammar",
+  "title": "Le pronom de séparation",
+  "icon": "key",
+  "screens": [
+    {
+      "id": "medine-t4.l09.grammar-6#1",
+      "type": "tip",
+      "title": "Un pronom entre le sujet et le prédicat",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans le texte, tu as lu : {ar|هٰذَا هُوَ الْكُتَيِّبُ}, {ar|هٰذَا هُوَ السَّبَبُ}, {ar|هٰذَا هُوَ الْمُرَاقِبُ الْجَدِيدُ}. Le petit mot {ar|هُوَ} n'est ni le sujet ni le prédicat : c'est un **pronom de séparation** ({ar|ضَمِيرُ الْفَصْلِ}). Il se met **entre le sujet et le prédicat**, et il a le même genre et le même nombre que le sujet : {ar|هُوَ}, {ar|هِيَ}, {ar|هُمْ}, {ar|هُنَّ}."
+        },
+        {
+          "type": "resume",
+          "ar": "ضَمِيرُ الْفَصْلِ ضَمِيرٌ يَقَعُ بَيْنَ الْمُبْتَدَأِ وَالْخَبَرِ.",
+          "fr": "Le pronom de séparation est un pronom qui se place entre le sujet et le prédicat."
+        },
+        { "type": "example", "ar": "ذٰلِكَ هُوَ الْفَضْلُ الْكَبِيرُ.", "fr": "Voilà la grande faveur." }
+      ]
+    },
+    {
+      "id": "medine-t4.l09.grammar-6#2",
+      "type": "tip",
+      "title": "À quoi sert-il ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Sans lui, le deuxième mot pourrait se lire comme une **suite** du premier (un {ar|بَدَلٌ} ou un {ar|نَعْتٌ}) : la phrase ne serait pas finie. Avec lui, on sait que le deuxième mot est bien le **prédicat**."
+        },
+        {
+          "type": "table",
+          "header": ["Avec le pronom de séparation", "Sans le pronom"],
+          "rows": [
+            [
+              "{ar|هٰذَا هُوَ الْمُرَاقِبُ الْجَدِيدُ} : « Voici le nouveau surveillant. » ({ar|الْمُرَاقِبُ} est le prédicat.)",
+              "{ar|هٰذَا الْمُرَاقِبُ الْجَدِيدُ} : « ce nouveau surveillant ». {ar|الْمُرَاقِبُ} peut être un {ar|بَدَلٌ} de {ar|هٰذَا} ; il faut une suite : « … est actif »."
+            ],
+            [
+              "{ar|حَامِدٌ هُوَ النَّاجِحُ} : « Ḥāmid est celui qui a réussi. » ({ar|النَّاجِحُ} est le prédicat.)",
+              "{ar|حَامِدٌ النَّاجِحُ} : « Ḥāmid le reçu ». {ar|النَّاجِحُ} peut être un {ar|نَعْتٌ} de {ar|حَامِدٌ}."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le pronom de séparation n'a pas de fonction dans la phrase : le professeur dit {ar|لَيْسَ لَهُ مَحَلٌّ مِنَ الْإِعْرَابِ}. On le trouve surtout devant un prédicat défini, qui commence par {ar|الْ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l09.grammar-6#3",
+      "type": "question",
+      "prompt": { "ar": "أَيْنَ ضَمِيرُ الْفَصْلِ فِي: هٰذَا هُوَ السَّبَبُ؟" },
+      "choices": [ { "ar": "هُوَ" }, { "ar": "هٰذَا" }, { "ar": "السَّبَبُ" } ],
+      "answer": 0,
+      "hint": "Où est le pronom de séparation dans {ar|هٰذَا هُوَ السَّبَبُ} ?",
+      "explain": "{ar|هٰذَا} est le sujet, {ar|السَّبَبُ} le prédicat ; {ar|هُوَ} est entre les deux : c'est le pronom de séparation."
+    },
+    {
+      "id": "medine-t4.l09.grammar-6#4",
+      "type": "spot",
+      "instruction": "Touche le pronom de séparation.",
+      "instructionAr": "عَيِّنْ ضَمِيرَ الْفَصْلِ.",
+      "words": ["ذٰلِكَ", "هُوَ", "الْفَضْلُ", "الْكَبِيرُ"],
+      "answers": [1],
+      "fr": "Voilà la grande faveur.",
+      "explain": "{ar|ذٰلِكَ} est le sujet ; {ar|الْفَضْلُ الْكَبِيرُ} le prédicat. Le {ar|هُوَ} qui les sépare est le pronom de séparation."
+    },
+    {
+      "id": "medine-t4.l09.grammar-6#5",
+      "type": "fill_gap",
+      "sentence": "هٰذِهِ {0} السَّيَّارَةُ.",
+      "fr": "Voici la voiture.",
+      "gaps": [ { "answers": ["هِيَ"] } ],
+      "options": ["هِيَ", "هُوَ", "هُمْ"],
+      "explain": "Le sujet est {ar|هٰذِهِ} (féminin singulier) : le pronom de séparation est aussi féminin singulier, {ar|هِيَ}."
+    },
+    {
+      "id": "medine-t4.l09.grammar-6#6",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|هٰذَا هُوَ الْمُرَاقِبُ الْجَدِيدُ}, le pronom de séparation est {ar|هٰذَا}." },
+      "answer": false,
+      "explain": "Le pronom de séparation est {ar|هُوَ}. {ar|هٰذَا} est le sujet."
+    },
+    {
+      "id": "medine-t4.l09.grammar-6#7",
+      "type": "fill_gap",
+      "sentence": "أُولٰئِكَ {0} الْمُدَرِّسَاتُ.",
+      "fr": "Celles-là sont les enseignantes.",
+      "gaps": [ { "answers": ["هُنَّ"] } ],
+      "options": ["هُنَّ", "هُمْ", "هِيَ"],
+      "explain": "Le sujet {ar|أُولٰئِكَ} désigne des femmes (le prédicat {ar|الْمُدَرِّسَاتُ} est un féminin pluriel) : le pronom est {ar|هُنَّ}."
+    },
+    {
+      "id": "medine-t4.l09.grammar-6#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "هٰذَا مُدِيرٌ",
+      "answers": ["هٰذَا هُوَ الْمُدِيرُ."],
+      "fr": "c'est un directeur",
+      "instruction": "Mets le prédicat au défini et ajoute le pronom de séparation.",
+      "explain": "{ar|مُدِيرٌ} devient {ar|الْمُدِيرُ}, et on met {ar|هُوَ} entre {ar|هٰذَا} et {ar|الْمُدِيرُ}."
+    },
+    {
+      "id": "medine-t4.l09.grammar-6#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "هٰؤُلَاءِ طُلَّابٌ",
+      "answers": ["هٰؤُلَاءِ هُمُ الطُّلَّابُ."],
+      "fr": "ce sont des étudiants",
+      "instruction": "Mets le prédicat au défini et ajoute le pronom de séparation.",
+      "explain": "{ar|طُلَّابٌ} devient {ar|الطُّلَّابُ}, et le pronom de séparation, pour des gens au pluriel, est {ar|هُمُ} (le {ar|مْ} prend une damma devant {ar|الْ})."
+    },
+    {
+      "id": "medine-t4.l09.grammar-6#10",
+      "type": "order",
+      "fr": "Voici le nouveau surveillant.",
+      "answers": [["هٰذَا", "هُوَ", "الْمُرَاقِبُ", "الْجَدِيدُ"]],
+      "punctuation": ".",
+      "explain": "Le sujet {ar|هٰذَا}, le pronom de séparation {ar|هُوَ}, puis le prédicat {ar|الْمُرَاقِبُ الْجَدِيدُ}."
+    },
+    {
+      "id": "medine-t4.l09.grammar-6#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ḥāmid est celui qui a réussi.",
+      "answers": ["حَامِدٌ هُوَ النَّاجِحُ."],
+      "explain": "Le sujet {ar|حَامِدٌ}, le pronom de séparation {ar|هُوَ}, puis le prédicat défini {ar|النَّاجِحُ}."
+    }
+  ]
+}

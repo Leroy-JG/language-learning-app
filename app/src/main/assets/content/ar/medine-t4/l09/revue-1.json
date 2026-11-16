@@ -1,0 +1,104 @@
+{
+  "id": "medine-t4.l09.revue-1",
+  "type": "review",
+  "title": "Trois ou quatre lettres",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l09.revue-1#1",
+      "type": "tip",
+      "title": "Où en est-on ? Les verbes de quatre lettres",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ce chapitre étudie les verbes dont la **racine a quatre lettres** : les verbes {ar|رُبَاعِيٌّ}. Voici le rappel de l'arbre des verbes, vu au chapitre 2 :"
+        },
+        {
+          "type": "rappel",
+          "ar": "الْفِعْلُ ثُلَاثِيٌّ أَوْ رُبَاعِيٌّ، وَكُلٌّ مِنْهُمَا مُجَرَّدٌ أَوْ مَزِيدٌ.",
+          "fr": "Le verbe est de trois lettres ou de quatre, et chacun des deux est dépouillé ou augmenté."
+        },
+        {
+          "type": "table",
+          "header": ["Sorte", "Racine", "Exemple dépouillé"],
+          "rows": [
+            ["trois lettres ({ar|ثُلَاثِيٌّ})", "{ar|ك} {ar|ت} {ar|ب}", "{ar|كَتَبَ}"],
+            ["quatre lettres ({ar|رُبَاعِيٌّ})", "{ar|ت} {ar|ر} {ar|ج} {ar|م}", "{ar|تَرْجَمَ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "On compte les lettres **de la racine**, pas les lettres écrites : {ar|كَاتَبَ} s'écrit avec quatre lettres, mais sa racine n'en a que trois."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l09.revue-1#2",
+      "type": "sort",
+      "categories": [ { "fr": "trois lettres" }, { "fr": "quatre lettres" } ],
+      "cards": [
+        { "ar": "كَتَبَ", "category": 0 },
+        { "ar": "دَخَلَ", "category": 0 },
+        { "ar": "كَاتَبَ", "category": 0 },
+        { "ar": "تَرْجَمَ", "category": 1 },
+        { "ar": "بَسْمَلَ", "category": 1 },
+        { "ar": "هَرْوَلَ", "category": 1 }
+      ],
+      "instruction": "Trois lettres de racine, ou quatre ?",
+      "instructionAr": "أَثُلَاثِيٌّ أَمْ رُبَاعِيٌّ؟",
+      "explain": "{ar|كَتَبَ}, {ar|دَخَلَ} et {ar|كَاتَبَ} (dont l'alif est ajouté) ont trois lettres de racine. {ar|تَرْجَمَ}, {ar|بَسْمَلَ} et {ar|هَرْوَلَ} en ont quatre (dans {ar|هَرْوَلَ}, le {ar|و} fait partie de la racine)."
+    },
+    {
+      "id": "medine-t4.l09.revue-1#3",
+      "type": "fill_gap",
+      "sentence": "الْفِعْلُ {0} مَا كَانَ فِيهِ أَرْبَعَةُ أَحْرُفٍ أَصْلِيَّةٍ.",
+      "fr": "Le verbe « de quatre lettres » est celui qui a quatre lettres de racine.",
+      "gaps": [ { "answers": ["الرُّبَاعِيُّ"] } ],
+      "options": ["الرُّبَاعِيُّ", "الثُّلَاثِيُّ", "الْمُجَرَّدُ"],
+      "explain": "C'est la définition du professeur : {ar|الرُّبَاعِيُّ} a quatre lettres de racine, {ar|الثُّلَاثِيُّ} en a trois. {ar|الْمُجَرَّدُ} ne dit rien du nombre de lettres."
+    },
+    {
+      "id": "medine-t4.l09.revue-1#4",
+      "type": "question",
+      "prompt": { "ar": "أَيُّ هٰذِهِ الْأَفْعَالِ رُبَاعِيٌّ؟" },
+      "choices": [ { "ar": "تَرْجَمَ" }, { "ar": "كَاتَبَ" }, { "ar": "أَكْرَمَ" } ],
+      "answer": 0,
+      "hint": "Lequel de ces verbes est de quatre lettres de racine ?",
+      "explain": "{ar|تَرْجَمَ} : {ar|ت ر ج م}, quatre lettres de racine. {ar|كَاتَبَ} (racine {ar|ك ت ب}) et {ar|أَكْرَمَ} (racine {ar|ك ر م}) ont trois lettres de racine : ce sont des verbes augmentés."
+    },
+    {
+      "id": "medine-t4.l09.revue-1#5",
+      "type": "true_false",
+      "statement": { "ar": "اِسْتَغْفَرَ فِعْلٌ رُبَاعِيٌّ.", "fr": "Le verbe « istaghfara » est un verbe de quatre lettres." },
+      "answer": false,
+      "explain": "Il s'écrit avec six lettres, mais sa racine n'en a que trois : {ar|غ ف ر}. Les trois lettres {ar|اِسْتَ} sont ajoutées : c'est un verbe de trois lettres, augmenté."
+    },
+    {
+      "id": "medine-t4.l09.revue-1#6",
+      "type": "spot",
+      "instruction": "Touche le verbe de quatre lettres.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الرُّبَاعِيَّ.",
+      "words": ["تَرْجَمَ", "الطَّالِبُ", "الْكِتَابَ"],
+      "answers": [0],
+      "fr": "L'étudiant a traduit le livre.",
+      "explain": "{ar|تَرْجَمَ} (« traduire ») a quatre lettres de racine. Les deux autres mots sont des noms."
+    },
+    {
+      "id": "medine-t4.l09.revue-1#7",
+      "type": "order",
+      "fr": "L'étudiant a traduit le livre.",
+      "answers": [["تَرْجَمَ", "الطَّالِبُ", "الْكِتَابَ"], ["الطَّالِبُ", "تَرْجَمَ", "الْكِتَابَ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, puis le sujet {ar|الطَّالِبُ} au nominatif, puis le complément {ar|الْكِتَابَ} à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l09.revue-1#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le directeur a traduit la lettre.",
+      "answers": ["تَرْجَمَ الْمُدِيرُ الرِّسَالَةَ.", "الْمُدِيرُ تَرْجَمَ الرِّسَالَةَ."],
+      "explain": "{ar|تَرْجَمَ} + le sujet {ar|الْمُدِيرُ} (nominatif) + {ar|الرِّسَالَةَ} (accusatif)."
+    }
+  ]
+}

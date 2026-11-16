@@ -1,0 +1,101 @@
+{
+  "id": "medine-t4.l09.practice-6",
+  "type": "grammar",
+  "title": "Exercice 5 : le pronom de séparation",
+  "icon": "key",
+  "screens": [
+    {
+      "id": "medine-t4.l09.practice-6#1",
+      "type": "tip",
+      "title": "Exercice 5 : chercher et ajouter le pronom de séparation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre demande d'abord de **relever les pronoms de séparation du texte**, puis de mettre le prédicat au défini (avec {ar|الْ}) et d'ajouter un pronom de séparation qui convient à quatre phrases."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l09.practice-6#2",
+      "type": "spot",
+      "instruction": "Touche le pronom de séparation.",
+      "instructionAr": "عَيِّنْ ضَمِيرَ الْفَصْلِ.",
+      "words": ["هٰذَا", "هُوَ", "الْكُتَيِّبُ", "الَّذِي", "أُرِيدُ", "تَرْجَمَتَهُ"],
+      "answers": [1],
+      "fr": "Voici le petit livre que je veux faire traduire.",
+      "context": { "dialogue": "medine-t4.l09.dialogue-1#1" },
+      "explain": "{ar|هٰذَا} est le sujet, {ar|الْكُتَيِّبُ} le prédicat ; {ar|هُوَ} est le pronom de séparation."
+    },
+    {
+      "id": "medine-t4.l09.practice-6#3",
+      "type": "question",
+      "prompt": { "fr": "Laquelle de ces phrases du texte contient un pronom de séparation ?" },
+      "choices": [
+        { "ar": "هٰذَا هُوَ السَّبَبُ" },
+        { "ar": "إِنَّكَ تُجِيدُ اللُّغَةَ الْفَرَنْسِيَّةَ" },
+        { "ar": "أَسْتَطِيعُ بِعَوْنِ اللَّهِ" }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t4.l09.dialogue-1#1" },
+      "explain": "Dans {ar|هٰذَا هُوَ السَّبَبُ}, {ar|هُوَ} sépare {ar|هٰذَا} et {ar|السَّبَبُ}. Les deux autres phrases n'ont pas de pronom de ce genre."
+    },
+    {
+      "id": "medine-t4.l09.practice-6#4",
+      "type": "spot",
+      "instruction": "Touche le pronom de séparation.",
+      "instructionAr": "عَيِّنْ ضَمِيرَ الْفَصْلِ.",
+      "words": ["هٰذَا", "هُوَ", "الْمُرَاقِبُ", "الْجَدِيدُ"],
+      "answers": [1],
+      "fr": "Voici le nouveau surveillant.",
+      "context": { "dialogue": "medine-t4.l09.dialogue-3#1" },
+      "explain": "{ar|هٰذَا} est le sujet ; {ar|الْمُرَاقِبُ الْجَدِيدُ} le prédicat ; {ar|هُوَ} les sépare."
+    },
+    {
+      "id": "medine-t4.l09.practice-6#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "هٰذَا بَيْتٌ",
+      "answers": ["هٰذَا هُوَ الْبَيْتُ."],
+      "fr": "c'est une maison",
+      "instruction": "Mets le prédicat au défini et ajoute le pronom de séparation.",
+      "explain": "{ar|بَيْتٌ} devient {ar|الْبَيْتُ}, et on met {ar|هُوَ} entre {ar|هٰذَا} et {ar|الْبَيْتُ}."
+    },
+    {
+      "id": "medine-t4.l09.practice-6#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "هٰؤُلَاءِ نَاجِحُونَ",
+      "answers": ["هٰؤُلَاءِ هُمُ النَّاجِحُونَ."],
+      "fr": "ce sont des gens qui réussissent",
+      "instruction": "Mets le prédicat au défini et ajoute le pronom de séparation.",
+      "explain": "{ar|نَاجِحُونَ} devient {ar|النَّاجِحُونَ} ; le pronom de séparation est {ar|هُمُ} (la damma du {ar|مُ} est due à {ar|الْ})."
+    },
+    {
+      "id": "medine-t4.l09.practice-6#7",
+      "type": "fill_gap",
+      "sentence": "هٰذِهِ {0} الْمَجَلَّةُ.",
+      "fr": "Voici la revue.",
+      "gaps": [ { "answers": ["هِيَ"] } ],
+      "options": ["هِيَ", "هُوَ", "هُنَّ"],
+      "explain": "Le sujet {ar|هٰذِهِ} est féminin singulier : le pronom de séparation est {ar|هِيَ}."
+    },
+    {
+      "id": "medine-t4.l09.practice-6#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "أُولٰئِكَ رَاسِبَاتٌ",
+      "answers": ["أُولٰئِكَ هُنَّ الرَّاسِبَاتُ."],
+      "fr": "ce sont des femmes qui échouent",
+      "instruction": "Mets le prédicat au défini et ajoute le pronom de séparation.",
+      "explain": "{ar|رَاسِبَاتٌ} devient {ar|الرَّاسِبَاتُ} ; le pronom pour des femmes au pluriel est {ar|هُنَّ}."
+    },
+    {
+      "id": "medine-t4.l09.practice-6#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ces femmes sont celles qui ont réussi.",
+      "answers": ["هٰؤُلَاءِ هُنَّ النَّاجِحَاتُ."],
+      "explain": "Le sujet {ar|هٰؤُلَاءِ} (des personnes), le pronom {ar|هُنَّ} (des femmes), puis le prédicat défini {ar|النَّاجِحَاتُ}."
+    }
+  ]
+}

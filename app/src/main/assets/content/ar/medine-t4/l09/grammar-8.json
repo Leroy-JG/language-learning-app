@@ -1,0 +1,125 @@
+{
+  "id": "medine-t4.l09.grammar-8",
+  "type": "grammar",
+  "title": "La hamza de question devant « et »",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t4.l09.grammar-8#1",
+      "type": "tip",
+      "title": "La hamza passe devant {ar|وَ} et {ar|فَ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans le texte, le professeur demande : {ar|أَفَعِشْتَ فِي فَرَنْسَا؟} (« alors, as-tu vécu en France ? »). La hamza de question ({ar|أَ}) vient **avant** la lettre de coordination {ar|فَ}. C'est une règle : la hamza se place avant {ar|وَ}, {ar|فَ} et {ar|ثُمَّ}. Les autres mots de question, comme {ar|هَلْ}, viennent **après**."
+        },
+        {
+          "type": "resume",
+          "ar": "هَمْزَةُ الِاسْتِفْهَامِ تَتَقَدَّمُ عَلَى حُرُوفِ الْعَطْفِ.",
+          "fr": "La hamza de question se place avant les lettres de coordination."
+        },
+        {
+          "type": "table",
+          "header": ["Outil de question", "Place", "Exemple"],
+          "rows": [
+            ["la hamza {ar|أَ}", "avant {ar|فَ}", "{ar|أَفَعِشْتَ فِي فَرَنْسَا؟}"],
+            [
+              "la hamza {ar|أَ}",
+              "avant {ar|وَ}",
+              "{ar|أَوَلَمْ يَنْظُرُوا} (Coran 7:185 : « N'ont-ils pas regardé… ? »)"
+            ],
+            [
+              "la hamza {ar|أَ}",
+              "avant {ar|ثُمَّ}",
+              "{ar|أَثُمَّ إِذَا مَا وَقَعَ آمَنْتُمْ بِهِ} (Coran 10:51 : « Est-ce donc quand cela sera arrivé que vous y croirez ? »)"
+            ],
+            [
+              "{ar|هَلْ}",
+              "après {ar|فَ}",
+              "{ar|فَهَلْ يُهْلَكُ إِلَّا الْقَوْمُ الْفَاسِقُونَ} (Coran 46:35 : « Qui sera détruit, sinon le peuple pervers ? »)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l09.grammar-8#2",
+      "type": "tip",
+      "title": "{ar|إِذْ} : un verbe qu'on ne dit pas",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans le verset du texte, {ar|وَإِذْ قَالَ إِبْرَاهِيمُ رَبِّ أَرِنِي}, le mot {ar|إِذْ} (« quand ») a une place particulière : il est le **complément d'objet** d'un verbe qu'on n'a pas dit, {ar|اُذْكُرُوا} (« rappelez-vous »). Le sens est donc : « Et (rappelle-toi) quand Ibrāhīm dit… »."
+        },
+        {
+          "type": "resume",
+          "ar": "هُنَا إِذْ مَفْعُولٌ بِهِ لِفِعْلٍ مَحْذُوفٍ تَقْدِيرُهُ: اُذْكُرُوا.",
+          "fr": "Ici, {ar|إِذْ} est le complément d'objet d'un verbe supprimé, qu'on peut rétablir : {ar|اُذْكُرُوا}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l09.grammar-8#3",
+      "type": "question",
+      "prompt": { "fr": "Où se place la hamza de question, par rapport à {ar|فَ} ?" },
+      "choices": [ { "fr": "avant : {ar|أَفَ}" }, { "fr": "après : {ar|فَأَ}" } ],
+      "answer": 0,
+      "shuffle": false,
+      "explain": "La hamza se place avant la lettre de coordination : {ar|أَفَعِشْتَ؟}."
+    },
+    {
+      "id": "medine-t4.l09.grammar-8#4",
+      "type": "true_false",
+      "statement": { "fr": "Avec {ar|هَلْ}, la lettre de coordination vient avant : {ar|فَهَلْ}." },
+      "answer": true,
+      "explain": "Oui : {ar|هَلْ} ne passe pas devant {ar|وَ} ou {ar|فَ}. On dit {ar|فَهَلْ} et {ar|وَهَلْ}."
+    },
+    {
+      "id": "medine-t4.l09.grammar-8#5",
+      "type": "question",
+      "prompt": { "fr": "Comment dit-on « Et est-ce que ce livre est à toi ? » avec {ar|هَلْ} ?" },
+      "choices": [
+        { "ar": "وَهَلْ هٰذَا كِتَابُكَ؟" },
+        { "ar": "هَلْ وَهٰذَا كِتَابُكَ؟" },
+        { "ar": "أَوَهَلْ هٰذَا كِتَابُكَ؟" }
+      ],
+      "answer": 0,
+      "explain": "Avec {ar|هَلْ}, la lettre de coordination vient d'abord : {ar|وَهَلْ}. On n'écrit pas la hamza devant {ar|هَلْ} (on ne met pas deux mots de question) et {ar|وَ} ne se met pas après {ar|هَلْ}."
+    },
+    {
+      "id": "medine-t4.l09.grammar-8#6",
+      "type": "order",
+      "fr": "Alors, as-tu vécu en France ?",
+      "answers": [["أَفَعِشْتَ", "فِي", "فَرَنْسَا"]],
+      "punctuation": "؟",
+      "explain": "{ar|أَفَعِشْتَ} : la hamza de question, puis {ar|فَ}, puis {ar|عِشْتَ} (« tu as vécu »)."
+    },
+    {
+      "id": "medine-t4.l09.grammar-8#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "فَعِشْتَ فِي فَرَنْسَا",
+      "answers": ["أَفَعِشْتَ فِي فَرَنْسَا؟"],
+      "fr": "alors, tu as vécu en France",
+      "instruction": "Pose la question : mets la hamza de question à sa place.",
+      "explain": "La hamza passe devant le {ar|فَ} : {ar|أَفَعِشْتَ فِي فَرَنْسَا؟}."
+    },
+    {
+      "id": "medine-t4.l09.grammar-8#8",
+      "type": "fill_gap",
+      "sentence": "وَ{0} قَالَ إِبْرَاهِيمُ رَبِّ أَرِنِي كَيْفَ تُحْيِي الْمَوْتَى.",
+      "fr": "Et (rappelle-toi) quand Ibrāhīm dit : « Mon Seigneur, montre-moi comment Tu ressuscites les morts. »",
+      "gaps": [ { "answers": ["إِذْ"] } ],
+      "options": ["إِذْ", "إِذَا", "إِذَنْ"],
+      "explain": "{ar|إِذْ} (« quand ») au passé. {ar|إِذَا} (« quand ») se dit pour l'avenir et {ar|إِذَنْ} veut dire « alors »."
+    },
+    {
+      "id": "medine-t4.l09.grammar-8#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Alors, es-tu allé à la mosquée ?",
+      "answers": ["أَفَذَهَبْتَ إِلَى الْمَسْجِدِ؟"],
+      "explain": "La hamza de question avant {ar|فَ} : {ar|أَفَذَهَبْتَ إِلَى الْمَسْجِدِ؟}."
+    }
+  ]
+}

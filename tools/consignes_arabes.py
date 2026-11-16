@@ -152,6 +152,16 @@ CONSIGNES = {
     "Touche le verbe à l'accusatif.": "عَيِّنِ الْفِعْلَ الْمَنْصُوبَ.",
     "Touche le 1ᵉʳ complément d'objet.": "عَيِّنِ الْمَفْعُولَ بِهِ الْأَوَّلَ.",
     "Touche la particule qui met le verbe à l'accusatif.": "عَيِّنِ النَّاصِبَ.",
+    # ---- tome 4, chapitre 9 (palier 7) : le verbe de quatre lettres, le pronom de séparation
+    "Touche le verbe de quatre lettres.": "عَيِّنِ الْفِعْلَ الرُّبَاعِيَّ.",
+    "Touche le verbe de la mesure {ar|اِفْعَلَلَّ}.": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ اِفْعَلَلَّ.",
+    "Touche le pronom de séparation.": "عَيِّنْ ضَمِيرَ الْفَصْلِ.",
+    "Touche le nom appelé.": "عَيِّنِ الْمُنَادَى.",
+    "Touche le verbe à l'impératif.": "عَيِّنْ فِعْلَ الْأَمْرِ.",
+    "Écris la mesure de ce verbe.": "اُكْتُبْ وَزْنَ هٰذَا الْفِعْلِ.",
+    "Trois lettres de racine, ou quatre ?": "أَثُلَاثِيٌّ أَمْ رُبَاعِيٌّ؟",
+    "Le présent, ou le nom d'action ?": "أَمُضَارِعٌ أَمْ مَصْدَرٌ؟",
+    "Écris le pluriel de ce nom, sur la mesure {ar|فَعْلَى}.": "اُكْتُبْ جَمْعَ هٰذَا الِاسْمِ عَلَى وَزْنِ فَعْلَى.",
 }
 
 # Une consigne dont le terme arabe n'est enseigné qu'à partir d'un chapitre n'est écrite qu'à partir de celui-ci.
@@ -179,6 +189,9 @@ A_PARTIR_DE = {
     "Touche le verbe à l'accusatif.": "l08",
     "Touche le 1ᵉʳ complément d'objet.": "l08",
     "Touche la particule qui met le verbe à l'accusatif.": "l08",
+    "Touche le verbe de quatre lettres.": "l09",
+    "Touche le verbe de la mesure {ar|اِفْعَلَلَّ}.": "l09",
+    "Touche le pronom de séparation.": "l09",
 }
 
 # « Écris le nom d'outil de ce verbe, sur le modèle {ar|مِفْعَلَةٌ}. » : le modèle est repris tel quel.

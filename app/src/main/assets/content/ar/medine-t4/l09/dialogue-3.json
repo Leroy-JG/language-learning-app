@@ -1,0 +1,136 @@
+{
+  "id": "medine-t4.l09.dialogue-3",
+  "type": "dialogue",
+  "title": "Le nouveau surveillant",
+  "icon": "speech",
+  "screens": [
+    {
+      "id": "medine-t4.l09.dialogue-3#1",
+      "type": "dialogue",
+      "title": "Le nouveau surveillant",
+      "intro": "Un homme entre et salue. Le professeur rend le salut, puis présente le nouveau surveillant aux étudiants. Ḥāmid pose une question ; le surveillant lui répond et invite les étudiants à aider ceux qui en ont besoin.",
+      "speakers": {
+        "M": { "name": "Le professeur", "voice": "m1" },
+        "H": { "name": "Ḥāmid", "voice": "m2" },
+        "R": { "name": "Le surveillant", "voice": "m1" }
+      },
+      "lines": [
+        {
+          "speaker": "M",
+          "ar": "يَا إِخْوَانُ، هٰذَا هُوَ الْمُرَاقِبُ الْجَدِيدُ. مَنْ كَانَ لَدَيْهِ سُؤَالٌ فَلْيَسْأَلْهُ.",
+          "fr": "Frères, voici le nouveau surveillant. Que celui qui a une question la lui pose."
+        },
+        {
+          "speaker": "H",
+          "ar": "يَا شَيْخُ، مِنَّا مَنْ يُرِيدُ أَنْ يَشْتَرِكَ فِي مُعَسْكَرِ الْجَامِعَةِ. أَفَيُسَجِّلُ اسْمَهُ لَدَيْكَ الْآنَ؟",
+          "fr": "Cheikh, parmi nous, certains veulent participer au camp de l'université. Peut-il inscrire son nom auprès de toi maintenant ?"
+        },
+        {
+          "speaker": "R",
+          "ar": "نَعَمْ. هٰذَا، وَأُرِيدُ أَنْ أَدُلَّكُمْ عَلَى أَمْرٍ فِيهِ أَجْرٌ إِنْ شَاءَ اللَّهُ. مِنْ طُلَّابِ الْمَعْهَدِ مَنْ هُمْ بِحَاجَةٍ إِلَى مُسَاعَدَةٍ. فَسَاعِدُوهُمْ مِمَّا آتَاكُمُ اللَّهُ. مَنْ أَرَادَ أَنْ يُسَاعِدَهُمْ فَلْيَتَّصِلْ بِأَمِينِ صُنْدُوقِ الْبِرِّ أَوْ مُدِيرِ الْمَعْهَدِ.",
+          "fr": "Oui. Cela dit, je voudrais vous indiquer une chose pour laquelle il y a une récompense, si Allah le veut. Parmi les étudiants de l'institut, certains ont besoin d'aide. Aidez-les donc avec ce qu'Allah vous a donné. Que celui qui veut les aider contacte le responsable de la caisse de bienfaisance ou le directeur de l'institut."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l09.dialogue-3#2",
+      "type": "tip",
+      "title": "Des formes à remarquer",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Dans le texte", "À remarquer"],
+          "rows": [
+            [
+              "{ar|مِنَّا مَنْ يُرِيدُ}",
+              "{ar|مِنْ} veut dire ici « parmi » : « parmi nous, il y a celui qui veut ». Tu le verras plus loin."
+            ],
+            [
+              "{ar|أَفَيُسَجِّلُ}",
+              "La hamza de question ({ar|أَ}) vient **avant** le {ar|فَ} : {ar|أَفَ}. Tu le verras plus loin."
+            ],
+            [
+              "{ar|فَلْيَسْأَلْهُ}",
+              "Le {ar|لْ} de l'ordre (chapitre 13) avec {ar|هُ} (« le ») : « qu'il la lui pose »."
+            ],
+            [
+              "{ar|أَنْ أَدُلَّكُمْ}",
+              "{ar|أَنْ} + le présent de {ar|دَلَّ} (« indiquer ») à l'accusatif : {ar|أَدُلَّكُمْ}."
+            ],
+            [
+              "{ar|مِمَّا آتَاكُمُ اللَّهُ}",
+              "{ar|مِمَّا} = {ar|مِنْ} + {ar|مَا} : « de ce que ». {ar|آتَاكُمُ} est le passé de {ar|آتَى} (« donner »), avec {ar|كُمْ} (« vous »)."
+            ],
+            [
+              "{ar|أَمِينِ صُنْدُوقِ الْبِرِّ}",
+              "Une annexion de trois noms : {ar|أَمِينٌ} est le premier terme, {ar|صُنْدُوقٌ} le deuxième, {ar|الْبِرِّ} le dernier (génitif)."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l09.dialogue-3#3",
+      "type": "question",
+      "prompt": { "ar": "مَاذَا يُرِيدُ حَامِدٌ مِنَ الْمُرَاقِبِ؟" },
+      "choices": [
+        { "fr": "inscrire son nom pour le camp de l'université" },
+        { "fr": "traduire un petit livre" },
+        { "fr": "recevoir de l'argent" }
+      ],
+      "answer": 0,
+      "hint": "Que veut Ḥāmid, du surveillant ?",
+      "context": { "dialogue": "medine-t4.l09.dialogue-3#1" },
+      "explain": "Ḥāmid demande si l'on peut inscrire son nom : {ar|أَفَيُسَجِّلُ اسْمَهُ لَدَيْكَ الْآنَ؟} pour le camp de l'université."
+    },
+    {
+      "id": "medine-t4.l09.dialogue-3#4",
+      "type": "true_false",
+      "statement": {
+        "ar": "الْمُرَاقِبُ يَدُلُّ الطُّلَّابَ عَلَى أَمْرٍ فِيهِ أَجْرٌ.",
+        "fr": "Le surveillant indique aux étudiants une chose pour laquelle il y a une récompense."
+      },
+      "answer": true,
+      "context": { "dialogue": "medine-t4.l09.dialogue-3#1" },
+      "explain": "Il dit : {ar|أُرِيدُ أَنْ أَدُلَّكُمْ عَلَى أَمْرٍ فِيهِ أَجْرٌ}."
+    },
+    {
+      "id": "medine-t4.l09.dialogue-3#5",
+      "type": "spot",
+      "instruction": "Touche le verbe à l'impératif.",
+      "instructionAr": "عَيِّنْ فِعْلَ الْأَمْرِ.",
+      "words": ["فَسَاعِدُوهُمْ", "مِمَّا", "آتَاكُمُ", "اللَّهُ"],
+      "answers": [0],
+      "fr": "Aidez-les donc avec ce qu'Allah vous a donné.",
+      "context": { "dialogue": "medine-t4.l09.dialogue-3#1" },
+      "explain": "{ar|فَسَاعِدُوهُمْ} est un ordre adressé à plusieurs personnes : {ar|سَاعِدُوا} + {ar|هُمْ} (« les »), avec {ar|فَ}. {ar|آتَاكُمُ} est un passé."
+    },
+    {
+      "id": "medine-t4.l09.dialogue-3#6",
+      "type": "fill_gap",
+      "sentence": "مَنْ أَرَادَ أَنْ يُسَاعِدَهُمْ {0} بِأَمِينِ صُنْدُوقِ الْبِرِّ.",
+      "fr": "Que celui qui veut les aider contacte le responsable de la caisse de bienfaisance.",
+      "gaps": [ { "answers": ["فَلْيَتَّصِلْ"] } ],
+      "options": ["فَلْيَتَّصِلْ", "فَيَتَّصِلُ", "فَاتَّصَلَ"],
+      "context": { "dialogue": "medine-t4.l09.dialogue-3#1" },
+      "explain": "C'est un ordre à la 3ᵉ personne : {ar|لْ} + le présent au jussif, avec {ar|فَ} devant la réponse : {ar|فَلْيَتَّصِلْ}. {ar|فَيَتَّصِلُ} ne dit pas un ordre."
+    },
+    {
+      "id": "medine-t4.l09.dialogue-3#7",
+      "type": "order",
+      "fr": "Aidez-les avec ce qu'Allah vous a donné.",
+      "answers": [["فَسَاعِدُوهُمْ", "مِمَّا", "آتَاكُمُ", "اللَّهُ"]],
+      "punctuation": ".",
+      "context": { "dialogue": "medine-t4.l09.dialogue-3#1" },
+      "explain": "L'ordre, puis {ar|مِمَّا} (« de ce que »), puis le verbe {ar|آتَاكُمُ} et son sujet {ar|اللَّهُ}."
+    },
+    {
+      "id": "medine-t4.l09.dialogue-3#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd veut participer au camp.",
+      "answers": ["يُرِيدُ زَيْدٌ أَنْ يَشْتَرِكَ فِي الْمُعَسْكَرِ.", "زَيْدٌ يُرِيدُ أَنْ يَشْتَرِكَ فِي الْمُعَسْكَرِ."],
+      "explain": "{ar|يُرِيدُ} + {ar|أَنْ} + le présent à l'accusatif : {ar|يَشْتَرِكَ}. Puis {ar|فِي الْمُعَسْكَرِ}."
+    }
+  ]
+}
