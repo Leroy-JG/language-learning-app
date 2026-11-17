@@ -141,6 +141,8 @@ Le chapitre 1 est au **palier 4** (livré avec ce plan, en relecture) : `"immers
 
 **Fait (chapitres 9 et 10)** : les chapitres 9 (`docs/sources-t4-lecon-9.md`) et 10 (`docs/sources-t4-lecon-10.md`) sont écrits au palier 7, sans code nouveau ; le chapitre 10 ajoute treize formules à la table de `tools/consignes_arabes.py`. **Reste à livrer** : Réviser selon le palier du chapitre d'origine, contrôle automatique du lexique des consignes.
 
+**Fait (chapitre 11)** : le chapitre 11 est écrit au palier 7 (`docs/sources-t4-lecon-11.md`), sans code nouveau ; onze formules ajoutées à la table de `tools/consignes_arabes.py` (compléments, nom d'unité, nom de manière, nom d'action à mīm), résumés et rappels repris des phrases du professeur, questions de vocabulaire « B2 » (synonymes, contraires, pluriel du tableau). **Reste à livrer** : Réviser selon le palier du chapitre d'origine, contrôle automatique du lexique des consignes.
+
 ## 9. Risques et parades
 
 | Risque | Parade |

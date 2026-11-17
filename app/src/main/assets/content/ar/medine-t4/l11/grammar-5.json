@@ -1,0 +1,146 @@
+{
+  "id": "medine-t4.l11.grammar-5",
+  "type": "grammar",
+  "title": "Un pronom, un synonyme, un quasi-maṣdar",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l11.grammar-5#1",
+      "type": "tip",
+      "title": "Un pronom ou un synonyme",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Deux autres mots peuvent prendre la place du nom d'action. D'abord un **pronom** qui le reprend ({ar|ضَمِيرُهُ الْعَائِدُ إِلَيْهِ}, « le pronom qui revient à lui »)."
+        },
+        {
+          "type": "example",
+          "ar": "اجْتَهَدْتُ اجْتِهَادًا لَمْ يَجْتَهِدْهُ غَيْرِي.",
+          "fr": "Je me suis appliqué d'une application que nul autre n'a fournie."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le pronom collé {ar|هُ} de {ar|يَجْتَهِدْهُ} reprend {ar|اجْتِهَادًا} : il prend sa place, à l'accusatif. Ensuite un **synonyme** ({ar|مُرَادِفُهُ}) : un nom d'action qui a le même sens, mais qui n'est pas celui du verbe."
+        },
+        { "type": "example", "ar": "عِشْتُ حَيَاةً سَعِيدَةً.", "fr": "J'ai vécu une vie heureuse." },
+        {
+          "type": "note",
+          "text": "{ar|حَيَاةً} n'est pas le nom d'action de {ar|عَاشَ} (c'est {ar|عَيْشٌ}), mais il a le même sens : c'est un nom d'action synonyme, mis à la place."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l11.grammar-5#2",
+      "type": "tip",
+      "title": "Le quasi-maṣdar",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur ajoute le **quasi-maṣdar** ({ar|اِسْمُ الْمَصْدَرِ}). Il le définit ainsi :"
+        },
+        {
+          "type": "resume",
+          "ar": "اِسْمُ الْمَصْدَرِ اسْمٌ يَدُلُّ عَلَى مَا يَدُلُّ عَلَيْهِ الْمَصْدَرُ، وَلٰكِنْ حُرُوفُهُ أَقَلُّ مِنْهُ.",
+          "fr": "Le quasi-maṣdar est un nom qui dit ce que dit le nom d'action, mais qui a moins de lettres que lui. ({ar|حُرُوفُهُ} : « ses lettres » ; {ar|أَقَلُّ} : « moins nombreuses »)."
+        },
+        {
+          "type": "table",
+          "header": ["Le nom d'action", "Le quasi-maṣdar"],
+          "rows": [
+            ["{ar|التَّوَضُّؤُ} (« faire ses ablutions »)", "{ar|الْوُضُوءُ} (« les ablutions »)"],
+            ["{ar|التَّقْبِيلُ} (« embrasser »)", "{ar|الْقُبْلَةُ} (« un baiser »)"],
+            ["{ar|التَّكْلِيمُ} (« parler à quelqu'un »)", "{ar|الْكَلَامُ} (« les paroles »)"]
+          ]
+        },
+        { "type": "example", "ar": "كَلَّمْتُهُ كَلَامًا.", "fr": "Je lui ai vraiment parlé." },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Dans {ar|كَلَّمْتُهُ كَلَامًا}, le quasi-maṣdar {ar|كَلَامًا} prend la place du nom d'action {ar|تَكْلِيمًا}. Attention : {ar|الْقُبْلَةُ} (un baiser) s'écrit comme {ar|الْقِبْلَةُ} (la direction de la prière), mais avec une damma."
+        }
+      ]
+    },
+    { "id": "medine-t4.l11.grammar-5#3", "type": "present", "item": "w:ism-masdar" },
+    {
+      "id": "medine-t4.l11.grammar-5#4",
+      "type": "question",
+      "prompt": { "ar": "أَيُّهُمَا اسْمُ مَصْدَرٍ؟" },
+      "choices": [ { "ar": "الْوُضُوءُ" }, { "ar": "التَّوَضُّؤُ" } ],
+      "answer": 0,
+      "hint": "Lequel de ces deux mots est un quasi-maṣdar ?",
+      "explain": "{ar|الْوُضُوءُ} a moins de lettres que {ar|التَّوَضُّؤُ} : c'est le quasi-maṣdar. {ar|التَّوَضُّؤُ} est le nom d'action du verbe {ar|تَوَضَّأَ}."
+    },
+    {
+      "id": "medine-t4.l11.grammar-5#5",
+      "type": "sort",
+      "categories": [ { "ar": "مَصْدَرٌ" }, { "ar": "اِسْمُ مَصْدَرٍ" } ],
+      "cards": [
+        { "ar": "التَّقْبِيلُ", "category": 0 },
+        { "ar": "الْقُبْلَةُ", "category": 1 },
+        { "ar": "التَّوَضُّؤُ", "category": 0 },
+        { "ar": "الْوُضُوءُ", "category": 1 },
+        { "ar": "التَّكْلِيمُ", "category": 0 },
+        { "ar": "الْكَلَامُ", "category": 1 }
+      ],
+      "instruction": "Nom d'action ou quasi-maṣdar ?",
+      "explain": "Le nom d'action suit la mesure du verbe ({ar|تَفْعِيلٌ}, {ar|تَفَعُّلٌ}) ; le quasi-maṣdar a moins de lettres ({ar|قُبْلَةٌ}, {ar|وُضُوءٌ}, {ar|كَلَامٌ})."
+    },
+    {
+      "id": "medine-t4.l11.grammar-5#6",
+      "type": "spot",
+      "instruction": "Touche le quasi-maṣdar.",
+      "instructionAr": "عَيِّنِ اسْمَ الْمَصْدَرِ.",
+      "words": ["كَلَّمْتُهُ", "كَلَامًا", "طَوِيلًا."],
+      "answers": [1],
+      "fr": "Je lui ai longuement parlé.",
+      "explain": "{ar|كَلَامًا} est le quasi-maṣdar de {ar|كَلَّمَ}. {ar|طَوِيلًا} (« long ») est l'adjectif qui le précise."
+    },
+    {
+      "id": "medine-t4.l11.grammar-5#7",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|الْوُضُوءُ} est-il un quasi-maṣdar de {ar|تَوَضَّأَ} ?" },
+      "choices": [
+        { "fr": "Il dit la même chose que {ar|التَّوَضُّؤُ}, avec moins de lettres" },
+        { "fr": "Il est au pluriel" },
+        { "fr": "Il commence par un mīm ajouté" }
+      ],
+      "answer": 0,
+      "explain": "C'est la définition du professeur : un nom qui a le sens du nom d'action avec moins de lettres."
+    },
+    {
+      "id": "medine-t4.l11.grammar-5#8",
+      "type": "fill_gap",
+      "sentence": "عِشْتُ {0} سَعِيدَةً.",
+      "fr": "J'ai vécu une vie heureuse.",
+      "gaps": [ { "answers": ["حَيَاةً"] } ],
+      "options": ["حَيَاةً", "كِتَابًا", "جُلُوسًا"],
+      "explain": "L'adjectif {ar|سَعِيدَةً} est féminin : il s'accorde avec {ar|حَيَاةً} (féminin). {ar|كِتَابًا} et {ar|جُلُوسًا} sont masculins."
+    },
+    {
+      "id": "medine-t4.l11.grammar-5#9",
+      "type": "true_false",
+      "statement": {
+        "ar": "الْقُبْلَةُ اسْمُ مَصْدَرٍ لِلْفِعْلِ قَبَّلَ.",
+        "fr": "{ar|الْقُبْلَةُ} est un quasi-maṣdar du verbe {ar|قَبَّلَ}."
+      },
+      "answer": true,
+      "explain": "Le nom d'action de {ar|قَبَّلَ} est {ar|التَّقْبِيلُ} ; {ar|الْقُبْلَةُ} dit la même chose avec moins de lettres."
+    },
+    {
+      "id": "medine-t4.l11.grammar-5#10",
+      "type": "order",
+      "fr": "Je me suis appliqué d'une application que nul autre n'a fournie.",
+      "answers": [["اجْتَهَدْتُ", "اجْتِهَادًا", "لَمْ", "يَجْتَهِدْهُ", "غَيْرِي"]],
+      "punctuation": ".",
+      "explain": "Le nom d'action {ar|اجْتِهَادًا}, puis le verbe au jussif après {ar|لَمْ} avec le pronom {ar|هُ} qui le reprend."
+    },
+    {
+      "id": "medine-t4.l11.grammar-5#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je lui ai longuement parlé.",
+      "answers": ["كَلَّمْتُهُ كَلَامًا طَوِيلًا.", "كَلَّمْتُهُ تَكْلِيمًا طَوِيلًا."],
+      "explain": "{ar|كَلَامًا} (quasi-maṣdar) ou {ar|تَكْلِيمًا} (nom d'action), suivi de l'adjectif {ar|طَوِيلًا}."
+    }
+  ]
+}

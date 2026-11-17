@@ -1,0 +1,128 @@
+{
+  "id": "medine-t4.l11.grammar-3",
+  "type": "grammar",
+  "title": "Un autre mot à la place du nom d'action",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l11.grammar-3#1",
+      "type": "tip",
+      "title": "Le même mot que le verbe, ou un autre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le plus souvent, le complément absolu est le nom d'action du **même verbe** ({ar|مِنْ لَفْظِ فِعْلِهِ}). Mais le professeur montre qu'il peut s'écrire avec un **autre mot** ({ar|مِنْ غَيْرِ لَفْظِ فِعْلِهِ})."
+        },
+        {
+          "type": "table",
+          "header": ["Le nom d'action est…", "Exemple du professeur"],
+          "rows": [
+            ["du même mot que le verbe ({ar|مِنْ لَفْظِ فِعْلِهِ})", "{ar|فَهِمْتُ الدَّرْسَ فَهْمًا.}"],
+            ["d'un autre mot ({ar|مِنْ غَيْرِ لَفْظِ فِعْلِهِ})", "{ar|فَهِمْتُ الدَّرْسَ بَعْضَ الْفَهْمِ.}"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "{ar|فَهِمْتُ الدَّرْسَ بَعْضَ الْفَهْمِ} : « j'ai compris un peu la leçon ». Le mot {ar|بَعْضَ} est à l'accusatif : il a pris la place du nom d'action."
+        },
+        {
+          "type": "resume",
+          "ar": "يَجُوزُ أَنْ يَنُوبَ عَنِ الْمَصْدَرِ غَيْرُهُ فَيَأْخُذَ حُكْمَهُ وَيُسَمَّى النَّائِبَ عَنِ الْمَفْعُولِ الْمُطْلَقِ.",
+          "fr": "Un autre mot peut prendre la place du nom d'action : il reçoit alors son cas (l'accusatif) et s'appelle « le substitut du complément absolu ». ({ar|يَنُوبُ} : « il remplace » ; {ar|يَأْخُذُ حُكْمَهُ} : « il prend son statut »)."
+        }
+      ]
+    },
+    { "id": "medine-t4.l11.grammar-3#2", "type": "present", "item": "w:naib-mutlaq" },
+    {
+      "id": "medine-t4.l11.grammar-3#3",
+      "type": "tip",
+      "title": "Les quatre premiers substituts",
+      "blocks": [
+        { "type": "paragraph", "text": "Voici les quatre substituts que le professeur place sur sa diapositive :" },
+        {
+          "type": "table",
+          "header": ["Le substitut", "Exemple du professeur"],
+          "rows": [
+            ["un nom d'action de même sens ({ar|مَصْدَرٌ مُرَادِفٌ لَهُ})", "{ar|جَلَسَ زَيْدٌ قُعُودًا.}"],
+            ["{ar|كُلٌّ} ou {ar|بَعْضٌ}", "{ar|فَهِمْتُ الدَّرْسَ كُلَّ الْفَهْمِ.}"],
+            [
+              "son adjectif ou son nombre",
+              "{ar|فَهِمْتُ الدَّرْسَ جَيِّدًا.} ; {ar|فَهِمْتُ الدَّرْسَ ثَلَاثَ مَرَّاتٍ.}"
+            ],
+            ["un nom démonstratif", "{ar|ضَرَبْتُ زَيْدًا هٰذَا الضَّرْبَ.}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "{ar|جَلَسَ زَيْدٌ قُعُودًا} : {ar|قُعُودٌ} est le nom d'action de {ar|قَعَدَ} (« s'asseoir »), de même sens que {ar|جُلُوسٌ}. Dans {ar|فَهِمْتُ الدَّرْسَ جَيِّدًا}, l'adjectif {ar|جَيِّدًا} est à l'accusatif parce qu'il remplace {ar|فَهْمًا جَيِّدًا} (« une bonne compréhension »)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l11.grammar-3#4",
+      "type": "question",
+      "prompt": { "ar": "مَا النَّائِبُ عَنِ الْمَصْدَرِ فِي: فَهِمْتُ الدَّرْسَ كُلَّ الْفَهْمِ؟" },
+      "choices": [ { "ar": "كُلَّ" }, { "ar": "الدَّرْسَ" }, { "ar": "الْفَهْمِ" } ],
+      "answer": 0,
+      "hint": "Quel est le substitut du nom d'action dans : {ar|فَهِمْتُ الدَّرْسَ كُلَّ الْفَهْمِ} ?",
+      "explain": "{ar|كُلَّ} prend la place du nom d'action : il est à l'accusatif. {ar|الْفَهْمِ} est le second terme de l'annexion (génitif) ; {ar|الدَّرْسَ} est le complément d'objet."
+    },
+    {
+      "id": "medine-t4.l11.grammar-3#5",
+      "type": "sort",
+      "categories": [ { "ar": "كُلٌّ أَوْ بَعْضٌ" }, { "ar": "عَدَدٌ" }, { "ar": "اِسْمُ إِشَارَةٍ" } ],
+      "cards": [
+        { "ar": "كُلَّ الْفَهْمِ", "category": 0 },
+        { "ar": "بَعْضَ الْفَهْمِ", "category": 0 },
+        { "ar": "ثَلَاثَ مَرَّاتٍ", "category": 1 },
+        { "ar": "هٰذَا الْفَهْمَ", "category": 2 },
+        { "ar": "مَرَّتَيْنِ", "category": 1 }
+      ],
+      "instruction": "Quel substitut est-ce ?",
+      "instructionAr": "مَا نَوْعُ النَّائِبِ؟",
+      "explain": "« Tout » ou « une partie » : {ar|كُلَّ}, {ar|بَعْضَ}. Un nombre ou un duel : {ar|ثَلَاثَ مَرَّاتٍ}, {ar|مَرَّتَيْنِ}. Un démonstratif : {ar|هٰذَا}."
+    },
+    {
+      "id": "medine-t4.l11.grammar-3#6",
+      "type": "spot",
+      "instruction": "Touche le substitut du complément absolu.",
+      "instructionAr": "عَيِّنِ النَّائِبَ عَنِ الْمَفْعُولِ الْمُطْلَقِ.",
+      "words": ["ضَرَبْتُ", "زَيْدًا", "هٰذَا", "الضَّرْبَ."],
+      "answers": [2],
+      "fr": "J'ai frappé Zayd de cette façon.",
+      "explain": "{ar|هٰذَا} prend la place du nom d'action : c'est le substitut. {ar|الضَّرْبَ} le suit pour dire de quel coup il s'agit."
+    },
+    {
+      "id": "medine-t4.l11.grammar-3#7",
+      "type": "true_false",
+      "statement": { "ar": "النَّائِبُ عَنِ الْمَصْدَرِ مَنْصُوبٌ.", "fr": "Le substitut du nom d'action est à l'accusatif." },
+      "answer": true,
+      "explain": "Il reçoit le cas du complément absolu : l'accusatif."
+    },
+    {
+      "id": "medine-t4.l11.grammar-3#8",
+      "type": "fill_gap",
+      "sentence": "فَهِمْتُ الدَّرْسَ {0} الْفَهْمِ.",
+      "fr": "J'ai tout à fait compris la leçon.",
+      "gaps": [ { "answers": ["كُلَّ"] } ],
+      "options": ["كُلَّ", "بَعْضَ", "ثَلَاثَ"],
+      "explain": "« Tout à fait » : {ar|كُلَّ}. {ar|بَعْضَ} voudrait dire « en partie » ; {ar|ثَلَاثَ} est un nombre : on ne le met pas devant {ar|الْفَهْمِ}."
+    },
+    {
+      "id": "medine-t4.l11.grammar-3#9",
+      "type": "order",
+      "fr": "J'ai frappé Zayd trois fois.",
+      "answers": [["ضَرَبْتُ", "زَيْدًا", "ثَلَاثَ", "مَرَّاتٍ"]],
+      "punctuation": ".",
+      "explain": "Le nombre {ar|ثَلَاثَ} prend la place du nom d'action ; {ar|مَرَّاتٍ} est au génitif, comme le nom compté."
+    },
+    {
+      "id": "medine-t4.l11.grammar-3#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai compris la leçon deux fois.",
+      "answers": ["فَهِمْتُ الدَّرْسَ مَرَّتَيْنِ."],
+      "explain": "{ar|مَرَّتَيْنِ} est le duel de {ar|مَرَّةٌ} : « deux fois »."
+    }
+  ]
+}

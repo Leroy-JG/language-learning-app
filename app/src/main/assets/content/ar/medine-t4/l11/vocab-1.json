@@ -1,0 +1,88 @@
+{
+  "id": "medine-t4.l11.vocab-1",
+  "type": "vocabulary",
+  "title": "Le tableau du professeur : des mots pour décrire",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.l11.vocab-1#1",
+      "type": "tip",
+      "title": "Le tableau du professeur (1)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne d'abord un tableau de mots. Voici ses six premières lignes, avec les synonymes et les contraires qu'il note. Deux mots te sont connus : {ar|سَدِيدٌ} (chapitre 6) et {ar|مَهْلًا} (tome 2) ; son synonyme est nouveau."
+        },
+        {
+          "type": "table",
+          "header": ["Le mot", "Synonyme", "Contraire", "Sens"],
+          "rows": [
+            ["{ar|طَفِيفٌ}", "—", "—", "infime, léger"],
+            ["{ar|مُفَصَّلٌ}", "—", "{ar|مُجْمَلٌ}", "détaillé"],
+            ["{ar|وَجِيزٌ}", "{ar|قَصِيرٌ}", "{ar|طَوِيلٌ} ou {ar|مُطَوَّلٌ}", "bref, concis"],
+            ["{ar|سَدِيدٌ}", "—", "—", "juste, exact, pertinent (déjà appris)"],
+            ["{ar|مَهْلًا}", "{ar|عَلَى رِسْلِكَ}", "—", "doucement ! (déjà appris)"],
+            ["{ar|فِي أَثْنَاءِ كَذَا}", "{ar|فِي خِلَالِ كَذَا}", "—", "au cours de, durant"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Un tiret (—) marque une case que le professeur laisse vide : ce mot n'a ni synonyme ni contraire dans son tableau. {ar|كَذَا} est le mot « tel » : il le met à la place du mot qui suit."
+        }
+      ]
+    },
+    { "id": "medine-t4.l11.vocab-1#2", "type": "present", "item": "w:tafif" },
+    { "id": "medine-t4.l11.vocab-1#3", "type": "present", "item": "w:mufassal" },
+    {
+      "id": "medine-t4.l11.vocab-1#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:mufassal",
+      "distractors": ["w:tafif", "w:daftar"]
+    },
+    { "id": "medine-t4.l11.vocab-1#5", "type": "present", "item": "w:wajiz" },
+    {
+      "id": "medine-t4.l11.vocab-1#6",
+      "type": "question",
+      "prompt": { "ar": "مَا ضِدُّ مُفَصَّلٍ؟" },
+      "choices": [ { "ar": "مُجْمَلٌ" }, { "ar": "جَدِيدٌ" }, { "ar": "حَارٌّ" } ],
+      "answer": 0,
+      "hint": "Quel est le contraire de {ar|مُفَصَّلٌ} ?",
+      "explain": "Le professeur donne {ar|مُجْمَلٌ} (« résumé, global ») comme contraire de {ar|مُفَصَّلٌ} (« détaillé »)."
+    },
+    { "id": "medine-t4.l11.vocab-1#7", "type": "present", "item": "p:fi-athna" },
+    { "id": "medine-t4.l11.vocab-1#8", "type": "present", "item": "p:ala-risliqa" },
+    {
+      "id": "medine-t4.l11.vocab-1#9",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:tafif", "w:mufassal", "w:wajiz", "p:fi-athna", "p:ala-risliqa"]
+    },
+    {
+      "id": "medine-t4.l11.vocab-1#10",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ عَلَى رِسْلِكَ؟" },
+      "choices": [ { "ar": "مَهْلًا" }, { "ar": "بِسُرْعَةٍ" }, { "ar": "أَمْسِ" } ],
+      "answer": 0,
+      "hint": "Quel est le synonyme de {ar|عَلَى رِسْلِكَ} ?",
+      "explain": "{ar|مَهْلًا} et {ar|عَلَى رِسْلِكَ} veulent tous deux dire « doucement ! ». {ar|بِسُرْعَةٍ} veut dire « vite »."
+    },
+    {
+      "id": "medine-t4.l11.vocab-1#11",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ وَجِيزٍ؟" },
+      "choices": [ { "ar": "قَصِيرٌ" }, { "ar": "جَدِيدٌ" }, { "ar": "غَنِيٌّ" } ],
+      "answer": 0,
+      "hint": "Quel est le synonyme de {ar|وَجِيزٌ} ?",
+      "explain": "Le professeur note {ar|قَصِيرٌ} comme synonyme de {ar|وَجِيزٌ}. {ar|جَدِيدٌ} veut dire « neuf » et {ar|غَنِيٌّ} « riche »."
+    },
+    {
+      "id": "medine-t4.l11.vocab-1#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai lu le livre pendant la leçon.",
+      "answers": ["قَرَأْتُ الْكِتَابَ فِي أَثْنَاءِ الدَّرْسِ.", "قَرَأْتُ الْكِتَابَ فِي خِلَالِ الدَّرْسِ."],
+      "explain": "{ar|فِي أَثْنَاءِ} (ou son synonyme {ar|فِي خِلَالِ}) est suivi d'un nom au génitif : {ar|الدَّرْسِ}."
+    }
+  ]
+}

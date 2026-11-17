@@ -1,0 +1,151 @@
+{
+  "id": "medine-t4.l11.dialogue-3",
+  "type": "dialogue",
+  "title": "La dictée",
+  "icon": "speech",
+  "screens": [
+    {
+      "id": "medine-t4.l11.dialogue-3#1",
+      "type": "dialogue",
+      "title": "La dictée",
+      "intro": "Le professeur appelle Aḥmad et lui demande de bien s'asseoir. Puis il annonce une dictée, mais Usāma lui demande d'attendre.",
+      "speakers": {
+        "M": { "name": "Le professeur", "voice": "m1" },
+        "A": { "name": "Aḥmad", "voice": "m2" },
+        "U": { "name": "Usāma", "voice": "m2" }
+      },
+      "lines": [
+        { "speaker": "M", "ar": "يَا أَحْمَدُ.", "fr": "Aḥmad !" },
+        { "speaker": "A", "ar": "لَبَّيْكَ يَا أُسْتَاذُ.", "fr": "Me voici, professeur." },
+        {
+          "speaker": "M",
+          "ar": "أَتَجْلِسُ فِي الْفَصْلِ هٰذَا الْجُلُوسَ؟ اِجْلِسْ جِلْسَةَ طَالِبِ عِلْمٍ.",
+          "fr": "T'assieds-tu ainsi en classe ? Assieds-toi comme s'assoit un étudiant en science."
+        },
+        {
+          "speaker": "A",
+          "ar": "سَمْعًا وَطَاعَةً.",
+          "fr": "À tes ordres. (Littéralement : « j'entends et j'obéis ».)"
+        },
+        {
+          "speaker": "M",
+          "ar": "الْآنَ أُمْلِي عَلَيْكُمْ كَلِمَاتٍ مِنَ الدَّرْسِ إِمْلَاءً. فَاكْتُبُوا.",
+          "fr": "Maintenant, je vais vous dicter des mots de la leçon. Écrivez."
+        },
+        {
+          "speaker": "U",
+          "ar": "مَهْلًا يَا أُسْتَاذُ. لَمَّا نَسْتَعِدَّ.",
+          "fr": "Doucement, professeur. Nous ne sommes pas encore prêts."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l11.dialogue-3#2",
+      "type": "tip",
+      "title": "Des formes à remarquer",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Dans le texte", "À remarquer"],
+          "rows": [
+            [
+              "{ar|يَا أَحْمَدُ} ... {ar|لَبَّيْكَ}",
+              "L'appel, puis la réponse : « me voici ». À un homme : {ar|لَبَّيْكَ}."
+            ],
+            [
+              "{ar|هٰذَا الْجُلُوسَ}",
+              "{ar|هٰذَا} + le nom d'action {ar|الْجُلُوسَ} : « cette façon de s'asseoir ». Le démonstratif prend la place du nom d'action : tu le verras plus loin."
+            ],
+            [
+              "{ar|جِلْسَةَ طَالِبِ عِلْمٍ}",
+              "Un nom de manière annexé : « à la manière d'un étudiant en science ». Tu le verras plus loin."
+            ],
+            [
+              "{ar|سَمْعًا وَطَاعَةً}",
+              "« j'entends et j'obéis » : deux noms d'action à l'accusatif, sans verbe. Tu le verras plus loin."
+            ],
+            [
+              "{ar|أُمْلِي عَلَيْكُمْ كَلِمَاتٍ مِنَ الدَّرْسِ إِمْلَاءً}",
+              "{ar|أَمْلَى} (« dicter ») ; {ar|كَلِمَاتٍ} (« des mots ») est le complément d'objet ; {ar|إِمْلَاءً} renforce le verbe."
+            ],
+            ["{ar|فَاكْتُبُوا}", "{ar|فَ} + l'impératif pluriel de {ar|كَتَبَ} : « alors écrivez »."],
+            ["{ar|مَهْلًا}", "« doucement ! » : un nom d'action qui remplace son verbe."],
+            [
+              "{ar|لَمَّا نَسْتَعِدَّ}",
+              "{ar|لَمَّا} + un verbe au jussif : « pas encore ». Le verbe doublé {ar|نَسْتَعِدُّ} se met à la fatha au jussif : {ar|نَسْتَعِدَّ}."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l11.dialogue-3#3",
+      "type": "question",
+      "prompt": { "fr": "Que répond Aḥmad quand le professeur lui dit de s'asseoir comme un étudiant en science ?" },
+      "choices": [ { "ar": "سَمْعًا وَطَاعَةً" }, { "ar": "مَهْلًا يَا أُسْتَاذُ" }, { "ar": "لَبَّيْكَ يَا أُسْتَاذُ" } ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t4.l11.dialogue-3#1" },
+      "explain": "Aḥmad répond {ar|سَمْعًا وَطَاعَةً}. {ar|لَبَّيْكَ} était sa réponse quand le professeur l'a appelé ; {ar|مَهْلًا} est d'Usāma."
+    },
+    {
+      "id": "medine-t4.l11.dialogue-3#4",
+      "type": "question",
+      "prompt": { "fr": "Que va faire le professeur avec les étudiants ?" },
+      "choices": [
+        { "fr": "Leur dicter des mots de la leçon" },
+        { "fr": "Leur faire passer un examen" },
+        { "fr": "Leur lire un texte" }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t4.l11.dialogue-3#1" },
+      "explain": "Il dit : {ar|أُمْلِي عَلَيْكُمْ كَلِمَاتٍ مِنَ الدَّرْسِ إِمْلَاءً}."
+    },
+    {
+      "id": "medine-t4.l11.dialogue-3#5",
+      "type": "true_false",
+      "statement": { "fr": "Les étudiants sont prêts pour la dictée." },
+      "answer": false,
+      "context": { "dialogue": "medine-t4.l11.dialogue-3#1" },
+      "explain": "Faux : Usāma dit {ar|لَمَّا نَسْتَعِدَّ} (« nous ne sommes pas encore prêts »)."
+    },
+    {
+      "id": "medine-t4.l11.dialogue-3#6",
+      "type": "spot",
+      "instruction": "Touche le verbe à l'impératif.",
+      "instructionAr": "عَيِّنْ فِعْلَ الْأَمْرِ.",
+      "words": ["اِجْلِسْ", "جِلْسَةَ", "طَالِبِ", "عِلْمٍ."],
+      "answers": [0],
+      "fr": "Assieds-toi comme s'assoit un étudiant en science.",
+      "context": { "dialogue": "medine-t4.l11.dialogue-3#1" },
+      "explain": "{ar|اِجْلِسْ} est l'impératif de {ar|جَلَسَ}. Les trois autres mots sont des noms."
+    },
+    {
+      "id": "medine-t4.l11.dialogue-3#7",
+      "type": "fill_gap",
+      "sentence": "قَالَ الْمُدَرِّسُ: يَا أَحْمَدُ. فَقَالَ أَحْمَدُ: {0} يَا أُسْتَاذُ.",
+      "fr": "Le professeur a dit : Aḥmad ! Aḥmad a dit : Me voici, professeur.",
+      "gaps": [ { "answers": ["لَبَّيْكَ"] } ],
+      "options": ["لَبَّيْكَ", "مَهْلًا", "سَمْعًا"],
+      "context": { "dialogue": "medine-t4.l11.dialogue-3#1" },
+      "explain": "On répond à un appel par {ar|لَبَّيْكَ} (« me voici »)."
+    },
+    {
+      "id": "medine-t4.l11.dialogue-3#8",
+      "type": "order",
+      "fr": "Maintenant, je vais vous dicter des mots.",
+      "answers": [["الْآنَ", "أُمْلِي", "عَلَيْكُمْ", "كَلِمَاتٍ"]],
+      "punctuation": ".",
+      "context": { "dialogue": "medine-t4.l11.dialogue-3#1" },
+      "explain": "{ar|الْآنَ} (« maintenant »), le verbe {ar|أُمْلِي}, {ar|عَلَيْكُمْ} (« à vous ») et le complément d'objet {ar|كَلِمَاتٍ}."
+    },
+    {
+      "id": "medine-t4.l11.dialogue-3#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Doucement, professeur !",
+      "answers": ["مَهْلًا يَا أُسْتَاذُ.", "عَلَى رِسْلِكَ يَا أُسْتَاذُ."],
+      "context": { "dialogue": "medine-t4.l11.dialogue-3#1" },
+      "explain": "{ar|مَهْلًا} (ou son synonyme {ar|عَلَى رِسْلِكَ}) puis le mot qu'on appelle, {ar|يَا أُسْتَاذُ}."
+    }
+  ]
+}

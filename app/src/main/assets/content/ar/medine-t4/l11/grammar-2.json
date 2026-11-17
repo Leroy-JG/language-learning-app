@@ -1,0 +1,135 @@
+{
+  "id": "medine-t4.l11.grammar-2",
+  "type": "grammar",
+  "title": "Combien de fois ? De quelle sorte ?",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l11.grammar-2#1",
+      "type": "tip",
+      "title": "Les trois emplois du complément absolu",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le complément absolu ne sert pas seulement à renforcer. Le professeur lui donne **trois emplois**, qu'il illustre avec le même verbe :"
+        },
+        {
+          "type": "table",
+          "header": ["Emploi", "Ce que fait le nom d'action", "Exemple du professeur"],
+          "rows": [
+            ["renforcer ({ar|تَأْكِيدٌ})", "il reste seul", "{ar|ضَرَبْتُ زَيْدًا ضَرْبًا.}"],
+            [
+              "compter ({ar|عَدَدٌ})",
+              "il dit le nombre de fois (au duel ou au pluriel)",
+              "{ar|ضَرَبْتُ زَيْدًا ضَرْبَتَيْنِ.}"
+            ],
+            [
+              "préciser la sorte ({ar|نَوْعٌ})",
+              "il est annexé à un nom (ou suivi d'un adjectif)",
+              "{ar|ضَرَبْتُ زَيْدًا ضَرْبَ الْأَبِ لِابْنِهِ.}"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "{ar|ضَرْبَتَيْنِ} est le duel de {ar|ضَرْبَةٌ} (« un coup ») : « j'ai frappé Zayd de deux coups, deux fois ». Dans {ar|ضَرْبَ الْأَبِ لِابْنِهِ}, le nom d'action est annexé à {ar|الْأَبِ} : « comme le père frappe son fils »."
+        },
+        {
+          "type": "note",
+          "text": "Le mot {ar|ضَرْبَةٌ} (« un coup ») est le nom d'unité : il dit **une fois**. Tu l'étudieras plus loin dans ce chapitre."
+        }
+      ]
+    },
+    { "id": "medine-t4.l11.grammar-2#2", "type": "present", "item": "w:bayan" },
+    {
+      "id": "medine-t4.l11.grammar-2#3",
+      "type": "tip",
+      "title": "Préciser la sorte",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un adjectif placé après le nom d'action, ou un nom annexé à lui, en précise la sorte. L'adjectif s'accorde avec le nom d'action : accusatif, indéfini, même genre."
+        },
+        { "type": "example", "ar": "حَفِظْتُ الْقُرْآنَ حِفْظًا جَيِّدًا.", "fr": "J'ai bien mémorisé le Coran." },
+        {
+          "type": "example",
+          "ar": "قَرَأَ أَحْمَدُ الدَّرْسَ قِرَاءَةَ فَاهِمٍ.",
+          "fr": "Aḥmad a lu la leçon comme lit quelqu'un qui comprend."
+        },
+        {
+          "type": "paragraph",
+          "text": "Voici maintenant la définition complète, telle que le professeur la donne :"
+        },
+        {
+          "type": "resume",
+          "ar": "الْمَفْعُولُ الْمُطْلَقُ هُوَ الْمَصْدَرُ الْمَنْصُوبُ الْمُؤَكِّدُ لِفِعْلِهِ أَوِ الْمُبَيِّنُ لِعَدَدِهِ أَوِ الْمُبَيِّنُ لِنَوْعِهِ.",
+          "fr": "Le complément absolu est le nom d'action à l'accusatif qui renforce son verbe, ou qui précise son nombre, ou qui précise sa sorte. ({ar|الْمُؤَكِّدُ} : « celui qui renforce » ; {ar|الْمُبَيِّنُ} : « celui qui précise » ; {ar|لِفِعْلِهِ} : « de son verbe »)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l11.grammar-2#4",
+      "type": "sort",
+      "categories": [ { "ar": "تَأْكِيدٌ" }, { "ar": "عَدَدٌ" }, { "ar": "نَوْعٌ" } ],
+      "cards": [
+        { "ar": "جَلَسَ زَيْدٌ جُلُوسًا.", "category": 0 },
+        { "ar": "ضَرَبْتُهُ ضَرْبَتَيْنِ.", "category": 1 },
+        { "ar": "فَهِمْتُ الدَّرْسَ فَهْمًا جَيِّدًا.", "category": 2 },
+        { "ar": "كَتَبَ أَحْمَدُ الدَّرْسَ كِتَابَةً.", "category": 0 },
+        { "ar": "زُرْتُهُ زِيَارَتَيْنِ.", "category": 1 },
+        { "ar": "أَكَلَ الْوَلَدُ أَكْلَ الْجَائِعِ.", "category": 2 }
+      ],
+      "instruction": "Renforcer, compter ou préciser la sorte ?",
+      "instructionAr": "أَتَأْكِيدٌ أَمْ عَدَدٌ أَمْ نَوْعٌ؟",
+      "explain": "Seul : renforcer. Au duel (ou au pluriel) : compter. Avec un adjectif ({ar|جَيِّدًا}) ou annexé à un nom ({ar|أَكْلَ الْجَائِعِ}, « comme un affamé ») : préciser la sorte."
+    },
+    {
+      "id": "medine-t4.l11.grammar-2#5",
+      "type": "spot",
+      "instruction": "Touche le nom d'action.",
+      "instructionAr": "عَيِّنِ الْمَصْدَرَ.",
+      "words": ["أَكَلَ", "الْوَلَدُ", "أَكْلًا", "كَثِيرًا."],
+      "answers": [2],
+      "fr": "Le garçon a beaucoup mangé.",
+      "explain": "{ar|أَكْلًا} est le nom d'action de {ar|أَكَلَ}. {ar|كَثِيرًا} (« beaucoup ») est l'adjectif qui le précise."
+    },
+    {
+      "id": "medine-t4.l11.grammar-2#6",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|ضَرَبْتُ زَيْدًا ضَرْبَتَيْنِ}, que dit {ar|ضَرْبَتَيْنِ} ?" },
+      "choices": [
+        { "fr": "Combien de fois j'ai frappé" },
+        { "fr": "De quelle manière j'ai frappé" },
+        { "fr": "Il renforce simplement le verbe" }
+      ],
+      "answer": 0,
+      "explain": "{ar|ضَرْبَتَيْنِ} est un duel : « deux coups ». Il dit le nombre."
+    },
+    {
+      "id": "medine-t4.l11.grammar-2#7",
+      "type": "fill_gap",
+      "sentence": "زُرْتُ الْمَرِيضَ {0}.",
+      "fr": "J'ai rendu visite au malade deux fois.",
+      "gaps": [ { "answers": ["زِيَارَتَيْنِ"] } ],
+      "options": ["زِيَارَتَيْنِ", "زِيَارَةً", "زَائِرًا"],
+      "explain": "Pour dire « deux fois », on met le nom d'action au duel : {ar|زِيَارَتَيْنِ} (accusatif du duel)."
+    },
+    {
+      "id": "medine-t4.l11.grammar-2#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Aḥmad a bien lu la leçon.",
+      "answers": ["قَرَأَ أَحْمَدُ الدَّرْسَ قِرَاءَةً جَيِّدَةً."],
+      "explain": "{ar|قِرَاءَةً} (nom d'action, féminin) + l'adjectif {ar|جَيِّدَةً} : il s'accorde avec lui au féminin, à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l11.grammar-2#9",
+      "type": "true_false",
+      "statement": {
+        "fr": "Dans {ar|ضَرَبْتُ زَيْدًا ضَرْبَ الْأَبِ لِابْنِهِ}, le nom d'action {ar|ضَرْبَ} est annexé à {ar|الْأَبِ}."
+      },
+      "answer": true,
+      "explain": "{ar|ضَرْبَ} est le premier terme de l'annexion ; {ar|الْأَبِ} est le second terme, au génitif."
+    }
+  ]
+}

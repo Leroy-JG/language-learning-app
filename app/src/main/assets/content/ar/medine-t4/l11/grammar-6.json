@@ -1,0 +1,120 @@
+{
+  "id": "medine-t4.l11.grammar-6",
+  "type": "grammar",
+  "title": "Un nom d'action d'une autre mesure",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l11.grammar-6#1",
+      "type": "tip",
+      "title": "Une autre mesure du même verbe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur signale que le nom d'action qui sert de complément absolu peut venir **de la même racine** que le verbe, sans être le nom d'action de ce verbe. Deux cas. D'abord un nom d'action d'**une autre mesure**."
+        },
+        { "type": "example", "ar": "تَبَسَّمْتُ ابْتِسَامًا.", "fr": "J'ai souri largement." },
+        {
+          "type": "paragraph",
+          "text": "{ar|تَبَسَّمَ} est de la mesure {ar|تَفَعَّلَ} : son nom d'action est {ar|تَبَسُّمٌ}. Mais {ar|ابْتِسَامًا} est le nom d'action de {ar|اِبْتَسَمَ} (mesure {ar|اِفْتَعَلَ}), de même sens."
+        },
+        {
+          "type": "example",
+          "ar": "وَلَوْ يُعَجِّلُ اللَّهُ لِلنَّاسِ الشَّرَّ اسْتِعْجَالَهُمْ بِالْخَيْرِ لَقُضِيَ إِلَيْهِمْ أَجَلُهُمْ.",
+          "fr": "Si Allah précipitait le mal pour les gens comme ils cherchent à précipiter le bien, leur terme serait déjà échu. (Coran 10:11)"
+        },
+        {
+          "type": "note",
+          "text": "Dans ce verset, {ar|يُعَجِّلُ} est de la mesure {ar|فَعَّلَ} (nom d'action {ar|تَعْجِيلٌ}), mais le complément est {ar|اسْتِعْجَالَهُمْ}, nom d'action de {ar|اِسْتَعْجَلَ}. Le pronom {ar|هُمْ} est le sujet de ce nom d'action : « leur hâte »."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l11.grammar-6#2",
+      "type": "tip",
+      "title": "Le verbe dépouillé à la place du verbe augmenté",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Second cas : le nom d'action du **verbe dépouillé** prend la place de celui du **verbe augmenté**."
+        },
+        {
+          "type": "resume",
+          "ar": "مَصْدَرٌ مِنَ الْفِعْلِ الْمُجَرَّدِ يَنُوبُ عَنِ الْمَصْدَرِ مِنَ الْمَزِيدِ.",
+          "fr": "Le nom d'action du verbe dépouillé remplace celui du verbe augmenté. ({ar|الْمُجَرَّدُ} : « dépouillé » ; {ar|الْمَزِيدُ} : « augmenté » ; {ar|يَنُوبُ عَنْ} : « il remplace »)."
+        },
+        {
+          "type": "example",
+          "ar": "سُبْحَانَهُ وَتَعَالَى عَمَّا يَقُولُونَ عُلُوًّا كَبِيرًا.",
+          "fr": "Gloire à Lui ! Il est très élevé, au-dessus de ce qu'ils disent, d'une grande élévation. (Coran 17:43)"
+        },
+        { "type": "example", "ar": "اشْتَرَيْتُ السَّاعَةَ شِرَاءً.", "fr": "J'ai bel et bien acheté la montre." },
+        {
+          "type": "note",
+          "text": "{ar|تَعَالَى} est un verbe augmenté : son nom d'action est {ar|تَعَالٍ}. Le verset emploie {ar|عُلُوًّا}, nom d'action du verbe dépouillé {ar|عَلَا} (« s'élever »). De même, {ar|اِشْتَرَى} est augmenté (nom d'action {ar|اِشْتِرَاءٌ}), et {ar|شِرَاءً} est le nom d'action du verbe dépouillé {ar|شَرَى} (un verbe rare, qui veut dire « acheter » et aussi « vendre »)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l11.grammar-6#3",
+      "type": "question",
+      "prompt": { "fr": "Quel verbe a pour nom d'action {ar|ابْتِسَامٌ} ?" },
+      "choices": [ { "ar": "اِبْتَسَمَ" }, { "ar": "تَبَسَّمَ" } ],
+      "answer": 0,
+      "explain": "{ar|ابْتِسَامٌ} est le nom d'action de {ar|اِبْتَسَمَ} (mesure {ar|اِفْتَعَلَ}). Celui de {ar|تَبَسَّمَ} est {ar|تَبَسُّمٌ}."
+    },
+    {
+      "id": "medine-t4.l11.grammar-6#4",
+      "type": "sort",
+      "categories": [ { "fr": "nom d'action d'une autre mesure" }, { "fr": "nom d'action du verbe dépouillé" } ],
+      "cards": [
+        { "ar": "تَبَسَّمْتُ ابْتِسَامًا", "category": 0 },
+        { "ar": "تَعَالَى عُلُوًّا", "category": 1 },
+        { "ar": "اشْتَرَيْتُ شِرَاءً", "category": 1 },
+        { "ar": "عَجَّلَ اسْتِعْجَالًا", "category": 0 }
+      ],
+      "instruction": "Quel est le cas ?",
+      "explain": "{ar|ابْتِسَامًا} et {ar|اسْتِعْجَالًا} viennent d'autres mesures du même sens ({ar|اِبْتَسَمَ}, {ar|اِسْتَعْجَلَ}). {ar|عُلُوًّا} et {ar|شِرَاءً} viennent des verbes dépouillés {ar|عَلَا} et {ar|شَرَى}."
+    },
+    {
+      "id": "medine-t4.l11.grammar-6#5",
+      "type": "fill_gap",
+      "sentence": "تَبَسَّمْتُ {0}.",
+      "fr": "J'ai souri largement.",
+      "gaps": [ { "answers": ["ابْتِسَامًا"] } ],
+      "options": ["ابْتِسَامًا", "جُلُوسًا", "كِتَابَةً"],
+      "explain": "{ar|ابْتِسَامًا} : le nom d'action de {ar|اِبْتَسَمَ}, de même sens que {ar|تَبَسَّمَ}."
+    },
+    {
+      "id": "medine-t4.l11.grammar-6#6",
+      "type": "true_false",
+      "statement": {
+        "fr": "Dans {ar|سُبْحَانَهُ وَتَعَالَى عَمَّا يَقُولُونَ عُلُوًّا كَبِيرًا}, {ar|عُلُوًّا} est le nom d'action du verbe dépouillé qui remplace celui de {ar|تَعَالَى}."
+      },
+      "answer": true,
+      "explain": "{ar|تَعَالَى} est augmenté ; {ar|عُلُوًّا} vient du verbe dépouillé {ar|عَلَا}."
+    },
+    {
+      "id": "medine-t4.l11.grammar-6#7",
+      "type": "question",
+      "prompt": {
+        "fr": "Pourquoi {ar|شِرَاءً} est-il un substitut du nom d'action dans {ar|اشْتَرَيْتُ السَّاعَةَ شِرَاءً} ?"
+      },
+      "choices": [
+        { "fr": "C'est le nom d'action du verbe dépouillé {ar|شَرَى}, mis à la place de celui de {ar|اِشْتَرَى}" },
+        { "fr": "C'est un nombre" },
+        { "fr": "C'est un adjectif" }
+      ],
+      "answer": 0,
+      "explain": "{ar|اِشْتَرَى} est augmenté ; son nom d'action est {ar|اِشْتِرَاءٌ}. {ar|شِرَاءٌ} est celui du verbe dépouillé {ar|شَرَى}."
+    },
+    {
+      "id": "medine-t4.l11.grammar-6#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai bel et bien acheté la montre.",
+      "answers": ["اشْتَرَيْتُ السَّاعَةَ شِرَاءً.", "اشْتَرَيْتُ السَّاعَةَ اشْتِرَاءً."],
+      "explain": "Le verbe, le complément d'objet {ar|السَّاعَةَ}, puis le nom d'action : {ar|شِرَاءً} (du verbe dépouillé) ou {ar|اشْتِرَاءً} (du verbe lui-même)."
+    }
+  ]
+}

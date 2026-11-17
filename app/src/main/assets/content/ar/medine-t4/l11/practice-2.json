@@ -1,0 +1,106 @@
+{
+  "id": "medine-t4.l11.practice-2",
+  "type": "grammar",
+  "title": "Exercice 3 : dans les phrases du professeur",
+  "icon": "pen",
+  "screens": [
+    {
+      "id": "medine-t4.l11.practice-2#1",
+      "type": "tip",
+      "title": "Exercice 3 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre demande : « Relève dans la leçon les compléments absolus et les mots qui les remplacent, et dis la sorte de chacun. » Commençons par les phrases du professeur, au début du texte."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l11.practice-2#2",
+      "type": "spot",
+      "instruction": "Touche le complément absolu.",
+      "instructionAr": "عَيِّنِ الْمَفْعُولَ الْمُطْلَقَ.",
+      "words": ["أَغْلِقِ", "الْبَابَ", "إِغْلَاقًا."],
+      "answers": [2],
+      "fr": "Ferme bien la porte.",
+      "context": { "dialogue": "medine-t4.l11.dialogue-1#1" },
+      "explain": "{ar|إِغْلَاقًا} est le nom d'action de {ar|أَغْلَقَ} : il renforce le verbe. {ar|الْبَابَ} est le complément d'objet."
+    },
+    {
+      "id": "medine-t4.l11.practice-2#3",
+      "type": "spot",
+      "instruction": "Touche le substitut du complément absolu.",
+      "instructionAr": "عَيِّنِ النَّائِبَ عَنِ الْمَفْعُولِ الْمُطْلَقِ.",
+      "words": ["لَقَدْ", "خَفَّفْتَهَا", "كُلَّ", "التَّخْفِيفِ."],
+      "answers": [2],
+      "fr": "Tu l'as baissée à fond.",
+      "context": { "dialogue": "medine-t4.l11.dialogue-1#1" },
+      "explain": "{ar|كُلَّ} prend la place du nom d'action : il est à l'accusatif. {ar|التَّخْفِيفِ} est au génitif (second terme de l'annexion)."
+    },
+    {
+      "id": "medine-t4.l11.practice-2#4",
+      "type": "sort",
+      "categories": [ { "ar": "تَأْكِيدٌ" }, { "ar": "عَدَدٌ" }, { "ar": "نَوْعٌ" } ],
+      "cards": [
+        { "ar": "أَغْلِقِ الْبَابَ إِغْلَاقًا", "category": 0 },
+        { "ar": "قَرَأْتُ الدَّرْسَ الْجَدِيدَ قِرَاءَتَيْنِ", "category": 1 },
+        { "ar": "زِدْهَا زِيَادَةً طَفِيفَةً", "category": 2 },
+        { "ar": "شَرَحْتُ لَكُمُ الْمُفْرَدَاتِ شَرْحًا وَجِيزًا", "category": 2 },
+        { "ar": "أُمْلِي عَلَيْكُمْ كَلِمَاتٍ إِمْلَاءً", "category": 0 },
+        { "ar": "أَشْرَحَ لَكُمُ الدَّرْسَ شَرْحًا مُفَصَّلًا", "category": 2 }
+      ],
+      "instruction": "Renforcer, compter ou préciser la sorte ?",
+      "instructionAr": "أَتَأْكِيدٌ أَمْ عَدَدٌ أَمْ نَوْعٌ؟",
+      "explain": "Seul : renforcer ({ar|إِغْلَاقًا}, {ar|إِمْلَاءً}). Un duel : le nombre ({ar|قِرَاءَتَيْنِ}). Un adjectif ({ar|طَفِيفَةً}, {ar|وَجِيزًا}, {ar|مُفَصَّلًا}) : la sorte."
+    },
+    {
+      "id": "medine-t4.l11.practice-2#5",
+      "type": "question",
+      "prompt": { "fr": "{ar|كُلَّ التَّخْفِيفِ} et {ar|بَعْضَ التَّخْفِيفِ} : quel genre de substitut est-ce ?" },
+      "choices": [
+        { "fr": "{ar|كُلٌّ} ou {ar|بَعْضٌ} annexé au nom d'action" },
+        { "fr": "Un nombre" },
+        { "fr": "Un nom démonstratif" }
+      ],
+      "answer": 0,
+      "explain": "« Tout » ({ar|كُلَّ}) et « une partie » ({ar|بَعْضَ}), annexés à {ar|التَّخْفِيفِ} : « à fond », « un peu »."
+    },
+    {
+      "id": "medine-t4.l11.practice-2#6",
+      "type": "spot",
+      "instruction": "Touche le substitut du complément absolu.",
+      "instructionAr": "عَيِّنِ النَّائِبَ عَنِ الْمَفْعُولِ الْمُطْلَقِ.",
+      "words": ["أَتَجْلِسُ", "فِي", "الْفَصْلِ", "هٰذَا", "الْجُلُوسَ؟"],
+      "answers": [3],
+      "fr": "T'assieds-tu ainsi en classe ?",
+      "context": { "dialogue": "medine-t4.l11.dialogue-3#1" },
+      "explain": "{ar|هٰذَا} (le démonstratif) prend la place du nom d'action ; {ar|الْجُلُوسَ} le suit : « cette façon de s'asseoir »."
+    },
+    {
+      "id": "medine-t4.l11.practice-2#7",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|زِدْهَا زِيَادَةً طَفِيفَةً}, le complément absolu renforce simplement le verbe." },
+      "answer": false,
+      "context": { "dialogue": "medine-t4.l11.dialogue-1#1" },
+      "explain": "Faux : {ar|طَفِيفَةً} est un adjectif ; il précise la sorte d'augmentation."
+    },
+    {
+      "id": "medine-t4.l11.practice-2#8",
+      "type": "order",
+      "fr": "Ferme bien la porte.",
+      "answers": [["أَغْلِقِ", "الْبَابَ", "إِغْلَاقًا"]],
+      "punctuation": ".",
+      "context": { "dialogue": "medine-t4.l11.dialogue-1#1" },
+      "explain": "L'ordre, le complément d'objet {ar|الْبَابَ}, puis le complément absolu {ar|إِغْلَاقًا} qui renforce."
+    },
+    {
+      "id": "medine-t4.l11.practice-2#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Augmente-la très légèrement.",
+      "answers": ["زِدْهَا زِيَادَةً طَفِيفَةً."],
+      "context": { "dialogue": "medine-t4.l11.dialogue-1#1" },
+      "explain": "{ar|زِدْ} + {ar|هَا} (« elle », la vitesse), le nom d'action {ar|زِيَادَةً} et son adjectif {ar|طَفِيفَةً}."
+    }
+  ]
+}

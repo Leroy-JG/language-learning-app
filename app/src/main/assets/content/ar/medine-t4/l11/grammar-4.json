@@ -1,0 +1,114 @@
+{
+  "id": "medine-t4.l11.grammar-4",
+  "type": "grammar",
+  "title": "Kull, baʿḍ, ayy et le nombre",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l11.grammar-4#1",
+      "type": "tip",
+      "title": "« Tout », « une partie », « quel »",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur détaille les mots qui peuvent prendre la place du nom d'action. Premier groupe : {ar|كُلٌّ} (« tout »), {ar|بَعْضٌ} (« une partie ») et {ar|أَيٌّ} (« quel ? »), annexés au nom d'action. Ils sont à l'accusatif ; le nom d'action qui les suit est au génitif (c'est le second terme de l'annexion)."
+        },
+        {
+          "type": "example",
+          "ar": "آخَذَنِي الْمُدِيرُ بَعْضَ الْمُؤَاخَذَةِ.",
+          "fr": "Le directeur m'a fait quelques reproches."
+        },
+        { "type": "example", "ar": "أَعْرِفُهُ كُلَّ الْمَعْرِفَةِ.", "fr": "Je le connais parfaitement." },
+        { "type": "example", "ar": "أَيَّ نَوْمٍ تَنَامُ؟", "fr": "Quelle sorte de sommeil dors-tu ?" },
+        {
+          "type": "paragraph",
+          "text": "Le professeur cite aussi un verset : {ar|وَسَيَعْلَمُ الَّذِينَ ظَلَمُوا أَيَّ مُنْقَلَبٍ يَنْقَلِبُونَ} (Coran 26:227), « et ceux qui ont commis des injustices sauront bientôt quel sort les attend » (littéralement : « quel retournement ils subiront »). Là aussi, {ar|أَيَّ} prend la place du nom d'action et le nom suivant est au génitif."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l11.grammar-4#2",
+      "type": "tip",
+      "title": "Un nombre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un **nombre** peut aussi prendre la place du nom d'action : il dit combien de fois. Il est à l'accusatif ; le nom compté le suit, au pluriel et au génitif après les nombres de trois à dix, au singulier et à l'accusatif à partir de onze."
+        },
+        { "type": "example", "ar": "زُرْتُهُ ثَلَاثَ زِيَارَاتٍ.", "fr": "Je lui ai rendu visite trois fois." },
+        { "type": "example", "ar": "ضُرِبَ فُلَانٌ عِشْرِينَ ضَرْبَةً.", "fr": "Un tel a reçu vingt coups." },
+        {
+          "type": "note",
+          "text": "{ar|ضُرِبَ} est le passif de {ar|ضَرَبَ} (tome 3, chapitre 3) ; {ar|فُلَانٌ} veut dire « un tel » (un homme dont on ne donne pas le nom)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l11.grammar-4#3",
+      "type": "question",
+      "prompt": { "ar": "مَا النَّائِبُ عَنِ الْمَصْدَرِ فِي: قَرَأْتُ الْكِتَابَ بَعْضَ الْقِرَاءَةِ؟" },
+      "choices": [ { "ar": "بَعْضَ" }, { "ar": "الْكِتَابَ" }, { "ar": "الْقِرَاءَةِ" } ],
+      "answer": 0,
+      "hint": "Quel est le substitut du nom d'action dans : {ar|قَرَأْتُ الْكِتَابَ بَعْضَ الْقِرَاءَةِ} ?",
+      "explain": "{ar|بَعْضَ} prend la place du nom d'action (« j'ai lu un peu »). {ar|الْقِرَاءَةِ} est le second terme de l'annexion (génitif)."
+    },
+    {
+      "id": "medine-t4.l11.grammar-4#4",
+      "type": "sort",
+      "categories": [ { "ar": "كُلٌّ أَوْ بَعْضٌ أَوْ أَيٌّ" }, { "ar": "عَدَدٌ" }, { "ar": "صِفَةٌ" } ],
+      "cards": [
+        { "ar": "بَعْضَ الْقِرَاءَةِ", "category": 0 },
+        { "ar": "أَيَّ كَلَامٍ", "category": 0 },
+        { "ar": "ثَلَاثَ زِيَارَاتٍ", "category": 1 },
+        { "ar": "جَيِّدًا", "category": 2 },
+        { "ar": "عِشْرِينَ ضَرْبَةً", "category": 1 },
+        { "ar": "كَثِيرًا", "category": 2 }
+      ],
+      "instruction": "Quel substitut est-ce ?",
+      "instructionAr": "مَا نَوْعُ النَّائِبِ؟",
+      "explain": "{ar|كُلٌّ}, {ar|بَعْضٌ}, {ar|أَيٌّ} annexés au nom d'action ; un nombre ({ar|ثَلَاثَ}, {ar|عِشْرِينَ}) ; un adjectif ({ar|جَيِّدًا}, {ar|كَثِيرًا}) qui remplace « une bonne… », « une grande… »."
+    },
+    {
+      "id": "medine-t4.l11.grammar-4#5",
+      "type": "spot",
+      "instruction": "Touche le substitut du complément absolu.",
+      "instructionAr": "عَيِّنِ النَّائِبَ عَنِ الْمَفْعُولِ الْمُطْلَقِ.",
+      "words": ["زُرْتُ", "الْمَرِيضَ", "ثَلَاثَ", "زِيَارَاتٍ."],
+      "answers": [2],
+      "fr": "J'ai rendu visite au malade trois fois.",
+      "explain": "Le nombre {ar|ثَلَاثَ} prend la place du nom d'action. {ar|زِيَارَاتٍ} est le nom compté, au génitif."
+    },
+    {
+      "id": "medine-t4.l11.grammar-4#6",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|أَعْرِفُهُ كُلَّ الْمَعْرِفَةِ}, le mot {ar|الْمَعْرِفَةِ} est au génitif." },
+      "answer": true,
+      "explain": "Il est le second terme de l'annexion : {ar|كُلَّ الْمَعْرِفَةِ}. C'est {ar|كُلَّ} qui est à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l11.grammar-4#7",
+      "type": "fill_gap",
+      "sentence": "زُرْتُ الْمَرِيضَ {0} زِيَارَاتٍ.",
+      "fr": "J'ai rendu visite au malade trois fois.",
+      "gaps": [ { "answers": ["ثَلَاثَ"] } ],
+      "options": ["ثَلَاثَ", "عِشْرِينَ", "أَيَّ"],
+      "explain": "« Trois » : {ar|ثَلَاثَ}, suivi du pluriel au génitif. {ar|عِشْرِينَ} (« vingt ») serait suivi d'un singulier à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l11.grammar-4#8",
+      "type": "order",
+      "fr": "J'ai lu le livre un peu.",
+      "answers": [["قَرَأْتُ", "الْكِتَابَ", "بَعْضَ", "الْقِرَاءَةِ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le complément d'objet {ar|الْكِتَابَ}, puis le substitut {ar|بَعْضَ} annexé à {ar|الْقِرَاءَةِ}."
+    },
+    {
+      "id": "medine-t4.l11.grammar-4#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai lu la leçon trois fois.",
+      "answers": ["قَرَأْتُ الدَّرْسَ ثَلَاثَ مَرَّاتٍ.", "قَرَأْتُ الدَّرْسَ ثَلَاثَ قِرَاءَاتٍ."],
+      "explain": "Le nombre {ar|ثَلَاثَ} + {ar|مَرَّاتٍ} (« fois ») ou + {ar|قِرَاءَاتٍ} (« lectures »), au génitif pluriel."
+    }
+  ]
+}
