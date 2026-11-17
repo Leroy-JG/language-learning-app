@@ -1,0 +1,126 @@
+{
+  "id": "medine-t4.l10.revue-1",
+  "type": "review",
+  "title": "Les pronoms : un rappel",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l10.revue-1#1",
+      "type": "tip",
+      "title": "Le pronom : collé ou isolé ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ce chapitre est consacré aux **pronoms** ({ar|الضَّمَائِرُ}). Tu en connais déjà beaucoup depuis le tome 1. Voici d'abord l'arbre que dessine le professeur :"
+        },
+        {
+          "type": "rappel",
+          "ar": "الضَّمِيرُ إِمَّا مُتَّصِلٌ وَإِمَّا مُنْفَصِلٌ.",
+          "fr": "Le pronom est ou bien collé, ou bien isolé."
+        },
+        {
+          "type": "table",
+          "header": ["Sorte", "Cas", "Exemples"],
+          "rows": [
+            ["collé ({ar|مُتَّصِلٌ})", "nominatif ({ar|الرَّفْعُ})", "{ar|كَتَبْتُ}, {ar|كَتَبُوا}, {ar|كَتَبْنَ}"],
+            ["collé", "accusatif ({ar|النَّصْبُ})", "{ar|ضَرَبَكَ}, {ar|أَكْرَمَكَ}"],
+            ["collé", "génitif ({ar|الْجَرُّ})", "{ar|كِتَابُكَ}, {ar|لَكَ}, {ar|عَلَيْكَ}"],
+            ["isolé ({ar|مُنْفَصِلٌ})", "nominatif", "{ar|أَنَا}, {ar|أَنْتَ}, {ar|هُوَ}"],
+            ["isolé", "accusatif", "{ar|إِيَّاكَ}, {ar|إِيَّاهُ} (tu les verras dans ce chapitre)"]
+          ]
+        },
+        {
+          "type": "rappel",
+          "ar": "ضَمَائِرُ الْجَرِّ لَا تَأْتِي إِلَّا مُتَّصِلَةً.",
+          "fr": "Les pronoms du génitif ne viennent que collés : le {ar|كَ} de {ar|كِتَابُكَ}, le {ar|هُ} de {ar|لَهُ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l10.revue-1#2",
+      "type": "sort",
+      "categories": [ { "ar": "ضَمِيرٌ مُنْفَصِلٌ" }, { "ar": "ضَمِيرٌ مُتَّصِلٌ" } ],
+      "cards": [
+        { "ar": "أَنْتَ", "category": 0 },
+        { "ar": "كِتَابُهُ", "category": 1 },
+        { "ar": "نَحْنُ", "category": 0 },
+        { "ar": "سَأَلَهَا", "category": 1 },
+        { "ar": "هِيَ", "category": 0 },
+        { "ar": "لَكَ", "category": 1 },
+        { "ar": "ذَهَبْنَا", "category": 1 },
+        { "ar": "أَنَا", "category": 0 }
+      ],
+      "instruction": "Ce mot est-il un pronom isolé, ou contient-il un pronom collé ?",
+      "instructionAr": "أَهٰذِهِ الْكَلِمَةُ ضَمِيرٌ مُنْفَصِلٌ أَمْ فِيهَا ضَمِيرٌ مُتَّصِلٌ؟",
+      "explain": "Isolés : {ar|أَنْتَ}, {ar|نَحْنُ}, {ar|هِيَ}, {ar|أَنَا} (ce sont des mots à part). Collés : le {ar|هُ} de {ar|كِتَابُهُ}, le {ar|هَا} de {ar|سَأَلَهَا}, le {ar|كَ} de {ar|لَكَ}, le {ar|نَا} de {ar|ذَهَبْنَا}."
+    },
+    {
+      "id": "medine-t4.l10.revue-1#3",
+      "type": "question",
+      "prompt": { "ar": "أَيُّ هٰذِهِ الْكَلِمَاتِ ضَمِيرٌ مُنْفَصِلٌ؟" },
+      "choices": [ { "ar": "أَنْتَ" }, { "ar": "كِتَابُكَ" }, { "ar": "ضَرَبَكَ" } ],
+      "answer": 0,
+      "hint": "Lequel de ces mots est un pronom isolé ?",
+      "explain": "{ar|أَنْتَ} est un pronom isolé. {ar|كِتَابُكَ} est un nom avec le pronom collé {ar|كَ} (génitif) ; {ar|ضَرَبَكَ} est un verbe avec le pronom collé {ar|كَ} (accusatif)."
+    },
+    {
+      "id": "medine-t4.l10.revue-1#4",
+      "type": "spot",
+      "instruction": "Touche le pronom isolé.",
+      "instructionAr": "عَيِّنِ الضَّمِيرَ الْمُنْفَصِلَ.",
+      "words": ["هُوَ", "يَسْأَلُنِي", "كَثِيرًا."],
+      "answers": [0],
+      "fr": "Il me pose beaucoup de questions.",
+      "explain": "{ar|هُوَ} est le pronom isolé. {ar|يَسْأَلُنِي} contient le pronom collé {ar|نِي} (« moi »)."
+    },
+    {
+      "id": "medine-t4.l10.revue-1#5",
+      "type": "sort",
+      "categories": [ { "ar": "الرَّفْعُ" }, { "ar": "النَّصْبُ" }, { "ar": "الْجَرُّ" } ],
+      "cards": [
+        { "ar": "ذَهَبُوا", "category": 0 },
+        { "ar": "ضَرَبَكَ", "category": 1 },
+        { "ar": "كِتَابُكَ", "category": 2 },
+        { "ar": "أَكْرَمَنِي", "category": 1 },
+        { "ar": "عَلَيْهِ", "category": 2 },
+        { "ar": "كَتَبْتُ", "category": 0 },
+        { "ar": "سَأَلَهُمْ", "category": 1 }
+      ],
+      "instruction": "Quel est le cas du pronom collé de ce mot ?",
+      "explain": "Nominatif : le sujet du verbe ({ar|◌ُوا} de {ar|ذَهَبُوا}, {ar|تُ} de {ar|كَتَبْتُ}). Accusatif : le complément d'objet ({ar|كَ}, {ar|نِي}, {ar|هُمْ}). Génitif : collé à un nom ({ar|كِتَابُكَ}) ou à une préposition ({ar|عَلَيْهِ})."
+    },
+    {
+      "id": "medine-t4.l10.revue-1#6",
+      "type": "true_false",
+      "statement": { "ar": "ضَمَائِرُ الْجَرِّ تَأْتِي مُنْفَصِلَةً.", "fr": "Les pronoms du génitif peuvent être isolés." },
+      "answer": false,
+      "explain": "Ils ne viennent que collés : {ar|كِتَابُكَ}, {ar|لَهُ}, {ar|عَلَيْكَ}."
+    },
+    {
+      "id": "medine-t4.l10.revue-1#7",
+      "type": "spot",
+      "instruction": "Touche le mot qui contient un pronom collé.",
+      "instructionAr": "عَيِّنِ الْكَلِمَةَ الَّتِي فِيهَا ضَمِيرٌ مُتَّصِلٌ.",
+      "words": ["هُوَ", "يَسْأَلُنِي", "كَثِيرًا."],
+      "answers": [1],
+      "fr": "Il me pose beaucoup de questions.",
+      "explain": "{ar|يَسْأَلُنِي} : le verbe + le pronom collé {ar|نِي}. Les deux autres mots n'en contiennent pas."
+    },
+    {
+      "id": "medine-t4.l10.revue-1#8",
+      "type": "order",
+      "fr": "Lui, il a pris son livre.",
+      "answers": [["هُوَ", "أَخَذَ", "كِتَابَهُ"]],
+      "punctuation": ".",
+      "explain": "{ar|هُوَ} (pronom isolé, sujet), le verbe, puis {ar|كِتَابَهُ} : le nom à l'accusatif avec le pronom collé {ar|هُ}."
+    },
+    {
+      "id": "medine-t4.l10.revue-1#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Son livre est neuf.",
+      "answers": ["كِتَابُهُ جَدِيدٌ."],
+      "explain": "{ar|كِتَابُ} + le pronom collé {ar|هُ} (« son »), puis l'adjectif {ar|جَدِيدٌ}."
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "id": "medine-t4.l10.dialogue-3",
+  "type": "dialogue",
+  "title": "Quatre versets et la visite",
+  "icon": "speech",
+  "screens": [
+    {
+      "id": "medine-t4.l10.dialogue-3#1",
+      "type": "dialogue",
+      "title": "Quatre versets et la visite",
+      "intro": "Le professeur demande à Ḥāmid de lire des versets. Ḥāmid cherche refuge auprès d'Allah, dit la basmala, puis lit quatre versets où l'on trouve le pronom isolé. On entend ensuite la sonnerie, et Ḥāmid annonce la visite des enseignants au dortoir.",
+      "speakers": { "M": { "name": "Le professeur", "voice": "m1" }, "H": { "name": "Ḥāmid", "voice": "m2" } },
+      "lines": [
+        { "speaker": "M", "ar": "اِقْرَأِ الْآيَاتِ يَا حَامِدُ.", "fr": "Lis les versets, Ḥāmid." },
+        {
+          "speaker": "H",
+          "ar": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ.",
+          "fr": "« C'est Toi que nous adorons, et c'est Toi dont nous implorons le secours. » (Coran 1:5)"
+        },
+        {
+          "speaker": "H",
+          "ar": "وَقَضَى رَبُّكَ أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ وَبِالْوَالِدَيْنِ إِحْسَانًا.",
+          "fr": "« Ton Seigneur a décrété que vous n'adoriez que Lui, et que vous soyez bons envers vos père et mère. » (Coran 17:23)"
+        },
+        {
+          "speaker": "H",
+          "ar": "يُخْرِجُونَ الرَّسُولَ وَإِيَّاكُمْ.",
+          "fr": "« Ils expulsent le Messager et vous-mêmes. » (Coran 60:1)"
+        },
+        {
+          "speaker": "H",
+          "ar": "وَإِنَّا أَوْ إِيَّاكُمْ لَعَلَى هُدًى أَوْ فِي ضَلَالٍ مُبِينٍ.",
+          "fr": "« Ou bien nous, ou bien vous, sommes sur la bonne voie, ou dans un égarement évident. » (Coran 34:24)"
+        },
+        {
+          "speaker": "H",
+          "ar": "هٰذَا يَوْمُ زِيَارَةِ الْمُدَرِّسِينَ إِيَّانَا فِي الْمَهْجَعِ. نَنْتَظِرُ الْمُدِيرَ وَإِيَّاكَ يَا أُسْتَاذُ بَعْدَ صَلَاةِ الْعَصْرِ.",
+          "fr": "C'est aujourd'hui le jour de la visite des enseignants chez nous, au dortoir. Nous attendons le directeur et toi, professeur, après la prière de l'après-midi."
+        },
+        {
+          "speaker": "M",
+          "ar": "سَنَزُورُكُمْ إِنْ شَاءَ اللَّهُ.",
+          "fr": "Nous vous rendrons visite, si Allah le veut."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l10.dialogue-3#2",
+      "type": "tip",
+      "title": "Des formes à remarquer",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Dans le texte", "À remarquer"],
+          "rows": [
+            [
+              "{ar|نَسْتَعِينُ}",
+              "Le verbe prend directement son complément : {ar|إِيَّاكَ نَسْتَعِينُ} (« c'est Toi dont nous implorons le secours »)."
+            ],
+            [
+              "{ar|وَقَضَى رَبُّكَ}",
+              "{ar|قَضَى} : « il a décrété » (chapitre 10) ; le sujet est {ar|رَبُّكَ} (« ton Seigneur »)."
+            ],
+            [
+              "{ar|أَلَّا تَعْبُدُوا}",
+              "{ar|أَنْ} + {ar|لَا} : « que vous n'adoriez pas ». Le verbe est à l'accusatif : le {ar|ن} de {ar|تَعْبُدُونَ} tombe."
+            ],
+            ["{ar|إِلَّا إِيَّاهُ}", "« sauf Lui » : le pronom isolé après {ar|إِلَّا}."],
+            [
+              "{ar|وَبِالْوَالِدَيْنِ إِحْسَانًا}",
+              "{ar|الْوَالِدَانِ} : les deux parents (le père et la mère) ; {ar|إِحْسَانًا} : la bonté, le bien (accusatif)."
+            ],
+            ["{ar|وَإِيَّاكُمْ}", "Le pronom isolé après {ar|وَ} (« et »)."],
+            [
+              "{ar|لَعَلَى هُدًى}",
+              "{ar|لَ} (qui insiste) + {ar|عَلَى} : « sûrement sur… » ; {ar|هُدًى} : la bonne voie (la guidance) ; {ar|ضَلَالٌ} : l'égarement ; {ar|مُبِينٌ} : évident."
+            ],
+            [
+              "{ar|زِيَارَةِ الْمُدَرِّسِينَ إِيَّانَا}",
+              "Un nom d'action annexé à celui qui visite (« les enseignants »), puis le pronom isolé (« nous »)."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l10.dialogue-3#3",
+      "type": "question",
+      "prompt": { "ar": "كَمْ آيَةً يَقْرَأُ حَامِدٌ؟" },
+      "choices": [ { "fr": "Quatre" }, { "fr": "Trois" }, { "fr": "Deux" } ],
+      "answer": 0,
+      "shuffle": false,
+      "hint": "Combien de versets Ḥāmid lit-il ?",
+      "context": { "dialogue": "medine-t4.l10.dialogue-3#1" },
+      "explain": "Il lit quatre versets : {ar|إِيَّاكَ نَعْبُدُ}, {ar|وَقَضَى رَبُّكَ}, {ar|يُخْرِجُونَ الرَّسُولَ} et {ar|وَإِنَّا أَوْ إِيَّاكُمْ}."
+    },
+    {
+      "id": "medine-t4.l10.dialogue-3#4",
+      "type": "true_false",
+      "statement": {
+        "ar": "الْمُدَرِّسُونَ سَيَزُورُونَ الطُّلَّابَ فِي الْمَهْجَعِ.",
+        "fr": "Les enseignants rendront visite aux étudiants dans le dortoir."
+      },
+      "answer": true,
+      "context": { "dialogue": "medine-t4.l10.dialogue-3#1" },
+      "explain": "{ar|هٰذَا يَوْمُ زِيَارَةِ الْمُدَرِّسِينَ إِيَّانَا فِي الْمَهْجَعِ}, et le professeur répond : {ar|سَنَزُورُكُمْ}."
+    },
+    {
+      "id": "medine-t4.l10.dialogue-3#5",
+      "type": "question",
+      "prompt": { "ar": "فِي أَيِّ آيَةٍ ضَمِيرٌ مُنْفَصِلٌ بَعْدَ إِلَّا؟" },
+      "choices": [
+        { "ar": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ" },
+        { "ar": "وَقَضَى رَبُّكَ أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ" },
+        { "ar": "يُخْرِجُونَ الرَّسُولَ وَإِيَّاكُمْ" }
+      ],
+      "answer": 1,
+      "shuffle": false,
+      "hint": "Dans quel verset y a-t-il un pronom isolé après {ar|إِلَّا} ?",
+      "context": { "dialogue": "medine-t4.l10.dialogue-3#1" },
+      "explain": "Dans {ar|أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ}, le pronom {ar|إِيَّاهُ} vient après {ar|إِلَّا}. Dans les deux autres versets, il y a des pronoms isolés, mais ils viennent avant le verbe ou après {ar|وَ}."
+    },
+    {
+      "id": "medine-t4.l10.dialogue-3#6",
+      "type": "spot",
+      "instruction": "Touche le pronom isolé de l'accusatif.",
+      "instructionAr": "عَيِّنْ ضَمِيرَ النَّصْبِ الْمُنْفَصِلَ.",
+      "words": ["وَإِنَّا", "أَوْ", "إِيَّاكُمْ", "لَعَلَى", "هُدًى"],
+      "answers": [2],
+      "fr": "Ou bien nous, ou bien vous, sommes sur la bonne voie.",
+      "context": { "dialogue": "medine-t4.l10.dialogue-3#1" },
+      "explain": "{ar|إِيَّاكُمْ} (« vous ») vient après {ar|أَوْ}, qui coordonne. {ar|وَإِنَّا} contient le pronom collé {ar|نَا}."
+    },
+    {
+      "id": "medine-t4.l10.dialogue-3#7",
+      "type": "fill_gap",
+      "sentence": "هٰذَا يَوْمُ زِيَارَةِ الْمُدَرِّسِينَ {0} فِي الْمَهْجَعِ.",
+      "fr": "C'est le jour de la visite des enseignants chez nous, au dortoir.",
+      "gaps": [ { "answers": ["إِيَّانَا"] } ],
+      "options": ["إِيَّانَا", "إِيَّايَ", "إِيَّاكُمْ"],
+      "context": { "dialogue": "medine-t4.l10.dialogue-3#1" },
+      "explain": "« Nous » : {ar|إِيَّانَا}. {ar|إِيَّايَ} serait « moi » ; {ar|إِيَّاكُمْ}, « vous »."
+    },
+    {
+      "id": "medine-t4.l10.dialogue-3#8",
+      "type": "order",
+      "fr": "Nous attendons le directeur et toi, professeur.",
+      "answers": [["نَنْتَظِرُ", "الْمُدِيرَ", "وَإِيَّاكَ", "يَا", "أُسْتَاذُ"]],
+      "punctuation": ".",
+      "context": { "dialogue": "medine-t4.l10.dialogue-3#1" },
+      "explain": "Le verbe, son complément {ar|الْمُدِيرَ} (accusatif), puis {ar|وَإِيَّاكَ} : « et toi »."
+    },
+    {
+      "id": "medine-t4.l10.dialogue-3#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Nous vous rendrons visite, si Allah le veut.",
+      "answers": ["سَنَزُورُكُمْ إِنْ شَاءَ اللَّهُ."],
+      "context": { "dialogue": "medine-t4.l10.dialogue-3#1" },
+      "explain": "{ar|سَ} + {ar|نَزُورُ} (« nous visitons ») + le pronom collé {ar|كُمْ} (« vous »), puis {ar|إِنْ شَاءَ اللَّهُ}."
+    }
+  ]
+}

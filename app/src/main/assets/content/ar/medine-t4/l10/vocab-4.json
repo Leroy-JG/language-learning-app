@@ -1,0 +1,56 @@
+{
+  "id": "medine-t4.l10.vocab-4",
+  "type": "vocabulary",
+  "title": "Des mots à connaître",
+  "icon": "book",
+  "screens": [
+    { "id": "medine-t4.l10.vocab-4#1", "type": "present", "item": "w:allama" },
+    { "id": "medine-t4.l10.vocab-4#2", "type": "present", "item": "w:qiyada" },
+    {
+      "id": "medine-t4.l10.vocab-4#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:allama",
+      "distractors": ["w:qiyada", "w:aata"]
+    },
+    { "id": "medine-t4.l10.vocab-4#4", "type": "present", "item": "w:khatam" },
+    { "id": "medine-t4.l10.vocab-4#5", "type": "present", "item": "w:aqaba" },
+    {
+      "id": "medine-t4.l10.vocab-4#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:allama", "w:qiyada", "w:khatam", "w:aqaba"]
+    },
+    { "id": "medine-t4.l10.vocab-4#7", "type": "present", "item": "w:maduba" },
+    {
+      "id": "medine-t4.l10.vocab-4#8",
+      "type": "question",
+      "prompt": { "ar": "مَا جَمْعُ مَأْدُبَةٍ؟" },
+      "choices": [ { "ar": "مَآدِبُ" }, { "ar": "مَكَاتِبُ" }, { "ar": "مَسَاجِدُ" } ],
+      "answer": 0,
+      "hint": "Quel est le pluriel de {ar|مَأْدُبَةٌ} ?",
+      "explain": "Le pluriel de {ar|مَأْدُبَةٌ} (« un banquet ») est {ar|مَآدِبُ}. {ar|مَكَاتِبُ} est le pluriel de {ar|مَكْتَبٌ}, {ar|مَسَاجِدُ} celui de {ar|مَسْجِدٌ}."
+    },
+    {
+      "id": "medine-t4.l10.vocab-4#9",
+      "type": "fill_gap",
+      "sentence": "{0} الْمُدَرِّسُ الطَّالِبَ.",
+      "fr": "L'enseignant a puni l'étudiant.",
+      "gaps": [ { "answers": ["عَاقَبَ"] } ],
+      "options": ["عَاقَبَ", "عَلَّمَ", "أَعْطَى"],
+      "explain": "« Punir » : {ar|عَاقَبَ}. {ar|عَلَّمَ} veut dire « enseigner » et {ar|أَعْطَى} « donner »."
+    },
+    { "id": "medine-t4.l10.vocab-4#10", "type": "build", "item": "w:khatam", "extra": ["ط"] },
+    {
+      "id": "medine-t4.l10.vocab-4#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'enseignant a enseigné la langue arabe aux étudiants.",
+      "answers": [
+        "عَلَّمَ الْمُدَرِّسُ الطُّلَّابَ اللُّغَةَ الْعَرَبِيَّةَ.",
+        "عَلَّمَ الْمُدَرِّسُ الطُّلَّابَ الْعَرَبِيَّةَ."
+      ],
+      "explain": "{ar|عَلَّمَ} a deux compléments d'objet à l'accusatif : d'abord celui à qui l'on enseigne ({ar|الطُّلَّابَ}), puis ce qu'on lui enseigne ({ar|اللُّغَةَ الْعَرَبِيَّةَ})."
+    }
+  ]
+}

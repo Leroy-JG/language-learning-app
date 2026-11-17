@@ -1,0 +1,95 @@
+{
+  "id": "medine-t4.l10.practice-5",
+  "type": "grammar",
+  "title": "Exercice 6 : le pronom isolé qui convient",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t4.l10.practice-5#1",
+      "type": "tip",
+      "title": "Exercice 6 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne des phrases à trous : il faut mettre le **pronom isolé de l'accusatif** de la personne indiquée entre parenthèses. Tous ces pronoms viennent après {ar|وَ} (« et »), et restent donc isolés."
+        },
+        {
+          "type": "note",
+          "text": "Le livre n'indique que la personne (1ʳᵉ, 2ᵉ ou 3ᵉ). Ici, le français précise aussi le nombre et le genre pour qu'une seule réponse soit juste."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l10.practice-5#2",
+      "type": "fill_gap",
+      "sentence": "طَلَبَ الْمُدِيرُ أَحْمَدَ {0}.",
+      "fr": "Le directeur a demandé Aḥmad et moi.",
+      "gaps": [ { "answers": ["وَإِيَّايَ"] } ],
+      "options": ["وَإِيَّايَ", "وَإِيَّانَا", "وَإِيَّاهُ"],
+      "explain": "Celui qui parle, au singulier : {ar|إِيَّايَ}. {ar|وَإِيَّانَا} voudrait dire « et nous » ; {ar|وَإِيَّاهُ} « et lui »."
+    },
+    {
+      "id": "medine-t4.l10.practice-5#3",
+      "type": "fill_gap",
+      "sentence": "سَأَلَ الْمُدَرِّسُ إِبْرَاهِيمَ {0} أَسْئِلَةً صَعْبَةً.",
+      "fr": "Le professeur a posé des questions difficiles à Ibrāhīm et à toi (à un homme).",
+      "gaps": [ { "answers": ["وَإِيَّاكَ"] } ],
+      "options": ["وَإِيَّاكَ", "وَإِيَّاكُمْ", "وَإِيَّاهُ"],
+      "explain": "« Toi » (à un homme) : {ar|إِيَّاكَ}. {ar|وَإِيَّاكُمْ} serait « et vous » ; {ar|وَإِيَّاهُ} « et lui »."
+    },
+    {
+      "id": "medine-t4.l10.practice-5#4",
+      "type": "question",
+      "prompt": { "fr": "Après {ar|وَ}, ce pronom est…" },
+      "choices": [ { "fr": "isolé, à l'accusatif" }, { "fr": "collé, au génitif" }, { "fr": "isolé, au nominatif" } ],
+      "answer": 0,
+      "shuffle": false,
+      "explain": "Après la particule {ar|وَ}, le pronom ne peut pas se coller. Il est ici complément d'objet (ou coordonné à un complément d'objet) : c'est un pronom isolé de l'accusatif."
+    },
+    {
+      "id": "medine-t4.l10.practice-5#5",
+      "type": "fill_gap",
+      "sentence": "إِنَّ حَامِدًا {0} نَاجِحَانِ بِتَقْدِيرٍ مُمْتَازٍ.",
+      "fr": "Ḥāmid et moi, nous avons réussi avec une mention excellente.",
+      "gaps": [ { "answers": ["وَإِيَّايَ"] } ],
+      "options": ["وَإِيَّايَ", "وَإِيَّاكَ", "وَإِيَّاهُ"],
+      "explain": "Celui qui parle : {ar|إِيَّايَ}, coordonné à {ar|حَامِدًا} (le nom de {ar|إِنَّ}, à l'accusatif)."
+    },
+    {
+      "id": "medine-t4.l10.practice-5#6",
+      "type": "fill_gap",
+      "sentence": "سَأَدْعُو الْمُدَرِّسِينَ {0} إِلَى مَأْدُبَةٍ إِنْ شَاءَ اللَّهُ.",
+      "fr": "J'inviterai les enseignants et vous (plusieurs hommes) à un banquet, si Allah le veut.",
+      "gaps": [ { "answers": ["وَإِيَّاكُمْ"] } ],
+      "options": ["وَإِيَّاكُمْ", "وَإِيَّاكُنَّ", "وَإِيَّاهُمْ"],
+      "explain": "« Vous » (plusieurs hommes) : {ar|إِيَّاكُمْ}. {ar|وَإِيَّاكُنَّ} serait pour des femmes ; {ar|وَإِيَّاهُمْ} voudrait dire « et eux »."
+    },
+    {
+      "id": "medine-t4.l10.practice-5#7",
+      "type": "spot",
+      "instruction": "Touche le pronom isolé.",
+      "instructionAr": "عَيِّنِ الضَّمِيرَ الْمُنْفَصِلَ.",
+      "words": ["إِنَّ", "حَامِدًا", "وَإِيَّايَ", "نَاجِحَانِ."],
+      "answers": [2],
+      "fr": "Ḥāmid et moi, nous sommes reçus.",
+      "explain": "{ar|وَإِيَّايَ} : {ar|وَ} + le pronom isolé de l'accusatif {ar|إِيَّايَ}."
+    },
+    {
+      "id": "medine-t4.l10.practice-5#8",
+      "type": "fill_gap",
+      "sentence": "أَعْرِفُ أَنَّكَ {0} مُجْتَهِدَانِ.",
+      "fr": "Je sais que toi et lui, vous êtes tous deux appliqués.",
+      "gaps": [ { "answers": ["وَإِيَّاهُ"] } ],
+      "options": ["وَإِيَّاهُ", "وَإِيَّايَ", "وَإِيَّاهُمَا"],
+      "explain": "L'absent, au singulier : {ar|إِيَّاهُ}. {ar|وَإِيَّايَ} serait « et moi » ; {ar|وَإِيَّاهُمَا} « et eux deux »."
+    },
+    {
+      "id": "medine-t4.l10.practice-5#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le directeur a demandé Aḥmad et moi.",
+      "answers": ["طَلَبَ الْمُدِيرُ أَحْمَدَ وَإِيَّايَ."],
+      "explain": "{ar|طَلَبَ} + le sujet {ar|الْمُدِيرُ} + {ar|أَحْمَدَ} (accusatif) + {ar|وَإِيَّايَ}."
+    }
+  ]
+}

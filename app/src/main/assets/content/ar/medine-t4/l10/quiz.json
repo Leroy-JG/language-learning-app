@@ -1,0 +1,173 @@
+{
+  "id": "medine-t4.l10.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l10.quiz#1",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:sibaha",
+      "distractors": ["w:durj", "w:daftar"]
+    },
+    {
+      "id": "medine-t4.l10.quiz#2",
+      "type": "sort",
+      "categories": [ { "ar": "ضَمِيرٌ مُنْفَصِلٌ" }, { "ar": "ضَمِيرٌ مُتَّصِلٌ" } ],
+      "cards": [
+        { "ar": "هِيَ", "category": 0 },
+        { "ar": "سَأَلَكَ", "category": 1 },
+        { "ar": "نَحْنُ", "category": 0 },
+        { "ar": "كِتَابِي", "category": 1 },
+        { "ar": "أَنْتَ", "category": 0 },
+        { "ar": "لَهُمْ", "category": 1 }
+      ],
+      "instruction": "Ce mot est-il un pronom isolé, ou contient-il un pronom collé ?",
+      "instructionAr": "أَهٰذِهِ الْكَلِمَةُ ضَمِيرٌ مُنْفَصِلٌ أَمْ فِيهَا ضَمِيرٌ مُتَّصِلٌ؟",
+      "explain": "Isolés : {ar|هِيَ}, {ar|نَحْنُ}, {ar|أَنْتَ}. Collés : le {ar|كَ} de {ar|سَأَلَكَ}, le {ar|ي} de {ar|كِتَابِي}, le {ar|هُمْ} de {ar|لَهُمْ}."
+    },
+    {
+      "id": "medine-t4.l10.quiz#3",
+      "type": "true_false",
+      "statement": {
+        "ar": "يُبْدَأُ بِالضَّمِيرِ الْمُنْفَصِلِ فِي النُّطْقِ.",
+        "fr": "On peut commencer à parler par un pronom isolé."
+      },
+      "answer": true,
+      "explain": "C'est l'une des deux épreuves du professeur : le pronom isolé peut commencer la phrase et venir après {ar|إِلَّا}."
+    },
+    {
+      "id": "medine-t4.l10.quiz#4",
+      "type": "sort",
+      "categories": [ { "ar": "الْغَائِبُ" }, { "ar": "الْمُخَاطَبُ" }, { "ar": "الْمُتَكَلِّمُ" } ],
+      "cards": [
+        { "ar": "إِيَّاهُمَا", "category": 0 },
+        { "ar": "إِيَّاكُمَا", "category": 1 },
+        { "ar": "إِيَّايَ", "category": 2 },
+        { "ar": "إِيَّاهَا", "category": 0 },
+        { "ar": "إِيَّاكُنَّ", "category": 1 },
+        { "ar": "إِيَّانَا", "category": 2 }
+      ],
+      "instruction": "De quelle personne s'agit-il ?",
+      "instructionAr": "مِنْ أَيِّ رُتْبَةٍ هٰذَا الضَّمِيرُ؟",
+      "explain": "{ar|إِيَّاهُمَا} et {ar|إِيَّاهَا} parlent de l'absent (comme les pronoms collés {ar|هُمَا} et {ar|هَا}) ; {ar|إِيَّاكُمَا} et {ar|إِيَّاكُنَّ} s'adressent à quelqu'un (comme {ar|كُمَا} et {ar|كُنَّ}) ; {ar|إِيَّايَ} et {ar|إِيَّانَا} sont celles de celui qui parle."
+    },
+    {
+      "id": "medine-t4.l10.quiz#5",
+      "type": "fill_gap",
+      "sentence": "مَا سَأَلْتُ إِلَّا {0}.",
+      "fr": "Je n'ai interrogé que lui.",
+      "gaps": [ { "answers": ["إِيَّاهُ"] } ],
+      "options": ["إِيَّاهُ", "هُوَ", "إِيَّاكَ"],
+      "explain": "Complément d'objet après {ar|إِلَّا} : le pronom isolé de l'accusatif {ar|إِيَّاهُ}. {ar|هُوَ} est un pronom du nominatif ; {ar|إِيَّاكَ} voudrait dire « toi »."
+    },
+    {
+      "id": "medine-t4.l10.quiz#6",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|إِيَّاكَ} est-il un pronom isolé dans {ar|إِيَّاكَ نَعْبُدُ} ?" },
+      "choices": [
+        { "fr": "Parce qu'il est placé avant son verbe" },
+        { "fr": "Parce qu'il est au génitif" },
+        { "fr": "Parce qu'il est le sujet du verbe" }
+      ],
+      "answer": 0,
+      "shuffle": false,
+      "explain": "Le complément d'objet qui passe avant son verbe ne peut plus se coller : il devient un pronom isolé de l'accusatif."
+    },
+    {
+      "id": "medine-t4.l10.quiz#7",
+      "type": "order",
+      "fr": "Nous attendons le directeur et toi.",
+      "answers": [["نَنْتَظِرُ", "الْمُدِيرَ", "وَإِيَّاكَ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le complément d'objet {ar|الْمُدِيرَ}, puis {ar|وَإِيَّاكَ} : le pronom isolé après {ar|وَ}."
+    },
+    {
+      "id": "medine-t4.l10.quiz#8",
+      "type": "spot",
+      "instruction": "Touche le pronom isolé de l'accusatif.",
+      "instructionAr": "عَيِّنْ ضَمِيرَ النَّصْبِ الْمُنْفَصِلَ.",
+      "words": ["عَلَّمَنِي", "إِيَّاهَا", "أَبِي."],
+      "answers": [1],
+      "fr": "C'est mon père qui me l'a enseignée.",
+      "explain": "{ar|إِيَّاهَا} est le pronom isolé : il vient après le pronom collé {ar|نِي}, et il désigne la langue arabe (un nom féminin)."
+    },
+    {
+      "id": "medine-t4.l10.quiz#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "رَأَيْتُكَ",
+      "answers": ["إِيَّاكَ رَأَيْتُ."],
+      "fr": "C'est toi que j'ai vu.",
+      "instruction": "Mets le complément d'objet avant le verbe.",
+      "instructionAr": "قَدِّمِ الْمَفْعُولَ بِهِ عَلَى الْفِعْلِ.",
+      "explain": "Le {ar|كَ} collé devient {ar|إِيَّاكَ}, avant le verbe."
+    },
+    {
+      "id": "medine-t4.l10.quiz#10",
+      "type": "fill_gap",
+      "sentence": "أَيْنَ حَقِيبَةُ الْمُدَرِّسِ؟ أَعْطَيْتُهُ {0}.",
+      "fr": "Où est le sac de l'enseignant ? Je le lui ai donné.",
+      "gaps": [ { "answers": ["إِيَّاهَا"] } ],
+      "options": ["إِيَّاهَا", "إِيَّاهُ", "إِيَّاهُمَا"],
+      "explain": "{ar|حَقِيبَةٌ} est féminin : le second pronom est {ar|إِيَّاهَا}."
+    },
+    {
+      "id": "medine-t4.l10.quiz#11",
+      "type": "true_false",
+      "statement": {
+        "ar": "عِنْدَمَا يَكُونُ الضَّمِيرَانِ مِنْ رُتْبَةٍ وَاحِدَةٍ يَجِبُ الْفَصْلُ.",
+        "fr": "Quand les deux pronoms sont du même rang, il faut séparer le second."
+      },
+      "answer": true,
+      "explain": "Par exemple {ar|أَعْطَيْتُهُ إِيَّاهُ} : deux pronoms de la 3ᵉ personne ; le second est isolé."
+    },
+    {
+      "id": "medine-t4.l10.quiz#12",
+      "type": "sort",
+      "categories": [ { "fr": "avant le verbe" }, { "fr": "après {ar|وَ}" }, { "fr": "après {ar|إِلَّا}" } ],
+      "cards": [
+        { "ar": "إِيَّاكُمْ أَسْأَلُ", "category": 0 },
+        { "ar": "مَا أَكْرَمْتُ إِلَّا إِيَّاكُمْ", "category": 2 },
+        { "ar": "رَأَيْتُ زَيْدًا وَإِيَّاهُمْ", "category": 1 },
+        { "ar": "إِيَّاهَا طَلَبْتُ", "category": 0 },
+        { "ar": "مَا طَلَبْتُ إِلَّا إِيَّاهَا", "category": 2 },
+        { "ar": "سَاعَدْتُ أَخِي وَإِيَّاكِ", "category": 1 }
+      ],
+      "instruction": "Où est le pronom isolé ?",
+      "explain": "Avant le verbe : {ar|إِيَّاكُمْ أَسْأَلُ}, {ar|إِيَّاهَا طَلَبْتُ}. Après {ar|وَ} : {ar|وَإِيَّاهُمْ}, {ar|وَإِيَّاكِ}. Après {ar|إِلَّا} : {ar|إِلَّا إِيَّاكُمْ}, {ar|إِلَّا إِيَّاهَا}."
+    },
+    {
+      "id": "medine-t4.l10.quiz#13",
+      "type": "question",
+      "prompt": { "ar": "مَا وَزْنُ رَنِينٍ؟" },
+      "choices": [ { "ar": "فَعِيلٌ" }, { "ar": "فَعْلَلَ" }, { "ar": "فَاعَلَ" } ],
+      "answer": 0,
+      "hint": "Quelle est la mesure de {ar|رَنِينٌ} ?",
+      "explain": "{ar|رَنِينٌ} (« le tintement ») est sur la mesure {ar|فَعِيلٌ}. {ar|فَعْلَلَ} et {ar|فَاعَلَ} sont des mesures de verbes."
+    },
+    {
+      "id": "medine-t4.l10.quiz#14",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:iyyahu", "w:iyyakum", "w:iyyaya", "w:iyyahunna"]
+    },
+    {
+      "id": "medine-t4.l10.quiz#15",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Mon père me l'a enseignée.",
+      "answers": ["عَلَّمَنِيهَا أَبِي.", "عَلَّمَنِي إِيَّاهَا أَبِي.", "أَبِي عَلَّمَنِيهَا.", "أَبِي عَلَّمَنِي إِيَّاهَا."],
+      "explain": "{ar|عَلَّمَنِيهَا} : {ar|نِي} (celui à qui l'on enseigne), puis {ar|هَا} (la langue, ou la conduite : un nom féminin). Les deux pronoms sont de rangs différents : on peut aussi les séparer."
+    },
+    {
+      "id": "medine-t4.l10.quiz#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je n'ai vu que toi.",
+      "answers": ["مَا رَأَيْتُ إِلَّا إِيَّاكَ."],
+      "explain": "{ar|مَا} + le verbe + {ar|إِلَّا} + le pronom isolé {ar|إِيَّاكَ}."
+    }
+  ]
+}

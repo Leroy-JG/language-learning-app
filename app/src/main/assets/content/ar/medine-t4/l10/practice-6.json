@@ -1,0 +1,103 @@
+{
+  "id": "medine-t4.l10.practice-6",
+  "type": "grammar",
+  "title": "Exercice 7 : « où est… ? » « Je le lui ai donné. »",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t4.l10.practice-6#1",
+      "type": "tip",
+      "title": "Exercice 7 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre pose huit questions « où est… ? » : on répond en disant qu'on a **donné** la chose à son propriétaire. Le premier pronom est celui du propriétaire, le second celui de la chose. Les deux sont de la 3ᵉ personne : le second est isolé."
+        },
+        {
+          "type": "table",
+          "header": ["Question", "Réponse du modèle", "Sens"],
+          "rows": [["{ar|أَيْنَ كِتَابُ الْمُدِيرِ؟}", "{ar|أَعْطَيْتُهُ إِيَّاهُ.}", "Je le lui ai donné."]]
+        },
+        {
+          "type": "note",
+          "text": "Pour la chose, on choisit le pronom selon son genre et son nombre : {ar|إِيَّاهُ} pour un nom masculin, {ar|إِيَّاهَا} pour un nom féminin. Pour le propriétaire : {ar|هُ} (un homme), {ar|هَا} (une femme), {ar|هُمْ} (des hommes), {ar|هُنَّ} (des femmes)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l10.practice-6#2",
+      "type": "fill_gap",
+      "sentence": "أَيْنَ مَجَلَّةُ الْمُدَرِّسِ؟ أَعْطَيْتُهُ {0}.",
+      "fr": "Où est la revue de l'enseignant ? Je la lui ai donnée.",
+      "gaps": [ { "answers": ["إِيَّاهَا"] } ],
+      "options": ["إِيَّاهَا", "إِيَّاهُ", "إِيَّاهُمَا"],
+      "explain": "{ar|مَجَلَّةٌ} est féminin : {ar|إِيَّاهَا}. {ar|إِيَّاهُ} serait pour un nom masculin."
+    },
+    {
+      "id": "medine-t4.l10.practice-6#3",
+      "type": "fill_gap",
+      "sentence": "أَيْنَ قَلَمُ الْأُخْتِ؟ أَعْطَيْتُهَا {0}.",
+      "fr": "Où est le stylo de la sœur ? Je le lui ai donné.",
+      "gaps": [ { "answers": ["إِيَّاهُ"] } ],
+      "options": ["إِيَّاهُ", "إِيَّاهَا", "إِيَّاهُنَّ"],
+      "explain": "Le propriétaire est la sœur : {ar|هَا} (« lui », féminin). Le stylo est masculin : {ar|إِيَّاهُ}."
+    },
+    {
+      "id": "medine-t4.l10.practice-6#4",
+      "type": "question",
+      "prompt": { "fr": "Quel pronom isolé reprend {ar|دَفَاتِرُ الطُّلَّابِ} (des cahiers) ?" },
+      "choices": [ { "ar": "إِيَّاهَا" }, { "ar": "إِيَّاهُمْ" }, { "ar": "إِيَّاهُمَا" } ],
+      "answer": 0,
+      "explain": "Un pluriel de choses (des cahiers) est en général repris par le féminin singulier : {ar|إِيَّاهَا}. {ar|إِيَّاهُمْ} est réservé à des personnes (des hommes) ; {ar|إِيَّاهُمَا} est un duel."
+    },
+    {
+      "id": "medine-t4.l10.practice-6#5",
+      "type": "fill_gap",
+      "sentence": "أَيْنَ دَفَاتِرُ الطُّلَّابِ؟ أَعْطَيْتُهُمْ {0}.",
+      "fr": "Où sont les cahiers des étudiants ? Je les leur ai donnés.",
+      "gaps": [ { "answers": ["إِيَّاهَا"] } ],
+      "options": ["إِيَّاهَا", "إِيَّاهُمْ", "إِيَّاهُ"],
+      "explain": "Le propriétaire est « les étudiants » : {ar|هُمْ}. Les cahiers, des choses au pluriel : {ar|إِيَّاهَا}."
+    },
+    {
+      "id": "medine-t4.l10.practice-6#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَيْنَ دَفَاتِرُ الْأَخَوَاتِ؟",
+      "answers": ["أَعْطَيْتُهُنَّ إِيَّاهَا."],
+      "fr": "Je les leur ai données.",
+      "instruction": "Réponds : tu as donné les cahiers aux sœurs.",
+      "explain": "Le propriétaire est « les sœurs » : {ar|هُنَّ}. Les cahiers : {ar|إِيَّاهَا}."
+    },
+    {
+      "id": "medine-t4.l10.practice-6#7",
+      "type": "order",
+      "fr": "Je la lui ai donnée.",
+      "answers": [["أَعْطَيْتُهَا", "إِيَّاهَا"]],
+      "punctuation": ".",
+      "distractors": ["إِيَّاهُ"],
+      "instruction": "Réponds à : {ar|أَيْنَ حَقِيبَةُ أُمِّي؟} Tu as donné le sac à ta mère.",
+      "explain": "Le propriétaire est la mère : {ar|هَا}. Le sac est féminin : {ar|إِيَّاهَا}."
+    },
+    {
+      "id": "medine-t4.l10.practice-6#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَيْنَ بَرْقِيَّتَا حَامِدٍ؟",
+      "answers": ["أَعْطَيْتُهُ إِيَّاهُمَا."],
+      "fr": "Je les lui ai données.",
+      "instruction": "Réponds : tu as donné les deux télégrammes à Ḥāmid.",
+      "explain": "Le propriétaire est Ḥāmid : {ar|هُ}. Les deux télégrammes forment un duel : {ar|إِيَّاهُمَا}."
+    },
+    {
+      "id": "medine-t4.l10.practice-6#9",
+      "type": "order",
+      "fr": "Je les leur ai données.",
+      "answers": [["أَعْطَيْتُهُمْ", "إِيَّاهَا"]],
+      "punctuation": ".",
+      "distractors": ["إِيَّاهُمْ"],
+      "instruction": "Réponds à : {ar|أَيْنَ رَسَائِلُ الْمُدَرِّسِينَ؟} Tu as donné les lettres aux enseignants.",
+      "explain": "Le propriétaire est « les enseignants » : {ar|هُمْ}. Des lettres (des choses au pluriel) : {ar|إِيَّاهَا}."
+    }
+  ]
+}

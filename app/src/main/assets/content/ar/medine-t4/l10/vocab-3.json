@@ -1,0 +1,82 @@
+{
+  "id": "medine-t4.l10.vocab-3",
+  "type": "vocabulary",
+  "title": "Toi, vous, moi, nous : les pronoms isolés",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t4.l10.vocab-3#1",
+      "type": "tip",
+      "title": "Celui à qui l'on parle, et celui qui parle",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Même principe pour la 2ᵉ personne ({ar|الْمُخَاطَبُ}) et la 1ʳᵉ ({ar|الْمُتَكَلِّمُ}) :"
+        },
+        {
+          "type": "table",
+          "header": ["Collé", "Isolé", "Sens"],
+          "rows": [
+            ["{ar|سَأَلَكَ}", "{ar|إِيَّاكَ}", "toi (homme)"],
+            ["{ar|سَأَلَكِ}", "{ar|إِيَّاكِ}", "toi (femme)"],
+            ["{ar|سَأَلَكُمَا}", "{ar|إِيَّاكُمَا}", "vous deux"],
+            ["{ar|سَأَلَكُمْ}", "{ar|إِيَّاكُمْ}", "vous (hommes)"],
+            ["{ar|سَأَلَكُنَّ}", "{ar|إِيَّاكُنَّ}", "vous (femmes)"],
+            ["{ar|سَأَلَنِي}", "{ar|إِيَّايَ}", "moi"],
+            ["{ar|سَأَلَنَا}", "{ar|إِيَّانَا}", "nous"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Pour « moi », le pronom collé est la lettre {ar|ي} seule. Collée à un verbe, elle est précédée d'un {ar|ن} : {ar|سَأَلَنِي}. Ce {ar|ن} protège la dernière lettre du verbe de la kasra du {ar|ي} : on l'appelle la nūn « de protection » ({ar|نُونُ الْوِقَايَةِ}, tome 2). Elle n'existe pas dans le pronom isolé : {ar|إِيَّايَ}."
+        }
+      ]
+    },
+    { "id": "medine-t4.l10.vocab-3#2", "type": "present", "item": "w:iyyaki" },
+    { "id": "medine-t4.l10.vocab-3#3", "type": "present", "item": "w:iyyakuma" },
+    {
+      "id": "medine-t4.l10.vocab-3#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:iyyaki",
+      "distractors": ["w:iyyakuma", "w:iyyahu"]
+    },
+    { "id": "medine-t4.l10.vocab-3#5", "type": "present", "item": "w:iyyakum" },
+    { "id": "medine-t4.l10.vocab-3#6", "type": "present", "item": "w:iyyakunna" },
+    {
+      "id": "medine-t4.l10.vocab-3#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:iyyaki", "w:iyyakuma", "w:iyyakum", "w:iyyakunna"]
+    },
+    { "id": "medine-t4.l10.vocab-3#8", "type": "present", "item": "w:iyyaya" },
+    { "id": "medine-t4.l10.vocab-3#9", "type": "present", "item": "w:iyyana" },
+    {
+      "id": "medine-t4.l10.vocab-3#10",
+      "type": "sort",
+      "categories": [ { "ar": "الْغَائِبُ" }, { "ar": "الْمُخَاطَبُ" }, { "ar": "الْمُتَكَلِّمُ" } ],
+      "cards": [
+        { "ar": "إِيَّاهُ", "category": 0 },
+        { "ar": "إِيَّاكُمْ", "category": 1 },
+        { "ar": "إِيَّايَ", "category": 2 },
+        { "ar": "إِيَّاهُنَّ", "category": 0 },
+        { "ar": "إِيَّاكُنَّ", "category": 1 },
+        { "ar": "إِيَّانَا", "category": 2 },
+        { "ar": "إِيَّاهَا", "category": 0 }
+      ],
+      "instruction": "De quelle personne s'agit-il ?",
+      "instructionAr": "مِنْ أَيِّ رُتْبَةٍ هٰذَا الضَّمِيرُ؟",
+      "explain": "Les formes qui se terminent comme le pronom collé {ar|هُ}, {ar|هَا} ou {ar|هُمْ} parlent de l'absent ({ar|الْغَائِبُ}) ; celles qui se terminent comme {ar|كَ}, {ar|كُمْ} ou {ar|كُنَّ} s'adressent à quelqu'un ({ar|الْمُخَاطَبُ}) ; {ar|إِيَّايَ} et {ar|إِيَّانَا} sont celles de celui qui parle ({ar|الْمُتَكَلِّمُ})."
+    },
+    {
+      "id": "medine-t4.l10.vocab-3#11",
+      "type": "fill_gap",
+      "sentence": "مَا انْتَظَرْنَا إِلَّا {0}.",
+      "fr": "Nous n'avons attendu que vous (plusieurs hommes).",
+      "gaps": [ { "answers": ["إِيَّاكُمْ"] } ],
+      "options": ["إِيَّاكُمْ", "إِيَّاكُنَّ", "إِيَّاكُمَا"],
+      "explain": "« Vous » (plusieurs hommes) : {ar|إِيَّاكُمْ}. {ar|إِيَّاكُنَّ} serait pour des femmes ; {ar|إِيَّاكُمَا} pour deux personnes."
+    },
+    { "id": "medine-t4.l10.vocab-3#12", "type": "typing", "ask": "fr", "item": "w:iyyakunna" }
+  ]
+}

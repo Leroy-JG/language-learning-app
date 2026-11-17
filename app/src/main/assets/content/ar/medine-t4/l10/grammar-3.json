@@ -1,0 +1,136 @@
+{
+  "id": "medine-t4.l10.grammar-3",
+  "type": "grammar",
+  "title": "Jamais collé à son verbe",
+  "icon": "key",
+  "screens": [
+    {
+      "id": "medine-t4.l10.grammar-3#1",
+      "type": "tip",
+      "title": "Une règle sans exception",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne une règle importante. Le pronom isolé de l'accusatif ({ar|إِيَّاكَ}, {ar|إِيَّاهُ}…) ne s'emploie **jamais collé** au mot qui le commande, son agent ({ar|عَامِلٌ}) : ici, le verbe. Il faut ou bien qu'**un mot les sépare**, ou bien que le pronom soit **placé avant** son verbe."
+        },
+        {
+          "type": "resume",
+          "ar": "لَا تُسْتَعْمَلُ الضَّمَائِرُ الْمُنْفَصِلَةُ الْمَنْصُوبَةُ مُتَّصِلَةً بِعَامِلِهَا أَبَدًا.",
+          "fr": "Les pronoms isolés de l'accusatif ne sont jamais employés collés à leur agent ({ar|تُسْتَعْمَلُ} : « est employé »)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne deux phrases fausses : {ar|أَضْرِبُ إِيَّاكَ} et {ar|إِنَّ إِيَّاكَ فِي الْفَصْلِ}. Dans les deux cas, on peut coller le pronom, et c'est alors le pronom collé qu'il faut employer :"
+        },
+        {
+          "type": "table",
+          "header": ["Phrase fausse", "Phrase juste", "Sens"],
+          "rows": [
+            ["{ar|أَضْرِبُ إِيَّاكَ}", "{ar|أَضْرِبُكَ}", "je te frappe"],
+            ["{ar|إِنَّ إِيَّاكَ فِي الْفَصْلِ}", "{ar|إِنَّكَ فِي الْفَصْلِ}", "tu es en classe"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Règle de bon sens à retenir : quand on **peut** coller le pronom, on le colle. Le pronom isolé n'apparaît que lorsque le pronom collé est impossible."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l10.grammar-3#2",
+      "type": "true_false",
+      "statement": { "ar": "أَضْرِبُ إِيَّاكَ جُمْلَةٌ صَحِيحَةٌ.", "fr": "La phrase {ar|أَضْرِبُ إِيَّاكَ} est correcte." },
+      "answer": false,
+      "explain": "Le pronom isolé ne se colle pas à son verbe : on dit {ar|أَضْرِبُكَ} (« je te frappe »)."
+    },
+    {
+      "id": "medine-t4.l10.grammar-3#3",
+      "type": "tip",
+      "title": "Premier cas : le pronom passe avant le verbe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand le complément d'objet est un pronom **placé avant son verbe**, il ne peut plus se coller : il devient un pronom isolé. Le professeur donne l'exemple du verset de la Fātiḥa ({ar|إِيَّاكَ نَعْبُدُ}) : sa forme de départ est {ar|نَعْبُدُكَ} (« nous t'adorons »)."
+        },
+        {
+          "type": "compare",
+          "title": "Le complément d'objet passe avant le verbe",
+          "rows": [
+            {
+              "from": { "ar": "نَعْبُدُكَ", "fr": "nous t'adorons" },
+              "to": { "ar": "إِيَّاكَ نَعْبُدُ", "fr": "c'est Toi que nous adorons" }
+            },
+            {
+              "from": { "ar": "أَسْأَلُكَ", "fr": "je t'interroge" },
+              "to": { "ar": "إِيَّاكَ أَسْأَلُ", "fr": "c'est toi que j'interroge" }
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "culture",
+          "text": "Placé avant son verbe, le complément d'objet est mis en relief : on dit souvent « c'est toi, et toi seulement, que… ». Le verbe garde son sujet ({ar|نَعْبُدُ} : « nous »)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l10.grammar-3#4",
+      "type": "fill_gap",
+      "sentence": "{0} نَعْبُدُ.",
+      "fr": "C'est Toi que nous adorons.",
+      "gaps": [ { "answers": ["إِيَّاكَ"] } ],
+      "options": ["إِيَّاكَ", "إِيَّاهُ", "إِيَّايَ"],
+      "explain": "« Toi » : {ar|إِيَّاكَ}. {ar|إِيَّاهُ} voudrait dire « lui » ; {ar|إِيَّايَ}, « moi »."
+    },
+    {
+      "id": "medine-t4.l10.grammar-3#5",
+      "type": "question",
+      "prompt": { "fr": "Comment dit-on « je t'interroge » (à un homme) ?" },
+      "choices": [ { "ar": "أَسْأَلُكَ" }, { "ar": "أَسْأَلُ إِيَّاكَ" }, { "ar": "سَأَلْتُكَ" } ],
+      "answer": 0,
+      "explain": "{ar|أَسْأَلُكَ} : le verbe et le pronom collé {ar|كَ}. {ar|أَسْأَلُ إِيَّاكَ} est fausse (le pronom isolé ne se colle pas au verbe) ; {ar|سَأَلْتُكَ} veut dire « je t'ai interrogé »."
+    },
+    {
+      "id": "medine-t4.l10.grammar-3#6",
+      "type": "sort",
+      "categories": [ { "fr": "phrase juste" }, { "fr": "phrase fausse" } ],
+      "cards": [
+        { "ar": "أَضْرِبُكَ", "category": 0 },
+        { "ar": "أَضْرِبُ إِيَّاكَ", "category": 1 },
+        { "ar": "إِنَّكَ فِي الْفَصْلِ", "category": 0 },
+        { "ar": "إِنَّ إِيَّاكَ فِي الْفَصْلِ", "category": 1 },
+        { "ar": "إِيَّاكَ أَسْأَلُ", "category": 0 },
+        { "ar": "أَسْأَلُ إِيَّاكَ", "category": 1 }
+      ],
+      "instruction": "Cette phrase est-elle juste ou fausse ?",
+      "explain": "Justes : le pronom collé quand il peut se coller ({ar|أَضْرِبُكَ}, {ar|إِنَّكَ}), ou le pronom isolé placé avant le verbe ({ar|إِيَّاكَ أَسْأَلُ}). Fausses : le pronom isolé collé à son agent."
+    },
+    {
+      "id": "medine-t4.l10.grammar-3#7",
+      "type": "spot",
+      "instruction": "Touche le pronom isolé.",
+      "instructionAr": "عَيِّنِ الضَّمِيرَ الْمُنْفَصِلَ.",
+      "words": ["إِيَّاكَ", "أَسْأَلُ", "يَا", "أُسْتَاذُ."],
+      "answers": [0],
+      "fr": "C'est toi que j'interroge, professeur.",
+      "explain": "{ar|إِيَّاكَ} est le pronom isolé, complément d'objet de {ar|أَسْأَلُ}, placé avant lui."
+    },
+    {
+      "id": "medine-t4.l10.grammar-3#8",
+      "type": "order",
+      "fr": "C'est toi que le directeur a interrogé.",
+      "answers": [["إِيَّاكَ", "سَأَلَ", "الْمُدِيرُ"]],
+      "punctuation": ".",
+      "explain": "Le pronom isolé passe d'abord, puis le verbe, puis son sujet {ar|الْمُدِيرُ}."
+    },
+    {
+      "id": "medine-t4.l10.grammar-3#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "C'est lui que j'ai vu.",
+      "answers": ["إِيَّاهُ رَأَيْتُ."],
+      "explain": "Le complément d'objet « lui » passe avant le verbe : {ar|إِيَّاهُ} ; puis {ar|رَأَيْتُ} (« j'ai vu »)."
+    }
+  ]
+}

@@ -163,6 +163,20 @@ CONSIGNES = {
     "Trois lettres de racine, ou quatre ?": "أَثُلَاثِيٌّ أَمْ رُبَاعِيٌّ؟",
     "Le présent, ou le nom d'action ?": "أَمُضَارِعٌ أَمْ مَصْدَرٌ؟",
     "Écris le pluriel de ce nom, sur la mesure {ar|فَعْلَى}.": "اُكْتُبْ جَمْعَ هٰذَا الِاسْمِ عَلَى وَزْنِ فَعْلَى.",
+    # ---- tome 4, chapitre 10 (palier 7) : les pronoms
+    "Ce mot est-il un pronom isolé, ou contient-il un pronom collé ?": "أَهٰذِهِ الْكَلِمَةُ ضَمِيرٌ مُنْفَصِلٌ أَمْ فِيهَا ضَمِيرٌ مُتَّصِلٌ؟",
+    "Touche le pronom isolé.": "عَيِّنِ الضَّمِيرَ الْمُنْفَصِلَ.",
+    "Touche le mot qui contient un pronom collé.": "عَيِّنِ الْكَلِمَةَ الَّتِي فِيهَا ضَمِيرٌ مُتَّصِلٌ.",
+    "Quel pronom collé ce verbe contient-il ?": "أَيُّ ضَمِيرٍ مُتَّصِلٍ فِي هٰذَا الْفِعْلِ؟",
+    "Touche le verbe qui contient la nūn des femmes.": "عَيِّنِ الْفِعْلَ الَّذِي فِيهِ نُونُ النِّسْوَةِ.",
+    "Touche le pronom isolé de l'accusatif.": "عَيِّنْ ضَمِيرَ النَّصْبِ الْمُنْفَصِلَ.",
+    "Touche le pronom isolé du nominatif.": "عَيِّنْ ضَمِيرَ الرَّفْعِ الْمُنْفَصِلَ.",
+    "Touche le nom d'action annexé à celui qui fait l'action.": "عَيِّنِ الْمَصْدَرَ الْمُضَافَ إِلَى فَاعِلِهِ.",
+    "Mets le complément d'objet avant le verbe.": "قَدِّمِ الْمَفْعُولَ بِهِ عَلَى الْفِعْلِ.",
+    "Écris le nom d'action, sur la mesure {ar|فَعِيلٌ}.": "اُكْتُبِ الْمَصْدَرَ عَلَى وَزْنِ فَعِيلٍ.",
+    "Les deux pronoms sont-ils du même rang ?": "هَلِ الضَّمِيرَانِ مِنْ رُتْبَةٍ وَاحِدَةٍ؟",
+    "De quelle personne s'agit-il ?": "مِنْ أَيِّ رُتْبَةٍ هٰذَا الضَّمِيرُ؟",
+    "Présent ou impératif ?": "أَمُضَارِعٌ أَمْ أَمْرٌ؟",
 }
 
 # Une consigne dont le terme arabe n'est enseigné qu'à partir d'un chapitre n'est écrite qu'à partir de celui-ci.
@@ -194,6 +208,19 @@ A_PARTIR_DE = {
     "Touche le verbe de la mesure {ar|اِفْعَلَلَّ}.": "l09",
     "Touche le pronom de séparation.": "l09",
     "Touche le nom d'action d'un verbe de quatre lettres.": "l09",
+    "Ce mot est-il un pronom isolé, ou contient-il un pronom collé ?": "l10",
+    "Touche le pronom isolé.": "l10",
+    "Touche le mot qui contient un pronom collé.": "l10",
+    "Quel pronom collé ce verbe contient-il ?": "l10",
+    "Touche le verbe qui contient la nūn des femmes.": "l10",
+    "Touche le pronom isolé de l'accusatif.": "l10",
+    "Touche le pronom isolé du nominatif.": "l10",
+    "Touche le nom d'action annexé à celui qui fait l'action.": "l10",
+    "Mets le complément d'objet avant le verbe.": "l10",
+    "Écris le nom d'action, sur la mesure {ar|فَعِيلٌ}.": "l10",
+    "Les deux pronoms sont-ils du même rang ?": "l10",
+    "De quelle personne s'agit-il ?": "l10",
+    "Présent ou impératif ?": "l10",
 }
 
 # « Écris le nom d'outil de ce verbe, sur le modèle {ar|مِفْعَلَةٌ}. » : le modèle est repris tel quel.

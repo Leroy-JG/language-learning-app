@@ -1,0 +1,70 @@
+{
+  "id": "medine-t4.l10.vocab-2",
+  "type": "vocabulary",
+  "title": "Il, elle, eux : les pronoms isolés",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t4.l10.vocab-2#1",
+      "type": "tip",
+      "title": "Le pronom isolé de l'accusatif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le pronom isolé de l'accusatif commence toujours par {ar|إِيَّا} ; on y ajoute la fin du pronom collé correspondant. Voici ceux de l'**absent** ({ar|الْغَائِبُ}), avec le même verbe {ar|سَأَلَ} (« il a demandé ») pour comparer le pronom collé et le pronom isolé :"
+        },
+        {
+          "type": "table",
+          "header": ["Collé", "Isolé", "Sens"],
+          "rows": [
+            ["{ar|سَأَلَهُ}", "{ar|إِيَّاهُ}", "lui"],
+            ["{ar|سَأَلَهَا}", "{ar|إِيَّاهَا}", "elle"],
+            ["{ar|سَأَلَهُمَا}", "{ar|إِيَّاهُمَا}", "eux deux, elles deux"],
+            ["{ar|سَأَلَهُمْ}", "{ar|إِيَّاهُمْ}", "eux"],
+            ["{ar|سَأَلَهُنَّ}", "{ar|إِيَّاهُنَّ}", "elles"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Ces pronoms servent de **complément d'objet**. Tu en as déjà rencontré un : {ar|إِيَّاكَ} dans {ar|إِيَّاكَ وَالظَّنَّ} (chapitre 1)."
+        }
+      ]
+    },
+    { "id": "medine-t4.l10.vocab-2#2", "type": "present", "item": "w:iyyahu" },
+    { "id": "medine-t4.l10.vocab-2#3", "type": "present", "item": "w:iyyaha" },
+    {
+      "id": "medine-t4.l10.vocab-2#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:iyyahu",
+      "distractors": ["w:iyyaha", "w:iyyaka"]
+    },
+    { "id": "medine-t4.l10.vocab-2#5", "type": "present", "item": "w:iyyahuma" },
+    { "id": "medine-t4.l10.vocab-2#6", "type": "present", "item": "w:iyyahum" },
+    {
+      "id": "medine-t4.l10.vocab-2#7",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:iyyaha",
+      "distractors": ["w:iyyahu", "w:iyyahuma"]
+    },
+    { "id": "medine-t4.l10.vocab-2#8", "type": "present", "item": "w:iyyahunna" },
+    { "id": "medine-t4.l10.vocab-2#9", "type": "present", "item": "w:damir-munfasil-mansub" },
+    {
+      "id": "medine-t4.l10.vocab-2#10",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:iyyahu", "w:iyyaha", "w:iyyahuma", "w:iyyahum", "w:iyyahunna"]
+    },
+    {
+      "id": "medine-t4.l10.vocab-2#11",
+      "type": "fill_gap",
+      "sentence": "مَا سَأَلَ الْمُدِيرُ إِلَّا {0}.",
+      "fr": "Le directeur n'a interrogé qu'elles.",
+      "gaps": [ { "answers": ["إِيَّاهُنَّ"] } ],
+      "options": ["إِيَّاهُنَّ", "إِيَّاهُمْ", "إِيَّاهَا"],
+      "explain": "« Elles » (plusieurs femmes) : {ar|إِيَّاهُنَّ}. {ar|إِيَّاهُمْ} serait « eux » ; {ar|إِيَّاهَا}, « elle »."
+    },
+    { "id": "medine-t4.l10.vocab-2#12", "type": "typing", "ask": "fr", "item": "w:iyyahunna" }
+  ]
+}
