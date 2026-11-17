@@ -20,7 +20,7 @@
             ["renforcer ({ar|تَأْكِيدٌ})", "il reste seul", "{ar|ضَرَبْتُ زَيْدًا ضَرْبًا.}"],
             [
               "compter ({ar|عَدَدٌ})",
-              "il dit le nombre de fois (au duel ou au pluriel)",
+              "il dit le nombre de fois (au duel, au pluriel, ou le nom d'unité pour « une fois »)",
               "{ar|ضَرَبْتُ زَيْدًا ضَرْبَتَيْنِ.}"
             ],
             [
@@ -107,6 +107,15 @@
     },
     {
       "id": "medine-t4.l11.grammar-2#7",
+      "type": "true_false",
+      "statement": {
+        "fr": "Dans {ar|ضَرَبْتُ زَيْدًا ضَرْبَ الْأَبِ لِابْنِهِ}, le nom d'action {ar|ضَرْبَ} est annexé à {ar|الْأَبِ}."
+      },
+      "answer": true,
+      "explain": "{ar|ضَرْبَ} est le premier terme de l'annexion ; {ar|الْأَبِ} est le second terme, au génitif."
+    },
+    {
+      "id": "medine-t4.l11.grammar-2#8",
       "type": "fill_gap",
       "sentence": "زُرْتُ الْمَرِيضَ {0}.",
       "fr": "J'ai rendu visite au malade deux fois.",
@@ -115,21 +124,12 @@
       "explain": "Pour dire « deux fois », on met le nom d'action au duel : {ar|زِيَارَتَيْنِ} (accusatif du duel)."
     },
     {
-      "id": "medine-t4.l11.grammar-2#8",
+      "id": "medine-t4.l11.grammar-2#9",
       "type": "typing",
       "ask": "fr",
       "fr": "Aḥmad a bien lu la leçon.",
-      "answers": ["قَرَأَ أَحْمَدُ الدَّرْسَ قِرَاءَةً جَيِّدَةً."],
+      "answers": ["قَرَأَ أَحْمَدُ الدَّرْسَ قِرَاءَةً جَيِّدَةً.", "قَرَأَ أَحْمَدُ الدَّرْسَ جَيِّدًا."],
       "explain": "{ar|قِرَاءَةً} (nom d'action, féminin) + l'adjectif {ar|جَيِّدَةً} : il s'accorde avec lui au féminin, à l'accusatif."
-    },
-    {
-      "id": "medine-t4.l11.grammar-2#9",
-      "type": "true_false",
-      "statement": {
-        "fr": "Dans {ar|ضَرَبْتُ زَيْدًا ضَرْبَ الْأَبِ لِابْنِهِ}, le nom d'action {ar|ضَرْبَ} est annexé à {ar|الْأَبِ}."
-      },
-      "answer": true,
-      "explain": "{ar|ضَرْبَ} est le premier terme de l'annexion ; {ar|الْأَبِ} est le second terme, au génitif."
     }
   ]
 }

@@ -16,7 +16,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Le nom d'unité ({ar|اِسْمُ الْمَرَّةِ}) dit **une seule fois**. Du verbe de trois lettres, on le forme sur la mesure {ar|فَعْلَةٌ} : une fatha sur la 1ʳᵉ lettre, un sukūn sur la 2ᵉ, puis le {ar|ة}."
+          "text": "Le nom d'unité ({ar|اِسْمُ الْمَرَّةِ}) dit **une seule fois**. Du verbe dépouillé de trois lettres, on le forme sur la mesure {ar|فَعْلَةٌ} : une fatha sur la 1ʳᵉ lettre, un sukūn sur la 2ᵉ, puis le {ar|ة}."
         },
         {
           "type": "table",
@@ -31,6 +31,11 @@
         {
           "type": "paragraph",
           "text": "On le met au duel ou au pluriel pour compter : {ar|ضَرْبَةٌ} (un coup), {ar|ضَرْبَتَانِ} (deux coups), {ar|ضَرَبَاتٌ} (des coups)."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Au pluriel en {ar|◌َاتٌ}, la 2ᵉ lettre d'un nom sur {ar|فَعْلَةٌ} prend une fatha quand elle est une lettre saine : {ar|ضَرْبَةٌ} → {ar|ضَرَبَاتٌ}, {ar|سَجْدَةٌ} → {ar|سَجَدَاتٌ}. Avec un {ar|و} ou un {ar|ي} à cette place, ou si les deux dernières lettres sont identiques, elle garde son sukūn : {ar|بَيْضَةٌ} → {ar|بَيْضَاتٌ} (« un œuf », « des œufs »), {ar|مَرَّةٌ} → {ar|مَرَّاتٌ}."
         }
       ]
     },
@@ -41,14 +46,14 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Du verbe de plus de trois lettres (ou dont le nom d'action finit déjà par {ar|ة}), on ne peut pas utiliser {ar|فَعْلَةٌ}. Le professeur donne deux règles :"
+          "text": "D'un verbe augmenté, de plus de trois lettres (trois de racine et au moins une ajoutée), ou d'un verbe dont le nom d'action finit déjà par {ar|ة}, on ne peut pas utiliser {ar|فَعْلَةٌ}. Le professeur donne deux règles :"
         },
         {
           "type": "table",
           "header": ["Cas", "Ce qu'on fait", "Exemple du professeur"],
           "rows": [
             [
-              "verbe de plus de trois lettres",
+              "verbe augmenté (plus de trois lettres)",
               "on ajoute {ar|ة} au nom d'action",
               "{ar|كَبَّرَ} → {ar|تَكْبِيرٌ} → {ar|تَكْبِيرَةٌ}"
             ],
@@ -116,7 +121,7 @@
         {
           "fr": "Le nom d'action {ar|رِحْلَةٌ} finit déjà par {ar|ة} : on ajoute {ar|وَاحِدَةً} pour dire « une seule »"
         },
-        { "fr": "Parce que {ar|رَحَلَ} est un verbe de quatre lettres" },
+        { "fr": "Parce que {ar|رَحَلَ} est un verbe augmenté" },
         { "fr": "Parce que {ar|وَاحِدَةً} est obligatoire après tout nom en {ar|ة}" }
       ],
       "answer": 0,
@@ -133,7 +138,7 @@
     {
       "id": "medine-t4.l11.grammar-8#10",
       "type": "true_false",
-      "statement": { "fr": "Le nom d'unité du verbe de trois lettres se forme sur la mesure {ar|فَعْلَةٌ}." },
+      "statement": { "fr": "Le nom d'unité du verbe dépouillé de trois lettres se forme sur la mesure {ar|فَعْلَةٌ}." },
       "answer": true,
       "explain": "C'est la règle du professeur : {ar|ضَرْبَةٌ}, {ar|نَظْرَةٌ}, {ar|شَرْبَةٌ}."
     },
@@ -142,7 +147,7 @@
       "type": "typing",
       "ask": "fr",
       "fr": "Il m'a frappé une fois.",
-      "answers": ["ضَرَبَنِي ضَرْبَةً."],
+      "answers": ["ضَرَبَنِي ضَرْبَةً.", "ضَرَبَنِي ضَرْبَةً وَاحِدَةً.", "ضَرَبَنِي مَرَّةً."],
       "explain": "{ar|ضَرَبَنِي} (avec le pronom {ar|ي}, précédé de la nūn de protection) + le nom d'unité {ar|ضَرْبَةً}."
     }
   ]

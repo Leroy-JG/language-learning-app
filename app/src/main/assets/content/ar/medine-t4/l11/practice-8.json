@@ -21,8 +21,8 @@
       "sentence": "سَجَدْتُ {0}.",
       "fr": "Je me suis prosterné deux fois.",
       "gaps": [ { "answers": ["سَجْدَتَيْنِ"] } ],
-      "options": ["سَجْدَتَيْنِ", "سُجُودًا", "سَجْدَةً طَوِيلَةً"],
-      "explain": "« Deux fois » : le duel {ar|سَجْدَتَيْنِ}. {ar|سُجُودًا} renforcerait le verbe ; {ar|سَجْدَةً طَوِيلَةً} dirait la sorte (« une longue prosternation »)."
+      "options": ["سَجْدَتَيْنِ", "سُجُودًا", "سُجُودًا طَوِيلًا"],
+      "explain": "« Deux fois » : le duel {ar|سَجْدَتَيْنِ}. {ar|سُجُودًا} renforcerait le verbe ; {ar|سُجُودًا طَوِيلًا} dirait la sorte (« une longue prosternation »)."
     },
     {
       "id": "medine-t4.l11.practice-8#3",
@@ -31,7 +31,7 @@
       "cards": [
         { "ar": "سَجَدْتُ سُجُودًا", "category": 0 },
         { "ar": "سَجَدْتُ سَجْدَتَيْنِ", "category": 1 },
-        { "ar": "سَجَدْتُ سَجْدَةً طَوِيلَةً", "category": 2 },
+        { "ar": "سَجَدْتُ سُجُودًا طَوِيلًا", "category": 2 },
         { "ar": "سَجَدْتُ ثَلَاثَ سَجَدَاتٍ", "category": 1 },
         { "ar": "سَجَدْتُ سُجُودَ الشُّكْرِ", "category": 2 }
       ],
@@ -43,10 +43,10 @@
       "id": "medine-t4.l11.practice-8#4",
       "type": "fill_gap",
       "sentence": "سَجَدْتُ {0}.",
-      "fr": "Je me suis prosterné longuement (une longue prosternation).",
-      "gaps": [ { "answers": ["سَجْدَةً طَوِيلَةً"] } ],
-      "options": ["سَجْدَةً طَوِيلَةً", "سَجْدَتَيْنِ", "سُجُودًا"],
-      "explain": "« Une longue prosternation » : le nom d'unité {ar|سَجْدَةً} et son adjectif {ar|طَوِيلَةً} : la sorte."
+      "fr": "Je me suis prosterné longuement.",
+      "gaps": [ { "answers": ["سُجُودًا طَوِيلًا"] } ],
+      "options": ["سُجُودًا طَوِيلًا", "سَجْدَتَيْنِ", "سُجُودًا"],
+      "explain": "« Longuement » : le nom d'action {ar|سُجُودًا} et son adjectif {ar|طَوِيلًا} : la sorte. {ar|سُجُودًا} seul renforcerait le verbe ; {ar|سَجْدَتَيْنِ} dirait le nombre."
     },
     {
       "id": "medine-t4.l11.practice-8#5",
@@ -70,18 +70,18 @@
     },
     {
       "id": "medine-t4.l11.practice-8#7",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|سَجَدْتُ سَجْدَتَيْنِ}, le complément absolu dit combien de fois." },
+      "answer": true,
+      "explain": "Le duel {ar|سَجْدَتَيْنِ} dit le nombre."
+    },
+    {
+      "id": "medine-t4.l11.practice-8#8",
       "type": "typing",
       "ask": "fr",
       "fr": "J'ai compris la leçon tout à fait.",
       "answers": ["فَهِمْتُ الدَّرْسَ كُلَّ الْفَهْمِ."],
       "explain": "{ar|كُلَّ} prend la place du nom d'action ; {ar|الْفَهْمِ} est au génitif."
-    },
-    {
-      "id": "medine-t4.l11.practice-8#8",
-      "type": "true_false",
-      "statement": { "fr": "Dans {ar|سَجَدْتُ سَجْدَتَيْنِ}, le complément absolu dit combien de fois." },
-      "answer": true,
-      "explain": "Le duel {ar|سَجْدَتَيْنِ} dit le nombre."
     }
   ]
 }
