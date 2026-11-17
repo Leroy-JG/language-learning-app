@@ -328,6 +328,16 @@ Les chapitres du tome 3 (et, sauf avis contraire de l'utilisateur, ceux des tome
 - **Outils hors dépôt qui ont servi** : `chk.py` (squelettes sans harakat et sans article de chaque mot comparés à tous les `items.json` et aux ids : les mots de trois lettres donnent beaucoup de faux positifs, vérifier à la main), `rythme.py` (8 à 16 écrans, jamais plus de 3 présentations ni 3 exercices du même type d'affilée, finir sur une production), `ordre.py` (chaque mot arabe de chaque écran comparé au reste du contenu et aux cartes déjà présentées : il a trouvé un verbe du tableau récapitulatif cité avant sa carte, et des distracteurs de mots non enseignés). `build.sh` hors dépôt : supprime les JSON du chapitre, relance les scripts, puis `tools/consignes_arabes.py l09 --ecrire --remplacer`, `validateContent`, `controle_qualite.py l09`, `controle_arabe.py`.
 - **Consignes arabes** : six formules ajoutées à la table (`عَيِّنِ الْفِعْلَ الرُّبَاعِيَّ.`, `عَيِّنْ ضَمِيرَ الْفَصْلِ.`, `عَيِّنِ الْمُنَادَى.`, `اُكْتُبْ وَزْنَ هٰذَا الْفِعْلِ.`, `أَثُلَاثِيٌّ أَمْ رُبَاعِيٌّ؟`, `أَمُضَارِعٌ أَمْ مَصْدَرٌ؟`…), puis `--remplacer` à chaque reconstruction (le générateur réécrit tous les fichiers). `tools/__pycache__` est suivi par git : ne pas committer sa modification (`git checkout tools/__pycache__`).
 
+## 2 tervicies. Tome 4, cours 10 (`medine-t4/l10`, palier 7, les pronoms) : pièges rencontrés
+
+- **Une leçon de morphologie de pronoms** : options qui ne diffèrent que par les harakat (`إِيَّاكَ` / `إِيَّاكِ`, `أَنْتَ` / `أَنْتِ`) : ne jamais les mettre dans le même `mcq` / `match` / `sort` ; le français de l'énoncé précise « (à un homme) », le nombre et le genre. Les `fill_gap` prennent des options de squelettes différents (`إِيَّاهُ` / `إِيَّاهَا` / `إِيَّاهُمْ`) ; un « toi » seul donne deux réponses justes.
+- **Le français s'accorde avec le nom français, pas avec le genre arabe** (« les cahiers : je les leur ai donnés », « la bague (`خَاتَمٌ`, masculin en arabe) : me l'a donnée ») : le dire dans l'explication.
+- **Un exercice du livre dont la réponse est dans le tableau du professeur** (le pluriel de `دُرْجٌ`) : mettre le pluriel sur la carte plutôt que d'exiger un mot jamais présenté ; ajouter le pluriel que le livre ne donne pas (`خَوَاتِمُ`) sur la carte aussi.
+- **Une règle du professeur trop générale** (« rangs différents : on peut coller ou séparer ») : ajouter la précision classique certaine (1ʳᵉ ou 2ᵉ personne avant la 3ᵉ) ; ne jamais écrire « toujours » pour « même rang : séparer » (Ibn Mālik admet des exceptions) : « selon le professeur ».
+- **Le pronom de « moi »** est le `ي` seul ; le `ن` de `نِي` est la nūn de protection. **`ى` → `ي` au présent est faux en général** (`دَعَا` → `يَدْعُو`).
+- **Un verbe de réponse du livre à relire sur l'image** : le livre écrit `لَنْ نَنْسَى` (« nous »), pas `أَنْسَى` ; zoomer et comparer chaque réplique au PDF.
+- **Outils hors dépôt** : `base.py` (convertit « arabe seul » en `{ar|…}`, `Q` pour une question arabe avec `hint`), `items.py`, `s1.py` à `s8.py`, `chapter.py`, `build.sh` (supprime les JSON, régénère, `consignes_arabes.py l10 --ecrire --remplacer`), `val.sh` (validateur), `rythme.py`, `ordre.py`, `chk.py`.
+
 ## 3. Vérifications automatiques
 
 ```

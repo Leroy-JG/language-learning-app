@@ -1,0 +1,95 @@
+{
+  "id": "medine-t4.l10.practice-4",
+  "type": "grammar",
+  "title": "Exercice 5 : « ne… que »",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t4.l10.practice-4#1",
+      "type": "tip",
+      "title": "Exercice 5 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre demande de **transformer** chaque phrase sur le modèle de la première, avec {ar|مَا} … {ar|إِلَّا}. Le pronom collé devient un pronom isolé après {ar|إِلَّا}, et le sujet reste après le verbe."
+        },
+        {
+          "type": "compare",
+          "title": "Le modèle du livre",
+          "rows": [
+            {
+              "from": { "ar": "رَأَيْتُهُ", "fr": "je l'ai vu" },
+              "to": { "ar": "مَا رَأَيْتُ إِلَّا إِيَّاهُ", "fr": "je n'ai vu que lui" }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l10.practice-4#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "نَعْبُدُهُ",
+      "answers": ["مَا نَعْبُدُ إِلَّا إِيَّاهُ.", "لَا نَعْبُدُ إِلَّا إِيَّاهُ."],
+      "fr": "Nous n'adorons que Lui.",
+      "instruction": "Transforme avec {ar|مَا} … {ar|إِلَّا}, comme dans le modèle.",
+      "explain": "Le {ar|هُ} collé devient {ar|إِيَّاهُ}, après {ar|إِلَّا} : {ar|مَا نَعْبُدُ إِلَّا إِيَّاهُ}."
+    },
+    {
+      "id": "medine-t4.l10.practice-4#3",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|مَا دَعَا الْمُدِيرُ إِلَّا إِيَّانَا} ?" },
+      "choices": [
+        { "fr": "Le directeur n'a appelé que nous" },
+        { "fr": "Le directeur nous a tous appelés" },
+        { "fr": "Le directeur ne nous a pas appelés" }
+      ],
+      "answer": 0,
+      "shuffle": false,
+      "explain": "{ar|مَا} … {ar|إِلَّا} : « ne… que ». {ar|إِيَّانَا} : « nous »."
+    },
+    {
+      "id": "medine-t4.l10.practice-4#4",
+      "type": "order",
+      "fr": "Mon grand-père n'aime que moi.",
+      "answers": [["مَا", "يُحِبُّ", "جَدِّي", "إِلَّا", "إِيَّايَ"]],
+      "punctuation": ".",
+      "explain": "{ar|يُحِبُّنِي جَدِّي} devient {ar|مَا يُحِبُّ جَدِّي إِلَّا إِيَّايَ} : le sujet {ar|جَدِّي} reste après le verbe, puis {ar|إِلَّا} et le pronom isolé {ar|إِيَّايَ}."
+    },
+    {
+      "id": "medine-t4.l10.practice-4#5",
+      "type": "true_false",
+      "statement": { "ar": "بَعْدَ إِلَّا يَأْتِي ضَمِيرٌ مُتَّصِلٌ.", "fr": "Après {ar|إِلَّا}, on trouve un pronom collé." },
+      "answer": false,
+      "explain": "Le pronom collé ne vient jamais après {ar|إِلَّا} : c'est l'une des deux épreuves du pronom isolé."
+    },
+    {
+      "id": "medine-t4.l10.practice-4#6",
+      "type": "spot",
+      "instruction": "Touche le pronom isolé.",
+      "instructionAr": "عَيِّنِ الضَّمِيرَ الْمُنْفَصِلَ.",
+      "words": ["مَا", "يُحِبُّ", "جَدِّي", "إِلَّا", "إِيَّايَ."],
+      "answers": [4],
+      "fr": "Mon grand-père n'aime que moi.",
+      "explain": "{ar|إِيَّايَ} vient après {ar|إِلَّا}. Le {ar|ي} de {ar|جَدِّي} (« mon ») est un pronom collé."
+    },
+    {
+      "id": "medine-t4.l10.practice-4#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "دَعَانَا الْمُدِيرُ",
+      "answers": ["مَا دَعَا الْمُدِيرُ إِلَّا إِيَّانَا.", "لَمْ يَدْعُ الْمُدِيرُ إِلَّا إِيَّانَا."],
+      "fr": "Le directeur n'a appelé que nous.",
+      "instruction": "Transforme avec {ar|مَا} … {ar|إِلَّا}, comme dans le modèle.",
+      "explain": "Le {ar|نَا} collé de {ar|دَعَانَا} devient {ar|إِيَّانَا}, après {ar|إِلَّا}. Le verbe perd son pronom collé {ar|نَا} et se place devant son sujet : {ar|دَعَا الْمُدِيرُ}."
+    },
+    {
+      "id": "medine-t4.l10.practice-4#8",
+      "type": "order",
+      "fr": "Le professeur n'a puni qu'eux.",
+      "answers": [["مَا", "عَاقَبَ", "الْمُدَرِّسُ", "إِلَّا", "إِيَّاهُمْ"]],
+      "punctuation": ".",
+      "explain": "{ar|عَاقَبَهُمُ الْمُدَرِّسُ} devient {ar|مَا عَاقَبَ الْمُدَرِّسُ إِلَّا إِيَّاهُمْ}."
+    }
+  ]
+}

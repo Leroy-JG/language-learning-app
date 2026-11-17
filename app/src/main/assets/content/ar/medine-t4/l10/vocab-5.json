@@ -1,0 +1,42 @@
+{
+  "id": "medine-t4.l10.vocab-5",
+  "type": "vocabulary",
+  "title": "Des bruits",
+  "icon": "horse",
+  "screens": [
+    { "id": "medine-t4.l10.vocab-5#1", "type": "present", "item": "w:sahala" },
+    { "id": "medine-t4.l10.vocab-5#2", "type": "present", "item": "w:safara-whistle" },
+    { "id": "medine-t4.l10.vocab-5#3", "type": "present", "item": "w:shakhara" },
+    {
+      "id": "medine-t4.l10.vocab-5#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:sahala",
+      "distractors": ["w:safara-whistle", "w:shakhara"]
+    },
+    {
+      "id": "medine-t4.l10.vocab-5#5",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:sahala", "w:safara-whistle", "w:shakhara"]
+    },
+    {
+      "id": "medine-t4.l10.vocab-5#6",
+      "type": "fill_gap",
+      "sentence": "{0} الْفَرَسُ.",
+      "fr": "Le cheval a henni.",
+      "gaps": [ { "answers": ["صَهَلَ"] } ],
+      "options": ["صَهَلَ", "صَفَرَ", "شَخَرَ"],
+      "explain": "Le cheval hennit : {ar|صَهَلَ}. {ar|صَفَرَ} veut dire « siffler » et {ar|شَخَرَ} « ronfler »."
+    },
+    { "id": "medine-t4.l10.vocab-5#7", "type": "build", "item": "w:sahala", "extra": ["س"] },
+    {
+      "id": "medine-t4.l10.vocab-5#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le cheval a henni.",
+      "answers": ["صَهَلَ الْفَرَسُ."],
+      "explain": "{ar|صَهَلَ} + le sujet {ar|الْفَرَسُ} (nominatif)."
+    }
+  ]
+}

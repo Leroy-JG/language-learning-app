@@ -1,0 +1,134 @@
+{
+  "id": "medine-t4.l10.grammar-5",
+  "type": "grammar",
+  "title": "Deux pronoms collés l'un après l'autre",
+  "icon": "books",
+  "screens": [
+    {
+      "id": "medine-t4.l10.grammar-5#1",
+      "type": "tip",
+      "title": "Un verbe, deux compléments, deux pronoms",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le verbe {ar|أَعْطَى} (« donner ») a **deux compléments d'objet** : celui à qui l'on donne, puis ce qu'on donne. Quand ce sont deux pronoms, le premier se colle au verbe. Le second, lui, suit un pronom collé de l'accusatif : c'est le cinquième cas où il peut rester **isolé**."
+        },
+        {
+          "type": "example",
+          "ar": "أَيْنَ مَجَلَّةُ الْمُدِيرِ؟ أَعْطَيْتُهُ إِيَّاهَا.",
+          "fr": "Où est la revue du directeur ? Je la lui ai donnée."
+        },
+        {
+          "type": "paragraph",
+          "text": "Mais cela dépend du **rang** ({ar|رُتْبَةٌ}) des deux pronoms : 3ᵉ personne (l'absent), 2ᵉ (celui à qui l'on parle) ou 1ʳᵉ (celui qui parle). Le professeur distingue deux situations :"
+        },
+        {
+          "type": "table",
+          "header": ["Les deux pronoms", "Exemple", "Isolé ou collé ?"],
+          "rows": [
+            ["du même rang (3ᵉ + 3ᵉ)", "{ar|أَعْطَيْتُهُ إِيَّاهُ}", "il faut séparer : le second est isolé"],
+            ["du même rang (3ᵉ + 3ᵉ)", "{ar|أَعْطَيْتُهُمْ إِيَّاهَا}", "il faut séparer : le second est isolé"],
+            [
+              "de rangs différents (2ᵉ + 3ᵉ)",
+              "{ar|أَعْطَيْتُكَهُ} ou {ar|أَعْطَيْتُكَ إِيَّاهُ}",
+              "on peut coller ou séparer"
+            ],
+            [
+              "de rangs différents (1ʳᵉ + 3ᵉ)",
+              "{ar|أَعْطَانِيهِ} ou {ar|أَعْطَانِي إِيَّاهُ}",
+              "on peut coller ou séparer"
+            ]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "إِذَا كَانَ الضَّمِيرَانِ مِنْ رُتْبَةٍ وَاحِدَةٍ وَجَبَ الْفَصْلُ، وَإِذَا اخْتَلَفَا فِي الرُّتْبَةِ جَازَ الْوَصْلُ وَالْفَصْلُ.",
+          "fr": "Si les deux pronoms sont du même rang, il faut les séparer ; s'ils sont de rangs différents, on peut les coller ou les séparer."
+        }
+      ]
+    },
+    { "id": "medine-t4.l10.grammar-5#2", "type": "present", "item": "w:fasl-2" },
+    { "id": "medine-t4.l10.grammar-5#3", "type": "present", "item": "w:wasl" },
+    {
+      "id": "medine-t4.l10.grammar-5#4",
+      "type": "sort",
+      "categories": [ { "fr": "même rang : le second est isolé" }, { "fr": "rangs différents : on peut coller ou séparer" } ],
+      "cards": [
+        { "ar": "أَعْطَيْتُهُ إِيَّاهُ", "category": 0 },
+        { "ar": "أَعْطَيْتُهُنَّ إِيَّاهَا", "category": 0 },
+        { "ar": "أَعْطَانِيهِ", "category": 1 },
+        { "ar": "أَعْطَيْتُكَ إِيَّاهُ", "category": 1 },
+        { "ar": "أَعْطَاهُمْ إِيَّاهُ", "category": 0 },
+        { "ar": "أَعْطَيْتُكَهَا", "category": 1 }
+      ],
+      "instruction": "Les deux pronoms sont-ils du même rang ?",
+      "instructionAr": "هَلِ الضَّمِيرَانِ مِنْ رُتْبَةٍ وَاحِدَةٍ؟",
+      "explain": "3ᵉ + 3ᵉ : {ar|أَعْطَيْتُهُ إِيَّاهُ}, {ar|أَعْطَيْتُهُنَّ إِيَّاهَا}, {ar|أَعْطَاهُمْ إِيَّاهُ}. Rangs différents : {ar|أَعْطَانِيهِ} (1ʳᵉ + 3ᵉ), {ar|أَعْطَيْتُكَ إِيَّاهُ} et {ar|أَعْطَيْتُكَهَا} (2ᵉ + 3ᵉ)."
+    },
+    {
+      "id": "medine-t4.l10.grammar-5#5",
+      "type": "true_false",
+      "statement": {
+        "ar": "أَعْطَيْتُكَ إِيَّاهُ جُمْلَةٌ صَحِيحَةٌ.",
+        "fr": "La phrase {ar|أَعْطَيْتُكَ إِيَّاهُ} est correcte."
+      },
+      "answer": true,
+      "explain": "Les deux pronoms ne sont pas du même rang ({ar|كَ} : 2ᵉ ; {ar|إِيَّاهُ} : 3ᵉ) : on peut les séparer, comme le professeur le montre. On peut aussi les coller : {ar|أَعْطَيْتُكَهُ}."
+    },
+    {
+      "id": "medine-t4.l10.grammar-5#6",
+      "type": "fill_gap",
+      "sentence": "أَيْنَ دَفْتَرُ الطَّالِبِ؟ أَعْطَيْتُهُ {0}.",
+      "fr": "Où est le cahier de l'étudiant ? Je le lui ai donné.",
+      "gaps": [ { "answers": ["إِيَّاهُ"] } ],
+      "options": ["إِيَّاهُ", "إِيَّاهَا", "إِيَّاهُمْ"],
+      "explain": "Le cahier est masculin singulier : {ar|إِيَّاهُ}. {ar|إِيَّاهَا} serait « elle » ; {ar|إِيَّاهُمْ}, « eux »."
+    },
+    {
+      "id": "medine-t4.l10.grammar-5#7",
+      "type": "tip",
+      "title": "Les cinq cas, en un coup d'œil",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Le pronom reste isolé quand…", "Exemple"],
+          "rows": [
+            ["le complément d'objet passe avant son verbe", "{ar|إِيَّاكَ نَعْبُدُ}"],
+            ["il complète un nom d'action annexé à son sujet", "{ar|نَنْتَظِرُ زِيَارَةَ الْمُدِيرِ إِيَّانَا}"],
+            ["il vient après une particule de coordination", "{ar|رَأَيْتُكَ وَإِيَّاهُ}"],
+            ["il vient après {ar|إِلَّا}", "{ar|مَا سَأَلْتُ إِلَّا إِيَّاكَ}"],
+            ["il vient après un pronom collé de l'accusatif (même rang)", "{ar|أَعْطَيْتُهُ إِيَّاهَا}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Quand les deux pronoms ne sont pas du même rang, le collage n'est possible que si le premier est celui de la 1ʳᵉ ou de la 2ᵉ personne et le second celui de la 3ᵉ : {ar|أَعْطَانِيهِ}, {ar|أَعْطَيْتُكَهُ}. Dans l'ordre inverse (3ᵉ puis 2ᵉ), il faut séparer : {ar|أَعْطَيْتُهُ إِيَّاكَ}."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Dans tous les autres cas, si le pronom peut se coller, on le colle : {ar|أَضْرِبُكَ}, {ar|سَأَلَهُ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l10.grammar-5#8",
+      "type": "order",
+      "fr": "Je le lui ai donné.",
+      "answers": [["أَعْطَيْتُهُ", "إِيَّاهُ"]],
+      "punctuation": ".",
+      "explain": "Le verbe avec le premier pronom collé ({ar|هُ} : celui à qui l'on donne), puis le pronom isolé {ar|إِيَّاهُ} (ce qu'on donne)."
+    },
+    {
+      "id": "medine-t4.l10.grammar-5#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَيْنَ سَاعَةُ الطَّالِبِ؟",
+      "answers": ["أَعْطَيْتُهُ إِيَّاهَا."],
+      "fr": "Je la lui ai donnée.",
+      "instruction": "Réponds : tu as donné la montre à l'étudiant (« je la lui ai donnée »).",
+      "explain": "{ar|أَعْطَيْتُهُ} (« je lui ai donné ») + {ar|إِيَّاهَا} : la montre est féminine."
+    }
+  ]
+}

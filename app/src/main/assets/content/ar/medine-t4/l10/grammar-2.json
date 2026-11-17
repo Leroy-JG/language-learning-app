@@ -1,0 +1,149 @@
+{
+  "id": "medine-t4.l10.grammar-2",
+  "type": "grammar",
+  "title": "Les pronoms du nominatif",
+  "icon": "man",
+  "screens": [
+    {
+      "id": "medine-t4.l10.grammar-2#1",
+      "type": "tip",
+      "title": "Les pronoms isolés du nominatif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tu connais les quatorze pronoms isolés du nominatif depuis le tome 1. Le professeur les range en **trois rangs** ({ar|رُتَبٌ}) : la 3ᵉ personne, la 2ᵉ et la 1ʳᵉ."
+        },
+        {
+          "type": "table",
+          "header": ["Rang", "Pronoms", "Sens"],
+          "rows": [
+            [
+              "la 3ᵉ personne ({ar|الْغَائِبُ})",
+              "{ar|هُوَ}, {ar|هُمَا}, {ar|هُمْ}, {ar|هِيَ}, {ar|هُمَا}, {ar|هُنَّ}",
+              "il, eux deux, eux, elle, elles deux, elles"
+            ],
+            [
+              "la 2ᵉ personne ({ar|الْمُخَاطَبُ})",
+              "{ar|أَنْتَ}, {ar|أَنْتُمَا}, {ar|أَنْتُمْ}, {ar|أَنْتِ}, {ar|أَنْتُمَا}, {ar|أَنْتُنَّ}",
+              "toi (homme), vous deux, vous (hommes), toi (femme), vous deux, vous (femmes)"
+            ],
+            ["la 1ʳᵉ personne ({ar|الْمُتَكَلِّمُ})", "{ar|أَنَا}, {ar|نَحْنُ}", "je, nous"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "{ar|هُمَا} et {ar|أَنْتُمَا} se disent pour deux hommes comme pour deux femmes : le duel n'a qu'une forme."
+        }
+      ]
+    },
+    { "id": "medine-t4.l10.grammar-2#2", "type": "present", "item": "w:rutba" },
+    {
+      "id": "medine-t4.l10.grammar-2#3",
+      "type": "true_false",
+      "statement": { "ar": "هُنَّ مِنْ رُتْبَةِ الْغَائِبِ.", "fr": "Le pronom {ar|هُنَّ} est de la 3ᵉ personne (l'absent)." },
+      "answer": true,
+      "explain": "{ar|هُنَّ} (« elles ») parle de personnes dont on parle : c'est le rang de {ar|الْغَائِبُ}."
+    },
+    {
+      "id": "medine-t4.l10.grammar-2#4",
+      "type": "tip",
+      "title": "Les six pronoms collés du nominatif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le pronom collé du nominatif est le **sujet** d'un verbe, collé à la fin de ce verbe. Le professeur en compte six, et il leur donne un nom à chacun (avec le verbe {ar|ذَهَبَ} comme modèle) :"
+        },
+        {
+          "type": "table",
+          "header": ["Nom du pronom collé", "Exemples"],
+          "rows": [
+            [
+              "{ar|تَاءُ الْفَاعِلِ الْمُتَحَرِّكَةُ}",
+              "{ar|ذَهَبْتُ}, {ar|ذَهَبْتُمَا}, {ar|ذَهَبْتُمْ}, {ar|ذَهَبْتُنَّ}"
+            ],
+            [
+              "{ar|أَلِفُ الِاثْنَيْنِ}",
+              "{ar|ذَهَبَا}, {ar|ذَهَبَتَا}, {ar|يَذْهَبَانِ}, {ar|تَذْهَبَانِ}, {ar|اِذْهَبَا}"
+            ],
+            ["{ar|وَاوُ الْجَمَاعَةِ}", "{ar|ذَهَبُوا}, {ar|يَذْهَبُونَ}, {ar|اِذْهَبُوا}, {ar|تَذْهَبُونَ}"],
+            ["{ar|يَاءُ الْمُخَاطَبَةِ}", "{ar|تَذْهَبِينَ}, {ar|اِذْهَبِي}"],
+            ["{ar|نُونُ النِّسْوَةِ}", "{ar|ذَهَبْنَ}, {ar|يَذْهَبْنَ}, {ar|اِذْهَبْنَ}, {ar|تَذْهَبْنَ}"],
+            ["{ar|نَا}", "{ar|ذَهَبْنَا}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Sens des noms : {ar|وَاوُ الْجَمَاعَةِ} est le wāw du groupe ; {ar|أَلِفُ الِاثْنَيْنِ}, l'alif des deux ; {ar|يَاءُ الْمُخَاطَبَةِ}, le yāʾ de celle à qui l'on parle ; {ar|نُونُ النِّسْوَةِ}, la nūn des femmes ; {ar|تَاءُ الْفَاعِلِ الْمُتَحَرِّكَةُ}, le tāʾ du sujet qui porte une voyelle (le professeur dit « mobile »)."
+        },
+        {
+          "type": "breakdown",
+          "ar": "ذَهَبْتُمْ",
+          "fr": "vous êtes allés",
+          "parts": [
+            { "ar": "ذَهَبْ", "fr": "le verbe : « aller »" },
+            { "ar": "تُمْ", "fr": "le pronom collé : « vous » (plusieurs hommes)" }
+          ]
+        }
+      ]
+    },
+    { "id": "medine-t4.l10.grammar-2#5", "type": "present", "item": "w:ta-fail" },
+    {
+      "id": "medine-t4.l10.grammar-2#6",
+      "type": "sort",
+      "categories": [ { "ar": "وَاوُ الْجَمَاعَةِ" }, { "ar": "أَلِفُ الِاثْنَيْنِ" }, { "ar": "نُونُ النِّسْوَةِ" } ],
+      "cards": [
+        { "ar": "يَذْهَبُونَ", "category": 0 },
+        { "ar": "اِذْهَبَا", "category": 1 },
+        { "ar": "ذَهَبْنَ", "category": 2 },
+        { "ar": "اِذْهَبُوا", "category": 0 },
+        { "ar": "يَذْهَبَانِ", "category": 1 },
+        { "ar": "تَذْهَبْنَ", "category": 2 },
+        { "ar": "ذَهَبُوا", "category": 0 },
+        { "ar": "ذَهَبَتَا", "category": 1 }
+      ],
+      "instruction": "Quel pronom collé ce verbe contient-il ?",
+      "instructionAr": "أَيُّ ضَمِيرٍ مُتَّصِلٍ فِي هٰذَا الْفِعْلِ؟",
+      "explain": "Un {ar|و} long collé au verbe : {ar|وَاوُ الْجَمَاعَةِ} (plusieurs personnes). Un alif : {ar|أَلِفُ الِاثْنَيْنِ} (deux personnes). Un {ar|نَ} avec un sukūn en fin de verbe : {ar|نُونُ النِّسْوَةِ} (plusieurs femmes)."
+    },
+    {
+      "id": "medine-t4.l10.grammar-2#7",
+      "type": "question",
+      "prompt": { "ar": "مَا الضَّمِيرُ الْمُتَّصِلُ فِي ذَهَبْتُ؟" },
+      "choices": [
+        { "ar": "تَاءُ الْفَاعِلِ الْمُتَحَرِّكَةُ" },
+        { "ar": "وَاوُ الْجَمَاعَةِ" },
+        { "ar": "نُونُ النِّسْوَةِ" }
+      ],
+      "answer": 0,
+      "hint": "Quel est le pronom collé de {ar|ذَهَبْتُ} ?",
+      "explain": "Le {ar|تُ} de {ar|ذَهَبْتُ} (« je suis allé ») est {ar|تَاءُ الْفَاعِلِ الْمُتَحَرِّكَةُ}."
+    },
+    {
+      "id": "medine-t4.l10.grammar-2#8",
+      "type": "spot",
+      "instruction": "Touche le verbe qui contient la nūn des femmes.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي فِيهِ نُونُ النِّسْوَةِ.",
+      "words": ["الطُّلَّابُ", "ذَهَبُوا", "وَالطَّالِبَاتُ", "رَجَعْنَ."],
+      "answers": [3],
+      "fr": "Les étudiants sont partis et les étudiantes sont rentrées.",
+      "explain": "{ar|رَجَعْنَ} se termine par {ar|نَ} avec un sukūn : c'est {ar|نُونُ النِّسْوَةِ}, le sujet féminin pluriel. {ar|ذَهَبُوا} contient {ar|وَاوُ الْجَمَاعَةِ}."
+    },
+    {
+      "id": "medine-t4.l10.grammar-2#9",
+      "type": "fill_gap",
+      "sentence": "الطَّالِبَاتُ {0} إِلَى الْمَدْرَسَةِ.",
+      "fr": "Les étudiantes sont allées à l'école.",
+      "gaps": [ { "answers": ["ذَهَبْنَ"] } ],
+      "options": ["ذَهَبْنَ", "ذَهَبُوا", "ذَهَبَا"],
+      "explain": "Le sujet est un féminin pluriel : le verbe prend {ar|نُونُ النِّسْوَةِ}. {ar|ذَهَبُوا} serait pour des hommes ; {ar|ذَهَبَا} pour deux personnes."
+    },
+    {
+      "id": "medine-t4.l10.grammar-2#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les étudiants sont allés à la mosquée.",
+      "answers": ["ذَهَبَ الطُّلَّابُ إِلَى الْمَسْجِدِ.", "الطُّلَّابُ ذَهَبُوا إِلَى الْمَسْجِدِ."],
+      "explain": "Le sujet après le verbe : le verbe reste au singulier ({ar|ذَهَبَ الطُّلَّابُ}). Le sujet avant le verbe : le verbe prend {ar|وَاوُ الْجَمَاعَةِ} ({ar|الطُّلَّابُ ذَهَبُوا})."
+    }
+  ]
+}

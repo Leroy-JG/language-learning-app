@@ -1,0 +1,104 @@
+{
+  "id": "medine-t4.l10.practice-1",
+  "type": "grammar",
+  "title": "Exercice 1 : le texte",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t4.l10.practice-1#1",
+      "type": "tip",
+      "title": "Exercice 1 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre pose trois questions sur le texte (les trois dialogues que tu viens de lire). Réponds d'abord en choisissant, puis en écrivant en arabe."
+        },
+        {
+          "type": "table",
+          "header": ["Question du livre", "Sens"],
+          "rows": [
+            ["{ar|مَا اسْمُ الطَّالِبِ الْجَدِيدِ؟}", "Comment s'appelle le nouvel étudiant ?"],
+            ["{ar|مَنْ عَلَّمَهُ اللُّغَةَ الْعَرَبِيَّةَ؟}", "Qui lui a enseigné la langue arabe ?"],
+            [
+              "{ar|فِي أَيِّ مُسَابَقَةٍ يَشْتَرِكُ أُسَامَةُ وَزَمِيلَاهُ؟}",
+              "À quel concours Usāma et ses deux camarades participent-ils ?"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l10.practice-1#2",
+      "type": "question",
+      "prompt": { "ar": "مَا اسْمُ الطَّالِبِ الْجَدِيدِ؟" },
+      "choices": [ { "ar": "عُكَاشَةُ" }, { "ar": "إِبْرَاهِيمُ" }, { "ar": "أُسَامَةُ" } ],
+      "answer": 0,
+      "hint": "Comment s'appelle le nouvel étudiant ?",
+      "explain": "Il dit : {ar|اِسْمِي عُكَاشَةُ}."
+    },
+    {
+      "id": "medine-t4.l10.practice-1#3",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا اسْمُ الطَّالِبِ الْجَدِيدِ؟",
+      "answers": ["اِسْمُهُ عُكَاشَةُ.", "عُكَاشَةُ."],
+      "fr": "Il s'appelle ʿUkāsha.",
+      "explain": "Le nouvel étudiant est {ar|عُكَاشَةُ} ; on peut répondre par son nom seul, ou par {ar|اِسْمُهُ} (« son nom ») + le nom."
+    },
+    {
+      "id": "medine-t4.l10.practice-1#4",
+      "type": "true_false",
+      "statement": {
+        "ar": "زَمِيلَا أُسَامَةَ مُشْتَرِكَانِ فِي مُسَابَقَةِ السِّبَاحَةِ.",
+        "fr": "Les deux camarades d'Usāma participent au concours de natation."
+      },
+      "answer": true,
+      "explain": "Usāma dit : {ar|إِنِّي وَإِيَّاهُمَا مُشْتَرِكُونَ فِي مُسَابَقَةِ السِّبَاحَةِ} : lui et ses deux camarades."
+    },
+    {
+      "id": "medine-t4.l10.practice-1#5",
+      "type": "question",
+      "prompt": { "ar": "مَنْ عَلَّمَهُ اللُّغَةَ الْعَرَبِيَّةَ؟" },
+      "choices": [ { "ar": "أَبُوهُ" }, { "ar": "الْمُدَرِّسُ" }, { "ar": "أَخُوهُ" } ],
+      "answer": 0,
+      "hint": "Qui lui a enseigné la langue arabe ?",
+      "explain": "ʿUkāsha répond : {ar|عَلَّمَنِي إِيَّاهَا أَبِي} (« c'est mon père »)."
+    },
+    {
+      "id": "medine-t4.l10.practice-1#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَنْ عَلَّمَهُ اللُّغَةَ الْعَرَبِيَّةَ؟",
+      "answers": ["عَلَّمَهُ إِيَّاهَا أَبُوهُ.", "عَلَّمَهُ أَبُوهُ إِيَّاهَا.", "أَبُوهُ."],
+      "fr": "C'est son père qui la lui a enseignée.",
+      "explain": "Quand on parle de lui, le père est {ar|أَبُوهُ} (« son père »). Avec les deux pronoms : {ar|عَلَّمَهُ إِيَّاهَا} (« il la lui a enseignée » : les deux sont de la 3ᵉ personne, le second est isolé)."
+    },
+    {
+      "id": "medine-t4.l10.practice-1#7",
+      "type": "question",
+      "prompt": { "ar": "فِي أَيِّ مُسَابَقَةٍ يَشْتَرِكُ أُسَامَةُ وَزَمِيلَاهُ؟" },
+      "choices": [
+        { "fr": "à un concours de natation" },
+        { "fr": "à un concours de lecture" },
+        { "fr": "à un concours de football" }
+      ],
+      "answer": 0,
+      "hint": "À quel concours Usāma et ses deux camarades participent-ils ?",
+      "explain": "Il dit : {ar|مُشْتَرِكُونَ فِي مُسَابَقَةِ السِّبَاحَةِ}."
+    },
+    {
+      "id": "medine-t4.l10.practice-1#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "فِي أَيِّ مُسَابَقَةٍ يَشْتَرِكُ أُسَامَةُ وَزَمِيلَاهُ؟",
+      "answers": [
+        "يَشْتَرِكُونَ فِي مُسَابَقَةِ السِّبَاحَةِ.",
+        "فِي مُسَابَقَةِ السِّبَاحَةِ.",
+        "مُسَابَقَةُ السِّبَاحَةِ.",
+        "يَشْتَرِكُ أُسَامَةُ وَزَمِيلَاهُ فِي مُسَابَقَةِ السِّبَاحَةِ."
+      ],
+      "fr": "Ils participent au concours de natation.",
+      "explain": "La réponse courte est {ar|فِي مُسَابَقَةِ السِّبَاحَةِ} (« au concours de natation »)."
+    }
+  ]
+}

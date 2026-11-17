@@ -1,0 +1,101 @@
+{
+  "id": "medine-t4.l10.practice-3",
+  "type": "grammar",
+  "title": "Exercice 4 : le complément d'objet passe avant le verbe",
+  "icon": "question",
+  "screens": [
+    {
+      "id": "medine-t4.l10.practice-3#1",
+      "type": "tip",
+      "title": "Exercice 4 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre demande de **mettre le complément d'objet avant le verbe** dans chaque phrase. Le pronom collé devient alors isolé. Le modèle du livre est le premier :"
+        },
+        {
+          "type": "compare",
+          "title": "Le modèle du livre",
+          "rows": [
+            {
+              "from": { "ar": "نَعْبُدُكَ", "fr": "nous t'adorons" },
+              "to": { "ar": "إِيَّاكَ نَعْبُدُ", "fr": "c'est Toi que nous adorons" }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l10.practice-3#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "نَسْتَعِينُكَ",
+      "answers": ["إِيَّاكَ نَسْتَعِينُ."],
+      "fr": "C'est Toi dont nous implorons le secours.",
+      "instruction": "Mets le complément d'objet avant le verbe.",
+      "instructionAr": "قَدِّمِ الْمَفْعُولَ بِهِ عَلَى الْفِعْلِ.",
+      "explain": "Le {ar|كَ} collé devient le pronom isolé {ar|إِيَّاكَ}, placé avant le verbe. C'est la forme du verset {ar|إِيَّاكَ نَسْتَعِينُ}."
+    },
+    {
+      "id": "medine-t4.l10.practice-3#3",
+      "type": "order",
+      "fr": "C'est elle que la directrice demande.",
+      "answers": [["إِيَّاهَا", "تَطْلُبُ", "الْمُدِيرَةُ"]],
+      "punctuation": ".",
+      "explain": "Le pronom isolé {ar|إِيَّاهَا} (« elle ») d'abord, puis le verbe, puis son sujet {ar|الْمُدِيرَةُ}."
+    },
+    {
+      "id": "medine-t4.l10.practice-3#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|أَنَادَيْتَنِي يَا أُسْتَاذُ؟}, comment met-on le complément d'objet avant le verbe ?" },
+      "choices": [
+        { "ar": "أَإِيَّايَ نَادَيْتَ يَا أُسْتَاذُ؟" },
+        { "ar": "إِيَّايَ أَنَادَيْتَ يَا أُسْتَاذُ؟" },
+        { "ar": "أَنَادَيْتَ إِيَّايَ يَا أُسْتَاذُ؟" }
+      ],
+      "answer": 0,
+      "explain": "La hamza de question reste en tête de phrase : {ar|أَإِيَّايَ نَادَيْتَ}. Le pronom isolé {ar|إِيَّايَ} passe avant le verbe. La troisième phrase garde le pronom après le verbe."
+    },
+    {
+      "id": "medine-t4.l10.practice-3#5",
+      "type": "true_false",
+      "statement": {
+        "ar": "إِيَّاكَ نَعْبُدُ : الضَّمِيرُ مُنْفَصِلٌ لِأَنَّهُ تَقَدَّمَ عَلَى فِعْلِهِ.",
+        "fr": "{ar|إِيَّاكَ} est isolé parce qu'il est placé avant son verbe."
+      },
+      "answer": true,
+      "explain": "C'est le premier cas du professeur : le complément d'objet qui passe avant son verbe est un pronom isolé."
+    },
+    {
+      "id": "medine-t4.l10.practice-3#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "نَسْتَغْفِرُكَ",
+      "answers": ["إِيَّاكَ نَسْتَغْفِرُ."],
+      "fr": "C'est Toi dont nous demandons le pardon.",
+      "instruction": "Mets le complément d'objet avant le verbe.",
+      "instructionAr": "قَدِّمِ الْمَفْعُولَ بِهِ عَلَى الْفِعْلِ.",
+      "explain": "{ar|نَسْتَغْفِرُكَ} → {ar|إِيَّاكَ نَسْتَغْفِرُ}."
+    },
+    {
+      "id": "medine-t4.l10.practice-3#7",
+      "type": "fill_gap",
+      "sentence": "{0} سَأَلَ الْمُدِيرُ.",
+      "fr": "C'est eux que le directeur a interrogés (plusieurs hommes).",
+      "gaps": [ { "answers": ["إِيَّاهُمْ"] } ],
+      "options": ["إِيَّاهُمْ", "إِيَّاهُنَّ", "إِيَّاهُمَا"],
+      "explain": "{ar|سَأَلَهُمُ الْمُدِيرُ} devient {ar|إِيَّاهُمْ سَأَلَ الْمُدِيرُ}. {ar|إِيَّاهُنَّ} serait pour des femmes ; {ar|إِيَّاهُمَا} pour deux personnes."
+    },
+    {
+      "id": "medine-t4.l10.practice-3#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "رَأَيْتُهُ",
+      "answers": ["إِيَّاهُ رَأَيْتُ."],
+      "fr": "C'est lui que j'ai vu.",
+      "instruction": "Mets le complément d'objet avant le verbe.",
+      "instructionAr": "قَدِّمِ الْمَفْعُولَ بِهِ عَلَى الْفِعْلِ.",
+      "explain": "Le {ar|هُ} collé devient {ar|إِيَّاهُ}, avant le verbe : {ar|إِيَّاهُ رَأَيْتُ}."
+    }
+  ]
+}

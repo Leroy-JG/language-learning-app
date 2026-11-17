@@ -139,6 +139,8 @@ Le chapitre 1 est au **palier 4** (livré avec ce plan, en relecture) : `"immers
 
 **Fait (chapitre 8, étape C)** : le chapitre 8 est écrit **au palier 7** (`docs/sources-t4-lecon-8.md`), premier chapitre du parcours à ce palier. Le code de l'étape C est livré **dans un commit séparé** (CI verte avant de passer le chapitre au palier 7) : `Immersion.EXPLANATION_ON_DEMAND_FROM = 7`, `Immersion.explanationOnDemand` (réglage « Arabe » = oui, « Français » = non), `LocalExplanationOnDemand`, et dans le panneau de correction un bouton « Pourquoi ? » qui ouvre l'explication française (la réponse juste, en arabe, reste affichée d'office). Les autres blocs qui ont un équivalent arabe étaient déjà derrière « FR » depuis les paliers 5 et 6. **Pas livré** : Réviser selon le palier du chapitre d'origine, la règle de validation du palier 7 (aucune n'a paru utile) et le contrôle automatique du lexique des consignes. **Prochaine étape** : écrire les chapitres suivants au palier 7, puis, si l'utilisateur le veut, Réviser par palier d'origine.
 
+**Fait (chapitres 9 et 10)** : les chapitres 9 (`docs/sources-t4-lecon-9.md`) et 10 (`docs/sources-t4-lecon-10.md`) sont écrits au palier 7, sans code nouveau ; le chapitre 10 ajoute treize formules à la table de `tools/consignes_arabes.py`. **Reste à livrer** : Réviser selon le palier du chapitre d'origine, contrôle automatique du lexique des consignes.
+
 ## 9. Risques et parades
 
 | Risque | Parade |
