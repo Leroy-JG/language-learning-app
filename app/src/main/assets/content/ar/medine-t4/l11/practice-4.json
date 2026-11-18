@@ -1,0 +1,94 @@
+{
+  "id": "medine-t4.l11.practice-4",
+  "type": "grammar",
+  "title": "Exercice 4 (1 à 4) : trouve le complément absolu",
+  "icon": "pen",
+  "screens": [
+    {
+      "id": "medine-t4.l11.practice-4#1",
+      "type": "tip",
+      "title": "Exercice 4 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne neuf phrases : « Relève le complément absolu et dis sa sorte. » Voici les quatre premières. Dans chacune, trouve d'abord le nom d'action, puis dis ce qu'il fait."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l11.practice-4#2",
+      "type": "spot",
+      "instruction": "Touche le nom d'action.",
+      "instructionAr": "عَيِّنِ الْمَصْدَرَ.",
+      "words": ["اُذْكُرُوا", "اللَّهَ", "ذِكْرًا", "كَثِيرًا."],
+      "answers": [2],
+      "fr": "Invoquez Allah abondamment. (Coran 33:41)",
+      "explain": "{ar|ذِكْرًا} est le nom d'action de {ar|ذَكَرَ}. {ar|كَثِيرًا} (« beaucoup ») est l'adjectif qui le précise : le complément dit la sorte."
+    },
+    {
+      "id": "medine-t4.l11.practice-4#3",
+      "type": "spot",
+      "instruction": "Touche les deux noms d'action.",
+      "instructionAr": "عَيِّنِ الْمَصْدَرَيْنِ.",
+      "words": ["سَأَلَنِي", "الطَّالِبُ", "سُؤَالَ", "النَّحْوِيِّينَ،", "فَأَجَبْتُهُ", "إِجَابَةَ", "الْمُفَسِّرِينَ."],
+      "answers": [2, 5],
+      "fr": "L'étudiant m'a interrogé comme interrogent les grammairiens, et je lui ai répondu comme répondent les commentateurs du Coran.",
+      "explain": "{ar|سُؤَالَ} (annexé à {ar|النَّحْوِيِّينَ}) et {ar|إِجَابَةَ} (annexé à {ar|الْمُفَسِّرِينَ}) sont deux noms d'action qui précisent la sorte : « à la manière de… »."
+    },
+    {
+      "id": "medine-t4.l11.practice-4#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|إِجَابَةَ الْمُفَسِّرِينَ}, le complément absolu…" },
+      "choices": [
+        { "fr": "précise la sorte : il est annexé à un nom" },
+        { "fr": "dit le nombre de fois" },
+        { "fr": "renforce simplement le verbe" }
+      ],
+      "answer": 0,
+      "explain": "Annexé à {ar|الْمُفَسِّرِينَ} (« les commentateurs »), il dit comment la réponse a été donnée : « comme répondent les commentateurs »."
+    },
+    {
+      "id": "medine-t4.l11.practice-4#5",
+      "type": "spot",
+      "instruction": "Touche le nom d'action.",
+      "instructionAr": "عَيِّنِ الْمَصْدَرَ.",
+      "words": ["ثُمَّ", "يُعِيدُكُمْ", "فِيهَا", "وَيُخْرِجُكُمْ", "إِخْرَاجًا."],
+      "answers": [4],
+      "fr": "Puis Il vous y ramènera et Il vous en fera bel et bien sortir. (Coran 71:18)",
+      "explain": "{ar|إِخْرَاجًا} est le nom d'action de {ar|أَخْرَجَ}, seul : il renforce le verbe."
+    },
+    {
+      "id": "medine-t4.l11.practice-4#6",
+      "type": "spot",
+      "instruction": "Touche les deux noms d'action.",
+      "instructionAr": "عَيِّنِ الْمَصْدَرَيْنِ.",
+      "words": ["وَتَأْكُلُونَ", "التُّرَاثَ", "أَكْلًا", "لَمًّا", "وَتُحِبُّونَ", "الْمَالَ", "حُبًّا", "جَمًّا."],
+      "answers": [2, 6],
+      "fr": "Et vous dévorez l'héritage avec avidité, et vous aimez les richesses d'un amour excessif. (Coran 89:19-20)",
+      "explain": "{ar|أَكْلًا} et {ar|حُبًّا} sont les noms d'action ; {ar|لَمًّا} (« avidement ») et {ar|جَمًّا} (« excessivement ») sont leurs adjectifs : ils précisent la sorte."
+    },
+    {
+      "id": "medine-t4.l11.practice-4#7",
+      "type": "sort",
+      "categories": [ { "ar": "تَأْكِيدٌ" }, { "ar": "عَدَدٌ" }, { "ar": "نَوْعٌ" } ],
+      "cards": [
+        { "ar": "اُذْكُرُوا اللَّهَ ذِكْرًا كَثِيرًا", "category": 2 },
+        { "ar": "سَأَلَنِي الطَّالِبُ سُؤَالَ النَّحْوِيِّينَ", "category": 2 },
+        { "ar": "وَيُخْرِجُكُمْ إِخْرَاجًا", "category": 0 },
+        { "ar": "وَتَأْكُلُونَ التُّرَاثَ أَكْلًا لَمًّا", "category": 2 },
+        { "ar": "سَجَدْتُ سَجْدَتَيْنِ", "category": 1 }
+      ],
+      "instruction": "Renforcer, compter ou préciser la sorte ?",
+      "instructionAr": "أَتَأْكِيدٌ أَمْ عَدَدٌ أَمْ نَوْعٌ؟",
+      "explain": "{ar|إِخْرَاجًا} est seul : il renforce. {ar|سَجْدَتَيْنِ} est un duel : il compte. Les autres ont un adjectif ou une annexion : ils précisent la sorte."
+    },
+    {
+      "id": "medine-t4.l11.practice-4#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Invoquez Allah abondamment.",
+      "answers": ["اُذْكُرُوا اللَّهَ ذِكْرًا كَثِيرًا.", "اُذْكُرُوا اللَّهَ كَثِيرًا."],
+      "explain": "L'ordre {ar|اُذْكُرُوا} + {ar|اللَّهَ} + le nom d'action {ar|ذِكْرًا} et son adjectif {ar|كَثِيرًا}."
+    }
+  ]
+}

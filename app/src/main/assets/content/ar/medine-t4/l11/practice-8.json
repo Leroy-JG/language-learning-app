@@ -1,0 +1,87 @@
+{
+  "id": "medine-t4.l11.practice-8",
+  "type": "grammar",
+  "title": "Exercices 6 et 7 : compléter, donner des exemples",
+  "icon": "pen",
+  "screens": [
+    {
+      "id": "medine-t4.l11.practice-8#1",
+      "type": "tip",
+      "title": "Exercices 6 et 7 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Exercice 6 : « Complète la phrase {ar|سَجَدْتُ ........} par un complément absolu qui dit le nombre, la sorte ou le renforcement. » Exercice 7 : « Donne un exemple pour chaque mot qui prend la place du nom d'action. » Le livre laisse les phrases libres ; ici, le français t'impose le sens."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l11.practice-8#2",
+      "type": "fill_gap",
+      "sentence": "سَجَدْتُ {0}.",
+      "fr": "Je me suis prosterné deux fois.",
+      "gaps": [ { "answers": ["سَجْدَتَيْنِ"] } ],
+      "options": ["سَجْدَتَيْنِ", "سُجُودًا", "سُجُودًا طَوِيلًا"],
+      "explain": "« Deux fois » : le duel {ar|سَجْدَتَيْنِ}. {ar|سُجُودًا} renforcerait le verbe ; {ar|سُجُودًا طَوِيلًا} dirait la sorte (« une longue prosternation »)."
+    },
+    {
+      "id": "medine-t4.l11.practice-8#3",
+      "type": "sort",
+      "categories": [ { "ar": "تَأْكِيدٌ" }, { "ar": "عَدَدٌ" }, { "ar": "نَوْعٌ" } ],
+      "cards": [
+        { "ar": "سَجَدْتُ سُجُودًا", "category": 0 },
+        { "ar": "سَجَدْتُ سَجْدَتَيْنِ", "category": 1 },
+        { "ar": "سَجَدْتُ سُجُودًا طَوِيلًا", "category": 2 },
+        { "ar": "سَجَدْتُ ثَلَاثَ سَجَدَاتٍ", "category": 1 },
+        { "ar": "سَجَدْتُ سُجُودَ الشُّكْرِ", "category": 2 }
+      ],
+      "instruction": "Renforcer, compter ou préciser la sorte ?",
+      "instructionAr": "أَتَأْكِيدٌ أَمْ عَدَدٌ أَمْ نَوْعٌ؟",
+      "explain": "Seul : le renforcement. Un nombre : {ar|سَجْدَتَيْنِ}, {ar|ثَلَاثَ سَجَدَاتٍ}. Un adjectif ou une annexion ({ar|سُجُودَ الشُّكْرِ}, « la prosternation de remerciement ») : la sorte."
+    },
+    {
+      "id": "medine-t4.l11.practice-8#4",
+      "type": "fill_gap",
+      "sentence": "سَجَدْتُ {0}.",
+      "fr": "Je me suis prosterné longuement.",
+      "gaps": [ { "answers": ["سُجُودًا طَوِيلًا"] } ],
+      "options": ["سُجُودًا طَوِيلًا", "سَجْدَتَيْنِ", "سُجُودًا"],
+      "explain": "« Longuement » : le nom d'action {ar|سُجُودًا} et son adjectif {ar|طَوِيلًا} : la sorte. {ar|سُجُودًا} seul renforcerait le verbe ; {ar|سَجْدَتَيْنِ} dirait le nombre."
+    },
+    {
+      "id": "medine-t4.l11.practice-8#5",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je me suis vraiment prosterné.",
+      "answers": ["سَجَدْتُ سُجُودًا."],
+      "explain": "Pour renforcer, le nom d'action {ar|سُجُودًا} reste seul, à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l11.practice-8#6",
+      "type": "question",
+      "prompt": { "fr": "Exercice 7 : quel exemple correspond à un substitut de type « nom démonstratif » ?" },
+      "choices": [
+        { "ar": "ضَرَبْتُهُ هٰذَا الضَّرْبَ" },
+        { "ar": "ضَرَبْتُهُ ضَرْبَتَيْنِ" },
+        { "ar": "ضَرَبْتُهُ ضَرْبًا" }
+      ],
+      "answer": 0,
+      "explain": "{ar|هٰذَا} prend la place du nom d'action. {ar|ضَرْبَتَيْنِ} est un duel (le nombre) et {ar|ضَرْبًا} renforce simplement."
+    },
+    {
+      "id": "medine-t4.l11.practice-8#7",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|سَجَدْتُ سَجْدَتَيْنِ}, le complément absolu dit combien de fois." },
+      "answer": true,
+      "explain": "Le duel {ar|سَجْدَتَيْنِ} dit le nombre."
+    },
+    {
+      "id": "medine-t4.l11.practice-8#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai compris la leçon tout à fait.",
+      "answers": ["فَهِمْتُ الدَّرْسَ كُلَّ الْفَهْمِ."],
+      "explain": "{ar|كُلَّ} prend la place du nom d'action ; {ar|الْفَهْمِ} est au génitif."
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "id": "medine-t4.l11.grammar-8",
+  "type": "grammar",
+  "title": "Une seule fois : le nom d'unité",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l11.grammar-8#1",
+      "type": "tip",
+      "title": "Le nom d'unité",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "اِسْمُ الْمَرَّةِ مَا يَدُلُّ عَلَى الْمَرَّةِ مِنَ الْمَصْدَرِ، وَوَزْنُهُ مِنَ الثُّلَاثِيِّ فَعْلَةٌ.",
+          "fr": "Le nom d'unité est ce qui dit « une fois » à partir du nom d'action ; du verbe de trois lettres, sa mesure est {ar|فَعْلَةٌ}. ({ar|مَا يَدُلُّ عَلَى} : « ce qui indique »)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le nom d'unité ({ar|اِسْمُ الْمَرَّةِ}) dit **une seule fois**. Du verbe dépouillé de trois lettres, on le forme sur la mesure {ar|فَعْلَةٌ} : une fatha sur la 1ʳᵉ lettre, un sukūn sur la 2ᵉ, puis le {ar|ة}."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Le nom d'action", "Le nom d'unité"],
+          "rows": [
+            ["{ar|ضَرَبَ}", "{ar|ضَرْبٌ}", "{ar|ضَرْبَةٌ} (un coup)"],
+            ["{ar|نَظَرَ}", "{ar|نَظَرٌ}", "{ar|نَظْرَةٌ} (un regard)"],
+            ["{ar|شَرِبَ}", "{ar|شُرْبٌ}", "{ar|شَرْبَةٌ} (une gorgée)"],
+            ["{ar|ضَحِكَ}", "{ar|ضَحِكٌ}", "{ar|ضَحْكَةٌ} (un éclat de rire)"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "On le met au duel ou au pluriel pour compter : {ar|ضَرْبَةٌ} (un coup), {ar|ضَرْبَتَانِ} (deux coups), {ar|ضَرَبَاتٌ} (des coups)."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Au pluriel en {ar|◌َاتٌ}, la 2ᵉ lettre d'un nom sur {ar|فَعْلَةٌ} prend une fatha quand elle est une lettre saine : {ar|ضَرْبَةٌ} → {ar|ضَرَبَاتٌ}, {ar|سَجْدَةٌ} → {ar|سَجَدَاتٌ}. Avec un {ar|و} ou un {ar|ي} à cette place, ou si les deux dernières lettres sont identiques, elle garde son sukūn : {ar|بَيْضَةٌ} → {ar|بَيْضَاتٌ} (« un œuf », « des œufs »), {ar|مَرَّةٌ} → {ar|مَرَّاتٌ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l11.grammar-8#2",
+      "type": "tip",
+      "title": "Un verbe de plus de trois lettres",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "D'un verbe de plus de trois lettres (un verbe augmenté, ou un verbe de quatre lettres de racine), ou d'un verbe dont le nom d'action finit déjà par {ar|ة}, on ne peut pas utiliser {ar|فَعْلَةٌ}. Le professeur donne deux règles :"
+        },
+        {
+          "type": "table",
+          "header": ["Cas", "Ce qu'on fait", "Exemple du professeur"],
+          "rows": [
+            [
+              "verbe de plus de trois lettres (augmenté, ou de quatre lettres de racine)",
+              "on ajoute {ar|ة} au nom d'action",
+              "{ar|كَبَّرَ} → {ar|تَكْبِيرٌ} → {ar|تَكْبِيرَةٌ}"
+            ],
+            [
+              "nom d'action qui finit déjà par {ar|ة}",
+              "on ajoute {ar|وَاحِدَةً} (« une »)",
+              "{ar|رَحَلْتُ رِحْلَةً وَاحِدَةً} (« j'ai fait un seul voyage ») ; {ar|أَقَمْتُ إِقَامَةً وَاحِدَةً} (« j'ai fait un seul séjour ») ; {ar|تَرْجَمْتُ الْكِتَابَ تَرْجَمَةً وَاحِدَةً} (« j'ai traduit le livre une seule fois »)"
+            ]
+          ]
+        },
+        {
+          "type": "example",
+          "ar": "نُكَبِّرُ أَرْبَعَ تَكْبِيرَاتٍ فِي الصَّلَاةِ عَلَى الْمَيِّتِ.",
+          "fr": "Nous prononçons quatre « Allāhu akbar » dans la prière sur le défunt."
+        }
+      ]
+    },
+    { "id": "medine-t4.l11.grammar-8#3", "type": "present", "item": "w:ism-marra" },
+    {
+      "id": "medine-t4.l11.grammar-8#4",
+      "type": "question",
+      "prompt": { "ar": "مَا اسْمُ الْمَرَّةِ مِنْ نَظَرَ؟" },
+      "choices": [ { "ar": "نَظْرَةٌ" }, { "ar": "نَاظِرٌ" }, { "ar": "مَنْظَرٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le nom d'unité de {ar|نَظَرَ} ?",
+      "explain": "Sur la mesure {ar|فَعْلَةٌ} : {ar|نَظْرَةٌ} (« un regard »). {ar|نَاظِرٌ} est le participe actif et {ar|مَنْظَرٌ} un nom de lieu (« une vue »)."
+    },
+    {
+      "id": "medine-t4.l11.grammar-8#5",
+      "type": "spot",
+      "instruction": "Touche le nom d'unité.",
+      "instructionAr": "عَيِّنِ اسْمَ الْمَرَّةِ.",
+      "words": ["ضَرَبَنِي", "زَيْدٌ", "ضَرْبَةً."],
+      "answers": [2],
+      "fr": "Zayd m'a donné un coup.",
+      "explain": "{ar|ضَرْبَةً} est le nom d'unité de {ar|ضَرَبَ} : « un coup »."
+    },
+    {
+      "id": "medine-t4.l11.grammar-8#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "ضَحِكَ",
+      "answers": ["ضَحْكَةٌ"],
+      "fr": "un éclat de rire",
+      "instruction": "Écris le nom d'unité de ce verbe.",
+      "instructionAr": "اُكْتُبِ اسْمَ الْمَرَّةِ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Sur la mesure {ar|فَعْلَةٌ} : {ar|ضَحْكَةٌ}."
+    },
+    {
+      "id": "medine-t4.l11.grammar-8#7",
+      "type": "fill_gap",
+      "sentence": "نَظَرْتُ إِلَيْهِ {0}.",
+      "fr": "Je lui ai jeté un regard.",
+      "gaps": [ { "answers": ["نَظْرَةً"] } ],
+      "options": ["نَظْرَةً", "نَظَرًا", "نَاظِرًا"],
+      "explain": "« Un regard » (une fois) : le nom d'unité {ar|نَظْرَةً}. {ar|نَظَرًا} est le nom d'action : il renforcerait le verbe."
+    },
+    {
+      "id": "medine-t4.l11.grammar-8#8",
+      "type": "question",
+      "prompt": {
+        "fr": "Pourquoi dit-on {ar|رَحَلْتُ رِحْلَةً وَاحِدَةً} et non seulement {ar|رَحَلْتُ رِحْلَةً} pour dire « une seule fois » ?"
+      },
+      "choices": [
+        {
+          "fr": "Le nom d'action {ar|رِحْلَةٌ} finit déjà par {ar|ة} : on ajoute {ar|وَاحِدَةً} pour dire « une seule »"
+        },
+        { "fr": "Parce que {ar|رَحَلَ} est un verbe augmenté" },
+        { "fr": "Parce que {ar|وَاحِدَةً} est obligatoire après tout nom en {ar|ة}" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur le dit : si le nom d'action finit déjà par {ar|ة}, on ne peut plus l'utiliser comme nom d'unité ; on ajoute un mot de nombre."
+    },
+    {
+      "id": "medine-t4.l11.grammar-8#9",
+      "type": "order",
+      "fr": "Nous prononçons quatre « Allāhu akbar ».",
+      "answers": [["نُكَبِّرُ", "أَرْبَعَ", "تَكْبِيرَاتٍ"]],
+      "punctuation": ".",
+      "explain": "{ar|أَرْبَعَ} est un nombre à l'accusatif ; {ar|تَكْبِيرَاتٍ} est le pluriel de {ar|تَكْبِيرَةٌ}, au génitif."
+    },
+    {
+      "id": "medine-t4.l11.grammar-8#10",
+      "type": "true_false",
+      "statement": { "fr": "Le nom d'unité du verbe dépouillé de trois lettres se forme sur la mesure {ar|فَعْلَةٌ}." },
+      "answer": true,
+      "explain": "C'est la règle du professeur : {ar|ضَرْبَةٌ}, {ar|نَظْرَةٌ}, {ar|شَرْبَةٌ}."
+    },
+    {
+      "id": "medine-t4.l11.grammar-8#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Il m'a frappé une fois.",
+      "answers": ["ضَرَبَنِي ضَرْبَةً.", "ضَرَبَنِي ضَرْبَةً وَاحِدَةً.", "ضَرَبَنِي مَرَّةً."],
+      "explain": "{ar|ضَرَبَنِي} (avec le pronom {ar|ي}, précédé de la nūn de protection) + le nom d'unité {ar|ضَرْبَةً}."
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "id": "medine-t4.l11.vocab-2",
+  "type": "vocabulary",
+  "title": "Le tableau du professeur : des verbes et leur nom d'action",
+  "icon": "pen",
+  "screens": [
+    {
+      "id": "medine-t4.l11.vocab-2#1",
+      "type": "tip",
+      "title": "Le tableau du professeur (2)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Voici le second tableau du professeur : neuf verbes avec leur nom d'action. Il l'écrit **à l'accusatif**, tel qu'on le rencontre dans le texte : ce sont les compléments absolus de la leçon. Trois verbes te sont connus : {ar|شَقَّ}, {ar|فَازَ} et {ar|صَبَّ}."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Nom d'action", "Synonyme", "Contraire", "Sens"],
+          "rows": [
+            ["{ar|قَدِمَ مِنْ}", "{ar|يَقْدَمُ}", "{ar|قُدُومًا}", "{ar|أَقْبَلَ مِنْ}", "—", "arriver, venir de"],
+            ["{ar|خَفَّفَ}", "{ar|يُخَفِّفُ}", "{ar|تَخْفِيفًا}", "—", "{ar|أَثْقَلَ}", "alléger"],
+            ["{ar|شَقَّ الْأَرْضَ}", "{ar|يَشُقُّ}", "{ar|شَقًّا}", "—", "—", "fendre (déjà appris)"],
+            ["{ar|فَازَ}", "{ar|يَفُوزُ}", "{ar|فَوْزًا}", "{ar|نَجَحَ}", "{ar|فَشِلَ}", "gagner (déjà appris)"],
+            ["{ar|رَتَّلَ}", "{ar|يُرَتِّلُ}", "{ar|تَرْتِيلًا}", "{ar|تَلَا}", "—", "lire, psalmodier"],
+            ["{ar|أَمْلَى}", "{ar|يُمْلِي}", "{ar|إِمْلَاءً}", "—", "—", "dicter"],
+            ["{ar|تَبَرَّجَ}", "{ar|يَتَبَرَّجُ}", "{ar|تَبَرُّجًا}", "—", "—", "s'exhiber, étaler ses charmes"],
+            ["{ar|صَبَّ الْمَاءَ}", "{ar|يَصُبُّ}", "{ar|صَبًّا}", "{ar|سَكَبَ}", "—", "verser (déjà appris)"],
+            ["{ar|جَلَدَ}", "{ar|يَجْلِدُ}", "{ar|جَلْدًا}", "—", "—", "fouetter"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Pour quatre verbes ({ar|قَدِمَ}, {ar|شَقَّ}, {ar|صَبَّ}, {ar|جَلَدَ}), le professeur ne note que la voyelle du présent, et il laisse vides les autres cases du présent : je les complète. Il note aussi trois synonymes que l'app ne reprend pas, parce que leur sens est plus précis que celui du verbe : {ar|طَفَّفَ} (« tricher sur la mesure »), {ar|اِسْتَكْتَبَ} (« demander d'écrire »), {ar|سَفَرَ} (« découvrir son visage »)."
+        }
+      ]
+    },
+    { "id": "medine-t4.l11.vocab-2#2", "type": "present", "item": "w:qadima" },
+    { "id": "medine-t4.l11.vocab-2#3", "type": "present", "item": "w:khaffafa" },
+    {
+      "id": "medine-t4.l11.vocab-2#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:khaffafa",
+      "distractors": ["w:qadima", "w:aqbala"]
+    },
+    {
+      "id": "medine-t4.l11.vocab-2#5",
+      "type": "question",
+      "prompt": { "ar": "مَا ضِدُّ خَفَّفَ؟" },
+      "choices": [ { "ar": "أَثْقَلَ" }, { "ar": "كَتَبَ" }, { "ar": "جَلَسَ" } ],
+      "answer": 0,
+      "hint": "Quel est le contraire de {ar|خَفَّفَ} ?",
+      "explain": "Le professeur note {ar|أَثْقَلَ} (« alourdir, rendre plus lourd ») comme contraire de {ar|خَفَّفَ} (« alléger »)."
+    },
+    { "id": "medine-t4.l11.vocab-2#6", "type": "present", "item": "w:rattala" },
+    { "id": "medine-t4.l11.vocab-2#7", "type": "present", "item": "w:amla" },
+    {
+      "id": "medine-t4.l11.vocab-2#8",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ رَتَّلَ؟" },
+      "choices": [ { "ar": "تَلَا" }, { "ar": "كَتَبَ" }, { "ar": "أَغْلَقَ" } ],
+      "answer": 0,
+      "hint": "Quel est le synonyme de {ar|رَتَّلَ} ?",
+      "explain": "Le professeur note {ar|تَلَا} (« réciter ») comme synonyme de {ar|رَتَّلَ} (« psalmodier »)."
+    },
+    {
+      "id": "medine-t4.l11.vocab-2#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَمْلَى",
+      "answers": ["إِمْلَاءٌ"],
+      "fr": "la dictée",
+      "instruction": "Écris le nom d'action de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Le nom d'action de {ar|أَمْلَى} est {ar|إِمْلَاءٌ} (mesure {ar|إِفْعَالٌ}), ou {ar|إِمْلَاءً} à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l11.vocab-2#10",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:qadima", "w:khaffafa", "w:rattala", "w:amla"]
+    },
+    {
+      "id": "medine-t4.l11.vocab-2#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Mon père est rentré de voyage hier.",
+      "answers": [
+        "قَدِمَ أَبِي أَمْسِ مِنَ السَّفَرِ.",
+        "قَدِمَ أَبِي مِنَ السَّفَرِ أَمْسِ.",
+        "قَدِمَ أَبِي الْبَارِحَةَ مِنَ السَّفَرِ.",
+        "قَدِمَ أَبِي مِنَ السَّفَرِ الْبَارِحَةَ."
+      ],
+      "explain": "{ar|قَدِمَ} + {ar|مِنَ السَّفَرِ} (« de voyage ») ; {ar|أَمْسِ} est le complément de temps."
+    }
+  ]
+}

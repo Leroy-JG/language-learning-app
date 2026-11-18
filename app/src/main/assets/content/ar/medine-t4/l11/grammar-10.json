@@ -1,0 +1,113 @@
+{
+  "id": "medine-t4.l11.grammar-10",
+  "type": "grammar",
+  "title": "Le nom d'action à mīm",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l11.grammar-10#1",
+      "type": "tip",
+      "title": "Un mīm au début",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "الْمَصْدَرُ الْمِيمِيُّ مَا كَانَ فِي أَوَّلِهِ مِيمٌ زَائِدَةٌ.",
+          "fr": "Le nom d'action à mīm est celui qui a un mīm ajouté au début. ({ar|زَائِدَةٌ} : « ajoutée »)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur termine par un dernier type de nom d'action : celui qui commence par un **mīm ajouté**. Du verbe de trois lettres, il a une forme comme le nom de lieu ou de temps :"
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Le nom d'action à mīm", "Sens"],
+          "rows": [
+            ["{ar|ضَرَبَ}", "{ar|مَضْرَبٌ}", "le fait de frapper"],
+            ["{ar|مَاتَ}", "{ar|مَمَاتٌ}", "la mort"],
+            ["{ar|عَرَفَ}", "{ar|مَعْرِفَةٌ}", "la connaissance"],
+            ["{ar|قَدَرَ}", "{ar|مَقْدِرَةٌ}", "la capacité"],
+            ["{ar|وَعَدَ}", "{ar|مَوْعِدٌ}", "la promesse, le rendez-vous"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "D'un verbe de plus de trois lettres, il a la forme du **participe passif** :"
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Le nom d'action à mīm", "Sens"],
+          "rows": [
+            ["{ar|اِنْقَلَبَ}", "{ar|مُنْقَلَبٌ}", "le retournement, le sort"],
+            ["{ar|أَقَامَ}", "{ar|مُقَامٌ}", "le séjour"],
+            ["{ar|أَدْخَلَ}", "{ar|مُدْخَلٌ}", "l'entrée"],
+            ["{ar|أَخْرَجَ}", "{ar|مُخْرَجٌ}", "la sortie"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Plusieurs de ces formes sont les mêmes que celles du nom de lieu et de temps (tome 3, chapitre 6) : c'est alors le sens de la phrase qui tranche. Par exemple, {ar|مَوْعِدٌ} peut dire « le rendez-vous » (le moment ou le lieu) comme « le fait de promettre »."
+        }
+      ]
+    },
+    { "id": "medine-t4.l11.grammar-10#2", "type": "present", "item": "w:masdar-mimi" },
+    {
+      "id": "medine-t4.l11.grammar-10#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:masdar-mimi",
+      "distractors": ["w:ism-marra", "w:ism-haya"]
+    },
+    {
+      "id": "medine-t4.l11.grammar-10#4",
+      "type": "question",
+      "prompt": { "ar": "أَيُّ هٰذِهِ الْكَلِمَاتِ مَصْدَرٌ مِيمِيٌّ؟" },
+      "choices": [ { "ar": "مَمَاتٌ" }, { "ar": "مَاتَ" }, { "ar": "مَيِّتٌ" } ],
+      "answer": 0,
+      "hint": "Lequel de ces mots est un nom d'action à mīm ?",
+      "explain": "{ar|مَمَاتٌ} (« la mort ») commence par un mīm ajouté : c'est le nom d'action à mīm de {ar|مَاتَ}. {ar|مَاتَ} est le passé et {ar|مَيِّتٌ} (« mort ») un adjectif."
+    },
+    {
+      "id": "medine-t4.l11.grammar-10#5",
+      "type": "fill_gap",
+      "sentence": "وَسَيَعْلَمُ الَّذِينَ ظَلَمُوا أَيَّ {0} يَنْقَلِبُونَ.",
+      "fr": "Et ceux qui ont commis des injustices sauront bientôt quel sort les attend.",
+      "gaps": [ { "answers": ["مُنْقَلَبٍ"] } ],
+      "options": ["مُنْقَلَبٍ", "كِتَابٍ", "أَحْمَدَ"],
+      "explain": "{ar|مُنْقَلَبٍ} est le nom d'action à mīm de {ar|اِنْقَلَبَ}, au génitif : c'est le second terme de l'annexion {ar|أَيَّ مُنْقَلَبٍ}."
+    },
+    {
+      "id": "medine-t4.l11.grammar-10#6",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|مُنْقَلَبٌ} est-il un nom d'action à mīm ?" },
+      "choices": [
+        { "fr": "Il commence par un mīm ajouté, sur la forme du participe passif de {ar|اِنْقَلَبَ}" },
+        { "fr": "Il se termine par {ar|ة}" },
+        { "fr": "Il est au duel" }
+      ],
+      "answer": 0,
+      "explain": "D'un verbe de plus de trois lettres, le nom d'action à mīm a la forme du participe passif : {ar|مُنْقَلَبٌ}, {ar|مُقَامٌ}, {ar|مُدْخَلٌ}, {ar|مُخْرَجٌ}."
+    },
+    {
+      "id": "medine-t4.l11.grammar-10#7",
+      "type": "true_false",
+      "statement": {
+        "ar": "الْمَصْدَرُ الْمِيمِيُّ فِي أَوَّلِهِ مِيمٌ زَائِدَةٌ.",
+        "fr": "Le nom d'action à mīm a un mīm ajouté au début."
+      },
+      "answer": true,
+      "explain": "C'est la définition du professeur."
+    },
+    {
+      "id": "medine-t4.l11.grammar-10#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَاتَ",
+      "answers": ["مَمَاتٌ"],
+      "fr": "la mort",
+      "instruction": "Écris le nom d'action à mīm de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ الْمِيمِيَّ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|مَاتَ} → {ar|مَمَاتٌ}. Le {ar|م} ajouté est suivi d'une fatha."
+    }
+  ]
+}

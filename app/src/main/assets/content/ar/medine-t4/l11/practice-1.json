@@ -1,0 +1,118 @@
+{
+  "id": "medine-t4.l11.practice-1",
+  "type": "grammar",
+  "title": "Exercice 1 : trois questions sur le texte",
+  "icon": "pen",
+  "screens": [
+    {
+      "id": "medine-t4.l11.practice-1#1",
+      "type": "tip",
+      "title": "Exercice 1 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre pose trois questions sur le texte : quand le professeur est revenu, combien de fois il a lu la leçon, et qui il a repris sur sa façon de s'asseoir. Réponds d'abord en choisissant, puis en écrivant."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l11.practice-1#2",
+      "type": "question",
+      "prompt": { "ar": "مَتَى قَدِمَ الْمُدَرِّسُ مِنَ السَّفَرِ؟" },
+      "choices": [ { "fr": "Hier" }, { "fr": "Aujourd'hui" }, { "fr": "Il y a une semaine" } ],
+      "answer": 0,
+      "hint": "Quand le professeur est-il rentré de voyage ?",
+      "context": { "dialogue": "medine-t4.l11.dialogue-1#1" },
+      "explain": "Il dit : {ar|قَدِمْتُ الْبَارِحَةَ} (« je suis arrivé hier »)."
+    },
+    {
+      "id": "medine-t4.l11.practice-1#3",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَتَى قَدِمَ الْمُدَرِّسُ مِنَ السَّفَرِ؟",
+      "answers": [
+        "قَدِمَ الْمُدَرِّسُ الْبَارِحَةَ.",
+        "قَدِمَ الْبَارِحَةَ.",
+        "الْبَارِحَةَ.",
+        "قَدِمَ الْمُدَرِّسُ أَمْسِ.",
+        "قَدِمَ أَمْسِ.",
+        "أَمْسِ.",
+        "قَدِمَ الْمُدَرِّسُ مِنَ السَّفَرِ الْبَارِحَةَ.",
+        "قَدِمَ الْمُدَرِّسُ مِنَ السَّفَرِ أَمْسِ."
+      ],
+      "fr": "Le professeur est rentré hier.",
+      "context": { "dialogue": "medine-t4.l11.dialogue-1#1" },
+      "explain": "{ar|قَدِمَ الْمُدَرِّسُ الْبَارِحَةَ} : le verbe, le sujet, puis le complément de temps. {ar|الْبَارِحَةَ} (ou {ar|أَمْسِ}) dit « hier »."
+    },
+    {
+      "id": "medine-t4.l11.practice-1#4",
+      "type": "question",
+      "prompt": { "ar": "كَمْ قِرَاءَةً قَرَأَ الْمُدَرِّسُ الدَّرْسَ؟" },
+      "choices": [ { "fr": "Une" }, { "fr": "Deux" }, { "fr": "Trois" } ],
+      "answer": 1,
+      "hint": "Combien de lectures le professeur a-t-il faites de la leçon ?",
+      "context": { "dialogue": "medine-t4.l11.dialogue-1#1" },
+      "explain": "Il dit : {ar|قَرَأْتُ الدَّرْسَ الْجَدِيدَ قِرَاءَتَيْنِ} : « deux lectures » (le duel)."
+    },
+    {
+      "id": "medine-t4.l11.practice-1#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "كَمْ قِرَاءَةً قَرَأَ الْمُدَرِّسُ الدَّرْسَ؟",
+      "answers": [
+        "قَرَأَ الْمُدَرِّسُ الدَّرْسَ قِرَاءَتَيْنِ.",
+        "قَرَأَ الْمُدَرِّسُ الدَّرْسَ الْجَدِيدَ قِرَاءَتَيْنِ.",
+        "قَرَأَ الدَّرْسَ قِرَاءَتَيْنِ.",
+        "قَرَأَهُ قِرَاءَتَيْنِ.",
+        "قِرَاءَتَيْنِ.",
+        "قَرَأَ الْمُدَرِّسُ الدَّرْسَ مَرَّتَيْنِ.",
+        "قَرَأَ الدَّرْسَ مَرَّتَيْنِ.",
+        "مَرَّتَيْنِ."
+      ],
+      "fr": "Le professeur a lu la leçon deux fois.",
+      "context": { "dialogue": "medine-t4.l11.dialogue-1#1" },
+      "explain": "Le complément absolu {ar|قِرَاءَتَيْنِ} (duel de {ar|قِرَاءَةٌ}) dit le nombre ; on peut aussi dire {ar|مَرَّتَيْنِ}."
+    },
+    {
+      "id": "medine-t4.l11.practice-1#6",
+      "type": "question",
+      "prompt": { "ar": "مَنِ الَّذِي نَبَّهَهُ الْمُدَرِّسُ لِلْجُلُوسِ جُلُوسًا مُنَاسِبًا؟" },
+      "choices": [ { "fr": "Aḥmad" }, { "fr": "Usāma" }, { "fr": "Ḥamza" } ],
+      "answer": 0,
+      "hint": "Qui le professeur a-t-il repris pour qu'il s'asseye de façon convenable ?",
+      "context": { "dialogue": "medine-t4.l11.dialogue-3#1" },
+      "explain": "Le professeur appelle {ar|أَحْمَدُ} et lui dit : {ar|اِجْلِسْ جِلْسَةَ طَالِبِ عِلْمٍ}."
+    },
+    {
+      "id": "medine-t4.l11.practice-1#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَنِ الَّذِي نَبَّهَهُ الْمُدَرِّسُ لِلْجُلُوسِ جُلُوسًا مُنَاسِبًا؟",
+      "answers": [
+        "أَحْمَدُ.",
+        "نَبَّهَ أَحْمَدَ.",
+        "نَبَّهَ الْمُدَرِّسُ أَحْمَدَ.",
+        "نَبَّهَ الْمُدَرِّسُ أَحْمَدَ لِلْجُلُوسِ جُلُوسًا مُنَاسِبًا."
+      ],
+      "fr": "C'est Aḥmad.",
+      "context": { "dialogue": "medine-t4.l11.dialogue-3#1" },
+      "explain": "Le professeur a repris {ar|أَحْمَدُ}. À la question {ar|مَنْ} (« qui ? »), on répond par un nom, ici {ar|أَحْمَدُ}."
+    },
+    {
+      "id": "medine-t4.l11.practice-1#8",
+      "type": "true_false",
+      "statement": { "ar": "قَدِمَ الْمُدَرِّسُ الْيَوْمَ.", "fr": "Le professeur est arrivé aujourd'hui." },
+      "answer": false,
+      "context": { "dialogue": "medine-t4.l11.dialogue-1#1" },
+      "explain": "Faux : il est arrivé hier ({ar|الْبَارِحَةَ})."
+    },
+    {
+      "id": "medine-t4.l11.practice-1#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le professeur a lu la leçon deux fois.",
+      "answers": ["قَرَأَ الْمُدَرِّسُ الدَّرْسَ قِرَاءَتَيْنِ.", "قَرَأَ الْمُدَرِّسُ الدَّرْسَ مَرَّتَيْنِ."],
+      "explain": "Le verbe, le sujet, le complément d'objet {ar|الدَّرْسَ}, puis le duel {ar|قِرَاءَتَيْنِ} (ou {ar|مَرَّتَيْنِ})."
+    }
+  ]
+}

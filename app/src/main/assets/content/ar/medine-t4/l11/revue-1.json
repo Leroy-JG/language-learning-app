@@ -1,0 +1,123 @@
+{
+  "id": "medine-t4.l11.revue-1",
+  "type": "review",
+  "title": "Un rappel : les compléments",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t4.l11.revue-1#1",
+      "type": "tip",
+      "title": "Les compléments à l'accusatif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au tome 3 (chapitre 1), le professeur a rangé les noms à l'accusatif selon leur rôle. Plusieurs s'appellent des **compléments** ({ar|الْمَفَاعِيلُ}). Sur ses diapositives, il dessine d'abord un arbre à trois branches, puis il ajoute une quatrième : celle de ce chapitre."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْمَفْعُولُ بِهِ اسْمٌ مَنْصُوبٌ وَقَعَ عَلَيْهِ الْفِعْلُ.",
+          "fr": "Le complément d'objet est un nom à l'accusatif sur lequel l'action est tombée."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْمَفْعُولُ فِيهِ اسْمٌ مَنْصُوبٌ وَقَعَ الْفِعْلُ فِيهِ.",
+          "fr": "Le complément de temps et de lieu est un nom à l'accusatif dans lequel l'action a eu lieu (quand ? où ?)."
+        },
+        {
+          "type": "table",
+          "header": ["Le complément", "Il répond à…", "Exemple"],
+          "rows": [
+            ["{ar|الْمَفْعُولُ بِهِ}", "quoi ? qui ?", "{ar|فَهِمْتُ الدَّرْسَ.}"],
+            ["{ar|الْمَفْعُولُ فِيهِ}", "quand ? où ?", "{ar|سَافَرَ أَبِي لَيْلًا.}"],
+            [
+              "{ar|الْمَفْعُولُ لِأَجْلِهِ}",
+              "pourquoi ? (la cause)",
+              "{ar|مَا خَرَجْتُ مِنَ الْبَيْتِ خَوْفًا مِنَ الْحَرِّ.}"
+            ],
+            [
+              "{ar|الْمَفْعُولُ الْمُطْلَقُ}",
+              "combien de fois ? de quelle sorte ?",
+              "{ar|يَقْرَأُ حَامِدٌ قِرَاءَةً جَيِّدَةً.}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Les deux derniers n'étaient qu'un **aperçu** au tome 3. Le complément de cause n'est pas encore étudié ; le complément absolu est le sujet de ce chapitre. Il existe aussi le complément d'accompagnement ({ar|الْمَفْعُولُ مَعَهُ}) : le professeur ne le met pas sur ces diapositives."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l11.revue-1#2",
+      "type": "question",
+      "prompt": { "ar": "مَا الْمَفْعُولُ بِهِ فِي: فَهِمْتُ الدَّرْسَ الْيَوْمَ؟" },
+      "choices": [ { "ar": "الدَّرْسَ" }, { "ar": "الْيَوْمَ" }, { "ar": "فَهِمْتُ" } ],
+      "answer": 0,
+      "hint": "Quel est le complément d'objet dans : {ar|فَهِمْتُ الدَّرْسَ الْيَوْمَ} ?",
+      "explain": "{ar|الدَّرْسَ} est ce qui est compris : le complément d'objet. {ar|الْيَوْمَ} dit quand : c'est le complément de temps. {ar|فَهِمْتُ} est le verbe."
+    },
+    {
+      "id": "medine-t4.l11.revue-1#3",
+      "type": "spot",
+      "instruction": "Touche le complément de temps ou de lieu.",
+      "instructionAr": "عَيِّنِ الْمَفْعُولَ فِيهِ.",
+      "words": ["جَلَسَ", "الطُّلَّابُ", "أَمَامَ", "الْمَسْجِدِ."],
+      "answers": [2],
+      "fr": "Les étudiants se sont assis devant la mosquée.",
+      "explain": "{ar|أَمَامَ} dit **où** : c'est le complément de lieu. {ar|الْمَسْجِدِ} est au génitif : c'est le second terme de l'annexion."
+    },
+    {
+      "id": "medine-t4.l11.revue-1#4",
+      "type": "sort",
+      "categories": [ { "ar": "الْمَفْعُولُ بِهِ" }, { "ar": "الْمَفْعُولُ فِيهِ" } ],
+      "cards": [
+        { "ar": "الدَّرْسَ", "category": 0 },
+        { "ar": "الْيَوْمَ", "category": 1 },
+        { "ar": "الْكِتَابَ", "category": 0 },
+        { "ar": "أَمَامَ", "category": 1 },
+        { "ar": "الْقُرْآنَ", "category": 0 },
+        { "ar": "أَمْسِ", "category": 1 }
+      ],
+      "explain": "Ce qui est lu, compris, écrit est un complément d'objet ({ar|الدَّرْسَ}, {ar|الْكِتَابَ}, {ar|الْقُرْآنَ}). Un moment ou un lieu ({ar|الْيَوْمَ}, {ar|أَمْسِ}, {ar|أَمَامَ}) est un complément de temps ou de lieu."
+    },
+    {
+      "id": "medine-t4.l11.revue-1#5",
+      "type": "true_false",
+      "statement": { "ar": "الْمَفْعُولُ بِهِ مَرْفُوعٌ.", "fr": "Le complément d'objet est au nominatif." },
+      "answer": false,
+      "explain": "Faux : le complément d'objet est à l'accusatif ({ar|مَنْصُوبٌ}) : {ar|فَهِمْتُ الدَّرْسَ}."
+    },
+    {
+      "id": "medine-t4.l11.revue-1#6",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|سَافَرَ أَبِي لَيْلًا}, quel est le rôle de {ar|لَيْلًا} ?" },
+      "choices": [
+        { "fr": "Le complément de temps : il dit quand" },
+        { "fr": "Le complément d'objet : il dit ce qui est fait" },
+        { "fr": "Le sujet du verbe" }
+      ],
+      "answer": 0,
+      "explain": "{ar|لَيْلًا} (« de nuit ») répond à la question « quand ? » : c'est le complément de temps (aperçu du tome 3)."
+    },
+    {
+      "id": "medine-t4.l11.revue-1#7",
+      "type": "order",
+      "fr": "J'ai compris la leçon hier.",
+      "answers": [
+        ["فَهِمْتُ", "الدَّرْسَ", "أَمْسِ"],
+        ["فَهِمْتُ", "أَمْسِ", "الدَّرْسَ"],
+        ["أَمْسِ", "فَهِمْتُ", "الدَّرْسَ"]
+      ],
+      "punctuation": ".",
+      "explain": "Le verbe, puis le complément d'objet {ar|الدَّرْسَ}, puis le complément de temps {ar|أَمْسِ}."
+    },
+    {
+      "id": "medine-t4.l11.revue-1#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai lu le livre.",
+      "answers": ["قَرَأْتُ الْكِتَابَ."],
+      "explain": "{ar|قَرَأْتُ} (« j'ai lu ») + {ar|الْكِتَابَ} à l'accusatif : le complément d'objet."
+    }
+  ]
+}

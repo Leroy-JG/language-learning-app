@@ -1,0 +1,115 @@
+{
+  "id": "medine-t4.l11.grammar-7",
+  "type": "grammar",
+  "title": "Quand le verbe disparaît",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l11.grammar-7#1",
+      "type": "tip",
+      "title": "Un complément absolu sans verbe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur ajoute que le verbe d'un complément absolu peut **disparaître** quand ce complément dit la sorte ou le nombre :"
+        },
+        {
+          "type": "resume",
+          "ar": "يَجُوزُ حَذْفُ عَامِلِ الْمَفْعُولِ الْمُطْلَقِ الدَّالِّ عَلَى النَّوْعِ وَالْعَدَدِ.",
+          "fr": "On peut supprimer le verbe d'un complément absolu qui dit la sorte ou le nombre. ({ar|حَذْفُ} : « la suppression » ; {ar|عَامِلٌ} : le mot qui commande ; {ar|الدَّالِّ عَلَى} : « qui indique »)."
+        },
+        { "type": "example", "ar": "قُدُومًا مُبَارَكًا.", "fr": "Que ton retour soit béni !" },
+        {
+          "type": "paragraph",
+          "text": "Le professeur ajoute : {ar|أَيْ: قَدِمْتَ قُدُومًا مُبَارَكًا} (« c'est-à-dire : tu es arrivé d'une arrivée bénie »). Le verbe {ar|قَدِمْتَ} est sous-entendu ; il reste le nom d'action et son adjectif."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le verbe d'un complément absolu qui **renforce** ne se supprime pas : il n'y aurait plus rien à renforcer (Ibn Mālik : {ar|وَحَذْفُ عَامِلِ الْمُؤَكِّدِ امْتَنَعْ}). Il peut disparaître quand le complément dit la sorte ou le nombre ; il disparaît toujours quand le nom d'action prend la place de son verbe (voir l'écran suivant)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l11.grammar-7#2",
+      "type": "tip",
+      "title": "Le nom d'action qui remplace son verbe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans un autre cas, c'est le nom d'action lui-même qui **prend la place** du verbe et en reprend le sens. Le professeur l'appelle {ar|الْمَصْدَرُ النَّائِبُ عَنْ فِعْلِهِ}."
+        },
+        { "type": "example", "ar": "مَهْلًا.", "fr": "Doucement !" },
+        {
+          "type": "paragraph",
+          "text": "{ar|مَهْلًا} a pris la place du verbe {ar|أَمْهِلْ} (« prends ton temps, patiente »). Autres exemples : {ar|صَبْرًا يَا زَيْدُ} (« patience, Zayd ! »), ou la réponse d'Aḥmad dans le texte : {ar|سَمْعًا وَطَاعَةً} (« j'entends et j'obéis »)."
+        },
+        {
+          "type": "note",
+          "text": "Ces noms d'action servent le plus souvent à donner un ordre ou à exprimer un souhait. On ne leur ajoute pas de verbe : le sens du verbe est dans le nom d'action."
+        }
+      ]
+    },
+    { "id": "medine-t4.l11.grammar-7#3", "type": "present", "item": "w:masdar-naib-fiilihi" },
+    {
+      "id": "medine-t4.l11.grammar-7#4",
+      "type": "question",
+      "prompt": { "fr": "Quel verbe est sous-entendu dans {ar|قُدُومًا مُبَارَكًا} ?" },
+      "choices": [ { "ar": "قَدِمْتَ" }, { "ar": "ذَهَبْتَ" }, { "ar": "كَتَبْتَ" } ],
+      "answer": 0,
+      "explain": "Le professeur le dit : {ar|أَيْ: قَدِمْتَ قُدُومًا مُبَارَكًا}. Le nom d'action {ar|قُدُومًا} est celui de {ar|قَدِمَ}."
+    },
+    {
+      "id": "medine-t4.l11.grammar-7#5",
+      "type": "sort",
+      "categories": [ { "fr": "verbe présent" }, { "fr": "verbe supprimé" } ],
+      "cards": [
+        { "ar": "ضَرَبْتُ زَيْدًا ضَرْبًا", "category": 0 },
+        { "ar": "مَهْلًا", "category": 1 },
+        { "ar": "سَمْعًا وَطَاعَةً", "category": 1 },
+        { "ar": "جَلَسَ زَيْدٌ جُلُوسًا", "category": 0 },
+        { "ar": "قُدُومًا مُبَارَكًا", "category": 1 },
+        { "ar": "فَهِمْتُ الدَّرْسَ فَهْمًا جَيِّدًا", "category": 0 }
+      ],
+      "instruction": "Le verbe est-il présent ou supprimé ?",
+      "explain": "Quand le verbe est écrit ({ar|ضَرَبْتُ}, {ar|جَلَسَ}, {ar|فَهِمْتُ}), il est présent. {ar|مَهْلًا}, {ar|سَمْعًا وَطَاعَةً}, {ar|قُدُومًا مُبَارَكًا} n'ont pas de verbe."
+    },
+    {
+      "id": "medine-t4.l11.grammar-7#6",
+      "type": "spot",
+      "instruction": "Touche le nom d'action.",
+      "instructionAr": "عَيِّنِ الْمَصْدَرَ.",
+      "words": ["قُدُومًا", "مُبَارَكًا", "يَا", "أُسْتَاذُ."],
+      "answers": [0],
+      "fr": "Que ton retour soit béni, professeur !",
+      "explain": "{ar|قُدُومًا} est le nom d'action de {ar|قَدِمَ}. {ar|مُبَارَكًا} est son adjectif."
+    },
+    {
+      "id": "medine-t4.l11.grammar-7#7",
+      "type": "true_false",
+      "statement": {
+        "ar": "مَهْلًا مَصْدَرٌ نَابَ عَنْ فِعْلِهِ.",
+        "fr": "{ar|مَهْلًا} est un nom d'action qui a pris la place de son verbe."
+      },
+      "answer": true,
+      "explain": "Le professeur le dit : {ar|مَهْلًا} a pris la place de son verbe {ar|أَمْهِلْ}."
+    },
+    {
+      "id": "medine-t4.l11.grammar-7#8",
+      "type": "fill_gap",
+      "sentence": "{0} يَا زَيْدُ.",
+      "fr": "Doucement, Zayd !",
+      "gaps": [ { "answers": ["مَهْلًا"] } ],
+      "options": ["مَهْلًا", "صَبْرًا", "قُدُومًا"],
+      "explain": "« Doucement ! » : {ar|مَهْلًا}. {ar|صَبْرًا} veut dire « patience ! » ; {ar|قُدُومًا} « arrivée »."
+    },
+    {
+      "id": "medine-t4.l11.grammar-7#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Bon retour, Aḥmad !",
+      "answers": ["قُدُومًا مُبَارَكًا يَا أَحْمَدُ."],
+      "explain": "Le nom d'action {ar|قُدُومًا}, son adjectif {ar|مُبَارَكًا}, puis le mot qu'on appelle : {ar|يَا أَحْمَدُ}."
+    }
+  ]
+}

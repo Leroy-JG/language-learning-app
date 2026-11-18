@@ -1,0 +1,102 @@
+{
+  "id": "medine-t4.l11.grammar-9",
+  "type": "grammar",
+  "title": "Comment : le nom de manière",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l11.grammar-9#1",
+      "type": "tip",
+      "title": "Le nom de manière",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "اِسْمُ الْهَيْئَةِ مَا يَدُلُّ عَلَى الْهَيْئَةِ مِنَ الْمَصْدَرِ، وَوَزْنُهُ فِعْلَةٌ، وَلَا يَأْتِي مِنْ غَيْرِ الثُّلَاثِيِّ.",
+          "fr": "Le nom de manière est ce qui dit la manière à partir du nom d'action ; sa mesure est {ar|فِعْلَةٌ}, et il ne vient pas d'un verbe de plus de trois lettres. ({ar|لَا يَأْتِي مِنْ} : « il ne vient pas de »)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le nom de manière ({ar|اِسْمُ الْهَيْئَةِ}) dit **comment** l'action se fait. Il se forme sur la mesure {ar|فِعْلَةٌ} : une **kasra** sur la 1ʳᵉ lettre, un sukūn sur la 2ᵉ, puis le {ar|ة}. Il ne vient que du verbe dépouillé de trois lettres."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Le nom d'unité (une fois)", "Le nom de manière (comment)"],
+          "rows": [
+            ["{ar|مَشَى}", "{ar|مَشْيَةٌ}", "{ar|مِشْيَةٌ} (une façon de marcher)"],
+            ["{ar|قَعَدَ}", "{ar|قَعْدَةٌ}", "{ar|قِعْدَةٌ} (une façon de s'asseoir)"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "La différence entre {ar|فَعْلَةٌ} (une fois) et {ar|فِعْلَةٌ} (comment) ne tient qu'à une voyelle : fatha ou kasra sur la 1ʳᵉ lettre. C'est la phrase et le sens qui tranchent."
+        }
+      ]
+    },
+    { "id": "medine-t4.l11.grammar-9#2", "type": "present", "item": "w:ism-haya" },
+    {
+      "id": "medine-t4.l11.grammar-9#3",
+      "type": "question",
+      "prompt": { "fr": "Que dit le nom de manière {ar|مِشْيَةٌ} ?" },
+      "choices": [ { "fr": "Comment on marche" }, { "fr": "Combien de fois on marche" }, { "fr": "Où l'on marche" } ],
+      "answer": 0,
+      "explain": "Un nom de manière dit **comment** : {ar|مِشْيَةُ الْأَسَدِ} est « la façon de marcher du lion »."
+    },
+    {
+      "id": "medine-t4.l11.grammar-9#4",
+      "type": "question",
+      "prompt": { "ar": "مَا اسْمُ الْهَيْئَةِ مِنْ قَعَدَ؟" },
+      "choices": [ { "ar": "قِعْدَةٌ" }, { "ar": "قَاعِدٌ" }, { "ar": "مَقْعَدٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le nom de manière de {ar|قَعَدَ} ?",
+      "explain": "Sur la mesure {ar|فِعْلَةٌ} : {ar|قِعْدَةٌ}. {ar|قَاعِدٌ} est le participe actif et {ar|مَقْعَدٌ} un nom de lieu."
+    },
+    {
+      "id": "medine-t4.l11.grammar-9#5",
+      "type": "sort",
+      "categories": [ { "ar": "اِسْمُ الْمَرَّةِ" }, { "ar": "اِسْمُ الْهَيْئَةِ" } ],
+      "cards": [
+        { "fr": "J'ai mangé une seule fois.", "category": 0 },
+        { "fr": "Il marche comme marche un lion.", "category": 1 },
+        { "fr": "Il m'a donné un seul coup.", "category": 0 },
+        { "fr": "Il s'est assis à la manière d'un étudiant.", "category": 1 },
+        { "fr": "Elle a ri une fois.", "category": 0 }
+      ],
+      "explain": "« Une fois » : le nom d'unité. « Comme… », « à la manière de… » : le nom de manière."
+    },
+    {
+      "id": "medine-t4.l11.grammar-9#6",
+      "type": "question",
+      "prompt": { "fr": "Quelle voyelle porte la première lettre d'un nom de manière ?" },
+      "choices": [ { "fr": "Une kasra" }, { "fr": "Une fatha" }, { "fr": "Une damma" } ],
+      "answer": 0,
+      "explain": "La mesure est {ar|فِعْلَةٌ} : kasra, sukūn, {ar|ة}. La fatha est celle du nom d'unité ({ar|فَعْلَةٌ})."
+    },
+    {
+      "id": "medine-t4.l11.grammar-9#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "قَعَدَ",
+      "answers": ["قِعْدَةٌ"],
+      "fr": "une façon de s'asseoir",
+      "instruction": "Écris le nom de manière de ce verbe.",
+      "instructionAr": "اُكْتُبِ اسْمَ الْهَيْئَةِ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Sur la mesure {ar|فِعْلَةٌ} : {ar|قِعْدَةٌ}. La correction ignore les voyelles : n'oublie pas la kasra."
+    },
+    {
+      "id": "medine-t4.l11.grammar-9#8",
+      "type": "true_false",
+      "statement": { "fr": "Le nom de manière se forme de tous les verbes, y compris de ceux de plus de trois lettres." },
+      "answer": false,
+      "explain": "Faux : {ar|وَلَا يَأْتِي مِنْ غَيْرِ الثُّلَاثِيِّ} : il ne vient que du verbe dépouillé de trois lettres."
+    },
+    {
+      "id": "medine-t4.l11.grammar-9#9",
+      "type": "order",
+      "fr": "Le garçon a marché comme marche un lion.",
+      "answers": [["مَشَى", "الْوَلَدُ", "مِشْيَةَ", "الْأَسَدِ"], ["الْوَلَدُ", "مَشَى", "مِشْيَةَ", "الْأَسَدِ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le sujet, puis le nom de manière {ar|مِشْيَةَ} à l'accusatif, annexé à {ar|الْأَسَدِ}."
+    }
+  ]
+}

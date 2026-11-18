@@ -177,6 +177,18 @@ CONSIGNES = {
     "Les deux pronoms sont-ils du même rang ?": "هَلِ الضَّمِيرَانِ مِنْ رُتْبَةٍ وَاحِدَةٍ؟",
     "De quelle personne s'agit-il ?": "مِنْ أَيِّ رُتْبَةٍ هٰذَا الضَّمِيرُ؟",
     "Présent ou impératif ?": "أَمُضَارِعٌ أَمْ أَمْرٌ؟",
+    # ---- tome 4, chapitre 11 (palier 7) : le complément absolu
+    "Touche le complément de temps ou de lieu.": "عَيِّنِ الْمَفْعُولَ فِيهِ.",
+    "Touche le complément absolu.": "عَيِّنِ الْمَفْعُولَ الْمُطْلَقَ.",
+    "Touche le substitut du complément absolu.": "عَيِّنِ النَّائِبَ عَنِ الْمَفْعُولِ الْمُطْلَقِ.",
+    "Renforcer, compter ou préciser la sorte ?": "أَتَأْكِيدٌ أَمْ عَدَدٌ أَمْ نَوْعٌ؟",
+    "Quel substitut est-ce ?": "مَا نَوْعُ النَّائِبِ؟",
+    "Touche le quasi-maṣdar.": "عَيِّنِ اسْمَ الْمَصْدَرِ.",
+    "Touche le nom d'unité.": "عَيِّنِ اسْمَ الْمَرَّةِ.",
+    "Touche les deux noms d'action.": "عَيِّنِ الْمَصْدَرَيْنِ.",
+    "Écris le nom d'unité de ce verbe.": "اُكْتُبِ اسْمَ الْمَرَّةِ مِنْ هٰذَا الْفِعْلِ.",
+    "Écris le nom de manière de ce verbe.": "اُكْتُبِ اسْمَ الْهَيْئَةِ مِنْ هٰذَا الْفِعْلِ.",
+    "Écris le nom d'action à mīm de ce verbe.": "اُكْتُبِ الْمَصْدَرَ الْمِيمِيَّ مِنْ هٰذَا الْفِعْلِ.",
 }
 
 # Une consigne dont le terme arabe n'est enseigné qu'à partir d'un chapitre n'est écrite qu'à partir de celui-ci.
@@ -221,6 +233,17 @@ A_PARTIR_DE = {
     "Les deux pronoms sont-ils du même rang ?": "l10",
     "De quelle personne s'agit-il ?": "l10",
     "Présent ou impératif ?": "l10",
+    "Touche le complément de temps ou de lieu.": "l11",
+    "Touche le complément absolu.": "l11",
+    "Touche le substitut du complément absolu.": "l11",
+    "Renforcer, compter ou préciser la sorte ?": "l11",
+    "Quel substitut est-ce ?": "l11",
+    "Touche le quasi-maṣdar.": "l11",
+    "Touche le nom d'unité.": "l11",
+    "Touche les deux noms d'action.": "l11",
+    "Écris le nom d'unité de ce verbe.": "l11",
+    "Écris le nom de manière de ce verbe.": "l11",
+    "Écris le nom d'action à mīm de ce verbe.": "l11",
 }
 
 # « Écris le nom d'outil de ce verbe, sur le modèle {ar|مِفْعَلَةٌ}. » : le modèle est repris tel quel.
