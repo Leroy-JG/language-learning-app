@@ -1,0 +1,78 @@
+{
+  "id": "medine-t4.l13.vocab-4",
+  "type": "vocabulary",
+  "title": "Des mots pour le texte",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l13.vocab-4#1",
+      "type": "tip",
+      "title": "Les mots du texte du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le texte du livre parle de la fabrication d'affiches de grammaire. Trois mots sont nouveaux ; tu en connais déjà d'autres du tableau du professeur :"
+        },
+        {
+          "type": "table",
+          "header": ["Déjà vu", "Sens", "Pluriel du professeur"],
+          "rows": [
+            ["{ar|خَطٌّ}", "une écriture, une ligne", "{ar|خُطُوطٌ}"],
+            ["{ar|لَوْحَةٌ}", "une affiche", "{ar|لَوْحَاتٌ}"],
+            ["{ar|ذَرَّةٌ}", "un atome, un grain", "{ar|ذَرَّاتٌ}"],
+            ["{ar|مِتْرٌ}", "un mètre", "{ar|أَمْتَارٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans le texte : {ar|شَعِيرٌ} veut dire « de l'orge » et {ar|الشَّيْخَانِ} désigne al-Bukhārī et Muslim."
+        }
+      ]
+    },
+    { "id": "medine-t4.l13.vocab-4#2", "type": "present", "item": "w:bahja" },
+    { "id": "medine-t4.l13.vocab-4#3", "type": "present", "item": "w:hajm" },
+    {
+      "id": "medine-t4.l13.vocab-4#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:hajm",
+      "distractors": ["w:sir", "w:khuluq"]
+    },
+    { "id": "medine-t4.l13.vocab-4#5", "type": "present", "item": "w:sunu" },
+    {
+      "id": "medine-t4.l13.vocab-4#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:bahja", "w:hajm", "w:sunu", "w:khuluq"]
+    },
+    {
+      "id": "medine-t4.l13.vocab-4#7",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ بَهْجَةٍ؟" },
+      "choices": [ { "ar": "سُرُورٌ" }, { "ar": "قَلَمٌ" }, { "ar": "بَيْتٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le synonyme de {ar|بَهْجَةٌ} ?",
+      "explain": "Le professeur donne {ar|سُرُورٌ} comme synonyme de {ar|بَهْجَةٌ} : deux noms de la joie. {ar|قَلَمٌ} est un stylo, {ar|بَيْتٌ} une maison."
+    },
+    {
+      "id": "medine-t4.l13.vocab-4#8",
+      "type": "question",
+      "prompt": { "ar": "مَا ضِدُّ بَهْجَةٍ؟" },
+      "choices": [ { "ar": "حُزْنٌ" }, { "ar": "كَلْبٌ" }, { "ar": "مِتْرٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le contraire de {ar|بَهْجَةٌ} ?",
+      "explain": "Le professeur donne {ar|حُزْنٌ} (« la tristesse ») comme contraire de {ar|بَهْجَةٌ} (« la joie »). {ar|كَلْبٌ} est un chien, {ar|مِتْرٌ} un mètre."
+    },
+    {
+      "id": "medine-t4.l13.vocab-4#9",
+      "type": "fill_gap",
+      "sentence": "عِنْدَ الْأَطْفَالِ {0} كَبِيرَةٌ.",
+      "fr": "Les enfants ont une grande joie.",
+      "gaps": [ { "answers": ["بَهْجَةٌ"] } ],
+      "options": ["بَهْجَةٌ", "حَجْمٌ", "سِعْرٌ"],
+      "explain": "{ar|كَبِيرَةٌ} est féminin : il s'accorde avec {ar|بَهْجَةٌ} (féminin). {ar|حَجْمٌ} et {ar|سِعْرٌ} sont masculins."
+    },
+    { "id": "medine-t4.l13.vocab-4#10", "type": "typing", "ask": "fr", "item": "w:bahja" }
+  ]
+}

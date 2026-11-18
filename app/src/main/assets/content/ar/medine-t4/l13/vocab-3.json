@@ -1,0 +1,60 @@
+{
+  "id": "medine-t4.l13.vocab-3",
+  "type": "vocabulary",
+  "title": "Des mots pour les exemples",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l13.vocab-3#1",
+      "type": "tip",
+      "title": "Trois mots des exemples du professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Les exemples du professeur parlent d'un **caractère**, d'un **prix** et d'une plantation. Voici les trois mots dont tu auras besoin, avant la grammaire."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Tu connais déjà {ar|شَجَرَةٌ} (un arbre ; son pluriel {ar|شَجَرٌ}) et {ar|أَرْضٌ} (la terre)."
+        }
+      ]
+    },
+    { "id": "medine-t4.l13.vocab-3#2", "type": "present", "item": "w:khuluq" },
+    { "id": "medine-t4.l13.vocab-3#3", "type": "present", "item": "w:sir" },
+    {
+      "id": "medine-t4.l13.vocab-3#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:sir",
+      "distractors": ["w:khuluq", "w:kitab"]
+    },
+    { "id": "medine-t4.l13.vocab-3#5", "type": "present", "item": "w:gharasa" },
+    {
+      "id": "medine-t4.l13.vocab-3#6",
+      "type": "fill_gap",
+      "sentence": "غَرَسَ الْوَلَدُ {0}.",
+      "fr": "Le garçon a planté un arbre.",
+      "gaps": [ { "answers": ["شَجَرَةً"] } ],
+      "options": ["شَجَرَةً", "كِتَابًا", "مَاءً"],
+      "explain": "On plante un arbre : {ar|شَجَرَةً}. On ne plante ni un livre ni de l'eau."
+    },
+    {
+      "id": "medine-t4.l13.vocab-3#7",
+      "type": "question",
+      "prompt": { "ar": "مَا جَمْعُ سِعْرٍ؟" },
+      "choices": [ { "ar": "أَسْعَارٌ" }, { "ar": "كُتُبٌ" }, { "ar": "أَقْلَامٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le pluriel de {ar|سِعْرٌ} ?",
+      "explain": "Le pluriel de {ar|سِعْرٌ} est {ar|أَسْعَارٌ}. {ar|كُتُبٌ} est le pluriel de {ar|كِتَابٌ}, {ar|أَقْلَامٌ} celui de {ar|قَلَمٌ}."
+    },
+    {
+      "id": "medine-t4.l13.vocab-3#8",
+      "type": "true_false",
+      "statement": { "ar": "لِلطَّالِبِ خُلُقٌ حَسَنٌ.", "fr": "L'étudiant a un bon caractère." },
+      "answer": true,
+      "explain": "{ar|خُلُقٌ} est la manière d'être, le comportement ; {ar|حَسَنٌ} veut dire « bon »."
+    },
+    { "id": "medine-t4.l13.vocab-3#9", "type": "typing", "ask": "fr", "item": "w:gharasa" }
+  ]
+}

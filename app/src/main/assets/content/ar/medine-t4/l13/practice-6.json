@@ -1,0 +1,87 @@
+{
+  "id": "medine-t4.l13.practice-6",
+  "type": "grammar",
+  "title": "Exercice 6 : deux façons de mettre la précision au génitif",
+  "icon": "pen",
+  "screens": [
+    {
+      "id": "medine-t4.l13.practice-6#1",
+      "type": "tip",
+      "title": "Exercice 6 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne la phrase {ar|عِنْدِي صَاعٌ بُرًّا} (« j'ai un ṣāʿ de blé ») et demande de mettre la précision au génitif, une première fois avec {ar|مِنْ}, puis par l'annexion."
+        },
+        {
+          "type": "table",
+          "header": ["Façon", "Phrase"],
+          "rows": [
+            ["à l'accusatif (la phrase du livre)", "{ar|عِنْدِي صَاعٌ بُرًّا.}"],
+            ["avec {ar|مِنْ}", "{ar|عِنْدِي صَاعٌ مِنْ بُرٍّ.}"],
+            ["en annexion", "{ar|عِنْدِي صَاعُ بُرٍّ.}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l13.practice-6#2",
+      "type": "question",
+      "prompt": { "fr": "Dans la phrase avec {ar|مِنْ}, que devient {ar|بُرًّا} ?" },
+      "choices": [
+        { "fr": "Il devient {ar|بُرٍّ}, au génitif" },
+        { "fr": "Il reste {ar|بُرًّا}, à l'accusatif" },
+        { "fr": "Il devient {ar|بُرٌّ}, au nominatif" }
+      ],
+      "answer": 0,
+      "explain": "Après {ar|مِنْ}, le nom est au génitif : {ar|مِنْ بُرٍّ}."
+    },
+    {
+      "id": "medine-t4.l13.practice-6#3",
+      "type": "order",
+      "fr": "J'ai un ṣāʿ de blé (avec « de »).",
+      "answers": [["عِنْدِي", "صَاعٌ", "مِنْ", "بُرٍّ"]],
+      "punctuation": ".",
+      "explain": "{ar|عِنْدِي صَاعٌ}, puis {ar|مِنْ} et la précision au génitif : {ar|بُرٍّ}."
+    },
+    {
+      "id": "medine-t4.l13.practice-6#4",
+      "type": "order",
+      "fr": "J'ai un ṣāʿ de blé (en annexion).",
+      "answers": [["عِنْدِي", "صَاعُ", "بُرٍّ"]],
+      "punctuation": ".",
+      "explain": "En annexion, il n'y a pas de {ar|مِنْ} : {ar|صَاعُ} (sans tanwin) est le premier terme, {ar|بُرٍّ} le second, au génitif."
+    },
+    {
+      "id": "medine-t4.l13.practice-6#5",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la terminaison de {ar|صَاعُ} dans l'annexion {ar|صَاعُ بُرٍّ} ?" },
+      "choices": [ { "fr": "Une damma, sans tanwin" }, { "fr": "Une fatha avec tanwin" }, { "fr": "Une kasra avec tanwin" } ],
+      "answer": 0,
+      "explain": "Le premier terme d'une annexion n'a ni tanwin ni article : {ar|صَاعُ بُرٍّ}."
+    },
+    {
+      "id": "medine-t4.l13.practice-6#6",
+      "type": "true_false",
+      "statement": { "ar": "الْمُضَافُ لَا يَأْخُذُ تَنْوِينًا.", "fr": "Le premier terme d'une annexion n'a pas de tanwin." },
+      "answer": true,
+      "explain": "Oui : dans {ar|صَاعُ بُرٍّ}, {ar|صَاعُ} n'a pas de tanwin. Le second terme, {ar|بُرٍّ}, garde le sien."
+    },
+    {
+      "id": "medine-t4.l13.practice-6#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai un ṣāʿ de blé (avec « de »).",
+      "answers": ["عِنْدِي صَاعٌ مِنْ بُرٍّ."],
+      "explain": "{ar|عِنْدِي صَاعٌ} + {ar|مِنْ} + la précision au génitif {ar|بُرٍّ}."
+    },
+    {
+      "id": "medine-t4.l13.practice-6#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai un ṣāʿ de blé (en annexion).",
+      "answers": ["عِنْدِي صَاعُ بُرٍّ."],
+      "explain": "En annexion : {ar|صَاعُ} (sans tanwin) + {ar|بُرٍّ} (génitif), sans {ar|مِنْ}."
+    }
+  ]
+}

@@ -143,6 +143,8 @@ Le chapitre 1 est au **palier 4** (livré avec ce plan, en relecture) : `"immers
 
 **Fait (chapitre 11)** : le chapitre 11 est écrit au palier 7 (`docs/sources-t4-lecon-11.md`), sans code nouveau ; onze formules ajoutées à la table de `tools/consignes_arabes.py` (compléments, nom d'unité, nom de manière, nom d'action à mīm), résumés et rappels repris des phrases du professeur, questions de vocabulaire « B2 » (synonymes, contraires, pluriel du tableau). **Reste à livrer** : Réviser selon le palier du chapitre d'origine, contrôle automatique du lexique des consignes.
 
+**Fait (chapitres 12 et 13)** : les chapitres 12 (`docs/sources-t4-lecon-12.md`) et 13 (`docs/sources-t4-lecon-13.md`) sont écrits au palier 7, sans code nouveau ; cinq formules arabes ajoutées pour le chapitre 13 (`عَيِّنِ التَّمْيِيزَ.`, `عَيِّنِ التَّمْيِيزَيْنِ.`, `أَهٰذَا تَمْيِيزُ الذَّاتِ أَمْ تَمْيِيزُ النِّسْبَةِ؟`, `أَعَدَدٌ أَمْ مَكِيلٌ أَمْ مَوْزُونٌ؟`, `اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ عَلَى وَزْنِ فُعْلٍ.`), résumés et rappels repris des phrases du professeur (définition de la précision, ses deux sortes, la règle du génitif), questions de vocabulaire « B2 » (pluriel de `مِقْدَارٌ` et `سِعْرٌ`, synonyme et contraire de `بَهْجَةٌ`, contraire de `أَبْهَمَ`). **Reste à livrer** : Réviser selon le palier du chapitre d'origine, contrôle automatique du lexique des consignes.
+
 ## 9. Risques et parades
 
 | Risque | Parade |

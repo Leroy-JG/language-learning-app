@@ -193,6 +193,12 @@ CONSIGNES = {
     "Touche le mot coordonné.": "عَيِّنِ الْمَعْطُوفَ.",
     "Touche la particule d'exhortation ou de reproche.": "عَيِّنْ حَرْفَ التَّحْضِيضِ وَالتَّنْدِيمِ.",
     "Écris le singulier de ce nom.": "اُكْتُبْ مُفْرَدَ هٰذَا الِاسْمِ.",
+    # ---- tome 4, chapitre 13 (palier 7) : la précision
+    "Touche la précision.": "عَيِّنِ التَّمْيِيزَ.",
+    "Touche les deux précisions.": "عَيِّنِ التَّمْيِيزَيْنِ.",
+    "Précision de la chose ou précision du rapport ?": "أَهٰذَا تَمْيِيزُ الذَّاتِ أَمْ تَمْيِيزُ النِّسْبَةِ؟",
+    "Un nombre, une capacité ou un poids ?": "أَعَدَدٌ أَمْ مَكِيلٌ أَمْ مَوْزُونٌ؟",
+    "Écris le nom d'action de ce verbe, sur la mesure {ar|فُعْلٌ}.": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ عَلَى وَزْنِ فُعْلٍ.",
 }
 
 # Une consigne dont le terme arabe n'est enseigné qu'à partir d'un chapitre n'est écrite qu'à partir de celui-ci.
@@ -252,6 +258,11 @@ A_PARTIR_DE = {
     "Touche le mot coordonné.": "l12",
     "Touche la particule d'exhortation ou de reproche.": "l12",
     "Écris le singulier de ce nom.": "l12",
+    "Touche la précision.": "l13",
+    "Touche les deux précisions.": "l13",
+    "Précision de la chose ou précision du rapport ?": "l13",
+    "Un nombre, une capacité ou un poids ?": "l13",
+    "Écris le nom d'action de ce verbe, sur la mesure {ar|فُعْلٌ}.": "l13",
 }
 
 # « Écris le nom d'outil de ce verbe, sur le modèle {ar|مِفْعَلَةٌ}. » : le modèle est repris tel quel.

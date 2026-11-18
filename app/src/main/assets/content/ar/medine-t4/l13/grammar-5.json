@@ -1,0 +1,122 @@
+{
+  "id": "medine-t4.l13.grammar-5",
+  "type": "grammar",
+  "title": "La précision du rapport",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l13.grammar-5#1",
+      "type": "tip",
+      "title": "Une phrase qui reste vague",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La **précision du rapport** vient après une **phrase** : elle dit en quoi cette phrase est vraie."
+        },
+        {
+          "type": "rappel",
+          "ar": "تَمْيِيزُ النِّسْبَةِ هُوَ لِبَيَانِ إِبْهَامِ جُمْلَةٍ قَبْلَهُ.",
+          "fr": "La précision du rapport sert à expliquer le flou d'une phrase qui est avant elle."
+        },
+        {
+          "type": "example",
+          "ar": "حَسُنَ مُحَمَّدٌ خُلُقًا.",
+          "fr": "Muḥammad est bon de caractère (son caractère est beau)."
+        },
+        {
+          "type": "paragraph",
+          "text": "« Muḥammad est bon » reste vague : bon de visage ? de voix ? de caractère ? Le professeur dit que le rapport entre « bon » et « Muḥammad » peut avoir beaucoup de sens :"
+        },
+        {
+          "type": "resume",
+          "ar": "فَجَاءَ التَّمْيِيزُ لِإِزَالَةِ هٰذَا الْإِبْهَامِ.",
+          "fr": "Alors la précision est venue pour enlever ce flou."
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "Ce qui reste vague", "La précision"],
+          "rows": [
+            ["{ar|حَسُنَ مُحَمَّدٌ خُلُقًا.}", "bon en quoi ?", "{ar|خُلُقًا} (le caractère)"],
+            ["{ar|غَرَسْتُ الْأَرْضَ شَجَرًا.}", "j'ai planté la terre de quoi ?", "{ar|شَجَرًا} (des arbres)"],
+            ["{ar|الْكِتَابُ أَرْخَصُ سِعْرًا.}", "moins cher en quoi ?", "{ar|سِعْرًا} (le prix)"],
+            ["{ar|زَيْدٌ أَكْثَرُ مِنْ عَمْرٍو عِلْمًا.}", "plus que ʿAmr en quoi ?", "{ar|عِلْمًا} (la science)"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Ici, la précision ne suit ni un nombre ni une mesure : elle suit une **phrase complète** (« Muḥammad est bon », « le livre est moins cher »). Traductions : « J'ai planté la terre d'arbres » (j'ai planté des arbres dans la terre) ; « Le livre est moins cher (en prix) » ; « Zayd a plus de science que ʿAmr »."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l13.grammar-5#2",
+      "type": "spot",
+      "instruction": "Touche la précision.",
+      "instructionAr": "عَيِّنِ التَّمْيِيزَ.",
+      "words": ["حَسُنَ", "مُحَمَّدٌ", "خُلُقًا."],
+      "answers": [2],
+      "fr": "Muḥammad est bon de caractère.",
+      "explain": "{ar|حَسُنَ مُحَمَّدٌ} est une phrase complète mais vague ; {ar|خُلُقًا} dit en quoi il est bon : c'est la précision du rapport."
+    },
+    {
+      "id": "medine-t4.l13.grammar-5#3",
+      "type": "question",
+      "prompt": { "fr": "Qu'est-ce qui reste vague dans {ar|حَسُنَ مُحَمَّدٌ} ?" },
+      "choices": [ { "fr": "En quoi Muḥammad est bon" }, { "fr": "Qui est Muḥammad" }, { "fr": "Quand il est bon" } ],
+      "answer": 0,
+      "explain": "On dit que Muḥammad est bon, sans dire en quoi : la précision {ar|خُلُقًا} répond à cette question."
+    },
+    {
+      "id": "medine-t4.l13.grammar-5#4",
+      "type": "fill_gap",
+      "sentence": "زَيْدٌ أَكْثَرُ مِنْ عَمْرٍو {0}.",
+      "fr": "Zayd a plus de science que ʿAmr.",
+      "gaps": [ { "answers": ["عِلْمًا"] } ],
+      "options": ["عِلْمًا", "كِتَابًا", "قَلَمًا"],
+      "explain": "Le français dit « de science » : la précision est {ar|عِلْمًا}. {ar|كِتَابًا} et {ar|قَلَمًا} diraient « plus de livres », « plus de stylos »."
+    },
+    {
+      "id": "medine-t4.l13.grammar-5#5",
+      "type": "sort",
+      "categories": [ { "ar": "تَمْيِيزُ الذَّاتِ" }, { "ar": "تَمْيِيزُ النِّسْبَةِ" } ],
+      "cards": [
+        { "ar": "فَدَّانًا أَرْضًا", "category": 0 },
+        { "ar": "أَرْخَصُ سِعْرًا", "category": 1 },
+        { "ar": "صَاعًا تَمْرًا", "category": 0 },
+        { "ar": "أَكْثَرُ عِلْمًا", "category": 1 },
+        { "ar": "ثَلَاثِينَ طَالِبًا", "category": 0 },
+        { "ar": "حَسُنَ خُلُقًا", "category": 1 }
+      ],
+      "instruction": "Précision de la chose ou précision du rapport ?",
+      "instructionAr": "أَهٰذَا تَمْيِيزُ الذَّاتِ أَمْ تَمْيِيزُ النِّسْبَةِ؟",
+      "explain": "Après un nombre ou une mesure ({ar|فَدَّانًا}, {ar|صَاعًا}, {ar|ثَلَاثِينَ}), c'est la précision de la chose. Après une phrase qui dit une qualité ou une comparaison ({ar|أَرْخَصُ}, {ar|أَكْثَرُ}, {ar|حَسُنَ}), c'est la précision du rapport."
+    },
+    {
+      "id": "medine-t4.l13.grammar-5#6",
+      "type": "true_false",
+      "statement": {
+        "ar": "تَمْيِيزُ النِّسْبَةِ يَأْتِي بَعْدَ جُمْلَةٍ.",
+        "fr": "La précision du rapport vient après une phrase."
+      },
+      "answer": true,
+      "explain": "C'est sa définition : elle explique le flou d'une phrase qui est avant elle."
+    },
+    {
+      "id": "medine-t4.l13.grammar-5#7",
+      "type": "order",
+      "fr": "Muḥammad est bon de caractère.",
+      "answers": [["حَسُنَ", "مُحَمَّدٌ", "خُلُقًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le sujet, puis la précision {ar|خُلُقًا}, à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l13.grammar-5#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd a plus de science que ʿAmr.",
+      "answers": ["زَيْدٌ أَكْثَرُ مِنْ عَمْرٍو عِلْمًا.", "زَيْدٌ أَكْثَرُ عِلْمًا مِنْ عَمْرٍو."],
+      "explain": "Le professeur écrit {ar|زَيْدٌ أَكْثَرُ مِنْ عَمْرٍو عِلْمًا} ; on peut aussi mettre la précision juste après {ar|أَكْثَرُ}."
+    }
+  ]
+}

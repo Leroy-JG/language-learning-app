@@ -1,0 +1,158 @@
+{
+  "id": "medine-t4.l13.grammar-1",
+  "type": "grammar",
+  "title": "La précision : la définition",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l13.grammar-1#1",
+      "type": "tip",
+      "title": "Un nom qui lève le flou",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dis seulement « j'ai vendu vingt » : vingt quoi ? On ne sait pas. Il faut un nom qui **précise**. C'est le rôle de la **précision** ({ar|التَّمْيِيزُ}), que tu connais déjà après les nombres et après {ar|كَمْ}. Ce chapitre l'étudie à fond."
+        },
+        { "type": "example", "ar": "بِعْتُ عِشْرِينَ كِتَابًا.", "fr": "J'ai vendu vingt livres." },
+        { "type": "paragraph", "text": "Voici sa définition, selon le professeur :" },
+        {
+          "type": "resume",
+          "ar": "هُوَ الِاسْمُ الْمَنْصُوبُ النَّكِرَةُ الْمُتَضَمِّنُ مَعْنَى مِنْ لِبَيَانِ مَا قَبْلَهُ مِنْ إِبْهَامٍ.",
+          "fr": "C'est le nom à l'accusatif, indéfini, qui contient le sens de « de » pour expliquer le flou de ce qui est avant lui."
+        },
+        {
+          "type": "table",
+          "header": ["Mot", "Sens"],
+          "rows": [
+            ["{ar|الْمُتَضَمِّنُ}", "qui contient en lui (le sens de…)"],
+            ["{ar|لِبَيَانِ}", "pour expliquer"],
+            ["{ar|إِبْهَامٌ}", "un flou, ce qui est vague"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "La précision contient le sens de {ar|مِنْ} (« de ») : on la comprend comme si {ar|مِنْ} était caché devant elle. Le professeur le montre avec deux phrases :"
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "Sa forme développée"],
+          "rows": [
+            ["{ar|عِنْدِي مِتْرٌ حَرِيرًا.}", "{ar|عِنْدِي مِتْرٌ مِنْ حَرِيرٍ.} : j'ai un mètre de soie"],
+            [
+              "{ar|حَسُنَ حَامِدٌ خُلُقًا.}",
+              "{ar|حَسُنَ حَامِدٌ مِنْ جِهَةِ خُلُقِهِ.} : Ḥāmid est bon du côté de son caractère"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|جِهَةٌ} veut dire « un côté » ; {ar|مِنْ جِهَةِ} : « du côté de, quant à »."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l13.grammar-1#2",
+      "type": "spot",
+      "instruction": "Touche la précision.",
+      "instructionAr": "عَيِّنِ التَّمْيِيزَ.",
+      "words": ["بِعْتُ", "عِشْرِينَ", "كِتَابًا."],
+      "answers": [2],
+      "fr": "J'ai vendu vingt livres.",
+      "explain": "{ar|كِتَابًا} dit de quoi il s'agit : vingt quoi ? des livres. C'est la précision."
+    },
+    {
+      "id": "medine-t4.l13.grammar-1#3",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|عِنْدِي مِتْرٌ حَرِيرًا}, où le professeur sous-entend-il {ar|مِنْ} ?" },
+      "choices": [
+        { "fr": "Entre {ar|مِتْرٌ} et {ar|حَرِيرًا}" },
+        { "fr": "Entre {ar|عِنْدِي} et {ar|مِتْرٌ}" },
+        { "fr": "Après {ar|حَرِيرًا}" }
+      ],
+      "answer": 0,
+      "explain": "Le mètre est une mesure vague ; {ar|مِنْ} est sous-entendu entre la mesure et la précision : {ar|مِتْرٌ مِنْ حَرِيرٍ}."
+    },
+    {
+      "id": "medine-t4.l13.grammar-1#4",
+      "type": "tip",
+      "title": "Deux sortes de précision",
+      "blocks": [
+        { "type": "paragraph", "text": "Le professeur distingue **deux sortes** de précision :" },
+        {
+          "type": "resume",
+          "ar": "تَمْيِيزُ النِّسْبَةِ هُوَ لِبَيَانِ إِبْهَامِ جُمْلَةٍ قَبْلَهُ.",
+          "fr": "La précision du rapport sert à expliquer le flou d'une phrase qui est avant elle."
+        },
+        {
+          "type": "resume",
+          "ar": "تَمْيِيزُ الذَّاتِ هُوَ لِبَيَانِ اسْمٍ مَجْهُولِ الْحَقِيقَةِ قَبْلَهُ.",
+          "fr": "La précision de la chose sert à expliquer un nom dont la nature reste inconnue, avant elle."
+        },
+        {
+          "type": "table",
+          "header": ["Exemple", "Ce qui est vague", "Sorte"],
+          "rows": [
+            ["{ar|بِعْتُ عِشْرِينَ كِتَابًا.}", "un nom : « vingt », mais vingt quoi ?", "la précision de la chose"],
+            [
+              "{ar|حَسُنَ مُحَمَّدٌ خُلُقًا.}",
+              "une phrase : « Muḥammad est bon », mais en quoi ?",
+              "la précision du rapport"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|مَجْهُولٌ} veut dire « inconnu » et {ar|الْحَقِيقَةُ} « la nature réelle » : la chose est un nom dont on ne sait pas encore ce qu'il désigne."
+        }
+      ]
+    },
+    { "id": "medine-t4.l13.grammar-1#5", "type": "present", "item": "w:tamyiz-dhat" },
+    { "id": "medine-t4.l13.grammar-1#6", "type": "present", "item": "w:tamyiz-nisba" },
+    {
+      "id": "medine-t4.l13.grammar-1#7",
+      "type": "sort",
+      "categories": [ { "ar": "تَمْيِيزُ الذَّاتِ" }, { "ar": "تَمْيِيزُ النِّسْبَةِ" } ],
+      "cards": [
+        { "ar": "عِشْرِينَ كِتَابًا", "category": 0 },
+        { "ar": "حَسُنَ مُحَمَّدٌ خُلُقًا", "category": 1 },
+        { "ar": "مِتْرٌ حَرِيرًا", "category": 0 },
+        { "ar": "الْكِتَابُ أَرْخَصُ سِعْرًا", "category": 1 },
+        { "ar": "صَاعٌ تَمْرًا", "category": 0 },
+        { "ar": "أَكْبَرُ مِنْكَ سِنًّا", "category": 1 }
+      ],
+      "instruction": "Précision de la chose ou précision du rapport ?",
+      "instructionAr": "أَهٰذَا تَمْيِيزُ الذَّاتِ أَمْ تَمْيِيزُ النِّسْبَةِ؟",
+      "explain": "La précision de la chose suit un nombre ou une mesure ({ar|عِشْرِينَ}, {ar|مِتْرٌ}, {ar|صَاعٌ}). La précision du rapport suit une phrase qui dit une qualité ou une comparaison."
+    },
+    {
+      "id": "medine-t4.l13.grammar-1#8",
+      "type": "true_false",
+      "statement": { "ar": "التَّمْيِيزُ اسْمٌ مَعْرِفَةٌ.", "fr": "La précision est un nom défini." },
+      "answer": false,
+      "explain": "Faux : la précision est un nom indéfini ({ar|نَكِرَةٌ}), comme dans {ar|عِشْرِينَ كِتَابًا}."
+    },
+    {
+      "id": "medine-t4.l13.grammar-1#9",
+      "type": "order",
+      "fr": "J'ai vendu vingt livres.",
+      "answers": [["بِعْتُ", "عِشْرِينَ", "كِتَابًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le nombre, puis la précision {ar|كِتَابًا}, indéfinie et à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l13.grammar-1#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai un mètre de soie.",
+      "answers": [
+        "عِنْدِي مِتْرٌ حَرِيرًا.",
+        "عِنْدِي مِتْرٌ مِنْ حَرِيرٍ.",
+        "لِي مِتْرٌ حَرِيرًا.",
+        "لِي مِتْرٌ مِنْ حَرِيرٍ."
+      ],
+      "explain": "{ar|عِنْدِي مِتْرٌ حَرِيرًا} : la précision {ar|حَرِيرًا} à l'accusatif. Avec {ar|مِنْ} (« de »), c'est {ar|مِنْ حَرِيرٍ}, au génitif : le professeur donne les deux."
+    }
+  ]
+}

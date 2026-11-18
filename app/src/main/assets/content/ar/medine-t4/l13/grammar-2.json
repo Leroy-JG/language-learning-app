@@ -1,0 +1,119 @@
+{
+  "id": "medine-t4.l13.grammar-2",
+  "type": "grammar",
+  "title": "La précision de la chose : les mesures",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l13.grammar-2#1",
+      "type": "tip",
+      "title": "Après quoi vient-elle ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La précision de la chose vient après un **nom de mesure**. Le professeur dit :"
+        },
+        {
+          "type": "resume",
+          "ar": "هُوَ الْوَاقِعُ بَعْدَ الْمَقَادِيرِ.",
+          "fr": "C'est celui qui se place après les mesures."
+        },
+        { "type": "paragraph", "text": "Il range les mesures en **quatre sortes**. Pour chacune, un exemple :" },
+        {
+          "type": "table",
+          "header": ["La sorte de mesure", "Exemple du professeur", "Ce qu'on dit"],
+          "rows": [
+            ["{ar|الْعَدَدُ} (le nombre)", "{ar|بِعْتُ عِشْرِينَ كِتَابًا.}", "combien d'objets"],
+            ["{ar|الْمِسَاحَاتُ} (les surfaces)", "{ar|بِعْتُ فَدَّانًا أَرْضًا.}", "combien de terrain"],
+            [
+              "{ar|الْمَكِيلَاتُ} (les capacités)",
+              "{ar|زَكَاةُ الْفِطْرِ صَاعٌ تَمْرًا.}",
+              "combien, par la capacité"
+            ],
+            ["{ar|الْمَوْزُونَاتُ} (les poids)", "{ar|بِعْتُ مَنَوَيْنِ عَسَلًا.}", "combien, par le poids"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans la note du livre, le professeur appelle aussi les surfaces {ar|الْمَمْسُوحَاتُ} (de {ar|مَسَحَ} : mesurer une surface) ; sur sa diapositive, c'est {ar|الْمِسَاحَاتُ}. {ar|عَسَلٌ} : du miel ; {ar|سَمْنٌ} : du beurre clarifié ; {ar|زَكَاةُ الْفِطْرِ} : l'aumône de la fin du jeûne."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le nombre est lui aussi une mesure : au verset 12:4, Yūsuf dit à son père {ar|يَا أَبَتِ إِنِّي رَأَيْتُ أَحَدَ عَشَرَ كَوْكَبًا} (« ô mon père, j'ai vu onze astres »). Et {ar|كَمْ كِتَابًا قَرَأْتَ؟} est la même précision après un nombre."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l13.grammar-2#2",
+      "type": "sort",
+      "categories": [ { "fr": "Un nombre" }, { "fr": "Une capacité" }, { "fr": "Un poids" } ],
+      "cards": [
+        { "ar": "عِشْرِينَ كِتَابًا", "category": 0 },
+        { "ar": "صَاعًا تَمْرًا", "category": 1 },
+        { "ar": "رِطْلًا سُكَّرًا", "category": 2 },
+        { "ar": "أَحَدَ عَشَرَ كَوْكَبًا", "category": 0 },
+        { "ar": "لِتْرَيْنِ مَاءً", "category": 1 },
+        { "ar": "كِيلُوغِرَامًا سُكَّرًا", "category": 2 }
+      ],
+      "instruction": "Un nombre, une capacité ou un poids ?",
+      "instructionAr": "أَعَدَدٌ أَمْ مَكِيلٌ أَمْ مَوْزُونٌ؟",
+      "explain": "Un nombre ({ar|عِشْرِينَ}, {ar|أَحَدَ عَشَرَ}), une capacité (le ṣāʿ, le litre) ou un poids (le riṭl, le kilo) : chaque fois, la précision dit de quoi il s'agit."
+    },
+    {
+      "id": "medine-t4.l13.grammar-2#3",
+      "type": "spot",
+      "instruction": "Touche la précision.",
+      "instructionAr": "عَيِّنِ التَّمْيِيزَ.",
+      "words": ["اِشْتَرَيْتُ", "لِتْرَيْنِ", "لَبَنًا."],
+      "answers": [2],
+      "fr": "J'ai acheté deux litres de lait.",
+      "explain": "{ar|لِتْرَيْنِ} est la mesure ; {ar|لَبَنًا} dit de quoi il s'agit : c'est la précision de la chose."
+    },
+    {
+      "id": "medine-t4.l13.grammar-2#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|بِعْتُ فَدَّانًا أَرْضًا}, quelle sorte de mesure est {ar|فَدَّانًا} ?" },
+      "choices": [ { "fr": "Une surface" }, { "fr": "Un poids" }, { "fr": "Une capacité" } ],
+      "answer": 0,
+      "explain": "Le feddan est une unité de surface : il dit « combien de terrain »."
+    },
+    {
+      "id": "medine-t4.l13.grammar-2#5",
+      "type": "fill_gap",
+      "sentence": "بِعْتُ {0} أَرْضًا.",
+      "fr": "J'ai vendu un feddan de terre.",
+      "gaps": [ { "answers": ["فَدَّانًا"] } ],
+      "options": ["فَدَّانًا", "رِطْلًا", "صَاعًا"],
+      "explain": "Une terre se mesure en surface : {ar|فَدَّانًا}. Un riṭl pèse et un ṣāʿ mesure une capacité."
+    },
+    {
+      "id": "medine-t4.l13.grammar-2#6",
+      "type": "true_false",
+      "statement": { "ar": "الْعَدَدُ مِنَ الْمَقَادِيرِ.", "fr": "Le nombre fait partie des mesures (pour le professeur)." },
+      "answer": true,
+      "explain": "Oui : le professeur range le nombre parmi les quatre sortes de mesures, avec les surfaces, les capacités et les poids."
+    },
+    {
+      "id": "medine-t4.l13.grammar-2#7",
+      "type": "order",
+      "fr": "J'ai acheté un riṭl de beurre clarifié.",
+      "answers": [["اِشْتَرَيْتُ", "رِطْلًا", "سَمْنًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe, la mesure {ar|رِطْلًا}, puis la précision {ar|سَمْنًا} (le beurre clarifié) : de quoi il s'agit."
+    },
+    {
+      "id": "medine-t4.l13.grammar-2#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai acheté deux litres d'eau.",
+      "answers": [
+        "اِشْتَرَيْتُ لِتْرَيْنِ مَاءً.",
+        "اِشْتَرَيْتُ لِتْرَيْنِ مِنَ الْمَاءِ.",
+        "اِشْتَرَيْتُ لِتْرَيْنِ مِنْ مَاءٍ.",
+        "اِشْتَرَيْتُ لِتْرَيْ مَاءٍ."
+      ],
+      "explain": "La mesure {ar|لِتْرَيْنِ} (duel, accusatif) puis la précision {ar|مَاءً}. Les trois autres façons (avec {ar|مِنْ}, ou en annexion) sont étudiées juste après."
+    }
+  ]
+}

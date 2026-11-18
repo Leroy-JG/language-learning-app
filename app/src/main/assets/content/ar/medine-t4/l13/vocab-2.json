@@ -1,0 +1,81 @@
+{
+  "id": "medine-t4.l13.vocab-2",
+  "type": "vocabulary",
+  "title": "Les unités de mesure",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l13.vocab-2#1",
+      "type": "tip",
+      "title": "Les unités du professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour ses exemples, le professeur emploie des unités de mesure. Certaines sont d'anciennes mesures, que l'on trouve dans les textes de l'islam ; d'autres sont d'un usage courant."
+        },
+        {
+          "type": "table",
+          "header": ["Unité", "Ce qu'elle mesure"],
+          "rows": [
+            ["{ar|صَاعٌ}", "une capacité (une ancienne mesure)"],
+            ["{ar|لِتْرٌ}", "une capacité"],
+            ["{ar|رِطْلٌ}", "un poids (une ancienne mesure)"],
+            ["{ar|شِبْرٌ}", "une longueur, par exemple de terrain"],
+            ["{ar|فَدَّانٌ}", "une surface"],
+            ["{ar|مِتْرٌ}", "une longueur (tu le connais, tome 2)"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur emploie aussi {ar|مَنًا} (au duel accusatif : {ar|مَنَوَيْنِ}) : une ancienne mesure de poids. Il n'a pas de carte ici."
+        }
+      ]
+    },
+    { "id": "medine-t4.l13.vocab-2#2", "type": "present", "item": "w:saa-mesure" },
+    { "id": "medine-t4.l13.vocab-2#3", "type": "present", "item": "w:tamr" },
+    {
+      "id": "medine-t4.l13.vocab-2#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:saa-mesure",
+      "distractors": ["w:kitab", "w:qalam"]
+    },
+    { "id": "medine-t4.l13.vocab-2#5", "type": "present", "item": "w:ritl" },
+    { "id": "medine-t4.l13.vocab-2#6", "type": "present", "item": "w:shibr" },
+    {
+      "id": "medine-t4.l13.vocab-2#7",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:shibr",
+      "distractors": ["w:ritl", "w:tamr"]
+    },
+    { "id": "medine-t4.l13.vocab-2#8", "type": "present", "item": "w:faddan" },
+    { "id": "medine-t4.l13.vocab-2#9", "type": "present", "item": "w:litr" },
+    {
+      "id": "medine-t4.l13.vocab-2#10",
+      "type": "sort",
+      "categories": [ { "fr": "Une capacité" }, { "fr": "Un poids" }, { "fr": "Une longueur ou une surface" } ],
+      "cards": [
+        { "item": "w:saa-mesure", "category": 0 },
+        { "item": "w:litr", "category": 0 },
+        { "item": "w:ritl", "category": 1 },
+        { "item": "w:shibr", "category": 2 },
+        { "item": "w:faddan", "category": 2 },
+        { "item": "w:mitr", "category": 2 }
+      ],
+      "instruction": "Une capacité, un poids, ou une longueur ou surface ?",
+      "explain": "Le ṣāʿ et le litre mesurent une capacité ; le riṭl, un poids ; l'empan et le mètre, une longueur ; le feddan, une surface."
+    },
+    {
+      "id": "medine-t4.l13.vocab-2#11",
+      "type": "fill_gap",
+      "sentence": "اِشْتَرَيْتُ {0} مِنَ اللَّبَنِ.",
+      "fr": "J'ai acheté deux litres de lait.",
+      "gaps": [ { "answers": ["لِتْرَيْنِ"] } ],
+      "options": ["لِتْرَيْنِ", "شِبْرَيْنِ", "فَدَّانَيْنِ"],
+      "explain": "Le lait se mesure en litres : {ar|لِتْرَيْنِ} (le duel à l'accusatif). Un empan est une longueur, un feddan une surface."
+    },
+    { "id": "medine-t4.l13.vocab-2#12", "type": "typing", "ask": "fr", "item": "w:shibr" }
+  ]
+}

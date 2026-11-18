@@ -1,0 +1,157 @@
+{
+  "id": "medine-t4.l13.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "screens": [
+    {
+      "id": "medine-t4.l13.quiz#1",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:makil",
+      "distractors": ["w:kitab", "w:qalam"]
+    },
+    {
+      "id": "medine-t4.l13.quiz#2",
+      "type": "spot",
+      "instruction": "Touche la précision.",
+      "instructionAr": "عَيِّنِ التَّمْيِيزَ.",
+      "words": ["أَعْطَيْتُهُ", "صَاعًا", "تَمْرًا."],
+      "answers": [2],
+      "fr": "Je lui ai donné un ṣāʿ de dattes.",
+      "explain": "{ar|صَاعًا} est la mesure (une capacité) ; {ar|تَمْرًا} dit de quoi il s'agit : c'est la précision de la chose."
+    },
+    {
+      "id": "medine-t4.l13.quiz#3",
+      "type": "question",
+      "prompt": { "ar": "مَا نَوْعُ التَّمْيِيزِ فِي: حَسُنَ مُحَمَّدٌ خُلُقًا؟" },
+      "choices": [ { "ar": "تَمْيِيزُ الذَّاتِ" }, { "ar": "تَمْيِيزُ النِّسْبَةِ" }, { "ar": "مَفْعُولٌ بِهِ" } ],
+      "answer": 1,
+      "hint": "Quelle sorte de précision y a-t-il dans : {ar|حَسُنَ مُحَمَّدٌ خُلُقًا} ?",
+      "explain": "C'est la précision du rapport : elle suit une phrase qui dit une qualité ou une comparaison."
+    },
+    {
+      "id": "medine-t4.l13.quiz#4",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:miqdar", "w:misaha", "w:hajm", "w:bahja"]
+    },
+    {
+      "id": "medine-t4.l13.quiz#5",
+      "type": "true_false",
+      "statement": { "ar": "تَمْيِيزُ النِّسْبَةِ مَجْرُورٌ.", "fr": "La précision du rapport est au génitif." },
+      "answer": false,
+      "explain": "Faux : d'après le professeur, la précision du rapport est à l'accusatif et on ne peut pas la mettre au génitif."
+    },
+    {
+      "id": "medine-t4.l13.quiz#6",
+      "type": "sort",
+      "categories": [ { "ar": "تَمْيِيزُ الذَّاتِ" }, { "ar": "تَمْيِيزُ النِّسْبَةِ" } ],
+      "cards": [
+        { "ar": "ثَلَاثِينَ طَالِبًا", "category": 0 },
+        { "ar": "أَكْثَرُ مِنْهُ عِلْمًا", "category": 1 },
+        { "ar": "لِتْرًا مَاءً", "category": 0 },
+        { "ar": "أَجْمَلُنَا صَوْتًا", "category": 1 },
+        { "ar": "كِيلُوغِرَامًا سُكَّرًا", "category": 0 },
+        { "ar": "أَرْخَصُ سِعْرًا", "category": 1 }
+      ],
+      "instruction": "Précision de la chose ou précision du rapport ?",
+      "instructionAr": "أَهٰذَا تَمْيِيزُ الذَّاتِ أَمْ تَمْيِيزُ النِّسْبَةِ؟",
+      "explain": "Après un nombre ou une mesure ({ar|ثَلَاثِينَ}, {ar|لِتْرًا}, {ar|كِيلُوغِرَامًا}), c'est la précision de la chose. Après une comparaison ({ar|أَكْثَرُ}, {ar|أَجْمَلُنَا}, {ar|أَرْخَصُ}), c'est la précision du rapport."
+    },
+    {
+      "id": "medine-t4.l13.quiz#7",
+      "type": "fill_gap",
+      "sentence": "غَرَسْتُ الْأَرْضَ {0}.",
+      "fr": "J'ai planté des arbres dans la terre.",
+      "gaps": [ { "answers": ["شَجَرًا"] } ],
+      "options": ["شَجَرًا", "مَاءً", "رِطْلًا"],
+      "explain": "On plante des arbres : {ar|شَجَرًا}. La phrase est vague (« j'ai planté la terre »), la précision dit de quoi."
+    },
+    {
+      "id": "medine-t4.l13.quiz#8",
+      "type": "question",
+      "prompt": { "ar": "مَا ضِدُّ بَهْجَةٍ؟" },
+      "choices": [ { "ar": "حُزْنٌ" }, { "ar": "كَلْبٌ" }, { "ar": "مِتْرٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le contraire de {ar|بَهْجَةٌ} ?",
+      "explain": "Le professeur donne {ar|حُزْنٌ} (« la tristesse ») comme contraire de {ar|بَهْجَةٌ} (« la joie »)."
+    },
+    {
+      "id": "medine-t4.l13.quiz#9",
+      "type": "order",
+      "fr": "Muḥammad est bon de caractère.",
+      "answers": [["حَسُنَ", "مُحَمَّدٌ", "خُلُقًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le sujet, puis la précision du rapport {ar|خُلُقًا}, à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l13.quiz#10",
+      "type": "question",
+      "prompt": { "fr": "Que devient {ar|رِطْلٌ} dans l'annexion {ar|رِطْلُ سُكَّرٍ} ?" },
+      "choices": [ { "fr": "Il perd son tanwin" }, { "fr": "Il prend une fatha" }, { "fr": "Il devient défini" } ],
+      "answer": 0,
+      "explain": "Le premier terme d'une annexion n'a pas de tanwin : {ar|رِطْلُ سُكَّرٍ}."
+    },
+    {
+      "id": "medine-t4.l13.quiz#11",
+      "type": "spot",
+      "instruction": "Touche la précision.",
+      "instructionAr": "عَيِّنِ التَّمْيِيزَ.",
+      "words": ["بِعْتُ", "فَدَّانًا", "أَرْضًا."],
+      "answers": [2],
+      "fr": "J'ai vendu un feddan de terre.",
+      "explain": "{ar|فَدَّانًا} est la mesure (une surface) ; {ar|أَرْضًا} dit de quoi il s'agit : c'est la précision de la chose."
+    },
+    {
+      "id": "medine-t4.l13.quiz#12",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:mayyaza",
+      "distractors": ["w:gharasa", "w:ishtara"]
+    },
+    {
+      "id": "medine-t4.l13.quiz#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai vendu un feddan de terre.",
+      "answers": [
+        "بِعْتُ فَدَّانًا أَرْضًا.",
+        "بِعْتُ فَدَّانًا مِنَ الْأَرْضِ.",
+        "بِعْتُ فَدَّانًا مِنْ أَرْضٍ.",
+        "بِعْتُ فَدَّانَ أَرْضٍ."
+      ],
+      "explain": "La mesure {ar|فَدَّانًا} puis la précision {ar|أَرْضًا} ; avec {ar|مِنْ} ou en annexion, la précision est au génitif."
+    },
+    {
+      "id": "medine-t4.l13.quiz#14",
+      "type": "question",
+      "prompt": { "ar": "مَا التَّمْيِيزُ فِي: عِنْدِي جَرَّةٌ مَاءً؟" },
+      "choices": [ { "ar": "مَاءً" }, { "ar": "جَرَّةٌ" }, { "ar": "عِنْدِي" } ],
+      "answer": 0,
+      "hint": "Quelle est la précision dans : {ar|عِنْدِي جَرَّةٌ مَاءً} ?",
+      "explain": "{ar|جَرَّةٌ} dit « combien » ; {ar|مَاءً} dit de quoi il s'agit : c'est la précision."
+    },
+    {
+      "id": "medine-t4.l13.quiz#15",
+      "type": "question",
+      "prompt": {
+        "fr": "Dans {ar|وَفَجَّرْنَا الْأَرْضَ عُيُونًا}, que {ar|عُيُونًا} était-il avant de devenir la précision ?"
+      },
+      "choices": [
+        { "fr": "Le complément d'objet : {ar|فَجَّرْنَا عُيُونَ الْأَرْضِ}" },
+        { "fr": "Le sujet" },
+        { "fr": "Un verbe" }
+      ],
+      "answer": 0,
+      "explain": "La phrase de départ est {ar|فَجَّرْنَا عُيُونَ الْأَرْضِ} : {ar|عُيُونَ} était le complément d'objet."
+    },
+    {
+      "id": "medine-t4.l13.quiz#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le livre est moins cher (en prix).",
+      "answers": ["الْكِتَابُ أَرْخَصُ سِعْرًا."],
+      "explain": "{ar|الْكِتَابُ أَرْخَصُ} + la précision du rapport {ar|سِعْرًا}."
+    }
+  ]
+}

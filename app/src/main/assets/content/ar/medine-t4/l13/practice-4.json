@@ -1,0 +1,117 @@
+{
+  "id": "medine-t4.l13.practice-4",
+  "type": "grammar",
+  "title": "Exercice 4 : relever la précision (5 à 8)",
+  "icon": "pen",
+  "screens": [
+    {
+      "id": "medine-t4.l13.practice-4#1",
+      "type": "tip",
+      "title": "Exercice 4 du livre, phrases 5 à 8",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Les quatre dernières phrases : une phrase de la vie courante et trois versets. Les mots à connaître :"
+        },
+        {
+          "type": "table",
+          "header": ["Mot", "Sens"],
+          "rows": [
+            ["{ar|الْبَلَدِيَّةُ}", "la municipalité"],
+            ["{ar|الشَّوَارِعُ}", "les rues (pluriel de {ar|شَارِعٌ})"],
+            ["{ar|حُكْمٌ}", "un jugement"],
+            ["{ar|أَشَدُّ}", "plus fort (tu le connais)"],
+            ["{ar|رَفِيقٌ}", "un compagnon"]
+          ]
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "Traduction"],
+          "rows": [
+            ["{ar|غَرَسَتِ الْبَلَدِيَّةُ الشَّوَارِعَ شَجَرًا.}", "La municipalité a planté les rues d'arbres."],
+            ["{ar|وَمَنْ أَحْسَنُ مِنَ اللَّهِ حُكْمًا} (Coran 5:50)", "Et qui est meilleur qu'Allah en jugement ?"],
+            [
+              "{ar|كَالَّذِينَ مِنْ قَبْلِكُمْ كَانُوا أَشَدَّ مِنْكُمْ قُوَّةً وَأَكْثَرَ أَمْوَالًا وَأَوْلَادًا} (Coran 9:69)",
+              "Comme ceux d'avant vous : ils étaient plus forts que vous en puissance et plus riches en biens et en enfants."
+            ],
+            ["{ar|وَحَسُنَ أُولٰئِكَ رَفِيقًا} (Coran 4:69)", "Et quels bons compagnons que ceux-là !"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l13.practice-4#2",
+      "type": "spot",
+      "instruction": "Touche la précision.",
+      "instructionAr": "عَيِّنِ التَّمْيِيزَ.",
+      "words": ["غَرَسَتِ", "الْبَلَدِيَّةُ", "الشَّوَارِعَ", "شَجَرًا."],
+      "answers": [3],
+      "fr": "La municipalité a planté les rues d'arbres.",
+      "explain": "{ar|شَجَرًا} dit de quoi les rues ont été plantées : c'est la précision du rapport."
+    },
+    {
+      "id": "medine-t4.l13.practice-4#3",
+      "type": "true_false",
+      "statement": { "ar": "حُكْمًا تَمْيِيزُ النِّسْبَةِ.", "fr": "{ar|حُكْمًا} est une précision du rapport." },
+      "answer": true,
+      "explain": "Oui : {ar|وَمَنْ أَحْسَنُ مِنَ اللَّهِ} est une phrase de comparaison, et {ar|حُكْمًا} dit en quoi."
+    },
+    {
+      "id": "medine-t4.l13.practice-4#4",
+      "type": "spot",
+      "instruction": "Touche la précision.",
+      "instructionAr": "عَيِّنِ التَّمْيِيزَ.",
+      "words": ["وَمَنْ", "أَحْسَنُ", "مِنَ", "اللَّهِ", "حُكْمًا"],
+      "answers": [4],
+      "fr": "Et qui est meilleur qu'Allah en jugement ?",
+      "explain": "{ar|حُكْمًا} dit en quoi personne n'est meilleur qu'Allah : en jugement. C'est la précision."
+    },
+    {
+      "id": "medine-t4.l13.practice-4#5",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|وَحَسُنَ أُولٰئِكَ رَفِيقًا} ?" },
+      "choices": [
+        { "fr": "Et quels bons compagnons que ceux-là !" },
+        { "fr": "Et ceux-là n'ont pas de compagnon" },
+        { "fr": "Et ceux-là ont un seul compagnon" }
+      ],
+      "answer": 0,
+      "explain": "{ar|حَسُنَ أُولٰئِكَ} dit que ceux-là sont bons ; {ar|رَفِيقًا} précise en quoi : comme compagnons."
+    },
+    {
+      "id": "medine-t4.l13.practice-4#6",
+      "type": "spot",
+      "instruction": "Touche les trois précisions.",
+      "words": [
+        "كَالَّذِينَ",
+        "مِنْ",
+        "قَبْلِكُمْ",
+        "كَانُوا",
+        "أَشَدَّ",
+        "مِنْكُمْ",
+        "قُوَّةً",
+        "وَأَكْثَرَ",
+        "أَمْوَالًا",
+        "وَأَوْلَادًا"
+      ],
+      "answers": [6, 8, 9],
+      "fr": "Comme ceux d'avant vous : ils étaient plus forts que vous en puissance et plus riches en biens et en enfants.",
+      "explain": "{ar|قُوَّةً} (en puissance), {ar|أَمْوَالًا} (en biens) et {ar|أَوْلَادًا} (en enfants) disent en quoi ils étaient plus forts ou plus riches. {ar|أَوْلَادًا} est coordonné à {ar|أَمْوَالًا} par {ar|وَ}."
+    },
+    {
+      "id": "medine-t4.l13.practice-4#7",
+      "type": "order",
+      "fr": "Et quels bons compagnons que ceux-là !",
+      "answers": [["وَحَسُنَ", "أُولٰئِكَ", "رَفِيقًا"]],
+      "explain": "Le verbe {ar|وَحَسُنَ}, le sujet {ar|أُولٰئِكَ}, puis la précision {ar|رَفِيقًا}."
+    },
+    {
+      "id": "medine-t4.l13.practice-4#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Et qui est meilleur qu'Allah en jugement ?",
+      "answers": ["وَمَنْ أَحْسَنُ مِنَ اللَّهِ حُكْمًا؟", "مَنْ أَحْسَنُ مِنَ اللَّهِ حُكْمًا؟"],
+      "explain": "{ar|وَمَنْ أَحْسَنُ مِنَ اللَّهِ} + la précision du rapport {ar|حُكْمًا} (Coran 5:50)."
+    }
+  ]
+}
