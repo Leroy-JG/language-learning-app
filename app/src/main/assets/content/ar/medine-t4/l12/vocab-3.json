@@ -1,0 +1,96 @@
+{
+  "id": "medine-t4.l12.vocab-3",
+  "type": "vocabulary",
+  "title": "Le second tableau du professeur",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.l12.vocab-3#1",
+      "type": "tip",
+      "title": "Le tableau du professeur (2)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le deuxième tableau est une liste de noms. Deux d'entre eux, {ar|رَغْبَةٌ} et {ar|رَهْبَةٌ}, viennent de la première activité de vocabulaire. Les autres sont nouveaux."
+        },
+        {
+          "type": "table",
+          "header": ["Le mot", "Pluriel", "Synonyme", "Sens"],
+          "rows": [
+            ["{ar|دَأْبٌ}", "—", "{ar|عَادَةٌ}", "une habitude"],
+            ["{ar|دَيْدَنٌ}", "—", "{ar|دَأْبٌ}", "une coutume, une habitude"],
+            ["{ar|قَصْدٌ}", "—", "—", "un but"],
+            ["{ar|رِئَاءٌ}", "—", "—", "l'ostentation"],
+            ["{ar|خِطْءٌ}", "—", "{ar|إِثْمٌ}", "un péché"],
+            ["{ar|رَغْبَةٌ}", "—", "{ar|إِرَادَةٌ}", "une envie (déjà vue)"],
+            ["{ar|رَهْبَةٌ}", "—", "{ar|خَوْفٌ}", "une crainte (déjà vue)"],
+            ["{ar|صَاعِقَةٌ}", "{ar|صَوَاعِقُ}", "—", "la foudre"]
+          ]
+        }
+      ]
+    },
+    { "id": "medine-t4.l12.vocab-3#2", "type": "present", "item": "w:dab" },
+    { "id": "medine-t4.l12.vocab-3#3", "type": "present", "item": "w:daydan" },
+    {
+      "id": "medine-t4.l12.vocab-3#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:dab",
+      "distractors": ["w:khawf", "w:bayt"]
+    },
+    { "id": "medine-t4.l12.vocab-3#5", "type": "present", "item": "w:qasd" },
+    { "id": "medine-t4.l12.vocab-3#6", "type": "present", "item": "w:riaa" },
+    { "id": "medine-t4.l12.vocab-3#7", "type": "present", "item": "w:khit" },
+    {
+      "id": "medine-t4.l12.vocab-3#8",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:qasd", "w:riaa", "w:khit", "w:dab"]
+    },
+    { "id": "medine-t4.l12.vocab-3#9", "type": "present", "item": "w:saiqa" },
+    {
+      "id": "medine-t4.l12.vocab-3#10",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ دَأْبٍ؟" },
+      "choices": [ { "ar": "عَادَةٌ" }, { "ar": "خَوْفٌ" }, { "ar": "بَابٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le synonyme de {ar|دَأْبٌ} ?",
+      "explain": "Le professeur note {ar|عَادَةٌ} (« une habitude ») comme synonyme de {ar|دَأْبٌ}. Pour {ar|دَيْدَنٌ}, il note {ar|دَأْبٌ}."
+    },
+    {
+      "id": "medine-t4.l12.vocab-3#11",
+      "type": "fill_gap",
+      "sentence": "الْقِرَاءَةُ {0}.",
+      "fr": "La lecture est sa coutume.",
+      "gaps": [ { "answers": ["دَيْدَنُهُ"] } ],
+      "options": ["دَيْدَنُهُ", "قَصْدُهُ", "خَوْفُهُ"],
+      "explain": "{ar|دَيْدَنُهُ} (« sa coutume ») complète la phrase. {ar|قَصْدُهُ} serait « son but », {ar|خَوْفُهُ} « sa peur »."
+    },
+    {
+      "id": "medine-t4.l12.vocab-3#12",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ خِطْءٍ؟" },
+      "choices": [ { "ar": "إِثْمٌ" }, { "ar": "حُبٌّ" }, { "ar": "بَابٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le synonyme de {ar|خِطْءٌ} ?",
+      "explain": "Le professeur note {ar|إِثْمٌ} (« un péché ») comme synonyme de {ar|خِطْءٌ}."
+    },
+    {
+      "id": "medine-t4.l12.vocab-3#13",
+      "type": "question",
+      "prompt": { "ar": "مَا جَمْعُ صَاعِقَةٍ؟" },
+      "choices": [ { "ar": "صَوَاعِقُ" }, { "ar": "كُتُبٌ" }, { "ar": "بُيُوتٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le pluriel de {ar|صَاعِقَةٌ} ?",
+      "explain": "Le pluriel est {ar|صَوَاعِقُ}, sur la règle {ar|فَاعِلَةٌ} → {ar|فَوَاعِلُ}. {ar|كُتُبٌ} et {ar|بُيُوتٌ} sont les pluriels de {ar|كِتَابٌ} et {ar|بَيْتٌ}."
+    },
+    {
+      "id": "medine-t4.l12.vocab-3#14",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Mon but, c'est le bien.",
+      "answers": ["قَصْدِي الْخَيْرُ."],
+      "explain": "{ar|قَصْدِي} (« mon but ») + {ar|الْخَيْرُ} (« le bien »), au nominatif : une phrase nominale."
+    }
+  ]
+}

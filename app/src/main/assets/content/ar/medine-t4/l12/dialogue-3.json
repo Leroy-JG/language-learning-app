@@ -1,0 +1,140 @@
+{
+  "id": "medine-t4.l12.dialogue-3",
+  "type": "dialogue",
+  "title": "Le surveillant et Zuhayr",
+  "icon": "speech",
+  "screens": [
+    {
+      "id": "medine-t4.l12.dialogue-3#1",
+      "type": "dialogue",
+      "title": "Le surveillant et Zuhayr",
+      "intro": "Le surveillant entre avec Zuhayr ; tous deux saluent le professeur. Zuhayr s'est plaint d'avoir été empêché d'entrer, et le surveillant interroge le professeur.",
+      "speakers": { "R": { "name": "Le surveillant", "voice": "m2" }, "M": { "name": "Le professeur", "voice": "m1" } },
+      "lines": [
+        {
+          "speaker": "R",
+          "ar": "يَقُولُ زُهَيْرٌ: إِنَّكَ مَنَعْتَهُ مِنَ الدُّخُولِ يَا أُسْتَاذُ؟",
+          "fr": "Zuhayr dit que tu l'as empêché d'entrer, professeur ?"
+        },
+        {
+          "speaker": "M",
+          "ar": "إِنَّمَا مَنَعْتُهُ تَأْدِيبًا، فَقَدْ أَصْبَحَ التَّأَخُّرُ دَأْبَهُ وَدَيْدَنَهُ.",
+          "fr": "Je ne l'ai empêché d'entrer que pour le corriger : le retard est devenu son habitude et sa coutume."
+        },
+        {
+          "speaker": "R",
+          "ar": "هَلَّا أَشْكُوهُ إِلَى الْمُدِيرِ؟",
+          "fr": "Et si je me plaignais de lui auprès du directeur ?"
+        },
+        {
+          "speaker": "M",
+          "ar": "كَلَّا فَلْيَدْخُلْ. إِنَّمَا أَصْبِرُ عَلَيْهِ قَصْدَ الْإِصْلَاحِ. عَسَى اللَّهُ أَنْ يُصْلِحَهُ.",
+          "fr": "Non ! Qu'il entre. Je ne fais que patienter avec lui dans le but de le corriger. Peut-être qu'Allah le rendra meilleur."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l12.dialogue-3#2",
+      "type": "tip",
+      "title": "Des formes à remarquer",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Dans le texte", "À remarquer"],
+          "rows": [
+            [
+              "{ar|يَقُولُ زُهَيْرٌ: إِنَّكَ مَنَعْتَهُ}",
+              "Le surveillant rapporte les paroles de Zuhayr. {ar|مَنَعْتَهُ} = {ar|مَنَعَ} + {ar|تَ} (« tu ») + {ar|هُ} (« le ») ; {ar|مِنَ الدُّخُولِ} : « d'entrer »."
+            ],
+            [
+              "{ar|تَأْدِيبًا}",
+              "Un nom d'action, complément de cause : « pour le corriger, pour le discipliner ». Il vient du verbe {ar|أَدَّبَ} (« éduquer, corriger »)."
+            ],
+            [
+              "{ar|فَقَدْ أَصْبَحَ التَّأَخُّرُ دَأْبَهُ وَدَيْدَنَهُ}",
+              "{ar|أَصْبَحَ} (sœur de {ar|كَانَ}) : son sujet {ar|التَّأَخُّرُ} est au nominatif, ses deux prédicats {ar|دَأْبَهُ} et {ar|دَيْدَنَهُ} à l'accusatif."
+            ],
+            [
+              "{ar|هَلَّا أَشْكُوهُ إِلَى الْمُدِيرِ}",
+              "{ar|شَكَا} (« se plaindre ») : « je me plains de lui auprès du directeur ». Le verbe est au présent après {ar|هَلَّا} : une proposition, un encouragement."
+            ],
+            ["{ar|كَلَّا}", "« Non ! », un refus net."],
+            [
+              "{ar|فَلْيَدْخُلْ}",
+              "{ar|فَ} + le {ar|لِ} de l'ordre + un verbe au jussif : « qu'il entre » (tome 3, chapitre 13)."
+            ],
+            [
+              "{ar|إِنَّمَا أَصْبِرُ عَلَيْهِ قَصْدَ الْإِصْلَاحِ}",
+              "{ar|صَبَرَ عَلَى} : « patienter avec ». {ar|قَصْدَ} est un complément de cause annexé à {ar|الْإِصْلَاحِ} (« le fait de corriger »)."
+            ],
+            [
+              "{ar|عَسَى اللَّهُ أَنْ يُصْلِحَهُ}",
+              "{ar|عَسَى} (chapitre 7) : « peut-être que… » ; {ar|يُصْلِحَهُ} est à l'accusatif après {ar|أَنْ}."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l12.dialogue-3#3",
+      "type": "question",
+      "prompt": { "ar": "مَنْ دَخَلَ مَعَ الْمُرَاقِبِ؟" },
+      "choices": [ { "ar": "زُهَيْرٌ" }, { "ar": "عَدْنَانُ" }, { "ar": "إِبْرَاهِيمُ" } ],
+      "answer": 0,
+      "hint": "Qui est entré avec le surveillant ?",
+      "context": { "dialogue": "medine-t4.l12.dialogue-3#1" },
+      "explain": "Le texte dit : {ar|يَدْخُلُ الْمُرَاقِبُ وَمَعَهُ زُهَيْرٌ} (« le surveillant entre, et avec lui Zuhayr »)."
+    },
+    {
+      "id": "medine-t4.l12.dialogue-3#4",
+      "type": "fill_gap",
+      "sentence": "إِنَّمَا مَنَعْتُهُ {0}.",
+      "fr": "Je ne l'ai empêché d'entrer que pour le corriger.",
+      "gaps": [ { "answers": ["تَأْدِيبًا"] } ],
+      "options": ["تَأْدِيبًا", "أَمْسِ", "جَالِسًا"],
+      "context": { "dialogue": "medine-t4.l12.dialogue-3#1" },
+      "explain": "{ar|تَأْدِيبًا} (« pour le corriger ») est le complément de cause : il dit pourquoi le professeur l'a empêché d'entrer."
+    },
+    {
+      "id": "medine-t4.l12.dialogue-3#5",
+      "type": "question",
+      "prompt": { "fr": "Que répond le professeur à la proposition du surveillant ?" },
+      "choices": [
+        { "fr": "Non : qu'il entre ; il patiente avec lui pour le corriger" },
+        { "fr": "Oui : va te plaindre au directeur" },
+        { "fr": "Il ne répond pas" }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t4.l12.dialogue-3#1" },
+      "explain": "Il dit {ar|كَلَّا فَلْيَدْخُلْ} (« non, qu'il entre ») puis explique qu'il patiente pour le corriger."
+    },
+    {
+      "id": "medine-t4.l12.dialogue-3#6",
+      "type": "question",
+      "prompt": { "ar": "مَا الَّذِي أَصْبَحَ دَأْبَ زُهَيْرٍ وَدَيْدَنَهُ؟" },
+      "choices": [ { "ar": "التَّأَخُّرُ" }, { "ar": "السَّفَرُ" }, { "ar": "الْقِرَاءَةُ" } ],
+      "answer": 0,
+      "hint": "Qu'est-ce qui est devenu l'habitude et la coutume de Zuhayr ?",
+      "context": { "dialogue": "medine-t4.l12.dialogue-3#1" },
+      "explain": "Le professeur dit : {ar|أَصْبَحَ التَّأَخُّرُ دَأْبَهُ وَدَيْدَنَهُ} (« le retard est devenu son habitude et sa coutume »)."
+    },
+    {
+      "id": "medine-t4.l12.dialogue-3#7",
+      "type": "order",
+      "fr": "Peut-être qu'Allah le rendra meilleur.",
+      "answers": [["عَسَى", "اللَّهُ", "أَنْ", "يُصْلِحَهُ"], ["عَسَى", "أَنْ", "يُصْلِحَهُ", "اللَّهُ"]],
+      "punctuation": ".",
+      "context": { "dialogue": "medine-t4.l12.dialogue-3#1" },
+      "explain": "Avec {ar|عَسَى}, on peut dire {ar|عَسَى اللَّهُ أَنْ يُصْلِحَهُ} (le sujet, puis {ar|أَنْ} + le verbe) ou {ar|عَسَى أَنْ يُصْلِحَهُ اللَّهُ}."
+    },
+    {
+      "id": "medine-t4.l12.dialogue-3#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je ne fais que patienter avec lui dans le but de le corriger.",
+      "answers": ["إِنَّمَا أَصْبِرُ عَلَيْهِ قَصْدَ الْإِصْلَاحِ."],
+      "context": { "dialogue": "medine-t4.l12.dialogue-3#1" },
+      "explain": "{ar|إِنَّمَا} (« ne… que ») + {ar|أَصْبِرُ عَلَيْهِ} + le complément de cause annexé {ar|قَصْدَ الْإِصْلَاحِ}."
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "id": "medine-t4.l12.vocab-4",
+  "type": "vocabulary",
+  "title": "Les verbes du tableau",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.l12.vocab-4#1",
+      "type": "tip",
+      "title": "Le tableau des verbes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le troisième tableau donne six verbes : le passé, le présent, le nom d'action ({ar|الْمَصْدَرُ}), le synonyme et le contraire. Le verbe {ar|فَاتَ} t'est déjà connu (tome 3) : sa ligne te sert de rappel. Le professeur laisse plusieurs cases vides ; les cartes les complètent."
+        },
+        {
+          "type": "table",
+          "header": ["Le passé", "Le présent", "Le nom d'action", "Synonyme", "Contraire", "Sens"],
+          "rows": [
+            [
+              "{ar|فَاتَ زَيْدًا الدَّرْسُ}",
+              "{ar|يَفُوتُ}",
+              "{ar|فَوْتًا}, {ar|فَوَاتًا}",
+              "—",
+              "{ar|أَدْرَكَ}",
+              "échapper à (déjà appris)"
+            ],
+            ["{ar|طَمِعَ فِيهِ}", "{ar|يَطْمَعُ}", "{ar|طَمَعًا}", "{ar|رَغِبَ فِيهِ}", "—", "convoiter, désirer"],
+            ["{ar|أَنْفَقَ}", "—", "{ar|إِنْفَاقًا}", "{ar|صَرَفَ}, {ar|بَذَلَ}", "—", "dépenser"],
+            ["{ar|أَمْلَقَ}", "—", "{ar|إِمْلَاقًا}", "—", "—", "s'appauvrir, être réduit à la misère"],
+            ["{ar|أَبْطَلَ شَيْئًا}", "—", "{ar|إِبْطَالًا}", "—", "—", "annuler, rendre caduc"],
+            [
+              "{ar|تَجَافَى عَنْ}",
+              "{ar|يَتَجَافَى}",
+              "{ar|تَجَافِيًا}",
+              "{ar|تَبَاعَدَ عَنْ}",
+              "—",
+              "s'éloigner de, s'arracher de"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|فَاتَ زَيْدًا الدَّرْسُ} veut dire « la leçon a échappé à Zayd » : la chose ratée est le sujet, et celui qui la rate est le complément d'objet. Le nom d'action est donné à l'accusatif, comme dans le texte."
+        }
+      ]
+    },
+    { "id": "medine-t4.l12.vocab-4#2", "type": "present", "item": "w:tamia" },
+    { "id": "medine-t4.l12.vocab-4#3", "type": "present", "item": "w:raghiba" },
+    {
+      "id": "medine-t4.l12.vocab-4#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:tamia",
+      "distractors": ["w:sakata", "w:najaha"]
+    },
+    { "id": "medine-t4.l12.vocab-4#5", "type": "present", "item": "w:anfaqa" },
+    { "id": "medine-t4.l12.vocab-4#6", "type": "present", "item": "w:amlaqa" },
+    { "id": "medine-t4.l12.vocab-4#7", "type": "present", "item": "w:abtala" },
+    {
+      "id": "medine-t4.l12.vocab-4#8",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:anfaqa", "w:amlaqa", "w:abtala", "w:tamia"]
+    },
+    { "id": "medine-t4.l12.vocab-4#9", "type": "present", "item": "w:tajafa" },
+    {
+      "id": "medine-t4.l12.vocab-4#10",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ طَمِعَ فِيهِ؟" },
+      "choices": [ { "ar": "رَغِبَ فِيهِ" }, { "ar": "كَتَبَ" }, { "ar": "نَامَ" } ],
+      "answer": 0,
+      "hint": "Quel est le synonyme de {ar|طَمِعَ فِيهِ} ?",
+      "explain": "Le professeur note {ar|رَغِبَ فِيهِ} (« désirer ») comme synonyme de {ar|طَمِعَ فِيهِ}."
+    },
+    {
+      "id": "medine-t4.l12.vocab-4#11",
+      "type": "fill_gap",
+      "sentence": "أَنْفَقَ الْمُدِيرُ {0} عَلَى الْمَدْرَسَةِ.",
+      "fr": "Le directeur a dépensé son argent pour l'école.",
+      "gaps": [ { "answers": ["مَالَهُ"] } ],
+      "options": ["مَالَهُ", "كَلْبَهُ", "بَابَهُ"],
+      "explain": "{ar|أَنْفَقَ مَالَهُ} : « il a dépensé son argent ». {ar|مَالَهُ} est le complément d'objet, à l'accusatif. On ne dépense ni un chien ni une porte."
+    },
+    {
+      "id": "medine-t4.l12.vocab-4#12",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ تَجَافَى عَنْ؟" },
+      "choices": [ { "ar": "تَبَاعَدَ عَنْ" }, { "ar": "جَلَسَ فِي" }, { "ar": "نَامَ عَلَى" } ],
+      "answer": 0,
+      "hint": "Quel est le synonyme de {ar|تَجَافَى عَنْ} ?",
+      "explain": "Le professeur note {ar|تَبَاعَدَ عَنْ} (« s'éloigner de ») comme synonyme de {ar|تَجَافَى عَنْ}."
+    },
+    {
+      "id": "medine-t4.l12.vocab-4#13",
+      "type": "question",
+      "prompt": { "ar": "مَا ضِدُّ فَاتَ؟" },
+      "choices": [ { "ar": "أَدْرَكَ" }, { "ar": "فَتَحَ" }, { "ar": "سَكَتَ" } ],
+      "answer": 0,
+      "hint": "Quel est le contraire de {ar|فَاتَ} (« échapper à ») ?",
+      "explain": "Le professeur note {ar|أَدْرَكَ} (« atteindre, rattraper ») comme contraire de {ar|فَاتَ}. {ar|فَتَحَ} veut dire « ouvrir », {ar|سَكَتَ} « se taire »."
+    },
+    {
+      "id": "medine-t4.l12.vocab-4#14",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Aḥmad a convoité cette maison.",
+      "answers": ["طَمِعَ أَحْمَدُ فِي هٰذَا الْبَيْتِ.", "رَغِبَ أَحْمَدُ فِي هٰذَا الْبَيْتِ."],
+      "explain": "{ar|طَمِعَ فِي} + le nom au génitif : « il l'a convoité ». Son synonyme {ar|رَغِبَ فِي} se construit de la même façon."
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "medine-t4.l12.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "screens": [
+    {
+      "id": "medine-t4.l12.quiz#1",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:khashya",
+      "distractors": ["w:hubb", "w:kalb"]
+    },
+    {
+      "id": "medine-t4.l12.quiz#2",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:dab", "w:qasd", "w:saiqa", "w:janb"]
+    },
+    {
+      "id": "medine-t4.l12.quiz#3",
+      "type": "spot",
+      "instruction": "Touche le complément de cause.",
+      "instructionAr": "عَيِّنِ الْمَفْعُولَ لِأَجْلِهِ.",
+      "words": ["بَكَى", "الْوَلَدُ", "رَهْبَةً", "مِنَ", "الْمُدِيرِ."],
+      "answers": [2],
+      "fr": "Le garçon a pleuré par crainte du directeur.",
+      "explain": "{ar|رَهْبَةً} est un sentiment (la crainte) : c'est la cause des pleurs, un nom d'action à l'accusatif. {ar|الْمُدِيرِ} est au génitif, après {ar|مِنَ}."
+    },
+    {
+      "id": "medine-t4.l12.quiz#4",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la première condition du complément de cause ?" },
+      "choices": [
+        { "fr": "Le nom d'action est un sentiment du cœur" },
+        { "fr": "Le nom d'action est un geste du corps" },
+        { "fr": "Le nom d'action est un adjectif" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur exige d'abord que le nom d'action soit {ar|قَلْبِيٌّ} : un sentiment (l'amour, la peur, l'envie). Puis qu'il soit la cause, et qu'il ait lieu au même moment et chez la même personne."
+    },
+    {
+      "id": "medine-t4.l12.quiz#5",
+      "type": "sort",
+      "categories": [ { "fr": "Accusatif" }, { "fr": "Génitif après {ar|لِ}" } ],
+      "cards": [
+        { "ar": "زُرْتُكَ مَحَبَّةً لَكَ.", "category": 0 },
+        { "ar": "زُرْتُكَ لِمَرَضِكَ.", "category": 1 },
+        { "ar": "سَكَتَ الطِّفْلُ خَوْفًا.", "category": 0 },
+        { "ar": "ذَهَبْتُ لِزِيَارَةِ الْمَرِيضِ.", "category": 1 }
+      ],
+      "instruction": "Complément de cause à l'accusatif, ou nom au génitif après {ar|لِ} ?",
+      "explain": "{ar|مَحَبَّةً} et {ar|خَوْفًا} sont à l'accusatif (tanwin de fatha) : tout est réuni. {ar|لِمَرَضِكَ} et {ar|لِزِيَارَةِ} sont au génitif, après {ar|لِ} : une condition manque."
+    },
+    {
+      "id": "medine-t4.l12.quiz#6",
+      "type": "fill_gap",
+      "sentence": "ذَهَبَ الطَّالِبُ إِلَى الْمَدْرَسَةِ {0} فِي الْعِلْمِ.",
+      "fr": "L'étudiant est allé à l'école par goût pour la science.",
+      "gaps": [ { "answers": ["رَغْبَةً"] } ],
+      "options": ["رَغْبَةً", "أَمْسِ", "جَالِسًا"],
+      "explain": "{ar|رَغْبَةً فِي الْعِلْمِ} (« par goût pour la science ») est le complément de cause : un sentiment, à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l12.quiz#7",
+      "type": "true_false",
+      "statement": { "fr": "Devant un verbe au présent, {ar|هَلَّا} exprime un reproche." },
+      "answer": false,
+      "explain": "Faux : devant un verbe au présent, {ar|هَلَّا} encourage ({ar|التَّحْضِيضُ}). Le reproche ({ar|التَّنْدِيمُ}) demande un verbe au passé."
+    },
+    {
+      "id": "medine-t4.l12.quiz#8",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ دَيْدَنٍ؟" },
+      "choices": [ { "ar": "دَأْبٌ" }, { "ar": "خَوْفٌ" }, { "ar": "جَنْبٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le synonyme de {ar|دَيْدَنٌ} ?",
+      "explain": "Le professeur note {ar|دَأْبٌ} comme synonyme de {ar|دَيْدَنٌ}."
+    },
+    {
+      "id": "medine-t4.l12.quiz#9",
+      "type": "order",
+      "fr": "J'ai voyagé pour chercher la science.",
+      "answers": [["سَافَرْتُ", "طَلَبَ", "الْعِلْمِ"]],
+      "punctuation": ".",
+      "explain": "{ar|سَافَرْتُ} + le complément de cause annexé {ar|طَلَبَ الْعِلْمِ} : {ar|طَلَبَ} perd le tanwin et garde la fatha."
+    },
+    {
+      "id": "medine-t4.l12.quiz#10",
+      "type": "question",
+      "prompt": { "fr": "Après {ar|لَا} de coordination, quel doit être le mot coordonné ?" },
+      "choices": [ { "fr": "Un mot seul, pas une phrase" }, { "fr": "Une phrase entière" }, { "fr": "Un verbe seulement" } ],
+      "answer": 0,
+      "explain": "Le professeur pose deux conditions : un mot seul (pas une phrase), et après une affirmation ou un ordre."
+    },
+    {
+      "id": "medine-t4.l12.quiz#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Il a dépensé son argent.",
+      "answers": ["أَنْفَقَ مَالَهُ."],
+      "explain": "{ar|أَنْفَقَ} (« il a dépensé ») + {ar|مَالَهُ} (« son argent »), le complément d'objet à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l12.quiz#12",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:tajafa",
+      "distractors": ["w:sakata", "w:najaha"]
+    },
+    {
+      "id": "medine-t4.l12.quiz#13",
+      "type": "spot",
+      "instruction": "Touche le mot coordonné.",
+      "instructionAr": "عَيِّنِ الْمَعْطُوفَ.",
+      "words": ["كُلِ", "التُّفَّاحَ،", "لَا", "الْمَوْزَ."],
+      "answers": [3],
+      "fr": "Mange la pomme, pas la banane.",
+      "explain": "{ar|لَا} exclut {ar|الْمَوْزَ} : c'est le mot coordonné. Il prend le même cas que {ar|التُّفَّاحَ} (l'accusatif)."
+    },
+    {
+      "id": "medine-t4.l12.quiz#14",
+      "type": "question",
+      "prompt": { "ar": "مَا جَمْعُ مَضْجَعٍ؟" },
+      "choices": [ { "ar": "مَضَاجِعُ" }, { "ar": "كُتُبٌ" }, { "ar": "بُيُوتٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le pluriel de {ar|مَضْجَعٌ} ?",
+      "explain": "Le professeur donne {ar|مَضَاجِعُ} comme pluriel de {ar|مَضْجَعٌ}."
+    },
+    {
+      "id": "medine-t4.l12.quiz#15",
+      "type": "fill_gap",
+      "sentence": "هَلَّا {0} الْوَاجِبَ.",
+      "fr": "Que n'as-tu écrit les devoirs !",
+      "gaps": [ { "answers": ["كَتَبْتَ"] } ],
+      "options": ["كَتَبْتَ", "تَكْتُبُ", "اُكْتُبْ"],
+      "explain": "Pour reprocher, {ar|هَلَّا} est suivie d'un verbe au passé : {ar|كَتَبْتَ}. {ar|تَكْتُبُ} encouragerait."
+    },
+    {
+      "id": "medine-t4.l12.quiz#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je t'ai rendu visite par affection pour toi.",
+      "answers": ["زُرْتُكَ مَحَبَّةً لَكَ.", "زُرْتُكَ لِمَحَبَّتِكَ."],
+      "explain": "{ar|زُرْتُكَ} + le complément de cause {ar|مَحَبَّةً} + {ar|لَكَ}. On peut aussi dire {ar|زُرْتُكَ لِمَحَبَّتِكَ}, avec {ar|لِ}."
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "id": "medine-t4.l12.grammar-4",
+  "type": "grammar",
+  "title": "Seul ou annexé",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l12.grammar-4#1",
+      "type": "tip",
+      "title": "Seul ou annexé",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur ajoute que le complément de cause peut être **seul** ({ar|مُفْرَدٌ}) ou **annexé** ({ar|مُضَافٌ})."
+        },
+        {
+          "type": "resume",
+          "ar": "قَدْ يَكُونُ الْمَفْعُولُ لِأَجْلِهِ مُفْرَدًا أَوْ مُضَافًا.",
+          "fr": "Le complément de cause peut être seul ou annexé."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Ici, {ar|مُفْرَدٌ} s'oppose à {ar|مُضَافٌ} : c'est un nom d'action tout seul, sans annexion."
+        },
+        {
+          "type": "table",
+          "header": ["Le complément de cause", "Exemple"],
+          "rows": [
+            ["Seul : {ar|خَوْفًا}", "{ar|سَكَتَ الطِّفْلُ خَوْفًا.} (« l'enfant s'est tu par peur »)"],
+            [
+              "Annexé : {ar|طَلَبَ الْعِلْمِ}",
+              "{ar|سَافَرَ أَحْمَدُ طَلَبَ الْعِلْمِ.} (« Aḥmad a voyagé pour chercher la science »)"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Quand il est annexé, il suit la règle de l'annexion : le premier terme ({ar|طَلَبَ}) n'a **pas de tanwin** et garde la **fatha** de l'accusatif ; le second terme ({ar|الْعِلْمِ}) est au génitif."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l12.grammar-4#2",
+      "type": "tip",
+      "title": "Le {ar|لِ} reste possible",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur insiste sur un sens : **si une condition manque, {ar|لِ} est obligatoire**. L'autre sens est aussi vrai : quand les trois conditions sont remplies, on peut **quand même** mettre le nom au génitif avec {ar|لِ}. On peut dire {ar|زُرْتُكَ مَحَبَّةً لَكَ} ou {ar|زُرْتُكَ لِمَحَبَّتِكَ}."
+        },
+        {
+          "type": "note",
+          "tone": "culture",
+          "text": "Règle classique (Ibn Mālik, dans l'Alfiyya) : {ar|فَاجْرُرْهُ بِالْحَرْفِ وَلَيْسَ يَمْتَنِعْ مَعَ الشُّرُوطِ} (« mets-le au génitif avec la particule ; cela n'est pas interdit quand les conditions sont réunies »). En général, un nom d'action sans article ni annexion se met plutôt à l'accusatif ; avec l'article (comme {ar|الْخَوْفِ}), on emploie plutôt {ar|لِ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l12.grammar-4#3",
+      "type": "sort",
+      "categories": [ { "fr": "Seul" }, { "fr": "Annexé" } ],
+      "cards": [
+        { "ar": "خَوْفًا", "category": 0 },
+        { "ar": "طَلَبَ الْعِلْمِ", "category": 1 },
+        { "ar": "رَغْبَةً", "category": 0 },
+        { "ar": "مَخَافَةَ الْبَرْدِ", "category": 1 },
+        { "ar": "حُبًّا", "category": 0 },
+        { "ar": "خَشْيَةَ اللَّهِ", "category": 1 }
+      ],
+      "instruction": "Le complément de cause est-il seul ou annexé ?",
+      "explain": "Un nom d'action seul s'écrit avec le tanwin ({ar|خَوْفًا}, {ar|رَغْبَةً}, {ar|حُبًّا}). Annexé, il est suivi d'un autre nom au génitif et perd le tanwin ({ar|طَلَبَ الْعِلْمِ}, {ar|مَخَافَةَ الْبَرْدِ}, {ar|خَشْيَةَ اللَّهِ})."
+    },
+    {
+      "id": "medine-t4.l12.grammar-4#4",
+      "type": "question",
+      "prompt": { "fr": "Quand le complément de cause est annexé, que devient le tanwin de son premier terme ?" },
+      "choices": [
+        { "fr": "Il disparaît : le premier terme garde la fatha, sans tanwin" },
+        { "fr": "Il reste : le premier terme garde le tanwin" },
+        { "fr": "Il devient une damma" }
+      ],
+      "answer": 0,
+      "explain": "Comme tout premier terme d'une annexion, le nom d'action perd le tanwin : {ar|طَلَبًا} devient {ar|طَلَبَ} devant {ar|الْعِلْمِ}. Il reste à l'accusatif (fatha)."
+    },
+    {
+      "id": "medine-t4.l12.grammar-4#5",
+      "type": "question",
+      "prompt": { "fr": "Peut-on dire {ar|زُرْتُكَ لِمَحَبَّتِكَ} (« je t'ai rendu visite par affection pour toi ») ?" },
+      "choices": [
+        { "fr": "Oui : {ar|لِ} est aussi possible quand les conditions sont remplies" },
+        { "fr": "Non : il faut obligatoirement l'accusatif" },
+        { "fr": "Non : {ar|مَحَبَّةٌ} n'est pas un sentiment du cœur" }
+      ],
+      "answer": 0,
+      "explain": "Les trois conditions sont remplies : l'accusatif ({ar|مَحَبَّةً لَكَ}) est le plus courant, mais {ar|لِ} + le génitif ({ar|لِمَحَبَّتِكَ}) n'est pas interdit. Et {ar|مَحَبَّةٌ} est bien un sentiment du cœur."
+    },
+    {
+      "id": "medine-t4.l12.grammar-4#6",
+      "type": "true_false",
+      "statement": {
+        "ar": "الْمَفْعُولُ لِأَجْلِهِ يَكُونُ مُفْرَدًا أَوْ مُضَافًا.",
+        "fr": "Le complément de cause peut être seul ou annexé."
+      },
+      "answer": true,
+      "explain": "C'est la phrase du professeur : {ar|قَدْ يَكُونُ الْمَفْعُولُ لِأَجْلِهِ مُفْرَدًا أَوْ مُضَافًا}."
+    },
+    {
+      "id": "medine-t4.l12.grammar-4#7",
+      "type": "order",
+      "fr": "Le garçon s'est tu par crainte de l'enseignant.",
+      "answers": [["سَكَتَ", "الْوَلَدُ", "خَشْيَةَ", "الْمُدَرِّسِ"]],
+      "punctuation": ".",
+      "explain": "Le complément de cause est annexé à {ar|الْمُدَرِّسِ} : {ar|خَشْيَةَ} perd le tanwin et garde la fatha."
+    },
+    {
+      "id": "medine-t4.l12.grammar-4#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le garçon s'est tu par crainte de l'enseignant.",
+      "answers": [
+        "سَكَتَ الْوَلَدُ خَشْيَةَ الْمُدَرِّسِ.",
+        "سَكَتَ الْوَلَدُ مَخَافَةَ الْمُدَرِّسِ.",
+        "سَكَتَ الْوَلَدُ رَهْبَةَ الْمُدَرِّسِ.",
+        "سَكَتَ الْوَلَدُ خَوْفَ الْمُدَرِّسِ.",
+        "سَكَتَ الطِّفْلُ خَشْيَةَ الْمُدَرِّسِ.",
+        "سَكَتَ الطِّفْلُ مَخَافَةَ الْمُدَرِّسِ.",
+        "سَكَتَ الطِّفْلُ رَهْبَةَ الْمُدَرِّسِ.",
+        "سَكَتَ الطِّفْلُ خَوْفَ الْمُدَرِّسِ.",
+        "سَكَتَ الْوَلَدُ خَوْفًا مِنَ الْمُدَرِّسِ.",
+        "سَكَتَ الْوَلَدُ مَخَافَةً مِنَ الْمُدَرِّسِ.",
+        "سَكَتَ الْوَلَدُ رَهْبَةً مِنَ الْمُدَرِّسِ.",
+        "سَكَتَ الْوَلَدُ خَشْيَةً مِنَ الْمُدَرِّسِ.",
+        "سَكَتَ الْوَلَدُ لِخَوْفِهِ مِنَ الْمُدَرِّسِ.",
+        "سَكَتَ الطِّفْلُ خَوْفًا مِنَ الْمُدَرِّسِ.",
+        "سَكَتَ الطِّفْلُ مَخَافَةً مِنَ الْمُدَرِّسِ.",
+        "سَكَتَ الطِّفْلُ رَهْبَةً مِنَ الْمُدَرِّسِ.",
+        "سَكَتَ الطِّفْلُ خَشْيَةً مِنَ الْمُدَرِّسِ.",
+        "سَكَتَ الطِّفْلُ لِخَوْفِهِ مِنَ الْمُدَرِّسِ."
+      ],
+      "explain": "Annexé ({ar|خَشْيَةَ الْمُدَرِّسِ}) ou seul suivi de {ar|مِنَ} ({ar|خَوْفًا مِنَ الْمُدَرِّسِ}) : les deux sont justes."
+    }
+  ]
+}

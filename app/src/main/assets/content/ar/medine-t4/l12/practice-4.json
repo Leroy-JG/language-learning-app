@@ -1,0 +1,105 @@
+{
+  "id": "medine-t4.l12.practice-4",
+  "type": "grammar",
+  "title": "Exercice 5 : les phrases 1 à 3",
+  "icon": "pen",
+  "screens": [
+    {
+      "id": "medine-t4.l12.practice-4#1",
+      "type": "tip",
+      "title": "Exercice 5 du livre (1)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne six phrases à trous et, pour chacune, un nom : « fais-en un complément de cause, complète la phrase et mets les voyelles ». Voici les trois premières. Mots nouveaux : {ar|قَرَعَ} (« frapper, sonner ») ; {ar|اِلْتَحَقَ بِ} (« rejoindre, s'inscrire à ») est déjà connu."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le complément de cause est à l'accusatif. Seul, il prend le tanwin ({ar|خَوْفًا}) ; annexé à un autre mot, il perd le tanwin et garde la fatha."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l12.practice-4#2",
+      "type": "fill_gap",
+      "sentence": "لَمْ أَخْرُجْ مِنَ الْبَيْتِ {0} مِنَ الْحَرِّ.",
+      "fr": "Je ne suis pas sorti de la maison par crainte de la chaleur.",
+      "gaps": [ { "answers": ["خَوْفًا"] } ],
+      "options": ["خَوْفًا", "حُبًّا", "رَغْبَةً"],
+      "explain": "On met le nom donné, {ar|خَوْفٌ}, à l'accusatif : {ar|خَوْفًا}. {ar|مِنَ الْحَرِّ} dit ce dont on a peur. {ar|حُبًّا} et {ar|رَغْبَةً} diraient « par amour » et « par envie »."
+    },
+    {
+      "id": "medine-t4.l12.practice-4#3",
+      "type": "question",
+      "prompt": { "fr": "Dans la phrase (1), que devient {ar|خَوْفٌ} quand il devient complément de cause ?" },
+      "choices": [
+        { "fr": "{ar|خَوْفًا} : l'accusatif, avec le tanwin" },
+        { "fr": "{ar|خَوْفٌ} : il reste au nominatif" },
+        { "fr": "{ar|خَوْفٍ} : le génitif" }
+      ],
+      "answer": 0,
+      "explain": "Le complément de cause est un nom à l'accusatif : le tanwin de fatha, {ar|خَوْفًا}. Il n'est pas annexé ici ({ar|مِنَ الْحَرِّ} n'est pas son second terme)."
+    },
+    {
+      "id": "medine-t4.l12.practice-4#4",
+      "type": "fill_gap",
+      "sentence": "اِلْتَحَقْتُ بِالْجَامِعَةِ الْإِسْلَامِيَّةِ {0} فِي عُلُومِ الدِّينِ.",
+      "fr": "J'ai rejoint l'université islamique par goût pour les sciences de la religion.",
+      "gaps": [ { "answers": ["رَغْبَةً"] } ],
+      "options": ["رَغْبَةً", "خَوْفًا", "رَهْبَةً"],
+      "explain": "{ar|رَغْبَةً فِي} (« par envie de ») va avec {ar|فِي عُلُومِ الدِّينِ}. {ar|خَوْفًا} et {ar|رَهْبَةً} diraient « par crainte »."
+    },
+    {
+      "id": "medine-t4.l12.practice-4#5",
+      "type": "question",
+      "prompt": { "fr": "Dans la phrase (2), pourquoi {ar|رَغْبَةً} garde-t-il son tanwin ?" },
+      "choices": [
+        { "fr": "Parce qu'il n'est pas annexé : {ar|فِي عُلُومِ الدِّينِ} est introduit par {ar|فِي}" },
+        { "fr": "Parce qu'il est au pluriel" },
+        { "fr": "Parce qu'il est au génitif" }
+      ],
+      "answer": 0,
+      "explain": "Un nom perd son tanwin quand un autre nom lui est annexé. Ici, {ar|فِي} est une préposition : elle ne s'annexe pas ; {ar|رَغْبَةً} reste seul, avec le tanwin."
+    },
+    {
+      "id": "medine-t4.l12.practice-4#6",
+      "type": "fill_gap",
+      "sentence": "لَمْ أَقْرَعِ الْجَرَسَ {0} أَنْ يَسْتَيْقِظَ الْمَرِيضُ.",
+      "fr": "Je n'ai pas sonné, de peur que le malade ne se réveille.",
+      "gaps": [ { "answers": ["مَخَافَةَ"] } ],
+      "options": ["مَخَافَةَ", "أَمْسِ", "جَالِسًا"],
+      "explain": "{ar|مَخَافَةَ أَنْ} + un verbe (« de peur que… ») : le complément de cause est annexé au groupe {ar|أَنْ يَسْتَيْقِظَ}. Le verbe {ar|يَسْتَيْقِظَ} est à l'accusatif après {ar|أَنْ}."
+    },
+    {
+      "id": "medine-t4.l12.practice-4#7",
+      "type": "order",
+      "fr": "Je n'ai pas sonné, de peur que le malade ne se réveille.",
+      "answers": [["لَمْ", "أَقْرَعِ", "الْجَرَسَ", "مَخَافَةَ", "أَنْ", "يَسْتَيْقِظَ", "الْمَرِيضُ"]],
+      "punctuation": ".",
+      "explain": "{ar|لَمْ} + le jussif {ar|أَقْرَعْ} (la kasra de {ar|أَقْرَعِ} vient de l'alif de liaison de {ar|الْجَرَسَ}), puis le complément de cause {ar|مَخَافَةَ أَنْ يَسْتَيْقِظَ الْمَرِيضُ}."
+    },
+    {
+      "id": "medine-t4.l12.practice-4#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je ne suis pas sorti de la maison par crainte de la chaleur.",
+      "answers": [
+        "لَمْ أَخْرُجْ مِنَ الْبَيْتِ خَوْفًا مِنَ الْحَرِّ.",
+        "لَمْ أَخْرُجْ مِنَ الْبَيْتِ مَخَافَةً مِنَ الْحَرِّ.",
+        "لَمْ أَخْرُجْ مِنَ الْبَيْتِ رَهْبَةً مِنَ الْحَرِّ.",
+        "لَمْ أَخْرُجْ مِنَ الْبَيْتِ خَشْيَةً مِنَ الْحَرِّ.",
+        "لَمْ أَخْرُجْ مِنَ الْبَيْتِ خَوْفَ الْحَرِّ."
+      ],
+      "explain": "{ar|لَمْ أَخْرُجْ مِنَ الْبَيْتِ} + un nom d'action de la peur à l'accusatif + {ar|مِنَ الْحَرِّ}."
+    },
+    {
+      "id": "medine-t4.l12.practice-4#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai rejoint l'université islamique par goût pour les sciences de la religion.",
+      "answers": ["اِلْتَحَقْتُ بِالْجَامِعَةِ الْإِسْلَامِيَّةِ رَغْبَةً فِي عُلُومِ الدِّينِ."],
+      "explain": "{ar|اِلْتَحَقْتُ بِ} + la mention de l'université + le complément de cause {ar|رَغْبَةً فِي عُلُومِ الدِّينِ}."
+    }
+  ]
+}

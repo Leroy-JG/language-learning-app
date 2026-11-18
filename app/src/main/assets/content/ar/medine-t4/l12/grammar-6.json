@@ -1,0 +1,108 @@
+{
+  "id": "medine-t4.l12.grammar-6",
+  "type": "grammar",
+  "title": "Le lā de coordination",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t4.l12.grammar-6#1",
+      "type": "tip",
+      "title": "Le {ar|لَا} de coordination",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans le texte, le professeur dit : {ar|رَغْبَةً فِي الْعِلْمِ، لَا رَهْبَةً مِنَ الِامْتِحَانِ} (« par envie de la science, et non par crainte de l'examen »). Ce {ar|لَا} ne nie pas un verbe : il **relie deux mots** en **excluant le second**. On l'appelle {ar|لَا الْعَاطِفَةُ}."
+        },
+        {
+          "type": "resume",
+          "ar": "يُعْطَفُ بِهَا لِإِخْرَاجِ الثَّانِي مِمَّا دَخَلَ فِيهِ الْأَوَّلُ.",
+          "fr": "On coordonne avec elle pour faire sortir le second de ce dans quoi le premier est entré."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur pose **deux conditions** : le mot coordonné est un **mot seul** (pas une phrase) et il vient **après une affirmation ou après un ordre**. Voici ses exemples :"
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "Le sens"],
+          "rows": [
+            ["{ar|سَافَرَ بِلَالٌ، لَا مُحَمَّدٌ.}", "Bilāl a voyagé, pas Muḥammad. (après une affirmation)"],
+            [
+              "{ar|اشْتَرَيْتُ الدَّجَاجَةَ مَذْبُوحَةً، لَا حَيَّةً.}",
+              "J'ai acheté la poule égorgée, pas vivante. (après une affirmation)"
+            ],
+            [
+              "{ar|اِسْأَلِ الْمُدِيرَ، لَا الْمُدَرِّسَ.}",
+              "Demande au directeur, pas à l'enseignant. (après un ordre)"
+            ],
+            ["{ar|كُلِ التُّفَّاحَ، لَا الْمَوْزَ.}", "Mange la pomme, pas la banane. (après un ordre)"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le mot coordonné prend le même cas que le premier : {ar|بِلَالٌ} et {ar|مُحَمَّدٌ} sont au nominatif ; {ar|الْمُدِيرَ} et {ar|الْمُدَرِّسَ} à l'accusatif. {ar|مَذْبُوحَةً} est un état (« égorgée »), et {ar|حَيَّةً} le suit."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Ne la confonds pas avec le {ar|لَا} de la négation (« ne… pas ») ni avec {ar|لَا} de la négation du genre (chapitre 4)."
+        }
+      ]
+    },
+    { "id": "medine-t4.l12.grammar-6#2", "type": "present", "item": "w:la-atifa" },
+    {
+      "id": "medine-t4.l12.grammar-6#3",
+      "type": "spot",
+      "instruction": "Touche le mot coordonné.",
+      "instructionAr": "عَيِّنِ الْمَعْطُوفَ.",
+      "words": ["جَاءَ", "الْمُدَرِّسُ،", "لَا", "الطَّالِبُ."],
+      "answers": [3],
+      "fr": "L'enseignant est venu, pas l'étudiant.",
+      "explain": "{ar|لَا} exclut {ar|الطَّالِبُ} : c'est le mot coordonné. Il est au nominatif comme {ar|الْمُدَرِّسُ}."
+    },
+    {
+      "id": "medine-t4.l12.grammar-6#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|سَافَرَ بِلَالٌ، لَا مُحَمَّدٌ}, qui a voyagé ?" },
+      "choices": [ { "fr": "Bilāl" }, { "fr": "Muḥammad" }, { "fr": "Les deux" } ],
+      "answer": 0,
+      "explain": "{ar|لَا} exclut le second : Muḥammad n'a pas voyagé."
+    },
+    {
+      "id": "medine-t4.l12.grammar-6#5",
+      "type": "true_false",
+      "statement": { "fr": "Le {ar|لَا} de coordination peut relier deux phrases entières." },
+      "answer": false,
+      "explain": "Faux : le professeur exige que le mot coordonné soit un mot seul ({ar|غَيْرُ جُمْلَةٍ}), pas une phrase."
+    },
+    {
+      "id": "medine-t4.l12.grammar-6#6",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|اِسْأَلِ الْمُدِيرَ، لَا الْمُدَرِّسَ}, pourquoi {ar|الْمُدَرِّسَ} est-il à l'accusatif ?" },
+      "choices": [
+        { "fr": "Parce que le mot coordonné prend le même cas que le premier ({ar|الْمُدِيرَ})" },
+        { "fr": "Parce qu'il vient après {ar|لَا}" },
+        { "fr": "Parce qu'il est le sujet" }
+      ],
+      "answer": 0,
+      "explain": "La coordination donne au second mot le cas du premier : {ar|الْمُدِيرَ} est le complément d'objet de {ar|اِسْأَلِ}, donc à l'accusatif ; {ar|الْمُدَرِّسَ} aussi."
+    },
+    {
+      "id": "medine-t4.l12.grammar-6#7",
+      "type": "order",
+      "fr": "Demande au directeur, pas à l'enseignant.",
+      "answers": [["اِسْأَلِ", "الْمُدِيرَ", "لَا", "الْمُدَرِّسَ"]],
+      "punctuation": ".",
+      "explain": "L'ordre, le premier mot, {ar|لَا}, puis le mot coordonné, qui prend le même cas."
+    },
+    {
+      "id": "medine-t4.l12.grammar-6#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Écris la leçon, pas le devoir.",
+      "answers": ["اُكْتُبِ الدَّرْسَ، لَا الْوَاجِبَ."],
+      "explain": "Un ordre ({ar|اُكْتُبِ}), le premier mot, {ar|لَا}, puis le mot coordonné à l'accusatif."
+    }
+  ]
+}

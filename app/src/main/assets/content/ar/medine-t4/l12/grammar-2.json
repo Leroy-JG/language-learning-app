@@ -1,0 +1,128 @@
+{
+  "id": "medine-t4.l12.grammar-2",
+  "type": "grammar",
+  "title": "Les trois conditions",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t4.l12.grammar-2#1",
+      "type": "tip",
+      "title": "Trois conditions",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un nom d'action n'est complément de cause que si **trois conditions** sont réunies. Le professeur les donne ainsi :"
+        },
+        {
+          "type": "paragraph",
+          "text": "**1.** Le nom d'action est un **sentiment du cœur** ({ar|قَلْبِيٌّ}, « c'est-à-dire une œuvre du cœur ») : l'amour, la peur, l'envie… pas un geste que l'on voit."
+        },
+        {
+          "type": "paragraph",
+          "text": "**2.** Il est la **cause** ({ar|عِلَّةٌ}, « c'est-à-dire une raison ») de ce qui précède."
+        },
+        {
+          "type": "paragraph",
+          "text": "**3.** Il a lieu **en même temps** que le verbe et c'est **la même personne** qui fait les deux : le professeur dit qu'il « partage avec son verbe le moment et le sujet »."
+        },
+        {
+          "type": "resume",
+          "ar": "يُشْتَرَطُ فِي الْمَفْعُولِ لِأَجْلِهِ أَنْ يَكُونَ الْمَصْدَرُ قَلْبِيًّا، وَعِلَّةً لِمَا قَبْلَهُ، وَمُشَارِكًا لِعَامِلِهِ فِي الزَّمَانِ وَالْفَاعِلِ.",
+          "fr": "On exige du complément de cause que le nom d'action soit un sentiment du cœur, la cause de ce qui précède, et qu'il partage avec son verbe le moment et le sujet."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Mots nouveaux dans cette phrase : {ar|يُشْتَرَطُ} (« on exige ») et {ar|مُشَارِكًا} (« qui partage »). {ar|عَامِلِهِ} est le mot qui agit sur le nom d'action : ici, le verbe."
+        },
+        {
+          "type": "paragraph",
+          "text": "Dans {ar|زُرْتُكَ مَحَبَّةً لَكَ}, les trois conditions sont remplies : l'amour est un sentiment du cœur ; c'est la cause de la visite ; celui qui rend visite est celui qui aime, au même moment."
+        }
+      ]
+    },
+    { "id": "medine-t4.l12.grammar-2#2", "type": "present", "item": "w:qalbi" },
+    { "id": "medine-t4.l12.grammar-2#3", "type": "present", "item": "w:illa-sabab" },
+    {
+      "id": "medine-t4.l12.grammar-2#4",
+      "type": "sort",
+      "categories": [ { "fr": "Un sentiment du cœur" }, { "fr": "Une action qu'on peut voir" } ],
+      "cards": [
+        { "item": "w:khawf", "category": 0 },
+        { "item": "w:khuruj", "category": 1 },
+        { "item": "w:hubb", "category": 0 },
+        { "item": "w:ziyara", "category": 1 },
+        { "item": "w:raghba", "category": 0 },
+        { "item": "w:dukhul", "category": 1 }
+      ],
+      "instruction": "Classe ces noms d'action.",
+      "explain": "La peur ({ar|خَوْفٌ}), l'amour ({ar|حُبٌّ}) et l'envie ({ar|رَغْبَةٌ}) sont des sentiments du cœur. Sortir ({ar|خُرُوجٌ}), visiter ({ar|زِيَارَةٌ}) et entrer ({ar|دُخُولٌ}) sont des actions qu'on voit."
+    },
+    {
+      "id": "medine-t4.l12.grammar-2#5",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|زُرْتُكَ مَحَبَّةً لَكَ}, pourquoi {ar|مَحَبَّةً} est-il un complément de cause ?" },
+      "choices": [
+        { "fr": "C'est un sentiment du cœur, la cause de la visite, éprouvé au même moment par la même personne" },
+        { "fr": "C'est la personne qui reçoit la visite" },
+        { "fr": "C'est le moment où la visite a lieu" }
+      ],
+      "answer": 0,
+      "explain": "Les trois conditions sont remplies : un sentiment, la cause de l'action, le même moment et le même sujet."
+    },
+    {
+      "id": "medine-t4.l12.grammar-2#6",
+      "type": "true_false",
+      "statement": { "fr": "Pour être complément de cause à l'accusatif, le nom d'action doit dire un sentiment du cœur." },
+      "answer": true,
+      "explain": "C'est la première condition du professeur. Si elle manque, le nom d'action passe au génitif, après {ar|لِ} (tu le verras tout de suite)."
+    },
+    {
+      "id": "medine-t4.l12.grammar-2#7",
+      "type": "spot",
+      "instruction": "Touche le complément de cause.",
+      "instructionAr": "عَيِّنِ الْمَفْعُولَ لِأَجْلِهِ.",
+      "words": ["جَلَسَ", "الْوَلَدُ", "فِي", "الْبَيْتِ", "خَوْفًا", "مِنَ", "الْمَطَرِ."],
+      "answers": [4],
+      "fr": "Le garçon est resté assis à la maison par peur de la pluie.",
+      "explain": "{ar|خَوْفًا} est un sentiment, la cause du fait de rester à la maison. {ar|الْبَيْتِ} et {ar|الْمَطَرِ} sont au génitif (après {ar|فِي} et {ar|مِنَ}) : ce ne sont pas des compléments de cause."
+    },
+    {
+      "id": "medine-t4.l12.grammar-2#8",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|ذَهَبَ أَحْمَدُ إِلَى الْمَسْجِدِ رَغْبَةً فِي الصَّلَاةِ}, qui éprouve l'envie ?" },
+      "choices": [
+        { "fr": "Aḥmad, celui qui va à la mosquée" },
+        { "fr": "Un autre que lui" },
+        { "fr": "Les gens de la mosquée" }
+      ],
+      "answer": 0,
+      "explain": "Pour que {ar|رَغْبَةً} soit complément de cause, celui qui a l'envie doit être celui qui fait l'action : Aḥmad. C'est la troisième condition."
+    },
+    {
+      "id": "medine-t4.l12.grammar-2#9",
+      "type": "order",
+      "fr": "Aḥmad est allé à la mosquée par envie de prier.",
+      "answers": [["ذَهَبَ", "أَحْمَدُ", "إِلَى", "الْمَسْجِدِ", "رَغْبَةً", "فِي", "الصَّلَاةِ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le sujet, {ar|إِلَى الْمَسْجِدِ}, puis le complément de cause {ar|رَغْبَةً} (accusatif) suivi de {ar|فِي الصَّلَاةِ}."
+    },
+    {
+      "id": "medine-t4.l12.grammar-2#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le garçon a pleuré par peur.",
+      "answers": [
+        "بَكَى الْوَلَدُ خَوْفًا.",
+        "بَكَى الْوَلَدُ مَخَافَةً.",
+        "بَكَى الْوَلَدُ رَهْبَةً.",
+        "بَكَى الْوَلَدُ خَشْيَةً.",
+        "بَكَى الطِّفْلُ خَوْفًا.",
+        "بَكَى الطِّفْلُ مَخَافَةً.",
+        "بَكَى الطِّفْلُ رَهْبَةً.",
+        "بَكَى الطِّفْلُ خَشْيَةً."
+      ],
+      "explain": "{ar|بَكَى} + le sujet + un nom d'action de la peur à l'accusatif ({ar|خَوْفًا}, {ar|مَخَافَةً}, {ar|رَهْبَةً} ou {ar|خَشْيَةً})."
+    }
+  ]
+}

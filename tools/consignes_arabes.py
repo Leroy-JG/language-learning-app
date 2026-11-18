@@ -189,6 +189,10 @@ CONSIGNES = {
     "Écris le nom d'unité de ce verbe.": "اُكْتُبِ اسْمَ الْمَرَّةِ مِنْ هٰذَا الْفِعْلِ.",
     "Écris le nom de manière de ce verbe.": "اُكْتُبِ اسْمَ الْهَيْئَةِ مِنْ هٰذَا الْفِعْلِ.",
     "Écris le nom d'action à mīm de ce verbe.": "اُكْتُبِ الْمَصْدَرَ الْمِيمِيَّ مِنْ هٰذَا الْفِعْلِ.",
+    "Touche le complément de cause.": "عَيِّنِ الْمَفْعُولَ لِأَجْلِهِ.",
+    "Touche le mot coordonné.": "عَيِّنِ الْمَعْطُوفَ.",
+    "Touche la particule d'exhortation ou de reproche.": "عَيِّنْ حَرْفَ التَّحْضِيضِ وَالتَّنْدِيمِ.",
+    "Écris le singulier de ce nom.": "اُكْتُبْ مُفْرَدَ هٰذَا الِاسْمِ.",
 }
 
 # Une consigne dont le terme arabe n'est enseigné qu'à partir d'un chapitre n'est écrite qu'à partir de celui-ci.
@@ -244,6 +248,10 @@ A_PARTIR_DE = {
     "Écris le nom d'unité de ce verbe.": "l11",
     "Écris le nom de manière de ce verbe.": "l11",
     "Écris le nom d'action à mīm de ce verbe.": "l11",
+    "Touche le complément de cause.": "l12",
+    "Touche le mot coordonné.": "l12",
+    "Touche la particule d'exhortation ou de reproche.": "l12",
+    "Écris le singulier de ce nom.": "l12",
 }
 
 # « Écris le nom d'outil de ce verbe, sur le modèle {ar|مِفْعَلَةٌ}. » : le modèle est repris tel quel.
