@@ -16,7 +16,7 @@
         {
           "type": "note",
           "tone": "info",
-          "text": "{ar|اِمْلَأِ} est l'impératif de {ar|مَلَأَ} (« il a rempli »). Devant {ar|الْكُوبَ}, sa kasra vient de l'alif de liaison."
+          "text": "{ar|اِمْلَأِ} est l'impératif de {ar|مَلَأَ} (« il a rempli »). Devant {ar|الْكُوبَ}, le sukun final de {ar|اِمْلَأْ} devient une kasra : l'alif de liaison de l'article tombe, et deux sukun ne peuvent pas se suivre."
         }
       ]
     },
@@ -67,12 +67,12 @@
     },
     {
       "id": "medine-t4.l13.practice-5#7",
-      "type": "fill_gap",
-      "sentence": "مَنْ أَحْسَنُكُمْ {0}؟",
-      "fr": "Qui est le meilleur d'entre vous en comportement ?",
-      "gaps": [ { "answers": ["خُلُقًا"] } ],
-      "options": ["خُلُقًا", "فَدَّانًا", "لِتْرًا"],
-      "explain": "Le comportement se dit {ar|خُلُقًا} : « le meilleur de vous en caractère »."
+      "type": "question",
+      "prompt": { "ar": "مَا التَّمْيِيزُ فِي: مَنْ أَحْسَنُكُمْ خُلُقًا؟" },
+      "choices": [ { "ar": "خُلُقًا" }, { "ar": "أَحْسَنُكُمْ" }, { "ar": "مَنْ" } ],
+      "answer": 0,
+      "hint": "Quelle est la précision dans : {ar|مَنْ أَحْسَنُكُمْ خُلُقًا} (« qui est le meilleur d'entre vous en caractère ? ») ?",
+      "explain": "{ar|مَنْ أَحْسَنُكُمْ} est vague : en quoi est-on le meilleur ? {ar|خُلُقًا} répond : c'est la précision du rapport."
     },
     {
       "id": "medine-t4.l13.practice-5#8",
@@ -81,7 +81,7 @@
       "fr": "Je veux un kilo de sucre.",
       "gaps": [ { "answers": ["سُكَّرًا"] } ],
       "options": ["سُكَّرًا", "مِسَاحَةً", "فَدَّانًا"],
-      "explain": "Un kilo est un poids : on le dit du sucre ({ar|سُكَّرًا}). Une surface ou un feddan ne se pèsent pas."
+      "explain": "Un kilo est un poids : on précise : du sucre ({ar|سُكَّرًا}). Une surface ou un feddan ne se pèsent pas."
     },
     {
       "id": "medine-t4.l13.practice-5#9",
@@ -94,7 +94,7 @@
         "أُرِيدُ كِيلُوغِرَامًا مِنْ سُكَّرٍ.",
         "أُرِيدُ كِيلُوغِرَامَ سُكَّرٍ."
       ],
-      "explain": "La mesure {ar|كِيلُوغِرَامًا} puis la précision {ar|سُكَّرًا} ; avec {ar|مِنْ} ou en annexion, la précision est au génitif."
+      "explain": "La mesure {ar|كِيلُوغِرَامًا} puis la précision {ar|سُكَّرًا} ; avec {ar|مِنْ} ou en annexion, le nom est au génitif ({ar|مِنْ سُكَّرٍ}, {ar|كِيلُوغِرَامَ سُكَّرٍ}) ; avec l'article ({ar|مِنَ السُّكَّرِ}), la phrase reste juste."
     }
   ]
 }
