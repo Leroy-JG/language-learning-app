@@ -1,0 +1,122 @@
+{
+  "id": "medine-t4.l12.grammar-3",
+  "type": "grammar",
+  "title": "Quand une condition manque",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t4.l12.grammar-3#1",
+      "type": "tip",
+      "title": "Quand une condition manque",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Si l'une des trois conditions n'est pas remplie, on ne peut plus mettre le nom d'action à l'accusatif. Il faut le mettre au **génitif**, après la particule {ar|لِ} : c'est la particule qui dit la cause. Tu l'as déjà vue devant un verbe au présent (tome 2) ; ici, elle se met devant un nom."
+        },
+        {
+          "type": "resume",
+          "ar": "إِذَا فُقِدَ شَرْطٌ مِنْ هٰذِهِ الشُّرُوطِ وَجَبَ جَرُّ الْمَصْدَرِ بِحَرْفِ الْجَرِّ لِ.",
+          "fr": "Si l'une de ces conditions manque, le nom d'action doit être mis au génitif par la particule {ar|لِ}."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|فُقِدَ} veut dire « a manqué », « a disparu ». {ar|جَرٌّ} est le génitif : tu connais {ar|حَرْفُ الْجَرِّ}."
+        },
+        { "type": "paragraph", "text": "Le professeur donne trois exemples. Il explique à chaque fois la raison :" },
+        {
+          "type": "table",
+          "header": ["La phrase", "La raison, selon le professeur"],
+          "rows": [
+            [
+              "{ar|زُرْتُكَ لِمَرَضِكَ.} (« je t'ai rendu visite à cause de ta maladie »)",
+              "Le nom {ar|الْمَرَضُ} n'a pas le même sujet que le verbe : celui qui visite n'est pas celui qui est malade."
+            ],
+            [
+              "{ar|زُرْتُكَ لِإِكْرَامِكَ غَدًا.} (« je t'ai rendu visite pour t'honorer demain »)",
+              "Le nom {ar|الْإِكْرَامُ} n'a pas lieu en même temps que le verbe : il aura lieu demain."
+            ],
+            [
+              "{ar|زُرْتُكَ لِأَكْلِ الطَّعَامِ.} (« je t'ai rendu visite pour manger »)",
+              "Le nom {ar|الْأَكْلُ} n'est pas une œuvre du cœur : c'est un geste du corps."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|لِ} se colle au mot suivant : {ar|لِمَرَضِكَ} = {ar|لِ} + {ar|مَرَضِكَ}. Le nom est au génitif ; ici, il est annexé à {ar|كَ} (« ta maladie »)."
+        }
+      ]
+    },
+    { "id": "medine-t4.l12.grammar-3#2", "type": "present", "item": "w:harf-taalil" },
+    {
+      "id": "medine-t4.l12.grammar-3#3",
+      "type": "question",
+      "prompt": { "fr": "Selon le professeur, pourquoi dit-on {ar|زُرْتُكَ لِمَرَضِكَ} avec {ar|لِ} ?" },
+      "choices": [
+        { "fr": "Parce que celui qui visite n'est pas celui qui est malade" },
+        { "fr": "Parce que la maladie aura lieu demain" },
+        { "fr": "Parce que « maladie » est un adjectif" }
+      ],
+      "answer": 0,
+      "explain": "La maladie est celle de l'autre : le nom n'a pas le même sujet que le verbe. La condition du « même sujet » manque, donc {ar|لِ} + le génitif."
+    },
+    {
+      "id": "medine-t4.l12.grammar-3#4",
+      "type": "question",
+      "prompt": { "fr": "Selon le professeur, pourquoi dit-on {ar|زُرْتُكَ لِإِكْرَامِكَ غَدًا} avec {ar|لِ} ?" },
+      "choices": [
+        { "fr": "Parce que l'honneur rendu aura lieu demain, pas au moment de la visite" },
+        { "fr": "Parce que « t'honorer » n'est pas un nom" },
+        { "fr": "Parce que le nom d'action est au pluriel" }
+      ],
+      "answer": 0,
+      "explain": "Le verbe est au passé et l'honneur sera rendu demain : la condition du « même moment » manque."
+    },
+    {
+      "id": "medine-t4.l12.grammar-3#5",
+      "type": "fill_gap",
+      "sentence": "زُرْتُكَ {0}.",
+      "fr": "Je t'ai rendu visite à cause de ta maladie.",
+      "gaps": [ { "answers": ["لِمَرَضِكَ"] } ],
+      "options": ["لِمَرَضِكَ", "مَرَضَكَ", "مَرَضًا"],
+      "explain": "Une condition manque (le même sujet) : {ar|لِ} + le nom au génitif, {ar|لِمَرَضِكَ}. {ar|مَرَضَكَ} et {ar|مَرَضًا} sont à l'accusatif, sans {ar|لِ} : ils voudraient dire autre chose."
+    },
+    {
+      "id": "medine-t4.l12.grammar-3#6",
+      "type": "true_false",
+      "statement": { "fr": "Quand une condition manque, le nom d'action se met au génitif après {ar|لِ}." },
+      "answer": true,
+      "explain": "C'est la règle du professeur : {ar|وَجَبَ جَرُّ الْمَصْدَرِ بِحَرْفِ الْجَرِّ لِ}."
+    },
+    {
+      "id": "medine-t4.l12.grammar-3#7",
+      "type": "order",
+      "fr": "Je t'ai rendu visite pour t'honorer demain.",
+      "answers": [["زُرْتُكَ", "لِإِكْرَامِكَ", "غَدًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe, puis {ar|لِإِكْرَامِكَ} (le nom d'action au génitif, avec {ar|لِ}), puis {ar|غَدًا}."
+    },
+    {
+      "id": "medine-t4.l12.grammar-3#8",
+      "type": "question",
+      "prompt": { "fr": "Selon le professeur, pourquoi dit-on {ar|زُرْتُكَ لِأَكْلِ الطَّعَامِ} avec {ar|لِ} ?" },
+      "choices": [
+        { "fr": "Parce que manger est un geste du corps, pas une œuvre du cœur" },
+        { "fr": "Parce que la nourriture est au pluriel" },
+        { "fr": "Parce que la visite a eu lieu demain" }
+      ],
+      "answer": 0,
+      "explain": "La première condition manque : manger est un geste du corps, pas une œuvre du cœur."
+    },
+    {
+      "id": "medine-t4.l12.grammar-3#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je suis allé à la mosquée pour prier.",
+      "answers": ["ذَهَبْتُ إِلَى الْمَسْجِدِ لِلصَّلَاةِ.", "ذَهَبْتُ إِلَى الْمَسْجِدِ لِأُصَلِّيَ."],
+      "explain": "Prier, comme manger, est ici un geste du corps, pas une œuvre du cœur : on met {ar|لِ} devant le nom d'action ({ar|لِلصَّلَاةِ}) ou devant un verbe au présent à l'accusatif ({ar|لِأُصَلِّيَ}, le {ar|لِ} du tome 2)."
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "id": "medine-t4.l12.vocab-1",
+  "type": "vocabulary",
+  "title": "Les mots du cœur",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l12.vocab-1#1",
+      "type": "tip",
+      "title": "Les mots du cœur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand on dit **pourquoi** on fait une chose, c'est souvent à cause d'un sentiment : l'amour, l'envie, la crainte. Voici les noms que tu vas rencontrer dans ce chapitre. Tu connais déjà {ar|خَوْفٌ} (« la peur », chapitre 4) ; les autres sont nouveaux."
+        },
+        {
+          "type": "table",
+          "header": ["Un sentiment qui attire", "Un sentiment qui fait craindre"],
+          "rows": [
+            [
+              "{ar|مَحَبَّةٌ}, {ar|حُبٌّ}, {ar|رَغْبَةٌ}",
+              "{ar|خَوْفٌ}, {ar|رَهْبَةٌ}, {ar|مَخَافَةٌ}, {ar|خَشْيَةٌ}"
+            ]
+          ]
+        }
+      ]
+    },
+    { "id": "medine-t4.l12.vocab-1#2", "type": "present", "item": "w:mahabba" },
+    { "id": "medine-t4.l12.vocab-1#3", "type": "present", "item": "w:hubb" },
+    {
+      "id": "medine-t4.l12.vocab-1#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:hubb",
+      "distractors": ["w:khawf", "w:kalb"]
+    },
+    { "id": "medine-t4.l12.vocab-1#5", "type": "present", "item": "w:raghba" },
+    { "id": "medine-t4.l12.vocab-1#6", "type": "present", "item": "w:rahba" },
+    {
+      "id": "medine-t4.l12.vocab-1#7",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:rahba",
+      "distractors": ["w:mahabba", "w:raghba"]
+    },
+    { "id": "medine-t4.l12.vocab-1#8", "type": "present", "item": "w:makhafa" },
+    { "id": "medine-t4.l12.vocab-1#9", "type": "present", "item": "w:khashya" },
+    {
+      "id": "medine-t4.l12.vocab-1#10",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ رَهْبَةٍ؟" },
+      "choices": [ { "ar": "خَوْفٌ" }, { "ar": "مَحَبَّةٌ" }, { "ar": "كَلْبٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le synonyme de {ar|رَهْبَةٌ} ?",
+      "explain": "Le professeur donne {ar|خَوْفٌ} comme synonyme de {ar|رَهْبَةٌ}. {ar|مَحَبَّةٌ} est l'amour, {ar|كَلْبٌ} est un chien."
+    },
+    {
+      "id": "medine-t4.l12.vocab-1#11",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ مَحَبَّةٍ؟" },
+      "choices": [ { "ar": "حُبٌّ" }, { "ar": "خَوْفٌ" }, { "ar": "بَيْتٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le synonyme de {ar|مَحَبَّةٌ} ?",
+      "explain": "{ar|مَحَبَّةٌ} et {ar|حُبٌّ} sont deux noms de l'amour. {ar|خَوْفٌ} est la peur, {ar|بَيْتٌ} est une maison."
+    },
+    {
+      "id": "medine-t4.l12.vocab-1#12",
+      "type": "sort",
+      "categories": [ { "fr": "Un sentiment qui attire" }, { "fr": "Un sentiment qui fait craindre" } ],
+      "cards": [
+        { "item": "w:mahabba", "category": 0 },
+        { "item": "w:rahba", "category": 1 },
+        { "item": "w:raghba", "category": 0 },
+        { "item": "w:makhafa", "category": 1 },
+        { "item": "w:khawf", "category": 1 },
+        { "item": "w:hubb", "category": 0 }
+      ],
+      "instruction": "Classe ces sentiments.",
+      "explain": "L'amour ({ar|مَحَبَّةٌ}, {ar|حُبٌّ}) et l'envie ({ar|رَغْبَةٌ}) attirent vers une chose ; la crainte ({ar|رَهْبَةٌ}, {ar|مَخَافَةٌ}, {ar|خَوْفٌ}) en éloigne."
+    },
+    {
+      "id": "medine-t4.l12.vocab-1#13",
+      "type": "fill_gap",
+      "sentence": "عِنْدِي {0} فِي السَّفَرِ.",
+      "fr": "J'ai envie de voyager.",
+      "gaps": [ { "answers": ["رَغْبَةٌ"] } ],
+      "options": ["رَغْبَةٌ", "رَهْبَةٌ", "كَلْبٌ"],
+      "explain": "{ar|رَغْبَةٌ فِي} + un nom veut dire « l'envie de… ». {ar|رَهْبَةٌ} serait « la crainte »."
+    },
+    { "id": "medine-t4.l12.vocab-1#14", "type": "typing", "ask": "fr", "item": "w:raghba" }
+  ]
+}

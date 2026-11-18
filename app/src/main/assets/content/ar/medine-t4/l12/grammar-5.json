@@ -1,0 +1,128 @@
+{
+  "id": "medine-t4.l12.grammar-5",
+  "type": "grammar",
+  "title": "Encourager ou reprocher",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t4.l12.grammar-5#1",
+      "type": "tip",
+      "title": "{ar|هَلَّا} : encourager ou reprocher",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le texte du livre contient deux fois la particule {ar|هَلَّا}. Elle sert à **pousser** quelqu'un **à agir**, ou à lui **reprocher** de ne pas l'avoir fait. Le professeur l'appelle {ar|حَرْفُ التَّحْضِيضِ وَالتَّنْدِيمِ}. Tout dépend du verbe qui la suit :"
+        },
+        {
+          "type": "table",
+          "header": ["Après {ar|هَلَّا}", "Le sens", "L'exemple du professeur"],
+          "rows": [
+            [
+              "un verbe au **présent**",
+              "encourager ({ar|التَّحْضِيضُ})",
+              "{ar|هَلَّا تَزُورُنِي.} (« et si tu me rendais visite ? »)"
+            ],
+            [
+              "un verbe au **passé**",
+              "reprocher ({ar|التَّنْدِيمُ})",
+              "{ar|هَلَّا اجْتَهَدْتَ.} (« que n'as-tu fait des efforts ! »)"
+            ]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "إِذَا دَخَلَتْ عَلَى الْمُضَارِعِ فَهِيَ لِلْحَضِّ عَلَى الْعَمَلِ.",
+          "fr": "Si elle entre sur un verbe au présent, elle sert à inciter à agir."
+        },
+        {
+          "type": "resume",
+          "ar": "وَإِذَا دَخَلَتْ عَلَى الْمَاضِي كَانَتْ لِجَعْلِ الْفَاعِلِ يَنْدَمُ عَلَى فَوَاتِ الْأَمْرِ.",
+          "fr": "Et si elle entre sur un verbe au passé, elle sert à faire regretter à celui qui agit ce qu'il a laissé échapper."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Nouveaux dans ces phrases : {ar|الْحَضُّ} (« l'incitation »), {ar|جَعْلٌ} (« le fait de rendre ») et {ar|يَنْدَمُ} (« il regrette »). {ar|فَوَاتُ الْأَمْرِ}, c'est « le fait de laisser échapper la chose » : le nom d'action de {ar|فَاتَ}."
+        },
+        {
+          "type": "note",
+          "tone": "culture",
+          "text": "Le professeur cite d'autres particules du même genre : {ar|أَلَّا}, {ar|أَلَا}, {ar|لَوْمَا}, {ar|لَوْلَا}. Exemple : {ar|أَلَا تَتُوبُ مِنْ ذَنْبِكَ؟} (« ne te repentiras-tu pas de ton péché ? »). Tu connais {ar|لَوْلَا} et {ar|لَوْمَا} avec le sens « sans… » (chapitre 5) ; devant un verbe, elles prennent le sens du reproche ou de l'encouragement. {ar|أَلَّا} et {ar|أَلَا} s'écrivent comme deux particules du tome 2 (« de ne pas », chapitre 18 ; « n'… pas ? », chapitre 15) : c'est le sens de la phrase qui les distingue."
+        }
+      ]
+    },
+    { "id": "medine-t4.l12.grammar-5#2", "type": "present", "item": "w:halla-tahdid" },
+    { "id": "medine-t4.l12.grammar-5#3", "type": "present", "item": "w:tahdid" },
+    {
+      "id": "medine-t4.l12.grammar-5#4",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|هَلَّا تَزُورُنِي} ?" },
+      "choices": [
+        { "fr": "Et si tu me rendais visite ? (une invitation)" },
+        { "fr": "Que ne m'as-tu rendu visite ! (un reproche)" },
+        { "fr": "Est-ce que tu me rends visite ? (une simple question)" }
+      ],
+      "answer": 0,
+      "explain": "{ar|هَلَّا} devant un verbe au présent ({ar|تَزُورُنِي}) encourage à agir. Le reproche demanderait un verbe au passé ; une simple question s'écrit avec {ar|هَلْ} (sans shadda)."
+    },
+    { "id": "medine-t4.l12.grammar-5#5", "type": "present", "item": "w:tandim" },
+    {
+      "id": "medine-t4.l12.grammar-5#6",
+      "type": "sort",
+      "categories": [ { "ar": "التَّحْضِيضُ" }, { "ar": "التَّنْدِيمُ" } ],
+      "cards": [
+        { "ar": "هَلَّا تَكْتُبُ الْوَاجِبَ.", "category": 0 },
+        { "ar": "هَلَّا حَضَرْتَ الدَّرْسَ.", "category": 1 },
+        { "ar": "هَلَّا تَقْرَأُ الْقُرْآنَ.", "category": 0 },
+        { "ar": "هَلَّا اجْتَهَدْتَ.", "category": 1 },
+        { "ar": "هَلَّا تَذْهَبُ إِلَى الْمَسْجِدِ.", "category": 0 },
+        { "ar": "هَلَّا قَرَأْتَ الْكِتَابَ.", "category": 1 }
+      ],
+      "instruction": "Classe ces phrases : encourager ou reprocher ?",
+      "explain": "Devant un verbe au présent ({ar|تَكْتُبُ}, {ar|تَقْرَأُ}, {ar|تَذْهَبُ}) : {ar|التَّحْضِيضُ}. Devant un verbe au passé ({ar|حَضَرْتَ}, {ar|اجْتَهَدْتَ}, {ar|قَرَأْتَ}) : {ar|التَّنْدِيمُ}."
+    },
+    {
+      "id": "medine-t4.l12.grammar-5#7",
+      "type": "spot",
+      "instruction": "Touche la particule d'exhortation ou de reproche.",
+      "instructionAr": "عَيِّنْ حَرْفَ التَّحْضِيضِ وَالتَّنْدِيمِ.",
+      "words": ["هَلَّا", "كَتَبْتَ", "الْوَاجِبَ."],
+      "answers": [0],
+      "fr": "Que n'as-tu écrit les devoirs !",
+      "explain": "{ar|هَلَّا} est la particule. Devant le verbe au passé {ar|كَتَبْتَ}, elle exprime le reproche."
+    },
+    {
+      "id": "medine-t4.l12.grammar-5#8",
+      "type": "fill_gap",
+      "sentence": "هَلَّا {0} الْقُرْآنَ.",
+      "fr": "Que n'as-tu lu le Coran ! (un reproche)",
+      "gaps": [ { "answers": ["قَرَأْتَ"] } ],
+      "options": ["قَرَأْتَ", "تَقْرَأُ", "اِقْرَأْ"],
+      "explain": "Pour reprocher, le verbe qui suit {ar|هَلَّا} est au passé : {ar|قَرَأْتَ}. {ar|تَقْرَأُ} (présent) encouragerait ; l'impératif {ar|اِقْرَأْ} ne s'emploie pas après {ar|هَلَّا}."
+    },
+    {
+      "id": "medine-t4.l12.grammar-5#9",
+      "type": "question",
+      "prompt": { "fr": "Quel verbe suit {ar|هَلَّا} quand on veut reprocher ?" },
+      "choices": [ { "fr": "Un verbe au passé" }, { "fr": "Un verbe au présent" }, { "fr": "Un verbe à l'impératif" } ],
+      "answer": 0,
+      "explain": "Le professeur dit : devant le passé, {ar|هَلَّا} sert à faire regretter ce qu'on a laissé échapper ({ar|التَّنْدِيمُ})."
+    },
+    {
+      "id": "medine-t4.l12.grammar-5#10",
+      "type": "order",
+      "fr": "Et si tu me rendais visite ?",
+      "answers": [["هَلَّا", "تَزُورُنِي"]],
+      "punctuation": "؟",
+      "explain": "{ar|هَلَّا} + un verbe au présent : une invitation à agir."
+    },
+    {
+      "id": "medine-t4.l12.grammar-5#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Que n'as-tu écrit les devoirs !",
+      "answers": ["هَلَّا كَتَبْتَ الْوَاجِبَ.", "هَلَّا كَتَبْتَ الْوَاجِبَاتِ."],
+      "explain": "{ar|هَلَّا} + un verbe au passé ({ar|كَتَبْتَ}, à un homme ; à une femme, {ar|كَتَبْتِ}, qui ne change que la dernière voyelle) + le complément d'objet {ar|الْوَاجِبَ}."
+    }
+  ]
+}

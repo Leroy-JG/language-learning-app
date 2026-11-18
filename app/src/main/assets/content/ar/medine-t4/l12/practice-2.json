@@ -1,0 +1,116 @@
+{
+  "id": "medine-t4.l12.practice-2",
+  "type": "grammar",
+  "title": "Exercices 2 et 3 : relever les compléments de cause",
+  "icon": "pen",
+  "screens": [
+    {
+      "id": "medine-t4.l12.practice-2#1",
+      "type": "tip",
+      "title": "Exercices 2 et 3 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Exercice 2 : dans {ar|اشْتَرَيْتُ الْكِتَابَ حُبًّا لِلنَّحْوِ} (« j'ai acheté le livre par amour de la grammaire »), le livre dit que {ar|حُبًّا} est le complément de cause. Exercice 3 : il demande de relever, dans le texte, les compléments de cause. Fais-le phrase par phrase."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l12.practice-2#2",
+      "type": "spot",
+      "instruction": "Touche le complément de cause.",
+      "instructionAr": "عَيِّنِ الْمَفْعُولَ لِأَجْلِهِ.",
+      "words": ["اشْتَرَيْتُ", "الْكِتَابَ", "حُبًّا", "لِلنَّحْوِ."],
+      "answers": [2],
+      "fr": "J'ai acheté le livre par amour de la grammaire.",
+      "explain": "{ar|حُبًّا} dit pourquoi j'ai acheté le livre. {ar|الْكِتَابَ} est le complément d'objet (ce qui est acheté), à l'accusatif aussi."
+    },
+    {
+      "id": "medine-t4.l12.practice-2#3",
+      "type": "question",
+      "prompt": {
+        "fr": "Dans {ar|اشْتَرَيْتُ الْكِتَابَ حُبًّا لِلنَّحْوِ}, pourquoi {ar|الْكِتَابَ} n'est-il pas le complément de cause ?"
+      },
+      "choices": [
+        { "fr": "C'est le complément d'objet : ce que j'ai acheté" },
+        { "fr": "Parce qu'il est au génitif" },
+        { "fr": "Parce que c'est un verbe" }
+      ],
+      "answer": 0,
+      "explain": "{ar|الْكِتَابَ} répond à « quoi ? », pas à « pourquoi ? » : c'est le complément d'objet, ce que l'action touche."
+    },
+    {
+      "id": "medine-t4.l12.practice-2#4",
+      "type": "spot",
+      "instruction": "Touche le complément de cause.",
+      "instructionAr": "عَيِّنِ الْمَفْعُولَ لِأَجْلِهِ.",
+      "words": ["إِنَّمَا", "أَفْعَلُ", "ذٰلِكَ", "خَوْفًا", "مِنْ", "فَوَاتِ", "الْمَوْعِدِ."],
+      "answers": [3],
+      "fr": "Je ne fais cela que par peur de rater le rendez-vous.",
+      "context": { "dialogue": "medine-t4.l12.dialogue-1#1" },
+      "explain": "{ar|خَوْفًا} est le sentiment qui explique l'action ; {ar|فَوَاتِ} est le nom d'action de {ar|فَاتَ}, au génitif après {ar|مِنْ}."
+    },
+    {
+      "id": "medine-t4.l12.practice-2#5",
+      "type": "question",
+      "prompt": { "ar": "مَا الْمَفْعُولُ لِأَجْلِهِ فِي: حَضَرْتُ حُبًّا لِلنَّحْوِ؟" },
+      "choices": [ { "ar": "حُبًّا" }, { "ar": "لِلنَّحْوِ" }, { "ar": "حَضَرْتُ" } ],
+      "answer": 0,
+      "hint": "Dans {ar|حَضَرْتُ حُبًّا لِلنَّحْوِ}, quel est le complément de cause ?",
+      "context": { "dialogue": "medine-t4.l12.dialogue-1#1" },
+      "explain": "{ar|حُبًّا} est à l'accusatif : c'est le complément de cause. {ar|لِلنَّحْوِ} (au génitif, après {ar|لِ}) dit ce qu'on aime."
+    },
+    {
+      "id": "medine-t4.l12.practice-2#6",
+      "type": "spot",
+      "instruction": "Touche les deux compléments de cause.",
+      "words": ["إِنَّمَا", "يَدْرُسُ", "رَغْبَةً", "فِي", "الْعِلْمِ،", "لَا", "رَهْبَةً", "مِنَ", "الِامْتِحَانِ."],
+      "answers": [2, 6],
+      "fr": "Il n'étudie que par désir de la science, et non par crainte de l'examen.",
+      "context": { "dialogue": "medine-t4.l12.dialogue-1#1" },
+      "explain": "{ar|رَغْبَةً} est le premier complément de cause ; {ar|رَهْبَةً}, relié par {ar|لَا}, prend le même cas : c'est le second."
+    },
+    {
+      "id": "medine-t4.l12.practice-2#7",
+      "type": "fill_gap",
+      "sentence": "يَجْعَلُونَ أَصَابِعَهُمْ فِي آذَانِهِمْ مِنَ الصَّوَاعِقِ {0} الْمَوْتِ.",
+      "fr": "Ils mettent leurs doigts dans leurs oreilles, à cause de la foudre, par crainte de la mort.",
+      "gaps": [ { "answers": ["حَذَرَ"] } ],
+      "options": ["حَذَرَ", "كِتَابًا", "جَالِسًا"],
+      "context": { "dialogue": "medine-t4.l12.dialogue-2#1" },
+      "explain": "{ar|حَذَرَ الْمَوْتِ} (« par crainte de la mort ») est un complément de cause annexé : {ar|حَذَرَ} garde la fatha et perd le tanwin."
+    },
+    {
+      "id": "medine-t4.l12.practice-2#8",
+      "type": "spot",
+      "instruction": "Touche le premier mot du complément de cause.",
+      "words": ["وَلَا", "تَقْتُلُوا", "أَوْلَادَكُمْ", "خَشْيَةَ", "إِمْلَاقٍ"],
+      "answers": [3],
+      "fr": "Et ne tuez pas vos enfants par crainte de la misère.",
+      "context": { "dialogue": "medine-t4.l12.dialogue-2#1" },
+      "explain": "{ar|خَشْيَةَ إِمْلَاقٍ} est un complément de cause annexé : son premier terme est {ar|خَشْيَةَ}, qui garde la fatha. {ar|أَوْلَادَكُمْ} est le complément d'objet."
+    },
+    {
+      "id": "medine-t4.l12.practice-2#9",
+      "type": "spot",
+      "instruction": "Touche le premier mot du complément de cause.",
+      "words": ["إِنَّمَا", "أَصْبِرُ", "عَلَيْهِ", "قَصْدَ", "الْإِصْلَاحِ."],
+      "answers": [3],
+      "fr": "Je ne fais que patienter avec lui dans le but de le corriger.",
+      "context": { "dialogue": "medine-t4.l12.dialogue-3#1" },
+      "explain": "{ar|قَصْدَ الْإِصْلَاحِ} est un complément de cause annexé : son premier terme est {ar|قَصْدَ}, qui garde la fatha."
+    },
+    {
+      "id": "medine-t4.l12.practice-2#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai acheté le livre par amour de la grammaire.",
+      "answers": [
+        "اشْتَرَيْتُ الْكِتَابَ حُبًّا لِلنَّحْوِ.",
+        "اشْتَرَيْتُ الْكِتَابَ لِحُبِّ النَّحْوِ.",
+        "اشْتَرَيْتُ الْكِتَابَ مَحَبَّةً لِلنَّحْوِ."
+      ],
+      "explain": "{ar|اشْتَرَيْتُ الْكِتَابَ} + le complément de cause {ar|حُبًّا} (ou {ar|مَحَبَّةً}) + {ar|لِلنَّحْوِ}. Avec {ar|لِ}, on dit {ar|لِحُبِّ النَّحْوِ}."
+    }
+  ]
+}

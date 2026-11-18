@@ -1,0 +1,104 @@
+{
+  "id": "medine-t4.l12.vocab-2",
+  "type": "vocabulary",
+  "title": "Le premier tableau du professeur",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.l12.vocab-2#1",
+      "type": "tip",
+      "title": "Le tableau du professeur (1)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne un tableau de vocabulaire : le mot, son pluriel, son synonyme. Voici ses sept lignes. Un mot t'est connu : {ar|إِنَّمَا} (tome 2, « seulement » ; le professeur le traduit « certes, uniquement »). Le mot {ar|مَنٌّ} n'a pas de carte : il est rare, et tu le retrouveras dans un verset."
+        },
+        {
+          "type": "table",
+          "header": ["Le mot", "Pluriel", "Synonyme", "Sens"],
+          "rows": [
+            ["{ar|فَيْنَةٌ}", "{ar|فَيْنَاتٌ}", "{ar|لَحْظَةٌ}, {ar|حِينٌ}", "un moment, un instant"],
+            ["{ar|مِثَالِيٌّ}", "—", "{ar|نَمُوذَجِيٌّ}", "exemplaire"],
+            ["{ar|إِنَّمَا}", "—", "—", "seulement (déjà appris)"],
+            ["{ar|مَنٌّ}", "—", "—", "le reproche d'un bienfait (rappeler à quelqu'un ce qu'on a fait pour lui)"],
+            ["{ar|أَذًى}", "—", "{ar|ضَرَرٌ}", "un mal, une nuisance"],
+            ["{ar|جَنْبٌ}", "{ar|جُنُوبٌ}", "—", "un côté, un flanc"],
+            ["{ar|مَضْجَعٌ}", "{ar|مَضَاجِعُ}", "{ar|مَأْوًى}, {ar|مَرْقَدٌ}", "un lit, une couche"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Pour {ar|مَضْجَعٌ}, le professeur note aussi {ar|مَأْوًى} (« un abri », mot connu) : son sens est plus large. La carte ne garde que {ar|مَرْقَدٌ}."
+        }
+      ]
+    },
+    { "id": "medine-t4.l12.vocab-2#2", "type": "present", "item": "w:fayna" },
+    { "id": "medine-t4.l12.vocab-2#3", "type": "present", "item": "w:mithali" },
+    {
+      "id": "medine-t4.l12.vocab-2#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:fayna",
+      "distractors": ["w:bayt", "w:khawf"]
+    },
+    { "id": "medine-t4.l12.vocab-2#5", "type": "present", "item": "w:janb" },
+    { "id": "medine-t4.l12.vocab-2#6", "type": "present", "item": "w:madjaa" },
+    { "id": "medine-t4.l12.vocab-2#7", "type": "present", "item": "w:adha-harm" },
+    {
+      "id": "medine-t4.l12.vocab-2#8",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:janb", "w:madjaa", "w:mithali", "w:fayna"]
+    },
+    {
+      "id": "medine-t4.l12.vocab-2#9",
+      "type": "question",
+      "prompt": { "ar": "مَا جَمْعُ جَنْبٍ؟" },
+      "choices": [ { "ar": "جُنُوبٌ" }, { "ar": "كُتُبٌ" }, { "ar": "رِجَالٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le pluriel de {ar|جَنْبٌ} ?",
+      "explain": "Le professeur donne {ar|جُنُوبٌ} comme pluriel de {ar|جَنْبٌ}. {ar|كُتُبٌ} est le pluriel de {ar|كِتَابٌ}, {ar|رِجَالٌ} celui de {ar|رَجُلٌ}."
+    },
+    {
+      "id": "medine-t4.l12.vocab-2#10",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ مِثَالِيٍّ؟" },
+      "choices": [ { "ar": "نَمُوذَجِيٌّ" }, { "ar": "جَدِيدٌ" }, { "ar": "كَبِيرٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le synonyme de {ar|مِثَالِيٌّ} ?",
+      "explain": "Le professeur note {ar|نَمُوذَجِيٌّ} (« exemplaire, modèle ») comme synonyme de {ar|مِثَالِيٌّ}."
+    },
+    {
+      "id": "medine-t4.l12.vocab-2#11",
+      "type": "fill_gap",
+      "sentence": "قَامَ الطِّفْلُ مِنْ {0}.",
+      "fr": "L'enfant s'est levé de son lit.",
+      "gaps": [ { "answers": ["مَضْجَعِهِ"] } ],
+      "options": ["مَضْجَعِهِ", "جَنْبِهِ", "مِثَالِيٍّ"],
+      "explain": "{ar|مَضْجَعٌ} est l'endroit où l'on se couche : {ar|مِنْ مَضْجَعِهِ} (« de son lit »). {ar|جَنْبِهِ} serait « de son côté » : on ne se lève pas de son côté ; {ar|مِثَالِيٍّ} est un adjectif."
+    },
+    {
+      "id": "medine-t4.l12.vocab-2#12",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ أَذًى؟" },
+      "choices": [ { "ar": "ضَرَرٌ" }, { "ar": "بَيْتٌ" }, { "ar": "حُبٌّ" } ],
+      "answer": 0,
+      "hint": "Quel est le synonyme de {ar|أَذًى} ?",
+      "explain": "Le professeur note {ar|ضَرَرٌ} (« un dommage, un tort ») comme synonyme de {ar|أَذًى}."
+    },
+    {
+      "id": "medine-t4.l12.vocab-2#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'enfant a dormi sur le côté.",
+      "answers": [
+        "نَامَ الطِّفْلُ عَلَى جَنْبِهِ.",
+        "نَامَ الْوَلَدُ عَلَى جَنْبِهِ.",
+        "نَامَ الطِّفْلُ عَلَى الْجَنْبِ.",
+        "نَامَ الْوَلَدُ عَلَى الْجَنْبِ."
+      ],
+      "explain": "{ar|نَامَ} (« il a dormi ») + {ar|عَلَى جَنْبِهِ} (« sur son côté »)."
+    }
+  ]
+}
