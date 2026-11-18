@@ -1,0 +1,97 @@
+{
+  "id": "medine-t4.l13.revue-1",
+  "type": "review",
+  "title": "Un rappel : la précision",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.l13.revue-1#1",
+      "type": "tip",
+      "title": "La précision, déjà rencontrée",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tu connais déjà la **précision** ({ar|التَّمْيِيزُ}) : un nom **indéfini**, à l'**accusatif**, qui dit de quoi on parle ou en quoi. Tu l'as rencontrée à trois endroits :"
+        },
+        {
+          "type": "table",
+          "header": ["Où ?", "Exemple", "Ce que la précision dit"],
+          "rows": [
+            ["après un nombre de 11 à 99", "{ar|لِي ثَلَاثَةَ عَشَرَ كِتَابًا.}", "treize quoi ? des livres"],
+            ["après {ar|كَمْ} qui demande", "{ar|كَمْ كِتَابًا قَرَأْتَ؟}", "combien de quoi ? de livres"],
+            ["avec le comparatif", "{ar|أَنَا أَكْبَرُ مِنْكَ سِنًّا.}", "plus grand en quoi ? en âge"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Ce chapitre étudie la précision en détail : ses deux sortes, les mesures qu'elle explique, et la façon de l'écrire."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l13.revue-1#2",
+      "type": "spot",
+      "instruction": "Touche la précision.",
+      "instructionAr": "عَيِّنِ التَّمْيِيزَ.",
+      "words": ["لِي", "ثَلَاثَةَ", "عَشَرَ", "كِتَابًا."],
+      "answers": [3],
+      "fr": "J'ai treize livres.",
+      "explain": "{ar|كِتَابًا} dit de quoi il s'agit : treize quoi ? des livres. C'est la précision : un nom indéfini, au singulier, à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l13.revue-1#3",
+      "type": "question",
+      "prompt": { "fr": "Après un nombre de 11 à 99, comment est la précision ?" },
+      "choices": [
+        { "fr": "Au singulier, indéfinie, à l'accusatif" },
+        { "fr": "Au pluriel, définie, au nominatif" },
+        { "fr": "Au duel, indéfinie, au génitif" }
+      ],
+      "answer": 0,
+      "explain": "Après un nombre de 11 à 99, le nom compté est au singulier, indéfini et à l'accusatif : {ar|ثَلَاثَةَ عَشَرَ كِتَابًا}."
+    },
+    {
+      "id": "medine-t4.l13.revue-1#4",
+      "type": "fill_gap",
+      "sentence": "كَمْ {0} قَرَأْتَ؟",
+      "fr": "Combien de livres as-tu lus ?",
+      "gaps": [ { "answers": ["كِتَابًا"] } ],
+      "options": ["كِتَابًا", "الْكِتَابِ", "كِتَابَانِ"],
+      "explain": "Après {ar|كَمْ} qui demande, le nom est au singulier, indéfini, à l'accusatif : {ar|كِتَابًا}."
+    },
+    {
+      "id": "medine-t4.l13.revue-1#5",
+      "type": "true_false",
+      "statement": { "ar": "التَّمْيِيزُ اسْمٌ نَكِرَةٌ.", "fr": "La précision est un nom indéfini." },
+      "answer": true,
+      "explain": "Selon la définition du professeur, la précision est un nom indéfini : on dit {ar|ثَلَاثَةَ عَشَرَ كِتَابًا}, pas {ar|ثَلَاثَةَ عَشَرَ الْكِتَابَ}."
+    },
+    {
+      "id": "medine-t4.l13.revue-1#6",
+      "type": "order",
+      "fr": "J'ai acheté vingt stylos.",
+      "answers": [["اِشْتَرَيْتُ", "عِشْرِينَ", "قَلَمًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le nombre, puis la précision {ar|قَلَمًا} : indéfinie, au singulier, à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l13.revue-1#7",
+      "type": "spot",
+      "instruction": "Touche la précision.",
+      "instructionAr": "عَيِّنِ التَّمْيِيزَ.",
+      "words": ["أَنَا", "أَصْغَرُ", "مِنْكَ", "سِنًّا."],
+      "answers": [3],
+      "fr": "Je suis plus jeune que toi.",
+      "explain": "{ar|سِنًّا} dit en quoi je suis plus jeune : en âge. C'est la précision."
+    },
+    {
+      "id": "medine-t4.l13.revue-1#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Tu es plus âgé que moi.",
+      "answers": ["أَنْتَ أَكْبَرُ مِنِّي سِنًّا.", "أَنْتَ أَكْبَرُ مِنِّي."],
+      "explain": "{ar|أَنْتَ أَكْبَرُ مِنِّي} + la précision {ar|سِنًّا} (« en âge »), à l'accusatif."
+    }
+  ]
+}

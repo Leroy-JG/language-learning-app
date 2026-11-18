@@ -1,0 +1,101 @@
+{
+  "id": "medine-t4.l13.practice-1",
+  "type": "grammar",
+  "title": "Exercice 1 : trois questions sur le texte",
+  "icon": "pen",
+  "screens": [
+    {
+      "id": "medine-t4.l13.practice-1#1",
+      "type": "tip",
+      "title": "Exercice 1 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre pose trois questions sur le texte « Les affiches de grammaire ». Réponds d'abord en choisissant, puis en écrivant."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans les réponses, tu retrouves la précision de la chose : {ar|مِتْرَيْنِ وَرَقًا} (deux mètres de papier)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l13.practice-1#2",
+      "type": "question",
+      "prompt": { "ar": "مَا الْأَشْيَاءُ الَّتِي اِشْتَرَاهَا أَحْمَدُ لِصُنْعِ اللَّوْحَاتِ النَّحْوِيَّةِ؟" },
+      "choices": [
+        { "ar": "مِتْرَيْنِ وَرَقًا وَخَمْسَةَ عَشَرَ قَلَمًا" },
+        { "ar": "فَدَّانًا أَرْضًا وَصَاعًا تَمْرًا" },
+        { "ar": "لِتْرَيْنِ لَبَنًا وَرِطْلًا سُكَّرًا" }
+      ],
+      "answer": 0,
+      "hint": "Quelles choses Aḥmad a-t-il achetées pour fabriquer les affiches de grammaire ?",
+      "context": { "dialogue": "medine-t4.l13.dialogue-1#1" },
+      "explain": "Aḥmad dit : {ar|اِشْتَرَيْتُ مِتْرَيْنِ وَرَقًا، وَخَمْسَةَ عَشَرَ قَلَمًا} (deux mètres de papier et quinze stylos)."
+    },
+    {
+      "id": "medine-t4.l13.practice-1#3",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا الْأَشْيَاءُ الَّتِي اِشْتَرَاهَا أَحْمَدُ لِصُنْعِ اللَّوْحَاتِ النَّحْوِيَّةِ؟",
+      "answers": [
+        "مِتْرَيْنِ وَرَقًا وَخَمْسَةَ عَشَرَ قَلَمًا.",
+        "اِشْتَرَى مِتْرَيْنِ وَرَقًا وَخَمْسَةَ عَشَرَ قَلَمًا.",
+        "اِشْتَرَى أَحْمَدُ مِتْرَيْنِ وَرَقًا وَخَمْسَةَ عَشَرَ قَلَمًا.",
+        "اِشْتَرَيْتُ مِتْرَيْنِ وَرَقًا وَخَمْسَةَ عَشَرَ قَلَمًا.",
+        "اِشْتَرَيْتُ مِتْرَيْنِ وَرَقًا وَخَمْسَةَ عَشَرَ قَلَمًا بِأَحْجَامٍ وَأَلْوَانٍ مُخْتَلِفَةٍ."
+      ],
+      "fr": "Deux mètres de papier et quinze stylos.",
+      "context": { "dialogue": "medine-t4.l13.dialogue-1#1" },
+      "explain": "Deux mètres de papier ({ar|مِتْرَيْنِ وَرَقًا}) et quinze stylos ({ar|خَمْسَةَ عَشَرَ قَلَمًا}) : à chaque fois, une mesure ou un nombre et sa précision."
+    },
+    {
+      "id": "medine-t4.l13.practice-1#4",
+      "type": "question",
+      "prompt": { "ar": "مَنِ الَّذِي كَتَبَ الْآيَاتِ عَلَى السَّبُّورَةِ؟" },
+      "choices": [ { "ar": "أَحْمَدُ" }, { "ar": "عَلِيٌّ" }, { "ar": "زُهَيْرٌ" } ],
+      "answer": 0,
+      "hint": "Qui a écrit les versets sur le tableau ?",
+      "context": { "dialogue": "medine-t4.l13.dialogue-1#1" },
+      "explain": "ʿAlī a passé la main : {ar|لِيَكْتُبْهَا أَحْمَدُ}. C'est donc Aḥmad qui les écrit."
+    },
+    {
+      "id": "medine-t4.l13.practice-1#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَنِ الَّذِي كَتَبَ الْآيَاتِ عَلَى السَّبُّورَةِ؟",
+      "answers": ["أَحْمَدُ.", "كَتَبَهَا أَحْمَدُ.", "أَحْمَدُ كَتَبَهَا.", "كَتَبَ أَحْمَدُ الْآيَاتِ."],
+      "fr": "Aḥmad.",
+      "context": { "dialogue": "medine-t4.l13.dialogue-1#1" },
+      "explain": "C'est Aḥmad qui a écrit les versets : il a une plus belle écriture que ʿAlī."
+    },
+    {
+      "id": "medine-t4.l13.practice-1#6",
+      "type": "true_false",
+      "statement": { "ar": "عَلِيٌّ هُوَ الَّذِي كَتَبَ الْآيَاتِ.", "fr": "C'est ʿAlī qui a écrit les versets." },
+      "answer": false,
+      "explain": "Faux : ʿAlī a demandé à Aḥmad de les écrire ({ar|لِيَكْتُبْهَا أَحْمَدُ})."
+    },
+    {
+      "id": "medine-t4.l13.practice-1#7",
+      "type": "question",
+      "prompt": { "ar": "مَنِ الَّذِي قَرَأَهَا؟" },
+      "choices": [ { "ar": "حَامِدٌ" }, { "ar": "أَحْمَدُ" }, { "ar": "عَلِيٌّ" } ],
+      "answer": 0,
+      "hint": "Qui les a lues ?",
+      "context": { "dialogue": "medine-t4.l13.dialogue-2#1" },
+      "explain": "Zuhayr a désigné Ḥāmid : {ar|لِيَقْرَأْهَا حَامِدٌ}. Ḥāmid a ensuite lu les versets."
+    },
+    {
+      "id": "medine-t4.l13.practice-1#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَنِ الَّذِي قَرَأَهَا؟",
+      "answers": ["حَامِدٌ.", "قَرَأَهَا حَامِدٌ.", "حَامِدٌ قَرَأَهَا.", "قَرَأَ حَامِدٌ الْآيَاتِ."],
+      "fr": "Ḥāmid.",
+      "context": { "dialogue": "medine-t4.l13.dialogue-2#1" },
+      "explain": "C'est Ḥāmid qui a lu les versets."
+    }
+  ]
+}

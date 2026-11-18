@@ -1,0 +1,103 @@
+{
+  "id": "medine-t4.l13.practice-7",
+  "type": "grammar",
+  "title": "Exercice 7 : les noms d'action sur une même mesure",
+  "icon": "pen",
+  "screens": [
+    {
+      "id": "medine-t4.l13.practice-7#1",
+      "type": "tip",
+      "title": "Exercice 7 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre part du mot {ar|صُنْعٌ} (« la fabrication »), nom d'action du verbe {ar|صَنَعَ يَصْنَعُ}, sur la mesure {ar|فُعْلٌ} : une damma sur la 1ʳᵉ lettre, un sukun sur la 2ᵉ. Il demande les noms d'action de cinq verbes sur la même mesure :"
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "Sens"],
+          "rows": [
+            ["{ar|شَرِبَ}", "il a bu"],
+            ["{ar|شَكَرَ}", "il a remercié"],
+            ["{ar|وَدَّ}", "il a souhaité"],
+            ["{ar|زَهِدَ}", "il a renoncé (à une chose), s'en est détourné"],
+            ["{ar|سَكِرَ}", "il a été ivre"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Pour certains de ces verbes, il existe d'autres noms d'action. L'exercice demande seulement celui de la mesure {ar|فُعْلٌ}. Comme la correction ne regarde pas les voyelles, vérifie la damma et le sukun toi-même."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l13.practice-7#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "شَرِبَ",
+      "answers": ["شُرْبٌ"],
+      "fr": "il a bu",
+      "instruction": "Écris le nom d'action de ce verbe, sur la mesure {ar|فُعْلٌ}.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ عَلَى وَزْنِ فُعْلٍ.",
+      "explain": "{ar|شَرِبَ} → {ar|شُرْبٌ} : damma, sukun."
+    },
+    {
+      "id": "medine-t4.l13.practice-7#3",
+      "type": "question",
+      "prompt": { "ar": "مَا مَصْدَرُ شَكَرَ عَلَى وَزْنِ فُعْلٍ؟" },
+      "choices": [ { "ar": "شُكْرٌ" }, { "ar": "شَاكِرٌ" }, { "ar": "مَشْكُورٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le nom d'action de {ar|شَكَرَ} sur la mesure {ar|فُعْلٌ} ?",
+      "explain": "{ar|شُكْرٌ} est le nom d'action, sur la mesure {ar|فُعْلٌ} : c'est le « merci ». {ar|شَاكِرٌ} est le participe actif, {ar|مَشْكُورٌ} le participe passif."
+    },
+    {
+      "id": "medine-t4.l13.practice-7#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "وَدَّ",
+      "answers": ["وُدٌّ"],
+      "fr": "il a souhaité",
+      "instruction": "Écris le nom d'action de ce verbe, sur la mesure {ar|فُعْلٌ}.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ عَلَى وَزْنِ فُعْلٍ.",
+      "explain": "{ar|وَدَّ} → {ar|وُدٌّ} : damma sur le {ar|و}, et le {ar|د} porte une shadda (verbe doublé)."
+    },
+    {
+      "id": "medine-t4.l13.practice-7#5",
+      "type": "question",
+      "prompt": { "fr": "Sur la mesure {ar|فُعْلٌ}, quelle voyelle prend la 1ʳᵉ lettre du nom d'action ?" },
+      "choices": [ { "fr": "Une damma" }, { "fr": "Une fatha" }, { "fr": "Une kasra" } ],
+      "answer": 0,
+      "explain": "La mesure {ar|فُعْلٌ} : une damma sur la 1ʳᵉ lettre ({ar|فُ}), un sukun sur la 2ᵉ ({ar|عْ})."
+    },
+    {
+      "id": "medine-t4.l13.practice-7#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "زَهِدَ",
+      "answers": ["زُهْدٌ"],
+      "fr": "il a renoncé",
+      "instruction": "Écris le nom d'action de ce verbe, sur la mesure {ar|فُعْلٌ}.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ عَلَى وَزْنِ فُعْلٍ.",
+      "explain": "{ar|زَهِدَ} → {ar|زُهْدٌ} : damma, sukun."
+    },
+    {
+      "id": "medine-t4.l13.practice-7#7",
+      "type": "true_false",
+      "statement": { "ar": "شُكْرٌ وَصُنْعٌ مِنْ وَزْنٍ وَاحِدٍ.", "fr": "{ar|شُكْرٌ} et {ar|صُنْعٌ} sont de la même mesure." },
+      "answer": true,
+      "explain": "Oui : les deux sont sur la mesure {ar|فُعْلٌ}."
+    },
+    {
+      "id": "medine-t4.l13.practice-7#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "سَكِرَ",
+      "answers": ["سُكْرٌ"],
+      "fr": "il a été ivre",
+      "instruction": "Écris le nom d'action de ce verbe, sur la mesure {ar|فُعْلٌ}.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ عَلَى وَزْنِ فُعْلٍ.",
+      "explain": "{ar|سَكِرَ} → {ar|سُكْرٌ} : damma, sukun."
+    }
+  ]
+}

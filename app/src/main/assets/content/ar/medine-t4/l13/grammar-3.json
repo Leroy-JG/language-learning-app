@@ -1,0 +1,118 @@
+{
+  "id": "medine-t4.l13.grammar-3",
+  "type": "grammar",
+  "title": "Ce qui ressemble à une mesure",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l13.grammar-3#1",
+      "type": "tip",
+      "title": "Un récipient, une paume, un poids d'atome",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur ajoute à la précision de la chose ce qui **ressemble à une mesure** :"
+        },
+        {
+          "type": "resume",
+          "ar": "وَيُلْحَقُ بِهِ الدَّالُّ عَلَى مَا يُشْبِهُ الْمِقْدَارَ.",
+          "fr": "On y joint ce qui indique quelque chose qui ressemble à une mesure."
+        },
+        {
+          "type": "table",
+          "header": ["Ce qui ressemble à une mesure", "Exemple du professeur", "Traduction"],
+          "rows": [
+            [
+              "{ar|قَدْرُ رَاحَةٍ} (la mesure d'une paume)",
+              "{ar|مَا كَانَ فِي السَّمَاءِ قَدْرُ رَاحَةٍ سَحَابًا.}",
+              "Il n'y avait pas dans le ciel l'équivalent d'une paume de nuages."
+            ],
+            ["{ar|جَرَّةٌ} (une jarre)", "{ar|عِنْدِي جَرَّةٌ مَاءً.}", "J'ai une jarre d'eau."],
+            ["{ar|كِيسٌ} (un sachet)", "{ar|أُرِيدُ كِيسًا دَقِيقًا.}", "Je veux un sachet de farine."],
+            [
+              "{ar|مِثْقَالُ ذَرَّةٍ} (le poids d'un atome)",
+              "{ar|فَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ.}",
+              "Celui qui fait le poids d'un atome de bien le verra (Coran 99:7)."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Mots à connaître : {ar|رَاحَةٌ} (la paume de la main), {ar|سَحَابٌ} (des nuages), {ar|جَرَّةٌ} (une jarre, un grand pot). Une jarre, un sachet n'ont pas de mesure exacte, mais ils disent « combien » : on leur ajoute donc, comme à une mesure, un nom qui dit de quoi il s'agit."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l13.grammar-3#2",
+      "type": "spot",
+      "instruction": "Touche la précision.",
+      "instructionAr": "عَيِّنِ التَّمْيِيزَ.",
+      "words": ["عِنْدِي", "جَرَّةٌ", "مَاءً."],
+      "answers": [2],
+      "fr": "J'ai une jarre d'eau.",
+      "explain": "{ar|جَرَّةٌ} dit « combien » sans mesure exacte ; {ar|مَاءً} dit de quoi il s'agit : c'est la précision."
+    },
+    {
+      "id": "medine-t4.l13.grammar-3#3",
+      "type": "question",
+      "prompt": { "ar": "مَا التَّمْيِيزُ فِي: أُرِيدُ كِيسًا دَقِيقًا؟" },
+      "choices": [ { "ar": "دَقِيقًا" }, { "ar": "كِيسًا" }, { "ar": "أُرِيدُ" } ],
+      "answer": 0,
+      "hint": "Quelle est la précision dans : {ar|أُرِيدُ كِيسًا دَقِيقًا} ?",
+      "explain": "{ar|كِيسًا} dit « combien » (un sachet) ; {ar|دَقِيقًا} dit de quoi il s'agit : c'est la précision."
+    },
+    {
+      "id": "medine-t4.l13.grammar-3#4",
+      "type": "fill_gap",
+      "sentence": "أُرِيدُ كِيسًا {0}.",
+      "fr": "Je veux un sachet de farine.",
+      "gaps": [ { "answers": ["دَقِيقًا"] } ],
+      "options": ["دَقِيقًا", "الدَّقِيقَ", "دَقِيقٌ"],
+      "explain": "Le sachet est une quantité vague : la précision {ar|دَقِيقًا} est indéfinie et à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l13.grammar-3#5",
+      "type": "true_false",
+      "statement": {
+        "ar": "خَيْرًا هُوَ التَّمْيِيزُ فِي: مَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا.",
+        "fr": "{ar|خَيْرًا} est la précision dans : « celui qui fait le poids d'un atome de bien »."
+      },
+      "answer": true,
+      "explain": "Oui : le professeur range cette phrase du Coran (99:7) parmi ce qui ressemble à une mesure : le poids d'un atome, puis la précision {ar|خَيْرًا}."
+    },
+    {
+      "id": "medine-t4.l13.grammar-3#6",
+      "type": "order",
+      "fr": "J'ai une jarre d'eau.",
+      "answers": [["عِنْدِي", "جَرَّةٌ", "مَاءً"]],
+      "punctuation": ".",
+      "explain": "{ar|عِنْدِي} (« j'ai »), la jarre, puis la précision {ar|مَاءً}."
+    },
+    {
+      "id": "medine-t4.l13.grammar-3#7",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi peut-on ajouter une précision après {ar|جَرَّةٌ} ?" },
+      "choices": [
+        { "fr": "Parce qu'elle dit une quantité vague, comme une mesure" },
+        { "fr": "Parce qu'elle est un verbe" },
+        { "fr": "Parce qu'elle est un nom défini" }
+      ],
+      "answer": 0,
+      "explain": "Une jarre est comme une mesure : elle dit « combien » sans le dire exactement. La précision dit alors « de quoi »."
+    },
+    {
+      "id": "medine-t4.l13.grammar-3#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je veux un sachet de farine.",
+      "answers": [
+        "أُرِيدُ كِيسًا دَقِيقًا.",
+        "أُرِيدُ كِيسًا مِنْ دَقِيقٍ.",
+        "أُرِيدُ كِيسًا مِنَ الدَّقِيقِ.",
+        "أُرِيدُ كِيسَ دَقِيقٍ."
+      ],
+      "explain": "C'est la phrase du professeur : {ar|أُرِيدُ كِيسًا دَقِيقًا}. Les formes avec {ar|مِنْ} ou en annexion ({ar|كِيسَ دَقِيقٍ}) sont aussi justes."
+    }
+  ]
+}

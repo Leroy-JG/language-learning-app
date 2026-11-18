@@ -1,0 +1,142 @@
+{
+  "id": "medine-t4.l13.grammar-6",
+  "type": "grammar",
+  "title": "D'où vient la précision du rapport ?",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l13.grammar-6#1",
+      "type": "tip",
+      "title": "Un sujet ou un complément devenu précision",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour beaucoup de précisions du rapport, on peut retrouver une phrase de départ. Le nom qui précise était **un sujet** ou **un complément d'objet** :"
+        },
+        {
+          "type": "resume",
+          "ar": "مِنْ تَمْيِيزِ النِّسْبَةِ مَا كَانَ أَصْلُهُ فَاعِلًا.",
+          "fr": "Parmi les précisions du rapport, il y a celles dont l'origine est un sujet."
+        },
+        {
+          "type": "resume",
+          "ar": "وَمِنْهُ مَا كَانَ أَصْلُهُ مَفْعُولًا.",
+          "fr": "Et parmi elles, celles dont l'origine est un complément d'objet."
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "Sa phrase de départ", "Ce que le nom précisant était"],
+          "rows": [
+            [
+              "{ar|حَسُنَ الطَّالِبُ خُلُقًا.}",
+              "{ar|حَسُنَ خُلُقُ الطَّالِبِ.} (le caractère de l'étudiant est bon)",
+              "le sujet : {ar|خُلُقُ}"
+            ],
+            [
+              "{ar|وَفَجَّرْنَا الْأَرْضَ عُيُونًا.} (Coran 54:12)",
+              "{ar|فَجَّرْنَا عُيُونَ الْأَرْضِ.} (nous avons fait jaillir les sources de la terre)",
+              "le complément d'objet : {ar|عُيُونَ}"
+            ],
+            [
+              "{ar|الْكِتَابُ أَرْخَصُ سِعْرًا.} (même schéma, hors du livre)",
+              "{ar|سِعْرُ الْكِتَابِ أَرْخَصُ.} (le prix du livre est plus bas)",
+              "le sujet : {ar|سِعْرُ}"
+            ],
+            [
+              "{ar|غَرَسْتُ الْأَرْضَ شَجَرًا.} (même schéma, hors du livre)",
+              "{ar|غَرَسْتُ شَجَرَ الْأَرْضِ.} (j'ai planté les arbres de la terre)",
+              "le complément d'objet : {ar|شَجَرَ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|فَجَّرَ} : faire jaillir. {ar|عُيُونٌ} est le pluriel de {ar|عَيْنٌ}, qui veut dire « un œil » et aussi « une source ». Le verset veut dire : « Et nous avons fait jaillir des sources de la terre. »"
+        },
+        {
+          "type": "resume",
+          "ar": "حُكْمُهُ أَنَّهُ مَنْصُوبٌ، وَلَا يَجُوزُ جَرُّهُ.",
+          "fr": "Sa règle : il est à l'accusatif, et on ne peut pas le mettre au génitif."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Le professeur ajoute qu'il y a ici un détail, qu'il étudiera plus tard ({ar|إِنْ شَاءَ اللَّهُ}). Ce chapitre n'en parle pas."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l13.grammar-6#2",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|حَسُنَ الطَّالِبُ خُلُقًا}, que {ar|خُلُقًا} était-il avant de devenir la précision ?" },
+      "choices": [
+        { "fr": "Le sujet : {ar|حَسُنَ خُلُقُ الطَّالِبِ}" },
+        { "fr": "Le complément d'objet" },
+        { "fr": "Un verbe" }
+      ],
+      "answer": 0,
+      "explain": "La phrase de départ est {ar|حَسُنَ خُلُقُ الطَّالِبِ} : {ar|خُلُقُ} était le sujet de {ar|حَسُنَ}."
+    },
+    {
+      "id": "medine-t4.l13.grammar-6#3",
+      "type": "question",
+      "prompt": {
+        "fr": "Dans {ar|وَفَجَّرْنَا الْأَرْضَ عُيُونًا}, que {ar|عُيُونًا} était-il avant de devenir la précision ?"
+      },
+      "choices": [
+        { "fr": "Le complément d'objet : {ar|فَجَّرْنَا عُيُونَ الْأَرْضِ}" },
+        { "fr": "Le sujet" },
+        { "fr": "Un verbe" }
+      ],
+      "answer": 0,
+      "explain": "La phrase de départ est {ar|فَجَّرْنَا عُيُونَ الْأَرْضِ} : {ar|عُيُونَ} était ce que « nous » avons fait jaillir, le complément d'objet."
+    },
+    {
+      "id": "medine-t4.l13.grammar-6#4",
+      "type": "sort",
+      "categories": [ { "fr": "Le sujet d'origine" }, { "fr": "Le complément d'origine" } ],
+      "cards": [
+        { "ar": "حَسُنَ الطَّالِبُ خُلُقًا", "category": 0 },
+        { "ar": "وَفَجَّرْنَا الْأَرْضَ عُيُونًا", "category": 1 },
+        { "ar": "غَرَسْتُ الْأَرْضَ شَجَرًا", "category": 1 },
+        { "ar": "الْكِتَابُ أَرْخَصُ سِعْرًا", "category": 0 }
+      ],
+      "instruction": "Le sujet d'origine ou le complément d'origine ?",
+      "explain": "{ar|خُلُقًا} et {ar|سِعْرًا} étaient des sujets ({ar|خُلُقُ الطَّالِبِ}, {ar|سِعْرُ الْكِتَابِ}) ; {ar|عُيُونًا} et {ar|شَجَرًا} étaient des compléments d'objet ({ar|عُيُونَ الْأَرْضِ}, {ar|شَجَرَ الْأَرْضِ}). Seuls {ar|حَسُنَ الطَّالِبُ خُلُقًا} et {ar|وَفَجَّرْنَا الْأَرْضَ عُيُونًا} sont analysés dans le livre ; les deux autres suivent le même schéma (le « sujet » de {ar|سِعْرُ الْكِتَابِ أَرْخَصُ} est le premier terme d'une phrase nominale)."
+    },
+    {
+      "id": "medine-t4.l13.grammar-6#5",
+      "type": "true_false",
+      "statement": { "ar": "تَمْيِيزُ النِّسْبَةِ مَنْصُوبٌ.", "fr": "La précision du rapport est à l'accusatif." },
+      "answer": true,
+      "explain": "C'est la règle du professeur : elle est à l'accusatif, on ne la met pas au génitif."
+    },
+    {
+      "id": "medine-t4.l13.grammar-6#6",
+      "type": "spot",
+      "instruction": "Touche la précision.",
+      "instructionAr": "عَيِّنِ التَّمْيِيزَ.",
+      "words": ["وَفَجَّرْنَا", "الْأَرْضَ", "عُيُونًا."],
+      "answers": [2],
+      "fr": "Et nous avons fait jaillir des sources de la terre.",
+      "explain": "{ar|عُيُونًا} dit ce qui a jailli de la terre : des sources. C'est la précision du rapport."
+    },
+    {
+      "id": "medine-t4.l13.grammar-6#7",
+      "type": "order",
+      "fr": "Le caractère de l'étudiant est bon.",
+      "answers": [["حَسُنَ", "خُلُقُ", "الطَّالِبِ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le sujet {ar|خُلُقُ} (nominatif), puis {ar|الطَّالِبِ} au génitif : c'est la phrase de départ."
+    },
+    {
+      "id": "medine-t4.l13.grammar-6#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'étudiant est bon de caractère.",
+      "answers": ["حَسُنَ الطَّالِبُ خُلُقًا.", "الطَّالِبُ حَسَنٌ خُلُقًا."],
+      "explain": "{ar|حَسُنَ الطَّالِبُ} + la précision {ar|خُلُقًا}, à l'accusatif."
+    }
+  ]
+}

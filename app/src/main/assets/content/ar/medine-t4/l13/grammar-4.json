@@ -1,0 +1,138 @@
+{
+  "id": "medine-t4.l13.grammar-4",
+  "type": "grammar",
+  "title": "Trois façons d'écrire la précision de la chose",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.l13.grammar-4#1",
+      "type": "tip",
+      "title": "À l'accusatif, avec {ar|مِنْ}, ou en annexion",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La précision de la chose peut s'écrire de **trois façons**. Le professeur donne un exemple avec le ṣāʿ :"
+        },
+        {
+          "type": "table",
+          "header": ["Façon", "Exemple", "Ce qui change"],
+          "rows": [
+            ["à l'accusatif", "{ar|عِنْدِي صَاعٌ تَمْرًا.}", "la précision a le tanwin de l'accusatif"],
+            ["avec {ar|مِنْ}", "{ar|عِنْدِي صَاعٌ مِنْ تَمْرٍ.}", "la précision est au génitif, après {ar|مِنْ}"],
+            [
+              "en annexion",
+              "{ar|عِنْدِي صَاعُ تَمْرٍ.}",
+              "{ar|صَاعُ} perd son tanwin ; {ar|تَمْرٍ} est le second terme, au génitif"
+            ]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "يَجُوزُ جَرُّ التَّمْيِيزِ بِمِنْ أَوْ بِالْإِضَافَةِ إِلَّا تَمْيِيزَ النِّسْبَةِ وَالْعَدَدِ.",
+          "fr": "On peut mettre la précision au génitif, avec {ar|مِنْ} ou par l'annexion, sauf la précision du rapport et celle du nombre."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "{ar|جَرُّ} est le fait de mettre au génitif. Le nombre fait exception parce que son cas est réglé par les règles des nombres (tome 2) : on dit {ar|عِشْرُونَ كِتَابًا} (accusatif singulier), tandis qu'après trois à dix on emploie une annexion au pluriel, et après cent ou mille une annexion au singulier ({ar|مِائَةُ كِتَابٍ}). Pour la précision du rapport, voir plus loin."
+        },
+        {
+          "type": "paragraph",
+          "text": "Une mesure peut être annexée à **un autre nom** que la précision : la précision reste alors en général à l'accusatif (on trouve aussi {ar|مِنْ}, comme dans le hadith plus bas). Deux exemples du professeur :"
+        },
+        {
+          "type": "example",
+          "ar": "مَا فِي السَّمَاءِ قَدْرُ رَاحَةٍ سَحَابًا.",
+          "fr": "Il n'y a pas dans le ciel l'équivalent d'une paume de nuages."
+        },
+        {
+          "type": "example",
+          "ar": "فَلَنْ يُقْبَلَ مِنْ أَحَدِهِمْ مِلْءُ الْأَرْضِ ذَهَبًا.",
+          "fr": "Jamais ne sera accepté de l'un d'eux l'équivalent de la terre en or (Coran 3:91)."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|مِلْءٌ} : de quoi remplir, un plein. Le professeur cite aussi le hadith où le Prophète (que la prière et la paix d'Allah soient sur lui) dit {ar|بِمِلْءِ كَفٍّ مِنْ دَمٍ} (« d'une pleine paume de sang ») : la mesure est annexée à {ar|كَفٍّ}, puis la précision vient avec {ar|مِنْ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l13.grammar-4#2",
+      "type": "question",
+      "prompt": { "fr": "Que devient {ar|صَاعٌ} dans l'annexion {ar|صَاعُ تَمْرٍ} ?" },
+      "choices": [ { "fr": "Il perd son tanwin" }, { "fr": "Il prend une fatha" }, { "fr": "Il prend l'article" } ],
+      "answer": 0,
+      "explain": "Au premier terme d'une annexion, le nom n'a pas de tanwin : {ar|صَاعُ تَمْرٍ}, comme {ar|كِتَابُ الْمُدَرِّسِ}."
+    },
+    {
+      "id": "medine-t4.l13.grammar-4#3",
+      "type": "order",
+      "fr": "J'ai un ṣāʿ de dattes (avec « de »).",
+      "answers": [["عِنْدِي", "صَاعٌ", "مِنْ", "تَمْرٍ"]],
+      "punctuation": ".",
+      "explain": "{ar|عِنْدِي صَاعٌ} puis {ar|مِنْ} et la précision au génitif : {ar|تَمْرٍ}."
+    },
+    {
+      "id": "medine-t4.l13.grammar-4#4",
+      "type": "spot",
+      "instruction": "Touche la précision.",
+      "instructionAr": "عَيِّنِ التَّمْيِيزَ.",
+      "words": ["عِنْدِي", "صَاعُ", "تَمْرٍ."],
+      "answers": [2],
+      "fr": "J'ai un ṣāʿ de dattes.",
+      "explain": "Dans l'annexion, {ar|تَمْرٍ} est le second terme et reste la précision : au génitif."
+    },
+    {
+      "id": "medine-t4.l13.grammar-4#5",
+      "type": "true_false",
+      "statement": {
+        "ar": "عِنْدِي صَاعٌ مِنْ تَمْرٍ: التَّمْيِيزُ مَجْرُورٌ.",
+        "fr": "Dans {ar|عِنْدِي صَاعٌ مِنْ تَمْرٍ}, la précision est au génitif."
+      },
+      "answer": true,
+      "explain": "Oui : après {ar|مِنْ}, le nom est au génitif, et {ar|تَمْرٍ} est la précision."
+    },
+    {
+      "id": "medine-t4.l13.grammar-4#6",
+      "type": "question",
+      "prompt": {
+        "fr": "Pour quelles précisions le professeur dit-il qu'on ne peut pas choisir entre l'accusatif, {ar|مِنْ} et l'annexion ?"
+      },
+      "choices": [
+        { "fr": "La précision du rapport et celle du nombre" },
+        { "fr": "La précision d'un poids" },
+        { "fr": "La précision d'une capacité" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur excepte {ar|تَمْيِيزَ النِّسْبَةِ وَالْعَدَدِ}. Pour un poids, une capacité ou une surface, les trois façons sont permises."
+    },
+    {
+      "id": "medine-t4.l13.grammar-4#7",
+      "type": "spot",
+      "instruction": "Touche la précision.",
+      "instructionAr": "عَيِّنِ التَّمْيِيزَ.",
+      "words": ["فَلَنْ", "يُقْبَلَ", "مِنْ", "أَحَدِهِمْ", "مِلْءُ", "الْأَرْضِ", "ذَهَبًا."],
+      "answers": [6],
+      "fr": "Jamais ne sera accepté de l'un d'eux l'équivalent de la terre en or.",
+      "explain": "{ar|مِلْءُ الْأَرْضِ} est la mesure (un plein de terre) ; {ar|ذَهَبًا} dit de quoi il s'agit : la précision, à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l13.grammar-4#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai un riṭl de sucre.",
+      "answers": [
+        "عِنْدِي رِطْلٌ سُكَّرًا.",
+        "عِنْدِي رِطْلٌ مِنْ سُكَّرٍ.",
+        "عِنْدِي رِطْلُ سُكَّرٍ.",
+        "عِنْدِي رِطْلٌ مِنَ السُّكَّرِ.",
+        "لِي رِطْلٌ سُكَّرًا.",
+        "لِي رِطْلٌ مِنْ سُكَّرٍ.",
+        "لِي رِطْلُ سُكَّرٍ.",
+        "لِي رِطْلٌ مِنَ السُّكَّرِ."
+      ],
+      "explain": "Trois façons sont possibles : {ar|رِطْلٌ سُكَّرًا} (accusatif), {ar|رِطْلٌ مِنْ سُكَّرٍ} (avec {ar|مِنْ}) ou {ar|رِطْلُ سُكَّرٍ} (annexion)."
+    }
+  ]
+}
