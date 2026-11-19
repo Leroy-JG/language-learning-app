@@ -1,0 +1,158 @@
+{
+  "id": "medine-t4.l14.grammar-1",
+  "type": "grammar",
+  "title": "L'état : la définition du livre",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l14.grammar-1#1",
+      "type": "tip",
+      "title": "La définition, mot à mot",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au tome 3, tu as vu une première définition de l'état. Le livre en donne une plus précise. Lis-la morceau par morceau :"
+        },
+        {
+          "type": "table",
+          "header": ["Morceau", "Ce que cela veut dire"],
+          "rows": [
+            ["{ar|الْوَصْفُ}", "un mot qui décrit (un participe, un adjectif)"],
+            ["{ar|الْمَنْصُوبُ}", "à l'accusatif"],
+            ["{ar|النَّكِرَةُ}", "indéfini (sans {ar|الْ}) : c'est le tanwin de {ar|مُسْرِعًا}"],
+            ["{ar|الْمُبَيِّنُ لِهَيْئَةِ صَاحِبِهِ}", "qui montre l'état (la manière d'être) de son propriétaire"]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "الْحَالُ هُوَ الْوَصْفُ الْمَنْصُوبُ النَّكِرَةُ الْمُبَيِّنُ لِهَيْئَةِ صَاحِبِهِ.",
+          "fr": "L'état est le mot descriptif, à l'accusatif, indéfini, qui montre l'état de son propriétaire."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l14.grammar-1#2",
+      "type": "tip",
+      "title": "Un complément facultatif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre ajoute que l'état est une {ar|فَضْلَةٌ} : un mot qu'on peut enlever sans que la phrase perde ses piliers."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "جَاءَ حَامِدٌ رَاكِبًا دَرَّاجَتَهُ.", "fr": "Ḥāmid est venu à vélo." },
+              "to": { "ar": "جَاءَ حَامِدٌ.", "fr": "Ḥāmid est venu." },
+              "label": "sans l'état"
+            }
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "الْحَالُ وَصْفٌ فَضْلَةٌ يُذْكَرُ لِبَيَانِ هَيْئَةِ صَاحِبِهِ.",
+          "fr": "L'état est un mot descriptif facultatif, que l'on cite pour montrer l'état de son propriétaire."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l14.grammar-1#3",
+      "type": "tip",
+      "title": "Les deux principes du professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour l'état, le professeur donne deux principes (« l'origine » : {ar|الْأَصْلُ فِي الْحَالِ}) :"
+        },
+        {
+          "type": "table",
+          "header": ["Le principe", "Dans {ar|جَاءَ زَيْدٌ مُسْرِعًا}"],
+          "rows": [
+            [
+              "1. l'état est **dérivé** d'un verbe (un participe, par exemple)",
+              "{ar|مُسْرِعًا} est dérivé du verbe {ar|أَسْرَعَ}"
+            ],
+            ["2. son propriétaire est **défini**", "{ar|زَيْدٌ} est un nom propre : il est défini"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur analyse ainsi la phrase : {ar|مُسْرِعًا: حَالٌ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ} (l'état, à l'accusatif, marqué par la fatha) ; {ar|زَيْدٌ: صَاحِبُ الْحَالِ مَعْرِفَةٌ} (le propriétaire de l'état, défini)."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Ce sont des principes (« l'origine »), pas des lois sans exception : le professeur montrera plus bas que le propriétaire peut parfois être indéfini."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l14.grammar-1#4",
+      "type": "spot",
+      "instruction": "Touche l'état.",
+      "instructionAr": "عَيِّنِ الْحَالَ.",
+      "words": ["جَاءَ", "زَيْدٌ", "مُسْرِعًا."],
+      "answers": [2],
+      "fr": "Zayd est venu en se dépêchant.",
+      "explain": "{ar|مُسْرِعًا} est l'état : un participe dérivé de {ar|أَسْرَعَ}, à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l14.grammar-1#5",
+      "type": "question",
+      "prompt": { "fr": "De quel verbe l'état de {ar|جَاءَ زَيْدٌ مُسْرِعًا} est-il dérivé ?" },
+      "choices": [ { "ar": "أَسْرَعَ" }, { "ar": "جَاءَ" }, { "ar": "رَجَعَ" } ],
+      "answer": 0,
+      "explain": "{ar|مُسْرِعًا} vient de {ar|أَسْرَعَ} (« il s'est dépêché »). {ar|جَاءَ} est le verbe de la phrase, pas celui de l'état."
+    },
+    {
+      "id": "medine-t4.l14.grammar-1#6",
+      "type": "sort",
+      "categories": [ { "fr": "dérivé d'un verbe" }, { "fr": "nom ordinaire" } ],
+      "cards": [
+        { "ar": "مُسْتَأْذِنٌ", "category": 0 },
+        { "ar": "طَالِعٌ", "category": 0 },
+        { "ar": "حَامِلٌ", "category": 0 },
+        { "ar": "قَلَمٌ", "category": 1 },
+        { "ar": "بَيْتٌ", "category": 1 },
+        { "ar": "بَابٌ", "category": 1 }
+      ],
+      "instruction": "Un mot dérivé d'un verbe ou un nom ordinaire ?",
+      "explain": "Les participes {ar|مُسْتَأْذِنٌ}, {ar|طَالِعٌ}, {ar|حَامِلٌ} viennent de verbes : ce sont eux qui servent d'état en principe. {ar|قَلَمٌ}, {ar|بَيْتٌ}, {ar|بَابٌ} sont des noms ordinaires, qui ne viennent pas d'un verbe."
+    },
+    {
+      "id": "medine-t4.l14.grammar-1#7",
+      "type": "fill_gap",
+      "sentence": "جَاءَ الْمُدَرِّسُ {0}.",
+      "fr": "Le professeur est venu en se dépêchant.",
+      "gaps": [ { "answers": ["مُسْرِعًا"] } ],
+      "options": ["مُسْرِعًا", "مُسْرِعٌ", "مُسْرِعَةً"],
+      "instruction": "Complète avec l'état.",
+      "explain": "Le professeur est défini : le mot qui dit comment il est venu est un état, à l'accusatif : {ar|مُسْرِعًا}."
+    },
+    {
+      "id": "medine-t4.l14.grammar-1#8",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|جَاءَ زَيْدٌ مُسْرِعًا}, c'est {ar|زَيْدٌ} qui est l'état." },
+      "answer": false,
+      "explain": "Faux : {ar|زَيْدٌ} est le propriétaire de l'état. L'état, c'est {ar|مُسْرِعًا}."
+    },
+    {
+      "id": "medine-t4.l14.grammar-1#9",
+      "type": "order",
+      "fr": "Zayd est venu en se dépêchant.",
+      "answers": [["جَاءَ", "زَيْدٌ", "مُسْرِعًا"], ["زَيْدٌ", "جَاءَ", "مُسْرِعًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le sujet, puis l'état à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l14.grammar-1#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'étudiant est venu en se dépêchant.",
+      "answers": ["جَاءَ الطَّالِبُ مُسْرِعًا.", "الطَّالِبُ جَاءَ مُسْرِعًا."],
+      "explain": "Le verbe, le sujet défini, puis l'état {ar|مُسْرِعًا}."
+    }
+  ]
+}

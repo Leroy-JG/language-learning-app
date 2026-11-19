@@ -199,6 +199,11 @@ CONSIGNES = {
     "Précision de la chose ou précision du rapport ?": "أَهٰذَا تَمْيِيزُ الذَّاتِ أَمْ تَمْيِيزُ النِّسْبَةِ؟",
     "Un nombre, une capacité ou un poids ?": "أَعَدَدٌ أَمْ مَكِيلٌ أَمْ مَوْزُونٌ؟",
     "Écris le nom d'action de ce verbe, sur la mesure {ar|فُعْلٌ}.": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ عَلَى وَزْنِ فُعْلٍ.",
+    # ---- tome 4, chapitre 14 (palier 7) : l'état (formules du livre : « عَيِّنِ الْحَالَ وَصَاحِبَهَا », « عَيِّنِ الْجُمْلَةَ الْحَالِيَّةَ »)
+    "Touche l'état.": "عَيِّنِ الْحَالَ.",
+    "Touche les deux états.": "عَيِّنِ الْحَالَيْنِ.",
+    "Touche le propriétaire de l'état.": "عَيِّنْ صَاحِبَ الْحَالِ.",
+    "Touche la phrase d'état.": "عَيِّنِ الْجُمْلَةَ الْحَالِيَّةَ.",
 }
 
 # Une consigne dont le terme arabe n'est enseigné qu'à partir d'un chapitre n'est écrite qu'à partir de celui-ci.
@@ -263,6 +268,10 @@ A_PARTIR_DE = {
     "Précision de la chose ou précision du rapport ?": "l13",
     "Un nombre, une capacité ou un poids ?": "l13",
     "Écris le nom d'action de ce verbe, sur la mesure {ar|فُعْلٌ}.": "l13",
+    "Touche l'état.": "l14",
+    "Touche les deux états.": "l14",
+    "Touche le propriétaire de l'état.": "l14",
+    "Touche la phrase d'état.": "l14",
 }
 
 # « Écris le nom d'outil de ce verbe, sur le modèle {ar|مِفْعَلَةٌ}. » : le modèle est repris tel quel.

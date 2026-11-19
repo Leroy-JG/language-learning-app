@@ -1,0 +1,138 @@
+{
+  "id": "medine-t4.l14.dialogue-1",
+  "type": "dialogue",
+  "title": "Pourquoi es-tu fatigué ?",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l14.dialogue-1#1",
+      "type": "dialogue",
+      "title": "Pourquoi es-tu fatigué ?",
+      "intro": "Le professeur remarque qu'Aḥmad est fatigué et lui demande pourquoi. Puis il demande où sont Samīr, Zuhayr et ses deux amis. Enfin il invite Aḥmad à lire des versets : Aḥmad se lève, le professeur lui dit de lire assis, mais Aḥmad préfère lire debout.",
+      "speakers": {
+        "M": { "name": "Le professeur", "voice": "m1" },
+        "A": { "name": "Aḥmad", "voice": "m2" },
+        "L": { "name": "ʿAlī", "voice": "m2" }
+      },
+      "lines": [
+        { "speaker": "M", "ar": "مَا لَكَ مُتْعَبًا يَا أَحْمَدُ؟", "fr": "Qu'as-tu, fatigué, Aḥmad ?" },
+        {
+          "speaker": "A",
+          "ar": "سَمِعْتُ رَنِينَ الْجَرَسِ وَأَنَا فِي غُرْفَتِي، فَجِئْتُ مُسْرِعًا، فَتَعِبْتُ.",
+          "fr": "J'ai entendu la sonnerie alors que j'étais dans ma chambre ; je suis donc venu en me dépêchant, et je me suis fatigué."
+        },
+        { "speaker": "M", "ar": "أَيْنَ سَمِيرٌ؟", "fr": "Où est Samīr ?" },
+        {
+          "speaker": "L",
+          "ar": "ضَاعَتْ سَاعَتُهُ، فَخَرَجَ يَبْحَثُ عَنْهَا.",
+          "fr": "Sa montre s'est perdue ; il est donc sorti la chercher."
+        },
+        { "speaker": "M", "ar": "وَأَيْنَ زُهَيْرٌ وَصَدِيقَاهُ؟", "fr": "Et où sont Zuhayr et ses deux amis ?" },
+        {
+          "speaker": "A",
+          "ar": "رَأَيْتُهُمْ خَارِجِينَ مِنَ الْمَطْعَمِ.",
+          "fr": "Je les ai vus sortir du restaurant."
+        },
+        { "speaker": "M", "ar": "اِقْرَأِ الْآيَاتِ يَا أَحْمَدُ.", "fr": "Lis les versets, Aḥmad." },
+        { "speaker": "M", "ar": "اِقْرَأْ جَالِسًا.", "fr": "Lis assis." },
+        { "speaker": "A", "ar": "أُحِبُّ أَنْ أَقْرَأَ وَاقِفًا.", "fr": "J'aime lire debout." }
+      ]
+    },
+    {
+      "id": "medine-t4.l14.dialogue-1#2",
+      "type": "tip",
+      "title": "Des formes à remarquer",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Dans le texte", "À remarquer"],
+          "rows": [
+            [
+              "{ar|مَا لَكَ مُتْعَبًا؟}",
+              "« qu'as-tu, fatigué ? » : {ar|مُتْعَبًا} est un état ; il décrit le {ar|كَ} (« toi »), un pronom au génitif après {ar|لَ}."
+            ],
+            [
+              "{ar|وَأَنَا فِي غُرْفَتِي}",
+              "un état-phrase nominale, lié par {ar|وَ} et {ar|أَنَا} : « alors que j'étais dans ma chambre ». Il décrit le {ar|تُ} de {ar|سَمِعْتُ}."
+            ],
+            ["{ar|فَجِئْتُ مُسْرِعًا}", "{ar|مُسْرِعًا} : l'état du {ar|تُ} (celui qui parle)."],
+            [
+              "{ar|فَخَرَجَ يَبْحَثُ عَنْهَا}",
+              "{ar|يَبْحَثُ عَنْهَا} : un état-phrase verbale ; le pronom caché « il » le relie à Samīr, sujet de {ar|خَرَجَ}."
+            ],
+            [
+              "{ar|رَأَيْتُهُمْ خَارِجِينَ مِنَ الْمَطْعَمِ}",
+              "{ar|خَارِجِينَ} : l'état de {ar|هُمْ}, le complément d'objet (« je les ai vus sortant »)."
+            ],
+            ["{ar|اِقْرَأْ جَالِسًا}", "{ar|جَالِسًا} : l'état du sujet caché de {ar|اِقْرَأْ} (« toi »)."],
+            [
+              "{ar|أُحِبُّ أَنْ أَقْرَأَ وَاقِفًا}",
+              "{ar|وَاقِفًا} : l'état du sujet caché de {ar|أَقْرَأَ} (« moi »)."
+            ],
+            ["{ar|رَنِينُ الْجَرَسِ}", "« la sonnerie de la cloche » : {ar|رَنِينٌ} est le son qui résonne."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l14.dialogue-1#3",
+      "type": "question",
+      "prompt": { "ar": "أَيْنَ كَانَ أَحْمَدُ حِينَ سَمِعَ رَنِينَ الْجَرَسِ؟" },
+      "choices": [ { "fr": "Dans sa chambre" }, { "fr": "Au restaurant" }, { "fr": "En classe" } ],
+      "answer": 0,
+      "hint": "Où était Aḥmad quand il a entendu la sonnerie ?",
+      "context": { "dialogue": "medine-t4.l14.dialogue-1#1" },
+      "explain": "Aḥmad dit : {ar|وَأَنَا فِي غُرْفَتِي} (« alors que j'étais dans ma chambre »)."
+    },
+    {
+      "id": "medine-t4.l14.dialogue-1#4",
+      "type": "true_false",
+      "statement": {
+        "ar": "رَأَى أَحْمَدُ زُهَيْرًا وَصَدِيقَيْهِ خَارِجِينَ مِنَ الْمَطْعَمِ.",
+        "fr": "Aḥmad a vu Zuhayr et ses deux amis sortir du restaurant."
+      },
+      "answer": true,
+      "context": { "dialogue": "medine-t4.l14.dialogue-1#1" },
+      "explain": "Aḥmad dit : {ar|رَأَيْتُهُمْ خَارِجِينَ مِنَ الْمَطْعَمِ} (« je les ai vus sortir du restaurant »)."
+    },
+    {
+      "id": "medine-t4.l14.dialogue-1#5",
+      "type": "spot",
+      "instruction": "Touche l'état.",
+      "instructionAr": "عَيِّنِ الْحَالَ.",
+      "words": ["رَأَيْتُهُمْ", "خَارِجِينَ", "مِنَ", "الْمَطْعَمِ."],
+      "answers": [1],
+      "fr": "Je les ai vus sortir du restaurant.",
+      "context": { "dialogue": "medine-t4.l14.dialogue-1#1" },
+      "explain": "{ar|خَارِجِينَ} est l'état de {ar|هُمْ} : un pluriel masculin à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l14.dialogue-1#6",
+      "type": "order",
+      "fr": "Et où sont Zuhayr et ses deux amis ?",
+      "answers": [["وَأَيْنَ", "زُهَيْرٌ", "وَصَدِيقَاهُ"]],
+      "punctuation": "؟",
+      "context": { "dialogue": "medine-t4.l14.dialogue-1#1" },
+      "explain": "{ar|وَأَيْنَ} + le sujet {ar|زُهَيْرٌ} + {ar|وَصَدِيقَاهُ} (« et ses deux amis », un duel au nominatif)."
+    },
+    {
+      "id": "medine-t4.l14.dialogue-1#7",
+      "type": "question",
+      "prompt": { "ar": "مَنْ أَحَبَّ أَنْ يَقْرَأَ وَاقِفًا؟" },
+      "choices": [ { "ar": "أَحْمَدُ" }, { "ar": "عَلِيٌّ" }, { "ar": "زُهَيْرٌ" } ],
+      "answer": 0,
+      "hint": "Qui aimait lire debout ?",
+      "context": { "dialogue": "medine-t4.l14.dialogue-1#1" },
+      "explain": "C'est Aḥmad qui dit : {ar|أُحِبُّ أَنْ أَقْرَأَ وَاقِفًا}."
+    },
+    {
+      "id": "medine-t4.l14.dialogue-1#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je les ai vus sortir du restaurant.",
+      "answers": ["رَأَيْتُهُمْ خَارِجِينَ مِنَ الْمَطْعَمِ."],
+      "context": { "dialogue": "medine-t4.l14.dialogue-1#1" },
+      "explain": "{ar|رَأَيْتُهُمْ} + l'état {ar|خَارِجِينَ} (accusatif pluriel masculin) + {ar|مِنَ الْمَطْعَمِ}."
+    }
+  ]
+}

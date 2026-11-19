@@ -1,0 +1,102 @@
+{
+  "id": "medine-t4.l14.practice-9",
+  "type": "grammar",
+  "title": "Une note du livre : le mot « bouche »",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l14.practice-9#1",
+      "type": "tip",
+      "title": "{ar|فُو}, l'un des cinq noms",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "À la fin de l'exercice 6, le livre ajoute une note sur {ar|فَاتِحًا فَاهُ} (« la bouche grande ouverte »). Le mot {ar|فُو} (« bouche ») est l'un des cinq noms (tome 2) : annexé à un mot autre que le {ar|ي} de « mon », il prend {ar|و} au nominatif, {ar|ا} à l'accusatif et {ar|ي} au génitif."
+        },
+        {
+          "type": "table",
+          "header": ["Le cas", "Exemple", "Traduction"],
+          "rows": [
+            ["nominatif", "{ar|فُوهُ صَغِيرٌ.}", "Sa bouche est petite."],
+            ["accusatif", "{ar|اِغْسِلْ فَاكَ.}", "Lave-toi la bouche."],
+            [
+              "génitif",
+              "{ar|يَقُولُ بِفِيهِ مَا لَيْسَ فِي قَلْبِهِ.}",
+              "Il dit de sa bouche ce qui n'est pas dans son cœur."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans {ar|فَاتِحًا فَاهُ}, l'état {ar|فَاتِحًا} est un participe qui a lui-même un complément d'objet, {ar|فَاهُ} (« sa bouche »), à l'accusatif : on le met à l'accusatif avec le {ar|ا} des cinq noms."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l14.practice-9#2",
+      "type": "fill_gap",
+      "sentence": "{0} صَغِيرٌ.",
+      "fr": "Sa bouche est petite.",
+      "gaps": [ { "answers": ["فُوهُ"] } ],
+      "options": ["فُوهُ", "فَاهُ", "فِيهِ"],
+      "explain": "{ar|فُوهُ} est le sujet, donc au nominatif : le {ar|و} des cinq noms."
+    },
+    {
+      "id": "medine-t4.l14.practice-9#3",
+      "type": "spot",
+      "instruction": "Touche l'état.",
+      "instructionAr": "عَيِّنِ الْحَالَ.",
+      "words": ["جَاءَ", "الْأَسَدُ", "فَاتِحًا", "فَاهُ."],
+      "answers": [2],
+      "fr": "Le lion est venu, la gueule ouverte.",
+      "explain": "{ar|فَاتِحًا} est l'état du lion ; {ar|فَاهُ} est son complément d'objet, pas l'état."
+    },
+    {
+      "id": "medine-t4.l14.practice-9#4",
+      "type": "fill_gap",
+      "sentence": "اِغْسِلْ {0}.",
+      "fr": "Lave-toi la bouche.",
+      "gaps": [ { "answers": ["فَاكَ"] } ],
+      "options": ["فُوكَ", "فَاكَ", "فِيكَ"],
+      "explain": "{ar|فَاكَ} est le complément d'objet de {ar|اِغْسِلْ} : l'accusatif, avec le {ar|ا} des cinq noms."
+    },
+    {
+      "id": "medine-t4.l14.practice-9#5",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|فَاتِحًا فَاهُ}, pourquoi {ar|فَاهُ} est-il à l'accusatif ?" },
+      "choices": [
+        { "fr": "Parce que c'est le complément d'objet du participe {ar|فَاتِحًا}" },
+        { "fr": "Parce que c'est lui l'état" },
+        { "fr": "Parce qu'il suit {ar|جَاءَ}" }
+      ],
+      "answer": 0,
+      "explain": "Le participe {ar|فَاتِحًا} (« qui ouvre ») prend un complément d'objet, comme le verbe {ar|فَتَحَ}. Ce complément est à l'accusatif : {ar|فَاهُ}."
+    },
+    {
+      "id": "medine-t4.l14.practice-9#6",
+      "type": "fill_gap",
+      "sentence": "يَقُولُ {0} مَا لَيْسَ فِي قَلْبِهِ.",
+      "fr": "Il dit de sa bouche ce qui n'est pas dans son cœur.",
+      "gaps": [ { "answers": ["بِفِيهِ"] } ],
+      "options": ["بِفِيهِ", "بِفُوهُ", "بِفَاهُ"],
+      "explain": "Après la préposition {ar|بِ}, le mot est au génitif : le {ar|ي} des cinq noms, {ar|فِيهِ}."
+    },
+    {
+      "id": "medine-t4.l14.practice-9#7",
+      "type": "order",
+      "fr": "Le lion est venu, la gueule ouverte.",
+      "answers": [["جَاءَ", "الْأَسَدُ", "فَاتِحًا", "فَاهُ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le sujet, l'état {ar|فَاتِحًا}, puis son complément d'objet {ar|فَاهُ}."
+    },
+    {
+      "id": "medine-t4.l14.practice-9#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Lave-toi la bouche.",
+      "answers": ["اِغْسِلْ فَاكَ."],
+      "explain": "{ar|اِغْسِلْ} + {ar|فَاكَ} : l'accusatif de {ar|فُو}."
+    }
+  ]
+}

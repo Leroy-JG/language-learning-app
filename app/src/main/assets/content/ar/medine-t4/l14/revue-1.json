@@ -1,0 +1,112 @@
+{
+  "id": "medine-t4.l14.revue-1",
+  "type": "review",
+  "title": "Un rappel : l'état",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l14.revue-1#1",
+      "type": "tip",
+      "title": "L'état, déjà rencontré",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "الْحَالُ هُوَ الِاسْمُ الْمَنْصُوبُ الْمُبَيِّنُ لِلْهَيْئَةِ.",
+          "fr": "L'état est le nom à l'accusatif qui montre la manière d'être (c'est la définition du tome 3, chapitre 2)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Tu connais déjà l'**état** : un mot, ou une phrase, qui dit **comment** est quelqu'un quand il agit. Trois choses à te rappeler :"
+        },
+        {
+          "type": "table",
+          "header": ["Ce qu'il faut retenir", "Exemple"],
+          "rows": [
+            ["il répond à {ar|كَيْفَ؟} (« comment ? »)", "{ar|جَاءَ زَيْدٌ مَسْرُورًا.} (Zayd est venu content.)"],
+            [
+              "il est à l'accusatif et s'accorde avec le nom décrit",
+              "{ar|جَاءَتِ الطَّالِبَةُ مَسْرُورَةً.} (L'étudiante est venue contente.)"
+            ],
+            [
+              "ce peut être une phrase, avec le {ar|وَ} de l'état",
+              "{ar|جَاءَ زَيْدٌ وَهُوَ مَسْرُورٌ.} (Zayd est venu alors qu'il était content.)"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Ce chapitre va plus loin : à quel mot l'état se rapporte, quand ce mot peut être indéfini, et comment une phrase d'état se relie à lui."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l14.revue-1#2",
+      "type": "spot",
+      "instruction": "Touche l'état.",
+      "instructionAr": "عَيِّنِ الْحَالَ.",
+      "words": ["جَاءَ", "الْمُدَرِّسُ", "مَسْرُورًا."],
+      "answers": [2],
+      "fr": "Le professeur est venu content.",
+      "explain": "{ar|مَسْرُورًا} dit comment le professeur est venu : c'est l'état, à l'accusatif (tanwin fatha)."
+    },
+    {
+      "id": "medine-t4.l14.revue-1#3",
+      "type": "sort",
+      "categories": [ { "fr": "un mot" }, { "fr": "une phrase" } ],
+      "cards": [
+        { "ar": "جَاءَ الطَّالِبُ مَسْرُورًا.", "category": 0 },
+        { "ar": "جَاءَ الطَّالِبُ وَهُوَ مَسْرُورٌ.", "category": 1 },
+        { "ar": "رَجَعَ زَيْدٌ حَزِينًا.", "category": 0 },
+        { "ar": "رَجَعَ زَيْدٌ وَهُوَ حَزِينٌ.", "category": 1 }
+      ],
+      "instruction": "Un mot ou une phrase ?",
+      "explain": "Dans {ar|مَسْرُورًا}, l'état est un seul mot ; dans {ar|وَهُوَ مَسْرُورٌ}, c'est toute une phrase (le {ar|وَ} de l'état, le pronom, le prédicat)."
+    },
+    {
+      "id": "medine-t4.l14.revue-1#4",
+      "type": "fill_gap",
+      "sentence": "جَاءَتِ الطَّالِبَةُ {0}.",
+      "fr": "L'étudiante est venue contente.",
+      "gaps": [ { "answers": ["مَسْرُورَةً"] } ],
+      "options": ["مَسْرُورَةً", "مَسْرُورًا", "مَسْرُورِينَ"],
+      "explain": "{ar|الطَّالِبَةُ} est féminin singulier : l'état s'accorde, {ar|مَسْرُورَةً}, avec le tanwin fatha de l'accusatif."
+    },
+    {
+      "id": "medine-t4.l14.revue-1#5",
+      "type": "true_false",
+      "statement": { "ar": "الْحَالُ مَنْصُوبٌ.", "fr": "L'état est à l'accusatif." },
+      "answer": true,
+      "explain": "Oui : l'état est à l'accusatif. Dans {ar|جَاءَ زَيْدٌ مَسْرُورًا}, {ar|مَسْرُورًا} porte le tanwin fatha."
+    },
+    {
+      "id": "medine-t4.l14.revue-1#6",
+      "type": "order",
+      "fr": "Le professeur est sorti content.",
+      "answers": [["خَرَجَ", "الْمُدَرِّسُ", "مَسْرُورًا"], ["الْمُدَرِّسُ", "خَرَجَ", "مَسْرُورًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le sujet, puis l'état à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l14.revue-1#7",
+      "type": "fill_gap",
+      "sentence": "جَاءَ زَيْدٌ {0} مَسْرُورٌ.",
+      "fr": "Zayd est venu alors qu'il était content.",
+      "gaps": [ { "answers": ["وَهُوَ"] } ],
+      "options": ["وَهُوَ", "وَهِيَ", "وَهُمْ"],
+      "explain": "Zayd est un homme : le pronom qui le reprend est {ar|هُوَ}. {ar|وَهُوَ مَسْرُورٌ} est l'état-phrase."
+    },
+    {
+      "id": "medine-t4.l14.revue-1#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai quitté la classe content.",
+      "answers": [
+        "خَرَجْتُ مِنَ الْفَصْلِ مَسْرُورًا.",
+        "خَرَجْتُ مِنَ الْفَصْلِ فَرِحًا.",
+        "خَرَجْتُ مَسْرُورًا مِنَ الْفَصْلِ."
+      ],
+      "explain": "{ar|خَرَجْتُ} + le complément + l'état à l'accusatif : {ar|مَسْرُورًا} (ou {ar|فَرِحًا})."
+    }
+  ]
+}

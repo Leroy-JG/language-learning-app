@@ -1,0 +1,136 @@
+{
+  "id": "medine-t4.l14.grammar-8",
+  "type": "grammar",
+  "title": "L'état qui est une phrase : nominale ou verbale",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l14.grammar-8#1",
+      "type": "tip",
+      "title": "Une phrase peut être un état",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au tome 3, tu as vu que l'état peut être une phrase. Le professeur précise que cette phrase peut être **nominale** ou **verbale** :"
+        },
+        {
+          "type": "resume",
+          "ar": "قَدْ تَكُونُ الْحَالُ جُمْلَةً اسْمِيَّةً أَوْ فِعْلِيَّةً.",
+          "fr": "L'état peut être une phrase nominale ou une phrase verbale."
+        },
+        {
+          "type": "table",
+          "header": ["Exemple", "La phrase d'état", "Traduction"],
+          "rows": [
+            [
+              "{ar|جَلَسْتُ أَسْتَمِعُ إِلَى تِلَاوَةِ الْقُرْآنِ الْكَرِيمِ مِنَ الْإِذَاعَةِ.}",
+              "{ar|أَسْتَمِعُ إِلَى تِلَاوَةِ الْقُرْآنِ الْكَرِيمِ مِنَ الْإِذَاعَةِ} : verbale (un verbe au présent)",
+              "Je me suis assis, écoutant la récitation du Coran à la radio."
+            ],
+            [
+              "{ar|الْتَحَقْتُ بِالْجَامِعَةِ وَقَدْ تَخَرَّجَ أَخِي.}",
+              "{ar|وَقَدْ تَخَرَّجَ أَخِي} : verbale (un verbe au passé, avec {ar|قَدْ})",
+              "Je me suis inscrit à l'université alors que mon frère avait déjà obtenu son diplôme."
+            ],
+            [
+              "{ar|حَفِظْتُ الْقُرْآنَ وَأَنَا صَغِيرٌ.}",
+              "{ar|وَأَنَا صَغِيرٌ} : nominale (un pronom + un prédicat)",
+              "J'ai mémorisé le Coran quand j'étais petit."
+            ],
+            [
+              "{ar|جَاءَ الْجَرِيحُ دَمُهُ يَتَدَفَّقُ.}",
+              "{ar|دَمُهُ يَتَدَفَّقُ} : nominale (un sujet + un verbe comme prédicat)",
+              "Le blessé est venu, son sang jaillissant."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le livre appelle cette phrase {ar|الْجُمْلَةُ الْحَالِيَّةُ} (« la phrase d'état » : {ar|حَالِيَّةٌ} veut dire « d'état »)."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans le dernier exemple, {ar|دَمُهُ} est le sujet et {ar|يَتَدَفَّقُ} le prédicat : la phrase commence par un nom, elle est donc nominale, même si son prédicat est un verbe (tome 2)."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Au tome 3, le professeur disait que la phrase d'état vient « toujours » après un {ar|وَ}. Ici, le premier et le dernier exemples n'ont pas de {ar|وَ} : c'est un pronom qui relie la phrase à son propriétaire (voir la suite)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l14.grammar-8#2",
+      "type": "spot",
+      "instruction": "Touche la phrase d'état.",
+      "instructionAr": "عَيِّنِ الْجُمْلَةَ الْحَالِيَّةَ.",
+      "words": ["حَفِظْتُ", "الْقُرْآنَ", "وَأَنَا", "صَغِيرٌ."],
+      "answers": [2, 3],
+      "fr": "J'ai mémorisé le Coran quand j'étais petit.",
+      "explain": "La phrase d'état est {ar|وَأَنَا صَغِيرٌ} : elle commence par le {ar|وَ} de l'état."
+    },
+    {
+      "id": "medine-t4.l14.grammar-8#3",
+      "type": "sort",
+      "categories": [ { "fr": "phrase nominale" }, { "fr": "phrase verbale" } ],
+      "cards": [
+        { "ar": "وَأَنَا صَغِيرٌ", "category": 0 },
+        { "ar": "دَمُهُ يَتَدَفَّقُ", "category": 0 },
+        { "ar": "وَالشَّمْسُ تَغْرُبُ", "category": 0 },
+        { "ar": "وَقَدْ تَخَرَّجَ أَخِي", "category": 1 },
+        { "ar": "أَسْتَمِعُ إِلَى الْإِذَاعَةِ", "category": 1 },
+        { "ar": "وَقَدْ وَصَلَ الطَّبِيبُ", "category": 1 }
+      ],
+      "instruction": "Phrase nominale ou phrase verbale ?",
+      "instructionAr": "أَجُمْلَةٌ اسْمِيَّةٌ أَمْ جُمْلَةٌ فِعْلِيَّةٌ؟",
+      "explain": "Une phrase qui commence par un nom ou un pronom est nominale ; celle qui commence par un verbe (même après {ar|وَ} ou {ar|قَدْ}) est verbale."
+    },
+    {
+      "id": "medine-t4.l14.grammar-8#4",
+      "type": "question",
+      "prompt": {
+        "fr": "Dans {ar|جَاءَ الْجَرِيحُ دَمُهُ يَتَدَفَّقُ}, de quelle sorte est la phrase d'état {ar|دَمُهُ يَتَدَفَّقُ} ?"
+      },
+      "choices": [ { "fr": "Une phrase nominale" }, { "fr": "Une phrase verbale" }, { "fr": "Ce n'est pas une phrase" } ],
+      "answer": 0,
+      "explain": "Elle commence par le nom {ar|دَمُهُ} (le sujet) : c'est une phrase nominale, dont le prédicat est le verbe {ar|يَتَدَفَّقُ}."
+    },
+    {
+      "id": "medine-t4.l14.grammar-8#5",
+      "type": "true_false",
+      "statement": {
+        "ar": "الْحَالُ الْجُمْلَةُ لَا تَكُونُ فِعْلِيَّةً.",
+        "fr": "L'état-phrase ne peut pas être une phrase verbale."
+      },
+      "answer": false,
+      "explain": "Faux : {ar|أَسْتَمِعُ إِلَى تِلَاوَةِ الْقُرْآنِ} et {ar|وَقَدْ تَخَرَّجَ أَخِي} sont des états-phrases verbales."
+    },
+    {
+      "id": "medine-t4.l14.grammar-8#6",
+      "type": "fill_gap",
+      "sentence": "الْتَحَقْتُ بِالْجَامِعَةِ {0} تَخَرَّجَ أَخِي.",
+      "fr": "Je me suis inscrit à l'université alors que mon frère avait déjà obtenu son diplôme.",
+      "gaps": [ { "answers": ["وَقَدْ"] } ],
+      "options": ["وَقَدْ", "وَهُوَ", "وَهِيَ"],
+      "explain": "Le verbe {ar|تَخَرَّجَ} est au passé : la phrase d'état verbale commence par {ar|وَقَدْ}."
+    },
+    {
+      "id": "medine-t4.l14.grammar-8#7",
+      "type": "order",
+      "fr": "J'ai mémorisé le Coran quand j'étais petit.",
+      "answers": [["حَفِظْتُ", "الْقُرْآنَ", "وَأَنَا", "صَغِيرٌ"]],
+      "punctuation": ".",
+      "explain": "La phrase principale, puis la phrase d'état {ar|وَأَنَا صَغِيرٌ}."
+    },
+    {
+      "id": "medine-t4.l14.grammar-8#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le blessé est venu, son sang jaillissant.",
+      "answers": ["جَاءَ الْجَرِيحُ دَمُهُ يَتَدَفَّقُ."],
+      "explain": "{ar|جَاءَ الْجَرِيحُ} + l'état-phrase nominale {ar|دَمُهُ يَتَدَفَّقُ}."
+    }
+  ]
+}

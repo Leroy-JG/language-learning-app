@@ -1,0 +1,127 @@
+{
+  "id": "medine-t4.l14.grammar-3",
+  "type": "grammar",
+  "title": "À qui se rapporte l'état ? (2)",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l14.grammar-3#1",
+      "type": "tip",
+      "title": "Dans une phrase nominale",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Les deux dernières sortes de propriétaires se trouvent dans une phrase nominale :"
+        },
+        {
+          "type": "table",
+          "header": ["Le propriétaire est…", "Exemple", "Traduction"],
+          "rows": [
+            [
+              "le prédicat (le {ar|خَبَرٌ})",
+              "{ar|هٰذَا الْهِلَالُ طَالِعًا.}",
+              "Voici la nouvelle lune, qui se lève."
+            ],
+            [
+              "le prédicat (le {ar|خَبَرٌ})",
+              "{ar|هٰذَا أُسْتَاذُنَا دَاخِلًا الْفَصْلَ.}",
+              "Voici notre professeur, qui entre en classe."
+            ],
+            [
+              "le sujet (le {ar|مُبْتَدَأٌ})",
+              "{ar|دَخَلْتُ عَلَى الْمُدِيرِ، وَعِنْدَهُ مُدَرِّسُنَا جَالِسًا.}",
+              "Je suis entré chez le directeur, alors que notre professeur était chez lui, assis."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans {ar|هٰذَا الْهِلَالُ طَالِعًا}, {ar|هٰذَا} est le sujet et {ar|الْهِلَالُ} le prédicat : l'état {ar|طَالِعًا} décrit le prédicat. Dans le dernier exemple, {ar|وَعِنْدَهُ مُدَرِّسُنَا} est une phrase d'état (liée par {ar|وَ}) qui se rapporte au directeur ; à l'intérieur, {ar|مُدَرِّسُنَا} est le sujet (le prédicat {ar|عِنْدَهُ} est placé avant) et {ar|جَالِسًا} le décrit."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "{ar|دَاخِلٌ} est le participe actif de {ar|دَخَلَ} (« il est entré ») : « qui entre ». {ar|دَاخِلًا الْفَصْلَ} garde un complément d'objet, {ar|الْفَصْلَ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l14.grammar-3#2",
+      "type": "tip",
+      "title": "Les cinq sortes, en résumé",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "صَاحِبُ الْحَالِ إِمَّا فَاعِلٌ، وَإِمَّا نَائِبُ فَاعِلٍ، وَإِمَّا مَفْعُولٌ بِهِ، وَإِمَّا خَبَرٌ، وَإِمَّا مُبْتَدَأٌ.",
+          "fr": "Le propriétaire de l'état est soit le sujet du verbe, soit le sujet du passif, soit le complément d'objet, soit le prédicat, soit le sujet de la phrase nominale."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans les exercices du livre, tu verras aussi l'état d'un nom (ou d'un pronom) au génitif, après une préposition : {ar|مَا لَكَ حَزِينًا؟} (« qu'as-tu, triste ? »), où l'état décrit le {ar|كَ}. Le professeur ne le range pas dans sa liste, mais il le demande."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l14.grammar-3#3",
+      "type": "question",
+      "prompt": {
+        "fr": "Dans {ar|هٰذَا الْهِلَالُ طَالِعًا}, l'état {ar|طَالِعًا} se rapporte à {ar|الْهِلَالُ}. Quelle fonction ce mot a-t-il dans la phrase ?"
+      },
+      "choices": [ { "fr": "Le prédicat" }, { "fr": "Le sujet du verbe" }, { "fr": "Le complément d'objet" } ],
+      "answer": 0,
+      "explain": "La phrase n'a pas de verbe : {ar|هٰذَا} est le sujet et {ar|الْهِلَالُ} le prédicat. Le professeur range cet exemple dans « le prédicat »."
+    },
+    {
+      "id": "medine-t4.l14.grammar-3#4",
+      "type": "sort",
+      "categories": [ { "fr": "phrase nominale" }, { "fr": "phrase verbale" } ],
+      "cards": [
+        { "ar": "هٰذَا الْهِلَالُ طَالِعًا.", "category": 0 },
+        { "ar": "هٰذَا زَيْدٌ مُسْرِعًا.", "category": 0 },
+        { "ar": "هٰذَا أُسْتَاذُنَا دَاخِلًا الْفَصْلَ.", "category": 0 },
+        { "ar": "جَاءَ زَيْدٌ مُسْرِعًا.", "category": 1 },
+        { "ar": "يُؤْكَلُ اللَّحْمُ مَطْبُوخًا.", "category": 1 },
+        { "ar": "اِشْتَرَيْتُ الْكِتَابَ مُجَلَّدًا.", "category": 1 }
+      ],
+      "instruction": "Phrase nominale ou phrase verbale ?",
+      "instructionAr": "أَجُمْلَةٌ اسْمِيَّةٌ أَمْ جُمْلَةٌ فِعْلِيَّةٌ؟",
+      "explain": "Les trois premières phrases commencent par {ar|هٰذَا} et n'ont pas de verbe : ce sont des phrases nominales. Les trois autres ont un verbe."
+    },
+    {
+      "id": "medine-t4.l14.grammar-3#5",
+      "type": "fill_gap",
+      "sentence": "هٰذَا الْهِلَالُ {0}.",
+      "fr": "Voici la nouvelle lune, qui se lève.",
+      "gaps": [ { "answers": ["طَالِعًا"] } ],
+      "options": ["طَالِعًا", "طَالِعٌ", "الطَّالِعُ"],
+      "instruction": "Complète avec l'état.",
+      "explain": "Le livre met l'état à l'accusatif : {ar|طَالِعًا}. {ar|طَالِعٌ} serait un prédicat (« cette lune est levée ») et non un état."
+    },
+    {
+      "id": "medine-t4.l14.grammar-3#6",
+      "type": "order",
+      "fr": "Voici notre professeur, qui entre en classe.",
+      "answers": [["هٰذَا", "أُسْتَاذُنَا", "دَاخِلًا", "الْفَصْلَ"]],
+      "punctuation": ".",
+      "explain": "{ar|هٰذَا} + le prédicat {ar|أُسْتَاذُنَا} + l'état {ar|دَاخِلًا}, suivi de son complément d'objet {ar|الْفَصْلَ}."
+    },
+    {
+      "id": "medine-t4.l14.grammar-3#7",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|دَخَلْتُ عَلَى الْمُدِيرِ، وَعِنْدَهُ مُدَرِّسُنَا جَالِسًا}, qui est assis ?" },
+      "choices": [ { "fr": "Notre professeur" }, { "fr": "Le directeur" }, { "fr": "Moi" } ],
+      "answer": 0,
+      "explain": "{ar|جَالِسًا} décrit {ar|مُدَرِّسُنَا}, le sujet de la phrase nominale {ar|عِنْدَهُ مُدَرِّسُنَا}."
+    },
+    {
+      "id": "medine-t4.l14.grammar-3#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Voici Zayd qui se dépêche.",
+      "answers": ["هٰذَا زَيْدٌ مُسْرِعًا."],
+      "explain": "{ar|هٰذَا} + le prédicat {ar|زَيْدٌ} + l'état {ar|مُسْرِعًا} à l'accusatif."
+    }
+  ]
+}

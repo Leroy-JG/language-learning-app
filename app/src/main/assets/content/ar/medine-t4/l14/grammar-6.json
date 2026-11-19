@@ -1,0 +1,128 @@
+{
+  "id": "medine-t4.l14.grammar-6",
+  "type": "grammar",
+  "title": "3ᵉ justification : après une négation, une interdiction ou une question",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l14.grammar-6#1",
+      "type": "tip",
+      "title": "Négation, interdiction, question",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La troisième justification : le nom indéfini est **précédé** d'une négation ({ar|نَفْيٌ}), d'une interdiction ({ar|نَهْيٌ}) ou d'une question ({ar|اسْتِفْهَامٌ})."
+        },
+        {
+          "type": "resume",
+          "ar": "يَجُوزُ أَنْ يَكُونَ صَاحِبُ الْحَالِ نَكِرَةً إِذَا سَبَقَهُ نَفْيٌ أَوْ نَهْيٌ أَوِ اسْتِفْهَامٌ.",
+          "fr": "Le propriétaire de l'état peut être indéfini s'il est précédé d'une négation, d'une interdiction ou d'une question."
+        },
+        {
+          "type": "table",
+          "header": ["Ce qui précède", "Exemple", "Traduction"],
+          "rows": [
+            [
+              "une négation",
+              "{ar|مَا جَاءَ الْيَوْمَ أَحَدٌ مُتَأَخِّرًا.}",
+              "Personne n'est venu en retard aujourd'hui."
+            ],
+            [
+              "une interdiction",
+              "{ar|لَا يَدْخُلْ أَحَدٌ قَاعَةَ الِامْتِحَانِ حَامِلًا حَقِيبَتَهُ.}",
+              "Que personne n'entre dans la salle d'examen en portant son sac."
+            ],
+            [
+              "une question",
+              "{ar|أَجَاءَ الْيَوْمَ أَحَدٌ مُتَأَخِّرًا؟}",
+              "Quelqu'un est-il venu en retard aujourd'hui ?"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|لَا يَدْخُلْ} : le {ar|لَا} de l'interdiction et le verbe au jussif (fin en sukun). Après une négation, une interdiction ou une question, le nom indéfini a un sens général (« personne », « n'importe qui ») : il est moins vague, et on peut le décrire."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l14.grammar-6#2",
+      "type": "spot",
+      "instruction": "Touche l'état.",
+      "instructionAr": "عَيِّنِ الْحَالَ.",
+      "words": ["مَا", "جَاءَ", "الْيَوْمَ", "أَحَدٌ", "مُتَأَخِّرًا."],
+      "answers": [4],
+      "fr": "Personne n'est venu en retard aujourd'hui.",
+      "explain": "{ar|مُتَأَخِّرًا} est l'état : il décrit {ar|أَحَدٌ}, un nom indéfini justifié par la négation {ar|مَا}."
+    },
+    {
+      "id": "medine-t4.l14.grammar-6#3",
+      "type": "spot",
+      "instruction": "Touche le propriétaire de l'état.",
+      "instructionAr": "عَيِّنْ صَاحِبَ الْحَالِ.",
+      "words": ["لَا", "يَدْخُلْ", "أَحَدٌ", "قَاعَةَ", "الِامْتِحَانِ", "حَامِلًا", "حَقِيبَتَهُ."],
+      "answers": [2],
+      "fr": "Que personne n'entre dans la salle d'examen en portant son sac.",
+      "explain": "{ar|حَامِلًا} décrit celui qui porte un sac : {ar|أَحَدٌ}. Ce nom indéfini est justifié par l'interdiction."
+    },
+    {
+      "id": "medine-t4.l14.grammar-6#4",
+      "type": "sort",
+      "categories": [ { "fr": "négation" }, { "fr": "question" } ],
+      "cards": [
+        { "ar": "مَا جَاءَ أَحَدٌ مُتَأَخِّرًا.", "category": 0 },
+        { "ar": "مَا خَرَجَ أَحَدٌ مُسْرِعًا.", "category": 0 },
+        { "ar": "لَمْ يَدْخُلْ أَحَدٌ حَامِلًا حَقِيبَتَهُ.", "category": 0 },
+        { "ar": "هَلْ جَاءَ أَحَدٌ مُتَأَخِّرًا؟", "category": 1 },
+        { "ar": "أَخَرَجَ أَحَدٌ مُسْرِعًا؟", "category": 1 },
+        { "ar": "هَلْ دَخَلَ أَحَدٌ حَامِلًا حَقِيبَتَهُ؟", "category": 1 }
+      ],
+      "instruction": "Négation ou question ?",
+      "explain": "{ar|مَا} et {ar|لَمْ} sont des négations ; {ar|هَلْ} et la hamza {ar|أَ} posent une question. Dans les six phrases, l'état décrit {ar|أَحَدٌ}."
+    },
+    {
+      "id": "medine-t4.l14.grammar-6#5",
+      "type": "fill_gap",
+      "sentence": "{0} يَدْخُلْ أَحَدٌ قَاعَةَ الِامْتِحَانِ حَامِلًا حَقِيبَتَهُ.",
+      "fr": "Que personne n'entre dans la salle d'examen en portant son sac.",
+      "gaps": [ { "answers": ["لَا"] } ],
+      "options": ["لَا", "مَا", "هَلْ"],
+      "explain": "Le verbe est au jussif ({ar|يَدْخُلْ}) : c'est le {ar|لَا} de l'interdiction. {ar|مَا} et {ar|هَلْ} ne se mettent pas devant un jussif."
+    },
+    {
+      "id": "medine-t4.l14.grammar-6#6",
+      "type": "question",
+      "prompt": {
+        "fr": "Pourquoi {ar|أَحَدٌ} (indéfini) peut-il avoir un état dans {ar|مَا جَاءَ الْيَوْمَ أَحَدٌ مُتَأَخِّرًا} ?"
+      },
+      "choices": [
+        { "fr": "Parce qu'il est précédé d'une négation" },
+        { "fr": "Parce qu'il est suivi d'un adjectif" },
+        { "fr": "Parce que l'état est placé avant lui" }
+      ],
+      "answer": 0,
+      "explain": "La phrase commence par la négation {ar|مَا} : c'est la troisième justification."
+    },
+    {
+      "id": "medine-t4.l14.grammar-6#7",
+      "type": "order",
+      "fr": "Quelqu'un est-il venu en retard aujourd'hui ?",
+      "answers": [["أَجَاءَ", "الْيَوْمَ", "أَحَدٌ", "مُتَأَخِّرًا"], ["أَجَاءَ", "أَحَدٌ", "الْيَوْمَ", "مُتَأَخِّرًا"]],
+      "punctuation": "؟",
+      "explain": "La hamza de question avec le verbe, puis le nom indéfini et l'état à la fin."
+    },
+    {
+      "id": "medine-t4.l14.grammar-6#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Personne n'est venu en retard aujourd'hui.",
+      "answers": [
+        "مَا جَاءَ الْيَوْمَ أَحَدٌ مُتَأَخِّرًا.",
+        "مَا جَاءَ أَحَدٌ الْيَوْمَ مُتَأَخِّرًا.",
+        "مَا جَاءَ أَحَدٌ مُتَأَخِّرًا الْيَوْمَ."
+      ],
+      "explain": "La négation {ar|مَا}, le verbe, le nom indéfini {ar|أَحَدٌ} et l'état {ar|مُتَأَخِّرًا} à l'accusatif."
+    }
+  ]
+}

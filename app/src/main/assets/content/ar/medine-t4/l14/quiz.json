@@ -1,0 +1,163 @@
+{
+  "id": "medine-t4.l14.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "screens": [
+    {
+      "id": "medine-t4.l14.quiz#1",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:musawwigh",
+      "distractors": ["w:kitab", "w:qalam"]
+    },
+    {
+      "id": "medine-t4.l14.quiz#2",
+      "type": "spot",
+      "instruction": "Touche l'état.",
+      "instructionAr": "عَيِّنِ الْحَالَ.",
+      "words": ["خَرَجَ", "الطَّالِبُ", "مِنَ", "الْمَسْجِدِ", "حَزِينًا."],
+      "answers": [4],
+      "fr": "L'étudiant est sorti de la mosquée triste.",
+      "explain": "{ar|حَزِينًا} est l'état : il décrit {ar|الطَّالِبُ}, le sujet de {ar|خَرَجَ}."
+    },
+    {
+      "id": "medine-t4.l14.quiz#3",
+      "type": "question",
+      "prompt": { "ar": "مَنْ صَاحِبُ الْحَالِ فِي: اِشْتَرَيْتُ الدَّجَاجَةَ مَذْبُوحَةً؟" },
+      "choices": [ { "ar": "الدَّجَاجَةَ" }, { "ar": "اِشْتَرَيْتُ" }, { "ar": "مَذْبُوحَةً" } ],
+      "answer": 0,
+      "hint": "Qui est le propriétaire de l'état dans : « J'ai acheté la poule égorgée » ?",
+      "explain": "Ce qui est égorgé, c'est la poule : le propriétaire de l'état est {ar|الدَّجَاجَةَ}, le complément d'objet. {ar|مَذْبُوحَةً} est l'état lui-même."
+    },
+    {
+      "id": "medine-t4.l14.quiz#4",
+      "type": "sort",
+      "categories": [ { "fr": "le sujet" }, { "fr": "le complément d'objet" }, { "fr": "le prédicat" } ],
+      "cards": [
+        { "ar": "جَاءَ الطُّلَّابُ مَسْرُورِينَ.", "category": 0 },
+        { "ar": "خَرَجَ الْمُدَرِّسُ حَزِينًا.", "category": 0 },
+        { "ar": "اِشْتَرَيْتُ الْكِتَابَ مُجَلَّدًا.", "category": 1 },
+        { "ar": "رَأَيْتُ الطُّلَّابَ مَسْرُورِينَ.", "category": 1 },
+        { "ar": "هٰذَا الْهِلَالُ طَالِعًا.", "category": 2 },
+        { "ar": "هٰذَا زَيْدٌ مُسْرِعًا.", "category": 2 }
+      ],
+      "instruction": "Le propriétaire de l'état est…",
+      "explain": "Dans les deux premières phrases, l'état décrit celui qui fait l'action ; dans les deux suivantes, ce qui est acheté ou vu ; dans les deux dernières, le prédicat de la phrase nominale."
+    },
+    {
+      "id": "medine-t4.l14.quiz#5",
+      "type": "true_false",
+      "statement": {
+        "ar": "الْأَصْلُ فِي الْحَالِ أَنْ يَكُونَ مُشْتَقًّا.",
+        "fr": "En principe, l'état est dérivé d'un verbe."
+      },
+      "answer": true,
+      "explain": "Oui : c'est le premier principe du professeur. {ar|مُسْرِعًا}, par exemple, est dérivé de {ar|أَسْرَعَ}."
+    },
+    {
+      "id": "medine-t4.l14.quiz#6",
+      "type": "question",
+      "prompt": { "fr": "Quelle justification permet l'état de {ar|أَحَدٌ} dans {ar|مَا جَاءَ أَحَدٌ مُتَأَخِّرًا} ?" },
+      "choices": [
+        { "fr": "Une négation précède le nom" },
+        { "fr": "L'état est placé avant le nom" },
+        { "fr": "L'état est une phrase liée par {ar|وَ}" }
+      ],
+      "answer": 0,
+      "explain": "La phrase commence par la négation {ar|مَا} : c'est la troisième justification (négation, interdiction ou question)."
+    },
+    {
+      "id": "medine-t4.l14.quiz#7",
+      "type": "fill_gap",
+      "sentence": "لَا يَدْخُلْ أَحَدٌ الْقَاعَةَ {0} حَقِيبَتَهُ.",
+      "fr": "Que personne n'entre dans la salle en portant son sac.",
+      "gaps": [ { "answers": ["حَامِلًا"] } ],
+      "options": ["حَامِلًا", "حَامِلٌ", "حَامِلَةً"],
+      "instruction": "Complète avec l'état.",
+      "explain": "Le propriétaire est {ar|أَحَدٌ} (masculin) : l'état est un masculin singulier à l'accusatif, {ar|حَامِلًا}. Il garde un complément d'objet, {ar|حَقِيبَتَهُ}."
+    },
+    {
+      "id": "medine-t4.l14.quiz#8",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ قَاعِدٍ؟" },
+      "choices": [ { "ar": "جَالِسٌ" }, { "ar": "وَاقِفٌ" }, { "ar": "نَائِمٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le synonyme de {ar|قَاعِدٌ} ?",
+      "explain": "{ar|قَاعِدٌ} et {ar|جَالِسٌ} veulent dire « assis ». {ar|وَاقِفٌ} (« debout ») est son contraire."
+    },
+    {
+      "id": "medine-t4.l14.quiz#9",
+      "type": "spot",
+      "instruction": "Touche la phrase d'état.",
+      "instructionAr": "عَيِّنِ الْجُمْلَةَ الْحَالِيَّةَ.",
+      "words": ["جَاءَ", "الْجَرِيحُ", "دَمُهُ", "يَتَدَفَّقُ."],
+      "answers": [2, 3],
+      "fr": "Le blessé est venu, son sang jaillissant.",
+      "explain": "La phrase d'état est {ar|دَمُهُ يَتَدَفَّقُ} : une phrase nominale dont le prédicat est un verbe."
+    },
+    {
+      "id": "medine-t4.l14.quiz#10",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|جَاءَ الْجَرِيحُ دَمُهُ يَتَدَفَّقُ}, quel est le lien ?" },
+      "choices": [
+        { "fr": "Le pronom {ar|هُ} de {ar|دَمُهُ}, seul (sans {ar|وَ})" },
+        { "fr": "Le {ar|وَ} seul" },
+        { "fr": "Le {ar|وَ} et le pronom" }
+      ],
+      "answer": 0,
+      "explain": "Il n'y a pas de {ar|وَ} : le pronom {ar|هُ} (« son ») reprend le blessé. C'est le lien."
+    },
+    {
+      "id": "medine-t4.l14.quiz#11",
+      "type": "order",
+      "fr": "Le directeur est venu alors que les étudiants étaient assis.",
+      "answers": [["جَاءَ", "الْمُدِيرُ", "وَالطُّلَّابُ", "جَالِسُونَ"]],
+      "punctuation": ".",
+      "explain": "La phrase principale, puis l'état-phrase {ar|وَالطُّلَّابُ جَالِسُونَ}, liée par le {ar|وَ} seul."
+    },
+    {
+      "id": "medine-t4.l14.quiz#12",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:uluf",
+      "distractors": ["w:kitab", "w:qalam"]
+    },
+    {
+      "id": "medine-t4.l14.quiz#13",
+      "type": "fill_gap",
+      "sentence": "دَخَلَتِ الطَّالِبَاتُ الْفَصْلَ {0}.",
+      "fr": "Les étudiantes sont entrées en classe contentes.",
+      "gaps": [ { "answers": ["مَسْرُورَاتٍ"] } ],
+      "options": ["مَسْرُورَاتٍ", "مَسْرُورِينَ", "مَسْرُورَةً", "مَسْرُورًا"],
+      "instruction": "Complète avec l'état.",
+      "explain": "{ar|الطَّالِبَاتُ} est un pluriel féminin : l'état est {ar|مَسْرُورَاتٍ} (kasra et tanwin de l'accusatif du pluriel féminin)."
+    },
+    {
+      "id": "medine-t4.l14.quiz#14",
+      "type": "question",
+      "prompt": { "ar": "مَا جَمْعُ رَحِمٍ؟" },
+      "choices": [ { "ar": "أَرْحَامٌ" }, { "ar": "شُعَرَاءُ" }, { "ar": "أَقْلَامٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le pluriel de {ar|رَحِمٌ} ?",
+      "explain": "Le pluriel de {ar|رَحِمٌ} est {ar|أَرْحَامٌ} (comme dans le hadith {ar|صِلُوا الْأَرْحَامَ}). {ar|شُعَرَاءُ} est le pluriel de {ar|شَاعِرٌ}."
+    },
+    {
+      "id": "medine-t4.l14.quiz#15",
+      "type": "spot",
+      "instruction": "Touche les deux états.",
+      "instructionAr": "عَيِّنِ الْحَالَيْنِ.",
+      "words": ["دَخَلْتُ", "الْمَسْجِدَ", "مُسْرِعًا", "وَخَرَجْتُ", "مَسْرُورًا."],
+      "answers": [2, 4],
+      "fr": "Je suis entré à la mosquée en me dépêchant et j'en suis sorti content.",
+      "explain": "{ar|مُسْرِعًا} et {ar|مَسْرُورًا} sont deux états : ils décrivent celui qui parle."
+    },
+    {
+      "id": "medine-t4.l14.quiz#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le professeur est entré en classe en portant son sac.",
+      "answers": ["دَخَلَ الْمُدَرِّسُ الْفَصْلَ حَامِلًا حَقِيبَتَهُ.", "الْمُدَرِّسُ دَخَلَ الْفَصْلَ حَامِلًا حَقِيبَتَهُ."],
+      "explain": "{ar|دَخَلَ الْمُدَرِّسُ الْفَصْلَ} + l'état {ar|حَامِلًا} (accusatif), qui garde son complément d'objet {ar|حَقِيبَتَهُ}."
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "id": "medine-t4.l14.grammar-9",
+  "type": "grammar",
+  "title": "Le lien entre la phrase d'état et son propriétaire",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l14.grammar-9#1",
+      "type": "tip",
+      "title": "Un lien obligatoire",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La phrase d'état doit être **reliée** à son propriétaire. Le professeur dit qu'elle contient un lien ({ar|رَابِطٌ}, tu connais ce mot) :"
+        },
+        {
+          "type": "resume",
+          "ar": "تَشْتَمِلُ الْحَالُ الْجُمْلَةُ عَلَى رَابِطٍ يَرْبِطُهَا بِصَاحِبِهَا.",
+          "fr": "L'état-phrase contient un lien qui la relie à son propriétaire {ar|تَشْتَمِلُ عَلَى} veut dire « elle contient » et {ar|يَرْبِطُ} « il relie »)."
+        },
+        {
+          "type": "table",
+          "header": ["Le lien est…", "Exemple", "Le lien"],
+          "rows": [
+            [
+              "le pronom seul",
+              "{ar|جَاءُوا أَبَاهُمْ عِشَاءً يَبْكُونَ.} (Coran 12:16)",
+              "le {ar|◌ُوا} de {ar|يَبْكُونَ} (« ils »)"
+            ],
+            [
+              "le {ar|وَ} seul",
+              "{ar|وَصَلْتُ إِلَى مَكَّةَ وَالشَّمْسُ تَغْرُبُ.}",
+              "le {ar|وَ} (le soleil n'est pas un pronom qui reprend « moi »)"
+            ],
+            [
+              "le {ar|وَ} et le pronom ensemble",
+              "{ar|خَرَجُوا مِنْ دِيَارِهِمْ وَهُمْ أُلُوفٌ.} (Coran 2:243)",
+              "le {ar|وَ} et {ar|هُمْ} (« eux »)"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Traductions : « Ils vinrent le soir auprès de leur père, en pleurant » ; « Je suis arrivé à La Mecque alors que le soleil se couchait » ; « Ils sont sortis de chez eux, alors qu'ils étaient des milliers »."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l14.grammar-9#2",
+      "type": "tip",
+      "title": "Où est le lien dans les exemples de la leçon ?",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Exemple", "Le lien"],
+          "rows": [
+            [
+              "{ar|جَلَسْتُ أَسْتَمِعُ إِلَى تِلَاوَةِ الْقُرْآنِ.}",
+              "le pronom caché « moi » dans {ar|أَسْتَمِعُ} (le pronom seul)"
+            ],
+            [
+              "{ar|الْتَحَقْتُ بِالْجَامِعَةِ وَقَدْ تَخَرَّجَ أَخِي.}",
+              "le {ar|وَ} seul : aucun pronom ne reprend « moi »"
+            ],
+            ["{ar|حَفِظْتُ الْقُرْآنَ وَأَنَا صَغِيرٌ.}", "le {ar|وَ} et {ar|أَنَا} (« moi »)"],
+            [
+              "{ar|جَاءَ الْجَرِيحُ دَمُهُ يَتَدَفَّقُ.}",
+              "le pronom {ar|هُ} de {ar|دَمُهُ} (« son ») : il reprend le blessé (le pronom seul)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l14.grammar-9#3",
+      "type": "spot",
+      "instruction": "Touche le lien.",
+      "instructionAr": "عَيِّنِ الرَّابِطَ.",
+      "words": ["وَصَلْتُ", "إِلَى", "مَكَّةَ", "وَالشَّمْسُ", "تَغْرُبُ."],
+      "answers": [3],
+      "fr": "Je suis arrivé à La Mecque alors que le soleil se couchait.",
+      "explain": "Le lien est le {ar|وَ} de l'état, collé à {ar|الشَّمْسُ}. Il n'y a pas de pronom qui reprenne « moi » dans {ar|الشَّمْسُ تَغْرُبُ}."
+    },
+    {
+      "id": "medine-t4.l14.grammar-9#4",
+      "type": "sort",
+      "categories": [ { "fr": "le pronom seul" }, { "fr": "le {ar|وَ} seul" }, { "fr": "le {ar|وَ} et le pronom" } ],
+      "cards": [
+        { "ar": "خَرَجَ الطُّلَّابُ يَتَنَزَّهُونَ.", "category": 0 },
+        { "ar": "رَجَعَ الْمُدَرِّسُ يَبْحَثُ عَنْ سَاعَتِهِ.", "category": 0 },
+        { "ar": "جَاءَ الْمُدِيرُ وَالطُّلَّابُ جَالِسُونَ.", "category": 1 },
+        { "ar": "رَجَعْتُ وَالْمَطَرُ يَنْزِلُ.", "category": 1 },
+        { "ar": "جَاءَ زَيْدٌ وَهُوَ مَسْرُورٌ.", "category": 2 },
+        { "ar": "كَتَبَ زَيْدٌ وَهُوَ جَالِسٌ.", "category": 2 }
+      ],
+      "instruction": "Quel est le lien ?",
+      "explain": "Dans les deux premières, il n'y a pas de {ar|وَ} : le pronom seul relie (le {ar|◌ُوا} de {ar|يَتَنَزَّهُونَ}, le {ar|هُوَ} caché de {ar|يَبْحَثُ}). Dans les deux suivantes, le {ar|وَ} est seul : {ar|الطُّلَّابُ} et {ar|الْمَطَرُ} ne reprennent pas le propriétaire. Dans les deux dernières, il y a le {ar|وَ} et le pronom {ar|هُوَ}."
+    },
+    {
+      "id": "medine-t4.l14.grammar-9#5",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|خَرَجُوا مِنْ دِيَارِهِمْ وَهُمْ أُلُوفٌ}, quel est le lien ?" },
+      "choices": [
+        { "fr": "Le {ar|وَ} et le pronom {ar|هُمْ}" },
+        { "fr": "Le {ar|وَ} seul" },
+        { "fr": "Le pronom seul, sans {ar|وَ}" }
+      ],
+      "answer": 0,
+      "explain": "La phrase d'état {ar|وَهُمْ أُلُوفٌ} commence par {ar|وَ} et contient {ar|هُمْ}, qui reprend ceux qui sont sortis."
+    },
+    {
+      "id": "medine-t4.l14.grammar-9#6",
+      "type": "fill_gap",
+      "sentence": "جَاءُوا أَبَاهُمْ عِشَاءً {0}.",
+      "fr": "Ils vinrent à leur père le soir, en pleurant.",
+      "gaps": [ { "answers": ["يَبْكُونَ"] } ],
+      "options": ["يَبْكُونَ", "يَبْكِي", "تَبْكِي"],
+      "explain": "Le propriétaire de l'état est {ar|◌ُوا} (« ils ») : le verbe porte le même pronom, {ar|يَبْكُونَ}. C'est le lien."
+    },
+    {
+      "id": "medine-t4.l14.grammar-9#7",
+      "type": "order",
+      "fr": "Ils sont sortis de chez eux, alors qu'ils étaient des milliers.",
+      "answers": [["خَرَجُوا", "مِنْ", "دِيَارِهِمْ", "وَهُمْ", "أُلُوفٌ"]],
+      "punctuation": ".",
+      "explain": "La phrase principale, puis l'état-phrase {ar|وَهُمْ أُلُوفٌ}."
+    },
+    {
+      "id": "medine-t4.l14.grammar-9#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd est venu alors qu'il était content.",
+      "answers": ["جَاءَ زَيْدٌ وَهُوَ مَسْرُورٌ.", "زَيْدٌ جَاءَ وَهُوَ مَسْرُورٌ."],
+      "explain": "{ar|جَاءَ زَيْدٌ} + l'état-phrase {ar|وَهُوَ مَسْرُورٌ} : le {ar|وَ} et le pronom {ar|هُوَ} le relient à Zayd."
+    }
+  ]
+}

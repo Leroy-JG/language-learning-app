@@ -1,0 +1,111 @@
+{
+  "id": "medine-t4.l14.practice-8",
+  "type": "grammar",
+  "title": "Exercice 6 : la phrase d'état et son lien (4 à 6)",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l14.practice-8#1",
+      "type": "tip",
+      "title": "Exercice 6 du livre (4 à 6)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Les trois dernières phrases. La dernière est un hadith, que le livre attribue à at-Tirmidhī, Ibn Mājah, Aḥmad et ad-Dārimī :"
+        },
+        {
+          "type": "example",
+          "ar": "يَا أَيُّهَا النَّاسُ، أَفْشُوا السَّلَامَ، وَأَطْعِمُوا الطَّعَامَ، وَصِلُوا الْأَرْحَامَ، وَصَلُّوا بِاللَّيْلِ وَالنَّاسُ نِيَامٌ تَدْخُلُوا جَنَّةَ رَبِّكُمْ بِسَلَامٍ.",
+          "fr": "Ô gens ! Répandez le salut, donnez à manger, maintenez les liens de parenté, et priez la nuit pendant que les gens dorment : vous entrerez au Paradis de votre Seigneur en paix."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|نِيَامٌ} est un pluriel de {ar|نَائِمٌ} (« qui dort »). {ar|تَدْخُلُوا} est au jussif : c'est la réponse à une série d'ordres (tome 3, chapitre 13)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l14.practice-8#2",
+      "type": "spot",
+      "instruction": "Touche la phrase d'état.",
+      "instructionAr": "عَيِّنِ الْجُمْلَةَ الْحَالِيَّةَ.",
+      "words": ["وَصَلَ", "الطَّبِيبُ", "وَقَدْ", "مَاتَ", "الْجَرِيحُ."],
+      "answers": [2, 3, 4],
+      "fr": "Le médecin est arrivé alors que le blessé était mort.",
+      "explain": "La phrase d'état est {ar|وَقَدْ مَاتَ الْجَرِيحُ} : une phrase verbale, au passé, avec {ar|قَدْ}."
+    },
+    {
+      "id": "medine-t4.l14.practice-8#3",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|وَصَلَ الطَّبِيبُ وَقَدْ مَاتَ الْجَرِيحُ}, quel est le lien ?" },
+      "choices": [
+        { "fr": "Le {ar|وَ} seul : le blessé n'est pas un pronom qui reprend le médecin" },
+        { "fr": "Le pronom {ar|هُوَ} seul" },
+        { "fr": "Le {ar|وَ} et un pronom" }
+      ],
+      "answer": 0,
+      "explain": "La phrase d'état ne contient aucun pronom qui reprenne le médecin : {ar|الْجَرِيحُ} est un nom. Le lien est le {ar|وَ} seul."
+    },
+    {
+      "id": "medine-t4.l14.practice-8#4",
+      "type": "spot",
+      "instruction": "Touche la phrase d'état.",
+      "instructionAr": "عَيِّنِ الْجُمْلَةَ الْحَالِيَّةَ.",
+      "words": ["جَلَسَتِ", "الطَّالِبَاتُ", "يَكْتُبْنَ", "الْوَاجِبَاتِ."],
+      "answers": [2, 3],
+      "fr": "Les étudiantes se sont assises en écrivant les devoirs.",
+      "explain": "La phrase d'état est {ar|يَكْتُبْنَ الْوَاجِبَاتِ} : le lien est la nūn des femmes {ar|نَ} (« elles »), sans {ar|وَ}."
+    },
+    {
+      "id": "medine-t4.l14.practice-8#5",
+      "type": "spot",
+      "instruction": "Touche la phrase d'état.",
+      "instructionAr": "عَيِّنِ الْجُمْلَةَ الْحَالِيَّةَ.",
+      "words": ["وَصَلُّوا", "بِاللَّيْلِ", "وَالنَّاسُ", "نِيَامٌ"],
+      "answers": [2, 3],
+      "fr": "Et priez la nuit pendant que les gens dorment.",
+      "explain": "La phrase d'état est {ar|وَالنَّاسُ نِيَامٌ} : elle commence par {ar|وَ} et se rapporte au {ar|◌ُوا} de {ar|صَلُّوا}."
+    },
+    {
+      "id": "medine-t4.l14.practice-8#6",
+      "type": "sort",
+      "categories": [ { "fr": "le pronom seul" }, { "fr": "le {ar|وَ} seul" }, { "fr": "le {ar|وَ} et le pronom" } ],
+      "cards": [
+        { "ar": "نَتَنَزَّهُ", "category": 0 },
+        { "ar": "يَكْتُبْنَ الْوَاجِبَاتِ", "category": 0 },
+        { "ar": "وَقَدْ مَاتَ الْجَرِيحُ", "category": 1 },
+        { "ar": "وَالنَّاسُ نِيَامٌ", "category": 1 },
+        { "ar": "وَأَنَا صَغِيرٌ", "category": 2 },
+        { "ar": "وَأَنْتُمْ سُكَارَى", "category": 2 }
+      ],
+      "instruction": "Quel est le lien ?",
+      "explain": "{ar|نَتَنَزَّهُ} et {ar|يَكْتُبْنَ} contiennent le pronom, sans {ar|وَ}. {ar|وَقَدْ مَاتَ الْجَرِيحُ} et {ar|وَالنَّاسُ نِيَامٌ} ont le {ar|وَ} et un nom : pas de pronom qui reprenne le propriétaire. {ar|وَأَنَا} et {ar|وَأَنْتُمْ} ont le {ar|وَ} et un pronom."
+    },
+    {
+      "id": "medine-t4.l14.practice-8#7",
+      "type": "order",
+      "fr": "Et priez la nuit pendant que les gens dorment.",
+      "answers": [["وَصَلُّوا", "بِاللَّيْلِ", "وَالنَّاسُ", "نِيَامٌ"]],
+      "punctuation": ".",
+      "explain": "L'ordre, le complément de temps, puis la phrase d'état {ar|وَالنَّاسُ نِيَامٌ}."
+    },
+    {
+      "id": "medine-t4.l14.practice-8#8",
+      "type": "fill_gap",
+      "sentence": "جَلَسْتُ {0}.",
+      "fr": "Je me suis assis en lisant.",
+      "gaps": [ { "answers": ["أَقْرَأُ"] } ],
+      "options": ["أَقْرَأُ", "يَقْرَأُ", "قَرَأَ"],
+      "explain": "Le pronom caché doit reprendre « moi » : {ar|أَقْرَأُ}. {ar|يَقْرَأُ} (« il lit ») ne reprendrait pas celui qui parle."
+    },
+    {
+      "id": "medine-t4.l14.practice-8#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je me suis assis en écrivant.",
+      "answers": ["جَلَسْتُ أَكْتُبُ."],
+      "explain": "Le livre propose trois phrases : {ar|جَلَسْتُ أَقْرَأُ} (je lis), {ar|جَلَسْتُ أَكْتُبُ} (j'écris), {ar|جَلَسْتُ أُفَكِّرُ} (je réfléchis). Le verbe au présent à la première personne est une phrase d'état, sans {ar|وَ}."
+    }
+  ]
+}

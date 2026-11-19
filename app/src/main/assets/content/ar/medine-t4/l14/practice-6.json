@@ -1,0 +1,97 @@
+{
+  "id": "medine-t4.l14.practice-6",
+  "type": "grammar",
+  "title": "Exercice 5 : accorder l'état avec son propriétaire",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l14.practice-6#1",
+      "type": "tip",
+      "title": "Exercice 5 du livre : l'accord",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "تُطَابِقُ الْحَالُ صَاحِبَهَا فِي الْإِفْرَادِ وَالتَّثْنِيَةِ وَالْجَمْعِ، وَفِي التَّذْكِيرِ وَالتَّأْنِيثِ.",
+          "fr": "L'état s'accorde avec son propriétaire au singulier, au duel et au pluriel, au masculin et au féminin."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le livre donne une phrase avec l'état {ar|مُسْتَعِدًّا} (« prêt ») : {ar|دَخَلَ الطَّالِبُ قَاعَةَ الِامْتِحَانِ مُسْتَعِدًّا.} Il demande de refaire la phrase avec un autre propriétaire, en changeant l'état pour qu'il s'accorde avec lui."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|مُسْتَعِدٌّ} vient de {ar|اِسْتَعَدَّ} (« il s'est préparé »), un verbe doublé : le participe garde la shadda ({ar|مُسْتَعِدًّا}, {ar|مُسْتَعِدَّةً}). Au pluriel féminin, l'accusatif se termine par la kasra et le tanwin : {ar|مُسْتَعِدَّاتٍ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l14.practice-6#2",
+      "type": "fill_gap",
+      "sentence": "دَخَلَ الطُّلَّابُ قَاعَةَ الِامْتِحَانِ {0}.",
+      "fr": "Les étudiants sont entrés dans la salle d'examen, prêts.",
+      "gaps": [ { "answers": ["مُسْتَعِدِّينَ"] } ],
+      "options": ["مُسْتَعِدِّينَ", "مُسْتَعِدًّا", "مُسْتَعِدَّةً", "مُسْتَعِدَّاتٍ"],
+      "instruction": "Complète avec l'état.",
+      "explain": "{ar|الطُّلَّابُ} est un pluriel masculin : l'état prend la fin de l'accusatif du pluriel masculin, {ar|مُسْتَعِدِّينَ}."
+    },
+    {
+      "id": "medine-t4.l14.practice-6#3",
+      "type": "fill_gap",
+      "sentence": "دَخَلَتِ الطَّالِبَةُ قَاعَةَ الِامْتِحَانِ {0}.",
+      "fr": "L'étudiante est entrée dans la salle d'examen, prête.",
+      "gaps": [ { "answers": ["مُسْتَعِدَّةً"] } ],
+      "options": ["مُسْتَعِدَّةً", "مُسْتَعِدًّا", "مُسْتَعِدِّينَ", "مُسْتَعِدَّاتٍ"],
+      "instruction": "Complète avec l'état.",
+      "explain": "{ar|الطَّالِبَةُ} est féminin singulier : l'état prend le {ar|ة} et le tanwin fatha, {ar|مُسْتَعِدَّةً}."
+    },
+    {
+      "id": "medine-t4.l14.practice-6#4",
+      "type": "true_false",
+      "statement": {
+        "ar": "تُطَابِقُ الْحَالُ صَاحِبَهَا فِي التَّذْكِيرِ وَالتَّأْنِيثِ.",
+        "fr": "L'état s'accorde avec son propriétaire en genre."
+      },
+      "answer": true,
+      "explain": "Oui : c'est la règle du professeur. Un propriétaire féminin donne un état féminin ({ar|مُسْتَعِدَّةً})."
+    },
+    {
+      "id": "medine-t4.l14.practice-6#5",
+      "type": "fill_gap",
+      "sentence": "دَخَلَتِ الطَّالِبَاتُ قَاعَةَ الِامْتِحَانِ {0}.",
+      "fr": "Les étudiantes sont entrées dans la salle d'examen, prêtes.",
+      "gaps": [ { "answers": ["مُسْتَعِدَّاتٍ"] } ],
+      "options": ["مُسْتَعِدَّاتٍ", "مُسْتَعِدَّةً", "مُسْتَعِدِّينَ", "مُسْتَعِدًّا"],
+      "instruction": "Complète avec l'état.",
+      "explain": "{ar|الطَّالِبَاتُ} est un pluriel féminin : l'état est {ar|مُسْتَعِدَّاتٍ}, avec la kasra et le tanwin de l'accusatif du pluriel féminin."
+    },
+    {
+      "id": "medine-t4.l14.practice-6#6",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|مُسْتَعِدَّاتٍ} se termine-t-il par un tanwin kasra ?" },
+      "choices": [
+        { "fr": "C'est l'accusatif du pluriel féminin sain" },
+        { "fr": "C'est un génitif" },
+        { "fr": "C'est un nominatif" }
+      ],
+      "answer": 0,
+      "explain": "L'état est à l'accusatif. Au pluriel féminin sain, l'accusatif prend la kasra (avec le tanwin quand le mot est indéfini)."
+    },
+    {
+      "id": "medine-t4.l14.practice-6#7",
+      "type": "order",
+      "fr": "Les étudiantes sont entrées dans la salle d'examen, prêtes.",
+      "answers": [["دَخَلَتِ", "الطَّالِبَاتُ", "قَاعَةَ", "الِامْتِحَانِ", "مُسْتَعِدَّاتٍ"]],
+      "punctuation": ".",
+      "explain": "Le verbe féminin, le sujet, le complément d'objet, puis l'état au pluriel féminin."
+    },
+    {
+      "id": "medine-t4.l14.practice-6#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les deux étudiants sont entrés dans la salle d'examen, prêts.",
+      "answers": ["دَخَلَ الطَّالِبَانِ قَاعَةَ الِامْتِحَانِ مُسْتَعِدَّيْنِ."],
+      "explain": "Le sujet est un duel au nominatif ({ar|الطَّالِبَانِ}) ; l'état est au duel, à l'accusatif : {ar|مُسْتَعِدَّيْنِ}."
+    }
+  ]
+}
