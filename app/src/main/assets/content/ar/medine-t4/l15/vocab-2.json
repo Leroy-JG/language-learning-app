@@ -1,0 +1,66 @@
+{
+  "id": "medine-t4.l15.vocab-2",
+  "type": "vocabulary",
+  "title": "Les mots du tableau (1)",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l15.vocab-2#1",
+      "type": "tip",
+      "title": "Le tableau du professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne une liste de mots pour le texte. Pour chaque mot : le singulier, le pluriel, un synonyme ({ar|مُرَادِفٌ}) ou un contraire ({ar|ضِدٌّ}). Tu connais déjà {ar|غِيَابٌ} et {ar|دَرَجَةٌ}."
+        },
+        {
+          "type": "table",
+          "header": ["Le mot", "Pluriel", "Synonyme ou contraire", "En français"],
+          "rows": [
+            ["{ar|غِيَابٌ}", "—", "contraire : {ar|حُضُورٌ}", "une absence"],
+            ["{ar|دَرَجَةٌ}", "{ar|دَرَجَاتٌ}", "synonyme : {ar|رُتْبَةٌ}", "un degré, un point"],
+            ["{ar|أَمَةٌ}", "{ar|إِمَاءٌ}", "contraire : {ar|حُرَّةٌ}", "une esclave"],
+            ["{ar|بَغْلَةٌ}", "{ar|بَغَلَاتٌ}", "—", "une mule"],
+            ["{ar|سِلَاحٌ}", "{ar|أَسْلِحَةٌ}", "—", "une arme"]
+          ]
+        }
+      ]
+    },
+    { "id": "medine-t4.l15.vocab-2#2", "type": "present", "item": "w:ama" },
+    { "id": "medine-t4.l15.vocab-2#3", "type": "present", "item": "w:hurra" },
+    {
+      "id": "medine-t4.l15.vocab-2#4",
+      "type": "question",
+      "prompt": { "ar": "مَا ضِدُّ أَمَةٍ؟" },
+      "choices": [ { "ar": "حُرَّةٌ" }, { "ar": "غِيَابٌ" }, { "ar": "جُمْلَةٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le contraire de « une esclave » ?",
+      "explain": "Le tableau du professeur donne {ar|حُرَّةٌ} (« libre », au féminin) comme contraire de {ar|أَمَةٌ}."
+    },
+    { "id": "medine-t4.l15.vocab-2#5", "type": "present", "item": "w:baghla" },
+    { "id": "medine-t4.l15.vocab-2#6", "type": "present", "item": "w:silah" },
+    { "id": "medine-t4.l15.vocab-2#7", "type": "present", "item": "w:hudur" },
+    {
+      "id": "medine-t4.l15.vocab-2#8",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:ama", "w:baghla", "w:silah", "w:hudur"]
+    },
+    {
+      "id": "medine-t4.l15.vocab-2#9",
+      "type": "match",
+      "mode": "sing-plur",
+      "items": ["w:ama", "w:baghla", "w:silah", "w:daraja"]
+    },
+    {
+      "id": "medine-t4.l15.vocab-2#10",
+      "type": "question",
+      "prompt": { "ar": "مَا ضِدُّ الْحُضُورِ؟" },
+      "choices": [ { "ar": "غِيَابٌ" }, { "ar": "دَرَجَةٌ" }, { "ar": "سِلَاحٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le contraire de « la présence » ?",
+      "explain": "{ar|حُضُورٌ} (présence) a pour contraire {ar|غِيَابٌ} (absence)."
+    },
+    { "id": "medine-t4.l15.vocab-2#11", "type": "typing", "ask": "fr", "item": "w:silah" }
+  ]
+}

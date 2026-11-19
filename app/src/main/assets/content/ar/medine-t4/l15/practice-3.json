@@ -1,0 +1,127 @@
+{
+  "id": "medine-t4.l15.practice-3",
+  "type": "grammar",
+  "title": "Exercice 4 : trois versets (4 à 6)",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l15.practice-3#1",
+      "type": "tip",
+      "title": "Exercice 4 du livre : trois autres versets",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Verset", "Sens", "Mots à connaître"],
+          "rows": [
+            [
+              "{ar|وَقَضَى رَبُّكَ أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ} (Coran 17:23)",
+              "« Ton Seigneur a décrété que vous n'adoriez que Lui »",
+              "{ar|قَضَى} : il a décrété ; {ar|أَلَّا} : {ar|أَنْ} + {ar|لَا}"
+            ],
+            [
+              "{ar|وَمَا يُهْلِكُنَا إِلَّا الدَّهْرُ} (Coran 45:24)",
+              "« Seul le temps nous fait périr »",
+              "{ar|يُهْلِكُ} : il fait périr ; {ar|الدَّهْرُ} : le temps qui passe"
+            ],
+            [
+              "{ar|فَإِنَّهُمْ عَدُوٌّ لِي إِلَّا رَبَّ الْعَالَمِينَ} (Coran 26:77)",
+              "« Ils sont des ennemis pour moi, sauf le Seigneur des mondes »",
+              "{ar|عَدُوٌّ} : un ennemi"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le livre demande aussi le type de l'exception du dernier verset. Ici, on ne retient que son cas : aucune négation ne précède, donc le mot exclu est à l'accusatif."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l15.practice-3#2",
+      "type": "spot",
+      "instruction": "Touche le mot exclu.",
+      "instructionAr": "عَيِّنِ الْمُسْتَثْنَى.",
+      "words": ["وَقَضَى", "رَبُّكَ", "أَلَّا", "تَعْبُدُوا", "إِلَّا", "إِيَّاهُ."],
+      "answers": [5],
+      "fr": "Ton Seigneur a décrété que vous n'adoriez que Lui.",
+      "explain": "{ar|إِيَّاهُ} vient après {ar|إِلَّا} : c'est le mot exclu, un pronom isolé de l'accusatif."
+    },
+    {
+      "id": "medine-t4.l15.practice-3#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle est l'exception de {ar|وَقَضَى رَبُّكَ أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ} ?" },
+      "choices": [ { "ar": "مُفَرَّغٌ غَيْرُ مُوجَبٍ" }, { "ar": "تَامٌّ مُوجَبٌ" }, { "ar": "مُنْقَطِعٌ" } ],
+      "answer": 0,
+      "explain": "Aucun ensemble n'est cité (vidée) et {ar|أَلَّا} (« que… ne… pas ») est une négation (non affirmative)."
+    },
+    {
+      "id": "medine-t4.l15.practice-3#4",
+      "type": "spot",
+      "instruction": "Touche le mot exclu.",
+      "instructionAr": "عَيِّنِ الْمُسْتَثْنَى.",
+      "words": ["وَمَا", "يُهْلِكُنَا", "إِلَّا", "الدَّهْرُ."],
+      "answers": [3],
+      "fr": "Seul le temps nous fait périr.",
+      "explain": "{ar|الدَّهْرُ} vient après {ar|إِلَّا}."
+    },
+    {
+      "id": "medine-t4.l15.practice-3#5",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|الدَّهْرُ} est-il au nominatif ?" },
+      "choices": [
+        { "fr": "Il est le sujet de {ar|يُهْلِكُنَا} (exception vidée)" },
+        { "fr": "Il suit un mot précédent" },
+        { "fr": "L'exception est coupée" }
+      ],
+      "answer": 0,
+      "explain": "Sans {ar|إِلَّا}, on lirait {ar|يُهْلِكُنَا الدَّهْرُ} : {ar|الدَّهْرُ} est le sujet, donc au nominatif."
+    },
+    {
+      "id": "medine-t4.l15.practice-3#6",
+      "type": "spot",
+      "instruction": "Touche le premier mot du groupe exclu.",
+      "words": ["فَإِنَّهُمْ", "عَدُوٌّ", "لِي", "إِلَّا", "رَبَّ", "الْعَالَمِينَ."],
+      "answers": [4],
+      "fr": "Ils sont des ennemis pour moi, sauf le Seigneur des mondes.",
+      "explain": "Le groupe exclu est {ar|رَبَّ الْعَالَمِينَ} : {ar|رَبَّ} est le premier mot."
+    },
+    {
+      "id": "medine-t4.l15.practice-3#7",
+      "type": "question",
+      "prompt": {
+        "fr": "Pourquoi {ar|رَبَّ} est-il à l'accusatif dans {ar|فَإِنَّهُمْ عَدُوٌّ لِي إِلَّا رَبَّ الْعَالَمِينَ} ?"
+      },
+      "choices": [
+        { "fr": "Aucune négation ne précède : l'accusatif est obligatoire" },
+        { "fr": "Il est le sujet" },
+        { "fr": "Il vient après une préposition" }
+      ],
+      "answer": 0,
+      "explain": "La phrase est affirmative (ni négation, ni interdiction, ni question) : le mot exclu est à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l15.practice-3#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Nous n'adorons que Lui.",
+      "answers": ["لَا نَعْبُدُ إِلَّا إِيَّاهُ.", "مَا نَعْبُدُ إِلَّا إِيَّاهُ."],
+      "explain": "Après {ar|إِلَّا}, le pronom complément est isolé : {ar|إِيَّاهُ} (chapitre 10)."
+    },
+    {
+      "id": "medine-t4.l15.practice-3#9",
+      "type": "order",
+      "fr": "Ils sont des ennemis pour moi, sauf le Seigneur des mondes.",
+      "answers": [["فَإِنَّهُمْ", "عَدُوٌّ", "لِي", "إِلَّا", "رَبَّ", "الْعَالَمِينَ"]],
+      "punctuation": ".",
+      "explain": "Le verset 26:77."
+    },
+    {
+      "id": "medine-t4.l15.practice-3#10",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|وَمَا يُهْلِكُنَا إِلَّا الدَّهْرُ}, on peut aussi dire {ar|إِلَّا الدَّهْرَ}." },
+      "answer": false,
+      "explain": "Non : l'exception est vidée, le mot exclu prend le cas de sa fonction (le sujet : le nominatif). Il n'y a pas de choix."
+    }
+  ]
+}

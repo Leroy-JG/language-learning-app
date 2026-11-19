@@ -1,0 +1,139 @@
+{
+  "id": "medine-t4.l15.practice-6",
+  "type": "grammar",
+  "title": "Exercice 6 : après une négation",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l15.practice-6#1",
+      "type": "tip",
+      "title": "Exercice 6 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ici, les exceptions sont **non affirmatives** : le mot exclu peut avoir deux formes (accusatif, ou même cas que le mot précédent). Tu peux donc donner plus d'une réponse :"
+        },
+        {
+          "type": "table",
+          "header": ["Phrase", "Sens", "Le mot du livre"],
+          "rows": [
+            ["{ar|مَا رَسَبَ أَحَدٌ إِلَّا} …", "Personne n'a échoué, sauf…", "{ar|خَالِدٌ}"],
+            ["{ar|مَا أَكَلْتُ شَيْئًا إِلَّا} …", "Je n'ai rien mangé, sauf…", "{ar|تَمْرَتَانِ} (deux dattes)"],
+            [
+              "{ar|لَمْ يُسَافِرِ الطُّلَّابُ فِي عُطْلَةِ الرَّبِيعِ إِلَّا} …",
+              "Les étudiants n'ont pas voyagé pendant les vacances de printemps, sauf…",
+              "{ar|بَعْضُهُمْ}"
+            ],
+            ["{ar|لَا تَتَّصِلْ بِأَحَدٍ إِلَّا} …", "Ne contacte personne, sauf…", "{ar|الْمُدِيرُ}"],
+            [
+              "{ar|هَلْ يَغْفِرُ الذُّنُوبَ أَحَدٌ إِلَّا} …",
+              "Quelqu'un pardonne-t-il les péchés, sauf…",
+              "{ar|اللَّهُ}"
+            ],
+            ["{ar|مَا سَأَلْتُ أَحَدًا إِلَّا} …", "Je n'ai interrogé personne, sauf…", "{ar|هُوَ} (lui)"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l15.practice-6#2",
+      "type": "fill_gap",
+      "sentence": "مَا رَسَبَ أَحَدٌ إِلَّا {0}.",
+      "fr": "Personne n'a échoué, sauf Khālid.",
+      "gaps": [ { "answers": ["خَالِدًا", "خَالِدٌ"] } ],
+      "options": ["خَالِدًا", "خَالِدٌ", "خَالِدَانِ"],
+      "instruction": "Complète avec le mot exclu (deux réponses sont possibles).",
+      "explain": "Les deux formes sont permises : l'accusatif {ar|خَالِدًا}, ou le nominatif {ar|خَالِدٌ} comme {ar|أَحَدٌ}."
+    },
+    {
+      "id": "medine-t4.l15.practice-6#3",
+      "type": "question",
+      "prompt": {
+        "fr": "Quelles formes sont possibles pour {ar|لَمْ يُسَافِرِ الطُّلَّابُ فِي عُطْلَةِ الرَّبِيعِ إِلَّا} complété par {ar|بَعْضُهُمْ} ?"
+      },
+      "choices": [
+        { "fr": "Le nominatif {ar|بَعْضُهُمْ} ou l'accusatif {ar|بَعْضَهُمْ}" },
+        { "fr": "Seulement le génitif" },
+        { "fr": "Seulement le nominatif" }
+      ],
+      "answer": 0,
+      "explain": "{ar|الطُّلَّابُ} est au nominatif : le mot exclu peut le suivre ({ar|بَعْضُهُمْ}) ou être à l'accusatif ({ar|بَعْضَهُمْ})."
+    },
+    {
+      "id": "medine-t4.l15.practice-6#4",
+      "type": "fill_gap",
+      "sentence": "مَا أَكَلْتُ شَيْئًا إِلَّا {0}.",
+      "fr": "Je n'ai rien mangé, sauf deux dattes.",
+      "gaps": [ { "answers": ["تَمْرَتَيْنِ"] } ],
+      "options": ["تَمْرَتَيْنِ", "تَمْرَتَانِ", "تَمْرَةً"],
+      "instruction": "Complète avec le mot exclu, au bon cas.",
+      "explain": "{ar|شَيْئًا} est à l'accusatif : le mot exclu, que ce soit un substitutif ou un accusatif, est à l'accusatif : {ar|تَمْرَتَيْنِ}."
+    },
+    {
+      "id": "medine-t4.l15.practice-6#5",
+      "type": "question",
+      "prompt": {
+        "fr": "Quelles formes sont possibles pour {ar|لَا تَتَّصِلْ بِأَحَدٍ إِلَّا} complété par {ar|الْمُدِيرُ} ?"
+      },
+      "choices": [
+        { "fr": "L'accusatif {ar|الْمُدِيرَ} ou le génitif {ar|الْمُدِيرِ} (comme {ar|أَحَدٍ})" },
+        { "fr": "Seulement le nominatif {ar|الْمُدِيرُ}" },
+        { "fr": "Seulement l'accusatif" }
+      ],
+      "answer": 0,
+      "explain": "{ar|أَحَدٍ} est au génitif (après {ar|بِ}) : le mot exclu peut le suivre ({ar|الْمُدِيرِ}) ou être à l'accusatif ({ar|الْمُدِيرَ})."
+    },
+    {
+      "id": "medine-t4.l15.practice-6#6",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les étudiants n'ont pas voyagé pendant les vacances de printemps, sauf certains d'entre eux.",
+      "answers": [
+        "لَمْ يُسَافِرِ الطُّلَّابُ فِي عُطْلَةِ الرَّبِيعِ إِلَّا بَعْضُهُمْ.",
+        "مَا سَافَرَ الطُّلَّابُ فِي عُطْلَةِ الرَّبِيعِ إِلَّا بَعْضُهُمْ."
+      ],
+      "explain": "Les deux formes ({ar|بَعْضُهُمْ} et {ar|بَعْضَهُمْ}) sont permises."
+    },
+    {
+      "id": "medine-t4.l15.practice-6#7",
+      "type": "fill_gap",
+      "sentence": "مَا سَأَلْتُ أَحَدًا إِلَّا {0}.",
+      "fr": "Je n'ai interrogé personne, sauf lui.",
+      "gaps": [ { "answers": ["إِيَّاهُ"] } ],
+      "options": ["إِيَّاهُ", "هُوَ", "هُ"],
+      "instruction": "Complète avec le pronom qui convient.",
+      "explain": "Après {ar|إِلَّا}, un pronom complément est isolé et à l'accusatif : {ar|إِيَّاهُ}."
+    },
+    {
+      "id": "medine-t4.l15.practice-6#8",
+      "type": "question",
+      "prompt": {
+        "fr": "Quelles formes sont possibles pour {ar|هَلْ يَغْفِرُ الذُّنُوبَ أَحَدٌ إِلَّا} complété par {ar|اللَّهُ} ?"
+      },
+      "choices": [
+        { "fr": "Le nominatif {ar|اللَّهُ} (comme {ar|أَحَدٌ}) ou l'accusatif {ar|اللَّهَ}" },
+        { "fr": "Seulement le génitif {ar|اللَّهِ}" },
+        { "fr": "Seulement l'accusatif" }
+      ],
+      "answer": 0,
+      "explain": "{ar|أَحَدٌ} est au nominatif : le mot exclu peut le suivre ({ar|اللَّهُ}) ou être à l'accusatif ({ar|اللَّهَ})."
+    },
+    {
+      "id": "medine-t4.l15.practice-6#9",
+      "type": "true_false",
+      "statement": {
+        "fr": "Dans {ar|مَا سَأَلْتُ أَحَدًا إِلَّا إِيَّاهُ}, le pronom est isolé parce qu'il vient après {ar|إِلَّا}."
+      },
+      "answer": true,
+      "explain": "Oui : c'est l'un des cas où le pronom reste isolé (chapitre 10)."
+    },
+    {
+      "id": "medine-t4.l15.practice-6#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Quelqu'un d'autre qu'Allah pardonne-t-il les péchés ?",
+      "answers": ["هَلْ يَغْفِرُ الذُّنُوبَ أَحَدٌ إِلَّا اللَّهُ؟"],
+      "explain": "Le livre donne {ar|اللَّهُ} : la forme qui suit {ar|أَحَدٌ}."
+    }
+  ]
+}

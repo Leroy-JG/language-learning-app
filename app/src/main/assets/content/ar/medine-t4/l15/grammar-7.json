@@ -1,0 +1,167 @@
+{
+  "id": "medine-t4.l15.grammar-7",
+  "type": "grammar",
+  "title": "Le mot exclu à l'accusatif",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l15.grammar-7#1",
+      "type": "tip",
+      "title": "Trois cas pour le mot exclu",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le mot exclu a un cas. Selon l'exception, le professeur distingue **trois situations** ({ar|أَحْوَالُ الْمُسْتَثْنَى مَعَ إِلَّا}) :"
+        },
+        {
+          "type": "table",
+          "header": ["Situation", "Exemple"],
+          "rows": [
+            [
+              "l'accusatif est **obligatoire** ({ar|وُجُوبُ نَصْبِ الْمُسْتَثْنَى})",
+              "{ar|جَاءَ الْقَوْمُ إِلَّا زَيْدًا}"
+            ],
+            [
+              "on **peut** le mettre à l'accusatif ou lui donner le cas du mot précédent ({ar|جَوَازُ الْإِتْبَاعِ وَجَوَازُ النَّصْبِ})",
+              "{ar|مَا جَاءَ الْقَوْمُ إِلَّا زَيْدٌ} ou {ar|إِلَّا زَيْدًا}"
+            ],
+            [
+              "il prend le cas que lui donne **le mot qui agit sur lui** ({ar|وُجُوبُ الْإِعْرَابِ بِالْعَامِلِ})",
+              "{ar|مَا جَاءَ إِلَّا زَيْدٌ}"
+            ]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "لِلْمُسْتَثْنَى مَعَ إِلَّا ثَلَاثَةُ أَحْوَالٍ.",
+          "fr": "Le mot exclu, avec {ar|إِلَّا}, a trois situations."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l15.grammar-7#2",
+      "type": "tip",
+      "title": "Première situation : l'accusatif obligatoire",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur : le mot exclu est obligatoirement à l'accusatif dans **deux cas** :"
+        },
+        {
+          "type": "table",
+          "header": ["Quand ?", "Exemple"],
+          "rows": [
+            ["l'exception est **coupée** ({ar|مُنْقَطِعًا})", "{ar|جَاءَ الْقَوْمُ إِلَّا كَلْبًا}"],
+            [
+              "l'exception est **complète et affirmative** ({ar|تَامًّا مُوجَبًا})",
+              "{ar|جَاءَ الْقَوْمُ إِلَّا زَيْدًا}"
+            ]
+          ]
+        },
+        {
+          "type": "example",
+          "ar": "حَضَرَ الطُّلَّابُ إِلَّا حَامِدًا.",
+          "fr": "Les étudiants sont venus, sauf Ḥāmid."
+        },
+        {
+          "type": "example",
+          "ar": "رَأَيْتُ الطُّلَّابَ إِلَّا حَامِدًا.",
+          "fr": "J'ai vu les étudiants, sauf Ḥāmid."
+        },
+        {
+          "type": "example",
+          "ar": "اتَّصَلْتُ بِالطُّلَّابِ إِلَّا حَامِدًا.",
+          "fr": "J'ai contacté les étudiants, sauf Ḥāmid."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "C'est la règle du professeur. Après une négation, la tribu des Banū Tamīm admet aussi, pour une exception coupée, le mot exclu qui suit le mot précédent : cela n'est pas au programme."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Regarde le troisième exemple : {ar|الطُّلَّابِ} est au génitif (après {ar|بِ}), mais le mot exclu reste à l'accusatif. Il ne dépend pas du cas du mot précédent."
+        },
+        {
+          "type": "resume",
+          "ar": "يَجِبُ نَصْبُ الْمُسْتَثْنَى فِي حَالَيْنِ.",
+          "fr": "Le mot exclu est obligatoirement à l'accusatif dans deux cas."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l15.grammar-7#3",
+      "type": "spot",
+      "instruction": "Touche le mot exclu.",
+      "instructionAr": "عَيِّنِ الْمُسْتَثْنَى.",
+      "words": ["رَأَيْتُ", "الطُّلَّابَ", "إِلَّا", "حَامِدًا."],
+      "answers": [3],
+      "fr": "J'ai vu les étudiants, sauf Ḥāmid.",
+      "explain": "{ar|حَامِدًا} est le mot exclu : tanwin fatha, l'accusatif."
+    },
+    {
+      "id": "medine-t4.l15.grammar-7#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|حَضَرَ الطُّلَّابُ إِلَّا حَامِدًا}, pourquoi {ar|حَامِدًا} est-il à l'accusatif ?" },
+      "choices": [
+        { "fr": "L'exception est complète et affirmative" },
+        { "fr": "Il est le sujet du verbe" },
+        { "fr": "Il vient après une préposition" }
+      ],
+      "answer": 0,
+      "explain": "Les étudiants sont cités (complète), aucune négation (affirmative) : l'accusatif est obligatoire."
+    },
+    {
+      "id": "medine-t4.l15.grammar-7#5",
+      "type": "fill_gap",
+      "sentence": "حَضَرَ الطُّلَّابُ إِلَّا {0}.",
+      "fr": "Les étudiants sont venus, sauf Ḥāmid.",
+      "gaps": [ { "answers": ["حَامِدًا"] } ],
+      "options": ["حَامِدًا", "حَامِدٌ"],
+      "instruction": "Complète avec le mot exclu, au bon cas.",
+      "explain": "Exception complète et affirmative : accusatif obligatoire, {ar|حَامِدًا}."
+    },
+    {
+      "id": "medine-t4.l15.grammar-7#6",
+      "type": "fill_gap",
+      "sentence": "اتَّصَلْتُ بِالطُّلَّابِ إِلَّا {0}.",
+      "fr": "J'ai contacté les étudiants, sauf Ḥāmid.",
+      "gaps": [ { "answers": ["حَامِدًا"] } ],
+      "options": ["حَامِدًا", "حَامِدٌ"],
+      "instruction": "Complète avec le mot exclu, au bon cas.",
+      "explain": "Même après {ar|بِ}, le mot exclu d'une exception complète et affirmative est à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l15.grammar-7#7",
+      "type": "sort",
+      "categories": [ { "fr": "exception coupée" }, { "fr": "exception complète et affirmative" } ],
+      "cards": [
+        { "ar": "جَاءَ الطُّلَّابُ إِلَّا كَلْبًا", "category": 0 },
+        { "ar": "لِكُلِّ دَاءٍ دَوَاءٌ إِلَّا الْمَوْتَ", "category": 0 },
+        { "ar": "حَضَرَ الطُّلَّابُ إِلَّا الْمُدَرِّسَ", "category": 0 },
+        { "ar": "جَاءَ الطُّلَّابُ إِلَّا زَيْدًا", "category": 1 },
+        { "ar": "رَأَيْتُ الطُّلَّابَ إِلَّا حَامِدًا", "category": 1 },
+        { "ar": "حَفِظْتُ الْقُرْآنَ إِلَّا سُورَةَ الْبَقَرَةِ", "category": 1 }
+      ],
+      "instruction": "Pourquoi l'accusatif est-il obligatoire ?",
+      "explain": "Coupée : le chien, la mort et le professeur ne sont pas de la même sorte. Complète et affirmative : on cite l'ensemble et aucune négation ne précède."
+    },
+    {
+      "id": "medine-t4.l15.grammar-7#8",
+      "type": "order",
+      "fr": "Les étudiants m'ont rendu visite, sauf Khālid.",
+      "answers": [["زَارَنِي", "الطُّلَّابُ", "إِلَّا", "خَالِدًا"]],
+      "punctuation": ".",
+      "explain": "{ar|زَارَنِي الطُّلَّابُ}, puis {ar|إِلَّا خَالِدًا} à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l15.grammar-7#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les étudiants sont venus, sauf le professeur.",
+      "answers": ["حَضَرَ الطُّلَّابُ إِلَّا الْمُدَرِّسَ.", "جَاءَ الطُّلَّابُ إِلَّا الْمُدَرِّسَ."],
+      "explain": "Le professeur n'est pas un étudiant (exception coupée) : {ar|الْمُدَرِّسَ} est à l'accusatif."
+    }
+  ]
+}

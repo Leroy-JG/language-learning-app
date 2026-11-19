@@ -1,0 +1,149 @@
+{
+  "id": "medine-t4.l15.grammar-8",
+  "type": "grammar",
+  "title": "Après une négation : deux façons",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l15.grammar-8#1",
+      "type": "tip",
+      "title": "Deuxième situation : le choix",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand l'exception est **complète et non affirmative** (une négation, une interdiction ou une question), le mot exclu peut avoir **deux** formes : l'accusatif, ou le **même cas que le mot précédent**. Dans le second cas, le professeur dit qu'il le suit « comme un substitutif » ({ar|عَلَى أَنَّهُ بَدَلٌ لَهُ}) : il prend sa place."
+        },
+        {
+          "type": "resume",
+          "ar": "يَجُوزُ نَصْبُهُ وَإِتْبَاعُهُ لِمَا قَبْلَهُ فِي الْإِعْرَابِ إِذَا كَانَ الِاسْتِثْنَاءُ تَامًّا غَيْرَ مُوجَبٍ.",
+          "fr": "On peut le mettre à l'accusatif, ou le faire suivre le cas du mot précédent, quand l'exception est complète et non affirmative."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur dit que les deux sont permis. Les grammairiens préfèrent le plus souvent le faire suivre le cas du mot précédent."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l15.grammar-8#2",
+      "type": "tip",
+      "title": "Le cas du mot précédent",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans la première forme, le mot exclu est toujours à l'accusatif. Dans la seconde, il copie le cas du mot d'où l'on exclut :"
+        },
+        {
+          "type": "table",
+          "header": ["Le mot précédent est…", "Exemple du professeur", "Forme 1 (accusatif)", "Forme 2 (même cas)"],
+          "rows": [
+            ["le sujet (nominatif)", "{ar|مَا حَضَرَ الطُّلَّابُ إِلَّا} …", "{ar|حَامِدًا}", "{ar|حَامِدٌ}"],
+            [
+              "un complément d'objet (accusatif)",
+              "{ar|مَا سَأَلْتُ الطُّلَّابَ إِلَّا} …",
+              "{ar|حَامِدًا}",
+              "{ar|حَامِدًا} (la même forme)"
+            ],
+            [
+              "après une préposition (génitif)",
+              "{ar|مَا اتَّصَلْتُ بِالطُّلَّابِ إِلَّا} …",
+              "{ar|حَامِدًا}",
+              "{ar|حَامِدٍ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le livre donne les mêmes trois cas avec une interdiction ({ar|لَا يَخْرُجْ أَحَدٌ إِلَّا حَامِدًا} ou {ar|إِلَّا حَامِدٌ}) et avec une question ({ar|هَلْ غَابَ أَحَدٌ إِلَّا حَامِدًا} ou {ar|إِلَّا حَامِدٌ})."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l15.grammar-8#3",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|مَا حَضَرَ الطُّلَّابُ إِلَّا حَامِدٌ}, pourquoi {ar|حَامِدٌ} est-il au nominatif ?" },
+      "choices": [
+        { "fr": "Il suit le cas de {ar|الطُّلَّابُ}, le sujet" },
+        { "fr": "L'exception est coupée" },
+        { "fr": "Il est le complément d'objet" }
+      ],
+      "answer": 0,
+      "explain": "L'exception est complète et non affirmative : {ar|حَامِدٌ} peut suivre le cas du mot précédent. {ar|الطُّلَّابُ} est le sujet, donc au nominatif."
+    },
+    {
+      "id": "medine-t4.l15.grammar-8#4",
+      "type": "fill_gap",
+      "sentence": "مَا حَضَرَ الطُّلَّابُ إِلَّا {0}.",
+      "fr": "Les étudiants ne sont pas venus, sauf Ḥāmid.",
+      "gaps": [ { "answers": ["حَامِدًا", "حَامِدٌ"] } ],
+      "options": ["حَامِدًا", "حَامِدٌ", "حَامِدَانِ"],
+      "instruction": "Complète avec le mot exclu (deux réponses sont possibles).",
+      "explain": "Les deux formes sont permises : l'accusatif {ar|حَامِدًا}, ou le nominatif {ar|حَامِدٌ} comme {ar|الطُّلَّابُ}. {ar|حَامِدَانِ} (deux personnes) ne convient pas."
+    },
+    {
+      "id": "medine-t4.l15.grammar-8#5",
+      "type": "fill_gap",
+      "sentence": "مَا اتَّصَلْتُ بِالطُّلَّابِ إِلَّا {0}.",
+      "fr": "Je n'ai pas contacté les étudiants, sauf Ḥāmid.",
+      "gaps": [ { "answers": ["حَامِدًا", "حَامِدٍ"] } ],
+      "options": ["حَامِدًا", "حَامِدٍ", "حَامِدُونَ"],
+      "instruction": "Complète avec le mot exclu (deux réponses sont possibles).",
+      "explain": "L'accusatif {ar|حَامِدًا}, ou le génitif {ar|حَامِدٍ} comme {ar|الطُّلَّابِ} (après {ar|بِ}). {ar|حَامِدُونَ} est un pluriel."
+    },
+    {
+      "id": "medine-t4.l15.grammar-8#6",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je n'ai pas contacté les étudiants, sauf Ḥāmid.",
+      "answers": [
+        "مَا اتَّصَلْتُ بِالطُّلَّابِ إِلَّا حَامِدًا.",
+        "مَا اتَّصَلْتُ بِالطُّلَّابِ إِلَّا حَامِدٍ.",
+        "لَمْ أَتَّصِلْ بِالطُّلَّابِ إِلَّا حَامِدًا.",
+        "لَمْ أَتَّصِلْ بِالطُّلَّابِ إِلَّا حَامِدٍ.",
+        "مَا اتَّصَلْتُ بِالطُّلَّابِ إِلَّا بِحَامِدٍ.",
+        "لَمْ أَتَّصِلْ بِالطُّلَّابِ إِلَّا بِحَامِدٍ."
+      ],
+      "explain": "Les deux formes sont justes : {ar|إِلَّا حَامِدًا} (accusatif) ou {ar|إِلَّا حَامِدٍ} (génitif, comme {ar|الطُّلَّابِ})."
+    },
+    {
+      "id": "medine-t4.l15.grammar-8#7",
+      "type": "order",
+      "fr": "Que personne ne sorte, sauf Ḥāmid.",
+      "answers": [["لَا", "يَخْرُجْ", "أَحَدٌ", "إِلَّا", "حَامِدٌ"]],
+      "punctuation": ".",
+      "explain": "{ar|لَا يَخْرُجْ} (interdiction), {ar|أَحَدٌ}, puis {ar|إِلَّا حَامِدٌ}, au nominatif comme {ar|أَحَدٌ}."
+    },
+    {
+      "id": "medine-t4.l15.grammar-8#8",
+      "type": "true_false",
+      "statement": {
+        "ar": "بَعْدَ النَّفْيِ يَجُوزُ نَصْبُ الْمُسْتَثْنَى.",
+        "fr": "Après une négation, on peut mettre le mot exclu à l'accusatif."
+      },
+      "answer": true,
+      "explain": "Oui : après une exception non affirmative, le mot exclu peut être à l'accusatif ou suivre le mot précédent."
+    },
+    {
+      "id": "medine-t4.l15.grammar-8#9",
+      "type": "question",
+      "prompt": { "fr": "« Quelqu'un d'autre que Ḥāmid est-il absent ? » : quelle phrase est correcte ?" },
+      "choices": [
+        { "ar": "هَلْ غَابَ أَحَدٌ إِلَّا حَامِدًا؟" },
+        { "ar": "هَلْ غَابَ أَحَدٌ إِلَّا حَامِدٍ؟" },
+        { "ar": "هَلْ غَابَ أَحَدٌ إِلَّا حَامِدَانِ؟" }
+      ],
+      "answer": 0,
+      "explain": "L'accusatif {ar|حَامِدًا} est permis. Le génitif ne convient pas : {ar|أَحَدٌ} est au nominatif, donc la forme qui le suit serait {ar|حَامِدٌ}."
+    },
+    {
+      "id": "medine-t4.l15.grammar-8#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Quelqu'un d'autre que Ḥāmid est-il absent ?",
+      "answers": ["هَلْ غَابَ أَحَدٌ إِلَّا حَامِدٌ؟", "هَلْ غَابَ أَحَدٌ إِلَّا حَامِدًا؟"],
+      "explain": "Deux formes sont justes : {ar|حَامِدٌ} (comme {ar|أَحَدٌ}) ou {ar|حَامِدًا} (accusatif)."
+    }
+  ]
+}

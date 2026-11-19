@@ -204,6 +204,13 @@ CONSIGNES = {
     "Touche les deux états.": "عَيِّنِ الْحَالَيْنِ.",
     "Touche le propriétaire de l'état.": "عَيِّنْ صَاحِبَ الْحَالِ.",
     "Touche la phrase d'état.": "عَيِّنِ الْجُمْلَةَ الْحَالِيَّةَ.",
+    # ---- tome 4, chapitre 15 (palier 7) : l'exception (termes du livre : « عَيِّنِ الْمُسْتَثْنَى وَالْمُسْتَثْنَى مِنْهُ »)
+    "Touche le mot exclu.": "عَيِّنِ الْمُسْتَثْنَى.",
+    "Touche le mot d'où l'on exclut.": "عَيِّنِ الْمُسْتَثْنَى مِنْهُ.",
+    "Touche l'outil d'exception.": "عَيِّنْ أَدَاةَ الِاسْتِثْنَاءِ.",
+    "Exception liée ou coupée ?": "أَهٰذَا الِاسْتِثْنَاءُ مُتَّصِلٌ أَمْ مُنْقَطِعٌ؟",
+    "Exception complète ou vidée ?": "أَهٰذَا الِاسْتِثْنَاءُ تَامٌّ أَمْ مُفَرَّغٌ؟",
+    "Exception affirmative ou non affirmative ?": "أَهٰذَا الِاسْتِثْنَاءُ مُوجَبٌ أَمْ غَيْرُ مُوجَبٍ؟",
 }
 
 # Une consigne dont le terme arabe n'est enseigné qu'à partir d'un chapitre n'est écrite qu'à partir de celui-ci.
@@ -272,6 +279,12 @@ A_PARTIR_DE = {
     "Touche les deux états.": "l14",
     "Touche le propriétaire de l'état.": "l14",
     "Touche la phrase d'état.": "l14",
+    "Touche le mot exclu.": "l15",
+    "Touche le mot d'où l'on exclut.": "l15",
+    "Touche l'outil d'exception.": "l15",
+    "Exception liée ou coupée ?": "l15",
+    "Exception complète ou vidée ?": "l15",
+    "Exception affirmative ou non affirmative ?": "l15",
 }
 
 # « Écris le nom d'outil de ce verbe, sur le modèle {ar|مِفْعَلَةٌ}. » : le modèle est repris tel quel.

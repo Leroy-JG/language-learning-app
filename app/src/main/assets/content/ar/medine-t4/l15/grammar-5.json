@@ -1,0 +1,119 @@
+{
+  "id": "medine-t4.l15.grammar-5",
+  "type": "grammar",
+  "title": "Exception complète, exception vidée",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l15.grammar-5#1",
+      "type": "tip",
+      "title": "L'ensemble d'où l'on exclut est-il cité ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Deuxième question : **cite-t-on** l'ensemble d'où l'on exclut ({ar|الْمُسْتَثْنَى مِنْهُ}), ou non ?"
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": {
+                "ar": "مَا جَاءَ الطُّلَّابُ إِلَّا زَيْدٌ.",
+                "fr": "Les étudiants sont cités : seul Zayd est venu."
+              },
+              "to": { "ar": "مَا جَاءَ إِلَّا زَيْدٌ.", "fr": "Personne n'est cité : seul Zayd est venu." },
+              "label": "cité → non cité"
+            }
+          ]
+        }
+      ]
+    },
+    { "id": "medine-t4.l15.grammar-5#2", "type": "present", "item": "w:tamm" },
+    { "id": "medine-t4.l15.grammar-5#3", "type": "present", "item": "w:mufarragh" },
+    {
+      "id": "medine-t4.l15.grammar-5#4",
+      "type": "spot",
+      "instruction": "Touche le mot d'où l'on exclut.",
+      "instructionAr": "عَيِّنِ الْمُسْتَثْنَى مِنْهُ.",
+      "words": ["حَفِظْتُ", "الْقُرْآنَ", "إِلَّا", "سُورَةَ", "الْبَقَرَةِ."],
+      "answers": [1],
+      "fr": "J'ai appris le Coran par cœur, sauf la sourate Al-Baqara.",
+      "explain": "On exclut la sourate Al-Baqara du Coran : {ar|الْقُرْآنَ} est cité."
+    },
+    {
+      "id": "medine-t4.l15.grammar-5#5",
+      "type": "tip",
+      "title": "Les définitions du livre",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["La sorte", "Définition du livre", "Exemple"],
+          "rows": [
+            [
+              "{ar|التَّامُّ}",
+              "{ar|مَا ذُكِرَ فِيهِ الْمُسْتَثْنَى مِنْهُ} : l'ensemble d'où l'on exclut y est cité",
+              "{ar|حَفِظْتُ الْقُرْآنَ إِلَّا سُورَةَ الْبَقَرَةِ}"
+            ],
+            [
+              "{ar|وَالْمُفَرَّغُ}",
+              "{ar|مَا لَمْ يُذْكَرْ فِيهِ الْمُسْتَثْنَى مِنْهُ} : l'ensemble d'où l'on exclut n'y est pas cité",
+              "{ar|مَا جَاءَ إِلَّا حَامِدٌ}"
+            ]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "الِاسْتِثْنَاءُ إِمَّا تَامٌّ وَإِمَّا مُفَرَّغٌ.",
+          "fr": "L'exception est soit complète, soit vidée."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l15.grammar-5#6",
+      "type": "sort",
+      "categories": [ { "fr": "complète" }, { "fr": "vidée" } ],
+      "cards": [
+        { "ar": "جَاءَ الطُّلَّابُ إِلَّا زَيْدًا", "category": 0 },
+        { "ar": "حَفِظْتُ الْقُرْآنَ إِلَّا سُورَةَ الْبَقَرَةِ", "category": 0 },
+        { "ar": "مَا جَاءَ الطُّلَّابُ إِلَّا زَيْدٌ", "category": 0 },
+        { "ar": "مَا جَاءَ إِلَّا زَيْدٌ", "category": 1 },
+        { "ar": "مَا ضَرَبْتُ إِلَّا زَيْدًا", "category": 1 },
+        { "ar": "مَا اتَّصَلْتُ إِلَّا بِحَامِدٍ", "category": 1 }
+      ],
+      "instruction": "Exception complète ou vidée ?",
+      "instructionAr": "أَهٰذَا الِاسْتِثْنَاءُ تَامٌّ أَمْ مُفَرَّغٌ؟",
+      "explain": "Complète : l'ensemble est cité (les étudiants, le Coran). Vidée : on ne cite pas l'ensemble (rien avant {ar|إِلَّا} sauf le verbe)."
+    },
+    {
+      "id": "medine-t4.l15.grammar-5#7",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|مَا جَاءَ إِلَّا زَيْدٌ}, qu'est-ce qui manque ?" },
+      "choices": [
+        { "fr": "L'ensemble d'où l'on exclut (on ne dit pas qui devait venir)" },
+        { "fr": "Le mot exclu" },
+        { "fr": "L'outil d'exception" }
+      ],
+      "answer": 0,
+      "explain": "Il y a l'outil {ar|إِلَّا} et le mot {ar|زَيْدٌ}, mais aucun groupe cité avant : c'est une exception vidée."
+    },
+    {
+      "id": "medine-t4.l15.grammar-5#8",
+      "type": "true_false",
+      "statement": {
+        "ar": "فِي مَا جَاءَ إِلَّا حَامِدٌ لَمْ يُذْكَرِ الْمُسْتَثْنَى مِنْهُ.",
+        "fr": "Dans « Seul Ḥāmid est venu », l'ensemble d'où l'on exclut n'est pas cité."
+      },
+      "answer": true,
+      "explain": "Oui : la phrase ne dit pas « les étudiants » ni « les gens »."
+    },
+    {
+      "id": "medine-t4.l15.grammar-5#9",
+      "type": "order",
+      "fr": "Seul Ḥāmid est venu.",
+      "answers": [["مَا", "جَاءَ", "إِلَّا", "حَامِدٌ"]],
+      "punctuation": ".",
+      "explain": "{ar|مَا جَاءَ} (négation), puis {ar|إِلَّا حَامِدٌ}."
+    },
+    { "id": "medine-t4.l15.grammar-5#10", "type": "typing", "ask": "fr", "item": "w:mufarragh" }
+  ]
+}

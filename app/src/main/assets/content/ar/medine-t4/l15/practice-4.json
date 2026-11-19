@@ -1,0 +1,124 @@
+{
+  "id": "medine-t4.l15.practice-4",
+  "type": "grammar",
+  "title": "Exercice 5 : faire un mot exclu (1 à 4)",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l15.practice-4#1",
+      "type": "tip",
+      "title": "Exercice 5 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne un nom au nominatif devant chaque phrase : fais-en le mot exclu avec {ar|إِلَّا} et complète la phrase. Ces phrases sont complètes et affirmatives : le mot exclu est à l'accusatif."
+        },
+        {
+          "type": "table",
+          "header": ["Phrase", "Sens", "Le mot du livre"],
+          "rows": [
+            [
+              "{ar|يَغْفِرُ اللَّهُ الذُّنُوبَ كُلَّهَا إِلَّا} …",
+              "Allah pardonne tous les péchés, sauf…",
+              "{ar|الشِّرْكُ} (le polythéisme)"
+            ],
+            [
+              "{ar|زَارَنِي جَمِيعُ زُمَلَائِي إِلَّا} …",
+              "Tous mes camarades m'ont rendu visite, sauf…",
+              "{ar|اثْنَانِ} (deux)"
+            ],
+            [
+              "{ar|نَجَحَ الطُّلَّابُ كُلُّهُمْ إِلَّا} …",
+              "Tous les étudiants ont réussi, sauf…",
+              "{ar|الْمُهْمِلُونَ} (les négligents)"
+            ],
+            [
+              "{ar|حَفِظْتُ الْقُرْآنَ إِلَّا} …",
+              "J'ai appris le Coran par cœur, sauf…",
+              "{ar|سُورَتَانِ} (deux sourates)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l15.practice-4#2",
+      "type": "question",
+      "prompt": {
+        "fr": "{ar|يَغْفِرُ اللَّهُ الذُّنُوبَ كُلَّهَا إِلَّا} complété par {ar|الشِّرْكُ} : quelle forme faut-il ?"
+      },
+      "choices": [
+        { "fr": "L'accusatif : {ar|الشِّرْكَ}" },
+        { "fr": "Le nominatif : {ar|الشِّرْكُ}" },
+        { "fr": "Le génitif : {ar|الشِّرْكِ}" }
+      ],
+      "answer": 0,
+      "explain": "L'exception est complète et affirmative : le mot exclu est à l'accusatif. On écrit {ar|يَغْفِرُ اللَّهُ الذُّنُوبَ كُلَّهَا إِلَّا الشِّرْكَ}."
+    },
+    {
+      "id": "medine-t4.l15.practice-4#3",
+      "type": "fill_gap",
+      "sentence": "زَارَنِي جَمِيعُ زُمَلَائِي إِلَّا {0}.",
+      "fr": "Tous mes camarades m'ont rendu visite, sauf deux.",
+      "gaps": [ { "answers": ["اثْنَيْنِ"] } ],
+      "options": ["اثْنَيْنِ", "اثْنَانِ", "ثَلَاثَةً"],
+      "instruction": "Complète avec le mot exclu, au bon cas.",
+      "explain": "Le nombre {ar|اثْنَانِ} devient {ar|اثْنَيْنِ} à l'accusatif : on écrit {ar|إِلَّا اثْنَيْنِ}."
+    },
+    {
+      "id": "medine-t4.l15.practice-4#4",
+      "type": "fill_gap",
+      "sentence": "نَجَحَ الطُّلَّابُ كُلُّهُمْ إِلَّا {0}.",
+      "fr": "Tous les étudiants ont réussi, sauf les négligents.",
+      "gaps": [ { "answers": ["الْمُهْمِلِينَ"] } ],
+      "options": ["الْمُهْمِلِينَ", "الْمُهْمِلُونَ", "الْمُجْتَهِدِينَ"],
+      "instruction": "Complète avec le mot exclu, au bon cas.",
+      "explain": "Le pluriel masculin sain est à l'accusatif en {ar|◌ِينَ} : {ar|الْمُهْمِلِينَ}."
+    },
+    {
+      "id": "medine-t4.l15.practice-4#5",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|حَفِظْتُ الْقُرْآنَ إِلَّا سُورَتَيْنِ}, {ar|سُورَتَيْنِ} est à l'accusatif." },
+      "answer": true,
+      "explain": "Oui : le duel {ar|سُورَتَانِ} devient {ar|سُورَتَيْنِ} à l'accusatif (et au génitif)."
+    },
+    {
+      "id": "medine-t4.l15.practice-4#6",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai appris le Coran par cœur, sauf deux sourates.",
+      "answers": ["حَفِظْتُ الْقُرْآنَ إِلَّا سُورَتَيْنِ."],
+      "explain": "{ar|سُورَتَانِ} devient {ar|سُورَتَيْنِ} à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l15.practice-4#7",
+      "type": "spot",
+      "instruction": "Touche le mot exclu.",
+      "instructionAr": "عَيِّنِ الْمُسْتَثْنَى.",
+      "words": ["نَجَحَ", "الطُّلَّابُ", "كُلُّهُمْ", "إِلَّا", "الْمُهْمِلِينَ."],
+      "answers": [4],
+      "fr": "Tous les étudiants ont réussi, sauf les négligents.",
+      "explain": "{ar|الْمُهْمِلِينَ} vient après {ar|إِلَّا}."
+    },
+    {
+      "id": "medine-t4.l15.practice-4#8",
+      "type": "order",
+      "fr": "Tous mes camarades m'ont rendu visite, sauf deux.",
+      "answers": [["زَارَنِي", "جَمِيعُ", "زُمَلَائِي", "إِلَّا", "اثْنَيْنِ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le sujet, puis {ar|إِلَّا اثْنَيْنِ}."
+    },
+    {
+      "id": "medine-t4.l15.practice-4#9",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi le mot exclu de ces quatre phrases est-il à l'accusatif ?" },
+      "choices": [
+        { "fr": "Ce sont des exceptions complètes et affirmatives" },
+        { "fr": "Ce sont des exceptions vidées" },
+        { "fr": "Ce sont des questions" }
+      ],
+      "answer": 0,
+      "explain": "Chaque phrase cite l'ensemble (les péchés, les camarades, les étudiants, le Coran) et ne contient ni négation, ni interdiction, ni question."
+    }
+  ]
+}

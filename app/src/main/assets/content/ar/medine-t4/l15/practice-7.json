@@ -1,0 +1,139 @@
+{
+  "id": "medine-t4.l15.practice-7",
+  "type": "grammar",
+  "title": "Exercice 7 : l'exception vidée",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l15.practice-7#1",
+      "type": "tip",
+      "title": "Exercice 7 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ici, rien n'est cité avant {ar|إِلَّا} : les exceptions sont **vidées**. Le mot exclu prend le cas de sa fonction, comme si {ar|إِلَّا} n'existait pas."
+        },
+        {
+          "type": "table",
+          "header": ["Phrase", "Sens", "Le mot du livre"],
+          "rows": [
+            ["{ar|مَا فَهِمَ الدَّرْسَ إِلَّا} …", "Seul… a compris la leçon", "{ar|إِبْرَاهِيمُ}"],
+            [
+              "{ar|مَا مَاتَ فِي الْحَادِثِ إِلَّا} …",
+              "Seul… est mort dans l'accident",
+              "{ar|السَّائِقُ} (le conducteur)"
+            ],
+            ["{ar|مَا يُحِبُّ الْمُدَرِّسُ إِلَّا} …", "Le professeur n'aime que…", "{ar|الْمُجْتَهِدُ}"],
+            ["{ar|هَلْ يَرْسُبُ إِلَّا} …", "Qui échoue, sinon…", "{ar|الْكَسْلَانُ}"],
+            ["{ar|مَا أَكَلْتُ إِلَّا} …", "Je n'ai mangé que…", "{ar|بُرْتُقَالَتَانِ} (deux oranges)"],
+            ["{ar|مَا سَأَلَ الْمُدَرِّسُ إِلَّا} …", "Le professeur n'a interrogé que…", "{ar|أَنَا}"],
+            ["{ar|مَا كُنْتُ إِلَّا} …", "Je n'étais que…", "{ar|مُدَرِّسٌ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l15.practice-7#2",
+      "type": "question",
+      "prompt": {
+        "fr": "{ar|مَا فَهِمَ الدَّرْسَ إِلَّا} complété par {ar|إِبْرَاهِيمُ} : quelle est la fonction du mot exclu ?"
+      },
+      "choices": [
+        { "fr": "Le sujet de {ar|فَهِمَ} (le nominatif)" },
+        { "fr": "Le complément d'objet" },
+        { "fr": "Le prédicat" }
+      ],
+      "answer": 0,
+      "explain": "Le complément d'objet est déjà {ar|الدَّرْسَ}. Sans {ar|إِلَّا} : {ar|فَهِمَ إِبْرَاهِيمُ الدَّرْسَ} : {ar|إِبْرَاهِيمُ} est le sujet, au nominatif."
+    },
+    {
+      "id": "medine-t4.l15.practice-7#3",
+      "type": "question",
+      "prompt": { "fr": "{ar|مَا مَاتَ فِي الْحَادِثِ إِلَّا} complété par {ar|السَّائِقُ} : quelle forme faut-il ?" },
+      "choices": [
+        { "fr": "Le nominatif : {ar|السَّائِقُ}" },
+        { "fr": "L'accusatif : {ar|السَّائِقَ}" },
+        { "fr": "Le génitif : {ar|السَّائِقِ}" }
+      ],
+      "answer": 0,
+      "explain": "{ar|السَّائِقُ} est le sujet de {ar|مَاتَ} : le nominatif."
+    },
+    {
+      "id": "medine-t4.l15.practice-7#4",
+      "type": "fill_gap",
+      "sentence": "مَا كُنْتُ إِلَّا {0}.",
+      "fr": "Je n'étais qu'un professeur.",
+      "gaps": [ { "answers": ["مُدَرِّسًا"] } ],
+      "options": ["مُدَرِّسًا", "مُدَرِّسٌ", "مُدَرِّسُونَ"],
+      "instruction": "Complète avec le mot exclu, au bon cas.",
+      "explain": "Sans {ar|إِلَّا} : {ar|كُنْتُ مُدَرِّسًا}. Le prédicat de {ar|كَانَ} est à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l15.practice-7#5",
+      "type": "spot",
+      "instruction": "Touche le mot exclu.",
+      "instructionAr": "عَيِّنِ الْمُسْتَثْنَى.",
+      "words": ["مَا", "يُحِبُّ", "الْمُدَرِّسُ", "إِلَّا", "الْمُجْتَهِدَ."],
+      "answers": [4],
+      "fr": "Le professeur n'aime que le studieux.",
+      "explain": "{ar|الْمُجْتَهِدَ} vient après {ar|إِلَّا}."
+    },
+    {
+      "id": "medine-t4.l15.practice-7#6",
+      "type": "question",
+      "prompt": {
+        "fr": "Pourquoi {ar|الْمُجْتَهِدَ} est-il à l'accusatif dans {ar|مَا يُحِبُّ الْمُدَرِّسُ إِلَّا الْمُجْتَهِدَ} ?"
+      },
+      "choices": [
+        { "fr": "Il est le complément d'objet de {ar|يُحِبُّ}" },
+        { "fr": "Il est le sujet" },
+        { "fr": "L'exception est coupée" }
+      ],
+      "answer": 0,
+      "explain": "Le sujet est déjà {ar|الْمُدَرِّسُ} : le mot exclu est ce que le professeur aime, le complément d'objet."
+    },
+    {
+      "id": "medine-t4.l15.practice-7#7",
+      "type": "fill_gap",
+      "sentence": "مَا أَكَلْتُ إِلَّا {0}.",
+      "fr": "Je n'ai mangé que deux oranges.",
+      "gaps": [ { "answers": ["بُرْتُقَالَتَيْنِ"] } ],
+      "options": ["بُرْتُقَالَتَيْنِ", "بُرْتُقَالَتَانِ", "بُرْتُقَالَةً"],
+      "instruction": "Complète avec le mot exclu, au bon cas.",
+      "explain": "Complément d'objet : le duel à l'accusatif, {ar|بُرْتُقَالَتَيْنِ}."
+    },
+    {
+      "id": "medine-t4.l15.practice-7#8",
+      "type": "fill_gap",
+      "sentence": "مَا سَأَلَ الْمُدَرِّسُ إِلَّا {0}.",
+      "fr": "Le professeur n'a interrogé que moi.",
+      "gaps": [ { "answers": ["إِيَّايَ"] } ],
+      "options": ["إِيَّايَ", "أَنَا", "نِي"],
+      "instruction": "Complète avec le pronom qui convient.",
+      "explain": "Le sujet est {ar|الْمُدَرِّسُ} : « moi » est le complément d'objet, donc un pronom isolé de l'accusatif après {ar|إِلَّا} : {ar|إِيَّايَ}."
+    },
+    {
+      "id": "medine-t4.l15.practice-7#9",
+      "type": "order",
+      "fr": "Qui échoue, sinon le paresseux ?",
+      "answers": [["هَلْ", "يَرْسُبُ", "إِلَّا", "الْكَسْلَانُ"]],
+      "punctuation": "؟",
+      "explain": "{ar|الْكَسْلَانُ} est le sujet de {ar|يَرْسُبُ}."
+    },
+    {
+      "id": "medine-t4.l15.practice-7#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Seul Ibrāhīm a compris la leçon.",
+      "answers": ["مَا فَهِمَ الدَّرْسَ إِلَّا إِبْرَاهِيمُ.", "لَمْ يَفْهَمِ الدَّرْسَ إِلَّا إِبْرَاهِيمُ."],
+      "explain": "Exception vidée : {ar|إِبْرَاهِيمُ} est le sujet."
+    },
+    {
+      "id": "medine-t4.l15.practice-7#11",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|مَا مَاتَ فِي الْحَادِثِ إِلَّا السَّائِقُ}, {ar|السَّائِقُ} est le sujet de {ar|مَاتَ}." },
+      "answer": true,
+      "explain": "Oui : l'exception est vidée, il prend le cas de sa fonction."
+    }
+  ]
+}

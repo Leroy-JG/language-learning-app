@@ -1,0 +1,94 @@
+{
+  "id": "medine-t4.l15.grammar-3",
+  "type": "grammar",
+  "title": "Les outils d'exception",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l15.grammar-3#1",
+      "type": "tip",
+      "title": "Trois sortes d'outils",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Les outils d'exception sont nombreux. Le professeur donne les plus importants et dit de quelle sorte de mot ils sont :"
+        },
+        {
+          "type": "table",
+          "header": ["L'outil", "Sa nature (le professeur)"],
+          "rows": [
+            ["{ar|إِلَّا}", "{ar|وَهِيَ حَرْفٌ} : c'est une particule"],
+            ["{ar|غَيْرُ} et {ar|سِوَى}", "{ar|وَهُمَا اسْمَانِ} : ce sont deux noms"],
+            ["{ar|مَا خَلَا} et {ar|مَا عَدَا}", "{ar|وَهُمَا فِعْلَانِ} : ce sont deux verbes"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Tu connais déjà {ar|غَيْرُ} au sens de « non, pas » (tome 2). Dans une exception, il veut dire « autre que », donc « sauf ». Les deux noms {ar|غَيْرُ} et {ar|سِوَى} prennent eux-mêmes le cas que prendrait le mot exclu après {ar|إِلَّا} ; le mot qui les suit est au génitif (second terme d'une annexion) : {ar|جَاءَ الْقَوْمُ غَيْرَ زَيْدٍ}."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "La diapositive ajoute {ar|حَاشَا} et range {ar|عَدَا}, {ar|خَلَا} et {ar|حَاشَا} parmi « les particules et les verbes » ({ar|حُرُوفٌ وَأَفْعَالٌ}) : sans {ar|مَا}, ils peuvent être l'un ou l'autre (mot suivant au génitif si ce sont des particules, à l'accusatif si ce sont des verbes). Avec {ar|مَا}, {ar|عَدَا} et {ar|خَلَا} sont des verbes ({ar|حَاشَا} ne s'emploie pas avec {ar|مَا}) : le mot qui suit est à l'accusatif."
+        },
+        {
+          "type": "resume",
+          "ar": "أَدَوَاتُ الِاسْتِثْنَاءِ كَثِيرَةٌ.",
+          "fr": "Les outils d'exception sont nombreux."
+        }
+      ]
+    },
+    { "id": "medine-t4.l15.grammar-3#2", "type": "present", "item": "w:siwa" },
+    { "id": "medine-t4.l15.grammar-3#3", "type": "present", "item": "w:khala-except" },
+    {
+      "id": "medine-t4.l15.grammar-3#4",
+      "type": "spot",
+      "instruction": "Touche l'outil d'exception.",
+      "instructionAr": "عَيِّنْ أَدَاةَ الِاسْتِثْنَاءِ.",
+      "words": ["نَجَحَ", "الطُّلَّابُ", "مَا", "خَلَا", "زَيْدًا."],
+      "answers": [2, 3],
+      "fr": "Les étudiants ont réussi, sauf Zayd.",
+      "explain": "L'outil est {ar|مَا خَلَا} : deux mots, car {ar|مَا} précède le verbe {ar|خَلَا}."
+    },
+    { "id": "medine-t4.l15.grammar-3#5", "type": "present", "item": "w:ada-except" },
+    { "id": "medine-t4.l15.grammar-3#6", "type": "present", "item": "w:hasha" },
+    {
+      "id": "medine-t4.l15.grammar-3#7",
+      "type": "sort",
+      "categories": [ { "fr": "une particule" }, { "fr": "un nom" }, { "fr": "un verbe" } ],
+      "cards": [
+        { "ar": "إِلَّا", "category": 0 },
+        { "ar": "غَيْرُ", "category": 1 },
+        { "ar": "سِوَى", "category": 1 },
+        { "ar": "مَا خَلَا", "category": 2 },
+        { "ar": "مَا عَدَا", "category": 2 }
+      ],
+      "instruction": "De quelle sorte de mot est cet outil ?",
+      "explain": "Le professeur : {ar|إِلَّا} est une particule ; {ar|غَيْرُ} et {ar|سِوَى} sont deux noms ; {ar|مَا خَلَا} et {ar|مَا عَدَا} sont deux verbes."
+    },
+    {
+      "id": "medine-t4.l15.grammar-3#8",
+      "type": "true_false",
+      "statement": { "ar": "غَيْرُ وَسِوَى اسْمَانِ.", "fr": "{ar|غَيْرُ} et {ar|سِوَى} sont deux noms." },
+      "answer": true,
+      "explain": "Oui : le professeur dit {ar|غَيْرُ وَسِوَى: وَهُمَا اسْمَانِ}."
+    },
+    {
+      "id": "medine-t4.l15.grammar-3#9",
+      "type": "true_false",
+      "statement": { "ar": "مَا خَلَا وَمَا عَدَا حَرْفَانِ.", "fr": "{ar|مَا خَلَا} et {ar|مَا عَدَا} sont deux particules." },
+      "answer": false,
+      "explain": "Non : avec {ar|مَا} devant eux, ce sont deux verbes ({ar|وَهُمَا فِعْلَانِ})."
+    },
+    {
+      "id": "medine-t4.l15.grammar-3#10",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا أَدَاةُ الِاسْتِثْنَاءِ فِي نَجَحَ الطُّلَّابُ مَا خَلَا زَيْدًا؟",
+      "answers": ["مَا خَلَا", "خَلَا"],
+      "fr": "Quel est l'outil d'exception dans « Les étudiants ont réussi, sauf Zayd » ?",
+      "explain": "L'outil est {ar|مَا خَلَا}."
+    }
+  ]
+}

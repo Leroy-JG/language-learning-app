@@ -1,0 +1,161 @@
+{
+  "id": "medine-t4.l15.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "screens": [
+    {
+      "id": "medine-t4.l15.quiz#1",
+      "type": "question",
+      "prompt": { "ar": "مَا جَمْعُ أَمَةٍ؟" },
+      "choices": [ { "ar": "إِمَاءٌ" }, { "ar": "بَغَلَاتٌ" }, { "ar": "أَسْلِحَةٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le pluriel de {ar|أَمَةٌ} (une esclave) ?",
+      "explain": "Le tableau du professeur donne {ar|إِمَاءٌ} comme pluriel de {ar|أَمَةٌ}. {ar|بَغَلَاتٌ} est le pluriel de {ar|بَغْلَةٌ} et {ar|أَسْلِحَةٌ} celui de {ar|سِلَاحٌ}."
+    },
+    {
+      "id": "medine-t4.l15.quiz#2",
+      "type": "spot",
+      "instruction": "Touche le mot exclu.",
+      "instructionAr": "عَيِّنِ الْمُسْتَثْنَى.",
+      "words": ["سَافَرَ", "الطُّلَّابُ", "إِلَّا", "زَيْدًا."],
+      "answers": [3],
+      "fr": "Les étudiants ont voyagé, sauf Zayd.",
+      "explain": "{ar|زَيْدًا} vient après {ar|إِلَّا} : c'est le mot exclu."
+    },
+    {
+      "id": "medine-t4.l15.quiz#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle est cette exception : {ar|حَضَرَ الْمُدَرِّسُونَ إِلَّا الطُّلَّابَ} ?" },
+      "choices": [ { "ar": "مُنْقَطِعٌ" }, { "ar": "مُتَّصِلٌ تَامٌّ مُوجَبٌ" }, { "ar": "مُفَرَّغٌ" } ],
+      "answer": 0,
+      "explain": "Les étudiants ne sont pas des professeurs : l'exception est coupée."
+    },
+    {
+      "id": "medine-t4.l15.quiz#4",
+      "type": "fill_gap",
+      "sentence": "مَا جَاءَ إِلَّا {0}.",
+      "fr": "Seul Zayd est venu.",
+      "gaps": [ { "answers": ["زَيْدٌ"] } ],
+      "options": ["زَيْدٌ", "زَيْدًا", "زَيْدَانِ"],
+      "instruction": "Complète avec le mot exclu, au bon cas.",
+      "explain": "Exception vidée : {ar|زَيْدٌ} est le sujet de {ar|جَاءَ}, au nominatif."
+    },
+    {
+      "id": "medine-t4.l15.quiz#5",
+      "type": "question",
+      "prompt": { "fr": "Dans quelle phrase l'outil d'exception est-il un nom ?" },
+      "choices": [
+        { "ar": "جَاءَ الطُّلَّابُ سِوَى زَيْدٍ" },
+        { "ar": "جَاءَ الطُّلَّابُ إِلَّا زَيْدًا" },
+        { "ar": "نَجَحَ الطُّلَّابُ مَا خَلَا زَيْدًا" }
+      ],
+      "answer": 0,
+      "explain": "{ar|سِوَى} est un nom (le professeur : {ar|وَهُمَا اسْمَانِ}). {ar|إِلَّا} est une particule et {ar|مَا خَلَا} un verbe."
+    },
+    {
+      "id": "medine-t4.l15.quiz#6",
+      "type": "order",
+      "fr": "Les étudiants sont absents, sauf Khālid.",
+      "answers": [["غَابَ", "الطُّلَّابُ", "إِلَّا", "خَالِدًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le sujet, puis {ar|إِلَّا خَالِدًا} à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l15.quiz#7",
+      "type": "question",
+      "prompt": { "ar": "مَا ضِدُّ تَامٍّ؟" },
+      "choices": [ { "ar": "مُفَرَّغٌ" }, { "ar": "مُنْقَطِعٌ" }, { "ar": "مُوجَبٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le contraire de {ar|تَامٌّ} (complète) ?",
+      "explain": "Les exceptions sont complètes ou vidées : {ar|تَامٌّ} a pour contraire {ar|مُفَرَّغٌ}."
+    },
+    {
+      "id": "medine-t4.l15.quiz#8",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|كَلْبًا} est-il à l'accusatif dans {ar|جَاءَ الْقَوْمُ إِلَّا كَلْبًا} ?" },
+      "choices": [ { "fr": "L'exception est coupée" }, { "fr": "L'exception est vidée" }, { "fr": "Il est le sujet" } ],
+      "answer": 0,
+      "explain": "Un chien n'est pas l'un des gens : l'exception est coupée, et le mot exclu est à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l15.quiz#9",
+      "type": "true_false",
+      "statement": {
+        "ar": "بَعْدَ نَفْيٍ لَا يَجُوزُ نَصْبُ الْمُسْتَثْنَى فِي الِاسْتِثْنَاءِ التَّامِّ.",
+        "fr": "Après une négation, on ne peut pas mettre le mot exclu à l'accusatif (exception complète)."
+      },
+      "answer": false,
+      "explain": "Si : après une négation, l'accusatif est permis, de même que le cas du mot précédent."
+    },
+    {
+      "id": "medine-t4.l15.quiz#10",
+      "type": "sort",
+      "categories": [ { "fr": "accusatif obligatoire" }, { "fr": "deux façons permises" }, { "fr": "cas de sa fonction" } ],
+      "cards": [
+        { "ar": "رَأَيْتُ الْقَوْمَ إِلَّا زَيْدًا", "category": 0 },
+        { "ar": "جَاءَ الْقَوْمُ إِلَّا كَلْبًا", "category": 0 },
+        { "ar": "مَا رَأَيْتُ الْقَوْمَ إِلَّا زَيْدًا", "category": 1 },
+        { "ar": "هَلْ جَاءَ أَحَدٌ إِلَّا زَيْدٌ؟", "category": 1 },
+        { "ar": "مَا ضَرَبْتُ إِلَّا زَيْدًا", "category": 2 },
+        { "ar": "هَلْ جَاءَ إِلَّا زَيْدٌ؟", "category": 2 }
+      ],
+      "instruction": "Quelle situation est-ce ?",
+      "explain": "Obligatoire : affirmative complète ou coupée. Deux façons : complète avec négation ou question. Sa fonction : vidée."
+    },
+    {
+      "id": "medine-t4.l15.quiz#11",
+      "type": "question",
+      "prompt": { "ar": "مَا جَمْعُ بَغْلَةٍ؟" },
+      "choices": [ { "ar": "بَغَلَاتٌ" }, { "ar": "إِمَاءٌ" }, { "ar": "أَسْلِحَةٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le pluriel de {ar|بَغْلَةٌ} (une mule) ?",
+      "explain": "Le tableau du professeur donne {ar|بَغَلَاتٌ}."
+    },
+    {
+      "id": "medine-t4.l15.quiz#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai lu le livre, sauf une page.",
+      "answers": ["قَرَأْتُ الْكِتَابَ إِلَّا صَفْحَةً."],
+      "explain": "Exception complète et affirmative : {ar|صَفْحَةً} à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l15.quiz#13",
+      "type": "question",
+      "prompt": { "fr": "Dans le vers lu par Ibrāhīm, qu'est-ce qui est vain, sauf Allah ?" },
+      "choices": [ { "fr": "Tout" }, { "fr": "Rien" }, { "fr": "Seulement le bonheur" } ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t4.l15.dialogue-2#1" },
+      "explain": "{ar|أَلَا كُلُّ شَيْءٍ مَا خَلَا اللَّهَ بَاطِلُ} : tout est vain, hormis Allah."
+    },
+    {
+      "id": "medine-t4.l15.quiz#14",
+      "type": "question",
+      "prompt": {
+        "fr": "Quelle est cette exception : {ar|هَلْ رَأَيْتَ أَحَدًا إِلَّا حَامِدًا؟} (Ḥāmid est l'un des gens) ?"
+      },
+      "choices": [ { "ar": "مُتَّصِلٌ تَامٌّ غَيْرُ مُوجَبٍ" }, { "ar": "مُتَّصِلٌ تَامٌّ مُوجَبٌ" }, { "ar": "مُنْقَطِعٌ" } ],
+      "answer": 0,
+      "explain": "Ḥāmid est l'un des gens (liée), {ar|أَحَدًا} est cité (complète), la question rend l'exception non affirmative."
+    },
+    {
+      "id": "medine-t4.l15.quiz#15",
+      "type": "spot",
+      "instruction": "Touche l'outil d'exception.",
+      "instructionAr": "عَيِّنْ أَدَاةَ الِاسْتِثْنَاءِ.",
+      "words": ["حَضَرَ", "الطُّلَّابُ", "مَا", "عَدَا", "زَيْدًا."],
+      "answers": [2, 3],
+      "fr": "Les étudiants sont venus, sauf Zayd.",
+      "explain": "L'outil est {ar|مَا عَدَا}."
+    },
+    {
+      "id": "medine-t4.l15.quiz#16",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا الْمُسْتَثْنَى فِي مَا ضَرَبْتُ إِلَّا زَيْدًا؟",
+      "answers": ["زَيْدًا"],
+      "fr": "Quel est le mot exclu dans « Je n'ai frappé que Zayd » ?",
+      "explain": "Le mot exclu est celui qui vient après {ar|إِلَّا} : {ar|زَيْدًا}."
+    }
+  ]
+}

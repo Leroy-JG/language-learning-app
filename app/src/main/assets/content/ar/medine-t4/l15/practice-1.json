@@ -1,0 +1,120 @@
+{
+  "id": "medine-t4.l15.practice-1",
+  "type": "grammar",
+  "title": "Exercices 1 et 2 : le texte et la définition",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l15.practice-1#1",
+      "type": "question",
+      "prompt": { "ar": "مَنِ الَّذِي رَسَبَ فِي الِاخْتِبَارِ الشَّهْرِيِّ؟" },
+      "choices": [ { "ar": "إِبْرَاهِيمُ" }, { "ar": "عَلِيٌّ" }, { "ar": "زُهَيْرٌ" } ],
+      "answer": 0,
+      "hint": "Qui a échoué à l'examen du mois ?",
+      "context": { "dialogue": "medine-t4.l15.dialogue-1#1" },
+      "explain": "C'est Ibrāhīm : le professeur lui répond {ar|نَعَمْ، أَنْتَ ذَاكَ}."
+    },
+    {
+      "id": "medine-t4.l15.practice-1#2",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi Ibrāhīm a-t-il échoué ?" },
+      "choices": [
+        { "fr": "Il n'a pas répondu à la première question, la plus importante (trente points)" },
+        { "fr": "Il était absent le jour de l'examen" },
+        { "fr": "Il n'a répondu à aucune question" }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t4.l15.dialogue-1#1" },
+      "explain": "Ibrāhīm a répondu à toutes les questions sauf la première ; or elle valait trente points."
+    },
+    {
+      "id": "medine-t4.l15.practice-1#3",
+      "type": "spot",
+      "instruction": "Touche le mot exclu.",
+      "instructionAr": "عَيِّنِ الْمُسْتَثْنَى.",
+      "words": ["كَيْفَ", "رَسَبْتُ", "وَقَدْ", "أَجَبْتُ", "عَنِ", "الْأَسْئِلَةِ", "كُلِّهَا", "إِلَّا", "الْأَوَّلَ؟"],
+      "answers": [8],
+      "fr": "Comment ai-je échoué, alors que j'ai répondu à toutes les questions sauf la première ?",
+      "context": { "dialogue": "medine-t4.l15.dialogue-1#1" },
+      "explain": "{ar|الْأَوَّلَ} (la première question) est le mot exclu : Ibrāhīm a répondu à toutes les questions, sauf celle-là."
+    },
+    {
+      "id": "medine-t4.l15.practice-1#4",
+      "type": "question",
+      "prompt": { "ar": "كَمْ دَرْسًا يَدْرُسُ الطُّلَّابُ لِلِامْتِحَانِ؟" },
+      "choices": [
+        { "fr": "Tout le livre" },
+        { "fr": "Tout le livre, sauf les deux dernières leçons" },
+        { "fr": "La moitié du livre" }
+      ],
+      "answer": 0,
+      "hint": "Combien de leçons les étudiants étudient-ils pour l'examen ?",
+      "context": { "dialogue": "medine-t4.l15.dialogue-1#1" },
+      "explain": "Le professeur dit : {ar|نَدْرُسُ الْكِتَابَ كُلَّهُ}. Aḥmad propose de sauter les deux dernières leçons, mais le professeur refuse."
+    },
+    {
+      "id": "medine-t4.l15.practice-1#5",
+      "type": "question",
+      "prompt": { "ar": "مَنِ الَّذِي غَابَ؟" },
+      "choices": [ { "ar": "حَامِدٌ" }, { "ar": "إِبْرَاهِيمُ" }, { "ar": "زُهَيْرٌ" } ],
+      "answer": 0,
+      "hint": "Qui est absent ?",
+      "context": { "dialogue": "medine-t4.l15.dialogue-2#1" },
+      "explain": "ʿAlī dit : {ar|مَا غَابَ الْيَوْمَ إِلَّا حَامِدٌ}."
+    },
+    {
+      "id": "medine-t4.l15.practice-1#6",
+      "type": "tip",
+      "title": "Exercice 2 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre reprend l'exemple {ar|نَجَحَ طُلَّابٌ كُلُّهُمْ إِلَّا وَاحِدًا} et dit : « ici {ar|وَاحِدًا} est un mot exclu ». Puis il rappelle la définition :"
+        },
+        {
+          "type": "rappel",
+          "ar": "الِاسْتِثْنَاءُ: إِخْرَاجُ مَا بَعْدَ أَدَاةِ الِاسْتِثْنَاءِ مِنْ حُكْمِ مَا قَبْلَهَا.",
+          "fr": "L'exception : faire sortir ce qui vient après l'outil d'exception de ce qui est dit avant lui."
+        },
+        {
+          "type": "rappel",
+          "ar": "لَهُ ثَلَاثَةُ أَرْكَانٍ: الْمُسْتَثْنَى وَالْمُسْتَثْنَى مِنْهُ وَأَدَاةُ الِاسْتِثْنَاءِ.",
+          "fr": "Elle a trois éléments : le mot exclu, l'ensemble d'où l'on exclut et l'outil d'exception."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l15.practice-1#7",
+      "type": "spot",
+      "instruction": "Touche le mot exclu.",
+      "instructionAr": "عَيِّنِ الْمُسْتَثْنَى.",
+      "words": ["نَجَحَ", "طُلَّابٌ", "كُلُّهُمْ", "إِلَّا", "وَاحِدًا."],
+      "answers": [4],
+      "fr": "Des étudiants ont tous réussi, sauf un.",
+      "explain": "Le livre le dit : {ar|وَاحِدًا} est le mot exclu."
+    },
+    {
+      "id": "medine-t4.l15.practice-1#8",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|نَجَحَ طُلَّابٌ كُلُّهُمْ إِلَّا وَاحِدًا}, pourquoi {ar|وَاحِدًا} est-il à l'accusatif ?" },
+      "choices": [
+        { "fr": "L'exception est complète et affirmative" },
+        { "fr": "L'exception est vidée" },
+        { "fr": "Il est le sujet de {ar|نَجَحَ}" }
+      ],
+      "answer": 0,
+      "explain": "Les étudiants sont cités (complète) et aucune négation ne précède (affirmative) : l'accusatif est obligatoire."
+    },
+    {
+      "id": "medine-t4.l15.practice-1#9",
+      "type": "true_false",
+      "statement": {
+        "ar": "أَثْبَتْنَا النَّجَاحَ لِلطُّلَّابِ وَنَفَيْنَاهُ عَنْ حَامِدٍ.",
+        "fr": "Dans {ar|نَجَحَ الطُّلَّابُ إِلَّا حَامِدًا}, on affirme la réussite des étudiants et on la nie pour Ḥāmid."
+      },
+      "answer": true,
+      "explain": "C'est ce que dit le livre : le mot exclu ne reçoit pas ce que reçoivent les autres."
+    },
+    { "id": "medine-t4.l15.practice-1#10", "type": "typing", "ask": "fr", "item": "w:adat-istithna" }
+  ]
+}

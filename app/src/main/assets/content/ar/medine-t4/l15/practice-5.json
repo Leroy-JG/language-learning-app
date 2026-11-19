@@ -1,0 +1,135 @@
+{
+  "id": "medine-t4.l15.practice-5",
+  "type": "grammar",
+  "title": "Exercice 5 : faire un mot exclu (5 à 8)",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l15.practice-5#1",
+      "type": "tip",
+      "title": "Exercice 5 du livre (suite)",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Phrase", "Sens", "Le mot du livre"],
+          "rows": [
+            [
+              "{ar|زُرْتُ الْبِلَادَ الْإِسْلَامِيَّةَ كُلَّهَا إِلَّا} …",
+              "J'ai visité tous les pays musulmans, sauf…",
+              "{ar|بَاكِسْتَانُ}"
+            ],
+            [
+              "{ar|سَاعَدَنِي جَمِيعُ زُمَلَائِي إِلَّا} …",
+              "Tous mes camarades m'ont aidé, sauf…",
+              "{ar|أَنْتَ} (toi)"
+            ],
+            [
+              "{ar|فَهِمْتُ الْمَسَائِلَ النَّحْوِيَّةَ كُلَّهَا إِلَّا} …",
+              "J'ai compris tous les problèmes de grammaire, sauf…",
+              "{ar|وَاحِدَةٌ} (une)"
+            ],
+            [
+              "{ar|قَرَأْتُ الْكِتَابَ كُلَّهُ إِلَّا} … {ar|مِنْهُ}",
+              "J'ai lu tout le livre, sauf… de lui",
+              "{ar|صَفَحَاتٌ} (des pages)"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans la dernière phrase, le livre place le blanc après {ar|إِلَّا} et écrit {ar|مِنْهُ} : on lit {ar|إِلَّا صَفَحَاتٍ مِنْهُ} (« sauf des pages de lui »). Pour le pronom {ar|أَنْتَ}, le mot exclu est un pronom : on emploie la forme isolée de l'accusatif (chapitre 10)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l15.practice-5#2",
+      "type": "question",
+      "prompt": {
+        "fr": "{ar|زُرْتُ الْبِلَادَ الْإِسْلَامِيَّةَ كُلَّهَا إِلَّا} complété par {ar|بَاكِسْتَانُ} : quelle forme faut-il ?"
+      },
+      "choices": [ { "fr": "L'accusatif : {ar|بَاكِسْتَانَ}" }, { "fr": "Le nominatif : {ar|بَاكِسْتَانُ}" } ],
+      "answer": 0,
+      "explain": "Exception complète et affirmative : l'accusatif, {ar|بَاكِسْتَانَ}."
+    },
+    {
+      "id": "medine-t4.l15.practice-5#3",
+      "type": "fill_gap",
+      "sentence": "سَاعَدَنِي جَمِيعُ زُمَلَائِي إِلَّا {0}.",
+      "fr": "Tous mes camarades m'ont aidé, sauf toi (à un homme).",
+      "gaps": [ { "answers": ["إِيَّاكَ"] } ],
+      "options": ["إِيَّاكَ", "أَنْتَ", "كَ"],
+      "instruction": "Complète avec le pronom qui convient.",
+      "explain": "Après {ar|إِلَّا}, le pronom complément est un pronom isolé de l'accusatif : {ar|إِيَّاكَ}."
+    },
+    {
+      "id": "medine-t4.l15.practice-5#4",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|إِيَّاكَ} et non {ar|أَنْتَ} ?" },
+      "choices": [
+        { "fr": "Après {ar|إِلَّا}, on emploie le pronom isolé de l'accusatif (chapitre 10)" },
+        { "fr": "Parce que l'exception est vidée" },
+        { "fr": "Parce que {ar|أَنْتَ} est féminin" }
+      ],
+      "answer": 0,
+      "explain": "C'est l'un des cas où le pronom reste isolé : après {ar|إِلَّا}. {ar|أَنْتَ} est un pronom du nominatif."
+    },
+    {
+      "id": "medine-t4.l15.practice-5#5",
+      "type": "fill_gap",
+      "sentence": "فَهِمْتُ الْمَسَائِلَ النَّحْوِيَّةَ كُلَّهَا إِلَّا {0}.",
+      "fr": "J'ai compris tous les problèmes de grammaire, sauf un.",
+      "gaps": [ { "answers": ["وَاحِدَةً"] } ],
+      "options": ["وَاحِدَةً", "وَاحِدَانِ", "وَاحِدُونَ"],
+      "instruction": "Complète avec le mot exclu, au bon cas.",
+      "explain": "{ar|مَسْأَلَةٌ} est féminin : {ar|وَاحِدَةً}, à l'accusatif (tanwin fatha)."
+    },
+    {
+      "id": "medine-t4.l15.practice-5#6",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai lu tout le livre, sauf quelques pages.",
+      "answers": ["قَرَأْتُ الْكِتَابَ كُلَّهُ إِلَّا صَفَحَاتٍ مِنْهُ.", "قَرَأْتُ الْكِتَابَ كُلَّهُ إِلَّا صَفَحَاتٍ."],
+      "explain": "{ar|صَفَحَاتٍ} : le pluriel féminin sain à l'accusatif, avec la kasra."
+    },
+    {
+      "id": "medine-t4.l15.practice-5#7",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|صَفَحَاتٍ} a-t-il un tanwin kasra ?" },
+      "choices": [
+        { "fr": "C'est un pluriel féminin sain à l'accusatif : sa marque est la kasra" },
+        { "fr": "C'est un génitif après une préposition" },
+        { "fr": "C'est un nominatif" }
+      ],
+      "answer": 0,
+      "explain": "Le pluriel féminin sain en {ar|◌َاتٌ} prend la kasra à l'accusatif : {ar|صَفَحَاتٍ}."
+    },
+    {
+      "id": "medine-t4.l15.practice-5#8",
+      "type": "spot",
+      "instruction": "Touche le mot exclu.",
+      "instructionAr": "عَيِّنِ الْمُسْتَثْنَى.",
+      "words": ["فَهِمْتُ", "الْمَسَائِلَ", "النَّحْوِيَّةَ", "كُلَّهَا", "إِلَّا", "وَاحِدَةً."],
+      "answers": [5],
+      "fr": "J'ai compris tous les problèmes de grammaire, sauf un.",
+      "explain": "{ar|وَاحِدَةً} vient après {ar|إِلَّا}."
+    },
+    {
+      "id": "medine-t4.l15.practice-5#9",
+      "type": "order",
+      "fr": "J'ai visité tous les pays musulmans, sauf le Pakistan.",
+      "answers": [["زُرْتُ", "الْبِلَادَ", "الْإِسْلَامِيَّةَ", "كُلَّهَا", "إِلَّا", "بَاكِسْتَانَ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le complément, puis {ar|إِلَّا بَاكِسْتَانَ}."
+    },
+    {
+      "id": "medine-t4.l15.practice-5#10",
+      "type": "true_false",
+      "statement": {
+        "fr": "Dans {ar|زُرْتُ الْبِلَادَ الْإِسْلَامِيَّةَ كُلَّهَا إِلَّا بَاكِسْتَانَ}, {ar|بَاكِسْتَانَ} est à l'accusatif."
+      },
+      "answer": true,
+      "explain": "Oui : exception complète et affirmative."
+    }
+  ]
+}

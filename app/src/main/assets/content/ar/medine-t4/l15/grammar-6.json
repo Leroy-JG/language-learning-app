@@ -1,0 +1,135 @@
+{
+  "id": "medine-t4.l15.grammar-6",
+  "type": "grammar",
+  "title": "Exception affirmative, exception non affirmative",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l15.grammar-6#1",
+      "type": "tip",
+      "title": "Y a-t-il une négation, une interdiction ou une question ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Troisième question : avant l'exception, y a-t-il **une négation, une interdiction ou une question** ? Tu connais déjà ces trois mots : tu les as vus au chapitre 14, pour le propriétaire de l'état."
+        },
+        {
+          "type": "table",
+          "header": ["Ce qui précède", "Exemple"],
+          "rows": [
+            ["rien (exception affirmative)", "{ar|جَاءَ الطُّلَّابُ إِلَّا زَيْدًا}"],
+            ["une négation ({ar|نَفْيٌ})", "{ar|مَا جَاءَ الطُّلَّابُ إِلَّا زَيْدٌ}"],
+            ["une interdiction ({ar|نَهْيٌ})", "{ar|لَا يَخْرُجْ أَحَدٌ إِلَّا حَامِدٌ}"],
+            ["une question ({ar|اسْتِفْهَامٌ})", "{ar|هَلْ غَابَ أَحَدٌ إِلَّا حَامِدٌ؟}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans ces exemples, {ar|أَحَدٌ} veut dire « quiconque » : en ce sens, il s'emploie après une négation, une interdiction ou une question."
+        },
+        {
+          "type": "resume",
+          "ar": "إِذَا سَبَقَ الِاسْتِثْنَاءَ نَفْيٌ أَوْ نَهْيٌ أَوِ اسْتِفْهَامٌ.",
+          "fr": "Quand l'exception est précédée d'une négation, d'une interdiction ou d'une question."
+        }
+      ]
+    },
+    { "id": "medine-t4.l15.grammar-6#2", "type": "present", "item": "w:mujab" },
+    {
+      "id": "medine-t4.l15.grammar-6#3",
+      "type": "spot",
+      "instruction": "Touche le mot de négation, d'interdiction ou de question.",
+      "words": ["هَلْ", "غَابَ", "أَحَدٌ", "إِلَّا", "حَامِدٌ؟"],
+      "answers": [0],
+      "fr": "Quelqu'un d'autre que Ḥāmid est-il absent ?",
+      "explain": "{ar|هَلْ} ouvre une question : l'exception est non affirmative."
+    },
+    {
+      "id": "medine-t4.l15.grammar-6#4",
+      "type": "tip",
+      "title": "Les définitions du livre",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["La sorte", "Définition du livre"],
+          "rows": [
+            [
+              "{ar|الْمُوجَبُ}",
+              "{ar|مَا خَلَا مِنَ النَّفْيِ وَالنَّهْيِ وَالِاسْتِفْهَامِ} : sans négation, sans interdiction, sans question"
+            ],
+            [
+              "{ar|غَيْرُ الْمُوجَبِ}",
+              "{ar|مَا تَضَمَّنَ النَّفْيَ أَوِ النَّهْيَ أَوِ الِاسْتِفْهَامَ} : avec une négation, une interdiction ou une question"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "La diapositive appelle l'exception non affirmative {ar|الِاسْتِثْنَاءُ الْمَنْفِيُّ} (« niée ») : c'est la même chose."
+        },
+        {
+          "type": "resume",
+          "ar": "الِاسْتِثْنَاءُ إِمَّا مُوجَبٌ وَإِمَّا غَيْرُ مُوجَبٍ.",
+          "fr": "L'exception est soit affirmative, soit non affirmative."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l15.grammar-6#5",
+      "type": "sort",
+      "categories": [ { "fr": "affirmative" }, { "fr": "non affirmative" } ],
+      "cards": [
+        { "ar": "جَاءَ الطُّلَّابُ إِلَّا زَيْدًا", "category": 0 },
+        { "ar": "حَضَرَ الطُّلَّابُ إِلَّا حَامِدًا", "category": 0 },
+        { "ar": "رَأَيْتُ الطُّلَّابَ إِلَّا حَامِدًا", "category": 0 },
+        { "ar": "مَا حَضَرَ الطُّلَّابُ إِلَّا حَامِدٌ", "category": 1 },
+        { "ar": "هَلْ غَابَ أَحَدٌ إِلَّا حَامِدٌ؟", "category": 1 },
+        { "ar": "لَمْ يُسَافِرِ الطُّلَّابُ إِلَّا بَعْضُهُمْ", "category": 1 }
+      ],
+      "instruction": "Exception affirmative ou non affirmative ?",
+      "instructionAr": "أَهٰذَا الِاسْتِثْنَاءُ مُوجَبٌ أَمْ غَيْرُ مُوجَبٍ؟",
+      "explain": "Affirmative : aucune négation, interdiction ou question avant. Non affirmative : {ar|مَا}, {ar|هَلْ} ou {ar|لَمْ} précèdent."
+    },
+    {
+      "id": "medine-t4.l15.grammar-6#6",
+      "type": "question",
+      "prompt": {
+        "fr": "Dans {ar|لَمْ يُسَافِرِ الطُّلَّابُ إِلَّا بَعْضُهُمْ}, qu'est-ce qui rend l'exception non affirmative ?"
+      },
+      "choices": [ { "fr": "La négation {ar|لَمْ}" }, { "fr": "Une question" }, { "fr": "Une interdiction" } ],
+      "answer": 0,
+      "explain": "{ar|لَمْ} nie le voyage : c'est une négation."
+    },
+    {
+      "id": "medine-t4.l15.grammar-6#7",
+      "type": "true_false",
+      "statement": {
+        "ar": "الِاسْتِثْنَاءُ بَعْدَ الِاسْتِفْهَامِ غَيْرُ مُوجَبٍ.",
+        "fr": "L'exception après une question est non affirmative."
+      },
+      "answer": true,
+      "explain": "Oui : le livre range la question avec la négation et l'interdiction."
+    },
+    {
+      "id": "medine-t4.l15.grammar-6#8",
+      "type": "order",
+      "fr": "Quelqu'un d'autre que Ḥāmid est-il absent ?",
+      "answers": [["هَلْ", "غَابَ", "أَحَدٌ", "إِلَّا", "حَامِدٌ"]],
+      "punctuation": "؟",
+      "explain": "{ar|هَلْ} (question), {ar|غَابَ أَحَدٌ}, puis {ar|إِلَّا حَامِدٌ}."
+    },
+    {
+      "id": "medine-t4.l15.grammar-6#9",
+      "type": "fill_gap",
+      "sentence": "{0} غَابَ أَحَدٌ إِلَّا حَامِدٌ؟",
+      "fr": "Quelqu'un d'autre que Ḥāmid est-il absent ?",
+      "gaps": [ { "answers": ["هَلْ"] } ],
+      "options": ["هَلْ", "لَمْ", "فِي"],
+      "instruction": "Complète pour poser une question.",
+      "explain": "{ar|هَلْ} pose une question. {ar|لَمْ} exige un verbe au jussif, pas au passé ; {ar|فِي} est une préposition, elle ne précède pas un verbe."
+    },
+    { "id": "medine-t4.l15.grammar-6#10", "type": "typing", "ask": "fr", "item": "w:mujab" }
+  ]
+}
