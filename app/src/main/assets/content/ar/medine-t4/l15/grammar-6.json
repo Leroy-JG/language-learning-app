@@ -24,6 +24,11 @@
           ]
         },
         {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans ces exemples, {ar|أَحَدٌ} veut dire « quiconque » : en ce sens, il s'emploie après une négation, une interdiction ou une question."
+        },
+        {
           "type": "resume",
           "ar": "إِذَا سَبَقَ الِاسْتِثْنَاءَ نَفْيٌ أَوْ نَهْيٌ أَوِ اسْتِفْهَامٌ.",
           "fr": "Quand l'exception est précédée d'une négation, d'une interdiction ou d'une question."
@@ -37,7 +42,7 @@
       "instruction": "Touche le mot de négation, d'interdiction ou de question.",
       "words": ["هَلْ", "غَابَ", "أَحَدٌ", "إِلَّا", "حَامِدٌ؟"],
       "answers": [0],
-      "fr": "Quelqu'un est-il absent, sauf Ḥāmid ?",
+      "fr": "Quelqu'un d'autre que Ḥāmid est-il absent ?",
       "explain": "{ar|هَلْ} ouvre une question : l'exception est non affirmative."
     },
     {
@@ -110,7 +115,7 @@
     {
       "id": "medine-t4.l15.grammar-6#8",
       "type": "order",
-      "fr": "Quelqu'un est-il absent, sauf Ḥāmid ?",
+      "fr": "Quelqu'un d'autre que Ḥāmid est-il absent ?",
       "answers": [["هَلْ", "غَابَ", "أَحَدٌ", "إِلَّا", "حَامِدٌ"]],
       "punctuation": "؟",
       "explain": "{ar|هَلْ} (question), {ar|غَابَ أَحَدٌ}, puis {ar|إِلَّا حَامِدٌ}."
@@ -119,11 +124,11 @@
       "id": "medine-t4.l15.grammar-6#9",
       "type": "fill_gap",
       "sentence": "{0} غَابَ أَحَدٌ إِلَّا حَامِدٌ؟",
-      "fr": "Quelqu'un est-il absent, sauf Ḥāmid ?",
+      "fr": "Quelqu'un d'autre que Ḥāmid est-il absent ?",
       "gaps": [ { "answers": ["هَلْ"] } ],
-      "options": ["هَلْ", "لَمْ", "لَا"],
+      "options": ["هَلْ", "لَمْ", "فِي"],
       "instruction": "Complète pour poser une question.",
-      "explain": "{ar|هَلْ} pose une question. {ar|لَمْ} et {ar|لَا} ne peuvent pas précéder ce verbe au passé."
+      "explain": "{ar|هَلْ} pose une question. {ar|لَمْ} exige un verbe au jussif, pas au passé ; {ar|فِي} est une préposition, elle ne précède pas un verbe."
     },
     { "id": "medine-t4.l15.grammar-6#10", "type": "typing", "ask": "fr", "item": "w:mujab" }
   ]
