@@ -1,0 +1,119 @@
+{
+  "id": "medine-t4.l15.practice-8",
+  "type": "grammar",
+  "title": "Exercice 8 : liée ou coupée",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l15.practice-8#1",
+      "type": "tip",
+      "title": "Exercice 8 du livre",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Phrase", "Sens", "Le mot du livre"],
+          "rows": [
+            ["{ar|كَتَبْتُ الرِّسَالَةَ إِلَّا} …", "J'ai écrit la lettre, sauf…", "{ar|الْعُنْوَانُ} (l'adresse)"],
+            [
+              "{ar|مَا يَتَنَاوَلُ الْمَرِيضُ الطَّعَامَ إِلَّا} …",
+              "Le malade ne prend aucune nourriture, sauf…",
+              "{ar|الدَّوَاءُ} (le médicament)"
+            ],
+            [
+              "{ar|غَادَرَ الْحُجَّاجُ مِنًى إِلَّا} …",
+              "Les pèlerins ont quitté Mina, sauf…",
+              "{ar|الشُّرْطَةُ} (la police)"
+            ],
+            [
+              "{ar|مَا أَحْضَرْتُ الْكُتُبَ إِلَّا} …",
+              "Je n'ai pas apporté les livres, sauf…",
+              "{ar|الدَّفَاتِرُ} (les cahiers)"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans ces quatre phrases, le mot exclu est à l'accusatif. Dans les phrases négatives (2 et 4), le mot précédent est déjà à l'accusatif : les deux formes permises sont alors identiques."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l15.practice-8#2",
+      "type": "question",
+      "prompt": { "fr": "{ar|كَتَبْتُ الرِّسَالَةَ إِلَّا} complété par {ar|الْعُنْوَانُ} : quelle forme faut-il ?" },
+      "choices": [ { "fr": "L'accusatif : {ar|الْعُنْوَانَ}" }, { "fr": "Le nominatif : {ar|الْعُنْوَانُ}" } ],
+      "answer": 0,
+      "explain": "Exception complète et affirmative : {ar|كَتَبْتُ الرِّسَالَةَ إِلَّا الْعُنْوَانَ}."
+    },
+    {
+      "id": "medine-t4.l15.practice-8#3",
+      "type": "sort",
+      "categories": [ { "fr": "liée" }, { "fr": "coupée" } ],
+      "cards": [
+        { "ar": "كَتَبْتُ الرِّسَالَةَ إِلَّا الْعُنْوَانَ", "category": 0 },
+        { "ar": "مَا يَتَنَاوَلُ الْمَرِيضُ الطَّعَامَ إِلَّا الدَّوَاءَ", "category": 1 },
+        { "ar": "غَادَرَ الْحُجَّاجُ مِنًى إِلَّا الشُّرْطَةَ", "category": 1 },
+        { "ar": "مَا أَحْضَرْتُ الْكُتُبَ إِلَّا الدَّفَاتِرَ", "category": 1 }
+      ],
+      "instruction": "Exception liée ou coupée ?",
+      "instructionAr": "أَهٰذَا الِاسْتِثْنَاءُ مُتَّصِلٌ أَمْ مُنْقَطِعٌ؟",
+      "explain": "L'adresse fait partie de la lettre (liée). Le médicament n'est pas de la nourriture, la police n'est pas un pèlerin, les cahiers ne sont pas des livres (coupée)."
+    },
+    {
+      "id": "medine-t4.l15.practice-8#4",
+      "type": "question",
+      "prompt": {
+        "fr": "Pourquoi le mot exclu est-il à l'accusatif dans {ar|غَادَرَ الْحُجَّاجُ مِنًى إِلَّا الشُّرْطَةَ} ?"
+      },
+      "choices": [
+        { "fr": "L'exception est coupée (et affirmative)" },
+        { "fr": "L'exception est vidée" },
+        { "fr": "C'est le sujet" }
+      ],
+      "answer": 0,
+      "explain": "La police n'est pas l'un des pèlerins : l'exception est coupée, et le mot exclu est à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l15.practice-8#5",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai écrit la lettre, sauf l'adresse.",
+      "answers": ["كَتَبْتُ الرِّسَالَةَ إِلَّا الْعُنْوَانَ."],
+      "explain": "Exception complète et affirmative : l'accusatif."
+    },
+    {
+      "id": "medine-t4.l15.practice-8#6",
+      "type": "order",
+      "fr": "Les pèlerins ont quitté Mina, sauf la police.",
+      "answers": [["غَادَرَ", "الْحُجَّاجُ", "مِنًى", "إِلَّا", "الشُّرْطَةَ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le sujet, le complément, puis {ar|إِلَّا الشُّرْطَةَ}."
+    },
+    {
+      "id": "medine-t4.l15.practice-8#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le malade ne prend aucune nourriture, sauf le médicament.",
+      "answers": ["مَا يَتَنَاوَلُ الْمَرِيضُ الطَّعَامَ إِلَّا الدَّوَاءَ."],
+      "explain": "Le médicament n'est pas de la nourriture : accusatif."
+    },
+    {
+      "id": "medine-t4.l15.practice-8#8",
+      "type": "true_false",
+      "statement": { "ar": "الْعُنْوَانُ بَعْضٌ مِنَ الرِّسَالَةِ.", "fr": "L'adresse fait partie de la lettre." },
+      "answer": true,
+      "explain": "Oui : c'est pourquoi l'exception de la première phrase est liée."
+    },
+    {
+      "id": "medine-t4.l15.practice-8#9",
+      "type": "spot",
+      "instruction": "Touche le mot exclu.",
+      "instructionAr": "عَيِّنِ الْمُسْتَثْنَى.",
+      "words": ["مَا", "أَحْضَرْتُ", "الْكُتُبَ", "إِلَّا", "الدَّفَاتِرَ."],
+      "answers": [4],
+      "fr": "Je n'ai pas apporté les livres, sauf les cahiers.",
+      "explain": "{ar|الدَّفَاتِرَ} vient après {ar|إِلَّا}."
+    }
+  ]
+}

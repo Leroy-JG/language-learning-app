@@ -1,0 +1,104 @@
+{
+  "id": "medine-t4.l15.revue-2",
+  "type": "review",
+  "title": "Quel cas pour le mot exclu ?",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l15.revue-2#1",
+      "type": "tip",
+      "title": "Les trois situations ensemble",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["L'exception est…", "Le mot exclu est…"],
+          "rows": [
+            ["coupée, ou complète et affirmative", "obligatoirement à l'accusatif"],
+            ["complète et non affirmative", "à l'accusatif **ou** au même cas que le mot précédent"],
+            ["vidée", "au cas que lui donne sa fonction dans la phrase"]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "لِلْمُسْتَثْنَى مَعَ إِلَّا ثَلَاثَةُ أَحْوَالٍ.",
+          "fr": "Le mot exclu, avec {ar|إِلَّا}, a trois situations."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l15.revue-2#2",
+      "type": "question",
+      "prompt": { "fr": "Quel est le cas du mot exclu dans {ar|جَاءَ الْقَوْمُ إِلَّا كَلْبًا} ?" },
+      "choices": [
+        { "fr": "Obligatoirement l'accusatif" },
+        { "fr": "L'accusatif ou le cas du mot précédent" },
+        { "fr": "Le cas de sa fonction" }
+      ],
+      "answer": 0,
+      "explain": "L'exception est coupée : le mot exclu est obligatoirement à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l15.revue-2#3",
+      "type": "sort",
+      "categories": [ { "fr": "accusatif obligatoire" }, { "fr": "deux façons permises" }, { "fr": "cas de sa fonction" } ],
+      "cards": [
+        { "ar": "جَاءَ الطُّلَّابُ إِلَّا كَلْبًا", "category": 0 },
+        { "ar": "حَضَرَ الطُّلَّابُ إِلَّا حَامِدًا", "category": 0 },
+        { "ar": "مَا حَضَرَ الطُّلَّابُ إِلَّا حَامِدٌ", "category": 1 },
+        { "ar": "هَلْ رَأَيْتَ أَحَدًا إِلَّا حَامِدًا؟", "category": 1 },
+        { "ar": "مَا جَاءَ إِلَّا حَامِدٌ", "category": 2 },
+        { "ar": "مَا اتَّصَلْتُ إِلَّا بِحَامِدٍ", "category": 2 }
+      ],
+      "instruction": "Quelle situation est-ce ?",
+      "explain": "Obligatoire : coupée ou complète et affirmative. Deux façons : complète avec une négation ou une question. Sa fonction : vidée."
+    },
+    {
+      "id": "medine-t4.l15.revue-2#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|مَا ضَرَبْتُ إِلَّا زَيْدًا}, pourquoi {ar|زَيْدًا} est-il à l'accusatif ?" },
+      "choices": [
+        { "fr": "Il est le complément d'objet de {ar|ضَرَبْتُ} (exception vidée)" },
+        { "fr": "L'exception est complète et affirmative" },
+        { "fr": "Il suit un mot précédent" }
+      ],
+      "answer": 0,
+      "explain": "Aucun ensemble n'est cité : sans {ar|إِلَّا}, on lirait {ar|ضَرَبْتُ زَيْدًا}. C'est le complément d'objet."
+    },
+    {
+      "id": "medine-t4.l15.revue-2#5",
+      "type": "fill_gap",
+      "sentence": "جَاءَ الطُّلَّابُ إِلَّا {0}، وَمَا جَاءَ إِلَّا {1}.",
+      "fr": "Les étudiants sont venus, sauf Ḥāmid, et seul Khālid est venu.",
+      "gaps": [ { "answers": ["حَامِدًا"] }, { "answers": ["خَالِدٌ"] } ],
+      "options": ["حَامِدًا", "خَالِدًا", "خَالِدٌ", "حَامِدٌ"],
+      "instruction": "Complète avec le bon cas, dans chaque phrase.",
+      "explain": "Première phrase : complète et affirmative, accusatif {ar|حَامِدًا}. Seconde : vidée, {ar|خَالِدٌ} est le sujet de {ar|جَاءَ}."
+    },
+    {
+      "id": "medine-t4.l15.revue-2#6",
+      "type": "spot",
+      "instruction": "Touche le mot exclu.",
+      "instructionAr": "عَيِّنِ الْمُسْتَثْنَى.",
+      "words": ["مَا", "ضَرَبْتُ", "إِلَّا", "زَيْدًا."],
+      "answers": [3],
+      "fr": "Je n'ai frappé que Zayd.",
+      "explain": "{ar|زَيْدًا} vient après {ar|إِلَّا}."
+    },
+    {
+      "id": "medine-t4.l15.revue-2#7",
+      "type": "true_false",
+      "statement": { "fr": "Dans une exception complète et affirmative, le mot exclu peut être au nominatif." },
+      "answer": false,
+      "explain": "Non : dans ce cas, l'accusatif est obligatoire ({ar|جَاءَ الطُّلَّابُ إِلَّا زَيْدًا})."
+    },
+    {
+      "id": "medine-t4.l15.revue-2#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "هَلْ يَجُوزُ نَصْبُ الْمُسْتَثْنَى فِي مَا جَاءَ الطُّلَّابُ إِلَّا زَيْدٌ؟ نَعَمْ أَمْ لَا؟",
+      "answers": ["نَعَمْ"],
+      "fr": "Peut-on mettre le mot exclu à l'accusatif dans {ar|مَا جَاءَ الطُّلَّابُ إِلَّا زَيْدٌ} ? Oui ou non ?",
+      "explain": "Oui : l'exception est complète et non affirmative, donc {ar|زَيْدًا} est permis aussi."
+    }
+  ]
+}

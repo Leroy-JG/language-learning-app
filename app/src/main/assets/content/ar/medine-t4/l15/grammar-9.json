@@ -1,0 +1,126 @@
+{
+  "id": "medine-t4.l15.grammar-9",
+  "type": "grammar",
+  "title": "Exception vidée : le mot suit sa fonction",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l15.grammar-9#1",
+      "type": "tip",
+      "title": "Troisième situation : sa fonction décide",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand l'exception est **vidée** (aucun ensemble cité avant {ar|إِلَّا}), il n'y a plus de choix : le mot exclu prend le cas que lui donne **le mot qui agit sur lui**, selon sa place dans la phrase. Le professeur donne l'astuce : on fait **comme si {ar|إِلَّا} n'existait pas**."
+        },
+        {
+          "type": "resume",
+          "ar": "يُعْرَبُ الْمُسْتَثْنَى بِالْعَامِلِ حَسَبَ مَوْقِعِهِ مِنَ الْجُمْلَةِ.",
+          "fr": "Le mot exclu prend le cas que lui donne le mot qui agit sur lui, selon sa place dans la phrase."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l15.grammar-9#2",
+      "type": "tip",
+      "title": "Sans {ar|إِلَّا}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "On enlève {ar|إِلَّا} (et la négation) : on voit alors la fonction du mot, donc son cas."
+        },
+        {
+          "type": "table",
+          "header": ["Avec {ar|إِلَّا}", "Sans {ar|إِلَّا}", "Fonction et cas"],
+          "rows": [
+            ["{ar|مَا جَاءَ إِلَّا حَامِدٌ}", "{ar|جَاءَ حَامِدٌ}", "sujet : nominatif"],
+            ["{ar|مَا سَأَلْتُ إِلَّا حَامِدًا}", "{ar|سَأَلْتُ حَامِدًا}", "complément d'objet : accusatif"],
+            ["{ar|مَا اتَّصَلْتُ إِلَّا بِحَامِدٍ}", "{ar|اتَّصَلْتُ بِحَامِدٍ}", "après une préposition : génitif"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans le troisième exemple, la préposition {ar|بِ} vient **après** {ar|إِلَّا} : elle reste collée au mot exclu."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l15.grammar-9#3",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|مَا جَاءَ إِلَّا حَامِدٌ}, quelle est la fonction de {ar|حَامِدٌ} ?" },
+      "choices": [
+        { "fr": "Le sujet de {ar|جَاءَ}" },
+        { "fr": "Le complément d'objet de {ar|جَاءَ}" },
+        { "fr": "Le prédicat" }
+      ],
+      "answer": 0,
+      "explain": "Sans {ar|إِلَّا}, on lirait {ar|جَاءَ حَامِدٌ} : {ar|حَامِدٌ} est le sujet, donc au nominatif."
+    },
+    {
+      "id": "medine-t4.l15.grammar-9#4",
+      "type": "fill_gap",
+      "sentence": "مَا سَأَلْتُ إِلَّا {0}.",
+      "fr": "Je n'ai interrogé que Ḥāmid.",
+      "gaps": [ { "answers": ["حَامِدًا"] } ],
+      "options": ["حَامِدًا", "حَامِدٌ", "حَامِدَانِ"],
+      "instruction": "Complète avec le mot exclu, au bon cas.",
+      "explain": "Sans {ar|إِلَّا} : {ar|سَأَلْتُ حَامِدًا}. Le mot est le complément d'objet, donc à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l15.grammar-9#5",
+      "type": "order",
+      "fr": "Je n'ai contacté que Ḥāmid.",
+      "answers": [["مَا", "اتَّصَلْتُ", "إِلَّا", "بِحَامِدٍ"]],
+      "punctuation": ".",
+      "explain": "{ar|مَا اتَّصَلْتُ}, puis {ar|إِلَّا}, puis {ar|بِحَامِدٍ} : la préposition reste collée au mot exclu."
+    },
+    {
+      "id": "medine-t4.l15.grammar-9#6",
+      "type": "sort",
+      "categories": [
+        { "fr": "le sujet (nominatif)" },
+        { "fr": "un complément d'objet (accusatif)" },
+        { "fr": "après une préposition (génitif)" }
+      ],
+      "cards": [
+        { "ar": "مَا جَاءَ إِلَّا حَامِدٌ", "category": 0 },
+        { "ar": "هَلْ جَاءَ إِلَّا حَامِدٌ؟", "category": 0 },
+        { "ar": "مَا سَأَلْتُ إِلَّا حَامِدًا", "category": 1 },
+        { "ar": "هَلْ رَأَيْتَ إِلَّا حَامِدًا؟", "category": 1 },
+        { "ar": "مَا اتَّصَلْتُ إِلَّا بِحَامِدٍ", "category": 2 }
+      ],
+      "instruction": "Quelle est la fonction du mot exclu ?",
+      "explain": "Sans {ar|إِلَّا} : {ar|جَاءَ حَامِدٌ} (sujet), {ar|رَأَيْتَ حَامِدًا} (objet), {ar|اتَّصَلْتُ بِحَامِدٍ} (génitif après {ar|بِ})."
+    },
+    {
+      "id": "medine-t4.l15.grammar-9#7",
+      "type": "true_false",
+      "statement": {
+        "fr": "Dans {ar|مَا جَاءَ إِلَّا حَامِدٌ}, {ar|حَامِدٌ} est au nominatif parce qu'il est le sujet de {ar|جَاءَ}."
+      },
+      "answer": true,
+      "explain": "Oui : l'exception est vidée, le mot exclu prend le cas de sa fonction (le sujet est au nominatif)."
+    },
+    {
+      "id": "medine-t4.l15.grammar-9#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je n'ai interrogé que Ḥāmid.",
+      "answers": ["مَا سَأَلْتُ إِلَّا حَامِدًا."],
+      "explain": "Le complément d'objet est à l'accusatif : {ar|حَامِدًا}."
+    },
+    {
+      "id": "medine-t4.l15.grammar-9#9",
+      "type": "question",
+      "prompt": { "fr": "« Seul Ḥāmid est venu » : quelle phrase est correcte ?" },
+      "choices": [
+        { "ar": "مَا جَاءَ إِلَّا حَامِدٌ" },
+        { "ar": "مَا جَاءَ إِلَّا حَامِدًا" },
+        { "ar": "مَا جَاءَ إِلَّا حَامِدَانِ" }
+      ],
+      "answer": 0,
+      "explain": "{ar|حَامِدٌ} est le sujet de {ar|جَاءَ} : le nominatif."
+    }
+  ]
+}

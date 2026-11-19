@@ -1,0 +1,150 @@
+{
+  "id": "medine-t4.l15.grammar-2",
+  "type": "grammar",
+  "title": "Les trois éléments",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l15.grammar-2#1",
+      "type": "tip",
+      "title": "Trois éléments",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans une exception, le professeur compte trois éléments, qu'il appelle des « piliers » ({ar|أَرْكَانٌ}, pluriel de {ar|رُكْنٌ}) :"
+        },
+        {
+          "type": "breakdown",
+          "ar": "جَاءَ الطُّلَّابُ إِلَّا زَيْدًا",
+          "fr": "Les étudiants sont venus, sauf Zayd.",
+          "parts": [
+            { "ar": "جَاءَ الطُّلَّابُ", "fr": "d'où l'on exclut" },
+            { "ar": "إِلَّا", "fr": "l'outil d'exception" },
+            { "ar": "زَيْدًا", "fr": "le mot exclu" }
+          ]
+        },
+        {
+          "type": "table",
+          "header": ["Élément", "Dans {ar|جَاءَ الطُّلَّابُ إِلَّا زَيْدًا}"],
+          "rows": [
+            [
+              "{ar|الْمُسْتَثْنَى مِنْهُ}",
+              "{ar|الطُّلَّابُ} (la diapositive écrit toute la proposition {ar|جَاءَ الطُّلَّابُ})"
+            ],
+            ["{ar|أَدَاةُ الِاسْتِثْنَاءِ}", "{ar|إِلَّا}"],
+            ["{ar|الْمُسْتَثْنَى}", "{ar|زَيْدًا}"]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "لِلِاسْتِثْنَاءِ ثَلَاثَةُ أَرْكَانٍ: الْمُسْتَثْنَى وَالْمُسْتَثْنَى مِنْهُ وَأَدَاةُ الِاسْتِثْنَاءِ.",
+          "fr": "L'exception a trois éléments : le mot exclu, l'ensemble d'où l'on exclut et l'outil d'exception."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l15.grammar-2#2",
+      "type": "tip",
+      "title": "L'analyse du professeur",
+      "blocks": [
+        { "type": "paragraph", "text": "Pour le mot exclu, le professeur écrit l'analyse complète :" },
+        {
+          "type": "example",
+          "ar": "زَيْدًا: مُسْتَثْنًى مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ.",
+          "fr": "{ar|زَيْدًا} : mot exclu, à l'accusatif, marqué par la fatha."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le mot exclu est ici à l'accusatif. Pourquoi ? C'est ce que tu vas voir plus bas : son cas dépend de la phrase."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l15.grammar-2#3",
+      "type": "spot",
+      "instruction": "Touche le mot exclu.",
+      "instructionAr": "عَيِّنِ الْمُسْتَثْنَى.",
+      "words": ["نَجَحَ", "الطُّلَّابُ", "إِلَّا", "حَامِدًا."],
+      "answers": [3],
+      "fr": "Les étudiants ont réussi, sauf Ḥāmid.",
+      "explain": "{ar|حَامِدًا} vient après {ar|إِلَّا} : c'est le mot exclu."
+    },
+    {
+      "id": "medine-t4.l15.grammar-2#4",
+      "type": "sort",
+      "categories": [ { "ar": "الْمُسْتَثْنَى مِنْهُ" }, { "ar": "أَدَاةُ الِاسْتِثْنَاءِ" }, { "ar": "الْمُسْتَثْنَى" } ],
+      "cards": [
+        { "ar": "الطُّلَّابُ", "category": 0 },
+        { "ar": "الْمُدَرِّسُونَ", "category": 0 },
+        { "ar": "إِلَّا", "category": 1 },
+        { "ar": "حَامِدًا", "category": 2 },
+        { "ar": "خَالِدًا", "category": 2 }
+      ],
+      "instruction": "Range chaque mot de ces deux phrases : {ar|نَجَحَ الطُّلَّابُ إِلَّا حَامِدًا} et {ar|ذَهَبَ الْمُدَرِّسُونَ إِلَّا خَالِدًا}.",
+      "explain": "L'ensemble d'où l'on exclut : {ar|الطُّلَّابُ} et {ar|الْمُدَرِّسُونَ}. L'outil : {ar|إِلَّا}. Les mots exclus : {ar|حَامِدًا} et {ar|خَالِدًا}."
+    },
+    {
+      "id": "medine-t4.l15.grammar-2#5",
+      "type": "spot",
+      "instruction": "Touche le mot d'où l'on exclut.",
+      "instructionAr": "عَيِّنِ الْمُسْتَثْنَى مِنْهُ.",
+      "words": ["نَجَحَ", "الطُّلَّابُ", "إِلَّا", "حَامِدًا."],
+      "answers": [1],
+      "fr": "Les étudiants ont réussi, sauf Ḥāmid.",
+      "explain": "On exclut Ḥāmid du groupe des étudiants : {ar|الطُّلَّابُ} est l'ensemble d'où l'on exclut."
+    },
+    {
+      "id": "medine-t4.l15.grammar-2#6",
+      "type": "fill_gap",
+      "sentence": "جَاءَ {0} إِلَّا زَيْدًا.",
+      "fr": "Les étudiants sont venus, sauf Zayd.",
+      "gaps": [ { "answers": ["الطُّلَّابُ"] } ],
+      "options": ["الطُّلَّابُ", "الْمُدَرِّسُونَ", "الْمُدِيرُ"],
+      "instruction": "Complète avec l'ensemble d'où l'on exclut.",
+      "explain": "Le français dit « les étudiants » : c'est {ar|الطُّلَّابُ}."
+    },
+    {
+      "id": "medine-t4.l15.grammar-2#7",
+      "type": "spot",
+      "instruction": "Touche l'outil d'exception.",
+      "instructionAr": "عَيِّنْ أَدَاةَ الِاسْتِثْنَاءِ.",
+      "words": ["ذَهَبَ", "الطُّلَّابُ", "إِلَّا", "خَالِدًا."],
+      "answers": [2],
+      "fr": "Les étudiants sont partis, sauf Khālid.",
+      "explain": "L'outil qui exclut est {ar|إِلَّا}."
+    },
+    {
+      "id": "medine-t4.l15.grammar-2#8",
+      "type": "question",
+      "prompt": { "ar": "مَا إِعْرَابُ زَيْدًا فِي جَاءَ الطُّلَّابُ إِلَّا زَيْدًا؟" },
+      "choices": [
+        { "ar": "مُسْتَثْنًى مَنْصُوبٌ" },
+        { "ar": "مُسْتَثْنًى مِنْهُ مَرْفُوعٌ" },
+        { "ar": "أَدَاةُ اسْتِثْنَاءٍ مَبْنِيَّةٌ" }
+      ],
+      "answer": 0,
+      "hint": "Quelle est l'analyse de « Zayd » dans « Les étudiants sont venus, sauf Zayd » ?",
+      "explain": "C'est l'analyse du professeur : {ar|مُسْتَثْنًى مَنْصُوبٌ} (mot exclu, à l'accusatif)."
+    },
+    {
+      "id": "medine-t4.l15.grammar-2#9",
+      "type": "true_false",
+      "statement": {
+        "ar": "فِي جَاءَ الطُّلَّابُ إِلَّا زَيْدًا، الطُّلَّابُ هُمُ الْمُسْتَثْنَى.",
+        "fr": "Dans « Les étudiants sont venus, sauf Zayd », « les étudiants » est le mot exclu."
+      },
+      "answer": false,
+      "explain": "Non : {ar|الطُّلَّابُ} est l'ensemble d'où l'on exclut ({ar|الْمُسْتَثْنَى مِنْهُ}). Le mot exclu est {ar|زَيْدًا}."
+    },
+    {
+      "id": "medine-t4.l15.grammar-2#10",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا أَدَاةُ الِاسْتِثْنَاءِ فِي جَاءَ الطُّلَّابُ إِلَّا زَيْدًا؟",
+      "answers": ["إِلَّا"],
+      "fr": "Quel est l'outil d'exception dans « Les étudiants sont venus, sauf Zayd » ?",
+      "explain": "L'outil d'exception est {ar|إِلَّا}."
+    }
+  ]
+}

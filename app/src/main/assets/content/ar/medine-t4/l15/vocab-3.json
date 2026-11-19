@@ -1,0 +1,74 @@
+{
+  "id": "medine-t4.l15.vocab-3",
+  "type": "vocabulary",
+  "title": "Les mots du tableau (2)",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l15.vocab-3#1",
+      "type": "tip",
+      "title": "Les verbes et les expressions du tableau",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le tableau donne aussi deux verbes (avec leur nom d'action et leurs synonymes), une expression et un nom :"
+        },
+        {
+          "type": "table",
+          "header": ["Le mot", "Présent / nom d'action", "Synonymes", "En français"],
+          "rows": [
+            [
+              "{ar|رَسَبَ فِي الِامْتِحَانِ}",
+              "{ar|يَرْسُبُ} / {ar|رُسُوبًا}",
+              "{ar|فَشِلَ} ou {ar|أَخْفَقَ}",
+              "échouer à l'examen"
+            ],
+            ["{ar|صَحَّحَ شَيْئًا}", "— / {ar|تَصْحِيحًا}", "{ar|صَوَّبَ}", "corriger quelque chose"],
+            ["{ar|لَا مَحَالَةَ}", "—", "{ar|لَا بُدَّ}", "forcément"],
+            ["{ar|حَفْلٌ}", "—", "—", "un rassemblement"]
+          ]
+        }
+      ]
+    },
+    { "id": "medine-t4.l15.vocab-3#2", "type": "present", "item": "p:la-mahala" },
+    { "id": "medine-t4.l15.vocab-3#3", "type": "present", "item": "w:hafl" },
+    {
+      "id": "medine-t4.l15.vocab-3#4",
+      "type": "fill_gap",
+      "sentence": "سَأَحْضُرُ غَدًا {0}.",
+      "fr": "Je viendrai demain, forcément.",
+      "gaps": [ { "answers": ["لَا مَحَالَةَ"] } ],
+      "options": ["لَا مَحَالَةَ", "إِلَّا", "بَعْدُ"],
+      "instruction": "Complète avec l'expression qui veut dire « forcément ».",
+      "explain": "{ar|لَا مَحَالَةَ} veut dire « forcément, inévitablement »."
+    },
+    { "id": "medine-t4.l15.vocab-3#5", "type": "present", "item": "w:akhfaqa" },
+    {
+      "id": "medine-t4.l15.vocab-3#6",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ رَسَبَ؟" },
+      "choices": [ { "ar": "فَشِلَ" }, { "ar": "نَجَحَ" }, { "ar": "شَرِبَ" } ],
+      "answer": 0,
+      "hint": "Quel est un synonyme de {ar|رَسَبَ} (échouer à un examen) ?",
+      "explain": "Le tableau donne {ar|فَشِلَ} et {ar|أَخْفَقَ} comme synonymes de {ar|رَسَبَ}. {ar|نَجَحَ} (réussir) est son contraire."
+    },
+    { "id": "medine-t4.l15.vocab-3#7", "type": "present", "item": "w:sahhaha" },
+    { "id": "medine-t4.l15.vocab-3#8", "type": "present", "item": "w:sawwaba" },
+    {
+      "id": "medine-t4.l15.vocab-3#9",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ صَحَّحَ؟" },
+      "choices": [ { "ar": "صَوَّبَ" }, { "ar": "رَسَبَ" }, { "ar": "أَخْفَقَ" } ],
+      "answer": 0,
+      "hint": "Quel est le synonyme de {ar|صَحَّحَ} (corriger) ?",
+      "explain": "Le tableau donne {ar|صَوَّبَ} comme synonyme de {ar|صَحَّحَ}."
+    },
+    {
+      "id": "medine-t4.l15.vocab-3#10",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:hafl", "w:sahhaha", "w:akhfaqa", "w:hudur"]
+    },
+    { "id": "medine-t4.l15.vocab-3#11", "type": "typing", "ask": "fr", "item": "w:sahhaha" }
+  ]
+}

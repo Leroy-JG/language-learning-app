@@ -1,0 +1,116 @@
+{
+  "id": "medine-t4.l15.grammar-4",
+  "type": "grammar",
+  "title": "Exception liée, exception coupée",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l15.grammar-4#1",
+      "type": "tip",
+      "title": "Le mot exclu est-il de la même sorte ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne une première question à se poser : le mot exclu est-il **de la même sorte** ({ar|مِنْ جِنْسِ}) que l'ensemble d'où on l'exclut, ou non ?"
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "جَاءَ الطُّلَّابُ إِلَّا زَيْدًا.", "fr": "Zayd est un étudiant : même sorte." },
+              "to": { "ar": "جَاءَ الطُّلَّابُ إِلَّا كَلْبًا.", "fr": "Un chien n'est pas un étudiant : autre sorte." },
+              "label": "même sorte → autre sorte"
+            }
+          ]
+        }
+      ]
+    },
+    { "id": "medine-t4.l15.grammar-4#2", "type": "present", "item": "w:muttasil" },
+    { "id": "medine-t4.l15.grammar-4#3", "type": "present", "item": "w:munqati" },
+    {
+      "id": "medine-t4.l15.grammar-4#4",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:muttasil", "w:munqati", "w:jins", "w:mustathna"]
+    },
+    {
+      "id": "medine-t4.l15.grammar-4#5",
+      "type": "tip",
+      "title": "Les deux exemples du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne une définition de chaque sorte et un exemple. Pour le deuxième, {ar|دَاءٌ} veut dire « une maladie » :"
+        },
+        {
+          "type": "table",
+          "header": ["La sorte", "Définition du livre", "Exemple"],
+          "rows": [
+            [
+              "{ar|الْمُتَّصِلُ}",
+              "{ar|أَنْ يَكُونَ الْمُسْتَثْنَى بَعْضًا مِمَّا قَبْلَهُ} : le mot exclu est une partie de ce qui précède",
+              "{ar|نَجَحَ الطُّلَّابُ إِلَّا حَامِدًا} (Ḥāmid est l'un des étudiants)"
+            ],
+            [
+              "{ar|وَالْمُنْقَطِعُ}",
+              "{ar|أَنْ لَا يَكُونَ الْمُسْتَثْنَى بَعْضًا مِمَّا قَبْلَهُ} : le mot exclu n'est pas une partie de ce qui précède",
+              "{ar|لِكُلِّ دَاءٍ دَوَاءٌ إِلَّا الْمَوْتَ} (la mort n'est pas une maladie)"
+            ]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "الِاسْتِثْنَاءُ إِمَّا مُتَّصِلٌ وَإِمَّا مُنْقَطِعٌ.",
+          "fr": "L'exception est soit liée, soit coupée."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l15.grammar-4#6",
+      "type": "sort",
+      "categories": [ { "fr": "liée" }, { "fr": "coupée" } ],
+      "cards": [
+        { "ar": "جَاءَ الطُّلَّابُ إِلَّا طَالِبًا", "category": 0 },
+        { "ar": "زَارَنِي الْمُدَرِّسُونَ إِلَّا مُدَرِّسًا", "category": 0 },
+        { "ar": "حَفِظْتُ الْقُرْآنَ إِلَّا سُورَةً", "category": 0 },
+        { "ar": "جَاءَ الطُّلَّابُ إِلَّا كَلْبًا", "category": 1 },
+        { "ar": "لِكُلِّ دَاءٍ دَوَاءٌ إِلَّا الْمَوْتَ", "category": 1 },
+        { "ar": "حَضَرَ الطُّلَّابُ إِلَّا الْمُدَرِّسَ", "category": 1 }
+      ],
+      "instruction": "Exception liée ou coupée ?",
+      "instructionAr": "أَهٰذَا الِاسْتِثْنَاءُ مُتَّصِلٌ أَمْ مُنْقَطِعٌ؟",
+      "explain": "Liée : le mot exclu est de la même sorte (un étudiant parmi les étudiants, un professeur parmi les professeurs, une sourate du Coran). Coupée : un chien, la mort et le professeur ne sont pas de la même sorte que les étudiants ou les maladies."
+    },
+    {
+      "id": "medine-t4.l15.grammar-4#7",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi l'exception de {ar|حَضَرَ الطُّلَّابُ إِلَّا الْمُدَرِّسَ} est-elle coupée ?" },
+      "choices": [
+        { "fr": "Le professeur n'est pas un étudiant" },
+        { "fr": "Le professeur est venu" },
+        { "fr": "Il y a une négation" }
+      ],
+      "answer": 0,
+      "explain": "Le mot exclu ({ar|الْمُدَرِّسَ}) n'est pas de la même sorte que l'ensemble d'où l'on exclut ({ar|الطُّلَّابُ}) : l'exception est coupée."
+    },
+    {
+      "id": "medine-t4.l15.grammar-4#8",
+      "type": "order",
+      "fr": "Pour chaque maladie, il y a un remède, sauf la mort.",
+      "answers": [["لِكُلِّ", "دَاءٍ", "دَوَاءٌ", "إِلَّا", "الْمَوْتَ"]],
+      "punctuation": ".",
+      "explain": "{ar|لِكُلِّ دَاءٍ دَوَاءٌ} puis {ar|إِلَّا الْمَوْتَ}."
+    },
+    {
+      "id": "medine-t4.l15.grammar-4#9",
+      "type": "true_false",
+      "statement": {
+        "ar": "فِي جَاءَ الطُّلَّابُ إِلَّا كَلْبًا، الِاسْتِثْنَاءُ مُنْقَطِعٌ.",
+        "fr": "Dans « Les étudiants sont venus, sauf un chien », l'exception est coupée."
+      },
+      "answer": true,
+      "explain": "Oui : un chien n'est pas un étudiant."
+    },
+    { "id": "medine-t4.l15.grammar-4#10", "type": "typing", "ask": "fr", "item": "w:muttasil" }
+  ]
+}

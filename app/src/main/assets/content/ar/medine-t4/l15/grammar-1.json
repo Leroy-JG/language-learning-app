@@ -1,0 +1,133 @@
+{
+  "id": "medine-t4.l15.grammar-1",
+  "type": "grammar",
+  "title": "L'exception : la définition",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l15.grammar-1#1",
+      "type": "tip",
+      "title": "La définition, morceau par morceau",
+      "blocks": [
+        { "type": "paragraph", "text": "Le professeur définit l'exception en une phrase. Lis-la par morceaux :" },
+        {
+          "type": "table",
+          "header": ["Morceau", "Ce que cela veut dire"],
+          "rows": [
+            [
+              "{ar|هُوَ إِخْرَاجُ شَيْءٍ}",
+              "c'est faire sortir quelque chose ({ar|إِخْرَاجٌ} : le nom d'action de {ar|أَخْرَجَ}, « faire sortir »)"
+            ],
+            ["{ar|عَنِ الْمَذْكُورِ قَبْلَهُ}", "de ce qui a été cité avant lui"],
+            [
+              "{ar|بِإِلَّا أَوْ إِحْدَى أَخَوَاتِهَا}",
+              "au moyen de {ar|إِلَّا} ou de l'une de ses « sœurs » (les mots qui ont le même rôle)"
+            ]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "هُوَ إِخْرَاجُ شَيْءٍ عَنِ الْمَذْكُورِ قَبْلَهُ بِإِلَّا أَوْ إِحْدَى أَخَوَاتِهَا.",
+          "fr": "C'est faire sortir quelque chose de ce qui a été cité avant lui, au moyen de {ar|إِلَّا} ou de l'une de ses sœurs."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l15.grammar-1#2",
+      "type": "tip",
+      "title": "Sans {ar|إِلَّا}, il serait dedans",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur ajoute : sans cette exclusion, la chose serait **dedans** (« {ar|لَوْلَا ذٰلِكَ الْإِخْرَاجُ لَكَانَ الشَّيْءُ دَاخِلًا فِيمَا قَبْلَهُ} »). Sans {ar|إِلَّا}, Zayd serait compté parmi les étudiants qui sont venus."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "جَاءَ الطُّلَّابُ.", "fr": "Les étudiants sont venus (Zayd avec eux)." },
+              "to": { "ar": "جَاءَ الطُّلَّابُ إِلَّا زَيْدًا.", "fr": "Les étudiants sont venus, sauf Zayd." },
+              "label": "avec {ar|إِلَّا}"
+            }
+          ]
+        },
+        {
+          "type": "example",
+          "ar": "أَخْرَجْنَا زَيْدًا عَنِ الطُّلَّابِ بِإِلَّا.",
+          "fr": "Nous avons fait sortir Zayd du groupe des étudiants au moyen de {ar|إِلَّا}."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le livre le dit autrement : avec {ar|نَجَحَ الطُّلَّابُ إِلَّا حَامِدًا}, « nous avons affirmé la réussite pour les étudiants et nous l'avons niée pour Ḥāmid » ({ar|أَثْبَتْنَا النَّجَاحَ لِلطُّلَّابِ وَنَفَيْنَاهُ عَنْ حَامِدٍ}). Ce qui suit {ar|إِلَّا} ne reçoit pas ce que reçoit ce qui précède."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l15.grammar-1#3",
+      "type": "spot",
+      "instruction": "Touche le mot exclu.",
+      "instructionAr": "عَيِّنِ الْمُسْتَثْنَى.",
+      "words": ["جَاءَ", "الطُّلَّابُ", "إِلَّا", "زَيْدًا."],
+      "answers": [3],
+      "fr": "Les étudiants sont venus, sauf Zayd.",
+      "explain": "{ar|زَيْدًا} est sorti du groupe : c'est le mot exclu."
+    },
+    {
+      "id": "medine-t4.l15.grammar-1#4",
+      "type": "question",
+      "prompt": { "fr": "Dans « Les étudiants sont venus, sauf Zayd », Zayd est-il venu ?" },
+      "choices": [
+        { "fr": "Non : il est exclu de ceux qui sont venus" },
+        { "fr": "Oui : il est venu avec les autres" },
+        { "fr": "On ne peut pas le savoir" }
+      ],
+      "answer": 0,
+      "explain": "{ar|إِلَّا} retire Zayd de ce qui précède : ceux qui sont venus, ce sont les autres étudiants."
+    },
+    {
+      "id": "medine-t4.l15.grammar-1#5",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|إِخْرَاجٌ} dans la définition ?" },
+      "choices": [ { "fr": "Faire sortir, exclure" }, { "fr": "Faire entrer" }, { "fr": "Ajouter" } ],
+      "answer": 0,
+      "explain": "{ar|إِخْرَاجٌ} est le nom d'action de {ar|أَخْرَجَ} (« faire sortir »). L'exception fait sortir un mot d'un groupe."
+    },
+    {
+      "id": "medine-t4.l15.grammar-1#6",
+      "type": "order",
+      "fr": "Les étudiants sont venus, sauf Zayd.",
+      "answers": [["جَاءَ", "الطُّلَّابُ", "إِلَّا", "زَيْدًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le sujet, l'outil d'exception, puis le mot exclu."
+    },
+    {
+      "id": "medine-t4.l15.grammar-1#7",
+      "type": "fill_gap",
+      "sentence": "جَاءَ الطُّلَّابُ {0} زَيْدًا.",
+      "fr": "Les étudiants sont venus, sauf Zayd.",
+      "gaps": [ { "answers": ["إِلَّا"] } ],
+      "options": ["إِلَّا", "إِلَى", "مَعَ"],
+      "instruction": "Complète avec l'outil qui exclut.",
+      "explain": "{ar|إِلَّا} (avec une shadda) veut dire « sauf » ; {ar|إِلَى} veut dire « vers »."
+    },
+    {
+      "id": "medine-t4.l15.grammar-1#8",
+      "type": "true_false",
+      "statement": {
+        "ar": "إِلَّا تُخْرِجُ مَا بَعْدَهَا مِنْ حُكْمِ مَا قَبْلَهَا.",
+        "fr": "{ar|إِلَّا} sort ce qui la suit de ce qui est dit avant elle."
+      },
+      "answer": true,
+      "explain": "Oui : c'est la définition du livre, {ar|إِخْرَاجُ مَا بَعْدَ أَدَاةِ الِاسْتِثْنَاءِ مِنْ حُكْمِ مَا قَبْلَهَا}."
+    },
+    {
+      "id": "medine-t4.l15.grammar-1#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les étudiants sont venus, sauf Zayd.",
+      "answers": ["جَاءَ الطُّلَّابُ إِلَّا زَيْدًا.", "حَضَرَ الطُّلَّابُ إِلَّا زَيْدًا."],
+      "explain": "{ar|جَاءَ الطُّلَّابُ} + {ar|إِلَّا} + le mot exclu {ar|زَيْدًا}."
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "id": "medine-t4.l15.dialogue-3",
+  "type": "dialogue",
+  "title": "Le surveillant",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l15.dialogue-3#1",
+      "type": "dialogue",
+      "title": "Le surveillant",
+      "intro": "Le surveillant entre et salue. Il dit que tous les étudiants peuvent partir, sauf les étudiants européens. Puis le professeur lui demande comment était la réception du thé.",
+      "speakers": { "M": { "name": "Le professeur", "voice": "m1" }, "S": { "name": "Le surveillant", "voice": "m2" } },
+      "lines": [
+        {
+          "speaker": "S",
+          "ar": "يَنْصَرِفُ جَمِيعُ الطُّلَّابِ الْآنَ مَا عَدَا الطُّلَّابَ الْأُورُبِّيِّينَ، فَلَهُمُ اجْتِمَاعٌ مَعَ الْمُدِيرِ.",
+          "fr": "Tous les étudiants s'en vont maintenant, sauf les étudiants européens : ils ont une réunion avec le directeur."
+        },
+        {
+          "speaker": "M",
+          "ar": "كَيْفَ كَانَ حَفْلُ الشَّايِ أَمْسِ؟ أَنَا لَمْ أَتَمَكَّنْ مِنَ الْحُضُورِ.",
+          "fr": "Comment était la réception du thé hier ? Je n'ai pas pu y assister."
+        },
+        {
+          "speaker": "S",
+          "ar": "كَانَ قَدْ حَضَرَ الطُّلَّابُ كُلُّهُمْ إِلَّا الْمُدَرِّسِينَ.",
+          "fr": "Tous les étudiants y avaient assisté, sauf les professeurs."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l15.dialogue-3#2",
+      "type": "tip",
+      "title": "Des formes à remarquer",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Dans le texte", "À remarquer"],
+          "rows": [
+            [
+              "{ar|مَا عَدَا الطُّلَّابَ الْأُورُبِّيِّينَ}",
+              "{ar|مَا عَدَا} est un verbe : le mot exclu est son complément d'objet, à l'accusatif ; {ar|الْأُورُبِّيِّينَ} (« européens ») est un adjectif, aussi à l'accusatif"
+            ],
+            ["{ar|كَانَ قَدْ حَضَرَ الطُّلَّابُ}", "{ar|كَانَ قَدْ} + le passé : « avaient assisté »"],
+            [
+              "{ar|إِلَّا الْمُدَرِّسِينَ}",
+              "exception complète et affirmative : le pluriel sain est à l'accusatif, marqué par {ar|◌ِينَ}"
+            ],
+            [
+              "{ar|لَمْ أَتَمَكَّنْ مِنَ الْحُضُورِ}",
+              "« je n'ai pas pu assister » : {ar|تَمَكَّنَ مِنْ} veut dire « être en mesure de »"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l15.dialogue-3#3",
+      "type": "question",
+      "prompt": { "fr": "Qui reste, d'après le surveillant ?" },
+      "choices": [ { "fr": "Les étudiants européens" }, { "fr": "Tous les étudiants" }, { "fr": "Les professeurs" } ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t4.l15.dialogue-3#1" },
+      "explain": "Tous les étudiants s'en vont {ar|مَا عَدَا الطُّلَّابَ الْأُورُبِّيِّينَ} : seuls les Européens restent."
+    },
+    {
+      "id": "medine-t4.l15.dialogue-3#4",
+      "type": "spot",
+      "instruction": "Touche l'outil d'exception.",
+      "instructionAr": "عَيِّنْ أَدَاةَ الِاسْتِثْنَاءِ.",
+      "words": ["يَنْصَرِفُ", "جَمِيعُ", "الطُّلَّابِ", "الْآنَ", "مَا", "عَدَا", "الطُّلَّابَ", "الْأُورُبِّيِّينَ،"],
+      "answers": [4, 5],
+      "fr": "Tous les étudiants s'en vont maintenant, sauf les étudiants européens.",
+      "context": { "dialogue": "medine-t4.l15.dialogue-3#1" },
+      "explain": "L'outil est {ar|مَا عَدَا} : deux mots."
+    },
+    {
+      "id": "medine-t4.l15.dialogue-3#5",
+      "type": "true_false",
+      "statement": {
+        "ar": "حَضَرَ الْمُدَرِّسُونَ حَفْلَ الشَّايِ.",
+        "fr": "Les professeurs ont assisté à la réception du thé."
+      },
+      "answer": false,
+      "context": { "dialogue": "medine-t4.l15.dialogue-3#1" },
+      "explain": "Non : le surveillant dit que les étudiants étaient tous là {ar|إِلَّا الْمُدَرِّسِينَ}."
+    },
+    {
+      "id": "medine-t4.l15.dialogue-3#6",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi les étudiants européens restent-ils ?" },
+      "choices": [
+        { "fr": "Ils ont une réunion avec le directeur" },
+        { "fr": "Ils ont échoué à l'examen" },
+        { "fr": "Ils attendent le professeur" }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t4.l15.dialogue-3#1" },
+      "explain": "Le surveillant dit : {ar|فَلَهُمُ اجْتِمَاعٌ مَعَ الْمُدِيرِ}."
+    },
+    {
+      "id": "medine-t4.l15.dialogue-3#7",
+      "type": "fill_gap",
+      "sentence": "كَانَ قَدْ حَضَرَ الطُّلَّابُ كُلُّهُمْ إِلَّا {0}.",
+      "fr": "Tous les étudiants avaient assisté, sauf les professeurs.",
+      "gaps": [ { "answers": ["الْمُدَرِّسِينَ"] } ],
+      "options": ["الْمُدَرِّسِينَ", "الْمُدَرِّسُونَ", "الْمُدِيرُ"],
+      "instruction": "Complète avec le mot exclu, au bon cas.",
+      "explain": "Exception complète et affirmative : l'accusatif du pluriel sain, {ar|الْمُدَرِّسِينَ}."
+    },
+    {
+      "id": "medine-t4.l15.dialogue-3#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je n'ai pas pu assister.",
+      "answers": ["أَنَا لَمْ أَتَمَكَّنْ مِنَ الْحُضُورِ.", "لَمْ أَتَمَكَّنْ مِنَ الْحُضُورِ."],
+      "explain": "{ar|تَمَكَّنَ مِنَ الْحُضُورِ} : être en mesure d'assister."
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "id": "medine-t4.l15.practice-2",
+  "type": "grammar",
+  "title": "Exercice 4 : trois versets (1 à 3)",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l15.practice-2#1",
+      "type": "tip",
+      "title": "Exercice 4 du livre : trois versets",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre demande, pour chaque verset, le mot exclu, l'ensemble d'où l'on exclut et le type d'exception. Voici les versets et leur sens :"
+        },
+        {
+          "type": "table",
+          "header": ["Verset", "Sens", "Mots à connaître"],
+          "rows": [
+            [
+              "{ar|وَلَا تَقُولُوا عَلَى اللَّهِ إِلَّا الْحَقَّ} (Coran 4:171)",
+              "« Ne dites sur Allah que la vérité »",
+              "{ar|الْحَقُّ} : la vérité"
+            ],
+            [
+              "{ar|وَلَا يَلْتَفِتْ مِنْكُمْ أَحَدٌ إِلَّا امْرَأَتَكَ} (Coran 11:81)",
+              "« Que nul d'entre vous ne se retourne, sauf ta femme »",
+              "{ar|يَلْتَفِتُ} : il se retourne ; {ar|امْرَأَةٌ} : une femme"
+            ],
+            [
+              "{ar|وَمَنْ يَغْفِرُ الذُّنُوبَ إِلَّا اللَّهُ} (Coran 3:135)",
+              "« Et qui pardonne les péchés, sinon Allah ? »",
+              "{ar|يَغْفِرُ} : il pardonne ; {ar|الذُّنُوبُ} : les péchés"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Pour 11:81, d'autres lectures du Coran lisent le nominatif {ar|امْرَأَتُكَ} : c'est la seconde forme permise après une interdiction (exception complète et non affirmative)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l15.practice-2#2",
+      "type": "spot",
+      "instruction": "Touche le mot exclu.",
+      "instructionAr": "عَيِّنِ الْمُسْتَثْنَى.",
+      "words": ["وَلَا", "تَقُولُوا", "عَلَى", "اللَّهِ", "إِلَّا", "الْحَقَّ."],
+      "answers": [5],
+      "fr": "Ne dites sur Allah que la vérité.",
+      "explain": "{ar|الْحَقَّ} vient après {ar|إِلَّا} : c'est le mot exclu."
+    },
+    {
+      "id": "medine-t4.l15.practice-2#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle est l'exception de {ar|وَلَا تَقُولُوا عَلَى اللَّهِ إِلَّا الْحَقَّ} ?" },
+      "choices": [ { "ar": "مُفَرَّغٌ غَيْرُ مُوجَبٍ" }, { "ar": "تَامٌّ مُوجَبٌ" }, { "ar": "مُنْقَطِعٌ" } ],
+      "answer": 0,
+      "explain": "On ne cite aucun ensemble avant {ar|إِلَّا} (vidée), et {ar|لَا} interdit (non affirmative). {ar|الْحَقَّ} est le complément d'objet de {ar|تَقُولُوا}."
+    },
+    {
+      "id": "medine-t4.l15.practice-2#4",
+      "type": "spot",
+      "instruction": "Touche le mot d'où l'on exclut.",
+      "instructionAr": "عَيِّنِ الْمُسْتَثْنَى مِنْهُ.",
+      "words": ["وَلَا", "يَلْتَفِتْ", "مِنْكُمْ", "أَحَدٌ", "إِلَّا", "امْرَأَتَكَ."],
+      "answers": [3],
+      "fr": "Que nul d'entre vous ne se retourne, sauf ta femme.",
+      "explain": "On exclut {ar|امْرَأَتَكَ} de {ar|أَحَدٌ} (quiconque parmi vous)."
+    },
+    {
+      "id": "medine-t4.l15.practice-2#5",
+      "type": "question",
+      "prompt": { "fr": "Quelle est l'exception de {ar|وَلَا يَلْتَفِتْ مِنْكُمْ أَحَدٌ إِلَّا امْرَأَتَكَ} ?" },
+      "choices": [ { "ar": "مُتَّصِلٌ تَامٌّ غَيْرُ مُوجَبٍ" }, { "ar": "مُفَرَّغٌ" }, { "ar": "مُنْقَطِعٌ" } ],
+      "answer": 0,
+      "explain": "La femme fait partie de ceux à qui l'on parle (liée) ; {ar|أَحَدٌ} est cité (complète) ; {ar|لَا} interdit (non affirmative)."
+    },
+    {
+      "id": "medine-t4.l15.practice-2#6",
+      "type": "true_false",
+      "statement": {
+        "ar": "امْرَأَتَكَ مُسْتَثْنًى مَنْصُوبٌ فِي الْآيَةِ.",
+        "fr": "Dans le verset, {ar|امْرَأَتَكَ} est un mot exclu à l'accusatif."
+      },
+      "answer": true,
+      "explain": "Oui : le livre lit {ar|إِلَّا امْرَأَتَكَ}, à l'accusatif (la forme permise par l'interdiction)."
+    },
+    {
+      "id": "medine-t4.l15.practice-2#7",
+      "type": "spot",
+      "instruction": "Touche le mot exclu.",
+      "instructionAr": "عَيِّنِ الْمُسْتَثْنَى.",
+      "words": ["وَمَنْ", "يَغْفِرُ", "الذُّنُوبَ", "إِلَّا", "اللَّهُ."],
+      "answers": [4],
+      "fr": "Et qui pardonne les péchés, sinon Allah ?",
+      "explain": "{ar|اللَّهُ} vient après {ar|إِلَّا} : c'est le mot exclu."
+    },
+    {
+      "id": "medine-t4.l15.practice-2#8",
+      "type": "question",
+      "prompt": { "fr": "Quelle est l'exception de {ar|وَمَنْ يَغْفِرُ الذُّنُوبَ إِلَّا اللَّهُ} ?" },
+      "choices": [ { "ar": "مُتَّصِلٌ تَامٌّ غَيْرُ مُوجَبٍ" }, { "ar": "مُفَرَّغٌ" }, { "ar": "مُنْقَطِعٌ" } ],
+      "answer": 0,
+      "explain": "{ar|مَنْ} (« qui ») est l'ensemble d'où l'on exclut ; la question rend l'exception non affirmative."
+    },
+    {
+      "id": "medine-t4.l15.practice-2#9",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|اللَّهُ} est-il au nominatif dans ce verset ?" },
+      "choices": [
+        { "fr": "Il suit le cas de {ar|مَنْ}, le sujet : l'exception est complète et non affirmative" },
+        { "fr": "Il est le complément d'objet" },
+        { "fr": "L'exception est coupée" }
+      ],
+      "answer": 0,
+      "explain": "Après une question, le mot exclu peut suivre le cas du mot précédent : {ar|مَنْ} est le sujet, donc {ar|اللَّهُ} est au nominatif."
+    },
+    {
+      "id": "medine-t4.l15.practice-2#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Et qui pardonne les péchés, sinon Allah ?",
+      "answers": ["وَمَنْ يَغْفِرُ الذُّنُوبَ إِلَّا اللَّهُ؟"],
+      "explain": "C'est le verset 3:135."
+    }
+  ]
+}

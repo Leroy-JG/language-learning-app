@@ -147,6 +147,8 @@ Le chapitre 1 est au **palier 4** (livré avec ce plan, en relecture) : `"immers
 
 **Fait (chapitre 14)** : le chapitre 14 est écrit au palier 7 (`docs/sources-t4-lecon-14.md`), sans code nouveau ; quatre formules arabes ajoutées à la table de `tools/consignes_arabes.py` (`عَيِّنِ الْحَالَ.`, `عَيِّنِ الْحَالَيْنِ.`, `عَيِّنْ صَاحِبَ الْحَالِ.`, `عَيِّنِ الْجُمْلَةَ الْحَالِيَّةَ.`, la dernière reprenant l'expression du livre), résumés et rappels repris des phrases du professeur (la définition de l'état, ses deux principes, les justifications, le lien), questions de vocabulaire « B2 » (synonyme de `قَاعِدٌ`, singulier de `أُلُوفٌ`, pluriels de `شَاعِرٌ` et `رَحِمٌ`). **Reste à livrer** : Réviser selon le palier du chapitre d'origine, contrôle automatique du lexique des consignes.
 
+**Fait (chapitre 15)** : le chapitre 15 est écrit au palier 7 (`docs/sources-t4-lecon-15.md`), sans code nouveau ; six formules arabes ajoutées à la table de `tools/consignes_arabes.py` (`عَيِّنِ الْمُسْتَثْنَى.`, `عَيِّنِ الْمُسْتَثْنَى مِنْهُ.`, `عَيِّنْ أَدَاةَ الِاسْتِثْنَاءِ.` et les trois questions `أَهٰذَا الِاسْتِثْنَاءُ مُتَّصِلٌ أَمْ مُنْقَطِعٌ؟` / `تَامٌّ أَمْ مُفَرَّغٌ؟` / `مُوجَبٌ أَمْ غَيْرُ مُوجَبٍ؟`), résumés et rappels repris des phrases du professeur (la définition, les trois éléments, les trois couples de classements, les trois situations du cas), questions de vocabulaire « B2 » (contraires de `أَمَةٌ`, `حُضُورٌ`, `تَامٌّ` ; synonymes de `رَسَبَ` et `صَحَّحَ` ; pluriels de `أَمَةٌ` et `بَغْلَةٌ`). **Reste à livrer** : Réviser selon le palier du chapitre d'origine, contrôle automatique du lexique des consignes.
+
 ## 9. Risques et parades
 
 | Risque | Parade |
