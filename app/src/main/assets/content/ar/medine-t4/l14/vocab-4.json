@@ -1,0 +1,55 @@
+{
+  "id": "medine-t4.l14.vocab-4",
+  "type": "vocabulary",
+  "title": "Des mots pour le texte",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l14.vocab-4#1",
+      "type": "tip",
+      "title": "Des mots du texte et des exercices",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le texte du livre et ses exercices emploient quatre mots nouveaux : un verbe de fatigue, le mot « poète », et deux mots du hadith des exercices (« répandre » et « la parenté »)."
+        }
+      ]
+    },
+    { "id": "medine-t4.l14.vocab-4#2", "type": "present", "item": "w:taiba" },
+    { "id": "medine-t4.l14.vocab-4#3", "type": "present", "item": "w:shair" },
+    {
+      "id": "medine-t4.l14.vocab-4#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:shair",
+      "distractors": ["w:kitab", "w:madrasa"]
+    },
+    { "id": "medine-t4.l14.vocab-4#5", "type": "present", "item": "w:afsha" },
+    { "id": "medine-t4.l14.vocab-4#6", "type": "present", "item": "w:rahm-kin" },
+    {
+      "id": "medine-t4.l14.vocab-4#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:taiba", "w:shair", "w:afsha", "w:rahm-kin"]
+    },
+    {
+      "id": "medine-t4.l14.vocab-4#8",
+      "type": "question",
+      "prompt": { "ar": "مَا جَمْعُ شَاعِرٍ؟" },
+      "choices": [ { "ar": "شُعَرَاءُ" }, { "ar": "أَقْلَامٌ" }, { "ar": "كُتُبٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le pluriel de {ar|شَاعِرٌ} ?",
+      "explain": "Le pluriel de {ar|شَاعِرٌ} est {ar|شُعَرَاءُ}. {ar|أَقْلَامٌ} est le pluriel de {ar|قَلَمٌ}, {ar|كُتُبٌ} celui de {ar|كِتَابٌ}."
+    },
+    {
+      "id": "medine-t4.l14.vocab-4#9",
+      "type": "fill_gap",
+      "sentence": "{0} السَّلَامَ.",
+      "fr": "Répandez le salut.",
+      "gaps": [ { "answers": ["أَفْشُوا"] } ],
+      "options": ["أَفْشُوا", "اِجْلِسُوا", "اُكْتُبُوا"],
+      "explain": "Le verbe qui se dit avec {ar|السَّلَامَ} est {ar|أَفْشَى} : à l'impératif pluriel, {ar|أَفْشُوا}. {ar|اِجْلِسُوا} veut dire « asseyez-vous » et {ar|اُكْتُبُوا} « écrivez »."
+    },
+    { "id": "medine-t4.l14.vocab-4#10", "type": "typing", "ask": "fr", "item": "w:rahm-kin" }
+  ]
+}

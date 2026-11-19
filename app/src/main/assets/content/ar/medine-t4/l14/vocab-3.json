@@ -1,0 +1,61 @@
+{
+  "id": "medine-t4.l14.vocab-3",
+  "type": "vocabulary",
+  "title": "Des mots pour la phrase d'état",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l14.vocab-3#1",
+      "type": "tip",
+      "title": "Trois mots des exemples du professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Les exemples de la phrase d'état emploient trois mots nouveaux : un verbe qui dit qu'un liquide jaillit, un verbe qui dit qu'on se promène, et un pluriel qui dit « des milliers »."
+        }
+      ]
+    },
+    { "id": "medine-t4.l14.vocab-3#2", "type": "present", "item": "w:tadaffaqa" },
+    { "id": "medine-t4.l14.vocab-3#3", "type": "present", "item": "w:tanazzaha" },
+    {
+      "id": "medine-t4.l14.vocab-3#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:tanazzaha",
+      "distractors": ["w:ishtara", "w:shariba"]
+    },
+    { "id": "medine-t4.l14.vocab-3#5", "type": "present", "item": "w:uluf" },
+    {
+      "id": "medine-t4.l14.vocab-3#6",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:uluf",
+      "distractors": ["w:kitab", "w:qalam"]
+    },
+    {
+      "id": "medine-t4.l14.vocab-3#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:tadaffaqa", "w:tanazzaha", "w:uluf", "w:alf"]
+    },
+    {
+      "id": "medine-t4.l14.vocab-3#8",
+      "type": "question",
+      "prompt": { "ar": "مَا مُفْرَدُ أُلُوفٍ؟" },
+      "choices": [ { "ar": "أَلْفٌ" }, { "ar": "مِائَةٌ" }, { "ar": "عَشَرَةٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le singulier de {ar|أُلُوفٌ} ?",
+      "explain": "{ar|أُلُوفٌ} est le pluriel de {ar|أَلْفٌ} (« mille »). {ar|مِائَةٌ} veut dire « cent » et {ar|عَشَرَةٌ} « dix »."
+    },
+    {
+      "id": "medine-t4.l14.vocab-3#9",
+      "type": "fill_gap",
+      "sentence": "خَرَجَ الطُّلَّابُ {0} فِي الْحَدِيقَةِ.",
+      "fr": "Les étudiants sont sortis se promener dans le jardin.",
+      "gaps": [ { "answers": ["يَتَنَزَّهُونَ"] } ],
+      "options": ["يَتَنَزَّهُونَ", "يَتَنَزَّهُ", "تَنَزَّهَ"],
+      "explain": "{ar|الطُّلَّابُ} est un pluriel masculin : le verbe au présent porte le {ar|◌ُوا} : {ar|يَتَنَزَّهُونَ}. Il sert ici d'état (une phrase)."
+    },
+    { "id": "medine-t4.l14.vocab-3#10", "type": "typing", "ask": "fr", "item": "w:tadaffaqa" }
+  ]
+}

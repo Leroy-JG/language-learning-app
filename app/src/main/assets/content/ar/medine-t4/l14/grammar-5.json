@@ -1,0 +1,133 @@
+{
+  "id": "medine-t4.l14.grammar-5",
+  "type": "grammar",
+  "title": "2ᵉ justification : un nom précisé",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l14.grammar-5#1",
+      "type": "tip",
+      "title": "Un nom précisé par un adjectif ou par une annexion",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La deuxième justification : le nom indéfini est **précisé** ({ar|خُصِّصَ}, « on l'a rendu moins vague »), de deux façons : par un adjectif ({ar|وَصْفٌ}) ou par une annexion ({ar|إِضَافَةٌ})."
+        },
+        {
+          "type": "resume",
+          "ar": "يَجُوزُ أَنْ يَكُونَ صَاحِبُ الْحَالِ نَكِرَةً إِذَا خُصِّصَ بِوَصْفٍ أَوْ إِضَافَةٍ.",
+          "fr": "Le propriétaire de l'état peut être indéfini s'il est précisé par un adjectif ou par une annexion."
+        },
+        {
+          "type": "table",
+          "header": ["Comment il est précisé", "Exemple", "Traduction"],
+          "rows": [
+            [
+              "par un adjectif",
+              "{ar|جَاءَ طَالِبٌ جَمِيلٌ مُسْرِعًا.}",
+              "Un bel étudiant est venu en se dépêchant."
+            ],
+            [
+              "par un adjectif",
+              "{ar|جَاءَنِي طَالِبٌ مُوَاظِبٌ مُسْتَأْذِنًا فِي الْخُرُوجِ.}",
+              "Un étudiant assidu est venu me voir pour demander la permission de sortir."
+            ],
+            [
+              "par une annexion",
+              "{ar|جَاءَنِي طَبِيبُ أَسْنَانٍ مُسْتَفْتِيًا.}",
+              "Un dentiste est venu me voir pour demander un avis juridique."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Selon les grammairiens, un nom ainsi précisé se rapproche d'un nom défini : c'est pourquoi on peut le décrire par un état. {ar|طَبِيبُ أَسْنَانٍ} (« médecin de dents ») est le premier terme d'une annexion : l'état {ar|مُسْتَفْتِيًا} le décrit."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l14.grammar-5#2",
+      "type": "spot",
+      "instruction": "Touche l'adjectif qui précise le nom indéfini.",
+      "words": ["جَاءَنِي", "طَالِبٌ", "مُوَاظِبٌ", "مُسْتَأْذِنًا", "فِي", "الْخُرُوجِ."],
+      "answers": [2],
+      "fr": "Un étudiant assidu est venu me voir pour demander la permission de sortir.",
+      "explain": "{ar|مُوَاظِبٌ} (« assidu ») est l'adjectif : il suit {ar|طَالِبٌ} et prend le même cas que lui (le nominatif)."
+    },
+    {
+      "id": "medine-t4.l14.grammar-5#3",
+      "type": "spot",
+      "instruction": "Touche l'état.",
+      "instructionAr": "عَيِّنِ الْحَالَ.",
+      "words": ["جَاءَنِي", "طَالِبٌ", "مُوَاظِبٌ", "مُسْتَأْذِنًا", "فِي", "الْخُرُوجِ."],
+      "answers": [3],
+      "fr": "Un étudiant assidu est venu me voir pour demander la permission de sortir.",
+      "explain": "{ar|مُسْتَأْذِنًا} est l'état : il est à l'accusatif et il décrit {ar|طَالِبٌ}."
+    },
+    {
+      "id": "medine-t4.l14.grammar-5#4",
+      "type": "question",
+      "prompt": {
+        "fr": "Dans {ar|جَاءَنِي طَبِيبُ أَسْنَانٍ مُسْتَفْتِيًا}, qu'est-ce qui permet de décrire {ar|طَبِيبُ} par un état ?"
+      },
+      "choices": [
+        { "fr": "Il est annexé à {ar|أَسْنَانٍ}" },
+        { "fr": "Il porte l'article {ar|الْ}" },
+        { "fr": "Il est précédé d'une négation" }
+      ],
+      "answer": 0,
+      "explain": "{ar|طَبِيبُ} est précisé par l'annexion {ar|أَسْنَانٍ} : c'est la deuxième justification. Il n'a pas d'article et la phrase n'a pas de négation."
+    },
+    {
+      "id": "medine-t4.l14.grammar-5#5",
+      "type": "sort",
+      "categories": [ { "fr": "un adjectif" }, { "fr": "une annexion" } ],
+      "cards": [
+        { "ar": "طَالِبٌ مُوَاظِبٌ", "category": 0 },
+        { "ar": "رَجُلٌ كَرِيمٌ", "category": 0 },
+        { "ar": "طَالِبٌ جَمِيلٌ", "category": 0 },
+        { "ar": "طَبِيبُ أَسْنَانٍ", "category": 1 },
+        { "ar": "كِتَابُ طَالِبٍ", "category": 1 },
+        { "ar": "بَيْتُ مُدِيرٍ", "category": 1 }
+      ],
+      "instruction": "Précisé par un adjectif ou par une annexion ?",
+      "explain": "{ar|مُوَاظِبٌ}, {ar|كَرِيمٌ}, {ar|جَمِيلٌ} sont des adjectifs : ils suivent le nom et prennent son cas. {ar|أَسْنَانٍ}, {ar|طَالِبٍ}, {ar|مُدِيرٍ} sont les seconds termes d'annexions : ils sont au génitif."
+    },
+    {
+      "id": "medine-t4.l14.grammar-5#6",
+      "type": "fill_gap",
+      "sentence": "جَاءَ طَالِبٌ جَمِيلٌ {0}.",
+      "fr": "Un bel étudiant est venu en se dépêchant.",
+      "gaps": [ { "answers": ["مُسْرِعًا"] } ],
+      "options": ["مُسْرِعًا", "مُسْرِعٌ", "الْمُسْرِعُ"],
+      "instruction": "Complète avec l'état.",
+      "explain": "Le nom {ar|طَالِبٌ} est précisé par l'adjectif {ar|جَمِيلٌ} ; l'état qui le décrit est à l'accusatif : {ar|مُسْرِعًا}."
+    },
+    {
+      "id": "medine-t4.l14.grammar-5#7",
+      "type": "order",
+      "fr": "Un étudiant assidu est venu me voir pour demander la permission de sortir.",
+      "answers": [["جَاءَنِي", "طَالِبٌ", "مُوَاظِبٌ", "مُسْتَأْذِنًا", "فِي", "الْخُرُوجِ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le nom indéfini, l'adjectif qui le précise, l'état, puis {ar|فِي الْخُرُوجِ}."
+    },
+    {
+      "id": "medine-t4.l14.grammar-5#8",
+      "type": "true_false",
+      "statement": {
+        "fr": "Dans {ar|جَاءَنِي طَالِبٌ مُوَاظِبٌ مُسْتَأْذِنًا}, l'état {ar|مُسْتَأْذِنًا} décrit l'adjectif {ar|مُوَاظِبٌ}."
+      },
+      "answer": false,
+      "explain": "Faux : l'état décrit le nom {ar|طَالِبٌ}, pas son adjectif. C'est l'étudiant qui demande la permission."
+    },
+    {
+      "id": "medine-t4.l14.grammar-5#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Un dentiste est venu me voir pour demander un avis juridique.",
+      "answers": ["جَاءَنِي طَبِيبُ أَسْنَانٍ مُسْتَفْتِيًا."],
+      "explain": "{ar|طَبِيبُ أَسْنَانٍ} (annexion) + l'état {ar|مُسْتَفْتِيًا}, qui garde le {ar|ي} à l'accusatif."
+    }
+  ]
+}

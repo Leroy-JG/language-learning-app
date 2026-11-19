@@ -1,0 +1,99 @@
+{
+  "id": "medine-t4.l14.practice-7",
+  "type": "grammar",
+  "title": "Exercice 6 : la phrase d'état et son lien (1 à 3)",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l14.practice-7#1",
+      "type": "tip",
+      "title": "Exercice 6 du livre : relever la phrase d'état et le lien",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre demande, pour chaque phrase : « relève la phrase d'état et cite le lien » (le professeur dit : {ar|عَيِّنِ الْجُمْلَةَ الْحَالِيَّةَ فِيمَا يَأْتِي، وَاذْكُرِ الرَّابِطَ فِي كُلِّ وَاحِدَةٍ مِنْهَا}). Voici les trois premières phrases."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le verset (Coran 4:43) : {ar|لَا تَقْرَبُوا الصَّلَاةَ وَأَنْتُمْ سُكَارَى} : « Ne vous approchez pas de la prière alors que vous êtes ivres. » {ar|سُكَارَى} est le pluriel de {ar|سَكْرَانُ} (« ivre »)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l14.practice-7#2",
+      "type": "spot",
+      "instruction": "Touche la phrase d'état.",
+      "instructionAr": "عَيِّنِ الْجُمْلَةَ الْحَالِيَّةَ.",
+      "words": ["حَجَجْتُ", "وَأَنَا", "صَغِيرٌ."],
+      "answers": [1, 2],
+      "fr": "J'ai fait le pèlerinage alors que j'étais petit.",
+      "explain": "La phrase d'état est {ar|وَأَنَا صَغِيرٌ}."
+    },
+    {
+      "id": "medine-t4.l14.practice-7#3",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|حَجَجْتُ وَأَنَا صَغِيرٌ}, quel est le lien ?" },
+      "choices": [ { "fr": "Le {ar|وَ} et le pronom {ar|أَنَا}" }, { "fr": "Le {ar|وَ} seul" }, { "fr": "Le pronom seul" } ],
+      "answer": 0,
+      "explain": "La phrase d'état commence par {ar|وَ} et contient {ar|أَنَا}, qui reprend celui qui a fait le pèlerinage."
+    },
+    {
+      "id": "medine-t4.l14.practice-7#4",
+      "type": "spot",
+      "instruction": "Touche la phrase d'état.",
+      "instructionAr": "عَيِّنِ الْجُمْلَةَ الْحَالِيَّةَ.",
+      "words": ["لَا", "تَقْرَبُوا", "الصَّلَاةَ", "وَأَنْتُمْ", "سُكَارَى"],
+      "answers": [3, 4],
+      "fr": "Ne vous approchez pas de la prière alors que vous êtes ivres.",
+      "explain": "La phrase d'état est {ar|وَأَنْتُمْ سُكَارَى} : le lien est le {ar|وَ} et le pronom {ar|أَنْتُمْ}, qui reprend le {ar|◌ُوا} de {ar|تَقْرَبُوا}."
+    },
+    {
+      "id": "medine-t4.l14.practice-7#5",
+      "type": "fill_gap",
+      "sentence": "لَا تَقْرَبُوا الصَّلَاةَ {0} سُكَارَى.",
+      "fr": "Ne vous approchez pas de la prière alors que vous êtes ivres.",
+      "gaps": [ { "answers": ["وَأَنْتُمْ"] } ],
+      "options": ["وَأَنْتُمْ", "وَأَنْتَ", "وَأَنَا"],
+      "explain": "On parle à plusieurs personnes ({ar|تَقْرَبُوا}) : le pronom qui les reprend est {ar|أَنْتُمْ}."
+    },
+    {
+      "id": "medine-t4.l14.practice-7#6",
+      "type": "spot",
+      "instruction": "Touche la phrase d'état.",
+      "instructionAr": "عَيِّنِ الْجُمْلَةَ الْحَالِيَّةَ.",
+      "words": ["خَرَجْنَا", "نَتَنَزَّهُ."],
+      "answers": [1],
+      "fr": "Nous sommes sortis nous promener.",
+      "explain": "La phrase d'état est {ar|نَتَنَزَّهُ} : un verbe au présent."
+    },
+    {
+      "id": "medine-t4.l14.practice-7#7",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|خَرَجْنَا نَتَنَزَّهُ}, quel est le lien ?" },
+      "choices": [
+        { "fr": "Le pronom seul : le {ar|نَحْنُ} caché dans {ar|نَتَنَزَّهُ}" },
+        { "fr": "Le {ar|وَ} seul" },
+        { "fr": "Le {ar|وَ} et le pronom" }
+      ],
+      "answer": 0,
+      "explain": "Il n'y a pas de {ar|وَ} : le verbe {ar|نَتَنَزَّهُ} contient le pronom caché {ar|نَحْنُ} (« nous »), qui reprend le {ar|نَا} de {ar|خَرَجْنَا}."
+    },
+    {
+      "id": "medine-t4.l14.practice-7#8",
+      "type": "order",
+      "fr": "Nous sommes sortis de la maison en nous promenant.",
+      "answers": [["خَرَجْنَا", "مِنَ", "الْبَيْتِ", "نَتَنَزَّهُ"]],
+      "punctuation": ".",
+      "explain": "La phrase principale, puis l'état-phrase {ar|نَتَنَزَّهُ}, sans {ar|وَ}."
+    },
+    {
+      "id": "medine-t4.l14.practice-7#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai fait le pèlerinage alors que j'étais petit.",
+      "answers": ["حَجَجْتُ وَأَنَا صَغِيرٌ."],
+      "explain": "{ar|حَجَجْتُ} + la phrase d'état {ar|وَأَنَا صَغِيرٌ}."
+    }
+  ]
+}

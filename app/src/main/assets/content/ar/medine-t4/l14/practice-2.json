@@ -1,0 +1,99 @@
+{
+  "id": "medine-t4.l14.practice-2",
+  "type": "grammar",
+  "title": "Exercices 2 et 3 : l'état dans la leçon",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l14.practice-2#1",
+      "type": "tip",
+      "title": "Exercice 2 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne un exemple : {ar|جِئْتُ مُسْرِعًا}, et dit : « ici {ar|مُسْرِعًا} est un état ». Puis il rappelle la définition de l'état, les cinq sortes de propriétaires et les justifications que tu as étudiées. Pour l'exercice 3, il demande de relever les exemples d'états du texte."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْحَالُ وَصْفٌ فَضْلَةٌ يُذْكَرُ لِبَيَانِ هَيْئَةِ صَاحِبِهِ.",
+          "fr": "L'état est un mot descriptif facultatif, que l'on cite pour montrer l'état de son propriétaire."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l14.practice-2#2",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|جِئْتُ مُسْرِعًا}, quel est le propriétaire de l'état ?" },
+      "choices": [
+        { "fr": "Le {ar|تُ} de {ar|جِئْتُ} (celui qui parle)" },
+        { "fr": "Le verbe {ar|جِئْتُ}" },
+        { "fr": "L'état lui-même" }
+      ],
+      "answer": 0,
+      "explain": "Celui qui se dépêche, c'est celui qui parle : le {ar|تُ} de {ar|جِئْتُ} est le propriétaire de l'état {ar|مُسْرِعًا}."
+    },
+    {
+      "id": "medine-t4.l14.practice-2#3",
+      "type": "sort",
+      "categories": [ { "fr": "un mot" }, { "fr": "une phrase" } ],
+      "cards": [
+        { "ar": "مُتْعَبًا", "category": 0 },
+        { "ar": "مُسْرِعًا", "category": 0 },
+        { "ar": "خَارِجِينَ", "category": 0 },
+        { "ar": "جَالِسًا", "category": 0 },
+        { "ar": "يَبْحَثُ عَنْهَا", "category": 1 },
+        { "ar": "يَبْكُونَ", "category": 1 },
+        { "ar": "وَهُمْ أُلُوفٌ", "category": 1 },
+        { "ar": "وَأَنَا فِي غُرْفَتِي", "category": 1 }
+      ],
+      "instruction": "Exercice 3 : l'état est-il un mot ou une phrase ?",
+      "explain": "{ar|مُتْعَبًا}, {ar|مُسْرِعًا}, {ar|خَارِجِينَ}, {ar|جَالِسًا} sont des mots (des participes à l'accusatif). Les quatre autres sont des phrases : un verbe, ou un pronom avec un prédicat."
+    },
+    {
+      "id": "medine-t4.l14.practice-2#4",
+      "type": "spot",
+      "instruction": "Touche la phrase d'état.",
+      "instructionAr": "عَيِّنِ الْجُمْلَةَ الْحَالِيَّةَ.",
+      "words": ["فَخَرَجَ", "يَبْحَثُ", "عَنْهَا."],
+      "answers": [1, 2],
+      "fr": "Il est donc sorti la chercher.",
+      "context": { "dialogue": "medine-t4.l14.dialogue-1#1" },
+      "explain": "{ar|يَبْحَثُ عَنْهَا} est la phrase d'état : un verbe au présent avec son complément."
+    },
+    {
+      "id": "medine-t4.l14.practice-2#5",
+      "type": "question",
+      "prompt": { "fr": "Quel est le propriétaire de l'état {ar|يَبْحَثُ عَنْهَا} dans {ar|فَخَرَجَ يَبْحَثُ عَنْهَا} ?" },
+      "choices": [ { "ar": "سَمِيرٌ" }, { "ar": "سَاعَتُهُ" }, { "ar": "عَلِيٌّ" } ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t4.l14.dialogue-1#1" },
+      "explain": "C'est Samīr qui est sorti en cherchant : le sujet caché de {ar|خَرَجَ}. La montre est ce qu'on cherche, et ʿAlī raconte."
+    },
+    {
+      "id": "medine-t4.l14.practice-2#6",
+      "type": "fill_gap",
+      "sentence": "فَجِئْتُ {0}.",
+      "fr": "Je suis donc venu en me dépêchant (Aḥmad parle).",
+      "gaps": [ { "answers": ["مُسْرِعًا"] } ],
+      "options": ["مُسْرِعًا", "مُسْرِعِينَ", "مُسْرِعَانِ"],
+      "instruction": "Complète avec l'état.",
+      "explain": "Aḥmad parle de lui seul : l'état est un masculin singulier à l'accusatif, {ar|مُسْرِعًا}."
+    },
+    {
+      "id": "medine-t4.l14.practice-2#7",
+      "type": "order",
+      "fr": "Aḥmad est venu en se dépêchant.",
+      "answers": [["جَاءَ", "أَحْمَدُ", "مُسْرِعًا"], ["أَحْمَدُ", "جَاءَ", "مُسْرِعًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le sujet, puis l'état."
+    },
+    {
+      "id": "medine-t4.l14.practice-2#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Qu'as-tu, fatigué, Aḥmad ?",
+      "answers": ["مَا لَكَ مُتْعَبًا يَا أَحْمَدُ؟"],
+      "explain": "{ar|مَا لَكَ} (« qu'as-tu ») + l'état {ar|مُتْعَبًا} + {ar|يَا أَحْمَدُ}."
+    }
+  ]
+}

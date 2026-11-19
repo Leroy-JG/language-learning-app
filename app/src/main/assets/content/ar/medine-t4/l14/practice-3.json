@@ -1,0 +1,111 @@
+{
+  "id": "medine-t4.l14.practice-3",
+  "type": "grammar",
+  "title": "Exercice 4 : relever l'état (1 à 4)",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l14.practice-3#1",
+      "type": "tip",
+      "title": "Exercice 4 du livre : l'état et son propriétaire",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre demande, pour chaque phrase : « relève l'état et son propriétaire ». Voici les quatre premières. Quelques mots :"
+        },
+        {
+          "type": "table",
+          "header": ["Mot", "Sens"],
+          "rows": [
+            ["{ar|مُعَافًى}", "guéri, en bonne santé (le participe passif de {ar|عَافَى}, que tu connais)"],
+            [
+              "{ar|مَشْوِيٌّ}, {ar|مَقْلِيٌّ}, {ar|مَسْلُوقٌ}",
+              "grillé, frit, bouilli (des participes passifs de {ar|شَوَى}, {ar|قَلَى}, {ar|سَلَقَ})"
+            ],
+            [
+              "{ar|السَّمَكُ}, {ar|الْبَيْضُ}",
+              "le poisson, les œufs (des noms collectifs ; {ar|سَمَكَةٌ} est un poisson, {ar|بَيْضَةٌ} un œuf)"
+            ],
+            ["{ar|مُشِيرٌ}", "qui indique, qui fait signe (le participe de {ar|أَشَارَ})"],
+            ["{ar|اللَّوْحَةُ}", "ici, le tableau"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l14.practice-3#2",
+      "type": "spot",
+      "instruction": "Touche les deux états.",
+      "instructionAr": "عَيِّنِ الْحَالَيْنِ.",
+      "words": ["دَخَلْتُ", "الْمُسْتَشْفَى", "مَرِيضًا", "وَخَرَجْتُ", "مِنْهُ", "مُعَافًى", "وَالْحَمْدُ", "لِلَّهِ."],
+      "answers": [2, 5],
+      "fr": "Je suis entré à l'hôpital malade, et j'en suis sorti guéri, louange à Allah.",
+      "explain": "{ar|مَرِيضًا} et {ar|مُعَافًى} sont les deux états : ils décrivent celui qui parle, d'abord à l'entrée, puis à la sortie."
+    },
+    {
+      "id": "medine-t4.l14.practice-3#3",
+      "type": "question",
+      "prompt": { "fr": "Quel est le propriétaire de l'état {ar|مَرِيضًا} dans la phrase 1 ?" },
+      "choices": [
+        { "fr": "Le {ar|تُ} de {ar|دَخَلْتُ} (« moi »)" },
+        { "fr": "{ar|الْمُسْتَشْفَى}" },
+        { "fr": "Le {ar|هُ} de {ar|مِنْهُ}" }
+      ],
+      "answer": 0,
+      "explain": "C'est celui qui parle qui était malade : le {ar|تُ} de {ar|دَخَلْتُ}. L'hôpital n'est pas malade, et {ar|مِنْهُ} désigne l'hôpital."
+    },
+    {
+      "id": "medine-t4.l14.practice-3#4",
+      "type": "spot",
+      "instruction": "Touche les trois états.",
+      "words": ["أُحِبُّ", "اللَّحْمَ", "مَشْوِيًّا", "وَالسَّمَكَ", "مَقْلِيًّا", "وَالْبَيْضَ", "مَسْلُوقًا."],
+      "answers": [2, 4, 6],
+      "fr": "J'aime la viande grillée, le poisson frit et les œufs durs.",
+      "explain": "{ar|مَشْوِيًّا}, {ar|مَقْلِيًّا} et {ar|مَسْلُوقًا} sont trois états : chacun décrit un complément d'objet."
+    },
+    {
+      "id": "medine-t4.l14.practice-3#5",
+      "type": "question",
+      "prompt": { "fr": "Quel est le propriétaire de l'état {ar|مَقْلِيًّا} ?" },
+      "choices": [ { "ar": "السَّمَكَ" }, { "ar": "اللَّحْمَ" }, { "ar": "الْبَيْضَ" } ],
+      "answer": 0,
+      "explain": "Ce qui est frit, c'est le poisson : {ar|السَّمَكَ} (complément d'objet de {ar|أُحِبُّ}). La viande est grillée et les œufs sont bouillis."
+    },
+    {
+      "id": "medine-t4.l14.practice-3#6",
+      "type": "spot",
+      "instruction": "Touche l'état.",
+      "instructionAr": "عَيِّنِ الْحَالَ.",
+      "words": ["مَاذَا", "قَالَ", "لَكَ", "الْمُدَرِّسُ", "مُشِيرًا", "بِيَدِهِ", "إِلَى", "اللَّوْحَةِ؟"],
+      "answers": [4],
+      "fr": "Que t'a dit le professeur en montrant le tableau de la main ?",
+      "explain": "{ar|مُشِيرًا} est l'état : il décrit {ar|الْمُدَرِّسُ}, le sujet de {ar|قَالَ}."
+    },
+    {
+      "id": "medine-t4.l14.practice-3#7",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|مَا لَكَ حَزِينًا؟}, à qui se rapporte l'état {ar|حَزِينًا} ?" },
+      "choices": [ { "fr": "Au {ar|كَ} (« toi »)" }, { "fr": "À {ar|مَا}" }, { "fr": "Au verbe" } ],
+      "answer": 0,
+      "explain": "L'état décrit celui à qui on parle, le {ar|كَ} : « qu'as-tu, (toi) triste ? ». C'est un pronom au génitif après {ar|لَ}."
+    },
+    {
+      "id": "medine-t4.l14.practice-3#8",
+      "type": "fill_gap",
+      "sentence": "مَا لَكَ {0}؟",
+      "fr": "Pourquoi es-tu triste ? (à un homme)",
+      "gaps": [ { "answers": ["حَزِينًا"] } ],
+      "options": ["حَزِينًا", "حَزِينٌ", "حَزِينَةً"],
+      "instruction": "Complète avec l'état.",
+      "explain": "On parle à un homme ({ar|لَكَ}) : l'état est un masculin singulier à l'accusatif, {ar|حَزِينًا}."
+    },
+    {
+      "id": "medine-t4.l14.practice-3#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je suis entré à l'hôpital malade.",
+      "answers": ["دَخَلْتُ الْمُسْتَشْفَى مَرِيضًا.", "دَخَلْتُ مَرِيضًا الْمُسْتَشْفَى."],
+      "explain": "{ar|دَخَلْتُ الْمُسْتَشْفَى} + l'état {ar|مَرِيضًا}."
+    }
+  ]
+}

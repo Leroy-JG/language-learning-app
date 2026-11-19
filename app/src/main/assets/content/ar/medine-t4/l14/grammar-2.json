@@ -1,0 +1,119 @@
+{
+  "id": "medine-t4.l14.grammar-2",
+  "type": "grammar",
+  "title": "À qui se rapporte l'état ? (1)",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l14.grammar-2#1",
+      "type": "tip",
+      "title": "Cinq sortes de propriétaires",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "L'état se rapporte à un nom : son propriétaire. Le professeur en donne **cinq sortes**. Voici les trois premières, celles d'une phrase verbale :"
+        },
+        {
+          "type": "table",
+          "header": ["Le propriétaire est…", "Exemple", "L'état décrit…"],
+          "rows": [
+            [
+              "le sujet (le {ar|فَاعِلٌ})",
+              "{ar|خَرَجَ الطُّلَّابُ مِنْ قَاعَةِ الِامْتِحَانِ مَسْرُورِينَ.}",
+              "{ar|مَسْرُورِينَ} : les étudiants (« Les étudiants sont sortis de la salle d'examen contents. »)"
+            ],
+            [
+              "le sujet d'un verbe au passif (le {ar|نَائِبُ فَاعِلٍ})",
+              "{ar|يُؤْكَلُ اللَّحْمُ مَطْبُوخًا.}",
+              "{ar|مَطْبُوخًا} : la viande (« On mange la viande cuite. »)"
+            ],
+            [
+              "le complément d'objet (le {ar|مَفْعُولٌ بِهِ})",
+              "{ar|اِشْتَرَيْتُ الْكِتَابَ مُجَلَّدًا.}",
+              "{ar|مُجَلَّدًا} : le livre (« J'ai acheté le livre relié. »)"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|مُجَلَّدًا} veut dire « relié » (c'est le participe passif de {ar|جَلَّدَ}, « il a relié »). {ar|مَطْبُوخًا} : « cuit » (de {ar|طَبَخَ}, que tu connais)."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Pour trouver le propriétaire, pose la question : « qui ou quoi est ainsi ? ». Qui est content ? Les étudiants."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l14.grammar-2#2",
+      "type": "spot",
+      "instruction": "Touche l'état.",
+      "instructionAr": "عَيِّنِ الْحَالَ.",
+      "words": ["خَرَجَ", "الطُّلَّابُ", "مِنْ", "قَاعَةِ", "الِامْتِحَانِ", "مَسْرُورِينَ."],
+      "answers": [5],
+      "fr": "Les étudiants sont sortis de la salle d'examen contents.",
+      "explain": "{ar|مَسْرُورِينَ} est l'état : un pluriel masculin à l'accusatif, qui s'accorde avec {ar|الطُّلَّابُ}."
+    },
+    {
+      "id": "medine-t4.l14.grammar-2#3",
+      "type": "spot",
+      "instruction": "Touche le propriétaire de l'état.",
+      "instructionAr": "عَيِّنْ صَاحِبَ الْحَالِ.",
+      "words": ["يُؤْكَلُ", "اللَّحْمُ", "مَطْبُوخًا."],
+      "answers": [1],
+      "fr": "On mange la viande cuite.",
+      "explain": "{ar|مَطْبُوخًا} (« cuit ») décrit {ar|اللَّحْمُ}, le sujet du verbe au passif. C'est lui qui est cuit."
+    },
+    {
+      "id": "medine-t4.l14.grammar-2#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|اِشْتَرَيْتُ الْكِتَابَ مُجَلَّدًا}, quel est le propriétaire de l'état {ar|مُجَلَّدًا} ?" },
+      "choices": [ { "ar": "الْكِتَابَ" }, { "ar": "اِشْتَرَيْتُ" }, { "ar": "مُجَلَّدًا" } ],
+      "answer": 0,
+      "explain": "Ce qui est « relié », c'est le livre : le propriétaire de l'état est {ar|الْكِتَابَ}, le complément d'objet."
+    },
+    {
+      "id": "medine-t4.l14.grammar-2#5",
+      "type": "sort",
+      "categories": [ { "fr": "le sujet" }, { "fr": "le complément d'objet" } ],
+      "cards": [
+        { "ar": "جَاءَ الطُّلَّابُ مَسْرُورِينَ.", "category": 0 },
+        { "ar": "خَرَجَ الْمُدَرِّسُ حَزِينًا.", "category": 0 },
+        { "ar": "رَجَعَ زَيْدٌ مُتْعَبًا.", "category": 0 },
+        { "ar": "اِشْتَرَيْتُ الْكِتَابَ مُجَلَّدًا.", "category": 1 },
+        { "ar": "أَكَلْتُ السَّمَكَ مَقْلِيًّا.", "category": 1 },
+        { "ar": "رَأَيْتُ الطُّلَّابَ مَسْرُورِينَ.", "category": 1 }
+      ],
+      "instruction": "Le nom décrit est-il le sujet ou le complément d'objet ?",
+      "explain": "Dans les trois premières phrases, l'état décrit celui qui fait l'action. Dans les trois autres, il décrit ce qui est acheté, mangé ou vu : le complément d'objet."
+    },
+    {
+      "id": "medine-t4.l14.grammar-2#6",
+      "type": "fill_gap",
+      "sentence": "يُؤْكَلُ اللَّحْمُ {0}.",
+      "fr": "On mange la viande cuite.",
+      "gaps": [ { "answers": ["مَطْبُوخًا"] } ],
+      "options": ["مَطْبُوخًا", "مَطْبُوخٌ", "مَطْبُوخَةً"],
+      "instruction": "Complète avec l'état.",
+      "explain": "{ar|اللَّحْمُ} est masculin singulier : l'état est {ar|مَطْبُوخًا} (accusatif, masculin singulier)."
+    },
+    {
+      "id": "medine-t4.l14.grammar-2#7",
+      "type": "order",
+      "fr": "Les étudiants sont sortis de la salle d'examen contents.",
+      "answers": [["خَرَجَ", "الطُّلَّابُ", "مِنْ", "قَاعَةِ", "الِامْتِحَانِ", "مَسْرُورِينَ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le sujet, le complément de lieu, puis l'état."
+    },
+    {
+      "id": "medine-t4.l14.grammar-2#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai acheté le livre relié.",
+      "answers": ["اِشْتَرَيْتُ الْكِتَابَ مُجَلَّدًا."],
+      "explain": "{ar|اِشْتَرَيْتُ الْكِتَابَ} + l'état {ar|مُجَلَّدًا} : le livre est relié."
+    }
+  ]
+}
