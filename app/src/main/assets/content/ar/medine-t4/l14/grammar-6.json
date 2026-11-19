@@ -42,7 +42,7 @@
         {
           "type": "note",
           "tone": "info",
-          "text": "{ar|لَا يَدْخُلْ} : le {ar|لَا} de l'interdiction et le verbe au jussif (fin en sukun). Après une négation, une interdiction ou une question, le nom indéfini a un sens général (« personne », « n'importe qui ») : il est moins vague, et on peut le décrire."
+          "text": "{ar|لَا يَدْخُلْ} : le {ar|لَا} de l'interdiction et le verbe au jussif (fin en sukun). Après une négation, une interdiction ou une question, le nom indéfini a un sens général (« personne », « n'importe qui ») : il se rapproche d'un nom défini, et on peut le décrire."
         }
       ]
     },
@@ -88,7 +88,8 @@
       "fr": "Que personne n'entre dans la salle d'examen en portant son sac.",
       "gaps": [ { "answers": ["لَا"] } ],
       "options": ["لَا", "مَا", "هَلْ"],
-      "explain": "Le verbe est au jussif ({ar|يَدْخُلْ}) : c'est le {ar|لَا} de l'interdiction. {ar|مَا} et {ar|هَلْ} ne se mettent pas devant un jussif."
+      "instruction": "Complète pour exprimer une interdiction.",
+      "explain": "Le français dit « que personne n'entre » : c'est une interdiction, donc le {ar|لَا} de l'interdiction avec un verbe au jussif ({ar|يَدْخُلْ}). {ar|هَلْ} (la question) ne se met pas devant un jussif, et le {ar|مَا} de négation met le verbe à l'indicatif ({ar|مَا يَدْخُلُ}) : seul {ar|لَا} exprime l'interdiction avec un jussif."
     },
     {
       "id": "medine-t4.l14.grammar-6#6",
@@ -108,7 +109,11 @@
       "id": "medine-t4.l14.grammar-6#7",
       "type": "order",
       "fr": "Quelqu'un est-il venu en retard aujourd'hui ?",
-      "answers": [["أَجَاءَ", "الْيَوْمَ", "أَحَدٌ", "مُتَأَخِّرًا"], ["أَجَاءَ", "أَحَدٌ", "الْيَوْمَ", "مُتَأَخِّرًا"]],
+      "answers": [
+        ["أَجَاءَ", "الْيَوْمَ", "أَحَدٌ", "مُتَأَخِّرًا"],
+        ["أَجَاءَ", "أَحَدٌ", "الْيَوْمَ", "مُتَأَخِّرًا"],
+        ["أَجَاءَ", "أَحَدٌ", "مُتَأَخِّرًا", "الْيَوْمَ"]
+      ],
       "punctuation": "؟",
       "explain": "La hamza de question avec le verbe, puis le nom indéfini et l'état à la fin."
     },
