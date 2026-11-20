@@ -1,0 +1,127 @@
+{
+  "id": "medine-t4.l16.revue-2",
+  "type": "review",
+  "title": "Où met-on le nūn ? En revue",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.l16.revue-2#1",
+      "type": "tip",
+      "title": "Les règles du professeur",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "فِعْلُ الْأَمْرِ يَجُوزُ تَوْكِيدُهُ مُطْلَقًا.",
+          "fr": "L'impératif : on peut toujours l'appuyer."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْفِعْلُ الْمُضَارِعُ يَجُوزُ تَوْكِيدُهُ إِذَا كَانَ طَلَبِيًّا.",
+          "fr": "Le présent : on peut l'appuyer s'il exprime une demande."
+        },
+        {
+          "type": "rappel",
+          "ar": "تَوْكِيدُهُ قَرِيبٌ مِنَ الْوَاجِبِ إِذَا وَقَعَ بَعْدَ إِمَّا الشَّرْطِيَّةِ.",
+          "fr": "Son nūn est presque obligatoire après le {ar|إِمَّا} de condition."
+        },
+        {
+          "type": "rappel",
+          "ar": "يَجِبُ تَوْكِيدُهُ إِذَا وَقَعَ جَوَابًا لِلْقَسَمِ.",
+          "fr": "Son nūn est obligatoire quand il est la réponse d'un serment."
+        },
+        {
+          "type": "rappel",
+          "ar": "لَا يَجُوزُ تَوْكِيدُهُ إِذَا فُقِدَ أَحَدُ هَذِهِ الشُّرُوطِ.",
+          "fr": "Il n'est pas permis si l'une de ces conditions manque."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l16.revue-2#2",
+      "type": "sort",
+      "categories": [ { "fr": "permis" }, { "fr": "obligatoire ou presque" }, { "fr": "interdit" } ],
+      "cards": [
+        { "ar": "اُخْرُجَنَّ.", "category": 0 },
+        { "ar": "لِيَجْلِسَنَّ كُلُّ وَاحِدٍ فِي مَكَانِهِ.", "category": 0 },
+        { "ar": "هَلَّا تَجْتَهِدَنَّ.", "category": 0 },
+        { "ar": "وَاللَّهِ لَنَذْهَبَنَّ.", "category": 1 },
+        { "ar": "إِمَّا يَبْلُغَنَّ عِنْدَكَ الْكِبَرَ أَحَدُهُمَا.", "category": 1 },
+        { "ar": "وَاللَّهِ لَا أَخْرُجُ.", "category": 2 },
+        { "ar": "وَاللَّهِ لَأُحِبُّكَ.", "category": 2 },
+        { "ar": "وَاللَّهِ لَإِلَى الْمُدِيرِ أَشْكُوكَ.", "category": 2 }
+      ],
+      "instruction": "Le nūn est-il permis, obligatoire ou interdit dans cette phrase ?",
+      "explain": "Impératif, demande : permis. Serment, ou {ar|إِمَّا} de condition : obligatoire ou presque. Négation, présent, séparateur : interdit."
+    },
+    {
+      "id": "medine-t4.l16.revue-2#3",
+      "type": "question",
+      "prompt": { "ar": "مَتَى يَجِبُ تَوْكِيدُ الْمُضَارِعِ؟" },
+      "choices": [
+        { "ar": "إِذَا وَقَعَ جَوَابًا لِلْقَسَمِ" },
+        { "ar": "إِذَا كَانَ طَلَبِيًّا" },
+        { "ar": "إِذَا وَقَعَ بَعْدَ لَمْ" }
+      ],
+      "answer": 0,
+      "hint": "Quand faut-il appuyer le présent ?",
+      "explain": "Le nūn est obligatoire dans la réponse d'un serment. Pour la demande, il est seulement permis."
+    },
+    {
+      "id": "medine-t4.l16.revue-2#4",
+      "type": "fill_gap",
+      "sentence": "وَاللَّهِ {0} الْوَاجِبَ غَدًا.",
+      "fr": "Par Allah, j'écrirai le devoir demain.",
+      "gaps": [ { "answers": ["لَأَكْتُبَنَّ"] } ],
+      "options": ["لَأَكْتُبَنَّ", "لَا أَكْتُبُ", "أَكْتُبُ"],
+      "instruction": "Complète avec la réponse du serment.",
+      "instructionAr": "أَكْمِلْ بِجَوَابِ الْقَسَمِ.",
+      "explain": "Affirmatif et futur : {ar|لَأَكْتُبَنَّ}."
+    },
+    {
+      "id": "medine-t4.l16.revue-2#5",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi le professeur n'admet-il pas {ar|وَاللَّهِ لَا أَدْرُسَنَّ} ?" },
+      "choices": [
+        { "fr": "La réponse du serment est niée : le nūn n'est pas permis" },
+        { "fr": "Le verbe est au passé" },
+        { "fr": "Le nūn est léger" }
+      ],
+      "answer": 0,
+      "explain": "Après une négation, le nūn n'est pas permis : on dit {ar|وَاللَّهِ لَا أَدْرُسُ}."
+    },
+    {
+      "id": "medine-t4.l16.revue-2#6",
+      "type": "true_false",
+      "statement": { "ar": "يَجُوزُ تَوْكِيدُ الْأَمْرِ مُطْلَقًا.", "fr": "On peut toujours appuyer l'impératif." },
+      "answer": true,
+      "explain": "Le professeur ne met aucune condition pour l'impératif."
+    },
+    {
+      "id": "medine-t4.l16.revue-2#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "لَا تَكْذِبْ",
+      "answers": ["لَا تَكْذِبَنَّ"],
+      "fr": "ne mens pas",
+      "instruction": "Écris ce verbe avec le nūn d'insistance lourd.",
+      "instructionAr": "أَكِّدْ هٰذَا الْفِعْلَ بِنُونِ التَّوْكِيدِ الثَّقِيلَةِ.",
+      "explain": "L'interdiction appuyée : {ar|لَا تَكْذِبَنَّ}."
+    },
+    {
+      "id": "medine-t4.l16.revue-2#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Par Allah, je jouerai demain.",
+      "answers": ["وَاللَّهِ لَأَلْعَبَنَّ غَدًا."],
+      "explain": "Affirmatif et futur : le nūn est obligatoire."
+    },
+    {
+      "id": "medine-t4.l16.revue-2#9",
+      "type": "order",
+      "fr": "Viens donc avec nous !",
+      "answers": [["هَلَّا", "تَذْهَبَنَّ", "مَعَنَا"]],
+      "punctuation": "!",
+      "explain": "{ar|هَلَّا} devant le présent encourage, et le nūn est permis."
+    }
+  ]
+}

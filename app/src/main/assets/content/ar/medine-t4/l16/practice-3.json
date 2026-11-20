@@ -1,0 +1,109 @@
+{
+  "id": "medine-t4.l16.practice-3",
+  "type": "grammar",
+  "title": "Exercice 1 : relever les exemples du cours",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l16.practice-3#1",
+      "type": "tip",
+      "title": "Exercice 1 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre demande : {ar|اِسْتَخْرِجْ مِنَ الدَّرْسِ مَا وَرَدَ فِيهِ مِنْ أَمْثِلَةِ تَوْكِيدِ الْفِعْلِ بِالنُّونِ، وَاذْكُرْ مَا وَجَبَ فِيهِ التَّوْكِيدُ وَمَا جَازَ} : « relève dans le cours les exemples de verbes appuyés par le nūn, et dis où l'insistance est obligatoire et où elle est permise »."
+        },
+        {
+          "type": "paragraph",
+          "text": "Tu as ces exemples dans le texte (la prédication, les versets, le hadith, le vers) et dans les explications. Classe-les."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l16.practice-3#2",
+      "type": "sort",
+      "categories": [ { "fr": "permis" }, { "fr": "presque obligatoire" }, { "fr": "obligatoire" } ],
+      "cards": [
+        { "ar": "هَلْ تَفْتَحَنَّ النَّوَافِذَ؟", "category": 0 },
+        { "ar": "فَاسْتَمِعُنَّ إِلَيَّ.", "category": 0 },
+        { "ar": "وَلَا تَحْسَبَنَّ الَّذِينَ قُتِلُوا.", "category": 0 },
+        { "ar": "فَلَا تَظُنَّنَّ.", "category": 0 },
+        { "ar": "إِمَّا يَبْلُغَنَّ عِنْدَكَ الْكِبَرَ أَحَدُهُمَا.", "category": 1 },
+        { "ar": "وَاللَّهِ لَأَدْعُوَنَّ النَّاسَ.", "category": 2 },
+        { "ar": "وَاللَّهِ لَنُحَارِبَنَّ الشِّرْكَ.", "category": 2 },
+        { "ar": "وَتَاللَّهِ لَأَكِيدَنَّ أَصْنَامَكُمْ.", "category": 2 }
+      ],
+      "instruction": "Le nūn est-il permis, presque obligatoire ou obligatoire ?",
+      "explain": "Question, impératif, interdiction : demandes, le nūn est permis. Après {ar|إِمَّا} : presque obligatoire. Réponse d'un serment : obligatoire."
+    },
+    {
+      "id": "medine-t4.l16.practice-3#3",
+      "type": "question",
+      "prompt": { "ar": "مَتَى يَجُوزُ تَوْكِيدُ الْمُضَارِعِ؟" },
+      "choices": [ { "ar": "إِذَا كَانَ طَلَبِيًّا" }, { "ar": "إِذَا كَانَ مَنْفِيًّا" }, { "ar": "إِذَا كَانَ لِلْحَالِ" } ],
+      "answer": 0,
+      "hint": "Quand peut-on appuyer le présent ?",
+      "explain": "Le présent qui exprime une demande peut recevoir le nūn. Un présent nié, ou qui dit le moment présent, n'en reçoit pas dans la réponse d'un serment."
+    },
+    {
+      "id": "medine-t4.l16.practice-3#4",
+      "type": "question",
+      "prompt": { "fr": "Dans le texte, quelle phrase a un nūn presque obligatoire ?" },
+      "choices": [
+        { "ar": "إِمَّا يَبْلُغَنَّ عِنْدَكَ الْكِبَرَ أَحَدُهُمَا" },
+        { "ar": "هَلْ تَفْتَحَنَّ النَّوَافِذَ" },
+        { "ar": "فَأَنْزِلَنْ سَكِينَةً عَلَيْنَا" }
+      ],
+      "answer": 0,
+      "explain": "C'est celle qui suit le {ar|إِمَّا} de condition."
+    },
+    {
+      "id": "medine-t4.l16.practice-3#5",
+      "type": "true_false",
+      "statement": {
+        "fr": "Dans le texte, {ar|وَاللَّهِ لَا نَتْرُكُ الْكُفَّارَ يَنْشُرُونَ دِينَهُمْ} a un nūn d'insistance."
+      },
+      "answer": false,
+      "context": { "dialogue": "medine-t4.l16.dialogue-1#1" },
+      "explain": "Faux : la réponse du serment est niée ; le verbe {ar|نَتْرُكُ} n'a pas de nūn."
+    },
+    {
+      "id": "medine-t4.l16.practice-3#6",
+      "type": "spot",
+      "instruction": "Touche le verbe dont le nūn est obligatoire.",
+      "words": ["وَاللَّهِ", "لَنُحَارِبَنَّ", "الشِّرْكَ", "وَالْبِدْعَةَ"],
+      "answers": [1],
+      "fr": "Par Allah, nous combattrons sans faute l'association à Allah et l'innovation.",
+      "context": { "dialogue": "medine-t4.l16.dialogue-1#1" },
+      "explain": "C'est la réponse d'un serment : affirmative, tournée vers l'avenir, le lām collé au verbe."
+    },
+    {
+      "id": "medine-t4.l16.practice-3#7",
+      "type": "fill_gap",
+      "sentence": "وَاللَّهِ {0} الشِّرْكَ وَالْبِدْعَةَ فِي بَلَدِنَا.",
+      "fr": "Par Allah, nous combattrons sans faute l'association à Allah et l'innovation dans notre pays.",
+      "gaps": [ { "answers": ["لَنُحَارِبَنَّ"] } ],
+      "options": ["لَنُحَارِبَنَّ", "لَا نُحَارِبُ", "نُحَارِبُ"],
+      "instruction": "Complète avec la réponse du serment.",
+      "instructionAr": "أَكْمِلْ بِجَوَابِ الْقَسَمِ.",
+      "context": { "dialogue": "medine-t4.l16.dialogue-1#1" },
+      "explain": "Affirmatif et futur : le nūn est obligatoire."
+    },
+    {
+      "id": "medine-t4.l16.practice-3#8",
+      "type": "order",
+      "fr": "Ne crois surtout pas que le lion sourit.",
+      "answers": [["فَلَا", "تَظُنَّنَّ", "أَنَّ", "اللَّيْثَ", "يَبْتَسِمُ"]],
+      "punctuation": ".",
+      "explain": "L'interdiction appuyée : un cas où le nūn est permis."
+    },
+    {
+      "id": "medine-t4.l16.practice-3#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ne crois surtout pas que le lion sourit.",
+      "answers": ["فَلَا تَظُنَّنَّ أَنَّ اللَّيْثَ يَبْتَسِمُ.", "لَا تَظُنَّنَّ أَنَّ اللَّيْثَ يَبْتَسِمُ."],
+      "explain": "Le vers du texte."
+    }
+  ]
+}

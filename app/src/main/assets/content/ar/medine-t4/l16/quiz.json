@@ -1,0 +1,169 @@
+{
+  "id": "medine-t4.l16.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "screens": [
+    {
+      "id": "medine-t4.l16.quiz#1",
+      "type": "question",
+      "prompt": { "ar": "مَا نُونُ التَّوْكِيدِ؟" },
+      "choices": [
+        { "ar": "نُونٌ تَلْحَقُ آخِرَ الْفِعْلِ الْمُضَارِعِ وَالْأَمْرِ لِتَوْكِيدِ الْفِعْلِ" },
+        { "ar": "نُونٌ تَلْحَقُ آخِرَ الْفِعْلِ الْمَاضِي" },
+        { "ar": "نُونُ النِّسْوَةِ" }
+      ],
+      "answer": 0,
+      "hint": "Qu'est-ce que le nūn d'insistance ?",
+      "explain": "Le professeur le définit : un nūn qui se joint à la fin du présent et de l'impératif pour appuyer le verbe."
+    },
+    {
+      "id": "medine-t4.l16.quiz#2",
+      "type": "spot",
+      "instruction": "Touche le verbe qui porte le nūn d'insistance.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي لَحِقَتْهُ نُونُ التَّوْكِيدِ.",
+      "words": ["هَلَّا", "تَدْرُسَنَّ", "الدَّرْسَ."],
+      "answers": [1],
+      "fr": "Étudie donc la leçon !",
+      "explain": "{ar|تَدْرُسَنَّ} : le présent de {ar|دَرَسَ} avec le nūn lourd."
+    },
+    {
+      "id": "medine-t4.l16.quiz#3",
+      "type": "question",
+      "prompt": { "fr": "Quel est {ar|تَسْمَعُونَ} (« vous entendez ») avec le nūn lourd ?" },
+      "choices": [ { "ar": "تَسْمَعُنَّ" }, { "ar": "تَسْمَعْنَانِّ" }, { "ar": "تَسْمَعُونَنَّ" } ],
+      "answer": 0,
+      "explain": "Le nūn du présent et le wāw sont supprimés ; la damma reste."
+    },
+    {
+      "id": "medine-t4.l16.quiz#4",
+      "type": "question",
+      "prompt": { "fr": "Quel est {ar|يَلْعَبَانِ} (« eux deux jouent ») avec le nūn lourd ?" },
+      "choices": [ { "ar": "يَلْعَبَانِّ" }, { "ar": "يَلْعَبْنَانِّ" }, { "ar": "يَلْعَبُنَّ" } ],
+      "answer": 0,
+      "explain": "Le duel : le nūn du présent est supprimé, l'alif reste, le nūn lourd prend une kasra."
+    },
+    {
+      "id": "medine-t4.l16.quiz#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِبْنِ",
+      "answers": ["اِبْنِيَنَّ"],
+      "fr": "construis !",
+      "instruction": "Écris ce verbe avec le nūn d'insistance lourd.",
+      "instructionAr": "أَكِّدْ هٰذَا الْفِعْلَ بِنُونِ التَّوْكِيدِ الثَّقِيلَةِ.",
+      "explain": "Le {ar|ي} de {ar|بَنَى} revient avec une fatha : {ar|اِبْنِيَنَّ}."
+    },
+    {
+      "id": "medine-t4.l16.quiz#6",
+      "type": "fill_gap",
+      "sentence": "لَا {0} هُنَا.",
+      "fr": "Ne vous asseyez surtout pas ici, mesdames !",
+      "gaps": [ { "answers": ["تَجْلِسْنَانِّ"] } ],
+      "options": ["تَجْلِسْنَانِّ", "تَجْلِسَانِّ", "تَجْلِسُنَّ"],
+      "instruction": "Complète avec le verbe qui porte le nūn d'insistance.",
+      "instructionAr": "أَكْمِلْ بِالْفِعْلِ الَّذِي لَحِقَتْهُ نُونُ التَّوْكِيدِ.",
+      "explain": "Pluriel féminin : le nūn des femmes reste, une alif s'ajoute, le nūn lourd prend une kasra."
+    },
+    {
+      "id": "medine-t4.l16.quiz#7",
+      "type": "sort",
+      "categories": [ { "fr": "permis" }, { "fr": "obligatoire ou presque" }, { "fr": "interdit" } ],
+      "cards": [
+        { "ar": "اِذْهَبَنَّ إِلَى الْمَسْجِدِ.", "category": 0 },
+        { "ar": "أَتَكْتُبَنَّ الْوَاجِبَ؟", "category": 0 },
+        { "ar": "وَاللَّهِ لَأَدْرُسَنَّ غَدًا.", "category": 1 },
+        { "ar": "إِمَّا تَذْهَبَنَّ فَاذْهَبْ مَعَنَا.", "category": 1 },
+        { "ar": "وَاللَّهِ لَا أَسْمَعُ كَلَامَكَ.", "category": 2 },
+        { "ar": "وَاللَّهِ لَأَعْرِفُ الْجَوَابَ.", "category": 2 }
+      ],
+      "instruction": "Le nūn est-il permis, obligatoire (ou presque) ou interdit dans cette phrase ?",
+      "explain": "Impératif et question : permis. Serment affirmatif tourné vers l'avenir, ou {ar|إِمَّا} de condition : obligatoire ou presque. Serment nié ou au présent : interdit."
+    },
+    {
+      "id": "medine-t4.l16.quiz#8",
+      "type": "question",
+      "prompt": { "fr": "Quelles sont les trois conditions du nūn obligatoire dans la réponse d'un serment ?" },
+      "choices": [
+        { "fr": "Affirmative, tournée vers l'avenir, sans mot entre le lām et le verbe" },
+        { "fr": "Niée, au passé, sans mot entre le lām et le verbe" },
+        { "fr": "À l'impératif, au présent, avec un mot entre le lām et le verbe" }
+      ],
+      "answer": 0,
+      "explain": "{ar|مُثْبَتًا مُسْتَقْبَلًا غَيْرَ مَفْصُولٍ عَنْ لَامِ الْجَوَابِ بِفَاصِلٍ}."
+    },
+    {
+      "id": "medine-t4.l16.quiz#9",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi n'y a-t-il pas de nūn dans {ar|وَاللَّهِ لَأَكْرَهُ الْكَذِبَ} ?" },
+      "choices": [
+        { "fr": "Le verbe dit le moment présent" },
+        { "fr": "La réponse est niée" },
+        { "fr": "Un mot s'intercale" }
+      ],
+      "answer": 0,
+      "explain": "« Je déteste le mensonge » : un sentiment du moment présent."
+    },
+    {
+      "id": "medine-t4.l16.quiz#10",
+      "type": "true_false",
+      "statement": {
+        "ar": "تَوْكِيدُ الْمُضَارِعِ بَعْدَ إِمَّا الشَّرْطِيَّةِ قَرِيبٌ مِنَ الْوَاجِبِ.",
+        "fr": "Après le {ar|إِمَّا} de condition, le nūn est presque obligatoire."
+      },
+      "answer": true,
+      "explain": "C'est la règle du professeur, avec le verset {ar|إِمَّا يَبْلُغَنَّ عِنْدَكَ الْكِبَرَ}."
+    },
+    {
+      "id": "medine-t4.l16.quiz#11",
+      "type": "fill_gap",
+      "sentence": "وَاللَّهِ {0} الْمَرِيضَ غَدًا.",
+      "fr": "Par Allah, je rendrai visite demain au malade.",
+      "gaps": [ { "answers": ["لَأَزُورَنَّ"] } ],
+      "options": ["لَأَزُورَنَّ", "لَا أَزُورُ", "أَزُورُ"],
+      "instruction": "Complète avec la réponse du serment.",
+      "instructionAr": "أَكْمِلْ بِجَوَابِ الْقَسَمِ.",
+      "explain": "Affirmatif et futur : {ar|لَأَزُورَنَّ}."
+    },
+    {
+      "id": "medine-t4.l16.quiz#12",
+      "type": "question",
+      "prompt": { "ar": "مَا ضِدُّ الْمَعْرُوفِ؟" },
+      "choices": [ { "ar": "الْمُنْكَرُ" }, { "ar": "الْجَوَابُ" }, { "ar": "الْقَسَمُ" } ],
+      "answer": 0,
+      "hint": "Quel est le contraire de {ar|الْمَعْرُوفُ} ?",
+      "explain": "{ar|الْمُنْكَرُ} est le contraire de {ar|الْمَعْرُوفُ}."
+    },
+    {
+      "id": "medine-t4.l16.quiz#13",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ بَارِزٍ؟" },
+      "choices": [ { "ar": "ظَاهِرٌ" }, { "ar": "خَفِيٌّ" }, { "ar": "ثَقِيلٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le synonyme de {ar|بَارِزٌ} ?",
+      "explain": "{ar|ظَاهِرٌ} est le synonyme de {ar|بَارِزٌ}. {ar|خَفِيٌّ} est son contraire."
+    },
+    {
+      "id": "medine-t4.l16.quiz#14",
+      "type": "true_false",
+      "statement": { "fr": "Le jour du Fossé, le Prophète transportait de la terre en récitant un chant." },
+      "answer": true,
+      "explain": "Le hadith dit : {ar|يَنْقُلُ التُّرَابَ وَهُوَ يَقُولُ}."
+    },
+    {
+      "id": "medine-t4.l16.quiz#15",
+      "type": "order",
+      "fr": "Vas-tu ouvrir les fenêtres alors qu'il fait très froid ?",
+      "answers": [["هَلْ", "تَفْتَحَنَّ", "النَّوَافِذَ", "وَالْبَرْدُ", "شَدِيدٌ"]],
+      "punctuation": "؟",
+      "explain": "Une question appuyée : le présent {ar|تَفْتَحُ} avec le nūn lourd."
+    },
+    {
+      "id": "medine-t4.l16.quiz#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Par Allah, je ne mentirai pas.",
+      "answers": ["وَاللَّهِ لَا أَكْذِبُ."],
+      "explain": "Serment nié : ni lām ni nūn."
+    }
+  ]
+}

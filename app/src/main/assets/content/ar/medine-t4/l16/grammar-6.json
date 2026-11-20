@@ -1,0 +1,164 @@
+{
+  "id": "medine-t4.l16.grammar-6",
+  "type": "grammar",
+  "title": "L'impératif et le présent de demande",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.l16.grammar-6#1",
+      "type": "tip",
+      "title": "Où met-on le nūn ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Jusqu'ici, tu as vu **comment** le nūn s'ajoute à la fin du verbe. Reste à savoir **quand**. Le professeur distingue quatre situations, du plus libre au plus strict :"
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Le nūn d'insistance est…"],
+          "rows": [
+            ["l'impératif", "permis dans tous les cas"],
+            ["le présent qui exprime une demande (interdiction, ordre, question…)", "permis"],
+            ["le présent après le {ar|إِمَّا} de condition", "presque obligatoire"],
+            ["le présent qui répond à un serment", "obligatoire, à trois conditions"]
+          ]
+        },
+        { "type": "paragraph", "text": "Dans cette activité : les deux premières situations." }
+      ]
+    },
+    { "id": "medine-t4.l16.grammar-6#2", "type": "present", "item": "w:yajuzu" },
+    { "id": "medine-t4.l16.grammar-6#3", "type": "present", "item": "w:mutlaqan" },
+    {
+      "id": "medine-t4.l16.grammar-6#4",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|يَجُوزُ تَوْكِيدُهُ مُطْلَقًا} ?" },
+      "choices": [
+        { "fr": "On peut toujours l'appuyer, dans tous les cas" },
+        { "fr": "Il est interdit de l'appuyer" },
+        { "fr": "Il faut absolument l'appuyer" }
+      ],
+      "answer": 0,
+      "explain": "{ar|يَجُوزُ} : « il est permis » ; {ar|مُطْلَقًا} : « sans condition »."
+    },
+    {
+      "id": "medine-t4.l16.grammar-6#5",
+      "type": "tip",
+      "title": "L'impératif : le nūn est toujours permis",
+      "blocks": [
+        { "type": "paragraph", "text": "Pour l'impératif, le professeur ne met aucune condition :" },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "اُخْرُجْ", "fr": "sors !" },
+              "to": { "ar": "اُخْرُجَنَّ", "fr": "sors sans faute !" },
+              "label": "l'exemple du professeur"
+            }
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "فِعْلُ الْأَمْرِ يَجُوزُ تَوْكِيدُهُ مُطْلَقًا.",
+          "fr": "Le nūn d'insistance est toujours permis à l'impératif."
+        }
+      ]
+    },
+    { "id": "medine-t4.l16.grammar-6#6", "type": "present", "item": "w:talabi" },
+    {
+      "id": "medine-t4.l16.grammar-6#7",
+      "type": "tip",
+      "title": "Le présent de demande",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un présent peut recevoir le nūn quand il exprime une demande ({ar|طَلَبِيٌّ}). Le professeur donne quatre exemples, un pour chaque sorte de demande :"
+        },
+        {
+          "type": "table",
+          "header": ["L'exemple du professeur", "La sorte de demande"],
+          "rows": [
+            [
+              "{ar|وَلَا تَحْسَبَنَّ اللَّهَ غَافِلًا عَمَّا يَعْمَلُ الظَّالِمُونَ}",
+              "l'interdiction : « ne crois surtout pas qu'Allah soit inattentif ({ar|غَافِلٌ}) à ce que font les injustes » (Coran 14:42)"
+            ],
+            [
+              "{ar|لِيَجْلِسَنَّ كُلُّ وَاحِدٍ فِي مَكَانِهِ}",
+              "le lām de l'ordre : « que chacun s'assoie à sa place »"
+            ],
+            ["{ar|أَتُسَافِرَنَّ وَأَنْتَ مَرِيضٌ ؟}", "la question : « voyages-tu alors que tu es malade ? »"],
+            [
+              "{ar|هَلَّا تَجْتَهِدَنَّ فَقَدِ اقْتَرَبَ الِامْتِحَانُ}",
+              "l'encouragement : « fais donc un effort, car l'examen est proche »"
+            ]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "يَجُوزُ تَوْكِيدُهُ إِذَا كَانَ طَلَبِيًّا.",
+          "fr": "Le nūn d'insistance est permis si le présent exprime une demande."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l16.grammar-6#8",
+      "type": "sort",
+      "categories": [ { "fr": "l'interdiction" }, { "fr": "le lām de l'ordre" }, { "fr": "la question" } ],
+      "cards": [
+        { "ar": "لَا تَكْذِبَنَّ.", "category": 0 },
+        { "ar": "لَا تَلْعَبَنَّ فِي الشَّارِعِ.", "category": 0 },
+        { "ar": "لِيَكْتُبَنَّ كُلُّ طَالِبٍ الْوَاجِبَ.", "category": 1 },
+        { "ar": "لِيَذْهَبَنَّ كُلُّ وَاحِدٍ إِلَى بَيْتِهِ.", "category": 1 },
+        { "ar": "أَتَذْهَبَنَّ إِلَى السُّوقِ؟", "category": 2 },
+        { "ar": "أَتَكْذِبَنَّ؟", "category": 2 }
+      ],
+      "instruction": "Quelle sorte de demande est-ce ?",
+      "explain": "{ar|لَا} : l'interdiction. {ar|لِ} devant le présent : le lām de l'ordre. {ar|أَ} au début : la question."
+    },
+    {
+      "id": "medine-t4.l16.grammar-6#9",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi peut-on dire {ar|أَتُسَافِرَنَّ وَأَنْتَ مَرِيضٌ ؟} avec le nūn ?" },
+      "choices": [
+        { "fr": "Parce que la question est une demande" },
+        { "fr": "Parce que le verbe est au passé" },
+        { "fr": "Parce que c'est un impératif" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur range la question parmi les demandes ({ar|طَلَبِيٌّ}), comme l'interdiction, l'ordre et l'encouragement."
+    },
+    {
+      "id": "medine-t4.l16.grammar-6#10",
+      "type": "true_false",
+      "statement": { "fr": "Un présent qui n'exprime pas une demande peut toujours recevoir le nūn d'insistance." },
+      "answer": false,
+      "explain": "Faux : hors des demandes, le nūn n'est employé que dans deux situations précises, après {ar|إِمَّا} et dans la réponse d'un serment."
+    },
+    {
+      "id": "medine-t4.l16.grammar-6#11",
+      "type": "fill_gap",
+      "sentence": "{0} كُلُّ وَاحِدٍ فِي مَكَانِهِ.",
+      "fr": "Que chacun s'assoie à sa place !",
+      "gaps": [ { "answers": ["لِيَجْلِسَنَّ"] } ],
+      "options": ["لِيَجْلِسَنَّ", "جَلَسَ", "اِجْلِسُوا"],
+      "instruction": "Complète avec le verbe qui porte le nūn d'insistance.",
+      "instructionAr": "أَكْمِلْ بِالْفِعْلِ الَّذِي لَحِقَتْهُ نُونُ التَّوْكِيدِ.",
+      "explain": "Le lām de l'ordre + le présent + le nūn : {ar|لِيَجْلِسَنَّ}."
+    },
+    {
+      "id": "medine-t4.l16.grammar-6#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Voyages-tu alors que tu es malade ? (avec le nūn d'insistance)",
+      "answers": ["أَتُسَافِرَنَّ وَأَنْتَ مَرِيضٌ؟", "هَلْ تُسَافِرَنَّ وَأَنْتَ مَرِيضٌ؟"],
+      "explain": "La question appuyée : {ar|أَتُسَافِرَنَّ}. Le {ar|وَ} de {ar|وَأَنْتَ مَرِيضٌ} introduit l'état."
+    },
+    {
+      "id": "medine-t4.l16.grammar-6#13",
+      "type": "order",
+      "fr": "Travaille donc, car l'examen est proche !",
+      "answers": [["هَلَّا", "تَجْتَهِدَنَّ", "فَقَدِ", "اقْتَرَبَ", "الِامْتِحَانُ"]],
+      "punctuation": "!",
+      "explain": "{ar|هَلَّا} devant le présent encourage ; le présent reçoit le nūn."
+    }
+  ]
+}

@@ -211,10 +211,19 @@ CONSIGNES = {
     "Exception liée ou coupée ?": "أَهٰذَا الِاسْتِثْنَاءُ مُتَّصِلٌ أَمْ مُنْقَطِعٌ؟",
     "Exception complète ou vidée ?": "أَهٰذَا الِاسْتِثْنَاءُ تَامٌّ أَمْ مُفَرَّغٌ؟",
     "Exception affirmative ou non affirmative ?": "أَهٰذَا الِاسْتِثْنَاءُ مُوجَبٌ أَمْ غَيْرُ مُوجَبٍ؟",
+    # ---- tome 4, chapitre 16 (palier 7) : le nūn d'insistance (le livre dit : « أَكِّدِ الْأَفْعَالَ الْآتِيَةَ بِنُونِ التَّوْكِيدِ الثَّقِيلَةِ »)
+    "Touche le verbe qui porte le nūn d'insistance.": "عَيِّنِ الْفِعْلَ الَّذِي لَحِقَتْهُ نُونُ التَّوْكِيدِ.",
+    "Écris ce verbe avec le nūn d'insistance lourd.": "أَكِّدْ هٰذَا الْفِعْلَ بِنُونِ التَّوْكِيدِ الثَّقِيلَةِ.",
+    "Complète avec le verbe qui porte le nūn d'insistance.": "أَكْمِلْ بِالْفِعْلِ الَّذِي لَحِقَتْهُ نُونُ التَّوْكِيدِ.",
+    "Complète avec la réponse du serment.": "أَكْمِلْ بِجَوَابِ الْقَسَمِ.",
 }
 
 # Une consigne dont le terme arabe n'est enseigné qu'à partir d'un chapitre n'est écrite qu'à partir de celui-ci.
 A_PARTIR_DE = {
+    "Touche le verbe qui porte le nūn d'insistance.": "l16",
+    "Écris ce verbe avec le nūn d'insistance lourd.": "l16",
+    "Complète avec le verbe qui porte le nūn d'insistance.": "l16",
+    "Complète avec la réponse du serment.": "l16",
     "Touche le verbe de la condition.": "l15",
     "Touche le verbe de la condition ({ar|فِعْلُ الشَّرْطِ}).": "l15",
     "Touche le verbe de la réponse.": "l15",
