@@ -1,0 +1,133 @@
+{
+  "id": "medine-t4.l17.practice-1",
+  "type": "grammar",
+  "title": "Les diptotes du texte",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.l17.practice-1#1",
+      "type": "tip",
+      "title": "Exercice 1 : les diptotes du texte",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre demande : relève dans le cours les noms diptotes et donne la raison pour laquelle chacun est privé de tanwin. Tu vas le faire avec les phrases du texte."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Pour chaque nom, cherche d'abord la raison de sens (nom propre ? adjectif ?), puis la raison de forme. Si une seule raison suffit (un pluriel de forme {ar|مَفَاعِلُ}, un alif du féminin), il n'y a rien à ajouter."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l17.practice-1#2",
+      "type": "spot",
+      "instruction": "Touche les deux noms propres qui n'ont pas de tanwin.",
+      "words": ["سَافَرَ", "إِلَى", "مَكَّةَ", "مَعَ", "أَقْرِبَائِهِ", "الَّذِينَ", "جَاءُوا", "مِنْ", "لَنْدَنَ."],
+      "answers": [2, 8],
+      "fr": "Il est parti pour La Mecque avec ses proches qui sont venus de Londres.",
+      "context": { "dialogue": "medine-t4.l17.dialogue-1#1" },
+      "explain": "{ar|مَكَّةَ} et {ar|لَنْدَنَ} sont des noms propres sans tanwin."
+    },
+    {
+      "id": "medine-t4.l17.practice-1#3",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|مَكَّةَ} est-il diptote ?" },
+      "choices": [
+        { "ar": "لِلْعَلَمِيَّةِ وَالتَّأْنِيثِ" },
+        { "ar": "لِلْعَلَمِيَّةِ وَالْعُجْمَةِ" },
+        { "ar": "لِلْوَصْفِيَّةِ وَوَزْنِ الْفِعْلِ" }
+      ],
+      "answer": 0,
+      "explain": "{ar|مَكَّةُ} est un nom propre (la raison de sens) féminin (la raison de forme)."
+    },
+    {
+      "id": "medine-t4.l17.practice-1#4",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|لَنْدَنَ} est-il diptote ?" },
+      "choices": [
+        { "ar": "لِلْعَلَمِيَّةِ وَالْعُجْمَةِ" },
+        { "ar": "لِلْعَلَمِيَّةِ وَالتَّرْكِيبِ" },
+        { "ar": "لِلْعَلَمِيَّةِ وَالْعَدْلِ" }
+      ],
+      "answer": 0,
+      "explain": "{ar|لَنْدَنُ} est un nom propre d'origine étrangère."
+    },
+    {
+      "id": "medine-t4.l17.practice-1#5",
+      "type": "sort",
+      "categories": [
+        { "ar": "لِلْعَلَمِيَّةِ وَالتَّأْنِيثِ" },
+        { "ar": "لِلْعَلَمِيَّةِ وَالْعَدْلِ" },
+        { "ar": "لِلْعَلَمِيَّةِ وَوَزْنِ الْفِعْلِ" }
+      ],
+      "cards": [
+        { "ar": "طَلْحَةُ", "category": 0 },
+        { "ar": "زَيْنَبُ", "category": 0 },
+        { "ar": "عُمَرُ", "category": 1 },
+        { "ar": "زُفَرُ", "category": 1 },
+        { "ar": "يَزِيدُ", "category": 2 },
+        { "ar": "أَحْمَدُ", "category": 2 }
+      ],
+      "instruction": "Quelle est la raison de ce nom propre ?",
+      "explain": "{ar|طَلْحَةُ} et {ar|زَيْنَبُ} : le féminin (pour {ar|طَلْحَةُ}, le {ar|ة} de forme : c'est un prénom d'homme) ; {ar|عُمَرُ} et {ar|زُفَرُ} : le détournement ; {ar|يَزِيدُ} et {ar|أَحْمَدُ} : le modèle d'un verbe."
+    },
+    {
+      "id": "medine-t4.l17.practice-1#6",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|أَحْسَنُ} est-il diptote dans {ar|هُوَ الْيَوْمَ أَحْسَنُ} ?" },
+      "choices": [
+        { "ar": "لِلْوَصْفِيَّةِ وَوَزْنِ الْفِعْلِ" },
+        { "ar": "لِلْعَلَمِيَّةِ وَوَزْنِ الْفِعْلِ" },
+        { "ar": "لِلْوَصْفِيَّةِ وَالْعَدْلِ" }
+      ],
+      "answer": 0,
+      "context": { "dialogue": "medine-t4.l17.dialogue-1#1" },
+      "explain": "{ar|أَحْسَنُ} (meilleur) est un adjectif sur le modèle {ar|أَفْعَلُ}."
+    },
+    {
+      "id": "medine-t4.l17.practice-1#7",
+      "type": "spot",
+      "instruction": "Touche les noms propres diptotes.",
+      "words": ["هٰذِهِ", "دَفَاتِرُ", "طَلْحَةَ", "وَيَزِيدَ", "وَعُمَرَ", "وَمَعْدِيكَرِبَ."],
+      "answers": [2, 3, 4, 5],
+      "fr": "Voici les cahiers de Ṭalḥa, de Yazīd, de ʿUmar et de Maʿdīkarib.",
+      "context": { "dialogue": "medine-t4.l17.dialogue-1#1" },
+      "explain": "Les quatre prénoms sont diptotes ; {ar|دَفَاتِرُ} est un pluriel, ce n'est pas un nom propre."
+    },
+    {
+      "id": "medine-t4.l17.practice-1#8",
+      "type": "fill_gap",
+      "sentence": "وِلْيَمُ: الْعَلَمِيَّةُ وَ{0}. عُلَمَاءُ: {1}.",
+      "fr": "Wilyam : le nom propre et l'origine étrangère. ʿUlamāʾ : l'alif du féminin suivi d'une hamza.",
+      "gaps": [ { "answers": ["الْعُجْمَةُ"] }, { "answers": ["أَلِفُ التَّأْنِيثِ الْمَمْدُودَةُ"] } ],
+      "options": ["الْعُجْمَةُ", "أَلِفُ التَّأْنِيثِ الْمَمْدُودَةُ", "التَّرْكِيبُ"],
+      "instruction": "Complète les deux raisons.",
+      "explain": "{ar|وِلْيَمُ} est un nom propre étranger ; {ar|عُلَمَاءُ} se termine par l'alif du féminin suivi d'une hamza : une seule raison suffit."
+    },
+    {
+      "id": "medine-t4.l17.practice-1#9",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|دَفَاتِرُ} est-il diptote ?" },
+      "choices": [
+        { "ar": "لِصِيغَةِ مُنْتَهَى الْجُمُوعِ" },
+        { "ar": "لِلْعَلَمِيَّةِ وَالتَّأْنِيثِ" },
+        { "ar": "لِأَلِفِ التَّأْنِيثِ الْمَمْدُودَةِ" }
+      ],
+      "answer": 0,
+      "explain": "{ar|دَفَاتِرُ} est un pluriel de modèle {ar|مَفَاعِلُ}."
+    },
+    {
+      "id": "medine-t4.l17.practice-1#10",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا الْعِلَّةُ اللَّفْظِيَّةُ فِي عُمَرَ؟",
+      "answers": ["الْعَدْلُ"],
+      "fr": "Le détournement.",
+      "instruction": "Réponds en arabe.",
+      "instructionAr": "أَجِبْ بِالْعَرَبِيَّةِ.",
+      "explain": "{ar|عُمَرُ} est détourné : {ar|الْعَدْلُ}."
+    }
+  ]
+}

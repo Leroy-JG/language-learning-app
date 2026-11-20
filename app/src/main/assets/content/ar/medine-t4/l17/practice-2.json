@@ -1,0 +1,110 @@
+{
+  "id": "medine-t4.l17.practice-2",
+  "type": "grammar",
+  "title": "Les diptotes à la kasra",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.l17.practice-2#1",
+      "type": "tip",
+      "title": "Exercice 2 : les diptotes à la kasra",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre demande ensuite : relève les diptotes qui sont au génitif **avec la kasra**, et donne la raison. Tu sais qu'il y a deux raisons : l'annexion (le diptote est le premier terme) et l'article {ar|الْ}."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Attention : un diptote au génitif sans article ni annexion garde la fatha, et un diptote au nominatif ou à l'accusatif n'a pas de kasra."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l17.practice-2#2",
+      "type": "spot",
+      "instruction": "Touche le diptote qui a pris la kasra.",
+      "words": ["تَكْتُبُونَ", "فِي", "دَفَاتِرِكُمْ", "أَشْيَاءَ"],
+      "answers": [2],
+      "fr": "Vous écrivez dans vos cahiers des choses (sans rapport avec le cours).",
+      "context": { "dialogue": "medine-t4.l17.dialogue-1#1" },
+      "explain": "{ar|دَفَاتِرِكُمْ} est annexé à {ar|كُمْ} : kasra. {ar|أَشْيَاءَ} est à l'accusatif : fatha."
+    },
+    {
+      "id": "medine-t4.l17.practice-2#3",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|دَفَاتِرِكُمْ} a-t-il une kasra ?" },
+      "choices": [
+        { "fr": "Il est premier terme d'une annexion (annexé à {ar|كُمْ})" },
+        { "fr": "Il a l'article {ar|الْ}" },
+        { "fr": "Il a pris le tanwin" }
+      ],
+      "answer": 0,
+      "explain": "{ar|دَفَاتِرُ} est annexé au pronom {ar|كُمْ}."
+    },
+    {
+      "id": "medine-t4.l17.practice-2#4",
+      "type": "spot",
+      "instruction": "Touche le diptote qui a pris la kasra.",
+      "words": ["الْأَحْسَنُ", "أَنْ", "تُخَصِّصُوا", "لِهٰذِهِ", "الْمَسَائِلِ", "دَفَاتِرَ", "مُسْتَقِلَّةً."],
+      "answers": [4],
+      "fr": "Le mieux est de réserver à ces questions des cahiers à part.",
+      "context": { "dialogue": "medine-t4.l17.dialogue-1#1" },
+      "explain": "{ar|الْمَسَائِلِ} a l'article : kasra. {ar|دَفَاتِرَ} est un complément d'objet : fatha."
+    },
+    {
+      "id": "medine-t4.l17.practice-2#5",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|الْمَسَائِلِ} a-t-il une kasra ?" },
+      "choices": [
+        { "fr": "Il a l'article {ar|الْ}" },
+        { "fr": "Il est premier terme d'une annexion" },
+        { "fr": "Il est un nom propre" }
+      ],
+      "answer": 0,
+      "explain": "{ar|مَسَائِلُ} (de forme {ar|مَفَاعِلُ}) retrouve la kasra avec l'article."
+    },
+    {
+      "id": "medine-t4.l17.practice-2#6",
+      "type": "sort",
+      "categories": [ { "fr": "il est annexé" }, { "fr": "il a l'article" } ],
+      "cards": [
+        { "ar": "فِي دَفَاتِرِكُمْ", "category": 0 },
+        { "ar": "مَعَ أَقْرِبَائِهِ", "category": 0 },
+        { "ar": "مِنْ أَحْسَنِ طُلَّابِ الْفَصْلِ", "category": 0 },
+        { "ar": "فِي هٰذِهِ الدَّفَاتِرِ", "category": 1 },
+        { "ar": "لِهٰذِهِ الْمَسَائِلِ", "category": 1 },
+        { "ar": "مِنَ الْكَوَاكِبِ", "category": 1 }
+      ],
+      "instruction": "Pourquoi ce diptote a-t-il la kasra ?",
+      "explain": "Avec un pronom ou un nom qui suit (annexion), ou avec l'article : dans les deux cas, la kasra revient."
+    },
+    {
+      "id": "medine-t4.l17.practice-2#7",
+      "type": "spot",
+      "instruction": "Touche le diptote qui a pris la kasra.",
+      "words": ["إِنَّهُ", "مِنْ", "أَحْسَنِ", "طُلَّابِ", "الْفَصْلِ", "أَدَبًا", "وَعِلْمًا."],
+      "answers": [2],
+      "fr": "Il est l'un des meilleurs étudiants de la classe par sa conduite et son savoir.",
+      "context": { "dialogue": "medine-t4.l17.dialogue-2#1" },
+      "explain": "{ar|أَحْسَنِ} est premier terme de l'annexion {ar|أَحْسَنِ طُلَّابِ الْفَصْلِ} : kasra."
+    },
+    {
+      "id": "medine-t4.l17.practice-2#8",
+      "type": "order",
+      "fr": "Nous les écrivons dans ces cahiers.",
+      "answers": [["فَنَكْتُبُهَا", "فِي", "هٰذِهِ", "الدَّفَاتِرِ"]],
+      "punctuation": ".",
+      "context": { "dialogue": "medine-t4.l17.dialogue-1#1" },
+      "explain": "{ar|الدَّفَاتِرِ} a l'article : kasra."
+    },
+    {
+      "id": "medine-t4.l17.practice-2#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Vous écrivez dans vos cahiers.",
+      "answers": ["تَكْتُبُونَ فِي دَفَاتِرِكُمْ.", "أَنْتُمْ تَكْتُبُونَ فِي دَفَاتِرِكُمْ."],
+      "explain": "{ar|دَفَاتِرِكُمْ} : annexé à {ar|كُمْ}, donc la kasra."
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "id": "medine-t4.l17.grammar-2",
+  "type": "grammar",
+  "title": "Une raison de sens et une raison de forme",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.l17.grammar-2#1",
+      "type": "tip",
+      "title": "Deux sortes de raisons",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Les « deux raisons » du diptote ne sont pas de la même sorte : l'une est une **raison de sens**, l'autre une **raison de forme**. Le professeur le dit ainsi :"
+        },
+        {
+          "type": "resume",
+          "ar": "إِذَا اجْتَمَعَتْ عِلَّةٌ مَعْنَوِيَّةٌ وَعِلَّةٌ لَفْظِيَّةٌ صَارَ الِاسْمُ مَمْنُوعًا مِنَ الصَّرْفِ.",
+          "fr": "Quand une raison de sens et une raison de forme se rencontrent, le nom devient diptote."
+        },
+        {
+          "type": "table",
+          "header": ["La raison", "Combien ?", "Lesquelles ?"],
+          "rows": [
+            ["{ar|عِلَّةٌ مَعْنَوِيَّةٌ}", "deux", "être un nom propre, être un adjectif"],
+            ["{ar|عِلَّةٌ لَفْظِيَّةٌ}", "six", "tu vas les voir une à une"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l17.grammar-2#2",
+      "type": "tip",
+      "title": "Pourquoi deux raisons ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Les grammairiens l'expliquent ainsi : chaque raison est un trait « secondaire » du nom. Un nom qui en cumule deux ressemble au **verbe**, et le verbe n'a ni tanwin ni kasra."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Cette explication classique n'est pas dans les diapositives. Elle aide à retenir la règle : ce n'est pas un hasard si le diptote ressemble au verbe."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l17.grammar-2#3",
+      "type": "question",
+      "prompt": { "fr": "En général, que faut-il pour qu'un nom soit diptote ?" },
+      "choices": [
+        { "fr": "Une raison de sens et une raison de forme" },
+        { "fr": "Deux raisons de sens" },
+        { "fr": "Une seule raison de forme, toujours" }
+      ],
+      "answer": 0,
+      "explain": "C'est la règle du professeur : {ar|عِلَّةٌ مَعْنَوِيَّةٌ وَعِلَّةٌ لَفْظِيَّةٌ}. (Dans quelques cas, une seule raison suffit : tu les verras plus loin.)"
+    },
+    {
+      "id": "medine-t4.l17.grammar-2#4",
+      "type": "true_false",
+      "statement": {
+        "fr": "Le nom {ar|مُحَمَّدٌ} est un nom propre, mais il prend le tanwin : une seule raison de sens ne suffit pas."
+      },
+      "answer": true,
+      "explain": "{ar|مُحَمَّدٌ} n'a que la raison de sens du nom propre : il lui manque une raison de forme."
+    },
+    {
+      "id": "medine-t4.l17.grammar-2#5",
+      "type": "fill_gap",
+      "sentence": "إِذَا اجْتَمَعَتْ عِلَّةٌ مَعْنَوِيَّةٌ وَعِلَّةٌ {0} صَارَ الِاسْمُ مَمْنُوعًا مِنَ الصَّرْفِ.",
+      "fr": "Quand une raison de sens et une raison de forme se rencontrent, le nom devient diptote.",
+      "gaps": [ { "answers": ["لَفْظِيَّةٌ"] } ],
+      "options": ["لَفْظِيَّةٌ", "مَعْنَوِيَّةٌ", "مَمْنُوعَةٌ"],
+      "instruction": "Complète la règle du professeur.",
+      "explain": "Il faut une raison de sens **et** une raison de forme : {ar|لَفْظِيَّةٌ}."
+    },
+    {
+      "id": "medine-t4.l17.grammar-2#6",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|مُحَمَّدٌ}, que manque-t-il pour que ce nom soit diptote ?" },
+      "choices": [ { "fr": "Une raison de forme" }, { "fr": "Une raison de sens" }, { "fr": "Rien : il est diptote" } ],
+      "answer": 0,
+      "explain": "{ar|مُحَمَّدٌ} est un nom propre (raison de sens) ; sans raison de forme, il garde son tanwin."
+    },
+    {
+      "id": "medine-t4.l17.grammar-2#7",
+      "type": "order",
+      "fr": "Quand une raison de sens et une raison de forme se rencontrent, le nom devient diptote.",
+      "answers": [
+        [
+          "إِذَا",
+          "اجْتَمَعَتْ",
+          "عِلَّةٌ",
+          "مَعْنَوِيَّةٌ",
+          "وَعِلَّةٌ",
+          "لَفْظِيَّةٌ",
+          "صَارَ",
+          "الِاسْمُ",
+          "مَمْنُوعًا",
+          "مِنَ",
+          "الصَّرْفِ"
+        ]
+      ],
+      "punctuation": ".",
+      "explain": "C'est la règle du professeur, mot pour mot."
+    },
+    { "id": "medine-t4.l17.grammar-2#8", "type": "typing", "ask": "fr", "item": "p:illa-lafziyya" }
+  ]
+}

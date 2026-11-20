@@ -1,0 +1,95 @@
+{
+  "id": "medine-t4.l17.practice-6",
+  "type": "grammar",
+  "title": "Questions et exemples",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.l17.practice-6#1",
+      "type": "tip",
+      "title": "Exercices 6 à 9 : questions et exemples",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quatre exercices du livre : deux questions (6 et 7) et deux exemples à donner (8 et 9). Dans l'exercice 6, deux mots s'écrivent presque pareil : {ar|عَائِشَةُ} est le prénom ; {ar|عَائِشَةٌ} est un adjectif (le participe actif féminin de {ar|عَاشَ}, « qui vit »)."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|أَرْنَبٌ} veut dire « un lièvre » ou « un lapin » (tome 1, chapitre 22)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l17.practice-6#2",
+      "type": "question",
+      "prompt": { "fr": "Le prénom {ar|عَائِشَةُ} n'a pas de tanwin, mais l'adjectif {ar|عَائِشَةٌ} en a un. Pourquoi ?" },
+      "choices": [
+        {
+          "fr": "Le prénom est un nom propre féminin ; l'adjectif n'a qu'une raison de sens et aucune raison de forme"
+        },
+        { "fr": "Le prénom est un adjectif et l'autre un nom propre" },
+        { "fr": "L'adjectif a le modèle d'un verbe" }
+      ],
+      "answer": 0,
+      "explain": "Le prénom a deux raisons (le nom propre et le féminin). L'adjectif {ar|عَائِشَةٌ} n'a que la raison de sens de l'adjectif : le {ar|ة} du féminin n'est pas une raison de forme pour un adjectif."
+    },
+    {
+      "id": "medine-t4.l17.practice-6#3",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|أَرْنَبٌ} garde-t-il son tanwin, alors qu'il a le modèle {ar|أَفْعَلُ} ?" },
+      "choices": [
+        { "fr": "Ce n'est ni un nom propre ni un adjectif : il n'a pas de raison de sens" },
+        { "fr": "Il est d'origine étrangère" },
+        { "fr": "Il est féminin" }
+      ],
+      "answer": 0,
+      "explain": "Il a la raison de forme du modèle d'un verbe, mais aucune raison de sens."
+    },
+    {
+      "id": "medine-t4.l17.practice-6#4",
+      "type": "true_false",
+      "statement": { "fr": "{ar|أَرْنَبٌ} est diptote parce qu'il a le modèle {ar|أَفْعَلُ}." },
+      "answer": false,
+      "explain": "Faux : une seule raison de forme ne suffit pas ; il faut aussi une raison de sens (un nom propre ou un adjectif)."
+    },
+    {
+      "id": "medine-t4.l17.practice-6#5",
+      "type": "fill_gap",
+      "sentence": "سَلَّمْتُ عَلَى {0}.",
+      "fr": "J'ai salué le plus grand des étudiants.",
+      "gaps": [ { "answers": ["أَكْبَرِ الطُّلَّابِ"] } ],
+      "options": ["أَكْبَرِ الطُّلَّابِ", "كَبِيرٍ", "أَكْبَرَ"],
+      "instruction": "Mets le diptote à la kasra par l'annexion.",
+      "explain": "{ar|أَكْبَرِ} est premier terme de l'annexion : kasra (exercice 8)."
+    },
+    {
+      "id": "medine-t4.l17.practice-6#6",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai étudié dans les écoles.",
+      "answers": ["دَرَسْتُ فِي الْمَدَارِسِ."],
+      "explain": "Avec l'article, {ar|مَدَارِسُ} retrouve la kasra (exercice 9)."
+    },
+    {
+      "id": "medine-t4.l17.practice-6#7",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces noms garde son tanwin ?" },
+      "choices": [
+        { "fr": "{ar|أَرْمَلٌ} (un veuf)" },
+        { "fr": "{ar|أَكْبَرُ} (plus grand)" },
+        { "fr": "{ar|أَحْمَرُ} (rouge)" }
+      ],
+      "answer": 0,
+      "explain": "Son féminin se fait avec {ar|ة} ({ar|أَرْمَلَةٌ}) : il n'est pas diptote."
+    },
+    {
+      "id": "medine-t4.l17.practice-6#8",
+      "type": "order",
+      "fr": "J'ai salué le plus grand des étudiants.",
+      "answers": [["سَلَّمْتُ", "عَلَى", "أَكْبَرِ", "الطُّلَّابِ"]],
+      "punctuation": ".",
+      "explain": "{ar|أَكْبَرِ} : premier terme d'une annexion."
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "id": "medine-t4.l17.grammar-6",
+  "type": "grammar",
+  "title": "Qui va avec qui ?",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.l17.grammar-6#1",
+      "type": "tip",
+      "title": "Qui va avec qui ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Les arbres du professeur montrent que **toutes** les raisons de forme ne vont pas avec les deux raisons de sens :"
+        },
+        {
+          "type": "table",
+          "header": ["La raison de sens", "Les raisons de forme qui peuvent s'y ajouter"],
+          "rows": [
+            [
+              "{ar|الْعَلَمِيَّةُ} (un nom propre)",
+              "les six : {ar|زِيَادَةُ أَلِفٍ وَنُونٍ}, {ar|وَزْنُ الْفِعْلِ}, {ar|الْعَدْلُ}, {ar|التَّأْنِيثُ}, {ar|الْعُجْمَةُ}, {ar|التَّرْكِيبُ}"
+            ],
+            [
+              "{ar|الْوَصْفِيَّةُ} (un adjectif)",
+              "trois seulement : {ar|الْعَدْلُ}, {ar|وَزْنُ الْفِعْلِ}, {ar|زِيَادَةُ أَلِفٍ وَنُونٍ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Un adjectif ne devient donc pas diptote par le {ar|ة} du féminin, l'origine étrangère ou la composition : c'est ce que montrent les arbres du professeur. (L'alif du féminin, vu plus loin, suffit seul : {ar|حَمْرَاءُ}.)"
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l17.grammar-6#2",
+      "type": "sort",
+      "categories": [ { "fr": "un nom propre seulement" }, { "fr": "un nom propre ou un adjectif" } ],
+      "cards": [
+        { "ar": "التَّأْنِيثُ", "category": 0 },
+        { "ar": "الْعُجْمَةُ", "category": 0 },
+        { "ar": "التَّرْكِيبُ", "category": 0 },
+        { "ar": "الْعَدْلُ", "category": 1 },
+        { "ar": "وَزْنُ الْفِعْلِ", "category": 1 },
+        { "ar": "زِيَادَةُ أَلِفٍ وَنُونٍ", "category": 1 }
+      ],
+      "instruction": "Cette raison de forme peut s'ajouter à…",
+      "explain": "Le nom propre se combine avec les six raisons ; l'adjectif seulement avec le détournement, le modèle d'un verbe, et l'alif et le nūn ajoutés."
+    },
+    {
+      "id": "medine-t4.l17.grammar-6#3",
+      "type": "question",
+      "prompt": { "fr": "Quelles sont les trois raisons de forme qui peuvent s'ajouter à l'adjectif ?" },
+      "choices": [
+        { "fr": "Le modèle d'un verbe, un alif et un nūn ajoutés, le détournement" },
+        { "fr": "Le féminin, l'origine étrangère, la composition" },
+        { "fr": "Le modèle d'un verbe, le féminin, la composition" }
+      ],
+      "answer": 0,
+      "explain": "D'après les arbres du professeur : {ar|وَزْنُ الْفِعْلِ}, {ar|زِيَادَةُ أَلِفٍ وَنُونٍ} et {ar|الْعَدْلُ}."
+    },
+    {
+      "id": "medine-t4.l17.grammar-6#4",
+      "type": "true_false",
+      "statement": {
+        "fr": "D'après le professeur, un nom propre peut être diptote avec n'importe laquelle des six raisons de forme."
+      },
+      "answer": true,
+      "explain": "L'arbre de {ar|الْعَلَمِيَّةُ} montre les six raisons."
+    },
+    {
+      "id": "medine-t4.l17.grammar-6#5",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|أَحْمَرُ} (« rouge ») est-il diptote ?" },
+      "choices": [
+        { "ar": "لِلْوَصْفِيَّةِ وَوَزْنِ الْفِعْلِ" },
+        { "ar": "لِلْعَلَمِيَّةِ وَوَزْنِ الْفِعْلِ" },
+        { "ar": "لِلْوَصْفِيَّةِ وَالتَّأْنِيثِ" }
+      ],
+      "answer": 0,
+      "explain": "{ar|أَحْمَرُ} est un adjectif (la raison de sens) sur le modèle {ar|أَفْعَلُ} (la raison de forme)."
+    },
+    {
+      "id": "medine-t4.l17.grammar-6#6",
+      "type": "fill_gap",
+      "sentence": "عُثْمَانُ: {0} وَزِيَادَةُ أَلِفٍ وَنُونٍ. كَسْلَانُ: {1} وَزِيَادَةُ أَلِفٍ وَنُونٍ.",
+      "fr": "ʿUthmān : le nom propre et un alif et un nūn ajoutés. Kaslān (paresseux) : l'adjectif et un alif et un nūn ajoutés.",
+      "gaps": [ { "answers": ["الْعَلَمِيَّةُ"] }, { "answers": ["الْوَصْفِيَّةُ"] } ],
+      "options": ["الْعَلَمِيَّةُ", "الْوَصْفِيَّةُ", "التَّأْنِيثُ"],
+      "instruction": "Complète les deux analyses.",
+      "explain": "La même raison de forme se combine avec le nom propre (pour {ar|عُثْمَانُ}) ou avec l'adjectif (pour {ar|كَسْلَانُ})."
+    },
+    {
+      "id": "medine-t4.l17.grammar-6#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا الْعِلَّةُ الْمَعْنَوِيَّةُ فِي كَسْلَانَ؟",
+      "answers": ["الْوَصْفِيَّةُ"],
+      "fr": "Le fait d'être un adjectif.",
+      "instruction": "Réponds en arabe.",
+      "instructionAr": "أَجِبْ بِالْعَرَبِيَّةِ.",
+      "explain": "{ar|كَسْلَانُ} (paresseux) est un adjectif : {ar|الْوَصْفِيَّةُ}."
+    },
+    {
+      "id": "medine-t4.l17.grammar-6#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا الْعِلَّةُ اللَّفْظِيَّةُ فِي أَكْبَرَ؟",
+      "answers": ["وَزْنُ الْفِعْلِ"],
+      "fr": "Le modèle d'un verbe.",
+      "instruction": "Réponds en arabe.",
+      "instructionAr": "أَجِبْ بِالْعَرَبِيَّةِ.",
+      "explain": "{ar|أَكْبَرُ} a le modèle {ar|أَفْعَلُ}, comme un verbe : {ar|وَزْنُ الْفِعْلِ}."
+    }
+  ]
+}

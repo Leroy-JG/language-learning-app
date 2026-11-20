@@ -1,0 +1,106 @@
+{
+  "id": "medine-t4.l17.revue-2",
+  "type": "review",
+  "title": "Retrouver la raison",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.l17.revue-2#1",
+      "type": "tip",
+      "title": "Tout le cours en deux phrases",
+      "blocks": [
+        { "type": "paragraph", "text": "Voici l'essentiel du cours, avec les phrases du professeur." },
+        {
+          "type": "rappel",
+          "ar": "إِذَا اجْتَمَعَتْ عِلَّةٌ مَعْنَوِيَّةٌ وَعِلَّةٌ لَفْظِيَّةٌ صَارَ الِاسْمُ مَمْنُوعًا مِنَ الصَّرْفِ.",
+          "fr": "Quand une raison de sens et une raison de forme se rencontrent, le nom devient diptote."
+        },
+        {
+          "type": "rappel",
+          "ar": "قَدْ تَقُومُ الْعِلَّةُ الْوَاحِدَةُ مَقَامَ الْعِلَّتَيْنِ.",
+          "fr": "Une seule raison peut tenir la place de deux."
+        },
+        {
+          "type": "table",
+          "header": ["Les raisons", "Lesquelles ?"],
+          "rows": [
+            ["de sens (deux)", "{ar|الْعَلَمِيَّةُ}, {ar|الْوَصْفِيَّةُ}"],
+            [
+              "de forme (six)",
+              "{ar|زِيَادَةُ أَلِفٍ وَنُونٍ}, {ar|وَزْنُ الْفِعْلِ}, {ar|الْعَدْلُ}, {ar|التَّأْنِيثُ}, {ar|الْعُجْمَةُ}, {ar|التَّرْكِيبُ}"
+            ],
+            ["une seule suffit (deux)", "{ar|صِيغَةُ مُنْتَهَى الْجُمُوعِ}, {ar|أَلِفُ التَّأْنِيثِ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l17.revue-2#2",
+      "type": "sort",
+      "categories": [ { "fr": "deux raisons" }, { "fr": "une seule raison suffit" } ],
+      "cards": [
+        { "ar": "زَيْنَبُ", "category": 0 },
+        { "ar": "أَكْبَرُ", "category": 0 },
+        { "ar": "إِبْرَاهِيمُ", "category": 0 },
+        { "ar": "مَسَاجِدُ", "category": 1 },
+        { "ar": "صَحْرَاءُ", "category": 1 },
+        { "ar": "دُنْيَا", "category": 1 }
+      ],
+      "instruction": "Combien de raisons ce nom a-t-il ?",
+      "explain": "{ar|زَيْنَبُ}, {ar|أَكْبَرُ} et {ar|إِبْرَاهِيمُ} cumulent une raison de sens et une raison de forme. {ar|مَسَاجِدُ}, {ar|صَحْرَاءُ} et {ar|دُنْيَا} n'en ont qu'une, qui suffit."
+    },
+    {
+      "id": "medine-t4.l17.revue-2#3",
+      "type": "spot",
+      "instruction": "Touche les noms diptotes.",
+      "instructionAr": "عَيِّنِ الْأَسْمَاءَ الْمَمْنُوعَةَ مِنَ الصَّرْفِ.",
+      "words": ["رَأَيْتُ", "أَحْمَدَ", "وَزَيْنَبَ", "وَحَامِدًا", "فِي", "مَسَاجِدَ", "كَثِيرَةٍ."],
+      "answers": [1, 2, 5],
+      "fr": "J'ai vu Aḥmad, Zaynab et Ḥāmid dans beaucoup de mosquées.",
+      "explain": "{ar|أَحْمَدَ}, {ar|زَيْنَبَ} et {ar|مَسَاجِدَ} n'ont pas de tanwin ; {ar|حَامِدًا} et {ar|كَثِيرَةٍ} gardent le leur."
+    },
+    {
+      "id": "medine-t4.l17.revue-2#4",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|حُبْلَى} (« enceinte ») est-il diptote ?" },
+      "choices": [
+        { "ar": "لِأَلِفِ التَّأْنِيثِ الْمَقْصُورَةِ" },
+        { "ar": "لِصِيغَةِ مُنْتَهَى الْجُمُوعِ" },
+        { "ar": "لِلْعَلَمِيَّةِ وَالتَّرْكِيبِ" }
+      ],
+      "answer": 0,
+      "explain": "{ar|حُبْلَى} se termine par l'alif maqṣūra du féminin : une seule raison suffit."
+    },
+    {
+      "id": "medine-t4.l17.revue-2#5",
+      "type": "question",
+      "prompt": { "fr": "Combien de raisons de forme peuvent s'ajouter à un adjectif ?" },
+      "choices": [ { "fr": "Trois" }, { "fr": "Six" }, { "fr": "Deux" } ],
+      "answer": 0,
+      "explain": "L'adjectif se combine avec {ar|وَزْنُ الْفِعْلِ}, {ar|زِيَادَةُ أَلِفٍ وَنُونٍ} et {ar|الْعَدْلُ}."
+    },
+    {
+      "id": "medine-t4.l17.revue-2#6",
+      "type": "true_false",
+      "statement": { "fr": "Un adjectif de modèle {ar|أَفْعَلُ} dont le féminin se fait avec {ar|ة} est diptote." },
+      "answer": false,
+      "explain": "Faux : il garde le tanwin, comme {ar|أَرْمَلٌ} (féminin {ar|أَرْمَلَةٌ})."
+    },
+    {
+      "id": "medine-t4.l17.revue-2#7",
+      "type": "order",
+      "fr": "J'ai salué Aḥmad et Zaynab.",
+      "answers": [["سَلَّمْتُ", "عَلَى", "أَحْمَدَ", "وَزَيْنَبَ"]],
+      "punctuation": ".",
+      "explain": "Deux diptotes après {ar|عَلَى} : fatha, sans tanwin."
+    },
+    {
+      "id": "medine-t4.l17.revue-2#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai étudié dans beaucoup d'écoles.",
+      "answers": ["دَرَسْتُ فِي مَدَارِسَ كَثِيرَةٍ.", "دَرَسْتُ فِي كَثِيرٍ مِنَ الْمَدَارِسِ."],
+      "explain": "{ar|مَدَارِسَ} sans article ni annexion : fatha. Ou avec {ar|كَثِيرٍ مِنَ الْمَدَارِسِ} : l'article, donc la kasra."
+    }
+  ]
+}

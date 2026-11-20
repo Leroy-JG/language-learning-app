@@ -1,0 +1,112 @@
+{
+  "id": "medine-t4.l17.grammar-4",
+  "type": "grammar",
+  "title": "Les six raisons de forme en exemples",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.l17.grammar-4#1",
+      "type": "tip",
+      "title": "Les six raisons de forme, avec un exemple",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour chaque raison de forme, le professeur donne une définition et un exemple. (Les noms sont des noms propres : la raison de sens est toujours le nom propre.)"
+        },
+        {
+          "type": "table",
+          "header": ["La raison de forme", "Définition du professeur", "Exemple"],
+          "rows": [
+            ["{ar|زِيَادَةُ أَلِفٍ وَنُونٍ}", "à la fin du nom", "{ar|عُثْمَانُ}"],
+            ["{ar|وَزْنُ الْفِعْلِ}", "un modèle qui ressemble à un verbe", "{ar|أَحْمَدُ}, {ar|يَزِيدُ}"],
+            ["{ar|الْعَدْلُ}", "un nom détourné d'un autre", "{ar|عُمَرُ}, {ar|زُفَرُ} (modèle {ar|فُعَلُ})"],
+            ["{ar|التَّأْنِيثُ}", "un nom féminin", "{ar|زَيْنَبُ}"],
+            ["{ar|الْعُجْمَةُ}", "un nom d'origine étrangère", "{ar|إِبْرَاهِيمُ}"],
+            [
+              "{ar|التَّرْكِيبُ}",
+              "deux mots soudés en un seul nom",
+              "{ar|مَعْدِيكَرِبُ} (un nom d'homme), {ar|حَضْرَمَوْتُ} (une région du Yémen)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l17.grammar-4#2",
+      "type": "sort",
+      "categories": [ { "ar": "زِيَادَةُ أَلِفٍ وَنُونٍ" }, { "ar": "وَزْنُ الْفِعْلِ" }, { "ar": "الْعَدْلُ" } ],
+      "cards": [
+        { "ar": "عُثْمَانُ", "category": 0 },
+        { "ar": "رَمَضَانُ", "category": 0 },
+        { "ar": "أَحْمَدُ", "category": 1 },
+        { "ar": "يَزِيدُ", "category": 1 },
+        { "ar": "عُمَرُ", "category": 2 },
+        { "ar": "زُفَرُ", "category": 2 }
+      ],
+      "instruction": "Quelle est la raison de forme de ce nom propre ?",
+      "explain": "{ar|عُثْمَانُ} et {ar|رَمَضَانُ} finissent par un alif et un nūn ajoutés ; {ar|أَحْمَدُ} et {ar|يَزِيدُ} ont un modèle de verbe ; {ar|عُمَرُ} et {ar|زُفَرُ} sont détournés (modèle {ar|فُعَلُ})."
+    },
+    {
+      "id": "medine-t4.l17.grammar-4#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle raison de forme a {ar|عُثْمَانُ} ?" },
+      "choices": [
+        { "fr": "Un alif et un nūn ajoutés à la fin" },
+        { "fr": "Le modèle d'un verbe" },
+        { "fr": "L'origine étrangère" }
+      ],
+      "answer": 0,
+      "explain": "{ar|عُثْمَانُ} se termine par un alif et un nūn qui s'ajoutent aux lettres de base."
+    },
+    {
+      "id": "medine-t4.l17.grammar-4#4",
+      "type": "sort",
+      "categories": [ { "ar": "التَّأْنِيثُ" }, { "ar": "الْعُجْمَةُ" }, { "ar": "التَّرْكِيبُ" } ],
+      "cards": [
+        { "ar": "زَيْنَبُ", "category": 0 },
+        { "ar": "حَمْزَةُ", "category": 0 },
+        { "ar": "إِبْرَاهِيمُ", "category": 1 },
+        { "ar": "لَنْدَنُ", "category": 1 },
+        { "ar": "مَعْدِيكَرِبُ", "category": 2 },
+        { "ar": "حَضْرَمَوْتُ", "category": 2 }
+      ],
+      "instruction": "Quelle est la raison de forme de ce nom propre ?",
+      "explain": "{ar|زَيْنَبُ} et {ar|حَمْزَةُ} : le féminin (pour {ar|حَمْزَةُ}, le {ar|ة} de forme : c'est un prénom d'homme) ; {ar|إِبْرَاهِيمُ} et {ar|لَنْدَنُ} : l'origine étrangère (la raison retenue par le professeur pour {ar|لَنْدَنُ}) ; {ar|مَعْدِيكَرِبُ} et {ar|حَضْرَمَوْتُ} : deux mots soudés."
+    },
+    {
+      "id": "medine-t4.l17.grammar-4#5",
+      "type": "spot",
+      "instruction": "Touche les noms qui se terminent par un alif et un nūn ajoutés.",
+      "words": ["سَافَرَ", "عُثْمَانُ", "وَمَرْوَانُ", "إِلَى", "مَكَّةَ."],
+      "answers": [1, 2],
+      "fr": "ʿUthmān et Marwān ont voyagé à La Mecque.",
+      "explain": "{ar|عُثْمَانُ} et {ar|مَرْوَانُ} finissent par un alif et un nūn ({ar|◌َانُ})."
+    },
+    {
+      "id": "medine-t4.l17.grammar-4#6",
+      "type": "true_false",
+      "statement": { "fr": "Le nom {ar|إِبْرَاهِيمُ} a pour raison de forme l'origine étrangère." },
+      "answer": true,
+      "explain": "C'est l'exemple du professeur pour {ar|الْعُجْمَةُ}."
+    },
+    {
+      "id": "medine-t4.l17.grammar-4#7",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:ujma",
+      "distractors": ["w:tanith", "w:tarkib", "w:adl"],
+      "explain": "{ar|الْعُجْمَةُ} : l'origine étrangère (non arabe)."
+    },
+    {
+      "id": "medine-t4.l17.grammar-4#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا الْعِلَّةُ اللَّفْظِيَّةُ فِي إِبْرَاهِيمَ؟",
+      "answers": ["الْعُجْمَةُ"],
+      "fr": "L'origine étrangère.",
+      "instruction": "Réponds en arabe.",
+      "instructionAr": "أَجِبْ بِالْعَرَبِيَّةِ.",
+      "explain": "{ar|إِبْرَاهِيمُ} est un nom d'origine étrangère : {ar|الْعُجْمَةُ}."
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "id": "medine-t4.l17.grammar-11",
+  "type": "grammar",
+  "title": "Le nom propre : les quatre autres raisons",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.l17.grammar-11#1",
+      "type": "tip",
+      "title": "Détourné, ou un alif et un nūn ajoutés",
+      "blocks": [
+        { "type": "paragraph", "text": "Deux autres raisons de forme pour les noms propres :" },
+        {
+          "type": "table",
+          "header": ["La raison de forme", "Exemples du professeur"],
+          "rows": [
+            [
+              "{ar|الْعَدْلُ} : le modèle {ar|فُعَلُ}",
+              "{ar|عُمَرُ}, {ar|زُفَرُ}, {ar|زُحَلُ} (Saturne), {ar|هُبَلُ} (une idole)"
+            ],
+            ["{ar|زِيَادَةُ أَلِفٍ وَنُونٍ}", "{ar|مَرْوَانُ}, {ar|رَمَضَانُ}, {ar|شَعْبَانُ}, {ar|عُثْمَانُ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Règle classique, qui n'est pas dans les diapositives : on dit que {ar|عُمَرُ} est détourné de {ar|عَامِرٌ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l17.grammar-11#2",
+      "type": "tip",
+      "title": "Le modèle d'un verbe, ou deux mots soudés",
+      "blocks": [
+        { "type": "paragraph", "text": "Les deux dernières raisons de forme des noms propres :" },
+        {
+          "type": "table",
+          "header": ["La raison de forme", "Exemples du professeur"],
+          "rows": [
+            ["{ar|وَزْنُ الْفِعْلِ}", "{ar|أَحْمَدُ}, {ar|يَزِيدُ}, {ar|يَعْرُبُ} (un nom d'homme)"],
+            ["{ar|التَّرْكِيبُ}", "{ar|مَعْدِيكَرِبُ} (un nom d'homme), {ar|حَضْرَمَوْتُ} (une région du Yémen)"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l17.grammar-11#3",
+      "type": "sort",
+      "categories": [ { "ar": "التَّرْكِيبُ" }, { "ar": "الْعَدْلُ" }, { "ar": "وَزْنُ الْفِعْلِ" } ],
+      "cards": [
+        { "ar": "مَعْدِيكَرِبُ", "category": 0 },
+        { "ar": "حَضْرَمَوْتُ", "category": 0 },
+        { "ar": "عُمَرُ", "category": 1 },
+        { "ar": "زُحَلُ", "category": 1 },
+        { "ar": "يَعْرُبُ", "category": 2 },
+        { "ar": "يَزِيدُ", "category": 2 }
+      ],
+      "instruction": "Quelle est la raison de forme de ce nom propre ?",
+      "explain": "{ar|مَعْدِيكَرِبُ} et {ar|حَضْرَمَوْتُ} : deux mots soudés ; {ar|عُمَرُ} et {ar|زُحَلُ} : le modèle {ar|فُعَلُ} (détournés) ; {ar|يَعْرُبُ} et {ar|يَزِيدُ} : le modèle d'un verbe."
+    },
+    {
+      "id": "medine-t4.l17.grammar-11#4",
+      "type": "spot",
+      "instruction": "Touche le nom propre détourné.",
+      "words": ["سَافَرَ", "عُمَرُ", "وَمَرْوَانُ", "إِلَى", "مَكَّةَ."],
+      "answers": [1],
+      "fr": "ʿUmar et Marwān ont voyagé à La Mecque.",
+      "explain": "{ar|عُمَرُ} est sur le modèle {ar|فُعَلُ} (détourné) ; {ar|مَرْوَانُ} finit par un alif et un nūn ajoutés."
+    },
+    {
+      "id": "medine-t4.l17.grammar-11#5",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|رَمَضَانُ} est-il diptote ?" },
+      "choices": [
+        { "fr": "C'est un nom propre qui se termine par un alif et un nūn ajoutés" },
+        { "fr": "C'est un nom propre féminin" },
+        { "fr": "C'est un adjectif" }
+      ],
+      "answer": 0,
+      "explain": "{ar|رَمَضَانُ} : le nom propre (raison de sens) et un alif et un nūn ajoutés (raison de forme)."
+    },
+    {
+      "id": "medine-t4.l17.grammar-11#6",
+      "type": "true_false",
+      "statement": { "fr": "{ar|يَزِيدُ} est diptote parce qu'il a le modèle d'un verbe." },
+      "answer": true,
+      "explain": "C'est un exemple du professeur pour {ar|وَزْنُ الْفِعْلِ}."
+    },
+    {
+      "id": "medine-t4.l17.grammar-11#7",
+      "type": "fill_gap",
+      "sentence": "مَعْدِيكَرِبُ: الْعَلَمِيَّةُ وَ{0}.",
+      "fr": "Maʿdīkarib : le nom propre et la composition.",
+      "gaps": [ { "answers": ["التَّرْكِيبُ"] } ],
+      "options": ["التَّرْكِيبُ", "التَّأْنِيثُ", "الْعَدْلُ"],
+      "instruction": "Complète les deux raisons.",
+      "explain": "{ar|مَعْدِيكَرِبُ} est formé de deux mots soudés en un seul nom."
+    },
+    {
+      "id": "medine-t4.l17.grammar-11#8",
+      "type": "question",
+      "prompt": { "fr": "Quelle est l'analyse de {ar|عُمَرَ} dans {ar|سَلَّمْتُ عَلَى عُمَرَ} ?" },
+      "choices": [
+        { "ar": "لِلْعَلَمِيَّةِ وَالْعَدْلِ" },
+        { "ar": "لِلْعَلَمِيَّةِ وَالتَّأْنِيثِ" },
+        { "ar": "لِلْوَصْفِيَّةِ وَالْعَدْلِ" }
+      ],
+      "answer": 0,
+      "explain": "{ar|عُمَرُ} est un nom propre (la raison de sens), détourné (la raison de forme)."
+    },
+    {
+      "id": "medine-t4.l17.grammar-11#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا الْعِلَّةُ اللَّفْظِيَّةُ فِي مَعْدِيكَرِبَ؟",
+      "answers": ["التَّرْكِيبُ"],
+      "fr": "La composition.",
+      "instruction": "Réponds en arabe.",
+      "instructionAr": "أَجِبْ بِالْعَرَبِيَّةِ.",
+      "explain": "{ar|مَعْدِيكَرِبُ} : deux mots soudés, {ar|التَّرْكِيبُ}."
+    }
+  ]
+}
