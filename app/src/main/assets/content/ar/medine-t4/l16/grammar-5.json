@@ -1,0 +1,125 @@
+{
+  "id": "medine-t4.l16.grammar-5",
+  "type": "grammar",
+  "title": "Le verbe à finale défectueuse : la lettre revient",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.l16.grammar-5#1",
+      "type": "tip",
+      "title": "La dernière lettre revient",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "À l'impératif et à l'interdiction (au masculin singulier, comme dans les tableaux du professeur), un verbe à finale défectueuse ({ar|النَّاقِصُ}) perd sa dernière lettre : {ar|اِمْشِ}, {ar|لَا تَنْسَ}, {ar|اِدْعُ}. Quand le nūn d'insistance arrive, **elle revient**, avec une fatha :"
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Dernière lettre de la racine", "Sans le nūn", "Avec le nūn lourd"],
+          "rows": [
+            ["{ar|مَشَى} (marcher)", "{ar|ي}", "{ar|اِمْشِ}", "{ar|اِمْشِيَنَّ}"],
+            ["{ar|نَسِيَ} (oublier)", "{ar|ي}", "{ar|لَا تَنْسَ}", "{ar|لَا تَنْسَيَنَّ}"],
+            ["{ar|دَعَا} (appeler)", "{ar|و}", "{ar|اِدْعُ}", "{ar|اِدْعُوَنَّ}"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "La lettre qui revient est la **dernière lettre de la racine** : un {ar|ي} pour {ar|مَشَى} et {ar|نَسِيَ}, un {ar|و} pour {ar|دَعَا}. Pour un verbe de trois lettres, l'écriture du passé te l'indique : un {ar|ا} final ({ar|دَعَا}, {ar|عَفَا}) annonce un {ar|و} ; un {ar|ى} ({ar|مَشَى}, {ar|سَعَى}, {ar|رَمَى}, {ar|بَنَى}) ou un {ar|يَ} ({ar|نَسِيَ}) annonce un {ar|ي}."
+        },
+        {
+          "type": "resume",
+          "ar": "تُرَدُّ لَامُ الْفِعْلِ النَّاقِصِ عِنْدَ لُحُوقِ نُونِ التَّوْكِيدِ.",
+          "fr": "La dernière lettre du verbe à finale défectueuse revient quand le nūn d'insistance s'y joint."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l16.grammar-5#2",
+      "type": "question",
+      "prompt": { "fr": "Quelle lettre revient à la fin de {ar|اِدْعُ} avec le nūn lourd ?" },
+      "choices": [
+        { "fr": "Un wāw : {ar|اِدْعُوَنَّ}" },
+        { "fr": "Un yā' : {ar|اِدْعِيَنَّ}" },
+        { "fr": "Aucune : {ar|اِدْعَنَّ}" }
+      ],
+      "answer": 0,
+      "explain": "{ar|دَعَا} a pour racine {ar|د} {ar|ع} {ar|و} : c'est un {ar|و} qui revient, avec une fatha."
+    },
+    {
+      "id": "medine-t4.l16.grammar-5#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle lettre revient à la fin de {ar|لَا تَنْسَ} avec le nūn lourd ?" },
+      "choices": [
+        { "fr": "Un yā' : {ar|لَا تَنْسَيَنَّ}" },
+        { "fr": "Un wāw : {ar|لَا تَنْسَوَنَّ}" },
+        { "fr": "Aucune : {ar|لَا تَنْسَنَّ}" }
+      ],
+      "answer": 0,
+      "explain": "{ar|نَسِيَ} a pour racine {ar|ن} {ar|س} {ar|ي} : c'est un {ar|ي} qui revient."
+    },
+    {
+      "id": "medine-t4.l16.grammar-5#4",
+      "type": "fill_gap",
+      "sentence": "{0} إِلَى الْمَسْجِدِ.",
+      "fr": "Marche sans faute vers la mosquée.",
+      "gaps": [ { "answers": ["اِمْشِيَنَّ"] } ],
+      "options": ["اِمْشِيَنَّ", "اِمْشَنَّ", "اِمْشُونَّ"],
+      "instruction": "Complète avec le verbe qui porte le nūn d'insistance.",
+      "instructionAr": "أَكْمِلْ بِالْفِعْلِ الَّذِي لَحِقَتْهُ نُونُ التَّوْكِيدِ.",
+      "explain": "Le {ar|ي} de {ar|مَشَى} revient : {ar|اِمْشِيَنَّ}."
+    },
+    {
+      "id": "medine-t4.l16.grammar-5#5",
+      "type": "sort",
+      "categories": [ { "fr": "un wāw revient" }, { "fr": "un yā' revient" } ],
+      "cards": [
+        { "ar": "اِعْفُ", "category": 0 },
+        { "ar": "اِدْعُ", "category": 0 },
+        { "ar": "اِبْنِ", "category": 1 },
+        { "ar": "اِرْمِ", "category": 1 },
+        { "ar": "اِسْعَ", "category": 1 }
+      ],
+      "instruction": "Quelle lettre revient avec le nūn lourd ?",
+      "explain": "{ar|عَفَا} et {ar|دَعَا} ont un {ar|و} final ; {ar|بَنَى}, {ar|رَمَى} et {ar|سَعَى} ont un {ar|ي} final."
+    },
+    {
+      "id": "medine-t4.l16.grammar-5#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِدْعُ",
+      "answers": ["اِدْعُوَنَّ"],
+      "fr": "appelle !",
+      "instruction": "Écris ce verbe avec le nūn d'insistance lourd.",
+      "instructionAr": "أَكِّدْ هٰذَا الْفِعْلَ بِنُونِ التَّوْكِيدِ الثَّقِيلَةِ.",
+      "explain": "Le {ar|و} revient avec une fatha, puis le nūn lourd : {ar|اِدْعُوَنَّ}."
+    },
+    {
+      "id": "medine-t4.l16.grammar-5#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "لَا تَنْسَ",
+      "answers": ["لَا تَنْسَيَنَّ"],
+      "fr": "n'oublie pas",
+      "instruction": "Écris ce verbe avec le nūn d'insistance lourd.",
+      "instructionAr": "أَكِّدْ هٰذَا الْفِعْلَ بِنُونِ التَّوْكِيدِ الثَّقِيلَةِ.",
+      "explain": "Le {ar|ي} revient : {ar|لَا تَنْسَيَنَّ}."
+    },
+    {
+      "id": "medine-t4.l16.grammar-5#8",
+      "type": "true_false",
+      "statement": {
+        "fr": "Avec le nūn lourd, le verbe à finale défectueuse garde sa dernière lettre supprimée : {ar|اِمْشَنَّ}."
+      },
+      "answer": false,
+      "explain": "Faux : la lettre revient, {ar|اِمْشِيَنَّ}."
+    },
+    {
+      "id": "medine-t4.l16.grammar-5#9",
+      "type": "order",
+      "fr": "N'oublie surtout pas le devoir !",
+      "answers": [["لَا", "تَنْسَيَنَّ", "الْوَاجِبَ"]],
+      "punctuation": "!",
+      "explain": "{ar|لَا تَنْسَيَنَّ} : le {ar|ي} de {ar|نَسِيَ} est revenu."
+    }
+  ]
+}

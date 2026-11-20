@@ -1,0 +1,79 @@
+{
+  "id": "medine-t4.l16.vocab-2",
+  "type": "vocabulary",
+  "title": "Les mots de la prédication",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.l16.vocab-2#1",
+      "type": "tip",
+      "title": "Appeler à Allah",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le texte du livre parle de la **prédication** : appeler les gens à Allah. Voici quatre mots pour en parler."
+        },
+        {
+          "type": "example",
+          "ar": "مِنْ وَاجِبَاتِ الْمُسْلِمِ الدَّعْوَةُ إِلَى اللَّهِ.",
+          "fr": "Parmi les devoirs du musulman, il y a l'appel à Allah."
+        }
+      ]
+    },
+    { "id": "medine-t4.l16.vocab-2#2", "type": "present", "item": "p:dawa-ila-allah" },
+    { "id": "medine-t4.l16.vocab-2#3", "type": "present", "item": "w:munkar" },
+    {
+      "id": "medine-t4.l16.vocab-2#4",
+      "type": "question",
+      "prompt": { "ar": "مَا ضِدُّ الْمُنْكَرِ؟" },
+      "choices": [ { "ar": "الْمَعْرُوفُ" }, { "ar": "الْقَسَمُ" }, { "ar": "الْجَوَابُ" } ],
+      "answer": 0,
+      "hint": "Quel est le contraire de {ar|الْمُنْكَرُ} ?",
+      "explain": "Le tableau du professeur donne {ar|الْمُنْكَرُ} comme contraire de {ar|الْمَعْرُوفُ}."
+    },
+    { "id": "medine-t4.l16.vocab-2#5", "type": "present", "item": "w:shirk" },
+    { "id": "medine-t4.l16.vocab-2#6", "type": "present", "item": "w:bidaa-innovation" },
+    {
+      "id": "medine-t4.l16.vocab-2#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["p:dawa-ila-allah", "w:munkar", "w:shirk", "w:bidaa-innovation"]
+    },
+    {
+      "id": "medine-t4.l16.vocab-2#8",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|الدَّعْوَةُ إِلَى اللَّهِ} ?" },
+      "choices": [
+        { "fr": "L'appel à Allah, la prédication" },
+        { "fr": "Le serment par Allah" },
+        { "fr": "Le jeûne pour Allah" }
+      ],
+      "answer": 0,
+      "explain": "{ar|دَعَا إِلَى} : « il a appelé à »."
+    },
+    {
+      "id": "medine-t4.l16.vocab-2#9",
+      "type": "true_false",
+      "statement": { "fr": "Le blâmable ({ar|الْمُنْكَرُ}) a pour contraire le convenable ({ar|الْمَعْرُوفُ})." },
+      "answer": true,
+      "explain": "C'est le couple du verset du texte : {ar|تَأْمُرُونَ بِالْمَعْرُوفِ وَتَنْهَوْنَ عَنِ الْمُنْكَرِ}."
+    },
+    {
+      "id": "medine-t4.l16.vocab-2#10",
+      "type": "question",
+      "prompt": { "ar": "مَا جَمْعُ بِدْعَةٍ؟" },
+      "choices": [ { "ar": "بِدَعٌ" }, { "ar": "كُتُبٌ" }, { "ar": "أَسْمَاءٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le pluriel de {ar|بِدْعَةٌ} ?",
+      "explain": "{ar|بِدْعَةٌ} a pour pluriel {ar|بِدَعٌ}."
+    },
+    {
+      "id": "medine-t4.l16.vocab-2#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "le blâmable",
+      "answers": ["الْمُنْكَرُ"],
+      "explain": "{ar|الْمُنْكَرُ} : ce qui est désapprouvé."
+    }
+  ]
+}

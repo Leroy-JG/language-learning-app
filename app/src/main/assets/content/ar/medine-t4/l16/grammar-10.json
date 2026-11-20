@@ -1,0 +1,134 @@
+{
+  "id": "medine-t4.l16.grammar-10",
+  "type": "grammar",
+  "title": "Deux remarques du professeur",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.l16.grammar-10#1",
+      "type": "tip",
+      "title": "Première remarque : {ar|أُفٍّ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Après les exercices, le professeur invite à « réfléchir » ({ar|تَأَمَّلْ}) sur deux points du texte. Le premier : {ar|أُفٍّ}, dans {ar|فَلَا تَقُلْ لَهُمَا أُفٍّ}."
+        },
+        {
+          "type": "table",
+          "header": ["Morceau", "Ce que cela veut dire"],
+          "rows": [
+            ["{ar|أُفٍّ}", "Pouah !"],
+            ["{ar|اسْمُ فِعْلٍ مُضَارِعٍ}", "un nom de verbe, au sens du présent"],
+            ["{ar|بِمَعْنَى أَتَضَجَّرُ}", "au sens de « je suis excédé »"]
+          ]
+        }
+      ]
+    },
+    { "id": "medine-t4.l16.grammar-10#2", "type": "present", "item": "w:ism-fil" },
+    {
+      "id": "medine-t4.l16.grammar-10#3",
+      "type": "question",
+      "prompt": { "fr": "Qu'est-ce que {ar|أُفٍّ} d'après le professeur ?" },
+      "choices": [
+        { "fr": "Un nom de verbe, au sens du présent {ar|أَتَضَجَّرُ}" },
+        { "fr": "Un verbe au passé" },
+        { "fr": "Une préposition" }
+      ],
+      "answer": 0,
+      "explain": "{ar|أُفٍّ} tient la place du verbe {ar|أَتَضَجَّرُ} (« je suis excédé »), mais ce n'est pas un verbe : il ne se conjugue pas."
+    },
+    {
+      "id": "medine-t4.l16.grammar-10#4",
+      "type": "tip",
+      "title": "Deuxième remarque : {ar|بَلْ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le second point : {ar|بَلْ} dans {ar|أَمْوَاتًا بَلْ أَحْيَاءٌ} (Coran 3:169, « ne les crois pas morts, mais bien vivants »). Le professeur lit {ar|بَلْ أَحْيَاءٌ} comme {ar|بَلْ هُمْ أَحْيَاءٌ}, une phrase :"
+        },
+        {
+          "type": "table",
+          "header": ["Le professeur dit", "Ce que cela veut dire"],
+          "rows": [
+            ["{ar|إِذَا جَاءَتْ بَلْ قَبْلَ الْجُمْلَةِ}", "quand {ar|بَلْ} vient devant une phrase"],
+            [
+              "{ar|فَهِيَ حَرْفُ ابْتِدَاءٍ وَتُفِيدُ الْإِضْرَابَ}",
+              "c'est une particule d'ouverture, qui donne le renoncement ({ar|الْإِضْرَابُ})"
+            ]
+          ]
+        }
+      ]
+    },
+    { "id": "medine-t4.l16.grammar-10#5", "type": "present", "item": "p:harf-ibtida" },
+    { "id": "medine-t4.l16.grammar-10#6", "type": "present", "item": "w:idrab" },
+    {
+      "id": "medine-t4.l16.grammar-10#7",
+      "type": "question",
+      "prompt": { "fr": "Que fait {ar|بَلْ} devant une phrase ?" },
+      "choices": [
+        { "fr": "Elle laisse de côté ce qui précède pour dire autre chose" },
+        { "fr": "Elle met le verbe au jussif" },
+        { "fr": "Elle exprime la condition" }
+      ],
+      "answer": 0,
+      "explain": "C'est le sens du mot {ar|الْإِضْرَابُ} : on renonce à ce qu'on vient de dire."
+    },
+    { "id": "medine-t4.l16.grammar-10#8", "type": "present", "item": "w:ibtali" },
+    { "id": "medine-t4.l16.grammar-10#9", "type": "present", "item": "w:intiqali" },
+    {
+      "id": "medine-t4.l16.grammar-10#10",
+      "type": "tip",
+      "title": "Les deux sortes de renoncement",
+      "blocks": [
+        { "type": "paragraph", "text": "Le professeur distingue deux sortes de {ar|الْإِضْرَابُ} :" },
+        {
+          "type": "table",
+          "header": ["Sorte", "Exemple du professeur", "Sens"],
+          "rows": [
+            [
+              "{ar|إِبْطَالِيٌّ} (d'annulation)",
+              "{ar|أَمْوَاتًا بَلْ أَحْيَاءٌ}",
+              "on **annule** ce qui précède : pas morts, mais vivants (Coran 3:169)"
+            ],
+            [
+              "{ar|اِنْتِقَالِيٌّ} (de passage)",
+              "{ar|بَلْ تُؤْثِرُونَ الْحَيَاةَ الدُّنْيَا}",
+              "on **passe** à un autre propos : « mais vous préférez la vie d'ici-bas » (Coran 87:16)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l16.grammar-10#11",
+      "type": "question",
+      "prompt": { "fr": "Quelle sorte de renoncement est {ar|أَمْوَاتًا بَلْ أَحْيَاءٌ} ?" },
+      "choices": [ { "fr": "D'annulation : on annule « morts »" }, { "fr": "De passage : on passe à un autre propos" } ],
+      "answer": 0,
+      "explain": "Le professeur l'appelle {ar|إِبْطَالِيٌّ} : {ar|بَلْ} annule l'idée « ils sont morts »."
+    },
+    {
+      "id": "medine-t4.l16.grammar-10#12",
+      "type": "question",
+      "prompt": { "fr": "Quelle sorte de renoncement est {ar|بَلْ تُؤْثِرُونَ الْحَيَاةَ الدُّنْيَا} ?" },
+      "choices": [ { "fr": "De passage : on passe à un autre propos" }, { "fr": "D'annulation : on annule ce qui précède" } ],
+      "answer": 0,
+      "explain": "Le professeur l'appelle {ar|اِنْتِقَالِيٌّ} : {ar|بَلْ} ne corrige rien, elle passe à un autre propos."
+    },
+    {
+      "id": "medine-t4.l16.grammar-10#13",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|فَلَا تَقُلْ لَهُمَا أُفٍّ}, le mot {ar|أُفٍّ} est un verbe au passé." },
+      "answer": false,
+      "explain": "Faux : c'est un nom de verbe, au sens du présent {ar|أَتَضَجَّرُ}."
+    },
+    {
+      "id": "medine-t4.l16.grammar-10#14",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Non, mais ils sont vivants. (avec {ar|بَلْ})",
+      "answers": ["بَلْ هُمْ أَحْيَاءٌ.", "بَلْ أَحْيَاءٌ."],
+      "explain": "{ar|بَلْ} devant une phrase : {ar|بَلْ هُمْ أَحْيَاءٌ} (le professeur supprime {ar|هُمْ} dans le verset)."
+    }
+  ]
+}

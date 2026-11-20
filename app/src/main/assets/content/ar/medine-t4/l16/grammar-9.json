@@ -1,0 +1,153 @@
+{
+  "id": "medine-t4.l16.grammar-9",
+  "type": "grammar",
+  "title": "Quand le nūn est interdit",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.l16.grammar-9#1",
+      "type": "tip",
+      "title": "Une condition manque : pas de nūn",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans la réponse d'un serment, si l'une des trois conditions manque, le nūn n'est **pas** permis (c'est la règle du professeur). Il donne un exemple pour chaque condition manquante :"
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "Pourquoi pas de nūn ?"],
+          "rows": [
+            ["{ar|وَاللَّهِ لَا أَخْرُجُ}", "elle est niée ({ar|مَنْفِيٌّ})"],
+            ["{ar|وَاللَّهِ لَأُحِبُّكَ}", "le verbe dit le moment présent ({ar|لِلْحَالِ}) : « je t'aime »"],
+            [
+              "{ar|وَاللَّهِ لَإِلَى الْمُدِيرِ أَشْكُوكَ}",
+              "des mots s'intercalent entre le {ar|لَ} et le verbe : « c'est au directeur que je me plaindrai de toi »"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Ici, {ar|الْحَالُ} veut dire « le moment présent » (et non « l'état » du chapitre 14)."
+        },
+        {
+          "type": "resume",
+          "ar": "لَا يَجُوزُ تَوْكِيدُهُ إِذَا فُقِدَ أَحَدُ هٰذِهِ الشُّرُوطِ.",
+          "fr": "Le nūn n'est pas permis quand l'une de ces conditions manque ({ar|فُقِدَ} : il a manqué)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l16.grammar-9#2",
+      "type": "tip",
+      "title": "Un autre séparateur : {ar|سَوْفَ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le petit mot {ar|سَوْفَ} peut lui aussi s'intercaler entre le {ar|لَ} et le verbe. Alors, pas de nūn non plus (on le verra dans le texte du livre) :"
+        },
+        { "type": "example", "ar": "وَاللَّهِ لَسَوْفَ أَكْتُبُ.", "fr": "Par Allah, j'écrirai bientôt." },
+        {
+          "type": "note",
+          "text": "Ce point n'est pas dans les diapositives : c'est une règle classique, que le texte du livre applique."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l16.grammar-9#3",
+      "type": "sort",
+      "categories": [ { "fr": "elle est niée" }, { "fr": "elle dit le moment présent" }, { "fr": "un mot s'intercale" } ],
+      "cards": [
+        { "ar": "وَاللَّهِ لَا أَكْذِبُ.", "category": 0 },
+        { "ar": "وَاللَّهِ لَا أَنْسَى الْوَاجِبَ.", "category": 0 },
+        { "ar": "وَاللَّهِ لَأَعْرِفُكَ.", "category": 1 },
+        { "ar": "وَاللَّهِ لَأُحِبُّ الْمَسْجِدَ.", "category": 1 },
+        { "ar": "وَاللَّهِ لَفِي الْمَسْجِدِ أَدْرُسُ.", "category": 2 },
+        { "ar": "وَاللَّهِ لَسَوْفَ أَنْجَحُ.", "category": 2 }
+      ],
+      "instruction": "Pourquoi n'y a-t-il pas de nūn dans cette phrase ?",
+      "explain": "{ar|لَا} : la négation. {ar|أَعْرِفُ} et {ar|أُحِبُّ} : le moment présent. {ar|فِي الْمَسْجِدِ} et {ar|سَوْفَ} : un mot entre le lām et le verbe."
+    },
+    {
+      "id": "medine-t4.l16.grammar-9#4",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi n'y a-t-il pas de nūn dans {ar|وَاللَّهِ لَا أَخْرُجُ} ?" },
+      "choices": [ { "fr": "La phrase est niée" }, { "fr": "La phrase est au passé" }, { "fr": "Un mot s'intercale" } ],
+      "answer": 0,
+      "explain": "La réponse du serment doit être affirmative ({ar|مُثْبَتٌ}) ; ici elle est niée ({ar|مَنْفِيٌّ})."
+    },
+    {
+      "id": "medine-t4.l16.grammar-9#5",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi n'y a-t-il pas de nūn dans {ar|وَاللَّهِ لَأُحِبُّكَ} ?" },
+      "choices": [
+        { "fr": "Le verbe dit le moment présent" },
+        { "fr": "La phrase est niée" },
+        { "fr": "Le verbe est un impératif" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur : {ar|لِكَوْنِهِ لِلْحَالِ}. Le nūn demande un sens tourné vers l'avenir."
+    },
+    {
+      "id": "medine-t4.l16.grammar-9#6",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|وَاللَّهِ لَأُحِبُّكَ}, on ajoute le nūn si l'on veut insister." },
+      "answer": false,
+      "explain": "Faux : le verbe dit le moment présent, le nūn n'est pas permis."
+    },
+    {
+      "id": "medine-t4.l16.grammar-9#7",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi n'y a-t-il pas de nūn dans {ar|وَاللَّهِ لَإِلَى الْمُدِيرِ أَشْكُوكَ} ?" },
+      "choices": [
+        { "fr": "Des mots s'intercalent entre le lām et le verbe" },
+        { "fr": "La phrase est niée" },
+        { "fr": "Le verbe est au passé" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur : {ar|لِكَوْنِهِ مَفْصُولًا مِنْ لَامِ الْجَوَابِ}. Le sens est futur, mais le séparateur empêche le nūn."
+    },
+    {
+      "id": "medine-t4.l16.grammar-9#8",
+      "type": "fill_gap",
+      "sentence": "وَاللَّهِ لَا {0} إِلَى هُنَاكَ.",
+      "fr": "Par Allah, je n'irai pas là-bas.",
+      "gaps": [ { "answers": ["أَذْهَبُ"] } ],
+      "options": ["أَذْهَبُ", "أَذْهَبَنَّ", "نَذْهَبُونَ"],
+      "instruction": "Complète avec le bon verbe.",
+      "explain": "La phrase est niée : pas de nūn."
+    },
+    {
+      "id": "medine-t4.l16.grammar-9#9",
+      "type": "fill_gap",
+      "sentence": "وَاللَّهِ {0} إِلَى هُنَاكَ.",
+      "fr": "Par Allah, j'irai là-bas sans faute.",
+      "gaps": [ { "answers": ["لَأَذْهَبَنَّ"] } ],
+      "options": ["لَأَذْهَبَنَّ", "لَأَذْهَبُ", "لَا أَذْهَبُ"],
+      "instruction": "Complète avec le bon verbe.",
+      "explain": "Affirmatif et tourné vers l'avenir, avec le lām juste devant le verbe : le nūn est obligatoire."
+    },
+    {
+      "id": "medine-t4.l16.grammar-9#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Par Allah, je ne sortirai pas.",
+      "answers": [
+        "وَاللَّهِ لَا أَخْرُجُ.",
+        "وَاللَّهِ لَنْ أَخْرُجَ.",
+        "بِاللَّهِ لَا أَخْرُجُ.",
+        "تَاللَّهِ لَا أَخْرُجُ.",
+        "بِاللَّهِ لَنْ أَخْرُجَ.",
+        "تَاللَّهِ لَنْ أَخْرُجَ."
+      ],
+      "explain": "C'est l'exemple du professeur : la phrase est niée, donc pas de nūn."
+    },
+    {
+      "id": "medine-t4.l16.grammar-9#11",
+      "type": "order",
+      "fr": "Par Allah, c'est au directeur que je me plaindrai de toi.",
+      "answers": [["وَاللَّهِ", "لَإِلَى", "الْمُدِيرِ", "أَشْكُوكَ"]],
+      "punctuation": ".",
+      "explain": "Le lām est collé à {ar|إِلَى} : il est séparé du verbe, donc pas de nūn."
+    }
+  ]
+}

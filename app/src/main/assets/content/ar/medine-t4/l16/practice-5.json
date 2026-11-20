@@ -1,0 +1,118 @@
+{
+  "id": "medine-t4.l16.practice-5",
+  "type": "grammar",
+  "title": "Exercice 3 : le serment (1 à 4)",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l16.practice-5#1",
+      "type": "tip",
+      "title": "Exercice 3 du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre demande : {ar|اِجْعَلِ الْفِعْلَ فِي كُلِّ جُمْلَةٍ مِمَّا يَأْتِي جَوَابًا لِلْقَسَمِ، وَغَيِّرْ مَا يَلْزَمُ} : « mets le verbe de chaque phrase en réponse d'un serment, et change ce qu'il faut »."
+        },
+        {
+          "type": "paragraph",
+          "text": "Pour chaque phrase : 1. ajoute le serment {ar|وَاللَّهِ} ; 2. regarde si les trois conditions sont réunies (affirmative, tournée vers l'avenir, rien entre le lām et le verbe) : alors le verbe prend le {ar|لَ} de la réponse et le nūn. Si une condition manque, le verbe ne reçoit pas de nūn ; pour une phrase affirmative qui dit le moment présent, le professeur garde pourtant le {ar|لَ} ({ar|وَاللَّهِ لَأُحِبُّكَ}), alors qu'une phrase niée n'en a pas."
+        },
+        {
+          "type": "note",
+          "text": "{ar|دَخَّنَ} veut dire « fumer » ; {ar|التَّنَابُزُ بِالْأَلْقَابِ} : « se lancer des sobriquets les uns aux autres ». Voici les quatre premières phrases."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l16.practice-5#2",
+      "type": "question",
+      "prompt": {
+        "fr": "Phrase 1 : {ar|أَجْتَهِدُ مِنَ الْأُسْبُوعِ الْقَادِمِ} (« je ferai des efforts dès la semaine prochaine ») : que devient le verbe dans la réponse du serment ?"
+      },
+      "choices": [
+        { "fr": "Il prend le lām et le nūn : affirmatif et tourné vers l'avenir" },
+        { "fr": "Il ne change pas : la phrase est niée" },
+        { "fr": "Il ne change pas : il dit le moment présent" }
+      ],
+      "answer": 0,
+      "explain": "« Dès la semaine prochaine » : c'est l'avenir ; la phrase est affirmative et rien ne sépare le lām du verbe."
+    },
+    {
+      "id": "medine-t4.l16.practice-5#3",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Par Allah, je ferai des efforts dès la semaine prochaine.",
+      "answers": [
+        "وَاللَّهِ لَأَجْتَهِدَنَّ مِنَ الْأُسْبُوعِ الْقَادِمِ.",
+        "بِاللَّهِ لَأَجْتَهِدَنَّ مِنَ الْأُسْبُوعِ الْقَادِمِ.",
+        "تَاللَّهِ لَأَجْتَهِدَنَّ مِنَ الْأُسْبُوعِ الْقَادِمِ."
+      ],
+      "explain": "{ar|لَأَجْتَهِدَنَّ} : le lām de la réponse, le présent et le nūn lourd, avec une fatha."
+    },
+    {
+      "id": "medine-t4.l16.practice-5#4",
+      "type": "question",
+      "prompt": {
+        "fr": "Phrase 2 : {ar|لَا أُدَخِّنُ} (« je ne fume pas ») : pourquoi le verbe ne change-t-il pas dans le serment ?"
+      },
+      "choices": [ { "fr": "La phrase est niée" }, { "fr": "La phrase est au passé" }, { "fr": "Un mot s'intercale" } ],
+      "answer": 0,
+      "explain": "Le serment est nié : on ajoute seulement {ar|وَاللَّهِ}."
+    },
+    {
+      "id": "medine-t4.l16.practice-5#5",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Par Allah, je ne fume pas.",
+      "answers": ["وَاللَّهِ لَا أُدَخِّنُ.", "بِاللَّهِ لَا أُدَخِّنُ.", "تَاللَّهِ لَا أُدَخِّنُ."],
+      "explain": "Phrase niée : ni lām, ni nūn."
+    },
+    {
+      "id": "medine-t4.l16.practice-5#6",
+      "type": "true_false",
+      "statement": { "fr": "Dans les phrases 1 et 3, le nūn est obligatoire ; dans les phrases 2 et 4, il n'est pas permis." },
+      "answer": true,
+      "explain": "1 et 3 : affirmatives et tournées vers l'avenir. 2 : niée. 4 : elle dit le moment présent."
+    },
+    {
+      "id": "medine-t4.l16.practice-5#7",
+      "type": "question",
+      "prompt": {
+        "fr": "Phrase 3 : {ar|نَزُورُكَ غَدًا} (« nous te rendrons visite demain ») : quelle est la réponse du serment ?"
+      },
+      "choices": [ { "ar": "لَنَزُورَنَّكَ غَدًا" }, { "ar": "لَا نَزُورُكَ غَدًا" }, { "ar": "لَنَزُورُكَ غَدًا" } ],
+      "answer": 0,
+      "explain": "Affirmatif et futur (« demain ») : le nūn lourd s'ajoute au verbe, avant le pronom {ar|كَ}."
+    },
+    {
+      "id": "medine-t4.l16.practice-5#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Par Allah, nous te rendrons visite demain.",
+      "answers": ["وَاللَّهِ لَنَزُورَنَّكَ غَدًا.", "بِاللَّهِ لَنَزُورَنَّكَ غَدًا.", "تَاللَّهِ لَنَزُورَنَّكَ غَدًا."],
+      "explain": "Le nūn lourd touche le verbe ; le pronom {ar|كَ} vient après."
+    },
+    {
+      "id": "medine-t4.l16.practice-5#9",
+      "type": "question",
+      "prompt": {
+        "fr": "Phrase 4 : {ar|أَكْرَهُ التَّنَابُزَ بِالْأَلْقَابِ} (« je déteste qu'on se lance des sobriquets ») : pourquoi pas de nūn ?"
+      },
+      "choices": [ { "fr": "Le verbe dit le moment présent" }, { "fr": "La phrase est niée" }, { "fr": "Un mot s'intercale" } ],
+      "answer": 0,
+      "explain": "Détester est un sentiment du présent : {ar|لِكَوْنِهِ لِلْحَالِ}."
+    },
+    {
+      "id": "medine-t4.l16.practice-5#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Par Allah, je déteste qu'on se lance des sobriquets.",
+      "answers": [
+        "وَاللَّهِ لَأَكْرَهُ التَّنَابُزَ بِالْأَلْقَابِ.",
+        "بِاللَّهِ لَأَكْرَهُ التَّنَابُزَ بِالْأَلْقَابِ.",
+        "تَاللَّهِ لَأَكْرَهُ التَّنَابُزَ بِالْأَلْقَابِ."
+      ],
+      "explain": "Le lām de la réponse, mais pas de nūn : le verbe dit le moment présent."
+    }
+  ]
+}

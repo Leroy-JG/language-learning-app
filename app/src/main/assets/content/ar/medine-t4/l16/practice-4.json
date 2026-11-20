@@ -1,0 +1,116 @@
+{
+  "id": "medine-t4.l16.practice-4",
+  "type": "grammar",
+  "title": "Exercice 2 : « ne fais pas ça ! »",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l16.practice-4#1",
+      "type": "tip",
+      "title": "Exercice oral du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre propose un jeu à deux. Un étudiant dit à l'autre : {ar|لَا تَفْعَلْ كَذَا} (« ne fais pas ça »), et l'autre répond par un serment : {ar|وَاللَّهِ لَأَفْعَلَنَّ كَذَا}. Puis le premier dit {ar|اِفْعَلْ كَذَا} (« fais ça »), et l'autre refuse : {ar|وَاللَّهِ لَا أَفْعَلُ كَذَا}. Voici l'exemple du livre :"
+        },
+        {
+          "type": "table",
+          "header": ["Le premier dit", "L'autre répond"],
+          "rows": [
+            ["{ar|لَا تَجْلِسْ هُنَا}", "{ar|وَاللَّهِ لَأَجْلِسَنَّ هُنَا}"],
+            ["{ar|اِجْلِسْ هُنَا}", "{ar|وَاللَّهِ لَا أَجْلِسُ هُنَا}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Dans la première réponse, le serment est affirmatif et tourné vers l'avenir : nūn obligatoire. Dans la seconde, il est nié : pas de nūn."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l16.practice-4#2",
+      "type": "fill_gap",
+      "sentence": "وَاللَّهِ {0} هُنَا.",
+      "fr": "— N'entre pas ici ! — Par Allah, j'entrerai ici !",
+      "gaps": [ { "answers": ["لَأَدْخُلَنَّ"] } ],
+      "options": ["لَأَدْخُلَنَّ", "لَا أَدْخُلُ", "أَدْخُلُ"],
+      "instruction": "Complète la réponse.",
+      "explain": "On refuse un interdit : serment affirmatif, avec le nūn."
+    },
+    {
+      "id": "medine-t4.l16.practice-4#3",
+      "type": "fill_gap",
+      "sentence": "وَاللَّهِ لَا {0} هُنَا.",
+      "fr": "— Entre ici ! — Par Allah, je n'entrerai pas ici !",
+      "gaps": [ { "answers": ["أَدْخُلُ"] } ],
+      "options": ["أَدْخُلُ", "أَدْخُلَنَّ", "نَدْخُلُ"],
+      "instruction": "Complète la réponse.",
+      "explain": "On refuse un ordre : serment nié, sans nūn."
+    },
+    {
+      "id": "medine-t4.l16.practice-4#4",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "— N'ouvre pas la fenêtre ! — Par Allah, je l'ouvrirai !",
+      "answers": [
+        "وَاللَّهِ لَأَفْتَحَنَّهَا.",
+        "وَاللَّهِ لَأَفْتَحَنَّ النَّافِذَةَ.",
+        "بِاللَّهِ لَأَفْتَحَنَّهَا.",
+        "تَاللَّهِ لَأَفْتَحَنَّهَا.",
+        "بِاللَّهِ لَأَفْتَحَنَّ النَّافِذَةَ.",
+        "تَاللَّهِ لَأَفْتَحَنَّ النَّافِذَةَ."
+      ],
+      "explain": "Le nūn touche le verbe, puis vient le pronom {ar|هَا} : {ar|لَأَفْتَحَنَّهَا}."
+    },
+    {
+      "id": "medine-t4.l16.practice-4#5",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "— Bois ! — Par Allah, je ne bois pas.",
+      "answers": ["وَاللَّهِ لَا أَشْرَبُ.", "بِاللَّهِ لَا أَشْرَبُ.", "تَاللَّهِ لَا أَشْرَبُ."],
+      "explain": "Serment nié : pas de nūn."
+    },
+    {
+      "id": "medine-t4.l16.practice-4#6",
+      "type": "question",
+      "prompt": {
+        "fr": "Pourquoi dit-on {ar|وَاللَّهِ لَأَجْلِسَنَّ هُنَا} avec un nūn, et {ar|وَاللَّهِ لَا أَجْلِسُ هُنَا} sans nūn ?"
+      },
+      "choices": [
+        { "fr": "La première réponse est affirmative, la seconde est niée" },
+        { "fr": "La première est au passé" },
+        { "fr": "La seconde est un impératif" }
+      ],
+      "answer": 0,
+      "explain": "Le nūn est obligatoire dans un serment affirmatif tourné vers l'avenir ; il n'est pas permis dans un serment nié."
+    },
+    {
+      "id": "medine-t4.l16.practice-4#7",
+      "type": "sort",
+      "categories": [ { "fr": "avec le nūn : {ar|وَاللَّهِ لَأَفْعَلَنَّ}" }, { "fr": "sans nūn : {ar|وَاللَّهِ لَا أَفْعَلُ}" } ],
+      "cards": [
+        { "fr": "« Ne sors pas ! » : je sors quand même", "category": 0 },
+        { "fr": "« Sors ! » : je refuse", "category": 1 },
+        { "fr": "« N'ouvre pas ! » : je l'ouvre quand même", "category": 0 },
+        { "fr": "« Ouvre ! » : je refuse", "category": 1 }
+      ],
+      "instruction": "Quelle réponse donne-t-on ?",
+      "explain": "Désobéir à un interdit : j'agis quand même (serment affirmatif, nūn). Refuser un ordre : serment nié, sans nūn."
+    },
+    {
+      "id": "medine-t4.l16.practice-4#8",
+      "type": "true_false",
+      "statement": { "fr": "Pour refuser un ordre comme {ar|اِفْعَلْ}, on répond {ar|وَاللَّهِ لَا أَفْعَلُ}, sans nūn." },
+      "answer": true,
+      "explain": "Le serment est nié : le nūn n'est pas permis."
+    },
+    {
+      "id": "medine-t4.l16.practice-4#9",
+      "type": "order",
+      "fr": "Par Allah, j'entrerai ici !",
+      "answers": [["وَاللَّهِ", "لَأَدْخُلَنَّ", "هُنَا"]],
+      "punctuation": "!",
+      "explain": "Serment affirmatif : le nūn est obligatoire."
+    }
+  ]
+}

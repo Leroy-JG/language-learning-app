@@ -1,0 +1,147 @@
+{
+  "id": "medine-t4.l16.grammar-8",
+  "type": "grammar",
+  "title": "La réponse d'un serment : le nūn est obligatoire",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.l16.grammar-8#1",
+      "type": "tip",
+      "title": "Un serment et sa réponse",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au tome 3, tu as vu le {ar|وَ} de serment ({ar|وَاوُ الْقَسَمِ}). Un serment a deux parties : l'outil du serment, puis sa **réponse**, ce qu'on affirme sous serment."
+        },
+        {
+          "type": "table",
+          "header": ["Partie", "Exemple"],
+          "rows": [
+            ["l'outil du serment : {ar|وَاللَّهِ}", "« par Allah »"],
+            ["la réponse du serment : {ar|لَأَذْهَبَنَّ}", "« j'irai sans faute »"]
+          ]
+        },
+        { "type": "example", "ar": "وَاللَّهِ لَأَذْهَبَنَّ.", "fr": "Par Allah, j'irai sans faute." },
+        {
+          "type": "note",
+          "text": "Le {ar|ت} de {ar|وَتَاللَّهِ} (verset 21:57) est une autre lettre de serment, qui se met presque toujours devant le nom d'Allah."
+        }
+      ]
+    },
+    { "id": "medine-t4.l16.grammar-8#2", "type": "present", "item": "p:jawab-qasam" },
+    { "id": "medine-t4.l16.grammar-8#3", "type": "present", "item": "p:lam-jawab" },
+    {
+      "id": "medine-t4.l16.grammar-8#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|وَاللَّهِ لَأَكْتُبَنَّ}, quelle est la réponse du serment ?" },
+      "choices": [ { "fr": "{ar|لَأَكْتُبَنَّ}" }, { "fr": "{ar|وَاللَّهِ}" }, { "fr": "Il n'y a pas de réponse" } ],
+      "answer": 0,
+      "explain": "{ar|وَاللَّهِ} est l'outil du serment ; {ar|لَأَكْتُبَنَّ} est sa réponse : le {ar|لَ} de la réponse, le verbe et le nūn."
+    },
+    { "id": "medine-t4.l16.grammar-8#5", "type": "present", "item": "w:muthbat" },
+    { "id": "medine-t4.l16.grammar-8#6", "type": "present", "item": "w:fasil" },
+    {
+      "id": "medine-t4.l16.grammar-8#7",
+      "type": "tip",
+      "title": "Les trois conditions",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand le présent est la réponse d'un serment, le nūn est **obligatoire**, à trois conditions :"
+        },
+        {
+          "type": "table",
+          "header": ["Condition", "Ce que cela veut dire"],
+          "rows": [
+            ["{ar|مُثْبَتًا}", "la phrase est affirmative, sans négation"],
+            ["{ar|مُسْتَقْبَلًا}", "le verbe parle de l'avenir"],
+            [
+              "{ar|غَيْرَ مَفْصُولٍ عَنْ لَامِ الْجَوَابِ بِفَاصِلٍ}",
+              "aucun mot ne s'intercale entre le {ar|لَ} de la réponse et le verbe"
+            ]
+          ]
+        },
+        {
+          "type": "example",
+          "ar": "وَتَاللَّهِ لَأَكِيدَنَّ أَصْنَامَكُمْ",
+          "fr": "Par Allah, j'userai d'un stratagème contre vos idoles ! (Coran 21:57)"
+        },
+        {
+          "type": "note",
+          "text": "Le nūn d'insistance rend le présent purement tourné vers l'avenir (Ibn Hishām) : c'est pourquoi la réponse doit être {ar|مُسْتَقْبَلًا}, et pourquoi {ar|لَأُحِبُّكَ} (« je t'aime », au présent) n'en prend pas."
+        },
+        {
+          "type": "note",
+          "text": "Ici {ar|لَأَكِيدَنَّ} vient de {ar|كَادَ يَكِيدُ} (« user de ruse ») ; ce n'est pas {ar|كَادَ يَكَادُ} (« faillir »), le verbe de la famille de {ar|عَسَى} vu au tome 2."
+        },
+        {
+          "type": "resume",
+          "ar": "يَجِبُ تَوْكِيدُهُ إِذَا وَقَعَ جَوَابًا لِلْقَسَمِ.",
+          "fr": "Le nūn d'insistance est obligatoire quand le verbe est la réponse d'un serment."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l16.grammar-8#8",
+      "type": "spot",
+      "instruction": "Touche le verbe qui porte le nūn d'insistance.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي لَحِقَتْهُ نُونُ التَّوْكِيدِ.",
+      "words": ["وَتَاللَّهِ", "لَأَكِيدَنَّ", "أَصْنَامَكُمْ"],
+      "answers": [1],
+      "fr": "Par Allah, j'userai d'un stratagème contre vos idoles !",
+      "explain": "{ar|لَأَكِيدَنَّ} : {ar|لَ} + le verbe + le nūn lourd."
+    },
+    {
+      "id": "medine-t4.l16.grammar-8#9",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi le nūn est-il obligatoire dans {ar|وَاللَّهِ لَأَذْهَبَنَّ} ?" },
+      "choices": [
+        {
+          "fr": "C'est la réponse d'un serment : affirmative, tournée vers l'avenir, sans mot entre le lām et le verbe"
+        },
+        { "fr": "C'est un impératif" },
+        { "fr": "Il y a un {ar|إِمَّا} de condition" }
+      ],
+      "answer": 0,
+      "explain": "Les trois conditions sont réunies : affirmatif, futur, rien entre le lām et le verbe."
+    },
+    {
+      "id": "medine-t4.l16.grammar-8#10",
+      "type": "fill_gap",
+      "sentence": "وَاللَّهِ {0} إِلَى الْمَسْجِدِ غَدًا.",
+      "fr": "Par Allah, j'irai demain à la mosquée.",
+      "gaps": [ { "answers": ["لَأَذْهَبَنَّ"] } ],
+      "options": ["لَأَذْهَبَنَّ", "لَا أَذْهَبُ", "أَذْهَبُ"],
+      "instruction": "Complète avec la réponse du serment.",
+      "instructionAr": "أَكْمِلْ بِجَوَابِ الْقَسَمِ.",
+      "explain": "Affirmatif, futur, le {ar|لَ} juste devant le verbe : le nūn est obligatoire."
+    },
+    {
+      "id": "medine-t4.l16.grammar-8#11",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|وَاللَّهِ لَأَكْتُبَنَّ}, la réponse du serment est affirmative et parle de l'avenir." },
+      "answer": true,
+      "explain": "Aucune négation, et le sens est futur : les deux premières conditions sont réunies."
+    },
+    {
+      "id": "medine-t4.l16.grammar-8#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Par Allah, je lirai ce livre sans faute.",
+      "answers": [
+        "وَاللَّهِ لَأَقْرَأَنَّ هٰذَا الْكِتَابَ.",
+        "بِاللَّهِ لَأَقْرَأَنَّ هٰذَا الْكِتَابَ.",
+        "تَاللَّهِ لَأَقْرَأَنَّ هٰذَا الْكِتَابَ."
+      ],
+      "explain": "{ar|لَأَقْرَأَنَّ} : le {ar|لَ} de la réponse, le présent {ar|أَقْرَأُ} et le nūn lourd, avec une fatha."
+    },
+    {
+      "id": "medine-t4.l16.grammar-8#13",
+      "type": "order",
+      "fr": "Par Allah, nous irons à la mosquée.",
+      "answers": [["وَاللَّهِ", "لَنَذْهَبَنَّ", "إِلَى", "الْمَسْجِدِ"]],
+      "punctuation": ".",
+      "explain": "Le serment, puis la réponse avec le nūn, puis la suite."
+    }
+  ]
+}

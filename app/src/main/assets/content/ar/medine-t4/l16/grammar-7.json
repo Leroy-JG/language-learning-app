@@ -1,0 +1,115 @@
+{
+  "id": "medine-t4.l16.grammar-7",
+  "type": "grammar",
+  "title": "Après le {ar|إِمَّا} de condition",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.l16.grammar-7#1",
+      "type": "tip",
+      "title": "Un autre {ar|إِمَّا}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tu connais {ar|إِمَّا وَإِمَّا} (« soit… soit… »). Il existe un autre {ar|إِمَّا}, qui exprime une **condition** : c'est {ar|إِنْ} (« si ») renforcé par un {ar|مَا} ajouté ({ar|مَا الزَّائِدَةُ}). Le professeur le dit ainsi :"
+        },
+        {
+          "type": "table",
+          "header": ["Morceau", "Ce que cela veut dire"],
+          "rows": [
+            ["{ar|إِمَّا الشَّرْطِيَّةُ}", "le {ar|إِمَّا} de condition"],
+            [
+              "{ar|وَهِيَ إِنْ أُكِّدَتْ بِمَا الزَّائِدَةِ}",
+              "c'est {ar|إِنْ}, appuyé par le {ar|مَا} ajouté ({ar|أُكِّدَتْ} : il a été appuyé)"
+            ]
+          ]
+        }
+      ]
+    },
+    { "id": "medine-t4.l16.grammar-7#2", "type": "present", "item": "w:imma-shartiyya" },
+    {
+      "id": "medine-t4.l16.grammar-7#3",
+      "type": "tip",
+      "title": "Le nūn est presque obligatoire",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand le présent suit ce {ar|إِمَّا}, le nūn est **presque obligatoire**. Le professeur cite le verset 17:23, où l'on parle des parents (début du verset) :"
+        },
+        {
+          "type": "example",
+          "ar": "إِمَّا يَبْلُغَنَّ عِنْدَكَ الْكِبَرَ أَحَدُهُمَا أَوْ كِلَاهُمَا",
+          "fr": "Si l'un d'eux ou les deux atteignent auprès de toi la vieillesse… (Coran 17:23 ; le verset continue : « ne leur dis pas “Pouah !” »)"
+        },
+        {
+          "type": "resume",
+          "ar": "تَوْكِيدُهُ قَرِيبٌ مِنَ الْوَاجِبِ إِذَا وَقَعَ بَعْدَ إِمَّا الشَّرْطِيَّةِ.",
+          "fr": "Le nūn d'insistance est presque obligatoire quand le verbe vient après le {ar|إِمَّا} de condition."
+        },
+        {
+          "type": "note",
+          "text": "Le tableau du professeur traduit {ar|الْكِبَرُ} par « la vieillesse » (contraire {ar|الصِّغَرُ}) ; la carte du tome 2 le traduit « l'âge adulte »."
+        },
+        {
+          "type": "note",
+          "text": "{ar|يَبْلُغَنَّ} est au singulier : le sujet est {ar|أَحَدُهُمَا} (« l'un d'eux »), qui vient après lui ; le nūn touche donc le verbe et la fatha reste."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l16.grammar-7#4",
+      "type": "spot",
+      "instruction": "Touche le verbe qui porte le nūn d'insistance.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي لَحِقَتْهُ نُونُ التَّوْكِيدِ.",
+      "words": ["إِمَّا", "يَبْلُغَنَّ", "عِنْدَكَ", "الْكِبَرَ", "أَحَدُهُمَا"],
+      "answers": [1],
+      "fr": "Si l'un d'eux atteint auprès de toi la vieillesse",
+      "explain": "{ar|يَبْلُغَنَّ} : le présent de {ar|بَلَغَ} avec le nūn lourd, après {ar|إِمَّا}."
+    },
+    {
+      "id": "medine-t4.l16.grammar-7#5",
+      "type": "question",
+      "prompt": { "fr": "Quand le nūn est-il presque obligatoire ?" },
+      "choices": [
+        { "fr": "Après le {ar|إِمَّا} de condition" },
+        { "fr": "Après {ar|إِمَّا وَإِمَّا} (« soit… soit… »)" },
+        { "fr": "Après {ar|لَمْ}" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur dit : {ar|بَعْدَ إِمَّا الشَّرْطِيَّةِ}. Le {ar|إِمَّا} de « soit… soit… » est un autre mot."
+    },
+    {
+      "id": "medine-t4.l16.grammar-7#6",
+      "type": "fill_gap",
+      "sentence": "إِمَّا {0} زَيْدٌ إِلَى السُّوقِ فَاذْهَبْ مَعَهُ.",
+      "fr": "Si jamais Zayd va au marché, va avec lui.",
+      "gaps": [ { "answers": ["يَذْهَبَنَّ"] } ],
+      "options": ["يَذْهَبَنَّ", "ذَهَبَ", "يَذْهَبُونَ"],
+      "instruction": "Complète avec le verbe qui porte le nūn d'insistance.",
+      "instructionAr": "أَكْمِلْ بِالْفِعْلِ الَّذِي لَحِقَتْهُ نُونُ التَّوْكِيدِ.",
+      "explain": "Après {ar|إِمَّا} de condition, le présent prend le nūn : {ar|يَذْهَبَنَّ}."
+    },
+    {
+      "id": "medine-t4.l16.grammar-7#7",
+      "type": "true_false",
+      "statement": { "fr": "Après le {ar|إِمَّا} de condition, le nūn d'insistance est interdit." },
+      "answer": false,
+      "explain": "Faux : il est presque obligatoire."
+    },
+    {
+      "id": "medine-t4.l16.grammar-7#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Si tu étudies (avec le nūn d'insistance), tu réussiras.",
+      "answers": ["إِمَّا تَدْرُسَنَّ تَنْجَحْ.", "إِمَّا تَدْرُسَنَّ فَسَتَنْجَحُ."],
+      "explain": "{ar|إِمَّا} + le présent avec le nūn ; la réponse {ar|تَنْجَحْ} est au jussif. {ar|فَسَتَنْجَحُ} est aussi juste : une réponse liée par {ar|فَ}, au futur."
+    },
+    {
+      "id": "medine-t4.l16.grammar-7#9",
+      "type": "order",
+      "fr": "Si l'un d'eux ou les deux atteignent auprès de toi la vieillesse",
+      "answers": [["إِمَّا", "يَبْلُغَنَّ", "عِنْدَكَ", "الْكِبَرَ", "أَحَدُهُمَا", "أَوْ", "كِلَاهُمَا"]],
+      "explain": "C'est le début du verset 17:23."
+    }
+  ]
+}

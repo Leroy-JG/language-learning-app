@@ -1,0 +1,125 @@
+{
+  "id": "medine-t4.l16.practice-2",
+  "type": "grammar",
+  "title": "Appuyer les verbes (2)",
+  "icon": "star",
+  "screens": [
+    {
+      "id": "medine-t4.l16.practice-2#1",
+      "type": "tip",
+      "title": "Les sept autres verbes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Les sept autres verbes de la liste : trois verbes à finale défectueuse ({ar|اِجْرِ}, {ar|لَا تَبْكِ}, {ar|لَا تَشْكُ}), puis le duel, le féminin singulier, le pluriel féminin et le pluriel masculin."
+        },
+        {
+          "type": "paragraph",
+          "text": "Pour la finale défectueuse, rappelle-toi : la dernière lettre de la racine revient. {ar|جَرَى} vient de {ar|ج} {ar|ر} {ar|ي}, {ar|بَكَى} de {ar|ب} {ar|ك} {ar|ي}, {ar|شَكَا} de {ar|ش} {ar|ك} {ar|و}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l16.practice-2#2",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِجْرِ",
+      "answers": ["اِجْرِيَنَّ"],
+      "fr": "cours !",
+      "instruction": "Écris ce verbe avec le nūn d'insistance lourd.",
+      "instructionAr": "أَكِّدْ هٰذَا الْفِعْلَ بِنُونِ التَّوْكِيدِ الثَّقِيلَةِ.",
+      "explain": "Le {ar|ي} de {ar|جَرَى} revient, avec une fatha : {ar|اِجْرِيَنَّ}."
+    },
+    {
+      "id": "medine-t4.l16.practice-2#3",
+      "type": "typing",
+      "ask": "question",
+      "question": "لَا تَبْكِ",
+      "answers": ["لَا تَبْكِيَنَّ"],
+      "fr": "ne pleure pas",
+      "instruction": "Écris ce verbe avec le nūn d'insistance lourd.",
+      "instructionAr": "أَكِّدْ هٰذَا الْفِعْلَ بِنُونِ التَّوْكِيدِ الثَّقِيلَةِ.",
+      "explain": "Le {ar|ي} de {ar|بَكَى} revient : {ar|لَا تَبْكِيَنَّ}."
+    },
+    {
+      "id": "medine-t4.l16.practice-2#4",
+      "type": "question",
+      "prompt": { "fr": "Quelle lettre revient à la fin de {ar|لَا تَشْكُ} avec le nūn lourd ?" },
+      "choices": [ { "fr": "Un wāw" }, { "fr": "Un yā'" }, { "fr": "Aucune" } ],
+      "answer": 0,
+      "explain": "{ar|شَكَا} a pour racine {ar|ش} {ar|ك} {ar|و} : c'est un {ar|و} qui revient."
+    },
+    {
+      "id": "medine-t4.l16.practice-2#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "لَا تَشْكُ",
+      "answers": ["لَا تَشْكُوَنَّ"],
+      "fr": "ne te plains pas",
+      "instruction": "Écris ce verbe avec le nūn d'insistance lourd.",
+      "instructionAr": "أَكِّدْ هٰذَا الْفِعْلَ بِنُونِ التَّوْكِيدِ الثَّقِيلَةِ.",
+      "explain": "Le {ar|و} revient : {ar|لَا تَشْكُوَنَّ}."
+    },
+    {
+      "id": "medine-t4.l16.practice-2#6",
+      "type": "question",
+      "prompt": { "fr": "Quel est {ar|تُسَافِرَانِ} (« vous deux voyagez ») avec le nūn lourd ?" },
+      "choices": [ { "ar": "تُسَافِرَانِّ" }, { "ar": "تُسَافِرْنَانِّ" }, { "ar": "تُسَافِرُنَّ" } ],
+      "answer": 0,
+      "explain": "Le nūn du duel est supprimé, l'alif reste et le nūn lourd prend une kasra : {ar|تُسَافِرَانِّ}."
+    },
+    {
+      "id": "medine-t4.l16.practice-2#7",
+      "type": "question",
+      "prompt": { "fr": "Quel est {ar|تَشْرَبِينَ} (« tu bois », à une femme) avec le nūn lourd ?" },
+      "choices": [ { "ar": "تَشْرَبِنَّ" }, { "ar": "تَشْرَبَانِّ" }, { "ar": "تَشْرَبْنَانِّ" } ],
+      "answer": 0,
+      "explain": "Le nūn et le yā' sont supprimés ; la kasra reste : {ar|تَشْرَبِنَّ}."
+    },
+    {
+      "id": "medine-t4.l16.practice-2#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَضْرِبْنَ",
+      "answers": ["تَضْرِبْنَانِّ"],
+      "fr": "vous frappez (mesdames)",
+      "instruction": "Écris ce verbe avec le nūn d'insistance lourd.",
+      "instructionAr": "أَكِّدْ هٰذَا الْفِعْلَ بِنُونِ التَّوْكِيدِ الثَّقِيلَةِ.",
+      "explain": "Le nūn des femmes reste, une alif s'ajoute : {ar|تَضْرِبْنَانِّ}."
+    },
+    {
+      "id": "medine-t4.l16.practice-2#9",
+      "type": "fill_gap",
+      "sentence": "لَا {0} هُنَا.",
+      "fr": "Ne sortez surtout pas ici, vous, les hommes !",
+      "gaps": [ { "answers": ["تَخْرُجُنَّ"] } ],
+      "options": ["تَخْرُجُنَّ", "تَخْرُجْنَانِّ", "تَخْرُجَانِّ"],
+      "instruction": "Complète avec le verbe qui porte le nūn d'insistance.",
+      "instructionAr": "أَكْمِلْ بِالْفِعْلِ الَّذِي لَحِقَتْهُ نُونُ التَّوْكِيدِ.",
+      "explain": "{ar|لَا تَخْرُجُوا} + nūn lourd : le wāw est supprimé, la damma reste."
+    },
+    {
+      "id": "medine-t4.l16.practice-2#10",
+      "type": "true_false",
+      "statement": { "fr": "Avec le nūn lourd, le yā' de {ar|اِجْرِ} revient : {ar|اِجْرِيَنَّ}." },
+      "answer": true,
+      "explain": "C'est la règle du professeur : {ar|تُرَدُّ لَامُ الْفِعْلِ النَّاقِصِ}."
+    },
+    {
+      "id": "medine-t4.l16.practice-2#11",
+      "type": "order",
+      "fr": "Ne sortez surtout pas de la maison !",
+      "answers": [["لَا", "تَخْرُجُنَّ", "مِنَ", "الْبَيْتِ"]],
+      "punctuation": "!",
+      "explain": "{ar|تَخْرُجُنَّ} : le pluriel masculin appuyé."
+    },
+    {
+      "id": "medine-t4.l16.practice-2#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ne pleure surtout pas !",
+      "answers": ["لَا تَبْكِيَنَّ."],
+      "explain": "Le {ar|ي} de {ar|بَكَى} est revenu."
+    }
+  ]
+}

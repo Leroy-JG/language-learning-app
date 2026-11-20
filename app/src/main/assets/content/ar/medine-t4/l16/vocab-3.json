@@ -1,0 +1,84 @@
+{
+  "id": "medine-t4.l16.vocab-3",
+  "type": "vocabulary",
+  "title": "Le lion et ses crocs",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.l16.vocab-3#1",
+      "type": "tip",
+      "title": "Un lion et ses crocs",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le vers du texte parle d'un lion qui montre ses crocs. Trois mots du tableau du professeur, avec leurs synonymes, leurs contraires et leurs pluriels."
+        }
+      ]
+    },
+    { "id": "medine-t4.l16.vocab-3#2", "type": "present", "item": "w:layth" },
+    { "id": "medine-t4.l16.vocab-3#3", "type": "present", "item": "w:nab-fang" },
+    {
+      "id": "medine-t4.l16.vocab-3#4",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ لَيْثٍ؟" },
+      "choices": [ { "ar": "أَسَدٌ" }, { "ar": "كَلْبٌ" }, { "ar": "جَمَلٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le synonyme de {ar|لَيْثٌ} ?",
+      "explain": "Le professeur donne {ar|أَسَدٌ} comme synonyme de {ar|لَيْثٌ} : les deux veulent dire « un lion »."
+    },
+    { "id": "medine-t4.l16.vocab-3#5", "type": "present", "item": "w:bariz-2" },
+    {
+      "id": "medine-t4.l16.vocab-3#6",
+      "type": "question",
+      "prompt": { "ar": "مَا ضِدُّ بَارِزٍ؟" },
+      "choices": [ { "ar": "خَفِيٌّ" }, { "ar": "ظَاهِرٌ" }, { "ar": "كَبِيرٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le contraire de {ar|بَارِزٌ} ?",
+      "explain": "{ar|خَفِيٌّ} veut dire « caché ». {ar|ظَاهِرٌ} est un synonyme de {ar|بَارِزٌ}, pas son contraire."
+    },
+    {
+      "id": "medine-t4.l16.vocab-3#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:layth", "w:nab-fang", "w:bariz-2"]
+    },
+    {
+      "id": "medine-t4.l16.vocab-3#8",
+      "type": "question",
+      "prompt": { "ar": "مَا جَمْعُ نَابٍ؟" },
+      "choices": [ { "ar": "أَنْيَابٌ" }, { "ar": "كُتُبٌ" }, { "ar": "أَسْمَاءٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le pluriel de {ar|نَابٌ} ?",
+      "explain": "Le tableau donne deux pluriels : {ar|أَنْيَابٌ} et {ar|نُيُوبٌ}."
+    },
+    {
+      "id": "medine-t4.l16.vocab-3#9",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ نَابٍ؟" },
+      "choices": [ { "ar": "سِنٌّ" }, { "ar": "قَدَمٌ" }, { "ar": "يَدٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le synonyme de {ar|نَابٌ} ?",
+      "explain": "Ici, {ar|سِنٌّ} veut dire « une dent » : le professeur le donne comme synonyme de {ar|نَابٌ}."
+    },
+    {
+      "id": "medine-t4.l16.vocab-3#10",
+      "type": "true_false",
+      "statement": { "fr": "Les crocs du lion sont saillants : {ar|نُيُوبُ الْأَسَدِ بَارِزَةٌ}." },
+      "answer": true,
+      "explain": "{ar|نُيُوبٌ} est le pluriel de {ar|نَابٌ} ; {ar|بَارِزَةٌ} est le féminin de {ar|بَارِزٌ}."
+    },
+    {
+      "id": "medine-t4.l16.vocab-3#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les crocs du lion sont saillants.",
+      "answers": [
+        "نُيُوبُ الْأَسَدِ بَارِزَةٌ.",
+        "نُيُوبُ اللَّيْثِ بَارِزَةٌ.",
+        "أَنْيَابُ الْأَسَدِ بَارِزَةٌ.",
+        "أَنْيَابُ اللَّيْثِ بَارِزَةٌ."
+      ],
+      "explain": "Le pluriel {ar|نُيُوبٌ} est annexé à {ar|الْأَسَدِ} ; {ar|بَارِزَةٌ} s'accorde au féminin."
+    }
+  ]
+}
