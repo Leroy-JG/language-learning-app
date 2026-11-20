@@ -1,0 +1,148 @@
+{
+  "id": "medine-t4.l17.grammar-8",
+  "type": "grammar",
+  "title": "La fatha, la kasra et le tanwin",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.l17.grammar-8#1",
+      "type": "tip",
+      "title": "Les deux règles du diptote",
+      "blocks": [
+        { "type": "paragraph", "text": "Que change le diptote ? Le professeur donne deux règles :" },
+        { "type": "example", "ar": "لَا يَقْبَلُ التَّنْوِينَ.", "fr": "Il n'accepte pas le tanwin." },
+        {
+          "type": "example",
+          "ar": "لَا يَقْبَلُ الْكَسْرَةَ فِي الْجَرِّ مَا لَمْ يُضَفْ إِلَى اسْمٍ آخَرَ أَوْ تَدْخُلْ عَلَيْهِ الْ.",
+          "fr": "Il n'accepte pas la kasra au génitif, tant qu'il n'est pas annexé à un autre nom et que l'article {ar|الْ} n'entre pas sur lui."
+        },
+        {
+          "type": "resume",
+          "ar": "لَا يَقْبَلُ الِاسْمُ الْمَمْنُوعُ مِنَ الصَّرْفِ التَّنْوِينَ.",
+          "fr": "Le nom diptote n'accepte pas le tanwin."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l17.grammar-8#2",
+      "type": "tip",
+      "title": "La kasra revient : les exemples du professeur",
+      "blocks": [
+        { "type": "paragraph", "text": "Compare le même diptote, {ar|أَكْبَرُ}, dans trois phrases :" },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "سَلَّمْتُ عَلَى أَكْبَرَ مِنْ زَيْدٍ", "fr": "J'ai salué quelqu'un de plus grand que Zayd" },
+              "to": { "ar": "سَلَّمْتُ عَلَى الْأَكْبَرِ", "fr": "J'ai salué le plus grand" },
+              "label": "avec l'article : la kasra"
+            },
+            {
+              "from": { "ar": "سَلَّمْتُ عَلَى أَكْبَرَ مِنْ زَيْدٍ", "fr": "J'ai salué quelqu'un de plus grand que Zayd" },
+              "to": { "ar": "سَلَّمْتُ عَلَى أَكْبَرِ الطُّلَّابِ", "fr": "J'ai salué le plus grand des étudiants" },
+              "label": "premier terme d'une annexion : la kasra"
+            }
+          ]
+        },
+        { "type": "paragraph", "text": "Et le diptote {ar|مَدَارِسُ} (des écoles), dans trois phrases :" },
+        {
+          "type": "table",
+          "header": ["La phrase", "Sens", "Pourquoi cette fin ?"],
+          "rows": [
+            [
+              "{ar|دَرَسْتُ فِي مَدَارِسَ كَثِيرَةٍ.}",
+              "J'ai étudié dans beaucoup d'écoles.",
+              "ni article ni annexion : la fatha"
+            ],
+            [
+              "{ar|دَرَسْتُ فِي مَدَارِسِ الْمَمْلَكَةِ.}",
+              "J'ai étudié dans les écoles du royaume.",
+              "premier terme d'une annexion : la kasra"
+            ],
+            [
+              "{ar|دَرَسْتُ فِي كَثِيرٍ مِنَ الْمَدَارِسِ.}",
+              "J'ai étudié dans beaucoup d'écoles.",
+              "l'article : la kasra"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l17.grammar-8#3",
+      "type": "sort",
+      "categories": [ { "fr": "la fatha, sans tanwin" }, { "fr": "la kasra" } ],
+      "cards": [
+        { "ar": "فِي مَدَارِسَ كَثِيرَةٍ", "category": 0 },
+        { "ar": "مِنْ مَسَاجِدَ كَبِيرَةٍ", "category": 0 },
+        { "ar": "عَلَى أَحْمَدَ", "category": 0 },
+        { "ar": "فِي الْمَسَاجِدِ", "category": 1 },
+        { "ar": "فِي مَسَاجِدِ الْمَدِينَةِ", "category": 1 },
+        { "ar": "مَعَ أَكْبَرِ الطُّلَّابِ", "category": 1 }
+      ],
+      "instruction": "Quelle fin prend le diptote dans cette phrase ?",
+      "explain": "Sans article ni annexion : la fatha. Avec l'article, ou comme premier terme d'une annexion : la kasra."
+    },
+    {
+      "id": "medine-t4.l17.grammar-8#4",
+      "type": "spot",
+      "instruction": "Touche le nom diptote qui a gardé la fatha.",
+      "words": ["سَافَرْتُ", "مَعَ", "أَحْمَدَ", "إِلَى", "مَدَارِسِ", "الْمَدِينَةِ."],
+      "answers": [2],
+      "fr": "J'ai voyagé avec Aḥmad vers les écoles de la ville.",
+      "explain": "{ar|أَحْمَدَ} est seul, sans article ni annexion : fatha. {ar|مَدَارِسِ} est premier terme d'une annexion : kasra."
+    },
+    {
+      "id": "medine-t4.l17.grammar-8#5",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|أَكْبَرِ} a-t-il une kasra dans {ar|سَلَّمْتُ عَلَى أَكْبَرِ الطُّلَّابِ} ?" },
+      "choices": [
+        { "fr": "Il est premier terme d'une annexion" },
+        { "fr": "Il a perdu sa raison de sens" },
+        { "fr": "Il a pris le tanwin" }
+      ],
+      "answer": 0,
+      "explain": "Un diptote annexé à un autre nom retrouve la kasra."
+    },
+    {
+      "id": "medine-t4.l17.grammar-8#6",
+      "type": "true_false",
+      "statement": { "fr": "Au nominatif, un diptote perd aussi sa damma." },
+      "answer": false,
+      "explain": "Faux : au nominatif, il garde sa damma ; il perd seulement le tanwin."
+    },
+    {
+      "id": "medine-t4.l17.grammar-8#7",
+      "type": "spot",
+      "instruction": "Touche le nom diptote qui a pris la kasra.",
+      "words": ["سَافَرْتُ", "مَعَ", "أَحْمَدَ", "إِلَى", "مَدَارِسِ", "الْمَدِينَةِ."],
+      "answers": [4],
+      "fr": "J'ai voyagé avec Aḥmad vers les écoles de la ville.",
+      "explain": "{ar|مَدَارِسِ} est annexé à {ar|الْمَدِينَةِ} : il retrouve la kasra."
+    },
+    {
+      "id": "medine-t4.l17.grammar-8#8",
+      "type": "question",
+      "prompt": { "fr": "Quelle fin a {ar|مَدَارِسُ} dans {ar|دَرَسْتُ فِي مَدَارِسَ كَثِيرَةٍ} ?" },
+      "choices": [ { "fr": "La fatha, sans tanwin" }, { "fr": "La kasra et le tanwin" }, { "fr": "La kasra, sans tanwin" } ],
+      "answer": 0,
+      "explain": "Ni article ni annexion : la fatha, et jamais de tanwin."
+    },
+    {
+      "id": "medine-t4.l17.grammar-8#9",
+      "type": "order",
+      "fr": "J'ai salué le plus grand des étudiants.",
+      "answers": [["سَلَّمْتُ", "عَلَى", "أَكْبَرِ", "الطُّلَّابِ"]],
+      "punctuation": ".",
+      "explain": "{ar|أَكْبَرِ} est premier terme d'une annexion : kasra."
+    },
+    {
+      "id": "medine-t4.l17.grammar-8#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai étudié dans les écoles du royaume.",
+      "answers": ["دَرَسْتُ فِي مَدَارِسِ الْمَمْلَكَةِ."],
+      "explain": "C'est l'exemple du professeur : {ar|مَدَارِسِ} est annexé à {ar|الْمَمْلَكَةِ} (« le royaume »)."
+    }
+  ]
+}

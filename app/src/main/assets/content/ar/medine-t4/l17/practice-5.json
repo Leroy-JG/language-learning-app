@@ -1,0 +1,128 @@
+{
+  "id": "medine-t4.l17.practice-5",
+  "type": "grammar",
+  "title": "À la kasra, et le mot « jawārin »",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.l17.practice-5#1",
+      "type": "tip",
+      "title": "Exercices 4 et 5 : mettre le diptote à la kasra",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Exercice 4 : « mets le diptote au génitif avec la kasra » dans {ar|نَزَلْنَا فِي فَنَادِقَ} (« nous sommes descendus dans des hôtels »). Pour cela, on met l'article, ou on annexe le mot à un autre nom."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "نَزَلْنَا فِي فَنَادِقَ", "fr": "nous sommes descendus dans des hôtels" },
+              "to": { "ar": "نَزَلْنَا فِي الْفَنَادِقِ", "fr": "nous sommes descendus dans les hôtels" },
+              "label": "avec l'article"
+            },
+            {
+              "from": { "ar": "نَزَلْنَا فِي فَنَادِقَ", "fr": "nous sommes descendus dans des hôtels" },
+              "to": {
+                "ar": "نَزَلْنَا فِي فَنَادِقِ الْمَدِينَةِ",
+                "fr": "nous sommes descendus dans les hôtels de la ville"
+              },
+              "label": "avec l'annexion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l17.practice-5#2",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Nous sommes descendus dans les hôtels.",
+      "answers": ["نَزَلْنَا فِي الْفَنَادِقِ."],
+      "explain": "Avec l'article, {ar|فَنَادِقُ} retrouve la kasra."
+    },
+    {
+      "id": "medine-t4.l17.practice-5#3",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Nous sommes descendus dans les hôtels de la ville.",
+      "answers": ["نَزَلْنَا فِي فَنَادِقِ الْمَدِينَةِ."],
+      "explain": "{ar|فَنَادِقِ} est premier terme de l'annexion : kasra."
+    },
+    {
+      "id": "medine-t4.l17.practice-5#4",
+      "type": "tip",
+      "title": "Exercice 5 : le mot {ar|جَوَارٍ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre demande d'employer {ar|جَوَارٍ} (des jeunes filles, le pluriel de {ar|جَارِيَةٌ}) dans trois phrases : au nominatif, à l'accusatif et au génitif. C'est un pluriel de la forme {ar|مَفَاعِلُ} dont la lettre finale est un yā' défectueux : tu connais son comportement."
+        },
+        {
+          "type": "table",
+          "header": ["Le cas", "Exemple", "Sens"],
+          "rows": [
+            [
+              "le nominatif",
+              "{ar|فِي الْبَيْتِ جَوَارٍ كَثِيرَةٌ.}",
+              "Il y a beaucoup de jeunes filles dans la maison."
+            ],
+            ["l'accusatif", "{ar|رَأَيْتُ جَوَارِيَ كَثِيرَةً.}", "J'ai vu beaucoup de jeunes filles."],
+            ["le génitif", "{ar|سَلَّمْتُ عَلَى جَوَارٍ كَثِيرَةٍ.}", "J'ai salué beaucoup de jeunes filles."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l17.practice-5#5",
+      "type": "sort",
+      "categories": [ { "fr": "le nominatif" }, { "fr": "l'accusatif" }, { "fr": "le génitif" } ],
+      "cards": [
+        { "ar": "فِي الْبَيْتِ جَوَارٍ كَثِيرَةٌ.", "category": 0 },
+        { "ar": "جَاءَتْ جَوَارٍ كَثِيرَةٌ.", "category": 0 },
+        { "ar": "رَأَيْتُ جَوَارِيَ كَثِيرَةً.", "category": 1 },
+        { "ar": "عَرَفْتُ جَوَارِيَ كَثِيرَةً.", "category": 1 },
+        { "ar": "سَلَّمْتُ عَلَى جَوَارٍ كَثِيرَةٍ.", "category": 2 },
+        { "ar": "جَلَسْتُ مَعَ جَوَارٍ كَثِيرَةٍ.", "category": 2 }
+      ],
+      "instruction": "À quel cas est {ar|جَوَارٍ} ou {ar|جَوَارِيَ} ?",
+      "explain": "Le yā' ne revient qu'à l'accusatif. Le nominatif et le génitif se distinguent par le reste de la phrase (le sujet, la préposition)."
+    },
+    {
+      "id": "medine-t4.l17.practice-5#6",
+      "type": "fill_gap",
+      "sentence": "رَأَيْتُ {0} كَثِيرَةً.",
+      "fr": "J'ai vu beaucoup de jeunes filles.",
+      "gaps": [ { "answers": ["جَوَارِيَ"] } ],
+      "options": ["جَوَارِيَ", "جَوَارٍ", "جَارِيَةً"],
+      "instruction": "Complète avec la bonne forme.",
+      "explain": "Complément d'objet : accusatif, donc le yā' revient avec la fatha."
+    },
+    {
+      "id": "medine-t4.l17.practice-5#7",
+      "type": "fill_gap",
+      "sentence": "سَلَّمْتُ عَلَى {0} كَثِيرَةٍ.",
+      "fr": "J'ai salué beaucoup de jeunes filles.",
+      "gaps": [ { "answers": ["جَوَارٍ"] } ],
+      "options": ["جَوَارٍ", "جَارِيَةٍ", "جَوَارِيَ"],
+      "instruction": "Complète avec la bonne forme.",
+      "explain": "Après {ar|عَلَى}, le pluriel est au génitif : le yā' tombe et on met un tanwin."
+    },
+    {
+      "id": "medine-t4.l17.practice-5#8",
+      "type": "order",
+      "fr": "Il y a beaucoup de jeunes filles dans la maison.",
+      "answers": [["فِي", "الْبَيْتِ", "جَوَارٍ", "كَثِيرَةٌ"]],
+      "punctuation": ".",
+      "explain": "Le sujet {ar|جَوَارٍ} est au nominatif : le yā' tombe."
+    },
+    {
+      "id": "medine-t4.l17.practice-5#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai vu beaucoup de jeunes filles.",
+      "answers": ["رَأَيْتُ جَوَارِيَ كَثِيرَةً."],
+      "explain": "À l'accusatif, {ar|جَوَارِيَ} garde son yā' et n'a pas de tanwin."
+    }
+  ]
+}

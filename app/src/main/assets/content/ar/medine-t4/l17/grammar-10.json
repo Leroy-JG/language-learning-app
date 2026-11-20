@@ -1,0 +1,144 @@
+{
+  "id": "medine-t4.l17.grammar-10",
+  "type": "grammar",
+  "title": "Le nom propre féminin ou étranger",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.l17.grammar-10#1",
+      "type": "tip",
+      "title": "Le nom propre féminin",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un nom propre **féminin** est diptote (raisons : le nom propre et le féminin). Le professeur distingue trois cas :"
+        },
+        {
+          "type": "table",
+          "header": ["Le nom", "Le mot est féminin ?", "La personne est féminine ?"],
+          "rows": [
+            ["{ar|آمِنَةُ}", "oui (il se termine par {ar|ة})", "oui"],
+            ["{ar|زَيْنَبُ}", "non (aucun signe du féminin)", "oui"],
+            ["{ar|حَمْزَةُ}", "oui (il se termine par {ar|ة})", "non : c'est un homme"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans les trois cas, le nom est diptote : le féminin peut être dans le mot, dans la personne, ou dans les deux."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l17.grammar-10#2",
+      "type": "tip",
+      "title": "Une exception : le féminin de trois lettres",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un nom propre féminin de **trois lettres dont la deuxième n'a pas de voyelle** (un sukūn au milieu) peut prendre le tanwin ou non : {ar|هِنْدٌ} ou {ar|هِنْدُ}, {ar|دَعْدٌ} ou {ar|دَعْدُ}, {ar|رِيمٌ} ou {ar|رِيمُ}."
+        },
+        {
+          "type": "example",
+          "ar": "جَازَ صَرْفُهُ وَمَنْعُهُ وَصَرْفُهُ أَوْلَى.",
+          "fr": "On peut le mettre avec le tanwin ou sans tanwin, et le tanwin est préférable."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l17.grammar-10#3",
+      "type": "tip",
+      "title": "Le nom propre étranger",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un nom propre d'**origine étrangère** est diptote : {ar|إِبْرَاهِيمُ}, {ar|بَاكِسْتَانُ}, {ar|لَنْدَنُ}. Une exception : un nom étranger **masculin** de trois lettres, dont la deuxième n'a pas de voyelle, garde le tanwin :"
+        },
+        {
+          "type": "table",
+          "header": ["Le nom", "Sens"],
+          "rows": [
+            ["{ar|نُوحٌ}", "Noé"],
+            ["{ar|شِيثٌ}", "Seth"],
+            ["{ar|لُوطٌ}", "Lot"],
+            ["{ar|جُرْجٌ}", "Georges"],
+            ["{ar|حَانٌ}", "un khan"],
+            ["{ar|شَاهٌ}", "un chah (le nom d'un étudiant, dans le texte)"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Si ce nom étranger de trois lettres est **féminin**, il est diptote : {ar|بَلْخُ} (une ville d'Afghanistan), {ar|حِمْصُ} (Homs), {ar|نِيسُ} (Nice, en France), {ar|مُوشُ} (Muş, en Turquie)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l17.grammar-10#4",
+      "type": "sort",
+      "categories": [ { "fr": "il n'a pas de tanwin" }, { "fr": "il garde le tanwin" } ],
+      "cards": [
+        { "ar": "آمِنَةُ", "category": 0 },
+        { "ar": "زَيْنَبُ", "category": 0 },
+        { "ar": "حَمْزَةُ", "category": 0 },
+        { "ar": "نُوحٌ", "category": 1 },
+        { "ar": "لُوطٌ", "category": 1 },
+        { "ar": "جُرْجٌ", "category": 1 }
+      ],
+      "instruction": "Ce nom propre prend-il le tanwin ?",
+      "explain": "Les noms féminins, ou masculins mais terminés par {ar|ة} ({ar|آمِنَةُ}, {ar|زَيْنَبُ}, {ar|حَمْزَةُ}), sont diptotes. Les noms étrangers masculins de trois lettres ({ar|نُوحٌ}, {ar|لُوطٌ}, {ar|جُرْجٌ}) gardent le tanwin."
+    },
+    {
+      "id": "medine-t4.l17.grammar-10#5",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces noms est féminin par sa forme (le {ar|ة}), mais désigne un homme ?" },
+      "choices": [ { "fr": "{ar|حَمْزَةُ}" }, { "fr": "{ar|زَيْنَبُ}" }, { "fr": "{ar|آمِنَةُ}" } ],
+      "answer": 0,
+      "explain": "{ar|حَمْزَةُ} se termine par {ar|ة}, mais Ḥamza est un homme. {ar|زَيْنَبُ} est une femme sans {ar|ة} ; {ar|آمِنَةُ} est une femme avec {ar|ة}."
+    },
+    {
+      "id": "medine-t4.l17.grammar-10#6",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|نُوحٌ} garde-t-il le tanwin, alors que c'est un nom propre d'origine étrangère ?" },
+      "choices": [
+        { "fr": "Il est masculin, de trois lettres, et sa deuxième lettre n'a pas de voyelle" },
+        { "fr": "Il est un adjectif" },
+        { "fr": "Il est féminin" }
+      ],
+      "answer": 0,
+      "explain": "C'est l'exception du professeur : le nom étranger masculin de trois lettres à deuxième lettre sans voyelle."
+    },
+    {
+      "id": "medine-t4.l17.grammar-10#7",
+      "type": "true_false",
+      "statement": { "fr": "Un prénom féminin de trois lettres comme {ar|هِنْدٌ} peut prendre le tanwin." },
+      "answer": true,
+      "explain": "Le professeur : {ar|جَازَ صَرْفُهُ وَمَنْعُهُ} ; avec le tanwin, c'est préférable."
+    },
+    {
+      "id": "medine-t4.l17.grammar-10#8",
+      "type": "spot",
+      "instruction": "Touche le nom propre étranger qui garde le tanwin.",
+      "words": ["سَافَرَ", "نُوحٌ", "إِلَى", "بَلْخَ."],
+      "answers": [1],
+      "fr": "Nūḥ a voyagé à Balkh.",
+      "explain": "{ar|نُوحٌ} garde son tanwin ; {ar|بَلْخَ} est une ville féminine : diptote."
+    },
+    {
+      "id": "medine-t4.l17.grammar-10#9",
+      "type": "order",
+      "fr": "Nūḥ a voyagé à Balkh.",
+      "answers": [["سَافَرَ", "نُوحٌ", "إِلَى", "بَلْخَ"]],
+      "punctuation": ".",
+      "explain": "{ar|بَلْخَ} est sans tanwin : fatha après {ar|إِلَى}."
+    },
+    {
+      "id": "medine-t4.l17.grammar-10#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai salué Noé.",
+      "answers": ["سَلَّمْتُ عَلَى نُوحٍ."],
+      "explain": "{ar|نُوحٌ} garde le tanwin : kasra et tanwin après {ar|عَلَى}."
+    }
+  ]
+}

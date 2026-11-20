@@ -1,0 +1,139 @@
+{
+  "id": "medine-t4.l17.grammar-12",
+  "type": "grammar",
+  "title": "L'adjectif diptote",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.l17.grammar-12#1",
+      "type": "tip",
+      "title": "Les adjectifs diptotes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un adjectif est diptote dans trois cas (la raison de sens est toujours {ar|الْوَصْفِيَّةُ}) :"
+        },
+        {
+          "type": "table",
+          "header": ["La sorte d'adjectif", "Exemples du professeur"],
+          "rows": [
+            ["le modèle {ar|أَفْعَلُ}", "{ar|أَكْبَرُ}, {ar|أَحْسَنُ}, {ar|أَحْمَرُ}"],
+            ["le modèle {ar|فَعْلَانُ}", "{ar|جَوْعَانُ}, {ar|شَبْعَانُ}, {ar|عَطْشَانُ}, {ar|مَلْآنُ} (plein)"],
+            [
+              "un adjectif détourné ({ar|مَعْدُولٌ})",
+              "les nombres {ar|ثُلَاثُ} (détourné de {ar|ثَلَاثَةٌ ثَلَاثَةٌ}), {ar|رُبَاعُ} (de {ar|أَرْبَعَةٌ أَرْبَعَةٌ}), {ar|مَثْنَى}, {ar|مَثْلَثُ}, et le mot {ar|أُخَرُ} (« d'autres »)"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Pour le modèle {ar|أَفْعَلُ}, le professeur pose une condition : le féminin ne doit pas se faire avec {ar|ة}. Quand il se fait avec {ar|ة}, l'adjectif garde le tanwin : {ar|أَرْمَلٌ} (un veuf), dont le féminin est {ar|أَرْمَلَةٌ}."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Règle classique, qui n'est pas dans les diapositives : le modèle {ar|فَعْلَانُ} est diptote quand son féminin est {ar|فَعْلَى} (le féminin de {ar|جَوْعَانُ} est {ar|جَوْعَى})."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l17.grammar-12#2",
+      "type": "tip",
+      "title": "Les nombres détournés en phrase",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Les nombres {ar|مَثْنَى}, {ar|ثُلَاثُ} et {ar|رُبَاعُ} disent « deux par deux », « trois par trois », « quatre par quatre » :"
+        },
+        {
+          "type": "example",
+          "ar": "جَاءَ الطُّلَّابُ مَثْنَى مَثْنَى.",
+          "fr": "Les étudiants sont venus deux par deux."
+        },
+        {
+          "type": "example",
+          "ar": "جَاءَ الطُّلَّابُ ثُلَاثَ ثُلَاثَ.",
+          "fr": "Les étudiants sont venus trois par trois."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l17.grammar-12#3",
+      "type": "sort",
+      "categories": [ { "ar": "وَزْنُ الْفِعْلِ" }, { "ar": "زِيَادَةُ أَلِفٍ وَنُونٍ" }, { "ar": "الْعَدْلُ" } ],
+      "cards": [
+        { "ar": "أَكْبَرُ", "category": 0 },
+        { "ar": "أَحْسَنُ", "category": 0 },
+        { "ar": "جَوْعَانُ", "category": 1 },
+        { "ar": "عَطْشَانُ", "category": 1 },
+        { "ar": "ثُلَاثُ", "category": 2 },
+        { "ar": "رُبَاعُ", "category": 2 }
+      ],
+      "instruction": "Quelle est la raison de forme de cet adjectif ?",
+      "explain": "Le modèle {ar|أَفْعَلُ} (comme un verbe), le modèle {ar|فَعْلَانُ} (alif et nūn ajoutés), et les nombres détournés."
+    },
+    {
+      "id": "medine-t4.l17.grammar-12#4",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|أَرْمَلٌ} garde-t-il son tanwin, alors qu'il a le modèle {ar|أَفْعَلُ} ?" },
+      "choices": [
+        { "fr": "Son féminin se fait avec {ar|ة} : {ar|أَرْمَلَةٌ}" },
+        { "fr": "C'est un nom propre" },
+        { "fr": "Il est d'origine étrangère" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur : si le féminin est fait avec {ar|ة}, l'adjectif garde le tanwin."
+    },
+    {
+      "id": "medine-t4.l17.grammar-12#5",
+      "type": "true_false",
+      "statement": { "fr": "{ar|ثُلَاثُ} est détourné de {ar|ثَلَاثَةٌ ثَلَاثَةٌ}." },
+      "answer": true,
+      "explain": "Le professeur : {ar|ثُلَاثُ مَعْدُولَةٌ عَنْ ثَلَاثَةٍ ثَلَاثَةٍ}."
+    },
+    {
+      "id": "medine-t4.l17.grammar-12#6",
+      "type": "spot",
+      "instruction": "Touche les deux mots détournés.",
+      "words": ["جَاءَ", "الطُّلَّابُ", "ثُلَاثَ", "ثُلَاثَ."],
+      "answers": [2, 3],
+      "fr": "Les étudiants sont venus trois par trois.",
+      "explain": "{ar|ثُلَاثَ} (deux fois) est un nombre détourné : il n'a pas de tanwin."
+    },
+    {
+      "id": "medine-t4.l17.grammar-12#7",
+      "type": "fill_gap",
+      "sentence": "جَوْعَانُ: الْوَصْفِيَّةُ وَ{0}.",
+      "fr": "Jawʿān (affamé) : l'adjectif et un alif et un nūn ajoutés.",
+      "gaps": [ { "answers": ["زِيَادَةُ أَلِفٍ وَنُونٍ"] } ],
+      "options": ["زِيَادَةُ أَلِفٍ وَنُونٍ", "وَزْنُ الْفِعْلِ", "الْعَدْلُ"],
+      "instruction": "Complète les deux raisons.",
+      "explain": "{ar|جَوْعَانُ} est un adjectif de modèle {ar|فَعْلَانُ}."
+    },
+    {
+      "id": "medine-t4.l17.grammar-12#8",
+      "type": "question",
+      "prompt": { "fr": "Quel est le féminin de {ar|جَوْعَانُ} (affamé) ?" },
+      "choices": [ { "fr": "{ar|جَوْعَى}" }, { "fr": "{ar|جَوْعَانَةٌ}" }, { "fr": "{ar|جَائِعَةٌ}" } ],
+      "answer": 0,
+      "explain": "Le féminin du modèle {ar|فَعْلَانُ} (comme {ar|عَطْشَانُ}) est {ar|فَعْلَى} : {ar|جَوْعَى}."
+    },
+    {
+      "id": "medine-t4.l17.grammar-12#9",
+      "type": "order",
+      "fr": "Les étudiants sont venus deux par deux.",
+      "answers": [["جَاءَ", "الطُّلَّابُ", "مَثْنَى", "مَثْنَى"]],
+      "punctuation": ".",
+      "explain": "{ar|مَثْنَى} se répète : deux par deux."
+    },
+    {
+      "id": "medine-t4.l17.grammar-12#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Marchez deux par deux.",
+      "answers": ["اِمْشُوا مَثْنَى مَثْنَى.", "وَامْشُوا مَثْنَى مَثْنَى."],
+      "explain": "C'est la phrase du professeur dans le texte : {ar|وَامْشُوا مَثْنَى مَثْنَى}."
+    }
+  ]
+}

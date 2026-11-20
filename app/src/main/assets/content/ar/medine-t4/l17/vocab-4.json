@@ -1,0 +1,63 @@
+{
+  "id": "medine-t4.l17.vocab-4",
+  "type": "vocabulary",
+  "title": "Les mots du tableau",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.l17.vocab-4#1",
+      "type": "tip",
+      "title": "Les mots du tableau du professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Voici sept mots du tableau du professeur. Observe leur fin : certains n'ont pas de tanwin (ce sont des diptotes), d'autres le gardent."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Tu connais déjà {ar|يَتِيمٌ} (un orphelin, tome 3). Le professeur lui donne deux pluriels : {ar|يَتَامَى}, sans tanwin (il se termine par l'alif maqṣūra), et {ar|أَيْتَامٌ}, avec le tanwin."
+        }
+      ]
+    },
+    { "id": "medine-t4.l17.vocab-4#2", "type": "present", "item": "w:humma" },
+    { "id": "medine-t4.l17.vocab-4#3", "type": "present", "item": "w:mathna" },
+    {
+      "id": "medine-t4.l17.vocab-4#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:humma",
+      "distractors": ["w:marid", "w:ilm", "w:kaslan"],
+      "explain": "{ar|حُمَّى} : la fièvre. {ar|مَرِيضٌ} veut dire « malade »."
+    },
+    { "id": "medine-t4.l17.vocab-4#5", "type": "present", "item": "w:thulath" },
+    { "id": "medine-t4.l17.vocab-4#6", "type": "present", "item": "w:rubaa" },
+    {
+      "id": "medine-t4.l17.vocab-4#7",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:thulath",
+      "distractors": ["w:rubaa", "w:mathna", "w:humma"],
+      "explain": "{ar|ثُلَاثُ} : trois à trois. {ar|رُبَاعُ} : quatre à quatre ; {ar|مَثْنَى} : deux à deux."
+    },
+    { "id": "medine-t4.l17.vocab-4#8", "type": "present", "item": "w:qaws" },
+    { "id": "medine-t4.l17.vocab-4#9", "type": "present", "item": "w:qaws-quzah" },
+    { "id": "medine-t4.l17.vocab-4#10", "type": "present", "item": "w:mustaqill" },
+    {
+      "id": "medine-t4.l17.vocab-4#11",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:humma", "w:mathna", "w:thulath", "w:rubaa", "w:qaws"]
+    },
+    {
+      "id": "medine-t4.l17.vocab-4#12",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:qaws-quzah",
+      "distractors": ["w:qaws", "w:humma", "w:mustaqill"],
+      "explain": "{ar|قَوْسُ قُزَحَ} : l'arc-en-ciel. {ar|قَوْسٌ} seul est un arc."
+    },
+    { "id": "medine-t4.l17.vocab-4#13", "type": "build", "item": "w:mustaqill", "extra": ["ك"] },
+    { "id": "medine-t4.l17.vocab-4#14", "type": "typing", "ask": "fr", "item": "w:humma" }
+  ]
+}

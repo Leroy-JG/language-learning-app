@@ -1,0 +1,142 @@
+{
+  "id": "medine-t4.l17.grammar-5",
+  "type": "grammar",
+  "title": "L'analyse d'un diptote",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.l17.grammar-5#1",
+      "type": "tip",
+      "title": "Une raison de sens + une raison de forme",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand les deux raisons se rencontrent, le nom est diptote. Voici les quatre exemples du professeur :"
+        },
+        {
+          "type": "table",
+          "header": ["Le nom", "Raison de sens", "Raison de forme"],
+          "rows": [
+            ["{ar|زَيْنَبُ}", "{ar|الْعَلَمِيَّةُ}", "{ar|التَّأْنِيثُ}"],
+            ["{ar|إِبْرَاهِيمُ}", "{ar|الْعَلَمِيَّةُ}", "{ar|الْعُجْمَةُ}"],
+            ["{ar|كَسْلَانُ}", "{ar|الْوَصْفِيَّةُ}", "{ar|زِيَادَةُ أَلِفٍ وَنُونٍ}"],
+            ["{ar|أَكْبَرُ}", "{ar|الْوَصْفِيَّةُ}", "{ar|وَزْنُ الْفِعْلِ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l17.grammar-5#2",
+      "type": "tip",
+      "title": "L'analyse du professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour un diptote au génitif, le professeur écrit l'analyse suivante. Lis-la par morceaux :"
+        },
+        { "type": "example", "ar": "سَلَّمْتُ عَلَى أَحْمَدَ.", "fr": "J'ai salué Aḥmad." },
+        {
+          "type": "table",
+          "header": ["Morceau", "Ce que cela veut dire"],
+          "rows": [
+            ["{ar|اسْمٌ مَجْرُورٌ}", "un nom au génitif"],
+            ["{ar|وَعَلَامَةُ جَرِّهِ الْفَتْحَةُ}", "et la marque de son génitif est la fatha"],
+            ["{ar|لِأَنَّهُ مَمْنُوعٌ مِنَ الصَّرْفِ}", "parce qu'il est diptote"],
+            ["{ar|لِلْعَلَمِيَّةِ وَوَزْنِ الْفِعْلِ}", "à cause du nom propre et du modèle d'un verbe"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Dans les analyses du professeur, la raison de sens et la raison de forme sont réunies par {ar|وَ} : {ar|لِلْعَلَمِيَّةِ وَالتَّأْنِيثِ}, {ar|لِلْوَصْفِيَّةِ وَزِيَادَةِ أَلِفٍ وَنُونٍ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l17.grammar-5#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle est l'analyse de {ar|زَيْنَبَ} dans {ar|سَلَّمْتُ عَلَى زَيْنَبَ} ?" },
+      "choices": [
+        {
+          "ar": "اسْمٌ مَجْرُورٌ وَعَلَامَةُ جَرِّهِ الْفَتْحَةُ لِأَنَّهُ مَمْنُوعٌ مِنَ الصَّرْفِ لِلْعَلَمِيَّةِ وَالتَّأْنِيثِ"
+        },
+        { "ar": "اسْمٌ مَجْرُورٌ وَعَلَامَةُ جَرِّهِ الْكَسْرَةُ لِأَنَّهُ مُنْصَرِفٌ" },
+        {
+          "ar": "اسْمٌ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ لِأَنَّهُ مَمْنُوعٌ مِنَ الصَّرْفِ لِلْعَلَمِيَّةِ وَالْعُجْمَةِ"
+        }
+      ],
+      "answer": 0,
+      "explain": "{ar|زَيْنَبَ} est au génitif (après {ar|عَلَى}), avec la fatha, car c'est un diptote : nom propre (la raison de sens) et féminin (la raison de forme)."
+    },
+    {
+      "id": "medine-t4.l17.grammar-5#4",
+      "type": "fill_gap",
+      "sentence": "إِبْرَاهِيمُ: الْعَلَمِيَّةُ وَ{0}.",
+      "fr": "Ibrāhīm : le nom propre et l'origine étrangère.",
+      "gaps": [ { "answers": ["الْعُجْمَةُ"] } ],
+      "options": ["الْعُجْمَةُ", "التَّأْنِيثُ", "التَّرْكِيبُ"],
+      "instruction": "Complète les deux raisons.",
+      "explain": "{ar|إِبْرَاهِيمُ} est un nom propre d'origine étrangère."
+    },
+    {
+      "id": "medine-t4.l17.grammar-5#5",
+      "type": "question",
+      "prompt": {
+        "fr": "Quelle est la raison de {ar|كَسْلَانَ} dans {ar|سَلَّمْتُ عَلَى كَسْلَانَ} (« J'ai salué un homme paresseux ») ?"
+      },
+      "choices": [
+        { "ar": "لِلْوَصْفِيَّةِ وَزِيَادَةِ أَلِفٍ وَنُونٍ" },
+        { "ar": "لِلْعَلَمِيَّةِ وَالتَّأْنِيثِ" },
+        { "ar": "لِلْعَلَمِيَّةِ وَالْعُجْمَةِ" }
+      ],
+      "answer": 0,
+      "explain": "Ici, {ar|كَسْلَانُ} est un adjectif (la raison de sens) qui se termine par un alif et un nūn ajoutés (la raison de forme)."
+    },
+    {
+      "id": "medine-t4.l17.grammar-5#6",
+      "type": "spot",
+      "instruction": "Touche le nom diptote.",
+      "instructionAr": "عَيِّنِ الِاسْمَ الْمَمْنُوعَ مِنَ الصَّرْفِ.",
+      "words": ["سَلَّمْتُ", "عَلَى", "زَيْنَبَ", "وَحَامِدٍ."],
+      "answers": [2],
+      "fr": "J'ai salué Zaynab et Ḥāmid.",
+      "explain": "{ar|زَيْنَبَ} n'a pas de tanwin et garde la fatha ; {ar|حَامِدٍ} a la kasra et le tanwin."
+    },
+    {
+      "id": "medine-t4.l17.grammar-5#7",
+      "type": "question",
+      "prompt": {
+        "fr": "Quelle est la raison de {ar|أَكْبَرَ} dans {ar|سَلَّمْتُ عَلَى أَكْبَرَ مِنْ زَيْدٍ عِلْمًا} (« J'ai salué quelqu'un de plus savant que Zayd ») ?"
+      },
+      "choices": [
+        { "ar": "لِلْوَصْفِيَّةِ وَوَزْنِ الْفِعْلِ" },
+        { "ar": "لِلْعَلَمِيَّةِ وَوَزْنِ الْفِعْلِ" },
+        { "ar": "لِلْوَصْفِيَّةِ وَالتَّأْنِيثِ" }
+      ],
+      "answer": 0,
+      "explain": "{ar|أَكْبَرُ} est un adjectif (la raison de sens) sur le modèle {ar|أَفْعَلُ}, comme un verbe (la raison de forme)."
+    },
+    {
+      "id": "medine-t4.l17.grammar-5#8",
+      "type": "sort",
+      "categories": [ { "fr": "une raison de sens" }, { "fr": "une raison de forme" } ],
+      "cards": [
+        { "fr": "être un nom propre", "category": 0 },
+        { "fr": "être un adjectif", "category": 0 },
+        { "fr": "être féminin", "category": 1 },
+        { "fr": "venir d'une langue étrangère", "category": 1 },
+        { "fr": "avoir un alif et un nūn ajoutés à la fin", "category": 1 },
+        { "fr": "avoir le modèle d'un verbe", "category": 1 }
+      ],
+      "instruction": "Raison de sens ou raison de forme ?",
+      "explain": "Le professeur range le nom propre et l'adjectif parmi les raisons de sens ; les six autres sont des raisons de forme."
+    },
+    {
+      "id": "medine-t4.l17.grammar-5#9",
+      "type": "order",
+      "fr": "Un nom au génitif, dont la marque est la fatha.",
+      "answers": [["اسْمٌ", "مَجْرُورٌ", "وَعَلَامَةُ", "جَرِّهِ", "الْفَتْحَةُ"]],
+      "punctuation": ".",
+      "explain": "C'est le début de l'analyse du professeur."
+    }
+  ]
+}

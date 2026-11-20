@@ -1,0 +1,140 @@
+{
+  "id": "medine-t4.l17.practice-7",
+  "type": "grammar",
+  "title": "Un exemple pour chacun",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.l17.practice-7#1",
+      "type": "tip",
+      "title": "Exercice 10 : un exemple pour chacun",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre demande un exemple pour chacun de onze types de mots. Ils reprennent les termes du professeur :"
+        },
+        {
+          "type": "table",
+          "header": ["Le terme du professeur", "Sens"],
+          "rows": [
+            ["{ar|الصِّفَةُ الْمَعْدُولَةُ}", "un adjectif détourné"],
+            ["{ar|الْعَلَمُ الْأَعْجَمِيُّ}", "un nom propre d'origine étrangère"],
+            [
+              "{ar|الْعَلَمُ الْمَخْتُومُ بِأَلِفٍ وَنُونٍ}",
+              "un nom propre terminé par un alif et un nūn ({ar|مَخْتُومٌ} : terminé)"
+            ],
+            ["{ar|الْجَمْعُ الْمُتَنَاهِي}", "le pluriel « limite » (de modèle {ar|مَفَاعِلُ})"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l17.practice-7#2",
+      "type": "sort",
+      "categories": [
+        { "ar": "الصِّفَةُ الْمَعْدُولَةُ" },
+        { "ar": "الصِّفَةُ عَلَى وَزْنِ فَعْلَانَ" },
+        { "ar": "الصِّفَةُ عَلَى وَزْنِ أَفْعَلَ" }
+      ],
+      "cards": [
+        { "ar": "مَثْنَى", "category": 0 },
+        { "ar": "ثُلَاثُ", "category": 0 },
+        { "ar": "عَطْشَانُ", "category": 1 },
+        { "ar": "شَبْعَانُ", "category": 1 },
+        { "ar": "أَحْمَرُ", "category": 2 },
+        { "ar": "أَكْبَرُ", "category": 2 }
+      ],
+      "instruction": "Quel type d'adjectif est-ce ?",
+      "explain": "Les nombres détournés ; le modèle {ar|فَعْلَانُ} ; le modèle {ar|أَفْعَلُ}."
+    },
+    {
+      "id": "medine-t4.l17.practice-7#3",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces noms est un nom propre composé de deux mots soudés ?" },
+      "choices": [ { "fr": "{ar|حَضْرَمَوْتُ}" }, { "fr": "{ar|عُثْمَانُ}" }, { "fr": "{ar|أَحْمَدُ}" } ],
+      "answer": 0,
+      "explain": "{ar|حَضْرَمَوْتُ} : {ar|التَّرْكِيبُ}."
+    },
+    {
+      "id": "medine-t4.l17.practice-7#4",
+      "type": "sort",
+      "categories": [
+        { "ar": "الْعَلَمُ الْمُؤَنَّثُ" },
+        { "ar": "الْعَلَمُ الْأَعْجَمِيُّ" },
+        { "ar": "الْعَلَمُ الْمَعْدُولُ" }
+      ],
+      "cards": [
+        { "ar": "زَيْنَبُ", "category": 0 },
+        { "ar": "آمِنَةُ", "category": 0 },
+        { "ar": "إِبْرَاهِيمُ", "category": 1 },
+        { "ar": "لَنْدَنُ", "category": 1 },
+        { "ar": "عُمَرُ", "category": 2 },
+        { "ar": "زُفَرُ", "category": 2 }
+      ],
+      "instruction": "Quel type de nom propre est-ce ?",
+      "explain": "Un nom féminin ; un nom d'origine étrangère ; un nom détourné (modèle {ar|فُعَلُ})."
+    },
+    {
+      "id": "medine-t4.l17.practice-7#5",
+      "type": "true_false",
+      "statement": { "fr": "{ar|أَحْمَرُ} est un adjectif de modèle {ar|أَفْعَلُ}." },
+      "answer": true,
+      "explain": "C'est un des exemples du professeur."
+    },
+    {
+      "id": "medine-t4.l17.practice-7#6",
+      "type": "sort",
+      "categories": [
+        { "ar": "الْعَلَمُ الْمَخْتُومُ بِأَلِفٍ وَنُونٍ" },
+        { "ar": "الْعَلَمُ الْمُرَكَّبُ" },
+        { "ar": "الْجَمْعُ الْمُتَنَاهِي" }
+      ],
+      "cards": [
+        { "ar": "عُثْمَانُ", "category": 0 },
+        { "ar": "مَرْوَانُ", "category": 0 },
+        { "ar": "مَعْدِيكَرِبُ", "category": 1 },
+        { "ar": "حَضْرَمَوْتُ", "category": 1 },
+        { "ar": "مَسَاجِدُ", "category": 2 },
+        { "ar": "مَصَابِيحُ", "category": 2 }
+      ],
+      "instruction": "Quel type de nom est-ce ?",
+      "explain": "Un alif et un nūn ajoutés ; deux mots soudés ; un pluriel de modèle {ar|مَفَاعِلُ} ou {ar|مَفَاعِيلُ}."
+    },
+    {
+      "id": "medine-t4.l17.practice-7#7",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces noms est un pluriel « limite » ?" },
+      "choices": [ { "fr": "{ar|مَسَاجِدُ}" }, { "fr": "{ar|كُتُبٌ}" }, { "fr": "{ar|طُلَّابٌ}" } ],
+      "answer": 0,
+      "explain": "{ar|مَسَاجِدُ} a le modèle {ar|مَفَاعِلُ} ; {ar|كُتُبٌ} et {ar|طُلَّابٌ} gardent le tanwin."
+    },
+    {
+      "id": "medine-t4.l17.practice-7#8",
+      "type": "sort",
+      "categories": [
+        { "ar": "الِاسْمُ الْمَخْتُومُ بِأَلِفِ التَّأْنِيثِ الْمَمْدُودَةِ" },
+        { "ar": "الِاسْمُ الْمَخْتُومُ بِأَلِفِ التَّأْنِيثِ الْمَقْصُورَةِ" }
+      ],
+      "cards": [
+        { "ar": "صَحْرَاءُ", "category": 0 },
+        { "ar": "حَمْرَاءُ", "category": 0 },
+        { "ar": "عُلَمَاءُ", "category": 0 },
+        { "ar": "لَيْلَى", "category": 1 },
+        { "ar": "حُبْلَى", "category": 1 },
+        { "ar": "دُنْيَا", "category": 1 }
+      ],
+      "instruction": "Quel type de nom est-ce ?",
+      "explain": "L'alif suivi d'une hamza ({ar|اءُ}) ou l'alif maqṣūra ({ar|ى})."
+    },
+    {
+      "id": "medine-t4.l17.practice-7#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَثِّلْ لِلْعَلَمِ الْمُرَكَّبِ.",
+      "answers": ["مَعْدِيكَرِبُ", "حَضْرَمَوْتُ"],
+      "fr": "Donne un exemple de nom propre composé.",
+      "instruction": "Écris un exemple tiré du cours.",
+      "explain": "Les deux noms propres composés du cours sont {ar|مَعْدِيكَرِبُ} et {ar|حَضْرَمَوْتُ}."
+    }
+  ]
+}

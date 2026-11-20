@@ -1,0 +1,45 @@
+{
+  "id": "medine-t4.l17.vocab-3",
+  "type": "vocabulary",
+  "title": "Les mots d'une seule raison",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.l17.vocab-3#1",
+      "type": "tip",
+      "title": "Quand une seule raison suffit",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur annonce : {ar|قَدْ تَقُومُ الْعِلَّةُ الْوَاحِدَةُ مَقَامَ الْعِلَّتَيْنِ} (une seule raison peut tenir la place de deux). Pour en parler, il te faut trois mots."
+        }
+      ]
+    },
+    { "id": "medine-t4.l17.vocab-3#2", "type": "present", "item": "w:sighat-muntaha" },
+    { "id": "medine-t4.l17.vocab-3#3", "type": "present", "item": "w:alif-maqsura-tanith" },
+    {
+      "id": "medine-t4.l17.vocab-3#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:alif-maqsura-tanith",
+      "distractors": ["w:tanith", "w:adl", "w:ujma"],
+      "explain": "{ar|أَلِفُ التَّأْنِيثِ الْمَقْصُورَةُ} : le {ar|ى} final, le deuxième signe du féminin."
+    },
+    { "id": "medine-t4.l17.vocab-3#5", "type": "present", "item": "w:alif-mamduda-tanith" },
+    {
+      "id": "medine-t4.l17.vocab-3#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:sighat-muntaha", "w:alif-maqsura-tanith", "w:alif-mamduda-tanith"]
+    },
+    {
+      "id": "medine-t4.l17.vocab-3#7",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:sighat-muntaha",
+      "distractors": ["w:alif-maqsura-tanith", "w:alif-mamduda-tanith", "w:tarkib"],
+      "explain": "{ar|صِيغَةُ مُنْتَهَى الْجُمُوعِ} : la forme « limite » des pluriels, de modèle {ar|مَفَاعِلُ} ou {ar|مَفَاعِيلُ}."
+    },
+    { "id": "medine-t4.l17.vocab-3#8", "type": "typing", "ask": "fr", "item": "w:alif-mamduda-tanith" }
+  ]
+}

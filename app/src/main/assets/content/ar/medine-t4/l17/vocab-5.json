@@ -1,0 +1,78 @@
+{
+  "id": "medine-t4.l17.vocab-5",
+  "type": "vocabulary",
+  "title": "Trois verbes du verset",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.l17.vocab-5#1",
+      "type": "tip",
+      "title": "Trois verbes du verset 4:3",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le tableau des verbes du professeur contient trois verbes, qu'on retrouve dans le verset 4:3 du texte : {ar|فَانْكِحُوا مَا طَابَ لَكُمْ} et {ar|أَلَّا تُقْسِطُوا}."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Ces verbes ont des synonymes dans le tableau : {ar|نَكَحَ} a pour synonyme {ar|تَزَوَّجَ} (chapitre 3 de ce tome) ; {ar|أَقْسَطَ} a pour synonyme {ar|عَدَلَ}."
+        }
+      ]
+    },
+    { "id": "medine-t4.l17.vocab-5#2", "type": "present", "item": "w:nakaha" },
+    { "id": "medine-t4.l17.vocab-5#3", "type": "present", "item": "w:aqsata" },
+    {
+      "id": "medine-t4.l17.vocab-5#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:aqsata",
+      "distractors": ["w:tazawwaja", "w:aajami", "w:wasafa"],
+      "explain": "{ar|أَقْسَطَ} : être équitable. {ar|تَزَوَّجَ} veut dire « se marier »."
+    },
+    { "id": "medine-t4.l17.vocab-5#5", "type": "present", "item": "w:taba-good" },
+    {
+      "id": "medine-t4.l17.vocab-5#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:nakaha", "w:aqsata", "w:taba-good"]
+    },
+    {
+      "id": "medine-t4.l17.vocab-5#7",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ نَكَحَ؟" },
+      "choices": [ { "ar": "تَزَوَّجَ" }, { "ar": "أَقْسَطَ" }, { "ar": "طَابَ" } ],
+      "answer": 0,
+      "hint": "Quel est le synonyme de {ar|نَكَحَ} ?",
+      "explain": "Le professeur donne {ar|تَزَوَّجَ} comme synonyme de {ar|نَكَحَ}."
+    },
+    {
+      "id": "medine-t4.l17.vocab-5#8",
+      "type": "fill_gap",
+      "sentence": "فَانْكِحُوا مَا {0} لَكُمْ مِنَ النِّسَاءِ.",
+      "fr": "Épousez, parmi les femmes, celles qui vous plaisent.",
+      "gaps": [ { "answers": ["طَابَ"] } ],
+      "options": ["طَابَ", "نَكَحَ", "أَقْسَطَ"],
+      "instruction": "Complète le verset 4:3.",
+      "explain": "Le verset dit : {ar|فَانْكِحُوا مَا طَابَ لَكُمْ مِنَ النِّسَاءِ}."
+    },
+    {
+      "id": "medine-t4.l17.vocab-5#9",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ أَقْسَطَ؟" },
+      "choices": [ { "ar": "عَدَلَ" }, { "ar": "نَكَحَ" }, { "ar": "طَابَ" } ],
+      "answer": 0,
+      "hint": "Quel est le synonyme de {ar|أَقْسَطَ} ?",
+      "explain": "Le professeur donne {ar|عَدَلَ} comme synonyme de {ar|أَقْسَطَ}."
+    },
+    {
+      "id": "medine-t4.l17.vocab-5#10",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire le verbe {ar|قَسَطَ} (sans hamza), de la même racine que {ar|أَقْسَطَ} ?" },
+      "choices": [ { "fr": "Être injuste" }, { "fr": "Être équitable" }, { "fr": "Épouser" } ],
+      "answer": 0,
+      "explain": "{ar|قَسَطَ} veut dire à l'inverse « être injuste » ; avec la hamza, {ar|أَقْسَطَ} veut dire « être équitable »."
+    },
+    { "id": "medine-t4.l17.vocab-5#11", "type": "typing", "ask": "fr", "item": "w:taba-good" }
+  ]
+}

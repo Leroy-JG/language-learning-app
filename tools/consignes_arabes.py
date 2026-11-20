@@ -216,10 +216,23 @@ CONSIGNES = {
     "Écris ce verbe avec le nūn d'insistance lourd.": "أَكِّدْ هٰذَا الْفِعْلَ بِنُونِ التَّوْكِيدِ الثَّقِيلَةِ.",
     "Complète avec le verbe qui porte le nūn d'insistance.": "أَكْمِلْ بِالْفِعْلِ الَّذِي لَحِقَتْهُ نُونُ التَّوْكِيدِ.",
     "Complète avec la réponse du serment.": "أَكْمِلْ بِجَوَابِ الْقَسَمِ.",
+    # ---- tome 4, chapitre 17 (palier 7) : le diptote (le livre dit : « عَيِّنِ الْمَمْنُوعَ مِنَ الصَّرْفِ فِيمَا يَأْتِي »)
+    "Touche le diptote.": "عَيِّنِ الْمَمْنُوعَ مِنَ الصَّرْفِ.",
+    "Touche les deux diptotes.": "عَيِّنِ الْمَمْنُوعَيْنِ مِنَ الصَّرْفِ.",
+    "Touche le nom diptote.": "عَيِّنِ الِاسْمَ الْمَمْنُوعَ مِنَ الصَّرْفِ.",
+    "Touche les noms diptotes.": "عَيِّنِ الْأَسْمَاءَ الْمَمْنُوعَةَ مِنَ الصَّرْفِ.",
+    "Touche les noms propres.": "عَيِّنِ الْأَعْلَامَ.",
+    "Réponds en arabe.": "أَجِبْ بِالْعَرَبِيَّةِ.",
 }
 
 # Une consigne dont le terme arabe n'est enseigné qu'à partir d'un chapitre n'est écrite qu'à partir de celui-ci.
 A_PARTIR_DE = {
+    "Touche le diptote.": "l17",
+    "Touche les deux diptotes.": "l17",
+    "Touche le nom diptote.": "l17",
+    "Touche les noms diptotes.": "l17",
+    "Touche les noms propres.": "l17",
+    "Réponds en arabe.": "l17",
     "Touche le verbe qui porte le nūn d'insistance.": "l16",
     "Écris ce verbe avec le nūn d'insistance lourd.": "l16",
     "Complète avec le verbe qui porte le nūn d'insistance.": "l16",

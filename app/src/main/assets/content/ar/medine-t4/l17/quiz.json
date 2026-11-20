@@ -1,0 +1,166 @@
+{
+  "id": "medine-t4.l17.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "screens": [
+    {
+      "id": "medine-t4.l17.quiz#1",
+      "type": "question",
+      "prompt": { "ar": "مَا الصَّرْفُ؟" },
+      "choices": [ { "ar": "التَّنْوِينُ" }, { "ar": "الْكَسْرَةُ" }, { "ar": "الْفَتْحَةُ" } ],
+      "answer": 0,
+      "hint": "Qu'est-ce que le sarf ?",
+      "explain": "Le professeur : {ar|الصَّرْفُ هُوَ التَّنْوِينُ}."
+    },
+    {
+      "id": "medine-t4.l17.quiz#2",
+      "type": "spot",
+      "instruction": "Touche le nom diptote.",
+      "instructionAr": "عَيِّنِ الِاسْمَ الْمَمْنُوعَ مِنَ الصَّرْفِ.",
+      "words": ["رَأَيْتُ", "زَيْنَبَ", "وَحَامِدًا."],
+      "answers": [1],
+      "fr": "J'ai vu Zaynab et Ḥāmid.",
+      "explain": "{ar|زَيْنَبَ} n'a pas de tanwin (nom propre féminin) ; {ar|حَامِدًا} garde le sien."
+    },
+    {
+      "id": "medine-t4.l17.quiz#3",
+      "type": "question",
+      "prompt": { "fr": "Combien de raisons de sens le professeur compte-t-il ?" },
+      "choices": [ { "fr": "Deux : le nom propre et l'adjectif" }, { "fr": "Six" }, { "fr": "Une seule" } ],
+      "answer": 0,
+      "explain": "{ar|الْعَلَمِيَّةُ} et {ar|الْوَصْفِيَّةُ}."
+    },
+    {
+      "id": "medine-t4.l17.quiz#4",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|أَكْبَرُ} est-il diptote ?" },
+      "choices": [
+        { "ar": "لِلْوَصْفِيَّةِ وَوَزْنِ الْفِعْلِ" },
+        { "ar": "لِلْعَلَمِيَّةِ وَالتَّأْنِيثِ" },
+        { "ar": "لِلْعَلَمِيَّةِ وَالْعُجْمَةِ" }
+      ],
+      "answer": 0,
+      "explain": "Un adjectif (raison de sens) de modèle {ar|أَفْعَلُ} (raison de forme)."
+    },
+    {
+      "id": "medine-t4.l17.quiz#5",
+      "type": "sort",
+      "categories": [ { "fr": "une raison de sens" }, { "fr": "une raison de forme" } ],
+      "cards": [
+        { "ar": "الْعَلَمِيَّةُ", "category": 0 },
+        { "ar": "الْوَصْفِيَّةُ", "category": 0 },
+        { "ar": "التَّأْنِيثُ", "category": 1 },
+        { "ar": "الْعُجْمَةُ", "category": 1 },
+        { "ar": "التَّرْكِيبُ", "category": 1 },
+        { "ar": "الْعَدْلُ", "category": 1 }
+      ],
+      "instruction": "Raison de sens ou raison de forme ?",
+      "explain": "Le nom propre et l'adjectif sont les deux raisons de sens ; les six autres sont des raisons de forme."
+    },
+    {
+      "id": "medine-t4.l17.quiz#6",
+      "type": "true_false",
+      "statement": {
+        "ar": "قَدْ تَقُومُ الْعِلَّةُ الْوَاحِدَةُ مَقَامَ الْعِلَّتَيْنِ.",
+        "fr": "Une seule raison peut tenir la place de deux."
+      },
+      "answer": true,
+      "explain": "C'est le cas du pluriel de forme {ar|مَفَاعِلُ} et de l'alif du féminin."
+    },
+    {
+      "id": "medine-t4.l17.quiz#7",
+      "type": "question",
+      "prompt": { "fr": "Quelle fin prend un diptote au génitif, sans article ni annexion ?" },
+      "choices": [ { "fr": "La fatha, sans tanwin" }, { "fr": "La kasra, avec le tanwin" }, { "fr": "La kasra, sans tanwin" } ],
+      "answer": 0,
+      "explain": "Il retrouve la kasra seulement avec l'article ou comme premier terme d'une annexion."
+    },
+    {
+      "id": "medine-t4.l17.quiz#8",
+      "type": "fill_gap",
+      "sentence": "سَلَّمْتُ عَلَى {0}.",
+      "fr": "J'ai salué le plus grand des étudiants.",
+      "gaps": [ { "answers": ["أَكْبَرِ الطُّلَّابِ"] } ],
+      "options": ["أَكْبَرِ الطُّلَّابِ", "كَبِيرٍ", "أَكْبَرَ"],
+      "instruction": "Mets le diptote à la kasra par l'annexion.",
+      "explain": "{ar|أَكْبَرِ} est premier terme d'une annexion : kasra."
+    },
+    {
+      "id": "medine-t4.l17.quiz#9",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|مَسَاجِدُ} n'a-t-il pas de tanwin ?" },
+      "choices": [
+        { "fr": "C'est un pluriel de forme {ar|مَفَاعِلُ} : une seule raison suffit" },
+        { "fr": "C'est un nom propre" },
+        { "fr": "C'est un adjectif" }
+      ],
+      "answer": 0,
+      "explain": "{ar|صِيغَةُ مُنْتَهَى الْجُمُوعِ} tient lieu de deux raisons."
+    },
+    {
+      "id": "medine-t4.l17.quiz#10",
+      "type": "fill_gap",
+      "sentence": "رَأَيْتُ {0} كَثِيرَةً.",
+      "fr": "J'ai vu beaucoup de jeunes filles.",
+      "gaps": [ { "answers": ["جَوَارِيَ"] } ],
+      "options": ["جَوَارِيَ", "جَوَارٍ", "جَارِيَةً"],
+      "instruction": "Complète avec la bonne forme.",
+      "explain": "À l'accusatif, le yā' revient avec la fatha, sans tanwin."
+    },
+    {
+      "id": "medine-t4.l17.quiz#11",
+      "type": "question",
+      "prompt": { "ar": "مَا مُرَادِفُ أَقْسَطَ؟" },
+      "choices": [ { "ar": "عَدَلَ" }, { "ar": "نَكَحَ" }, { "ar": "طَابَ" } ],
+      "answer": 0,
+      "hint": "Quel est le synonyme de {ar|أَقْسَطَ} ?",
+      "explain": "{ar|عَدَلَ} est le synonyme de {ar|أَقْسَطَ} : être équitable."
+    },
+    {
+      "id": "medine-t4.l17.quiz#12",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|نُوحٌ} garde-t-il le tanwin ?" },
+      "choices": [
+        { "fr": "Nom étranger masculin de trois lettres, dont la deuxième n'a pas de voyelle" },
+        { "fr": "C'est un adjectif" },
+        { "fr": "C'est un nom féminin" }
+      ],
+      "answer": 0,
+      "explain": "C'est l'exception du professeur pour les noms étrangers de trois lettres."
+    },
+    {
+      "id": "medine-t4.l17.quiz#13",
+      "type": "true_false",
+      "statement": { "fr": "{ar|أَرْمَلٌ} a le modèle {ar|أَفْعَلُ}, mais il garde le tanwin." },
+      "answer": true,
+      "explain": "Son féminin se fait avec {ar|ة} : {ar|أَرْمَلَةٌ}."
+    },
+    {
+      "id": "medine-t4.l17.quiz#14",
+      "type": "order",
+      "fr": "J'ai salué Aḥmad et Zaynab.",
+      "answers": [["سَلَّمْتُ", "عَلَى", "أَحْمَدَ", "وَزَيْنَبَ"]],
+      "punctuation": ".",
+      "explain": "Deux diptotes : fatha après {ar|عَلَى}."
+    },
+    {
+      "id": "medine-t4.l17.quiz#15",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا الْعِلَّةُ الْمَعْنَوِيَّةُ فِي زَيْنَبَ؟",
+      "answers": ["الْعَلَمِيَّةُ"],
+      "fr": "Le fait d'être un nom propre.",
+      "instruction": "Réponds en arabe.",
+      "instructionAr": "أَجِبْ بِالْعَرَبِيَّةِ.",
+      "explain": "{ar|زَيْنَبُ} est un prénom : {ar|الْعَلَمِيَّةُ}."
+    },
+    {
+      "id": "medine-t4.l17.quiz#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je connais beaucoup de sens de ce mot.",
+      "answers": ["أَعْرِفُ مَعَانِيَ كَثِيرَةً لِهٰذِهِ الْكَلِمَةِ."],
+      "explain": "À l'accusatif, le pluriel {ar|مَعَانِيَ} garde son yā'."
+    }
+  ]
+}

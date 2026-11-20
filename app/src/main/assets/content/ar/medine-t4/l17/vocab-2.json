@@ -1,0 +1,63 @@
+{
+  "id": "medine-t4.l17.vocab-2",
+  "type": "vocabulary",
+  "title": "Les six raisons de forme",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.l17.vocab-2#1",
+      "type": "tip",
+      "title": "Les six raisons de forme",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur compte **six** raisons de forme (les raisons « lafẓiyya »). Chacune a un nom : ce sont les six mots de cette activité."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Tu les trouveras dans des noms que tu connais déjà : {ar|عُثْمَانُ}, {ar|أَحْمَدُ}, {ar|عُمَرُ}, {ar|زَيْنَبُ}, {ar|إِبْرَاهِيمُ}."
+        }
+      ]
+    },
+    { "id": "medine-t4.l17.vocab-2#2", "type": "present", "item": "w:ziyadat-alif-nun" },
+    { "id": "medine-t4.l17.vocab-2#3", "type": "present", "item": "w:wazn-fil" },
+    {
+      "id": "medine-t4.l17.vocab-2#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:ziyadat-alif-nun",
+      "distractors": ["w:wazn-fil", "w:wazn", "w:alamiyya"],
+      "explain": "{ar|زِيَادَةُ أَلِفٍ وَنُونٍ} : l'ajout d'un alif et d'un nūn à la fin du nom. {ar|وَزْنُ الْفِعْلِ} est une autre raison de forme."
+    },
+    { "id": "medine-t4.l17.vocab-2#5", "type": "present", "item": "w:adl" },
+    { "id": "medine-t4.l17.vocab-2#6", "type": "present", "item": "w:madul" },
+    { "id": "medine-t4.l17.vocab-2#7", "type": "present", "item": "w:tanith" },
+    {
+      "id": "medine-t4.l17.vocab-2#8",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:tanith",
+      "distractors": ["w:adl", "w:wazn-fil", "w:alamiyya"],
+      "explain": "{ar|التَّأْنِيثُ} : le fait d'être féminin. Les autres mots sont d'autres raisons : le détournement, le modèle d'un verbe, le nom propre."
+    },
+    { "id": "medine-t4.l17.vocab-2#9", "type": "present", "item": "w:ujma" },
+    { "id": "medine-t4.l17.vocab-2#10", "type": "present", "item": "w:tarkib" },
+    {
+      "id": "medine-t4.l17.vocab-2#11",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:ziyadat-alif-nun", "w:wazn-fil", "w:adl", "w:tanith", "w:ujma"]
+    },
+    {
+      "id": "medine-t4.l17.vocab-2#12",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:tarkib",
+      "distractors": ["w:ujma", "w:adl", "w:madul"],
+      "explain": "{ar|التَّرْكِيبُ} : la composition, deux mots soudés en un seul nom."
+    },
+    { "id": "medine-t4.l17.vocab-2#13", "type": "build", "item": "w:ujma", "extra": ["ه"] },
+    { "id": "medine-t4.l17.vocab-2#14", "type": "typing", "ask": "fr", "item": "w:wazn-fil" }
+  ]
+}
