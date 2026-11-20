@@ -11,7 +11,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Les sept derniers verbes de la liste : trois verbes à finale défectueuse ({ar|اِجْرِ}, {ar|لَا تَبْكِ}, {ar|لَا تَشْكُ}), puis le duel, le féminin singulier, le pluriel féminin et le pluriel masculin."
+          "text": "Les sept autres verbes de la liste : trois verbes à finale défectueuse ({ar|اِجْرِ}, {ar|لَا تَبْكِ}, {ar|لَا تَشْكُ}), puis le duel, le féminin singulier, le pluriel féminin et le pluriel masculin."
         },
         {
           "type": "paragraph",
@@ -70,13 +70,10 @@
     },
     {
       "id": "medine-t4.l16.practice-2#7",
-      "type": "typing",
-      "ask": "question",
-      "question": "تَشْرَبِينَ",
-      "answers": ["تَشْرَبِنَّ"],
-      "fr": "tu bois (à une femme)",
-      "instruction": "Écris ce verbe avec le nūn d'insistance lourd.",
-      "instructionAr": "أَكِّدْ هٰذَا الْفِعْلَ بِنُونِ التَّوْكِيدِ الثَّقِيلَةِ.",
+      "type": "question",
+      "prompt": { "fr": "Quel est {ar|تَشْرَبِينَ} (« tu bois », à une femme) avec le nūn lourd ?" },
+      "choices": [ { "ar": "تَشْرَبِنَّ" }, { "ar": "تَشْرَبَانِّ" }, { "ar": "تَشْرَبْنَانِّ" } ],
+      "answer": 0,
       "explain": "Le nūn et le yā' sont supprimés ; la kasra reste : {ar|تَشْرَبِنَّ}."
     },
     {
@@ -94,7 +91,7 @@
       "id": "medine-t4.l16.practice-2#9",
       "type": "fill_gap",
       "sentence": "لَا {0} هُنَا.",
-      "fr": "Ne sortez surtout pas ici !",
+      "fr": "Ne sortez surtout pas ici, vous les hommes !",
       "gaps": [ { "answers": ["تَخْرُجُنَّ"] } ],
       "options": ["تَخْرُجُنَّ", "تَخْرُجْنَانِّ", "تَخْرُجَانِّ"],
       "instruction": "Complète avec le verbe qui porte le nūn d'insistance.",

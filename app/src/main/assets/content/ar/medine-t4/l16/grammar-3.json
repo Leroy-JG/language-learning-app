@@ -72,7 +72,7 @@
         },
         {
           "type": "note",
-          "text": "Le nūn du présent est le signe du nominatif de ces verbes : on ne le supprime ici que pour éviter trois nūn de suite, pas parce que le verbe change de cas."
+          "text": "Le professeur dit aussi {ar|نُونُ الرَّفْعِ} (le nūn du nominatif) : c'est le même nūn, celui qui termine {ar|تَكْتُبُونَ}, {ar|تَكْتُبِينَ} et {ar|تَكْتُبَانِ} (les cinq verbes, tome 2). Il est le signe du nominatif de ces verbes : on ne le supprime ici que pour éviter trois nūn de suite, pas parce que le verbe change de cas."
         },
         {
           "type": "resume",
@@ -140,13 +140,10 @@
     },
     {
       "id": "medine-t4.l16.grammar-3#10",
-      "type": "typing",
-      "ask": "question",
-      "question": "تَكْتُبُونَ",
-      "answers": ["تَكْتُبُنَّ"],
-      "fr": "vous écrivez",
-      "instruction": "Écris ce verbe avec le nūn d'insistance lourd.",
-      "instructionAr": "أَكِّدْ هٰذَا الْفِعْلَ بِنُونِ التَّوْكِيدِ الثَّقِيلَةِ.",
+      "type": "question",
+      "prompt": { "fr": "Quel est {ar|تَكْتُبُونَ} (« vous écrivez ») avec le nūn d'insistance lourd ?" },
+      "choices": [ { "ar": "تَكْتُبُنَّ" }, { "ar": "تَكْتُبَانِّ" }, { "ar": "تَكْتُبْنَانِّ" } ],
+      "answer": 0,
       "explain": "On supprime le nūn du présent et le wāw : {ar|تَكْتُبُنَّ}, avec la damma."
     },
     {

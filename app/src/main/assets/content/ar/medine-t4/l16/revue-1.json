@@ -105,13 +105,10 @@
     },
     {
       "id": "medine-t4.l16.revue-1#7",
-      "type": "typing",
-      "ask": "question",
-      "question": "تَدْرُسُونَ",
-      "answers": ["تَدْرُسُنَّ"],
-      "fr": "vous étudiez",
-      "instruction": "Écris ce verbe avec le nūn d'insistance lourd.",
-      "instructionAr": "أَكِّدْ هٰذَا الْفِعْلَ بِنُونِ التَّوْكِيدِ الثَّقِيلَةِ.",
+      "type": "question",
+      "prompt": { "fr": "Quel est {ar|تَدْرُسُونَ} (« vous étudiez ») avec le nūn d'insistance lourd ?" },
+      "choices": [ { "ar": "تَدْرُسُنَّ" }, { "ar": "تَدْرُسَانِّ" }, { "ar": "تَدْرُسْنَانِّ" } ],
+      "answer": 0,
       "explain": "Le nūn et le wāw sont supprimés ; la damma reste : {ar|تَدْرُسُنَّ}."
     },
     {
