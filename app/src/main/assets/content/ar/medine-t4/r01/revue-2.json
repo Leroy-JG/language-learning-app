@@ -1,0 +1,113 @@
+{
+  "id": "medine-t4.r01.revue-2",
+  "type": "review",
+  "title": "Revoir : les particules",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.r01.revue-2#1",
+      "type": "tip",
+      "title": "Toutes les particules sont invariables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur dresse la liste des familles de particules invariables. Tu les connais toutes ; relis-les avec un exemple."
+        },
+        {
+          "type": "table",
+          "header": ["La famille", "Des exemples"],
+          "rows": [
+            ["{ar|حُرُوفُ الْجَرِّ} (les prépositions)", "{ar|فِي}, {ar|عَلَى}, {ar|مِنْ}"],
+            ["{ar|مَا النَّافِيَةُ}", "{ar|مَا}"],
+            ["{ar|لَا النَّاهِيَةُ وَالنَّافِيَةُ}", "{ar|لَا}"],
+            ["{ar|إِنَّ وَأَخَوَاتُهَا}", "{ar|إِنَّ}, {ar|لَيْتَ}, {ar|لَعَلَّ}"],
+            ["{ar|قَدْ}", "{ar|قَدْ}"],
+            ["{ar|سَ} et {ar|سَوْفَ} (le futur)", "{ar|سَ}, {ar|سَوْفَ}"],
+            ["{ar|إِنْ} de condition et {ar|لَوْ}", "{ar|إِنْ}, {ar|لَوْ}"],
+            ["{ar|حُرُوفُ الْعَطْفِ} (la coordination)", "{ar|وَ}, {ar|فَ}, {ar|ثُمَّ}"],
+            ["{ar|النَّوَاصِبُ} (qui mettent le présent à l'accusatif)", "{ar|أَنْ}, {ar|لَنْ}, {ar|كَيْ}"],
+            ["{ar|الْجَوَازِمُ} (qui mettent le présent au jussif)", "{ar|لَمْ}, {ar|لَمَّا}"]
+          ]
+        },
+        { "type": "note", "text": "Dix familles, une seule règle : toutes sont invariables." }
+      ]
+    },
+    {
+      "id": "medine-t4.r01.revue-2#2",
+      "type": "sort",
+      "categories": [ { "ar": "حُرُوفُ الْجَرِّ" }, { "ar": "النَّوَاصِبُ" }, { "ar": "الْجَوَازِمُ" } ],
+      "cards": [
+        { "ar": "فِي", "category": 0 },
+        { "ar": "عَلَى", "category": 0 },
+        { "ar": "أَنْ", "category": 1 },
+        { "ar": "لَنْ", "category": 1 },
+        { "ar": "كَيْ", "category": 1 },
+        { "ar": "لَمْ", "category": 2 },
+        { "ar": "لَمَّا", "category": 2 }
+      ],
+      "instruction": "À quelle famille de particules appartient-elle ?",
+      "explain": "{ar|فِي} et {ar|عَلَى} sont des prépositions ; {ar|أَنْ}, {ar|لَنْ} et {ar|كَيْ} mettent le présent à l'accusatif ; {ar|لَمْ} et {ar|لَمَّا} le mettent au jussif."
+    },
+    {
+      "id": "medine-t4.r01.revue-2#3",
+      "type": "sort",
+      "categories": [ { "fr": "les sœurs de {ar|إِنَّ}" }, { "fr": "la coordination" }, { "fr": "le futur" } ],
+      "cards": [
+        { "ar": "إِنَّ", "category": 0 },
+        { "ar": "لَيْتَ", "category": 0 },
+        { "ar": "لَعَلَّ", "category": 0 },
+        { "ar": "ثُمَّ", "category": 1 },
+        { "ar": "وَ", "category": 1 },
+        { "ar": "سَوْفَ", "category": 2 },
+        { "ar": "سَ", "category": 2 }
+      ],
+      "instruction": "De quelle famille de particules s'agit-il ?",
+      "explain": "{ar|إِنَّ}, {ar|لَيْتَ} et {ar|لَعَلَّ} sont de la famille de {ar|إِنَّ} ; {ar|ثُمَّ} et {ar|وَ} coordonnent ; {ar|سَ} et {ar|سَوْفَ} marquent le futur."
+    },
+    {
+      "id": "medine-t4.r01.revue-2#4",
+      "type": "question",
+      "prompt": { "fr": "Parmi les particules, combien sont variables ?" },
+      "choices": [ { "fr": "aucune" }, { "fr": "quelques-unes" }, { "fr": "la moitié" } ],
+      "answer": 0,
+      "explain": "Le professeur dit : {ar|كُلُّ الْحُرُوفِ مَبْنِيٌّ} : toutes les particules sont invariables."
+    },
+    {
+      "id": "medine-t4.r01.revue-2#5",
+      "type": "spot",
+      "instruction": "Touche la particule qui met le verbe à l'accusatif.",
+      "instructionAr": "عَيِّنِ النَّاصِبَ.",
+      "words": ["لَنْ", "يَذْهَبَ", "زَيْدٌ", "إِلَى", "الْمَسْجِدِ."],
+      "answers": [0],
+      "fr": "Zayd n'ira pas à la mosquée.",
+      "explain": "{ar|لَنْ} met {ar|يَذْهَبَ} à l'accusatif. {ar|إِلَى} est une préposition : elle met {ar|الْمَسْجِدِ} au génitif."
+    },
+    {
+      "id": "medine-t4.r01.revue-2#6",
+      "type": "question",
+      "prompt": { "fr": "Dans quelle famille range-t-on {ar|إِنْ} (« si ») et {ar|لَوْ} ?" },
+      "choices": [
+        { "fr": "les particules de condition" },
+        { "fr": "les particules de coordination" },
+        { "fr": "les noms de condition" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur les range ensemble : {ar|إِنْ} de condition et {ar|لَوْ} sont des particules. Les noms de condition ({ar|مَنْ}, {ar|مَتَى}…) sont des noms invariables, pas des particules."
+    },
+    {
+      "id": "medine-t4.r01.revue-2#7",
+      "type": "true_false",
+      "statement": { "fr": "{ar|فِي} est une particule variable." },
+      "answer": false,
+      "explain": "Faux : {ar|فِي} est une particule, donc invariable (sur le sukūn)."
+    },
+    {
+      "id": "medine-t4.r01.revue-2#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Il n'a pas écrit.",
+      "answers": ["لَمْ يَكْتُبْ.", "مَا كَتَبَ."],
+      "explain": "{ar|لَمْ} est une particule du jussif : {ar|يَكْتُبُ} devient {ar|يَكْتُبْ}."
+    }
+  ]
+}

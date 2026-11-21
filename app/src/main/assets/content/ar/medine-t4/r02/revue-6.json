@@ -1,0 +1,162 @@
+{
+  "id": "medine-t4.r02.revue-6",
+  "type": "review",
+  "title": "Revoir : le passif",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.r02.revue-6#1",
+      "type": "tip",
+      "title": "Quand on ne nomme pas celui qui agit",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "الْأَصْلُ فِي الْجُمْلَةِ الْفِعْلِيَّةِ: فِعْلٌ وَفَاعِلٌ وَمَفْعُولٌ بِهِ.",
+          "fr": "La phrase verbale de base : un verbe, un sujet et un complément d'objet."
+        },
+        {
+          "type": "paragraph",
+          "text": "On emploie le passif quand on ignore qui fait l'action ou qu'on ne veut pas le nommer. Le professeur dit, si on ne sait pas qui fait l'action ({ar|جَهِلْنَا}), le professeur dit : {ar|نَجْعَلُ الْمَفْعُولَ بِهِ فِي مَكَانِ الْفَاعِلِ وَنُعْطِيهِ حُكْمَهُ} (« on met le complément d'objet à la place du sujet et on lui donne son statut »)."
+        },
+        {
+          "type": "rappel",
+          "ar": "النَّائِبُ عَنِ الْفَاعِلِ: هُوَ الِاسْمُ الْمَرْفُوعُ الْوَاقِعُ بَعْدَ الْفِعْلِ الَّذِي لَمْ يُذْكَرْ فَاعِلُهُ.",
+          "fr": "Le substitut du sujet est le nom au nominatif qui vient après le verbe dont le sujet n'est pas nommé."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.r02.revue-6#2",
+      "type": "tip",
+      "title": "Les exemples du professeur",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Le verbe actif", "Le verbe passif"],
+          "rows": [
+            ["{ar|ضَرَبَ زَيْدٌ يَاسِرًا}", "{ar|ضُرِبَ يَاسِرٌ}"],
+            ["{ar|قَرَأَ زَيْدٌ الْكِتَابَ}", "{ar|قُرِئَ الْكِتَابُ}"],
+            ["{ar|أَكَلَ زَيْدٌ الْخُبْزَ}", "{ar|أُكِلَ الْخُبْزُ}"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Trois changements : le complément d'objet prend la place du sujet et devient son substitut ; le substitut a le même statut que le sujet (le nominatif) ; le verbe change de forme."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Pour un verbe sain de trois lettres au passé, le passif est sur le modèle {ar|فُعِلَ} (au présent : {ar|يُفْعَلُ}). Les verbes creux ont une kasra ({ar|قِيلَ}, {ar|بِيعَ})."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.r02.revue-6#3",
+      "type": "sort",
+      "categories": [ { "fr": "actif" }, { "fr": "passif" } ],
+      "cards": [
+        { "fr": "{ar|ضَرَبَ زَيْدٌ يَاسِرًا} : Zayd a frappé Yāsir", "category": 0 },
+        { "fr": "{ar|ضُرِبَ يَاسِرٌ} : Yāsir a été frappé", "category": 1 },
+        { "fr": "{ar|قَرَأَ زَيْدٌ الْكِتَابَ} : Zayd a lu le livre", "category": 0 },
+        { "fr": "{ar|قُرِئَ الْكِتَابُ} : le livre a été lu", "category": 1 },
+        { "fr": "{ar|أَكَلَ زَيْدٌ الْخُبْزَ} : Zayd a mangé le pain", "category": 0 },
+        { "fr": "{ar|أُكِلَ الْخُبْزُ} : le pain a été mangé", "category": 1 }
+      ],
+      "instruction": "Ce verbe est-il actif ou passif ?",
+      "explain": "Un verbe passif n'a pas de sujet nommé : son substitut est l'ancien complément d'objet, au nominatif."
+    },
+    {
+      "id": "medine-t4.r02.revue-6#4",
+      "type": "fill_gap",
+      "sentence": "الْخُبْزُ: {0} مَرْفُوعٌ.",
+      "fr": "Dans « Le pain a été mangé » ({ar|أُكِلَ الْخُبْزُ}), {ar|الْخُبْزُ} est l'ancien complément d'objet.",
+      "gaps": [ { "answers": ["نَائِبٌ عَنِ الْفَاعِلِ"] } ],
+      "options": ["نَائِبٌ عَنِ الْفَاعِلِ", "مَفْعُولٌ بِهِ", "فَاعِلٌ"],
+      "explain": "Au passif, l'ancien complément d'objet devient le substitut du sujet ({ar|نَائِبٌ عَنِ الْفَاعِلِ}), au nominatif."
+    },
+    {
+      "id": "medine-t4.r02.revue-6#5",
+      "type": "fill_gap",
+      "sentence": "أَكَلَ فِعْلٌ مَاضٍ مَبْنِيٌّ لِلْمَعْلُومِ، وَأُكِلَ فِعْلٌ مَاضٍ مَبْنِيٌّ {0}.",
+      "fr": "Il a mangé (actif) et il a été mangé (passif).",
+      "gaps": [ { "answers": ["لِلْمَجْهُولِ"] } ],
+      "options": ["لِلْمَجْهُولِ", "لِلْمَعْلُومِ"],
+      "explain": "{ar|أُكِلَ} est au passif : {ar|مَبْنِيٌّ لِلْمَجْهُولِ}."
+    },
+    {
+      "id": "medine-t4.r02.revue-6#6",
+      "type": "question",
+      "prompt": { "fr": "Que devient le complément d'objet quand on ne nomme pas celui qui agit ?" },
+      "choices": [
+        { "fr": "Il prend la place du sujet et devient son substitut" },
+        { "fr": "Il disparaît de la phrase" },
+        { "fr": "Il reste à l'accusatif à sa place" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur dit : {ar|نَجْعَلُ الْمَفْعُولَ بِهِ فِي مَكَانِ الْفَاعِلِ وَنُعْطِيهِ حُكْمَهُ}."
+    },
+    {
+      "id": "medine-t4.r02.revue-6#7",
+      "type": "tip",
+      "title": "Quand le substitut est un pronom",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "النَّائِبُ عَنِ الْفَاعِلِ إِذَا كَانَ ضَمِيرًا لَا يَكُونُ إِلَّا ضَمِيرًا مَرْفُوعًا.",
+          "fr": "Quand le substitut du sujet est un pronom, c'est forcément un pronom du nominatif."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe actif", "Le verbe passif", "L'analyse du professeur"],
+          "rows": [
+            [
+              "{ar|ضَرَبَكَ زَيْدٌ} : Zayd t'a frappé",
+              "{ar|ضُرِبْتَ} : tu as été frappé",
+              "{ar|ضُرِبَ: فِعْلٌ مَاضٍ مَبْنِيٌّ لِلْمَجْهُولِ} ; {ar|تَ: ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ رَفْعٍ، نَائِبُ فَاعِلٍ}"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.r02.revue-6#8",
+      "type": "question",
+      "prompt": { "fr": "Quel est le passif de {ar|ضَرَبَكَ زَيْدٌ} (« Zayd t'a frappé », à un homme) ?" },
+      "choices": [ { "ar": "ضُرِبْتَ" }, { "ar": "ضُرِبَ" }, { "ar": "يُضْرَبُ" } ],
+      "answer": 0,
+      "explain": "Le pronom {ar|كَ} devient le pronom du nominatif {ar|تَ}, substitut du sujet : {ar|ضُرِبْتَ} (« tu as été frappé »)."
+    },
+    {
+      "id": "medine-t4.r02.revue-6#9",
+      "type": "true_false",
+      "statement": { "fr": "Au passé, le verbe sain de trois lettres au passif est sur le modèle {ar|فُعِلَ}." },
+      "answer": true,
+      "explain": "Oui : {ar|ضَرَبَ} devient {ar|ضُرِبَ}, {ar|أَكَلَ} devient {ar|أُكِلَ}."
+    },
+    {
+      "id": "medine-t4.r02.revue-6#10",
+      "type": "order",
+      "fr": "Le pain a été mangé (le verbe en premier).",
+      "answers": [["أُكِلَ", "الْخُبْزُ"]],
+      "punctuation": ".",
+      "explain": "Le verbe passif, puis son substitut au nominatif."
+    },
+    {
+      "id": "medine-t4.r02.revue-6#11",
+      "type": "spot",
+      "instruction": "Touche le substitut du sujet.",
+      "words": ["قُرِئَ", "الْكِتَابُ"],
+      "answers": [1],
+      "fr": "Le livre a été lu.",
+      "explain": "{ar|الْكِتَابُ} est l'ancien complément d'objet, devenu le substitut du sujet."
+    },
+    {
+      "id": "medine-t4.r02.revue-6#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le livre a été lu (le verbe en premier).",
+      "answers": ["قُرِئَ الْكِتَابُ."],
+      "explain": "Le passif de {ar|قَرَأَ} est {ar|قُرِئَ} ; le livre devient le substitut du sujet, au nominatif."
+    }
+  ]
+}

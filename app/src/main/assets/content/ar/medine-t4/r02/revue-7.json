@@ -1,0 +1,127 @@
+{
+  "id": "medine-t4.r02.revue-7",
+  "type": "review",
+  "title": "Revoir : le présent au nominatif",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.r02.revue-7#1",
+      "type": "tip",
+      "title": "Quand le présent est au nominatif",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "يُرْفَعُ الْفِعْلُ الْمُضَارِعُ إِذَا لَمْ يَتَّصِلْ بِهِ نُونُ التَّوْكِيدِ وَلَا نُونُ النِّسْوَةِ وَلَا يَدْخُلُ عَلَيْهِ نَاصِبٌ وَلَا جَازِمٌ.",
+          "fr": "Le présent est au nominatif quand aucun nūn d'insistance ni nūn des femmes ne s'y attache, et qu'aucune particule de l'accusatif ni du jussif n'entre sur lui."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le nūn d'insistance rend le présent invariable quand il touche directement le verbe ; au pluriel ({ar|لَيَكْتُبُنَّ}) ou au féminin ({ar|لَتَكْتُبِنَّ}), le verbe reste variable (tome 4, chapitre 16)."
+        },
+        {
+          "type": "rappel",
+          "ar": "فَيُرْفَعُ بِالضَّمَّةِ أَوْ بِثُبُوتِ النُّونِ إِذَا كَانَ مِنَ الْأَفْعَالِ الْخَمْسَةِ.",
+          "fr": "Il est alors au nominatif par la damma, ou par le maintien du nūn s'il fait partie des cinq verbes."
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "L'analyse du professeur"],
+          "rows": [
+            ["{ar|يَكْتُبُ زَيْدٌ}", "{ar|يَكْتُبُ: فِعْلٌ مُضَارِعٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ}"],
+            [
+              "{ar|الطُّلَّابُ يَكْتُبُونَ}",
+              "{ar|يَكْتُبُونَ: فِعْلٌ مُضَارِعٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ ثُبُوتُ النُّونِ}"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.r02.revue-7#2",
+      "type": "sort",
+      "categories": [ { "fr": "la damma" }, { "fr": "le maintien du nūn" } ],
+      "cards": [
+        { "ar": "يَكْتُبُ", "category": 0 },
+        { "ar": "تَكْتُبُ", "category": 0 },
+        { "ar": "أَكْتُبُ", "category": 0 },
+        { "ar": "يَكْتُبُونَ", "category": 1 },
+        { "ar": "يَكْتُبَانِ", "category": 1 },
+        { "ar": "تَكْتُبِينَ", "category": 1 }
+      ],
+      "instruction": "Quelle est la marque du nominatif de ce verbe ?",
+      "explain": "Les trois premiers sont des présents ordinaires : la damma. Les trois autres sont des « cinq verbes » : le nūn se maintient au nominatif."
+    },
+    {
+      "id": "medine-t4.r02.revue-7#3",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces verbes est l'un des cinq verbes ?" },
+      "choices": [ { "ar": "يَكْتُبُونَ" }, { "ar": "يَكْتُبُ" }, { "ar": "تَكْتُبُ" } ],
+      "answer": 0,
+      "explain": "{ar|يَكْتُبُونَ} se termine par le wāw du pluriel et le nūn : c'est l'un des cinq verbes."
+    },
+    {
+      "id": "medine-t4.r02.revue-7#4",
+      "type": "spot",
+      "instruction": "Touche le verbe au présent.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الْمُضَارِعَ.",
+      "words": ["الطُّلَّابُ", "يَكْتُبُونَ", "الدَّرْسَ."],
+      "answers": [1],
+      "fr": "Les étudiants écrivent la leçon.",
+      "explain": "{ar|يَكْتُبُونَ} est un présent ; il est au nominatif."
+    },
+    {
+      "id": "medine-t4.r02.revue-7#5",
+      "type": "fill_gap",
+      "sentence": "يَكْتُبُونَ فِعْلٌ مُضَارِعٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ {0}.",
+      "fr": "Ils écrivent : le nūn se maintient.",
+      "gaps": [ { "answers": ["ثُبُوتُ النُّونِ"] } ],
+      "options": ["ثُبُوتُ النُّونِ", "حَذْفُ النُّونِ", "الضَّمَّةُ"],
+      "explain": "Les cinq verbes gardent leur nūn au nominatif : {ar|ثُبُوتُ النُّونِ}."
+    },
+    {
+      "id": "medine-t4.r02.revue-7#6",
+      "type": "fill_gap",
+      "sentence": "يَكْتُبُ فِعْلٌ مُضَارِعٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ {0}.",
+      "fr": "Il écrit : un présent ordinaire.",
+      "gaps": [ { "answers": ["الضَّمَّةُ"] } ],
+      "options": ["الضَّمَّةُ", "ثُبُوتُ النُّونِ", "الْفَتْحَةُ"],
+      "explain": "Un présent ordinaire est au nominatif par la damma."
+    },
+    {
+      "id": "medine-t4.r02.revue-7#7",
+      "type": "true_false",
+      "statement": { "fr": "Le présent qui suit {ar|لَنْ} est au nominatif." },
+      "answer": false,
+      "explain": "Faux : {ar|لَنْ} met le présent à l'accusatif."
+    },
+    {
+      "id": "medine-t4.r02.revue-7#8",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|لَيَكْتُبَنَّ} n'est-il pas au nominatif ?" },
+      "choices": [
+        { "fr": "Il est invariable à cause du nūn d'insistance" },
+        { "fr": "Il est au passé" },
+        { "fr": "Il est au duel" }
+      ],
+      "answer": 0,
+      "explain": "Avec le nūn d'insistance, le présent est invariable : il n'a plus de cas."
+    },
+    {
+      "id": "medine-t4.r02.revue-7#9",
+      "type": "order",
+      "fr": "Les étudiants écrivent.",
+      "answers": [["الطُّلَّابُ", "يَكْتُبُونَ"]],
+      "punctuation": ".",
+      "explain": "Le sujet, puis le verbe au présent avec son nūn."
+    },
+    {
+      "id": "medine-t4.r02.revue-7#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd écrit.",
+      "answers": ["يَكْتُبُ زَيْدٌ.", "زَيْدٌ يَكْتُبُ."],
+      "explain": "On peut mettre le verbe d'abord ({ar|يَكْتُبُ زَيْدٌ}) ou le sujet d'abord ({ar|زَيْدٌ يَكْتُبُ})."
+    }
+  ]
+}

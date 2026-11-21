@@ -1,0 +1,144 @@
+{
+  "id": "medine-t4.r01.revue-6",
+  "type": "review",
+  "title": "Revoir : le nombre composé et les noms de condition",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.r01.revue-6#1",
+      "type": "tip",
+      "title": "Le nombre composé",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le nombre composé est le nombre de onze à dix-neuf ({ar|أَحَدَ عَشَرَ} à {ar|تِسْعَةَ عَشَرَ}). Le professeur explique son nom :"
+        },
+        {
+          "type": "rappel",
+          "ar": "سُمِّيَ مُرَكَّبًا لِأَنَّهُ مُرَكَّبٌ مِنْ جُزْأَيْنِ.",
+          "fr": "On l'appelle « composé » parce qu'il est composé de deux parties."
+        },
+        {
+          "type": "paragraph",
+          "text": "Les deux parties sont invariables sur la fatha, **sauf** la première partie de douze ({ar|اِثْنَا عَشَرَ}), qui est variable."
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "L'analyse du professeur"],
+          "rows": [
+            [
+              "{ar|ثَلَاثَةَ عَشَرَ طَالِبًا فِي الْفَصْلِ}",
+              "{ar|ثَلَاثَةَ عَشَرَ: عَدَدٌ مَبْنِيٌّ عَلَى فَتْحِ الْجُزْأَيْنِ فِي مَحَلِّ رَفْعٍ، مُبْتَدَأٌ}"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.r01.revue-6#2",
+      "type": "fill_gap",
+      "sentence": "ثَلَاثَةَ عَشَرَ عَدَدٌ مَبْنِيٌّ عَلَى {0}.",
+      "fr": "Treize : les deux parties sont invariables.",
+      "gaps": [ { "answers": ["فَتْحِ الْجُزْأَيْنِ"] } ],
+      "options": ["فَتْحِ الْجُزْأَيْنِ", "ضَمِّ الْجُزْأَيْنِ", "سُكُونِ الْجُزْأَيْنِ"],
+      "explain": "Les deux parties de {ar|ثَلَاثَةَ عَشَرَ} gardent leur fatha."
+    },
+    {
+      "id": "medine-t4.r01.revue-6#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle partie de {ar|اِثْنَا عَشَرَ} (douze) est variable ?" },
+      "choices": [ { "fr": "la première" }, { "fr": "la seconde" }, { "fr": "les deux" } ],
+      "answer": 0,
+      "explain": "{ar|اِثْنَا} se comporte comme un duel ({ar|اِثْنَا} au nominatif, {ar|اِثْنَيْ} à l'accusatif et au génitif) ; {ar|عَشَرَ} garde sa fatha."
+    },
+    {
+      "id": "medine-t4.r01.revue-6#4",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Treize étudiants sont dans la classe.",
+      "answers": ["ثَلَاثَةَ عَشَرَ طَالِبًا فِي الْفَصْلِ.", "فِي الْفَصْلِ ثَلَاثَةَ عَشَرَ طَالِبًا."],
+      "explain": "Le nombre est suivi d'un dénombré singulier à l'accusatif : {ar|طَالِبًا}."
+    },
+    {
+      "id": "medine-t4.r01.revue-6#5",
+      "type": "tip",
+      "title": "Les noms de condition",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur définit : {ar|مَا يُسْتَعْمَلُ لِتَعْلِيقِ وُقُوعِ أَمْرٍ بِحُصُولِ أَمْرٍ آخَرَ} (« ce qu'on emploie pour faire dépendre un fait de l'accomplissement d'un autre fait »)."
+        },
+        {
+          "type": "rappel",
+          "ar": "وَلِأُسْلُوبِ الشَّرْطِ ثَلَاثَةُ أَرْكَانٍ: اسْمُ الشَّرْطِ وَفِعْلُ الشَّرْطِ وَجَوَابُ الشَّرْطِ.",
+          "fr": "La phrase de condition a trois parties : le nom de condition, le verbe de la condition et la réponse."
+        },
+        {
+          "type": "table",
+          "header": ["Ils désignent…", "Les noms de condition"],
+          "rows": [
+            ["une personne", "{ar|مَنْ}"],
+            ["une chose", "{ar|مَا}, {ar|مَهْمَا}"],
+            ["un temps", "{ar|مَتَى}, {ar|أَيَّانَ}"],
+            ["un lieu", "{ar|أَيْنَ}, {ar|حَيْثُمَا}"],
+            ["selon le mot auquel il est annexé", "{ar|أَيٌّ}"]
+          ]
+        },
+        { "type": "example", "ar": "مَنْ جَاءَ أُكْرِمْهُ", "fr": "Celui qui vient, je l'honore." }
+      ]
+    },
+    {
+      "id": "medine-t4.r01.revue-6#6",
+      "type": "sort",
+      "categories": [ { "fr": "une personne" }, { "fr": "une chose" }, { "fr": "un temps ou un lieu" } ],
+      "cards": [
+        { "ar": "مَنْ", "category": 0 },
+        { "ar": "مَا", "category": 1 },
+        { "ar": "مَهْمَا", "category": 1 },
+        { "ar": "مَتَى", "category": 2 },
+        { "ar": "أَيَّانَ", "category": 2 },
+        { "ar": "أَيْنَ", "category": 2 },
+        { "ar": "حَيْثُمَا", "category": 2 }
+      ],
+      "instruction": "Que désigne ce nom de condition ?",
+      "explain": "{ar|مَنْ} désigne une personne ; {ar|مَا} et {ar|مَهْمَا} une chose ; {ar|مَتَى} et {ar|أَيَّانَ} un temps ; {ar|أَيْنَ} et {ar|حَيْثُمَا} un lieu."
+    },
+    {
+      "id": "medine-t4.r01.revue-6#7",
+      "type": "spot",
+      "instruction": "Touche le verbe de la condition.",
+      "instructionAr": "عَيِّنْ فِعْلَ الشَّرْطِ.",
+      "words": ["مَنْ", "يَجْتَهِدْ", "يَنْجَحْ."],
+      "answers": [1],
+      "fr": "Celui qui travaille réussit.",
+      "explain": "{ar|يَجْتَهِدْ} est le verbe de la condition ; {ar|يَنْجَحْ} est la réponse."
+    },
+    {
+      "id": "medine-t4.r01.revue-6#8",
+      "type": "question",
+      "prompt": { "fr": "Quels sont les trois éléments d'une phrase de condition ?" },
+      "choices": [
+        { "fr": "le nom de condition, le verbe de la condition, la réponse" },
+        { "fr": "le sujet, le verbe, le complément d'objet" },
+        { "fr": "le relatif, sa phrase, le prédicat" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur dit : {ar|اسْمُ الشَّرْطِ وَفِعْلُ الشَّرْطِ وَجَوَابُ الشَّرْطِ}."
+    },
+    {
+      "id": "medine-t4.r01.revue-6#9",
+      "type": "true_false",
+      "statement": { "fr": "{ar|مَتَى} (« quand ») change de terminaison selon son rôle dans la phrase." },
+      "answer": false,
+      "explain": "Faux : la plupart des noms de condition sont invariables, et {ar|مَتَى} est invariable sur le sukūn (seul {ar|أَيٌّ} est variable)."
+    },
+    {
+      "id": "medine-t4.r01.revue-6#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Celui qui travaille réussit.",
+      "answers": ["مَنْ يَجْتَهِدْ يَنْجَحْ.", "مَنِ اجْتَهَدَ نَجَحَ."],
+      "explain": "Le plus souvent, le verbe de la condition et la réponse sont tous deux au jussif ; ils peuvent aussi être tous deux au passé, ou différents (voir la révision 4)."
+    }
+  ]
+}

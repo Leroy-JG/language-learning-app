@@ -1,0 +1,132 @@
+{
+  "id": "medine-t4.r04.revue-3",
+  "type": "review",
+  "title": "Revoir : le jussif",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.r04.revue-3#1",
+      "type": "tip",
+      "title": "Qui peut être au jussif ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur dit : {ar|يَنْفَرِدُ الْفِعْلُ الْمُضَارِعُ بِالْجَزْمِ} (« seul le verbe au présent peut être au jussif »)."
+        },
+        {
+          "type": "rappel",
+          "ar": "يُجْزَمُ الْمُضَارِعُ إِذَا سَبَقَتْهُ أَدَاةٌ مِنَ الْجَوَازِمِ.",
+          "fr": "Le présent est au jussif quand un outil de la famille des jussifs le précède."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ces outils sont de deux sortes : ceux qui mettent un seul verbe au jussif, et ceux qui en mettent deux (les outils de la condition)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.r04.revue-3#2",
+      "type": "tip",
+      "title": "Les quatre outils d'un seul verbe",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["L'outil", "Ce qu'il fait"],
+          "rows": [
+            ["{ar|لَمْ}", "nier le verbe dans le passé ({ar|نَفْيُ الْفِعْلِ فِي الْمَاضِي})"],
+            [
+              "{ar|لَمَّا}",
+              "nier le verbe jusqu'au moment où l'on parle ({ar|نَفْيُ الْفِعْلِ إِلَى وَقْتِ الْكَلَامِ})"
+            ],
+            ["{ar|لَا النَّاهِيَةُ}", "demander de ne pas faire ({ar|طَلَبُ تَرْكِ الْفِعْلِ})"],
+            ["{ar|لَامُ الْأَمْرِ}", "demander de faire ({ar|طَلَبُ الْفِعْلِ})"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.r04.revue-3#3",
+      "type": "sort",
+      "categories": [ { "fr": "{ar|لَمْ} : nier un fait passé" }, { "fr": "{ar|لَا} : interdire" } ],
+      "cards": [
+        { "ar": "لَمْ يَكْتُبْ", "category": 0 },
+        { "ar": "لَمْ يَذْهَبْ", "category": 0 },
+        { "ar": "لَا تَكْتُبْ", "category": 1 },
+        { "ar": "لَا تَذْهَبْ", "category": 1 }
+      ],
+      "instruction": "Quelle particule met le verbe au jussif ici ?",
+      "explain": "{ar|لَمْ يَكْتُبْ} : il n'a pas écrit. {ar|لَا تَكْتُبْ} : n'écris pas."
+    },
+    {
+      "id": "medine-t4.r04.revue-3#4",
+      "type": "sort",
+      "categories": [ { "fr": "il ordonne" }, { "fr": "il nie jusqu'à maintenant" } ],
+      "cards": [
+        { "ar": "لِيَكْتُبْ", "category": 0 },
+        { "ar": "لِيَذْهَبْ", "category": 0 },
+        { "ar": "لَمَّا يَكْتُبْ", "category": 1 },
+        { "ar": "لَمَّا يَذْهَبْ", "category": 1 }
+      ],
+      "instruction": "Que fait cet outil ?",
+      "explain": "{ar|لِ} (le lām de l'ordre) demande de faire : « qu'il écrive ». {ar|لَمَّا} nie jusqu'à maintenant : « il n'a pas encore écrit »."
+    },
+    {
+      "id": "medine-t4.r04.revue-3#5",
+      "type": "fill_gap",
+      "sentence": "لَمْ يَكْتُبْ: يَكْتُبْ فِعْلٌ مُضَارِعٌ مَجْزُومٌ وَعَلَامَةُ جَزْمِهِ {0}.",
+      "fr": "Il n'a pas écrit : le jussif d'un verbe ordinaire.",
+      "gaps": [ { "answers": ["السُّكُونُ"] } ],
+      "options": ["السُّكُونُ", "ثُبُوتُ النُّونِ", "حَذْفُ النُّونِ"],
+      "explain": "La marque de base du jussif est le sukūn."
+    },
+    {
+      "id": "medine-t4.r04.revue-3#6",
+      "type": "fill_gap",
+      "sentence": "لَمْ يَكْتُبُوا: يَكْتُبُوا فِعْلٌ مُضَارِعٌ مَجْزُومٌ وَعَلَامَةُ جَزْمِهِ {0}.",
+      "fr": "Ils n'ont pas écrit : un des cinq verbes.",
+      "gaps": [ { "answers": ["حَذْفُ النُّونِ"] } ],
+      "options": ["حَذْفُ النُّونِ", "السُّكُونُ", "الضَّمَّةُ"],
+      "explain": "Les cinq verbes perdent leur nūn au jussif."
+    },
+    {
+      "id": "medine-t4.r04.revue-3#7",
+      "type": "question",
+      "prompt": { "fr": "Quel outil nie le fait « jusqu'au moment où l'on parle » ?" },
+      "choices": [ { "ar": "لَمَّا" }, { "ar": "لَمْ" }, { "ar": "لَا" } ],
+      "answer": 0,
+      "explain": "{ar|لَمَّا} nie jusqu'à maintenant : {ar|لَمَّا يَكْتُبْ} (« il n'a pas encore écrit »)."
+    },
+    {
+      "id": "medine-t4.r04.revue-3#8",
+      "type": "true_false",
+      "statement": { "fr": "Après {ar|لَا} de l'interdiction, le présent est au jussif." },
+      "answer": true,
+      "explain": "Oui : {ar|لَا تَكْتُبْ} (« n'écris pas »)."
+    },
+    {
+      "id": "medine-t4.r04.revue-3#9",
+      "type": "spot",
+      "instruction": "Touche l'outil qui met le verbe au jussif.",
+      "words": ["لَمْ", "يَكْتُبْ", "زَيْدٌ", "الدَّرْسَ."],
+      "answers": [0],
+      "fr": "Zayd n'a pas écrit la leçon.",
+      "explain": "{ar|لَمْ} met {ar|يَكْتُبْ} au jussif."
+    },
+    {
+      "id": "medine-t4.r04.revue-3#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "N'écris pas ! (à un homme)",
+      "answers": ["لَا تَكْتُبْ."],
+      "explain": "{ar|لَا} de l'interdiction met le présent au jussif."
+    },
+    {
+      "id": "medine-t4.r04.revue-3#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Que Zayd écrive !",
+      "answers": ["لِيَكْتُبْ زَيْدٌ."],
+      "explain": "Le lām de l'ordre ({ar|لِ}) met le présent au jussif : {ar|لِيَكْتُبْ}."
+    }
+  ]
+}

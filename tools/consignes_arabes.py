@@ -104,6 +104,8 @@ CONSIGNES = {
     # ---- tome 4, chapitre 1 (palier 4) : seuls les termes enseignés au tome 3 ou dans le chapitre, avant l'exercice
     "Touche le verbe transitif.": "عَيِّنِ الْفِعْلَ الْمُتَعَدِّيَ.",
     "Touche les mots invariables.": "عَيِّنِ الْكَلِمَاتِ الْمَبْنِيَّةَ.",
+    "Touche le verbe invariable.": "عَيِّنِ الْفِعْلَ الْمَبْنِيَّ.",
+    "Touche le nom au génitif.": "عَيِّنِ الِاسْمَ الْمَجْرُورَ.",
     "Touche le nom dont le cas est local.": "عَيِّنِ الِاسْمَ الَّذِي إِعْرَابُهُ مَحَلِّيٌّ.",
     "Touche le mot dont la marque est une lettre.": "عَيِّنِ الْكَلِمَةَ الَّتِي تُعْرَبُ بِالْحُرُوفِ.",
     "Touche le complément d'objet indirect.": "عَيِّنِ الْمَفْعُولَ بِهِ غَيْرَ الصَّرِيحِ.",

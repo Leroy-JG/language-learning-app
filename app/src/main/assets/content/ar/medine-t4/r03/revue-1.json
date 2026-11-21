@@ -1,0 +1,108 @@
+{
+  "id": "medine-t4.r03.revue-1",
+  "type": "review",
+  "title": "Revoir : l'accusatif",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.r03.revue-1#1",
+      "type": "tip",
+      "title": "Qui peut être à l'accusatif ?",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "يَشْتَرِكُ فِي النَّصْبِ الِاسْمُ وَالْفِعْلُ الْمُضَارِعُ.",
+          "fr": "Le nom et le verbe au présent ont en commun l'accusatif."
+        },
+        {
+          "type": "paragraph",
+          "text": "Parmi les noms, le professeur compte neuf sortes de mots à l'accusatif ({ar|الْمَنْصُوبَاتُ مِنَ الْأَسْمَاءِ}) :"
+        },
+        {
+          "type": "table",
+          "header": ["Le mot à l'accusatif", "Un exemple du professeur"],
+          "rows": [
+            ["{ar|خَبَرُ كَانَ وَأَخَوَاتِهَا}", "{ar|كَانَ زَيْدٌ عَالِمًا}"],
+            ["{ar|اسْمُ إِنَّ وَأَخَوَاتِهَا}", "{ar|إِنَّ زَيْدًا عَالِمٌ}"],
+            ["{ar|الْمَفْعُولُ بِهِ}", "{ar|يَكْتُبُ زَيْدٌ الْكِتَابَ}"],
+            ["{ar|الْمَفْعُولُ الْمُطْلَقُ}", "{ar|ضَرَبْتُ زَيْدًا ضَرْبًا}"],
+            ["{ar|الْمَفْعُولُ لَهُ}", "{ar|جَاءَ زَيْدٌ إِكْرَامًا لَنَا}"],
+            ["{ar|الْمَفْعُولُ فِيهِ}", "{ar|أَزُورُكَ غَدًا}"],
+            ["{ar|الْحَالُ}", "{ar|جَاءَ زَيْدٌ رَاكِبًا}"],
+            ["{ar|التَّمْيِيزُ}", "{ar|لِي عِشْرُونَ كِتَابًا}"],
+            ["{ar|الِاسْتِثْنَاءُ}", "{ar|جَاءَ الطُّلَّابُ إِلَّا زَيْدًا}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.r03.revue-1#2",
+      "type": "sort",
+      "categories": [
+        { "fr": "complément d'objet ({ar|مَفْعُولٌ بِهِ})" },
+        { "fr": "état ({ar|حَالٌ})" },
+        { "fr": "précision ({ar|تَمْيِيزٌ})" }
+      ],
+      "cards": [
+        { "fr": "{ar|الْكِتَابَ} dans {ar|يَكْتُبُ زَيْدٌ الْكِتَابَ}", "category": 0 },
+        { "fr": "{ar|الدَّرْسَ} dans {ar|كَتَبَ زَيْدٌ الدَّرْسَ}", "category": 0 },
+        { "fr": "{ar|رَاكِبًا} dans {ar|جَاءَ زَيْدٌ رَاكِبًا}", "category": 1 },
+        { "fr": "{ar|جَالِسًا} dans {ar|قَرَأْتُ الْكِتَابَ جَالِسًا}", "category": 1 },
+        { "fr": "{ar|كِتَابًا} dans {ar|لِي عِشْرُونَ كِتَابًا}", "category": 2 },
+        { "fr": "{ar|عِلْمًا} dans {ar|زَيْدٌ أَكْثَرُ مِنْ عَمْرٍو عِلْمًا}", "category": 2 }
+      ],
+      "instruction": "Quel est le rôle de ce mot à l'accusatif ?",
+      "explain": "Le complément d'objet reçoit l'action ; l'état décrit comment est quelqu'un ; la précision lève un flou (après un nombre, ou après une phrase)."
+    },
+    {
+      "id": "medine-t4.r03.revue-1#3",
+      "type": "spot",
+      "instruction": "Touche l'état.",
+      "instructionAr": "عَيِّنِ الْحَالَ.",
+      "words": ["جَاءَ", "زَيْدٌ", "رَاكِبًا."],
+      "answers": [2],
+      "fr": "Zayd est venu en étant monté (sur sa monture).",
+      "explain": "{ar|رَاكِبًا} décrit l'état de {ar|زَيْدٌ} au moment de l'action : c'est l'état ({ar|حَالٌ}), à l'accusatif."
+    },
+    {
+      "id": "medine-t4.r03.revue-1#4",
+      "type": "question",
+      "prompt": { "fr": "Quels mots peuvent être à l'accusatif ?" },
+      "choices": [ { "fr": "les noms et le verbe au présent" }, { "fr": "seulement les noms" }, { "fr": "tous les verbes" } ],
+      "answer": 0,
+      "explain": "Le professeur dit : {ar|يَشْتَرِكُ فِي النَّصْبِ الِاسْمُ وَالْفِعْلُ الْمُضَارِعُ}."
+    },
+    {
+      "id": "medine-t4.r03.revue-1#5",
+      "type": "true_false",
+      "statement": { "fr": "Le sujet d'une phrase verbale ({ar|يَكْتُبُ زَيْدٌ}) est à l'accusatif." },
+      "answer": false,
+      "explain": "Faux : le sujet du verbe est au nominatif ({ar|زَيْدٌ}). C'est le complément d'objet qui est à l'accusatif."
+    },
+    {
+      "id": "medine-t4.r03.revue-1#6",
+      "type": "fill_gap",
+      "sentence": "يَكْتُبُ زَيْدٌ الْكِتَابَ: الْكِتَابَ {0} مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ.",
+      "fr": "Zayd écrit le livre : {ar|الْكِتَابَ} reçoit l'action.",
+      "gaps": [ { "answers": ["مَفْعُولٌ بِهِ"] } ],
+      "options": ["مَفْعُولٌ بِهِ", "فَاعِلٌ", "حَالٌ"],
+      "explain": "Le nom sur lequel le verbe agit est le complément d'objet ({ar|مَفْعُولٌ بِهِ}), à l'accusatif."
+    },
+    {
+      "id": "medine-t4.r03.revue-1#7",
+      "type": "order",
+      "fr": "Le livre est le complément d'objet, à l'accusatif, marqué par la fatha.",
+      "answers": [["الْكِتَابَ", "مَفْعُولٌ", "بِهِ", "مَنْصُوبٌ", "وَعَلَامَةُ", "نَصْبِهِ", "الْفَتْحَةُ"]],
+      "punctuation": ".",
+      "explain": "L'analyse du professeur suit toujours le même ordre : le mot, son rôle, son cas, puis sa marque."
+    },
+    {
+      "id": "medine-t4.r03.revue-1#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd écrit le livre.",
+      "answers": ["يَكْتُبُ زَيْدٌ الْكِتَابَ.", "زَيْدٌ يَكْتُبُ الْكِتَابَ."],
+      "explain": "Le verbe, son sujet au nominatif, puis son complément d'objet à l'accusatif."
+    }
+  ]
+}

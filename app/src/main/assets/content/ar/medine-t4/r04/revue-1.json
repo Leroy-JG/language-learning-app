@@ -1,0 +1,91 @@
+{
+  "id": "medine-t4.r04.revue-1",
+  "type": "review",
+  "title": "Revoir : le génitif",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.r04.revue-1#1",
+      "type": "tip",
+      "title": "Qui peut être au génitif ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur dit : {ar|يَنْفَرِدُ الِاسْمُ بِالْجَرِّ} (« seul le nom peut être au génitif »). Un nom est au génitif de deux façons : après une préposition ({ar|حَرْفُ الْجَرِّ}) ou comme second terme d'une annexion ({ar|الْإِضَافَةُ}). L'adjectif qui le décrit prend ensuite le même cas."
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "L'analyse du professeur"],
+          "rows": [
+            ["{ar|زَيْدٌ فِي الْفَصْلِ}", "{ar|الْفَصْلِ: اسْمٌ مَجْرُورٌ وَعَلَامَةُ جَرِّهِ الْكَسْرَةُ}"],
+            ["{ar|عِنْدِي كِتَابُ زَيْدٍ}", "{ar|زَيْدٍ: اسْمٌ مَجْرُورٌ وَعَلَامَةُ جَرِّهِ الْكَسْرَةُ}"],
+            ["{ar|عِنْدِي صَاعُ تَمْرٍ}", "{ar|تَمْرٍ: اسْمٌ مَجْرُورٌ وَعَلَامَةُ جَرِّهِ الْكَسْرَةُ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.r04.revue-1#2",
+      "type": "sort",
+      "categories": [ { "fr": "après une préposition" }, { "fr": "second terme d'une annexion" } ],
+      "cards": [
+        { "fr": "{ar|الْفَصْلِ} dans {ar|زَيْدٌ فِي الْفَصْلِ}", "category": 0 },
+        { "fr": "{ar|الْمَسْجِدِ} dans {ar|ذَهَبْتُ إِلَى الْمَسْجِدِ}", "category": 0 },
+        { "fr": "{ar|زَيْدٍ} dans {ar|عِنْدِي كِتَابُ زَيْدٍ}", "category": 1 },
+        { "fr": "{ar|تَمْرٍ} dans {ar|عِنْدِي صَاعُ تَمْرٍ}", "category": 1 }
+      ],
+      "instruction": "Pourquoi ce nom est-il au génitif ?",
+      "explain": "Après {ar|فِي} et {ar|إِلَى}, le nom est au génitif ; dans {ar|كِتَابُ زَيْدٍ} et {ar|صَاعُ تَمْرٍ}, c'est le second terme de l'annexion."
+    },
+    {
+      "id": "medine-t4.r04.revue-1#3",
+      "type": "spot",
+      "instruction": "Touche le nom au génitif.",
+      "instructionAr": "عَيِّنِ الِاسْمَ الْمَجْرُورَ.",
+      "words": ["ذَهَبْتُ", "إِلَى", "الْمَسْجِدِ."],
+      "answers": [2],
+      "fr": "Je suis allé à la mosquée.",
+      "explain": "{ar|الْمَسْجِدِ} est au génitif, à cause de la préposition {ar|إِلَى}."
+    },
+    {
+      "id": "medine-t4.r04.revue-1#4",
+      "type": "true_false",
+      "statement": { "fr": "Un verbe peut être au génitif." },
+      "answer": false,
+      "explain": "Faux : {ar|يَنْفَرِدُ الِاسْمُ بِالْجَرِّ} : seul le nom peut être au génitif. Le verbe a le nominatif, l'accusatif et le jussif."
+    },
+    {
+      "id": "medine-t4.r04.revue-1#5",
+      "type": "fill_gap",
+      "sentence": "الْفَصْلِ: اسْمٌ {0} وَعَلَامَةُ جَرِّهِ الْكَسْرَةُ.",
+      "fr": "Dans {ar|زَيْدٌ فِي الْفَصْلِ}, le nom suit une préposition.",
+      "gaps": [ { "answers": ["مَجْرُورٌ"] } ],
+      "options": ["مَجْرُورٌ", "مَرْفُوعٌ", "مَنْصُوبٌ"],
+      "explain": "Après une préposition, le nom est au génitif ({ar|مَجْرُورٌ}), marqué par la kasra."
+    },
+    {
+      "id": "medine-t4.r04.revue-1#6",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la marque de base du génitif ?" },
+      "choices": [ { "fr": "la kasra" }, { "fr": "la fatha" }, { "fr": "la damma" } ],
+      "answer": 0,
+      "explain": "Le génitif a pour marque de base la kasra : {ar|فِي الْفَصْلِ}."
+    },
+    {
+      "id": "medine-t4.r04.revue-1#7",
+      "type": "order",
+      "fr": "Zayd est dans la classe.",
+      "answers": [["زَيْدٌ", "فِي", "الْفَصْلِ"]],
+      "punctuation": ".",
+      "explain": "Le sujet, la préposition, puis le nom au génitif."
+    },
+    {
+      "id": "medine-t4.r04.revue-1#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai le livre de Zayd.",
+      "answers": ["عِنْدِي كِتَابُ زَيْدٍ.", "كِتَابُ زَيْدٍ عِنْدِي."],
+      "explain": "Le premier terme {ar|كِتَابُ} n'a pas de tanwin ; le second terme {ar|زَيْدٍ} est au génitif."
+    }
+  ]
+}

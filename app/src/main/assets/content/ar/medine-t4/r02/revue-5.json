@@ -1,0 +1,97 @@
+{
+  "id": "medine-t4.r02.revue-5",
+  "type": "review",
+  "title": "Revoir : le sujet du verbe",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t4.r02.revue-5#1",
+      "type": "tip",
+      "title": "Le sujet du verbe",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "الْفَاعِلُ: هُوَ الِاسْمُ الَّذِي يَقُومُ بِهِ الْفِعْلُ أَوْ يَقَعُ مِنْهُ.",
+          "fr": "Le sujet du verbe est le nom par lequel l'action est faite ou de qui elle vient."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur ajoute qu'il est soit apparent ({ar|ظَاهِرٌ}), soit un pronom ({ar|مُضْمَرٌ} : un pronom caché, collé ou isolé)."
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "L'analyse du professeur"],
+          "rows": [["{ar|يَكْتُبُ زَيْدٌ}", "{ar|زَيْدٌ: فَاعِلٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ}"]]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.r02.revue-5#2",
+      "type": "sort",
+      "categories": [ { "fr": "un nom apparent" }, { "fr": "un pronom" } ],
+      "cards": [
+        { "ar": "كَتَبَ زَيْدٌ", "category": 0 },
+        { "ar": "ذَهَبَ الطَّالِبُ", "category": 0 },
+        { "ar": "يَكْتُبُ مُحَمَّدٌ", "category": 0 },
+        { "ar": "كَتَبْتُ", "category": 1 },
+        { "ar": "ذَهَبُوا", "category": 1 },
+        { "ar": "نَكْتُبُ", "category": 1 }
+      ],
+      "instruction": "Le sujet de ce verbe est-il un nom apparent ou un pronom ?",
+      "explain": "Dans {ar|كَتَبَ زَيْدٌ}, {ar|ذَهَبَ الطَّالِبُ} et {ar|يَكْتُبُ مُحَمَّدٌ}, le sujet est un nom apparent. Dans {ar|كَتَبْتُ} et {ar|ذَهَبُوا}, le sujet est un pronom collé (le {ar|تُ}, le wāw) ; dans {ar|نَكْتُبُ}, c'est un pronom caché (« nous »)."
+    },
+    {
+      "id": "medine-t4.r02.revue-5#3",
+      "type": "spot",
+      "instruction": "Touche le sujet du verbe.",
+      "words": ["ذَهَبَ", "الطَّالِبُ", "إِلَى", "الْمَسْجِدِ."],
+      "answers": [1],
+      "fr": "L'étudiant est allé à la mosquée.",
+      "explain": "{ar|الطَّالِبُ} est celui qui fait l'action : c'est le sujet du verbe. {ar|الْمَسْجِدِ} est au génitif après {ar|إِلَى}."
+    },
+    {
+      "id": "medine-t4.r02.revue-5#4",
+      "type": "fill_gap",
+      "sentence": "ذَهَبَ الطَّالِبُ: الطَّالِبُ فَاعِلٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ {0}.",
+      "fr": "L'étudiant est allé : le sujet du verbe est au nominatif.",
+      "gaps": [ { "answers": ["الضَّمَّةُ"] } ],
+      "options": ["الضَّمَّةُ", "الْفَتْحَةُ", "الْكَسْرَةُ"],
+      "explain": "Le sujet du verbe est au nominatif : sa marque de base est la damma."
+    },
+    {
+      "id": "medine-t4.r02.revue-5#5",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|كَتَبْتُ} (« j'ai écrit »), qui est le sujet du verbe ?" },
+      "choices": [
+        { "fr": "le pronom collé {ar|تُ}" },
+        { "fr": "le verbe {ar|كَتَبَ} lui-même" },
+        { "fr": "il n'y a pas de sujet" }
+      ],
+      "answer": 0,
+      "explain": "Le pronom {ar|تُ} est le sujet : un pronom collé, au nominatif."
+    },
+    {
+      "id": "medine-t4.r02.revue-5#6",
+      "type": "true_false",
+      "statement": { "fr": "Le sujet du verbe est toujours un nom apparent." },
+      "answer": false,
+      "explain": "Faux : il peut aussi être un pronom ({ar|كَتَبْتُ}, {ar|يَكْتُبُونَ})."
+    },
+    {
+      "id": "medine-t4.r02.revue-5#7",
+      "type": "order",
+      "fr": "Écris la phrase verbale (le verbe en premier) : Zayd écrit.",
+      "answers": [["يَكْتُبُ", "زَيْدٌ"]],
+      "punctuation": ".",
+      "explain": "Dans la phrase verbale, le verbe vient d'abord, puis son sujet."
+    },
+    {
+      "id": "medine-t4.r02.revue-5#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'étudiant est allé.",
+      "answers": ["ذَهَبَ الطَّالِبُ.", "الطَّالِبُ ذَهَبَ."],
+      "explain": "Le verbe {ar|ذَهَبَ} ouvre la phrase ; son sujet {ar|الطَّالِبُ} est au nominatif."
+    }
+  ]
+}

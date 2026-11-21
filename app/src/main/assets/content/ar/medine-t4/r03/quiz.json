@@ -1,0 +1,169 @@
+{
+  "id": "medine-t4.r03.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "screens": [
+    {
+      "id": "medine-t4.r03.quiz#1",
+      "type": "question",
+      "prompt": { "ar": "مَا الْمَفْعُولُ بِهِ؟" },
+      "hint": "Qu'est-ce que le complément d'objet ?",
+      "choices": [
+        { "ar": "هُوَ الِاسْمُ الْمَنْصُوبُ الَّذِي يَقَعُ عَلَيْهِ الْفِعْلُ" },
+        { "ar": "هُوَ الِاسْمُ الْمَرْفُوعُ الْوَاقِعُ فِي أَوَّلِ الْجُمْلَةِ" },
+        { "ar": "هُوَ الِاسْمُ الْمَجْرُورُ" }
+      ],
+      "answer": 0,
+      "explain": "Le complément d'objet est le nom à l'accusatif sur lequel tombe l'action."
+    },
+    {
+      "id": "medine-t4.r03.quiz#2",
+      "type": "sort",
+      "categories": [ { "fr": "complément d'objet" }, { "fr": "complément absolu" }, { "fr": "état" } ],
+      "cards": [
+        { "fr": "{ar|الْكِتَابَ} dans {ar|يَكْتُبُ زَيْدٌ الْكِتَابَ}", "category": 0 },
+        { "fr": "{ar|ضَرْبًا} dans {ar|ضَرَبْتُ زَيْدًا ضَرْبًا}", "category": 1 },
+        { "fr": "{ar|رَاكِبًا} dans {ar|جَاءَ زَيْدٌ رَاكِبًا}", "category": 2 },
+        { "fr": "{ar|جَالِسًا} dans {ar|قَرَأْتُ الْكِتَابَ جَالِسًا}", "category": 2 },
+        { "fr": "{ar|ضَرْبَتَيْنِ} dans {ar|ضَرَبْتُ زَيْدًا ضَرْبَتَيْنِ}", "category": 1 }
+      ],
+      "instruction": "Quel est le rôle de ce mot à l'accusatif ?",
+      "explain": "Le complément d'objet reçoit l'action ; le complément absolu est le nom d'action du verbe ; l'état décrit comment est quelqu'un."
+    },
+    {
+      "id": "medine-t4.r03.quiz#3",
+      "type": "spot",
+      "instruction": "Touche le complément de cause.",
+      "instructionAr": "عَيِّنِ الْمَفْعُولَ لِأَجْلِهِ.",
+      "words": ["جَاءَ", "زَيْدٌ", "إِكْرَامًا", "لَنَا."],
+      "answers": [2],
+      "fr": "Zayd est venu pour nous honorer.",
+      "explain": "{ar|إِكْرَامًا} dit pourquoi Zayd est venu : c'est le complément de cause."
+    },
+    {
+      "id": "medine-t4.r03.quiz#4",
+      "type": "question",
+      "prompt": { "fr": "Que dit le professeur de {ar|ظَنَّ} et de ses sœurs ?" },
+      "choices": [
+        { "fr": "Elles mettent le sujet et le prédicat à l'accusatif" },
+        { "fr": "Elles mettent le sujet à l'accusatif et le prédicat au nominatif" },
+        { "fr": "Elles mettent le sujet au nominatif et le prédicat à l'accusatif" }
+      ],
+      "answer": 0,
+      "explain": "{ar|ظَنَّ} et ses sœurs mettent les deux mots à l'accusatif, comme deux compléments d'objet."
+    },
+    {
+      "id": "medine-t4.r03.quiz#5",
+      "type": "fill_gap",
+      "sentence": "غَدًا: ظَرْفُ {0} مَنْصُوبٌ.",
+      "fr": "Dans {ar|أَزُورُكَ غَدًا}.",
+      "gaps": [ { "answers": ["زَمَانٍ"] } ],
+      "options": ["زَمَانٍ", "مَكَانٍ"],
+      "explain": "{ar|غَدًا} est un adverbe de temps."
+    },
+    {
+      "id": "medine-t4.r03.quiz#6",
+      "type": "true_false",
+      "statement": {
+        "fr": "D'après le professeur, un adverbe de lieu précis, comme {ar|مَدْرَسَةٌ}, peut être mis à l'accusatif comme adverbe."
+      },
+      "answer": false,
+      "explain": "Faux : parmi les adverbes de lieu, seuls les vagues ({ar|فَوْقَ}, {ar|تَحْتَ}…) peuvent être à l'accusatif."
+    },
+    {
+      "id": "medine-t4.r03.quiz#7",
+      "type": "sort",
+      "categories": [ { "fr": "précision de la chose" }, { "fr": "précision du rapport" } ],
+      "cards": [
+        { "fr": "{ar|كِتَابًا} dans {ar|لِي عِشْرُونَ كِتَابًا}", "category": 0 },
+        { "fr": "{ar|تَمْرًا} dans {ar|تَصَدَّقْتُ بِصَاعٍ تَمْرًا}", "category": 0 },
+        { "fr": "{ar|عِلْمًا} dans {ar|زَيْدٌ أَكْثَرُ مِنْ عَمْرٍو عِلْمًا}", "category": 1 }
+      ],
+      "instruction": "Précision de la chose ou précision du rapport ?",
+      "instructionAr": "أَهٰذَا تَمْيِيزُ الذَّاتِ أَمْ تَمْيِيزُ النِّسْبَةِ؟",
+      "explain": "La précision de la chose suit un nombre ou une mesure ; la précision du rapport suit une phrase."
+    },
+    {
+      "id": "medine-t4.r03.quiz#8",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la règle de base pour le propriétaire de l'état ?" },
+      "choices": [ { "fr": "Il est défini" }, { "fr": "Il est indéfini" }, { "fr": "Il est au génitif" } ],
+      "answer": 0,
+      "explain": "Le professeur dit : {ar|أَنْ يَكُونَ صَاحِبُهُ مَعْرِفَةً}."
+    },
+    {
+      "id": "medine-t4.r03.quiz#9",
+      "type": "fill_gap",
+      "sentence": "جَاءَ الطُّلَّابُ إِلَّا زَيْدًا: زَيْدًا {0} مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ.",
+      "fr": "Les étudiants sont venus, sauf Zayd.",
+      "gaps": [ { "answers": ["مُسْتَثْنًى"] } ],
+      "options": ["مُسْتَثْنًى", "حَالٌ", "تَمْيِيزٌ"],
+      "explain": "{ar|زَيْدًا} est le mot exclu ({ar|مُسْتَثْنًى}), obligatoirement à l'accusatif."
+    },
+    {
+      "id": "medine-t4.r03.quiz#10",
+      "type": "spot",
+      "instruction": "Touche le mot d'où l'on exclut.",
+      "instructionAr": "عَيِّنِ الْمُسْتَثْنَى مِنْهُ.",
+      "words": ["جَاءَ", "الطُّلَّابُ", "إِلَّا", "زَيْدًا."],
+      "answers": [1],
+      "fr": "Les étudiants sont venus, sauf Zayd.",
+      "explain": "{ar|الطُّلَّابُ} est le mot d'où l'on exclut ({ar|الْمُسْتَثْنَى مِنْهُ})."
+    },
+    {
+      "id": "medine-t4.r03.quiz#11",
+      "type": "sort",
+      "categories": [
+        { "fr": "l'accusatif est obligatoire" },
+        { "fr": "l'accusatif, ou le même cas que le mot précédent" },
+        { "fr": "le cas dépend de sa fonction" }
+      ],
+      "cards": [
+        { "ar": "جَاءَ الْقَوْمُ إِلَّا زَيْدًا", "category": 0 },
+        { "ar": "مَا جَاءَ الْقَوْمُ إِلَّا زَيْدٌ", "category": 1 },
+        { "ar": "مَا جَاءَ إِلَّا زَيْدٌ", "category": 2 }
+      ],
+      "instruction": "Que devient le mot exclu ?",
+      "explain": "Complète et affirmative : accusatif obligatoire. Complète et non affirmative : deux formes possibles. Vidée : le cas de la fonction."
+    },
+    {
+      "id": "medine-t4.r03.quiz#12",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|مَا جَاءَ إِلَّا زَيْدٌ}, l'exception est vidée." },
+      "answer": true,
+      "explain": "Oui : le mot d'où l'on exclut est absent."
+    },
+    {
+      "id": "medine-t4.r03.quiz#13",
+      "type": "order",
+      "fr": "Zayd est venu monté (sur sa monture).",
+      "answers": [["جَاءَ", "زَيْدٌ", "رَاكِبًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le sujet, puis l'état à l'accusatif."
+    },
+    {
+      "id": "medine-t4.r03.quiz#14",
+      "type": "order",
+      "fr": "J'ai pensé que Zayd était savant.",
+      "answers": [["ظَنَنْتُ", "زَيْدًا", "عَالِمًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe puis les deux compléments d'objet."
+    },
+    {
+      "id": "medine-t4.r03.quiz#15",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai écrit la leçon, assis.",
+      "answers": ["كَتَبْتُ الدَّرْسَ جَالِسًا."],
+      "explain": "L'état {ar|جَالِسًا} suit le complément d'objet et décrit le sujet {ar|تُ} (« moi »)."
+    },
+    {
+      "id": "medine-t4.r03.quiz#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les gens sont venus, sauf un chien.",
+      "answers": ["جَاءَ الْقَوْمُ إِلَّا كَلْبًا."],
+      "explain": "L'exception est coupée : le mot exclu est à l'accusatif."
+    }
+  ]
+}

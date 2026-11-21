@@ -1,0 +1,119 @@
+{
+  "id": "medine-t4.r03.revue-2",
+  "type": "review",
+  "title": "Revoir : les abrogeants à l'accusatif",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.r03.revue-2#1",
+      "type": "tip",
+      "title": "Trois familles, trois effets",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Trois familles d'abrogeants mettent des mots à l'accusatif. Relis-les avec les exemples du professeur."
+        },
+        {
+          "type": "table",
+          "header": ["La famille", "Ce qui est à l'accusatif", "L'exemple"],
+          "rows": [
+            ["{ar|كَانَ وَأَخَوَاتُهَا}", "le prédicat ({ar|خَبَرُ كَانَ})", "{ar|كَانَ زَيْدٌ عَالِمًا}"],
+            ["{ar|إِنَّ وَأَخَوَاتُهَا}", "le sujet ({ar|اسْمُ إِنَّ})", "{ar|إِنَّ زَيْدًا عَالِمٌ}"],
+            [
+              "{ar|ظَنَّ وَأَخَوَاتُهَا}",
+              "le sujet et le prédicat, devenus deux compléments d'objet",
+              "{ar|ظَنَنْتُ زَيْدًا عَالِمًا}"
+            ]
+          ]
+        },
+        {
+          "type": "rappel",
+          "ar": "ظَنَّ وَأَخَوَاتُهَا: تَنْصِبُ الْمُبْتَدَأَ وَالْخَبَرَ عَلَى أَنَّهُمَا مَفْعُولَانِ لَهَا.",
+          "fr": "{ar|ظَنَّ} et ses sœurs mettent le sujet et le prédicat à l'accusatif, comme deux compléments d'objet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur cite deux verbes dans cette famille : {ar|ظَنَّ} (« penser ») et {ar|رَأَى} (« penser, trouver que »)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.r03.revue-2#2",
+      "type": "sort",
+      "categories": [ { "fr": "le prédicat seulement" }, { "fr": "le sujet seulement" }, { "fr": "le sujet et le prédicat" } ],
+      "cards": [
+        { "ar": "كَانَ زَيْدٌ عَالِمًا", "category": 0 },
+        { "ar": "لَيْسَ زَيْدٌ جَاهِلًا", "category": 0 },
+        { "ar": "إِنَّ زَيْدًا عَالِمٌ", "category": 1 },
+        { "ar": "لَيْتَ زَيْدًا حَاضِرٌ", "category": 1 },
+        { "fr": "{ar|ظَنَنْتُ زَيْدًا عَالِمًا} : j'ai pensé que Zayd était savant", "category": 2 },
+        { "fr": "{ar|رَأَيْتُ زَيْدًا عَالِمًا} : j'ai trouvé que Zayd était savant", "category": 2 }
+      ],
+      "instruction": "Qu'est-ce qui est à l'accusatif ?",
+      "explain": "Après {ar|كَانَ}, seul le prédicat est à l'accusatif ; après {ar|إِنَّ}, seul le sujet ; après {ar|ظَنَّ} (« penser »), les deux, qui sont deux compléments d'objet."
+    },
+    {
+      "id": "medine-t4.r03.revue-2#3",
+      "type": "fill_gap",
+      "sentence": "ظَنَنْتُ زَيْدًا عَالِمًا: زَيْدًا مَفْعُولٌ بِهِ {0} مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ.",
+      "fr": "J'ai pensé que Zayd était savant : {ar|زَيْدًا} est le premier complément d'objet.",
+      "gaps": [ { "answers": ["أَوَّلُ"] } ],
+      "options": ["أَوَّلُ", "ثَانٍ"],
+      "explain": "{ar|زَيْدًا} est le premier complément d'objet ; {ar|عَالِمًا} est le second."
+    },
+    {
+      "id": "medine-t4.r03.revue-2#4",
+      "type": "fill_gap",
+      "sentence": "ظَنَنْتُ زَيْدًا عَالِمًا: عَالِمًا مَفْعُولٌ بِهِ {0} مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ.",
+      "fr": "J'ai pensé que Zayd était savant : {ar|عَالِمًا} est le second complément d'objet.",
+      "gaps": [ { "answers": ["ثَانٍ"] } ],
+      "options": ["أَوَّلُ", "ثَانٍ"],
+      "explain": "{ar|عَالِمًا} est le second complément d'objet."
+    },
+    {
+      "id": "medine-t4.r03.revue-2#5",
+      "type": "spot",
+      "instruction": "Touche le 1ᵉʳ complément d'objet.",
+      "instructionAr": "عَيِّنِ الْمَفْعُولَ بِهِ الْأَوَّلَ.",
+      "words": ["ظَنَنْتُ", "زَيْدًا", "عَالِمًا."],
+      "answers": [1],
+      "fr": "J'ai pensé que Zayd était savant.",
+      "explain": "{ar|زَيْدًا} est le premier complément d'objet, {ar|عَالِمًا} le second."
+    },
+    {
+      "id": "medine-t4.r03.revue-2#6",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|رَأَيْتُ زَيْدًا عَالِمًا} dans la famille de {ar|ظَنَّ} ?" },
+      "choices": [
+        { "fr": "J'ai trouvé que Zayd était savant" },
+        { "fr": "J'ai vu Zayd, étant savant" },
+        { "fr": "J'ai frappé Zayd" }
+      ],
+      "answer": 0,
+      "explain": "Au sens de « penser », {ar|رَأَى} prend deux compléments d'objet ; au sens de « voir », il n'en prend qu'un."
+    },
+    {
+      "id": "medine-t4.r03.revue-2#7",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|إِنَّ زَيْدًا عَالِمٌ}, le prédicat est à l'accusatif." },
+      "answer": false,
+      "explain": "Faux : après {ar|إِنَّ}, le sujet ({ar|زَيْدًا}) est à l'accusatif, et le prédicat ({ar|عَالِمٌ}) reste au nominatif."
+    },
+    {
+      "id": "medine-t4.r03.revue-2#8",
+      "type": "order",
+      "fr": "J'ai pensé que Zayd était savant.",
+      "answers": [["ظَنَنْتُ", "زَيْدًا", "عَالِمًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe, puis ses deux compléments d'objet, tous deux à l'accusatif."
+    },
+    {
+      "id": "medine-t4.r03.revue-2#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai pensé que Zayd était savant.",
+      "answers": ["ظَنَنْتُ زَيْدًا عَالِمًا.", "رَأَيْتُ زَيْدًا عَالِمًا."],
+      "explain": "{ar|ظَنَنْتُ} prend deux compléments d'objet : {ar|زَيْدًا} et {ar|عَالِمًا}."
+    }
+  ]
+}

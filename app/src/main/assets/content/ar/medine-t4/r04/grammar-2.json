@@ -1,0 +1,121 @@
+{
+  "id": "medine-t4.r04.grammar-2",
+  "type": "grammar",
+  "title": "Les prépositions et leurs sens (2)",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.r04.grammar-2#1",
+      "type": "tip",
+      "title": "Les prépositions suivantes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Voici les autres prépositions du professeur, avec leurs sens et ses exemples."
+        },
+        {
+          "type": "table",
+          "header": ["La préposition", "Son sens (le terme du professeur)", "L'exemple du professeur"],
+          "rows": [
+            [
+              "{ar|عَلَى}",
+              "être au-dessus, sur ({ar|لِلِاسْتِعْلَاءِ})",
+              "{ar|زَيْدٌ عَلَى الْجَبَلِ} : Zayd est sur la montagne"
+            ],
+            ["{ar|كَ}", "la comparaison ({ar|لِلتَّشْبِيهِ})", "{ar|زَيْدٌ كَالْقَمَرِ} : Zayd est comme la lune"],
+            [
+              "{ar|بِ}",
+              "le moyen, l'instrument ({ar|لِلِاسْتِعَانَةِ})",
+              "{ar|كَتَبْتُ بِالْقَلَمِ} : j'ai écrit avec le stylo"
+            ],
+            [
+              "{ar|بِ}",
+              "la cause ({ar|لِلسَّبَبِيَّةِ وَالتَّعْلِيلِ})",
+              "{ar|ضَرَبْتُ زَيْدًا بِمَا فَعَلَ} : j'ai frappé Zayd à cause de ce qu'il a fait"
+            ],
+            [
+              "{ar|مُنْذُ}",
+              "le début d'un temps ({ar|لِابْتِدَاءِ الزَّمَانِ})",
+              "{ar|مَا رَأَيْتُكَ مُنْذُ يَوْمِ الْجُمُعَةِ} : je ne t'ai pas vu depuis vendredi"
+            ],
+            [
+              "{ar|وَ}, {ar|بِ}, {ar|تَ}",
+              "le serment ({ar|لِلْقَسَمِ})",
+              "{ar|وَاللَّهِ}, {ar|بِاللَّهِ}, {ar|تَاللَّهِ} : par Allah"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Le {ar|وَ} de {ar|وَاللَّهِ} n'est pas le {ar|وَ} de la coordination : c'est celui du serment. Le {ar|وَ} et le {ar|بِ} du serment s'emploient avec n'importe quel nom ; le {ar|تَ} ne s'emploie pratiquement qu'avec {ar|اللَّهِ}."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.r04.grammar-2#2",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|وَاللَّهِ}, quel est le sens du {ar|وَ} ?" },
+      "choices": [ { "fr": "le serment" }, { "fr": "la coordination" }, { "fr": "la comparaison" } ],
+      "answer": 0,
+      "explain": "Le {ar|وَ} du serment met le nom qui suit au génitif : {ar|وَاللَّهِ} (« par Allah »)."
+    },
+    {
+      "id": "medine-t4.r04.grammar-2#3",
+      "type": "question",
+      "prompt": { "fr": "Quel sens a {ar|بِ} dans {ar|كَتَبْتُ بِالْقَلَمِ} ?" },
+      "choices": [ { "fr": "le moyen, l'instrument" }, { "fr": "la cause" }, { "fr": "la possession" } ],
+      "answer": 0,
+      "explain": "Le stylo est l'instrument de l'écriture : {ar|لِلِاسْتِعَانَةِ}."
+    },
+    {
+      "id": "medine-t4.r04.grammar-2#4",
+      "type": "fill_gap",
+      "sentence": "زَيْدٌ {0} الْجَبَلِ.",
+      "fr": "Zayd est sur la montagne.",
+      "gaps": [ { "answers": ["عَلَى"] } ],
+      "options": ["عَلَى", "فِي", "مِنَ"],
+      "explain": "Être au-dessus de quelque chose : {ar|عَلَى}."
+    },
+    {
+      "id": "medine-t4.r04.grammar-2#5",
+      "type": "fill_gap",
+      "sentence": "مَا رَأَيْتُكَ {0} يَوْمِ الْجُمُعَةِ.",
+      "fr": "Je ne t'ai pas vu depuis vendredi.",
+      "gaps": [ { "answers": ["مُنْذُ"] } ],
+      "options": ["مُنْذُ", "إِلَى", "عَلَى"],
+      "explain": "{ar|مُنْذُ} marque le début d'un temps."
+    },
+    {
+      "id": "medine-t4.r04.grammar-2#6",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|زَيْدٌ كَالْقَمَرِ}, le {ar|كَ} exprime la comparaison." },
+      "answer": true,
+      "explain": "Oui : Zayd est comparé à la lune ({ar|لِلتَّشْبِيهِ})."
+    },
+    {
+      "id": "medine-t4.r04.grammar-2#7",
+      "type": "order",
+      "fr": "Zayd est sur la montagne.",
+      "answers": [["زَيْدٌ", "عَلَى", "الْجَبَلِ"]],
+      "punctuation": ".",
+      "explain": "{ar|عَلَى} marque ici la position au-dessus : {ar|لِلِاسْتِعْلَاءِ}."
+    },
+    {
+      "id": "medine-t4.r04.grammar-2#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai écrit avec le stylo.",
+      "answers": ["كَتَبْتُ بِالْقَلَمِ."],
+      "explain": "{ar|بِ} marque le moyen ; le nom qui suit est au génitif."
+    },
+    {
+      "id": "medine-t4.r04.grammar-2#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd est comme la lune.",
+      "answers": ["زَيْدٌ كَالْقَمَرِ."],
+      "explain": "Le {ar|كَ} de comparaison se colle au nom, qui est au génitif."
+    }
+  ]
+}

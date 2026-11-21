@@ -1,0 +1,109 @@
+{
+  "id": "medine-t4.r02.revue-1",
+  "type": "review",
+  "title": "Revoir : le nominatif",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.r02.revue-1#1",
+      "type": "tip",
+      "title": "Qui peut être au nominatif ?",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "يَشْتَرِكُ فِي الرَّفْعِ الِاسْمُ وَالْفِعْلُ الْمُضَارِعُ.",
+          "fr": "Le nom et le verbe au présent ont en commun le nominatif."
+        },
+        {
+          "type": "paragraph",
+          "text": "Parmi les noms, le professeur compte cinq groupes de mots au nominatif ({ar|الْمَرْفُوعَاتُ مِنَ الْأَسْمَاءِ}) ; il réunit dans le premier le sujet et le prédicat de la phrase nominale, que le tableau sépare en deux lignes :"
+        },
+        {
+          "type": "table",
+          "header": ["Le mot au nominatif", "Son rôle", "Un exemple"],
+          "rows": [
+            ["{ar|الْمُبْتَدَأُ}", "le sujet d'une phrase nominale", "{ar|زَيْدٌ عَالِمٌ}"],
+            ["{ar|الْخَبَرُ}", "ce qui complète ce sujet : le prédicat", "{ar|الطَّالِبُ عَالِمٌ}"],
+            ["{ar|اسْمُ كَانَ وَأَخَوَاتِهَا}", "le sujet après {ar|كَانَ}", "{ar|كَانَ زَيْدٌ عَالِمًا}"],
+            ["{ar|خَبَرُ إِنَّ وَأَخَوَاتِهَا}", "le prédicat après {ar|إِنَّ}", "{ar|إِنَّ زَيْدًا عَالِمٌ}"],
+            ["{ar|الْفَاعِلُ}", "celui qui fait l'action", "{ar|يَكْتُبُ زَيْدٌ}"],
+            ["{ar|النَّائِبُ عَنِ الْفَاعِلِ}", "le substitut du sujet, au passif", "{ar|أُكِلَ الْخُبْزُ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.r02.revue-1#2",
+      "type": "sort",
+      "categories": [ { "fr": "au nominatif" }, { "fr": "à l'accusatif" } ],
+      "cards": [
+        { "fr": "{ar|زَيْدٌ} dans {ar|كَانَ زَيْدٌ عَالِمًا}", "category": 0 },
+        { "fr": "{ar|عَالِمًا} dans {ar|كَانَ زَيْدٌ عَالِمًا}", "category": 1 },
+        { "fr": "{ar|زَيْدًا} dans {ar|إِنَّ زَيْدًا عَالِمٌ}", "category": 1 },
+        { "fr": "{ar|عَالِمٌ} dans {ar|إِنَّ زَيْدًا عَالِمٌ}", "category": 0 },
+        { "fr": "{ar|زَيْدٌ} dans {ar|يَكْتُبُ زَيْدٌ}", "category": 0 },
+        { "fr": "{ar|الْكِتَابَ} dans {ar|يَكْتُبُ زَيْدٌ الْكِتَابَ}", "category": 1 }
+      ],
+      "instruction": "Ce mot est-il au nominatif ou à l'accusatif ?",
+      "explain": "Après {ar|كَانَ}, le sujet est au nominatif et le prédicat à l'accusatif ; après {ar|إِنَّ}, c'est l'inverse. Le sujet du verbe est au nominatif ; son complément d'objet à l'accusatif."
+    },
+    {
+      "id": "medine-t4.r02.revue-1#3",
+      "type": "spot",
+      "instruction": "Touche le sujet du verbe.",
+      "words": ["كَتَبَ", "زَيْدٌ", "الدَّرْسَ."],
+      "answers": [1],
+      "fr": "Zayd a écrit la leçon.",
+      "explain": "{ar|زَيْدٌ} est celui qui fait l'action : c'est le sujet du verbe ({ar|فَاعِلٌ}), au nominatif. {ar|الدَّرْسَ} est le complément d'objet."
+    },
+    {
+      "id": "medine-t4.r02.revue-1#4",
+      "type": "question",
+      "prompt": { "fr": "Quels mots peuvent être au nominatif ?" },
+      "choices": [ { "fr": "les noms et le verbe au présent" }, { "fr": "seulement les noms" }, { "fr": "tous les verbes" } ],
+      "answer": 0,
+      "explain": "Le professeur dit : {ar|يَشْتَرِكُ فِي الرَّفْعِ الِاسْمُ وَالْفِعْلُ الْمُضَارِعُ}."
+    },
+    {
+      "id": "medine-t4.r02.revue-1#5",
+      "type": "true_false",
+      "statement": { "fr": "Le verbe au passé peut être au nominatif." },
+      "answer": false,
+      "explain": "Faux : le passé est invariable. Seul le présent, parmi les verbes, a un cas."
+    },
+    {
+      "id": "medine-t4.r02.revue-1#6",
+      "type": "fill_gap",
+      "sentence": "زَيْدٌ عَالِمٌ: زَيْدٌ {0} مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ.",
+      "fr": "Zayd est savant : {ar|زَيْدٌ} est le sujet de la phrase nominale.",
+      "gaps": [ { "answers": ["مُبْتَدَأٌ"] } ],
+      "options": ["مُبْتَدَأٌ", "فَاعِلٌ", "مَفْعُولٌ بِهِ"],
+      "explain": "Dans une phrase nominale, le premier mot au nominatif est le sujet ({ar|مُبْتَدَأٌ})."
+    },
+    {
+      "id": "medine-t4.r02.revue-1#7",
+      "type": "fill_gap",
+      "sentence": "يَكْتُبُ زَيْدٌ: زَيْدٌ {0} مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ.",
+      "fr": "Zayd écrit : {ar|زَيْدٌ} fait l'action.",
+      "gaps": [ { "answers": ["فَاعِلٌ"] } ],
+      "options": ["فَاعِلٌ", "مُبْتَدَأٌ", "مَفْعُولٌ بِهِ"],
+      "explain": "Après un verbe, le nom qui fait l'action est le sujet du verbe ({ar|فَاعِلٌ})."
+    },
+    {
+      "id": "medine-t4.r02.revue-1#8",
+      "type": "order",
+      "fr": "Zayd est un sujet au nominatif, marqué par la damma.",
+      "answers": [["زَيْدٌ", "مُبْتَدَأٌ", "مَرْفُوعٌ", "وَعَلَامَةُ", "رَفْعِهِ", "الضَّمَّةُ"]],
+      "punctuation": ".",
+      "explain": "L'analyse du professeur suit toujours le même ordre : le mot, son rôle, son cas, puis sa marque."
+    },
+    {
+      "id": "medine-t4.r02.revue-1#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd est savant.",
+      "answers": ["زَيْدٌ عَالِمٌ."],
+      "explain": "La phrase nominale : le sujet {ar|زَيْدٌ}, puis le prédicat {ar|عَالِمٌ}, tous deux au nominatif."
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "id": "medine-t4.r01.grammar-2",
+  "type": "grammar",
+  "title": "L'impératif et le présent invariables",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.r01.grammar-2#1",
+      "type": "tip",
+      "title": "L'impératif : le même trait que le jussif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour savoir sur quoi l'impératif est invariable, regarde le même verbe au présent, après {ar|لَمْ} (c'est-à-dire au jussif) : la marque du jussif devient la marque de l'impératif."
+        },
+        {
+          "type": "table",
+          "header": ["Le jussif", "L'impératif", "Il est invariable sur…"],
+          "rows": [
+            ["{ar|لَمْ تَكْتُبْ}", "{ar|اُكْتُبْ}", "le sukūn ({ar|السُّكُونِ})"],
+            ["{ar|لَمْ تَكْتُبُوا}", "{ar|اُكْتُبُوا}", "la chute du nūn ({ar|حَذْفِ النُّونِ})"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur dit : {ar|اُكْتُبْ: فِعْلُ أَمْرٍ مَبْنِيٌّ عَلَى السُّكُونِ} et {ar|اُكْتُبُوا: فِعْلُ أَمْرٍ مَبْنِيٌّ عَلَى حَذْفِ النُّونِ}. La même règle donne aussi : {ar|اُكْتُبِي} et {ar|اُكْتُبَا} (le nūn tombe), {ar|اُدْعُ} (la lettre défectueuse tombe), {ar|اُكْتُبْنَ} (le sukūn)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.r01.grammar-2#2",
+      "type": "tip",
+      "title": "Le présent : deux nūns",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "يَكُونُ الْمُضَارِعُ مَبْنِيًّا عَلَى الْفَتْحِ مَعَ نُونِ التَّوْكِيدِ وَعَلَى السُّكُونِ مَعَ نُونِ النِّسْوَةِ.",
+          "fr": "Le présent est invariable sur la fatha avec le nūn d'insistance, et sur le sukūn avec le nūn des femmes."
+        },
+        {
+          "type": "table",
+          "header": ["Le présent avec…", "Il est invariable sur…", "Exemple du professeur"],
+          "rows": [
+            ["le nūn d'insistance", "la fatha", "{ar|تَكْتُبَنَّ}"],
+            ["le nūn des femmes", "le sukūn", "{ar|تَكْتُبْنَ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Pour la fatha, le nūn d'insistance doit toucher directement le verbe (tome 4, chapitre 16)."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.r01.grammar-2#3",
+      "type": "sort",
+      "categories": [ { "fr": "le sukūn" }, { "fr": "la chute du nūn" }, { "fr": "la fatha" } ],
+      "cards": [
+        { "ar": "اُكْتُبْ", "category": 0 },
+        { "ar": "تَكْتُبْنَ", "category": 0 },
+        { "ar": "اُكْتُبُوا", "category": 1 },
+        { "ar": "اُكْتُبَا", "category": 1 },
+        { "ar": "لَيَكْتُبَنَّ", "category": 2 },
+        { "ar": "لَيَذْهَبَنَّ", "category": 2 }
+      ],
+      "instruction": "Sur quoi ce verbe est-il invariable ?",
+      "explain": "Sukūn : {ar|اُكْتُبْ} et {ar|تَكْتُبْنَ}. Chute du nūn : {ar|اُكْتُبُوا} et {ar|اُكْتُبَا} (le jussif est {ar|لَمْ تَكْتُبُوا}, {ar|لَمْ تَكْتُبَا}). Fatha : le présent avec le nūn d'insistance."
+    },
+    {
+      "id": "medine-t4.r01.grammar-2#4",
+      "type": "fill_gap",
+      "sentence": "اُكْتُبُوا فِعْلُ أَمْرٍ مَبْنِيٌّ عَلَى {0}.",
+      "fr": "Écrivez ! : l'impératif suit le jussif {ar|لَمْ تَكْتُبُوا}.",
+      "gaps": [ { "answers": ["حَذْفِ النُّونِ"] } ],
+      "options": ["حَذْفِ النُّونِ", "السُّكُونِ", "الْفَتْحِ"],
+      "explain": "Au jussif, {ar|تَكْتُبُونَ} perd son nūn ({ar|لَمْ تَكْتُبُوا}) : l'impératif est invariable sur la chute du nūn."
+    },
+    {
+      "id": "medine-t4.r01.grammar-2#5",
+      "type": "fill_gap",
+      "sentence": "تَكْتُبْنَ فِعْلٌ مُضَارِعٌ مَبْنِيٌّ عَلَى {0}.",
+      "fr": "Vous écrivez (à des femmes) : le nūn des femmes s'est attaché.",
+      "gaps": [ { "answers": ["السُّكُونِ"] } ],
+      "options": ["السُّكُونِ", "الْفَتْحِ", "الضَّمِّ"],
+      "explain": "Avec le nūn des femmes, le présent est invariable sur le sukūn."
+    },
+    {
+      "id": "medine-t4.r01.grammar-2#6",
+      "type": "question",
+      "prompt": { "fr": "Pour trouver la marque de l'impératif {ar|اُكْتُبُوا}, quel verbe regarde-t-on ?" },
+      "choices": [
+        { "fr": "{ar|لَمْ تَكْتُبُوا} : le présent au jussif" },
+        { "fr": "{ar|كَتَبُوا} : le passé" },
+        { "fr": "{ar|لَنْ تَكْتُبُوا} : le présent à l'accusatif" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur dit que l'impératif est invariable sur la marque du jussif de son présent."
+    },
+    {
+      "id": "medine-t4.r01.grammar-2#7",
+      "type": "true_false",
+      "statement": { "fr": "Le présent avec le nūn des femmes ({ar|تَكْتُبْنَ}) est variable." },
+      "answer": false,
+      "explain": "Faux : il est invariable sur le sukūn."
+    },
+    {
+      "id": "medine-t4.r01.grammar-2#8",
+      "type": "order",
+      "fr": "« Écrivez ! » est un impératif invariable sur la chute du nūn.",
+      "answers": [["اُكْتُبُوا", "فِعْلُ", "أَمْرٍ", "مَبْنِيٌّ", "عَلَى", "حَذْفِ", "النُّونِ"]],
+      "punctuation": ".",
+      "explain": "Le professeur analyse : le mot, sa sorte ({ar|فِعْلُ أَمْرٍ}), puis {ar|مَبْنِيٌّ عَلَى} + la marque."
+    },
+    {
+      "id": "medine-t4.r01.grammar-2#9",
+      "type": "spot",
+      "instruction": "Touche l'impératif.",
+      "instructionAr": "عَيِّنْ فِعْلَ الْأَمْرِ.",
+      "words": ["اُكْتُبْ", "الدَّرْسَ", "يَا", "زَيْدُ."],
+      "answers": [0],
+      "fr": "Écris la leçon, Zayd.",
+      "explain": "{ar|اُكْتُبْ} est l'impératif, invariable sur le sukūn."
+    },
+    {
+      "id": "medine-t4.r01.grammar-2#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Écrivez la leçon (à plusieurs hommes).",
+      "answers": ["اُكْتُبُوا الدَّرْسَ."],
+      "explain": "Pour plusieurs hommes, l'impératif est {ar|اُكْتُبُوا} (sans le nūn de {ar|تَكْتُبُونَ}) : il est invariable sur la chute du nūn."
+    }
+  ]
+}

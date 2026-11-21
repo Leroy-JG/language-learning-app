@@ -1,0 +1,110 @@
+{
+  "id": "medine-t4.r02.revue-3",
+  "type": "review",
+  "title": "Revoir : le prédicat",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.r02.revue-3#1",
+      "type": "tip",
+      "title": "Le prédicat : trois sortes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur définit le prédicat : {ar|هُوَ اللَّفْظُ الَّذِي بِهِ تَتِمُّ الْجُمْلَةُ الِاسْمِيَّةُ مَعَ الْمُبْتَدَإِ} (« le mot par lequel la phrase nominale est complète avec le sujet »). Il en compte trois sortes."
+        },
+        {
+          "type": "table",
+          "header": ["La sorte", "L'exemple du professeur", "Son analyse"],
+          "rows": [
+            [
+              "{ar|مُفْرَدٌ} (un mot)",
+              "{ar|الطَّالِبُ عَالِمٌ}",
+              "{ar|عَالِمٌ: خَبَرٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ}"
+            ],
+            [
+              "{ar|شِبْهُ جُمْلَةٍ} (un groupe)",
+              "{ar|الطَّالِبُ فِي الْفَصْلِ}",
+              "{ar|فِي الْفَصْلِ: خَبَرٌ شِبْهُ جُمْلَةٍ}"
+            ],
+            ["{ar|جُمْلَةٌ} (une phrase)", "{ar|الطَّالِبُ يَكْتُبُ}", "{ar|يَكْتُبُ: خَبَرٌ جُمْلَةٌ فِعْلِيَّةٌ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.r02.revue-3#2",
+      "type": "sort",
+      "categories": [ { "fr": "un seul mot" }, { "fr": "une phrase" }, { "fr": "un groupe qui tient lieu de phrase" } ],
+      "cards": [
+        { "ar": "الطَّالِبُ عَالِمٌ", "category": 0 },
+        { "ar": "زَيْدٌ مَرِيضٌ", "category": 0 },
+        { "ar": "الطَّالِبُ يَكْتُبُ", "category": 1 },
+        { "ar": "زَيْدٌ يَذْهَبُ", "category": 1 },
+        { "ar": "الطَّالِبُ فِي الْفَصْلِ", "category": 2 },
+        { "ar": "زَيْدٌ عِنْدَ الْمُدَرِّسِ", "category": 2 }
+      ],
+      "instruction": "Quelle sorte de prédicat est-ce ?",
+      "instructionAr": "مَا نَوْعُ الْخَبَرِ؟",
+      "explain": "{ar|عَالِمٌ} et {ar|مَرِيضٌ} sont des mots seuls ; {ar|يَكْتُبُ} et {ar|يَذْهَبُ} sont des verbes (une phrase verbale) ; {ar|فِي الْفَصْلِ} et {ar|عِنْدَ الْمُدَرِّسِ} sont un groupe préposition + nom ou adverbe + nom."
+    },
+    {
+      "id": "medine-t4.r02.revue-3#3",
+      "type": "spot",
+      "instruction": "Touche le prédicat.",
+      "words": ["زَيْدٌ", "فِي", "الْفَصْلِ."],
+      "answers": [1, 2],
+      "fr": "Zayd est dans la classe.",
+      "explain": "Le prédicat est le groupe {ar|فِي الْفَصْلِ}, qui tient lieu de phrase."
+    },
+    {
+      "id": "medine-t4.r02.revue-3#4",
+      "type": "fill_gap",
+      "sentence": "الطَّالِبُ يَكْتُبُ: يَكْتُبُ خَبَرٌ {0} فِعْلِيَّةٌ.",
+      "fr": "L'étudiant écrit : le prédicat est un verbe avec son sujet caché.",
+      "gaps": [ { "answers": ["جُمْلَةٌ"] } ],
+      "options": ["جُمْلَةٌ", "مُفْرَدٌ", "شِبْهُ جُمْلَةٍ"],
+      "explain": "{ar|يَكْتُبُ} est un verbe : le prédicat est une phrase verbale."
+    },
+    {
+      "id": "medine-t4.r02.revue-3#5",
+      "type": "fill_gap",
+      "sentence": "الطَّالِبُ فِي الْفَصْلِ: فِي الْفَصْلِ خَبَرٌ {0}.",
+      "fr": "L'étudiant est dans la classe : le prédicat est un groupe.",
+      "gaps": [ { "answers": ["شِبْهُ جُمْلَةٍ"] } ],
+      "options": ["شِبْهُ جُمْلَةٍ", "جُمْلَةٌ", "مُفْرَدٌ"],
+      "explain": "{ar|فِي الْفَصْلِ} est une préposition suivie d'un nom : c'est un groupe qui tient lieu de phrase."
+    },
+    {
+      "id": "medine-t4.r02.revue-3#6",
+      "type": "question",
+      "prompt": { "fr": "Combien de sortes de prédicat le professeur compte-t-il ?" },
+      "choices": [ { "fr": "trois" }, { "fr": "deux" }, { "fr": "cinq" } ],
+      "answer": 0,
+      "explain": "Le professeur dit : {ar|وَهُوَ ثَلَاثَةُ أَنْوَاعٍ} : le mot seul, la phrase et le groupe qui tient lieu de phrase."
+    },
+    {
+      "id": "medine-t4.r02.revue-3#7",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|الطَّالِبُ يَكْتُبُ}, le prédicat est un seul mot au nominatif." },
+      "answer": false,
+      "explain": "Faux : {ar|يَكْتُبُ} est un verbe : le prédicat est une phrase verbale ({ar|جُمْلَةٌ فِعْلِيَّةٌ})."
+    },
+    {
+      "id": "medine-t4.r02.revue-3#8",
+      "type": "order",
+      "fr": "L'étudiant est dans la classe.",
+      "answers": [["الطَّالِبُ", "فِي", "الْفَصْلِ"]],
+      "punctuation": ".",
+      "explain": "Le sujet, puis le prédicat (un groupe qui tient lieu de phrase)."
+    },
+    {
+      "id": "medine-t4.r02.revue-3#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'étudiant écrit.",
+      "answers": ["الطَّالِبُ يَكْتُبُ.", "يَكْتُبُ الطَّالِبُ."],
+      "explain": "Le sujet {ar|الطَّالِبُ}, puis le prédicat : la phrase verbale {ar|يَكْتُبُ}."
+    }
+  ]
+}

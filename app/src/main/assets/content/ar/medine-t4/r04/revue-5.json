@@ -1,0 +1,120 @@
+{
+  "id": "medine-t4.r04.revue-5",
+  "type": "review",
+  "title": "Revoir : la phrase de condition",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t4.r04.revue-5#1",
+      "type": "tip",
+      "title": "La phrase de condition",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "أُسْلُوبُ الشَّرْطِ: هُوَ تَعْلِيقُ حُصُولِ شَيْءٍ بِحُصُولِ شَيْءٍ آخَرَ بِأَدَاةٍ.",
+          "fr": "La phrase de condition consiste à faire dépendre un fait d'un autre fait, avec un outil."
+        },
+        {
+          "type": "rappel",
+          "ar": "وَلِأُسْلُوبِ الشَّرْطِ ثَلَاثَةُ أَرْكَانٍ: أَدَاةُ الشَّرْطِ وَفِعْلُ الشَّرْطِ وَجَوَابُ الشَّرْطِ.",
+          "fr": "La phrase de condition a trois parties : l'outil, le verbe de la condition et la réponse."
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "L'analyse du professeur"],
+          "rows": [
+            [
+              "{ar|إِنْ يَجْتَهِدْ زَيْدٌ يَنْجَحْ}",
+              "{ar|إِنْ: أَدَاةُ شَرْطٍ مَبْنِيٌّ عَلَى السُّكُونِ} ; {ar|يَجْتَهِدْ: فِعْلُ شَرْطٍ مُضَارِعٌ مَجْزُومٌ وَعَلَامَةُ جَزْمِهِ السُّكُونُ} ; {ar|يَنْجَحْ: جَوَابُ شَرْطٍ مُضَارِعٌ مَجْزُومٌ وَعَلَامَةُ جَزْمِهِ السُّكُونُ}"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.r04.revue-5#2",
+      "type": "tip",
+      "title": "Deux présents, deux passés ou un de chaque",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur permet que le verbe de la condition et la réponse soient tous deux au présent, tous deux au passé, ou différents ({ar|مُتَخَالِفَيْنِ})."
+        },
+        {
+          "type": "table",
+          "header": ["Les deux verbes", "L'exemple du professeur"],
+          "rows": [
+            ["deux présents", "{ar|إِنْ يَدْرُسْ زَيْدٌ يَنْجَحْ}"],
+            ["deux passés", "{ar|إِنْ دَرَسَ زَيْدٌ نَجَحَ}"],
+            ["un présent, puis un passé", "{ar|إِنْ يَدْرُسْ زَيْدٌ نَجَحَ}"],
+            ["un passé, puis un présent", "{ar|إِنْ دَرَسَ زَيْدٌ يَنْجَحْ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.r04.revue-5#3",
+      "type": "sort",
+      "categories": [ { "fr": "deux présents" }, { "fr": "deux passés" }, { "fr": "un de chaque" } ],
+      "cards": [
+        { "ar": "إِنْ يَدْرُسْ زَيْدٌ يَنْجَحْ", "category": 0 },
+        { "ar": "مَنْ يَجْتَهِدْ يَنْجَحْ", "category": 0 },
+        { "ar": "إِنْ دَرَسَ زَيْدٌ نَجَحَ", "category": 1 },
+        { "ar": "مَنِ اجْتَهَدَ نَجَحَ", "category": 1 },
+        { "ar": "إِنْ يَدْرُسْ زَيْدٌ نَجَحَ", "category": 2 },
+        { "ar": "إِنْ دَرَسَ زَيْدٌ يَنْجَحْ", "category": 2 }
+      ],
+      "instruction": "Quels sont les deux verbes de cette phrase de condition ?",
+      "explain": "Deux présents au jussif ; deux passés ; ou un présent et un passé, dans un ordre ou dans l'autre : les trois combinaisons sont permises."
+    },
+    {
+      "id": "medine-t4.r04.revue-5#4",
+      "type": "fill_gap",
+      "sentence": "إِنْ أَدَاةُ شَرْطٍ مَبْنِيٌّ عَلَى {0}.",
+      "fr": "Dans {ar|إِنْ يَجْتَهِدْ زَيْدٌ يَنْجَحْ}, l'outil de condition est invariable.",
+      "gaps": [ { "answers": ["السُّكُونِ"] } ],
+      "options": ["السُّكُونِ", "الْفَتْحِ", "الضَّمِّ"],
+      "explain": "{ar|إِنْ} est une particule : invariable, sur le sukūn."
+    },
+    {
+      "id": "medine-t4.r04.revue-5#5",
+      "type": "fill_gap",
+      "sentence": "يَنْجَحْ: {0} مُضَارِعٌ مَجْزُومٌ وَعَلَامَةُ جَزْمِهِ السُّكُونُ.",
+      "fr": "Dans {ar|إِنْ يَجْتَهِدْ زَيْدٌ يَنْجَحْ}, le second verbe est la réponse.",
+      "gaps": [ { "answers": ["جَوَابُ شَرْطٍ"] } ],
+      "options": ["جَوَابُ شَرْطٍ", "فِعْلُ شَرْطٍ", "أَدَاةُ شَرْطٍ"],
+      "explain": "Le second verbe est la réponse ({ar|جَوَابُ شَرْطٍ}) ; le premier est le verbe de la condition."
+    },
+    {
+      "id": "medine-t4.r04.revue-5#6",
+      "type": "question",
+      "prompt": { "fr": "Combien de parties a la phrase de condition ?" },
+      "choices": [ { "fr": "trois" }, { "fr": "deux" }, { "fr": "quatre" } ],
+      "answer": 0,
+      "explain": "Le professeur dit : {ar|ثَلَاثَةُ أَرْكَانٍ} : l'outil, le verbe de la condition et la réponse."
+    },
+    {
+      "id": "medine-t4.r04.revue-5#7",
+      "type": "true_false",
+      "statement": { "fr": "Le verbe de la condition et la réponse sont toujours tous deux au présent." },
+      "answer": false,
+      "explain": "Faux : ils peuvent être tous deux au présent, tous deux au passé, ou différents."
+    },
+    {
+      "id": "medine-t4.r04.revue-5#8",
+      "type": "order",
+      "fr": "Si Zayd étudie, il réussit.",
+      "answers": [["إِنْ", "يَدْرُسْ", "زَيْدٌ", "يَنْجَحْ"]],
+      "punctuation": ".",
+      "explain": "L'outil, le verbe de la condition, son sujet, puis la réponse."
+    },
+    {
+      "id": "medine-t4.r04.revue-5#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Si tu travailles, tu réussis.",
+      "answers": ["إِنْ تَجْتَهِدْ تَنْجَحْ.", "إِنِ اجْتَهَدْتَ نَجَحْتَ."],
+      "explain": "{ar|إِنْ} met {ar|تَجْتَهِدْ} et {ar|تَنْجَحْ} au jussif ; avec deux passés, on dit {ar|إِنِ اجْتَهَدْتَ نَجَحْتَ}."
+    }
+  ]
+}
