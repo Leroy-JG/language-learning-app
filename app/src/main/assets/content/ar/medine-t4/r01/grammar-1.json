@@ -1,0 +1,146 @@
+{
+  "id": "medine-t4.r01.grammar-1",
+  "type": "grammar",
+  "title": "Le passé : fatha, sukūn ou damma",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.r01.grammar-1#1",
+      "type": "tip",
+      "title": "Le passé est invariable : sur quelle marque ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le verbe au passé est toujours invariable, mais sa dernière marque dépend de ce qui s'attache à lui. Le professeur en distingue trois."
+        },
+        {
+          "type": "resume",
+          "ar": "يَكُونُ الْفِعْلُ الْمَاضِي مَبْنِيًّا عَلَى الْفَتْحِ إِذَا لَمْ يَتَّصِلْ بِهِ ضَمِيرُ رَفْعٍ مُتَحَرِّكٌ وَلَا وَاوُ الْجَمَاعَةِ.",
+          "fr": "Le verbe au passé est invariable sur la fatha quand aucun pronom sujet à voyelle ni aucun wāw du pluriel ne s'attache à lui."
+        },
+        {
+          "type": "table",
+          "header": ["Ce qui s'attache au verbe", "Le verbe est invariable sur…", "Exemple"],
+          "rows": [
+            [
+              "rien, ou le {ar|تْ} du féminin, ou l'alif du duel",
+              "la fatha",
+              "{ar|كَتَبَ}, {ar|كَتَبَتْ}, {ar|كَتَبَا}"
+            ],
+            [
+              "un pronom sujet qui porte une voyelle : {ar|تَ}, {ar|تِ}, {ar|تُ}, {ar|نَا}, le {ar|نَ} des femmes…",
+              "le sukūn",
+              "{ar|كَتَبْتَ}, {ar|كَتَبْنَا}, {ar|كَتَبْنَ}"
+            ],
+            ["le wāw du pluriel", "la damma", "{ar|كَتَبُوا}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.r01.grammar-1#2",
+      "type": "tip",
+      "title": "Les trois analyses du professeur",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["La phrase", "L'analyse du professeur"],
+          "rows": [
+            ["{ar|كَتَبَ زَيْدٌ الدَّرْسَ}", "{ar|كَتَبَ: فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ}"],
+            ["{ar|كَتَبْتَ الدَّرْسَ}", "{ar|كَتَبْتَ: فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى السُّكُونِ}"],
+            ["{ar|كَتَبُوا الدَّرْسَ}", "{ar|كَتَبُوا: فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الضَّمِّ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Les trois phrases sont celles du professeur (révision 1). Le verbe change de marque, mais il reste invariable : cette marque ne dépend pas d'un agent."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.r01.grammar-1#3",
+      "type": "sort",
+      "categories": [ { "fr": "la fatha" }, { "fr": "le sukūn" }, { "fr": "la damma" } ],
+      "cards": [
+        { "ar": "كَتَبَ", "category": 0 },
+        { "ar": "كَتَبَا", "category": 0 },
+        { "ar": "كَتَبْتَ", "category": 1 },
+        { "ar": "كَتَبْنَا", "category": 1 },
+        { "ar": "كَتَبْنَ", "category": 1 },
+        { "ar": "كَتَبُوا", "category": 2 }
+      ],
+      "instruction": "Sur quelle marque ce verbe est-il invariable ?",
+      "explain": "Fatha : {ar|كَتَبَ} et {ar|كَتَبَا} (l'alif du duel n'est pas un pronom à voyelle). Sukūn : {ar|كَتَبْتَ}, {ar|كَتَبْنَا}, {ar|كَتَبْنَ} (le pronom commence par une lettre à voyelle). Damma : {ar|كَتَبُوا} (le wāw du pluriel)."
+    },
+    {
+      "id": "medine-t4.r01.grammar-1#4",
+      "type": "fill_gap",
+      "sentence": "كَتَبْتَ فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى {0}.",
+      "fr": "Tu as écrit (à un homme) : le pronom {ar|تَ} porte une voyelle.",
+      "gaps": [ { "answers": ["السُّكُونِ"] } ],
+      "options": ["السُّكُونِ", "الْفَتْحِ", "الضَّمِّ"],
+      "explain": "Un pronom sujet à voyelle s'est attaché au verbe : le verbe reçoit le sukūn."
+    },
+    {
+      "id": "medine-t4.r01.grammar-1#5",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|كَتَبُوا} est-il invariable sur la damma ?" },
+      "choices": [
+        { "fr": "Le wāw du pluriel s'est attaché au verbe" },
+        { "fr": "Un pronom sujet à voyelle s'est attaché au verbe" },
+        { "fr": "Le verbe est au présent" }
+      ],
+      "answer": 0,
+      "explain": "Avec le wāw du pluriel ({ar|وَاوُ الْجَمَاعَةِ}), le passé est invariable sur la damma : {ar|كَتَبُوا}."
+    },
+    {
+      "id": "medine-t4.r01.grammar-1#6",
+      "type": "question",
+      "prompt": { "fr": "Sur quelle marque {ar|كَتَبَتْ} (« elle a écrit ») est-il invariable ?" },
+      "choices": [ { "fr": "la fatha" }, { "fr": "le sukūn" }, { "fr": "la damma" } ],
+      "answer": 0,
+      "explain": "Le {ar|تْ} est seulement la lettre du féminin : ce n'est pas un pronom sujet à voyelle. Le verbe reste sur la fatha."
+    },
+    {
+      "id": "medine-t4.r01.grammar-1#7",
+      "type": "true_false",
+      "statement": { "fr": "{ar|كَتَبَا} (« ils deux ont écrit ») est invariable sur le sukūn." },
+      "answer": false,
+      "explain": "Faux : l'alif du duel n'est pas un pronom à voyelle ; le verbe reste sur la fatha."
+    },
+    {
+      "id": "medine-t4.r01.grammar-1#8",
+      "type": "order",
+      "fr": "« Tu as écrit » est un verbe au passé, invariable sur le sukūn.",
+      "answers": [["كَتَبْتَ", "فِعْلٌ", "مَاضٍ", "مَبْنِيٌّ", "عَلَى", "السُّكُونِ"]],
+      "punctuation": ".",
+      "explain": "L'analyse suit toujours le même ordre : le mot, sa sorte, puis {ar|مَبْنِيٌّ عَلَى} + la marque."
+    },
+    {
+      "id": "medine-t4.r01.grammar-1#9",
+      "type": "spot",
+      "instruction": "Touche le verbe invariable sur la damma.",
+      "words": ["كَتَبْتُ", "الدَّرْسَ", "وَكَتَبُوا", "الْوَاجِبَ."],
+      "answers": [2],
+      "fr": "J'ai écrit la leçon et ils ont écrit le devoir.",
+      "explain": "{ar|كَتَبُوا} se termine par le wāw du pluriel et une damma sur la lettre avant lui. {ar|كَتَبْتُ} est invariable sur le sukūn."
+    },
+    {
+      "id": "medine-t4.r01.grammar-1#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Nous avons écrit la leçon.",
+      "answers": ["كَتَبْنَا الدَّرْسَ."],
+      "explain": "Le pronom {ar|نَا} porte une voyelle : {ar|كَتَبْنَا} est invariable sur le sukūn."
+    },
+    {
+      "id": "medine-t4.r01.grammar-1#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ils ont écrit la leçon (plusieurs hommes).",
+      "answers": ["كَتَبُوا الدَّرْسَ."],
+      "explain": "Le wāw du pluriel s'attache au passé : {ar|كَتَبُوا}, invariable sur la damma."
+    }
+  ]
+}

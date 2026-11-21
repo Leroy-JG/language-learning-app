@@ -1,0 +1,165 @@
+{
+  "id": "medine-t4.r02.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "screens": [
+    {
+      "id": "medine-t4.r02.quiz#1",
+      "type": "question",
+      "prompt": { "ar": "مَا الْمُبْتَدَأُ؟" },
+      "hint": "Qu'est-ce que le sujet de la phrase nominale ?",
+      "choices": [
+        { "ar": "هُوَ الِاسْمُ الْمَرْفُوعُ الْوَاقِعُ فِي أَوَّلِ الْجُمْلَةِ" },
+        { "ar": "هُوَ الِاسْمُ الْمَنْصُوبُ الَّذِي يَقَعُ عَلَيْهِ الْفِعْلُ" },
+        { "ar": "هُوَ الِاسْمُ الْمَجْرُورُ" }
+      ],
+      "answer": 0,
+      "explain": "Le sujet est le nom au nominatif placé au début de la phrase."
+    },
+    {
+      "id": "medine-t4.r02.quiz#2",
+      "type": "sort",
+      "categories": [
+        { "fr": "le sujet ({ar|مُبْتَدَأٌ})" },
+        { "fr": "le prédicat ({ar|خَبَرٌ})" },
+        { "fr": "le sujet du verbe ({ar|فَاعِلٌ})" }
+      ],
+      "cards": [
+        { "fr": "{ar|زَيْدٌ} dans {ar|زَيْدٌ عَالِمٌ}", "category": 0 },
+        { "fr": "{ar|الطَّالِبُ} dans {ar|الطَّالِبُ فِي الْفَصْلِ}", "category": 0 },
+        { "fr": "{ar|عَالِمٌ} dans {ar|زَيْدٌ عَالِمٌ}", "category": 1 },
+        { "fr": "{ar|يَكْتُبُ} dans {ar|الطَّالِبُ يَكْتُبُ}", "category": 1 },
+        { "fr": "{ar|زَيْدٌ} dans {ar|كَتَبَ زَيْدٌ}", "category": 2 },
+        { "fr": "{ar|الطَّالِبُ} dans {ar|ذَهَبَ الطَّالِبُ}", "category": 2 }
+      ],
+      "instruction": "Quel est le rôle de ce mot ?",
+      "explain": "Le premier mot d'une phrase nominale est le sujet ; ce qui le complète est le prédicat (un mot ou une phrase) ; après un verbe, le nom qui fait l'action est le sujet du verbe."
+    },
+    {
+      "id": "medine-t4.r02.quiz#3",
+      "type": "spot",
+      "instruction": "Touche le prédicat de {ar|كَانَ}.",
+      "instructionAr": "عَيِّنْ خَبَرَ كَانَ.",
+      "words": ["كَانَ", "الطَّالِبُ", "مُجْتَهِدًا."],
+      "answers": [2],
+      "fr": "L'étudiant était assidu.",
+      "explain": "{ar|مُجْتَهِدًا} est le prédicat de {ar|كَانَ} (à l'accusatif)."
+    },
+    {
+      "id": "medine-t4.r02.quiz#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|الطَّالِبُ فِي الْفَصْلِ}, quelle sorte de prédicat est {ar|فِي الْفَصْلِ} ?" },
+      "choices": [ { "fr": "un groupe qui tient lieu de phrase" }, { "fr": "un seul mot" }, { "fr": "une phrase verbale" } ],
+      "answer": 0,
+      "explain": "{ar|فِي الْفَصْلِ} est une préposition suivie d'un nom : {ar|شِبْهُ جُمْلَةٍ}."
+    },
+    {
+      "id": "medine-t4.r02.quiz#5",
+      "type": "fill_gap",
+      "sentence": "زَيْدٌ: {0} مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ.",
+      "fr": "Dans « Zayd était savant » ({ar|كَانَ زَيْدٌ عَالِمًا}).",
+      "gaps": [ { "answers": ["اسْمُ كَانَ"] } ],
+      "options": ["اسْمُ كَانَ", "خَبَرُ كَانَ", "خَبَرُ إِنَّ"],
+      "explain": "Après {ar|كَانَ}, le sujet reste au nominatif : c'est {ar|اسْمُ كَانَ}."
+    },
+    {
+      "id": "medine-t4.r02.quiz#6",
+      "type": "true_false",
+      "statement": { "fr": "Après {ar|إِنَّ}, le sujet de la phrase reste au nominatif." },
+      "answer": false,
+      "explain": "Faux : après {ar|إِنَّ}, le sujet passe à l'accusatif ({ar|إِنَّ زَيْدًا عَالِمٌ})."
+    },
+    {
+      "id": "medine-t4.r02.quiz#7",
+      "type": "question",
+      "prompt": { "fr": "Quelle voyelle prend la première lettre d'un verbe au passé passif ?" },
+      "choices": [ { "fr": "la damma" }, { "fr": "la fatha" }, { "fr": "la kasra" } ],
+      "answer": 0,
+      "explain": "Le passif du passé est sur le modèle {ar|فُعِلَ} : la première lettre a une damma."
+    },
+    {
+      "id": "medine-t4.r02.quiz#8",
+      "type": "fill_gap",
+      "sentence": "الْفِعْلُ الْمَبْنِيُّ لِلْمَجْهُولِ هُوَ الْفِعْلُ الَّذِي لَمْ يُذْكَرْ {0}.",
+      "fr": "Le verbe passif est celui dont le sujet n'est pas nommé.",
+      "gaps": [ { "answers": ["فَاعِلُهُ"] } ],
+      "options": ["فَاعِلُهُ", "مَفْعُولُهُ", "خَبَرُهُ"],
+      "explain": "Le professeur dit : {ar|لَمْ يُذْكَرْ فَاعِلُهُ}."
+    },
+    {
+      "id": "medine-t4.r02.quiz#9",
+      "type": "order",
+      "fr": "Le livre a été lu.",
+      "answers": [["قُرِئَ", "الْكِتَابُ"]],
+      "punctuation": ".",
+      "explain": "Le verbe passif, puis son substitut au nominatif."
+    },
+    {
+      "id": "medine-t4.r02.quiz#10",
+      "type": "spot",
+      "instruction": "Touche le sujet du verbe.",
+      "words": ["ذَهَبَ", "الطَّالِبُ", "إِلَى", "الْمَسْجِدِ."],
+      "answers": [1],
+      "fr": "L'étudiant est allé à la mosquée.",
+      "explain": "{ar|الطَّالِبُ} fait l'action : c'est le sujet du verbe."
+    },
+    {
+      "id": "medine-t4.r02.quiz#11",
+      "type": "true_false",
+      "statement": { "fr": "Le présent des cinq verbes est au nominatif par la damma." },
+      "answer": false,
+      "explain": "Faux : les cinq verbes sont au nominatif par le maintien du nūn ({ar|يَكْتُبُونَ})."
+    },
+    {
+      "id": "medine-t4.r02.quiz#12",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi le sujet indéfini {ar|طَالِبٌ} est-il permis dans {ar|فِي الْفَصْلِ طَالِبٌ} ?" },
+      "choices": [
+        { "fr": "Il est placé après le prédicat" },
+        { "fr": "Il est au passif" },
+        { "fr": "Il est le sujet d'un verbe" }
+      ],
+      "answer": 0,
+      "explain": "Un sujet indéfini est permis quand il suit le prédicat."
+    },
+    {
+      "id": "medine-t4.r02.quiz#13",
+      "type": "sort",
+      "categories": [ { "fr": "la famille de {ar|كَانَ}" }, { "fr": "la famille de {ar|إِنَّ}" } ],
+      "cards": [
+        { "ar": "كَانَ", "category": 0 },
+        { "ar": "صَارَ", "category": 0 },
+        { "ar": "لَيْسَ", "category": 0 },
+        { "ar": "إِنَّ", "category": 1 },
+        { "ar": "لَعَلَّ", "category": 1 },
+        { "ar": "كَأَنَّ", "category": 1 }
+      ],
+      "instruction": "De quelle famille est ce mot ?",
+      "explain": "{ar|كَانَ}, {ar|صَارَ} et {ar|لَيْسَ} sont des verbes ; {ar|إِنَّ}, {ar|لَعَلَّ} et {ar|كَأَنَّ} sont des particules."
+    },
+    {
+      "id": "medine-t4.r02.quiz#14",
+      "type": "order",
+      "fr": "Zayd n'est pas ignorant.",
+      "answers": [["لَيْسَ", "زَيْدٌ", "جَاهِلًا"]],
+      "punctuation": ".",
+      "explain": "{ar|لَيْسَ}, son sujet au nominatif, puis son prédicat à l'accusatif."
+    },
+    {
+      "id": "medine-t4.r02.quiz#15",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les étudiants écrivent la leçon.",
+      "answers": ["الطُّلَّابُ يَكْتُبُونَ الدَّرْسَ."],
+      "explain": "Le sujet {ar|الطُّلَّابُ}, puis le présent {ar|يَكْتُبُونَ} (avec son nūn), puis le complément d'objet {ar|الدَّرْسَ}."
+    },
+    {
+      "id": "medine-t4.r02.quiz#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Il y a un étudiant dans la classe.",
+      "answers": ["فِي الْفَصْلِ طَالِبٌ."],
+      "explain": "Le sujet indéfini {ar|طَالِبٌ} se place après le prédicat."
+    }
+  ]
+}

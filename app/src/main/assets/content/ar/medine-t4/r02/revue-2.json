@@ -1,0 +1,119 @@
+{
+  "id": "medine-t4.r02.revue-2",
+  "type": "review",
+  "title": "Revoir : le sujet de la phrase nominale",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "medine-t4.r02.revue-2#1",
+      "type": "tip",
+      "title": "Le sujet : défini et au début",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "الْمُبْتَدَأُ: هُوَ الِاسْمُ الْمَرْفُوعُ الْوَاقِعُ فِي أَوَّلِ الْجُمْلَةِ.",
+          "fr": "Le sujet est le nom au nominatif placé au début de la phrase."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْأَصْلُ فِي الْمُبْتَدَإِ: أَنْ يَكُونَ فِي أَوَّلِ الْجُمْلَةِ وَأَنْ يَكُونَ مَعْرِفَةً.",
+          "fr": "En principe, le sujet vient au début de la phrase et il est défini."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.r02.revue-2#2",
+      "type": "tip",
+      "title": "Un sujet indéfini : quand ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur permet un sujet indéfini dans trois cas : après une négation, une interdiction ou une question ; placé après le prédicat ; décrit ({ar|مَوْصُوفٌ}) par un adjectif ou par une annexion."
+        },
+        {
+          "type": "table",
+          "header": ["Le cas", "Les exemples du professeur"],
+          "rows": [
+            ["après une question", "{ar|أَطَالِبٌ فِي الْفَصْلِ؟}"],
+            ["placé après le prédicat", "{ar|فِي الْفَصْلِ طَالِبٌ}"],
+            ["décrit par un adjectif", "{ar|طَالِبٌ مُجْتَهِدٌ فِي الْفَصْلِ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans les trois phrases, {ar|طَالِبٌ} est un sujet au nominatif ({ar|مُبْتَدَأٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ})."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.r02.revue-2#3",
+      "type": "question",
+      "prompt": { "ar": "مَا الْأَصْلُ فِي الْمُبْتَدَإِ؟" },
+      "hint": "Quelle est la règle de base pour le sujet ?",
+      "choices": [
+        { "ar": "أَنْ يَكُونَ فِي أَوَّلِ الْجُمْلَةِ" },
+        { "ar": "أَنْ يَكُونَ فِي آخِرِ الْجُمْلَةِ" },
+        { "ar": "أَنْ يَكُونَ نَكِرَةً" }
+      ],
+      "answer": 0,
+      "explain": "Le sujet vient en principe au début de la phrase, et il est défini."
+    },
+    {
+      "id": "medine-t4.r02.revue-2#4",
+      "type": "sort",
+      "categories": [ { "fr": "après une question" }, { "fr": "placé après le prédicat" }, { "fr": "décrit par un adjectif" } ],
+      "cards": [
+        { "ar": "أَطَالِبٌ فِي الْفَصْلِ؟", "category": 0 },
+        { "ar": "هَلْ طَالِبٌ فِي الْفَصْلِ؟", "category": 0 },
+        { "ar": "فِي الْفَصْلِ طَالِبٌ", "category": 1 },
+        { "ar": "فِي الْبَيْتِ رَجُلٌ", "category": 1 },
+        { "ar": "طَالِبٌ مُجْتَهِدٌ فِي الْفَصْلِ", "category": 2 },
+        { "ar": "رَجُلٌ صَالِحٌ فِي الْبَيْتِ", "category": 2 }
+      ],
+      "instruction": "Pourquoi ce sujet indéfini est-il permis ?",
+      "explain": "La question ({ar|أَ}, {ar|هَلْ}), la place après le prédicat ({ar|فِي الْفَصْلِ} puis {ar|طَالِبٌ}) et l'adjectif ({ar|مُجْتَهِدٌ}, {ar|صَالِحٌ}) justifient le sujet indéfini."
+    },
+    {
+      "id": "medine-t4.r02.revue-2#5",
+      "type": "true_false",
+      "statement": { "fr": "Un nom indéfini peut être le premier mot d'une phrase nominale sans aucune justification." },
+      "answer": false,
+      "explain": "Faux : en principe, le sujet est défini. Un sujet indéfini a besoin d'une justification (une question, une place après le prédicat, un adjectif…)."
+    },
+    {
+      "id": "medine-t4.r02.revue-2#6",
+      "type": "spot",
+      "instruction": "Touche le sujet de la phrase.",
+      "words": ["الطَّالِبُ", "فِي", "الْفَصْلِ."],
+      "answers": [0],
+      "fr": "L'étudiant est dans la classe.",
+      "explain": "{ar|الطَّالِبُ} est le sujet ({ar|مُبْتَدَأٌ}) ; {ar|فِي الْفَصْلِ} est le prédicat."
+    },
+    {
+      "id": "medine-t4.r02.revue-2#7",
+      "type": "fill_gap",
+      "sentence": "طَالِبٌ: مُبْتَدَأٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ {0}.",
+      "fr": "Dans {ar|أَطَالِبٌ فِي الْفَصْلِ؟}, le sujet est au nominatif.",
+      "gaps": [ { "answers": ["الضَّمَّةُ"] } ],
+      "options": ["الضَّمَّةُ", "الْفَتْحَةُ", "الْكَسْرَةُ"],
+      "explain": "Le sujet est au nominatif : sa marque de base est la damma."
+    },
+    {
+      "id": "medine-t4.r02.revue-2#8",
+      "type": "order",
+      "fr": "Il y a un étudiant dans la classe.",
+      "answers": [["فِي", "الْفَصْلِ", "طَالِبٌ"]],
+      "punctuation": ".",
+      "explain": "Le sujet indéfini {ar|طَالِبٌ} se place après le prédicat {ar|فِي الْفَصْلِ}."
+    },
+    {
+      "id": "medine-t4.r02.revue-2#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Un étudiant assidu est dans la classe.",
+      "answers": ["طَالِبٌ مُجْتَهِدٌ فِي الْفَصْلِ."],
+      "explain": "Le sujet indéfini est décrit par un adjectif : {ar|طَالِبٌ مُجْتَهِدٌ}."
+    }
+  ]
+}

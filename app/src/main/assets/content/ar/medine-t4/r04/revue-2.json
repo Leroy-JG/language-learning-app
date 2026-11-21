@@ -1,0 +1,123 @@
+{
+  "id": "medine-t4.r04.revue-2",
+  "type": "review",
+  "title": "Revoir : l'annexion",
+  "icon": "pointing",
+  "screens": [
+    {
+      "id": "medine-t4.r04.revue-2#1",
+      "type": "tip",
+      "title": "L'annexion selon le professeur",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "الْإِضَافَةُ: نِسْبَةُ اسْمٍ إِلَى اسْمٍ آخَرَ وَيُسَمَّى الْأَوَّلُ مُضَافًا وَالثَّانِي مُضَافًا إِلَيْهِ.",
+          "fr": "L'annexion consiste à rattacher un nom à un autre nom ; le premier s'appelle le premier terme, le second le second terme."
+        },
+        {
+          "type": "rappel",
+          "ar": "تُفِيدُ الْإِضَافَةُ مَعْنَى الْمِلْكِ أَوْ بَيَانَ الْجِنْسِ.",
+          "fr": "L'annexion exprime la possession ou la matière."
+        },
+        {
+          "type": "paragraph",
+          "text": "L'annexion fait deux choses : le tanwin du premier terme tombe, avec le nūn du duel et le nūn du pluriel ({ar|يُحْذَفُ تَنْوِينُ الْمُضَافِ وَنُونُ الْمُثَنَّى وَنُونُ الْجَمْعِ}) ; et le second terme est mis au génitif ({ar|يُجَرُّ الْمُضَافُ إِلَيْهِ})."
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "Le sens", "Le second terme"],
+          "rows": [
+            [
+              "{ar|عِنْدِي كِتَابُ زَيْدٍ}",
+              "la possession ({ar|لِ}) : {ar|لِزَيْدٍ}",
+              "{ar|زَيْدٍ: اسْمٌ مَجْرُورٌ وَعَلَامَةُ جَرِّهِ الْكَسْرَةُ}"
+            ],
+            [
+              "{ar|عِنْدِي صَاعُ تَمْرٍ}",
+              "la matière ({ar|مِنْ}) : {ar|مِنْ تَمْرٍ}",
+              "{ar|تَمْرٍ: اسْمٌ مَجْرُورٌ وَعَلَامَةُ جَرِّهِ الْكَسْرَةُ}"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.r04.revue-2#2",
+      "type": "sort",
+      "categories": [ { "fr": "son tanwin" }, { "fr": "le nūn du duel" }, { "fr": "le nūn du pluriel" } ],
+      "cards": [
+        { "ar": "كِتَابُ زَيْدٍ", "category": 0 },
+        { "ar": "صَاعُ تَمْرٍ", "category": 0 },
+        { "ar": "طَالِبَا الْمَدْرَسَةِ", "category": 1 },
+        { "ar": "مُدَرِّسُو الْقُرْآنِ", "category": 2 },
+        { "ar": "مُسْلِمُو الْيَابَانِ", "category": 2 }
+      ],
+      "instruction": "Que perd le premier terme de l'annexion ?",
+      "explain": "{ar|كِتَابٌ} perd son tanwin ({ar|كِتَابُ}) ; {ar|طَالِبَانِ} perd le nūn du duel ({ar|طَالِبَا}) ; {ar|مُدَرِّسُونَ} perd le nūn du pluriel ({ar|مُدَرِّسُو})."
+    },
+    {
+      "id": "medine-t4.r04.revue-2#3",
+      "type": "spot",
+      "instruction": "Touche le premier terme de l'annexion.",
+      "instructionAr": "عَيِّنِ الْمُضَافَ.",
+      "words": ["عِنْدِي", "كِتَابُ", "زَيْدٍ."],
+      "answers": [1],
+      "fr": "J'ai le livre de Zayd.",
+      "explain": "{ar|كِتَابُ} est le premier terme ; il n'a pas de tanwin."
+    },
+    {
+      "id": "medine-t4.r04.revue-2#4",
+      "type": "spot",
+      "instruction": "Touche le second terme de l'annexion.",
+      "instructionAr": "عَيِّنِ الْمُضَافَ إِلَيْهِ.",
+      "words": ["عِنْدِي", "كِتَابُ", "زَيْدٍ."],
+      "answers": [2],
+      "fr": "J'ai le livre de Zayd.",
+      "explain": "{ar|زَيْدٍ} est le second terme : il est au génitif."
+    },
+    {
+      "id": "medine-t4.r04.revue-2#5",
+      "type": "fill_gap",
+      "sentence": "عِنْدِي كِتَابُ زَيْدٍ: زَيْدٍ اسْمٌ {0} وَعَلَامَةُ جَرِّهِ الْكَسْرَةُ.",
+      "fr": "J'ai le livre de Zayd : le second terme est au génitif.",
+      "gaps": [ { "answers": ["مَجْرُورٌ"] } ],
+      "options": ["مَجْرُورٌ", "مَرْفُوعٌ", "مَنْصُوبٌ"],
+      "explain": "{ar|يُجَرُّ الْمُضَافُ إِلَيْهِ} : le second terme est au génitif."
+    },
+    {
+      "id": "medine-t4.r04.revue-2#6",
+      "type": "question",
+      "prompt": { "fr": "Que peut exprimer une annexion, selon le professeur ?" },
+      "choices": [
+        { "fr": "la possession ou la matière" },
+        { "fr": "la comparaison ou le serment" },
+        { "fr": "le temps ou le lieu" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur dit : {ar|تُفِيدُ الْإِضَافَةُ مَعْنَى الْمِلْكِ أَوْ بَيَانَ الْجِنْسِ}."
+    },
+    {
+      "id": "medine-t4.r04.revue-2#7",
+      "type": "true_false",
+      "statement": { "fr": "Le premier terme d'une annexion garde son tanwin." },
+      "answer": false,
+      "explain": "Faux : le tanwin du premier terme tombe ({ar|كِتَابٌ} devient {ar|كِتَابُ})."
+    },
+    {
+      "id": "medine-t4.r04.revue-2#8",
+      "type": "order",
+      "fr": "J'ai une mesure de dattes.",
+      "answers": [["عِنْدِي", "صَاعُ", "تَمْرٍ"]],
+      "punctuation": ".",
+      "explain": "{ar|صَاعُ تَمْرٍ} : le premier terme sans tanwin, le second au génitif."
+    },
+    {
+      "id": "medine-t4.r04.revue-2#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai le livre de Zayd.",
+      "answers": ["عِنْدِي كِتَابُ زَيْدٍ."],
+      "explain": "Le premier terme {ar|كِتَابُ} perd son tanwin ; le second terme est au génitif."
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "id": "medine-t4.r04.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "screens": [
+    {
+      "id": "medine-t4.r04.quiz#1",
+      "type": "question",
+      "prompt": { "ar": "مَا الْإِضَافَةُ؟" },
+      "hint": "Qu'est-ce que l'annexion ?",
+      "choices": [
+        { "ar": "نِسْبَةُ اسْمٍ إِلَى اسْمٍ آخَرَ" },
+        { "ar": "نَفْيُ الْفِعْلِ فِي الْمَاضِي" },
+        { "ar": "طَلَبُ تَرْكِ الْفِعْلِ" }
+      ],
+      "answer": 0,
+      "explain": "L'annexion rattache un nom à un autre nom."
+    },
+    {
+      "id": "medine-t4.r04.quiz#2",
+      "type": "sort",
+      "categories": [ { "fr": "après une préposition" }, { "fr": "second terme d'une annexion" } ],
+      "cards": [
+        { "fr": "{ar|الْمَسْجِدِ} dans {ar|ذَهَبْتُ إِلَى الْمَسْجِدِ}", "category": 0 },
+        { "fr": "{ar|الْجَبَلِ} dans {ar|زَيْدٌ عَلَى الْجَبَلِ}", "category": 0 },
+        { "fr": "{ar|زَيْدٍ} dans {ar|كِتَابُ زَيْدٍ}", "category": 1 },
+        { "fr": "{ar|الْمَدْرَسَةِ} dans {ar|طَالِبَا الْمَدْرَسَةِ}", "category": 1 }
+      ],
+      "instruction": "Pourquoi ce nom est-il au génitif ?",
+      "explain": "Après {ar|إِلَى} et {ar|عَلَى}, le nom est au génitif ; dans {ar|كِتَابُ زَيْدٍ} et {ar|طَالِبَا الْمَدْرَسَةِ}, c'est le second terme."
+    },
+    {
+      "id": "medine-t4.r04.quiz#3",
+      "type": "question",
+      "prompt": { "fr": "Quel sens a {ar|مِنْ} dans {ar|هَذَا بَابٌ مِنْ حَدِيدٍ} ?" },
+      "choices": [ { "fr": "la matière" }, { "fr": "le point de départ" }, { "fr": "une partie de" } ],
+      "answer": 0,
+      "explain": "{ar|مِنْ حَدِيدٍ} dit de quoi la porte est faite : {ar|لِبَيَانِ الْجِنْسِ}."
+    },
+    {
+      "id": "medine-t4.r04.quiz#4",
+      "type": "fill_gap",
+      "sentence": "زَيْدٌ {0} الْفَصْلِ.",
+      "fr": "Zayd est dans la classe.",
+      "gaps": [ { "answers": ["فِي"] } ],
+      "options": ["فِي", "عَلَى", "إِلَى"],
+      "explain": "{ar|فِي} marque le contenant."
+    },
+    {
+      "id": "medine-t4.r04.quiz#5",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|وَاللَّهِ}, le {ar|وَ} est le {ar|وَ} de la coordination." },
+      "answer": false,
+      "explain": "Faux : c'est le {ar|وَ} du serment ({ar|لِلْقَسَمِ}), qui met le nom au génitif."
+    },
+    {
+      "id": "medine-t4.r04.quiz#6",
+      "type": "question",
+      "prompt": { "fr": "Quelle particule demande de ne pas faire une action ?" },
+      "choices": [ { "ar": "لَا" }, { "ar": "لَمْ" }, { "ar": "لَمَّا" } ],
+      "answer": 0,
+      "explain": "{ar|لَا} de l'interdiction : {ar|لَا تَكْتُبْ}."
+    },
+    {
+      "id": "medine-t4.r04.quiz#7",
+      "type": "spot",
+      "instruction": "Touche le premier terme de l'annexion.",
+      "instructionAr": "عَيِّنِ الْمُضَافَ.",
+      "words": ["هٰذَا", "كِتَابُ", "الطَّالِبِ."],
+      "answers": [1],
+      "fr": "Ceci est le livre de l'étudiant.",
+      "explain": "{ar|كِتَابُ} est le premier terme : sans tanwin ; {ar|الطَّالِبِ} est au génitif."
+    },
+    {
+      "id": "medine-t4.r04.quiz#8",
+      "type": "sort",
+      "categories": [ { "fr": "nier un fait passé" }, { "fr": "interdire" }, { "fr": "ordonner" } ],
+      "cards": [
+        { "ar": "لَمْ يَكْتُبْ", "category": 0 },
+        { "ar": "لَا تَكْتُبْ", "category": 1 },
+        { "ar": "لِيَكْتُبْ", "category": 2 },
+        { "ar": "لَمْ يَذْهَبْ", "category": 0 },
+        { "ar": "لَا تَذْهَبْ", "category": 1 }
+      ],
+      "instruction": "Que fait cette particule ?",
+      "explain": "{ar|لَمْ} nie un fait passé ; {ar|لَا} interdit ; {ar|لِ} ordonne."
+    },
+    {
+      "id": "medine-t4.r04.quiz#9",
+      "type": "fill_gap",
+      "sentence": "لَمْ يَكْتُبْ: يَكْتُبْ فِعْلٌ مُضَارِعٌ مَجْزُومٌ وَعَلَامَةُ جَزْمِهِ {0}.",
+      "fr": "Il n'a pas écrit.",
+      "gaps": [ { "answers": ["السُّكُونُ"] } ],
+      "options": ["السُّكُونُ", "الْفَتْحَةُ", "الضَّمَّةُ"],
+      "explain": "La marque de base du jussif est le sukūn."
+    },
+    {
+      "id": "medine-t4.r04.quiz#10",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|مَنْ يَجْتَهِدْ يَنْجَحْ}, quelle est la réponse ?" },
+      "choices": [ { "ar": "يَنْجَحْ" }, { "ar": "يَجْتَهِدْ" }, { "ar": "مَنْ" } ],
+      "answer": 0,
+      "explain": "{ar|يَنْجَحْ} est la réponse ; {ar|يَجْتَهِدْ} est le verbe de la condition ; {ar|مَنْ} est l'outil."
+    },
+    {
+      "id": "medine-t4.r04.quiz#11",
+      "type": "true_false",
+      "statement": { "fr": "{ar|إِذْمَا} est un nom de condition." },
+      "answer": false,
+      "explain": "Faux : {ar|إِذْمَا} est une particule, comme {ar|إِنْ}."
+    },
+    {
+      "id": "medine-t4.r04.quiz#12",
+      "type": "sort",
+      "categories": [ { "fr": "une personne ou une chose" }, { "fr": "un temps" }, { "fr": "un lieu" } ],
+      "cards": [
+        { "ar": "مَنْ", "category": 0 },
+        { "ar": "مَهْمَا", "category": 0 },
+        { "ar": "مَتَى", "category": 1 },
+        { "ar": "أَيْنَ", "category": 2 },
+        { "ar": "حَيْثُمَا", "category": 2 }
+      ],
+      "instruction": "Que désigne cet outil de condition ?",
+      "explain": "{ar|مَنْ} et {ar|مَهْمَا} : une personne ou une chose ; {ar|مَتَى} : un temps ; {ar|أَيْنَ} et {ar|حَيْثُمَا} : un lieu."
+    },
+    {
+      "id": "medine-t4.r04.quiz#13",
+      "type": "order",
+      "fr": "Si Zayd étudie, il réussit.",
+      "answers": [["إِنْ", "يَدْرُسْ", "زَيْدٌ", "يَنْجَحْ"]],
+      "punctuation": ".",
+      "explain": "L'outil, le verbe de la condition, son sujet, puis la réponse."
+    },
+    {
+      "id": "medine-t4.r04.quiz#14",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je suis allé à la mosquée.",
+      "answers": ["ذَهَبْتُ إِلَى الْمَسْجِدِ."],
+      "explain": "{ar|إِلَى} met le nom qui suit au génitif."
+    },
+    {
+      "id": "medine-t4.r04.quiz#15",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Si tu travailles, tu réussis.",
+      "answers": ["إِنْ تَجْتَهِدْ تَنْجَحْ."],
+      "explain": "Le verbe de la condition et la réponse sont au jussif."
+    }
+  ]
+}

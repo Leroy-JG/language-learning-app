@@ -1,0 +1,150 @@
+{
+  "id": "medine-t4.r03.revue-5",
+  "type": "review",
+  "title": "Revoir : l'état et la précision",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.r03.revue-5#1",
+      "type": "tip",
+      "title": "L'état",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "الْحَالُ: هُوَ الِاسْمُ الْمُشْتَقُّ الْمَنْصُوبُ الْمُبَيِّنُ لِهَيْئَةِ صَاحِبِهِ.",
+          "fr": "L'état est le nom dérivé à l'accusatif qui montre comment est son propriétaire."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْأَصْلُ فِي الْحَالِ: أَنْ يَكُونَ مُشْتَقًّا وَأَنْ يَكُونَ صَاحِبُهُ مَعْرِفَةً.",
+          "fr": "En principe, l'état est un nom dérivé, et son propriétaire est défini."
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "L'analyse du professeur"],
+          "rows": [
+            ["{ar|جَاءَ زَيْدٌ رَاكِبًا}", "{ar|رَاكِبًا: حَالٌ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ}"],
+            ["{ar|قَرَأْتُ الْكِتَابَ جَالِسًا}", "{ar|جَالِسًا: حَالٌ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.r03.revue-5#2",
+      "type": "tip",
+      "title": "La précision",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "التَّمْيِيزُ: هُوَ الِاسْمُ الْمَنْصُوبُ الْمُتَضَمِّنُ مَعْنَى مِنْ لِبَيَانِ مَا قَبْلَهُ مِنْ إِبْهَامٍ.",
+          "fr": "La précision est le nom à l'accusatif qui contient le sens de {ar|مِنْ} pour lever le flou de ce qui précède."
+        },
+        {
+          "type": "table",
+          "header": ["La sorte", "Ce que la précision explique", "Un exemple"],
+          "rows": [
+            [
+              "{ar|تَمْيِيزُ الذَّاتِ}",
+              "un nom dont on ne connaît pas la nature (une mesure, un poids, un nombre…)",
+              "{ar|لِي عِشْرُونَ كِتَابًا} ; {ar|تَصَدَّقْتُ بِصَاعٍ تَمْرًا}"
+            ],
+            [
+              "{ar|تَمْيِيزُ النِّسْبَةِ}",
+              "le flou d'une phrase entière",
+              "{ar|زَيْدٌ أَكْثَرُ مِنْ عَمْرٍو عِلْمًا}"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.r03.revue-5#3",
+      "type": "sort",
+      "categories": [ { "fr": "un état ({ar|حَالٌ})" }, { "fr": "une précision ({ar|تَمْيِيزٌ})" } ],
+      "cards": [
+        { "fr": "{ar|رَاكِبًا} dans {ar|جَاءَ زَيْدٌ رَاكِبًا}", "category": 0 },
+        { "fr": "{ar|جَالِسًا} dans {ar|قَرَأْتُ الْكِتَابَ جَالِسًا}", "category": 0 },
+        { "fr": "{ar|كِتَابًا} dans {ar|لِي عِشْرُونَ كِتَابًا}", "category": 1 },
+        { "fr": "{ar|تَمْرًا} dans {ar|تَصَدَّقْتُ بِصَاعٍ تَمْرًا}", "category": 1 },
+        { "fr": "{ar|عِلْمًا} dans {ar|زَيْدٌ أَكْثَرُ مِنْ عَمْرٍو عِلْمًا}", "category": 1 }
+      ],
+      "instruction": "Ce mot est-il un état ou une précision ?",
+      "explain": "L'état est un nom dérivé (un participe : {ar|رَاكِبًا}, {ar|جَالِسًا}) ; la précision est un nom qui lève un flou (après un nombre, un poids ou une phrase)."
+    },
+    {
+      "id": "medine-t4.r03.revue-5#4",
+      "type": "sort",
+      "categories": [ { "fr": "précision de la chose" }, { "fr": "précision du rapport" } ],
+      "cards": [
+        { "fr": "{ar|كِتَابًا} dans {ar|لِي عِشْرُونَ كِتَابًا}", "category": 0 },
+        { "fr": "{ar|تَمْرًا} dans {ar|تَصَدَّقْتُ بِصَاعٍ تَمْرًا}", "category": 0 },
+        { "fr": "{ar|عِلْمًا} dans {ar|زَيْدٌ أَكْثَرُ مِنْ عَمْرٍو عِلْمًا}", "category": 1 },
+        { "fr": "{ar|خُلُقًا} dans {ar|حَسُنَ مُحَمَّدٌ خُلُقًا}", "category": 1 }
+      ],
+      "instruction": "Précision de la chose ou précision du rapport ?",
+      "instructionAr": "أَهٰذَا تَمْيِيزُ الذَّاتِ أَمْ تَمْيِيزُ النِّسْبَةِ؟",
+      "explain": "La précision de la chose suit un nombre ou une mesure ({ar|عِشْرُونَ}, {ar|صَاعٍ}) ; la précision du rapport suit une phrase ({ar|حَسُنَ مُحَمَّدٌ} : de quelle façon est-il bon ?)."
+    },
+    {
+      "id": "medine-t4.r03.revue-5#5",
+      "type": "spot",
+      "instruction": "Touche l'état.",
+      "instructionAr": "عَيِّنِ الْحَالَ.",
+      "words": ["قَرَأْتُ", "الْكِتَابَ", "جَالِسًا."],
+      "answers": [2],
+      "fr": "J'ai lu le livre en étant assis.",
+      "explain": "{ar|جَالِسًا} décrit comment j'étais en lisant : c'est l'état."
+    },
+    {
+      "id": "medine-t4.r03.revue-5#6",
+      "type": "spot",
+      "instruction": "Touche la précision.",
+      "instructionAr": "عَيِّنِ التَّمْيِيزَ.",
+      "words": ["لِي", "عِشْرُونَ", "كِتَابًا."],
+      "answers": [2],
+      "fr": "J'ai vingt livres.",
+      "explain": "{ar|كِتَابًا} précise ce que l'on compte : c'est la précision."
+    },
+    {
+      "id": "medine-t4.r03.revue-5#7",
+      "type": "fill_gap",
+      "sentence": "رَاكِبًا: حَالٌ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ {0}.",
+      "fr": "Dans {ar|جَاءَ زَيْدٌ رَاكِبًا}, l'état est à l'accusatif.",
+      "gaps": [ { "answers": ["الْفَتْحَةُ"] } ],
+      "options": ["الْفَتْحَةُ", "الضَّمَّةُ", "الْكَسْرَةُ"],
+      "explain": "L'accusatif a pour marque de base la fatha."
+    },
+    {
+      "id": "medine-t4.r03.revue-5#8",
+      "type": "fill_gap",
+      "sentence": "كِتَابًا: {0} مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ.",
+      "fr": "Dans {ar|لِي عِشْرُونَ كِتَابًا}.",
+      "gaps": [ { "answers": ["تَمْيِيزٌ"] } ],
+      "options": ["تَمْيِيزٌ", "حَالٌ", "مَفْعُولٌ بِهِ"],
+      "explain": "{ar|كِتَابًا} lève le flou de {ar|عِشْرُونَ} : c'est la précision."
+    },
+    {
+      "id": "medine-t4.r03.revue-5#9",
+      "type": "true_false",
+      "statement": { "fr": "L'état est un nom dérivé, à l'accusatif, qui décrit son propriétaire." },
+      "answer": true,
+      "explain": "Oui : {ar|الْحَالُ: هُوَ الِاسْمُ الْمُشْتَقُّ الْمَنْصُوبُ الْمُبَيِّنُ لِهَيْئَةِ صَاحِبِهِ}."
+    },
+    {
+      "id": "medine-t4.r03.revue-5#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd est venu monté (sur sa monture).",
+      "answers": ["جَاءَ زَيْدٌ رَاكِبًا."],
+      "explain": "L'état {ar|رَاكِبًا} est à l'accusatif et décrit {ar|زَيْدٌ}."
+    },
+    {
+      "id": "medine-t4.r03.revue-5#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai vingt livres.",
+      "answers": ["لِي عِشْرُونَ كِتَابًا."],
+      "explain": "Après {ar|عِشْرُونَ}, la précision est un nom au singulier à l'accusatif."
+    }
+  ]
+}

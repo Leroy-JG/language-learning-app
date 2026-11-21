@@ -1,0 +1,127 @@
+{
+  "id": "medine-t4.r04.revue-4",
+  "type": "review",
+  "title": "Revoir : les outils de la condition",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "medine-t4.r04.revue-4#1",
+      "type": "tip",
+      "title": "Les outils qui mettent deux verbes au jussif",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "يَجْزِمُ فِعْلَيْنِ أَدَوَاتُ الشَّرْطِ وَهِيَ أَسْمَاءٌ وَحُرُوفٌ تُفِيدُ الشَّرْطَ مَعَ جَزْمِ فِعْلِ الشَّرْطِ وَجَزْمِ جَوَابِ الشَّرْطِ.",
+          "fr": "Les outils de la condition mettent deux verbes au jussif : ce sont des noms et des particules qui expriment la condition, avec le jussif du verbe de la condition et de la réponse."
+        },
+        {
+          "type": "table",
+          "header": ["L'outil", "Ce qu'il désigne", "L'exemple du professeur"],
+          "rows": [
+            ["{ar|إِنْ}", "une particule : une chose possible", "{ar|إِنْ تَجْتَهِدْ تَنْجَحْ}"],
+            ["{ar|إِذْمَا}", "une particule : même sens que {ar|إِنْ}", "{ar|إِذْمَا تَجْتَهِدْ تَنْجَحْ}"],
+            ["{ar|مَنْ}", "une personne", "{ar|مَنْ يُؤْمِنْ بِاللَّهِ يُفْلِحْ}"],
+            ["{ar|مَا}", "une chose", "{ar|مَا تَقْرَأْ مِنْ كُتُبٍ أَقْرَأْ}"],
+            ["{ar|مَهْمَا}", "une chose", "{ar|مَهْمَا تَقْرَأْ مِنْ كُتُبٍ أَقْرَأْ}"],
+            ["{ar|مَتَى}", "un temps", "{ar|مَتَى تَدْرُسْ أَدْرُسْ}"],
+            ["{ar|أَيَّانَ}", "un temps", "{ar|أَيَّانَ تَدْرُسْ أَدْرُسْ}"],
+            ["{ar|أَيْنَ}", "un lieu", "{ar|أَيْنَ تَذْهَبْ أَذْهَبْ}"],
+            ["{ar|حَيْثُمَا}", "un lieu", "{ar|حَيْثُمَا تَذْهَبْ أَذْهَبْ}"],
+            ["{ar|أَنَّى}", "un lieu", "{ar|أَنَّى تَذْهَبْ أَذْهَبْ}"],
+            ["{ar|أَيٌّ}", "selon le mot auquel il est annexé (une personne, une chose, un temps, un lieu)", "—"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Neuf noms et deux particules ({ar|إِنْ} et {ar|إِذْمَا}). Dans la phrase de condition, le verbe de la condition et la réponse sont tous deux au jussif."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.r04.revue-4#2",
+      "type": "sort",
+      "categories": [ { "fr": "un nom" }, { "fr": "une particule" } ],
+      "cards": [
+        { "ar": "مَنْ", "category": 0 },
+        { "ar": "مَهْمَا", "category": 0 },
+        { "ar": "مَتَى", "category": 0 },
+        { "ar": "أَيْنَ", "category": 0 },
+        { "ar": "أَنَّى", "category": 0 },
+        { "ar": "حَيْثُمَا", "category": 0 },
+        { "ar": "إِنْ", "category": 1 },
+        { "ar": "إِذْمَا", "category": 1 }
+      ],
+      "instruction": "Cet outil de condition est-il un nom ou une particule ?",
+      "explain": "Seuls {ar|إِنْ} et {ar|إِذْمَا} sont des particules ; les autres outils sont des noms."
+    },
+    {
+      "id": "medine-t4.r04.revue-4#3",
+      "type": "sort",
+      "categories": [ { "fr": "une personne ou une chose" }, { "fr": "un temps" }, { "fr": "un lieu" } ],
+      "cards": [
+        { "ar": "مَنْ", "category": 0 },
+        { "ar": "مَا", "category": 0 },
+        { "ar": "مَهْمَا", "category": 0 },
+        { "ar": "مَتَى", "category": 1 },
+        { "ar": "أَيَّانَ", "category": 1 },
+        { "ar": "أَيْنَ", "category": 2 },
+        { "ar": "حَيْثُمَا", "category": 2 },
+        { "ar": "أَنَّى", "category": 2 }
+      ],
+      "instruction": "Que désigne cet outil de condition ?",
+      "explain": "{ar|مَنْ} (une personne), {ar|مَا} et {ar|مَهْمَا} (une chose) ; {ar|مَتَى} et {ar|أَيَّانَ} (un temps) ; {ar|أَيْنَ}, {ar|حَيْثُمَا} et {ar|أَنَّى} (un lieu)."
+    },
+    {
+      "id": "medine-t4.r04.revue-4#4",
+      "type": "spot",
+      "instruction": "Touche l'outil de condition.",
+      "instructionAr": "عَيِّنْ أَدَاةَ الشَّرْطِ.",
+      "words": ["مَتَى", "تَدْرُسْ", "أَدْرُسْ."],
+      "answers": [0],
+      "fr": "Quand tu étudies, j'étudie.",
+      "explain": "{ar|مَتَى} est l'outil de condition ; {ar|تَدْرُسْ} est le verbe de la condition et {ar|أَدْرُسْ} la réponse."
+    },
+    {
+      "id": "medine-t4.r04.revue-4#5",
+      "type": "spot",
+      "instruction": "Touche la réponse ({ar|جَوَابُ الشَّرْطِ}).",
+      "instructionAr": "عَيِّنْ جَوَابَ الشَّرْطِ.",
+      "words": ["إِنْ", "تَجْتَهِدْ", "تَنْجَحْ."],
+      "answers": [2],
+      "fr": "Si tu travailles, tu réussis.",
+      "explain": "{ar|تَنْجَحْ} est la réponse ; {ar|تَجْتَهِدْ} est le verbe de la condition."
+    },
+    {
+      "id": "medine-t4.r04.revue-4#6",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|إِنْ تَجْتَهِدْ تَنْجَحْ}, quel est le verbe de la condition ?" },
+      "choices": [ { "ar": "تَجْتَهِدْ" }, { "ar": "تَنْجَحْ" }, { "ar": "إِنْ" } ],
+      "answer": 0,
+      "explain": "{ar|تَجْتَهِدْ} suit l'outil {ar|إِنْ} : c'est le verbe de la condition. {ar|تَنْجَحْ} est la réponse."
+    },
+    {
+      "id": "medine-t4.r04.revue-4#7",
+      "type": "true_false",
+      "statement": { "fr": "Tous les outils de la condition sont des noms." },
+      "answer": false,
+      "explain": "Faux : {ar|إِنْ} et {ar|إِذْمَا} sont des particules."
+    },
+    {
+      "id": "medine-t4.r04.revue-4#8",
+      "type": "order",
+      "fr": "Où que tu ailles, j'irai.",
+      "answers": [["أَيْنَ", "تَذْهَبْ", "أَذْهَبْ"]],
+      "punctuation": ".",
+      "explain": "L'outil, le verbe de la condition, puis la réponse, tous deux au jussif."
+    },
+    {
+      "id": "medine-t4.r04.revue-4#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Celui qui croit en Allah réussit.",
+      "answers": ["مَنْ يُؤْمِنْ بِاللَّهِ يُفْلِحْ."],
+      "explain": "{ar|مَنْ} est un nom de condition ; {ar|يُؤْمِنْ} et {ar|يُفْلِحْ} sont au jussif."
+    }
+  ]
+}
