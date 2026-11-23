@@ -1,0 +1,221 @@
+{
+  "id": "medine-t4.q08.test",
+  "type": "test",
+  "title": "Défi 8",
+  "icon": "notebook",
+  "screens": [
+    {
+      "id": "medine-t4.q08.test#1",
+      "type": "question",
+      "prompt": { "ar": "مَا الِاسْتِثْنَاءُ؟" },
+      "hint": "Qu'est-ce que l'exception ({ar|الِاسْتِثْنَاءُ}) ?",
+      "choices": [
+        { "ar": "الِاسْمُ الْمَنْصُوبُ الْمُبَيِّنُ لِهَيْئَةِ صَاحِبِهِ" },
+        { "ar": "إِخْرَاجُ شَيْءٍ عَمَّا سَبَقَهُ بِإِلَّا أَوْ إِحْدَى أَخَوَاتِهَا" }
+      ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 7,
+      "explain": "L'exception consiste à faire sortir quelque chose de ce qui a été cité avant, au moyen de {ar|إِلَّا} ou de l'une de ses sœurs : {ar|جَاءَ الطُّلَّابُ إِلَّا زَيْدًا}. La première définition est celle de l'état."
+    },
+    {
+      "id": "medine-t4.q08.test#2",
+      "type": "multi",
+      "prompt": { "ar": "مَا أَرْكَانُ الِاسْتِثْنَاءِ؟" },
+      "hint": "Quels sont les éléments de l'exception ?",
+      "choices": [
+        { "ar": "أَدَاةُ الِاسْتِثْنَاءِ" },
+        { "ar": "الْمُسْتَثْنَى لَهُ" },
+        { "ar": "الْمُسْتَثْنَى" },
+        { "ar": "الْمُسْتَثْنَى مِنْهُ" },
+        { "ar": "الْمُسْتَثْنَى عَلَيْهِ" }
+      ],
+      "answers": [0, 2, 3],
+      "shuffle": false,
+      "points": 7,
+      "explain": "L'exception a trois éléments : l'outil ({ar|إِلَّا}), le mot exclu ({ar|الْمُسْتَثْنَى}) et l'ensemble d'où l'on exclut ({ar|الْمُسْتَثْنَى مِنْهُ}) : {ar|جَاءَ الطُّلَّابُ إِلَّا زَيْدًا}."
+    },
+    {
+      "id": "medine-t4.q08.test#3",
+      "type": "question",
+      "prompt": { "ar": "مَا الِاسْتِثْنَاءُ الْمُتَّصِلُ؟" },
+      "hint": "Qu'est-ce que l'exception liée ?",
+      "choices": [
+        { "ar": "إِذَا كَانَ الْمُسْتَثْنَى مِنْ غَيْرِ جِنْسِ الْمُسْتَثْنَى مِنْهُ" },
+        { "ar": "إِذَا كَانَ الْمُسْتَثْنَى مِنْ جِنْسِ الْمُسْتَثْنَى مِنْهُ" }
+      ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 6,
+      "explain": "L'exception est liée quand le mot exclu est de la même espèce que l'ensemble ({ar|جَاءَ الطُّلَّابُ إِلَّا زَيْدًا}) ; elle est coupée ({ar|مُنْقَطِعٌ}) quand il est d'une autre espèce ({ar|جَاءَ الطُّلَّابُ إِلَّا حِمَارًا})."
+    },
+    {
+      "id": "medine-t4.q08.test#4",
+      "type": "question",
+      "prompt": { "ar": "مَا الِاسْتِثْنَاءُ التَّامُّ؟" },
+      "hint": "Qu'est-ce que l'exception complète ?",
+      "choices": [
+        { "ar": "إِذَا كَانَتْ أَرْكَانُ الِاسْتِثْنَاءِ كُلُّهَا مَوْجُودَةً" },
+        { "ar": "إِذَا لَمْ تَكُنْ أَرْكَانُ الِاسْتِثْنَاءِ كُلُّهَا مَوْجُودَةً" }
+      ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 7,
+      "explain": "L'exception est complète quand ses trois éléments sont présents ; elle est vidée ({ar|مُفَرَّغٌ}) quand l'ensemble d'où l'on exclut manque : {ar|مَا جَاءَ إِلَّا زَيْدٌ}."
+    },
+    {
+      "id": "medine-t4.q08.test#5",
+      "type": "question",
+      "prompt": { "ar": "مَا الِاسْتِثْنَاءُ الْمُوجَبُ؟" },
+      "hint": "Qu'est-ce que l'exception affirmative ?",
+      "choices": [
+        { "ar": "إِذَا سَبَقَ الِاسْتِثْنَاءَ نَفْيٌ أَوْ نَهْيٌ أَوِ اسْتِفْهَامٌ" },
+        { "ar": "إِذَا لَمْ يَسْبِقِ الِاسْتِثْنَاءَ نَفْيٌ أَوْ نَهْيٌ أَوِ اسْتِفْهَامٌ" }
+      ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 7,
+      "explain": "L'exception est affirmative ({ar|مُوجَبٌ}) quand aucune négation, interdiction ou question ne la précède ; sinon elle est non affirmative ({ar|غَيْرُ مُوجَبٍ})."
+    },
+    {
+      "id": "medine-t4.q08.test#6",
+      "type": "multi",
+      "prompt": { "ar": "مَا أَحْوَالُ الْمُسْتَثْنَى؟" },
+      "hint": "Quelles sont les situations du mot exclu ?",
+      "choices": [
+        { "ar": "وُجُوبُ النَّصْبِ" },
+        { "ar": "وُجُوبُ الرَّفْعِ" },
+        { "ar": "وُجُوبُ الْإِعْرَابِ بِالْعَامِلِ" },
+        { "ar": "جَوَازُ النَّصْبِ وَالْإِتْبَاعِ" },
+        { "ar": "جَوَازُ النَّصْبِ وَالْجَرِّ" }
+      ],
+      "answers": [0, 2, 3],
+      "shuffle": false,
+      "points": 8,
+      "explain": "Trois situations : l'accusatif obligatoire ({ar|وُجُوبُ النَّصْبِ}), l'accusatif ou le cas du mot précédent ({ar|جَوَازُ النَّصْبِ وَالْإِتْبَاعِ}), et le cas que donne le mot qui agit ({ar|وُجُوبُ الْإِعْرَابِ بِالْعَامِلِ})."
+    },
+    {
+      "id": "medine-t4.q08.test#7",
+      "type": "question",
+      "prompt": { "ar": "مَا إِعْرَابُ الْمُسْتَثْنَى فِيمَا يَلِي؟ مَا جَاءَ الطُّلَّابُ إِلَّا الْمُدَرِّس" },
+      "hint": "Quelle est la situation du mot exclu dans {ar|مَا جَاءَ الطُّلَّابُ إِلَّا الْمُدَرِّس} ?",
+      "choices": [
+        { "ar": "وُجُوبُ النَّصْبِ" },
+        { "ar": "جَوَازُ النَّصْبِ وَجَوَازُ الْإِتْبَاعِ" },
+        { "ar": "وُجُوبُ الْإِعْرَابِ بِالْعَامِلِ" }
+      ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 8,
+      "explain": "L'exception est complète et non affirmative (une négation précède) : on peut mettre {ar|الْمُدَرِّسَ} à l'accusatif, ou lui faire suivre le cas de {ar|الطُّلَّابُ} : {ar|الْمُدَرِّسُ}."
+    },
+    {
+      "id": "medine-t4.q08.test#8",
+      "type": "question",
+      "prompt": { "ar": "مَا إِعْرَابُ الْمُسْتَثْنَى فِيمَا يَلِي؟ جَاءَ الطُّلَّابُ إِلَّا الْمُدَرِّس" },
+      "hint": "Quelle est la situation du mot exclu dans {ar|جَاءَ الطُّلَّابُ إِلَّا الْمُدَرِّس} ?",
+      "choices": [
+        { "ar": "وُجُوبُ النَّصْبِ" },
+        { "ar": "جَوَازُ النَّصْبِ وَجَوَازُ الْإِتْبَاعِ" },
+        { "ar": "وُجُوبُ الْإِعْرَابِ بِالْعَامِلِ" }
+      ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 6,
+      "explain": "L'exception est complète et affirmative (rien ne la précède) : le mot exclu est obligatoirement à l'accusatif : {ar|إِلَّا الْمُدَرِّسَ}."
+    },
+    {
+      "id": "medine-t4.q08.test#9",
+      "type": "question",
+      "prompt": { "ar": "مَا إِعْرَابُ الْمُسْتَثْنَى فِيمَا يَلِي؟ مَا جَاءَ إِلَّا الْمُدَرِّس" },
+      "hint": "Quelle est la situation du mot exclu dans {ar|مَا جَاءَ إِلَّا الْمُدَرِّس} ?",
+      "choices": [
+        { "ar": "وُجُوبُ النَّصْبِ" },
+        { "ar": "جَوَازُ النَّصْبِ وَجَوَازُ الْإِتْبَاعِ" },
+        { "ar": "وُجُوبُ الْإِعْرَابِ بِالْعَامِلِ" }
+      ],
+      "answer": 2,
+      "shuffle": false,
+      "points": 8,
+      "explain": "L'exception est vidée (rien n'est cité avant {ar|إِلَّا}) : le mot exclu prend le cas que lui donne le verbe. Ici il est le sujet de {ar|جَاءَ}, donc au nominatif : {ar|مَا جَاءَ إِلَّا الْمُدَرِّسُ}."
+    },
+    {
+      "id": "medine-t4.q08.test#10",
+      "type": "question",
+      "prompt": { "ar": "مَا نُونُ التَّوْكِيدِ؟" },
+      "hint": "Qu'est-ce que la nūn d'insistance ?",
+      "choices": [
+        { "ar": "نُونٌ تَلْحَقُ آخِرَ الْفِعْلِ الْمُضَارِعِ إِذَا كَانَ مِنَ الْأَفْعَالِ الْخَمْسَةِ" },
+        { "ar": "نُونٌ تَلْحَقُ آخِرَ الْفِعْلِ لِتَوْكِيدِهِ" }
+      ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 6,
+      "explain": "La nūn d'insistance se colle à la fin du verbe pour le renforcer : {ar|اِكْتُبَنَّ}. La première réponse décrit la nūn de l'indicatif des cinq verbes ({ar|يَكْتُبُونَ}), qui n'a pas ce rôle."
+    },
+    {
+      "id": "medine-t4.q08.test#11",
+      "type": "question",
+      "prompt": {
+        "ar": "مَا حَالُ الْفِعْلِ الْمُتَّصِلِ بِنُونِ التَّوْكِيدِ إِذَا لَمْ يَكُنْ مِنَ الْأَفْعَالِ الْخَمْسَةِ؟"
+      },
+      "hint": "Quel est l'état d'un verbe auquel la nūn d'insistance est collée, s'il n'est pas l'un des cinq verbes ?",
+      "choices": [ { "ar": "مَبْنِيٌّ عَلَى الْفَتْحِ" }, { "ar": "مُعْرَبٌ" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 7,
+      "explain": "Quand la nūn est collée directement au verbe, le verbe est invariable, sur la fatha : {ar|لَيَكْتُبَنَّ}."
+    },
+    {
+      "id": "medine-t4.q08.test#12",
+      "type": "question",
+      "prompt": { "ar": "إِذَا دَخَلَتْ نُونُ التَّوْكِيدِ عَلَى يَكْتُبُونَ فَمَا الْجَوَابُ الصَّحِيحُ؟" },
+      "hint": "Quelle est la bonne forme quand la nūn d'insistance s'ajoute à {ar|يَكْتُبُونَ} ?",
+      "choices": [ { "ar": "يَكْتُبُونَّ" }, { "ar": "يَكْتُبُونَنَّ" }, { "ar": "يَكْتُبُنَّ" }, { "ar": "يَكْتُبَنَّ" } ],
+      "answer": 2,
+      "shuffle": false,
+      "points": 5,
+      "explain": "On supprime la nūn de l'indicatif et le {ar|و} du pluriel, et la damma reste pour montrer le {ar|و} supprimé : {ar|يَكْتُبُنَّ}. {ar|يَكْتُبَنَّ} (fatha) est la forme du singulier."
+    },
+    {
+      "id": "medine-t4.q08.test#13",
+      "type": "question",
+      "prompt": { "ar": "إِذَا دَخَلَتْ نُونُ التَّوْكِيدِ عَلَى تَكْتُبِينَ فَمَا الْجَوَابُ الصَّحِيحُ؟" },
+      "hint": "Quelle est la bonne forme quand la nūn d'insistance s'ajoute à {ar|تَكْتُبِينَ} ?",
+      "choices": [ { "ar": "تَكْتُبِينَّ" }, { "ar": "يَكْتُبُينَنَّ" }, { "ar": "تَكْتُبُبَنَّ" }, { "ar": "تَكْتُبِنَّ" } ],
+      "answer": 3,
+      "shuffle": false,
+      "points": 5,
+      "explain": "On supprime la nūn de l'indicatif et le {ar|ي} du féminin, et la kasra reste pour montrer le {ar|ي} supprimé : {ar|تَكْتُبِنَّ}."
+    },
+    {
+      "id": "medine-t4.q08.test#14",
+      "type": "question",
+      "prompt": { "ar": "إِذَا دَخَلَتْ نُونُ التَّوْكِيدِ عَلَى تَكْتُبَانِ فَمَا الْجَوَابُ الصَّحِيحُ؟" },
+      "hint": "Quelle est la bonne forme quand la nūn d'insistance s'ajoute à {ar|تَكْتُبَانِ} ?",
+      "choices": [ { "ar": "تَكْتُبَنَّ" }, { "ar": "تَكْتُبَانِّ" }, { "ar": "تَكْتُبُبَنَّ" }, { "ar": "تَكْتُبَانَنَّ" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Au duel, l'alif reste et la nūn de l'indicatif tombe ; la nūn d'insistance, lourde, prend une kasra : {ar|تَكْتُبَانِّ}."
+    },
+    {
+      "id": "medine-t4.q08.test#15",
+      "type": "multi",
+      "prompt": {
+        "ar": "يَحْصُلُ فِي اتِّصَالِ الْفِعْلِ الْمُضَارِعِ الَّذِي فَاعِلُهُ الْوَاوُ أَوِ الْيَاءُ أَوِ الْأَلِفُ بِنُونِ التَّوْكِيدِ أُمُورٌ. مَا هِيَ؟"
+      },
+      "hint": "Quand la nūn d'insistance s'ajoute à un verbe au présent dont le sujet est {ar|و}, {ar|ي} ou {ar|ا}, il se passe plusieurs choses. Lesquelles ?",
+      "choices": [
+        { "ar": "تُحْذَفُ نُونُ الْفِعْلِ" },
+        { "ar": "يُحْذَفُ الضَّمِيرُ إِلَّا الْأَلِفَ" },
+        { "ar": "يُفْتَحُ آخِرُ الْفِعْلِ" },
+        { "ar": "يُحَرَّكُ آخِرُ الْفِعْلِ بِحَرَكَةٍ مُجَانِسَةٍ لِلضَّمِيرِ" }
+      ],
+      "answers": [0, 1, 3],
+      "shuffle": false,
+      "points": 8,
+      "explain": "La nūn de l'indicatif tombe ; le pronom tombe, sauf l'alif du duel ; la dernière lettre reçoit la voyelle qui convient au pronom supprimé (damma pour {ar|و}, kasra pour {ar|ي}) : {ar|يَكْتُبُونَ} devient {ar|يَكْتُبُنَّ} et {ar|تَكْتُبِينَ} devient {ar|تَكْتُبِنَّ}. La fatha finale est la voyelle du verbe sans pronom ({ar|يَكْتُبَنَّ}), pas celle de ces verbes."
+    }
+  ]
+}

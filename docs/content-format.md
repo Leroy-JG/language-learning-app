@@ -469,7 +469,7 @@ ligne en la touchant et afficher ou masquer les traductions.
 
 ### 9.15 `multi` et les défis notés (`test`, `exam`)
 
-Les quiz que le professeur propose après certains chapitres sont, dans l'app, des « défis » (tome 1 : `docs/sources-quiz.md` ; tome 2 : `docs/sources-quiz-t2.md`, avec un `test` supplémentaire pour l'examen de la première partie, qui ne valide pas le tome) : des chapitres à part (dossier `qNN`,
+Les quiz que le professeur propose après certains chapitres sont, dans l'app, des « défis » (tome 1 : `docs/sources-quiz.md` ; tome 2 : `docs/sources-quiz-t2.md`, avec un `test` supplémentaire pour l'examen de la première partie, qui ne valide pas le tome) ; tome 3 : `docs/sources-quiz-t3.md` ; tome 4 : `docs/sources-quiz-t4.md` (énoncés `prompt.ar` du professeur avec leur traduction `hint`) : des chapitres à part (dossier `qNN`,
 `label` « Défi N » ; le grand défi final : dossier `exam`, `label` « Le grand défi »), placés dans `level.json`
 après le chapitre indiqué. Chacun a une seule partie et une seule activité (`test`, ou `exam` pour l'examen
 final, dont la réussite **valide le tome**). Une telle activité ne contient que des écrans `question` et `multi`.

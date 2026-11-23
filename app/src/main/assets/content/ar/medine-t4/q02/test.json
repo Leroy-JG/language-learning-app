@@ -1,0 +1,243 @@
+{
+  "id": "medine-t4.q02.test",
+  "type": "test",
+  "title": "Défi 2",
+  "icon": "notebook",
+  "screens": [
+    {
+      "id": "medine-t4.q02.test#1",
+      "type": "question",
+      "prompt": { "ar": "مَا الِاخْتِصَاصُ؟" },
+      "hint": "Qu'est-ce que la spécification ({ar|الِاخْتِصَاصُ}) ?",
+      "choices": [
+        { "ar": "اِسْمٌ مَرْفُوعٌ يُفَسِّرُ ضَمِيرًا سَابِقًا" },
+        { "ar": "اِسْمٌ مَنْصُوبٌ بِفِعْلٍ مَحْذُوفٍ يَأْتِي بَيَانًا لِلضَّمِيرِ قَبْلَهُ" },
+        { "ar": "اِسْمٌ مَنْصُوبٌ بِفِعْلٍ ظَاهِرٍ يَأْتِي بَيَانًا لِلضَّمِيرِ قَبْلَهُ" }
+      ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 7,
+      "explain": "C'est un nom à l'accusatif, mis par un verbe sous-entendu, qui précise le pronom placé avant lui : {ar|نَحْنُ طَلَبَةَ الْعِلْمِ نَجْتَهِدُ}. Le verbe n'est pas prononcé ({ar|مَحْذُوفٌ}) : c'est ce qui distingue cette construction."
+    },
+    {
+      "id": "medine-t4.q02.test#2",
+      "type": "question",
+      "prompt": { "ar": "مَا تَقْدِيرُ الْفِعْلِ الْمَحْذُوفِ فِي الِاخْتِصَاصِ؟" },
+      "hint": "Quel est le verbe sous-entendu dans la spécification ?",
+      "choices": [ { "ar": "أَضْرِبُ" }, { "ar": "أَخُصُّ" }, { "ar": "أَحْكِي" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "On sous-entend {ar|أَخُصُّ} (« je spécifie ») : {ar|نَحْنُ طَلَبَةَ الْعِلْمِ} se comprend comme {ar|نَحْنُ، أَخُصُّ طَلَبَةَ الْعِلْمِ}."
+    },
+    {
+      "id": "medine-t4.q02.test#3",
+      "type": "question",
+      "prompt": {
+        "ar": "مَا إِعْرَابُ طَلَبَةَ فِي هٰذِهِ الْجُمْلَةِ: نَحْنُ طَلَبَةَ الْعِلْمِ نَجْتَهِدُ فِي تَعَلُّمِ دِينِنَا؟"
+      },
+      "hint": "Quelle est l'analyse de {ar|طَلَبَةَ} dans {ar|نَحْنُ طَلَبَةَ الْعِلْمِ نَجْتَهِدُ فِي تَعَلُّمِ دِينِنَا} ?",
+      "choices": [
+        { "ar": "مُبْتَدَأٌ مَرْفُوعٌ" },
+        { "ar": "مَفْعُولٌ بِهِ لِفِعْلٍ مَحْذُوفٍ" },
+        { "ar": "مُضَافٌ إِلَيْهِ" }
+      ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 7,
+      "explain": "{ar|طَلَبَةَ} est à l'accusatif (fatha) : c'est le complément d'objet du verbe sous-entendu {ar|أَخُصُّ}. Le sujet de la phrase est {ar|نَحْنُ} ; {ar|الْعِلْمِ} est le second terme de l'annexion."
+    },
+    {
+      "id": "medine-t4.q02.test#4",
+      "type": "question",
+      "prompt": { "ar": "مَا مَعْنَى لَيْتَ؟" },
+      "hint": "Quel est le sens de {ar|لَيْتَ} ?",
+      "choices": [ { "ar": "التَّشْبِيهُ" }, { "ar": "التَّوْكِيدُ" }, { "ar": "التَّمَنِّي" } ],
+      "answer": 2,
+      "shuffle": false,
+      "points": 7,
+      "explain": "{ar|لَيْتَ} exprime le souhait ({ar|التَّمَنِّي}), surtout d'une chose difficile ou impossible : {ar|لَيْتَ الشَّبَابَ يَعُودُ}. La comparaison ({ar|التَّشْبِيهُ}) est le sens de {ar|كَأَنَّ} et l'insistance ({ar|التَّوْكِيدُ}) celui de {ar|إِنَّ}."
+    },
+    {
+      "id": "medine-t4.q02.test#5",
+      "type": "multi",
+      "prompt": { "ar": "مَا أَخَوَاتُ إِنَّ فِيمَا يَلِي؟" },
+      "hint": "Parmi ces mots, lesquels sont des sœurs de {ar|إِنَّ} ?",
+      "choices": [
+        { "ar": "أَنَّ" },
+        { "ar": "أَنْ" },
+        { "ar": "قَدْ" },
+        { "ar": "كَأَنَّ" },
+        { "ar": "لَيْتَ" },
+        { "ar": "لَمْ" },
+        { "ar": "لَعَلَّ" }
+      ],
+      "answers": [0, 3, 4, 6],
+      "shuffle": false,
+      "points": 7,
+      "explain": "Les sœurs de {ar|إِنَّ} sont {ar|أَنَّ}, {ar|كَأَنَّ}, {ar|لَكِنَّ}, {ar|لَيْتَ} et {ar|لَعَلَّ} : avec {ar|إِنَّ}, ce sont les six lettres de sa famille. {ar|أَنْ} (sans shadda), {ar|قَدْ} et {ar|لَمْ} n'en font pas partie."
+    },
+    {
+      "id": "medine-t4.q02.test#6",
+      "type": "question",
+      "prompt": { "ar": "مَا لَا النَّافِيَةُ لِلْجِنْسِ؟" },
+      "hint": "Qu'est-ce que le {ar|لَا} de négation du genre ?",
+      "choices": [
+        { "ar": "حَرْفُ نَفْيٍ يَدْخُلُ عَلَى الْجُمْلَةِ الْفِعْلِيَّةِ وَالِاسْمِيَّةِ" },
+        { "ar": "حَرْفٌ نَاسِخٌ يَدْخُلُ عَلَى الْجُمْلَةِ الِاسْمِيَّةِ" }
+      ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|لَا} de négation du genre est une particule abrogeante ({ar|نَاسِخٌ}) : elle n'entre que sur la phrase nominale, comme {ar|لَا رَجُلَ فِي الدَّارِ}. La première réponse décrit une particule qui entre sur les deux sortes de phrases : ce n'est pas le cas de ce {ar|لَا}."
+    },
+    {
+      "id": "medine-t4.q02.test#7",
+      "type": "question",
+      "prompt": { "ar": "مَا عَمَلُ لَا النَّافِيَةِ لِلْجِنْسِ؟" },
+      "hint": "Quel est l'effet du {ar|لَا} de négation du genre ?",
+      "choices": [
+        { "ar": "تَعْمَلُ عَمَلَ إِنَّ وَتُفِيدُ نَفْيَ الْحُكْمِ عَنْ أَفْرَادِ الْجِنْسِ الْمَذْكُورِ" },
+        { "ar": "تَعْمَلُ عَمَلَ كَانَ وَتُفِيدُ نَفْيَ الْحُكْمِ عَنْ أَفْرَادِ الْجِنْسِ الْمَذْكُورِ" },
+        { "ar": "تَعْمَلُ عَمَلَ كَادَ وَتُفِيدُ نَفْيَ الْحُكْمِ عَنْ أَفْرَادِ الْجِنْسِ الْمَذْكُورِ" }
+      ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 7,
+      "explain": "{ar|لَا} agit comme {ar|إِنَّ} : son nom est à l'accusatif (ou invariable sur la marque de l'accusatif) et son prédicat reste au nominatif. Elle nie le fait pour tous les individus du genre cité : {ar|لَا رَجُلَ فِي الدَّارِ} (aucun homme dans la maison)."
+    },
+    {
+      "id": "medine-t4.q02.test#8",
+      "type": "question",
+      "prompt": { "ar": "مَا إِعْرَابُ رَجُلَ فِي هٰذِهِ الْجُمْلَةِ: لَا رَجُلَ فِي الدَّارِ؟" },
+      "hint": "Quelle est l'analyse de {ar|رَجُلَ} dans {ar|لَا رَجُلَ فِي الدَّارِ} ?",
+      "choices": [
+        { "ar": "مُبْتَدَأٌ مَرْفُوعٌ" },
+        { "ar": "مَفْعُولٌ بِهِ مَنْصُوبٌ" },
+        { "ar": "اِسْمُ لَا مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ" },
+        { "ar": "اِسْمُ لَا مَبْنِيٌّ عَلَى مَا يُنْصَبُ بِهِ فِي مَحَلِّ نَصْبٍ" }
+      ],
+      "answer": 3,
+      "shuffle": false,
+      "points": 7,
+      "explain": "{ar|رَجُلَ} est un nom simple (non annexé) : il est invariable, construit sur ce qui marque son accusatif (la fatha, sans tanwin), et sa place est l'accusatif. Ce n'est ni un sujet, ni un complément d'objet."
+    },
+    {
+      "id": "medine-t4.q02.test#9",
+      "type": "question",
+      "prompt": { "ar": "مَا إِعْرَابُ طَالِبَ فِي هٰذِهِ الْجُمْلَةِ: لَا طَالِبَ عِلْمٍ فِي الدَّارِ؟" },
+      "hint": "Quelle est l'analyse de {ar|طَالِبَ} dans {ar|لَا طَالِبَ عِلْمٍ فِي الدَّارِ} ?",
+      "choices": [
+        { "ar": "مُبْتَدَأٌ مَرْفُوعٌ" },
+        { "ar": "مَفْعُولٌ بِهِ مَنْصُوبٌ" },
+        { "ar": "اِسْمُ لَا مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ" },
+        { "ar": "اِسْمُ لَا مَبْنِيٌّ عَلَى مَا يُنْصَبُ بِهِ فِي مَحَلِّ نَصْبٍ" }
+      ],
+      "answer": 2,
+      "shuffle": false,
+      "points": 7,
+      "explain": "{ar|طَالِبَ} est annexé à {ar|عِلْمٍ} : il est variable, à l'accusatif, avec la fatha (il perd seulement son tanwin à cause de l'annexion)."
+    },
+    {
+      "id": "medine-t4.q02.test#10",
+      "type": "multi",
+      "prompt": { "ar": "مَا أَحْوَالُ اسْمِ لَا؟" },
+      "hint": "Quelles sont les situations du nom de {ar|لَا} ?",
+      "choices": [ { "ar": "مُفْرَدٌ" }, { "ar": "جَمْعٌ" }, { "ar": "مُضَافٌ" }, { "ar": "مُرَكَّبٌ" } ],
+      "answers": [0, 2],
+      "shuffle": false,
+      "points": 5,
+      "explain": "Dans ce cours, le nom de {ar|لَا} est soit simple ({ar|مُفْرَدٌ}, non annexé : {ar|لَا رَجُلَ}), soit annexé ({ar|مُضَافٌ} : {ar|لَا طَالِبَ عِلْمٍ}). Un pluriel comme {ar|لَا مُسْلِمِينَ} est un nom simple : ce n'est pas une situation à part. Il existe une troisième situation, le nom qui ressemble à un nom annexé, qui n'est pas proposée ici."
+    },
+    {
+      "id": "medine-t4.q02.test#11",
+      "type": "multi",
+      "prompt": { "ar": "الْفِعْلُ قِسْمَانِ بِحَسَبِ عَدَدِ حُرُوفِ أَصْلِهِ. مَا هُمَا؟" },
+      "hint": "Le verbe dépouillé ({ar|الْفِعْلُ الْمُجَرَّدُ}) a deux sortes. Lesquelles ?",
+      "choices": [ { "ar": "الثُّنَائِيُّ" }, { "ar": "الثُّلَاثِيُّ" }, { "ar": "الرُّبَاعِيُّ" }, { "ar": "الْخُمَاسِيُّ" } ],
+      "answers": [1, 2],
+      "shuffle": false,
+      "points": 5,
+      "explain": "Un verbe a une racine de trois lettres ({ar|ثُلَاثِيٌّ} : {ar|كَتَبَ}) ou de quatre lettres ({ar|رُبَاعِيٌّ} : {ar|دَحْرَجَ})."
+    },
+    {
+      "id": "medine-t4.q02.test#12",
+      "type": "question",
+      "prompt": { "ar": "الْفِعْلُ الْمُجَرَّدُ هُوَ:" },
+      "hint": "Le verbe dépouillé ({ar|الْفِعْلُ الْمُجَرَّدُ}) est…",
+      "choices": [
+        { "ar": "الَّذِي فِيهِ حَرْفٌ زَائِدٌ أَوْ أَكْثَرُ مِنْ حَرْفٍ" },
+        { "ar": "الَّذِي لَيْسَ فِيهِ حَرْفٌ زَائِدٌ" }
+      ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Le verbe dépouillé n'a aucune lettre ajoutée : il ne garde que les lettres de sa racine ({ar|كَتَبَ}). Le verbe augmenté a une lettre ajoutée ou plus ({ar|كَاتَبَ})."
+    },
+    {
+      "id": "medine-t4.q02.test#13",
+      "type": "question",
+      "prompt": { "ar": "لِلْفِعْلِ الْمَزِيدِ الثُّلَاثِيِّ أَقْسَامٌ. كَمْ قِسْمًا لَهُ؟" },
+      "hint": "Le verbe de trois lettres augmenté a plusieurs groupes. Combien de groupes a-t-il ?",
+      "choices": [ { "fr": "2" }, { "fr": "3" }, { "fr": "4" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Trois groupes, selon le nombre de lettres ajoutées : une lettre ({ar|فَاعَلَ}, {ar|فَعَّلَ}, {ar|أَفْعَلَ}), deux lettres ({ar|اِفْتَعَلَ}…) et trois lettres ({ar|اِسْتَفْعَلَ}…)."
+    },
+    {
+      "id": "medine-t4.q02.test#14",
+      "type": "multi",
+      "prompt": { "ar": "الْفِعْلُ الثُّلَاثِيُّ الْمَزِيدُ فِيهِ حَرْفَانِ لَهُ خَمْسَةُ أَوْزَانٍ. مَا هِيَ؟" },
+      "hint": "Le verbe de trois lettres augmenté de deux lettres a cinq mesures. Lesquelles ?",
+      "choices": [
+        { "ar": "فَعَلَ" },
+        { "ar": "اِفْعَلَّ" },
+        { "ar": "اِفْتَعَلَ" },
+        { "ar": "اِنْفَعَلَ" },
+        { "ar": "فَاعَلَ" },
+        { "ar": "تَفَاعَلَ" },
+        { "ar": "فَعَّلَ" },
+        { "ar": "تَفَعَّلَ" },
+        { "ar": "أَفْعَلَ" }
+      ],
+      "answers": [1, 2, 3, 5, 7],
+      "shuffle": false,
+      "points": 7,
+      "explain": "Les cinq mesures de deux lettres ajoutées : {ar|اِنْفَعَلَ}, {ar|اِفْتَعَلَ}, {ar|اِفْعَلَّ}, {ar|تَفَاعَلَ} et {ar|تَفَعَّلَ}. {ar|فَاعَلَ}, {ar|فَعَّلَ} et {ar|أَفْعَلَ} n'ont qu'une lettre ajoutée ; {ar|فَعَلَ} n'en a aucune."
+    },
+    {
+      "id": "medine-t4.q02.test#15",
+      "type": "multi",
+      "prompt": { "ar": "مَا الْأَفْعَالُ الَّتِي عَلَى وَزْنِ تَفَاعَلَ فِيمَا يَلِي؟" },
+      "hint": "Quels verbes de cette liste sont de la mesure {ar|تَفَاعَلَ} ?",
+      "choices": [ { "ar": "أَقْتَلَ" }, { "ar": "تَقَاتَلَ" }, { "ar": "قَاتَلَ" } ],
+      "answers": [1],
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|تَقَاتَلَ} est de la mesure {ar|تَفَاعَلَ} : un {ar|ت} au début et un alif après la 1ʳᵉ lettre. {ar|قَاتَلَ} est de la mesure {ar|فَاعَلَ} et {ar|أَقْتَلَ} de la mesure {ar|أَفْعَلَ}."
+    },
+    {
+      "id": "medine-t4.q02.test#16",
+      "type": "question",
+      "prompt": { "ar": "مِنْ مَعَانِي تَفَعَّلَ:" },
+      "hint": "Parmi les sens de {ar|تَفَعَّلَ}…",
+      "choices": [ { "ar": "الْمُطَاوَعَةُ" }, { "ar": "الْمُشَارَكَةُ" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 4,
+      "explain": "{ar|تَفَعَّلَ} exprime entre autres la docilité ({ar|الْمُطَاوَعَةُ}) : {ar|عَلَّمْتُهُ فَتَعَلَّمَ}. La participation de plusieurs personnes ({ar|الْمُشَارَكَةُ}) est le sens de {ar|تَفَاعَلَ}."
+    },
+    {
+      "id": "medine-t4.q02.test#17",
+      "type": "multi",
+      "prompt": { "ar": "مِنْ مَعَانِي تَفَاعَلَ:" },
+      "hint": "Parmi les sens de {ar|تَفَاعَلَ}…",
+      "choices": [ { "ar": "الْمُشَارَكَةُ" }, { "ar": "التَّظَاهُرُ بِشَيْءٍ" }, { "ar": "الطَّلَبُ" } ],
+      "answers": [0, 1],
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|تَفَاعَلَ} exprime la participation de deux personnes ou plus ({ar|تَقَاتَلَ الطَّالِبَانِ}) et le fait de faire semblant ({ar|تَمَارَضَ} : il a fait le malade). {ar|الطَّلَبُ} est un sens de {ar|اِسْتَفْعَلَ}."
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "id": "medine-t4.q01.test",
+  "type": "test",
+  "title": "Défi 1",
+  "icon": "notebook",
+  "screens": [
+    {
+      "id": "medine-t4.q01.test#1",
+      "type": "multi",
+      "prompt": { "ar": "مَا الْأَسْمَاءُ الَّتِي عَلَامَاتُ إِعْرَابِهَا فَرْعِيَّةٌ؟" },
+      "hint": "Quels sont les noms dont les marques de cas sont secondaires ?",
+      "choices": [
+        { "ar": "الْمُفْرَدُ" },
+        { "ar": "الْمُثَنَّى" },
+        { "ar": "جَمْعُ التَّكْسِيرِ" },
+        { "ar": "جَمْعُ الْمُذَكَّرِ السَّالِمُ" },
+        { "ar": "جَمْعُ الْمُؤَنَّثِ السَّالِمُ" },
+        { "ar": "الْمَمْنُوعُ مِنَ الصَّرْفِ" },
+        { "ar": "الْأَفْعَالُ الْخَمْسَةُ" },
+        { "ar": "الْأَسْمَاءُ الْخَمْسَةُ" },
+        { "ar": "الْفِعْلُ الْمُضَارِعُ الَّذِي لَمْ يَتَّصِلْ بِآخِرِهِ شَيْءٌ" }
+      ],
+      "answers": [1, 3, 4, 5, 7],
+      "shuffle": false,
+      "points": 7,
+      "explain": "Les marques secondaires sont celles qui ne sont ni la damma, ni la fatha, ni la kasra habituelles : on les trouve dans le duel, le pluriel masculin sain, le pluriel féminin sain (kasra à l'accusatif), le diptote ({ar|الْمَمْنُوعُ مِنَ الصَّرْفِ}) et les cinq noms. Le singulier et le pluriel brisé (quand il n'est pas diptote) ont les marques principales. Les cinq verbes ont aussi des marques secondaires, mais la question porte sur les noms ; le verbe au présent sans rien d'ajouté à sa fin a les marques principales."
+    },
+    {
+      "id": "medine-t4.q01.test#2",
+      "type": "multi",
+      "prompt": { "ar": "مَا عَلَامَةُ إِعْرَابِ جَمْعِ الْمُذَكَّرِ السَّالِمِ؟" },
+      "hint": "Quelle est la marque de cas du pluriel masculin sain ?",
+      "choices": [
+        { "ar": "الضَّمَّةُ رَفْعًا" },
+        { "ar": "الْأَلِفُ رَفْعًا" },
+        { "ar": "الْوَاوُ رَفْعًا" },
+        { "ar": "الْأَلِفُ نَصْبًا" },
+        { "ar": "الْيَاءُ نَصْبًا" },
+        { "ar": "الْكَسْرَةُ نَصْبًا" },
+        { "ar": "الْكَسْرَةُ جَرًّا" },
+        { "ar": "الْيَاءُ جَرًّا" }
+      ],
+      "answers": [2, 4, 7],
+      "shuffle": false,
+      "points": 5,
+      "explain": "Le pluriel masculin sain prend {ar|و} au nominatif ({ar|جَاءَ الْمُسْلِمُونَ}), puis {ar|ي} à l'accusatif et au génitif ({ar|رَأَيْتُ الْمُسْلِمِينَ}, {ar|مَرَرْتُ بِالْمُسْلِمِينَ})."
+    },
+    {
+      "id": "medine-t4.q01.test#3",
+      "type": "multi",
+      "prompt": { "ar": "مَا عَلَامَةُ إِعْرَابِ جَمْعِ الْمُؤَنَّثِ السَّالِمِ؟" },
+      "hint": "Quelle est la marque de cas du pluriel féminin sain ?",
+      "choices": [
+        { "ar": "الضَّمَّةُ رَفْعًا" },
+        { "ar": "الْأَلِفُ رَفْعًا" },
+        { "ar": "الْوَاوُ رَفْعًا" },
+        { "ar": "الْأَلِفُ نَصْبًا" },
+        { "ar": "الْيَاءُ نَصْبًا" },
+        { "ar": "الْكَسْرَةُ نَصْبًا" },
+        { "ar": "الْكَسْرَةُ جَرًّا" },
+        { "ar": "الْيَاءُ جَرًّا" }
+      ],
+      "answers": [0, 5, 6],
+      "shuffle": false,
+      "points": 5,
+      "explain": "Le pluriel féminin sain a la damma au nominatif ({ar|جَاءَتِ الْمُسْلِمَاتُ}), et la kasra à l'accusatif comme au génitif ({ar|رَأَيْتُ الْمُسْلِمَاتِ}, {ar|مَرَرْتُ بِالْمُسْلِمَاتِ})."
+    },
+    {
+      "id": "medine-t4.q01.test#4",
+      "type": "multi",
+      "prompt": { "ar": "مَا عَلَامَةُ إِعْرَابِ الْمُثَنَّى؟" },
+      "hint": "Quelle est la marque de cas du duel ?",
+      "choices": [
+        { "ar": "الضَّمَّةُ رَفْعًا" },
+        { "ar": "الْأَلِفُ رَفْعًا" },
+        { "ar": "الْوَاوُ رَفْعًا" },
+        { "ar": "الْأَلِفُ نَصْبًا" },
+        { "ar": "الْيَاءُ نَصْبًا" },
+        { "ar": "الْكَسْرَةُ نَصْبًا" },
+        { "ar": "الْكَسْرَةُ جَرًّا" },
+        { "ar": "الْيَاءُ جَرًّا" }
+      ],
+      "answers": [1, 4, 7],
+      "shuffle": false,
+      "points": 5,
+      "explain": "Le duel prend l'{ar|ا} au nominatif ({ar|جَاءَ الْمُسْلِمَانِ}), puis {ar|ي} à l'accusatif et au génitif ({ar|رَأَيْتُ الْمُسْلِمَيْنِ}, {ar|مَرَرْتُ بِالْمُسْلِمَيْنِ})."
+    },
+    {
+      "id": "medine-t4.q01.test#5",
+      "type": "multi",
+      "prompt": { "ar": "مَا عَلَامَةُ الْأَسْمَاءِ الْخَمْسَةِ؟" },
+      "hint": "Quelle est la marque de cas des cinq noms ?",
+      "choices": [
+        { "ar": "الضَّمَّةُ رَفْعًا" },
+        { "ar": "الْأَلِفُ رَفْعًا" },
+        { "ar": "الْوَاوُ رَفْعًا" },
+        { "ar": "الْأَلِفُ نَصْبًا" },
+        { "ar": "الْيَاءُ نَصْبًا" },
+        { "ar": "الْكَسْرَةُ نَصْبًا" },
+        { "ar": "الْكَسْرَةُ جَرًّا" },
+        { "ar": "الْيَاءُ جَرًّا" }
+      ],
+      "answers": [2, 3, 7],
+      "shuffle": false,
+      "points": 8,
+      "explain": "Les cinq noms prennent {ar|و} au nominatif ({ar|جَاءَ أَبُوكَ}), {ar|ا} à l'accusatif ({ar|رَأَيْتُ أَبَاكَ}) et {ar|ي} au génitif ({ar|مَرَرْتُ بِأَبِيكَ})."
+    },
+    {
+      "id": "medine-t4.q01.test#6",
+      "type": "multi",
+      "prompt": { "ar": "مَا شُرُوطُ الْأَسْمَاءِ الْخَمْسَةِ؟" },
+      "hint": "Quelles sont les conditions des cinq noms (pour qu'ils prennent leurs marques secondaires) ?",
+      "choices": [
+        { "ar": "أَنْ تَكُونَ جَمْعًا" },
+        { "ar": "أَنْ تَكُونَ مُفْرَدَةً" },
+        { "ar": "أَنْ تَكُونَ مُضَافَةً إِلَى يَاءِ الْمُتَكَلِّمِ" },
+        { "ar": "أَنْ تَكُونَ مُضَافَةً إِلَى غَيْرِ يَاءِ الْمُتَكَلِّمِ" },
+        { "ar": "أَنْ تَكُونَ مُصَغَّرَةً" },
+        { "ar": "أَنْ تَكُونَ مُكَبَّرَةً" }
+      ],
+      "answers": [1, 3, 5],
+      "shuffle": false,
+      "points": 7,
+      "explain": "Trois conditions : être au singulier, ne pas être au diminutif ({ar|مُكَبَّرَةٌ}) et être annexé à un mot autre que le {ar|ي} de « mon ». Au pluriel ({ar|إِخْوَةٌ}), au diminutif ({ar|أُخَيُّكَ}) ou annexé à « mon » ({ar|أَخِي}), le nom reçoit les marques ordinaires."
+    },
+    {
+      "id": "medine-t4.q01.test#7",
+      "type": "multi",
+      "prompt": { "ar": "الْفِعْلُ قِسْمَانِ بِحَسَبِ عَدَدِ حُرُوفِ أَصْلِهِ. مَا هُمَا؟" },
+      "hint": "Le verbe dépouillé ({ar|الْفِعْلُ الْمُجَرَّدُ}) a deux sortes. Lesquelles ?",
+      "choices": [ { "ar": "الثُّنَائِيُّ" }, { "ar": "الثُّلَاثِيُّ" }, { "ar": "الرُّبَاعِيُّ" }, { "ar": "الْخُمَاسِيُّ" } ],
+      "answers": [1, 2],
+      "shuffle": false,
+      "points": 5,
+      "explain": "Un verbe a une racine de trois lettres ({ar|ثُلَاثِيٌّ} : {ar|كَتَبَ}) ou de quatre lettres ({ar|رُبَاعِيٌّ} : {ar|دَحْرَجَ})."
+    },
+    {
+      "id": "medine-t4.q01.test#8",
+      "type": "question",
+      "prompt": { "ar": "الْفِعْلُ الْمُجَرَّدُ هُوَ:" },
+      "hint": "Le verbe dépouillé ({ar|الْفِعْلُ الْمُجَرَّدُ}) est…",
+      "choices": [
+        { "ar": "الَّذِي فِيهِ حَرْفٌ زَائِدٌ أَوْ أَكْثَرُ مِنْ حَرْفٍ" },
+        { "ar": "الَّذِي لَيْسَ فِيهِ حَرْفٌ زَائِدٌ" }
+      ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Le verbe dépouillé n'a aucune lettre ajoutée : il ne garde que les lettres de sa racine ({ar|كَتَبَ}). Le verbe augmenté a une lettre ajoutée ou plus ({ar|كَاتَبَ})."
+    },
+    {
+      "id": "medine-t4.q01.test#9",
+      "type": "question",
+      "prompt": { "ar": "لِلْفِعْلِ الْمَزِيدِ الثُّلَاثِيِّ أَقْسَامٌ. كَمْ قِسْمًا لَهُ؟" },
+      "hint": "Le verbe de trois lettres augmenté a plusieurs groupes. Combien de groupes a-t-il ?",
+      "choices": [ { "fr": "2" }, { "fr": "3" }, { "fr": "4" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Trois groupes, selon le nombre de lettres ajoutées : une lettre ({ar|فَاعَلَ}, {ar|فَعَّلَ}, {ar|أَفْعَلَ}), deux lettres ({ar|اِفْتَعَلَ}…) et trois lettres ({ar|اِسْتَفْعَلَ}…)."
+    },
+    {
+      "id": "medine-t4.q01.test#10",
+      "type": "multi",
+      "prompt": { "ar": "الْفِعْلُ الثُّلَاثِيُّ الْمَزِيدُ فِيهِ حَرْفٌ وَاحِدٌ لَهُ ثَلَاثَةُ أَوْزَانٍ. مَا هِيَ؟" },
+      "hint": "Le verbe de trois lettres augmenté d'une lettre a trois mesures. Lesquelles ?",
+      "choices": [
+        { "ar": "فَعَلَ" },
+        { "ar": "فَاعَلَ" },
+        { "ar": "تَفَاعَلَ" },
+        { "ar": "فَعَّلَ" },
+        { "ar": "تَفَعَّلَ" },
+        { "ar": "أَفْعَلَ" }
+      ],
+      "answers": [1, 3, 5],
+      "shuffle": false,
+      "points": 7,
+      "explain": "Les trois mesures d'une lettre ajoutée : {ar|فَاعَلَ} (un alif : {ar|كَاتَبَ}), {ar|فَعَّلَ} (la 2ᵉ lettre doublée : {ar|عَلَّمَ}) et {ar|أَفْعَلَ} (une hamza : {ar|أَكْرَمَ}). {ar|تَفَاعَلَ} et {ar|تَفَعَّلَ} ont deux lettres ajoutées ; {ar|فَعَلَ} n'en a aucune."
+    },
+    {
+      "id": "medine-t4.q01.test#11",
+      "type": "multi",
+      "prompt": { "ar": "مَا الْأَفْعَالُ الَّتِي عَلَى وَزْنِ فَاعَلَ فِيمَا يَلِي؟" },
+      "hint": "Quels verbes de cette liste sont de la mesure {ar|فَاعَلَ} ?",
+      "choices": [ { "ar": "أَقْتَلَ" }, { "ar": "تَقَاتَلَ" }, { "ar": "قَاتَلَ" } ],
+      "answers": [2],
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|قَاتَلَ} est de la mesure {ar|فَاعَلَ} (un alif après la 1ʳᵉ lettre). {ar|أَقْتَلَ} est de la mesure {ar|أَفْعَلَ} et {ar|تَقَاتَلَ} de la mesure {ar|تَفَاعَلَ}."
+    },
+    {
+      "id": "medine-t4.q01.test#12",
+      "type": "multi",
+      "prompt": { "ar": "مَا الْأَفْعَالُ الَّتِي عَلَى وَزْنِ أَفْعَلَ فِيمَا يَلِي؟" },
+      "hint": "Quels verbes de cette liste sont de la mesure {ar|أَفْعَلَ} ?",
+      "choices": [ { "ar": "أَقْتَلَ" }, { "ar": "تَقَاتَلَ" }, { "ar": "قَاتَلَ" } ],
+      "answers": [0],
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|أَقْتَلَ} est de la mesure {ar|أَفْعَلَ} (une hamza avant les trois lettres de la racine). {ar|قَاتَلَ} est de la mesure {ar|فَاعَلَ} et {ar|تَقَاتَلَ} de la mesure {ar|تَفَاعَلَ}."
+    },
+    {
+      "id": "medine-t4.q01.test#13",
+      "type": "question",
+      "prompt": { "ar": "مَا مَعْنَى كَلِمَةِ نَسْلٍ؟" },
+      "hint": "Quel est le sens du mot {ar|نَسْلٌ} ?",
+      "choices": [ { "fr": "Les cultures (les champs)" }, { "fr": "La descendance (la progéniture)" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|نَسْلٌ} : la descendance, la progéniture (Coran 2:205 : {ar|وَيُهْلِكَ الْحَرْثَ وَالنَّسْلَ})."
+    },
+    {
+      "id": "medine-t4.q01.test#14",
+      "type": "question",
+      "prompt": { "ar": "مَا مَعْنَى كَلِمَةِ حَرْثٍ؟" },
+      "hint": "Quel est le sens du mot {ar|حَرْثٌ} ?",
+      "choices": [ { "fr": "Les cultures (les champs)" }, { "fr": "La descendance (la progéniture)" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|حَرْثٌ} : le labour, les champs cultivés (Coran 2:205 : {ar|وَيُهْلِكَ الْحَرْثَ وَالنَّسْلَ})."
+    },
+    {
+      "id": "medine-t4.q01.test#15",
+      "type": "question",
+      "prompt": { "ar": "مَا مَعْنَى كَلِمَةِ قَصْرٍ؟" },
+      "hint": "Quel est le sens du mot {ar|قَصْرٌ} ?",
+      "choices": [ { "fr": "Une maison" }, { "fr": "Un château (un palais)" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 3,
+      "explain": "{ar|قَصْرٌ} : un château, un palais. Une maison se dit {ar|بَيْتٌ}."
+    },
+    {
+      "id": "medine-t4.q01.test#16",
+      "type": "question",
+      "prompt": { "ar": "مَا مَعْنَى كَلِمَةِ جِسْمٍ؟" },
+      "hint": "Quel est le sens du mot {ar|جِسْمٌ} ?",
+      "choices": [ { "fr": "Un vêtement" }, { "fr": "Un corps" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 3,
+      "explain": "{ar|جِسْمٌ} : un corps. Un vêtement se dit {ar|ثَوْبٌ}."
+    },
+    {
+      "id": "medine-t4.q01.test#17",
+      "type": "question",
+      "prompt": { "ar": "مَا مَعْنَى كَلِمَةِ نَحَتَ؟" },
+      "hint": "Quel est le sens du mot {ar|نَحَتَ} ?",
+      "choices": [ { "fr": "Sculpter, tailler" }, { "fr": "Tracer" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|نَحَتَ} : il a sculpté, il a taillé (la pierre, le bois)."
+    },
+    {
+      "id": "medine-t4.q01.test#18",
+      "type": "question",
+      "prompt": { "ar": "مَا مَعْنَى كَلِمَةِ عَجَزَ؟" },
+      "hint": "Quel est le sens du mot {ar|عَجَزَ} ?",
+      "choices": [ { "fr": "Être capable" }, { "fr": "Être incapable" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|عَجَزَ} : il a été incapable (de faire). Être capable se dit {ar|قَدَرَ}."
+    },
+    {
+      "id": "medine-t4.q01.test#19",
+      "type": "question",
+      "prompt": { "ar": "مَا مَعْنَى كَلِمَةِ أَنْذَرَ؟" },
+      "hint": "Quel est le sens du mot {ar|أَنْذَرَ} ?",
+      "choices": [ { "fr": "Avertir" }, { "fr": "Annoncer une bonne nouvelle" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|أَنْذَرَ} : il a averti. Annoncer une bonne nouvelle se dit {ar|بَشَّرَ}."
+    }
+  ]
+}
