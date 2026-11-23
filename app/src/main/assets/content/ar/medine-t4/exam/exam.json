@@ -67,7 +67,7 @@
       "answers": [1, 2, 4, 6, 7, 8],
       "shuffle": false,
       "points": 1,
-      "explain": "Sont invariables : le nombre composé (sauf {ar|اِثْنَا عَشَرَ}), les noms d'interrogation et de condition (sauf {ar|أَيٌّ}), les pronoms, les relatifs (sauf le duel {ar|اللَّذَانِ}, {ar|اللَّتَانِ}) et les particules. Sont variables : la précision, le complément d'objet et l'état."
+      "explain": "Sont invariables : le nombre composé (sauf {ar|اِثْنَا عَشَرَ} et {ar|اِثْنَتَا عَشْرَةَ}, dont le premier mot est variable), les noms d'interrogation et de condition (sauf {ar|أَيٌّ}), les pronoms, les relatifs (sauf le duel {ar|اللَّذَانِ}, {ar|اللَّتَانِ}) et les particules. Sont variables : la précision, le complément d'objet et l'état."
     },
     {
       "id": "medine-t4.exam.exam#5",
@@ -110,7 +110,7 @@
       "answers": [0, 3, 5],
       "shuffle": false,
       "points": 1,
-      "explain": "Sont invariables : le nombre composé (sauf {ar|اِثْنَا عَشَرَ}), les noms d'interrogation et de condition (sauf {ar|أَيٌّ}), les pronoms, les relatifs (sauf le duel {ar|اللَّذَانِ}, {ar|اللَّتَانِ}) et les particules. Sont variables : la précision, le complément d'objet et l'état."
+      "explain": "Sont invariables : le nombre composé (sauf {ar|اِثْنَا عَشَرَ} et {ar|اِثْنَتَا عَشْرَةَ}, dont le premier mot est variable), les noms d'interrogation et de condition (sauf {ar|أَيٌّ}), les pronoms, les relatifs (sauf le duel {ar|اللَّذَانِ}, {ar|اللَّتَانِ}) et les particules. Sont variables : la précision, le complément d'objet et l'état."
     },
     {
       "id": "medine-t4.exam.exam#7",
@@ -132,13 +132,13 @@
       "answers": [0, 1, 2],
       "shuffle": false,
       "points": 1,
-      "explain": "Le verbe au présent a trois états : l'indicatif ({ar|رَفْعٌ}), l'accusatif ({ar|نَصْبٌ}) et le jussif ({ar|جَزْمٌ}). Le génitif ({ar|جَرٌّ}) est réservé au nom."
+      "explain": "Le verbe au présent a trois cas : l'indicatif ({ar|رَفْعٌ}), l'accusatif ({ar|نَصْبٌ}) et le jussif ({ar|جَزْمٌ}). Le génitif ({ar|جَرٌّ}) est réservé au nom."
     },
     {
       "id": "medine-t4.exam.exam#9",
       "type": "multi",
       "prompt": { "ar": "عَلَامَةُ الْإِعْرَابِ الْفَرْعِيَّةُ تَكُونُ فِي خَمْسَةِ أَسْمَاءٍ. مَا هِيَ؟" },
-      "hint": "La marque de cas secondaire se trouve dans cinq noms. Lesquels ?",
+      "hint": "La marque de cas secondaire se trouve dans cinq sortes de noms. Lesquelles ?",
       "choices": [
         { "ar": "الْمُفْرَدُ" },
         { "ar": "الْمُثَنَّى" },
@@ -152,7 +152,7 @@
       "answers": [1, 2, 4, 5, 7],
       "shuffle": false,
       "points": 1,
-      "explain": "Les cinq : le duel, les cinq noms, le pluriel masculin sain, le pluriel féminin sain et le diptote ({ar|الْمَمْنُوعُ مِنَ الصَّرْفِ}). Le singulier, le pluriel brisé (quand il n'est pas diptote) et le second terme d'une annexion ont les marques principales."
+      "explain": "Les cinq : le duel, les cinq noms, le pluriel masculin sain, le pluriel féminin sain et le diptote ({ar|الْمَمْنُوعُ مِنَ الصَّرْفِ}). Le singulier et le pluriel brisé (quand il n'est pas diptote) ont les marques principales ; le second terme d'une annexion n'est pas une sorte de nom à part : il prend les marques de sa propre forme."
     },
     {
       "id": "medine-t4.exam.exam#10",
@@ -447,7 +447,7 @@
       "answer": 3,
       "shuffle": false,
       "points": 2,
-      "explain": "Le pluriel de ce qui n'est pas raisonnable se traite comme un féminin singulier : pour un éloigné, {ar|تِلْكَ} ({ar|تِلْكَ الْكُتُبُ}). {ar|أُولٰئِكَ} est pour le pluriel des êtres raisonnables."
+      "explain": "Le pluriel de ce qui n'est pas raisonnable se traite le plus souvent comme un féminin singulier : pour un éloigné, {ar|تِلْكَ} ({ar|تِلْكَ الْكُتُبُ}). {ar|أُولٰئِكَ} est pour le pluriel des êtres raisonnables."
     },
     {
       "id": "medine-t4.exam.exam#27",
@@ -458,7 +458,7 @@
       "answer": 1,
       "shuffle": false,
       "points": 2,
-      "explain": "Le pluriel de ce qui n'est pas raisonnable se traite comme un féminin singulier : pour un proche, {ar|هٰذِهِ} ({ar|هٰذِهِ الْكُتُبُ}). {ar|هٰؤُلَاءِ} est pour le pluriel des êtres raisonnables."
+      "explain": "Le pluriel de ce qui n'est pas raisonnable se traite le plus souvent comme un féminin singulier : pour un proche, {ar|هٰذِهِ} ({ar|هٰذِهِ الْكُتُبُ}). {ar|هٰؤُلَاءِ} est pour le pluriel des êtres raisonnables."
     },
     {
       "id": "medine-t4.exam.exam#28",
@@ -583,8 +583,8 @@
     {
       "id": "medine-t4.exam.exam#37",
       "type": "question",
-      "prompt": { "ar": "مَا إِعْرَابُ الْمُسْتَثْنَى فِيمَا يَلِي؟ مَا جَاءَ إِلَّا الْمُدَرِّس" },
-      "hint": "Quelle est la situation du mot exclu dans {ar|مَا جَاءَ إِلَّا الْمُدَرِّس} ?",
+      "prompt": { "ar": "مَا إِعْرَابُ الْمُسْتَثْنَى فِيمَا يَلِي؟ مَا جَاءَ إِلَّا زَيْد" },
+      "hint": "Quelle est la situation du mot exclu dans {ar|مَا جَاءَ إِلَّا زَيْد} ?",
       "choices": [
         { "ar": "وُجُوبُ النَّصْبِ" },
         { "ar": "جَوَازُ النَّصْبِ وَجَوَازُ الْإِتْبَاعِ" },
@@ -593,7 +593,7 @@
       "answer": 2,
       "shuffle": false,
       "points": 1,
-      "explain": "L'exception est vidée (rien n'est cité avant {ar|إِلَّا}) : le mot exclu prend le cas que lui donne le verbe. Ici il est le sujet de {ar|جَاءَ}, donc au nominatif : {ar|مَا جَاءَ إِلَّا الْمُدَرِّسُ}."
+      "explain": "L'exception est vidée (rien n'est cité avant {ar|إِلَّا}) : le mot exclu prend le cas que lui donne le verbe. Ici il est le sujet de {ar|جَاءَ}, donc au nominatif : {ar|مَا جَاءَ إِلَّا زَيْدٌ}."
     },
     {
       "id": "medine-t4.exam.exam#38",
@@ -757,7 +757,7 @@
       "answer": 2,
       "shuffle": false,
       "points": 1,
-      "explain": "{ar|بَعْضَ} remplace le nom d'action {ar|الْفَهْمِ} : c'est un substitut du complément absolu (« j'ai compris un peu la leçon »). Le complément d'objet est {ar|الدَّرْسَ}."
+      "explain": "{ar|بَعْضَ} remplace le nom d'action {ar|الْفَهْمِ} : c'est un substitut du complément absolu (« j'ai compris la leçon en partie »). Le complément d'objet est {ar|الدَّرْسَ}."
     },
     {
       "id": "medine-t4.exam.exam#49",
@@ -1042,7 +1042,7 @@
       "id": "medine-t4.exam.exam#69",
       "type": "question",
       "prompt": { "ar": "مَا وَزْنُ الْفِعْلِ الثُّلَاثِيِّ الْمَبْنِيِّ لِلْمَجْهُولِ (الَّذِي لَمْ يُذْكَرْ فَاعِلُهُ)؟" },
-      "hint": "Quel est le modèle du verbe de trois lettres au passif ({ar|الْمَبْنِيُّ لِلْمَجْهُولِ}, celui dont on ne nomme pas le sujet) ?",
+      "hint": "Quel est le modèle du verbe de trois lettres au passé passif ({ar|الْمَبْنِيُّ لِلْمَجْهُولِ}, celui dont on ne nomme pas le sujet) ?",
       "choices": [ { "ar": "فُعُلَ" }, { "ar": "فُعَلَ" }, { "ar": "فُعِلَ" } ],
       "answer": 2,
       "shuffle": false,

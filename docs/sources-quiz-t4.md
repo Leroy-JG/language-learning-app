@@ -55,7 +55,7 @@ affichées, note sur 20, réussi à 12/20). Le tome 4 a un grand défi final (`e
 - **`مَا إِعْرَابُ مَرِيضًا`** : `مَفْعُولٌ بِهِ ثَانٍ` (comme au chapitre 6) ; `خَبَرُ ظَنَّ` est faux dans ce cours.
 - **`خَرِبَتِ الْمَدِينَةُ` sans points** : le formulaire n'a pas de points pour cette question (le total est alors 100 + 5 = 105). Elle en reçoit 5, comme `قَحْطٌ` au défi 5 du tome 3.
 - **`ظَنَّ`** : posé « sens **habituel** » (« penser que ») ; dans quelques versets le contexte lui donne un sens proche de la certitude, la correction le dit.
-- **`أَيْقَنَ`, `طَغَا`, `تَمَتَّعَ`, `تَفَطَّرَ`** : sens du dictionnaire.
+- **`أَيْقَنَ`, `طَغَى`, `تَمَتَّعَ`, `تَفَطَّرَ`** : sens du dictionnaire ; `طَغَى` est écrit avec `ى` (graphie usuelle ; le formulaire a `طَغَا`, forme rare du même verbe).
 
 ### Défi 4
 - **Outils qui mettent le verbe à l'accusatif** : `أَنْ`, `لَنْ`, `كَيْ`, `إِذَنْ` (`لَمْ` et `لَمَّا` sont des jussifs, `قَدْ` et `إِذَا` ne changent pas le cas).
@@ -69,7 +69,7 @@ affichées, note sur 20, réussi à 12/20). Le tome 4 a un grand défi final (`e
 
 ### Défi 5
 - **Pronoms** : isolés = 2 sortes (nominatif, accusatif) ; collés = 3 sortes (nominatif, accusatif, génitif), comme les diapositives du chapitre 10. Les pronoms isolés de l'accusatif sont ceux de `إِيَّا` ; `كَ`, `هُ`, `تُ` sont des pronoms collés.
-- **`رَبِّ`** : le formulaire propose sept formes ; les cinq justes sont celles du livre (`رَبِّ`, `رَبِّيْ`, `رَبَّ`, `رَبَّا`, `رَبِّيَ`), la damma et `رَبُّو` sont fausses. La question précise « nom appelé » (`يَا رَبِّ`), comme la note du chapitre 9.
+- **`رَبِّ`** : le formulaire propose sept formes ; les cinq justes sont celles du livre (`رَبِّ`, `رَبِّيْ`, `رَبَّ`, `رَبَّا`, `رَبِّيَ`), le choix à damma (`رَبُّ`, signalé par certains grammairiens) est **remplacé** par `رَبِّا`, et `رَبُّو` est faux. La question précise « nom appelé » (`يَا رَبِّ`), comme la note du chapitre 9.
 - **Pronom de séparation** : « sans place dans l'analyse » (choix du professeur) ; l'autre choix « état » est faux.
 - **Sens de `فَعْلَلَ`** : `جَعْلُ شَيْءٍ فِي شَيْءٍ` et `اِخْتِصَارُ كَلَامٍ` ; `الْمُطَاوَعَةُ` est un sens de `تَفَعْلَلَ`.
 - **Mesures du verbe de quatre lettres** : « une mesure pour le dépouillé » ; « une lettre ajoutée : `تَفَعْلَلَ` » (question posée au singulier) ; « deux lettres ajoutées : `اِفْعَلَلَّ` et `اِفْعَنْلَلَ` ». Noms d'action : `فَعْلَلَةً`, `تَفَعْلُلًا`, `اِفْعِنْلَالًا`, `اِفْعِلَّالًا` (repris du tome 3).
@@ -82,15 +82,15 @@ affichées, note sur 20, réussi à 12/20). Le tome 4 a un grand défi final (`e
 - **Trois conditions** : `قَلْبِيٌّ`, `عِلَّةٌ`, même sujet et même moment (chapitre 12).
 
 ### Défi 7
-- **« Le propriétaire de l'état peut être `مَعْرِفَةً` »** : le formulaire écrit « défini » ; c'est une faute (le défini est la règle, la question n'aurait pas de sens). La question est posée « **indéfini** » (`نَكِرَةً`). Les justifications du cours (chapitre 14) : après une négation, une interdiction ou une question ; l'état passe devant (`تَأَخَّرَ عَنِ الْحَالِ`, le propriétaire vient après l'état) ; le nom est précisé par un adjectif ou une annexion. Les choix `تَقَدَّمَ عَلَى الْحَالِ` et `لَمْ يُخَصَّصْ…` sont faux. **À confirmer avec le professeur.**
-- **« On peut mettre la précision au génitif sauf… »** : `تَمْيِيزُ الْعَدَدِ` **et** `تَمْيِيزُ النِّسْبَةِ` (la diapositive du chapitre 13 dit « sauf la précision du rapport et celle du nombre »). Question en `multi`.
-- **`هٰذَا بَابٌ حَدِيدًا`** : précision de la chose « qui ressemble à une mesure » ; le génitif est permis : « Vrai ». (Certains grammairiens y voient un état invariable ; le professeur la compte comme une précision.)
+- **« Le propriétaire de l'état peut être `مَعْرِفَةً` »** : le formulaire écrit « défini » ; c'est une faute (le défini est la règle, la question n'aurait pas de sens). La question est posée « **indéfini** » (`نَكِرَةً`). Les justifications du cours (chapitre 14) : après une négation, une interdiction ou une question ; l'état passe devant (`تَأَخَّرَ عَنِ الْحَالِ`, le propriétaire vient après l'état) ; le nom est précisé par un adjectif ou une annexion. Les choix `تَقَدَّمَ عَلَى الْحَالِ` et `لَمْ يُخَصَّصْ…` sont faux. Le formulaire écrit `بَعْدَ نَهْيٍ وَنَفْيٍ` : écrit `نَفْيٍ أَوْ نَهْيٍ` (c'est un « ou »). **À confirmer avec le professeur.**
+- **« On peut mettre la précision au génitif sauf… »** (les quatre choix sont à l'accusatif : le mot exclu d'une phrase affirmative) : `تَمْيِيزُ الْعَدَدِ` **et** `تَمْيِيزُ النِّسْبَةِ` (la diapositive du chapitre 13 dit « sauf la précision du rapport et celle du nombre »). Question en `multi`.
+- **`هٰذَا بَابٌ حَدِيدًا`** : le nom de la matière dont la chose est faite ; le professeur la compte comme une précision et le génitif est permis : « Vrai » (`بَابٌ مِنْ حَدِيدٍ`, `بَابُ حَدِيدٍ`). L'explication dit que certains grammairiens y voient plutôt un état invariable. La notion n'est pas enseignée au chapitre 13 (choix du professeur).
 - **`شَرَعَ` et `بَوَّأَ`** : le formulaire pose les mêmes deux choix « commencer / établir ». `شَرَعَ` peut aussi vouloir dire « établir (une loi) » : la question est donc posée avec la phrase `شَرَعَ فِي الْعَمَلِ` (« il s'est mis au travail »). `بَوَّأَ` : « établir, installer » (Coran 10:93).
 - **`عَالِمًا`** (`سَأَلَ الْمُدَرِّسَ الْيَوْمَ طَالِبُ عِلْمٍ عَالِمًا`) : un état (dérivé, d'un propriétaire indéfini précisé par l'annexion).
 
 ### Défi 8
 - **Éléments de l'exception** : `أَدَاةُ الِاسْتِثْنَاءِ`, `الْمُسْتَثْنَى`, `الْمُسْتَثْنَى مِنْهُ` (`الْمُسْتَثْنَى لَهُ` et `الْمُسْتَثْنَى عَلَيْهِ` sont faux).
-- **Les trois exemples** : le dernier mot est écrit **sans voyelle finale** (`الْمُدَرِّس`) pour ne pas donner la réponse ; l'explication donne la forme.
+- **Les trois exemples** : le formulaire emploie `الطُّلَّابُ` et `الْمُدَرِّس` ; or le professeur n'est pas un étudiant, donc l'exception serait **coupée** (accusatif obligatoire, comme le cours le dit au chapitre 15) et la clé du professeur (« les deux formes ») serait fausse. Le mot exclu est remplacé par `زَيْد` (de la même espèce que les étudiants), dans les trois phrases. Le dernier mot est écrit **sans voyelle finale** (`زَيْد`) pour ne pas donner la réponse ; l'explication donne la forme. *(Trouvé par la relecture des réponses.)*
 - **`نُونُ التَّوْكِيدِ` et les verbes** : la forme de base est écrite en entier (`يَكْتُبُونَ`, `تَكْتُبِينَ`, `تَكْتُبَانِ`) ; « n'est pas l'un des cinq verbes » est compris comme « la nūn est collée directement » (verbe construit sur la fatha).
 - **« Ce qui se passe quand la nūn s'ajoute aux cinq verbes »** : la nūn de l'indicatif tombe ; le pronom tombe, sauf l'alif ; la dernière lettre reçoit la voyelle qui convient au pronom supprimé (« `تُفْتَحُ آخِرُ الْفِعْلِ` » est faux).
 
