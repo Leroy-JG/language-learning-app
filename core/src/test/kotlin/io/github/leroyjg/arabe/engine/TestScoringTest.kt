@@ -97,7 +97,7 @@ class TestScoringTest {
     fun `chaque quiz noté du cours est réussi avec toutes les bonnes réponses et raté sans aucune`() {
         val course = io.github.leroyjg.arabe.TestContent.course
         val graded = course.activities.filter { it.file.type.isGraded }
-        assertEquals(34, graded.size, "tome 1 : neuf quiz et l'examen final ; tome 2 : onze défis et le grand défi ; tome 3 : onze défis et le grand défi")
+        assertEquals(43, graded.size, "tome 1 : neuf quiz et l'examen final ; tome 2 : onze défis et le grand défi ; tome 3 : onze défis et le grand défi ; tome 4 : huit défis et le grand défi")
         for (activity in graded) {
             val screens = activity.screens
             val total = TestScoring.totalPoints(screens)

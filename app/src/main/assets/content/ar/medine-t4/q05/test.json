@@ -1,0 +1,253 @@
+{
+  "id": "medine-t4.q05.test",
+  "type": "test",
+  "title": "Défi 5",
+  "icon": "notebook",
+  "screens": [
+    {
+      "id": "medine-t4.q05.test#1",
+      "type": "question",
+      "prompt": { "ar": "كَمْ أَقْسَامُ الضَّمَائِرِ الْمُنْفَصِلَةِ؟" },
+      "hint": "Combien y a-t-il de sortes de pronoms isolés ?",
+      "choices": [ { "ar": "قِسْمَانِ" }, { "ar": "ثَلَاثَةُ أَقْسَامٍ" }, { "ar": "أَرْبَعَةُ أَقْسَامٍ" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 6,
+      "explain": "Deux sortes : les pronoms isolés du nominatif ({ar|أَنَا}, {ar|أَنْتَ}…) et ceux de l'accusatif ({ar|إِيَّايَ}, {ar|إِيَّاكَ}…)."
+    },
+    {
+      "id": "medine-t4.q05.test#2",
+      "type": "question",
+      "prompt": { "ar": "كَمْ أَقْسَامُ الضَّمَائِرِ الْمُتَّصِلَةِ؟" },
+      "hint": "Combien y a-t-il de sortes de pronoms collés ?",
+      "choices": [ { "ar": "قِسْمَانِ" }, { "ar": "ثَلَاثَةُ أَقْسَامٍ" }, { "ar": "أَرْبَعَةُ أَقْسَامٍ" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Trois sortes : les pronoms collés du nominatif ({ar|كَتَبْتُ}), de l'accusatif ({ar|ضَرَبَكَ}) et du génitif ({ar|كِتَابُكَ})."
+    },
+    {
+      "id": "medine-t4.q05.test#3",
+      "type": "multi",
+      "prompt": { "ar": "مَا الضَّمَائِرُ الْمُنْفَصِلَةُ الْمَنْصُوبَةُ فِيمَا يَلِي؟" },
+      "hint": "Quels sont les pronoms isolés de l'accusatif dans cette liste ?",
+      "choices": [
+        { "ar": "أَنَا" },
+        { "ar": "أَنْتَ" },
+        { "ar": "إِيَّايَ" },
+        { "ar": "كَ" },
+        { "ar": "إِيَّاكَ" },
+        { "ar": "هُ" },
+        { "ar": "إِيَّاهُ" },
+        { "ar": "إِيَّاهُمْ" },
+        { "ar": "تُ" },
+        { "ar": "إِيَّاهَا" }
+      ],
+      "answers": [2, 4, 6, 7, 9],
+      "shuffle": false,
+      "points": 7,
+      "explain": "Les pronoms isolés de l'accusatif sont ceux qui commencent par {ar|إِيَّا} : {ar|إِيَّايَ}, {ar|إِيَّاكَ}, {ar|إِيَّاهُ}, {ar|إِيَّاهُمْ}, {ar|إِيَّاهَا}. {ar|أَنَا} et {ar|أَنْتَ} sont des pronoms isolés du nominatif ; {ar|كَ}, {ar|هُ} et {ar|تُ} sont des pronoms collés."
+    },
+    {
+      "id": "medine-t4.q05.test#4",
+      "type": "multi",
+      "prompt": { "ar": "مَا الْأَوْجُهُ الصَّحِيحَةُ فِي نِدَاءِ الِاسْمِ الْمُضَافِ إِلَى يَاءِ الْمُتَكَلِّمِ؟" },
+      "hint": "Quelles sont les formes correctes d'un nom appelé et annexé au {ar|ي} de « mon » (pour {ar|رَبّ}, comme dans {ar|يَا رَبِّ}) ?",
+      "choices": [
+        { "ar": "رَبِّ" },
+        { "ar": "رَبِّا" },
+        { "ar": "رَبَّ" },
+        { "ar": "رَبِّيَ" },
+        { "ar": "رَبِّيْ" },
+        { "ar": "رَبَّا" },
+        { "ar": "رَبُّو" }
+      ],
+      "answers": [0, 2, 3, 4, 5],
+      "shuffle": false,
+      "points": 7,
+      "explain": "Un nom appelé et annexé au {ar|ي} de « mon » a cinq formes : {ar|يَا رَبِّ} (la plus fréquente : le {ar|ي} tombe, la kasra reste), {ar|يَا رَبِّيْ} (le {ar|ي} avec sukūn), {ar|يَا رَبِّيَ} (avec fatha), {ar|يَا رَبَّا} (le {ar|ي} devient un alif) et {ar|يَا رَبَّ} (le {ar|ي} tombe, la fatha reste). {ar|رَبِّا} et {ar|رَبُّو} ne sont pas des formes de ce nom. (Une forme à damma, {ar|يَا رَبُّ}, que certains grammairiens signalent, n'est pas parmi les cinq formes du cours : elle n'est pas proposée.)"
+    },
+    {
+      "id": "medine-t4.q05.test#5",
+      "type": "question",
+      "prompt": { "ar": "مَا هُوَ ضَمِيرُ الْفَصْلِ؟" },
+      "hint": "Qu'est-ce que le pronom de séparation ?",
+      "choices": [
+        { "ar": "ضَمِيرٌ فِي مَحَلِّ نَصْبٍ حَالٌ" },
+        { "ar": "ضَمِيرٌ لَا مَحَلَّ لَهُ مِنَ الْإِعْرَابِ يَأْتِي لِلْفَصْلِ بَيْنَ الْمُبْتَدَأِ وَالْخَبَرِ" }
+      ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Le pronom de séparation se place entre le sujet et le prédicat pour les séparer : {ar|زَيْدٌ هُوَ الْمُدَرِّسُ}. Selon le professeur, il n'a pas de fonction dans l'analyse ({ar|لَا مَحَلَّ لَهُ مِنَ الْإِعْرَابِ}) : ce n'est pas un état."
+    },
+    {
+      "id": "medine-t4.q05.test#6",
+      "type": "question",
+      "prompt": { "ar": "الْفِعْلُ الرُّبَاعِيُّ الْمُجَرَّدُ لَهُ:" },
+      "hint": "Le verbe de quatre lettres dépouillé a…",
+      "choices": [ { "ar": "وَزْنٌ وَاحِدٌ" }, { "ar": "وَزْنَانِ" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Le verbe de quatre lettres dépouillé n'a qu'une mesure : {ar|فَعْلَلَ} ({ar|دَحْرَجَ}, {ar|زَلْزَلَ})."
+    },
+    {
+      "id": "medine-t4.q05.test#7",
+      "type": "question",
+      "prompt": { "ar": "الْفِعْلُ الرُّبَاعِيُّ الْمَزِيدُ فِيهِ:" },
+      "hint": "Le verbe de quatre lettres augmenté…",
+      "choices": [
+        { "ar": "قِسْمَانِ، مَزِيدٌ فِيهِ حَرْفٌ أَوْ حَرْفَانِ" },
+        { "ar": "ثَلَاثَةُ أَقْسَامٍ، مَزِيدٌ فِيهِ حَرْفٌ أَوْ حَرْفَانِ أَوْ ثَلَاثَةُ أَحْرُفٍ" }
+      ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Le verbe de quatre lettres augmenté a deux groupes : une lettre ajoutée ({ar|تَفَعْلَلَ}) ou deux lettres ajoutées ({ar|اِفْعَلَلَّ}, {ar|اِفْعَنْلَلَ})."
+    },
+    {
+      "id": "medine-t4.q05.test#8",
+      "type": "question",
+      "prompt": { "ar": "مَا وَزْنُ الْفِعْلِ الرُّبَاعِيِّ الْمَزِيدِ فِيهِ حَرْفٌ وَاحِدٌ؟" },
+      "hint": "Quelle est la mesure du verbe de quatre lettres augmenté d'une lettre ?",
+      "choices": [ { "ar": "تَفَعْلَلَ" }, { "ar": "أَفْعَلَلَ" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "C'est {ar|تَفَعْلَلَ} : un {ar|ت} ajouté devant {ar|فَعْلَلَ} ({ar|دَحْرَجَ} donne {ar|تَدَحْرَجَ}). {ar|أَفْعَلَلَ} n'existe pas."
+    },
+    {
+      "id": "medine-t4.q05.test#9",
+      "type": "multi",
+      "prompt": { "ar": "مَا أَوْزَانُ الْفِعْلِ الرُّبَاعِيِّ الْمَزِيدِ فِيهِ حَرْفَانِ؟" },
+      "hint": "Quelles sont les mesures du verbe de quatre lettres augmenté de deux lettres ?",
+      "choices": [ { "ar": "تَفَعْلَلَ" }, { "ar": "أَفْعَلَلَ" }, { "ar": "اِفْعَلَلَّ" }, { "ar": "اِفْعَنْلَلَ" } ],
+      "answers": [2, 3],
+      "shuffle": false,
+      "points": 5,
+      "explain": "Les deux mesures de deux lettres ajoutées sont {ar|اِفْعَنْلَلَ} ({ar|اِحْرَنْجَمَ}) et {ar|اِفْعَلَلَّ} ({ar|اِقْشَعَرَّ}). {ar|تَفَعْلَلَ} n'a qu'une lettre ajoutée ; {ar|أَفْعَلَلَ} n'existe pas."
+    },
+    {
+      "id": "medine-t4.q05.test#10",
+      "type": "multi",
+      "prompt": { "ar": "مِنْ مَعَانِي فَعْلَلَ" },
+      "hint": "Parmi les sens de {ar|فَعْلَلَ}",
+      "choices": [ { "ar": "الْمُطَاوَعَةُ" }, { "ar": "جَعْلُ شَيْءٍ فِي شَيْءٍ" }, { "ar": "اِخْتِصَارُ كَلَامٍ" } ],
+      "answers": [1, 2],
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|فَعْلَلَ} exprime le fait de mettre une chose dans une autre ({ar|فَلْفَلَ} : il a mis du poivre) et de résumer une phrase ({ar|بَسْمَلَ} : il a dit {ar|بِسْمِ اللَّهِ}). La docilité ({ar|الْمُطَاوَعَةُ}) est le sens de {ar|تَفَعْلَلَ}."
+    },
+    {
+      "id": "medine-t4.q05.test#11",
+      "type": "question",
+      "prompt": { "ar": "مَا مَصْدَرُ فَعْلَلَ؟" },
+      "hint": "Quel est le nom d'action du modèle {ar|فَعْلَلَ} ?",
+      "choices": [ { "ar": "تَفَعْلَلًا" }, { "ar": "تَفَعْلُلًا" }, { "ar": "فَعْلَلَةً" }, { "ar": "فَعْلُلَةً" } ],
+      "answer": 2,
+      "shuffle": false,
+      "points": 3,
+      "explain": "Le nom d'action de {ar|فَعْلَلَ} est {ar|فَعْلَلَةً} ; par exemple {ar|دَحْرَجَ يُدَحْرِجُ دَحْرَجَةً}."
+    },
+    {
+      "id": "medine-t4.q05.test#12",
+      "type": "question",
+      "prompt": { "ar": "مَا مُضَارِعُ وَزْنِ فَعْلَلَ؟" },
+      "hint": "Quel est le présent du modèle {ar|فَعْلَلَ} ?",
+      "choices": [ { "ar": "يَفَعْلَلُ" }, { "ar": "يُفَعْلِلُ" }, { "ar": "يَتَفِعْلِلُ" }, { "ar": "يَتَفَعْلَلُ" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 6,
+      "explain": "Le présent de {ar|فَعْلَلَ} est {ar|يُفَعْلِلُ} ; par exemple {ar|دَحْرَجَ يُدَحْرِجُ دَحْرَجَةً}."
+    },
+    {
+      "id": "medine-t4.q05.test#13",
+      "type": "question",
+      "prompt": { "ar": "مَا مُضَارِعُ وَزْنِ تَفَعْلَلَ؟" },
+      "hint": "Quel est le présent du modèle {ar|تَفَعْلَلَ} ?",
+      "choices": [ { "ar": "يَفَعْلَلُ" }, { "ar": "يُفَعْلِلُ" }, { "ar": "يَتَفِعْلِلُ" }, { "ar": "يَتَفَعْلَلُ" } ],
+      "answer": 3,
+      "shuffle": false,
+      "points": 7,
+      "explain": "Le présent de {ar|تَفَعْلَلَ} est {ar|يَتَفَعْلَلُ} ; par exemple {ar|تَدَحْرَجَ يَتَدَحْرَجُ تَدَحْرُجًا}."
+    },
+    {
+      "id": "medine-t4.q05.test#14",
+      "type": "question",
+      "prompt": { "ar": "مَا مَصْدَرُ تَفَعْلَلَ؟" },
+      "hint": "Quel est le nom d'action du modèle {ar|تَفَعْلَلَ} ?",
+      "choices": [ { "ar": "تَفَعْلَلًا" }, { "ar": "تَفَعْلُلًا" }, { "ar": "فَعْلَلَةً" }, { "ar": "فَعْلُلَةً" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 7,
+      "explain": "Le nom d'action de {ar|تَفَعْلَلَ} est {ar|تَفَعْلُلًا} ; par exemple {ar|تَدَحْرَجَ يَتَدَحْرَجُ تَدَحْرُجًا}."
+    },
+    {
+      "id": "medine-t4.q05.test#15",
+      "type": "question",
+      "prompt": { "ar": "مَا مَصْدَرُ اِفْعَنْلَلَ؟" },
+      "hint": "Quel est le nom d'action du modèle {ar|اِفْعَنْلَلَ} ?",
+      "choices": [ { "ar": "تَفَعْلَلًا" }, { "ar": "تَفَعْلُلًا" }, { "ar": "اِفْعِنْلَالًا" }, { "ar": "فَعْلُلَةً" } ],
+      "answer": 2,
+      "shuffle": false,
+      "points": 5,
+      "explain": "Le nom d'action de {ar|اِفْعَنْلَلَ} est {ar|اِفْعِنْلَالًا} ; par exemple {ar|اِحْرَنْجَمَ يَحْرَنْجِمُ اِحْرِنْجَامًا}."
+    },
+    {
+      "id": "medine-t4.q05.test#16",
+      "type": "question",
+      "prompt": { "ar": "مَا مَصْدَرُ اِفْعَلَلَّ؟" },
+      "hint": "Quel est le nom d'action du modèle {ar|اِفْعَلَلَّ} ?",
+      "choices": [ { "ar": "تَفَعْلَلًا" }, { "ar": "اِفْعِلَّالًا" }, { "ar": "اِفْعَلَلَّا" }, { "ar": "فَعْلُلَةً" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 3,
+      "explain": "Le nom d'action de {ar|اِفْعَلَلَّ} est {ar|اِفْعِلَّالًا} ; par exemple {ar|اِقْشَعَرَّ يَقْشَعِرُّ اِقْشِعْرَارًا}."
+    },
+    {
+      "id": "medine-t4.q05.test#17",
+      "type": "question",
+      "prompt": { "ar": "مَا مَعْنَى كَلِمَةِ جَزِعَ؟" },
+      "hint": "Quel est le sens du mot {ar|جَزِعَ} ?",
+      "choices": [ { "fr": "S'affoler, perdre patience" }, { "fr": "Couper" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 3,
+      "explain": "{ar|جَزِعَ} : il s'est affolé, il a perdu patience. Couper se dit {ar|قَطَعَ}."
+    },
+    {
+      "id": "medine-t4.q05.test#18",
+      "type": "question",
+      "prompt": { "ar": "مَا مَعْنَى كَلِمَةِ سَامَ؟" },
+      "hint": "Quel est le sens du mot {ar|سَامَ} ?",
+      "choices": [ { "fr": "Prendre" }, { "fr": "Faire subir" } ],
+      "answer": 1,
+      "shuffle": false,
+      "points": 3,
+      "explain": "{ar|سَامَهُ الْعَذَابَ} : il lui a fait subir le châtiment (Coran 2:49 : {ar|يَسُومُونَكُمْ سُوءَ الْعَذَابِ})."
+    },
+    {
+      "id": "medine-t4.q05.test#19",
+      "type": "question",
+      "prompt": { "ar": "مَا مَعْنَى كَلِمَةِ تَنَفَّسَ؟" },
+      "hint": "Quel est le sens du mot {ar|تَنَفَّسَ} ?",
+      "choices": [ { "fr": "Respirer" }, { "fr": "Être rare" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 3,
+      "explain": "{ar|تَنَفَّسَ} : il a respiré."
+    },
+    {
+      "id": "medine-t4.q05.test#20",
+      "type": "question",
+      "prompt": { "ar": "مَا مَعْنَى كَلِمَةِ اِلْتَقَطَ؟" },
+      "hint": "Quel est le sens du mot {ar|اِلْتَقَطَ} ?",
+      "choices": [ { "fr": "Ramasser" }, { "fr": "Demander" } ],
+      "answer": 0,
+      "shuffle": false,
+      "points": 5,
+      "explain": "{ar|اِلْتَقَطَ} : il a ramassé (une chose tombée à terre)."
+    }
+  ]
+}
