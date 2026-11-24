@@ -610,7 +610,12 @@ private fun GrammarTab(
     val counts = planner.masteryCounts(cards, today)
     val topics = planner.grammarTopics
     var sheetTopic by rememberSaveable { mutableStateOf<String?>(null) }
-    val chapters = course.chapters.filter { c -> topics.any { it.chapterId == c.id } }
+    val allChapters = course.chapters.filter { c -> topics.any { it.chapterId == c.id } }
+    // Par défaut, seulement les chapitres dont au moins un point a été étudié : les quatre tomes en comptent
+    // un millier, impossible à parcourir. Un bouton en bas de liste les montre tous.
+    val studied = allChapters.filter { c -> topics.any { it.chapterId == c.id && it.id in byKey } }
+    var showAll by rememberSaveable { mutableStateOf(false) }
+    val chapters = if (showAll || studied.isEmpty()) allChapters else studied
 
     Box(Modifier.fillMaxSize()) {
         LazyColumn(
@@ -643,6 +648,16 @@ private fun GrammarTab(
                 items(topics.filter { it.chapterId == chapter.id }, key = { it.id }) { topic ->
                     val card = byKey[topic.id]
                     TopicRow(topic, card?.let { scheduler.mastery(it, today) }, onClick = { sheetTopic = topic.id })
+                }
+            }
+            if (studied.isNotEmpty() && studied.size < allChapters.size) {
+                item(key = "tous") {
+                    androidx.compose.material3.TextButton(onClick = { showAll = !showAll }, modifier = Modifier.fillMaxWidth()) {
+                        Text(
+                            if (showAll) stringResource(R.string.review_grammar_studied_only)
+                            else stringResource(R.string.review_grammar_show_all, allChapters.size),
+                        )
+                    }
                 }
             }
         }

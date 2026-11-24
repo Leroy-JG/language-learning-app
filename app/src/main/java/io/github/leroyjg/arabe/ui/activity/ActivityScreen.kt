@@ -228,13 +228,16 @@ fun ReviewSessionScreen(kind: String, topicId: String?, filter: String?, onClose
                     )
                 }
             }
-            // Une séance mélange des exercices de plusieurs chapitres : seul le réglage compte ici.
+            // Une révision de grammaire porte sur un seul point : elle suit le palier d'immersion de son chapitre.
+            // Une séance de vocabulaire mélange plusieurs chapitres : seul le réglage compte.
             val settings by container.settings.state.collectAsStateWithLifecycle()
+            val immersion = (sessionKind as? SessionKind.GrammarReview)
+                ?.let { course.chapter(it.topic.chapterId)?.file?.immersion } ?: 0
             CompositionLocalProvider(
-                LocalInstructionStyle provides Immersion.styleFor(0, settings.instructionSetting),
-                LocalRulesInArabic provides Immersion.rulesInArabic(0, settings.instructionSetting),
-                LocalWordsInArabic provides Immersion.wordsInArabic(0, settings.instructionSetting),
-                LocalExplanationOnDemand provides Immersion.explanationOnDemand(0, settings.instructionSetting),
+                LocalInstructionStyle provides Immersion.styleFor(immersion, settings.instructionSetting),
+                LocalRulesInArabic provides Immersion.rulesInArabic(immersion, settings.instructionSetting),
+                LocalWordsInArabic provides Immersion.wordsInArabic(immersion, settings.instructionSetting),
+                LocalExplanationOnDemand provides Immersion.explanationOnDemand(immersion, settings.instructionSetting),
             ) {
                 Player(vm, Playback(course, container.audio), onClose)
             }

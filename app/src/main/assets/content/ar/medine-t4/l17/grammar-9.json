@@ -15,9 +15,17 @@
         },
         {
           "type": "table",
-          "header": ["Le cas", "Exemple du professeur", "Sens"],
+          "header": [
+            "Le cas",
+            "Exemple du professeur",
+            "Sens"
+          ],
           "rows": [
-            ["le nominatif", "{ar|هٰذِهِ الْكَلِمَةُ لَهَا مَعَانٍ كَثِيرَةٌ.}", "Ce mot a de nombreux sens."],
+            [
+              "le nominatif",
+              "{ar|هٰذِهِ الْكَلِمَةُ لَهَا مَعَانٍ كَثِيرَةٌ.}",
+              "Ce mot a de nombreux sens."
+            ],
             [
               "l'accusatif",
               "{ar|أَعْرِفُ مَعَانِيَ كَثِيرَةً لِهٰذِهِ الْكَلِمَةِ.}",
@@ -39,6 +47,11 @@
           "type": "note",
           "tone": "warning",
           "text": "Au nominatif et au génitif, la forme est la même : {ar|مَعَانٍ}. Seul l'accusatif change : {ar|مَعَانِيَ}, sans tanwin."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Le tanwin de {ar|مَعَانٍ} et de {ar|جَوَارٍ} n'est pas le tanwin ordinaire, que le diptote refuse : il remplace le yā' tombé. On l'appelle le tanwin de compensation ({ar|تَنْوِينُ الْعِوَضِ})."
         }
       ]
     },
@@ -51,18 +64,36 @@
           "type": "compare",
           "rows": [
             {
-              "from": { "ar": "مَعْنًى", "fr": "un sens" },
-              "to": { "ar": "مَعَانٍ", "fr": "des sens (nominatif, génitif)" },
+              "from": {
+                "ar": "مَعْنًى",
+                "fr": "un sens"
+              },
+              "to": {
+                "ar": "مَعَانٍ",
+                "fr": "des sens (nominatif, génitif)"
+              },
               "label": "le yā' est tombé"
             },
             {
-              "from": { "ar": "مَعْنًى", "fr": "un sens" },
-              "to": { "ar": "مَعَانِيَ", "fr": "des sens (accusatif)" },
+              "from": {
+                "ar": "مَعْنًى",
+                "fr": "un sens"
+              },
+              "to": {
+                "ar": "مَعَانِيَ",
+                "fr": "des sens (accusatif)"
+              },
               "label": "le yā' revient, avec la fatha, sans tanwin"
             },
             {
-              "from": { "ar": "لَيْلَةٌ", "fr": "une nuit" },
-              "to": { "ar": "لَيَالٍ", "fr": "des nuits (nominatif, génitif)" },
+              "from": {
+                "ar": "لَيْلَةٌ",
+                "fr": "une nuit"
+              },
+              "to": {
+                "ar": "لَيَالٍ",
+                "fr": "des nuits (nominatif, génitif)"
+              },
               "label": "le même comportement"
             }
           ]
@@ -72,14 +103,42 @@
     {
       "id": "medine-t4.l17.grammar-9#3",
       "type": "sort",
-      "categories": [ { "fr": "le nominatif" }, { "fr": "l'accusatif" }, { "fr": "le génitif" } ],
+      "categories": [
+        {
+          "fr": "le nominatif"
+        },
+        {
+          "fr": "l'accusatif"
+        },
+        {
+          "fr": "le génitif"
+        }
+      ],
       "cards": [
-        { "ar": "لِلْكَلِمَةِ مَعَانٍ كَثِيرَةٌ.", "category": 0 },
-        { "ar": "هٰذِهِ الْكَلِمَةُ لَهَا مَعَانٍ كَثِيرَةٌ.", "category": 0 },
-        { "ar": "أَعْرِفُ مَعَانِيَ كَثِيرَةً.", "category": 1 },
-        { "ar": "فَهِمْتُ مَعَانِيَ كَثِيرَةً.", "category": 1 },
-        { "ar": "تُسْتَعْمَلُ بِمَعَانٍ كَثِيرَةٍ.", "category": 2 },
-        { "ar": "هٰذِهِ كَلِمَاتٌ ذَاتُ مَعَانٍ كَثِيرَةٍ.", "category": 2 }
+        {
+          "ar": "لِلْكَلِمَةِ مَعَانٍ كَثِيرَةٌ.",
+          "category": 0
+        },
+        {
+          "ar": "هٰذِهِ الْكَلِمَةُ لَهَا مَعَانٍ كَثِيرَةٌ.",
+          "category": 0
+        },
+        {
+          "ar": "أَعْرِفُ مَعَانِيَ كَثِيرَةً.",
+          "category": 1
+        },
+        {
+          "ar": "فَهِمْتُ مَعَانِيَ كَثِيرَةً.",
+          "category": 1
+        },
+        {
+          "ar": "تُسْتَعْمَلُ بِمَعَانٍ كَثِيرَةٍ.",
+          "category": 2
+        },
+        {
+          "ar": "هٰذِهِ كَلِمَاتٌ ذَاتُ مَعَانٍ كَثِيرَةٍ.",
+          "category": 2
+        }
       ],
       "instruction": "À quel cas est ce pluriel ?",
       "explain": "Le yā' revient seulement à l'accusatif ({ar|مَعَانِيَ}). Pour distinguer le nominatif du génitif, regarde le reste de la phrase : une préposition, {ar|ذَاتُ} (annexion) ou un sujet."
@@ -87,7 +146,9 @@
     {
       "id": "medine-t4.l17.grammar-9#4",
       "type": "true_false",
-      "statement": { "fr": "À l'accusatif, {ar|مَعَانِيَ} n'a pas de tanwin." },
+      "statement": {
+        "fr": "À l'accusatif, {ar|مَعَانِيَ} n'a pas de tanwin."
+      },
       "answer": true,
       "explain": "Comme tous les diptotes, il n'a pas de tanwin à l'accusatif : {ar|مَعَانِيَ}, et non {ar|مَعَانِيًا}."
     },
@@ -96,8 +157,18 @@
       "type": "fill_gap",
       "sentence": "أَعْرِفُ {0} كَثِيرَةً.",
       "fr": "Je connais de nombreux sens.",
-      "gaps": [ { "answers": ["مَعَانِيَ"] } ],
-      "options": ["مَعَانِيَ", "مَعَانٍ", "مَعْنًى"],
+      "gaps": [
+        {
+          "answers": [
+            "مَعَانِيَ"
+          ]
+        }
+      ],
+      "options": [
+        "مَعَانِيَ",
+        "مَعَانٍ",
+        "مَعْنًى"
+      ],
       "instruction": "Complète avec la bonne forme.",
       "explain": "Complément d'objet : accusatif, donc le yā' revient avec la fatha."
     },
@@ -106,8 +177,18 @@
       "type": "fill_gap",
       "sentence": "هٰذِهِ الْكَلِمَةُ لَهَا {0} كَثِيرَةٌ.",
       "fr": "Ce mot a de nombreux sens.",
-      "gaps": [ { "answers": ["مَعَانٍ"] } ],
-      "options": ["مَعَانٍ", "مَعْنًى", "مَعَانِيَ"],
+      "gaps": [
+        {
+          "answers": [
+            "مَعَانٍ"
+          ]
+        }
+      ],
+      "options": [
+        "مَعَانٍ",
+        "مَعْنًى",
+        "مَعَانِيَ"
+      ],
       "instruction": "Complète avec la bonne forme.",
       "explain": "Ici, le pluriel est au nominatif : le yā' tombe, et on met un tanwin."
     },
@@ -116,14 +197,24 @@
       "type": "typing",
       "ask": "fr",
       "fr": "Je connais de nombreux sens de ce mot.",
-      "answers": ["أَعْرِفُ مَعَانِيَ كَثِيرَةً لِهٰذِهِ الْكَلِمَةِ."],
+      "answers": [
+        "أَعْرِفُ مَعَانِيَ كَثِيرَةً لِهٰذِهِ الْكَلِمَةِ."
+      ],
       "explain": "C'est l'exemple du professeur pour l'accusatif : {ar|مَعَانِيَ}."
     },
     {
       "id": "medine-t4.l17.grammar-9#8",
       "type": "order",
       "fr": "Ce mot a de nombreux sens.",
-      "answers": [["هٰذِهِ", "الْكَلِمَةُ", "لَهَا", "مَعَانٍ", "كَثِيرَةٌ"]],
+      "answers": [
+        [
+          "هٰذِهِ",
+          "الْكَلِمَةُ",
+          "لَهَا",
+          "مَعَانٍ",
+          "كَثِيرَةٌ"
+        ]
+      ],
       "punctuation": ".",
       "explain": "Au nominatif, {ar|مَعَانٍ} perd son yā'."
     }
