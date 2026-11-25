@@ -776,7 +776,7 @@ fun TypingContent(p: PreparedTyping, vm: PlayerViewModel, playback: Playback) {
             TypingAsk.GAP -> GapSentence(screen.sentence.orEmpty(), p.translation, vm.typed, active, keepHarakat = screen.harakat)
         }
         if (screen.ask != TypingAsk.GAP) AnswerField(vm.typed, active)
-        screen.hint?.let { HintLine(it) }
+        screen.hint?.let { WritingHint(it) }
     }
 }
 

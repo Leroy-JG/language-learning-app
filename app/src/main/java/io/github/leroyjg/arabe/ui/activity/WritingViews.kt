@@ -185,7 +185,7 @@ private fun GapSlot(typed: String, active: Boolean, size: TextUnit) {
 
 /** Petite aide sous la question (verbe de départ, sujet…). */
 @Composable
-fun HintLine(hint: String) {
+fun WritingHint(hint: String) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.Top) {
         Text("💡", modifier = Modifier.padding(end = 6.dp, top = 2.dp))
         RichText(
