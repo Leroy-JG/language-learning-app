@@ -54,7 +54,7 @@ class PreparedOrder(val screen: OrderScreen, val tokens: List<String>) : Prepare
 }
 
 class PreparedTyping(val screen: TypingScreen, val answers: List<String>, val translation: String) : PreparedExercise {
-    fun check(input: String): AnswerMatcher.Result = AnswerMatcher.check(input, answers)
+    fun check(input: String): AnswerMatcher.Result = AnswerMatcher.check(input, answers, strictHarakat = screen.harakat)
 }
 
 class PreparedTrueFalse(val screen: TrueFalseScreen) : PreparedExercise {

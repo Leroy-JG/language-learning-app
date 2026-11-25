@@ -368,6 +368,25 @@ mélangés à chaque fois.
   - **correct avec remarque** si la seule différence porte sur la hamza ou l'alif (أ إ آ ا),
     ة/ه, ى/ي, ou si des harakat ont été saisies et sont fausses ;
   - **faux** sinon.
+- `ask: "gap"` : **phrase à trou à écrire**. `sentence` est la phrase arabe avec un seul `{0}` ;
+  `answers` liste ce qui remplit le trou (au moins une lettre : jamais un signe seul) ; `fr` est la
+  traduction de la phrase entière. Le trou peut être un mot entier (`"… {0} …"`), une fin de mot
+  (`"ذَهَبْ{0} إِلَى الْمَسْجِدِ."`, réponse `"تُمْ"` : l'app ajoute le trait de liaison) ou un verbe
+  entier à conjuguer. La correction montre et lit la phrase complète.
+  ```json
+  { "id": "…#9", "type": "typing", "ask": "gap", "sentence": "ذَهَبْ{0} إِلَى الْمَسْجِدِ.",
+    "fr": "Vous êtes allés à la mosquée.", "answers": ["تُمْ"], "harakat": true,
+    "instruction": "Écris la terminaison du verbe.", "hint": "Verbe : {ar|ذَهَبَ} « il est allé »." }
+  ```
+- `harakat: true` (tout `typing`) : **voyelles obligatoires**. La réponse n'est juste que si toutes
+  ses harakat sont là et justes (seul écart toléré : un sukūn sur une lettre de prolongation
+  ا ى و ي) ; un bandeau l'annonce au-dessus du clavier. Deux réponses peuvent alors ne différer que
+  par leurs harakat. À réserver à ce que la question veut vérifier : terminaisons de cas et de
+  conjugaison, premières fois qu'on écrit un mot, voyelle au cœur de la leçon. Sans ce champ, les
+  voyelles sont facultatives (remarque si elles sont fausses).
+- `hint` (tout `typing`, facultatif) : une aide en français sous la question (`{ar|…}` permis).
+- L'élève écrit avec le **clavier arabe intégré** de l'app (lettres, hamza, ligne de signes ;
+  ponctuation quand une réponse contient un espace ou un signe de ponctuation).
 
 ### 9.8 `true_false` : vrai ou faux
 ```json
@@ -538,7 +557,7 @@ Conséquences :
   options différentes même sans harakat.
 - `order` : toutes les `answers` utilisent exactement les mêmes étiquettes ; étiquettes et
   distracteurs différents même sans harakat (ou strictement identiques, donc interchangeables).
-- `typing` : `item` ou `answers` (pas les deux) ; `question` présent si et seulement si `ask` vaut `question`.
+- `typing` : `item` ou `answers` (pas les deux) ; `question` présent si et seulement si `ask` vaut `question` ; `sentence` (un seul `{0}`) présent si et seulement si `ask` vaut `gap` ; avec `harakat`, chaque réponse porte des harakat.
 - `question` : 2 à 4 choix différents même sans harakat, `answer` dans les bornes (dans un quiz noté : 2 à 12
   choix différents, harakat comprises).
 - `multi` : 2 à 12 choix différents, `answers` non vide, sans doublon, dans les bornes ; `points` seulement dans un

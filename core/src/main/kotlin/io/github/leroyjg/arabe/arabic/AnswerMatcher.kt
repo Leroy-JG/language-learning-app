@@ -10,11 +10,16 @@ import java.text.Normalizer
  * - correct avec remarque : seule différence sur la hamza ou l'alif, ة/ه, ى/ي,
  *   ou des harakat saisies mais fausses ;
  * - faux sinon.
+ *
+ * Voyelles obligatoires (`strictHarakat`) : les lettres se corrigent de la même façon, mais les
+ * harakat doivent être toutes là et toutes justes ; sinon la réponse est fausse
+ * (remarque [Remark.HARAKAT_REQUIRED]). Seul écart toléré : un sukūn sur une lettre de prolongation
+ * (ا ى و ي) que la réponse attendue laisse sans signe.
  */
 object AnswerMatcher {
     enum class Verdict { CORRECT, CORRECT_WITH_REMARK, WRONG }
 
-    enum class Remark { HAMZA_ALIF, TA_MARBUTA, ALIF_MAQSURA, HARAKAT }
+    enum class Remark { HAMZA_ALIF, TA_MARBUTA, ALIF_MAQSURA, HARAKAT, HARAKAT_REQUIRED }
 
     data class Result(
         val verdict: Verdict,
@@ -25,12 +30,46 @@ object AnswerMatcher {
         val accepted: Boolean get() = verdict != Verdict.WRONG
     }
 
-    fun check(input: String, answers: List<String>): Result {
+    fun check(input: String, answers: List<String>, strictHarakat: Boolean = false): Result {
         require(answers.isNotEmpty()) { "aucune réponse attendue" }
-        val results = answers.map { checkOne(input, it) }
+        val results = answers.map { if (strictHarakat) checkStrict(input, it) else checkOne(input, it) }
         return results.firstOrNull { it.verdict == Verdict.CORRECT }
             ?: results.firstOrNull { it.verdict == Verdict.CORRECT_WITH_REMARK }
+            ?: results.firstOrNull { Remark.HARAKAT_REQUIRED in it.remarks }
             ?: Result(Verdict.WRONG, answers.first())
+    }
+
+    /** Voyelles obligatoires : mêmes lettres (écarts tolérés comme d'habitude) et mêmes harakat. */
+    private fun checkStrict(input: String, answer: String): Result {
+        val typed = prepare(input)
+        val expected = prepare(answer)
+        if (typed.isEmpty()) return Result(Verdict.WRONG, answer)
+        val typedLetters = baseLetters(typed)
+        val expectedLetters = baseLetters(expected)
+        if (typedLetters.length != expectedLetters.length) return Result(Verdict.WRONG, answer)
+        val remarks = mutableSetOf<Remark>()
+        for (i in typedLetters.indices) {
+            val a = typedLetters[i]
+            val b = expectedLetters[i]
+            if (a == b) continue
+            remarks += lenientKind(a, b) ?: return Result(Verdict.WRONG, answer)
+        }
+        if (!harakatExact(typed, expected, expectedLetters)) {
+            return Result(Verdict.WRONG, answer, setOf(Remark.HARAKAT_REQUIRED))
+        }
+        return if (remarks.isEmpty()) Result(Verdict.CORRECT, answer) else Result(Verdict.CORRECT_WITH_REMARK, answer, remarks)
+    }
+
+    /** Chaque lettre porte exactement les signes attendus (sukūn toléré sur une lettre de prolongation nue). */
+    private fun harakatExact(typed: String, expected: String, expectedLetters: String): Boolean {
+        val a = marksPerLetter(typed)
+        val b = marksPerLetter(expected)
+        if (a.size != b.size || a.size != expectedLetters.length) return false
+        return a.indices.all { i ->
+            var got: Set<Char> = a[i]
+            if (b[i].isEmpty() && expectedLetters[i] in "اىوي") got = got - ArabicScript.SUKUN
+            got == b[i]
+        }
     }
 
     private fun checkOne(input: String, answer: String): Result {

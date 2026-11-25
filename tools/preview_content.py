@@ -21,7 +21,7 @@ ICONS = {
 MCQ_MODES = {"ar-fr": "arabe → français", "fr-ar": "français → arabe",
              "audio-ar": "audio → arabe", "icon-ar": "image → arabe"}
 MATCH_MODES = {"ar-fr": "arabe ↔ français", "audio-ar": "audio ↔ arabe", "sing-plur": "singulier ↔ pluriel"}
-ASK = {"fr": "à partir du français", "audio": "dictée", "question": "répondre à la question"}
+ASK = {"fr": "à partir du français", "audio": "dictée", "question": "répondre à la question", "gap": "compléter la phrase"}
 ACT_TYPES = {"vocabulary": "Vocabulaire", "grammar": "Grammaire", "dialogue": "Dialogue",
              "review": "Révision", "quiz": "Quiz", "test": "Défi", "exam": "Grand défi"}
 
@@ -161,10 +161,15 @@ def render_screen(sc, screens_by_id):
         else:
             expected, prompt = sc["answers"], fr(sc["fr"])
         shown = {"fr": prompt, "audio": "🔊 (on entend la réponse)",
-                 "question": ar(sc.get("question", ""))}[sc["ask"]]
+                 "question": ar(sc.get("question", "")),
+                 "gap": ar(sc.get("sentence", "").replace("{0}", "[…]"))}[sc["ask"]]
+        if sc["ask"] == "gap":
+            expected = [sc["sentence"].replace("{0}", "[" + a + "]") for a in expected]
         body = (f'<div>Écrire en arabe ({ASK[sc["ask"]]}) : {shown}</div>'
                 f'<div>✅ {" / ".join(ar(a) for a in expected)}</div>'
-                + (f'<div class="muted">{prompt}</div>' if sc["ask"] != "fr" else ""))
+                + (f'<div class="muted">{prompt}</div>' if sc["ask"] != "fr" else "")
+                + ('<div>🔒 voyelles obligatoires</div>' if sc.get("harakat") else "")
+                + (f'<div class="muted">💡 {fr(sc["hint"])}</div>' if sc.get("hint") else ""))
     elif t == "true_false":
         st = sc["statement"]
         stxt = f'{ar(st["ar"])} <span class="muted">({fr(st["fr"])})</span>' if "ar" in st else fr(st["fr"])

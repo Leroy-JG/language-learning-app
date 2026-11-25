@@ -22,8 +22,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
@@ -33,7 +31,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -51,8 +48,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -96,7 +91,6 @@ import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.text.ArabicText
 import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
 import io.github.leroyjg.arabe.ui.text.RichText
-import io.github.leroyjg.arabe.ui.text.arabicStyle
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 import kotlinx.coroutines.delay
 
@@ -753,9 +747,10 @@ fun TypingContent(p: PreparedTyping, vm: PlayerViewModel, playback: Playback) {
     val promptSound = when (screen.ask) {
         TypingAsk.AUDIO -> item?.let { Sound.OfItem(it) } ?: Sound.OfText(p.answers.first())
         TypingAsk.QUESTION -> screen.question?.let { Sound.OfText(it) }
-        TypingAsk.FR -> null
+        TypingAsk.FR, TypingAsk.GAP -> null
     }
     AutoPlay(vm.turn, playback, promptSound)
+    val active = vm.feedback == null
     Column(verticalArrangement = Arrangement.spacedBy(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         InstructionLine(
             screen.instruction,
@@ -763,11 +758,13 @@ fun TypingContent(p: PreparedTyping, vm: PlayerViewModel, playback: Playback) {
                 TypingAsk.FR -> R.string.instruction_typing_fr
                 TypingAsk.AUDIO -> R.string.instruction_typing_audio
                 TypingAsk.QUESTION -> R.string.instruction_typing_question
+                TypingAsk.GAP -> R.string.instruction_typing_gap
             },
             when (screen.ask) {
                 TypingAsk.FR -> R.string.consigne_ar_typing_fr
                 TypingAsk.AUDIO -> R.string.consigne_ar_typing_audio
                 TypingAsk.QUESTION -> R.string.consigne_ar_typing_question
+                TypingAsk.GAP -> R.string.consigne_ar_fill_gap
             },
             screen.instructionAr,
         )
@@ -776,34 +773,10 @@ fun TypingContent(p: PreparedTyping, vm: PlayerViewModel, playback: Playback) {
             TypingAsk.FR -> RichText(p.translation, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
             TypingAsk.AUDIO -> BigPlayButton(onClick = { promptSound?.let { playback.play(it) } })
             TypingAsk.QUESTION -> screen.question?.let { q -> SpokenArabic(q, onPlay = { playback.play(Sound.OfText(q)) }, size = 32) }
+            TypingAsk.GAP -> GapSentence(screen.sentence.orEmpty(), p.translation, vm.typed, active, keepHarakat = screen.harakat)
         }
-        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-            OutlinedTextField(
-                value = vm.typed,
-                onValueChange = { vm.typed = it },
-                enabled = vm.feedback == null,
-                modifier = Modifier.fillMaxWidth(),
-                textStyle = arabicStyle(28.sp).copy(color = MaterialTheme.colorScheme.onSurface),
-                placeholder = {
-                    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-                        Text(stringResource(R.string.typing_placeholder))
-                    }
-                },
-                minLines = 1,
-                maxLines = 3,
-                keyboardOptions = KeyboardOptions(
-                    capitalization = KeyboardCapitalization.None,
-                    autoCorrectEnabled = false,
-                    imeAction = ImeAction.Done,
-                ),
-                keyboardActions = KeyboardActions(onDone = { vm.check() }),
-            )
-        }
-        Text(
-            stringResource(R.string.typing_keyboard_hint),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        if (screen.ask != TypingAsk.GAP) AnswerField(vm.typed, active)
+        screen.hint?.let { WritingHint(it) }
     }
 }
 
@@ -1003,4 +976,5 @@ fun AnswerMatcher.Remark.label(): Int = when (this) {
     AnswerMatcher.Remark.TA_MARBUTA -> R.string.remark_ta_marbuta
     AnswerMatcher.Remark.ALIF_MAQSURA -> R.string.remark_alif_maqsura
     AnswerMatcher.Remark.HARAKAT -> R.string.remark_harakat
+    AnswerMatcher.Remark.HARAKAT_REQUIRED -> R.string.remark_harakat_required
 }

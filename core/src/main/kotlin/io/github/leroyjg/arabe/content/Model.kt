@@ -231,6 +231,9 @@ enum class TypingAsk {
     @SerialName("fr") FR,
     @SerialName("audio") AUDIO,
     @SerialName("question") QUESTION,
+
+    /** Phrase arabe à trou (`sentence`, un seul `{0}`) : l'élève écrit ce qui manque (mot, fin de mot, verbe…). */
+    @SerialName("gap") GAP,
 }
 
 @Serializable
@@ -242,11 +245,20 @@ data class TypingScreen(
     val answers: List<String>? = null,
     val fr: String? = null,
     val question: String? = null,
+    /** Avec `ask: gap` : la phrase arabe, où `{0}` marque ce que l'élève doit écrire. */
+    val sentence: String? = null,
+    /** Voyelles obligatoires : la réponse n'est juste que si ses harakat sont toutes là et justes. */
+    val harakat: Boolean = false,
+    /** Aide affichée sous la question (français, balisage `{ar|…}` permis). */
+    val hint: String? = null,
     override val instruction: String? = null,
     override val instructionAr: String? = null,
     override val context: ScreenContext? = null,
     override val explain: String? = null,
-) : Exercise
+) : Exercise {
+    /** La phrase complète, le trou rempli par [answer] (écrans `gap`). */
+    fun filled(answer: String): String = sentence?.replace("{0}", answer) ?: answer
+}
 
 @Serializable
 data class Statement(val fr: String, val ar: String? = null)

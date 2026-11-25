@@ -98,4 +98,26 @@ class AnswerMatcherTest {
         assertEquals("نَعَمْ.", r.expected)
         assertEquals("نَعَمْ، هٰذَا نَجْمٌ.", AnswerMatcher.check("لا", listOf("نَعَمْ، هٰذَا نَجْمٌ.", "نَعَمْ.")).expected)
     }
+
+    private fun strict(input: String, vararg answers: String) = AnswerMatcher.check(input, answers.toList(), strictHarakat = true)
+
+    @Test
+    fun `voyelles obligatoires - il faut toutes les harakat justes`() {
+        assertEquals(Verdict.CORRECT, strict("تُمْ", "تُمْ").verdict)
+        assertEquals(Verdict.WRONG, strict("تم", "تُمْ").verdict)
+        assertEquals(setOf(Remark.HARAKAT_REQUIRED), strict("تُم", "تُمْ").remarks)
+        assertEquals(Verdict.WRONG, strict("تَمْ", "تُمْ").verdict)
+        assertEquals(Verdict.WRONG, strict("كتب", "كَتَبَ").verdict)
+        assertEquals(Verdict.WRONG, strict("كَتَبُ", "كَتَبَ").verdict)
+    }
+
+    @Test
+    fun `voyelles obligatoires - écarts tolérés`() {
+        assertEquals(Verdict.CORRECT, strict("ذَهَبُوْا", "ذَهَبُوا").verdict, "sukūn sur une lettre de prolongation")
+        assertEquals(Verdict.CORRECT, strict("مُدَرِّسُونَ", "مُدَرِّسُونَ").verdict)
+        assertEquals(Verdict.CORRECT, strict("\u0645\u064F\u062F\u064E\u0631\u0650\u0651\u0633\u064F\u0648\u0646\u064E", "\u0645\u064F\u062F\u064E\u0631\u0651\u0650\u0633\u064F\u0648\u0646\u064E").verdict, "ordre shadda-voyelle indifférent")
+        assertEquals(Verdict.CORRECT, strict("كِتَاباً", "كِتَابًا").verdict, "tanwin sur l'alif")
+        assertEquals(Verdict.CORRECT_WITH_REMARK, strict("مَدْرَسَهُ", "مَدْرَسَةُ").verdict, "écart de lettre toléré")
+        assertEquals(Verdict.CORRECT, strict("مُعَلِّمِي", "مُعَلِّمُو", "مُعَلِّمِي").verdict, "deux réponses qui ne diffèrent que par les voyelles")
+    }
 }
