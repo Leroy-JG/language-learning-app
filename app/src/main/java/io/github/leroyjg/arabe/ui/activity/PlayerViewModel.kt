@@ -290,14 +290,16 @@ class PlayerViewModel(
             is PreparedTyping -> {
                 val r = p.check(typed)
                 val item = p.screen.item?.let { course.item(it) }
+                // Phrase à trou : on montre (et on lit) la phrase entière, le trou rempli.
+                val shown = p.screen.filled(r.expected)
                 val sound = when {
                     item != null -> Sound.OfItem(item)
-                    r.expected == p.answers.first() -> Sound.OfText(r.expected)
+                    r.expected == p.answers.first() -> Sound.OfText(shown)
                     else -> null
                 }
                 item?.let { recordItem(it.id, r.verdict != AnswerMatcher.Verdict.WRONG) }
                 Feedback(
-                    verdict = r.verdict, answerAr = r.expected, answerFr = p.translation, sound = sound,
+                    verdict = r.verdict, answerAr = shown, answerFr = p.translation, sound = sound,
                     remarks = r.remarks, explain = p.screen.explain,
                 )
             }

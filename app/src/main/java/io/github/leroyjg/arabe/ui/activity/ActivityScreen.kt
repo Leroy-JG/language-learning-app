@@ -459,7 +459,21 @@ private fun BottomArea(vm: PlayerViewModel, playback: Playback) {
             val exercise = vm.prepared != null
             // Les jeux qui se corrigent au fil des gestes n'ont pas de bouton « Vérifier ».
             val selfChecking = vm.prepared is PreparedMatch || vm.prepared is PreparedSort || vm.prepared is PreparedMemory
-            if (!selfChecking) {
+            val typing = vm.prepared as? PreparedTyping
+            if (typing != null) {
+                // Écrire : le bouton, puis le clavier arabe intégré (qui gère le bas de l'écran).
+                Column(Modifier.fillMaxWidth()) {
+                    Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
+                        BigButton(text = stringResource(R.string.check), enabled = vm.canCheck, onClick = { vm.check() })
+                    }
+                    ArabicKeyboard(
+                        text = vm.typed,
+                        onTextChange = { vm.typed = it },
+                        punctuation = typing.answers.any { a -> a.trim().any { it == ' ' || it in "،؟!.:«»؛" } },
+                        harakatRequired = typing.screen.harakat,
+                    )
+                }
+            } else if (!selfChecking) {
                 Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp)) {
                     BigButton(
                         text = stringResource(if (exercise) R.string.check else R.string.continue_),

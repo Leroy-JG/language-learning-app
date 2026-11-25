@@ -115,6 +115,12 @@ def order(fr_, answers, punct=None, distractors=None, explain=None, instruction=
 def typ_item(item): return {"type": "typing", "ask": "fr", "item": item}
 def typ_fr(fr_, answers, explain=None, context=None): return _extra({"type": "typing", "ask": "fr", "fr": fr_, "answers": answers}, None, context, explain)
 def typ_audio(fr_, answers, explain=None): return _extra({"type": "typing", "ask": "audio", "fr": fr_, "answers": answers}, None, None, explain)
+def typ_gap(sentence, answers, fr_, harakat=False, hint=None, instruction=None, explain=None, context=None):
+    """Phrase arabe à trou à écrire au clavier (`{0}` = ce qui manque : un mot, une fin de mot…)."""
+    d = {"type": "typing", "ask": "gap", "sentence": sentence, "answers": answers, "fr": fr_}
+    if harakat: d["harakat"] = True
+    if hint: d["hint"] = hint
+    return _extra(d, instruction, context, explain)
 def typ_q(question, answers, fr_, context=None, instruction=None, explain=None):
     d = {"type": "typing", "ask": "question", "question": question, "answers": answers, "fr": fr_}
     return _extra(d, instruction, context, explain)

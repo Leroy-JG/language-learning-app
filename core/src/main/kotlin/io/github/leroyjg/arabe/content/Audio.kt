@@ -66,7 +66,7 @@ object Audio {
             is OrderScreen -> add(orderSentence(screen))
             is TypingScreen -> {
                 add(screen.question)
-                add(screen.answers?.firstOrNull())
+                add(screen.answers?.firstOrNull()?.let { screen.filled(it) })
             }
             is TrueFalseScreen -> add(screen.statement.ar)
             is QuestionScreen -> {

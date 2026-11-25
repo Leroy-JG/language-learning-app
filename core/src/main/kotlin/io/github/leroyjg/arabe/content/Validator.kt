@@ -1,5 +1,6 @@
 package io.github.leroyjg.arabe.content
 
+import io.github.leroyjg.arabe.arabic.AnswerMatcher
 import io.github.leroyjg.arabe.arabic.ArabicScript
 import io.github.leroyjg.arabe.arabic.Markup
 
@@ -465,9 +466,28 @@ class Validator(
             screen.answers?.let { answers ->
                 if (answers.isEmpty()) err(w, "answers vide")
                 if (screen.fr == null) err(w, "fr obligatoire avec answers") else fr("$w.fr", screen.fr)
-                answers.forEach { ar("$w.answers", it) }
-                if (answers.map { letters(it) }.toSet().size != answers.size) err(w, "réponses en double")
+                answers.forEach { ar("$w.answers", it, playable = screen.ask != TypingAsk.GAP) }
+                // Voyelles obligatoires : deux réponses peuvent ne différer que par leurs harakat.
+                val keys = answers.map { if (screen.harakat) AnswerMatcher.prepare(it) else letters(it) }
+                if (keys.toSet().size != answers.size) err(w, "réponses en double")
+                if (screen.harakat && answers.any { a -> a.none { ArabicScript.isHarakah(it) } }) {
+                    err(w, "voyelles obligatoires : une réponse sans harakat")
+                }
             }
+            if ((screen.sentence != null) != (screen.ask == TypingAsk.GAP)) {
+                err(w, "sentence présent si et seulement si ask vaut gap")
+            }
+            screen.sentence?.let { sentence ->
+                if (screen.item != null) err(w, "item impossible avec ask gap")
+                if (Regex("""\{(\d+)\}""").findAll(sentence).map { it.value }.toList() != listOf("{0}")) {
+                    err(w, "sentence doit contenir un seul trou {0}")
+                }
+                screen.answers?.forEach { a ->
+                    if (a.none { ArabicScript.isLetter(it) }) err(w, "le trou doit contenir au moins une lettre : « $a »")
+                    ar("$w.sentence", screen.filled(a), playable = a == screen.answers.first())
+                }
+            }
+            screen.hint?.let { fr("$w.hint", it) }
         }
 
         fun checkQuestion(w: String, screen: QuestionScreen, type: ActivityType) {
