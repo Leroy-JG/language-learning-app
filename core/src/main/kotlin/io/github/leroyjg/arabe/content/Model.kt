@@ -114,6 +114,11 @@ data class ActivityFile(
     val title: String,
     /** Image de la leçon dans le parcours (nom d'icône) ; sinon le symbole de son type. */
     val icon: String? = null,
+    /**
+     * Les voyelles restent affichées dans toute l'activité, même si l'élève a choisi de les masquer : la leçon porte
+     * sur elles (morphologie : `فَعِلَ` / `فَعُلَ`). Voir aussi [needsHarakat] (décision écran par écran).
+     */
+    val keepHarakat: Boolean = false,
     val screens: List<Screen>,
 )
 

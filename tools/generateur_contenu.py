@@ -197,6 +197,8 @@ def activity(name, type_, title, icon, screens):
         out.append(d)
     obj = {"id": f"{CH}.{name}", "type": type_, "title": title}
     if icon: obj["icon"] = icon
+    # Cours de sarf : la leçon porte sur les voyelles (فَعِلَ / فَعُلَ), l'app ne les masque jamais.
+    if _NIVEAU.startswith("sarf"): obj["keepHarakat"] = True
     obj["screens"] = out
     write(f"{name}.json", obj)
     return obj

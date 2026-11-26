@@ -49,5 +49,8 @@ modèle de page réutilisé), non versionné (droits d'auteur). Tout le contenu 
   l'app ne masque plus les voyelles des cases données d'un `fill_table` ni de la question d'une saisie quand les voyelles sont obligatoires (`TableViews.kt`, `ScreenContents.kt`) ;
   « toutes dépouillées » (quiz) reformulé ; un mot sur le présent qui ne se devine pas (`practice-1`) ; « portes » (`أَبْوَابٌ`) rappelé dans `revue-2` ; la hamza de liaison qui tombe avec la hamza de `أَكَلَ` et `أَخَذَ` ;
   « singulier » ajouté au dictionnaire ; `أَبْنِيَةٌ` : « les formes des mots ».
-  **Limite connue, non traitée** : avec l'option « masquer les voyelles », les énoncés `question` et `true_false` qui parlent d'une voyelle (comme au tome 3, chapitre 16) perdent leurs voyelles ; ce n'est pas propre à ce chapitre.
+  **Limite des voyelles masquées, traitée** : avec l'option « masquer les voyelles », un écran dont la réponse dépend d'une voyelle les perdait. Deux garde-fous,
+  dans toute l'app : (1) un écran dont la consigne, l'énoncé, l'aide ou les choix français parlent d'une voyelle (« voyelle », « kasra », « fatha », « damma », « sukūn »,
+  « shadda », « harakat », « tanwin ») ou dont la saisie exige les voyelles garde les siennes (`needsHarakat`, `core/.../content/HarakatNeed.kt`, testé ; `ScreenBody`) ;
+  (2) une activité peut le demander en bloc (`keepHarakat`, `ActivityFile`) : le générateur le met sur toutes les activités du cours de sarf (chapitres 1 et 2).
   Non repris : `فَعَى` comme mesure du passé de `سَعَى` (seul `فَعَلَ`, usage des ouvrages de sarf).

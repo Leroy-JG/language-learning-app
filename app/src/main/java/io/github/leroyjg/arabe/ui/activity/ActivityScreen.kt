@@ -93,8 +93,10 @@ import io.github.leroyjg.arabe.content.DialogueScreen
 import io.github.leroyjg.arabe.content.Exercise
 import io.github.leroyjg.arabe.content.Immersion
 import io.github.leroyjg.arabe.content.PresentScreen
+import io.github.leroyjg.arabe.content.Screen
 import io.github.leroyjg.arabe.content.TipScreen
 import io.github.leroyjg.arabe.content.isGraded
+import io.github.leroyjg.arabe.content.needsHarakat
 import io.github.leroyjg.arabe.data.ProgressRepository
 import io.github.leroyjg.arabe.data.ReviewRepository
 import io.github.leroyjg.arabe.data.Settings
@@ -161,8 +163,10 @@ fun ActivityScreen(activityId: String, onClose: () -> Unit) {
                 }
             }
             // Dans un quiz noté, les voyelles sont toujours affichées : beaucoup de questions portent dessus.
+            // Une activité de morphologie peut aussi le demander (`keepHarakat`) ; les écrans qui parlent d'une voyelle
+            // la gardent un par un (voir ScreenBody).
             val prefs = LocalReadingPrefs.current
-            val shown = if (activity.file.type.isGraded && prefs.hideHarakat) prefs.copy(hideHarakat = false) else prefs
+            val shown = if ((activity.file.type.isGraded || activity.file.keepHarakat) && prefs.hideHarakat) prefs.copy(hideHarakat = false) else prefs
             // Consignes par défaut en arabe selon le palier d'immersion du chapitre et le réglage.
             val settings by container.settings.state.collectAsStateWithLifecycle()
             val immersion = ready.course.chapter(activity.chapterId)?.file?.immersion ?: 0
@@ -402,6 +406,14 @@ private fun ComboBadge(combo: Int) {
 @Composable
 private fun ScreenBody(vm: PlayerViewModel, playback: Playback) {
     val screen = vm.screen ?: return
+    // Un écran dont la réponse dépend des voyelles les garde, même si l'élève a choisi de les masquer.
+    val prefs = LocalReadingPrefs.current
+    val shown = if (prefs.hideHarakat && screen.needsHarakat()) prefs.copy(hideHarakat = false) else prefs
+    CompositionLocalProvider(LocalReadingPrefs provides shown) { ScreenBodyContent(vm, playback, screen) }
+}
+
+@Composable
+private fun ScreenBodyContent(vm: PlayerViewModel, playback: Playback, screen: Screen) {
     when (val p = vm.prepared) {
         is PreparedMcq -> McqContent(p, vm, playback)
         is PreparedMatch -> MatchContent(p, vm, playback)

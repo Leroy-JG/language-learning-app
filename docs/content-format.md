@@ -229,6 +229,12 @@ dont un écran `present` te l'a montré (voir §12).
   `test` et `exam` sont les **défis notés** (repris des quiz du professeur, voir §9.15).
 - `icon` (facultatif) : image de l'activité dans le parcours de l'accueil ; sinon le symbole de
   son type. Une activité `quiz` s'affiche toujours comme la carte « Bilan du chapitre ».
+- `keepHarakat` (facultatif, `false` par défaut) : `true` quand la leçon porte sur les voyelles (morphologie :
+  `فَعِلَ` / `فَعُلَ`) ; l'app n'y masque jamais les voyelles, même si l'élève a choisi de les masquer dans les
+  réglages (comme dans un défi noté). Le générateur le met sur toutes les activités du cours de sarf (`sarf-*`).
+  Indépendamment de ce champ, **chaque écran** qui parle d'une voyelle garde ses voyelles : consigne, énoncé,
+  aide ou choix français qui contiennent « voyelle », « kasra », « fatha », « damma », « sukūn », « shadda »,
+  « harakat » ou « tanwin », saisie ou tableau avec `harakat: true` (`needsHarakat`, `content/HarakatNeed.kt`).
 - Dans l'app, un chapitre s'appelle « Chapitre N » et chacune de ses activités est une « leçon »
   du parcours. Toutes les leçons sont ouvertes ; la leçon proposée est la première non terminée.
 - Une activité `grammar` est un **point de grammaire** dans l'onglet Réviser : ses exercices
