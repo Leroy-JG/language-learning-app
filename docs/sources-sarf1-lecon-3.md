@@ -59,3 +59,8 @@ non versionné (droits d'auteur). Tout le contenu des tomes 1 à 4 est considér
   Quatre questions « quelle mesure ? » sont posées en arabe avec aide française (`hint`).
 - **Contrôles faits** : `./gradlew -p core test validateContent`, `tools/controle_qualite.py l03` (aucun avertissement), `tools/controle_translit.py`, contrôle du rythme (jamais plus de trois présentations ni trois exercices du même type d'affilée, 8 à 16 écrans,
   finir sur une production ou un jeu) et de l'ordre d'enseignement (script hors du dépôt : seuls les mots d'une réponse à écrire, deux distracteurs de participe et la phrase du professeur citée en exemple sont absents du reste du cours).
+- **Relecture** (trois relecteurs indépendants : arabe, exercices, français et pédagogie). Arabe : aucune erreur. Corrections reprises : la glose de `قَاتَلَ` dans un `spot` de `revue-1` (« il a combattu »,
+  pas « il a écrit à ») ; `تَقَاتَلَ` : « se sont battus » (pas « entretués ») ; `أَدْخَلَ` retiré du rangement des sens d'`أَفْعَلَ` (`دَخَلَ` se construit déjà avec un complément direct, et « faire entrer » évoque
+  l'autre catégorie) ; catégorie « une personne seule » remplacée par « sans participation » (`قَتَلَ` suppose une victime) ; « en général » devant la règle de `تَفْعِلَةٌ` ; la note sur les deux noms d'action de `فَاعَلَ`
+  dit que `مُفَاعَلَةٌ` est le modèle régulier ; le tableau de `grammar-2` demande `مُفَاعَلَةٌ` (indiqué dans l'aide) ; le sixième modèle (`وَرِثَ يَرِثُ`) est rappelé sous le tableau de `revue-1`. Non repris : l'ordre
+  « objet avant sujet » dans `order` (non standard pour un élève) et les noms d'action rares `قِبَالٌ`, `جِلَاسٌ`.
