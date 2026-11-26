@@ -170,6 +170,15 @@ def render_screen(sc, screens_by_id):
                 + (f'<div class="muted">{prompt}</div>' if sc["ask"] != "fr" else "")
                 + ('<div>🔒 voyelles obligatoires</div>' if sc.get("harakat") else "")
                 + (f'<div class="muted">💡 {fr(sc["hint"])}</div>' if sc.get("hint") else ""))
+    elif t == "fill_table":
+        head = "".join(f"<th>{ar(c)}</th>" for c in sc["columns"])
+        def cell(c):
+            return ar(c["given"]) if "given" in c else "✅ " + " / ".join(ar(a) for a in c["answers"])
+        trs = "".join("<tr>" + "".join(f"<td>{cell(c)}</td>" for c in row["cells"])
+                      + (f'<td class="muted">{fr(row["fr"])}</td>' if row.get("fr") else "") + "</tr>" for row in sc["rows"])
+        body = (f'<div>Remplir le tableau (colonnes de droite à gauche)</div><table dir="rtl"><tr>{head}</tr>{trs}</table>'
+                + ('<div>🔒 voyelles obligatoires</div>' if sc.get("harakat") else "")
+                + (f'<div class="muted">💡 {fr(sc["hint"])}</div>' if sc.get("hint") else ""))
     elif t == "true_false":
         st = sc["statement"]
         stxt = f'{ar(st["ar"])} <span class="muted">({fr(st["fr"])})</span>' if "ar" in st else fr(st["fr"])

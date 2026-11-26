@@ -27,7 +27,7 @@ def fr(s):
 
 def conv(o, key=None):
     if isinstance(o, str):
-        return o if key in ("ar", "id", "sentence", "answers", "words", "options", "distractors", "synonyms", "antonyms") else fr(o)
+        return o if key in ("ar", "id", "sentence", "answers", "words", "options", "distractors", "synonyms", "antonyms", "given", "columns") else fr(o)
     if isinstance(o, list):
         return [conv(x, key) for x in o]
     if isinstance(o, dict):
@@ -118,6 +118,21 @@ def typ_audio(fr_, answers, explain=None): return _extra({"type": "typing", "ask
 def typ_gap(sentence, answers, fr_, harakat=False, hint=None, instruction=None, explain=None, context=None):
     """Phrase arabe à trou à écrire au clavier (`{0}` = ce qui manque : un mot, une fin de mot…)."""
     d = {"type": "typing", "ask": "gap", "sentence": sentence, "answers": answers, "fr": fr_}
+    if harakat: d["harakat"] = True
+    if hint: d["hint"] = hint
+    return _extra(d, instruction, context, explain)
+def tbl_fill(columns, rows, harakat=True, hint=None, instruction=None, explain=None, context=None):
+    """Tableau à remplir (cours de sarf). `columns` : en-têtes arabes (la première colonne s'affiche à droite).
+    `rows` : une liste de lignes ; une ligne est une liste de cases, ou un couple (cases, traduction française).
+    Une case est un mot arabe (donné) ou une liste de réponses justes (à écrire, la première est montrée à la correction) :
+        tbl_fill(["الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ"], [(["كَتَبَ", ["يَكْتُبُ"], ["اُكْتُبْ"]], "écrire")])"""
+    def cell(c): return {"answers": list(c)} if isinstance(c, (list, tuple)) else {"given": c}
+    def row(r):
+        cells, fr_ = r if (len(r) == 2 and isinstance(r[1], str) and isinstance(r[0], (list, tuple))) else (r, None)
+        d = {"cells": [cell(c) for c in cells]}
+        if fr_: d["fr"] = fr_
+        return d
+    d = {"type": "fill_table", "columns": columns, "rows": [row(r) for r in rows]}
     if harakat: d["harakat"] = True
     if hint: d["hint"] = hint
     return _extra(d, instruction, context, explain)

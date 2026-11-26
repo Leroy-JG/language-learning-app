@@ -15,6 +15,7 @@ import io.github.leroyjg.arabe.content.QuestionScreen
 import io.github.leroyjg.arabe.content.SortScreen
 import io.github.leroyjg.arabe.content.SpotScreen
 import io.github.leroyjg.arabe.content.TrueFalseScreen
+import io.github.leroyjg.arabe.content.FillTableScreen
 import io.github.leroyjg.arabe.content.TypingScreen
 import kotlin.random.Random
 import kotlin.test.Test
@@ -156,6 +157,7 @@ class EngineTest {
                     is FillGapScreen -> factory.fillGap(s).check(s.gaps.map { it.answers.first() })
                     is OrderScreen -> factory.order(s).let { p -> p.tokens.sorted() == (s.answers.first() + s.distractors.orEmpty()).sorted() && p.check(s.answers.first()) }
                     is TypingScreen -> factory.typing(s).let { p -> p.answers.all { p.check(it).verdict == Verdict.CORRECT } }
+                    is FillTableScreen -> factory.table(s).let { p -> p.verdict(p.check(p.writable.map { it.answers.first() })) == Verdict.CORRECT }
                     is TrueFalseScreen -> factory.trueFalse(s).check(s.answer)
                     is QuestionScreen -> factory.question(s).let { it.check(it.correctPosition) }
                     is MultiScreen -> factory.multi(s).let { it.check(it.correctPositions) }

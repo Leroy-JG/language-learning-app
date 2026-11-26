@@ -30,6 +30,7 @@ import io.github.leroyjg.arabe.content.SpotScreen
 import io.github.leroyjg.arabe.content.TipScreen
 import io.github.leroyjg.arabe.content.isGraded
 import io.github.leroyjg.arabe.content.TrueFalseScreen
+import io.github.leroyjg.arabe.content.FillTableScreen
 import io.github.leroyjg.arabe.content.TypingScreen
 import io.github.leroyjg.arabe.engine.ActivitySession
 import io.github.leroyjg.arabe.engine.ExerciseFactory
@@ -46,6 +47,7 @@ import io.github.leroyjg.arabe.engine.PreparedQuestion
 import io.github.leroyjg.arabe.engine.PreparedSort
 import io.github.leroyjg.arabe.engine.PreparedSpot
 import io.github.leroyjg.arabe.engine.PreparedTrueFalse
+import io.github.leroyjg.arabe.engine.PreparedTable
 import io.github.leroyjg.arabe.engine.PreparedTyping
 import io.github.leroyjg.arabe.engine.QUIZ_PASS_SCORE
 import io.github.leroyjg.arabe.engine.TestScoring
@@ -181,6 +183,12 @@ class PlayerViewModel(
     /** Repérer : mots sélectionnés. */
     val spotSelected = mutableStateListOf<Int>()
 
+    /** Tableau à remplir : la saisie de chaque case à écrire, la case active et la correction case par case. */
+    val tableInputs = mutableStateListOf<String>()
+    var tableFocus by mutableIntStateOf(0)
+    var tableResults by mutableStateOf<List<AnswerMatcher.Result>?>(null)
+        private set
+
     /** Écrire un mot : étiquettes touchées, dans l'ordre. */
     val buildPicked = mutableStateListOf<Int>()
 
@@ -218,6 +226,10 @@ class PlayerViewModel(
         prepared = current?.let { prepare(it) }
         gapFill.clear()
         (prepared as? PreparedFillGap)?.let { p -> repeat(p.gapCount) { gapFill.add(null) } }
+        tableInputs.clear()
+        tableFocus = 0
+        tableResults = null
+        (prepared as? PreparedTable)?.let { p -> repeat(p.writable.size) { tableInputs.add("") } }
         turn++
         if (current == null) finish()
     }
@@ -228,6 +240,7 @@ class PlayerViewModel(
         is FillGapScreen -> factory.fillGap(screen)
         is OrderScreen -> factory.order(screen)
         is TypingScreen -> factory.typing(screen)
+        is FillTableScreen -> factory.table(screen)
         is TrueFalseScreen -> factory.trueFalse(screen)
         is QuestionScreen -> factory.question(screen)
         is MultiScreen -> factory.multi(screen)
@@ -244,6 +257,7 @@ class PlayerViewModel(
             is PreparedMcq, is PreparedQuestion -> choice != null
             is PreparedMulti -> multiSelected.isNotEmpty()
             is PreparedTyping -> typed.isNotBlank()
+            is PreparedTable -> tableInputs.all { it.isNotBlank() }
             is PreparedTrueFalse -> trueFalseChoice != null
             is PreparedFillGap -> gapFill.all { it != null }
             is PreparedOrder -> orderPicked.isNotEmpty()
@@ -301,6 +315,15 @@ class PlayerViewModel(
                 Feedback(
                     verdict = r.verdict, answerAr = shown, answerFr = p.translation, sound = sound,
                     remarks = r.remarks, explain = p.screen.explain,
+                )
+            }
+            is PreparedTable -> {
+                val results = p.check(tableInputs.toList())
+                tableResults = results
+                Feedback(
+                    verdict = p.verdict(results),
+                    remarks = results.flatMap { it.remarks }.toSet(),
+                    explain = p.screen.explain,
                 )
             }
             is PreparedFillGap -> Feedback(
