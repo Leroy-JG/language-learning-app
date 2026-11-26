@@ -119,10 +119,10 @@ private fun AutoPlay(key: Any, playback: Playback, sound: Sound?) {
 
 /** Arabe en grand avec son bouton d'écoute. */
 @Composable
-private fun SpokenArabic(text: String, onPlay: () -> Unit, size: Int = 34) {
+private fun SpokenArabic(text: String, onPlay: () -> Unit, size: Int = 34, keepHarakat: Boolean = false) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         SpeakerButton(onClick = onPlay)
-        ArabicText(text, size = size.sp, modifier = Modifier.weight(1f, fill = false))
+        ArabicText(text, size = size.sp, modifier = Modifier.weight(1f, fill = false), keepHarakat = keepHarakat)
     }
 }
 
@@ -772,7 +772,7 @@ fun TypingContent(p: PreparedTyping, vm: PlayerViewModel, playback: Playback) {
         when (screen.ask) {
             TypingAsk.FR -> RichText(p.translation, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
             TypingAsk.AUDIO -> BigPlayButton(onClick = { promptSound?.let { playback.play(it) } })
-            TypingAsk.QUESTION -> screen.question?.let { q -> SpokenArabic(q, onPlay = { playback.play(Sound.OfText(q)) }, size = 32) }
+            TypingAsk.QUESTION -> screen.question?.let { q -> SpokenArabic(q, onPlay = { playback.play(Sound.OfText(q)) }, size = 32, keepHarakat = screen.harakat) }
             TypingAsk.GAP -> GapSentence(screen.sentence.orEmpty(), p.translation, vm.typed, active, keepHarakat = screen.harakat)
         }
         if (screen.ask != TypingAsk.GAP) AnswerField(vm.typed, active)

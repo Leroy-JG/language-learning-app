@@ -44,3 +44,10 @@ modèle de page réutilisé), non versionné (droits d'auteur). Tout le contenu 
 - **Consignes arabes** : deux formules ajoutées à `tools/consignes_arabes.py` (la question du professeur, au pluriel et au singulier) ; les autres consignes
   nouvelles restent en français, comme au chapitre 1.
 - **Hors du PDF** : l'exemple `اُكْرُمْ` (« sois généreux ! ») et `اِشْرَبْ` (« bois ! ») du tableau de l'impératif sont des compléments.
+- **Relecture** (trois relecteurs : arabe, exercices, français et pédagogie). Arabe : aucune erreur. Corrections reprises : cinq saisies dont la voyelle est l'enjeu
+  (`ضَرَبَ` → `يَضْرِبُ`, `يَشْرَبُ` → `اِشْرَبْ`, `يَفْتَحُ` → `اِفْتَحْ`, `نَعُمَ` → `يَنْعُمُ`, `يَذْهَبُ` → `اِذْهَبْ`) exigent les voyelles (`harakat: true`, sinon une voyelle fausse était acceptée « avec remarque ») ;
+  l'app ne masque plus les voyelles des cases données d'un `fill_table` ni de la question d'une saisie quand les voyelles sont obligatoires (`TableViews.kt`, `ScreenContents.kt`) ;
+  « toutes dépouillées » (quiz) reformulé ; un mot sur le présent qui ne se devine pas (`practice-1`) ; « portes » (`أَبْوَابٌ`) rappelé dans `revue-2` ; la hamza de liaison qui tombe avec la hamza de `أَكَلَ` et `أَخَذَ` ;
+  « singulier » ajouté au dictionnaire ; `أَبْنِيَةٌ` : « les formes des mots ».
+  **Limite connue, non traitée** : avec l'option « masquer les voyelles », les énoncés `question` et `true_false` qui parlent d'une voyelle (comme au tome 3, chapitre 16) perdent leurs voyelles ; ce n'est pas propre à ce chapitre.
+  Non repris : `فَعَى` comme mesure du passé de `سَعَى` (seul `فَعَلَ`, usage des ouvrages de sarf).

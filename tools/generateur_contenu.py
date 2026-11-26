@@ -136,8 +136,9 @@ def tbl_fill(columns, rows, harakat=True, hint=None, instruction=None, explain=N
     if harakat: d["harakat"] = True
     if hint: d["hint"] = hint
     return _extra(d, instruction, context, explain)
-def typ_q(question, answers, fr_, context=None, instruction=None, explain=None):
+def typ_q(question, answers, fr_, context=None, instruction=None, explain=None, harakat=False):
     d = {"type": "typing", "ask": "question", "question": question, "answers": answers, "fr": fr_}
+    if harakat: d["harakat"] = True
     return _extra(d, instruction, context, explain)
 
 def tf(statement, answer, context=None, explain=None):
