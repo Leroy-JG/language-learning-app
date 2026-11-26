@@ -1,0 +1,133 @@
+{
+  "id": "sarf-1.l02.practice-1",
+  "type": "grammar",
+  "title": "L'exercice du professeur (1)",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l02.practice-1#1",
+      "type": "tip",
+      "title": "L'exercice 1 du professeur",
+      "blocks": [
+        { "type": "paragraph", "text": "Le professeur donne sept verbes et pose la question :" },
+        {
+          "type": "example",
+          "ar": "مَا أَوْزَانُ هٰذِهِ الْأَفْعَالِ فِي الْمَاضِي وَالْمُضَارِعِ وَالْأَمْرِ؟",
+          "fr": "Quelles sont les mesures de ces verbes au passé, au présent et à l'impératif ?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Son exemple : {ar|كَتَبَ} = {ar|فَعَلَ} {ar|يَفْعُلُ} {ar|اُفْعُلْ}. Pour chaque verbe, regarde la voyelle de la {ar|عَيْنُ} au passé, puis au présent ; l'impératif se déduit du présent. Avec un verbe en {ar|فَعَلَ}, le présent ne se devine pas : on l'apprend avec le verbe ({ar|جَلَسَ يَجْلِسُ}). Ici, quatre verbes ; les trois autres, un peu plus délicats, sont dans l'activité suivante."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l02.practice-1#2",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|عَلِمَ}, quelle voyelle porte le {ar|ل} (la {ar|عَيْنُ}) ?" },
+      "choices": [ { "fr": "une kasra" }, { "fr": "une fatha" }, { "fr": "une damma" } ],
+      "answer": 0,
+      "explain": "{ar|عَلِمَ} : {ar|ع} (fatha), {ar|ل} (kasra), {ar|م}. C'est donc {ar|فَعِلَ}."
+    },
+    {
+      "id": "sarf-1.l02.practice-1#3",
+      "type": "fill_table",
+      "columns": ["الْفِعْلُ", "الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "عَلِمَ" },
+            { "answers": ["فَعِلَ"] },
+            { "answers": ["يَفْعَلُ"] },
+            { "answers": ["اِفْعَلْ"] }
+          ],
+          "fr": "il a su"
+        },
+        {
+          "cells": [
+            { "given": "نَعُمَ" },
+            { "answers": ["فَعُلَ"] },
+            { "answers": ["يَفْعُلُ"] },
+            { "answers": ["اُفْعُلْ"] }
+          ],
+          "fr": "il a été doux"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris les trois mesures de chaque verbe, avec leurs voyelles.",
+      "instruction": "Quelles sont les mesures de ces verbes au passé, au présent et à l'impératif ?",
+      "instructionAr": "مَا أَوْزَانُ هٰذِهِ الْأَفْعَالِ فِي الْمَاضِي وَالْمُضَارِعِ وَالْأَمْرِ؟",
+      "explain": "{ar|عَلِمَ يَعْلَمُ} : {ar|فَعِلَ} {ar|يَفْعَلُ}, impératif {ar|اِعْلَمْ} = {ar|اِفْعَلْ}. {ar|نَعُمَ يَنْعُمُ} : {ar|فَعُلَ} {ar|يَفْعُلُ}, impératif {ar|اُنْعُمْ} = {ar|اُفْعُلْ}."
+    },
+    {
+      "id": "sarf-1.l02.practice-1#4",
+      "type": "true_false",
+      "statement": { "fr": "Le passé {ar|نَعُمَ} est sur {ar|فَعُلَ} : son présent a donc une damma sur la {ar|عَيْنُ}." },
+      "answer": true,
+      "explain": "Un verbe de la mesure {ar|فَعُلَ} a toujours le présent {ar|يَفْعُلُ} : {ar|يَنْعُمُ}."
+    },
+    {
+      "id": "sarf-1.l02.practice-1#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "يَفْتَحُ",
+      "answers": ["اِفْتَحْ"],
+      "fr": "Ouvre ! (l'impératif de ce verbe)",
+      "harakat": true,
+      "instruction": "Écris l'impératif de ce verbe.",
+      "instructionAr": "اُكْتُبْ فِعْلَ الْأَمْرِ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Le présent {ar|يَفْتَحُ} a une fatha : l'impératif commence par une kasra, {ar|اِفْتَحْ}."
+    },
+    {
+      "id": "sarf-1.l02.practice-1#6",
+      "type": "fill_table",
+      "columns": ["الْفِعْلُ", "الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "فَقُهَ" },
+            { "answers": ["فَعُلَ"] },
+            { "answers": ["يَفْعُلُ"] },
+            { "answers": ["اُفْعُلْ"] }
+          ],
+          "fr": "il est devenu juriste"
+        },
+        {
+          "cells": [
+            { "given": "جَلَسَ" },
+            { "answers": ["فَعَلَ"] },
+            { "answers": ["يَفْعِلُ"] },
+            { "answers": ["اِفْعِلْ"] }
+          ],
+          "fr": "il s'est assis"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris les trois mesures de chaque verbe, avec leurs voyelles.",
+      "instruction": "Quelles sont les mesures de ces verbes au passé, au présent et à l'impératif ?",
+      "instructionAr": "مَا أَوْزَانُ هٰذِهِ الْأَفْعَالِ فِي الْمَاضِي وَالْمُضَارِعِ وَالْأَمْرِ؟",
+      "explain": "{ar|فَقُهَ يَفْقُهُ} : {ar|فَعُلَ} {ar|يَفْعُلُ}, impératif {ar|اُفْقُهْ} = {ar|اُفْعُلْ}. {ar|جَلَسَ يَجْلِسُ} : {ar|فَعَلَ} {ar|يَفْعِلُ}, impératif {ar|اِجْلِسْ} = {ar|اِفْعِلْ}."
+    },
+    {
+      "id": "sarf-1.l02.practice-1#7",
+      "type": "question",
+      "prompt": { "fr": "Quel verbe a le passé {ar|فَعَلَ} et le présent {ar|يَفْعِلُ} ?" },
+      "choices": [ { "ar": "جَلَسَ" }, { "ar": "عَلِمَ" }, { "ar": "نَعُمَ" } ],
+      "answer": 0,
+      "explain": "{ar|جَلَسَ يَجْلِسُ} : fatha au passé, kasra au présent. {ar|عَلِمَ} est sur {ar|فَعِلَ} et {ar|نَعُمَ} sur {ar|فَعُلَ}."
+    },
+    {
+      "id": "sarf-1.l02.practice-1#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "نَعُمَ",
+      "answers": ["يَنْعُمُ", "هُوَ يَنْعُمُ"],
+      "fr": "il est doux (le présent de ce verbe)",
+      "harakat": true,
+      "instruction": "Écris le présent de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|نَعُمَ} est sur {ar|فَعُلَ} : le présent a une damma, {ar|يَنْعُمُ}."
+    }
+  ]
+}

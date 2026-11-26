@@ -136,8 +136,9 @@ def tbl_fill(columns, rows, harakat=True, hint=None, instruction=None, explain=N
     if harakat: d["harakat"] = True
     if hint: d["hint"] = hint
     return _extra(d, instruction, context, explain)
-def typ_q(question, answers, fr_, context=None, instruction=None, explain=None):
+def typ_q(question, answers, fr_, context=None, instruction=None, explain=None, harakat=False):
     d = {"type": "typing", "ask": "question", "question": question, "answers": answers, "fr": fr_}
+    if harakat: d["harakat"] = True
     return _extra(d, instruction, context, explain)
 
 def tf(statement, answer, context=None, explain=None):
@@ -196,6 +197,8 @@ def activity(name, type_, title, icon, screens):
         out.append(d)
     obj = {"id": f"{CH}.{name}", "type": type_, "title": title}
     if icon: obj["icon"] = icon
+    # Cours de sarf : la leçon porte sur les voyelles (فَعِلَ / فَعُلَ), l'app ne les masque jamais.
+    if _NIVEAU.startswith("sarf"): obj["keepHarakat"] = True
     obj["screens"] = out
     write(f"{name}.json", obj)
     return obj

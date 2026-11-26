@@ -1,0 +1,118 @@
+{
+  "id": "sarf-1.l02.grammar-3",
+  "type": "grammar",
+  "title": "Chercher un mot dans le dictionnaire",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l02.grammar-3#1",
+      "type": "tip",
+      "title": "Où chercher un mot ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne un conseil pratique, qui sert tout de suite à la balance : pour trouver un mot dans un dictionnaire, il faut retrouver sa **racine**."
+        },
+        {
+          "type": "resume",
+          "ar": "الْقَوَامِيسُ الْعَرَبِيَّةُ مُرَتَّبَةٌ عَلَى أُصُولِ الْكَلِمَاتِ.",
+          "fr": "Les dictionnaires arabes sont classés par la racine des mots."
+        },
+        {
+          "type": "paragraph",
+          "text": "Pour trouver {ar|تَكَاتَبَ}, par exemple, on ne cherche pas à la lettre {ar|ت} : on cherche à {ar|كَتَبَ}. En général, un dictionnaire présente la racine par le verbe dépouillé, au passé, à la 3ᵉ personne du masculin singulier."
+        },
+        {
+          "type": "table",
+          "header": ["Mot rencontré", "Où le chercher", "Ce qu'on retire"],
+          "rows": [
+            ["{ar|تَكَاتَبَ}", "{ar|كَتَبَ}", "le {ar|ت} et l'alif"],
+            ["{ar|اِسْتَكْتَبَ}", "{ar|كَتَبَ}", "{ar|اِسْتَ}"],
+            ["{ar|مَكْتَبٌ}", "{ar|كَتَبَ}", "le {ar|م}"],
+            ["{ar|كِتَابٌ}", "{ar|كَتَبَ}", "l'alif"],
+            ["{ar|قَائِلٌ}", "{ar|قَالَ}", "l'alif ; la hamza remplace le {ar|و} de la racine {ar|ق} {ar|و} {ar|ل}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "C'est à cela que sert la balance : elle t'apprend à retirer les lettres ajoutées pour retrouver la racine."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l02.grammar-3#2",
+      "type": "question",
+      "prompt": { "fr": "Sous quel verbe cherches-tu {ar|تَكَاتَبَ} dans un dictionnaire ?" },
+      "choices": [ { "ar": "كَتَبَ" }, { "ar": "كَسَرَ" }, { "ar": "دَرَسَ" } ],
+      "answer": 0,
+      "explain": "La racine de {ar|تَكَاتَبَ} est {ar|ك} {ar|ت} {ar|ب} : on le cherche à {ar|كَتَبَ}."
+    },
+    {
+      "id": "sarf-1.l02.grammar-3#3",
+      "type": "sort",
+      "categories": [ { "ar": "كَتَبَ" }, { "ar": "دَرَسَ" }, { "ar": "كَسَرَ" } ],
+      "cards": [
+        { "ar": "كِتَابٌ", "category": 0 },
+        { "ar": "مَكْتَبٌ", "category": 0 },
+        { "ar": "مَدْرَسَةٌ", "category": 1 },
+        { "ar": "مُدَرِّسٌ", "category": 1 },
+        { "ar": "اِنْكَسَرَ", "category": 2 },
+        { "ar": "مَكْسُورٌ", "category": 2 }
+      ],
+      "instruction": "Sous quel verbe cherches-tu chaque mot ?",
+      "explain": "{ar|كِتَابٌ} et {ar|مَكْتَبٌ} viennent de {ar|ك} {ar|ت} {ar|ب}. {ar|مَدْرَسَةٌ} et {ar|مُدَرِّسٌ} viennent de {ar|د} {ar|ر} {ar|س}. {ar|اِنْكَسَرَ} et {ar|مَكْسُورٌ} viennent de {ar|ك} {ar|س} {ar|ر}."
+    },
+    {
+      "id": "sarf-1.l02.grammar-3#4",
+      "type": "true_false",
+      "statement": { "fr": "Pour chercher {ar|مَكْتَبٌ}, on regarde à la lettre {ar|م}." },
+      "answer": false,
+      "explain": "Le {ar|م} est ajouté : la racine est {ar|ك} {ar|ت} {ar|ب}. On cherche {ar|مَكْتَبٌ} à {ar|كَتَبَ}."
+    },
+    {
+      "id": "sarf-1.l02.grammar-3#5",
+      "type": "spot",
+      "instruction": "Touche le mot qu'on cherche à la racine {ar|دَرَسَ}.",
+      "words": ["مَدْرَسَةٌ", "كِتَابٌ", "قَلَمٌ", "بَابٌ"],
+      "answers": [0],
+      "fr": "une école, un livre, un stylo, une porte",
+      "explain": "{ar|مَدْرَسَةٌ} est formé sur la racine {ar|د} {ar|ر} {ar|س} : le {ar|م} est ajouté."
+    },
+    {
+      "id": "sarf-1.l02.grammar-3#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَكْتُوبٌ",
+      "answers": ["كَتَبَ"],
+      "fr": "il a écrit",
+      "instruction": "Écris le verbe dépouillé sous lequel tu cherches ce mot dans un dictionnaire.",
+      "explain": "{ar|مَكْتُوبٌ} = {ar|مَ} + {ar|ك} {ar|ت} + {ar|و} + {ar|ب} : on le cherche à {ar|كَتَبَ}."
+    },
+    {
+      "id": "sarf-1.l02.grammar-3#7",
+      "type": "question",
+      "prompt": { "fr": "Avant de chercher un mot dans un dictionnaire, que dois-tu retrouver ?" },
+      "choices": [ { "fr": "sa racine" }, { "fr": "sa terminaison" }, { "fr": "sa traduction" } ],
+      "answer": 0,
+      "explain": "Les dictionnaires sont classés par la racine : il faut retirer les lettres ajoutées pour la retrouver."
+    },
+    {
+      "id": "sarf-1.l02.grammar-3#8",
+      "type": "fill_gap",
+      "sentence": "الْقَوَامِيسُ الْعَرَبِيَّةُ مُرَتَّبَةٌ عَلَى {0} الْكَلِمَاتِ.",
+      "fr": "Les dictionnaires arabes sont classés par la racine des mots.",
+      "gaps": [ { "answers": ["أُصُولِ"] } ],
+      "options": ["أُصُولِ", "أَوْزَانِ", "أَبْنِيَةِ"],
+      "explain": "{ar|أُصُولٌ} est le pluriel de {ar|أَصْلٌ} : les racines. {ar|أَوْزَانٌ} (mesures) et {ar|أَبْنِيَةٌ} (les formes des mots) ne conviennent pas."
+    },
+    {
+      "id": "sarf-1.l02.grammar-3#9",
+      "type": "order",
+      "fr": "Les dictionnaires arabes sont classés par la racine des mots.",
+      "answers": [["الْقَوَامِيسُ", "الْعَرَبِيَّةُ", "مُرَتَّبَةٌ", "عَلَى", "أُصُولِ", "الْكَلِمَاتِ"]],
+      "punctuation": "."
+    }
+  ]
+}

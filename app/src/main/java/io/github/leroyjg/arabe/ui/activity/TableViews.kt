@@ -63,7 +63,7 @@ fun FillTableContent(p: PreparedTable, vm: PlayerViewModel, playback: Playback) 
                         row.cells.forEachIndexed { c, cell ->
                             val w = p.writableIndex(r, c)
                             if (w == null) {
-                                GivenCell(cell.given.orEmpty(), wordSize, Modifier.weight(1f))
+                                GivenCell(cell.given.orEmpty(), wordSize, screen.harakat, Modifier.weight(1f))
                             } else {
                                 WritableCell(
                                     typed = vm.tableInputs.getOrElse(w) { "" },
@@ -96,14 +96,14 @@ fun FillTableContent(p: PreparedTable, vm: PlayerViewModel, playback: Playback) 
 }
 
 @Composable
-private fun GivenCell(text: String, size: androidx.compose.ui.unit.TextUnit, modifier: Modifier) {
+private fun GivenCell(text: String, size: androidx.compose.ui.unit.TextUnit, keepHarakat: Boolean, modifier: Modifier) {
     Box(
         modifier
             .heightIn(min = 56.dp)
             .background(MaterialTheme.colorScheme.surfaceContainerLow, RoundedCornerShape(12.dp))
             .padding(horizontal = 4.dp, vertical = 6.dp),
         contentAlignment = Alignment.Center,
-    ) { ArabicText(text, size = size, fontWeight = FontWeight.Bold) }
+    ) { ArabicText(text, size = size, fontWeight = FontWeight.Bold, keepHarakat = keepHarakat) }
 }
 
 @Composable

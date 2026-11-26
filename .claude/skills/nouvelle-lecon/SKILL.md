@@ -433,6 +433,14 @@ Tout est déjà en place (niveau, plan, outils, écran `fill_table`) : voir `doc
 - **Presque tout est déjà enseigné** (balance `فَعَلَ`, `مُجَرَّدٌ`, `مَزِيدٌ فِيهِ`, `وَزْنٌ`, `مِيزَانٌ`, `حَالٌ`, `أَصْلٌ`) : `deja_enseigne.py` + `grep` des termes du PDF dans tout le contenu (les définitions du naḥw et du ṣarf étaient déjà posées dans `medine-t3/q01`). Les homographes d'un autre sens reçoivent une nouvelle carte : `w:sarf-2` (la morphologie ; `w:sarf` = le tanwin), `w:bina-2` (une construction ; `w:bina` = l'invariabilité) ; jamais dans le même exercice que leur jumeau, distracteurs explicites.
 - **`order`** : `answers` est une liste de listes d'étiquettes (`[["مَا", "حَالُ", …]]`), pas une liste de phrases (le validateur refuse alors tout le fichier, et signale ensuite à tort « la dernière activité n'est pas un quiz »).
 
+**Pièges rencontrés au chapitre 2** (`l02`, le verbe dépouillé et les six portes) :
+
+- **Le PDF d'une partie commence par un rappel de la précédente** (diapositives 5 à 9 : balance, dépouillé / augmenté) : un `review` court et différent de celui du chapitre précédent (questions nouvelles), sans carte ; le contenu vraiment nouveau est petit (ici : deux types de verbe dépouillé, les dictionnaires).
+- **Le professeur n'en montre que cinq des six portes** (il omet `فَعِلَ يَفْعِلُ`) : redonner les six du tome 3 et le dire. Chercher dans le PDF le verbe exact de chaque exemple de l'exercice (`نَعُمَ`, pas `نَعِمَ`).
+- **Un exercice sans corrigé dans le PDF** (la mesure de sept verbes) : les verbes qui perdent une lettre à l'impératif (`كُلْ` = `عُلْ`, `اِسْعَ` = `اِفْعَ`) ne se pèsent pas comme un verbe sain ; enseigner la convention classique **avant** l'exercice (activité `grammar-2`), n'accepter que la pesée du mot tel qu'il est et signaler le doute à l'utilisateur dans la fiche. Le présent d'un verbe à finale défectueuse accepte les deux écritures (`يَفْعَلُ`, `يَفْعَى`).
+- **`tbl_fill`** : au plus 4 lignes et 12 cases à écrire ; la première colonne est donnée ; `instruction=` reçoit la question du professeur (arabe) via `consignes_arabes.py` ; garder `hint` pour l'aide française. Un `order` sert de dernier écran (trois mesures dans l'ordre passé, présent, impératif : étiquettes de squelettes différents).
+- **Rythme** : le script de contrôle hors dépôt (8 à 16 écrans, jamais 4 présentations ni 3 exercices du même type d'affilée, mots arabes absents du reste du contenu) n'a rien trouvé à corriger ; l'ordre d'enseignement n'a signalé que les cartes du chapitre et les formes de réponses.
+
 ## 3. Vérifications automatiques
 
 ```

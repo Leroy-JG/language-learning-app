@@ -1,0 +1,121 @@
+{
+  "id": "sarf-1.l02.practice-2",
+  "type": "grammar",
+  "title": "L'exercice du professeur (2)",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l02.practice-2#1",
+      "type": "tip",
+      "title": "Trois verbes à surveiller",
+      "blocks": [
+        { "type": "paragraph", "text": "Il reste trois verbes de l'exercice. Chacun cache un petit piège :" },
+        {
+          "type": "table",
+          "header": ["Verbe", "Le piège"],
+          "rows": [
+            [
+              "{ar|قَرَأَ} (lire)",
+              "la hamza est la dernière lettre de la racine : elle compte comme une lettre ordinaire"
+            ],
+            ["{ar|أَكَلَ} (manger)", "la hamza est la 1ʳᵉ lettre de la racine ; son impératif perd une lettre"],
+            ["{ar|سَعَى} (s'empresser)", "la dernière lettre est un {ar|ى} ; son impératif perd une lettre"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Rappelle-toi : une lettre tombée à l'impératif disparaît aussi de la mesure."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l02.practice-2#2",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|قَرَأَ}, quelle lettre de la balance représente la hamza ?" },
+      "choices": [ { "fr": "le {ar|ل}" }, { "fr": "le {ar|ف}" }, { "fr": "le {ar|ع}" } ],
+      "answer": 0,
+      "explain": "La racine de {ar|قَرَأَ} est {ar|ق} {ar|ر} {ar|أ} : la hamza est la 3ᵉ lettre, le {ar|لَامُ}."
+    },
+    {
+      "id": "sarf-1.l02.practice-2#3",
+      "type": "fill_table",
+      "columns": ["الْفِعْلُ", "الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "قَرَأَ" },
+            { "answers": ["فَعَلَ"] },
+            { "answers": ["يَفْعَلُ"] },
+            { "answers": ["اِفْعَلْ"] }
+          ],
+          "fr": "il a lu"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris les trois mesures, avec leurs voyelles.",
+      "instruction": "Quelles sont les mesures de ce verbe au passé, au présent et à l'impératif ?",
+      "instructionAr": "مَا أَوْزَانُ هٰذَا الْفِعْلِ فِي الْمَاضِي وَالْمُضَارِعِ وَالْأَمْرِ؟",
+      "explain": "{ar|قَرَأَ يَقْرَأُ} : {ar|فَعَلَ} {ar|يَفْعَلُ}, impératif {ar|اِقْرَأْ} = {ar|اِفْعَلْ}. La hamza reste : rien ne tombe."
+    },
+    {
+      "id": "sarf-1.l02.practice-2#4",
+      "type": "question",
+      "prompt": { "fr": "Quelle lettre est tombée dans {ar|اِسْعَ} (de {ar|سَعَى}) ?" },
+      "choices": [
+        { "fr": "le {ar|ى} final, la dernière lettre" },
+        { "fr": "le {ar|س}, la 1ʳᵉ lettre" },
+        { "fr": "le {ar|ع}, la 2ᵉ lettre" }
+      ],
+      "answer": 0,
+      "explain": "La racine de {ar|سَعَى} est {ar|س} {ar|ع} {ar|ي} : à l'impératif, la dernière lettre tombe."
+    },
+    {
+      "id": "sarf-1.l02.practice-2#5",
+      "type": "fill_table",
+      "columns": ["الْفِعْلُ", "الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ"],
+      "rows": [
+        {
+          "cells": [ { "given": "أَكَلَ" }, { "answers": ["فَعَلَ"] }, { "answers": ["يَفْعُلُ"] }, { "answers": ["عُلْ"] } ],
+          "fr": "il a mangé"
+        },
+        {
+          "cells": [
+            { "given": "سَعَى" },
+            { "answers": ["فَعَلَ"] },
+            { "answers": ["يَفْعَلُ", "يَفْعَى"] },
+            { "answers": ["اِفْعَ"] }
+          ],
+          "fr": "il s'est empressé"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris les trois mesures, avec leurs voyelles. Pour l'impératif, retire la lettre tombée.",
+      "instruction": "Quelles sont les mesures de ces verbes au passé, au présent et à l'impératif ?",
+      "instructionAr": "مَا أَوْزَانُ هٰذِهِ الْأَفْعَالِ فِي الْمَاضِي وَالْمُضَارِعِ وَالْأَمْرِ؟",
+      "explain": "{ar|أَكَلَ يَأْكُلُ} : {ar|فَعَلَ} {ar|يَفْعُلُ} ; l'impératif {ar|كُلْ} a perdu sa hamza : {ar|عُلْ}. {ar|سَعَى يَسْعَى} : {ar|فَعَلَ} {ar|يَفْعَلُ} (ou {ar|يَفْعَى}) ; l'impératif {ar|اِسْعَ} a perdu son {ar|ى} : {ar|اِفْعَ}."
+    },
+    {
+      "id": "sarf-1.l02.practice-2#6",
+      "type": "true_false",
+      "statement": { "fr": "{ar|كُلْ} est sur la mesure {ar|اُفْعُلْ}." },
+      "answer": false,
+      "explain": "La hamza de {ar|أَكَلَ} est tombée : {ar|كُلْ} est sur la mesure {ar|عُلْ}."
+    },
+    {
+      "id": "sarf-1.l02.practice-2#7",
+      "type": "question",
+      "prompt": { "fr": "Quel verbe a le passé {ar|فَعَلَ} et le présent {ar|يَفْعَلُ} ?" },
+      "choices": [ { "ar": "قَرَأَ" }, { "ar": "جَلَسَ" }, { "ar": "أَكَلَ" } ],
+      "answer": 0,
+      "explain": "{ar|قَرَأَ يَقْرَأُ} : fatha au passé et au présent. {ar|جَلَسَ} a une kasra au présent, {ar|أَكَلَ} une damma."
+    },
+    {
+      "id": "sarf-1.l02.practice-2#8",
+      "type": "order",
+      "fr": "Les mesures de « akala » : le passé, le présent, puis l'impératif.",
+      "answers": [["فَعَلَ", "يَفْعُلُ", "عُلْ"]]
+    }
+  ]
+}
