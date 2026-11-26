@@ -1,0 +1,132 @@
+{
+  "id": "sarf-1.l01.vocab-2",
+  "type": "vocabulary",
+  "title": "Le tableau du professeur",
+  "icon": "books",
+  "screens": [
+    {
+      "id": "sarf-1.l01.vocab-2#1",
+      "type": "tip",
+      "title": "Les mots du tableau",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur termine par six mots. Tu les connais presque tous ; seul {ar|بِنَاءٌ} est nouveau dans ce sens."
+        },
+        {
+          "type": "table",
+          "header": ["Mot", "Pluriel", "Sens"],
+          "rows": [
+            ["{ar|مِيزَانٌ}", "{ar|مَوَازِينُ}", "une balance"],
+            ["{ar|وَزْنٌ}", "{ar|أَوْزَانٌ}", "une mesure (un modèle), une pesée"],
+            ["{ar|مُجَرَّدٌ}", "—", "dépouillé"],
+            ["{ar|مَزِيدٌ}", "—", "augmenté, ajouté"],
+            ["{ar|حَالٌ}", "{ar|أَحْوَالٌ}", "un état"],
+            ["{ar|بِنَاءٌ}", "{ar|أَبْنِيَةٌ}", "une construction"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l01.vocab-2#2",
+      "type": "tip",
+      "title": "Les exemples du tableau",
+      "blocks": [
+        {
+          "type": "example",
+          "ar": "وَضَعَ الْخُضَرِيُّ الْفَوَاكِهَ فِي الْمِيزَانِ.",
+          "fr": "Le marchand de légumes a mis les fruits sur la balance."
+        },
+        { "type": "example", "ar": "مَا وَزْنُ هٰذِهِ الْكَلِمَةِ؟", "fr": "Quelle est la mesure de ce mot ?" },
+        {
+          "type": "example",
+          "ar": "الْفِعْلُ كَتَبَ مُجَرَّدٌ عَنْ زِيَادَةٍ.",
+          "fr": "Le verbe « kataba » est dépouillé de tout ajout."
+        },
+        {
+          "type": "example",
+          "ar": "الْفِعْلُ كَاتَبَ مَزِيدٌ فِيهِ حَرْفٌ.",
+          "fr": "Le verbe « kātaba » est augmenté d'une lettre."
+        },
+        {
+          "type": "example",
+          "ar": "مَا حَالُ هٰذِهِ الْكَلِمَةِ؟ أَمُجَرَّدَةٌ هِيَ أَمْ مَزِيدٌ فِيهَا؟",
+          "fr": "Quel est l'état de ce mot ? Est-il dépouillé ou augmenté ?"
+        },
+        { "type": "note", "tone": "memo", "text": "{ar|الْخُضَرِيُّ} : le marchand de légumes." }
+      ]
+    },
+    {
+      "id": "sarf-1.l01.vocab-2#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:mizan",
+      "distractors": ["w:wazn", "w:bina-2", "w:hal"],
+      "explain": "{ar|مِيزَانٌ} : une balance, l'objet qui pèse. {ar|وَزْنٌ} est la mesure, la pesée."
+    },
+    {
+      "id": "sarf-1.l01.vocab-2#4",
+      "type": "question",
+      "prompt": { "ar": "مَا جَمْعُ وَزْنٍ؟" },
+      "choices": [ { "ar": "أَوْزَانٌ" }, { "ar": "مَوَازِينُ" }, { "ar": "أَحْوَالٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le pluriel de « wazn » ?",
+      "explain": "{ar|وَزْنٌ}, {ar|أَوْزَانٌ}. {ar|مَوَازِينُ} est le pluriel de {ar|مِيزَانٌ}, {ar|أَحْوَالٌ} celui de {ar|حَالٌ}."
+    },
+    {
+      "id": "sarf-1.l01.vocab-2#5",
+      "type": "fill_gap",
+      "sentence": "وَضَعَ الْخُضَرِيُّ الْفَوَاكِهَ فِي {0}.",
+      "fr": "Le marchand de légumes a mis les fruits sur la balance.",
+      "gaps": [ { "answers": ["الْمِيزَانِ"] } ],
+      "options": ["الْمِيزَانِ", "الْوَزْنِ", "الْبِنَاءِ"],
+      "explain": "« La balance » : {ar|الْمِيزَانِ}, au génitif après {ar|فِي}."
+    },
+    {
+      "id": "sarf-1.l01.vocab-2#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:mizan", "w:wazn", "w:hal", "w:bina-2", "w:mujarrad"]
+    },
+    {
+      "id": "sarf-1.l01.vocab-2#7",
+      "type": "question",
+      "prompt": { "ar": "مَا جَمْعُ بِنَاءٍ؟" },
+      "choices": [ { "ar": "أَبْنِيَةٌ" }, { "ar": "أَبْنَاءٌ" }, { "ar": "أَوْزَانٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le pluriel de « bināʾ » ?",
+      "explain": "{ar|بِنَاءٌ}, {ar|أَبْنِيَةٌ}. {ar|أَبْنَاءٌ} est le pluriel de {ar|اِبْنٌ} (« un fils »)."
+    },
+    {
+      "id": "sarf-1.l01.vocab-2#8",
+      "type": "fill_gap",
+      "sentence": "الْفِعْلُ كَتَبَ {0} عَنْ زِيَادَةٍ.",
+      "fr": "Le verbe « kataba » est dépouillé de tout ajout.",
+      "gaps": [ { "answers": ["مُجَرَّدٌ"] } ],
+      "options": ["مُجَرَّدٌ", "مَزِيدٌ", "مِيزَانٌ"],
+      "explain": "« Dépouillé » : {ar|مُجَرَّدٌ}. {ar|مَزِيدٌ} veut dire le contraire."
+    },
+    {
+      "id": "sarf-1.l01.vocab-2#9",
+      "type": "order",
+      "fr": "Quel est l'état de ce mot ?",
+      "answers": [["مَا", "حَالُ", "هٰذِهِ", "الْكَلِمَةِ"]],
+      "punctuation": "؟"
+    },
+    {
+      "id": "sarf-1.l01.vocab-2#10",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا جَمْعُ حَالٍ؟",
+      "answers": ["أَحْوَالٌ"],
+      "fr": "Son pluriel est « aḥwāl ».",
+      "explain": "{ar|حَالٌ}, {ar|أَحْوَالٌ}, comme dans la définition : {ar|أَحْوَالُ أَوَاخِرِ الْكَلِمَاتِ}."
+    },
+    {
+      "id": "sarf-1.l01.vocab-2#11",
+      "type": "memory",
+      "mode": "ar-fr",
+      "items": ["w:mizan", "w:wazn", "w:hal", "w:bina-2", "w:ziyada", "w:asl"]
+    }
+  ]
+}

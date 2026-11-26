@@ -518,6 +518,38 @@ Règles propres à ces activités :
 
 ---
 
+### 9.16 `fill_table` : tableau à remplir
+
+Créé pour le cours de sarf (`sarf-1`, `docs/sarf1-vue-densemble.md` § 9) : le professeur y fait conjuguer un verbe
+(passé, présent, impératif, nom d'action), donner la mesure ou les participes d'un mot. Des lignes (un verbe ou un nom
+par ligne), des colonnes (au plus 4), des cases **données** et des cases **à écrire** avec le clavier arabe intégré.
+
+```json
+{
+  "id": "…#5", "type": "fill_table",
+  "columns": ["الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ"],
+  "rows": [
+    { "cells": [ { "given": "كَتَبَ" }, { "answers": ["يَكْتُبُ"] }, { "answers": ["اُكْتُبْ"] } ], "fr": "écrire" },
+    { "cells": [ { "given": "نَعِمَ" }, { "answers": ["يَنْعَمُ", "يَنْعِمُ"] }, { "given": "اِنْعَمْ" } ] }
+  ],
+  "harakat": true, "hint": "Écris le présent et l'impératif."
+}
+```
+- `columns` : 2 à 4 en-têtes arabes vocalisés ; la **première colonne s'affiche à droite**, comme sur la feuille du professeur.
+- `rows` : 1 à 4 lignes, une case par colonne ; au plus **12 cases à écrire** en tout. Chaque ligne a au moins une case
+  donnée **et** au moins une case à écrire. `fr` (facultatif) : le sens de la ligne, montré à la correction.
+- Une case est `{ "given": "…" }` (mot affiché) **ou** `{ "answers": ["…", …] }` (réponses justes ; **les lister toutes** :
+  `نَعِمَ` a deux présents, un nom d'action peut avoir deux formes ; la première est montrée si la case est fausse).
+- `harakat: true` : voyelles obligatoires dans chaque case à écrire (comme `typing`) ; deux réponses d'une même case
+  ne peuvent alors différer que par leurs harakat. Sans `harakat`, les réponses doublons sans voyelles sont refusées.
+- `hint` (facultatif) : aide française sous le tableau. `instruction` / `instructionAr` / `context` / `explain` comme les autres exercices.
+- **Correction** : l'écran est juste seulement si **toutes** les cases à écrire le sont ; la correction colore chaque case
+  (vert, couleur de remarque pour « juste avec remarque », rouge) et montre la réponse attendue sous une case fausse. « Vérifier » s'active
+  quand toutes les cases sont remplies ; toucher une case l'active, « Case suivante » passe à la suivante.
+- **Pas dans un défi noté** (`test` / `exam`) : il ne contient que des `question` et des `multi`.
+- Audio : le mot de chaque case donnée et la première réponse de chaque case à écrire se lisent (`Audio.needs`).
+- Générateur : `tbl_fill(columns, rows, harakat=True, hint=None, …)` dans `tools/generateur_contenu.py`.
+
 ## 10. Audio
 
 Aucun nom de fichier audio n'est écrit dans le contenu. Chaque texte arabe qui se lit a un audio :

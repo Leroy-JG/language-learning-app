@@ -90,6 +90,7 @@ prime sur tout : un bel exercice faux est pire que pas d'exercice.
 | `order` | construire une phrase | ordre des mots, phrase nominale |
 | `build` | **orthographe** d'un mot nouveau | mots dont l'écriture surprend (alif long, ة, lettres proches) |
 | `typing` | produire de mémoire | fin d'activité, réponse à une question |
+| `fill_table` | **conjuguer, dériver** : écrire plusieurs formes d'un mot dans un tableau | cours de sarf : passé / présent / impératif / nom d'action, participes, mesure ; deux à quatre colonnes (voir `docs/content-format.md` § 9.16) |
 
 ---
 

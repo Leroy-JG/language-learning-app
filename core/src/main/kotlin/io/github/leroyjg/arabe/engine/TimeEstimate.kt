@@ -17,6 +17,7 @@ import io.github.leroyjg.arabe.content.SortScreen
 import io.github.leroyjg.arabe.content.SpotScreen
 import io.github.leroyjg.arabe.content.TipScreen
 import io.github.leroyjg.arabe.content.TrueFalseScreen
+import io.github.leroyjg.arabe.content.FillTableScreen
 import io.github.leroyjg.arabe.content.TypingScreen
 
 /**
@@ -37,6 +38,7 @@ object TimeEstimate {
         is FillGapScreen -> 12 + 6 * screen.gaps.size
         is OrderScreen -> 20
         is TypingScreen -> 25
+        is FillTableScreen -> 15 + 12 * screen.writableCount
         is MultiScreen -> 15
         is MatchScreen -> 8 + 6 * screen.items.size
         is SortScreen -> 8 + 4 * screen.cards.size

@@ -1,0 +1,136 @@
+{
+  "id": "sarf-1.l01.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "screens": [
+    {
+      "id": "sarf-1.l01.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Qu'étudie le sarf ?" },
+      "choices": [
+        { "fr": "la construction des mots" },
+        { "fr": "la terminaison des mots" },
+        { "fr": "la place du mot dans la phrase" }
+      ],
+      "answer": 0,
+      "explain": "{ar|الصَّرْفُ عِلْمٌ يُعْرَفُ بِهِ أَحْوَالُ أَبْنِيَةِ الْكَلِمَةِ}. La terminaison et la place du mot sont l'affaire du nahw."
+    },
+    {
+      "id": "sarf-1.l01.quiz#2",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:bina-2",
+      "distractors": ["w:wazn", "w:asl", "w:ziyada"],
+      "explain": "{ar|بِنَاءٌ}, pluriel {ar|أَبْنِيَةٌ} : une construction."
+    },
+    {
+      "id": "sarf-1.l01.quiz#3",
+      "type": "true_false",
+      "statement": {
+        "ar": "الصَّرْفُ عِلْمٌ يُعْرَفُ بِهِ أَحْوَالُ أَوَاخِرِ الْكَلِمَاتِ.",
+        "fr": "Le sarf est une science par laquelle on connaît les états des fins des mots."
+      },
+      "answer": false,
+      "explain": "C'est la définition du {ar|النَّحْوُ}. Le {ar|الصَّرْفُ} étudie {ar|أَبْنِيَةُ الْكَلِمَةِ}, la construction du mot."
+    },
+    {
+      "id": "sarf-1.l01.quiz#4",
+      "type": "spot",
+      "instruction": "Touche le mot que le sarf n'étudie pas.",
+      "words": ["جَلَسَ", "الطَّالِبُ", "عَلَى", "الْكُرْسِيِّ"],
+      "answers": [2],
+      "fr": "L'étudiant s'est assis sur la chaise.",
+      "explain": "{ar|عَلَى} est une particule. {ar|جَلَسَ} ({ar|فَعَلَ}), {ar|طَالِبٌ} ({ar|فَاعِلٌ}) et {ar|كُرْسِيٌّ} se pèsent."
+    },
+    {
+      "id": "sarf-1.l01.quiz#5",
+      "type": "sort",
+      "categories": [ { "ar": "مُجَرَّدٌ" }, { "ar": "مَزِيدٌ فِيهِ" } ],
+      "cards": [
+        { "ar": "دَرْسٌ", "category": 0 },
+        { "ar": "كَبُرَ", "category": 0 },
+        { "ar": "قَلَمٌ", "category": 0 },
+        { "ar": "مَفْتُوحٌ", "category": 1 },
+        { "ar": "أَكْرَمَ", "category": 1 },
+        { "ar": "اِسْتَغْفَرَ", "category": 1 }
+      ],
+      "instruction": "Range chaque mot : dépouillé ou augmenté ?",
+      "explain": "{ar|دَرْسٌ}, {ar|كَبُرَ} et {ar|قَلَمٌ} n'ont que trois lettres de racine. {ar|مَفْتُوحٌ} a un {ar|م} et un {ar|و} ajoutés, {ar|أَكْرَمَ} une hamza, {ar|اِسْتَغْفَرَ} {ar|اِسْتَ}."
+    },
+    {
+      "id": "sarf-1.l01.quiz#6",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la mesure de {ar|مَكْتُوبٌ} ?" },
+      "choices": [ { "ar": "مَفْعُولٌ" }, { "ar": "مَفْعَلٌ" }, { "ar": "فَاعِلٌ" } ],
+      "answer": 0,
+      "explain": "{ar|مَ} + {ar|ك} {ar|ت} + {ar|و} + {ar|ب} : {ar|مَفْعُولٌ}."
+    },
+    {
+      "id": "sarf-1.l01.quiz#7",
+      "type": "question",
+      "prompt": { "fr": "Le mot {ar|يَدٌ} n'a que deux lettres. Pourquoi le sarf l'étudie-t-il ?" },
+      "choices": [
+        { "fr": "Il a perdu une lettre de sa racine." },
+        { "fr": "C'est une particule." },
+        { "fr": "C'est un nom invariable." }
+      ],
+      "answer": 0,
+      "explain": "La racine de {ar|يَدٌ} est {ar|ي} {ar|د} {ar|ي} : sa dernière lettre est tombée. Les mots de deux lettres qui n'ont rien perdu ({ar|مَنْ}, {ar|قَدْ}) ne sont pas étudiés par le sarf."
+    },
+    {
+      "id": "sarf-1.l01.quiz#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا وَزْنُ جَالِسٍ؟",
+      "answers": ["فَاعِلٌ", "وَزْنُهُ فَاعِلٌ.", "عَلَى وَزْنِ فَاعِلٍ.", "جَالِسٌ عَلَى وَزْنِ فَاعِلٍ."],
+      "fr": "Sa mesure est « fāʿil ».",
+      "explain": "{ar|جَالِسٌ} = {ar|ج} + alif + {ar|ل} {ar|س} : {ar|فَاعِلٌ}."
+    },
+    {
+      "id": "sarf-1.l01.quiz#9",
+      "type": "true_false",
+      "statement": { "fr": "Le sarf ne s'occupe ni des noms invariables ni des particules." },
+      "answer": true,
+      "explain": "C'est la 3ᵉ différence donnée par le professeur."
+    },
+    {
+      "id": "sarf-1.l01.quiz#10",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:sarf-2", "w:ziyada", "w:mizan", "w:istaktaba"]
+    },
+    {
+      "id": "sarf-1.l01.quiz#11",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|كِتَابَةٌ}, quelles lettres sont ajoutées à la racine ?" },
+      "choices": [ { "fr": "l'alif et le {ar|ة}" }, { "fr": "le {ar|ك} et le {ar|ب}" }, { "fr": "aucune" } ],
+      "answer": 0,
+      "explain": "{ar|كِتَابَةٌ} = {ar|ك} {ar|ت} + alif + {ar|ب} + {ar|ة} : {ar|فِعَالَةٌ}."
+    },
+    {
+      "id": "sarf-1.l01.quiz#12",
+      "type": "question",
+      "prompt": { "ar": "مَا جَمْعُ مِيزَانٍ؟" },
+      "choices": [ { "ar": "مَوَازِينُ" }, { "ar": "أَوْزَانٌ" }, { "ar": "أَبْنِيَةٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le pluriel de « mīzān » ?",
+      "explain": "{ar|مِيزَانٌ}, {ar|مَوَازِينُ}. {ar|أَوْزَانٌ} est le pluriel de {ar|وَزْنٌ}."
+    },
+    {
+      "id": "sarf-1.l01.quiz#13",
+      "type": "fill_gap",
+      "sentence": "الْفِعْلُ كَاتَبَ {0} فِيهِ حَرْفٌ.",
+      "fr": "Le verbe « kātaba » est augmenté d'une lettre.",
+      "gaps": [ { "answers": ["مَزِيدٌ"] } ],
+      "options": ["مَزِيدٌ", "مُجَرَّدٌ", "مِيزَانٌ"],
+      "explain": "{ar|مَزِيدٌ فِيهِ حَرْفٌ} : on y a ajouté une lettre, l'alif."
+    },
+    {
+      "id": "sarf-1.l01.quiz#14",
+      "type": "order",
+      "fr": "Zayd : trois lettres, sur la mesure « faʿl ».",
+      "answers": [["زَيْدٌ", "ثَلَاثَةُ", "أَحْرُفٍ", "عَلَى", "وَزْنِ", "فَعْلٍ"]],
+      "punctuation": "."
+    }
+  ]
+}

@@ -68,6 +68,12 @@ object Audio {
                 add(screen.question)
                 add(screen.answers?.firstOrNull()?.let { screen.filled(it) })
             }
+            is FillTableScreen -> screen.rows.forEach { row ->
+                row.cells.forEach { cell ->
+                    add(cell.given)
+                    add(cell.answers?.firstOrNull())
+                }
+            }
             is TrueFalseScreen -> add(screen.statement.ar)
             is QuestionScreen -> {
                 add(screen.prompt.ar)

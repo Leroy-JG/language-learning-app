@@ -1,0 +1,126 @@
+{
+  "id": "sarf-1.l01.grammar-1",
+  "type": "grammar",
+  "title": "Deux définitions",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "sarf-1.l01.grammar-1#1",
+      "type": "tip",
+      "title": "Le nahw et le sarf",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur commence par définir les deux sciences. Leurs définitions commencent de la même façon : « une science par laquelle on connaît… »."
+        },
+        {
+          "type": "resume",
+          "ar": "النَّحْوُ عِلْمٌ يُعْرَفُ بِهِ أَحْوَالُ أَوَاخِرِ الْكَلِمَاتِ.",
+          "fr": "Le nahw est une science par laquelle on connaît les états des fins des mots : leur terminaison."
+        },
+        {
+          "type": "resume",
+          "ar": "الصَّرْفُ عِلْمٌ يُعْرَفُ بِهِ أَحْوَالُ أَبْنِيَةِ الْكَلِمَةِ.",
+          "fr": "Le sarf est une science par laquelle on connaît les états de la construction du mot."
+        },
+        {
+          "type": "table",
+          "header": ["Mot de la définition", "Sens"],
+          "rows": [
+            ["{ar|عِلْمٌ}", "une science"],
+            ["{ar|يُعْرَفُ بِهِ}", "on connaît par elle (verbe au passif)"],
+            ["{ar|أَحْوَالٌ}", "des états (pluriel de {ar|حَالٌ})"],
+            ["{ar|أَوَاخِرُ}", "les fins (pluriel de {ar|آخِرٌ}, « la fin »)"],
+            ["{ar|أَبْنِيَةٌ}", "des constructions (pluriel de {ar|بِنَاءٌ})"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le nahw regarde la **fin** du mot ; le sarf, sa **construction**."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l01.grammar-1#2",
+      "type": "question",
+      "prompt": { "fr": "Quelle science étudie la terminaison des mots ?" },
+      "choices": [ { "fr": "{ar|النَّحْوُ}" }, { "fr": "{ar|الصَّرْفُ}" } ],
+      "answer": 0,
+      "explain": "{ar|النَّحْوُ} : la science des fins des mots ({ar|أَوَاخِرُ الْكَلِمَاتِ}). Le {ar|الصَّرْفُ} étudie leur construction."
+    },
+    {
+      "id": "sarf-1.l01.grammar-1#3",
+      "type": "fill_gap",
+      "sentence": "النَّحْوُ عِلْمٌ يُعْرَفُ بِهِ أَحْوَالُ {0} الْكَلِمَاتِ.",
+      "fr": "Le nahw est une science par laquelle on connaît les états des fins des mots.",
+      "gaps": [ { "answers": ["أَوَاخِرِ"] } ],
+      "options": ["أَوَاخِرِ", "أَبْنِيَةِ", "حُرُوفِ"],
+      "explain": "« Les fins » : {ar|أَوَاخِرِ}, pluriel de {ar|آخِرٌ}. {ar|أَبْنِيَةِ} (les constructions) est dans la définition du {ar|الصَّرْفُ}."
+    },
+    {
+      "id": "sarf-1.l01.grammar-1#4",
+      "type": "true_false",
+      "statement": { "fr": "Le sarf étudie la construction des mots, et non leur terminaison." },
+      "answer": true,
+      "explain": "C'est la définition du professeur : {ar|أَحْوَالُ أَبْنِيَةِ الْكَلِمَةِ}, les états de la construction du mot."
+    },
+    {
+      "id": "sarf-1.l01.grammar-1#5",
+      "type": "fill_gap",
+      "sentence": "الصَّرْفُ عِلْمٌ يُعْرَفُ بِهِ أَحْوَالُ {0} الْكَلِمَةِ.",
+      "fr": "Le sarf est une science par laquelle on connaît les états de la construction du mot.",
+      "gaps": [ { "answers": ["أَبْنِيَةِ"] } ],
+      "options": ["أَبْنِيَةِ", "أَوَاخِرِ", "مَوَازِينِ"],
+      "explain": "« La construction » : {ar|أَبْنِيَةِ}, pluriel de {ar|بِنَاءٌ}. {ar|أَوَاخِرِ} (les fins) est dans la définition du {ar|النَّحْوُ}."
+    },
+    {
+      "id": "sarf-1.l01.grammar-1#6",
+      "type": "sort",
+      "categories": [ { "ar": "النَّحْوُ" }, { "ar": "الصَّرْفُ" } ],
+      "cards": [
+        { "fr": "la voyelle finale d'un mot dans une phrase", "category": 0 },
+        { "fr": "le nominatif, l'accusatif et le génitif", "category": 0 },
+        { "fr": "le rôle du mot dans la phrase (sujet, complément…)", "category": 0 },
+        { "fr": "les lettres ajoutées à la racine", "category": 1 },
+        { "fr": "la mesure d'un mot", "category": 1 },
+        { "fr": "la forme du nom d'action ({ar|كِتَابَةٌ})", "category": 1 }
+      ],
+      "instruction": "Quelle science étudie chaque point ?",
+      "explain": "La fin du mot et son rôle dans la phrase sont l'affaire du {ar|النَّحْوُ}. La racine, les lettres ajoutées et la mesure, celle du {ar|الصَّرْفُ}."
+    },
+    {
+      "id": "sarf-1.l01.grammar-1#7",
+      "type": "question",
+      "prompt": {
+        "fr": "Dans {ar|كَتَبَ الطَّالِبُ الدَّرْسَ}, on dit que {ar|الدَّرْسَ} est à l'accusatif. Quelle science fait cette remarque ?"
+      },
+      "choices": [ { "fr": "{ar|النَّحْوُ}" }, { "fr": "{ar|الصَّرْفُ}" } ],
+      "answer": 0,
+      "explain": "L'accusatif est un état de la fin du mot : c'est le {ar|النَّحْوُ}."
+    },
+    {
+      "id": "sarf-1.l01.grammar-1#8",
+      "type": "question",
+      "prompt": { "fr": "On dit que {ar|كَاتِبٌ} est sur la mesure {ar|فَاعِلٌ}. Quelle science fait cette remarque ?" },
+      "choices": [ { "fr": "{ar|النَّحْوُ}" }, { "fr": "{ar|الصَّرْفُ}" } ],
+      "answer": 1,
+      "explain": "La mesure décrit la construction du mot : c'est le {ar|الصَّرْفُ}."
+    },
+    {
+      "id": "sarf-1.l01.grammar-1#9",
+      "type": "order",
+      "fr": "Le sarf est une science par laquelle on connaît les états de la construction du mot.",
+      "answers": [["الصَّرْفُ", "عِلْمٌ", "يُعْرَفُ", "بِهِ", "أَحْوَالُ", "أَبْنِيَةِ", "الْكَلِمَةِ"]],
+      "punctuation": "."
+    },
+    {
+      "id": "sarf-1.l01.grammar-1#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "La grammaire (le nahw) et la morphologie (le sarf).",
+      "answers": ["النَّحْوُ وَالصَّرْفُ"],
+      "explain": "{ar|النَّحْوُ وَالصَّرْفُ} : les deux sciences de ce chapitre."
+    }
+  ]
+}

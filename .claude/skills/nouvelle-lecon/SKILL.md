@@ -417,6 +417,22 @@ Les chapitres du tome 3 (et, sauf avis contraire de l'utilisateur, ceux des tome
 - **Les traductions de versets et de formules** : `الْحَمْدُ لِلَّهِ` = « louange à Allah » (formule du dépôt) ; `أَحْكَمُ الْحَاكِمِينَ` = « le plus sage des juges » ; `أُولَاءِ` est le démonstratif de **proximité** (« ceux-ci »).
 - **Outils hors dépôt** (scratchpad, `ch/`) : `base.py` (arabe entre « » converti en `{ar|…}`, raccourcis `Q` / `QF` / `QFA`), `items.py`, `s1.py` à `s8.py`, `chapter.py`, `build.sh`, `val.sh`, `known.py` (squelettes des mots contre tout le contenu), `rythme.py`, `ordre.py`. **Ne pas lancer `build.sh` pendant qu'un relecteur lit le dossier.**
 
+## 2 untricies. Cours bonus de sarf (niveau `sarf-1`, « الصَّرْفُ • Morphologie 1 ») : un chapitre par conversation
+
+Tout est déjà en place (niveau, plan, outils, écran `fill_table`) : voir `docs/sarf1-vue-densemble.md` (à lire en entier : § 2 le contenu de chaque partie, § 6 les points de langue à trancher, § 11 la façon de faire du professeur, § 12 la procédure). Pour le chapitre N (partie `Introduction N` du professeur) :
+1. **Le PDF** du chapitre doit être joint à la conversation : le lire **visuellement** (Read avec `pages`), jamais le texte brut. Sans PDF, le demander.
+2. **Squelette** : `LURATA_NIVEAU=sarf-1 python3 tools/nouveau_chapitre.py N` (titres, `number`, `label`, palier 7 viennent de `tools/sarf-1_plan.json` ; il avertit si le titre arabe est provisoire : le vérifier sur le PDF et le corriger dans `chapter.json` **et** dans le plan).
+3. **Déjà enseigné** : `LURATA_NIVEAU=sarf-1 python3 tools/deja_enseigne.py` (presque tous les verbes d'exemple sont déjà des cartes : ne pas redoubler les ids `w:`). Le chapitre est surtout des `review` sans carte, des `grammar` pour le nouveau et des `fill_table` pour produire.
+4. **Écrire** avec le générateur : `LURATA_NIVEAU=sarf-1 LURATA_CHAPITRE=0N python3 mon_script.py` (script hors du dépôt), `tbl_fill(...)` pour les tableaux. Ordre et rythme comme le professeur (vue d'ensemble § 11) ; un exercice ne demande que ce qui est enseigné avant lui.
+5. **Consignes arabes** (palier 7) : `LURATA_NIVEAU=sarf-1 python3 tools/consignes_arabes.py lNN --ecrire` **après** le script de génération ; les termes de sarf des tomes 3 et 4 sont tous disponibles (le garde-fou « à partir de » ne joue pas pour ce niveau).
+6. **Contrôles** : `LURATA_NIVEAU=sarf-1 python3 tools/controle_qualite.py lNN`, `./gradlew -p core test validateContent`, aperçu `tools/preview_content.py`, puis la **relecture indépendante** (§ 4, trois relecteurs). Attention particulière aux points du § 6 de la vue d'ensemble.
+7. **Publier** (§ 5) et mettre à jour `docs/sarf1-vue-densemble.md` (tableau d'état) et `docs/sources-sarf1-lecon-N.md` (fiche du chapitre, sur le modèle de `docs/sources-t4-lecon-9.md`).
+
+**Pièges rencontrés au chapitre 1** (`l01`, introduction) :
+
+- **Presque tout est déjà enseigné** (balance `فَعَلَ`, `مُجَرَّدٌ`, `مَزِيدٌ فِيهِ`, `وَزْنٌ`, `مِيزَانٌ`, `حَالٌ`, `أَصْلٌ`) : `deja_enseigne.py` + `grep` des termes du PDF dans tout le contenu (les définitions du naḥw et du ṣarf étaient déjà posées dans `medine-t3/q01`). Les homographes d'un autre sens reçoivent une nouvelle carte : `w:sarf-2` (la morphologie ; `w:sarf` = le tanwin), `w:bina-2` (une construction ; `w:bina` = l'invariabilité) ; jamais dans le même exercice que leur jumeau, distracteurs explicites.
+- **`order`** : `answers` est une liste de listes d'étiquettes (`[["مَا", "حَالُ", …]]`), pas une liste de phrases (le validateur refuse alors tout le fichier, et signale ensuite à tort « la dernière activité n'est pas un quiz »).
+
 ## 3. Vérifications automatiques
 
 ```

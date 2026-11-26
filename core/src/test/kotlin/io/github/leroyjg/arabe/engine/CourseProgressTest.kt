@@ -39,6 +39,6 @@ class CourseProgressTest {
         assertNull(done.next)
         assertEquals(1f, done.fraction(level))
         assertEquals(all.size, course.levels.sumOf { done.completedIn(it) })
-        assertTrue(course.levels.all { done.fraction(it) == 1f })
+        assertTrue(course.levels.filter { it.chapters.isNotEmpty() }.all { done.fraction(it) == 1f })
     }
 }

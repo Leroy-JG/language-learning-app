@@ -1,0 +1,146 @@
+{
+  "id": "sarf-1.l01.grammar-4",
+  "type": "grammar",
+  "title": "Dépouillé ou augmenté",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "sarf-1.l01.grammar-4#1",
+      "type": "tip",
+      "title": "Le mot dépouillé et le mot augmenté",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au tome 3, le professeur a classé les **verbes** en dépouillés et augmentés :"
+        },
+        {
+          "type": "rappel",
+          "ar": "الْمُجَرَّدُ مَا كَانَتْ جَمِيعُ أَحْرُفِهِ أَصْلِيَّةً.",
+          "fr": "Le dépouillé : celui dont toutes les lettres sont de la racine."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْمَزِيدُ فِيهِ مَا زِيدَ فِيهِ حَرْفٌ أَوْ أَكْثَرُ عَلَى أَحْرُفِهِ الْأَصْلِيَّةِ.",
+          "fr": "L'augmenté : celui à qui on a ajouté une lettre ou plus à ses lettres de racine."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ici, il étend l'idée à **tout mot** : le {ar|مُجَرَّدٌ} est tout mot sans lettre ajoutée ; le {ar|مَزِيدٌ} est tout mot qui a **au moins une** lettre ajoutée."
+        },
+        {
+          "type": "table",
+          "header": ["Sorte de mot", "Exemples du professeur"],
+          "rows": [
+            ["{ar|مُجَرَّدٌ عَنْ زِيَادَةٍ} (dépouillé de tout ajout)", "{ar|كَتَبَ}"],
+            ["{ar|مَزِيدٌ فِيهِ} (augmenté)", "{ar|كَاتَبَ} et {ar|تَكَاتَبَ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Les noms aussi : {ar|زَيْدٌ}, {ar|بَيْتٌ}, {ar|دَرْسٌ} sont dépouillés ; {ar|كِتَابٌ}, {ar|مَكْتَبٌ} sont augmentés."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l01.grammar-4#2",
+      "type": "sort",
+      "categories": [ { "ar": "مُجَرَّدٌ" }, { "ar": "مَزِيدٌ فِيهِ" } ],
+      "cards": [
+        { "ar": "زَيْدٌ", "category": 0 },
+        { "ar": "بَيْتٌ", "category": 0 },
+        { "ar": "جَلَسَ", "category": 0 },
+        { "ar": "مَكْتَبٌ", "category": 1 },
+        { "ar": "جَالِسٌ", "category": 1 },
+        { "ar": "كِتَابَةٌ", "category": 1 }
+      ],
+      "instruction": "Range chaque mot : dépouillé ou augmenté ?",
+      "explain": "{ar|زَيْدٌ}, {ar|بَيْتٌ} et {ar|جَلَسَ} n'ont que les lettres de leur racine. {ar|مَكْتَبٌ} a un {ar|م} ajouté, {ar|جَالِسٌ} un alif, {ar|كِتَابَةٌ} un alif et un {ar|ة}."
+    },
+    {
+      "id": "sarf-1.l01.grammar-4#3",
+      "type": "question",
+      "prompt": { "ar": "مَا حَالُ كَلِمَةِ كِتَابٍ؟ أَمُجَرَّدَةٌ هِيَ أَمْ مَزِيدٌ فِيهَا؟" },
+      "choices": [ { "ar": "مَزِيدٌ فِيهَا" }, { "ar": "مُجَرَّدَةٌ" } ],
+      "answer": 0,
+      "hint": "Quel est l'état du mot « kitāb » ? Est-il dépouillé ou augmenté ?",
+      "explain": "{ar|كِتَابٌ} a un alif ajouté à {ar|ك} {ar|ت} {ar|ب} : il est augmenté ({ar|فِعَالٌ})."
+    },
+    {
+      "id": "sarf-1.l01.grammar-4#4",
+      "type": "true_false",
+      "statement": { "fr": "Le tanwin de {ar|زَيْدٌ} est une lettre ajoutée : {ar|زَيْدٌ} est donc augmenté." },
+      "answer": false,
+      "explain": "Le tanwin n'est pas une lettre du mot. {ar|زَيْدٌ} n'a que les trois lettres de sa racine : il est dépouillé ({ar|فَعْلٌ})."
+    },
+    {
+      "id": "sarf-1.l01.grammar-4#5",
+      "type": "tip",
+      "title": "Des mesures fixes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Grâce à la mesure, les savants ont vu que beaucoup de mots arabes suivent des **mesures fixes**. À partir d'une racine, on peut donc **construire** d'autres mots sur ces mesures, pour leur donner tel ou tel sens :"
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "Mesure {ar|فَاعِلٌ} (celui qui fait)", "Mesure {ar|مَفْعُولٌ} (ce qui subit)"],
+          "rows": [["{ar|كَتَبَ}", "{ar|كَاتِبٌ}", "{ar|مَكْتُوبٌ}"], ["{ar|فَتَحَ}", "{ar|فَاتِحٌ}", "{ar|مَفْتُوحٌ}"]]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur ajoute : la plupart des verbes ont aussi des mesures fixes, qui donnent d'emblée leur conjugaison à tous les temps. Par exemple, le présent d'un verbe de la mesure {ar|اِسْتَفْعَلَ} est sur la mesure {ar|يَسْتَفْعِلُ} : {ar|اِسْتَغْفَرَ}, {ar|يَسْتَغْفِرُ}."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Avec un verbe creux, la mesure reste {ar|فَاعِلٌ}, mais le {ar|و} ou le {ar|ي} de la racine devient une hamza : {ar|قَالَ} donne {ar|قَائِلٌ} (tome 3, chapitre 5)."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l01.grammar-4#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا اسْمُ الْفَاعِلِ مِنْ جَلَسَ؟",
+      "answers": ["جَالِسٌ"],
+      "fr": "« Jālis » (celui qui est assis).",
+      "explain": "Sur la mesure {ar|فَاعِلٌ} : {ar|ج} + alif + {ar|ل} {ar|س} = {ar|جَالِسٌ}."
+    },
+    {
+      "id": "sarf-1.l01.grammar-4#7",
+      "type": "fill_gap",
+      "sentence": "الْبَابُ {0}.",
+      "fr": "La porte est ouverte.",
+      "gaps": [ { "answers": ["مَفْتُوحٌ"] } ],
+      "options": ["مَفْتُوحٌ", "فَاتِحٌ", "مِفْتَاحٌ"],
+      "instruction": "Complète avec le mot de la mesure {ar|مَفْعُولٌ}.",
+      "explain": "{ar|مَفْتُوحٌ} ({ar|مَفْعُولٌ}) : ce qui est ouvert. {ar|فَاتِحٌ} ({ar|فَاعِلٌ}) est celui qui ouvre, {ar|مِفْتَاحٌ} ({ar|مِفْعَالٌ}) la clé."
+    },
+    {
+      "id": "sarf-1.l01.grammar-4#8",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la mesure de {ar|اِسْتَكْتَبَ} ?" },
+      "choices": [ { "ar": "اِسْتَفْعَلَ" }, { "ar": "تَفَاعَلَ" }, { "ar": "فَاعَلَ" } ],
+      "answer": 0,
+      "explain": "{ar|اِسْتَ} ajouté + {ar|ك} {ar|ت} {ar|ب} : {ar|اِسْتَفْعَلَ}, la mesure de la demande (tome 4, chapitre 8)."
+    },
+    {
+      "id": "sarf-1.l01.grammar-4#9",
+      "type": "true_false",
+      "statement": { "fr": "Pour le sarf, {ar|تَكَاتَبَ} est un mot augmenté." },
+      "answer": true,
+      "explain": "Le {ar|ت} du début et l'alif sont ajoutés à {ar|ك} {ar|ت} {ar|ب} : {ar|تَكَاتَبَ} est {ar|مَزِيدٌ فِيهِ} ({ar|تَفَاعَلَ})."
+    },
+    {
+      "id": "sarf-1.l01.grammar-4#10",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا اسْمُ الْمَفْعُولِ مِنْ كَتَبَ؟",
+      "answers": ["مَكْتُوبٌ"],
+      "fr": "« Maktūb » (écrit).",
+      "explain": "Sur la mesure {ar|مَفْعُولٌ} : {ar|مَ} + {ar|ك} {ar|ت} + {ar|و} + {ar|ب} = {ar|مَكْتُوبٌ}."
+    }
+  ]
+}

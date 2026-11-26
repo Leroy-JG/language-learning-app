@@ -1,0 +1,115 @@
+{
+  "id": "sarf-1.l01.grammar-3",
+  "type": "grammar",
+  "title": "Une racine, beaucoup de mots",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "sarf-1.l01.grammar-3#1",
+      "type": "tip",
+      "title": "La famille de {ar|كَتَبَ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur écrit huit mots, puis colore en bleu les lettres qu'ils ont en commun : {ar|ك}, {ar|ت}, {ar|ب}, toujours dans cet ordre. C'est la **racine** ; les autres lettres sont **ajoutées**."
+        },
+        {
+          "type": "table",
+          "header": ["Mot", "Sens", "Lettres ajoutées"],
+          "rows": [
+            ["{ar|كِتَابَةٌ}", "l'écriture (le nom d'action)", "l'alif et le {ar|ة}"],
+            ["{ar|كَتَبَ}", "il a écrit", "aucune"],
+            ["{ar|كَاتَبَ}", "il a écrit à (quelqu'un)", "l'alif"],
+            ["{ar|اِسْتَكْتَبَ}", "il a demandé d'écrire", "{ar|اِسْتَ} au début (trois lettres)"],
+            ["{ar|كِتَابٌ}", "un livre", "l'alif"],
+            ["{ar|مَكْتُوبٌ}", "écrit (le participe passif)", "le {ar|م} et le {ar|و}"],
+            ["{ar|كَاتِبٌ}", "celui qui écrit (le participe actif)", "l'alif"],
+            ["{ar|مَكْتَبٌ}", "un bureau", "le {ar|م}"]
+          ]
+        },
+        { "type": "note", "tone": "memo", "text": "Le tanwin n'est pas une lettre du mot : on ne le compte pas." }
+      ]
+    },
+    {
+      "id": "sarf-1.l01.grammar-3#2",
+      "type": "tip",
+      "title": "Racine et ajout",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Les lettres d'un mot sont donc de deux sortes : celles de la **racine** ({ar|أَصْلٌ}) et celles qu'on a **ajoutées** ({ar|زِيَادَةٌ})."
+        },
+        {
+          "type": "resume",
+          "ar": "حُرُوفُ الْكَلِمَةِ أَصْلٌ وَزِيَادَةٌ.",
+          "fr": "Les lettres du mot : la racine et l'ajout."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l01.grammar-3#3",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|مَكْتُوبٌ}, quelles lettres sont ajoutées à la racine ?" },
+      "choices": [ { "fr": "le {ar|م} et le {ar|و}" }, { "fr": "le {ar|ك} et le {ar|ب}" }, { "fr": "le {ar|ت} seulement" } ],
+      "answer": 0,
+      "explain": "{ar|مَكْتُوبٌ} = {ar|م} + {ar|ك} {ar|ت} + {ar|و} + {ar|ب} : le {ar|م} et le {ar|و} sont ajoutés ({ar|مَفْعُولٌ})."
+    },
+    {
+      "id": "sarf-1.l01.grammar-3#4",
+      "type": "true_false",
+      "statement": { "fr": "Les huit mots du professeur contiennent tous {ar|ك}, {ar|ت} et {ar|ب}, dans cet ordre." },
+      "answer": true,
+      "explain": "C'est leur racine commune : tous parlent d'écriture."
+    },
+    {
+      "id": "sarf-1.l01.grammar-3#5",
+      "type": "sort",
+      "categories": [ { "fr": "une lettre" }, { "fr": "deux lettres" } ],
+      "cards": [
+        { "ar": "كِتَابٌ", "category": 0 },
+        { "ar": "مَكْتَبٌ", "category": 0 },
+        { "ar": "كَاتَبَ", "category": 0 },
+        { "ar": "مَكْتُوبٌ", "category": 1 },
+        { "ar": "كِتَابَةٌ", "category": 1 },
+        { "ar": "تَكَاتَبَ", "category": 1 }
+      ],
+      "instruction": "Combien de lettres sont ajoutées à la racine ?",
+      "explain": "Une lettre : l'alif de {ar|كِتَابٌ} et de {ar|كَاتَبَ}, le {ar|م} de {ar|مَكْتَبٌ}. Deux lettres : le {ar|م} et le {ar|و} de {ar|مَكْتُوبٌ}, l'alif et le {ar|ة} de {ar|كِتَابَةٌ}, le {ar|ت} et l'alif de {ar|تَكَاتَبَ}."
+    },
+    {
+      "id": "sarf-1.l01.grammar-3#6",
+      "type": "question",
+      "prompt": { "fr": "Quel mot n'a **aucune** lettre ajoutée ?" },
+      "choices": [ { "ar": "كَتَبَ" }, { "ar": "كِتَابٌ" }, { "ar": "مَكْتَبٌ" } ],
+      "answer": 0,
+      "explain": "{ar|كَتَبَ} n'a que les trois lettres de la racine. {ar|كِتَابٌ} a un alif en plus, {ar|مَكْتَبٌ} un {ar|م}."
+    },
+    {
+      "id": "sarf-1.l01.grammar-3#7",
+      "type": "fill_gap",
+      "sentence": "حُرُوفُ الْكَلِمَةِ أَصْلٌ وَ{0}.",
+      "fr": "Les lettres du mot : la racine et l'ajout.",
+      "gaps": [ { "answers": ["زِيَادَةٌ"] } ],
+      "options": ["زِيَادَةٌ", "بِنَاءٌ", "مِيزَانٌ"],
+      "explain": "« L'ajout » : {ar|زِيَادَةٌ}. {ar|بِنَاءٌ} est la construction, {ar|مِيزَانٌ} la balance."
+    },
+    {
+      "id": "sarf-1.l01.grammar-3#8",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|اِسْتَكْتَبَ}, combien de lettres sont ajoutées ?" },
+      "choices": [ { "fr": "trois" }, { "fr": "deux" }, { "fr": "quatre" } ],
+      "answer": 0,
+      "explain": "{ar|اِسْتَكْتَبَ} = {ar|اِسْتَ} (trois lettres : l'alif, le {ar|س} et le {ar|ت}) + {ar|ك} {ar|ت} {ar|ب}. C'est la mesure {ar|اِسْتَفْعَلَ}."
+    },
+    {
+      "id": "sarf-1.l01.grammar-3#9",
+      "type": "spot",
+      "instruction": "Touche le mot qui a deux lettres ajoutées.",
+      "words": ["كَاتِبٌ", "مَكْتُوبٌ", "مَكْتَبٌ", "كِتَابٌ"],
+      "answers": [1],
+      "fr": "celui qui écrit, écrit, un bureau, un livre",
+      "explain": "{ar|مَكْتُوبٌ} a deux lettres ajoutées (le {ar|م} et le {ar|و}). Les trois autres n'en ont qu'une."
+    },
+    { "id": "sarf-1.l01.grammar-3#10", "type": "typing", "ask": "fr", "item": "w:istaktaba" }
+  ]
+}

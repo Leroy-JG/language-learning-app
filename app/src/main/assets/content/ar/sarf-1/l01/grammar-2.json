@@ -1,0 +1,155 @@
+{
+  "id": "sarf-1.l01.grammar-2",
+  "type": "grammar",
+  "title": "Ce qui sépare les deux sciences",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "sarf-1.l01.grammar-2#1",
+      "type": "tip",
+      "title": "Cinq différences",
+      "blocks": [
+        { "type": "paragraph", "text": "Le professeur donne cinq différences entre les deux sciences. Le sarf…" },
+        {
+          "type": "table",
+          "header": ["N°", "Le sarf…"],
+          "rows": [
+            ["1", "ne s'occupe pas de la terminaison du mot ;"],
+            ["2", "s'occupe de la construction du mot ;"],
+            ["3", "ne s'occupe ni des noms invariables ({ar|الْمَبْنِيُّ}) ni des particules ;"],
+            ["4", "ne s'occupe pas des mots de moins de trois lettres, qui sont fixes et ne changent pas ;"],
+            ["5", "ne tient pas compte de la place du mot dans la phrase."]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Les deux sciences regardent le même mot de deux côtés : le nahw, sa fin et son rôle dans la phrase ; le sarf, sa forme, comme s'il était seul."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l01.grammar-2#2",
+      "type": "tip",
+      "title": "Le même mot, deux analyses",
+      "blocks": [
+        { "type": "example", "ar": "زَيْدٌ فِي الْفَصْلِ.", "fr": "Zayd est dans la classe." },
+        {
+          "type": "table",
+          "header": ["Science", "Ce qu'elle dit de {ar|زَيْدٌ}"],
+          "rows": [
+            [
+              "{ar|النَّحْوُ}",
+              "{ar|مُبْتَدَأٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ} : le sujet, au nominatif, marqué par la damma visible"
+            ],
+            [
+              "{ar|الصَّرْفُ}",
+              "{ar|ثَلَاثَةُ أَحْرُفٍ عَلَى وَزْنِ فَعْلٍ} : trois lettres, sur la mesure {ar|فَعْلٌ}"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l01.grammar-2#3",
+      "type": "spot",
+      "instruction": "Touche le mot que le sarf n'étudie pas.",
+      "words": ["ذَهَبَ", "زَيْدٌ", "إِلَى", "الْمَسْجِدِ"],
+      "answers": [2],
+      "fr": "Zayd est allé à la mosquée.",
+      "explain": "{ar|إِلَى} est une particule : le sarf ne l'étudie pas. Les trois autres mots se pèsent : {ar|ذَهَبَ} = {ar|فَعَلَ}, {ar|زَيْدٌ} = {ar|فَعْلٌ}, {ar|مَسْجِدٌ} = {ar|مَفْعِلٌ}."
+    },
+    {
+      "id": "sarf-1.l01.grammar-2#4",
+      "type": "true_false",
+      "statement": { "fr": "Pour le sarf, la place du mot dans la phrase compte." },
+      "answer": false,
+      "explain": "C'est la 5ᵉ différence : le sarf ne tient pas compte de la place du mot. Le rôle du mot dans la phrase est l'affaire du nahw."
+    },
+    {
+      "id": "sarf-1.l01.grammar-2#5",
+      "type": "question",
+      "prompt": { "fr": "Que dit le sarf du mot {ar|زَيْدٌ} ?" },
+      "choices": [
+        { "ar": "ثَلَاثَةُ أَحْرُفٍ عَلَى وَزْنِ فَعْلٍ" },
+        { "ar": "مُبْتَدَأٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ" }
+      ],
+      "answer": 0,
+      "explain": "Le sarf compte les lettres et donne la mesure : {ar|فَعْلٌ}. « Sujet au nominatif » est l'analyse du nahw."
+    },
+    {
+      "id": "sarf-1.l01.grammar-2#6",
+      "type": "spot",
+      "instruction": "Touche les deux mots que le sarf n'étudie pas.",
+      "words": ["هٰذَا", "الْكِتَابُ", "عَلَى", "الْمَكْتَبِ"],
+      "answers": [0, 2],
+      "fr": "Ce livre est sur le bureau.",
+      "explain": "{ar|هٰذَا} est un nom invariable et {ar|عَلَى} une particule : le sarf ne les étudie pas. {ar|كِتَابٌ} ({ar|فِعَالٌ}) et {ar|مَكْتَبٌ} ({ar|مَفْعَلٌ}) se pèsent."
+    },
+    {
+      "id": "sarf-1.l01.grammar-2#7",
+      "type": "tip",
+      "title": "Les mots de deux lettres",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La 4ᵉ différence vise des mots comme {ar|مَنْ}, {ar|عَنْ} ou {ar|قَدْ} : ils ont deux lettres et ne changent jamais de forme."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Les livres de sarf précisent : un mot de deux lettres est étudié s'il a **perdu** une lettre de sa racine. {ar|قُلْ} (« dis ! ») vient de {ar|قَالَ}, racine {ar|ق} {ar|و} {ar|ل} ; {ar|يَدٌ} (« une main ») a pour racine {ar|ي} {ar|د} {ar|ي}."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Ils ajoutent les verbes figés, qui ne se conjuguent pas à tous les temps, comme {ar|لَيْسَ} et {ar|عَسَى} : le sarf ne les étudie pas non plus."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l01.grammar-2#8",
+      "type": "question",
+      "prompt": { "fr": "Le mot {ar|قُلْ} n'a que deux lettres. Pourquoi le sarf l'étudie-t-il ?" },
+      "choices": [
+        { "fr": "Il a perdu une lettre de sa racine (il vient de {ar|قَالَ})." },
+        { "fr": "C'est une particule." },
+        { "fr": "C'est un nom invariable." }
+      ],
+      "answer": 0,
+      "explain": "{ar|قُلْ} est l'impératif de {ar|قَالَ} : le {ar|و} de la racine est tombé. Les particules et les noms invariables, eux, ne sont pas étudiés par le sarf."
+    },
+    {
+      "id": "sarf-1.l01.grammar-2#9",
+      "type": "true_false",
+      "statement": {
+        "fr": "Pour le sarf, {ar|زَيْدٌ} reste « trois lettres sur la mesure {ar|فَعْلٌ} », au début comme à la fin d'une phrase."
+      },
+      "answer": true,
+      "explain": "La place du mot ne change rien à sa construction : le sarf analyse le mot comme s'il était seul."
+    },
+    {
+      "id": "sarf-1.l01.grammar-2#10",
+      "type": "sort",
+      "categories": [ { "fr": "oui" }, { "fr": "non" } ],
+      "cards": [
+        { "ar": "كِتَابٌ", "category": 0 },
+        { "ar": "مَكْتُوبٌ", "category": 0 },
+        { "ar": "جَلَسَ", "category": 0 },
+        { "ar": "فِي", "category": 1 },
+        { "ar": "هُوَ", "category": 1 },
+        { "ar": "لَمْ", "category": 1 }
+      ],
+      "instruction": "Le sarf étudie-t-il ce mot ?",
+      "explain": "{ar|كِتَابٌ}, {ar|مَكْتُوبٌ} et {ar|جَلَسَ} ont une construction à peser. {ar|فِي} et {ar|لَمْ} sont des particules, {ar|هُوَ} un nom invariable (un pronom)."
+    },
+    {
+      "id": "sarf-1.l01.grammar-2#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Trois lettres, sur la mesure « faʿl ».",
+      "answers": ["ثَلَاثَةُ أَحْرُفٍ عَلَى وَزْنِ فَعْلٍ"],
+      "explain": "Après {ar|عَلَى وَزْنِ}, la mesure est au génitif : {ar|عَلَى وَزْنِ فَعْلٍ}."
+    }
+  ]
+}

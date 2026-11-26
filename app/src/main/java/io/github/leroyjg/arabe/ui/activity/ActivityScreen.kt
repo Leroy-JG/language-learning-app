@@ -109,6 +109,7 @@ import io.github.leroyjg.arabe.engine.PreparedQuestion
 import io.github.leroyjg.arabe.engine.PreparedSort
 import io.github.leroyjg.arabe.engine.PreparedSpot
 import io.github.leroyjg.arabe.engine.PreparedTrueFalse
+import io.github.leroyjg.arabe.engine.PreparedTable
 import io.github.leroyjg.arabe.engine.PreparedTyping
 import io.github.leroyjg.arabe.engine.TestScoring
 import io.github.leroyjg.arabe.review.CardKind
@@ -407,6 +408,7 @@ private fun ScreenBody(vm: PlayerViewModel, playback: Playback) {
         is PreparedFillGap -> FillGapContent(p, vm, playback)
         is PreparedOrder -> OrderContent(p, vm, playback)
         is PreparedTyping -> TypingContent(p, vm, playback)
+        is PreparedTable -> FillTableContent(p, vm, playback)
         is PreparedTrueFalse -> TrueFalseContent(p, vm, playback)
         is PreparedQuestion -> QuestionContent(p, vm, playback)
         is PreparedMulti -> MultiContent(p, vm, playback)
@@ -460,6 +462,7 @@ private fun BottomArea(vm: PlayerViewModel, playback: Playback) {
             // Les jeux qui se corrigent au fil des gestes n'ont pas de bouton « Vérifier ».
             val selfChecking = vm.prepared is PreparedMatch || vm.prepared is PreparedSort || vm.prepared is PreparedMemory
             val typing = vm.prepared as? PreparedTyping
+            val table = vm.prepared as? PreparedTable
             if (typing != null) {
                 // Écrire : le bouton, puis le clavier arabe intégré (qui gère le bas de l'écran).
                 Column(Modifier.fillMaxWidth()) {
@@ -471,6 +474,19 @@ private fun BottomArea(vm: PlayerViewModel, playback: Playback) {
                         onTextChange = { vm.typed = it },
                         punctuation = typing.answers.any { a -> a.trim().any { it == ' ' || it in "،؟!.:«»؛" } },
                         harakatRequired = typing.screen.harakat,
+                    )
+                }
+            } else if (table != null) {
+                // Tableau à remplir : le bouton, puis le clavier arabe qui écrit dans la case active.
+                Column(Modifier.fillMaxWidth()) {
+                    Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
+                        BigButton(text = stringResource(R.string.check), enabled = vm.canCheck, onClick = { vm.check() })
+                    }
+                    ArabicKeyboard(
+                        text = vm.tableInputs.getOrElse(vm.tableFocus) { "" },
+                        onTextChange = { value -> if (vm.tableFocus in vm.tableInputs.indices) vm.tableInputs[vm.tableFocus] = value },
+                        punctuation = false,
+                        harakatRequired = table.screen.harakat,
                     )
                 }
             } else if (!selfChecking) {

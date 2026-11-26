@@ -19,6 +19,7 @@ import io.github.leroyjg.arabe.content.SortCard
 import io.github.leroyjg.arabe.content.SortScreen
 import io.github.leroyjg.arabe.content.SpotScreen
 import io.github.leroyjg.arabe.content.TrueFalseScreen
+import io.github.leroyjg.arabe.content.FillTableScreen
 import io.github.leroyjg.arabe.content.TypingScreen
 import kotlin.random.Random
 
@@ -55,6 +56,32 @@ class PreparedOrder(val screen: OrderScreen, val tokens: List<String>) : Prepare
 
 class PreparedTyping(val screen: TypingScreen, val answers: List<String>, val translation: String) : PreparedExercise {
     fun check(input: String): AnswerMatcher.Result = AnswerMatcher.check(input, answers, strictHarakat = screen.harakat)
+}
+
+/**
+ * Tableau à remplir : les cases à écrire sont numérotées dans l'ordre de lecture (ligne par ligne, de la première
+ * colonne à la dernière). Un écran est juste seulement si toutes les cases le sont.
+ */
+class PreparedTable(val screen: FillTableScreen) : PreparedExercise {
+    class Writable(val row: Int, val column: Int, val answers: List<String>)
+
+    val writable: List<Writable> = screen.rows.flatMapIndexed { r, row ->
+        row.cells.mapIndexedNotNull { c, cell -> cell.answers?.let { Writable(r, c, it) } }
+    }
+
+    /** Indice (dans [writable]) de la case à écrire placée en [row], [column], ou null si elle est donnée. */
+    fun writableIndex(row: Int, column: Int): Int? = writable.indexOfFirst { it.row == row && it.column == column }.takeIf { it >= 0 }
+
+    /** Correction case par case : [inputs] a une saisie par case à écrire. */
+    fun check(inputs: List<String>): List<AnswerMatcher.Result> =
+        writable.mapIndexed { i, w -> AnswerMatcher.check(inputs.getOrElse(i) { "" }, w.answers, strictHarakat = screen.harakat) }
+
+    /** Le verdict de l'écran entier : faux dès qu'une case est fausse, avec remarque si une case en a une. */
+    fun verdict(results: List<AnswerMatcher.Result>): AnswerMatcher.Verdict = when {
+        results.any { it.verdict == AnswerMatcher.Verdict.WRONG } -> AnswerMatcher.Verdict.WRONG
+        results.any { it.verdict == AnswerMatcher.Verdict.CORRECT_WITH_REMARK } -> AnswerMatcher.Verdict.CORRECT_WITH_REMARK
+        else -> AnswerMatcher.Verdict.CORRECT
+    }
 }
 
 class PreparedTrueFalse(val screen: TrueFalseScreen) : PreparedExercise {
@@ -159,6 +186,8 @@ class ExerciseFactory(
         val translation = item?.fr ?: screen.fr.orEmpty()
         return PreparedTyping(screen, answers, translation)
     }
+
+    fun table(screen: FillTableScreen) = PreparedTable(screen)
 
     fun trueFalse(screen: TrueFalseScreen) = PreparedTrueFalse(screen)
 
