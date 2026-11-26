@@ -1,6 +1,6 @@
 # « الصَّرْفُ • Morphologie 1 » : vue d'ensemble
 
-Cours **bonus** (hors des Tomes de Médine), placé **après le tome 4** : l'élève a donc déjà vu tout ce que contiennent les quatre tomes. Support : le cours du professeur « Introduction au sarf » (en 9 parties, `Introduction 1` à `Introduction 9`, texte brut transmis par l'utilisateur au début de la conversation de cadrage ; **les PDF eux-mêmes ne sont pas dans le dépôt** : voir « Ce qui manque pour écrire »). Le cours suivant, plus avancé, s'appellera « الصَّرْفُ • Morphologie 2 » (l'utilisateur a écrit « Morphologie 1 » deux fois : je suis parti sur « 2 » ; à confirmer).
+Cours **bonus** (hors des Tomes de Médine), placé **après le tome 4** : l'élève a donc déjà vu tout ce que contiennent les quatre tomes. Support : le cours du professeur « Introduction au sarf » (en 9 parties, `Introduction 1` à `Introduction 9`, texte brut transmis par l'utilisateur au début de la conversation de cadrage ; **les PDF eux-mêmes ne sont pas dans le dépôt** : voir « Ce qui manque pour écrire »). Le cours suivant, plus avancé, s'appellera « الصَّرْفُ • Morphologie 2 » (**confirmé** par l'utilisateur ; niveau `sarf-2`). **Toutes les décisions sont prises** : voir § 8 ; le cadrage est terminé, le chapitre 1 s'écrit dans la conversation suivante, quand l'utilisateur donnera le PDF.
 
 ## 1. Nom, niveau, structure
 
@@ -8,7 +8,7 @@ Cours **bonus** (hors des Tomes de Médine), placé **après le tome 4** : l'él
 - Niveau `sarf-1` (dossier `app/src/main/assets/content/ar/sarf-1/`), ajouté à la fin de `levels` dans `course.json` ; `level.json` : `id` `sarf-1`, `chapters` listés dans l'ordre. Aucun code n'est nécessaire : le menu des tomes lit la liste des niveaux (comme pour le tome 4) ; l'id respecte le motif `[a-z0-9-]+` du validateur. Le futur niveau avancé sera `sarf-2`.
 - Dossiers et ids `lNN` = numéro de la partie du professeur (`Introduction N` → `l0N`), `number` = ordre d'affichage, comme aux tomes 2 à 4. Les ids ne sont jamais renommés.
 - Outils à adapter **avant** le premier chapitre (petits correctifs, sans effet sur les tomes) : `tools/nouveau_chapitre.py` écrit `"source": "Tome de Médine {niveau_nom[-1]}, leçon N"` (donnerait « Tome de Médine 1 » pour `sarf-1`), et `tools/consignes_arabes.py` a `medine-t3` / `medine-t4` par défaut ; `LURATA_NIVEAU=sarf-1` fonctionne pour `generateur_contenu.py`, `lire_chapitre.py`, `controle_qualite.py` et `deja_enseigne.py` (le préfixe d'id affiché sera `sarf-1/`).
-- **Immersion** : palier **7** proposé (suite du tome 4 : tout le cadre en arabe, règle nouvelle en français la première fois, explication française sur « Pourquoi ? »). Vocabulaire des consignes : seulement ce que le tome 3 (« Les mots de la classe ») et les tomes suivants ont enseigné ; les termes de sarf des consignes (`مُجَرَّدٌ`, `مَزِيدٌ فِيهِ`, `وَزْنٌ`, `الْمِيزَانُ الصَّرْفِيُّ`, `ثُلَاثِيٌّ`, `رُبَاعِيٌّ`, `اسْمُ الْفَاعِلِ`…) sont déjà enseignés (tome 3, chapitres 4 et 16 ; tome 4, chapitres 2 à 9).
+- **Immersion** : palier **7, décidé** (« on continue l'immersion là où on s'était arrêté » : suite du tome 4 : tout le cadre en arabe, règle nouvelle en français la première fois, explication française sur « Pourquoi ? »). Vocabulaire des consignes : seulement ce que le tome 3 (« Les mots de la classe ») et les tomes suivants ont enseigné ; les termes de sarf des consignes (`مُجَرَّدٌ`, `مَزِيدٌ فِيهِ`, `وَزْنٌ`, `الْمِيزَانُ الصَّرْفِيُّ`, `ثُلَاثِيٌّ`, `رُبَاعِيٌّ`, `اسْمُ الْفَاعِلِ`…) sont déjà enseignés (tome 3, chapitres 4 et 16 ; tome 4, chapitres 2 à 9).
 
 ## 2. Ce que dit le texte brut, partie par partie (lecture à confirmer sur les PDF)
 
@@ -38,11 +38,11 @@ Le texte collé est une extraction de PDF : les harakat et l'ordre des lettres s
 | 4 | `l04` | Deux lettres ajoutées (1) | Introduction 4 | idem |
 | 5 | `l05` | Deux lettres ajoutées (2) et trois lettres | Introduction 5 | idem |
 | 6 | `l06` | Le verbe de quatre lettres | Introduction 6 | idem |
-| 7 | `l07` | Tous les verbes ensemble | Introduction 7 | **synthèse** : probablement un chapitre `label` « Révision » (que des rappels et l'exercice mélangé) |
+| 7 | `l07` | Tous les verbes ensemble | Introduction 7 | **synthèse, décidé** : chapitre `label` « Révision » (que des rappels et l'exercice mélangé), `number` ordre d'affichage non contrôlé |
 | 8 | `l08` | Le nom : variable, dépouillé, augmenté, jāmid, mushtaq | Introduction 8 | `grammar` (nouveau) |
 | 9 | `l09` | Les participes actif et passif | Introduction 9 | `grammar` + production |
 
-Défis notés (`q01`…) et grand défi (`exam`) : **seulement si le professeur fournit ses quiz** (c'est la règle des tomes). Sinon, chaque chapitre garde son bilan (`quiz`) et on peut proposer un dernier bilan du cours, clairement non issu du professeur.
+Défis notés (`q01`…) : **aucun**, le professeur n'a fourni aucun quiz pour ce cours (confirmé). Chaque chapitre garde son bilan (`quiz`). À la fin : un **examen final maison** (`exam`, dernier chapitre) : voir § 10.
 
 ## 4. Cohérence avec le reste de l'app
 
@@ -51,7 +51,7 @@ Défis notés (`q01`…) et grand défi (`exam`) : **seulement si le professeur 
 - **Ordre d'enseignement** : un exercice ne peut exiger que ce qui est enseigné avant lui. Les tableaux à quatre colonnes demandent le nom d'action de chaque mesure : le chapitre doit donc le présenter (ou le rappeler) avant l'exercice.
 - **Ids d'éléments uniques dans tout le cours** : lancer `LURATA_NIVEAU=sarf-1 python3 tools/deja_enseigne.py` et chercher chaque id avant d'écrire `items.json` (de nombreux verbes sont déjà des cartes : `w:…` existants, à ne pas redoubler).
 - **Réviser** : les cartes de grammaire des chapitres `review` sans `present` n'ajoutent rien ; vérifier que le planificateur ne propose pas deux fois la même notion (tome 3 cours 16 et sarf-1 chapitre 1).
-- **Exercices de production** : le professeur demande surtout d'**écrire** (la mesure, les quatre formes, les participes). L'app sait déjà faire des `typing` avec le clavier arabe (une réponse par écran, voyelles obligatoires au besoin : `docs/content-format.md` § 9.7). Un tableau à remplir en quatre cases serait plus fidèle : à décider au chapitre 3 (voir `docs/pedagogie.md` § 4 avant d'inventer un type d'écran ; sinon, découper chaque verbe en quatre écrans).
+- **Exercices de production** : le professeur demande surtout d'**écrire** (la mesure, les quatre formes, les participes). L'app sait déjà faire des `typing` avec le clavier arabe (une réponse par écran, voyelles obligatoires au besoin : `docs/content-format.md` § 9.7). **Décidé : un nouveau type d'écran « tableau à remplir »** (cahier des charges au § 9).
 
 ## 5. Mots nouveaux probables (à confirmer sur les PDF)
 
@@ -72,10 +72,47 @@ Absents des 4 tomes (contrôle sur les consonnes, lecture du texte brut donc inc
 - Les **quiz** du professeur pour ce cours, s'il y en a.
 - Les décisions du § 8.
 
-## 8. Décisions à confirmer avec l'utilisateur
+## 8. Décisions prises (réponses de l'utilisateur)
 
-1. Nom du cours avancé : « Morphologie 2 » (l'utilisateur a écrit deux fois « 1 ») ?
-2. Palier d'immersion : 7 (recommandé, comme la fin du tome 4) ou plus doux ?
-3. La partie 7 (synthèse) : un chapitre « Révision » (recommandé) ou fondue dans les autres ?
-4. Les tableaux à quatre formes : un écran par forme (rapide, aucun code) ou un nouveau type d'écran « tableau à remplir » (meilleur, du code à écrire et à tester sur le téléphone) ?
-5. Défis du professeur : existent-ils ? Sinon, un bilan final maison est-il souhaité ?
+1. **Nom du cours avancé : « الصَّرْفُ • Morphologie 2 »** (niveau `sarf-2`). Oui.
+2. **Immersion : palier 7**, « on continue l'immersion là où on s'était arrêté » (suite du tome 4 : `"immersion": 7`, `tools/consignes_arabes.py` avec `LURATA_NIVEAU=sarf-1`, formules arabes ajoutées seulement si elles sont certaines et que leurs termes sont enseignés avant) ; **et on suit la façon dont le professeur construit ses cours** (§ 11).
+3. **Partie 7 (synthèse) : un chapitre « Révision »** (`l07`, `label` « Révision »). Ok.
+4. **Un nouveau type d'écran** pour les tableaux à remplir (§ 9). L'utilisateur le veut explicitement, pas le découpage en écrans `typing`.
+5. **Pas de quiz du professeur** pour ce cours. **Examen final maison** à la fin, quand tous les chapitres existent, **dans le style des examens des tomes de Médine** (§ 10).
+
+L'utilisateur démarrera chaque chapitre dans une nouvelle conversation en donnant le PDF du support.
+
+## 9. Nouveau type d'écran : le tableau à remplir (cahier des charges, à concevoir puis livrer)
+
+**Besoin** : le professeur fait **conjuguer et analyser** : l'exercice 1 de la partie 2 (la mesure de sept verbes au passé, au présent et à l'impératif), l'exercice de la partie 3 (sept verbes : passé, présent, impératif, nom d'action), puis les mêmes dans les parties 4 à 7 (trois séries), l'exercice de la partie 8 (mesures de noms) et celui de la partie 9 (participe actif et participe passif de huit verbes). C'est le besoin récurrent exigé par `docs/pedagogie.md` § 4 (au moins deux leçons) : **plus de six chapitres** en dépendent. Aucun type existant ne le couvre (`typing` : une réponse par écran ; `fill_gap` : un mot dans une phrase ; `sort`, `match` : pas d'écriture).
+
+**Nom provisoire** : `fill_table` (« tableau à remplir »). Vérifier qu'il est libre : les types actuels sont `present`, `tip`, `mcq`, `match`, `fill_gap`, `order`, `typing`, `true_false`, `question`, `dialogue`, `sort`, `spot`, `build`, `memory`, `multi`.
+
+**Forme** : un tableau de 1 à 3 lignes (un verbe ou un nom par ligne) et de 2 à 5 colonnes (`الْمَاضِي`, `الْمُضَارِعُ`, `الْأَمْرُ`, `الْمَصْدَرُ`, `اسْمُ الْفَاعِلِ`, `اسْمُ الْمَفْعُولِ`, `الْوَزْنُ`…) ; certaines cellules sont **données** (le verbe de départ, parfois une cellule en exemple, comme sur la première ligne des feuilles du professeur), les autres sont **à écrire** avec le clavier arabe intégré de `typing` (voyelles obligatoires au besoin : `harakat: true`). Une cellule peut accepter **plusieurs réponses justes** (`answers`, comme `typing` : `نَعِمَ` a deux présents, deux noms d'action `مُفَاعَلَةٌ` / `فِعَالٌ`, etc.). Comparaison par `AnswerMatcher` (déjà tolérante et sensible aux voyelles quand elles sont demandées).
+
+**Questions de conception à trancher au moment de la construction** (avec l'utilisateur, ou par défaut recommandé) :
+- *Sens des colonnes* : le professeur écrit de droite à gauche (le passé à droite) : **recommandé** : même sens que la feuille (la colonne `الْمَاضِي` à droite), l'écran étant en arabe ; à tester sur téléphone (largeur de 360 dp pour 4 colonnes d'arabe vocalisé : rester à 4 colonnes au plus, ou défiler horizontalement sans jamais couper une cellule).
+- *Notation* : une cellule fausse ne fait pas rater tout l'écran dans un exercice ordinaire ; **recommandé** : l'écran est « réussi » seulement si toutes les cellules sont justes, mais la correction montre **cellule par cellule** (vert / rouge, réponse juste) ; l'XP et le suivi se font à l'écran, comme `typing`. Dans un défi noté, un écran de ce type compte pour `points` (tout ou rien) ou n'y est pas permis (**recommandé : non permis** dans l'examen, qui ne contient que `question` et `multi` ; voir § 10).
+- *Navigation* : un champ actif à la fois, le bouton « Suivant » du clavier passe à la cellule suivante, « Vérifier » devient actif quand tout est rempli.
+
+**Liste de contrôle de `docs/pedagogie.md` § 4** (à suivre dans l'ordre, dans **un commit séparé** du contenu, comme l'étape C de l'immersion au tome 4, avec un APK à essayer sur téléphone avant d'écrire les chapitres qui s'en servent) :
+1. modèle (`Model.kt`, `@SerialName("fill_table")`, implémente `Exercise`) ; 2. validateur (bornes, éléments déjà présentés, `answers` non vides, harakat cohérents ; `typeName`) ; 3. `Audio.needs` (les mots de la ligne donnée et de la correction se lisent) ; 4. moteur (`engine/Exercises.kt` : `PreparedTable`, correction cellule par cellule ; `ExerciseFactory`) ; 5. tests (`EngineTest`, « tout le cours se joue », mutations de `ValidatorTest`) ; 6. app (`PlayerViewModel`, composable dans `ui/activity/Games.kt`, aiguillage de `ActivityScreen.ScreenBody`, bouton « Vérifier » de `BottomArea`, `strings.xml`) ; 7. `tools/preview_content.py` ; 8. `docs/content-format.md` (nouveau § 9.16) et `docs/pedagogie.md` ; 9. les estimations de durée (`TimeEstimate`) ; `tools/generateur_contenu.py` (une fonction `tbl_fill`) et `docs/carte-du-code.md` (`python3 tools/carte_du_code.py`).
+
+**Quand le livrer** : le chapitre 1 (la balance, les définitions) n'en a pas besoin. **Le livrer au début de la conversation du chapitre 2**, avant d'écrire ses exercices (premier exercice de production du cours) : l'utilisateur essaie l'APK, puis le chapitre 2 est écrit avec. Le code de `app/` ne se compile pas en local : relire chaque ligne Compose et vérifier la CI.
+
+## 10. L'examen final maison (`exam`, dernier chapitre de `sarf-1`)
+
+- **Quand** : **après tous les chapitres** `l01` à `l09` (quand ils existent), dans une conversation à part. **Pas** de défis `qNN` intermédiaires.
+- **Style** : celui des examens des tomes de Médine (`docs/sources-quiz-t4.md`, `docs/content-format.md` § 9.15) : un dossier `exam` à une partie et une activité `exam`, `label` « Le grand défi », `immersion` 7, que des écrans `question` et `multi` (2 à 12 choix, `points` de 1 à 20), **une seule tentative** par question, **voyelles toujours affichées**, note sur 20, **réussi à 12/20**. Énoncés **en arabe** (`prompt.ar`) avec la traduction française dans `hint` (comme les examens des tomes 3 et 4 : « les énoncés sont ceux du professeur en arabe »). Les questions sont écrites par nous (le professeur n'en donne pas) : **le document doit le dire** (fiche `docs/sources-quiz-sarf1.md`, à créer avec l'examen), et chaque réponse est établie par la grammaire, vérifiée contre ce que le cours de l'app enseigne, puis relue par trois relecteurs indépendants.
+- **Contenu visé** (une vingtaine à une centaine de questions, comme les examens des tomes) : la mesure d'un verbe ou d'un nom, dépouillé ou augmenté, nombre de lettres, le sens d'une mesure (quatre formes, sens), le nom d'action d'un verbe, participe actif ou passif d'un verbe, jāmid ou mushtaq, lequel des sept dérivés, le nombre de lettres d'un nom, la règle de la damma du présent.
+- **Piège** : l'examen n'a pas d'écran `fill_table` (réponse tout ou rien dans un défi noté : voir § 9). Les questions de production se transforment en QCM (la bonne mesure, la bonne forme parmi des formes qui ne diffèrent que par les voyelles).
+- **Interface** : le badge et le message de fin sont aujourd'hui « Tome validé » (`level_validated`) et « Tu as validé ce tome ! Mabrouk ! » (espaces insécables) (`end_exam_done`). Pour un cours qui n'est pas un tome, adapter ces deux textes (par exemple : « Cours validé »), **avec un champ du niveau** et non en dur, sans toucher aux tomes. À faire dans la conversation de l'examen.
+
+## 11. Comment le professeur construit ses cours (à suivre dans chaque chapitre)
+
+Observé dans le support « Introduction au sarf » (les 9 parties sont bâties de la même façon) :
+1. **Ordre** : définition arabe courte avec sa traduction ; vocabulaire de la leçon (tableau `الْكَلِمَاتُ الْجَدِيدَةُ` : singulier, pluriel, traduction, phrase) ; schéma (arbre dépouillé / augmenté) ; **tableau-modèle** de la mesure (passé, présent, impératif, nom d'action, avec trois ou quatre exemples sous la mesure) ; **les sens** de la mesure (une ligne arabe, le sens en français, des exemples avec leur sens) ; **règle des harakat** quand elle sert (la damma du présent des verbes de quatre lettres) ; **exercice de production** en fin de partie.
+2. **L'arbre** (mesure → exemples) revient de partie en partie : même schéma, ce qui change est mis en évidence. L'app le reprend (`compare`, `breakdown`, `gallery`) plutôt que de redessiner.
+3. **Des exemples et des formules arabes courtes**, la traduction française **en dessous**. Les définitions sont en arabe avec leur sens exact en français : on garde la **formule arabe du professeur** pour chaque définition (résumé `الْخُلَاصَةُ`).
+4. **La répétition** : chaque partie rappelle la précédente (partie 3 : rappel des parties 1 et 2). Dans l'app : un `review` d'ouverture sans carte, puis la nouveauté, puis la production.
+5. **Aucune règle sans exemple, aucun exemple sans mesure** : chaque verbe est donné avec sa mesure et chaque mesure avec ses verbes.
