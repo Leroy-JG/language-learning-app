@@ -1,0 +1,142 @@
+{
+  "id": "sarf-1.l02.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "screens": [
+    {
+      "id": "sarf-1.l02.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Combien de lettres de racine un verbe dépouillé a-t-il ?" },
+      "choices": [ { "fr": "trois ou quatre" }, { "fr": "deux ou trois" }, { "fr": "quatre ou cinq" } ],
+      "answer": 0,
+      "explain": "Le verbe dépouillé est de trois lettres ({ar|فَعَلَ}) ou de quatre lettres ({ar|فَعْلَلَ}) : toutes ses lettres sont de la racine."
+    },
+    {
+      "id": "sarf-1.l02.quiz#2",
+      "type": "spot",
+      "instruction": "Touche le verbe dépouillé de trois lettres.",
+      "words": ["كَاتَبَ", "كَتَبَ", "زَلْزَلَ", "اِنْكَسَرَ"],
+      "answers": [1],
+      "fr": "il a écrit à, il a écrit, il a secoué, il s'est cassé",
+      "explain": "{ar|كَتَبَ} n'a que trois lettres de racine. {ar|كَاتَبَ} et {ar|اِنْكَسَرَ} ont une ou deux lettres ajoutées ; {ar|زَلْزَلَ} a quatre lettres de racine."
+    },
+    {
+      "id": "sarf-1.l02.quiz#3",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا وَزْنُ دَحْرَجَ؟",
+      "answers": ["فَعْلَلَ", "وَزْنُهُ فَعْلَلَ.", "عَلَى وَزْنِ فَعْلَلَ.", "دَحْرَجَ عَلَى وَزْنِ فَعْلَلَ."],
+      "fr": "Sa mesure est « faʿlala ».",
+      "explain": "{ar|دَحْرَجَ} a quatre lettres de racine, toutes dépouillées : {ar|فَعْلَلَ}."
+    },
+    {
+      "id": "sarf-1.l02.quiz#4",
+      "type": "question",
+      "prompt": { "fr": "Le passé est {ar|فَعُلَ}. Quelle voyelle porte la {ar|عَيْنُ} de son présent ?" },
+      "choices": [ { "fr": "une damma" }, { "fr": "une fatha" }, { "fr": "une kasra" } ],
+      "answer": 0,
+      "explain": "{ar|فَعُلَ} a toujours le présent {ar|يَفْعُلُ} : {ar|كَرُمَ يَكْرُمُ}."
+    },
+    {
+      "id": "sarf-1.l02.quiz#5",
+      "type": "fill_table",
+      "columns": ["الْفِعْلُ", "الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "ضَرَبَ" },
+            { "answers": ["فَعَلَ"] },
+            { "answers": ["يَفْعِلُ"] },
+            { "answers": ["اِفْعِلْ"] }
+          ],
+          "fr": "il a frappé"
+        },
+        {
+          "cells": [
+            { "given": "كَرُمَ" },
+            { "answers": ["فَعُلَ"] },
+            { "answers": ["يَفْعُلُ"] },
+            { "answers": ["اُفْعُلْ"] }
+          ],
+          "fr": "il a été généreux"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris les trois mesures de chaque verbe, avec leurs voyelles.",
+      "instruction": "Quelles sont les mesures de ces verbes au passé, au présent et à l'impératif ?",
+      "instructionAr": "مَا أَوْزَانُ هٰذِهِ الْأَفْعَالِ فِي الْمَاضِي وَالْمُضَارِعِ وَالْأَمْرِ؟",
+      "explain": "{ar|ضَرَبَ يَضْرِبُ} : {ar|فَعَلَ} {ar|يَفْعِلُ}, impératif {ar|اِضْرِبْ}. {ar|كَرُمَ يَكْرُمُ} : {ar|فَعُلَ} {ar|يَفْعُلُ}, impératif {ar|اُكْرُمْ}."
+    },
+    {
+      "id": "sarf-1.l02.quiz#6",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|تَعِبَ}, la {ar|عَيْنُ} porte une kasra au passé et une fatha au présent." },
+      "answer": true,
+      "explain": "{ar|تَعِبَ يَتْعَبُ} : {ar|فَعِلَ} {ar|يَفْعَلُ}."
+    },
+    {
+      "id": "sarf-1.l02.quiz#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا الْأَمْرُ مِنْ يَذْهَبُ؟",
+      "answers": ["اِذْهَبْ"],
+      "fr": "Va ! (l'impératif de ce verbe)",
+      "explain": "Le présent {ar|يَذْهَبُ} a une fatha ; l'impératif commence quand même par une kasra : {ar|اِذْهَبْ}."
+    },
+    {
+      "id": "sarf-1.l02.quiz#8",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la mesure de {ar|كُلْ} ?" },
+      "choices": [ { "ar": "عُلْ" }, { "ar": "اُفْعُلْ" }, { "ar": "فُلْ" } ],
+      "answer": 0,
+      "explain": "La hamza de {ar|أَكَلَ} est tombée : il reste {ar|ك} {ar|ل}, la {ar|عَيْنُ} et le {ar|لَامُ} : {ar|عُلْ}."
+    },
+    {
+      "id": "sarf-1.l02.quiz#9",
+      "type": "spot",
+      "instruction": "Touche l'impératif qui a perdu une lettre.",
+      "words": ["اِجْلِسْ", "اِسْعَ", "اِفْتَحْ", "اِذْهَبْ"],
+      "answers": [1],
+      "fr": "assieds-toi, empresse-toi, ouvre, va",
+      "explain": "{ar|اِسْعَ} a perdu le {ar|ى} final de {ar|سَعَى}. Les trois autres gardent leurs trois lettres de racine."
+    },
+    {
+      "id": "sarf-1.l02.quiz#10",
+      "type": "question",
+      "prompt": { "fr": "Sous quel verbe cherche-t-on {ar|مَكْتَبٌ} dans un dictionnaire ?" },
+      "choices": [ { "ar": "كَتَبَ" }, { "ar": "دَرَسَ" }, { "ar": "كَسَرَ" } ],
+      "answer": 0,
+      "explain": "Le {ar|م} est ajouté : la racine est {ar|ك} {ar|ت} {ar|ب}."
+    },
+    {
+      "id": "sarf-1.l02.quiz#11",
+      "type": "fill_gap",
+      "sentence": "الْقَوَامِيسُ الْعَرَبِيَّةُ مُرَتَّبَةٌ عَلَى {0} الْكَلِمَاتِ.",
+      "fr": "Les dictionnaires arabes sont classés par la racine des mots.",
+      "gaps": [ { "answers": ["أُصُولِ"] } ],
+      "options": ["أُصُولِ", "أَوْزَانِ", "أَبْنِيَةِ"],
+      "explain": "{ar|أُصُولٌ}, les racines, pluriel de {ar|أَصْلٌ}."
+    },
+    {
+      "id": "sarf-1.l02.quiz#12",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:qamus",
+      "distractors": ["w:mizan", "w:wazn", "w:asl"],
+      "explain": "{ar|قَامُوسٌ} : un dictionnaire. {ar|مِيزَانٌ} est une balance, {ar|وَزْنٌ} une mesure, {ar|أَصْلٌ} une racine."
+    },
+    {
+      "id": "sarf-1.l02.quiz#13",
+      "type": "true_false",
+      "statement": { "fr": "Pour chercher {ar|تَكَاتَبَ} dans un dictionnaire, on regarde à la lettre {ar|ت}." },
+      "answer": false,
+      "explain": "Le {ar|ت} est ajouté : on cherche {ar|تَكَاتَبَ} à {ar|كَتَبَ}."
+    },
+    {
+      "id": "sarf-1.l02.quiz#14",
+      "type": "order",
+      "fr": "Les mesures de « karuma » : le passé, le présent, puis l'impératif.",
+      "answers": [["فَعُلَ", "يَفْعُلُ", "اُفْعُلْ"]]
+    }
+  ]
+}

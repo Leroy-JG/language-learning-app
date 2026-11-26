@@ -162,6 +162,9 @@ CONSIGNES = {
     "Touche le nom d'action d'un verbe de quatre lettres.": "عَيِّنْ مَصْدَرَ فِعْلٍ رُبَاعِيٍّ.",
     "Touche le verbe à l'impératif.": "عَيِّنْ فِعْلَ الْأَمْرِ.",
     "Écris la mesure de ce verbe.": "اُكْتُبْ وَزْنَ هٰذَا الْفِعْلِ.",
+    # sarf-1, chapitre 2 : la question du professeur (exercice 1)
+    "Quelles sont les mesures de ces verbes au passé, au présent et à l'impératif ?": "مَا أَوْزَانُ هٰذِهِ الْأَفْعَالِ فِي الْمَاضِي وَالْمُضَارِعِ وَالْأَمْرِ؟",
+    "Quelles sont les mesures de ce verbe au passé, au présent et à l'impératif ?": "مَا أَوْزَانُ هٰذَا الْفِعْلِ فِي الْمَاضِي وَالْمُضَارِعِ وَالْأَمْرِ؟",
     "Trois lettres de racine, ou quatre ?": "أَثُلَاثِيٌّ أَمْ رُبَاعِيٌّ؟",
     "Le présent, ou le nom d'action ?": "أَمُضَارِعٌ أَمْ مَصْدَرٌ؟",
     "Écris le pluriel de ce nom, sur la mesure {ar|فَعْلَى}.": "اُكْتُبْ جَمْعَ هٰذَا الِاسْمِ عَلَى وَزْنِ فَعْلَى.",

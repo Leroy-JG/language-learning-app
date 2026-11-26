@@ -1,0 +1,127 @@
+{
+  "id": "sarf-1.l02.grammar-2",
+  "type": "grammar",
+  "title": "Quand une lettre tombe",
+  "icon": "puzzle",
+  "screens": [
+    {
+      "id": "sarf-1.l02.grammar-2#1",
+      "type": "tip",
+      "title": "Le verbe qui perd une lettre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "À l'impératif, quelques verbes **perdent** une lettre de leur racine. Tu en as vu au tome 3 : {ar|كُلْ}, {ar|خُذْ}, {ar|قُلْ}, {ar|اِرْمِ}. Quand tu donnes la mesure d'un impératif, la lettre tombée disparaît **aussi** de la mesure : on pèse le mot tel qu'il est."
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "Impératif", "Lettre tombée", "Mesure de l'impératif"],
+          "rows": [
+            ["{ar|أَكَلَ} (manger)", "{ar|كُلْ}", "la hamza (la 1ʳᵉ lettre, le {ar|فَاءُ})", "{ar|عُلْ}"],
+            ["{ar|أَخَذَ} (prendre)", "{ar|خُذْ}", "la hamza (la 1ʳᵉ lettre, le {ar|فَاءُ})", "{ar|عُلْ}"],
+            ["{ar|قَالَ} (dire)", "{ar|قُلْ}", "la lettre faible du milieu (la {ar|عَيْنُ})", "{ar|فُلْ}"],
+            ["{ar|سَعَى} (s'empresser)", "{ar|اِسْعَ}", "la dernière lettre (le {ar|لَامُ})", "{ar|اِفْعَ}"],
+            ["{ar|رَمَى} (jeter)", "{ar|اِرْمِ}", "la dernière lettre (le {ar|لَامُ})", "{ar|اِفْعِ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Au passé et au présent, on pèse le verbe en entier : {ar|أَكَلَ} = {ar|فَعَلَ}, {ar|يَأْكُلُ} = {ar|يَفْعُلُ} ; {ar|سَعَى} = {ar|فَعَلَ}, {ar|يَسْعَى} = {ar|يَفْعَلُ}. Tu peux aussi voir {ar|يَفْعَى}, la mesure écrite comme le mot : ici, les deux sont acceptés."
+        },
+        { "type": "note", "tone": "warning", "text": "Un verbe sain ne perd rien : {ar|اُكْتُبْ} = {ar|اُفْعُلْ}." }
+      ]
+    },
+    {
+      "id": "sarf-1.l02.grammar-2#2",
+      "type": "question",
+      "prompt": { "fr": "Quelle lettre est tombée dans {ar|كُلْ} (de {ar|أَكَلَ}) ?" },
+      "choices": [
+        { "fr": "la hamza, la 1ʳᵉ lettre de la racine" },
+        { "fr": "le {ar|ل}, la dernière lettre" },
+        { "fr": "le {ar|ك}, la 2ᵉ lettre" }
+      ],
+      "answer": 0,
+      "explain": "La racine de {ar|أَكَلَ} est {ar|أ} {ar|ك} {ar|ل}. À l'impératif, la hamza tombe : il reste {ar|كُلْ}."
+    },
+    {
+      "id": "sarf-1.l02.grammar-2#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la mesure de {ar|كُلْ} ?" },
+      "choices": [ { "ar": "عُلْ" }, { "ar": "اُفْعُلْ" }, { "ar": "فُلْ" } ],
+      "answer": 0,
+      "explain": "Il reste les deux dernières lettres de la racine, le {ar|ك} (la {ar|عَيْنُ}) et le {ar|ل} (le {ar|لَامُ}) : {ar|عُلْ}."
+    },
+    {
+      "id": "sarf-1.l02.grammar-2#4",
+      "type": "true_false",
+      "statement": { "fr": "{ar|اِسْعَ} est sur la mesure {ar|اِفْعَلْ}." },
+      "answer": false,
+      "explain": "Le {ar|ى} final, le {ar|لَامُ}, est tombé : la mesure est {ar|اِفْعَ}."
+    },
+    {
+      "id": "sarf-1.l02.grammar-2#5",
+      "type": "fill_table",
+      "columns": ["الْأَمْرُ", "الْوَزْنُ"],
+      "rows": [
+        { "cells": [ { "given": "كُلْ" }, { "answers": ["عُلْ"] } ], "fr": "mange !" },
+        { "cells": [ { "given": "اِرْمِ" }, { "answers": ["اِفْعِ"] } ], "fr": "jette !" },
+        { "cells": [ { "given": "قُلْ" }, { "answers": ["فُلْ"] } ], "fr": "dis !" }
+      ],
+      "harakat": true,
+      "hint": "Écris la mesure de chaque impératif : la lettre tombée disparaît aussi de la mesure.",
+      "explain": "{ar|كُلْ} : la hamza est tombée, {ar|عُلْ}. {ar|اِرْمِ} : le {ar|ى} final est tombé, {ar|اِفْعِ}. {ar|قُلْ} : la lettre du milieu est tombée, {ar|فُلْ}."
+    },
+    {
+      "id": "sarf-1.l02.grammar-2#6",
+      "type": "spot",
+      "instruction": "Touche l'impératif qui a perdu une lettre.",
+      "words": ["اُكْتُبْ", "كُلْ", "اِجْلِسْ", "اِفْتَحْ"],
+      "answers": [1],
+      "fr": "écris, mange, assieds-toi, ouvre",
+      "explain": "{ar|كُلْ} vient de {ar|أَكَلَ} et a perdu sa hamza. Les trois autres impératifs gardent leurs trois lettres de racine."
+    },
+    {
+      "id": "sarf-1.l02.grammar-2#7",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi la mesure de {ar|كُلْ} n'est-elle pas {ar|اُفْعُلْ} ?" },
+      "choices": [
+        { "fr": "Sa hamza, la 1ʳᵉ lettre de la racine, est tombée." },
+        { "fr": "C'est un verbe de quatre lettres." },
+        { "fr": "C'est un verbe au passif." }
+      ],
+      "answer": 0,
+      "explain": "Le mot ne garde que {ar|ك} {ar|ل} : on ne peut donc plus y lire trois lettres de racine, ni la mesure {ar|اُفْعُلْ}."
+    },
+    {
+      "id": "sarf-1.l02.grammar-2#8",
+      "type": "true_false",
+      "statement": { "fr": "Au passé, {ar|أَكَلَ} est sur la mesure {ar|فَعَلَ} : aucune lettre n'est tombée." },
+      "answer": true,
+      "explain": "Au passé, le verbe est entier : la hamza est la {ar|فَاءُ}, {ar|ك} la {ar|عَيْنُ} et {ar|ل} le {ar|لَامُ}."
+    },
+    {
+      "id": "sarf-1.l02.grammar-2#9",
+      "type": "question",
+      "prompt": { "fr": "Le présent de {ar|أَكَلَ} est {ar|يَأْكُلُ}. Quelle voyelle porte sa {ar|عَيْنُ} (le {ar|ك}) ?" },
+      "choices": [ { "fr": "une damma" }, { "fr": "une fatha" }, { "fr": "une kasra" } ],
+      "answer": 0,
+      "explain": "{ar|يَأْكُلُ} = {ar|يَفْعُلُ} : la damma sur le {ar|ك} est celle de la {ar|عَيْنُ}."
+    },
+    {
+      "id": "sarf-1.l02.grammar-2#10",
+      "type": "fill_table",
+      "columns": ["الْفِعْلُ", "الْأَمْرُ", "الْوَزْنُ"],
+      "rows": [
+        { "cells": [ { "given": "أَخَذَ" }, { "answers": ["خُذْ"] }, { "answers": ["عُلْ"] } ], "fr": "prendre" },
+        {
+          "cells": [ { "given": "سَعَى" }, { "answers": ["اِسْعَ"] }, { "answers": ["اِفْعَ"] } ],
+          "fr": "s'empresser"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris l'impératif de chaque verbe, puis sa mesure.",
+      "explain": "{ar|أَخَذَ} donne {ar|خُذْ} ({ar|عُلْ}) ; {ar|سَعَى} donne {ar|اِسْعَ} ({ar|اِفْعَ})."
+    }
+  ]
+}

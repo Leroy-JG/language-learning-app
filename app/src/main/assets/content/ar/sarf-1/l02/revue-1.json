@@ -1,0 +1,116 @@
+{
+  "id": "sarf-1.l02.revue-1",
+  "type": "review",
+  "title": "La partie 1 en bref",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "sarf-1.l02.revue-1#1",
+      "type": "tip",
+      "title": "Ce que tu sais déjà",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur ouvre cette partie en rappelant la partie 1 : la balance, puis la différence entre le mot dépouillé et le mot augmenté."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْمِيزَانُ الصَّرْفِيُّ فَعَلَ: الْفَاءُ لِلْحَرْفِ الْأَوَّلِ، وَالْعَيْنُ لِلْحَرْفِ الثَّانِي، وَاللَّامُ لِلْحَرْفِ الثَّالِثِ.",
+          "fr": "La balance morphologique est {ar|فَعَلَ} : le fāʾ représente la 1ʳᵉ lettre de la racine, le ʿayn la 2ᵉ et le lām la 3ᵉ."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْمُجَرَّدُ مَا كَانَتْ جَمِيعُ أَحْرُفِهِ أَصْلِيَّةً.",
+          "fr": "Le dépouillé : celui dont toutes les lettres sont de la racine."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْمَزِيدُ فِيهِ مَا زِيدَ فِيهِ حَرْفٌ أَوْ أَكْثَرُ عَلَى أَحْرُفِهِ الْأَصْلِيَّةِ.",
+          "fr": "L'augmenté : celui à qui on a ajouté une lettre ou plus à ses lettres de racine."
+        },
+        { "type": "paragraph", "text": "Le professeur le montre avec la famille de {ar|كَتَبَ} :" },
+        {
+          "type": "table",
+          "header": ["Mot", "Sorte", "Mesure"],
+          "rows": [
+            ["{ar|كَتَبَ}", "dépouillé", "{ar|فَعَلَ}"],
+            ["{ar|كَاتَبَ}", "augmenté", "{ar|فَاعَلَ}"],
+            ["{ar|تَكَاتَبَ}", "augmenté", "{ar|تَفَاعَلَ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le dépouillé est tout mot sans lettre ajoutée ; l'augmenté est tout mot qui a **au moins une** lettre ajoutée."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l02.revue-1#2",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|كَاتَبَ} = {ar|فَاعَلَ}, quelle lettre est ajoutée à la racine ?" },
+      "choices": [ { "fr": "l'alif" }, { "fr": "le {ar|ك}" }, { "fr": "le {ar|ت}" } ],
+      "answer": 0,
+      "explain": "La racine de {ar|كَاتَبَ} est {ar|ك} {ar|ت} {ar|ب}. L'alif, qu'on retrouve dans la mesure {ar|فَاعَلَ}, est la lettre ajoutée."
+    },
+    {
+      "id": "sarf-1.l02.revue-1#3",
+      "type": "sort",
+      "categories": [ { "ar": "مُجَرَّدٌ" }, { "ar": "مَزِيدٌ فِيهِ" } ],
+      "cards": [
+        { "ar": "كَتَبَ", "category": 0 },
+        { "ar": "جَلَسَ", "category": 0 },
+        { "ar": "ذَهَبَ", "category": 0 },
+        { "ar": "كَاتَبَ", "category": 1 },
+        { "ar": "تَكَاتَبَ", "category": 1 },
+        { "ar": "اِنْكَسَرَ", "category": 1 }
+      ],
+      "instruction": "Range chaque verbe : dépouillé ou augmenté ?",
+      "explain": "{ar|كَتَبَ}, {ar|جَلَسَ} et {ar|ذَهَبَ} n'ont que les trois lettres de la racine. {ar|كَاتَبَ} a un alif en plus, {ar|تَكَاتَبَ} un {ar|ت} et un alif, {ar|اِنْكَسَرَ} un alif de liaison et un {ar|ن}."
+    },
+    {
+      "id": "sarf-1.l02.revue-1#4",
+      "type": "true_false",
+      "statement": { "fr": "Dans le verbe dépouillé {ar|كَتَبَ}, toutes les lettres sont de la racine." },
+      "answer": true,
+      "explain": "Oui : {ar|ك}, {ar|ت} et {ar|ب} sont les trois lettres de la racine, et il n'y en a aucune d'autre."
+    },
+    {
+      "id": "sarf-1.l02.revue-1#5",
+      "type": "fill_gap",
+      "sentence": "كَتَبَ عَلَى وَزْنِ {0}.",
+      "fr": "« Kataba » : sa mesure.",
+      "gaps": [ { "answers": ["فَعَلَ"] } ],
+      "options": ["فَعَلَ", "فَاعَلَ", "تَفَاعَلَ"],
+      "explain": "{ar|كَتَبَ} n'a pas de lettre ajoutée : {ar|فَعَلَ}. {ar|فَاعَلَ} a un alif, {ar|تَفَاعَلَ} un {ar|ت} et un alif."
+    },
+    {
+      "id": "sarf-1.l02.revue-1#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا وَزْنُ اِنْكَسَرَ؟",
+      "answers": ["اِنْفَعَلَ", "وَزْنُهُ اِنْفَعَلَ.", "عَلَى وَزْنِ اِنْفَعَلَ.", "اِنْكَسَرَ عَلَى وَزْنِ اِنْفَعَلَ."],
+      "fr": "Sa mesure est « infaʿala ».",
+      "explain": "{ar|اِنْكَسَرَ} = {ar|اِنْ} (ajouté) + {ar|ك} {ar|س} {ar|ر} : {ar|اِنْفَعَلَ}."
+    },
+    {
+      "id": "sarf-1.l02.revue-1#7",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi connaît-on d'emblée la conjugaison de beaucoup de verbes ?" },
+      "choices": [
+        { "fr": "Parce qu'ils suivent des mesures fixes" },
+        { "fr": "Parce qu'ils n'ont jamais de lettre ajoutée" },
+        { "fr": "Parce qu'ils sont tous dépouillés" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur le dit : la plupart des verbes ont des mesures fixes, qui donnent d'emblée leur conjugaison à tous les temps."
+    },
+    {
+      "id": "sarf-1.l02.revue-1#8",
+      "type": "order",
+      "fr": "La plupart des mots de la langue arabe ont une racine de trois lettres.",
+      "answers": [["أَكْثَرُ", "كَلِمَاتِ", "اللُّغَةِ", "الْعَرَبِيَّةِ", "أَصْلُهَا", "ثَلَاثَةُ", "أَحْرُفٍ"]],
+      "punctuation": "."
+    }
+  ]
+}
