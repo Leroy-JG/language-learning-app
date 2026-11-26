@@ -1,0 +1,129 @@
+{
+  "id": "sarf-1.l03.practice-2",
+  "type": "grammar",
+  "title": "L'exercice du professeur (2)",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l03.practice-2#1",
+      "type": "tip",
+      "title": "La suite de l'exercice",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Il reste trois verbes : {ar|أَحْضَرَ}, {ar|غَافَلَ}, {ar|أَنْعَمَ}. Attention à la hamza du début : dans {ar|أَحْضَرَ} et {ar|أَنْعَمَ}, c'est une lettre **ajoutée** (les racines sont {ar|ح} {ar|ض} {ar|ر} et {ar|ن} {ar|ع} {ar|م}) ; elle disparaît au présent."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Pour retrouver la mesure, enlève mentalement la lettre ajoutée : les trois lettres qui restent sont la racine."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l03.practice-2#2",
+      "type": "question",
+      "prompt": { "ar": "مَا وَزْنُ أَحْضَرَ؟" },
+      "choices": [ { "ar": "أَفْعَلَ" }, { "ar": "فَاعَلَ" }, { "ar": "فَعَّلَ" } ],
+      "answer": 0,
+      "hint": "Quelle est la mesure de {ar|أَحْضَرَ} ?",
+      "explain": "Racine {ar|ح} {ar|ض} {ar|ر} + une hamza ajoutée devant : {ar|أَفْعَلَ}."
+    },
+    {
+      "id": "sarf-1.l03.practice-2#3",
+      "type": "fill_table",
+      "columns": ["الْفِعْلُ", "الْمُضَارِعُ", "الْأَمْرُ", "الْمَصْدَرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "أَحْضَرَ" },
+            { "answers": ["يُحْضِرُ"] },
+            { "answers": ["أَحْضِرْ"] },
+            { "answers": ["إِحْضَارٌ"] }
+          ],
+          "fr": "il a apporté"
+        },
+        {
+          "cells": [
+            { "given": "غَافَلَ" },
+            { "answers": ["يُغَافِلُ"] },
+            { "answers": ["غَافِلْ"] },
+            { "answers": ["مُغَافَلَةٌ"] }
+          ],
+          "fr": "il a pris au dépourvu"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent, l'impératif et le nom d'action de chaque verbe, avec leurs voyelles. Le nom d'action s'écrit au nominatif, avec le tanwin, comme dans les tableaux.",
+      "instruction": "Écris le présent, l'impératif et le nom d'action de ces verbes.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ وَالْمَصْدَرَ مِنْ هٰذِهِ الْأَفْعَالِ.",
+      "explain": "{ar|أَحْضَرَ} est sur {ar|أَفْعَلَ} : {ar|يُحْضِرُ}, {ar|أَحْضِرْ}, {ar|إِحْضَارٌ}. {ar|غَافَلَ} est sur {ar|فَاعَلَ} : {ar|يُغَافِلُ}, {ar|غَافِلْ}, {ar|مُغَافَلَةٌ}."
+    },
+    {
+      "id": "sarf-1.l03.practice-2#4",
+      "type": "true_false",
+      "statement": { "fr": "Au présent, la hamza de {ar|أَحْضَرَ} disparaît : {ar|يُحْضِرُ}." },
+      "answer": true,
+      "explain": "Oui : le {ar|يُ} prend la place de la hamza, avec une damma."
+    },
+    {
+      "id": "sarf-1.l03.practice-2#5",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi le présent de {ar|غَافَلَ} commence-t-il par {ar|يُ} ?" },
+      "choices": [
+        { "fr": "Parce que le verbe a quatre lettres." },
+        { "fr": "Parce qu'il est au passif." },
+        { "fr": "Parce qu'il est intransitif." }
+      ],
+      "answer": 0,
+      "explain": "{ar|غَافَلَ} a quatre lettres (trois de racine, plus un alif) : la première lettre du présent prend une damma, {ar|يُغَافِلُ}."
+    },
+    {
+      "id": "sarf-1.l03.practice-2#6",
+      "type": "fill_table",
+      "columns": ["الْفِعْلُ", "الْمُضَارِعُ", "الْأَمْرُ", "الْمَصْدَرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "أَنْعَمَ" },
+            { "answers": ["يُنْعِمُ"] },
+            { "answers": ["أَنْعِمْ"] },
+            { "answers": ["إِنْعَامٌ"] }
+          ],
+          "fr": "il a comblé de bienfaits"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent, l'impératif et le nom d'action de chaque verbe, avec leurs voyelles. Le nom d'action s'écrit au nominatif, avec le tanwin, comme dans les tableaux.",
+      "instruction": "Écris le présent, l'impératif et le nom d'action de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ وَالْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|أَنْعَمَ} est sur {ar|أَفْعَلَ} : {ar|يُنْعِمُ}, {ar|أَنْعِمْ}, {ar|إِنْعَامٌ}."
+    },
+    {
+      "id": "sarf-1.l03.practice-2#7",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom d'action de {ar|غَافَلَ} ?" },
+      "choices": [ { "ar": "مُغَافَلَةٌ" }, { "ar": "غَفْلَةٌ" }, { "ar": "غَافِلٌ" } ],
+      "answer": 0,
+      "explain": "{ar|غَافَلَ} est sur {ar|فَاعَلَ} : le nom d'action est sur {ar|مُفَاعَلَةٌ}, {ar|مُغَافَلَةٌ}. {ar|غَفْلَةٌ} est « l'inattention » et {ar|غَافِلٌ} « inattentif »."
+    },
+    {
+      "id": "sarf-1.l03.practice-2#8",
+      "type": "sort",
+      "categories": [ { "ar": "فَاعَلَ" }, { "ar": "فَعَّلَ" }, { "ar": "أَفْعَلَ" } ],
+      "cards": [
+        { "ar": "جَالَسَ", "category": 0 },
+        { "ar": "غَافَلَ", "category": 0 },
+        { "ar": "سَبَّحَ", "category": 1 },
+        { "ar": "نَوَّرَ", "category": 1 },
+        { "ar": "أَكْرَمَ", "category": 2 },
+        { "ar": "أَحْضَرَ", "category": 2 },
+        { "ar": "أَنْعَمَ", "category": 2 }
+      ],
+      "instruction": "Quelle mesure ?",
+      "instructionAr": "مَا الْوَزْنُ؟",
+      "explain": "{ar|جَالَسَ}, {ar|غَافَلَ} : un alif. {ar|سَبَّحَ}, {ar|نَوَّرَ} : une lettre doublée. {ar|أَكْرَمَ}, {ar|أَحْضَرَ}, {ar|أَنْعَمَ} : une hamza ajoutée."
+    }
+  ]
+}

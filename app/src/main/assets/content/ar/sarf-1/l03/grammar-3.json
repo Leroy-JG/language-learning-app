@@ -1,0 +1,123 @@
+{
+  "id": "sarf-1.l03.grammar-3",
+  "type": "grammar",
+  "title": "La mesure faʿʿala",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l03.grammar-3#1",
+      "type": "tip",
+      "title": "Les quatre formes de {ar|فَعَّلَ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La deuxième mesure double la lettre du milieu : la shadda marque la lettre ajoutée."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action"],
+          "rows": [
+            ["{ar|فَعَّلَ}", "{ar|يُفَعِّلُ}", "{ar|فَعِّلْ}", "{ar|تَفْعِيلٌ}"],
+            ["{ar|جَوَّدَ} (perfectionner)", "{ar|يُجَوِّدُ}", "{ar|جَوِّدْ}", "{ar|تَجْوِيدٌ}"],
+            ["{ar|وَحَّدَ} (unifier)", "{ar|يُوَحِّدُ}", "{ar|وَحِّدْ}", "{ar|تَوْحِيدٌ}"],
+            ["{ar|كَفَّرَ} (traiter de mécréant)", "{ar|يُكَفِّرُ}", "{ar|كَفِّرْ}", "{ar|تَكْفِيرٌ}"],
+            ["{ar|كَبَّرَ} (dire « Allāhu akbar »)", "{ar|يُكَبِّرُ}", "{ar|كَبِّرْ}", "{ar|تَكْبِيرٌ}"]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "مُضَارِعُ فَعَّلَ يُفَعِّلُ، وَأَمْرُهُ فَعِّلْ، وَمَصْدَرُهُ تَفْعِيلٌ.",
+          "fr": "Le présent de {ar|فَعَّلَ} est {ar|يُفَعِّلُ}, son impératif {ar|فَعِّلْ} et son nom d'action {ar|تَفْعِيلٌ}."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le nom d'action prend un {ar|ت} devant, un {ar|ي} long avant la dernière lettre : {ar|تَفْعِيلٌ}. Pour un verbe à finale défectueuse ou à hamza finale, tu as vu au tome 3 le modèle {ar|تَفْعِلَةٌ} ({ar|سَمَّى} : {ar|تَسْمِيَةٌ})."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l03.grammar-3#2",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom d'action de {ar|وَحَّدَ} ?" },
+      "choices": [ { "ar": "تَوْحِيدٌ" }, { "ar": "وَاحِدٌ" }, { "ar": "مُوَحِّدٌ" } ],
+      "answer": 0,
+      "explain": "{ar|وَحَّدَ} est sur {ar|فَعَّلَ} : son nom d'action est sur {ar|تَفْعِيلٌ}, donc {ar|تَوْحِيدٌ}."
+    },
+    {
+      "id": "sarf-1.l03.grammar-3#3",
+      "type": "spot",
+      "instruction": "Touche le verbe de la mesure {ar|فَعَّلَ}.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ فَعَّلَ.",
+      "words": ["جَوَّدَ", "جَلَسَ", "أَرْسَلَ", "كَاتَبَ"],
+      "answers": [0],
+      "fr": "il a perfectionné, il s'est assis, il a envoyé, il a écrit à",
+      "explain": "{ar|جَوَّدَ} a un {ar|و} doublé par la shadda : {ar|فَعَّلَ}. {ar|جَلَسَ} est dépouillé ; {ar|أَرْسَلَ} est sur {ar|أَفْعَلَ} et {ar|كَاتَبَ} sur {ar|فَاعَلَ}."
+    },
+    {
+      "id": "sarf-1.l03.grammar-3#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا مُضَارِعُ كَبَّرَ؟",
+      "answers": ["يُكَبِّرُ"],
+      "fr": "il magnifie (le présent de ce verbe)",
+      "harakat": true,
+      "explain": "Le présent de {ar|فَعَّلَ} est {ar|يُفَعِّلُ} : {ar|يُكَبِّرُ}, avec la shadda et une kasra sur le {ar|ب}."
+    },
+    {
+      "id": "sarf-1.l03.grammar-3#5",
+      "type": "true_false",
+      "statement": { "fr": "Le {ar|يُ} du présent de {ar|فَعَّلَ} porte une damma." },
+      "answer": true,
+      "explain": "Oui : {ar|يُفَعِّلُ}. Le verbe a quatre lettres ({ar|ج} {ar|و} {ar|و} {ar|د} dans {ar|جَوَّدَ}), donc la première lettre du présent prend une damma ; le professeur y revient plus bas."
+    },
+    {
+      "id": "sarf-1.l03.grammar-3#6",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|جَوَّدَ}, quelle est la lettre ajoutée ?" },
+      "choices": [ { "fr": "le second {ar|و}, celui que la shadda double" }, { "fr": "le {ar|ج}" }, { "fr": "le {ar|د}" } ],
+      "answer": 0,
+      "explain": "La racine est {ar|ج} {ar|و} {ar|د}. La shadda double le {ar|و} (la {ar|عَيْنُ}) : le second {ar|و} est la lettre ajoutée."
+    },
+    {
+      "id": "sarf-1.l03.grammar-3#7",
+      "type": "fill_gap",
+      "sentence": "الْمُسْلِمُ {0} اللَّهَ.",
+      "fr": "Le musulman proclame l'unicité d'Allah.",
+      "gaps": [ { "answers": ["يُوَحِّدُ"] } ],
+      "options": ["يُوَحِّدُ", "وَحِّدْ", "تَوْحِيدٌ"],
+      "explain": "Une phrase qui dit ce que fait le musulman : le présent {ar|يُوَحِّدُ}. {ar|وَحِّدْ} est un ordre et {ar|تَوْحِيدٌ} un nom d'action."
+    },
+    {
+      "id": "sarf-1.l03.grammar-3#8",
+      "type": "fill_table",
+      "columns": ["الْفِعْلُ", "الْمُضَارِعُ", "الْأَمْرُ", "الْمَصْدَرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "عَلَّمَ" },
+            { "answers": ["يُعَلِّمُ"] },
+            { "answers": ["عَلِّمْ"] },
+            { "answers": ["تَعْلِيمٌ"] }
+          ],
+          "fr": "il a enseigné"
+        },
+        {
+          "cells": [
+            { "given": "صَدَّقَ" },
+            { "answers": ["يُصَدِّقُ"] },
+            { "answers": ["صَدِّقْ"] },
+            { "answers": ["تَصْدِيقٌ"] }
+          ],
+          "fr": "il a cru"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent, l'impératif et le nom d'action de chaque verbe, avec leurs voyelles. Le nom d'action s'écrit au nominatif, avec le tanwin, comme dans les tableaux.",
+      "instruction": "Écris le présent, l'impératif et le nom d'action de ces verbes.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ وَالْمَصْدَرَ مِنْ هٰذِهِ الْأَفْعَالِ.",
+      "explain": "{ar|عَلَّمَ} : {ar|يُعَلِّمُ}, {ar|عَلِّمْ}, {ar|تَعْلِيمٌ}. {ar|صَدَّقَ} : {ar|يُصَدِّقُ}, {ar|صَدِّقْ}, {ar|تَصْدِيقٌ}."
+    }
+  ]
+}

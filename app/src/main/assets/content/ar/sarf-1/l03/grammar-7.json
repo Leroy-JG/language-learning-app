@@ -1,0 +1,119 @@
+{
+  "id": "sarf-1.l03.grammar-7",
+  "type": "grammar",
+  "title": "Le sens de faʿʿala",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l03.grammar-7#1",
+      "type": "tip",
+      "title": "Trois sens pour le doublement",
+      "blocks": [
+        { "type": "paragraph", "text": "Le professeur donne **trois** sens au doublement {ar|فَعَّلَ} :" },
+        {
+          "type": "table",
+          "header": ["Sens", "Exemple du professeur"],
+          "rows": [
+            [
+              "rendre transitif ({ar|جَعْلُ الْفِعْلِ اللَّازِمِ مُتَعَدِّيًا})",
+              "{ar|قَعَدَ} (s'asseoir) ← {ar|قَعَّدَ} (faire asseoir quelqu'un)"
+            ],
+            ["faire l'action beaucoup ({ar|التَّكْثِيرُ})", "{ar|قَتَلَ} (tuer) ← {ar|قَتَّلَ} (massacrer)"],
+            [
+              "attribuer au complément d'objet le sens de la racine ({ar|نِسْبَةُ الْمَفْعُولِ إِلَى أَصْلِ الْفِعْلِ})",
+              "{ar|بَدَّعَ} (le traiter d'innovateur), {ar|كَفَّرَ} (le traiter de mécréant)"
+            ]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "لِوَزْنِ فَعَّلَ ثَلَاثَةُ مَعَانٍ: التَّعْدِيَةُ وَالتَّكْثِيرُ وَنِسْبَةُ الْمَفْعُولِ إِلَى أَصْلِ الْفِعْلِ.",
+          "fr": "La mesure {ar|فَعَّلَ} a trois sens : rendre transitif, la répétition (« beaucoup ») et l'attribution au complément d'objet du sens de la racine."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le troisième est le seul qui soit nouveau. D'autres verbes suivent le même modèle : {ar|كَذَبَ} (mentir) ← {ar|كَذَّبَهُ} (le traiter de menteur) ; {ar|صَدَّقَ} (le tenir pour véridique, le croire) vient de {ar|صَدَقَ} (dire vrai)."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l03.grammar-7#2",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|بَدَّعَ} ?" },
+      "choices": [
+        { "fr": "il l'a traité d'innovateur" },
+        { "fr": "il a fait une innovation" },
+        { "fr": "il a fait beaucoup d'innovations" }
+      ],
+      "answer": 0,
+      "explain": "Troisième sens du doublement : on attribue au complément d'objet ce que dit la racine ({ar|بِدْعَةٌ}, une innovation) : le traiter d'innovateur."
+    },
+    {
+      "id": "sarf-1.l03.grammar-7#3",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|قَتَّلَ}, que dit la shadda ?" },
+      "choices": [
+        { "fr": "que l'action est faite beaucoup (massacrer)" },
+        { "fr": "que le verbe devient transitif" },
+        { "fr": "qu'on attribue quelque chose à quelqu'un" }
+      ],
+      "answer": 0,
+      "explain": "Le deuxième sens, {ar|التَّكْثِيرُ} : {ar|قَتَّلَ} = tuer en grand nombre, massacrer."
+    },
+    {
+      "id": "sarf-1.l03.grammar-7#4",
+      "type": "sort",
+      "categories": [
+        { "fr": "rendre transitif" },
+        { "fr": "faire l'action beaucoup" },
+        { "fr": "attribuer le sens de la racine" }
+      ],
+      "cards": [
+        { "fr": "{ar|قَعَّدَ} : faire asseoir", "category": 0 },
+        { "fr": "{ar|فَرَّحَ} : rendre content", "category": 0 },
+        { "fr": "{ar|كَسَّرَ} : briser en morceaux", "category": 1 },
+        { "fr": "{ar|قَتَّلَ} : massacrer", "category": 1 },
+        { "fr": "{ar|بَدَّعَ} : le traiter d'innovateur", "category": 2 },
+        { "fr": "{ar|كَفَّرَ} : le traiter de mécréant", "category": 2 },
+        { "fr": "{ar|كَذَّبَ} : le traiter de menteur", "category": 2 }
+      ],
+      "instruction": "Quel sens du doublement {ar|فَعَّلَ} ?",
+      "explain": "{ar|قَعَّدَ} (faire asseoir) et {ar|فَرَّحَ} (rendre content) rendent un verbe transitif. {ar|كَسَّرَ} et {ar|قَتَّلَ} disent « beaucoup ». {ar|بَدَّعَ}, {ar|كَفَّرَ}, {ar|كَذَّبَ} attribuent au complément d'objet ce que dit la racine."
+    },
+    {
+      "id": "sarf-1.l03.grammar-7#5",
+      "type": "true_false",
+      "statement": { "fr": "Le doublement {ar|فَعَّلَ} ne sert qu'à rendre un verbe transitif." },
+      "answer": false,
+      "explain": "Il a trois sens : rendre transitif, dire « beaucoup », et attribuer au complément d'objet le sens de la racine."
+    },
+    {
+      "id": "sarf-1.l03.grammar-7#6",
+      "type": "fill_gap",
+      "sentence": "الْعَدُوُّ {0} النَّاسَ.",
+      "fr": "L'ennemi a massacré les gens.",
+      "gaps": [ { "answers": ["قَتَّلَ"] } ],
+      "options": ["قَتَّلَ", "قَاتَلَ", "تَقَاتَلَ"],
+      "explain": "« Massacré » : le doublement dit « beaucoup », {ar|قَتَّلَ}. {ar|قَاتَلَ} voudrait dire « a combattu » et {ar|تَقَاتَلَ} « se sont entretués »."
+    },
+    {
+      "id": "sarf-1.l03.grammar-7#7",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|كَذَّبَ} ?" },
+      "choices": [ { "fr": "il l'a traité de menteur" }, { "fr": "il a menti" }, { "fr": "il a dit la vérité" } ],
+      "answer": 0,
+      "explain": "{ar|كَذَبَ} : il a menti. Le doublement attribue le sens de la racine à celui dont on parle : {ar|كَذَّبَهُ}, « il l'a traité de menteur »."
+    },
+    {
+      "id": "sarf-1.l03.grammar-7#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا مَصْدَرُ بَدَّعَ؟",
+      "answers": ["تَبْدِيعٌ"],
+      "fr": "le fait de traiter d'innovateur (le nom d'action de ce verbe)",
+      "harakat": true,
+      "explain": "Le nom d'action de {ar|فَعَّلَ} est {ar|تَفْعِيلٌ} : {ar|تَبْدِيعٌ}."
+    }
+  ]
+}

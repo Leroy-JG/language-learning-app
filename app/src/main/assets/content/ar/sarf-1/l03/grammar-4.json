@@ -1,0 +1,119 @@
+{
+  "id": "sarf-1.l03.grammar-4",
+  "type": "grammar",
+  "title": "La mesure afʿala",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l03.grammar-4#1",
+      "type": "tip",
+      "title": "Les quatre formes de {ar|أَفْعَلَ}",
+      "blocks": [
+        { "type": "paragraph", "text": "La troisième mesure ajoute une hamza au début du passé :" },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action"],
+          "rows": [
+            ["{ar|أَفْعَلَ}", "{ar|يُفْعِلُ}", "{ar|أَفْعِلْ}", "{ar|إِفْعَالٌ}"],
+            ["{ar|أَرْسَلَ} (envoyer)", "{ar|يُرْسِلُ}", "{ar|أَرْسِلْ}", "{ar|إِرْسَالٌ}"],
+            ["{ar|أَطْعَمَ} (donner à manger)", "{ar|يُطْعِمُ}", "{ar|أَطْعِمْ}", "{ar|إِطْعَامٌ}"],
+            ["{ar|أَحْسَنَ} (bien faire)", "{ar|يُحْسِنُ}", "{ar|أَحْسِنْ}", "{ar|إِحْسَانٌ}"]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "مُضَارِعُ أَفْعَلَ يُفْعِلُ، وَأَمْرُهُ أَفْعِلْ، وَمَصْدَرُهُ إِفْعَالٌ.",
+          "fr": "Le présent de {ar|أَفْعَلَ} est {ar|يُفْعِلُ}, son impératif {ar|أَفْعِلْ} et son nom d'action {ar|إِفْعَالٌ}."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Au passé et à l'impératif, la hamza reste (c'est une hamza de coupure, {ar|أَ}). Au présent, elle **disparaît** : le {ar|يُ} prend sa place, avec une damma."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l03.grammar-4#2",
+      "type": "question",
+      "prompt": { "fr": "Quel est l'impératif de {ar|أَرْسَلَ} ?" },
+      "choices": [ { "ar": "أَرْسِلْ" }, { "ar": "يُرْسِلُ" }, { "ar": "إِرْسَالٌ" } ],
+      "answer": 0,
+      "explain": "L'impératif de {ar|أَفْعَلَ} est {ar|أَفْعِلْ} : {ar|أَرْسِلْ}. {ar|يُرْسِلُ} est le présent et {ar|إِرْسَالٌ} le nom d'action."
+    },
+    {
+      "id": "sarf-1.l03.grammar-4#3",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا مَصْدَرُ أَطْعَمَ؟",
+      "answers": ["إِطْعَامٌ"],
+      "fr": "le fait de donner à manger (le nom d'action de ce verbe)",
+      "harakat": true,
+      "explain": "Le nom d'action de {ar|أَفْعَلَ} est sur {ar|إِفْعَالٌ} : {ar|إِطْعَامٌ}, avec une kasra sous la hamza."
+    },
+    {
+      "id": "sarf-1.l03.grammar-4#4",
+      "type": "spot",
+      "instruction": "Touche le verbe de la mesure {ar|أَفْعَلَ}.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ أَفْعَلَ.",
+      "words": ["أَرْسَلَ", "كَتَبَ", "جَلَسَ", "فَتَحَ"],
+      "answers": [0],
+      "fr": "il a envoyé, il a écrit, il s'est assis, il a ouvert",
+      "explain": "{ar|أَرْسَلَ} a une hamza ajoutée devant les trois lettres de racine {ar|ر} {ar|س} {ar|ل}. Les trois autres n'ont que leurs lettres de racine."
+    },
+    {
+      "id": "sarf-1.l03.grammar-4#5",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|أَكَلَ}, la hamza est ajoutée : c'est un verbe de la mesure {ar|أَفْعَلَ}." },
+      "answer": false,
+      "explain": "La hamza de {ar|أَكَلَ} est la première lettre de la racine ({ar|أ} {ar|ك} {ar|ل}) : c'est un verbe dépouillé, de la mesure {ar|فَعَلَ}. Il faut retrouver la racine avant de décider."
+    },
+    {
+      "id": "sarf-1.l03.grammar-4#6",
+      "type": "fill_gap",
+      "sentence": "الْمُدَرِّسُ {0} الْكِتَابَ إِلَى الطَّالِبِ.",
+      "fr": "Le professeur envoie le livre à l'étudiant.",
+      "gaps": [ { "answers": ["يُرْسِلُ"] } ],
+      "options": ["يُرْسِلُ", "أَرْسِلْ", "إِرْسَالٌ"],
+      "explain": "Une phrase qui dit ce que fait le professeur : le présent {ar|يُرْسِلُ}. {ar|أَرْسِلْ} est un ordre et {ar|إِرْسَالٌ} un nom d'action."
+    },
+    {
+      "id": "sarf-1.l03.grammar-4#7",
+      "type": "question",
+      "prompt": { "fr": "Quelle lettre disparaît au présent de {ar|أَرْسَلَ} ?" },
+      "choices": [ { "fr": "la hamza du début" }, { "fr": "le {ar|ر}" }, { "fr": "le {ar|ل}" } ],
+      "answer": 0,
+      "explain": "Le présent est {ar|يُرْسِلُ} : la hamza de {ar|أَرْسَلَ} a disparu, remplacée par le {ar|يُ}."
+    },
+    {
+      "id": "sarf-1.l03.grammar-4#8",
+      "type": "fill_table",
+      "columns": ["الْفِعْلُ", "الْمُضَارِعُ", "الْأَمْرُ", "الْمَصْدَرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "أَخْرَجَ" },
+            { "answers": ["يُخْرِجُ"] },
+            { "answers": ["أَخْرِجْ"] },
+            { "answers": ["إِخْرَاجٌ"] }
+          ],
+          "fr": "il a fait sortir"
+        },
+        {
+          "cells": [
+            { "given": "أَدْخَلَ" },
+            { "answers": ["يُدْخِلُ"] },
+            { "answers": ["أَدْخِلْ"] },
+            { "answers": ["إِدْخَالٌ"] }
+          ],
+          "fr": "il a fait entrer"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent, l'impératif et le nom d'action de chaque verbe, avec leurs voyelles. Le nom d'action s'écrit au nominatif, avec le tanwin, comme dans les tableaux.",
+      "instruction": "Écris le présent, l'impératif et le nom d'action de ces verbes.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ وَالْمَصْدَرَ مِنْ هٰذِهِ الْأَفْعَالِ.",
+      "explain": "{ar|أَخْرَجَ} : {ar|يُخْرِجُ}, {ar|أَخْرِجْ}, {ar|إِخْرَاجٌ}. {ar|أَدْخَلَ} : {ar|يُدْخِلُ}, {ar|أَدْخِلْ}, {ar|إِدْخَالٌ}."
+    }
+  ]
+}

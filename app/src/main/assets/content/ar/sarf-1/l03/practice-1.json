@@ -1,0 +1,134 @@
+{
+  "id": "sarf-1.l03.practice-1",
+  "type": "grammar",
+  "title": "L'exercice du professeur (1)",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l03.practice-1#1",
+      "type": "tip",
+      "title": "L'exercice du professeur",
+      "blocks": [
+        { "type": "paragraph", "text": "Le professeur termine cette partie par un exercice sur sept verbes :" },
+        {
+          "type": "example",
+          "ar": "صَرِّفْ هٰذِهِ الْأَفْعَالَ فِي الْمُضَارِعِ وَالْأَمْرِ وَالْمَصْدَرِ.",
+          "fr": "Conjugue ces verbes au présent, à l'impératif et au nom d'action."
+        },
+        {
+          "type": "paragraph",
+          "text": "Les sept verbes : {ar|أَكْرَمَ}, {ar|سَبَّحَ}, {ar|جَالَسَ}, {ar|نَوَّرَ}, {ar|أَحْضَرَ}, {ar|غَافَلَ}, {ar|أَنْعَمَ}. Pour chacun : **1.** retrouve la mesure (une hamza, un alif ou une lettre doublée) ; **2.** écris le présent, avec son {ar|يُ} à damma ; **3.** l'impératif ; **4.** le nom d'action. Quatre tableaux, répartis sur deux activités."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Pour un verbe de la mesure {ar|فَاعَلَ}, l'exercice attend le nom d'action en {ar|مُفَاعَلَةٌ}. Écris-le au nominatif, avec le tanwin."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l03.practice-1#2",
+      "type": "question",
+      "prompt": { "ar": "مَا وَزْنُ سَبَّحَ؟" },
+      "choices": [ { "ar": "فَعَّلَ" }, { "ar": "فَاعَلَ" }, { "ar": "أَفْعَلَ" } ],
+      "answer": 0,
+      "hint": "Quelle est la mesure de {ar|سَبَّحَ} ?",
+      "explain": "{ar|سَبَّحَ} a un {ar|ب} doublé par la shadda : {ar|فَعَّلَ}."
+    },
+    {
+      "id": "sarf-1.l03.practice-1#3",
+      "type": "fill_table",
+      "columns": ["الْفِعْلُ", "الْمُضَارِعُ", "الْأَمْرُ", "الْمَصْدَرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "أَكْرَمَ" },
+            { "answers": ["يُكْرِمُ"] },
+            { "answers": ["أَكْرِمْ"] },
+            { "answers": ["إِكْرَامٌ"] }
+          ],
+          "fr": "il a honoré"
+        },
+        {
+          "cells": [
+            { "given": "سَبَّحَ" },
+            { "answers": ["يُسَبِّحُ"] },
+            { "answers": ["سَبِّحْ"] },
+            { "answers": ["تَسْبِيحٌ"] }
+          ],
+          "fr": "il a glorifié Allah"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent, l'impératif et le nom d'action de chaque verbe, avec leurs voyelles. Le nom d'action s'écrit au nominatif, avec le tanwin, comme dans les tableaux.",
+      "instruction": "Écris le présent, l'impératif et le nom d'action de ces verbes.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ وَالْمَصْدَرَ مِنْ هٰذِهِ الْأَفْعَالِ.",
+      "explain": "{ar|أَكْرَمَ} est sur {ar|أَفْعَلَ} : {ar|يُكْرِمُ}, {ar|أَكْرِمْ}, {ar|إِكْرَامٌ}. {ar|سَبَّحَ} est sur {ar|فَعَّلَ} : {ar|يُسَبِّحُ}, {ar|سَبِّحْ}, {ar|تَسْبِيحٌ}."
+    },
+    {
+      "id": "sarf-1.l03.practice-1#4",
+      "type": "true_false",
+      "statement": { "fr": "Le nom d'action de {ar|سَبَّحَ} est {ar|تَسْبِيحٌ}, sur le modèle {ar|تَفْعِيلٌ}." },
+      "answer": true,
+      "explain": "Oui : {ar|سَبَّحَ} est de la mesure {ar|فَعَّلَ}, dont le nom d'action est {ar|تَفْعِيلٌ}."
+    },
+    {
+      "id": "sarf-1.l03.practice-1#5",
+      "type": "question",
+      "prompt": { "ar": "مَا وَزْنُ جَالَسَ؟" },
+      "choices": [ { "ar": "فَاعَلَ" }, { "ar": "فَعَّلَ" }, { "ar": "أَفْعَلَ" } ],
+      "answer": 0,
+      "hint": "Quelle est la mesure de {ar|جَالَسَ} ?",
+      "explain": "{ar|جَالَسَ} a un alif ajouté après la {ar|فَاءُ} : {ar|فَاعَلَ}."
+    },
+    {
+      "id": "sarf-1.l03.practice-1#6",
+      "type": "fill_table",
+      "columns": ["الْفِعْلُ", "الْمُضَارِعُ", "الْأَمْرُ", "الْمَصْدَرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "جَالَسَ" },
+            { "answers": ["يُجَالِسُ"] },
+            { "answers": ["جَالِسْ"] },
+            { "answers": ["مُجَالَسَةٌ"] }
+          ],
+          "fr": "il s'est assis avec"
+        },
+        {
+          "cells": [
+            { "given": "نَوَّرَ" },
+            { "answers": ["يُنَوِّرُ"] },
+            { "answers": ["نَوِّرْ"] },
+            { "answers": ["تَنْوِيرٌ"] }
+          ],
+          "fr": "il a éclairé"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent, l'impératif et le nom d'action de chaque verbe, avec leurs voyelles. Le nom d'action s'écrit au nominatif, avec le tanwin, comme dans les tableaux.",
+      "instruction": "Écris le présent, l'impératif et le nom d'action de ces verbes.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ وَالْمَصْدَرَ مِنْ هٰذِهِ الْأَفْعَالِ.",
+      "explain": "{ar|جَالَسَ} est sur {ar|فَاعَلَ} : {ar|يُجَالِسُ}, {ar|جَالِسْ}, {ar|مُجَالَسَةٌ}. {ar|نَوَّرَ} est sur {ar|فَعَّلَ} : {ar|يُنَوِّرُ}, {ar|نَوِّرْ}, {ar|تَنْوِيرٌ}."
+    },
+    {
+      "id": "sarf-1.l03.practice-1#7",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom d'action de {ar|نَوَّرَ} ?" },
+      "choices": [ { "ar": "تَنْوِيرٌ" }, { "ar": "نُورٌ" }, { "ar": "مُنَوِّرٌ" } ],
+      "answer": 0,
+      "explain": "{ar|نَوَّرَ} est sur {ar|فَعَّلَ} : le nom d'action est sur {ar|تَفْعِيلٌ}, {ar|تَنْوِيرٌ}. {ar|نُورٌ} est « une lumière » et {ar|مُنَوِّرٌ} un participe actif."
+    },
+    {
+      "id": "sarf-1.l03.practice-1#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا الْأَمْرُ مِنْ يُنَوِّرُ؟",
+      "answers": ["نَوِّرْ"],
+      "fr": "Éclaire ! (l'impératif de ce verbe)",
+      "harakat": true,
+      "explain": "L'impératif de {ar|فَعَّلَ} est {ar|فَعِّلْ} : {ar|نَوِّرْ}, avec la shadda, une kasra sous le {ar|و} et un sukūn final."
+    }
+  ]
+}
