@@ -32,10 +32,10 @@ modèle de page réutilisé), non versionné (droits d'auteur). Tout le contenu 
   (`قَامُوسٌ`, pluriel `قَوَامِيسُ`, même sens que `مُعْجَمٌ` du tome 2), `w:murattab` (`مُرَتَّبٌ`). Les cartes ne donnent pas le présent ni l'impératif des verbes de l'exercice.
 - **Exercice 1 (sept verbes)** : réparti en `practice-1` (`عَلِمَ`, `نَعُمَ`, `فَقُهَ`, `جَلَسَ`) et `practice-2` (`قَرَأَ`, `أَكَلَ`, `سَعَى`), en tableaux
   à remplir (`fill_table`, passé, présent, impératif, voyelles obligatoires). La question du professeur est la consigne arabe des tableaux.
-- **Corrigé de l'exercice, point à confirmer avec le professeur** : le PDF ne donne pas de corrigé. Pour les verbes qui perdent une lettre à
-  l'impératif, le chapitre applique la convention classique du sarf (`grammar-2`, enseignée avant l'exercice) : `كُلْ` = `عُلْ` (la hamza, la `فَاءُ`, est tombée),
-  `اِسْعَ` = `اِفْعَ` (le `لَامُ` est tombé), comme `خُذْ` = `عُلْ`, `قُلْ` = `فُلْ`, `اِرْمِ` = `اِفْعِ`. Si le corrigé du professeur écrit `اُفْعُلْ` et `اِفْعَلْ` pour
-  ces deux verbes, c'est la mesure « théorique » ; le chapitre n'accepte que la pesée du mot tel qu'il est. Le présent de `سَعَى` accepte `يَفْعَلُ` et `يَفْعَى`.
+- **Corrigé de l'exercice : tranché par la grammaire** (le PDF n'en donne pas, l'utilisateur a demandé de retenir ce qui est vrai). Pour les verbes qui perdent une lettre à
+  l'impératif, le chapitre applique la convention classique du sarf, qui pèse le mot tel qu'il est (`grammar-2`, enseignée avant l'exercice) : `كُلْ` = `عُلْ` (la hamza, la `فَاءُ`, est tombée),
+  `اِسْعَ` = `اِفْعَ` (le `لَامُ` est tombé), comme `خُذْ` = `عُلْ`, `قُلْ` = `فُلْ`, `اِرْمِ` = `اِفْعِ`. Les mesures « théoriques » `اُفْعُلْ` et `اِفْعَلْ` ne conviennent pas à ces deux mots :
+  elles ne décrivent pas le mot écrit. Le présent de `سَعَى` accepte `يَفْعَلُ` et `يَفْعَى`.
   Autres lignes : `أَكَلَ` = `فَعَلَ يَفْعُلُ` ; `عَلِمَ` = `فَعِلَ يَفْعَلُ اِفْعَلْ` ; `نَعُمَ`, `فَقُهَ` = `فَعُلَ يَفْعُلُ اُفْعُلْ` ; `جَلَسَ` = `فَعَلَ يَفْعِلُ اِفْعِلْ` ; `قَرَأَ` = `فَعَلَ يَفْعَلُ اِفْعَلْ`.
 - **Le PDF écrit `نَعُمَ`** (damma), pas `نَعِمَ` comme le supposait la vue d'ensemble lue en texte brut ; `نَعُمَ` « être doux au toucher »
   est un verbe attesté (dictionnaires de référence), `فَقُهَ` « devenir `فَقِيهٌ` ».
