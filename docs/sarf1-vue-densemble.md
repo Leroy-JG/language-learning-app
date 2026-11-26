@@ -1,13 +1,13 @@
 # « الصَّرْفُ • Morphologie 1 » : vue d'ensemble
 
-Cours **bonus** (hors des Tomes de Médine), placé **après le tome 4** : l'élève a donc déjà vu tout ce que contiennent les quatre tomes. Support : le cours du professeur « Introduction au sarf » (en 9 parties, `Introduction 1` à `Introduction 9`, texte brut transmis par l'utilisateur au début de la conversation de cadrage ; **les PDF eux-mêmes ne sont pas dans le dépôt** : voir « Ce qui manque pour écrire »). Le cours suivant, plus avancé, s'appellera « الصَّرْفُ • Morphologie 2 » (**confirmé** par l'utilisateur ; niveau `sarf-2`). **Toutes les décisions sont prises** : voir § 8 ; le cadrage est terminé, le chapitre 1 s'écrit dans la conversation suivante, quand l'utilisateur donnera le PDF.
+Cours **bonus** (hors des Tomes de Médine), placé **après le tome 4** : l'élève a donc déjà vu tout ce que contiennent les quatre tomes. Support : le cours du professeur « Introduction au sarf » (en 9 parties, `Introduction 1` à `Introduction 9`, texte brut transmis par l'utilisateur au début de la conversation de cadrage ; **les PDF eux-mêmes ne sont pas dans le dépôt** : voir « Ce qui manque pour écrire »). Le cours suivant, plus avancé, s'appellera « الصَّرْفُ • Morphologie 2 » (**confirmé** par l'utilisateur ; niveau `sarf-2`). **Toutes les décisions sont prises** : voir § 8 ; **la structure est en place** (§ 1 et § 12) : à chaque conversation, un chapitre, avec son PDF.
 
 ## 1. Nom, niveau, structure
 
 - Titre affiché : `{ar|الصَّرْفُ} • Morphologie 1` (le titre d'un niveau est affiché par `RichText` : le balisage `{ar|…}` y fonctionne ; le titre sera vérifié dans `HomeScreen.kt` l. 202 et 216 au moment de la création).
 - Niveau `sarf-1` (dossier `app/src/main/assets/content/ar/sarf-1/`), ajouté à la fin de `levels` dans `course.json` ; `level.json` : `id` `sarf-1`, `chapters` listés dans l'ordre. Aucun code n'est nécessaire : le menu des tomes lit la liste des niveaux (comme pour le tome 4) ; l'id respecte le motif `[a-z0-9-]+` du validateur. Le futur niveau avancé sera `sarf-2`.
 - Dossiers et ids `lNN` = numéro de la partie du professeur (`Introduction N` → `l0N`), `number` = ordre d'affichage, comme aux tomes 2 à 4. Les ids ne sont jamais renommés.
-- Outils à adapter **avant** le premier chapitre (petits correctifs, sans effet sur les tomes) : `tools/nouveau_chapitre.py` écrit `"source": "Tome de Médine {niveau_nom[-1]}, leçon N"` (donnerait « Tome de Médine 1 » pour `sarf-1`), et `tools/consignes_arabes.py` a `medine-t3` / `medine-t4` par défaut ; `LURATA_NIVEAU=sarf-1` fonctionne pour `generateur_contenu.py`, `lire_chapitre.py`, `controle_qualite.py` et `deja_enseigne.py` (le préfixe d'id affiché sera `sarf-1/`).
+- **Outils adaptés (fait)** : `tools/nouveau_chapitre.py` lit le plan `tools/sarf-1_plan.json` (`LURATA_NIVEAU=sarf-1 python3 tools/nouveau_chapitre.py N` crée le chapitre N avec ses titres, son `number`, son `label` et le palier 7, et l'insère dans `level.json` avant `exam`) ; `tools/consignes_arabes.py` accepte `LURATA_NIVEAU=sarf-1` (aucune consigne n'y est bloquée par un « à partir de ») ; `tools/controle_translit.py` lit aussi `sarf-*` ; `generateur_contenu.py`, `lire_chapitre.py`, `controle_qualite.py`, `deja_enseigne.py` et `preview_content.py` fonctionnent avec `LURATA_NIVEAU=sarf-1` (le préfixe d'id affiché sera `sarf-1/`). Le niveau est **vide** dans l'app (menu des tomes : « Bientôt ») : chaque chapitre n'apparaît qu'une fois créé.
 - **Immersion** : palier **7, décidé** (« on continue l'immersion là où on s'était arrêté » : suite du tome 4 : tout le cadre en arabe, règle nouvelle en français la première fois, explication française sur « Pourquoi ? »). Vocabulaire des consignes : seulement ce que le tome 3 (« Les mots de la classe ») et les tomes suivants ont enseigné ; les termes de sarf des consignes (`مُجَرَّدٌ`, `مَزِيدٌ فِيهِ`, `وَزْنٌ`, `الْمِيزَانُ الصَّرْفِيُّ`, `ثُلَاثِيٌّ`, `رُبَاعِيٌّ`, `اسْمُ الْفَاعِلِ`…) sont déjà enseignés (tome 3, chapitres 4 et 16 ; tome 4, chapitres 2 à 9).
 
 ## 2. Ce que dit le texte brut, partie par partie (lecture à confirmer sur les PDF)
@@ -82,11 +82,11 @@ Absents des 4 tomes (contrôle sur les consonnes, lecture du texte brut donc inc
 
 L'utilisateur démarrera chaque chapitre dans une nouvelle conversation en donnant le PDF du support.
 
-## 9. Nouveau type d'écran : le tableau à remplir (cahier des charges, à concevoir puis livrer)
+## 9. Le type d'écran « tableau à remplir » (`fill_table`) : **livré**, format dans `docs/content-format.md` § 9.16
 
 **Besoin** : le professeur fait **conjuguer et analyser** : l'exercice 1 de la partie 2 (la mesure de sept verbes au passé, au présent et à l'impératif), l'exercice de la partie 3 (sept verbes : passé, présent, impératif, nom d'action), puis les mêmes dans les parties 4 à 7 (trois séries), l'exercice de la partie 8 (mesures de noms) et celui de la partie 9 (participe actif et participe passif de huit verbes). C'est le besoin récurrent exigé par `docs/pedagogie.md` § 4 (au moins deux leçons) : **plus de six chapitres** en dépendent. Aucun type existant ne le couvre (`typing` : une réponse par écran ; `fill_gap` : un mot dans une phrase ; `sort`, `match` : pas d'écriture).
 
-**Nom provisoire** : `fill_table` (« tableau à remplir »). Vérifier qu'il est libre : les types actuels sont `present`, `tip`, `mcq`, `match`, `fill_gap`, `order`, `typing`, `true_false`, `question`, `dialogue`, `sort`, `spot`, `build`, `memory`, `multi`.
+**Nom** : `fill_table` (libre : les types existants sont `present`, `tip`, `mcq`, `match`, `fill_gap`, `order`, `typing`, `true_false`, `question`, `dialogue`, `sort`, `spot`, `build`, `memory`, `multi`). Ce qui suit est le cahier des charges d'origine ; le code (`Model.kt`, `Validator.kt`, `Audio.kt`, `TimeEstimate.kt`, `Exercises.kt` : `PreparedTable`, `PlayerViewModel`, `ui/activity/TableViews.kt`) le suit, avec ces choix : colonnes de droite à gauche, **au plus 4 colonnes, 4 lignes et 12 cases à écrire**, écran juste seulement si toutes les cases le sont, correction case par case, bouton « Case suivante », refusé dans un défi noté.
 
 **Forme** : un tableau de 1 à 3 lignes (un verbe ou un nom par ligne) et de 2 à 5 colonnes (`الْمَاضِي`, `الْمُضَارِعُ`, `الْأَمْرُ`, `الْمَصْدَرُ`, `اسْمُ الْفَاعِلِ`, `اسْمُ الْمَفْعُولِ`, `الْوَزْنُ`…) ; certaines cellules sont **données** (le verbe de départ, parfois une cellule en exemple, comme sur la première ligne des feuilles du professeur), les autres sont **à écrire** avec le clavier arabe intégré de `typing` (voyelles obligatoires au besoin : `harakat: true`). Une cellule peut accepter **plusieurs réponses justes** (`answers`, comme `typing` : `نَعِمَ` a deux présents, deux noms d'action `مُفَاعَلَةٌ` / `فِعَالٌ`, etc.). Comparaison par `AnswerMatcher` (déjà tolérante et sensible aux voyelles quand elles sont demandées).
 
@@ -98,7 +98,7 @@ L'utilisateur démarrera chaque chapitre dans une nouvelle conversation en donna
 **Liste de contrôle de `docs/pedagogie.md` § 4** (à suivre dans l'ordre, dans **un commit séparé** du contenu, comme l'étape C de l'immersion au tome 4, avec un APK à essayer sur téléphone avant d'écrire les chapitres qui s'en servent) :
 1. modèle (`Model.kt`, `@SerialName("fill_table")`, implémente `Exercise`) ; 2. validateur (bornes, éléments déjà présentés, `answers` non vides, harakat cohérents ; `typeName`) ; 3. `Audio.needs` (les mots de la ligne donnée et de la correction se lisent) ; 4. moteur (`engine/Exercises.kt` : `PreparedTable`, correction cellule par cellule ; `ExerciseFactory`) ; 5. tests (`EngineTest`, « tout le cours se joue », mutations de `ValidatorTest`) ; 6. app (`PlayerViewModel`, composable dans `ui/activity/Games.kt`, aiguillage de `ActivityScreen.ScreenBody`, bouton « Vérifier » de `BottomArea`, `strings.xml`) ; 7. `tools/preview_content.py` ; 8. `docs/content-format.md` (nouveau § 9.16) et `docs/pedagogie.md` ; 9. les estimations de durée (`TimeEstimate`) ; `tools/generateur_contenu.py` (une fonction `tbl_fill`) et `docs/carte-du-code.md` (`python3 tools/carte_du_code.py`).
 
-**Quand le livrer** : le chapitre 1 (la balance, les définitions) n'en a pas besoin. **Le livrer au début de la conversation du chapitre 2**, avant d'écrire ses exercices (premier exercice de production du cours) : l'utilisateur essaie l'APK, puis le chapitre 2 est écrit avec. Le code de `app/` ne se compile pas en local : relire chaque ligne Compose et vérifier la CI.
+**À essayer sur le téléphone avant le chapitre 3** (le premier qui s'en sert de façon appuyée ; le chapitre 2 aussi pour l'exercice 1) : largeur de 4 colonnes d'arabe vocalisé (police 16 sp quand il y a 4 colonnes, 20 sp sinon), cases actives, correction. Le code `app/` n'a pu être compilé qu'en CI : en cas d'écart (mise en page, défilement), le corriger dans `TableViews.kt` sans toucher au format.
 
 ## 10. L'examen final maison (`exam`, dernier chapitre de `sarf-1`)
 
@@ -116,3 +116,22 @@ Observé dans le support « Introduction au sarf » (les 9 parties sont bâties 
 3. **Des exemples et des formules arabes courtes**, la traduction française **en dessous**. Les définitions sont en arabe avec leur sens exact en français : on garde la **formule arabe du professeur** pour chaque définition (résumé `الْخُلَاصَةُ`).
 4. **La répétition** : chaque partie rappelle la précédente (partie 3 : rappel des parties 1 et 2). Dans l'app : un `review` d'ouverture sans carte, puis la nouveauté, puis la production.
 5. **Aucune règle sans exemple, aucun exemple sans mesure** : chaque verbe est donné avec sa mesure et chaque mesure avec ses verbes.
+
+## 12. Procédure d'un chapitre (une conversation par chapitre)
+
+Elle est dans `.claude/skills/nouvelle-lecon/SKILL.md`, § 2 untricies. En bref : le PDF du chapitre joint à la conversation (lu visuellement) → `LURATA_NIVEAU=sarf-1 python3 tools/nouveau_chapitre.py N` → écrire avec le générateur (`tbl_fill` pour les tableaux) → consignes arabes → contrôles et validateur → trois relecteurs indépendants → vérifier chaque remarque → fiche `docs/sources-sarf1-lecon-N.md` → push, CI, lien de l'APK.
+
+## 13. État
+
+| Chapitre | Dossier | État | Fiche |
+|---|---|---|---|
+| 1 | `l01` | à écrire | |
+| 2 | `l02` | à écrire | |
+| 3 | `l03` | à écrire | |
+| 4 | `l04` | à écrire | |
+| 5 | `l05` | à écrire | |
+| 6 | `l06` | à écrire | |
+| 7 (Révision) | `l07` | à écrire | |
+| 8 | `l08` | à écrire | |
+| 9 | `l09` | à écrire | |
+| Examen final maison | `exam` | après les 9 chapitres | `docs/sources-quiz-sarf1.md` |

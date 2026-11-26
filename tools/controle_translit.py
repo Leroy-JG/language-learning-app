@@ -82,7 +82,7 @@ def norm(t):
     t=t.replace('(i)l(i)','li').replace('(i)','').replace('،','').replace('lilāh','lillāh').replace('llah','llāh')
     return t
 n=0;bad=0
-for f in sorted(glob.glob('medine-t*/*/items.json')):
+for f in sorted(glob.glob('medine-t*/*/items.json') + glob.glob('sarf-*/*/items.json')):
     for e in json.load(open(f,encoding='utf-8')):
         if not e.get('translit'): continue
         n+=1
