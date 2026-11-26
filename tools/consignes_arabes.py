@@ -1,4 +1,4 @@
-"""Ajoute la consigne en arabe (`instructionAr`) aux consignes écrites à la main d'un chapitre du tome 3 (ou du tome 4 : `LURATA_NIVEAU=medine-t4`).
+"""Ajoute la consigne en arabe (`instructionAr`) aux consignes écrites à la main d'un chapitre du tome 3 (ou du tome 4 : `LURATA_NIVEAU=medine-t4` ; du ṣarf : `LURATA_NIVEAU=sarf-1`).
 
 Usage (depuis la racine du dépôt) :
     python3 tools/consignes_arabes.py l04 l05 l06 l07            # affiche seulement (rien n'est écrit)
@@ -320,6 +320,8 @@ MODELES_OUTIL = {"مِفْعَلٌ": "مِفْعَلٍ", "مِفْعَالٌ": "
 def arabe_pour(francais: str, chapitre: str = "l99"):
     """La consigne arabe qui correspond exactement à [francais] dans ce chapitre, ou None."""
     clef = francais.replace(NB, " ")
+    if not NIVEAU.startswith("medine"):  # niveaux placés après le tome 4 (ṣarf) : tout le lexique des tomes est enseigné
+        chapitre = "l99"
     if chapitre < A_PARTIR_DE.get(clef, "l00"):
         return None
     if clef in CONSIGNES:

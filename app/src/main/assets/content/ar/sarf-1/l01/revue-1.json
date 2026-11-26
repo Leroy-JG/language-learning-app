@@ -1,0 +1,130 @@
+{
+  "id": "sarf-1.l01.revue-1",
+  "type": "review",
+  "title": "La balance des mots",
+  "icon": "book",
+  "screens": [
+    {
+      "id": "sarf-1.l01.revue-1#1",
+      "type": "tip",
+      "title": "Ce que tu sais déjà",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tu as appris la balance des mots au tome 3 (chapitre 16) et tu t'en es servi dans tout le tome 4. Le professeur la redonne ici."
+        },
+        {
+          "type": "rappel",
+          "ar": "أَكْثَرُ كَلِمَاتِ اللُّغَةِ الْعَرَبِيَّةِ أَصْلُهَا ثَلَاثَةُ أَحْرُفٍ.",
+          "fr": "La plupart des mots de la langue arabe ont une racine de trois lettres."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْمِيزَانُ الصَّرْفِيُّ فَعَلَ: الْفَاءُ لِلْحَرْفِ الْأَوَّلِ، وَالْعَيْنُ لِلْحَرْفِ الثَّانِي، وَاللَّامُ لِلْحَرْفِ الثَّالِثِ.",
+          "fr": "La balance morphologique est {ar|فَعَلَ} : le fāʾ représente la 1ʳᵉ lettre de la racine, le ʿayn la 2ᵉ et le lām la 3ᵉ."
+        },
+        {
+          "type": "paragraph",
+          "text": "Chaque voyelle du mot est recopiée dans la mesure, et chaque lettre ajoutée y reste, à la même place :"
+        },
+        {
+          "type": "table",
+          "header": ["Mot", "Mesure", "Ce qu'on voit"],
+          "rows": [
+            ["{ar|كَرُمَ}", "{ar|فَعُلَ}", "la damma de la 2ᵉ lettre est recopiée"],
+            ["{ar|كَاتَبَ}", "{ar|فَاعَلَ}", "l'alif ajouté reste"],
+            ["{ar|تَكَاتَبَ}", "{ar|تَفَاعَلَ}", "le {ar|ت} et l'alif ajoutés restent"],
+            ["{ar|مَكْتَبٌ}", "{ar|مَفْعَلٌ}", "le {ar|م} ajouté reste"],
+            ["{ar|كِتَابٌ}", "{ar|فِعَالٌ}", "l'alif ajouté reste"]
+          ]
+        },
+        { "type": "note", "tone": "memo", "text": "{ar|كَرُمَ} : il a été généreux." }
+      ]
+    },
+    {
+      "id": "sarf-1.l01.revue-1#2",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la mesure de {ar|كِتَابٌ} ?" },
+      "choices": [ { "ar": "فِعَالٌ" }, { "ar": "فَاعِلٌ" }, { "ar": "مَفْعُولٌ" } ],
+      "answer": 0,
+      "explain": "{ar|كِتَابٌ} = {ar|ك} {ar|ت} + alif + {ar|ب} : {ar|فِعَالٌ}."
+    },
+    {
+      "id": "sarf-1.l01.revue-1#3",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|كَرُمَ} = {ar|فَعُلَ}, quelle voyelle porte la 2ᵉ lettre ?" },
+      "choices": [ { "fr": "une damma" }, { "fr": "une fatha" }, { "fr": "une kasra" } ],
+      "answer": 0,
+      "explain": "La voyelle du mot est recopiée dans la mesure : {ar|فَعُلَ}, avec une damma sur le {ar|ع}."
+    },
+    {
+      "id": "sarf-1.l01.revue-1#4",
+      "type": "fill_gap",
+      "sentence": "تَكَاتَبَ عَلَى وَزْنِ {0}.",
+      "fr": "« Takātaba » (s'écrire l'un à l'autre) : sa mesure.",
+      "gaps": [ { "answers": ["تَفَاعَلَ"] } ],
+      "options": ["تَفَاعَلَ", "فَاعَلَ", "تَفَعَّلَ"],
+      "explain": "{ar|تَكَاتَبَ} = {ar|تَ} + {ar|كَ} + alif + {ar|تَ} {ar|بَ} : {ar|تَفَاعَلَ}. {ar|فَاعَلَ} n'a pas de {ar|ت} au début ; {ar|تَفَعَّلَ} n'a pas d'alif."
+    },
+    {
+      "id": "sarf-1.l01.revue-1#5",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la mesure de {ar|زَيْدٌ} ?" },
+      "choices": [ { "ar": "فَعْلٌ" }, { "ar": "فَاعِلٌ" }, { "ar": "فِعَالٌ" } ],
+      "answer": 0,
+      "explain": "{ar|ز} {ar|ي} {ar|د} : les trois lettres sont de la racine, avec un sukūn sur la 2ᵉ : {ar|فَعْلٌ}."
+    },
+    {
+      "id": "sarf-1.l01.revue-1#6",
+      "type": "sort",
+      "categories": [ { "ar": "فَاعِلٌ" }, { "ar": "مَفْعُولٌ" }, { "ar": "مَفْعَلٌ" } ],
+      "cards": [
+        { "ar": "جَالِسٌ", "category": 0 },
+        { "ar": "كَاتِبٌ", "category": 0 },
+        { "ar": "مَكْتُوبٌ", "category": 1 },
+        { "ar": "مَفْتُوحٌ", "category": 1 },
+        { "ar": "مَكْتَبٌ", "category": 2 },
+        { "ar": "مَطْبَخٌ", "category": 2 }
+      ],
+      "instruction": "Range chaque mot selon sa mesure.",
+      "explain": "{ar|جَالِسٌ} et {ar|كَاتِبٌ} ont un alif après la 1ʳᵉ lettre. {ar|مَكْتُوبٌ} et {ar|مَفْتُوحٌ} ont un {ar|مَ} au début et un {ar|و} avant la dernière lettre. {ar|مَكْتَبٌ} et {ar|مَطْبَخٌ} ont un {ar|مَ} sans {ar|و}."
+    },
+    {
+      "id": "sarf-1.l01.revue-1#7",
+      "type": "true_false",
+      "statement": { "ar": "كِتَابٌ عَلَى وَزْنِ فِعَالٍ.", "fr": "« Kitāb » est sur la mesure « fiʿāl »." },
+      "answer": true,
+      "explain": "{ar|كِتَابٌ} : kasra sur la 1ʳᵉ lettre, fatha et alif après la 2ᵉ, comme {ar|فِعَالٌ}."
+    },
+    {
+      "id": "sarf-1.l01.revue-1#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا وَزْنُ كَاتِبٍ؟",
+      "answers": ["فَاعِلٌ", "وَزْنُهُ فَاعِلٌ.", "عَلَى وَزْنِ فَاعِلٍ."],
+      "fr": "Sa mesure est « fāʿil ».",
+      "explain": "{ar|كَاتِبٌ} = {ar|ك} + alif + {ar|ت} {ar|ب} : {ar|فَاعِلٌ}."
+    },
+    {
+      "id": "sarf-1.l01.revue-1#9",
+      "type": "question",
+      "prompt": { "fr": "Dans la mesure, que devient une lettre ajoutée au mot ?" },
+      "choices": [
+        { "fr": "Elle reste telle quelle, à la même place." },
+        { "fr": "Elle est remplacée par {ar|ف}." },
+        { "fr": "Elle disparaît." }
+      ],
+      "answer": 0,
+      "explain": "Seules les lettres de la racine sont remplacées par {ar|ف}, {ar|ع} et {ar|ل} ; les lettres ajoutées restent : {ar|مَكْتَبٌ} = {ar|مَفْعَلٌ}."
+    },
+    {
+      "id": "sarf-1.l01.revue-1#10",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا وَزْنُ مَكْتَبٍ؟",
+      "answers": ["مَفْعَلٌ", "وَزْنُهُ مَفْعَلٌ.", "عَلَى وَزْنِ مَفْعَلٍ."],
+      "fr": "Sa mesure est « mafʿal ».",
+      "explain": "{ar|مَكْتَبٌ} = {ar|مَ} (ajouté) + {ar|ك} {ar|ت} {ar|ب} : {ar|مَفْعَلٌ}."
+    }
+  ]
+}

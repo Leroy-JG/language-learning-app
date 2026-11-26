@@ -417,6 +417,12 @@ Les chapitres du tome 3 (et, sauf avis contraire de l'utilisateur, ceux des tome
 - **Les traductions de versets et de formules** : `الْحَمْدُ لِلَّهِ` = « louange à Allah » (formule du dépôt) ; `أَحْكَمُ الْحَاكِمِينَ` = « le plus sage des juges » ; `أُولَاءِ` est le démonstratif de **proximité** (« ceux-ci »).
 - **Outils hors dépôt** (scratchpad, `ch/`) : `base.py` (arabe entre « » converti en `{ar|…}`, raccourcis `Q` / `QF` / `QFA`), `items.py`, `s1.py` à `s8.py`, `chapter.py`, `build.sh`, `val.sh`, `known.py` (squelettes des mots contre tout le contenu), `rythme.py`, `ordre.py`. **Ne pas lancer `build.sh` pendant qu'un relecteur lit le dossier.**
 
+## 2 untricies. Ṣarf 1 (niveau `sarf-1`, cours 1 « Introduction ») : pièges rencontrés
+
+- **Nouveau niveau** : `sarf-1/level.json` + `"sarf-1"` à la fin de `levels` de `course.json` ; aucun code. Outils avec `LURATA_NIVEAU=sarf-1` ; `tools/consignes_arabes.py` considère tout le lexique des tomes comme enseigné pour un niveau qui ne commence pas par `medine` (aucun `A_PARTIR_DE` ne bloque).
+- **Presque tout est déjà enseigné** (balance `فَعَلَ`, `مُجَرَّدٌ`, `مَزِيدٌ فِيهِ`, `وَزْنٌ`, `مِيزَانٌ`, `حَالٌ`, `أَصْلٌ`) : `deja_enseigne.py` + `grep` des termes du PDF dans tout le contenu (les définitions du naḥw et du ṣarf étaient déjà posées dans `medine-t3/q01`). Les homographes d'un autre sens reçoivent une nouvelle carte : `w:sarf-2` (la morphologie ; `w:sarf` = le tanwin), `w:bina-2` (une construction ; `w:bina` = l'invariabilité) ; jamais dans le même exercice que leur jumeau, distracteurs explicites.
+- **`order`** : `answers` est une liste de listes d'étiquettes (`[["مَا", "حَالُ", …]]`), pas une liste de phrases (le validateur refuse alors tout le fichier, et signale ensuite à tort « la dernière activité n'est pas un quiz »).
+
 ## 3. Vérifications automatiques
 
 ```
