@@ -260,6 +260,49 @@ data class TypingScreen(
     fun filled(answer: String): String = sentence?.replace("{0}", answer) ?: answer
 }
 
+/**
+ * Une case d'un tableau à remplir : soit un mot déjà écrit ([given]), soit un mot à écrire ([answers] : toutes les
+ * réponses justes, la première est celle qu'on montre à la correction). Exactement un des deux.
+ */
+@Serializable
+data class TableCell(
+    val given: String? = null,
+    val answers: List<String>? = null,
+)
+
+/** Une ligne d'un tableau à remplir : une case par colonne, et la traduction éventuelle de la ligne. */
+@Serializable
+data class TableRow(
+    val cells: List<TableCell>,
+    /** Sens de la ligne (français, balisage `{ar|…}` permis), affiché sous le tableau à la correction. */
+    val fr: String? = null,
+)
+
+/**
+ * Tableau à remplir (cours de sarf) : des lignes (un verbe ou un nom par ligne) et des colonnes (le passé, le présent,
+ * l'impératif, le nom d'action, la mesure…). Certaines cases sont données, les autres sont à écrire avec le clavier
+ * arabe. L'écran est juste seulement si **toutes** les cases à écrire sont justes ; la correction montre case par case.
+ */
+@Serializable
+@SerialName("fill_table")
+data class FillTableScreen(
+    override val id: String,
+    /** En-têtes des colonnes (arabe vocalisé), la première colonne s'affichant à droite comme sur la feuille du professeur. */
+    val columns: List<String>,
+    val rows: List<TableRow>,
+    /** Voyelles obligatoires dans chaque case à écrire (comme pour `typing`). */
+    val harakat: Boolean = false,
+    /** Aide affichée sous le tableau (français, balisage `{ar|…}` permis). */
+    val hint: String? = null,
+    override val instruction: String? = null,
+    override val instructionAr: String? = null,
+    override val context: ScreenContext? = null,
+    override val explain: String? = null,
+) : Exercise {
+    /** Nombre de cases à écrire. */
+    val writableCount: Int get() = rows.sumOf { r -> r.cells.count { it.answers != null } }
+}
+
 @Serializable
 data class Statement(val fr: String, val ar: String? = null)
 

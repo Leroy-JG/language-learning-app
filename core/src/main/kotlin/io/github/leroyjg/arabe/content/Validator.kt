@@ -254,6 +254,7 @@ class Validator(
                 is FillGapScreen -> checkFillGap(w, screen)
                 is OrderScreen -> checkOrder(w, screen)
                 is TypingScreen -> checkTyping(w, screen, pos)
+                is FillTableScreen -> checkFillTable(w, screen)
                 is TrueFalseScreen -> {
                     fr("$w.statement.fr", screen.statement.fr)
                     screen.statement.ar?.let { ar("$w.statement.ar", it) }
@@ -490,6 +491,39 @@ class Validator(
             screen.hint?.let { fr("$w.hint", it) }
         }
 
+        fun checkFillTable(w: String, screen: FillTableScreen) {
+            if (screen.columns.size !in 2..MAX_TABLE_COLUMNS) err(w, "il faut 2 à $MAX_TABLE_COLUMNS colonnes")
+            screen.columns.forEachIndexed { i, c -> ar("$w.columns[$i]", c, playable = false) }
+            if (screen.rows.size !in 1..MAX_TABLE_ROWS) err(w, "il faut 1 à $MAX_TABLE_ROWS lignes")
+            if (screen.writableCount > MAX_TABLE_WRITABLE) err(w, "au plus $MAX_TABLE_WRITABLE cases à écrire")
+            screen.rows.forEachIndexed { r, row ->
+                val rw = "$w.rows[$r]"
+                if (row.cells.size != screen.columns.size) err(rw, "il faut une case par colonne")
+                if (row.cells.none { it.given != null }) err(rw, "au moins une case donnée par ligne")
+                if (row.cells.none { it.answers != null }) err(rw, "au moins une case à écrire par ligne")
+                row.cells.forEachIndexed { c, cell ->
+                    val cw = "$rw.cells[$c]"
+                    if ((cell.given == null) == (cell.answers == null)) err(cw, "il faut given OU answers")
+                    cell.given?.let { ar(cw, it) }
+                    cell.answers?.let { answers ->
+                        if (answers.isEmpty()) err(cw, "answers vide")
+                        answers.forEachIndexed { k, a ->
+                            ar(cw, a, playable = k == 0)
+                            if (a.none { ArabicScript.isLetter(it) }) err(cw, "la réponse doit contenir au moins une lettre : « $a »")
+                        }
+                        // Voyelles obligatoires : deux réponses peuvent ne différer que par leurs harakat.
+                        val keys = answers.map { if (screen.harakat) AnswerMatcher.prepare(it) else letters(it) }
+                        if (keys.toSet().size != answers.size) err(cw, "réponses en double")
+                        if (screen.harakat && answers.any { a -> a.none { ArabicScript.isHarakah(it) } }) {
+                            err(cw, "voyelles obligatoires : une réponse sans harakat")
+                        }
+                    }
+                }
+                row.fr?.let { fr("$rw.fr", it) }
+            }
+            screen.hint?.let { fr("$w.hint", it) }
+        }
+
         fun checkQuestion(w: String, screen: QuestionScreen, type: ActivityType) {
             val graded = type.isGraded
             txt("$w.prompt", screen.prompt, graded)
@@ -668,6 +702,11 @@ class Validator(
     private companion object {
         /** Nombre maximal de choix d'une question de quiz noté (« coche tous les noms… »). */
         const val MAX_GRADED_CHOICES = 12
+
+        /** Tableau à remplir : bornes (largeur d'un téléphone, durée d'un écran). */
+        const val MAX_TABLE_COLUMNS = 4
+        const val MAX_TABLE_ROWS = 4
+        const val MAX_TABLE_WRITABLE = 12
         const val MAX_POINTS = 20
         val CODE = Regex("[a-z0-9-]+")
         val ITEM_ID = Regex("[wp]:[a-z0-9-]+")
@@ -686,6 +725,7 @@ class Validator(
             is FillGapScreen -> "fill_gap"
             is OrderScreen -> "order"
             is TypingScreen -> "typing"
+            is FillTableScreen -> "fill_table"
             is TrueFalseScreen -> "true_false"
             is QuestionScreen -> "question"
             is MultiScreen -> "multi"
