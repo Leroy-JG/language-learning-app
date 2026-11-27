@@ -83,7 +83,14 @@ systématisée** (des activités `review` sans carte, des tableaux à remplir) ;
 
 ## Relectures
 
-*(à compléter après la relecture indépendante)*
+Trois relecteurs indépendants (arabe et fidélité au PDF lu visuellement, exercices, français et pédagogie), puis vérification personnelle de chaque remarque. **Arabe** : aucune erreur certaine (formes, harakat, accords, dix lettres, tableau des lettres, cartes). **Exercices** : aucune erreur certaine (réponses, distracteurs, ordre d'enseignement, rythme). **Français et pédagogie** : aucune erreur de fond. Corrections faites après vérification :
+- la note de `practice-1` disait « les deux noms d'action sont acceptés » sans dire lesquels : elle nomme `زَلْزَلَ`, `وَسْوَسَ` et `دَحْرَجَ` (`دِحْرَاجٌ`, attesté au Lisān al-ʿArab, est ajouté aux réponses de `دَحْرَجَ`) ; `وِسْوَاسًا` ajouté à la saisie de `practice-2` (l'alif du tanwin est une lettre en plus pour `AnswerMatcher`) ;
+- `revue-4` : `مَاذَا يَقُولُ زَيْدٌ إِذَا سَبْحَلَ؟` (présent, comme le `hint`) ; l'ajout d'oral sur `بَسْمَلَ` est dit « ajouté par l'application (il est certain) » ;
+- `revue-3` : l'explication du `order` dit que la règle est reprise « dans les mots du tome 4 » (le professeur l'écrit autrement, diapositive 9) ; `revue-2` : « ici, le nom d'action finit par `ة` » ; `quiz` : « la seule mesure que donne le professeur » pour une lettre ajoutée ; `fr` de `هَرْوَلَ` : « trottiner » ; `تَرْجَمَ` est traduit dans la note de `grammar-1` ;
+- `hint` français ajouté aux trois saisies à question arabe (`مَا وَزْنُ …؟`) ;
+- **note ajoutée** à `grammar-1` (suggestion du relecteur, certaine) : dans `زَلْزَلَ` les lettres répétées font partie de la racine ; ce n'est pas un ajout comme la shadda de `قَتَّلَ`.
+
+Remarques non retenues : le relecteur « français » croyait que `سَبْحَلَةً` serait refusé en saisie ; ce n'est pas le cas (sans `harakat`, `AnswerMatcher` ignore les voyelles, donc le tanwin d'un mot en `ة`). L'accord au masculin `تَبَعْثَرَ الْكُتُبُ` n'est pas ajouté aux réponses (la forme usuelle est le féminin, l'explication le dit). Le terme `النَّحْتُ` (abréviation d'une phrase en un verbe) n'est pas ajouté : il n'est pas enseigné et n'est pas dans les diapositives. Les six consignes restées en français le sont par prudence (voir plus haut).
 
 ## Ce qu'il reste à faire
 
