@@ -1,0 +1,126 @@
+{
+  "id": "sarf-1.l06.revue-4",
+  "type": "review",
+  "title": "Ce que dit faʿlala",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l06.revue-4#1",
+      "type": "tip",
+      "title": "Deux sens de {ar|فَعْلَلَ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur dit « parmi les sens » : la mesure en a plus que ceux qu'il cite. Il en donne deux. **Le premier** : résumer une phrase en un seul verbe."
+        },
+        {
+          "type": "rappel",
+          "ar": "مِنْ مَعَانِي فَعْلَلَ: اِخْتِصَارُ حِكَايَةِ كَلَامٍ مُرَكَّبٍ.",
+          "fr": "Parmi les sens de {ar|فَعْلَلَ} : abréger la citation d'une parole composée (de plusieurs mots)."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "بَسْمَلَ زَيْدٌ", "fr": "Zayd a dit « bismillāh »." },
+              "to": {
+                "ar": "قَالَ زَيْدٌ: بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيمِ",
+                "fr": "Zayd a dit : « Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux. »"
+              }
+            },
+            {
+              "from": { "ar": "سَبْحَلَ زَيْدٌ", "fr": "Zayd a dit « subḥāna llāh »." },
+              "to": { "ar": "قَالَ زَيْدٌ: سُبْحَانَ اللَّهِ", "fr": "Zayd a dit : « Gloire à Allah. »" }
+            },
+            {
+              "from": { "ar": "حَمْدَلَ زَيْدٌ", "fr": "Zayd a dit « al-ḥamdu li-llāh »." },
+              "to": { "ar": "قَالَ زَيْدٌ: الْحَمْدُ لِلَّهِ", "fr": "Zayd a dit : « Louange à Allah. »" }
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "**Le second** : mettre une chose, qui est la base du verbe, dans une autre, qui est le complément d'objet."
+        },
+        {
+          "type": "rappel",
+          "ar": "جَعْلُ أَصْلِ الْفِعْلِ فِي الْمَفْعُولِ بِهِ.",
+          "fr": "Mettre la base du verbe dans le complément d'objet."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "فَلْفَلَ زَيْدٌ الطَّعَامَ", "fr": "Zayd a poivré le plat." },
+              "to": { "ar": "جَعَلَ فِيهِ فُلْفُلًا", "fr": "Il a mis du poivre dans le plat." }
+            },
+            {
+              "from": { "ar": "زَعْفَرَ زَيْدٌ الطَّعَامَ", "fr": "Zayd a safrané le plat." },
+              "to": { "ar": "جَعَلَ فِيهِ زَعْفَرَانًا", "fr": "Il a mis du safran dans le plat." }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l06.revue-4#2",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:basmala", "w:sabhala", "w:hamdala", "w:falfala", "w:zafara"]
+    },
+    {
+      "id": "sarf-1.l06.revue-4#3",
+      "type": "question",
+      "prompt": { "ar": "مَاذَا قَالَ زَيْدٌ إِذَا سَبْحَلَ؟" },
+      "choices": [ { "ar": "سُبْحَانَ اللَّهِ" }, { "ar": "الْحَمْدُ لِلَّهِ" }, { "ar": "بِسْمِ اللَّهِ" } ],
+      "answer": 0,
+      "hint": "Que dit Zayd quand il fait {ar|سَبْحَلَ} ?",
+      "explain": "{ar|سَبْحَلَ} résume {ar|سُبْحَانَ اللَّهِ}. {ar|حَمْدَلَ} résume {ar|الْحَمْدُ لِلَّهِ} et {ar|بَسْمَلَ} résume {ar|بِسْمِ اللَّهِ}."
+    },
+    {
+      "id": "sarf-1.l06.revue-4#4",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|فَلْفَلَ زَيْدٌ الطَّعَامَ} ?" },
+      "choices": [
+        { "fr": "Zayd a mis du poivre dans le plat." },
+        { "fr": "Zayd a mangé le poivre du plat." },
+        { "fr": "Zayd a acheté du poivre pour le plat." }
+      ],
+      "answer": 0,
+      "explain": "{ar|فَلْفَلَ} veut dire « mettre du poivre » : {ar|جَعَلَ فِيهِ فُلْفُلًا}."
+    },
+    {
+      "id": "sarf-1.l06.revue-4#5",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدٌ.",
+      "fr": "Zayd a dit « al-ḥamdu li-llāh ».",
+      "gaps": [ { "answers": ["حَمْدَلَ"] } ],
+      "options": ["حَمْدَلَ", "سَبْحَلَ", "بَسْمَلَ"],
+      "explain": "{ar|حَمْدَلَ} résume {ar|الْحَمْدُ لِلَّهِ}. {ar|سَبْحَلَ} résume « gloire à Allah » et {ar|بَسْمَلَ} « au nom d'Allah »."
+    },
+    {
+      "id": "sarf-1.l06.revue-4#6",
+      "type": "true_false",
+      "statement": { "fr": "{ar|بَسْمَلَ} est fabriqué avec les lettres de {ar|بِسْمِ} et le {ar|ل} de {ar|اللَّهِ}." },
+      "answer": true,
+      "explain": "Oui : {ar|بَسْمَلَ} = {ar|ب س م} (de {ar|بِسْمِ}) + {ar|ل} (de {ar|اللَّهِ}). Ce détail n'est pas dans les diapositives : c'est un ajout d'oral."
+    },
+    {
+      "id": "sarf-1.l06.revue-4#7",
+      "type": "order",
+      "fr": "Zayd a poivré le plat.",
+      "answers": [["فَلْفَلَ", "زَيْدٌ", "الطَّعَامَ"], ["زَيْدٌ", "فَلْفَلَ", "الطَّعَامَ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, puis le sujet {ar|زَيْدٌ} au nominatif, puis le complément d'objet {ar|الطَّعَامَ} à l'accusatif."
+    },
+    {
+      "id": "sarf-1.l06.revue-4#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd a safrané le plat.",
+      "answers": ["زَعْفَرَ زَيْدٌ الطَّعَامَ.", "زَيْدٌ زَعْفَرَ الطَّعَامَ."],
+      "explain": "Le verbe {ar|زَعْفَرَ}, puis le sujet {ar|زَيْدٌ} et le complément d'objet {ar|الطَّعَامَ}."
+    }
+  ]
+}

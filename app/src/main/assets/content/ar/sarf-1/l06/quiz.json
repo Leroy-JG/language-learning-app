@@ -1,0 +1,154 @@
+{
+  "id": "sarf-1.l06.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l06.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Combien de lettres de racine a {ar|بَسْمَلَ} ?" },
+      "choices": [ { "fr": "quatre" }, { "fr": "trois" }, { "fr": "cinq" } ],
+      "answer": 0,
+      "explain": "{ar|بَسْمَلَ} = {ar|ب} {ar|س} {ar|م} {ar|ل} : quatre lettres de racine. C'est un verbe de quatre lettres dépouillé, de la mesure {ar|فَعْلَلَ}."
+    },
+    {
+      "id": "sarf-1.l06.quiz#2",
+      "type": "sort",
+      "categories": [ { "ar": "فَعْلَلَ" }, { "ar": "تَفَعْلَلَ" }, { "ar": "اِفْعَلَلَّ" } ],
+      "cards": [
+        { "ar": "هَرْوَلَ", "category": 0 },
+        { "ar": "بَعْثَرَ", "category": 0 },
+        { "ar": "تَمَضْمَضَ", "category": 1 },
+        { "ar": "تَبَعْثَرَ", "category": 1 },
+        { "ar": "اِشْمَأَزَّ", "category": 2 },
+        { "ar": "اِقْشَعَرَّ", "category": 2 }
+      ],
+      "instruction": "Quelle mesure ?",
+      "instructionAr": "مَا الْوَزْنُ؟",
+      "explain": "{ar|هَرْوَلَ} et {ar|بَعْثَرَ} : quatre lettres de racine, rien d'ajouté. {ar|تَمَضْمَضَ} et {ar|تَبَعْثَرَ} : un {ar|ت} devant. {ar|اِشْمَأَزَّ} et {ar|اِقْشَعَرَّ} : l'alif de liaison devant et la dernière lettre répétée."
+    },
+    {
+      "id": "sarf-1.l06.quiz#3",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا وَزْنُ هَرْوَلَ؟",
+      "answers": [
+        "فَعْلَلَ",
+        "وَزْنُهُ فَعْلَلَ.",
+        "عَلَى وَزْنِ فَعْلَلَ.",
+        "هُوَ عَلَى وَزْنِ فَعْلَلَ.",
+        "هَرْوَلَ عَلَى وَزْنِ فَعْلَلَ.",
+        "وَزْنُ هَرْوَلَ فَعْلَلَ."
+      ],
+      "fr": "Sa mesure est « faʿlala ».",
+      "explain": "{ar|هَرْوَلَ} : quatre lettres de racine, {ar|ه} {ar|ر} {ar|و} {ar|ل} (le {ar|و} fait partie de la racine) : {ar|فَعْلَلَ}."
+    },
+    {
+      "id": "sarf-1.l06.quiz#4",
+      "type": "true_false",
+      "statement": { "fr": "Le présent de {ar|تَمَضْمَضَ} commence par {ar|يُ} : la première lettre prend une damma." },
+      "answer": false,
+      "explain": "Faux : {ar|تَمَضْمَضَ} a cinq lettres (le {ar|ت} est ajouté) : {ar|يَتَمَضْمَضُ}, avec une fatha."
+    },
+    {
+      "id": "sarf-1.l06.quiz#5",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ", "الْمَصْدَرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "زَعْفَرَ" },
+            { "answers": ["يُزَعْفِرُ"] },
+            { "answers": ["زَعْفِرْ"] },
+            { "answers": ["زَعْفَرَةٌ", "زَعْفَرَةً"] }
+          ],
+          "fr": "il a safrané"
+        },
+        {
+          "cells": [
+            { "given": "تَرَعْرَعَ" },
+            { "answers": ["يَتَرَعْرَعُ"] },
+            { "answers": ["تَرَعْرَعْ"] },
+            { "answers": ["تَرَعْرُعٌ", "تَرَعْرُعًا"] }
+          ],
+          "fr": "il a grandi"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent, l'impératif et le nom d'action de chaque verbe, avec les voyelles.",
+      "instruction": "Conjugue ces verbes au présent, à l'impératif et au nom d'action.",
+      "instructionAr": "صَرِّفْ هٰذِهِ الْأَفْعَالَ فِي الْمُضَارِعِ وَالْأَمْرِ وَالْمَصْدَرِ.",
+      "explain": "{ar|زَعْفَرَ} (mesure {ar|فَعْلَلَ}) : {ar|يُزَعْفِرُ}, {ar|زَعْفِرْ}, {ar|زَعْفَرَةٌ}. {ar|تَرَعْرَعَ} (mesure {ar|تَفَعْلَلَ}) : {ar|يَتَرَعْرَعُ}, {ar|تَرَعْرَعْ}, {ar|تَرَعْرُعٌ}."
+    },
+    {
+      "id": "sarf-1.l06.quiz#6",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|زَعْفَرَ زَيْدٌ الطَّعَامَ} ?" },
+      "choices": [
+        { "fr": "Zayd a mis du safran dans le plat." },
+        { "fr": "Zayd a mangé le safran du plat." },
+        { "fr": "Zayd a acheté du safran pour le plat." }
+      ],
+      "answer": 0,
+      "explain": "{ar|زَعْفَرَ} veut dire « mettre du safran » : {ar|جَعَلَ فِيهِ زَعْفَرَانًا}."
+    },
+    {
+      "id": "sarf-1.l06.quiz#7",
+      "type": "spot",
+      "instruction": "Touche le verbe de la mesure {ar|تَفَعْلَلَ}.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ تَفَعْلَلَ.",
+      "words": ["تَبَعْثَرَتِ", "الْكُتُبُ", "عَلَى", "الْأَرْضِ"],
+      "answers": [0],
+      "fr": "Les livres se sont éparpillés par terre.",
+      "explain": "{ar|تَبَعْثَرَتِ} est le verbe {ar|تَبَعْثَرَ} (mesure {ar|تَفَعْلَلَ}) au féminin. Les trois autres mots sont des noms et une préposition."
+    },
+    {
+      "id": "sarf-1.l06.quiz#8",
+      "type": "question",
+      "prompt": { "fr": "Quelles lettres peut-on ajouter à la racine, sans répéter une de ses lettres ?" },
+      "choices": [
+        { "fr": "Les dix lettres de {ar|سَأَلْتُمُونِيهَا}." },
+        { "fr": "N'importe quelle lettre." },
+        { "fr": "Seulement le {ar|ت} et l'alif." }
+      ],
+      "answer": 0,
+      "explain": "Le professeur le dit : cela n'est que par l'une des dix lettres d'ajout, rassemblées dans {ar|سَأَلْتُمُونِيهَا}."
+    },
+    {
+      "id": "sarf-1.l06.quiz#9",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|تَرَعْرَعَ}, on a ajouté une seule lettre à la racine." },
+      "answer": true,
+      "explain": "Oui : la racine a quatre lettres et on a ajouté le {ar|ت}. C'est la seule mesure du verbe de quatre lettres augmenté d'une lettre : {ar|تَفَعْلَلَ}."
+    },
+    {
+      "id": "sarf-1.l06.quiz#10",
+      "type": "order",
+      "fr": "Le verbe de quatre lettres dépouillé a une seule mesure.",
+      "answers": [["الْفِعْلُ", "الرُّبَاعِيُّ", "الْمُجَرَّدُ", "لَهُ", "وَزْنٌ", "وَاحِدٌ"]],
+      "punctuation": ".",
+      "explain": "Le professeur écrit {ar|لَهُ وَزْنٌ وَاحِدٌ}, puis {ar|فَعْلَلَ}."
+    },
+    {
+      "id": "sarf-1.l06.quiz#11",
+      "type": "question",
+      "prompt": { "ar": "مَا مُضَارِعُ بَعْثَرَ؟" },
+      "choices": [ { "ar": "يُبَعْثِرُ" }, { "ar": "يَتَبَعْثَرُ" }, { "ar": "بَعْثِرْ" } ],
+      "answer": 0,
+      "hint": "Quel est le présent de {ar|بَعْثَرَ} ?",
+      "explain": "Le présent de {ar|فَعْلَلَ} est {ar|يُفَعْلِلُ} : {ar|يُبَعْثِرُ}. {ar|يَتَبَعْثَرُ} est le présent de {ar|تَبَعْثَرَ} et {ar|بَعْثِرْ} l'impératif."
+    },
+    {
+      "id": "sarf-1.l06.quiz#12",
+      "type": "typing",
+      "ask": "question",
+      "question": "هَرْوَلَ",
+      "answers": ["هَرْوَلَةٌ"],
+      "fr": "le fait de trotter (le nom d'action de ce verbe)",
+      "instruction": "Écris le nom d'action de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Le nom d'action de {ar|فَعْلَلَ} est {ar|فَعْلَلَةٌ} : {ar|هَرْوَلَةٌ}."
+    }
+  ]
+}

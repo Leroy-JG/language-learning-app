@@ -1,0 +1,131 @@
+{
+  "id": "sarf-1.l06.practice-1",
+  "type": "grammar",
+  "title": "L'exercice du professeur (1)",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l06.practice-1#1",
+      "type": "tip",
+      "title": "L'exercice 1 du professeur",
+      "blocks": [
+        { "type": "paragraph", "text": "Le professeur donne sept verbes et une consigne :" },
+        {
+          "type": "example",
+          "ar": "صَرِّفْ هٰذِهِ الْأَفْعَالَ فِي الْمُضَارِعِ وَالْأَمْرِ وَالْمَصْدَرِ.",
+          "fr": "Conjugue ces verbes au présent, à l'impératif et au nom d'action."
+        },
+        {
+          "type": "paragraph",
+          "text": "Pour chaque verbe : la mesure, puis les trois formes. Voici les quatre premiers : {ar|زَلْزَلَ}, {ar|تَزَلْزَلَ}, {ar|دَحْرَجَ} et {ar|تَدَحْرَجَ}. Les trois autres sont dans l'activité suivante."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur ne donne pas de corrigé : les réponses se déduisent de la mesure, comme dans les tableaux du chapitre. Certains verbes ont deux noms d'action possibles ; les deux sont acceptés."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l06.practice-1#2",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la mesure de {ar|زَلْزَلَ} ?" },
+      "choices": [ { "ar": "فَعْلَلَ" }, { "ar": "تَفَعْلَلَ" }, { "ar": "فَاعَلَ" } ],
+      "answer": 0,
+      "explain": "{ar|زَلْزَلَ} a quatre lettres de racine, {ar|ز} {ar|ل} {ar|ز} {ar|ل}, et rien d'ajouté : sa mesure est {ar|فَعْلَلَ}."
+    },
+    {
+      "id": "sarf-1.l06.practice-1#3",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ", "الْمَصْدَرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "زَلْزَلَ" },
+            { "answers": ["يُزَلْزِلُ"] },
+            { "answers": ["زَلْزِلْ"] },
+            { "answers": ["زَلْزَلَةٌ", "زَلْزَلَةً", "زِلْزَالٌ", "زِلْزَالًا"] }
+          ],
+          "fr": "il a secoué"
+        },
+        {
+          "cells": [
+            { "given": "تَزَلْزَلَ" },
+            { "answers": ["يَتَزَلْزَلُ"] },
+            { "answers": ["تَزَلْزَلْ"] },
+            { "answers": ["تَزَلْزُلٌ", "تَزَلْزُلًا"] }
+          ],
+          "fr": "il a tremblé"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent, l'impératif et le nom d'action de chaque verbe, avec les voyelles.",
+      "instruction": "Conjugue ces verbes au présent, à l'impératif et au nom d'action.",
+      "instructionAr": "صَرِّفْ هٰذِهِ الْأَفْعَالَ فِي الْمُضَارِعِ وَالْأَمْرِ وَالْمَصْدَرِ.",
+      "explain": "{ar|زَلْزَلَ} est sur {ar|فَعْلَلَ} : {ar|يُزَلْزِلُ}, {ar|زَلْزِلْ}, {ar|زَلْزَلَةٌ} (ou {ar|زِلْزَالٌ}). {ar|تَزَلْزَلَ} est sur {ar|تَفَعْلَلَ} : {ar|يَتَزَلْزَلُ}, {ar|تَزَلْزَلْ}, {ar|تَزَلْزُلٌ}."
+    },
+    {
+      "id": "sarf-1.l06.practice-1#4",
+      "type": "question",
+      "prompt": { "fr": "Combien de lettres de racine a {ar|تَدَحْرَجَ} ?" },
+      "choices": [ { "fr": "quatre" }, { "fr": "trois" }, { "fr": "cinq" } ],
+      "answer": 0,
+      "explain": "{ar|تَدَحْرَجَ} = {ar|ت} + {ar|دَحْرَجَ}. La racine est {ar|د} {ar|ح} {ar|ر} {ar|ج} : quatre lettres ; le {ar|ت} est ajouté."
+    },
+    {
+      "id": "sarf-1.l06.practice-1#5",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ", "الْمَصْدَرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "دَحْرَجَ" },
+            { "answers": ["يُدَحْرِجُ"] },
+            { "answers": ["دَحْرِجْ"] },
+            { "answers": ["دَحْرَجَةٌ", "دَحْرَجَةً"] }
+          ],
+          "fr": "il a fait rouler"
+        },
+        {
+          "cells": [
+            { "given": "تَدَحْرَجَ" },
+            { "answers": ["يَتَدَحْرَجُ"] },
+            { "answers": ["تَدَحْرَجْ"] },
+            { "answers": ["تَدَحْرُجٌ", "تَدَحْرُجًا"] }
+          ],
+          "fr": "il a roulé"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent, l'impératif et le nom d'action de chaque verbe, avec les voyelles.",
+      "instruction": "Conjugue ces verbes au présent, à l'impératif et au nom d'action.",
+      "instructionAr": "صَرِّفْ هٰذِهِ الْأَفْعَالَ فِي الْمُضَارِعِ وَالْأَمْرِ وَالْمَصْدَرِ.",
+      "explain": "{ar|دَحْرَجَ} (mesure {ar|فَعْلَلَ}) : {ar|يُدَحْرِجُ}, {ar|دَحْرِجْ}, {ar|دَحْرَجَةٌ}. {ar|تَدَحْرَجَ} (mesure {ar|تَفَعْلَلَ}) : {ar|يَتَدَحْرَجُ}, {ar|تَدَحْرَجْ}, {ar|تَدَحْرُجٌ}."
+    },
+    {
+      "id": "sarf-1.l06.practice-1#6",
+      "type": "true_false",
+      "statement": { "fr": "{ar|تَدَحْرَجَ} est de la mesure {ar|تَفَعْلَلَ} : sa racine est {ar|د} {ar|ح} {ar|ر} {ar|ج}." },
+      "answer": true,
+      "explain": "Le {ar|ت} est ajouté devant les quatre lettres de racine : {ar|تَدَحْرَجَ}. Le présent est donc {ar|يَتَدَحْرَجُ}."
+    },
+    {
+      "id": "sarf-1.l06.practice-1#7",
+      "type": "fill_gap",
+      "sentence": "الْوَلَدُ {0} الْكُرَةَ إِلَى الْبَابِ.",
+      "fr": "Le garçon fait rouler le ballon vers la porte (au présent).",
+      "gaps": [ { "answers": ["يُدَحْرِجُ"] } ],
+      "options": ["يُدَحْرِجُ", "يَتَدَحْرَجُ", "دَحْرَجَ"],
+      "explain": "« Faire rouler » un ballon : le verbe de l'action, au présent : {ar|يُدَحْرِجُ} (damma). {ar|يَتَدَحْرَجُ} est le verbe du résultat (« rouler »), qui n'a pas de complément d'objet ; {ar|دَحْرَجَ} est au passé."
+    },
+    {
+      "id": "sarf-1.l06.practice-1#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd fait rouler le ballon.",
+      "answers": ["يُدَحْرِجُ زَيْدٌ الْكُرَةَ.", "زَيْدٌ يُدَحْرِجُ الْكُرَةَ."],
+      "explain": "Le présent {ar|يُدَحْرِجُ}, le sujet {ar|زَيْدٌ} au nominatif et le complément d'objet {ar|الْكُرَةَ} à l'accusatif."
+    }
+  ]
+}

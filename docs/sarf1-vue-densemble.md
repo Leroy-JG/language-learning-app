@@ -130,8 +130,10 @@ Elle est dans `.claude/skills/nouvelle-lecon/SKILL.md`, § 2 untricies. En bref 
 | 3 | `l03` | **écrit** | `docs/sources-sarf1-lecon-3.md` |
 | 4 | `l04` | **écrit** | `docs/sources-sarf1-lecon-4.md` |
 | 5 | `l05` | **écrit** | `docs/sources-sarf1-lecon-5.md` |
-| 6 | `l06` | à écrire | |
+| 6 | `l06` | **écrit** | `docs/sources-sarf1-lecon-6.md` |
 | 7 (Révision) | `l07` | à écrire | |
 | 8 | `l08` | à écrire | |
 | 9 | `l09` | à écrire | |
 | Examen final maison | `exam` | après les 9 chapitres | `docs/sources-quiz-sarf1.md` |
+
+**Partie 6 (chapitre 6) : ce que contient vraiment le PDF.** Il ne détaille que `فَعْلَلَ` (verbe de quatre lettres dépouillé) et `تَفَعْلَلَ` (augmenté d'une lettre) ; pour deux lettres ajoutées, son schéma (page 15) ne montre que `اِفْعَلَلَّ`, sans formes ni exemples. Les deux mesures `اِفْعَلَلَّ` et `اِفْعَنْلَلَ` (tome 4, cours 9) sont donc seulement **rappelées** au chapitre 6 (`revue-5`, `revue-3`). Il y apporte aussi deux notions que le tableau du § 2 ne mentionnait pas : `الْمَزِيدُ نَوْعَانِ` (une lettre répétée, ou l'une des dix lettres d'ajout, `سَأَلْتُمُونِيهَا`) et la définition du verbe de quatre lettres augmenté. **À vérifier avec le PDF de la partie 7** : si la synthèse y détaille `اِفْعَلَلَّ` et `اِفْعَنْلَلَ`, le chapitre 7 les enseignera avec leurs quatre formes.

@@ -1,0 +1,116 @@
+{
+  "id": "sarf-1.l06.revue-1",
+  "type": "review",
+  "title": "L'arbre du verbe dépouillé",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l06.revue-1#1",
+      "type": "tip",
+      "title": "Trois lettres ou quatre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur ouvre cette partie par un arbre : le verbe **dépouillé**, celui dont **toutes les lettres sont de la racine**, est de trois lettres ou de quatre. Voici ce que tu sais déjà."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْفِعْلُ الْمُجَرَّدُ قِسْمَانِ: الثُّلَاثِيُّ وَالرُّبَاعِيُّ.",
+          "fr": "Le verbe dépouillé est de deux sortes : de trois lettres ou de quatre."
+        },
+        {
+          "type": "table",
+          "header": ["Sorte", "Mesures", "Exemples"],
+          "rows": [
+            [
+              "{ar|ثُلَاثِيٌّ} (trois lettres)",
+              "{ar|فَعَلَ}, {ar|فَعُلَ}, {ar|فَعِلَ}",
+              "{ar|كَتَبَ}, {ar|كَرُمَ}, {ar|عَلِمَ}"
+            ],
+            ["{ar|رُبَاعِيٌّ} (quatre lettres)", "{ar|فَعْلَلَ}", "{ar|زَلْزَلَ}, {ar|بَسْمَلَ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans ce chapitre : le verbe de quatre lettres, d'abord dépouillé, puis augmenté."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l06.revue-1#2",
+      "type": "sort",
+      "categories": [ { "fr": "trois lettres" }, { "fr": "quatre lettres" } ],
+      "cards": [
+        { "ar": "كَتَبَ", "category": 0 },
+        { "ar": "كَاتَبَ", "category": 0 },
+        { "ar": "جَلَسَ", "category": 0 },
+        { "ar": "دَحْرَجَ", "category": 1 },
+        { "ar": "بَسْمَلَ", "category": 1 },
+        { "ar": "هَرْوَلَ", "category": 1 }
+      ],
+      "instruction": "Trois lettres de racine, ou quatre ?",
+      "instructionAr": "أَثُلَاثِيٌّ أَمْ رُبَاعِيٌّ؟",
+      "explain": "{ar|كَتَبَ}, {ar|جَلَسَ} et {ar|كَاتَبَ} (dont l'alif est ajouté) ont trois lettres de racine. {ar|دَحْرَجَ}, {ar|بَسْمَلَ} et {ar|هَرْوَلَ} en ont quatre (dans {ar|هَرْوَلَ}, le {ar|و} fait partie de la racine)."
+    },
+    {
+      "id": "sarf-1.l06.revue-1#3",
+      "type": "question",
+      "prompt": { "fr": "Combien de mesures le verbe de quatre lettres dépouillé a-t-il ?" },
+      "choices": [ { "fr": "une seule" }, { "fr": "trois" }, { "fr": "six" } ],
+      "answer": 0,
+      "explain": "Une seule : {ar|فَعْلَلَ}. Le verbe de trois lettres dépouillé, lui, en a plusieurs (les six portes du chapitre 2)."
+    },
+    {
+      "id": "sarf-1.l06.revue-1#4",
+      "type": "fill_gap",
+      "sentence": "الْفِعْلُ الرُّبَاعِيُّ الْمُجَرَّدُ هُوَ الْفِعْلُ الَّذِي حُرُوفُهُ الْأَصْلِيَّةُ {0}.",
+      "fr": "Le verbe de quatre lettres dépouillé est celui dont les lettres de racine sont au nombre de quatre.",
+      "gaps": [ { "answers": ["أَرْبَعَةٌ"] } ],
+      "options": ["أَرْبَعَةٌ", "ثَلَاثَةٌ", "خَمْسَةٌ"],
+      "explain": "C'est la définition du professeur : un verbe dépouillé n'a que des lettres de racine, et ici elles sont {ar|أَرْبَعَةٌ}."
+    },
+    {
+      "id": "sarf-1.l06.revue-1#5",
+      "type": "true_false",
+      "statement": { "fr": "Le verbe de quatre lettres dépouillé a plusieurs mesures, comme celui de trois lettres." },
+      "answer": false,
+      "explain": "Faux : il n'a qu'une mesure, {ar|فَعْلَلَ}. Le professeur écrit : {ar|لَهُ وَزْنٌ وَاحِدٌ}."
+    },
+    {
+      "id": "sarf-1.l06.revue-1#6",
+      "type": "spot",
+      "instruction": "Touche le verbe de quatre lettres.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الرُّبَاعِيَّ.",
+      "words": ["دَحْرَجَ", "زَيْدٌ", "الْكُرَةَ"],
+      "answers": [0],
+      "fr": "Zayd a fait rouler le ballon.",
+      "explain": "{ar|دَحْرَجَ} (« faire rouler ») a quatre lettres de racine : {ar|د} {ar|ح} {ar|ر} {ar|ج}. Les deux autres mots sont des noms."
+    },
+    {
+      "id": "sarf-1.l06.revue-1#7",
+      "type": "order",
+      "fr": "Zayd a fait rouler le ballon.",
+      "answers": [["دَحْرَجَ", "زَيْدٌ", "الْكُرَةَ"], ["زَيْدٌ", "دَحْرَجَ", "الْكُرَةَ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, puis le sujet {ar|زَيْدٌ} au nominatif, puis le complément d'objet {ar|الْكُرَةَ} à l'accusatif."
+    },
+    {
+      "id": "sarf-1.l06.revue-1#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا وَزْنُ بَسْمَلَ؟",
+      "answers": [
+        "فَعْلَلَ",
+        "وَزْنُهُ فَعْلَلَ.",
+        "عَلَى وَزْنِ فَعْلَلَ.",
+        "هُوَ عَلَى وَزْنِ فَعْلَلَ.",
+        "بَسْمَلَ عَلَى وَزْنِ فَعْلَلَ.",
+        "وَزْنُ بَسْمَلَ فَعْلَلَ."
+      ],
+      "fr": "Sa mesure est « faʿlala ».",
+      "explain": "{ar|بَسْمَلَ} a quatre lettres de racine, {ar|ب} {ar|س} {ar|م} {ar|ل} : sa mesure est {ar|فَعْلَلَ}."
+    }
+  ]
+}

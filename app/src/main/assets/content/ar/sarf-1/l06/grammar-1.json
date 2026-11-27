@@ -1,0 +1,152 @@
+{
+  "id": "sarf-1.l06.grammar-1",
+  "type": "grammar",
+  "title": "Les deux sortes d'ajout",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l06.grammar-1#1",
+      "type": "tip",
+      "title": "Deux sortes d'ajout",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un verbe **augmenté** a des lettres en plus de sa racine. Le professeur dit qu'on les obtient de **deux façons** : ou bien on **répète** une lettre de la racine, ou bien on ajoute une lettre qui n'était pas dans la racine."
+        },
+        {
+          "type": "resume",
+          "ar": "الْمَزِيدُ نَوْعَانِ: تَكْرِيرُ أَصْلٍ، وَغَيْرُ تَكْرِيرِ أَصْلٍ.",
+          "fr": "Ce qui est ajouté est de deux sortes : la répétition d'une lettre de la racine, ou autre chose que cette répétition."
+        },
+        {
+          "type": "table",
+          "header": ["Sorte", "Exemples", "Ce qui est ajouté"],
+          "rows": [
+            [
+              "{ar|تَكْرِيرُ أَصْلٍ}",
+              "{ar|قَتَّلَ}, {ar|عَرَّجَ}",
+              "une lettre de la racine est écrite deux fois : le {ar|ت} de {ar|ق} {ar|ت} {ar|ل}, le {ar|ر} de {ar|ع} {ar|ر} {ar|ج} (la shadda)"
+            ],
+            [
+              "{ar|غَيْرُ تَكْرِيرِ أَصْلٍ}",
+              "{ar|أَكْرَمَ}, {ar|كَاتَبَ}",
+              "une lettre qui n'est pas de la racine : la hamza, l'alif"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur donne {ar|قَتَّلَ} et {ar|عَرَّجَ} pour la première sorte ; il ne traduit pas {ar|عَرَّجَ}. Tu connais déjà {ar|قَتَّلَ} (chapitre 3)."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l06.grammar-1#2",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|قَتَّلَ}, comment obtient-on la lettre en plus ?" },
+      "choices": [
+        { "fr": "en répétant le {ar|ت} de la racine" },
+        { "fr": "en ajoutant un {ar|أ} devant" },
+        { "fr": "en ajoutant un alif après le {ar|ق}" }
+      ],
+      "answer": 0,
+      "explain": "La racine est {ar|ق} {ar|ت} {ar|ل} : on écrit le {ar|ت} deux fois, c'est la shadda. Rien n'est ajouté qui ne soit déjà dans la racine."
+    },
+    {
+      "id": "sarf-1.l06.grammar-1#3",
+      "type": "tip",
+      "title": "Les dix lettres d'ajout",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour la seconde sorte, le professeur donne une règle : cette lettre ne peut être que l'une des **dix lettres d'ajout**. Il les range dans un mot-repère à connaître par cœur."
+        },
+        {
+          "type": "resume",
+          "ar": "هٰذَا لَا يَكُونُ إِلَّا بِأَحَدِ حُرُوفِ الزِّيَادَةِ الْعَشَرَةِ: سَأَلْتُمُونِيهَا.",
+          "fr": "Cela n'est que par l'une des dix lettres d'ajout : {ar|سَأَلْتُمُونِيهَا}."
+        },
+        { "type": "example", "ar": "سَأَلْتُمُونِيهَا", "fr": "Vous me l'avez demandée." },
+        {
+          "type": "paragraph",
+          "text": "Les dix lettres, dans l'ordre du mot : {ar|س} {ar|أ} {ar|ل} {ar|ت} {ar|م} {ar|و} {ar|ن} {ar|ي} {ar|ه} {ar|ا}."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Tu en connais déjà plusieurs : la hamza de {ar|أَكْرَمَ}, l'alif de {ar|كَاتَبَ}, le {ar|ت} de {ar|تَعَلَّمَ}, le {ar|ن} de {ar|اِنْكَسَرَ}, le {ar|س} de {ar|اِسْتَغْفَرَ}."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Attention : une lettre de ce mot n'est pas forcément une lettre ajoutée. Dans {ar|تَرْجَمَ}, par exemple, le {ar|ت} fait partie de la racine."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l06.grammar-1#4",
+      "type": "sort",
+      "categories": [ { "fr": "une répétition seulement" }, { "fr": "des lettres d'ajout seulement" }, { "fr": "les deux" } ],
+      "cards": [
+        { "ar": "قَتَّلَ", "category": 0 },
+        { "ar": "كَاتَبَ", "category": 1 },
+        { "ar": "أَكْرَمَ", "category": 1 },
+        { "ar": "اِنْكَسَرَ", "category": 1 },
+        { "ar": "تَعَلَّمَ", "category": 2 },
+        { "ar": "اِحْمَرَّ", "category": 2 }
+      ],
+      "instruction": "Que contient l'ajout ?",
+      "explain": "{ar|قَتَّلَ} : seulement une copie du {ar|ت} de la racine, sans lettre nouvelle. {ar|كَاتَبَ} (l'alif), {ar|أَكْرَمَ} (la hamza), {ar|اِنْكَسَرَ} (l'alif de liaison et le {ar|ن}) : des lettres d'ajout. {ar|تَعَلَّمَ} (un {ar|ت} et le {ar|ل} répété) et {ar|اِحْمَرَّ} (l'alif de liaison et le {ar|ر} répété) : les deux."
+    },
+    {
+      "id": "sarf-1.l06.grammar-1#5",
+      "type": "spot",
+      "instruction": "Touche la lettre qui n'est pas dans le mot {ar|سَأَلْتُمُونِيهَا}.",
+      "words": ["ت", "م", "ب", "ن", "ي"],
+      "answers": [2],
+      "explain": "{ar|ت}, {ar|م}, {ar|ن} et {ar|ي} sont des lettres d'ajout. Le {ar|ب} n'est pas dans {ar|سَأَلْتُمُونِيهَا}."
+    },
+    {
+      "id": "sarf-1.l06.grammar-1#6",
+      "type": "true_false",
+      "statement": {
+        "fr": "Dans {ar|اِسْتَغْفَرَ}, les trois lettres ajoutées sont toutes des lettres de {ar|سَأَلْتُمُونِيهَا}."
+      },
+      "answer": true,
+      "explain": "Oui : la racine est {ar|غ} {ar|ف} {ar|ر} ; on a ajouté l'alif de liaison, le {ar|س} et le {ar|ت}, trois des dix lettres d'ajout."
+    },
+    {
+      "id": "sarf-1.l06.grammar-1#7",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|عَرَّجَ}, la lettre en plus est le {ar|أ} de {ar|سَأَلْتُمُونِيهَا}." },
+      "answer": false,
+      "explain": "Faux : la racine est {ar|ع} {ar|ر} {ar|ج} et la lettre en plus est une copie du {ar|ر} (la shadda). C'est une répétition, la première sorte."
+    },
+    {
+      "id": "sarf-1.l06.grammar-1#8",
+      "type": "order",
+      "fr": "Cela n'est que par l'une des dix lettres d'ajout.",
+      "answers": [["هٰذَا", "لَا", "يَكُونُ", "إِلَّا", "بِأَحَدِ", "حُرُوفِ", "الزِّيَادَةِ", "الْعَشَرَةِ"]],
+      "punctuation": ".",
+      "explain": "C'est la règle du professeur : {ar|هٰذَا لَا يَكُونُ إِلَّا بِأَحَدِ حُرُوفِ الزِّيَادَةِ الْعَشَرَةِ}."
+    },
+    {
+      "id": "sarf-1.l06.grammar-1#9",
+      "type": "question",
+      "prompt": { "fr": "Combien y a-t-il de lettres d'ajout ?" },
+      "choices": [ { "fr": "dix" }, { "fr": "huit" }, { "fr": "douze" } ],
+      "answer": 0,
+      "explain": "Dix : {ar|س} {ar|أ} {ar|ل} {ar|ت} {ar|م} {ar|و} {ar|ن} {ar|ي} {ar|ه} {ar|ا}, rassemblées dans {ar|سَأَلْتُمُونِيهَا}."
+    },
+    {
+      "id": "sarf-1.l06.grammar-1#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le mot-repère des dix lettres d'ajout : « vous me l'avez demandée ».",
+      "answers": ["سَأَلْتُمُونِيهَا"],
+      "explain": "{ar|سَأَلْتُمُونِيهَا} : {ar|سَ} + {ar|أَ} + {ar|لْ} + {ar|تُ} + {ar|مُو} + {ar|نِي} + {ar|هَا} : les dix lettres d'ajout."
+    }
+  ]
+}

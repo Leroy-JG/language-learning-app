@@ -242,6 +242,10 @@ CONSIGNES = {
     "Touche les noms diptotes.": "عَيِّنِ الْأَسْمَاءَ الْمَمْنُوعَةَ مِنَ الصَّرْفِ.",
     "Touche les noms propres.": "عَيِّنِ الْأَعْلَامَ.",
     "Réponds en arabe.": "أَجِبْ بِالْعَرَبِيَّةِ.",
+    # ---- sarf-1, chapitre 6 : le verbe de quatre lettres (même modèle que les formules du tome 4, chapitres 6 à 9)
+    "Touche le verbe de la mesure {ar|فَعْلَلَ}.": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ فَعْلَلَ.",
+    "Touche le verbe de la mesure {ar|تَفَعْلَلَ}.": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ تَفَعْلَلَ.",
+    "Présent, impératif ou nom d'action ?": "أَمُضَارِعٌ أَمْ أَمْرٌ أَمْ مَصْدَرٌ؟",
 }
 
 # Une consigne dont le terme arabe n'est enseigné qu'à partir d'un chapitre n'est écrite qu'à partir de celui-ci.

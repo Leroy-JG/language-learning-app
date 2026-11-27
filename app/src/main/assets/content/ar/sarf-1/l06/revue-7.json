@@ -1,0 +1,111 @@
+{
+  "id": "sarf-1.l06.revue-7",
+  "type": "review",
+  "title": "Ce que dit tafaʿlala",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l06.revue-7#1",
+      "type": "tip",
+      "title": "La docilité",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Comme {ar|اِنْفَعَلَ} (chapitre 4), la mesure {ar|تَفَعْلَلَ} exprime souvent la **docilité** : le verbe de l'action ({ar|فَعْلَلَ}) a un complément d'objet ; le verbe du résultat ({ar|تَفَعْلَلَ}) n'en a pas."
+        },
+        {
+          "type": "rappel",
+          "ar": "مِنْ مَعَانِي تَفَعْلَلَ: الْمُطَاوَعَةُ.",
+          "fr": "Parmi les sens de {ar|تَفَعْلَلَ} : la docilité."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "جَلْبَبَ زَيْدٌ بِنْتَهُ", "fr": "Zayd a habillé sa fille d'un jilbāb." },
+              "to": { "ar": "تَجَلْبَبَتِ الْبِنْتُ", "fr": "La fille s'est vêtue d'un jilbāb." }
+            },
+            {
+              "from": { "ar": "دَحْرَجَ زَيْدٌ يَاسِرًا", "fr": "Zayd a fait rouler Yāsir." },
+              "to": { "ar": "تَدَحْرَجَ يَاسِرٌ", "fr": "Yāsir a roulé." }
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le complément d'objet du premier verbe ({ar|بِنْتَهُ}, {ar|يَاسِرًا}) devient le sujet du second ({ar|الْبِنْتُ}, {ar|يَاسِرٌ}) : il passe de l'accusatif au nominatif."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l06.revue-7#2",
+      "type": "sort",
+      "categories": [ { "fr": "le verbe de l'action" }, { "fr": "le verbe du résultat" } ],
+      "cards": [
+        { "ar": "بَعْثَرَ", "category": 0 },
+        { "ar": "زَحْزَحَ", "category": 0 },
+        { "ar": "زَلْزَلَ", "category": 0 },
+        { "ar": "تَبَعْثَرَ", "category": 1 },
+        { "ar": "تَزَحْزَحَ", "category": 1 },
+        { "ar": "تَزَلْزَلَ", "category": 1 }
+      ],
+      "instruction": "Le verbe de l'action, ou le verbe du résultat ?",
+      "explain": "{ar|بَعْثَرَ}, {ar|زَحْزَحَ} et {ar|زَلْزَلَ} agissent sur un complément d'objet. {ar|تَبَعْثَرَ}, {ar|تَزَحْزَحَ} et {ar|تَزَلْزَلَ} (avec {ar|تَ}) disent ce qui arrive à ce complément d'objet."
+    },
+    {
+      "id": "sarf-1.l06.revue-7#3",
+      "type": "question",
+      "prompt": {
+        "fr": "Zayd a éparpillé les livres : {ar|بَعْثَرَ زَيْدٌ الْكُتُبَ}. Les livres se sont éparpillés : {ar|تَبَعْثَرَتِ الْكُتُبُ}. Que devient {ar|الْكُتُبَ} dans la seconde phrase ?"
+      },
+      "choices": [
+        { "fr": "Il devient le sujet : {ar|الْكُتُبُ}." },
+        { "fr": "Il disparaît de la phrase." },
+        { "fr": "Il reste complément d'objet." }
+      ],
+      "answer": 0,
+      "explain": "Le complément d'objet du verbe de l'action devient le sujet du verbe du résultat : {ar|الْكُتُبَ} (accusatif) devient {ar|الْكُتُبُ} (nominatif)."
+    },
+    {
+      "id": "sarf-1.l06.revue-7#4",
+      "type": "question",
+      "prompt": { "ar": "مَا مُطَاوِعُ دَحْرَجَ؟" },
+      "choices": [ { "ar": "تَدَحْرَجَ" }, { "ar": "دَحْرِجْ" }, { "ar": "يُدَحْرِجُ" } ],
+      "answer": 0,
+      "hint": "Quel est le verbe de résultat de {ar|دَحْرَجَ} ?",
+      "explain": "Le verbe de résultat de {ar|دَحْرَجَ} est {ar|تَدَحْرَجَ} (avec un {ar|ت}). {ar|دَحْرِجْ} est l'impératif et {ar|يُدَحْرِجُ} le présent de {ar|دَحْرَجَ}."
+    },
+    {
+      "id": "sarf-1.l06.revue-7#5",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|تَدَحْرَجَ يَاسِرٌ}, le mot {ar|يَاسِرٌ} est le sujet du verbe." },
+      "answer": true,
+      "explain": "Oui : il est au nominatif. C'était le complément d'objet de {ar|دَحْرَجَ}, il est devenu le sujet de {ar|تَدَحْرَجَ}."
+    },
+    {
+      "id": "sarf-1.l06.revue-7#6",
+      "type": "fill_gap",
+      "sentence": "{0} الْكُرَةُ عَلَى الْأَرْضِ.",
+      "fr": "Le ballon a roulé par terre.",
+      "gaps": [ { "answers": ["تَدَحْرَجَتِ"] } ],
+      "options": ["تَدَحْرَجَتِ", "يَتَدَحْرَجُ", "تَدَحْرَجْ"],
+      "explain": "Le verbe précède le sujet {ar|الْكُرَةُ} (féminin) : {ar|تَدَحْرَجَتِ}, au passé. {ar|يَتَدَحْرَجُ} est au masculin, présent ; {ar|تَدَحْرَجْ} est un impératif."
+    },
+    {
+      "id": "sarf-1.l06.revue-7#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les livres se sont éparpillés.",
+      "answers": ["تَبَعْثَرَتِ الْكُتُبُ.", "الْكُتُبُ تَبَعْثَرَتْ."],
+      "explain": "Le verbe de résultat {ar|تَبَعْثَرَ} au féminin ({ar|تَبَعْثَرَتِ}), car {ar|الْكُتُبُ} est un pluriel de choses : on l'accorde au féminin singulier."
+    },
+    {
+      "id": "sarf-1.l06.revue-7#8",
+      "type": "memory",
+      "mode": "ar-fr",
+      "items": ["w:jalbaba", "w:tajalbaba", "w:dahraja", "w:tadahraja", "w:bathara", "w:tabathara"]
+    }
+  ]
+}
