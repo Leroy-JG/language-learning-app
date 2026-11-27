@@ -1,0 +1,165 @@
+{
+  "id": "sarf-1.l05.revue-2",
+  "type": "review",
+  "title": "Une lettre ajoutée",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l05.revue-2#1",
+      "type": "tip",
+      "title": "Les trois mesures à une lettre ajoutée",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Avec **une seule** lettre ajoutée, il y a trois mesures. Le professeur donne deux exemples pour chacune, puis, pour chaque mesure, ses quatre formes : le passé, le présent, l'impératif et le nom d'action."
+        },
+        {
+          "type": "table",
+          "header": ["Mesure", "Exemples du professeur"],
+          "rows": [
+            ["{ar|فَاعَلَ}", "{ar|كَاتَبَ}, {ar|قَاتَلَ}"],
+            ["{ar|فَعَّلَ}", "{ar|سَبَّحَ}, {ar|كَبَّرَ}"],
+            ["{ar|أَفْعَلَ}", "{ar|أَرْسَلَ}, {ar|أَنْعَمَ}"]
+          ]
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action"],
+          "rows": [
+            ["{ar|فَاعَلَ}", "{ar|يُفَاعِلُ}", "{ar|فَاعِلْ}", "{ar|مُفَاعَلَةٌ} ou {ar|فِعَالٌ}"],
+            ["{ar|فَعَّلَ}", "{ar|يُفَعِّلُ}", "{ar|فَعِّلْ}", "{ar|تَفْعِيلٌ}"],
+            ["{ar|أَفْعَلَ}", "{ar|يُفْعِلُ}", "{ar|أَفْعِلْ}", "{ar|إِفْعَالٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur écrit les noms d'action à l'accusatif (par exemple {ar|تَفْعِيلًا}). Ici on les écrit au nominatif, comme sur une carte de vocabulaire : le mot est le même."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l05.revue-2#2",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ", "الْمَصْدَرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "فَاعَلَ" },
+            { "answers": ["يُفَاعِلُ"] },
+            { "answers": ["فَاعِلْ"] },
+            { "answers": ["مُفَاعَلَةٌ", "مُفَاعَلَةً", "فِعَالٌ", "فِعَالًا"] }
+          ]
+        },
+        {
+          "cells": [
+            { "given": "أَفْعَلَ" },
+            { "answers": ["يُفْعِلُ"] },
+            { "answers": ["أَفْعِلْ"] },
+            { "answers": ["إِفْعَالٌ", "إِفْعَالًا"] }
+          ]
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris les trois formes de chaque mesure, avec leurs voyelles.",
+      "instruction": "Écris les mesures du présent, de l'impératif et du nom d'action.",
+      "instructionAr": "اُكْتُبْ أَوْزَانَ الْمُضَارِعِ وَالْأَمْرِ وَالْمَصْدَرِ.",
+      "explain": "{ar|فَاعَلَ} : {ar|يُفَاعِلُ} (damma, kasra avant la dernière lettre), {ar|فَاعِلْ}, {ar|مُفَاعَلَةٌ} ou {ar|فِعَالٌ}. {ar|أَفْعَلَ} : {ar|يُفْعِلُ} (damma, la hamza tombe), {ar|أَفْعِلْ}, {ar|إِفْعَالٌ}."
+    },
+    {
+      "id": "sarf-1.l05.revue-2#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la mesure de {ar|أَنْعَمَ} ?" },
+      "choices": [ { "ar": "أَفْعَلَ" }, { "ar": "فَعَّلَ" }, { "ar": "فَاعَلَ" } ],
+      "answer": 0,
+      "explain": "{ar|أَنْعَمَ} = une hamza ajoutée + la racine {ar|ن} {ar|ع} {ar|م} : {ar|أَفْعَلَ}."
+    },
+    {
+      "id": "sarf-1.l05.revue-2#4",
+      "type": "sort",
+      "categories": [ { "fr": "le passé" }, { "fr": "le présent" }, { "fr": "le nom d'action" } ],
+      "cards": [
+        { "ar": "كَاتَبَ", "category": 0 },
+        { "ar": "أَرْسَلَ", "category": 0 },
+        { "ar": "يُسَبِّحُ", "category": 1 },
+        { "ar": "يُقَاتِلُ", "category": 1 },
+        { "ar": "تَسْبِيحٌ", "category": 2 },
+        { "ar": "إِرْسَالٌ", "category": 2 }
+      ],
+      "instruction": "Passé, présent ou nom d'action ?",
+      "instructionAr": "أَمَاضٍ أَمْ مُضَارِعٌ أَمْ مَصْدَرٌ؟",
+      "explain": "Le présent commence par {ar|يُ}. Le nom d'action n'est pas un verbe : {ar|تَسْبِيحٌ} (modèle {ar|تَفْعِيلٌ}), {ar|إِرْسَالٌ} (modèle {ar|إِفْعَالٌ}). Le passé est le verbe tel qu'on le cite, sans préfixe."
+    },
+    {
+      "id": "sarf-1.l05.revue-2#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "كَبَّرَ",
+      "answers": ["يُكَبِّرُ"],
+      "fr": "il dit « Allāhu akbar » (le présent de ce verbe)",
+      "harakat": true,
+      "instruction": "Écris le présent de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|فَعَّلَ} garde sa shadda au présent et prend une damma sur le {ar|يُ} : {ar|يُكَبِّرُ}."
+    },
+    {
+      "id": "sarf-1.l05.revue-2#6",
+      "type": "true_false",
+      "statement": { "fr": "Le nom d'action de {ar|أَنْعَمَ} est {ar|إِنْعَامٌ}." },
+      "answer": true,
+      "explain": "C'est le modèle {ar|إِفْعَالٌ} de la mesure {ar|أَفْعَلَ} : {ar|إِنْعَامٌ}, comme {ar|إِرْسَالٌ}."
+    },
+    {
+      "id": "sarf-1.l05.revue-2#7",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ", "الْمَصْدَرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "أَرْسَلَ" },
+            { "answers": ["يُرْسِلُ"] },
+            { "answers": ["أَرْسِلْ"] },
+            { "answers": ["إِرْسَالٌ", "إِرْسَالًا"] }
+          ],
+          "fr": "il a envoyé"
+        },
+        {
+          "cells": [
+            { "given": "سَبَّحَ" },
+            { "answers": ["يُسَبِّحُ"] },
+            { "answers": ["سَبِّحْ"] },
+            { "answers": ["تَسْبِيحٌ", "تَسْبِيحًا"] }
+          ],
+          "fr": "il a glorifié Allah"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent, l'impératif et le nom d'action de chaque verbe, avec les voyelles.",
+      "instruction": "Écris le présent, l'impératif et le nom d'action de ces verbes.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ وَالْمَصْدَرَ مِنْ هٰذِهِ الْأَفْعَالِ.",
+      "explain": "{ar|أَرْسَلَ} est sur {ar|أَفْعَلَ} : {ar|يُرْسِلُ}, {ar|أَرْسِلْ}, {ar|إِرْسَالٌ}. {ar|سَبَّحَ} est sur {ar|فَعَّلَ} : {ar|يُسَبِّحُ}, {ar|سَبِّحْ}, {ar|تَسْبِيحٌ}."
+    },
+    {
+      "id": "sarf-1.l05.revue-2#8",
+      "type": "spot",
+      "instruction": "Touche le verbe de la mesure {ar|فَعَّلَ}.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ فَعَّلَ.",
+      "words": ["سَبَّحَ", "أَنْعَمَ", "كَاتَبَ", "نَصَرَ"],
+      "answers": [0],
+      "fr": "il a glorifié, il a comblé de bienfaits, il a écrit à, il a secouru",
+      "explain": "{ar|سَبَّحَ} double sa 2ᵉ lettre : {ar|فَعَّلَ}. {ar|أَنْعَمَ} est sur {ar|أَفْعَلَ}, {ar|كَاتَبَ} sur {ar|فَاعَلَ} ; {ar|نَصَرَ} est un verbe dépouillé."
+    },
+    {
+      "id": "sarf-1.l05.revue-2#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "قَاتَلَ",
+      "answers": ["مُقَاتَلَةٌ", "قِتَالٌ", "قِتَالًا"],
+      "fr": "le combat (le nom d'action de ce verbe)",
+      "instruction": "Écris le nom d'action de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|فَاعَلَ} a deux modèles de nom d'action : {ar|مُفَاعَلَةٌ} ({ar|مُقَاتَلَةٌ}) et {ar|فِعَالٌ} ({ar|قِتَالٌ}, celui que donne le professeur)."
+    }
+  ]
+}

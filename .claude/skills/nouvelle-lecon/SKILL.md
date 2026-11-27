@@ -441,6 +441,16 @@ Tout est déjà en place (niveau, plan, outils, écran `fill_table`) : voir `doc
 - **`tbl_fill`** : au plus 4 lignes et 12 cases à écrire ; la première colonne est donnée ; `instruction=` reçoit la question du professeur (arabe) via `consignes_arabes.py` ; garder `hint` pour l'aide française. Un `order` sert de dernier écran (trois mesures dans l'ordre passé, présent, impératif : étiquettes de squelettes différents).
 - **Rythme** : le script de contrôle hors dépôt (8 à 16 écrans, jamais 4 présentations ni 3 exercices du même type d'affilée, mots arabes absents du reste du contenu) n'a rien trouvé à corriger ; l'ordre d'enseignement n'a signalé que les cartes du chapitre et les formes de réponses.
 
+**Pièges rencontrés au chapitre 5** (`l05`, deux lettres (2) et trois lettres) :
+
+- **Un chapitre de reprise dont l'exercice est déjà résolu dans les diapositives** : quatre des sept verbes de l'exercice (`تَعَالَمَ`, `اِسْوَدَّ`, `اِخْضَرَّ`, `اِسْتَفْهَمَ`) ont leurs formes sur les diapositives du professeur. Montrer dans les astuces ses **autres** exemples, garder ceux-là pour l'exercice et le dire dans une note ; les tableaux à remplir des `revue-*` prennent d'autres verbes déjà enseignés.
+- **Le `tbl_fill` d'une ligne sans traduction** se passe en **liste** de cases (un couple `(cases, None)` est lu comme des cases) ; une case de nom d'action en `ة` accepte `ٌ` et `ً` en `fill_table` (`harakat: true`) mais pas en `typing` (« réponses en double ») ; un `BRK` dont le `fr` contient une lettre arabe doit la baliser (`«ح»`).
+- **Deux mesures de même squelette** (`أَفْعَلَ` et `اِفْعَلَّ` donnent `افعل`) : jamais dans le même `sort`, `mcq` ou `question`.
+- **Le professeur simplifie** : « `لَهُ وَزْنٌ وَاحِدٌ` » pour les verbes à trois lettres ajoutées (il en existe d'autres, `اِفْعَالَّ` vu au tome 4) : ne pas écrire « une seule mesure » ni « neuf mesures » ; dire « le professeur ne donne ici que… ».
+- **Une saisie « français → arabe » sur un verbe de pluriel de sens** (« ils ont étudié ensemble ») accepte un pluriel arabe juste (`تَدَارَسُوا`) : poser la forme avec la racine et la mesure (« écris `دَرَسَ` à la mesure `تَفَاعَلَ` ») ou ajouter la consigne « un verbe de la mesure… » ; accepter les synonymes des cartes (`تَسَاعَدَ`) et l'ordre verbe, objet, sujet.
+- **Explications** : « la 2ᵉ lettre du passé » est ambigu (la 1ʳᵉ est l'alif de liaison) : dire « la 2ᵉ lettre de la racine » ; ne pas appeler « verbe simple » le passé d'un verbe augmenté ; « devenir très rouge » contredit les cartes du tome 4 (« il est devenu rouge ») : attribuer l'intensité au professeur.
+- **Outils hors dépôt** (scratchpad, `ch5/`) : `base.py` (arabe entre « » converti en `{ar|…}` par un remplacement de `g.write` dans le module), `items.py`, `s1.py` à `s5.py` (une partie chacune, `s5.py` écrit aussi `chapter.json`), `build.sh` (supprime les JSON, relance tout, puis `consignes_arabes.py l05 --ecrire --remplacer`, le validateur et `controle_qualite.py l05`), `rythme.py` et `ordre.py`. **Ne pas lancer `build.sh` pendant qu'un relecteur lit le dossier.**
+
 ## 3. Vérifications automatiques
 
 ```

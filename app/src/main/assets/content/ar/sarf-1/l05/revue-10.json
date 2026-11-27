@@ -1,0 +1,119 @@
+{
+  "id": "sarf-1.l05.revue-10",
+  "type": "review",
+  "title": "Ce que disent les mesures (3)",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l05.revue-10#1",
+      "type": "tip",
+      "title": "{ar|اِسْتَفْعَلَ} : demander, trouver tel",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "مِنْ مَعَانِي اِسْتَفْعَلَ: الطَّلَبُ وَالْمُصَادَفَةُ.",
+          "fr": "Parmi les sens de {ar|اِسْتَفْعَلَ} : la demande et le fait de trouver (une chose ou une personne) telle."
+        },
+        {
+          "type": "table",
+          "header": ["Sens", "Exemples du professeur"],
+          "rows": [
+            [
+              "la demande, {ar|الطَّلَبُ}",
+              "{ar|غَفَرَ} → {ar|اِسْتَغْفَرَ} (demander le pardon) ; {ar|فَهِمَ} → {ar|اِسْتَفْهَمَ} (demander la compréhension)"
+            ],
+            [
+              "trouver tel, {ar|الْمُصَادَفَةُ}",
+              "{ar|اِسْتَحْسَنَ زَيْدٌ الْكِتَابَ} (Zayd a trouvé le livre bien) ; {ar|اِسْتَكْرَمَ زَيْدٌ يَاسِرًا} (Zayd a trouvé Yāsir noble) ; {ar|اِسْتَجْمَلَ زَيْدٌ يَاسِرًا} (Zayd a trouvé Yāsir beau)"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur résume : parmi les sens de cette mesure, **demander l'action** du sens d'origine du verbe, et **trouver le complément d'objet** dans l'état qu'indique le sens d'origine du verbe."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Sur le même modèle : {ar|عَلِمَ} (savoir) donne {ar|اِسْتَعْلَمَ} (demander à savoir, se renseigner)."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l05.revue-10#2",
+      "type": "sort",
+      "categories": [ { "fr": "la demande" }, { "fr": "trouver tel" } ],
+      "cards": [
+        { "ar": "اِسْتَغْفَرَ الرَّجُلُ.", "category": 0 },
+        { "ar": "اِسْتَفْهَمَ الطَّالِبُ.", "category": 0 },
+        { "ar": "اِسْتَعْلَمَ الطَّالِبُ.", "category": 0 },
+        { "ar": "اِسْتَحْسَنَ زَيْدٌ الْكِتَابَ.", "category": 1 },
+        { "ar": "اِسْتَكْرَمَ زَيْدٌ يَاسِرًا.", "category": 1 },
+        { "ar": "اِسْتَجْمَلَ زَيْدٌ يَاسِرًا.", "category": 1 }
+      ],
+      "instruction": "La demande ou trouver tel ?",
+      "explain": "{ar|اِسْتَغْفَرَ}, {ar|اِسْتَفْهَمَ} et {ar|اِسْتَعْلَمَ} : on demande quelque chose (le pardon, des explications, des renseignements). {ar|اِسْتَحْسَنَ}, {ar|اِسْتَكْرَمَ} et {ar|اِسْتَجْمَلَ} : on trouve le livre bien, Yāsir noble, Yāsir beau."
+    },
+    {
+      "id": "sarf-1.l05.revue-10#3",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|اِسْتَفْهَمَ} par rapport à {ar|فَهِمَ} ?" },
+      "choices": [
+        { "fr": "Il a demandé à comprendre." },
+        { "fr": "Il a compris." },
+        { "fr": "Il a fait semblant de comprendre." }
+      ],
+      "answer": 0,
+      "explain": "{ar|فَهِمَ} : comprendre. {ar|اِسْتَفْهَمَ} : demander l'action du verbe d'origine, donc demander à comprendre, demander des explications."
+    },
+    {
+      "id": "sarf-1.l05.revue-10#4",
+      "type": "fill_gap",
+      "sentence": "{0} الطَّالِبُ الْكِتَابَ.",
+      "fr": "L'étudiant a trouvé le livre bien (il l'a approuvé).",
+      "gaps": [ { "answers": ["اِسْتَحْسَنَ"] } ],
+      "options": ["اِسْتَحْسَنَ", "اِسْتَغْفَرَ", "اِسْتَأْذَنَ"],
+      "explain": "« A trouvé le livre bien » : {ar|اِسْتَحْسَنَ} (de {ar|حَسَنٌ}, « bien »). {ar|اِسْتَغْفَرَ} veut dire « il a demandé pardon » et {ar|اِسْتَأْذَنَ} « il a demandé la permission »."
+    },
+    {
+      "id": "sarf-1.l05.revue-10#5",
+      "type": "true_false",
+      "statement": { "fr": "La mesure {ar|اِسْتَفْعَلَ} n'exprime que la demande." },
+      "answer": false,
+      "explain": "Faux : parmi ses sens, le professeur donne aussi le fait de trouver tel : {ar|اِسْتَحْسَنَ}, {ar|اِسْتَكْرَمَ}, {ar|اِسْتَجْمَلَ}."
+    },
+    {
+      "id": "sarf-1.l05.revue-10#6",
+      "type": "order",
+      "fr": "Zayd a trouvé le livre bien.",
+      "answers": [
+        ["اِسْتَحْسَنَ", "زَيْدٌ", "الْكِتَابَ"],
+        ["زَيْدٌ", "اِسْتَحْسَنَ", "الْكِتَابَ"],
+        ["اِسْتَحْسَنَ", "الْكِتَابَ", "زَيْدٌ"]
+      ],
+      "punctuation": ".",
+      "explain": "Le verbe, le sujet {ar|زَيْدٌ} au nominatif, puis le complément d'objet {ar|الْكِتَابَ} à l'accusatif ; on peut aussi commencer par le sujet."
+    },
+    {
+      "id": "sarf-1.l05.revue-10#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Il a demandé pardon. (Un verbe de la mesure {ar|اِسْتَفْعَلَ}.)",
+      "answers": ["اِسْتَغْفَرَ."],
+      "explain": "Le verbe {ar|اِسْتَغْفَرَ} : {ar|غَفَرَ} (pardonner) sur la mesure {ar|اِسْتَفْعَلَ}, qui dit la demande."
+    },
+    {
+      "id": "sarf-1.l05.revue-10#8",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|اِسْتَكْرَمَ زَيْدٌ يَاسِرًا}, que fait Zayd ?" },
+      "choices": [
+        { "fr": "Il trouve Yāsir noble." },
+        { "fr": "Il rend Yāsir noble." },
+        { "fr": "Il se force à être noble." }
+      ],
+      "answer": 0,
+      "explain": "C'est le sens « trouver tel » : Zayd trouve Yāsir dans l'état qu'indique {ar|كَرُمَ}. Se forcer à être noble, c'est {ar|تَكَرَّمَ} (chapitre 4)."
+    }
+  ]
+}
