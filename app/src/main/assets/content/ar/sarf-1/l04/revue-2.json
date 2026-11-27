@@ -1,0 +1,115 @@
+{
+  "id": "sarf-1.l04.revue-2",
+  "type": "review",
+  "title": "Les cinq mesures à deux lettres",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l04.revue-2#1",
+      "type": "tip",
+      "title": "Les cinq mesures à deux lettres",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur annonce que le verbe de trois lettres augmenté de **deux** lettres a cinq mesures."
+        },
+        {
+          "type": "rappel",
+          "ar": "لَهُ خَمْسَةُ أَوْزَانٍ: اِنْفَعَلَ، وَافْتَعَلَ، وَتَفَعَّلَ، وَتَفَاعَلَ، وَافْعَلَّ.",
+          "fr": "Il a cinq mesures : {ar|اِنْفَعَلَ}, {ar|اِفْتَعَلَ}, {ar|تَفَعَّلَ}, {ar|تَفَاعَلَ} et {ar|اِفْعَلَّ}."
+        },
+        {
+          "type": "table",
+          "header": ["Mesure", "Ce qu'on ajoute à la racine", "Un verbe que tu connais"],
+          "rows": [
+            ["{ar|اِنْفَعَلَ}", "l'alif de liaison et le {ar|ن}, devant la racine", "{ar|اِنْصَرَفَ}"],
+            ["{ar|اِفْتَعَلَ}", "l'alif de liaison devant, et un {ar|ت} après la 1ʳᵉ lettre", "{ar|اِجْتَمَعَ}"],
+            ["{ar|تَفَعَّلَ}", "un {ar|ت} devant, et le doublement de la 2ᵉ lettre", "{ar|تَعَلَّمَ}"],
+            ["{ar|تَفَاعَلَ}", "un {ar|ت} devant, et un alif après la 1ʳᵉ lettre", "{ar|تَقَاتَلَ}"],
+            ["{ar|اِفْعَلَّ}", "l'alif de liaison devant, et le doublement de la 3ᵉ lettre", "{ar|اِحْمَرَّ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Ce chapitre détaille les trois premières mesures. {ar|تَفَاعَلَ} et {ar|اِفْعَلَّ} viennent ensuite, dans la suite du cours."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l04.revue-2#2",
+      "type": "question",
+      "prompt": { "fr": "Combien de mesures le verbe de trois lettres augmenté de deux lettres a-t-il ?" },
+      "choices": [ { "fr": "cinq" }, { "fr": "trois" }, { "fr": "six" } ],
+      "answer": 0,
+      "explain": "Le professeur le dit : {ar|لَهُ خَمْسَةُ أَوْزَانٍ}. Les trois premières sont {ar|اِنْفَعَلَ}, {ar|اِفْتَعَلَ} et {ar|تَفَعَّلَ}."
+    },
+    {
+      "id": "sarf-1.l04.revue-2#3",
+      "type": "sort",
+      "categories": [ { "ar": "اِنْفَعَلَ" }, { "ar": "اِفْتَعَلَ" }, { "ar": "تَفَعَّلَ" } ],
+      "cards": [
+        { "ar": "اِنْصَرَفَ", "category": 0 },
+        { "ar": "اِنْكَسَرَ", "category": 0 },
+        { "ar": "اِنْتَصَرَ", "category": 1 },
+        { "ar": "اِكْتَسَبَ", "category": 1 },
+        { "ar": "تَعَلَّمَ", "category": 2 },
+        { "ar": "تَطَهَّرَ", "category": 2 }
+      ],
+      "instruction": "Quelle mesure ?",
+      "instructionAr": "مَا الْوَزْنُ؟",
+      "explain": "{ar|اِنْصَرَفَ} et {ar|اِنْكَسَرَ} ont un {ar|ن} après l'alif de liaison. {ar|اِنْتَصَرَ} et {ar|اِكْتَسَبَ} ont un {ar|ت} après la 1ʳᵉ lettre de la racine. {ar|تَعَلَّمَ} et {ar|تَطَهَّرَ} commencent par {ar|ت} et doublent la 2ᵉ lettre."
+    },
+    {
+      "id": "sarf-1.l04.revue-2#4",
+      "type": "fill_gap",
+      "sentence": "اِجْتَمَعَ عَلَى وَزْنِ {0}.",
+      "fr": "« Ijtamaʿa » : sa mesure.",
+      "gaps": [ { "answers": ["اِفْتَعَلَ"] } ],
+      "options": ["اِفْتَعَلَ", "اِنْفَعَلَ", "تَفَاعَلَ"],
+      "explain": "{ar|اِجْتَمَعَ} = alif de liaison + {ar|ج} + {ar|ت} + {ar|م} + {ar|ع} : le {ar|ت} est ajouté après la 1ʳᵉ lettre de la racine, {ar|ج} : {ar|اِفْتَعَلَ}."
+    },
+    {
+      "id": "sarf-1.l04.revue-2#5",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|تَفَعَّلَ}, c'est la 2ᵉ lettre de la racine qui est doublée." },
+      "answer": true,
+      "explain": "{ar|تَعَلَّمَ} : la racine est {ar|ع} {ar|ل} {ar|م} et c'est le {ar|ل}, la 2ᵉ lettre, qui porte la shadda."
+    },
+    {
+      "id": "sarf-1.l04.revue-2#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا وَزْنُ تَعَلَّمَ؟",
+      "answers": [
+        "تَفَعَّلَ",
+        "وَزْنُهُ تَفَعَّلَ.",
+        "عَلَى وَزْنِ تَفَعَّلَ.",
+        "هُوَ عَلَى وَزْنِ تَفَعَّلَ.",
+        "وَزْنُ تَعَلَّمَ تَفَعَّلُ.",
+        "تَعَلَّمَ عَلَى وَزْنِ تَفَعَّلَ."
+      ],
+      "fr": "Sa mesure est « tafaʿʿala ».",
+      "explain": "{ar|تَعَلَّمَ} = {ar|ت} + la racine {ar|ع} {ar|ل} {ar|م} dont le {ar|ل} est doublé : {ar|تَفَعَّلَ}."
+    },
+    {
+      "id": "sarf-1.l04.revue-2#7",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|اِفْتَعَلَ}, où s'ajoute le {ar|ت} ?" },
+      "choices": [
+        { "fr": "après la 1ʳᵉ lettre de la racine" },
+        { "fr": "devant la racine" },
+        { "fr": "après la 2ᵉ lettre de la racine" }
+      ],
+      "answer": 0,
+      "explain": "{ar|اِكْتَسَبَ} : la racine est {ar|ك} {ar|س} {ar|ب} ; le {ar|ت} vient juste après le {ar|ك}, sa 1ʳᵉ lettre. (Après certaines lettres, il devient {ar|د} ou {ar|ط}, vu au tome 4 ; sa place ne change pas.)"
+    },
+    {
+      "id": "sarf-1.l04.revue-2#8",
+      "type": "order",
+      "fr": "Les trois premières mesures de la liste du professeur : {ar|اِنْفَعَلَ}, puis {ar|اِفْتَعَلَ}, puis {ar|تَفَعَّلَ}.",
+      "answers": [["اِنْفَعَلَ", "اِفْتَعَلَ", "تَفَعَّلَ"]]
+    }
+  ]
+}

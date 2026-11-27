@@ -1,0 +1,116 @@
+{
+  "id": "sarf-1.l04.revue-8",
+  "type": "review",
+  "title": "Ce que disent les mesures (2)",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l04.revue-8#1",
+      "type": "tip",
+      "title": "Les sens de {ar|تَفَعَّلَ}",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "مِنْ مَعَانِي تَفَعَّلَ: الْمُطَاوَعَةُ، وَالتَّكَلُّفُ، وَاتِّخَاذُ الْفَاعِلِ شَيْئًا يَدُلُّ عَلَيْهِ أَصْلُ الْفِعْلِ.",
+          "fr": "Parmi les sens de {ar|تَفَعَّلَ} : la docilité, le fait de se forcer, et le fait que le sujet prenne pour lui une chose que désigne la racine du verbe."
+        },
+        {
+          "type": "table",
+          "header": ["Sens", "Exemple du professeur"],
+          "rows": [
+            ["la docilité", "{ar|عَلَّمْتُ الطُّلَّابَ} → {ar|تَعَلَّمَ الطُّلَّابُ} (les étudiants ont appris)"],
+            [
+              "se forcer",
+              "{ar|تَصَبَّرَ زَيْدٌ} (Zayd s'est forcé à patienter), {ar|تَكَرَّمَ زَيْدٌ} (Zayd s'est forcé à être généreux)"
+            ],
+            [
+              "prendre pour soi",
+              "{ar|تَوَسَّدَ زَيْدٌ كُتُبَهُ} (Zayd a pris ses livres pour oreiller), {ar|تَعَطَّرَ زَيْدٌ} (Zayd s'est mis du parfum)"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur explique le deuxième sens ainsi : se forcer à faire une chose avec difficulté, afin d'arriver au sens de base du verbe (la patience, la générosité…)."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l04.revue-8#2",
+      "type": "question",
+      "prompt": { "fr": "Quel sens de {ar|تَفَعَّلَ} y a-t-il dans {ar|تَصَبَّرَ زَيْدٌ} ?" },
+      "choices": [ { "fr": "se forcer" }, { "fr": "la docilité" }, { "fr": "prendre pour soi" } ],
+      "answer": 0,
+      "explain": "Zayd n'a pas la patience : il se force à patienter. C'est le sens de {ar|التَّكَلُّفُ}."
+    },
+    {
+      "id": "sarf-1.l04.revue-8#3",
+      "type": "sort",
+      "categories": [ { "fr": "la docilité" }, { "fr": "se forcer" }, { "fr": "prendre pour soi" } ],
+      "cards": [
+        { "ar": "تَعَلَّمَ الطُّلَّابُ.", "category": 0 },
+        { "ar": "تَصَبَّرَ زَيْدٌ.", "category": 1 },
+        { "ar": "تَكَرَّمَ زَيْدٌ.", "category": 1 },
+        { "ar": "تَوَسَّدَ زَيْدٌ كُتُبَهُ.", "category": 2 },
+        { "ar": "تَعَطَّرَ زَيْدٌ.", "category": 2 }
+      ],
+      "instruction": "Quel sens de {ar|تَفَعَّلَ} ?",
+      "explain": "{ar|تَعَلَّمَ} est le résultat de {ar|عَلَّمَ}. {ar|تَصَبَّرَ} et {ar|تَكَرَّمَ} : on se force à avoir la qualité. {ar|تَوَسَّدَ} et {ar|تَعَطَّرَ} : le sujet prend pour lui un oreiller, un parfum."
+    },
+    {
+      "id": "sarf-1.l04.revue-8#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "عَلَّمَ",
+      "answers": ["تَعَلَّمَ"],
+      "fr": "il a appris (le verbe de résultat de ce verbe)",
+      "instruction": "Écris le verbe de résultat de ce verbe.",
+      "instructionAr": "اُكْتُبْ مُطَاوِعَ هٰذَا الْفِعْلِ.",
+      "explain": "On enseigne aux étudiants ({ar|عَلَّمَ}), et les étudiants apprennent ({ar|تَعَلَّمَ}). C'est le cas le plus courant : le verbe de résultat de {ar|فَعَّلَ} est {ar|تَفَعَّلَ}."
+    },
+    {
+      "id": "sarf-1.l04.revue-8#5",
+      "type": "tip",
+      "title": "Les trois mesures et leurs sens",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Mesure", "Les sens donnés par le professeur"],
+          "rows": [
+            ["{ar|اِنْفَعَلَ}", "la docilité"],
+            ["{ar|اِفْتَعَلَ}", "la docilité, prendre pour soi, l'effort"],
+            ["{ar|تَفَعَّلَ}", "la docilité, se forcer, prendre pour soi"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Chaque verbe a son propre verbe de résultat : {ar|جَمَعَ} donne {ar|اِجْتَمَعَ}, {ar|كَسَرَ} donne {ar|اِنْكَسَرَ}, {ar|عَلَّمَ} donne {ar|تَعَلَّمَ}. On les apprend avec le verbe."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l04.revue-8#6",
+      "type": "question",
+      "prompt": { "fr": "Quelle mesure a pour sens « se forcer », {ar|التَّكَلُّفُ} ?" },
+      "choices": [ { "ar": "تَفَعَّلَ" }, { "ar": "اِنْفَعَلَ" }, { "ar": "أَفْعَلَ" } ],
+      "answer": 0,
+      "explain": "Dans le tableau du professeur, c'est {ar|تَفَعَّلَ} qui a ce sens : {ar|تَصَبَّرَ}, {ar|تَكَرَّمَ}. {ar|اِفْتَعَلَ} a, lui, le sens de l'effort dans l'action ({ar|اِكْتَسَبَ})."
+    },
+    {
+      "id": "sarf-1.l04.revue-8#7",
+      "type": "true_false",
+      "statement": { "fr": "{ar|اِنْكَسَرَ} est le verbe de résultat de {ar|جَمَعَ}." },
+      "answer": false,
+      "explain": "Faux : le verbe de résultat de {ar|جَمَعَ} est {ar|اِجْتَمَعَ}. {ar|اِنْكَسَرَ} est celui de {ar|كَسَرَ}."
+    },
+    {
+      "id": "sarf-1.l04.revue-8#8",
+      "type": "order",
+      "fr": "Parmi les sens de {ar|اِنْفَعَلَ} : la docilité.",
+      "answers": [["مِنْ", "مَعَانِي", "اِنْفَعَلَ", "الْمُطَاوَعَةُ"]],
+      "punctuation": "."
+    }
+  ]
+}

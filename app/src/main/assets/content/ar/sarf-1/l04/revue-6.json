@@ -1,0 +1,120 @@
+{
+  "id": "sarf-1.l04.revue-6",
+  "type": "review",
+  "title": "Pourquoi pas de damma ?",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l04.revue-6#1",
+      "type": "tip",
+      "title": "La première lettre du présent",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur ajoute une remarque sur le début du présent de ces trois mesures."
+        },
+        {
+          "type": "rappel",
+          "ar": "هٰذِهِ الْأَفْعَالُ عَدَدُ حُرُوفِهَا خَمْسَةٌ، فَلَا يُضَمُّ أَوَّلُهَا فِي الْمُضَارِعِ.",
+          "fr": "Ces verbes ont cinq lettres : on ne met donc pas de damma sur leur première lettre au présent."
+        },
+        {
+          "type": "rappel",
+          "ar": "يُضَمُّ أَوَّلُ الْفِعْلِ الْمُضَارِعِ إِذَا كَانَ مَاضِيهِ عَلَى أَرْبَعَةِ أَحْرُفٍ.",
+          "fr": "On met une damma sur la première lettre du présent quand le passé a quatre lettres."
+        },
+        {
+          "type": "table",
+          "header": ["Mesure", "Lettres du passé", "Début du présent"],
+          "rows": [
+            ["{ar|فَاعَلَ}", "quatre", "{ar|يُ} (damma)"],
+            ["{ar|فَعَّلَ}", "quatre (la shadda compte pour deux)", "{ar|يُ} (damma)"],
+            ["{ar|أَفْعَلَ}", "quatre", "{ar|يُ} (damma)"],
+            ["{ar|اِنْفَعَلَ}", "cinq", "{ar|يَ} (fatha)"],
+            ["{ar|اِفْتَعَلَ}", "cinq", "{ar|يَ} (fatha)"],
+            ["{ar|تَفَعَّلَ}", "cinq (la shadda compte pour deux)", "{ar|يَ} (fatha)"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Cette règle, vue au tome 4, vaut pour les verbes à l'actif : une damma si le passé a quatre lettres, sinon une fatha."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l04.revue-6#2",
+      "type": "sort",
+      "categories": [ { "fr": "une damma" }, { "fr": "une fatha" } ],
+      "cards": [
+        { "ar": "كَاتَبَ", "category": 0 },
+        { "ar": "أَكْرَمَ", "category": 0 },
+        { "ar": "عَلَّمَ", "category": 0 },
+        { "ar": "اِنْكَسَرَ", "category": 1 },
+        { "ar": "اِجْتَمَعَ", "category": 1 },
+        { "ar": "تَعَلَّمَ", "category": 1 }
+      ],
+      "instruction": "Quelle voyelle sur la 1ʳᵉ lettre du présent ?",
+      "explain": "{ar|كَاتَبَ}, {ar|أَكْرَمَ} et {ar|عَلَّمَ} ont quatre lettres au passé : {ar|يُكَاتِبُ}, {ar|يُكْرِمُ}, {ar|يُعَلِّمُ}. {ar|اِنْكَسَرَ}, {ar|اِجْتَمَعَ} et {ar|تَعَلَّمَ} en ont cinq : {ar|يَنْكَسِرُ}, {ar|يَجْتَمِعُ}, {ar|يَتَعَلَّمُ}."
+    },
+    {
+      "id": "sarf-1.l04.revue-6#3",
+      "type": "question",
+      "prompt": { "fr": "Combien de lettres a {ar|تَعَلَّمَ} ? (la shadda compte pour deux lettres)" },
+      "choices": [ { "fr": "cinq" }, { "fr": "quatre" }, { "fr": "six" } ],
+      "answer": 0,
+      "explain": "{ar|تَعَلَّمَ} = {ar|ت}, {ar|ع}, {ar|ل}, {ar|ل}, {ar|م} : cinq lettres. Son présent commence donc par {ar|يَ}, avec une fatha."
+    },
+    {
+      "id": "sarf-1.l04.revue-6#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِنْصَرَفَ",
+      "answers": ["يَنْصَرِفُ"],
+      "fr": "il part (le présent de ce verbe)",
+      "harakat": true,
+      "instruction": "Écris le présent de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Le passé a cinq lettres : {ar|يَ} avec une fatha, puis {ar|نْصَرِفُ} : {ar|يَنْصَرِفُ}."
+    },
+    {
+      "id": "sarf-1.l04.revue-6#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "كَاتَبَ",
+      "answers": ["يُكَاتِبُ"],
+      "fr": "il écrit à (le présent de ce verbe)",
+      "harakat": true,
+      "instruction": "Écris le présent de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Le passé a quatre lettres : le présent commence par {ar|يُ}, avec une damma : {ar|يُكَاتِبُ}."
+    },
+    {
+      "id": "sarf-1.l04.revue-6#6",
+      "type": "true_false",
+      "statement": { "fr": "Le présent de {ar|اِفْتَعَلَ} commence par {ar|يُ} : la première lettre prend une damma." },
+      "answer": false,
+      "explain": "Faux : le passé {ar|اِفْتَعَلَ} a cinq lettres, donc le présent garde la fatha : {ar|يَفْتَعِلُ}."
+    },
+    {
+      "id": "sarf-1.l04.revue-6#7",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi le présent de {ar|أَفْعَلَ} commence-t-il par {ar|يُ} ?" },
+      "choices": [
+        { "fr": "Parce que son passé a quatre lettres" },
+        { "fr": "Parce que son passé commence par une hamza" },
+        { "fr": "Parce que c'est un verbe augmenté" }
+      ],
+      "answer": 0,
+      "explain": "C'est le nombre de lettres du passé qui décide : quatre lettres, une damma. {ar|اِنْفَعَلَ} commence aussi par une lettre ajoutée (l'alif de liaison) et est aussi augmenté, mais il a cinq lettres : {ar|يَنْفَعِلُ}."
+    },
+    {
+      "id": "sarf-1.l04.revue-6#8",
+      "type": "order",
+      "fr": "On ne met donc pas de damma sur sa première lettre au présent.",
+      "answers": [["فَلَا", "يُضَمُّ", "أَوَّلُهَا", "فِي", "الْمُضَارِعِ"]],
+      "punctuation": "."
+    }
+  ]
+}

@@ -173,6 +173,12 @@ CONSIGNES = {
     "Écris le présent, l'impératif et le nom d'action de ce verbe.": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ وَالْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ.",
     "Écris le présent et l'impératif de ces verbes.": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ مِنْ هٰذِهِ الْأَفْعَالِ.",
     "Écris le présent de chaque verbe.": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذِهِ الْأَفْعَالِ.",
+    # sarf-1, chapitre 4 : les tableaux à remplir (les formes d'un verbe) et la consigne du professeur (exercice 1)
+    "Écris les mesures du présent, de l'impératif et du nom d'action.": "اُكْتُبْ أَوْزَانَ الْمُضَارِعِ وَالْأَمْرِ وَالْمَصْدَرِ.",
+    "Conjugue ces verbes au présent, à l'impératif et au nom d'action.": "صَرِّفْ هٰذِهِ الْأَفْعَالَ فِي الْمُضَارِعِ وَالْأَمْرِ وَالْمَصْدَرِ.",
+    "Conjugue ce verbe au présent, à l'impératif et au nom d'action.": "صَرِّفْ هٰذَا الْفِعْلَ فِي الْمُضَارِعِ وَالْأَمْرِ وَالْمَصْدَرِ.",
+    "Passé, présent ou nom d'action ?": "أَمَاضٍ أَمْ مُضَارِعٌ أَمْ مَصْدَرٌ؟",
+    "Touche le verbe de la mesure {ar|تَفَعَّلَ}.": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ تَفَعَّلَ.",
     "Trois lettres de racine, ou quatre ?": "أَثُلَاثِيٌّ أَمْ رُبَاعِيٌّ؟",
     "Le présent, ou le nom d'action ?": "أَمُضَارِعٌ أَمْ مَصْدَرٌ؟",
     "Écris le pluriel de ce nom, sur la mesure {ar|فَعْلَى}.": "اُكْتُبْ جَمْعَ هٰذَا الِاسْمِ عَلَى وَزْنِ فَعْلَى.",

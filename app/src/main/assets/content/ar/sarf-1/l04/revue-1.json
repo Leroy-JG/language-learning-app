@@ -1,0 +1,150 @@
+{
+  "id": "sarf-1.l04.revue-1",
+  "type": "review",
+  "title": "Le verbe augmenté",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l04.revue-1#1",
+      "type": "tip",
+      "title": "Le verbe de trois lettres augmenté",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur ouvre cette partie en rappelant ce qu'est le verbe de trois lettres augmenté."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْفِعْلُ الثُّلَاثِيُّ الْمَزِيدُ فِيهِ هُوَ الْفِعْلُ الَّذِي أَصْلُهُ ثَلَاثَةُ أَحْرُفٍ، وَزِيدَ فِيهِ حَرْفٌ أَوْ حَرْفَانِ أَوْ ثَلَاثَةُ أَحْرُفٍ.",
+          "fr": "Le verbe de trois lettres augmenté est le verbe dont la racine a trois lettres et à qui l'on a ajouté une, deux ou trois lettres."
+        },
+        { "type": "paragraph", "text": "Il le montre avec trois verbes de la famille de {ar|كَتَبَ} :" },
+        {
+          "type": "table",
+          "header": ["Verbe", "Racine", "Lettres ajoutées"],
+          "rows": [
+            ["{ar|كَاتَبَ}", "{ar|ك} {ar|ت} {ar|ب}", "une : l'alif"],
+            ["{ar|تَكَاتَبَ}", "{ar|ك} {ar|ت} {ar|ب}", "deux : le {ar|ت} et l'alif"],
+            ["{ar|اِسْتَكْتَبَ}", "{ar|ك} {ar|ت} {ar|ب}", "trois : l'alif de liaison, le {ar|س} et le {ar|ت}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans les trois cas, la racine est la même : ce sont ses trois lettres, {ar|ك} {ar|ت} {ar|ب}, qu'on retrouve dans chaque verbe."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l04.revue-1#2",
+      "type": "question",
+      "prompt": { "fr": "Combien de lettres ajoute-t-on à la racine dans {ar|اِسْتَكْتَبَ} ?" },
+      "choices": [ { "fr": "trois" }, { "fr": "deux" }, { "fr": "une" } ],
+      "answer": 0,
+      "explain": "Dans {ar|اِسْتَكْتَبَ}, les trois lettres ajoutées sont l'alif de liaison, le {ar|س} et le {ar|ت} ; la racine est {ar|ك} {ar|ت} {ar|ب}."
+    },
+    {
+      "id": "sarf-1.l04.revue-1#3",
+      "type": "sort",
+      "categories": [ { "ar": "حَرْفٌ وَاحِدٌ" }, { "ar": "حَرْفَانِ" }, { "ar": "ثَلَاثَةُ أَحْرُفٍ" } ],
+      "cards": [
+        { "ar": "فَاعَلَ", "category": 0 },
+        { "ar": "أَفْعَلَ", "category": 0 },
+        { "ar": "اِنْفَعَلَ", "category": 1 },
+        { "ar": "تَفَعَّلَ", "category": 1 },
+        { "ar": "اِسْتَفْعَلَ", "category": 2 }
+      ],
+      "instruction": "Combien de lettres sont ajoutées à la racine ?",
+      "explain": "{ar|فَاعَلَ} (un alif) et {ar|أَفْعَلَ} (une hamza) ont une lettre ajoutée. {ar|اِنْفَعَلَ} (alif de liaison et {ar|ن}) et {ar|تَفَعَّلَ} ({ar|ت} et doublement) en ont deux. {ar|اِسْتَفْعَلَ} (alif de liaison, {ar|س}, {ar|ت}) en a trois."
+    },
+    {
+      "id": "sarf-1.l04.revue-1#4",
+      "type": "tip",
+      "title": "Les trois mesures à une lettre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Avec **une seule** lettre ajoutée, il y a trois mesures. Le professeur donne, pour chacune, le passé, le présent, l'impératif et le nom d'action :"
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action"],
+          "rows": [
+            ["{ar|فَاعَلَ}", "{ar|يُفَاعِلُ}", "{ar|فَاعِلْ}", "{ar|مُفَاعَلَةٌ} ou {ar|فِعَالٌ}"],
+            ["{ar|فَعَّلَ}", "{ar|يُفَعِّلُ}", "{ar|فَعِّلْ}", "{ar|تَفْعِيلٌ}"],
+            ["{ar|أَفْعَلَ}", "{ar|يُفْعِلُ}", "{ar|أَفْعِلْ}", "{ar|إِفْعَالٌ}"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Le passé de ces trois mesures a quatre lettres (la shadda de {ar|فَعَّلَ} compte pour deux) : la première lettre de leur présent prend donc une damma. La règle est reprise plus loin dans ce chapitre."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur écrit les noms d'action à l'accusatif (par exemple {ar|تَفْعِيلًا}). Ici on les écrit au nominatif, comme sur une carte de vocabulaire : le mot est le même."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l04.revue-1#5",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ", "الْمَصْدَرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "فَعَّلَ" },
+            { "answers": ["يُفَعِّلُ"] },
+            { "answers": ["فَعِّلْ"] },
+            { "answers": ["تَفْعِيلٌ", "تَفْعِيلًا"] }
+          ]
+        },
+        {
+          "cells": [
+            { "given": "أَفْعَلَ" },
+            { "answers": ["يُفْعِلُ"] },
+            { "answers": ["أَفْعِلْ"] },
+            { "answers": ["إِفْعَالٌ", "إِفْعَالًا"] }
+          ]
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris les trois formes de chaque mesure, avec leurs voyelles.",
+      "instruction": "Écris les mesures du présent, de l'impératif et du nom d'action.",
+      "instructionAr": "اُكْتُبْ أَوْزَانَ الْمُضَارِعِ وَالْأَمْرِ وَالْمَصْدَرِ.",
+      "explain": "{ar|فَعَّلَ} : {ar|يُفَعِّلُ} (damma, la 2ᵉ lettre reste doublée), {ar|فَعِّلْ}, {ar|تَفْعِيلٌ}. {ar|أَفْعَلَ} : {ar|يُفْعِلُ} (damma, la hamza tombe), {ar|أَفْعِلْ}, {ar|إِفْعَالٌ}."
+    },
+    {
+      "id": "sarf-1.l04.revue-1#6",
+      "type": "question",
+      "prompt": { "fr": "Quel est le présent de la mesure {ar|فَعَّلَ} ?" },
+      "choices": [ { "ar": "يُفَعِّلُ" }, { "ar": "يُفَاعِلُ" }, { "ar": "يَتَفَعَّلُ" } ],
+      "answer": 0,
+      "explain": "{ar|فَعَّلَ} garde sa shadda au présent : {ar|يُفَعِّلُ}. {ar|يُفَاعِلُ} est le présent de {ar|فَاعَلَ} et {ar|يَتَفَعَّلُ} celui de {ar|تَفَعَّلَ}."
+    },
+    {
+      "id": "sarf-1.l04.revue-1#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا وَزْنُ أَكْرَمَ؟",
+      "answers": [
+        "أَفْعَلَ",
+        "وَزْنُهُ أَفْعَلَ.",
+        "عَلَى وَزْنِ أَفْعَلَ.",
+        "هُوَ عَلَى وَزْنِ أَفْعَلَ.",
+        "وَزْنُ أَكْرَمَ أَفْعَلُ.",
+        "أَكْرَمَ عَلَى وَزْنِ أَفْعَلَ."
+      ],
+      "fr": "Sa mesure est « afʿala ».",
+      "explain": "{ar|أَكْرَمَ} = la hamza ajoutée + {ar|كَ} {ar|رَ} {ar|مَ} : {ar|أَفْعَلَ}."
+    },
+    {
+      "id": "sarf-1.l04.revue-1#8",
+      "type": "order",
+      "fr": "C'est le verbe dont la racine a trois lettres.",
+      "answers": [["هُوَ", "الْفِعْلُ", "الَّذِي", "أَصْلُهُ", "ثَلَاثَةُ", "أَحْرُفٍ"]],
+      "punctuation": "."
+    }
+  ]
+}
