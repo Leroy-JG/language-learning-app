@@ -1,0 +1,150 @@
+{
+  "id": "sarf-1.l03.grammar-1",
+  "type": "grammar",
+  "title": "Qu'est-ce qu'un verbe augmenté ?",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l03.grammar-1#1",
+      "type": "tip",
+      "title": "Le verbe de trois lettres augmenté",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne maintenant la définition du verbe de trois lettres **augmenté** : c'est un verbe dont la racine a **trois** lettres, et à qui l'on a ajouté une, deux ou trois lettres."
+        },
+        {
+          "type": "resume",
+          "ar": "الْفِعْلُ الثُّلَاثِيُّ الْمَزِيدُ فِيهِ هُوَ الْفِعْلُ الَّذِي أَصْلُهُ ثَلَاثَةُ أَحْرُفٍ وَزِيدَ فِيهِ حَرْفٌ أَوْ حَرْفَانِ أَوْ ثَلَاثَةُ أَحْرُفٍ.",
+          "fr": "Le verbe de trois lettres augmenté est le verbe dont la racine a trois lettres et auquel on a ajouté une lettre, deux lettres ou trois lettres."
+        },
+        { "type": "paragraph", "text": "Ses trois exemples, qui viennent tous de la même racine, {ar|كَتَبَ} :" },
+        {
+          "type": "table",
+          "header": ["Verbe augmenté", "Racine", "Lettres ajoutées", "Combien ?"],
+          "rows": [
+            ["{ar|كَاتَبَ}", "{ar|كَتَبَ}", "l'alif", "une"],
+            ["{ar|تَكَاتَبَ}", "{ar|كَتَبَ}", "le {ar|ت} et l'alif", "deux"],
+            ["{ar|اِسْتَكْتَبَ}", "{ar|كَتَبَ}", "la hamza de liaison, le {ar|س} et le {ar|ت}", "trois"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Ici, il s'agit du verbe dont la racine a **trois** lettres. Le verbe dont la racine a quatre lettres a lui aussi des mesures augmentées : le chapitre 6 les verra."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l03.grammar-1#2",
+      "type": "question",
+      "prompt": { "fr": "Combien de lettres sont ajoutées à la racine dans {ar|تَكَاتَبَ} ?" },
+      "choices": [ { "fr": "deux" }, { "fr": "une" }, { "fr": "trois" } ],
+      "answer": 0,
+      "explain": "La racine est {ar|ك} {ar|ت} {ar|ب} ; on a ajouté un {ar|ت} au début et un alif : deux lettres."
+    },
+    {
+      "id": "sarf-1.l03.grammar-1#3",
+      "type": "sort",
+      "categories": [ { "fr": "une lettre" }, { "fr": "deux lettres" }, { "fr": "trois lettres" } ],
+      "cards": [
+        { "ar": "كَاتَبَ", "category": 0 },
+        { "ar": "أَكْرَمَ", "category": 0 },
+        { "ar": "تَكَلَّمَ", "category": 1 },
+        { "ar": "اِشْتَرَى", "category": 1 },
+        { "ar": "اِسْتَقْبَلَ", "category": 2 },
+        { "ar": "اِسْتَكْتَبَ", "category": 2 }
+      ],
+      "instruction": "Combien de lettres ce verbe a-t-il en plus de sa racine ?",
+      "explain": "{ar|كَاتَبَ} (alif) et {ar|أَكْرَمَ} (hamza) : une lettre. {ar|تَكَلَّمَ} ({ar|ت} et un {ar|ل} doublé) et {ar|اِشْتَرَى} (hamza de liaison et {ar|ت}) : deux lettres. {ar|اِسْتَقْبَلَ} et {ar|اِسْتَكْتَبَ} (hamza de liaison, {ar|س}, {ar|ت}) : trois lettres."
+    },
+    {
+      "id": "sarf-1.l03.grammar-1#4",
+      "type": "tip",
+      "title": "Trois familles, des mesures différentes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Selon le nombre de lettres ajoutées, le professeur range les verbes augmentés en **trois familles** (en arabe {ar|قِسْمٌ}, une catégorie). Chacune a ses propres mesures :"
+        },
+        {
+          "type": "resume",
+          "ar": "لِكُلِّ قِسْمٍ أَوْزَانٌ مُخْتَلِفَةٌ.",
+          "fr": "Chaque famille a des mesures différentes."
+        },
+        {
+          "type": "table",
+          "header": ["Famille", "Lettres ajoutées", "Mesures"],
+          "rows": [
+            ["{ar|مَزِيدٌ فِيهِ حَرْفٌ وَاحِدٌ}", "une", "{ar|فَاعَلَ}, {ar|فَعَّلَ}, {ar|أَفْعَلَ}"],
+            [
+              "{ar|مَزِيدٌ فِيهِ حَرْفَانِ}",
+              "deux",
+              "{ar|تَفَعَّلَ}, {ar|تَفَاعَلَ}, {ar|اِفْتَعَلَ}, {ar|اِنْفَعَلَ}, {ar|اِفْعَلَّ}"
+            ],
+            ["{ar|مَزِيدٌ فِيهِ ثَلَاثَةُ أَحْرُفٍ}", "trois", "{ar|اِسْتَفْعَلَ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Tu as rencontré toutes ces mesures aux tomes 3 et 4. Dans ce chapitre, on étudie la **première famille** : une seule lettre ajoutée."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l03.grammar-1#5",
+      "type": "sort",
+      "categories": [ { "fr": "une lettre ajoutée" }, { "fr": "deux lettres ajoutées" }, { "fr": "trois lettres ajoutées" } ],
+      "cards": [
+        { "ar": "فَاعَلَ", "category": 0 },
+        { "ar": "أَفْعَلَ", "category": 0 },
+        { "ar": "فَعَّلَ", "category": 0 },
+        { "ar": "تَفَاعَلَ", "category": 1 },
+        { "ar": "اِنْفَعَلَ", "category": 1 },
+        { "ar": "اِسْتَفْعَلَ", "category": 2 }
+      ],
+      "instruction": "Dans quelle famille est cette mesure ?",
+      "explain": "La première famille : {ar|فَاعَلَ} (alif), {ar|أَفْعَلَ} (hamza), {ar|فَعَّلَ} (lettre doublée). La deuxième : {ar|تَفَاعَلَ} ({ar|ت} et alif), {ar|اِنْفَعَلَ} (hamza de liaison et {ar|ن}). La troisième : {ar|اِسْتَفْعَلَ} (hamza de liaison, {ar|س}, {ar|ت})."
+    },
+    {
+      "id": "sarf-1.l03.grammar-1#6",
+      "type": "question",
+      "prompt": { "ar": "كَمْ حَرْفًا زِيدَ فِي كَاتَبَ؟" },
+      "choices": [ { "ar": "حَرْفٌ وَاحِدٌ" }, { "ar": "حَرْفَانِ" }, { "ar": "ثَلَاثَةُ أَحْرُفٍ" } ],
+      "answer": 0,
+      "hint": "Combien de lettres a-t-on ajoutées dans {ar|كَاتَبَ} ?",
+      "explain": "{ar|كَاتَبَ} = {ar|ك} {ar|ت} {ar|ب} avec un alif ajouté : {ar|حَرْفٌ وَاحِدٌ}."
+    },
+    {
+      "id": "sarf-1.l03.grammar-1#7",
+      "type": "true_false",
+      "statement": { "fr": "Un verbe « augmenté de trois lettres » a six lettres de racine." },
+      "answer": false,
+      "explain": "Sa racine a trois lettres, comme celle de tout verbe de trois lettres. Ce sont les lettres ajoutées qui sont trois : {ar|اِسْتَكْتَبَ} a la racine {ar|ك} {ar|ت} {ar|ب}."
+    },
+    {
+      "id": "sarf-1.l03.grammar-1#8",
+      "type": "order",
+      "fr": "Chaque famille a des mesures différentes.",
+      "answers": [["لِكُلِّ", "قِسْمٍ", "أَوْزَانٌ", "مُخْتَلِفَةٌ"]],
+      "punctuation": "."
+    },
+    {
+      "id": "sarf-1.l03.grammar-1#9",
+      "type": "fill_table",
+      "columns": ["الْفِعْلُ", "الْوَزْنُ"],
+      "rows": [
+        { "cells": [ { "given": "كَاتَبَ" }, { "answers": ["فَاعَلَ"] } ], "fr": "il a écrit à" },
+        { "cells": [ { "given": "تَكَاتَبَ" }, { "answers": ["تَفَاعَلَ"] } ], "fr": "ils se sont écrit" },
+        { "cells": [ { "given": "اِسْتَكْتَبَ" }, { "answers": ["اِسْتَفْعَلَ"] } ], "fr": "il a demandé d'écrire" }
+      ],
+      "harakat": true,
+      "hint": "Écris la mesure de chaque verbe, avec ses voyelles.",
+      "instruction": "Quelle mesure ?",
+      "instructionAr": "مَا الْوَزْنُ؟",
+      "explain": "On remplace {ar|ك} {ar|ت} {ar|ب} par {ar|ف} {ar|ع} {ar|ل} et on garde les lettres ajoutées : {ar|فَاعَلَ}, {ar|تَفَاعَلَ}, {ar|اِسْتَفْعَلَ}."
+    }
+  ]
+}

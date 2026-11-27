@@ -1,0 +1,156 @@
+{
+  "id": "sarf-1.l03.grammar-5",
+  "type": "grammar",
+  "title": "Le sens d'un verbe augmenté",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l03.grammar-5#1",
+      "type": "tip",
+      "title": "Une lettre de plus, un sens de plus",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur pose cette question à propos de trois séries de verbes de la même racine :"
+        },
+        {
+          "type": "example",
+          "ar": "مَا الْفَرْقُ بَيْنَ قَتَلَ وَقَاتَلَ وَقَتَّلَ؟",
+          "fr": "Quelle est la différence entre {ar|قَتَلَ}, {ar|قَاتَلَ} et {ar|قَتَّلَ} ?"
+        },
+        {
+          "type": "example",
+          "ar": "مَا الْفَرْقُ بَيْنَ جَلَسَ وَأَجْلَسَ وَجَالَسَ؟",
+          "fr": "Quelle est la différence entre {ar|جَلَسَ}, {ar|أَجْلَسَ} et {ar|جَالَسَ} ?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sa réponse : le sens du verbe augmenté **diffère** de celui du verbe dépouillé sur certains points, mais il en **garde le sens de base** :"
+        },
+        {
+          "type": "table",
+          "header": ["Verbe dépouillé", "Mesure {ar|فَاعَلَ}", "Mesure {ar|فَعَّلَ}", "Mesure {ar|أَفْعَلَ}"],
+          "rows": [
+            ["{ar|قَتَلَ} (tuer)", "{ar|قَاتَلَ} (combattre)", "{ar|قَتَّلَ} (massacrer)", "—"],
+            [
+              "{ar|جَلَسَ} (s'asseoir)",
+              "{ar|جَالَسَ} (s'asseoir en compagnie de quelqu'un)",
+              "—",
+              "{ar|أَجْلَسَ} (faire asseoir quelqu'un)"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Dans chaque ligne, on reste dans l'idée de la racine (tuer, s'asseoir) : la lettre ajoutée y apporte une nuance."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur pose aussi la question pour {ar|كَتَبَ}, {ar|كَاتَبَ} et {ar|كَتَّبَ}. Ce chapitre ne détaille que {ar|كَاتَبَ} (correspondre) : le sens de {ar|كَتَّبَ} n'est pas dans ses diapositives."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l03.grammar-5#2",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|قَاتَلَ} ?" },
+      "choices": [ { "fr": "combattre" }, { "fr": "tuer" }, { "fr": "massacrer" } ],
+      "answer": 0,
+      "explain": "{ar|قَاتَلَ}, de la mesure {ar|فَاعَلَ}, veut dire « combattre » : on se bat avec quelqu'un. {ar|قَتَلَ} veut dire « tuer » et {ar|قَتَّلَ} « massacrer »."
+    },
+    {
+      "id": "sarf-1.l03.grammar-5#3",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|قَتَّلَ} ?" },
+      "choices": [ { "fr": "massacrer (tuer en grand nombre)" }, { "fr": "combattre" }, { "fr": "tuer une seule fois" } ],
+      "answer": 0,
+      "explain": "Le doublement {ar|فَعَّلَ} dit ici que l'action est faite beaucoup : {ar|قَتَّلَ}, « massacrer »."
+    },
+    {
+      "id": "sarf-1.l03.grammar-5#4",
+      "type": "true_false",
+      "statement": { "fr": "Le sens d'un verbe augmenté n'a plus aucun rapport avec celui de la racine." },
+      "answer": false,
+      "explain": "Il diffère sur certains points, mais il rejoint le sens de base : {ar|قَتَلَ} (tuer), {ar|قَاتَلَ} (combattre), {ar|قَتَّلَ} (massacrer) tournent tous autour de l'idée de tuer."
+    },
+    {
+      "id": "sarf-1.l03.grammar-5#5",
+      "type": "tip",
+      "title": "Les sens de {ar|أَفْعَلَ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "D'après le professeur, la mesure {ar|أَفْعَلَ} a deux sens que ce chapitre détaille. Le premier, tu le connais depuis le tome 4 : la hamza rend un verbe intransitif **transitif**."
+        },
+        { "type": "example", "ar": "جَلَسَ زَيْدٌ.", "fr": "Zayd s'est assis." },
+        { "type": "example", "ar": "أَجْلَسَ زَيْدٌ عَمْرًا.", "fr": "Zayd a fait asseoir ʿAmr." },
+        { "type": "paragraph", "text": "Le second est **nouveau** : entrer dans un lieu ou dans un moment." },
+        {
+          "type": "table",
+          "header": ["Verbe", "Sens", "Il vient de"],
+          "rows": [
+            ["{ar|أَصْبَحَ}", "être au matin (entrer dans le matin)", "{ar|صَبَاحٌ} (un matin)"],
+            ["{ar|أَبْحَرَ}", "prendre la mer (entrer dans la mer)", "{ar|بَحْرٌ} (une mer)"],
+            ["{ar|أَشْأَمَ}", "entrer au Châm", "{ar|الشَّأْمُ} (le Châm)"]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "مِنْ مَعَانِي أَفْعَلَ: جَعْلُ الْفِعْلِ اللَّازِمِ مُتَعَدِّيًا، وَالدُّخُولُ فِي مَكَانٍ أَوْ زَمَانٍ.",
+          "fr": "Parmi les sens de {ar|أَفْعَلَ} : rendre le verbe intransitif transitif, et entrer dans un lieu ou dans un temps."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "{ar|أَمْسَى} (être au soir, tome 4) est de la même sorte : « entrer dans le soir »."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l03.grammar-5#6",
+      "type": "question",
+      "prompt": { "fr": "Que fait la hamza dans {ar|أَجْلَسَ} ?" },
+      "choices": [
+        { "fr": "elle rend le verbe transitif : « faire asseoir »" },
+        { "fr": "elle dit « entrer dans un lieu »" },
+        { "fr": "elle dit « s'asseoir avec quelqu'un »" }
+      ],
+      "answer": 0,
+      "explain": "{ar|جَلَسَ} (s'asseoir) est intransitif ; avec la hamza, {ar|أَجْلَسَ} (faire asseoir) a un complément d'objet : celui qu'on fait asseoir."
+    },
+    {
+      "id": "sarf-1.l03.grammar-5#7",
+      "type": "sort",
+      "categories": [ { "fr": "rendre transitif" }, { "fr": "entrer dans un lieu ou un moment" } ],
+      "cards": [
+        { "ar": "أَجْلَسَ", "category": 0 },
+        { "ar": "أَخْرَجَ", "category": 0 },
+        { "ar": "أَبْحَرَ", "category": 1 },
+        { "ar": "أَصْبَحَ", "category": 1 },
+        { "ar": "أَشْأَمَ", "category": 1 }
+      ],
+      "instruction": "Quel sens de {ar|أَفْعَلَ} ce verbe a-t-il ?",
+      "explain": "{ar|أَجْلَسَ} (faire asseoir) et {ar|أَخْرَجَ} (faire sortir) : un verbe intransitif devient transitif. {ar|أَبْحَرَ}, {ar|أَصْبَحَ}, {ar|أَشْأَمَ} : on entre dans la mer, dans le matin, au Châm."
+    },
+    {
+      "id": "sarf-1.l03.grammar-5#8",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:abhara",
+      "distractors": ["w:ajlasa", "w:ashama", "w:jalasa"],
+      "explain": "« Prendre la mer » se dit {ar|أَبْحَرَ}, de {ar|بَحْرٌ} : entrer dans la mer."
+    },
+    {
+      "id": "sarf-1.l03.grammar-5#9",
+      "type": "fill_gap",
+      "sentence": "{0} الْمُدَرِّسُ الطِّفْلَ.",
+      "fr": "Le professeur a fait asseoir l'enfant.",
+      "gaps": [ { "answers": ["أَجْلَسَ"] } ],
+      "options": ["أَجْلَسَ", "جَلَسَ", "جَالَسَ"],
+      "explain": "Le français dit « a fait asseoir » : c'est {ar|أَجْلَسَ}, avec un complément d'objet ({ar|الطِّفْلَ}). {ar|جَلَسَ} n'a pas de complément d'objet ; {ar|جَالَسَ} voudrait dire « s'est assis avec »."
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "id": "sarf-1.l03.grammar-2",
+  "type": "grammar",
+  "title": "La mesure fāʿala",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l03.grammar-2#1",
+      "type": "tip",
+      "title": "Les quatre formes de {ar|فَاعَلَ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour chaque mesure, le professeur donne quatre formes : le passé, le présent, l'impératif et le nom d'action. Voici la première, {ar|فَاعَلَ}, avec ses quatre exemples :"
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action"],
+          "rows": [
+            ["{ar|فَاعَلَ}", "{ar|يُفَاعِلُ}", "{ar|فَاعِلْ}", "{ar|مُفَاعَلَةٌ} ou {ar|فِعَالٌ}"],
+            ["{ar|كَاتَبَ} (écrire à)", "{ar|يُكَاتِبُ}", "{ar|كَاتِبْ}", "{ar|مُكَاتَبَةٌ}"],
+            ["{ar|سَافَرَ} (voyager)", "{ar|يُسَافِرُ}", "{ar|سَافِرْ}", "{ar|مُسَافَرَةٌ}"],
+            ["{ar|قَاتَلَ} (combattre)", "{ar|يُقَاتِلُ}", "{ar|قَاتِلْ}", "{ar|قِتَالٌ}"],
+            ["{ar|عَالَجَ} (soigner)", "{ar|يُعَالِجُ}", "{ar|عَالِجْ}", "{ar|عِلَاجٌ}"]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "مُضَارِعُ فَاعَلَ يُفَاعِلُ، وَأَمْرُهُ فَاعِلْ، وَمَصْدَرُهُ مُفَاعَلَةٌ أَوْ فِعَالٌ.",
+          "fr": "Le présent de {ar|فَاعَلَ} est {ar|يُفَاعِلُ}, son impératif {ar|فَاعِلْ} et son nom d'action {ar|مُفَاعَلَةٌ} ou {ar|فِعَالٌ}."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Au présent, le {ar|يُ} a une damma et la lettre avant la dernière prend une kasra. Cette mesure a deux modèles de nom d'action : {ar|مُفَاعَلَةٌ} est le modèle régulier, et certains verbes ont aussi {ar|فِعَالٌ}. C'est l'usage qui décide, comme au tome 3 (on le vérifie dans un dictionnaire)."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Sur sa diapositive, le professeur écrit ces noms d'action avec un tanwin à l'accusatif. Ici, on les écrit au nominatif, comme dans les chapitres précédents."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l03.grammar-2#2",
+      "type": "question",
+      "prompt": { "fr": "Quel est le présent de {ar|كَاتَبَ} ?" },
+      "choices": [ { "ar": "يُكَاتِبُ" }, { "ar": "يَكْتُبُ" }, { "ar": "يَتَكَاتَبُ" } ],
+      "answer": 0,
+      "explain": "{ar|كَاتَبَ} est de la mesure {ar|فَاعَلَ} : son présent est {ar|يُفَاعِلُ}, donc {ar|يُكَاتِبُ}. {ar|يَكْتُبُ} est le présent du verbe dépouillé {ar|كَتَبَ}."
+    },
+    {
+      "id": "sarf-1.l03.grammar-2#3",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا الْأَمْرُ مِنْ يُسَافِرُ؟",
+      "answers": ["سَافِرْ"],
+      "fr": "Voyage ! (l'impératif de ce verbe)",
+      "harakat": true,
+      "explain": "L'impératif de {ar|فَاعَلَ} est {ar|فَاعِلْ} : {ar|سَافِرْ}, avec une kasra avant la dernière lettre et un sukūn final."
+    },
+    {
+      "id": "sarf-1.l03.grammar-2#4",
+      "type": "true_false",
+      "statement": { "fr": "Le nom d'action de {ar|قَاتَلَ} que donne le professeur est {ar|قِتَالٌ}." },
+      "answer": true,
+      "explain": "C'est le modèle {ar|فِعَالٌ}. Un autre verbe de la même mesure, {ar|كَاتَبَ}, prend le modèle {ar|مُفَاعَلَةٌ} : {ar|مُكَاتَبَةٌ}."
+    },
+    {
+      "id": "sarf-1.l03.grammar-2#5",
+      "type": "spot",
+      "instruction": "Touche le verbe de la mesure {ar|فَاعَلَ}.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ فَاعَلَ.",
+      "words": ["قَتَلَ", "قَاتَلَ", "أَكْرَمَ", "كَبَّرَ"],
+      "answers": [1],
+      "fr": "il a tué, il a combattu, il a honoré, il a dit « Allāhu akbar »",
+      "explain": "{ar|قَاتَلَ} a un alif ajouté après la {ar|فَاءُ} : {ar|فَاعَلَ}. {ar|قَتَلَ} est dépouillé, {ar|أَكْرَمَ} est sur {ar|أَفْعَلَ} et {ar|كَبَّرَ} sur {ar|فَعَّلَ}."
+    },
+    {
+      "id": "sarf-1.l03.grammar-2#6",
+      "type": "fill_gap",
+      "sentence": "الطَّالِبُ {0} إِلَى الْمَدِينَةِ غَدًا.",
+      "fr": "L'étudiant voyage à Médine demain.",
+      "gaps": [ { "answers": ["يُسَافِرُ"] } ],
+      "options": ["يُسَافِرُ", "سَافِرْ", "مُسَافَرَةٌ"],
+      "explain": "Une phrase qui dit ce que fait l'étudiant : le présent {ar|يُسَافِرُ}. {ar|سَافِرْ} est un ordre et {ar|مُسَافَرَةٌ} un nom d'action."
+    },
+    {
+      "id": "sarf-1.l03.grammar-2#7",
+      "type": "question",
+      "prompt": { "fr": "Combien de modèles de nom d'action la mesure {ar|فَاعَلَ} a-t-elle d'après le professeur ?" },
+      "choices": [
+        { "fr": "deux : {ar|مُفَاعَلَةٌ} et {ar|فِعَالٌ}" },
+        { "fr": "un seul : {ar|مُفَاعَلَةٌ}" },
+        { "fr": "un seul : {ar|فِعَالٌ}" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur donne deux modèles : {ar|مُفَاعَلَةٌ} ({ar|مُكَاتَبَةٌ}, {ar|مُسَافَرَةٌ}) et {ar|فِعَالٌ} ({ar|قِتَالٌ}, {ar|عِلَاجٌ})."
+    },
+    {
+      "id": "sarf-1.l03.grammar-2#8",
+      "type": "fill_table",
+      "columns": ["الْفِعْلُ", "الْمُضَارِعُ", "الْأَمْرُ", "الْمَصْدَرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "قَابَلَ" },
+            { "answers": ["يُقَابِلُ"] },
+            { "answers": ["قَابِلْ"] },
+            { "answers": ["مُقَابَلَةٌ"] }
+          ],
+          "fr": "il a rencontré"
+        },
+        {
+          "cells": [
+            { "given": "رَاجَعَ" },
+            { "answers": ["يُرَاجِعُ"] },
+            { "answers": ["رَاجِعْ"] },
+            { "answers": ["مُرَاجَعَةٌ"] }
+          ],
+          "fr": "il a révisé"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent, l'impératif et le nom d'action de chaque verbe, avec leurs voyelles. Le nom d'action s'écrit au nominatif, avec le tanwin, comme dans les tableaux. Pour ces deux verbes, écris le nom d'action en {ar|مُفَاعَلَةٌ}.",
+      "instruction": "Écris le présent, l'impératif et le nom d'action de ces verbes.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ وَالْمَصْدَرَ مِنْ هٰذِهِ الْأَفْعَالِ.",
+      "explain": "{ar|قَابَلَ} : {ar|يُقَابِلُ}, {ar|قَابِلْ}, {ar|مُقَابَلَةٌ}. {ar|رَاجَعَ} : {ar|يُرَاجِعُ}, {ar|رَاجِعْ}, {ar|مُرَاجَعَةٌ}."
+    }
+  ]
+}

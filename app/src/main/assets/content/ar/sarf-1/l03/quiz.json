@@ -1,0 +1,170 @@
+{
+  "id": "sarf-1.l03.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l03.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Combien de lettres un verbe « augmenté d'une lettre » a-t-il en plus de sa racine ?" },
+      "choices": [ { "fr": "une" }, { "fr": "deux" }, { "fr": "trois" } ],
+      "answer": 0,
+      "explain": "Il reçoit une seule lettre : un alif ({ar|فَاعَلَ}), une hamza ({ar|أَفْعَلَ}) ou une lettre doublée ({ar|فَعَّلَ})."
+    },
+    {
+      "id": "sarf-1.l03.quiz#2",
+      "type": "sort",
+      "categories": [ { "fr": "une lettre" }, { "fr": "deux lettres" }, { "fr": "trois lettres" } ],
+      "cards": [
+        { "ar": "فَاعَلَ", "category": 0 },
+        { "ar": "أَفْعَلَ", "category": 0 },
+        { "ar": "تَفَاعَلَ", "category": 1 },
+        { "ar": "اِنْفَعَلَ", "category": 1 },
+        { "ar": "اِسْتَفْعَلَ", "category": 2 }
+      ],
+      "instruction": "Combien de lettres cette mesure ajoute-t-elle ?",
+      "explain": "{ar|فَاعَلَ} et {ar|أَفْعَلَ} : une lettre. {ar|تَفَاعَلَ} et {ar|اِنْفَعَلَ} : deux lettres. {ar|اِسْتَفْعَلَ} : trois lettres."
+    },
+    {
+      "id": "sarf-1.l03.quiz#3",
+      "type": "spot",
+      "instruction": "Touche le verbe augmenté d'une seule lettre.",
+      "words": ["كَاتَبَ", "تَكَاتَبَ", "اِسْتَكْتَبَ", "كَتَبَ"],
+      "answers": [0],
+      "fr": "il a écrit à, ils se sont écrit, il a demandé d'écrire, il a écrit",
+      "explain": "{ar|كَاتَبَ} a un alif ajouté. {ar|تَكَاتَبَ} en a deux ({ar|ت} et alif), {ar|اِسْتَكْتَبَ} trois ; {ar|كَتَبَ} est dépouillé."
+    },
+    {
+      "id": "sarf-1.l03.quiz#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا الْأَمْرُ مِنْ يُكَاتِبُ؟",
+      "answers": ["كَاتِبْ"],
+      "fr": "Écris à quelqu'un ! (l'impératif de ce verbe)",
+      "harakat": true,
+      "explain": "L'impératif de {ar|فَاعَلَ} est {ar|فَاعِلْ} : {ar|كَاتِبْ}, avec une kasra avant la dernière lettre."
+    },
+    {
+      "id": "sarf-1.l03.quiz#5",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom d'action de {ar|كَبَّرَ} ?" },
+      "choices": [ { "ar": "تَكْبِيرٌ" }, { "ar": "كِبَرٌ" }, { "ar": "مُكَبِّرٌ" } ],
+      "answer": 0,
+      "explain": "{ar|كَبَّرَ} est sur {ar|فَعَّلَ} : le nom d'action est sur {ar|تَفْعِيلٌ}, {ar|تَكْبِيرٌ}."
+    },
+    {
+      "id": "sarf-1.l03.quiz#6",
+      "type": "true_false",
+      "statement": { "fr": "Le présent de {ar|أَطْعَمَ} commence par {ar|يَ}, avec une fatha." },
+      "answer": false,
+      "explain": "{ar|أَطْعَمَ} a quatre lettres : le présent commence par {ar|يُ}, avec une damma, {ar|يُطْعِمُ}."
+    },
+    {
+      "id": "sarf-1.l03.quiz#7",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:abhara",
+      "distractors": ["w:ajlasa", "w:ashama", "w:jalasa"],
+      "explain": "« Prendre la mer » : {ar|أَبْحَرَ}, de {ar|بَحْرٌ}. La hamza dit qu'on entre dans un lieu."
+    },
+    {
+      "id": "sarf-1.l03.quiz#8",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدٌ عَمْرًا.",
+      "fr": "Zayd a fait asseoir ʿAmr.",
+      "gaps": [ { "answers": ["أَجْلَسَ"] } ],
+      "options": ["أَجْلَسَ", "جَلَسَ", "جَالَسَ"],
+      "explain": "« A fait asseoir » : la hamza rend le verbe transitif, {ar|أَجْلَسَ}. {ar|جَالَسَ زَيْدٌ عَمْرًا} voudrait dire « Zayd s'est assis avec ʿAmr »."
+    },
+    {
+      "id": "sarf-1.l03.quiz#9",
+      "type": "order",
+      "fr": "La mesure {ar|فَاعَلَ} exprime la participation entre deux personnes ou plus.",
+      "answers": [["وَزْنُ", "فَاعَلَ", "يُفِيدُ", "الْمُشَارَكَةَ", "بَيْنَ", "اثْنَيْنِ", "فَأَكْثَرَ"]],
+      "punctuation": "."
+    },
+    {
+      "id": "sarf-1.l03.quiz#10",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi le présent de {ar|زَلْزَلَ} prend-il une damma ?" },
+      "choices": [
+        { "fr": "Parce qu'il a quatre lettres, qu'elles soient de la racine ou non." },
+        { "fr": "Parce qu'il a une lettre ajoutée." },
+        { "fr": "Parce qu'il est au passif." }
+      ],
+      "answer": 0,
+      "explain": "La règle porte sur le nombre de lettres du passé (quatre), pas sur leur origine."
+    },
+    {
+      "id": "sarf-1.l03.quiz#11",
+      "type": "sort",
+      "categories": [ { "fr": "la participation" }, { "fr": "rendre transitif" }, { "fr": "entrer dans un lieu ou un moment" } ],
+      "cards": [
+        { "ar": "جَالَسَ", "category": 0 },
+        { "ar": "قَاتَلَ", "category": 0 },
+        { "ar": "أَجْلَسَ", "category": 1 },
+        { "ar": "قَعَّدَ", "category": 1 },
+        { "ar": "أَبْحَرَ", "category": 2 },
+        { "ar": "أَصْبَحَ", "category": 2 }
+      ],
+      "instruction": "Quel sens ?",
+      "explain": "{ar|جَالَسَ}, {ar|قَاتَلَ} : on agit avec quelqu'un. {ar|أَجْلَسَ}, {ar|قَعَّدَ} : faire asseoir, le verbe devient transitif. {ar|أَبْحَرَ}, {ar|أَصْبَحَ} : on entre dans la mer, dans le matin."
+    },
+    {
+      "id": "sarf-1.l03.quiz#12",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا مَصْدَرُ أَرْسَلَ؟",
+      "answers": ["إِرْسَالٌ"],
+      "fr": "le fait d'envoyer (le nom d'action de ce verbe)",
+      "harakat": true,
+      "explain": "Le nom d'action de {ar|أَفْعَلَ} est {ar|إِفْعَالٌ} : {ar|إِرْسَالٌ}."
+    },
+    {
+      "id": "sarf-1.l03.quiz#13",
+      "type": "fill_table",
+      "columns": ["الْفِعْلُ", "الْمُضَارِعُ", "الْأَمْرُ"],
+      "rows": [
+        {
+          "cells": [ { "given": "أَطْعَمَ" }, { "answers": ["يُطْعِمُ"] }, { "answers": ["أَطْعِمْ"] } ],
+          "fr": "il a donné à manger"
+        },
+        {
+          "cells": [ { "given": "وَحَّدَ" }, { "answers": ["يُوَحِّدُ"] }, { "answers": ["وَحِّدْ"] } ],
+          "fr": "il a unifié"
+        },
+        {
+          "cells": [ { "given": "قَاتَلَ" }, { "answers": ["يُقَاتِلُ"] }, { "answers": ["قَاتِلْ"] } ],
+          "fr": "il a combattu"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent puis l'impératif de chaque verbe, avec leurs voyelles.",
+      "instruction": "Écris le présent et l'impératif de ces verbes.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ مِنْ هٰذِهِ الْأَفْعَالِ.",
+      "explain": "{ar|أَطْعَمَ} : {ar|يُطْعِمُ}, {ar|أَطْعِمْ}. {ar|وَحَّدَ} : {ar|يُوَحِّدُ}, {ar|وَحِّدْ}. {ar|قَاتَلَ} : {ar|يُقَاتِلُ}, {ar|قَاتِلْ}."
+    },
+    {
+      "id": "sarf-1.l03.quiz#14",
+      "type": "true_false",
+      "statement": { "fr": "Le doublement {ar|فَعَّلَ} dit toujours « beaucoup »." },
+      "answer": false,
+      "explain": "Il a trois sens : rendre transitif, dire « beaucoup », et attribuer au complément d'objet le sens de la racine."
+    },
+    {
+      "id": "sarf-1.l03.quiz#15",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|كَفَّرَ} ?" },
+      "choices": [ { "fr": "il l'a traité de mécréant" }, { "fr": "il a mécru" }, { "fr": "il a fait beaucoup de mécréants" } ],
+      "answer": 0,
+      "explain": "Le doublement attribue au complément d'objet le sens de la racine : {ar|كَفَرَ} (mécroire), {ar|كَفَّرَهُ} (le traiter de mécréant)."
+    },
+    {
+      "id": "sarf-1.l03.quiz#16",
+      "type": "order",
+      "fr": "Le présent, l'impératif, puis le nom d'action de « aḥsana ».",
+      "answers": [["يُحْسِنُ", "أَحْسِنْ", "إِحْسَانٌ"]]
+    }
+  ]
+}

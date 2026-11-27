@@ -1,0 +1,120 @@
+{
+  "id": "sarf-1.l03.revue-2",
+  "type": "review",
+  "title": "La damma du présent",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l03.revue-2#1",
+      "type": "tip",
+      "title": "Quatre lettres : une damma",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tu as vu cette règle au chapitre 4 du tome 4 ; le professeur la redit ici, après les trois tableaux :"
+        },
+        {
+          "type": "rappel",
+          "ar": "يُضَمُّ أَوَّلُ الْفِعْلِ الْمُضَارِعِ إِذَا كَانَ مَاضِيهِ عَلَى أَرْبَعَةِ أَحْرُفٍ، أَصْلِيَّةً كَانَتْ أَمْ زَائِدَةً.",
+          "fr": "On met une damma sur la première lettre du présent quand le passé a quatre lettres, qu'elles soient de la racine ou ajoutées."
+        },
+        {
+          "type": "example",
+          "ar": "الْفِعْلُ الَّذِي حُرُوفُهُ أَرْبَعَةٌ يُضَمُّ أَوَّلُهُ فِي الْمُضَارِعِ سَوَاءٌ كَانَتْ حُرُوفُهُ أَصْلِيَّةً أَوْ غَيْرَ أَصْلِيَّةٍ.",
+          "fr": "Le verbe qui a quatre lettres prend une damma sur sa première lettre au présent, que ses lettres soient de la racine ou non."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Lettres", "Présent"],
+          "rows": [
+            ["{ar|كَتَبَ}", "trois", "{ar|يَكْتُبُ} (fatha)"],
+            ["{ar|كَاتَبَ}", "quatre, dont une ajoutée", "{ar|يُكَاتِبُ} (damma)"],
+            ["{ar|أَرْسَلَ}", "quatre, dont une ajoutée", "{ar|يُرْسِلُ} (damma)"],
+            ["{ar|زَلْزَلَ}", "quatre, toutes de la racine", "{ar|يُزَلْزِلُ} (damma)"],
+            ["{ar|تَكَاتَبَ}", "cinq", "{ar|يَتَكَاتَبُ} (fatha)"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l03.revue-2#2",
+      "type": "question",
+      "prompt": { "fr": "Le verbe {ar|أَرْسَلَ} a quatre lettres. Quelle voyelle porte la première lettre de son présent ?" },
+      "choices": [ { "fr": "une damma" }, { "fr": "une fatha" }, { "fr": "une kasra" } ],
+      "answer": 0,
+      "explain": "Quatre lettres au passé : damma sur la première lettre du présent, {ar|يُرْسِلُ}."
+    },
+    {
+      "id": "sarf-1.l03.revue-2#3",
+      "type": "true_false",
+      "statement": { "fr": "Le présent de {ar|تَكَاتَبَ} commence par {ar|يُ}, avec une damma." },
+      "answer": false,
+      "explain": "{ar|تَكَاتَبَ} a cinq lettres : la première lettre du présent garde sa fatha, {ar|يَتَكَاتَبُ}."
+    },
+    {
+      "id": "sarf-1.l03.revue-2#4",
+      "type": "sort",
+      "categories": [ { "fr": "{ar|يُ} (damma)" }, { "fr": "{ar|يَ} (fatha)" } ],
+      "cards": [
+        { "ar": "كَاتَبَ", "category": 0 },
+        { "ar": "أَرْسَلَ", "category": 0 },
+        { "ar": "زَلْزَلَ", "category": 0 },
+        { "ar": "كَتَبَ", "category": 1 },
+        { "ar": "اِنْكَسَرَ", "category": 1 },
+        { "ar": "تَكَلَّمَ", "category": 1 }
+      ],
+      "instruction": "Le présent de ce verbe commence-t-il par {ar|يُ} ou par {ar|يَ} ?",
+      "explain": "{ar|كَاتَبَ}, {ar|أَرْسَلَ}, {ar|زَلْزَلَ} : quatre lettres, donc {ar|يُ}. {ar|كَتَبَ} a trois lettres ; {ar|اِنْكَسَرَ} et {ar|تَكَلَّمَ} en ont cinq : {ar|يَ}."
+    },
+    {
+      "id": "sarf-1.l03.revue-2#5",
+      "type": "spot",
+      "instruction": "Touche le verbe dont le présent commence par {ar|يُ}.",
+      "words": ["كَتَبَ", "كَاتَبَ", "اِنْكَسَرَ", "تَكَلَّمَ"],
+      "answers": [1],
+      "fr": "il a écrit, il a écrit à, il s'est cassé, il a parlé",
+      "explain": "Seul {ar|كَاتَبَ} a quatre lettres : {ar|يُكَاتِبُ}. Les trois autres ont trois ou cinq lettres : {ar|يَكْتُبُ}, {ar|يَنْكَسِرُ}, {ar|يَتَكَلَّمُ}."
+    },
+    {
+      "id": "sarf-1.l03.revue-2#6",
+      "type": "question",
+      "prompt": {
+        "fr": "Pourquoi le présent de {ar|زَلْزَلَ} prend-il une damma, alors qu'aucune de ses lettres n'est ajoutée ?"
+      },
+      "choices": [
+        { "fr": "Parce qu'il a quatre lettres, qu'elles soient de la racine ou non." },
+        { "fr": "Parce qu'il a une lettre ajoutée." },
+        { "fr": "Parce qu'il est au passif." }
+      ],
+      "answer": 0,
+      "explain": "Le professeur le dit : la règle porte sur le nombre de lettres, « qu'elles soient de la racine ou non »."
+    },
+    {
+      "id": "sarf-1.l03.revue-2#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا مُضَارِعُ قَاتَلَ؟",
+      "answers": ["يُقَاتِلُ"],
+      "fr": "il combat (le présent de ce verbe)",
+      "harakat": true,
+      "explain": "{ar|قَاتَلَ} a quatre lettres : {ar|يُقَاتِلُ}, avec une damma sur le {ar|يُ} et une kasra avant la dernière lettre."
+    },
+    {
+      "id": "sarf-1.l03.revue-2#8",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ"],
+      "rows": [
+        { "cells": [ { "given": "جَلَسَ" }, { "answers": ["يَجْلِسُ"] } ], "fr": "il s'est assis" },
+        { "cells": [ { "given": "سَافَرَ" }, { "answers": ["يُسَافِرُ"] } ], "fr": "il a voyagé" },
+        { "cells": [ { "given": "تَكَلَّمَ" }, { "answers": ["يَتَكَلَّمُ"] } ], "fr": "il a parlé" },
+        { "cells": [ { "given": "دَحْرَجَ" }, { "answers": ["يُدَحْرِجُ"] } ], "fr": "il a fait rouler" }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent de chaque verbe, avec ses voyelles : regarde d'abord combien de lettres a le passé.",
+      "instruction": "Écris le présent de chaque verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذِهِ الْأَفْعَالِ.",
+      "explain": "{ar|جَلَسَ} (trois lettres) : {ar|يَجْلِسُ}. {ar|سَافَرَ} (quatre) : {ar|يُسَافِرُ}. {ar|تَكَلَّمَ} (cinq) : {ar|يَتَكَلَّمُ}. {ar|دَحْرَجَ} (quatre) : {ar|يُدَحْرِجُ}."
+    }
+  ]
+}
