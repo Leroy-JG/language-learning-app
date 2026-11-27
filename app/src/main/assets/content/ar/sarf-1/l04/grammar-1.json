@@ -1,0 +1,130 @@
+{
+  "id": "sarf-1.l04.grammar-1",
+  "type": "grammar",
+  "title": "Conjuguer à partir de la mesure",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l04.grammar-1#1",
+      "type": "tip",
+      "title": "Du verbe à ses formes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour conjuguer un verbe augmenté, on suit trois pas : on trouve sa **racine**, on reconnaît sa **mesure**, puis on met les lettres de la racine dans les formes de la mesure. Exemple avec {ar|اِرْتَفَعَ} :"
+        },
+        {
+          "type": "table",
+          "header": ["Pas", "Pour {ar|اِرْتَفَعَ}"],
+          "rows": [
+            ["1. la racine", "{ar|ر} {ar|ف} {ar|ع}"],
+            ["2. la mesure", "{ar|اِفْتَعَلَ} : le {ar|ت} ajouté est après le {ar|ر}"],
+            ["3. le présent", "{ar|يَفْتَعِلُ} → {ar|يَرْتَفِعُ}"],
+            ["3. l'impératif", "{ar|اِفْتَعِلْ} → {ar|اِرْتَفِعْ}"],
+            ["3. le nom d'action", "{ar|اِفْتِعَالٌ} → {ar|اِرْتِفَاعٌ}"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur appelle cela {ar|صَرِّفْ} : « conjugue ». C'est la consigne de son exercice, qui vient à la fin du chapitre."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l04.grammar-1#2",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|اِرْتَفَعَ}, quelle est la 1ʳᵉ lettre de la racine ?" },
+      "choices": [ { "fr": "le {ar|ر}" }, { "fr": "le {ar|ت}" }, { "fr": "le {ar|ف}" } ],
+      "answer": 0,
+      "explain": "{ar|اِرْتَفَعَ} est sur {ar|اِفْتَعَلَ} : le {ar|ت} est ajouté ; la racine est {ar|ر} {ar|ف} {ar|ع}."
+    },
+    {
+      "id": "sarf-1.l04.grammar-1#3",
+      "type": "tip",
+      "title": "Quand deux lettres de la racine sont pareilles",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Si les deux dernières lettres de la racine sont **identiques** (c'est le verbe doublé), elles se fondent en une seule lettre portant une shadda, au passé et au présent. Au nom d'action, elles restent séparées. Exemple avec {ar|اِكْتَظَّ} (racine {ar|ك} {ar|ظ} {ar|ظ}) :"
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action"],
+          "rows": [["{ar|اِكْتَظَّ}", "{ar|يَكْتَظُّ}", "{ar|اِكْتَظَّ} ou {ar|اِكْتَظِظْ}", "{ar|اِكْتِظَاظٌ}"]]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "À l'impératif, on peut garder les deux lettres fondues ({ar|اِكْتَظَّ}) ou les séparer ({ar|اِكْتَظِظْ}) : les deux formes existent."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l04.grammar-1#4",
+      "type": "question",
+      "prompt": { "fr": "Combien de lettres de racine a {ar|اِكْتَظَّ} ?" },
+      "choices": [ { "fr": "trois : {ar|ك} {ar|ظ} {ar|ظ}" }, { "fr": "deux : {ar|ك} {ar|ظ}" }, { "fr": "quatre" } ],
+      "answer": 0,
+      "explain": "La shadda du {ar|ظ} cache deux lettres identiques : {ar|اِكْتَظَّ} vient de {ar|كَظَّ}, racine {ar|ك} {ar|ظ} {ar|ظ}."
+    },
+    {
+      "id": "sarf-1.l04.grammar-1#5",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ", "الْمَصْدَرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "اِمْتَدَّ" },
+            { "answers": ["يَمْتَدُّ"] },
+            { "answers": ["اِمْتَدَّ", "اِمْتَدِدْ"] },
+            { "answers": ["اِمْتِدَادٌ", "اِمْتِدَادًا"] }
+          ],
+          "fr": "il s'est étendu"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris les trois formes de chaque verbe, avec leurs voyelles.",
+      "instruction": "Écris le présent, l'impératif et le nom d'action de ces verbes.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ وَالْمَصْدَرَ مِنْ هٰذِهِ الْأَفْعَالِ.",
+      "explain": "{ar|اِمْتَدَّ} (racine {ar|م} {ar|د} {ar|د}, mesure {ar|اِفْتَعَلَ}) : {ar|يَمْتَدُّ} ; l'impératif {ar|اِمْتَدَّ} ou {ar|اِمْتَدِدْ} ; le nom d'action sépare les deux {ar|د} : {ar|اِمْتِدَادٌ}."
+    },
+    {
+      "id": "sarf-1.l04.grammar-1#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِرْتَفَعَ",
+      "answers": ["يَرْتَفِعُ"],
+      "fr": "il monte (le présent de ce verbe)",
+      "harakat": true,
+      "instruction": "Écris le présent de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|يَ} devant, puis le passé sans l'alif de liaison, avec une kasra sur le {ar|ف} (la 2ᵉ lettre de la racine) : {ar|يَرْتَفِعُ}."
+    },
+    {
+      "id": "sarf-1.l04.grammar-1#7",
+      "type": "true_false",
+      "statement": {
+        "fr": "Au nom d'action d'un verbe doublé comme {ar|اِكْتَظَّ}, les deux lettres pareilles se fondent aussi en une seule."
+      },
+      "answer": false,
+      "explain": "Faux : elles restent séparées, avec un alif entre elles : {ar|اِكْتِظَاظٌ}."
+    },
+    {
+      "id": "sarf-1.l04.grammar-1#8",
+      "type": "question",
+      "prompt": { "ar": "مَا مَصْدَرُ اِمْتَدَّ؟" },
+      "choices": [ { "ar": "اِمْتِدَادٌ" }, { "ar": "اِنْتِشَارٌ" }, { "ar": "اِمْتِحَانٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le nom d'action de {ar|اِمْتَدَّ} ?",
+      "explain": "{ar|اِمْتِدَادٌ} : les deux {ar|د} sont séparés par un alif. {ar|اِنْتِشَارٌ} est le nom d'action de {ar|اِنْتَشَرَ} ; {ar|اِمْتِحَانٌ} est un examen."
+    },
+    {
+      "id": "sarf-1.l04.grammar-1#9",
+      "type": "order",
+      "fr": "Conjugue ces verbes au présent, à l'impératif et au nom d'action.",
+      "answers": [["صَرِّفْ", "هٰذِهِ", "الْأَفْعَالَ", "فِي", "الْمُضَارِعِ", "وَالْأَمْرِ", "وَالْمَصْدَرِ"]],
+      "punctuation": "."
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "id": "sarf-1.l04.practice-2",
+  "type": "grammar",
+  "title": "L'exercice du professeur (2)",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l04.practice-2#1",
+      "type": "tip",
+      "title": "Les trois derniers verbes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Il reste trois verbes de l'exercice du professeur : {ar|تَعَظَّمَ}, {ar|تَفَضَّلَ} et {ar|اِفْتَكَّ}. Le dernier est un verbe **doublé** : relis la règle de l'activité « Conjuguer à partir de la mesure » (les deux lettres pareilles se fondent au passé et au présent, mais restent séparées au nom d'action)."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l04.practice-2#2",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la mesure de {ar|تَفَضَّلَ} ?" },
+      "choices": [ { "ar": "تَفَعَّلَ" }, { "ar": "اِفْتَعَلَ" }, { "ar": "اِنْفَعَلَ" } ],
+      "answer": 0,
+      "explain": "{ar|تَفَضَّلَ} = {ar|ت} + la racine {ar|ف} {ar|ض} {ar|ل} dont le {ar|ض} est doublé : {ar|تَفَعَّلَ}."
+    },
+    {
+      "id": "sarf-1.l04.practice-2#3",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ", "الْمَصْدَرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "تَعَظَّمَ" },
+            { "answers": ["يَتَعَظَّمُ"] },
+            { "answers": ["تَعَظَّمْ"] },
+            { "answers": ["تَعَظُّمٌ", "تَعَظُّمًا"] }
+          ],
+          "fr": "il s'est enorgueilli"
+        },
+        {
+          "cells": [
+            { "given": "تَفَضَّلَ" },
+            { "answers": ["يَتَفَضَّلُ"] },
+            { "answers": ["تَفَضَّلْ"] },
+            { "answers": ["تَفَضُّلٌ", "تَفَضُّلًا"] }
+          ],
+          "fr": "il a bien voulu"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent, l'impératif et le nom d'action de chaque verbe, avec les voyelles.",
+      "instruction": "Conjugue ces verbes au présent, à l'impératif et au nom d'action.",
+      "instructionAr": "صَرِّفْ هٰذِهِ الْأَفْعَالَ فِي الْمُضَارِعِ وَالْأَمْرِ وَالْمَصْدَرِ.",
+      "explain": "{ar|تَعَظَّمَ} et {ar|تَفَضَّلَ} sont sur {ar|تَفَعَّلَ} : {ar|يَتَعَظَّمُ}, {ar|تَعَظَّمْ}, {ar|تَعَظُّمٌ} ; {ar|يَتَفَضَّلُ}, {ar|تَفَضَّلْ}, {ar|تَفَضُّلٌ}."
+    },
+    {
+      "id": "sarf-1.l04.practice-2#4",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la racine de {ar|اِفْتَكَّ} ?" },
+      "choices": [ { "fr": "{ar|ف} {ar|ك} {ar|ك}" }, { "fr": "{ar|ف} {ar|ت} {ar|ك}" }, { "fr": "{ar|ك} {ar|ت} {ar|ك}" } ],
+      "answer": 0,
+      "explain": "{ar|اِفْتَكَّ} est sur {ar|اِفْتَعَلَ} : le {ar|ت} est ajouté et les deux {ar|ك} de la racine ({ar|ف} {ar|ك} {ar|ك}) sont fondus en un {ar|ك} avec shadda."
+    },
+    {
+      "id": "sarf-1.l04.practice-2#5",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ", "الْمَصْدَرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "اِفْتَكَّ" },
+            { "answers": ["يَفْتَكُّ"] },
+            { "answers": ["اِفْتَكَّ", "اِفْتَكِكْ"] },
+            { "answers": ["اِفْتِكَاكٌ", "اِفْتِكَاكًا"] }
+          ]
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent, l'impératif et le nom d'action de chaque verbe, avec les voyelles.",
+      "instruction": "Conjugue ces verbes au présent, à l'impératif et au nom d'action.",
+      "instructionAr": "صَرِّفْ هٰذِهِ الْأَفْعَالَ فِي الْمُضَارِعِ وَالْأَمْرِ وَالْمَصْدَرِ.",
+      "explain": "Verbe doublé : {ar|يَفْتَكُّ} (les deux {ar|ك} fondus) ; l'impératif {ar|اِفْتَكَّ} ou {ar|اِفْتَكِكْ} ; le nom d'action sépare les deux {ar|ك} : {ar|اِفْتِكَاكٌ}."
+    },
+    {
+      "id": "sarf-1.l04.practice-2#6",
+      "type": "true_false",
+      "statement": { "fr": "Le nom d'action de {ar|اِفْتَكَّ} est {ar|اِفْتِكَاكٌ} : les deux {ar|ك} y sont séparés." },
+      "answer": true,
+      "explain": "Comme {ar|اِكْتِظَاظٌ} pour {ar|اِكْتَظَّ} : au nom d'action d'un verbe doublé, les deux lettres pareilles restent séparées."
+    },
+    {
+      "id": "sarf-1.l04.practice-2#7",
+      "type": "question",
+      "prompt": { "ar": "مَا مُضَارِعُ تَفَضَّلَ؟" },
+      "choices": [ { "ar": "يَتَفَضَّلُ" }, { "ar": "يَتَكَلَّمُ" }, { "ar": "يَتَوَقَّفُ" } ],
+      "answer": 0,
+      "hint": "Quel est le présent de {ar|تَفَضَّلَ} ?",
+      "explain": "{ar|يَتَفَضَّلُ} : {ar|يَ} + {ar|تَفَضَّلَ}, avec son {ar|ت} et sa shadda. {ar|يَتَكَلَّمُ} est le présent de {ar|تَكَلَّمَ} et {ar|يَتَوَقَّفُ} celui de {ar|تَوَقَّفَ}."
+    },
+    {
+      "id": "sarf-1.l04.practice-2#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَفَضَّلَ",
+      "answers": ["تَفَضَّلْ"],
+      "fr": "Je t'en prie ! (l'impératif de ce verbe)",
+      "harakat": true,
+      "instruction": "Écris l'impératif de ce verbe.",
+      "instructionAr": "اُكْتُبْ فِعْلَ الْأَمْرِ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "L'impératif est le présent {ar|يَتَفَضَّلُ} sans le {ar|يَ} : {ar|تَفَضَّلْ}, qu'on emploie aussi pour dire « je t'en prie »."
+    }
+  ]
+}

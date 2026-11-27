@@ -1,0 +1,160 @@
+{
+  "id": "sarf-1.l04.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l04.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Combien de lettres ajoute-t-on à la racine dans {ar|تَفَعَّلَ} ?" },
+      "choices": [ { "fr": "deux : le {ar|ت} et le doublement d'une lettre" }, { "fr": "une seule" }, { "fr": "trois" } ],
+      "answer": 0,
+      "explain": "{ar|تَعَلَّمَ} = {ar|ت} ajouté devant, et le {ar|ل} de la racine est doublé : deux lettres ajoutées."
+    },
+    {
+      "id": "sarf-1.l04.quiz#2",
+      "type": "sort",
+      "categories": [ { "ar": "اِنْفَعَلَ" }, { "ar": "اِفْتَعَلَ" }, { "ar": "تَفَعَّلَ" } ],
+      "cards": [
+        { "ar": "اِنْقَطَعَ", "category": 0 },
+        { "ar": "اِنْفَجَرَ", "category": 0 },
+        { "ar": "اِقْتَرَبَ", "category": 1 },
+        { "ar": "اِبْتَسَمَ", "category": 1 },
+        { "ar": "تَكَلَّمَ", "category": 2 },
+        { "ar": "تَوَقَّفَ", "category": 2 }
+      ],
+      "instruction": "Quelle mesure ?",
+      "instructionAr": "مَا الْوَزْنُ؟",
+      "explain": "{ar|اِنْقَطَعَ} et {ar|اِنْفَجَرَ} : le {ar|ن} est ajouté devant. {ar|اِقْتَرَبَ} et {ar|اِبْتَسَمَ} : le {ar|ت} est ajouté après la 1ʳᵉ lettre. {ar|تَكَلَّمَ} et {ar|تَوَقَّفَ} : un {ar|ت} devant et une lettre doublée."
+    },
+    {
+      "id": "sarf-1.l04.quiz#3",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا وَزْنُ اِنْقَطَعَ؟",
+      "answers": ["اِنْفَعَلَ", "وَزْنُهُ اِنْفَعَلَ.", "عَلَى وَزْنِ اِنْفَعَلَ.", "اِنْقَطَعَ عَلَى وَزْنِ اِنْفَعَلَ."],
+      "fr": "Sa mesure est « infaʿala ».",
+      "explain": "{ar|اِنْقَطَعَ} = {ar|اِنْ} + la racine {ar|ق} {ar|ط} {ar|ع} : {ar|اِنْفَعَلَ}."
+    },
+    {
+      "id": "sarf-1.l04.quiz#4",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ", "الْمَصْدَرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "اِجْتَهَدَ" },
+            { "answers": ["يَجْتَهِدُ"] },
+            { "answers": ["اِجْتَهِدْ"] },
+            { "answers": ["اِجْتِهَادٌ", "اِجْتِهَادًا"] }
+          ],
+          "fr": "il s'est appliqué"
+        },
+        {
+          "cells": [
+            { "given": "تَحَرَّكَ" },
+            { "answers": ["يَتَحَرَّكُ"] },
+            { "answers": ["تَحَرَّكْ"] },
+            { "answers": ["تَحَرُّكٌ", "تَحَرُّكًا"] }
+          ],
+          "fr": "il a bougé"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris les trois formes de chaque verbe, avec leurs voyelles.",
+      "instruction": "Écris le présent, l'impératif et le nom d'action de ces verbes.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ وَالْمَصْدَرَ مِنْ هٰذِهِ الْأَفْعَالِ.",
+      "explain": "{ar|اِجْتَهَدَ} est sur {ar|اِفْتَعَلَ} : {ar|يَجْتَهِدُ}, {ar|اِجْتَهِدْ}, {ar|اِجْتِهَادٌ}. {ar|تَحَرَّكَ} est sur {ar|تَفَعَّلَ} : {ar|يَتَحَرَّكُ}, {ar|تَحَرَّكْ}, {ar|تَحَرُّكٌ}."
+    },
+    {
+      "id": "sarf-1.l04.quiz#5",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi le présent de {ar|اِنْفَعَلَ} n'a-t-il pas de damma ?" },
+      "choices": [
+        { "fr": "Parce que son passé a cinq lettres" },
+        { "fr": "Parce que c'est un verbe de résultat" },
+        { "fr": "Parce qu'il commence par une hamza" }
+      ],
+      "answer": 0,
+      "explain": "On met une damma quand le passé a quatre lettres ; {ar|اِنْفَعَلَ} en a cinq : {ar|يَنْفَعِلُ}."
+    },
+    {
+      "id": "sarf-1.l04.quiz#6",
+      "type": "true_false",
+      "statement": { "fr": "{ar|اِجْتَهَدَ} et {ar|اِنْتَصَرَ} sont tous deux de la mesure {ar|اِفْتَعَلَ}." },
+      "answer": true,
+      "explain": "{ar|اِجْتَهَدَ} (racine {ar|ج} {ar|ه} {ar|د}) et {ar|اِنْتَصَرَ} (racine {ar|ن} {ar|ص} {ar|ر}) ont le {ar|ت} ajouté après leur 1ʳᵉ lettre."
+    },
+    {
+      "id": "sarf-1.l04.quiz#7",
+      "type": "question",
+      "prompt": { "ar": "مَا فِعْلُ الْأَمْرِ مِنْ تَعَلَّمَ؟" },
+      "choices": [ { "ar": "تَعَلَّمْ" }, { "ar": "يَتَعَلَّمُ" }, { "ar": "عَلِّمْ" } ],
+      "answer": 0,
+      "hint": "Quel est l'impératif de {ar|تَعَلَّمَ} ?",
+      "explain": "{ar|تَعَلَّمْ} est le présent {ar|يَتَعَلَّمُ} sans le {ar|يَ}. {ar|عَلِّمْ} est l'impératif de {ar|عَلَّمَ} (enseigner)."
+    },
+    {
+      "id": "sarf-1.l04.quiz#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "فَتَحَ",
+      "answers": ["اِنْفَتَحَ"],
+      "fr": "il s'est ouvert (le verbe de résultat de ce verbe)",
+      "instruction": "Écris le verbe de résultat de ce verbe.",
+      "instructionAr": "اُكْتُبْ مُطَاوِعَ هٰذَا الْفِعْلِ.",
+      "explain": "Le verbe de résultat de {ar|فَتَحَ} est {ar|اِنْفَتَحَ}."
+    },
+    {
+      "id": "sarf-1.l04.quiz#9",
+      "type": "question",
+      "prompt": { "fr": "Quel sens de {ar|اِنْفَعَلَ} y a-t-il dans {ar|اِنْكَسَرَ الْبَابُ} ?" },
+      "choices": [ { "fr": "la docilité : le résultat de l'action" }, { "fr": "prendre pour soi" }, { "fr": "se forcer" } ],
+      "answer": 0,
+      "explain": "{ar|كَسَرْتُ الْبَابَ} → {ar|اِنْكَسَرَ الْبَابُ} : la porte subit le résultat de l'action."
+    },
+    {
+      "id": "sarf-1.l04.quiz#10",
+      "type": "true_false",
+      "statement": { "fr": "{ar|تَعَطَّرَ زَيْدٌ} est un exemple du sens « prendre pour soi » de {ar|تَفَعَّلَ}." },
+      "answer": true,
+      "explain": "Zayd se met le parfum sur lui : le sujet prend pour lui la chose que désigne la racine."
+    },
+    {
+      "id": "sarf-1.l04.quiz#11",
+      "type": "question",
+      "prompt": { "fr": "Quel sens de {ar|تَفَعَّلَ} y a-t-il dans {ar|تَكَرَّمَ زَيْدٌ} ?" },
+      "choices": [ { "fr": "se forcer à être généreux" }, { "fr": "la docilité" }, { "fr": "prendre pour soi" } ],
+      "answer": 0,
+      "explain": "C'est le sens de {ar|التَّكَلُّفُ} : Zayd se force à avoir la qualité de générosité."
+    },
+    {
+      "id": "sarf-1.l04.quiz#12",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ", "الْمَصْدَرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "اِكْتَظَّ" },
+            { "answers": ["يَكْتَظُّ"] },
+            { "answers": ["اِكْتَظَّ", "اِكْتَظِظْ"] },
+            { "answers": ["اِكْتِظَاظٌ", "اِكْتِظَاظًا"] }
+          ],
+          "fr": "il était bondé"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris les trois formes de chaque verbe, avec leurs voyelles.",
+      "instruction": "Écris le présent, l'impératif et le nom d'action de ces verbes.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ وَالْمَصْدَرَ مِنْ هٰذِهِ الْأَفْعَالِ.",
+      "explain": "Verbe doublé : {ar|يَكْتَظُّ} ; l'impératif {ar|اِكْتَظَّ} ou {ar|اِكْتَظِظْ} ; le nom d'action sépare les deux {ar|ظ} : {ar|اِكْتِظَاظٌ}."
+    },
+    {
+      "id": "sarf-1.l04.quiz#13",
+      "type": "order",
+      "fr": "Les trois premières mesures de la liste du professeur : {ar|اِنْفَعَلَ}, puis {ar|اِفْتَعَلَ}, puis {ar|تَفَعَّلَ}.",
+      "answers": [["اِنْفَعَلَ", "اِفْتَعَلَ", "تَفَعَّلَ"]]
+    }
+  ]
+}
