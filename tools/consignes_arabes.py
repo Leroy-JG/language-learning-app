@@ -169,6 +169,8 @@ CONSIGNES = {
     "Écris les mesures du présent, de l'impératif et du nom d'action.": "اُكْتُبْ أَوْزَانَ الْمُضَارِعِ وَالْأَمْرِ وَالْمَصْدَرِ.",
     "Écris le présent, l'impératif et le nom d'action de ces verbes.": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ وَالْمَصْدَرَ مِنْ هٰذِهِ الْأَفْعَالِ.",
     "Conjugue ces verbes au présent, à l'impératif et au nom d'action.": "صَرِّفْ هٰذِهِ الْأَفْعَالَ فِي الْمُضَارِعِ وَالْأَمْرِ وَالْمَصْدَرِ.",
+    "Écris le présent, l'impératif et le nom d'action de ce verbe.": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ وَالْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ.",
+    "Conjugue ce verbe au présent, à l'impératif et au nom d'action.": "صَرِّفْ هٰذَا الْفِعْلَ فِي الْمُضَارِعِ وَالْأَمْرِ وَالْمَصْدَرِ.",
     "Passé, présent ou nom d'action ?": "أَمَاضٍ أَمْ مُضَارِعٌ أَمْ مَصْدَرٌ؟",
     "Touche le verbe de la mesure {ar|تَفَعَّلَ}.": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ تَفَعَّلَ.",
     "Trois lettres de racine, ou quatre ?": "أَثُلَاثِيٌّ أَمْ رُبَاعِيٌّ؟",

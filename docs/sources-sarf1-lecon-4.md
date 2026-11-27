@@ -36,7 +36,7 @@ Cours bonus `sarf-1` (plan, décisions de l'utilisateur et état : `docs/sarf1-v
   `revue-6` (la damma du présent) ; `vocab-1` (huit cartes) ; `revue-7` et `revue-8` (les sens) ; `grammar-1` (conjuguer à partir de la mesure : les trois pas, le verbe doublé) ;
   `practice-1` et `practice-2` (l'exercice 1 du professeur, sept verbes) ; `quiz`.
 - **Cartes nouvelles (8)** : `w:sarrafa` (`صَرَّفَ`, le verbe de la consigne du professeur, enseigné avant la première consigne qui l'emploie ; même racine que `الصَّرْفُ`),
-  `w:tasabbara`, `w:takarrama` (le sens de l'effort), `w:tawassada`, `w:taattara` (prendre pour soi), `w:taallaqa`, `w:iqtatala`, `w:taazzama` (verbes de l'exercice dont le sens est sûr).
+  `w:tasabbara`, `w:takarrama` (le sens « se forcer »), `w:tawassada`, `w:taattara` (prendre pour soi), `w:taallaqa`, `w:iqtatala`, `w:taazzama` (verbes de l'exercice dont le sens est sûr).
   Les cartes ne donnent ni le présent, ni l'impératif, ni le nom d'action des verbes de l'exercice.
 - **Verbes de l'exercice sans sens donné** : `اِنْفَتَلَ`, `اِنْحَرَجَ`, `اِفْتَكَّ`. Le professeur ne donne pas leur sens et je n'ai pas pu le vérifier avec certitude dans un dictionnaire
   (recherches sur `اِنْحَرَجَ` et `اِفْتَكَّ` : rien de net ; `اِنْفَتَلَ` : sens non retenu faute de certitude). La mesure et la racine se lisent sur la forme (`اِنْفَتَلَ` = `اِنْ` + `فَتَلَ` ;
@@ -53,6 +53,14 @@ Cours bonus `sarf-1` (plan, décisions de l'utilisateur et état : `docs/sarf1-v
   (le présent d'un verbe au passif commence toujours par une damma).
 - **Consignes arabes** : cinq formules ajoutées à `tools/consignes_arabes.py` (écrire les mesures / les formes ; la consigne du professeur `صَرِّفْ هٰذِهِ الْأَفْعَالَ فِي الْمُضَارِعِ وَالْأَمْرِ وَالْمَصْدَرِ` ;
   « passé, présent ou nom d'action ? » ; « touche le verbe de la mesure `تَفَعَّلَ` »). Les autres consignes nouvelles restent en français, comme aux chapitres 1 et 2.
+
+## Relecture (trois relecteurs : arabe, exercices, français et pédagogie)
+
+Arabe : aucune erreur certaine. Corrections reprises après vérification : l'impératif d'un verbe doublé a **trois** formes (`اِمْتَدَّ`, `اِمْتَدِّ`, `اِمْتَدِدْ` : la kasra était oubliée, ajoutée aux réponses de `grammar-1`, `practice-2`, `quiz` et à la note) ;
+`تَعَظَّمَ` reçoit une traduction distincte de `اِسْتَكْبَرَ` (« il s'est fait grand ») pour qu'une réponse juste ne soit pas refusée ; les règles de la kasra du présent et de la damma du nom d'action sont dites « pour un verbe sain »
+(et la kasra du nom d'action sur la 3ᵉ lettre du passé est ajoutée) ; « se forcer » (`التَّكَلُّفُ`) n'est plus appelé « l'effort » (c'est le sens de `اِفْتَعَلَ`) ; formulations de réponse supplémentaires pour « مَا وَزْنُ … ؟ » ;
+le `ت` de `اِفْتَعَلَ` « en général » (il devient `د` ou `ط`) ; « selon le professeur » pour `اِكْتَسَبَ` ; consignes au singulier quand il n'y a qu'un verbe (deux formules ajoutées) ; la redite du bilan est remplacée ;
+`اِنْفَعَلَ` est intransitif (règle classique, ajoutée) ; `تَكَرَّمَ` se dit aussi « avoir la bonté de » (usage). Non repris : les sens possibles de `اِفْتَكَّ` (« libérer ») et de `اِنْفَتَلَ` (« se détourner »), non confirmés ; l'origine de `اِتَّزَرَ` (hamza fondue), hors sujet ici.
 
 ## Fautes du PDF
 
