@@ -1,0 +1,123 @@
+{
+  "id": "sarf-1.l06.revue-6",
+  "type": "review",
+  "title": "Les quatre formes de tafaʿlala",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l06.revue-6#1",
+      "type": "tip",
+      "title": "Les quatre formes de {ar|تَفَعْلَلَ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Le présent** : {ar|يَ} avec une fatha (le passé a cinq lettres), puis le passé avec une damma sur la dernière lettre. **L'impératif** : le présent sans le {ar|يَ}, avec un sukūn final. **Le nom d'action** : {ar|تَفَعْلُلٌ}, avec une damma sur l'avant-dernière lettre."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action"],
+          "rows": [
+            ["{ar|تَفَعْلَلَ}", "{ar|يَتَفَعْلَلُ}", "{ar|تَفَعْلَلْ}", "{ar|تَفَعْلُلٌ}"],
+            ["{ar|تَرَعْرَعَ}", "{ar|يَتَرَعْرَعُ}", "{ar|تَرَعْرَعْ}", "{ar|تَرَعْرُعٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur donne trois exemples : {ar|تَزَلْزَلَ}, {ar|تَجَلْبَبَ} et {ar|تَدَحْرَجَ}. Ils sont gardés pour l'exercice de la fin du chapitre : ici, tu vois {ar|تَرَعْرَعَ}. Il écrit les noms d'action à l'accusatif ; ici, ils sont au nominatif."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l06.revue-6#2",
+      "type": "question",
+      "prompt": { "ar": "مَا مَصْدَرُ تَمَضْمَضَ؟" },
+      "choices": [ { "ar": "تَمَضْمُضٌ" }, { "ar": "يَتَمَضْمَضُ" }, { "ar": "بَسْمَلَةٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le nom d'action de {ar|تَمَضْمَضَ} ?",
+      "explain": "Le nom d'action de {ar|تَفَعْلَلَ} est {ar|تَفَعْلُلٌ} : {ar|تَمَضْمُضٌ}. {ar|يَتَمَضْمَضُ} est le présent ; {ar|بَسْمَلَةٌ} est le nom d'action de {ar|بَسْمَلَ}, un verbe de la mesure {ar|فَعْلَلَ}."
+    },
+    {
+      "id": "sarf-1.l06.revue-6#3",
+      "type": "sort",
+      "categories": [ { "fr": "le présent" }, { "fr": "le nom d'action" } ],
+      "cards": [
+        { "ar": "يَتَرَعْرَعُ", "category": 0 },
+        { "ar": "يَتَمَضْمَضُ", "category": 0 },
+        { "ar": "يَتَبَعْثَرُ", "category": 0 },
+        { "ar": "تَرَعْرُعٌ", "category": 1 },
+        { "ar": "تَمَضْمُضٌ", "category": 1 },
+        { "ar": "تَبَعْثُرٌ", "category": 1 }
+      ],
+      "instruction": "Le présent, ou le nom d'action ?",
+      "instructionAr": "أَمُضَارِعٌ أَمْ مَصْدَرٌ؟",
+      "explain": "Le présent commence par {ar|يَتَ} et finit par une damma. Le nom d'action commence par {ar|تَ}, a une damma sur l'avant-dernière lettre et finit par un tanwin."
+    },
+    {
+      "id": "sarf-1.l06.revue-6#4",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ", "الْمَصْدَرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "تَمَضْمَضَ" },
+            { "answers": ["يَتَمَضْمَضُ"] },
+            { "answers": ["تَمَضْمَضْ"] },
+            { "answers": ["تَمَضْمُضٌ", "تَمَضْمُضًا"] }
+          ],
+          "fr": "il s'est rincé la bouche"
+        },
+        {
+          "cells": [
+            { "given": "تَبَعْثَرَ" },
+            { "answers": ["يَتَبَعْثَرُ"] },
+            { "answers": ["تَبَعْثَرْ"] },
+            { "answers": ["تَبَعْثُرٌ", "تَبَعْثُرًا"] }
+          ],
+          "fr": "il s'est éparpillé"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent, l'impératif et le nom d'action de chaque verbe, avec les voyelles.",
+      "instruction": "Écris le présent, l'impératif et le nom d'action de ces verbes.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ وَالْمَصْدَرَ مِنْ هٰذِهِ الْأَفْعَالِ.",
+      "explain": "{ar|تَمَضْمَضَ} : {ar|يَتَمَضْمَضُ}, {ar|تَمَضْمَضْ}, {ar|تَمَضْمُضٌ}. {ar|تَبَعْثَرَ} : {ar|يَتَبَعْثَرُ}, {ar|تَبَعْثَرْ}, {ar|تَبَعْثُرٌ}. C'est le modèle {ar|تَفَعْلَلَ} : {ar|يَتَفَعْلَلُ}, {ar|تَفَعْلَلْ}, {ar|تَفَعْلُلٌ}."
+    },
+    {
+      "id": "sarf-1.l06.revue-6#5",
+      "type": "true_false",
+      "statement": { "fr": "Le présent de {ar|تَفَعْلَلَ} commence par {ar|يُ} : la première lettre prend une damma." },
+      "answer": false,
+      "explain": "Faux : le passé a cinq lettres, la première lettre du présent garde la fatha : {ar|يَتَفَعْلَلُ}."
+    },
+    {
+      "id": "sarf-1.l06.revue-6#6",
+      "type": "fill_gap",
+      "sentence": "الطِّفْلُ {0} فِي الْمَدِينَةِ.",
+      "fr": "L'enfant grandit dans la ville (au présent).",
+      "gaps": [ { "answers": ["يَتَرَعْرَعُ"] } ],
+      "options": ["يَتَرَعْرَعُ", "تَرَعْرَعَ", "يَتَمَضْمَضُ"],
+      "explain": "Il faut « grandit » : {ar|يَتَرَعْرَعُ}. {ar|تَرَعْرَعَ} est le passé (« il a grandi ») et {ar|يَتَمَضْمَضُ} veut dire « il se rince la bouche »."
+    },
+    {
+      "id": "sarf-1.l06.revue-6#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَزَحْزَحَ",
+      "answers": ["تَزَحْزُحٌ", "تَزَحْزُحًا"],
+      "fr": "l'action de s'écarter (le nom d'action de ce verbe)",
+      "instruction": "Écris le nom d'action de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Le nom d'action de {ar|تَفَعْلَلَ} est {ar|تَفَعْلُلٌ} : {ar|تَزَحْزُحٌ}."
+    },
+    {
+      "id": "sarf-1.l06.revue-6#8",
+      "type": "question",
+      "prompt": { "fr": "Quel est l'impératif de {ar|تَزَحْزَحَ} ?" },
+      "choices": [ { "ar": "تَزَحْزَحْ" }, { "ar": "يَتَزَحْزَحُ" }, { "ar": "زَحْزِحْ" } ],
+      "answer": 0,
+      "explain": "L'impératif de {ar|تَفَعْلَلَ} est le présent sans {ar|يَ}, avec un sukūn final : {ar|تَزَحْزَحْ}. {ar|يَتَزَحْزَحُ} est le présent et {ar|زَحْزِحْ} l'impératif de {ar|زَحْزَحَ}, le verbe sans {ar|ت}."
+    }
+  ]
+}

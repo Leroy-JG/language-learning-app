@@ -1,0 +1,131 @@
+{
+  "id": "sarf-1.l06.revue-2",
+  "type": "review",
+  "title": "Les quatre formes de faʿlala",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l06.revue-2#1",
+      "type": "tip",
+      "title": "Les quatre formes de {ar|فَعْلَلَ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour chaque mesure, le professeur donne quatre formes : le passé, le présent, l'impératif et le nom d'action. **Le présent** de {ar|فَعْلَلَ} commence par {ar|يُ} (avec une damma). **L'impératif** est le présent sans le {ar|يُ}, avec un sukūn à la fin. **Le nom d'action** est {ar|فَعْلَلَةٌ}."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action"],
+          "rows": [
+            ["{ar|فَعْلَلَ}", "{ar|يُفَعْلِلُ}", "{ar|فَعْلِلْ}", "{ar|فَعْلَلَةٌ}"],
+            ["{ar|دَمْدَمَ}", "{ar|يُدَمْدِمُ}", "{ar|دَمْدِمْ}", "{ar|دَمْدَمَةٌ}"],
+            ["{ar|بَسْمَلَ}", "{ar|يُبَسْمِلُ}", "{ar|بَسْمِلْ}", "{ar|بَسْمَلَةٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur donne quatre exemples : {ar|زَلْزَلَ}, {ar|دَمْدَمَ}, {ar|بَسْمَلَ} et {ar|وَسْوَسَ}. Ici, tu en vois deux ; {ar|زَلْزَلَ} et {ar|وَسْوَسَ} sont gardés pour l'exercice de la fin du chapitre. Pour deux verbes, il donne aussi un second nom d'action, sur le modèle {ar|فِعْلَالٌ}."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Il écrit les noms d'action à l'accusatif ({ar|دَمْدَمَةً}). Ici, ils sont au nominatif, comme sur une carte de vocabulaire."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l06.revue-2#2",
+      "type": "question",
+      "prompt": { "ar": "مَا مُضَارِعُ دَمْدَمَ؟" },
+      "choices": [ { "ar": "يُدَمْدِمُ" }, { "ar": "دَمْدِمْ" }, { "ar": "دَمْدَمَةٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le présent de {ar|دَمْدَمَ} ?",
+      "explain": "Le présent de {ar|فَعْلَلَ} est {ar|يُفَعْلِلُ} : {ar|يُدَمْدِمُ}. {ar|دَمْدِمْ} est l'impératif et {ar|دَمْدَمَةٌ} le nom d'action."
+    },
+    {
+      "id": "sarf-1.l06.revue-2#3",
+      "type": "sort",
+      "categories": [ { "fr": "le présent" }, { "fr": "l'impératif" }, { "fr": "le nom d'action" } ],
+      "cards": [
+        { "ar": "يُدَمْدِمُ", "category": 0 },
+        { "ar": "يُبَسْمِلُ", "category": 0 },
+        { "ar": "دَمْدِمْ", "category": 1 },
+        { "ar": "بَسْمِلْ", "category": 1 },
+        { "ar": "دَمْدَمَةٌ", "category": 2 },
+        { "ar": "بَسْمَلَةٌ", "category": 2 }
+      ],
+      "instruction": "Présent, impératif ou nom d'action ?",
+      "instructionAr": "أَمُضَارِعٌ أَمْ أَمْرٌ أَمْ مَصْدَرٌ؟",
+      "explain": "Le présent commence par {ar|يُ}. L'impératif est le présent sans {ar|يُ}, avec un sukūn final. Ici, le nom d'action finit par {ar|ة}."
+    },
+    {
+      "id": "sarf-1.l06.revue-2#4",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ", "الْمَصْدَرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "هَرْوَلَ" },
+            { "answers": ["يُهَرْوِلُ"] },
+            { "answers": ["هَرْوِلْ"] },
+            { "answers": ["هَرْوَلَةٌ", "هَرْوَلَةً"] }
+          ],
+          "fr": "il a trottiné"
+        },
+        {
+          "cells": [
+            { "given": "بَعْثَرَ" },
+            { "answers": ["يُبَعْثِرُ"] },
+            { "answers": ["بَعْثِرْ"] },
+            { "answers": ["بَعْثَرَةٌ", "بَعْثَرَةً"] }
+          ],
+          "fr": "il a éparpillé"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent, l'impératif et le nom d'action de chaque verbe, avec les voyelles.",
+      "instruction": "Écris le présent, l'impératif et le nom d'action de ces verbes.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ وَالْمَصْدَرَ مِنْ هٰذِهِ الْأَفْعَالِ.",
+      "explain": "{ar|هَرْوَلَ} : {ar|يُهَرْوِلُ}, {ar|هَرْوِلْ}, {ar|هَرْوَلَةٌ}. {ar|بَعْثَرَ} : {ar|يُبَعْثِرُ}, {ar|بَعْثِرْ}, {ar|بَعْثَرَةٌ}. C'est toujours le modèle {ar|فَعْلَلَ} : {ar|يُفَعْلِلُ}, {ar|فَعْلِلْ}, {ar|فَعْلَلَةٌ}."
+    },
+    {
+      "id": "sarf-1.l06.revue-2#5",
+      "type": "true_false",
+      "statement": {
+        "fr": "L'impératif de {ar|فَعْلَلَ} est {ar|فَعْلِلْ} : c'est le présent sans le {ar|يُ}, avec un sukūn à la fin."
+      },
+      "answer": true,
+      "explain": "Vrai : {ar|يُدَمْدِمُ} devient {ar|دَمْدِمْ}."
+    },
+    {
+      "id": "sarf-1.l06.revue-2#6",
+      "type": "fill_gap",
+      "sentence": "زَيْدٌ {0} الطَّعَامَ.",
+      "fr": "Zayd poivre le plat (au présent).",
+      "gaps": [ { "answers": ["يُفَلْفِلُ"] } ],
+      "options": ["يُفَلْفِلُ", "فَلْفَلَ", "فَلْفَلَةٌ"],
+      "explain": "Il faut un présent : {ar|يُفَلْفِلُ}. {ar|فَلْفَلَ} est le passé (« Zayd a poivré ») et {ar|فَلْفَلَةٌ} un nom d'action, qui ne peut pas être le verbe de la phrase."
+    },
+    {
+      "id": "sarf-1.l06.revue-2#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "سَبْحَلَ",
+      "answers": ["سَبْحَلَةٌ"],
+      "fr": "le fait de dire « subḥāna llāh » (le nom d'action de ce verbe)",
+      "instruction": "Écris le nom d'action de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Le nom d'action de {ar|فَعْلَلَ} est {ar|فَعْلَلَةٌ} : {ar|سَبْحَلَةٌ}."
+    },
+    {
+      "id": "sarf-1.l06.revue-2#8",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom d'action de {ar|زَعْفَرَ} ?" },
+      "choices": [ { "ar": "زَعْفَرَةٌ" }, { "ar": "يُزَعْفِرُ" }, { "ar": "زَعْفِرْ" } ],
+      "answer": 0,
+      "explain": "Le nom d'action est {ar|زَعْفَرَةٌ} (sur {ar|فَعْلَلَةٌ}). {ar|يُزَعْفِرُ} est le présent et {ar|زَعْفِرْ} l'impératif."
+    }
+  ]
+}
