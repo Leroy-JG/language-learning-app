@@ -84,7 +84,13 @@ Cours bonus `sarf-1` (plan, décisions de l'utilisateur et état : `docs/sarf1-v
 
 ## Relecture
 
-(à compléter après les trois relectures : arabe et fidélité au PDF, exercices, français et pédagogie)
+Trois relecteurs indépendants (arabe et fidélité au PDF lu visuellement, exercices, français et pédagogie). **Arabe** : aucune erreur certaine (tous les mots, formes, racines et `answers` vérifiés ;
+les choix (1) à (5) ci-dessus confirmés). **Exercices** : aucune erreur certaine. **Français et pédagogie** : quatre erreurs certaines, corrigées après vérification : « une kasra sous la 2ᵉ lettre du passé »
+(c'est sous la 2ᵉ lettre **de la racine**, `اِصْفِرَارٌ`) ; « il s'entraide » (→ « ils s'entraident », comme la carte `w:taawana`) ; « le passé est le verbe simple » (contredisait « verbe dépouillé » :
+→ « le verbe tel qu'on le cite, sans préfixe ») ; la formulation de l'impératif du verbe creux. Autres reprises : « devenir rouge » dans le tableau de `اِفْعَلَّ` (le professeur y voit la couleur
+intense : dit comme son avis) ; « la `ة` compense une lettre tombée » (les grammairiens divergent sur la lettre tombée) ; `تَسَاعَدَ` (synonyme de `تَعَاوَنَ` sur la carte du tome 4) accepté dans la saisie de `revue-9` ;
+l'ordre verbe, objet, sujet accepté dans `revue-10` ; la saisie de la carte `تَدَارَسَ` remplacée (le français « ils ont étudié ensemble » aurait accepté `تَدَارَسُوا`) par « écris `دَرَسَ` à la mesure `تَفَاعَلَ` » ;
+la carte `تَعَاظَمَ` précise qu'on le dit aussi d'une personne qui s'enorgueillit (Muʿjam al-Wasīṭ, signalé par deux relecteurs). Non repris : alléger `revue-3` (rappel assumé, comme chez le professeur).
 
 ## Ce qu'il reste à faire
 
