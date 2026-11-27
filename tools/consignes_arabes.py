@@ -246,6 +246,8 @@ CONSIGNES = {
     "Touche le verbe de la mesure {ar|فَعْلَلَ}.": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ فَعْلَلَ.",
     "Touche le verbe de la mesure {ar|تَفَعْلَلَ}.": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ تَفَعْلَلَ.",
     "Présent, impératif ou nom d'action ?": "أَمُضَارِعٌ أَمْ أَمْرٌ أَمْ مَصْدَرٌ؟",
+    # sarf-1, chapitre 7 : même modèle que les formules des chapitres 6 et 9
+    "Touche le verbe de la mesure {ar|اِفْعَنْلَلَ}.": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ اِفْعَنْلَلَ.",
 }
 
 # Une consigne dont le terme arabe n'est enseigné qu'à partir d'un chapitre n'est écrite qu'à partir de celui-ci.

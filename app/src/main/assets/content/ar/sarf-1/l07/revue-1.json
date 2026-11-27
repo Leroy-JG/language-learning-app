@@ -1,0 +1,133 @@
+{
+  "id": "sarf-1.l07.revue-1",
+  "type": "review",
+  "title": "L'arbre complet des verbes",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l07.revue-1#1",
+      "type": "tip",
+      "title": "Un seul arbre pour tous les verbes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur ouvre cette partie par l'arbre du verbe : il réunit tout ce que tu as appris depuis le début du cours. Un verbe a **trois lettres de racine** ou **quatre** ; chacun est **dépouillé** (rien n'est ajouté à la racine) ou **augmenté** (on lui a ajouté des lettres)."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْفِعْلُ الْمُجَرَّدُ قِسْمَانِ: الثُّلَاثِيُّ وَالرُّبَاعِيُّ.",
+          "fr": "Le verbe dépouillé est de deux types : de trois lettres et de quatre lettres."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْكَلِمَةُ مُجَرَّدَةٌ أَوْ مَزِيدٌ فِيهَا.",
+          "fr": "Le mot est dépouillé ou augmenté."
+        },
+        {
+          "type": "table",
+          "header": ["Sorte", "Dépouillé", "Augmenté"],
+          "rows": [
+            [
+              "{ar|ثُلَاثِيٌّ} (trois lettres de racine)",
+              "{ar|فَعَلَ}, {ar|فَعِلَ}, {ar|فَعُلَ}",
+              "neuf mesures : une, deux ou trois lettres ajoutées"
+            ],
+            [
+              "{ar|رُبَاعِيٌّ} (quatre lettres de racine)",
+              "{ar|فَعْلَلَ}",
+              "trois mesures : une ou deux lettres ajoutées"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans son schéma, le professeur écrit les trois mesures du verbe de trois lettres dépouillé d'après la voyelle de la 2ᵉ lettre au passé (le chapitre 2 en a donné les six « portes », avec le présent). Pour le verbe de trois lettres augmenté, il n'en détaille que **neuf** ; le tome 4 en a présenté d'autres, plus rares (par exemple {ar|اِفْعَالَّ})."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l07.revue-1#2",
+      "type": "sort",
+      "categories": [ { "fr": "trois lettres" }, { "fr": "quatre lettres" } ],
+      "cards": [
+        { "ar": "كَاتَبَ", "category": 0 },
+        { "ar": "أَرْسَلَ", "category": 0 },
+        { "ar": "اِسْتَغْفَرَ", "category": 0 },
+        { "ar": "دَمْدَمَ", "category": 1 },
+        { "ar": "تَرَعْرَعَ", "category": 1 },
+        { "ar": "اِطْمَأَنَّ", "category": 1 }
+      ],
+      "instruction": "Trois lettres de racine, ou quatre ?",
+      "instructionAr": "أَثُلَاثِيٌّ أَمْ رُبَاعِيٌّ؟",
+      "explain": "{ar|كَاتَبَ} (racine {ar|ك} {ar|ت} {ar|ب}), {ar|أَرْسَلَ} ({ar|ر} {ar|س} {ar|ل}) et {ar|اِسْتَغْفَرَ} ({ar|غ} {ar|ف} {ar|ر}) ont trois lettres de racine : le reste est ajouté. {ar|دَمْدَمَ} ({ar|د} {ar|م} {ar|د} {ar|م}), {ar|تَرَعْرَعَ} ({ar|ر} {ar|ع} {ar|ر} {ar|ع}, avec un {ar|ت} ajouté) et {ar|اِطْمَأَنَّ} ({ar|ط} {ar|م} {ar|أ} {ar|ن}, avec l'alif de liaison et le {ar|ن} doublé) en ont quatre."
+    },
+    {
+      "id": "sarf-1.l07.revue-1#3",
+      "type": "question",
+      "prompt": { "fr": "Combien de lettres de racine a {ar|اِسْتَغْفَرَ} ?" },
+      "choices": [ { "fr": "trois" }, { "fr": "six" }, { "fr": "quatre" } ],
+      "answer": 0,
+      "explain": "{ar|اِسْتَغْفَرَ} s'écrit avec six lettres, mais sa racine {ar|غ} {ar|ف} {ar|ر} n'en a que trois : l'alif de liaison, le {ar|س} et le {ar|ت} sont ajoutés."
+    },
+    {
+      "id": "sarf-1.l07.revue-1#4",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|اِحْمَرَّ}, la racine a quatre lettres." },
+      "answer": false,
+      "explain": "Faux : la racine {ar|ح} {ar|م} {ar|ر} n'a que trois lettres ; on a ajouté l'alif de liaison, et le {ar|ر} est doublé (la shadda)."
+    },
+    {
+      "id": "sarf-1.l07.revue-1#5",
+      "type": "sort",
+      "categories": [ { "fr": "dépouillé" }, { "fr": "augmenté" } ],
+      "cards": [
+        { "ar": "كَتَبَ", "category": 0 },
+        { "ar": "سَمِعَ", "category": 0 },
+        { "ar": "بَسْمَلَ", "category": 0 },
+        { "ar": "تَعَلَّمَ", "category": 1 },
+        { "ar": "اِحْمَرَّ", "category": 1 },
+        { "ar": "تَمَضْمَضَ", "category": 1 }
+      ],
+      "instruction": "Dépouillé ou augmenté ?",
+      "instructionAr": "أَمُجَرَّدٌ أَمْ مَزِيدٌ فِيهِ؟",
+      "explain": "{ar|كَتَبَ}, {ar|سَمِعَ} et {ar|بَسْمَلَ} n'ont que des lettres de racine (trois, trois et quatre). {ar|تَعَلَّمَ} (un {ar|ت} et une lettre doublée), {ar|اِحْمَرَّ} (l'alif de liaison et une lettre doublée) et {ar|تَمَضْمَضَ} (un {ar|ت} devant la racine) sont augmentés."
+    },
+    {
+      "id": "sarf-1.l07.revue-1#6",
+      "type": "question",
+      "prompt": { "fr": "Combien de mesures le verbe de quatre lettres a-t-il en tout, dépouillé et augmenté ?" },
+      "choices": [ { "fr": "quatre" }, { "fr": "trois" }, { "fr": "six" } ],
+      "answer": 0,
+      "explain": "Une pour le verbe dépouillé ({ar|فَعْلَلَ}) et trois pour le verbe augmenté ({ar|تَفَعْلَلَ}, {ar|اِفْعَلَلَّ} et {ar|اِفْعَنْلَلَ}) : quatre en tout."
+    },
+    {
+      "id": "sarf-1.l07.revue-1#7",
+      "type": "fill_gap",
+      "sentence": "الْفِعْلُ الْمُجَرَّدُ قِسْمَانِ: {0} وَالرُّبَاعِيُّ.",
+      "fr": "Le verbe dépouillé est de deux types : de trois lettres et de quatre lettres.",
+      "gaps": [ { "answers": ["الثُّلَاثِيُّ"] } ],
+      "options": ["الثُّلَاثِيُّ", "الْمَزِيدُ", "الْمُجَرَّدُ"],
+      "explain": "C'est la phrase du professeur : le verbe dépouillé est {ar|الثُّلَاثِيُّ} (de trois lettres) ou {ar|الرُّبَاعِيُّ} (de quatre lettres). {ar|الْمَزِيدُ} est l'autre grande famille, celle des verbes augmentés."
+    },
+    {
+      "id": "sarf-1.l07.revue-1#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا وَزْنُ دَمْدَمَ؟",
+      "answers": [
+        "فَعْلَلَ",
+        "وَزْنُهُ فَعْلَلَ.",
+        "عَلَى وَزْنِ فَعْلَلَ.",
+        "هُوَ عَلَى وَزْنِ فَعْلَلَ.",
+        "دَمْدَمَ عَلَى وَزْنِ فَعْلَلَ.",
+        "وَزْنُ دَمْدَمَ فَعْلَلَ."
+      ],
+      "fr": "Sa mesure est « faʿlala ».",
+      "harakat": true,
+      "explain": "{ar|دَمْدَمَ} a quatre lettres de racine, {ar|د} {ar|م} {ar|د} {ar|م}, et rien d'ajouté : sa mesure est {ar|فَعْلَلَ}.",
+      "hint": "Quelle est la mesure de {ar|دَمْدَمَ} ?"
+    }
+  ]
+}

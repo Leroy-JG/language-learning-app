@@ -1,0 +1,149 @@
+{
+  "id": "sarf-1.l07.practice-3",
+  "type": "grammar",
+  "title": "L'exercice du professeur (3)",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l07.practice-3#1",
+      "type": "tip",
+      "title": "La page 2 : verbes en {ar|فَاعَلَ} et {ar|تَفَاعَلَ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La seconde page commence par **{ar|بَايَعَ}, {ar|لَاوَمَ}, {ar|تَبَايَعَ}, {ar|تَلَاوَمَ} et {ar|اِسْتَكْرَمَ}**. Dans {ar|بَايَعَ} (racine {ar|ب} {ar|ي} {ar|ع}) et {ar|لَاوَمَ} (racine {ar|ل} {ar|و} {ar|م}), l'alif ajouté est celui qui suit la 1ʳᵉ lettre ; le {ar|ي} et le {ar|و} sont des lettres de racine."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Pour un verbe en {ar|فَاعَلَ}, écris le nom d'action sur le modèle {ar|مُفَاعَلَةٌ} (le professeur donne aussi {ar|فِعَالٌ} ; cette forme dépend du verbe et n'est pas demandée ici). {ar|اِسْتَكْرَمَ} est le verbe de la carte du tome 4 : « trouver noble »."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l07.practice-3#2",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|بَايَعَ}, quelle lettre est ajoutée à la racine {ar|ب} {ar|ي} {ar|ع} ?" },
+      "choices": [ { "fr": "l'alif après le {ar|ب}" }, { "fr": "le {ar|ي}" }, { "fr": "le {ar|ع}" } ],
+      "answer": 0,
+      "explain": "La racine {ar|ب} {ar|ي} {ar|ع} est complète dans {ar|بَايَعَ} ; la seule lettre ajoutée est l'alif après le {ar|ب} : c'est la mesure {ar|فَاعَلَ}."
+    },
+    {
+      "id": "sarf-1.l07.practice-3#3",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ", "الْمَصْدَرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "بَايَعَ" },
+            { "answers": ["يُبَايِعُ"] },
+            { "answers": ["بَايِعْ"] },
+            { "answers": ["مُبَايَعَةٌ", "مُبَايَعَةً"] }
+          ]
+        },
+        {
+          "cells": [
+            { "given": "لَاوَمَ" },
+            { "answers": ["يُلَاوِمُ"] },
+            { "answers": ["لَاوِمْ"] },
+            { "answers": ["مُلَاوَمَةٌ", "مُلَاوَمَةً"] }
+          ]
+        },
+        {
+          "cells": [
+            { "given": "تَبَايَعَ" },
+            { "answers": ["يَتَبَايَعُ"] },
+            { "answers": ["تَبَايَعْ"] },
+            { "answers": ["تَبَايُعٌ", "تَبَايُعًا"] }
+          ]
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent, l'impératif et le nom d'action de chaque verbe, avec les voyelles. Pour un verbe en {ar|فَاعَلَ}, écris le nom d'action sur le modèle {ar|مُفَاعَلَةٌ}.",
+      "instruction": "Conjugue ces verbes au présent, à l'impératif et au nom d'action.",
+      "instructionAr": "صَرِّفْ هٰذِهِ الْأَفْعَالَ فِي الْمُضَارِعِ وَالْأَمْرِ وَالْمَصْدَرِ.",
+      "explain": "{ar|بَايَعَ} ({ar|فَاعَلَ}) : {ar|يُبَايِعُ}, {ar|بَايِعْ}, {ar|مُبَايَعَةٌ}. {ar|لَاوَمَ} (même mesure) : {ar|يُلَاوِمُ}, {ar|لَاوِمْ}, {ar|مُلَاوَمَةٌ}. {ar|تَبَايَعَ} ({ar|تَفَاعَلَ}) : {ar|يَتَبَايَعُ}, {ar|تَبَايَعْ}, {ar|تَبَايُعٌ}."
+    },
+    {
+      "id": "sarf-1.l07.practice-3#4",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la mesure de {ar|تَلَاوَمَ} ?" },
+      "choices": [ { "ar": "تَفَاعَلَ" }, { "ar": "فَاعَلَ" }, { "ar": "اِسْتَفْعَلَ" } ],
+      "answer": 0,
+      "explain": "{ar|تَلَاوَمَ} = {ar|ت} + {ar|لَاوَمَ} : {ar|تَفَاعَلَ}. {ar|فَاعَلَ} n'a pas de {ar|ت} devant ; {ar|اِسْتَفْعَلَ} a trois lettres ajoutées."
+    },
+    {
+      "id": "sarf-1.l07.practice-3#5",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ", "الْمَصْدَرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "تَلَاوَمَ" },
+            { "answers": ["يَتَلَاوَمُ"] },
+            { "answers": ["تَلَاوَمْ"] },
+            { "answers": ["تَلَاوُمٌ", "تَلَاوُمًا"] }
+          ]
+        },
+        {
+          "cells": [
+            { "given": "اِسْتَكْرَمَ" },
+            { "answers": ["يَسْتَكْرِمُ"] },
+            { "answers": ["اِسْتَكْرِمْ"] },
+            { "answers": ["اِسْتِكْرَامٌ", "اِسْتِكْرَامًا"] }
+          ],
+          "fr": "il a trouvé noble"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent, l'impératif et le nom d'action de chaque verbe, avec les voyelles.",
+      "instruction": "Conjugue ces verbes au présent, à l'impératif et au nom d'action.",
+      "instructionAr": "صَرِّفْ هٰذِهِ الْأَفْعَالَ فِي الْمُضَارِعِ وَالْأَمْرِ وَالْمَصْدَرِ.",
+      "explain": "{ar|تَلَاوَمَ} ({ar|تَفَاعَلَ}) : {ar|يَتَلَاوَمُ}, {ar|تَلَاوَمْ}, {ar|تَلَاوُمٌ}. {ar|اِسْتَكْرَمَ} ({ar|اِسْتَفْعَلَ}) : {ar|يَسْتَكْرِمُ}, {ar|اِسْتَكْرِمْ}, {ar|اِسْتِكْرَامٌ}."
+    },
+    {
+      "id": "sarf-1.l07.practice-3#6",
+      "type": "true_false",
+      "statement": {
+        "fr": "Le nom d'action de {ar|تَفَاعَلَ} est {ar|تَفَاعُلٌ} : la lettre avant la dernière prend une damma."
+      },
+      "answer": true,
+      "explain": "Oui : {ar|تَبَايَعَ} donne {ar|تَبَايُعٌ} et {ar|تَلَاوَمَ} donne {ar|تَلَاوُمٌ} : le {ar|ع} et le {ar|و} (avant la dernière lettre) ont une damma."
+    },
+    {
+      "id": "sarf-1.l07.practice-3#7",
+      "type": "sort",
+      "categories": [ { "ar": "فَاعَلَ" }, { "ar": "تَفَاعَلَ" }, { "ar": "اِسْتَفْعَلَ" } ],
+      "cards": [
+        { "ar": "بَايَعَ", "category": 0 },
+        { "ar": "جَالَسَ", "category": 0 },
+        { "ar": "تَلَاوَمَ", "category": 1 },
+        { "ar": "تَنَاصَرَ", "category": 1 },
+        { "ar": "اِسْتَكْرَمَ", "category": 2 },
+        { "ar": "اِسْتَفْهَمَ", "category": 2 }
+      ],
+      "instruction": "Quelle mesure ?",
+      "instructionAr": "مَا الْوَزْنُ؟",
+      "explain": "{ar|بَايَعَ} et {ar|جَالَسَ} : un alif ajouté après la 1ʳᵉ lettre. {ar|تَلَاوَمَ} et {ar|تَنَاصَرَ} : un {ar|ت} devant, et cet alif. {ar|اِسْتَكْرَمَ} et {ar|اِسْتَفْهَمَ} : l'alif de liaison, le {ar|س} et le {ar|ت} devant la racine."
+    },
+    {
+      "id": "sarf-1.l07.practice-3#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا وَزْنُ لَاوَمَ؟",
+      "answers": [
+        "فَاعَلَ",
+        "وَزْنُهُ فَاعَلَ.",
+        "عَلَى وَزْنِ فَاعَلَ.",
+        "هُوَ عَلَى وَزْنِ فَاعَلَ.",
+        "لَاوَمَ عَلَى وَزْنِ فَاعَلَ.",
+        "وَزْنُ لَاوَمَ فَاعَلَ."
+      ],
+      "fr": "Sa mesure est « fāʿala ».",
+      "harakat": true,
+      "explain": "{ar|لَاوَمَ} = {ar|ل} + un alif + {ar|و} {ar|م} : un alif ajouté après la 1ʳᵉ lettre de la racine, c'est {ar|فَاعَلَ}.",
+      "hint": "Quelle est la mesure de {ar|لَاوَمَ} ?"
+    }
+  ]
+}
