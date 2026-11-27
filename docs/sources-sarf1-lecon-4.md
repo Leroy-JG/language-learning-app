@@ -7,10 +7,8 @@ Cours bonus `sarf-1` (plan, décisions de l'utilisateur et état : `docs/sarf1-v
 ## Numéro et place dans le parcours
 
 - Dossier et id `l04` = numéro de la partie du professeur (`Introduction 4`), `number` 4 (plan `tools/sarf-1_plan.json`).
-- **Le chapitre 3 (`l03`, une lettre ajoutée) n'est pas encore écrit** : `level.json` liste pour l'instant `l01`, `l02`, `l04`.
-  Quand `l03` sera écrit, `nouveau_chapitre.py 3` l'ajoutera à la fin de la liste : **il faudra le placer à la main entre `l02` et `l04`**
-  (l'ordre de `chapters` est l'ordre d'affichage). Aucun id ni dossier ne change. Le chapitre 4 ne dépend pas du chapitre 3 :
-  les mesures à une lettre sont reprises ici en rappel (`revue-1`), comme le professeur le fait au début de sa partie 4.
+- Ce chapitre a été écrit **en parallèle** du chapitre 3 (`l03`, une lettre ajoutée, `docs/sources-sarf1-lecon-3.md`) : les deux branches ont été fusionnées ; `level.json` liste `l01`, `l02`, `l03`, `l04`.
+  Les mesures à une lettre sont reprises ici en rappel (`revue-1`), comme le professeur le fait au début de sa partie 4, sans dépendre du chapitre 3.
 - Palier d'immersion 7, comme tout le cours.
 
 ## Ce que dit le PDF
@@ -72,5 +70,5 @@ le `ت` de `اِفْتَعَلَ` « en général » (il devient `د` ou `ط`) ;
 
 ## Ce qu'il reste à faire
 
-- Chapitre 3 (`l03`) : à écrire, puis à placer entre `l02` et `l04` dans `level.json`.
+- Chapitres 5 à 9 du cours.
 - Mettre à jour `docs/sarf1-vue-densemble.md` (tableau d'état) : fait avec ce chapitre.

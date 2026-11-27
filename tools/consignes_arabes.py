@@ -165,11 +165,17 @@ CONSIGNES = {
     # sarf-1, chapitre 2 : la question du professeur (exercice 1)
     "Quelles sont les mesures de ces verbes au passé, au présent et à l'impératif ?": "مَا أَوْزَانُ هٰذِهِ الْأَفْعَالِ فِي الْمَاضِي وَالْمُضَارِعِ وَالْأَمْرِ؟",
     "Quelles sont les mesures de ce verbe au passé, au présent et à l'impératif ?": "مَا أَوْزَانُ هٰذَا الْفِعْلِ فِي الْمَاضِي وَالْمُضَارِعِ وَالْأَمْرِ؟",
+    # sarf-1, chapitre 3 : le verbe augmenté d'une lettre (l'exercice du professeur : « فِي الْمُضَارِعِ وَالْأَمْرِ وَالْمَصْدَرِ »)
+    "Quelles sont les mesures de ces verbes au passé et au présent ?": "مَا أَوْزَانُ هٰذِهِ الْأَفْعَالِ فِي الْمَاضِي وَالْمُضَارِعِ؟",
+    "Touche le verbe de la mesure {ar|فَعَّلَ}.": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ فَعَّلَ.",
+    "Touche le verbe de la mesure {ar|أَفْعَلَ}.": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ أَفْعَلَ.",
+    "Écris le présent, l'impératif et le nom d'action de ces verbes.": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ وَالْمَصْدَرَ مِنْ هٰذِهِ الْأَفْعَالِ.",
+    "Écris le présent, l'impératif et le nom d'action de ce verbe.": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ وَالْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ.",
+    "Écris le présent et l'impératif de ces verbes.": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ مِنْ هٰذِهِ الْأَفْعَالِ.",
+    "Écris le présent de chaque verbe.": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذِهِ الْأَفْعَالِ.",
     # sarf-1, chapitre 4 : les tableaux à remplir (les formes d'un verbe) et la consigne du professeur (exercice 1)
     "Écris les mesures du présent, de l'impératif et du nom d'action.": "اُكْتُبْ أَوْزَانَ الْمُضَارِعِ وَالْأَمْرِ وَالْمَصْدَرِ.",
-    "Écris le présent, l'impératif et le nom d'action de ces verbes.": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ وَالْمَصْدَرَ مِنْ هٰذِهِ الْأَفْعَالِ.",
     "Conjugue ces verbes au présent, à l'impératif et au nom d'action.": "صَرِّفْ هٰذِهِ الْأَفْعَالَ فِي الْمُضَارِعِ وَالْأَمْرِ وَالْمَصْدَرِ.",
-    "Écris le présent, l'impératif et le nom d'action de ce verbe.": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ وَالْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ.",
     "Conjugue ce verbe au présent, à l'impératif et au nom d'action.": "صَرِّفْ هٰذَا الْفِعْلَ فِي الْمُضَارِعِ وَالْأَمْرِ وَالْمَصْدَرِ.",
     "Passé, présent ou nom d'action ?": "أَمَاضٍ أَمْ مُضَارِعٌ أَمْ مَصْدَرٌ؟",
     "Touche le verbe de la mesure {ar|تَفَعَّلَ}.": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ تَفَعَّلَ.",

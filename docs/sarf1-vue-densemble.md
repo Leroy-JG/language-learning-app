@@ -127,8 +127,8 @@ Elle est dans `.claude/skills/nouvelle-lecon/SKILL.md`, § 2 untricies. En bref 
 |---|---|---|---|
 | 1 | `l01` | **écrit** | `docs/sources-sarf1-lecon-1.md` |
 | 2 | `l02` | **écrit** | `docs/sources-sarf1-lecon-2.md` |
-| 3 | `l03` | à écrire | |
-| 4 | `l04` | **écrit** (avant le chapitre 3 ; `l03` à placer entre `l02` et `l04` dans `level.json`) | `docs/sources-sarf1-lecon-4.md` |
+| 3 | `l03` | **écrit** | `docs/sources-sarf1-lecon-3.md` |
+| 4 | `l04` | **écrit** | `docs/sources-sarf1-lecon-4.md` |
 | 5 | `l05` | à écrire | |
 | 6 | `l06` | à écrire | |
 | 7 (Révision) | `l07` | à écrire | |
