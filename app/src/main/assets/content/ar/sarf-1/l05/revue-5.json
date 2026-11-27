@@ -1,0 +1,155 @@
+{
+  "id": "sarf-1.l05.revue-5",
+  "type": "review",
+  "title": "La mesure ifʿalla",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l05.revue-5#1",
+      "type": "tip",
+      "title": "Les quatre formes de {ar|اِفْعَلَّ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La mesure {ar|اِفْعَلَّ} : l'alif de liaison devant la racine, et la **dernière** lettre de la racine est doublée. Le professeur donne ses quatre formes, puis des exemples."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Nom d'action"],
+          "rows": [
+            ["{ar|اِفْعَلَّ}", "{ar|يَفْعَلُّ}", "{ar|اِفْعَلَّ}", "{ar|اِفْعِلَالٌ}"],
+            ["{ar|اِحْمَرَّ}", "{ar|يَحْمَرُّ}", "{ar|اِحْمَرَّ}", "{ar|اِحْمِرَارٌ}"],
+            ["{ar|اِبْيَضَّ}", "{ar|يَبْيَضُّ}", "{ar|اِبْيَضَّ}", "{ar|اِبْيِضَاضٌ}"]
+          ]
+        },
+        {
+          "type": "breakdown",
+          "ar": "اِحْمَرَّ",
+          "fr": "il a rougi",
+          "parts": [
+            { "ar": "اِ", "fr": "l'alif de liaison" },
+            { "ar": "حْمَ", "fr": "les deux premières lettres de la racine : {ar|ح} et {ar|م}" },
+            { "ar": "رَّ", "fr": "la dernière lettre de la racine, {ar|ر}, doublée" }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur écrit l'impératif comme le passé. Comme tout verbe doublé, il a en fait trois formes : {ar|اِحْمَرَّ}, {ar|اِحْمَرِّ} ou {ar|اِحْمَرِرْ} (tu l'as vu au chapitre 4 avec {ar|اِفْتَكَّ}). Le professeur donne aussi {ar|اِخْضَرَّ} et {ar|اِسْوَدَّ} : ils sont dans l'exercice de la fin du chapitre."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur écrit les noms d'action à l'accusatif (par exemple {ar|اِفْعِلَالًا}). Ici on les écrit au nominatif, comme sur une carte de vocabulaire : le mot est le même."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l05.revue-5#2",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ", "الْمَصْدَرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "اِفْعَلَّ" },
+            { "answers": ["يَفْعَلُّ"] },
+            { "answers": ["اِفْعَلَّ", "اِفْعَلِّ", "اِفْعَلِلْ"] },
+            { "answers": ["اِفْعِلَالٌ", "اِفْعِلَالًا"] }
+          ]
+        },
+        {
+          "cells": [
+            { "given": "اِصْفَرَّ" },
+            { "answers": ["يَصْفَرُّ"] },
+            { "answers": ["اِصْفَرَّ", "اِصْفَرِّ", "اِصْفَرِرْ"] },
+            { "answers": ["اِصْفِرَارٌ", "اِصْفِرَارًا"] }
+          ],
+          "fr": "il est devenu jaune"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris les trois formes de la mesure, puis celles du verbe, avec leurs voyelles.",
+      "instruction": "Écris les mesures du présent, de l'impératif et du nom d'action.",
+      "instructionAr": "اُكْتُبْ أَوْزَانَ الْمُضَارِعِ وَالْأَمْرِ وَالْمَصْدَرِ.",
+      "explain": "{ar|اِفْعَلَّ} : {ar|يَفْعَلُّ}, l'impératif {ar|اِفْعَلَّ} (ou {ar|اِفْعَلِّ}, {ar|اِفْعَلِلْ}), {ar|اِفْعِلَالٌ}. {ar|اِصْفَرَّ} : {ar|يَصْفَرُّ}, {ar|اِصْفَرَّ} (ou {ar|اِصْفَرِّ}, {ar|اِصْفَرِرْ}), {ar|اِصْفِرَارٌ}."
+    },
+    {
+      "id": "sarf-1.l05.revue-5#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle lettre est doublée dans {ar|اِحْمَرَّ} ?" },
+      "choices": [
+        { "fr": "la dernière lettre de la racine, {ar|ر}" },
+        { "fr": "la première lettre de la racine, {ar|ح}" },
+        { "fr": "la deuxième lettre de la racine, {ar|م}" }
+      ],
+      "answer": 0,
+      "explain": "Dans {ar|اِفْعَلَّ}, c'est la 3ᵉ lettre de la racine (le {ar|ل} de {ar|فَعَلَ}) qui est doublée : le {ar|ر} de {ar|ح} {ar|م} {ar|ر}."
+    },
+    {
+      "id": "sarf-1.l05.revue-5#4",
+      "type": "sort",
+      "categories": [ { "fr": "le passé" }, { "fr": "le présent" }, { "fr": "le nom d'action" } ],
+      "cards": [
+        { "ar": "اِحْمَرَّ", "category": 0 },
+        { "ar": "اِصْفَرَّ", "category": 0 },
+        { "ar": "يَبْيَضُّ", "category": 1 },
+        { "ar": "يَحْمَرُّ", "category": 1 },
+        { "ar": "اِصْفِرَارٌ", "category": 2 },
+        { "ar": "اِبْيِضَاضٌ", "category": 2 }
+      ],
+      "instruction": "Passé, présent ou nom d'action ?",
+      "instructionAr": "أَمَاضٍ أَمْ مُضَارِعٌ أَمْ مَصْدَرٌ؟",
+      "explain": "Le présent commence par {ar|يَ} et garde la shadda. Le nom d'action a un alif avant la dernière lettre : {ar|اِصْفِرَارٌ}, {ar|اِبْيِضَاضٌ}. Le passé est le verbe simple."
+    },
+    {
+      "id": "sarf-1.l05.revue-5#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِعْوَجَّ",
+      "answers": ["يَعْوَجُّ"],
+      "fr": "il s'est tordu (le présent de ce verbe)",
+      "harakat": true,
+      "instruction": "Écris le présent de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|اِعْوَجَّ} est sur {ar|اِفْعَلَّ} : {ar|يَ} devant, la shadda reste et la dernière lettre prend une damma : {ar|يَعْوَجُّ}."
+    },
+    {
+      "id": "sarf-1.l05.revue-5#6",
+      "type": "true_false",
+      "statement": { "fr": "Au présent, la mesure {ar|اِفْعَلَّ} garde la shadda : {ar|يَفْعَلُّ}." },
+      "answer": true,
+      "explain": "Oui : {ar|يَحْمَرُّ}, {ar|يَخْضَرُّ}… la dernière lettre reste doublée, avec une damma."
+    },
+    {
+      "id": "sarf-1.l05.revue-5#7",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom d'action de {ar|اِصْفَرَّ} ?" },
+      "choices": [ { "ar": "اِصْفِرَارٌ" }, { "ar": "يَصْفَرُّ" }, { "ar": "اِصْفَرِّ" } ],
+      "answer": 0,
+      "explain": "Le modèle est {ar|اِفْعِلَالٌ} : une kasra sous la 2ᵉ lettre du passé et un alif avant la dernière lettre. {ar|يَصْفَرُّ} est le présent ; {ar|اِصْفَرِّ} est l'impératif."
+    },
+    {
+      "id": "sarf-1.l05.revue-5#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِعْوَجَّ",
+      "answers": ["اِعْوِجَاجٌ", "اِعْوِجَاجًا"],
+      "fr": "la courbure, le fait d'être tordu (le nom d'action de ce verbe)",
+      "harakat": true,
+      "instruction": "Écris le nom d'action de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Le modèle est {ar|اِفْعِلَالٌ} : {ar|اِعْوِجَاجٌ}, avec un alif avant la dernière lettre."
+    },
+    {
+      "id": "sarf-1.l05.revue-5#9",
+      "type": "spot",
+      "instruction": "Touche les verbes de la mesure {ar|اِفْعَلَّ}.",
+      "instructionAr": "عَيِّنِ الْأَفْعَالَ الَّتِي عَلَى وَزْنِ اِفْعَلَّ.",
+      "words": ["اِحْمَرَّ", "أَحْمَرُ", "اِصْفَرَّ", "أَصْفَرُ"],
+      "answers": [0, 2],
+      "fr": "il a rougi, rouge, il a jauni, jaune",
+      "explain": "{ar|اِحْمَرَّ} et {ar|اِصْفَرَّ} sont des verbes (l'alif de liaison, la dernière lettre doublée). {ar|أَحْمَرُ} et {ar|أَصْفَرُ} sont des adjectifs de couleur."
+    }
+  ]
+}

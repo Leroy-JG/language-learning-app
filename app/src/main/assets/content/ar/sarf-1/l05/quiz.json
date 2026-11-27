@@ -1,0 +1,149 @@
+{
+  "id": "sarf-1.l05.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l05.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Combien de lettres ajoute-t-on à la racine dans {ar|تَفَاعَلَ} ?" },
+      "choices": [ { "fr": "deux : le {ar|ت} et l'alif" }, { "fr": "une seule" }, { "fr": "trois" } ],
+      "answer": 0,
+      "explain": "{ar|تَقَاتَلَ} = {ar|ت} devant et un alif après la 1ʳᵉ lettre de la racine : deux lettres ajoutées."
+    },
+    {
+      "id": "sarf-1.l05.quiz#2",
+      "type": "sort",
+      "categories": [ { "ar": "تَفَاعَلَ" }, { "ar": "اِفْعَلَّ" }, { "ar": "اِسْتَفْعَلَ" } ],
+      "cards": [
+        { "ar": "تَقَاتَلَ", "category": 0 },
+        { "ar": "تَغَافَلَ", "category": 0 },
+        { "ar": "اِصْفَرَّ", "category": 1 },
+        { "ar": "اِعْوَجَّ", "category": 1 },
+        { "ar": "اِسْتَحْسَنَ", "category": 2 },
+        { "ar": "اِسْتَكْرَمَ", "category": 2 }
+      ],
+      "instruction": "Quelle mesure ?",
+      "instructionAr": "مَا الْوَزْنُ؟",
+      "explain": "{ar|تَقَاتَلَ} et {ar|تَغَافَلَ} : un {ar|ت} devant et un alif. {ar|اِصْفَرَّ} et {ar|اِعْوَجَّ} : la dernière lettre est doublée. {ar|اِسْتَحْسَنَ} et {ar|اِسْتَكْرَمَ} : l'alif de liaison, le {ar|س} et le {ar|ت}."
+    },
+    {
+      "id": "sarf-1.l05.quiz#3",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا وَزْنُ تَعَاوَنَ؟",
+      "answers": [
+        "تَفَاعَلَ",
+        "وَزْنُهُ تَفَاعَلَ.",
+        "عَلَى وَزْنِ تَفَاعَلَ.",
+        "هُوَ عَلَى وَزْنِ تَفَاعَلَ.",
+        "تَعَاوَنَ عَلَى وَزْنِ تَفَاعَلَ."
+      ],
+      "fr": "Sa mesure est « tafāʿala ».",
+      "explain": "{ar|تَعَاوَنَ} = {ar|ت} + {ar|فَاعَلَ} avec la racine {ar|ع} {ar|و} {ar|ن} : {ar|تَفَاعَلَ}."
+    },
+    {
+      "id": "sarf-1.l05.quiz#4",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ", "الْمَصْدَرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "تَنَاصَرَ" },
+            { "answers": ["يَتَنَاصَرُ"] },
+            { "answers": ["تَنَاصَرْ"] },
+            { "answers": ["تَنَاصُرٌ", "تَنَاصُرًا"] }
+          ],
+          "fr": "ils se sont soutenus"
+        },
+        {
+          "cells": [
+            { "given": "اِبْيَضَّ" },
+            { "answers": ["يَبْيَضُّ"] },
+            { "answers": ["اِبْيَضَّ", "اِبْيَضِّ", "اِبْيَضِضْ"] },
+            { "answers": ["اِبْيِضَاضٌ", "اِبْيِضَاضًا"] }
+          ],
+          "fr": "il a blanchi"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent, l'impératif et le nom d'action de chaque verbe, avec les voyelles.",
+      "instruction": "Écris le présent, l'impératif et le nom d'action de ces verbes.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ وَالْمَصْدَرَ مِنْ هٰذِهِ الْأَفْعَالِ.",
+      "explain": "{ar|تَنَاصَرَ} est sur {ar|تَفَاعَلَ} : {ar|يَتَنَاصَرُ}, {ar|تَنَاصَرْ}, {ar|تَنَاصُرٌ}. {ar|اِبْيَضَّ} est sur {ar|اِفْعَلَّ} : {ar|يَبْيَضُّ}, {ar|اِبْيَضَّ} (ou {ar|اِبْيَضِّ}, {ar|اِبْيَضِضْ}), {ar|اِبْيِضَاضٌ}."
+    },
+    {
+      "id": "sarf-1.l05.quiz#5",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi le présent de {ar|اِسْتَفْعَلَ} n'a-t-il pas de damma ?" },
+      "choices": [
+        { "fr": "Parce que son passé a six lettres, et non quatre" },
+        { "fr": "Parce que c'est un verbe de demande" },
+        { "fr": "Parce qu'il commence par une hamza de liaison" }
+      ],
+      "answer": 0,
+      "explain": "On met une damma quand le passé a quatre lettres ; {ar|اِسْتَفْعَلَ} en a six : {ar|يَسْتَفْعِلُ}. {ar|أَفْعَلَ} commence aussi par une hamza, mais il a quatre lettres : {ar|يُفْعِلُ}."
+    },
+    {
+      "id": "sarf-1.l05.quiz#6",
+      "type": "true_false",
+      "statement": { "fr": "{ar|اِحْمَرَّ} et {ar|اِصْفَرَّ} sont tous deux de la mesure {ar|اِفْعَلَّ}." },
+      "answer": true,
+      "explain": "Ils ont l'alif de liaison devant leur racine ({ar|ح} {ar|م} {ar|ر} et {ar|ص} {ar|ف} {ar|ر}) et la dernière lettre doublée."
+    },
+    {
+      "id": "sarf-1.l05.quiz#7",
+      "type": "question",
+      "prompt": { "ar": "مَا مُضَارِعُ تَقَاتَلَ؟" },
+      "choices": [ { "ar": "يَتَقَاتَلُ" }, { "ar": "يُقَاتِلُ" }, { "ar": "يَقْتَتِلُ" } ],
+      "answer": 0,
+      "hint": "Quel est le présent de {ar|تَقَاتَلَ} ?",
+      "explain": "{ar|يَتَقَاتَلُ} est le présent de {ar|تَقَاتَلَ} (ils se battent entre eux). {ar|يُقَاتِلُ} est celui de {ar|قَاتَلَ} (il combat) et {ar|يَقْتَتِلُ} celui de {ar|اِقْتَتَلَ}."
+    },
+    {
+      "id": "sarf-1.l05.quiz#8",
+      "type": "question",
+      "prompt": { "fr": "Quel sens de {ar|تَفَاعَلَ} y a-t-il dans {ar|تَغَافَلَ زَيْدٌ} ?" },
+      "choices": [ { "fr": "faire semblant" }, { "fr": "la participation de plusieurs personnes" }, { "fr": "la demande" } ],
+      "answer": 0,
+      "explain": "Zayd fait le distrait : c'est le fait de faire semblant. La participation de plusieurs personnes, c'est {ar|تَقَاتَلَ} ou {ar|تَعَاوَنَ}."
+    },
+    {
+      "id": "sarf-1.l05.quiz#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَغَافَلَ",
+      "answers": ["تَغَافُلٌ", "تَغَافُلًا"],
+      "fr": "le fait de faire le distrait (le nom d'action de ce verbe)",
+      "harakat": true,
+      "instruction": "Écris le nom d'action de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Le modèle est {ar|تَفَاعُلٌ} : une damma sur la lettre avant la dernière, {ar|تَغَافُلٌ}."
+    },
+    {
+      "id": "sarf-1.l05.quiz#10",
+      "type": "true_false",
+      "statement": { "fr": "{ar|اِسْتَعْلَمَ} dit qu'on demande à savoir : c'est le sens de la demande de {ar|اِسْتَفْعَلَ}." },
+      "answer": true,
+      "explain": "{ar|عَلِمَ} (savoir) donne {ar|اِسْتَعْلَمَ} (demander à savoir, se renseigner), comme {ar|فَهِمَ} donne {ar|اِسْتَفْهَمَ}."
+    },
+    {
+      "id": "sarf-1.l05.quiz#11",
+      "type": "spot",
+      "instruction": "Touche le verbe de la mesure {ar|اِفْعَلَّ}.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ اِفْعَلَّ.",
+      "words": ["اِحْمَرَّ", "اِسْتَحْسَنَ", "تَقَاتَلَ", "تَعَلَّمَ"],
+      "answers": [0],
+      "fr": "il a rougi, il a trouvé bien, ils se sont combattus, il a appris",
+      "explain": "{ar|اِحْمَرَّ} : l'alif de liaison devant la racine et le {ar|ر} final doublé. {ar|اِسْتَحْسَنَ} est sur {ar|اِسْتَفْعَلَ}, {ar|تَقَاتَلَ} sur {ar|تَفَاعَلَ} et {ar|تَعَلَّمَ} sur {ar|تَفَعَّلَ}."
+    },
+    {
+      "id": "sarf-1.l05.quiz#12",
+      "type": "order",
+      "fr": "C'est le verbe dont la racine a trois lettres.",
+      "answers": [["هُوَ", "الْفِعْلُ", "الَّذِي", "أَصْلُهُ", "ثَلَاثَةُ", "أَحْرُفٍ"]],
+      "punctuation": "."
+    }
+  ]
+}
