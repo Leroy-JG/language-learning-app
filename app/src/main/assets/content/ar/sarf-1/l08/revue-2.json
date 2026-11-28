@@ -1,0 +1,119 @@
+{
+  "id": "sarf-1.l08.revue-2",
+  "type": "review",
+  "title": "Le nom dépouillé et le nom augmenté",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l08.revue-2#1",
+      "type": "tip",
+      "title": "Deux sortes de noms",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Comme les verbes, les noms se partagent en deux familles. Le professeur trace un arbre : le nom est dépouillé ou augmenté."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْمُجَرَّدُ: الَّذِي لَيْسَ فِيهِ حَرْفٌ زَائِدٌ.",
+          "fr": "Le dépouillé est celui qui n'a aucune lettre ajoutée."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْمَزِيدُ: الَّذِي فِيهِ حَرْفٌ زَائِدٌ أَوْ أَكْثَرُ.",
+          "fr": "L'augmenté est celui qui a une lettre ajoutée ou plus."
+        },
+        {
+          "type": "table",
+          "header": ["Nom", "Ses lettres", "Lettres ajoutées", "Sorte"],
+          "rows": [
+            ["{ar|دَرْسٌ} (une leçon)", "{ar|د} {ar|ر} {ar|س}", "aucune", "dépouillé"],
+            ["{ar|مَدْرَسَةٌ} (une école)", "{ar|م} {ar|د} {ar|ر} {ar|س} {ar|ة}", "{ar|م} et {ar|ة}", "augmenté"],
+            ["{ar|كِتَابٌ} (un livre)", "{ar|ك} {ar|ت} {ar|ا} {ar|ب}", "l'alif", "augmenté"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le tanwin n'est pas une lettre, et l'article non plus : {ar|دَرْسٌ} et {ar|الدَّرْسُ} ont trois lettres. Le tāʾ marbūṭa ({ar|ة}) final compte comme une lettre ajoutée."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l08.revue-2#2",
+      "type": "question",
+      "prompt": { "fr": "Combien de lettres a {ar|دَرْسٌ} ?" },
+      "choices": [ { "fr": "trois" }, { "fr": "quatre" }, { "fr": "cinq" } ],
+      "answer": 0,
+      "explain": "{ar|د} {ar|ر} {ar|س} : trois lettres, toutes de la racine. Le tanwin n'est pas une lettre."
+    },
+    {
+      "id": "sarf-1.l08.revue-2#3",
+      "type": "sort",
+      "categories": [ { "ar": "مُجَرَّدٌ" }, { "ar": "مَزِيدٌ فِيهِ" } ],
+      "cards": [
+        { "ar": "دَرْسٌ", "category": 0 },
+        { "ar": "قَلَمٌ", "category": 0 },
+        { "ar": "رَجُلٌ", "category": 0 },
+        { "ar": "كِتَابٌ", "category": 1 },
+        { "ar": "مَكْتَبٌ", "category": 1 },
+        { "ar": "مَدْرَسَةٌ", "category": 1 }
+      ],
+      "instruction": "Dépouillé ou augmenté ?",
+      "instructionAr": "أَمُجَرَّدٌ أَمْ مَزِيدٌ فِيهِ؟",
+      "explain": "{ar|دَرْسٌ}, {ar|قَلَمٌ}, {ar|رَجُلٌ} : trois lettres de la racine, rien d'ajouté. {ar|كِتَابٌ} a un alif ajouté, {ar|مَكْتَبٌ} un {ar|م}, {ar|مَدْرَسَةٌ} un {ar|م} et un {ar|ة}."
+    },
+    {
+      "id": "sarf-1.l08.revue-2#4",
+      "type": "question",
+      "prompt": { "fr": "Quelles lettres sont ajoutées dans {ar|مَدْرَسَةٌ} ?" },
+      "choices": [ { "fr": "le {ar|م} et le {ar|ة}" }, { "fr": "le {ar|م} seulement" }, { "fr": "le {ar|د} et le {ar|س}" } ],
+      "answer": 0,
+      "explain": "La racine est {ar|د} {ar|ر} {ar|س} ; on y ajoute le {ar|م} au début et le {ar|ة} à la fin : {ar|مَدْرَسَةٌ}."
+    },
+    {
+      "id": "sarf-1.l08.revue-2#5",
+      "type": "fill_gap",
+      "sentence": "مَدْرَسَةٌ اسْمٌ {0} فِيهِ.",
+      "fr": "« Madrasa » est un nom augmenté.",
+      "gaps": [ { "answers": ["مَزِيدٌ"] } ],
+      "options": ["مَزِيدٌ", "مُجَرَّدٌ", "جَامِدٌ"],
+      "explain": "Le professeur dit {ar|الِاسْمُ الْمَزِيدُ فِيهِ} : le nom auquel on a ajouté une ou plusieurs lettres."
+    },
+    {
+      "id": "sarf-1.l08.revue-2#6",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|دَرْسٌ}, le tanwin est une lettre ajoutée." },
+      "answer": false,
+      "explain": "Le tanwin n'est pas une lettre du mot : {ar|دَرْسٌ} a trois lettres et il est dépouillé."
+    },
+    {
+      "id": "sarf-1.l08.revue-2#7",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|كِتَابٌ} est-il un nom augmenté ?" },
+      "choices": [
+        { "fr": "parce qu'il a un alif ajouté à sa racine" },
+        { "fr": "parce qu'il a trois lettres" },
+        { "fr": "parce qu'il n'est tiré d'aucun mot" }
+      ],
+      "answer": 0,
+      "explain": "{ar|كِتَابٌ} = {ar|ك} {ar|ت} {ar|ب} + un alif : une lettre ajoutée. Le nombre de lettres ne suffit pas à décider."
+    },
+    {
+      "id": "sarf-1.l08.revue-2#8",
+      "type": "order",
+      "fr": "Madrasa est un nom augmenté.",
+      "answers": [["مَدْرَسَةٌ", "اسْمٌ", "مَزِيدٌ", "فِيهِ"]],
+      "punctuation": "."
+    },
+    {
+      "id": "sarf-1.l08.revue-2#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Dépouillé de toute lettre ajoutée.",
+      "answers": ["مُجَرَّدٌ"],
+      "explain": "{ar|مُجَرَّدٌ} : dépouillé. Le contraire est {ar|مَزِيدٌ فِيهِ}."
+    }
+  ]
+}

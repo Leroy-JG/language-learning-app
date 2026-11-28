@@ -124,6 +124,10 @@ CONSIGNES = {
     "Ce nom prend-il une lettre ou une marque de base ?": "أَيُعْرَبُ هٰذَا الِاسْمُ بِالْحُرُوفِ أَمْ بِالْعَلَامَاتِ الْأَصْلِيَّةِ؟",
     # ---- tome 4, chapitre 2 (palier 5) : seuls les termes enseignés au tome 3 ou dans le chapitre, avant l'exercice
     "Dépouillé ou augmenté ?": "أَمُجَرَّدٌ أَمْ مَزِيدٌ فِيهِ؟",
+    # ---- sarf-1, chapitre 8 : le nom jāmid et le nom mushtaq (termes enseignés dans le chapitre, avant l'exercice)
+    "Jāmid ou mushtaq ?": "أَجَامِدٌ أَمْ مُشْتَقٌّ؟",
+    "Touche le nom jāmid.": "عَيِّنِ الِاسْمَ الْجَامِدَ.",
+    "Touche le nom non dérivé.": "عَيِّنِ الِاسْمَ الْجَامِدَ.",
     "Participe actif ou participe passif ?": "أَفَاعِلٌ أَمْ مَفْعُولٌ؟",
     "La demande ou la réponse ?": "أَطَلَبٌ هٰذَا أَمْ جَوَابٌ؟",
     "Quelle mesure ?": "مَا الْوَزْنُ؟",

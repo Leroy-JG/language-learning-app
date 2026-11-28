@@ -1,0 +1,130 @@
+{
+  "id": "sarf-1.l08.grammar-3",
+  "type": "grammar",
+  "title": "Le nom qui n'est tiré d'aucun mot",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l08.grammar-3#1",
+      "type": "tip",
+      "title": "Un deuxième classement : l'origine",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur classe aussi le nom selon son origine. Ce deuxième classement est différent du premier (dépouillé ou augmenté)."
+        },
+        {
+          "type": "resume",
+          "ar": "الِاسْمُ بِاعْتِبَارِ أَصْلِهِ يَنْقَسِمُ إِلَى قِسْمَيْنِ: الْجَامِدِ وَالْمُشْتَقِّ.",
+          "fr": "Le nom, du point de vue de son origine, se partage en deux : le non dérivé et le dérivé."
+        },
+        {
+          "type": "resume",
+          "ar": "التَّعْرِيفُ: هُوَ الَّذِي لَمْ يُؤْخَذْ مِنْ كَلِمَةٍ أُخْرَى.",
+          "fr": "Définition : le jāmid est celui qui n'est pris d'aucun autre mot."
+        },
+        {
+          "type": "resume",
+          "ar": "الْجَامِدُ يَدُلُّ عَلَى شَيْءٍ وَاحِدٍ، وَهُوَ الذَّاتُ أَوِ الْحَدَثُ.",
+          "fr": "Le jāmid indique une seule chose : l'être (la personne ou la chose) ou l'action."
+        },
+        {
+          "type": "table",
+          "header": ["Mot des phrases", "Sens"],
+          "rows": [
+            ["{ar|بِاعْتِبَارِ أَصْلِهِ}", "du point de vue de son origine"],
+            ["{ar|يَنْقَسِمُ إِلَى}", "se partage en"],
+            ["{ar|يُؤْخَذُ مِنْ}", "est pris de (verbe au passif)"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l08.grammar-3#2",
+      "type": "tip",
+      "title": "Les exemples du professeur",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Nom jāmid", "Sens", "Ce qu'il indique"],
+          "rows": [
+            ["{ar|رَجُلٌ}", "un homme", "un être"],
+            ["{ar|شَجَرٌ}", "des arbres (nom collectif)", "des êtres"],
+            ["{ar|بَقَرٌ}", "des bovins (nom collectif)", "des êtres"],
+            ["{ar|دَرْسٌ}", "une étude (l'action d'étudier)", "une action"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "{ar|دَرْسٌ} est un nom d'action. Dans son arbre, le professeur le met du côté des noms jāmid, et {ar|مَدْرَسَةٌ} du côté des noms dérivés."
+        },
+        {
+          "type": "note",
+          "text": "Un nom jāmid indique seulement l'être ou l'action dont il parle : il n'ajoute aucune qualité."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l08.grammar-3#3",
+      "type": "question",
+      "prompt": { "fr": "Qu'est-ce qu'un nom {ar|جَامِدٌ} ?" },
+      "choices": [
+        { "fr": "un nom qui n'est pris d'aucun autre mot" },
+        { "fr": "un nom tiré d'un verbe" },
+        { "fr": "un nom qui a une lettre ajoutée" }
+      ],
+      "answer": 0,
+      "explain": "{ar|هُوَ الَّذِي لَمْ يُؤْخَذْ مِنْ كَلِمَةٍ أُخْرَى}. Les deux autres réponses décrivent le dérivé et l'augmenté."
+    },
+    {
+      "id": "sarf-1.l08.grammar-3#4",
+      "type": "fill_gap",
+      "sentence": "الْجَامِدُ هُوَ الَّذِي لَمْ {0} مِنْ كَلِمَةٍ أُخْرَى.",
+      "fr": "Le jāmid est celui qui n'a été pris d'aucun autre mot.",
+      "gaps": [ { "answers": ["يُؤْخَذْ"] } ],
+      "options": ["يُؤْخَذْ", "يَأْخُذْ", "يَكْتُبْ"],
+      "explain": "{ar|لَمْ يُؤْخَذْ} : il n'a pas été pris (passif). {ar|يَأْخُذْ} serait actif : « il n'a pas pris »."
+    },
+    {
+      "id": "sarf-1.l08.grammar-3#5",
+      "type": "true_false",
+      "statement": { "fr": "Un nom jāmid indique une seule chose : un être ou une action." },
+      "answer": true,
+      "explain": "{ar|يَدُلُّ عَلَى شَيْءٍ وَاحِدٍ، وَهُوَ الذَّاتُ أَوِ الْحَدَثُ}."
+    },
+    {
+      "id": "sarf-1.l08.grammar-3#6",
+      "type": "spot",
+      "instruction": "Touche le nom non dérivé.",
+      "instructionAr": "عَيِّنِ الِاسْمَ الْجَامِدَ.",
+      "words": ["كَاتِبٌ", "رَجُلٌ", "مَكْتُوبٌ"],
+      "answers": [1],
+      "explain": "{ar|رَجُلٌ} n'est pris d'aucun autre mot : c'est un jāmid. {ar|كَاتِبٌ} et {ar|مَكْتُوبٌ} sont tirés de {ar|كَتَبَ}."
+    },
+    {
+      "id": "sarf-1.l08.grammar-3#7",
+      "type": "question",
+      "prompt": { "fr": "Que peut indiquer un nom jāmid ?" },
+      "choices": [ { "fr": "un être ou une action" }, { "fr": "un être et sa qualité" }, { "fr": "un lieu ou un outil" } ],
+      "answer": 0,
+      "explain": "Le jāmid indique {ar|الذَّاتُ أَوِ الْحَدَثُ}. Un être et sa qualité : c'est ce que dit le nom dérivé (page suivante)."
+    },
+    {
+      "id": "sarf-1.l08.grammar-3#8",
+      "type": "order",
+      "fr": "Le jāmid indique une seule chose.",
+      "answers": [["الْجَامِدُ", "يَدُلُّ", "عَلَى", "شَيْءٍ", "وَاحِدٍ"]],
+      "punctuation": "."
+    },
+    {
+      "id": "sarf-1.l08.grammar-3#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Un nom non dérivé (qui n'est pris d'aucun autre mot).",
+      "answers": ["جَامِدٌ"],
+      "explain": "{ar|جَامِدٌ} : non dérivé, figé."
+    }
+  ]
+}
