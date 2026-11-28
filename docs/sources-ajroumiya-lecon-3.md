@@ -64,7 +64,7 @@ du cours `sarf-1` et des chapitres 1 et 2 de ce cours est considéré comme ense
   l'accusatif, et prend **`الْفَتَى`** (kasra sous-entendue, impossibilité) pour le génitif.
 - **Hadith de la page 6** (`الْبِكْرُ تُسْتَأْمَرُ وَالْأَيِّمُ تُعْرِبُ…`) : le texte vocalisé n'est pas assez sûr pour être cité de mémoire ; il n'est pas repris (le sens littéral est donné par `أَعْرَبَ زَيْدٌ عَنْ حَاجَتِهِ`).
   `أَيِّمٌ` (dans le tableau de vocabulaire) n'a pas de carte, pour la même raison.
-- **Troisième condition du manqūṣ** : l'exemple de la diapositive (page 14) est peu lisible ; on prend `ظَبْيٌ` (yā' précédé d'un sukūn), exemple sûr.
+- **Troisième condition du manqūṣ** : l'exemple de la diapositive (page 14) est écrit `هَدْيٌّ` avec une marque ambiguë sur le yā' (shadda ?) ; on prend `ظَبْيٌ` (yā' précédé d'un sukūn), exemple sûr, et le tip le dit.
 - **`الْجَوَارِي` → `جَوَارٍ`** (page 15) : ce pluriel est un diptote (chapitre 8) ; seul `الْقَاضِي` → `قَاضٍ` est repris.
 - **Précision ajoutée, certaine** : le yā' du manqūṣ indéfini n'est supprimé qu'au nominatif et au génitif (`قَاضٍ`) ; à l'accusatif il reste (`قَاضِيًا`). La diapositive dit seulement « il est supprimé ».
 - **`جَمِيعُ الْحَرَكَةِ`** (page 16) : on écrit `جَمِيعُ الْحَرَكَاتِ`. **`الْمُنَاسَبَةُ هُوَ`** : on écrit `هِيَ`.
@@ -77,4 +77,14 @@ du cours `sarf-1` et des chapitres 1 et 2 de ce cours est considéré comme ense
 
 ## Relecture
 
-(à compléter après les trois relectures)
+Trois relecteurs indépendants (arabe ; exercices ; français, pédagogie et fidélité aux PDF), chaque remarque vérifiée sur la diapositive.
+
+- **Arabe** : aucune erreur certaine. Reprise : la cause de la convenance se lit `اشْتِغَالُ الْمَحَلِّ بِالْحَرَكَةِ الْمُنَاسِبَةِ` (et non `بِحَرَكَةِ الْمُنَاسَبَةِ`), pastilles, note et traductions alignées. **Écartée** : ajouter `بِلَنْ`
+  à l'analyse de `يَسْعَى` (la diapositive de la page 13 ne l'a pas). « Sept sortes » de noms invariables devient « le professeur cite sept sortes ».
+- **Exercices** : aucune erreur de fond. Reprises : le choix « nom » n'est plus proposé comme fonction d'un complément d'objet ou d'un sujet (seul le génitif a la formule `اِسْمٌ`) ; énoncé du `spot` de `practice-3`
+  (« le mot qui contient le pronom ») ; la question sur la lourdeur précise « au nominatif ».
+- **Français et pédagogie** : reprises : « le `ي` de “mon” demande une kasra » dit « après un nom au singulier » (le duel et le pluriel masculin sain, vus au tome 3, font autrement) ; la marque de base de chaque cas
+  est dite dans `grammar-9` ; « invariable sur la fatha » est expliqué dès `grammar-7` ; « sujet de la phrase nominale » à la place de « sujet » pour `عَلَى الِابْتِدَاءِ` ; « la place est occupée » partout ;
+  la carte `w:munasaba-2` (« l'accord d'une voyelle avec la lettre qui suit ») ; le sukūn n'est pas une voyelle (`grammar-8`) ; « y prononcer de voyelle » (`grammar-4`). **Écartée** : un relecteur lisait `هَدْيٌ` sur la page 14
+  (la marque sur le yā' est en réalité ambiguë : on garde `ظَبْيٌ`). Mots de la leçon 3 sans carte : `مَحَلٌّ`, `نَطَقَ`, `قَدَّرَ`, `مُنَاسِبٌ` sont déjà des cartes d'autres chapitres ; `نَابَ عَنْ`, `اشْتَرَكَ`,
+  `تَسَفَّلَ`, `مَخْصُوصٌ`, `أَصْلِيٌّ`, `قَطْعٌ` (leçon 4) sont laissés au chapitre 4.
