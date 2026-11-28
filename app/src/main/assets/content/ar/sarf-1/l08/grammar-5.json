@@ -1,0 +1,157 @@
+{
+  "id": "sarf-1.l08.grammar-5",
+  "type": "grammar",
+  "title": "Les sept noms dérivés",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l08.grammar-5#1",
+      "type": "tip",
+      "title": "D'où viennent les noms dérivés ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne la définition des noms dérivés, puis leur liste : il y en a sept sortes."
+        },
+        {
+          "type": "resume",
+          "ar": "التَّعْرِيفُ: أَسْمَاءٌ أُخِذَتْ مِنْ كَلِمَةٍ أُخْرَى (الْمَصْدَرُ) لِمُنَاسَبَةٍ بَيْنَهُمَا فِي الْمَعْنَى.",
+          "fr": "Ce sont des noms pris d'un autre mot, le nom d'action, à cause d'un rapport de sens entre eux."
+        },
+        {
+          "type": "note",
+          "text": "Les grammairiens ne sont pas tous d'accord sur l'origine des dérivés : le nom d'action pour l'école de Basra, le verbe pour celle de Kūfa. Le professeur suit ici le premier avis ; au tome 3, on disait simplement « tiré du verbe »."
+        },
+        {
+          "type": "table",
+          "header": ["N°", "Sorte de nom", "Exemple", "Sens"],
+          "rows": [
+            ["1", "{ar|اِسْمُ الْفَاعِلِ}", "{ar|كَاتِبٌ}", "celui qui écrit"],
+            ["2", "{ar|اِسْمُ الْمَفْعُولِ}", "{ar|مَكْتُوبٌ}", "ce qui est écrit"],
+            ["3", "{ar|اِسْمُ الْمَكَانِ وَالزَّمَانِ}", "{ar|مَكْتَبٌ}", "un bureau (où l'on écrit)"],
+            ["4", "{ar|اِسْمُ الْآلَةِ}", "{ar|مِكْنَسَةٌ}", "un balai"],
+            ["5", "{ar|الصِّفَةُ الْمُشَبَّهَةُ}", "{ar|جَمِيلٌ}", "beau"],
+            ["6", "{ar|صِيَغُ الْمُبَالَغَةِ}", "{ar|جَبَّارٌ}", "très puissant"],
+            ["7", "{ar|اِسْمُ التَّفْضِيلِ}", "{ar|أَجْمَلُ}", "plus beau"]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "لِكُلِّ نَوْعٍ مِنْ هٰذِهِ الْأَسْمَاءِ أَوْزَانٌ مُعَيَّنَةٌ.",
+          "fr": "Chaque sorte de ces noms a des mesures déterminées."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l08.grammar-5#2",
+      "type": "question",
+      "prompt": { "fr": "Combien de sortes de noms dérivés le professeur donne-t-il ?" },
+      "choices": [ { "fr": "cinq" }, { "fr": "six" }, { "fr": "sept" } ],
+      "answer": 2,
+      "explain": "{ar|سَبْعَةُ أَنْوَاعٍ} : le participe actif, le participe passif, le nom de lieu et de temps, le nom d'outil, l'adjectif assimilé, la forme d'intensité et le nom de supériorité."
+    },
+    {
+      "id": "sarf-1.l08.grammar-5#3",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:ism-fail", "w:ism-mafuul", "w:ism-makan", "w:ism-ala"]
+    },
+    {
+      "id": "sarf-1.l08.grammar-5#4",
+      "type": "question",
+      "prompt": { "fr": "Quelle sorte de nom est {ar|جَمِيلٌ} ?" },
+      "choices": [ { "ar": "الصِّفَةُ الْمُشَبَّهَةُ" }, { "ar": "اِسْمُ الْفَاعِلِ" }, { "ar": "اِسْمُ التَّفْضِيلِ" } ],
+      "answer": 0,
+      "explain": "{ar|جَمِيلٌ} (beau) dit une qualité qui dure : c'est l'adjectif assimilé. Le comparatif serait {ar|أَجْمَلُ}."
+    },
+    {
+      "id": "sarf-1.l08.grammar-5#5",
+      "type": "sort",
+      "categories": [ { "ar": "اِسْمُ الْفَاعِلِ" }, { "ar": "اِسْمُ الْمَفْعُولِ" }, { "ar": "اِسْمُ الْمَكَانِ" } ],
+      "cards": [
+        { "ar": "كَاتِبٌ", "category": 0 },
+        { "ar": "جَالِسٌ", "category": 0 },
+        { "ar": "مَكْتُوبٌ", "category": 1 },
+        { "ar": "مَفْتُوحٌ", "category": 1 },
+        { "ar": "مَكْتَبٌ", "category": 2 },
+        { "ar": "مَدْرَسَةٌ", "category": 2 }
+      ],
+      "instruction": "Quelle sorte de nom ?",
+      "explain": "{ar|كَاتِبٌ}, {ar|جَالِسٌ} : celui qui fait. {ar|مَكْتُوبٌ}, {ar|مَفْتُوحٌ} : ce qui subit. {ar|مَكْتَبٌ}, {ar|مَدْرَسَةٌ} : le lieu de l'action."
+    },
+    {
+      "id": "sarf-1.l08.grammar-5#6",
+      "type": "tip",
+      "title": "Les mesures de ces exemples",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur annonce que chaque sorte a ses mesures, sans les donner ici. Tu connais déjà celles de ses sept exemples :"
+        },
+        {
+          "type": "table",
+          "header": ["Exemple", "Mesure", "Où tu l'as vue"],
+          "rows": [
+            ["{ar|كَاتِبٌ}", "{ar|فَاعِلٌ}", "tome 3, chapitre 4"],
+            ["{ar|مَكْتُوبٌ}", "{ar|مَفْعُولٌ}", "tome 3, chapitre 4"],
+            ["{ar|مَكْتَبٌ}", "{ar|مَفْعَلٌ}", "tome 3, chapitre 6"],
+            ["{ar|مِكْنَسَةٌ}", "{ar|مِفْعَلَةٌ}", "tome 3, chapitre 7"],
+            ["{ar|جَمِيلٌ}", "{ar|فَعِيلٌ}", "tome 4, chapitre 6 (avec {ar|سَمِيعٌ})"],
+            ["{ar|جَبَّارٌ}", "{ar|فَعَّالٌ}", "tome 4, chapitre 6"],
+            ["{ar|أَجْمَلُ}", "{ar|أَفْعَلُ}", "tome 2, chapitre 3"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Une même mesure peut servir à deux sortes de noms : {ar|فَعِيلٌ} est celle de l'adjectif assimilé {ar|جَمِيلٌ}, mais aussi d'une forme d'intensité comme {ar|سَمِيعٌ} (tome 4, chapitre 6). Chaque sorte a d'autres mesures encore : on les verra dans la suite du cours."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l08.grammar-5#7",
+      "type": "question",
+      "prompt": { "fr": "Quelle sorte de nom est {ar|جَبَّارٌ} ?" },
+      "choices": [ { "ar": "صِيَغُ الْمُبَالَغَةِ" }, { "ar": "الصِّفَةُ الْمُشَبَّهَةُ" }, { "ar": "اِسْمُ الْآلَةِ" } ],
+      "answer": 0,
+      "explain": "{ar|جَبَّارٌ} est sur la mesure {ar|فَعَّالٌ} : une forme d'intensité, qui dit l'action avec force."
+    },
+    {
+      "id": "sarf-1.l08.grammar-5#8",
+      "type": "true_false",
+      "statement": { "fr": "D'après le professeur, les sept noms dérivés sont pris du nom d'action." },
+      "answer": true,
+      "explain": "{ar|أَسْمَاءٌ أُخِذَتْ مِنْ كَلِمَةٍ أُخْرَى (الْمَصْدَرُ)} : c'est l'avis de l'école de Basra."
+    },
+    {
+      "id": "sarf-1.l08.grammar-5#9",
+      "type": "question",
+      "prompt": { "fr": "Quelle sorte de nom est {ar|أَجْمَلُ} ?" },
+      "choices": [ { "ar": "اِسْمُ التَّفْضِيلِ" }, { "ar": "اِسْمُ الْفَاعِلِ" }, { "ar": "صِيَغُ الْمُبَالَغَةِ" } ],
+      "answer": 0,
+      "explain": "{ar|أَجْمَلُ} (plus beau) est sur la mesure {ar|أَفْعَلُ} : le nom de supériorité."
+    },
+    {
+      "id": "sarf-1.l08.grammar-5#10",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا نَوْعُ كَاتِبٍ؟",
+      "answers": [
+        "اسْمُ الْفَاعِلِ",
+        "كَاتِبٌ اسْمُ الْفَاعِلِ.",
+        "هُوَ اسْمُ الْفَاعِلِ.",
+        "اسْمُ فَاعِلٍ",
+        "كَاتِبٌ اسْمُ فَاعِلٍ."
+      ],
+      "fr": "De quelle sorte de nom dérivé est « kātib » ?",
+      "explain": "{ar|كَاتِبٌ} est {ar|اِسْمُ الْفَاعِلِ}, le participe actif."
+    },
+    {
+      "id": "sarf-1.l08.grammar-5#11",
+      "type": "order",
+      "fr": "Chaque sorte de ces noms a des mesures déterminées.",
+      "answers": [["لِكُلِّ", "نَوْعٍ", "مِنْ", "هٰذِهِ", "الْأَسْمَاءِ", "أَوْزَانٌ", "مُعَيَّنَةٌ"]]
+    }
+  ]
+}

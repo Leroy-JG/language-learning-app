@@ -1,0 +1,121 @@
+{
+  "id": "sarf-1.l08.revue-1",
+  "type": "review",
+  "title": "Les noms que le sarf étudie",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l08.revue-1#1",
+      "type": "tip",
+      "title": "Ce que tu sais déjà",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au chapitre 1, tu as vu que le sarf ne s'occupe pas de tous les mots. Pour les noms, le professeur le redit en une phrase."
+        },
+        {
+          "type": "rappel",
+          "ar": "الصَّرْفُ لَا يَتَعَلَّقُ إِلَّا بِالْأَسْمَاءِ الْمُتَمَكِّنَةِ، وَأَقَلُّ مَا تُبْنَى عَلَيْهِ الْأَسْمَاءُ الْمُتَمَكِّنَةُ ثَلَاثَةُ أَحْرُفٍ.",
+          "fr": "Le sarf ne concerne que les noms variables ; la plus petite construction possible de ces noms est de trois lettres."
+        },
+        {
+          "type": "table",
+          "header": ["Mot de la phrase", "Sens"],
+          "rows": [
+            ["{ar|يَتَعَلَّقُ بِ}", "se rattacher à, concerner"],
+            ["{ar|أَقَلُّ}", "le moins, le minimum"],
+            ["{ar|تُبْنَى عَلَيْهِ}", "est construit sur lui (verbe au passif)"],
+            ["{ar|الْأَسْمَاءُ الْمُتَمَكِّنَةُ}", "les noms variables"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Cette phrase parle des noms : le sarf étudie aussi les verbes (chapitres 2 à 7)."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Un nom invariable (par exemple le pronom {ar|أَنْتَ} ou le démonstratif {ar|هٰذَا}) a une fin qui ne change pas selon sa fonction dans la phrase : le sarf ne l'étudie pas. Le duel de certains d'entre eux, comme {ar|هٰذَانِ}, est en revanche variable."
+        },
+        {
+          "type": "note",
+          "text": "Un nom de deux lettres qui a perdu une lettre de sa racine, comme {ar|يَدٌ}, est tout de même étudié : voir le chapitre 1."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l08.revue-1#2",
+      "type": "question",
+      "prompt": { "fr": "Quels noms le sarf étudie-t-il ?" },
+      "choices": [
+        { "fr": "les noms variables" },
+        { "fr": "les noms invariables" },
+        { "fr": "tous les noms, sans exception" }
+      ],
+      "answer": 0,
+      "explain": "{ar|الصَّرْفُ لَا يَتَعَلَّقُ إِلَّا بِالْأَسْمَاءِ الْمُتَمَكِّنَةِ} : seulement les noms variables."
+    },
+    {
+      "id": "sarf-1.l08.revue-1#3",
+      "type": "fill_gap",
+      "sentence": "الصَّرْفُ لَا يَتَعَلَّقُ إِلَّا بِالْأَسْمَاءِ {0}.",
+      "fr": "Le sarf ne concerne que les noms variables.",
+      "gaps": [ { "answers": ["الْمُتَمَكِّنَةِ"] } ],
+      "options": ["الْمُتَمَكِّنَةِ", "الْمَبْنِيَّةِ", "الْمُؤَنَّثَةِ"],
+      "explain": "Les noms variables : {ar|الْأَسْمَاءُ الْمُتَمَكِّنَةُ}. {ar|الْمَبْنِيَّةُ} sont les invariables, que le sarf ne regarde pas."
+    },
+    {
+      "id": "sarf-1.l08.revue-1#4",
+      "type": "true_false",
+      "statement": { "fr": "Le sarf étudie les noms invariables, comme les démonstratifs." },
+      "answer": false,
+      "explain": "Un nom invariable a une fin qui ne change pas selon sa fonction dans la phrase : le sarf ne l'étudie pas (une des cinq différences entre le sarf et le nahw, chapitre 1)."
+    },
+    {
+      "id": "sarf-1.l08.revue-1#5",
+      "type": "sort",
+      "categories": [ { "fr": "oui" }, { "fr": "non" } ],
+      "cards": [
+        { "ar": "رَجُلٌ", "category": 0 },
+        { "ar": "مَدْرَسَةٌ", "category": 0 },
+        { "ar": "قَلَمٌ", "category": 0 },
+        { "ar": "هٰذَا", "category": 1 },
+        { "ar": "أَنْتَ", "category": 1 },
+        { "ar": "الَّذِي", "category": 1 }
+      ],
+      "instruction": "Le sarf les étudie-t-il ?",
+      "explain": "{ar|رَجُلٌ}, {ar|مَدْرَسَةٌ}, {ar|قَلَمٌ} sont des noms variables. {ar|هٰذَا} (démonstratif), {ar|أَنْتَ} (pronom) et {ar|الَّذِي} (relatif) sont invariables : leur fin ne dépend pas de leur fonction dans la phrase."
+    },
+    {
+      "id": "sarf-1.l08.revue-1#6",
+      "type": "question",
+      "prompt": {
+        "fr": "D'après le professeur, quel est le plus petit nombre de lettres d'un nom variable étudié par le sarf ?"
+      },
+      "choices": [ { "fr": "deux" }, { "fr": "trois" }, { "fr": "quatre" } ],
+      "answer": 1,
+      "explain": "{ar|ثَلَاثَةُ أَحْرُفٍ} : trois lettres (sauf un nom qui a perdu une lettre de sa racine, comme {ar|يَدٌ})."
+    },
+    {
+      "id": "sarf-1.l08.revue-1#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا أَقَلُّ عَدَدِ الْحُرُوفِ فِي الْأَسْمَاءِ الْمُتَمَكِّنَةِ؟",
+      "answers": ["ثَلَاثَةُ أَحْرُفٍ", "ثَلَاثَةٌ"],
+      "fr": "Le plus petit nombre de lettres est de trois.",
+      "explain": "{ar|ثَلَاثَةُ أَحْرُفٍ} : trois lettres."
+    },
+    {
+      "id": "sarf-1.l08.revue-1#8",
+      "type": "order",
+      "fr": "Le sarf ne concerne que les noms variables.",
+      "answers": [
+        ["الصَّرْفُ", "لَا", "يَتَعَلَّقُ", "إِلَّا", "بِالْأَسْمَاءِ", "الْمُتَمَكِّنَةِ"],
+        ["لَا", "يَتَعَلَّقُ", "الصَّرْفُ", "إِلَّا", "بِالْأَسْمَاءِ", "الْمُتَمَكِّنَةِ"]
+      ],
+      "punctuation": "."
+    }
+  ]
+}

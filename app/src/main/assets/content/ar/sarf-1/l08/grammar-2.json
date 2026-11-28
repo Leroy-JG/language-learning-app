@@ -1,0 +1,110 @@
+{
+  "id": "sarf-1.l08.grammar-2",
+  "type": "grammar",
+  "title": "Le nom augmenté, jusqu'à sept lettres",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l08.grammar-2#1",
+      "type": "tip",
+      "title": "Beaucoup de mesures",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le nom augmenté a beaucoup plus de mesures que le nom dépouillé : on peut lui ajouter plusieurs lettres. Le professeur donne la limite."
+        },
+        {
+          "type": "resume",
+          "ar": "لِلِاسْمِ الْمَزِيدِ فِيهِ أَوْزَانٌ كَثِيرَةٌ لَا تَزِيدُ عَلَى سَبْعَةِ أَحْرُفٍ.",
+          "fr": "Le nom augmenté a beaucoup de mesures ; elles ne dépassent pas sept lettres."
+        },
+        {
+          "type": "table",
+          "header": ["Nom", "Lettres", "Lettres ajoutées", "Mesure"],
+          "rows": [
+            ["{ar|كَاتِبٌ} (celui qui écrit)", "quatre", "l'alif", "{ar|فَاعِلٌ}"],
+            ["{ar|مَدْرَسَةٌ} (une école)", "cinq", "{ar|م} et {ar|ة}", "{ar|مَفْعَلَةٌ}"],
+            ["{ar|اِسْتِخْرَاجٌ} (une extraction)", "sept", "{ar|ا} {ar|س} {ar|ت} et un alif", "{ar|اِسْتِفْعَالٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "{ar|اِسْتِخْرَاجٌ} est le nom d'action du verbe {ar|اِسْتَخْرَجَ} : on lui ajoute quatre lettres à la racine {ar|خ} {ar|ر} {ar|ج}. C'est le nom d'action de la mesure {ar|اِسْتَفْعَلَ} (tome 4, chapitre 8)."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l08.grammar-2#2",
+      "type": "question",
+      "prompt": { "fr": "Combien de lettres un nom augmenté peut-il avoir, au plus ?" },
+      "choices": [ { "fr": "cinq" }, { "fr": "sept" }, { "fr": "neuf" } ],
+      "answer": 1,
+      "explain": "{ar|لَا تَزِيدُ عَلَى سَبْعَةِ أَحْرُفٍ} : pas plus de sept lettres."
+    },
+    {
+      "id": "sarf-1.l08.grammar-2#3",
+      "type": "question",
+      "prompt": { "fr": "Combien de lettres a {ar|مَدْرَسَةٌ} ?" },
+      "choices": [ { "fr": "quatre" }, { "fr": "cinq" }, { "fr": "six" } ],
+      "answer": 1,
+      "explain": "{ar|م} {ar|د} {ar|ر} {ar|س} {ar|ة} : cinq lettres, dont deux sont ajoutées."
+    },
+    {
+      "id": "sarf-1.l08.grammar-2#4",
+      "type": "spot",
+      "instruction": "Touche le nom qui a sept lettres.",
+      "words": ["كَاتِبٌ", "مَدْرَسَةٌ", "اِسْتِخْرَاجٌ"],
+      "answers": [2],
+      "explain": "{ar|ا} {ar|س} {ar|ت} {ar|خ} {ar|ر} {ar|ا} {ar|ج} : sept lettres. {ar|كَاتِبٌ} en a quatre, {ar|مَدْرَسَةٌ} cinq."
+    },
+    {
+      "id": "sarf-1.l08.grammar-2#5",
+      "type": "fill_gap",
+      "sentence": "اِسْتِخْرَاجٌ اسْمٌ {0} فِيهِ.",
+      "fr": "« Istikhrāj » est un nom augmenté.",
+      "gaps": [ { "answers": ["مَزِيدٌ"] } ],
+      "options": ["مَزِيدٌ", "مُجَرَّدٌ", "جَامِدٌ"],
+      "explain": "Quatre lettres sont ajoutées à sa racine : c'est un nom augmenté."
+    },
+    {
+      "id": "sarf-1.l08.grammar-2#6",
+      "type": "true_false",
+      "statement": { "fr": "Un nom de cinq lettres est forcément un nom augmenté." },
+      "answer": false,
+      "explain": "{ar|سَفَرْجَلٌ} a cinq lettres, toutes de la racine : il est dépouillé. Ce sont les lettres ajoutées qui comptent, pas leur nombre."
+    },
+    {
+      "id": "sarf-1.l08.grammar-2#7",
+      "type": "question",
+      "prompt": { "fr": "Combien de lettres sont ajoutées dans {ar|اِسْتِخْرَاجٌ} ?" },
+      "choices": [ { "fr": "deux" }, { "fr": "trois" }, { "fr": "quatre" } ],
+      "answer": 2,
+      "explain": "Sept lettres, dont trois de la racine ({ar|خ} {ar|ر} {ar|ج}) : quatre sont ajoutées ({ar|ا} {ar|س} {ar|ت} et un alif)."
+    },
+    {
+      "id": "sarf-1.l08.grammar-2#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا وَزْنُ اِسْتِخْرَاجٍ؟",
+      "answers": [
+        "اِسْتِفْعَالٌ",
+        "وَزْنُهُ اِسْتِفْعَالٌ.",
+        "عَلَى وَزْنِ اِسْتِفْعَالٍ.",
+        "وَزْنُ اِسْتِخْرَاجٍ اِسْتِفْعَالٌ.",
+        "هُوَ عَلَى وَزْنِ اِسْتِفْعَالٍ.",
+        "اِسْتِخْرَاجٌ عَلَى وَزْنِ اِسْتِفْعَالٍ."
+      ],
+      "fr": "Sa mesure est « istifʿāl ».",
+      "explain": "Les lettres de la racine {ar|خ} {ar|ر} {ar|ج} deviennent {ar|ف} {ar|ع} {ar|ل} ; on garde {ar|اِسْتِ} au début et l'alif avant la dernière lettre : {ar|اِسْتِفْعَالٌ}."
+    },
+    {
+      "id": "sarf-1.l08.grammar-2#9",
+      "type": "order",
+      "fr": "Le nom augmenté a beaucoup de mesures.",
+      "answers": [["لِلِاسْمِ", "الْمَزِيدِ", "فِيهِ", "أَوْزَانٌ", "كَثِيرَةٌ"]],
+      "punctuation": "."
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "id": "sarf-1.l08.vocab-2",
+  "type": "vocabulary",
+  "title": "Trois noms de dérivés",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l08.vocab-2#1",
+      "type": "tip",
+      "title": "Les noms du professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Parmi les sept noms dérivés du professeur, quatre te sont déjà connus (le participe actif, le participe passif, le nom de lieu et de temps, le nom d'outil). Voici les trois autres."
+        },
+        {
+          "type": "table",
+          "header": ["Terme", "Exemple", "Sens"],
+          "rows": [
+            ["{ar|الصِّفَةُ الْمُشَبَّهَةُ}", "{ar|جَمِيلٌ}", "beau (qualité qui dure)"],
+            ["{ar|صِيغَةُ الْمُبَالَغَةِ}", "{ar|جَبَّارٌ}", "très puissant (qui contraint avec force)"],
+            ["{ar|اِسْمُ التَّفْضِيلِ}", "{ar|أَجْمَلُ}", "plus beau"]
+          ]
+        }
+      ]
+    },
+    { "id": "sarf-1.l08.vocab-2#2", "type": "present", "item": "w:sifa-mushabbaha" },
+    { "id": "sarf-1.l08.vocab-2#3", "type": "present", "item": "w:sighat-mubalagha" },
+    {
+      "id": "sarf-1.l08.vocab-2#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:sifa-mushabbaha",
+      "distractors": ["w:ism-makan", "w:ism-ala", "w:ism-fail"]
+    },
+    { "id": "sarf-1.l08.vocab-2#5", "type": "present", "item": "w:ism-tafdil-2" },
+    {
+      "id": "sarf-1.l08.vocab-2#6",
+      "type": "fill_gap",
+      "sentence": "طَوِيلٌ وَكَبِيرٌ صِفَتَانِ {0}.",
+      "fr": "« Ṭawīl » et « kabīr » sont deux adjectifs assimilés.",
+      "gaps": [ { "answers": ["مُشَبَّهَتَانِ"] } ],
+      "options": ["مُشَبَّهَتَانِ", "مُشَبَّهَةٌ", "مُشَبَّهُونَ"],
+      "explain": "{ar|صِفَتَانِ} est un duel féminin : l'adjectif est aussi au duel féminin, {ar|مُشَبَّهَتَانِ}."
+    },
+    {
+      "id": "sarf-1.l08.vocab-2#7",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:sighat-mubalagha",
+      "distractors": ["w:sifa-mushabbaha", "w:ism-tafdil-2", "w:ism-makan"]
+    },
+    {
+      "id": "sarf-1.l08.vocab-2#8",
+      "type": "fill_gap",
+      "sentence": "جَبَّارٌ مِنْ صِيَغِ {0}.",
+      "fr": "« Jabbār » est l'une des formes d'intensité.",
+      "gaps": [ { "answers": ["الْمُبَالَغَةِ"] } ],
+      "options": ["الْمُبَالَغَةِ", "التَّفْضِيلِ", "الْآلَةِ"],
+      "explain": "{ar|صِيَغُ الْمُبَالَغَةِ} : les formes d'intensité (pluriel de {ar|صِيغَةٌ}). {ar|جَبَّارٌ} est sur la mesure {ar|فَعَّالٌ} (tome 4, chapitre 6)."
+    },
+    {
+      "id": "sarf-1.l08.vocab-2#9",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:sifa-mushabbaha", "w:sighat-mubalagha", "w:ism-tafdil-2", "w:ism-ala"]
+    },
+    { "id": "sarf-1.l08.vocab-2#10", "type": "typing", "ask": "fr", "item": "w:ism-tafdil-2" },
+    {
+      "id": "sarf-1.l08.vocab-2#11",
+      "type": "memory",
+      "mode": "ar-fr",
+      "items": ["w:sifa-mushabbaha", "w:sighat-mubalagha", "w:ism-tafdil-2", "w:ism-fail", "w:ism-mafuul", "w:ism-makan"]
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "id": "sarf-1.l08.practice-2",
+  "type": "grammar",
+  "title": "Les mesures des sept exemples",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l08.practice-2#1",
+      "type": "tip",
+      "title": "À toi de peser",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur n'a pas donné d'exercice dans cette partie : pesons ses sept exemples avec la balance {ar|فَعَلَ}."
+        },
+        {
+          "type": "paragraph",
+          "text": "Rappel : on remplace les lettres de la racine par {ar|ف} {ar|ع} {ar|ل} et on recopie les voyelles et les lettres ajoutées."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Si une lettre de la racine est redoublée par une shadda (comme le {ar|ب} de {ar|جَبَّارٌ}), on redouble aussi la lettre de la balance qui lui correspond."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l08.practice-2#2",
+      "type": "fill_table",
+      "columns": ["الِاسْمُ", "الْوَزْنُ"],
+      "rows": [
+        { "cells": [ { "given": "كَاتِبٌ" }, { "answers": ["فَاعِلٌ"] } ], "fr": "celui qui écrit" },
+        { "cells": [ { "given": "مَكْتُوبٌ" }, { "answers": ["مَفْعُولٌ"] } ], "fr": "ce qui est écrit" },
+        { "cells": [ { "given": "مَكْتَبٌ" }, { "answers": ["مَفْعَلٌ"] } ], "fr": "un bureau" },
+        { "cells": [ { "given": "مِكْنَسَةٌ" }, { "answers": ["مِفْعَلَةٌ"] } ], "fr": "un balai" }
+      ],
+      "harakat": true,
+      "hint": "Écris la mesure de chaque nom, avec les voyelles."
+    },
+    {
+      "id": "sarf-1.l08.practice-2#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la mesure de {ar|جَبَّارٌ} ?" },
+      "choices": [ { "ar": "فَعَّالٌ" }, { "ar": "فَاعِلٌ" }, { "ar": "فَعِيلٌ" } ],
+      "answer": 0,
+      "explain": "{ar|جَبَّارٌ} = {ar|ج} + {ar|ب} redoublé + alif + {ar|ر} : la shadda redouble le {ar|ب} : {ar|فَعَّالٌ}."
+    },
+    {
+      "id": "sarf-1.l08.practice-2#4",
+      "type": "fill_table",
+      "columns": ["الِاسْمُ", "الْوَزْنُ"],
+      "rows": [
+        { "cells": [ { "given": "جَمِيلٌ" }, { "answers": ["فَعِيلٌ"] } ], "fr": "beau" },
+        { "cells": [ { "given": "جَبَّارٌ" }, { "answers": ["فَعَّالٌ"] } ], "fr": "très puissant" },
+        { "cells": [ { "given": "أَجْمَلُ" }, { "answers": ["أَفْعَلُ"] } ], "fr": "plus beau" }
+      ],
+      "harakat": true,
+      "hint": "Écris la mesure de chaque nom, avec les voyelles."
+    },
+    {
+      "id": "sarf-1.l08.practice-2#5",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces noms est sur la mesure {ar|مِفْعَلَةٌ} ?" },
+      "choices": [ { "ar": "مِكْنَسَةٌ" }, { "ar": "مَكْتَبٌ" }, { "ar": "مَدْرَسَةٌ" } ],
+      "answer": 0,
+      "explain": "{ar|مِكْنَسَةٌ} : kasra sur le {ar|م}. {ar|مَكْتَبٌ} est {ar|مَفْعَلٌ} et {ar|مَدْرَسَةٌ} est {ar|مَفْعَلَةٌ} (fatha sur le {ar|م})."
+    },
+    {
+      "id": "sarf-1.l08.practice-2#6",
+      "type": "true_false",
+      "statement": { "fr": "{ar|أَجْمَلُ} est sur la mesure {ar|أَفْعَلُ}." },
+      "answer": true,
+      "explain": "{ar|أ} + {ar|ج} {ar|م} {ar|ل} : la hamza ajoutée reste, les trois lettres de la racine deviennent {ar|ف} {ar|ع} {ar|ل}."
+    },
+    {
+      "id": "sarf-1.l08.practice-2#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا وَزْنُ جَمِيلٍ؟",
+      "answers": [
+        "فَعِيلٌ",
+        "وَزْنُهُ فَعِيلٌ.",
+        "عَلَى وَزْنِ فَعِيلٍ.",
+        "وَزْنُ جَمِيلٍ فَعِيلٌ.",
+        "هُوَ عَلَى وَزْنِ فَعِيلٍ.",
+        "جَمِيلٌ عَلَى وَزْنِ فَعِيلٍ."
+      ],
+      "fr": "Sa mesure est « faʿīl ».",
+      "explain": "{ar|جَمِيلٌ} = {ar|ج} {ar|م} {ar|ل} avec un {ar|ي} ajouté entre le 2ᵉ et le 3ᵉ : {ar|فَعِيلٌ}."
+    },
+    {
+      "id": "sarf-1.l08.practice-2#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا وَزْنُ مَدْرَسَةٍ؟",
+      "answers": [
+        "مَفْعَلَةٌ",
+        "وَزْنُهَا مَفْعَلَةٌ.",
+        "عَلَى وَزْنِ مَفْعَلَةٍ.",
+        "وَزْنُ مَدْرَسَةٍ مَفْعَلَةٌ.",
+        "هُوَ عَلَى وَزْنِ مَفْعَلَةٍ.",
+        "هِيَ عَلَى وَزْنِ مَفْعَلَةٍ.",
+        "مَدْرَسَةٌ عَلَى وَزْنِ مَفْعَلَةٍ."
+      ],
+      "fr": "Sa mesure est « mafʿala ».",
+      "explain": "{ar|مَدْرَسَةٌ} = {ar|مَ} + {ar|د} {ar|ر} {ar|س} + {ar|ةٌ} : {ar|مَفْعَلَةٌ}."
+    }
+  ]
+}

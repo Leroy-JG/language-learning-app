@@ -1,0 +1,140 @@
+{
+  "id": "sarf-1.l08.grammar-4",
+  "type": "grammar",
+  "title": "Le nom tiré d'un autre mot",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l08.grammar-4#1",
+      "type": "tip",
+      "title": "Le nom mushtaq",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "L'autre moitié du classement est le nom dérivé : le professeur donne sa définition et sa différence avec le jāmid."
+        },
+        {
+          "type": "resume",
+          "ar": "التَّعْرِيفُ: هُوَ الَّذِي أُخِذَ مِنْ كَلِمَةٍ أُخْرَى لِمُنَاسَبَةٍ بَيْنَ الْكَلِمَتَيْنِ فِي الْمَعْنَى.",
+          "fr": "Définition : le mushtaq est celui qui est pris d'un autre mot, à cause d'un rapport de sens entre les deux mots."
+        },
+        {
+          "type": "resume",
+          "ar": "الِاسْمُ الْمُشْتَقُّ يَدُلُّ عَلَى الذَّاتِ وَالصِّفَةِ.",
+          "fr": "Le nom mushtaq indique l'être et la qualité."
+        },
+        {
+          "type": "table",
+          "header": ["Nom mushtaq", "Tiré de", "Sens"],
+          "rows": [
+            ["{ar|كَاتِبٌ}", "{ar|كَتَبَ}", "celui qui écrit"],
+            ["{ar|مَكْتُوبٌ}", "{ar|كَتَبَ}", "ce qui est écrit"],
+            ["{ar|مَكْتَبٌ}", "{ar|كَتَبَ}", "le lieu où l'on écrit (un bureau)"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l08.grammar-4#2",
+      "type": "tip",
+      "title": "Un mot, deux sens",
+      "blocks": [
+        { "type": "paragraph", "text": "Le professeur compare deux phrases pour montrer la différence." },
+        { "type": "example", "ar": "زَيْدٌ كَاتِبٌ.", "fr": "Zayd est écrivain (il écrit)." },
+        {
+          "type": "paragraph",
+          "text": "{ar|كَاتِبٌ} dit deux choses : l'être ({ar|زَيْدٌ}) et la qualité d'avoir fait l'action d'écrire (« celui de qui l'écriture est venue », en arabe {ar|مَنْ وَقَعَ مِنْهُ الْكِتَابَةُ})."
+        },
+        { "type": "example", "ar": "زَيْدٌ رَجُلٌ.", "fr": "Zayd est un homme." },
+        {
+          "type": "paragraph",
+          "text": "{ar|رَجُلٌ} ne dit qu'une seule chose : {ar|رَجُلٌ}, un homme, sans qualité en plus."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Dans {ar|كَاتِبٌ}, l'être est la personne ; la qualité est d'être celui qui écrit. Ce lien de sens avec le verbe {ar|كَتَبَ} est la {ar|مُنَاسَبَةٌ}."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l08.grammar-4#3",
+      "type": "question",
+      "prompt": { "fr": "Que dit un nom mushtaq ?" },
+      "choices": [ { "fr": "un être et une qualité" }, { "fr": "seulement un être" }, { "fr": "seulement une action" } ],
+      "answer": 0,
+      "explain": "{ar|الِاسْمُ الْمُشْتَقُّ يَدُلُّ عَلَى الذَّاتِ وَالصِّفَةِ}."
+    },
+    {
+      "id": "sarf-1.l08.grammar-4#4",
+      "type": "sort",
+      "categories": [ { "ar": "جَامِدٌ" }, { "ar": "مُشْتَقٌّ" } ],
+      "cards": [
+        { "ar": "رَجُلٌ", "category": 0 },
+        { "ar": "شَجَرٌ", "category": 0 },
+        { "ar": "بَقَرٌ", "category": 0 },
+        { "ar": "كَاتِبٌ", "category": 1 },
+        { "ar": "مَكْتَبٌ", "category": 1 },
+        { "ar": "مَكْتُوبٌ", "category": 1 }
+      ],
+      "instruction": "Jāmid ou mushtaq ?",
+      "instructionAr": "أَجَامِدٌ أَمْ مُشْتَقٌّ؟",
+      "explain": "Les six exemples du professeur : {ar|رَجُلٌ}, {ar|شَجَرٌ}, {ar|بَقَرٌ} ne sont tirés d'aucun mot ; {ar|كَاتِبٌ}, {ar|مَكْتَبٌ}, {ar|مَكْتُوبٌ} sont tirés de {ar|كَتَبَ}."
+    },
+    {
+      "id": "sarf-1.l08.grammar-4#5",
+      "type": "fill_gap",
+      "sentence": "الْمُشْتَقُّ هُوَ الَّذِي {0} مِنْ كَلِمَةٍ أُخْرَى.",
+      "fr": "Le mushtaq est celui qui a été pris d'un autre mot.",
+      "gaps": [ { "answers": ["أُخِذَ"] } ],
+      "options": ["أُخِذَ", "لَمْ يُؤْخَذْ", "كَتَبَ"],
+      "explain": "{ar|أُخِذَ} : il a été pris. {ar|لَمْ يُؤْخَذْ} est la définition du jāmid."
+    },
+    {
+      "id": "sarf-1.l08.grammar-4#6",
+      "type": "true_false",
+      "statement": { "fr": "Le nom {ar|كَاتِبٌ} est un nom jāmid." },
+      "answer": false,
+      "explain": "{ar|كَاتِبٌ} est tiré de {ar|كَتَبَ} : c'est un mushtaq."
+    },
+    {
+      "id": "sarf-1.l08.grammar-4#7",
+      "type": "question",
+      "prompt": { "fr": "De quel verbe vient {ar|مَكْتَبٌ} ?" },
+      "choices": [ { "ar": "كَتَبَ" }, { "ar": "دَرَسَ" }, { "ar": "فَتَحَ" } ],
+      "answer": 0,
+      "explain": "{ar|مَكْتَبٌ} (le lieu où l'on écrit) est tiré de {ar|كَتَبَ}."
+    },
+    {
+      "id": "sarf-1.l08.grammar-4#8",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|كَاتِبٌ} est-il un nom mushtaq ?" },
+      "choices": [
+        { "fr": "il est tiré de {ar|كَتَبَ} et dit en plus une qualité : celui qui écrit" },
+        { "fr": "il n'est tiré d'aucun mot" },
+        { "fr": "il a trois lettres" }
+      ],
+      "answer": 0,
+      "explain": "Un lien de sens relie {ar|كَاتِبٌ} à {ar|كَتَبَ}. Il a quatre lettres, dont l'alif ajouté."
+    },
+    {
+      "id": "sarf-1.l08.grammar-4#9",
+      "type": "order",
+      "fr": "Le nom mushtaq indique l'être et la qualité.",
+      "answers": [
+        ["الِاسْمُ", "الْمُشْتَقُّ", "يَدُلُّ", "عَلَى", "الذَّاتِ", "وَالصِّفَةِ"],
+        ["يَدُلُّ", "الِاسْمُ", "الْمُشْتَقُّ", "عَلَى", "الذَّاتِ", "وَالصِّفَةِ"]
+      ],
+      "punctuation": "."
+    },
+    {
+      "id": "sarf-1.l08.grammar-4#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Un nom dérivé (tiré d'un autre mot).",
+      "answers": ["مُشْتَقٌّ"],
+      "explain": "{ar|مُشْتَقٌّ} : dérivé, tiré d'un autre mot."
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "id": "sarf-1.l08.practice-1",
+  "type": "grammar",
+  "title": "Deux classements à ne pas mélanger",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l08.practice-1#1",
+      "type": "tip",
+      "title": "Dépouillé ou augmenté, jāmid ou mushtaq",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un même nom reçoit deux étiquettes : la première dit s'il a une lettre ajoutée, la seconde d'où il vient."
+        },
+        {
+          "type": "table",
+          "header": ["Nom", "Dépouillé ou augmenté ?", "Jāmid ou mushtaq ?"],
+          "rows": [
+            ["{ar|دَرْسٌ}", "dépouillé (trois lettres)", "jāmid (d'après le professeur)"],
+            ["{ar|رَجُلٌ}", "dépouillé (trois lettres)", "jāmid"],
+            ["{ar|كَاتِبٌ}", "augmenté (un alif)", "mushtaq, tiré de {ar|كَتَبَ}"],
+            ["{ar|مَدْرَسَةٌ}", "augmenté ({ar|م} et {ar|ة})", "mushtaq, tiré de {ar|دَرَسَ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Ce sont deux classements différents : le premier regarde les lettres du nom, le second son origine."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l08.practice-1#2",
+      "type": "sort",
+      "categories": [ { "ar": "جَامِدٌ" }, { "ar": "مُشْتَقٌّ" } ],
+      "cards": [
+        { "ar": "أَسَدٌ", "category": 0 },
+        { "ar": "كَلْبٌ", "category": 0 },
+        { "ar": "بَقَرٌ", "category": 0 },
+        { "ar": "مَدْرَسَةٌ", "category": 1 },
+        { "ar": "مِكْنَسَةٌ", "category": 1 },
+        { "ar": "مَكْتُوبٌ", "category": 1 }
+      ],
+      "instruction": "Jāmid ou mushtaq ?",
+      "instructionAr": "أَجَامِدٌ أَمْ مُشْتَقٌّ؟",
+      "explain": "{ar|أَسَدٌ} (un lion), {ar|كَلْبٌ} (un chien) et {ar|بَقَرٌ} ne viennent d'aucun mot. {ar|مَدْرَسَةٌ} (de {ar|دَرَسَ}), {ar|مِكْنَسَةٌ} (de {ar|كَنَسَ}, balayer) et {ar|مَكْتُوبٌ} (de {ar|كَتَبَ}) sont dérivés."
+    },
+    {
+      "id": "sarf-1.l08.practice-1#3",
+      "type": "question",
+      "prompt": { "fr": "Quelles étiquettes conviennent à {ar|مَدْرَسَةٌ} ?" },
+      "choices": [
+        { "fr": "augmenté et mushtaq" },
+        { "fr": "dépouillé et mushtaq" },
+        { "fr": "augmenté et jāmid" },
+        { "fr": "dépouillé et jāmid" }
+      ],
+      "answer": 0,
+      "explain": "{ar|مَدْرَسَةٌ} a deux lettres ajoutées ({ar|م} et {ar|ة}) et vient de {ar|دَرَسَ}."
+    },
+    {
+      "id": "sarf-1.l08.practice-1#4",
+      "type": "question",
+      "prompt": { "fr": "Quelles étiquettes conviennent à {ar|رَجُلٌ} ?" },
+      "choices": [
+        { "fr": "augmenté et mushtaq" },
+        { "fr": "dépouillé et mushtaq" },
+        { "fr": "augmenté et jāmid" },
+        { "fr": "dépouillé et jāmid" }
+      ],
+      "answer": 3,
+      "explain": "{ar|رَجُلٌ} : trois lettres de la racine, aucune ajoutée ; et il n'est tiré d'aucun mot."
+    },
+    {
+      "id": "sarf-1.l08.practice-1#5",
+      "type": "spot",
+      "instruction": "Touche le nom jāmid.",
+      "instructionAr": "عَيِّنِ الِاسْمَ الْجَامِدَ.",
+      "words": ["كَاتِبٌ", "أَسَدٌ", "مَكْتَبٌ", "مِكْنَسَةٌ"],
+      "answers": [1],
+      "explain": "{ar|أَسَدٌ} n'est tiré d'aucun mot. Les trois autres sont des noms dérivés."
+    },
+    {
+      "id": "sarf-1.l08.practice-1#6",
+      "type": "fill_gap",
+      "sentence": "كَاتِبٌ اسْمٌ {0} مِنْ كَتَبَ.",
+      "fr": "« Kātib » est un nom tiré de « kataba ».",
+      "gaps": [ { "answers": ["مُشْتَقٌّ"] } ],
+      "options": ["مُشْتَقٌّ", "جَامِدٌ", "مُجَرَّدٌ"],
+      "explain": "{ar|كَاتِبٌ} est tiré de {ar|كَتَبَ} : il est {ar|مُشْتَقٌّ}."
+    },
+    {
+      "id": "sarf-1.l08.practice-1#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَبَقَرٌ جَامِدٌ أَمْ مُشْتَقٌّ؟",
+      "answers": ["جَامِدٌ", "بَقَرٌ جَامِدٌ.", "بَقَرٌ اسْمٌ جَامِدٌ.", "هُوَ جَامِدٌ.", "الْجَامِدُ"],
+      "fr": "« Baqar » est-il jāmid ou mushtaq ?",
+      "explain": "{ar|بَقَرٌ} est l'un des exemples du professeur : il n'est pris d'aucun autre mot, donc {ar|جَامِدٌ}."
+    },
+    {
+      "id": "sarf-1.l08.practice-1#8",
+      "type": "order",
+      "fr": "Kātib est un nom tiré de kataba.",
+      "answers": [["كَاتِبٌ", "اسْمٌ", "مُشْتَقٌّ", "مِنْ", "كَتَبَ"]],
+      "punctuation": "."
+    },
+    {
+      "id": "sarf-1.l08.practice-1#9",
+      "type": "memory",
+      "mode": "ar-fr",
+      "items": ["w:jamid", "w:mushtaqq", "w:dhat", "w:sifa", "w:munasaba", "w:khumasi"]
+    }
+  ]
+}

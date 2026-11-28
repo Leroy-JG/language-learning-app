@@ -1,0 +1,160 @@
+{
+  "id": "sarf-1.l08.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l08.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Quels noms le sarf étudie-t-il ?" },
+      "choices": [ { "fr": "les noms variables" }, { "fr": "les noms invariables" }, { "fr": "les particules" } ],
+      "answer": 0,
+      "explain": "{ar|الصَّرْفُ لَا يَتَعَلَّقُ إِلَّا بِالْأَسْمَاءِ الْمُتَمَكِّنَةِ} : seulement les noms variables."
+    },
+    {
+      "id": "sarf-1.l08.quiz#2",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:khumasi",
+      "distractors": ["w:thulathi", "w:ruba-i", "w:mujarrad"],
+      "explain": "{ar|خُمَاسِيٌّ} : de cinq lettres, comme {ar|سَفَرْجَلٌ}."
+    },
+    {
+      "id": "sarf-1.l08.quiz#3",
+      "type": "true_false",
+      "statement": { "fr": "D'après le professeur, un nom augmenté peut avoir plus de sept lettres." },
+      "answer": false,
+      "explain": "{ar|لَا تَزِيدُ عَلَى سَبْعَةِ أَحْرُفٍ} : pas plus de sept lettres."
+    },
+    {
+      "id": "sarf-1.l08.quiz#4",
+      "type": "sort",
+      "categories": [ { "ar": "مُجَرَّدٌ" }, { "ar": "مَزِيدٌ فِيهِ" } ],
+      "cards": [
+        { "ar": "دَرْسٌ", "category": 0 },
+        { "ar": "جَعْفَرٌ", "category": 0 },
+        { "ar": "سَفَرْجَلٌ", "category": 0 },
+        { "ar": "مَدْرَسَةٌ", "category": 1 },
+        { "ar": "كِتَابٌ", "category": 1 },
+        { "ar": "اِسْتِخْرَاجٌ", "category": 1 }
+      ],
+      "instruction": "Dépouillé ou augmenté ?",
+      "instructionAr": "أَمُجَرَّدٌ أَمْ مَزِيدٌ فِيهِ؟",
+      "explain": "{ar|دَرْسٌ}, {ar|جَعْفَرٌ}, {ar|سَفَرْجَلٌ} : toutes leurs lettres sont de la racine (trois, quatre, cinq). Les trois autres ont des lettres ajoutées."
+    },
+    {
+      "id": "sarf-1.l08.quiz#5",
+      "type": "question",
+      "prompt": { "fr": "Quelle sorte de nom dépouillé est {ar|جَعْفَرٌ} ?" },
+      "choices": [ { "ar": "ثُلَاثِيٌّ" }, { "ar": "رُبَاعِيٌّ" }, { "ar": "خُمَاسِيٌّ" } ],
+      "answer": 1,
+      "explain": "{ar|جَعْفَرٌ} : {ar|ج} {ar|ع} {ar|ف} {ar|ر}, quatre lettres : {ar|رُبَاعِيٌّ}."
+    },
+    {
+      "id": "sarf-1.l08.quiz#6",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Un nom non dérivé (qui n'est pris d'aucun autre mot).",
+      "answers": ["جَامِدٌ"],
+      "explain": "{ar|جَامِدٌ} : le nom qui n'est pris d'aucun autre mot."
+    },
+    {
+      "id": "sarf-1.l08.quiz#7",
+      "type": "spot",
+      "instruction": "Touche le nom jāmid.",
+      "instructionAr": "عَيِّنِ الِاسْمَ الْجَامِدَ.",
+      "words": ["مَكْتَبٌ", "أَسَدٌ", "مِكْنَسَةٌ"],
+      "answers": [1],
+      "explain": "{ar|أَسَدٌ} (un lion) n'est tiré d'aucun mot. {ar|مَكْتَبٌ} et {ar|مِكْنَسَةٌ} sont des noms dérivés."
+    },
+    {
+      "id": "sarf-1.l08.quiz#8",
+      "type": "sort",
+      "categories": [ { "ar": "جَامِدٌ" }, { "ar": "مُشْتَقٌّ" } ],
+      "cards": [
+        { "ar": "رَجُلٌ", "category": 0 },
+        { "ar": "شَجَرٌ", "category": 0 },
+        { "ar": "كَلْبٌ", "category": 0 },
+        { "ar": "مَكْتُوبٌ", "category": 1 },
+        { "ar": "مِكْنَسَةٌ", "category": 1 },
+        { "ar": "أَجْمَلُ", "category": 1 }
+      ],
+      "instruction": "Jāmid ou mushtaq ?",
+      "instructionAr": "أَجَامِدٌ أَمْ مُشْتَقٌّ؟",
+      "explain": "{ar|رَجُلٌ}, {ar|شَجَرٌ}, {ar|كَلْبٌ} ne sont tirés d'aucun mot. {ar|مَكْتُوبٌ} (de {ar|كَتَبَ}), {ar|مِكْنَسَةٌ} (de {ar|كَنَسَ}) et {ar|أَجْمَلُ} sont dérivés."
+    },
+    {
+      "id": "sarf-1.l08.quiz#9",
+      "type": "fill_gap",
+      "sentence": "الِاسْمُ الْمُشْتَقُّ يَدُلُّ عَلَى {0} وَالصِّفَةِ.",
+      "fr": "Le nom mushtaq indique l'être et la qualité.",
+      "gaps": [ { "answers": ["الذَّاتِ"] } ],
+      "options": ["الذَّاتِ", "الْحَرْفِ", "الْبِنَاءِ"],
+      "explain": "{ar|يَدُلُّ عَلَى الذَّاتِ وَالصِّفَةِ} : l'être et la qualité. Le jāmid, lui, indique l'être ou l'action."
+    },
+    {
+      "id": "sarf-1.l08.quiz#10",
+      "type": "question",
+      "prompt": { "fr": "Combien de sortes de noms dérivés le professeur donne-t-il ?" },
+      "choices": [ { "fr": "cinq" }, { "fr": "six" }, { "fr": "sept" } ],
+      "answer": 2,
+      "explain": "Sept : participe actif, participe passif, nom de lieu et de temps, nom d'outil, adjectif assimilé, forme d'intensité, nom de supériorité."
+    },
+    {
+      "id": "sarf-1.l08.quiz#11",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:ism-fail", "w:ism-mafuul", "w:ism-makan", "w:ism-ala"]
+    },
+    {
+      "id": "sarf-1.l08.quiz#12",
+      "type": "question",
+      "prompt": { "fr": "Quelle sorte de nom est {ar|جَبَّارٌ} ?" },
+      "choices": [ { "ar": "صِيَغُ الْمُبَالَغَةِ" }, { "ar": "الصِّفَةُ الْمُشَبَّهَةُ" }, { "ar": "اِسْمُ التَّفْضِيلِ" } ],
+      "answer": 0,
+      "explain": "{ar|جَبَّارٌ} est sur la mesure {ar|فَعَّالٌ} : une forme d'intensité."
+    },
+    {
+      "id": "sarf-1.l08.quiz#13",
+      "type": "true_false",
+      "statement": { "fr": "D'après le professeur, les sept noms dérivés sont pris du nom d'action." },
+      "answer": true,
+      "explain": "{ar|أَسْمَاءٌ أُخِذَتْ مِنْ كَلِمَةٍ أُخْرَى (الْمَصْدَرُ)} (avis de l'école de Basra)."
+    },
+    {
+      "id": "sarf-1.l08.quiz#14",
+      "type": "question",
+      "prompt": { "fr": "Quelle sorte de nom est {ar|مِكْنَسَةٌ} ?" },
+      "choices": [ { "ar": "اِسْمُ الْآلَةِ" }, { "ar": "اِسْمُ الْمَكَانِ" }, { "ar": "اِسْمُ الْفَاعِلِ" } ],
+      "answer": 0,
+      "explain": "{ar|مِكْنَسَةٌ} (un balai) est le nom d'outil : ce par quoi l'on balaie."
+    },
+    {
+      "id": "sarf-1.l08.quiz#15",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا وَزْنُ جَمِيلٍ؟",
+      "answers": [
+        "فَعِيلٌ",
+        "وَزْنُهُ فَعِيلٌ.",
+        "عَلَى وَزْنِ فَعِيلٍ.",
+        "وَزْنُ جَمِيلٍ فَعِيلٌ.",
+        "هُوَ عَلَى وَزْنِ فَعِيلٍ.",
+        "جَمِيلٌ عَلَى وَزْنِ فَعِيلٍ."
+      ],
+      "fr": "Sa mesure est « faʿīl ».",
+      "explain": "{ar|جَمِيلٌ} : un {ar|ي} ajouté entre le 2ᵉ et le 3ᵉ : {ar|فَعِيلٌ}."
+    },
+    {
+      "id": "sarf-1.l08.quiz#16",
+      "type": "order",
+      "fr": "Le jāmid indique une seule chose.",
+      "answers": [
+        ["الْجَامِدُ", "يَدُلُّ", "عَلَى", "شَيْءٍ", "وَاحِدٍ"],
+        ["يَدُلُّ", "الْجَامِدُ", "عَلَى", "شَيْءٍ", "وَاحِدٍ"]
+      ],
+      "punctuation": "."
+    }
+  ]
+}
