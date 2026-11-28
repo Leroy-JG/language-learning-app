@@ -1,0 +1,369 @@
+{
+  "id": "ajroumiya.l02.essai-analyse",
+  "type": "grammar",
+  "title": "Essai : l'analyse d'une phrase",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "type": "analysis",
+      "words": [
+        "جَاءَ",
+        "مُوسَى"
+      ],
+      "fr": "Moïse est venu.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": {
+                "ar": "الْوَظِيفَةُ",
+                "fr": "la fonction"
+              },
+              "choices": [
+                {
+                  "ar": "فَاعِلٌ",
+                  "fr": "sujet du verbe"
+                },
+                {
+                  "ar": "مَفْعُولٌ بِهِ",
+                  "fr": "complément d'objet"
+                },
+                {
+                  "ar": "اِسْمٌ",
+                  "fr": "nom"
+                }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": {
+                "ar": "نَوْعُ الْإِعْرَابِ",
+                "fr": "le cas"
+              },
+              "choices": [
+                {
+                  "ar": "مَرْفُوعٌ",
+                  "fr": "nominatif"
+                },
+                {
+                  "ar": "مَنْصُوبٌ",
+                  "fr": "accusatif"
+                },
+                {
+                  "ar": "مَجْرُورٌ",
+                  "fr": "génitif"
+                },
+                {
+                  "ar": "مَجْزُومٌ",
+                  "fr": "jussif"
+                }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": {
+                "ar": "الْعَلَامَةُ",
+                "fr": "la marque"
+              },
+              "choices": [
+                {
+                  "ar": "الضَّمَّةُ",
+                  "fr": "la damma"
+                },
+                {
+                  "ar": "الْفَتْحَةُ",
+                  "fr": "la fatha"
+                },
+                {
+                  "ar": "الْكَسْرَةُ",
+                  "fr": "la kasra"
+                },
+                {
+                  "ar": "السُّكُونُ",
+                  "fr": "le sukūn"
+                }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": {
+                "ar": "ظُهُورُهَا",
+                "fr": "apparaît-elle ?"
+              },
+              "choices": [
+                {
+                  "ar": "الظَّاهِرَةُ",
+                  "fr": "apparente"
+                },
+                {
+                  "ar": "الْمُقَدَّرَةُ",
+                  "fr": "sous-entendue"
+                }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": {
+                "ar": "سَبَبُ الْمَنْعِ",
+                "fr": "pourquoi ?"
+              },
+              "choices": [
+                {
+                  "ar": "التَّعَذُّرُ"
+                },
+                {
+                  "ar": "الثِّقَلُ"
+                },
+                {
+                  "ar": "الْمُنَاسَبَةُ"
+                }
+              ],
+              "answer": 0,
+              "lead": "مَنَعَ مِنْ ظُهُورِهَا"
+            }
+          ],
+          "fr": "Moïse : sujet du verbe, au nominatif ; la marque de son nominatif est la damma sous-entendue, dont l'impossibilité (de la prononcer) empêche l'apparition."
+        }
+      ],
+      "shuffle": false,
+      "id": "ajroumiya.l02.essai-analyse#1"
+    },
+    {
+      "type": "analysis",
+      "words": [
+        "ضَرَبْتُ",
+        "الْقَاضِيَ"
+      ],
+      "fr": "J'ai frappé le juge.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": {
+                "ar": "الْوَظِيفَةُ",
+                "fr": "la fonction"
+              },
+              "choices": [
+                {
+                  "ar": "فَاعِلٌ",
+                  "fr": "sujet du verbe"
+                },
+                {
+                  "ar": "مَفْعُولٌ بِهِ",
+                  "fr": "complément d'objet"
+                },
+                {
+                  "ar": "اِسْمٌ",
+                  "fr": "nom"
+                }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": {
+                "ar": "نَوْعُ الْإِعْرَابِ",
+                "fr": "le cas"
+              },
+              "choices": [
+                {
+                  "ar": "مَرْفُوعٌ",
+                  "fr": "nominatif"
+                },
+                {
+                  "ar": "مَنْصُوبٌ",
+                  "fr": "accusatif"
+                },
+                {
+                  "ar": "مَجْرُورٌ",
+                  "fr": "génitif"
+                },
+                {
+                  "ar": "مَجْزُومٌ",
+                  "fr": "jussif"
+                }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": {
+                "ar": "الْعَلَامَةُ",
+                "fr": "la marque"
+              },
+              "choices": [
+                {
+                  "ar": "الضَّمَّةُ",
+                  "fr": "la damma"
+                },
+                {
+                  "ar": "الْفَتْحَةُ",
+                  "fr": "la fatha"
+                },
+                {
+                  "ar": "الْكَسْرَةُ",
+                  "fr": "la kasra"
+                },
+                {
+                  "ar": "السُّكُونُ",
+                  "fr": "le sukūn"
+                }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": {
+                "ar": "ظُهُورُهَا",
+                "fr": "apparaît-elle ?"
+              },
+              "choices": [
+                {
+                  "ar": "الظَّاهِرَةُ",
+                  "fr": "apparente"
+                },
+                {
+                  "ar": "الْمُقَدَّرَةُ",
+                  "fr": "sous-entendue"
+                }
+              ],
+              "answer": 0
+            }
+          ],
+          "fr": "« Le juge » : complément d'objet, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "shuffle": false,
+      "id": "ajroumiya.l02.essai-analyse#2"
+    },
+    {
+      "type": "analysis",
+      "words": [
+        "سَلَّمْتُ",
+        "عَلَى",
+        "الْقَاضِي"
+      ],
+      "fr": "J'ai salué le juge.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": {
+                "ar": "الْوَظِيفَةُ",
+                "fr": "la fonction"
+              },
+              "choices": [
+                {
+                  "ar": "فَاعِلٌ",
+                  "fr": "sujet du verbe"
+                },
+                {
+                  "ar": "مَفْعُولٌ بِهِ",
+                  "fr": "complément d'objet"
+                },
+                {
+                  "ar": "اِسْمٌ",
+                  "fr": "nom"
+                }
+              ],
+              "answer": 2
+            },
+            {
+              "ask": {
+                "ar": "نَوْعُ الْإِعْرَابِ",
+                "fr": "le cas"
+              },
+              "choices": [
+                {
+                  "ar": "مَرْفُوعٌ",
+                  "fr": "nominatif"
+                },
+                {
+                  "ar": "مَنْصُوبٌ",
+                  "fr": "accusatif"
+                },
+                {
+                  "ar": "مَجْرُورٌ",
+                  "fr": "génitif"
+                },
+                {
+                  "ar": "مَجْزُومٌ",
+                  "fr": "jussif"
+                }
+              ],
+              "answer": 2
+            },
+            {
+              "ask": {
+                "ar": "الْعَلَامَةُ",
+                "fr": "la marque"
+              },
+              "choices": [
+                {
+                  "ar": "الضَّمَّةُ",
+                  "fr": "la damma"
+                },
+                {
+                  "ar": "الْفَتْحَةُ",
+                  "fr": "la fatha"
+                },
+                {
+                  "ar": "الْكَسْرَةُ",
+                  "fr": "la kasra"
+                },
+                {
+                  "ar": "السُّكُونُ",
+                  "fr": "le sukūn"
+                }
+              ],
+              "answer": 2,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": {
+                "ar": "ظُهُورُهَا",
+                "fr": "apparaît-elle ?"
+              },
+              "choices": [
+                {
+                  "ar": "الظَّاهِرَةُ",
+                  "fr": "apparente"
+                },
+                {
+                  "ar": "الْمُقَدَّرَةُ",
+                  "fr": "sous-entendue"
+                }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": {
+                "ar": "سَبَبُ الْمَنْعِ",
+                "fr": "pourquoi ?"
+              },
+              "choices": [
+                {
+                  "ar": "التَّعَذُّرُ"
+                },
+                {
+                  "ar": "الثِّقَلُ"
+                },
+                {
+                  "ar": "الْمُنَاسَبَةُ"
+                }
+              ],
+              "answer": 1,
+              "lead": "مَنَعَ مِنْ ظُهُورِهَا"
+            }
+          ],
+          "fr": "« Le juge » : nom, au génitif ; la marque de son génitif est la kasra sous-entendue, dont la lourdeur empêche l'apparition."
+        }
+      ],
+      "shuffle": false,
+      "id": "ajroumiya.l02.essai-analyse#3"
+    }
+  ]
+}
