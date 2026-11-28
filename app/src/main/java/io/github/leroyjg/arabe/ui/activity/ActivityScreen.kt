@@ -307,7 +307,11 @@ private fun Player(vm: PlayerViewModel, playback: Playback, onClose: () -> Unit)
 
     val result = vm.result
     if (result != null) {
-        EndScreen(result, onContinue = onClose, onRetry = { vm.restart() })
+        // L'examen final d'un cours bonus (hors des tomes) « valide le cours », pas « le tome ».
+        val bonus = (result.kind as? SessionKind.Lesson)?.activity?.chapterId
+            ?.let { id -> playback.course.chapter(id) }
+            ?.let { chapter -> playback.course.levelOf(chapter).file.bonus } == true
+        EndScreen(result, bonus, onContinue = onClose, onRetry = { vm.restart() })
         return
     }
 
@@ -616,7 +620,7 @@ private fun FeedbackPanel(feedback: Feedback, turn: Int, playback: Playback, onC
 }
 
 @Composable
-private fun EndScreen(result: ActivityResult, onContinue: () -> Unit, onRetry: () -> Unit) {
+private fun EndScreen(result: ActivityResult, bonus: Boolean, onContinue: () -> Unit, onRetry: () -> Unit) {
     val colors = AppTheme.colors
     val scheme = MaterialTheme.colorScheme
     val failedQuiz = (result.isQuiz || result.isGraded) && !result.passed
@@ -720,7 +724,7 @@ private fun EndScreen(result: ActivityResult, onContinue: () -> Unit, onRetry: (
                 Text(stringResource(R.string.end_chapter_done), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
             }
             if (result.isExam && result.passed) {
-                Text(stringResource(R.string.end_exam_done), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+                Text(stringResource(if (bonus) R.string.end_exam_done_bonus else R.string.end_exam_done), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
             }
             if (result.items.isNotEmpty()) {
                 Text(
