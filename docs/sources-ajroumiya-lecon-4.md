@@ -31,7 +31,7 @@ cours est considéré comme enseigné.
 
 Le PDF ne contient **aucun exercice** : tous les exercices sont de nous, écrits sur les exemples du professeur et sur des mots déjà enseignés.
 
-## Plan du chapitre (12 activités, 99 écrans plus un bilan de 15)
+## Plan du chapitre (11 activités, 91 écrans, plus un bilan de 15)
 
 | Partie | Activités |
 |---|---|
@@ -49,7 +49,7 @@ Le PDF ne contient **aucun exercice** : tous les exercices sont de nous, écrits
 - **Terminologie** : `عَلَامَةٌ أَصْلِيَّةٌ` = « marque de base » ; `عَلَامَةٌ فَرْعِيَّةٌ` = « marque de remplacement » (le tableau du professeur traduit « secondaire ») ;
   `الِاسْمُ الْمُفْرَدُ` = « le nom au singulier » (à ne pas confondre avec `مُفْرَدٌ` « un mot seul » du tome 3, ce que dit la carte) ; `جَمْعُ التَّكْسِيرِ` = « pluriel brisé » ;
   `جَمْعُ الْمُؤَنَّثِ السَّالِمِ` = « pluriel féminin sain » (le tome 1 dit « régulier »). Le professeur dit `الْجَرُّ` là où le livre dit `الْخَفْضُ` : une note le dit.
-- **Écran « analyse »** : 11 écrans (cinq étapes quand la marque est sous-entendue, quatre sinon). Les analyses du professeur (`زَيْدٌ`, `مُوسَى`, `الْكُتُبُ`, `الْجَوَارِي`, `الْمُسْلِمَاتُ`, `الطَّالِبَاتُ`,
+- **Écran « analyse »** : 15 écrans (cinq étapes quand la marque est sous-entendue, quatre sinon). Les analyses du professeur (`زَيْدٌ`, `مُوسَى`, `الْكُتُبُ`, `الْجَوَارِي`, `الْمُسْلِمَاتُ`, `الطَّالِبَاتُ`,
   `يَكْتُبُ`, `يَسْعَى`, `يَدْعُو`) sont toutes reprises ; trois analyses d'autres cas (`زَيْدًا`, `زَيْدٍ`, le complément d'objet et le génitif) montrent les marques de base du chapitre.
 - **Immersion** : palier 7 ; quatre consignes arabes ajoutées à `tools/consignes_arabes.py` (`عَيِّنِ الْفِعْلَ الْمَجْزُومَ.`, `عَيِّنِ الْكَلِمَةَ الْمَرْفُوعَةَ.`,
   `عَيِّنِ الْكَلِمَةَ الَّتِي عَلَامَةُ رَفْعِهَا الضَّمَّةُ.`, `عَيِّنِ الْفِعْلَ الْمُضَارِعَ الَّذِي عَلَامَةُ رَفْعِهِ الضَّمَّةُ.`) ; les autres consignes restent en français.
@@ -70,4 +70,8 @@ Le PDF ne contient **aucun exercice** : tous les exercices sont de nous, écrits
 
 ## Relecture
 
-(à compléter après les trois relectures)
+Trois relecteurs indépendants (arabe et fidélité au PDF, lu en image ; exercices ; français et pédagogie), chaque remarque vérifiée.
+
+- **Arabe / PDF** : aucune erreur d'arabe ; matn, définitions, analyses et écarts volontaires jugés conformes. Reprise : « au accusatif » (gabarit de l'analyse) devient « à l'accusatif ».
+- **Exercices** : aucune erreur de fond (réponses, distracteurs, réponses acceptées, ordre d'enseignement, consignes arabes). Seule la faute de français ci-dessus.
+- **Français / pédagogie** : reprises : la damma du nom au singulier a une exception (les cinq noms, vus plus tard : « sauf les cinq noms » dans `grammar-3` et `grammar-4`) ; `grammar-4` dit « par exemple » pour les noms en alif maqṣūra et ajoute les noms en yā' (`الْقَاضِي`, lourdeur) ; le tā' marbūṭa tombe avant `ات` (`grammar-6`) ; les trois verbes à pronom collé font partie des cinq verbes (`grammar-7`). **Écartée** : ajouter l'ordre `فِي الْفَصْلِ زَيْدٌ` à un `order` (rare avec un sujet défini).

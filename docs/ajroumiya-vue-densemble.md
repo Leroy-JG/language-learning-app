@@ -50,7 +50,7 @@ Les chapitres de révision de bloc (`label` « Révision N », sans carte, `numb
 | 1 | `l01` | Le nahw, l'énoncé et ses trois parties (`الْكَلَامُ وَأَقْسَامُهُ`) | leçon 1 | **N** (quatre conditions, trois définitions) |
 | 2 | `l02` | Reconnaître le nom, le verbe et la particule (`عَلَامَاتُ الِاسْمِ وَالْفِعْلِ وَالْحَرْفِ`) | leçon 2 | **N** + R |
 | 3 | `l03` | L'iʿrāb et le bināʾ : la fin du mot (`الْإِعْرَابُ وَالْبِنَاءُ`) | leçons 3 et 4 | R + **N** (trois causes, sens littéral) |
-| 4 | `l04` | Les quatre iʿrāb et la damma (`أَقْسَامُ الْإِعْرَابِ وَالضَّمَّةُ`) | leçon 5 | R + **N** (sens littéral des quatre) + vocabulaire |
+| 4 | `l04` | Les marques de l'iʿrāb et la damma (`عَلَامَاتُ الْإِعْرَابِ وَالضَّمَّةُ`) | leçon 5 | R + **N** (sens littéral des quatre) + vocabulaire |
 | 5 | `l05` | Les marques du nominatif : le wāw, l'alif et le nūn (`عَلَامَاتُ الرَّفْعِ الْفَرْعِيَّةُ`) | leçons 6 et 7 | R + **N** (conditions du pluriel sain, des cinq noms) |
 | 6 | `l06` | Les marques de l'accusatif (`عَلَامَاتُ النَّصْبِ`) | leçons 8 et 9 | R |
 | 7 | `l07` | Les marques du génitif (`عَلَامَاتُ الْجَرِّ`) | leçons 10 et 11 | R |
@@ -226,7 +226,8 @@ Observé dans les PDF (même moule que « Introduction au sarf » : `docs/sarf1-
 | 1 | `l01` | **écrit** (13 activités, 133 écrans ; 7 mots et 6 phrases de matn en cartes ; aucun code nouveau ; 8 formules arabes ajoutées) | `docs/sources-ajroumiya-lecon-1.md` |
 | 2 | `l02` | **écrit** (14 activités, 123 écrans ; 10 mots et 6 phrases de matn en cartes ; aucun code nouveau ; 6 formules arabes ajoutées) | `docs/sources-ajroumiya-lecon-2.md` |
 | 3 | `l03` | **écrit** (15 activités, 133 écrans ; 10 mots et 9 phrases en cartes ; premier chapitre à utiliser l'écran « analyse », 15 écrans ; 5 formules arabes ajoutées) | `docs/sources-ajroumiya-lecon-3.md` |
-| 4 à 9 | `l04` à `l09` | à faire | `docs/sources-ajroumiya-lecon-N.md` |
+| 4 | `l04` | **écrit** (11 activités, 91 écrans plus un bilan de 15 ; 3 mots et 5 phrases en cartes ; 15 écrans « analyse » ; aucun code nouveau ; 4 formules arabes ajoutées) | `docs/sources-ajroumiya-lecon-4.md` |
+| 5 à 9 | `l05` à `l09` | à faire | `docs/sources-ajroumiya-lecon-N.md` |
 | Révision 1 | `r01` | à faire | |
 | 10 à 19 | `l10` à `l19` | à faire | |
 | Révision 2 | `r02` | à faire | |
