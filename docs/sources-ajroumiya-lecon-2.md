@@ -70,6 +70,7 @@ du cours `sarf-1` et du chapitre 1 de ce cours est considéré comme enseigné.
   nom : être étudiant, écrire ») et cite les deux phrases du professeur sans reprendre la formule `أَسْنَدْتَ إِلَى زَيْدٍ حُكْمَ الطَّلَبِ`
   (le mot `الطَّلَبِ` de la diapositive pour `طَالِبٌ` est discutable).
 - **Écarts avec le PDF, corrigés ou écartés** :
+  - diapositive 14 : `حَرْفَانِ تَدْخُلَانِ عَلَى الْفِعْلِ` ; le chapitre écrit `يَدْخُلَانِ` (`حَرْفٌ` est masculin, et l'accord au masculin est la forme sûre) ;
   - la définition de la particule en diapositive 16 est écrite `وَهِيَ أَنْ لَا تَقْبَلَ الْحَرْفُ شَيْئًا…` (verbe au féminin pour un sujet masculin) :
     le chapitre ne la cite pas et la paraphrase (« n'accepte aucun des signes du nom ni du verbe vus plus haut ») ;
   - le matn est reproduit avec toutes ses voyelles (la diapositive en omet beaucoup) ; `إِسْنَادٌ`, `اِسْمٌ`… avec `اِ` / `إِ` selon l'usage ;
@@ -104,7 +105,7 @@ seconde relecture sur le diff des corrections.
   `إِلَى الْمَسْجِدِ` remplacée par « Quels signes… ? ».
 - **Français et fidélité** : reprises : « Le test du professeur » devient « Un test pour s'y retrouver » (il n'est pas dans les
   diapositives) ; « le professeur donne quatre verbes » corrigé (la diapositive en donne trois et un contraire) ; carte `تَنْفِيسٌ`
-  redéfinie (l'élargissement du présent vers l'avenir : `سَ` et `سَوْفَ`) ; `تَدْخُلَانِ` restauré dans la citation ; « Zayd s'assoit
+  redéfinie (l'élargissement du présent vers l'avenir : `سَ` et `سَوْفَ`) ; « Zayd s'assoit
   dans la classe » ; note de `w:mukhtass-2` ; Koufiens / Basriens harmonisés ; note sur `هُوَ` (nom sans tanwin ni article, reconnu par
   l'attribution).
 - **Non repris** : l'ordre `طَالِبٌ زَيْدٌ` (permis mais peu naturel) ; « en règle générale » dans le vrai/faux sur le `تَ` du serment
