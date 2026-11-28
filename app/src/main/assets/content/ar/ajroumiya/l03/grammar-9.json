@@ -1,0 +1,159 @@
+{
+  "id": "ajroumiya.l03.grammar-9",
+  "type": "grammar",
+  "title": "Les quatre iʿrāb",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l03.grammar-9#1",
+      "type": "tip",
+      "title": "Le livre compte quatre iʿrāb",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur lit maintenant le passage suivant du livre : les **parties** de l'iʿrāb, c'est-à-dire les cas que tu connais."
+        },
+        {
+          "type": "resume",
+          "ar": "وَأَقْسَامُهُ أَرْبَعَةٌ: رَفْعٌ، وَنَصْبٌ، وَخَفْضٌ، وَجَزْمٌ.",
+          "fr": "Ses parties sont quatre : le nominatif, l'accusatif, le génitif et le jussif."
+        },
+        {
+          "type": "table",
+          "header": ["Le cas", "Un exemple du professeur"],
+          "rows": [
+            ["{ar|الرَّفْعُ} : le nominatif", "{ar|زَيْدٌ يَكْتُبُ}"],
+            ["{ar|النَّصْبُ} : l'accusatif", "{ar|إِنَّ زَيْدًا لَنْ يَكْتُبَ}"],
+            ["{ar|الْجَرُّ} ou {ar|الْخَفْضُ} : le génitif", "{ar|زَيْدٌ فِي الْبَيْتِ}"],
+            ["{ar|الْجَزْمُ} : le jussif", "{ar|لَمْ يَكْتُبْ زَيْدٌ}"]
+          ]
+        }
+      ]
+    },
+    { "id": "ajroumiya.l03.grammar-9#2", "type": "present", "item": "p:aqsam-irab" },
+    {
+      "id": "ajroumiya.l03.grammar-9#3",
+      "type": "tip",
+      "title": "Qui a quel cas ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre dit ensuite ce qui revient aux noms et ce qui revient aux verbes."
+        },
+        {
+          "type": "table",
+          "header": ["Le cas", "Le nom", "Le verbe"],
+          "rows": [
+            ["le nominatif ({ar|الرَّفْعُ})", "oui", "oui"],
+            ["l'accusatif ({ar|النَّصْبُ})", "oui", "oui"],
+            ["le génitif ({ar|الْخَفْضُ})", "oui", "non"],
+            ["le jussif ({ar|الْجَزْمُ})", "non", "oui"]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "الرَّفْعُ وَالنَّصْبُ: يَشْتَرِكُ فِيهِمَا الِاسْمُ وَالْفِعْلُ. الْخَفْضُ: يَخْتَصُّ بِالِاسْمِ. الْجَزْمُ: يَخْتَصُّ بِالْفِعْلِ.",
+          "fr": "Le nominatif et l'accusatif : le nom et le verbe y ont part. Le génitif est réservé au nom. Le jussif est réservé au verbe."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l03.grammar-9#4",
+      "type": "sort",
+      "categories": [ { "fr": "le nom seulement" }, { "fr": "le verbe seulement" }, { "fr": "les deux" } ],
+      "cards": [
+        { "ar": "الرَّفْعُ", "category": 2 },
+        { "ar": "النَّصْبُ", "category": 2 },
+        { "ar": "الْخَفْضُ", "category": 0 },
+        { "ar": "الْجَزْمُ", "category": 1 }
+      ],
+      "instruction": "Ce cas appartient-il au nom, au verbe, ou aux deux ?",
+      "explain": "Le nominatif et l'accusatif sont communs ({ar|مُشْتَرَكٌ}) ; le génitif est réservé ({ar|مُخْتَصٌّ}) au nom ; le jussif au verbe."
+    },
+    {
+      "id": "ajroumiya.l03.grammar-9#5",
+      "type": "true_false",
+      "statement": { "fr": "Un verbe peut être au génitif." },
+      "answer": false,
+      "explain": "Non : {ar|وَلَا خَفْضَ فِيهَا} — il n'y a pas de génitif pour les verbes."
+    },
+    {
+      "id": "ajroumiya.l03.grammar-9#6",
+      "type": "true_false",
+      "statement": { "fr": "Un nom peut être au jussif." },
+      "answer": false,
+      "explain": "Non : {ar|وَلَا جَزْمَ فِيهَا} — il n'y a pas de jussif pour les noms."
+    },
+    {
+      "id": "ajroumiya.l03.grammar-9#7",
+      "type": "tip",
+      "title": "Le sens de chaque mot",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Chaque nom de cas a un sens littéral ({ar|لُغَةً}), puis un sens technique ({ar|اصْطِلَاحًا}) : le même mot de la langue, que les grammairiens ont pris pour nommer un changement de fin."
+        },
+        {
+          "type": "table",
+          "header": ["Le cas", "Le sens littéral", "Le sens technique"],
+          "rows": [
+            [
+              "{ar|الرَّفْعُ}",
+              "{ar|الْعُلُوُّ} : l'élévation",
+              "un changement précis dont la marque est la damma ou ce qui la remplace"
+            ],
+            [
+              "{ar|النَّصْبُ}",
+              "{ar|الِاسْتِقَامَةُ} : la rectitude",
+              "un changement précis dont la marque est la fatha ou ce qui la remplace"
+            ],
+            [
+              "{ar|الْخَفْضُ}",
+              "{ar|التَّسَفُّلُ} : l'abaissement",
+              "un changement précis dont la marque est la kasra ou ce qui la remplace"
+            ],
+            [
+              "{ar|الْجَزْمُ}",
+              "{ar|الْقَطْعُ} : la coupure",
+              "un changement précis dont la marque est le sukūn ou ce qui le remplace"
+            ]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "وَيُقَالُ لِلْكَلِمَةِ فِي حَالِ الرَّفْعِ: مَرْفُوعٌ، وَفِي حَالِ النَّصْبِ: مَنْصُوبٌ، وَفِي حَالِ الْجَرِّ: مَجْرُورٌ، وَفِي حَالِ الْجَزْمِ: مَجْزُومٌ.",
+          "fr": "On dit du mot, au nominatif : marfūʿ ; à l'accusatif : manṣūb ; au génitif : majrūr ; au jussif : majzūm."
+        },
+        {
+          "type": "note",
+          "text": "« Ce qui la remplace » ({ar|مَا نَابَ عَنْهَا}) : on le verra dans les chapitres suivants, avec les lettres qui remplacent les voyelles."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l03.grammar-9#8",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens littéral de {ar|الْجَزْمُ} ?" },
+      "choices": [ { "fr": "la coupure" }, { "fr": "l'élévation" }, { "fr": "l'abaissement" } ],
+      "answer": 0,
+      "explain": "{ar|الْجَزْمُ} : {ar|الْقَطْعُ}, la coupure."
+    },
+    {
+      "id": "ajroumiya.l03.grammar-9#9",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens littéral de {ar|الرَّفْعُ} ?" },
+      "choices": [ { "fr": "l'élévation" }, { "fr": "la rectitude" }, { "fr": "la coupure" } ],
+      "answer": 0,
+      "explain": "{ar|الرَّفْعُ} : {ar|الْعُلُوُّ}, l'élévation."
+    },
+    {
+      "id": "ajroumiya.l03.grammar-9#10",
+      "type": "question",
+      "prompt": { "fr": "Quel cas est lié à la kasra ?" },
+      "choices": [ { "ar": "الْخَفْضُ" }, { "ar": "الرَّفْعُ" }, { "ar": "النَّصْبُ" } ],
+      "answer": 0,
+      "explain": "La marque de base du génitif est la kasra."
+    }
+  ]
+}

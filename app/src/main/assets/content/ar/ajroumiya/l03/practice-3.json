@@ -1,0 +1,147 @@
+{
+  "id": "ajroumiya.l03.practice-3",
+  "type": "grammar",
+  "title": "Analyser : la place d'un mot invariable",
+  "icon": "pen",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l03.practice-3#1",
+      "type": "analysis",
+      "words": ["أَنْتَ", "زَيْدٌ"],
+      "fr": "Tu es Zayd.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "نَوْعُ الْكَلِمَةِ", "fr": "la sorte de mot" },
+              "choices": [
+                { "ar": "ضَمِيرٌ مُنْفَصِلٌ", "fr": "pronom isolé" },
+                { "ar": "ضَمِيرٌ مُتَّصِلٌ", "fr": "pronom collé" },
+                { "ar": "اِسْمٌ", "fr": "nom" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْبِنَاءُ", "fr": "l'invariabilité" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ عَلَى الْفَتْحِ", "fr": "invariable sur la fatha" },
+                { "ar": "مَبْنِيٌّ عَلَى الضَّمِّ", "fr": "invariable sur la damma" },
+                { "ar": "مَبْنِيٌّ عَلَى الْكَسْرِ", "fr": "invariable sur la kasra" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْمَحَلُّ", "fr": "la place" },
+              "choices": [
+                { "ar": "رَفْعٍ", "fr": "du nominatif" },
+                { "ar": "نَصْبٍ", "fr": "de l'accusatif" },
+                { "ar": "جَرٍّ", "fr": "du génitif" }
+              ],
+              "answer": 0,
+              "lead": "فِي مَحَلِّ"
+            },
+            {
+              "ask": { "ar": "سَبَبُ الْمَحَلِّ", "fr": "la raison de la place" },
+              "choices": [
+                { "ar": "عَلَى الِابْتِدَاءِ", "fr": "parce qu'il est le sujet" },
+                { "ar": "عَلَى الْمَفْعُولِيَّةِ", "fr": "parce qu'il est complément d'objet" },
+                { "ar": "بِحَرْفِ جَرٍّ", "fr": "parce qu'il suit une préposition" }
+              ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|أَنْتَ} : pronom isolé, invariable sur la fatha, à la place du nominatif, parce qu'il est le sujet."
+        }
+      ],
+      "shuffle": false
+    },
+    {
+      "id": "ajroumiya.l03.practice-3#2",
+      "type": "analysis",
+      "words": ["ضَرَبَ", "كَ", "زَيْدٌ"],
+      "fr": "Zayd t'a frappé.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "نَوْعُ الْكَلِمَةِ", "fr": "la sorte de mot" },
+              "choices": [
+                { "ar": "ضَمِيرٌ مُنْفَصِلٌ", "fr": "pronom isolé" },
+                { "ar": "ضَمِيرٌ مُتَّصِلٌ", "fr": "pronom collé" },
+                { "ar": "اِسْمٌ", "fr": "nom" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْبِنَاءُ", "fr": "l'invariabilité" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ عَلَى الْفَتْحِ", "fr": "invariable sur la fatha" },
+                { "ar": "مَبْنِيٌّ عَلَى الضَّمِّ", "fr": "invariable sur la damma" },
+                { "ar": "مَبْنِيٌّ عَلَى الْكَسْرِ", "fr": "invariable sur la kasra" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْمَحَلُّ", "fr": "la place" },
+              "choices": [
+                { "ar": "رَفْعٍ", "fr": "du nominatif" },
+                { "ar": "نَصْبٍ", "fr": "de l'accusatif" },
+                { "ar": "جَرٍّ", "fr": "du génitif" }
+              ],
+              "answer": 1,
+              "lead": "فِي مَحَلِّ"
+            },
+            {
+              "ask": { "ar": "سَبَبُ الْمَحَلِّ", "fr": "la raison de la place" },
+              "choices": [
+                { "ar": "عَلَى الِابْتِدَاءِ", "fr": "parce qu'il est le sujet" },
+                { "ar": "عَلَى الْمَفْعُولِيَّةِ", "fr": "parce qu'il est complément d'objet" },
+                { "ar": "بِحَرْفِ جَرٍّ", "fr": "parce qu'il suit une préposition" }
+              ],
+              "answer": 1
+            }
+          ],
+          "fr": "{ar|كَ} : pronom collé, invariable sur la fatha, à la place de l'accusatif, parce qu'il est complément d'objet."
+        }
+      ],
+      "shuffle": false
+    },
+    {
+      "id": "ajroumiya.l03.practice-3#3",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi dit-on que {ar|أَنْتَ} est « à la place du nominatif » ?" },
+      "choices": [
+        { "fr": "Parce qu'il est le sujet de la phrase" },
+        { "fr": "Parce qu'il finit par une damma" },
+        { "fr": "Parce qu'il est après une préposition" }
+      ],
+      "answer": 0,
+      "explain": "Sa fin ne change jamais, mais son rôle (sujet) correspond à la place du nominatif : {ar|عَلَى الِابْتِدَاءِ}."
+    },
+    {
+      "id": "ajroumiya.l03.practice-3#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|ضَرَبَكَ زَيْدٌ}, le pronom {ar|كَ} est…" },
+      "choices": [
+        { "fr": "à la place de l'accusatif" },
+        { "fr": "à la place du nominatif" },
+        { "fr": "à la place du génitif" }
+      ],
+      "answer": 0,
+      "explain": "{ar|كَ} est le complément d'objet de {ar|ضَرَبَ} : à la place de l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l03.practice-3#5",
+      "type": "spot",
+      "instruction": "Touche le mot qui est à la place du génitif.",
+      "instructionAr": "عَيِّنِ الْكَلِمَةَ الَّتِي فِي مَحَلِّ جَرٍّ.",
+      "words": ["سَلَّمْتُ", "عَلَيْكَ."],
+      "answers": [1],
+      "fr": "Je t'ai salué.",
+      "explain": "{ar|كَ}, à la fin de {ar|عَلَيْكَ}, est le pronom qui suit la préposition {ar|عَلَى} : il est à la place du génitif."
+    }
+  ]
+}
