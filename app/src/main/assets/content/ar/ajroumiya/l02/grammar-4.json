@@ -1,0 +1,87 @@
+{
+  "id": "ajroumiya.l02.grammar-4",
+  "type": "grammar",
+  "title": "Le verbe et son premier signe",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l02.grammar-4#1",
+      "type": "tip",
+      "title": "Que dit le livre sur le verbe ?",
+      "blocks": [
+        { "type": "paragraph", "text": "Le livre passe au verbe. Voici son passage." },
+        {
+          "type": "resume",
+          "ar": "وَالْفِعْلُ يُعْرَفُ بِقَدْ، وَالسِّينِ، وَسَوْفَ، وَتَاءِ التَّأْنِيثِ السَّاكِنَةِ.",
+          "fr": "Le verbe se reconnaît à {ar|قَدْ}, à {ar|سَ}, à {ar|سَوْفَ} et au tā' du féminin sans voyelle."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur range ces signes en trois groupes : un signe **commun** au passé et au présent, des signes **propres** au présent, un signe **propre** au passé."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Comme pour le nom, un seul signe suffit pour reconnaître un verbe."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l02.grammar-4#2", "type": "present", "item": "p:fil-yuaraf" },
+    {
+      "id": "ajroumiya.l02.grammar-4#3",
+      "type": "tip",
+      "title": "Le signe commun : {ar|قَدْ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le premier groupe n'a qu'un signe, {ar|قَدْ}. Il est {ar|مُشْتَرَكٌ} : on le trouve devant un verbe au passé comme devant un verbe au présent."
+        },
+        {
+          "type": "resume",
+          "ar": "قَدْ لَا تَدْخُلُ إِلَّا عَلَى الْفِعْلِ.",
+          "fr": "{ar|قَدْ} n'entre que devant un verbe."
+        },
+        {
+          "type": "table",
+          "header": ["Phrase", "Le verbe", "Son temps"],
+          "rows": [
+            ["{ar|قَدْ نَجَحَ زَيْدٌ}", "{ar|نَجَحَ}", "le passé"],
+            ["{ar|قَدْ يَصْدُقُ الْكَذُوبُ}", "{ar|يَصْدُقُ}", "le présent"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "{ar|قَدْ نَجَحَ زَيْدٌ} : « Zayd a réussi ». {ar|قَدْ يَصْدُقُ الْكَذُوبُ} : « Il arrive que le menteur dise vrai »."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l02.grammar-4#4",
+      "type": "question",
+      "prompt": { "fr": "Devant quelle sorte de mot {ar|قَدْ} entre-t-il ?" },
+      "choices": [ { "fr": "un verbe" }, { "fr": "un nom" }, { "fr": "une préposition" } ],
+      "answer": 0,
+      "explain": "{ar|قَدْ} n'entre que devant un verbe : c'est pourquoi c'est un signe du verbe."
+    },
+    {
+      "id": "ajroumiya.l02.grammar-4#5",
+      "type": "spot",
+      "instruction": "Touche le verbe.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ.",
+      "words": ["قَدْ", "نَجَحَ", "زَيْدٌ."],
+      "answers": [1],
+      "fr": "Zayd a réussi.",
+      "explain": "{ar|نَجَحَ} est un verbe : {ar|قَدْ} entre devant lui."
+    },
+    {
+      "id": "ajroumiya.l02.grammar-4#6",
+      "type": "fill_gap",
+      "sentence": "{0} نَجَحَ زَيْدٌ.",
+      "fr": "Certes, Zayd a réussi.",
+      "gaps": [ { "answers": ["قَدْ"] } ],
+      "options": ["قَدْ", "فِي", "أَلْ"],
+      "explain": "{ar|قَدْ} se place devant le verbe {ar|نَجَحَ}."
+    }
+  ]
+}

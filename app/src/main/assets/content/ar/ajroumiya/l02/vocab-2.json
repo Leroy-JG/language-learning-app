@@ -1,0 +1,54 @@
+{
+  "id": "ajroumiya.l02.vocab-2",
+  "type": "vocabulary",
+  "title": "Quatre verbes",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l02.vocab-2#1",
+      "type": "tip",
+      "title": "Les verbes de {ar|قَدْ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Après les termes, le professeur donne quatre verbes. Ils sont liés aux sens de {ar|قَدْ} : le « peu », le « beaucoup » et le rapprochement."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Nom d'action", "Contraire"],
+          "rows": [
+            ["{ar|قَلَّلَ}", "{ar|يُقَلِّلُ}", "{ar|تَقْلِيلٌ}", "{ar|كَثَّرَ}"],
+            ["{ar|كَثَّرَ}", "{ar|يُكَثِّرُ}", "{ar|تَكْثِيرٌ}", "{ar|قَلَّلَ}"],
+            ["{ar|قَرَّبَ}", "{ar|يُقَرِّبُ}", "{ar|تَقْرِيبٌ}", "{ar|بَعَّدَ}"]
+          ]
+        }
+      ]
+    },
+    { "id": "ajroumiya.l02.vocab-2#2", "type": "present", "item": "w:qallala" },
+    { "id": "ajroumiya.l02.vocab-2#3", "type": "present", "item": "w:kaththara" },
+    {
+      "id": "ajroumiya.l02.vocab-2#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:kaththara",
+      "distractors": ["w:qallala", "w:kataba", "w:dakhala"],
+      "explain": "{ar|كَثَّرَ} : rendre nombreux, augmenter. Son contraire est {ar|قَلَّلَ}."
+    },
+    { "id": "ajroumiya.l02.vocab-2#5", "type": "present", "item": "w:qarraba" },
+    { "id": "ajroumiya.l02.vocab-2#6", "type": "present", "item": "w:baadda" },
+    {
+      "id": "ajroumiya.l02.vocab-2#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:qallala", "w:kaththara", "w:qarraba", "w:baadda"]
+    },
+    { "id": "ajroumiya.l02.vocab-2#8", "type": "typing", "ask": "fr", "item": "w:kaththara" },
+    {
+      "id": "ajroumiya.l02.vocab-2#9",
+      "type": "memory",
+      "mode": "ar-fr",
+      "items": ["w:qallala", "w:kaththara", "w:qarraba", "w:baadda", "w:taqlil", "w:takthir"]
+    }
+  ]
+}

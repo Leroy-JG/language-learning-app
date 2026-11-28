@@ -1,0 +1,111 @@
+{
+  "id": "ajroumiya.l02.revue-1",
+  "type": "review",
+  "title": "Les prépositions : rappel",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l02.revue-1#1",
+      "type": "tip",
+      "title": "Ce que tu sais déjà",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le quatrième signe du nom, ce sont les prépositions, que le livre appelle {ar|حُرُوفُ الْخَفْضِ} (les lettres du génitif). Tu les connais depuis les tomes 1 et 4 ; le professeur les reprend avec leurs sens."
+        },
+        {
+          "type": "rappel",
+          "ar": "حُرُوفُ الْجَرِّ لَا تُسْتَعْمَلُ إِلَّا مَعَ الْأَسْمَاءِ.",
+          "fr": "Les prépositions ne s'emploient qu'avec des noms."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْوَاوُ لَا تُسْتَعْمَلُ إِلَّا مَعَ الِاسْمِ الظَّاهِرِ، وَالتَّاءُ لَا تُسْتَعْمَلُ إِلَّا مَعَ لَفْظِ الْجَلَالَةِ، وَالْبَاءُ تُسْتَعْمَلُ مَعَ الضَّمِيرِ وَالِاسْمِ الظَّاهِرِ.",
+          "fr": "Le {ar|وَ} du serment ne s'emploie qu'avec un nom apparent ; le {ar|تَ}, qu'avec le nom d'Allah ; le {ar|بِ}, avec un pronom comme avec un nom apparent."
+        },
+        {
+          "type": "table",
+          "header": ["La préposition", "Ses sens et l'exemple du professeur"],
+          "rows": [
+            [
+              "{ar|مِنْ}",
+              "le point de départ ({ar|خَرَجْتُ مِنَ الْبَيْتِ}) ; la matière ({ar|هٰذَا بَابٌ مِنْ حَدِيدٍ}) ; une partie de ({ar|أَكَلْتُ مِنَ الطَّعَامِ})"
+            ],
+            ["{ar|إِلَى}", "l'arrivée ({ar|ذَهَبْتُ إِلَى الْمَسْجِدِ})"],
+            ["{ar|عَنْ}", "s'éloigner ({ar|اِنْصَرَفَ زَيْدٌ عَنِ الطُّلَّابِ})"],
+            ["{ar|فِي}", "être dans ({ar|زَيْدٌ فِي الْفَصْلِ})"],
+            [
+              "{ar|لِ}",
+              "la possession ({ar|الْكِتَابُ لِزَيْدٍ}) ; la cause ou le but ({ar|دَرَسْتُ الْعَرَبِيَّةَ لِفَهْمِ الْقُرْآنِ})"
+            ],
+            ["{ar|عَلَى}", "être au-dessus ({ar|زَيْدٌ عَلَى الْجَبَلِ})"],
+            ["{ar|كَ}", "la comparaison ({ar|زَيْدٌ كَالْقَمَرِ})"],
+            ["{ar|بِ}", "le moyen ({ar|كَتَبْتُ بِالْقَلَمِ}) ; la cause ({ar|ضَرَبْتُ زَيْدًا بِمَا فَعَلَ})"],
+            ["{ar|وَ} {ar|بِ} {ar|تَ}", "le serment ({ar|وَاللَّهِ}, {ar|بِاللَّهِ}, {ar|تَاللَّهِ})"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l02.revue-1#2",
+      "type": "fill_gap",
+      "sentence": "زَيْدٌ {0} الْفَصْلِ.",
+      "fr": "Zayd est dans la classe.",
+      "gaps": [ { "answers": ["فِي"] } ],
+      "options": ["فِي", "إِلَى", "عَنْ"],
+      "explain": "{ar|فِي} : être dans un lieu."
+    },
+    {
+      "id": "ajroumiya.l02.revue-1#3",
+      "type": "question",
+      "prompt": { "fr": "Quel sens a {ar|لِ} dans {ar|الْكِتَابُ لِزَيْدٍ} ?" },
+      "choices": [ { "fr": "la possession" }, { "fr": "la comparaison" }, { "fr": "le point de départ" } ],
+      "answer": 0,
+      "explain": "{ar|لِزَيْدٍ} : « à Zayd ». C'est la possession ({ar|لِلْمِلْكِ})."
+    },
+    {
+      "id": "ajroumiya.l02.revue-1#4",
+      "type": "spot",
+      "instruction": "Touche la préposition.",
+      "instructionAr": "عَيِّنْ حَرْفَ الْجَرِّ.",
+      "words": ["ذَهَبْتُ", "إِلَى", "الْمَسْجِدِ."],
+      "answers": [1],
+      "fr": "Je suis allé à la mosquée.",
+      "explain": "{ar|إِلَى} est une préposition : elle marque l'arrivée. Le nom qui la suit est au génitif."
+    },
+    {
+      "id": "ajroumiya.l02.revue-1#5",
+      "type": "question",
+      "prompt": {
+        "fr": "Quelle lettre du serment s'emploie aussi devant un pronom, comme dans {ar|بِكَ لَأَفْعَلَنَّ كَذَا} ?"
+      },
+      "choices": [ { "ar": "وَ" }, { "ar": "بِ" }, { "ar": "تَ" } ],
+      "answer": 1,
+      "explain": "Le {ar|بِ} s'emploie avec un pronom ({ar|بِكَ}) comme avec un nom apparent ({ar|بِاللَّهِ}). Le {ar|وَ} ne s'emploie qu'avec un nom apparent."
+    },
+    {
+      "id": "ajroumiya.l02.revue-1#6",
+      "type": "true_false",
+      "statement": { "fr": "Une préposition peut se mettre directement devant un verbe, comme {ar|فِي} devant {ar|يَكْتُبُ}." },
+      "answer": false,
+      "explain": "Non : le professeur le dit, les prépositions ne s'emploient qu'avec des noms."
+    },
+    {
+      "id": "ajroumiya.l02.revue-1#7",
+      "type": "order",
+      "fr": "Zayd est sur la montagne.",
+      "answers": [["زَيْدٌ", "عَلَى", "الْجَبَلِ"]],
+      "punctuation": ".",
+      "explain": "{ar|عَلَى} : être au-dessus. {ar|الْجَبَلِ} est au génitif."
+    },
+    {
+      "id": "ajroumiya.l02.revue-1#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai écrit avec le stylo.",
+      "answers": ["كَتَبْتُ بِالْقَلَمِ."],
+      "explain": "{ar|بِ} marque le moyen ; le nom qui suit est au génitif."
+    }
+  ]
+}
