@@ -461,6 +461,17 @@ Tout est déjà en place (niveau, plan, outils, écran `fill_table`) : voir `doc
 - **Validateur** : `sort` à cartes de même squelette, `fill_gap` à options de même squelette, `question` à choix de même squelette ; un arabe suivi de `:` (`«لَهُ وَزْنٌ وَاحِدٌ : فَعْلَلَ»`) n'est pas balisé par le script de base (écrire deux `«…»` et la ponctuation française entre eux) ; un `spot` accepte des lettres seules comme mots.
 - **Outils hors dépôt** (scratchpad, `ch6/`) : `base.py` (arabe entre « » converti en `{ar|…}` par un remplacement de `g.write` dans le module, raccourcis `QA` / `QF` / `QFA`), `items.py`, `s1.py` à `s3.py` (`s3.py` écrit aussi `chapter.json`), `build.sh` (efface les JSON avec `"${D:?}"/*.json` : l'outil refuse `rm -f $D/*.json`, puis relance tout et `consignes_arabes.py l06 --ecrire --remplacer`), `rythme.py` (8 à 16 écrans, jamais 4 présentations ni 3 exercices du même type d'affilée) et `ordre.py` (mots arabes absents du reste du contenu : il ne signale que des formes fléchies ou des réponses de tableaux). **Ne pas lancer `build.sh` pendant qu'un relecteur lit le dossier.**
 
+**Pièges rencontrés au chapitre 8** (`l08`, le sarf des noms) :
+
+- **Un PDF de diapositives sans exercice** (22 pages) : tous les exercices sont de nous. Les écrire sur les exemples du professeur et sur des mots déjà enseignés, jamais sur un exemple dont la graphie est douteuse (deux exemples de sept lettres de la page 11 : `اِشْتِيبَاب`, `غَضْرَفُوط` ; on prend `اِسْتِخْرَاجٌ`, sept lettres comptées une à une) ; le dire dans la fiche.
+- **`spot`** : `answers` est une liste d'**indices** de mots (`[2]`), pas de mots ; **`match`** : 3 à 5 éléments ; un `mcq` ne prend comme distracteurs que des éléments déjà présentés (ou connus des tomes précédents).
+- **Les règles du sarf ont des exceptions cachées** : « un nom invariable ne change jamais de forme » est faux (le duel `هٰذَانِ`, `اللَّذَانِ` est variable) ; « un lieu ou un outil » n'est pas faux pour un nom jāmid (`بَيْتٌ`, `سَيْفٌ`) ; un distracteur de `fill_gap` comme `لَمْ يَأْخُذْ` est grammatical. Se demander à chaque distracteur : « existe-t-il une phrase arabe juste avec lui ? ».
+- **Un mot classé avant sa leçon** : ne ranger comme dérivé (`جَمِيلٌ`) qu'un mot dont le chapitre a déjà dit qu'il l'est.
+- **Un `order` verbe-sujet** : accepter l'ordre verbe d'abord quand la phrase le permet (`يَدُلُّ الْجَامِدُ عَلَى…`) ; une saisie « quelle est la mesure de… » accepte aussi `وَزْنُ X Y.` et `هُوَ عَلَى وَزْنِ Y.`.
+- **La parenthèse `(الْمَصْدَرُ)`** est acceptée par le validateur dans un `RES` / un `explain` ; `+` et `=` ne le sont pas (la diapositive `كَاتِبٌ = زَيْدٌ + مَنْ…` se dit en français).
+- **Consignes arabes** : trois formules ajoutées à `tools/consignes_arabes.py` (`أَجَامِدٌ أَمْ مُشْتَقٌّ؟`, `عَيِّنِ الِاسْمَ الْجَامِدَ.`) ; relancer `--ecrire --remplacer` après chaque régénération.
+- **Outils hors dépôt** (scratchpad, `ch8/`) : `base.py` (arabe entre « » converti en `{ar|…}` en remplaçant `g.write` dans le module), `items.py`, `s1.py` à `s6.py` (`s6.py` écrit `chapter.json`), `build.sh` (supprime les JSON, relance tout, puis `consignes_arabes.py l08 --ecrire --remplacer`, le validateur et `controle_qualite.py`), `rythme.py`, `ordre.py`. **Ne pas lancer `build.sh` pendant qu'un relecteur lit le dossier.**
+
 ## 3. Vérifications automatiques
 
 ```

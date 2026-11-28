@@ -94,6 +94,25 @@ l'appellent) ; huit consignes sont en arabe, quatre restent en français (inform
 « Quelle sorte de nom dépouillé ? », « Quelle sorte de nom ? », « Le sarf les étudie-t-il ? », « Touche le nom qui a sept lettres. »).
 Les termes `جَامِدٌ` et `الِاسْمُ` sont enseignés avant leur première consigne (`vocab-1`).
 
+## Relecture (trois relecteurs indépendants : arabe, exercices, français / pédagogie)
+
+Aucune erreur d'arabe trouvée. Remarques vérifiées une à une, **retenues et corrigées** :
+- « un nom invariable ne change jamais de forme » était faux (le duel `هٰذَانِ`, `اللَّذَانِ` est variable) : la formule dit maintenant « une fin qui ne
+  change pas selon sa fonction », avec la mention du duel ; la phrase du professeur sur les noms variables est cadrée (« elle parle des noms : le sarf étudie aussi les verbes »).
+- « Quelles étiquettes convient-il à… » → « conviennent ».
+- `order` : l'ordre verbe d'abord (`يَدُلُّ الْجَامِدُ عَلَى…`, `لَا يَتَعَلَّقُ الصَّرْفُ إِلَّا…`) est accepté ; `typing` : réponses naturelles ajoutées
+  (`وَزْنُ جَمِيلٍ فَعِيلٌ.`, `اسْمُ فَاعِلٍ`, `هُوَ جَامِدٌ.`…).
+- `grammar-3` #7 : le distracteur « un lieu ou un outil » était défendable (`بَيْتٌ`, `سَيْفٌ` sont jāmid) : remplacé par « une qualité seulement » ;
+  le distracteur `يَأْخُذْ` (phrase arabe grammaticale) remplacé par `يَدْرُسْ`.
+- `practice-1` : `جَمِيلٌ` rangé parmi les dérivés avant que le chapitre le dise : remplacé par `مَكْتُوبٌ`.
+- `دَرْسٌ` jāmid et dérivés « pris du nom d'action » : la note ajoute que, pour l'école de Basra, le nom d'action est l'origine des dérivés.
+- `كَاتِبٌ` : « la qualité est celui qui écrit » désorientait ; reformulé (l'être = la personne, la qualité = avoir fait l'action d'écrire).
+- `practice-2` : rappel de la shadda (`جَبَّارٌ`), et la note qui donnait les mesures de `مَدْرَسَةٌ` / `مِكْنَسَةٌ` (réponses du tableau) est supprimée.
+- Trois phrases à trous qui répétaient l'exemple de la carte précédente (`vocab-1`, `vocab-2`) sont variées.
+- La citation du professeur garde sa parenthèse `(الْمَصْدَرُ)` (acceptée par le validateur) ; la carte de `صِيغَةُ الْمُبَالَغَةِ` dit que sa liste est au pluriel.
+
+Non retenu : l'ordre sujet / complément inversé de `لِلِاسْمِ الْمَزِيدِ فِيهِ أَوْزَانٌ كَثِيرَةٌ` (grammatical, mais les relecteurs ne le demandent pas).
+
 ## Points à confirmer avec l'utilisateur
 
 - Les deux exemples de la page 11 (graphie).
