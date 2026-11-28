@@ -30,6 +30,7 @@ import io.github.leroyjg.arabe.content.SpotScreen
 import io.github.leroyjg.arabe.content.TipScreen
 import io.github.leroyjg.arabe.content.isGraded
 import io.github.leroyjg.arabe.content.TrueFalseScreen
+import io.github.leroyjg.arabe.content.AnalysisScreen
 import io.github.leroyjg.arabe.content.FillTableScreen
 import io.github.leroyjg.arabe.content.TypingScreen
 import io.github.leroyjg.arabe.engine.ActivitySession
@@ -47,6 +48,7 @@ import io.github.leroyjg.arabe.engine.PreparedQuestion
 import io.github.leroyjg.arabe.engine.PreparedSort
 import io.github.leroyjg.arabe.engine.PreparedSpot
 import io.github.leroyjg.arabe.engine.PreparedTrueFalse
+import io.github.leroyjg.arabe.engine.PreparedAnalysis
 import io.github.leroyjg.arabe.engine.PreparedTable
 import io.github.leroyjg.arabe.engine.PreparedTyping
 import io.github.leroyjg.arabe.engine.QUIZ_PASS_SCORE
@@ -189,6 +191,14 @@ class PlayerViewModel(
     var tableResults by mutableStateOf<List<AnswerMatcher.Result>?>(null)
         private set
 
+    /**
+     * Analyse d'une phrase : l'étape en cours (dans [PreparedAnalysis.steps]), la pastille touchée à cette étape (reste
+     * affichée le temps de la correction) et, pour chaque étape déjà terminée, vrai si l'élève s'y est trompé.
+     */
+    var analysisStep by mutableIntStateOf(0)
+    var analysisPick by mutableStateOf<Int?>(null)
+    val analysisWrong = mutableStateListOf<Boolean>()
+
     /** Écrire un mot : étiquettes touchées, dans l'ordre. */
     val buildPicked = mutableStateListOf<Int>()
 
@@ -230,6 +240,9 @@ class PlayerViewModel(
         tableFocus = 0
         tableResults = null
         (prepared as? PreparedTable)?.let { p -> repeat(p.writable.size) { tableInputs.add("") } }
+        analysisStep = 0
+        analysisPick = null
+        analysisWrong.clear()
         turn++
         if (current == null) finish()
     }
@@ -241,6 +254,7 @@ class PlayerViewModel(
         is OrderScreen -> factory.order(screen)
         is TypingScreen -> factory.typing(screen)
         is FillTableScreen -> factory.table(screen)
+        is AnalysisScreen -> factory.analysis(screen)
         is TrueFalseScreen -> factory.trueFalse(screen)
         is QuestionScreen -> factory.question(screen)
         is MultiScreen -> factory.multi(screen)
@@ -263,7 +277,7 @@ class PlayerViewModel(
             is PreparedOrder -> orderPicked.isNotEmpty()
             is PreparedSpot -> spotSelected.isNotEmpty()
             is PreparedBuild -> buildPicked.isNotEmpty()
-            is PreparedMatch, is PreparedSort, is PreparedMemory, null -> false
+            is PreparedMatch, is PreparedSort, is PreparedMemory, is PreparedAnalysis, null -> false
         }
 
     fun check() {
@@ -346,7 +360,7 @@ class PlayerViewModel(
                 answerAr = p.target.ar, answerFr = p.target.fr, sound = Sound.OfItem(p.target),
                 explain = p.screen.explain,
             ).also { recordItem(p.target.id, it.verdict != AnswerMatcher.Verdict.WRONG) }
-            is PreparedMatch, is PreparedSort, is PreparedMemory, null -> return
+            is PreparedMatch, is PreparedSort, is PreparedMemory, is PreparedAnalysis, null -> return
         }
         val wrong = fb.verdict == AnswerMatcher.Verdict.WRONG
         if (!isRetry && fb.verdict == AnswerMatcher.Verdict.CORRECT_WITH_REMARK) screen?.let { remarkScreens += it.id }
@@ -421,6 +435,33 @@ class PlayerViewModel(
             feedback = Feedback(
                 verdict = if (clean) AnswerMatcher.Verdict.CORRECT else AnswerMatcher.Verdict.CORRECT_WITH_REMARK,
                 matchMistakes = sortMistakes,
+                explain = p.screen.explain,
+                combo = updateCombo(clean),
+            )
+        }
+    }
+
+    /** Analyse : touche la pastille [position] de l'étape en cours (une seule tentative, corrigée aussitôt). */
+    fun tapAnalysis(position: Int) {
+        val p = prepared as? PreparedAnalysis ?: return
+        if (feedback != null || analysisPick != null || analysisStep >= p.steps.size) return
+        analysisPick = position
+        analysisWrong += !p.check(analysisStep, position)
+    }
+
+    /** Analyse : passe à l'étape suivante, une fois la correction montrée ; la dernière termine l'écran. */
+    fun advanceAnalysis() {
+        val p = prepared as? PreparedAnalysis ?: return
+        if (feedback != null || analysisPick == null) return
+        analysisPick = null
+        analysisStep++
+        if (analysisStep >= p.steps.size) {
+            val mistakes = analysisWrong.count { it }
+            val clean = mistakes == 0
+            pendingOutcome = if (clean) Outcome.CORRECT else Outcome.COMPLETED_WITH_MISTAKES
+            feedback = Feedback(
+                verdict = if (clean) AnswerMatcher.Verdict.CORRECT else AnswerMatcher.Verdict.CORRECT_WITH_REMARK,
+                matchMistakes = mistakes,
                 explain = p.screen.explain,
                 combo = updateCombo(clean),
             )

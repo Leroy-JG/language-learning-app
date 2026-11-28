@@ -136,6 +136,25 @@ def tbl_fill(columns, rows, harakat=True, hint=None, instruction=None, explain=N
     if harakat: d["harakat"] = True
     if hint: d["hint"] = hint
     return _extra(d, instruction, context, explain)
+def _ana_chip(c):
+    """Une pastille de l'écran d'analyse : un mot arabe, ou un couple (arabe, français en petit)."""
+    return {"ar": c[0], "fr": c[1]} if isinstance(c, (list, tuple)) else {"ar": c}
+def ana_step(ask, choices, answer, lead=None):
+    """Une étape de l'analyse d'un mot. `ask` : la question (arabe, ou couple arabe / français) ; `choices` : 2 à 5 pastilles
+    (arabe, ou couple arabe / français) ; `answer` : l'indice de la bonne ; `lead` : le bout de formule qui précède la
+    réponse (« وَعَلَامَةُ رَفْعِهِ » avant la marque)."""
+    d = {"ask": _ana_chip(ask), "choices": [_ana_chip(c) for c in choices], "answer": answer}
+    if lead: d["lead"] = lead
+    return d
+def ana_word(word, steps, fr_):
+    """Un mot à analyser : son indice dans la phrase, ses étapes (`ana_step`) et la traduction de la formule complète."""
+    return {"word": word, "steps": steps, "fr": fr_}
+def analyse(words, fr_, targets, shuffle=True, instruction=None, explain=None, context=None):
+    """Analyse d'une phrase (`إِعْرَابٌ`, cours Al-Ajroumiya) : `words` = les mots vocalisés de la phrase, `fr_` = sa
+    traduction, `targets` = 1 à 4 `ana_word` dans l'ordre de la phrase (voir `docs/content-format.md` § 9.17)."""
+    d = {"type": "analysis", "words": words, "fr": fr_, "targets": targets}
+    if not shuffle: d["shuffle"] = False
+    return _extra(d, instruction, context, explain)
 def typ_q(question, answers, fr_, context=None, instruction=None, explain=None, harakat=False):
     d = {"type": "typing", "ask": "question", "question": question, "answers": answers, "fr": fr_}
     if harakat: d["harakat"] = True

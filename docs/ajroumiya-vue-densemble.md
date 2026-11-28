@@ -199,7 +199,7 @@ Hypothèses retenues sans les redemander : palier d'immersion 7 ; niveau `ajroum
 ## 9. Étapes suivantes
 
 1. **Fait** : la structure (niveau vide `ajroumiya`, `tools/ajroumiya_plan.json`, outils adaptés, procédure dans `.claude/skills/nouvelle-lecon/SKILL.md` § 2 duotricies), dans un commit séparé du cadrage.
-2. **Écran « analyse »** (décision 3) : une conversation à part, **avant le chapitre 3** (ou 4) ; le chapitre 1 et le chapitre 2 n'en ont pas besoin et peuvent être écrits tout de suite.
+2. **Fait** : l'écran « analyse » (décision 3, § 13), dans un commit séparé, avant le chapitre 3.
 3. **Chapitre par chapitre** : le PDF du chapitre joint à la conversation (lu **visuellement**), `LURATA_NIVEAU=ajroumiya python3 tools/nouveau_chapitre.py N` (ou `r01`), puis la procédure de la compétence `nouvelle-lecon`.
 4. **À la fin** : l'examen maison (`exam`, § 10).
 
@@ -222,7 +222,7 @@ Observé dans les PDF (même moule que « Introduction au sarf » : `docs/sarf1-
 | Chapitre | Dossier | État | Fiche |
 |---|---|---|---|
 | Structure (niveau, plan, outils) | | **en place** (niveau vide) ; **rapprochement avec les 46 leçons Drive fait** (champ `lecons` du plan) | |
-| Écran « analyse » | | **à construire** (avant le chapitre 3 ou 4) | |
+| Écran « analyse » | | **livré** (type `analysis`, 29 novembre ; format `docs/content-format.md` § 9.17, cahier des charges § 13) | |
 | 1 | `l01` | **écrit** (13 activités, 133 écrans ; 7 mots et 6 phrases de matn en cartes ; aucun code nouveau ; 8 formules arabes ajoutées) | `docs/sources-ajroumiya-lecon-1.md` |
 | 2 | `l02` | **écrit** (14 activités, 123 écrans ; 10 mots et 6 phrases de matn en cartes ; aucun code nouveau ; 6 formules arabes ajoutées) | `docs/sources-ajroumiya-lecon-2.md` |
 | 3 à 9 | `l03` à `l09` | à faire | `docs/sources-ajroumiya-lecon-N.md` |
@@ -233,3 +233,20 @@ Observé dans les PDF (même moule que « Introduction au sarf » : `docs/sarf1-
 | Révision 3 | `r03` | à faire | |
 | 25 | `l25` | à faire | |
 | Examen final maison | `exam` | à faire | `docs/sources-quiz-ajroumiya.md` |
+
+## 13. L'écran « analyse » (`analysis`) : cahier des charges et choix
+
+**Besoin** : le professeur analyse chaque exemple dans une formule fixe (`X : fonction مَرْفُوعٌ / مَنْصُوبٌ / مَجْرُورٌ / مَجْزُومٌ وَعَلَامَةُ … كَذَا`, avec `الظَّاهِرَةُ` ou `الْمُقَدَّرَةُ مَنَعَ مِنْ ظُهُورِهَا` + la cause). Cela revient dans **presque tous** les chapitres du cours (une vingtaine) ; aucun type existant ne le couvre (`typing` : une réponse libre ; `sort` : une carte, une catégorie). Les exemples du chapitre 3 (leçon 3 du professeur) donnent la forme : `مُوسَى` (`فَاعِلٌ`, `مَفْعُولٌ بِهِ`, `اِسْمٌ مَجْرُورٌ`, marque sous-entendue par `التَّعَذُّرُ`), `الْقَاضِي` (`الثِّقَلُ`, et la fatha apparente à l'accusatif), `كِتَابِي` (`الْمُنَاسَبَةُ`).
+
+**Choix de l'utilisateur** (29 novembre) :
+1. **Correction étape par étape** : chaque étape se corrige aussitôt (une seule tentative) et la formule du professeur se construit sous la phrase, morceau par morceau. Pas de « Vérifier » : l'écran se corrige au fil des gestes, comme `sort`.
+2. **Pastilles en arabe avec le français en petit** dessous (`fr` facultatif, donné à toutes les pastilles de l'étape ou à aucune ; le chapitre choisit selon la nouveauté du terme).
+3. **Traduction française sur un bouton « Traduire »** : la formule arabe est affichée et lue ; le bouton ouvre sa traduction (`fr` de chaque mot analysé).
+
+**Choix par défaut** (non demandés, à contester) : 1 à 8 mots dans la phrase, **1 à 4 mots analysés** (dans l'ordre de la phrase, le mot en cours est mis en valeur), 2 à 5 étapes par mot et 12 en tout, 2 à 5 pastilles par étape (une seule juste) ; jamais de saisie de la formule entière ; le mot à analyser est imposé (choisir lequel analyser est un autre exercice : `spot`) ; la phrase est lue à l'ouverture et la formule de chaque mot dès qu'il est fini (réglage « lecture automatique ») ; le français de la phrase n'apparaît qu'à la fin ; un écran sans faute est juste, sinon « juste avec remarque » (comme `sort`) ; **refusé dans un défi noté** (`test`, `exam`) comme `fill_table` : les questions d'analyse de l'examen sont des QCM (`question`) dont les choix ne diffèrent que par la fonction, le cas **ou** la marque.
+
+**Forme des étapes** (formule du professeur, dans cet ordre) : la fonction (`فَاعِلٌ`, `مَفْعُولٌ بِهِ`, `خَبَرٌ`, `اِسْمٌ`…), le cas (`مَرْفُوعٌ`…), la marque (`وَعَلَامَةُ رَفْعِهِ` + `الضَّمَّةُ`…), apparente ou sous-entendue (`الظَّاهِرَةُ` / `الْمُقَدَّرَةُ`), et, si elle est sous-entendue, la cause (`مَنَعَ مِنْ ظُهُورِهَا` + `التَّعَذُّرُ` / `الثِّقَلُ` / `الْمُنَاسَبَةُ`). La formule est calculée par le code (`AnalysisScreen.formula`) à partir des pastilles justes et des `lead` : **le contenu écrit chaque étape**, il n'y a pas d'étapes conditionnelles (un mot dont la marque est sous-entendue a une étape de plus).
+
+**Liste de contrôle** (`docs/pedagogie.md` § 4) : modèle (`Model.kt`, `AnalysisScreen`), validateur (`checkAnalysis`, bornes, pastilles uniques, `answer`, français tout ou rien), audio (`Audio.needs` : phrase + formules), moteur (`PreparedAnalysis`), tests (`AnalysisTest`, `AnalysisValidatorTest`, « tout le cours se joue »), app (`PlayerViewModel`, `AnalysisViews.kt`, aiguillage et barre du bas de `ActivityScreen`, `strings.xml`), aperçu (`tools/preview_content.py`), docs (`content-format.md` § 9.17, `pedagogie.md`), durée (`TimeEstimate`), générateur (`analyse`, `ana_word`, `ana_step`).
+
+**Reste** : essayer l'écran sur téléphone (APK d'essai), puis l'utiliser dès le chapitre 3 ; si le chapitre 3 montre un besoin non couvert (par exemple une étape à réponses multiples, ou toucher soi-même le mot à analyser), l'ajouter dans un commit séparé.

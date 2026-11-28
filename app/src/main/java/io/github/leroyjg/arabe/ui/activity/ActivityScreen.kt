@@ -111,6 +111,7 @@ import io.github.leroyjg.arabe.engine.PreparedQuestion
 import io.github.leroyjg.arabe.engine.PreparedSort
 import io.github.leroyjg.arabe.engine.PreparedSpot
 import io.github.leroyjg.arabe.engine.PreparedTrueFalse
+import io.github.leroyjg.arabe.engine.PreparedAnalysis
 import io.github.leroyjg.arabe.engine.PreparedTable
 import io.github.leroyjg.arabe.engine.PreparedTyping
 import io.github.leroyjg.arabe.engine.TestScoring
@@ -425,6 +426,7 @@ private fun ScreenBodyContent(vm: PlayerViewModel, playback: Playback, screen: S
         is PreparedOrder -> OrderContent(p, vm, playback)
         is PreparedTyping -> TypingContent(p, vm, playback)
         is PreparedTable -> FillTableContent(p, vm, playback)
+        is PreparedAnalysis -> AnalysisContent(p, vm, playback)
         is PreparedTrueFalse -> TrueFalseContent(p, vm, playback)
         is PreparedQuestion -> QuestionContent(p, vm, playback)
         is PreparedMulti -> MultiContent(p, vm, playback)
@@ -476,7 +478,7 @@ private fun BottomArea(vm: PlayerViewModel, playback: Playback) {
         if (feedback == null) {
             val exercise = vm.prepared != null
             // Les jeux qui se corrigent au fil des gestes n'ont pas de bouton « Vérifier ».
-            val selfChecking = vm.prepared is PreparedMatch || vm.prepared is PreparedSort || vm.prepared is PreparedMemory
+            val selfChecking = vm.prepared is PreparedMatch || vm.prepared is PreparedSort || vm.prepared is PreparedMemory || vm.prepared is PreparedAnalysis
             val typing = vm.prepared as? PreparedTyping
             val table = vm.prepared as? PreparedTable
             if (typing != null) {

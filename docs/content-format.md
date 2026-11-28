@@ -559,6 +559,48 @@ par ligne), des colonnes (au plus 4), des cases **données** et des cases **à �
 - Audio : le mot de chaque case donnée et la première réponse de chaque case à écrire se lisent (`Audio.needs`).
 - Générateur : `tbl_fill(columns, rows, harakat=True, hint=None, …)` dans `tools/generateur_contenu.py`.
 
+### 9.17 `analysis` : analyse d'une phrase (`إِعْرَابٌ`)
+
+Créé pour le cours Al-Ajroumiya (`docs/ajroumiya-vue-densemble.md` § 13) : le professeur analyse chaque exemple dans une
+formule fixe (`مُوسَى : فَاعِلٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الْمُقَدَّرَةُ مَنَعَ مِنْ ظُهُورِهَا التَّعَذُّرُ`). L'écran
+affiche la phrase mot par mot ; l'élève analyse 1 à 4 de ses mots, **étape par étape**, en touchant des pastilles ; chaque
+étape se corrige aussitôt (**une seule tentative**) et la formule se construit sous la phrase, puis se lit et se traduit.
+
+```json
+{
+  "id": "…#5", "type": "analysis",
+  "words": ["جَاءَ", "مُوسَى"], "fr": "Moïse est venu.",
+  "targets": [ {
+    "word": 1, "fr": "Moïse est le sujet du verbe, au nominatif ; …",
+    "steps": [
+      { "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+        "choices": [ { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }, { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" } ], "answer": 0 },
+      { "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" }, "lead": "وَعَلَامَةُ رَفْعِهِ",
+        "choices": [ { "ar": "الضَّمَّةُ", "fr": "la damma" }, { "ar": "الْفَتْحَةُ", "fr": "la fatha" } ], "answer": 0 }
+    ] } ]
+}
+```
+- `words` : 1 à 8 mots arabes vocalisés (sans espace), dans l'ordre de lecture ; `fr` : la traduction de la phrase (montrée à la fin).
+- `targets` : 1 à 4 mots à analyser, dans l'ordre de la phrase, chacun une fois ; au plus **12 étapes** en tout. `word` est l'indice
+  dans `words` ; `fr` est la traduction de la **formule complète** (bouton « Traduire »).
+- `steps` : 2 à 5 par mot, dans l'ordre de la formule. Une étape a une question `ask` (arabe vocalisé, `fr` facultatif), 2 à 5
+  pastilles `choices` (arabe vocalisé ; `fr` en petit dessous, **donné à toutes les pastilles de l'étape ou à aucune**) et l'indice
+  `answer` de la seule bonne. `lead` (facultatif) : le bout de formule qui précède la réponse (`وَعَلَامَةُ رَفْعِهِ`).
+- **La formule est calculée** (`AnalysisScreen.formula`) : `mot :` puis, pour chaque étape, `lead` et la pastille juste. Elle est lue
+  par la voix, ainsi que la phrase. Pour qu'elle soit fidèle au professeur, les étapes se suivent dans l'ordre de sa formule et les
+  `lead` portent les mots de liaison. Un mot dont la marque est sous-entendue a une étape de plus (la cause) : le contenu
+  l'écrit explicitement, il n'y a pas d'étapes conditionnelles.
+- Une seule bonne pastille par étape : si deux réponses sont justes, n'en mettre qu'une parmi les choix.
+- `shuffle` (vrai par défaut) : pastilles mélangées à chaque passage ; `false` pour garder l'ordre écrit (les quatre cas).
+- **Correction** : la pastille touchée passe au vert ou au rouge (et la bonne se montre après une erreur), puis l'étape suivante
+  apparaît d'elle-même (0,75 s après une réponse juste, 1,7 s après une erreur). L'écran se termine comme `sort` : juste sans faute,
+  « juste avec remarque » (nombre d'erreurs) sinon. Dans la formule, une réponse montrée à l'élève est en couleur de remarque.
+- **Pas dans un défi noté** (`test` / `exam`) : seuls `question` et `multi` y sont permis ; les questions d'analyse d'un examen deviennent
+  des QCM dont les choix ne diffèrent que par la fonction, le cas **ou** la marque.
+- Voyelles toujours affichées (`needsHarakat`) ; audio : la phrase et la formule de chaque mot (`Audio.needs`).
+- Générateur : `analyse(words, fr_, targets, …)`, `ana_word(word, steps, fr_)` et `ana_step(ask, choices, answer, lead=None)` dans
+  `tools/generateur_contenu.py`.
+
 ## 10. Audio
 
 Aucun nom de fichier audio n'est écrit dans le contenu. Chaque texte arabe qui se lit a un audio :

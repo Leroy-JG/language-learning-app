@@ -15,6 +15,7 @@ import io.github.leroyjg.arabe.content.QuestionScreen
 import io.github.leroyjg.arabe.content.SortScreen
 import io.github.leroyjg.arabe.content.SpotScreen
 import io.github.leroyjg.arabe.content.TrueFalseScreen
+import io.github.leroyjg.arabe.content.AnalysisScreen
 import io.github.leroyjg.arabe.content.FillTableScreen
 import io.github.leroyjg.arabe.content.TypingScreen
 import kotlin.random.Random
@@ -158,6 +159,7 @@ class EngineTest {
                     is OrderScreen -> factory.order(s).let { p -> p.tokens.sorted() == (s.answers.first() + s.distractors.orEmpty()).sorted() && p.check(s.answers.first()) }
                     is TypingScreen -> factory.typing(s).let { p -> p.answers.all { p.check(it).verdict == Verdict.CORRECT } }
                     is FillTableScreen -> factory.table(s).let { p -> p.verdict(p.check(p.writable.map { it.answers.first() })) == Verdict.CORRECT }
+                    is AnalysisScreen -> factory.analysis(s).let { p -> p.steps.indices.all { i -> p.check(i, p.correctPosition(i)) } }
                     is TrueFalseScreen -> factory.trueFalse(s).check(s.answer)
                     is QuestionScreen -> factory.question(s).let { it.check(it.correctPosition) }
                     is MultiScreen -> factory.multi(s).let { it.check(it.correctPositions) }

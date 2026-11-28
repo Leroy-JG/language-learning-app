@@ -15,6 +15,8 @@ private fun mentionsVowels(vararg texts: String?): Boolean = texts.any { it != n
  */
 fun Screen.needsHarakat(): Boolean = when (this) {
     is FillTableScreen -> harakat || mentionsVowels(instruction, hint)
+    // Les marques de l'iʿrāb sont des voyelles : l'analyse ne les perd jamais.
+    is AnalysisScreen -> true
     is TypingScreen -> harakat || mentionsVowels(instruction, hint)
     is QuestionScreen -> mentionsVowels(instruction, prompt.fr, hint, *choices.map { it.fr }.toTypedArray())
     is MultiScreen -> mentionsVowels(instruction, prompt.fr, hint, *choices.map { it.fr }.toTypedArray())
