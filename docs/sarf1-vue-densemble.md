@@ -102,11 +102,11 @@ L'utilisateur démarrera chaque chapitre dans une nouvelle conversation en donna
 
 ## 10. L'examen final maison (`exam`, dernier chapitre de `sarf-1`)
 
-- **Quand** : **après tous les chapitres** `l01` à `l09` (quand ils existent), dans une conversation à part. **Pas** de défis `qNN` intermédiaires.
+- **Quand** : **après tous les chapitres** `l01` à `l09`, dans une conversation à part (**fait** : `sarf-1/exam`, fiche `docs/sources-quiz-sarf1.md`). **Pas** de défis `qNN` intermédiaires.
 - **Style** : celui des examens des tomes de Médine (`docs/sources-quiz-t4.md`, `docs/content-format.md` § 9.15) : un dossier `exam` à une partie et une activité `exam`, `label` « Le grand défi », `immersion` 7, que des écrans `question` et `multi` (2 à 12 choix, `points` de 1 à 20), **une seule tentative** par question, **voyelles toujours affichées**, note sur 20, **réussi à 12/20**. Énoncés **en arabe** (`prompt.ar`) avec la traduction française dans `hint` (comme les examens des tomes 3 et 4 : « les énoncés sont ceux du professeur en arabe »). Les questions sont écrites par nous (le professeur n'en donne pas) : **le document doit le dire** (fiche `docs/sources-quiz-sarf1.md`, à créer avec l'examen), et chaque réponse est établie par la grammaire, vérifiée contre ce que le cours de l'app enseigne, puis relue par trois relecteurs indépendants.
 - **Contenu visé** (une vingtaine à une centaine de questions, comme les examens des tomes) : la mesure d'un verbe ou d'un nom, dépouillé ou augmenté, nombre de lettres, le sens d'une mesure (quatre formes, sens), le nom d'action d'un verbe, participe actif ou passif d'un verbe, jāmid ou mushtaq, lequel des sept dérivés, le nombre de lettres d'un nom, la règle de la damma du présent.
 - **Piège** : l'examen n'a pas d'écran `fill_table` (réponse tout ou rien dans un défi noté : voir § 9). Les questions de production se transforment en QCM (la bonne mesure, la bonne forme parmi des formes qui ne diffèrent que par les voyelles).
-- **Interface** : le badge et le message de fin sont aujourd'hui « Tome validé » (`level_validated`) et « Tu as validé ce tome ! Mabrouk ! » (espaces insécables) (`end_exam_done`). Pour un cours qui n'est pas un tome, adapter ces deux textes (par exemple : « Cours validé »), **avec un champ du niveau** et non en dur, sans toucher aux tomes. À faire dans la conversation de l'examen.
+- **Interface (fait)** : champ `bonus` de `level.json` (`LevelFile.bonus`) ; ci-dessous le besoin d'origine. Le badge et le message de fin étaient « Tome validé » (`level_validated`) et « Tu as validé ce tome ! Mabrouk ! » (espaces insécables) (`end_exam_done`). Pour un cours qui n'est pas un tome, adapter ces deux textes (par exemple : « Cours validé »), **avec un champ du niveau** et non en dur, sans toucher aux tomes. À faire dans la conversation de l'examen.
 
 ## 11. Comment le professeur construit ses cours (à suivre dans chaque chapitre)
 
@@ -134,7 +134,7 @@ Elle est dans `.claude/skills/nouvelle-lecon/SKILL.md`, § 2 untricies. En bref 
 | 7 (Révision) | `l07` | **écrit** | `docs/sources-sarf1-lecon-7.md` |
 | 8 | `l08` | **écrit** | `docs/sources-sarf1-lecon-8.md` |
 | 9 | `l09` | **écrit** | `docs/sources-sarf1-lecon-9.md` |
-| Examen final maison | `exam` | **à écrire** (les 9 chapitres existent) | `docs/sources-quiz-sarf1.md` |
+| Examen final maison | `exam` | **écrit** (81 questions, 100 points, 12/20 pour réussir) | `docs/sources-quiz-sarf1.md` |
 
 **Partie 6 (chapitre 6) : ce que contient vraiment le PDF.** Il ne détaille que `فَعْلَلَ` (verbe de quatre lettres dépouillé) et `تَفَعْلَلَ` (augmenté d'une lettre) ; pour deux lettres ajoutées, son schéma (page 15) ne montre que `اِفْعَلَلَّ`, sans formes ni exemples. Les deux mesures `اِفْعَلَلَّ` et `اِفْعَنْلَلَ` (tome 4, cours 9) sont donc seulement **rappelées** au chapitre 6 (`revue-5`, `revue-3`). Il y apporte aussi deux notions que le tableau du § 2 ne mentionnait pas : `الْمَزِيدُ نَوْعَانِ` (une lettre répétée, ou l'une des dix lettres d'ajout, `سَأَلْتُمُونِيهَا`) et la définition du verbe de quatre lettres augmenté. **À vérifier avec le PDF de la partie 7** : si la synthèse y détaille `اِفْعَلَلَّ` et `اِفْعَنْلَلَ`, le chapitre 7 les enseignera avec leurs quatre formes.
 
