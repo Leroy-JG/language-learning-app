@@ -236,7 +236,7 @@ private fun LevelHeader(course: Course, level: Level, fraction: Float, validated
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Icon(Icons.Filled.Check, contentDescription = null, tint = AppTheme.colors.correct, modifier = Modifier.size(20.dp))
                 Text(
-                    stringResource(R.string.level_validated),
+                    stringResource(if (level.file.bonus) R.string.level_validated_bonus else R.string.level_validated),
                     style = MaterialTheme.typography.titleMedium,
                     color = AppTheme.colors.correct,
                 )

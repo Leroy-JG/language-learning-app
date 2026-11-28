@@ -28,6 +28,8 @@ data class LevelFile(
     val description: String? = null,
     val source: String? = null,
     val chapters: List<String>,
+    /** Cours bonus (hors des tomes de Médine) : son examen final « valide le cours », pas « le tome ». */
+    val bonus: Boolean = false,
 )
 
 @Serializable

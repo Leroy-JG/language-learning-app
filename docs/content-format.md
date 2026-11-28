@@ -133,6 +133,9 @@ exercice est toujours possible : seul l'id reste figé.
 ```
 
 `chapters` : ordre des chapitres ; chaque entrée est un sous-dossier contenant `chapter.json`.
+`bonus` (facultatif, `false` par défaut) : `true` pour un cours bonus, hors des tomes de Médine (`sarf-1`). Seul effet :
+l'examen final de ce niveau « valide le cours » et non « le tome » (badge « Cours validé » sur l'accueil, message de fin
+« Tu as validé ce cours ! »). Les textes sont dans `strings.xml` (`level_validated_bonus`, `end_exam_done_bonus`).
 
 ## 6. `chapter.json`
 
