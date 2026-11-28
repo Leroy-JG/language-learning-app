@@ -1,0 +1,131 @@
+{
+  "id": "sarf-1.l09.revue-1",
+  "type": "review",
+  "title": "Jāmid ou mushtaq ?",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l09.revue-1#1",
+      "type": "tip",
+      "title": "Les deux familles de noms",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur ouvre cette partie par un rappel du chapitre précédent : un nom est soit jāmid, soit mushtaq."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْجَامِدُ: هُوَ الَّذِي لَمْ يُؤْخَذْ مِنْ كَلِمَةٍ أُخْرَى.",
+          "fr": "Le jāmid est celui qui n'est pris d'aucun autre mot."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْمُشْتَقُّ: هُوَ الَّذِي أُخِذَ مِنْ كَلِمَةٍ أُخْرَى لِمُنَاسَبَةٍ بَيْنَ الْكَلِمَتَيْنِ فِي الْمَعْنَى.",
+          "fr": "Le mushtaq est celui qui est pris d'un autre mot, à cause d'un rapport de sens entre les deux mots."
+        },
+        {
+          "type": "table",
+          "header": ["Nom", "Famille", "Ce qu'il indique"],
+          "rows": [
+            ["{ar|رَجُلٌ}, {ar|شَجَرٌ}, {ar|بَقَرٌ}", "jāmid", "une seule chose : l'être ou l'action"],
+            ["{ar|كَاتِبٌ}, {ar|مَكْتَبٌ}, {ar|مَكْتُوبٌ}", "mushtaq", "l'être et la qualité"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Un jāmid n'est tiré d'aucun mot ; un mushtaq vient d'un autre mot, ici le verbe {ar|كَتَبَ}, et garde un lien de sens avec lui."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l09.revue-1#2",
+      "type": "sort",
+      "categories": [ { "ar": "جَامِدٌ" }, { "ar": "مُشْتَقٌّ" } ],
+      "cards": [
+        { "ar": "رَجُلٌ", "category": 0 },
+        { "ar": "كَاتِبٌ", "category": 1 },
+        { "ar": "شَجَرٌ", "category": 0 },
+        { "ar": "مَكْتَبٌ", "category": 1 },
+        { "ar": "بَقَرٌ", "category": 0 },
+        { "ar": "مَكْتُوبٌ", "category": 1 }
+      ],
+      "instruction": "Jāmid ou mushtaq ?",
+      "instructionAr": "أَجَامِدٌ أَمْ مُشْتَقٌّ؟",
+      "explain": "{ar|رَجُلٌ}, {ar|شَجَرٌ} et {ar|بَقَرٌ} ne sont tirés d'aucun mot : ce sont des noms jāmid. {ar|كَاتِبٌ}, {ar|مَكْتَبٌ} et {ar|مَكْتُوبٌ} sont tirés de {ar|كَتَبَ} : ce sont des noms mushtaq."
+    },
+    {
+      "id": "sarf-1.l09.revue-1#3",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces noms est tiré du verbe {ar|كَتَبَ} ?" },
+      "choices": [ { "ar": "كَاتِبٌ" }, { "ar": "رَجُلٌ" }, { "ar": "شَجَرٌ" } ],
+      "answer": 0,
+      "explain": "{ar|كَاتِبٌ} est tiré de {ar|كَتَبَ} : « celui qui écrit ». {ar|رَجُلٌ} et {ar|شَجَرٌ} ne sont tirés d'aucun mot."
+    },
+    {
+      "id": "sarf-1.l09.revue-1#4",
+      "type": "true_false",
+      "statement": { "fr": "Le nom {ar|رَجُلٌ} est tiré d'un verbe." },
+      "answer": false,
+      "explain": "{ar|رَجُلٌ} est un nom jāmid : il n'est pris d'aucun autre mot."
+    },
+    {
+      "id": "sarf-1.l09.revue-1#5",
+      "type": "fill_gap",
+      "sentence": "الْجَامِدُ يَدُلُّ عَلَى شَيْءٍ وَاحِدٍ، وَهُوَ الذَّاتُ أَوِ {0}.",
+      "fr": "Le jāmid indique une seule chose : l'être ou l'action.",
+      "gaps": [ { "answers": ["الْحَدَثُ"] } ],
+      "options": ["الْحَدَثُ", "الصِّفَةُ", "الْمَكَانُ"],
+      "explain": "Le jāmid indique l'être ({ar|الذَّاتُ}) ou l'action ({ar|الْحَدَثُ}), jamais une qualité : c'est le mushtaq qui indique la qualité ({ar|الصِّفَةُ})."
+    },
+    {
+      "id": "sarf-1.l09.revue-1#6",
+      "type": "order",
+      "fr": "Le mushtaq indique l'être et la qualité.",
+      "answers": [
+        ["الِاسْمُ", "الْمُشْتَقُّ", "يَدُلُّ", "عَلَى", "الذَّاتِ", "وَالصِّفَةِ"],
+        ["يَدُلُّ", "الِاسْمُ", "الْمُشْتَقُّ", "عَلَى", "الذَّاتِ", "وَالصِّفَةِ"]
+      ],
+      "punctuation": "."
+    },
+    {
+      "id": "sarf-1.l09.revue-1#7",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|زَيْدٌ كَاتِبٌ}, que dit {ar|كَاتِبٌ} en plus de l'être ({ar|زَيْدٌ}) ?" },
+      "choices": [
+        { "fr": "la qualité d'avoir fait l'action d'écrire" },
+        { "fr": "rien de plus : c'est un nom jāmid" },
+        { "fr": "le lieu où l'on écrit" }
+      ],
+      "answer": 0,
+      "explain": "{ar|كَاتِبٌ} est un nom mushtaq : il dit l'être (Zayd) et la qualité d'être celui qui écrit."
+    },
+    {
+      "id": "sarf-1.l09.revue-1#8",
+      "type": "spot",
+      "instruction": "Touche le nom mushtaq.",
+      "instructionAr": "عَيِّنِ الِاسْمَ الْمُشْتَقَّ.",
+      "words": ["زَيْدٌ", "رَجُلٌ", "كَاتِبٌ"],
+      "answers": [2],
+      "fr": "Zayd est un homme qui écrit (un écrivain).",
+      "explain": "{ar|زَيْدٌ} et {ar|رَجُلٌ} sont jāmid ; {ar|كَاتِبٌ} est tiré de {ar|كَتَبَ} : c'est le mushtaq."
+    },
+    {
+      "id": "sarf-1.l09.revue-1#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَكَاتِبٌ اسْمٌ جَامِدٌ أَمْ مُشْتَقٌّ؟",
+      "answers": [
+        "مُشْتَقٌّ",
+        "هُوَ مُشْتَقٌّ",
+        "كَاتِبٌ مُشْتَقٌّ",
+        "اسْمٌ مُشْتَقٌّ",
+        "هُوَ اسْمٌ مُشْتَقٌّ",
+        "كَاتِبٌ اسْمٌ مُشْتَقٌّ"
+      ],
+      "fr": "Le nom {ar|كَاتِبٌ} est-il jāmid ou mushtaq ?",
+      "explain": "{ar|كَاتِبٌ} est un nom mushtaq (tiré de {ar|كَتَبَ})."
+    }
+  ]
+}

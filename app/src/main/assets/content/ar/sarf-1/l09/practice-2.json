@@ -1,0 +1,155 @@
+{
+  "id": "sarf-1.l09.practice-2",
+  "type": "grammar",
+  "title": "L'exercice du professeur (2)",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l09.practice-2#1",
+      "type": "tip",
+      "title": "Les quatre derniers verbes",
+      "blocks": [
+        { "type": "paragraph", "text": "Voici la suite de l'exercice 6 du professeur." },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Sens"],
+          "rows": [
+            ["{ar|تَكَاتَبَ}", "s'écrire mutuellement"],
+            ["{ar|زَلْزَلَ}", "secouer, faire trembler"],
+            ["{ar|اِخْضَرَّ}", "devenir vert, verdir"],
+            ["{ar|اِسْتَكْتَبَ}", "demander à quelqu'un d'écrire"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Ces quatre verbes ont plus de trois lettres : tu pars du présent, tu mets {ar|مُ} à la place de la lettre du présent, puis une kasra (actif) ou une fatha (passif) avant la dernière lettre. Pour {ar|اِخْضَرَّ}, relis l'activité « Trois cas à part »."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l09.practice-2#2",
+      "type": "question",
+      "prompt": { "fr": "Quel est le participe actif de {ar|دَحْرَجَ} ?" },
+      "choices": [ { "ar": "مُدَحْرِجٌ" }, { "ar": "يُدَحْرِجُ" }, { "ar": "دَحْرَجَةٌ" } ],
+      "answer": 0,
+      "explain": "{ar|دَحْرَجَ} est un verbe de quatre lettres : le présent est {ar|يُدَحْرِجُ} ; le {ar|يُ} devient {ar|مُ} : {ar|مُدَحْرِجٌ} (« celui qui fait rouler »). {ar|دَحْرَجَةٌ} est le nom d'action."
+    },
+    {
+      "id": "sarf-1.l09.practice-2#3",
+      "type": "fill_table",
+      "columns": ["الْفِعْلُ", "اسْمُ الْفَاعِلِ", "اسْمُ الْمَفْعُولِ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "تَكَاتَبَ" },
+            { "answers": ["مُتَكَاتِبٌ", "مُتَكَاتِب", "مُتَكَاتِبُ"] },
+            { "answers": ["مُتَكَاتَبٌ", "مُتَكَاتَب", "مُتَكَاتَبُ"] }
+          ],
+          "fr": "s'écrire mutuellement"
+        },
+        {
+          "cells": [
+            { "given": "زَلْزَلَ" },
+            { "answers": ["مُزَلْزِلٌ", "مُزَلْزِل", "مُزَلْزِلُ"] },
+            { "answers": ["مُزَلْزَلٌ", "مُزَلْزَل", "مُزَلْزَلُ"] }
+          ],
+          "fr": "secouer"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris chaque participe avec ses voyelles ; le tanwin est facultatif.",
+      "instruction": "Écris les deux participes de ces verbes.",
+      "instructionAr": "اُكْتُبِ اسْمَيِ الْفَاعِلِ وَالْمَفْعُولِ مِنْ هٰذِهِ الْأَفْعَالِ.",
+      "explain": "{ar|تَكَاتَبَ} → présent {ar|يَتَكَاتَبُ} → {ar|مُتَكَاتِبٌ} (kasra) et {ar|مُتَكَاتَبٌ} (fatha ; ce verbe n'a pas de complément direct, donc ce participe passif s'emploie avec une préposition). {ar|زَلْزَلَ} → présent {ar|يُزَلْزِلُ} → {ar|مُزَلْزِلٌ} et {ar|مُزَلْزَلٌ}."
+    },
+    {
+      "id": "sarf-1.l09.practice-2#4",
+      "type": "true_false",
+      "statement": {
+        "fr": "Dans {ar|مُتَكَاتِبٌ}, le {ar|يَ} de {ar|يَتَكَاتَبُ} est remplacé par {ar|مُ} et la lettre avant la dernière prend une kasra."
+      },
+      "answer": true,
+      "explain": "Le présent {ar|يَتَكَاتَبُ} devient {ar|مُتَكَاتِبٌ} : {ar|مُ} à la place de {ar|يَ}, et une kasra à la place de la fatha avant la dernière lettre."
+    },
+    {
+      "id": "sarf-1.l09.practice-2#5",
+      "type": "fill_table",
+      "columns": ["الْفِعْلُ", "اسْمُ الْفَاعِلِ", "اسْمُ الْمَفْعُولِ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "اِخْضَرَّ" },
+            { "answers": ["مُخْضَرٌّ", "مُخْضَرّ", "مُخْضَرُّ"] },
+            { "answers": ["مُخْضَرٌّ", "مُخْضَرّ", "مُخْضَرُّ"] }
+          ],
+          "fr": "devenir vert"
+        },
+        {
+          "cells": [
+            { "given": "اِسْتَكْتَبَ" },
+            { "answers": ["مُسْتَكْتِبٌ", "مُسْتَكْتِب", "مُسْتَكْتِبُ"] },
+            { "answers": ["مُسْتَكْتَبٌ", "مُسْتَكْتَب", "مُسْتَكْتَبُ"] }
+          ],
+          "fr": "demander d'écrire"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris chaque participe avec ses voyelles ; le tanwin est facultatif.",
+      "instruction": "Écris les deux participes de ces verbes.",
+      "instructionAr": "اُكْتُبِ اسْمَيِ الْفَاعِلِ وَالْمَفْعُولِ مِنْ هٰذِهِ الْأَفْعَالِ.",
+      "explain": "{ar|اِخْضَرَّ} est de la mesure {ar|اِفْعَلَّ} : son présent est {ar|يَخْضَرُّ} et les deux participes s'écrivent {ar|مُخْضَرٌّ} (les deux {ar|ر} se fondent). {ar|اِسْتَكْتَبَ} → présent {ar|يَسْتَكْتِبُ} → {ar|مُسْتَكْتِبٌ} (kasra) et {ar|مُسْتَكْتَبٌ} (fatha)."
+    },
+    {
+      "id": "sarf-1.l09.practice-2#6",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|مُسْتَكْتَبٌ}, participe passif de {ar|اِسْتَكْتَبَ} ?" },
+      "choices": [
+        { "fr": "celui à qui on a demandé d'écrire" },
+        { "fr": "celui qui demande d'écrire" },
+        { "fr": "celui qui écrit" }
+      ],
+      "answer": 0,
+      "explain": "{ar|اِسْتَكْتَبَ} veut dire « demander à quelqu'un d'écrire ». Le participe passif {ar|مُسْتَكْتَبٌ} est celui qui subit cette demande ; le participe actif {ar|مُسْتَكْتِبٌ} est celui qui la fait."
+    },
+    {
+      "id": "sarf-1.l09.practice-2#7",
+      "type": "sort",
+      "categories": [ { "fr": "participe actif" }, { "fr": "participe passif" } ],
+      "cards": [
+        { "ar": "مُتَكَاتِبٌ", "category": 0 },
+        { "ar": "مُزَلْزَلٌ", "category": 1 },
+        { "ar": "مُسْتَكْتَبٌ", "category": 1 },
+        { "ar": "مُنْتَظِرٌ", "category": 0 },
+        { "ar": "مُشَاهَدٌ", "category": 1 },
+        { "ar": "مُرْسِلٌ", "category": 0 }
+      ],
+      "instruction": "Participe actif ou participe passif ?",
+      "instructionAr": "أَفَاعِلٌ أَمْ مَفْعُولٌ؟",
+      "explain": "Kasra avant la dernière lettre : participe actif ({ar|مُتَكَاتِبٌ}, {ar|مُنْتَظِرٌ}, {ar|مُرْسِلٌ}). Fatha : participe passif ({ar|مُزَلْزَلٌ}, {ar|مُسْتَكْتَبٌ}, {ar|مُشَاهَدٌ})."
+    },
+    {
+      "id": "sarf-1.l09.practice-2#8",
+      "type": "order",
+      "fr": "Le participe actif de « zalzala » est « muzalzil ».",
+      "answers": [
+        ["اسْمُ", "الْفَاعِلِ", "مِنْ", "زَلْزَلَ", "هُوَ", "مُزَلْزِلٌ"],
+        ["مُزَلْزِلٌ", "هُوَ", "اسْمُ", "الْفَاعِلِ", "مِنْ", "زَلْزَلَ"]
+      ],
+      "punctuation": "."
+    },
+    {
+      "id": "sarf-1.l09.practice-2#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَرْجَمَ",
+      "answers": ["مُتَرْجِمٌ", "مُتَرْجِم", "مُتَرْجِمُ"],
+      "fr": "il a traduit",
+      "harakat": true,
+      "instruction": "Écris le participe actif de ce verbe.",
+      "instructionAr": "اُكْتُبِ اسْمَ الْفَاعِلِ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|تَرْجَمَ} est un verbe de quatre lettres : son présent est {ar|يُتَرْجِمُ}, d'où {ar|مُتَرْجِمٌ} (« celui qui traduit »)."
+    }
+  ]
+}

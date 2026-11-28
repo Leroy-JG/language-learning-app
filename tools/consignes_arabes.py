@@ -128,6 +128,8 @@ CONSIGNES = {
     "Jāmid ou mushtaq ?": "أَجَامِدٌ أَمْ مُشْتَقٌّ؟",
     "Touche le nom jāmid.": "عَيِّنِ الِاسْمَ الْجَامِدَ.",
     "Touche le nom non dérivé.": "عَيِّنِ الِاسْمَ الْجَامِدَ.",
+    "Touche le nom mushtaq.": "عَيِّنِ الِاسْمَ الْمُشْتَقَّ.",
+    "Écris les deux participes de ces verbes.": "اُكْتُبِ اسْمَيِ الْفَاعِلِ وَالْمَفْعُولِ مِنْ هٰذِهِ الْأَفْعَالِ.",
     "Participe actif ou participe passif ?": "أَفَاعِلٌ أَمْ مَفْعُولٌ؟",
     "La demande ou la réponse ?": "أَطَلَبٌ هٰذَا أَمْ جَوَابٌ؟",
     "Quelle mesure ?": "مَا الْوَزْنُ؟",

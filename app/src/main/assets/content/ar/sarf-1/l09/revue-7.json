@@ -1,0 +1,118 @@
+{
+  "id": "sarf-1.l09.revue-7",
+  "type": "review",
+  "title": "Actif ou passif : la différence",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l09.revue-7#1",
+      "type": "tip",
+      "title": "Une seule voyelle",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur termine par une remarque : comment distinguer les deux participes des verbes qui n'ont pas trois lettres ?"
+        },
+        {
+          "type": "rappel",
+          "ar": "الْفَرْقُ بَيْنَ وَزْنِ اسْمِ الْفَاعِلِ وَاسْمِ الْمَفْعُولِ مِنْ غَيْرِ الْفِعْلِ الثُّلَاثِيِّ فِي الْحَرَكَةِ قَبْلَ الْآخِرِ.",
+          "fr": "La différence entre la mesure du participe actif et celle du participe passif des verbes qui n'ont pas trois lettres est dans la voyelle avant la dernière lettre."
+        },
+        {
+          "type": "table",
+          "header": ["Dans la phrase du professeur", "Sens"],
+          "rows": [
+            ["{ar|الْحَرَكَةُ}", "la voyelle (fatha, kasra ou damma)"],
+            ["{ar|قَبْلَ الْآخِرِ}", "avant la dernière (lettre)"]
+          ]
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Participe actif", "Participe passif"],
+          "rows": [
+            ["{ar|أَكْرَمَ}", "{ar|مُكْرِمٌ} (kasra)", "{ar|مُكْرَمٌ} (fatha)"],
+            ["{ar|كَاتَبَ}", "{ar|مُكَاتِبٌ} (kasra)", "{ar|مُكَاتَبٌ} (fatha)"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Les deux mots ont les mêmes lettres, {ar|مكرم} : sans les voyelles, on ne peut pas savoir lequel est lequel. Dans {ar|أَكْرَمَ الرَّجُلُ الضَّيْفَ}, {ar|الرَّجُلُ} est {ar|مُكْرِمٌ} (il honore) et {ar|الضَّيْفُ} est {ar|مُكْرَمٌ} (il est honoré)."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l09.revue-7#2",
+      "type": "question",
+      "prompt": { "fr": "Dans le participe actif {ar|مُكْرِمٌ}, quelle voyelle porte la lettre avant la dernière ?" },
+      "choices": [ { "fr": "une kasra" }, { "fr": "une fatha" }, { "fr": "une damma" } ],
+      "answer": 0,
+      "explain": "Participe actif : une kasra ({ar|مُكْرِمٌ}). Participe passif : une fatha ({ar|مُكْرَمٌ})."
+    },
+    {
+      "id": "sarf-1.l09.revue-7#3",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces mots est un participe passif ?" },
+      "choices": [ { "ar": "مُشَاهَدٌ" }, { "ar": "مُدَرِّسٌ" }, { "ar": "مُسْتَغْفِرٌ" } ],
+      "answer": 0,
+      "explain": "Dans {ar|مُشَاهَدٌ} (de {ar|شَاهَدَ}), la lettre avant la dernière porte une fatha : c'est le participe passif. {ar|مُدَرِّسٌ} et {ar|مُسْتَغْفِرٌ} ont une kasra : ce sont des participes actifs."
+    },
+    {
+      "id": "sarf-1.l09.revue-7#4",
+      "type": "true_false",
+      "statement": { "fr": "{ar|مُكْرِمٌ} et {ar|مُكْرَمٌ} s'écrivent avec les mêmes lettres." },
+      "answer": true,
+      "explain": "Seule la voyelle de la lettre avant la dernière change (kasra ou fatha) : c'est pourquoi les voyelles comptent tant en sarf."
+    },
+    {
+      "id": "sarf-1.l09.revue-7#5",
+      "type": "question",
+      "prompt": { "fr": "Quel mot veut dire « celui qui est honoré » ?" },
+      "choices": [ { "ar": "مُكْرَمٌ" }, { "ar": "كَرِيمٌ" }, { "ar": "إِكْرَامٌ" } ],
+      "answer": 0,
+      "explain": "{ar|مُكْرَمٌ} est le participe passif de {ar|أَكْرَمَ}. {ar|كَرِيمٌ} veut dire « généreux » et {ar|إِكْرَامٌ} est le nom d'action."
+    },
+    {
+      "id": "sarf-1.l09.revue-7#6",
+      "type": "fill_gap",
+      "sentence": "أَكْرَمَ الرَّجُلُ الضَّيْفَ، فَالرَّجُلُ مُكْرِمٌ وَالضَّيْفُ {0}.",
+      "fr": "L'homme a honoré l'invité : l'homme est celui qui honore et l'invité est celui qui est honoré.",
+      "gaps": [ { "answers": ["مُكْرَمٌ"] } ],
+      "options": ["مُكْرَمٌ", "يُكْرِمُ", "كَرِيمٌ"],
+      "instruction": "Complète avec le participe passif.",
+      "explain": "L'invité subit l'action : il est {ar|مُكْرَمٌ}, avec une fatha avant la dernière lettre."
+    },
+    {
+      "id": "sarf-1.l09.revue-7#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَدْخَلَ",
+      "answers": ["مُدْخِلٌ", "مُدْخِل", "مُدْخِلُ"],
+      "fr": "il a fait entrer",
+      "harakat": true,
+      "instruction": "Écris le participe actif de ce verbe.",
+      "instructionAr": "اُكْتُبِ اسْمَ الْفَاعِلِ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Participe actif de {ar|أَدْخَلَ} : {ar|مُدْخِلٌ}, avec une kasra (« celui qui fait entrer »)."
+    },
+    {
+      "id": "sarf-1.l09.revue-7#8",
+      "type": "order",
+      "fr": "La différence est dans la voyelle avant la dernière lettre.",
+      "answers": [["الْفَرْقُ", "فِي", "الْحَرَكَةِ", "قَبْلَ", "الْآخِرِ"]],
+      "punctuation": "."
+    },
+    {
+      "id": "sarf-1.l09.revue-7#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَدْخَلَ",
+      "answers": ["مُدْخَلٌ", "مُدْخَل", "مُدْخَلُ"],
+      "fr": "il a fait entrer",
+      "harakat": true,
+      "instruction": "Écris le participe passif de ce verbe.",
+      "instructionAr": "اُكْتُبِ اسْمَ الْمَفْعُولِ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Participe passif de {ar|أَدْخَلَ} : {ar|مُدْخَلٌ}, avec une fatha (« celui qui est fait entrer »)."
+    }
+  ]
+}

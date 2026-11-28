@@ -1,0 +1,146 @@
+{
+  "id": "sarf-1.l09.revue-5",
+  "type": "review",
+  "title": "Le participe passif : trois lettres",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l09.revue-5#1",
+      "type": "tip",
+      "title": "Celui qui subit l'action",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le participe passif se présente comme le participe actif. Voici sa définition, calquée sur celle du participe actif (tu l'as déjà vue au tome 3)."
+        },
+        {
+          "type": "rappel",
+          "ar": "هُوَ الِاسْمُ الْمُشْتَقُّ الَّذِي يَدُلُّ عَلَى الْحَدَثِ وَمَنْ وَقَعَ عَلَيْهِ.",
+          "fr": "C'est le nom dérivé qui indique l'action et celui qui la subit."
+        },
+        {
+          "type": "rappel",
+          "ar": "لِاسْمِ الْمَفْعُولِ وَزْنَانِ اثْنَانِ: وَزْنٌ لِلْفِعْلِ الثُّلَاثِيِّ، وَوَزْنٌ لِغَيْرِ الْفِعْلِ الثُّلَاثِيِّ.",
+          "fr": "Le participe passif a deux mesures : une mesure pour le verbe de trois lettres, une mesure pour les autres verbes."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "La mesure du participe passif", "Exemples"],
+          "rows": [
+            ["de trois lettres", "{ar|مَفْعُولٌ}", "{ar|مَكْتُوبٌ}"],
+            ["pas de trois lettres", "la forme du présent, avec un {ar|مُ}", "{ar|مُكْرَمٌ}, {ar|مُكَاتَبٌ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l09.revue-5#2",
+      "type": "tip",
+      "title": "Le verbe de trois lettres",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "إِنْ كَانَ الْفِعْلُ ثُلَاثِيًّا كَانَ وَزْنُ اسْمِ الْمَفْعُولِ: مَفْعُولٌ.",
+          "fr": "Si le verbe est de trois lettres, la mesure du participe passif est {ar|مَفْعُولٌ}."
+        },
+        {
+          "type": "compare",
+          "title": "Du verbe au passif au participe passif",
+          "rows": [
+            {
+              "from": { "ar": "كُتِبَ", "fr": "il a été écrit" },
+              "to": { "ar": "مَكْتُوبٌ", "fr": "ce qui est écrit" },
+              "label": "{ar|مَفْعُولٌ}"
+            },
+            {
+              "from": { "ar": "ضُرِبَ", "fr": "il a été frappé" },
+              "to": { "ar": "مَضْرُوبٌ", "fr": "ce qui est frappé" },
+              "label": "{ar|مَفْعُولٌ}"
+            },
+            {
+              "from": { "ar": "قُتِلَ", "fr": "il a été tué" },
+              "to": { "ar": "مَقْتُولٌ", "fr": "celui qui est tué" },
+              "label": "{ar|مَفْعُولٌ}"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Le professeur part du verbe au passif ({ar|كُتِبَ}). La mesure {ar|مَفْعُولٌ} se compose d'un {ar|مَ}, de la 1ʳᵉ lettre de la racine avec un sukūn, de la 2ᵉ lettre avec une damma, d'un {ar|و} et de la 3ᵉ lettre : {ar|مَكْتُوبٌ}. Cela vaut pour un verbe sain."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l09.revue-5#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la mesure du participe passif d'un verbe de trois lettres ?" },
+      "choices": [ { "ar": "مَفْعُولٌ" }, { "ar": "فَاعِلٌ" }, { "ar": "مُفَعَّلٌ" } ],
+      "answer": 0,
+      "explain": "Un verbe de trois lettres donne un participe passif sur la mesure {ar|مَفْعُولٌ} : {ar|مَكْتُوبٌ}, {ar|مَضْرُوبٌ}, {ar|مَقْتُولٌ}."
+    },
+    {
+      "id": "sarf-1.l09.revue-5#4",
+      "type": "question",
+      "prompt": { "fr": "Quel est le participe passif de {ar|ضَرَبَ} ?" },
+      "choices": [ { "ar": "مَضْرُوبٌ" }, { "ar": "ضَارِبٌ" }, { "ar": "ضَرْبٌ" } ],
+      "answer": 0,
+      "explain": "{ar|مَضْرُوبٌ} : « ce qui est frappé ». {ar|ضَارِبٌ} est le participe actif et {ar|ضَرْبٌ} le nom d'action."
+    },
+    {
+      "id": "sarf-1.l09.revue-5#5",
+      "type": "fill_gap",
+      "sentence": "الْبَابُ {0}.",
+      "fr": "La porte est ouverte.",
+      "gaps": [ { "answers": ["مَفْتُوحٌ"] } ],
+      "options": ["مَفْتُوحٌ", "فَاتِحٌ", "فَتْحٌ"],
+      "instruction": "Complète avec le participe passif du verbe {ar|فَتَحَ}.",
+      "explain": "Le participe passif de {ar|فَتَحَ} est {ar|مَفْتُوحٌ} (« ouvert »). {ar|فَاتِحٌ} est « celui qui ouvre »."
+    },
+    {
+      "id": "sarf-1.l09.revue-5#6",
+      "type": "true_false",
+      "statement": { "fr": "Le participe passif de {ar|قَتَلَ} est {ar|قَاتِلٌ}." },
+      "answer": false,
+      "explain": "{ar|قَاتِلٌ} est le participe actif (« celui qui tue »). Le participe passif est {ar|مَقْتُولٌ}."
+    },
+    {
+      "id": "sarf-1.l09.revue-5#7",
+      "type": "sort",
+      "categories": [ { "fr": "participe actif" }, { "fr": "participe passif" } ],
+      "cards": [
+        { "ar": "كَاتِبٌ", "category": 0 },
+        { "ar": "مَضْرُوبٌ", "category": 1 },
+        { "ar": "فَاتِحٌ", "category": 0 },
+        { "ar": "مَقْتُولٌ", "category": 1 },
+        { "ar": "قَاتِلٌ", "category": 0 },
+        { "ar": "مَفْتُوحٌ", "category": 1 }
+      ],
+      "instruction": "Participe actif ou participe passif ?",
+      "instructionAr": "أَفَاعِلٌ أَمْ مَفْعُولٌ؟",
+      "explain": "Mesure {ar|فَاعِلٌ} : participe actif ({ar|كَاتِبٌ}, {ar|فَاتِحٌ}, {ar|قَاتِلٌ}). Mesure {ar|مَفْعُولٌ} : participe passif ({ar|مَضْرُوبٌ}, {ar|مَقْتُولٌ}, {ar|مَفْتُوحٌ})."
+    },
+    {
+      "id": "sarf-1.l09.revue-5#8",
+      "type": "spot",
+      "instruction": "Touche le participe passif.",
+      "instructionAr": "عَيِّنِ اسْمَ الْمَفْعُولِ.",
+      "words": ["جَلَسَ", "الرَّجُلُ", "أَمَامَ", "الْبَابِ", "الْمَفْتُوحِ"],
+      "answers": [4],
+      "fr": "L'homme s'est assis devant la porte ouverte.",
+      "explain": "{ar|الْمَفْتُوحِ} (« ouverte ») est le participe passif de {ar|فَتَحَ}."
+    },
+    {
+      "id": "sarf-1.l09.revue-5#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "سَرَقَ",
+      "answers": ["مَسْرُوقٌ", "مَسْرُوق", "مَسْرُوقُ"],
+      "fr": "il a volé",
+      "harakat": true,
+      "instruction": "Écris le participe passif de ce verbe.",
+      "instructionAr": "اُكْتُبِ اسْمَ الْمَفْعُولِ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|سَرَقَ} est un verbe de trois lettres : son participe passif est {ar|مَسْرُوقٌ} (« volé »), sur la mesure {ar|مَفْعُولٌ}."
+    }
+  ]
+}
