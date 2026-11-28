@@ -1,0 +1,146 @@
+{
+  "id": "sarf-1.l09.revue-6",
+  "type": "review",
+  "title": "Le participe passif : les autres verbes",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l09.revue-6#1",
+      "type": "tip",
+      "title": "Presque la même règle",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour les autres verbes, la règle du participe passif ressemble à celle du participe actif. Une seule chose change."
+        },
+        {
+          "type": "rappel",
+          "ar": "إِنْ كَانَ الْفِعْلُ غَيْرَ ثُلَاثِيٍّ كَانَ وَزْنُ اسْمِ الْمَفْعُولِ عَلَى صُورَةِ مُضَارِعِ الْفِعْلِ، مَعَ فَتْحِ مَا قَبْلَ آخِرِهِ وَبَدَلِ حَرْفِ الْمُضَارَعَةِ بِمِيمٍ مَضْمُومَةٍ.",
+          "fr": "Si le verbe n'est pas de trois lettres, la mesure du participe passif est celle du présent du verbe, avec une fatha sur la lettre avant la dernière et la lettre du présent remplacée par un mīm avec damma."
+        },
+        {
+          "type": "table",
+          "header": ["Dans la phrase du professeur", "Sens"],
+          "rows": [
+            ["{ar|مَعَ فَتْحِ مَا قَبْلَ آخِرِهِ}", "avec une fatha sur ce qui est avant sa dernière lettre"],
+            [
+              "{ar|بَدَلِ حَرْفِ الْمُضَارَعَةِ بِمِيمٍ مَضْمُومَةٍ}",
+              "le remplacement de la lettre du présent par un mīm avec damma"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Même règle que pour le participe actif, sauf la voyelle avant la dernière lettre : ici une fatha, là une kasra."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l09.revue-6#2",
+      "type": "tip",
+      "title": "Trois exemples du professeur",
+      "blocks": [
+        {
+          "type": "compare",
+          "title": "Du verbe au participe passif",
+          "rows": [
+            {
+              "from": { "ar": "كَاتَبَ", "fr": "il a écrit à" },
+              "to": { "ar": "مُكَاتَبٌ", "fr": "celui à qui on écrit" },
+              "label": "présent {ar|يُكَاتِبُ}"
+            },
+            {
+              "from": { "ar": "أَكْرَمَ", "fr": "il a honoré" },
+              "to": { "ar": "مُكْرَمٌ", "fr": "celui qui est honoré" },
+              "label": "présent {ar|يُكْرِمُ}"
+            },
+            {
+              "from": { "ar": "اِسْتَغْفَرَ", "fr": "il a demandé pardon" },
+              "to": { "ar": "مُسْتَغْفَرٌ", "fr": "celui dont on demande pardon" },
+              "label": "présent {ar|يَسْتَغْفِرُ}"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Le professeur part du présent actif ({ar|يُكْرِمُ}), remplace la lettre du présent par {ar|مُ} et met une fatha sur la lettre avant la dernière : {ar|مُكْرَمٌ}."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l09.revue-6#3",
+      "type": "question",
+      "prompt": {
+        "fr": "Quelle voyelle met-on sur la lettre avant la dernière pour former le participe passif d'un verbe de plus de trois lettres ?"
+      },
+      "choices": [ { "fr": "une fatha" }, { "fr": "une kasra" }, { "fr": "une damma" } ],
+      "answer": 0,
+      "explain": "{ar|مَعَ فَتْحِ مَا قَبْلَ آخِرِهِ} : une fatha. La kasra est pour le participe actif."
+    },
+    {
+      "id": "sarf-1.l09.revue-6#4",
+      "type": "question",
+      "prompt": { "fr": "Quel est le participe passif de {ar|اِسْتَغْفَرَ} ?" },
+      "choices": [ { "ar": "مُسْتَغْفَرٌ" }, { "ar": "يَسْتَغْفِرُ" }, { "ar": "اِسْتِغْفَارٌ" } ],
+      "answer": 0,
+      "explain": "On part du présent {ar|يَسْتَغْفِرُ}, on remplace {ar|يَ} par {ar|مُ} et on met une fatha avant la dernière lettre : {ar|مُسْتَغْفَرٌ}."
+    },
+    {
+      "id": "sarf-1.l09.revue-6#5",
+      "type": "sort",
+      "categories": [ { "fr": "participe actif" }, { "fr": "participe passif" } ],
+      "cards": [
+        { "ar": "مُكْرِمٌ", "category": 0 },
+        { "ar": "مُكَاتَبٌ", "category": 1 },
+        { "ar": "مُسْتَغْفِرٌ", "category": 0 },
+        { "ar": "مُقَاتَلٌ", "category": 1 },
+        { "ar": "مُدَرِّسٌ", "category": 0 },
+        { "ar": "مُرْسَلٌ", "category": 1 }
+      ],
+      "instruction": "Participe actif ou participe passif ?",
+      "instructionAr": "أَفَاعِلٌ أَمْ مَفْعُولٌ؟",
+      "explain": "Kasra avant la dernière lettre : participe actif ({ar|مُكْرِمٌ}, {ar|مُسْتَغْفِرٌ}, {ar|مُدَرِّسٌ}). Fatha : participe passif ({ar|مُكَاتَبٌ}, {ar|مُقَاتَلٌ}, {ar|مُرْسَلٌ})."
+    },
+    {
+      "id": "sarf-1.l09.revue-6#6",
+      "type": "fill_gap",
+      "sentence": "الضَّيْفُ {0} فِي الْبَيْتِ.",
+      "fr": "L'invité est honoré dans la maison.",
+      "gaps": [ { "answers": ["مُكْرَمٌ"] } ],
+      "options": ["مُكْرَمٌ", "يُكْرِمُ", "إِكْرَامٌ"],
+      "instruction": "Complète avec le participe passif du verbe {ar|أَكْرَمَ}.",
+      "explain": "Le participe passif de {ar|أَكْرَمَ} est {ar|مُكْرَمٌ} : « celui qui est honoré »."
+    },
+    {
+      "id": "sarf-1.l09.revue-6#7",
+      "type": "true_false",
+      "statement": { "fr": "Le participe passif de {ar|كَاتَبَ} est {ar|مُكَاتِبٌ}." },
+      "answer": false,
+      "explain": "{ar|مُكَاتِبٌ}, avec une kasra, est le participe actif. Le participe passif, avec une fatha, est {ar|مُكَاتَبٌ}."
+    },
+    {
+      "id": "sarf-1.l09.revue-6#8",
+      "type": "order",
+      "fr": "Le participe passif de « akrama » est « mukram ».",
+      "answers": [
+        ["اسْمُ", "الْمَفْعُولِ", "مِنْ", "أَكْرَمَ", "هُوَ", "مُكْرَمٌ"],
+        ["مُكْرَمٌ", "هُوَ", "اسْمُ", "الْمَفْعُولِ", "مِنْ", "أَكْرَمَ"]
+      ],
+      "punctuation": "."
+    },
+    {
+      "id": "sarf-1.l09.revue-6#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَخْرَجَ",
+      "answers": ["مُخْرَجٌ", "مُخْرَج", "مُخْرَجُ"],
+      "fr": "il a fait sortir",
+      "harakat": true,
+      "instruction": "Écris le participe passif de ce verbe.",
+      "instructionAr": "اُكْتُبِ اسْمَ الْمَفْعُولِ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Le présent est {ar|يُخْرِجُ} ; le {ar|يُ} devient {ar|مُ} et la lettre avant la dernière prend une fatha : {ar|مُخْرَجٌ} (« celui qui est fait sortir »)."
+    }
+  ]
+}

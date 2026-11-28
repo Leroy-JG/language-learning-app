@@ -1,0 +1,147 @@
+{
+  "id": "sarf-1.l09.revue-3",
+  "type": "review",
+  "title": "Le participe actif : trois lettres",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l09.revue-3#1",
+      "type": "tip",
+      "title": "Celui qui fait l'action",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Voici le participe actif, tel que le professeur le définit. Tu connais déjà cette phrase."
+        },
+        {
+          "type": "rappel",
+          "ar": "هُوَ الِاسْمُ الْمُشْتَقُّ الَّذِي يَدُلُّ عَلَى الْحَدَثِ وَفَاعِلِهِ.",
+          "fr": "C'est le nom dérivé qui indique l'action et celui qui la fait."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne au participe actif deux mesures : l'une pour le verbe de trois lettres, l'autre pour tous les autres verbes."
+        },
+        {
+          "type": "rappel",
+          "ar": "لِاسْمِ الْفَاعِلِ وَزْنَانِ اثْنَانِ: وَزْنٌ لِلْفِعْلِ الثُّلَاثِيِّ، وَوَزْنٌ لِغَيْرِ الْفِعْلِ الثُّلَاثِيِّ.",
+          "fr": "Le participe actif a deux mesures : une mesure pour le verbe de trois lettres, une mesure pour les autres verbes."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Ici, « verbe de trois lettres » veut dire le verbe dépouillé de trois lettres, comme {ar|كَتَبَ}. Les autres verbes sont les verbes augmentés ({ar|أَكْرَمَ}, {ar|كَاتَبَ}, {ar|اِسْتَغْفَرَ}) et les verbes de quatre lettres ({ar|زَلْزَلَ}). C'est ce que montrent les exemples du professeur."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l09.revue-3#2",
+      "type": "tip",
+      "title": "Le verbe de trois lettres",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "إِنْ كَانَ الْفِعْلُ ثُلَاثِيًّا كَانَ وَزْنُ اسْمِ الْفَاعِلِ: فَاعِلٌ.",
+          "fr": "Si le verbe est de trois lettres, la mesure du participe actif est {ar|فَاعِلٌ}."
+        },
+        {
+          "type": "compare",
+          "title": "Trois verbes, une seule mesure",
+          "rows": [
+            {
+              "from": { "ar": "كَتَبَ", "fr": "il a écrit" },
+              "to": { "ar": "كَاتِبٌ", "fr": "celui qui écrit" },
+              "label": "{ar|فَاعِلٌ}"
+            },
+            {
+              "from": { "ar": "ضَرَبَ", "fr": "il a frappé" },
+              "to": { "ar": "ضَارِبٌ", "fr": "celui qui frappe" },
+              "label": "{ar|فَاعِلٌ}"
+            },
+            {
+              "from": { "ar": "قَتَلَ", "fr": "il a tué" },
+              "to": { "ar": "قَاتِلٌ", "fr": "celui qui tue" },
+              "label": "{ar|فَاعِلٌ}"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Les trois exemples du professeur sont des verbes sains. Pour un verbe creux ou à lettre faible, la mesure reste {ar|فَاعِلٌ}, mais la lettre faible change : {ar|قَالَ} donne {ar|قَائِلٌ}, {ar|دَعَا} donne {ar|دَاعٍ} (tome 3, chapitre 5)."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l09.revue-3#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la mesure du participe actif d'un verbe de trois lettres ?" },
+      "choices": [ { "ar": "فَاعِلٌ" }, { "ar": "مَفْعُولٌ" }, { "ar": "مُفَعِّلٌ" } ],
+      "answer": 0,
+      "explain": "Un verbe de trois lettres donne un participe actif sur la mesure {ar|فَاعِلٌ} : {ar|كَاتِبٌ}, {ar|ضَارِبٌ}, {ar|قَاتِلٌ}. {ar|مَفْعُولٌ} est la mesure du participe passif."
+    },
+    {
+      "id": "sarf-1.l09.revue-3#4",
+      "type": "question",
+      "prompt": { "fr": "Quel est le participe actif de {ar|ضَرَبَ} ?" },
+      "choices": [ { "ar": "ضَارِبٌ" }, { "ar": "مَضْرُوبٌ" }, { "ar": "ضَرْبٌ" } ],
+      "answer": 0,
+      "explain": "{ar|ضَارِبٌ} : « celui qui frappe ». {ar|مَضْرُوبٌ} est le participe passif (« ce qui est frappé ») et {ar|ضَرْبٌ} est le nom d'action."
+    },
+    {
+      "id": "sarf-1.l09.revue-3#5",
+      "type": "fill_gap",
+      "sentence": "هٰذَا الرَّجُلُ {0}.",
+      "fr": "Cet homme est celui qui tue (un meurtrier).",
+      "gaps": [ { "answers": ["قَاتِلٌ"] } ],
+      "options": ["قَاتِلٌ", "مَقْتُولٌ", "قَتْلٌ"],
+      "instruction": "Complète avec le participe actif du verbe {ar|قَتَلَ}.",
+      "explain": "Le participe actif de {ar|قَتَلَ} est {ar|قَاتِلٌ}. {ar|مَقْتُولٌ} (« tué ») est le participe passif."
+    },
+    {
+      "id": "sarf-1.l09.revue-3#6",
+      "type": "true_false",
+      "statement": { "fr": "Le participe actif de {ar|كَتَبَ} est {ar|مَكْتُوبٌ}." },
+      "answer": false,
+      "explain": "{ar|مَكْتُوبٌ} est le participe passif. Le participe actif de {ar|كَتَبَ} est {ar|كَاتِبٌ}."
+    },
+    {
+      "id": "sarf-1.l09.revue-3#7",
+      "type": "sort",
+      "categories": [ { "fr": "la mesure {ar|فَاعِلٌ}" }, { "fr": "la forme du présent avec un {ar|مُ}" } ],
+      "cards": [
+        { "ar": "كَتَبَ", "category": 0 },
+        { "ar": "أَكْرَمَ", "category": 1 },
+        { "ar": "دَرَسَ", "category": 0 },
+        { "ar": "كَاتَبَ", "category": 1 },
+        { "ar": "فَتَحَ", "category": 0 },
+        { "ar": "اِسْتَغْفَرَ", "category": 1 },
+        { "ar": "زَلْزَلَ", "category": 1 }
+      ],
+      "instruction": "Quelle mesure pour le participe actif ?",
+      "explain": "{ar|كَتَبَ}, {ar|دَرَسَ} et {ar|فَتَحَ} sont des verbes de trois lettres : {ar|كَاتِبٌ}, {ar|دَارِسٌ}, {ar|فَاتِحٌ}. Les autres ont une lettre ajoutée ou quatre lettres : leur participe actif se forme sur le présent, avec un {ar|مُ}."
+    },
+    {
+      "id": "sarf-1.l09.revue-3#8",
+      "type": "order",
+      "fr": "« Kātib » est le participe actif de « kataba ».",
+      "answers": [
+        ["كَاتِبٌ", "هُوَ", "اسْمُ", "الْفَاعِلِ", "مِنْ", "كَتَبَ"],
+        ["اسْمُ", "الْفَاعِلِ", "مِنْ", "كَتَبَ", "هُوَ", "كَاتِبٌ"]
+      ],
+      "punctuation": "."
+    },
+    {
+      "id": "sarf-1.l09.revue-3#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "دَرَسَ",
+      "answers": ["دَارِسٌ", "دَارِس", "دَارِسُ"],
+      "fr": "il a étudié",
+      "harakat": true,
+      "instruction": "Écris le participe actif de ce verbe.",
+      "instructionAr": "اُكْتُبِ اسْمَ الْفَاعِلِ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|دَرَسَ} est un verbe de trois lettres : son participe actif est {ar|دَارِسٌ}, sur la mesure {ar|فَاعِلٌ}."
+    }
+  ]
+}
