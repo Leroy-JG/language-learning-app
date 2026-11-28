@@ -1,0 +1,141 @@
+{
+  "id": "ajroumiya.l01.grammar-5",
+  "type": "grammar",
+  "title": "L'énoncé : utile et arabe",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l01.grammar-5#1",
+      "type": "tip",
+      "title": "Troisième condition : utile",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "الْمُفِيدُ مَا أَفَادَ فَائِدَةً يَحْسُنُ سُكُوتُ الْمُتَكَلِّمِ عَلَيْهَا، بِحَيْثُ لَا يَنْتَظِرُ السَّامِعُ شَيْئًا آخَرَ.",
+          "fr": "L'utile est ce qui apporte une information après laquelle celui qui parle peut se taire, sans que celui qui écoute attende autre chose."
+        },
+        {
+          "type": "table",
+          "header": ["Mot", "Sens"],
+          "rows": [
+            ["{ar|يَحْسُنُ}", "il convient, il est bon (de…)"],
+            ["{ar|سُكُوتٌ}", "le silence : le fait de se taire"],
+            ["{ar|بِحَيْثُ}", "de sorte que"]
+          ]
+        },
+        { "type": "example", "ar": "إِنْ جَاءَ زَيْدٌ فَأَكْرِمْهُ.", "fr": "Si Zayd vient, honore-le." },
+        { "type": "example", "ar": "زَيْدٌ فِي الْفَصْلِ.", "fr": "Zayd est dans la classe." },
+        {
+          "type": "table",
+          "header": ["Expression", "Utile ?"],
+          "rows": [
+            ["{ar|إِنَّ زَيْدًا}", "non : on attend la suite (« Zayd est… quoi ? »)"],
+            ["{ar|إِنَّ زَيْدًا فِي الْفَصْلِ}", "oui : on n'attend plus rien"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Pour vérifier cette condition, demande-toi : « après avoir entendu cela, est-ce que j'attends autre chose ? »"
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l01.grammar-5#2",
+      "type": "question",
+      "prompt": { "fr": "Laquelle de ces expressions est utile ({ar|مُفِيدٌ}) ?" },
+      "choices": [ { "ar": "إِنَّ زَيْدًا" }, { "ar": "إِنَّ زَيْدًا فِي الْفَصْلِ" }, { "ar": "إِنْ جَاءَ زَيْدٌ" } ],
+      "answer": 1,
+      "explain": "{ar|إِنَّ زَيْدًا فِي الْفَصْلِ} : on n'attend plus rien. Avec {ar|إِنَّ زَيْدًا} ou {ar|إِنْ جَاءَ زَيْدٌ}, on attend la suite."
+    },
+    {
+      "id": "ajroumiya.l01.grammar-5#3",
+      "type": "true_false",
+      "statement": { "fr": "{ar|إِنْ جَاءَ زَيْدٌ} est une expression utile." },
+      "answer": false,
+      "explain": "Non : on attend la suite (« … alors ? »). Avec {ar|فَأَكْرِمْهُ}, elle devient complète : {ar|إِنْ جَاءَ زَيْدٌ فَأَكْرِمْهُ}."
+    },
+    {
+      "id": "ajroumiya.l01.grammar-5#4",
+      "type": "fill_gap",
+      "sentence": "الْمُفِيدُ مَا أَفَادَ فَائِدَةً يَحْسُنُ سُكُوتُ {0} عَلَيْهَا.",
+      "fr": "L'utile est ce qui apporte une information sur laquelle celui qui parle peut se taire.",
+      "gaps": [ { "answers": ["الْمُتَكَلِّمِ"] } ],
+      "options": ["الْمُتَكَلِّمِ", "الْكَلِمَةِ", "الْفِعْلِ"],
+      "explain": "{ar|سُكُوتُ الْمُتَكَلِّمِ} : le silence de celui qui parle."
+    },
+    {
+      "id": "ajroumiya.l01.grammar-5#5",
+      "type": "tip",
+      "title": "Quatrième condition : conforme à la langue arabe",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "بِالْوَضْعِ الْعَرَبِيِّ، أَيْ أَنْ يَكُونَ اللَّفْظُ عَرَبِيًّا لَا أَعْجَمِيًّا.",
+          "fr": "Selon la convention arabe, c'est-à-dire que l'expression soit arabe, et non étrangère."
+        },
+        {
+          "type": "paragraph",
+          "text": "Une phrase en français, en anglais ou en persan n'est donc pas un énoncé pour les grammairiens arabes. Les Arabes appellent une expression étrangère ({ar|أَعْجَمِيٌّ}) {ar|رَطَانَةٌ}."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne cet exemple : la phrase ci-dessous emploie le mot arabe {ar|تِلْفَازٌ}. Avec le mot emprunté « télévision », ce ne serait pas un énoncé, d'après lui, car le mot n'est pas arabe."
+        },
+        { "type": "example", "ar": "إِنَّ التِّلْفَازَ مَكْسُورٌ.", "fr": "Certes, le téléviseur est cassé." },
+        {
+          "type": "note",
+          "tone": "culture",
+          "text": "Le professeur rappelle que l'imam al-Bukhārī a intitulé un chapitre de son recueil : {ar|بَابُ مَنْ تَكَلَّمَ بِالْفَارِسِيَّةِ وَالرَّطَانَةِ} (« Chapitre : celui qui parle persan ou une langue non arabe »)."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l01.grammar-5#6",
+      "type": "question",
+      "prompt": {
+        "fr": "Pourquoi une phrase entièrement en français n'est-elle pas un énoncé pour les grammairiens arabes ?"
+      },
+      "choices": [
+        { "fr": "parce qu'elle n'est pas conforme à la langue arabe ({ar|بِالْوَضْعِ})" },
+        { "fr": "parce qu'elle n'est pas prononcée" },
+        { "fr": "parce qu'elle n'est pas composée de plusieurs mots" }
+      ],
+      "answer": 0,
+      "explain": "La quatrième condition : {ar|بِالْوَضْعِ}, conforme à la langue arabe."
+    },
+    {
+      "id": "ajroumiya.l01.grammar-5#7",
+      "type": "sort",
+      "categories": [ { "fr": "Utile" }, { "fr": "Pas utile" } ],
+      "cards": [
+        { "ar": "إِنَّ زَيْدًا", "category": 1 },
+        { "ar": "إِنْ جَاءَ زَيْدٌ", "category": 1 },
+        { "ar": "زَيْدٌ فِي", "category": 1 },
+        { "ar": "زَيْدٌ قَائِمٌ", "category": 0 },
+        { "ar": "جَاءَ زَيْدٌ", "category": 0 },
+        { "ar": "إِنَّ زَيْدًا فِي الْفَصْلِ", "category": 0 }
+      ],
+      "explain": "On attend la suite après {ar|إِنَّ زَيْدًا}, {ar|إِنْ جَاءَ زَيْدٌ} et {ar|زَيْدٌ فِي}. Les trois autres sont complets."
+    },
+    { "id": "ajroumiya.l01.grammar-5#8", "type": "present", "item": "p:kalam-huwa-lafz" },
+    {
+      "id": "ajroumiya.l01.grammar-5#9",
+      "type": "order",
+      "fr": "L'énoncé est l'expression composée, utile, conforme à la langue arabe.",
+      "answers": [["الْكَلَامُ", "هُوَ", "اللَّفْظُ", "الْمُرَكَّبُ", "الْمُفِيدُ", "بِالْوَضْعِ"]],
+      "punctuation": ".",
+      "explain": "{ar|الْكَلَامُ هُوَ اللَّفْظُ الْمُرَكَّبُ الْمُفِيدُ بِالْوَضْعِ}."
+    },
+    {
+      "id": "ajroumiya.l01.grammar-5#10",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "الْكَلَامُ هُوَ اللَّفْظُ الْمُرَكَّبُ الْمُفِيدُ {0}.",
+      "answers": ["بِالْوَضْعِ"],
+      "fr": "L'énoncé est l'expression composée, utile, conforme à la langue arabe.",
+      "hint": "La quatrième condition."
+    }
+  ]
+}

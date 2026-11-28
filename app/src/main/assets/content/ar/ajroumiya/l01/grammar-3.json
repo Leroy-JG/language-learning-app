@@ -1,0 +1,115 @@
+{
+  "id": "ajroumiya.l01.grammar-3",
+  "type": "grammar",
+  "title": "Au nom d'Allah",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l01.grammar-3#1",
+      "type": "tip",
+      "title": "Le livre commence par la basmala",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre commence par la basmala. Le professeur explique ses mots un par un. Ce sont **ses** explications : d'autres savants ont d'autres avis."
+        },
+        {
+          "type": "example",
+          "ar": "قَالَ الْمُصَنِّفُ رَحِمَهُ اللَّهُ تَعَالَى: بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيمِ.",
+          "fr": "L'auteur — qu'Allah le très-haut lui fasse miséricorde — a dit : « Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux. »"
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l01.grammar-3#2",
+      "type": "tip",
+      "title": "Les mots de la basmala",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Mot", "Explication du professeur"],
+          "rows": [
+            [
+              "{ar|الِاسْمُ}",
+              "dérivé de {ar|السُّمُوُّ} (l'élévation) : le nom s'élève au-dessus de ce qu'il nomme, et il l'indique"
+            ],
+            [
+              "{ar|اللَّهُ}",
+              "{ar|لَفْظُ الْجَلَالَةِ} (le terme de majesté), dérivé de {ar|الْإِلٰهُ}, qui a le sens de {ar|الْمَأْلُوهُ}, {ar|الْمَعْبُودُ} (celui que l'on adore), comme on dit {ar|كِتَابٌ} pour {ar|مَكْتُوبٌ} (« écrit »)"
+            ],
+            [
+              "{ar|الرَّحْمٰنُ}",
+              "dérivé de {ar|الرَّحْمَةُ} (la miséricorde) : celui dont la miséricorde est vaste, pour toutes les créatures"
+            ],
+            [
+              "{ar|الرَّحِيمُ}",
+              "dérivé aussi de {ar|الرَّحْمَةُ} : celui qui fait parvenir sa miséricorde à ses serviteurs croyants, en particulier"
+            ],
+            ["le {ar|بَاءُ} de {ar|بِسْمِ}", "il sert à demander de l'aide ({ar|لِلِاسْتِعَانَةِ})"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "culture",
+          "text": "Pour {ar|اِسْمٌ}, le professeur suit les grammairiens de Basra. Ceux de Kūfa le font venir de {ar|وَسْمٌ}, « une marque »."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l01.grammar-3#3",
+      "type": "question",
+      "prompt": { "fr": "D'après le professeur, de quel mot vient {ar|الِاسْمُ} ?" },
+      "choices": [ { "ar": "السُّمُوُّ" }, { "ar": "الرَّحْمَةُ" }, { "ar": "الْإِلٰهُ" } ],
+      "answer": 0,
+      "explain": "{ar|الِاسْمُ مُشْتَقٌّ مِنَ السُّمُوِّ} : le nom s'élève au-dessus de ce qu'il nomme."
+    },
+    {
+      "id": "ajroumiya.l01.grammar-3#4",
+      "type": "question",
+      "prompt": {
+        "fr": "Quel mot de la basmala est expliqué par {ar|الْمَأْلُوهُ الْمَعْبُودُ} (« celui que l'on adore ») ?"
+      },
+      "choices": [ { "ar": "اللَّهُ" }, { "ar": "الرَّحْمٰنُ" }, { "ar": "الرَّحِيمُ" } ],
+      "answer": 0,
+      "explain": "{ar|اللَّهُ} vient de {ar|الْإِلٰهُ}, c'est-à-dire {ar|الْمَأْلُوهُ الْمَعْبُودُ}."
+    },
+    {
+      "id": "ajroumiya.l01.grammar-3#5",
+      "type": "sort",
+      "categories": [ { "ar": "الرَّحْمٰنُ" }, { "ar": "الرَّحِيمُ" } ],
+      "cards": [
+        { "fr": "celui dont la miséricorde est vaste", "category": 0 },
+        { "fr": "celui dont la miséricorde atteint toutes les créatures", "category": 0 },
+        { "fr": "celui qui fait parvenir sa miséricorde à ses serviteurs croyants", "category": 1 },
+        { "fr": "celui dont la miséricorde est pour les croyants, en particulier", "category": 1 }
+      ],
+      "explain": "{ar|الرَّحْمٰنُ} : la miséricorde vaste, pour toutes les créatures. {ar|الرَّحِيمُ} : la miséricorde qu'il fait parvenir à ses serviteurs croyants."
+    },
+    {
+      "id": "ajroumiya.l01.grammar-3#6",
+      "type": "true_false",
+      "statement": { "fr": "Selon le professeur, le {ar|بَاءُ} de {ar|بِسْمِ} sert à demander l'aide d'Allah." },
+      "answer": true,
+      "explain": "{ar|الْبَاءُ فِي بِسْمِ لِلِاسْتِعَانَةِ} : il sert à demander de l'aide."
+    },
+    {
+      "id": "ajroumiya.l01.grammar-3#7",
+      "type": "order",
+      "fr": "Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux.",
+      "answers": [["بِسْمِ", "اللَّهِ", "الرَّحْمٰنِ", "الرَّحِيمِ"]],
+      "explain": "{ar|بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيمِ}."
+    },
+    {
+      "id": "ajroumiya.l01.grammar-3#8",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "بِسْمِ اللَّهِ الرَّحْمٰنِ {0}.",
+      "answers": ["الرَّحِيمِ"],
+      "fr": "Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux.",
+      "harakat": true,
+      "hint": "Le mot qui manque suit {ar|الرَّحْمٰنِ} : écris sa dernière voyelle.",
+      "explain": "{ar|الرَّحِيمِ} : il finit par une kasra, comme le mot qui le précède."
+    }
+  ]
+}

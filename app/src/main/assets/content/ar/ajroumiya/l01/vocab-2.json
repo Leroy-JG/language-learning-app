@@ -1,0 +1,53 @@
+{
+  "id": "ajroumiya.l01.vocab-2",
+  "type": "vocabulary",
+  "title": "Les mots de l'énoncé",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l01.vocab-2#1",
+      "type": "tip",
+      "title": "Quatre mots pour définir l'énoncé",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tu connais {ar|كَلِمَةٌ}, un mot. Pour définir {ar|الْكَلَامُ}, l'énoncé, le livre emploie quatre mots du nahw. Les voici."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l01.vocab-2#2", "type": "present", "item": "w:kalam-2" },
+    { "id": "ajroumiya.l01.vocab-2#3", "type": "present", "item": "w:lafz" },
+    {
+      "id": "ajroumiya.l01.vocab-2#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:lafz",
+      "distractors": ["w:matn", "w:musannif", "w:ilm"],
+      "explain": "{ar|لَفْظٌ} : une expression, un son articulé qui contient des lettres. {ar|مَتْنٌ} est un texte de base, {ar|مُصَنِّفٌ} un auteur et {ar|عِلْمٌ} une science."
+    },
+    { "id": "ajroumiya.l01.vocab-2#5", "type": "present", "item": "w:murakkab" },
+    { "id": "ajroumiya.l01.vocab-2#6", "type": "present", "item": "w:wad" },
+    {
+      "id": "ajroumiya.l01.vocab-2#7",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:murakkab",
+      "distractors": ["w:lafz", "w:wad", "w:mufid"],
+      "explain": "{ar|مُرَكَّبٌ} : composé de deux mots ou plus."
+    },
+    {
+      "id": "ajroumiya.l01.vocab-2#8",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:kalam-2", "w:lafz", "w:murakkab", "w:wad"]
+    },
+    { "id": "ajroumiya.l01.vocab-2#9", "type": "typing", "ask": "fr", "item": "w:lafz" },
+    {
+      "id": "ajroumiya.l01.vocab-2#10",
+      "type": "memory",
+      "mode": "ar-fr",
+      "items": ["w:kalam-2", "w:lafz", "w:murakkab", "w:wad", "w:kalima", "w:maana"]
+    }
+  ]
+}
