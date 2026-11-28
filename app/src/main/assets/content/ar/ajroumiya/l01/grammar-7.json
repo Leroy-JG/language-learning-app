@@ -1,0 +1,150 @@
+{
+  "id": "ajroumiya.l01.grammar-7",
+  "type": "grammar",
+  "title": "Les temps du verbe et les sortes de particules",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l01.grammar-7#1",
+      "type": "tip",
+      "title": "Les trois temps du verbe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur définit chaque temps par rapport au moment où l'on parle ({ar|زَمَانُ التَّكَلُّمِ})."
+        },
+        {
+          "type": "resume",
+          "ar": "الْمَاضِي هُوَ مَا دَلَّ عَلَى فِعْلٍ وَقَعَ قَبْلَ زَمَانِ التَّكَلُّمِ.",
+          "fr": "Le passé : ce qui indique une action qui a eu lieu avant le moment où l'on parle."
+        },
+        {
+          "type": "resume",
+          "ar": "الْمُضَارِعُ هُوَ مَا دَلَّ عَلَى فِعْلٍ يَقَعُ فِي زَمَانِ التَّكَلُّمِ أَوْ بَعْدَهُ.",
+          "fr": "Le présent : ce qui indique une action qui a lieu au moment où l'on parle, ou après."
+        },
+        {
+          "type": "resume",
+          "ar": "الْأَمْرُ مَا دَلَّ عَلَى طَلَبِ وُقُوعِ الْفِعْلِ بَعْدَ زَمَانِ التَّكَلُّمِ.",
+          "fr": "L'impératif : ce qui indique la demande qu'une action ait lieu après le moment où l'on parle."
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "Temps"],
+          "rows": [
+            ["{ar|كَتَبَ}", "le passé : « il a écrit »"],
+            ["{ar|يَكْتُبُ}", "le présent : « il écrit » (ou « il écrira »)"],
+            ["{ar|اُكْتُبْ}", "l'impératif : « écris ! »"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l01.grammar-7#2",
+      "type": "sort",
+      "categories": [ { "ar": "الْمَاضِي" }, { "ar": "الْمُضَارِعُ" }, { "ar": "الْأَمْرُ" } ],
+      "cards": [
+        { "ar": "كَتَبَ", "category": 0 },
+        { "ar": "ذَهَبَ", "category": 0 },
+        { "ar": "يَكْتُبُ", "category": 1 },
+        { "ar": "يَذْهَبُ", "category": 1 },
+        { "ar": "اُكْتُبْ", "category": 2 },
+        { "ar": "اِذْهَبْ", "category": 2 }
+      ],
+      "instruction": "Quel temps ?",
+      "instructionAr": "مَا زَمَانُ الْفِعْلِ؟",
+      "explain": "Passé : {ar|كَتَبَ}, {ar|ذَهَبَ}. Présent : {ar|يَكْتُبُ}, {ar|يَذْهَبُ}. Impératif : {ar|اُكْتُبْ}, {ar|اِذْهَبْ}."
+    },
+    {
+      "id": "ajroumiya.l01.grammar-7#3",
+      "type": "question",
+      "prompt": { "fr": "Quel temps sert à demander qu'une action ait lieu après le moment où l'on parle ?" },
+      "choices": [ { "ar": "الْمَاضِي" }, { "ar": "الْمُضَارِعُ" }, { "ar": "الْأَمْرُ" } ],
+      "answer": 2,
+      "explain": "{ar|الْأَمْرُ} : « ce qui indique la demande qu'une action ait lieu après le moment où l'on parle »."
+    },
+    {
+      "id": "ajroumiya.l01.grammar-7#4",
+      "type": "true_false",
+      "statement": {
+        "fr": "Le présent ({ar|الْمُضَارِعُ}) peut indiquer une action qui aura lieu après le moment où l'on parle."
+      },
+      "answer": true,
+      "explain": "Oui : {ar|فِي زَمَانِ التَّكَلُّمِ أَوْ بَعْدَهُ}, « au moment où l'on parle, ou après »."
+    },
+    {
+      "id": "ajroumiya.l01.grammar-7#5",
+      "type": "fill_gap",
+      "sentence": "الْمَاضِي هُوَ مَا دَلَّ عَلَى فِعْلٍ وَقَعَ {0} زَمَانِ التَّكَلُّمِ.",
+      "fr": "Le passé : ce qui indique une action qui a eu lieu avant le moment où l'on parle.",
+      "gaps": [ { "answers": ["قَبْلَ"] } ],
+      "options": ["قَبْلَ", "بَعْدَ", "فِي"],
+      "explain": "{ar|قَبْلَ} : avant. Le passé indique une action qui a eu lieu avant le moment où l'on parle."
+    },
+    {
+      "id": "ajroumiya.l01.grammar-7#6",
+      "type": "tip",
+      "title": "Les trois sortes de particules",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "الْحَرْفُ ثَلَاثَةُ أَقْسَامٍ: مَا يَخْتَصُّ بِالْأَسْمَاءِ، وَمَا يَخْتَصُّ بِالْأَفْعَالِ، وَمَا يَشْتَرِكُ بَيْنَ الْأَسْمَاءِ وَالْأَفْعَالِ.",
+          "fr": "La particule est de trois sortes : celle qui est réservée aux noms, celle qui est réservée aux verbes et celle qui est commune aux noms et aux verbes."
+        },
+        {
+          "type": "table",
+          "header": ["Sorte", "Exemples du professeur"],
+          "rows": [
+            ["réservée aux noms", "les prépositions ({ar|حُرُوفُ الْجَرِّ}), {ar|إِنَّ} et ses sœurs"],
+            [
+              "réservée aux verbes",
+              "les particules du jussif ({ar|الْجَوَازِمُ}) et de l'accusatif ({ar|النَّوَاصِبُ}), {ar|قَدْ}, {ar|السِّينُ}, {ar|سَوْفَ}"
+            ],
+            ["commune aux deux", "les particules de question : {ar|هَلْ} et {ar|أَ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l01.grammar-7#7",
+      "type": "sort",
+      "categories": [ { "fr": "Réservée aux noms" }, { "fr": "Réservée aux verbes" }, { "fr": "Commune aux deux" } ],
+      "cards": [
+        { "ar": "مِنْ", "category": 0 },
+        { "ar": "عَلَى", "category": 0 },
+        { "ar": "قَدْ", "category": 1 },
+        { "ar": "لَمْ", "category": 1 },
+        { "ar": "لَنْ", "category": 1 },
+        { "ar": "هَلْ", "category": 2 },
+        { "ar": "أَ", "category": 2 }
+      ],
+      "instruction": "Quelle sorte de particule ?",
+      "instructionAr": "مَا نَوْعُ الْحَرْفِ؟",
+      "explain": "{ar|مِنْ} et {ar|عَلَى} : prépositions, avec les noms. {ar|قَدْ}, {ar|لَمْ} et {ar|لَنْ} : avec les verbes. {ar|هَلْ} et {ar|أَ} : devant un nom ou un verbe."
+    },
+    {
+      "id": "ajroumiya.l01.grammar-7#8",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|هَلْ} est-elle une particule commune aux noms et aux verbes ?" },
+      "choices": [
+        { "fr": "elle peut précéder un nom ({ar|هَلْ زَيْدٌ قَائِمٌ؟}) ou un verbe ({ar|هَلْ جَاءَ زَيْدٌ؟})" },
+        { "fr": "elle ne précède jamais un nom" },
+        { "fr": "elle ne précède jamais un verbe" }
+      ],
+      "answer": 0,
+      "explain": "{ar|هَلْ زَيْدٌ قَائِمٌ؟} (devant un nom) et {ar|هَلْ جَاءَ زَيْدٌ؟} (devant un verbe) : les deux existent."
+    },
+    {
+      "id": "ajroumiya.l01.grammar-7#9",
+      "type": "spot",
+      "instruction": "Touche la particule réservée aux verbes.",
+      "instructionAr": "عَيِّنِ الْحَرْفَ الَّذِي يَخْتَصُّ بِالْأَفْعَالِ.",
+      "words": ["لَمْ", "يَكْتُبْ", "زَيْدٌ", "فِي", "الْبَيْتِ."],
+      "answers": [0],
+      "fr": "Zayd n'a pas écrit dans la maison.",
+      "explain": "{ar|لَمْ} va avec un verbe ({ar|يَكْتُبْ}). {ar|فِي} est une préposition : elle va avec un nom."
+    },
+    { "id": "ajroumiya.l01.grammar-7#10", "type": "typing", "ask": "fr", "item": "w:harf" }
+  ]
+}

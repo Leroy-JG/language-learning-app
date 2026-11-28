@@ -1,0 +1,154 @@
+{
+  "id": "ajroumiya.l01.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l01.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Que fait connaître le nahw, selon le professeur ?" },
+      "choices": [
+        { "fr": "la fin des mots" },
+        { "fr": "la construction des mots" },
+        { "fr": "le sens des mots dans le dictionnaire" }
+      ],
+      "answer": 0,
+      "explain": "{ar|النَّحْوُ عِلْمٌ بِالْقَوَاعِدِ الَّتِي يُعْرَفُ بِهَا أَوَاخِرُ الْكَلِمَاتِ} : les fins des mots."
+    },
+    {
+      "id": "ajroumiya.l01.quiz#2",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "p:qala-musannif",
+      "distractors": ["p:kalam-huwa-lafz", "p:aqsamuhu-thalatha", "p:ism-ma-dalla"],
+      "explain": "La formule qui introduit chaque passage du livre dans le cours : « l'auteur — qu'Allah lui fasse miséricorde — a dit »."
+    },
+    {
+      "id": "ajroumiya.l01.quiz#3",
+      "type": "true_false",
+      "statement": { "fr": "Selon le professeur, l'étude du nahw est une obligation collective ({ar|فَرْضُ كِفَايَةٍ})." },
+      "answer": true,
+      "explain": "{ar|فَهُوَ فَرْضُ كِفَايَةٍ}. Elle peut devenir obligatoire pour une personne dont la compréhension du Coran en dépend."
+    },
+    {
+      "id": "ajroumiya.l01.quiz#4",
+      "type": "question",
+      "prompt": { "fr": "Quelle sorte de particule est {ar|هَلْ} ?" },
+      "choices": [ { "fr": "réservée aux noms" }, { "fr": "réservée aux verbes" }, { "fr": "commune aux noms et aux verbes" } ],
+      "answer": 2,
+      "explain": "{ar|هَلْ} peut précéder un nom ({ar|هَلْ زَيْدٌ قَائِمٌ؟}) ou un verbe ({ar|هَلْ جَاءَ زَيْدٌ؟})."
+    },
+    {
+      "id": "ajroumiya.l01.quiz#5",
+      "type": "question",
+      "prompt": { "fr": "Quel temps sert à demander qu'une action ait lieu après le moment où l'on parle ?" },
+      "choices": [ { "ar": "الْمَاضِي" }, { "ar": "الْمُضَارِعُ" }, { "ar": "الْأَمْرُ" } ],
+      "answer": 2,
+      "explain": "{ar|الْأَمْرُ} : « ce qui indique la demande qu'une action ait lieu après le moment où l'on parle »."
+    },
+    {
+      "id": "ajroumiya.l01.quiz#6",
+      "type": "sort",
+      "categories": [ { "fr": "Un énoncé" }, { "fr": "Pas un énoncé" } ],
+      "cards": [
+        { "ar": "ذَهَبَ زَيْدٌ إِلَى الْفَصْلِ", "category": 0 },
+        { "ar": "زَيْدٌ قَائِمٌ", "category": 0 },
+        { "ar": "جَاءَ زَيْدٌ", "category": 0 },
+        { "ar": "كِتَابُ زَيْدٍ", "category": 1 },
+        { "ar": "إِنْ جَاءَ زَيْدٌ", "category": 1 },
+        { "ar": "إِنَّ زَيْدًا", "category": 1 }
+      ],
+      "explain": "Les trois premiers sont complets. {ar|كِتَابُ زَيْدٍ}, {ar|إِنْ جَاءَ زَيْدٌ} et {ar|إِنَّ زَيْدًا} sont composés, mais on attend la suite."
+    },
+    {
+      "id": "ajroumiya.l01.quiz#7",
+      "type": "question",
+      "prompt": { "fr": "Quelle condition manque à {ar|كِتَابُ زَيْدٍ} ?" },
+      "choices": [
+        { "fr": "la première : prononcé" },
+        { "fr": "la deuxième : composé" },
+        { "fr": "la troisième : utile" },
+        { "fr": "la quatrième : conforme à l'arabe" }
+      ],
+      "answer": 2,
+      "shuffle": false,
+      "explain": "{ar|كِتَابُ زَيْدٍ} est prononcé, composé de deux mots et arabe, mais il n'est pas utile : on attend la suite."
+    },
+    {
+      "id": "ajroumiya.l01.quiz#8",
+      "type": "question",
+      "prompt": {
+        "fr": "Une phrase en anglais, comme « How are you ? », est-elle un énoncé pour les grammairiens arabes ? Quelle condition manque ?"
+      },
+      "choices": [
+        { "fr": "la première : prononcé" },
+        { "fr": "la deuxième : composé" },
+        { "fr": "la troisième : utile" },
+        { "fr": "la quatrième : conforme à l'arabe" }
+      ],
+      "answer": 3,
+      "shuffle": false,
+      "explain": "Elle est prononcée, composée et utile, mais elle n'est pas arabe : {ar|بِالْوَضْعِ} manque."
+    },
+    {
+      "id": "ajroumiya.l01.quiz#9",
+      "type": "true_false",
+      "statement": { "fr": "Un énoncé doit forcément contenir un verbe." },
+      "answer": false,
+      "explain": "Non : {ar|زَيْدٌ قَائِمٌ} n'a pas de verbe, et c'est un énoncé."
+    },
+    {
+      "id": "ajroumiya.l01.quiz#10",
+      "type": "question",
+      "prompt": {
+        "fr": "Quelle sorte de mot est définie ainsi : « ce qui indique un sens en lui-même, sans être lié à un temps » ?"
+      },
+      "choices": [ { "ar": "اِسْمٌ" }, { "ar": "فِعْلٌ" }, { "ar": "حَرْفٌ" } ],
+      "answer": 0,
+      "explain": "{ar|الِاسْمُ مَا دَلَّ عَلَى مَعْنًى فِي نَفْسِهِ وَلَمْ يَقْتَرِنْ بِزَمَانٍ}."
+    },
+    {
+      "id": "ajroumiya.l01.quiz#11",
+      "type": "sort",
+      "categories": [ { "ar": "اِسْمٌ" }, { "ar": "فِعْلٌ" }, { "ar": "حَرْفٌ" } ],
+      "cards": [
+        { "ar": "مَسْجِدٌ", "category": 0 },
+        { "ar": "فَصْلٌ", "category": 0 },
+        { "ar": "يَكْتُبُ", "category": 1 },
+        { "ar": "اُكْتُبْ", "category": 1 },
+        { "ar": "عَلَى", "category": 2 },
+        { "ar": "لَمْ", "category": 2 }
+      ],
+      "instruction": "Quelle sorte de mot ?",
+      "instructionAr": "مَا نَوْعُ الْكَلِمَةِ؟",
+      "explain": "Noms : {ar|مَسْجِدٌ}, {ar|فَصْلٌ}. Verbes : {ar|يَكْتُبُ}, {ar|اُكْتُبْ}. Particules : {ar|عَلَى}, {ar|لَمْ}."
+    },
+    {
+      "id": "ajroumiya.l01.quiz#12",
+      "type": "question",
+      "prompt": { "fr": "Quel temps indique une action qui a eu lieu avant le moment où l'on parle ?" },
+      "choices": [ { "ar": "الْمَاضِي" }, { "ar": "الْمُضَارِعُ" }, { "ar": "الْأَمْرُ" } ],
+      "answer": 0,
+      "explain": "{ar|الْمَاضِي هُوَ مَا دَلَّ عَلَى فِعْلٍ وَقَعَ قَبْلَ زَمَانِ التَّكَلُّمِ}."
+    },
+    {
+      "id": "ajroumiya.l01.quiz#13",
+      "type": "order",
+      "fr": "Les parties de l'énoncé sont au nombre de trois : un nom, un verbe et une particule venue pour un sens.",
+      "answers": [["وَأَقْسَامُهُ", "ثَلَاثَةٌ:", "اِسْمٌ،", "وَفِعْلٌ،", "وَحَرْفٌ", "جَاءَ", "لِمَعْنًى"]],
+      "punctuation": ".",
+      "explain": "{ar|وَأَقْسَامُهُ ثَلَاثَةٌ: اِسْمٌ، وَفِعْلٌ، وَحَرْفٌ جَاءَ لِمَعْنًى}."
+    },
+    {
+      "id": "ajroumiya.l01.quiz#14",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "الْكَلَامُ هُوَ اللَّفْظُ الْمُرَكَّبُ الْمُفِيدُ {0}.",
+      "answers": ["بِالْوَضْعِ"],
+      "fr": "L'énoncé est l'expression composée, utile, conforme à la langue arabe.",
+      "hint": "La quatrième condition.",
+      "explain": "{ar|الْكَلَامُ هُوَ اللَّفْظُ الْمُرَكَّبُ الْمُفِيدُ بِالْوَضْعِ}."
+    }
+  ]
+}

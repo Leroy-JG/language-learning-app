@@ -1,0 +1,112 @@
+{
+  "id": "ajroumiya.l01.practice-1",
+  "type": "grammar",
+  "title": "Est-ce un énoncé ?",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l01.practice-1#1",
+      "type": "tip",
+      "title": "Les quatre questions à se poser",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Condition", "La question"],
+          "rows": [
+            ["{ar|لَفْظٌ}", "est-ce prononcé ?"],
+            ["{ar|مُرَكَّبٌ}", "y a-t-il au moins deux mots ?"],
+            ["{ar|مُفِيدٌ}", "peut-on se taire, sans attendre la suite ?"],
+            ["{ar|بِالْوَضْعِ}", "est-ce de l'arabe ?"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l01.practice-1#2",
+      "type": "question",
+      "prompt": { "fr": "Laquelle de ces expressions n'est pas composée ?" },
+      "choices": [ { "ar": "زَيْدٌ فِي الْفَصْلِ" }, { "ar": "كِتَابُ زَيْدٍ" }, { "ar": "كِتَابٌ" } ],
+      "answer": 2,
+      "explain": "{ar|كِتَابٌ} n'a qu'un seul mot : ce n'est pas un composé."
+    },
+    {
+      "id": "ajroumiya.l01.practice-1#3",
+      "type": "sort",
+      "categories": [ { "fr": "Un énoncé" }, { "fr": "Pas un énoncé" } ],
+      "cards": [
+        { "ar": "زَيْدٌ قَائِمٌ", "category": 0 },
+        { "ar": "جَاءَ زَيْدٌ", "category": 0 },
+        { "ar": "إِنَّ زَيْدًا فِي الْفَصْلِ", "category": 0 },
+        { "ar": "إِنَّ زَيْدًا", "category": 1 },
+        { "ar": "إِنْ جَاءَ زَيْدٌ", "category": 1 },
+        { "ar": "زَيْدٌ فِي", "category": 1 }
+      ],
+      "explain": "Les trois premiers remplissent les quatre conditions. Les trois autres sont composés, mais on attend la suite."
+    },
+    {
+      "id": "ajroumiya.l01.practice-1#4",
+      "type": "question",
+      "prompt": { "fr": "Quelle condition manque à {ar|إِنَّ زَيْدًا} ?" },
+      "choices": [
+        { "fr": "la première : prononcé" },
+        { "fr": "la deuxième : composé" },
+        { "fr": "la troisième : utile" },
+        { "fr": "la quatrième : conforme à l'arabe" }
+      ],
+      "answer": 2,
+      "shuffle": false,
+      "explain": "{ar|إِنَّ زَيْدًا} est prononcé, composé de deux mots et arabe. Mais il n'est pas utile : on attend la suite."
+    },
+    {
+      "id": "ajroumiya.l01.practice-1#5",
+      "type": "true_false",
+      "statement": { "fr": "{ar|زَيْدٌ قَائِمٌ} est un énoncé, même s'il n'a pas de verbe." },
+      "answer": true,
+      "explain": "Oui : le professeur le donne en exemple. Un énoncé n'a pas besoin de verbe, il doit remplir les quatre conditions."
+    },
+    {
+      "id": "ajroumiya.l01.practice-1#6",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|زَيْدٌ قَائِمٌ} est-il un énoncé ?" },
+      "choices": [
+        { "fr": "parce qu'il remplit les quatre conditions" },
+        { "fr": "parce qu'il contient un verbe" },
+        { "fr": "parce qu'il est long" }
+      ],
+      "answer": 0,
+      "explain": "Il est prononcé, composé de deux mots, utile et arabe. Il n'a pas de verbe, et pourtant c'est un énoncé."
+    },
+    {
+      "id": "ajroumiya.l01.practice-1#7",
+      "type": "order",
+      "fr": "Certes, Zayd est dans la classe.",
+      "answers": [["إِنَّ", "زَيْدًا", "فِي", "الْفَصْلِ"]],
+      "punctuation": ".",
+      "explain": "{ar|إِنَّ زَيْدًا فِي الْفَصْلِ} : l'exemple du professeur."
+    },
+    {
+      "id": "ajroumiya.l01.practice-1#8",
+      "type": "question",
+      "prompt": { "fr": "« Bonjour, comment vas-tu ? » : quelle condition manque, pour un grammairien arabe ?" },
+      "choices": [
+        { "fr": "la première : prononcé" },
+        { "fr": "la deuxième : composé" },
+        { "fr": "la troisième : utile" },
+        { "fr": "la quatrième : conforme à l'arabe" }
+      ],
+      "answer": 3,
+      "shuffle": false,
+      "explain": "La phrase est prononcée, composée et utile, mais elle n'est pas arabe : la quatrième condition manque."
+    },
+    {
+      "id": "ajroumiya.l01.practice-1#9",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "إِنَّ زَيْدًا {0} الْفَصْلِ.",
+      "answers": ["فِي"],
+      "fr": "Certes, Zayd est dans la classe.",
+      "explain": "{ar|إِنَّ زَيْدًا فِي الْفَصْلِ} : avec {ar|فِي الْفَصْلِ}, on n'attend plus rien."
+    }
+  ]
+}

@@ -254,6 +254,15 @@ CONSIGNES = {
     "Présent, impératif ou nom d'action ?": "أَمُضَارِعٌ أَمْ أَمْرٌ أَمْ مَصْدَرٌ؟",
     # sarf-1, chapitre 7 : même modèle que les formules des chapitres 6 et 9
     "Touche le verbe de la mesure {ar|اِفْعَنْلَلَ}.": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ اِفْعَنْلَلَ.",
+    # ajroumiya, chapitre 1 : les trois sortes de mots, les temps du verbe (palier 7, même modèle que les formules des tomes 3 et 4)
+    "Touche le verbe.": "عَيِّنِ الْفِعْلَ.",
+    "Touche la particule.": "عَيِّنِ الْحَرْفَ.",
+    "Touche les noms.": "عَيِّنِ الْأَسْمَاءَ.",
+    "Touche la particule réservée aux verbes.": "عَيِّنِ الْحَرْفَ الَّذِي يَخْتَصُّ بِالْأَفْعَالِ.",
+    "Quelle sorte de mot ?": "مَا نَوْعُ الْكَلِمَةِ؟",
+    "Quel temps ?": "مَا زَمَانُ الْفِعْلِ؟",
+    "Quelle sorte de particule ?": "مَا نَوْعُ الْحَرْفِ؟",
+    "Écris le verbe.": "اُكْتُبِ الْفِعْلَ.",
 }
 
 # Une consigne dont le terme arabe n'est enseigné qu'à partir d'un chapitre n'est écrite qu'à partir de celui-ci.

@@ -1,0 +1,196 @@
+{
+  "id": "ajroumiya.l01.grammar-1",
+  "type": "grammar",
+  "title": "À quoi sert le nahw ?",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l01.grammar-1#1",
+      "type": "tip",
+      "title": "Le nahw selon le professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur ouvre le cours par une définition. L'idée, tu la connais : le {ar|النَّحْوُ} s'occupe de la **fin des mots**."
+        },
+        {
+          "type": "resume",
+          "ar": "النَّحْوُ عِلْمٌ بِالْقَوَاعِدِ الَّتِي يُعْرَفُ بِهَا أَوَاخِرُ الْكَلِمَاتِ.",
+          "fr": "Le nahw est une science des règles par lesquelles on connaît les fins des mots (leurs terminaisons)."
+        },
+        {
+          "type": "table",
+          "header": ["Mot de la définition", "Sens"],
+          "rows": [
+            ["{ar|عِلْمٌ}", "une science"],
+            ["{ar|الْقَوَاعِدُ}", "les règles (pluriel de {ar|قَاعِدَةٌ})"],
+            ["{ar|أَوَاخِرُ}", "les fins (pluriel de {ar|آخِرٌ}, « la fin »)"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "C'est la même idée que dans le cours de morphologie ({ar|أَحْوَالُ أَوَاخِرِ الْكَلِمَاتِ}), dite avec d'autres mots : le nahw regarde la **fin** du mot."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l01.grammar-1#2",
+      "type": "tip",
+      "title": "Pourquoi l'étudier ?",
+      "blocks": [
+        { "type": "paragraph", "text": "Le professeur donne trois raisons." },
+        {
+          "type": "resume",
+          "ar": "هُوَ أَهَمُّ عُلُومِ الْعَرَبِيَّةِ.",
+          "fr": "Le nahw est la plus importante des sciences de l'arabe."
+        },
+        {
+          "type": "resume",
+          "ar": "كُلُّ عِلْمٍ يَحْتَاجُ إِلَيْهِ.",
+          "fr": "Toute science en a besoin, que ce soit l'exégèse du Coran, la croyance ou le fiqh."
+        },
+        {
+          "type": "table",
+          "header": ["Science citée", "Sens"],
+          "rows": [
+            ["{ar|التَّفْسِيرُ}", "l'exégèse du Coran"],
+            ["{ar|الْعَقِيدَةُ}", "le credo (les croyances de la foi)"],
+            ["{ar|الْفِقْهُ}", "le fiqh (la jurisprudence islamique)"]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "بِعِلْمِ النَّحْوِ يَسْتَقِيمُ كَلَامُ النَّاسِ وَفَهْمُهُمْ.",
+          "fr": "Grâce au nahw, la parole des gens est droite (correcte), ainsi que leur compréhension."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l01.grammar-1#3",
+      "type": "question",
+      "prompt": { "fr": "Que fait connaître le nahw, selon la définition du professeur ?" },
+      "choices": [
+        { "fr": "la fin des mots" },
+        { "fr": "la construction des mots" },
+        { "fr": "le sens des mots dans le dictionnaire" }
+      ],
+      "answer": 0,
+      "explain": "{ar|النَّحْوُ عِلْمٌ بِالْقَوَاعِدِ الَّتِي يُعْرَفُ بِهَا أَوَاخِرُ الْكَلِمَاتِ} : les fins des mots. La construction du mot est l'affaire du sarf."
+    },
+    {
+      "id": "ajroumiya.l01.grammar-1#4",
+      "type": "fill_gap",
+      "sentence": "النَّحْوُ عِلْمٌ بِالْقَوَاعِدِ الَّتِي يُعْرَفُ بِهَا {0} الْكَلِمَاتِ.",
+      "fr": "Le nahw est une science des règles par lesquelles on connaît les fins des mots.",
+      "gaps": [ { "answers": ["أَوَاخِرُ"] } ],
+      "options": ["أَوَاخِرُ", "أَبْنِيَةُ", "مَعَانِي"],
+      "explain": "« Les fins » : {ar|أَوَاخِرُ}. {ar|أَبْنِيَةُ} (les constructions) est un mot de la définition du sarf."
+    },
+    {
+      "id": "ajroumiya.l01.grammar-1#5",
+      "type": "true_false",
+      "statement": { "fr": "Selon le professeur, seuls les étudiants de la langue arabe ont besoin du nahw." },
+      "answer": false,
+      "explain": "Non : « toute science en a besoin », que ce soit l'exégèse du Coran, la croyance ou le fiqh."
+    },
+    {
+      "id": "ajroumiya.l01.grammar-1#6",
+      "type": "tip",
+      "title": "Une voyelle qui change tout",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne un exemple tiré du Coran. C'est le verset 31 de la sourate At-Tawba."
+        },
+        {
+          "type": "example",
+          "ar": "اتَّخَذُوا أَحْبَارَهُمْ وَرُهْبَانَهُمْ أَرْبَابًا مِنْ دُونِ اللَّهِ وَالْمَسِيحَ ابْنَ مَرْيَمَ",
+          "fr": "Ils ont pris leurs docteurs de la loi et leurs moines pour seigneurs en dehors d'Allah, ainsi que le Messie, fils de Marie."
+        },
+        {
+          "type": "paragraph",
+          "text": "Dans ce verset, {ar|الْمَسِيحَ} est à l'**accusatif** (fatha) : il est coordonné à {ar|رُهْبَانَهُمْ}, dit le professeur. Le sens : ils ont pris leurs docteurs de la loi et leurs moines pour seigneurs en dehors d'Allah, **et ils ont pris le Messie** pour seigneur en dehors d'Allah."
+        },
+        {
+          "type": "paragraph",
+          "text": "Si quelqu'un lisait {ar|الْمَسِيحِ} avec une **kasra**, le sens deviendrait : « … pour seigneurs en dehors d'Allah **et en dehors du Messie** »."
+        },
+        {
+          "type": "note",
+          "text": "Le professeur ajoute que ce sens, celui de la lecture à la kasra, serait un grand associationnisme ({ar|شِرْكٌ أَكْبَرُ} : associer quelqu'un à Allah), qui est la croyance des chrétiens."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Une seule voyelle finale change le sens de la phrase : c'est pour cela qu'on étudie le nahw."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l01.grammar-1#7",
+      "type": "question",
+      "prompt": { "fr": "Dans le verset, quelle voyelle finale porte {ar|الْمَسِيحَ} ?" },
+      "choices": [
+        { "fr": "la fatha ({ar|الْمَسِيحَ})" },
+        { "fr": "la kasra ({ar|الْمَسِيحِ})" },
+        { "fr": "la damma ({ar|الْمَسِيحُ})" }
+      ],
+      "answer": 0,
+      "explain": "La fatha : {ar|الْمَسِيحَ} est à l'accusatif, coordonné à {ar|رُهْبَانَهُمْ}. Avec une kasra, le sens changerait."
+    },
+    {
+      "id": "ajroumiya.l01.grammar-1#8",
+      "type": "true_false",
+      "statement": { "fr": "Selon le professeur, lire {ar|الْمَسِيحِ} avec une kasra changerait le sens du verset." },
+      "answer": true,
+      "explain": "Oui : le sens deviendrait « en dehors d'Allah et en dehors du Messie »."
+    },
+    {
+      "id": "ajroumiya.l01.grammar-1#9",
+      "type": "tip",
+      "title": "Un savoir obligatoire ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne aussi le statut de l'étude du nahw dans la législation islamique (la charia)."
+        },
+        {
+          "type": "resume",
+          "ar": "أَمَّا حُكْمُ تَعَلُّمِ النَّحْوِ فِي الشَّرِيعَةِ فَهُوَ فَرْضُ كِفَايَةٍ.",
+          "fr": "Quant au statut de l'étude du nahw dans la charia : c'est une obligation collective."
+        },
+        {
+          "type": "resume",
+          "ar": "وَقَدْ يَجِبُ تَعَلُّمُهُ عَلَى وَاحِدٍ إِذَا تَوَقَّفَ فَهْمُهُ لِلْقُرْآنِ عَلَيْهِ.",
+          "fr": "Il peut devenir obligatoire pour une personne, si sa compréhension du Coran en dépend."
+        },
+        {
+          "type": "note",
+          "text": "{ar|فَرْضُ كِفَايَةٍ} : une obligation collective. Si certains l'accomplissent, les autres n'ont pas de péché. Pour la personne dont la compréhension du Coran en dépend, elle devient une obligation individuelle ({ar|فَرْضُ عَيْنٍ})."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l01.grammar-1#10",
+      "type": "question",
+      "prompt": { "fr": "Selon le professeur, quel est le statut de l'étude du nahw dans la charia ?" },
+      "choices": [
+        { "fr": "une obligation collective ({ar|فَرْضُ كِفَايَةٍ})" },
+        { "fr": "une obligation qui pèse sur chaque musulman" },
+        { "fr": "une simple habitude" }
+      ],
+      "answer": 0,
+      "explain": "{ar|فَهُوَ فَرْضُ كِفَايَةٍ} : une obligation collective. Elle peut devenir obligatoire pour une personne dont la compréhension du Coran en dépend."
+    },
+    {
+      "id": "ajroumiya.l01.grammar-1#11",
+      "type": "order",
+      "fr": "Apprendre la grammaire est une obligation collective.",
+      "answers": [["تَعَلُّمُ", "النَّحْوِ", "فَرْضُ", "كِفَايَةٍ"]],
+      "punctuation": ".",
+      "explain": "{ar|تَعَلُّمُ النَّحْوِ فَرْضُ كِفَايَةٍ}."
+    }
+  ]
+}

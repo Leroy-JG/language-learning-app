@@ -198,7 +198,8 @@ def activity(name, type_, title, icon, screens):
     obj = {"id": f"{CH}.{name}", "type": type_, "title": title}
     if icon: obj["icon"] = icon
     # Cours de sarf : la leçon porte sur les voyelles (فَعِلَ / فَعُلَ), l'app ne les masque jamais.
-    if _NIVEAU.startswith("sarf"): obj["keepHarakat"] = True
+    # Al-Ajroumiya : les marques de l'iʿrāb sont des voyelles (la damma, la fatha, la kasra, le sukūn).
+    if _NIVEAU.startswith("sarf") or _NIVEAU == "ajroumiya": obj["keepHarakat"] = True
     obj["screens"] = out
     write(f"{name}.json", obj)
     return obj
