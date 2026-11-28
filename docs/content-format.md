@@ -598,6 +598,7 @@ affiche la phrase mot par mot ; l'élève analyse 1 à 4 de ses mots, **étape p
 - **Pas dans un défi noté** (`test` / `exam`) : seuls `question` et `multi` y sont permis ; les questions d'analyse d'un examen deviennent
   des QCM dont les choix ne diffèrent que par la fonction, le cas **ou** la marque.
 - Voyelles toujours affichées (`needsHarakat`) ; audio : la phrase et la formule de chaque mot (`Audio.needs`).
+- **Consigne par défaut** : `أَعْرِبِ الْجُمْلَةَ.` (`consigne_ar_analysis`) ; `أَعْرِبْ` est déjà dans le contenu du tome 3 (`medine-t3/l01`), `جُمْلَةٌ` au tome 2. Le chapitre qui s'en sert peut écrire `instruction` / `instructionAr` à la main.
 - Générateur : `analyse(words, fr_, targets, …)`, `ana_word(word, steps, fr_)` et `ana_step(ask, choices, answer, lead=None)` dans
   `tools/generateur_contenu.py`.
 

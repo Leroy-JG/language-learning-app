@@ -89,7 +89,7 @@ et du cours `sarf-1` est considéré comme enseigné.
 - **Consignes arabes** (palier 7) : 8 formules ajoutées à `tools/consignes_arabes.py` (`عَيِّنِ الْفِعْلَ.`, `عَيِّنِ الْحَرْفَ.`,
   `عَيِّنِ الْأَسْمَاءَ.`, `عَيِّنِ الْحَرْفَ الَّذِي يَخْتَصُّ بِالْأَفْعَالِ.`, `مَا نَوْعُ الْكَلِمَةِ؟`, `مَا زَمَانُ الْفِعْلِ؟`,
   `مَا نَوْعُ الْحَرْفِ؟`, `اُكْتُبِ الْفِعْلَ.`) ; les autres exercices gardent la consigne par défaut du type.
-- **Aucun code nouveau** : le chapitre n'emploie ni `fill_table` ni l'écran « analyse » (à construire avant le chapitre 3 ou 4).
+- **Aucun code nouveau** : le chapitre n'emploie ni `fill_table` ni l'écran « analyse » (construit ensuite, avant le chapitre 3 : `docs/ajroumiya-vue-densemble.md` § 13).
 
 ## Relecture
 
