@@ -1,0 +1,82 @@
+{
+  "id": "ajroumiya.l02.grammar-6",
+  "type": "grammar",
+  "title": "La particule n'a aucun signe",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l02.grammar-6#1",
+      "type": "tip",
+      "title": "Que dit le livre sur la particule ?",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "وَالْحَرْفُ مَا لَا يَصْلُحُ مَعَهُ دَلِيلُ الِاسْمِ وَلَا دَلِيلُ الْفِعْلِ.",
+          "fr": "La particule est ce qui n'admet ni le signe du nom ni le signe du verbe."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ici, {ar|دَلِيلٌ} veut dire « signe » : c'est le mot {ar|عَلَامَةٌ} sous un autre nom. Le professeur dit la même chose autrement : la particule n'accepte aucun des signes du nom ni du verbe vus plus haut."
+        },
+        {
+          "type": "table",
+          "header": ["Un signe du nom ou du verbe", "La particule l'accepte-t-elle ?"],
+          "rows": [["le tanwin", "non"], ["l'article {ar|الْ}", "non"], ["{ar|قَدْ} ou {ar|سَ} devant elle", "non"]]
+        }
+      ]
+    },
+    { "id": "ajroumiya.l02.grammar-6#2", "type": "present", "item": "p:harf-ma-la-yaslah" },
+    {
+      "id": "ajroumiya.l02.grammar-6#3",
+      "type": "true_false",
+      "statement": { "fr": "Une particule peut recevoir le tanwin." },
+      "answer": false,
+      "explain": "Non : une particule n'accepte aucun signe du nom, et le tanwin en est un."
+    },
+    {
+      "id": "ajroumiya.l02.grammar-6#4",
+      "type": "tip",
+      "title": "Un test pour s'y retrouver",
+      "blocks": [
+        { "type": "paragraph", "text": "Pour savoir de quelle sorte est un mot, cherche ses signes." },
+        {
+          "type": "table",
+          "header": ["Étape", "Question", "Si oui…"],
+          "rows": [
+            [
+              "1",
+              "A-t-il un signe du nom (génitif, tanwin, article, préposition devant, attribution) ?",
+              "c'est un nom"
+            ],
+            ["2", "A-t-il un signe du verbe ({ar|قَدْ}, {ar|سَ}, {ar|سَوْفَ}, tā' du féminin) ?", "c'est un verbe"],
+            ["3", "N'a-t-il aucun de ces signes ?", "c'est une particule"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Il faut essayer **tous** les signes : un mot sans tanwin peut être un nom qui porte l'article."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l02.grammar-6#5",
+      "type": "question",
+      "prompt": { "fr": "Un mot n'admet aucun signe du nom ni du verbe. Quelle sorte de mot est-ce ?" },
+      "choices": [ { "ar": "اِسْمٌ" }, { "ar": "فِعْلٌ" }, { "ar": "حَرْفٌ" } ],
+      "answer": 2,
+      "explain": "{ar|الْحَرْفُ مَا لَا يَصْلُحُ مَعَهُ دَلِيلُ الِاسْمِ وَلَا دَلِيلُ الْفِعْلِ}."
+    },
+    {
+      "id": "ajroumiya.l02.grammar-6#6",
+      "type": "spot",
+      "instruction": "Touche la particule.",
+      "instructionAr": "عَيِّنِ الْحَرْفَ.",
+      "words": ["جَلَسَ", "زَيْدٌ", "عَلَى", "الْكُرْسِيِّ."],
+      "answers": [2],
+      "fr": "Zayd s'est assis sur la chaise.",
+      "explain": "{ar|عَلَى} n'a aucun signe : c'est une particule. {ar|جَلَسَ} est un verbe, {ar|الْكُرْسِيِّ} un nom."
+    }
+  ]
+}

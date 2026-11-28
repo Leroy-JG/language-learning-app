@@ -1,0 +1,99 @@
+{
+  "id": "ajroumiya.l02.revue-2",
+  "type": "review",
+  "title": "Les sens de qad : rappel",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l02.revue-2#1",
+      "type": "tip",
+      "title": "Ce que tu sais déjà",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au tome 4, tu as vu les sens de {ar|قَدْ}. Le professeur les range sous deux titres : devant le passé, devant le présent. Quelques mots des exemples : {ar|أَفْلَحَ} (« il a réussi »), {ar|الْكَذُوبُ} (« le menteur »)."
+        },
+        {
+          "type": "rappel",
+          "ar": "قَدْ مَعَ الْمَاضِي لِلتَّحْقِيقِ أَوِ التَّقْرِيبِ، وَمَعَ الْمُضَارِعِ لِلتَّقْلِيلِ أَوِ التَّكْثِيرِ.",
+          "fr": "{ar|قَدْ} devant le passé : la confirmation ou le rapprochement ; devant le présent : le « peu » ou le « beaucoup »."
+        },
+        {
+          "type": "table",
+          "header": ["Devant", "Le sens", "L'exemple du professeur"],
+          "rows": [
+            [
+              "le passé",
+              "{ar|التَّحْقِيقُ}",
+              "{ar|قَدْ أَفْلَحَ الْمُؤْمِنُونَ} : « Certes, les croyants ont réussi »"
+            ],
+            ["le passé", "{ar|التَّقْرِيبُ}", "{ar|قَدْ قَامَتِ الصَّلَاةُ} : « La prière commence à l'instant »"],
+            [
+              "le présent",
+              "{ar|التَّقْلِيلُ}",
+              "{ar|قَدْ يَصْدُقُ الْكَذُوبُ} : « Il arrive que le menteur dise vrai »"
+            ],
+            [
+              "le présent",
+              "{ar|التَّكْثِيرُ}",
+              "{ar|قَدْ يُفْلِحُ الْمُؤْمِنُ} : « Il arrive souvent que le croyant réussisse »"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l02.revue-2#2",
+      "type": "sort",
+      "categories": [ { "fr": "Devant un verbe au passé" }, { "fr": "Devant un verbe au présent" } ],
+      "cards": [
+        { "ar": "قَدْ أَفْلَحَ الْمُؤْمِنُونَ", "category": 0 },
+        { "ar": "قَدْ قَامَتِ الصَّلَاةُ", "category": 0 },
+        { "ar": "قَدْ يَصْدُقُ الْكَذُوبُ", "category": 1 },
+        { "ar": "قَدْ يُفْلِحُ الْمُؤْمِنُ", "category": 1 }
+      ],
+      "instruction": "Devant quel verbe ?",
+      "explain": "{ar|أَفْلَحَ} et {ar|قَامَتْ} sont au passé ; {ar|يَصْدُقُ} et {ar|يُفْلِحُ} sont au présent."
+    },
+    {
+      "id": "ajroumiya.l02.revue-2#3",
+      "type": "question",
+      "prompt": { "fr": "Quel sens le professeur donne-t-il à {ar|قَدْ} dans {ar|قَدْ قَامَتِ الصَّلَاةُ} ?" },
+      "choices": [ { "ar": "التَّحْقِيقُ" }, { "ar": "التَّقْرِيبُ" }, { "ar": "التَّقْلِيلُ" } ],
+      "answer": 1,
+      "explain": "{ar|التَّقْرِيبُ} : le fait est tout proche de maintenant. {ar|قَدْ} + le passé peut aussi dire {ar|التَّحْقِيقُ}, mais le professeur range cet exemple dans le rapprochement."
+    },
+    {
+      "id": "ajroumiya.l02.revue-2#4",
+      "type": "question",
+      "prompt": { "fr": "Quel sens le professeur donne-t-il à {ar|قَدْ} dans {ar|قَدْ يَصْدُقُ الْكَذُوبُ} ?" },
+      "choices": [ { "ar": "التَّقْلِيلُ" }, { "ar": "التَّكْثِيرُ" }, { "ar": "التَّحْقِيقُ" } ],
+      "answer": 0,
+      "explain": "{ar|التَّقْلِيلُ} : le menteur dit vrai rarement."
+    },
+    {
+      "id": "ajroumiya.l02.revue-2#5",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:taqlil", "w:takthir", "w:taqrib", "w:tahqiq-2"]
+    },
+    {
+      "id": "ajroumiya.l02.revue-2#6",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|قَدْ أَفْلَحَ الْمُؤْمِنُونَ}, {ar|قَدْ} exprime la confirmation." },
+      "answer": true,
+      "explain": "Oui : {ar|التَّحْقِيقُ}, « certes »."
+    },
+    {
+      "id": "ajroumiya.l02.revue-2#7",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "قَدْ {0} زَيْدٌ.",
+      "answers": ["نَجَحَ", "أَفْلَحَ"],
+      "fr": "Certes, Zayd a réussi.",
+      "hint": "Un verbe au passé : « il a réussi ».",
+      "explain": "{ar|قَدْ نَجَحَ زَيْدٌ} (ou {ar|قَدْ أَفْلَحَ زَيْدٌ})."
+    }
+  ]
+}

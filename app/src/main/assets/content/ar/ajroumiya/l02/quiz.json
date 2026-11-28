@@ -1,0 +1,156 @@
+{
+  "id": "ajroumiya.l02.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l02.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Combien de signes du nom le professeur compte-t-il ?" },
+      "choices": [ { "fr": "trois" }, { "fr": "cinq" }, { "fr": "sept" } ],
+      "answer": 1,
+      "shuffle": false,
+      "explain": "Cinq : le génitif, le tanwin, l'article, les prépositions et l'attribution."
+    },
+    {
+      "id": "ajroumiya.l02.quiz#2",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "p:ism-yuaraf",
+      "distractors": ["p:fil-yuaraf", "p:harf-ma-la-yaslah", "p:tanwin-def"],
+      "explain": "Le passage du livre sur les signes du nom."
+    },
+    {
+      "id": "ajroumiya.l02.quiz#3",
+      "type": "true_false",
+      "statement": { "fr": "Le tanwin s'écrit comme un nūn à la fin du mot." },
+      "answer": false,
+      "explain": "Non : on le prononce, mais on ne l'écrit pas comme une lettre ; on redouble la voyelle."
+    },
+    {
+      "id": "ajroumiya.l02.quiz#4",
+      "type": "spot",
+      "instruction": "Touche le nom au génitif.",
+      "instructionAr": "عَيِّنِ الِاسْمَ الْمَجْرُورَ.",
+      "words": ["ذَهَبَ", "زَيْدٌ", "إِلَى", "الْمَسْجِدِ."],
+      "answers": [3],
+      "fr": "Zayd est allé à la mosquée.",
+      "explain": "{ar|الْمَسْجِدِ} suit la préposition {ar|إِلَى} : il est au génitif."
+    },
+    {
+      "id": "ajroumiya.l02.quiz#5",
+      "type": "sort",
+      "categories": [ { "ar": "اِسْمٌ" }, { "ar": "فِعْلٌ" } ],
+      "cards": [
+        { "ar": "أَلْ", "category": 0 },
+        { "ar": "عَلَى", "category": 0 },
+        { "ar": "سَ", "category": 1 },
+        { "ar": "قَدْ", "category": 1 },
+        { "ar": "سَوْفَ", "category": 1 },
+        { "ar": "فِي", "category": 0 }
+      ],
+      "instruction": "Ce signe fait reconnaître quelle sorte de mot ?",
+      "instructionAr": "هٰذِهِ عَلَامَةُ أَيِّ نَوْعٍ مِنَ الْكَلِمَةِ؟",
+      "explain": "L'article et les prépositions sont des signes du nom ; {ar|سَ}, {ar|سَوْفَ} et {ar|قَدْ} sont des signes du verbe."
+    },
+    {
+      "id": "ajroumiya.l02.quiz#6",
+      "type": "question",
+      "prompt": { "fr": "Selon le professeur, à quelle sorte de mot attribue-t-on un jugement ?" },
+      "choices": [ { "ar": "اِسْمٌ" }, { "ar": "فِعْلٌ" }, { "ar": "حَرْفٌ" } ],
+      "answer": 0,
+      "explain": "L'attribution ne se fait qu'à un nom ; c'est l'un de ses signes les plus forts."
+    },
+    {
+      "id": "ajroumiya.l02.quiz#7",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "p:harf-ma-la-yaslah",
+      "distractors": ["p:ism-yuaraf", "p:fil-yuaraf", "p:isnad-def"],
+      "explain": "La définition de la particule : elle n'admet aucun signe du nom ni du verbe."
+    },
+    {
+      "id": "ajroumiya.l02.quiz#8",
+      "type": "question",
+      "prompt": { "fr": "Quel signe du verbe se met devant un verbe au passé comme devant un verbe au présent ?" },
+      "choices": [ { "ar": "قَدْ" }, { "ar": "سَوْفَ" }, { "ar": "تَاءُ التَّأْنِيثِ السَّاكِنَةُ" } ],
+      "answer": 0,
+      "explain": "{ar|قَدْ} est {ar|مُشْتَرَكٌ} entre le passé et le présent."
+    },
+    {
+      "id": "ajroumiya.l02.quiz#9",
+      "type": "true_false",
+      "statement": { "fr": "{ar|قَدْ} peut entrer devant un nom." },
+      "answer": false,
+      "explain": "Non : {ar|قَدْ} n'entre que devant un verbe."
+    },
+    {
+      "id": "ajroumiya.l02.quiz#10",
+      "type": "question",
+      "prompt": { "fr": "Que montre le {ar|تْ} de {ar|جَلَسَتْ} ?" },
+      "choices": [
+        { "fr": "que le sujet est féminin" },
+        { "fr": "que le verbe est au présent" },
+        { "fr": "que le verbe est à l'impératif" }
+      ],
+      "answer": 0,
+      "explain": "C'est le tā' du féminin sans voyelle, signe du verbe au passé."
+    },
+    {
+      "id": "ajroumiya.l02.quiz#11",
+      "type": "order",
+      "fr": "Zayd a réussi.",
+      "answers": [["قَدْ", "نَجَحَ", "زَيْدٌ"], ["زَيْدٌ", "قَدْ", "نَجَحَ"]],
+      "punctuation": ".",
+      "explain": "{ar|قَدْ نَجَحَ زَيْدٌ} ou {ar|زَيْدٌ قَدْ نَجَحَ}."
+    },
+    {
+      "id": "ajroumiya.l02.quiz#12",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|رُبَّ عَالِمٍ يَضِلُّ}, que dit {ar|رُبَّ} ?" },
+      "choices": [ { "fr": "l'idée de « peu »" }, { "fr": "la possession" }, { "fr": "la comparaison" } ],
+      "answer": 0,
+      "explain": "{ar|رُبَّ} : {ar|لِلتَّقْلِيلِ}."
+    },
+    {
+      "id": "ajroumiya.l02.quiz#13",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "الْحَرْفُ مَا لَا يَصْلُحُ مَعَهُ دَلِيلُ {0} وَلَا دَلِيلُ الْفِعْلِ.",
+      "answers": ["الِاسْمِ"],
+      "fr": "La particule est ce qui n'admet ni le signe du nom ni le signe du verbe.",
+      "hint": "Le premier signe cité : celui du nom.",
+      "explain": "{ar|دَلِيلُ الِاسْمِ وَلَا دَلِيلُ الْفِعْلِ} : le signe du nom et le signe du verbe."
+    },
+    {
+      "id": "ajroumiya.l02.quiz#14",
+      "type": "question",
+      "prompt": { "fr": "Un mot n'admet aucun signe du nom ni du verbe. Quelle sorte de mot est-ce ?" },
+      "choices": [ { "ar": "اِسْمٌ" }, { "ar": "فِعْلٌ" }, { "ar": "حَرْفٌ" } ],
+      "answer": 2,
+      "explain": "C'est une particule."
+    },
+    {
+      "id": "ajroumiya.l02.quiz#15",
+      "type": "true_false",
+      "statement": { "fr": "Selon le professeur, le {ar|تَ} du serment ne s'emploie qu'avec le nom d'Allah." },
+      "answer": true,
+      "explain": "Oui : {ar|تَاللَّهِ}. Le {ar|وَ} s'emploie avec un nom apparent, le {ar|بِ} avec un nom apparent ou un pronom."
+    },
+    {
+      "id": "ajroumiya.l02.quiz#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Certes, l'étudiant a réussi.",
+      "answers": [
+        "قَدْ نَجَحَ الطَّالِبُ.",
+        "قَدْ أَفْلَحَ الطَّالِبُ.",
+        "الطَّالِبُ قَدْ نَجَحَ.",
+        "الطَّالِبُ قَدْ أَفْلَحَ."
+      ],
+      "explain": "{ar|قَدْ نَجَحَ الطَّالِبُ} : {ar|قَدْ} devant un verbe au passé."
+    }
+  ]
+}

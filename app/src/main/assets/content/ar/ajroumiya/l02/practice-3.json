@@ -1,0 +1,85 @@
+{
+  "id": "ajroumiya.l02.practice-3",
+  "type": "grammar",
+  "title": "Nom, verbe ou particule : les signes",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l02.practice-3#1",
+      "type": "spot",
+      "instruction": "Touche les particules.",
+      "instructionAr": "عَيِّنِ الْحُرُوفَ.",
+      "words": ["سَوْفَ", "يُسَافِرُ", "زَيْدٌ", "إِلَى", "الْمَسْجِدِ."],
+      "answers": [0, 3],
+      "fr": "Zayd ira à la mosquée.",
+      "explain": "{ar|سَوْفَ} et {ar|إِلَى} sont des particules : aucun signe du nom ni du verbe ne leur va."
+    },
+    {
+      "id": "ajroumiya.l02.practice-3#2",
+      "type": "sort",
+      "categories": [ { "ar": "اِسْمٌ" }, { "ar": "فِعْلٌ" }, { "ar": "حَرْفٌ" } ],
+      "cards": [
+        { "ar": "الْقَلَمُ", "category": 0 },
+        { "ar": "كِتَابًا", "category": 0 },
+        { "ar": "سَيَكْتُبُ", "category": 1 },
+        { "ar": "كَتَبَتْ", "category": 1 },
+        { "ar": "مِنْ", "category": 2 },
+        { "ar": "قَدْ", "category": 2 }
+      ],
+      "instruction": "Quelle sorte de mot ?",
+      "instructionAr": "مَا نَوْعُ الْكَلِمَةِ؟",
+      "explain": "{ar|الْقَلَمُ} (article) et {ar|كِتَابًا} (tanwin) sont des noms ; {ar|سَيَكْتُبُ} ({ar|سَ}) et {ar|كَتَبَتْ} (tā' du féminin) sont des verbes ; {ar|مِنْ} et {ar|قَدْ} sont des particules. Les signes eux-mêmes ({ar|قَدْ}, {ar|سَ}, {ar|سَوْفَ}, {ar|مِنْ}, {ar|فِي}) sont des particules : ils font reconnaître un nom ou un verbe, mais n'en sont pas."
+    },
+    {
+      "id": "ajroumiya.l02.practice-3#3",
+      "type": "question",
+      "prompt": { "fr": "Quel signe montre que {ar|سَيَكْتُبُ} est un verbe ?" },
+      "choices": [ { "fr": "le {ar|سَ} au début" }, { "fr": "le tanwin" }, { "fr": "la kasra finale" } ],
+      "answer": 0,
+      "explain": "{ar|سَ} entre devant un verbe au présent."
+    },
+    {
+      "id": "ajroumiya.l02.practice-3#4",
+      "type": "spot",
+      "instruction": "Touche les noms.",
+      "instructionAr": "عَيِّنِ الْأَسْمَاءَ.",
+      "words": ["سَوْفَ", "يُسَافِرُ", "زَيْدٌ", "إِلَى", "الْمَسْجِدِ."],
+      "answers": [2, 4],
+      "fr": "Zayd ira à la mosquée.",
+      "explain": "{ar|زَيْدٌ} a le tanwin ; {ar|الْمَسْجِدِ} porte l'article et suit une préposition."
+    },
+    {
+      "id": "ajroumiya.l02.practice-3#5",
+      "type": "question",
+      "prompt": { "fr": "Quelle sorte de mot est {ar|عَلَى} ?" },
+      "choices": [ { "ar": "اِسْمٌ" }, { "ar": "فِعْلٌ" }, { "ar": "حَرْفٌ" } ],
+      "answer": 2,
+      "explain": "{ar|عَلَى} n'accepte aucun signe : c'est une particule."
+    },
+    {
+      "id": "ajroumiya.l02.practice-3#6",
+      "type": "order",
+      "fr": "Zayd est sur la montagne.",
+      "answers": [["زَيْدٌ", "عَلَى", "الْجَبَلِ"], ["عَلَى", "الْجَبَلِ", "زَيْدٌ"]],
+      "punctuation": ".",
+      "explain": "{ar|عَلَى الْجَبَلِ} : une préposition et un nom au génitif."
+    },
+    {
+      "id": "ajroumiya.l02.practice-3#7",
+      "type": "question",
+      "prompt": { "fr": "Quel signe montre que {ar|كِتَابًا} est un nom ?" },
+      "choices": [ { "fr": "le tanwin" }, { "fr": "le {ar|سَ}" }, { "fr": "{ar|قَدْ} devant lui" } ],
+      "answer": 0,
+      "explain": "{ar|كِتَابًا} se termine par le tanwin."
+    },
+    {
+      "id": "ajroumiya.l02.practice-3#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd voyagera.",
+      "answers": ["سَوْفَ يُسَافِرُ زَيْدٌ.", "سَيُسَافِرُ زَيْدٌ.", "زَيْدٌ سَوْفَ يُسَافِرُ.", "زَيْدٌ سَيُسَافِرُ."],
+      "explain": "{ar|سَ} ou {ar|سَوْفَ} devant le verbe au présent indique l'avenir."
+    }
+  ]
+}

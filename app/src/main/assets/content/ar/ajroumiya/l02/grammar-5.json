@@ -1,0 +1,125 @@
+{
+  "id": "ajroumiya.l02.grammar-5",
+  "type": "grammar",
+  "title": "Les signes du présent et du passé",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l02.grammar-5#1",
+      "type": "tip",
+      "title": "Des signes propres au présent : {ar|سَ} et {ar|سَوْفَ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le deuxième groupe est propre au verbe au présent : {ar|السِّينُ} et {ar|سَوْفَ}."
+        },
+        {
+          "type": "resume",
+          "ar": "السِّينُ وَسَوْفَ حَرْفَانِ يَدْخُلَانِ عَلَى الْفِعْلِ لِلدِّلَالَةِ عَلَى الْمُسْتَقْبَلِ.",
+          "fr": "{ar|سَ} et {ar|سَوْفَ} sont deux particules qui entrent devant le verbe pour indiquer l'avenir."
+        },
+        {
+          "type": "paragraph",
+          "text": "On les appelle {ar|حَرْفَا التَّنْفِيسِ}. Tu les connais depuis le tome 2 comme particules du futur."
+        },
+        {
+          "type": "table",
+          "header": ["Phrase", "Le verbe", "Sens"],
+          "rows": [
+            ["{ar|سَيَكْتُبُ زَيْدٌ}", "{ar|يَكْتُبُ}", "Zayd écrira"],
+            ["{ar|سَوْفَ يُسَافِرُ زَيْدٌ}", "{ar|يُسَافِرُ}", "Zayd voyagera"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Le professeur ajoute entre parenthèses {ar|لَمْ} et {ar|لَنْ} : eux aussi sont propres au verbe au présent."
+        },
+        {
+          "type": "note",
+          "tone": "culture",
+          "text": "Les commentateurs expliquent {ar|تَنْفِيسٌ} par l'idée d'« élargir » : ces deux particules élargissent le présent vers l'avenir."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l02.grammar-5#2",
+      "type": "spot",
+      "instruction": "Touche la particule.",
+      "instructionAr": "عَيِّنِ الْحَرْفَ.",
+      "words": ["سَوْفَ", "يُسَافِرُ", "زَيْدٌ."],
+      "answers": [0],
+      "fr": "Zayd voyagera.",
+      "explain": "{ar|سَوْفَ} est une particule du tanfīs : elle entre devant le verbe au présent."
+    },
+    {
+      "id": "ajroumiya.l02.grammar-5#3",
+      "type": "fill_gap",
+      "sentence": "{0} يُسَافِرُ زَيْدٌ.",
+      "fr": "Zayd voyagera.",
+      "gaps": [ { "answers": ["سَوْفَ"] } ],
+      "options": ["سَوْفَ", "قَدْ", "هَلْ"],
+      "explain": "{ar|سَوْفَ} indique l'avenir ; {ar|قَدْ} donnerait « il se peut que » et {ar|هَلْ} poserait une question."
+    },
+    {
+      "id": "ajroumiya.l02.grammar-5#4",
+      "type": "tip",
+      "title": "Un signe propre au passé : le tā' du féminin",
+      "blocks": [
+        { "type": "paragraph", "text": "Le troisième groupe est propre au verbe au passé." },
+        {
+          "type": "resume",
+          "ar": "تَاءُ التَّأْنِيثِ السَّاكِنَةُ هِيَ تَاءٌ تَلْحَقُ الْفِعْلَ الْمَاضِيَ إِذَا كَانَ فَاعِلُهُ مُؤَنَّثًا.",
+          "fr": "Le tā' du féminin sans voyelle est un tā' qui s'ajoute au verbe au passé quand son sujet est féminin."
+        },
+        {
+          "type": "breakdown",
+          "ar": "كَتَبَتْ",
+          "fr": "elle a écrit",
+          "parts": [ { "ar": "كَتَبَ", "fr": "il a écrit" }, { "ar": "تْ", "fr": "le tā' du féminin, sans voyelle" } ]
+        },
+        {
+          "type": "table",
+          "header": ["Phrase", "Le verbe", "Sens"],
+          "rows": [["{ar|كَتَبَتْ هِنْدُ}", "{ar|كَتَبَتْ}", "Hind a écrit"]]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Ne le confonds pas avec le {ar|تُ} de {ar|كَتَبْتُ} (« j'ai écrit »), qui porte une voyelle : c'est le pronom « je ». Ne le confonds pas non plus avec le {ar|تَ} qui commence {ar|تَكْتُبُ} : il porte une fatha."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l02.grammar-5#5", "type": "present", "item": "p:ta-taanith-def" },
+    {
+      "id": "ajroumiya.l02.grammar-5#6",
+      "type": "question",
+      "prompt": { "fr": "Que montre le {ar|تْ} à la fin de {ar|كَتَبَتْ} ?" },
+      "choices": [
+        { "fr": "que le sujet est féminin" },
+        { "fr": "que le verbe est au présent" },
+        { "fr": "que le verbe est à l'impératif" }
+      ],
+      "answer": 0,
+      "explain": "C'est le tā' du féminin sans voyelle : il s'ajoute au verbe au passé quand son sujet est féminin."
+    },
+    {
+      "id": "ajroumiya.l02.grammar-5#7",
+      "type": "spot",
+      "instruction": "Touche le verbe.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ.",
+      "words": ["جَلَسَتْ", "هِنْدُ", "فِي", "الْفَصْلِ."],
+      "answers": [0],
+      "fr": "Hind s'est assise dans la classe.",
+      "explain": "{ar|جَلَسَتْ} se termine par le tā' du féminin sans voyelle : c'est un verbe au passé."
+    },
+    {
+      "id": "ajroumiya.l02.grammar-5#8",
+      "type": "order",
+      "fr": "Hind a écrit.",
+      "answers": [["كَتَبَتْ", "هِنْدُ"], ["هِنْدُ", "كَتَبَتْ"]],
+      "punctuation": ".",
+      "explain": "{ar|كَتَبَتْ هِنْدُ} ou {ar|هِنْدُ كَتَبَتْ}."
+    }
+  ]
+}

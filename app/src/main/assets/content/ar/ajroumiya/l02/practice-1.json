@@ -1,0 +1,70 @@
+{
+  "id": "ajroumiya.l02.practice-1",
+  "type": "grammar",
+  "title": "Reconnaître un nom",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l02.practice-1#1",
+      "type": "spot",
+      "instruction": "Touche les noms.",
+      "instructionAr": "عَيِّنِ الْأَسْمَاءَ.",
+      "words": ["ذَهَبَ", "زَيْدٌ", "إِلَى", "الْمَسْجِدِ."],
+      "answers": [1, 3],
+      "fr": "Zayd est allé à la mosquée.",
+      "explain": "{ar|زَيْدٌ} a le tanwin. {ar|الْمَسْجِدِ} porte l'article, est au génitif et suit une préposition."
+    },
+    {
+      "id": "ajroumiya.l02.practice-1#2",
+      "type": "question",
+      "prompt": { "fr": "Quel signe montre que {ar|كِتَابٌ} est un nom ?" },
+      "choices": [ { "fr": "le tanwin" }, { "fr": "l'article {ar|الْ}" }, { "fr": "une préposition devant lui" } ],
+      "answer": 0,
+      "explain": "{ar|كِتَابٌ} se termine par le tanwin."
+    },
+    {
+      "id": "ajroumiya.l02.practice-1#3",
+      "type": "true_false",
+      "statement": { "fr": "Selon le professeur, une préposition ne s'emploie qu'avec des noms." },
+      "answer": true,
+      "explain": "Oui : {ar|حُرُوفُ الْجَرِّ لَا تُسْتَعْمَلُ إِلَّا مَعَ الْأَسْمَاءِ}. Le nom qui suit la préposition est au génitif."
+    },
+    {
+      "id": "ajroumiya.l02.practice-1#4",
+      "type": "question",
+      "prompt": { "fr": "Quel signe montre que {ar|الْقَلَمُ} est un nom ?" },
+      "choices": [ { "fr": "l'article {ar|الْ}" }, { "fr": "le tanwin" }, { "fr": "le génitif" } ],
+      "answer": 0,
+      "explain": "{ar|الْقَلَمُ} porte l'article {ar|الْ}. Il n'a pas de tanwin et il est au nominatif."
+    },
+    {
+      "id": "ajroumiya.l02.practice-1#5",
+      "type": "order",
+      "fr": "Zayd est dans la maison.",
+      "answers": [["زَيْدٌ", "فِي", "الْبَيْتِ"], ["فِي", "الْبَيْتِ", "زَيْدٌ"]],
+      "punctuation": ".",
+      "explain": "{ar|الْبَيْتِ} suit {ar|فِي} : il est au génitif."
+    },
+    {
+      "id": "ajroumiya.l02.practice-1#6",
+      "type": "question",
+      "prompt": { "fr": "Quels signes du nom trouves-tu dans {ar|إِلَى الْمَسْجِدِ} ?" },
+      "choices": [
+        { "fr": "la préposition {ar|إِلَى} devant le nom et l'article {ar|الْ}" },
+        { "fr": "le tanwin et {ar|قَدْ}" },
+        { "fr": "{ar|سَ} et le tā' du féminin" }
+      ],
+      "answer": 0,
+      "explain": "{ar|إِلَى} est une préposition placée devant le nom, et {ar|الْمَسْجِدِ} porte l'article {ar|الْ}. {ar|قَدْ}, {ar|سَ} et le tā' du féminin sont des signes du verbe."
+    },
+    {
+      "id": "ajroumiya.l02.practice-1#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je suis allé à la mosquée.",
+      "answers": ["ذَهَبْتُ إِلَى الْمَسْجِدِ."],
+      "explain": "{ar|إِلَى} marque l'arrivée ; le nom suivant est au génitif."
+    }
+  ]
+}

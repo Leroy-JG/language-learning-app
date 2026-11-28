@@ -224,7 +224,8 @@ Observé dans les PDF (même moule que « Introduction au sarf » : `docs/sarf1-
 | Structure (niveau, plan, outils) | | **en place** (niveau vide) ; **rapprochement avec les 46 leçons Drive fait** (champ `lecons` du plan) | |
 | Écran « analyse » | | **à construire** (avant le chapitre 3 ou 4) | |
 | 1 | `l01` | **écrit** (13 activités, 133 écrans ; 7 mots et 6 phrases de matn en cartes ; aucun code nouveau ; 8 formules arabes ajoutées) | `docs/sources-ajroumiya-lecon-1.md` |
-| 2 à 9 | `l02` à `l09` | à faire | `docs/sources-ajroumiya-lecon-N.md` |
+| 2 | `l02` | **écrit** (14 activités, 123 écrans ; 10 mots et 6 phrases de matn en cartes ; aucun code nouveau ; 6 formules arabes ajoutées) | `docs/sources-ajroumiya-lecon-2.md` |
+| 3 à 9 | `l03` à `l09` | à faire | `docs/sources-ajroumiya-lecon-N.md` |
 | Révision 1 | `r01` | à faire | |
 | 10 à 19 | `l10` à `l19` | à faire | |
 | Révision 2 | `r02` | à faire | |

@@ -1,0 +1,98 @@
+{
+  "id": "ajroumiya.l02.grammar-3",
+  "type": "grammar",
+  "title": "Cinquième signe : l'attribution",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l02.grammar-3#1",
+      "type": "tip",
+      "title": "Attribuer un jugement à un nom",
+      "blocks": [
+        { "type": "paragraph", "text": "Le dernier signe est {ar|الْإِسْنَادُ}. Le professeur le définit ainsi :" },
+        {
+          "type": "resume",
+          "ar": "مَعْنَى الْإِسْنَادِ إِلَيْهِ هُوَ أَنْ تَنْسِبَ إِلَى اسْمٍ حُكْمًا تَتِمُّ بِهِ الْفَائِدَةُ.",
+          "fr": "Attribuer à un nom, c'est rapporter à ce nom un jugement qui rend le sens complet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Un jugement ({ar|حُكْمٌ}), c'est ce que l'on dit du nom : être étudiant, écrire…"
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "Le nom", "Le jugement qu'on lui attribue"],
+          "rows": [
+            ["{ar|زَيْدٌ طَالِبٌ} (phrase nominale)", "{ar|زَيْدٌ}", "{ar|طَالِبٌ} : être étudiant"],
+            ["{ar|يَكْتُبُ زَيْدٌ} (phrase verbale)", "{ar|زَيْدٌ}", "{ar|يَكْتُبُ} : écrire"]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "فَإِنْ كَانَتِ الْجُمْلَةُ اسْمِيَّةً كَانَ الْحُكْمُ الْخَبَرَ، وَإِنْ كَانَتْ فِعْلِيَّةً كَانَ الْحُكْمُ الْفِعْلَ.",
+          "fr": "Si la phrase est nominale, le jugement est le prédicat ; si elle est verbale, le jugement est le verbe."
+        },
+        {
+          "type": "note",
+          "text": "Le professeur ajoute que l'attribution ne se fait qu'à un nom, et qu'elle est l'un des signes les plus forts du nom."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Un mot comme {ar|هُوَ}, qui n'a ni tanwin ni article, est pourtant un nom : on lui attribue un jugement ({ar|هُوَ طَالِبٌ})."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l02.grammar-3#2", "type": "present", "item": "p:isnad-def" },
+    {
+      "id": "ajroumiya.l02.grammar-3#3",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|زَيْدٌ طَالِبٌ}, quel mot reçoit le jugement « être étudiant » ?" },
+      "choices": [ { "ar": "زَيْدٌ" }, { "ar": "طَالِبٌ" } ],
+      "answer": 0,
+      "explain": "On attribue à {ar|زَيْدٌ} le jugement {ar|طَالِبٌ}. C'est donc {ar|زَيْدٌ} qui est le nom signalé par l'attribution."
+    },
+    {
+      "id": "ajroumiya.l02.grammar-3#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|يَكْتُبُ زَيْدٌ}, quel jugement attribue-t-on à {ar|زَيْدٌ} ?" },
+      "choices": [ { "fr": "écrire" }, { "fr": "voyager" }, { "fr": "être étudiant" } ],
+      "answer": 0,
+      "explain": "Le jugement, ici, est le verbe {ar|يَكْتُبُ} : on dit de Zayd qu'il écrit."
+    },
+    {
+      "id": "ajroumiya.l02.grammar-3#5",
+      "type": "true_false",
+      "statement": { "fr": "Selon le professeur, on peut attribuer un jugement à une particule comme {ar|فِي}." },
+      "answer": false,
+      "explain": "Non : l'attribution ne se fait qu'à un nom."
+    },
+    {
+      "id": "ajroumiya.l02.grammar-3#6",
+      "type": "spot",
+      "instruction": "Touche le nom à qui l'on attribue le jugement.",
+      "instructionAr": "عَيِّنِ الِاسْمَ الَّذِي نُسِبَ إِلَيْهِ الْحُكْمُ.",
+      "words": ["يَجْلِسُ", "زَيْدٌ", "فِي", "الْفَصْلِ."],
+      "answers": [1],
+      "fr": "Zayd s'assoit dans la classe.",
+      "explain": "On dit de {ar|زَيْدٌ} qu'il s'assoit : {ar|يَجْلِسُ} est le jugement qu'on lui attribue."
+    },
+    {
+      "id": "ajroumiya.l02.grammar-3#7",
+      "type": "order",
+      "fr": "Zayd est étudiant.",
+      "answers": [["زَيْدٌ", "طَالِبٌ"]],
+      "punctuation": ".",
+      "explain": "{ar|زَيْدٌ طَالِبٌ}."
+    },
+    {
+      "id": "ajroumiya.l02.grammar-3#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd écrit.",
+      "answers": ["يَكْتُبُ زَيْدٌ.", "زَيْدٌ يَكْتُبُ."],
+      "explain": "{ar|يَكْتُبُ زَيْدٌ} ou {ar|زَيْدٌ يَكْتُبُ}."
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "ajroumiya.l02.practice-2",
+  "type": "grammar",
+  "title": "Reconnaître un verbe",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l02.practice-2#1",
+      "type": "spot",
+      "instruction": "Touche le verbe.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ.",
+      "words": ["سَيَذْهَبُ", "زَيْدٌ", "إِلَى", "الْمَسْجِدِ."],
+      "answers": [0],
+      "fr": "Zayd ira à la mosquée.",
+      "explain": "{ar|سَيَذْهَبُ} commence par {ar|سَ} : c'est un verbe au présent."
+    },
+    {
+      "id": "ajroumiya.l02.practice-2#2",
+      "type": "question",
+      "prompt": { "fr": "Quel signe montre que {ar|نَجَحَ} est un verbe dans {ar|قَدْ نَجَحَ زَيْدٌ} ?" },
+      "choices": [ { "fr": "{ar|قَدْ} devant lui" }, { "fr": "le tanwin" }, { "fr": "l'article {ar|أَلْ}" } ],
+      "answer": 0,
+      "explain": "{ar|قَدْ} n'entre que devant un verbe."
+    },
+    {
+      "id": "ajroumiya.l02.practice-2#3",
+      "type": "sort",
+      "categories": [ { "ar": "اِسْمٌ" }, { "ar": "فِعْلٌ" } ],
+      "cards": [
+        { "ar": "أَلْ", "category": 0 },
+        { "ar": "فِي", "category": 0 },
+        { "ar": "مِنْ", "category": 0 },
+        { "ar": "سَوْفَ", "category": 1 },
+        { "ar": "قَدْ", "category": 1 },
+        { "ar": "سَ", "category": 1 }
+      ],
+      "instruction": "Ce signe fait reconnaître quelle sorte de mot ?",
+      "instructionAr": "هٰذِهِ عَلَامَةُ أَيِّ نَوْعٍ مِنَ الْكَلِمَةِ؟",
+      "explain": "{ar|أَلْ}, {ar|فِي} et {ar|مِنْ} sont des signes du nom ; {ar|سَوْفَ}, {ar|قَدْ} et {ar|سَ} sont des signes du verbe."
+    },
+    {
+      "id": "ajroumiya.l02.practice-2#4",
+      "type": "true_false",
+      "statement": { "fr": "Le {ar|سَ} s'emploie devant un verbe au passé." },
+      "answer": false,
+      "explain": "Non : {ar|سَ} et {ar|سَوْفَ} sont propres au verbe au présent."
+    },
+    {
+      "id": "ajroumiya.l02.practice-2#5",
+      "type": "question",
+      "prompt": { "fr": "Que montre {ar|سَوْفَ} devant un verbe ?" },
+      "choices": [ { "fr": "l'avenir" }, { "fr": "le passé" }, { "fr": "la négation" } ],
+      "answer": 0,
+      "explain": "{ar|سَوْفَ} est l'une des deux particules du tanfīs : elle indique l'avenir."
+    },
+    {
+      "id": "ajroumiya.l02.practice-2#6",
+      "type": "order",
+      "fr": "Zayd voyagera.",
+      "answers": [["سَوْفَ", "يُسَافِرُ", "زَيْدٌ"], ["زَيْدٌ", "سَوْفَ", "يُسَافِرُ"]],
+      "punctuation": ".",
+      "explain": "{ar|سَوْفَ يُسَافِرُ زَيْدٌ} ou {ar|زَيْدٌ سَوْفَ يُسَافِرُ}."
+    },
+    {
+      "id": "ajroumiya.l02.practice-2#7",
+      "type": "question",
+      "prompt": { "fr": "Hind a écrit. Quel verbe convient ?" },
+      "choices": [ { "ar": "كَتَبَ" }, { "ar": "كَتَبَتْ" } ],
+      "answer": 1,
+      "explain": "Le sujet {ar|هِنْدُ} est féminin : le verbe au passé reçoit le tā' du féminin, {ar|كَتَبَتْ هِنْدُ}."
+    },
+    {
+      "id": "ajroumiya.l02.practice-2#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Hind a écrit.",
+      "answers": ["كَتَبَتْ هِنْدُ.", "هِنْدُ كَتَبَتْ."],
+      "explain": "{ar|كَتَبَتْ هِنْدُ} : le verbe porte le tā' du féminin."
+    }
+  ]
+}

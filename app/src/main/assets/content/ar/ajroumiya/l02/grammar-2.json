@@ -1,0 +1,88 @@
+{
+  "id": "ajroumiya.l02.grammar-2",
+  "type": "grammar",
+  "title": "Deux prépositions de plus",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l02.grammar-2#1",
+      "type": "tip",
+      "title": "Ce que le professeur ajoute",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans son tableau, le professeur donne deux choses que tu n'as pas encore vues : un troisième sens de {ar|لِ} et une préposition nouvelle, {ar|رُبَّ}."
+        },
+        {
+          "type": "table",
+          "header": ["La préposition", "Son sens", "L'exemple du professeur"],
+          "rows": [
+            [
+              "{ar|لِ}",
+              "ce que quelqu'un mérite, ce qui lui est dû ({ar|لِلِاسْتِحْقَاقِ})",
+              "{ar|الْحَمْدُ لِلَّهِ} : « Louange à Allah »"
+            ],
+            [
+              "{ar|رُبَّ}",
+              "l'idée de « peu » ({ar|لِلتَّقْلِيلِ})",
+              "{ar|رُبَّ عَالِمٍ يَضِلُّ} : « Il arrive qu'un savant s'égare »"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "{ar|يَضِلُّ} veut dire « il s'égare ». Après {ar|رُبَّ}, comme après toute préposition, le nom est au génitif : {ar|عَالِمٍ}."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Avec ces deux-là, le livre nomme **neuf** lettres du génitif ({ar|مِنْ}, {ar|إِلَى}, {ar|عَنْ}, {ar|عَلَى}, {ar|فِي}, {ar|رُبَّ}, {ar|بِ}, {ar|كَ}, {ar|لِ}) et **trois** lettres du serment ({ar|وَ}, {ar|بِ}, {ar|تَ})."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l02.grammar-2#2",
+      "type": "question",
+      "prompt": { "fr": "Combien de prépositions le livre nomme-t-il sous le titre {ar|حُرُوفُ الْخَفْضِ} ?" },
+      "choices": [ { "fr": "trois" }, { "fr": "neuf" }, { "fr": "douze" } ],
+      "answer": 1,
+      "shuffle": false,
+      "explain": "Neuf : {ar|مِنْ}, {ar|إِلَى}, {ar|عَنْ}, {ar|عَلَى}, {ar|فِي}, {ar|رُبَّ}, {ar|بِ}, {ar|كَ}, {ar|لِ}. Les trois lettres du serment ({ar|وَ}, {ar|بِ}, {ar|تَ}) viennent sous un autre titre."
+    },
+    {
+      "id": "ajroumiya.l02.grammar-2#3",
+      "type": "question",
+      "prompt": { "fr": "Quel sens le professeur donne-t-il à {ar|لِ} dans {ar|الْحَمْدُ لِلَّهِ} ?" },
+      "choices": [ { "fr": "ce qui est dû, ce que l'on mérite" }, { "fr": "le point de départ" }, { "fr": "la comparaison" } ],
+      "answer": 0,
+      "explain": "{ar|لِلِاسْتِحْقَاقِ} : la louange revient à Allah, il la mérite."
+    },
+    {
+      "id": "ajroumiya.l02.grammar-2#4",
+      "type": "spot",
+      "instruction": "Touche la préposition.",
+      "instructionAr": "عَيِّنْ حَرْفَ الْجَرِّ.",
+      "words": ["رُبَّ", "عَالِمٍ", "يَضِلُّ."],
+      "answers": [0],
+      "fr": "Il arrive qu'un savant s'égare.",
+      "explain": "{ar|رُبَّ} est une préposition, et {ar|عَالِمٍ} est au génitif."
+    },
+    {
+      "id": "ajroumiya.l02.grammar-2#5",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|رُبَّ عَالِمٍ يَضِلُّ}, que dit {ar|رُبَّ} ?" },
+      "choices": [ { "fr": "l'idée de « peu » : il arrive que…" }, { "fr": "la possession" }, { "fr": "le point de départ" } ],
+      "answer": 0,
+      "explain": "{ar|رُبَّ} : {ar|لِلتَّقْلِيلِ}, l'idée de « peu »."
+    },
+    {
+      "id": "ajroumiya.l02.grammar-2#6",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Louange à Allah.",
+      "answers": ["الْحَمْدُ لِلَّهِ."],
+      "explain": "{ar|لِلَّهِ} : le {ar|لِ} et le nom d'Allah au génitif."
+    }
+  ]
+}

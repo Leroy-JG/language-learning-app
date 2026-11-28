@@ -263,6 +263,13 @@ CONSIGNES = {
     "Quel temps ?": "مَا زَمَانُ الْفِعْلِ؟",
     "Quelle sorte de particule ?": "مَا نَوْعُ الْحَرْفِ؟",
     "Écris le verbe.": "اُكْتُبِ الْفِعْلَ.",
+    # ajroumiya, chapitre 2 : les signes du nom, du verbe et de la particule
+    "Touche la préposition.": "عَيِّنْ حَرْفَ الْجَرِّ.",
+    "Touche les particules.": "عَيِّنِ الْحُرُوفَ.",
+    "Touche le mot qui a un tanwin.": "عَيِّنِ الْكَلِمَةَ الَّتِي فِيهَا تَنْوِينٌ.",
+    "Touche le nom à qui l'on attribue le jugement.": "عَيِّنِ الِاسْمَ الَّذِي نُسِبَ إِلَيْهِ الْحُكْمُ.",
+    "Quel signe a ce nom ?": "مَا عَلَامَةُ هٰذَا الِاسْمِ؟",
+    "Ce signe fait reconnaître quelle sorte de mot ?": "هٰذِهِ عَلَامَةُ أَيِّ نَوْعٍ مِنَ الْكَلِمَةِ؟",
 }
 
 # Une consigne dont le terme arabe n'est enseigné qu'à partir d'un chapitre n'est écrite qu'à partir de celui-ci.

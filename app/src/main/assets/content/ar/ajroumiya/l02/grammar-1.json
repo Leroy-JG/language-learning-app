@@ -1,0 +1,202 @@
+{
+  "id": "ajroumiya.l02.grammar-1",
+  "type": "grammar",
+  "title": "Trois signes du nom",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l02.grammar-1#1",
+      "type": "tip",
+      "title": "Que dit le livre sur le nom ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur lit d'abord le passage du livre qui dit comment reconnaître un nom : le nom a des **signes**, des marques qui le font reconnaître."
+        },
+        {
+          "type": "resume",
+          "ar": "فَالِاسْمُ يُعْرَفُ بِالْخَفْضِ، وَالتَّنْوِينِ، وَدُخُولِ الْأَلِفِ وَاللَّامِ، وَحُرُوفِ الْخَفْضِ، وَهِيَ: مِنْ، وَإِلَى، وَعَنْ، وَعَلَى، وَفِي، وَرُبَّ، وَالْبَاءُ، وَالْكَافُ، وَاللَّامُ، وَحُرُوفِ الْقَسَمِ، وَهِيَ: الْوَاوُ، وَالْبَاءُ، وَالتَّاءُ.",
+          "fr": "Le nom se reconnaît au génitif, au tanwin, à l'entrée de l'article {ar|الْ}, aux lettres du génitif et aux lettres du serment."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur compte **cinq** signes : le génitif, le tanwin, l'article, les prépositions (avec les lettres du serment) et l'attribution. Il les voit un par un."
+        },
+        { "type": "note", "tone": "memo", "text": "Un seul de ces signes suffit pour reconnaître un nom." }
+      ]
+    },
+    { "id": "ajroumiya.l02.grammar-1#2", "type": "present", "item": "p:ism-yuaraf" },
+    {
+      "id": "ajroumiya.l02.grammar-1#3",
+      "type": "question",
+      "prompt": { "fr": "Dans le passage du livre, que veut dire {ar|يُعْرَفُ} ?" },
+      "choices": [ { "fr": "il est reconnu" }, { "fr": "il est écrit" }, { "fr": "il est prononcé" } ],
+      "answer": 0,
+      "explain": "{ar|يُعْرَفُ} est le passif de {ar|عَرَفَ} (« il a connu ») : « il est reconnu »."
+    },
+    {
+      "id": "ajroumiya.l02.grammar-1#4",
+      "type": "tip",
+      "title": "Premier signe : le génitif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le premier signe est le génitif, {ar|الْخَفْضُ}. Voici la définition du professeur."
+        },
+        {
+          "type": "resume",
+          "ar": "الْخَفْضُ نَوْعُ إِعْرَابٍ يَخْتَصُّ بِالِاسْمِ، وَعَلَامَتُهُ الْأَصْلِيَّةُ الْكَسْرَةُ.",
+          "fr": "Le génitif est un type d'iʿrāb réservé au nom, et sa marque de base est la kasra."
+        },
+        {
+          "type": "paragraph",
+          "text": "C'est le génitif que tu connais depuis le tome 1 : les Koufiens l'appellent {ar|الْخَفْضُ}, les Basriens {ar|الْجَرُّ}."
+        },
+        {
+          "type": "table",
+          "header": ["Phrase du professeur", "Le nom au génitif"],
+          "rows": [
+            ["{ar|زَيْدٌ فِي الْبَيْتِ}", "{ar|الْبَيْتِ}, après {ar|فِي}"],
+            ["{ar|خَرَجْتُ مِنَ الْمَسْجِدِ}", "{ar|الْمَسْجِدِ}, après {ar|مِنْ}"],
+            ["{ar|أَذْهَبُ إِلَى الْمَسْجِدِ}", "{ar|الْمَسْجِدِ}, après {ar|إِلَى}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Seul un nom peut être au génitif : ni un verbe ni une particule n'a ce cas."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l02.grammar-1#5",
+      "type": "spot",
+      "instruction": "Touche le nom au génitif.",
+      "instructionAr": "عَيِّنِ الِاسْمَ الْمَجْرُورَ.",
+      "words": ["زَيْدٌ", "فِي", "الْبَيْتِ."],
+      "answers": [2],
+      "fr": "Zayd est dans la maison.",
+      "explain": "{ar|الْبَيْتِ} est au génitif : il suit la préposition {ar|فِي}."
+    },
+    {
+      "id": "ajroumiya.l02.grammar-1#6",
+      "type": "true_false",
+      "statement": { "fr": "Un verbe peut être au génitif." },
+      "answer": false,
+      "explain": "Non : le génitif est réservé au nom ({ar|يَخْتَصُّ بِالِاسْمِ})."
+    },
+    {
+      "id": "ajroumiya.l02.grammar-1#7",
+      "type": "tip",
+      "title": "Deuxième signe : le tanwin",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "التَّنْوِينُ هُوَ نُونٌ سَاكِنَةٌ تُنْطَقُ فِي آخِرِ الِاسْمِ وَلَا تُكْتَبُ، بَلْ يُكْتَفَى بِتَكْرَارِ كِتَابَةِ الْحَرَكَةِ لَهُ.",
+          "fr": "Le tanwin est un nūn sans voyelle qui se prononce à la fin du nom et ne s'écrit pas : on se contente de redoubler l'écriture de la voyelle."
+        },
+        {
+          "type": "table",
+          "header": ["On écrit", "On prononce"],
+          "rows": [["{ar|زَيْدٌ}", "{ar|زَيْدُنْ}"], ["{ar|كِتَابًا}", "{ar|كِتَابَنْ}"], ["{ar|بَيْتٍ}", "{ar|بَيْتِنْ}"]]
+        },
+        { "type": "paragraph", "text": "Les exemples du professeur :" },
+        {
+          "type": "table",
+          "header": ["Phrase", "Le nom qui a le tanwin"],
+          "rows": [["{ar|جَاءَ زَيْدٌ}", "{ar|زَيْدٌ}"], ["{ar|الدَّرْسُ غَدًا}", "{ar|غَدًا}"]]
+        },
+        {
+          "type": "note",
+          "text": "Le professeur dit qu'il y a plusieurs sortes de tanwin ; elles viendront plus loin dans le cours."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l02.grammar-1#8", "type": "present", "item": "p:tanwin-def" },
+    {
+      "id": "ajroumiya.l02.grammar-1#9",
+      "type": "question",
+      "prompt": { "fr": "Que prononce-t-on à la fin d'un nom qui a le tanwin ?" },
+      "choices": [ { "fr": "un nūn sans voyelle" }, { "fr": "un wāw" }, { "fr": "une hamza" } ],
+      "answer": 0,
+      "explain": "{ar|زَيْدٌ} se prononce {ar|زَيْدُنْ} : un nūn sans voyelle."
+    },
+    {
+      "id": "ajroumiya.l02.grammar-1#10",
+      "type": "spot",
+      "instruction": "Touche le mot qui a un tanwin.",
+      "instructionAr": "عَيِّنِ الْكَلِمَةَ الَّتِي فِيهَا تَنْوِينٌ.",
+      "words": ["قَرَأَ", "الطَّالِبُ", "كِتَابًا."],
+      "answers": [2],
+      "fr": "L'étudiant a lu un livre.",
+      "explain": "{ar|كِتَابًا} a le tanwin. {ar|الطَّالِبُ} porte l'article, pas le tanwin."
+    },
+    {
+      "id": "ajroumiya.l02.grammar-1#11",
+      "type": "tip",
+      "title": "Troisième signe : l'article {ar|الْ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le troisième signe est l'entrée de {ar|الْأَلِفِ وَاللَّامِ}, c'est-à-dire de l'article défini {ar|الْ}."
+        },
+        {
+          "type": "resume",
+          "ar": "أَلْ التَّعْرِيفِ تُفِيدُ تَعْرِيفَ الِاسْمِ النَّكِرَةِ.",
+          "fr": "L'article {ar|أَلْ} de définition rend défini un nom indéfini."
+        },
+        {
+          "type": "table",
+          "header": ["{ar|نَكِرَةٌ}", "{ar|مَعْرِفَةٌ}"],
+          "rows": [["{ar|بَيْتٌ}", "{ar|الْبَيْتُ}"]]
+        },
+        { "type": "paragraph", "text": "Les exemples du professeur :" },
+        {
+          "type": "table",
+          "header": ["Phrase", "Le nom qui a l'article"],
+          "rows": [["{ar|دَخَلْتُ الْبَيْتَ}", "{ar|الْبَيْتَ}"], ["{ar|أَيْنَ الْكِتَابُ}", "{ar|الْكِتَابُ}"]]
+        },
+        {
+          "type": "note",
+          "text": "Le professeur dit que cet article a plusieurs sortes ; elles viendront plus loin dans le cours."
+        },
+        { "type": "note", "tone": "memo", "text": "En règle générale, l'article {ar|أَلْ} s'ajoute à un nom." }
+      ]
+    },
+    {
+      "id": "ajroumiya.l02.grammar-1#12",
+      "type": "sort",
+      "categories": [ { "fr": "Le tanwin" }, { "fr": "L'article {ar|أَلْ}" } ],
+      "cards": [
+        { "ar": "كِتَابٌ", "category": 0 },
+        { "ar": "قَلَمٌ", "category": 0 },
+        { "ar": "بَيْتًا", "category": 0 },
+        { "ar": "الْكِتَابُ", "category": 1 },
+        { "ar": "الْقَلَمُ", "category": 1 },
+        { "ar": "الْبَيْتَ", "category": 1 }
+      ],
+      "instruction": "Quel signe a ce nom ?",
+      "instructionAr": "مَا عَلَامَةُ هٰذَا الِاسْمِ؟",
+      "explain": "Ici, les trois premiers noms ont le tanwin ; les trois autres portent l'article {ar|أَلْ}."
+    },
+    {
+      "id": "ajroumiya.l02.grammar-1#13",
+      "type": "order",
+      "fr": "Où est le livre ?",
+      "answers": [["أَيْنَ", "الْكِتَابُ"]],
+      "punctuation": "؟",
+      "explain": "{ar|أَيْنَ الْكِتَابُ؟} : {ar|الْكِتَابُ} porte l'article, c'est un nom."
+    },
+    {
+      "id": "ajroumiya.l02.grammar-1#14",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "دَخَلْتُ {0}.",
+      "answers": ["الْبَيْتَ"],
+      "fr": "Je suis entré dans la maison.",
+      "hint": "Écris le nom avec l'article {ar|الْ}.",
+      "explain": "{ar|دَخَلْتُ الْبَيْتَ} : le professeur donne cette phrase comme exemple de l'article."
+    }
+  ]
+}
