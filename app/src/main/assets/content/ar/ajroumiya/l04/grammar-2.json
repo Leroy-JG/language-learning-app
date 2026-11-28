@@ -1,0 +1,106 @@
+{
+  "id": "ajroumiya.l04.grammar-2",
+  "type": "grammar",
+  "title": "Les quatre marques du nominatif",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l04.grammar-2#1",
+      "type": "tip",
+      "title": "Le livre : quatre marques",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Voici la phrase du livre pour le nominatif, d'abord en arabe. Elle est suivie des exemples du professeur."
+        },
+        {
+          "type": "resume",
+          "ar": "لِلرَّفْعِ أَرْبَعُ عَلَامَاتٍ: الضَّمَّةُ، وَالْوَاوُ، وَالْأَلِفُ، وَالنُّونُ.",
+          "fr": "Le nominatif a quatre marques : la damma, le wāw, l'alif et le nūn."
+        },
+        {
+          "type": "paragraph",
+          "text": "Une seule est une marque de base : la damma. Les trois autres sont des marques de remplacement."
+        },
+        {
+          "type": "table",
+          "header": ["La marque", "Sa famille", "Un exemple"],
+          "rows": [
+            ["la damma ({ar|الضَّمَّةُ})", "de base", "{ar|جَاءَ زَيْدٌ} : Zayd est venu."],
+            ["le wāw ({ar|الْوَاوُ})", "de remplacement", "{ar|جَاءَ الْمُسْلِمُونَ} : les musulmans sont venus."],
+            [
+              "l'alif ({ar|الْأَلِفُ})",
+              "de remplacement",
+              "{ar|جَاءَ الطَّالِبَانِ} : les deux étudiants sont venus."
+            ],
+            [
+              "le nūn ({ar|النُّونُ})",
+              "de remplacement",
+              "{ar|الْمُسْلِمُونَ يَكْتُبُونَ} : les musulmans écrivent."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Quels mots prennent le wāw, l'alif ou le nūn ? Le professeur le détaille dans les chapitres suivants. Ici, retiens surtout qu'il y a **quatre** marques du nominatif."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l04.grammar-2#2", "type": "present", "item": "p:rafa-alamat" },
+    {
+      "id": "ajroumiya.l04.grammar-2#3",
+      "type": "question",
+      "prompt": { "fr": "Combien de marques le livre donne-t-il pour le nominatif ?" },
+      "choices": [ { "fr": "deux" }, { "fr": "trois" }, { "fr": "quatre" } ],
+      "answer": 2,
+      "explain": "Quatre : {ar|الضَّمَّةُ}, {ar|الْوَاوُ}, {ar|الْأَلِفُ} et {ar|النُّونُ}."
+    },
+    {
+      "id": "ajroumiya.l04.grammar-2#4",
+      "type": "sort",
+      "categories": [ { "fr": "marque de base" }, { "fr": "marque de remplacement" } ],
+      "cards": [
+        { "ar": "الضَّمَّةُ", "category": 0 },
+        { "ar": "الْوَاوُ", "category": 1 },
+        { "ar": "الْأَلِفُ", "category": 1 },
+        { "ar": "النُّونُ", "category": 1 }
+      ],
+      "instruction": "Marque de base ou marque de remplacement du nominatif ?",
+      "explain": "La damma est la marque de base du nominatif. Le wāw, l'alif et le nūn la remplacent pour certains mots."
+    },
+    {
+      "id": "ajroumiya.l04.grammar-2#5",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|جَاءَ الطَّالِبَانِ}, quelle est la marque du nominatif de {ar|الطَّالِبَانِ} ?" },
+      "choices": [ { "fr": "la damma" }, { "fr": "l'alif" }, { "fr": "le wāw" } ],
+      "answer": 1,
+      "explain": "{ar|الطَّالِبَانِ} est un duel : au nominatif, il prend l'alif. Le professeur y revient dans le chapitre suivant."
+    },
+    {
+      "id": "ajroumiya.l04.grammar-2#6",
+      "type": "order",
+      "fr": "La damma, le wāw, l'alif et le nūn.",
+      "answers": [["الضَّمَّةُ", "وَالْوَاوُ", "وَالْأَلِفُ", "وَالنُّونُ"]],
+      "instruction": "Remets les quatre marques dans l'ordre du livre.",
+      "explain": "L'ordre du livre : {ar|الضَّمَّةُ، وَالْوَاوُ، وَالْأَلِفُ، وَالنُّونُ}."
+    },
+    {
+      "id": "ajroumiya.l04.grammar-2#7",
+      "type": "true_false",
+      "statement": { "fr": "Le nūn est une marque de base du nominatif." },
+      "answer": false,
+      "explain": "Non : le nūn est une marque de remplacement. La seule marque de base du nominatif est la damma."
+    },
+    {
+      "id": "ajroumiya.l04.grammar-2#8",
+      "type": "fill_gap",
+      "sentence": "لِلرَّفْعِ أَرْبَعُ عَلَامَاتٍ: الضَّمَّةُ، {0}، وَالْأَلِفُ، وَالنُّونُ.",
+      "fr": "Le nominatif a quatre marques : la damma, le wāw, l'alif et le nūn.",
+      "gaps": [ { "answers": ["وَالْوَاوُ"] } ],
+      "options": ["وَالْوَاوُ", "وَالْيَاءُ", "وَالْفَتْحَةُ"],
+      "explain": "La liste du livre : la damma, {ar|وَالْوَاوُ}, l'alif et le nūn. Le yā' et la fatha ne sont pas des marques du nominatif."
+    }
+  ]
+}

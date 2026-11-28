@@ -1,0 +1,106 @@
+{
+  "id": "ajroumiya.l04.grammar-1",
+  "type": "grammar",
+  "title": "Les marques de base",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l04.grammar-1#1",
+      "type": "tip",
+      "title": "Le chapitre des marques",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Après l'iʿrāb et ses quatre cas, le livre ouvre un nouveau chapitre : {ar|بَابُ مَعْرِفَةِ عَلَامَاتِ الْإِعْرَابِ}, « le chapitre de la connaissance des marques de l'iʿrāb »."
+        },
+        {
+          "type": "paragraph",
+          "text": "Une marque est ce qui fait **reconnaître le cas** d'un mot. Il y en a deux familles : les marques **de base** ({ar|أَصْلِيَّةٌ}) et les marques **de remplacement** ({ar|فَرْعِيَّةٌ})."
+        },
+        {
+          "type": "resume",
+          "ar": "عَلَامَاتُ الْإِعْرَابِ الْأَصْلِيَّةُ: الضَّمَّةُ وَالْفَتْحَةُ وَالْكَسْرَةُ وَالسُّكُونُ.",
+          "fr": "Les marques de base de l'iʿrāb : la damma, la fatha, la kasra et le sukūn."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Les marques de remplacement prennent la place de la marque de base pour certains mots. Le professeur les donne cas par cas, en commençant par le nominatif."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l04.grammar-1#2",
+      "type": "tip",
+      "title": "Une marque pour chaque cas",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur reprend le nom {ar|زَيْدٌ} dans trois phrases, puis un verbe, et fait remarquer la fin de chaque mot."
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "Le mot", "Sa marque", "Son cas"],
+          "rows": [
+            ["{ar|جَاءَ زَيْدٌ}", "{ar|زَيْدٌ}", "la damma", "nominatif"],
+            ["{ar|ضَرَبْتُ زَيْدًا}", "{ar|زَيْدًا}", "la fatha", "accusatif"],
+            ["{ar|سَلَّمْتُ عَلَى زَيْدٍ}", "{ar|زَيْدٍ}", "la kasra", "génitif"],
+            ["{ar|زَيْدٌ لَمْ يَكْتُبْ}", "{ar|يَكْتُبْ}", "le sukūn", "jussif"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Le nom prend la damma, la fatha ou la kasra. Le jussif ne touche que le verbe, avec le sukūn."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l04.grammar-1#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la marque de base du jussif ?" },
+      "choices": [ { "ar": "السُّكُونُ" }, { "ar": "الْكَسْرَةُ" }, { "ar": "الضَّمَّةُ" } ],
+      "answer": 0,
+      "explain": "Le jussif a pour marque de base le sukūn ({ar|السُّكُونُ}), comme dans {ar|لَمْ يَكْتُبْ}."
+    },
+    {
+      "id": "ajroumiya.l04.grammar-1#4",
+      "type": "sort",
+      "categories": [ { "fr": "la damma" }, { "fr": "la fatha" }, { "fr": "la kasra" } ],
+      "cards": [
+        { "ar": "جَاءَ الْوَلَدُ", "category": 0 },
+        { "ar": "رَأَيْتُ الْوَلَدَ", "category": 1 },
+        { "ar": "ذَهَبْتُ إِلَى الْوَلَدِ", "category": 2 },
+        { "ar": "قَرَأَ زَيْدٌ", "category": 0 },
+        { "ar": "قَرَأْتُ الْكِتَابَ", "category": 1 },
+        { "ar": "فِي الْكِتَابِ", "category": 2 }
+      ],
+      "instruction": "Quelle voyelle porte la fin du dernier mot ?",
+      "explain": "Le sujet est au nominatif (damma), le complément d'objet à l'accusatif (fatha), et le nom après une préposition au génitif (kasra)."
+    },
+    {
+      "id": "ajroumiya.l04.grammar-1#5",
+      "type": "true_false",
+      "statement": { "fr": "Le sukūn est la marque de base du génitif." },
+      "answer": false,
+      "explain": "Non : la marque de base du génitif est la kasra. Le sukūn est celle du jussif."
+    },
+    {
+      "id": "ajroumiya.l04.grammar-1#6",
+      "type": "fill_gap",
+      "sentence": "الْجَرُّ عَلَامَتُهُ الْأَصْلِيَّةُ {0}.",
+      "fr": "La marque de base du génitif est la kasra.",
+      "gaps": [ { "answers": ["الْكَسْرَةُ"] } ],
+      "options": ["الْكَسْرَةُ", "الْفَتْحَةُ", "السُّكُونُ"],
+      "explain": "{ar|الْجَرُّ} (le génitif) a pour marque de base la kasra : {ar|الْكَسْرَةُ}."
+    },
+    {
+      "id": "ajroumiya.l04.grammar-1#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "la damma (la marque de base du nominatif)",
+      "answers": ["الضَّمَّةُ", "ضَمَّةٌ"],
+      "explain": "{ar|الضَّمَّةُ} : la damma est la marque de base du nominatif."
+    }
+  ]
+}

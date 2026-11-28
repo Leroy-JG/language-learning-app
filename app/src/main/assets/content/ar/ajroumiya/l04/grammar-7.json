@@ -1,0 +1,273 @@
+{
+  "id": "ajroumiya.l04.grammar-7",
+  "type": "grammar",
+  "title": "Le présent sans rien de collé",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l04.grammar-7#1",
+      "type": "tip",
+      "title": "Le présent : variable ou invariable",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quatrième endroit : le **présent** ({ar|الْفِعْلُ الْمُضَارِعُ}). Le professeur rappelle d'abord ce que tu as vu au tome 4 : le présent est en général variable ; il est invariable avec un nūn d'insistance ou un nūn de féminin pluriel."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْمَبْنِيَّاتُ مِنَ الْأَفْعَالِ: الْمَاضِي كُلُّهُ، وَالْأَمْرُ كُلُّهُ، وَالْمُضَارِعُ الَّذِي اتَّصَلَ بِهِ نُونُ التَّوْكِيدِ أَوْ نُونُ النِّسْوَةِ.",
+          "fr": "Les verbes invariables : tout le passé, tout l'impératif, et le présent auquel s'attache le nūn d'insistance ou le nūn des femmes."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le présent variable est de deux sortes. Tant qu'aucun outil ne le met à l'accusatif ou au jussif, il est **au nominatif**."
+        },
+        {
+          "type": "table",
+          "header": ["Le présent variable", "Exemples"],
+          "rows": [
+            [
+              "les cinq verbes ({ar|الْأَفْعَالُ الْخَمْسَةُ})",
+              "{ar|تَكْتُبُونَ}, {ar|تَكْتُبِينَ}, {ar|تَكْتُبَانِ}"
+            ],
+            ["celui à la fin duquel rien ne s'est collé", "{ar|يَكْتُبُ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l04.grammar-7#2",
+      "type": "tip",
+      "title": "Rien de collé à sa fin",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre dit : la marque du nominatif est la damma pour le présent « à la fin duquel rien ne s'est collé » ({ar|لَمْ يَتَّصِلْ بِآخِرِهِ شَيْءٌ}). Le professeur explique : aucun des **trois pronoms du nominatif** ne s'y est collé. Sinon, la marque du nominatif est une marque de remplacement."
+        },
+        {
+          "type": "table",
+          "header": ["Ce qui est collé à la fin", "Exemple", "Marque du nominatif"],
+          "rows": [
+            ["rien", "{ar|يَكْتُبُ}", "la damma (marque de base)"],
+            ["l'alif du duel ({ar|أَلِفُ الِاثْنَيْنِ})", "{ar|يَكْتُبَانِ}", "le nūn (marque de remplacement)"],
+            ["le wāw du groupe ({ar|وَاوُ الْجَمَاعَةِ})", "{ar|يَكْتُبُونَ}", "le nūn (marque de remplacement)"],
+            [
+              "le yā' de celle à qui l'on parle ({ar|يَاءُ الْمُخَاطَبَةِ})",
+              "{ar|تَكْتُبِينَ}",
+              "le nūn (marque de remplacement)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l04.grammar-7#3",
+      "type": "sort",
+      "categories": [ { "fr": "rien : la damma" }, { "fr": "un pronom : le nūn" } ],
+      "cards": [
+        { "ar": "يَكْتُبُ", "category": 0 },
+        { "ar": "يَكْتُبَانِ", "category": 1 },
+        { "ar": "يَذْهَبُ", "category": 0 },
+        { "ar": "يَذْهَبُونَ", "category": 1 },
+        { "ar": "تَكْتُبِينَ", "category": 1 },
+        { "ar": "تَقْرَأُ", "category": 0 }
+      ],
+      "instruction": "Qu'est-ce qui est collé à la fin de ce présent ?",
+      "explain": "{ar|يَكْتُبُ}, {ar|يَذْهَبُ} et {ar|تَقْرَأُ} n'ont rien de collé : leur marque est la damma. Les autres portent l'alif du duel, le wāw du groupe ou le yā' : leur marque est le nūn."
+    },
+    {
+      "id": "ajroumiya.l04.grammar-7#4",
+      "type": "analysis",
+      "words": ["يَكْتُبُ", "زَيْدٌ"],
+      "fr": "Zayd écrit.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "اِسْمٌ", "fr": "nom" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْزُومٌ", "fr": "jussif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "السُّكُونُ", "fr": "le sukūn" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|يَكْتُبُ} : verbe au présent, au nominatif ; la marque de son nominatif est la damma apparente."
+        }
+      ],
+      "shuffle": false
+    },
+    {
+      "id": "ajroumiya.l04.grammar-7#5",
+      "type": "analysis",
+      "words": ["يَسْعَى", "زَيْدٌ"],
+      "fr": "Zayd s'empresse.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "اِسْمٌ", "fr": "nom" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْزُومٌ", "fr": "jussif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "السُّكُونُ", "fr": "le sukūn" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "سَبَبُ التَّقْدِيرِ", "fr": "la cause du sous-entendu" },
+              "choices": [
+                { "ar": "التَّعَذُّرُ", "fr": "l'impossibilité" },
+                { "ar": "الثِّقَلُ", "fr": "la lourdeur" },
+                {
+                  "ar": "اشْتِغَالُ الْمَحَلِّ بِالْحَرَكَةِ الْمُنَاسِبَةِ",
+                  "fr": "la place est occupée par la voyelle qui convient"
+                }
+              ],
+              "answer": 0,
+              "lead": "مَنَعَ مِنْ ظُهُورِهَا"
+            }
+          ],
+          "fr": "{ar|يَسْعَى} : verbe au présent, au nominatif ; la marque de son nominatif est la damma sous-entendue, dont l'impossibilité empêche l'apparition."
+        }
+      ],
+      "shuffle": false
+    },
+    {
+      "id": "ajroumiya.l04.grammar-7#6",
+      "type": "analysis",
+      "words": ["يَدْعُو", "زَيْدٌ"],
+      "fr": "Zayd invoque.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "اِسْمٌ", "fr": "nom" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْزُومٌ", "fr": "jussif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "السُّكُونُ", "fr": "le sukūn" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "سَبَبُ التَّقْدِيرِ", "fr": "la cause du sous-entendu" },
+              "choices": [
+                { "ar": "التَّعَذُّرُ", "fr": "l'impossibilité" },
+                { "ar": "الثِّقَلُ", "fr": "la lourdeur" },
+                {
+                  "ar": "اشْتِغَالُ الْمَحَلِّ بِالْحَرَكَةِ الْمُنَاسِبَةِ",
+                  "fr": "la place est occupée par la voyelle qui convient"
+                }
+              ],
+              "answer": 1,
+              "lead": "مَنَعَ مِنْ ظُهُورِهَا"
+            }
+          ],
+          "fr": "{ar|يَدْعُو} : verbe au présent, au nominatif ; la marque de son nominatif est la damma sous-entendue, dont la lourdeur empêche l'apparition."
+        }
+      ],
+      "shuffle": false
+    },
+    {
+      "id": "ajroumiya.l04.grammar-7#7",
+      "type": "question",
+      "prompt": { "fr": "Quel présent a une damma sous-entendue à cause de la lourdeur ?" },
+      "choices": [ { "ar": "يَدْعُو" }, { "ar": "يَكْتُبُ" }, { "ar": "يَسْعَى" } ],
+      "answer": 0,
+      "explain": "Le {ar|و} après une damma rend la damma lourde à prononcer : {ar|يَدْعُو}. Dans {ar|يَسْعَى}, c'est l'impossibilité (alif) ; dans {ar|يَكْتُبُ}, la damma apparaît."
+    },
+    {
+      "id": "ajroumiya.l04.grammar-7#8",
+      "type": "true_false",
+      "statement": { "fr": "Le présent {ar|يَكْتُبُونَ} a la damma comme marque du nominatif." },
+      "answer": false,
+      "explain": "Non : le wāw du groupe est collé à sa fin, sa marque du nominatif est le nūn."
+    },
+    {
+      "id": "ajroumiya.l04.grammar-7#9",
+      "type": "order",
+      "fr": "Zayd écrit.",
+      "answers": [["يَكْتُبُ", "زَيْدٌ"], ["زَيْدٌ", "يَكْتُبُ"]],
+      "punctuation": ".",
+      "explain": "Le verbe peut venir avant ou après le sujet : {ar|يَكْتُبُ زَيْدٌ} ou {ar|زَيْدٌ يَكْتُبُ}."
+    }
+  ]
+}

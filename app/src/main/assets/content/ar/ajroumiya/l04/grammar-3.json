@@ -1,0 +1,113 @@
+{
+  "id": "ajroumiya.l04.grammar-3",
+  "type": "grammar",
+  "title": "Les quatre endroits de la damma",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l04.grammar-3#1",
+      "type": "tip",
+      "title": "La damma, marque du nominatif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre explique maintenant la damma : dans quels cas est-elle la marque du nominatif ? Il en donne **quatre**. Le texte du livre vient juste après ce tableau."
+        },
+        {
+          "type": "table",
+          "header": ["L'endroit", "Un exemple du professeur"],
+          "rows": [
+            ["le nom au singulier ({ar|الِاسْمُ الْمُفْرَدُ})", "{ar|زَيْدٌ فِي الْفَصْلِ} : Zayd est en classe."],
+            [
+              "le pluriel brisé ({ar|جَمْعُ التَّكْسِيرِ})",
+              "{ar|الْكُتُبُ فِي الْفَصْلِ} : les livres sont dans la classe."
+            ],
+            [
+              "le pluriel féminin sain ({ar|جَمْعُ الْمُؤَنَّثِ السَّالِمِ})",
+              "{ar|الْمُسْلِمَاتُ فِي الْفَصْلِ} : les musulmanes sont dans la classe."
+            ],
+            ["le présent à la fin duquel rien ne s'est collé", "{ar|يَكْتُبُ زَيْدٌ} : Zayd écrit."]
+          ]
+        },
+        { "type": "paragraph", "text": "Chaque endroit a ensuite son activité." }
+      ]
+    },
+    { "id": "ajroumiya.l04.grammar-3#2", "type": "present", "item": "p:damma-mawadi" },
+    {
+      "id": "ajroumiya.l04.grammar-3#3",
+      "type": "tip",
+      "title": "Singulier, duel, pluriel",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour comprendre ces quatre endroits, le professeur range d'abord les noms selon leur nombre."
+        },
+        {
+          "type": "table",
+          "header": ["Le nom est…", "Il désigne"],
+          "rows": [
+            ["{ar|مُفْرَدٌ} (singulier)", "un seul, ou une seule"],
+            ["{ar|مُثَنًّى} (duel)", "deux"],
+            ["{ar|جَمْعٌ} (pluriel)", "plus de deux"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Le pluriel a deux sortes : le pluriel **sain** ({ar|جَمْعٌ سَالِمٌ}) et le pluriel **brisé** ({ar|جَمْعُ التَّكْسِيرِ}). Le pluriel sain est lui-même masculin ({ar|مُذَكَّرٌ}) ou féminin ({ar|مُؤَنَّثٌ})."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Au nominatif, seuls le singulier, le pluriel brisé et le pluriel féminin sain prennent la damma. Le duel et le pluriel masculin sain prennent une marque de remplacement : le professeur la détaille dans les chapitres suivants."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l04.grammar-3#4",
+      "type": "question",
+      "prompt": { "fr": "Combien d'endroits le livre donne-t-il pour la damma, marque du nominatif ?" },
+      "choices": [ { "fr": "trois" }, { "fr": "quatre" }, { "fr": "cinq" } ],
+      "answer": 1,
+      "explain": "Quatre : le nom au singulier, le pluriel brisé, le pluriel féminin sain et le présent à la fin duquel rien ne s'est collé."
+    },
+    {
+      "id": "ajroumiya.l04.grammar-3#5",
+      "type": "sort",
+      "categories": [ { "fr": "oui : la damma" }, { "fr": "non : une autre marque" } ],
+      "cards": [
+        { "ar": "زَيْدٌ", "category": 0 },
+        { "ar": "الْكُتُبُ", "category": 0 },
+        { "ar": "الْمُسْلِمَاتُ", "category": 0 },
+        { "ar": "الطَّالِبَانِ", "category": 1 },
+        { "ar": "الْمُسْلِمُونَ", "category": 1 },
+        { "ar": "طُرُقٌ", "category": 0 }
+      ],
+      "instruction": "Au nominatif, ce nom prend-il la damma ?",
+      "explain": "Le singulier ({ar|زَيْدٌ}), le pluriel brisé ({ar|الْكُتُبُ}, {ar|طُرُقٌ}) et le pluriel féminin sain ({ar|الْمُسْلِمَاتُ}) prennent la damma. Le duel ({ar|الطَّالِبَانِ}, alif) et le pluriel masculin sain ({ar|الْمُسْلِمُونَ}, wāw) prennent une autre marque."
+    },
+    {
+      "id": "ajroumiya.l04.grammar-3#6",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces mots n'est **pas** un des quatre endroits de la damma ?" },
+      "choices": [ { "fr": "le nom au singulier" }, { "fr": "le pluriel brisé" }, { "fr": "le duel" } ],
+      "answer": 2,
+      "explain": "Le duel prend l'alif au nominatif, pas la damma."
+    },
+    {
+      "id": "ajroumiya.l04.grammar-3#7",
+      "type": "true_false",
+      "statement": { "fr": "Un verbe au présent peut avoir la damma comme marque du nominatif." },
+      "answer": true,
+      "explain": "Oui : le présent à la fin duquel rien ne s'est collé, comme {ar|يَكْتُبُ}."
+    },
+    {
+      "id": "ajroumiya.l04.grammar-3#8",
+      "type": "order",
+      "fr": "Zayd est en classe.",
+      "answers": [["زَيْدٌ", "فِي", "الْفَصْلِ"]],
+      "punctuation": ".",
+      "explain": "{ar|زَيْدٌ فِي الْفَصْلِ} : l'exemple du professeur pour le nom au singulier."
+    }
+  ]
+}

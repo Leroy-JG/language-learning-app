@@ -1,0 +1,143 @@
+{
+  "id": "ajroumiya.l04.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l04.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|أَصْلِيَّةٌ} pour une marque d'iʿrāb ?" },
+      "choices": [ { "fr": "de base" }, { "fr": "de remplacement" }, { "fr": "sous-entendue" } ],
+      "answer": 0,
+      "explain": "{ar|أَصْلِيَّةٌ} : de base. Son contraire est {ar|فَرْعِيَّةٌ} : de remplacement."
+    },
+    {
+      "id": "ajroumiya.l04.quiz#2",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la marque de base du génitif ?" },
+      "choices": [ { "ar": "الْكَسْرَةُ" }, { "ar": "الْفَتْحَةُ" }, { "ar": "الضَّمَّةُ" } ],
+      "answer": 0,
+      "explain": "La marque de base du génitif est la kasra."
+    },
+    {
+      "id": "ajroumiya.l04.quiz#3",
+      "type": "true_false",
+      "statement": { "fr": "Le livre donne quatre marques pour le nominatif." },
+      "answer": true,
+      "explain": "{ar|الضَّمَّةُ}, {ar|الْوَاوُ}, {ar|الْأَلِفُ} et {ar|النُّونُ}."
+    },
+    {
+      "id": "ajroumiya.l04.quiz#4",
+      "type": "question",
+      "prompt": { "fr": "Laquelle de ces marques est une marque de remplacement du nominatif ?" },
+      "choices": [ { "ar": "الْأَلِفُ" }, { "ar": "الضَّمَّةُ" }, { "ar": "السُّكُونُ" } ],
+      "answer": 0,
+      "explain": "L'alif remplace la damma pour le duel. La damma est la marque de base ; le sukūn est la marque du jussif."
+    },
+    {
+      "id": "ajroumiya.l04.quiz#5",
+      "type": "question",
+      "prompt": { "fr": "Combien d'endroits le livre donne-t-il pour la damma, marque du nominatif ?" },
+      "choices": [ { "fr": "deux" }, { "fr": "quatre" }, { "fr": "sept" } ],
+      "answer": 1,
+      "explain": "Quatre : le nom au singulier, le pluriel brisé, le pluriel féminin sain et le présent sans rien de collé."
+    },
+    {
+      "id": "ajroumiya.l04.quiz#6",
+      "type": "sort",
+      "categories": [ { "fr": "oui : la damma" }, { "fr": "non : une autre marque" } ],
+      "cards": [
+        { "ar": "كِتَابٌ", "category": 0 },
+        { "ar": "مُسْلِمَاتٌ", "category": 0 },
+        { "ar": "طَالِبَانِ", "category": 1 },
+        { "ar": "مُسْلِمُونَ", "category": 1 }
+      ],
+      "instruction": "Au nominatif, ce mot prend-il la damma ?",
+      "explain": "Le singulier et le pluriel féminin sain prennent la damma ; le duel prend l'alif et le pluriel masculin sain le wāw."
+    },
+    {
+      "id": "ajroumiya.l04.quiz#7",
+      "type": "question",
+      "prompt": { "fr": "Quel mot est un pluriel brisé ?" },
+      "choices": [ { "ar": "كُتُبٌ" }, { "ar": "شَجَرَاتٌ" }, { "ar": "طَالِبَانِ" } ],
+      "answer": 0,
+      "explain": "{ar|كِتَابٌ} devient {ar|كُتُبٌ} : sa forme change. {ar|شَجَرَاتٌ} est un pluriel féminin sain et {ar|طَالِبَانِ} un duel."
+    },
+    {
+      "id": "ajroumiya.l04.quiz#8",
+      "type": "question",
+      "prompt": { "fr": "Quel mot est un pluriel féminin sain ?" },
+      "choices": [ { "ar": "شَجَرَاتٌ" }, { "ar": "حَدَائِقُ" }, { "ar": "طُرُقٌ" } ],
+      "answer": 0,
+      "explain": "{ar|شَجَرَةٌ} garde sa forme et ajoute l'alif et le tā'. {ar|حَدَائِقُ} et {ar|طُرُقٌ} sont des pluriels brisés."
+    },
+    {
+      "id": "ajroumiya.l04.quiz#9",
+      "type": "true_false",
+      "statement": { "fr": "Tous les mots qui finissent par un alif et un tā' sont des pluriels féminins sains." },
+      "answer": false,
+      "explain": "Non : {ar|أَوْقَاتٌ} est le pluriel brisé de {ar|وَقْتٌ}, car la forme du singulier a changé."
+    },
+    {
+      "id": "ajroumiya.l04.quiz#10",
+      "type": "spot",
+      "instruction": "Touche le présent dont la marque du nominatif est la damma.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الْمُضَارِعَ الَّذِي عَلَامَةُ رَفْعِهِ الضَّمَّةُ.",
+      "words": ["زَيْدٌ", "يَكْتُبُ", "وَالطَّالِبَانِ", "يَكْتُبَانِ"],
+      "answers": [1],
+      "fr": "Zayd écrit et les deux étudiants écrivent.",
+      "explain": "{ar|يَكْتُبُ} n'a rien de collé : damma. {ar|يَكْتُبَانِ} porte l'alif du duel : sa marque est le nūn."
+    },
+    {
+      "id": "ajroumiya.l04.quiz#11",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi la damma de {ar|مُوسَى} n'apparaît-elle pas ?" },
+      "choices": [
+        { "fr": "à cause de l'impossibilité" },
+        { "fr": "à cause de la lourdeur" },
+        { "fr": "à cause de la convenance" }
+      ],
+      "answer": 0,
+      "explain": "{ar|مُوسَى} finit par un alif : il est impossible d'y prononcer la damma."
+    },
+    {
+      "id": "ajroumiya.l04.quiz#12",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi la damma de {ar|يَدْعُو} n'apparaît-elle pas ?" },
+      "choices": [
+        { "fr": "à cause de l'impossibilité" },
+        { "fr": "à cause de la lourdeur" },
+        { "fr": "à cause de la convenance" }
+      ],
+      "answer": 1,
+      "explain": "Un {ar|و} précédé d'une damma rend la damma lourde à prononcer : la lourdeur."
+    },
+    {
+      "id": "ajroumiya.l04.quiz#13",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "{0} فِي الْمَدْرَسَةِ.",
+      "answers": ["الطَّالِبَاتُ", "طَالِبَاتٌ"],
+      "fr": "Les étudiantes sont à l'école.",
+      "hint": "Écris le pluriel féminin sain de {ar|طَالِبَةٌ}.",
+      "explain": "{ar|طَالِبَةٌ} fait {ar|طَالِبَاتٌ}."
+    },
+    {
+      "id": "ajroumiya.l04.quiz#14",
+      "type": "order",
+      "fr": "Les livres sont utiles.",
+      "answers": [["الْكُتُبُ", "مُفِيدَةٌ"]],
+      "punctuation": ".",
+      "explain": "{ar|الْكُتُبُ مُفِيدَةٌ} : un pluriel brisé au nominatif, suivi de son prédicat."
+    },
+    {
+      "id": "ajroumiya.l04.quiz#15",
+      "type": "true_false",
+      "statement": { "fr": "Le duel prend la damma au nominatif." },
+      "answer": false,
+      "explain": "Non : au nominatif, le duel prend l'alif."
+    }
+  ]
+}
