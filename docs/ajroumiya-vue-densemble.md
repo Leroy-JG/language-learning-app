@@ -227,7 +227,7 @@ Observé dans les PDF (même moule que « Introduction au sarf » : `docs/sarf1-
 | Révision 1 | `r01` | à faire | |
 | 10 à 19 | `l10` à `l19` | à faire | |
 | Révision 2 | `r02` | à faire | |
-| 19 à 24 | `l19` à `l24` | à faire | |
+| 20 à 24 | `l20` à `l24` | à faire | |
 | Révision 3 | `r03` | à faire | |
 | 25 | `l25` | à faire | |
 | Examen final maison | `exam` | à faire | `docs/sources-quiz-ajroumiya.md` |
