@@ -86,7 +86,16 @@ elle-même, avec `مِنْ هٰذِهِ الْأَفْعَالِ` à la place de
 
 ## Relecture (trois relecteurs indépendants : arabe, exercices, français / pédagogie)
 
-(à compléter après la relecture)
+Fidélité au PDF et arabe : **aucune erreur** (les définitions, les deux règles, la phrase sur la différence et les huit verbes de l'exercice 6 sont conformes aux diapositives ; les trois cases sans corrigé `مَقُومٌ`, `مَجْلُوسٌ`, `مُخْضَرٌّ` sont jugées justes). Remarques vérifiées une à une, **retenues et corrigées** :
+- `revue-1` : `هَلْ … أَمْ` n'est pas la tournure classique du choix : la question devient `أَكَاتِبٌ اسْمٌ جَامِدٌ أَمْ مُشْتَقٌّ؟` ; l'ordre verbe-sujet (`يَدُلُّ الِاسْمُ الْمُشْتَقُّ…`) est accepté dans l'`order` ; « un homme écrivain » reformulé.
+- `مُحْمَرٌّ` n'est pas « rouge » (c'est `أَحْمَرُ`) mais « devenu rouge », comme au tome 4 (`grammar-1`, `practice`) ; `مُسْتَغْفَرٌ` : « celui à qui l'on demande pardon » ; `مَقْتُولٌ` : « celui qui est tué » ; « un aide » devient « un assistant ».
+- `revue-3` : « un verbe de trois lettres donne `فَاعِلٌ` » était trop absolu : une note dit que c'est la mesure des verbes **d'action** (un verbe d'état comme `كَرُمَ` donne un adjectif, `كَرِيمٌ`), et l'explication est attribuée au professeur.
+- Une note de `revue-4` donnait d'avance la réponse d'une saisie (`يَتَعَلَّمُ` → `مُتَعَلِّمٌ`) : l'exemple devient `يَتَكَلَّمُ` → `مُتَكَلِّمٌ`.
+- `practice-1` et `practice-2` : les explications disent que `قَامَ` et `تَكَاتَبَ` n'ont pas de complément direct (leur participe passif s'emploie avec une préposition ; l'exercice ne demande que la forme).
+- Redites réduites : `revue-7` varie ses questions (un participe passif à reconnaître au lieu d'une seconde question sur la fatha) et ses verbes (`أَدْخَلَ`), `grammar-1` ne pose plus deux fois la question de la préposition (8 écrans), le `quiz` change de verbes (`أَسْلَمَ` : `مُسْلِمٌ`, le participe actif, « musulman »).
+- `revue-2` : une note rappelle que le nom d'action au centre du schéma est l'avis de Basra (au tome 3 : « tiré du verbe »), comme au chapitre 8.
+
+Non retenu : la variante de `order` qui commence par un sujet indéfini (`كَاتِبٌ هُوَ اسْمُ الْفَاعِلِ…`) est grammaticale et suit l'ordre du français ; le féminin des participes (`كَاتِبَةٌ`, `مَكْتُوبَةٌ`) n'est pas ajouté (hors sujet pour ce chapitre).
 
 ## Points à confirmer avec l'utilisateur
 
