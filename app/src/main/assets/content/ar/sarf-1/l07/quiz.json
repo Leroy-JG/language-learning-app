@@ -1,0 +1,209 @@
+{
+  "id": "sarf-1.l07.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l07.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Combien de lettres de racine a {ar|اِسْتَكْرَمَ} ?" },
+      "choices": [ { "fr": "trois" }, { "fr": "six" }, { "fr": "quatre" } ],
+      "answer": 0,
+      "explain": "{ar|اِسْتَكْرَمَ} a six lettres, mais sa racine {ar|ك} {ar|ر} {ar|م} n'en a que trois : l'alif de liaison, le {ar|س} et le {ar|ت} sont ajoutés."
+    },
+    {
+      "id": "sarf-1.l07.quiz#2",
+      "type": "sort",
+      "categories": [ { "fr": "trois lettres" }, { "fr": "quatre lettres" } ],
+      "cards": [
+        { "ar": "بَايَعَ", "category": 0 },
+        { "ar": "تَهَجَّدَ", "category": 0 },
+        { "ar": "اِنْفَتَلَ", "category": 0 },
+        { "ar": "عَرْقَلَ", "category": 1 },
+        { "ar": "تَغَرْبَلَ", "category": 1 },
+        { "ar": "اِقْشَعَرَّ", "category": 1 }
+      ],
+      "instruction": "Trois lettres de racine, ou quatre ?",
+      "instructionAr": "أَثُلَاثِيٌّ أَمْ رُبَاعِيٌّ؟",
+      "explain": "{ar|بَايَعَ}, {ar|تَهَجَّدَ} et {ar|اِنْفَتَلَ} ont trois lettres de racine (le reste est ajouté). {ar|عَرْقَلَ}, {ar|تَغَرْبَلَ} et {ar|اِقْشَعَرَّ} en ont quatre."
+    },
+    {
+      "id": "sarf-1.l07.quiz#3",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا وَزْنُ عَرْقَلَ؟",
+      "answers": [
+        "فَعْلَلَ",
+        "وَزْنُهُ فَعْلَلَ.",
+        "عَلَى وَزْنِ فَعْلَلَ.",
+        "هُوَ عَلَى وَزْنِ فَعْلَلَ.",
+        "عَرْقَلَ عَلَى وَزْنِ فَعْلَلَ.",
+        "وَزْنُ عَرْقَلَ فَعْلَلَ."
+      ],
+      "fr": "Sa mesure est « faʿlala ».",
+      "harakat": true,
+      "explain": "{ar|عَرْقَلَ} a quatre lettres de racine, {ar|ع} {ar|ر} {ar|ق} {ar|ل}, et rien d'ajouté : {ar|فَعْلَلَ}.",
+      "hint": "Quelle est la mesure de {ar|عَرْقَلَ} ?"
+    },
+    {
+      "id": "sarf-1.l07.quiz#4",
+      "type": "true_false",
+      "statement": { "fr": "{ar|اِشْمَأَزَّ} est de la mesure {ar|اِفْعَنْلَلَ}." },
+      "answer": false,
+      "explain": "Faux : {ar|اِشْمَأَزَّ} a sa dernière lettre doublée, sans {ar|ن} ajouté : c'est {ar|اِفْعَلَلَّ}. {ar|اِفْعَنْلَلَ} a un {ar|ن} après la 2ᵉ lettre de la racine (comme {ar|اِحْرَنْجَمَ})."
+    },
+    {
+      "id": "sarf-1.l07.quiz#5",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ", "الْمَصْدَرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "دَمْدَمَ" },
+            { "answers": ["يُدَمْدِمُ"] },
+            { "answers": ["دَمْدِمْ"] },
+            { "answers": ["دَمْدَمَةٌ", "دَمْدَمَةً"] }
+          ],
+          "fr": "il a grommelé"
+        },
+        {
+          "cells": [
+            { "given": "تَرَعْرَعَ" },
+            { "answers": ["يَتَرَعْرَعُ"] },
+            { "answers": ["تَرَعْرَعْ"] },
+            { "answers": ["تَرَعْرُعٌ", "تَرَعْرُعًا"] }
+          ],
+          "fr": "il a grandi"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent, l'impératif et le nom d'action de chaque verbe, avec les voyelles.",
+      "instruction": "Conjugue ces verbes au présent, à l'impératif et au nom d'action.",
+      "instructionAr": "صَرِّفْ هٰذِهِ الْأَفْعَالَ فِي الْمُضَارِعِ وَالْأَمْرِ وَالْمَصْدَرِ.",
+      "explain": "{ar|دَمْدَمَ} ({ar|فَعْلَلَ}) : {ar|يُدَمْدِمُ}, {ar|دَمْدِمْ}, {ar|دَمْدَمَةٌ}. {ar|تَرَعْرَعَ} ({ar|تَفَعْلَلَ}) : {ar|يَتَرَعْرَعُ}, {ar|تَرَعْرَعْ}, {ar|تَرَعْرُعٌ}."
+    },
+    {
+      "id": "sarf-1.l07.quiz#6",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom d'action de {ar|ضَعَّفَ} ?" },
+      "choices": [ { "ar": "تَضْعِيفٌ" }, { "ar": "يُضَعِّفُ" }, { "ar": "ضَعِّفْ" } ],
+      "answer": 0,
+      "explain": "{ar|ضَعَّفَ} est sur {ar|فَعَّلَ} : son nom d'action est sur {ar|تَفْعِيلٌ}, {ar|تَضْعِيفٌ}. {ar|يُضَعِّفُ} est le présent et {ar|ضَعِّفْ} l'impératif."
+    },
+    {
+      "id": "sarf-1.l07.quiz#7",
+      "type": "spot",
+      "instruction": "Touche le verbe de la mesure {ar|تَفَعْلَلَ}.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ تَفَعْلَلَ.",
+      "words": ["تَغَرْبَلَ", "تَهَجَّدَ", "اِنْفَتَلَ", "بَايَعَ"],
+      "answers": [0],
+      "explain": "{ar|تَغَرْبَلَ} = {ar|ت} + quatre lettres de racine. {ar|تَهَجَّدَ} est sur {ar|تَفَعَّلَ} (trois lettres de racine, la 2ᵉ doublée), {ar|اِنْفَتَلَ} sur {ar|اِنْفَعَلَ} et {ar|بَايَعَ} sur {ar|فَاعَلَ}."
+    },
+    {
+      "id": "sarf-1.l07.quiz#8",
+      "type": "sort",
+      "categories": [ { "fr": "une damma" }, { "fr": "une fatha" } ],
+      "cards": [
+        { "ar": "بَايَعَ", "category": 0 },
+        { "ar": "ضَعَّفَ", "category": 0 },
+        { "ar": "عَرْقَلَ", "category": 0 },
+        { "ar": "تَبَايَعَ", "category": 1 },
+        { "ar": "اِسْتَكْرَمَ", "category": 1 },
+        { "ar": "اِحْرَنْجَمَ", "category": 1 }
+      ],
+      "instruction": "Quelle voyelle sur la 1ʳᵉ lettre du présent ?",
+      "explain": "{ar|بَايَعَ}, {ar|ضَعَّفَ} et {ar|عَرْقَلَ} ont quatre lettres : {ar|يُبَايِعُ}, {ar|يُضَعِّفُ}, {ar|يُعَرْقِلُ}. {ar|تَبَايَعَ} (cinq), {ar|اِسْتَكْرَمَ} (six) et {ar|اِحْرَنْجَمَ} (six) : {ar|يَتَبَايَعُ}, {ar|يَسْتَكْرِمُ}, {ar|يَحْرَنْجِمُ}."
+    },
+    {
+      "id": "sarf-1.l07.quiz#9",
+      "type": "true_false",
+      "statement": { "fr": "Le présent de {ar|تَمَعَّنَ} est {ar|يَتَمَعَّنُ}." },
+      "answer": true,
+      "explain": "Oui : {ar|تَفَعَّلَ} donne {ar|يَتَفَعَّلُ} ; le {ar|ت} reste et la shadda aussi."
+    },
+    {
+      "id": "sarf-1.l07.quiz#10",
+      "type": "question",
+      "prompt": { "fr": "Combien de mesures le professeur donne-t-il pour le verbe de trois lettres augmenté ?" },
+      "choices": [ { "fr": "neuf" }, { "fr": "douze" }, { "fr": "cinq" } ],
+      "answer": 0,
+      "explain": "Neuf : trois avec une lettre ajoutée, cinq avec deux, une avec trois. « Douze » est le nombre de mesures augmentées dans le grand tableau du tome 4, qui en cite d'autres, plus rares."
+    },
+    {
+      "id": "sarf-1.l07.quiz#11",
+      "type": "order",
+      "fr": "Le verbe de quatre lettres augmenté de deux lettres a deux mesures.",
+      "answers": [["الْفِعْلُ", "الرُّبَاعِيُّ", "الْمَزِيدُ", "فِيهِ", "حَرْفَانِ", "لَهُ", "وَزْنَانِ"]],
+      "punctuation": ".",
+      "explain": "C'est la phrase du professeur : {ar|لَهُ وَزْنَانِ} (« il a deux mesures »), {ar|اِفْعَلَلَّ} et {ar|اِفْعَنْلَلَ}."
+    },
+    {
+      "id": "sarf-1.l07.quiz#12",
+      "type": "fill_gap",
+      "sentence": "{0} الْإِبِلُ.",
+      "fr": "Les chameaux se sont rassemblés.",
+      "gaps": [ { "answers": ["اِحْرَنْجَمَتِ"] } ],
+      "options": ["اِحْرَنْجَمَتِ", "حَرْجَمَتِ", "يَحْرَنْجِمُ"],
+      "explain": "Les chameaux se rassemblent d'eux-mêmes : le verbe du résultat {ar|اِحْرَنْجَمَتِ}, au féminin (kasra devant {ar|الْ}). {ar|حَرْجَمَتِ} demanderait un complément d'objet."
+    },
+    {
+      "id": "sarf-1.l07.quiz#13",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi le présent de {ar|بَايَعَ} commence-t-il par {ar|يُ} ?" },
+      "choices": [
+        { "fr": "Parce que son passé a quatre lettres" },
+        { "fr": "Parce que le {ar|ي} fait partie de la racine" },
+        { "fr": "Parce que le verbe est au passif" }
+      ],
+      "answer": 0,
+      "explain": "{ar|بَايَعَ} a quatre lettres au passé (le {ar|ب}, l'alif, le {ar|ي}, le {ar|ع}) : une damma sur le {ar|يُ} du présent, {ar|يُبَايِعُ}. Le {ar|ي} de la racine n'y est pour rien."
+    },
+    {
+      "id": "sarf-1.l07.quiz#14",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَقَاتَلَ",
+      "answers": ["يَتَقَاتَلُ"],
+      "fr": "ils se combattent (le présent de ce verbe)",
+      "harakat": true,
+      "instruction": "Écris le présent de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|تَقَاتَلَ} est sur {ar|تَفَاعَلَ} : {ar|يَتَقَاتَلُ}, avec {ar|يَ} (fatha), le {ar|ت} et l'alif qui restent."
+    },
+    {
+      "id": "sarf-1.l07.quiz#15",
+      "type": "sort",
+      "categories": [ { "ar": "تَفَاعَلَ" }, { "ar": "اِسْتَفْعَلَ" }, { "ar": "اِنْفَعَلَ" } ],
+      "cards": [
+        { "ar": "تَقَاتَلَ", "category": 0 },
+        { "ar": "تَلَاوَمَ", "category": 0 },
+        { "ar": "اِسْتَغْفَرَ", "category": 1 },
+        { "ar": "اِسْتَكْرَمَ", "category": 1 },
+        { "ar": "اِنْقَطَعَ", "category": 2 },
+        { "ar": "اِنْفَتَلَ", "category": 2 }
+      ],
+      "instruction": "Quelle mesure ?",
+      "instructionAr": "مَا الْوَزْنُ؟",
+      "explain": "{ar|تَقَاتَلَ} et {ar|تَلَاوَمَ} : {ar|ت} devant et un alif après la 1ʳᵉ lettre. {ar|اِسْتَغْفَرَ} et {ar|اِسْتَكْرَمَ} : l'alif de liaison, {ar|س} et {ar|ت} devant. {ar|اِنْقَطَعَ} et {ar|اِنْفَتَلَ} : l'alif de liaison et {ar|ن} devant."
+    },
+    {
+      "id": "sarf-1.l07.quiz#16",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا وَزْنُ اِقْعَنْسَسَ؟",
+      "answers": [
+        "اِفْعَنْلَلَ",
+        "وَزْنُهُ اِفْعَنْلَلَ.",
+        "عَلَى وَزْنِ اِفْعَنْلَلَ.",
+        "هُوَ عَلَى وَزْنِ اِفْعَنْلَلَ.",
+        "اِقْعَنْسَسَ عَلَى وَزْنِ اِفْعَنْلَلَ.",
+        "وَزْنُ اِقْعَنْسَسَ اِفْعَنْلَلَ."
+      ],
+      "fr": "Sa mesure est « ifʿanlala ».",
+      "harakat": true,
+      "explain": "{ar|اِقْعَنْسَسَ} a l'alif de liaison, la racine {ar|ق} {ar|ع} {ar|س} {ar|س} et un {ar|ن} ajouté après le {ar|ع} : {ar|اِفْعَنْلَلَ}.",
+      "hint": "Quelle est la mesure de {ar|اِقْعَنْسَسَ} ?"
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "id": "sarf-1.l07.revue-9",
+  "type": "review",
+  "title": "La damma du présent, pour toutes les mesures",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l07.revue-9#1",
+      "type": "tip",
+      "title": "Une damma, ou une fatha ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Une dernière règle, valable pour **toutes** les mesures de ce chapitre : la première lettre du présent prend une damma ou une fatha selon le nombre de lettres du passé."
+        },
+        {
+          "type": "rappel",
+          "ar": "يُضَمُّ أَوَّلُ الْفِعْلِ الْمُضَارِعِ إِذَا كَانَ مَاضِيهِ عَلَى أَرْبَعَةِ أَحْرُفٍ، أَصْلِيَّةً كَانَتْ أَمْ زَائِدَةً.",
+          "fr": "On met une damma sur la première lettre du présent quand le passé a quatre lettres, qu'elles soient de la racine ou ajoutées."
+        },
+        {
+          "type": "table",
+          "header": ["Lettres du passé", "Mesures", "Début du présent"],
+          "rows": [
+            ["quatre", "{ar|فَاعَلَ}, {ar|فَعَّلَ}, {ar|أَفْعَلَ}, {ar|فَعْلَلَ}", "{ar|يُ} (damma)"],
+            [
+              "cinq",
+              "{ar|اِنْفَعَلَ}, {ar|اِفْتَعَلَ}, {ar|تَفَعَّلَ}, {ar|تَفَاعَلَ}, {ar|اِفْعَلَّ}, {ar|تَفَعْلَلَ}",
+              "{ar|يَ} (fatha)"
+            ],
+            ["six", "{ar|اِسْتَفْعَلَ}, {ar|اِفْعَلَلَّ}, {ar|اِفْعَنْلَلَ}", "{ar|يَ} (fatha)"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "La shadda compte pour deux lettres ({ar|فَعَّلَ} : quatre ; {ar|تَفَعَّلَ} et {ar|اِفْعَلَّ} : cinq ; {ar|اِفْعَلَلَّ} : six). Cette règle vaut pour les verbes à l'actif."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l07.revue-9#2",
+      "type": "sort",
+      "categories": [ { "fr": "une damma" }, { "fr": "une fatha" } ],
+      "cards": [
+        { "ar": "دَحْرَجَ", "category": 0 },
+        { "ar": "جَالَسَ", "category": 0 },
+        { "ar": "كَبَّرَ", "category": 0 },
+        { "ar": "تَرَعْرَعَ", "category": 1 },
+        { "ar": "اِطْمَأَنَّ", "category": 1 },
+        { "ar": "اِسْتَغْفَرَ", "category": 1 }
+      ],
+      "instruction": "Quelle voyelle sur la 1ʳᵉ lettre du présent ?",
+      "explain": "{ar|دَحْرَجَ}, {ar|جَالَسَ} et {ar|كَبَّرَ} ont quatre lettres : {ar|يُدَحْرِجُ}, {ar|يُجَالِسُ}, {ar|يُكَبِّرُ}. {ar|تَرَعْرَعَ} (cinq), {ar|اِطْمَأَنَّ} (six, la shadda compte pour deux) et {ar|اِسْتَغْفَرَ} (six) : {ar|يَتَرَعْرَعُ}, {ar|يَطْمَئِنُّ}, {ar|يَسْتَغْفِرُ}."
+    },
+    {
+      "id": "sarf-1.l07.revue-9#3",
+      "type": "question",
+      "prompt": { "fr": "Combien de lettres a {ar|تَرَعْرَعَ} au passé ?" },
+      "choices": [ { "fr": "cinq" }, { "fr": "quatre" }, { "fr": "six" } ],
+      "answer": 0,
+      "explain": "{ar|تَرَعْرَعَ} = {ar|ت}, {ar|ر}, {ar|ع}, {ar|ر}, {ar|ع} : cinq lettres. Son présent commence donc par {ar|يَ}, avec une fatha : {ar|يَتَرَعْرَعُ}."
+    },
+    {
+      "id": "sarf-1.l07.revue-9#4",
+      "type": "true_false",
+      "statement": { "fr": "Le présent de {ar|اِحْرَنْجَمَ} commence par {ar|يُ}." },
+      "answer": false,
+      "explain": "Faux : {ar|اِحْرَنْجَمَ} a six lettres, donc {ar|يَحْرَنْجِمُ}, avec une fatha."
+    },
+    {
+      "id": "sarf-1.l07.revue-9#5",
+      "type": "spot",
+      "instruction": "Touche le verbe dont le présent commence par {ar|يُ}.",
+      "words": ["اِسْتَغْفَرَ", "دَمْدَمَ", "تَقَاتَلَ", "اِحْمَرَّ"],
+      "answers": [1],
+      "fr": "il a demandé pardon, il a grommelé, ils se sont combattus, il a rougi",
+      "explain": "Seul {ar|دَمْدَمَ} a quatre lettres : {ar|يُدَمْدِمُ}. Les autres en ont cinq ou six : {ar|يَسْتَغْفِرُ}, {ar|يَتَقَاتَلُ}, {ar|يَحْمَرُّ}."
+    },
+    {
+      "id": "sarf-1.l07.revue-9#6",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ"],
+      "rows": [
+        { "cells": [ { "given": "تَرْجَمَ" }, { "answers": ["يُتَرْجِمُ"] } ], "fr": "il a traduit" },
+        { "cells": [ { "given": "اِجْتَمَعَ" }, { "answers": ["يَجْتَمِعُ"] } ], "fr": "il s'est réuni" },
+        { "cells": [ { "given": "أَرْسَلَ" }, { "answers": ["يُرْسِلُ"] } ], "fr": "il a envoyé" }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent de chaque verbe, avec ses voyelles : regarde d'abord combien de lettres a le passé.",
+      "instruction": "Écris le présent de chaque verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذِهِ الْأَفْعَالِ.",
+      "explain": "{ar|تَرْجَمَ} a quatre lettres : {ar|يُتَرْجِمُ} (damma). {ar|اِجْتَمَعَ} en a cinq : {ar|يَجْتَمِعُ} (fatha). {ar|أَرْسَلَ} en a quatre : {ar|يُرْسِلُ} (damma)."
+    },
+    {
+      "id": "sarf-1.l07.revue-9#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "بَسْمَلَ",
+      "answers": ["يُبَسْمِلُ"],
+      "fr": "il dit « bismillāh » (le présent de ce verbe)",
+      "harakat": true,
+      "instruction": "Écris le présent de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|بَسْمَلَ} a quatre lettres : une damma sur le {ar|يُ}, puis une kasra sous la dernière lettre de la racine : {ar|يُبَسْمِلُ}."
+    },
+    {
+      "id": "sarf-1.l07.revue-9#8",
+      "type": "order",
+      "fr": "On met une damma sur la première lettre du présent quand le passé a quatre lettres.",
+      "answers": [
+        [
+          "يُضَمُّ",
+          "أَوَّلُ",
+          "الْفِعْلِ",
+          "الْمُضَارِعِ",
+          "إِذَا",
+          "كَانَ",
+          "مَاضِيهِ",
+          "عَلَى",
+          "أَرْبَعَةِ",
+          "أَحْرُفٍ"
+        ],
+        [
+          "إِذَا",
+          "كَانَ",
+          "مَاضِيهِ",
+          "عَلَى",
+          "أَرْبَعَةِ",
+          "أَحْرُفٍ",
+          "يُضَمُّ",
+          "أَوَّلُ",
+          "الْفِعْلِ",
+          "الْمُضَارِعِ"
+        ]
+      ],
+      "punctuation": ".",
+      "explain": "C'est la phrase du professeur, que tu connais depuis le chapitre 3."
+    }
+  ]
+}

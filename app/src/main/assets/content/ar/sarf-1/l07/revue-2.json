@@ -1,0 +1,124 @@
+{
+  "id": "sarf-1.l07.revue-2",
+  "type": "review",
+  "title": "Les neuf mesures du verbe de trois lettres",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-1.l07.revue-2#1",
+      "type": "tip",
+      "title": "Une, deux ou trois lettres ajoutées",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le verbe de trois lettres augmenté a **trois familles**, selon le nombre de lettres ajoutées à la racine. Voici l'arbre du professeur, avec un exemple de chaque mesure."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْفِعْلُ الثُّلَاثِيُّ الْمَزِيدُ فِيهِ هُوَ الْفِعْلُ الَّذِي أَصْلُهُ ثَلَاثَةُ أَحْرُفٍ، وَزِيدَ فِيهِ حَرْفٌ أَوْ حَرْفَانِ أَوْ ثَلَاثَةُ أَحْرُفٍ.",
+          "fr": "Le verbe de trois lettres augmenté est le verbe dont la racine a trois lettres et à qui l'on a ajouté une, deux ou trois lettres."
+        },
+        {
+          "type": "table",
+          "header": ["Famille", "Mesure", "Exemple du professeur"],
+          "rows": [
+            ["{ar|مَزِيدٌ فِيهِ حَرْفٌ وَاحِدٌ} (une lettre)", "{ar|فَاعَلَ}", "{ar|كَاتَبَ}"],
+            ["{ar|مَزِيدٌ فِيهِ حَرْفٌ وَاحِدٌ} (une lettre)", "{ar|فَعَّلَ}", "{ar|سَبَّحَ}"],
+            ["{ar|مَزِيدٌ فِيهِ حَرْفٌ وَاحِدٌ} (une lettre)", "{ar|أَفْعَلَ}", "{ar|أَرْسَلَ}"],
+            ["{ar|مَزِيدٌ فِيهِ حَرْفَانِ} (deux lettres)", "{ar|تَفَعَّلَ}", "{ar|تَعَلَّمَ}"],
+            ["{ar|مَزِيدٌ فِيهِ حَرْفَانِ} (deux lettres)", "{ar|تَفَاعَلَ}", "{ar|تَقَاتَلَ}"],
+            ["{ar|مَزِيدٌ فِيهِ حَرْفَانِ} (deux lettres)", "{ar|اِفْتَعَلَ}", "{ar|اِكْتَسَبَ}"],
+            ["{ar|مَزِيدٌ فِيهِ حَرْفَانِ} (deux lettres)", "{ar|اِنْفَعَلَ}", "{ar|اِنْفَتَحَ}"],
+            ["{ar|مَزِيدٌ فِيهِ حَرْفَانِ} (deux lettres)", "{ar|اِفْعَلَّ}", "{ar|اِخْضَرَّ}"],
+            ["{ar|مَزِيدٌ فِيهِ ثَلَاثَةُ أَحْرُفٍ} (trois lettres)", "{ar|اِسْتَفْعَلَ}", "{ar|اِسْتَغْفَرَ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Pour deux lettres, le professeur range les mesures dans cet ordre : {ar|تَفَعَّلَ}, {ar|تَفَاعَلَ}, {ar|اِفْتَعَلَ}, {ar|اِنْفَعَلَ}, {ar|اِفْعَلَّ}."
+        }
+      ]
+    },
+    {
+      "id": "sarf-1.l07.revue-2#2",
+      "type": "sort",
+      "categories": [ { "fr": "une lettre" }, { "fr": "deux lettres" }, { "fr": "trois lettres" } ],
+      "cards": [
+        { "ar": "أَرْسَلَ", "category": 0 },
+        { "ar": "كَبَّرَ", "category": 0 },
+        { "ar": "تَقَاتَلَ", "category": 1 },
+        { "ar": "اِكْتَسَبَ", "category": 1 },
+        { "ar": "اِخْضَرَّ", "category": 1 },
+        { "ar": "اِسْتَغْفَرَ", "category": 2 }
+      ],
+      "instruction": "Combien de lettres sont ajoutées à la racine ?",
+      "explain": "{ar|أَرْسَلَ} (une hamza) et {ar|كَبَّرَ} (le {ar|ب} doublé) : une lettre ajoutée. {ar|تَقَاتَلَ} (le {ar|ت} et l'alif), {ar|اِكْتَسَبَ} (l'alif de liaison et le {ar|ت}) et {ar|اِخْضَرَّ} (l'alif de liaison et le {ar|ر} doublé) : deux. {ar|اِسْتَغْفَرَ} (l'alif de liaison, le {ar|س} et le {ar|ت}) : trois."
+    },
+    {
+      "id": "sarf-1.l07.revue-2#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle mesure a trois lettres ajoutées, selon le professeur ?" },
+      "choices": [ { "ar": "اِسْتَفْعَلَ" }, { "ar": "اِفْعَلَّ" }, { "ar": "تَفَاعَلَ" } ],
+      "answer": 0,
+      "explain": "Seule {ar|اِسْتَفْعَلَ} ajoute trois lettres (l'alif de liaison, le {ar|س} et le {ar|ت}). {ar|اِفْعَلَّ} et {ar|تَفَاعَلَ} en ajoutent deux."
+    },
+    {
+      "id": "sarf-1.l07.revue-2#4",
+      "type": "spot",
+      "instruction": "Touche le verbe de la mesure {ar|فَعَّلَ}.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ فَعَّلَ.",
+      "words": ["سَبَّحَ", "اِنْفَتَحَ", "أَرْسَلَ", "تَعَلَّمَ"],
+      "answers": [0],
+      "fr": "il a glorifié, il s'est ouvert, il a envoyé, il a appris",
+      "explain": "{ar|سَبَّحَ} a son {ar|ب} doublé : {ar|فَعَّلَ}. {ar|اِنْفَتَحَ} est sur {ar|اِنْفَعَلَ}, {ar|أَرْسَلَ} sur {ar|أَفْعَلَ} et {ar|تَعَلَّمَ} sur {ar|تَفَعَّلَ} (le {ar|ت} s'ajoute au doublement)."
+    },
+    {
+      "id": "sarf-1.l07.revue-2#5",
+      "type": "true_false",
+      "statement": {
+        "fr": "Le professeur donne neuf mesures pour le verbe de trois lettres augmenté : trois avec une lettre ajoutée, cinq avec deux et une avec trois."
+      },
+      "answer": true,
+      "explain": "Oui : 3 + 5 + 1 = 9. Une lettre : {ar|فَاعَلَ}, {ar|فَعَّلَ}, {ar|أَفْعَلَ}. Deux : {ar|تَفَعَّلَ}, {ar|تَفَاعَلَ}, {ar|اِفْتَعَلَ}, {ar|اِنْفَعَلَ}, {ar|اِفْعَلَّ}. Trois : {ar|اِسْتَفْعَلَ}."
+    },
+    {
+      "id": "sarf-1.l07.revue-2#6",
+      "type": "question",
+      "prompt": {
+        "fr": "Combien de mesures le professeur donne-t-il pour le verbe de trois lettres augmenté de deux lettres ?"
+      },
+      "choices": [ { "fr": "cinq" }, { "fr": "trois" }, { "fr": "neuf" } ],
+      "answer": 0,
+      "explain": "Cinq : {ar|تَفَعَّلَ}, {ar|تَفَاعَلَ}, {ar|اِفْتَعَلَ}, {ar|اِنْفَعَلَ} et {ar|اِفْعَلَّ}. « Trois » est le nombre de mesures à une lettre ajoutée, « neuf » celui de toutes les mesures du verbe de trois lettres augmenté."
+    },
+    {
+      "id": "sarf-1.l07.revue-2#7",
+      "type": "fill_gap",
+      "sentence": "الْفِعْلُ الثُّلَاثِيُّ الْمَزِيدُ فِيهِ ثَلَاثَةُ أَحْرُفٍ لَهُ وَزْنٌ وَاحِدٌ: {0}.",
+      "fr": "Selon le professeur, le verbe de trois lettres augmenté de trois lettres n'a qu'une mesure : « istafʿala ».",
+      "gaps": [ { "answers": ["اِسْتَفْعَلَ"] } ],
+      "options": ["اِسْتَفْعَلَ", "تَفَاعَلَ", "اِفْتَعَلَ"],
+      "explain": "Avec trois lettres ajoutées, le professeur ne donne que {ar|اِسْتَفْعَلَ}. {ar|تَفَاعَلَ} et {ar|اِفْتَعَلَ} ajoutent deux lettres."
+    },
+    {
+      "id": "sarf-1.l07.revue-2#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا وَزْنُ اِسْتَغْفَرَ؟",
+      "answers": [
+        "اِسْتَفْعَلَ",
+        "وَزْنُهُ اِسْتَفْعَلَ.",
+        "عَلَى وَزْنِ اِسْتَفْعَلَ.",
+        "هُوَ عَلَى وَزْنِ اِسْتَفْعَلَ.",
+        "اِسْتَغْفَرَ عَلَى وَزْنِ اِسْتَفْعَلَ.",
+        "وَزْنُ اِسْتَغْفَرَ اِسْتَفْعَلَ."
+      ],
+      "fr": "Sa mesure est « istafʿala ».",
+      "harakat": true,
+      "explain": "{ar|اِسْتَغْفَرَ} = l'alif de liaison, {ar|س}, {ar|ت} + la racine {ar|غ} {ar|ف} {ar|ر} : {ar|اِسْتَفْعَلَ}.",
+      "hint": "Quelle est la mesure de {ar|اِسْتَغْفَرَ} ?"
+    }
+  ]
+}
