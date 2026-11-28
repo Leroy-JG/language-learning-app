@@ -2,7 +2,7 @@
 
 Cours **bonus** (hors des Tomes de Médine), placé **après `sarf-1`** : l'élève a donc déjà vu tout ce que contiennent les quatre tomes et le cours de morphologie. Support : le cours vidéo du professeur « مبادئ اللغة » (*Cours d'arabe en vidéo*), qui commente **pas à pas le texte de « الْمُقَدِّمَةُ الْآجُرُّومِيَّةُ »** d'Ibn Ājurrūm (mort en 723 H) : chaque passage du texte (`قَالَ الْمُصَنِّفُ رَحِمَهُ اللَّهُ تَعَالَى : …`) est suivi du commentaire du professeur, de ses exemples et de leur analyse (`إِعْرَابٌ`). Texte brut transmis par l'utilisateur au début de la conversation de cadrage (28 novembre) ; **les PDF eux-mêmes ne sont pas dans le dépôt** : voir § 7.
 
-**Rien n'est encore créé** (ni niveau, ni plan, ni code) : ce document est le cadrage. Les décisions à prendre sont au § 8 ; la structure sera posée juste après (§ 9), puis **un chapitre par conversation, avec son PDF**.
+**Décisions prises le 28 novembre** (§ 8) ; **la structure est en place** (§ 1 et § 9 : niveau vide `ajroumiya`, plan `tools/ajroumiya_plan.json`, outils adaptés) ; **à venir** : le nouvel écran « analyse » (§ 8, décision 3, dans son propre commit), puis **un chapitre par conversation, avec son PDF**.
 
 ## 0. Ce qu'il faut retenir
 
@@ -15,9 +15,9 @@ Cours **bonus** (hors des Tomes de Médine), placé **après `sarf-1`** : l'él�
 
 - Titre affiché : `{ar|النَّحْوُ} • Al-Ajroumiya` (même schéma que `{ar|الصَّرْفُ} • Morphologie 1`). Le niveau porte `"bonus": true` (badge « Cours validé », message « Tu as validé ce cours ! »).
 - Niveau **`ajroumiya`** (dossier `app/src/main/assets/content/ar/ajroumiya/`, motif `[a-z0-9-]+` du validateur respecté), ajouté **après `sarf-1`** dans `course.json` (`levels`) ; `level.json` : `id`, `title`, `description`, `source` (« Al-Ajroumiya, cours du professeur »), `bonus`, `chapters` dans l'ordre. Aucun code nécessaire : le menu des tomes lit la liste des niveaux (comme pour `sarf-1`).
-- Dossiers et ids `lNN` = **numéro du chapitre de l'app** (et non du PDF, qui n'est pas numéroté) ; `number` = ordre d'affichage ; ids jamais renommés (d'où l'importance de décider le découpage **avant** de créer quoi que ce soit : § 8, décision 1).
+- Dossiers et ids `lNN` = **numéro du chapitre de l'app** (et non du PDF, qui n'est pas numéroté) ; `rNN` pour les trois chapitres de révision ; `number` = ordre d'affichage ; ids jamais renommés.
 - **Immersion : palier 7** (suite de `sarf-1` : tout le cadre en arabe, règle nouvelle en français la première fois, explication française sur « Pourquoi ? »). Hypothèse de départ : on continue là où on s'était arrêté. Les consignes arabes n'emploient que des termes déjà enseignés ; tout ce que le matn appelle (`فَاعِلٌ`, `مُبْتَدَأٌ`, `مَنْصُوبٌ`, `الْجَرُّ`, `الْجَزْمُ`…) l'est déjà.
-- **Outils à adapter** (petit travail, sans toucher au cœur) : `tools/nouveau_chapitre.py` (le champ `source` écrit en dur « Introduction au sarf, partie n » doit venir du plan) ; `tools/consignes_arabes.py` (`NIVEAU.startswith("medine")` : étendre aux cours bonus) ; `tools/deja_enseigne.py` (préfixe d'id) ; `tools/controle_translit.py` (`glob('sarf-*/…')` → ajouter `ajroumiya`) ; `tools/generateur_contenu.py` (`keepHarakat` : voir § 8, décision 5) ; un `tools/ajroumiya_plan.json` sur le modèle de `tools/sarf-1_plan.json`.
+- **Outils adaptés (fait)** : `tools/nouveau_chapitre.py` lit le plan `tools/ajroumiya_plan.json` (`LURATA_NIVEAU=ajroumiya python3 tools/nouveau_chapitre.py 3` ou `… r01` crée le chapitre avec ses titres, son `number`, son `label` et le palier 7, **et l'insère à sa place dans l'ordre du plan**, `exam` restant dernier ; le champ `source` vient du plan, `sarf-1` garde le sien) ; `tools/consignes_arabes.py` marche déjà pour tout niveau qui n'est pas un tome ; `tools/controle_translit.py` lit aussi `ajroumiya/` ; `tools/generateur_contenu.py` met `keepHarakat` à vrai pour `ajroumiya` (§ 8, décision 5) ; `deja_enseigne.py`, `lire_chapitre.py`, `controle_qualite.py` et `preview_content.py` fonctionnent avec `LURATA_NIVEAU=ajroumiya`. Le niveau est **vide** dans l'app (menu des tomes : « Bientôt ») : chaque chapitre n'apparaît qu'une fois créé.
 
 ## 2. Ce que dit le texte brut, bloc par bloc (lecture à confirmer sur les PDF)
 
@@ -39,58 +39,53 @@ Le texte collé est une extraction de PDF **bien plus mélangée que celle du sa
 
 **Conclusion de cadrage** : comme pour `sarf-1`, le cours est « une systématisation ». Sa valeur est de **ranger** : tout ce que l'élève sait déjà (tomes 2 à 4) se retrouve dans **le plan du matn** et dans ses **formules arabes**. Les nouveautés de contenu sont moins nombreuses que les titres ne le laissent croire (liste complète au § 5).
 
-## 3. Plan de chapitres proposé
+## 3. Plan de chapitres (**décidé : 25 chapitres regroupés, plus trois révisions de bloc**)
 
-**Hypothèse de base : un chapitre par thème du matn** (trente-sept chapitres), puis un examen final. Le regroupement en environ vingt-cinq chapitres (§ 8, décision 1) est possible ; les ids ne pouvant pas être renommés, **il faut choisir avant de créer le premier chapitre**. Les titres arabes sont **provisoires** (`ar_a_confirmer`) : à lire sur chaque PDF. `Nature` : N = notions nouvelles (`grammar`), R = reprise (`review` sans carte), A = exercices d'analyse.
+Le texte du matn compte 37 thèmes ; ils sont regroupés en **25 chapitres** (les thèmes courts ou déjà connus des tomes sont fusionnés) et trois chapitres de **révision de bloc** (`label` « Révision N », sans carte, `number` du chapitre qui précède, comme `medine-t4/r01` à `r04`). Le plan machine est `tools/ajroumiya_plan.json` (colonne `themes` = numéros des 37 thèmes d'origine, § 3 bis). **Tous les titres arabes sont provisoires** (`ar_a_confirmer`) : à lire sur chaque PDF, puis à corriger dans `chapter.json` **et** dans le plan. Le découpage des PDF entre les chapitres se règle quand tu donnes les PDF (un chapitre = un à trois PDF). `Nature` : N = notions nouvelles (`grammar`), R = reprise (`review` sans carte), A = exercices d'analyse.
 
-| Ch. | Dossier | Titre proposé | Thème du matn | Nature |
+| Ch. | Dossier | Titre | Thèmes du matn | Nature |
 |---|---|---|---|---|
-| 1 | `l01` | Le naḥw, la phrase et ses trois parties | introduction, basmala, `الْكَلَامُ`, `الِاسْمُ وَالْفِعْلُ وَالْحَرْفُ` | **N** (quatre conditions, trois définitions) |
-| 2 | `l02` | Reconnaître le nom, le verbe et la particule | les signes (nom, verbe) | **N** + R |
-| 3 | `l03` | L'iʿrāb : la fin du mot qui change | définition, facteurs, prononcé / sous-entendu, trois causes | R + **N** (les trois causes) |
-| 4 | `l04` | Le bināʾ et les quatre iʿrāb | invariable, quatre voyelles, `رَفْعٌ نَصْبٌ خَفْضٌ جَزْمٌ` | R + **N** (sens littéral) |
-| 5 | `l05` | Les marques du nominatif (1) : la damma | marques de base / de remplacement, les quatre places de la damma | R (+ vocabulaire) |
-| 6 | `l06` | Les marques du nominatif (2) : le `و` | pluriel masculin sain, cinq noms | R + **N** (conditions du pluriel sain) |
-| 7 | `l07` | Les marques du nominatif (3) : l'alif et le `ن` | duel, cinq verbes, résumé | R |
-| 8 | `l08` | Les marques de l'accusatif | fatha, alif, kasra, `ي`, chute du `ن` | R |
-| 9 | `l09` | Les marques du génitif | kasra, `ي`, fatha | R |
-| 10 | `l10` | Le tanwin et le diptote | quatre sortes de tanwin, `الْمُنْصَرِفُ`, `الْمَمْنُوعُ مِنَ الصَّرْفِ` | **N** (tanwin) + R |
-| 11 | `l11` | Les marques du jussif et le résumé | sukūn, chute, trois exceptions, voyelles / lettres | R + **N** (résumé) |
-| 12 | `l12` | Les verbes : passé, présent, impératif | `الْأَفْعَالُ`, `أَنَيْتُ`, les deux nūn | R + **N** (selon le matn) |
-| 13 | `l13` | Les outils de l'accusatif du présent (1) | `أَنْ` `لَنْ` `إِذَنْ` `كَيْ` | R |
-| 14 | `l14` | Les outils de l'accusatif du présent (2) | `لَامُ كَيْ`, `لَامُ الْجُحُودِ`, `حَتَّى`, `الْفَاءُ`, `الْوَاوُ`, `أَوْ` | **N** |
-| 15 | `l15` | Les outils du jussif (1) : un seul verbe | `لَمْ` `لَمَّا` `أَلَمْ` `أَلَمَّا` `لَامُ الْأَمْرِ` `لَا` | R + **N** |
-| 16 | `l16` | Les outils du jussif (2) : la condition | dix-huit outils, quatre cas, la réponse et `فَ` | R + **N** (`إِذَا` en poésie) |
-| 17 | `l17` | Le nominatif : les sept sortes | `الْمَرْفُوعَاتُ`, `الْفَاعِلُ` | R + A |
-| 18 | `l18` | Le sujet sous-entendu : `نَائِبُ الْفَاعِلِ` | trois changements, voyelles | R + A |
-| 19 | `l19` | Le sujet et le prédicat | `الْمُبْتَدَأُ وَالْخَبَرُ` | R + A |
-| 20 | `l20` | `كَانَ` et ses sœurs | les treize | R + **N** |
-| 21 | `l21` | `إِنَّ` et ses sœurs | les six | R + A |
-| 22 | `l22` | `ظَنَّ` et ses sœurs | les dix | **N** |
-| 23 | `l23` | L'adjectif qualificatif : `النَّعْتُ` | vrai / causal | **N** |
-| 24 | `l24` | La coordination : `الْعَطْفُ` | dix lettres | **N** |
-| 25 | `l25` | Le renfort : `التَّوْكِيدُ` | verbal, de sens | **N** |
-| 26 | `l26` | Le substitut : `الْبَدَلُ` | quatre sortes | **N** |
-| 27 | `l27` | L'accusatif : les quinze, le complément d'objet | `الْمَنْصُوبَاتُ`, `الْمَفْعُولُ بِهِ` | R + A |
-| 28 | `l28` | Le complément absolu : `الْمَصْدَرُ` | | R |
-| 29 | `l29` | L'adverbe de temps et de lieu | listes du matn | R + **N** (listes) |
-| 30 | `l30` | L'état : `الْحَالُ` | | R |
-| 31 | `l31` | La précision : `التَّمْيِيزُ` | | R |
-| 32 | `l32` | L'exception : `الِاسْتِثْنَاءُ` | | R |
-| 33 | `l33` | `لَا` de négation du genre | | R |
-| 34 | `l34` | L'appel : `الْمُنَادَى` | cinq sortes | R + **N** |
-| 35 | `l35` | Le complément de cause : `الْمَفْعُولُ لِأَجْلِهِ` | | R |
-| 36 | `l36` | Le complément d'accompagnement : `الْمَفْعُولُ مَعَهُ` | | **N** (nouveau en entier) |
-| 37 | `l37` | Le génitif : `الْمَخْفُوضَاتُ` | préposition, annexion (`لِ` ou `مِنْ`), suite | R + **N** (sens de l'annexion) |
+| 1 | `l01` | Le naḥw, la phrase et ses trois parties (`الْكَلَامُ وَأَقْسَامُهُ`) | introduction, basmala, `الْكَلَامُ`, `اسْمٌ` `فِعْلٌ` `حَرْفٌ` | **N** (quatre conditions, trois définitions) |
+| 2 | `l02` | Reconnaître le nom, le verbe et la particule (`عَلَامَاتُ الِاسْمِ وَالْفِعْلِ وَالْحَرْفِ`) | les signes | **N** + R |
+| 3 | `l03` | L'iʿrāb et le bināʾ : la fin du mot (`الْإِعْرَابُ وَالْبِنَاءُ`) | définition, facteurs, prononcé / sous-entendu, trois causes, invariable, quatre iʿrāb | R + **N** (trois causes, sens littéral) |
+| 4 | `l04` | Les marques du nominatif (1) : la damma | marques de base / de remplacement, les quatre places de la damma | R + vocabulaire |
+| 5 | `l05` | Les marques du nominatif (2) : le wāw, l'alif et le nūn | pluriel masculin sain, cinq noms, duel, cinq verbes | R + **N** (conditions du pluriel sain) |
+| 6 | `l06` | Les marques de l'accusatif | fatha, alif, kasra, `ي`, chute du `ن` | R |
+| 7 | `l07` | Les marques du génitif, le tanwin et le diptote | kasra, `ي`, fatha ; quatre sortes de tanwin ; `الْمُنْصَرِفُ` | **N** (tanwin) + R |
+| 8 | `l08` | Les marques du jussif et le résumé des marques | sukūn, chute, trois exceptions, voyelles / lettres | R + **N** (résumé) |
+| — | `r01` | **Révision 1** : revoir les marques de l'iʿrāb | | R |
+| 9 | `l09` | Les verbes : passé, présent, impératif | `الْأَفْعَالُ`, `أَنَيْتُ`, les deux nūn | R + **N** (selon le matn) |
+| 10 | `l10` | Les outils de l'accusatif du présent | `أَنْ` `لَنْ` `إِذَنْ` `كَيْ` ; `لَامُ كَيْ`, `لَامُ الْجُحُودِ`, `حَتَّى`, `الْفَاءُ`, `الْوَاوُ`, `أَوْ` | R + **N** |
+| 11 | `l11` | Les outils du jussif : un verbe, deux verbes | `لَمْ` `لَمَّا` `أَلَمْ` `أَلَمَّا` `لَامُ الْأَمْرِ` `لَا` ; dix-huit outils, quatre cas, la réponse et `فَ` | R + **N** |
+| 12 | `l12` | Le sujet du verbe et son substitut | `الْفَاعِلُ`, `نَائِبُ الْفَاعِلِ` | R + A |
+| 13 | `l13` | Le sujet et le prédicat | `الْمُبْتَدَأُ وَالْخَبَرُ` | R + A |
+| 14 | `l14` | `كَانَ` et ses sœurs | les treize | R + **N** |
+| 15 | `l15` | `إِنَّ` et ses sœurs | les six | R + A |
+| 16 | `l16` | `ظَنَّ` et ses sœurs | les dix | **N** |
+| 17 | `l17` | L'adjectif et la coordination | `النَّعْتُ`, `الْعَطْفُ` (dix lettres) | **N** |
+| 18 | `l18` | Le renfort et le substitut | `التَّوْكِيدُ`, `الْبَدَلُ` (quatre sortes) | **N** |
+| — | `r02` | **Révision 2** : revoir le nominatif et ce qui le suit | | R |
+| 19 | `l19` | Les mots à l'accusatif et le complément d'objet | les quinze, `الْمَفْعُولُ بِهِ` | R + A |
+| 20 | `l20` | Le complément absolu | `الْمَصْدَرُ` | R |
+| 21 | `l21` | L'adverbe de temps et de lieu, et l'état | `ظَرْفُ الزَّمَانِ وَالْمَكَانِ` (listes du matn), `الْحَالُ` | R + **N** (listes) |
+| 22 | `l22` | La précision et l'exception | `التَّمْيِيزُ`, `الِاسْتِثْنَاءُ` | R |
+| 23 | `l23` | « Pas de… » (`لَا`) et l'appel | `اسْمُ لَا`, `الْمُنَادَى` (cinq sortes) | R + **N** |
+| 24 | `l24` | Le complément de cause et le complément d'accompagnement | `الْمَفْعُولُ لِأَجْلِهِ`, `الْمَفْعُولُ مَعَهُ` | R + **N** (`مَعَهُ` entier) |
+| — | `r03` | **Révision 3** : revoir l'accusatif | | R |
+| 25 | `l25` | Les mots au génitif | préposition, annexion (`لِ` ou `مِنْ`), suite | R + **N** (sens de l'annexion) |
 | — | `exam` | Le grand défi | examen final maison | voir § 10 |
 
-Chapitres de **révision de bloc** (`label` « Révision », `number` du chapitre qui précède, sans carte, comme `sarf-1/l07` et `medine-t4/r01` à `r04`) : à décider (§ 8, décision 4). Défis notés intermédiaires (`qNN`) : **aucun** (le professeur n'a donné aucun quiz ; à confirmer).
+Défis notés intermédiaires (`qNN`) : **aucun**. Chaque chapitre garde son bilan (`quiz`).
+
+### 3 bis. Les 37 thèmes d'origine (pour lire `themes` dans le plan)
+
+1 introduction et `كَلَامٌ` · 2 signes · 3 `إِعْرَابٌ` · 4 `بِنَاءٌ` et les quatre iʿrāb · 5 damma · 6 wāw · 7 alif et nūn · 8 accusatif · 9 génitif · 10 tanwin et diptote · 11 jussif · 12 verbes · 13 `أَنْ` `لَنْ` `إِذَنْ` `كَيْ` · 14 `لَامُ كَيْ`… · 15 outils d'un verbe · 16 condition · 17 `فَاعِلٌ` · 18 `نَائِبُ فَاعِلٍ` · 19 `مُبْتَدَأٌ` · 20 `كَانَ` · 21 `إِنَّ` · 22 `ظَنَّ` · 23 `نَعْتٌ` · 24 `عَطْفٌ` · 25 `تَوْكِيدٌ` · 26 `بَدَلٌ` · 27 `مَفْعُولٌ بِهِ` · 28 `مَصْدَرٌ` · 29 `ظَرْفٌ` · 30 `حَالٌ` · 31 `تَمْيِيزٌ` · 32 `اِسْتِثْنَاءٌ` · 33 `لَا` · 34 `مُنَادَى` · 35 `لِأَجْلِهِ` · 36 `مَعَهُ` · 37 `مَخْفُوضَاتٌ`.
 
 ## 4. Cohérence avec le reste de l'app
 
 - **Même vocabulaire français que les tomes 3 et 4** : « sujet / prédicat » (`الْمُبْتَدَأُ` / `الْخَبَرُ`), « sujet du verbe » (`الْفَاعِلُ`), « substitut du sujet » (`نَائِبُ الْفَاعِلِ`), « complément d'objet » (`الْمَفْعُولُ بِهِ`), « complément absolu » (`الْمَفْعُولُ الْمُطْلَقُ`), « complément de cause », « état », « précision », « exception », « nominatif / accusatif / génitif / jussif », « variable / invariable », « prononcé / sous-entendu », « marque de base / de remplacement ». Les termes nouveaux reçoivent **un seul nom français**, le même dans tout le cours (liste des choix dans la fiche de chaque chapitre).
 - **`مُفْرَدٌ` a plusieurs sens** dans ce matn (le professeur le sait et le dit) : « singulier » (le nom qui n'est ni duel ni pluriel), « simple » (un prédicat qui n'est **ni une phrase ni un groupe de mots**, donc un duel ou un pluriel peut être « `مُفْرَدٌ` »), « non annexé » (le nom appelé). **Ne jamais écrire « mufrad = singulier » sans préciser le sens du chapitre**, et ne jamais mélanger les trois dans le même exercice.
-- **Deux voies sur l'impératif** : le matn dit « l'impératif est au jussif » (`الْأَمْرُ مَجْزُومٌ`), le tome 4 (`r01`) dit « invariable » (la voie des Basriens, celle des grammairiens plus tardifs). Le professeur donne **les deux** ; le chapitre 12 les présente comme **deux manières de décrire le même fait** (même forme finale), sans trancher qui a raison.
+- **Deux voies sur l'impératif** : le matn dit « l'impératif est au jussif » (`الْأَمْرُ مَجْزُومٌ`), le tome 4 (`r01`) dit « invariable » (la voie des Basriens, celle des grammairiens plus tardifs). Le professeur donne **les deux** ; le chapitre 9 les présente comme **deux manières de décrire le même fait** (même forme finale), sans trancher qui a raison.
 - **L'ordre d'enseignement** : un exercice ne peut exiger que ce qui est enseigné avant lui. Le matn est un plan par cas ; le tome 4 a déjà tout dit, donc les chapitres de reprise peuvent employer librement les notions des tomes, mais **jamais une notion nouvelle du cours avant le chapitre qui la donne** (`لَامُ الْجُحُودِ`, `بَدَلٌ`, `الْمَفْعُولُ مَعَهُ`…).
 - **Ids d'éléments uniques dans tout le cours** : `LURATA_NIVEAU=ajroumiya python3 tools/deja_enseigne.py`, puis chercher chaque id (`w:`) dans tout le contenu avant d'écrire `items.json` (comme `w:sarf-2` / `w:sarf` au chapitre 1 de `sarf-1`).
 - **Réviser** : les cartes de grammaire des chapitres `review` sans `present` n'ajoutent rien ; vérifier que le planificateur ne propose pas deux fois la même notion (tome 4 et ce cours). Les **cartes du matn** (§ 8, décision 2) sont des phrases (`p:`), pas des mots.
@@ -100,15 +95,15 @@ Chapitres de **révision de bloc** (`label` « Révision », `number` du chapitr
 1. L'auteur, le livre, le statut du naḥw ; la basmala analysée (ch. 1).
 2. **Les quatre conditions du `كَلَامٌ`** et les trois définitions arabes (ch. 1).
 3. `عَلَامَاتُ الِاسْمِ` : liste et lettres du serment ; `التَّنْفِيسُ` ; `تَاءُ التَّأْنِيثِ السَّاكِنَةُ` (ch. 2).
-4. **Les trois causes** du sous-entendu : `التَّعَذُّرُ`, `الثِّقَلُ`, `الْمُنَاسَبَةُ` (ch. 3). **Le sens littéral** des quatre iʿrāb (ch. 4).
-5. **Les conditions précises** du pluriel masculin sain, des cinq noms, du pluriel féminin sain (ch. 5 à 7). Les cinq noms et l'annexé du pluriel masculin sain sont déjà au tome 4 (`l01`, `l02`).
-6. **Les quatre sortes de tanwin** (ch. 10).
-7. **Le passé et l'impératif selon le matn** (ch. 12).
-8. **Les outils dont le tome 2 n'a pas parlé** : `لَامُ الْجُحُودِ`, `فَاءُ السَّبَبِيَّةِ`, `وَاوُ الْمَعِيَّةِ`, `أَوْ`, `حَتَّى` (but / cause), `أَلَمْ`, `أَلَمَّا`, `إِذَا` poétique (ch. 14 à 16).
-9. **Les treize sœurs de `كَانَ`** réunies, les conditions de `مَا زَالَ` et de `مَا دَامَ` (ch. 20) ; **les dix sœurs de `ظَنَّ`** réunies (ch. 22).
-10. **Les quatre `التَّوَابِعُ`** dans leur détail (ch. 23 à 26) : le plus gros bloc nouveau.
-11. **`الْمَفْعُولُ مَعَهُ`** (ch. 36) ; **les cinq sortes de `الْمُنَادَى`** (ch. 34).
-12. **Les deux sens de l'annexion** (`لِ`, `مِنْ`) (ch. 37).
+4. **Les trois causes** du sous-entendu : `التَّعَذُّرُ`, `الثِّقَلُ`, `الْمُنَاسَبَةُ` (ch. 3). **Le sens littéral** des quatre iʿrāb (ch. 3).
+5. **Les conditions précises** du pluriel masculin sain, des cinq noms, du pluriel féminin sain (ch. 4 et 5). Les cinq noms et l'annexé du pluriel masculin sain sont déjà au tome 4 (`l01`, `l02`).
+6. **Les quatre sortes de tanwin** (ch. 7).
+7. **Le passé et l'impératif selon le matn** (ch. 9).
+8. **Les outils dont le tome 2 n'a pas parlé** : `لَامُ الْجُحُودِ`, `فَاءُ السَّبَبِيَّةِ`, `وَاوُ الْمَعِيَّةِ`, `أَوْ`, `حَتَّى` (but / cause), `أَلَمْ`, `أَلَمَّا`, `إِذَا` poétique (ch. 10 et 11).
+9. **Les treize sœurs de `كَانَ`** réunies, les conditions de `مَا زَالَ` et de `مَا دَامَ` (ch. 14) ; **les dix sœurs de `ظَنَّ`** réunies (ch. 16).
+10. **Les quatre `التَّوَابِعُ`** dans leur détail (ch. 17 et 18) : le plus gros bloc nouveau.
+11. **`الْمَفْعُولُ مَعَهُ`** (ch. 24) ; **les cinq sortes de `الْمُنَادَى`** (ch. 23).
+12. **Les deux sens de l'annexion** (`لِ`, `مِنْ`) (ch. 25).
 13. **L'analyse systématique** (`إِعْرَابٌ`, § 4 et § 8 décision 3) sur tous les exemples du professeur.
 
 ## 6. Mots nouveaux probables (à confirmer sur les PDF)
@@ -138,27 +133,22 @@ Les tableaux « الْكَلِمَاتُ الْجَدِيدَةُ » que le prof
 12. **Poésie** : l'exemple de `إِذَا` jussif (`وَإِذَا تُصِبْكَ خَصَاصَةٌ فَتَجَمَّلِ`) et tout autre vers du cours : voyelles à lire sur le PDF, source du vers non citée sans le dire.
 13. **Fautes de copie du professeur** : fréquentes dans ses diapositives (voir `docs/sources-t4-revision-3.md` et `-4.md`) : noter chaque écart dans la fiche du chapitre et corriger discrètement quand la règle est certaine.
 
-## 8. Décisions à prendre (avec une recommandation)
+## 8. Décisions prises (réponses de l'utilisateur, 28 novembre)
 
-1. **Découpage** (le plus urgent : il fixe les ids).
-   - **A. Un chapitre par thème du matn** : 37 chapitres (§ 3). Chaque conversation est courte, les reprises sont rapides ; ids stables.
-   - **B. Regroupement : environ 25 chapitres.** Regroupements naturels : `l03`+`l04`, `l06`+`l07`, `l09`+`l10`, `l13`+`l14`, `l15`+`l16`, `l17`+`l18`, `l23`+`l24`, `l25`+`l26`, `l29`+`l30`, `l31`+`l32`, `l33`+`l34`, `l35`+`l36`. Moins de reprise, plus de nouveau par chapitre.
-   - **Recommandé : B.** L'élève connaît déjà les accusatifs, les compléments et la condition par cœur (tome 4) ; il vaut mieux concentrer le temps sur ce qui est nouveau (les `التَّوَابِعُ`, les outils du présent, les sœurs) que refaire un chapitre complet par complément.
-2. **Le texte du matn en cartes** : `p:` (phrases) pour les **définitions** (`الْكَلَامُ هُوَ…`, `الْإِعْرَابُ هُوَ…`, `الْفَاعِلُ هُوَ…`), lues par la voix, dans **Réviser** (répétition espacée). **Recommandé : oui**, limité aux phrases courtes du matn (une vingtaine à une quarantaine dans tout le cours) ; c'est ce que la tradition fait de ce livre (on le mémorise). Alternative : le matn n'apparaît que dans les astuces.
-3. **L'analyse (`إِعْرَابٌ`)** : les tomes 3 et 4 l'ont déjà exercée avec les types existants (`question` à choix arabes, `fill_gap` aux morceaux d'analyse, `order` d'une analyse : `docs/pedagogie.md`). Ici elle est **partout**. Deux choix :
-   - **A. Aucun code** : on continue avec les types existants.
-   - **B. Un nouveau type d'écran « analyse »** (sur le modèle de `fill_table`, livré dans un **commit séparé** avant le premier chapitre qui s'en sert) : une phrase du professeur s'affiche mot par mot ; on touche un mot, puis on choisit **sa fonction**, **son cas**, **sa marque** (et « apparente » / « sous-entendue » avec sa cause), et la correction recompose l'analyse **dans la formule du professeur** (lue par la voix). Cahier des charges à écrire avec toi si tu choisis B (limites : 1 phrase, 1 à 4 mots analysés, choix guidés, jamais de saisie de la formule entière).
-   - **Recommandé : B**, mais seulement si tu veux vraiment **pratiquer** l'analyse ; sinon A suffit pour un cours qui sert surtout à ranger.
-4. **Bilans** : (a) examen final maison seul (comme `sarf-1`) ; (b) **+ trois chapitres de révision de bloc** (`label` « Révision », sans carte) : après les marques de l'iʿrāb (fin du bloc E), après les nominatifs et les suivants (bloc H et I), après les accusatifs (bloc J) ; (c) + défis intermédiaires `qNN` (ils ne sont pas dans le cours du professeur : écrits par nous). **Recommandé : (b).** L'examen reste dans le style des tomes de Médine (`exam`, `question` et `multi`, 12/20 pour réussir, énoncés en arabe).
-5. **Voyelles** : les tomes et le sarf masquent ou montrent les voyelles selon le réglage. Le sarf force (`keepHarakat`) car la leçon **porte** sur les voyelles ; ici, **les marques de l'iʿrāb sont des voyelles** (une grande partie du cours). **Recommandé : `keepHarakat` activé pour tout le niveau** (aucune question ne doit dépendre d'une voyelle masquée).
+1. **Découpage : environ 25 chapitres regroupés** (§ 3), plus trois révisions de bloc. Les ids `l01` à `l25`, `r01` à `r03` sont fixés par `tools/ajroumiya_plan.json`.
+2. **Le texte du matn en cartes** : **oui**, 20 à 40 phrases courtes (les définitions : `الْكَلَامُ هُوَ…`, `الْإِعْرَابُ هُوَ…`, `الْفَاعِلُ هُوَ…`), de type `p:` (phrases), lues par la voix, reprises dans **Réviser**. À écrire **exactement comme sur le PDF**, voyelles comprises, jamais de mémoire. Les phrases du matn et les phrases du professeur sont distinguées dans la fiche de chaque chapitre.
+3. **L'analyse (`إِعْرَابٌ`) : un nouveau type d'écran « analyse »**, livré dans un **commit séparé avant le premier chapitre qui s'en sert** (le chapitre 3 ou le chapitre 4, selon ce que le PDF demande), avec un APK à essayer sur téléphone. Idée de départ : une phrase du professeur s'affiche mot par mot ; on touche un mot, puis on choisit **sa fonction**, **son cas**, **sa marque** (et « apparente » / « sous-entendue », avec la cause), et la correction recompose l'analyse **dans la formule du professeur** (lue par la voix). **Cahier des charges à écrire avec toi dans la conversation qui construit l'écran** (limites à fixer : 1 phrase, 1 à 4 mots analysés, choix guidés, jamais de saisie de la formule entière ; refusé dans un défi noté, comme `fill_table`). Liste de contrôle : `docs/pedagogie.md` § 4, comme pour `fill_table` (§ 9 de `docs/sarf1-vue-densemble.md`).
+4. **Bilans : trois révisions de bloc et l'examen final maison** : `r01` après le chapitre 8 (les marques de l'iʿrāb), `r02` après le chapitre 18 (le nominatif et les suivants), `r03` après le chapitre 24 (l'accusatif) ; `exam` à la fin (§ 10). Pas de défis intermédiaires.
+5. **Voyelles** (point que j'ai posé sans question : **hypothèse retenue, dis-moi si elle est fausse**) : `keepHarakat` activé pour tout le niveau, car les marques de l'iʿrāb sont des voyelles et aucune question ne doit dépendre d'une voyelle masquée (`tools/generateur_contenu.py` le fait déjà pour `ajroumiya`).
 
-Hypothèses retenues sans les redemander (dis-moi si l'une est fausse) : palier d'immersion 7 ; nom du niveau `ajroumiya` ; titre `{ar|النَّحْوُ} • Al-Ajroumiya` ; cours bonus (`bonus: true`), placé après `sarf-1` ; un chapitre par conversation avec son PDF ; examen maison à la fin.
+Hypothèses retenues sans les redemander : palier d'immersion 7 ; niveau `ajroumiya` ; titre `{ar|النَّحْوُ} • Al-Ajroumiya` ; cours bonus (`bonus: true`), placé après `sarf-1` ; un chapitre par conversation avec son PDF ; examen maison à la fin.
 
 ## 9. Étapes suivantes
 
-1. Tes réponses aux décisions du § 8 → je pose la **structure** (niveau, `level.json`, `tools/ajroumiya_plan.json`, adaptation des outils, § 1), dans un commit séparé : le niveau apparaît dans le menu des tomes avec « Bientôt ». Éventuellement le **nouveau type d'écran** (décision 3 B) dans son propre commit.
-2. Puis chapitre par chapitre : le PDF du chapitre joint à la conversation (lu **visuellement**), `LURATA_NIVEAU=ajroumiya python3 tools/nouveau_chapitre.py N`, procédure `.claude/skills/nouvelle-lecon/SKILL.md` (§ 2 untricies, à étendre à ce cours).
-3. À la fin des chapitres : l'examen maison (`exam`, § 10).
+1. **Fait** : la structure (niveau vide `ajroumiya`, `tools/ajroumiya_plan.json`, outils adaptés, procédure dans `.claude/skills/nouvelle-lecon/SKILL.md` § 2 duotricies), dans un commit séparé du cadrage.
+2. **Écran « analyse »** (décision 3) : une conversation à part, **avant le chapitre 3** (ou 4) ; le chapitre 1 et le chapitre 2 n'en ont pas besoin et peuvent être écrits tout de suite.
+3. **Chapitre par chapitre** : le PDF du chapitre joint à la conversation (lu **visuellement**), `LURATA_NIVEAU=ajroumiya python3 tools/nouveau_chapitre.py N` (ou `r01`), puis la procédure de la compétence `nouvelle-lecon`.
+4. **À la fin** : l'examen maison (`exam`, § 10).
 
 ## 10. L'examen final maison (`exam`, dernier chapitre de `ajroumiya`)
 
@@ -176,8 +166,15 @@ Observé dans les PDF (même moule que « Introduction au sarf » : `docs/sarf1-
 
 ## 12. État
 
-| Chapitres | État |
-|---|---|
-| Structure (niveau, plan, outils) | **à faire** (en attente des décisions du § 8) |
-| Chapitres 1 à 37 (ou 25) | **à faire** |
-| Examen final maison | **à faire** |
+| Chapitre | Dossier | État | Fiche |
+|---|---|---|---|
+| Structure (niveau, plan, outils) | | **en place** (niveau vide) | |
+| Écran « analyse » | | **à construire** (avant le chapitre 3 ou 4) | |
+| 1 à 8 | `l01` à `l08` | à faire | `docs/sources-ajroumiya-lecon-N.md` |
+| Révision 1 | `r01` | à faire | |
+| 9 à 18 | `l09` à `l18` | à faire | |
+| Révision 2 | `r02` | à faire | |
+| 19 à 24 | `l19` à `l24` | à faire | |
+| Révision 3 | `r03` | à faire | |
+| 25 | `l25` | à faire | |
+| Examen final maison | `exam` | à faire | `docs/sources-quiz-ajroumiya.md` |

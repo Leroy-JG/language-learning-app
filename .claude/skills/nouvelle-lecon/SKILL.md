@@ -472,6 +472,16 @@ Tout est déjà en place (niveau, plan, outils, écran `fill_table`) : voir `doc
 - **Consignes arabes** : trois formules ajoutées à `tools/consignes_arabes.py` (`أَجَامِدٌ أَمْ مُشْتَقٌّ؟`, `عَيِّنِ الِاسْمَ الْجَامِدَ.`) ; relancer `--ecrire --remplacer` après chaque régénération.
 - **Outils hors dépôt** (scratchpad, `ch8/`) : `base.py` (arabe entre « » converti en `{ar|…}` en remplaçant `g.write` dans le module), `items.py`, `s1.py` à `s6.py` (`s6.py` écrit `chapter.json`), `build.sh` (supprime les JSON, relance tout, puis `consignes_arabes.py l08 --ecrire --remplacer`, le validateur et `controle_qualite.py`), `rythme.py`, `ordre.py`. **Ne pas lancer `build.sh` pendant qu'un relecteur lit le dossier.**
 
+## 2 duotricies. Cours bonus de grammaire (niveau `ajroumiya`, « النَّحْوُ • Al-Ajroumiya ») : un chapitre par conversation
+
+Niveau, plan et outils sont en place (niveau **vide** tant qu'aucun chapitre n'est écrit) ; **lire en entier `docs/ajroumiya-vue-densemble.md`** : § 2 le contenu bloc par bloc, § 3 le plan des 25 chapitres et des 3 révisions, § 5 ce qui est vraiment nouveau, § 7 les points de langue à trancher, § 8 les décisions, § 11 la façon de faire du professeur. Même procédure que le cours de sarf (§ 2 untricies), avec ces différences :
+1. **Le PDF** du chapitre (un à trois PDF du professeur) est joint à la conversation, lu **visuellement** ; le texte brut collé au cadrage est **très** mélangé (voyelles et ordre des mots) : jamais une source. Sans PDF, le demander.
+2. **Squelette** : `LURATA_NIVEAU=ajroumiya python3 tools/nouveau_chapitre.py N` (ou `r01`, `r02`, `r03` pour une révision de bloc) ; titres arabes provisoires à vérifier sur le PDF et à corriger dans `chapter.json` **et** dans `tools/ajroumiya_plan.json`.
+3. **Le texte du matn** : chaque passage `قَالَ الْمُصَنِّفُ…` est écrit **exactement comme sur le PDF** ; ses phrases courtes (les définitions) deviennent des **cartes `p:`** (décision 2 : 20 à 40 dans tout le cours) ; le commentaire du professeur est distingué du matn (« selon le professeur » dès que l'avis est le sien).
+4. **Déjà enseigné** : `LURATA_NIVEAU=ajroumiya python3 tools/deja_enseigne.py` puis `grep` des termes dans tout le contenu ; presque tout est déjà connu (tomes 1 à 4) : `review` sans carte pour les reprises (blocs `rappel` bilingues du palier 5 et plus), `grammar` pour le nouveau (§ 5 de la vue d'ensemble), exercices d'**analyse** pour pratiquer (écran « analyse » une fois livré, sinon `question` à choix arabes / `fill_gap` / `order` comme aux tomes 3 et 4). Un exercice ne demande que ce qui est enseigné avant lui.
+5. **Voyelles** : `keepHarakat` est posé par le générateur pour ce niveau (les marques de l'iʿrāb sont des voyelles).
+6. **Consignes arabes** (palier 7), contrôles, relecture indépendante (trois relecteurs, chaque remarque vérifiée), publication et fiche `docs/sources-ajroumiya-lecon-N.md` (modèle : `docs/sources-sarf1-lecon-9.md`) : comme pour le sarf. Mettre à jour le tableau d'état (§ 12) de la vue d'ensemble.
+
 ## 3. Vérifications automatiques
 
 ```

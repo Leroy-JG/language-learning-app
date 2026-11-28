@@ -3,10 +3,11 @@
 
 Tomes de Médine : python3 tools/nouveau_chapitre.py 5 "Titre français" "الدَّرْسُ الْخَامِسُ"
                   (niveau = LURATA_NIVEAU, par défaut medine-t1 ; ex. medine-t3)
-Cours à plan (ex. sarf-1) : LURATA_NIVEAU=sarf-1 python3 tools/nouveau_chapitre.py 3
-                  (titres, numéro, libellé et palier d'immersion viennent de tools/<niveau>_plan.json ;
-                   un chapitre est inséré avant `exam` s'il existe ; les titres arabes marqués `ar_a_confirmer`
-                   sont à vérifier sur le PDF du chapitre)
+Cours à plan (ex. sarf-1, ajroumiya) : LURATA_NIVEAU=sarf-1 python3 tools/nouveau_chapitre.py 3
+                  (ou, pour un chapitre de révision du plan : LURATA_NIVEAU=ajroumiya python3 tools/nouveau_chapitre.py r01 ;
+                   titres, numéro, libellé et palier d'immersion viennent de tools/<niveau>_plan.json ;
+                   le chapitre est inséré à sa place dans l'ordre du plan, `exam` restant le dernier ;
+                   les titres arabes marqués `ar_a_confirmer` sont à vérifier sur le PDF du chapitre)
 
 Les activités (grammar-N.json, vocab-N.json…) restent à écrire : voir docs/content-format.md §8-9
 et copier un fichier du chapitre précédent comme modèle.
@@ -18,16 +19,19 @@ depot = pathlib.Path(__file__).resolve().parent.parent
 racine = depot / ("app/src/main/assets/content/ar/" + niveau_nom)
 plan_f = depot / f"tools/{niveau_nom}_plan.json"
 
+plan_ordre = None  # ordre des dossiers dans le plan (cours à plan seulement)
 if len(sys.argv) == 2 and plan_f.exists():
-    n = int(sys.argv[1])
+    arg = sys.argv[1]
     plan = json.loads(plan_f.read_text(encoding="utf-8"))
-    entree = next((c for c in plan["chapters"] if c["partie"] == n), None)
+    entree = next((c for c in plan["chapters"] if str(c["partie"]) == arg or c["dossier"] == arg), None)
     if entree is None:
-        sys.exit(f"Aucun chapitre pour la partie {n} dans {plan_f.name}")
+        sys.exit(f"Aucun chapitre « {arg} » dans {plan_f.name}")
+    n = entree["partie"]
+    plan_ordre = [c["dossier"] for c in plan["chapters"]]
     nom = entree["dossier"]
     titre_fr, titre_ar = entree["fr"], entree["ar"]
     numero, label, immersion = entree["number"], entree.get("label"), plan.get("immersion", 0)
-    source = f"Introduction au sarf, partie {n}"
+    source = entree.get("source") or plan.get("source_chapitre", "Introduction au sarf, partie {n}").format(n=n)
     if entree.get("ar_a_confirmer"):
         print("ATTENTION : titre arabe provisoire, à vérifier sur le PDF :", titre_ar)
 elif len(sys.argv) == 4:
@@ -57,7 +61,10 @@ chapitre["sections"] = [{"title": "À écrire", "activities": ["grammar-1", "voc
 (dossier / "items.json").write_text("[]\n", encoding="utf-8")
 niveau_f = racine / "level.json"
 niveau = json.loads(niveau_f.read_text(encoding="utf-8"))
-if "exam" in niveau["chapters"]:
+if plan_ordre is not None:
+    niveau["chapters"].append(nom)
+    niveau["chapters"].sort(key=lambda d: plan_ordre.index(d) if d in plan_ordre else len(plan_ordre))
+elif "exam" in niveau["chapters"]:
     niveau["chapters"].insert(niveau["chapters"].index("exam"), nom)
 else:
     niveau["chapters"].append(nom)
