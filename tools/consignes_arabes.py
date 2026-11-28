@@ -269,7 +269,7 @@ CONSIGNES = {
     "Touche le mot qui a un tanwin.": "عَيِّنِ الْكَلِمَةَ الَّتِي فِيهَا تَنْوِينٌ.",
     "Touche le nom à qui l'on attribue le jugement.": "عَيِّنِ الِاسْمَ الَّذِي نُسِبَ إِلَيْهِ الْحُكْمُ.",
     "Quel signe a ce nom ?": "مَا عَلَامَةُ هٰذَا الِاسْمِ؟",
-    "De quelle sorte de mot est ce signe ?": "هٰذِهِ عَلَامَةُ أَيِّ نَوْعٍ مِنَ الْكَلِمَةِ؟",
+    "Ce signe fait reconnaître quelle sorte de mot ?": "هٰذِهِ عَلَامَةُ أَيِّ نَوْعٍ مِنَ الْكَلِمَةِ؟",
 }
 
 # Une consigne dont le terme arabe n'est enseigné qu'à partir d'un chapitre n'est écrite qu'à partir de celui-ci.

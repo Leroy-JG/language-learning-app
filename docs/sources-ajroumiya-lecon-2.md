@@ -91,4 +91,21 @@ du cours `sarf-1` et du chapitre 1 de ce cours est considéré comme enseigné.
 
 ## Relecture
 
-À compléter après les trois relectures indépendantes.
+Trois relecteurs indépendants (arabe ; exercices ; français, pédagogie et fidélité au PDF), chaque remarque vérifiée, puis une
+seconde relecture sur le diff des corrections.
+
+- **Arabe** : harakat, passages du matn, définitions du professeur et genres justes. Une erreur reprise : le tanwin était
+  présenté comme propre au « nom indéfini » (carte `w:tanwin`, explication du tri de `grammar-1`) alors que `زَيْدٌ`, défini, le
+  porte ; un nom indéfini peut aussi ne pas l'avoir (diptote, pluriel masculin sain).
+- **Exercices** : aucune réponse désignée fausse. Reprises : `أَفْلَحَ` ajouté aux réponses de `revue-2` #7 et du bilan, ordre
+  `زَيْدٌ قَدْ نَجَحَ` accepté, ordres avec le groupe de la préposition en tête (`عَلَى الْجَبَلِ زَيْدٌ`) acceptés, consigne de tri
+  « De quelle sorte de mot est ce signe ? » reformulée (un signe est lui-même une particule) et explication de `practice-3` complétée,
+  vrai/faux « un mot qui suit une préposition est un nom » remplacé par la phrase du professeur, question de décompte des signes de
+  `إِلَى الْمَسْجِدِ` remplacée par « Quels signes… ? ».
+- **Français et fidélité** : reprises : « Le test du professeur » devient « Un test pour s'y retrouver » (il n'est pas dans les
+  diapositives) ; « le professeur donne quatre verbes » corrigé (la diapositive en donne trois et un contraire) ; carte `تَنْفِيسٌ`
+  redéfinie (l'élargissement du présent vers l'avenir : `سَ` et `سَوْفَ`) ; `تَدْخُلَانِ` restauré dans la citation ; « Zayd s'assoit
+  dans la classe » ; note de `w:mukhtass-2` ; Koufiens / Basriens harmonisés ; note sur `هُوَ` (nom sans tanwin ni article, reconnu par
+  l'attribution).
+- **Non repris** : l'ordre `طَالِبٌ زَيْدٌ` (permis mais peu naturel) ; « en règle générale » dans le vrai/faux sur le `تَ` du serment
+  (l'énoncé est déjà attribué au professeur) ; la saisie `هِنْدٌ` avec tanwin (le correcteur ignore les voyelles hors saisie stricte).

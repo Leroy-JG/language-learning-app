@@ -51,7 +51,7 @@
         { "ar": "سَوْفَ", "category": 1 },
         { "ar": "فِي", "category": 0 }
       ],
-      "instruction": "De quelle sorte de mot est ce signe ?",
+      "instruction": "Ce signe fait reconnaître quelle sorte de mot ?",
       "instructionAr": "هٰذِهِ عَلَامَةُ أَيِّ نَوْعٍ مِنَ الْكَلِمَةِ؟",
       "explain": "L'article et les prépositions sont des signes du nom ; {ar|سَ}, {ar|سَوْفَ} et {ar|قَدْ} sont des signes du verbe."
     },
@@ -102,9 +102,9 @@
       "id": "ajroumiya.l02.quiz#11",
       "type": "order",
       "fr": "Zayd a réussi.",
-      "answers": [["قَدْ", "نَجَحَ", "زَيْدٌ"]],
+      "answers": [["قَدْ", "نَجَحَ", "زَيْدٌ"], ["زَيْدٌ", "قَدْ", "نَجَحَ"]],
       "punctuation": ".",
-      "explain": "{ar|قَدْ نَجَحَ زَيْدٌ}."
+      "explain": "{ar|قَدْ نَجَحَ زَيْدٌ} ou {ar|زَيْدٌ قَدْ نَجَحَ}."
     },
     {
       "id": "ajroumiya.l02.quiz#12",
@@ -144,7 +144,12 @@
       "type": "typing",
       "ask": "fr",
       "fr": "Certes, l'étudiant a réussi.",
-      "answers": ["قَدْ نَجَحَ الطَّالِبُ."],
+      "answers": [
+        "قَدْ نَجَحَ الطَّالِبُ.",
+        "قَدْ أَفْلَحَ الطَّالِبُ.",
+        "الطَّالِبُ قَدْ نَجَحَ.",
+        "الطَّالِبُ قَدْ أَفْلَحَ."
+      ],
       "explain": "{ar|قَدْ نَجَحَ الطَّالِبُ} : {ar|قَدْ} devant un verbe au passé."
     }
   ]

@@ -26,9 +26,9 @@
     {
       "id": "ajroumiya.l02.practice-1#3",
       "type": "true_false",
-      "statement": { "fr": "Un mot qui suit une préposition est un nom." },
+      "statement": { "fr": "Selon le professeur, une préposition ne s'emploie qu'avec des noms." },
       "answer": true,
-      "explain": "Oui : les prépositions ne s'emploient qu'avec des noms, et le nom qui les suit est au génitif."
+      "explain": "Oui : {ar|حُرُوفُ الْجَرِّ لَا تُسْتَعْمَلُ إِلَّا مَعَ الْأَسْمَاءِ}. Le nom qui suit la préposition est au génitif."
     },
     {
       "id": "ajroumiya.l02.practice-1#4",
@@ -42,18 +42,21 @@
       "id": "ajroumiya.l02.practice-1#5",
       "type": "order",
       "fr": "Zayd est dans la maison.",
-      "answers": [["زَيْدٌ", "فِي", "الْبَيْتِ"]],
+      "answers": [["زَيْدٌ", "فِي", "الْبَيْتِ"], ["فِي", "الْبَيْتِ", "زَيْدٌ"]],
       "punctuation": ".",
       "explain": "{ar|الْبَيْتِ} suit {ar|فِي} : il est au génitif."
     },
     {
       "id": "ajroumiya.l02.practice-1#6",
       "type": "question",
-      "prompt": { "fr": "Combien de signes du nom trouves-tu dans {ar|إِلَى الْمَسْجِدِ} ?" },
-      "choices": [ { "fr": "un" }, { "fr": "deux" }, { "fr": "trois" } ],
-      "answer": 2,
-      "shuffle": false,
-      "explain": "Trois : la préposition {ar|إِلَى} devant le nom, l'article {ar|الْ}, et le génitif ({ar|الْمَسْجِدِ} se termine par la kasra)."
+      "prompt": { "fr": "Quels signes du nom trouves-tu dans {ar|إِلَى الْمَسْجِدِ} ?" },
+      "choices": [
+        { "fr": "la préposition {ar|إِلَى} devant le nom et l'article {ar|الْ}" },
+        { "fr": "le tanwin et {ar|قَدْ}" },
+        { "fr": "{ar|سَ} et le tā' du féminin" }
+      ],
+      "answer": 0,
+      "explain": "{ar|إِلَى} est une préposition placée devant le nom, et {ar|الْمَسْجِدِ} porte l'article {ar|الْ}. {ar|قَدْ}, {ar|سَ} et le tā' du féminin sont des signes du verbe."
     },
     {
       "id": "ajroumiya.l02.practice-1#7",
