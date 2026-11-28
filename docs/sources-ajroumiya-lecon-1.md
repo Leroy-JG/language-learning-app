@@ -68,7 +68,8 @@ et du cours `sarf-1` est considéré comme enseigné.
   - la nisba est écrite `الصِّنْهَاجِيُّ` / `صِنْهَاجَةَ` (kasra, comme la deuxième occurrence de la diapositive ; la première
     porte une fatha : les deux lectures existent) ;
   - `سَبْعَمَائَةٍ` du PDF → `سَبْعِمِائَةٍ` (génitif, orthographe usuelle) ;
-  - `سَوَاءً كَانَ…` : la phrase n'est pas reprise telle quelle (voir plus bas) ;
+  - `كُلُّ عِلْمٍ يَحْتَاجُ إِلَيْهِ، سَوَاءً كَانَ فِي التَّفْسِيرِ…` : le chapitre garde `كُلُّ عِلْمٍ يَحْتَاجُ إِلَيْهِ` et donne les trois sciences dans un
+    tableau (la forme `سَوَاءً` de la diapositive est discutée : `سَوَاءٌ` en arabe classique) ;
   - `إِسْمٌ` (diapositive 17) → `اِسْمٌ` ; `هَذَا` → `هٰذَا` ; harakat complétées partout (le PDF en omet souvent) ;
   - le verbe `أَلَهَ يَأْلُهُ` de la diapositive 10 n'est **pas** repris (les dictionnaires donnent `أَلِهَ يَأْلَهُ` : doute, donc omis) ;
   - `أَيْ` donné en exemple de `لَفْظٌ` (diapositive 12) n'est pas repris : on ne sait pas si le professeur le donne comme
@@ -92,4 +93,25 @@ et du cours `sarf-1` est considéré comme enseigné.
 
 ## Relecture
 
-(à compléter : trois relecteurs indépendants, chaque remarque vérifiée.)
+Trois relecteurs indépendants (arabe ; exercices ; français, pédagogie et fidélité au PDF), chaque remarque vérifiée.
+
+- **Arabe** : aucune erreur certaine. Reprise : l'exemple de `w:lafz` (`كَلِمَةُ زَيْدٍ` se lisait « la parole de Zayd ») devient `زَيْدٌ لَفْظٌ.`
+  Écarts avec le PDF (nom de l'auteur, voyelle de `الصِّنْهَاجِيُّ`) confirmés et documentés plus haut.
+- **Exercices** : trois corrections reprises.
+  - `grammar-3#8` : la saisie exige toutes les voyelles ; l'indice disait « sa dernière voyelle » (corrigé).
+  - `grammar-2#9` et `practice-2#7` : ordres de mots justes manquants (verbe, sujet, complément ; complément en dernier) ajoutés à `answers`.
+  - `grammar-7#3` : « sert à demander » (le présent peut aussi viser l'avenir).
+  - Non repris : `إِنَّ فِي الْفَصْلِ زَيْدًا` (permis, rare, non attendu à ce niveau) ; les redites du bilan avec les activités (inoffensives).
+- **Français, pédagogie, fidélité** : fidélité jugée très bonne (toutes les formules « selon le professeur » sont vraies).
+  Reprises :
+  - « qu'Allah, le Très-Haut, lui fasse miséricorde » ;
+  - « les parties de l'énoncé » (le « ses » du matn n'avait pas d'antécédent à l'écran) ;
+  - la note du verset : « ce sens, celui de la lecture à la kasra, serait… » et la référence (9:31) sortie de l'attribution au professeur ;
+  - l'exemple du téléviseur : « ce point se discute : les grammairiens admettent des mots étrangers arabisés (`مُعَرَّبٌ`) » ;
+  - la note de `فَرْضُ كِفَايَةٍ` (obligation individuelle pour la personne dont la compréhension du Coran en dépend) ;
+  - « l'idée d'être à l'intérieur » au lieu de « contenant » ; « ne donne pas de sens complet » au lieu de « ne dit presque rien » ;
+  - le comptage « quatre mots » de `زَيْدٌ ذَهَبَ إِلَى الْفَصْلِ` retiré (l'article et le pronom caché le rendent discutable) ;
+  - `grammar-4` coupé en deux astuces, dans l'ordre du professeur (sens dans la langue, puis les quatre conditions) ;
+  - l'introduction de `vocab-2` corrigée (trois mots nouveaux, `مُفِيدٌ` déjà connu) ;
+  - bilan : l'année de la mort et l'origine de `اِسْمٌ` remplacées par deux questions sur le cœur de la leçon (les sortes de particules, la demande).
+  Non repris : `أَيْ` dans les exemples de `لَفْظٌ` ; le cercle des six sciences de l'arabe (diapositives 3 à 5, sans explication du professeur) ; « persan et la raṭāna ».

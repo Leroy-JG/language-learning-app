@@ -8,30 +8,15 @@
     {
       "id": "ajroumiya.l01.grammar-4#1",
       "type": "tip",
-      "title": "La définition de l'énoncé",
+      "title": "Que veut dire « énoncé » ?",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Voici la définition d'Ibn Ājurrūm. Elle tient en quatre mots : chacun est une **condition**. S'il en manque une, ce n'est pas un énoncé."
-        },
-        {
-          "type": "resume",
-          "ar": "الْكَلَامُ هُوَ اللَّفْظُ الْمُرَكَّبُ الْمُفِيدُ بِالْوَضْعِ.",
-          "fr": "L'énoncé est l'expression composée, utile, conforme à la langue arabe."
-        },
-        {
-          "type": "table",
-          "header": ["N°", "Mot du livre", "La condition"],
-          "rows": [
-            ["1", "{ar|لَفْظٌ}", "une expression prononcée"],
-            ["2", "{ar|مُرَكَّبٌ}", "composée de deux mots ou plus"],
-            ["3", "{ar|مُفِيدٌ}", "utile : elle donne un sens complet"],
-            ["4", "{ar|بِالْوَضْعِ}", "conforme à la langue arabe"]
-          ]
+          "text": "Le professeur commence par le sens du mot {ar|الْكَلَامُ} dans la langue ({ar|فِي اللُّغَةِ}) : une parole qui fait comprendre ({ar|نُطْقٌ مُفْهِمٌ}). Il n'y a pas de {ar|كَلَامٌ} sans parole prononcée, ni sans sens."
         },
         {
           "type": "paragraph",
-          "text": "Le professeur distingue deux sens du mot {ar|الْكَلَامُ}. **Dans la langue** ({ar|فِي اللُّغَةِ}), c'est une parole qui fait comprendre ({ar|نُطْقٌ مُفْهِمٌ}) : il n'y a pas de {ar|كَلَامٌ} sans parole prononcée, ni sans sens. **Chez les grammairiens** ({ar|فِي اصْطِلَاحِ النَّحْوِيِّينَ}), c'est la définition ci-dessus, avec ses quatre conditions. ({ar|اِصْطِلَاحٌ} : le sens technique, convenu entre les spécialistes.)"
+          "text": "Puis il donne son sens chez les grammairiens ({ar|فِي اصْطِلَاحِ النَّحْوِيِّينَ}), qui est plus précis. ({ar|اِصْطِلَاحٌ} : le sens technique, convenu entre les spécialistes.)"
         }
       ]
     },
@@ -49,6 +34,32 @@
     },
     {
       "id": "ajroumiya.l01.grammar-4#3",
+      "type": "tip",
+      "title": "La définition de l'énoncé",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Chez les grammairiens, voici la définition d'Ibn Ājurrūm. Elle tient en quatre mots : chacun est une **condition**. S'il en manque une, ce n'est pas un énoncé."
+        },
+        {
+          "type": "resume",
+          "ar": "الْكَلَامُ هُوَ اللَّفْظُ الْمُرَكَّبُ الْمُفِيدُ بِالْوَضْعِ.",
+          "fr": "L'énoncé est l'expression composée, utile, conforme à la langue arabe."
+        },
+        {
+          "type": "table",
+          "header": ["N°", "Mot du livre", "La condition"],
+          "rows": [
+            ["1", "{ar|لَفْظٌ}", "une expression prononcée"],
+            ["2", "{ar|مُرَكَّبٌ}", "composée de deux mots ou plus"],
+            ["3", "{ar|مُفِيدٌ}", "utile : elle donne un sens complet"],
+            ["4", "{ar|بِالْوَضْعِ}", "conforme à la langue arabe (à la convention de l'arabe)"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l01.grammar-4#4",
       "type": "fill_gap",
       "sentence": "الْكَلَامُ هُوَ اللَّفْظُ {0} الْمُفِيدُ بِالْوَضْعِ.",
       "fr": "L'énoncé est l'expression composée, utile, conforme à la langue arabe.",
@@ -57,7 +68,7 @@
       "explain": "{ar|الْمُرَكَّبُ} : la deuxième condition de la définition."
     },
     {
-      "id": "ajroumiya.l01.grammar-4#4",
+      "id": "ajroumiya.l01.grammar-4#5",
       "type": "tip",
       "title": "Première condition : une expression prononcée",
       "blocks": [
@@ -85,14 +96,14 @@
       ]
     },
     {
-      "id": "ajroumiya.l01.grammar-4#5",
+      "id": "ajroumiya.l01.grammar-4#6",
       "type": "true_false",
       "statement": { "fr": "Une seule lettre prononcée, comme {ar|أَ}, est un {ar|لَفْظٌ}." },
       "answer": true,
       "explain": "Oui : le {ar|لَفْظٌ} est un son qui contient « certaines lettres » de l'alphabet, parfois une seule. Le professeur donne {ar|أَ} en exemple."
     },
     {
-      "id": "ajroumiya.l01.grammar-4#6",
+      "id": "ajroumiya.l01.grammar-4#7",
       "type": "question",
       "prompt": { "fr": "Lequel de ces cas n'est pas un {ar|لَفْظٌ} ?" },
       "choices": [
@@ -104,7 +115,7 @@
       "explain": "Un geste n'est pas prononcé : ce n'est pas un {ar|لَفْظٌ}."
     },
     {
-      "id": "ajroumiya.l01.grammar-4#7",
+      "id": "ajroumiya.l01.grammar-4#8",
       "type": "tip",
       "title": "Deuxième condition : composé",
       "blocks": [
@@ -124,7 +135,7 @@
             ["{ar|زَيْدٌ}", "non : un seul mot"],
             ["{ar|زَيْدٌ فِي}", "oui : deux mots"],
             ["{ar|إِنْ جَاءَ}", "oui : deux mots"],
-            ["{ar|زَيْدٌ ذَهَبَ إِلَى الْفَصْلِ}", "oui : quatre mots"]
+            ["{ar|زَيْدٌ ذَهَبَ إِلَى الْفَصْلِ}", "oui : plusieurs mots"]
           ]
         },
         {
@@ -135,7 +146,7 @@
       ]
     },
     {
-      "id": "ajroumiya.l01.grammar-4#8",
+      "id": "ajroumiya.l01.grammar-4#9",
       "type": "sort",
       "categories": [ { "fr": "Composé (deux mots ou plus)" }, { "fr": "Un seul mot" } ],
       "cards": [
@@ -147,14 +158,6 @@
         { "ar": "زَيْدٌ ذَهَبَ إِلَى الْفَصْلِ", "category": 0 }
       ],
       "explain": "Un composé a au moins deux mots. {ar|زَيْدٌ}, {ar|كِتَابٌ} et {ar|فِي} n'ont qu'un seul mot."
-    },
-    {
-      "id": "ajroumiya.l01.grammar-4#9",
-      "type": "question",
-      "prompt": { "fr": "Combien de mots composent {ar|زَيْدٌ ذَهَبَ إِلَى الْفَصْلِ} ?" },
-      "choices": [ { "fr": "quatre" }, { "fr": "deux" }, { "fr": "trois" } ],
-      "answer": 0,
-      "explain": "{ar|زَيْدٌ} + {ar|ذَهَبَ} + {ar|إِلَى} + {ar|الْفَصْلِ} : quatre mots."
     },
     {
       "id": "ajroumiya.l01.grammar-4#10",
