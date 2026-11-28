@@ -108,7 +108,7 @@ CONSIGNES = {
     "Touche le nom au génitif.": "عَيِّنِ الِاسْمَ الْمَجْرُورَ.",
     # ---- Al-Ajroumiya, chapitre 3 : l'iʿrāb, le sous-entendu, le bināʾ
     "Touche le nom maqṣūr (qui finit par un alif).": "عَيِّنِ الِاسْمَ الْمَقْصُورَ.",
-    "Touche le mot qui est à la place du génitif.": "عَيِّنِ الْكَلِمَةَ الَّتِي فِي مَحَلِّ جَرٍّ.",
+    "Touche le mot qui contient le pronom à la place du génitif.": "عَيِّنِ الْكَلِمَةَ الَّتِي فِيهَا ضَمِيرٌ فِي مَحَلِّ جَرٍّ.",
     "Le changement de la fin est-il prononcé ou sous-entendu ?": "أَلَفْظِيٌّ هٰذَا التَّغْيِيرُ أَمْ تَقْدِيرِيٌّ؟",
     "Quelle est la cause du sous-entendu ?": "مَا سَبَبُ التَّقْدِيرِ؟",
     "Ce mot est-il invariable ou variable ?": "أَمَبْنِيَّةٌ هٰذِهِ الْكَلِمَةُ أَمْ مُعْرَبَةٌ؟",
