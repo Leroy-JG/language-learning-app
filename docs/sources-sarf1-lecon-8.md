@@ -111,6 +111,8 @@ Aucune erreur d'arabe trouvée. Remarques vérifiées une à une, **retenues et 
 - Trois phrases à trous qui répétaient l'exemple de la carte précédente (`vocab-1`, `vocab-2`) sont variées.
 - La citation du professeur garde sa parenthèse `(الْمَصْدَرُ)` (acceptée par le validateur) ; la carte de `صِيغَةُ الْمُبَالَغَةِ` dit que sa liste est au pluriel.
 
+Seconde relecture (diff des corrections, un relecteur) : un point, corrigé : `هُوَ عَلَى وَزْنِ مَفْعَلَةٍ.` pour `مَدْرَسَةٌ` (féminin) : `هِيَ` est aussi accepté ; la note sur la shadda est une phrase complète.
+
 Non retenu : l'ordre sujet / complément inversé de `لِلِاسْمِ الْمَزِيدِ فِيهِ أَوْزَانٌ كَثِيرَةٌ` (grammatical, mais les relecteurs ne le demandent pas).
 
 ## Points à confirmer avec l'utilisateur
