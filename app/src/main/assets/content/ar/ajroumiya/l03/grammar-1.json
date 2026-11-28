@@ -1,0 +1,179 @@
+{
+  "id": "ajroumiya.l03.grammar-1",
+  "type": "grammar",
+  "title": "Qu'est-ce que l'iʿrāb ?",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l03.grammar-1#1",
+      "type": "tip",
+      "title": "Le chapitre de l'iʿrāb",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Après les trois parties du discours et leurs signes, le livre ouvre un chapitre : {ar|بَابُ الْإِعْرَابِ}, « le chapitre de l'iʿrāb ». Voici la définition du livre."
+        },
+        {
+          "type": "resume",
+          "ar": "الْإِعْرَابُ هُوَ تَغْيِيرُ أَوَاخِرِ الْكَلِمِ، لِاخْتِلَافِ الْعَوَامِلِ الدَّاخِلَةِ عَلَيْهَا لَفْظًا أَوْ تَقْدِيرًا.",
+          "fr": "L'iʿrāb est le changement de la fin des mots, à cause des différents agents qui entrent sur eux, de façon prononcée ou sous-entendue."
+        },
+        { "type": "paragraph", "text": "Elle est courte, mais chaque mot compte. On la prend morceau par morceau." }
+      ]
+    },
+    { "id": "ajroumiya.l03.grammar-1#2", "type": "present", "item": "p:irab-def" },
+    {
+      "id": "ajroumiya.l03.grammar-1#3",
+      "type": "tip",
+      "title": "Les morceaux de la définition",
+      "blocks": [
+        {
+          "type": "breakdown",
+          "ar": "تَغْيِيرُ أَوَاخِرِ الْكَلِمَاتِ لِاخْتِلَافِ الْعَوَامِلِ الدَّاخِلَةِ عَلَيْهَا لَفْظًا وَتَقْدِيرًا",
+          "fr": "Le changement de la fin des mots, à cause des différents agents qui entrent sur eux, de façon prononcée et sous-entendue.",
+          "parts": [
+            { "ar": "تَغْيِيرُ", "fr": "le changement" },
+            { "ar": "أَوَاخِرِ الْكَلِمَاتِ", "fr": "la fin des mots" },
+            { "ar": "لِاخْتِلَافِ الْعَوَامِلِ", "fr": "à cause des différents agents" },
+            { "ar": "الدَّاخِلَةِ عَلَيْهَا", "fr": "qui entrent sur eux" },
+            { "ar": "لَفْظًا وَتَقْدِيرًا", "fr": "de façon prononcée et sous-entendue" }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "{ar|أَوَاخِرُ} est le pluriel de {ar|آخِرٌ}, « une fin » : ce sont **les dernières lettres** des mots, avec leurs voyelles."
+        },
+        {
+          "type": "note",
+          "text": "Ici le professeur écrit {ar|الْكَلِمَاتِ} et {ar|لَفْظًا وَتَقْدِيرًا} ; le livre dit {ar|الْكَلِمِ} et {ar|لَفْظًا أَوْ تَقْدِيرًا}. C'est le même sens."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l03.grammar-1#4",
+      "type": "question",
+      "prompt": { "fr": "Dans la définition, que veut dire {ar|أَوَاخِرُ الْكَلِمَاتِ} ?" },
+      "choices": [ { "fr": "la fin des mots" }, { "fr": "le début des mots" }, { "fr": "le sens des mots" } ],
+      "answer": 0,
+      "explain": "{ar|أَوَاخِرُ} est le pluriel de {ar|آخِرٌ} : « les fins »."
+    },
+    {
+      "id": "ajroumiya.l03.grammar-1#5",
+      "type": "tip",
+      "title": "Que veut dire « iʿrāb » ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "D'abord le sens du mot. Le professeur donne le sens **littéral** ({ar|لُغَةً}), puis le sens **technique** ({ar|اِصْطِلَاحًا}), comme pour tous les mots clés."
+        },
+        {
+          "type": "resume",
+          "ar": "الْإِعْرَابُ لُغَةً هُوَ الْإِبَانَةُ وَالْإِيضَاحُ.",
+          "fr": "Au sens littéral, l'iʿrāb est le fait de rendre clair et d'expliquer."
+        },
+        {
+          "type": "example",
+          "ar": "أَعْرَبَ زَيْدٌ عَنْ حَاجَتِهِ.",
+          "fr": "Zayd a exprimé clairement son besoin : {ar|أَبَانَ عَنْهَا وَأَوْضَحَهَا}, « il l'a rendue claire et l'a expliquée »."
+        },
+        {
+          "type": "paragraph",
+          "text": "Pourquoi appeler ainsi le changement de la fin du mot ? Parce que ce changement **rend clair le sens de la phrase** : il dit qui fait l'action et qui la subit."
+        },
+        {
+          "type": "resume",
+          "ar": "وَيُسَمَّى هٰذَا إِعْرَابًا لِأَنَّهُ يُبَيِّنُ مَعَانِيَ الْكَلَامِ.",
+          "fr": "On l'appelle iʿrāb parce qu'il montre clairement les sens de l'énoncé."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l03.grammar-1#6",
+      "type": "true_false",
+      "statement": { "fr": "Au sens littéral, l'iʿrāb veut dire « rendre clair »." },
+      "answer": true,
+      "explain": "{ar|الْإِبَانَةُ وَالْإِيضَاحُ} : rendre clair et expliquer."
+    },
+    {
+      "id": "ajroumiya.l03.grammar-1#7",
+      "type": "tip",
+      "title": "Qu'est-ce qui change ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le changement dont parle la définition, c'est celui de la **voyelle de la dernière lettre**. Le professeur prend un nom, {ar|زَيْدٌ}, dans trois phrases."
+        },
+        {
+          "type": "compare",
+          "title": "Un même nom, trois voyelles",
+          "rows": [
+            {
+              "from": { "ar": "جَاءَ زَيْدٌ", "fr": "Zayd est venu." },
+              "to": { "ar": "ضَرَبْتُ زَيْدًا", "fr": "J'ai frappé Zayd." },
+              "label": "de la damma à la fatha"
+            },
+            {
+              "from": { "ar": "ضَرَبْتُ زَيْدًا", "fr": "J'ai frappé Zayd." },
+              "to": { "ar": "سَلَّمْتُ عَلَى زَيْدٍ", "fr": "J'ai salué Zayd." },
+              "label": "de la fatha à la kasra"
+            }
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "تَغَيُّرُ حَرَكَاتِ أَوَاخِرِ الْكَلِمَاتِ مِنْ ضَمَّةٍ إِلَى فَتْحَةٍ أَوْ إِلَى كَسْرَةٍ.",
+          "fr": "Le changement des voyelles de la fin des mots : d'une damma à une fatha ou à une kasra."
+        },
+        {
+          "type": "note",
+          "text": "Ce n'est pas le seul changement possible : une fin de mot peut aussi devenir un sukūn, ou se changer en lettre. Le professeur y revient dans les chapitres suivants."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l03.grammar-1#8",
+      "type": "question",
+      "prompt": {
+        "fr": "Dans {ar|جَاءَ زَيْدٌ} / {ar|ضَرَبْتُ زَيْدًا} / {ar|سَلَّمْتُ عَلَى زَيْدٍ}, quel mot change de fin ?"
+      },
+      "choices": [ { "ar": "زَيْدٌ" }, { "ar": "جَاءَ" }, { "ar": "عَلَى" } ],
+      "answer": 0,
+      "explain": "Seul {ar|زَيْدٌ} change : {ar|زَيْدٌ}, {ar|زَيْدًا}, {ar|زَيْدٍ}. {ar|جَاءَ}, {ar|ضَرَبْتُ} et {ar|عَلَى} gardent la même fin."
+    },
+    {
+      "id": "ajroumiya.l03.grammar-1#9",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "ضَرَبْتُ {0}.",
+      "answers": ["زَيْدًا"],
+      "fr": "J'ai frappé Zayd.",
+      "harakat": true,
+      "hint": "Écris le nom avec la voyelle de la fin.",
+      "explain": "Après {ar|ضَرَبْتُ}, {ar|زَيْدٌ} change : la damma devient une fatha (avec tanwin)."
+    },
+    {
+      "id": "ajroumiya.l03.grammar-1#10",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "سَلَّمْتُ عَلَى {0}.",
+      "answers": ["زَيْدٍ"],
+      "fr": "J'ai salué Zayd.",
+      "harakat": true,
+      "hint": "Écris le nom avec la voyelle de la fin.",
+      "explain": "Après {ar|عَلَى}, {ar|زَيْدٌ} prend la kasra (avec tanwin)."
+    },
+    {
+      "id": "ajroumiya.l03.grammar-1#11",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi appelle-t-on ce changement « iʿrāb » ?" },
+      "choices": [
+        { "fr": "Parce qu'il rend clair le sens de la phrase" },
+        { "fr": "Parce qu'il rend le mot plus beau" },
+        { "fr": "Parce qu'il change la racine du mot" }
+      ],
+      "answer": 0,
+      "explain": "{ar|يُبَيِّنُ مَعَانِيَ الْكَلَامِ} : il montre clairement les sens de l'énoncé."
+    }
+  ]
+}

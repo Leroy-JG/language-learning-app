@@ -2,6 +2,9 @@ package io.github.leroyjg.arabe.engine
 
 import io.github.leroyjg.arabe.arabic.AnswerMatcher
 import io.github.leroyjg.arabe.arabic.ArabicScript
+import io.github.leroyjg.arabe.content.AnalysisScreen
+import io.github.leroyjg.arabe.content.AnalysisStep
+import io.github.leroyjg.arabe.content.AnalysisTarget
 import io.github.leroyjg.arabe.content.Audio
 import io.github.leroyjg.arabe.content.BuildScreen
 import io.github.leroyjg.arabe.content.Course
@@ -82,6 +85,30 @@ class PreparedTable(val screen: FillTableScreen) : PreparedExercise {
         results.any { it.verdict == AnswerMatcher.Verdict.CORRECT_WITH_REMARK } -> AnswerMatcher.Verdict.CORRECT_WITH_REMARK
         else -> AnswerMatcher.Verdict.CORRECT
     }
+}
+
+/**
+ * Analyse d'une phrase : les étapes de tous les mots, mises à la suite (mot après mot, étape après étape), chacune avec
+ * l'ordre dans lequel ses pastilles s'affichent. Une étape se corrige aussitôt, en une seule tentative.
+ */
+class PreparedAnalysis(val screen: AnalysisScreen, val orders: List<List<Int>>) : PreparedExercise {
+    class Entry(val target: Int, val stepInTarget: Int, val step: AnalysisStep)
+
+    /** Toutes les étapes, dans l'ordre où l'élève les rencontre. */
+    val steps: List<Entry> = screen.targets.flatMapIndexed { t, target -> target.steps.mapIndexed { s, step -> Entry(t, s, step) } }
+
+    /** Position affichée du bon choix de l'étape [stepIndex]. */
+    fun correctPosition(stepIndex: Int): Int = orders[stepIndex].indexOf(steps[stepIndex].step.answer)
+
+    /** La pastille affichée à la position [position] de l'étape [stepIndex]. */
+    fun chipAt(stepIndex: Int, position: Int) = steps[stepIndex].step.choices[orders[stepIndex][position]]
+
+    fun check(stepIndex: Int, position: Int): Boolean = orders[stepIndex].getOrNull(position) == steps[stepIndex].step.answer
+
+    fun target(stepIndex: Int): AnalysisTarget = screen.targets[steps[stepIndex].target]
+
+    /** Le mot de la phrase analysé à l'étape [stepIndex]. */
+    fun wordIndex(stepIndex: Int): Int = target(stepIndex).word
 }
 
 class PreparedTrueFalse(val screen: TrueFalseScreen) : PreparedExercise {
@@ -188,6 +215,14 @@ class ExerciseFactory(
     }
 
     fun table(screen: FillTableScreen) = PreparedTable(screen)
+
+    fun analysis(screen: AnalysisScreen): PreparedAnalysis = PreparedAnalysis(
+        screen,
+        screen.targets.flatMap { t -> t.steps }.map { step ->
+            val indices = step.choices.indices.toList()
+            if (screen.shuffle) indices.shuffled(random) else indices
+        },
+    )
 
     fun trueFalse(screen: TrueFalseScreen) = PreparedTrueFalse(screen)
 

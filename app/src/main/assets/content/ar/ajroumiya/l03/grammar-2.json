@@ -1,0 +1,121 @@
+{
+  "id": "ajroumiya.l03.grammar-2",
+  "type": "grammar",
+  "title": "Qui fait changer la fin ?",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l03.grammar-2#1",
+      "type": "tip",
+      "title": "L'agent",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans la définition, il y a un morceau qu'on n'a pas encore expliqué : {ar|لِاخْتِلَافِ الْعَوَامِلِ الدَّاخِلَةِ عَلَيْهَا}, « à cause des différents agents qui entrent sur eux »."
+        },
+        {
+          "type": "resume",
+          "ar": "وَالْعَامِلُ هُوَ كَلِمَةٌ تُؤَثِّرُ فِي إِعْرَابِ الْكَلِمَاتِ الْأُخْرَى.",
+          "fr": "L'agent est un mot qui agit sur l'iʿrāb des autres mots."
+        },
+        {
+          "type": "resume",
+          "ar": "تَغَيُّرُ آخِرِ الْكَلِمَةِ يَحْصُلُ بِسَبَبِ عَامِلٍ يَدْخُلُ عَلَيْهَا.",
+          "fr": "Le changement de la fin du mot a lieu à cause d'un agent qui entre sur lui."
+        },
+        {
+          "type": "paragraph",
+          "text": "Tu connais déjà l'agent depuis le tome 3 ({ar|عَامِلٌ}). Voici les trois phrases de {ar|زَيْدٌ} : à chaque fois, un autre agent a changé la fin de {ar|زَيْدٌ}."
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "L'agent", "Le mot dont la fin change"],
+          "rows": [
+            ["{ar|جَاءَ زَيْدٌ}", "{ar|جَاءَ}, un verbe", "{ar|زَيْدٌ}"],
+            ["{ar|ضَرَبْتُ زَيْدًا}", "{ar|ضَرَبْتُ}, un verbe", "{ar|زَيْدًا}"],
+            ["{ar|سَلَّمْتُ عَلَى زَيْدٍ}", "{ar|عَلَى}, une préposition", "{ar|زَيْدٍ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l03.grammar-2#2",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|جَاءَ زَيْدٌ}, quel mot est l'agent qui agit sur {ar|زَيْدٌ} ?" },
+      "choices": [ { "ar": "جَاءَ" }, { "ar": "زَيْدٌ" } ],
+      "answer": 0,
+      "explain": "{ar|جَاءَ}, le verbe, fait mettre {ar|زَيْدٌ} au nominatif."
+    },
+    {
+      "id": "ajroumiya.l03.grammar-2#3",
+      "type": "spot",
+      "instruction": "Touche l'agent qui met le nom au génitif.",
+      "words": ["سَلَّمْتُ", "عَلَى", "زَيْدٍ."],
+      "answers": [1],
+      "fr": "J'ai salué Zayd.",
+      "explain": "C'est la préposition {ar|عَلَى} qui met {ar|زَيْدٍ} au génitif."
+    },
+    {
+      "id": "ajroumiya.l03.grammar-2#4",
+      "type": "true_false",
+      "statement": { "fr": "Un agent est toujours un verbe." },
+      "answer": false,
+      "explain": "Non : dans {ar|سَلَّمْتُ عَلَى زَيْدٍ}, l'agent qui agit sur {ar|زَيْدٍ} est la préposition {ar|عَلَى}."
+    },
+    {
+      "id": "ajroumiya.l03.grammar-2#5",
+      "type": "tip",
+      "title": "Les sortes d'agents",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "الْعَوَامِلُ أَنْوَاعٌ، وَكُلُّ نَوْعٍ يُسَبِّبُ إِعْرَابًا مُخْتَلِفًا.",
+          "fr": "Les agents sont de plusieurs sortes, et chaque sorte cause un iʿrāb différent."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur en annonce **cinq sortes**. Il les verra l'une après l'autre dans les chapitres suivants : pour l'instant, retiens leurs noms."
+        },
+        {
+          "type": "table",
+          "header": ["Les cinq sortes d'agents", "En français"],
+          "rows": [
+            ["{ar|الْفِعْلُ}", "le verbe"],
+            ["{ar|الْمُبْتَدَأُ}", "le sujet de la phrase nominale"],
+            ["{ar|النَّوَاصِبُ}", "les outils qui mettent à l'accusatif"],
+            ["{ar|الْجَوَازِمُ}", "les outils qui mettent au jussif"],
+            ["{ar|حُرُوفُ الْجَرِّ}", "les prépositions"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l03.grammar-2#6",
+      "type": "sort",
+      "categories": [ { "ar": "الْفِعْلُ" }, { "ar": "حَرْفُ الْجَرِّ" } ],
+      "cards": [
+        { "ar": "ذَهَبَ", "category": 0 },
+        { "ar": "فِي", "category": 1 },
+        { "ar": "جَلَسَ", "category": 0 },
+        { "ar": "عَلَى", "category": 1 },
+        { "ar": "خَرَجَ", "category": 0 },
+        { "ar": "مِنْ", "category": 1 }
+      ],
+      "instruction": "Range chaque mot : est-ce un verbe ou une préposition ?",
+      "explain": "{ar|ذَهَبَ}, {ar|جَلَسَ}, {ar|خَرَجَ} sont des verbes ; {ar|فِي}, {ar|عَلَى}, {ar|مِنْ} sont des prépositions : deux sortes d'agents."
+    },
+    {
+      "id": "ajroumiya.l03.grammar-2#7",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|سَبَّبَ الْعَامِلُ إِعْرَابًا مُخْتَلِفًا} ?" },
+      "choices": [
+        { "fr": "L'agent a causé un iʿrāb différent" },
+        { "fr": "L'agent a supprimé l'iʿrāb" },
+        { "fr": "L'agent a lu l'iʿrāb" }
+      ],
+      "answer": 0,
+      "explain": "{ar|سَبَّبَ} : « il a causé » ; {ar|مُخْتَلِفٌ} : « différent »."
+    }
+  ]
+}

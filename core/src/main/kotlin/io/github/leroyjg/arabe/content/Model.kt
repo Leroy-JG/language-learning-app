@@ -310,6 +310,74 @@ data class FillTableScreen(
     val writableCount: Int get() = rows.sumOf { r -> r.cells.count { it.answers != null } }
 }
 
+/**
+ * Une pastille de l'écran d'analyse : le mot arabe vocalisé (fonction, cas, marque, cause…) et, en petit dessous, son
+ * français (facultatif, mais alors donné à toutes les pastilles de l'étape).
+ */
+@Serializable
+data class AnalysisChip(val ar: String, val fr: String? = null)
+
+/**
+ * Une étape de l'analyse d'un mot : une question ([ask], arabe vocalisé, français facultatif) et des pastilles
+ * ([choices], 2 à 5, une seule juste : [answer]). [lead] est le bout de formule qui précède la réponse dans la formule
+ * du professeur (`وَعَلَامَةُ رَفْعِهِ` avant la marque).
+ */
+@Serializable
+data class AnalysisStep(
+    val ask: AnalysisChip,
+    val choices: List<AnalysisChip>,
+    val answer: Int,
+    val lead: String? = null,
+)
+
+/**
+ * Un mot à analyser : son indice dans [AnalysisScreen.words], ses [steps] (dans l'ordre de la formule) et la
+ * traduction française de la formule complète ([fr], montrée sur le bouton « Traduire »).
+ */
+@Serializable
+data class AnalysisTarget(
+    val word: Int,
+    val steps: List<AnalysisStep>,
+    val fr: String,
+)
+
+/**
+ * Analyse d'une phrase (`إِعْرَابٌ`, cours Al-Ajroumiya) : la phrase s'affiche mot par mot et l'élève analyse 1 à 4 de
+ * ses mots, étape par étape (fonction, cas, marque, apparente ou sous-entendue, cause), en touchant des pastilles. Chaque
+ * étape se corrige aussitôt (une seule tentative) et la formule du professeur se construit sous la phrase :
+ * `مُوسَى : فَاعِلٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الْمُقَدَّرَةُ …`.
+ */
+@Serializable
+@SerialName("analysis")
+data class AnalysisScreen(
+    override val id: String,
+    /** Les mots de la phrase (arabe vocalisé), dans l'ordre de lecture. */
+    val words: List<String>,
+    /** Traduction française de la phrase. */
+    val fr: String,
+    val targets: List<AnalysisTarget>,
+    /** Pastilles mélangées à chaque passage (vrai par défaut) ; faux pour garder l'ordre écrit (les quatre cas, par exemple). */
+    val shuffle: Boolean = true,
+    override val instruction: String? = null,
+    override val instructionAr: String? = null,
+    override val context: ScreenContext? = null,
+    override val explain: String? = null,
+) : Exercise {
+    /** La phrase entière. */
+    val sentence: String get() = words.joinToString(" ")
+
+    /** Nombre d'étapes de tous les mots. */
+    val stepCount: Int get() = targets.sumOf { it.steps.size }
+
+    /** La formule d'un mot (la bonne), dans la forme du professeur : `mot : fonction cas وَعَلَامَةُ … marque…`. */
+    fun formula(target: AnalysisTarget): String = formula(target, target.steps.size)
+
+    /** Le début de la formule d'un mot : seulement les [done] premières étapes (celles déjà répondues). */
+    fun formula(target: AnalysisTarget, done: Int): String =
+        (listOf("${words.getOrElse(target.word) { "" }} :") + target.steps.take(done).flatMap { s -> listOfNotNull(s.lead, s.choices.getOrNull(s.answer)?.ar) })
+            .joinToString(" ")
+}
+
 @Serializable
 data class Statement(val fr: String, val ar: String? = null)
 

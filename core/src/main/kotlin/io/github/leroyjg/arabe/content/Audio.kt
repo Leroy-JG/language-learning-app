@@ -74,6 +74,10 @@ object Audio {
                     add(cell.answers?.firstOrNull())
                 }
             }
+            is AnalysisScreen -> {
+                add(screen.sentence)
+                screen.targets.forEach { add(screen.formula(it)) }
+            }
             is TrueFalseScreen -> add(screen.statement.ar)
             is QuestionScreen -> {
                 add(screen.prompt.ar)

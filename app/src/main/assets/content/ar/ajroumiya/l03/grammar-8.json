@@ -1,0 +1,164 @@
+{
+  "id": "ajroumiya.l03.grammar-8",
+  "type": "grammar",
+  "title": "Le bināʾ",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l03.grammar-8#1",
+      "type": "tip",
+      "title": "Le contraire de l'iʿrāb",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "يُقَابِلُ الْإِعْرَابَ الْبِنَاءُ.",
+          "fr": "Le bināʾ est le contraire de l'iʿrāb."
+        },
+        {
+          "type": "resume",
+          "ar": "الْبِنَاءُ لُغَةً: وَضْعُ شَيْءٍ عَلَى شَيْءٍ عَلَى جِهَةِ الثُّبُوتِ.",
+          "fr": "Au sens littéral, le bināʾ est le fait de poser une chose sur une autre de façon fixe."
+        },
+        {
+          "type": "paragraph",
+          "text": "Comme pour une construction : on pose les pierres, et elles ne bougent plus. Pour un mot, c'est sa dernière lettre qui ne bouge plus."
+        },
+        { "type": "paragraph", "text": "Voici le sens technique ({ar|اصْطِلَاحًا})." }
+      ]
+    },
+    { "id": "ajroumiya.l03.grammar-8#2", "type": "present", "item": "p:bina-def" },
+    {
+      "id": "ajroumiya.l03.grammar-8#3",
+      "type": "tip",
+      "title": "Des exemples de mots invariables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne six exemples. Ils ne changent pas de fin, quelle que soit la phrase :"
+        },
+        {
+          "type": "table",
+          "header": ["Le mot", "Sens"],
+          "rows": [
+            ["{ar|هٰذَا}", "ceci"],
+            ["{ar|أَنَا}", "moi"],
+            ["{ar|أَنْتِ}", "toi (féminin)"],
+            ["{ar|هٰذِهِ}", "celle-ci"],
+            ["{ar|نَحْنُ}", "nous"],
+            ["{ar|قَطُّ}", "jamais (au passé)"]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "وَيُقَالُ لِلْكَلِمَةِ فِي حَالِ الْبِنَاءِ: مَبْنِيَّةٌ.",
+          "fr": "On dit du mot, dans l'état de bināʾ : invariable."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l03.grammar-8#4",
+      "type": "tip",
+      "title": "Les quatre sortes de bināʾ",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un mot est invariable **sur** la voyelle (ou le sukūn) de sa dernière lettre : elle ne change jamais."
+        },
+        {
+          "type": "table",
+          "header": ["Il est invariable…", "Des exemples du professeur"],
+          "rows": [
+            ["{ar|عَلَى السُّكُونِ} : sur le sukūn", "{ar|قَدْ ، لَمْ ، هٰذَا}"],
+            ["{ar|عَلَى الْفَتْحِ} : sur la fatha", "{ar|أَنْتَ ، كَتَبَ}"],
+            ["{ar|عَلَى الْكَسْرِ} : sur la kasra", "{ar|أَنْتِ ، أَمْسِ}"],
+            ["{ar|عَلَى الضَّمِّ} : sur la damma", "{ar|نَحْنُ ، قَطُّ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "{ar|هٰذَا} est dit « sur le sukūn » : sa fin est un alif long, sans voyelle courte. Une voyelle courte, elle, est une fatha, une kasra ou une damma."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l03.grammar-8#5",
+      "type": "question",
+      "prompt": { "fr": "Sur quoi {ar|نَحْنُ} est-il invariable ?" },
+      "choices": [
+        { "ar": "عَلَى الضَّمِّ" },
+        { "ar": "عَلَى الْفَتْحِ" },
+        { "ar": "عَلَى الْكَسْرِ" },
+        { "ar": "عَلَى السُّكُونِ" }
+      ],
+      "answer": 0,
+      "explain": "La dernière lettre de {ar|نَحْنُ} porte toujours une damma."
+    },
+    {
+      "id": "ajroumiya.l03.grammar-8#6",
+      "type": "question",
+      "prompt": { "fr": "Sur quoi {ar|أَنْتِ} est-il invariable ?" },
+      "choices": [
+        { "ar": "عَلَى الْكَسْرِ" },
+        { "ar": "عَلَى الْفَتْحِ" },
+        { "ar": "عَلَى الضَّمِّ" },
+        { "ar": "عَلَى السُّكُونِ" }
+      ],
+      "answer": 0,
+      "explain": "Le pronom féminin {ar|أَنْتِ} finit par une kasra."
+    },
+    {
+      "id": "ajroumiya.l03.grammar-8#7",
+      "type": "question",
+      "prompt": { "fr": "Sur quoi {ar|كَتَبَ} est-il invariable ?" },
+      "choices": [
+        { "ar": "عَلَى الْفَتْحِ" },
+        { "ar": "عَلَى الْكَسْرِ" },
+        { "ar": "عَلَى الضَّمِّ" },
+        { "ar": "عَلَى السُّكُونِ" }
+      ],
+      "answer": 0,
+      "explain": "Le verbe au passé {ar|كَتَبَ} finit par une fatha."
+    },
+    {
+      "id": "ajroumiya.l03.grammar-8#8",
+      "type": "question",
+      "prompt": { "fr": "Sur quoi {ar|لَمْ} est-il invariable ?" },
+      "choices": [
+        { "ar": "عَلَى السُّكُونِ" },
+        { "ar": "عَلَى الْفَتْحِ" },
+        { "ar": "عَلَى الْكَسْرِ" },
+        { "ar": "عَلَى الضَّمِّ" }
+      ],
+      "answer": 0,
+      "explain": "La particule {ar|لَمْ} finit par un sukūn."
+    },
+    {
+      "id": "ajroumiya.l03.grammar-8#9",
+      "type": "tip",
+      "title": "Qu'est-ce qui est invariable ?",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "الْمَبْنِيَّاتُ: الْحُرُوفُ كُلُّهَا، وَالْفِعْلُ الْمَاضِي وَفِعْلُ الْأَمْرِ، وَبَعْضُ الْأَسْمَاءِ.",
+          "fr": "Les invariables : toutes les particules, le verbe au passé et l'impératif, et certains noms."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur cite sept sortes de noms invariables, celles que tu viens de revoir : les démonstratifs, les interrogatifs, les relatifs, le nombre composé, les noms de condition, certains adverbes et les pronoms."
+        },
+        {
+          "type": "note",
+          "text": "Le mot est {ar|بَعْضُ} : « certains » noms seulement. Un nom comme {ar|زَيْدٌ} est variable."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l03.grammar-8#10",
+      "type": "true_false",
+      "statement": { "fr": "Tous les noms sont invariables." },
+      "answer": false,
+      "explain": "Non : seulement certains ({ar|بَعْضُ الْأَسْمَاءِ}). {ar|زَيْدٌ}, {ar|كِتَابٌ} sont variables."
+    }
+  ]
+}

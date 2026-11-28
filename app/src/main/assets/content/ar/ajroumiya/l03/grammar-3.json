@@ -1,0 +1,111 @@
+{
+  "id": "ajroumiya.l03.grammar-3",
+  "type": "grammar",
+  "title": "Prononcé ou sous-entendu",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l03.grammar-3#1",
+      "type": "tip",
+      "title": "Deux sortes de changement",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre termine sa définition par {ar|لَفْظًا أَوْ تَقْدِيرًا}. Le professeur explique : le changement de la fin du mot est de **deux sortes**."
+        },
+        {
+          "type": "resume",
+          "ar": "هٰذَا التَّغْيِيرُ فِي آخِرِ الْكَلِمَاتِ عَلَى قِسْمَيْنِ.",
+          "fr": "Ce changement à la fin des mots est de deux sortes."
+        },
+        {
+          "type": "table",
+          "header": ["Le changement", "Ce qu'on entend", "Exemples du professeur"],
+          "rows": [
+            [
+              "{ar|لَفْظِيٌّ} : prononcé",
+              "on l'entend : il est apparent",
+              "{ar|جَاءَ زَيْدٌ ، ضَرَبْتُ زَيْدًا ، سَلَّمْتُ عَلَى زَيْدٍ}"
+            ],
+            [
+              "{ar|تَقْدِيرِيٌّ} : sous-entendu",
+              "on ne l'entend pas : il n'est pas apparent",
+              "{ar|جَاءَ مُوسَى ، ضَرَبْتُ مُوسَى ، سَلَّمْتُ عَلَى مُوسَى}"
+            ]
+          ]
+        }
+      ]
+    },
+    { "id": "ajroumiya.l03.grammar-3#2", "type": "present", "item": "p:taghyir-lafzi" },
+    { "id": "ajroumiya.l03.grammar-3#3", "type": "present", "item": "p:taghyir-taqdiri" },
+    {
+      "id": "ajroumiya.l03.grammar-3#4",
+      "type": "tip",
+      "title": "Entendre la différence",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans {ar|جَاءَ زَيْدٌ}, on entend la damma et le tanwin à la fin de {ar|زَيْدٌ} : c'est le cas de base. Dans {ar|جَاءَ مُوسَى}, le mot finit par un alif : on n'entend **aucune** voyelle, mais le mot est quand même au nominatif."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "جَاءَ زَيْدٌ", "fr": "Zayd est venu. On entend la damma." },
+              "to": { "ar": "جَاءَ مُوسَى", "fr": "Moïse est venu. On n'entend pas la damma." },
+              "label": "prononcé → sous-entendu"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "« Sous-entendu » ne veut pas dire « absent » : la damma de {ar|مُوسَى} existe dans l'analyse, on ne l'entend pas."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l03.grammar-3#5",
+      "type": "sort",
+      "categories": [ { "ar": "لَفْظِيٌّ" }, { "ar": "تَقْدِيرِيٌّ" } ],
+      "cards": [
+        { "ar": "جَاءَ زَيْدٌ", "category": 0 },
+        { "ar": "جَاءَ مُوسَى", "category": 1 },
+        { "ar": "ضَرَبْتُ زَيْدًا", "category": 0 },
+        { "ar": "ضَرَبْتُ مُوسَى", "category": 1 },
+        { "ar": "سَلَّمْتُ عَلَى زَيْدٍ", "category": 0 },
+        { "ar": "سَلَّمْتُ عَلَى مُوسَى", "category": 1 }
+      ],
+      "instruction": "Le changement de la fin est-il prononcé ou sous-entendu ?",
+      "instructionAr": "أَلَفْظِيٌّ هٰذَا التَّغْيِيرُ أَمْ تَقْدِيرِيٌّ؟",
+      "explain": "Avec {ar|زَيْدٌ}, on entend la voyelle de la fin : c'est prononcé. Avec {ar|مُوسَى}, aucune voyelle n'est entendue : c'est sous-entendu."
+    },
+    {
+      "id": "ajroumiya.l03.grammar-3#6",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|جَاءَ مُوسَى}, la damma de la fin est…" },
+      "choices": [
+        { "fr": "sous-entendue : on ne l'entend pas" },
+        { "fr": "prononcée : on l'entend" },
+        { "fr": "absente : le mot n'a pas d'iʿrāb" }
+      ],
+      "answer": 0,
+      "explain": "Le mot est au nominatif, mais la damma n'est pas prononcée : elle est sous-entendue."
+    },
+    {
+      "id": "ajroumiya.l03.grammar-3#7",
+      "type": "true_false",
+      "statement": { "fr": "{ar|لَفْظِيٌّ} veut dire « sous-entendu »." },
+      "answer": false,
+      "explain": "Non : {ar|لَفْظِيٌّ} veut dire « prononcé » ; le sous-entendu se dit {ar|تَقْدِيرِيٌّ}."
+    },
+    {
+      "id": "ajroumiya.l03.grammar-3#8",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces mots est le contraire de {ar|ظَاهِرٌ} (apparent) ?" },
+      "choices": [ { "ar": "غَيْرُ ظَاهِرٍ" }, { "ar": "لَفْظِيٌّ" } ],
+      "answer": 0,
+      "explain": "{ar|التَّغْيِيرُ التَّقْدِيرِيُّ} est {ar|غَيْرُ ظَاهِرٍ} : « non apparent »."
+    }
+  ]
+}

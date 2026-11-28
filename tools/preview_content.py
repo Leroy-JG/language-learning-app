@@ -179,6 +179,21 @@ def render_screen(sc, screens_by_id):
         body = (f'<div>Remplir le tableau (colonnes de droite à gauche)</div><table dir="rtl"><tr>{head}</tr>{trs}</table>'
                 + ('<div>🔒 voyelles obligatoires</div>' if sc.get("harakat") else "")
                 + (f'<div class="muted">💡 {fr(sc["hint"])}</div>' if sc.get("hint") else ""))
+    elif t == "analysis":
+        def chip(c):
+            return ar(c["ar"]) + (f' <span class="muted">({fr(c["fr"])})</span>' if c.get("fr") else "")
+        blocks = ""
+        for tg in sc["targets"]:
+            word = sc["words"][tg["word"]]
+            steps = ""
+            parts = [ar(word) + " :"]
+            for st in tg["steps"]:
+                lis = "".join(f'<li>{"✅ " if i == st["answer"] else ""}{chip(c)}</li>' for i, c in enumerate(st["choices"]))
+                steps += f'<div>{chip(st["ask"])}' + (f' <span class="muted">(avant : {ar(st["lead"])})</span>' if st.get("lead") else "") + f'</div><ul>{lis}</ul>'
+                if st.get("lead"): parts.append(ar(st["lead"]))
+                parts.append(ar(st["choices"][st["answer"]]["ar"]))
+            blocks += f'<div><strong>{ar(word)}</strong>{steps}<div dir="rtl">Formule : {" ".join(parts)}</div><div class="muted">{fr(tg["fr"])}</div></div>'
+        body = (f'<div>Analyse : <span dir="rtl">{" ".join(ar(w) for w in sc["words"])}</span> <span class="muted">({fr(sc["fr"])})</span></div>' + blocks)
     elif t == "true_false":
         st = sc["statement"]
         stxt = f'{ar(st["ar"])} <span class="muted">({fr(st["fr"])})</span>' if "ar" in st else fr(st["fr"])

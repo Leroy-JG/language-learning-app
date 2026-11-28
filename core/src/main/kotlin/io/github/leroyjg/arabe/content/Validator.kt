@@ -255,6 +255,7 @@ class Validator(
                 is OrderScreen -> checkOrder(w, screen)
                 is TypingScreen -> checkTyping(w, screen, pos)
                 is FillTableScreen -> checkFillTable(w, screen)
+                is AnalysisScreen -> checkAnalysis(w, screen)
                 is TrueFalseScreen -> {
                     fr("$w.statement.fr", screen.statement.fr)
                     screen.statement.ar?.let { ar("$w.statement.ar", it) }
@@ -524,6 +525,52 @@ class Validator(
             screen.hint?.let { fr("$w.hint", it) }
         }
 
+        fun checkAnalysis(w: String, screen: AnalysisScreen) {
+            if (screen.words.size !in 1..MAX_ANALYSIS_WORDS) err(w, "il faut 1 à $MAX_ANALYSIS_WORDS mots")
+            screen.words.forEachIndexed { i, word ->
+                ar("$w.words[$i]", word, playable = false)
+                if (word.none { ArabicScript.isLetter(it) } || word.any { it == ' ' }) err("$w.words[$i]", "un mot (sans espace) est attendu : « $word »")
+            }
+            ar("$w.sentence", screen.sentence)
+            fr("$w.fr", screen.fr)
+            if (screen.targets.size !in 1..MAX_ANALYSIS_TARGETS) err(w, "il faut 1 à $MAX_ANALYSIS_TARGETS mots à analyser")
+            if (screen.stepCount > MAX_ANALYSIS_STEPS) err(w, "au plus $MAX_ANALYSIS_STEPS étapes en tout")
+            val wordIndexes = screen.targets.map { it.word }
+            if (wordIndexes.any { it !in screen.words.indices }) err(w, "word hors bornes")
+            if (wordIndexes.zipWithNext().any { (a, b) -> a >= b }) err(w, "les mots à analyser sont dans l'ordre de la phrase, chacun une fois")
+            screen.targets.forEachIndexed { t, target ->
+                val tw = "$w.targets[$t]"
+                fr("$tw.fr", target.fr)
+                if (target.steps.size !in 2..MAX_ANALYSIS_STEPS_PER_TARGET) err(tw, "il faut 2 à $MAX_ANALYSIS_STEPS_PER_TARGET étapes par mot")
+                target.steps.forEachIndexed { s, step ->
+                    val sw = "$tw.steps[$s]"
+                    checkAnalysisChip("$sw.ask", step.ask)
+                    step.lead?.let { ar("$sw.lead", it, playable = false) }
+                    if (step.choices.size !in 2..MAX_ANALYSIS_CHOICES) err(sw, "il faut 2 à $MAX_ANALYSIS_CHOICES pastilles")
+                    step.choices.forEachIndexed { c, chip -> checkAnalysisChip("$sw.choices[$c]", chip) }
+                    if (step.choices.map { AnswerMatcher.prepare(it.ar) }.toSet().size != step.choices.size) err(sw, "pastilles en double (harakat compris)")
+                    if (step.choices.map { letters(it.ar) }.toSet().size != step.choices.size) {
+                        warn(sw, "deux pastilles ne diffèrent que par leurs voyelles")
+                    }
+                    val withFr = step.choices.count { it.fr != null }
+                    if (withFr != 0 && withFr != step.choices.size) err(sw, "le français est donné à toutes les pastilles de l'étape ou à aucune")
+                    if (step.answer !in step.choices.indices) err(sw, "answer hors bornes")
+                }
+            }
+            screen.targets.forEachIndexed { t, target ->
+                // La formule n'existe que si les réponses et le mot sont bien désignés (sinon les erreurs ci-dessus suffisent).
+                if (target.word in screen.words.indices && target.steps.all { it.answer in it.choices.indices }) {
+                    ar("$w.targets[$t].formula", screen.formula(target), vocalized = true)
+                }
+            }
+        }
+
+        fun checkAnalysisChip(where: String, chip: AnalysisChip) {
+            ar(where, chip.ar, playable = false)
+            if (chip.ar.none { ArabicScript.isLetter(it) }) err(where, "la pastille doit contenir au moins une lettre : « ${chip.ar} »")
+            chip.fr?.let { fr("$where.fr", it) }
+        }
+
         fun checkQuestion(w: String, screen: QuestionScreen, type: ActivityType) {
             val graded = type.isGraded
             txt("$w.prompt", screen.prompt, graded)
@@ -708,6 +755,13 @@ class Validator(
         const val MAX_TABLE_ROWS = 4
         const val MAX_TABLE_WRITABLE = 12
         const val MAX_POINTS = 20
+
+        /** Analyse d'une phrase : bornes (largeur d'un téléphone, durée d'un écran). */
+        const val MAX_ANALYSIS_WORDS = 8
+        const val MAX_ANALYSIS_TARGETS = 4
+        const val MAX_ANALYSIS_STEPS_PER_TARGET = 5
+        const val MAX_ANALYSIS_STEPS = 12
+        const val MAX_ANALYSIS_CHOICES = 5
         val CODE = Regex("[a-z0-9-]+")
         val ITEM_ID = Regex("[wp]:[a-z0-9-]+")
         val RATE = Regex("[+-]\\d{1,3}%")
@@ -726,6 +780,7 @@ class Validator(
             is OrderScreen -> "order"
             is TypingScreen -> "typing"
             is FillTableScreen -> "fill_table"
+            is AnalysisScreen -> "analysis"
             is TrueFalseScreen -> "true_false"
             is QuestionScreen -> "question"
             is MultiScreen -> "multi"

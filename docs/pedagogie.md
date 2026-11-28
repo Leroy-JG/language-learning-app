@@ -91,6 +91,7 @@ prime sur tout : un bel exercice faux est pire que pas d'exercice.
 | `build` | **orthographe** d'un mot nouveau | mots dont l'écriture surprend (alif long, ة, lettres proches) |
 | `typing` | produire de mémoire | fin d'activité, réponse à une question |
 | `fill_table` | **conjuguer, dériver** : écrire plusieurs formes d'un mot dans un tableau | cours de sarf : passé / présent / impératif / nom d'action, participes, mesure ; deux à quatre colonnes (voir `docs/content-format.md` § 9.16) |
+| `analysis` | **analyser une phrase** (`إِعْرَابٌ`) : fonction, cas, marque, apparente ou sous-entendue, cause, étape par étape | cours Al-Ajroumiya ; la formule du professeur se construit sous la phrase (voir `docs/content-format.md` § 9.17) |
 
 ---
 
