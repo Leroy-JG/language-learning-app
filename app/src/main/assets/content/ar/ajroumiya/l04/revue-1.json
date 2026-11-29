@@ -1,0 +1,112 @@
+{
+  "id": "ajroumiya.l04.revue-1",
+  "type": "review",
+  "title": "Les quatre cas : rappel",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l04.revue-1#1",
+      "type": "tip",
+      "title": "Ce que tu sais déjà",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le chapitre 3 s'est fini sur les **quatre iʿrāb**. Le professeur les reprend au début de ce cours : voici la phrase du livre, d'abord en arabe."
+        },
+        {
+          "type": "rappel",
+          "ar": "وَأَقْسَامُهُ أَرْبَعَةٌ: رَفْعٌ، وَنَصْبٌ، وَخَفْضٌ، وَجَزْمٌ. فَلِلْأَسْمَاءِ مِنْ ذَلِكَ: الرَّفْعُ، وَالنَّصْبُ، وَالْخَفْضُ، وَلَا جَزْمَ فِيهَا. وَلِلْأَفْعَالِ مِنْ ذَلِكَ: الرَّفْعُ، وَالنَّصْبُ، وَالْجَزْمُ، وَلَا خَفْضَ فِيهَا.",
+          "fr": "Ses parties sont quatre : le nominatif, l'accusatif, le génitif et le jussif. Les noms en ont le nominatif, l'accusatif et le génitif, et n'ont pas de jussif. Les verbes en ont le nominatif, l'accusatif et le jussif, et n'ont pas de génitif."
+        },
+        {
+          "type": "paragraph",
+          "text": "À chaque cas correspond une voyelle (ou le sukūn) : c'est sa **marque de base**."
+        },
+        {
+          "type": "table",
+          "header": ["Le cas", "Sa marque de base", "Il se trouve…"],
+          "rows": [
+            ["{ar|الرَّفْعُ}", "la damma ({ar|الضَّمَّةُ})", "sur un nom ou sur un verbe"],
+            ["{ar|النَّصْبُ}", "la fatha ({ar|الْفَتْحَةُ})", "sur un nom ou sur un verbe"],
+            ["{ar|الْجَرُّ}", "la kasra ({ar|الْكَسْرَةُ})", "sur un nom seulement"],
+            ["{ar|الْجَزْمُ}", "le sukūn ({ar|السُّكُونُ})", "sur un verbe seulement"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le livre dit {ar|الْخَفْضُ} pour le génitif ; le professeur dit ici {ar|الْجَرُّ}. C'est le même cas."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l04.revue-1#2",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la marque de base du nominatif ?" },
+      "choices": [ { "ar": "الضَّمَّةُ" }, { "ar": "الْفَتْحَةُ" }, { "ar": "الْكَسْرَةُ" } ],
+      "answer": 0,
+      "explain": "La damma ({ar|الضَّمَّةُ}) marque le nominatif ; la fatha marque l'accusatif et la kasra le génitif."
+    },
+    {
+      "id": "ajroumiya.l04.revue-1#3",
+      "type": "sort",
+      "categories": [
+        { "fr": "sur le nom et sur le verbe" },
+        { "fr": "sur le nom seulement" },
+        { "fr": "sur le verbe seulement" }
+      ],
+      "cards": [
+        { "ar": "الرَّفْعُ", "category": 0 },
+        { "ar": "النَّصْبُ", "category": 0 },
+        { "ar": "الْجَرُّ", "category": 1 },
+        { "ar": "الْجَزْمُ", "category": 2 }
+      ],
+      "instruction": "Ce cas se trouve-t-il sur un nom, sur un verbe ou sur les deux ?",
+      "explain": "Le nominatif et l'accusatif se trouvent sur les noms et sur les verbes. Le génitif est réservé au nom, le jussif au verbe : {ar|وَلَا جَزْمَ فِيهَا}, « il n'y a pas de jussif dans les noms »."
+    },
+    {
+      "id": "ajroumiya.l04.revue-1#4",
+      "type": "true_false",
+      "statement": { "fr": "Un nom peut être au jussif." },
+      "answer": false,
+      "explain": "Non : {ar|وَلَا جَزْمَ فِيهَا}, « il n'y a pas de jussif dans les noms ». Le jussif est réservé au verbe."
+    },
+    {
+      "id": "ajroumiya.l04.revue-1#5",
+      "type": "spot",
+      "instruction": "Touche le verbe au jussif.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الْمَجْزُومَ.",
+      "words": ["زَيْدٌ", "لَمْ", "يَكْتُبْ"],
+      "answers": [2],
+      "fr": "Zayd n'a pas écrit.",
+      "explain": "{ar|يَكْتُبْ} est au jussif après {ar|لَمْ} : sa fin porte un sukūn. {ar|زَيْدٌ} est un nom : il n'a pas de jussif."
+    },
+    {
+      "id": "ajroumiya.l04.revue-1#6",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|ضَرَبْتُ زَيْدًا}, quelle voyelle porte la fin de {ar|زَيْدًا} ?" },
+      "choices": [ { "fr": "la damma" }, { "fr": "la fatha" }, { "fr": "la kasra" } ],
+      "answer": 1,
+      "explain": "Après {ar|ضَرَبْتُ}, {ar|زَيْدًا} est le complément d'objet : il est à l'accusatif, avec une fatha (et le tanwin)."
+    },
+    {
+      "id": "ajroumiya.l04.revue-1#7",
+      "type": "spot",
+      "instruction": "Touche le nom au génitif.",
+      "instructionAr": "عَيِّنِ الِاسْمَ الْمَجْرُورَ.",
+      "words": ["ذَهَبَ", "زَيْدٌ", "إِلَى", "الْمَسْجِدِ."],
+      "answers": [3],
+      "fr": "Zayd est allé à la mosquée.",
+      "explain": "{ar|الْمَسْجِدِ} suit la préposition {ar|إِلَى} : il est au génitif, avec une kasra."
+    },
+    {
+      "id": "ajroumiya.l04.revue-1#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd est venu.",
+      "answers": ["جَاءَ زَيْدٌ", "زَيْدٌ جَاءَ"],
+      "explain": "{ar|زَيْدٌ} est le sujet : il est au nominatif, avec la damma."
+    }
+  ]
+}

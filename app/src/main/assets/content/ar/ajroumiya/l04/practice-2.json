@@ -1,0 +1,125 @@
+{
+  "id": "ajroumiya.l04.practice-2",
+  "type": "grammar",
+  "title": "Les quatre endroits : repérer",
+  "icon": "pen",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l04.practice-2#1",
+      "type": "sort",
+      "categories": [ { "fr": "le nom au singulier" }, { "fr": "le pluriel brisé" }, { "fr": "le pluriel féminin sain" } ],
+      "cards": [
+        { "ar": "زَيْدٌ", "category": 0 },
+        { "ar": "مُوسَى", "category": 0 },
+        { "ar": "الْكُتُبُ", "category": 1 },
+        { "ar": "الْأُسُودُ", "category": 1 },
+        { "ar": "الْمُسْلِمَاتُ", "category": 2 },
+        { "ar": "الطَّالِبَاتُ", "category": 2 }
+      ],
+      "instruction": "Dans quel endroit de la damma se trouve ce nom ?",
+      "explain": "{ar|زَيْدٌ} et {ar|مُوسَى} sont au singulier ; {ar|الْكُتُبُ} et {ar|الْأُسُودُ} sont des pluriels brisés ; {ar|الْمُسْلِمَاتُ} et {ar|الطَّالِبَاتُ} sont des pluriels féminins sains."
+    },
+    {
+      "id": "ajroumiya.l04.practice-2#2",
+      "type": "spot",
+      "instruction": "Touche le mot dont la marque du nominatif est la damma.",
+      "instructionAr": "عَيِّنِ الْكَلِمَةَ الَّتِي عَلَامَةُ رَفْعِهَا الضَّمَّةُ.",
+      "words": ["الطَّالِبَانِ", "وَالطَّالِبَاتُ", "فِي", "الْمَدْرَسَةِ."],
+      "answers": [1],
+      "fr": "Les deux étudiants et les étudiantes sont à l'école.",
+      "explain": "{ar|وَالطَّالِبَاتُ} est un pluriel féminin sain : damma. {ar|الطَّالِبَانِ} est un duel : alif. {ar|الْمَدْرَسَةِ} est au génitif."
+    },
+    {
+      "id": "ajroumiya.l04.practice-2#3",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|الطَّالِبَاتُ} a-t-il la damma ?" },
+      "choices": [
+        { "fr": "C'est un pluriel féminin sain au nominatif" },
+        { "fr": "C'est un nom au singulier au nominatif" },
+        { "fr": "C'est un présent sans rien de collé" }
+      ],
+      "answer": 0,
+      "explain": "{ar|الطَّالِبَاتُ} est le pluriel féminin sain de {ar|طَالِبَةٌ} : au nominatif, il prend la damma."
+    },
+    {
+      "id": "ajroumiya.l04.practice-2#4",
+      "type": "analysis",
+      "words": ["الْأُسُودُ", "فِي", "الْغَابَةِ"],
+      "fr": "Les lions sont dans la forêt.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْأُسُودُ} : sujet de la phrase nominale, au nominatif ; la marque de son nominatif est la damma apparente."
+        }
+      ],
+      "shuffle": false
+    },
+    {
+      "id": "ajroumiya.l04.practice-2#5",
+      "type": "question",
+      "prompt": { "fr": "Quel mot a une damma sous-entendue ?" },
+      "choices": [ { "ar": "مُوسَى" }, { "ar": "زَيْدٌ" }, { "ar": "الْكُتُبُ" } ],
+      "answer": 0,
+      "explain": "{ar|مُوسَى} finit par un alif : la damma est sous-entendue (impossibilité). {ar|زَيْدٌ} et {ar|الْكُتُبُ} montrent leur damma."
+    },
+    {
+      "id": "ajroumiya.l04.practice-2#6",
+      "type": "order",
+      "fr": "Les étudiantes sont à l'école.",
+      "answers": [["الطَّالِبَاتُ", "فِي", "الْمَدْرَسَةِ"]],
+      "punctuation": ".",
+      "explain": "{ar|الطَّالِبَاتُ فِي الْمَدْرَسَةِ} : le pluriel féminin sain au nominatif."
+    },
+    {
+      "id": "ajroumiya.l04.practice-2#7",
+      "type": "true_false",
+      "statement": { "fr": "La damma est la seule marque du nominatif." },
+      "answer": false,
+      "explain": "Non : il y a aussi le wāw, l'alif et le nūn, qui sont des marques de remplacement."
+    },
+    {
+      "id": "ajroumiya.l04.practice-2#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les livres sont dans la classe.",
+      "answers": ["الْكُتُبُ فِي الْفَصْلِ"],
+      "explain": "{ar|الْكُتُبُ فِي الْفَصْلِ} : l'exemple du professeur pour le pluriel brisé."
+    }
+  ]
+}
