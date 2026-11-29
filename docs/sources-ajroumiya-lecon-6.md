@@ -49,7 +49,7 @@ sur des mots déjà enseignés.
 - **Cartes nouvelles** : 3 mots (`w:nasib` « un outil de l'accusatif », `w:thabat` « le maintien », `w:ashbaha` « il a ressemblé à »), tous du texte du matn, et 6 phrases `p:`
   (décision 2 : le matn en cartes) : `p:nasb-alamat` (les cinq marques), `p:fatha-mawadi`, `p:alif-nasb`, `p:kasra-nasb`, `p:ya-nasb`, `p:nun-nasb`, **exactement comme sur les
   diapositives** (les virgules entre les éléments d'une liste sont celles du livre imprimé, comme aux chapitres 4 et 5). Le total des phrases en cartes passe à **39** pour 6 chapitres
-  (la décision 2 en prévoyait 20 à 40) : **à rediscuter avec l'utilisateur** avant les chapitres suivants (les chapitres 7 à 25 ont encore beaucoup de matn).
+  (la décision 2 en prévoyait 20 à 40) : **plafond levé le 29 novembre** (l'utilisateur a laissé le choix « le plus optimal, sans amoindrir le cours ») ; règle dans `docs/ajroumiya-vue-densemble.md` § 8 : chaque passage du matn est une carte, une définition du professeur seulement si c'est une formule courte à retenir mot pour mot.
 - **Terminologie** : « l'accusatif » (`النَّصْبُ`), « une marque de base / de remplacement », « le nom de `إِنَّ` » (`اِسْمُ إِنَّ`, déjà employé aux tomes 2 et 3), « le maintien / la suppression
   du nūn », « un outil de l'accusatif » (`نَاصِبٌ`, déjà `النَّوَاصِبُ` au tome 2), `نِيَابَةً عَنِ الْفَتْحَةِ` = « en remplacement de la fatha ».
 - **Écran « analyse »** : 35 écrans. Étapes : la fonction, le cas, la marque (`وَعَلَامَةُ نَصْبِهِ`), « apparente / sous-entendue » (pour la fatha et la kasra, pas pour l'alif, le yā' et le nūn, comme sur les
