@@ -1,0 +1,256 @@
+{
+  "id": "ajroumiya.r01.revue-4",
+  "type": "review",
+  "title": "Le wāw et l'alif : rappel",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.r01.revue-4#1",
+      "type": "tip",
+      "title": "Ce que tu sais déjà",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "وَأَمَّا الْوَاوُ فَتَكُونُ عَلَامَةً لِلرَّفْعِ فِي مَوْضِعَيْنِ: فِي جَمْعِ الْمُذَكَّرِ السَّالِمِ وَفِي الْأَسْمَاءِ الْخَمْسَةِ، وَهِيَ: أَبُوكَ وَأَخُوكَ وَحَمُوكَ وَفُوكَ وَذُو مَالٍ.",
+          "fr": "Quant au wāw, il est la marque du nominatif en deux endroits : dans le pluriel masculin sain et dans les cinq noms, qui sont : « ton père », « ton frère », « ton parent par alliance », « ta bouche » et « possesseur de biens »."
+        },
+        {
+          "type": "rappel",
+          "ar": "وَأَمَّا الْأَلِفُ فَتَكُونُ عَلَامَةً لِلرَّفْعِ فِي تَثْنِيَةِ الْأَسْمَاءِ خَاصَّةً.",
+          "fr": "Quant à l'alif, il est la marque du nominatif dans le duel des noms seulement."
+        },
+        {
+          "type": "table",
+          "header": ["Le mot", "Au nominatif", "Sa marque"],
+          "rows": [
+            ["le pluriel masculin sain", "{ar|الْمُسْلِمُونَ}", "le wāw"],
+            ["les cinq noms", "{ar|أَخُوكَ}", "le wāw"],
+            ["le duel", "{ar|الطَّالِبَانِ}", "l'alif"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.r01.revue-4#2",
+      "type": "question",
+      "prompt": { "fr": "Dans quels endroits le wāw est-il la marque du nominatif ?" },
+      "choices": [
+        { "fr": "le pluriel masculin sain et les cinq noms" },
+        { "fr": "le duel et les cinq verbes" },
+        { "fr": "le pluriel brisé et le duel" }
+      ],
+      "answer": 0,
+      "explain": "Le wāw remplace la damma dans le pluriel masculin sain et dans les cinq noms. Le duel prend l'alif ; les cinq verbes prennent le nūn."
+    },
+    {
+      "id": "ajroumiya.r01.revue-4#3",
+      "type": "sort",
+      "categories": [ { "fr": "le wāw" }, { "fr": "l'alif" } ],
+      "cards": [
+        { "ar": "مُدَرِّسُونَ", "category": 0 },
+        { "ar": "مُدَرِّسَانِ", "category": 1 },
+        { "ar": "حَمُوكَ", "category": 0 },
+        { "ar": "الطَّالِبَتَانِ", "category": 1 },
+        { "ar": "فُوكَ", "category": 0 },
+        { "ar": "الْمُسْلِمَانِ", "category": 1 }
+      ],
+      "instruction": "Le wāw ou l'alif ?",
+      "explain": "Le wāw : un pluriel masculin sain ({ar|مُدَرِّسُونَ}) ou l'un des cinq noms ({ar|حَمُوكَ}, {ar|فُوكَ}). L'alif : un duel ({ar|مُدَرِّسَانِ}, {ar|الطَّالِبَتَانِ}, {ar|الْمُسْلِمَانِ})."
+    },
+    {
+      "id": "ajroumiya.r01.revue-4#4",
+      "type": "true_false",
+      "statement": {
+        "fr": "Pour former un pluriel masculin sain, on ajoute à la fin du singulier un wāw et un nūn (ou un yā' et un nūn)."
+      },
+      "answer": true,
+      "explain": "C'est la définition du professeur : {ar|مُسْلِمٌ} fait {ar|مُسْلِمُونَ} ou {ar|مُسْلِمِينَ}."
+    },
+    {
+      "id": "ajroumiya.r01.revue-4#5",
+      "type": "question",
+      "prompt": { "fr": "Quelle forme est un pluriel masculin sain ?" },
+      "choices": [ { "ar": "مُسْلِمُونَ" }, { "ar": "كُتُبٌ" }, { "ar": "مُسْلِمَاتٌ" } ],
+      "answer": 0,
+      "explain": "{ar|مُسْلِمُونَ} a le wāw et le nūn. {ar|كُتُبٌ} est un pluriel brisé et {ar|مُسْلِمَاتٌ} un pluriel féminin sain."
+    },
+    {
+      "id": "ajroumiya.r01.revue-4#6",
+      "type": "tip",
+      "title": "Les cinq noms : les conditions",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Les cinq noms ne prennent le wāw que si **les conditions** sont réunies. Quand l'une manque, ils prennent la damma."
+        },
+        {
+          "type": "table",
+          "header": ["La condition", "L'arabe du professeur", "Ce qu'elle écarte"],
+          "rows": [
+            [
+              "le nom est au singulier",
+              "{ar|أَنْ تَكُونَ هٰذِهِ الْأَسْمَاءُ مُفْرَدَةً}",
+              "un duel ou un pluriel : {ar|أَخَوَانِ}, {ar|إِخْوَةٌ}, {ar|آبَاءٌ}"
+            ],
+            [
+              "le nom n'est pas un diminutif",
+              "{ar|أَنْ تَكُونَ مُكَبَّرَةً}",
+              "un diminutif : {ar|أُخَيٌّ}, {ar|أُبَيٌّ}"
+            ],
+            ["le nom est annexé", "{ar|أَنْ تَكُونَ مُضَافَةً}", "un nom seul : {ar|أَخٌ}, {ar|أَبٌ}, {ar|حَمٌ}"],
+            [
+              "il est annexé à autre chose que le yā' de « mon »",
+              "{ar|أَنْ تَكُونَ إِضَافَتُهَا إِلَى غَيْرِ يَاءِ الْمُتَكَلِّمِ}",
+              "un nom annexé à « mon » : {ar|أَخِي}, {ar|أَبِي}"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.r01.revue-4#7",
+      "type": "analysis",
+      "words": ["جَاءَ", "الْمُسْلِمُونَ"],
+      "fr": "Les musulmans sont venus.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْوَاوُ", "fr": "le wāw" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْأَلِفُ", "fr": "l'alif" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الضَّمَّةِ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            }
+          ],
+          "fr": "{ar|الْمُسْلِمُونَ} : sujet du verbe, au nominatif ; la marque de son nominatif est le wāw, en remplacement de la damma."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.r01.revue-4#8",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|جَاءَ أَخِي}, le nom {ar|أَخِي} prend le wāw." },
+      "answer": false,
+      "explain": "Non : {ar|أَخِي} est annexé au yā' de « mon ». Il prend la damma, sous-entendue."
+    },
+    {
+      "id": "ajroumiya.r01.revue-4#9",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|أُخَيُّ} n'a-t-il pas de wāw dans {ar|أُخَيُّ زَيْدٍ فِي الْفَصْلِ} ?" },
+      "choices": [ { "fr": "C'est un diminutif" }, { "fr": "Il est au pluriel" }, { "fr": "Il est annexé au yā' de « mon »" } ],
+      "answer": 0,
+      "explain": "{ar|أُخَيٌّ} est le diminutif de {ar|أَخٌ} : une condition générale manque (le nom ne doit pas être un diminutif)."
+    },
+    {
+      "id": "ajroumiya.r01.revue-4#10",
+      "type": "spot",
+      "instruction": "Touche le mot dont la marque du nominatif est le wāw.",
+      "instructionAr": "عَيِّنِ الْكَلِمَةَ الَّتِي عَلَامَةُ رَفْعِهَا الْوَاوُ.",
+      "words": ["الْمُدَرِّسُونَ", "وَالطَّالِبَانِ", "فِي", "الْمَسْجِدِ."],
+      "answers": [0],
+      "fr": "Les enseignants et les deux étudiants sont dans la mosquée.",
+      "explain": "{ar|الْمُدَرِّسُونَ} est un pluriel masculin sain : wāw. {ar|الطَّالِبَانِ} est un duel : alif."
+    },
+    {
+      "id": "ajroumiya.r01.revue-4#11",
+      "type": "analysis",
+      "words": ["جَاءَ", "الطَّالِبَانِ"],
+      "fr": "Les deux étudiants sont venus.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْأَلِفُ", "fr": "l'alif" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْوَاوُ", "fr": "le wāw" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الضَّمَّةِ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            }
+          ],
+          "fr": "{ar|الطَّالِبَانِ} : sujet du verbe, au nominatif ; la marque de son nominatif est l'alif, en remplacement de la damma."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.r01.revue-4#12",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la marque du nominatif de {ar|الطَّالِبَتَانِ} ?" },
+      "choices": [ { "ar": "الْأَلِفُ" }, { "ar": "الْوَاوُ" }, { "ar": "النُّونُ" } ],
+      "answer": 0,
+      "explain": "{ar|الطَّالِبَتَانِ} est un duel féminin : l'alif remplace la damma. Le nūn tient la place du tanwin."
+    },
+    {
+      "id": "ajroumiya.r01.revue-4#13",
+      "type": "true_false",
+      "statement": { "fr": "Le nūn de {ar|مُسْلِمَانِ} est la marque du nominatif." },
+      "answer": false,
+      "explain": "Non : la marque du nominatif est l'alif. Le nūn tient la place du tanwin du singulier."
+    }
+  ]
+}

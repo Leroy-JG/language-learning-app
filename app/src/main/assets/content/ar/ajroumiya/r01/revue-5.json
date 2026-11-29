@@ -1,0 +1,314 @@
+{
+  "id": "ajroumiya.r01.revue-5",
+  "type": "review",
+  "title": "Le nūn et les marques du nominatif : rappel",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.r01.revue-5#1",
+      "type": "tip",
+      "title": "Les cinq verbes",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "وَأَمَّا النُّونُ فَتَكُونُ عَلَامَةً لِلرَّفْعِ فِي الْفِعْلِ الْمُضَارِعِ إِذَا اتَّصَلَ بِهِ ضَمِيرُ تَثْنِيَةٍ أَوْ ضَمِيرُ جَمْعٍ أَوْ ضَمِيرُ الْمُؤَنَّثَةِ الْمُخَاطَبَةِ.",
+          "fr": "Quant au nūn, il est la marque du nominatif dans le verbe au présent quand s'y est joint un pronom du duel, un pronom du pluriel ou le pronom de la femme à qui l'on parle."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْأَفْعَالُ الْخَمْسَةُ كُلُّ فِعْلٍ مُضَارِعٍ اتَّصَلَ بِهِ أَلِفُ الِاثْنَيْنِ أَوْ وَاوُ الْجَمَاعَةِ أَوْ يَاءُ الْمُخَاطَبَةِ.",
+          "fr": "Les cinq verbes sont tout verbe au présent auquel s'est joint l'alif du duel, le wāw du groupe ou le yā' de celle à qui l'on parle."
+        },
+        {
+          "type": "table",
+          "header": ["La forme", "Son sens", "Ce qui s'est collé"],
+          "rows": [
+            ["{ar|يَكْتُبَانِ}", "ils deux écrivent", "l'alif du duel"],
+            ["{ar|تَكْتُبَانِ}", "vous deux écrivez", "l'alif du duel"],
+            ["{ar|يَكْتُبُونَ}", "ils écrivent", "le wāw du groupe"],
+            ["{ar|تَكْتُبُونَ}", "vous écrivez (des hommes)", "le wāw du groupe"],
+            ["{ar|تَكْتُبِينَ}", "tu écris (une femme)", "le yā' de la femme à qui l'on parle"]
+          ]
+        },
+        { "type": "note", "text": "Au nominatif, ces cinq verbes **gardent** leur nūn : c'est leur marque." }
+      ]
+    },
+    {
+      "id": "ajroumiya.r01.revue-5#2",
+      "type": "question",
+      "prompt": { "fr": "Que représente le yā' de {ar|تَكْتُبِينَ} ?" },
+      "choices": [
+        { "fr": "le pronom de celle à qui l'on parle" },
+        { "fr": "la marque du nominatif" },
+        { "fr": "la marque du génitif" }
+      ],
+      "answer": 0,
+      "explain": "Le yā' est le pronom sujet (la femme à qui l'on parle). La marque du nominatif est le nūn final."
+    },
+    {
+      "id": "ajroumiya.r01.revue-5#3",
+      "type": "spot",
+      "instruction": "Touche le verbe dont la marque du nominatif est le maintien du nūn.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي عَلَامَةُ رَفْعِهِ ثُبُوتُ النُّونِ.",
+      "words": ["زَيْدٌ", "يَجْلِسُ", "وَهُمَا", "يَجْلِسَانِ"],
+      "answers": [3],
+      "fr": "Zayd s'assoit et eux deux s'assoient.",
+      "explain": "{ar|يَجْلِسَانِ} porte l'alif du duel : sa marque est le nūn. {ar|يَجْلِسُ} n'a rien de collé : damma."
+    },
+    {
+      "id": "ajroumiya.r01.revue-5#4",
+      "type": "analysis",
+      "words": ["الطَّالِبَانِ", "يَكْتُبَانِ", "وَزَيْدٌ", "يَكْتُبُ"],
+      "fr": "Les deux étudiants écrivent et Zayd écrit.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "اِسْمٌ", "fr": "nom" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْزُومٌ", "fr": "jussif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "ثُبُوتُ النُّونِ", "fr": "le maintien du nūn" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "حَذْفُ النُّونِ", "fr": "la chute du nūn" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "الْأَفْعَالِ الْخَمْسَةِ", "fr": "les cinq verbes" },
+                { "ar": "الْأَسْمَاءِ الْخَمْسَةِ", "fr": "les cinq noms" },
+                { "ar": "الْمَبْنِيَّاتِ", "fr": "les mots invariables" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ مِنَ"
+            }
+          ],
+          "fr": "{ar|يَكْتُبَانِ} : verbe au présent, au nominatif ; la marque de son nominatif est le maintien du nūn, parce qu'il fait partie des cinq verbes."
+        },
+        {
+          "word": 3,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "اِسْمٌ", "fr": "nom" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْزُومٌ", "fr": "jussif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "السُّكُونُ", "fr": "le sukūn" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|يَكْتُبُ} : verbe au présent, au nominatif ; la marque de son nominatif est la damma apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.r01.revue-5#5",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|يَكْتُبْنَ} n'est-il pas l'un des cinq verbes ?" },
+      "choices": [
+        { "fr": "Son nūn est le pronom des femmes : le verbe est invariable" },
+        { "fr": "Il est au passé" },
+        { "fr": "Il est au duel" }
+      ],
+      "answer": 0,
+      "explain": "Dans {ar|يَكْتُبْنَ}, le nūn est le sujet (les femmes), pas une marque : le verbe ne change pas de forme."
+    },
+    {
+      "id": "ajroumiya.r01.revue-5#6",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|تَذْهَبِينَ}, le yā' est la marque du nominatif." },
+      "answer": false,
+      "explain": "Non : le yā' est le pronom de celle à qui l'on parle (le sujet). La marque du nominatif est le nūn."
+    },
+    {
+      "id": "ajroumiya.r01.revue-5#7",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "{0} إِلَى الْمَسْجِدِ.",
+      "answers": ["يَذْهَبُونَ"],
+      "fr": "Ils vont à la mosquée.",
+      "hint": "Écris le présent de {ar|ذَهَبَ} pour « ils » (des hommes).",
+      "explain": "{ar|يَذْهَبُونَ} : le wāw du groupe, et le nūn comme marque du nominatif."
+    },
+    {
+      "id": "ajroumiya.r01.revue-5#8",
+      "type": "sort",
+      "categories": [ { "fr": "la damma" }, { "fr": "une lettre du nom (wāw ou alif)" }, { "fr": "le nūn du verbe" } ],
+      "cards": [
+        { "ar": "كِتَابٌ", "category": 0 },
+        { "ar": "مُسْلِمُونَ", "category": 1 },
+        { "ar": "طَالِبَانِ", "category": 1 },
+        { "ar": "يَكْتُبُونَ", "category": 2 },
+        { "ar": "أَخُوكَ", "category": 1 },
+        { "ar": "يَكْتُبُ", "category": 0 }
+      ],
+      "instruction": "Quelle marque du nominatif ?",
+      "instructionAr": "مَا عَلَامَةُ الرَّفْعِ؟",
+      "explain": "La damma : {ar|كِتَابٌ} et {ar|يَكْتُبُ}. Une lettre du nom : {ar|مُسْلِمُونَ} et {ar|أَخُوكَ} (wāw), {ar|طَالِبَانِ} (alif). Le nūn : {ar|يَكْتُبُونَ}, un des cinq verbes."
+    },
+    {
+      "id": "ajroumiya.r01.revue-5#9",
+      "type": "analysis",
+      "words": ["الْمُسْلِمُونَ", "يَكْتُبُونَ"],
+      "fr": "Les musulmans écrivent.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْوَاوُ", "fr": "le wāw" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْأَلِفُ", "fr": "l'alif" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الضَّمَّةِ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            }
+          ],
+          "fr": "{ar|الْمُسْلِمُونَ} : sujet de la phrase nominale, au nominatif ; la marque de son nominatif est le wāw, en remplacement de la damma."
+        },
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "اِسْمٌ", "fr": "nom" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْزُومٌ", "fr": "jussif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "ثُبُوتُ النُّونِ", "fr": "le maintien du nūn" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "حَذْفُ النُّونِ", "fr": "la chute du nūn" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "الْأَفْعَالِ الْخَمْسَةِ", "fr": "les cinq verbes" },
+                { "ar": "الْأَسْمَاءِ الْخَمْسَةِ", "fr": "les cinq noms" },
+                { "ar": "الْمَبْنِيَّاتِ", "fr": "les mots invariables" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ مِنَ"
+            }
+          ],
+          "fr": "{ar|يَكْتُبُونَ} : verbe au présent, au nominatif ; la marque de son nominatif est le maintien du nūn, parce qu'il fait partie des cinq verbes."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.r01.revue-5#10",
+      "type": "question",
+      "prompt": { "fr": "Laquelle de ces formes a pour marque du nominatif le nūn ?" },
+      "choices": [ { "ar": "يَكْتُبَانِ" }, { "ar": "طَالِبَانِ" }, { "ar": "مُسْلِمُونَ" } ],
+      "answer": 0,
+      "explain": "{ar|يَكْتُبَانِ} est un des cinq verbes : maintien du nūn. Le nūn de {ar|طَالِبَانِ} remplace le tanwin ; la marque du duel est l'alif."
+    },
+    {
+      "id": "ajroumiya.r01.revue-5#11",
+      "type": "true_false",
+      "statement": { "fr": "Le duel d'un nom et le duel d'un verbe ont la même marque du nominatif." },
+      "answer": false,
+      "explain": "Non : le duel d'un nom ({ar|طَالِبَانِ}) prend l'alif ; le duel d'un verbe ({ar|يَكْتُبَانِ}) prend le nūn."
+    },
+    {
+      "id": "ajroumiya.r01.revue-5#12",
+      "type": "order",
+      "fr": "Les musulmans écrivent.",
+      "answers": [["الْمُسْلِمُونَ", "يَكْتُبُونَ"]],
+      "punctuation": "."
+    }
+  ]
+}

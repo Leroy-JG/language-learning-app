@@ -523,6 +523,13 @@ Niveau, plan et outils sont en place (niveau **vide** tant qu'aucun chapitre n'e
 - **Tableaux à remplir `fill_table`** : utilisables dans ce cours pour produire les trois cas d'un mot (la première colonne est le nominatif, donnée) ; au plus 4 lignes et 12 cases.
 - **Outils hors dépôt** (scratchpad, `ch9/`) : `base.py` (arabe entre « » converti en `{ar|…}`, `T`, `jazm`), `items.py`, `s1.py` à `s5.py` (`s5.py` écrit le bilan et `chapter.json`), `build.sh` (supprime les JSON, relance tout, puis `consignes_arabes.py l09 --ecrire --remplacer`), `known.py`, `rythme.py`. **Ne pas lancer `build.sh` pendant qu'un relecteur lit le dossier.**
 
+## 2 tricies sexies. Cours bonus de grammaire, `r01` d'`ajroumiya` (une révision de bloc, sans PDF) : méthode
+
+- **Pas de PDF** : une révision de bloc (`r01`, `r02`, `r03`) a `lecons: []` dans le plan ; ne rien chercher sur Drive (le dossier ne contient que les 46 leçons et la compilation « Complet »). Elle s'écrit à partir des chapitres déjà publiés.
+- **Que des `review`** : aucun `present`, aucune carte, aucun `grammar`, `items.json` vide. Les exercices sont **recopiés d'écrans déjà publiés et relus** (quiz, practice) par un petit script hors dépôt (`B(chapitre, fichier, numéro)` : charge l'écran, retire son `id`, refuse tout écran avec `item` / `items`) ; les rappels d'ouverture sont des blocs `rappel` dont l'arabe et le français viennent **des cartes `p:` des `items.json`** (`R("p:…")`, jamais retapés) et des tableaux recopiés des astuces (`TBL(chapitre, fichier, écran, k)`).
+- **Écrans nouveaux** : seulement quelques vrai/faux, trous, tris ou ordres sur des notions du bloc, jamais une nouvelle notion ; les relecteurs les lisent avec une attention particulière.
+- **Contrôles** : `consignes_arabes.py rNN --ecrire --remplacer`, rythme (jamais trois exercices du même type d'affilée : un `quiz` de recopies les a faits à la première version), `./gradlew -p core test validateContent`, trois relecteurs (arabe, exercices, français et couverture). Modèle : `docs/sources-ajroumiya-revision-1.md`.
+
 ## 3. Vérifications automatiques
 
 ```

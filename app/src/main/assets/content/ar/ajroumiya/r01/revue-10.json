@@ -1,0 +1,211 @@
+{
+  "id": "ajroumiya.r01.revue-10",
+  "type": "review",
+  "title": "Le jussif : rappel",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.r01.revue-10#1",
+      "type": "tip",
+      "title": "Les deux marques du jussif",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "لِلْجَزْمِ عَلَامَتَانِ: السُّكُونُ وَالْحَذْفُ.",
+          "fr": "Le jussif a deux marques : le sukūn et la suppression."
+        },
+        {
+          "type": "rappel",
+          "ar": "فَأَمَّا السُّكُونُ فَيَكُونُ عَلَامَةً لِلْجَزْمِ فِي الْفِعْلِ الْمُضَارِعِ الصَّحِيحِ الْآخِرِ.",
+          "fr": "Quant au sukūn, il est la marque du jussif dans le verbe au présent à finale saine."
+        },
+        {
+          "type": "rappel",
+          "ar": "وَأَمَّا الْحَذْفُ فَيَكُونُ عَلَامَةً لِلْجَزْمِ فِي الْفِعْلِ الْمُضَارِعِ الْمُعْتَلِّ الْآخِرِ وَفِي الْأَفْعَالِ الْخَمْسَةِ الَّتِي رَفْعُهَا بِثَبَاتِ النُّونِ.",
+          "fr": "Quant à la suppression, elle est la marque du jussif dans le verbe au présent à finale défectueuse et dans les cinq verbes dont le nominatif est marqué par le maintien du nūn."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.r01.revue-10#2",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la marque du jussif d'un verbe au présent à finale saine, sans rien de collé à la fin ?" },
+      "choices": [
+        { "fr": "le sukūn" },
+        { "fr": "la suppression de la lettre défectueuse" },
+        { "fr": "la suppression du nūn" }
+      ],
+      "answer": 0,
+      "explain": "Le sukūn : {ar|لَمْ يَكْتُبْ}. C'est la marque de base du jussif."
+    },
+    {
+      "id": "ajroumiya.r01.revue-10#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la marque du jussif de {ar|يَدْعُو} après {ar|لَمْ} ?" },
+      "choices": [
+        { "fr": "la suppression de la lettre défectueuse" },
+        { "fr": "le sukūn" },
+        { "fr": "la suppression du nūn" }
+      ],
+      "answer": 0,
+      "explain": "{ar|يَدْعُو} est à finale défectueuse : le wāw tombe, {ar|لَمْ يَدْعُ}."
+    },
+    {
+      "id": "ajroumiya.r01.revue-10#4",
+      "type": "true_false",
+      "statement": { "fr": "Au jussif, les cinq verbes gardent leur nūn." },
+      "answer": false,
+      "explain": "Non : leur nūn tombe au jussif, comme à l'accusatif ({ar|لَمْ يَكْتُبُوا})."
+    },
+    {
+      "id": "ajroumiya.r01.revue-10#5",
+      "type": "sort",
+      "categories": [
+        { "fr": "le sukūn" },
+        { "fr": "la suppression de la lettre défectueuse" },
+        { "fr": "la suppression du nūn" }
+      ],
+      "cards": [
+        { "ar": "لَمْ يَفْتَحْ خَالِدٌ", "category": 0 },
+        { "ar": "لَمْ يَخْرُجْ زَيْدٌ", "category": 0 },
+        { "ar": "لَمْ يَبْقَ خَالِدٌ", "category": 1 },
+        { "ar": "لَمْ يَجْرِ زَيْدٌ", "category": 1 },
+        { "ar": "لَمْ تَخْرُجُوا", "category": 2 },
+        { "ar": "لَمْ يَفْتَحَا", "category": 2 }
+      ],
+      "instruction": "Quelle est la marque du jussif de ce verbe ?",
+      "instructionAr": "مَا عَلَامَةُ جَزْمِ هٰذَا الْفِعْلِ؟",
+      "explain": "Sain : le sukūn. Finale défectueuse : la lettre défectueuse tombe. Les cinq verbes : le nūn tombe."
+    },
+    {
+      "id": "ajroumiya.r01.revue-10#6",
+      "type": "analysis",
+      "words": ["لَمْ", "يَخْرُجْ", "زَيْدٌ"],
+      "fr": "Zayd n'est pas sorti.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "اِسْمٌ", "fr": "nom" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْزُومٌ", "fr": "jussif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "السُّكُونُ", "fr": "le sukūn" },
+                { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" },
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَزْمِهِ"
+            }
+          ],
+          "fr": "{ar|يَخْرُجْ} : verbe au présent, au jussif ; la marque de son jussif est le sukūn."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.r01.revue-10#7",
+      "type": "spot",
+      "instruction": "Touche le verbe dont la marque du jussif est le sukūn.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي عَلَامَةُ جَزْمِهِ السُّكُونُ.",
+      "words": ["لَمْ", "يَدْخُلْ", "زَيْدٌ", "وَلَمْ", "يَجْرِ", "خَالِدٌ."],
+      "answers": [1],
+      "fr": "Zayd n'est pas entré et Khālid n'a pas couru.",
+      "explain": "{ar|يَدْخُلْ} est à finale saine : sa marque est le sukūn. {ar|يَجْرِ} a perdu sa lettre défectueuse."
+    },
+    {
+      "id": "ajroumiya.r01.revue-10#8",
+      "type": "question",
+      "prompt": { "fr": "Dans quelle phrase la marque du jussif est-elle la suppression du nūn ?" },
+      "choices": [ { "ar": "لَمْ يَكْتُبْ زَيْدٌ" }, { "ar": "لَمْ يَدْعُ زَيْدٌ" }, { "ar": "لَمْ يَكْتُبَا" } ],
+      "answer": 2,
+      "explain": "{ar|لَمْ يَكْتُبَا} : le verbe {ar|يَكْتُبَانِ} a perdu son nūn. Dans {ar|لَمْ يَكْتُبْ} la marque est le sukūn ; dans {ar|لَمْ يَدْعُ} c'est la suppression de la lettre défectueuse."
+    },
+    {
+      "id": "ajroumiya.r01.revue-10#9",
+      "type": "analysis",
+      "words": ["لَمْ", "يَبْقَ", "زَيْدٌ"],
+      "fr": "Zayd n'est pas resté.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "اِسْمٌ", "fr": "nom" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْزُومٌ", "fr": "jussif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" },
+                { "ar": "السُّكُونُ", "fr": "le sukūn" },
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَزْمِهِ"
+            }
+          ],
+          "fr": "{ar|يَبْقَ} : verbe au présent, au jussif ; la marque de son jussif est la suppression de la lettre défectueuse."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.r01.revue-10#10",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "أَنْتُمْ لَمْ {0}.",
+      "answers": ["تَخْرُجُوا"],
+      "fr": "Vous (des hommes) n'êtes pas sortis.",
+      "hint": "Le présent {ar|تَخْرُجُونَ}, mis au jussif.",
+      "explain": "Les cinq verbes perdent leur nūn au jussif : {ar|تَخْرُجُونَ} devient {ar|تَخْرُجُوا}."
+    },
+    {
+      "id": "ajroumiya.r01.revue-10#11",
+      "type": "order",
+      "fr": "Khālid n'est pas encore sorti.",
+      "answers": [["لَمَّا", "يَخْرُجْ", "خَالِدٌ"], ["خَالِدٌ", "لَمَّا", "يَخْرُجْ"]],
+      "punctuation": ".",
+      "explain": "{ar|لَمَّا} (« pas encore ») + le présent au jussif {ar|يَخْرُجْ} + le sujet."
+    },
+    {
+      "id": "ajroumiya.r01.revue-10#12",
+      "type": "true_false",
+      "statement": {
+        "fr": "Les trois cas du jussif (le sukūn, la suppression de la lettre défectueuse et celle du nūn) concernent tous le verbe au présent."
+      },
+      "answer": true,
+      "explain": "Oui : le sukūn, la suppression de la lettre défectueuse et la suppression du nūn marquent le jussif du présent. Les noms n'ont pas de jussif."
+    }
+  ]
+}
