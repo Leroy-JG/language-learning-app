@@ -1,0 +1,259 @@
+{
+  "id": "ajroumiya.l05.grammar-6",
+  "type": "grammar",
+  "title": "Les deux conditions particulières",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l05.grammar-6#1",
+      "type": "tip",
+      "title": "Deux conditions pour deux noms",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur ajoute deux **conditions particulières** : chacune ne vaut que pour un des cinq noms."
+        },
+        {
+          "type": "table",
+          "header": ["Le nom", "La condition (en arabe)", "Ce qu'elle écarte"],
+          "rows": [
+            [
+              "{ar|ذُو}",
+              "{ar|أَنْ تَكُونَ كَلِمَةُ ذُو بِمَعْنَى صَاحِبٍ}",
+              "{ar|ذُو} relatif ({ar|ذُو الْمَوْصُولَةُ}), invariable d'après le professeur : {ar|زَيْدٌ ذُو يَكْتُبُ}"
+            ],
+            [
+              "{ar|فُو}",
+              "{ar|أَنْ تَكُونَ كَلِمَةُ فُوكَ مُجَرَّدَةً مِنَ الْمِيمِ}",
+              "{ar|فَمٌ}, avec un mīm : {ar|فَمُكَ كَبِيرٌ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans le parler de la tribu de Ṭayyiʾ, {ar|ذُو} veut dire « celui qui » ({ar|الَّذِي}) : il n'est plus l'un des cinq noms et ne change en général pas de forme."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Quand {ar|ذُو} veut dire « possesseur de », il est toujours annexé à un nom (comme {ar|ذُو مَالٍ} ou {ar|ذُو عِلْمٍ}), jamais à un pronom : on ne dit pas {ar|ذُوكَ}."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l05.grammar-6#2", "type": "present", "item": "w:shurut-khassa" },
+    {
+      "id": "ajroumiya.l05.grammar-6#3",
+      "type": "sort",
+      "categories": [ { "fr": "générale" }, { "fr": "particulière" } ],
+      "cards": [
+        { "fr": "le nom est au singulier", "category": 0 },
+        { "fr": "{ar|ذُو} veut dire « possesseur de »", "category": 1 },
+        { "fr": "le nom n'est pas un diminutif", "category": 0 },
+        { "fr": "{ar|فُو} s'écrit sans {ar|م}", "category": 1 },
+        { "fr": "le nom est annexé", "category": 0 },
+        { "fr": "il est annexé à autre chose que le yā' de « mon »", "category": 0 }
+      ],
+      "instruction": "Cette condition est-elle générale ou particulière ?",
+      "instructionAr": "أَهٰذَا الشَّرْطُ عَامٌّ أَمْ خَاصٌّ؟",
+      "explain": "Les quatre premières conditions valent pour les cinq noms. Les deux autres ne valent que pour un nom chacune : {ar|ذُو} et {ar|فُو}."
+    },
+    {
+      "id": "ajroumiya.l05.grammar-6#4",
+      "type": "tip",
+      "title": "Quand tout est réuni",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand toutes les conditions sont réunies, le nom garde ses lettres. Voici les exemples du professeur, un pour chacun des cinq noms."
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "Le nom", "Le sens"],
+          "rows": [
+            ["{ar|أَبُوكَ قَادِمٌ.}", "{ar|أَبُوكَ}", "Ton père arrive."],
+            ["{ar|أَخُوكَ عَالِمٌ.}", "{ar|أَخُوكَ}", "Ton frère est un savant."],
+            ["{ar|حَمُوكَ غَنِيٌّ.}", "{ar|حَمُوكَ}", "Ton parent par alliance est riche."],
+            ["{ar|فُوكَ جَمِيلٌ.}", "{ar|فُوكَ}", "Ta bouche est belle."],
+            ["{ar|زَيْدٌ ذُو عِلْمٍ.}", "{ar|ذُو}", "Zayd est un homme de science."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l05.grammar-6#5",
+      "type": "analysis",
+      "words": ["أَخُوكَ", "عَالِمٌ"],
+      "fr": "Ton frère est un savant.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْوَاوُ", "fr": "le wāw" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْأَلِفُ", "fr": "l'alif" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الضَّمَّةِ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            }
+          ],
+          "fr": "{ar|أَخُوكَ} : sujet de la phrase nominale, au nominatif ; la marque de son nominatif est le wāw, en remplacement de la damma."
+        },
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "خَبَرٌ", "fr": "prédicat" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|عَالِمٌ} : prédicat, au nominatif ; la marque de son nominatif est la damma apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l05.grammar-6#6",
+      "type": "analysis",
+      "words": ["زَيْدٌ", "ذُو", "عِلْمٍ"],
+      "fr": "Zayd est un homme de science.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "خَبَرٌ", "fr": "prédicat" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْوَاوُ", "fr": "le wāw" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْأَلِفُ", "fr": "l'alif" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الضَّمَّةِ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            }
+          ],
+          "fr": "{ar|ذُو} : prédicat, au nominatif ; la marque de son nominatif est le wāw, en remplacement de la damma."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l05.grammar-6#7",
+      "type": "question",
+      "prompt": { "fr": "Dans laquelle de ces phrases {ar|ذُو} est-il l'un des cinq noms (« possesseur de ») ?" },
+      "choices": [ { "ar": "زَيْدٌ ذُو عِلْمٍ" }, { "ar": "زَيْدٌ ذُو يَكْتُبُ" } ],
+      "answer": 0,
+      "explain": "{ar|ذُو عِلْمٍ} : « possesseur de science ». Dans {ar|ذُو يَكْتُبُ}, {ar|ذُو} veut dire « celui qui » (parler de Ṭayyiʾ) : ce n'est pas l'un des cinq noms."
+    },
+    {
+      "id": "ajroumiya.l05.grammar-6#8",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|زَيْدٌ ذُو عِلْمٍ}, le mot {ar|ذُو} veut dire « celui qui »." },
+      "answer": false,
+      "explain": "Non : ici {ar|ذُو} veut dire « possesseur de » ({ar|ذُو عِلْمٍ}, « qui a de la science »)."
+    },
+    {
+      "id": "ajroumiya.l05.grammar-6#9",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|فَمُكَ كَبِيرٌ}, quelle est la marque du nominatif de {ar|فَمُكَ} ?" },
+      "choices": [ { "fr": "la damma" }, { "fr": "le wāw" }, { "fr": "l'alif" } ],
+      "answer": 0,
+      "explain": "{ar|فَمٌ} avec un mīm est un nom ordinaire : sa marque du nominatif est la damma. Seul {ar|فُو}, sans mīm, prend le wāw."
+    },
+    {
+      "id": "ajroumiya.l05.grammar-6#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ton frère est riche (utilise {ar|غَنِيٌّ}).",
+      "answers": ["أَخُوكَ غَنِيٌّ"],
+      "explain": "{ar|أَخُوكَ} est le sujet, au nominatif avec le wāw ; {ar|غَنِيٌّ} est le prédicat, avec la damma."
+    }
+  ]
+}

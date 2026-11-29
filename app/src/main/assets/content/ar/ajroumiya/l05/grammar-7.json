@@ -1,0 +1,249 @@
+{
+  "id": "ajroumiya.l05.grammar-7",
+  "type": "grammar",
+  "title": "L'alif : le duel",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l05.grammar-7#1",
+      "type": "tip",
+      "title": "Le livre : l'alif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Deuxième marque de remplacement : l'**alif**. Voici la phrase du professeur, d'abord en arabe."
+        },
+        {
+          "type": "resume",
+          "ar": "الْأَلِفُ تَنُوبُ عَنِ الضَّمَّةِ فِي مَوْضِعٍ وَاحِدٍ: الْمُثَنَّى.",
+          "fr": "L'alif remplace la damma en un seul endroit : le duel."
+        },
+        { "type": "example", "ar": "الْمُسْلِمَانِ", "fr": "les deux musulmans (au nominatif)" },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le livre dit {ar|فِي تَثْنِيَةِ الْأَسْمَاءِ خَاصَّةً} : l'alif est la marque du nominatif pour le duel d'un **nom**, pas pour celui d'un verbe."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l05.grammar-7#2", "type": "present", "item": "p:alif-alamat" },
+    {
+      "id": "ajroumiya.l05.grammar-7#3",
+      "type": "question",
+      "prompt": { "fr": "L'alif est la marque du nominatif de quels mots ?" },
+      "choices": [ { "fr": "le duel" }, { "fr": "le pluriel masculin sain" }, { "fr": "les cinq noms" } ],
+      "answer": 0,
+      "explain": "L'alif est réservé au duel d'un nom ({ar|الْمُسْلِمَانِ}). Le pluriel masculin sain et les cinq noms prennent le wāw."
+    },
+    {
+      "id": "ajroumiya.l05.grammar-7#4",
+      "type": "tip",
+      "title": "Le duel : sa forme",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le **duel** ({ar|الْمُثَنَّى}) désigne exactement deux êtres ou choses. Le professeur le définit par sa forme : on ajoute à la fin du singulier **un alif et un nūn** (nominatif), ou **un yā' et un nūn** (accusatif et génitif)."
+        },
+        {
+          "type": "compare",
+          "title": "Le duel",
+          "rows": [
+            {
+              "from": { "ar": "مُسْلِمٌ", "fr": "un musulman" },
+              "to": { "ar": "مُسْلِمَانِ", "fr": "deux musulmans (au nominatif)" },
+              "label": "avec un alif et un nūn"
+            },
+            {
+              "from": { "ar": "مُسْلِمَةٌ", "fr": "une musulmane" },
+              "to": { "ar": "مُسْلِمَتَانِ", "fr": "deux musulmanes (au nominatif)" },
+              "label": "le tā' marbūṭa devient un tā' ouvert"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Comme pour le pluriel masculin sain, le nūn tient la place du tanwin du singulier. Ici, d'après le professeur, il porte toujours une kasra. Annexé, il tombe aussi : {ar|أَخَوَاكَ} veut dire « tes deux frères »."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l05.grammar-7#5", "type": "present", "item": "p:muthanna-def" },
+    {
+      "id": "ajroumiya.l05.grammar-7#6",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|يَكْتُبَانِ}, l'alif est la marque du nominatif." },
+      "answer": false,
+      "explain": "Non : dans un verbe, l'alif est le pronom du duel (le sujet). La marque du nominatif est le nūn, comme tu le verras plus loin. Le livre dit {ar|فِي تَثْنِيَةِ الْأَسْمَاءِ خَاصَّةً} : l'alif est la marque du duel des noms seulement."
+    },
+    {
+      "id": "ajroumiya.l05.grammar-7#7",
+      "type": "tip",
+      "title": "La marque du nominatif du duel",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au nominatif, le duel prend l'**alif**, qui remplace la damma. Voici la phrase du professeur, ses deux exemples et l'analyse du premier."
+        },
+        {
+          "type": "resume",
+          "ar": "عَلَامَةُ الرَّفْعِ فِي الْمُثَنَّى الْأَلِفُ نِيَابَةً عَنِ الضَّمَّةِ.",
+          "fr": "La marque du nominatif, dans le duel, est l'alif, en remplacement de la damma."
+        },
+        {
+          "type": "example",
+          "ar": "الْمُسْلِمَانِ فِي الْمَسْجِدِ.",
+          "fr": "Les deux musulmans sont dans la mosquée."
+        },
+        {
+          "type": "example",
+          "ar": "الصَّالِحَتَانِ فِي الْجَنَّةِ.",
+          "fr": "Les deux femmes pieuses sont au Paradis."
+        },
+        {
+          "type": "resume",
+          "ar": "الْمُسْلِمَانِ: مُبْتَدَأٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الْأَلِفُ نِيَابَةً عَنِ الضَّمَّةِ.",
+          "fr": "« Les deux musulmans » : sujet de la phrase nominale, au nominatif ; la marque de son nominatif est l'alif, en remplacement de la damma."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l05.grammar-7#8",
+      "type": "analysis",
+      "words": ["الْمُسْلِمَانِ", "فِي", "الْمَسْجِدِ"],
+      "fr": "Les deux musulmans sont dans la mosquée.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْأَلِفُ", "fr": "l'alif" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْوَاوُ", "fr": "le wāw" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الضَّمَّةِ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            }
+          ],
+          "fr": "{ar|الْمُسْلِمَانِ} : sujet de la phrase nominale, au nominatif ; la marque de son nominatif est l'alif, en remplacement de la damma."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l05.grammar-7#9",
+      "type": "analysis",
+      "words": ["الصَّالِحَتَانِ", "فِي", "الْجَنَّةِ"],
+      "fr": "Les deux femmes pieuses sont au Paradis.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْأَلِفُ", "fr": "l'alif" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْوَاوُ", "fr": "le wāw" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الضَّمَّةِ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            }
+          ],
+          "fr": "{ar|الصَّالِحَتَانِ} : sujet de la phrase nominale, au nominatif ; la marque de son nominatif est l'alif, en remplacement de la damma."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l05.grammar-7#10",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la marque du nominatif de {ar|مُدَرِّسَانِ} ?" },
+      "choices": [ { "ar": "الْأَلِفُ" }, { "ar": "الْوَاوُ" }, { "ar": "الضَّمَّةُ" } ],
+      "answer": 0,
+      "explain": "{ar|مُدَرِّسَانِ} est un duel (deux enseignants) : sa marque du nominatif est l'alif."
+    },
+    {
+      "id": "ajroumiya.l05.grammar-7#11",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "{0} فِي الْفَصْلِ.",
+      "answers": ["الطَّالِبَانِ", "طَالِبَانِ"],
+      "fr": "Les deux étudiants sont dans la classe.",
+      "hint": "Écris le duel de {ar|طَالِبٌ} au nominatif.",
+      "explain": "{ar|طَالِبٌ} reçoit l'alif et le nūn : {ar|الطَّالِبَانِ}, le sujet de la phrase."
+    },
+    {
+      "id": "ajroumiya.l05.grammar-7#12",
+      "type": "fill_gap",
+      "sentence": "{0} فِي الْمَسْجِدِ.",
+      "fr": "Les deux musulmans sont dans la mosquée.",
+      "gaps": [ { "answers": ["الْمُسْلِمَانِ"] } ],
+      "options": ["الْمُسْلِمَانِ", "الْمُسْلِمُونَ", "الْمُسْلِمُ"],
+      "explain": "« Les deux musulmans » : un duel, donc {ar|الْمُسْلِمَانِ}. {ar|الْمُسْلِمُونَ} est le pluriel (plus de deux) et {ar|الْمُسْلِمُ} le singulier."
+    },
+    {
+      "id": "ajroumiya.l05.grammar-7#13",
+      "type": "order",
+      "fr": "Les deux musulmans sont dans la mosquée.",
+      "answers": [["الْمُسْلِمَانِ", "فِي", "الْمَسْجِدِ"]],
+      "punctuation": "."
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "id": "ajroumiya.l05.grammar-2",
+  "type": "grammar",
+  "title": "Le pluriel masculin sain",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l05.grammar-2#1",
+      "type": "tip",
+      "title": "Un wāw et un nūn à la fin",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Premier endroit du wāw : le **pluriel masculin sain**. Tu le connais depuis le tome 1. Le professeur le définit par sa forme : on ajoute **à la fin** du singulier un wāw et un nūn, ou un yā' et un nūn."
+        },
+        {
+          "type": "compare",
+          "title": "Le pluriel masculin sain",
+          "rows": [
+            {
+              "from": { "ar": "مُسْلِمٌ", "fr": "un musulman" },
+              "to": { "ar": "مُسْلِمُونَ", "fr": "des musulmans (au nominatif)" },
+              "label": "avec un wāw et un nūn"
+            },
+            {
+              "from": { "ar": "مُسْلِمٌ", "fr": "un musulman" },
+              "to": { "ar": "مُسْلِمِينَ", "fr": "des musulmans (à l'accusatif et au génitif)" },
+              "label": "avec un yā' et un nūn"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Le mot de départ garde sa forme : si on retire l'ajout, on retrouve {ar|مُسْلِمٌ}. C'est pourquoi le pluriel est dit **sain** (« intact »)."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le nūn tient la place du tanwin du singulier ({ar|تَقُومُ النُّونُ مَقَامَ التَّنْوِينِ}). D'après le professeur, il porte toujours une fatha. Si le mot est annexé, ce nūn tombe, comme le tanwin (tome 3)."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l05.grammar-2#2", "type": "present", "item": "p:jam-mudhakkar-def" },
+    {
+      "id": "ajroumiya.l05.grammar-2#3",
+      "type": "question",
+      "prompt": { "fr": "Que remplace le nūn de {ar|مُسْلِمُونَ} ?" },
+      "choices": [ { "fr": "le tanwin du singulier" }, { "fr": "le wāw" }, { "fr": "l'article {ar|الْ}" } ],
+      "answer": 0,
+      "explain": "Le nūn tient la place du tanwin du singulier ({ar|مُسْلِمٌ}). Le wāw, lui, est la marque du nominatif."
+    },
+    {
+      "id": "ajroumiya.l05.grammar-2#4",
+      "type": "tip",
+      "title": "La marque du nominatif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au nominatif, le pluriel masculin sain prend le **wāw**, qui remplace la damma. Voici la phrase du professeur, puis ses deux exemples et leur analyse."
+        },
+        {
+          "type": "resume",
+          "ar": "عَلَامَةُ الرَّفْعِ فِي جَمْعِ الْمُذَكَّرِ السَّالِمِ الْوَاوُ نِيَابَةً عَنِ الضَّمَّةِ.",
+          "fr": "La marque du nominatif, dans le pluriel masculin sain, est le wāw, en remplacement de la damma."
+        },
+        { "type": "example", "ar": "الْمُسْلِمُونَ فِي الْمَسْجِدِ.", "fr": "Les musulmans sont dans la mosquée." },
+        { "type": "example", "ar": "الصَّالِحُونَ فِي الْجَنَّةِ.", "fr": "Les pieux sont au Paradis." },
+        {
+          "type": "resume",
+          "ar": "الْمُسْلِمُونَ: مُبْتَدَأٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الْوَاوُ نِيَابَةً عَنِ الضَّمَّةِ.",
+          "fr": "« Les musulmans » : sujet de la phrase nominale, au nominatif ; la marque de son nominatif est le wāw, en remplacement de la damma."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l05.grammar-2#5",
+      "type": "analysis",
+      "words": ["الْمُسْلِمُونَ", "فِي", "الْمَسْجِدِ"],
+      "fr": "Les musulmans sont dans la mosquée.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْوَاوُ", "fr": "le wāw" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْأَلِفُ", "fr": "l'alif" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الضَّمَّةِ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            }
+          ],
+          "fr": "{ar|الْمُسْلِمُونَ} : sujet de la phrase nominale, au nominatif ; la marque de son nominatif est le wāw, en remplacement de la damma."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l05.grammar-2#6",
+      "type": "analysis",
+      "words": ["الصَّالِحُونَ", "فِي", "الْجَنَّةِ"],
+      "fr": "Les pieux sont au Paradis.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْوَاوُ", "fr": "le wāw" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْأَلِفُ", "fr": "l'alif" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الضَّمَّةِ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            }
+          ],
+          "fr": "{ar|الصَّالِحُونَ} : sujet de la phrase nominale, au nominatif ; la marque de son nominatif est le wāw, en remplacement de la damma."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l05.grammar-2#7",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "{0} فِي الْمَدْرَسَةِ.",
+      "answers": ["الْمُدَرِّسُونَ", "مُدَرِّسُونَ"],
+      "fr": "Les enseignants sont à l'école.",
+      "hint": "Écris le pluriel masculin sain de {ar|مُدَرِّسٌ}, au nominatif.",
+      "explain": "{ar|مُدَرِّسٌ} garde sa forme et reçoit le wāw et le nūn : {ar|الْمُدَرِّسُونَ}, le sujet de la phrase."
+    },
+    {
+      "id": "ajroumiya.l05.grammar-2#8",
+      "type": "fill_gap",
+      "sentence": "{0} فِي الْمَسْجِدِ.",
+      "fr": "Les croyants sont dans la mosquée.",
+      "gaps": [ { "answers": ["الْمُؤْمِنُونَ"] } ],
+      "options": ["الْمُؤْمِنُونَ", "الْمُؤْمِنِينَ"],
+      "explain": "{ar|الْمُؤْمِنُونَ} est le sujet : au nominatif, il prend le wāw. Avec le yā', {ar|الْمُؤْمِنِينَ} serait à l'accusatif ou au génitif."
+    },
+    {
+      "id": "ajroumiya.l05.grammar-2#9",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|مُسْلِمُونَ}, c'est le nūn qui marque le nominatif." },
+      "answer": false,
+      "explain": "Non : c'est le wāw. Le nūn tient la place du tanwin du singulier."
+    },
+    {
+      "id": "ajroumiya.l05.grammar-2#10",
+      "type": "order",
+      "fr": "Les musulmans sont dans la mosquée.",
+      "answers": [["الْمُسْلِمُونَ", "فِي", "الْمَسْجِدِ"]],
+      "punctuation": "."
+    }
+  ]
+}

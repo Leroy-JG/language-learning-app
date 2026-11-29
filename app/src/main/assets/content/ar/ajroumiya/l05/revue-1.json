@@ -1,0 +1,108 @@
+{
+  "id": "ajroumiya.l05.revue-1",
+  "type": "review",
+  "title": "Les marques du nominatif : rappel",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l05.revue-1#1",
+      "type": "tip",
+      "title": "Ce que tu sais déjà",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le chapitre 4 a donné **les quatre marques du nominatif**. Voici la phrase du livre, d'abord en arabe."
+        },
+        {
+          "type": "rappel",
+          "ar": "لِلرَّفْعِ أَرْبَعُ عَلَامَاتٍ: الضَّمَّةُ، وَالْوَاوُ، وَالْأَلِفُ، وَالنُّونُ.",
+          "fr": "Le nominatif a quatre marques : la damma, le wāw, l'alif et le nūn."
+        },
+        {
+          "type": "paragraph",
+          "text": "Une seule est une marque de base : la damma. Les trois autres sont des marques de remplacement. Ce chapitre les voit une par une, comme le professeur (leçons 6 et 7) : le wāw, puis l'alif, puis le nūn."
+        },
+        {
+          "type": "table",
+          "header": ["La marque", "Elle marque le nominatif…"],
+          "rows": [
+            [
+              "la damma ({ar|الضَّمَّةُ})",
+              "du nom au singulier, du pluriel brisé, du pluriel féminin sain et du présent sans rien de collé"
+            ],
+            ["le wāw ({ar|الْوَاوُ})", "du pluriel masculin sain et des cinq noms"],
+            ["l'alif ({ar|الْأَلِفُ})", "du duel"],
+            ["le nūn ({ar|النُّونُ})", "des cinq verbes"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l05.revue-1#2",
+      "type": "question",
+      "prompt": { "fr": "Combien de marques de remplacement le nominatif a-t-il ?" },
+      "choices": [ { "fr": "une" }, { "fr": "trois" }, { "fr": "quatre" } ],
+      "answer": 1,
+      "explain": "Trois : {ar|الْوَاوُ}, {ar|الْأَلِفُ} et {ar|النُّونُ}. La quatrième marque, {ar|الضَّمَّةُ}, est la marque de base."
+    },
+    {
+      "id": "ajroumiya.l05.revue-1#3",
+      "type": "sort",
+      "categories": [ { "fr": "la damma" }, { "fr": "une lettre (wāw, alif ou nūn)" } ],
+      "cards": [
+        { "ar": "كِتَابٌ", "category": 0 },
+        { "ar": "طَالِبَانِ", "category": 1 },
+        { "ar": "شَجَرَاتٌ", "category": 0 },
+        { "ar": "مُسْلِمُونَ", "category": 1 },
+        { "ar": "يَكْتُبُ", "category": 0 },
+        { "ar": "يَكْتُبُونَ", "category": 1 }
+      ],
+      "instruction": "Au nominatif, ce mot prend-il la damma ou une lettre ?",
+      "instructionAr": "أَعَلَامَةُ رَفْعِهَا ضَمَّةٌ أَمْ حَرْفٌ؟",
+      "explain": "{ar|كِتَابٌ}, {ar|شَجَرَاتٌ} et {ar|يَكْتُبُ} prennent la damma. Le duel ({ar|طَالِبَانِ}) prend l'alif, le pluriel masculin sain ({ar|مُسْلِمُونَ}) le wāw, et {ar|يَكْتُبُونَ} le nūn."
+    },
+    {
+      "id": "ajroumiya.l05.revue-1#4",
+      "type": "true_false",
+      "statement": { "fr": "La damma est la seule marque de base du nominatif." },
+      "answer": true,
+      "explain": "Oui : le wāw, l'alif et le nūn sont des marques de remplacement."
+    },
+    {
+      "id": "ajroumiya.l05.revue-1#5",
+      "type": "fill_gap",
+      "sentence": "الضَّمَّةُ عَلَامَةٌ {0} لِلرَّفْعِ.",
+      "fr": "La damma est une marque de base du nominatif.",
+      "gaps": [ { "answers": ["أَصْلِيَّةٌ"] } ],
+      "options": ["أَصْلِيَّةٌ", "فَرْعِيَّةٌ"],
+      "explain": "La damma est la marque de base ({ar|أَصْلِيَّةٌ}) du nominatif ; les lettres sont des marques de remplacement ({ar|فَرْعِيَّةٌ})."
+    },
+    {
+      "id": "ajroumiya.l05.revue-1#6",
+      "type": "spot",
+      "instruction": "Touche le mot dont la marque du nominatif est la damma.",
+      "instructionAr": "عَيِّنِ الْكَلِمَةَ الَّتِي عَلَامَةُ رَفْعِهَا الضَّمَّةُ.",
+      "words": ["زَيْدٌ", "وَالْمُسْلِمُونَ", "فِي", "الْمَسْجِدِ."],
+      "answers": [0],
+      "fr": "Zayd et les musulmans sont dans la mosquée.",
+      "explain": "{ar|زَيْدٌ} est un nom au singulier : damma. {ar|الْمُسْلِمُونَ} est un pluriel masculin sain : sa marque est le wāw."
+    },
+    {
+      "id": "ajroumiya.l05.revue-1#7",
+      "type": "question",
+      "prompt": { "fr": "Laquelle de ces marques n'est pas une marque du nominatif ?" },
+      "choices": [ { "ar": "الْكَسْرَةُ" }, { "ar": "الْوَاوُ" }, { "ar": "الْأَلِفُ" } ],
+      "answer": 0,
+      "explain": "La kasra est la marque de base du génitif. Le wāw et l'alif sont des marques de remplacement du nominatif."
+    },
+    {
+      "id": "ajroumiya.l05.revue-1#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les musulmans sont dans la mosquée.",
+      "answers": ["الْمُسْلِمُونَ فِي الْمَسْجِدِ"],
+      "explain": "{ar|الْمُسْلِمُونَ} est le sujet : un pluriel masculin sain au nominatif, avec le wāw."
+    }
+  ]
+}

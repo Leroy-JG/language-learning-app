@@ -1,0 +1,138 @@
+{
+  "id": "ajroumiya.l05.grammar-5",
+  "type": "grammar",
+  "title": "Les quatre conditions générales",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l05.grammar-5#1",
+      "type": "tip",
+      "title": "Quatre conditions pour garder le wāw",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Les cinq noms ne gardent pas toujours leur wāw. Le professeur dit que leur marque est une marque de remplacement **seulement si des conditions sont réunies** ({ar|إِذَا تَوَفَّرَتْ فِيهَا شُرُوطٌ}). Elles sont de deux sortes. D'abord les **conditions générales**, celles de tous les cinq noms :"
+        },
+        {
+          "type": "table",
+          "header": ["La condition", "L'arabe du professeur", "Ce qu'elle écarte"],
+          "rows": [
+            [
+              "le nom est au singulier",
+              "{ar|أَنْ تَكُونَ هٰذِهِ الْأَسْمَاءُ مُفْرَدَةً}",
+              "un duel ou un pluriel : {ar|أَخَوَانِ}, {ar|إِخْوَةٌ}, {ar|آبَاءٌ}"
+            ],
+            [
+              "le nom n'est pas un diminutif",
+              "{ar|أَنْ تَكُونَ مُكَبَّرَةً}",
+              "un diminutif : {ar|أُخَيٌّ}, {ar|أُبَيٌّ}"
+            ],
+            ["le nom est annexé", "{ar|أَنْ تَكُونَ مُضَافَةً}", "un nom seul : {ar|أَخٌ}, {ar|أَبٌ}, {ar|حَمٌ}"],
+            [
+              "il est annexé à autre chose que le yā' de « mon »",
+              "{ar|أَنْ تَكُونَ إِضَافَتُهَا إِلَى غَيْرِ يَاءِ الْمُتَكَلِّمِ}",
+              "un nom annexé à « mon » : {ar|أَخِي}, {ar|أَبِي}"
+            ]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "شُرُوطٌ عَامَّةٌ لَا بُدَّ مِنْهَا فِي جَمِيعِ هٰذِهِ الْأَسْمَاءِ.",
+          "fr": "Des conditions générales, indispensables dans tous ces noms."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l05.grammar-5#2", "type": "present", "item": "w:shurut-amma" },
+    {
+      "id": "ajroumiya.l05.grammar-5#3",
+      "type": "tip",
+      "title": "Quand une condition manque",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Si une condition manque, le nom perd ses lettres et prend la marque de base, la damma (ou la voyelle qui convient), ou la marque propre à son nombre (l'alif pour un duel). Voici les exemples du professeur, mis au nominatif."
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "La condition qui manque", "La marque du nominatif"],
+          "rows": [
+            ["{ar|جَاءَ إِخْوَتُكَ.} (tes frères sont venus)", "un pluriel", "la damma"],
+            ["{ar|جَاءَ أُخَيُّ زَيْدٍ.} (le petit frère de Zayd est venu)", "un diminutif", "la damma"],
+            ["{ar|جَاءَ أَخٌ لِي.} (un frère à moi est venu)", "le nom n'est pas annexé", "la damma"],
+            ["{ar|جَاءَ أَخِي.} (mon frère est venu)", "annexé au yā' de « mon »", "la damma, sous-entendue"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Les diapositives du professeur donnent aussi {ar|جَاءَ إِخْوَةٌ} et {ar|جَاءَ أُخَيٌّ} : le nom y est aussi sans annexion. On prend ici {ar|إِخْوَتُكَ} et {ar|أُخَيُّ زَيْدٍ}, annexés, pour qu'**une seule** condition manque à chaque phrase. Pour le troisième cas, elles écrivent {ar|جَاءَ حَمْوٌ لَكَ} ; on prend {ar|أَخٌ}."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l05.grammar-5#4",
+      "type": "sort",
+      "categories": [ { "fr": "oui : le wāw" }, { "fr": "non : la damma" } ],
+      "cards": [
+        { "ar": "جَاءَ أَبُوكَ", "category": 0 },
+        { "ar": "جَاءَ أَخِي", "category": 1 },
+        { "ar": "جَاءَ إِخْوَتُكَ", "category": 1 },
+        { "ar": "جَاءَ أَبُو زَيْدٍ", "category": 0 },
+        { "ar": "جَاءَ آبَاؤُكَ", "category": 1 },
+        { "ar": "جَاءَ أَخُوكَ", "category": 0 }
+      ],
+      "instruction": "Ce nom garde-t-il son wāw au nominatif ?",
+      "explain": "{ar|أَبُوكَ}, {ar|أَبُو زَيْدٍ} et {ar|أَخُوكَ} sont au singulier, annexés à autre chose que « mon » : wāw. {ar|أَخِي} est annexé à « mon », {ar|إِخْوَتُكَ} et {ar|آبَاؤُكَ} sont des pluriels : damma."
+    },
+    {
+      "id": "ajroumiya.l05.grammar-5#5",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|أَخِي} n'a-t-il pas de wāw dans {ar|جَاءَ أَخِي} ?" },
+      "choices": [ { "fr": "Il est annexé au yā' de « mon »" }, { "fr": "Il est au pluriel" }, { "fr": "C'est un diminutif" } ],
+      "answer": 0,
+      "explain": "Annexé au yā' de « mon », le nom prend la marque de base, sous-entendue : la place est occupée par la voyelle qui convient au yā'."
+    },
+    {
+      "id": "ajroumiya.l05.grammar-5#6",
+      "type": "fill_gap",
+      "sentence": "جَاءَ {0}.",
+      "fr": "Tes frères sont venus.",
+      "gaps": [ { "answers": ["إِخْوَتُكَ"] } ],
+      "options": ["إِخْوَتُكَ", "أَخُوكَ"],
+      "explain": "{ar|إِخْوَةٌ} est un pluriel : il prend la damma, pas le wāw. {ar|أَخُوكَ} serait le singulier (« ton frère »)."
+    },
+    {
+      "id": "ajroumiya.l05.grammar-5#7",
+      "type": "true_false",
+      "statement": { "fr": "Pour que {ar|أَبُوكَ} garde son wāw, il faut qu'il soit au singulier." },
+      "answer": true,
+      "explain": "C'est la première condition : le pluriel ({ar|آبَاءٌ}) et le duel ({ar|أَبَوَانِ}) n'ont pas de wāw."
+    },
+    {
+      "id": "ajroumiya.l05.grammar-5#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Mon père est venu (utilise {ar|جَاءَ}).",
+      "answers": ["جَاءَ أَبِي", "أَبِي جَاءَ"],
+      "explain": "{ar|أَبِي} est annexé au yā' de « mon » : pas de wāw. C'est le sujet, au nominatif, avec la damma sous-entendue."
+    },
+    {
+      "id": "ajroumiya.l05.grammar-5#9",
+      "type": "spot",
+      "instruction": "Touche le mot dont la marque du nominatif est le wāw.",
+      "instructionAr": "عَيِّنِ الْكَلِمَةَ الَّتِي عَلَامَةُ رَفْعِهَا الْوَاوُ.",
+      "words": ["جَاءَ", "أَبُوكَ", "وَأَخِي."],
+      "answers": [1],
+      "fr": "Ton père et mon frère sont venus.",
+      "explain": "{ar|أَبُوكَ} garde son wāw. {ar|أَخِي} est annexé à « mon » : sa damma est sous-entendue."
+    },
+    {
+      "id": "ajroumiya.l05.grammar-5#10",
+      "type": "order",
+      "fr": "Ton frère est venu.",
+      "answers": [["جَاءَ", "أَخُوكَ"], ["أَخُوكَ", "جَاءَ"]],
+      "punctuation": "."
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "id": "ajroumiya.l05.grammar-8",
+  "type": "grammar",
+  "title": "Le nūn : les cinq verbes",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l05.grammar-8#1",
+      "type": "tip",
+      "title": "Le livre : le nūn",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Troisième marque de remplacement : le **nūn**. Il ne marque pas un nom mais un **verbe au présent**. Voici la phrase du professeur, d'abord en arabe, et ses cinq exemples."
+        },
+        {
+          "type": "resume",
+          "ar": "النُّونُ تَنُوبُ عَنِ الضَّمَّةِ فِي مَوْضِعٍ وَاحِدٍ: الْأَفْعَالُ الْخَمْسَةُ.",
+          "fr": "Le nūn remplace la damma en un seul endroit : les cinq verbes."
+        },
+        {
+          "type": "table",
+          "header": ["Les cinq verbes", "Le sens"],
+          "rows": [
+            ["{ar|تَكْتُبِينَ}", "tu écris (à une femme)"],
+            ["{ar|تَكْتُبَانِ}", "vous deux écrivez ; elles deux écrivent"],
+            ["{ar|تَكْتُبُونَ}", "vous écrivez (à des hommes)"],
+            ["{ar|يَكْتُبَانِ}", "eux deux écrivent"],
+            ["{ar|يَكْتُبُونَ}", "ils écrivent"]
+          ]
+        }
+      ]
+    },
+    { "id": "ajroumiya.l05.grammar-8#2", "type": "present", "item": "p:nun-alamat" },
+    {
+      "id": "ajroumiya.l05.grammar-8#3",
+      "type": "question",
+      "prompt": { "fr": "Le nūn est la marque du nominatif de quelle sorte de mot ?" },
+      "choices": [ { "fr": "un verbe au présent" }, { "fr": "un nom au singulier" }, { "fr": "une particule" } ],
+      "answer": 0,
+      "explain": "Le nūn est la marque des cinq verbes, des verbes au présent. Les noms ont la damma, le wāw ou l'alif."
+    },
+    {
+      "id": "ajroumiya.l05.grammar-8#4",
+      "type": "tip",
+      "title": "Les trois pronoms du nominatif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre dit que le nūn marque le présent **quand un pronom s'y est collé** : celui du duel, celui du pluriel ou celui de la femme à qui l'on parle. Le professeur les range ainsi :"
+        },
+        {
+          "type": "table",
+          "header": ["Le pronom", "En arabe", "Exemple"],
+          "rows": [
+            ["l'alif du duel", "{ar|أَلِفُ الِاثْنَيْنِ}", "{ar|يَكْتُبَانِ}"],
+            ["le wāw du groupe", "{ar|وَاوُ الْجَمَاعَةِ}", "{ar|يَكْتُبُونَ}"],
+            ["le yā' de celle à qui l'on parle", "{ar|يَاءُ الْمُخَاطَبَةِ}", "{ar|تَكْتُبِينَ}"]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "هٰذِهِ الثَّلَاثَةُ هِيَ ضَمَائِرُ رَفْعٍ بَارِزَةٌ فِي مَحَلِّ رَفْعِ فَاعِلٍ.",
+          "fr": "Ces trois lettres sont des pronoms du nominatif, bien visibles, à la place du sujet du verbe."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Le présent de base", "Le pronom", "Le nūn"],
+          "rows": [
+            ["{ar|تَكْتُبِينَ}", "{ar|تَكْتُبُ}", "le yā' {ar|ي}", "{ar|نَ}"],
+            ["{ar|تَكْتُبَانِ}", "{ar|تَكْتُبُ}", "l'alif {ar|ا}", "{ar|نِ}"],
+            ["{ar|تَكْتُبُونَ}", "{ar|تَكْتُبُ}", "le wāw {ar|و}", "{ar|نَ}"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur conclut : la lettre ajoutée est le **pronom sujet** ; le nūn est la **marque de l'iʿrāb**."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l05.grammar-8#5", "type": "present", "item": "p:afal-khamsa-def" },
+    {
+      "id": "ajroumiya.l05.grammar-8#6",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|يَكْتُبُونَ}, que représente le wāw ?" },
+      "choices": [ { "fr": "le pronom, sujet du verbe" }, { "fr": "la marque du nominatif" }, { "fr": "un tanwin" } ],
+      "answer": 0,
+      "explain": "Le wāw est le pronom du groupe : il est le sujet du verbe. La marque du nominatif est le nūn qui le suit."
+    },
+    {
+      "id": "ajroumiya.l05.grammar-8#7",
+      "type": "sort",
+      "categories": [ { "fr": "le pronom (le sujet)" }, { "fr": "la marque du nominatif" } ],
+      "cards": [
+        { "fr": "le wāw de {ar|يَكْتُبُونَ}", "category": 0 },
+        { "fr": "le nūn de {ar|يَكْتُبُونَ}", "category": 1 },
+        { "fr": "l'alif de {ar|يَكْتُبَانِ}", "category": 0 },
+        { "fr": "le nūn de {ar|يَكْتُبَانِ}", "category": 1 },
+        { "fr": "le yā' de {ar|تَكْتُبِينَ}", "category": 0 },
+        { "fr": "le nūn de {ar|تَكْتُبِينَ}", "category": 1 }
+      ],
+      "instruction": "Pronom sujet ou marque du nominatif ?",
+      "instructionAr": "أَضَمِيرُ فَاعِلٍ هٰذَا أَمْ عَلَامَةُ إِعْرَابٍ؟",
+      "explain": "Les trois lettres {ar|و}, {ar|ا} et {ar|ي} sont des pronoms sujets. Le nūn final est toujours la marque du nominatif."
+    },
+    {
+      "id": "ajroumiya.l05.grammar-8#8",
+      "type": "tip",
+      "title": "La marque du nominatif des cinq verbes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Voici la phrase du professeur, puis les cinq exemples avec leur pronom isolé."
+        },
+        {
+          "type": "resume",
+          "ar": "تَكُونُ عَلَامَةُ الرَّفْعِ فِي الْأَفْعَالِ الْخَمْسَةِ ثُبُوتَ النُّونِ.",
+          "fr": "La marque du nominatif, dans les cinq verbes, est le maintien du nūn."
+        },
+        {
+          "type": "table",
+          "header": ["Le pronom isolé", "Le verbe", "Le sens"],
+          "rows": [
+            ["{ar|أَنْتِ}", "{ar|تَكْتُبِينَ}", "tu écris (à une femme)"],
+            ["{ar|أَنْتُمَا}", "{ar|تَكْتُبَانِ}", "vous deux écrivez"],
+            [
+              "{ar|هُمَا}",
+              "{ar|يَكْتُبَانِ} ou {ar|تَكْتُبَانِ} (deux femmes)",
+              "eux deux écrivent ; elles deux écrivent"
+            ],
+            ["{ar|أَنْتُمْ}", "{ar|تَكْتُبُونَ}", "vous écrivez (à des hommes)"],
+            ["{ar|هُمْ}", "{ar|يَكْتُبُونَ}", "ils écrivent"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l05.grammar-8#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ils écrivent.",
+      "answers": ["هُمْ يَكْتُبُونَ", "يَكْتُبُونَ"],
+      "explain": "{ar|يَكْتُبُونَ} : le présent avec le wāw du groupe ; le nūn est sa marque du nominatif."
+    },
+    {
+      "id": "ajroumiya.l05.grammar-8#10",
+      "type": "true_false",
+      "statement": { "fr": "{ar|يَكْتُبْنَ} fait partie des cinq verbes." },
+      "answer": false,
+      "explain": "Non : dans {ar|يَكْتُبْنَ}, le nūn est le pronom des femmes (le sujet), pas une marque. Ce verbe est invariable."
+    },
+    {
+      "id": "ajroumiya.l05.grammar-8#11",
+      "type": "fill_gap",
+      "sentence": "أَنْتُمْ {0} فِي الْفَصْلِ.",
+      "fr": "Vous écrivez dans la classe (à des hommes).",
+      "gaps": [ { "answers": ["تَكْتُبُونَ"] } ],
+      "options": ["تَكْتُبُونَ", "تَكْتُبُ", "تَكْتُبِينَ"],
+      "explain": "{ar|أَنْتُمْ} : plusieurs hommes à qui l'on parle, donc {ar|تَكْتُبُونَ}. {ar|تَكْتُبِينَ} est pour une femme."
+    },
+    {
+      "id": "ajroumiya.l05.grammar-8#12",
+      "type": "spot",
+      "instruction": "Touche le verbe dont la marque du nominatif est le maintien du nūn.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي عَلَامَةُ رَفْعِهِ ثُبُوتُ النُّونِ.",
+      "words": ["زَيْدٌ", "يَكْتُبُ", "وَهُمْ", "يَكْتُبُونَ"],
+      "answers": [3],
+      "fr": "Zayd écrit et eux écrivent.",
+      "explain": "{ar|يَكْتُبُونَ} porte le wāw du groupe : sa marque est le nūn. {ar|يَكْتُبُ} n'a rien de collé : damma."
+    }
+  ]
+}
