@@ -1,0 +1,259 @@
+{
+  "id": "ajroumiya.l07.grammar-7",
+  "type": "grammar",
+  "title": "Le yā' : les cinq noms",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l07.grammar-7#1",
+      "type": "tip",
+      "title": "Les cinq noms",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Premier endroit du yā' : **les cinq noms** (chapitre 5). Le professeur rappelle la liste, au nominatif."
+        },
+        {
+          "type": "example",
+          "ar": "أَبُوكَ، أَخُوكَ، حَمُوكَ، فُوكَ، ذُو مَالٍ.",
+          "fr": "Ton père, ton frère, ton parent par alliance, ta bouche, le possesseur de biens."
+        },
+        {
+          "type": "paragraph",
+          "text": "Au génitif, leur wāw devient un **yā'** : {ar|أَبِيكَ}, {ar|أَخِيكَ}, {ar|حَمِيكَ}, {ar|فِيكَ}, {ar|ذِي مَالٍ}."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l07.grammar-7#2",
+      "type": "tip",
+      "title": "Les mêmes conditions qu'au chapitre 5",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le yā' n'est la marque du génitif que si **les conditions** sont réunies. Le professeur rappelle les six du chapitre 5, avec ce qui arrive quand l'une manque."
+        },
+        {
+          "type": "table",
+          "header": ["La condition", "Ce qu'elle écarte"],
+          "rows": [
+            ["le nom est au singulier", "un pluriel ou un duel : {ar|آبَاءٌ}, {ar|أَخَوَانِ}"],
+            ["il n'est pas un diminutif", "{ar|أُخَيٌّ}, {ar|أُبَيٌّ}"],
+            ["il est annexé", "un nom seul : {ar|أَخٌ}, {ar|أَبٌ}, {ar|حَمٌ}"],
+            ["il est annexé à autre chose que le yā' de « mon »", "{ar|أَخِي}, {ar|أَبِي}"],
+            ["{ar|ذُو} veut dire « possesseur de »", "{ar|ذُو} relatif, qui est invariable"],
+            ["{ar|فُو} est sans le mīm", "{ar|فَمٌ} (avec le mīm)"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Quand une condition manque, le nom suit la règle de sa propre sorte. Le plus souvent, c'est la kasra, la marque de base : {ar|سَلَّمْتُ عَلَى آبَائِكَ}, {ar|سَلَّمْتُ عَلَى أَخٍ لِي}. Mais un duel garde les marques du duel ({ar|أَخَوَيْنِ}), et le {ar|ذُو} relatif ne change pas."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l07.grammar-7#3",
+      "type": "tip",
+      "title": "Les exemples du professeur",
+      "blocks": [
+        { "type": "paragraph", "text": "Voici ses cinq exemples au génitif." },
+        { "type": "example", "ar": "مَرَرْتُ بِأَبِيكَ.", "fr": "Je suis passé près de ton père." },
+        { "type": "example", "ar": "سَلَّمْتُ عَلَى أَخِيكَ.", "fr": "J'ai salué ton frère." },
+        {
+          "type": "example",
+          "ar": "وَجْهُ حَمِيكَ جَمِيلٌ.",
+          "fr": "Le visage de ton parent par alliance est beau."
+        },
+        {
+          "type": "example",
+          "ar": "السِّوَاكُ فِي فِيكَ.",
+          "fr": "Le siwāk (bâtonnet pour nettoyer les dents) est dans ta bouche."
+        },
+        {
+          "type": "example",
+          "ar": "تَعَلَّمْتُ عِنْدَ ذِي عِلْمٍ.",
+          "fr": "J'ai appris auprès d'un homme de science."
+        },
+        { "type": "paragraph", "text": "Voici son analyse de {ar|أَبِيكَ}." },
+        {
+          "type": "resume",
+          "ar": "أَبِيكَ: اِسْمٌ مَجْرُورٌ وَعَلَامَةُ جَرِّهِ الْيَاءُ نِيَابَةً عَنِ الْكَسْرَةِ لِأَنَّهُ مِنَ الْأَسْمَاءِ الْخَمْسَةِ.",
+          "fr": "« Ton père » : nom, au génitif ; la marque de son génitif est le yā', en remplacement de la kasra, parce qu'il fait partie des cinq noms."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l07.grammar-7#4",
+      "type": "analysis",
+      "words": ["سَلَّمْتُ", "عَلَى", "أَبِيكَ"],
+      "fr": "J'ai salué ton père.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمٌ", "fr": "nom" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْرُورٌ", "fr": "génitif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْيَاءُ", "fr": "le yā'" },
+                { "ar": "الْأَلِفُ", "fr": "l'alif" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةِ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "الْأَسْمَاءِ الْخَمْسَةِ", "fr": "les cinq noms" },
+                { "ar": "الْأَفْعَالِ الْخَمْسَةِ", "fr": "les cinq verbes" },
+                { "ar": "الْمَبْنِيَّاتِ", "fr": "les invariables" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ مِنَ"
+            }
+          ],
+          "fr": "{ar|أَبِيكَ} : nom, au génitif ; la marque de son génitif est le yā', en remplacement de la kasra, parce qu'il fait partie des cinq noms."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l07.grammar-7#5",
+      "type": "analysis",
+      "words": ["وَجْهُ", "حَمِيكَ", "جَمِيلٌ"],
+      "fr": "Le visage de ton parent par alliance est beau.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمٌ", "fr": "nom" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْرُورٌ", "fr": "génitif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْيَاءُ", "fr": "le yā'" },
+                { "ar": "الْأَلِفُ", "fr": "l'alif" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةِ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "الْأَسْمَاءِ الْخَمْسَةِ", "fr": "les cinq noms" },
+                { "ar": "الْأَفْعَالِ الْخَمْسَةِ", "fr": "les cinq verbes" },
+                { "ar": "الْمَبْنِيَّاتِ", "fr": "les invariables" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ مِنَ"
+            }
+          ],
+          "fr": "{ar|حَمِيكَ} : nom, au génitif ; la marque de son génitif est le yā', en remplacement de la kasra, parce qu'il fait partie des cinq noms."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l07.grammar-7#6",
+      "type": "sort",
+      "categories": [ { "fr": "oui : le yā'" }, { "fr": "non : la kasra" } ],
+      "cards": [
+        { "ar": "سَلَّمْتُ عَلَى أَبِيكَ", "category": 0 },
+        { "ar": "سَلَّمْتُ عَلَى أَبِي", "category": 1 },
+        { "ar": "سَلَّمْتُ عَلَى آبَائِكَ", "category": 1 },
+        { "ar": "سَلَّمْتُ عَلَى أَبِي زَيْدٍ", "category": 0 },
+        { "ar": "سَلَّمْتُ عَلَى أَخٍ لِي", "category": 1 },
+        { "ar": "سَلَّمْتُ عَلَى أَخِيكَ", "category": 0 }
+      ],
+      "instruction": "Au génitif, le premier nom de la phrase prend-il le yā' ?",
+      "explain": "{ar|أَبِيكَ}, {ar|أَبِي زَيْدٍ} et {ar|أَخِيكَ} réunissent les conditions : le yā' est la marque du génitif. {ar|أَبِي} est annexé à « mon » (son yā' est le pronom « mon », la kasra est sous-entendue) ; {ar|آبَائِكَ} est un pluriel ; {ar|أَخٍ} n'est pas annexé : la marque est la kasra."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-7#7",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|سَلَّمْتُ عَلَى أَبِي}, le yā' de {ar|أَبِي} est la marque du génitif." },
+      "answer": false,
+      "explain": "Non : ce yā' est le pronom « mon ». Une condition manque (le nom est annexé au yā' de « mon »), donc la marque du génitif est la kasra, sous-entendue (chapitre 5)."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-7#8",
+      "type": "fill_gap",
+      "sentence": "تَعَلَّمْتُ عِنْدَ {0} عِلْمٍ.",
+      "fr": "J'ai appris auprès d'un homme de science.",
+      "gaps": [ { "answers": ["ذِي"] } ],
+      "options": ["ذِي", "ذُو", "ذَا"],
+      "explain": "Après {ar|عِنْدَ}, le nom suivant est au génitif : {ar|ذِي}, avec le yā' à la place de la kasra. {ar|ذُو} serait le nominatif et {ar|ذَا} l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-7#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai salué ton frère.",
+      "answers": ["سَلَّمْتُ عَلَى أَخِيكَ"],
+      "explain": "{ar|أَخِيكَ} : l'un des cinq noms, au génitif, avec le yā' (au nominatif : {ar|أَخُوكَ})."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-7#10",
+      "type": "order",
+      "fr": "J'ai appris auprès d'un homme de science.",
+      "answers": [["تَعَلَّمْتُ", "عِنْدَ", "ذِي", "عِلْمٍ"]],
+      "punctuation": ".",
+      "explain": "Après {ar|عِنْدَ}, {ar|ذِي} est au génitif, avec le yā' ; {ar|عِلْمٍ} est son complément, au génitif aussi."
+    }
+  ]
+}

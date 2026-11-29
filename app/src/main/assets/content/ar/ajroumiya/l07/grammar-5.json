@@ -1,0 +1,188 @@
+{
+  "id": "ajroumiya.l07.grammar-5",
+  "type": "grammar",
+  "title": "La kasra : le pluriel féminin sain",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l07.grammar-5#1",
+      "type": "tip",
+      "title": "Un pluriel féminin sain",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Troisième endroit : **le pluriel féminin sain** (chapitre 4). Au génitif, il prend la kasra. Voici les exemples du professeur."
+        },
+        { "type": "example", "ar": "سَلَّمْتُ عَلَى مُسْلِمَاتٍ.", "fr": "J'ai salué des musulmanes." },
+        { "type": "example", "ar": "مَرَرْتُ بِمَكْتَبَاتٍ.", "fr": "Je suis passé près de bibliothèques." },
+        { "type": "paragraph", "text": "Voici l'analyse de {ar|مُسْلِمَاتٍ} par le professeur." },
+        {
+          "type": "resume",
+          "ar": "مُسْلِمَاتٍ: اِسْمٌ مَجْرُورٌ وَعَلَامَةُ جَرِّهِ الْكَسْرَةُ الظَّاهِرَةُ.",
+          "fr": "« Des musulmanes » : nom, au génitif ; la marque de son génitif est la kasra apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l07.grammar-5#2",
+      "type": "analysis",
+      "words": ["سَلَّمْتُ", "عَلَى", "مُسْلِمَاتٍ"],
+      "fr": "J'ai salué des musulmanes.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمٌ", "fr": "nom" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْرُورٌ", "fr": "génitif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|مُسْلِمَاتٍ} : nom, au génitif ; la marque de son génitif est la kasra apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l07.grammar-5#3",
+      "type": "analysis",
+      "words": ["ذَهَبْتُ", "إِلَى", "مَكْتَبَاتٍ"],
+      "fr": "Je suis allé à des bibliothèques.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمٌ", "fr": "nom" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْرُورٌ", "fr": "génitif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|مَكْتَبَاتٍ} : nom, au génitif ; la marque de son génitif est la kasra apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l07.grammar-5#4",
+      "type": "tip",
+      "title": "La même kasra, deux rôles",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tu sais (chapitre 6) que le pluriel féminin sain a **la même forme** à l'accusatif et au génitif. Seule la fonction du mot le montre. La kasra n'a pas le même rôle dans les deux cas."
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "Le mot", "Son cas", "Le rôle de la kasra"],
+          "rows": [
+            ["{ar|رَأَيْتُ مُسْلِمَاتٍ}", "{ar|مُسْلِمَاتٍ}", "accusatif", "elle remplace la fatha"],
+            ["{ar|سَلَّمْتُ عَلَى مُسْلِمَاتٍ}", "{ar|مُسْلِمَاتٍ}", "génitif", "elle est la marque de base"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l07.grammar-5#5",
+      "type": "sort",
+      "categories": [ { "fr": "le nominatif" }, { "fr": "l'accusatif" }, { "fr": "le génitif" } ],
+      "cards": [
+        { "ar": "جَاءَتِ الْمُسْلِمَاتُ", "category": 0 },
+        { "ar": "رَأَيْتُ الْمُسْلِمَاتِ", "category": 1 },
+        { "ar": "سَلَّمْتُ عَلَى الْمُسْلِمَاتِ", "category": 2 },
+        { "ar": "إِنَّ الْمُسْلِمَاتِ فِي الْمَسْجِدِ", "category": 1 },
+        { "ar": "الْمُسْلِمَاتُ فِي الْمَسْجِدِ", "category": 0 },
+        { "ar": "مَرَرْتُ بِالْمُسْلِمَاتِ", "category": 2 }
+      ],
+      "instruction": "Le premier nom est à quel cas ?",
+      "explain": "Le pluriel féminin sain a la damma au nominatif. À l'accusatif (complément d'objet, nom de {ar|إِنَّ}) et au génitif (après une préposition), la forme est la même, avec la kasra : c'est la fonction du mot qui donne le cas."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-5#6",
+      "type": "question",
+      "prompt": { "fr": "Quelle marque le pluriel féminin sain prend-il au génitif ?" },
+      "choices": [ { "ar": "الْكَسْرَةُ" }, { "ar": "الْيَاءُ" }, { "ar": "الْفَتْحَةُ" } ],
+      "answer": 0,
+      "explain": "La kasra, la marque de base du génitif. Le yā' est la marque du duel et du pluriel masculin sain."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-5#7",
+      "type": "true_false",
+      "statement": { "fr": "Au génitif, le pluriel féminin sain prend la même voyelle qu'à l'accusatif." },
+      "answer": true,
+      "explain": "Oui : la kasra dans les deux cas ({ar|رَأَيْتُ مُسْلِمَاتٍ}, {ar|سَلَّمْتُ عَلَى مُسْلِمَاتٍ})."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-5#8",
+      "type": "fill_gap",
+      "sentence": "ذَهَبْتُ إِلَى {0}.",
+      "fr": "Je suis allé à des bibliothèques.",
+      "gaps": [ { "answers": ["مَكْتَبَاتٍ"] } ],
+      "options": ["مَكْتَبَاتٍ", "مَكْتَبَةٍ", "مَكْتَبَتَيْنِ"],
+      "explain": "Il faut le pluriel féminin sain : {ar|مَكْتَبَاتٍ}. {ar|مَكْتَبَةٍ} est le singulier et {ar|مَكْتَبَتَيْنِ} le duel."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-5#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai salué des musulmanes.",
+      "answers": ["سَلَّمْتُ عَلَى مُسْلِمَاتٍ"],
+      "explain": "{ar|مُسْلِمَاتٍ} est un pluriel féminin sain, au génitif après {ar|عَلَى} : la kasra."
+    }
+  ]
+}

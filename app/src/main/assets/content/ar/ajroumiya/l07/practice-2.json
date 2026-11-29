@@ -1,0 +1,220 @@
+{
+  "id": "ajroumiya.l07.practice-2",
+  "type": "grammar",
+  "title": "Analyser : le yā'",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l07.practice-2#1",
+      "type": "tip",
+      "title": "Les trois endroits du yā'",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "وَأَمَّا الْيَاءُ فَتَكُونُ عَلَامَةً لِلْخَفْضِ فِي ثَلَاثَةِ مَوَاضِعَ: فِي الْأَسْمَاءِ الْخَمْسَةِ، وَفِي التَّثْنِيَةِ، وَالْجَمْعِ.",
+          "fr": "Quant au yā', il est la marque du génitif en trois endroits : dans les cinq noms, dans le duel et dans le pluriel."
+        },
+        {
+          "type": "table",
+          "header": ["L'endroit", "L'exemple"],
+          "rows": [
+            ["les cinq noms", "{ar|سَلَّمْتُ عَلَى أَبِيكَ}"],
+            ["le duel", "{ar|سَلَّمْتُ عَلَى الشَّيْخَيْنِ}"],
+            ["le pluriel masculin sain", "{ar|سَلَّمْتُ عَلَى الْمُسْلِمِينَ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l07.practice-2#2",
+      "type": "sort",
+      "categories": [ { "fr": "les cinq noms" }, { "fr": "le duel" }, { "fr": "le pluriel masculin sain" } ],
+      "cards": [
+        { "ar": "أَبِيكَ", "category": 0 },
+        { "ar": "الشَّيْخَيْنِ", "category": 1 },
+        { "ar": "الْمُسْلِمِينَ", "category": 2 },
+        { "ar": "حَمِيكَ", "category": 0 },
+        { "ar": "الِامْتِحَانَيْنِ", "category": 1 },
+        { "ar": "الْمُجْتَهِدِينَ", "category": 2 }
+      ],
+      "instruction": "Quelle sorte de mot prend le yā' au génitif ?",
+      "explain": "{ar|أَبِيكَ} et {ar|حَمِيكَ} sont deux des cinq noms ; {ar|الشَّيْخَيْنِ} et {ar|الِامْتِحَانَيْنِ} sont des duels (fatha avant le yā') ; {ar|الْمُسْلِمِينَ} et {ar|الْمُجْتَهِدِينَ} sont des pluriels masculins sains (kasra avant le yā')."
+    },
+    {
+      "id": "ajroumiya.l07.practice-2#3",
+      "type": "analysis",
+      "words": ["السِّوَاكُ", "فِي", "فِيكَ"],
+      "fr": "Le siwāk (bâtonnet pour nettoyer les dents) est dans ta bouche.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمٌ", "fr": "nom" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْرُورٌ", "fr": "génitif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْيَاءُ", "fr": "le yā'" },
+                { "ar": "الْأَلِفُ", "fr": "l'alif" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةِ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "الْأَسْمَاءِ الْخَمْسَةِ", "fr": "les cinq noms" },
+                { "ar": "الْأَفْعَالِ الْخَمْسَةِ", "fr": "les cinq verbes" },
+                { "ar": "الْمَبْنِيَّاتِ", "fr": "les invariables" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ مِنَ"
+            }
+          ],
+          "fr": "{ar|فِيكَ} : nom, au génitif ; la marque de son génitif est le yā', en remplacement de la kasra, parce qu'il fait partie des cinq noms."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l07.practice-2#4",
+      "type": "question",
+      "prompt": { "ar": "مَا عَلَامَةُ الْخَفْضِ فِي الْمُثَنَّى؟" },
+      "choices": [ { "ar": "الْيَاءُ" }, { "ar": "الْكَسْرَةُ" }, { "ar": "الْفَتْحَةُ" } ],
+      "answer": 0,
+      "hint": "Quelle est la marque du génitif dans le duel ?",
+      "explain": "Le yā' remplace la kasra dans le duel. La kasra est la marque de base, mais le duel ne la prend pas."
+    },
+    {
+      "id": "ajroumiya.l07.practice-2#5",
+      "type": "analysis",
+      "words": ["تَعَلَّمْتُ", "عِنْدَ", "ذِي", "عِلْمٍ"],
+      "fr": "J'ai appris auprès d'un homme de science.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمٌ", "fr": "nom" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْرُورٌ", "fr": "génitif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْيَاءُ", "fr": "le yā'" },
+                { "ar": "الْأَلِفُ", "fr": "l'alif" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةِ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "الْأَسْمَاءِ الْخَمْسَةِ", "fr": "les cinq noms" },
+                { "ar": "الْأَفْعَالِ الْخَمْسَةِ", "fr": "les cinq verbes" },
+                { "ar": "الْمَبْنِيَّاتِ", "fr": "les invariables" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ مِنَ"
+            }
+          ],
+          "fr": "{ar|ذِي} : nom, au génitif ; la marque de son génitif est le yā', en remplacement de la kasra, parce qu'il fait partie des cinq noms."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l07.practice-2#6",
+      "type": "true_false",
+      "statement": { "fr": "Le pluriel brisé prend le yā' au génitif." },
+      "answer": false,
+      "explain": "Non : le pluriel brisé prend la kasra (s'il prend le tanwin). Le yā' marque les cinq noms, le duel et le pluriel masculin sain."
+    },
+    {
+      "id": "ajroumiya.l07.practice-2#7",
+      "type": "spot",
+      "instruction": "Touche le nom dont la marque du génitif est le yā'.",
+      "instructionAr": "عَيِّنِ الِاسْمَ الَّذِي عَلَامَةُ جَرِّهِ الْيَاءُ.",
+      "words": ["سَلَّمْتُ", "عَلَى", "أَبِيكَ", "وَأَخِي."],
+      "answers": [2],
+      "fr": "J'ai salué ton père et mon frère.",
+      "explain": "{ar|أَبِيكَ} garde son yā' : c'est la marque du génitif. {ar|وَأَخِي} est annexé à « mon » : son yā' est le pronom, la marque du génitif est la kasra sous-entendue."
+    },
+    {
+      "id": "ajroumiya.l07.practice-2#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai salué ton père.",
+      "answers": ["سَلَّمْتُ عَلَى أَبِيكَ"],
+      "explain": "{ar|أَبِيكَ} : l'un des cinq noms, au génitif, avec le yā' (au nominatif : {ar|أَبُوكَ})."
+    },
+    {
+      "id": "ajroumiya.l07.practice-2#9",
+      "type": "fill_gap",
+      "sentence": "السِّوَاكُ فِي {0}.",
+      "fr": "Le siwāk (bâtonnet pour nettoyer les dents) est dans ta bouche.",
+      "gaps": [ { "answers": ["فِيكَ"] } ],
+      "options": ["فِيكَ", "فُوكَ", "فَاكَ"],
+      "explain": "Après {ar|فِي}, le mot est au génitif : {ar|فِيكَ}, avec le yā'. {ar|فُوكَ} serait le nominatif et {ar|فَاكَ} l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l07.practice-2#10",
+      "type": "order",
+      "fr": "J'ai salué les musulmans.",
+      "answers": [["سَلَّمْتُ", "عَلَى", "الْمُسْلِمِينَ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, la préposition {ar|عَلَى} et le pluriel masculin sain au génitif."
+    }
+  ]
+}

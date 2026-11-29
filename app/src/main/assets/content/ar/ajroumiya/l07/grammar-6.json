@@ -1,0 +1,105 @@
+{
+  "id": "ajroumiya.l07.grammar-6",
+  "type": "grammar",
+  "title": "Le yā' : trois endroits",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l07.grammar-6#1",
+      "type": "tip",
+      "title": "Le yā' à la place de la kasra",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Deuxième marque : **le yā'**. Il remplace la kasra en **trois endroits**. Voici la liste du professeur, avec son exemple pour chacun."
+        },
+        {
+          "type": "table",
+          "header": ["L'endroit", "L'exemple du professeur", "Le mot"],
+          "rows": [
+            ["les cinq noms ({ar|الْأَسْمَاءُ الْخَمْسَةُ})", "{ar|سَلَّمْتُ عَلَى أَبِيكَ}", "{ar|أَبِيكَ}"],
+            ["le duel ({ar|الْمُثَنَّى})", "{ar|نَجَحْتُ فِي الِامْتِحَانَيْنِ}", "{ar|الِامْتِحَانَيْنِ}"],
+            [
+              "le pluriel masculin sain ({ar|جَمْعُ الْمُذَكَّرِ السَّالِمُ})",
+              "{ar|السَّلَامُ عَلَى الْمُسْلِمِينَ}",
+              "{ar|الْمُسْلِمِينَ}"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Le livre dit seulement {ar|وَالْجَمْعِ} (« et le pluriel ») pour le troisième endroit ; le professeur précise que c'est le pluriel masculin sain. Il résume ainsi :"
+        },
+        {
+          "type": "resume",
+          "ar": "نِيَابَةُ الْيَاءِ عَنِ الْكَسْرَةِ فِي الْجَرِّ.",
+          "fr": "Le yā' remplace la kasra au génitif."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l07.grammar-6#2", "type": "present", "item": "p:ya-khafd" },
+    {
+      "id": "ajroumiya.l07.grammar-6#3",
+      "type": "question",
+      "prompt": { "fr": "Le yā' remplace quelle marque au génitif ?" },
+      "choices": [ { "ar": "الْكَسْرَةُ" }, { "ar": "الْفَتْحَةُ" }, { "ar": "الضَّمَّةُ" } ],
+      "answer": 0,
+      "explain": "Le yā' remplace la kasra, la marque de base du génitif. Au nominatif, le wāw, l'alif et le nūn sont des marques de remplacement (chapitre 5)."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-6#4",
+      "type": "question",
+      "prompt": { "fr": "En combien d'endroits le yā' est-il la marque du génitif ?" },
+      "choices": [ { "fr": "en trois endroits" }, { "fr": "en deux endroits" }, { "fr": "en cinq endroits" } ],
+      "answer": 0,
+      "explain": "Le livre dit : {ar|فِي ثَلَاثَةِ مَوَاضِعَ} : les cinq noms, le duel et le pluriel masculin sain."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-6#5",
+      "type": "true_false",
+      "statement": { "fr": "Au génitif, le yā' est une marque de base." },
+      "answer": false,
+      "explain": "Non : la marque de base du génitif est la kasra. Le yā' est une marque de remplacement."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-6#6",
+      "type": "fill_gap",
+      "sentence": "الْيَاءُ تَنُوبُ عَنِ {0} فِي الْجَرِّ.",
+      "fr": "Le yā' remplace la kasra au génitif.",
+      "gaps": [ { "answers": ["الْكَسْرَةِ"] } ],
+      "options": ["الْكَسْرَةِ", "الْفَتْحَةِ", "الضَّمَّةِ"],
+      "explain": "Le yā' remplace la kasra : {ar|نِيَابَةُ الْيَاءِ عَنِ الْكَسْرَةِ}."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-6#7",
+      "type": "sort",
+      "categories": [ { "fr": "le yā'" }, { "fr": "la kasra" } ],
+      "cards": [
+        { "ar": "السَّلَامُ عَلَى الْمُسْلِمِينَ", "category": 0 },
+        { "ar": "سَلَّمْتُ عَلَى زَيْدٍ", "category": 1 },
+        { "ar": "سَلَّمْتُ عَلَى الشَّيْخَيْنِ", "category": 0 },
+        { "ar": "مَرَرْتُ بِمُسْلِمَاتٍ", "category": 1 },
+        { "ar": "سَلَّمْتُ عَلَى أَبِيكَ", "category": 0 },
+        { "ar": "سَلَّمْتُ عَلَى طُلَّابٍ", "category": 1 }
+      ],
+      "instruction": "Quelle est la marque du génitif dans cette phrase ?",
+      "explain": "Le yā' marque le pluriel masculin sain ({ar|الْمُسْلِمِينَ}), le duel ({ar|الشَّيْخَيْنِ}) et les cinq noms ({ar|أَبِيكَ}). La kasra marque le nom au singulier ({ar|زَيْدٍ}), le pluriel féminin sain ({ar|مُسْلِمَاتٍ}) et le pluriel brisé ({ar|طُلَّابٍ})."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-6#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "le yā' (la marque de remplacement du génitif)",
+      "answers": ["الْيَاءُ", "يَاءٌ"],
+      "explain": "{ar|الْيَاءُ} : le yā', la marque de remplacement du génitif."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-6#9",
+      "type": "order",
+      "fr": "Quant au yā', il est la marque du génitif.",
+      "answers": [["وَأَمَّا", "الْيَاءُ", "فَتَكُونُ", "عَلَامَةً", "لِلْخَفْضِ"]],
+      "explain": "Voici le début de la phrase du livre : {ar|وَأَمَّا الْيَاءُ فَتَكُونُ عَلَامَةً لِلْخَفْضِ}."
+    }
+  ]
+}

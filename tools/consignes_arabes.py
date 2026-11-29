@@ -306,6 +306,15 @@ CONSIGNES = {
     "Quelle est la marque de l'accusatif de ce mot ?": "مَا عَلَامَةُ نَصْبِ هٰذِهِ الْكَلِمَةِ؟",
     "Ce verbe est à l'accusatif : quelle est sa marque ?": "هٰذَا الْفِعْلُ مَنْصُوبٌ، فَمَا عَلَامَةُ نَصْبِهِ؟",
     "Si ce mot est à l'accusatif, quelle est sa marque ?": "إِنْ كَانَتْ هٰذِهِ الْكَلِمَةُ مَنْصُوبَةً فَمَا عَلَامَةُ نَصْبِهَا؟",
+    # ---- Al-Ajroumiya, chapitre 7 : les marques du génitif
+    "Touche le mot au génitif.": "عَيِّنِ الْكَلِمَةَ الْمَجْرُورَةَ.",
+    "Touche les mots au génitif.": "عَيِّنِ الْكَلِمَاتِ الْمَجْرُورَةَ.",
+    "Touche le mot dont la marque du génitif est le yā'.": "عَيِّنِ الْكَلِمَةَ الَّتِي عَلَامَةُ جَرِّهَا الْيَاءُ.",
+    "Touche le nom dont la marque du génitif est le yā'.": "عَيِّنِ الِاسْمَ الَّذِي عَلَامَةُ جَرِّهِ الْيَاءُ.",
+    "Touche le mot dont la marque du génitif est la fatha.": "عَيِّنِ الْكَلِمَةَ الَّتِي عَلَامَةُ جَرِّهَا الْفَتْحَةُ.",
+    "Si ce mot est au génitif, quelle est sa marque ?": "إِنْ كَانَتْ هٰذِهِ الْكَلِمَةُ مَجْرُورَةً فَمَا عَلَامَةُ جَرِّهَا؟",
+    "Quelle est la marque du génitif de ce mot ?": "مَا عَلَامَةُ جَرِّ هٰذِهِ الْكَلِمَةِ؟",
+    "Ce duel prend-il l'alif ou le yā' ?": "أَعَلَامَةُ هٰذَا الْمُثَنَّى الْأَلِفُ أَمِ الْيَاءُ؟",
 }
 
 # Une consigne dont le terme arabe n'est enseigné qu'à partir d'un chapitre n'est écrite qu'à partir de celui-ci.

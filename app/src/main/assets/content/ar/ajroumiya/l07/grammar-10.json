@@ -1,0 +1,167 @@
+{
+  "id": "ajroumiya.l07.grammar-10",
+  "type": "grammar",
+  "title": "La fatha : le nom qui ne prend pas le tanwin",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l07.grammar-10#1",
+      "type": "tip",
+      "title": "La fatha à la place de la kasra",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Troisième marque : **la fatha**. Elle remplace la kasra dans **un seul endroit** : le nom qui ne prend pas le tanwin, le diptote que tu as vu au tome 4 (chapitre 17). Voici l'exemple du professeur. Pourquoi ce nom ne prend pas le tanwin, le professeur l'explique ensuite : ce sera l'objet du chapitre suivant."
+        },
+        { "type": "example", "ar": "سَلَّمْتُ عَلَى زَيْنَبَ.", "fr": "J'ai salué Zaynab." },
+        { "type": "paragraph", "text": "Voici son analyse, construite sur le modèle de celles que tu connais." },
+        {
+          "type": "resume",
+          "ar": "زَيْنَبَ: اِسْمٌ مَجْرُورٌ وَعَلَامَةُ جَرِّهِ الْفَتْحَةُ نِيَابَةً عَنِ الْكَسْرَةِ لِأَنَّهُ مَمْنُوعٌ مِنَ الصَّرْفِ.",
+          "fr": "« Zaynab » : nom, au génitif ; la marque de son génitif est la fatha, en remplacement de la kasra, parce qu'il est interdit de sarf (diptote)."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Les diapositives donnent l'exemple {ar|سَلَّمْتُ عَلَى زَيْنَبَ} et le matn, mais pas l'analyse : celle-ci suit le même modèle que celle des cinq noms (la raison est introduite par {ar|لِأَنَّهُ})."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l07.grammar-10#2", "type": "present", "item": "p:fatha-khafd" },
+    {
+      "id": "ajroumiya.l07.grammar-10#3",
+      "type": "analysis",
+      "words": ["سَلَّمْتُ", "عَلَى", "زَيْنَبَ"],
+      "fr": "J'ai salué Zaynab.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمٌ", "fr": "nom" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْرُورٌ", "fr": "génitif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةِ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "مَمْنُوعٌ مِنَ الصَّرْفِ", "fr": "diptote" },
+                { "ar": "مُنْصَرِفٌ", "fr": "qui prend le tanwin" },
+                { "ar": "مَبْنِيٌّ", "fr": "invariable" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ"
+            }
+          ],
+          "fr": "{ar|زَيْنَبَ} : nom, au génitif ; la marque de son génitif est la fatha, en remplacement de la kasra, parce qu'il est interdit de sarf (diptote)."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l07.grammar-10#4",
+      "type": "tip",
+      "title": "La kasra qui revient",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tu l'as vu au tome 4 : le diptote ne prend la fatha au génitif que **sans l'article et sans être premier terme d'une annexion**. Avec l'article ou annexé, il reprend la kasra."
+        },
+        {
+          "type": "example",
+          "ar": "وَجُرَّ بِالْفَتْحَةِ مَا لَا يَنْصَرِفْ مَا لَمْ يُضَفْ أَوْ يَكُ بَعْدَ أَلْ رَدِفْ",
+          "fr": "Le diptote est mis au génitif par la fatha, tant qu'il n'est pas annexé et qu'il ne vient pas après l'article. (Ibn Mālik, Alfiyya : ce vers n'est pas dans les diapositives.)"
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "Le mot", "Marque du génitif"],
+          "rows": [
+            ["{ar|مَرَرْتُ بِمَسَاجِدَ} (près de mosquées)", "{ar|مَسَاجِدَ}", "la fatha"],
+            ["{ar|مَرَرْتُ بِالْمَسَاجِدِ} (près des mosquées)", "{ar|الْمَسَاجِدِ}", "la kasra : il a l'article"],
+            ["{ar|مَرَرْتُ بِمَسَاجِدِنَا} (près de nos mosquées)", "{ar|مَسَاجِدِنَا}", "la kasra : il est annexé"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l07.grammar-10#5",
+      "type": "sort",
+      "categories": [ { "fr": "la kasra" }, { "fr": "la fatha" } ],
+      "cards": [
+        { "ar": "مَرَرْتُ بِعُمَرَ", "category": 1 },
+        { "ar": "سَلَّمْتُ عَلَى زَيْدٍ", "category": 0 },
+        { "ar": "سَلَّمْتُ عَلَى أَحْمَدَ", "category": 1 },
+        { "ar": "سَلَّمْتُ عَلَى الْمُدَرِّسِ", "category": 0 },
+        { "ar": "مَرَرْتُ بِمَسَاجِدَ", "category": 1 },
+        { "ar": "مَرَرْتُ بِالْمَسَاجِدِ", "category": 0 }
+      ],
+      "instruction": "Quelle est la marque du génitif de ce mot ?",
+      "instructionAr": "مَا عَلَامَةُ جَرِّ هٰذِهِ الْكَلِمَةِ؟",
+      "explain": "{ar|عُمَرَ}, {ar|أَحْمَدَ} (noms propres) et {ar|مَسَاجِدَ} (de la forme {ar|مَفَاعِلُ}) sont des diptotes sans article ni annexion : la fatha. {ar|زَيْدٍ} prend le tanwin, {ar|الْمُدَرِّسِ} et {ar|الْمَسَاجِدِ} ont l'article : la kasra."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-10#6",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la marque du génitif d'un diptote sans article ni annexion ?" },
+      "choices": [ { "ar": "الْفَتْحَةُ" }, { "ar": "الْكَسْرَةُ" }, { "ar": "الْيَاءُ" } ],
+      "answer": 0,
+      "explain": "La fatha, qui remplace la kasra : le diptote ne prend pas de tanwin."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-10#7",
+      "type": "true_false",
+      "statement": { "fr": "Avec l'article, un diptote garde la fatha au génitif." },
+      "answer": false,
+      "explain": "Non : avec l'article ou comme premier terme d'une annexion, le diptote reprend la kasra ({ar|فِي الْمَسَاجِدِ}, {ar|فِي مَسَاجِدِنَا})."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-10#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai salué Aḥmad.",
+      "answers": ["سَلَّمْتُ عَلَى أَحْمَدَ"],
+      "explain": "{ar|أَحْمَدَ} est un nom propre diptote : au génitif, sans article ni annexion, il prend la fatha."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-10#9",
+      "type": "order",
+      "fr": "J'ai salué Zaynab.",
+      "answers": [["سَلَّمْتُ", "عَلَى", "زَيْنَبَ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, la préposition {ar|عَلَى} et le diptote au génitif {ar|زَيْنَبَ}, avec la fatha."
+    }
+  ]
+}
