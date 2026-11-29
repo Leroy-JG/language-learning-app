@@ -231,7 +231,8 @@ Observé dans les PDF (même moule que « Introduction au sarf » : `docs/sarf1-
 | 4 | `l04` | **écrit** (11 activités, 91 écrans plus un bilan de 15 ; 3 mots et 5 phrases en cartes ; 15 écrans « analyse » ; aucun code nouveau ; 4 formules arabes ajoutées) | `docs/sources-ajroumiya-lecon-4.md` |
 | 5 | `l05` | **écrit** (15 activités, 147 écrans plus un bilan de 16 ; 7 mots et 7 phrases en cartes ; 21 écrans « analyse » ; aucun code nouveau ; 9 formules arabes ajoutées) | `docs/sources-ajroumiya-lecon-5.md` |
 | 6 | `l06` | **écrit** (17 activités, 146 écrans plus un bilan de 16 ; 3 mots et 6 phrases de matn en cartes ; 35 écrans « analyse » ; aucun code nouveau ; 14 formules arabes ajoutées) | `docs/sources-ajroumiya-lecon-6.md` |
-| 7 à 9 | `l07` à `l09` | à faire | `docs/sources-ajroumiya-lecon-N.md` |
+| 7 | `l07` | **écrit** (14 activités, 132 écrans plus un bilan de 16 ; 1 mot et 4 phrases de matn en cartes ; 20 écrans « analyse » ; aucun code nouveau ; 8 formules arabes ajoutées ; la leçon 11, p. 11 à 17 — états du nom, quatre sortes de tanwin, définition du diptote — est laissée au chapitre 8) | `docs/sources-ajroumiya-lecon-7.md` |
+| 8 et 9 | `l08`, `l09` | à faire | `docs/sources-ajroumiya-lecon-N.md` |
 | Révision 1 | `r01` | à faire | |
 | 10 à 19 | `l10` à `l19` | à faire | |
 | Révision 2 | `r02` | à faire | |

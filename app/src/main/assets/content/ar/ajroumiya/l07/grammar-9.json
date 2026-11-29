@@ -1,0 +1,221 @@
+{
+  "id": "ajroumiya.l07.grammar-9",
+  "type": "grammar",
+  "title": "Le yā' : le pluriel masculin sain",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l07.grammar-9#1",
+      "type": "tip",
+      "title": "Le pluriel masculin sain",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Troisième endroit du yā' : **le pluriel masculin sain** (chapitre 5), que le livre appelle simplement {ar|الْجَمْعُ}. Voici les exemples du professeur."
+        },
+        { "type": "example", "ar": "السَّلَامُ عَلَى الْمُسْلِمِينَ.", "fr": "La paix sur les musulmans." },
+        { "type": "example", "ar": "سَلَّمْتُ عَلَى الْمُجْتَهِدِينَ.", "fr": "J'ai salué les élèves appliqués." },
+        { "type": "paragraph", "text": "Voici l'analyse de {ar|الْمُسْلِمِينَ} par le professeur." },
+        {
+          "type": "resume",
+          "ar": "الْمُسْلِمِينَ: اِسْمٌ مَجْرُورٌ وَعَلَامَةُ جَرِّهِ الْيَاءُ نِيَابَةً عَنِ الْكَسْرَةِ.",
+          "fr": "« Les musulmans » : nom, au génitif ; la marque de son génitif est le yā', en remplacement de la kasra."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l07.grammar-9#2",
+      "type": "analysis",
+      "words": ["السَّلَامُ", "عَلَى", "الْمُسْلِمِينَ"],
+      "fr": "La paix soit sur les musulmans.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمٌ", "fr": "nom" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْرُورٌ", "fr": "génitif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْيَاءُ", "fr": "le yā'" },
+                { "ar": "الْأَلِفُ", "fr": "l'alif" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةِ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            }
+          ],
+          "fr": "{ar|الْمُسْلِمِينَ} : nom, au génitif ; la marque de son génitif est le yā', en remplacement de la kasra."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l07.grammar-9#3",
+      "type": "analysis",
+      "words": ["سَلَّمْتُ", "عَلَى", "الْمُجْتَهِدِينَ"],
+      "fr": "J'ai salué les élèves appliqués.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمٌ", "fr": "nom" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْرُورٌ", "fr": "génitif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْيَاءُ", "fr": "le yā'" },
+                { "ar": "الْأَلِفُ", "fr": "l'alif" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةِ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            }
+          ],
+          "fr": "{ar|الْمُجْتَهِدِينَ} : nom, au génitif ; la marque de son génitif est le yā', en remplacement de la kasra."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l07.grammar-9#4",
+      "type": "tip",
+      "title": "Duel ou pluriel ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au génitif, le duel et le pluriel masculin sain ont **le même yā'**, suivi d'un nūn. Tu as vu au chapitre 6 les deux différences du professeur : les voyelles autour du yā'."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْيَاءُ فِي الْمُثَنَّى مَفْتُوحٌ مَا قَبْلَهَا مَكْسُورٌ مَا بَعْدَهَا.",
+          "fr": "Dans le duel, la lettre avant le yā' a une fatha et la lettre après lui a une kasra."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْيَاءُ فِي جَمْعِ الْمُذَكَّرِ السَّالِمِ مَكْسُورٌ مَا قَبْلَهَا مَفْتُوحٌ مَا بَعْدَهَا.",
+          "fr": "Dans le pluriel masculin sain, la lettre avant le yā' a une kasra et la lettre après lui a une fatha."
+        },
+        {
+          "type": "table",
+          "header": ["Le mot", "Le duel", "Le pluriel masculin sain"],
+          "rows": [
+            ["l'exemple", "{ar|الشَّيْخَيْنِ}", "{ar|الْمُسْلِمِينَ}"],
+            ["la voyelle avant le yā'", "une fatha", "une kasra"],
+            ["la voyelle du nūn", "une kasra", "une fatha"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l07.grammar-9#5",
+      "type": "sort",
+      "categories": [ { "fr": "le duel" }, { "fr": "le pluriel masculin sain" } ],
+      "cards": [
+        { "ar": "الشَّيْخَيْنِ", "category": 0 },
+        { "ar": "الْمُسْلِمِينَ", "category": 1 },
+        { "ar": "الطَّالِبَيْنِ", "category": 0 },
+        { "ar": "الْمُجْتَهِدِينَ", "category": 1 },
+        { "ar": "الْمُدَرِّسَيْنِ", "category": 0 },
+        { "ar": "الْمُهَنْدِسِينَ", "category": 1 }
+      ],
+      "instruction": "Duel ou pluriel masculin sain ?",
+      "instructionAr": "أَمُثَنًّى هٰذَا أَمْ جَمْعُ الْمُذَكَّرِ السَّالِمِ؟",
+      "explain": "Duel : fatha avant le yā' ({ar|الشَّيْخَيْنِ}, {ar|الطَّالِبَيْنِ}, {ar|الْمُدَرِّسَيْنِ}). Pluriel masculin sain : kasra avant le yā' ({ar|الْمُسْلِمِينَ}, {ar|الْمُجْتَهِدِينَ}, {ar|الْمُهَنْدِسِينَ})."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-9#6",
+      "type": "spot",
+      "instruction": "Touche le mot dont la marque du génitif est le yā'.",
+      "instructionAr": "عَيِّنِ الْكَلِمَةَ الَّتِي عَلَامَةُ جَرِّهَا الْيَاءُ.",
+      "words": ["سَلَّمْتُ", "عَلَى", "الْمُسْلِمِينَ", "وَزَيْدٍ."],
+      "answers": [2],
+      "fr": "J'ai salué les musulmans et Zayd.",
+      "explain": "{ar|الْمُسْلِمِينَ} est un pluriel masculin sain : le yā'. {ar|وَزَيْدٍ} est un nom au singulier : sa marque est la kasra."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-9#7",
+      "type": "question",
+      "prompt": { "fr": "Quelle marque le pluriel masculin sain prend-il au génitif ?" },
+      "choices": [ { "ar": "الْيَاءُ" }, { "ar": "الْوَاوُ" }, { "ar": "الْكَسْرَةُ" } ],
+      "answer": 0,
+      "explain": "Le yā', en remplacement de la kasra. Le wāw est sa marque du nominatif (chapitre 5)."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-9#8",
+      "type": "fill_gap",
+      "sentence": "السَّلَامُ عَلَى {0}.",
+      "fr": "La paix sur les musulmans.",
+      "gaps": [ { "answers": ["الْمُسْلِمِينَ"] } ],
+      "options": ["الْمُسْلِمِينَ", "الْمُسْلِمُونَ", "الْمُسْلِمَانِ"],
+      "explain": "Après {ar|عَلَى}, le pluriel masculin sain est au génitif : {ar|الْمُسْلِمِينَ}. {ar|الْمُسْلِمُونَ} est le nominatif et {ar|الْمُسْلِمَانِ} le duel au nominatif."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-9#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai salué les élèves appliqués.",
+      "answers": ["سَلَّمْتُ عَلَى الْمُجْتَهِدِينَ"],
+      "explain": "{ar|الْمُجْتَهِدِينَ} est un pluriel masculin sain, au génitif après {ar|عَلَى} : le yā'."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-9#10",
+      "type": "order",
+      "fr": "La paix sur les musulmans.",
+      "answers": [["السَّلَامُ", "عَلَى", "الْمُسْلِمِينَ"]],
+      "punctuation": ".",
+      "explain": "Le sujet {ar|السَّلَامُ} (nominatif), la préposition {ar|عَلَى} et le pluriel masculin sain au génitif."
+    }
+  ]
+}

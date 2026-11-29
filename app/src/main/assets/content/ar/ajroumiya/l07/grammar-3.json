@@ -1,0 +1,265 @@
+{
+  "id": "ajroumiya.l07.grammar-3",
+  "type": "grammar",
+  "title": "La kasra : le nom au singulier",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l07.grammar-3#1",
+      "type": "tip",
+      "title": "Un nom au singulier",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Premier endroit : **le nom au singulier** qui prend le tanwin. Voici les deux exemples du professeur."
+        },
+        { "type": "example", "ar": "سَلَّمْتُ عَلَى زَيْدٍ.", "fr": "J'ai salué Zayd." },
+        { "type": "example", "ar": "كِتَابُ يَاسِرٍ فِي الْفَصْلِ.", "fr": "Le livre de Yāsir est dans la classe." },
+        { "type": "paragraph", "text": "Voici l'analyse de {ar|زَيْدٍ} par le professeur." },
+        {
+          "type": "resume",
+          "ar": "زَيْدٍ: اِسْمٌ مَجْرُورٌ وَعَلَامَةُ جَرِّهِ الْكَسْرَةُ الظَّاهِرَةُ.",
+          "fr": "« Zayd » : nom, au génitif ; la marque de son génitif est la kasra apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l07.grammar-3#2",
+      "type": "analysis",
+      "words": ["سَلَّمْتُ", "عَلَى", "زَيْدٍ"],
+      "fr": "J'ai salué Zayd.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمٌ", "fr": "nom" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْرُورٌ", "fr": "génitif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|زَيْدٍ} : nom, au génitif ; la marque de son génitif est la kasra apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l07.grammar-3#3",
+      "type": "tip",
+      "title": "Avec ou sans article",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La marque du génitif est toujours la kasra, mais elle s'écrit de deux façons. En général, avec l'article le nom prend **une** kasra ; sans article, il prend le **tanwin** (deux kasras)."
+        },
+        {
+          "type": "table",
+          "header": ["Le mot", "Comment la kasra s'écrit", "La marque du génitif"],
+          "rows": [
+            ["{ar|الْمَسْجِدِ}", "avec l'article : une kasra", "la kasra"],
+            ["{ar|كِتَابٍ}", "sans article : le tanwin", "la kasra"],
+            ["{ar|يَاسِرٍ}", "un nom propre : le tanwin", "la kasra"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l07.grammar-3#4",
+      "type": "analysis",
+      "words": ["كِتَابُ", "يَاسِرٍ", "فِي", "الْفَصْلِ"],
+      "fr": "Le livre de Yāsir est dans la classe.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمٌ", "fr": "nom" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْرُورٌ", "fr": "génitif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|يَاسِرٍ} : nom, au génitif ; la marque de son génitif est la kasra apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l07.grammar-3#5",
+      "type": "tip",
+      "title": "Quand la kasra n'apparaît pas",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tu as vu au chapitre 3 que la marque peut être **sous-entendue**. Au génitif, c'est la kasra qui ne se voit pas dans ces trois cas."
+        },
+        {
+          "type": "table",
+          "header": ["Le mot", "La phrase", "Pourquoi la kasra n'apparaît pas"],
+          "rows": [
+            ["{ar|الْفَتَى}", "{ar|سَلَّمْتُ عَلَى الْفَتَى}", "l'impossibilité : le mot finit par un alif maqṣūra"],
+            ["{ar|الْقَاضِي}", "{ar|سَلَّمْتُ عَلَى الْقَاضِي}", "la lourdeur : la kasra est lourde sur le yā'"],
+            [
+              "{ar|أَخِي}",
+              "{ar|سَلَّمْتُ عَلَى أَخِي}",
+              "la convenance : la place est occupée par la voyelle qui convient au yā' de « mon »"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Ces trois exemples ne sont pas dans les diapositives de ces leçons : ce sont des rappels du chapitre 3, appliqués au génitif."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l07.grammar-3#6",
+      "type": "analysis",
+      "words": ["سَلَّمْتُ", "عَلَى", "الْقَاضِي"],
+      "fr": "J'ai salué le juge.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمٌ", "fr": "nom" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْرُورٌ", "fr": "génitif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "سَبَبُ التَّقْدِيرِ", "fr": "la cause du sous-entendu" },
+              "choices": [
+                { "ar": "التَّعَذُّرُ", "fr": "l'impossibilité" },
+                { "ar": "الثِّقَلُ", "fr": "la lourdeur" },
+                {
+                  "ar": "اشْتِغَالُ الْمَحَلِّ بِالْحَرَكَةِ الْمُنَاسِبَةِ",
+                  "fr": "la place est occupée par la voyelle qui convient"
+                }
+              ],
+              "answer": 1,
+              "lead": "مَنَعَ مِنْ ظُهُورِهَا"
+            }
+          ],
+          "fr": "{ar|الْقَاضِي} : nom, au génitif ; la marque de son génitif est la kasra sous-entendue, dont la lourdeur empêche l'apparition."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l07.grammar-3#7",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la marque du génitif d'un nom au singulier qui prend le tanwin ?" },
+      "choices": [ { "ar": "الْكَسْرَةُ" }, { "ar": "الْيَاءُ" }, { "ar": "الْفَتْحَةُ" } ],
+      "answer": 0,
+      "explain": "La kasra : c'est la marque de base du génitif. Le yā' et la fatha ne remplacent la kasra que pour d'autres sortes de mots."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-3#8",
+      "type": "spot",
+      "instruction": "Touche le mot au génitif.",
+      "instructionAr": "عَيِّنِ الْكَلِمَةَ الْمَجْرُورَةَ.",
+      "words": ["وَضَعَ", "الْمُدَرِّسُ", "الْكِتَابَ", "فِي", "الْفَصْلِ."],
+      "answers": [4],
+      "fr": "L'enseignant a posé le livre dans la classe.",
+      "explain": "{ar|الْفَصْلِ} est après la préposition {ar|فِي} : génitif, avec la kasra. {ar|الْمُدَرِّسُ} est le sujet (nominatif) et {ar|الْكِتَابَ} le complément d'objet (accusatif)."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-3#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le livre de Yāsir est dans la classe.",
+      "answers": ["كِتَابُ يَاسِرٍ فِي الْفَصْلِ"],
+      "explain": "{ar|يَاسِرٍ} est le second terme de l'annexion : il est au génitif, avec la kasra (ici, le tanwin)."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-3#10",
+      "type": "order",
+      "fr": "Zayd est dans la mosquée.",
+      "answers": [["زَيْدٌ", "فِي", "الْمَسْجِدِ"]],
+      "punctuation": ".",
+      "explain": "Le sujet {ar|زَيْدٌ} vient d'abord (nominatif), puis la préposition {ar|فِي} et le nom au génitif {ar|الْمَسْجِدِ}."
+    }
+  ]
+}

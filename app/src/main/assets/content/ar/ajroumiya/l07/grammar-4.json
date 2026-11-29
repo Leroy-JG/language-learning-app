@@ -1,0 +1,193 @@
+{
+  "id": "ajroumiya.l07.grammar-4",
+  "type": "grammar",
+  "title": "La kasra : le pluriel brisé",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l07.grammar-4#1",
+      "type": "tip",
+      "title": "Un pluriel brisé qui prend le tanwin",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Deuxième endroit : **le pluriel brisé**, mais seulement s'il est {ar|مُنْصَرِفٌ}, c'est-à-dire s'il prend le tanwin. Voici les exemples du professeur."
+        },
+        { "type": "example", "ar": "سَلَّمْتُ عَلَى طُلَّابٍ.", "fr": "J'ai salué des étudiants." },
+        { "type": "example", "ar": "مَرَرْتُ بِرِجَالٍ.", "fr": "Je suis passé près d'hommes." },
+        { "type": "paragraph", "text": "Voici l'analyse de {ar|طُلَّابٍ} par le professeur." },
+        {
+          "type": "resume",
+          "ar": "طُلَّابٍ: اِسْمٌ مَجْرُورٌ وَعَلَامَةُ جَرِّهِ الْكَسْرَةُ الظَّاهِرَةُ.",
+          "fr": "« Des étudiants » : nom, au génitif ; la marque de son génitif est la kasra apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l07.grammar-4#2",
+      "type": "analysis",
+      "words": ["سَلَّمْتُ", "عَلَى", "طُلَّابٍ"],
+      "fr": "J'ai salué des étudiants.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمٌ", "fr": "nom" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْرُورٌ", "fr": "génitif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|طُلَّابٍ} : nom, au génitif ; la marque de son génitif est la kasra apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l07.grammar-4#3",
+      "type": "analysis",
+      "words": ["سَلَّمْتُ", "عَلَى", "رِجَالٍ"],
+      "fr": "J'ai salué des hommes.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمٌ", "fr": "nom" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْرُورٌ", "fr": "génitif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|رِجَالٍ} : nom, au génitif ; la marque de son génitif est la kasra apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l07.grammar-4#4",
+      "type": "tip",
+      "title": "Pourquoi le livre dit {ar|الْمُنْصَرِفِ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Certains pluriels brisés sont des **diptotes** : tu as vu au tome 4 ceux de la forme {ar|مَفَاعِلُ}, comme {ar|مَسَاجِدُ}. Ils ne prennent pas le tanwin, et leur génitif n'est pas à la kasra mais à la fatha. C'est pourquoi le livre précise {ar|الْمُنْصَرِفِ}."
+        },
+        {
+          "type": "table",
+          "header": ["Le pluriel", "Prend-il le tanwin ?", "La phrase", "Marque du génitif"],
+          "rows": [
+            ["{ar|طُلَّابٌ}", "oui", "{ar|سَلَّمْتُ عَلَى طُلَّابٍ}", "la kasra"],
+            ["{ar|أَقْلَامٌ}", "oui", "{ar|كَتَبْتُ بِأَقْلَامٍ}", "la kasra"],
+            ["{ar|مَسَاجِدُ}", "non (diptote)", "{ar|مَرَرْتُ بِمَسَاجِدَ}", "la fatha"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Avec l'article ou comme premier terme d'une annexion, un diptote reprend la kasra : {ar|فِي الْمَسَاجِدِ}, {ar|فِي مَسَاجِدِنَا} (tome 4). La fatha du génitif est revue plus loin dans ce chapitre."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l07.grammar-4#5",
+      "type": "sort",
+      "categories": [ { "fr": "la kasra" }, { "fr": "la fatha" } ],
+      "cards": [
+        { "ar": "سَلَّمْتُ عَلَى طُلَّابٍ", "category": 0 },
+        { "ar": "مَرَرْتُ بِمَسَاجِدَ", "category": 1 },
+        { "ar": "مَرَرْتُ بِرِجَالٍ", "category": 0 },
+        { "ar": "ذَهَبْتُ إِلَى مَدَارِسَ", "category": 1 },
+        { "ar": "كَتَبْتُ بِأَقْلَامٍ", "category": 0 }
+      ],
+      "instruction": "Quelle est la marque du génitif du pluriel ?",
+      "explain": "{ar|طُلَّابٍ}, {ar|رِجَالٍ} et {ar|أَقْلَامٍ} prennent le tanwin : la kasra. {ar|مَسَاجِدَ} et {ar|مَدَارِسَ} sont de la forme {ar|مَفَاعِلُ} (diptotes) : pas de tanwin, la fatha."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-4#6",
+      "type": "fill_gap",
+      "sentence": "سَلَّمْتُ عَلَى {0}.",
+      "fr": "J'ai salué des étudiants.",
+      "gaps": [ { "answers": ["طُلَّابٍ"] } ],
+      "options": ["طُلَّابٍ", "طَالِبٍ", "طَالِبَيْنِ"],
+      "explain": "Il faut un pluriel : {ar|طُلَّابٍ}, au génitif après {ar|عَلَى}. {ar|طَالِبٍ} est un singulier et {ar|طَالِبَيْنِ} un duel."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-4#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai salué des hommes (utilise {ar|رِجَالٌ}).",
+      "answers": ["سَلَّمْتُ عَلَى رِجَالٍ"],
+      "explain": "{ar|رِجَالٍ} est un pluriel brisé qui prend le tanwin : il est au génitif, avec la kasra."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-4#8",
+      "type": "true_false",
+      "statement": { "fr": "Un pluriel brisé prend toujours la kasra au génitif." },
+      "answer": false,
+      "explain": "Non : un pluriel brisé diptote comme {ar|مَسَاجِدُ} prend la fatha au génitif (sans article ni annexion). C'est pourquoi le livre dit {ar|الْمُنْصَرِفِ}."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-4#9",
+      "type": "order",
+      "fr": "Je suis passé près d'hommes.",
+      "answers": [["مَرَرْتُ", "بِرِجَالٍ"]],
+      "punctuation": ".",
+      "explain": "La préposition {ar|بِ} est collée au nom : {ar|بِرِجَالٍ}. Le nom est au génitif, avec la kasra."
+    }
+  ]
+}

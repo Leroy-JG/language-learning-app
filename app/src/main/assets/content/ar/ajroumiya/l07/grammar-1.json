@@ -1,0 +1,100 @@
+{
+  "id": "ajroumiya.l07.grammar-1",
+  "type": "grammar",
+  "title": "Les trois marques du génitif",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l07.grammar-1#1",
+      "type": "tip",
+      "title": "Une marque de base, deux de remplacement",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Après l'accusatif, le livre passe au **génitif** ({ar|الْخَفْضُ}). Il commence par donner **toutes ses marques** d'un coup : il y en a **trois**. Ensuite, le professeur les prend une par une, avec un exemple pour chacune."
+        },
+        {
+          "type": "table",
+          "header": ["La marque", "L'exemple du professeur", "Le mot", "Le sens de l'exemple"],
+          "rows": [
+            [
+              "la kasra ({ar|الْكَسْرَةُ})",
+              "{ar|زَيْدٌ فِي الْمَسْجِدِ}",
+              "{ar|الْمَسْجِدِ}",
+              "Zayd est dans la mosquée."
+            ],
+            [
+              "le yā' ({ar|الْيَاءُ})",
+              "{ar|سَلَّمْتُ عَلَى الْمُسْلِمِينَ}",
+              "{ar|الْمُسْلِمِينَ}",
+              "J'ai salué les musulmans."
+            ],
+            ["la fatha ({ar|الْفَتْحَةُ})", "{ar|سَلَّمْتُ عَلَى زَيْنَبَ}", "{ar|زَيْنَبَ}", "J'ai salué Zaynab."]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "La kasra est la marque de base du génitif. Le yā' et la fatha sont des marques de remplacement : elles prennent la place de la kasra pour certains mots."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l07.grammar-1#2", "type": "present", "item": "p:khafd-alamat" },
+    {
+      "id": "ajroumiya.l07.grammar-1#3",
+      "type": "question",
+      "prompt": { "fr": "Combien de marques de remplacement le génitif a-t-il ?" },
+      "choices": [ { "fr": "une" }, { "fr": "deux" }, { "fr": "trois" } ],
+      "answer": 1,
+      "explain": "Deux : le yā' et la fatha. La troisième marque, la kasra, est la marque de base."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-1#4",
+      "type": "sort",
+      "categories": [ { "fr": "la kasra" }, { "fr": "le yā'" }, { "fr": "la fatha" } ],
+      "cards": [
+        { "ar": "زَيْدٍ", "category": 0 },
+        { "ar": "الْمُدَرِّسِ", "category": 0 },
+        { "ar": "الْمُسْلِمِينَ", "category": 1 },
+        { "ar": "أَبِيكَ", "category": 1 },
+        { "ar": "زَيْنَبَ", "category": 2 },
+        { "ar": "أَحْمَدَ", "category": 2 }
+      ],
+      "instruction": "Si ce mot est au génitif, quelle est sa marque ?",
+      "instructionAr": "إِنْ كَانَتْ هٰذِهِ الْكَلِمَةُ مَجْرُورَةً فَمَا عَلَامَةُ جَرِّهَا؟",
+      "explain": "On lit la marque à la fin du mot : la kasra ({ar|زَيْدٍ}, {ar|الْمُدَرِّسِ}), le yā' ({ar|الْمُسْلِمِينَ}, {ar|أَبِيكَ}), la fatha ({ar|زَيْنَبَ}, {ar|أَحْمَدَ}). Tu verras chaque cas un par un."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-1#5",
+      "type": "true_false",
+      "statement": { "fr": "Le génitif a trois marques en tout." },
+      "answer": true,
+      "explain": "Oui : la kasra, le yā' et la fatha. L'accusatif en a cinq et le nominatif quatre."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-1#6",
+      "type": "fill_gap",
+      "sentence": "لِلْخَفْضِ {0} عَلَامَاتٍ.",
+      "fr": "Le génitif a trois marques.",
+      "gaps": [ { "answers": ["ثَلَاثُ"] } ],
+      "options": ["ثَلَاثُ", "خَمْسُ", "أَرْبَعُ"],
+      "explain": "Le livre dit : {ar|وَلِلْخَفْضِ ثَلَاثُ عَلَامَاتٍ}. L'accusatif en a cinq ({ar|خَمْسُ}) et le nominatif quatre ({ar|أَرْبَعُ})."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-1#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "la kasra (la marque de base du génitif)",
+      "answers": ["الْكَسْرَةُ", "كَسْرَةٌ"],
+      "explain": "{ar|الْكَسْرَةُ} : la kasra, la marque de base du génitif."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-1#8",
+      "type": "order",
+      "fr": "Et le génitif a trois marques.",
+      "answers": [["وَلِلْخَفْضِ", "ثَلَاثُ", "عَلَامَاتٍ"]],
+      "explain": "Voici le début de la phrase du livre : {ar|وَلِلْخَفْضِ ثَلَاثُ عَلَامَاتٍ}."
+    }
+  ]
+}

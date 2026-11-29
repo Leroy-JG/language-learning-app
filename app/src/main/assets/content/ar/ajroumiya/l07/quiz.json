@@ -1,0 +1,156 @@
+{
+  "id": "ajroumiya.l07.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l07.quiz#1",
+      "type": "question",
+      "prompt": { "ar": "فِي كَمْ مَوْضِعٍ تَكُونُ الْيَاءُ عَلَامَةً لِلْخَفْضِ؟" },
+      "choices": [ { "ar": "فِي ثَلَاثَةِ مَوَاضِعَ" }, { "ar": "فِي مَوْضِعَيْنِ" }, { "ar": "فِي أَرْبَعَةِ مَوَاضِعَ" } ],
+      "answer": 0,
+      "hint": "En combien d'endroits le yā' est-il la marque du génitif ?",
+      "explain": "Le livre dit : {ar|فِي ثَلَاثَةِ مَوَاضِعَ} : les cinq noms, le duel et le pluriel masculin sain."
+    },
+    {
+      "id": "ajroumiya.l07.quiz#2",
+      "type": "sort",
+      "categories": [ { "fr": "la kasra" }, { "fr": "le yā'" }, { "fr": "la fatha" } ],
+      "cards": [
+        { "ar": "أَخِيكَ", "category": 1 },
+        { "ar": "الطَّالِبَيْنِ", "category": 1 },
+        { "ar": "بَيْتٍ", "category": 0 },
+        { "ar": "أَقْلَامٍ", "category": 0 },
+        { "ar": "عُمَرَ", "category": 2 },
+        { "ar": "مَدَارِسَ", "category": 2 }
+      ],
+      "instruction": "Si ce mot est au génitif, quelle est sa marque ?",
+      "instructionAr": "إِنْ كَانَتْ هٰذِهِ الْكَلِمَةُ مَجْرُورَةً فَمَا عَلَامَةُ جَرِّهَا؟",
+      "explain": "Le yā' marque les cinq noms ({ar|أَخِيكَ}) et le duel ({ar|الطَّالِبَيْنِ}). La kasra marque le nom au singulier ({ar|بَيْتٍ}) et le pluriel brisé qui prend le tanwin ({ar|أَقْلَامٍ}). La fatha marque le diptote : un nom propre ({ar|عُمَرَ}) ou un pluriel de la forme {ar|مَفَاعِلُ} ({ar|مَدَارِسَ})."
+    },
+    {
+      "id": "ajroumiya.l07.quiz#3",
+      "type": "true_false",
+      "statement": { "fr": "Quand leurs conditions sont réunies, les cinq noms prennent le yā' au génitif." },
+      "answer": true,
+      "explain": "Oui : le yā' remplace la kasra, comme dans {ar|سَلَّمْتُ عَلَى أَبِيكَ}."
+    },
+    {
+      "id": "ajroumiya.l07.quiz#4",
+      "type": "question",
+      "prompt": { "fr": "Quelle forme est un duel au génitif ?" },
+      "choices": [ { "ar": "الطَّالِبَيْنِ" }, { "ar": "الطَّالِبَاتِ" }, { "ar": "الطَّالِبَانِ" } ],
+      "answer": 0,
+      "explain": "{ar|الطَّالِبَيْنِ} : le yā' est la marque du génitif du duel. {ar|الطَّالِبَانِ} est le duel au nominatif ; {ar|الطَّالِبَاتِ} est un pluriel féminin sain."
+    },
+    {
+      "id": "ajroumiya.l07.quiz#5",
+      "type": "spot",
+      "instruction": "Touche le mot dont la marque du génitif est le yā'.",
+      "instructionAr": "عَيِّنِ الْكَلِمَةَ الَّتِي عَلَامَةُ جَرِّهَا الْيَاءُ.",
+      "words": ["سَلَّمْتُ", "عَلَى", "الْمُجْتَهِدِينَ", "فِي", "الْفَصْلِ."],
+      "answers": [2],
+      "fr": "J'ai salué les élèves appliqués dans la classe.",
+      "explain": "{ar|الْمُجْتَهِدِينَ} est un pluriel masculin sain : le yā'. {ar|الْفَصْلِ} est un nom au singulier avec l'article : la kasra."
+    },
+    {
+      "id": "ajroumiya.l07.quiz#6",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|سَلَّمْتُ عَلَى أَخِي}, quelle est la marque du génitif de {ar|أَخِي} ?" },
+      "choices": [ { "fr": "la kasra, sous-entendue (la convenance)" }, { "fr": "le yā'" }, { "fr": "la fatha" } ],
+      "answer": 0,
+      "explain": "{ar|أَخِي} est annexé au yā' de « mon » : une condition des cinq noms manque, il prend donc la kasra. Elle ne se voit pas, car la place est occupée par la voyelle qui convient au yā' (chapitres 3 et 5). Le yā' de {ar|أَخِي} est le pronom « mon »."
+    },
+    {
+      "id": "ajroumiya.l07.quiz#7",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|سَلَّمْتُ عَلَى الْفَتَى}, la kasra de {ar|الْفَتَى} n'apparaît pas." },
+      "answer": true,
+      "explain": "Oui : {ar|الْفَتَى} finit par un alif maqṣūra, qui ne peut pas porter la kasra (l'impossibilité)."
+    },
+    {
+      "id": "ajroumiya.l07.quiz#8",
+      "type": "fill_gap",
+      "sentence": "سَلَّمْتُ عَلَى {0}.",
+      "fr": "J'ai salué ton frère.",
+      "gaps": [ { "answers": ["أَخِيكَ"] } ],
+      "options": ["أَخِيكَ", "أَخُوكَ", "أَخَاكَ"],
+      "explain": "{ar|أَخِيكَ} : l'un des cinq noms, au génitif après {ar|عَلَى}, avec le yā'. {ar|أَخُوكَ} est le nominatif et {ar|أَخَاكَ} l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l07.quiz#9",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|مَرَرْتُ بِمَسَاجِدَ}, pourquoi {ar|مَسَاجِدَ} a-t-il la fatha au génitif ?" },
+      "choices": [
+        { "fr": "c'est un pluriel brisé diptote, sans article ni annexion" },
+        { "fr": "il est au duel" },
+        { "fr": "il est annexé à un pronom" }
+      ],
+      "answer": 0,
+      "explain": "{ar|مَسَاجِدُ} est de la forme {ar|مَفَاعِلُ} : un diptote, qui ne prend pas le tanwin. Sans article ni annexion, son génitif est à la fatha (tome 4)."
+    },
+    {
+      "id": "ajroumiya.l07.quiz#10",
+      "type": "order",
+      "fr": "Je suis passé près de ton père.",
+      "answers": [["مَرَرْتُ", "بِأَبِيكَ"]],
+      "punctuation": ".",
+      "explain": "La préposition {ar|بِ} est collée au nom : {ar|بِأَبِيكَ}. C'est l'un des cinq noms, au génitif, avec le yā'."
+    },
+    {
+      "id": "ajroumiya.l07.quiz#11",
+      "type": "question",
+      "prompt": { "ar": "مَا عَلَامَةُ الْخَفْضِ فِي جَمْعِ الْمُؤَنَّثِ السَّالِمِ؟" },
+      "choices": [ { "ar": "الْكَسْرَةُ" }, { "ar": "الْيَاءُ" }, { "ar": "الْفَتْحَةُ" } ],
+      "answer": 0,
+      "hint": "Quelle est la marque du génitif dans le pluriel féminin sain ?",
+      "explain": "La kasra, la marque de base du génitif. Le yā' est la marque du duel et du pluriel masculin sain."
+    },
+    {
+      "id": "ajroumiya.l07.quiz#12",
+      "type": "true_false",
+      "statement": { "fr": "Le duel a la même marque au génitif et à l'accusatif." },
+      "answer": true,
+      "explain": "Oui : le yā' dans les deux cas ({ar|سَلَّمْتُ عَلَى الشَّيْخَيْنِ}, {ar|رَأَيْتُ الشَّيْخَيْنِ})."
+    },
+    {
+      "id": "ajroumiya.l07.quiz#13",
+      "type": "sort",
+      "categories": [ { "fr": "le duel" }, { "fr": "le pluriel masculin sain" } ],
+      "cards": [
+        { "ar": "الشَّيْخَيْنِ", "category": 0 },
+        { "ar": "الْمُسْلِمِينَ", "category": 1 },
+        { "ar": "الطَّالِبَيْنِ", "category": 0 },
+        { "ar": "الْمُؤْمِنِينَ", "category": 1 }
+      ],
+      "instruction": "Duel ou pluriel masculin sain ?",
+      "instructionAr": "أَمُثَنًّى هٰذَا أَمْ جَمْعُ الْمُذَكَّرِ السَّالِمِ؟",
+      "explain": "Duel : fatha avant le yā' ({ar|الشَّيْخَيْنِ}, {ar|الطَّالِبَيْنِ}). Pluriel masculin sain : kasra avant le yā' ({ar|الْمُسْلِمِينَ}, {ar|الْمُؤْمِنِينَ})."
+    },
+    {
+      "id": "ajroumiya.l07.quiz#14",
+      "type": "question",
+      "prompt": { "fr": "Avec l'article, un nom diptote prend quelle marque au génitif ?" },
+      "choices": [ { "fr": "la kasra" }, { "fr": "la fatha" }, { "fr": "le yā'" } ],
+      "answer": 0,
+      "explain": "Avec l'article, le diptote reprend la kasra : {ar|فِي الْمَسَاجِدِ}. Il ne garde la fatha que sans article ni annexion."
+    },
+    {
+      "id": "ajroumiya.l07.quiz#15",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai salué les deux cheikhs.",
+      "answers": ["سَلَّمْتُ عَلَى الشَّيْخَيْنِ"],
+      "explain": "{ar|الشَّيْخَيْنِ} est un duel au génitif après {ar|عَلَى} : le yā'."
+    },
+    {
+      "id": "ajroumiya.l07.quiz#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le livre de Zaynab est dans la classe.",
+      "answers": ["كِتَابُ زَيْنَبَ فِي الْفَصْلِ"],
+      "explain": "{ar|زَيْنَبَ} est le second terme de l'annexion : au génitif. C'est un diptote sans article : la fatha."
+    }
+  ]
+}

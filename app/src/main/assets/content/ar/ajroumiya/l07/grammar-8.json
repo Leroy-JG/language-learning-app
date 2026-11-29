@@ -1,0 +1,208 @@
+{
+  "id": "ajroumiya.l07.grammar-8",
+  "type": "grammar",
+  "title": "Le yā' : le duel",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l07.grammar-8#1",
+      "type": "tip",
+      "title": "Le duel au génitif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Deuxième endroit du yā' : **le duel** (chapitre 5). Au nominatif, il finit par l'alif ; au génitif, il finit par le yā'. Voici les exemples du professeur."
+        },
+        { "type": "example", "ar": "سَلَّمْتُ عَلَى الشَّيْخَيْنِ.", "fr": "J'ai salué les deux cheikhs." },
+        { "type": "example", "ar": "مَرَرْتُ بِالطَّالِبَيْنِ.", "fr": "Je suis passé près des deux étudiants." },
+        { "type": "paragraph", "text": "Voici l'analyse de {ar|الشَّيْخَيْنِ} par le professeur." },
+        {
+          "type": "resume",
+          "ar": "الشَّيْخَيْنِ: اِسْمٌ مَجْرُورٌ وَعَلَامَةُ جَرِّهِ الْيَاءُ نِيَابَةً عَنِ الْكَسْرَةِ.",
+          "fr": "« Les deux cheikhs » : nom, au génitif ; la marque de son génitif est le yā', en remplacement de la kasra."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l07.grammar-8#2",
+      "type": "analysis",
+      "words": ["سَلَّمْتُ", "عَلَى", "الشَّيْخَيْنِ"],
+      "fr": "J'ai salué les deux cheikhs.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمٌ", "fr": "nom" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْرُورٌ", "fr": "génitif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْيَاءُ", "fr": "le yā'" },
+                { "ar": "الْأَلِفُ", "fr": "l'alif" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةِ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            }
+          ],
+          "fr": "{ar|الشَّيْخَيْنِ} : nom, au génitif ; la marque de son génitif est le yā', en remplacement de la kasra."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l07.grammar-8#3",
+      "type": "analysis",
+      "words": ["نَجَحْتُ", "فِي", "الِامْتِحَانَيْنِ"],
+      "fr": "J'ai réussi aux deux examens.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمٌ", "fr": "nom" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْرُورٌ", "fr": "génitif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْيَاءُ", "fr": "le yā'" },
+                { "ar": "الْأَلِفُ", "fr": "l'alif" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةِ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            }
+          ],
+          "fr": "{ar|الِامْتِحَانَيْنِ} : nom, au génitif ; la marque de son génitif est le yā', en remplacement de la kasra."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l07.grammar-8#4",
+      "type": "tip",
+      "title": "Le duel aux trois cas",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le duel a **la même forme** à l'accusatif et au génitif. Seule la fonction du mot montre le cas."
+        },
+        {
+          "type": "table",
+          "header": ["Le cas", "Le duel", "Sa marque"],
+          "rows": [
+            ["nominatif", "{ar|الشَّيْخَانِ}", "l'alif"],
+            ["accusatif", "{ar|الشَّيْخَيْنِ}", "le yā'"],
+            ["génitif", "{ar|الشَّيْخَيْنِ}", "le yā'"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l07.grammar-8#5",
+      "type": "sort",
+      "categories": [ { "fr": "l'alif" }, { "fr": "le yā'" } ],
+      "cards": [
+        { "ar": "جَاءَ الشَّيْخَانِ", "category": 0 },
+        { "ar": "سَلَّمْتُ عَلَى الشَّيْخَيْنِ", "category": 1 },
+        { "ar": "الطَّالِبَانِ فِي الْفَصْلِ", "category": 0 },
+        { "ar": "مَرَرْتُ بِالطَّالِبَيْنِ", "category": 1 },
+        { "ar": "رَأَيْتُ الْمُدَرِّسَيْنِ", "category": 1 },
+        { "ar": "حَضَرَ الْمُدَرِّسَانِ", "category": 0 }
+      ],
+      "instruction": "Ce duel prend-il l'alif ou le yā' ?",
+      "instructionAr": "أَعَلَامَةُ هٰذَا الْمُثَنَّى الْأَلِفُ أَمِ الْيَاءُ؟",
+      "explain": "Le duel prend l'alif au nominatif ({ar|الشَّيْخَانِ}, {ar|الطَّالِبَانِ}, {ar|الْمُدَرِّسَانِ}) et le yā' à l'accusatif ({ar|رَأَيْتُ الْمُدَرِّسَيْنِ}) comme au génitif ({ar|عَلَى الشَّيْخَيْنِ}, {ar|بِالطَّالِبَيْنِ})."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-8#6",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la marque du génitif du duel ?" },
+      "choices": [ { "ar": "الْيَاءُ" }, { "ar": "الْأَلِفُ" }, { "ar": "الْكَسْرَةُ" } ],
+      "answer": 0,
+      "explain": "Le yā', en remplacement de la kasra. L'alif est la marque du nominatif du duel."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-8#7",
+      "type": "fill_gap",
+      "sentence": "سَلَّمْتُ عَلَى {0}.",
+      "fr": "J'ai salué les deux cheikhs.",
+      "gaps": [ { "answers": ["الشَّيْخَيْنِ"] } ],
+      "options": ["الشَّيْخَيْنِ", "الشَّيْخَانِ", "الشُّيُوخِ"],
+      "explain": "Après {ar|عَلَى}, le duel est au génitif : {ar|الشَّيْخَيْنِ}. {ar|الشَّيْخَانِ} est le nominatif et {ar|الشُّيُوخِ} un pluriel."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-8#8",
+      "type": "true_false",
+      "statement": { "fr": "Le duel prend le yā' au génitif et à l'accusatif." },
+      "answer": true,
+      "explain": "Oui : le yā' remplace la kasra au génitif et la fatha à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-8#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai réussi aux deux examens.",
+      "answers": ["نَجَحْتُ فِي الِامْتِحَانَيْنِ"],
+      "explain": "{ar|الِامْتِحَانَيْنِ} est un duel au génitif après {ar|فِي} : le yā'."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-8#10",
+      "type": "order",
+      "fr": "Je suis passé près des deux étudiants.",
+      "answers": [["مَرَرْتُ", "بِالطَّالِبَيْنِ"]],
+      "punctuation": ".",
+      "explain": "La préposition {ar|بِ} est collée au duel : {ar|بِالطَّالِبَيْنِ}. Le duel est au génitif, avec le yā'."
+    }
+  ]
+}

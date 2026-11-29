@@ -1,0 +1,277 @@
+{
+  "id": "ajroumiya.l07.practice-3",
+  "type": "grammar",
+  "title": "Toutes les marques du génitif",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l07.practice-3#1",
+      "type": "tip",
+      "title": "Le schéma du professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur termine par un schéma : **la kasra** est la marque de base, et **le yā'** et **la fatha** la remplacent pour certains mots."
+        },
+        {
+          "type": "rappel",
+          "ar": "وَلِلْخَفْضِ ثَلَاثُ عَلَامَاتٍ: الْكَسْرَةُ، الْيَاءُ، وَالْفَتْحَةُ.",
+          "fr": "Le génitif a trois marques : la kasra, le yā' et la fatha."
+        },
+        {
+          "type": "table",
+          "header": ["La marque", "Elle marque le génitif…"],
+          "rows": [
+            [
+              "la kasra ({ar|الْكَسْرَةُ})",
+              "du nom au singulier, du pluriel brisé qui prend le tanwin et du pluriel féminin sain"
+            ],
+            ["le yā' ({ar|الْيَاءُ})", "des cinq noms, du duel et du pluriel masculin sain"],
+            ["la fatha ({ar|الْفَتْحَةُ})", "du nom qui ne prend pas le tanwin (le diptote)"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l07.practice-3#2",
+      "type": "tip",
+      "title": "Des trois cas aux marques",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Compare avec le nominatif (chapitres 4 et 5) et l'accusatif (chapitre 6) : pour chaque sorte de nom, voici la marque dans les trois cas."
+        },
+        {
+          "type": "table",
+          "header": ["La sorte de nom", "Au nominatif", "À l'accusatif", "Au génitif"],
+          "rows": [
+            ["le nom au singulier, le pluriel brisé (avec tanwin)", "la damma", "la fatha", "la kasra"],
+            ["le pluriel féminin sain", "la damma", "la kasra", "la kasra"],
+            ["les cinq noms", "le wāw", "l'alif", "le yā'"],
+            ["le duel", "l'alif", "le yā'", "le yā'"],
+            ["le pluriel masculin sain", "le wāw", "le yā'", "le yā'"],
+            ["le diptote (sans article ni annexion)", "la damma", "la fatha", "la fatha"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Quatre sortes de noms ont la même forme à l'accusatif et au génitif : le pluriel féminin sain, le duel, le pluriel masculin sain et le diptote. Seule la fonction du mot montre le cas."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l07.practice-3#3",
+      "type": "sort",
+      "categories": [ { "fr": "la kasra" }, { "fr": "le yā'" }, { "fr": "la fatha" } ],
+      "cards": [
+        { "ar": "زَيْدٍ", "category": 0 },
+        { "ar": "رِجَالٍ", "category": 0 },
+        { "ar": "مُسْلِمَاتٍ", "category": 0 },
+        { "ar": "أَبِيكَ", "category": 1 },
+        { "ar": "الشَّيْخَيْنِ", "category": 1 },
+        { "ar": "الْمُسْلِمِينَ", "category": 1 },
+        { "ar": "زَيْنَبَ", "category": 2 },
+        { "ar": "مَسَاجِدَ", "category": 2 }
+      ],
+      "instruction": "Si ce mot est au génitif, quelle est sa marque ?",
+      "instructionAr": "إِنْ كَانَتْ هٰذِهِ الْكَلِمَةُ مَجْرُورَةً فَمَا عَلَامَةُ جَرِّهَا؟",
+      "explain": "La kasra marque le nom au singulier, le pluriel brisé qui prend le tanwin et le pluriel féminin sain. Le yā' marque les cinq noms, le duel et le pluriel masculin sain. La fatha marque le diptote."
+    },
+    {
+      "id": "ajroumiya.l07.practice-3#4",
+      "type": "question",
+      "prompt": { "fr": "Combien de marques du génitif sont des lettres ?" },
+      "choices": [ { "fr": "une" }, { "fr": "deux" }, { "fr": "trois" } ],
+      "answer": 0,
+      "explain": "Une seule : le yā'. La kasra et la fatha sont des voyelles."
+    },
+    {
+      "id": "ajroumiya.l07.practice-3#5",
+      "type": "analysis",
+      "words": ["كِتَابُ", "أَحْمَدَ", "جَدِيدٌ"],
+      "fr": "Le livre d'Aḥmad est nouveau.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمٌ", "fr": "nom" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْرُورٌ", "fr": "génitif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةِ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "مَمْنُوعٌ مِنَ الصَّرْفِ", "fr": "diptote" },
+                { "ar": "مُنْصَرِفٌ", "fr": "qui prend le tanwin" },
+                { "ar": "مَبْنِيٌّ", "fr": "invariable" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ"
+            }
+          ],
+          "fr": "{ar|أَحْمَدَ} : nom, au génitif ; la marque de son génitif est la fatha, en remplacement de la kasra, parce qu'il est interdit de sarf (diptote)."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l07.practice-3#6",
+      "type": "spot",
+      "instruction": "Touche le mot dont la marque du génitif est la fatha.",
+      "instructionAr": "عَيِّنِ الْكَلِمَةَ الَّتِي عَلَامَةُ جَرِّهَا الْفَتْحَةُ.",
+      "words": ["سَلَّمْتُ", "عَلَى", "زَيْدٍ", "وَعُمَرَ."],
+      "answers": [3],
+      "fr": "J'ai salué Zayd et ʿUmar.",
+      "explain": "{ar|وَعُمَرَ} est un nom propre diptote : la fatha. {ar|زَيْدٍ} prend le tanwin : la kasra."
+    },
+    {
+      "id": "ajroumiya.l07.practice-3#7",
+      "type": "analysis",
+      "words": ["سَلَّمْتُ", "عَلَى", "الْمُسْلِمِينَ", "وَعَلَى", "الْمُسْلِمَاتِ"],
+      "fr": "J'ai salué les musulmans et j'ai salué les musulmanes.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمٌ", "fr": "nom" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْرُورٌ", "fr": "génitif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْيَاءُ", "fr": "le yā'" },
+                { "ar": "الْأَلِفُ", "fr": "l'alif" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةِ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            }
+          ],
+          "fr": "{ar|الْمُسْلِمِينَ} : nom, au génitif ; la marque de son génitif est le yā', en remplacement de la kasra."
+        },
+        {
+          "word": 4,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمٌ", "fr": "nom" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْرُورٌ", "fr": "génitif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْمُسْلِمَاتِ} : nom, au génitif ; la marque de son génitif est la kasra apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l07.practice-3#8",
+      "type": "true_false",
+      "statement": { "fr": "Au génitif, le pluriel féminin sain prend le yā'." },
+      "answer": false,
+      "explain": "Non : il prend la kasra. Le yā' marque le pluriel masculin sain."
+    },
+    {
+      "id": "ajroumiya.l07.practice-3#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "la fatha (la marque du génitif du diptote)",
+      "answers": ["الْفَتْحَةُ", "فَتْحَةٌ"],
+      "explain": "{ar|الْفَتْحَةُ} : la fatha remplace la kasra dans le diptote."
+    },
+    {
+      "id": "ajroumiya.l07.practice-3#10",
+      "type": "order",
+      "fr": "Le livre de Zaynab est nouveau.",
+      "answers": [["كِتَابُ", "زَيْنَبَ", "جَدِيدٌ"]],
+      "punctuation": ".",
+      "explain": "{ar|كِتَابُ} est le premier terme de l'annexion ; {ar|زَيْنَبَ} est le second terme, au génitif, avec la fatha (diptote) ; {ar|جَدِيدٌ} est le prédicat."
+    }
+  ]
+}

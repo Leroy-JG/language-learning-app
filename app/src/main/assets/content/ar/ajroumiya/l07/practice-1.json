@@ -1,0 +1,190 @@
+{
+  "id": "ajroumiya.l07.practice-1",
+  "type": "grammar",
+  "title": "Analyser : la kasra",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l07.practice-1#1",
+      "type": "tip",
+      "title": "Les trois endroits de la kasra",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "فَأَمَّا الْكَسْرَةُ فَتَكُونُ عَلَامَةً لِلْخَفْضِ فِي ثَلَاثَةِ مَوَاضِعَ: فِي الِاسْمِ الْمُفْرَدِ، وَجَمْعِ التَّكْسِيرِ الْمُنْصَرِفِ، وَجَمْعِ الْمُؤَنَّثِ السَّالِمِ.",
+          "fr": "Quant à la kasra, elle est la marque du génitif en trois endroits : dans le nom au singulier, dans le pluriel brisé qui prend le tanwin et dans le pluriel féminin sain."
+        },
+        {
+          "type": "table",
+          "header": ["L'endroit", "L'exemple"],
+          "rows": [
+            ["le nom au singulier", "{ar|سَلَّمْتُ عَلَى زَيْدٍ}"],
+            ["le pluriel brisé qui prend le tanwin", "{ar|سَلَّمْتُ عَلَى طُلَّابٍ}"],
+            ["le pluriel féminin sain", "{ar|سَلَّمْتُ عَلَى مُسْلِمَاتٍ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l07.practice-1#2",
+      "type": "analysis",
+      "words": ["زَيْدٌ", "فِي", "الْمَسْجِدِ"],
+      "fr": "Zayd est dans la mosquée.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمٌ", "fr": "nom" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْرُورٌ", "fr": "génitif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْمَسْجِدِ} : nom, au génitif ; la marque de son génitif est la kasra apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l07.practice-1#3",
+      "type": "sort",
+      "categories": [ { "fr": "le nom au singulier" }, { "fr": "le pluriel brisé" }, { "fr": "le pluriel féminin sain" } ],
+      "cards": [
+        { "ar": "سَلَّمْتُ عَلَى مُدَرِّسٍ", "category": 0 },
+        { "ar": "مَرَرْتُ بِأَقْلَامٍ", "category": 1 },
+        { "ar": "سَلَّمْتُ عَلَى مُدَرِّسَاتٍ", "category": 2 },
+        { "ar": "مَرَرْتُ بِبَيْتٍ", "category": 0 },
+        { "ar": "ذَهَبْتُ إِلَى بُيُوتٍ", "category": 1 },
+        { "ar": "ذَهَبْتُ إِلَى مَكْتَبَاتٍ", "category": 2 }
+      ],
+      "instruction": "Ce nom au génitif est de quelle sorte ?",
+      "explain": "{ar|مُدَرِّسٍ} et {ar|بَيْتٍ} sont au singulier ; {ar|أَقْلَامٍ} et {ar|بُيُوتٍ} sont des pluriels brisés (le singulier change) ; {ar|مُدَرِّسَاتٍ} et {ar|مَكْتَبَاتٍ} sont des pluriels féminins sains (un alif et un tā')."
+    },
+    {
+      "id": "ajroumiya.l07.practice-1#4",
+      "type": "question",
+      "prompt": { "ar": "فِي كَمْ مَوْضِعٍ تَكُونُ الْكَسْرَةُ عَلَامَةً لِلْخَفْضِ؟" },
+      "choices": [ { "ar": "فِي ثَلَاثَةِ مَوَاضِعَ" }, { "ar": "فِي مَوْضِعَيْنِ" }, { "ar": "فِي أَرْبَعَةِ مَوَاضِعَ" } ],
+      "answer": 0,
+      "hint": "En combien d'endroits la kasra est-elle la marque du génitif ?",
+      "explain": "Le livre dit : {ar|فِي ثَلَاثَةِ مَوَاضِعَ} : le nom au singulier, le pluriel brisé qui prend le tanwin et le pluriel féminin sain."
+    },
+    {
+      "id": "ajroumiya.l07.practice-1#5",
+      "type": "analysis",
+      "words": ["الْكِتَابُ", "عَلَى", "الْمَكْتَبِ"],
+      "fr": "Le livre est sur le bureau.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمٌ", "fr": "nom" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْرُورٌ", "fr": "génitif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْمَكْتَبِ} : nom, au génitif ; la marque de son génitif est la kasra apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l07.practice-1#6",
+      "type": "spot",
+      "instruction": "Touche les mots au génitif.",
+      "instructionAr": "عَيِّنِ الْكَلِمَاتِ الْمَجْرُورَةَ.",
+      "words": ["سَلَّمْتُ", "عَلَى", "مُدَرِّسَاتِ", "الْمَدْرَسَةِ."],
+      "answers": [2, 3],
+      "fr": "J'ai salué les enseignantes de l'école.",
+      "explain": "{ar|مُدَرِّسَاتِ} est après la préposition {ar|عَلَى} ; {ar|الْمَدْرَسَةِ} est le second terme de l'annexion. Les deux sont au génitif, avec la kasra."
+    },
+    {
+      "id": "ajroumiya.l07.practice-1#7",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|سَلَّمْتُ عَلَى مُدَرِّسٍ}, la kasra de {ar|مُدَرِّسٍ} est une marque de remplacement." },
+      "answer": false,
+      "explain": "Non : c'est la marque de base du génitif. Elle ne remplace rien."
+    },
+    {
+      "id": "ajroumiya.l07.practice-1#8",
+      "type": "fill_gap",
+      "sentence": "الْكَسْرَةُ هِيَ الْعَلَامَةُ {0} لِلْجَرِّ.",
+      "fr": "La kasra est la marque de base du génitif.",
+      "gaps": [ { "answers": ["الْأَصْلِيَّةُ"] } ],
+      "options": ["الْأَصْلِيَّةُ", "الْفَرْعِيَّةُ"],
+      "explain": "La kasra est la marque de base ({ar|الْأَصْلِيَّةُ}) du génitif. Les marques de remplacement ({ar|الْفَرْعِيَّةُ}) sont le yā' et la fatha."
+    },
+    {
+      "id": "ajroumiya.l07.practice-1#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai salué des enseignantes (utilise {ar|مُدَرِّسَةٌ}).",
+      "answers": ["سَلَّمْتُ عَلَى مُدَرِّسَاتٍ"],
+      "explain": "Le pluriel féminin sain de {ar|مُدَرِّسَةٌ} est {ar|مُدَرِّسَاتٌ} ; au génitif, il prend la kasra : {ar|مُدَرِّسَاتٍ}."
+    },
+    {
+      "id": "ajroumiya.l07.practice-1#10",
+      "type": "order",
+      "fr": "Le livre est sur le bureau.",
+      "answers": [["الْكِتَابُ", "عَلَى", "الْمَكْتَبِ"]],
+      "punctuation": ".",
+      "explain": "Le sujet {ar|الْكِتَابُ} (nominatif), la préposition {ar|عَلَى} et le nom au génitif {ar|الْمَكْتَبِ}."
+    }
+  ]
+}

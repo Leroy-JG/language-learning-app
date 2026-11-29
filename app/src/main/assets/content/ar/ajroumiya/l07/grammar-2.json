@@ -1,0 +1,117 @@
+{
+  "id": "ajroumiya.l07.grammar-2",
+  "type": "grammar",
+  "title": "La kasra : trois endroits",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l07.grammar-2#1",
+      "type": "tip",
+      "title": "Un mot du livre : {ar|مُنْصَرِفٌ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour le pluriel brisé, le livre dit qu'il doit être **{ar|الْمُنْصَرِفِ}**. Le professeur explique ce mot ; tu l'as déjà rencontré au tome 4, avec le diptote (chapitre 17)."
+        },
+        {
+          "type": "resume",
+          "ar": "وَمَعْنَى الْمُنْصَرِفِ: أَنْ لَا يَكُونَ مَمْنُوعًا مِنَ الصَّرْفِ.",
+          "fr": "« Munṣarif » veut dire : qui n'est pas interdit de sarf (de tanwin)."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l07.grammar-2#2", "type": "present", "item": "w:munsarif" },
+    {
+      "id": "ajroumiya.l07.grammar-2#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:munsarif",
+      "distractors": ["w:matn", "w:mukabbar", "w:niyaba"]
+    },
+    {
+      "id": "ajroumiya.l07.grammar-2#4",
+      "type": "tip",
+      "title": "Les trois endroits de la kasra",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre dit que la kasra est la marque du génitif **en trois endroits**. Voici la liste du professeur, avec son exemple pour chacun."
+        },
+        {
+          "type": "table",
+          "header": ["L'endroit", "L'exemple du professeur", "Le mot"],
+          "rows": [
+            [
+              "le nom au singulier ({ar|الِاسْمُ الْمُفْرَدُ الْمُنْصَرِفُ})",
+              "{ar|زَيْدٌ فِي الْمَسْجِدِ}",
+              "{ar|الْمَسْجِدِ}"
+            ],
+            [
+              "le pluriel brisé qui prend le tanwin ({ar|جَمْعُ التَّكْسِيرِ الْمُنْصَرِفُ})",
+              "{ar|مَرَرْتُ بِطُلَّابٍ}",
+              "{ar|طُلَّابٍ}"
+            ],
+            [
+              "le pluriel féminin sain ({ar|جَمْعُ الْمُؤَنَّثِ السَّالِمُ})",
+              "{ar|سَلَّمْتُ عَلَى مُسْلِمَاتٍ}",
+              "{ar|مُسْلِمَاتٍ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans sa liste, le professeur écrit {ar|الْمُنْصَرِفُ} pour le nom au singulier comme pour le pluriel brisé ; le livre ne le dit que du pluriel brisé."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l07.grammar-2#5", "type": "present", "item": "p:kasra-khafd" },
+    {
+      "id": "ajroumiya.l07.grammar-2#6",
+      "type": "question",
+      "prompt": { "fr": "En combien d'endroits la kasra est-elle la marque du génitif ?" },
+      "choices": [ { "fr": "en trois endroits" }, { "fr": "en deux endroits" }, { "fr": "en quatre endroits" } ],
+      "answer": 0,
+      "explain": "Le livre dit : {ar|فِي ثَلَاثَةِ مَوَاضِعَ} : le nom au singulier, le pluriel brisé qui prend le tanwin et le pluriel féminin sain."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-2#7",
+      "type": "sort",
+      "categories": [ { "fr": "le nom au singulier" }, { "fr": "le pluriel brisé" }, { "fr": "le pluriel féminin sain" } ],
+      "cards": [
+        { "ar": "زَيْدٍ", "category": 0 },
+        { "ar": "كِتَابٍ", "category": 0 },
+        { "ar": "طُلَّابٍ", "category": 1 },
+        { "ar": "رِجَالٍ", "category": 1 },
+        { "ar": "مُسْلِمَاتٍ", "category": 2 },
+        { "ar": "مَكْتَبَاتٍ", "category": 2 }
+      ],
+      "instruction": "Dans quel endroit la kasra est-elle la marque du génitif de ce mot ?",
+      "explain": "{ar|زَيْدٍ} et {ar|كِتَابٍ} sont au singulier ; {ar|طُلَّابٍ} et {ar|رِجَالٍ} sont des pluriels brisés (le singulier change : {ar|طَالِبٌ}, {ar|رَجُلٌ}) ; {ar|مُسْلِمَاتٍ} et {ar|مَكْتَبَاتٍ} sont des pluriels féminins sains (un alif et un tā' ajoutés)."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-2#8",
+      "type": "true_false",
+      "statement": { "fr": "La kasra est une marque de remplacement du génitif." },
+      "answer": false,
+      "explain": "Non : la kasra est la marque de base du génitif. Les marques de remplacement sont le yā' et la fatha."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-2#9",
+      "type": "fill_gap",
+      "sentence": "فَتَكُونُ عَلَامَةً لِلْخَفْضِ فِي ثَلَاثَةِ {0}.",
+      "fr": "Elle est la marque du génitif en trois endroits.",
+      "gaps": [ { "answers": ["مَوَاضِعَ"] } ],
+      "options": ["مَوَاضِعَ", "مَوْضِعٍ", "مَوْضِعَيْنِ"],
+      "explain": "Après {ar|ثَلَاثَةِ}, on met un pluriel : {ar|مَوَاضِعَ} (des endroits)."
+    },
+    {
+      "id": "ajroumiya.l07.grammar-2#10",
+      "type": "order",
+      "fr": "Quant à la kasra, elle est la marque du génitif.",
+      "answers": [["فَأَمَّا", "الْكَسْرَةُ", "فَتَكُونُ", "عَلَامَةً", "لِلْخَفْضِ"]],
+      "explain": "Voici le début de la phrase du livre : {ar|فَأَمَّا الْكَسْرَةُ فَتَكُونُ عَلَامَةً لِلْخَفْضِ}."
+    }
+  ]
+}
