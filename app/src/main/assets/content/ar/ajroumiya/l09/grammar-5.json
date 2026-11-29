@@ -1,0 +1,256 @@
+{
+  "id": "ajroumiya.l09.grammar-5",
+  "type": "grammar",
+  "title": "Deux sortes de mots variables",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l09.grammar-5#1",
+      "type": "tip",
+      "title": "Les voyelles ou les lettres",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre fait maintenant **le bilan** de tout ce que tu as vu depuis le chapitre 4. Il range les mots variables en **deux sortes** : ceux dont la fin change par **une voyelle**, et ceux dont la fin change par **une lettre**."
+        },
+        {
+          "type": "table",
+          "header": ["La marque est…", "Quelles sortes de mots ?"],
+          "rows": [
+            [
+              "une voyelle",
+              "le nom au singulier, le pluriel brisé, le pluriel féminin sain, le présent sans rien de collé"
+            ],
+            ["une lettre", "le duel, le pluriel masculin sain, les cinq noms, les cinq verbes"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "La deuxième liste, tu la connais depuis les chapitres 5 à 7 : ce sont les marques de remplacement qui sont des lettres."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l09.grammar-5#2", "type": "present", "item": "p:muarabat-qismani" },
+    { "id": "ajroumiya.l09.grammar-5#3", "type": "present", "item": "p:harakat-anwa" },
+    {
+      "id": "ajroumiya.l09.grammar-5#4",
+      "type": "question",
+      "prompt": { "fr": "Combien de sortes de mots varient par les voyelles, selon le livre ?" },
+      "choices": [ { "fr": "deux" }, { "fr": "quatre" }, { "fr": "cinq" } ],
+      "answer": 1,
+      "explain": "Quatre : le nom au singulier, le pluriel brisé, le pluriel féminin sain et le présent à la fin duquel rien ne s'est collé."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-5#5",
+      "type": "tip",
+      "title": "Les exemples du professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour chacune des quatre sortes qui varient par les voyelles, le professeur donne une phrase."
+        },
+        {
+          "type": "table",
+          "header": ["La sorte", "L'exemple du professeur", "Le sens"],
+          "rows": [
+            [
+              "le nom au singulier",
+              "{ar|ضَرَبَ زَيْدٌ طَالِبًا فِي الْفَصْلِ}",
+              "Zayd a frappé un élève dans la classe."
+            ],
+            [
+              "le pluriel brisé",
+              "{ar|قَرَأَ التَّلَامِيذُ الْكُتُبَ فِي الْمَدَارِسِ}",
+              "Les élèves ont lu les livres dans les écoles."
+            ],
+            [
+              "le pluriel féminin sain",
+              "{ar|الْمُسْلِمَاتُ يُحَافِظْنَ عَلَى الصَّلَوَاتِ}",
+              "Les musulmanes sont assidues aux prières."
+            ],
+            ["le présent sans rien de collé", "{ar|يَكْتُبُ زَيْدٌ}", "Zayd écrit."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l09.grammar-5#6",
+      "type": "analysis",
+      "words": ["قَرَأَ", "التَّلَامِيذُ", "الْكُتُبَ", "فِي", "الْمَدَارِسِ"],
+      "fr": "Les élèves ont lu les livres dans les écoles.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|التَّلَامِيذُ} : sujet du verbe, au nominatif ; la marque de son nominatif est la damma apparente."
+        },
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْكُتُبَ} : complément d'objet, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        },
+        {
+          "word": 4,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمٌ", "fr": "nom" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْرُورٌ", "fr": "génitif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْمَدَارِسِ} : nom, au génitif ; la marque de son génitif est la kasra apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l09.grammar-5#7",
+      "type": "sort",
+      "categories": [ { "fr": "par les voyelles" }, { "fr": "par les lettres" } ],
+      "cards": [
+        { "ar": "كِتَابٌ", "category": 0 },
+        { "ar": "كُتُبٌ", "category": 0 },
+        { "ar": "مُسْلِمَاتٌ", "category": 0 },
+        { "ar": "يَكْتُبُ", "category": 0 },
+        { "ar": "مُدَرِّسُونَ", "category": 1 },
+        { "ar": "أَخُوكَ", "category": 1 },
+        { "ar": "تَكْتُبِينَ", "category": 1 },
+        { "ar": "الطَّالِبَانِ", "category": 1 }
+      ],
+      "instruction": "Ce mot varie-t-il par les voyelles ou par les lettres ?",
+      "instructionAr": "أَتُعْرَبُ هٰذِهِ الْكَلِمَةُ بِالْحَرَكَاتِ أَمْ بِالْحُرُوفِ؟",
+      "explain": "Le nom au singulier ({ar|كِتَابٌ}), le pluriel brisé ({ar|كُتُبٌ}), le pluriel féminin sain ({ar|مُسْلِمَاتٌ}) et le présent sans rien de collé ({ar|يَكْتُبُ}) varient par les voyelles. Le pluriel masculin sain, les cinq noms, les cinq verbes et le duel varient par les lettres."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-5#8",
+      "type": "spot",
+      "instruction": "Touche le mot dont la marque est une lettre.",
+      "instructionAr": "عَيِّنِ الْكَلِمَةَ الَّتِي تُعْرَبُ بِالْحُرُوفِ.",
+      "words": ["قَرَأَ", "الطَّالِبَانِ", "الْكِتَابَ."],
+      "answers": [1],
+      "fr": "Les deux élèves ont lu le livre.",
+      "explain": "{ar|الطَّالِبَانِ} est un duel : sa marque du nominatif est l'alif. {ar|الْكِتَابَ} est au singulier : sa marque est la fatha, une voyelle."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-5#9",
+      "type": "true_false",
+      "statement": { "fr": "Le pluriel brisé varie par les lettres." },
+      "answer": false,
+      "explain": "Non : le pluriel brisé varie par les voyelles, comme le nom au singulier : la damma, la fatha ou la kasra."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-5#10",
+      "type": "fill_gap",
+      "sentence": "قِسْمٌ يُعْرَبُ بِالْحَرَكَاتِ، وَقِسْمٌ يُعْرَبُ {0}.",
+      "fr": "Une sorte varie par les voyelles, et une sorte varie par les lettres.",
+      "gaps": [ { "answers": ["بِالْحُرُوفِ"] } ],
+      "options": ["بِالْحُرُوفِ", "بِالْأَسْمَاءِ", "بِالْأَفْعَالِ"],
+      "explain": "Le livre dit : {ar|قِسْمٌ يُعْرَبُ بِالْحَرَكَاتِ، وَقِسْمٌ يُعْرَبُ بِالْحُرُوفِ}."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-5#11",
+      "type": "order",
+      "fr": "Les élèves ont lu les livres dans les écoles.",
+      "answers": [["قَرَأَ", "التَّلَامِيذُ", "الْكُتُبَ", "فِي", "الْمَدَارِسِ"]],
+      "punctuation": ".",
+      "explain": "C'est l'exemple du professeur pour le pluriel brisé : le verbe, le sujet, le complément, puis la préposition et son nom."
+    }
+  ]
+}

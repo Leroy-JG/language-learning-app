@@ -1,0 +1,336 @@
+{
+  "id": "ajroumiya.l09.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l09.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la marque du jussif d'un verbe au présent à finale saine ?" },
+      "choices": [
+        { "fr": "le sukūn" },
+        { "fr": "la suppression de la lettre défectueuse" },
+        { "fr": "la suppression du nūn" }
+      ],
+      "answer": 0,
+      "explain": "Le sukūn : {ar|لَمْ يَكْتُبْ}. C'est la marque de base du jussif."
+    },
+    {
+      "id": "ajroumiya.l09.quiz#2",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la marque du jussif de {ar|يَدْعُو} après {ar|لَمْ} ?" },
+      "choices": [
+        { "fr": "la suppression de la lettre défectueuse" },
+        { "fr": "le sukūn" },
+        { "fr": "la suppression du nūn" }
+      ],
+      "answer": 0,
+      "explain": "{ar|يَدْعُو} est à finale défectueuse : le wāw tombe, {ar|لَمْ يَدْعُ}."
+    },
+    {
+      "id": "ajroumiya.l09.quiz#3",
+      "type": "true_false",
+      "statement": { "fr": "Au jussif, les cinq verbes gardent leur nūn." },
+      "answer": false,
+      "explain": "Non : leur nūn tombe au jussif, comme à l'accusatif ({ar|لَمْ يَكْتُبُوا})."
+    },
+    {
+      "id": "ajroumiya.l09.quiz#4",
+      "type": "sort",
+      "categories": [
+        { "fr": "le sukūn" },
+        { "fr": "la suppression de la lettre défectueuse" },
+        { "fr": "la suppression du nūn" }
+      ],
+      "cards": [
+        { "ar": "لَمْ يَفْتَحْ خَالِدٌ", "category": 0 },
+        { "ar": "لَمْ يَخْرُجْ زَيْدٌ", "category": 0 },
+        { "ar": "لَمْ يَبْقَ خَالِدٌ", "category": 1 },
+        { "ar": "لَمْ يَجْرِ زَيْدٌ", "category": 1 },
+        { "ar": "لَمْ تَخْرُجُوا", "category": 2 },
+        { "ar": "لَمْ يَفْتَحَا", "category": 2 }
+      ],
+      "instruction": "Quelle est la marque du jussif de ce verbe ?",
+      "instructionAr": "مَا عَلَامَةُ جَزْمِ هٰذَا الْفِعْلِ؟",
+      "explain": "Sain : le sukūn. Finale défectueuse : la lettre défectueuse tombe. Les cinq verbes : le nūn tombe."
+    },
+    {
+      "id": "ajroumiya.l09.quiz#5",
+      "type": "analysis",
+      "words": ["لَمْ", "يَخْرُجْ", "زَيْدٌ"],
+      "fr": "Zayd n'est pas sorti.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "اِسْمٌ", "fr": "nom" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْزُومٌ", "fr": "jussif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "السُّكُونُ", "fr": "le sukūn" },
+                { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" },
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَزْمِهِ"
+            }
+          ],
+          "fr": "{ar|يَخْرُجْ} : verbe au présent, au jussif ; la marque de son jussif est le sukūn."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l09.quiz#6",
+      "type": "analysis",
+      "words": ["الْمُسْلِمُونَ", "لَمْ", "يَتْرُكُوا", "الصَّلَاةَ"],
+      "fr": "Les musulmans n'ont pas abandonné la prière.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْوَاوُ", "fr": "le wāw" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْأَلِفُ", "fr": "l'alif" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الضَّمَّةِ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            }
+          ],
+          "fr": "{ar|الْمُسْلِمُونَ} : sujet de la phrase nominale, au nominatif ; la marque de son nominatif est le wāw, en remplacement de la damma."
+        },
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "اِسْمٌ", "fr": "nom" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْزُومٌ", "fr": "jussif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "السُّكُونُ", "fr": "le sukūn" },
+                { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَزْمِهِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "الْأَفْعَالِ الْخَمْسَةِ", "fr": "les cinq verbes" },
+                { "ar": "الْأَسْمَاءِ الْخَمْسَةِ", "fr": "les cinq noms" },
+                { "ar": "الْمَبْنِيَّاتِ", "fr": "les invariables" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ مِنَ"
+            }
+          ],
+          "fr": "{ar|يَتْرُكُوا} : verbe au présent, au jussif ; la marque de son jussif est la suppression du nūn, parce qu'il fait partie des cinq verbes."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l09.quiz#7",
+      "type": "question",
+      "prompt": { "fr": "Combien de sortes de mots varient par les voyelles, selon le livre ?" },
+      "choices": [ { "fr": "deux" }, { "fr": "quatre" }, { "fr": "huit" } ],
+      "answer": 1,
+      "explain": "Quatre : le nom au singulier, le pluriel brisé, le pluriel féminin sain et le présent à la fin duquel rien ne s'est collé."
+    },
+    {
+      "id": "ajroumiya.l09.quiz#8",
+      "type": "sort",
+      "categories": [ { "fr": "par les voyelles" }, { "fr": "par les lettres" } ],
+      "cards": [
+        { "ar": "بَيْتٌ", "category": 0 },
+        { "ar": "بُيُوتٌ", "category": 0 },
+        { "ar": "طَالِبَاتٌ", "category": 0 },
+        { "ar": "يَذْهَبُ", "category": 0 },
+        { "ar": "مُدَرِّسُونَ", "category": 1 },
+        { "ar": "أَخُوكَ", "category": 1 },
+        { "ar": "يَذْهَبُونَ", "category": 1 },
+        { "ar": "الشَّيْخَانِ", "category": 1 }
+      ],
+      "instruction": "Ce mot varie-t-il par les voyelles ou par les lettres ?",
+      "instructionAr": "أَتُعْرَبُ هٰذِهِ الْكَلِمَةُ بِالْحَرَكَاتِ أَمْ بِالْحُرُوفِ؟",
+      "explain": "Le nom au singulier, le pluriel brisé, le pluriel féminin sain et le présent sans rien de collé varient par les voyelles. Le pluriel masculin sain, les cinq noms, les cinq verbes et le duel varient par les lettres."
+    },
+    {
+      "id": "ajroumiya.l09.quiz#9",
+      "type": "fill_gap",
+      "sentence": "الْمُثَنَّى يُنْصَبُ {0}.",
+      "fr": "Le duel est mis à l'accusatif par le yā'.",
+      "gaps": [ { "answers": ["بِالْيَاءِ"] } ],
+      "options": ["بِالْيَاءِ", "بِالْأَلِفِ", "بِالْوَاوِ"],
+      "explain": "Le livre dit : {ar|وَتُنْصَبُ وَتُخْفَضُ بِالْيَاءِ}. L'alif marque le nominatif du duel."
+    },
+    {
+      "id": "ajroumiya.l09.quiz#10",
+      "type": "question",
+      "prompt": { "fr": "Quelle sorte de nom est mise au génitif par la fatha ?" },
+      "choices": [
+        { "fr": "un nom qui ne prend pas le tanwin" },
+        { "fr": "un pluriel féminin sain" },
+        { "fr": "un nom au singulier qui prend le tanwin" }
+      ],
+      "answer": 0,
+      "explain": "Le nom qui ne prend pas le tanwin (le diptote) est mis au génitif par la fatha, quand il n'a ni article ni annexion."
+    },
+    {
+      "id": "ajroumiya.l09.quiz#11",
+      "type": "spot",
+      "instruction": "Touche les mots au génitif.",
+      "instructionAr": "عَيِّنِ الْكَلِمَاتِ الْمَجْرُورَةَ.",
+      "words": ["سَلَّمْتُ", "عَلَى", "أَبِيكَ", "وَعَلَى", "أَحْمَدَ."],
+      "answers": [2, 4],
+      "fr": "J'ai salué ton père et Aḥmad.",
+      "explain": "{ar|أَبِيكَ} est au génitif avec le yā' (un des cinq noms) et {ar|أَحْمَدَ}, qui ne prend pas le tanwin, avec la fatha."
+    },
+    {
+      "id": "ajroumiya.l09.quiz#12",
+      "type": "analysis",
+      "words": ["إِنَّ", "الطَّالِبَاتِ", "فِي", "الْفَصْلِ"],
+      "fr": "Les élèves (des filles) sont dans la classe.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمُ إِنَّ", "fr": "nom de {ar|إِنَّ}" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةِ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            }
+          ],
+          "fr": "{ar|الطَّالِبَاتِ} : nom de {ar|إِنَّ}, à l'accusatif ; la marque de son accusatif est la kasra apparente, en remplacement de la fatha."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l09.quiz#13",
+      "type": "true_false",
+      "statement": { "fr": "Les cinq noms sont mis à l'accusatif par l'alif." },
+      "answer": true,
+      "explain": "Oui : le wāw au nominatif, l'alif à l'accusatif et le yā' au génitif ({ar|أَبُوكَ}, {ar|أَبَاكَ}, {ar|أَبِيكَ})."
+    },
+    {
+      "id": "ajroumiya.l09.quiz#14",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "أَنْتُمْ لَمْ {0}.",
+      "answers": ["تَخْرُجُوا"],
+      "fr": "Vous n'êtes pas sortis.",
+      "hint": "Le présent {ar|تَخْرُجُونَ}, mis au jussif.",
+      "explain": "Les cinq verbes perdent leur nūn au jussif : {ar|تَخْرُجُونَ} devient {ar|تَخْرُجُوا}."
+    },
+    {
+      "id": "ajroumiya.l09.quiz#15",
+      "type": "order",
+      "fr": "Quant aux cinq verbes, ils sont mis au nominatif par le nūn.",
+      "answers": [["وَأَمَّا", "الْأَفْعَالُ", "الْخَمْسَةُ", "فَتُرْفَعُ", "بِالنُّونِ"]],
+      "punctuation": ".",
+      "explain": "C'est la phrase du livre : {ar|وَأَمَّا الْأَفْعَالُ الْخَمْسَةُ فَتُرْفَعُ بِالنُّونِ}."
+    }
+  ]
+}

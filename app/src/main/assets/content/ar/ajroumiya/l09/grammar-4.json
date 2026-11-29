@@ -1,0 +1,282 @@
+{
+  "id": "ajroumiya.l09.grammar-4",
+  "type": "grammar",
+  "title": "La suppression du nūn : les cinq verbes",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l09.grammar-4#1",
+      "type": "tip",
+      "title": "Le nūn tombe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Troisième endroit : **les cinq verbes**. Tu connais leurs formes : {ar|يَفْعَلَانِ}, {ar|تَفْعَلَانِ}, {ar|يَفْعَلُونَ}, {ar|تَفْعَلُونَ} et {ar|تَفْعَلِينَ}. Au nominatif, leur marque est le maintien du nūn ; au jussif, **le nūn tombe**. Voici les trois exemples du professeur."
+        },
+        {
+          "type": "table",
+          "header": ["Au nominatif", "Au jussif", "Le sens du jussif"],
+          "rows": [
+            ["{ar|أَنْتِ تَكْتُبِينَ}", "{ar|أَنْتِ لَمْ تَكْتُبِي}", "Toi (une femme), tu n'as pas écrit."],
+            [
+              "{ar|أَنْتُمَا تَخْرُجَانِ}",
+              "{ar|أَنْتُمَا لَمَّا تَخْرُجَا}",
+              "Vous deux, vous n'êtes pas encore sortis."
+            ],
+            ["{ar|أَنْتُمْ تَضْرِبُونَ}", "{ar|أَنْتُمْ لَمْ تَضْرِبُوا}", "Vous n'avez pas frappé."]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "تَكُونُ عَلَامَةُ الْجَزْمِ فِي الْأَفْعَالِ الْخَمْسَةِ حَذْفَ النُّونِ.",
+          "fr": "La marque du jussif dans les cinq verbes est la suppression du nūn."
+        },
+        {
+          "type": "resume",
+          "ar": "تَكْتُبِي: فِعْلٌ مُضَارِعٌ مَجْزُومٌ وَعَلَامَةُ جَزْمِهِ حَذْفُ النُّونِ لِأَنَّهُ مِنَ الْأَفْعَالِ الْخَمْسَةِ.",
+          "fr": "{ar|تَكْتُبِي} : verbe au présent, au jussif ; la marque de son jussif est la suppression du nūn, parce qu'il fait partie des cinq verbes."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l09.grammar-4#2",
+      "type": "analysis",
+      "words": ["أَنْتِ", "لَمْ", "تَكْتُبِي"],
+      "fr": "Toi (une femme), tu n'as pas écrit.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "اِسْمٌ", "fr": "nom" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْزُومٌ", "fr": "jussif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "السُّكُونُ", "fr": "le sukūn" },
+                { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَزْمِهِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "الْأَفْعَالِ الْخَمْسَةِ", "fr": "les cinq verbes" },
+                { "ar": "الْأَسْمَاءِ الْخَمْسَةِ", "fr": "les cinq noms" },
+                { "ar": "الْمَبْنِيَّاتِ", "fr": "les invariables" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ مِنَ"
+            }
+          ],
+          "fr": "{ar|تَكْتُبِي} : verbe au présent, au jussif ; la marque de son jussif est la suppression du nūn, parce qu'il fait partie des cinq verbes."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l09.grammar-4#3",
+      "type": "analysis",
+      "words": ["أَنْتُمَا", "لَمَّا", "تَخْرُجَا"],
+      "fr": "Vous deux, vous n'êtes pas encore sortis.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "اِسْمٌ", "fr": "nom" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْزُومٌ", "fr": "jussif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "السُّكُونُ", "fr": "le sukūn" },
+                { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَزْمِهِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "الْأَفْعَالِ الْخَمْسَةِ", "fr": "les cinq verbes" },
+                { "ar": "الْأَسْمَاءِ الْخَمْسَةِ", "fr": "les cinq noms" },
+                { "ar": "الْمَبْنِيَّاتِ", "fr": "les invariables" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ مِنَ"
+            }
+          ],
+          "fr": "{ar|تَخْرُجَا} : verbe au présent, au jussif ; la marque de son jussif est la suppression du nūn, parce qu'il fait partie des cinq verbes."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l09.grammar-4#4",
+      "type": "analysis",
+      "words": ["أَنْتُمْ", "لَمْ", "تَضْرِبُوا"],
+      "fr": "Vous n'avez pas frappé.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "اِسْمٌ", "fr": "nom" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْزُومٌ", "fr": "jussif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "السُّكُونُ", "fr": "le sukūn" },
+                { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَزْمِهِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "الْأَفْعَالِ الْخَمْسَةِ", "fr": "les cinq verbes" },
+                { "ar": "الْأَسْمَاءِ الْخَمْسَةِ", "fr": "les cinq noms" },
+                { "ar": "الْمَبْنِيَّاتِ", "fr": "les invariables" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ مِنَ"
+            }
+          ],
+          "fr": "{ar|تَضْرِبُوا} : verbe au présent, au jussif ; la marque de son jussif est la suppression du nūn, parce qu'il fait partie des cinq verbes."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l09.grammar-4#5",
+      "type": "tip",
+      "title": "Ce qui reste",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Seul **le nūn** tombe. L'alif du duel, le wāw du groupe et le yā' de celle à qui l'on parle **restent** : ce sont les pronoms du nominatif, le nūn n'était que la marque. Pour le pluriel, on écrit un alif après le wāw, qu'on ne prononce pas : {ar|تَضْرِبُوا}."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l09.grammar-4#6",
+      "type": "sort",
+      "categories": [ { "fr": "le nominatif : le nūn reste" }, { "fr": "le jussif : le nūn tombe" } ],
+      "cards": [
+        { "ar": "تَكْتُبِينَ", "category": 0 },
+        { "ar": "يَضْرِبُونَ", "category": 0 },
+        { "ar": "تَخْرُجَانِ", "category": 0 },
+        { "ar": "لَمْ تَكْتُبِي", "category": 1 },
+        { "ar": "لَمْ يَضْرِبُوا", "category": 1 },
+        { "ar": "لَمَّا تَخْرُجَا", "category": 1 }
+      ],
+      "instruction": "Ce verbe est-il au nominatif ou au jussif ?",
+      "instructionAr": "أَهٰذَا الْفِعْلُ مَرْفُوعٌ أَمْ مَجْزُومٌ؟",
+      "explain": "Au nominatif, les cinq verbes finissent par le nūn ({ar|تَكْتُبِينَ}, {ar|يَضْرِبُونَ}, {ar|تَخْرُجَانِ}). Après {ar|لَمْ} ou {ar|لَمَّا}, le nūn est supprimé."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-4#7",
+      "type": "true_false",
+      "statement": { "fr": "Au jussif, {ar|يَكْتُبَانِ} devient {ar|يَكْتُبَا}." },
+      "answer": true,
+      "explain": "Oui : {ar|يَكْتُبَانِ} fait partie des cinq verbes. Son nūn tombe au jussif : {ar|لَمْ يَكْتُبَا}."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-4#8",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la marque du jussif de {ar|تَضْرِبُونَ} après {ar|لَمْ} ?" },
+      "choices": [
+        { "fr": "la suppression du nūn" },
+        { "fr": "le sukūn" },
+        { "fr": "la suppression de la lettre défectueuse" }
+      ],
+      "answer": 0,
+      "explain": "{ar|تَضْرِبُونَ} fait partie des cinq verbes : son nūn tombe ({ar|لَمْ تَضْرِبُوا})."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-4#9",
+      "type": "fill_gap",
+      "sentence": "أَنْتُمْ لَمْ {0} الدَّرْسَ.",
+      "fr": "Vous n'avez pas écrit la leçon.",
+      "gaps": [ { "answers": ["تَكْتُبُوا"] } ],
+      "options": ["تَكْتُبُوا", "تَكْتُبُونَ", "تَكْتُبْ"],
+      "explain": "Avec {ar|أَنْتُمْ} (plusieurs hommes), le verbe garde le wāw et perd son nūn : {ar|تَكْتُبُوا}. {ar|تَكْتُبُونَ} garde son nūn (nominatif) et {ar|تَكْتُبْ} est au singulier."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-4#10",
+      "type": "spot",
+      "instruction": "Touche le verbe dont la marque du jussif est la suppression du nūn.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي عَلَامَةُ جَزْمِهِ حَذْفُ النُّونِ.",
+      "words": ["الطُّلَّابُ", "لَمْ", "يَذْهَبُوا", "وَالْمُدَرِّسُ", "لَمْ", "يَذْهَبْ"],
+      "answers": [2],
+      "fr": "Les élèves ne sont pas partis et le professeur n'est pas parti.",
+      "explain": "{ar|يَذْهَبُوا} fait partie des cinq verbes : le nūn est tombé. {ar|يَذْهَبْ} a le sukūn."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-4#11",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "هُمْ لَمْ {0}.",
+      "answers": ["يَكْتُبُوا"],
+      "fr": "Ils n'ont pas écrit.",
+      "hint": "Le présent {ar|يَكْتُبُونَ}, mis au jussif.",
+      "explain": "Le nūn tombe : {ar|يَكْتُبُونَ} devient {ar|يَكْتُبُوا}."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-4#12",
+      "type": "order",
+      "fr": "Les élèves ne sont pas sortis.",
+      "answers": [["الطُّلَّابُ", "لَمْ", "يَخْرُجُوا"]],
+      "punctuation": ".",
+      "explain": "{ar|الطُّلَّابُ} est suivi de {ar|لَمْ} et du verbe au pluriel sans nūn : {ar|يَخْرُجُوا}."
+    }
+  ]
+}

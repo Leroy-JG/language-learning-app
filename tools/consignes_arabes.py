@@ -326,6 +326,19 @@ CONSIGNES = {
     "Touche l'adjectif diptote.": "عَيِّنِ الصِّفَةَ الْمَمْنُوعَةَ مِنَ الصَّرْفِ.",
     "Touche le nom propre détourné.": "عَيِّنِ الْعَلَمَ الْمَعْدُولَ.",
     "Touche le nombre détourné.": "عَيِّنِ الْعَدَدَ الْمَعْدُولَ.",
+    "Quelle est la marque du jussif de ce verbe ?": "مَا عَلَامَةُ جَزْمِ هٰذَا الْفِعْلِ؟",
+    "Ce verbe est-il à finale saine ou à finale défectueuse ?": "أَهٰذَا الْفِعْلُ صَحِيحُ الْآخِرِ أَمْ مُعْتَلُّ الْآخِرِ؟",
+    "Touche le verbe dont la marque du jussif est le sukūn.": "عَيِّنِ الْفِعْلَ الَّذِي عَلَامَةُ جَزْمِهِ السُّكُونُ.",
+    "Touche le verbe dont la marque du jussif est la suppression de la lettre défectueuse.": "عَيِّنِ الْفِعْلَ الَّذِي عَلَامَةُ جَزْمِهِ حَذْفُ حَرْفِ الْعِلَّةِ.",
+    "Touche le verbe dont la marque du jussif est la suppression du nūn.": "عَيِّنِ الْفِعْلَ الَّذِي عَلَامَةُ جَزْمِهِ حَذْفُ النُّونِ.",
+    "Ce verbe est-il au nominatif ou au jussif ?": "أَهٰذَا الْفِعْلُ مَرْفُوعٌ أَمْ مَجْزُومٌ؟",
+    "Ce mot varie-t-il par les voyelles ou par les lettres ?": "أَتُعْرَبُ هٰذِهِ الْكَلِمَةُ بِالْحَرَكَاتِ أَمْ بِالْحُرُوفِ؟",
+    "Touche les mots dont la marque est une lettre.": "عَيِّنِ الْكَلِمَاتِ الَّتِي تُعْرَبُ بِالْحُرُوفِ.",
+    "Quelle est la lettre défectueuse finale du présent ?": "أَيُّ حَرْفِ عِلَّةٍ فِي آخِرِ هٰذَا الْفِعْلِ؟",
+    "Quelle est la marque du dernier mot de la phrase ?": "مَا عَلَامَةُ إِعْرَابِ آخِرِ كَلِمَةٍ فِي هٰذِهِ الْجُمْلَةِ؟",
+    "Écris chaque mot à l'accusatif, puis au génitif.": "اُكْتُبْ كُلَّ كَلِمَةٍ مَنْصُوبَةً ثُمَّ مَجْرُورَةً.",
+    "Écris chaque nom à l'accusatif, puis au génitif.": "اُكْتُبْ كُلَّ اسْمٍ مَنْصُوبًا ثُمَّ مَجْرُورًا.",
+    "Écris chaque verbe à l'accusatif, puis au jussif.": "اُكْتُبْ كُلَّ فِعْلٍ مَنْصُوبًا ثُمَّ مَجْزُومًا.",
 }
 
 # Une consigne dont le terme arabe n'est enseigné qu'à partir d'un chapitre n'est écrite qu'à partir de celui-ci.

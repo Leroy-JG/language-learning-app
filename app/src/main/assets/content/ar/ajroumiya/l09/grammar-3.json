@@ -1,0 +1,235 @@
+{
+  "id": "ajroumiya.l09.grammar-3",
+  "type": "grammar",
+  "title": "La suppression de la lettre défectueuse",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l09.grammar-3#1",
+      "type": "tip",
+      "title": "Le verbe à finale défectueuse",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Deuxième endroit : **la suppression**, d'abord pour le verbe au présent **à finale défectueuse** ({ar|الْفِعْلُ الْمُضَارِعُ الْمُعْتَلُّ الْآخِرِ}). Tu l'as vu au tome 2 : sa dernière lettre est l'alif, le yā' ou le wāw. Voici les six exemples du professeur."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Sa dernière lettre", "Le sens"],
+          "rows": [
+            ["{ar|يَسْعَى}", "l'alif maqṣūra", "il s'efforce"],
+            ["{ar|يَدْعُو}", "le wāw", "il appelle"],
+            ["{ar|يَجْرِي}", "le yā'", "il court, il coule"],
+            ["{ar|يَبْقَى}", "l'alif maqṣūra", "il reste"],
+            ["{ar|يَقْسُو}", "le wāw", "il est dur"],
+            ["{ar|يُرْضِي}", "le yā'", "il contente"]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "إِذَا كَانَ الْفِعْلُ الْمُضَارِعُ مُعْتَلَّ الْآخِرِ كَانَتْ عَلَامَةُ الْجَزْمِ فِيهِ حَذْفَ حَرْفِ الْعِلَّةِ.",
+          "fr": "Quand le verbe au présent est à finale défectueuse, la marque du jussif est la suppression de la lettre défectueuse."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l09.grammar-3#2", "type": "present", "item": "p:hadhf-jazm" },
+    {
+      "id": "ajroumiya.l09.grammar-3#3",
+      "type": "tip",
+      "title": "Ce qui reste après la suppression",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Voici les trois exemples du professeur. La lettre défectueuse tombe, mais **la voyelle qui la précédait reste** : la kasra pour {ar|يَجْرِ}, la damma pour {ar|يَدْعُ}, la fatha pour {ar|يَسْعَ}."
+        },
+        {
+          "type": "table",
+          "header": ["Au nominatif", "Au jussif"],
+          "rows": [
+            ["{ar|زَيْدٌ يَجْرِي}", "{ar|زَيْدٌ لَمْ يَجْرِ}"],
+            ["{ar|زَيْدٌ يَدْعُو}", "{ar|زَيْدٌ لَمْ يَدْعُ}"],
+            ["{ar|زَيْدٌ يَسْعَى}", "{ar|زَيْدٌ لَمْ يَسْعَ}"]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "يَجْرِ: فِعْلٌ مُضَارِعٌ مَجْزُومٌ وَعَلَامَةُ جَزْمِهِ حَذْفُ حَرْفِ الْعِلَّةِ.",
+          "fr": "{ar|يَجْرِ} : verbe au présent, au jussif ; la marque de son jussif est la suppression de la lettre défectueuse."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le mot {ar|الْجَزْمُ} veut dire « la coupure » (chapitre 3) : au jussif, on « coupe » la fin du verbe."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l09.grammar-3#4",
+      "type": "analysis",
+      "words": ["زَيْدٌ", "لَمْ", "يَجْرِ"],
+      "fr": "Zayd n'a pas couru.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "اِسْمٌ", "fr": "nom" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْزُومٌ", "fr": "jussif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" },
+                { "ar": "السُّكُونُ", "fr": "le sukūn" },
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَزْمِهِ"
+            }
+          ],
+          "fr": "{ar|يَجْرِ} : verbe au présent, au jussif ; la marque de son jussif est la suppression de la lettre défectueuse."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l09.grammar-3#5",
+      "type": "analysis",
+      "words": ["زَيْدٌ", "لَمْ", "يَدْعُ"],
+      "fr": "Zayd n'a pas appelé.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "اِسْمٌ", "fr": "nom" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْزُومٌ", "fr": "jussif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" },
+                { "ar": "السُّكُونُ", "fr": "le sukūn" },
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَزْمِهِ"
+            }
+          ],
+          "fr": "{ar|يَدْعُ} : verbe au présent, au jussif ; la marque de son jussif est la suppression de la lettre défectueuse."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l09.grammar-3#6",
+      "type": "sort",
+      "categories": [ { "fr": "l'alif maqṣūra" }, { "fr": "le yā'" }, { "fr": "le wāw" } ],
+      "cards": [
+        { "ar": "يَسْعَى", "category": 0 },
+        { "ar": "يَبْقَى", "category": 0 },
+        { "ar": "يَجْرِي", "category": 1 },
+        { "ar": "يُرْضِي", "category": 1 },
+        { "ar": "يَدْعُو", "category": 2 },
+        { "ar": "يَقْسُو", "category": 2 }
+      ],
+      "instruction": "Quelle est la lettre défectueuse finale du présent ?",
+      "instructionAr": "أَيُّ حَرْفِ عِلَّةٍ فِي آخِرِ هٰذَا الْفِعْلِ؟",
+      "explain": "On regarde la dernière lettre : l'alif maqṣūra ({ar|يَسْعَى}, {ar|يَبْقَى}), le yā' ({ar|يَجْرِي}, {ar|يُرْضِي}) ou le wāw ({ar|يَدْعُو}, {ar|يَقْسُو})."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-3#7",
+      "type": "tip",
+      "title": "Le même verbe aux trois cas",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Regarde ce que devient la lettre défectueuse selon le cas. Au nominatif et à l'accusatif elle reste ; au jussif, elle **tombe**."
+        },
+        {
+          "type": "table",
+          "header": ["Le cas", "{ar|يَسْعَى}", "{ar|يَدْعُو}", "{ar|يَجْرِي}"],
+          "rows": [
+            ["le nominatif", "{ar|يَسْعَى}", "{ar|يَدْعُو}", "{ar|يَجْرِي}"],
+            ["l'accusatif (après {ar|لَنْ})", "{ar|لَنْ يَسْعَى}", "{ar|لَنْ يَدْعُوَ}", "{ar|لَنْ يَجْرِيَ}"],
+            ["le jussif (après {ar|لَمْ})", "{ar|لَمْ يَسْعَ}", "{ar|لَمْ يَدْعُ}", "{ar|لَمْ يَجْرِ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "À l'accusatif, la fatha apparaît sur le wāw et sur le yā' ; sur l'alif maqṣūra, elle est sous-entendue (tu l'as vu au chapitre 6)."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l09.grammar-3#8",
+      "type": "true_false",
+      "statement": { "fr": "Au jussif, la voyelle qui précédait la lettre défectueuse tombe elle aussi." },
+      "answer": false,
+      "explain": "Non : seule la lettre défectueuse tombe. La voyelle qui la précédait reste : {ar|يَجْرِ} (kasra), {ar|يَدْعُ} (damma), {ar|يَسْعَ} (fatha)."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-3#9",
+      "type": "fill_gap",
+      "sentence": "زَيْدٌ لَمْ {0}.",
+      "fr": "Zayd n'a pas couru.",
+      "gaps": [ { "answers": ["يَجْرِ"] } ],
+      "options": ["يَجْرِ", "يَجْرِي", "جَرَى"],
+      "explain": "Après {ar|لَمْ}, la lettre défectueuse tombe : {ar|يَجْرِ}. {ar|يَجْرِي} garde sa lettre (nominatif) et {ar|جَرَى} est un passé."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-3#10",
+      "type": "spot",
+      "instruction": "Touche le verbe dont la marque du jussif est la suppression de la lettre défectueuse.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي عَلَامَةُ جَزْمِهِ حَذْفُ حَرْفِ الْعِلَّةِ.",
+      "words": ["لَمْ", "يَكْتُبْ", "زَيْدٌ", "وَلَمْ", "يَسْعَ", "خَالِدٌ."],
+      "answers": [4],
+      "fr": "Zayd n'a pas écrit et Khālid ne s'est pas efforcé.",
+      "explain": "{ar|يَسْعَ} a perdu sa dernière lettre : la marque est la suppression. {ar|يَكْتُبْ} a le sukūn."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-3#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd n'est pas resté (utilise {ar|يَبْقَى}).",
+      "answers": ["لَمْ يَبْقَ زَيْدٌ", "زَيْدٌ لَمْ يَبْقَ"],
+      "explain": "Au jussif, la lettre défectueuse tombe : {ar|يَبْقَى} devient {ar|يَبْقَ}."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-3#12",
+      "type": "order",
+      "fr": "Zayd ne s'est pas efforcé.",
+      "answers": [["زَيْدٌ", "لَمْ", "يَسْعَ"], ["لَمْ", "يَسْعَ", "زَيْدٌ"]],
+      "punctuation": ".",
+      "explain": "C'est l'exemple du professeur : {ar|زَيْدٌ لَمْ يَسْعَ}. Le verbe peut aussi venir avant le sujet."
+    }
+  ]
+}
