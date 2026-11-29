@@ -15,15 +15,13 @@ du professeur sur « الْمُقَدِّمَةُ الْآجُرُّومِيَّ
 
 | Leçon, pages | Contenu |
 |---|---|
-| 6, p. 1 à 2 | Logo, couverture « الدَّرْسُ السَّادِسُ » |
-| 6, p. 3 à 9 | Rappel : `مُعْرَبٌ` / `مَبْنِيٌّ`, les quatre cas, les marques de base, les marques du nominatif (la damma de base ; le wāw, l'alif, le nūn de remplacement), titre `عَلَامَاتُ الرَّفْعِ الْفَرْعِيَّةُ` |
-| 6, p. 10 à 11 | Le matn du wāw (`وَأَمَّا الْوَاوُ فَتَكُونُ عَلَامَةً لِلرَّفْعِ فِي مَوْضِعَيْنِ…`), `الْوَاوُ تَنُوبُ عَنِ الضَّمَّةِ فِي الرَّفْعِ فِي مَوْضِعَيْنِ`, l'arbre de l'`اسْمٌ` (`مُفْرَدٌ`, `مُثَنًّى`, `جَمْعٌ`) |
-| 6, p. 12 à 16 | `جَمْعُ الْمُذَكَّرِ السَّالِمُ` : définition, `مُسْلِمٌ` → `مُسْلِمُونَ` / `مُسْلِمِينَ`, le nūn à la place du tanwin et toujours fatha, les deux sortes de noms, `الْمُلْحَقُ بِجَمْعِ الْمُذَكَّرِ السَّالِمِ` (liste et exemples), un nom et plusieurs pluriels, marque du nominatif et analyse |
-| 6, p. 17 à 21 | `الْأَسْمَاءُ الْخَمْسَةُ` : définition, exemples et analyses, les quatre conditions générales, les deux conditions particulières (`ذُو`, `فُو`) |
-| 6, p. 22 à 23 | Exemples où les conditions manquent, exemples où elles sont réunies |
-| 6, p. 24 à 26 | « الْكَلِمَاتُ الْجَدِيدَةُ » (`عَالَمٌ`, `مَقَامٌ`, `ذُو`, `حَمٌ`, `نَابَ`, `اِشْتَرَطَ`, `تَوَفَّرَ`) ; p. 27 à 28 : logo et avis d'utilisation |
-| 7, p. 1 à 6 | Couverture, rappel des quatre cas et des marques du nominatif (schémas) |
-| 7, p. 7 à 12 | Le matn de l'alif, le duel `الْمُثَنَّى` (définition, `مُسْلِمٌ` → `مُسْلِمَانِ`, `مُسْلِمَةٌ` → `مُسْلِمَتَانِ`, nūn toujours kasra), marque du nominatif et analyse (`الْمُسْلِمَانِ`, `الصَّالِحَتَانِ`) |
+| 6, p. 1 à 10 | Logo, couverture « الدَّرْسُ السَّادِسُ », rappel : `مُعْرَبٌ` / `مَبْنِيٌّ`, les quatre cas, les marques de base et de remplacement, les marques du nominatif, titre `عَلَامَاتُ الرَّفْعِ الْفَرْعِيَّةُ` |
+| 6, p. 11 à 13 | Le matn du wāw (`وَأَمَّا الْوَاوُ فَتَكُونُ عَلَامَةً لِلرَّفْعِ فِي مَوْضِعَيْنِ…`), `الْوَاوُ تَنُوبُ عَنِ الضَّمَّةِ فِي الرَّفْعِ فِي مَوْضِعَيْنِ`, l'arbre de l'`اسْمٌ` (`مُفْرَدٌ`, `مُثَنًّى`, `جَمْعٌ`) |
+| 6, p. 14 à 18 | `جَمْعُ الْمُذَكَّرِ السَّالِمُ` : définition, `مُسْلِمٌ` → `مُسْلِمُونَ` / `مُسْلِمِينَ`, le nūn à la place du tanwin et toujours fatha, les deux sortes de noms, `الْمُلْحَقُ بِجَمْعِ الْمُذَكَّرِ السَّالِمِ` (liste et exemples), un nom et plusieurs pluriels, marque du nominatif et analyse |
+| 6, p. 19 à 23 | `الْأَسْمَاءُ الْخَمْسَةُ` : définition, exemples et analyses, les quatre conditions générales, les deux conditions particulières (`ذُو`, `فُو`), exemples où elles manquent et où elles sont réunies |
+| 6, p. 24 à 28 | « الْكَلِمَاتُ الْجَدِيدَةُ » (`عَالَمٌ`, `مَقَامٌ`, `ذُو`, `حَمٌ`, `نَابَ`, `اِشْتَرَطَ`, `تَوَفَّرَ`), logo et avis d'utilisation |
+| 7, p. 2 à 8 | Couverture « الدَّرْسُ السَّابِعُ », rappel des quatre cas et des marques du nominatif (schémas), titre `عَلَامَاتُ الرَّفْعِ الْفَرْعِيَّةُ` |
+| 7, p. 9 à 12 | Le matn de l'alif, le duel `الْمُثَنَّى` (définition, `مُسْلِمٌ` → `مُسْلِمَانِ`, `مُسْلِمَةٌ` → `مُسْلِمَتَانِ`, nūn toujours kasra), marque du nominatif et analyse (`الْمُسْلِمَانِ`, `الصَّالِحَتَانِ`) |
 | 7, p. 13 à 18 | Le matn du nūn, `الْأَفْعَالُ الْخَمْسَةُ` (arbre du verbe, définition, les trois pronoms, décomposition `تَكْتُبُ` + `ي` / `ا` / `و` + `نَ` / `نِ` / `نَ`), marque du nominatif (`ثُبُوتُ النُّونِ`) et analyse ; p. 19 à 20 : logo et avis |
 
 Les PDF ne contiennent **aucun exercice** : tous les exercices sont de nous, écrits sur les exemples du professeur et sur des mots déjà enseignés.
@@ -79,8 +77,16 @@ Les PDF ne contiennent **aucun exercice** : tous les exercices sont de nous, éc
 - **`الصَّالِحَتَانِ`** (duel de `صَالِحَةٌ`, « les deux femmes pieuses ») : exemple du professeur, glosé.
 - **`أَخَوَاكَ`** (duel de `أَخٌ`, « tes deux frères ») : n'est pas dans les diapositives ; ajouté dans une question de `practice-2` pour opposer le duel (alif) au singulier `أَخُوكَ`
   (wāw) ; le nūn tombe devant l'annexion (tome 3).
-- **Fautes de copie diverses** : `الْمُسْلِمُونَ` / `الْمُسْلِمُونَ` etc. sont sans erreur ; la diapositive 10 (`فِي الرَّفْعِ`) et la 19 (`الْوَاوَ`, accusatif de `كَانَ`) sont reprises telles quelles.
 
 ## Relecture
 
-(à compléter après les trois relectures)
+Trois relecteurs indépendants (arabe et fidélité aux PDF, lus en image ; exercices ; français et pédagogie), chaque remarque vérifiée.
+
+- **Arabe / PDF** : aucune erreur ; matn, définitions, 27 formules d'analyse et écarts volontaires jugés conformes.
+- **Exercices** : aucune erreur de fond. Repris : le distracteur `فَرْعِيَّةٌ` (traduit « de remplacement ») de la question sur `نِيَابَةٌ`, trop proche de « un remplacement », est remplacé par un mot éloigné ;
+  les quatre saisies françaises ouvertes (`جَاءَ أَبِي`, `أَخُوكَ غَنِيٌّ`…) donnent le mot arabe à employer dans l'énoncé (« utilise `غَنِيٌّ` »). **Écartée** : accepter l'ordre `فِي الْمَسْجِدِ الْمُسْلِمُونَ`
+  dans les écrans `order` (permis mais rare avec un sujet défini, comme au chapitre 4).
+- **Français / pédagogie** : reprises : `w:tawaffara` « il a été abondant, il a été réuni » (et « réunies » dans le tableau) ; le tableau de `grammar-9` dit « nūn d'insistance directement collé »
+  (un pronom du duel ou du pluriel qui s'interpose laisse le verbe variable, tome 4, `l16`) ; l'introduction de « quand une condition manque » ajoute la marque propre au duel (l'alif) ;
+  `ذُو` relatif est « invariable d'après le professeur » ; ajouts certains : le nūn du duel tombe aussi à l'annexion (`أَخَوَاكَ`), `ذُو` n'est jamais annexé à un pronom (`ذُوكَ` n'existe pas),
+  le nūn des cinq verbes tombe à l'accusatif et au jussif.
