@@ -1,0 +1,180 @@
+{
+  "id": "ajroumiya.l08.grammar-8",
+  "type": "grammar",
+  "title": "Le nom propre : alif et nūn, modèle d'un verbe",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l08.grammar-8#1",
+      "type": "tip",
+      "title": "Deux autres raisons de forme",
+      "blocks": [
+        { "type": "paragraph", "text": "Pour un nom propre, voici deux autres raisons de forme :" },
+        {
+          "type": "table",
+          "header": ["La raison de forme", "Ce que dit le professeur", "Exemples du professeur"],
+          "rows": [
+            [
+              "{ar|زِيَادَةُ أَلِفٍ وَنُونٍ}",
+              "le nom propre se termine par un alif et un nūn ajoutés",
+              "{ar|عُثْمَانُ}, {ar|مَرْوَانُ}"
+            ],
+            [
+              "{ar|وَزْنُ الْفِعْلِ}",
+              "le nom propre a le modèle d'un verbe",
+              "{ar|أَحْمَدُ} (comme {ar|أَفْعَلُ}), {ar|يَزِيدُ} (comme {ar|يَفْعِلُ}), {ar|يَشْكُرُ}, {ar|يَثْرِبُ}"
+            ]
+          ]
+        },
+        { "type": "example", "ar": "سَلَّمْتُ عَلَى عُثْمَانَ.", "fr": "J'ai salué ʿUthmān." },
+        {
+          "type": "example",
+          "ar": "سَلَّمْتُ عَلَى يَزِيدَ وَمَرَرْتُ بِيَثْرِبَ.",
+          "fr": "J'ai salué Yazīd et je suis passé près de Yathrib."
+        },
+        { "type": "note", "tone": "info", "text": "{ar|يَثْرِبُ} est l'ancien nom de Médine." }
+      ]
+    },
+    {
+      "id": "ajroumiya.l08.grammar-8#2",
+      "type": "sort",
+      "categories": [ { "ar": "زِيَادَةُ أَلِفٍ وَنُونٍ" }, { "ar": "وَزْنُ الْفِعْلِ" } ],
+      "cards": [
+        { "ar": "عُثْمَانُ", "category": 0 },
+        { "ar": "مَرْوَانُ", "category": 0 },
+        { "ar": "أَحْمَدُ", "category": 1 },
+        { "ar": "يَزِيدُ", "category": 1 },
+        { "ar": "يَشْكُرُ", "category": 1 }
+      ],
+      "instruction": "Quelle est la raison de forme de ce nom propre ?",
+      "instructionAr": "مَا الْعِلَّةُ اللَّفْظِيَّةُ فِي هٰذَا الْعَلَمِ؟",
+      "explain": "{ar|عُثْمَانُ} et {ar|مَرْوَانُ} se terminent par un alif et un nūn ajoutés. {ar|أَحْمَدُ}, {ar|يَزِيدُ} et {ar|يَشْكُرُ} ont le modèle d'un verbe."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-8#3",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|مَرْوَانُ} est-il diptote ?" },
+      "choices": [
+        { "fr": "C'est un nom propre qui se termine par un alif et un nūn ajoutés" },
+        { "fr": "C'est un nom propre féminin" },
+        { "fr": "C'est un nom propre étranger" }
+      ],
+      "answer": 0,
+      "explain": "{ar|مَرْوَانُ} : le nom propre (raison de sens) et l'alif et le nūn ajoutés (raison de forme)."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-8#4",
+      "type": "true_false",
+      "statement": { "fr": "{ar|أَحْمَدُ} est diptote parce qu'il a le modèle d'un verbe." },
+      "answer": true,
+      "explain": "Oui : c'est l'exemple du professeur pour {ar|وَزْنُ الْفِعْلِ}."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-8#5",
+      "type": "spot",
+      "instruction": "Touche le nom propre qui a le modèle d'un verbe.",
+      "words": ["سَلَّمْتُ", "عَلَى", "عُثْمَانَ", "وَيَزِيدَ."],
+      "answers": [3],
+      "fr": "J'ai salué ʿUthmān et Yazīd.",
+      "explain": "{ar|وَيَزِيدَ} : le modèle du verbe {ar|يَفْعِلُ}. {ar|عُثْمَانَ} se termine par un alif et un nūn."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-8#6",
+      "type": "fill_gap",
+      "sentence": "يَزِيدُ: الْعَلَمِيَّةُ وَ{0}.",
+      "fr": "Yazīd : le nom propre et le modèle d'un verbe.",
+      "gaps": [ { "answers": ["وَزْنُ الْفِعْلِ"] } ],
+      "options": ["وَزْنُ الْفِعْلِ", "التَّأْنِيثُ", "زِيَادَةُ أَلِفٍ وَنُونٍ"],
+      "explain": "{ar|يَزِيدُ} est un nom propre qui a le modèle d'un verbe."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-8#7",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la raison de {ar|عُثْمَانَ} dans {ar|سَلَّمْتُ عَلَى عُثْمَانَ} ?" },
+      "choices": [
+        { "ar": "لِلْعَلَمِيَّةِ وَزِيَادَةِ أَلِفٍ وَنُونٍ" },
+        { "ar": "لِلْعَلَمِيَّةِ وَوَزْنِ الْفِعْلِ" },
+        { "ar": "لِلْعَلَمِيَّةِ وَالتَّأْنِيثِ" }
+      ],
+      "answer": 0,
+      "explain": "{ar|عُثْمَانُ} est un nom propre qui se termine par un alif et un nūn ajoutés."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-8#8",
+      "type": "analysis",
+      "words": ["سَلَّمْتُ", "عَلَى", "عُثْمَانَ"],
+      "fr": "J'ai salué ʿUthmān.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمٌ", "fr": "nom" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْرُورٌ", "fr": "génitif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةِ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                {
+                  "ar": "مَمْنُوعٌ مِنَ الصَّرْفِ لِلْعَلَمِيَّةِ وَزِيَادَةِ أَلِفٍ وَنُونٍ",
+                  "fr": "diptote : nom propre, alif et nūn ajoutés"
+                },
+                {
+                  "ar": "مَمْنُوعٌ مِنَ الصَّرْفِ لِلْعَلَمِيَّةِ وَوَزْنِ الْفِعْلِ",
+                  "fr": "diptote : nom propre et modèle d'un verbe"
+                },
+                { "ar": "مُنْصَرِفٌ", "fr": "qui prend le tanwin" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ"
+            }
+          ],
+          "fr": "{ar|عُثْمَانَ} : nom, au génitif ; la marque de son génitif est la fatha, en remplacement de la kasra, parce qu'il est diptote : à cause du nom propre et de l'alif et du nūn ajoutés."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l08.grammar-8#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai salué Yazīd.",
+      "answers": ["سَلَّمْتُ عَلَى يَزِيدَ"],
+      "explain": "{ar|يَزِيدَ} : diptote, la fatha après {ar|عَلَى}."
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "id": "ajroumiya.l08.grammar-13",
+  "type": "grammar",
+  "title": "Une seule raison : la forme limite du pluriel brisé",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l08.grammar-13#1",
+      "type": "tip",
+      "title": "La forme limite ({ar|صِيغَةُ مُنْتَهَى الْجُمُوعِ})",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Deuxième cas où une seule raison suffit : **le pluriel brisé de la forme limite**. Voici la définition du professeur :"
+        },
+        {
+          "type": "resume",
+          "ar": "هِيَ كُلُّ جَمْعِ تَكْسِيرٍ بَعْدَ أَلِفِ تَكْسِيرِهِ حَرْفَانِ أَوْ ثَلَاثَةُ أَحْرُفٍ أَوْسَطُهَا سَاكِنٌ.",
+          "fr": "C'est tout pluriel brisé dont l'alif de brisure est suivi de deux lettres, ou de trois lettres dont celle du milieu n'a pas de voyelle."
+        },
+        {
+          "type": "table",
+          "header": ["Exemples du professeur", "Sens"],
+          "rows": [
+            ["{ar|مَنَادِيلُ}, {ar|حَدَائِقُ}, {ar|قَوَاعِدُ}", "des mouchoirs, des jardins, des bases"],
+            ["{ar|أَحَادِيثُ}, {ar|مَدَارِسُ}, {ar|جَوَارٍ}", "des propos, des écoles, des jeunes filles"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l08.grammar-13#2",
+      "type": "tip",
+      "title": "Le même modèle que {ar|مَفَاعِلُ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur ajoute que, pour certains grammairiens, la forme limite est un pluriel brisé **semblable à {ar|مَفَاعِلُ} ou {ar|مَفَاعِيلُ}** : {ar|مَسَاجِدُ}, {ar|مَكَارِمُ}, {ar|مَصَابِيحُ}. « Semblable » veut dire : même nombre de lettres, mêmes voyelles et mêmes lettres sans voyelle ; pas le même modèle exact de la balance morphologique : {ar|أَحَادِيثُ} (modèle {ar|أَفَاعِيلُ}) est semblable à {ar|مَفَاعِيلُ}."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Il ajoute un mot au singulier qui lui ressemble, {ar|سَرَاوِيلُ} (un pantalon) : il est diptote aussi. Et {ar|جَوَارٍ} (le pluriel de {ar|جَارِيَةٌ}) a un tanwin de compensation, qui remplace son yā' : ce n'est pas le tanwin ordinaire."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l08.grammar-13#3",
+      "type": "sort",
+      "categories": [ { "fr": "forme limite : diptote" }, { "fr": "il prend le tanwin" } ],
+      "cards": [
+        { "ar": "مَسَاجِدُ", "category": 0 },
+        { "ar": "مَدَارِسُ", "category": 0 },
+        { "ar": "مَنَادِيلُ", "category": 0 },
+        { "ar": "رِجَالٌ", "category": 1 },
+        { "ar": "كُتُبٌ", "category": 1 },
+        { "ar": "طُلَّابٌ", "category": 1 }
+      ],
+      "instruction": "Ce pluriel brisé est-il de la forme limite ?",
+      "explain": "{ar|مَسَاجِدُ}, {ar|مَدَارِسُ} et {ar|مَنَادِيلُ} : l'alif est suivi de deux lettres, ou de trois dont celle du milieu n'a pas de voyelle. Dans {ar|رِجَالٌ} et {ar|طُلَّابٌ}, l'alif n'est suivi que d'une lettre ; {ar|كُتُبٌ} n'a pas d'alif : ils prennent le tanwin."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-13#4",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|مَدَارِسُ} n'a-t-il pas de tanwin ?" },
+      "choices": [
+        { "fr": "C'est un pluriel brisé de la forme limite" },
+        { "fr": "C'est un nom propre" },
+        { "fr": "Il est féminin" }
+      ],
+      "answer": 0,
+      "explain": "{ar|مَدَارِسُ} : après l'alif viennent deux lettres ({ar|ر} et {ar|س}) : c'est la forme limite, une seule raison suffit."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-13#5",
+      "type": "true_false",
+      "statement": { "fr": "{ar|رِجَالٌ} est diptote." },
+      "answer": false,
+      "explain": "Non : dans {ar|رِجَالٌ}, l'alif n'est suivi que d'une lettre : ce n'est pas la forme limite. Il prend le tanwin."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-13#6",
+      "type": "spot",
+      "instruction": "Touche le diptote.",
+      "instructionAr": "عَيِّنِ الْمَمْنُوعَ مِنَ الصَّرْفِ.",
+      "words": ["دَرَسْتُ", "فِي", "مَدَارِسَ", "وَمَعَ", "رِجَالٍ."],
+      "answers": [2],
+      "fr": "J'ai étudié dans des écoles et avec des hommes.",
+      "explain": "{ar|مَدَارِسَ} est de la forme limite : la fatha, sans tanwin. {ar|رِجَالٍ} a la kasra et le tanwin."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-13#7",
+      "type": "fill_gap",
+      "sentence": "دَرَسْتُ فِي {0} كَثِيرَةٍ.",
+      "fr": "J'ai étudié dans beaucoup d'écoles.",
+      "gaps": [ { "answers": ["مَدَارِسَ"] } ],
+      "options": ["مَدَارِسَ", "مَدْرَسَةٍ", "مُدَرِّسِينَ"],
+      "explain": "{ar|مَدَارِسَ} est un diptote : la fatha après {ar|فِي}, sans tanwin."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-13#8",
+      "type": "order",
+      "fr": "Aḥmad a étudié dans des écoles.",
+      "answers": [["دَرَسَ", "أَحْمَدُ", "فِي", "مَدَارِسَ"], ["أَحْمَدُ", "دَرَسَ", "فِي", "مَدَارِسَ"]],
+      "punctuation": ".",
+      "explain": "Le verbe puis le sujet, ou le sujet puis le verbe ; {ar|مَدَارِسَ} reste sans tanwin."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-13#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai étudié dans beaucoup d'écoles.",
+      "answers": ["دَرَسْتُ فِي مَدَارِسَ كَثِيرَةٍ"],
+      "explain": "{ar|مَدَارِسَ} est un diptote : la fatha après {ar|فِي}."
+    }
+  ]
+}

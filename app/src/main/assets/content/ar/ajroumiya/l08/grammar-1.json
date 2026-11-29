@@ -1,0 +1,102 @@
+{
+  "id": "ajroumiya.l08.grammar-1",
+  "type": "grammar",
+  "title": "Les trois états du nom",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l08.grammar-1#1",
+      "type": "tip",
+      "title": "Un nom peut être de trois sortes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur reprend le schéma des noms que tu connais. Il montre que **tout nom est dans l'un de trois états**, selon ce à quoi il ressemble."
+        },
+        { "type": "resume", "ar": "لِلِاسْمِ ثَلَاثَةُ أَحْوَالٍ.", "fr": "Le nom a trois états." },
+        {
+          "type": "table",
+          "header": ["L'état", "Ce qui le caractérise", "Exemples du professeur"],
+          "rows": [
+            [
+              "{ar|غَيْرُ مُتَمَكِّنٍ}",
+              "il ressemble à la particule : il ne change pas, c'est un nom invariable ({ar|مَبْنِيٌّ})",
+              "{ar|أَنَا}, {ar|نَحْنُ}, {ar|تُ}"
+            ],
+            [
+              "{ar|مُتَمَكِّنٌ} et {ar|غَيْرُ أَمْكَنَ}",
+              "il ne ressemble pas à la particule, mais il ressemble au verbe : il change de fin, mais c'est un diptote",
+              "{ar|عُمَرُ}, {ar|أَحْمَدُ}, {ar|يَزِيدُ}"
+            ],
+            [
+              "{ar|مُتَمَكِّنٌ} et {ar|أَمْكَنُ}",
+              "il ne ressemble ni à la particule ni au verbe : il change de fin et prend le tanwin",
+              "{ar|زَيْدٌ}, {ar|بَيْتٌ}, {ar|كِتَابٌ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le {ar|تُ} est le pronom collé de {ar|كَتَبْتُ} : une lettre collée au verbe, qui est un nom invariable."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l08.grammar-1#2", "type": "present", "item": "w:ghayr-mutamakkin" },
+    { "id": "ajroumiya.l08.grammar-1#3", "type": "present", "item": "w:amkan" },
+    {
+      "id": "ajroumiya.l08.grammar-1#4",
+      "type": "question",
+      "prompt": { "fr": "Qu'est-ce qui fait qu'un nom est {ar|غَيْرُ مُتَمَكِّنٍ} ?" },
+      "choices": [
+        { "fr": "Il ressemble à une particule" },
+        { "fr": "Il ressemble à un verbe" },
+        { "fr": "Il prend le tanwin" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur : un nom qui ressemble à la particule ne change pas ({ar|مَبْنِيٌّ}) et s'appelle {ar|غَيْرُ مُتَمَكِّنٍ}, comme {ar|أَنَا} et {ar|نَحْنُ}."
+    },
+    { "id": "ajroumiya.l08.grammar-1#5", "type": "present", "item": "w:ghayr-amkan" },
+    {
+      "id": "ajroumiya.l08.grammar-1#6",
+      "type": "sort",
+      "categories": [ { "ar": "غَيْرُ مُتَمَكِّنٍ" }, { "ar": "غَيْرُ أَمْكَنَ" }, { "ar": "أَمْكَنُ" } ],
+      "cards": [
+        { "ar": "أَنَا", "category": 0 },
+        { "ar": "نَحْنُ", "category": 0 },
+        { "ar": "عُمَرُ", "category": 1 },
+        { "ar": "يَزِيدُ", "category": 1 },
+        { "ar": "زَيْدٌ", "category": 2 },
+        { "ar": "كِتَابٌ", "category": 2 }
+      ],
+      "instruction": "Quel est l'état de ce nom ?",
+      "instructionAr": "مَا حَالُ هٰذَا الِاسْمِ؟",
+      "explain": "{ar|أَنَا} et {ar|نَحْنُ} ressemblent à la particule (invariables). {ar|عُمَرُ} et {ar|يَزِيدُ} ressemblent au verbe (diptotes). {ar|زَيْدٌ} et {ar|كِتَابٌ} ne ressemblent à rien : ils prennent le tanwin."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-1#7",
+      "type": "true_false",
+      "statement": { "fr": "Un nom comme {ar|زَيْدٌ} ressemble au verbe." },
+      "answer": false,
+      "explain": "Non : {ar|زَيْدٌ} ne ressemble ni à la particule ni au verbe : c'est un nom {ar|أَمْكَنُ}, qui prend le tanwin. Ce sont {ar|عُمَرُ}, {ar|أَحْمَدُ} et {ar|يَزِيدُ} qui ressemblent au verbe."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-1#8",
+      "type": "fill_gap",
+      "sentence": "عُمَرُ اسْمٌ {0}.",
+      "fr": "ʿUmar est un nom qui ressemble au verbe (un diptote).",
+      "gaps": [ { "answers": ["غَيْرُ أَمْكَنَ"] } ],
+      "options": ["غَيْرُ أَمْكَنَ", "غَيْرُ مُتَمَكِّنٍ", "أَمْكَنُ"],
+      "explain": "{ar|عُمَرُ} ressemble au verbe : il est variable, mais c'est un diptote : {ar|غَيْرُ أَمْكَنَ}."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-1#9",
+      "type": "order",
+      "fr": "{ar|أَنَا} est un nom invariable.",
+      "answers": [["أَنَا", "اسْمٌ", "غَيْرُ", "مُتَمَكِّنٍ"]],
+      "punctuation": ".",
+      "explain": "{ar|أَنَا} ressemble à la particule : c'est un nom {ar|غَيْرُ مُتَمَكِّنٍ}, invariable."
+    }
+  ]
+}

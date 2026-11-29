@@ -1,0 +1,95 @@
+{
+  "id": "ajroumiya.l08.grammar-3",
+  "type": "grammar",
+  "title": "Quatre sortes de tanwin (2) : de contrepartie",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l08.grammar-3#1",
+      "type": "tip",
+      "title": "Le tanwin du pluriel féminin sain",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Troisième sorte : le tanwin qui s'ajoute au **pluriel féminin sain**. Le professeur le définit ainsi :"
+        },
+        {
+          "type": "resume",
+          "ar": "هُوَ التَّنْوِينُ الَّذِي يَلْحَقُ جَمْعَ الْمُؤَنَّثِ السَّالِمَ لِيُقَابِلَ نُونَ جَمْعِ الْمُذَكَّرِ السَّالِمِ.",
+          "fr": "C'est le tanwin qui s'ajoute au pluriel féminin sain pour correspondre au nūn du pluriel masculin sain."
+        },
+        {
+          "type": "table",
+          "header": ["Le pluriel sain", "Sa fin, au nominatif", "Exemple"],
+          "rows": [
+            ["masculin", "un nūn : {ar|◌ُونَ}", "{ar|مُسْلِمُونَ}"],
+            ["féminin", "un tanwin : {ar|◌ٌ}", "{ar|مُسْلِمَاتٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Les deux fins se répondent : le nūn du masculin, le tanwin du féminin. Le pluriel féminin sain est un nom ordinaire : il prend le tanwin sans difficulté."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l08.grammar-3#2", "type": "present", "item": "w:tanwin-muqabala" },
+    {
+      "id": "ajroumiya.l08.grammar-3#3",
+      "type": "question",
+      "prompt": { "fr": "À quoi correspond le tanwin de {ar|مُسْلِمَاتٌ} ?" },
+      "choices": [
+        { "fr": "Au nūn du pluriel masculin sain" },
+        { "fr": "Au nūn du duel" },
+        { "fr": "Au tanwin d'indétermination" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur : {ar|لِيُقَابِلَ نُونَ جَمْعِ الْمُذَكَّرِ السَّالِمِ}. C'est le tanwin de contrepartie."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-3#4",
+      "type": "spot",
+      "instruction": "Touche le mot qui a le tanwin de contrepartie.",
+      "words": ["جَلَسَتْ", "مُدَرِّسَاتٌ", "فِي", "الْفَصْلِ."],
+      "answers": [1],
+      "fr": "Des enseignantes se sont assises dans la classe.",
+      "explain": "{ar|مُدَرِّسَاتٌ} est un pluriel féminin sain : son tanwin est le tanwin de contrepartie. {ar|الْفَصْلِ} n'a pas de tanwin (l'article)."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-3#5",
+      "type": "true_false",
+      "statement": { "fr": "Le tanwin de {ar|زَيْدٌ} correspond au nūn d'un pluriel." },
+      "answer": false,
+      "explain": "Non : le tanwin de {ar|زَيْدٌ} est le tanwin ordinaire. Seul le tanwin du pluriel féminin sain correspond au nūn du pluriel masculin sain."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-3#6",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "des étudiantes (le pluriel féminin sain de {ar|طَالِبَةٌ})",
+      "answers": ["طَالِبَاتٌ"],
+      "explain": "On enlève la {ar|ة} et on ajoute {ar|◌َاتٌ} : {ar|طَالِبَاتٌ}. Le tanwin est celui de contrepartie."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-3#7",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|طَالِبَاتٌ}, de quelle sorte est le tanwin ?" },
+      "choices": [
+        { "ar": "تَنْوِينُ الْمُقَابَلَةِ" },
+        { "ar": "تَنْوِينُ التَّنْكِيرِ" },
+        { "ar": "تَنْوِينُ التَّمْكِينِ" }
+      ],
+      "answer": 0,
+      "explain": "{ar|طَالِبَاتٌ} est un pluriel féminin sain : son tanwin est {ar|تَنْوِينُ الْمُقَابَلَةِ}."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-3#8",
+      "type": "order",
+      "fr": "Des enseignantes se sont assises dans la classe.",
+      "answers": [["جَلَسَتْ", "مُدَرِّسَاتٌ", "فِي", "الْفَصْلِ"], ["جَلَسَتْ", "فِي", "الْفَصْلِ", "مُدَرِّسَاتٌ"]],
+      "punctuation": ".",
+      "explain": "Le verbe vient d'abord (au singulier), puis le sujet {ar|مُدَرِّسَاتٌ}, avec le tanwin de contrepartie."
+    }
+  ]
+}

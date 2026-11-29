@@ -1,0 +1,175 @@
+{
+  "id": "ajroumiya.l08.grammar-6",
+  "type": "grammar",
+  "title": "Le nom propre féminin : a-t-il le tanwin ?",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l08.grammar-6#1",
+      "type": "tip",
+      "title": "Les règles du professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un **nom propre féminin** est en général diptote : le nom propre (raison de sens) et le féminin (raison de forme). Le professeur précise selon le cas :"
+        },
+        {
+          "type": "table",
+          "header": ["Le nom propre féminin", "Diptote ?", "Exemples du professeur"],
+          "rows": [
+            ["avec un signe du féminin", "oui", "{ar|فَاطِمَةُ}, {ar|لَيْلَى}, {ar|حَسْنَاءُ}"],
+            ["sans signe, de plus de trois lettres", "oui", "{ar|زَيْنَبُ}, {ar|تُمَاضِرُ}"],
+            [
+              "sans signe, de trois lettres, avec une voyelle sur la lettre du milieu",
+              "oui, obligatoirement",
+              "{ar|أَمَلُ}, {ar|سَقَرُ}"
+            ],
+            [
+              "sans signe, de trois lettres, sans voyelle sur la lettre du milieu",
+              "les deux sont permis",
+              "{ar|هِنْدُ} ou {ar|هِنْدٌ}, {ar|دَعْدُ} ou {ar|دَعْدٌ}"
+            ],
+            ["masculin ou féminin figuré, avec un signe", "oui", "{ar|طَلْحَةُ}, {ar|حَمْزَةُ}, {ar|مَكَّةُ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|تُمَاضِرُ} est un prénom de femme, {ar|أَمَلُ} aussi (le même mot que « l'espoir ») et {ar|سَقَرُ} est un nom de l'Enfer, féminin. {ar|طَلْحَةُ} et {ar|حَمْزَةُ} sont des prénoms d'hommes qui portent un signe du féminin, le {ar|ة} : ils sont diptotes aussi."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l08.grammar-6#2",
+      "type": "sort",
+      "categories": [ { "fr": "toujours diptote" }, { "fr": "le tanwin est permis" } ],
+      "cards": [
+        { "ar": "زَيْنَبُ", "category": 0 },
+        { "ar": "تُمَاضِرُ", "category": 0 },
+        { "ar": "فَاطِمَةُ", "category": 0 },
+        { "ar": "أَمَلُ", "category": 0 },
+        { "ar": "هِنْدُ", "category": 1 },
+        { "ar": "دَعْدُ", "category": 1 }
+      ],
+      "instruction": "Ce nom propre féminin est-il toujours diptote ?",
+      "explain": "Seul le nom de trois lettres dont la lettre du milieu n'a pas de voyelle ({ar|هِنْدُ}, {ar|دَعْدُ}) admet le tanwin. {ar|أَمَلُ} a une voyelle au milieu : toujours diptote."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-6#3",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|هِنْدُ} peut-il avoir le tanwin ?" },
+      "choices": [
+        { "fr": "Il est de trois lettres et la lettre du milieu n'a pas de voyelle" },
+        { "fr": "Il est d'origine étrangère" },
+        { "fr": "Il est un adjectif" }
+      ],
+      "answer": 0,
+      "explain": "C'est la règle du professeur : {ar|جَازَ فِيهِ الصَّرْفُ وَجَازَ فِيهِ الْمَنْعُ مِنَ الصَّرْفِ}. (Au tome 4, le professeur ajoutait que le tanwin est préférable.)"
+    },
+    {
+      "id": "ajroumiya.l08.grammar-6#4",
+      "type": "true_false",
+      "statement": { "fr": "{ar|زَيْنَبُ} peut prendre le tanwin." },
+      "answer": false,
+      "explain": "Non : {ar|زَيْنَبُ} a plus de trois lettres et aucun signe du féminin : il est toujours diptote."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-6#5",
+      "type": "spot",
+      "instruction": "Touche les trois noms propres diptotes.",
+      "words": ["سَافَرَتْ", "زَيْنَبُ", "وَفَاطِمَةُ", "إِلَى", "مَكَّةَ."],
+      "answers": [1, 2, 4],
+      "fr": "Zaynab et Fāṭima ont voyagé à La Mecque.",
+      "explain": "{ar|زَيْنَبُ} (aucun signe, plus de trois lettres), {ar|فَاطِمَةُ} (le {ar|ة}) et {ar|مَكَّةَ} (le {ar|ة}) sont des noms propres féminins : diptotes."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-6#6",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la raison de {ar|فَاطِمَةَ} dans {ar|سَلَّمْتُ عَلَى فَاطِمَةَ} ?" },
+      "choices": [
+        { "ar": "لِلْعَلَمِيَّةِ وَالتَّأْنِيثِ" },
+        { "ar": "لِلْعَلَمِيَّةِ وَالْعُجْمَةِ" },
+        { "ar": "لِلْوَصْفِيَّةِ وَالتَّأْنِيثِ" }
+      ],
+      "answer": 0,
+      "explain": "{ar|فَاطِمَةُ} est un nom propre (la raison de sens) féminin (la raison de forme) : {ar|لِلْعَلَمِيَّةِ وَالتَّأْنِيثِ}."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-6#7",
+      "type": "analysis",
+      "words": ["سَلَّمْتُ", "عَلَى", "فَاطِمَةَ"],
+      "fr": "J'ai salué Fāṭima.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمٌ", "fr": "nom" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْرُورٌ", "fr": "génitif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةِ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                {
+                  "ar": "مَمْنُوعٌ مِنَ الصَّرْفِ لِلْعَلَمِيَّةِ وَالتَّأْنِيثِ",
+                  "fr": "diptote : nom propre et féminin"
+                },
+                {
+                  "ar": "مَمْنُوعٌ مِنَ الصَّرْفِ لِلْعَلَمِيَّةِ وَالْعُجْمَةِ",
+                  "fr": "diptote : nom propre et origine étrangère"
+                },
+                { "ar": "مُنْصَرِفٌ", "fr": "qui prend le tanwin" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ"
+            }
+          ],
+          "fr": "{ar|فَاطِمَةَ} : nom, au génitif ; la marque de son génitif est la fatha, en remplacement de la kasra, parce qu'il est diptote : à cause du nom propre et du féminin."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l08.grammar-6#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Fāṭima est allée à La Mecque.",
+      "answers": ["ذَهَبَتْ فَاطِمَةُ إِلَى مَكَّةَ", "فَاطِمَةُ ذَهَبَتْ إِلَى مَكَّةَ"],
+      "explain": "{ar|فَاطِمَةُ} (nominatif, sans tanwin) puis {ar|مَكَّةَ} après {ar|إِلَى} : la fatha, car c'est un diptote."
+    }
+  ]
+}

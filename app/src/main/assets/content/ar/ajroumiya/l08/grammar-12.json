@@ -1,0 +1,136 @@
+{
+  "id": "ajroumiya.l08.grammar-12",
+  "type": "grammar",
+  "title": "Une seule raison : les deux alifs du féminin",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    { "id": "ajroumiya.l08.grammar-12#1", "type": "present", "item": "p:illa-waahida" },
+    {
+      "id": "ajroumiya.l08.grammar-12#2",
+      "type": "tip",
+      "title": "L'alif du féminin sans hamza ({ar|أَلِفُ التَّأْنِيثِ الْمَقْصُورَةُ})",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur commence par **l'alif du féminin sans hamza**, écrit {ar|ى}. Un nom qui se termine par cet alif est diptote, **à lui seul** : pas besoin d'une seconde raison. Il lui connaît des modèles courants :"
+        },
+        {
+          "type": "table",
+          "header": ["Le modèle", "Exemples du professeur", "Sens"],
+          "rows": [
+            [
+              "{ar|فَعْلَى}",
+              "{ar|مَوْتَى}, {ar|جَرْحَى}, {ar|سَكْرَى}, {ar|كَسْلَى}",
+              "les morts, les blessés, les ivres, les paresseux"
+            ],
+            [
+              "{ar|فُعْلَى}",
+              "{ar|حُبْلَى}, {ar|كُبْرَى}, {ar|صُغْرَى}, {ar|عُلْيَا}",
+              "enceinte, la plus grande, la plus petite, la plus haute"
+            ],
+            ["{ar|فُعَالَى}", "{ar|كُسَالَى}, {ar|سُكَارَى}", "paresseux, ivres"],
+            ["{ar|فِعْلَى}", "{ar|ذِكْرَى}", "un souvenir"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l08.grammar-12#3",
+      "type": "tip",
+      "title": "L'alif du féminin avec hamza ({ar|أَلِفُ التَّأْنِيثِ الْمَمْدُودَةُ})",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ensuite **l'alif du féminin suivi d'une hamza**, écrit {ar|◌َاءُ}. Là aussi, une seule raison suffit. Les modèles du professeur :"
+        },
+        {
+          "type": "table",
+          "header": ["Le modèle", "Exemples du professeur", "Sens"],
+          "rows": [
+            [
+              "{ar|فَعْلَاءُ}",
+              "{ar|صَحْرَاءُ}, {ar|حَمْرَاءُ}, {ar|زَرْقَاءُ}, {ar|عَمْيَاءُ}",
+              "un désert, rouge, bleue, aveugle (au féminin)"
+            ],
+            [
+              "{ar|فُعَلَاءُ}",
+              "{ar|حُكَمَاءُ}, {ar|عُلَمَاءُ}, {ar|كُرَمَاءُ}",
+              "des sages, des savants, des généreux"
+            ],
+            ["{ar|أَفْعِلَاءُ}", "{ar|أَصْدِقَاءُ}", "des amis"],
+            ["{ar|فِعْلِيَاءُ}", "{ar|كِبْرِيَاءُ}", "l'orgueil"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Seul l'alif qui est **le signe du féminin** compte : {ar|مَاءٌ}, {ar|هَوَاءٌ} et {ar|مَعْنًى} gardent leur tanwin, parce que leur {ar|ء} ou leur {ar|ى} n'est pas ce signe (tome 4)."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l08.grammar-12#4",
+      "type": "sort",
+      "categories": [ { "fr": "l'alif sans hamza" }, { "fr": "l'alif suivi d'une hamza" } ],
+      "cards": [
+        { "ar": "ذِكْرَى", "category": 0 },
+        { "ar": "حُبْلَى", "category": 0 },
+        { "ar": "كُبْرَى", "category": 0 },
+        { "ar": "صَحْرَاءُ", "category": 1 },
+        { "ar": "عُلَمَاءُ", "category": 1 },
+        { "ar": "أَصْدِقَاءُ", "category": 1 }
+      ],
+      "instruction": "Quel alif du féminin ce nom porte-t-il ?",
+      "instructionAr": "أَيُّ أَلِفِ تَأْنِيثٍ فِي هٰذَا الِاسْمِ؟",
+      "explain": "{ar|ذِكْرَى}, {ar|حُبْلَى} et {ar|كُبْرَى} se terminent par l'alif sans hamza. {ar|صَحْرَاءُ}, {ar|عُلَمَاءُ} et {ar|أَصْدِقَاءُ} se terminent par l'alif suivi d'une hamza."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-12#5",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|ذِكْرَى} n'a-t-il pas de tanwin ?" },
+      "choices": [
+        { "fr": "Il se termine par l'alif du féminin : une seule raison suffit" },
+        { "fr": "C'est un nom propre" },
+        { "fr": "Il est annexé" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur : {ar|فَالِاسْمُ الْمَخْتُومُ بِهٰذِهِ الْأَلِفِ غَيْرُ مُنْصَرِفٍ}."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-12#6",
+      "type": "true_false",
+      "statement": { "fr": "{ar|صَحْرَاءُ} est diptote grâce à l'alif du féminin, sans autre raison." },
+      "answer": true,
+      "explain": "Oui : l'alif du féminin avec hamza vaut à lui seul les deux raisons."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-12#7",
+      "type": "spot",
+      "instruction": "Touche le diptote.",
+      "instructionAr": "عَيِّنِ الْمَمْنُوعَ مِنَ الصَّرْفِ.",
+      "words": ["سَافَرْتُ", "إِلَى", "صَحْرَاءَ", "كَبِيرَةٍ."],
+      "answers": [2],
+      "fr": "J'ai voyagé vers un grand désert.",
+      "explain": "{ar|صَحْرَاءَ} n'a pas de tanwin et garde la fatha : diptote. {ar|كَبِيرَةٍ} a la kasra et le tanwin."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-12#8",
+      "type": "fill_gap",
+      "sentence": "صَحْرَاءُ عَلَى وَزْنِ {0}.",
+      "fr": "Le mot « désert » a la forme de l'un des modèles du professeur.",
+      "gaps": [ { "answers": ["فَعْلَاءُ"] } ],
+      "options": ["فَعْلَاءُ", "أَفْعِلَاءُ", "فِعْلِيَاءُ"],
+      "instruction": "Complète avec le modèle.",
+      "explain": "{ar|صَحْرَاءُ} = {ar|ص} {ar|ح} {ar|ر} + l'alif et la hamza : le modèle {ar|فَعْلَاءُ}, comme {ar|حَمْرَاءُ}."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-12#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai voyagé vers un grand désert.",
+      "answers": ["سَافَرْتُ إِلَى صَحْرَاءَ كَبِيرَةٍ"],
+      "explain": "{ar|صَحْرَاءَ} : diptote, la fatha après {ar|إِلَى}."
+    }
+  ]
+}

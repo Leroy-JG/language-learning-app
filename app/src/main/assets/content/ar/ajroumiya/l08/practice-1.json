@@ -1,0 +1,98 @@
+{
+  "id": "ajroumiya.l08.practice-1",
+  "type": "grammar",
+  "title": "Reconnaître les quatre tanwins",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l08.practice-1#1",
+      "type": "tip",
+      "title": "Les quatre tanwins ensemble",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un dernier tour d'horizon. Pour savoir de quelle sorte est un tanwin, demande-toi **ce qu'il fait**."
+        },
+        {
+          "type": "table",
+          "header": ["Si le tanwin…", "C'est le tanwin…"],
+          "rows": [
+            ["est celui d'un nom ordinaire", "{ar|تَنْوِينُ التَّمْكِينِ}"],
+            ["rend indéfini un nom invariable", "{ar|تَنْوِينُ التَّنْكِيرِ}"],
+            ["est celui du pluriel féminin sain", "{ar|تَنْوِينُ الْمُقَابَلَةِ}"],
+            ["remplace une lettre, un mot ou une phrase supprimés", "{ar|تَنْوِينُ الْعِوَضِ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l08.practice-1#2",
+      "type": "sort",
+      "categories": [ { "ar": "تَنْوِينُ التَّمْكِينِ" }, { "ar": "تَنْوِينُ الْمُقَابَلَةِ" }, { "ar": "تَنْوِينُ الْعِوَضِ" } ],
+      "cards": [
+        { "ar": "بَيْتٌ", "category": 0 },
+        { "ar": "زَيْدٌ", "category": 0 },
+        { "ar": "مُسْلِمَاتٌ", "category": 1 },
+        { "ar": "طَالِبَاتٌ", "category": 1 },
+        { "ar": "قَاضٍ", "category": 2 },
+        { "ar": "كُلٌّ", "category": 2 },
+        { "ar": "حِينَئِذٍ", "category": 2 }
+      ],
+      "instruction": "De quelle sorte est ce tanwin ?",
+      "instructionAr": "مَا نَوْعُ هٰذَا التَّنْوِينِ؟",
+      "explain": "Nom ordinaire : le tanwin ordinaire. Pluriel féminin sain : la contrepartie. Un yā', un mot ou une phrase supprimés : la compensation."
+    },
+    {
+      "id": "ajroumiya.l08.practice-1#3",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces mots porte le tanwin d'indétermination ?" },
+      "choices": [ { "ar": "سِيبَوَيْهٍ" }, { "ar": "مُسْلِمَاتٌ" }, { "ar": "قَاضٍ" } ],
+      "answer": 0,
+      "explain": "{ar|سِيبَوَيْهٍ} est un nom invariable rendu indéfini par le tanwin. {ar|مُسْلِمَاتٌ} : la contrepartie ; {ar|قَاضٍ} : la compensation."
+    },
+    {
+      "id": "ajroumiya.l08.practice-1#4",
+      "type": "true_false",
+      "statement": { "fr": "Le tanwin de {ar|طَالِبَاتٌ} est un tanwin de compensation." },
+      "answer": false,
+      "explain": "Non : c'est un tanwin de contrepartie, car {ar|طَالِبَاتٌ} est un pluriel féminin sain."
+    },
+    {
+      "id": "ajroumiya.l08.practice-1#5",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces mots porte le tanwin de contrepartie ?" },
+      "choices": [ { "ar": "طَالِبَاتٌ" }, { "ar": "طَالِبٌ" }, { "ar": "كُلٌّ" } ],
+      "answer": 0,
+      "explain": "{ar|طَالِبَاتٌ} est le pluriel féminin sain de {ar|طَالِبَةٌ}. {ar|طَالِبٌ} est un nom ordinaire ; {ar|كُلٌّ} : la compensation."
+    },
+    {
+      "id": "ajroumiya.l08.practice-1#6",
+      "type": "fill_gap",
+      "sentence": "جَاءَ الطُّلَّابُ فَأَخَذَ {0} كِتَابَهُ.",
+      "fr": "Les étudiants sont venus, et chacun a pris son livre.",
+      "gaps": [ { "answers": ["كُلٌّ"] } ],
+      "options": ["كُلٌّ", "قَاضٍ", "مُسْلِمَاتٌ"],
+      "explain": "{ar|كُلٌّ} tient la place de {ar|كُلُّ طَالِبٍ} : son tanwin est un tanwin de compensation."
+    },
+    {
+      "id": "ajroumiya.l08.practice-1#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا اسْمُ التَّنْوِينِ الَّذِي يَلْحَقُ جَمْعَ الْمُؤَنَّثِ السَّالِمَ؟",
+      "answers": ["تَنْوِينُ الْمُقَابَلَةِ", "الْمُقَابَلَةِ"],
+      "fr": "Le tanwin du pluriel féminin sain : le tanwin de contrepartie.",
+      "instruction": "Réponds en arabe.",
+      "instructionAr": "أَجِبْ بِالْعَرَبِيَّةِ.",
+      "explain": "C'est {ar|تَنْوِينُ الْمُقَابَلَةِ}."
+    },
+    {
+      "id": "ajroumiya.l08.practice-1#8",
+      "type": "order",
+      "fr": "Les étudiants sont venus, et chacun a pris son livre.",
+      "answers": [["جَاءَ", "الطُّلَّابُ", "فَأَخَذَ", "كُلٌّ", "كِتَابَهُ"]],
+      "punctuation": ".",
+      "explain": "Le verbe {ar|جَاءَ}, le sujet {ar|الطُّلَّابُ}, puis {ar|فَأَخَذَ كُلٌّ كِتَابَهُ} : {ar|كُلٌّ} (avec son tanwin de compensation) est le sujet de {ar|أَخَذَ}."
+    }
+  ]
+}
