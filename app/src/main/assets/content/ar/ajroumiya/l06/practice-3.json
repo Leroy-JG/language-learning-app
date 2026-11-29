@@ -1,0 +1,223 @@
+{
+  "id": "ajroumiya.l06.practice-3",
+  "type": "grammar",
+  "title": "Analyser : la kasra et le yā'",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l06.practice-3#1",
+      "type": "analysis",
+      "words": ["إِنَّ", "الْمُدَرِّسَاتِ", "قَائِمَاتٌ"],
+      "fr": "Certes, les enseignantes sont debout.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمُ إِنَّ", "fr": "nom de {ar|إِنَّ}" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةِ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            }
+          ],
+          "fr": "{ar|الْمُدَرِّسَاتِ} : nom de {ar|إِنَّ}, à l'accusatif ; la marque de son accusatif est la kasra apparente, en remplacement de la fatha."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l06.practice-3#2",
+      "type": "analysis",
+      "words": ["إِنَّ", "الْمُدَرِّسَيْنِ", "فِي", "الْفَصْلِ"],
+      "fr": "Certes, les deux enseignants sont dans la classe.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمُ إِنَّ", "fr": "nom de {ar|إِنَّ}" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْيَاءُ", "fr": "le yā'" },
+                { "ar": "الْأَلِفُ", "fr": "l'alif" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةِ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            }
+          ],
+          "fr": "{ar|الْمُدَرِّسَيْنِ} : nom de {ar|إِنَّ}, à l'accusatif ; la marque de son accusatif est le yā', en remplacement de la fatha."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l06.practice-3#3",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|إِنَّ الطَّالِبَاتِ قَائِمَاتٌ}, pourquoi la marque est-elle la kasra et non la fatha ?" },
+      "choices": [
+        { "fr": "parce que c'est un pluriel féminin sain" },
+        { "fr": "parce que le nom est au génitif" },
+        { "fr": "parce que c'est un duel" }
+      ],
+      "answer": 0,
+      "explain": "Le pluriel féminin sain prend la kasra à la place de la fatha, à l'accusatif. Ici, le nom est bien à l'accusatif : il suit {ar|إِنَّ}."
+    },
+    {
+      "id": "ajroumiya.l06.practice-3#4",
+      "type": "analysis",
+      "words": ["إِنَّ", "الْمُؤْمِنِينَ", "فِي", "الْمَسْجِدِ"],
+      "fr": "Certes, les croyants sont dans la mosquée.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمُ إِنَّ", "fr": "nom de {ar|إِنَّ}" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْيَاءُ", "fr": "le yā'" },
+                { "ar": "الْوَاوُ", "fr": "le wāw" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةِ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            }
+          ],
+          "fr": "{ar|الْمُؤْمِنِينَ} : nom de {ar|إِنَّ}, à l'accusatif ; la marque de son accusatif est le yā', en remplacement de la fatha."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l06.practice-3#5",
+      "type": "sort",
+      "categories": [ { "fr": "la kasra" }, { "fr": "le yā'" } ],
+      "cards": [
+        { "ar": "الطَّالِبَاتِ", "category": 0 },
+        { "ar": "الطَّالِبَيْنِ", "category": 1 },
+        { "ar": "الْمُسْلِمِينَ", "category": 1 },
+        { "ar": "الْمُدَرِّسَاتِ", "category": 0 },
+        { "ar": "الْمُؤْمِنَاتِ", "category": 0 },
+        { "ar": "الْمُؤْمِنِينَ", "category": 1 }
+      ],
+      "instruction": "Si ce mot est à l'accusatif, quelle est sa marque ?",
+      "instructionAr": "إِنْ كَانَتْ هٰذِهِ الْكَلِمَةُ مَنْصُوبَةً فَمَا عَلَامَةُ نَصْبِهَا؟",
+      "explain": "Le pluriel féminin sain ({ar|الطَّالِبَاتِ}, {ar|الْمُدَرِّسَاتِ}, {ar|الْمُؤْمِنَاتِ}) prend la kasra. Le duel et le pluriel masculin sain prennent le yā'."
+    },
+    {
+      "id": "ajroumiya.l06.practice-3#6",
+      "type": "true_false",
+      "statement": { "fr": "Au nominatif, le pluriel féminin sain prend la damma ; à l'accusatif, il prend la fatha." },
+      "answer": false,
+      "explain": "Non : à l'accusatif, il prend la kasra, qui remplace la fatha."
+    },
+    {
+      "id": "ajroumiya.l06.practice-3#7",
+      "type": "spot",
+      "instruction": "Touche le mot dont la marque de l'accusatif est la kasra.",
+      "instructionAr": "عَيِّنِ الْكَلِمَةَ الَّتِي عَلَامَةُ نَصْبِهَا الْكَسْرَةُ.",
+      "words": ["رَأَيْتُ", "الطَّالِبَاتِ", "فِي", "الْفَصْلِ."],
+      "answers": [1],
+      "fr": "J'ai vu les étudiantes dans la classe.",
+      "explain": "{ar|الطَّالِبَاتِ} est un pluriel féminin sain, complément d'objet : kasra à l'accusatif. {ar|الْفَصْلِ} a aussi une kasra, mais c'est la marque du génitif."
+    },
+    {
+      "id": "ajroumiya.l06.practice-3#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai vu les musulmanes.",
+      "answers": ["رَأَيْتُ الْمُسْلِمَاتِ"],
+      "explain": "{ar|الْمُسْلِمَاتِ} est le complément d'objet : un pluriel féminin sain à l'accusatif."
+    }
+  ]
+}

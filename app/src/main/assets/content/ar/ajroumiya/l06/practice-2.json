@@ -1,0 +1,226 @@
+{
+  "id": "ajroumiya.l06.practice-2",
+  "type": "grammar",
+  "title": "Analyser : l'alif",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l06.practice-2#1",
+      "type": "analysis",
+      "words": ["رَأَيْتُ", "أَبَا", "زَيْدٍ"],
+      "fr": "J'ai vu le père de Zayd.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْأَلِفُ", "fr": "l'alif" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْوَاوُ", "fr": "le wāw" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةِ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "الْأَسْمَاءِ الْخَمْسَةِ", "fr": "les cinq noms" },
+                { "ar": "الْأَفْعَالِ الْخَمْسَةِ", "fr": "les cinq verbes" },
+                { "ar": "الْمَبْنِيَّاتِ", "fr": "les invariables" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ مِنَ"
+            }
+          ],
+          "fr": "{ar|أَبَا} : complément d'objet, à l'accusatif ; la marque de son accusatif est l'alif, en remplacement de la fatha, parce qu'il fait partie des cinq noms."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l06.practice-2#2",
+      "type": "analysis",
+      "words": ["إِنَّ", "أَخَاكَ", "جَالِسٌ"],
+      "fr": "Certes, ton frère est assis.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمُ إِنَّ", "fr": "nom de {ar|إِنَّ}" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْأَلِفُ", "fr": "l'alif" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْوَاوُ", "fr": "le wāw" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةِ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "الْأَسْمَاءِ الْخَمْسَةِ", "fr": "les cinq noms" },
+                { "ar": "الْأَفْعَالِ الْخَمْسَةِ", "fr": "les cinq verbes" },
+                { "ar": "الْمَبْنِيَّاتِ", "fr": "les invariables" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ مِنَ"
+            }
+          ],
+          "fr": "{ar|أَخَاكَ} : nom de {ar|إِنَّ}, à l'accusatif ; la marque de son accusatif est l'alif, en remplacement de la fatha, parce qu'il fait partie des cinq noms."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l06.practice-2#3",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|رَأَيْتُ إِخْوَتَكَ}, pourquoi la marque de {ar|إِخْوَتَكَ} n'est-elle pas l'alif ?" },
+      "choices": [
+        { "fr": "parce que c'est un pluriel, et non un singulier" },
+        { "fr": "parce que le nom n'est pas annexé" },
+        { "fr": "parce que le nom est au nominatif" }
+      ],
+      "answer": 0,
+      "explain": "Une condition des cinq noms manque : le nom doit être au singulier. {ar|إِخْوَةٌ} est un pluriel brisé : il prend la fatha, comme tout pluriel brisé à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l06.practice-2#4",
+      "type": "analysis",
+      "words": ["رَأَيْتُ", "إِخْوَتَكَ"],
+      "fr": "J'ai vu tes frères.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْأَلِفُ", "fr": "l'alif" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|إِخْوَتَكَ} : complément d'objet, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l06.practice-2#5",
+      "type": "spot",
+      "instruction": "Touche le mot dont la marque de l'accusatif est l'alif.",
+      "instructionAr": "عَيِّنِ الْكَلِمَةَ الَّتِي عَلَامَةُ نَصْبِهَا الْأَلِفُ.",
+      "words": ["رَأَيْتُ", "أَخَاكَ", "فِي", "الْمَسْجِدِ."],
+      "answers": [1],
+      "fr": "J'ai vu ton frère dans la mosquée.",
+      "explain": "{ar|أَخَاكَ} est l'un des cinq noms, annexé à {ar|كَ} : il prend l'alif à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l06.practice-2#6",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|رَأَيْتُ أَبَاكَ}, l'alif de {ar|أَبَاكَ} est la marque de l'accusatif." },
+      "answer": true,
+      "explain": "Oui : {ar|أَبَاكَ} est l'un des cinq noms, au singulier, non diminué et annexé à un mot autre que le yā' de « mon » (ici le pronom {ar|كَ})."
+    },
+    {
+      "id": "ajroumiya.l06.practice-2#7",
+      "type": "fill_gap",
+      "sentence": "رَأَيْتُ {0} فِي الْمَسْجِدِ.",
+      "fr": "J'ai vu ton père dans la mosquée.",
+      "gaps": [ { "answers": ["أَبَاكَ"] } ],
+      "options": ["أَبَاكَ", "أَبُوكَ", "أَبٌ"],
+      "explain": "{ar|أَبَاكَ} : l'un des cinq noms, à l'accusatif (complément d'objet), avec l'alif. {ar|أَبُوكَ} est au nominatif ; {ar|أَبٌ} ne veut pas dire « ton père »."
+    },
+    {
+      "id": "ajroumiya.l06.practice-2#8",
+      "type": "order",
+      "fr": "J'ai vu ton frère.",
+      "answers": [["رَأَيْتُ", "أَخَاكَ"]],
+      "punctuation": ".",
+      "explain": "Le verbe vient d'abord, puis son complément d'objet {ar|أَخَاكَ}, à l'accusatif."
+    }
+  ]
+}

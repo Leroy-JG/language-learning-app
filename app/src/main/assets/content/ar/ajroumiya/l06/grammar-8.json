@@ -1,0 +1,190 @@
+{
+  "id": "ajroumiya.l06.grammar-8",
+  "type": "grammar",
+  "title": "Le yā' : le duel et le pluriel masculin sain",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l06.grammar-8#1",
+      "type": "tip",
+      "title": "Le yā' à la place de la fatha",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quatrième marque : **le yā'**. Il remplace la fatha dans **deux endroits** : le duel et le pluriel masculin sain. Au nominatif, le duel prenait l'alif et le pluriel masculin sain le wāw (chapitre 5). À l'accusatif, tous deux prennent le yā'."
+        },
+        {
+          "type": "table",
+          "header": ["Le mot", "Au nominatif", "À l'accusatif"],
+          "rows": [
+            ["le duel", "{ar|الطَّالِبَانِ} (alif)", "{ar|الطَّالِبَيْنِ} (yā')"],
+            ["le pluriel masculin sain", "{ar|الْمُسْلِمُونَ} (wāw)", "{ar|الْمُسْلِمِينَ} (yā')"]
+          ]
+        },
+        {
+          "type": "example",
+          "ar": "إِنَّ الشَّيْخَيْنِ فِي الْمَسْجِدِ.",
+          "fr": "Certes, les deux cheikhs sont dans la mosquée."
+        },
+        {
+          "type": "example",
+          "ar": "إِنَّ الْمُسْلِمِينَ فِي الْمَسْجِدِ.",
+          "fr": "Certes, les musulmans sont dans la mosquée."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l06.grammar-8#2", "type": "present", "item": "p:ya-nasb" },
+    {
+      "id": "ajroumiya.l06.grammar-8#3",
+      "type": "analysis",
+      "words": ["إِنَّ", "الشَّيْخَيْنِ", "فِي", "الْمَسْجِدِ"],
+      "fr": "Certes, les deux cheikhs sont dans la mosquée.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمُ إِنَّ", "fr": "nom de {ar|إِنَّ}" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْيَاءُ", "fr": "le yā'" },
+                { "ar": "الْأَلِفُ", "fr": "l'alif" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةِ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            }
+          ],
+          "fr": "{ar|الشَّيْخَيْنِ} : nom de {ar|إِنَّ}, à l'accusatif ; la marque de son accusatif est le yā', en remplacement de la fatha."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l06.grammar-8#4",
+      "type": "analysis",
+      "words": ["إِنَّ", "الْمُسْلِمِينَ", "فِي", "الْمَسْجِدِ"],
+      "fr": "Certes, les musulmans sont dans la mosquée.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمُ إِنَّ", "fr": "nom de {ar|إِنَّ}" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْيَاءُ", "fr": "le yā'" },
+                { "ar": "الْوَاوُ", "fr": "le wāw" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةِ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            }
+          ],
+          "fr": "{ar|الْمُسْلِمِينَ} : nom de {ar|إِنَّ}, à l'accusatif ; la marque de son accusatif est le yā', en remplacement de la fatha."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l06.grammar-8#5",
+      "type": "question",
+      "prompt": { "fr": "À l'accusatif, quelle est la marque du duel ?" },
+      "choices": [ { "ar": "الْيَاءُ" }, { "ar": "الْأَلِفُ" }, { "ar": "الْكَسْرَةُ" } ],
+      "answer": 0,
+      "explain": "Le duel prend le yā' à l'accusatif. L'alif est sa marque du nominatif."
+    },
+    {
+      "id": "ajroumiya.l06.grammar-8#6",
+      "type": "sort",
+      "categories": [ { "fr": "au nominatif" }, { "fr": "à l'accusatif" } ],
+      "cards": [
+        { "ar": "الطَّالِبَانِ فِي الْفَصْلِ", "category": 0 },
+        { "ar": "إِنَّ الطَّالِبَيْنِ فِي الْفَصْلِ", "category": 1 },
+        { "ar": "الْمُسْلِمُونَ فِي الْمَسْجِدِ", "category": 0 },
+        { "ar": "إِنَّ الْمُسْلِمِينَ فِي الْمَسْجِدِ", "category": 1 },
+        { "ar": "الْمُجْتَهِدُونَ فِي الْمَدْرَسَةِ", "category": 0 },
+        { "ar": "إِنَّ الْمُجْتَهِدِينَ فِي الْمَدْرَسَةِ", "category": 1 }
+      ],
+      "instruction": "Le premier nom est à quel cas ?",
+      "explain": "Au nominatif, le duel prend l'alif et le pluriel masculin sain le wāw. Après {ar|إِنَّ}, tous deux sont à l'accusatif, avec le yā'."
+    },
+    {
+      "id": "ajroumiya.l06.grammar-8#7",
+      "type": "fill_gap",
+      "sentence": "إِنَّ {0} فِي الْمَسْجِدِ.",
+      "fr": "Certes, les musulmans sont dans la mosquée.",
+      "gaps": [ { "answers": ["الْمُسْلِمِينَ"] } ],
+      "options": ["الْمُسْلِمِينَ", "الْمُسْلِمُونَ", "الْمُسْلِمَانِ"],
+      "explain": "Après {ar|إِنَّ}, le pluriel masculin sain est à l'accusatif : {ar|الْمُسْلِمِينَ}, avec le yā'. {ar|الْمُسْلِمُونَ} est au nominatif ; {ar|الْمُسْلِمَانِ} est un duel."
+    },
+    {
+      "id": "ajroumiya.l06.grammar-8#8",
+      "type": "true_false",
+      "statement": { "fr": "À l'accusatif, le duel garde l'alif de son nominatif." },
+      "answer": false,
+      "explain": "Non : l'alif est la marque du nominatif du duel. À l'accusatif, il prend le yā'."
+    },
+    {
+      "id": "ajroumiya.l06.grammar-8#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Certes, les deux étudiants sont dans la classe.",
+      "answers": ["إِنَّ الطَّالِبَيْنِ فِي الْفَصْلِ"],
+      "explain": "{ar|الطَّالِبَيْنِ} est le nom de {ar|إِنَّ} : un duel à l'accusatif, avec le yā'."
+    }
+  ]
+}

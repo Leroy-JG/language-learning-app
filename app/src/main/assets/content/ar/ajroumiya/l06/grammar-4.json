@@ -1,0 +1,177 @@
+{
+  "id": "ajroumiya.l06.grammar-4",
+  "type": "grammar",
+  "title": "Le pluriel brisé",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l06.grammar-4#1",
+      "type": "tip",
+      "title": "Le pluriel brisé à l'accusatif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Deuxième endroit : le **pluriel brisé** ({ar|جَمْعُ التَّكْسِيرِ}), celui dont la forme du singulier change (chapitre 4). À l'accusatif, il prend lui aussi la fatha."
+        },
+        { "type": "example", "ar": "إِنَّ الْكُتُبَ مُفِيدَةٌ.", "fr": "Certes, les livres sont utiles." },
+        {
+          "type": "example",
+          "ar": "إِنَّ الْجَوَارِيَ فِي الْبَيْتِ.",
+          "fr": "Certes, les jeunes filles sont dans la maison."
+        },
+        {
+          "type": "paragraph",
+          "text": "{ar|الْجَوَارِي} est un pluriel brisé qui finit par un yā' après une kasra, comme {ar|الْقَاضِي} : sa fatha apparaît."
+        },
+        {
+          "type": "resume",
+          "ar": "الْكُتُبَ: اِسْمُ إِنَّ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ.",
+          "fr": "« Les livres » : nom de {ar|إِنَّ}, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l06.grammar-4#2",
+      "type": "analysis",
+      "words": ["إِنَّ", "الْكُتُبَ", "مُفِيدَةٌ"],
+      "fr": "Certes, les livres sont utiles.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمُ إِنَّ", "fr": "nom de {ar|إِنَّ}" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْكُتُبَ} : nom de {ar|إِنَّ}, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l06.grammar-4#3",
+      "type": "analysis",
+      "words": ["إِنَّ", "الْجَوَارِيَ", "فِي", "الْبَيْتِ"],
+      "fr": "Certes, les jeunes filles sont dans la maison.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمُ إِنَّ", "fr": "nom de {ar|إِنَّ}" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْجَوَارِيَ} : nom de {ar|إِنَّ}, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l06.grammar-4#4",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces noms est un pluriel brisé ?" },
+      "choices": [ { "ar": "كُتُبٌ" }, { "ar": "مُسْلِمَاتٌ" }, { "ar": "طَالِبَانِ" } ],
+      "answer": 0,
+      "explain": "{ar|كُتُبٌ} change la forme de son singulier {ar|كِتَابٌ} : c'est un pluriel brisé. {ar|مُسْلِمَاتٌ} est un pluriel féminin sain, {ar|طَالِبَانِ} un duel."
+    },
+    {
+      "id": "ajroumiya.l06.grammar-4#5",
+      "type": "sort",
+      "categories": [ { "fr": "au singulier" }, { "fr": "pluriel brisé" } ],
+      "cards": [
+        { "ar": "كِتَابٌ", "category": 0 },
+        { "ar": "كُتُبٌ", "category": 1 },
+        { "ar": "قَلَمٌ", "category": 0 },
+        { "ar": "أَقْلَامٌ", "category": 1 },
+        { "ar": "بَيْتٌ", "category": 0 },
+        { "ar": "بُيُوتٌ", "category": 1 }
+      ],
+      "instruction": "Ce nom est-il au singulier ou un pluriel brisé ?",
+      "instructionAr": "أَهٰذَا الِاسْمُ مُفْرَدٌ أَمْ جَمْعُ تَكْسِيرٍ؟",
+      "explain": "Dans un pluriel brisé, la forme du singulier change : {ar|كِتَابٌ} devient {ar|كُتُبٌ}, {ar|قَلَمٌ} devient {ar|أَقْلَامٌ}, {ar|بَيْتٌ} devient {ar|بُيُوتٌ}."
+    },
+    {
+      "id": "ajroumiya.l06.grammar-4#6",
+      "type": "fill_gap",
+      "sentence": "إِنَّ {0} مُفِيدَةٌ.",
+      "fr": "Les livres sont utiles.",
+      "gaps": [ { "answers": ["الْكُتُبَ"] } ],
+      "options": ["الْكُتُبَ", "الْكِتَابُ", "كِتَابَانِ"],
+      "explain": "Le sens demande un pluriel : {ar|الْكُتُبَ}, à l'accusatif après {ar|إِنَّ}. {ar|مُفِيدَةٌ} est au féminin singulier, comme pour un pluriel de choses."
+    },
+    {
+      "id": "ajroumiya.l06.grammar-4#7",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|إِنَّ الْجَوَارِيَ فِي الْبَيْتِ}, la fatha de {ar|الْجَوَارِيَ} est sous-entendue." },
+      "answer": false,
+      "explain": "Non : la fatha est légère sur le yā', elle apparaît. Elle n'apparaît pas, par exemple, sur un alif maqṣūra, comme dans {ar|مُوسَى}."
+    },
+    {
+      "id": "ajroumiya.l06.grammar-4#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Certes, les livres sont dans la maison.",
+      "answers": ["إِنَّ الْكُتُبَ فِي الْبَيْتِ"],
+      "explain": "{ar|الْكُتُبَ} est le nom de {ar|إِنَّ} : un pluriel brisé à l'accusatif."
+    }
+  ]
+}

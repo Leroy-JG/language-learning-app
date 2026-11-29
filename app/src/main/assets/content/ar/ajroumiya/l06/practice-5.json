@@ -1,0 +1,229 @@
+{
+  "id": "ajroumiya.l06.practice-5",
+  "type": "grammar",
+  "title": "Toutes les marques de l'accusatif",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l06.practice-5#1",
+      "type": "tip",
+      "title": "Le schéma du professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur termine par un schéma : **la fatha** est la marque de base, et **chacune des quatre autres** remplace la fatha pour une sorte de mots."
+        },
+        {
+          "type": "rappel",
+          "ar": "وَلِلنَّصْبِ خَمْسُ عَلَامَاتٍ: الْفَتْحَةُ، وَالْأَلِفُ، وَالْكَسْرَةُ، وَالْيَاءُ، وَحَذْفُ النُّونِ.",
+          "fr": "L'accusatif a cinq marques : la fatha, l'alif, la kasra, le yā' et la suppression du nūn."
+        },
+        {
+          "type": "table",
+          "header": ["La marque", "Elle marque l'accusatif…"],
+          "rows": [
+            [
+              "la fatha ({ar|الْفَتْحَةُ})",
+              "du nom au singulier, du pluriel brisé et du présent sans rien de collé"
+            ],
+            ["l'alif ({ar|الْأَلِفُ})", "des cinq noms"],
+            ["la kasra ({ar|الْكَسْرَةُ})", "du pluriel féminin sain"],
+            ["le yā' ({ar|الْيَاءُ})", "du duel et du pluriel masculin sain"],
+            ["la suppression du nūn ({ar|حَذْفُ النُّونِ})", "des cinq verbes"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l06.practice-5#2",
+      "type": "tip",
+      "title": "Du nominatif à l'accusatif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Compare avec le nominatif (chapitres 4 et 5) : pour chaque sorte de mot, voici la marque qui change."
+        },
+        {
+          "type": "table",
+          "header": ["La sorte de mot", "Au nominatif", "À l'accusatif"],
+          "rows": [
+            ["le nom au singulier, le pluriel brisé, le présent sans rien de collé", "la damma", "la fatha"],
+            ["le pluriel masculin sain", "le wāw", "le yā'"],
+            ["les cinq noms", "le wāw", "l'alif"],
+            ["le duel", "l'alif", "le yā'"],
+            ["le pluriel féminin sain", "la damma", "la kasra"],
+            ["les cinq verbes", "le maintien du nūn", "la suppression du nūn"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l06.practice-5#3",
+      "type": "sort",
+      "categories": [ { "fr": "la fatha" }, { "fr": "l'alif" }, { "fr": "le yā'" } ],
+      "cards": [
+        { "ar": "زَيْدًا", "category": 0 },
+        { "ar": "الْكُتُبَ", "category": 0 },
+        { "ar": "أَبَاكَ", "category": 1 },
+        { "ar": "فَاكَ", "category": 1 },
+        { "ar": "الطَّالِبَيْنِ", "category": 2 },
+        { "ar": "الْمُسْلِمِينَ", "category": 2 }
+      ],
+      "instruction": "Si ce mot est à l'accusatif, quelle est sa marque ?",
+      "instructionAr": "إِنْ كَانَتْ هٰذِهِ الْكَلِمَةُ مَنْصُوبَةً فَمَا عَلَامَةُ نَصْبِهَا؟",
+      "explain": "La fatha marque {ar|زَيْدًا} (nom au singulier) et {ar|الْكُتُبَ} (pluriel brisé). L'alif marque les cinq noms ({ar|أَبَاكَ}, {ar|فَاكَ}). Le yā' marque le duel et le pluriel masculin sain."
+    },
+    {
+      "id": "ajroumiya.l06.practice-5#4",
+      "type": "question",
+      "prompt": { "fr": "Combien de marques de l'accusatif sont des lettres ?" },
+      "choices": [ { "fr": "une" }, { "fr": "deux" }, { "fr": "trois" } ],
+      "answer": 1,
+      "explain": "Deux : l'alif et le yā'. La fatha et la kasra sont des voyelles, et la suppression du nūn est la disparition d'une lettre, non une lettre écrite."
+    },
+    {
+      "id": "ajroumiya.l06.practice-5#5",
+      "type": "analysis",
+      "words": ["رَأَيْتُ", "الْمُسْلِمِينَ"],
+      "fr": "J'ai vu les musulmans.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْيَاءُ", "fr": "le yā'" },
+                { "ar": "الْأَلِفُ", "fr": "l'alif" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةِ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            }
+          ],
+          "fr": "{ar|الْمُسْلِمِينَ} : complément d'objet, à l'accusatif ; la marque de son accusatif est le yā', en remplacement de la fatha."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l06.practice-5#6",
+      "type": "sort",
+      "categories": [ { "fr": "la kasra" }, { "fr": "la suppression du nūn" } ],
+      "cards": [
+        { "ar": "الْمُسْلِمَاتِ", "category": 0 },
+        { "ar": "لَنْ يَكْتُبُوا", "category": 1 },
+        { "ar": "الطَّالِبَاتِ", "category": 0 },
+        { "ar": "لَنْ تَكْتُبِي", "category": 1 }
+      ],
+      "instruction": "Quelle est la marque de l'accusatif de ce mot ?",
+      "instructionAr": "مَا عَلَامَةُ نَصْبِ هٰذِهِ الْكَلِمَةِ؟",
+      "explain": "La kasra marque le pluriel féminin sain ({ar|الْمُسْلِمَاتِ}, {ar|الطَّالِبَاتِ}). La suppression du nūn marque les cinq verbes ({ar|يَكْتُبُوا}, {ar|تَكْتُبِي})."
+    },
+    {
+      "id": "ajroumiya.l06.practice-5#7",
+      "type": "analysis",
+      "words": ["أَنْتِ", "لَنْ", "تَذْهَبِي", "إِلَى", "الْمَدْرَسَةِ"],
+      "fr": "Toi (une femme), tu n'iras pas à l'école.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "اِسْمٌ", "fr": "nom" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْزُومٌ", "fr": "jussif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "الْأَفْعَالِ الْخَمْسَةِ", "fr": "les cinq verbes" },
+                { "ar": "الْأَسْمَاءِ الْخَمْسَةِ", "fr": "les cinq noms" },
+                { "ar": "الْمَبْنِيَّاتِ", "fr": "les invariables" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ مِنَ"
+            }
+          ],
+          "fr": "{ar|تَذْهَبِي} : verbe au présent, à l'accusatif ; la marque de son accusatif est la suppression du nūn, parce qu'il fait partie des cinq verbes."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l06.practice-5#8",
+      "type": "spot",
+      "instruction": "Touche le mot dont la marque de l'accusatif est le yā'.",
+      "instructionAr": "عَيِّنِ الْكَلِمَةَ الَّتِي عَلَامَةُ نَصْبِهَا الْيَاءُ.",
+      "words": ["إِنَّ", "الْمُسْلِمِينَ", "وَالْمُسْلِمَاتِ", "فِي", "الْمَسْجِدِ."],
+      "answers": [1],
+      "fr": "Certes, les musulmans et les musulmanes sont dans la mosquée.",
+      "explain": "{ar|الْمُسْلِمِينَ} est un pluriel masculin sain : yā' à l'accusatif. {ar|وَالْمُسْلِمَاتِ} est un pluriel féminin sain : sa marque est la kasra."
+    },
+    {
+      "id": "ajroumiya.l06.practice-5#9",
+      "type": "true_false",
+      "statement": { "fr": "Le pluriel brisé prend le yā' à l'accusatif." },
+      "answer": false,
+      "explain": "Non : le pluriel brisé prend la fatha. Le yā' marque le duel et le pluriel masculin sain."
+    },
+    {
+      "id": "ajroumiya.l06.practice-5#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "la kasra (la marque de l'accusatif du pluriel féminin sain)",
+      "answers": ["الْكَسْرَةُ", "كَسْرَةٌ"],
+      "explain": "{ar|الْكَسْرَةُ} : la kasra remplace la fatha dans le pluriel féminin sain."
+    }
+  ]
+}

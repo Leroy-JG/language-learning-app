@@ -291,6 +291,21 @@ CONSIGNES = {
     "Au nominatif, ce nom prend-il la damma ou le wāw ?": "أَعَلَامَةُ رَفْعِ هٰذَا الِاسْمِ الضَّمَّةُ أَمِ الْوَاوُ؟",
     "Cette condition est-elle générale ou particulière ?": "أَهٰذَا الشَّرْطُ عَامٌّ أَمْ خَاصٌّ؟",
     "Pronom sujet ou marque du nominatif ?": "أَضَمِيرُ فَاعِلٍ هٰذَا أَمْ عَلَامَةُ إِعْرَابٍ؟",
+    # ---- Al-Ajroumiya, chapitre 6 : les marques de l'accusatif
+    "Touche le mot à l'accusatif.": "عَيِّنِ الْكَلِمَةَ الْمَنْصُوبَةَ.",
+    "Touche le mot dont la marque de l'accusatif est l'alif.": "عَيِّنِ الْكَلِمَةَ الَّتِي عَلَامَةُ نَصْبِهَا الْأَلِفُ.",
+    "Touche le mot dont la marque de l'accusatif est la kasra.": "عَيِّنِ الْكَلِمَةَ الَّتِي عَلَامَةُ نَصْبِهَا الْكَسْرَةُ.",
+    "Touche le mot dont la marque de l'accusatif est le yā'.": "عَيِّنِ الْكَلِمَةَ الَّتِي عَلَامَةُ نَصْبِهَا الْيَاءُ.",
+    "Touche le verbe dont la marque de l'accusatif est la suppression du nūn.": "عَيِّنِ الْفِعْلَ الَّذِي عَلَامَةُ نَصْبِهِ حَذْفُ النُّونِ.",
+    "Touche le duel.": "عَيِّنِ الْمُثَنَّى.",
+    "Duel ou pluriel masculin sain ?": "أَمُثَنًّى هٰذَا أَمْ جَمْعُ الْمُذَكَّرِ السَّالِمِ؟",
+    "Ce nom est-il au singulier ou un pluriel brisé ?": "أَهٰذَا الِاسْمُ مُفْرَدٌ أَمْ جَمْعُ تَكْسِيرٍ؟",
+    "Ce nom est-il au nominatif ou à l'accusatif ?": "أَهٰذَا الِاسْمُ مَرْفُوعٌ أَمْ مَنْصُوبٌ؟",
+    "Ce verbe est-il au nominatif ou à l'accusatif ?": "أَهٰذَا الْفِعْلُ مَرْفُوعٌ أَمْ مَنْصُوبٌ؟",
+    "Où la fatha marque-t-elle l'accusatif ?": "فِي أَيِّ مَوْضِعٍ تَكُونُ الْفَتْحَةُ عَلَامَةً لِلنَّصْبِ؟",
+    "Quelle est la marque de l'accusatif de ce mot ?": "مَا عَلَامَةُ نَصْبِ هٰذِهِ الْكَلِمَةِ؟",
+    "Ce verbe est à l'accusatif : quelle est sa marque ?": "هٰذَا الْفِعْلُ مَنْصُوبٌ، فَمَا عَلَامَةُ نَصْبِهِ؟",
+    "Si ce mot est à l'accusatif, quelle est sa marque ?": "إِنْ كَانَتْ هٰذِهِ الْكَلِمَةُ مَنْصُوبَةً فَمَا عَلَامَةُ نَصْبِهَا؟",
 }
 
 # Une consigne dont le terme arabe n'est enseigné qu'à partir d'un chapitre n'est écrite qu'à partir de celui-ci.

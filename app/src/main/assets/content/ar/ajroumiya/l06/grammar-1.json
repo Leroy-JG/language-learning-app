@@ -1,0 +1,117 @@
+{
+  "id": "ajroumiya.l06.grammar-1",
+  "type": "grammar",
+  "title": "Les cinq marques de l'accusatif",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l06.grammar-1#1",
+      "type": "tip",
+      "title": "Une marque de base, quatre de remplacement",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Après le nominatif, le livre passe à **l'accusatif** ({ar|النَّصْبُ}). Il commence par donner **toutes ses marques** d'un coup. Ensuite, le professeur les prend une par une, avec un exemple pour chacune."
+        },
+        {
+          "type": "table",
+          "header": ["La marque", "L'exemple du professeur", "Le mot", "Le sens de l'exemple"],
+          "rows": [
+            [
+              "la fatha ({ar|الْفَتْحَةُ})",
+              "{ar|إِنَّ زَيْدًا فِي الْفَصْلِ}",
+              "{ar|زَيْدًا}",
+              "Certes, Zayd est dans la classe."
+            ],
+            [
+              "l'alif ({ar|الْأَلِفُ})",
+              "{ar|إِنَّ أَبَاكَ فِي الْبَيْتِ}",
+              "{ar|أَبَاكَ}",
+              "Certes, ton père est dans la maison."
+            ],
+            [
+              "la kasra ({ar|الْكَسْرَةُ})",
+              "{ar|إِنَّ الْمُسْلِمَاتِ فِي الْمَسْجِدِ}",
+              "{ar|الْمُسْلِمَاتِ}",
+              "Certes, les musulmanes sont dans la mosquée."
+            ],
+            [
+              "le yā' ({ar|الْيَاءُ})",
+              "{ar|إِنَّ الْمُسْلِمِينَ فِي الْمَسْجِدِ}",
+              "{ar|الْمُسْلِمِينَ}",
+              "Certes, les musulmans sont dans la mosquée."
+            ],
+            [
+              "la suppression du nūn ({ar|حَذْفُ النُّونِ})",
+              "{ar|الطُّلَّابُ لَنْ يَفْشَلُوا}",
+              "{ar|يَفْشَلُوا}",
+              "Les étudiants n'échoueront pas."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "La fatha est la marque de base de l'accusatif. Les quatre autres sont des marques de remplacement : elles prennent la place de la fatha pour certains mots."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l06.grammar-1#2", "type": "present", "item": "p:nasb-alamat" },
+    {
+      "id": "ajroumiya.l06.grammar-1#3",
+      "type": "question",
+      "prompt": { "fr": "Combien de marques de remplacement l'accusatif a-t-il ?" },
+      "choices": [ { "fr": "une" }, { "fr": "trois" }, { "fr": "quatre" } ],
+      "answer": 2,
+      "explain": "Quatre : l'alif, la kasra, le yā' et la suppression du nūn. La cinquième marque, la fatha, est la marque de base."
+    },
+    {
+      "id": "ajroumiya.l06.grammar-1#4",
+      "type": "sort",
+      "categories": [ { "fr": "la fatha (marque de base)" }, { "fr": "une marque de remplacement" } ],
+      "cards": [
+        { "ar": "زَيْدًا", "category": 0 },
+        { "ar": "أَبَاكَ", "category": 1 },
+        { "ar": "كِتَابًا", "category": 0 },
+        { "ar": "الْمُسْلِمَاتِ", "category": 1 },
+        { "ar": "الْمُسْلِمِينَ", "category": 1 },
+        { "ar": "الْمُدَرِّسَ", "category": 0 }
+      ],
+      "instruction": "Si ce mot est à l'accusatif, quelle est sa marque ?",
+      "instructionAr": "إِنْ كَانَتْ هٰذِهِ الْكَلِمَةُ مَنْصُوبَةً فَمَا عَلَامَةُ نَصْبِهَا؟",
+      "explain": "Un nom au singulier ordinaire ({ar|زَيْدًا}, {ar|كِتَابًا}, {ar|الْمُدَرِّسَ}) prend la fatha, la marque de base. {ar|أَبَاكَ} prend l'alif, {ar|الْمُسْلِمَاتِ} la kasra et {ar|الْمُسْلِمِينَ} le yā' : ce sont des marques de remplacement."
+    },
+    {
+      "id": "ajroumiya.l06.grammar-1#5",
+      "type": "true_false",
+      "statement": { "fr": "La fatha est la seule marque de base de l'accusatif." },
+      "answer": true,
+      "explain": "Oui : les quatre autres marques sont des marques de remplacement."
+    },
+    {
+      "id": "ajroumiya.l06.grammar-1#6",
+      "type": "fill_gap",
+      "sentence": "لِلنَّصْبِ {0} عَلَامَاتٍ.",
+      "fr": "L'accusatif a cinq marques.",
+      "gaps": [ { "answers": ["خَمْسُ"] } ],
+      "options": ["خَمْسُ", "أَرْبَعُ", "ثَلَاثُ"],
+      "explain": "Le livre dit : {ar|وَلِلنَّصْبِ خَمْسُ عَلَامَاتٍ}. Le nominatif, lui, en a quatre ({ar|أَرْبَعُ})."
+    },
+    {
+      "id": "ajroumiya.l06.grammar-1#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "la fatha (la marque de base de l'accusatif)",
+      "answers": ["الْفَتْحَةُ", "فَتْحَةٌ"],
+      "explain": "{ar|الْفَتْحَةُ} : la fatha, la marque de base de l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l06.grammar-1#8",
+      "type": "order",
+      "fr": "Et l'accusatif a cinq marques.",
+      "answers": [["وَلِلنَّصْبِ", "خَمْسُ", "عَلَامَاتٍ"]],
+      "explain": "Voici le début de la phrase du livre : {ar|وَلِلنَّصْبِ خَمْسُ عَلَامَاتٍ}."
+    }
+  ]
+}

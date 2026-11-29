@@ -1,0 +1,245 @@
+{
+  "id": "ajroumiya.l06.practice-1",
+  "type": "grammar",
+  "title": "Analyser : la fatha",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l06.practice-1#1",
+      "type": "analysis",
+      "words": ["إِنَّ", "الطُّلَّابَ", "فِي", "الْفَصْلِ"],
+      "fr": "Certes, les étudiants sont dans la classe.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمُ إِنَّ", "fr": "nom de {ar|إِنَّ}" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الطُّلَّابَ} : nom de {ar|إِنَّ}, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l06.practice-1#2",
+      "type": "analysis",
+      "words": ["إِنَّ", "لَيْلَى", "جَالِسَةٌ"],
+      "fr": "Certes, Layla est assise.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمُ إِنَّ", "fr": "nom de {ar|إِنَّ}" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" }, { "ar": "الظَّاهِرَةُ", "fr": "apparente" } ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "سَبَبُ التَّقْدِيرِ", "fr": "la cause du sous-entendu" },
+              "choices": [
+                { "ar": "التَّعَذُّرُ", "fr": "l'impossibilité" },
+                { "ar": "الثِّقَلُ", "fr": "la lourdeur" },
+                {
+                  "ar": "اشْتِغَالُ الْمَحَلِّ بِالْحَرَكَةِ الْمُنَاسِبَةِ",
+                  "fr": "la place est occupée par la voyelle qui convient"
+                }
+              ],
+              "answer": 0,
+              "lead": "مَنَعَ مِنْ ظُهُورِهَا"
+            }
+          ],
+          "fr": "{ar|لَيْلَى} : nom de {ar|إِنَّ}, à l'accusatif ; la marque de son accusatif est la fatha sous-entendue, dont l'impossibilité empêche l'apparition."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l06.practice-1#3",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|إِنَّ زَيْدًا قَائِمٌ}, quelle est la fonction de {ar|زَيْدًا} ?" },
+      "choices": [ { "ar": "اِسْمُ إِنَّ" }, { "ar": "خَبَرٌ" }, { "ar": "مُبْتَدَأٌ" } ],
+      "answer": 0,
+      "explain": "{ar|زَيْدًا} est le nom de {ar|إِنَّ}, à l'accusatif. Le prédicat est {ar|قَائِمٌ}, au nominatif."
+    },
+    {
+      "id": "ajroumiya.l06.practice-1#4",
+      "type": "analysis",
+      "words": ["ضَرَبْتُ", "زَيْدًا"],
+      "fr": "J'ai frappé Zayd.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|زَيْدًا} : complément d'objet, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l06.practice-1#5",
+      "type": "analysis",
+      "words": ["لَنْ", "يَنْجَحَ", "زَيْدٌ"],
+      "fr": "Zayd ne réussira pas.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "اِسْمٌ", "fr": "nom" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْزُومٌ", "fr": "jussif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "السُّكُونُ", "fr": "le sukūn" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|يَنْجَحَ} : verbe au présent, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l06.practice-1#6",
+      "type": "true_false",
+      "statement": {
+        "fr": "Dans {ar|لَنْ يَسْعَى زَيْدٌ}, la fatha de {ar|يَسْعَى} est sous-entendue à cause de l'impossibilité."
+      },
+      "answer": true,
+      "explain": "Oui : le verbe finit par un alif maqṣūra, qui ne peut pas porter la fatha."
+    },
+    {
+      "id": "ajroumiya.l06.practice-1#7",
+      "type": "spot",
+      "instruction": "Touche le mot à l'accusatif.",
+      "instructionAr": "عَيِّنِ الْكَلِمَةَ الْمَنْصُوبَةَ.",
+      "words": ["قَرَأَ", "الطَّالِبُ", "الْكِتَابَ."],
+      "answers": [2],
+      "fr": "L'étudiant a lu le livre.",
+      "explain": "{ar|الْكِتَابَ} est le complément d'objet : il est à l'accusatif. {ar|الطَّالِبُ} est le sujet, au nominatif."
+    },
+    {
+      "id": "ajroumiya.l06.practice-1#8",
+      "type": "order",
+      "fr": "Certes, les étudiants sont dans la classe.",
+      "answers": [["إِنَّ", "الطُّلَّابَ", "فِي", "الْفَصْلِ"]],
+      "punctuation": ".",
+      "explain": "{ar|إِنَّ} est suivie de son nom, {ar|الطُّلَّابَ}, à l'accusatif."
+    }
+  ]
+}

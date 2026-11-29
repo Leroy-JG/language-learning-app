@@ -228,7 +228,8 @@ Observé dans les PDF (même moule que « Introduction au sarf » : `docs/sarf1-
 | 3 | `l03` | **écrit** (15 activités, 133 écrans ; 10 mots et 9 phrases en cartes ; premier chapitre à utiliser l'écran « analyse », 15 écrans ; 5 formules arabes ajoutées) | `docs/sources-ajroumiya-lecon-3.md` |
 | 4 | `l04` | **écrit** (11 activités, 91 écrans plus un bilan de 15 ; 3 mots et 5 phrases en cartes ; 15 écrans « analyse » ; aucun code nouveau ; 4 formules arabes ajoutées) | `docs/sources-ajroumiya-lecon-4.md` |
 | 5 | `l05` | **écrit** (15 activités, 147 écrans plus un bilan de 16 ; 7 mots et 7 phrases en cartes ; 21 écrans « analyse » ; aucun code nouveau ; 9 formules arabes ajoutées) | `docs/sources-ajroumiya-lecon-5.md` |
-| 6 à 9 | `l06` à `l09` | à faire | `docs/sources-ajroumiya-lecon-N.md` |
+| 6 | `l06` | **écrit** (17 activités, 146 écrans plus un bilan de 16 ; 3 mots et 6 phrases de matn en cartes ; 35 écrans « analyse » ; aucun code nouveau ; 14 formules arabes ajoutées) | `docs/sources-ajroumiya-lecon-6.md` |
+| 7 à 9 | `l07` à `l09` | à faire | `docs/sources-ajroumiya-lecon-N.md` |
 | Révision 1 | `r01` | à faire | |
 | 10 à 19 | `l10` à `l19` | à faire | |
 | Révision 2 | `r02` | à faire | |

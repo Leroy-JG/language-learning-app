@@ -1,0 +1,234 @@
+{
+  "id": "ajroumiya.l06.grammar-3",
+  "type": "grammar",
+  "title": "Le nom au singulier",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l06.grammar-3#1",
+      "type": "tip",
+      "title": "Le nom au singulier à l'accusatif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Premier endroit : le **nom au singulier** ({ar|الِاسْمُ الْمُفْرَدُ}). Comme au chapitre 4, « singulier » s'oppose au duel et au pluriel. Le professeur emploie la particule {ar|إِنَّ} : le nom qui la suit, son **nom** ({ar|اِسْمُ إِنَّ}), est à l'accusatif."
+        },
+        { "type": "example", "ar": "إِنَّ زَيْدًا قَائِمٌ.", "fr": "Certes, Zayd est debout." },
+        { "type": "example", "ar": "إِنَّ الْقَاضِيَ فِي الْمَحْكَمَةِ.", "fr": "Certes, le juge est au tribunal." },
+        { "type": "example", "ar": "إِنَّ مُوسَى جَالِسٌ.", "fr": "Certes, Moïse est assis." },
+        { "type": "paragraph", "text": "Voici l'analyse de {ar|زَيْدًا} par le professeur." },
+        {
+          "type": "resume",
+          "ar": "زَيْدًا: اِسْمُ إِنَّ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ.",
+          "fr": "« Zayd » : nom de {ar|إِنَّ}, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l06.grammar-3#2",
+      "type": "analysis",
+      "words": ["إِنَّ", "زَيْدًا", "قَائِمٌ"],
+      "fr": "Certes, Zayd est debout.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمُ إِنَّ", "fr": "nom de {ar|إِنَّ}" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|زَيْدًا} : nom de {ar|إِنَّ}, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l06.grammar-3#3",
+      "type": "tip",
+      "title": "Quand la fatha n'apparaît pas",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le nom {ar|الْقَاضِي} finit par un yā' après une kasra. À l'accusatif, sa fatha **apparaît**, parce que la fatha est légère (au chapitre 3, c'étaient la damma et la kasra qui étaient lourdes sur ce yā'). Le nom {ar|مُوسَى} finit par un alif maqṣūra : sa fatha ne peut pas apparaître, à cause de **l'impossibilité**."
+        },
+        {
+          "type": "resume",
+          "ar": "مُوسَى: اِسْمُ إِنَّ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الْمُقَدَّرَةُ مَنَعَ مِنْ ظُهُورِهَا التَّعَذُّرُ.",
+          "fr": "« Moïse » : nom de {ar|إِنَّ}, à l'accusatif ; la marque de son accusatif est la fatha sous-entendue, dont l'impossibilité empêche l'apparition."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l06.grammar-3#4",
+      "type": "analysis",
+      "words": ["إِنَّ", "الْقَاضِيَ", "فِي", "الْمَحْكَمَةِ"],
+      "fr": "Certes, le juge est au tribunal.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمُ إِنَّ", "fr": "nom de {ar|إِنَّ}" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْقَاضِيَ} : nom de {ar|إِنَّ}, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l06.grammar-3#5",
+      "type": "analysis",
+      "words": ["إِنَّ", "مُوسَى", "جَالِسٌ"],
+      "fr": "Certes, Moïse est assis.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمُ إِنَّ", "fr": "nom de {ar|إِنَّ}" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" }, { "ar": "الظَّاهِرَةُ", "fr": "apparente" } ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "سَبَبُ التَّقْدِيرِ", "fr": "la cause du sous-entendu" },
+              "choices": [
+                { "ar": "التَّعَذُّرُ", "fr": "l'impossibilité" },
+                { "ar": "الثِّقَلُ", "fr": "la lourdeur" },
+                {
+                  "ar": "اشْتِغَالُ الْمَحَلِّ بِالْحَرَكَةِ الْمُنَاسِبَةِ",
+                  "fr": "la place est occupée par la voyelle qui convient"
+                }
+              ],
+              "answer": 0,
+              "lead": "مَنَعَ مِنْ ظُهُورِهَا"
+            }
+          ],
+          "fr": "{ar|مُوسَى} : nom de {ar|إِنَّ}, à l'accusatif ; la marque de son accusatif est la fatha sous-entendue, dont l'impossibilité empêche l'apparition."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l06.grammar-3#6",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi la fatha de {ar|مُوسَى} n'apparaît-elle pas ?" },
+      "choices": [
+        { "fr": "à cause de l'impossibilité : le nom finit par un alif maqṣūra" },
+        { "fr": "à cause de la lourdeur" },
+        { "fr": "à cause de la convenance" }
+      ],
+      "answer": 0,
+      "explain": "{ar|مُوسَى} finit par un alif maqṣūra : aucune voyelle ne peut le porter. C'est l'impossibilité ({ar|التَّعَذُّرُ}), comme au chapitre 3."
+    },
+    {
+      "id": "ajroumiya.l06.grammar-3#7",
+      "type": "sort",
+      "categories": [ { "fr": "apparente" }, { "fr": "sous-entendue" } ],
+      "cards": [
+        { "ar": "إِنَّ زَيْدًا قَائِمٌ", "category": 0 },
+        { "ar": "إِنَّ مُوسَى جَالِسٌ", "category": 1 },
+        { "ar": "إِنَّ الْقَاضِيَ جَالِسٌ", "category": 0 },
+        { "ar": "إِنَّ لَيْلَى قَائِمَةٌ", "category": 1 },
+        { "ar": "إِنَّ الْفَتَى قَائِمٌ", "category": 1 },
+        { "ar": "إِنَّ الْمُدَرِّسَ قَائِمٌ", "category": 0 }
+      ],
+      "instruction": "Après {ar|إِنَّ}, la fatha de ce nom est-elle apparente ou sous-entendue ?",
+      "explain": "Ici, la fatha est sous-entendue quand le nom finit par un alif maqṣūra ({ar|مُوسَى}, {ar|لَيْلَى}, {ar|الْفَتَى}) : c'est l'impossibilité. Elle apparaît dans les autres noms, y compris {ar|الْقَاضِيَ}."
+    },
+    {
+      "id": "ajroumiya.l06.grammar-3#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Certes, le juge est assis.",
+      "answers": ["إِنَّ الْقَاضِيَ جَالِسٌ", "إِنَّ الْقَاضِيَ قَاعِدٌ"],
+      "explain": "{ar|الْقَاضِيَ} est le nom de {ar|إِنَّ} : il est à l'accusatif."
+    }
+  ]
+}
