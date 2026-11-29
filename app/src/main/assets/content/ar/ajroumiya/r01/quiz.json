@@ -27,9 +27,9 @@
     {
       "id": "ajroumiya.r01.quiz#3",
       "type": "true_false",
-      "statement": { "fr": "Les cinq noms perdent leur wāw quand ils sont annexés au yā' de « mon »." },
-      "answer": true,
-      "explain": "Oui : {ar|أَخِي} et {ar|أَبِي} prennent la marque de base, sous-entendue."
+      "statement": { "fr": "Le duel prend la damma au nominatif." },
+      "answer": false,
+      "explain": "Non : au nominatif, le duel prend l'alif."
     },
     {
       "id": "ajroumiya.r01.quiz#4",
@@ -52,10 +52,10 @@
       "type": "typing",
       "ask": "gap",
       "sentence": "{0} فِي الْمَدْرَسَةِ.",
-      "answers": ["الطَّالِبَاتُ", "طَالِبَاتٌ"],
+      "answers": ["الطَّالِبَاتُ"],
       "fr": "Les étudiantes sont à l'école.",
-      "hint": "Écris le pluriel féminin sain de {ar|طَالِبَةٌ}.",
-      "explain": "{ar|طَالِبَةٌ} fait {ar|طَالِبَاتٌ}."
+      "hint": "Écris le pluriel féminin sain de {ar|طَالِبَةٌ}, avec l'article, au nominatif.",
+      "explain": "{ar|طَالِبَةٌ} fait {ar|طَالِبَاتٌ} ; « les étudiantes » est défini : {ar|الطَّالِبَاتُ}, au nominatif (sujet)."
     },
     {
       "id": "ajroumiya.r01.quiz#6",
@@ -68,31 +68,53 @@
     },
     {
       "id": "ajroumiya.r01.quiz#7",
+      "type": "question",
+      "prompt": { "fr": "Laquelle de ces phrases est juste ? (Certes, les musulmans sont dans la mosquée.)" },
+      "choices": [
+        { "ar": "إِنَّ الْمُسْلِمِينَ فِي الْمَسْجِدِ" },
+        { "ar": "إِنَّ الْمُسْلِمُونَ فِي الْمَسْجِدِ" },
+        { "ar": "إِنَّ الْمُسْلِمَانِ فِي الْمَسْجِدِ" }
+      ],
+      "answer": 0,
+      "explain": "Après {ar|إِنَّ}, le pluriel masculin sain est à l'accusatif : {ar|الْمُسْلِمِينَ}, avec le yā'. {ar|الْمُسْلِمُونَ} est au nominatif et {ar|الْمُسْلِمَانِ} est un duel."
+    },
+    {
+      "id": "ajroumiya.r01.quiz#8",
       "type": "typing",
       "ask": "fr",
       "fr": "Certes, ton père est dans la mosquée.",
       "answers": ["إِنَّ أَبَاكَ فِي الْمَسْجِدِ"],
-      "explain": "{ar|أَبَاكَ} est le nom de {ar|إِنَّ} : l'un des cinq noms, à l'accusatif, avec l'alif."
-    },
-    {
-      "id": "ajroumiya.r01.quiz#8",
-      "type": "true_false",
-      "statement": { "fr": "Dans {ar|إِنَّ الْفَتَى قَائِمٌ}, la fatha de {ar|الْفَتَى} n'apparaît pas." },
-      "answer": true,
-      "explain": "Oui : {ar|الْفَتَى} finit par un alif maqṣūra, qui ne peut pas porter la fatha (l'impossibilité)."
+      "explain": "{ar|أَبَاكَ} est le nom de {ar|إِنَّ} : l'un des cinq noms, à l'accusatif, avec l'alif.",
+      "hint": "Utilise {ar|أَبٌ} et {ar|مَسْجِدٌ}."
     },
     {
       "id": "ajroumiya.r01.quiz#9",
-      "type": "spot",
-      "instruction": "Touche le mot dont la marque du génitif est le yā'.",
-      "instructionAr": "عَيِّنِ الْكَلِمَةَ الَّتِي عَلَامَةُ جَرِّهَا الْيَاءُ.",
-      "words": ["سَلَّمْتُ", "عَلَى", "الْمُجْتَهِدِينَ", "فِي", "الْفَصْلِ."],
-      "answers": [2],
-      "fr": "J'ai salué les élèves appliqués dans la classe.",
-      "explain": "{ar|الْمُجْتَهِدِينَ} est un pluriel masculin sain : le yā'. {ar|الْفَصْلِ} est un nom au singulier avec l'article : la kasra."
+      "type": "true_false",
+      "statement": { "fr": "Les cinq noms perdent leur wāw quand ils sont annexés au yā' de « mon »." },
+      "answer": true,
+      "explain": "Oui : {ar|أَخِي} et {ar|أَبِي} prennent la marque de base, sous-entendue."
     },
     {
       "id": "ajroumiya.r01.quiz#10",
+      "type": "spot",
+      "instruction": "Touche les mots au génitif.",
+      "instructionAr": "عَيِّنِ الْكَلِمَاتِ الْمَجْرُورَةَ.",
+      "words": ["سَلَّمْتُ", "عَلَى", "أَبِيكَ", "وَعَلَى", "أَحْمَدَ."],
+      "answers": [2, 4],
+      "fr": "J'ai salué ton père et Aḥmad.",
+      "explain": "{ar|أَبِيكَ} est au génitif avec le yā' (un des cinq noms) et {ar|أَحْمَدَ}, qui ne prend pas le tanwin, avec la fatha."
+    },
+    {
+      "id": "ajroumiya.r01.quiz#11",
+      "type": "question",
+      "prompt": { "ar": "مَا عَلَامَةُ الْخَفْضِ فِي جَمْعِ الْمُؤَنَّثِ السَّالِمِ؟" },
+      "choices": [ { "ar": "الْكَسْرَةُ" }, { "ar": "الْيَاءُ" }, { "ar": "الْفَتْحَةُ" } ],
+      "answer": 0,
+      "hint": "Quelle est la marque du génitif dans le pluriel féminin sain ?",
+      "explain": "La kasra, la marque de base du génitif. Le yā' est la marque du duel et du pluriel masculin sain."
+    },
+    {
+      "id": "ajroumiya.r01.quiz#12",
       "type": "question",
       "prompt": { "fr": "Avec l'article, un nom diptote prend quelle marque au génitif ?" },
       "choices": [ { "fr": "la kasra" }, { "fr": "la fatha" }, { "fr": "le yā'" } ],
@@ -100,17 +122,17 @@
       "explain": "Avec l'article, le diptote reprend la kasra : {ar|فِي الْمَسَاجِدِ}. Il ne garde la fatha que sans article ni annexion."
     },
     {
-      "id": "ajroumiya.r01.quiz#11",
+      "id": "ajroumiya.r01.quiz#13",
       "type": "true_false",
-      "statement": { "fr": "{ar|أَرْمَلٌ} est diptote." },
+      "statement": { "fr": "{ar|مَدَارِسُ} est diptote à cause de deux raisons." },
       "answer": false,
-      "explain": "Non : son féminin se fait avec {ar|ة} ({ar|أَرْمَلَةٌ}) : il garde le tanwin."
+      "explain": "Non : une seule raison suffit ici, la forme limite du pluriel brisé. {ar|زَيْنَبُ}, lui, en a deux : le nom propre et le féminin."
     },
     {
-      "id": "ajroumiya.r01.quiz#12",
+      "id": "ajroumiya.r01.quiz#14",
       "type": "analysis",
-      "words": ["لَمْ", "يَخْرُجْ", "زَيْدٌ"],
-      "fr": "Zayd n'est pas sorti.",
+      "words": ["إِنَّ", "الطَّالِبَاتِ", "فِي", "الْفَصْلِ"],
+      "fr": "Les élèves (filles) sont dans la classe.",
       "targets": [
         {
           "word": 1,
@@ -118,66 +140,58 @@
             {
               "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
               "choices": [
-                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
-                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
-                { "ar": "اِسْمٌ", "fr": "nom" }
+                { "ar": "اِسْمُ إِنَّ", "fr": "nom de {ar|إِنَّ}" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
               ],
               "answer": 0
             },
             {
               "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
               "choices": [
-                { "ar": "مَجْزُومٌ", "fr": "jussif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
                 { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
-                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
               ],
               "answer": 0
             },
             {
               "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
               "choices": [
-                { "ar": "السُّكُونُ", "fr": "le sukūn" },
-                { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" },
-                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" }
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
               ],
               "answer": 0,
-              "lead": "وَعَلَامَةُ جَزْمِهِ"
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةِ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
             }
           ],
-          "fr": "{ar|يَخْرُجْ} : verbe au présent, au jussif ; la marque de son jussif est le sukūn."
+          "fr": "{ar|الطَّالِبَاتِ} : nom de {ar|إِنَّ}, à l'accusatif ; la marque de son accusatif est la kasra apparente, en remplacement de la fatha."
         }
       ]
     },
     {
-      "id": "ajroumiya.r01.quiz#13",
-      "type": "question",
-      "prompt": { "fr": "Pourquoi {ar|مَصَابِيحُ} n'a-t-il pas de tanwin ?" },
-      "choices": [
-        { "fr": "C'est un pluriel brisé de la forme limite" },
-        { "fr": "C'est un nom propre étranger" },
-        { "fr": "Il se termine par un alif et un nūn" }
-      ],
-      "answer": 0,
-      "explain": "{ar|مَصَابِيحُ} : après l'alif viennent trois lettres dont celle du milieu ({ar|ي}) n'a pas de voyelle : la forme limite."
-    },
-    {
-      "id": "ajroumiya.r01.quiz#14",
-      "type": "question",
-      "prompt": { "fr": "Quelle est la marque du jussif de {ar|يَدْعُو} après {ar|لَمْ} ?" },
-      "choices": [
-        { "fr": "la suppression de la lettre défectueuse" },
-        { "fr": "le sukūn" },
-        { "fr": "la suppression du nūn" }
-      ],
-      "answer": 0,
-      "explain": "{ar|يَدْعُو} est à finale défectueuse : le wāw tombe, {ar|لَمْ يَدْعُ}."
-    },
-    {
       "id": "ajroumiya.r01.quiz#15",
-      "type": "true_false",
-      "statement": { "fr": "Les cinq noms sont mis à l'accusatif par l'alif." },
-      "answer": true,
-      "explain": "Oui : le wāw au nominatif, l'alif à l'accusatif et le yā' au génitif ({ar|أَبُوكَ}, {ar|أَبَاكَ}, {ar|أَبِيكَ})."
+      "type": "question",
+      "prompt": { "fr": "Combien de sortes de mots varient par les voyelles, selon le livre ?" },
+      "choices": [ { "fr": "deux" }, { "fr": "quatre" }, { "fr": "huit" } ],
+      "answer": 1,
+      "explain": "Quatre : le nom au singulier, le pluriel brisé, le pluriel féminin sain et le présent à la fin duquel rien ne s'est collé."
     },
     {
       "id": "ajroumiya.r01.quiz#16",

@@ -179,15 +179,16 @@
     },
     {
       "id": "ajroumiya.r01.revue-3#13",
-      "type": "question",
-      "prompt": { "fr": "Pourquoi la damma de {ar|مُوسَى} n'apparaît-elle pas ?" },
-      "choices": [
-        { "fr": "à cause de l'impossibilité" },
-        { "fr": "à cause de la lourdeur" },
-        { "fr": "à cause de la convenance" }
+      "type": "sort",
+      "categories": [ { "fr": "oui : la damma" }, { "fr": "non : une autre marque" } ],
+      "cards": [
+        { "ar": "كِتَابٌ", "category": 0 },
+        { "ar": "مُسْلِمَاتٌ", "category": 0 },
+        { "ar": "طَالِبَانِ", "category": 1 },
+        { "ar": "مُسْلِمُونَ", "category": 1 }
       ],
-      "answer": 0,
-      "explain": "{ar|مُوسَى} finit par un alif : il est impossible d'y prononcer la damma."
+      "instruction": "Au nominatif, ce mot prend-il la damma ?",
+      "explain": "Le singulier et le pluriel féminin sain prennent la damma ; le duel prend l'alif et le pluriel masculin sain le wāw."
     }
   ]
 }

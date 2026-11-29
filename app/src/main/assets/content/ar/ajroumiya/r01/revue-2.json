@@ -42,6 +42,27 @@
     },
     {
       "id": "ajroumiya.r01.revue-2#2",
+      "type": "tip",
+      "title": "Deux sortes de noms",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Deux sortes de noms ont une voyelle sous-entendue à cause d'une fin particulière :"
+        },
+        {
+          "type": "rappel",
+          "ar": "الِاسْمُ الْمَقْصُورُ هُوَ الِاسْمُ الَّذِي فِي آخِرِهِ أَلِفٌ لَازِمَةٌ، مِثْلَ: مُوسَى وَلَيْلَى.",
+          "fr": "Le nom maqṣūr est le nom qui a, à la fin, un alif qui reste toujours, comme {ar|مُوسَى} et {ar|لَيْلَى}."
+        },
+        {
+          "type": "rappel",
+          "ar": "الِاسْمُ الْمَنْقُوصُ هُوَ الِاسْمُ الَّذِي فِي آخِرِهِ يَاءٌ لَازِمَةٌ غَيْرُ مُشَدَّدَةٍ مَكْسُورٌ مَا قَبْلَهَا، مِثْلَ: الْقَاضِي، السَّاعِي.",
+          "fr": "Le nom manqūṣ est le nom qui a, à la fin, un yā' qui reste toujours, sans shadda, avec une kasra avant lui, comme {ar|الْقَاضِي} (le juge) et {ar|السَّاعِي} (celui qui s'empresse)."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.r01.revue-2#3",
       "type": "question",
       "prompt": { "fr": "Que veut dire {ar|لَفْظِيٌّ} ?" },
       "choices": [ { "fr": "prononcé, apparent" }, { "fr": "sous-entendu" }, { "fr": "invariable" } ],
@@ -49,14 +70,14 @@
       "explain": "{ar|التَّغْيِيرُ اللَّفْظِيُّ} : on l'entend, il est apparent."
     },
     {
-      "id": "ajroumiya.r01.revue-2#3",
+      "id": "ajroumiya.r01.revue-2#4",
       "type": "true_false",
       "statement": { "fr": "Une voyelle sous-entendue est une voyelle qui n'existe pas dans l'analyse." },
       "answer": false,
       "explain": "Non : elle existe dans l'analyse, on ne l'entend simplement pas. {ar|الضَّمَّةُ الْمُقَدَّرَةُ} : la damma sous-entendue."
     },
     {
-      "id": "ajroumiya.r01.revue-2#4",
+      "id": "ajroumiya.r01.revue-2#5",
       "type": "question",
       "prompt": { "fr": "Pourquoi la damma de {ar|جَاءَ مُوسَى} n'est-elle pas prononcée ?" },
       "choices": [ { "ar": "التَّعَذُّرُ" }, { "ar": "الثِّقَلُ" }, { "ar": "الْمُنَاسَبَةُ" } ],
@@ -64,7 +85,7 @@
       "explain": "{ar|مُوسَى} finit par un alif : il est impossible d'y prononcer une voyelle."
     },
     {
-      "id": "ajroumiya.r01.revue-2#5",
+      "id": "ajroumiya.r01.revue-2#6",
       "type": "analysis",
       "words": ["جَاءَ", "مُوسَى"],
       "fr": "Moïse est venu.",
@@ -125,7 +146,7 @@
       "shuffle": false
     },
     {
-      "id": "ajroumiya.r01.revue-2#6",
+      "id": "ajroumiya.r01.revue-2#7",
       "type": "question",
       "prompt": { "fr": "Pourquoi la damma de {ar|جَاءَ الْقَاضِي} n'est-elle pas prononcée ?" },
       "choices": [ { "ar": "الثِّقَلُ" }, { "ar": "التَّعَذُّرُ" }, { "ar": "الْمُنَاسَبَةُ" } ],
@@ -133,7 +154,7 @@
       "explain": "{ar|الْقَاضِي} est un nom manqūṣ : la damma serait lourde à prononcer."
     },
     {
-      "id": "ajroumiya.r01.revue-2#7",
+      "id": "ajroumiya.r01.revue-2#8",
       "type": "analysis",
       "words": ["جَاءَ", "الْقَاضِي"],
       "fr": "Le juge est venu.",
@@ -194,7 +215,7 @@
       "shuffle": false
     },
     {
-      "id": "ajroumiya.r01.revue-2#8",
+      "id": "ajroumiya.r01.revue-2#9",
       "type": "question",
       "prompt": { "fr": "Dans {ar|ضَرَبْتُ الْقَاضِيَ}, la fatha de la fin est…" },
       "choices": [
@@ -206,7 +227,7 @@
       "explain": "Dans le nom manqūṣ, la fatha reste apparente."
     },
     {
-      "id": "ajroumiya.r01.revue-2#9",
+      "id": "ajroumiya.r01.revue-2#10",
       "type": "analysis",
       "words": ["هٰذَا", "كِتَابِي"],
       "fr": "Ceci est mon livre.",
@@ -265,22 +286,6 @@
         }
       ],
       "shuffle": false
-    },
-    {
-      "id": "ajroumiya.r01.revue-2#10",
-      "type": "sort",
-      "categories": [ { "ar": "التَّعَذُّرُ" }, { "ar": "الثِّقَلُ" }, { "ar": "الْمُنَاسَبَةُ" } ],
-      "cards": [
-        { "ar": "جَاءَ مُوسَى", "category": 0 },
-        { "ar": "جَاءَ الْقَاضِي", "category": 1 },
-        { "ar": "هٰذَا كِتَابِي", "category": 2 },
-        { "ar": "زَيْدٌ يَسْعَى", "category": 0 },
-        { "ar": "زَيْدٌ يَدْعُو", "category": 1 },
-        { "ar": "قَرَأْتُ كِتَابِي", "category": 2 }
-      ],
-      "instruction": "Quelle est la cause du sous-entendu ?",
-      "instructionAr": "مَا سَبَبُ التَّقْدِيرِ؟",
-      "explain": "{ar|مُوسَى} et {ar|يَسْعَى} finissent par un alif : impossibilité. {ar|الْقَاضِي} et {ar|يَدْعُو} : lourdeur. {ar|كِتَابِي} : convenance."
     },
     {
       "id": "ajroumiya.r01.revue-2#11",
@@ -350,6 +355,22 @@
       "choices": [ { "ar": "الْقَاضِي" }, { "ar": "عَلِيٌّ" }, { "ar": "صَدِيقِي" } ],
       "answer": 0,
       "explain": "{ar|عَلِيٌّ} a un yā' avec shadda ; le yā' de {ar|صَدِيقِي} est le « mon »."
+    },
+    {
+      "id": "ajroumiya.r01.revue-2#13",
+      "type": "sort",
+      "categories": [ { "ar": "التَّعَذُّرُ" }, { "ar": "الثِّقَلُ" }, { "ar": "الْمُنَاسَبَةُ" } ],
+      "cards": [
+        { "ar": "جَاءَ مُوسَى", "category": 0 },
+        { "ar": "جَاءَ الْقَاضِي", "category": 1 },
+        { "ar": "هٰذَا كِتَابِي", "category": 2 },
+        { "ar": "زَيْدٌ يَسْعَى", "category": 0 },
+        { "ar": "زَيْدٌ يَدْعُو", "category": 1 },
+        { "ar": "قَرَأْتُ كِتَابِي", "category": 2 }
+      ],
+      "instruction": "Quelle est la cause du sous-entendu ?",
+      "instructionAr": "مَا سَبَبُ التَّقْدِيرِ؟",
+      "explain": "{ar|مُوسَى} et {ar|يَسْعَى} finissent par un alif : impossibilité. {ar|الْقَاضِي} et {ar|يَدْعُو} : lourdeur. {ar|كِتَابِي} : convenance."
     }
   ]
 }
