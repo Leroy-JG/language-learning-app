@@ -1,0 +1,127 @@
+{
+  "id": "ajroumiya.l08.grammar-11",
+  "type": "grammar",
+  "title": "L'adjectif détourné : les nombres et « d'autres »",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l08.grammar-11#1",
+      "type": "tip",
+      "title": "Les nombres détournés",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour un adjectif, la raison de forme peut aussi être **le détournement** ({ar|الْعَدْلُ}). Le professeur le voit en deux endroits. D'abord **les dix premiers nombres**, sur les modèles {ar|فُعَالُ} ou {ar|مَفْعَلُ} : ils disent « un par un », « deux par deux »…"
+        },
+        {
+          "type": "table",
+          "header": ["Le nombre", "Sur {ar|فُعَالُ}", "Sur {ar|مَفْعَلُ}"],
+          "rows": [
+            ["un par un", "{ar|أُحَادُ}", "{ar|مَوْحَدُ}"],
+            ["deux par deux", "{ar|ثُنَاءُ}", "{ar|مَثْنَى}"],
+            ["trois par trois", "{ar|ثُلَاثُ}", "{ar|مَثْلَثُ}"],
+            ["quatre par quatre", "{ar|رُبَاعُ}", "{ar|مَرْبَعُ}"],
+            ["cinq par cinq", "{ar|خُمَاسُ}", "{ar|مَخْمَسُ}"]
+          ]
+        },
+        { "type": "paragraph", "text": "Et ainsi de suite jusqu'à dix. Le professeur donne deux phrases :" },
+        {
+          "type": "example",
+          "ar": "مَرَرْتُ بِالطُّلَّابِ أُحَادَ.",
+          "fr": "Je suis passé devant les étudiants, un par un."
+        },
+        {
+          "type": "example",
+          "ar": "تَصَدَّقْتُ عَلَى الْفُقَرَاءِ مَثْنَى.",
+          "fr": "J'ai fait l'aumône aux pauvres, deux par deux."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l08.grammar-11#2",
+      "type": "tip",
+      "title": "Le mot {ar|أُخَرُ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Second endroit : le mot {ar|أُخَرُ}, qui est le pluriel de {ar|أُخْرَى} (« une autre »)."
+        },
+        { "type": "example", "ar": "مَرَرْتُ بِنِسَاءٍ أُخَرَ.", "fr": "Je suis passé près d'autres femmes." },
+        { "type": "paragraph", "text": "Le professeur cite aussi le Coran (2:184), au sujet du jeûne :" },
+        {
+          "type": "example",
+          "ar": "فَعِدَّةٌ مِنْ أَيَّامٍ أُخَرَ.",
+          "fr": "Alors, un nombre égal de jours pris parmi d'autres jours."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Tu as déjà croisé {ar|أُخَرُ} au tome 4, dans le texte du chapitre 17."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l08.grammar-11#3",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|مَثْنَى} dans {ar|تَصَدَّقْتُ عَلَى الْفُقَرَاءِ مَثْنَى} ?" },
+      "choices": [ { "fr": "Deux par deux" }, { "fr": "Trois par trois" }, { "fr": "Un par un" } ],
+      "answer": 0,
+      "explain": "{ar|مَثْنَى} est un nombre détourné de « deux, deux » ({ar|اِثْنَيْنِ اِثْنَيْنِ}), comme l'explique le professeur."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-11#4",
+      "type": "fill_gap",
+      "sentence": "مَرَرْتُ بِالطُّلَّابِ {0}.",
+      "fr": "Je suis passé devant les étudiants, un par un.",
+      "gaps": [ { "answers": ["أُحَادَ"] } ],
+      "options": ["أُحَادَ", "مَثْنَى", "ثُلَاثَ"],
+      "explain": "{ar|أُحَادُ} veut dire « un par un » ; {ar|مَثْنَى} « deux par deux » ; {ar|ثُلَاثُ} « trois par trois »."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-11#5",
+      "type": "true_false",
+      "statement": { "fr": "{ar|أُخَرُ} est le pluriel de {ar|أُخْرَى}." },
+      "answer": true,
+      "explain": "Oui : c'est le mot du professeur, {ar|كَلِمَةُ أُخَرَ جَمْعُ كَلِمَةِ أُخْرَى}."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-11#6",
+      "type": "spot",
+      "instruction": "Touche le nombre détourné.",
+      "instructionAr": "عَيِّنِ الْعَدَدَ الْمَعْدُولَ.",
+      "words": ["تَصَدَّقْتُ", "عَلَى", "الْفُقَرَاءِ", "مَثْنَى."],
+      "answers": [3],
+      "fr": "J'ai fait l'aumône aux pauvres, deux par deux.",
+      "explain": "{ar|مَثْنَى} est un adjectif détourné : il n'a pas de tanwin."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-11#7",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|مَثْنَى} n'a-t-il pas de tanwin ?" },
+      "choices": [
+        { "fr": "C'est un adjectif détourné d'un autre mot" },
+        { "fr": "C'est un nom propre" },
+        { "fr": "Il se termine par un alif et un nūn ajoutés" }
+      ],
+      "answer": 0,
+      "explain": "C'est un nombre détourné : l'adjectif (la raison de sens) est détourné de « deux, deux » (la raison de forme)."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-11#8",
+      "type": "order",
+      "fr": "Je suis passé près d'autres femmes.",
+      "answers": [["مَرَرْتُ", "بِنِسَاءٍ", "أُخَرَ"]],
+      "punctuation": ".",
+      "explain": "{ar|أُخَرَ} est un diptote : la fatha, sans tanwin, après {ar|بِنِسَاءٍ}."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-11#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai fait l'aumône aux pauvres, deux par deux.",
+      "answers": ["تَصَدَّقْتُ عَلَى الْفُقَرَاءِ مَثْنَى"],
+      "explain": "C'est la phrase du professeur : {ar|مَثْنَى} est le nombre détourné."
+    }
+  ]
+}

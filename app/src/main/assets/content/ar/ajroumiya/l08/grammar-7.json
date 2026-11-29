@@ -1,0 +1,134 @@
+{
+  "id": "ajroumiya.l08.grammar-7",
+  "type": "grammar",
+  "title": "Le nom propre étranger ou composé",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l08.grammar-7#1",
+      "type": "tip",
+      "title": "Un nom propre étranger",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Deuxième raison de forme pour un nom propre : **l'origine étrangère** ({ar|الْعُجْمَةُ}). Le professeur pose une condition : le nom doit avoir **plus de trois lettres** (un nom de trois lettres garde le tanwin)."
+        },
+        {
+          "type": "table",
+          "header": ["Le nom propre étranger", "Sa fin", "Exemples du professeur"],
+          "rows": [
+            ["de plus de trois lettres", "diptote", "{ar|إِبْرَاهِيمُ}, {ar|إِسْحَاقُ}, {ar|يُوسُفُ}"],
+            [
+              "de trois lettres, dont la deuxième n'a pas de voyelle",
+              "il garde le tanwin",
+              "{ar|نُوحٌ}, {ar|لُوطٌ}"
+            ]
+          ]
+        },
+        { "type": "example", "ar": "مَرَرْتُ بِإِبْرَاهِيمَ.", "fr": "Je suis passé près d'Ibrāhīm." },
+        { "type": "example", "ar": "سَلَّمْتُ عَلَى نُوحٍ.", "fr": "J'ai salué Noé." },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur dit seulement « de trois lettres » ; ses deux exemples ont une deuxième lettre sans voyelle, ce qui est la condition précise (tome 4). Un nom étranger de trois lettres qui est **féminin** reste diptote, comme {ar|بَلْخُ} (une ville d'Afghanistan)."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l08.grammar-7#2",
+      "type": "tip",
+      "title": "Un nom composé de deux mots",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Troisième raison de forme : **la composition** ({ar|التَّرْكِيبُ}). Un nom propre fait de deux mots soudés en un seul est diptote :"
+        },
+        { "type": "example", "ar": "سَافَرْتُ إِلَى حَضْرَمَوْتَ.", "fr": "J'ai voyagé au Hadramaout." },
+        {
+          "type": "paragraph",
+          "text": "{ar|حَضْرَمَوْتُ} est formé de {ar|حَضَرَ} et {ar|مَوْتٌ}. {ar|بَعْلَبَكُّ} (Baalbek) est un autre exemple du professeur. Pour les noms composés qui se terminent par {ar|وَيْهِ}, comme {ar|سِيبَوَيْهِ}, le professeur dit que **le plus courant est de les laisser invariables, avec la kasra**, quel que soit le cas :"
+        },
+        {
+          "type": "table",
+          "header": ["Le cas", "La phrase du professeur", "Sens"],
+          "rows": [
+            ["nominatif", "{ar|جَاءَ سِيبَوَيْهِ}", "Sībawayh est venu."],
+            ["accusatif", "{ar|رَأَيْتُ سِيبَوَيْهِ}", "J'ai vu Sībawayh."],
+            ["génitif", "{ar|سَلَّمْتُ عَلَى سِيبَوَيْهِ}", "J'ai salué Sībawayh."]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur ajoute que certains Arabes traitent ces noms comme des diptotes. Pour l'accusatif, il donne {ar|ضَرَبْتُ سِيبَوَيْهِ} (« j'ai frappé Sībawayh ») ; on a pris ici un verbe plus doux, {ar|رَأَيْتُ}."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l08.grammar-7#3",
+      "type": "sort",
+      "categories": [ { "fr": "il garde le tanwin" }, { "fr": "il est diptote" } ],
+      "cards": [
+        { "ar": "نُوحٌ", "category": 0 },
+        { "ar": "لُوطٌ", "category": 0 },
+        { "ar": "إِبْرَاهِيمُ", "category": 1 },
+        { "ar": "إِسْحَاقُ", "category": 1 },
+        { "ar": "حَضْرَمَوْتُ", "category": 1 },
+        { "ar": "بَعْلَبَكُّ", "category": 1 }
+      ],
+      "instruction": "Ce nom propre prend-il le tanwin ?",
+      "explain": "{ar|نُوحٌ} et {ar|لُوطٌ} sont étrangers mais de trois lettres : le tanwin. {ar|إِبْرَاهِيمُ} et {ar|إِسْحَاقُ} sont étrangers et plus longs ; {ar|حَضْرَمَوْتُ} et {ar|بَعْلَبَكُّ} sont composés : diptotes."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-7#4",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|نُوحٌ} garde-t-il le tanwin ?" },
+      "choices": [
+        { "fr": "Il est étranger, mais de trois lettres" },
+        { "fr": "Il est féminin" },
+        { "fr": "Il est formé de deux mots soudés" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur : le nom propre étranger de trois lettres garde le tanwin (ses exemples, {ar|نُوحٌ} et {ar|لُوطٌ}, ont une deuxième lettre sans voyelle). Il n'est diptote que s'il a plus de trois lettres."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-7#5",
+      "type": "true_false",
+      "statement": { "fr": "{ar|حَضْرَمَوْتُ} est diptote parce qu'il est formé de deux mots soudés en un seul." },
+      "answer": true,
+      "explain": "Oui : c'est {ar|التَّرْكِيبُ}, le nom propre composé, comme {ar|مَعْدِيكَرِبُ} au tome 4."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-7#6",
+      "type": "question",
+      "prompt": {
+        "fr": "Comment le professeur dit-il que se termine le plus souvent un nom composé en {ar|وَيْهِ}, comme {ar|سِيبَوَيْهِ} ?"
+      },
+      "choices": [
+        { "fr": "Par la kasra, sans changer, quel que soit le cas" },
+        { "fr": "Par la fatha au génitif, comme un diptote" },
+        { "fr": "Par la damma au nominatif" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur : {ar|فَالْأَشْهَرُ فِيهِ الْبِنَاءُ عَلَى الْكَسْرِ}. Mais certains Arabes l'emploient comme un diptote."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-7#7",
+      "type": "spot",
+      "instruction": "Touche le nom propre composé de deux mots soudés.",
+      "words": ["سَافَرَ", "أَحْمَدُ", "إِلَى", "حَضْرَمَوْتَ."],
+      "answers": [3],
+      "fr": "Aḥmad a voyagé au Hadramaout.",
+      "explain": "{ar|حَضْرَمَوْتَ} est formé de deux mots soudés : c'est lui qui est diptote par la composition."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-7#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je suis passé près d'Ibrāhīm.",
+      "answers": ["مَرَرْتُ بِإِبْرَاهِيمَ"],
+      "explain": "{ar|إِبْرَاهِيمَ} est un nom étranger de plus de trois lettres : diptote, la fatha après la préposition {ar|بِ}."
+    }
+  ]
+}

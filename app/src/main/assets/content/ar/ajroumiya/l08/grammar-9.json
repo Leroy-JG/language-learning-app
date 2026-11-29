@@ -1,0 +1,124 @@
+{
+  "id": "ajroumiya.l08.grammar-9",
+  "type": "grammar",
+  "title": "Le nom propre détourné",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l08.grammar-9#1",
+      "type": "tip",
+      "title": "Trois sortes de mots détournés",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dernière raison de forme des noms propres : **le détournement** ({ar|الْعَدْلُ}) : un mot pris à une autre forme. Le professeur le voit en trois endroits :"
+        },
+        {
+          "type": "table",
+          "header": ["Le mot détourné", "Exemples du professeur"],
+          "rows": [
+            [
+              "le modèle {ar|فُعَلُ} parmi les mots de renfort du sens",
+              "{ar|جُمَعُ} (le pluriel de {ar|جَمْعَاءُ}, « toute » au féminin)"
+            ],
+            [
+              "un nom propre d'homme détourné vers le modèle {ar|فُعَلُ}",
+              "{ar|عُمَرُ} (à l'origine {ar|عَامِرٌ}), {ar|زُحَلُ}, {ar|هُبَلُ}, {ar|مُضَرُ}"
+            ],
+            [
+              "le mot {ar|سَحَرُ} (le dernier tiers de la nuit), employé comme adverbe de temps pour un jour précis",
+              "{ar|سَحَرُ}"
+            ]
+          ]
+        },
+        { "type": "example", "ar": "مَرَرْتُ بِنِسَاءٍ جُمَعَ.", "fr": "Je suis passé près de femmes, toutes." },
+        { "type": "example", "ar": "مَرَرْتُ بِعُمَرَ.", "fr": "Je suis passé près de ʿUmar." },
+        {
+          "type": "example",
+          "ar": "سَافَرْتُ يَوْمَ الْخَمِيسِ سَحَرَ.",
+          "fr": "J'ai voyagé jeudi, dans le dernier tiers de la nuit."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|زُحَلُ} est la planète Saturne, {ar|هُبَلُ} le nom d'une idole des Arabes avant l'islam et {ar|مُضَرُ} le nom d'un ancêtre d'une grande tribu arabe."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l08.grammar-9#2",
+      "type": "sort",
+      "categories": [ { "fr": "détourné : diptote" }, { "fr": "non détourné : avec tanwin" } ],
+      "cards": [
+        { "ar": "عُمَرُ", "category": 0 },
+        { "ar": "زُحَلُ", "category": 0 },
+        { "ar": "هُبَلُ", "category": 0 },
+        { "ar": "عَامِرٌ", "category": 1 },
+        { "ar": "حَامِدٌ", "category": 1 },
+        { "ar": "زَيْدٌ", "category": 1 }
+      ],
+      "instruction": "Ce nom propre est-il détourné ?",
+      "instructionAr": "أَهٰذَا الْعَلَمُ مَعْدُولٌ؟",
+      "explain": "{ar|عُمَرُ}, {ar|زُحَلُ} et {ar|هُبَلُ} sont sur le modèle {ar|فُعَلُ} : détournés, diptotes. {ar|عَامِرٌ}, {ar|حَامِدٌ} et {ar|زَيْدٌ} sont des noms ordinaires, avec le tanwin."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-9#3",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|عُمَرُ} est-il diptote ?" },
+      "choices": [
+        { "fr": "C'est un nom propre détourné de {ar|عَامِرٌ}" },
+        { "fr": "C'est un nom propre qui se termine par un alif et un nūn" },
+        { "fr": "C'est un nom propre étranger" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur : {ar|عُمَرُ (أَصْلُهُ عَامِرٌ)}. Le nom propre (raison de sens) est détourné (raison de forme)."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-9#4",
+      "type": "true_false",
+      "statement": { "fr": "Le mot {ar|سَحَرُ} est diptote quand il est adverbe de temps pour un jour précis." },
+      "answer": true,
+      "explain": "Oui : c'est le troisième endroit du détournement : {ar|سَافَرْتُ يَوْمَ الْخَمِيسِ سَحَرَ}."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-9#5",
+      "type": "spot",
+      "instruction": "Touche le nom propre détourné.",
+      "instructionAr": "عَيِّنِ الْعَلَمَ الْمَعْدُولَ.",
+      "words": ["سَلَّمْتُ", "عَلَى", "زَيْدٍ", "وَعُمَرَ."],
+      "answers": [3],
+      "fr": "J'ai salué Zayd et ʿUmar.",
+      "explain": "{ar|وَعُمَرَ} est détourné de {ar|عَامِرٌ} : diptote. {ar|زَيْدٍ} a le tanwin."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-9#6",
+      "type": "fill_gap",
+      "sentence": "عُمَرُ: الْعَلَمِيَّةُ وَ{0}.",
+      "fr": "ʿUmar : le nom propre et le détournement.",
+      "gaps": [ { "answers": ["الْعَدْلُ"] } ],
+      "options": ["الْعَدْلُ", "التَّأْنِيثُ", "الْعُجْمَةُ"],
+      "explain": "{ar|عُمَرُ} est un nom propre détourné de {ar|عَامِرٌ}."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-9#7",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|سَافَرْتُ يَوْمَ الْخَمِيسِ سَحَرَ}, que désigne {ar|سَحَرَ} ?" },
+      "choices": [
+        { "fr": "Le dernier tiers de la nuit" },
+        { "fr": "Le premier tiers de la nuit" },
+        { "fr": "La fin de l'après-midi" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur : {ar|سَحَرُ} est {ar|الثُّلُثُ الْأَخِيرُ مِنَ اللَّيْلِ}."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-9#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je suis passé près de ʿUmar.",
+      "answers": ["مَرَرْتُ بِعُمَرَ"],
+      "explain": "{ar|عُمَرَ} est un diptote : la fatha après la préposition {ar|بِ}."
+    }
+  ]
+}

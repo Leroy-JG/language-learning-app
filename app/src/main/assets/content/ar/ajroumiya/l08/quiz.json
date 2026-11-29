@@ -1,0 +1,227 @@
+{
+  "id": "ajroumiya.l08.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l08.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Quel est l'état du nom {ar|نَحْنُ} ?" },
+      "choices": [ { "ar": "غَيْرُ مُتَمَكِّنٍ" }, { "ar": "غَيْرُ أَمْكَنَ" }, { "ar": "أَمْكَنُ" } ],
+      "answer": 0,
+      "explain": "{ar|نَحْنُ} ressemble à la particule : il ne change pas, c'est un nom {ar|غَيْرُ مُتَمَكِّنٍ}."
+    },
+    {
+      "id": "ajroumiya.l08.quiz#2",
+      "type": "question",
+      "prompt": { "fr": "Quel tanwin y a-t-il à la fin de {ar|قَلَمٌ} ?" },
+      "choices": [ { "ar": "تَنْوِينُ التَّمْكِينِ" }, { "ar": "تَنْوِينُ الْمُقَابَلَةِ" }, { "ar": "تَنْوِينُ الْعِوَضِ" } ],
+      "answer": 0,
+      "explain": "{ar|قَلَمٌ} est un nom ordinaire : le tanwin ordinaire."
+    },
+    {
+      "id": "ajroumiya.l08.quiz#3",
+      "type": "true_false",
+      "statement": { "fr": "Le tanwin de {ar|مُسْلِمَاتٌ} est un tanwin de compensation." },
+      "answer": false,
+      "explain": "Non : c'est un tanwin de contrepartie, celui du pluriel féminin sain."
+    },
+    {
+      "id": "ajroumiya.l08.quiz#4",
+      "type": "sort",
+      "categories": [ { "ar": "تَنْوِينُ التَّنْكِيرِ" }, { "ar": "تَنْوِينُ الْمُقَابَلَةِ" }, { "ar": "تَنْوِينُ الْعِوَضِ" } ],
+      "cards": [
+        { "ar": "مَهٍ", "category": 0 },
+        { "ar": "سِيبَوَيْهٍ", "category": 0 },
+        { "ar": "مُدَرِّسَاتٌ", "category": 1 },
+        { "ar": "مُسْلِمَاتٌ", "category": 1 },
+        { "ar": "قَاضٍ", "category": 2 },
+        { "ar": "يَوْمَئِذٍ", "category": 2 }
+      ],
+      "instruction": "Quel est ce tanwin ?",
+      "instructionAr": "أَيُّ تَنْوِينٍ هٰذَا؟",
+      "explain": "{ar|مَهٍ} et {ar|سِيبَوَيْهٍ} : invariables rendus indéfinis. {ar|مُدَرِّسَاتٌ} et {ar|مُسْلِمَاتٌ} : pluriels féminins sains. {ar|قَاضٍ} et {ar|يَوْمَئِذٍ} : un élément supprimé."
+    },
+    {
+      "id": "ajroumiya.l08.quiz#5",
+      "type": "fill_gap",
+      "sentence": "حَفِظْتُ الْقُرْآنَ غَيْرَ {0}.",
+      "fr": "J'ai mémorisé le Coran, sauf une partie.",
+      "gaps": [ { "answers": ["بَعْضٍ"] } ],
+      "options": ["بَعْضٍ", "قَاضٍ", "مُسْلِمَاتٌ"],
+      "explain": "{ar|بَعْضٍ} tient la place de {ar|بَعْضِ الْقُرْآنِ} : son tanwin est un tanwin de compensation."
+    },
+    {
+      "id": "ajroumiya.l08.quiz#6",
+      "type": "question",
+      "prompt": { "fr": "Quelles sont les deux raisons de sens d'un diptote ?" },
+      "choices": [
+        { "ar": "الْعَلَمِيَّةُ وَالْوَصْفِيَّةُ" },
+        { "ar": "التَّأْنِيثُ وَالْعُجْمَةُ" },
+        { "ar": "الْعَدْلُ وَالتَّرْكِيبُ" }
+      ],
+      "answer": 0,
+      "explain": "Le nom propre ({ar|الْعَلَمِيَّةُ}) et l'adjectif ({ar|الْوَصْفِيَّةُ}). Les six autres raisons sont des raisons de forme."
+    },
+    {
+      "id": "ajroumiya.l08.quiz#7",
+      "type": "true_false",
+      "statement": { "fr": "Un nom propre féminin de trois lettres comme {ar|دَعْدُ} peut prendre le tanwin." },
+      "answer": true,
+      "explain": "Oui : sa lettre du milieu n'a pas de voyelle, donc le professeur permet les deux : {ar|دَعْدٌ} ou {ar|دَعْدُ}."
+    },
+    {
+      "id": "ajroumiya.l08.quiz#8",
+      "type": "spot",
+      "instruction": "Touche le diptote.",
+      "instructionAr": "عَيِّنِ الْمَمْنُوعَ مِنَ الصَّرْفِ.",
+      "words": ["سَلَّمْتُ", "عَلَى", "نُوحٍ", "وَإِبْرَاهِيمَ."],
+      "answers": [3],
+      "fr": "J'ai salué Noé et Ibrāhīm.",
+      "explain": "{ar|إِبْرَاهِيمَ} est étranger et de plus de trois lettres : diptote. {ar|نُوحٍ} n'a que trois lettres : il garde le tanwin."
+    },
+    {
+      "id": "ajroumiya.l08.quiz#9",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|يَزِيدُ} est-il diptote ?" },
+      "choices": [
+        { "fr": "C'est un nom propre qui a le modèle d'un verbe" },
+        { "fr": "C'est un adjectif" },
+        { "fr": "C'est un pluriel brisé" }
+      ],
+      "answer": 0,
+      "explain": "{ar|يَزِيدُ} : le nom propre (raison de sens) et le modèle d'un verbe (raison de forme)."
+    },
+    {
+      "id": "ajroumiya.l08.quiz#10",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la raison de {ar|أَحْمَرَ} dans {ar|مَرَرْتُ بِرَجُلٍ أَحْمَرَ} ?" },
+      "choices": [
+        { "ar": "لِلْوَصْفِيَّةِ وَوَزْنِ الْفِعْلِ" },
+        { "ar": "لِلْعَلَمِيَّةِ وَوَزْنِ الْفِعْلِ" },
+        { "ar": "لِلْوَصْفِيَّةِ وَالْعَدْلِ" }
+      ],
+      "answer": 0,
+      "explain": "{ar|أَحْمَرُ} est un adjectif (la raison de sens) sur le modèle {ar|أَفْعَلُ} (la raison de forme)."
+    },
+    {
+      "id": "ajroumiya.l08.quiz#11",
+      "type": "true_false",
+      "statement": { "fr": "{ar|أَرْمَلٌ} est diptote." },
+      "answer": false,
+      "explain": "Non : son féminin se fait avec {ar|ة} ({ar|أَرْمَلَةٌ}) : il garde le tanwin."
+    },
+    {
+      "id": "ajroumiya.l08.quiz#12",
+      "type": "fill_gap",
+      "sentence": "ثُلَاثُ: الْوَصْفِيَّةُ وَ{0}.",
+      "fr": "Thulāth (trois par trois) : l'adjectif et le détournement.",
+      "gaps": [ { "answers": ["الْعَدْلُ"] } ],
+      "options": ["الْعَدْلُ", "التَّأْنِيثُ", "وَزْنُ الْفِعْلِ"],
+      "explain": "{ar|ثُلَاثُ} est détourné de « trois, trois »."
+    },
+    {
+      "id": "ajroumiya.l08.quiz#13",
+      "type": "sort",
+      "categories": [ { "fr": "l'alif sans hamza" }, { "fr": "l'alif suivi d'une hamza" } ],
+      "cards": [
+        { "ar": "سَلْوَى", "category": 0 },
+        { "ar": "صُغْرَى", "category": 0 },
+        { "ar": "حَسْنَاءُ", "category": 1 },
+        { "ar": "كِبْرِيَاءُ", "category": 1 }
+      ],
+      "instruction": "Quel alif du féminin ce nom porte-t-il ?",
+      "instructionAr": "أَيُّ أَلِفِ تَأْنِيثٍ فِي هٰذَا الِاسْمِ؟",
+      "explain": "{ar|سَلْوَى} et {ar|صُغْرَى} se terminent par l'alif sans hamza ; {ar|حَسْنَاءُ} et {ar|كِبْرِيَاءُ} par l'alif suivi d'une hamza. Dans les deux cas, une seule raison suffit."
+    },
+    {
+      "id": "ajroumiya.l08.quiz#14",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|مَصَابِيحُ} n'a-t-il pas de tanwin ?" },
+      "choices": [
+        { "fr": "C'est un pluriel brisé de la forme limite" },
+        { "fr": "C'est un nom propre étranger" },
+        { "fr": "Il se termine par un alif et un nūn" }
+      ],
+      "answer": 0,
+      "explain": "{ar|مَصَابِيحُ} : après l'alif viennent trois lettres dont celle du milieu ({ar|ي}) n'a pas de voyelle : la forme limite."
+    },
+    {
+      "id": "ajroumiya.l08.quiz#15",
+      "type": "analysis",
+      "words": ["سَلَّمْتُ", "عَلَى", "يَزِيدَ"],
+      "fr": "J'ai salué Yazīd.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمٌ", "fr": "nom" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْرُورٌ", "fr": "génitif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةِ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                {
+                  "ar": "مَمْنُوعٌ مِنَ الصَّرْفِ لِلْعَلَمِيَّةِ وَوَزْنِ الْفِعْلِ",
+                  "fr": "diptote : nom propre et modèle d'un verbe"
+                },
+                {
+                  "ar": "مَمْنُوعٌ مِنَ الصَّرْفِ لِلْعَلَمِيَّةِ وَالتَّأْنِيثِ",
+                  "fr": "diptote : nom propre et féminin"
+                },
+                { "ar": "مُنْصَرِفٌ", "fr": "qui prend le tanwin" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ"
+            }
+          ],
+          "fr": "{ar|يَزِيدَ} : nom, au génitif ; la marque de son génitif est la fatha, en remplacement de la kasra, parce qu'il est diptote : à cause du nom propre et du modèle d'un verbe."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l08.quiz#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd a salué ʿUthmān.",
+      "answers": ["سَلَّمَ زَيْدٌ عَلَى عُثْمَانَ"],
+      "explain": "{ar|زَيْدٌ} (avec tanwin) puis {ar|عُثْمَانَ} après {ar|عَلَى} : diptote, la fatha."
+    }
+  ]
+}

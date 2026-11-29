@@ -1,0 +1,150 @@
+{
+  "id": "ajroumiya.l08.grammar-4",
+  "type": "grammar",
+  "title": "Quatre sortes de tanwin (3) : de compensation",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l08.grammar-4#1",
+      "type": "tip",
+      "title": "Un tanwin qui remplace quelque chose",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dernière sorte : le tanwin de compensation. Le professeur le définit ainsi :"
+        },
+        {
+          "type": "resume",
+          "ar": "هُوَ التَّنْوِينُ الَّذِي يُؤْتَى بِهِ عِوَضًا عَنْ مَحْذُوفٍ.",
+          "fr": "C'est le tanwin qu'on apporte en compensation d'un élément supprimé."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ce qui est supprimé peut être **une lettre**, **un mot** ou **une phrase** :"
+        },
+        {
+          "type": "table",
+          "header": ["Ce qui est supprimé", "Exemples du professeur", "Avant la suppression"],
+          "rows": [
+            [
+              "une lettre (le yā' d'un nom à finale défectueuse)",
+              "{ar|قَاضٍ}, {ar|جَوَارٍ}",
+              "{ar|الْقَاضِي}, {ar|الْجَوَارِي}"
+            ],
+            ["un mot", "{ar|كُلٌّ}, {ar|بَعْضٌ}", "{ar|كُلُّ طَالِبٍ}, {ar|بَعْضُ الْقُرْآنِ}"],
+            ["une phrase (ou plus)", "{ar|حِينَئِذٍ}, {ar|يَوْمَئِذٍ}", "{ar|حِينَ إِذْ دَخَلْتُ}"]
+          ]
+        }
+      ]
+    },
+    { "id": "ajroumiya.l08.grammar-4#2", "type": "present", "item": "w:tanwin-iwad" },
+    {
+      "id": "ajroumiya.l08.grammar-4#3",
+      "type": "question",
+      "prompt": { "fr": "Que remplace le tanwin de {ar|قَاضٍ} ?" },
+      "choices": [
+        { "fr": "Le yā' final, qu'on retrouve dans {ar|الْقَاضِي}" },
+        { "fr": "Un mot supprimé" },
+        { "fr": "Une phrase supprimée" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur : dans le nom à finale défectueuse, le tanwin remplace le yā' supprimé : {ar|قَاضٍ} est à {ar|الْقَاضِي} ce que {ar|جَوَارٍ} est à {ar|الْجَوَارِي}."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-4#4",
+      "type": "tip",
+      "title": "Un mot supprimé : {ar|كُلٌّ} et {ar|بَعْضٌ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne deux exemples où le tanwin remplace un mot, celui qui suivait :"
+        },
+        {
+          "type": "example",
+          "ar": "جَاءَ الطُّلَّابُ فَأَخَذَ كُلٌّ كِتَابَهُ.",
+          "fr": "Les étudiants sont venus, et chacun a pris son livre."
+        },
+        {
+          "type": "example",
+          "ar": "حَفِظْتُ الْقُرْآنَ غَيْرَ بَعْضٍ.",
+          "fr": "J'ai mémorisé le Coran, sauf une partie."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans la première phrase, {ar|كُلٌّ} tient la place de {ar|كُلُّ طَالِبٍ} (chaque étudiant). Dans la seconde, {ar|بَعْضٍ} tient la place de {ar|بَعْضِ الْقُرْآنِ} (une partie du Coran)."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l08.grammar-4#5",
+      "type": "sort",
+      "categories": [ { "fr": "une lettre" }, { "fr": "un mot" }, { "fr": "une phrase" } ],
+      "cards": [
+        { "ar": "قَاضٍ", "category": 0 },
+        { "ar": "جَوَارٍ", "category": 0 },
+        { "ar": "كُلٌّ", "category": 1 },
+        { "ar": "بَعْضٌ", "category": 1 },
+        { "ar": "حِينَئِذٍ", "category": 2 },
+        { "ar": "يَوْمَئِذٍ", "category": 2 }
+      ],
+      "instruction": "Que remplace le tanwin de ce mot ?",
+      "explain": "D'après le professeur : {ar|قَاضٍ} et {ar|جَوَارٍ} (une lettre) ; {ar|كُلٌّ} et {ar|بَعْضٌ} (un mot) ; {ar|حِينَئِذٍ} et {ar|يَوْمَئِذٍ} (une phrase)."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-4#6",
+      "type": "tip",
+      "title": "Une phrase supprimée : {ar|حِينَئِذٍ} et {ar|يَوْمَئِذٍ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le mot {ar|إِذْ} (« lorsque ») est précédé de {ar|حِينَ} (« le moment »), {ar|يَوْمَ} (« le jour ») ou {ar|سَاعَةَ} (« l'heure ») : quand on supprime la phrase qui le suit, on la remplace par un tanwin."
+        },
+        {
+          "type": "example",
+          "ar": "دَخَلْتُ الْبَيْتَ وَكُنْتُ حِينَئِذٍ مُتْعَبًا.",
+          "fr": "J'ai pénétré dans la maison, et j'étais alors fatigué."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ici {ar|حِينَئِذٍ} vaut {ar|حِينَ إِذْ دَخَلْتُ} : « au moment où j'ai pénétré ». Le professeur cite aussi un verset :"
+        },
+        {
+          "type": "example",
+          "ar": "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا.",
+          "fr": "Ce jour-là, elle racontera ses nouvelles. (Coran 99:4)"
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans le verset, {ar|يَوْمَئِذٍ} tient la place de la phrase qui dit de quel jour il s'agit : celle des versets qui précèdent, où la terre est secouée."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l08.grammar-4#7",
+      "type": "fill_gap",
+      "sentence": "دَخَلْتُ الْبَيْتَ وَكُنْتُ {0} مُتْعَبًا.",
+      "fr": "J'ai pénétré dans la maison, et j'étais alors fatigué.",
+      "gaps": [ { "answers": ["حِينَئِذٍ"] } ],
+      "options": ["حِينَئِذٍ", "كُلٌّ", "قَاضٍ"],
+      "explain": "{ar|حِينَئِذٍ} (« alors ») : son tanwin remplace la phrase {ar|دَخَلْتُ} qu'on a supprimée."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-4#8",
+      "type": "true_false",
+      "statement": { "fr": "Le tanwin de {ar|جَوَارٍ} est le tanwin ordinaire." },
+      "answer": false,
+      "explain": "Non : c'est un tanwin de compensation, qui remplace le yā' (comme au tome 4). {ar|جَوَارٍ} est un diptote : il refuse le tanwin ordinaire, mais pas celui-ci."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-4#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "à ce moment-là (un seul mot)",
+      "answers": ["حِينَئِذٍ"],
+      "explain": "{ar|حِينَئِذٍ} : un tanwin de compensation à la place d'une phrase."
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "id": "ajroumiya.l08.grammar-10",
+  "type": "grammar",
+  "title": "L'adjectif : alif et nūn, modèle d'un verbe",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l08.grammar-10#1",
+      "type": "tip",
+      "title": "Un adjectif diptote, à une condition",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour un **adjectif** (la raison de sens {ar|الْوَصْفِيَّةُ}), le professeur retrouve les mêmes raisons de forme, avec **une condition** : son féminin ne doit pas se faire avec le {ar|ة}."
+        },
+        {
+          "type": "table",
+          "header": ["La raison de forme", "Exemples du professeur"],
+          "rows": [
+            ["{ar|زِيَادَةُ أَلِفٍ وَنُونٍ}", "{ar|غَضْبَانُ} (en colère), {ar|لَحْيَانُ} (à la longue barbe)"],
+            [
+              "{ar|وَزْنُ الْفِعْلِ}",
+              "{ar|أَحْمَرُ} (rouge), {ar|أَعْرَجُ} (boiteux), {ar|أَعْمَى} (aveugle), {ar|أَصَمُّ} (sourd), {ar|أَكْبَرُ} (plus grand)"
+            ]
+          ]
+        },
+        { "type": "example", "ar": "مَرَرْتُ بِرَجُلٍ أَعْرَجَ.", "fr": "Je suis passé près d'un homme boiteux." },
+        { "type": "paragraph", "text": "Quand le féminin se fait **avec** le {ar|ة}, l'adjectif garde le tanwin :" },
+        {
+          "type": "table",
+          "header": ["Le masculin", "Le féminin"],
+          "rows": [
+            ["{ar|رَجُلٌ سَيْفَانٌ} (un homme svelte)", "{ar|امْرَأَةٌ سَيْفَانَةٌ}"],
+            ["{ar|رَجُلٌ أَرْمَلٌ} (un veuf)", "{ar|امْرَأَةٌ أَرْمَلَةٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le féminin de {ar|غَضْبَانُ} est {ar|غَضْبَى} ; celui de {ar|أَحْمَرُ} est {ar|حَمْرَاءُ} : ils n'ont pas de {ar|ة}."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l08.grammar-10#2",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|غَضْبَانُ} est-il diptote ?" },
+      "choices": [
+        { "fr": "C'est un adjectif qui se termine par un alif et un nūn ajoutés, et son féminin n'a pas de {ar|ة}" },
+        { "fr": "C'est un nom propre" },
+        { "fr": "Son féminin se fait avec {ar|ة}" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur : {ar|زِيَادَةُ أَلِفٍ وَنُونٍ} avec la condition {ar|مُؤَنَّثُهُ بِغَيْرِ تَاءِ التَّأْنِيثِ}."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-10#3",
+      "type": "sort",
+      "categories": [ { "fr": "diptote (sans tanwin)" }, { "fr": "il garde le tanwin" } ],
+      "cards": [
+        { "ar": "أَحْمَرُ", "category": 0 },
+        { "ar": "أَعْرَجُ", "category": 0 },
+        { "ar": "غَضْبَانُ", "category": 0 },
+        { "ar": "أَكْبَرُ", "category": 0 },
+        { "ar": "أَرْمَلٌ", "category": 1 },
+        { "ar": "سَيْفَانٌ", "category": 1 }
+      ],
+      "instruction": "Cet adjectif est-il diptote ?",
+      "explain": "{ar|أَرْمَلٌ} (féminin {ar|أَرْمَلَةٌ}) et {ar|سَيْفَانٌ} (féminin {ar|سَيْفَانَةٌ}) ont un féminin en {ar|ة} : le tanwin reste. Les autres n'en ont pas : diptotes."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-10#4",
+      "type": "true_false",
+      "statement": { "fr": "{ar|سَيْفَانٌ} garde le tanwin parce que son féminin se fait avec {ar|ة}." },
+      "answer": true,
+      "explain": "Oui : {ar|امْرَأَةٌ سَيْفَانَةٌ}. Le professeur : si le féminin est avec {ar|ة}, l'adjectif est {ar|صُرِفَ} (il prend le tanwin)."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-10#5",
+      "type": "spot",
+      "instruction": "Touche l'adjectif diptote.",
+      "instructionAr": "عَيِّنِ الصِّفَةَ الْمَمْنُوعَةَ مِنَ الصَّرْفِ.",
+      "words": ["مَرَرْتُ", "بِرَجُلٍ", "أَعْرَجَ", "وَامْرَأَةٍ", "أَرْمَلَةٍ."],
+      "answers": [2],
+      "fr": "Je suis passé près d'un homme boiteux et d'une femme veuve.",
+      "explain": "{ar|أَعْرَجَ} a le modèle {ar|أَفْعَلُ} et son féminin n'a pas de {ar|ة} : diptote. {ar|أَرْمَلَةٍ} garde le tanwin."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-10#6",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la raison de {ar|أَكْبَرَ} dans {ar|سَلَّمْتُ عَلَى أَكْبَرَ مِنْ زَيْدٍ} ?" },
+      "choices": [
+        { "ar": "لِلْوَصْفِيَّةِ وَوَزْنِ الْفِعْلِ" },
+        { "ar": "لِلْعَلَمِيَّةِ وَوَزْنِ الْفِعْلِ" },
+        { "ar": "لِلْوَصْفِيَّةِ وَالتَّأْنِيثِ" }
+      ],
+      "answer": 0,
+      "explain": "{ar|أَكْبَرُ} est un adjectif (la raison de sens) sur le modèle {ar|أَفْعَلُ}, comme un verbe (la raison de forme)."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-10#7",
+      "type": "analysis",
+      "words": ["سَلَّمْتُ", "عَلَى", "أَكْبَرَ", "مِنْ", "زَيْدٍ"],
+      "fr": "J'ai salué quelqu'un de plus grand que Zayd.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمٌ", "fr": "nom" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْرُورٌ", "fr": "génitif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةِ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                {
+                  "ar": "مَمْنُوعٌ مِنَ الصَّرْفِ لِلْوَصْفِيَّةِ وَوَزْنِ الْفِعْلِ",
+                  "fr": "diptote : adjectif et modèle d'un verbe"
+                },
+                {
+                  "ar": "مَمْنُوعٌ مِنَ الصَّرْفِ لِلْعَلَمِيَّةِ وَوَزْنِ الْفِعْلِ",
+                  "fr": "diptote : nom propre et modèle d'un verbe"
+                },
+                { "ar": "مُنْصَرِفٌ", "fr": "qui prend le tanwin" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ"
+            }
+          ],
+          "fr": "{ar|أَكْبَرَ} : nom, au génitif ; la marque de son génitif est la fatha, en remplacement de la kasra, parce qu'il est diptote : à cause de l'adjectif et du modèle d'un verbe."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l08.grammar-10#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je suis passé près d'un homme boiteux.",
+      "answers": ["مَرَرْتُ بِرَجُلٍ أَعْرَجَ"],
+      "explain": "{ar|أَعْرَجَ} est diptote : l'adjectif de modèle {ar|أَفْعَلُ}, la fatha après {ar|بِرَجُلٍ}."
+    }
+  ]
+}

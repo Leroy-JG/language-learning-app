@@ -1,0 +1,289 @@
+{
+  "id": "ajroumiya.l08.practice-2",
+  "type": "grammar",
+  "title": "Analyser un diptote",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l08.practice-2#1",
+      "type": "tip",
+      "title": "L'analyse complète d'un diptote",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tu sais analyser un diptote au génitif (chapitre 7). Maintenant tu y ajoutes **ses deux raisons**, comme le fait le professeur."
+        },
+        {
+          "type": "resume",
+          "ar": "اسْمٌ مَجْرُورٌ وَعَلَامَةُ جَرِّهِ الْفَتْحَةُ نِيَابَةً عَنِ الْكَسْرَةِ لِأَنَّهُ مَمْنُوعٌ مِنَ الصَّرْفِ لِلْعَلَمِيَّةِ وَالتَّأْنِيثِ.",
+          "fr": "Un nom, au génitif ; la marque de son génitif est la fatha, en remplacement de la kasra, parce qu'il est diptote : à cause du nom propre et du féminin."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Cette formule réunit celle du chapitre 7 (la fatha en remplacement de la kasra) et les raisons du tome 4 : elle n'est pas écrite telle quelle dans les diapositives."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l08.practice-2#2",
+      "type": "analysis",
+      "words": ["سَلَّمْتُ", "عَلَى", "زَيْنَبَ"],
+      "fr": "J'ai salué Zaynab.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمٌ", "fr": "nom" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْرُورٌ", "fr": "génitif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةِ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                {
+                  "ar": "مَمْنُوعٌ مِنَ الصَّرْفِ لِلْعَلَمِيَّةِ وَالتَّأْنِيثِ",
+                  "fr": "diptote : nom propre et féminin"
+                },
+                {
+                  "ar": "مَمْنُوعٌ مِنَ الصَّرْفِ لِلْعَلَمِيَّةِ وَالْعُجْمَةِ",
+                  "fr": "diptote : nom propre et origine étrangère"
+                },
+                { "ar": "مُنْصَرِفٌ", "fr": "qui prend le tanwin" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ"
+            }
+          ],
+          "fr": "{ar|زَيْنَبَ} : nom, au génitif ; la marque de son génitif est la fatha, en remplacement de la kasra, parce qu'il est diptote : à cause du nom propre et du féminin."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l08.practice-2#3",
+      "type": "question",
+      "prompt": { "fr": "Quelles sont les deux raisons de {ar|إِبْرَاهِيمَ} dans {ar|سَلَّمْتُ عَلَى إِبْرَاهِيمَ} ?" },
+      "choices": [
+        { "ar": "لِلْعَلَمِيَّةِ وَالْعُجْمَةِ" },
+        { "ar": "لِلْعَلَمِيَّةِ وَالتَّأْنِيثِ" },
+        { "ar": "لِلْوَصْفِيَّةِ وَوَزْنِ الْفِعْلِ" }
+      ],
+      "answer": 0,
+      "explain": "{ar|إِبْرَاهِيمُ} est un nom propre (la raison de sens) d'origine étrangère, de plus de trois lettres (la raison de forme)."
+    },
+    {
+      "id": "ajroumiya.l08.practice-2#4",
+      "type": "analysis",
+      "words": ["سَلَّمْتُ", "عَلَى", "عُمَرَ"],
+      "fr": "J'ai salué ʿUmar.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمٌ", "fr": "nom" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْرُورٌ", "fr": "génitif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةِ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                {
+                  "ar": "مَمْنُوعٌ مِنَ الصَّرْفِ لِلْعَلَمِيَّةِ وَالْعَدْلِ",
+                  "fr": "diptote : nom propre et détournement"
+                },
+                {
+                  "ar": "مَمْنُوعٌ مِنَ الصَّرْفِ لِلْعَلَمِيَّةِ وَالتَّأْنِيثِ",
+                  "fr": "diptote : nom propre et féminin"
+                },
+                { "ar": "مُنْصَرِفٌ", "fr": "qui prend le tanwin" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ"
+            }
+          ],
+          "fr": "{ar|عُمَرَ} : nom, au génitif ; la marque de son génitif est la fatha, en remplacement de la kasra, parce qu'il est diptote : à cause du nom propre et du détournement."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l08.practice-2#5",
+      "type": "sort",
+      "categories": [
+        { "ar": "الْعَلَمِيَّةُ وَالتَّأْنِيثُ" },
+        { "ar": "الْعَلَمِيَّةُ وَالْعُجْمَةُ" },
+        { "ar": "الْعَلَمِيَّةُ وَوَزْنُ الْفِعْلِ" }
+      ],
+      "cards": [
+        { "ar": "فَاطِمَةُ", "category": 0 },
+        { "ar": "زَيْنَبُ", "category": 0 },
+        { "ar": "إِبْرَاهِيمُ", "category": 1 },
+        { "ar": "إِسْحَاقُ", "category": 1 },
+        { "ar": "أَحْمَدُ", "category": 2 },
+        { "ar": "يَزِيدُ", "category": 2 }
+      ],
+      "instruction": "Quelles sont les deux raisons de ce nom propre ?",
+      "explain": "{ar|فَاطِمَةُ} et {ar|زَيْنَبُ} : le féminin. {ar|إِبْرَاهِيمُ} et {ar|إِسْحَاقُ} : l'origine étrangère. {ar|أَحْمَدُ} et {ar|يَزِيدُ} : le modèle d'un verbe."
+    },
+    {
+      "id": "ajroumiya.l08.practice-2#6",
+      "type": "analysis",
+      "words": ["دَرَسْتُ", "فِي", "مَدَارِسَ", "كَثِيرَةٍ"],
+      "fr": "J'ai étudié dans beaucoup d'écoles.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمٌ", "fr": "nom" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْرُورٌ", "fr": "génitif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةِ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                {
+                  "ar": "مَمْنُوعٌ مِنَ الصَّرْفِ لِصِيغَةِ مُنْتَهَى الْجُمُوعِ",
+                  "fr": "diptote : forme limite du pluriel brisé"
+                },
+                {
+                  "ar": "مَمْنُوعٌ مِنَ الصَّرْفِ لِلْعَلَمِيَّةِ وَالْعَدْلِ",
+                  "fr": "diptote : nom propre et détournement"
+                },
+                { "ar": "مُنْصَرِفٌ", "fr": "qui prend le tanwin" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ"
+            }
+          ],
+          "fr": "{ar|مَدَارِسَ} : nom, au génitif ; la marque de son génitif est la fatha, en remplacement de la kasra, parce qu'il est diptote : à cause de la forme limite du pluriel brisé."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l08.practice-2#7",
+      "type": "true_false",
+      "statement": { "fr": "{ar|مَدَارِسُ} est diptote à cause de deux raisons." },
+      "answer": false,
+      "explain": "Non : une seule raison suffit ici, la forme limite du pluriel brisé. {ar|زَيْنَبُ}, lui, en a deux : le nom propre et le féminin."
+    },
+    {
+      "id": "ajroumiya.l08.practice-2#8",
+      "type": "spot",
+      "instruction": "Touche le diptote qui n'a qu'une seule raison.",
+      "words": ["دَرَسَتْ", "زَيْنَبُ", "فِي", "مَدَارِسَ", "كَثِيرَةٍ."],
+      "answers": [3],
+      "fr": "Zaynab a étudié dans beaucoup d'écoles.",
+      "explain": "{ar|مَدَارِسَ} n'a qu'une raison (la forme limite). {ar|زَيْنَبُ} en a deux : le nom propre et le féminin."
+    },
+    {
+      "id": "ajroumiya.l08.practice-2#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zaynab a étudié dans beaucoup d'écoles.",
+      "answers": ["دَرَسَتْ زَيْنَبُ فِي مَدَارِسَ كَثِيرَةٍ"],
+      "explain": "{ar|زَيْنَبُ} (sans tanwin) puis {ar|مَدَارِسَ} après {ar|فِي} : deux diptotes."
+    }
+  ]
+}

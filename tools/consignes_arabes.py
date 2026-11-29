@@ -315,6 +315,17 @@ CONSIGNES = {
     "Si ce mot est au génitif, quelle est sa marque ?": "إِنْ كَانَتْ هٰذِهِ الْكَلِمَةُ مَجْرُورَةً فَمَا عَلَامَةُ جَرِّهَا؟",
     "Quelle est la marque du génitif de ce mot ?": "مَا عَلَامَةُ جَرِّ هٰذِهِ الْكَلِمَةِ؟",
     "Ce duel prend-il l'alif ou le yā' ?": "أَعَلَامَةُ هٰذَا الْمُثَنَّى الْأَلِفُ أَمِ الْيَاءُ؟",
+    # ---- Al-Ajroumiya, chapitre 8 : le tanwin et le diptote
+    "Quel est l'état de ce nom ?": "مَا حَالُ هٰذَا الِاسْمِ؟",
+    "Quel est ce tanwin ?": "أَيُّ تَنْوِينٍ هٰذَا؟",
+    "De quelle sorte est ce tanwin ?": "مَا نَوْعُ هٰذَا التَّنْوِينِ؟",
+    "Féminin réel ou figuré ?": "أَحَقِيقِيٌّ هٰذَا الْمُؤَنَّثُ أَمْ مَجَازِيٌّ؟",
+    "Quel alif du féminin ce nom porte-t-il ?": "أَيُّ أَلِفِ تَأْنِيثٍ فِي هٰذَا الِاسْمِ؟",
+    "Quelle est la raison de forme de ce nom propre ?": "مَا الْعِلَّةُ اللَّفْظِيَّةُ فِي هٰذَا الْعَلَمِ؟",
+    "Ce nom propre est-il détourné ?": "أَهٰذَا الْعَلَمُ مَعْدُولٌ؟",
+    "Touche l'adjectif diptote.": "عَيِّنِ الصِّفَةَ الْمَمْنُوعَةَ مِنَ الصَّرْفِ.",
+    "Touche le nom propre détourné.": "عَيِّنِ الْعَلَمَ الْمَعْدُولَ.",
+    "Touche le nombre détourné.": "عَيِّنِ الْعَدَدَ الْمَعْدُولَ.",
 }
 
 # Une consigne dont le terme arabe n'est enseigné qu'à partir d'un chapitre n'est écrite qu'à partir de celui-ci.

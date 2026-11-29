@@ -1,0 +1,145 @@
+{
+  "id": "ajroumiya.l08.grammar-5",
+  "type": "grammar",
+  "title": "Le féminin : réel ou figuré, avec ou sans signe",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l08.grammar-5#1",
+      "type": "tip",
+      "title": "Deux sortes de féminin",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur commence les raisons de forme par **le féminin** : un nom propre féminin est diptote. Mais il précise d'abord ce qu'est un féminin. Il y en a de deux sortes :"
+        },
+        {
+          "type": "resume",
+          "ar": "الْمُؤَنَّثُ نَوْعَانِ: حَقِيقِيٌّ وَمَجَازِيٌّ.",
+          "fr": "Le féminin est de deux sortes : réel et figuré."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le féminin **réel**, c'est un être qui enfante ou qui pond et se reproduit : une femme. Le féminin **figuré**, c'est un mot qui est féminin seulement dans la grammaire : une ville, une heure, le soleil."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l08.grammar-5#2", "type": "present", "item": "w:haqiqi" },
+    { "id": "ajroumiya.l08.grammar-5#3", "type": "present", "item": "w:majazi" },
+    {
+      "id": "ajroumiya.l08.grammar-5#4",
+      "type": "question",
+      "prompt": { "fr": "Qu'est-ce qu'un féminin « réel » ?" },
+      "choices": [
+        { "fr": "Un être qui enfante ou qui pond, et se reproduit" },
+        { "fr": "Un mot qui se termine par {ar|ة}" },
+        { "fr": "Un mot sans aucun signe du féminin" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur : {ar|مَا تَلِدُ أَوْ تَبِيضُ وَتَتَنَاسَلُ}. Le {ar|ة} et l'absence de signe n'ont rien à voir : {ar|مَكَّةُ} se termine par {ar|ة} sans être un être vivant."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-5#5",
+      "type": "tip",
+      "title": "Avec ou sans signe visible",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Chacune de ces deux sortes se partage encore en deux, selon que le mot **porte un signe du féminin** ({ar|لَفْظِيٌّ}) ou **n'en porte pas** ({ar|مَعْنَوِيٌّ}). Il y a trois signes du féminin :"
+        },
+        {
+          "type": "table",
+          "header": ["Le signe", "Exemple"],
+          "rows": [
+            ["{ar|تَاءُ التَّأْنِيثِ الْمُتَحَرِّكَةُ الْمَرْبُوطَةُ} (le tā' marbūṭa)", "{ar|فَاطِمَةُ}"],
+            ["{ar|أَلِفُ التَّأْنِيثِ الْمَقْصُورَةُ} (l'alif sans hamza)", "{ar|لَيْلَى}"],
+            ["{ar|أَلِفُ التَّأْنِيثِ الْمَمْدُودَةُ} (l'alif suivi de hamza)", "{ar|حَسْنَاءُ}"]
+          ]
+        },
+        {
+          "type": "table",
+          "header": ["Le féminin", "avec un signe : {ar|لَفْظِيٌّ}", "sans signe : {ar|مَعْنَوِيٌّ}"],
+          "rows": [
+            [
+              "féminin réel : {ar|حَقِيقِيٌّ}",
+              "{ar|فَاطِمَةُ}, {ar|لَيْلَى}, {ar|حَسْنَاءُ}",
+              "{ar|زَيْنَبُ}, {ar|سُعَادُ}"
+            ],
+            [
+              "féminin figuré : {ar|مَجَازِيٌّ}",
+              "{ar|مَكَّةُ}, {ar|سَاعَةٌ}, {ar|صَحْرَاءُ}",
+              "{ar|شَمْسٌ}, {ar|دَارٌ}, {ar|حَرْبٌ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Ce classement vaut pour tout mot féminin. Mais le {ar|ة} ou l'absence de signe ne rendent un nom diptote que s'il est aussi un **nom propre** : {ar|فَاطِمَةُ}, {ar|مَكَّةُ}, {ar|زَيْنَبُ} ; pas {ar|سَاعَةٌ} ni {ar|شَمْسٌ}, qui sont des noms communs. Les deux alifs du féminin, eux, suffisent seuls : tu le verras plus loin."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l08.grammar-5#6", "type": "present", "item": "w:manawi" },
+    {
+      "id": "ajroumiya.l08.grammar-5#7",
+      "type": "sort",
+      "categories": [ { "fr": "féminin réel" }, { "fr": "féminin figuré" } ],
+      "cards": [
+        { "ar": "فَاطِمَةُ", "category": 0 },
+        { "ar": "زَيْنَبُ", "category": 0 },
+        { "ar": "لَيْلَى", "category": 0 },
+        { "ar": "مَكَّةُ", "category": 1 },
+        { "ar": "سَاعَةٌ", "category": 1 },
+        { "ar": "شَمْسٌ", "category": 1 }
+      ],
+      "instruction": "Féminin réel ou figuré ?",
+      "instructionAr": "أَحَقِيقِيٌّ هٰذَا الْمُؤَنَّثُ أَمْ مَجَازِيٌّ؟",
+      "explain": "{ar|فَاطِمَةُ}, {ar|زَيْنَبُ} et {ar|لَيْلَى} sont des femmes : le féminin réel. Une ville ({ar|مَكَّةُ}), une heure ({ar|سَاعَةٌ}) et le soleil ({ar|شَمْسٌ}) ne donnent pas naissance : le féminin figuré."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-5#8",
+      "type": "sort",
+      "categories": [ { "fr": "avec un signe visible" }, { "fr": "sans signe visible" } ],
+      "cards": [
+        { "ar": "فَاطِمَةُ", "category": 0 },
+        { "ar": "لَيْلَى", "category": 0 },
+        { "ar": "حَسْنَاءُ", "category": 0 },
+        { "ar": "زَيْنَبُ", "category": 1 },
+        { "ar": "سُعَادُ", "category": 1 },
+        { "ar": "شَمْسٌ", "category": 1 }
+      ],
+      "instruction": "Ce féminin a-t-il un signe visible ?",
+      "explain": "{ar|فَاطِمَةُ} (le {ar|ة}), {ar|لَيْلَى} (l'alif sans hamza) et {ar|حَسْنَاءُ} (l'alif suivi de hamza) portent un signe. {ar|زَيْنَبُ}, {ar|سُعَادُ} et {ar|شَمْسٌ} n'en portent aucun."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-5#9",
+      "type": "question",
+      "prompt": { "fr": "Quel est le signe du féminin de {ar|لَيْلَى} ?" },
+      "choices": [
+        { "ar": "أَلِفُ التَّأْنِيثِ الْمَقْصُورَةُ" },
+        { "ar": "أَلِفُ التَّأْنِيثِ الْمَمْدُودَةُ" },
+        { "ar": "تَاءُ التَّأْنِيثِ الْمَرْبُوطَةُ" }
+      ],
+      "answer": 0,
+      "explain": "{ar|لَيْلَى} se termine par un alif sans hamza ({ar|ى}) : {ar|أَلِفُ التَّأْنِيثِ الْمَقْصُورَةُ}."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-5#10",
+      "type": "fill_gap",
+      "sentence": "زَيْنَبُ مُؤَنَّثٌ حَقِيقِيٌّ {0}.",
+      "fr": "Zaynab est un féminin réel, sans signe visible.",
+      "gaps": [ { "answers": ["مَعْنَوِيٌّ"] } ],
+      "options": ["مَعْنَوِيٌّ", "لَفْظِيٌّ"],
+      "explain": "{ar|زَيْنَبُ} est une femme (féminin réel), mais le mot ne porte aucun signe : {ar|مَعْنَوِيٌّ}."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-5#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "un féminin figuré (deux mots)",
+      "answers": ["مُؤَنَّثٌ مَجَازِيٌّ"],
+      "explain": "{ar|مُؤَنَّثٌ مَجَازِيٌّ} : un féminin qui n'enfante pas."
+    }
+  ]
+}

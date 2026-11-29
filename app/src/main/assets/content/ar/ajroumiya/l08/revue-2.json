@@ -1,0 +1,103 @@
+{
+  "id": "ajroumiya.l08.revue-2",
+  "type": "review",
+  "title": "Le nom interdit de sarf : la définition",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l08.revue-2#1",
+      "type": "tip",
+      "title": "La définition du professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tu connais le diptote. Voici comment le professeur le **définit**, en une phrase, avec le mot que tu viens d'apprendre (le tanwin ordinaire)."
+        },
+        {
+          "type": "resume",
+          "ar": "الْمَمْنُوعُ مِنَ الصَّرْفِ هُوَ الِاسْمُ الَّذِي لَا يَقْبَلُ تَنْوِينَ التَّمْكِينِ وَلَا الْكَسْرَةَ لِشَبَهِهِ بِالْفِعْلِ.",
+          "fr": "Le nom interdit de sarf est le nom qui n'accepte ni le tanwin ordinaire ni la kasra, parce qu'il ressemble au verbe."
+        },
+        {
+          "type": "rappel",
+          "ar": "لَا يَقْبَلُ الْكَسْرَةَ فِي الْجَرِّ مَا لَمْ يُضَفْ إِلَى اسْمٍ آخَرَ أَوْ تَدْخُلْ عَلَيْهِ الْ.",
+          "fr": "Il n'accepte pas la kasra au génitif, tant qu'il n'est pas annexé à un autre nom et que l'article {ar|الْ} n'entre pas sur lui."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l08.revue-2#2", "type": "present", "item": "p:mamnu-def" },
+    {
+      "id": "ajroumiya.l08.revue-2#3",
+      "type": "question",
+      "prompt": { "fr": "Que n'accepte pas le nom interdit de sarf ?" },
+      "choices": [
+        { "fr": "Ni le tanwin ordinaire ni, en général, la kasra du génitif" },
+        { "fr": "Ni la fatha ni la damma" },
+        { "fr": "Ni l'article ni l'annexion" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur : {ar|لَا يَقْبَلُ تَنْوِينَ التَّمْكِينِ وَلَا الْكَسْرَةَ}. Il accepte pourtant la kasra quand il a l'article ou une annexion."
+    },
+    {
+      "id": "ajroumiya.l08.revue-2#4",
+      "type": "tip",
+      "title": "Il ressemble au verbe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pourquoi dit-on qu'il « ressemble au verbe » ? Un verbe n'a ni tanwin ni génitif. Le professeur explique qu'un nom lui ressemble quand il porte **deux raisons « secondaires »** : l'une de sens, l'autre de forme."
+        },
+        {
+          "type": "rappel",
+          "ar": "يُشْبِهُ الْفِعْلَ لِوُجُودِ عِلَّتَيْنِ فَرْعِيَّتَيْنِ فِيهِ، إِحْدَاهُمَا مَعْنَوِيَّةٌ وَالْأُخْرَى لَفْظِيَّةٌ.",
+          "fr": "Il ressemble au verbe parce qu'il y a en lui deux raisons secondaires, l'une de sens et l'autre de forme."
+        },
+        {
+          "type": "paragraph",
+          "text": "La première raison tient au sens (le nom propre, l'adjectif), la seconde à la forme du mot (le féminin, l'origine étrangère…). Un nom peut aussi être diptote avec **une seule** raison, qui vaut les deux."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l08.revue-2#5", "type": "present", "item": "p:illatan-ijtimaa" },
+    {
+      "id": "ajroumiya.l08.revue-2#6",
+      "type": "sort",
+      "categories": [ { "fr": "la fatha, sans tanwin" }, { "fr": "la kasra" } ],
+      "cards": [
+        { "ar": "عَلَى أَحْمَدَ", "category": 0 },
+        { "ar": "مِنْ مَسَاجِدَ كَبِيرَةٍ", "category": 0 },
+        { "ar": "فِي الْمَسَاجِدِ", "category": 1 },
+        { "ar": "فِي مَسَاجِدِ الْمَدِينَةِ", "category": 1 },
+        { "ar": "مَعَ أَكْبَرِ الطُّلَّابِ", "category": 1 },
+        { "ar": "عَلَى عُمَرَ", "category": 0 }
+      ],
+      "instruction": "Quelle fin prend ce diptote ?",
+      "explain": "Sans article ni annexion : la fatha. Avec l'article ({ar|الْمَسَاجِدِ}) ou comme premier terme d'une annexion ({ar|مَسَاجِدِ الْمَدِينَةِ}, {ar|أَكْبَرِ الطُّلَّابِ}) : la kasra."
+    },
+    {
+      "id": "ajroumiya.l08.revue-2#7",
+      "type": "true_false",
+      "statement": { "fr": "Le diptote {ar|مَسَاجِدُ} garde la fatha dans {ar|فِي الْمَسَاجِدِ}." },
+      "answer": false,
+      "explain": "Non : avec l'article {ar|الْ}, le diptote reprend la kasra : {ar|فِي الْمَسَاجِدِ}."
+    },
+    {
+      "id": "ajroumiya.l08.revue-2#8",
+      "type": "spot",
+      "instruction": "Touche le diptote qui a gardé la fatha.",
+      "words": ["سَلَّمْتُ", "عَلَى", "أَحْمَدَ", "وَعَلَى", "أَكْبَرِ", "الطُّلَّابِ."],
+      "answers": [2],
+      "fr": "J'ai salué Aḥmad et j'ai salué le plus grand des étudiants.",
+      "explain": "{ar|أَحْمَدَ} est seul, sans article ni annexion : la fatha. {ar|أَكْبَرِ} est premier terme d'une annexion : la kasra."
+    },
+    {
+      "id": "ajroumiya.l08.revue-2#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai étudié dans les écoles de la ville.",
+      "answers": ["دَرَسْتُ فِي مَدَارِسِ الْمَدِينَةِ"],
+      "explain": "{ar|مَدَارِسِ} est un diptote, premier terme d'une annexion : la kasra."
+    }
+  ]
+}

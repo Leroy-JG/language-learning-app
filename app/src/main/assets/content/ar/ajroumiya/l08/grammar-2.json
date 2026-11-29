@@ -1,0 +1,117 @@
+{
+  "id": "ajroumiya.l08.grammar-2",
+  "type": "grammar",
+  "title": "Quatre sortes de tanwin (1) : ordinaire et d'indétermination",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l08.grammar-2#1",
+      "type": "tip",
+      "title": "Le tanwin n'est pas toujours le même",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le sarf, c'est le tanwin. Mais le professeur montre qu'il y a **quatre sortes de tanwin**, selon ce qu'il fait dans le mot. Voici le tableau d'ensemble, que les trois activités suivantes détaillent."
+        },
+        {
+          "type": "table",
+          "header": ["Le tanwin", "Ce qu'il fait", "Exemples du professeur"],
+          "rows": [
+            ["{ar|تَنْوِينُ التَّمْكِينِ}", "il montre que le nom est un nom ordinaire", "{ar|زَيْدٌ}, {ar|بَيْتٌ}"],
+            [
+              "{ar|تَنْوِينُ التَّنْكِيرِ}",
+              "il rend indéfini un nom invariable",
+              "{ar|سِيبَوَيْهٍ}, {ar|صَهٍ}, {ar|مَهٍ}"
+            ],
+            [
+              "{ar|تَنْوِينُ الْمُقَابَلَةِ}",
+              "il est la contrepartie du nūn du pluriel masculin sain",
+              "{ar|مُسْلِمَاتٌ}, {ar|طَالِبَاتٌ}"
+            ],
+            [
+              "{ar|تَنْوِينُ الْعِوَضِ}",
+              "il remplace un élément supprimé",
+              "{ar|قَاضٍ}, {ar|كُلٌّ}, {ar|حِينَئِذٍ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Ce que le diptote refuse, c'est le premier : le tanwin ordinaire. Les trois autres peuvent apparaître : le tanwin d'indétermination sur des noms invariables, celui de contrepartie sur le pluriel féminin sain, celui de compensation sur certains noms, même des diptotes (comme {ar|جَوَارٍ})."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l08.grammar-2#2", "type": "present", "item": "w:tanwin-tamkin" },
+    { "id": "ajroumiya.l08.grammar-2#3", "type": "present", "item": "w:tanwin-tankir" },
+    {
+      "id": "ajroumiya.l08.grammar-2#4",
+      "type": "question",
+      "prompt": { "fr": "Quel tanwin y a-t-il à la fin de {ar|بَيْتٌ} ?" },
+      "choices": [
+        { "ar": "تَنْوِينُ التَّمْكِينِ" },
+        { "ar": "تَنْوِينُ التَّنْكِيرِ" },
+        { "ar": "تَنْوِينُ الْمُقَابَلَةِ" }
+      ],
+      "answer": 0,
+      "explain": "{ar|بَيْتٌ} est un nom ordinaire : son tanwin est le tanwin ordinaire, {ar|تَنْوِينُ التَّمْكِينِ}."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-2#5",
+      "type": "true_false",
+      "statement": { "fr": "Un nom diptote comme {ar|أَحْمَدُ} prend le tanwin ordinaire." },
+      "answer": false,
+      "explain": "Non : le tanwin ordinaire ({ar|تَنْوِينُ التَّمْكِينِ}) est justement celui que le diptote n'accepte pas."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-2#6",
+      "type": "tip",
+      "title": "Le tanwin d'indétermination",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Certains noms **invariables** peuvent prendre un tanwin pour devenir indéfinis. Le professeur donne trois exemples."
+        },
+        { "type": "example", "ar": "مَرَرْتُ بِسِيبَوَيْهٍ.", "fr": "Je suis passé près d'un (certain) Sībawayh." },
+        {
+          "type": "table",
+          "header": ["Le mot", "Ce que dit le professeur"],
+          "rows": [
+            ["{ar|صَهٍ}", "{ar|اُسْكُتْ مُطْلَقًا} : tais-toi, en toute circonstance"],
+            ["{ar|مَهٍ}", "{ar|كُفَّ عَنْ كُلِّ فِعْلٍ} : arrête tout acte"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|سِيبَوَيْهِ} est le nom d'un grammairien célèbre : un nom propre composé (tu le reverras plus loin). Avec le tanwin d'indétermination, il ne désigne plus lui, mais n'importe quel homme de ce nom : « un Sībawayh ». {ar|صَهْ} et {ar|مَهْ} sont deux petits mots invariables qui donnent un ordre."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l08.grammar-2#7",
+      "type": "sort",
+      "categories": [ { "ar": "تَنْوِينُ التَّمْكِينِ" }, { "ar": "تَنْوِينُ التَّنْكِيرِ" } ],
+      "cards": [
+        { "ar": "زَيْدٌ", "category": 0 },
+        { "ar": "بَيْتٌ", "category": 0 },
+        { "ar": "كِتَابٌ", "category": 0 },
+        { "ar": "سِيبَوَيْهٍ", "category": 1 },
+        { "ar": "صَهٍ", "category": 1 },
+        { "ar": "مَهٍ", "category": 1 }
+      ],
+      "instruction": "Quel est ce tanwin ?",
+      "instructionAr": "أَيُّ تَنْوِينٍ هٰذَا؟",
+      "explain": "{ar|زَيْدٌ}, {ar|بَيْتٌ} et {ar|كِتَابٌ} sont des noms ordinaires : le tanwin ordinaire. {ar|سِيبَوَيْهٍ}, {ar|صَهٍ} et {ar|مَهٍ} sont des noms invariables qui prennent un tanwin pour devenir indéfinis."
+    },
+    {
+      "id": "ajroumiya.l08.grammar-2#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je suis passé près d'un (certain) Sībawayh.",
+      "answers": ["مَرَرْتُ بِسِيبَوَيْهٍ"],
+      "explain": "{ar|سِيبَوَيْهٍ} : le tanwin d'indétermination (kasra et tanwin après la préposition {ar|بِ})."
+    }
+  ]
+}
