@@ -80,4 +80,8 @@ sur des mots déjà enseignés.
 
 ## Relecture
 
-Trois relecteurs indépendants (arabe et fidélité aux PDF, lus en image ; exercices ; français et pédagogie), chaque remarque vérifiée. Résultat : voir ci-dessous.
+Trois relecteurs indépendants (arabe et fidélité aux PDF, lus en image ; exercices ; français et pédagogie), chaque remarque vérifiée. Résultat :
+
+- **Arabe / PDF** : aucune erreur ; matn, exemples, formules d'analyse et ajouts du chapitre (`إِخْوَتَكَ`, `أَخِي`, `أَبَا زَيْدٍ`, `الْمُدَرِّسَيْنِ`, la note sur l'alif muet) jugés conformes.
+- **Exercices** : aucune erreur de fond. Repris : `grammar-3#8` accepte aussi `قَاعِدٌ` (mot déjà enseigné) ; le 3ᵉ choix du `fill_gap` de `grammar-8` devient `الْمُسْلِمَانِ` (un groupe de « musulmans » peut être mixte, donc `الْمُسْلِمَاتِ` n'était pas strictement faux). **Écartés** : accepter `زَيْدًا ضَرَبْتُ` (complément avancé, rare, change l'accent) ; renommer l'étape « la fonction » des verbes en « la nature » (même libellé qu'aux chapitres 3 à 5).
+- **Français / pédagogie** : reprises (toutes vérifiées) : `practice-2#6` disait « annexé à un pronom » (la condition est « un mot autre que le yā' de moi », `أَبَا زَيْدٍ` est annexé à un nom) ; `grammar-6#3` disait « tous les mots sont à l'accusatif » (les autres mots des exemples sont au génitif) ; `grammar-1#4` classait le pluriel brisé avant `grammar-4` (cartes limitées à des noms au singulier et aux mots du tableau) ; `grammar-5#2` glosait « Écrire » (« Il écrit », comme au chapitre 5) ; `practice-5` : « une sorte de mots » (pas « un genre ») et une explication plus claire sur la suppression du nūn ; `grammar-9#8` : « toujours » retiré ; `revue-1#7` donne le mot à employer (`مُدَرِّسٌ`). Ajout d'oral certain : au pluriel féminin sain indéfini, le tanwin de l'accusatif est une kasra (`مُسْلِمَاتٍ`).
