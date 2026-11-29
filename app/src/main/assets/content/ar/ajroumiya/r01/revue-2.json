@@ -1,0 +1,376 @@
+{
+  "id": "ajroumiya.r01.revue-2",
+  "type": "review",
+  "title": "Prononcé ou sous-entendu : rappel",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.r01.revue-2#1",
+      "type": "tip",
+      "title": "Les trois causes du sous-entendu",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand on n'entend pas la voyelle d'iʿrāb, il y a toujours une raison. Le professeur en donne **trois**."
+        },
+        {
+          "type": "rappel",
+          "ar": "التَّعَذُّرُ هُوَ عَدَمُ الِاسْتِطَاعَةِ لِلنُّطْقِ بِالْحَرَكَةِ مُطْلَقًا.",
+          "fr": "L'impossibilité est le fait de ne pas pouvoir du tout prononcer la voyelle."
+        },
+        {
+          "type": "rappel",
+          "ar": "الثِّقَلُ هُوَ صُعُوبَةُ النُّطْقِ بِالْحَرَكَةِ.",
+          "fr": "La lourdeur est la difficulté de prononcer la voyelle."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْمُنَاسَبَةُ هِيَ اشْتِغَالُ آخِرِ الِاسْمِ بِحَرَكَةٍ مُنَاسِبَةٍ لِمَا بَعْدَهَا.",
+          "fr": "La convenance est l'occupation de la fin du nom par une voyelle qui convient à ce qui vient après elle."
+        },
+        {
+          "type": "table",
+          "header": ["La cause", "Son sens", "Un exemple du professeur"],
+          "rows": [
+            ["{ar|التَّعَذُّرُ}", "l'impossibilité", "{ar|جَاءَ مُوسَى}"],
+            ["{ar|الثِّقَلُ}", "la lourdeur", "{ar|جَاءَ الْقَاضِي}"],
+            ["{ar|الْمُنَاسَبَةُ}", "la convenance", "{ar|هٰذَا كِتَابِي}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.r01.revue-2#2",
+      "type": "tip",
+      "title": "Deux sortes de noms",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Deux sortes de noms ont une voyelle sous-entendue à cause d'une fin particulière :"
+        },
+        {
+          "type": "rappel",
+          "ar": "الِاسْمُ الْمَقْصُورُ هُوَ الِاسْمُ الَّذِي فِي آخِرِهِ أَلِفٌ لَازِمَةٌ، مِثْلَ: مُوسَى وَلَيْلَى.",
+          "fr": "Le nom maqṣūr est le nom qui a, à la fin, un alif qui reste toujours, comme {ar|مُوسَى} et {ar|لَيْلَى}."
+        },
+        {
+          "type": "rappel",
+          "ar": "الِاسْمُ الْمَنْقُوصُ هُوَ الِاسْمُ الَّذِي فِي آخِرِهِ يَاءٌ لَازِمَةٌ غَيْرُ مُشَدَّدَةٍ مَكْسُورٌ مَا قَبْلَهَا، مِثْلَ: الْقَاضِي، السَّاعِي.",
+          "fr": "Le nom manqūṣ est le nom qui a, à la fin, un yā' qui reste toujours, sans shadda, avec une kasra avant lui, comme {ar|الْقَاضِي} (le juge) et {ar|السَّاعِي} (celui qui s'empresse)."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.r01.revue-2#3",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|لَفْظِيٌّ} ?" },
+      "choices": [ { "fr": "prononcé, apparent" }, { "fr": "sous-entendu" }, { "fr": "invariable" } ],
+      "answer": 0,
+      "explain": "{ar|التَّغْيِيرُ اللَّفْظِيُّ} : on l'entend, il est apparent."
+    },
+    {
+      "id": "ajroumiya.r01.revue-2#4",
+      "type": "true_false",
+      "statement": { "fr": "Une voyelle sous-entendue est une voyelle qui n'existe pas dans l'analyse." },
+      "answer": false,
+      "explain": "Non : elle existe dans l'analyse, on ne l'entend simplement pas. {ar|الضَّمَّةُ الْمُقَدَّرَةُ} : la damma sous-entendue."
+    },
+    {
+      "id": "ajroumiya.r01.revue-2#5",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi la damma de {ar|جَاءَ مُوسَى} n'est-elle pas prononcée ?" },
+      "choices": [ { "ar": "التَّعَذُّرُ" }, { "ar": "الثِّقَلُ" }, { "ar": "الْمُنَاسَبَةُ" } ],
+      "answer": 0,
+      "explain": "{ar|مُوسَى} finit par un alif : il est impossible d'y prononcer une voyelle."
+    },
+    {
+      "id": "ajroumiya.r01.revue-2#6",
+      "type": "analysis",
+      "words": ["جَاءَ", "مُوسَى"],
+      "fr": "Moïse est venu.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "سَبَبُ التَّقْدِيرِ", "fr": "la cause du sous-entendu" },
+              "choices": [
+                { "ar": "التَّعَذُّرُ", "fr": "l'impossibilité" },
+                { "ar": "الثِّقَلُ", "fr": "la lourdeur" },
+                {
+                  "ar": "اشْتِغَالُ الْمَحَلِّ بِالْحَرَكَةِ الْمُنَاسِبَةِ",
+                  "fr": "la place est occupée par la voyelle qui convient"
+                }
+              ],
+              "answer": 0,
+              "lead": "مَنَعَ مِنْ ظُهُورِهَا"
+            }
+          ],
+          "fr": "Moïse : sujet du verbe, au nominatif ; la marque de son nominatif est la damma sous-entendue, dont l'impossibilité empêche l'apparition."
+        }
+      ],
+      "shuffle": false
+    },
+    {
+      "id": "ajroumiya.r01.revue-2#7",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi la damma de {ar|جَاءَ الْقَاضِي} n'est-elle pas prononcée ?" },
+      "choices": [ { "ar": "الثِّقَلُ" }, { "ar": "التَّعَذُّرُ" }, { "ar": "الْمُنَاسَبَةُ" } ],
+      "answer": 0,
+      "explain": "{ar|الْقَاضِي} est un nom manqūṣ : la damma serait lourde à prononcer."
+    },
+    {
+      "id": "ajroumiya.r01.revue-2#8",
+      "type": "analysis",
+      "words": ["جَاءَ", "الْقَاضِي"],
+      "fr": "Le juge est venu.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "سَبَبُ التَّقْدِيرِ", "fr": "la cause du sous-entendu" },
+              "choices": [
+                { "ar": "التَّعَذُّرُ", "fr": "l'impossibilité" },
+                { "ar": "الثِّقَلُ", "fr": "la lourdeur" },
+                {
+                  "ar": "اشْتِغَالُ الْمَحَلِّ بِالْحَرَكَةِ الْمُنَاسِبَةِ",
+                  "fr": "la place est occupée par la voyelle qui convient"
+                }
+              ],
+              "answer": 1,
+              "lead": "مَنَعَ مِنْ ظُهُورِهَا"
+            }
+          ],
+          "fr": "{ar|الْقَاضِي} : sujet du verbe, au nominatif ; la marque de son nominatif est la damma sous-entendue, dont la lourdeur empêche l'apparition."
+        }
+      ],
+      "shuffle": false
+    },
+    {
+      "id": "ajroumiya.r01.revue-2#9",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|ضَرَبْتُ الْقَاضِيَ}, la fatha de la fin est…" },
+      "choices": [
+        { "fr": "apparente : on l'entend" },
+        { "fr": "sous-entendue à cause de l'impossibilité" },
+        { "fr": "sous-entendue à cause de la lourdeur" }
+      ],
+      "answer": 0,
+      "explain": "Dans le nom manqūṣ, la fatha reste apparente."
+    },
+    {
+      "id": "ajroumiya.r01.revue-2#10",
+      "type": "analysis",
+      "words": ["هٰذَا", "كِتَابِي"],
+      "fr": "Ceci est mon livre.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "خَبَرٌ", "fr": "prédicat" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "سَبَبُ التَّقْدِيرِ", "fr": "la cause du sous-entendu" },
+              "choices": [
+                { "ar": "التَّعَذُّرُ", "fr": "l'impossibilité" },
+                { "ar": "الثِّقَلُ", "fr": "la lourdeur" },
+                {
+                  "ar": "اشْتِغَالُ الْمَحَلِّ بِالْحَرَكَةِ الْمُنَاسِبَةِ",
+                  "fr": "la place est occupée par la voyelle qui convient"
+                }
+              ],
+              "answer": 2,
+              "lead": "مَنَعَ مِنْ ظُهُورِهَا"
+            }
+          ],
+          "fr": "{ar|كِتَابِي} : prédicat, au nominatif ; la marque de son nominatif est la damma sous-entendue, dont l'occupation de la place par la voyelle qui convient empêche l'apparition."
+        }
+      ],
+      "shuffle": false
+    },
+    {
+      "id": "ajroumiya.r01.revue-2#11",
+      "type": "analysis",
+      "words": ["زَيْدٌ", "لَنْ", "يَسْعَى"],
+      "fr": "Zayd ne s'empressera pas.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "اِسْمٌ", "fr": "nom" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْزُومٌ", "fr": "jussif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "السُّكُونُ", "fr": "le sukūn" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "سَبَبُ التَّقْدِيرِ", "fr": "la cause du sous-entendu" },
+              "choices": [
+                { "ar": "التَّعَذُّرُ", "fr": "l'impossibilité" },
+                { "ar": "الثِّقَلُ", "fr": "la lourdeur" },
+                {
+                  "ar": "اشْتِغَالُ الْمَحَلِّ بِالْحَرَكَةِ الْمُنَاسِبَةِ",
+                  "fr": "la place est occupée par la voyelle qui convient"
+                }
+              ],
+              "answer": 0,
+              "lead": "مَنَعَ مِنْ ظُهُورِهَا"
+            }
+          ],
+          "fr": "{ar|يَسْعَى} : verbe au présent, à l'accusatif ; la marque de son accusatif est la fatha sous-entendue, dont l'impossibilité empêche l'apparition."
+        }
+      ],
+      "shuffle": false
+    },
+    {
+      "id": "ajroumiya.r01.revue-2#12",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces noms est un nom manqūṣ ?" },
+      "choices": [ { "ar": "الْقَاضِي" }, { "ar": "عَلِيٌّ" }, { "ar": "صَدِيقِي" } ],
+      "answer": 0,
+      "explain": "{ar|عَلِيٌّ} a un yā' avec shadda ; le yā' de {ar|صَدِيقِي} est le « mon »."
+    },
+    {
+      "id": "ajroumiya.r01.revue-2#13",
+      "type": "sort",
+      "categories": [ { "ar": "التَّعَذُّرُ" }, { "ar": "الثِّقَلُ" }, { "ar": "الْمُنَاسَبَةُ" } ],
+      "cards": [
+        { "ar": "جَاءَ مُوسَى", "category": 0 },
+        { "ar": "جَاءَ الْقَاضِي", "category": 1 },
+        { "ar": "هٰذَا كِتَابِي", "category": 2 },
+        { "ar": "زَيْدٌ يَسْعَى", "category": 0 },
+        { "ar": "زَيْدٌ يَدْعُو", "category": 1 },
+        { "ar": "قَرَأْتُ كِتَابِي", "category": 2 }
+      ],
+      "instruction": "Quelle est la cause du sous-entendu ?",
+      "instructionAr": "مَا سَبَبُ التَّقْدِيرِ؟",
+      "explain": "{ar|مُوسَى} et {ar|يَسْعَى} finissent par un alif : impossibilité. {ar|الْقَاضِي} et {ar|يَدْعُو} : lourdeur. {ar|كِتَابِي} : convenance."
+    }
+  ]
+}
