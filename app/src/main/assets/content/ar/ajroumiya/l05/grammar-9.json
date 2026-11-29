@@ -1,0 +1,255 @@
+{
+  "id": "ajroumiya.l05.grammar-9",
+  "type": "grammar",
+  "title": "Les cinq verbes : l'analyse",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l05.grammar-9#1",
+      "type": "tip",
+      "title": "Le présent : trois cas",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur reprend l'arbre du verbe. Au présent, **trois cas** sont possibles :"
+        },
+        {
+          "type": "table",
+          "header": ["Le présent", "Variable ou invariable ?", "La marque du nominatif"],
+          "rows": [
+            ["avec le nūn d'insistance ou le nūn des femmes", "invariable", "aucune"],
+            [
+              "avec l'alif du duel, le wāw du groupe ou le yā' de celle à qui l'on parle (les cinq verbes)",
+              "variable",
+              "le maintien du nūn"
+            ],
+            ["sans rien de collé à la fin", "variable", "la damma"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Voici l'analyse du professeur pour les trois verbes qui portent un pronom collé."
+        },
+        {
+          "type": "resume",
+          "ar": "تَكْتُبِينَ: فِعْلٌ مُضَارِعٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ ثُبُوتُ النُّونِ لِأَنَّهُ مِنَ الْأَفْعَالِ الْخَمْسَةِ.",
+          "fr": "« Tu écris » : verbe au présent, au nominatif ; la marque de son nominatif est le maintien du nūn, parce qu'il fait partie des cinq verbes."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l05.grammar-9#2",
+      "type": "analysis",
+      "words": ["أَنْتِ", "تَكْتُبِينَ"],
+      "fr": "Tu écris (à une femme).",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "اِسْمٌ", "fr": "nom" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْزُومٌ", "fr": "jussif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "ثُبُوتُ النُّونِ", "fr": "le maintien du nūn" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "حَذْفُ النُّونِ", "fr": "la chute du nūn" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "الْأَفْعَالِ الْخَمْسَةِ", "fr": "les cinq verbes" },
+                { "ar": "الْأَسْمَاءِ الْخَمْسَةِ", "fr": "les cinq noms" },
+                { "ar": "الْمَبْنِيَّاتِ", "fr": "les mots invariables" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ مِنَ"
+            }
+          ],
+          "fr": "{ar|تَكْتُبِينَ} : verbe au présent, au nominatif ; la marque de son nominatif est le maintien du nūn, parce qu'il fait partie des cinq verbes."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l05.grammar-9#3",
+      "type": "analysis",
+      "words": ["أَنْتُمَا", "تَكْتُبَانِ"],
+      "fr": "Vous deux écrivez.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "اِسْمٌ", "fr": "nom" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْزُومٌ", "fr": "jussif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "ثُبُوتُ النُّونِ", "fr": "le maintien du nūn" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "حَذْفُ النُّونِ", "fr": "la chute du nūn" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "الْأَفْعَالِ الْخَمْسَةِ", "fr": "les cinq verbes" },
+                { "ar": "الْأَسْمَاءِ الْخَمْسَةِ", "fr": "les cinq noms" },
+                { "ar": "الْمَبْنِيَّاتِ", "fr": "les mots invariables" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ مِنَ"
+            }
+          ],
+          "fr": "{ar|تَكْتُبَانِ} : verbe au présent, au nominatif ; la marque de son nominatif est le maintien du nūn, parce qu'il fait partie des cinq verbes."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l05.grammar-9#4",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|ثُبُوتُ النُّونِ} dans l'analyse ?" },
+      "choices": [ { "fr": "le nūn reste à la fin du verbe" }, { "fr": "le nūn tombe" }, { "fr": "le nūn est doublé" } ],
+      "answer": 0,
+      "explain": "{ar|ثُبُوتٌ} veut dire « le fait de rester, d'être établi » : le nūn est maintenu."
+    },
+    {
+      "id": "ajroumiya.l05.grammar-9#5",
+      "type": "analysis",
+      "words": ["أَنْتُمْ", "تَكْتُبُونَ"],
+      "fr": "Vous écrivez (à des hommes).",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "اِسْمٌ", "fr": "nom" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْزُومٌ", "fr": "jussif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "ثُبُوتُ النُّونِ", "fr": "le maintien du nūn" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "حَذْفُ النُّونِ", "fr": "la chute du nūn" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "الْأَفْعَالِ الْخَمْسَةِ", "fr": "les cinq verbes" },
+                { "ar": "الْأَسْمَاءِ الْخَمْسَةِ", "fr": "les cinq noms" },
+                { "ar": "الْمَبْنِيَّاتِ", "fr": "les mots invariables" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ مِنَ"
+            }
+          ],
+          "fr": "{ar|تَكْتُبُونَ} : verbe au présent, au nominatif ; la marque de son nominatif est le maintien du nūn, parce qu'il fait partie des cinq verbes."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l05.grammar-9#6",
+      "type": "sort",
+      "categories": [ { "fr": "la damma" }, { "fr": "le maintien du nūn" }, { "fr": "aucune : verbe invariable" } ],
+      "cards": [
+        { "ar": "يَكْتُبُ", "category": 0 },
+        { "ar": "يَكْتُبُونَ", "category": 1 },
+        { "ar": "يَذْهَبُ", "category": 0 },
+        { "ar": "تَكْتُبِينَ", "category": 1 },
+        { "ar": "يَكْتُبْنَ", "category": 2 },
+        { "ar": "تَكْتُبَانِ", "category": 1 }
+      ],
+      "instruction": "Quelle marque du nominatif ?",
+      "instructionAr": "مَا عَلَامَةُ الرَّفْعِ؟",
+      "explain": "{ar|يَكْتُبُ} et {ar|يَذْهَبُ} n'ont rien de collé : damma. {ar|يَكْتُبُونَ}, {ar|تَكْتُبِينَ} et {ar|تَكْتُبَانِ} sont des cinq verbes : maintien du nūn. {ar|يَكْتُبْنَ} porte le nūn des femmes : il est invariable."
+    },
+    {
+      "id": "ajroumiya.l05.grammar-9#7",
+      "type": "true_false",
+      "statement": { "fr": "La marque du nominatif de {ar|يَكْتُبُ} est le maintien du nūn." },
+      "answer": false,
+      "explain": "Non : {ar|يَكْتُبُ} n'a aucun pronom collé. Sa marque est la damma."
+    },
+    {
+      "id": "ajroumiya.l05.grammar-9#8",
+      "type": "fill_gap",
+      "sentence": "الطَّالِبَانِ {0} فِي الْفَصْلِ.",
+      "fr": "Les deux étudiants écrivent dans la classe.",
+      "gaps": [ { "answers": ["يَكْتُبَانِ"] } ],
+      "options": ["يَكْتُبَانِ", "يَكْتُبُ", "يَكْتُبُونَ"],
+      "explain": "Un sujet au duel placé avant le verbe : le verbe prend l'alif du duel, {ar|يَكْتُبَانِ}."
+    },
+    {
+      "id": "ajroumiya.l05.grammar-9#9",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "الطُّلَّابُ {0} فِي الْفَصْلِ.",
+      "answers": ["يَكْتُبُونَ"],
+      "fr": "Les étudiants écrivent dans la classe.",
+      "hint": "Écris le présent de {ar|كَتَبَ} pour « ils » (des hommes).",
+      "explain": "{ar|الطُّلَّابُ} (des étudiants) : le verbe prend le wāw du groupe, {ar|يَكْتُبُونَ}."
+    },
+    {
+      "id": "ajroumiya.l05.grammar-9#10",
+      "type": "order",
+      "fr": "Les deux étudiants écrivent.",
+      "answers": [["الطَّالِبَانِ", "يَكْتُبَانِ"]],
+      "punctuation": "."
+    }
+  ]
+}

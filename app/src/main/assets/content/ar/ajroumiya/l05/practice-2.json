@@ -1,0 +1,173 @@
+{
+  "id": "ajroumiya.l05.practice-2",
+  "type": "grammar",
+  "title": "Analyser : le duel",
+  "icon": "pen",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l05.practice-2#1",
+      "type": "analysis",
+      "words": ["جَاءَ", "الطَّالِبَانِ"],
+      "fr": "Les deux étudiants sont venus.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْأَلِفُ", "fr": "l'alif" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْوَاوُ", "fr": "le wāw" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الضَّمَّةِ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            }
+          ],
+          "fr": "{ar|الطَّالِبَانِ} : sujet du verbe, au nominatif ; la marque de son nominatif est l'alif, en remplacement de la damma."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l05.practice-2#2",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|أَخَوَاكَ فِي الْبَيْتِ}, quelle est la marque du nominatif de {ar|أَخَوَاكَ} ?" },
+      "choices": [ { "ar": "الْأَلِفُ" }, { "ar": "الْوَاوُ" }, { "ar": "الضَّمَّةُ" } ],
+      "answer": 0,
+      "explain": "{ar|أَخَوَاكَ} veut dire « tes deux frères » : c'est un duel, donc l'alif. Pour « ton frère », au singulier, on dit {ar|أَخُوكَ}, avec le wāw."
+    },
+    {
+      "id": "ajroumiya.l05.practice-2#3",
+      "type": "spot",
+      "instruction": "Touche le mot dont la marque du nominatif est l'alif.",
+      "instructionAr": "عَيِّنِ الْكَلِمَةَ الَّتِي عَلَامَةُ رَفْعِهَا الْأَلِفُ.",
+      "words": ["الْمُسْلِمَانِ", "وَالْمُدَرِّسُونَ", "فِي", "الْمَسْجِدِ."],
+      "answers": [0],
+      "fr": "Les deux musulmans et les enseignants sont dans la mosquée.",
+      "explain": "{ar|الْمُسْلِمَانِ} est un duel : alif. {ar|الْمُدَرِّسُونَ} est un pluriel masculin sain : wāw."
+    },
+    {
+      "id": "ajroumiya.l05.practice-2#4",
+      "type": "analysis",
+      "words": ["الْمُدَرِّسَتَانِ", "فِي", "الْفَصْلِ"],
+      "fr": "Les deux enseignantes sont dans la classe.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْأَلِفُ", "fr": "l'alif" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْوَاوُ", "fr": "le wāw" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الضَّمَّةِ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            }
+          ],
+          "fr": "{ar|الْمُدَرِّسَتَانِ} : sujet de la phrase nominale, au nominatif ; la marque de son nominatif est l'alif, en remplacement de la damma."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l05.practice-2#5",
+      "type": "sort",
+      "categories": [ { "fr": "la damma" }, { "fr": "le wāw" }, { "fr": "l'alif" } ],
+      "cards": [
+        { "ar": "زَيْدٌ", "category": 0 },
+        { "ar": "أَبُوكَ", "category": 1 },
+        { "ar": "طَالِبَانِ", "category": 2 },
+        { "ar": "مُسْلِمُونَ", "category": 1 },
+        { "ar": "مُدَرِّسَتَانِ", "category": 2 },
+        { "ar": "كُتُبٌ", "category": 0 }
+      ],
+      "instruction": "Quelle marque du nominatif ?",
+      "instructionAr": "مَا عَلَامَةُ الرَّفْعِ؟",
+      "explain": "La damma : {ar|زَيْدٌ} (singulier) et {ar|كُتُبٌ} (pluriel brisé). Le wāw : {ar|أَبُوكَ} et {ar|مُسْلِمُونَ}. L'alif : les deux duels {ar|طَالِبَانِ} et {ar|مُدَرِّسَتَانِ}."
+    },
+    {
+      "id": "ajroumiya.l05.practice-2#6",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "جَاءَ {0}.",
+      "answers": ["الطَّالِبَانِ", "طَالِبَانِ"],
+      "fr": "Les deux étudiants sont venus.",
+      "hint": "Écris le duel de {ar|طَالِبٌ} au nominatif.",
+      "explain": "{ar|الطَّالِبَانِ} : un duel, sujet de {ar|جَاءَ}, avec l'alif."
+    },
+    {
+      "id": "ajroumiya.l05.practice-2#7",
+      "type": "fill_gap",
+      "sentence": "{0} فِي الْفَصْلِ.",
+      "fr": "Les deux enseignantes sont dans la classe.",
+      "gaps": [ { "answers": ["الْمُدَرِّسَتَانِ"] } ],
+      "options": ["الْمُدَرِّسَتَانِ", "الْمُدَرِّسَاتُ", "الْمُدَرِّسَةُ"],
+      "explain": "« Les deux enseignantes » : le duel féminin {ar|الْمُدَرِّسَتَانِ}. {ar|الْمُدَرِّسَاتُ} est le pluriel et {ar|الْمُدَرِّسَةُ} le singulier."
+    },
+    {
+      "id": "ajroumiya.l05.practice-2#8",
+      "type": "order",
+      "fr": "Les deux étudiantes sont dans la mosquée.",
+      "answers": [["الطَّالِبَتَانِ", "فِي", "الْمَسْجِدِ"]],
+      "punctuation": "."
+    }
+  ]
+}

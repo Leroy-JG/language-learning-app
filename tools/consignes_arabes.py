@@ -281,6 +281,16 @@ CONSIGNES = {
     "Touche le mot au nominatif.": "عَيِّنِ الْكَلِمَةَ الْمَرْفُوعَةَ.",
     "Touche le mot dont la marque du nominatif est la damma.": "عَيِّنِ الْكَلِمَةَ الَّتِي عَلَامَةُ رَفْعِهَا الضَّمَّةُ.",
     "Touche le présent dont la marque du nominatif est la damma.": "عَيِّنِ الْفِعْلَ الْمُضَارِعَ الَّذِي عَلَامَةُ رَفْعِهِ الضَّمَّةُ.",
+    # ---- Al-Ajroumiya, chapitre 5 : les marques de remplacement du nominatif
+    "Touche le mot dont la marque du nominatif est le wāw.": "عَيِّنِ الْكَلِمَةَ الَّتِي عَلَامَةُ رَفْعِهَا الْوَاوُ.",
+    "Touche les mots dont la marque du nominatif est le wāw.": "عَيِّنِ الْكَلِمَاتِ الَّتِي عَلَامَةُ رَفْعِهَا الْوَاوُ.",
+    "Touche le mot dont la marque du nominatif est l'alif.": "عَيِّنِ الْكَلِمَةَ الَّتِي عَلَامَةُ رَفْعِهَا الْأَلِفُ.",
+    "Touche le verbe dont la marque du nominatif est le maintien du nūn.": "عَيِّنِ الْفِعْلَ الَّذِي عَلَامَةُ رَفْعِهِ ثُبُوتُ النُّونِ.",
+    "Quelle marque du nominatif ?": "مَا عَلَامَةُ الرَّفْعِ؟",
+    "Au nominatif, ce mot prend-il la damma ou une lettre ?": "أَعَلَامَةُ رَفْعِهَا ضَمَّةٌ أَمْ حَرْفٌ؟",
+    "Au nominatif, ce nom prend-il la damma ou le wāw ?": "أَعَلَامَةُ رَفْعِ هٰذَا الِاسْمِ الضَّمَّةُ أَمِ الْوَاوُ؟",
+    "Cette condition est-elle générale ou particulière ?": "أَهٰذَا الشَّرْطُ عَامٌّ أَمْ خَاصٌّ؟",
+    "Pronom sujet ou marque du nominatif ?": "أَضَمِيرُ فَاعِلٍ هٰذَا أَمْ عَلَامَةُ إِعْرَابٍ؟",
 }
 
 # Une consigne dont le terme arabe n'est enseigné qu'à partir d'un chapitre n'est écrite qu'à partir de celui-ci.

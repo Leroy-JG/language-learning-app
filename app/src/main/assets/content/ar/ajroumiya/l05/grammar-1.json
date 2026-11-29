@@ -1,0 +1,100 @@
+{
+  "id": "ajroumiya.l05.grammar-1",
+  "type": "grammar",
+  "title": "Le wāw : deux endroits",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l05.grammar-1#1",
+      "type": "tip",
+      "title": "Le livre : le wāw",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Après la damma, le livre donne les marques de remplacement. Il commence par le **wāw**. Voici la phrase du professeur, d'abord en arabe, avec ses deux exemples."
+        },
+        {
+          "type": "resume",
+          "ar": "الْوَاوُ تَنُوبُ عَنِ الضَّمَّةِ فِي الرَّفْعِ فِي مَوْضِعَيْنِ.",
+          "fr": "Le wāw remplace la damma, au nominatif, en deux endroits."
+        },
+        {
+          "type": "table",
+          "header": ["L'endroit", "L'exemple du professeur"],
+          "rows": [
+            [
+              "le pluriel masculin sain ({ar|جَمْعُ الْمُذَكَّرِ السَّالِمُ})",
+              "{ar|الْمُسْلِمُونَ} : les musulmans"
+            ],
+            ["les cinq noms ({ar|الْأَسْمَاءُ الْخَمْسَةُ})", "{ar|أَخُوكَ} : ton frère"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|تَنُوبُ عَنْ} vient de {ar|نَابَ} (« il a remplacé ») : le wāw est mis **à la place** de la damma."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l05.grammar-1#2", "type": "present", "item": "p:waw-alamat" },
+    {
+      "id": "ajroumiya.l05.grammar-1#3",
+      "type": "question",
+      "prompt": { "fr": "En combien d'endroits le wāw remplace-t-il la damma, d'après le livre ?" },
+      "choices": [ { "fr": "un" }, { "fr": "deux" }, { "fr": "quatre" } ],
+      "answer": 1,
+      "explain": "En deux : le pluriel masculin sain et les cinq noms ({ar|فِي مَوْضِعَيْنِ})."
+    },
+    {
+      "id": "ajroumiya.l05.grammar-1#4",
+      "type": "sort",
+      "categories": [ { "fr": "la damma" }, { "fr": "le wāw" } ],
+      "cards": [
+        { "ar": "كِتَابٌ", "category": 0 },
+        { "ar": "الْمُسْلِمُونَ", "category": 1 },
+        { "ar": "مُدَرِّسَةٌ", "category": 0 },
+        { "ar": "أَبُوكَ", "category": 1 },
+        { "ar": "قَلَمٌ", "category": 0 },
+        { "ar": "أَخُوكَ", "category": 1 }
+      ],
+      "instruction": "Au nominatif, ce nom prend-il la damma ou le wāw ?",
+      "instructionAr": "أَعَلَامَةُ رَفْعِ هٰذَا الِاسْمِ الضَّمَّةُ أَمِ الْوَاوُ؟",
+      "explain": "{ar|كِتَابٌ}, {ar|مُدَرِّسَةٌ} et {ar|قَلَمٌ} sont des noms au singulier : damma. {ar|الْمُسْلِمُونَ} est un pluriel masculin sain, {ar|أَبُوكَ} et {ar|أَخُوكَ} sont deux des cinq noms : wāw."
+    },
+    {
+      "id": "ajroumiya.l05.grammar-1#5",
+      "type": "true_false",
+      "statement": { "fr": "Le wāw est la marque du nominatif du duel." },
+      "answer": false,
+      "explain": "Non : le duel prend l'alif au nominatif. Le wāw est pour le pluriel masculin sain et les cinq noms."
+    },
+    {
+      "id": "ajroumiya.l05.grammar-1#6",
+      "type": "fill_gap",
+      "sentence": "وَأَمَّا الْوَاوُ فَتَكُونُ عَلَامَةً لِلرَّفْعِ فِي {0}: فِي جَمْعِ الْمُذَكَّرِ السَّالِمِ وَفِي الْأَسْمَاءِ الْخَمْسَةِ.",
+      "fr": "Quant au wāw, il est la marque du nominatif en deux endroits : dans le pluriel masculin sain et dans les cinq noms.",
+      "gaps": [ { "answers": ["مَوْضِعَيْنِ"] } ],
+      "options": ["مَوْضِعَيْنِ", "ثَلَاثَةِ مَوَاضِعَ", "أَرْبَعَةِ مَوَاضِعَ"],
+      "explain": "Le livre en donne deux : {ar|فِي جَمْعِ الْمُذَكَّرِ السَّالِمِ} et {ar|فِي الْأَسْمَاءِ الْخَمْسَةِ}."
+    },
+    {
+      "id": "ajroumiya.l05.grammar-1#7",
+      "type": "spot",
+      "instruction": "Touche le mot dont la marque du nominatif est le wāw.",
+      "instructionAr": "عَيِّنِ الْكَلِمَةَ الَّتِي عَلَامَةُ رَفْعِهَا الْوَاوُ.",
+      "words": ["الطَّالِبُ", "وَأَخُوكَ", "فِي", "الْبَيْتِ."],
+      "answers": [1],
+      "fr": "L'étudiant et ton frère sont dans la maison.",
+      "explain": "{ar|أَخُوكَ} est l'un des cinq noms : son wāw remplace la damma. {ar|الطَّالِبُ} est un nom au singulier : damma."
+    },
+    {
+      "id": "ajroumiya.l05.grammar-1#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "le pluriel masculin sain",
+      "answers": ["جَمْعُ الْمُذَكَّرِ السَّالِمُ"],
+      "explain": "{ar|جَمْعُ الْمُذَكَّرِ السَّالِمُ} : le pluriel masculin sain, le premier endroit du wāw."
+    }
+  ]
+}

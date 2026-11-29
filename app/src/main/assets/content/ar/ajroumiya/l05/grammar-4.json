@@ -1,0 +1,192 @@
+{
+  "id": "ajroumiya.l05.grammar-4",
+  "type": "grammar",
+  "title": "Les cinq noms",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l05.grammar-4#1",
+      "type": "tip",
+      "title": "Cinq noms, un wāw",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Deuxième endroit du wāw : **les cinq noms** ({ar|الْأَسْمَاءُ الْخَمْسَةُ}). Tu les connais depuis les tomes 3 et 4. Au nominatif, les voici avec {ar|كَ} (« ton »), comme dans le livre :"
+        },
+        {
+          "type": "table",
+          "header": ["Le nom", "Au nominatif", "Son sens"],
+          "rows": [
+            ["{ar|أَبٌ}", "{ar|أَبُوكَ}", "ton père"],
+            ["{ar|أَخٌ}", "{ar|أَخُوكَ}", "ton frère"],
+            ["{ar|حَمٌ}", "{ar|حَمُوكَ}", "ton parent par alliance"],
+            ["{ar|فُو}", "{ar|فُوكَ}", "ta bouche"],
+            ["{ar|ذُو}", "{ar|ذُو مَالٍ}", "possesseur de biens, fortuné"]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "فَهٰذِهِ الْأَسْمَاءُ تَكُونُ عَلَامَةُ الرَّفْعِ فِيهَا الْوَاوَ نِيَابَةً عَنِ الضَّمَّةِ.",
+          "fr": "Pour ces noms, la marque du nominatif est le wāw, en remplacement de la damma."
+        },
+        { "type": "example", "ar": "أَبُوكَ فِي الْمَسْجِدِ.", "fr": "Ton père est dans la mosquée." },
+        { "type": "example", "ar": "أَخُوكَ فِي الْبَيْتِ.", "fr": "Ton frère est dans la maison." }
+      ]
+    },
+    { "id": "ajroumiya.l05.grammar-4#2", "type": "present", "item": "p:asma-khamsa-def" },
+    {
+      "id": "ajroumiya.l05.grammar-4#3",
+      "type": "analysis",
+      "words": ["أَبُوكَ", "فِي", "الْمَسْجِدِ"],
+      "fr": "Ton père est dans la mosquée.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْوَاوُ", "fr": "le wāw" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْأَلِفُ", "fr": "l'alif" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الضَّمَّةِ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            }
+          ],
+          "fr": "{ar|أَبُوكَ} : sujet de la phrase nominale, au nominatif ; la marque de son nominatif est le wāw, en remplacement de la damma."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l05.grammar-4#4",
+      "type": "analysis",
+      "words": ["أَخُوكَ", "فِي", "الْبَيْتِ"],
+      "fr": "Ton frère est dans la maison.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْوَاوُ", "fr": "le wāw" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْأَلِفُ", "fr": "l'alif" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الضَّمَّةِ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            }
+          ],
+          "fr": "{ar|أَخُوكَ} : sujet de la phrase nominale, au nominatif ; la marque de son nominatif est le wāw, en remplacement de la damma."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l05.grammar-4#5",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la marque du nominatif de {ar|أَخُوكَ} ?" },
+      "choices": [ { "ar": "الْوَاوُ" }, { "ar": "الضَّمَّةُ" }, { "ar": "الْأَلِفُ" } ],
+      "answer": 0,
+      "explain": "{ar|أَخُوكَ} est l'un des cinq noms : sa marque du nominatif est le wāw, qui remplace la damma."
+    },
+    {
+      "id": "ajroumiya.l05.grammar-4#6",
+      "type": "fill_gap",
+      "sentence": "{0} فِي الْمَدْرَسَةِ.",
+      "fr": "Ton frère est à l'école.",
+      "gaps": [ { "answers": ["أَخُوكَ"] } ],
+      "options": ["أَخُوكَ", "أَخَاكَ", "أَخِيكَ"],
+      "explain": "{ar|أَخُوكَ} est le sujet : au nominatif, il prend le wāw. {ar|أَخَاكَ} est à l'accusatif et {ar|أَخِيكَ} au génitif."
+    },
+    {
+      "id": "ajroumiya.l05.grammar-4#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ton père est dans la maison.",
+      "answers": ["أَبُوكَ فِي الْبَيْتِ"],
+      "explain": "{ar|أَبُوكَ} : l'un des cinq noms, au nominatif, avec le wāw."
+    },
+    {
+      "id": "ajroumiya.l05.grammar-4#8",
+      "type": "spot",
+      "instruction": "Touche les mots dont la marque du nominatif est le wāw.",
+      "instructionAr": "عَيِّنِ الْكَلِمَاتِ الَّتِي عَلَامَةُ رَفْعِهَا الْوَاوُ.",
+      "words": ["فُوكَ", "جَمِيلٌ", "وَأَخُوكَ", "غَنِيٌّ"],
+      "answers": [0, 2],
+      "fr": "Ta bouche est belle et ton frère est riche.",
+      "explain": "{ar|فُوكَ} et {ar|أَخُوكَ} sont deux des cinq noms : wāw. {ar|جَمِيلٌ} et {ar|غَنِيٌّ} sont des prédicats au singulier : damma."
+    },
+    {
+      "id": "ajroumiya.l05.grammar-4#9",
+      "type": "true_false",
+      "statement": { "fr": "Les cinq noms prennent la damma au nominatif." },
+      "answer": false,
+      "explain": "Non : quand les conditions sont réunies, ils prennent le wāw (la damma est remplacée)."
+    },
+    {
+      "id": "ajroumiya.l05.grammar-4#10",
+      "type": "order",
+      "fr": "Ton frère est dans la maison.",
+      "answers": [["أَخُوكَ", "فِي", "الْبَيْتِ"]],
+      "punctuation": "."
+    }
+  ]
+}
