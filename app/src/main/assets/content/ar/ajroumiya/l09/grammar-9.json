@@ -1,0 +1,211 @@
+{
+  "id": "ajroumiya.l09.grammar-9",
+  "type": "grammar",
+  "title": "Les cinq noms et les cinq verbes",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l09.grammar-9#1",
+      "type": "tip",
+      "title": "Un exemple pour chaque cas",
+      "blocks": [
+        { "type": "paragraph", "text": "Voici les exemples du professeur pour les cinq noms et les cinq verbes." },
+        { "type": "example", "ar": "أَبُوكَ قَائِمٌ.", "fr": "Ton père est debout." },
+        { "type": "example", "ar": "إِنَّ أَخَاكَ عَالِمٌ.", "fr": "Ton frère est un savant." },
+        { "type": "example", "ar": "سَلَّمْتُ عَلَى حَمِيكَ.", "fr": "J'ai salué ton parent par alliance." },
+        { "type": "example", "ar": "الْمُسْلِمُونَ يُفْلِحُونَ.", "fr": "Les musulmans réussissent." },
+        { "type": "example", "ar": "الْكُفَّارُ لَنْ يُفْلِحُوا.", "fr": "Les mécréants ne réussiront pas." },
+        {
+          "type": "example",
+          "ar": "الْمُسْلِمُونَ لَمْ يُشْرِكُوا.",
+          "fr": "Les musulmans n'ont pas associé d'autres à Allah."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l09.grammar-9#2", "type": "present", "item": "p:asma-khamsa-huruf" },
+    { "id": "ajroumiya.l09.grammar-9#3", "type": "present", "item": "p:afal-khamsa-huruf" },
+    {
+      "id": "ajroumiya.l09.grammar-9#4",
+      "type": "question",
+      "prompt": { "fr": "Quelle lettre marque l'accusatif des cinq noms ?" },
+      "choices": [ { "fr": "l'alif" }, { "fr": "le wāw" }, { "fr": "le yā'" } ],
+      "answer": 0,
+      "explain": "L'alif : {ar|إِنَّ أَخَاكَ}. Le wāw marque le nominatif ({ar|أَبُوكَ}) et le yā' le génitif ({ar|حَمِيكَ})."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-9#5",
+      "type": "fill_table",
+      "columns": ["الرَّفْعُ", "النَّصْبُ", "الْجَرُّ"],
+      "rows": [
+        {
+          "cells": [ { "given": "أَبُوكَ" }, { "answers": ["أَبَاكَ"] }, { "answers": ["أَبِيكَ"] } ],
+          "fr": "ton père"
+        },
+        {
+          "cells": [ { "given": "أَخُوكَ" }, { "answers": ["أَخَاكَ"] }, { "answers": ["أَخِيكَ"] } ],
+          "fr": "ton frère"
+        },
+        {
+          "cells": [ { "given": "حَمُوكَ" }, { "answers": ["حَمَاكَ"] }, { "answers": ["حَمِيكَ"] } ],
+          "fr": "ton parent par alliance"
+        },
+        { "cells": [ { "given": "فُوكَ" }, { "answers": ["فَاكَ"] }, { "answers": ["فِيكَ"] } ], "fr": "ta bouche" }
+      ],
+      "harakat": true,
+      "hint": "Le nominatif est donné. Le wāw devient un alif à l'accusatif et un yā' au génitif.",
+      "instruction": "Écris chaque nom à l'accusatif, puis au génitif.",
+      "instructionAr": "اُكْتُبْ كُلَّ اسْمٍ مَنْصُوبًا ثُمَّ مَجْرُورًا."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-9#6",
+      "type": "analysis",
+      "words": ["الْمُسْلِمُونَ", "لَمْ", "يُشْرِكُوا"],
+      "fr": "Les musulmans n'ont pas associé d'autres à Allah.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "اِسْمٌ", "fr": "nom" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْزُومٌ", "fr": "jussif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "السُّكُونُ", "fr": "le sukūn" },
+                { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَزْمِهِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "الْأَفْعَالِ الْخَمْسَةِ", "fr": "les cinq verbes" },
+                { "ar": "الْأَسْمَاءِ الْخَمْسَةِ", "fr": "les cinq noms" },
+                { "ar": "الْمَبْنِيَّاتِ", "fr": "les invariables" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ مِنَ"
+            }
+          ],
+          "fr": "{ar|يُشْرِكُوا} : verbe au présent, au jussif ; la marque de son jussif est la suppression du nūn, parce qu'il fait partie des cinq verbes."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l09.grammar-9#7",
+      "type": "analysis",
+      "words": ["الْكُفَّارُ", "لَنْ", "يُفْلِحُوا"],
+      "fr": "Les mécréants ne réussiront pas.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "اِسْمٌ", "fr": "nom" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْزُومٌ", "fr": "jussif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "الْأَفْعَالِ الْخَمْسَةِ", "fr": "les cinq verbes" },
+                { "ar": "الْأَسْمَاءِ الْخَمْسَةِ", "fr": "les cinq noms" },
+                { "ar": "الْمَبْنِيَّاتِ", "fr": "les invariables" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ مِنَ"
+            }
+          ],
+          "fr": "{ar|يُفْلِحُوا} : verbe au présent, à l'accusatif ; la marque de son accusatif est la suppression du nūn, parce qu'il fait partie des cinq verbes."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l09.grammar-9#8",
+      "type": "fill_table",
+      "columns": ["الرَّفْعُ", "النَّصْبُ", "الْجَزْمُ"],
+      "rows": [
+        {
+          "cells": [ { "given": "تَكْتُبَانِ" }, { "answers": ["تَكْتُبَا"] }, { "answers": ["تَكْتُبَا"] } ],
+          "fr": "vous deux écrivez"
+        },
+        {
+          "cells": [ { "given": "تَكْتُبِينَ" }, { "answers": ["تَكْتُبِي"] }, { "answers": ["تَكْتُبِي"] } ],
+          "fr": "tu écris (une femme)"
+        },
+        {
+          "cells": [ { "given": "تَكْتُبُونَ" }, { "answers": ["تَكْتُبُوا"] }, { "answers": ["تَكْتُبُوا"] } ],
+          "fr": "vous (des hommes) écrivez"
+        }
+      ],
+      "harakat": true,
+      "hint": "Au nominatif, les cinq verbes gardent le nūn. À l'accusatif et au jussif, il tombe.",
+      "instruction": "Écris chaque verbe à l'accusatif, puis au jussif.",
+      "instructionAr": "اُكْتُبْ كُلَّ فِعْلٍ مَنْصُوبًا ثُمَّ مَجْزُومًا."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-9#9",
+      "type": "true_false",
+      "statement": { "fr": "À l'accusatif et au jussif, les cinq verbes ont la même marque : la suppression du nūn." },
+      "answer": true,
+      "explain": "Oui : le livre dit {ar|تُنْصَبُ وَتُجْزَمُ بِحَذْفِهَا}. Une seule marque sert pour les deux cas."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-9#10",
+      "type": "order",
+      "fr": "Les cinq verbes sont mis au nominatif par le nūn.",
+      "answers": [["الْأَفْعَالُ", "الْخَمْسَةُ", "تُرْفَعُ", "بِالنُّونِ"]],
+      "punctuation": ".",
+      "explain": "C'est la phrase du livre, sans {ar|وَأَمَّا} ni {ar|فَ} : {ar|الْأَفْعَالُ الْخَمْسَةُ تُرْفَعُ بِالنُّونِ}."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-9#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les mécréants ne réussiront pas.",
+      "answers": ["الْكُفَّارُ لَنْ يُفْلِحُوا", "لَنْ يُفْلِحَ الْكُفَّارُ"],
+      "explain": "Après {ar|لَنْ}, le verbe est à l'accusatif : le nūn de {ar|يُفْلِحُونَ} tombe."
+    }
+  ]
+}

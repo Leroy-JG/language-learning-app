@@ -1,0 +1,290 @@
+{
+  "id": "ajroumiya.l09.grammar-6",
+  "type": "grammar",
+  "title": "Les trois exceptions",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l09.grammar-6#1",
+      "type": "tip",
+      "title": "La règle générale",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre dit que ces quatre sortes de mots prennent toutes **les marques de base**."
+        },
+        {
+          "type": "table",
+          "header": ["Le cas", "Sa marque de base"],
+          "rows": [
+            ["le nominatif", "la damma"],
+            ["l'accusatif", "la fatha"],
+            ["le génitif", "la kasra"],
+            ["le jussif", "le sukūn"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Chaque sorte ne prend que les marques des cas qu'elle peut avoir : un nom n'a pas de jussif et un verbe n'a pas de génitif."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l09.grammar-6#2", "type": "present", "item": "p:kulluha-harakat" },
+    { "id": "ajroumiya.l09.grammar-6#3", "type": "present", "item": "p:kharaja-thalatha" },
+    {
+      "id": "ajroumiya.l09.grammar-6#4",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces cas n'existe pas pour un nom ?" },
+      "choices": [ { "fr": "le jussif" }, { "fr": "le génitif" }, { "fr": "le nominatif" } ],
+      "answer": 0,
+      "explain": "Un nom n'a pas de jussif : le livre dit {ar|وَلَا جَزْمَ فِيهَا}. Il a le nominatif, l'accusatif et le génitif."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-6#5",
+      "type": "tip",
+      "title": "Les trois exceptions",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Mais **trois choses sortent de la règle** : leur marque n'est pas la marque de base. Voici les trois exemples du professeur."
+        },
+        {
+          "type": "table",
+          "header": ["Ce qui sort de la règle", "Ce qu'on attendrait", "Ce qu'on a", "L'exemple du professeur"],
+          "rows": [
+            [
+              "le pluriel féminin sain, à l'accusatif",
+              "la fatha",
+              "la kasra",
+              "{ar|إِنَّ الْمُسْلِمَاتِ فِي الْبَيْتِ}"
+            ],
+            ["le nom qui ne prend pas le tanwin, au génitif", "la kasra", "la fatha", "{ar|سَلَّمْتُ عَلَى عُمَرَ}"],
+            [
+              "le présent à finale défectueuse, au jussif",
+              "le sukūn",
+              "la suppression de la dernière lettre",
+              "{ar|زَيْدٌ لَمْ يَدْعُ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Pour le nom qui ne prend pas le tanwin, c'est la règle du chapitre 8 : la fatha au génitif, quand il n'a ni article ni annexion."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l09.grammar-6#6",
+      "type": "analysis",
+      "words": ["إِنَّ", "الْمُسْلِمَاتِ", "فِي", "الْبَيْتِ"],
+      "fr": "Les musulmanes sont dans la maison.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمُ إِنَّ", "fr": "nom de {ar|إِنَّ}" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةِ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            }
+          ],
+          "fr": "{ar|الْمُسْلِمَاتِ} : nom de {ar|إِنَّ}, à l'accusatif ; la marque de son accusatif est la kasra apparente, en remplacement de la fatha."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l09.grammar-6#7",
+      "type": "analysis",
+      "words": ["سَلَّمْتُ", "عَلَى", "عُمَرَ"],
+      "fr": "J'ai salué ʿUmar.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمٌ", "fr": "nom" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْرُورٌ", "fr": "génitif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةِ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                {
+                  "ar": "مَمْنُوعٌ مِنَ الصَّرْفِ لِلْعَلَمِيَّةِ وَالْعَدْلِ",
+                  "fr": "diptote : nom propre et détournement"
+                },
+                {
+                  "ar": "مَمْنُوعٌ مِنَ الصَّرْفِ لِلْعَلَمِيَّةِ وَالتَّأْنِيثِ",
+                  "fr": "diptote : nom propre et féminin"
+                },
+                { "ar": "مُنْصَرِفٌ", "fr": "qui prend le tanwin" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ"
+            }
+          ],
+          "fr": "{ar|عُمَرَ} : nom, au génitif ; la marque de son génitif est la fatha, en remplacement de la kasra, parce qu'il est diptote : à cause du nom propre et du détournement."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l09.grammar-6#8",
+      "type": "sort",
+      "categories": [
+        { "fr": "le pluriel féminin sain à l'accusatif" },
+        { "fr": "le nom sans tanwin au génitif" },
+        { "fr": "le présent à finale défectueuse au jussif" }
+      ],
+      "cards": [
+        { "ar": "إِنَّ الْمُسْلِمَاتِ فِي الْبَيْتِ", "category": 0 },
+        { "ar": "إِنَّ الطَّالِبَاتِ فِي الْفَصْلِ", "category": 0 },
+        { "ar": "سَلَّمْتُ عَلَى أَحْمَدَ", "category": 1 },
+        { "ar": "سَلَّمْتُ عَلَى زَيْنَبَ", "category": 1 },
+        { "ar": "لَمْ يَسْعَ زَيْدٌ", "category": 2 },
+        { "ar": "زَيْدٌ لَمْ يَدْعُ", "category": 2 }
+      ],
+      "instruction": "De quelle exception s'agit-il ?",
+      "explain": "Le pluriel féminin sain prend la kasra à l'accusatif. Le nom qui ne prend pas le tanwin prend la fatha au génitif. Le présent à finale défectueuse perd sa dernière lettre au jussif."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-6#9",
+      "type": "analysis",
+      "words": ["زَيْدٌ", "لَمْ", "يَدْعُ"],
+      "fr": "Zayd n'a pas appelé.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "اِسْمٌ", "fr": "nom" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْزُومٌ", "fr": "jussif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" },
+                { "ar": "السُّكُونُ", "fr": "le sukūn" },
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَزْمِهِ"
+            }
+          ],
+          "fr": "{ar|يَدْعُ} : verbe au présent, au jussif ; la marque de son jussif est la suppression de la lettre défectueuse."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l09.grammar-6#10",
+      "type": "true_false",
+      "statement": { "fr": "Le pluriel féminin sain prend la fatha à l'accusatif." },
+      "answer": false,
+      "explain": "Non : c'est la première exception du livre. Il prend la kasra ({ar|إِنَّ الْمُسْلِمَاتِ}), à la place de la fatha."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-6#11",
+      "type": "fill_gap",
+      "sentence": "الِاسْمُ الَّذِي لَا يَنْصَرِفُ يُخْفَضُ {0}.",
+      "fr": "Le nom qui ne prend pas le tanwin est mis au génitif par la fatha.",
+      "gaps": [ { "answers": ["بِالْفَتْحَةِ"] } ],
+      "options": ["بِالْفَتْحَةِ", "بِالْكَسْرَةِ", "بِالضَّمَّةِ"],
+      "explain": "Le livre dit : {ar|يُخْفَضُ بِالْفَتْحَةِ}, quand le nom n'a ni article ni annexion (chapitre 8)."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-6#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai salué ʿUmar.",
+      "answers": ["سَلَّمْتُ عَلَى عُمَرَ"],
+      "explain": "{ar|عُمَرَ} ne prend pas le tanwin : au génitif après {ar|عَلَى}, il prend la fatha."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "id": "ajroumiya.l09.grammar-1",
+  "type": "grammar",
+  "title": "Les deux marques du jussif",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l09.grammar-1#1",
+      "type": "tip",
+      "title": "Une marque de base, une marque de remplacement",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Après le génitif, le livre donne les marques **du jussif**. Il n'y en a que **deux**. Voici les deux exemples du professeur."
+        },
+        {
+          "type": "table",
+          "header": ["La marque", "L'exemple du professeur", "Le verbe", "Le sens"],
+          "rows": [
+            ["le sukūn ({ar|السُّكُونُ})", "{ar|لَمْ يَكْتُبْ زَيْدٌ}", "{ar|يَكْتُبْ}", "Zayd n'a pas écrit."],
+            [
+              "la suppression ({ar|الْحَذْفُ})",
+              "{ar|زَيْدٌ لَمْ يَسْعَ}",
+              "{ar|يَسْعَ}",
+              "Zayd ne s'est pas efforcé."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le sukūn est la marque de base du jussif. La suppression est une marque de remplacement : tu verras qu'elle sert à deux endroits."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l09.grammar-1#2", "type": "present", "item": "p:jazm-alamat" },
+    { "id": "ajroumiya.l09.grammar-1#3", "type": "present", "item": "w:sukun" },
+    {
+      "id": "ajroumiya.l09.grammar-1#4",
+      "type": "question",
+      "prompt": { "fr": "Combien de marques le livre donne-t-il pour le jussif ?" },
+      "choices": [ { "fr": "une" }, { "fr": "deux" }, { "fr": "trois" } ],
+      "answer": 1,
+      "explain": "Deux : le sukūn et la suppression. La suppression sert en deux endroits (elle porte sur la lettre défectueuse ou sur le nūn), mais le livre n'annonce que deux marques."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-1#5",
+      "type": "true_false",
+      "statement": { "fr": "Le sukūn est la marque de base du jussif." },
+      "answer": true,
+      "explain": "Oui. Le professeur l'appelle {ar|الْأَصْلُ فِي الْجَزْمِ} : c'est la marque de base. La suppression est une marque de remplacement."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-1#6",
+      "type": "fill_gap",
+      "sentence": "لِلْجَزْمِ {0}.",
+      "fr": "Le jussif a deux marques.",
+      "gaps": [ { "answers": ["عَلَامَتَانِ"] } ],
+      "options": ["عَلَامَتَانِ", "ثَلَاثُ عَلَامَاتٍ", "خَمْسُ عَلَامَاتٍ"],
+      "explain": "Le livre dit : {ar|لِلْجَزْمِ عَلَامَتَانِ}. {ar|عَلَامَتَانِ} est un duel : « deux marques »."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-1#7",
+      "type": "question",
+      "prompt": { "fr": "Laquelle de ces marques est une marque de remplacement du jussif ?" },
+      "choices": [ { "ar": "الْحَذْفُ" }, { "ar": "السُّكُونُ" }, { "ar": "الضَّمَّةُ" } ],
+      "answer": 0,
+      "explain": "La suppression ({ar|الْحَذْفُ}) est la marque de remplacement. Le sukūn est la marque de base, et la damma est celle du nominatif."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-1#8",
+      "type": "order",
+      "fr": "Le jussif a deux marques : le sukūn et la suppression.",
+      "answers": [["لِلْجَزْمِ", "عَلَامَتَانِ", "السُّكُونُ", "وَالْحَذْفُ"]],
+      "punctuation": ".",
+      "explain": "C'est la phrase du livre : {ar|لِلْجَزْمِ عَلَامَتَانِ}, puis les deux marques."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-1#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "le sukūn (la marque de base du jussif)",
+      "answers": ["السُّكُونُ", "سُكُونٌ"],
+      "explain": "{ar|السُّكُونُ} : le sukūn, la marque de base du jussif."
+    }
+  ]
+}

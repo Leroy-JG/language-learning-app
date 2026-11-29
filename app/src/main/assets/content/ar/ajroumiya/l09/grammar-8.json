@@ -1,0 +1,215 @@
+{
+  "id": "ajroumiya.l09.grammar-8",
+  "type": "grammar",
+  "title": "Le duel et le pluriel masculin sain",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l09.grammar-8#1",
+      "type": "tip",
+      "title": "Un exemple pour chaque cas",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour le duel et le pluriel masculin sain, le professeur donne un exemple au nominatif, à l'accusatif et au génitif."
+        },
+        {
+          "type": "example",
+          "ar": "الطَّالِبَانِ نَاجِحَانِ فِي الِاخْتِبَارِ.",
+          "fr": "Les deux élèves ont réussi à l'examen."
+        },
+        {
+          "type": "example",
+          "ar": "إِنَّ الطَّالِبَيْنِ فِي الْفَصْلِ.",
+          "fr": "Les deux élèves sont dans la classe."
+        },
+        { "type": "example", "ar": "سَلَّمْتُ عَلَى طَالِبَيْنِ.", "fr": "J'ai salué deux élèves." },
+        {
+          "type": "example",
+          "ar": "الْمُسْلِمُونَ لَا يُشْرِكُونَ بِاللَّهِ شَيْئًا.",
+          "fr": "Les musulmans n'associent rien à Allah."
+        },
+        { "type": "example", "ar": "إِنَّ الْمُسْلِمِينَ يُفْلِحُونَ.", "fr": "Les musulmans réussissent." },
+        { "type": "example", "ar": "سَلَّمْتُ عَلَى الْمُسْلِمِينَ.", "fr": "J'ai salué les musulmans." }
+      ]
+    },
+    { "id": "ajroumiya.l09.grammar-8#2", "type": "present", "item": "p:muthanna-huruf" },
+    { "id": "ajroumiya.l09.grammar-8#3", "type": "present", "item": "p:jam-mudhakkar-huruf" },
+    {
+      "id": "ajroumiya.l09.grammar-8#4",
+      "type": "question",
+      "prompt": { "fr": "Quelle lettre marque l'accusatif du duel ?" },
+      "choices": [ { "fr": "l'alif" }, { "fr": "le wāw" }, { "fr": "le yā'" } ],
+      "answer": 2,
+      "explain": "Le yā' : {ar|إِنَّ الطَّالِبَيْنِ}. L'alif est la marque du nominatif du duel."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-8#5",
+      "type": "fill_table",
+      "columns": ["الرَّفْعُ", "النَّصْبُ", "الْجَرُّ"],
+      "rows": [
+        {
+          "cells": [ { "given": "الطَّالِبَانِ" }, { "answers": ["الطَّالِبَيْنِ"] }, { "answers": ["الطَّالِبَيْنِ"] } ],
+          "fr": "les deux élèves"
+        },
+        {
+          "cells": [ { "given": "الشَّيْخَانِ" }, { "answers": ["الشَّيْخَيْنِ"] }, { "answers": ["الشَّيْخَيْنِ"] } ],
+          "fr": "les deux cheikhs"
+        },
+        {
+          "cells": [ { "given": "الْمُسْلِمُونَ" }, { "answers": ["الْمُسْلِمِينَ"] }, { "answers": ["الْمُسْلِمِينَ"] } ],
+          "fr": "les musulmans"
+        },
+        {
+          "cells": [
+            { "given": "الْمُجْتَهِدُونَ" },
+            { "answers": ["الْمُجْتَهِدِينَ"] },
+            { "answers": ["الْمُجْتَهِدِينَ"] }
+          ],
+          "fr": "les élèves appliqués"
+        }
+      ],
+      "harakat": true,
+      "hint": "Le nominatif est donné. À l'accusatif et au génitif, l'alif ou le wāw devient un yā'.",
+      "instruction": "Écris chaque mot à l'accusatif, puis au génitif.",
+      "instructionAr": "اُكْتُبْ كُلَّ كَلِمَةٍ مَنْصُوبَةً ثُمَّ مَجْرُورَةً."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-8#6",
+      "type": "analysis",
+      "words": ["إِنَّ", "الطَّالِبَيْنِ", "فِي", "الْفَصْلِ"],
+      "fr": "Les deux élèves sont dans la classe.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمُ إِنَّ", "fr": "nom de {ar|إِنَّ}" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْيَاءُ", "fr": "le yā'" },
+                { "ar": "الْأَلِفُ", "fr": "l'alif" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةِ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            }
+          ],
+          "fr": "{ar|الطَّالِبَيْنِ} : nom de {ar|إِنَّ}, à l'accusatif ; la marque de son accusatif est le yā', en remplacement de la fatha."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l09.grammar-8#7",
+      "type": "true_false",
+      "statement": { "fr": "Le duel et le pluriel masculin sain ont la même marque à l'accusatif et au génitif : le yā'." },
+      "answer": true,
+      "explain": "Oui. Au nominatif ils se distinguent (l'alif pour le duel, le wāw pour le pluriel), mais à l'accusatif et au génitif, ils prennent tous les deux le yā'."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-8#8",
+      "type": "analysis",
+      "words": ["سَلَّمْتُ", "عَلَى", "الْمُسْلِمِينَ"],
+      "fr": "J'ai salué les musulmans.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمٌ", "fr": "nom" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْرُورٌ", "fr": "génitif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْيَاءُ", "fr": "le yā'" },
+                { "ar": "الْأَلِفُ", "fr": "l'alif" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةِ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            }
+          ],
+          "fr": "{ar|الْمُسْلِمِينَ} : nom, au génitif ; la marque de son génitif est le yā', en remplacement de la kasra."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l09.grammar-8#9",
+      "type": "fill_gap",
+      "sentence": "الْمُثَنَّى يُرْفَعُ {0}.",
+      "fr": "Le duel est mis au nominatif par l'alif.",
+      "gaps": [ { "answers": ["بِالْأَلِفِ"] } ],
+      "options": ["بِالْأَلِفِ", "بِالْوَاوِ", "بِالنُّونِ"],
+      "explain": "Le duel est mis au nominatif par l'alif ({ar|بِالْأَلِفِ}). Le wāw est la marque du pluriel masculin sain, et le nūn celle des cinq verbes."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-8#10",
+      "type": "order",
+      "fr": "Le duel est mis au nominatif par l'alif.",
+      "answers": [["التَّثْنِيَةُ", "تُرْفَعُ", "بِالْأَلِفِ"]],
+      "punctuation": ".",
+      "explain": "C'est la phrase du livre, sans {ar|أَمَّا} ni {ar|فَ} : {ar|التَّثْنِيَةُ تُرْفَعُ بِالْأَلِفِ}."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-8#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les musulmans réussissent (après {ar|إِنَّ}).",
+      "answers": ["إِنَّ الْمُسْلِمِينَ يُفْلِحُونَ"],
+      "explain": "Après {ar|إِنَّ}, le pluriel masculin sain est à l'accusatif : {ar|الْمُسْلِمِينَ}, avec le yā'."
+    }
+  ]
+}

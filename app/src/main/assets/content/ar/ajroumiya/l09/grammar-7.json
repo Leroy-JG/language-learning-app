@@ -1,0 +1,217 @@
+{
+  "id": "ajroumiya.l09.grammar-7",
+  "type": "grammar",
+  "title": "Ce qui varie par les lettres",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l09.grammar-7#1",
+      "type": "tip",
+      "title": "Quatre sortes de mots, des lettres au lieu des voyelles",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Voici la deuxième moitié du bilan : les mots dont la marque est **une lettre**. Le livre en compte **quatre sortes**, avec une phrase d'exemple du professeur pour chacune."
+        },
+        {
+          "type": "table",
+          "header": ["La sorte", "L'exemple du professeur", "Le sens"],
+          "rows": [
+            ["le duel", "{ar|الطَّالِبَانِ فِي الْفَصْلِ}", "Les deux élèves sont dans la classe."],
+            [
+              "le pluriel masculin sain",
+              "{ar|الْمُسْلِمُونَ يَتَّقُونَ رَبَّهُمْ}",
+              "Les musulmans craignent leur Seigneur."
+            ],
+            ["les cinq noms", "{ar|ضَرَبَ أَبُوكَ فَا أَخِيكَ}", "Ton père a frappé la bouche de ton frère."],
+            [
+              "les cinq verbes",
+              "{ar|الطُّلَّابُ يَسْتَرِيحُونَ فِي الْمَلْعَبِ}",
+              "Les élèves se reposent sur le terrain de jeu."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "L'exemple des cinq noms réunit trois formes dans une seule phrase : {ar|أَبُوكَ} (wāw), {ar|فَا} (alif) et {ar|أَخِيكَ} (yā')."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l09.grammar-7#2", "type": "present", "item": "p:huruf-anwa" },
+    {
+      "id": "ajroumiya.l09.grammar-7#3",
+      "type": "analysis",
+      "words": ["ضَرَبَ", "أَبُوكَ", "فَا", "أَخِيكَ"],
+      "fr": "Ton père a frappé la bouche de ton frère.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْأَلِفُ", "fr": "l'alif" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْوَاوُ", "fr": "le wāw" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةِ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "الْأَسْمَاءِ الْخَمْسَةِ", "fr": "les cinq noms" },
+                { "ar": "الْأَفْعَالِ الْخَمْسَةِ", "fr": "les cinq verbes" },
+                { "ar": "الْمَبْنِيَّاتِ", "fr": "les invariables" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ مِنَ"
+            }
+          ],
+          "fr": "{ar|فَا} : complément d'objet, à l'accusatif ; la marque de son accusatif est l'alif, en remplacement de la fatha, parce qu'il fait partie des cinq noms."
+        },
+        {
+          "word": 3,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمٌ", "fr": "nom" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْرُورٌ", "fr": "génitif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْيَاءُ", "fr": "le yā'" },
+                { "ar": "الْأَلِفُ", "fr": "l'alif" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةِ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "الْأَسْمَاءِ الْخَمْسَةِ", "fr": "les cinq noms" },
+                { "ar": "الْأَفْعَالِ الْخَمْسَةِ", "fr": "les cinq verbes" },
+                { "ar": "الْمَبْنِيَّاتِ", "fr": "les invariables" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ مِنَ"
+            }
+          ],
+          "fr": "{ar|أَخِيكَ} : nom, au génitif ; la marque de son génitif est le yā', en remplacement de la kasra, parce qu'il fait partie des cinq noms."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l09.grammar-7#4",
+      "type": "question",
+      "prompt": { "fr": "Combien de sortes de mots varient par les lettres, selon le livre ?" },
+      "choices": [ { "fr": "deux" }, { "fr": "quatre" }, { "fr": "six" } ],
+      "answer": 1,
+      "explain": "Quatre : le duel, le pluriel masculin sain, les cinq noms et les cinq verbes."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-7#5",
+      "type": "sort",
+      "categories": [ { "fr": "l'alif" }, { "fr": "le wāw" }, { "fr": "le nūn" } ],
+      "cards": [
+        { "ar": "الطَّالِبَانِ", "category": 0 },
+        { "ar": "الْمُسْلِمَانِ", "category": 0 },
+        { "ar": "أَبُوكَ", "category": 1 },
+        { "ar": "الْمُسْلِمُونَ", "category": 1 },
+        { "ar": "تَكْتُبِينَ", "category": 2 },
+        { "ar": "تَذْهَبِينَ", "category": 2 }
+      ],
+      "instruction": "Quelle marque du nominatif ?",
+      "instructionAr": "مَا عَلَامَةُ الرَّفْعِ؟",
+      "explain": "Le duel prend l'alif ({ar|الطَّالِبَانِ}), le pluriel masculin sain et les cinq noms prennent le wāw ({ar|الْمُسْلِمُونَ}, {ar|أَبُوكَ}), et les cinq verbes gardent le nūn ({ar|تَكْتُبِينَ})."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-7#6",
+      "type": "true_false",
+      "statement": { "fr": "Au génitif, le duel et le pluriel masculin sain prennent tous les deux le yā'." },
+      "answer": true,
+      "explain": "Oui : le duel ({ar|طَالِبَيْنِ}) et le pluriel masculin sain ({ar|الْمُسْلِمِينَ}) prennent le yā' au génitif, et aussi à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-7#7",
+      "type": "spot",
+      "instruction": "Touche les mots dont la marque est une lettre.",
+      "instructionAr": "عَيِّنِ الْكَلِمَاتِ الَّتِي تُعْرَبُ بِالْحُرُوفِ.",
+      "words": ["الْمُسْلِمُونَ", "يُصَلُّونَ", "فِي", "الْمَسْجِدِ."],
+      "answers": [0, 1],
+      "fr": "Les musulmans prient dans la mosquée.",
+      "explain": "{ar|الْمُسْلِمُونَ} est un pluriel masculin sain (le wāw) et {ar|يُصَلُّونَ} fait partie des cinq verbes (le nūn). {ar|الْمَسْجِدِ} prend la kasra, une voyelle."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-7#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les deux élèves sont dans la classe.",
+      "answers": ["الطَّالِبَانِ فِي الْفَصْلِ", "إِنَّ الطَّالِبَيْنِ فِي الْفَصْلِ"],
+      "explain": "Le duel {ar|الطَّالِبَانِ} est au nominatif : l'alif et le nūn."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-7#9",
+      "type": "order",
+      "fr": "Les musulmans craignent leur Seigneur.",
+      "answers": [["الْمُسْلِمُونَ", "يَتَّقُونَ", "رَبَّهُمْ"]],
+      "punctuation": ".",
+      "explain": "C'est l'exemple du professeur pour le pluriel masculin sain."
+    }
+  ]
+}

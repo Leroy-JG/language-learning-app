@@ -1,0 +1,215 @@
+{
+  "id": "ajroumiya.l09.grammar-2",
+  "type": "grammar",
+  "title": "Le sukūn : le verbe à finale saine",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l09.grammar-2#1",
+      "type": "tip",
+      "title": "Quand le sukūn marque le jussif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Premier endroit : **le sukūn**. Il marque le jussif dans le verbe au présent qui remplit **deux conditions** :"
+        },
+        {
+          "type": "paragraph",
+          "text": "**1.** sa finale est saine : il n'a, à la fin, ni l'alif, ni le yā', ni le wāw (le professeur dit {ar|صَحِيحُ الْآخِرِ}) ;"
+        },
+        {
+          "type": "paragraph",
+          "text": "**2.** rien ne s'est collé à sa fin (ni l'alif du duel, ni le wāw du groupe, ni le yā' de celle à qui l'on parle)."
+        },
+        {
+          "type": "resume",
+          "ar": "السُّكُونُ: يَكُونُ عَلَامَةً لِلْجَزْمِ فِي الْفِعْلِ الْمُضَارِعِ الصَّحِيحِ الْآخِرِ الَّذِي لَمْ يَتَّصِلْ بِآخِرِهِ شَيْءٌ، وَهُوَ الْأَصْلُ فِي الْجَزْمِ.",
+          "fr": "Le sukūn est la marque du jussif dans le verbe au présent à finale saine, à la fin duquel rien ne s'est collé ; c'est la marque de base du jussif."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l09.grammar-2#2", "type": "present", "item": "p:sukun-jazm" },
+    { "id": "ajroumiya.l09.grammar-2#3", "type": "present", "item": "w:sahih-akhir" },
+    {
+      "id": "ajroumiya.l09.grammar-2#4",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces verbes au présent est à finale saine ?" },
+      "choices": [ { "ar": "يَكْتُبُ" }, { "ar": "يَسْعَى" }, { "ar": "يَدْعُو" } ],
+      "answer": 0,
+      "explain": "{ar|يَكْتُبُ} finit par le {ar|ب}, une lettre saine. {ar|يَسْعَى} finit par l'alif maqṣūra et {ar|يَدْعُو} par le wāw : ce sont des lettres défectueuses."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-2#5",
+      "type": "tip",
+      "title": "Les exemples du professeur",
+      "blocks": [
+        { "type": "example", "ar": "لَمْ يَأْكُلْ زَيْدٌ التُّفَّاحَ.", "fr": "Zayd n'a pas mangé la pomme." },
+        { "type": "example", "ar": "لَمَّا يَدْخُلْ زَيْدٌ.", "fr": "Zayd n'est pas encore entré." },
+        {
+          "type": "example",
+          "ar": "لَمْ يَنْجَحْ زَيْدٌ فِي الِاخْتِبَارِ.",
+          "fr": "Zayd n'a pas réussi à l'examen."
+        },
+        { "type": "paragraph", "text": "Voici l'analyse du professeur pour ces trois verbes." },
+        {
+          "type": "resume",
+          "ar": "يَأْكُلْ: فِعْلٌ مُضَارِعٌ مَجْزُومٌ وَعَلَامَةُ جَزْمِهِ السُّكُونُ.",
+          "fr": "{ar|يَأْكُلْ} : verbe au présent, au jussif ; la marque de son jussif est le sukūn."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|لَمَّا} met le présent au jussif comme {ar|لَمْ}. Elle veut dire « pas encore » : {ar|لَمَّا يَدْخُلْ زَيْدٌ}, « Zayd n'est pas encore entré »."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Pas dans les diapositives : devant un mot à article ({ar|الطَّالِبُ}), le sukūn du verbe se lit avec une kasra, pour éviter deux lettres sans voyelle d'affilée : {ar|لَمْ يَكْتُبِ الطَّالِبُ}. Le verbe reste au jussif. Si un nūn des femmes ({ar|يَكْتُبْنَ}) ou un nūn d'insistance s'est collé à la fin, le verbe ne varie plus."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l09.grammar-2#6",
+      "type": "analysis",
+      "words": ["لَمْ", "يَأْكُلْ", "زَيْدٌ", "التُّفَّاحَ"],
+      "fr": "Zayd n'a pas mangé la pomme.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "اِسْمٌ", "fr": "nom" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْزُومٌ", "fr": "jussif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "السُّكُونُ", "fr": "le sukūn" },
+                { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" },
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَزْمِهِ"
+            }
+          ],
+          "fr": "{ar|يَأْكُلْ} : verbe au présent, au jussif ; la marque de son jussif est le sukūn."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l09.grammar-2#7",
+      "type": "analysis",
+      "words": ["لَمَّا", "يَدْخُلْ", "زَيْدٌ"],
+      "fr": "Zayd n'est pas encore entré.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "اِسْمٌ", "fr": "nom" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْزُومٌ", "fr": "jussif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "السُّكُونُ", "fr": "le sukūn" },
+                { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" },
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَزْمِهِ"
+            }
+          ],
+          "fr": "{ar|يَدْخُلْ} : verbe au présent, au jussif ; la marque de son jussif est le sukūn."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l09.grammar-2#8",
+      "type": "sort",
+      "categories": [ { "fr": "finale saine" }, { "fr": "finale défectueuse" } ],
+      "cards": [
+        { "ar": "يَكْتُبُ", "category": 0 },
+        { "ar": "يَنْجَحُ", "category": 0 },
+        { "ar": "يَأْكُلُ", "category": 0 },
+        { "ar": "يَسْعَى", "category": 1 },
+        { "ar": "يَدْعُو", "category": 1 },
+        { "ar": "يَجْرِي", "category": 1 }
+      ],
+      "instruction": "Ce verbe est-il à finale saine ou à finale défectueuse ?",
+      "instructionAr": "أَهٰذَا الْفِعْلُ صَحِيحُ الْآخِرِ أَمْ مُعْتَلُّ الْآخِرِ؟",
+      "explain": "Ce qui compte, c'est la dernière lettre du présent : le {ar|ب}, le {ar|ح} et le {ar|ل} sont sains ; l'alif maqṣūra, le wāw et le yā' sont des lettres défectueuses."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-2#9",
+      "type": "true_false",
+      "statement": { "fr": "Un verbe au présent dont la dernière lettre est le wāw est à finale saine." },
+      "answer": false,
+      "explain": "Non : le wāw est une lettre défectueuse. {ar|يَدْعُو} est à finale défectueuse, et sa marque du jussif sera la suppression, pas le sukūn."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-2#10",
+      "type": "fill_gap",
+      "sentence": "لَمْ {0} خَالِدٌ الْبَابَ.",
+      "fr": "Khālid n'a pas ouvert la porte.",
+      "gaps": [ { "answers": ["يَفْتَحْ"] } ],
+      "options": ["يَفْتَحْ", "فَتَحَ", "فَاتِحٌ"],
+      "explain": "Après {ar|لَمْ}, il faut le présent au jussif : {ar|يَفْتَحْ}, avec le sukūn. {ar|فَتَحَ} est un passé et {ar|فَاتِحٌ} un nom."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-2#11",
+      "type": "spot",
+      "instruction": "Touche le verbe au jussif.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الْمَجْزُومَ.",
+      "words": ["ذَهَبَ", "زَيْدٌ", "وَلَمْ", "يَأْكُلْ", "شَيْئًا."],
+      "answers": [3],
+      "fr": "Zayd est parti et n'a rien mangé.",
+      "explain": "{ar|يَأْكُلْ} est après {ar|لَمْ} : il est au jussif, avec le sukūn. {ar|ذَهَبَ} est un verbe au passé."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-2#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Khālid n'a pas étudié la leçon (utilise {ar|الدَّرْسَ}).",
+      "answers": ["لَمْ يَدْرُسْ خَالِدٌ الدَّرْسَ", "خَالِدٌ لَمْ يَدْرُسِ الدَّرْسَ"],
+      "explain": "{ar|لَمْ} + le présent au jussif {ar|يَدْرُسْ} + le sujet {ar|خَالِدٌ} + le complément {ar|الدَّرْسَ}."
+    },
+    {
+      "id": "ajroumiya.l09.grammar-2#13",
+      "type": "order",
+      "fr": "Khālid n'est pas encore entré.",
+      "answers": [["لَمَّا", "يَدْخُلْ", "خَالِدٌ"], ["خَالِدٌ", "لَمَّا", "يَدْخُلْ"]],
+      "punctuation": ".",
+      "explain": "{ar|لَمَّا} (« pas encore ») met aussi le présent au jussif : {ar|يَدْخُلْ}. Le sujet peut venir avant ou après."
+    }
+  ]
+}

@@ -513,6 +513,16 @@ Niveau, plan et outils sont en place (niveau **vide** tant qu'aucun chapitre n'e
 - **Une carte par terme nouveau seulement** : dix mots et trois formules du professeur ; `مُتَمَكِّنٌ` (cours de morphologie), `الصَّرْفُ`, `التَّأْنِيثُ`, `الْعُجْمَةُ`… existaient déjà. Le validateur refuse une carte jamais présentée : prévoir un écran `present` (jamais plus de 3 présentations d'affilée : `tip, present, present, exercice, present`).
 - **Outils hors dépôt** (scratchpad, `ch8/`) : `base.py` (arabe entre « » converti en `{ar|…}`, `ana_dip` pour l'analyse d'un diptote), `items.py`, `s1.py` à `s6.py`, `quiz.py`, `chapter.py`, `build.sh` (supprime les JSON, relance tout, puis `consignes_arabes.py l08 --ecrire --remplacer`), `val.sh`, `known.py` (un mot est-il déjà dans le contenu ? **la classe de caractères doit inclure les harakat**, sinon chaque mot est coupé à ses voyelles), `rythme.py`, `ordre.py`. **Ne pas lancer `build.sh` pendant qu'un relecteur lit le dossier.**
 
+## 2 tricies quinquies. Cours bonus de grammaire, chapitre 9 d'`ajroumiya` (le jussif et le résumé des marques) : pièges rencontrés
+
+- **Un PDF court (19 diapositives) dont la moitié reprend un cours du tome 2** (les trois marques du jussif : `p:hadhf-nun`, `p:hadhf-harf-illa`) : lire les fiches précédentes et chercher les cartes existantes avant de planifier ; ne créer que les cartes du matn (12 phrases `p:`) et deux mots (`w:sukun`, `w:sahih-akhir`). Les passages du bilan (diapositives 11 à 17) sont des passages distincts du matn même s'ils redisent les chapitres 5 à 7 : une carte chacun.
+- **Un sukūn devant un mot à article** : `لَمْ يَأْكُلْ التُّفَّاحَ` est faux en vocalisation complète, on écrit `يَأْكُلِ`. Aucun exemple du chapitre ne met un verbe jussif juste avant un mot à `ال` ; vérifier par script les paires de mots consécutifs (`words` d'un `spot`, étiquettes d'un `order`, phrases). Un `order` dont une réponse juste mettrait un sukūn devant `ال` : changer la phrase.
+- **Les ordres justes oubliés** : sujet-verbe (`زَيْدٌ لَمْ يَكْتُبْ`) et verbe-sujet sont tous deux justes ; mettre les deux dans `answers` (`typing`, `order`) dès l'écriture.
+- **`analysis` copiée des chapitres précédents** : un petit constructeur hors dépôt (`T(id_d_écran, mot, nouvel_indice, nouveau_mot)` : même chaîne d'étapes et même formule française, mot remplacé) garantit la cohérence des formules ; pour le jussif, trois étapes (fonction, cas, marque, **sans** « apparente / sous-entendue »), quatre pour les cinq verbes.
+- **Rythme** : jamais trois exercices du même type d'affilée (le contrôle hors dépôt doit refuser 3, pas 4).
+- **Tableaux à remplir `fill_table`** : utilisables dans ce cours pour produire les trois cas d'un mot (la première colonne est le nominatif, donnée) ; au plus 4 lignes et 12 cases.
+- **Outils hors dépôt** (scratchpad, `ch9/`) : `base.py` (arabe entre « » converti en `{ar|…}`, `T`, `jazm`), `items.py`, `s1.py` à `s5.py` (`s5.py` écrit le bilan et `chapter.json`), `build.sh` (supprime les JSON, relance tout, puis `consignes_arabes.py l09 --ecrire --remplacer`), `known.py`, `rythme.py`. **Ne pas lancer `build.sh` pendant qu'un relecteur lit le dossier.**
+
 ## 3. Vérifications automatiques
 
 ```
