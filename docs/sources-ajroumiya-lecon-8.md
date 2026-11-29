@@ -72,4 +72,9 @@ Les quatre PDF se recouvrent beaucoup (chacun reprend le précédent) : les diap
 
 ## Relecture
 
-(À compléter après les trois relectures.)
+Trois relecteurs indépendants (arabe et fidélité aux diapositives, lues en image ; exercices ; français, pédagogie et immersion), chaque remarque vérifiée. Résultat :
+
+- **Arabe / PDF** : une faute certaine, reprise : `تَمَاضُرُ` s'écrit `تُمَاضِرُ` (le prénom d'al-Khansāʾ ; la diapositive l'écrit ainsi). Le reste (exemples, listes, définitions, vocalisations ajoutées, formules d'analyse) jugé conforme.
+- **Exercices** : aucune erreur ; réponses justes en plus acceptées : l'ordre `جَلَسَتْ فِي الْفَصْلِ مُدَرِّسَاتٌ`, l'ordre sujet d'abord (`زَيْنَبُ دَرَسَتْ…`, `زَيْدٌ سَلَّمَ…`) et `ثُنَاءَ` à côté de `مَثْنَى`. Écarté : `سَاعَتَئِذٍ` (le français précise maintenant « un seul mot : `حِينَ` et un tanwin », ce qui écarte aussi `حِينَهَا` et `آنَذَاكَ`).
+- **Français / pédagogie** : reprises : `grammar-9` (« un seul des trois endroits est un nom propre » ; `زُحَلُ` et `هُبَلُ` : « nom propre masculin »), « en général » pour le nom propre féminin (`grammar-5`, `grammar-6`), « près des étudiants » (`grammar-11`), la précision « « semblable » : pas le même modèle exact de la balance » (`grammar-13`). Ajouts d'oral certains faits : le `ذ` de `إِذْ` prend une kasra devant le tanwin ; un nom commun d'origine étrangère garde le tanwin.
+- **Une erreur que j'avais faite moi-même, trouvée à la relecture de mes propres écrans** : une astuce disait que le diptote « n'accepte que » le tanwin ordinaire (c'est l'inverse). Corrigée avant les relectures.
