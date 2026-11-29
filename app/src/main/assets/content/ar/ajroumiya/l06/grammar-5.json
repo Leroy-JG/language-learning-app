@@ -1,0 +1,236 @@
+{
+  "id": "ajroumiya.l06.grammar-5",
+  "type": "grammar",
+  "title": "Le présent après un outil",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l06.grammar-5#1",
+      "type": "tip",
+      "title": "Le présent à l'accusatif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Troisième endroit : le **présent** ({ar|الْفِعْلُ الْمُضَارِعُ}). Au chapitre 4, tu as vu qu'il est au nominatif tant qu'aucun outil ne le change. Quand un outil de l'accusatif entre sur lui, comme {ar|لَنْ}, il passe à l'accusatif. S'il n'a rien de collé à sa fin, sa marque est la fatha."
+        },
+        { "type": "example", "ar": "لَنْ يَكْتُبَ زَيْدٌ.", "fr": "Zayd n'écrira pas." },
+        {
+          "type": "resume",
+          "ar": "يَكْتُبَ: فِعْلٌ مُضَارِعٌ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ.",
+          "fr": "« Écrire » : verbe au présent, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l06.grammar-5#2",
+      "type": "analysis",
+      "words": ["لَنْ", "يَكْتُبَ", "زَيْدٌ"],
+      "fr": "Zayd n'écrira pas.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "اِسْمٌ", "fr": "nom" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْزُومٌ", "fr": "jussif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "السُّكُونُ", "fr": "le sukūn" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|يَكْتُبَ} : verbe au présent, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l06.grammar-5#3",
+      "type": "tip",
+      "title": "Apparente ou sous-entendue ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Deux autres exemples du professeur. Dans {ar|يَسْعَى}, la fatha ne peut pas apparaître : c'est l'**impossibilité**. Dans {ar|يَدْعُوَ}, elle apparaît, car elle est **légère**, même sur un wāw (la lourdeur du chapitre 3 ne touche que la damma et la kasra)."
+        },
+        { "type": "example", "ar": "لَنْ يَسْعَى زَيْدٌ.", "fr": "Zayd ne s'empressera pas." },
+        { "type": "example", "ar": "لَنْ يَدْعُوَ زَيْدٌ.", "fr": "Zayd n'invoquera pas." }
+      ]
+    },
+    {
+      "id": "ajroumiya.l06.grammar-5#4",
+      "type": "analysis",
+      "words": ["لَنْ", "يَسْعَى", "زَيْدٌ"],
+      "fr": "Zayd ne s'empressera pas.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "اِسْمٌ", "fr": "nom" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْزُومٌ", "fr": "jussif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "السُّكُونُ", "fr": "le sukūn" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" }, { "ar": "الظَّاهِرَةُ", "fr": "apparente" } ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "سَبَبُ التَّقْدِيرِ", "fr": "la cause du sous-entendu" },
+              "choices": [
+                { "ar": "التَّعَذُّرُ", "fr": "l'impossibilité" },
+                { "ar": "الثِّقَلُ", "fr": "la lourdeur" },
+                {
+                  "ar": "اشْتِغَالُ الْمَحَلِّ بِالْحَرَكَةِ الْمُنَاسِبَةِ",
+                  "fr": "la place est occupée par la voyelle qui convient"
+                }
+              ],
+              "answer": 0,
+              "lead": "مَنَعَ مِنْ ظُهُورِهَا"
+            }
+          ],
+          "fr": "{ar|يَسْعَى} : verbe au présent, à l'accusatif ; la marque de son accusatif est la fatha sous-entendue, dont l'impossibilité empêche l'apparition."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l06.grammar-5#5",
+      "type": "analysis",
+      "words": ["لَنْ", "يَدْعُوَ", "زَيْدٌ"],
+      "fr": "Zayd n'invoquera pas.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "اِسْمٌ", "fr": "nom" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْزُومٌ", "fr": "jussif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "السُّكُونُ", "fr": "le sukūn" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|يَدْعُوَ} : verbe au présent, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l06.grammar-5#6",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|لَنْ يَدْعُوَ زَيْدٌ}, pourquoi la fatha de {ar|يَدْعُوَ} apparaît-elle ?" },
+      "choices": [
+        { "fr": "parce que la fatha est légère, même sur un wāw" },
+        { "fr": "parce que {ar|لَنْ} supprime la voyelle" },
+        { "fr": "parce que le verbe est au nominatif" }
+      ],
+      "answer": 0,
+      "explain": "La fatha est légère : elle apparaît sur le wāw. La lourdeur ne concerne que la damma et la kasra."
+    },
+    {
+      "id": "ajroumiya.l06.grammar-5#7",
+      "type": "spot",
+      "instruction": "Touche le verbe à l'accusatif.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الْمَنْصُوبَ.",
+      "words": ["لَنْ", "يَكْتُبَ", "زَيْدٌ", "الدَّرْسَ."],
+      "answers": [1],
+      "fr": "Zayd n'écrira pas la leçon.",
+      "explain": "{ar|يَكْتُبَ} est un présent mis à l'accusatif par {ar|لَنْ}. {ar|الدَّرْسَ} est aussi à l'accusatif, mais c'est un nom."
+    },
+    {
+      "id": "ajroumiya.l06.grammar-5#8",
+      "type": "fill_gap",
+      "sentence": "لَنْ {0} زَيْدٌ.",
+      "fr": "Zayd n'ira pas.",
+      "gaps": [ { "answers": ["يَذْهَبَ"] } ],
+      "options": ["يَذْهَبَ", "ذَهَبَ", "ذَاهِبٌ"],
+      "explain": "Après {ar|لَنْ}, il faut un verbe au présent, à l'accusatif : {ar|يَذْهَبَ}. Un verbe au passé ou un nom ne convient pas."
+    },
+    {
+      "id": "ajroumiya.l06.grammar-5#9",
+      "type": "order",
+      "fr": "Zayd n'écrira pas la leçon.",
+      "answers": [
+        ["لَنْ", "يَكْتُبَ", "زَيْدٌ", "الدَّرْسَ"],
+        ["زَيْدٌ", "لَنْ", "يَكْتُبَ", "الدَّرْسَ"],
+        ["لَنْ", "يَكْتُبَ", "الدَّرْسَ", "زَيْدٌ"]
+      ],
+      "punctuation": ".",
+      "explain": "Après {ar|لَنْ} vient le verbe. Le sujet peut le précéder ou le suivre."
+    }
+  ]
+}

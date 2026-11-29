@@ -1,0 +1,206 @@
+{
+  "id": "ajroumiya.l06.practice-4",
+  "type": "grammar",
+  "title": "Analyser : la suppression du nūn",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l06.practice-4#1",
+      "type": "analysis",
+      "words": ["هُمْ", "لَنْ", "يَكْتُبُوا"],
+      "fr": "Eux, ils n'écriront pas.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "اِسْمٌ", "fr": "nom" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْزُومٌ", "fr": "jussif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "الْأَفْعَالِ الْخَمْسَةِ", "fr": "les cinq verbes" },
+                { "ar": "الْأَسْمَاءِ الْخَمْسَةِ", "fr": "les cinq noms" },
+                { "ar": "الْمَبْنِيَّاتِ", "fr": "les invariables" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ مِنَ"
+            }
+          ],
+          "fr": "{ar|يَكْتُبُوا} : verbe au présent, à l'accusatif ; la marque de son accusatif est la suppression du nūn, parce qu'il fait partie des cinq verbes."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l06.practice-4#2",
+      "type": "analysis",
+      "words": ["الْمُسْلِمُونَ", "لَنْ", "يَتْرُكُوا", "الصَّلَاةَ"],
+      "fr": "Les musulmans ne délaisseront pas la prière.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "اِسْمٌ", "fr": "nom" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْزُومٌ", "fr": "jussif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "الْأَفْعَالِ الْخَمْسَةِ", "fr": "les cinq verbes" },
+                { "ar": "الْأَسْمَاءِ الْخَمْسَةِ", "fr": "les cinq noms" },
+                { "ar": "الْمَبْنِيَّاتِ", "fr": "les invariables" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ مِنَ"
+            }
+          ],
+          "fr": "{ar|يَتْرُكُوا} : verbe au présent, à l'accusatif ; la marque de son accusatif est la suppression du nūn, parce qu'il fait partie des cinq verbes."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l06.practice-4#3",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces verbes a perdu son nūn ?" },
+      "choices": [ { "ar": "لَنْ يَكْتُبُوا" }, { "ar": "لَنْ يَكْتُبَ" }, { "ar": "لَنْ يَذْهَبَ" } ],
+      "answer": 0,
+      "explain": "Seul {ar|يَكْتُبُوا} a perdu un nūn : c'est l'un des cinq verbes, avec le wāw du groupe. Dans {ar|يَكْتُبَ} et {ar|يَذْهَبَ}, la marque de l'accusatif est la fatha."
+    },
+    {
+      "id": "ajroumiya.l06.practice-4#4",
+      "type": "analysis",
+      "words": ["أَنْتُمَا", "لَنْ", "تَذْهَبَا"],
+      "fr": "Vous deux, vous n'irez pas.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "اِسْمٌ", "fr": "nom" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْزُومٌ", "fr": "jussif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "الْأَفْعَالِ الْخَمْسَةِ", "fr": "les cinq verbes" },
+                { "ar": "الْأَسْمَاءِ الْخَمْسَةِ", "fr": "les cinq noms" },
+                { "ar": "الْمَبْنِيَّاتِ", "fr": "les invariables" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ مِنَ"
+            }
+          ],
+          "fr": "{ar|تَذْهَبَا} : verbe au présent, à l'accusatif ; la marque de son accusatif est la suppression du nūn, parce qu'il fait partie des cinq verbes."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l06.practice-4#5",
+      "type": "true_false",
+      "statement": { "fr": "À l'accusatif, le présent {ar|يَكْتُبَانِ} devient {ar|يَكْتُبَا} après {ar|لَنْ}." },
+      "answer": true,
+      "explain": "Oui : le nūn du duel tombe, c'est la marque de l'accusatif des cinq verbes."
+    },
+    {
+      "id": "ajroumiya.l06.practice-4#6",
+      "type": "spot",
+      "instruction": "Touche le verbe dont la marque de l'accusatif est la suppression du nūn.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي عَلَامَةُ نَصْبِهِ حَذْفُ النُّونِ.",
+      "words": ["أَنْتُمْ", "لَنْ", "تَذْهَبُوا", "إِلَى", "الْمَسْجِدِ."],
+      "answers": [2],
+      "fr": "Vous n'irez pas à la mosquée.",
+      "explain": "{ar|تَذْهَبُوا} est l'un des cinq verbes, avec le wāw du groupe : après {ar|لَنْ}, son nūn est tombé."
+    },
+    {
+      "id": "ajroumiya.l06.practice-4#7",
+      "type": "order",
+      "fr": "Les musulmans ne délaisseront pas la prière.",
+      "answers": [["الْمُسْلِمُونَ", "لَنْ", "يَتْرُكُوا", "الصَّلَاةَ"]],
+      "punctuation": ".",
+      "explain": "Le sujet {ar|الْمُسْلِمُونَ}, puis {ar|لَنْ}, le verbe sans son nūn et le complément d'objet."
+    },
+    {
+      "id": "ajroumiya.l06.practice-4#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ils n'iront pas.",
+      "answers": ["هُمْ لَنْ يَذْهَبُوا", "لَنْ يَذْهَبُوا"],
+      "explain": "{ar|يَذْهَبُوا} : l'un des cinq verbes, à l'accusatif après {ar|لَنْ}, sans nūn."
+    }
+  ]
+}

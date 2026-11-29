@@ -1,0 +1,93 @@
+{
+  "id": "ajroumiya.l06.grammar-2",
+  "type": "grammar",
+  "title": "Les trois endroits de la fatha",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l06.grammar-2#1",
+      "type": "tip",
+      "title": "Trois endroits",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La fatha marque l'accusatif **en trois endroits**. La phrase du livre a la même forme que celle de la damma (chapitre 4), avec un endroit de moins."
+        },
+        {
+          "type": "table",
+          "header": ["L'endroit", "L'exemple du professeur"],
+          "rows": [
+            ["le nom au singulier ({ar|الِاسْمُ الْمُفْرَدُ})", "{ar|إِنَّ زَيْدًا فِي الْفَصْلِ}"],
+            ["le pluriel brisé ({ar|جَمْعُ التَّكْسِيرِ})", "{ar|إِنَّ الْكُتُبَ فِي الْبَيْتِ}"],
+            ["le présent, après un outil de l'accusatif et sans rien de collé", "{ar|لَنْ يَكْتُبَ زَيْدٌ}"]
+          ]
+        }
+      ]
+    },
+    { "id": "ajroumiya.l06.grammar-2#2", "type": "present", "item": "p:fatha-mawadi" },
+    {
+      "id": "ajroumiya.l06.grammar-2#3",
+      "type": "tip",
+      "title": "Ce que le livre demande au verbe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour le présent, le livre pose **deux conditions**. D'abord, un outil de l'accusatif est entré sur lui ({ar|دَخَلَ عَلَيْهِ نَاصِبٌ}) : ici {ar|لَنْ}, que tu connais depuis le tome 2. Ensuite, rien ne s'est collé à sa fin ({ar|لَمْ يَتَّصِلْ بِآخِرِهِ شَيْءٌ})."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur explique cette seconde condition : aucun nūn du féminin pluriel, aucun nūn d'insistance et aucun des trois pronoms du nominatif (l'alif du duel, le wāw du groupe, le yā' de celle à qui l'on parle) ne s'est collé à la fin du verbe. Sinon, ce n'est pas la fatha qui marque l'accusatif : avec l'alif du duel, le wāw du groupe ou le yā', c'est la suppression du nūn (à la fin du chapitre) ; avec un nūn du féminin pluriel ou un nūn d'insistance, le verbe est invariable (tome 4)."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l06.grammar-2#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|لَنْ يَكْتُبَ زَيْدٌ}, quel mot met le verbe à l'accusatif ?" },
+      "choices": [ { "ar": "لَنْ" }, { "ar": "زَيْدٌ" }, { "ar": "يَكْتُبَ" } ],
+      "answer": 0,
+      "explain": "{ar|لَنْ} est l'outil de l'accusatif : il est entré sur le verbe {ar|يَكْتُبَ}. {ar|زَيْدٌ} est le sujet, au nominatif."
+    },
+    {
+      "id": "ajroumiya.l06.grammar-2#5",
+      "type": "sort",
+      "categories": [ { "fr": "le nom au singulier" }, { "fr": "le pluriel brisé" }, { "fr": "le présent" } ],
+      "cards": [
+        { "ar": "زَيْدًا", "category": 0 },
+        { "ar": "الْكُتُبَ", "category": 1 },
+        { "ar": "لَنْ يَكْتُبَ", "category": 2 },
+        { "ar": "كِتَابًا", "category": 0 },
+        { "ar": "أَقْلَامًا", "category": 1 },
+        { "ar": "لَنْ يَذْهَبَ", "category": 2 }
+      ],
+      "instruction": "Où la fatha marque-t-elle l'accusatif ?",
+      "instructionAr": "فِي أَيِّ مَوْضِعٍ تَكُونُ الْفَتْحَةُ عَلَامَةً لِلنَّصْبِ؟",
+      "explain": "{ar|زَيْدًا} et {ar|كِتَابًا} sont des noms au singulier ; {ar|الْكُتُبَ} et {ar|أَقْلَامًا} sont des pluriels brisés ; {ar|يَكْتُبَ} et {ar|يَذْهَبَ} sont des présents après {ar|لَنْ}."
+    },
+    {
+      "id": "ajroumiya.l06.grammar-2#6",
+      "type": "true_false",
+      "statement": { "fr": "Un verbe au présent à l'accusatif prend toujours la fatha." },
+      "answer": false,
+      "explain": "Non : la fatha marque l'accusatif du présent seulement quand rien ne s'est collé à sa fin. Avec l'alif du duel, le wāw du groupe ou le yā' de celle à qui l'on parle, la marque est la suppression du nūn."
+    },
+    {
+      "id": "ajroumiya.l06.grammar-2#7",
+      "type": "fill_gap",
+      "sentence": "إِنَّ {0} فِي الْبَيْتِ.",
+      "fr": "Les livres sont dans la maison.",
+      "gaps": [ { "answers": ["الْكُتُبَ"] } ],
+      "options": ["الْكُتُبَ", "كِتَابٌ", "كِتَابَيْنِ"],
+      "explain": "Après {ar|إِنَّ}, le nom est à l'accusatif ; le pluriel {ar|الْكُتُبَ} prend la fatha. Le sens demande un pluriel : « les livres »."
+    },
+    {
+      "id": "ajroumiya.l06.grammar-2#8",
+      "type": "order",
+      "fr": "Zayd n'écrira pas.",
+      "answers": [["لَنْ", "يَكْتُبَ", "زَيْدٌ"], ["زَيْدٌ", "لَنْ", "يَكْتُبَ"]],
+      "punctuation": ".",
+      "explain": "Le verbe peut venir avant ou après son sujet : {ar|لَنْ يَكْتُبَ زَيْدٌ} ou {ar|زَيْدٌ لَنْ يَكْتُبَ}."
+    }
+  ]
+}

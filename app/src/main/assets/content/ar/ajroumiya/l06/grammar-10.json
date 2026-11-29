@@ -1,0 +1,239 @@
+{
+  "id": "ajroumiya.l06.grammar-10",
+  "type": "grammar",
+  "title": "Le nūn : les cinq verbes",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l06.grammar-10#1",
+      "type": "tip",
+      "title": "Le nūn qui tombe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cinquième marque : **la suppression du nūn**. Au chapitre 5, tu as vu que les cinq verbes marquent le nominatif par le **maintien** du nūn. À l'accusatif, ce nūn **tombe**."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْأَفْعَالُ الْخَمْسَةُ كُلُّ فِعْلٍ مُضَارِعٍ اتَّصَلَ بِهِ أَلِفُ الِاثْنَيْنِ أَوْ وَاوُ الْجَمَاعَةِ أَوْ يَاءُ الْمُخَاطَبَةِ.",
+          "fr": "Les cinq verbes sont tout verbe au présent auquel s'est joint l'alif du duel, le wāw du groupe ou le yā' de celle à qui l'on parle."
+        },
+        {
+          "type": "table",
+          "header": ["Au nominatif (le nūn reste)", "À l'accusatif (le nūn tombe)"],
+          "rows": [
+            ["{ar|أَنْتِ تَكْتُبِينَ}", "{ar|أَنْتِ لَنْ تَكْتُبِي}"],
+            ["{ar|أَنْتُمَا تَكْتُبَانِ}", "{ar|أَنْتُمَا لَنْ تَكْتُبَا}"],
+            ["{ar|هُمَا يَكْتُبَانِ}", "{ar|هُمَا لَنْ يَكْتُبَا}"],
+            ["{ar|أَنْتُمْ تَكْتُبُونَ}", "{ar|أَنْتُمْ لَنْ تَكْتُبُوا}"],
+            ["{ar|هُمْ يَكْتُبُونَ}", "{ar|هُمْ لَنْ يَكْتُبُوا}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Après le wāw du groupe, on écrit un alif à l'accusatif : {ar|يَكْتُبُوا}. Cet alif ne se prononce pas. Il n'est pas écrit au nominatif : {ar|يَكْتُبُونَ}."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l06.grammar-10#2", "type": "present", "item": "p:nun-nasb" },
+    {
+      "id": "ajroumiya.l06.grammar-10#3",
+      "type": "analysis",
+      "words": ["أَنْتِ", "لَنْ", "تَكْتُبِي"],
+      "fr": "Toi (une femme), tu n'écriras pas.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "اِسْمٌ", "fr": "nom" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْزُومٌ", "fr": "jussif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "الْأَفْعَالِ الْخَمْسَةِ", "fr": "les cinq verbes" },
+                { "ar": "الْأَسْمَاءِ الْخَمْسَةِ", "fr": "les cinq noms" },
+                { "ar": "الْمَبْنِيَّاتِ", "fr": "les invariables" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ مِنَ"
+            }
+          ],
+          "fr": "{ar|تَكْتُبِي} : verbe au présent, à l'accusatif ; la marque de son accusatif est la suppression du nūn, parce qu'il fait partie des cinq verbes."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l06.grammar-10#4",
+      "type": "question",
+      "prompt": { "fr": "Que devient le nūn de {ar|تَكْتُبُونَ} quand le verbe passe à l'accusatif après {ar|لَنْ} ?" },
+      "choices": [ { "fr": "il tombe" }, { "fr": "il reste" }, { "fr": "il devient un wāw" } ],
+      "answer": 0,
+      "explain": "Le nūn qui marquait le nominatif tombe : {ar|لَنْ تَكْتُبُوا}. C'est la marque de l'accusatif des cinq verbes."
+    },
+    {
+      "id": "ajroumiya.l06.grammar-10#5",
+      "type": "analysis",
+      "words": ["أَنْتُمَا", "لَنْ", "تَكْتُبَا"],
+      "fr": "Vous deux, vous n'écrirez pas.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "اِسْمٌ", "fr": "nom" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْزُومٌ", "fr": "jussif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "الْأَفْعَالِ الْخَمْسَةِ", "fr": "les cinq verbes" },
+                { "ar": "الْأَسْمَاءِ الْخَمْسَةِ", "fr": "les cinq noms" },
+                { "ar": "الْمَبْنِيَّاتِ", "fr": "les invariables" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ مِنَ"
+            }
+          ],
+          "fr": "{ar|تَكْتُبَا} : verbe au présent, à l'accusatif ; la marque de son accusatif est la suppression du nūn, parce qu'il fait partie des cinq verbes."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l06.grammar-10#6",
+      "type": "sort",
+      "categories": [ { "fr": "au nominatif" }, { "fr": "à l'accusatif" } ],
+      "cards": [
+        { "ar": "أَنْتُمْ تَكْتُبُونَ", "category": 0 },
+        { "ar": "أَنْتُمْ لَنْ تَكْتُبُوا", "category": 1 },
+        { "ar": "هُمَا يَكْتُبَانِ", "category": 0 },
+        { "ar": "هُمَا لَنْ يَكْتُبَا", "category": 1 },
+        { "ar": "أَنْتِ تَكْتُبِينَ", "category": 0 },
+        { "ar": "أَنْتِ لَنْ تَكْتُبِي", "category": 1 }
+      ],
+      "instruction": "Ce verbe est-il au nominatif ou à l'accusatif ?",
+      "instructionAr": "أَهٰذَا الْفِعْلُ مَرْفُوعٌ أَمْ مَنْصُوبٌ؟",
+      "explain": "Au nominatif, le nūn est maintenu ({ar|تَكْتُبُونَ}, {ar|يَكْتُبَانِ}, {ar|تَكْتُبِينَ}). Après {ar|لَنْ}, il tombe : le verbe est à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l06.grammar-10#7",
+      "type": "analysis",
+      "words": ["أَنْتُمْ", "لَنْ", "تَكْتُبُوا"],
+      "fr": "Vous, vous n'écrirez pas.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "اِسْمٌ", "fr": "nom" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْزُومٌ", "fr": "jussif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "الْأَفْعَالِ الْخَمْسَةِ", "fr": "les cinq verbes" },
+                { "ar": "الْأَسْمَاءِ الْخَمْسَةِ", "fr": "les cinq noms" },
+                { "ar": "الْمَبْنِيَّاتِ", "fr": "les invariables" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ مِنَ"
+            }
+          ],
+          "fr": "{ar|تَكْتُبُوا} : verbe au présent, à l'accusatif ; la marque de son accusatif est la suppression du nūn, parce qu'il fait partie des cinq verbes."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l06.grammar-10#8",
+      "type": "fill_gap",
+      "sentence": "الطُّلَّابُ لَنْ {0}.",
+      "fr": "Les étudiants n'échoueront pas.",
+      "gaps": [ { "answers": ["يَفْشَلُوا"] } ],
+      "options": ["يَفْشَلُوا", "يَفْشَلُونَ", "يَفْشَلَ"],
+      "explain": "Le sujet est un pluriel : le verbe garde le wāw du groupe. Après {ar|لَنْ}, il perd son nūn : {ar|يَفْشَلُوا}. {ar|يَفْشَلُونَ} garderait son nūn ; {ar|يَفْشَلَ} serait un singulier."
+    },
+    {
+      "id": "ajroumiya.l06.grammar-10#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Vous (des hommes), vous n'écrirez pas.",
+      "answers": ["أَنْتُمْ لَنْ تَكْتُبُوا", "لَنْ تَكْتُبُوا"],
+      "explain": "{ar|تَكْتُبُوا} : l'un des cinq verbes, à l'accusatif après {ar|لَنْ}. Le nūn est tombé."
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "id": "ajroumiya.l06.grammar-9",
+  "type": "grammar",
+  "title": "Le duel ou le pluriel ?",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l06.grammar-9#1",
+      "type": "tip",
+      "title": "Deux mots qui se ressemblent",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "À l'accusatif, le duel et le pluriel masculin sain ont **le même yā'**, suivi d'un nūn. Le professeur donne **deux différences** pour les distinguer : les voyelles autour du yā'."
+        },
+        {
+          "type": "table",
+          "header": ["La différence", "Le duel", "Le pluriel masculin sain"],
+          "rows": [
+            ["l'exemple", "{ar|الْمُسْلِمَيْنِ}", "{ar|الْمُسْلِمِينَ}"],
+            ["la voyelle avant le yā'", "une fatha", "une kasra"],
+            ["la voyelle après le yā' (celle du nūn)", "une kasra", "une fatha"]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "الْيَاءُ فِي الْمُثَنَّى مَفْتُوحٌ مَا قَبْلَهَا مَكْسُورٌ مَا بَعْدَهَا.",
+          "fr": "Dans le duel, la lettre avant le yā' a une fatha et la lettre après lui a une kasra."
+        },
+        {
+          "type": "resume",
+          "ar": "الْيَاءُ فِي جَمْعِ الْمُذَكَّرِ السَّالِمِ مَكْسُورٌ مَا قَبْلَهَا مَفْتُوحٌ مَا بَعْدَهَا.",
+          "fr": "Dans le pluriel masculin sain, la lettre avant le yā' a une kasra et la lettre après lui a une fatha."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l06.grammar-9#2",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|الْمُسْلِمَيْنِ}, quelle voyelle porte la lettre qui précède le yā' ?" },
+      "choices": [ { "fr": "une fatha" }, { "fr": "une kasra" }, { "fr": "une damma" } ],
+      "answer": 0,
+      "explain": "Dans le duel, la lettre avant le yā' porte une fatha : {ar|الْمُسْلِمَيْنِ}. Dans le pluriel masculin sain, elle porte une kasra : {ar|الْمُسْلِمِينَ}."
+    },
+    {
+      "id": "ajroumiya.l06.grammar-9#3",
+      "type": "sort",
+      "categories": [ { "fr": "le duel" }, { "fr": "le pluriel masculin sain" } ],
+      "cards": [
+        { "ar": "الطَّالِبَيْنِ", "category": 0 },
+        { "ar": "الْمُسْلِمِينَ", "category": 1 },
+        { "ar": "الشَّيْخَيْنِ", "category": 0 },
+        { "ar": "الْمُجْتَهِدِينَ", "category": 1 },
+        { "ar": "الْمُدَرِّسَيْنِ", "category": 0 },
+        { "ar": "الْمُؤْمِنِينَ", "category": 1 }
+      ],
+      "instruction": "Duel ou pluriel masculin sain ?",
+      "instructionAr": "أَمُثَنًّى هٰذَا أَمْ جَمْعُ الْمُذَكَّرِ السَّالِمِ؟",
+      "explain": "Duel : fatha avant le yā' ({ar|الطَّالِبَيْنِ}, {ar|الشَّيْخَيْنِ}, {ar|الْمُدَرِّسَيْنِ}). Pluriel masculin sain : kasra avant le yā' ({ar|الْمُسْلِمِينَ}, {ar|الْمُجْتَهِدِينَ}, {ar|الْمُؤْمِنِينَ})."
+    },
+    {
+      "id": "ajroumiya.l06.grammar-9#4",
+      "type": "analysis",
+      "words": ["إِنَّ", "الطَّالِبَيْنِ", "فِي", "الْمَدْرَسَةِ"],
+      "fr": "Certes, les deux étudiants sont à l'école.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمُ إِنَّ", "fr": "nom de {ar|إِنَّ}" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْيَاءُ", "fr": "le yā'" },
+                { "ar": "الْأَلِفُ", "fr": "l'alif" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةِ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            }
+          ],
+          "fr": "{ar|الطَّالِبَيْنِ} : nom de {ar|إِنَّ}, à l'accusatif ; la marque de son accusatif est le yā', en remplacement de la fatha."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l06.grammar-9#5",
+      "type": "analysis",
+      "words": ["إِنَّ", "الْمُجْتَهِدِينَ", "فِي", "الْمَدْرَسَةِ"],
+      "fr": "Certes, les élèves appliqués sont à l'école.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمُ إِنَّ", "fr": "nom de {ar|إِنَّ}" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْيَاءُ", "fr": "le yā'" },
+                { "ar": "الْوَاوُ", "fr": "le wāw" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةِ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            }
+          ],
+          "fr": "{ar|الْمُجْتَهِدِينَ} : nom de {ar|إِنَّ}, à l'accusatif ; la marque de son accusatif est le yā', en remplacement de la fatha."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l06.grammar-9#6",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces mots est un duel ?" },
+      "choices": [ { "ar": "الطَّالِبَيْنِ" }, { "ar": "الْمُسْلِمِينَ" }, { "ar": "الْمُجْتَهِدِينَ" } ],
+      "answer": 0,
+      "explain": "Dans {ar|الطَّالِبَيْنِ}, la lettre avant le yā' porte une fatha : c'est un duel. Les deux autres ont une kasra avant le yā' : ce sont des pluriels masculins sains."
+    },
+    {
+      "id": "ajroumiya.l06.grammar-9#7",
+      "type": "spot",
+      "instruction": "Touche le duel.",
+      "instructionAr": "عَيِّنِ الْمُثَنَّى.",
+      "words": ["إِنَّ", "الطَّالِبَيْنِ", "وَالْمُسْلِمِينَ", "فِي", "الْفَصْلِ."],
+      "answers": [1],
+      "fr": "Certes, les deux étudiants et les musulmans sont dans la classe.",
+      "explain": "{ar|الطَّالِبَيْنِ} est un duel : fatha avant le yā'. {ar|وَالْمُسْلِمِينَ} est un pluriel masculin sain : kasra avant le yā'."
+    },
+    {
+      "id": "ajroumiya.l06.grammar-9#8",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|الطَّالِبَيْنِ}, le nūn porte une kasra." },
+      "answer": true,
+      "explain": "Oui : le nūn du duel porte toujours une kasra, d'après le professeur ; celui du pluriel masculin sain porte une fatha."
+    },
+    {
+      "id": "ajroumiya.l06.grammar-9#9",
+      "type": "order",
+      "fr": "Certes, les deux enseignants sont à l'école.",
+      "answers": [["إِنَّ", "الْمُدَرِّسَيْنِ", "فِي", "الْمَدْرَسَةِ"]],
+      "punctuation": ".",
+      "explain": "{ar|الْمُدَرِّسَيْنِ} est le duel de {ar|مُدَرِّسٌ}, à l'accusatif : fatha avant le yā'."
+    }
+  ]
+}

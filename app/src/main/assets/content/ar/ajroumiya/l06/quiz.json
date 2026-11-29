@@ -1,0 +1,158 @@
+{
+  "id": "ajroumiya.l06.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l06.quiz#1",
+      "type": "question",
+      "prompt": { "ar": "فِي كَمْ مَوْضِعٍ تَكُونُ الْفَتْحَةُ عَلَامَةً لِلنَّصْبِ؟" },
+      "choices": [ { "ar": "فِي ثَلَاثَةِ مَوَاضِعَ" }, { "ar": "فِي مَوْضِعَيْنِ" }, { "ar": "فِي أَرْبَعَةِ مَوَاضِعَ" } ],
+      "answer": 0,
+      "hint": "En combien d'endroits la fatha est-elle la marque de l'accusatif ?",
+      "explain": "Le livre dit : {ar|فِي ثَلَاثَةِ مَوَاضِعَ} : le nom au singulier, le pluriel brisé et le présent, après un outil de l'accusatif et sans rien de collé."
+    },
+    {
+      "id": "ajroumiya.l06.quiz#2",
+      "type": "sort",
+      "categories": [ { "fr": "la fatha" }, { "fr": "l'alif" }, { "fr": "la kasra" } ],
+      "cards": [
+        { "ar": "كِتَابًا", "category": 0 },
+        { "ar": "أَخَاكَ", "category": 1 },
+        { "ar": "الْمُدَرِّسَاتِ", "category": 2 },
+        { "ar": "أَقْلَامًا", "category": 0 },
+        { "ar": "فَاكَ", "category": 1 },
+        { "ar": "الطَّالِبَاتِ", "category": 2 }
+      ],
+      "instruction": "Si ce mot est à l'accusatif, quelle est sa marque ?",
+      "instructionAr": "إِنْ كَانَتْ هٰذِهِ الْكَلِمَةُ مَنْصُوبَةً فَمَا عَلَامَةُ نَصْبِهَا؟",
+      "explain": "La fatha marque le nom au singulier ({ar|كِتَابًا}) et le pluriel brisé ({ar|أَقْلَامًا}). L'alif marque les cinq noms. La kasra marque le pluriel féminin sain."
+    },
+    {
+      "id": "ajroumiya.l06.quiz#3",
+      "type": "true_false",
+      "statement": { "fr": "Quand leurs conditions sont réunies, les cinq noms prennent l'alif à l'accusatif." },
+      "answer": true,
+      "explain": "Oui : l'alif remplace la fatha, comme dans {ar|رَأَيْتُ أَبَاكَ}."
+    },
+    {
+      "id": "ajroumiya.l06.quiz#4",
+      "type": "question",
+      "prompt": { "fr": "Quelle forme est un duel à l'accusatif ?" },
+      "choices": [ { "ar": "الطَّالِبَيْنِ" }, { "ar": "الطَّالِبَاتِ" }, { "ar": "الطَّالِبَانِ" } ],
+      "answer": 0,
+      "explain": "{ar|الطَّالِبَيْنِ} : le yā' est la marque de l'accusatif du duel. {ar|الطَّالِبَانِ} est le duel au nominatif ; {ar|الطَّالِبَاتِ} est un pluriel féminin sain."
+    },
+    {
+      "id": "ajroumiya.l06.quiz#5",
+      "type": "spot",
+      "instruction": "Touche le mot dont la marque de l'accusatif est le yā'.",
+      "instructionAr": "عَيِّنِ الْكَلِمَةَ الَّتِي عَلَامَةُ نَصْبِهَا الْيَاءُ.",
+      "words": ["رَأَيْتُ", "الْمُجْتَهِدِينَ", "فِي", "الْفَصْلِ."],
+      "answers": [1],
+      "fr": "J'ai vu les élèves appliqués dans la classe.",
+      "explain": "{ar|الْمُجْتَهِدِينَ} est un pluriel masculin sain, complément d'objet : yā' à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l06.quiz#6",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|رَأَيْتُ أَخِي}, quelle est la marque de l'accusatif de {ar|أَخِي} ?" },
+      "choices": [ { "fr": "la fatha, sous-entendue (la convenance)" }, { "fr": "l'alif" }, { "fr": "le yā'" } ],
+      "answer": 0,
+      "explain": "{ar|أَخِي} est annexé au yā' de « mon » : une condition des cinq noms manque, il ne prend donc pas l'alif. Sa fatha est sous-entendue, parce que la place est occupée par la voyelle qui convient au yā' (chapitres 3 et 5)."
+    },
+    {
+      "id": "ajroumiya.l06.quiz#7",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|إِنَّ الْفَتَى قَائِمٌ}, la fatha de {ar|الْفَتَى} n'apparaît pas." },
+      "answer": true,
+      "explain": "Oui : {ar|الْفَتَى} finit par un alif maqṣūra, qui ne peut pas porter la fatha (l'impossibilité)."
+    },
+    {
+      "id": "ajroumiya.l06.quiz#8",
+      "type": "fill_gap",
+      "sentence": "إِنَّ {0} فِي الْمَسْجِدِ.",
+      "fr": "Certes, ton frère est dans la mosquée.",
+      "gaps": [ { "answers": ["أَخَاكَ"] } ],
+      "options": ["أَخَاكَ", "أَخُوكَ", "إِخْوَتَكَ"],
+      "explain": "{ar|أَخَاكَ} : l'un des cinq noms, à l'accusatif après {ar|إِنَّ}, avec l'alif. {ar|أَخُوكَ} est au nominatif ; {ar|إِخْوَتَكَ} veut dire « tes frères »."
+    },
+    {
+      "id": "ajroumiya.l06.quiz#9",
+      "type": "question",
+      "prompt": { "fr": "Que devient {ar|هُمْ يَكْتُبُونَ} après {ar|لَنْ} ?" },
+      "choices": [ { "ar": "هُمْ لَنْ يَكْتُبُوا" }, { "ar": "هُمْ لَنْ يَكْتُبُونَ" }, { "ar": "هُمْ لَنْ يَكْتُبَ" } ],
+      "answer": 0,
+      "explain": "L'un des cinq verbes perd son nūn à l'accusatif : {ar|لَنْ يَكْتُبُوا}. Le verbe garde le wāw du groupe."
+    },
+    {
+      "id": "ajroumiya.l06.quiz#10",
+      "type": "true_false",
+      "statement": { "fr": "Le yā' est la marque de l'accusatif du pluriel féminin sain." },
+      "answer": false,
+      "explain": "Non : le pluriel féminin sain prend la kasra. Le yā' marque le duel et le pluriel masculin sain."
+    },
+    {
+      "id": "ajroumiya.l06.quiz#11",
+      "type": "sort",
+      "categories": [ { "fr": "la fatha" }, { "fr": "la suppression du nūn" } ],
+      "cards": [
+        { "ar": "لَنْ يَكْتُبَ", "category": 0 },
+        { "ar": "لَنْ يَكْتُبُوا", "category": 1 },
+        { "ar": "لَنْ يَذْهَبَ", "category": 0 },
+        { "ar": "لَنْ تَذْهَبَا", "category": 1 },
+        { "ar": "لَنْ يَجْلِسَ", "category": 0 },
+        { "ar": "لَنْ تَجْلِسِي", "category": 1 }
+      ],
+      "instruction": "Ce verbe est à l'accusatif : quelle est sa marque ?",
+      "instructionAr": "هٰذَا الْفِعْلُ مَنْصُوبٌ، فَمَا عَلَامَةُ نَصْبِهِ؟",
+      "explain": "La fatha marque le présent quand rien ne s'est collé à sa fin ({ar|يَكْتُبَ}, {ar|يَذْهَبَ}, {ar|يَجْلِسَ}). Avec l'alif du duel, le wāw du groupe ou le yā', c'est la suppression du nūn."
+    },
+    {
+      "id": "ajroumiya.l06.quiz#12",
+      "type": "question",
+      "prompt": { "ar": "مَا عَلَامَةُ النَّصْبِ فِي الْأَسْمَاءِ الْخَمْسَةِ؟" },
+      "choices": [ { "ar": "الْأَلِفُ" }, { "ar": "الْوَاوُ" }, { "ar": "الْكَسْرَةُ" } ],
+      "answer": 0,
+      "hint": "Quelle est la marque de l'accusatif dans les cinq noms ?",
+      "explain": "L'alif remplace la fatha dans les cinq noms. Le wāw est leur marque du nominatif."
+    },
+    {
+      "id": "ajroumiya.l06.quiz#13",
+      "type": "order",
+      "fr": "Ils n'écriront pas la leçon.",
+      "answers": [["لَنْ", "يَكْتُبُوا", "الدَّرْسَ"]],
+      "punctuation": ".",
+      "explain": "Après {ar|لَنْ}, le verbe perd son nūn : {ar|يَكْتُبُوا}. Le complément d'objet {ar|الدَّرْسَ} est à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l06.quiz#14",
+      "type": "question",
+      "prompt": { "fr": "Laquelle de ces phrases est juste ? (Certes, les musulmans sont dans la mosquée.)" },
+      "choices": [
+        { "ar": "إِنَّ الْمُسْلِمِينَ فِي الْمَسْجِدِ" },
+        { "ar": "إِنَّ الْمُسْلِمُونَ فِي الْمَسْجِدِ" },
+        { "ar": "إِنَّ الْمُسْلِمَانِ فِي الْمَسْجِدِ" }
+      ],
+      "answer": 0,
+      "explain": "Après {ar|إِنَّ}, le pluriel masculin sain est à l'accusatif : {ar|الْمُسْلِمِينَ}, avec le yā'. {ar|الْمُسْلِمُونَ} est au nominatif et {ar|الْمُسْلِمَانِ} est un duel."
+    },
+    {
+      "id": "ajroumiya.l06.quiz#15",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai vu les deux étudiants.",
+      "answers": ["رَأَيْتُ الطَّالِبَيْنِ"],
+      "explain": "{ar|الطَّالِبَيْنِ} est le complément d'objet : un duel à l'accusatif, avec le yā'."
+    },
+    {
+      "id": "ajroumiya.l06.quiz#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Certes, ton père est dans la mosquée.",
+      "answers": ["إِنَّ أَبَاكَ فِي الْمَسْجِدِ"],
+      "explain": "{ar|أَبَاكَ} est le nom de {ar|إِنَّ} : l'un des cinq noms, à l'accusatif, avec l'alif."
+    }
+  ]
+}
