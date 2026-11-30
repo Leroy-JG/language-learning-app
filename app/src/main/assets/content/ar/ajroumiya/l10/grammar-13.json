@@ -1,0 +1,117 @@
+{
+  "id": "ajroumiya.l10.grammar-13",
+  "type": "grammar",
+  "title": "Le lām du but",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l10.grammar-13#1",
+      "type": "tip",
+      "title": "Le lām de {ar|كَيْ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le deuxième groupe n'a qu'**un seul** outil : le **lām du but** ({ar|لِ} qui veut dire « pour », « afin de »). Le professeur l'appelle aussi le lām de justification."
+        },
+        {
+          "type": "resume",
+          "ar": "لَامُ التَّعْلِيلِ أَوْ لَامُ كَيْ: حَرْفُ تَعْلِيلٍ.",
+          "fr": "Le lām de justification, ou lām de {ar|كَيْ}, est une particule de justification."
+        },
+        {
+          "type": "resume",
+          "ar": "مَعْنَى التَّعْلِيلِ: أَنَّ مَا بَعْدَهَا عِلَّةٌ لِمَا قَبْلَهَا.",
+          "fr": "Le sens de la justification : ce qui suit est la raison de ce qui précède."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l10.grammar-13#2", "type": "present", "item": "w:lam-kay" },
+    {
+      "id": "ajroumiya.l10.grammar-13#3",
+      "type": "spot",
+      "instruction": "Touche le verbe à l'accusatif.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الْمَنْصُوبَ.",
+      "words": ["تَعَلَّمْ", "لِتَكُونَ", "عَالِمًا"],
+      "answers": [1],
+      "fr": "Étudie pour devenir savant.",
+      "explain": "{ar|لِتَكُونَ} : le verbe {ar|تَكُونَ}, collé au lām du but, est à l'accusatif (la fatha)."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-13#4",
+      "type": "tip",
+      "title": "Le {ar|أَنْ} caché, qu'on peut dire",
+      "blocks": [
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": {
+                "ar": "تَعَلَّمْتُ الْعَرَبِيَّةَ لِأَفْهَمَ الْقُرْآنَ",
+                "fr": "J'ai appris l'arabe pour comprendre le Coran."
+              },
+              "to": {
+                "ar": "تَعَلَّمْتُ الْعَرَبِيَّةَ لِأَنْ أَفْهَمَ الْقُرْآنَ",
+                "fr": "La même phrase, avec le {ar|أَنْ} dit."
+              },
+              "label": "le même sens"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Dans la première phrase, le {ar|أَنْ} est caché ; dans la seconde, il est écrit. Les deux sont permises : c'est un {ar|أَنْ} caché **facultatif**."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Par analogie avec les autres outils, l'analyse de {ar|أَفْهَمَ} est : {ar|فِعْلٌ مُضَارِعٌ مَنْصُوبٌ بِأَنْ مُضْمَرَةٍ جَوَازًا وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ}. Cette formule exacte n'est pas dans les diapositives."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.grammar-13#5",
+      "type": "fill_gap",
+      "sentence": "تَعَلَّمْ {0} عَالِمًا.",
+      "fr": "Étudie pour devenir savant.",
+      "gaps": [ { "answers": ["لِتَكُونَ"] } ],
+      "options": ["لِتَكُونَ", "لَنْ تَكُونَ", "لَمْ تَكُنْ"],
+      "explain": "Le lām du but + le présent à l'accusatif : {ar|لِتَكُونَ}. Les deux autres choix sont des négations."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-13#6",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|لِأَفْهَمَ}, qu'est-ce qui met {ar|أَفْهَمَ} à l'accusatif ?" },
+      "choices": [
+        { "fr": "un {ar|أَنْ} caché qu'on peut dire" },
+        { "fr": "un {ar|أَنْ} caché qu'on ne peut pas dire" },
+        { "fr": "le {ar|لِ} lui-même" }
+      ],
+      "answer": 0,
+      "explain": "Selon le professeur, le lām du but agit par un {ar|أَنْ} caché facultatif : on peut dire {ar|لِأَنْ أَفْهَمَ}."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-13#7",
+      "type": "order",
+      "fr": "J'ai appris l'arabe pour comprendre le Coran.",
+      "answers": [["تَعَلَّمْتُ", "الْعَرَبِيَّةَ", "لِأَفْهَمَ", "الْقُرْآنَ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, son complément, puis le but : {ar|لِأَفْهَمَ} avec le présent à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-13#8",
+      "type": "true_false",
+      "statement": { "fr": "Après le lām du but, on peut écrire le {ar|أَنْ} : {ar|لِأَنْ أَفْهَمَ}." },
+      "answer": true,
+      "explain": "Oui : c'est ce qui le rend « facultatif »."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-13#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Étudie pour devenir savant.",
+      "answers": ["تَعَلَّمْ لِتَكُونَ عَالِمًا."],
+      "explain": "L'exemple du professeur : {ar|لِتَكُونَ} (le lām du but + le présent à l'accusatif) puis {ar|عَالِمًا}."
+    }
+  ]
+}

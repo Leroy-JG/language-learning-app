@@ -1,0 +1,234 @@
+{
+  "id": "ajroumiya.l10.grammar-15",
+  "type": "grammar",
+  "title": "{ar|حَتَّى} : jusqu'à ce que, afin que",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l10.grammar-15#1",
+      "type": "tip",
+      "title": "Deux sens, un seul effet",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "حَتَّى: وَهِيَ تُفِيدُ انْتِهَاءَ الْغَايَةِ أَوِ التَّعْلِيلَ.",
+          "fr": "{ar|حَتَّى} indique le terme ou la justification."
+        },
+        {
+          "type": "paragraph",
+          "text": "Dans les deux cas, le verbe qui la suit est à l'accusatif, grâce à un {ar|أَنْ} caché qu'on ne peut **pas** dire (obligatoire)."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l10.grammar-15#2", "type": "present", "item": "p:intiha-ghaya" },
+    {
+      "id": "ajroumiya.l10.grammar-15#3",
+      "type": "tip",
+      "title": "Le terme : « jusqu'à ce que »",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "انْتِهَاءُ الْغَايَةِ: بِمَعْنَى إِلَى أَنْ، وَضَابِطُهَا أَنَّ مَا قَبْلَهَا يَنْقَضِي بِحُصُولِ مَا بَعْدَهَا.",
+          "fr": "Le terme : elle veut dire « jusqu'à ce que » ; la règle est que ce qui précède prend fin quand ce qui suit se produit."
+        },
+        {
+          "type": "example",
+          "ar": "قَالُوا لَنْ نَبْرَحَ عَلَيْهِ عَاكِفِينَ حَتَّى يَرْجِعَ إِلَيْنَا مُوسَى",
+          "fr": "ils dirent : nous ne cesserons pas d'y rester attachés jusqu'à ce que Moïse revienne vers nous (Coran 20:91)"
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur : l'attachement prend fin quand Moïse revient vers eux."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.grammar-15#4",
+      "type": "question",
+      "prompt": { "fr": "Dans le verset 20:91, que veut dire {ar|حَتَّى} ?" },
+      "choices": [ { "fr": "jusqu'à ce que" }, { "fr": "afin que" }, { "fr": "parce que" } ],
+      "answer": 0,
+      "explain": "L'attachement ({ar|الْعُكُوفُ}) s'arrête quand Moïse revient : {ar|حَتَّى} marque le terme, « jusqu'à ce que »."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-15#5",
+      "type": "tip",
+      "title": "La justification : « afin que »",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "التَّعْلِيلُ: بِمَعْنَى كَيْ، فَمَا قَبْلَهَا عِلَّةٌ لِمَا بَعْدَهَا.",
+          "fr": "La justification : elle veut dire « afin que » ; ce qui précède est la raison de ce qui suit."
+        },
+        {
+          "type": "example",
+          "ar": "هُمُ الَّذِينَ يَقُولُونَ لَا تُنْفِقُوا عَلَى مَنْ عِنْدَ رَسُولِ اللَّهِ حَتَّى يَنْفَضُّوا",
+          "fr": "ce sont eux qui disent : ne dépensez pas pour ceux qui sont auprès du Messager d'Allah, afin qu'ils se dispersent (Coran 63:7)"
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Selon le professeur, ici {ar|حَتَّى} veut dire « afin que » (comme {ar|كَيْ})."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.grammar-15#6",
+      "type": "analysis",
+      "words": ["تَعَلَّمْ", "حَتَّى", "تَنْجَحَ"],
+      "fr": "Étudie jusqu'à ce que tu réussisses.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلُ أَمْرٍ", "fr": "verbe à l'impératif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْزُومٌ", "fr": "jussif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "النَّاصِبُ", "fr": "ce qui met le verbe à l'accusatif" },
+              "choices": [
+                { "ar": "بِأَنْ مُضْمَرَةٍ وُجُوبًا", "fr": "par un an caché, obligatoire" },
+                { "ar": "بِلَنْ", "fr": "par lan" },
+                { "ar": "بِكَيْ", "fr": "par kay" },
+                { "ar": "بِأَنْ مُضْمَرَةٍ جَوَازًا", "fr": "par un an caché, facultatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "السُّكُونُ", "fr": "le sukūn" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|تَنْجَحَ} : verbe au présent, à l'accusatif par un {ar|أَنْ} sous-entendu (obligatoire) ; la marque de son accusatif est la fatha apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.grammar-15#7",
+      "type": "sort",
+      "categories": [ { "fr": "le terme (jusqu'à ce que)" }, { "fr": "la justification (afin que)" } ],
+      "cards": [
+        { "ar": "حَتَّى يَرْجِعَ إِلَيْنَا مُوسَى", "category": 0 },
+        { "ar": "اِنْتَظِرْ حَتَّى يَصِلَ زَيْدٌ", "category": 0 },
+        { "ar": "لَا تُنْفِقُوا حَتَّى يَنْفَضُّوا", "category": 1 }
+      ],
+      "instruction": "Quel sens a {ar|حَتَّى} ?",
+      "explain": "Le terme : l'attente s'arrête quand Moïse revient ou quand Zayd arrive. La justification : « afin qu'ils se dispersent » (63:7, selon le professeur)."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-15#8",
+      "type": "analysis",
+      "words": ["حَتَّى", "يَنْفَضُّوا"],
+      "fr": "Afin qu'ils se dispersent.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلُ أَمْرٍ", "fr": "verbe à l'impératif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْزُومٌ", "fr": "jussif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "النَّاصِبُ", "fr": "ce qui met le verbe à l'accusatif" },
+              "choices": [
+                { "ar": "بِأَنْ مُضْمَرَةٍ وُجُوبًا", "fr": "par un an caché, obligatoire" },
+                { "ar": "بِلَنْ", "fr": "par lan" },
+                { "ar": "بِكَيْ", "fr": "par kay" },
+                { "ar": "بِأَنْ مُضْمَرَةٍ جَوَازًا", "fr": "par un an caché, facultatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "السُّكُونُ", "fr": "le sukūn" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "الْأَفْعَالِ الْخَمْسَةِ", "fr": "les cinq verbes" },
+                { "ar": "الْأَسْمَاءِ الْخَمْسَةِ", "fr": "les cinq noms" },
+                { "ar": "الْمَبْنِيَّاتِ", "fr": "les invariables" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ مِنَ"
+            }
+          ],
+          "fr": "{ar|يَنْفَضُّوا} : verbe au présent, à l'accusatif par un {ar|أَنْ} sous-entendu (obligatoire) ; la marque de son accusatif est la suppression du nūn, parce que c'est l'un des cinq verbes."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.grammar-15#9",
+      "type": "fill_gap",
+      "sentence": "تَعَلَّمْ حَتَّى {0}.",
+      "fr": "Étudie jusqu'à ce que tu réussisses.",
+      "gaps": [ { "answers": ["تَنْجَحَ"] } ],
+      "options": ["تَنْجَحَ", "تَنْجَحُونَ", "تَنْجَحِينَ"],
+      "explain": "Le verbe est à l'accusatif et s'accorde avec « toi » (un homme) : {ar|تَنْجَحَ}. {ar|تَنْجَحُونَ} (vous) et {ar|تَنْجَحِينَ} (toi, une femme) gardent leur nūn et ne conviennent pas."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-15#10",
+      "type": "order",
+      "fr": "Étudie jusqu'à ce que tu réussisses.",
+      "answers": [["تَعَلَّمْ", "حَتَّى", "تَنْجَحَ"]],
+      "punctuation": ".",
+      "explain": "L'impératif, puis {ar|حَتَّى}, puis le présent à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-15#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Attends jusqu'à ce que Zayd arrive.",
+      "answers": ["اِنْتَظِرْ حَتَّى يَصِلَ زَيْدٌ."],
+      "explain": "{ar|حَتَّى} + le présent à l'accusatif {ar|يَصِلَ} + le sujet {ar|زَيْدٌ}."
+    }
+  ]
+}

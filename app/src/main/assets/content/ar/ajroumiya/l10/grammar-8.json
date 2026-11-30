@@ -1,0 +1,118 @@
+{
+  "id": "ajroumiya.l10.grammar-8",
+  "type": "grammar",
+  "title": "Les dix outils de l'accusatif",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l10.grammar-8#1",
+      "type": "tip",
+      "title": "Le chapitre des outils de l'accusatif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Après les verbes, le livre ouvre le chapitre des **nawāṣib** : les outils qui mettent le présent à l'accusatif. Le mot est le pluriel de {ar|نَاصِبٌ}, « qui met à l'accusatif »."
+        },
+        {
+          "type": "resume",
+          "ar": "النَّوَاصِبُ عَوَامِلُ لَفْظِيَّةٌ تَدْخُلُ عَلَى الْفِعْلِ الْمُضَارِعِ، تُغَيِّرُ حُكْمَهُ الْإِعْرَابِيَّ وَمَعْنَاهُ، وَهِيَ عَشَرَةُ أَحْرُفٍ.",
+          "fr": "Les nawāṣib sont des agents prononcés qui entrent sur le verbe au présent et changent son état (son cas) et son sens ; ce sont dix particules."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l10.grammar-8#2", "type": "present", "item": "p:nawasib-ashara" },
+    {
+      "id": "ajroumiya.l10.grammar-8#3",
+      "type": "tip",
+      "title": "Les dix, avec l'exemple du professeur",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Outil", "Exemple du professeur", "Traduction"],
+          "rows": [
+            ["{ar|أَنْ}", "{ar|أُرِيدُ أَنْ آكُلَ}", "Je veux manger."],
+            ["{ar|لَنْ}", "{ar|لَنْ يُفْلِحَ الْكَافِرُ}", "Le mécréant ne réussira pas."],
+            ["{ar|إِذَنْ}", "{ar|إِذَنْ أُكْرِمَكَ}", "Alors je t'honorerai."],
+            ["{ar|كَيْ}", "{ar|جَاءَ زَيْدٌ كَيْ يُكْرِمَكَ}", "Zayd est venu pour t'honorer."],
+            ["le lām de {ar|كَيْ}", "{ar|تَعَلَّمْ لِتَكُونَ عَالِمًا}", "Étudie pour devenir savant."],
+            ["le lām du déni", "{ar|لَمْ أَكُنْ لِأَضْرِبَ زَيْدًا}", "Je n'allais pas frapper Zayd."],
+            ["{ar|حَتَّى}", "{ar|تَعَلَّمْ حَتَّى تَنْجَحَ}", "Étudie jusqu'à ce que tu réussisses."],
+            [
+              "le fā' de conséquence",
+              "{ar|لَا يَجْتَهِدُ زَيْدٌ فِي الْمُرَاجَعَةِ فَيَفْشَلَ}",
+              "Zayd ne s'applique pas à réviser, de sorte qu'il échoue."
+            ],
+            [
+              "le wāw d'accompagnement",
+              "{ar|لَا تَأْكُلِ السَّمَكَ وَتَشْرَبَ اللَّبَنَ}",
+              "Ne mange pas le poisson en buvant du lait."
+            ],
+            [
+              "{ar|أَوْ}",
+              "{ar|لَأَسْتَسْهِلَنَّ الصَّعْبَ أَوْ أُدْرِكَ الْمُنَى}",
+              "Je rendrai le difficile facile, jusqu'à ce que j'atteigne ce que je désire."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans chacun de ces exemples, le dernier verbe est au présent à l'accusatif : la fatha à la fin. Tu le verras outil par outil."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.grammar-8#4",
+      "type": "spot",
+      "instruction": "Touche le verbe à l'accusatif.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الْمَنْصُوبَ.",
+      "words": ["جَاءَ", "زَيْدٌ", "كَيْ", "يُكْرِمَكَ"],
+      "answers": [3],
+      "fr": "Zayd est venu pour t'honorer.",
+      "explain": "{ar|كَيْ} met {ar|يُكْرِمَكَ} à l'accusatif : la fatha avant le pronom {ar|كَ}."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-8#5",
+      "type": "question",
+      "prompt": { "ar": "كَمْ نَاصِبًا فِي الْمَتْنِ؟" },
+      "choices": [ { "ar": "عَشَرَةٌ" }, { "ar": "ثَمَانِيَةٌ" }, { "ar": "أَرْبَعَةٌ" } ],
+      "answer": 0,
+      "hint": "Combien d'outils de l'accusatif le livre compte-t-il ?",
+      "explain": "Le livre : {ar|فَالنَّوَاصِبُ عَشَرَةٌ} : dix."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-8#6",
+      "type": "fill_gap",
+      "sentence": "فَالنَّوَاصِبُ {0}.",
+      "fr": "Les outils de l'accusatif sont dix.",
+      "gaps": [ { "answers": ["عَشَرَةٌ"] } ],
+      "options": ["عَشَرَةٌ", "خَمْسَةٌ", "ثَلَاثَةٌ"],
+      "explain": "Le livre compte dix outils de l'accusatif ; le professeur les range ensuite en trois groupes."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-8#7",
+      "type": "sort",
+      "categories": [ { "fr": "oui" }, { "fr": "non" } ],
+      "cards": [
+        { "ar": "لَنْ", "category": 0 },
+        { "ar": "كَيْ", "category": 0 },
+        { "ar": "أَنْ", "category": 0 },
+        { "ar": "لَمْ", "category": 1 },
+        { "ar": "هَلْ", "category": 1 },
+        { "ar": "قَدْ", "category": 1 }
+      ],
+      "instruction": "Cet outil met-il le présent à l'accusatif ?",
+      "instructionAr": "أَتَنْصِبُ هٰذِهِ الْأَدَاةُ الْفِعْلَ الْمُضَارِعَ؟",
+      "explain": "{ar|لَنْ}, {ar|كَيْ} et {ar|أَنْ} mettent le présent à l'accusatif. {ar|لَمْ} le met au jussif ; {ar|هَلْ} pose une question ; {ar|قَدْ} précède le verbe sans changer son cas."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-8#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je veux manger.",
+      "answers": ["أُرِيدُ أَنْ آكُلَ."],
+      "explain": "C'est l'exemple du professeur pour {ar|أَنْ} : {ar|أُرِيدُ} + {ar|أَنْ} + le présent à l'accusatif {ar|آكُلَ}."
+    }
+  ]
+}

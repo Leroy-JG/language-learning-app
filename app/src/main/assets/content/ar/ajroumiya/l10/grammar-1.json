@@ -1,0 +1,94 @@
+{
+  "id": "ajroumiya.l10.grammar-1",
+  "type": "grammar",
+  "title": "Les trois sortes de verbes",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l10.grammar-1#1",
+      "type": "tip",
+      "title": "Le chapitre des verbes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Après le nom, le livre passe aux verbes. Il ouvre le chapitre par une phrase : les verbes sont **trois**. Le professeur redit ses trois définitions du chapitre 1."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْمَاضِي هُوَ مَا دَلَّ عَلَى فِعْلٍ وَقَعَ قَبْلَ زَمَانِ التَّكَلُّمِ.",
+          "fr": "Le passé : ce qui indique une action qui a eu lieu avant le moment où l'on parle."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْمُضَارِعُ هُوَ مَا دَلَّ عَلَى فِعْلٍ يَقَعُ فِي زَمَانِ التَّكَلُّمِ أَوْ بَعْدَهُ.",
+          "fr": "Le présent : ce qui indique une action qui a lieu au moment où l'on parle, ou après."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْأَمْرُ مَا دَلَّ عَلَى طَلَبِ وُقُوعِ الْفِعْلِ بَعْدَ زَمَانِ التَّكَلُّمِ.",
+          "fr": "L'impératif : ce qui indique la demande qu'une action ait lieu après le moment où l'on parle."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l10.grammar-1#2", "type": "present", "item": "p:afal-thalatha" },
+    {
+      "id": "ajroumiya.l10.grammar-1#3",
+      "type": "sort",
+      "categories": [ { "fr": "le passé" }, { "fr": "le présent" }, { "fr": "l'impératif" } ],
+      "cards": [
+        { "ar": "ضَرَبَ", "category": 0 },
+        { "ar": "أَكَلَ", "category": 0 },
+        { "ar": "يَضْرِبُ", "category": 1 },
+        { "ar": "يَأْكُلُ", "category": 1 },
+        { "ar": "اِضْرِبْ", "category": 2 },
+        { "ar": "اُدْخُلْ", "category": 2 }
+      ],
+      "instruction": "Passé, présent ou impératif ?",
+      "instructionAr": "أَمَاضٍ أَمْ مُضَارِعٌ أَمْ أَمْرٌ؟",
+      "explain": "Le passé : {ar|ضَرَبَ}, {ar|أَكَلَ}. Le présent : {ar|يَضْرِبُ}, {ar|يَأْكُلُ}. L'impératif : {ar|اِضْرِبْ}, {ar|اُدْخُلْ}."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-1#4",
+      "type": "fill_gap",
+      "sentence": "الْأَفْعَالُ ثَلَاثَةٌ: مَاضٍ، وَ{0}، وَأَمْرٌ.",
+      "fr": "Les verbes sont de trois sortes : le passé, le présent et l'impératif.",
+      "gaps": [ { "answers": ["مُضَارِعٌ"] } ],
+      "options": ["مُضَارِعٌ", "اِسْمٌ", "حَرْفٌ"],
+      "explain": "Les trois sortes de verbes : le passé, le présent et l'impératif. {ar|اِسْمٌ} et {ar|حَرْفٌ} ne sont pas des verbes."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-1#5",
+      "type": "question",
+      "prompt": { "fr": "Quelle sorte de verbe est {ar|يَضْرِبُ} dans la phrase du livre ?" },
+      "choices": [ { "fr": "le présent" }, { "fr": "le passé" }, { "fr": "l'impératif" } ],
+      "answer": 0,
+      "explain": "{ar|يَضْرِبُ} est le présent : il indique une action au moment où l'on parle, ou après."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-1#6",
+      "type": "true_false",
+      "statement": { "fr": "Le livre compte quatre sortes de verbes." },
+      "answer": false,
+      "explain": "Non : trois seulement (le passé, le présent, l'impératif). La quatrième « sorte » n'existe pas dans le livre."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-1#7",
+      "type": "spot",
+      "instruction": "Touche l'impératif.",
+      "instructionAr": "عَيِّنْ فِعْلَ الْأَمْرِ.",
+      "words": ["ضَرَبَ", "يَضْرِبُ", "اِضْرِبْ"],
+      "answers": [2],
+      "fr": "Il a frappé / il frappe / frappe !",
+      "explain": "{ar|اِضْرِبْ} demande de frapper : c'est l'impératif. {ar|ضَرَبَ} est le passé, {ar|يَضْرِبُ} le présent."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-1#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Écris en arabe : « il a frappé ».",
+      "answers": ["ضَرَبَ"],
+      "explain": "Le passé de ce verbe est {ar|ضَرَبَ} ; son présent est {ar|يَضْرِبُ} et son impératif {ar|اِضْرِبْ}."
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "id": "ajroumiya.l10.grammar-10",
+  "type": "grammar",
+  "title": "{ar|أَنْ} et {ar|لَنْ}",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l10.grammar-10#1",
+      "type": "tip",
+      "title": "{ar|أَنْ} : trois choses à la fois",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur définit {ar|أَنْ} en **trois mots** : elle met le verbe à l'accusatif, elle le change en nom d'action, et elle tourne le verbe vers l'avenir."
+        },
+        {
+          "type": "table",
+          "header": ["Le mot du professeur", "Ce que cela veut dire"],
+          "rows": [
+            ["{ar|نَصْبٌ}", "elle met le verbe au présent à l'accusatif"],
+            [
+              "{ar|مَصْدَرٌ}",
+              "{ar|أَنْ} et son verbe se changent ensemble en un nom d'action reconstitué (un {ar|مَصْدَرٌ مُؤَوَّلٌ})"
+            ],
+            ["{ar|اسْتِقْبَالٌ}", "le sens du verbe qui la suit regarde vers l'avenir"]
+          ]
+        }
+      ]
+    },
+    { "id": "ajroumiya.l10.grammar-10#2", "type": "present", "item": "p:an-def" },
+    { "id": "ajroumiya.l10.grammar-10#3", "type": "present", "item": "w:istiqbal-futur" },
+    {
+      "id": "ajroumiya.l10.grammar-10#4",
+      "type": "spot",
+      "instruction": "Touche le verbe à l'accusatif.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الْمَنْصُوبَ.",
+      "words": ["أُرِيدُ", "أَنْ", "آكُلَ"],
+      "answers": [2],
+      "fr": "Je veux manger.",
+      "explain": "{ar|أَنْ} met {ar|آكُلَ} à l'accusatif : la fatha à la fin."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-10#5",
+      "type": "tip",
+      "title": "Le nom d'action reconstitué",
+      "blocks": [
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "أُرِيدُ أَنْ أَذْهَبَ", "fr": "Je veux partir." },
+              "to": { "ar": "أُرِيدُ الذَّهَابَ", "fr": "Je veux le départ." },
+              "label": "le même sens"
+            },
+            {
+              "from": { "ar": "اِجْتَهِدْ لِأَنْ تَنْجَحَ", "fr": "Applique-toi pour réussir." },
+              "to": { "ar": "اِجْتَهِدْ لِنَجَاحِكَ", "fr": "Applique-toi pour ta réussite." },
+              "label": "le même sens"
+            }
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "أَنْ أَذْهَبَ: مَصْدَرٌ مُؤَوَّلٌ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ.",
+          "fr": "{ar|أَنْ أَذْهَبَ} : un nom d'action reconstitué, à la place de l'accusatif, complément d'objet."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.grammar-10#6",
+      "type": "analysis",
+      "words": ["أُرِيدُ", "أَنْ", "أَذْهَبَ"],
+      "fr": "Je veux partir.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلُ أَمْرٍ", "fr": "verbe à l'impératif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْزُومٌ", "fr": "jussif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "النَّاصِبُ", "fr": "ce qui met le verbe à l'accusatif" },
+              "choices": [
+                { "ar": "بِأَنْ", "fr": "par an" },
+                { "ar": "بِلَنْ", "fr": "par lan" },
+                { "ar": "بِكَيْ", "fr": "par kay" },
+                { "ar": "بِأَنْ مُضْمَرَةٍ وُجُوبًا", "fr": "par un an caché, obligatoire" },
+                { "ar": "بِأَنْ مُضْمَرَةٍ جَوَازًا", "fr": "par un an caché, facultatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "السُّكُونُ", "fr": "le sukūn" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|أَذْهَبَ} : verbe au présent, à l'accusatif à cause de {ar|أَنْ} ; la marque de son accusatif est la fatha apparente."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l10.grammar-10#7", "type": "present", "item": "p:lan-def" },
+    {
+      "id": "ajroumiya.l10.grammar-10#8",
+      "type": "tip",
+      "title": "{ar|لَنْ} : la négation de l'avenir",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "{ar|لَنْ} fait trois choses : elle met le verbe à l'accusatif, elle **nie** et elle regarde vers l'**avenir**. Selon le professeur, elle nie l'avenir de façon appuyée, proche ou lointain, mais **pas pour toujours**. Elle s'oppose à {ar|سَوْفَ}."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "سَوْفَ أَفْعَلُ", "fr": "Je ferai." },
+              "to": { "ar": "لَنْ أَفْعَلَ", "fr": "Je ne ferai pas." },
+              "label": "la négation de {ar|سَوْفَ}"
+            }
+          ]
+        },
+        {
+          "type": "example",
+          "ar": "فَلَنْ أُكَلِّمَ الْيَوْمَ إِنْسِيًّا",
+          "fr": "je ne parlerai aujourd'hui à aucun être humain (Coran 19:26)"
+        },
+        {
+          "type": "example",
+          "ar": "لَنْ تَنَالُوا الْبِرَّ حَتَّى تُنْفِقُوا مِمَّا تُحِبُّونَ",
+          "fr": "vous n'atteindrez la piété que si vous dépensez de ce que vous aimez (Coran 3:92)"
+        },
+        {
+          "type": "resume",
+          "ar": "أُكَلِّمَ: فِعْلٌ مُضَارِعٌ مَنْصُوبٌ بِلَنْ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ.",
+          "fr": "{ar|أُكَلِّمَ} : verbe au présent, à l'accusatif à cause de {ar|لَنْ} ; la marque de son accusatif est la fatha apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.grammar-10#9",
+      "type": "analysis",
+      "words": ["فَلَنْ", "أُكَلِّمَ", "الْيَوْمَ", "إِنْسِيًّا"],
+      "fr": "Je ne parlerai aujourd'hui à aucun être humain.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلُ أَمْرٍ", "fr": "verbe à l'impératif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْزُومٌ", "fr": "jussif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "النَّاصِبُ", "fr": "ce qui met le verbe à l'accusatif" },
+              "choices": [
+                { "ar": "بِلَنْ", "fr": "par lan" },
+                { "ar": "بِكَيْ", "fr": "par kay" },
+                { "ar": "بِأَنْ مُضْمَرَةٍ وُجُوبًا", "fr": "par un an caché, obligatoire" },
+                { "ar": "بِأَنْ مُضْمَرَةٍ جَوَازًا", "fr": "par un an caché, facultatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "السُّكُونُ", "fr": "le sukūn" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|أُكَلِّمَ} : verbe au présent, à l'accusatif à cause de {ar|لَنْ} ; la marque de son accusatif est la fatha apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.grammar-10#10",
+      "type": "question",
+      "prompt": { "ar": "مَا نَفْيُ جُمْلَةِ: سَوْفَ أَفْعَلُ؟" },
+      "choices": [ { "ar": "لَنْ أَفْعَلَ" }, { "ar": "لَمْ أَفْعَلْ" }, { "ar": "مَا فَعَلْتُ" } ],
+      "answer": 0,
+      "hint": "Quelle est la négation de {ar|سَوْفَ أَفْعَلُ} ?",
+      "explain": "{ar|لَنْ أَفْعَلَ} nie l'avenir : c'est la négation de {ar|سَوْفَ أَفْعَلُ}. {ar|لَمْ أَفْعَلْ} et {ar|مَا فَعَلْتُ} nient le passé."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-10#11",
+      "type": "fill_gap",
+      "sentence": "لَنْ {0} الْكَافِرُ.",
+      "fr": "Le mécréant ne réussira pas.",
+      "gaps": [ { "answers": ["يُفْلِحَ"] } ],
+      "options": ["يُفْلِحَ", "أَفْلَحَ", "يُفْلِحُونَ"],
+      "explain": "Après {ar|لَنْ}, le présent au singulier est à l'accusatif : {ar|يُفْلِحَ}. Un passé ({ar|أَفْلَحَ}) ou un pluriel ({ar|يُفْلِحُونَ}) ne convient pas ici."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-10#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je ne sortirai pas.",
+      "answers": ["لَنْ أَخْرُجَ."],
+      "explain": "{ar|لَنْ} + le présent à l'accusatif {ar|أَخْرُجَ} (la fatha)."
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "id": "ajroumiya.l10.grammar-9",
+  "type": "grammar",
+  "title": "Les trois groupes d'outils",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l10.grammar-9#1",
+      "type": "tip",
+      "title": "Trois groupes selon le professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur range les dix outils en **trois groupes**, selon **qui** met réellement le verbe à l'accusatif :"
+        },
+        {
+          "type": "table",
+          "header": ["Groupe", "Outils", "Qui agit ?"],
+          "rows": [
+            [
+              "1. quatre outils",
+              "{ar|أَنْ}, {ar|لَنْ}, {ar|كَيْ}, {ar|إِذَنْ}",
+              "eux-mêmes ({ar|تَنْصِبُ بِنَفْسِهَا})"
+            ],
+            ["2. un outil", "le lām de {ar|كَيْ}", "un {ar|أَنْ} caché, qu'on peut dire (facultatif)"],
+            [
+              "3. cinq outils",
+              "le lām du déni, {ar|حَتَّى}, le fā' de conséquence, le wāw d'accompagnement, {ar|أَوْ}",
+              "un {ar|أَنْ} caché, qu'on ne peut pas dire (obligatoire)"
+            ]
+          ]
+        }
+      ]
+    },
+    { "id": "ajroumiya.l10.grammar-9#2", "type": "present", "item": "p:an-mudmara-jawazan" },
+    { "id": "ajroumiya.l10.grammar-9#3", "type": "present", "item": "p:an-mudmara-wujuban" },
+    {
+      "id": "ajroumiya.l10.grammar-9#4",
+      "type": "question",
+      "prompt": { "fr": "Pour un {ar|أَنْ} caché facultatif, que peut-on faire ?" },
+      "choices": [
+        { "fr": "le dire ou le taire, au choix" },
+        { "fr": "il faut toujours le dire" },
+        { "fr": "il ne faut jamais le dire" }
+      ],
+      "answer": 0,
+      "explain": "« Facultatif » ({ar|جَوَازًا}) : le {ar|أَنْ} est caché, mais on a le droit de le dire. Pour l'obligatoire, on n'a jamais ce droit."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-9#5",
+      "type": "tip",
+      "title": "Ce que veulent dire « caché », « facultatif » et « obligatoire »",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "وَمَعْنَى قَوْلِنَا بِأَنْ مُضْمَرَةٍ: أَنَّ مَا يَنْصِبُ الْفِعْلَ فِي الْحَقِيقَةِ هُوَ أَنْ الْمُقَدَّرَةُ لَا الَّذِي ظَهَرَ فِي الْكَلَامِ.",
+          "fr": "Quand nous disons « par un {ar|أَنْ} sous-entendu » : ce qui met réellement le verbe à l'accusatif, c'est le {ar|أَنْ} sous-entendu, et non le mot qui apparaît dans la phrase."
+        },
+        {
+          "type": "resume",
+          "ar": "وَمَعْنَى قَوْلِنَا جَوَازًا: أَنَّ إِضْمَارَ أَنْ جَائِزٌ غَيْرُ وَاجِبٍ فَيَجُوزُ إِظْهَارُ أَنْ.",
+          "fr": "Quand nous disons « facultatif » : cacher le {ar|أَنْ} est permis sans être obligatoire ; on peut donc le dire."
+        },
+        {
+          "type": "resume",
+          "ar": "وَمَعْنَى قَوْلِنَا وُجُوبًا: أَنَّهُ لَا يَجُوزُ إِظْهَارُ أَنْ أَبَدًا.",
+          "fr": "Quand nous disons « obligatoire » : il n'est jamais permis de dire le {ar|أَنْ}."
+        },
+        {
+          "type": "example",
+          "ar": "تَعَلَّمْتُ الْعَرَبِيَّةَ لِأَفْهَمَ الْقُرْآنَ",
+          "fr": "J'ai appris l'arabe pour comprendre le Coran."
+        },
+        {
+          "type": "example",
+          "ar": "تَعَلَّمْتُ الْعَرَبِيَّةَ لِأَنْ أَفْهَمَ الْقُرْآنَ",
+          "fr": "La même phrase, avec le {ar|أَنْ} dit : c'est permis, donc facultatif."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.grammar-9#6",
+      "type": "sort",
+      "categories": [
+        { "fr": "agit d'elle-même" },
+        { "fr": "avec un {ar|أَنْ} caché facultatif" },
+        { "fr": "avec un {ar|أَنْ} caché obligatoire" }
+      ],
+      "cards": [
+        { "ar": "أَنْ", "category": 0 },
+        { "ar": "لَنْ", "category": 0 },
+        { "ar": "كَيْ", "category": 0 },
+        { "ar": "لَامُ كَيْ", "category": 1 },
+        { "ar": "لَامُ الْجُحُودِ", "category": 2 },
+        { "ar": "حَتَّى", "category": 2 },
+        { "ar": "فَاءُ السَّبَبِيَّةِ", "category": 2 },
+        { "ar": "أَوْ", "category": 2 }
+      ],
+      "instruction": "Dans quel groupe est cet outil ?",
+      "instructionAr": "فِي أَيِّ قِسْمٍ هٰذِهِ الْأَدَاةُ؟",
+      "explain": "Quatre outils agissent d'eux-mêmes (ici {ar|أَنْ}, {ar|لَنْ}, {ar|كَيْ}). Le lām de {ar|كَيْ} agit avec un {ar|أَنْ} caché qu'on peut dire. Les cinq derniers (ici : le lām du déni, {ar|حَتَّى}, le fā', {ar|أَوْ}) agissent avec un {ar|أَنْ} qu'on ne peut jamais dire."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-9#7",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire « obligatoire » pour le {ar|أَنْ} caché ?" },
+      "choices": [
+        { "fr": "on n'a jamais le droit de l'écrire" },
+        { "fr": "on peut l'écrire ou ne pas l'écrire" },
+        { "fr": "on doit toujours l'écrire" }
+      ],
+      "answer": 0,
+      "explain": "« Obligatoire » ({ar|وُجُوبًا}) : il est obligatoire de le laisser caché. C'est « facultatif » ({ar|جَوَازًا}) qui laisse le choix."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-9#8",
+      "type": "true_false",
+      "statement": {
+        "fr": "Selon le professeur, après {ar|حَتَّى}, c'est le mot {ar|حَتَّى} lui-même qui met le verbe à l'accusatif."
+      },
+      "answer": false,
+      "explain": "Non : après {ar|حَتَّى}, c'est un {ar|أَنْ} caché qui met le verbe à l'accusatif. Seuls {ar|أَنْ}, {ar|لَنْ}, {ar|كَيْ} et {ar|إِذَنْ} agissent par eux-mêmes."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-9#9",
+      "type": "spot",
+      "instruction": "Touche le verbe à l'accusatif.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الْمَنْصُوبَ.",
+      "words": ["تَعَلَّمْتُ", "الْعَرَبِيَّةَ", "لِأَفْهَمَ", "الْقُرْآنَ"],
+      "answers": [2],
+      "fr": "J'ai appris l'arabe pour comprendre le Coran.",
+      "explain": "{ar|أَفْهَمَ} est à l'accusatif (la fatha) : il est collé au {ar|لِ} du but."
+    }
+  ]
+}

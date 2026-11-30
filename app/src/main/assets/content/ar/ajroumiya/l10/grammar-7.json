@@ -1,0 +1,186 @@
+{
+  "id": "ajroumiya.l10.grammar-7",
+  "type": "grammar",
+  "title": "Le présent : le nominatif, puis deux familles d'outils",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l10.grammar-7#1",
+      "type": "tip",
+      "title": "Le présent et ses trois cas",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur résume le présent : sauf si un nūn s'est collé à sa fin, il est **variable**, et il reste **au nominatif** tant que rien n'entre sur lui."
+        },
+        {
+          "type": "resume",
+          "ar": "الْأَصْلُ فِي الْمُضَارِعِ: الْإِعْرَابُ وَالرَّفْعُ حَتَّى يَدْخُلَ عَلَيْهِ عَامِلٌ يُغَيِّرُ حُكْمَهُ.",
+          "fr": "Pour le présent, le principe est d'être variable et au nominatif, jusqu'à ce qu'un agent entre sur lui et change son état."
+        },
+        {
+          "type": "paragraph",
+          "text": "Les agents qui agissent sur le présent par leur **mot** sont de deux familles : les outils de l'accusatif ({ar|النَّوَاصِبُ}) et ceux du jussif ({ar|الْجَوَازِمُ})."
+        },
+        {
+          "type": "table",
+          "header": ["Famille", "Marque", "Exemple du professeur"],
+          "rows": [
+            [
+              "les outils de l'accusatif",
+              "la fatha ; la suppression du nūn (les cinq verbes)",
+              "{ar|لَنْ يَكْتُبَ زَيْدٌ}, {ar|الْقَوْمُ لَنْ يَرْجِعُوا}"
+            ],
+            [
+              "les outils du jussif",
+              "le sukūn ; la suppression du nūn ; la suppression de la lettre défectueuse",
+              "{ar|لَمْ يَكْتُبْ زَيْدٌ}, {ar|الْقَوْمُ لَمْ يَذْهَبُوا}, {ar|زَيْدٌ لَمْ يَسْعَ}"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.grammar-7#2",
+      "type": "analysis",
+      "words": ["زَيْدٌ", "يَكْتُبُ"],
+      "fr": "Zayd écrit.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلُ أَمْرٍ", "fr": "verbe à l'impératif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْزُومٌ", "fr": "jussif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "ثُبُوتُ النُّونِ", "fr": "le maintien du nūn" },
+                { "ar": "السُّكُونُ", "fr": "le sukūn" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|يَكْتُبُ} : verbe au présent, au nominatif ; la marque de son nominatif est la damma apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.grammar-7#3",
+      "type": "question",
+      "prompt": { "fr": "Qu'est-ce qui fait passer un présent du nominatif à l'accusatif ?" },
+      "choices": [
+        { "fr": "un outil de l'accusatif, comme {ar|لَنْ}" },
+        { "fr": "un outil du jussif, comme {ar|لَمْ}" },
+        { "fr": "rien : il y reste toujours" }
+      ],
+      "answer": 0,
+      "explain": "Le présent est au nominatif tant qu'aucun outil n'entre sur lui. {ar|لَنْ} le met à l'accusatif ; {ar|لَمْ} le met au jussif."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-7#4",
+      "type": "analysis",
+      "words": ["لَمْ", "يَكْتُبْ", "زَيْدٌ"],
+      "fr": "Zayd n'a pas écrit.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلُ أَمْرٍ", "fr": "verbe à l'impératif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْزُومٌ", "fr": "jussif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "السُّكُونُ", "fr": "le sukūn" },
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَزْمِهِ"
+            }
+          ],
+          "fr": "{ar|يَكْتُبْ} : verbe au présent, au jussif ; la marque de son jussif est le sukūn."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.grammar-7#5",
+      "type": "true_false",
+      "statement": {
+        "fr": "Un verbe au présent est au nominatif tant qu'aucun outil de l'accusatif ni du jussif n'entre sur lui."
+      },
+      "answer": true,
+      "explain": "Oui : c'est le principe du présent. Avec {ar|لَنْ} il passe à l'accusatif, avec {ar|لَمْ} au jussif."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-7#6",
+      "type": "sort",
+      "categories": [ { "fr": "met à l'accusatif" }, { "fr": "met au jussif" } ],
+      "cards": [
+        { "ar": "لَنْ", "category": 0 },
+        { "ar": "أَنْ", "category": 0 },
+        { "ar": "كَيْ", "category": 0 },
+        { "ar": "لَمْ", "category": 1 },
+        { "ar": "لَمَّا", "category": 1 }
+      ],
+      "instruction": "Quel outil est-ce ?",
+      "explain": "{ar|لَنْ}, {ar|أَنْ} et {ar|كَيْ} mettent le présent à l'accusatif. {ar|لَمْ} et {ar|لَمَّا} le mettent au jussif."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-7#7",
+      "type": "fill_gap",
+      "sentence": "الْقَوْمُ لَنْ {0}.",
+      "fr": "Les gens n'iront pas.",
+      "gaps": [ { "answers": ["يَذْهَبُوا"] } ],
+      "options": ["يَذْهَبُوا", "يَذْهَبُونَ", "يَذْهَبَا"],
+      "explain": "Après {ar|لَنْ}, l'un des cinq verbes perd son nūn : {ar|يَذْهَبُوا}. {ar|يَذْهَبُونَ} garde le nūn du nominatif ; {ar|يَذْهَبَا} est un duel."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-7#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les gens ne sont pas allés.",
+      "answers": ["الْقَوْمُ لَمْ يَذْهَبُوا.", "لَمْ يَذْهَبِ الْقَوْمُ."],
+      "explain": "{ar|لَمْ} + le présent au jussif : {ar|يَذْهَبُوا} (le nūn est supprimé). Le sujet peut aussi venir après le verbe."
+    }
+  ]
+}

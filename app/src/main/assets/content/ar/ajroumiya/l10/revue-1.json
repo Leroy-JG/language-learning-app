@@ -1,0 +1,211 @@
+{
+  "id": "ajroumiya.l10.revue-1",
+  "type": "review",
+  "title": "Les marques du verbe au présent",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l10.revue-1#1",
+      "type": "tip",
+      "title": "Ce que tu sais déjà",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre commence ici le chapitre des verbes. Avant d'y entrer, rappelle-toi comment le **présent** change de fin selon son cas (chapitres 4 à 9)."
+        },
+        {
+          "type": "rappel",
+          "ar": "وَكُلُّهَا تُرْفَعُ بِالضَّمَّةِ، وَتُنْصَبُ بِالْفَتْحَةِ، وَتُخْفَضُ بِالْكَسْرَةِ، وَتُجْزَمُ بِالسُّكُونِ.",
+          "fr": "Et tous prennent la damma au nominatif, la fatha à l'accusatif, la kasra au génitif et le sukūn au jussif."
+        },
+        {
+          "type": "rappel",
+          "ar": "وَأَمَّا الْأَفْعَالُ الْخَمْسَةُ فَتُرْفَعُ بِالنُّونِ، وَتُنْصَبُ وَتُجْزَمُ بِحَذْفِهَا.",
+          "fr": "Quant aux cinq verbes, ils sont mis au nominatif par le nūn, et à l'accusatif et au jussif par sa suppression."
+        },
+        {
+          "type": "table",
+          "header": ["Cas", "Marque du verbe au présent"],
+          "rows": [
+            ["nominatif", "la damma ; le maintien du nūn (les cinq verbes)"],
+            ["accusatif", "la fatha ; la suppression du nūn (les cinq verbes)"],
+            ["jussif", "le sukūn ; la suppression du nūn ; la suppression de la lettre défectueuse"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans ce chapitre, la formule du professeur s'allonge : elle dit aussi **ce qui met** le verbe à l'accusatif ({ar|مَنْصُوبٌ بِلَنْ})."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.revue-1#2",
+      "type": "sort",
+      "categories": [ { "fr": "nominatif" }, { "fr": "accusatif" }, { "fr": "jussif" } ],
+      "cards": [
+        { "ar": "يَكْتُبُ زَيْدٌ.", "category": 0 },
+        { "ar": "الْقَوْمُ يَذْهَبُونَ.", "category": 0 },
+        { "ar": "لَنْ يَكْتُبَ زَيْدٌ.", "category": 1 },
+        { "ar": "الْقَوْمُ لَنْ يَرْجِعُوا.", "category": 1 },
+        { "ar": "لَمْ يَكْتُبْ زَيْدٌ.", "category": 2 },
+        { "ar": "زَيْدٌ لَمْ يَسْعَ.", "category": 2 }
+      ],
+      "instruction": "Dans quel cas est le verbe ?",
+      "explain": "Le nominatif : le verbe seul (la damma, ou le nūn des cinq verbes). L'accusatif : après {ar|لَنْ} (la fatha, ou la suppression du nūn). Le jussif : après {ar|لَمْ} (le sukūn, ou la suppression de la lettre défectueuse)."
+    },
+    {
+      "id": "ajroumiya.l10.revue-1#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la marque de l'accusatif d'un des cinq verbes, comme {ar|يَذْهَبُونَ} ?" },
+      "choices": [ { "fr": "la suppression du nūn" }, { "fr": "la fatha" }, { "fr": "le maintien du nūn" } ],
+      "answer": 0,
+      "explain": "Les cinq verbes perdent leur nūn à l'accusatif : {ar|لَنْ يَذْهَبُوا}. La fatha est la marque des autres verbes, et le maintien du nūn est la marque du nominatif."
+    },
+    {
+      "id": "ajroumiya.l10.revue-1#4",
+      "type": "analysis",
+      "words": ["لَنْ", "يَكْتُبَ", "زَيْدٌ"],
+      "fr": "Zayd n'écrira pas.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلُ أَمْرٍ", "fr": "verbe à l'impératif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْزُومٌ", "fr": "jussif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "النَّاصِبُ", "fr": "ce qui met le verbe à l'accusatif" },
+              "choices": [
+                { "ar": "بِلَنْ", "fr": "par lan" },
+                { "ar": "بِكَيْ", "fr": "par kay" },
+                { "ar": "بِأَنْ مُضْمَرَةٍ وُجُوبًا", "fr": "par un an caché, obligatoire" },
+                { "ar": "بِأَنْ مُضْمَرَةٍ جَوَازًا", "fr": "par un an caché, facultatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "السُّكُونُ", "fr": "le sukūn" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|يَكْتُبَ} : verbe au présent, à l'accusatif à cause de {ar|لَنْ} ; la marque de son accusatif est la fatha apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.revue-1#5",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|لَمْ يَكْتُبْ زَيْدٌ}, le verbe est à l'accusatif." },
+      "answer": false,
+      "explain": "Non : il est au jussif, à cause de {ar|لَمْ}. La marque du jussif est le sukūn, celle de l'accusatif est la fatha."
+    },
+    {
+      "id": "ajroumiya.l10.revue-1#6",
+      "type": "analysis",
+      "words": ["الْقَوْمُ", "لَنْ", "يَرْجِعُوا"],
+      "fr": "Les gens ne reviendront pas.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلُ أَمْرٍ", "fr": "verbe à l'impératif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْزُومٌ", "fr": "jussif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "النَّاصِبُ", "fr": "ce qui met le verbe à l'accusatif" },
+              "choices": [
+                { "ar": "بِلَنْ", "fr": "par lan" },
+                { "ar": "بِكَيْ", "fr": "par kay" },
+                { "ar": "بِأَنْ مُضْمَرَةٍ وُجُوبًا", "fr": "par un an caché, obligatoire" },
+                { "ar": "بِأَنْ مُضْمَرَةٍ جَوَازًا", "fr": "par un an caché, facultatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "السُّكُونُ", "fr": "le sukūn" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "الْأَفْعَالِ الْخَمْسَةِ", "fr": "les cinq verbes" },
+                { "ar": "الْأَسْمَاءِ الْخَمْسَةِ", "fr": "les cinq noms" },
+                { "ar": "الْمَبْنِيَّاتِ", "fr": "les invariables" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ مِنَ"
+            }
+          ],
+          "fr": "{ar|يَرْجِعُوا} : verbe au présent, à l'accusatif à cause de {ar|لَنْ} ; la marque de son accusatif est la suppression du nūn, parce que c'est l'un des cinq verbes."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.revue-1#7",
+      "type": "spot",
+      "instruction": "Touche le verbe au jussif.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الْمَجْزُومَ.",
+      "words": ["الْقَوْمُ", "لَمْ", "يَذْهَبُوا", "إِلَى", "الْبَيْتِ."],
+      "answers": [2],
+      "fr": "Les gens ne sont pas allés à la maison.",
+      "explain": "{ar|لَمْ} met {ar|يَذْهَبُوا} au jussif : le nūn des cinq verbes est supprimé."
+    },
+    {
+      "id": "ajroumiya.l10.revue-1#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd n'a pas écrit.",
+      "answers": ["لَمْ يَكْتُبْ زَيْدٌ.", "زَيْدٌ لَمْ يَكْتُبْ."],
+      "explain": "{ar|لَمْ} + le présent au jussif : {ar|يَكْتُبْ} (le sukūn). Le sujet peut aussi venir en premier."
+    }
+  ]
+}

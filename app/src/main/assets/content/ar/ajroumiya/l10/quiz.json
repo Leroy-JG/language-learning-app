@@ -1,0 +1,271 @@
+{
+  "id": "ajroumiya.l10.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l10.quiz#1",
+      "type": "sort",
+      "categories": [ { "fr": "le passé" }, { "fr": "le présent" }, { "fr": "l'impératif" } ],
+      "cards": [
+        { "ar": "ذَهَبَ", "category": 0 },
+        { "ar": "جَلَسَ", "category": 0 },
+        { "ar": "يَدْرُسُ", "category": 1 },
+        { "ar": "تَقْرَأُ", "category": 1 },
+        { "ar": "اِفْتَحْ", "category": 2 },
+        { "ar": "اُخْرُجْ", "category": 2 }
+      ],
+      "instruction": "Passé, présent ou impératif ?",
+      "instructionAr": "أَمَاضٍ أَمْ مُضَارِعٌ أَمْ أَمْرٌ؟",
+      "explain": "Le passé : {ar|ذَهَبَ}, {ar|جَلَسَ}. Le présent : {ar|يَدْرُسُ}, {ar|تَقْرَأُ} (une lettre ajoutée au début). L'impératif : {ar|اِفْتَحْ}, {ar|اُخْرُجْ}."
+    },
+    {
+      "id": "ajroumiya.l10.quiz#2",
+      "type": "question",
+      "prompt": { "fr": "Selon le livre, comment est la fin du passé ?" },
+      "choices": [ { "fr": "à la fatha, toujours" }, { "fr": "au jussif, toujours" }, { "fr": "au nominatif, toujours" } ],
+      "answer": 0,
+      "explain": "Le livre : {ar|فَالْمَاضِي مَفْتُوحُ الْآخِرِ أَبَدًا}. Le professeur précise que cette fatha est parfois sous-entendue."
+    },
+    {
+      "id": "ajroumiya.l10.quiz#3",
+      "type": "question",
+      "prompt": { "fr": "Sur quoi l'impératif {ar|اُكْتُبُوا} est-il construit ?" },
+      "choices": [ { "fr": "la suppression du nūn" }, { "fr": "le sukūn" }, { "fr": "la fatha" } ],
+      "answer": 0,
+      "explain": "Le présent au jussif est {ar|لَمْ تَكْتُبُوا} : le nūn des cinq verbes est supprimé. L'impératif est construit sur cette suppression."
+    },
+    {
+      "id": "ajroumiya.l10.quiz#4",
+      "type": "true_false",
+      "statement": { "fr": "Le {ar|ي} de {ar|يَئِسَ} est une lettre ajoutée du présent." },
+      "answer": false,
+      "explain": "Non : c'est une lettre de la racine. {ar|يَئِسَ} est un passé."
+    },
+    {
+      "id": "ajroumiya.l10.quiz#5",
+      "type": "analysis",
+      "words": ["أُرِيدُ", "أَنْ", "أَدْرُسَ"],
+      "fr": "Je veux étudier.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلُ أَمْرٍ", "fr": "verbe à l'impératif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْزُومٌ", "fr": "jussif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "النَّاصِبُ", "fr": "ce qui met le verbe à l'accusatif" },
+              "choices": [
+                { "ar": "بِأَنْ", "fr": "par an" },
+                { "ar": "بِلَنْ", "fr": "par lan" },
+                { "ar": "بِكَيْ", "fr": "par kay" },
+                { "ar": "بِأَنْ مُضْمَرَةٍ وُجُوبًا", "fr": "par un an caché, obligatoire" },
+                { "ar": "بِأَنْ مُضْمَرَةٍ جَوَازًا", "fr": "par un an caché, facultatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "السُّكُونُ", "fr": "le sukūn" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|أَدْرُسَ} : verbe au présent, à l'accusatif à cause de {ar|أَنْ} ; la marque de son accusatif est la fatha apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.quiz#6",
+      "type": "sort",
+      "categories": [ { "fr": "variable" }, { "fr": "invariable" } ],
+      "cards": [
+        { "ar": "يَدْرُسُ", "category": 0 },
+        { "ar": "تَدْرُسِينَ", "category": 0 },
+        { "ar": "يَدْرُسْنَ", "category": 1 },
+        { "ar": "كَتَبَ", "category": 1 },
+        { "ar": "اُدْرُسْ", "category": 1 }
+      ],
+      "instruction": "Ce verbe est-il variable ou invariable ?",
+      "instructionAr": "أَهٰذَا الْفِعْلُ مُعْرَبٌ أَمْ مَبْنِيٌّ؟",
+      "explain": "{ar|يَدْرُسُ} et {ar|تَدْرُسِينَ} varient. {ar|يَدْرُسْنَ} (le nūn des femmes), {ar|كَتَبَ} (un passé) et {ar|اُدْرُسْ} (un impératif) ne varient pas."
+    },
+    {
+      "id": "ajroumiya.l10.quiz#7",
+      "type": "question",
+      "prompt": { "fr": "Que fait le nūn d'insistance quand il touche la fin du verbe ?" },
+      "choices": [
+        { "fr": "il construit le verbe sur la fatha" },
+        { "fr": "il construit le verbe sur le sukūn" },
+        { "fr": "il met le verbe au jussif" }
+      ],
+      "answer": 0,
+      "explain": "Exemple du professeur : {ar|لَا تَضْرِبَنَّ} : le verbe est construit sur la fatha. Le sukūn, c'est avec le nūn des femmes."
+    },
+    {
+      "id": "ajroumiya.l10.quiz#8",
+      "type": "order",
+      "fr": "Je veux lire le livre.",
+      "answers": [["أُرِيدُ", "أَنْ", "أَقْرَأَ", "الْكِتَابَ"]],
+      "punctuation": ".",
+      "explain": "{ar|أُرِيدُ} + {ar|أَنْ} + le présent à l'accusatif {ar|أَقْرَأَ} + le complément {ar|الْكِتَابَ}."
+    },
+    {
+      "id": "ajroumiya.l10.quiz#9",
+      "type": "question",
+      "prompt": { "fr": "En combien de groupes le professeur range-t-il les dix outils de l'accusatif ?" },
+      "choices": [ { "fr": "trois" }, { "fr": "deux" }, { "fr": "quatre" } ],
+      "answer": 0,
+      "explain": "Trois : quatre outils qui agissent d'eux-mêmes, un avec un {ar|أَنْ} caché facultatif, cinq avec un {ar|أَنْ} caché obligatoire."
+    },
+    {
+      "id": "ajroumiya.l10.quiz#10",
+      "type": "sort",
+      "categories": [
+        { "fr": "agit d'elle-même" },
+        { "fr": "avec un {ar|أَنْ} caché facultatif" },
+        { "fr": "avec un {ar|أَنْ} caché obligatoire" }
+      ],
+      "cards": [
+        { "ar": "إِذَنْ", "category": 0 },
+        { "ar": "لَامُ كَيْ", "category": 1 },
+        { "ar": "حَتَّى", "category": 2 },
+        { "ar": "لَامُ الْجُحُودِ", "category": 2 }
+      ],
+      "instruction": "Dans quel groupe est cet outil ?",
+      "instructionAr": "فِي أَيِّ قِسْمٍ هٰذِهِ الْأَدَاةُ؟",
+      "explain": "{ar|إِذَنْ} agit d'elle-même. Le lām du but agit par un {ar|أَنْ} caché qu'on peut dire. {ar|حَتَّى} et le lām du déni agissent par un {ar|أَنْ} qu'on ne peut jamais dire."
+    },
+    {
+      "id": "ajroumiya.l10.quiz#11",
+      "type": "fill_gap",
+      "sentence": "لَمْ أَكُنْ {0} زَيْدًا.",
+      "fr": "Je n'allais pas frapper Zayd.",
+      "gaps": [ { "answers": ["لِأَضْرِبَ"] } ],
+      "options": ["لِأَضْرِبَ", "لَنْ أَضْرِبَ", "ضَرَبْتُ"],
+      "explain": "Après {ar|لَمْ أَكُنْ}, on met le lām du déni et le présent à l'accusatif : {ar|لِأَضْرِبَ}. C'est l'exemple du professeur."
+    },
+    {
+      "id": "ajroumiya.l10.quiz#12",
+      "type": "true_false",
+      "statement": { "fr": "Le fā' de conséquence met le verbe à l'accusatif après une négation ou après une demande pure." },
+      "answer": true,
+      "explain": "Oui : c'est la condition donnée par le professeur."
+    },
+    {
+      "id": "ajroumiya.l10.quiz#13",
+      "type": "spot",
+      "instruction": "Touche le verbe à l'accusatif.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الْمَنْصُوبَ.",
+      "words": ["هَلَّا", "تَزُورُنَا", "فَتُحَدِّثَنَا"],
+      "answers": [2],
+      "fr": "Et si tu nous rendais visite, de sorte que tu nous parles ?",
+      "explain": "Après {ar|هَلَّا} (l'exhortation, une demande pure), le fā' de conséquence met {ar|تُحَدِّثَنَا} à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l10.quiz#14",
+      "type": "analysis",
+      "words": ["لَنْ", "تَخْرُجُوا", "الْيَوْمَ"],
+      "fr": "Vous ne sortirez pas aujourd'hui.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلُ أَمْرٍ", "fr": "verbe à l'impératif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْزُومٌ", "fr": "jussif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "النَّاصِبُ", "fr": "ce qui met le verbe à l'accusatif" },
+              "choices": [
+                { "ar": "بِلَنْ", "fr": "par lan" },
+                { "ar": "بِكَيْ", "fr": "par kay" },
+                { "ar": "بِأَنْ مُضْمَرَةٍ وُجُوبًا", "fr": "par un an caché, obligatoire" },
+                { "ar": "بِأَنْ مُضْمَرَةٍ جَوَازًا", "fr": "par un an caché, facultatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "السُّكُونُ", "fr": "le sukūn" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "الْأَفْعَالِ الْخَمْسَةِ", "fr": "les cinq verbes" },
+                { "ar": "الْأَسْمَاءِ الْخَمْسَةِ", "fr": "les cinq noms" },
+                { "ar": "الْمَبْنِيَّاتِ", "fr": "les invariables" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ مِنَ"
+            }
+          ],
+          "fr": "{ar|تَخْرُجُوا} : verbe au présent, à l'accusatif à cause de {ar|لَنْ} ; la marque de son accusatif est la suppression du nūn, parce que c'est l'un des cinq verbes."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.quiz#15",
+      "type": "question",
+      "prompt": { "ar": "مَا مَعْنَى أَوْ فِي جُمْلَةِ: اِجْتَهِدْ أَوْ تَنْجَحَ؟" },
+      "choices": [ { "ar": "إِلَى أَنْ" }, { "ar": "ثُمَّ" }, { "ar": "وَ" } ],
+      "answer": 0,
+      "hint": "Que veut dire {ar|أَوْ} dans la phrase {ar|اِجْتَهِدْ أَوْ تَنْجَحَ} ?",
+      "explain": "Ici {ar|أَوْ} veut dire « jusqu'à ce que » : on peut la remplacer par {ar|إِلَى أَنْ}."
+    },
+    {
+      "id": "ajroumiya.l10.quiz#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Elles n'iront pas.",
+      "answers": ["لَنْ يَذْهَبْنَ."],
+      "explain": "{ar|لَنْ} + le présent avec le nūn des femmes {ar|يَذْهَبْنَ}, qui ne varie plus."
+    }
+  ]
+}

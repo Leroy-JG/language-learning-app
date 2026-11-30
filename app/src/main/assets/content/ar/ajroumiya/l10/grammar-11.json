@@ -1,0 +1,184 @@
+{
+  "id": "ajroumiya.l10.grammar-11",
+  "type": "grammar",
+  "title": "{ar|إِذَنْ} : la réponse",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l10.grammar-11#1",
+      "type": "tip",
+      "title": "{ar|إِذَنْ} répond à l'autre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "{ar|إِذَنْ} (« alors, dans ce cas ») répond à ce que l'autre vient de dire. Le professeur la définit par **quatre mots** : l'accusatif, la réponse, la conséquence et l'avenir."
+        },
+        { "type": "example", "ar": "سَأَزُورُكَ غَدًا.", "fr": "Je te rendrai visite demain." },
+        { "type": "example", "ar": "إِذَنْ أُكْرِمَكَ.", "fr": "Alors je t'honorerai." },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "La réponse dit **la conséquence** de ce qu'on vient d'entendre : tu viens, donc je t'honorerai."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l10.grammar-11#2", "type": "present", "item": "p:idhan-def" },
+    { "id": "ajroumiya.l10.grammar-11#3", "type": "present", "item": "w:jaza-consequence" },
+    {
+      "id": "ajroumiya.l10.grammar-11#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|إِذَنْ أُكْرِمَكَ}, que dit {ar|إِذَنْ} ?" },
+      "choices": [
+        { "fr": "elle répond à ce qui vient d'être dit et donne la conséquence" },
+        { "fr": "elle nie l'avenir" },
+        { "fr": "elle dit la raison de ce qui précède" }
+      ],
+      "answer": 0,
+      "explain": "{ar|جَوَابٌ} : elle répond ; {ar|جَزَاءٌ} : elle donne la conséquence. La négation de l'avenir, c'est {ar|لَنْ} ; la raison, c'est {ar|كَيْ}."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-11#5",
+      "type": "tip",
+      "title": "Trois conditions pour l'accusatif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "{ar|إِذَنْ} ne met pas toujours le verbe à l'accusatif. Il faut **trois conditions** :"
+        },
+        {
+          "type": "table",
+          "header": ["Condition", "Avec l'accusatif", "Sans l'accusatif"],
+          "rows": [
+            [
+              "1. le verbe regarde vers l'avenir",
+              "{ar|سَأَزُورُكَ غَدًا} → {ar|إِذَنْ أُكْرِمَكَ}",
+              "{ar|أُحِبُّكَ فِي اللَّهِ} (je t'aime pour Allah) → {ar|إِذَنْ تَصْدُقُ} : le verbe parle de maintenant, il garde la damma"
+            ],
+            ["2. {ar|إِذَنْ} est en tête de la phrase de réponse", "{ar|إِذَنْ أُكْرِمَكَ}", "—"],
+            [
+              "3. rien ne s'intercale entre {ar|إِذَنْ} et le verbe",
+              "{ar|إِذَنْ أُكْرِمَكَ}",
+              "{ar|إِذَنْ أَنَا أَنْتَظِرُكَ} : le pronom {ar|أَنَا} les sépare"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Exception de la condition 3 : le verbe peut être séparé de {ar|إِذَنْ} par **un serment**, **un appel** ou **{ar|لَا}** sans perdre l'accusatif : {ar|إِذَنْ وَاللَّهِ أُكْرِمَكَ}, {ar|إِذَنْ يَا زَيْدُ أُكْرِمَكَ}, {ar|إِذَنْ لَا أَخْرُجَ مِنَ الْبَيْتِ}."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.grammar-11#6",
+      "type": "analysis",
+      "words": ["إِذَنْ", "أُكْرِمَكَ"],
+      "fr": "Alors je t'honorerai.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلُ أَمْرٍ", "fr": "verbe à l'impératif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْزُومٌ", "fr": "jussif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "النَّاصِبُ", "fr": "ce qui met le verbe à l'accusatif" },
+              "choices": [
+                { "ar": "بِإِذَنْ", "fr": "par idhan" },
+                { "ar": "بِلَنْ", "fr": "par lan" },
+                { "ar": "بِكَيْ", "fr": "par kay" },
+                { "ar": "بِأَنْ مُضْمَرَةٍ وُجُوبًا", "fr": "par un an caché, obligatoire" },
+                { "ar": "بِأَنْ مُضْمَرَةٍ جَوَازًا", "fr": "par un an caché, facultatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "السُّكُونُ", "fr": "le sukūn" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|أُكْرِمَكَ} : verbe au présent, à l'accusatif à cause de {ar|إِذَنْ} ; la marque de son accusatif est la fatha apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.grammar-11#7",
+      "type": "sort",
+      "categories": [ { "fr": "à l'accusatif" }, { "fr": "pas à l'accusatif" } ],
+      "cards": [
+        { "ar": "إِذَنْ أُكْرِمَكَ", "category": 0 },
+        { "ar": "إِذَنْ وَاللَّهِ أُكْرِمَكَ", "category": 0 },
+        { "ar": "إِذَنْ لَا أَخْرُجَ", "category": 0 },
+        { "ar": "إِذَنْ تَصْدُقُ", "category": 1 },
+        { "ar": "إِذَنْ أَنَا أَنْتَظِرُكَ", "category": 1 }
+      ],
+      "instruction": "Le verbe est-il à l'accusatif ?",
+      "instructionAr": "هَلِ الْفِعْلُ مَنْصُوبٌ؟",
+      "explain": "Accusatif : rien ne sépare {ar|إِذَنْ} du verbe, ou seulement un serment ({ar|وَاللَّهِ}) ou {ar|لَا}. Pas d'accusatif : {ar|تَصْدُقُ} parle de maintenant, et {ar|أَنَا} sépare {ar|إِذَنْ} de {ar|أَنْتَظِرُكَ}."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-11#8",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|تَصْدُقُ} garde-t-il la damma dans {ar|إِذَنْ تَصْدُقُ} ?" },
+      "choices": [
+        { "fr": "parce que le verbe parle de maintenant, pas de l'avenir" },
+        { "fr": "parce qu'{ar|إِذَنْ} n'est pas en tête" },
+        { "fr": "parce que le pronom {ar|أَنَا} les sépare" }
+      ],
+      "answer": 0,
+      "explain": "C'est la réponse à {ar|أُحِبُّكَ فِي اللَّهِ} : « alors tu es sincère » parle de maintenant. La 1ʳᵉ condition manque."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-11#9",
+      "type": "true_false",
+      "statement": {
+        "fr": "Dans {ar|إِذَنْ وَاللَّهِ أُكْرِمَكَ}, le serment entre {ar|إِذَنْ} et le verbe empêche l'accusatif."
+      },
+      "answer": false,
+      "explain": "Non : le serment est l'une des trois séparations permises ; le verbe reste à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-11#10",
+      "type": "order",
+      "fr": "Alors, par Allah, je t'honorerai.",
+      "answers": [["إِذَنْ", "وَاللَّهِ", "أُكْرِمَكَ"]],
+      "punctuation": ".",
+      "explain": "{ar|إِذَنْ}, le serment {ar|وَاللَّهِ}, puis le verbe à l'accusatif {ar|أُكْرِمَكَ}."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-11#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Alors je ne sortirai pas de la maison.",
+      "answers": ["إِذَنْ لَا أَخْرُجَ مِنَ الْبَيْتِ.", "إِذًا لَا أَخْرُجَ مِنَ الْبَيْتِ."],
+      "explain": "{ar|إِذَنْ} + {ar|لَا} (séparation permise) + le présent à l'accusatif {ar|أَخْرُجَ}. {ar|إِذًا} est la même particule."
+    }
+  ]
+}
