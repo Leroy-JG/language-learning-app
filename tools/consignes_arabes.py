@@ -113,6 +113,7 @@ CONSIGNES = {
     "Le verbe est-il à l'accusatif ?": "هَلِ الْفِعْلُ مَنْصُوبٌ؟",
     "Dans quel groupe est cet outil ?": "فِي أَيِّ قِسْمٍ هٰذِهِ الْأَدَاةُ؟",
     "Quel outil est dans cette phrase ?": "مَا الْأَدَاةُ فِي هٰذِهِ الْجُمْلَةِ؟",
+    "Touche l'outil de l'accusatif.": "عَيِّنِ النَّاصِبَ.",
     # ---- Al-Ajroumiya, chapitre 3 : l'iʿrāb, le sous-entendu, le bināʾ
     "Touche le nom maqṣūr (qui finit par un alif).": "عَيِّنِ الِاسْمَ الْمَقْصُورَ.",
     "Touche le mot qui contient le pronom à la place du génitif.": "عَيِّنِ الْكَلِمَةَ الَّتِي فِيهَا ضَمِيرٌ فِي مَحَلِّ جَرٍّ.",
