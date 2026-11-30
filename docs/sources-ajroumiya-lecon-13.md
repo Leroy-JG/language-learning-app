@@ -62,4 +62,14 @@ Les PDF ne contiennent **aucun exercice** et **aucun tableau de mots nouveaux** 
 
 ## Relecture
 
-À remplir après les trois relectures indépendantes (arabe et fidélité aux diapositives, exercices, français et pédagogie) et la relecture ciblée du diff des corrections.
+Trois relecteurs indépendants (arabe et fidélité aux diapositives, exercices, français et pédagogie), chaque remarque vérifiée, puis une relecture ciblée du diff des corrections. **Aucune faute de lettre, de harakat ni de cas ; le matn des quatre passages est conforme aux diapositives ; les tableaux du passé et du présent des douze pronoms sont conformes ; les neuf écrans « analyse » sont exacts.** Corrigé (tout vérifié) :
+
+- **Le proverbe** `مَنْ طَابَتْ سَرِيرَتُهُ حُمِدَتْ سِيرَتُهُ` : la note disait que « le sujet de `طَابَتْ` et de `حُمِدَتْ` n'est pas celui qui agit » ; faux : `سَرِيرَتُهُ` est le sujet (actif) de `طَابَتْ`, `سِيرَتُهُ` est le substitut du sujet de `حُمِدَتْ`, et c'est celui qui loue qui n'est pas nommé.
+- **`grammar-4`** : « le verbe s'accorde avec lui » contredisait la règle du verbe qui reste au singulier devant un duel ou un pluriel apparent ; reformulé.
+- **`grammar-5`** : « la première lettre d'un verbe au passif porte une damma » est faux pour les verbes creux et doublés ; la question et l'explication disent « verbe sain ».
+- **`grammar-7`** : titre « les cinq mesures » faux (quatre dans le texte, six dans le tableau) ; devenu « Le passif des verbes augmentés » ; deux notes ajoutées (`فَعَّلَ` et `أَفْعَلَ`, absents du tableau du professeur ; un verbe sans complément d'objet comme `اِنْطَلَقَ` ne se met au passif qu'avec une préposition et un nom, qui joue le rôle du substitut : `مُرَّ بِزَيْدٍ`).
+- **`grammar-1`** : « tout complément d'objet peut être retiré » devenu « en règle générale » (les deux compléments de `ظَنَّ` ne se retirent pas isolément) ; une saisie demandait `أُكِلَ` avant la règle du passif : remplacée par `كُتِبَ` déjà vu. L'`order` de `revue-1` accepte aussi l'ordre `زَيْدٌ أَكَلَ الْخُبْزَ`.
+- **Saisies de phrases** : celles qui acceptent le substitut avant le verbe (phrase nominale, substitut caché « il ») le disent dans leur explication.
+- **Divers** : `اِخْتِصَارٌ` avec la hamza de liaison marquée ; « à la place du nominatif » (et non « dans la place ») ; ponctuation du matn de la définition comme sur la diapositive.
+- **Non retenu** : mettre `harakat: true` à toutes les saisies de phrases (trop lourd à écrire ; la correction avertit que les voyelles ne sont pas contrôlées) ; accepter dans les `order` l'ordre « verbe, adverbe, substitut » (grammatical, mais l'ordre proposé est le plus naturel) ; ajouter une note sur l'ishmām du verbe creux (on ne sait pas avec certitude quels lecteurs du Coran le pratiquent ; le chapitre n'enseigne que les deux façons du professeur).
+- **Reste à confirmer par l'utilisateur** : la traduction française du verset 72:10 (sens approché).
