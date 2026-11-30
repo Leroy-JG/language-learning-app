@@ -366,7 +366,7 @@ CONSIGNES = {
     "Le sujet de ce verbe est…": "أَضَمِيرُ فَاعِلِ هٰذَا الْفِعْلِ بَارِزٌ أَمْ مُسْتَتِرٌ؟",
     "Le sujet du verbe est-il un nom apparent ou un pronom ?": "أَيَكُونُ الْفَاعِلُ اسْمًا ظَاهِرًا أَمْ ضَمِيرًا؟",
     "Le sujet du verbe est-il apparent ou est-il un pronom ?": "أَيَكُونُ الْفَاعِلُ اسْمًا ظَاهِرًا أَمْ ضَمِيرًا؟",
-    "Quel est le sujet du verbe ?": "مَا نَوْعُ فَاعِلِ هٰذَا الْفِعْلِ؟",
+    "De quelle sorte est le sujet du verbe ?": "مَا نَوْعُ فَاعِلِ هٰذَا الْفِعْلِ؟",
     "Le sujet du verbe porte-t-il la marque du nominatif, ou est-il à la place du nominatif ?": "أَيَكُونُ الْفَاعِلُ مَرْفُوعًا أَمْ فِي مَحَلِّ الرَّفْعِ؟",
     "L'action vient-elle du sujet, ou l'état est-il en lui ?": "أَيَقَعُ الْفِعْلُ مِنَ الْفَاعِلِ أَمْ يَقُومُ بِهِ؟",
     "Ce pronom désigne celui qui parle, celui à qui l'on parle ou celui dont on parle ?": "أَهٰذَا الضَّمِيرُ لِلْمُتَكَلِّمِ أَمْ لِلْمُخَاطَبِ أَمْ لِلْغَائِبِ؟",
