@@ -34,7 +34,7 @@
         {
           "type": "note",
           "tone": "info",
-          "text": "C'est la règle des grammairiens de Basra, que suit le professeur : ceux de Kūfa admettaient qu'un sujet passe avant son verbe. Retiens la règle du livre : un nom qui vient avant le verbe est le sujet de la phrase nominale."
+          "text": "C'est la règle des grammairiens de Basra, que suit le professeur : ceux de Kūfa admettaient qu'un sujet passe avant son verbe. Retiens la règle du livre : un nom qui vient avant le verbe est le sujet de la phrase nominale. Même chose pour un pronom isolé placé avant le verbe ({ar|أَنَا أَكْتُبُ}, {ar|هُوَ يَكْتُبُ}) : c'est le sujet de la phrase nominale, et le sujet du verbe est le pronom caché."
         }
       ]
     },
@@ -103,7 +103,7 @@
       ],
       "instruction": "La phrase est-elle juste ou fausse ?",
       "instructionAr": "أَهٰذِهِ الْجُمْلَةُ صَحِيحَةٌ أَمْ غَيْرُ صَحِيحَةٍ؟",
-      "explain": "Un verbe n'a qu'un seul sujet : un nom apparent ({ar|الْقَوْمُ}, {ar|الطُّلَّابُ}) ne se met pas en plus d'un pronom collé ({ar|ونَ}, {ar|◌ُوا}, l'alif du duel)."
+      "explain": "Un verbe n'a qu'un seul sujet : un nom apparent ({ar|الْقَوْمُ}, {ar|الطُّلَّابُ}) ne se met pas en plus d'un pronom collé (le wāw, l'alif du duel)."
     },
     {
       "id": "ajroumiya.l12.grammar-7#7",
@@ -115,7 +115,7 @@
         { "fr": "{ar|الْقَوْمُ} est à l'accusatif" }
       ],
       "answer": 0,
-      "explain": "Le wāw et le nūn de {ar|يَكْتُبُونَ} contiennent déjà le sujet (« ils »). Ajouter {ar|الْقَوْمُ} donnerait deux sujets."
+      "explain": "Le wāw de {ar|يَكْتُبُونَ} est déjà le sujet (« ils »), et le nūn est la marque du nominatif. Ajouter {ar|الْقَوْمُ} donnerait deux sujets."
     },
     {
       "id": "ajroumiya.l12.grammar-7#8",
@@ -143,7 +143,14 @@
       "type": "typing",
       "ask": "fr",
       "fr": "Les étudiants écrivent.",
-      "answers": ["يَكْتُبُ الطُّلَّابُ.", "الطُّلَّابُ يَكْتُبُونَ."],
+      "answers": [
+        "يَكْتُبُ الطُّلَّابُ.",
+        "الطُّلَّابُ يَكْتُبُونَ.",
+        "يَكْتُبُ الطَّالِبُونَ.",
+        "الطَّالِبُونَ يَكْتُبُونَ.",
+        "يَكْتُبُ الطَّلَبَةُ.",
+        "الطَّلَبَةُ يَكْتُبُونَ."
+      ],
       "explain": "Soit le verbe au singulier, puis le sujet {ar|يَكْتُبُ الطُّلَّابُ}, soit le nom d'abord, puis le verbe avec le pronom {ar|الطُّلَّابُ يَكْتُبُونَ}."
     }
   ]

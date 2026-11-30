@@ -40,12 +40,11 @@
     },
     {
       "id": "ajroumiya.l12.quiz#4",
-      "type": "true_false",
-      "statement": {
-        "fr": "Selon le professeur, un nom qui vient avant le verbe est le sujet de la phrase nominale, pas le sujet du verbe."
-      },
-      "answer": true,
-      "explain": "Oui : le sujet du verbe ne passe jamais avant son verbe. Dans {ar|زَيْدٌ يَكْتُبُ}, le sujet du verbe est un « il » caché."
+      "type": "question",
+      "prompt": { "fr": "Quel est le rôle de {ar|زَيْدٌ} dans {ar|زَيْدٌ جَاءَ.} ?" },
+      "choices": [ { "ar": "الْمُبْتَدَأُ" }, { "ar": "الْفَاعِلُ" }, { "ar": "نَائِبُ الْفَاعِلِ" } ],
+      "answer": 0,
+      "explain": "{ar|زَيْدٌ} vient avant le verbe : c'est le sujet de la phrase nominale. Le sujet du verbe {ar|جَاءَ} est le pronom caché « il »."
     },
     {
       "id": "ajroumiya.l12.quiz#5",
@@ -116,14 +115,14 @@
       "type": "fill_gap",
       "sentence": "{0} الطَّالِبَةُ إِلَى الْمَدْرَسَةِ.",
       "fr": "L'étudiante est allée à l'école.",
-      "gaps": [ { "answers": ["ذَهَبَتْ"] } ],
-      "options": ["ذَهَبَتْ", "ذَهَبَ", "ذَهَبْنَ"],
-      "explain": "Le sujet est une femme, juste après le verbe : le tāʾ du féminin est obligatoire, {ar|ذَهَبَتْ}. {ar|ذَهَبْنَ} contient déjà un pronom sujet."
+      "gaps": [ { "answers": ["ذَهَبَتِ"] } ],
+      "options": ["ذَهَبَتِ", "ذَهَبَ", "ذَهَبْنَ"],
+      "explain": "Le sujet est une femme, juste après le verbe : le tāʾ du féminin est obligatoire, {ar|ذَهَبَتِ} (avec la kasra, devant le mot à article). {ar|ذَهَبْنَ} contient déjà un pronom sujet."
     },
     {
       "id": "ajroumiya.l12.quiz#8",
       "type": "question",
-      "prompt": { "fr": "Quel est le sujet caché de {ar|اِكْتُبْ} ?" },
+      "prompt": { "fr": "Quel est le sujet caché de {ar|اُكْتُبْ} ?" },
       "choices": [ { "ar": "أَنْتَ" }, { "ar": "أَنَا" }, { "ar": "هُوَ" } ],
       "answer": 0,
       "explain": "L'impératif s'adresse à quelqu'un : le sujet caché est {ar|أَنْتَ}."
@@ -132,32 +131,26 @@
       "id": "ajroumiya.l12.quiz#9",
       "type": "order",
       "fr": "L'étudiant a ouvert la porte.",
-      "answers": [["فَتَحَ", "الطَّالِبُ", "الْبَابَ"]],
+      "answers": [["فَتَحَ", "الطَّالِبُ", "الْبَابَ"], ["الطَّالِبُ", "فَتَحَ", "الْبَابَ"]],
       "punctuation": ".",
-      "explain": "Le verbe, puis son sujet au nominatif, puis l'objet à l'accusatif."
+      "explain": "Le verbe, puis son sujet au nominatif, puis l'objet à l'accusatif. Si le nom passe avant, la phrase se traduit pareil, mais il est alors le sujet de la phrase nominale."
     },
     {
       "id": "ajroumiya.l12.quiz#10",
       "type": "true_false",
-      "statement": { "fr": "La phrase {ar|يَكْتُبُونَ الْقَوْمُ.} est fautive : le verbe y a deux sujets." },
-      "answer": true,
-      "explain": "Le wāw et le nūn de {ar|يَكْتُبُونَ} contiennent déjà le sujet « ils » ; le nom {ar|الْقَوْمُ} en ferait un second. On dit {ar|يَكْتُبُ الْقَوْمُ}."
+      "statement": { "fr": "Dans {ar|هِيَ تَكْتُبُ.}, le pronom {ar|هِيَ} est le sujet du verbe {ar|تَكْتُبُ}." },
+      "answer": false,
+      "explain": "Non : {ar|هِيَ} vient avant le verbe, c'est le sujet de la phrase nominale. Le sujet de {ar|تَكْتُبُ} est le pronom caché « elle »."
     },
     {
       "id": "ajroumiya.l12.quiz#11",
-      "type": "sort",
-      "categories": [ { "fr": "visible" }, { "fr": "caché" } ],
-      "cards": [
-        { "ar": "جَلَسْنَا", "category": 0 },
-        { "ar": "تَجْلِسِينَ", "category": 0 },
-        { "ar": "أَجْلِسُ", "category": 1 },
-        { "ar": "جَلَسَتْ", "category": 1 },
-        { "ar": "اِجْلِسْ", "category": 1 },
-        { "ar": "جَلَسَا", "category": 0 }
-      ],
-      "instruction": "Le sujet de ce verbe est-il visible ou caché ?",
-      "instructionAr": "أَضَمِيرُ فَاعِلِ هٰذَا الْفِعْلِ بَارِزٌ أَمْ مُسْتَتِرٌ؟",
-      "explain": "Visibles : {ar|نَا}, le yā' de {ar|تَجْلِسِينَ} et l'alif de {ar|جَلَسَا}. Cachés : {ar|أَنَا} ({ar|أَجْلِسُ}), {ar|هِيَ} ({ar|جَلَسَتْ}) et {ar|أَنْتَ} ({ar|اِجْلِسْ})."
+      "type": "spot",
+      "instruction": "Touche le verbe dont le sujet est caché.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي فَاعِلُهُ ضَمِيرٌ مُسْتَتِرٌ.",
+      "words": ["الطُّلَّابُ", "يَكْتُبُونَ", "وَالْأُسْتَاذُ", "يَكْتُبُ"],
+      "answers": [3],
+      "fr": "Les étudiants écrivent et le professeur écrit.",
+      "explain": "Le sujet de {ar|يَكْتُبُونَ} est le wāw, écrit dans le mot. {ar|وَالْأُسْتَاذُ} vient avant le verbe : le sujet de {ar|يَكْتُبُ} est un « il » caché."
     },
     {
       "id": "ajroumiya.l12.quiz#12",
