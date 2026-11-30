@@ -1,0 +1,102 @@
+{
+  "id": "ajroumiya.l13.grammar-8",
+  "type": "grammar",
+  "title": "Le substitut a les règles du sujet",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l13.grammar-8#1",
+      "type": "tip",
+      "title": "Trois règles qu'il reprend au sujet",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur dit que le substitut du sujet prend **toutes les règles du sujet**. Voici les trois premières, dans l'ordre de ses diapositives :"
+        },
+        {
+          "type": "resume",
+          "ar": "النَّائِبُ عَنِ الْفَاعِلِ يَأْخُذُ جَمِيعَ أَحْكَامِ الْفَاعِلِ.",
+          "fr": "Le substitut du sujet prend toutes les règles du sujet."
+        },
+        {
+          "type": "table",
+          "header": ["N°", "La règle, en arabe", "Ce qu'elle veut dire"],
+          "rows": [
+            ["1", "{ar|إِعْرَابُهُ فَيَكُونُ مَرْفُوعًا}", "il est au nominatif (ou à la place du nominatif)"],
+            ["2", "{ar|وُجُوبُ تَأَخُّرِهِ عَنِ الْفِعْلِ}", "il vient toujours après le verbe"],
+            [
+              "3",
+              "{ar|كَوْنُهُ عُمْدَةً فِي الْجُمْلَةِ، فَلَا بُدَّ مِنْ ذِكْرِهِ، وَإِنْ لَمْ يَظْهَرْ فَهُوَ مُسْتَتِرٌ}",
+              "c'est un pilier : on ne peut pas ne pas le dire ; si on ne le voit pas, c'est un pronom caché"
+            ]
+          ]
+        },
+        { "type": "example", "ar": "قُرِئَ الْقُرْآنُ.", "fr": "Le Coran a été lu." },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "La règle 2 est celle de l'école de Basra, comme pour le sujet du verbe : le substitut ne passe pas avant son verbe. Dans {ar|زَيْدٌ ضُرِبَ}, le mot {ar|زَيْدٌ} n'est pas le substitut : c'est le sujet de la phrase nominale, et le substitut du sujet de {ar|ضُرِبَ} est le pronom caché {ar|هُوَ}."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l13.grammar-8#2",
+      "type": "question",
+      "prompt": { "fr": "Où se trouve le substitut du sujet par rapport au verbe ?" },
+      "choices": [ { "fr": "après le verbe" }, { "fr": "avant le verbe" }, { "fr": "avant ou après, au choix" } ],
+      "answer": 0,
+      "explain": "C'est la règle 2 : {ar|وُجُوبُ تَأَخُّرِهِ عَنِ الْفِعْلِ}. Il vient après son verbe, comme le sujet."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-8#3",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|زَيْدٌ ضُرِبَ.}, le mot {ar|زَيْدٌ} est le substitut du sujet de {ar|ضُرِبَ}." },
+      "answer": false,
+      "explain": "Non : {ar|زَيْدٌ} vient avant le verbe, c'est le sujet de la phrase nominale. Le substitut du sujet de {ar|ضُرِبَ} est le pronom caché {ar|هُوَ}."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-8#4",
+      "type": "spot",
+      "instruction": "Touche le substitut du sujet.",
+      "instructionAr": "عَيِّنِ النَّائِبَ عَنِ الْفَاعِلِ.",
+      "words": ["يُقْرَأُ", "الْقُرْآنُ", "كُلَّ", "يَوْمٍ."],
+      "answers": [1],
+      "fr": "Le Coran est lu chaque jour.",
+      "explain": "{ar|يُقْرَأُ} est le verbe au passif ; {ar|الْقُرْآنُ}, au nominatif, est son substitut du sujet ; {ar|كُلَّ يَوْمٍ} dit quand."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-8#5",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|زَيْدٌ ضُرِبَ.}, quel est le substitut du sujet de {ar|ضُرِبَ} ?" },
+      "choices": [ { "fr": "le pronom caché {ar|هُوَ}" }, { "fr": "le mot {ar|زَيْدٌ}" }, { "fr": "il n'y en a pas" } ],
+      "answer": 0,
+      "explain": "Un verbe au passif a toujours son substitut (règle 3). Quand on ne le voit pas, c'est un pronom caché : ici {ar|هُوَ}, qui renvoie à {ar|زَيْدٌ}."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-8#6",
+      "type": "fill_gap",
+      "sentence": "{0} الْقُرْآنُ.",
+      "fr": "Le Coran a été lu.",
+      "gaps": [ { "answers": ["قُرِئَ"] } ],
+      "options": ["قُرِئَ", "يَقْرَأُ", "قَارِئٌ"],
+      "explain": "Le substitut est {ar|الْقُرْآنُ} : le verbe est au passif, {ar|قُرِئَ}. {ar|يَقْرَأُ} est à l'actif et {ar|قَارِئٌ} est un participe actif."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-8#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le Coran a été lu.",
+      "answers": ["قُرِئَ الْقُرْآنُ.", "الْقُرْآنُ قُرِئَ."],
+      "explain": "Le verbe au passif {ar|قُرِئَ}, puis le substitut {ar|الْقُرْآنُ} au nominatif. (La saisie ne contrôle pas les voyelles : le verbe est bien {ar|قُرِئَ}.)"
+    },
+    {
+      "id": "ajroumiya.l13.grammar-8#8",
+      "type": "order",
+      "fr": "Le Coran a été lu à la mosquée.",
+      "answers": [["قُرِئَ", "الْقُرْآنُ", "فِي", "الْمَسْجِدِ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le substitut au nominatif, puis le lieu."
+    }
+  ]
+}

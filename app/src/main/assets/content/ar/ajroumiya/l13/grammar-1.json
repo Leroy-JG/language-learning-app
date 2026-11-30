@@ -1,0 +1,124 @@
+{
+  "id": "ajroumiya.l13.grammar-1",
+  "type": "grammar",
+  "title": "Quand le sujet disparaît",
+  "icon": "pen",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l13.grammar-1#1",
+      "type": "tip",
+      "title": "L'ordre de base, et ce qui est indispensable",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Avec un verbe transitif, la phrase de base a trois éléments, dans cet ordre : le verbe, le sujet, puis le complément d'objet."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Le sujet", "Le complément d'objet"],
+          "rows": [["{ar|كَتَبَ}", "{ar|زَيْدٌ}", "{ar|الدَّرْسَ}"]]
+        },
+        { "type": "example", "ar": "كَتَبَ زَيْدٌ الدَّرْسَ.", "fr": "Zayd a écrit la leçon." },
+        {
+          "type": "paragraph",
+          "text": "Le verbe et le sujet sont les piliers de la phrase : on ne peut pas les enlever. Le professeur les appelle {ar|عُمْدَةٌ}. Le complément d'objet est un {ar|فَضْلَةٌ} : un complément qu'on peut retirer sans que la phrase perde ses piliers."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur le dit ainsi : les mots d'une phrase sont soit des piliers ({ar|لَا بُدَّ مِنْ ذِكْرِهَا}, « on ne peut pas ne pas les dire »), soit des compléments qu'on peut supprimer ({ar|يَجُوزُ حَذْفُهَا}). Retirer un complément peut changer le sens, mais pas la structure de la phrase."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l13.grammar-1#2", "type": "present", "item": "w:umda" },
+    {
+      "id": "ajroumiya.l13.grammar-1#3",
+      "type": "question",
+      "prompt": {
+        "fr": "Dans {ar|كَتَبَ زَيْدٌ الدَّرْسَ.}, quel mot est un complément qu'on peut retirer (un {ar|فَضْلَةٌ}) ?"
+      },
+      "choices": [ { "ar": "كَتَبَ" }, { "ar": "زَيْدٌ" }, { "ar": "الدَّرْسَ" } ],
+      "answer": 2,
+      "explain": "{ar|كَتَبَ} (le verbe) et {ar|زَيْدٌ} (le sujet) sont les piliers. {ar|الدَّرْسَ} est le complément d'objet : on peut l'enlever."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-1#4",
+      "type": "sort",
+      "categories": [ { "fr": "un pilier" }, { "fr": "un complément qu'on peut retirer" } ],
+      "cards": [
+        { "fr": "le verbe", "category": 0 },
+        { "fr": "le sujet du verbe", "category": 0 },
+        { "fr": "le complément d'objet", "category": 1 },
+        { "fr": "le deuxième complément d'objet d'un verbe comme {ar|أَعْطَى}", "category": 1 }
+      ],
+      "instruction": "Pilier ou complément ?",
+      "explain": "Le verbe et le sujet sont les deux piliers ; tout complément d'objet peut être retiré."
+    },
+    { "id": "ajroumiya.l13.grammar-1#5", "type": "present", "item": "w:gharad" },
+    {
+      "id": "ajroumiya.l13.grammar-1#6",
+      "type": "tip",
+      "title": "Le locuteur peut supprimer le sujet",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand le locuteur a une raison de ne pas nommer le sujet, il le supprime et se contente de dire le verbe et le complément d'objet :"
+        },
+        {
+          "type": "resume",
+          "ar": "وَقَدْ يَحْذِفُ الْمُتَكَلِّمُ الْفَاعِلَ لِغَرَضٍ، وَيَكْتَفِي بِذِكْرِ الْفِعْلِ وَالْمَفْعُولِ بِهِ.",
+          "fr": "Le locuteur peut supprimer le sujet pour une raison, et se contenter de dire le verbe et le complément d'objet."
+        },
+        {
+          "type": "table",
+          "header": ["Avec le sujet", "Sans le sujet"],
+          "rows": [["{ar|كَتَبَ زَيْدٌ الدَّرْسَ.}", "{ar|كُتِبَ الدَّرْسُ.}"]]
+        },
+        {
+          "type": "paragraph",
+          "text": "Le verbe a changé de forme ({ar|كَتَبَ} devient {ar|كُتِبَ}), et le complément d'objet a changé de cas ({ar|الدَّرْسَ} devient {ar|الدَّرْسُ}) : c'est lui qui joue maintenant le rôle du sujet. On voit cela en détail plus loin."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "{ar|كُتِبَ الدَّرْسُ} se traduit « la leçon a été écrite » : le français dit le passif, sans dire qui a écrit."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l13.grammar-1#7",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|كُتِبَ الدَّرْسُ.}, on ne dit pas qui a écrit la leçon." },
+      "answer": true,
+      "explain": "Oui : le sujet a été supprimé. Il ne reste que le verbe et l'objet."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-1#8",
+      "type": "spot",
+      "instruction": "Touche le complément d'objet.",
+      "instructionAr": "عَيِّنِ الْمَفْعُولَ بِهِ.",
+      "words": ["أَكَلَ", "الْوَلَدُ", "الْخُبْزَ."],
+      "answers": [2],
+      "fr": "Le garçon a mangé le pain.",
+      "explain": "{ar|أَكَلَ} est le verbe, {ar|الْوَلَدُ} le sujet, {ar|الْخُبْزَ} le complément d'objet (à l'accusatif)."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-1#9",
+      "type": "fill_gap",
+      "sentence": "كُتِبَ {0}.",
+      "fr": "La leçon a été écrite.",
+      "gaps": [ { "answers": ["الدَّرْسُ"] } ],
+      "options": ["الدَّرْسُ", "زَيْدٌ", "يَكْتُبُ"],
+      "explain": "Après {ar|كُتِبَ}, on met le complément d'objet de la phrase de départ, devenu le substitut du sujet : {ar|الدَّرْسُ} (la leçon)."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-1#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le pain a été mangé.",
+      "answers": ["أُكِلَ الْخُبْزُ.", "الْخُبْزُ أُكِلَ."],
+      "explain": "Le verbe au passif {ar|أُكِلَ}, puis {ar|الْخُبْزُ} au nominatif. (La saisie ne contrôle pas les voyelles : le verbe est bien {ar|أُكِلَ}, pas {ar|أَكَلَ}.)"
+    }
+  ]
+}

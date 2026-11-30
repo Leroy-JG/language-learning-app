@@ -1,0 +1,474 @@
+{
+  "id": "ajroumiya.l13.grammar-4",
+  "type": "grammar",
+  "title": "Les trois changements",
+  "icon": "pen",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l13.grammar-4#1",
+      "type": "tip",
+      "title": "Trois choses changent",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand on met le verbe au passif, trois choses se produisent. Le professeur les donne dans cet ordre :"
+        },
+        {
+          "type": "resume",
+          "ar": "تَحْدُثُ عِنْدَ بِنَاءِ الْفِعْلِ لِلْمَجْهُولِ ثَلَاثَةُ أُمُورٍ: حَذْفُ الْفَاعِلِ، وَقِيَامُ الْمَفْعُولِ بِهِ مَقَامَ الْفَاعِلِ وَأَخْذُ حُكْمِهِ، وَتَغْيِيرُ صُورَةِ الْفِعْلِ.",
+          "fr": "Trois choses se produisent quand on met le verbe au passif : le sujet est supprimé ; l'objet se tient à la place du sujet et prend sa règle ; la forme du verbe change."
+        },
+        {
+          "type": "compare",
+          "title": "Les trois changements d'un coup",
+          "rows": [
+            {
+              "from": { "ar": "كَتَبَ زَيْدٌ الدَّرْسَ.", "fr": "Zayd a écrit la leçon." },
+              "to": { "ar": "كُتِبَ الدَّرْسُ.", "fr": "La leçon a été écrite." }
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "header": ["Le changement", "Dans {ar|كَتَبَ زَيْدٌ الدَّرْسَ} → {ar|كُتِبَ الدَّرْسُ}"],
+          "rows": [
+            ["1. le sujet est supprimé", "{ar|زَيْدٌ} disparaît"],
+            [
+              "2. l'objet prend la place et la règle du sujet",
+              "{ar|الدَّرْسَ} (accusatif) devient {ar|الدَّرْسُ} (nominatif)"
+            ],
+            ["3. la forme du verbe change", "{ar|كَتَبَ} devient {ar|كُتِبَ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "« Prendre la règle du sujet » ({ar|أَخْذُ حُكْمِهِ}) : le substitut est au nominatif, il vient après le verbe, et le verbe s'accorde avec lui. Ces règles font l'objet de la leçon suivante."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l13.grammar-4#2",
+      "type": "question",
+      "prompt": {
+        "fr": "Quand on passe de {ar|كَتَبَ زَيْدٌ الدَّرْسَ} à {ar|كُتِبَ الدَّرْسُ}, que devient le complément d'objet {ar|الدَّرْسَ} ?"
+      },
+      "choices": [
+        { "fr": "il prend la place du sujet et passe au nominatif" },
+        { "fr": "il reste à l'accusatif" },
+        { "fr": "il est supprimé avec le sujet" }
+      ],
+      "answer": 0,
+      "explain": "C'est le deuxième changement : l'objet se tient à la place du sujet et prend sa règle, donc le nominatif."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-4#3",
+      "type": "sort",
+      "categories": [ { "fr": "il est supprimé" }, { "fr": "il change de cas" }, { "fr": "il change de forme" } ],
+      "cards": [
+        { "fr": "le sujet {ar|زَيْدٌ} (de {ar|كَتَبَ زَيْدٌ الدَّرْسَ})", "category": 0 },
+        { "fr": "l'objet {ar|الدَّرْسَ}", "category": 1 },
+        { "fr": "le verbe {ar|كَتَبَ}", "category": 2 },
+        { "fr": "le sujet {ar|الْوَلَدُ} (de {ar|أَكَلَ الْوَلَدُ الْخُبْزَ})", "category": 0 },
+        { "fr": "l'objet {ar|الْخُبْزَ}", "category": 1 },
+        { "fr": "le verbe {ar|أَكَلَ}", "category": 2 }
+      ],
+      "instruction": "Que devient chaque mot ?",
+      "explain": "Le sujet disparaît ; l'objet devient le substitut du sujet (accusatif, puis nominatif) ; le verbe passe au passif."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-4#4",
+      "type": "tip",
+      "title": "Le professeur analyse la phrase avant et après",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour bien voir les trois changements, le professeur analyse chaque phrase deux fois : à l'actif, puis au passif. Voici sa phrase avec {ar|أَكَلَ} ; deux écrans d'analyse la reprennent, puis deux autres avec {ar|ضَرَبَ}."
+        },
+        {
+          "type": "table",
+          "header": ["Le mot", "À l'actif : {ar|أَكَلَ زَيْدٌ الْخُبْزَ}", "Au passif : {ar|أُكِلَ الْخُبْزُ}"],
+          "rows": [
+            ["{ar|أَكَلَ} / {ar|أُكِلَ}", "verbe du passé, à l'actif", "verbe du passé, au passif"],
+            ["{ar|زَيْدٌ}", "sujet du verbe, au nominatif", "(supprimé)"],
+            [
+              "{ar|الْخُبْزَ} / {ar|الْخُبْزُ}",
+              "complément d'objet, à l'accusatif (fatha)",
+              "substitut du sujet, au nominatif (damma)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l13.grammar-4#5",
+      "type": "analysis",
+      "words": ["أَكَلَ", "زَيْدٌ", "الْخُبْزَ."],
+      "fr": "Zayd a mangé le pain.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "الْفِعْلُ", "fr": "le verbe" },
+              "choices": [
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْبِنَاءُ", "fr": "la voix" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ لِلْمَجْهُولِ", "fr": "au passif" },
+                { "ar": "مَبْنِيٌّ لِلْمَعْلُومِ", "fr": "à l'actif" }
+              ],
+              "answer": 1
+            }
+          ],
+          "fr": "{ar|أَكَلَ} : verbe du passé, à l'actif."
+        },
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "نَائِبٌ عَنِ الْفَاعِلِ", "fr": "substitut du sujet" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|زَيْدٌ} : sujet du verbe, au nominatif ; la marque de son nominatif est la damma apparente."
+        },
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "نَائِبٌ عَنِ الْفَاعِلِ", "fr": "substitut du sujet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْخُبْزَ} : complément d'objet, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l13.grammar-4#6",
+      "type": "analysis",
+      "words": ["أُكِلَ", "الْخُبْزُ."],
+      "fr": "Le pain a été mangé.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "الْفِعْلُ", "fr": "le verbe" },
+              "choices": [
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْبِنَاءُ", "fr": "la voix" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ لِلْمَجْهُولِ", "fr": "au passif" },
+                { "ar": "مَبْنِيٌّ لِلْمَعْلُومِ", "fr": "à l'actif" }
+              ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|أُكِلَ} : verbe du passé, au passif."
+        },
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "نَائِبٌ عَنِ الْفَاعِلِ", "fr": "substitut du sujet" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْخُبْزُ} : substitut du sujet, au nominatif ; la marque de son nominatif est la damma apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l13.grammar-4#7",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|أُكِلَ الْخُبْزُ.}, {ar|الْخُبْزُ} est le sujet du verbe." },
+      "answer": false,
+      "explain": "Non : c'est le substitut du sujet. Il n'y a plus de sujet : {ar|زَيْدٌ} a été supprimé."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-4#8",
+      "type": "analysis",
+      "words": ["ضَرَبَ", "زَيْدٌ", "يَاسِرًا."],
+      "fr": "Zayd a frappé Yāsir.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "الْفِعْلُ", "fr": "le verbe" },
+              "choices": [
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْبِنَاءُ", "fr": "la voix" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ لِلْمَجْهُولِ", "fr": "au passif" },
+                { "ar": "مَبْنِيٌّ لِلْمَعْلُومِ", "fr": "à l'actif" }
+              ],
+              "answer": 1
+            }
+          ],
+          "fr": "{ar|ضَرَبَ} : verbe du passé, à l'actif."
+        },
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "نَائِبٌ عَنِ الْفَاعِلِ", "fr": "substitut du sujet" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|زَيْدٌ} : sujet du verbe, au nominatif ; la marque de son nominatif est la damma apparente."
+        },
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "نَائِبٌ عَنِ الْفَاعِلِ", "fr": "substitut du sujet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|يَاسِرًا} : complément d'objet, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l13.grammar-4#9",
+      "type": "analysis",
+      "words": ["ضُرِبَ", "يَاسِرٌ."],
+      "fr": "Yāsir a été frappé.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "الْفِعْلُ", "fr": "le verbe" },
+              "choices": [
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْبِنَاءُ", "fr": "la voix" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ لِلْمَجْهُولِ", "fr": "au passif" },
+                { "ar": "مَبْنِيٌّ لِلْمَعْلُومِ", "fr": "à l'actif" }
+              ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|ضُرِبَ} : verbe du passé, au passif."
+        },
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "نَائِبٌ عَنِ الْفَاعِلِ", "fr": "substitut du sujet" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|يَاسِرٌ} : substitut du sujet, au nominatif ; la marque de son nominatif est la damma apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l13.grammar-4#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Yāsir a été frappé.",
+      "answers": ["ضُرِبَ يَاسِرٌ.", "يَاسِرٌ ضُرِبَ."],
+      "explain": "Le verbe au passif {ar|ضُرِبَ}, puis le substitut {ar|يَاسِرٌ} au nominatif. (La saisie ne contrôle pas les voyelles : le verbe est bien {ar|ضُرِبَ}.)"
+    }
+  ]
+}

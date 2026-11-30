@@ -1,0 +1,152 @@
+{
+  "id": "ajroumiya.l13.grammar-9",
+  "type": "grammar",
+  "title": "Le tāʾ, le duel, le pluriel, un seul substitut",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l13.grammar-9#1",
+      "type": "tip",
+      "title": "Règle 4 : le tāʾ du féminin",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand le substitut du sujet est féminin, le verbe prend le tāʾ du féminin, comme avec le sujet :"
+        },
+        {
+          "type": "resume",
+          "ar": "وَإِلْحَاقِ تَاءِ التَّأْنِيثِ بِالْفِعْلِ إِذَا كَانَ النَّائِبُ مُؤَنَّثًا.",
+          "fr": "Et d'ajouter le tāʾ du féminin au verbe quand le substitut est féminin."
+        },
+        {
+          "type": "table",
+          "header": ["Le substitut", "Le verbe", "Sens"],
+          "rows": [
+            ["un féminin réel : {ar|هِنْدٌ}", "{ar|ضُرِبَتْ هِنْدٌ.}", "Hind a été frappée."],
+            ["un féminin figuré : {ar|سَيَّارَتِي}", "{ar|سُرِقَتْ سَيَّارَتِي.}", "Ma voiture a été volée."]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Les conditions sont celles du chapitre précédent. Le tāʾ est obligatoire avec une femme au singulier placée juste après le verbe, et avec un pronom qui renvoie à un féminin ; il est permis avec un féminin figuré écrit après le verbe. Devant l'article, le tāʾ sans voyelle prend une kasra : {ar|فُتِحَتِ الْمَدْرَسَةُ}."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l13.grammar-9#2",
+      "type": "fill_gap",
+      "sentence": "{0} هِنْدٌ.",
+      "fr": "Hind a été frappée.",
+      "gaps": [ { "answers": ["ضُرِبَتْ"] } ],
+      "options": ["ضُرِبَتْ", "ضُرِبَ", "ضُرِبُوا"],
+      "explain": "{ar|هِنْدٌ} est une femme, juste après le verbe : le tāʾ du féminin est obligatoire, {ar|ضُرِبَتْ}. {ar|ضُرِبُوا} contient déjà un pronom pluriel."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-9#3",
+      "type": "true_false",
+      "statement": { "fr": "On peut dire {ar|ضُرِبَ هِنْدٌ.} pour « Hind a été frappée »." },
+      "answer": false,
+      "explain": "Non : {ar|هِنْدٌ} est une femme, juste après le verbe : le tāʾ est obligatoire, {ar|ضُرِبَتْ هِنْدٌ}."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-9#4",
+      "type": "tip",
+      "title": "Règle 5 : le verbe reste au singulier",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand le substitut est un nom apparent au duel ou au pluriel, le verbe ne prend pas de pronom : il reste au singulier, comme pour le sujet."
+        },
+        {
+          "type": "resume",
+          "ar": "وَتَجْرِيدِ الْفِعْلِ مِنْ ضَمَائِرِ الرَّفْعِ إِذَا كَانَ النَّائِبُ اسْمًا ظَاهِرًا جَمْعًا أَوْ مُثَنًّى.",
+          "fr": "Et de dépouiller le verbe des pronoms du nominatif quand le substitut est un nom apparent, au pluriel ou au duel."
+        },
+        {
+          "type": "table",
+          "header": ["Le substitut", "Juste", "Faux"],
+          "rows": [
+            ["un duel : {ar|الطَّالِبَانِ}", "{ar|ضُرِبَ الطَّالِبَانِ.}", "{ar|ضُرِبَا الطَّالِبَانِ.}"],
+            ["un pluriel : {ar|الطُّلَّابُ}", "{ar|ضُرِبَ الطُّلَّابُ.}", "{ar|ضُرِبُوا الطُّلَّابُ.}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur le dit avec ses deux exemples : {ar|ضُرِبَ الطَّالِبَانِ} et {ar|ضُرِبَ الطُّلَّابُ}. Le mot du livre est {ar|تَجْرِيدٌ} : « dépouiller » le verbe de ses pronoms. Quelques anciens parlers arabes disaient autrement ; l'arabe standard suit la règle du professeur."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l13.grammar-9#5",
+      "type": "order",
+      "fr": "Les deux étudiants ont été frappés hier.",
+      "answers": [["ضُرِبَ", "الطَّالِبَانِ", "أَمْسِ"]],
+      "punctuation": ".",
+      "explain": "Le verbe reste au singulier, {ar|ضُرِبَ} ; le substitut au duel suit, au nominatif."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-9#6",
+      "type": "question",
+      "prompt": { "ar": "أَيُّ جُمْلَةٍ صَحِيحَةٌ؟" },
+      "choices": [ { "ar": "ضُرِبَ الطَّالِبَانِ" }, { "ar": "ضُرِبَا الطَّالِبَانِ" }, { "ar": "ضُرِبُوا الطَّالِبَانِ" } ],
+      "answer": 0,
+      "hint": "Quelle phrase est juste ?",
+      "explain": "Devant un duel apparent, le verbe n'a pas de pronom : {ar|ضُرِبَ الطَّالِبَانِ}."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-9#7",
+      "type": "tip",
+      "title": "Règle 6 : un seul substitut",
+      "blocks": [
+        { "type": "paragraph", "text": "Le dernier point de la liste du professeur :" },
+        {
+          "type": "resume",
+          "ar": "لَا يَكُونُ لِلْفِعْلِ الْمَبْنِيِّ لِلْمَجْهُولِ إِلَّا نَائِبٌ عَنِ الْفَاعِلِ وَاحِدٌ.",
+          "fr": "Le verbe au passif n'a qu'un seul substitut du sujet."
+        },
+        {
+          "type": "compare",
+          "title": "Un verbe à deux compléments d'objet",
+          "rows": [
+            {
+              "from": { "ar": "أَعْطَى زَيْدٌ عَمْرًا كِتَابًا.", "fr": "Zayd a donné un livre à ʿAmr." },
+              "to": { "ar": "أُعْطِيَ عَمْرٌو كِتَابًا.", "fr": "On a donné un livre à ʿAmr." }
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "{ar|أَعْطَى} avait deux compléments d'objet. Au passif, un seul devient le substitut du sujet ({ar|عَمْرٌو}, au nominatif) ; l'autre ({ar|كِتَابًا}) reste complément d'objet, à l'accusatif."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l13.grammar-9#8",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|أُعْطِيَ عَمْرٌو كِتَابًا.}, combien y a-t-il de substituts du sujet ?" },
+      "choices": [ { "fr": "un seul : {ar|عَمْرٌو}" }, { "fr": "deux : {ar|عَمْرٌو} et {ar|كِتَابًا}" }, { "fr": "aucun" } ],
+      "answer": 0,
+      "explain": "Un verbe au passif n'a qu'un substitut du sujet. {ar|كِتَابًا} reste à l'accusatif : c'est un complément d'objet."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-9#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Hind a été frappée.",
+      "answers": ["ضُرِبَتْ هِنْدٌ.", "هِنْدٌ ضُرِبَتْ."],
+      "explain": "Le tāʾ du féminin est obligatoire : {ar|ضُرِبَتْ هِنْدٌ}. Si {ar|هِنْدٌ} passe avant, le substitut est le pronom caché « elle »."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-9#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les deux étudiants ont été frappés.",
+      "answers": ["ضُرِبَ الطَّالِبَانِ.", "الطَّالِبَانِ ضُرِبَا."],
+      "explain": "Le verbe reste au singulier devant le duel : {ar|ضُرِبَ الطَّالِبَانِ}. Si {ar|الطَّالِبَانِ} passe avant, le substitut est l'alif collé au verbe (le pronom du duel) : {ar|الطَّالِبَانِ ضُرِبَا}."
+    }
+  ]
+}

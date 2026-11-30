@@ -1,0 +1,140 @@
+{
+  "id": "ajroumiya.l13.grammar-10",
+  "type": "grammar",
+  "title": "Le substitut : apparent ou pronom",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    { "id": "ajroumiya.l13.grammar-10#1", "type": "present", "item": "p:naib-qismayn" },
+    {
+      "id": "ajroumiya.l13.grammar-10#2",
+      "type": "tip",
+      "title": "Deux sortes, comme le sujet",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le substitut du sujet se range comme le sujet du verbe. Le professeur le dit, puis rappelle ses deux définitions :"
+        },
+        {
+          "type": "resume",
+          "ar": "يَنْقَسِمُ النَّائِبُ عَنِ الْفَاعِلِ كَمَا يَنْقَسِمُ الْفَاعِلُ إِلَى قِسْمَيْنِ اثْنَيْنِ: ظَاهِرٍ وَمُضْمَرٍ.",
+          "fr": "Le substitut du sujet se divise, comme le sujet, en deux sortes : l'apparent et le pronom."
+        },
+        {
+          "type": "rappel",
+          "ar": "الظَّاهِرُ: هُوَ الَّذِي يَظْهَرُ مَعْنَاهُ بِنَفْسِهِ.",
+          "fr": "L'apparent : celui dont le sens apparaît de lui-même."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْمُضْمَرُ أَوِ الضَّمِيرُ: اسْمٌ مَبْنِيٌّ يَدُلُّ عَلَى مُتَكَلِّمٍ أَوْ مُخَاطَبٍ أَوْ غَائِبٍ.",
+          "fr": "Le pronom : un nom invariable qui désigne celui qui parle, celui à qui l'on parle ou celui dont on parle."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l13.grammar-10#3",
+      "type": "tip",
+      "title": "Son schéma : quatre cases",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Chaque sorte se divise encore en deux, et le professeur donne un exemple de chaque case :"
+        },
+        {
+          "type": "table",
+          "header": ["La sorte", "La case", "L'exemple du professeur", "Sens"],
+          "rows": [
+            [
+              "le nom apparent",
+              "{ar|صَرِيحٌ} (un nom véritable)",
+              "{ar|كُتِبَ الدَّرْسُ.}",
+              "La leçon a été écrite."
+            ],
+            [
+              "le nom apparent",
+              "{ar|مُؤَوَّلٌ} (un nom reconstitué)",
+              "{ar|قُضِيَ أَنْ يُفْلِحَ زَيْدٌ.}",
+              "Il a été décrété que Zayd réussisse."
+            ],
+            [
+              "le pronom",
+              "{ar|بَارِزٌ} (visible)",
+              "{ar|ضُرِبْتَ.}, {ar|ضُرِبُوا.}",
+              "Tu as été frappé. ; Ils ont été frappés."
+            ],
+            ["le pronom", "{ar|مُسْتَتِرٌ} (caché)", "{ar|زَيْدٌ ضُرِبَ (هُوَ).}", "Zayd a été frappé."]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans {ar|قُضِيَ أَنْ يُفْلِحَ زَيْدٌ}, le substitut est le groupe {ar|أَنْ يُفْلِحَ زَيْدٌ}, un maṣdar reconstitué ({ar|الْمَصْدَرُ الْمُؤَوَّلُ}, vu au tome 3) : il vaut {ar|فَلَاحُ زَيْدٍ}, « la réussite de Zayd ». Il tient la place d'un nom au nominatif."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l13.grammar-10#4",
+      "type": "sort",
+      "categories": [ { "fr": "un nom apparent" }, { "fr": "un pronom" } ],
+      "cards": [
+        { "fr": "{ar|زَيْدٌ} dans {ar|ضُرِبَ زَيْدٌ}", "category": 0 },
+        { "fr": "le tāʾ de {ar|ضُرِبْتُ}", "category": 1 },
+        { "fr": "{ar|الدَّرْسُ} dans {ar|كُتِبَ الدَّرْسُ}", "category": 0 },
+        { "fr": "le wāw de {ar|ضُرِبُوا}", "category": 1 }
+      ],
+      "instruction": "Apparent ou pronom ?",
+      "explain": "Le tāʾ et le wāw collés au verbe sont des pronoms ; {ar|زَيْدٌ} et {ar|الدَّرْسُ} sont des noms écrits dans la phrase."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-10#5",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|ضُرِبْتُ.}, qui est le substitut du sujet ?" },
+      "choices": [
+        { "fr": "le pronom {ar|تُ}, collé au verbe" },
+        { "fr": "un nom apparent" },
+        { "fr": "le pronom caché {ar|هُوَ}" }
+      ],
+      "answer": 0,
+      "explain": "Le {ar|تُ} est un pronom visible : c'est le substitut du sujet de {ar|ضُرِبَ}. Il désigne celui qui parle."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-10#6",
+      "type": "question",
+      "prompt": { "ar": "مَا نَوْعُ النَّائِبِ فِي: كُتِبَ الدَّرْسُ؟" },
+      "choices": [ { "ar": "اسْمٌ ظَاهِرٌ صَرِيحٌ" }, { "ar": "اسْمٌ ظَاهِرٌ مُؤَوَّلٌ" }, { "ar": "ضَمِيرٌ بَارِزٌ" } ],
+      "answer": 0,
+      "hint": "De quelle sorte est le substitut dans : {ar|كُتِبَ الدَّرْسُ} ?",
+      "explain": "{ar|الدَّرْسُ} est un nom véritable, écrit dans la phrase : un nom apparent « sans détour »."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-10#7",
+      "type": "true_false",
+      "statement": { "fr": "Le groupe {ar|أَنْ يُفْلِحَ زَيْدٌ} peut être le substitut du sujet : c'est un maṣdar reconstitué." },
+      "answer": true,
+      "explain": "Oui : dans {ar|قُضِيَ أَنْ يُفْلِحَ زَيْدٌ}, c'est le nom apparent « reconstitué ». Il tient la place d'un nom au nominatif."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-10#8",
+      "type": "sort",
+      "categories": [ { "fr": "le substitut est visible" }, { "fr": "le substitut est caché" } ],
+      "cards": [
+        { "ar": "ضُرِبُوا", "category": 0 },
+        { "ar": "زَيْدٌ ضُرِبَ", "category": 1 },
+        { "ar": "ضُرِبْنَا", "category": 0 },
+        { "ar": "هِنْدٌ ضُرِبَتْ", "category": 1 }
+      ],
+      "instruction": "Visible ou caché ?",
+      "explain": "Visible : le pronom est collé au verbe (le wāw, {ar|نَا}). Caché : le verbe n'a pas de pronom collé ; le substitut est « il » ou « elle »."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-10#9",
+      "type": "question",
+      "prompt": { "ar": "مَا نَوْعُ النَّائِبِ فِي: زَيْدٌ ضُرِبَ؟" },
+      "choices": [ { "ar": "ضَمِيرٌ مُسْتَتِرٌ" }, { "ar": "ضَمِيرٌ بَارِزٌ" }, { "ar": "اسْمٌ ظَاهِرٌ" } ],
+      "answer": 0,
+      "hint": "De quelle sorte est le substitut du verbe dans : {ar|زَيْدٌ ضُرِبَ} ?",
+      "explain": "{ar|زَيْدٌ} est avant le verbe : le substitut de {ar|ضُرِبَ} est le pronom caché {ar|هُوَ}."
+    }
+  ]
+}

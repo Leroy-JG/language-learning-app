@@ -1,0 +1,142 @@
+{
+  "id": "ajroumiya.l13.grammar-12",
+  "type": "grammar",
+  "title": "Les douze pronoms et les tableaux",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l13.grammar-12#1",
+      "type": "tip",
+      "title": "Le passé : les douze du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Les douze pronoms que cite le livre sont les pronoms du chapitre précédent, collés à un verbe au passif. Voici le tableau du professeur, personne par personne :"
+        },
+        {
+          "type": "table",
+          "header": ["Le pronom", "Le verbe au passé passif", "Le substitut du sujet"],
+          "rows": [
+            ["{ar|أَنَا}", "{ar|ضُرِبْتُ}", "le tāʾ {ar|تُ}"],
+            ["{ar|نَحْنُ}", "{ar|ضُرِبْنَا}", "le nā {ar|نَا}"],
+            ["{ar|أَنْتَ}", "{ar|ضُرِبْتَ}", "le tāʾ {ar|تَ}"],
+            ["{ar|أَنْتِ}", "{ar|ضُرِبْتِ}", "le tāʾ {ar|تِ}"],
+            ["{ar|أَنْتُمَا}", "{ar|ضُرِبْتُمَا}", "{ar|تُمَا}"],
+            ["{ar|أَنْتُمْ}", "{ar|ضُرِبْتُمْ}", "{ar|تُمْ}"],
+            ["{ar|أَنْتُنَّ}", "{ar|ضُرِبْتُنَّ}", "{ar|تُنَّ}"],
+            ["{ar|هُوَ}", "{ar|ضُرِبَ}", "le pronom caché {ar|هُوَ}"],
+            ["{ar|هِيَ}", "{ar|ضُرِبَتْ}", "le pronom caché {ar|هِيَ} (le tāʾ marque le féminin)"],
+            ["{ar|هُمَا} (deux hommes)", "{ar|ضُرِبَا}", "l'alif du duel"],
+            ["{ar|هُمْ}", "{ar|ضُرِبُوا}", "le wāw du pluriel"],
+            ["{ar|هُنَّ}", "{ar|ضُرِبْنَ}", "le nūn du féminin pluriel"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "La forme du féminin duel, {ar|ضُرِبَتَا}, n'est pas dans le livre : il en donne douze, comme pour le sujet. Dans {ar|ضُرِبَتْ}, le tāʾ final n'est pas le pronom : c'est la marque du féminin, et le substitut est « elle », caché."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l13.grammar-12#2",
+      "type": "sort",
+      "categories": [ { "fr": "le substitut est visible" }, { "fr": "le substitut est caché" } ],
+      "cards": [
+        { "ar": "ضُرِبْنَا", "category": 0 },
+        { "ar": "ضُرِبَتْ", "category": 1 },
+        { "ar": "ضُرِبُوا", "category": 0 },
+        { "ar": "ضُرِبَ", "category": 1 },
+        { "ar": "ضُرِبْتُمْ", "category": 0 },
+        { "ar": "ضُرِبَا", "category": 0 }
+      ],
+      "instruction": "Le substitut est-il visible ou caché ?",
+      "explain": "Visible : {ar|نَا}, le wāw, {ar|تُمْ}, l'alif du duel. Caché : {ar|ضُرِبَ} (« il ») et {ar|ضُرِبَتْ} (« elle »)."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-12#3",
+      "type": "tip",
+      "title": "Le présent",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au présent passif, les pronoms visibles sont les mêmes qu'au chapitre précédent : l'alif du duel, le wāw du pluriel, le yā' de « toi » (féminin), le nūn du féminin pluriel. Les autres personnes sont cachées."
+        },
+        {
+          "type": "table",
+          "header": ["Le pronom", "Le verbe au présent passif", "Le substitut du sujet"],
+          "rows": [
+            ["{ar|أَنَا}", "{ar|أُضْرَبُ}", "caché"],
+            ["{ar|نَحْنُ}", "{ar|نُضْرَبُ}", "caché"],
+            ["{ar|أَنْتَ}", "{ar|تُضْرَبُ}", "caché"],
+            ["{ar|أَنْتِ}", "{ar|تُضْرَبِينَ}", "le yā'"],
+            ["{ar|أَنْتُمَا}", "{ar|تُضْرَبَانِ}", "l'alif"],
+            ["{ar|أَنْتُمْ}", "{ar|تُضْرَبُونَ}", "le wāw"],
+            ["{ar|أَنْتُنَّ}", "{ar|تُضْرَبْنَ}", "le nūn"],
+            ["{ar|هُوَ}", "{ar|يُضْرَبُ}", "caché"],
+            ["{ar|هِيَ}", "{ar|تُضْرَبُ}", "caché"],
+            ["{ar|هُمَا} (deux hommes)", "{ar|يُضْرَبَانِ}", "l'alif"],
+            ["{ar|هُمَا} (deux femmes)", "{ar|تُضْرَبَانِ}", "l'alif"],
+            ["{ar|هُمْ}", "{ar|يُضْرَبُونَ}", "le wāw"],
+            ["{ar|هُنَّ}", "{ar|يُضْرَبْنَ}", "le nūn"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le nūn de {ar|تُضْرَبُونَ} et de {ar|تُضْرَبَانِ} n'est pas un pronom : c'est la marque du nominatif du présent. Seuls le wāw et l'alif sont les pronoms. Le nūn de {ar|يُضْرَبْنَ}, lui, est le pronom (le nūn des femmes)."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l13.grammar-12#4",
+      "type": "fill_gap",
+      "sentence": "أَنْتُمْ {0}.",
+      "fr": "Vous avez été frappés (des hommes).",
+      "gaps": [ { "answers": ["ضُرِبْتُمْ"] } ],
+      "options": ["ضُرِبْتُمْ", "ضُرِبْتُنَّ", "ضُرِبْتُمَا"],
+      "explain": "Le substitut est « vous » (des hommes) : {ar|ضُرِبْتُمْ}. {ar|ضُرِبْتُنَّ} est pour des femmes, {ar|ضُرِبْتُمَا} pour deux personnes."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-12#5",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "نَحْنُ ضُرِبْ{0}.",
+      "answers": ["نَا"],
+      "fr": "Nous avons été frappés.",
+      "harakat": true,
+      "hint": "Verbe : {ar|ضَرَبَ} « il a frappé ».",
+      "instruction": "Écris la terminaison du verbe.",
+      "explain": "Le substitut est « nous » : le nā, {ar|ضُرِبْنَا}."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-12#6",
+      "type": "fill_gap",
+      "sentence": "هُمَا {0}.",
+      "fr": "Eux deux sont frappés (deux hommes).",
+      "gaps": [ { "answers": ["يُضْرَبَانِ"] } ],
+      "options": ["يُضْرَبَانِ", "يُضْرَبُونَ", "يُضْرَبْنَ"],
+      "explain": "Le substitut est « eux deux » : l'alif du duel, {ar|يُضْرَبَانِ}. {ar|يُضْرَبُونَ} est pour des hommes (pluriel), {ar|يُضْرَبْنَ} pour des femmes."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-12#7",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|يُضْرَبُونَ}, le nūn fait partie du pronom substitut." },
+      "answer": false,
+      "explain": "Non : le pronom est le wāw ; le nūn est la marque du nominatif du présent."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-12#8",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "هُنَّ يُضْرَبْ{0}.",
+      "answers": ["نَ"],
+      "fr": "Elles sont frappées.",
+      "harakat": true,
+      "hint": "Verbe : {ar|يُضْرَبُ} « il est frappé ».",
+      "instruction": "Écris la terminaison du verbe.",
+      "explain": "Le substitut est « elles » : le nūn des femmes, {ar|يُضْرَبْنَ}."
+    }
+  ]
+}

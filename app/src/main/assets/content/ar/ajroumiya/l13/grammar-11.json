@@ -1,0 +1,161 @@
+{
+  "id": "ajroumiya.l13.grammar-11",
+  "type": "grammar",
+  "title": "Le substitut pronom",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    { "id": "ajroumiya.l13.grammar-11#1", "type": "present", "item": "p:naib-zahir-matn" },
+    {
+      "id": "ajroumiya.l13.grammar-11#2",
+      "type": "tip",
+      "title": "Quand le substitut est un pronom",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour le pronom, la règle est la même que pour le sujet. Le professeur la donne et montre trois passages de l'actif au passif :"
+        },
+        {
+          "type": "resume",
+          "ar": "النَّائِبُ عَنِ الْفَاعِلِ يَكُونُ مِثْلَ الْفَاعِلِ، فَإِذَا كَانَ ضَمِيرًا لَا يَكُونُ إِلَّا ضَمِيرَ رَفْعٍ.",
+          "fr": "Le substitut du sujet est comme le sujet : quand c'est un pronom, ce ne peut être qu'un pronom du nominatif."
+        },
+        {
+          "type": "table",
+          "header": ["À l'actif", "Au passif", "Ce qui se passe"],
+          "rows": [
+            [
+              "{ar|ضَرَبَكَ زَيْدٌ.}",
+              "{ar|ضُرِبْتَ.}",
+              "le pronom {ar|كَ} (complément d'objet) devient le pronom {ar|تَ} (substitut)"
+            ],
+            [
+              "{ar|نَصَحَنِي زَيْدٌ.}",
+              "{ar|نُصِحْتُ.}",
+              "le pronom {ar|ي} (complément d'objet) devient le pronom {ar|تُ} (substitut)"
+            ],
+            [
+              "{ar|الطَّالِبَاتُ وَعَظَهُنَّ الْمُدَرِّسُ.}",
+              "{ar|الطَّالِبَاتُ وُعِظْنَ.}",
+              "le pronom {ar|هُنَّ} (complément d'objet) devient le nūn {ar|نَ} (substitut)"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le complément d'objet de l'actif est un pronom à l'accusatif ({ar|كَ}, {ar|نِي}, {ar|هُنَّ}) ; le substitut du passif est un pronom du nominatif ({ar|تَ}, {ar|تُ}, {ar|نَ}). C'est pourquoi {ar|ضُرِبْتَ} veut dire « tu as été frappé » (à un homme)."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l13.grammar-11#3",
+      "type": "tip",
+      "title": "L'analyse du professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur analyse les deux phrases de son premier exemple, côte à côte :"
+        },
+        {
+          "type": "table",
+          "header": ["Le mot", "Ce que dit le professeur"],
+          "rows": [
+            ["{ar|ضَرَبَ}", "{ar|فِعْلٌ مَاضٍ مَبْنِيٌّ لِلْمَعْلُومِ}"],
+            ["{ar|زَيْدٌ}", "{ar|فَاعِلٌ مَرْفُوعٌ}"],
+            ["{ar|ك}", "{ar|ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ النَّصْبِ مَفْعُولٌ بِهِ}"],
+            ["{ar|ضُرِبْتَ} : {ar|ضُرِبَ}", "{ar|فِعْلٌ مَاضٍ مَبْنِيٌّ لِلْمَجْهُولِ}"],
+            [
+              "{ar|ضُرِبْتَ} : {ar|تَ}",
+              "{ar|ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ الرَّفْعِ نَائِبٌ عَنِ الْفَاعِلِ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "« Dans la place du nominatif » : un pronom est invariable, il ne porte pas de voyelle de cas. On dit donc qu'il est « à la place du nominatif » ({ar|فِي مَحَلِّ الرَّفْعِ})."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l13.grammar-11#4",
+      "type": "question",
+      "prompt": { "ar": "مَا إِعْرَابُ التَّاءِ فِي: ضُرِبْتَ؟" },
+      "choices": [
+        { "ar": "ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ الرَّفْعِ نَائِبٌ عَنِ الْفَاعِلِ" },
+        { "ar": "ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ النَّصْبِ مَفْعُولٌ بِهِ" },
+        { "ar": "ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ الرَّفْعِ فَاعِلٌ" }
+      ],
+      "answer": 0,
+      "hint": "Quelle est l'analyse du tāʾ dans : {ar|ضُرِبْتَ} ?",
+      "explain": "Le verbe est au passif : il n'a pas de sujet, mais un substitut du sujet. Le tāʾ est un pronom collé, invariable, à la place du nominatif : {ar|نَائِبٌ عَنِ الْفَاعِلِ}."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-11#5",
+      "type": "sort",
+      "categories": [ { "fr": "complément d'objet (verbe à l'actif)" }, { "fr": "substitut du sujet (verbe au passif)" } ],
+      "cards": [
+        { "ar": "ضَرَبَكَ زَيْدٌ", "category": 0 },
+        { "ar": "ضُرِبْتَ", "category": 1 },
+        { "ar": "نَصَحَنِي زَيْدٌ", "category": 0 },
+        { "ar": "نُصِحْتُ", "category": 1 }
+      ],
+      "instruction": "Le pronom est-il complément d'objet ou substitut ?",
+      "explain": "À l'actif, le pronom ({ar|كَ}, {ar|نِي}) est complément d'objet, à l'accusatif ; au passif, le pronom ({ar|تَ}, {ar|تُ}) est le substitut du sujet, au nominatif."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-11#6",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "ضُرِبْ{0}.",
+      "answers": ["تَ"],
+      "fr": "Tu as été frappé (à un homme).",
+      "harakat": true,
+      "hint": "Verbe : {ar|ضَرَبَ} « il a frappé ». Le pronom est le tāʾ de celui à qui l'on parle.",
+      "instruction": "Écris la terminaison du verbe.",
+      "explain": "Le substitut est « toi » (à un homme) : le tāʾ avec une fatha, {ar|ضُرِبْتَ}."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-11#7",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|ضُرِبْتَ.}, le pronom {ar|تَ} est un complément d'objet." },
+      "answer": false,
+      "explain": "Non : le verbe est au passif, le pronom {ar|تَ} est le substitut du sujet, au nominatif."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-11#8",
+      "type": "fill_table",
+      "columns": ["الْفِعْلُ الْمَبْنِيُّ لِلْمَعْلُومِ", "الْفِعْلُ الْمَبْنِيُّ لِلْمَجْهُولِ"],
+      "rows": [
+        {
+          "cells": [ { "given": "ضَرَبَكَ زَيْدٌ" }, { "answers": ["ضُرِبْتَ"] } ],
+          "fr": "Zayd t'a frappé → tu as été frappé"
+        },
+        {
+          "cells": [ { "given": "نَصَحَنِي زَيْدٌ" }, { "answers": ["نُصِحْتُ"] } ],
+          "fr": "Zayd m'a conseillé → j'ai été conseillé"
+        },
+        {
+          "cells": [ { "given": "وَعَظَهُنَّ الْمُدَرِّسُ" }, { "answers": ["وُعِظْنَ"] } ],
+          "fr": "le professeur les a exhortées → elles ont été exhortées"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le verbe au passif : le pronom devient le substitut du sujet.",
+      "explain": "Le pronom de l'objet devient le pronom du nominatif : {ar|كَ} → {ar|تَ}, {ar|نِي} → {ar|تُ}, {ar|هُنَّ} → {ar|نَ}."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-11#9",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "نُصِحْ{0}.",
+      "answers": ["تُ"],
+      "fr": "J'ai été conseillé.",
+      "harakat": true,
+      "hint": "Verbe : {ar|نَصَحَ} « il a conseillé ». Le pronom est le tāʾ de celui qui parle.",
+      "instruction": "Écris la terminaison du verbe.",
+      "explain": "Le substitut est « moi » : le tāʾ avec une damma, {ar|نُصِحْتُ}."
+    }
+  ]
+}
