@@ -1,0 +1,111 @@
+{
+  "id": "ajroumiya.l14.grammar-2",
+  "type": "grammar",
+  "title": "Dépouillé de quoi ? Les agents",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l14.grammar-2#1",
+      "type": "tip",
+      "title": "Deux sortes d'agents",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans la définition, « dépouillé des agents prononcés » veut dire : aucun mot ne vient agir sur le sujet. Un agent est ce qui fait changer la fin d'un autre mot : le plus souvent un mot (tome 3), mais pas toujours, comme tu vas le voir. Le professeur en range deux sortes : ceux qu'on entend et ceux qu'on n'entend pas."
+        },
+        {
+          "type": "table",
+          "header": ["Les agents", "Lesquels, selon le professeur"],
+          "rows": [
+            [
+              "prononcés (on les entend)",
+              "{ar|حُرُوفُ الْجَرِّ} (les prépositions) ; {ar|كَانَ وَأَخَوَاتُهَا} ; {ar|إِنَّ وَأَخَوَاتُهَا} ; {ar|ظَنَّ وَأَخَوَاتُهَا} ; {ar|النَّوَاصِبُ} (les outils de l'accusatif) ; {ar|الْجَوَازِمُ} (les outils du jussif)"
+            ],
+            [
+              "de sens (on ne les entend pas)",
+              "{ar|الِابْتِدَاءُ} (le fait de commencer la phrase) ; {ar|التَّجَرُّدُ مِنَ النَّوَاصِبِ وَالْجَوَازِمِ} (le fait d'être dépouillé d'outils de l'accusatif et du jussif)"
+            ]
+          ]
+        }
+      ]
+    },
+    { "id": "ajroumiya.l14.grammar-2#2", "type": "present", "item": "w:amil-lafzi" },
+    { "id": "ajroumiya.l14.grammar-2#3", "type": "present", "item": "w:amil-manawi" },
+    {
+      "id": "ajroumiya.l14.grammar-2#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|زَيْدٌ عَالِمٌ}, un agent prononcé précède-t-il {ar|زَيْدٌ} ?" },
+      "choices": [ { "fr": "non : rien ne précède {ar|زَيْدٌ}" }, { "fr": "oui : {ar|عَالِمٌ}" }, { "fr": "oui : la damma" } ],
+      "answer": 0,
+      "explain": "{ar|زَيْدٌ} est le premier mot : aucun mot n'agit sur lui. C'est ce qu'on appelle « dépouillé des agents prononcés »."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-2#5",
+      "type": "tip",
+      "title": "Les deux agents de sens",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le sujet est au nominatif sans qu'aucun mot ne le fasse : c'est le fait même de se trouver au début de la phrase, {ar|الِابْتِدَاءُ}, qui agit. D'après les grammairiens de Basra, c'est lui qui met le sujet au nominatif."
+        },
+        {
+          "type": "paragraph",
+          "text": "L'autre agent de sens, {ar|التَّجَرُّدُ مِنَ النَّوَاصِبِ وَالْجَوَازِمِ}, concerne le verbe au présent : tant qu'aucun outil de l'accusatif ni du jussif ne vient devant lui, il reste au nominatif (chapitre 10)."
+        },
+        {
+          "type": "example",
+          "ar": "زَيْدٌ عَالِمٌ.",
+          "fr": "Zayd est savant. (Rien ne précède {ar|زَيْدٌ} : seul agit le fait d'être au début.)"
+        }
+      ]
+    },
+    { "id": "ajroumiya.l14.grammar-2#6", "type": "present", "item": "w:ibtida" },
+    { "id": "ajroumiya.l14.grammar-2#7", "type": "present", "item": "w:tajarrud" },
+    {
+      "id": "ajroumiya.l14.grammar-2#8",
+      "type": "sort",
+      "categories": [ { "fr": "un agent prononcé" }, { "fr": "un agent de sens" } ],
+      "cards": [
+        { "ar": "إِنَّ", "category": 0 },
+        { "ar": "الِابْتِدَاءُ", "category": 1 },
+        { "ar": "فِي", "category": 0 },
+        { "ar": "لَنْ", "category": 0 },
+        { "ar": "التَّجَرُّدُ", "category": 1 },
+        { "ar": "كَانَ", "category": 0 }
+      ],
+      "instruction": "Agent prononcé ou agent de sens ?",
+      "instructionAr": "أَهٰذَا عَامِلٌ لَفْظِيٌّ أَمْ مَعْنَوِيٌّ؟",
+      "explain": "{ar|إِنَّ}, {ar|فِي}, {ar|لَنْ} et {ar|كَانَ} sont des mots de la phrase : des agents prononcés. {ar|الِابْتِدَاءُ} et {ar|التَّجَرُّدُ} ne sont pas des mots : ce sont des agents de sens."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-2#9",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|زَيْدًا}, dans {ar|إِنَّ زَيْدًا عَالِمٌ}, n'est-il plus un sujet « dépouillé » ?" },
+      "choices": [
+        { "fr": "parce qu'un agent prononcé, {ar|إِنَّ}, est entré sur lui" },
+        { "fr": "parce qu'il est au pluriel" },
+        { "fr": "parce que la phrase est devenue verbale" }
+      ],
+      "answer": 0,
+      "explain": "{ar|إِنَّ} agit sur {ar|زَيْدًا} (il le met à l'accusatif) : le nom n'est plus dépouillé des agents prononcés."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-2#10",
+      "type": "true_false",
+      "statement": { "fr": "Un agent de sens est un mot qu'on peut entendre dans la phrase." },
+      "answer": false,
+      "explain": "Non : c'est justement ce qui le distingue d'un agent prononcé. Il n'y a aucun mot à entendre : le fait d'être au début agit seul."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-2#11",
+      "type": "spot",
+      "instruction": "Touche l'agent prononcé.",
+      "instructionAr": "عَيِّنِ الْعَامِلَ اللَّفْظِيَّ.",
+      "words": ["كَانَ", "زَيْدٌ", "عَالِمًا."],
+      "answers": [0],
+      "fr": "Zayd était savant.",
+      "explain": "{ar|كَانَ} est un mot de la phrase qui agit : il met {ar|عَالِمًا} à l'accusatif. C'est un agent prononcé."
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "id": "ajroumiya.l14.grammar-3",
+  "type": "grammar",
+  "title": "Le sujet : la définition du professeur",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l14.grammar-3#1",
+      "type": "tip",
+      "title": "Quatre repères",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "هُوَ الِاسْمُ الْمَرْفُوعُ أَوْ فِي مَحَلِّ الرَّفْعِ، الْوَاقِعُ فِي أَوَّلِ الْجُمْلَةِ، الْمُجَرَّدُ مِنَ الْعَوَامِلِ اللَّفْظِيَّةِ، الْمُسْنَدُ إِلَيْهِ خَبَرٌ.",
+          "fr": "Le sujet est le nom au nominatif ou à la place du nominatif, qui se trouve au début de la phrase, dépouillé des agents prononcés, auquel on attribue un prédicat."
+        },
+        {
+          "type": "table",
+          "header": ["Le repère", "Dans {ar|زَيْدٌ عَالِمٌ}"],
+          "rows": [
+            ["{ar|الِاسْمُ الْمَرْفُوعُ أَوْ فِي مَحَلِّ الرَّفْعِ}", "un nom, à la damma"],
+            ["{ar|الْوَاقِعُ فِي أَوَّلِ الْجُمْلَةِ}", "le premier mot"],
+            ["{ar|الْمُجَرَّدُ مِنَ الْعَوَامِلِ اللَّفْظِيَّةِ}", "aucun agent prononcé devant lui"],
+            ["{ar|الْمُسْنَدُ إِلَيْهِ خَبَرٌ}", "on lui attribue le prédicat {ar|عَالِمٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le même verbe d'attribution sert dans les deux sens : le sujet est celui à qui l'on attribue (un prédicat), le prédicat est ce qu'on lui attribue."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l14.grammar-3#2",
+      "type": "analysis",
+      "words": ["زَيْدٌ", "عَالِمٌ"],
+      "fr": "Zayd est savant.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْوَاوُ", "fr": "le wāw" },
+                { "ar": "الْأَلِفُ", "fr": "l'alif" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|زَيْدٌ} : sujet de la phrase nominale, au nominatif ; la marque de son nominatif est la damma apparente."
+        }
+      ],
+      "explain": "Le professeur analyse : {ar|زَيْدٌ: مُبْتَدَأٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ}. Il ajoute : {ar|زَيْدٌ} est celui à qui l'on a attribué le prédicat {ar|عَالِمٌ}."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-3#3",
+      "type": "analysis",
+      "words": ["هٰذَا", "بَيْتٌ"],
+      "fr": "Ceci est une maison.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "نَوْعُ الْكَلِمَةِ", "fr": "la sorte de mot" },
+              "choices": [
+                { "ar": "اسْمُ إِشَارَةٍ", "fr": "démonstratif" },
+                { "ar": "ضَمِيرٌ مُنْفَصِلٌ", "fr": "pronom isolé" },
+                { "ar": "اسْمٌ مَوْصُولٌ", "fr": "relatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [ { "ar": "مَبْنِيٌّ", "fr": "invariable" }, { "ar": "مُعْرَبٌ", "fr": "variable" } ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا؟", "fr": "sur quoi ?" },
+              "choices": [
+                { "ar": "السُّكُونِ", "fr": "le sukūn" },
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "الضَّمِّ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            },
+            {
+              "ask": { "ar": "الْمَحَلُّ", "fr": "la place" },
+              "choices": [
+                { "ar": "رَفْعٍ", "fr": "nominatif" },
+                { "ar": "نَصْبٍ", "fr": "accusatif" },
+                { "ar": "جَرٍّ", "fr": "génitif" }
+              ],
+              "answer": 0,
+              "lead": "فِي مَحَلِّ"
+            },
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|هٰذَا} : démonstratif invariable, construit sur le sukūn, à la place du nominatif ; sujet de la phrase nominale."
+        }
+      ],
+      "explain": "{ar|هٰذَا: اسْمُ إِشَارَةٍ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعِ مُبْتَدَأٍ}."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-3#4",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi dit-on que {ar|هٰذَا} est « à la place du nominatif » et non « au nominatif » ?" },
+      "choices": [
+        {
+          "fr": "parce qu'il est invariable : sa fin ne change pas, mais il tient la place d'un sujet au nominatif"
+        },
+        { "fr": "parce qu'il est un verbe" },
+        { "fr": "parce que la phrase est verbale" }
+      ],
+      "answer": 0,
+      "explain": "Un mot invariable n'a pas de marque de cas ; on dit qu'il est {ar|فِي مَحَلِّ رَفْعٍ} s'il occupe une place où l'on attend un nominatif."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-3#5",
+      "type": "sort",
+      "categories": [ { "fr": "marque du nominatif visible" }, { "fr": "à la place du nominatif" } ],
+      "cards": [
+        { "fr": "{ar|زَيْدٌ} dans {ar|زَيْدٌ عَالِمٌ}", "category": 0 },
+        { "fr": "{ar|هٰذَا} dans {ar|هٰذَا بَيْتٌ}", "category": 1 },
+        { "fr": "{ar|الْمُدَرِّسَانِ} dans {ar|الْمُدَرِّسَانِ مُجْتَهِدَانِ}", "category": 0 },
+        { "fr": "{ar|أَنَا} dans {ar|أَنَا طَالِبٌ}", "category": 1 },
+        { "fr": "{ar|الطُّلَّابُ} dans {ar|الطُّلَّابُ فِي الْفَصْلِ}", "category": 0 }
+      ],
+      "instruction": "Au nominatif, ou à la place du nominatif ?",
+      "instructionAr": "أَهٰذَا مَرْفُوعٌ أَمْ فِي مَحَلِّ رَفْعٍ؟",
+      "explain": "{ar|زَيْدٌ}, {ar|الْمُدَرِّسَانِ} et {ar|الطُّلَّابُ} portent une marque du nominatif (damma, alif). {ar|هٰذَا} et {ar|أَنَا} sont invariables : ils sont à la place du nominatif."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-3#6",
+      "type": "question",
+      "prompt": { "ar": "مَا إِعْرَابُ كَلِمَةِ زَيْدٌ فِي جُمْلَةِ: زَيْدٌ عَالِمٌ؟" },
+      "choices": [
+        { "ar": "مُبْتَدَأٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ" },
+        { "ar": "فَاعِلٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ" },
+        { "ar": "مُبْتَدَأٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الْوَاوُ" }
+      ],
+      "answer": 0,
+      "hint": "Quelle est l'analyse de {ar|زَيْدٌ} dans {ar|زَيْدٌ عَالِمٌ} ?",
+      "explain": "{ar|زَيْدٌ} est le sujet de la phrase nominale ; son nominatif a pour marque la damma, qui apparaît. Il n'y a pas de verbe : ce n'est pas un sujet de verbe."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-3#7",
+      "type": "true_false",
+      "statement": { "fr": "{ar|هٰذَا} est invariable, mais il est bien le sujet de {ar|هٰذَا بَيْتٌ}." },
+      "answer": true,
+      "explain": "Oui : le sujet peut être un mot invariable. On le dit « à la place du nominatif »."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-3#8",
+      "type": "fill_gap",
+      "sentence": "هٰذَا: اسْمُ إِشَارَةٍ مَبْنِيٌّ عَلَى {0} فِي مَحَلِّ رَفْعِ مُبْتَدَأٍ.",
+      "fr": "{ar|هٰذَا} : un démonstratif invariable, construit sur le sukūn, à la place du nominatif, sujet.",
+      "gaps": [ { "answers": ["السُّكُونِ"] } ],
+      "options": ["السُّكُونِ", "الْفَتْحِ", "الضَّمِّ"],
+      "explain": "C'est l'analyse du professeur : {ar|مَبْنِيٌّ عَلَى السُّكُونِ}."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-3#9",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "{0} بَيْتٌ.",
+      "answers": ["هٰذَا"],
+      "fr": "Ceci est une maison.",
+      "explain": "Le sujet {ar|هٰذَا} : un démonstratif au masculin devant {ar|بَيْتٌ}, masculin."
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "id": "ajroumiya.l14.grammar-4",
+  "type": "grammar",
+  "title": "Un sujet défini, et quand il ne l'est pas",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l14.grammar-4#1",
+      "type": "tip",
+      "title": "Le principe",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "الْأَصْلُ فِي الْمُبْتَدَأِ: أَنْ يَكُونَ مَعْرِفَةً، وَأَنْ يَكُونَ فِي بِدَايَةِ الْجُمْلَةِ.",
+          "fr": "En principe, le sujet est un nom défini, et il se trouve au début de la phrase."
+        },
+        {
+          "type": "table",
+          "header": ["Le sujet", "Pourquoi il est défini", "Sens"],
+          "rows": [
+            ["{ar|زَيْدٌ فِي الْبَيْتِ.}", "nom propre", "Zayd est dans la maison."],
+            ["{ar|الْمُدَرِّسُ مُجْتَهِدٌ.}", "nom avec {ar|الْ}", "L'enseignant est studieux."]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Sont définis : le nom propre, le nom avec {ar|الْ}, le pronom, le démonstratif, le relatif, le nom annexé à un défini (tome 3, chapitre 8)."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l14.grammar-4#2",
+      "type": "sort",
+      "categories": [ { "fr": "défini : le sujet normal" }, { "fr": "indéfini : il faut une raison" } ],
+      "cards": [
+        { "ar": "زَيْدٌ", "category": 0 },
+        { "ar": "رَجُلٌ", "category": 1 },
+        { "ar": "الْكِتَابُ", "category": 0 },
+        { "ar": "سَيَّارَةٌ", "category": 1 },
+        { "ar": "أَنَا", "category": 0 },
+        { "ar": "هٰذَا", "category": 0 }
+      ],
+      "instruction": "Défini ou indéfini ?",
+      "instructionAr": "أَهٰذَا مَعْرِفَةٌ أَمْ نَكِرَةٌ؟",
+      "explain": "{ar|زَيْدٌ} (nom propre), {ar|الْكِتَابُ} (avec {ar|الْ}), {ar|أَنَا} (pronom) et {ar|هٰذَا} (démonstratif) sont définis. {ar|رَجُلٌ} et {ar|سَيَّارَةٌ} sont indéfinis."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-4#3",
+      "type": "tip",
+      "title": "Quatre raisons permises",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le sujet peut pourtant être indéfini quand l'une de ces quatre conditions est réunie. Le professeur dit {ar|يَجُوزُ} (« il est permis ») ; il en cite quatre, mais il en existe d'autres."
+        },
+        {
+          "type": "table",
+          "header": ["La raison", "L'exemple du professeur", "Sens"],
+          "rows": [
+            [
+              "1. il vient après une négation ou une question",
+              "{ar|أَطَالِبٌ فِي الْفَصْلِ؟}",
+              "Un étudiant est-il dans la salle ?"
+            ],
+            [
+              "2. un adjectif le décrit",
+              "{ar|طَالِبٌ مُجْتَهِدٌ فِي الْفَصْلِ.}",
+              "Un étudiant studieux est dans la salle."
+            ],
+            ["3. il est annexé", "{ar|طَالِبُ عِلْمٍ فِي الْفَصْلِ.}", "Un chercheur de savoir est dans la salle."],
+            [
+              "4. le prédicat est passé devant lui",
+              "{ar|فِي الْفَصْلِ طَالِبٌ.}",
+              "Dans la salle, il y a un étudiant."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "La raison de fond : une phrase doit apprendre quelque chose. Un sujet indéfini et vague, comme {ar|رَجُلٌ}, apprend peu ; chacune de ces conditions le précise ou le délimite."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans {ar|طَالِبُ عِلْمٍ}, le premier nom est annexé à un nom indéfini ({ar|عِلْمٍ}) : il reste indéfini. Annexé à un défini, il deviendrait défini (tome 3, chapitre 8)."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le quatrième cas est celui que tu as vu au tome 3 ({ar|عِنْدَنَا سَيَّارَةٌ}) : {ar|فِي الْفَصْلِ طَالِبٌ} se lit tout de suite comme une phrase, alors que {ar|طَالِبٌ فِي الْفَصْلِ} pourrait passer pour un simple groupe de mots."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l14.grammar-4#4",
+      "type": "sort",
+      "categories": [ { "fr": "après une question" }, { "fr": "décrit par un adjectif" }, { "fr": "le prédicat est devant" } ],
+      "cards": [
+        { "ar": "أَطَالِبٌ فِي الْفَصْلِ؟", "category": 0 },
+        { "ar": "هَلْ رَجُلٌ فِي الدَّارِ؟", "category": 0 },
+        { "ar": "طَالِبٌ مُجْتَهِدٌ فِي الْفَصْلِ", "category": 1 },
+        { "ar": "رَجُلٌ صَالِحٌ فِي الدَّارِ", "category": 1 },
+        { "ar": "فِي الْفَصْلِ طَالِبٌ", "category": 2 },
+        { "ar": "فِي الدَّارِ رَجُلٌ", "category": 2 }
+      ],
+      "instruction": "Quelle raison permet le sujet indéfini ?",
+      "explain": "Une hamza ou {ar|هَلْ} pose une question ; {ar|مُجْتَهِدٌ} et {ar|صَالِحٌ} décrivent le sujet ; dans les deux dernières phrases, le prédicat {ar|فِي الْفَصْلِ} / {ar|فِي الدَّارِ} est passé devant le sujet."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-4#5",
+      "type": "question",
+      "prompt": {
+        "fr": "Pourquoi {ar|طَالِبُ عِلْمٍ فِي الْفَصْلِ} est-elle permise, alors que le sujet n'a pas de {ar|الْ} ?"
+      },
+      "choices": [
+        { "fr": "parce que le sujet est annexé" },
+        { "fr": "parce que le sujet est un verbe" },
+        { "fr": "parce que le prédicat est une phrase" }
+      ],
+      "answer": 0,
+      "explain": "{ar|طَالِبُ} est annexé à {ar|عِلْمٍ} : c'est la troisième raison du professeur."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-4#6",
+      "type": "fill_gap",
+      "sentence": "{0} طَالِبٌ.",
+      "fr": "Dans la salle, il y a un étudiant.",
+      "gaps": [ { "answers": ["فِي الْفَصْلِ"] } ],
+      "options": ["فِي الْفَصْلِ", "الْفَصْلُ", "فَصْلٌ"],
+      "explain": "Le prédicat {ar|فِي الْفَصْلِ} passe devant le sujet indéfini {ar|طَالِبٌ}."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-4#7",
+      "type": "order",
+      "fr": "Un étudiant studieux est dans la salle.",
+      "answers": [["طَالِبٌ", "مُجْتَهِدٌ", "فِي", "الْفَصْلِ"], ["فِي", "الْفَصْلِ", "طَالِبٌ", "مُجْتَهِدٌ"]],
+      "explain": "Le sujet indéfini est décrit par {ar|مُجْتَهِدٌ} ; il peut aussi suivre le prédicat {ar|فِي الْفَصْلِ}."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-4#8",
+      "type": "true_false",
+      "statement": {
+        "fr": "Quand le prédicat est une quasi-phrase passée devant le sujet, c'est l'une des raisons qui permettent un sujet indéfini."
+      },
+      "answer": true,
+      "explain": "Oui : c'est la quatrième raison du professeur ({ar|فِي الْفَصْلِ طَالِبٌ})."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-4#9",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "{0} مُجْتَهِدٌ فِي الْفَصْلِ.",
+      "answers": ["طَالِبٌ"],
+      "fr": "Un étudiant studieux est dans la salle.",
+      "explain": "Le sujet indéfini {ar|طَالِبٌ} est décrit par l'adjectif {ar|مُجْتَهِدٌ} : c'est la deuxième raison."
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "ajroumiya.l14.grammar-12",
+  "type": "grammar",
+  "title": "Les familles de ces agents",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l14.grammar-12#1",
+      "type": "tip",
+      "title": "Des verbes et des particules",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur range ces agents d'abord d'après leur nature : des verbes ou des particules."
+        },
+        {
+          "type": "table",
+          "header": ["La nature", "La famille", "Exemple"],
+          "rows": [
+            ["des verbes ({ar|أَفْعَالٌ})", "{ar|كَانَ وَأَخَوَاتُهَا}", "{ar|كَانَ زَيْدٌ عَالِمًا}"],
+            ["des verbes", "{ar|ظَنَّ وَأَخَوَاتُهَا}", "{ar|أَظُنُّ زَيْدًا عَالِمًا}"],
+            ["des particules ({ar|حُرُوفٌ})", "{ar|إِنَّ وَأَخَوَاتُهَا}", "{ar|إِنَّ زَيْدًا عَالِمٌ}"],
+            ["des particules", "{ar|لَا النَّافِيَةُ لِلْجِنْسِ}", "{ar|لَا عَالِمَ فِي الْفَصْلِ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le livre n'annonce ici que trois familles ({ar|كَانَ}, {ar|إِنَّ}, {ar|ظَنَّ}). Le professeur y ajoute {ar|لَا} de négation du genre (tome 4, chapitre 4) : le livre en parle plus loin, avec les mots à l'accusatif."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l14.grammar-12#2",
+      "type": "tip",
+      "title": "Selon ce qu'ils font",
+      "blocks": [
+        { "type": "paragraph", "text": "Ils sont rangés aussi d'après leur effet sur le sujet et le prédicat :" },
+        {
+          "type": "table",
+          "header": ["Ce qu'ils font", "La famille", "Exemple"],
+          "rows": [
+            [
+              "le sujet reste au nominatif, le prédicat va à l'accusatif",
+              "{ar|كَانَ وَأَخَوَاتُهَا}",
+              "{ar|كَانَ زَيْدٌ عَالِمًا}"
+            ],
+            [
+              "le sujet va à l'accusatif (avec {ar|لَا} : sur la fatha, à la place de l'accusatif), le prédicat reste au nominatif",
+              "{ar|إِنَّ وَأَخَوَاتُهَا} ; {ar|لَا النَّافِيَةُ لِلْجِنْسِ}",
+              "{ar|إِنَّ زَيْدًا طَالِبٌ} ; {ar|لَا طَالِبَ فِي الْفَصْلِ}"
+            ],
+            [
+              "le sujet et le prédicat vont tous deux à l'accusatif",
+              "{ar|ظَنَّ وَأَخَوَاتُهَا}",
+              "{ar|أَظُنُّ زَيْدًا عَالِمًا}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Après {ar|كَانَ}, le sujet s'appelle « le nom de {ar|كَانَ} » et le prédicat « le prédicat de {ar|كَانَ} » (tome 2)."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l14.grammar-12#3",
+      "type": "sort",
+      "categories": [
+        { "fr": "sujet au nominatif, prédicat à l'accusatif" },
+        { "fr": "sujet à l'accusatif, prédicat au nominatif" },
+        { "fr": "les deux à l'accusatif" }
+      ],
+      "cards": [
+        { "ar": "كَانَ", "category": 0 },
+        { "ar": "لَيْسَ", "category": 0 },
+        { "ar": "إِنَّ", "category": 1 },
+        { "ar": "لَيْتَ", "category": 1 },
+        { "ar": "لَعَلَّ", "category": 1 },
+        { "ar": "أَظُنُّ", "category": 2 }
+      ],
+      "instruction": "Que fait cet agent ?",
+      "instructionAr": "مَاذَا يَفْعَلُ هٰذَا الْعَامِلُ؟",
+      "explain": "{ar|كَانَ} et {ar|لَيْسَ} : sujet au nominatif, prédicat à l'accusatif. {ar|إِنَّ}, {ar|لَيْتَ} et {ar|لَعَلَّ} : sujet à l'accusatif, prédicat au nominatif. {ar|أَظُنُّ} : les deux à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-12#4",
+      "type": "question",
+      "prompt": { "fr": "Après {ar|إِنَّ}, dans quel cas est le sujet ?" },
+      "choices": [ { "fr": "à l'accusatif" }, { "fr": "au nominatif" }, { "fr": "au génitif" } ],
+      "answer": 0,
+      "explain": "{ar|إِنَّ زَيْدًا طَالِبٌ} : {ar|زَيْدًا} est à l'accusatif, {ar|طَالِبٌ} reste au nominatif."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-12#5",
+      "type": "fill_gap",
+      "sentence": "إِنَّ {0} طَالِبٌ.",
+      "fr": "Certes, Zayd est étudiant.",
+      "gaps": [ { "answers": ["زَيْدًا"] } ],
+      "options": ["زَيْدًا", "زَيْدٌ", "زَيْدَانِ"],
+      "explain": "Après {ar|إِنَّ}, le sujet est à l'accusatif : {ar|زَيْدًا}."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-12#6",
+      "type": "fill_gap",
+      "sentence": "كَانَ زَيْدٌ {0}.",
+      "fr": "Zayd était savant.",
+      "gaps": [ { "answers": ["عَالِمًا"] } ],
+      "options": ["عَالِمًا", "عَالِمٌ", "عَالِمَانِ"],
+      "explain": "Après {ar|كَانَ}, le prédicat est à l'accusatif : {ar|عَالِمًا}."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-12#7",
+      "type": "spot",
+      "instruction": "Touche le prédicat de {ar|كَانَ}.",
+      "instructionAr": "عَيِّنْ خَبَرَ كَانَ.",
+      "words": ["كَانَ", "زَيْدٌ", "عَالِمًا."],
+      "answers": [2],
+      "fr": "Zayd était savant.",
+      "explain": "Le prédicat de {ar|كَانَ} est {ar|عَالِمًا}, à l'accusatif. {ar|زَيْدٌ} est le nom de {ar|كَانَ}."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-12#8",
+      "type": "true_false",
+      "statement": { "fr": "Après {ar|أَظُنُّ}, le sujet et le prédicat sont tous deux à l'accusatif." },
+      "answer": true,
+      "explain": "Oui : {ar|أَظُنُّ زَيْدًا عَالِمًا} : {ar|زَيْدًا} et {ar|عَالِمًا} sont à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-12#9",
+      "type": "order",
+      "fr": "Je pense que Zayd est savant.",
+      "answers": [["أَظُنُّ", "زَيْدًا", "عَالِمًا"]],
+      "explain": "Le verbe {ar|أَظُنُّ}, puis ses deux compléments à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-12#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Certes, Zayd est savant.",
+      "answers": ["إِنَّ زَيْدًا عَالِمٌ"],
+      "explain": "Après {ar|إِنَّ}, le sujet est à l'accusatif et le prédicat au nominatif."
+    }
+  ]
+}

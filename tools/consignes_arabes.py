@@ -387,6 +387,18 @@ CONSIGNES = {
     "La phrase est-elle juste ou fausse ?": "أَهٰذِهِ الْجُمْلَةُ صَحِيحَةٌ أَمْ غَيْرُ صَحِيحَةٍ؟",
     "Écris le présent de chaque pronom.": "اُكْتُبِ الْمُضَارِعَ لِكُلِّ ضَمِيرٍ.",
     "Écris le passé de chaque pronom.": "اُكْتُبِ الْمَاضِيَ لِكُلِّ ضَمِيرٍ.",
+    # ajroumiya, chapitre 14 : le sujet et le prédicat
+    "Touche le sujet de la phrase nominale.": "عَيِّنِ الْمُبْتَدَأَ.",
+    "Touche l'agent prononcé.": "عَيِّنِ الْعَامِلَ اللَّفْظِيَّ.",
+    "Agent prononcé ou agent de sens ?": "أَهٰذَا عَامِلٌ لَفْظِيٌّ أَمْ مَعْنَوِيٌّ؟",
+    "Que fait cet agent ?": "مَاذَا يَفْعَلُ هٰذَا الْعَامِلُ؟",
+    "Que change cet agent ?": "مَاذَا يُغَيِّرُ هٰذَا الْعَامِلُ؟",
+    "Préposition et son nom, ou adverbe ?": "أَهٰذَا جَارٌّ وَمَجْرُورٌ أَمْ ظَرْفٌ؟",
+    "Au nominatif, ou à la place du nominatif ?": "أَهٰذَا مَرْفُوعٌ أَمْ فِي مَحَلِّ رَفْعٍ؟",
+    "Défini ou indéfini ?": "أَهٰذَا مَعْرِفَةٌ أَمْ نَكِرَةٌ؟",
+    "Le prédicat est une phrase nominale ou verbale ?": "أَهٰذَا الْخَبَرُ جُمْلَةٌ اسْمِيَّةٌ أَمْ فِعْلِيَّةٌ؟",
+    "Sujet ou prédicat ?": "أَهٰذَا مُبْتَدَأٌ أَمْ خَبَرٌ؟",
+    "Nom apparent ou pronom ?": "أَهٰذَا اسْمٌ ظَاهِرٌ أَمْ ضَمِيرٌ؟",
 }
 
 # Une consigne dont le terme arabe n'est enseigné qu'à partir d'un chapitre n'est écrite qu'à partir de celui-ci.

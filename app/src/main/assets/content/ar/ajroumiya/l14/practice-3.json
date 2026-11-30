@@ -1,0 +1,185 @@
+{
+  "id": "ajroumiya.l14.practice-3",
+  "type": "grammar",
+  "title": "Les trois sortes de prédicat en pratique",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l14.practice-3#1",
+      "type": "analysis",
+      "words": ["هِنْدٌ", "يَكْتُبُ", "زَوْجُهَا"],
+      "fr": "Hind, son mari écrit.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْفِعْلُ", "fr": "le verbe" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلُ أَمْرٍ", "fr": "verbe à l'impératif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|يَكْتُبُ} : verbe au présent, au nominatif ; la marque de son nominatif est la damma apparente."
+        },
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْوَاوُ", "fr": "le wāw" },
+                { "ar": "الْأَلِفُ", "fr": "l'alif" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|زَوْجُهَا} : sujet du verbe, au nominatif ; la marque de son nominatif est la damma apparente."
+        }
+      ],
+      "explain": "La phrase {ar|يَكْتُبُ زَوْجُهَا} est une phrase verbale, à la place d'un prédicat au nominatif ; son lien est le pronom {ar|هَا}."
+    },
+    {
+      "id": "ajroumiya.l14.practice-3#2",
+      "type": "sort",
+      "categories": [ { "fr": "un mot seul" }, { "fr": "une phrase" }, { "fr": "une quasi-phrase" } ],
+      "cards": [
+        { "fr": "{ar|مُجْتَهِدَانِ} dans {ar|الْمُدَرِّسَانِ مُجْتَهِدَانِ}", "category": 0 },
+        { "fr": "{ar|زَوْجُهَا غَنِيٌّ} dans {ar|هِنْدٌ زَوْجُهَا غَنِيٌّ}", "category": 1 },
+        { "fr": "{ar|فِي الْمَسْجِدِ} dans {ar|الطُّلَّابُ فِي الْمَسْجِدِ}", "category": 2 },
+        { "fr": "{ar|يَكْتُبُ زَوْجُهَا} dans {ar|هِنْدٌ يَكْتُبُ زَوْجُهَا}", "category": 1 },
+        { "fr": "{ar|يَوْمَ الْخَمِيسِ} dans {ar|الدَّرْسُ يَوْمَ الْخَمِيسِ}", "category": 2 },
+        { "fr": "{ar|طَالِبَاتٌ} dans {ar|هُنَّ طَالِبَاتٌ}", "category": 0 }
+      ],
+      "instruction": "Quelle sorte de prédicat est-ce ?",
+      "instructionAr": "مَا نَوْعُ الْخَبَرِ؟",
+      "explain": "Un mot seul : {ar|مُجْتَهِدَانِ}, {ar|طَالِبَاتٌ}. Une phrase : {ar|زَوْجُهَا غَنِيٌّ}, {ar|يَكْتُبُ زَوْجُهَا}. Une quasi-phrase : {ar|فِي الْمَسْجِدِ}, {ar|يَوْمَ الْخَمِيسِ}."
+    },
+    {
+      "id": "ajroumiya.l14.practice-3#3",
+      "type": "question",
+      "prompt": { "ar": "مَا نَوْعُ الْخَبَرِ فِي جُمْلَةِ: زَيْدٌ عِنْدَكَ؟" },
+      "choices": [ { "ar": "شِبْهُ جُمْلَةٍ" }, { "ar": "جُمْلَةٌ" }, { "ar": "مُفْرَدٌ" } ],
+      "answer": 0,
+      "hint": "Quelle est la sorte du prédicat dans {ar|زَيْدٌ عِنْدَكَ} ?",
+      "explain": "{ar|عِنْدَكَ} est un adverbe de lieu : une quasi-phrase."
+    },
+    {
+      "id": "ajroumiya.l14.practice-3#4",
+      "type": "spot",
+      "instruction": "Touche le lien.",
+      "instructionAr": "عَيِّنِ الرَّابِطَ.",
+      "words": ["هِنْدٌ", "زَوْجُهَا", "غَنِيٌّ."],
+      "answers": [1],
+      "fr": "Hind, son mari est riche.",
+      "explain": "Le lien est le pronom {ar|هَا} de {ar|زَوْجُهَا} : il renvoie à {ar|هِنْدٌ}."
+    },
+    {
+      "id": "ajroumiya.l14.practice-3#5",
+      "type": "question",
+      "prompt": { "fr": "Quel est le lien dans {ar|زَيْدٌ يَكْتُبُ} ?" },
+      "choices": [
+        { "fr": "le « il » caché dans le verbe" },
+        { "fr": "le nom {ar|زَيْدٌ}" },
+        { "fr": "il n'y a pas de lien" }
+      ],
+      "answer": 0,
+      "explain": "Le verbe {ar|يَكْتُبُ} contient un sujet caché, « il », qui renvoie à {ar|زَيْدٌ} : c'est le lien."
+    },
+    {
+      "id": "ajroumiya.l14.practice-3#6",
+      "type": "order",
+      "fr": "Zayd, son père est dans la salle de classe.",
+      "answers": [["زَيْدٌ", "أَبُوهُ", "فِي", "الْفَصْلِ"]],
+      "explain": "Le prédicat de {ar|زَيْدٌ} est la phrase {ar|أَبُوهُ فِي الْفَصْلِ}, dont le lien est {ar|هُ}."
+    },
+    {
+      "id": "ajroumiya.l14.practice-3#7",
+      "type": "fill_gap",
+      "sentence": "{0} يَكْتُبُ زَوْجُهَا.",
+      "fr": "Hind, son mari écrit.",
+      "gaps": [ { "answers": ["هِنْدٌ"] } ],
+      "options": ["هِنْدٌ", "زَيْدٌ", "أَنَا"],
+      "explain": "Le lien {ar|هَا} est féminin : il renvoie à {ar|هِنْدٌ}."
+    },
+    {
+      "id": "ajroumiya.l14.practice-3#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd est chez ʿAmr.",
+      "answers": ["زَيْدٌ عِنْدَ عَمْرٍو"],
+      "explain": "Le prédicat est la quasi-phrase {ar|عِنْدَ عَمْرٍو}."
+    },
+    {
+      "id": "ajroumiya.l14.practice-3#9",
+      "type": "true_false",
+      "statement": {
+        "fr": "Un prédicat peut être une phrase verbale, comme {ar|يَكْتُبُ زَوْجُهَا} dans {ar|هِنْدٌ يَكْتُبُ زَوْجُهَا}."
+      },
+      "answer": true,
+      "explain": "Oui : le prédicat est une phrase verbale ; elle se rattache au sujet par le pronom {ar|هَا}."
+    },
+    {
+      "id": "ajroumiya.l14.practice-3#10",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "هِنْدٌ {0} غَنِيٌّ.",
+      "answers": ["زَوْجُهَا"],
+      "fr": "Hind, son mari est riche.",
+      "explain": "La phrase prédicat {ar|زَوْجُهَا غَنِيٌّ} contient le lien {ar|هَا}."
+    }
+  ]
+}
