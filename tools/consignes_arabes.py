@@ -106,6 +106,14 @@ CONSIGNES = {
     "Touche les mots invariables.": "عَيِّنِ الْكَلِمَاتِ الْمَبْنِيَّةَ.",
     "Touche le verbe invariable.": "عَيِّنِ الْفِعْلَ الْمَبْنِيَّ.",
     "Touche le nom au génitif.": "عَيِّنِ الِاسْمَ الْمَجْرُورَ.",
+    # ---- Al-Ajroumiya, chapitre 10 : les verbes et les outils de l'accusatif (formules sûres seulement)
+    "Cette fatha est-elle apparente ou sous-entendue ?": "أَهٰذِهِ الْفَتْحَةُ ظَاهِرَةٌ أَمْ مُقَدَّرَةٌ؟",
+    "Sur quoi cet impératif est-il construit ?": "عَلَامَ بُنِيَ فِعْلُ الْأَمْرِ؟",
+    "Cet outil met-il le présent à l'accusatif ?": "أَتَنْصِبُ هٰذِهِ الْأَدَاةُ الْفِعْلَ الْمُضَارِعَ؟",
+    "Le verbe est-il à l'accusatif ?": "هَلِ الْفِعْلُ مَنْصُوبٌ؟",
+    "Dans quel groupe est cet outil ?": "فِي أَيِّ قِسْمٍ هٰذِهِ الْأَدَاةُ؟",
+    "Quel outil est dans cette phrase ?": "مَا الْأَدَاةُ فِي هٰذِهِ الْجُمْلَةِ؟",
+    "Touche l'outil de l'accusatif.": "عَيِّنِ النَّاصِبَ.",
     # ---- Al-Ajroumiya, chapitre 3 : l'iʿrāb, le sous-entendu, le bināʾ
     "Touche le nom maqṣūr (qui finit par un alif).": "عَيِّنِ الِاسْمَ الْمَقْصُورَ.",
     "Touche le mot qui contient le pronom à la place du génitif.": "عَيِّنِ الْكَلِمَةَ الَّتِي فِيهَا ضَمِيرٌ فِي مَحَلِّ جَرٍّ.",

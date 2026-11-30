@@ -1,0 +1,96 @@
+{
+  "id": "ajroumiya.l10.practice-3",
+  "type": "grammar",
+  "title": "Les dix outils : tout ensemble",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l10.practice-3#1",
+      "type": "tip",
+      "title": "Un coup d'œil sur les trois groupes",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Groupe", "Outils"],
+          "rows": [
+            ["agissent d'eux-mêmes", "{ar|أَنْ}, {ar|لَنْ}, {ar|كَيْ}, {ar|إِذَنْ}"],
+            ["un {ar|أَنْ} caché, facultatif", "le lām du but"],
+            [
+              "un {ar|أَنْ} caché, obligatoire",
+              "le lām du déni, {ar|حَتَّى}, le fā' de conséquence, le wāw d'accompagnement, {ar|أَوْ}"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.practice-3#2",
+      "type": "sort",
+      "categories": [ { "fr": "{ar|حَتَّى}" }, { "fr": "le fā' de conséquence" }, { "fr": "le wāw d'accompagnement" } ],
+      "cards": [
+        { "ar": "تَعَلَّمْ حَتَّى تَنْجَحَ", "category": 0 },
+        { "ar": "اِنْتَظِرْ حَتَّى يَصِلَ زَيْدٌ", "category": 0 },
+        { "ar": "اِجْتَهِدْ فَتَنْجَحَ", "category": 1 },
+        { "ar": "أَيْنَ بَيْتُكَ فَأَزُورَكَ؟", "category": 1 },
+        { "ar": "لَا تَأْكُلِ السَّمَكَ وَتَشْرَبَ اللَّبَنَ", "category": 2 },
+        { "ar": "أَتَسْمَعُ الدَّرْسَ وَتَلْعَبَ؟", "category": 2 }
+      ],
+      "instruction": "Quel outil est dans cette phrase ?",
+      "instructionAr": "مَا الْأَدَاةُ فِي هٰذِهِ الْجُمْلَةِ؟",
+      "explain": "{ar|حَتَّى} est un mot séparé. Le fā' de conséquence et le wāw d'accompagnement sont collés au verbe."
+    },
+    {
+      "id": "ajroumiya.l10.practice-3#3",
+      "type": "spot",
+      "instruction": "Touche l'outil de l'accusatif.",
+      "instructionAr": "عَيِّنِ النَّاصِبَ.",
+      "words": ["اِجْتَهِدْ", "أَوْ", "تَنْجَحَ"],
+      "answers": [1],
+      "fr": "Applique-toi jusqu'à ce que tu réussisses.",
+      "explain": "{ar|أَوْ} (« jusqu'à ce que ») est l'outil de l'accusatif : après lui, un {ar|أَنْ} caché met {ar|تَنْجَحَ} à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l10.practice-3#4",
+      "type": "question",
+      "prompt": { "fr": "Combien d'outils agissent par un {ar|أَنْ} caché obligatoire ?" },
+      "choices": [ { "fr": "cinq" }, { "fr": "quatre" }, { "fr": "un" } ],
+      "answer": 0,
+      "explain": "Cinq : le lām du déni, {ar|حَتَّى}, le fā' de conséquence, le wāw d'accompagnement et {ar|أَوْ}."
+    },
+    {
+      "id": "ajroumiya.l10.practice-3#5",
+      "type": "fill_gap",
+      "sentence": "تَعَلَّمْتُ الْعَرَبِيَّةَ {0} الْقُرْآنَ.",
+      "fr": "J'ai appris l'arabe pour comprendre le Coran.",
+      "gaps": [ { "answers": ["لِأَفْهَمَ"] } ],
+      "options": ["لِأَفْهَمَ", "لَنْ أَفْهَمَ", "لَمْ أَفْهَمْ"],
+      "explain": "Le lām du but + le présent à l'accusatif : {ar|لِأَفْهَمَ}. {ar|لَنْ أَفْهَمَ} et {ar|لَمْ أَفْهَمْ} sont des négations."
+    },
+    {
+      "id": "ajroumiya.l10.practice-3#6",
+      "type": "true_false",
+      "statement": {
+        "fr": "Le lām du déni et le lām du but agissent tous deux par un {ar|أَنْ} caché, mais le premier est obligatoire et le second facultatif."
+      },
+      "answer": true,
+      "explain": "Oui : pour le lām du but, on peut dire le {ar|أَنْ} ({ar|لِأَنْ أَفْهَمَ}) ; pour le lām du déni, on ne le peut jamais."
+    },
+    {
+      "id": "ajroumiya.l10.practice-3#7",
+      "type": "order",
+      "fr": "Ne délaisse pas la prière, sans quoi tu seras parmi les perdants.",
+      "answers": [["لَا", "تَتْرُكِ", "الصَّلَاةَ", "فَتَكُونَ", "مِنَ", "الْخَاسِرِينَ"]],
+      "punctuation": ".",
+      "explain": "L'interdiction, puis le fā' de conséquence collé au présent à l'accusatif {ar|تَكُونَ}."
+    },
+    {
+      "id": "ajroumiya.l10.practice-3#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Étudie jusqu'à ce que tu réussisses.",
+      "answers": ["تَعَلَّمْ حَتَّى تَنْجَحَ.", "تَعَلَّمْ أَوْ تَنْجَحَ."],
+      "explain": "L'impératif, {ar|حَتَّى}, puis le présent à l'accusatif {ar|تَنْجَحَ}."
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "id": "ajroumiya.l10.grammar-12",
+  "type": "grammar",
+  "title": "{ar|كَيْ} : la raison",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l10.grammar-12#1",
+      "type": "tip",
+      "title": "{ar|كَيْ} : quatre mots",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur définit {ar|كَيْ} par **quatre mots** : l'accusatif, le nom d'action, l'avenir et la justification. Comme {ar|أَنْ}, elle forme avec son verbe un **nom d'action reconstitué**."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "جِئْتُ كَيْ أُكْرِمَكَ", "fr": "Je suis venu pour t'honorer." },
+              "to": { "ar": "جِئْتُ لِإِكْرَامِكَ", "fr": "Je suis venu pour t'honorer (avec un nom d'action)." },
+              "label": "le même sens"
+            }
+          ]
+        }
+      ]
+    },
+    { "id": "ajroumiya.l10.grammar-12#2", "type": "present", "item": "p:kay-def" },
+    { "id": "ajroumiya.l10.grammar-12#3", "type": "present", "item": "w:taalil" },
+    {
+      "id": "ajroumiya.l10.grammar-12#4",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire la « justification » (le mot {ar|تَعْلِيلٌ}) pour {ar|كَيْ} ?" },
+      "choices": [
+        { "fr": "ce qui la suit est la raison de ce qui précède" },
+        { "fr": "ce qui la suit est la conséquence de ce qui précède" },
+        { "fr": "ce qui la suit est une question" }
+      ],
+      "answer": 0,
+      "explain": "Dans {ar|جِئْتُ كَيْ أُكْرِمَكَ}, honorer est la raison de ma venue."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-12#5",
+      "type": "tip",
+      "title": "Les trois états de {ar|كَيْ}",
+      "blocks": [
+        { "type": "resume", "ar": "لِ(كَيْ) ثَلَاثَةُ أَحْوَالٍ.", "fr": "Pour {ar|كَيْ}, il y a trois états." },
+        {
+          "type": "table",
+          "header": ["État", "Exemple", "Ce qu'il faut comprendre"],
+          "rows": [
+            ["1", "{ar|جِئْتُ لِكَيْ أُكْرِمَكَ}", "le lām de justification est écrit devant {ar|كَيْ}"],
+            [
+              "2",
+              "{ar|جِئْتُ كَيْ أُكْرِمَكَ}",
+              "le lām de justification est sous-entendu (on pourrait le dire : {ar|لِكَيْ})"
+            ],
+            [
+              "3",
+              "{ar|جِئْتُ كَيْ أُكْرِمَكَ}",
+              "{ar|كَيْ} est une préposition de justification, et un {ar|أَنْ} caché met le verbe à l'accusatif ({ar|كَيْ أَنْ})"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Les états 2 et 3 sont deux façons de lire la même phrase : on ne les distingue pas à l'écrit."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.grammar-12#6",
+      "type": "analysis",
+      "words": ["جَاءَ", "زَيْدٌ", "كَيْ", "يُكْرِمَكَ"],
+      "fr": "Zayd est venu pour t'honorer.",
+      "targets": [
+        {
+          "word": 3,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلُ أَمْرٍ", "fr": "verbe à l'impératif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْزُومٌ", "fr": "jussif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "النَّاصِبُ", "fr": "ce qui met le verbe à l'accusatif" },
+              "choices": [
+                { "ar": "بِكَيْ", "fr": "par kay" },
+                { "ar": "بِلَنْ", "fr": "par lan" },
+                { "ar": "بِلَمْ", "fr": "par lam" },
+                { "ar": "بِإِذَنْ", "fr": "par idhan" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "السُّكُونُ", "fr": "le sukūn" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|يُكْرِمَكَ} : verbe au présent, à l'accusatif à cause de {ar|كَيْ} ; la marque de son accusatif est la fatha apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.grammar-12#7",
+      "type": "spot",
+      "instruction": "Touche le verbe à l'accusatif.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الْمَنْصُوبَ.",
+      "words": ["جِئْتُ", "لِكَيْ", "أُكْرِمَكَ"],
+      "answers": [2],
+      "fr": "Je suis venu pour t'honorer.",
+      "explain": "Le verbe à l'accusatif est {ar|أُكْرِمَكَ} : la fatha avant le pronom {ar|كَ}."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-12#8",
+      "type": "fill_gap",
+      "sentence": "جِئْتُ كَيْ {0}.",
+      "fr": "Je suis venu pour t'honorer.",
+      "gaps": [ { "answers": ["أُكْرِمَكَ"] } ],
+      "options": ["أُكْرِمَكَ", "أَكْرَمْتُكَ", "يُكْرِمُونَ"],
+      "explain": "Après {ar|كَيْ}, on met le présent à l'accusatif : {ar|أُكْرِمَكَ}. Un passé ({ar|أَكْرَمْتُكَ}) ne convient pas."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-12#9",
+      "type": "true_false",
+      "statement": {
+        "fr": "Selon le professeur, {ar|كَيْ} ressemble à {ar|أَنْ} : elle forme avec ce qui la suit un nom d'action reconstitué."
+      },
+      "answer": true,
+      "explain": "Oui : {ar|كَيْ} comme {ar|أَنْ} (celle du nom d'action) se change, avec son verbe, en un nom d'action reconstitué."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-12#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je suis venu pour apprendre.",
+      "answers": [
+        "جِئْتُ كَيْ أَتَعَلَّمَ.",
+        "جِئْتُ لِكَيْ أَتَعَلَّمَ.",
+        "جِئْتُ لِأَتَعَلَّمَ.",
+        "أَنَا جِئْتُ كَيْ أَتَعَلَّمَ."
+      ],
+      "explain": "{ar|كَيْ} (avec ou sans {ar|لِ}) + le présent à l'accusatif {ar|أَتَعَلَّمَ} ; {ar|لِأَتَعَلَّمَ} exprime le même but."
+    }
+  ]
+}

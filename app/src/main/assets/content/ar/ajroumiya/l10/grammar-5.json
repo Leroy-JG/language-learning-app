@@ -1,0 +1,121 @@
+{
+  "id": "ajroumiya.l10.grammar-5",
+  "type": "grammar",
+  "title": "Le présent : les quatre lettres du début",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l10.grammar-5#1",
+      "type": "tip",
+      "title": "Reconnaître le présent à son début",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre définit le présent par sa **première lettre** : une des quatre lettres ajoutées, que le professeur rassemble dans le mot {ar|أَنَيْتُ} (ou {ar|نَأْتِي}). Chaque lettre dit **qui** fait l'action :"
+        },
+        {
+          "type": "table",
+          "header": ["Lettre", "Pour qui ?", "Exemple du professeur"],
+          "rows": [
+            ["{ar|أَ}", "pour celui qui parle ({ar|لِلْمُتَكَلِّمِ})", "{ar|أَضْرِبُ} (moi)"],
+            ["{ar|نَ}", "pour ceux qui parlent ({ar|لِلْمُتَكَلِّمِينَ})", "{ar|نَضْرِبُ} (nous)"],
+            [
+              "{ar|تَ}",
+              "pour celui à qui l'on parle et pour celle dont on parle ({ar|لِلْمُخَاطَبِ وَالْغَائِبَةِ})",
+              "{ar|تَضْرِبُ} (toi, toi (f.), vous, elle)"
+            ],
+            ["{ar|يَ}", "pour celui dont on parle ({ar|لِلْغَائِبِ})", "{ar|يَضْرِبُ} (lui, eux deux, eux, elles)"]
+          ]
+        }
+      ]
+    },
+    { "id": "ajroumiya.l10.grammar-5#2", "type": "present", "item": "p:mudari-zawaid" },
+    {
+      "id": "ajroumiya.l10.grammar-5#3",
+      "type": "tip",
+      "title": "Quand la lettre est dans la racine",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un verbe qui commence par {ar|أ}, {ar|ن}, {ar|ت} ou {ar|ي} n'est pas toujours un présent. Si cette lettre **fait partie de la racine** (elle n'est pas ajoutée) et ne dit pas qui agit, le verbe est au **passé**."
+        },
+        { "type": "example", "ar": "أَكَلَ", "fr": "il a mangé (le {ar|أ} est une lettre de la racine)" },
+        { "type": "example", "ar": "يَئِسَ", "fr": "il a désespéré (le {ar|ي} est une lettre de la racine)" },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Compare avec {ar|يَأْكُلُ} (il mange) : le {ar|ي} est ajouté pour dire « il », et la racine {ar|أ ك ل} reste derrière."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.grammar-5#4",
+      "type": "sort",
+      "categories": [ { "fr": "passé" }, { "fr": "présent" } ],
+      "cards": [
+        { "ar": "أَكَلَ", "category": 0 },
+        { "ar": "أَخَذَ", "category": 0 },
+        { "ar": "يَئِسَ", "category": 0 },
+        { "ar": "نَكْتُبُ", "category": 1 },
+        { "ar": "تَذْهَبُ", "category": 1 },
+        { "ar": "أَدْخُلُ", "category": 1 }
+      ],
+      "instruction": "Passé ou présent ?",
+      "instructionAr": "أَمَاضٍ أَمْ مُضَارِعٌ؟",
+      "explain": "{ar|أَكَلَ}, {ar|أَخَذَ} et {ar|يَئِسَ} sont au passé : leur première lettre est de la racine. {ar|نَكْتُبُ}, {ar|تَذْهَبُ} et {ar|أَدْخُلُ} sont au présent : la première lettre est ajoutée."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-5#5",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|أَكَلَ} n'est-il pas un présent, alors qu'il commence par {ar|أ} ?" },
+      "choices": [
+        { "fr": "Le {ar|أ} fait partie de sa racine ; il ne veut pas dire « moi »." },
+        { "fr": "Parce qu'il finit par la fatha." },
+        { "fr": "Parce qu'il a trois lettres." }
+      ],
+      "answer": 0,
+      "explain": "Un présent commence par une lettre **ajoutée** qui dit qui agit. Dans {ar|أَكَلَ}, le {ar|أ} est la première lettre de la racine {ar|أ ك ل}."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-5#6",
+      "type": "sort",
+      "categories": [ { "fr": "moi" }, { "fr": "nous" }, { "fr": "lui" } ],
+      "cards": [
+        { "ar": "أَكْتُبُ", "category": 0 },
+        { "ar": "أَذْهَبُ", "category": 0 },
+        { "ar": "نَكْتُبُ", "category": 1 },
+        { "ar": "نَذْهَبُ", "category": 1 },
+        { "ar": "يَكْتُبُ", "category": 2 },
+        { "ar": "يَذْهَبُ", "category": 2 }
+      ],
+      "instruction": "Qui fait l'action ?",
+      "explain": "Le {ar|أَ} dit « moi », le {ar|نَ} dit « nous » et le {ar|يَ} dit « lui »."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-5#7",
+      "type": "fill_gap",
+      "sentence": "هُوَ {0} الدَّرْسَ.",
+      "fr": "Il écrit la leçon.",
+      "gaps": [ { "answers": ["يَكْتُبُ"] } ],
+      "options": ["يَكْتُبُ", "أَكْتُبُ", "نَكْتُبُ"],
+      "explain": "Pour « il », le présent commence par {ar|يَ} : {ar|يَكْتُبُ}."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-5#8",
+      "type": "order",
+      "fr": "Nous écrivons la leçon.",
+      "answers": [["نَكْتُبُ", "الدَّرْسَ"]],
+      "punctuation": ".",
+      "explain": "Le {ar|نَ} dit « nous » : {ar|نَكْتُبُ}, puis le complément {ar|الدَّرْسَ}."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-5#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'écris.",
+      "answers": ["أَكْتُبُ.", "أَنَا أَكْتُبُ."],
+      "explain": "Le {ar|أَ} dit « moi » : {ar|أَكْتُبُ}. Le pronom {ar|أَنَا} peut s'ajouter."
+    }
+  ]
+}

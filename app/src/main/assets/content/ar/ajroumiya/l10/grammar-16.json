@@ -1,0 +1,181 @@
+{
+  "id": "ajroumiya.l10.grammar-16",
+  "type": "grammar",
+  "title": "Le fā' de conséquence",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l10.grammar-16#1",
+      "type": "tip",
+      "title": "Un {ar|فَ} qui dit « de sorte que »",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "فَاءُ السَّبَبِيَّةِ: تُفِيدُ أَنَّ مَا قَبْلَهَا سَبَبٌ لِمَا بَعْدَهَا، وَيُشْتَرَطُ أَنْ تَقَعَ بَعْدَ نَفْيٍ أَوْ طَلَبٍ مَحْضٍ.",
+          "fr": "Le fā' de conséquence indique que ce qui précède est la cause de ce qui suit ; il faut qu'elle vienne après une négation ou après une demande pure."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Tu connais déjà, du chapitre 13 du tome 3, le verbe au jussif qui répond à une demande (sans {ar|فَ}). Avec le fā', le verbe est à l'accusatif."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l10.grammar-16#2", "type": "present", "item": "w:fa-sababiyya" },
+    { "id": "ajroumiya.l10.grammar-16#3", "type": "present", "item": "w:talab-mahd" },
+    {
+      "id": "ajroumiya.l10.grammar-16#4",
+      "type": "question",
+      "prompt": { "fr": "Après quoi le fā' de conséquence peut-il mettre le verbe à l'accusatif ?" },
+      "choices": [
+        { "fr": "après une négation ou une demande pure" },
+        { "fr": "après n'importe quel verbe" },
+        { "fr": "après un nom au génitif" }
+      ],
+      "answer": 0,
+      "explain": "C'est la condition que donne le professeur : une négation, ou l'une des huit sortes de demande pure."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-16#5",
+      "type": "tip",
+      "title": "Après une négation",
+      "blocks": [
+        {
+          "type": "example",
+          "ar": "لَا يُقْضَى عَلَيْهِمْ فَيَمُوتُوا",
+          "fr": "leur mort n'est pas décrétée, ce qui les ferait mourir (Coran 35:36)"
+        },
+        {
+          "type": "resume",
+          "ar": "يَمُوتُوا: فِعْلٌ مُضَارِعٌ مَنْصُوبٌ بِأَنْ مُضْمَرَةٍ وَعَلَامَةُ نَصْبِهِ حَذْفُ النُّونِ لِأَنَّهُ مِنَ الْأَفْعَالِ الْخَمْسَةِ.",
+          "fr": "{ar|يَمُوتُوا} : verbe au présent, à l'accusatif par un {ar|أَنْ} sous-entendu ; la marque de son accusatif est la suppression du nūn, parce que c'est l'un des cinq verbes."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur : la cause de la mort, c'est la sentence rendue contre eux."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Pas dans les diapositives : après une négation, le verbe à l'accusatif est nié lui aussi. Ici : la sentence n'est pas rendue, donc ils ne meurent pas ; avec le verbe au nominatif ({ar|فَيَمُوتُونَ}), le sens serait autre."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.grammar-16#6",
+      "type": "spot",
+      "instruction": "Touche le verbe à l'accusatif.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الْمَنْصُوبَ.",
+      "words": ["لَا", "يُقْضَى", "عَلَيْهِمْ", "فَيَمُوتُوا"],
+      "answers": [3],
+      "fr": "Leur mort n'est pas décrétée, ce qui les ferait mourir.",
+      "explain": "{ar|يَمُوتُوا} est à l'accusatif : le nūn des cinq verbes est supprimé. {ar|يُقْضَى} est un verbe au passif."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-16#7",
+      "type": "tip",
+      "title": "Après une demande pure : quatre exemples",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Demande", "Exemple du professeur", "Traduction"],
+          "rows": [
+            ["l'ordre", "{ar|اِجْتَهِدْ فَتَنْجَحَ}", "Applique-toi, de sorte que tu réussisses."],
+            [
+              "la prière",
+              "{ar|اللَّهُمَّ حَبِّبْ إِلَيَّ الْإِيمَانَ فَأُفْلِحَ}",
+              "Ô Allah, fais-moi aimer la foi, de sorte que je réussisse."
+            ],
+            [
+              "l'interdiction",
+              "{ar|لَا تَتْرُكِ الصَّلَاةَ فَتَكُونَ مِنَ الْخَاسِرِينَ}",
+              "Ne délaisse pas la prière, sans quoi tu seras parmi les perdants."
+            ],
+            ["la question", "{ar|أَيْنَ بَيْتُكَ فَأَزُورَكَ؟}", "Où est ta maison, que je te rende visite ?"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.grammar-16#8",
+      "type": "sort",
+      "categories": [ { "fr": "un ordre" }, { "fr": "une interdiction" }, { "fr": "une question" } ],
+      "cards": [
+        { "ar": "اِجْتَهِدْ فَتَنْجَحَ", "category": 0 },
+        { "ar": "لَا تَتْرُكِ الصَّلَاةَ فَتَكُونَ مِنَ الْخَاسِرِينَ", "category": 1 },
+        { "ar": "أَيْنَ بَيْتُكَ فَأَزُورَكَ؟", "category": 2 }
+      ],
+      "instruction": "Quelle sorte de demande est-ce ?",
+      "explain": "{ar|اِجْتَهِدْ} : un ordre. {ar|لَا تَتْرُكِ} : une interdiction. {ar|أَيْنَ بَيْتُكَ؟} : une question."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-16#9",
+      "type": "tip",
+      "title": "Les quatre autres demandes",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Demande", "Ce que c'est", "Exemple du professeur"],
+          "rows": [
+            ["l'offre", "demander avec douceur", "{ar|أَلَا تَزُورُنِي غَدًا فَأُكْرِمَكَ}"],
+            ["l'exhortation", "demander en insistant", "{ar|هَلَّا تَزُورُنَا فَتُحَدِّثَنَا}"],
+            [
+              "le souhait",
+              "demander l'impossible (ou le très difficile, d'après la définition classique)",
+              "{ar|يَا لَيْتَنِي كُنْتُ مَعَهُمْ فَأَفُوزَ فَوْزًا عَظِيمًا} (Coran 4:73)"
+            ],
+            [
+              "l'espoir",
+              "demander ce qui est possible",
+              "{ar|أَوْ يَذَّكَّرُ فَتَنْفَعَهُ الذِّكْرَى} (Coran 80:4)"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Traductions : « Ne me rendras-tu pas visite demain, de sorte que je t'honore ? » ; « Et si tu nous rendais visite, de sorte que tu nous parles ? » ; « Ah, si seulement j'étais avec eux, de sorte que je remporte un grand succès ! » ; « …ou qu'il se rappelle, de sorte que le rappel lui profite ». Le verset 80:4 vient après {ar|لَعَلَّهُ يَزَّكَّى}."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.grammar-16#10",
+      "type": "question",
+      "prompt": { "fr": "Quelle sorte de demande est {ar|أَلَا تَزُورُنِي غَدًا فَأُكْرِمَكَ} ?" },
+      "choices": [
+        { "fr": "l'offre (demander avec douceur)" },
+        { "fr": "l'exhortation (demander en insistant)" },
+        { "fr": "la question" }
+      ],
+      "answer": 0,
+      "explain": "{ar|أَلَا} introduit une offre, faite avec douceur. Avec insistance, on dirait {ar|هَلَّا} (l'exhortation)."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-16#11",
+      "type": "order",
+      "fr": "Où est ta maison, que je te rende visite ?",
+      "answers": [["أَيْنَ", "بَيْتُكَ", "فَأَزُورَكَ"]],
+      "punctuation": "؟",
+      "explain": "La question, puis le fā' de conséquence avec le présent à l'accusatif {ar|أَزُورَكَ}."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-16#12",
+      "type": "true_false",
+      "statement": {
+        "fr": "Le verbe qui suit le fā' de conséquence, après une demande pure, est à l'accusatif par un {ar|أَنْ} caché."
+      },
+      "answer": true,
+      "explain": "Oui : le professeur range le fā' de conséquence parmi les outils qui agissent par un {ar|أَنْ} caché obligatoire."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-16#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Applique-toi, de sorte que tu réussisses.",
+      "answers": ["اِجْتَهِدْ فَتَنْجَحَ."],
+      "explain": "L'ordre {ar|اِجْتَهِدْ}, puis {ar|فَ} collé au présent à l'accusatif {ar|تَنْجَحَ}."
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "id": "ajroumiya.l10.grammar-3",
+  "type": "grammar",
+  "title": "Le passé : la méthode des Basriens",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l10.grammar-3#1",
+      "type": "tip",
+      "title": "Une deuxième façon de l'analyser",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Les **Basriens** (les grammairiens de Basra) analysent le passé autrement : quand un pronom sujet à voyelle ou le wāw du groupe se colle, la fin est construite sur la marque que l'on **voit** : le sukūn ou la damma. Le professeur donne trois cas :"
+        },
+        {
+          "type": "resume",
+          "ar": "طَرِيقَةُ الْبَصْرِيِّينَ: الْبِنَاءُ عَلَى الْفَتْحِ الظَّاهِرِ أَوِ الْمُقَدَّرِ إِذَا لَمْ يَتَّصِلْ بِآخِرِهِ ضَمِيرُ رَفْعٍ مُتَحَرِّكٌ وَلَا وَاوُ الْجَمَاعَةِ، وَعَلَى السُّكُونِ إِذَا اتَّصَلَ بِآخِرِهِ ضَمِيرُ رَفْعٍ مُتَحَرِّكٌ، وَعَلَى الضَّمِّ إِذَا اتَّصَلَ بِآخِرِهِ وَاوُ الْجَمَاعَةِ.",
+          "fr": "La méthode des Basriens : le passé est construit sur la fatha, apparente ou sous-entendue, si rien ne s'est collé à sa fin (ni un pronom sujet à voyelle, ni le wāw du groupe) ; sur le sukūn si un pronom sujet à voyelle s'est collé à sa fin ; sur la damma si le wāw du groupe s'est collé à sa fin."
+        },
+        {
+          "type": "table",
+          "header": ["Méthode de l'auteur", "Méthode des Basriens"],
+          "rows": [
+            ["{ar|ضَرَبَ} : la fatha apparente", "{ar|ضَرَبَ} : la fatha"],
+            ["{ar|ضَرَبْتُ} : la fatha sous-entendue", "{ar|ضَرَبْتُ} : le sukūn"],
+            ["{ar|ضَرَبُوا} : la fatha sous-entendue", "{ar|ضَرَبُوا} : la damma"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans une leçon suivante, le professeur appelle la méthode de l'auteur « celle des Kūfiens » (les grammairiens de Kūfa) : pour eux, le passé est toujours construit sur la fatha."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.grammar-3#2",
+      "type": "analysis",
+      "words": ["قَرَأْتُ", "الْكِتَابَ"],
+      "fr": "J'ai lu le livre.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلُ أَمْرٍ", "fr": "verbe à l'impératif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [ { "ar": "مَبْنِيٌّ", "fr": "invariable" }, { "ar": "مُعْرَبٌ", "fr": "variable" } ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا؟", "fr": "sur quoi ?" },
+              "choices": [
+                { "ar": "السُّكُونِ", "fr": "le sukūn" },
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "الضَّمِّ", "fr": "la damma" },
+                { "ar": "حَذْفِ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "حَذْفِ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            }
+          ],
+          "fr": "{ar|قَرَأْتُ} : verbe au passé, invariable, construit sur le sukūn (méthode des Basriens)."
+        }
+      ],
+      "instruction": "Analyse le verbe selon la méthode des Basriens."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-3#3",
+      "type": "sort",
+      "categories": [ { "fr": "la fatha" }, { "fr": "le sukūn" }, { "fr": "la damma" } ],
+      "cards": [
+        { "ar": "كَتَبَ", "category": 0 },
+        { "ar": "ضَرَبَتْ", "category": 0 },
+        { "ar": "كَتَبْنَ", "category": 1 },
+        { "ar": "قَرَأْتُ", "category": 1 },
+        { "ar": "كَتَبُوا", "category": 2 },
+        { "ar": "ذَهَبُوا", "category": 2 }
+      ],
+      "instruction": "Sur quoi la fin de ce passé est-elle construite (méthode des Basriens) ?",
+      "explain": "La fatha : rien de collé, ou le tā' du féminin sans voyelle. Le sukūn : un pronom sujet à voyelle ({ar|نَ}, {ar|تُ}). La damma : le wāw du groupe."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-3#4",
+      "type": "analysis",
+      "words": ["ذَهَبُوا", "إِلَى", "الْمَسْجِدِ"],
+      "fr": "Ils sont allés à la mosquée.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلُ أَمْرٍ", "fr": "verbe à l'impératif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [ { "ar": "مَبْنِيٌّ", "fr": "invariable" }, { "ar": "مُعْرَبٌ", "fr": "variable" } ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا؟", "fr": "sur quoi ?" },
+              "choices": [
+                { "ar": "الضَّمِّ", "fr": "la damma" },
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "السُّكُونِ", "fr": "le sukūn" },
+                { "ar": "حَذْفِ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "حَذْفِ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            }
+          ],
+          "fr": "{ar|ذَهَبُوا} : verbe au passé, invariable, construit sur la damma (méthode des Basriens)."
+        }
+      ],
+      "instruction": "Analyse le verbe selon la méthode des Basriens."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-3#5",
+      "type": "question",
+      "prompt": { "fr": "Pour {ar|ضَرَبْتُ}, que disent l'auteur et les Basriens ?" },
+      "choices": [
+        { "fr": "l'auteur : la fatha sous-entendue ; les Basriens : le sukūn" },
+        { "fr": "l'auteur : le sukūn ; les Basriens : la fatha sous-entendue" },
+        { "fr": "les deux disent : la damma" }
+      ],
+      "answer": 0,
+      "explain": "L'auteur garde la fatha, qu'il dit sous-entendue ; les Basriens retiennent la marque que l'on voit quand un pronom à voyelle se colle : le sukūn."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-3#6",
+      "type": "true_false",
+      "statement": { "fr": "Selon les Basriens, {ar|كَتَبُوا} est construit sur la damma." },
+      "answer": true,
+      "explain": "Oui : le wāw du groupe est collé à la fin, et la fin du verbe est construite sur la damma."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-3#7",
+      "type": "fill_gap",
+      "sentence": "ضَرَبْتُ: فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى {0}.",
+      "fr": "{ar|ضَرَبْتُ} : verbe au passé, construit sur le sukūn (méthode des Basriens).",
+      "gaps": [ { "answers": ["السُّكُونِ"] } ],
+      "options": ["السُّكُونِ", "الْفَتْحِ", "الضَّمِّ"],
+      "explain": "Avec le pronom sujet {ar|تُ} collé à la fin, les Basriens disent : construit sur le sukūn."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-3#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ils sont allés à la mosquée.",
+      "answers": ["ذَهَبُوا إِلَى الْمَسْجِدِ.", "هُمْ ذَهَبُوا إِلَى الْمَسْجِدِ."],
+      "explain": "{ar|ذَهَبُوا} : le passé avec le wāw du groupe, puis {ar|إِلَى الْمَسْجِدِ}."
+    }
+  ]
+}

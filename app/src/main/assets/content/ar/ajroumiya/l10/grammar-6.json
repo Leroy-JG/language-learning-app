@@ -1,0 +1,218 @@
+{
+  "id": "ajroumiya.l10.grammar-6",
+  "type": "grammar",
+  "title": "Le présent : quand il ne varie plus",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l10.grammar-6#1",
+      "type": "tip",
+      "title": "Le présent est variable, sauf deux fois",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Les verbes sont d'ordinaire **invariables** : le passé et l'impératif ne changent pas. Le **présent** fait exception : il varie, sauf quand un **nūn** s'est collé **directement** à sa fin. Le professeur dit :"
+        },
+        {
+          "type": "resume",
+          "ar": "الْأَصْلُ فِي الْأَفْعَالِ أَنْ تَكُونَ مَبْنِيَّةً إِلَّا الْفِعْلَ الْمُضَارِعَ إِذَا لَمْ يَتَّصِلْ بِآخِرِهِ نُونُ التَّوْكِيدِ وَلَا نُونُ النِّسْوَةِ.",
+          "fr": "Le principe, pour les verbes, est d'être invariables, sauf le présent quand ni le nūn d'insistance ni le nūn des femmes n'est collé à sa fin."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l10.grammar-6#2", "type": "present", "item": "w:nun-niswa" },
+    {
+      "id": "ajroumiya.l10.grammar-6#3",
+      "type": "tip",
+      "title": "Le nūn d'insistance : la fatha",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le nūn d'insistance est un nūn ajouté à la fin du présent ou de l'impératif pour **appuyer** le verbe. Il a deux formes : le nūn **lourd** {ar|نَّ} et le nūn **léger** {ar|نْ}."
+        },
+        {
+          "type": "resume",
+          "ar": "نُونُ التَّوْكِيدِ: نُونٌ زَائِدَةٌ تَلْحَقُ آخِرَ الْفِعْلِ الْمُضَارِعِ أَوِ الْأَمْرِ لِتَوْكِيدِ الْفِعْلِ.",
+          "fr": "Le nūn d'insistance est un nūn ajouté, qui se colle à la fin du présent ou de l'impératif pour appuyer le verbe."
+        },
+        {
+          "type": "paragraph",
+          "text": "Si le nūn **touche** le verbe (aucun pronom, comme l'alif du duel, le yā' ou le wāw, ne s'est mis entre les deux), le verbe est **construit sur la fatha**."
+        },
+        { "type": "example", "ar": "لَا تَضْرِبَنَّ", "fr": "ne frappe surtout pas" },
+        { "type": "example", "ar": "لَا تَجْلِسَنْ", "fr": "ne t'assieds surtout pas" },
+        { "type": "example", "ar": "اُكْتُبَنَّ الدَّرْسَ", "fr": "écris bien la leçon !" }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.grammar-6#4",
+      "type": "analysis",
+      "words": ["لَا", "تَضْرِبَنَّ", "زَيْدًا"],
+      "fr": "Ne frappe surtout pas Zayd.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلُ أَمْرٍ", "fr": "verbe à l'impératif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [ { "ar": "مَبْنِيٌّ", "fr": "invariable" }, { "ar": "مُعْرَبٌ", "fr": "variable" } ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا؟", "fr": "sur quoi ?" },
+              "choices": [
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "السُّكُونِ", "fr": "le sukūn" },
+                { "ar": "الضَّمِّ", "fr": "la damma" },
+                { "ar": "حَذْفِ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "حَذْفِ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "بِنُونِ التَّوْكِيدِ", "fr": "par le nūn d'insistance" },
+                { "ar": "بِنُونِ النِّسْوَةِ", "fr": "par le nūn des femmes" },
+                { "ar": "بِأَلِفِ الِاثْنَيْنِ", "fr": "par l'alif du duel" }
+              ],
+              "answer": 0,
+              "lead": "لِاتِّصَالِهِ"
+            }
+          ],
+          "fr": "{ar|تَضْرِبَنَّ} : verbe au présent, invariable, construit sur la fatha, parce que le nūn d'insistance s'est collé à lui."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.grammar-6#5",
+      "type": "tip",
+      "title": "Le nūn des femmes : le sukūn",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand le sujet du verbe est le **nūn des femmes** (le pronom {ar|هُنَّ} ou {ar|أَنْتُنَّ}), le verbe est **construit sur le sukūn**."
+        },
+        {
+          "type": "resume",
+          "ar": "إِذَا كَانَ فَاعِلُ الْفِعْلِ نُونَ النِّسْوَةِ بُنِيَ الْفِعْلُ عَلَى السُّكُونِ.",
+          "fr": "Quand le sujet du verbe est le nūn des femmes, le verbe est construit sur le sukūn."
+        },
+        { "type": "example", "ar": "أَنْتُنَّ تَكْتُبْنَ", "fr": "vous (f.) écrivez" },
+        { "type": "example", "ar": "هُنَّ يَكْتُبْنَ", "fr": "elles écrivent" },
+        {
+          "type": "table",
+          "header": ["Verbe", "Le {ar|ن} est…", "Le verbe est…"],
+          "rows": [
+            ["{ar|هُمْ يَكْتُبُونَ}", "la marque du nominatif (les cinq verbes)", "variable"],
+            ["{ar|هُنَّ يَكْتُبْنَ}", "un pronom : le sujet « elles »", "invariable"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.grammar-6#6",
+      "type": "analysis",
+      "words": ["هُنَّ", "يَكْتُبْنَ", "الدَّرْسَ"],
+      "fr": "Elles écrivent la leçon.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلُ أَمْرٍ", "fr": "verbe à l'impératif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [ { "ar": "مَبْنِيٌّ", "fr": "invariable" }, { "ar": "مُعْرَبٌ", "fr": "variable" } ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا؟", "fr": "sur quoi ?" },
+              "choices": [
+                { "ar": "السُّكُونِ", "fr": "le sukūn" },
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "الضَّمِّ", "fr": "la damma" },
+                { "ar": "حَذْفِ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "حَذْفِ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "بِنُونِ النِّسْوَةِ", "fr": "par le nūn des femmes" },
+                { "ar": "بِنُونِ التَّوْكِيدِ", "fr": "par le nūn d'insistance" },
+                { "ar": "بِوَاوِ الْجَمَاعَةِ", "fr": "par le wāw du groupe" }
+              ],
+              "answer": 0,
+              "lead": "لِاتِّصَالِهِ"
+            }
+          ],
+          "fr": "{ar|يَكْتُبْنَ} : verbe au présent, invariable, construit sur le sukūn, parce que le nūn des femmes s'est collé à lui."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.grammar-6#7",
+      "type": "sort",
+      "categories": [ { "fr": "variable" }, { "fr": "invariable" } ],
+      "cards": [
+        { "ar": "يَكْتُبُ", "category": 0 },
+        { "ar": "تَكْتُبِينَ", "category": 0 },
+        { "ar": "يَكْتُبُونَ", "category": 0 },
+        { "ar": "يَكْتُبْنَ", "category": 1 },
+        { "ar": "لَا تَكْتُبَنَّ", "category": 1 },
+        { "ar": "تَكْتُبْنَ", "category": 1 }
+      ],
+      "instruction": "Ce verbe est-il variable ou invariable ?",
+      "instructionAr": "أَهٰذَا الْفِعْلُ مُعْرَبٌ أَمْ مَبْنِيٌّ؟",
+      "explain": "{ar|يَكْتُبُ}, {ar|تَكْتُبِينَ} et {ar|يَكْتُبُونَ} varient (ils ont une marque de cas). {ar|يَكْتُبْنَ} et {ar|تَكْتُبْنَ} (le nūn des femmes) et {ar|لَا تَكْتُبَنَّ} (le nūn d'insistance) ne varient plus."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-6#8",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|يَكْتُبْنَ}, à quoi sert le nūn ?" },
+      "choices": [
+        { "fr": "c'est un pronom : le sujet « elles »" },
+        { "fr": "c'est la marque du nominatif" },
+        { "fr": "c'est un nūn d'insistance" }
+      ],
+      "answer": 0,
+      "explain": "Le nūn de {ar|يَكْتُبْنَ} est le pronom « elles ». Celui de {ar|يَكْتُبُونَ} est la marque du nominatif des cinq verbes."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-6#9",
+      "type": "true_false",
+      "statement": { "fr": "Un verbe au présent auquel le nūn des femmes est collé est invariable." },
+      "answer": true,
+      "explain": "Oui : il est construit sur le sukūn, quelle que soit la phrase."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-6#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Elles écrivent.",
+      "answers": ["هُنَّ يَكْتُبْنَ.", "يَكْتُبْنَ."],
+      "explain": "{ar|يَكْتُبْنَ} : le présent avec le nūn des femmes, qui se suffit à lui-même (le pronom {ar|هُنَّ} peut s'ajouter)."
+    }
+  ]
+}

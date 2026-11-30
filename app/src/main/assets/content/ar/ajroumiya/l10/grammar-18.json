@@ -1,0 +1,214 @@
+{
+  "id": "ajroumiya.l10.grammar-18",
+  "type": "grammar",
+  "title": "{ar|أَوْ} : jusqu'à ce que, à moins que",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l10.grammar-18#1",
+      "type": "tip",
+      "title": "Un {ar|أَوْ} qui met le verbe à l'accusatif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tu connais {ar|أَوْ} (« ou »). Ici, il s'agit d'un autre {ar|أَوْ} : celui qui veut dire « jusqu'à ce que » ou « à moins que »."
+        },
+        {
+          "type": "resume",
+          "ar": "أَوْ: الَّتِي بِمَعْنَى إِلَى أَوْ إِلَّا الِاسْتِثْنَائِيَّةِ.",
+          "fr": "{ar|أَوْ} qui a le sens de {ar|إِلَى} (« jusqu'à ») ou de {ar|إِلَّا} (« sauf », celle de l'exception)."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans sa liste des dix outils, le professeur donne pour {ar|أَوْ} l'exemple : {ar|لَأَسْتَسْهِلَنَّ الصَّعْبَ أَوْ أُدْرِكَ الْمُنَى} (« je rendrai le difficile facile, jusqu'à ce que j'atteigne ce que je désire »)."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.grammar-18#2",
+      "type": "tip",
+      "title": "Comment la reconnaître ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "On le sait en essayant de la remplacer : si l'on peut mettre {ar|إِلَى أَنْ} ou {ar|إِلَّا أَنْ} à sa place **sans changer le sens**, c'est ce {ar|أَوْ}."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "اِجْتَهِدْ أَوْ تَنْجَحَ", "fr": "Applique-toi jusqu'à ce que tu réussisses." },
+              "to": { "ar": "اِجْتَهِدْ إِلَى أَنْ تَنْجَحَ", "fr": "Applique-toi jusqu'à ce que tu réussisses." },
+              "label": "{ar|إِلَى أَنْ}"
+            },
+            {
+              "from": {
+                "ar": "لَأُقَاتِلَنَّ الْكُفَّارَ أَوْ يُسْلِمُوا",
+                "fr": "Je combattrai les mécréants à moins qu'ils n'embrassent l'islam."
+              },
+              "to": { "ar": "لَأُقَاتِلَنَّ الْكُفَّارَ إِلَّا أَنْ يُسْلِمُوا", "fr": "La même phrase." },
+              "label": "{ar|إِلَّا أَنْ}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.grammar-18#3",
+      "type": "analysis",
+      "words": ["اِجْتَهِدْ", "أَوْ", "تَنْجَحَ"],
+      "fr": "Applique-toi jusqu'à ce que tu réussisses.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلُ أَمْرٍ", "fr": "verbe à l'impératif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْزُومٌ", "fr": "jussif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "النَّاصِبُ", "fr": "ce qui met le verbe à l'accusatif" },
+              "choices": [
+                { "ar": "بِأَنْ مُضْمَرَةٍ وُجُوبًا", "fr": "par un an caché, obligatoire" },
+                { "ar": "بِلَنْ", "fr": "par lan" },
+                { "ar": "بِكَيْ", "fr": "par kay" },
+                { "ar": "بِأَنْ مُضْمَرَةٍ جَوَازًا", "fr": "par un an caché, facultatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "السُّكُونُ", "fr": "le sukūn" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|تَنْجَحَ} : verbe au présent, à l'accusatif par un {ar|أَنْ} sous-entendu (obligatoire) ; la marque de son accusatif est la fatha apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.grammar-18#4",
+      "type": "question",
+      "prompt": { "fr": "Comment reconnaît-on ce {ar|أَوْ} ?" },
+      "choices": [
+        { "fr": "on peut le remplacer par {ar|إِلَى أَنْ} ou {ar|إِلَّا أَنْ} sans changer le sens" },
+        { "fr": "il suit toujours un verbe au passé" },
+        { "fr": "il sépare deux noms" }
+      ],
+      "answer": 0,
+      "explain": "C'est le test du professeur : si le remplacement ne change pas le sens, c'est le {ar|أَوْ} qui met le verbe à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-18#5",
+      "type": "analysis",
+      "words": ["لَأُقَاتِلَنَّ", "الْكُفَّارَ", "أَوْ", "يُسْلِمُوا"],
+      "fr": "Je combattrai les mécréants à moins qu'ils n'embrassent l'islam.",
+      "targets": [
+        {
+          "word": 3,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلُ أَمْرٍ", "fr": "verbe à l'impératif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْزُومٌ", "fr": "jussif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "النَّاصِبُ", "fr": "ce qui met le verbe à l'accusatif" },
+              "choices": [
+                { "ar": "بِأَنْ مُضْمَرَةٍ وُجُوبًا", "fr": "par un an caché, obligatoire" },
+                { "ar": "بِلَنْ", "fr": "par lan" },
+                { "ar": "بِكَيْ", "fr": "par kay" },
+                { "ar": "بِأَنْ مُضْمَرَةٍ جَوَازًا", "fr": "par un an caché, facultatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "السُّكُونُ", "fr": "le sukūn" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "الْأَفْعَالِ الْخَمْسَةِ", "fr": "les cinq verbes" },
+                { "ar": "الْأَسْمَاءِ الْخَمْسَةِ", "fr": "les cinq noms" },
+                { "ar": "الْمَبْنِيَّاتِ", "fr": "les invariables" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ مِنَ"
+            }
+          ],
+          "fr": "{ar|يُسْلِمُوا} : verbe au présent, à l'accusatif par un {ar|أَنْ} sous-entendu (obligatoire) ; la marque de son accusatif est la suppression du nūn, parce que c'est l'un des cinq verbes."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.grammar-18#6",
+      "type": "fill_gap",
+      "sentence": "اِجْتَهِدْ {0} تَنْجَحَ.",
+      "fr": "Applique-toi jusqu'à ce que tu réussisses.",
+      "gaps": [ { "answers": ["أَوْ"] } ],
+      "options": ["أَوْ", "لَنْ", "لَمْ"],
+      "explain": "{ar|أَوْ} (« jusqu'à ce que ») laisse {ar|تَنْجَحَ} à l'accusatif. {ar|لَنْ} et {ar|لَمْ} donneraient des négations qui ne conviennent pas."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-18#7",
+      "type": "true_false",
+      "statement": { "fr": "Après ce {ar|أَوْ}, c'est le mot {ar|أَوْ} lui-même qui met le verbe à l'accusatif." },
+      "answer": false,
+      "explain": "Non : c'est un {ar|أَنْ} caché qui le met à l'accusatif (obligatoire : on ne peut pas le dire)."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-18#8",
+      "type": "order",
+      "fr": "Applique-toi jusqu'à ce que tu réussisses.",
+      "answers": [["اِجْتَهِدْ", "أَوْ", "تَنْجَحَ"]],
+      "punctuation": ".",
+      "explain": "L'impératif, {ar|أَوْ}, puis le présent à l'accusatif."
+    }
+  ]
+}

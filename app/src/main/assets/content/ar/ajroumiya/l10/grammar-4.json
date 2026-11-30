@@ -1,0 +1,247 @@
+{
+  "id": "ajroumiya.l10.grammar-4",
+  "type": "grammar",
+  "title": "L'impératif : un verbe invariable",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l10.grammar-4#1",
+      "type": "tip",
+      "title": "L'impératif d'après le livre et d'après le professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre dit : l'impératif est **toujours au jussif**. Le professeur, lui, l'analyse comme un verbe **invariable** : sa fin est construite sur ce qui met son présent au jussif (sauf avec le nūn d'insistance)."
+        },
+        {
+          "type": "resume",
+          "ar": "فِعْلُ الْأَمْرِ: مَبْنِيٌّ عَلَى مَا يُجْزَمُ بِهِ مُضَارِعُهُ إِلَّا إِذَا اتَّصَلَ بِهِ نُونُ التَّوْكِيدِ فَيُبْنَى عَلَى الْفَتْحِ.",
+          "fr": "Le verbe à l'impératif est construit sur ce qui met son présent au jussif, sauf si le nūn d'insistance s'est collé à lui : il est alors construit sur la fatha."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l10.grammar-4#2", "type": "present", "item": "p:amr-majzum" },
+    {
+      "id": "ajroumiya.l10.grammar-4#3",
+      "type": "tip",
+      "title": "Quatre façons de le construire",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Présent au jussif", "Impératif", "Construit sur"],
+          "rows": [
+            ["{ar|لَمْ تَكْتُبْ}", "{ar|اُكْتُبْ}", "le sukūn"],
+            ["{ar|لَمْ تَكْتُبِي}", "{ar|اُكْتُبِي}", "la suppression du nūn (c'est l'un des cinq verbes)"],
+            ["{ar|لَمْ تَسْعَ}", "{ar|اِسْعَ}", "la suppression de la lettre défectueuse"],
+            ["{ar|اُكْتُبْ} + le nūn d'insistance", "{ar|اُكْتُبَنَّ}", "la fatha (le nūn d'insistance est collé)"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.grammar-4#4",
+      "type": "analysis",
+      "words": ["اُكْتُبْ", "يَا", "زَيْدُ"],
+      "fr": "Écris, Zayd !",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلُ أَمْرٍ", "fr": "verbe à l'impératif" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [ { "ar": "مَبْنِيٌّ", "fr": "invariable" }, { "ar": "مُعْرَبٌ", "fr": "variable" } ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا؟", "fr": "sur quoi ?" },
+              "choices": [
+                { "ar": "السُّكُونِ", "fr": "le sukūn" },
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "الضَّمِّ", "fr": "la damma" },
+                { "ar": "حَذْفِ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "حَذْفِ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            }
+          ],
+          "fr": "{ar|اُكْتُبْ} : verbe à l'impératif, invariable, construit sur le sukūn."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.grammar-4#5",
+      "type": "question",
+      "prompt": { "fr": "Sur quoi l'impératif {ar|اِسْعَ} est-il construit ?" },
+      "choices": [ { "fr": "la suppression de la lettre défectueuse" }, { "fr": "le sukūn" }, { "fr": "la fatha" } ],
+      "answer": 0,
+      "explain": "Le présent au jussif est {ar|لَمْ تَسْعَ} : la lettre défectueuse est supprimée. L'impératif {ar|اِسْعَ} est construit sur cette suppression."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-4#6",
+      "type": "analysis",
+      "words": ["اِسْعَ", "يَا", "زَيْدُ"],
+      "fr": "Cours, Zayd !",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلُ أَمْرٍ", "fr": "verbe à l'impératif" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [ { "ar": "مَبْنِيٌّ", "fr": "invariable" }, { "ar": "مُعْرَبٌ", "fr": "variable" } ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا؟", "fr": "sur quoi ?" },
+              "choices": [
+                { "ar": "حَذْفِ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" },
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "السُّكُونِ", "fr": "le sukūn" },
+                { "ar": "الضَّمِّ", "fr": "la damma" },
+                { "ar": "حَذْفِ النُّونِ", "fr": "la suppression du nūn" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            }
+          ],
+          "fr": "{ar|اِسْعَ} : verbe à l'impératif, invariable, construit sur la suppression de la lettre défectueuse."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.grammar-4#7",
+      "type": "sort",
+      "categories": [
+        { "fr": "le sukūn" },
+        { "fr": "la suppression du nūn" },
+        { "fr": "la suppression de la lettre défectueuse" }
+      ],
+      "cards": [
+        { "ar": "اُكْتُبْ", "category": 0 },
+        { "ar": "اُدْخُلْ", "category": 0 },
+        { "ar": "اُكْتُبُوا", "category": 1 },
+        { "ar": "اُكْتُبِي", "category": 1 },
+        { "ar": "اِسْعَ", "category": 2 },
+        { "ar": "اِجْرِ", "category": 2 }
+      ],
+      "instruction": "Sur quoi cet impératif est-il construit ?",
+      "instructionAr": "عَلَامَ بُنِيَ فِعْلُ الْأَمْرِ؟",
+      "explain": "Le sukūn : {ar|اُكْتُبْ}, {ar|اُدْخُلْ}. La suppression du nūn : {ar|اُكْتُبُوا}, {ar|اُكْتُبِي} (les cinq verbes). La suppression de la lettre défectueuse : {ar|اِسْعَ}, {ar|اِجْرِ}."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-4#8",
+      "type": "analysis",
+      "words": ["اُكْتُبِي", "يَا", "هِنْدُ"],
+      "fr": "Écris, Hind !",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلُ أَمْرٍ", "fr": "verbe à l'impératif" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [ { "ar": "مَبْنِيٌّ", "fr": "invariable" }, { "ar": "مُعْرَبٌ", "fr": "variable" } ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا؟", "fr": "sur quoi ?" },
+              "choices": [
+                { "ar": "حَذْفِ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "السُّكُونِ", "fr": "le sukūn" },
+                { "ar": "الضَّمِّ", "fr": "la damma" },
+                { "ar": "حَذْفِ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "الْأَفْعَالِ الْخَمْسَةِ", "fr": "les cinq verbes" },
+                { "ar": "الْأَسْمَاءِ الْخَمْسَةِ", "fr": "les cinq noms" },
+                { "ar": "الْمَبْنِيَّاتِ", "fr": "les invariables" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ مِنَ"
+            }
+          ],
+          "fr": "{ar|اُكْتُبِي} : verbe à l'impératif, invariable, construit sur la suppression du nūn, parce qu'il fait partie des cinq verbes."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.grammar-4#9",
+      "type": "tip",
+      "title": "La hamza qui ouvre l'impératif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "À l'impératif d'un verbe de **trois lettres**, on ajoute au début une **hamza de liaison**. Sa voyelle dépend de celle de la 2ᵉ lettre de la racine au présent."
+        },
+        {
+          "type": "resume",
+          "ar": "تُزَادُ فِي أَوَّلِ فِعْلِ الْأَمْرِ الثُّلَاثِيِّ هَمْزَةُ وَصْلٍ، وَهٰذِهِ الْهَمْزَةُ تُضَمُّ إِذَا كَانَ عَيْنُ الْفِعْلِ مَضْمُومَةً، وَتُكْسَرُ إِذَا كَانَ عَيْنُ الْفِعْلِ مَفْتُوحَةً أَوْ مَكْسُورَةً.",
+          "fr": "On ajoute au début de l'impératif du verbe de trois lettres une hamza de liaison ; elle prend la damma si la 2ᵉ lettre de la racine est à la damma au présent, et la kasra si elle est à la fatha ou à la kasra."
+        },
+        {
+          "type": "table",
+          "header": ["Présent", "2ᵉ lettre", "Impératif"],
+          "rows": [
+            ["{ar|يَكْتُبُ}", "damma", "{ar|اُكْتُبْ}"],
+            ["{ar|يَضْرِبُ}", "kasra", "{ar|اِضْرِبْ}"],
+            ["{ar|يَذْهَبُ}", "fatha", "{ar|اِذْهَبْ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Cette hamza se met à l'impératif de la plupart des verbes de trois lettres. Quelques impératifs n'en ont pas : {ar|كُلْ} (mange !) ou {ar|خُذْ} (prends !), que tu as déjà rencontrés."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.grammar-4#10",
+      "type": "question",
+      "prompt": { "fr": "Quelle voyelle prend la hamza de liaison de l'impératif de {ar|يَخْرُجُ} ?" },
+      "choices": [ { "fr": "la damma" }, { "fr": "la kasra" }, { "fr": "la fatha" } ],
+      "answer": 0,
+      "explain": "Au présent {ar|يَخْرُجُ}, la 2ᵉ lettre de la racine (le {ar|ر}) est à la damma : la hamza de l'impératif prend la damma ({ar|اُخْرُجْ})."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-4#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Entre, Zayd ! (à un homme)",
+      "answers": ["اُدْخُلْ يَا زَيْدُ.", "يَا زَيْدُ اُدْخُلْ."],
+      "explain": "L'impératif de {ar|يَدْخُلُ} : la 2ᵉ lettre est à la damma, donc {ar|اُدْخُلْ}."
+    }
+  ]
+}

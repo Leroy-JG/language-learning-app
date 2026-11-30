@@ -1,0 +1,303 @@
+{
+  "id": "ajroumiya.l10.grammar-2",
+  "type": "grammar",
+  "title": "Le passé : la fatha, apparente ou sous-entendue",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l10.grammar-2#1",
+      "type": "tip",
+      "title": "Le passé, d'après le livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre dit en une phrase : le passé a **toujours la fatha** à la fin. Pourtant on écrit {ar|كَتَبْتُ} (le sukūn) et {ar|كَتَبُوا} (la damma). Le professeur explique qu'il y a **deux façons** d'analyser le passé. Voici d'abord celle de l'auteur."
+        },
+        {
+          "type": "resume",
+          "ar": "طَرِيقَةُ الْمُؤَلِّفِ: الْبِنَاءُ عَلَى الْفَتْحِ ظَاهِرًا أَوْ مُقَدَّرًا.",
+          "fr": "La méthode de l'auteur : le passé est construit sur la fatha, apparente ou sous-entendue."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l10.grammar-2#2", "type": "present", "item": "p:madi-maftuh" },
+    {
+      "id": "ajroumiya.l10.grammar-2#3",
+      "type": "tip",
+      "title": "La fatha apparente",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La fatha se **voit** quand la dernière lettre du passé est saine et que rien ne s'est collé à sa fin : ni un pronom sujet qui porte une voyelle (comme {ar|تُ}, {ar|نَا}, {ar|نَ}), ni le wāw du groupe."
+        },
+        { "type": "example", "ar": "ضَرَبَ", "fr": "il a frappé" },
+        { "type": "example", "ar": "ضَرَبَتْ", "fr": "elle a frappé" },
+        { "type": "example", "ar": "ضَرَبَا", "fr": "ils (deux) ont frappé" },
+        { "type": "example", "ar": "أَكَلَ", "fr": "il a mangé" },
+        { "type": "example", "ar": "أَحْسَنَ", "fr": "il a bien fait" },
+        {
+          "type": "resume",
+          "ar": "ضَرَبَ: فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ الظَّاهِرِ.",
+          "fr": "{ar|ضَرَبَ} : verbe au passé, invariable : sa fin est construite sur la fatha apparente."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le {ar|تْ} de {ar|ضَرَبَتْ} est le tā' du féminin, sans voyelle ; l'alif de {ar|ضَرَبَا} (le duel) n'en porte pas non plus : la fatha reste visible dans les deux cas."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.grammar-2#4",
+      "type": "analysis",
+      "words": ["كَتَبَ", "زَيْدٌ", "الدَّرْسَ"],
+      "fr": "Zayd a écrit la leçon.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلُ أَمْرٍ", "fr": "verbe à l'impératif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [ { "ar": "مَبْنِيٌّ", "fr": "invariable" }, { "ar": "مُعْرَبٌ", "fr": "variable" } ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا؟", "fr": "sur quoi ?" },
+              "choices": [
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "السُّكُونِ", "fr": "le sukūn" },
+                { "ar": "الضَّمِّ", "fr": "la damma" },
+                { "ar": "حَذْفِ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "حَذْفِ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرِ", "fr": "apparente" }, { "ar": "الْمُقَدَّرِ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|كَتَبَ} : verbe au passé, invariable, construit sur la fatha apparente."
+        }
+      ],
+      "instruction": "Analyse le verbe selon la méthode de l'auteur."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-2#5",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|أَكَلَ}, la fatha de la fin est-elle apparente ou sous-entendue ?" },
+      "choices": [ { "fr": "apparente : on la voit" }, { "fr": "sous-entendue : on ne la voit pas" } ],
+      "answer": 0,
+      "explain": "{ar|أَكَلَ} finit par une lettre saine et rien ne s'y est collé : sa fatha est visible."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-2#6",
+      "type": "tip",
+      "title": "La fatha sous-entendue",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans les autres cas, la fatha est **là sans se voir**. Le professeur donne la cause de chaque cas :"
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Ce qui s'est passé", "Pourquoi la fatha ne se voit pas"],
+          "rows": [
+            [
+              "{ar|جَرَى}, {ar|دَعَا}",
+              "le verbe finit par une lettre défectueuse",
+              "il est impossible de prononcer la fatha sur l'alif ({ar|التَّعَذُّرُ})"
+            ],
+            [
+              "{ar|كَتَبْتُ}, {ar|كَتَبْنَا}, {ar|كَتَبْنَ}",
+              "un pronom sujet à voyelle s'est collé : {ar|تُ}, {ar|نَا}, {ar|نَ}",
+              "on évite quatre lettres à voyelle d'affilée dans un mot ({ar|كَتَبَتُ} serait lourd)"
+            ],
+            [
+              "{ar|كَتَبُوا}",
+              "le wāw du groupe s'est collé",
+              "la place est occupée par la voyelle qui convient au wāw : la damma"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Les pronoms {ar|تُ}, {ar|نَا} et {ar|نَ} sont les pronoms sujets collés à voyelle : le professeur les appelle {ar|ضَمِيرُ رَفْعٍ مُتَحَرِّكٌ}."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l10.grammar-2#7",
+      "type": "analysis",
+      "words": ["جَرَى", "زَيْدٌ"],
+      "fr": "Zayd a couru.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلُ أَمْرٍ", "fr": "verbe à l'impératif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [ { "ar": "مَبْنِيٌّ", "fr": "invariable" }, { "ar": "مُعْرَبٌ", "fr": "variable" } ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا؟", "fr": "sur quoi ?" },
+              "choices": [
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "السُّكُونِ", "fr": "le sukūn" },
+                { "ar": "الضَّمِّ", "fr": "la damma" },
+                { "ar": "حَذْفِ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "حَذْفِ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الْمُقَدَّرِ", "fr": "sous-entendue" }, { "ar": "الظَّاهِرِ", "fr": "apparente" } ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "سَبَبُ التَّقْدِيرِ", "fr": "la cause du sous-entendu" },
+              "choices": [
+                { "ar": "التَّعَذُّرُ", "fr": "l'impossibilité" },
+                {
+                  "ar": "دَفْعُ كَرَاهَةِ تَوَالِي أَرْبَعِ مُتَحَرِّكَاتٍ",
+                  "fr": "éviter quatre lettres à voyelle d'affilée"
+                },
+                {
+                  "ar": "اشْتِغَالُ الْمَحَلِّ بِالْحَرَكَةِ الْمُنَاسِبَةِ",
+                  "fr": "la place est occupée par la voyelle qui convient"
+                }
+              ],
+              "answer": 0,
+              "lead": "مَنَعَ مِنْ ظُهُورِهِ"
+            }
+          ],
+          "fr": "{ar|جَرَى} : verbe au passé, invariable, construit sur la fatha sous-entendue, dont l'impossibilité empêche l'apparition."
+        }
+      ],
+      "instruction": "Analyse le verbe selon la méthode de l'auteur."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-2#8",
+      "type": "sort",
+      "categories": [ { "fr": "apparente" }, { "fr": "sous-entendue" } ],
+      "cards": [
+        { "ar": "كَتَبَ", "category": 0 },
+        { "ar": "أَكَلَ", "category": 0 },
+        { "ar": "ضَرَبَا", "category": 0 },
+        { "ar": "دَعَا", "category": 1 },
+        { "ar": "كَتَبْتُ", "category": 1 },
+        { "ar": "كَتَبُوا", "category": 1 }
+      ],
+      "instruction": "Cette fatha est-elle apparente ou sous-entendue ?",
+      "instructionAr": "أَهٰذِهِ الْفَتْحَةُ ظَاهِرَةٌ أَمْ مُقَدَّرَةٌ؟",
+      "explain": "Apparente : le passé à finale saine, sans pronom à voyelle ni wāw du groupe collé ({ar|كَتَبَ}, {ar|أَكَلَ}, {ar|ضَرَبَا}). Sous-entendue : la lettre défectueuse ({ar|دَعَا}) ou un pronom collé ({ar|كَتَبْتُ}, {ar|كَتَبُوا})."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-2#9",
+      "type": "analysis",
+      "words": ["كَتَبْتُ", "الدَّرْسَ"],
+      "fr": "J'ai écrit la leçon.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلُ أَمْرٍ", "fr": "verbe à l'impératif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [ { "ar": "مَبْنِيٌّ", "fr": "invariable" }, { "ar": "مُعْرَبٌ", "fr": "variable" } ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا؟", "fr": "sur quoi ?" },
+              "choices": [
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "السُّكُونِ", "fr": "le sukūn" },
+                { "ar": "الضَّمِّ", "fr": "la damma" },
+                { "ar": "حَذْفِ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "حَذْفِ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الْمُقَدَّرِ", "fr": "sous-entendue" }, { "ar": "الظَّاهِرِ", "fr": "apparente" } ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "سَبَبُ التَّقْدِيرِ", "fr": "la cause du sous-entendu" },
+              "choices": [
+                {
+                  "ar": "دَفْعُ كَرَاهَةِ تَوَالِي أَرْبَعِ مُتَحَرِّكَاتٍ",
+                  "fr": "éviter quatre lettres à voyelle d'affilée"
+                },
+                { "ar": "التَّعَذُّرُ", "fr": "l'impossibilité" },
+                {
+                  "ar": "اشْتِغَالُ الْمَحَلِّ بِالْحَرَكَةِ الْمُنَاسِبَةِ",
+                  "fr": "la place est occupée par la voyelle qui convient"
+                }
+              ],
+              "answer": 0,
+              "lead": "مَنَعَ مِنْ ظُهُورِهِ"
+            }
+          ],
+          "fr": "{ar|كَتَبْتُ} : verbe au passé, invariable, construit sur la fatha sous-entendue, qu'empêche d'apparaître le fait d'éviter quatre lettres à voyelle d'affilée."
+        }
+      ],
+      "instruction": "Analyse le verbe selon la méthode de l'auteur."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-2#10",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi la fatha de {ar|كَتَبْنَ} ne se voit-elle pas ?" },
+      "choices": [
+        { "fr": "pour éviter quatre lettres à voyelle d'affilée" },
+        { "fr": "parce que le verbe finit par l'alif" },
+        { "fr": "parce que la place est prise par la damma du wāw" }
+      ],
+      "answer": 0,
+      "explain": "Le nūn des femmes {ar|نَ} est un pronom sujet à voyelle : on évite {ar|كَتَبَنَ}. La damma du wāw explique {ar|كَتَبُوا}, et l'alif explique {ar|دَعَا}."
+    },
+    {
+      "id": "ajroumiya.l10.grammar-2#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Elles ont écrit la leçon.",
+      "answers": ["كَتَبْنَ الدَّرْسَ.", "هُنَّ كَتَبْنَ الدَّرْسَ."],
+      "explain": "{ar|كَتَبْنَ} : le passé avec le nūn des femmes ; sa fatha est sous-entendue."
+    }
+  ]
+}
