@@ -1,0 +1,91 @@
+{
+  "id": "ajroumiya.l12.practice-3",
+  "type": "grammar",
+  "title": "Les pronoms sujets : tout ensemble",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l12.practice-3#1",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sujet de {ar|يَكْتُبُ} dans {ar|الْأُسْتَاذُ يَكْتُبُ.} ?" },
+      "choices": [ { "fr": "un pronom caché : « il »" }, { "fr": "le nom {ar|الْأُسْتَاذُ}" }, { "fr": "le wāw du groupe" } ],
+      "answer": 0,
+      "explain": "{ar|الْأُسْتَاذُ} passe avant le verbe : c'est le sujet de la phrase nominale. Le sujet de {ar|يَكْتُبُ} est « il », caché."
+    },
+    {
+      "id": "ajroumiya.l12.practice-3#2",
+      "type": "sort",
+      "categories": [ { "fr": "un pronom visible" }, { "fr": "un pronom caché" } ],
+      "cards": [
+        { "ar": "كَتَبْتُمَا", "category": 0 },
+        { "ar": "كَتَبَتْ", "category": 1 },
+        { "ar": "تَكْتُبُ", "category": 1 },
+        { "ar": "تَكْتُبْنَ", "category": 0 },
+        { "ar": "كَتَبَا", "category": 0 },
+        { "ar": "نَكْتُبُ", "category": 1 }
+      ],
+      "instruction": "Le sujet de ce verbe est…",
+      "instructionAr": "أَضَمِيرُ فَاعِلِ هٰذَا الْفِعْلِ بَارِزٌ أَمْ مُسْتَتِرٌ؟",
+      "explain": "On voit le sujet dans {ar|كَتَبْتُمَا}, {ar|تَكْتُبْنَ} (le nūn) et {ar|كَتَبَا} (l'alif). Il est caché dans {ar|كَتَبَتْ} (« elle »), {ar|تَكْتُبُ} (« elle » ou « toi ») et {ar|نَكْتُبُ} (« nous »)."
+    },
+    {
+      "id": "ajroumiya.l12.practice-3#3",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|تَكْتُبُونَ}, le wāw est le pronom sujet et le nūn est la marque du nominatif." },
+      "answer": true,
+      "explain": "Oui : le wāw du groupe est le sujet ; le nūn qui reste est la marque du nominatif des cinq verbes."
+    },
+    {
+      "id": "ajroumiya.l12.practice-3#4",
+      "type": "spot",
+      "instruction": "Touche le verbe dont le sujet est un pronom collé.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي فَاعِلُهُ ضَمِيرٌ مُتَّصِلٌ.",
+      "words": ["الطُّلَّابُ", "ذَهَبُوا", "إِلَى", "الْمَسْجِدِ."],
+      "answers": [1],
+      "fr": "Les étudiants sont allés à la mosquée.",
+      "explain": "Le wāw collé à {ar|ذَهَبُوا} est le sujet (« ils »). {ar|الطُّلَّابُ}, qui passe avant le verbe, est le sujet de la phrase nominale."
+    },
+    {
+      "id": "ajroumiya.l12.practice-3#5",
+      "type": "question",
+      "prompt": { "fr": "Quel verbe a pour sujet le tāʾ de la femme à qui l'on parle ?" },
+      "choices": [ { "ar": "ضَرَبْتِ" }, { "ar": "ضَرَبْتُمَا" }, { "ar": "ضَرَبْنَا" } ],
+      "answer": 0,
+      "explain": "Le tāʾ avec la kasra est celui de la femme à qui l'on parle : {ar|ضَرَبْتِ}. {ar|ضَرَبْتُمَا} s'adresse à deux personnes ; {ar|ضَرَبْنَا}, c'est « nous »."
+    },
+    {
+      "id": "ajroumiya.l12.practice-3#6",
+      "type": "fill_table",
+      "columns": ["الضَّمِيرُ", "الْمَاضِي"],
+      "rows": [
+        { "cells": [ { "given": "أَنْتَ" }, { "answers": ["ضَرَبْتَ"] } ], "fr": "toi (un homme)" },
+        { "cells": [ { "given": "أَنْتِ" }, { "answers": ["ضَرَبْتِ"] } ], "fr": "toi (une femme)" },
+        { "cells": [ { "given": "هُمْ" }, { "answers": ["ضَرَبُوا"] } ], "fr": "eux" },
+        { "cells": [ { "given": "هُنَّ" }, { "answers": ["ضَرَبْنَ"] } ], "fr": "elles" }
+      ],
+      "harakat": true,
+      "hint": "Écris le passé de {ar|ضَرَبَ} pour chaque pronom, avec les voyelles.",
+      "instruction": "Écris le passé de chaque pronom.",
+      "instructionAr": "اُكْتُبِ الْمَاضِيَ لِكُلِّ ضَمِيرٍ.",
+      "explain": "{ar|ضَرَبْتَ} (le tāʾ), {ar|ضَرَبْتِ} (le tāʾ avec la kasra), {ar|ضَرَبُوا} (le wāw), {ar|ضَرَبْنَ} (le nūn)."
+    },
+    {
+      "id": "ajroumiya.l12.practice-3#7",
+      "type": "fill_gap",
+      "sentence": "{0} الطَّالِبَانِ.",
+      "fr": "Les deux étudiants sont sortis.",
+      "gaps": [ { "answers": ["خَرَجَ"] } ],
+      "options": ["خَرَجَ", "خَرَجَا", "خَرَجَتْ"],
+      "explain": "Le sujet est le nom apparent {ar|الطَّالِبَانِ} : le verbe reste au singulier masculin, {ar|خَرَجَ}. {ar|خَرَجَا} aurait déjà un sujet (l'alif)."
+    },
+    {
+      "id": "ajroumiya.l12.practice-3#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les étudiantes sont allées à l'école.",
+      "answers": ["ذَهَبَتِ الطَّالِبَاتُ إِلَى الْمَدْرَسَةِ.", "الطَّالِبَاتُ ذَهَبْنَ إِلَى الْمَدْرَسَةِ."],
+      "explain": "Soit le verbe, puis le sujet apparent ({ar|ذَهَبَتِ الطَّالِبَاتُ}), soit le nom avant le verbe : le verbe a alors son propre sujet, le nūn des femmes ({ar|الطَّالِبَاتُ ذَهَبْنَ})."
+    }
+  ]
+}

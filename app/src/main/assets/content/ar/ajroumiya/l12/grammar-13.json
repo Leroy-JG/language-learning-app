@@ -1,0 +1,124 @@
+{
+  "id": "ajroumiya.l12.grammar-13",
+  "type": "grammar",
+  "title": "Les six pronoms sujets visibles",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l12.grammar-13#1",
+      "type": "tip",
+      "title": "Six pronoms collés au nominatif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Parmi les pronoms collés du nominatif, le professeur en nomme **six**, que l'on voit écrits dans le verbe ({ar|ضَمَائِرُ الرَّفْعِ الْبَارِزَةُ}). Chacun a un nom et se colle à certains temps :"
+        },
+        {
+          "type": "table",
+          "header": ["Le pronom", "Où il se colle", "Les exemples du professeur"],
+          "rows": [
+            [
+              "{ar|تَاءُ الْفَاعِلِ}",
+              "au passé seulement",
+              "{ar|ضَرَبْتُ}, {ar|ضَرَبْتَ}, {ar|ضَرَبْتِ}, {ar|ضَرَبْتُمَا}, {ar|ضَرَبْتُمْ}, {ar|ضَرَبْتُنَّ}"
+            ],
+            ["{ar|نَا الْفَاعِلِينَ}", "au passé seulement", "{ar|ضَرَبْنَا}"],
+            [
+              "{ar|أَلِفُ الِاثْنَيْنِ}",
+              "au passé, au présent, à l'impératif",
+              "{ar|ضَرَبَا}, {ar|تَضْرِبَانِ}, {ar|يَضْرِبَانِ}, {ar|اِضْرِبَا}"
+            ],
+            [
+              "{ar|وَاوُ الْجَمَاعَةِ}",
+              "au passé, au présent, à l'impératif",
+              "{ar|ضَرَبُوا}, {ar|تَضْرِبُونَ}, {ar|يَضْرِبُونَ}, {ar|اِضْرِبُوا}"
+            ],
+            ["{ar|يَاءُ الْمُخَاطَبَةِ}", "au présent et à l'impératif", "{ar|تَضْرِبِينَ}, {ar|اِضْرِبِي}"],
+            [
+              "{ar|نُونُ النِّسْوَةِ}",
+              "au passé, au présent, à l'impératif",
+              "{ar|ضَرَبْنَ}, {ar|تَضْرِبْنَ}, {ar|يَضْرِبْنَ}, {ar|اِضْرِبْنَ}"
+            ]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "فَهٰذِهِ الضَّمَائِرُ السِّتَّةُ هِيَ ضَمَائِرُ الرَّفْعِ الْبَارِزَةُ.",
+          "fr": "Ces six pronoms sont les pronoms sujets visibles."
+        },
+        {
+          "type": "resume",
+          "ar": "وَمَا عَدَا هٰذِهِ السِّتَّةَ مِنْ ضَمَائِرِ الرَّفْعِ فَكُلُّهَا مُسْتَتِرَةٌ.",
+          "fr": "Tous les autres pronoms sujets sont cachés."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l12.grammar-13#2",
+      "type": "sort",
+      "categories": [ { "fr": "le tāʾ du sujet" }, { "fr": "le yā' de celle à qui l'on parle" }, { "fr": "le nūn des femmes" } ],
+      "cards": [
+        { "ar": "ضَرَبْتُ", "category": 0 },
+        { "ar": "تَضْرِبِينَ", "category": 1 },
+        { "ar": "اِضْرِبْنَ", "category": 2 },
+        { "ar": "ضَرَبْتُمْ", "category": 0 },
+        { "ar": "اِضْرِبِي", "category": 1 },
+        { "ar": "يَضْرِبْنَ", "category": 2 }
+      ],
+      "instruction": "Quel est le pronom sujet de ce verbe ?",
+      "instructionAr": "مَا ضَمِيرُ الْفَاعِلِ فِي هٰذَا الْفِعْلِ؟",
+      "explain": "Le tāʾ ne se colle qu'au passé ({ar|ضَرَبْتُ}, {ar|ضَرَبْتُمْ}). Le yā' se colle au présent et à l'impératif ({ar|تَضْرِبِينَ}, {ar|اِضْرِبِي}). Le nūn des femmes se colle à tous les temps."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-13#3",
+      "type": "question",
+      "prompt": { "fr": "Combien de pronoms sujets visibles le professeur compte-t-il ?" },
+      "choices": [ { "fr": "six" }, { "fr": "douze" }, { "fr": "trois" } ],
+      "answer": 0,
+      "explain": "Six : le tāʾ du sujet, le {ar|نَا}, l'alif du duel, le wāw du groupe, le yā' de celle à qui l'on parle et le nūn des femmes."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-13#4",
+      "type": "true_false",
+      "statement": { "fr": "Le tāʾ de {ar|ضَرَبَتْ} fait partie des six pronoms sujets visibles." },
+      "answer": false,
+      "explain": "Non : c'est le tāʾ du féminin, une marque. Les six pronoms visibles sont le tāʾ du sujet ({ar|ضَرَبْتُ}…), le {ar|نَا}, l'alif, le wāw, le yā' et le nūn."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-13#5",
+      "type": "question",
+      "prompt": { "fr": "Quel est le pronom sujet de {ar|يَضْرِبُونَ} ?" },
+      "choices": [ { "ar": "وَاوُ الْجَمَاعَةِ" }, { "ar": "يَاءُ الْمُخَاطَبَةِ" }, { "ar": "نُونُ النِّسْوَةِ" } ],
+      "answer": 0,
+      "explain": "Le wāw est le pronom sujet (« ils »). Le nūn final est la marque du nominatif des cinq verbes."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-13#6",
+      "type": "spot",
+      "instruction": "Touche le verbe dont le sujet est le wāw du groupe.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي فَاعِلُهُ وَاوُ الْجَمَاعَةِ.",
+      "words": ["الطُّلَّابُ", "يَكْتُبُونَ", "وَالطَّالِبَاتُ", "يَكْتُبْنَ"],
+      "answers": [1],
+      "fr": "Les étudiants écrivent et les étudiantes écrivent.",
+      "explain": "{ar|يَكْتُبُونَ} se termine par le wāw du groupe. {ar|يَكْتُبْنَ} se termine par le nūn des femmes."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-13#7",
+      "type": "fill_gap",
+      "sentence": "الطَّالِبَاتُ {0}.",
+      "fr": "Les étudiantes ont frappé.",
+      "gaps": [ { "answers": ["ضَرَبْنَ"] } ],
+      "options": ["ضَرَبْنَ", "ضَرَبُوا", "ضَرَبَا"],
+      "explain": "Le sujet est un féminin pluriel : le verbe prend le nūn des femmes, {ar|ضَرَبْنَ}. {ar|ضَرَبُوا} est pour des hommes ; {ar|ضَرَبَا}, pour deux."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-13#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Tu frappes (à une femme).",
+      "answers": ["تَضْرِبِينَ."],
+      "explain": "Le présent avec le yā' de celle à qui l'on parle : {ar|تَضْرِبِينَ} (le nūn final est la marque du nominatif)."
+    }
+  ]
+}

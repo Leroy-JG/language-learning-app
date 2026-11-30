@@ -1,0 +1,142 @@
+{
+  "id": "ajroumiya.l12.grammar-3",
+  "type": "grammar",
+  "title": "Le sujet du verbe : au nominatif ou à sa place",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l12.grammar-3#1",
+      "type": "tip",
+      "title": "La définition du professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne une définition plus complète que celle du livre, puis il explique chaque morceau :"
+        },
+        {
+          "type": "resume",
+          "ar": "الْفَاعِلُ: هُوَ الِاسْمُ الْمَرْفُوعُ أَوْ فِي مَحَلِّ الرَّفْعِ الَّذِي أُسْنِدَ إِلَيْهِ فِعْلٌ مُتَقَدِّمٌ عَلَيْهِ عَلَى جِهَةِ وُقُوعِ الْفِعْلِ مِنْهُ أَوْ قِيَامِهِ بِهِ.",
+          "fr": "Le sujet du verbe est le nom qui est au nominatif ou à la place du nominatif, auquel est attribué un verbe qui vient avant lui, de sorte que l'action vienne de lui ou se trouve en lui."
+        },
+        {
+          "type": "table",
+          "header": ["Le morceau", "Ce qu'il écarte ou fait entrer"],
+          "rows": [
+            ["{ar|الِاسْمُ}", "il écarte la particule et le verbe"],
+            ["{ar|الْمَرْفُوعُ}", "il fait entrer le nom apparent"],
+            [
+              "{ar|فِي مَحَلِّ الرَّفْعِ}",
+              "il fait entrer le pronom, le maṣdar reconstitué et les autres mots invariables"
+            ],
+            [
+              "{ar|الَّذِي أُسْنِدَ إِلَيْهِ فِعْلٌ مُتَقَدِّمٌ عَلَيْهِ}",
+              "il écarte le sujet de la phrase nominale"
+            ],
+            ["{ar|عَلَى جِهَةِ وُقُوعِ الْفِعْلِ مِنْهُ أَوْ قِيَامِهِ بِهِ}", "il écarte le sujet du verbe passif"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "On étudie les trois premiers morceaux ici, les deux derniers dans l'activité suivante."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l12.grammar-3#2",
+      "type": "tip",
+      "title": "Au nominatif ou à la place du nominatif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un nom apparent porte lui-même la marque du nominatif : {ar|يَكْتُبُ زَيْدٌ.}. Mais d'autres mots peuvent être sujets du verbe sans porter de marque : ils sont invariables, ou ce ne sont pas des noms ordinaires. On dit qu'ils sont **à la place du nominatif**."
+        },
+        {
+          "type": "table",
+          "header": ["Le sujet", "L'exemple", "Pourquoi"],
+          "rows": [
+            ["le nom {ar|زَيْدٌ}", "{ar|يَكْتُبُ زَيْدٌ.}", "un nom apparent : il porte la damma"],
+            ["le pronom {ar|تُمْ}", "{ar|كَتَبْتُمْ.}", "un pronom invariable : à la place du nominatif"],
+            [
+              "{ar|أَنْ تَزُورَنِي}",
+              "{ar|يَسُرُّنِي أَنْ تَزُورَنِي.}",
+              "un maṣdar reconstitué : on peut le dire {ar|زِيَارَتُكَ}"
+            ],
+            [
+              "{ar|هٰذَا} et {ar|الَّذِي}",
+              "{ar|جَاءَ هٰذَا.} ; {ar|جَاءَ الَّذِي تُحِبُّهُ.}",
+              "des mots invariables : à la place du nominatif"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "« Cela me réjouit que tu me rendes visite » : {ar|أَنْ} et le verbe forment ensemble un maṣdar reconstitué ; on peut le remplacer par un vrai nom d'action : {ar|يَسُرُّنِي زِيَارَتُكَ}, « ta visite me réjouit ». C'est ce qu'on appelle l'iʿrāb de la place."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l12.grammar-3#3",
+      "type": "sort",
+      "categories": [ { "fr": "il porte la marque" }, { "fr": "à la place du nominatif" } ],
+      "cards": [
+        { "ar": "يَكْتُبُ زَيْدٌ", "category": 0 },
+        { "ar": "كَتَبْتُمْ", "category": 1 },
+        { "ar": "جَاءَ الطَّالِبُ", "category": 0 },
+        { "ar": "جَاءَ هٰذَا", "category": 1 },
+        { "ar": "يَسُرُّنِي أَنْ تَزُورَنِي", "category": 1 },
+        { "ar": "جَاءَ الَّذِي تُحِبُّهُ", "category": 1 }
+      ],
+      "instruction": "Le sujet du verbe porte-t-il la marque du nominatif, ou est-il à la place du nominatif ?",
+      "instructionAr": "أَيَكُونُ الْفَاعِلُ مَرْفُوعًا أَمْ فِي مَحَلِّ الرَّفْعِ؟",
+      "explain": "Un nom apparent ({ar|زَيْدٌ}, {ar|الطَّالِبُ}) porte la damma. Un pronom ({ar|تُمْ}), un maṣdar reconstitué ({ar|أَنْ تَزُورَنِي}) et un mot invariable ({ar|هٰذَا}, {ar|الَّذِي}) sont à la place du nominatif."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-3#4",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sujet du verbe dans {ar|يَسُرُّنِي أَنْ تَزُورَنِي.} ?" },
+      "choices": [ { "ar": "أَنْ تَزُورَنِي" }, { "ar": "الْيَاءُ" }, { "ar": "يَسُرُّ" } ],
+      "answer": 0,
+      "explain": "C'est {ar|أَنْ تَزُورَنِي}, un maṣdar reconstitué, à la place du nominatif. Le yā' de {ar|يَسُرُّنِي} est l'objet (« me »)."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-3#5",
+      "type": "true_false",
+      "statement": { "fr": "Le pronom {ar|تُمْ} de {ar|كَتَبْتُمْ} est le sujet du verbe : il est à la place du nominatif." },
+      "answer": true,
+      "explain": "Oui : {ar|تُمْ} est invariable ; il ne porte pas de marque, il occupe la place du nominatif."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-3#6",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi le sujet {ar|هٰذَا} de {ar|جَاءَ هٰذَا.} n'a-t-il pas de damma ?" },
+      "choices": [
+        { "fr": "parce que c'est un mot invariable : il est à la place du nominatif" },
+        { "fr": "parce que c'est un verbe" },
+        { "fr": "parce qu'il est à l'accusatif" }
+      ],
+      "answer": 0,
+      "explain": "{ar|هٰذَا} ne change jamais de forme. On ne peut donc pas lui voir la marque du nominatif, mais il est bien le sujet du verbe."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-3#7",
+      "type": "order",
+      "fr": "Il m'a suffi que tu écrives.",
+      "answers": [["كَفَانِي", "أَنْ", "تَكْتُبَ"]],
+      "punctuation": ".",
+      "explain": "Le verbe {ar|كَفَانِي} (« il m'a suffi »), puis {ar|أَنْ} et le verbe à l'accusatif : ensemble, ils forment le sujet, un maṣdar reconstitué."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-3#8",
+      "type": "spot",
+      "instruction": "Touche le mot qui contient le pronom sujet.",
+      "instructionAr": "عَيِّنِ الْكَلِمَةَ الَّتِي فِيهَا ضَمِيرُ الْفَاعِلِ.",
+      "words": ["كَتَبْتُمْ", "الدَّرْسَ", "فِي", "الْفَصْلِ."],
+      "answers": [0],
+      "fr": "Vous avez écrit la leçon en classe.",
+      "explain": "Le pronom {ar|تُمْ} est collé à la fin du verbe {ar|كَتَبْتُمْ}. C'est lui, le sujet, à la place du nominatif."
+    }
+  ]
+}

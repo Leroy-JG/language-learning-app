@@ -1,0 +1,125 @@
+{
+  "id": "ajroumiya.l12.grammar-9",
+  "type": "grammar",
+  "title": "Le sujet : apparent ou pronom, d'après le livre",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l12.grammar-9#1",
+      "type": "tip",
+      "title": "Deux sortes de sujet",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre dit en une ligne que le sujet est de deux sortes. Le professeur la développe : « le sujet est ou bien un nom apparent, ou bien un pronom »."
+        },
+        {
+          "type": "table",
+          "header": ["La sorte", "La définition du professeur", "Ses exemples"],
+          "rows": [
+            [
+              "le nom apparent {ar|الِاسْمُ الظَّاهِرُ}",
+              "{ar|هُوَ الَّذِي يَظْهَرُ مَعْنَاهُ بِنَفْسِهِ} : celui dont le sens apparaît de lui-même",
+              "{ar|كَتَبَ زَيْدٌ.}, {ar|اِنْكَسَرَ الْبَابُ.}, {ar|حَانَ وَقْتُ الصَّلَاةِ.}"
+            ],
+            [
+              "le pronom {ar|الِاسْمُ الْمُضْمَرُ} ou {ar|الضَّمِيرُ}",
+              "{ar|اسْمٌ مَبْنِيٌّ يَدُلُّ عَلَى مُتَكَلِّمٍ أَوْ مُخَاطَبٍ أَوْ غَائِبٍ} : un nom invariable qui désigne celui qui parle, celui à qui l'on parle ou celui dont on parle",
+              "{ar|كَتَبْتُمْ.}, {ar|ضَرَبْنَ.}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|اِنْكَسَرَ الْبَابُ}, « la porte s'est cassée » : la porte ne fait rien, elle subit. Elle est pourtant le sujet du verbe, parce que le verbe est à l'actif (c'est la mesure {ar|اِنْفَعَلَ}, la docilité du tome 4) et que l'état se trouve en elle ; dans {ar|ضُرِبَ زَيْدٌ}, au contraire, le verbe est au passif."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l12.grammar-9#2", "type": "present", "item": "p:fail-qismayn" },
+    { "id": "ajroumiya.l12.grammar-9#3", "type": "present", "item": "w:mudmar" },
+    {
+      "id": "ajroumiya.l12.grammar-9#4",
+      "type": "question",
+      "prompt": { "fr": "Selon le professeur, qu'est-ce que le sujet apparent ?" },
+      "choices": [
+        { "fr": "celui dont le sens apparaît de lui-même : un nom écrit dans la phrase" },
+        { "fr": "un nom invariable qui désigne celui qui parle ou celui à qui l'on parle" },
+        { "fr": "un verbe au passé" }
+      ],
+      "answer": 0,
+      "explain": "Le sujet apparent est un nom : {ar|زَيْدٌ}, {ar|الْبَابُ}, {ar|وَقْتُ الصَّلَاةِ}. Le pronom est le nom invariable qui désigne les trois personnes."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-9#5",
+      "type": "sort",
+      "categories": [ { "fr": "apparent" }, { "fr": "pronom" } ],
+      "cards": [
+        { "ar": "كَتَبَ زَيْدٌ", "category": 0 },
+        { "ar": "اِنْكَسَرَ الْبَابُ", "category": 0 },
+        { "ar": "حَانَ وَقْتُ الصَّلَاةِ", "category": 0 },
+        { "ar": "كَتَبْتُمْ", "category": 1 },
+        { "ar": "ضَرَبْنَ", "category": 1 },
+        { "ar": "ذَهَبْنَا", "category": 1 }
+      ],
+      "instruction": "Le sujet du verbe est-il apparent ou est-il un pronom ?",
+      "instructionAr": "أَيَكُونُ الْفَاعِلُ اسْمًا ظَاهِرًا أَمْ ضَمِيرًا؟",
+      "explain": "{ar|زَيْدٌ}, {ar|الْبَابُ} et {ar|وَقْتُ} sont des noms écrits : sujets apparents. Les lettres collées {ar|تُمْ}, {ar|نَ}, {ar|نَا} sont des pronoms."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-9#6",
+      "type": "tip",
+      "title": "Pourquoi « caché » ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur explique le nom du pronom : on l'appelle {ar|ضَمِيرٌ} ou {ar|مُضْمَرٌ}, de {ar|الْإِضْمَارُ}, qui veut dire en arabe **cacher**. Le pronom est ainsi nommé pour deux raisons :"
+        },
+        {
+          "type": "resume",
+          "ar": "سُمِّيَ الضَّمِيرُ ضَمِيرًا لِكَثْرَةِ اسْتِتَارِهِ أَوْ لِأَنَّهُ يَسْتُرُ الِاسْمَ الظَّاهِرَ.",
+          "fr": "Le pronom s'appelle {ar|ضَمِيرٌ} parce qu'il est très souvent caché, ou parce qu'il cache le nom apparent."
+        },
+        {
+          "type": "resume",
+          "ar": "لِأَنَّ الْإِضْمَارَ فِي اللُّغَةِ هُوَ الْإِخْفَاءُ، تَقُولُ: أَضْمَرْتُ الشَّيْءَ فِي نَفْسِي إِذَا أَخْفَيْتُهُ وَسَتَرْتُهُ.",
+          "fr": "Car {ar|الْإِضْمَارُ}, dans la langue, c'est le fait de cacher : on dit {ar|أَضْمَرْتُ الشَّيْءَ فِي نَفْسِي} quand on l'a caché et couvert."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l12.grammar-9#7", "type": "present", "item": "w:idmar" },
+    { "id": "ajroumiya.l12.grammar-9#8", "type": "present", "item": "w:istitar" },
+    {
+      "id": "ajroumiya.l12.grammar-9#9",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|الْإِضْمَارُ} en arabe ?" },
+      "choices": [ { "fr": "le fait de cacher" }, { "fr": "le fait de montrer" }, { "fr": "le fait de parler" } ],
+      "answer": 0,
+      "explain": "{ar|الْإِضْمَارُ} veut dire cacher : le pronom est un mot « caché », que le nom apparent remplace."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-9#10",
+      "type": "true_false",
+      "statement": { "fr": "Le pronom s'appelle {ar|ضَمِيرٌ} parce qu'il est très souvent caché." },
+      "answer": true,
+      "explain": "C'est la première raison du professeur : {ar|لِكَثْرَةِ اسْتِتَارِهِ}."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-9#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "La porte s'est cassée.",
+      "answers": ["اِنْكَسَرَ الْبَابُ.", "الْبَابُ اِنْكَسَرَ."],
+      "explain": "Le verbe {ar|اِنْكَسَرَ}, puis son sujet apparent {ar|الْبَابُ}, au nominatif. Si le nom passe avant, la phrase se traduit pareil."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-9#12",
+      "type": "order",
+      "fr": "L'heure de la prière est arrivée.",
+      "answers": [["حَانَ", "وَقْتُ", "الصَّلَاةِ"], ["وَقْتُ", "الصَّلَاةِ", "حَانَ"]],
+      "punctuation": ".",
+      "explain": "Le verbe {ar|حَانَ}, puis le sujet {ar|وَقْتُ}, annexé à {ar|الصَّلَاةِ} (au génitif). Si le nom passe avant, la phrase se traduit pareil, mais il est alors le sujet de la phrase nominale."
+    }
+  ]
+}

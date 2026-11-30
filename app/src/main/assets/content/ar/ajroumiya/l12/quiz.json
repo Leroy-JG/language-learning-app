@@ -1,0 +1,235 @@
+{
+  "id": "ajroumiya.l12.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l12.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Combien de sortes de mots au nominatif le professeur compte-t-il ?" },
+      "choices": [ { "fr": "sept" }, { "fr": "quatre" }, { "fr": "douze" } ],
+      "answer": 0,
+      "explain": "Sept : le sujet du verbe, le sujet du verbe passif, le sujet de la phrase nominale, son prédicat, le nom de {ar|كَانَ}, le prédicat de {ar|إِنَّ}, et ce qui suit un mot au nominatif."
+    },
+    {
+      "id": "ajroumiya.l12.quiz#2",
+      "type": "sort",
+      "categories": [ { "fr": "au nominatif" }, { "fr": "à l'accusatif" } ],
+      "cards": [
+        { "ar": "نَائِبُ الْفَاعِلِ", "category": 0 },
+        { "ar": "الْمَفْعُولُ بِهِ", "category": 1 },
+        { "ar": "خَبَرُ إِنَّ", "category": 0 },
+        { "ar": "خَبَرُ كَانَ", "category": 1 },
+        { "ar": "الْمُبْتَدَأُ", "category": 0 },
+        { "ar": "اسْمُ إِنَّ", "category": 1 }
+      ],
+      "instruction": "Ce rôle est-il au nominatif ou à l'accusatif ?",
+      "instructionAr": "أَهٰذِهِ الْوَظِيفَةُ مَرْفُوعَةٌ أَمْ مَنْصُوبَةٌ؟",
+      "explain": "Au nominatif : le substitut du sujet, le prédicat de {ar|إِنَّ} et le sujet de la phrase nominale. À l'accusatif : l'objet direct, le prédicat de {ar|كَانَ} et le nom de {ar|إِنَّ}."
+    },
+    {
+      "id": "ajroumiya.l12.quiz#3",
+      "type": "spot",
+      "instruction": "Touche le sujet du verbe.",
+      "instructionAr": "عَيِّنِ الْفَاعِلَ.",
+      "words": ["رَجَعَ", "الْوَلَدُ", "مِنَ", "الْمَدْرَسَةِ."],
+      "answers": [1],
+      "fr": "Le garçon est revenu de l'école.",
+      "explain": "{ar|الْوَلَدُ} est un nom au nominatif, et son verbe {ar|رَجَعَ} vient avant lui. {ar|الْمَدْرَسَةِ} est au génitif, après la préposition {ar|مِنْ}."
+    },
+    {
+      "id": "ajroumiya.l12.quiz#4",
+      "type": "question",
+      "prompt": { "fr": "Quel est le rôle de {ar|زَيْدٌ} dans {ar|زَيْدٌ جَاءَ.} ?" },
+      "choices": [ { "ar": "الْمُبْتَدَأُ" }, { "ar": "الْفَاعِلُ" }, { "ar": "نَائِبُ الْفَاعِلِ" } ],
+      "answer": 0,
+      "explain": "{ar|زَيْدٌ} vient avant le verbe : c'est le sujet de la phrase nominale. Le sujet du verbe {ar|جَاءَ} est le pronom caché « il »."
+    },
+    {
+      "id": "ajroumiya.l12.quiz#5",
+      "type": "analysis",
+      "words": ["جَلَسَ", "الطَّالِبَانِ"],
+      "fr": "Les deux étudiants se sont assis.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْأَلِفُ", "fr": "l'alif" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْوَاوُ", "fr": "le wāw" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الضَّمَّةِ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            }
+          ],
+          "fr": "{ar|الطَّالِبَانِ} : sujet du verbe, au nominatif ; la marque de son nominatif est l'alif, en remplacement de la damma."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l12.quiz#6",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sujet de {ar|ضَرَبْتُنَّ} ?" },
+      "choices": [
+        { "fr": "le tāʾ : « vous » (à des femmes)" },
+        { "fr": "le nūn des femmes : « elles »" },
+        { "fr": "un pronom caché" }
+      ],
+      "answer": 0,
+      "explain": "Le tāʾ collé, avec le nūn doublé, est le pronom sujet « vous » (à des femmes). Le sujet n'est pas caché."
+    },
+    {
+      "id": "ajroumiya.l12.quiz#7",
+      "type": "fill_gap",
+      "sentence": "{0} الطَّالِبَةُ إِلَى الْمَدْرَسَةِ.",
+      "fr": "L'étudiante est allée à l'école.",
+      "gaps": [ { "answers": ["ذَهَبَتِ"] } ],
+      "options": ["ذَهَبَتِ", "ذَهَبَ", "ذَهَبْنَ"],
+      "explain": "Le sujet est une femme, juste après le verbe : le tāʾ du féminin est obligatoire, {ar|ذَهَبَتِ} (avec la kasra, devant le mot à article). {ar|ذَهَبْنَ} contient déjà un pronom sujet."
+    },
+    {
+      "id": "ajroumiya.l12.quiz#8",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sujet caché de {ar|اُكْتُبْ} ?" },
+      "choices": [ { "ar": "أَنْتَ" }, { "ar": "أَنَا" }, { "ar": "هُوَ" } ],
+      "answer": 0,
+      "explain": "L'impératif s'adresse à quelqu'un : le sujet caché est {ar|أَنْتَ}."
+    },
+    {
+      "id": "ajroumiya.l12.quiz#9",
+      "type": "order",
+      "fr": "L'étudiant a ouvert la porte.",
+      "answers": [["فَتَحَ", "الطَّالِبُ", "الْبَابَ"], ["الطَّالِبُ", "فَتَحَ", "الْبَابَ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, puis son sujet au nominatif, puis l'objet à l'accusatif. Si le nom passe avant, la phrase se traduit pareil, mais il est alors le sujet de la phrase nominale."
+    },
+    {
+      "id": "ajroumiya.l12.quiz#10",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|هِيَ تَكْتُبُ.}, le pronom {ar|هِيَ} est le sujet du verbe {ar|تَكْتُبُ}." },
+      "answer": false,
+      "explain": "Non : {ar|هِيَ} vient avant le verbe, c'est le sujet de la phrase nominale. Le sujet de {ar|تَكْتُبُ} est le pronom caché « elle »."
+    },
+    {
+      "id": "ajroumiya.l12.quiz#11",
+      "type": "spot",
+      "instruction": "Touche le verbe dont le sujet est caché.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي فَاعِلُهُ ضَمِيرٌ مُسْتَتِرٌ.",
+      "words": ["الطُّلَّابُ", "يَكْتُبُونَ", "وَالْأُسْتَاذُ", "يَكْتُبُ"],
+      "answers": [3],
+      "fr": "Les étudiants écrivent et le professeur écrit.",
+      "explain": "Le sujet de {ar|يَكْتُبُونَ} est le wāw, écrit dans le mot. {ar|وَالْأُسْتَاذُ} vient avant le verbe : le sujet de {ar|يَكْتُبُ} est un « il » caché."
+    },
+    {
+      "id": "ajroumiya.l12.quiz#12",
+      "type": "question",
+      "prompt": { "fr": "Quelle forme du présent a un sujet visible ?" },
+      "choices": [ { "ar": "تَضْرِبِينَ" }, { "ar": "تَضْرِبُ" }, { "ar": "أَضْرِبُ" } ],
+      "answer": 0,
+      "explain": "Dans {ar|تَضْرِبِينَ}, le yā' est le sujet, écrit dans le mot. {ar|تَضْرِبُ} et {ar|أَضْرِبُ} ont un sujet caché."
+    },
+    {
+      "id": "ajroumiya.l12.quiz#13",
+      "type": "analysis",
+      "words": ["حَضَرَ", "أَخُوكَ"],
+      "fr": "Ton frère est venu.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْوَاوُ", "fr": "le wāw" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْأَلِفُ", "fr": "l'alif" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الضَّمَّةِ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            }
+          ],
+          "fr": "{ar|أَخُوكَ} : sujet du verbe, au nominatif ; la marque de son nominatif est le wāw, en remplacement de la damma."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l12.quiz#14",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Vous deux avez écrit.",
+      "answers": ["كَتَبْتُمَا."],
+      "explain": "Le verbe au passé avec {ar|تُمَا}, le pronom de deux personnes à qui l'on parle : {ar|كَتَبْتُمَا}."
+    },
+    {
+      "id": "ajroumiya.l12.quiz#15",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "قَرَأَ {0} الْقُرْآنَ.",
+      "answers": ["الْإِمَامُ"],
+      "fr": "L'imam a lu le Coran.",
+      "harakat": true,
+      "hint": "Écris « l'imam » au nominatif, avec les voyelles.",
+      "explain": "Le sujet du verbe est au nominatif : {ar|الْإِمَامُ}, avec la damma."
+    }
+  ]
+}

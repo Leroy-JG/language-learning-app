@@ -1,0 +1,131 @@
+{
+  "id": "ajroumiya.l12.grammar-1",
+  "type": "grammar",
+  "title": "Les sept mots au nominatif",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l12.grammar-1#1",
+      "type": "tip",
+      "title": "Le chapitre du nominatif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Après les verbes et leurs outils, le livre passe aux noms. Il ouvre {ar|بَابُ الْمَرْفُوعَاتِ مِنَ الْأَسْمَاءِ} : le chapitre de ce qui est au nominatif, parmi les noms."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur rappelle ce que tu sais : on connaît tous les cas, toutes leurs marques et tous les états des verbes. Il reste à savoir **quand** un nom est au nominatif, à l'accusatif ou au génitif. L'auteur va détailler chaque cas, l'un après l'autre, avec les noms qu'il contient."
+        },
+        { "type": "paragraph", "text": "Il commence par le nominatif, pour deux raisons :" },
+        {
+          "type": "table",
+          "header": ["La raison", "L'arabe du professeur"],
+          "rows": [
+            ["c'est la base de l'iʿrāb", "{ar|لِأَنَّهُ الْأَصْلُ فِي الْإِعْرَابِ}"],
+            ["c'est la plus noble des sortes d'iʿrāb", "{ar|وَلِأَنَّهُ أَشْرَفُ أَنْوَاعِ الْإِعْرَابِ}"]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "بَدَأَ الْمُؤَلِّفُ بِالْمَرْفُوعِ لِأَنَّهُ الْأَصْلُ فِي الْإِعْرَابِ وَلِأَنَّهُ أَشْرَفُ أَنْوَاعِ الْإِعْرَابِ.",
+          "fr": "L'auteur a commencé par le nominatif parce qu'il est la base de l'iʿrāb et parce qu'il est la plus noble des sortes d'iʿrāb."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l12.grammar-1#2", "type": "present", "item": "p:marfuat-sabaa" },
+    {
+      "id": "ajroumiya.l12.grammar-1#3",
+      "type": "tip",
+      "title": "Les sept en un coup d'œil",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Voici les sept, d'après le schéma du professeur, avec un exemple pour chacun (le mot au nominatif est dans la dernière colonne) :"
+        },
+        {
+          "type": "table",
+          "header": ["Le rôle", "En arabe", "L'exemple", "Le mot"],
+          "rows": [
+            ["le sujet du verbe", "{ar|الْفَاعِلُ}", "{ar|جَاءَ زَيْدٌ.}", "{ar|زَيْدٌ}"],
+            ["le sujet du verbe passif", "{ar|نَائِبُ الْفَاعِلِ}", "{ar|ضُرِبَ زَيْدٌ.}", "{ar|زَيْدٌ}"],
+            ["le sujet de la phrase nominale", "{ar|الْمُبْتَدَأُ}", "{ar|زَيْدٌ مُجْتَهِدٌ.}", "{ar|زَيْدٌ}"],
+            ["son prédicat", "{ar|الْخَبَرُ}", "{ar|زَيْدٌ مُجْتَهِدٌ.}", "{ar|مُجْتَهِدٌ}"],
+            ["le nom de {ar|كَانَ}", "{ar|اسْمُ كَانَ}", "{ar|كَانَ الْبَابُ مَفْتُوحًا.}", "{ar|الْبَابُ}"],
+            ["le prédicat de {ar|إِنَّ}", "{ar|خَبَرُ إِنَّ}", "{ar|إِنَّ اللَّهَ غَفُورٌ.}", "{ar|غَفُورٌ}"],
+            [
+              "ce qui suit un mot au nominatif",
+              "{ar|تَابِعُ الْمَرْفُوعِ}",
+              "{ar|جَاءَ زَيْدٌ الْمُجْتَهِدُ.}",
+              "{ar|الْمُجْتَهِدُ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le livre cite d'un seul trait « le sujet de la phrase nominale **et** son prédicat », mais il les compte pour deux : sa liste a six morceaux, et il annonce sept. Le schéma du professeur a bien sept cases. Le sujet d'un verbe passif et celui d'un verbe ordinaire ne sont pas le même rôle : tu l'as vu au tome 3."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l12.grammar-1#4",
+      "type": "true_false",
+      "statement": { "fr": "L'auteur commence par le génitif, parce que c'est la base de l'iʿrāb." },
+      "answer": false,
+      "explain": "Non : il commence par le nominatif, qui est la base de l'iʿrāb et la plus noble de ses sortes."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-1#5",
+      "type": "sort",
+      "categories": [ { "fr": "au nominatif" }, { "fr": "à l'accusatif" } ],
+      "cards": [
+        { "ar": "الْفَاعِلُ", "category": 0 },
+        { "ar": "خَبَرُ كَانَ", "category": 1 },
+        { "ar": "اسْمُ كَانَ", "category": 0 },
+        { "ar": "اسْمُ إِنَّ", "category": 1 },
+        { "ar": "خَبَرُ إِنَّ", "category": 0 },
+        { "ar": "الْمَفْعُولُ بِهِ", "category": 1 },
+        { "ar": "الْمُبْتَدَأُ", "category": 0 }
+      ],
+      "instruction": "Ce rôle est-il au nominatif ou à l'accusatif ?",
+      "instructionAr": "أَهٰذِهِ الْوَظِيفَةُ مَرْفُوعَةٌ أَمْ مَنْصُوبَةٌ؟",
+      "explain": "Au nominatif : le sujet du verbe, le sujet de la phrase nominale, le nom de {ar|كَانَ} et le prédicat de {ar|إِنَّ}. À l'accusatif : le prédicat de {ar|كَانَ}, le nom de {ar|إِنَّ} et l'objet direct."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-1#6",
+      "type": "question",
+      "prompt": { "fr": "Quel est le rôle de {ar|غَفُورٌ} dans {ar|إِنَّ اللَّهَ غَفُورٌ.} ?" },
+      "choices": [ { "ar": "خَبَرُ إِنَّ" }, { "ar": "اسْمُ إِنَّ" }, { "ar": "فَاعِلٌ" } ],
+      "answer": 0,
+      "explain": "{ar|غَفُورٌ} est le prédicat de {ar|إِنَّ} : au nominatif. Le nom de {ar|إِنَّ} est {ar|اللَّهَ}, à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-1#7",
+      "type": "question",
+      "prompt": { "fr": "Quel est le rôle de {ar|زَيْدٌ} dans {ar|ضُرِبَ زَيْدٌ.} ?" },
+      "choices": [ { "ar": "نَائِبُ الْفَاعِلِ" }, { "ar": "الْفَاعِلُ" }, { "ar": "الْمُبْتَدَأُ" } ],
+      "answer": 0,
+      "explain": "Le verbe est au passif : {ar|زَيْدٌ} reçoit le coup. C'est le substitut du sujet ({ar|نَائِبُ الْفَاعِلِ}), au nominatif."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-1#8",
+      "type": "spot",
+      "instruction": "Touche le nom de {ar|كَانَ}.",
+      "instructionAr": "عَيِّنِ اسْمَ كَانَ.",
+      "words": ["كَانَ", "الطَّالِبُ", "مُجْتَهِدًا."],
+      "answers": [1],
+      "fr": "L'étudiant était assidu.",
+      "explain": "{ar|الطَّالِبُ} est le nom de {ar|كَانَ} : au nominatif. {ar|مُجْتَهِدًا}, son prédicat, est à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-1#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Écris en arabe le premier des sept : le sujet du verbe.",
+      "answers": ["الْفَاعِلُ", "فَاعِلٌ"],
+      "explain": "Le livre commence la liste par {ar|الْفَاعِلُ}."
+    }
+  ]
+}

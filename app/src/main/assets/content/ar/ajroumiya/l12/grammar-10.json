@@ -1,0 +1,122 @@
+{
+  "id": "ajroumiya.l12.grammar-10",
+  "type": "grammar",
+  "title": "Le sujet apparent sous toutes ses formes",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l12.grammar-10#1",
+      "type": "tip",
+      "title": "Dix sujets, vingt phrases",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne **vingt phrases** : dix sortes de sujet apparent, chacune avec le verbe au passé, puis au présent. Voici les dix sujets, avec la marque de leur nominatif :"
+        },
+        {
+          "type": "table",
+          "header": ["Le sujet", "Sa sorte", "La marque du nominatif"],
+          "rows": [
+            ["{ar|زَيْدٌ}", "un nom au singulier, masculin", "la damma"],
+            ["{ar|الزَّيْدَانِ}", "un duel masculin", "l'alif"],
+            ["{ar|الزَّيْدُونَ}", "un pluriel masculin sain", "le wāw"],
+            ["{ar|الرِّجَالُ}", "un pluriel brisé", "la damma"],
+            ["{ar|هِنْدٌ}", "un nom au singulier, féminin", "la damma"],
+            ["{ar|الْهِنْدَانِ}", "un duel féminin", "l'alif"],
+            ["{ar|الْهِنْدَاتُ}", "un pluriel féminin sain", "la damma"],
+            ["{ar|الْهُنُودُ}", "un pluriel brisé", "la damma"],
+            ["{ar|أَخُوكَ}", "l'un des cinq noms", "le wāw"],
+            ["{ar|غُلَامِي}", "un nom annexé au yā' de « mon »", "la damma, sous-entendue"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Devant un sujet apparent, le verbe reste au **singulier**, même si le sujet est un duel ou un pluriel ({ar|قَامَ الزَّيْدُونَ}). Avec un sujet féminin, il prend (ou peut prendre) le tāʾ du féminin ({ar|قَامَتِ الْهِنْدَانِ}) ; au présent, c'est le préfixe {ar|تَ} ({ar|تَقُومُ الْهِنْدَانِ})."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l12.grammar-10#2", "type": "present", "item": "p:fail-zahir-matn" },
+    {
+      "id": "ajroumiya.l12.grammar-10#3",
+      "type": "sort",
+      "categories": [ { "fr": "la damma" }, { "fr": "l'alif" }, { "fr": "le wāw" } ],
+      "cards": [
+        { "ar": "قَامَ زَيْدٌ", "category": 0 },
+        { "ar": "قَامَ الزَّيْدَانِ", "category": 1 },
+        { "ar": "قَامَ الزَّيْدُونَ", "category": 2 },
+        { "ar": "قَامَتِ الْهِنْدَاتُ", "category": 0 },
+        { "ar": "قَامَتِ الْهِنْدَانِ", "category": 1 },
+        { "ar": "قَامَ أَخُوكَ", "category": 2 }
+      ],
+      "instruction": "Quelle est la marque du nominatif du sujet ?",
+      "instructionAr": "مَا عَلَامَةُ رَفْعِ الْفَاعِلِ؟",
+      "explain": "La damma : {ar|زَيْدٌ}, {ar|الْهِنْدَاتُ}. L'alif remplace la damma dans un duel ({ar|الزَّيْدَانِ}, {ar|الْهِنْدَانِ}). Le wāw la remplace dans un pluriel masculin sain ({ar|الزَّيْدُونَ}) et dans les cinq noms ({ar|أَخُوكَ})."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-10#4",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi le verbe est-il au singulier dans {ar|قَامَ الزَّيْدُونَ.} ?" },
+      "choices": [
+        { "fr": "devant un sujet apparent, le verbe reste au singulier" },
+        { "fr": "parce que le sujet est au singulier" },
+        { "fr": "parce que le verbe est au présent" }
+      ],
+      "answer": 0,
+      "explain": "Le sujet {ar|الزَّيْدُونَ} est un pluriel, mais le verbe n'a pas de pronom : il reste au singulier. Un verbe n'a qu'un seul sujet."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-10#5",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi le verbe de {ar|قَامَتِ الْهِنْدَانِ.} a-t-il le tāʾ ?" },
+      "choices": [
+        { "fr": "parce que le sujet est féminin" },
+        { "fr": "parce que le sujet est au duel" },
+        { "fr": "parce que le verbe est au présent" }
+      ],
+      "answer": 0,
+      "explain": "Le sujet {ar|الْهِنْدَانِ} est féminin : le verbe prend le tāʾ du féminin, {ar|قَامَتِ}. Le verbe reste au singulier."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-10#6",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|يَقُومُ الزَّيْدَانِ.}, le verbe est au duel." },
+      "answer": false,
+      "explain": "Non : le verbe est au singulier ({ar|يَقُومُ}). Le duel est le sujet {ar|الزَّيْدَانِ}, avec l'alif."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-10#7",
+      "type": "fill_gap",
+      "sentence": "{0} الزَّيْدُونَ.",
+      "fr": "Les Zayd se sont levés.",
+      "gaps": [ { "answers": ["قَامَ"] } ],
+      "options": ["قَامَ", "قَامُوا", "قَامَتْ"],
+      "explain": "Le verbe reste au singulier masculin devant un sujet apparent : {ar|قَامَ}. {ar|قَامُوا} a déjà un pronom sujet ; {ar|قَامَتْ} est féminin."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-10#8",
+      "type": "order",
+      "fr": "Les hommes se sont levés.",
+      "answers": [["قَامَ", "الرِّجَالُ"]],
+      "punctuation": ".",
+      "explain": "Le verbe au singulier, puis le sujet, un pluriel brisé, avec la damma."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-10#9",
+      "type": "order",
+      "fr": "Les deux Hind se sont levées.",
+      "answers": [["قَامَتِ", "الْهِنْدَانِ"]],
+      "punctuation": ".",
+      "explain": "Le verbe avec le tāʾ du féminin ({ar|قَامَتِ}), puis le sujet au duel, avec l'alif."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-10#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ton frère (à un homme) se lève.",
+      "answers": ["يَقُومُ أَخُوكَ.", "أَخُوكَ يَقُومُ."],
+      "explain": "Le sujet {ar|أَخُوكَ} est l'un des cinq noms : le wāw est la marque de son nominatif. Il peut passer avant le verbe, mais il est alors le sujet de la phrase nominale."
+    }
+  ]
+}

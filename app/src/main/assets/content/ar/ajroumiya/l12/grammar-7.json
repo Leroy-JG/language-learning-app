@@ -1,0 +1,157 @@
+{
+  "id": "ajroumiya.l12.grammar-7",
+  "type": "grammar",
+  "title": "Les règles du sujet : après son verbe, et un seul",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l12.grammar-7#1",
+      "type": "tip",
+      "title": "Troisième règle : jamais avant son verbe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le sujet du verbe **ne passe jamais avant son verbe**. Le professeur le montre avec le verset de la victoire :"
+        },
+        {
+          "type": "example",
+          "ar": "إِذَا جَاءَ نَصْرُ اللَّهِ",
+          "fr": "Quand viendra le secours d'Allah. (Coran 110:1)"
+        },
+        {
+          "type": "paragraph",
+          "text": "{ar|نَصْرُ} est le sujet : {ar|فَاعِلٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ}. Si quelqu'un disait {ar|نَصْرُ اللَّهِ جَاءَ}, le mot qui passe avant le verbe change de rôle :"
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "{ar|نَصْرُ اللَّهِ} est…", "Le sujet de {ar|جَاءَ} est…"],
+          "rows": [
+            ["{ar|جَاءَ نَصْرُ اللَّهِ.}", "le sujet du verbe", "{ar|نَصْرُ اللَّهِ}"],
+            ["{ar|نَصْرُ اللَّهِ جَاءَ.}", "le sujet de la phrase nominale", "le pronom caché {ar|هُوَ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "C'est la règle des grammairiens de Basra, que suit le professeur : ceux de Kūfa admettaient qu'un sujet passe avant son verbe. Retiens la règle du livre : un nom qui vient avant le verbe est le sujet de la phrase nominale. Même chose pour un pronom isolé placé avant le verbe ({ar|أَنَا أَكْتُبُ}, {ar|هُوَ يَكْتُبُ}) : c'est le sujet de la phrase nominale, et le sujet du verbe est le pronom caché."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l12.grammar-7#2",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|نَصْرُ اللَّهِ جَاءَ.}, {ar|نَصْرُ اللَّهِ} est le sujet du verbe {ar|جَاءَ}." },
+      "answer": false,
+      "explain": "Non : il passe avant le verbe, c'est le sujet de la phrase nominale. Le sujet du verbe {ar|جَاءَ} est le pronom caché « il »."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-7#3",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|زَيْدٌ كَتَبَ الدَّرْسَ.}, quel est le sujet du verbe ?" },
+      "choices": [
+        { "fr": "un pronom caché « il », car {ar|زَيْدٌ} vient avant le verbe" },
+        { "fr": "le nom {ar|زَيْدٌ}" },
+        { "fr": "le nom {ar|الدَّرْسَ}" }
+      ],
+      "answer": 0,
+      "explain": "{ar|زَيْدٌ} vient avant le verbe : c'est le sujet de la phrase nominale. Le sujet de {ar|كَتَبَ} est « il », caché."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-7#4",
+      "type": "order",
+      "fr": "Quand viendra le secours d'Allah.",
+      "answers": [["إِذَا", "جَاءَ", "نَصْرُ", "اللَّهِ"]],
+      "punctuation": ".",
+      "explain": "{ar|إِذَا}, le verbe {ar|جَاءَ}, puis le sujet {ar|نَصْرُ} et {ar|اللَّهِ}, au génitif : c'est une annexion."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-7#5",
+      "type": "tip",
+      "title": "Quatrième règle : un seul sujet",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un verbe n'a **qu'un seul** sujet. Si le sujet est un nom apparent, il n'y a pas en plus un pronom sujet collé au verbe. Si le sujet est un pronom, il n'y a pas en plus un nom sujet derrière le verbe :"
+        },
+        {
+          "type": "table",
+          "header": ["Le sujet", "La phrase juste", "La phrase fausse"],
+          "rows": [
+            ["un nom apparent", "{ar|يَكْتُبُ الْقَوْمُ.}", "{ar|يَكْتُبُونَ الْقَوْمُ.}"],
+            ["un pronom", "{ar|الطَّالِبَانِ يَكْتُبَانِ.}", "{ar|يَكْتُبَانِ الطَّالِبَانِ.}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans {ar|الطَّالِبَانِ يَكْتُبَانِ.}, le sujet du verbe est l'alif du duel (un pronom) ; {ar|الطَّالِبَانِ} est le sujet de la phrase nominale. Quelques anciens parlers arabes disaient autrement, mais ce n'est pas l'arabe standard, et le professeur ne les étudie pas."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l12.grammar-7#6",
+      "type": "sort",
+      "categories": [ { "fr": "juste" }, { "fr": "fausse" } ],
+      "cards": [
+        { "ar": "يَكْتُبُ الْقَوْمُ", "category": 0 },
+        { "ar": "يَكْتُبُونَ الْقَوْمُ", "category": 1 },
+        { "ar": "الطَّالِبَانِ يَكْتُبَانِ", "category": 0 },
+        { "ar": "يَكْتُبَانِ الطَّالِبَانِ", "category": 1 },
+        { "ar": "ذَهَبَ الطُّلَّابُ", "category": 0 },
+        { "ar": "ذَهَبُوا الطُّلَّابُ", "category": 1 }
+      ],
+      "instruction": "La phrase est-elle juste ou fausse ?",
+      "instructionAr": "أَهٰذِهِ الْجُمْلَةُ صَحِيحَةٌ أَمْ غَيْرُ صَحِيحَةٍ؟",
+      "explain": "Un verbe n'a qu'un seul sujet : un nom apparent ({ar|الْقَوْمُ}, {ar|الطُّلَّابُ}) ne se met pas en plus d'un pronom collé (le wāw, l'alif du duel)."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-7#7",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|يَكْتُبُونَ الْقَوْمُ.} est-il fautif ?" },
+      "choices": [
+        { "fr": "le verbe a déjà son sujet (le wāw) : il n'en prend pas un second" },
+        { "fr": "le verbe est au passé" },
+        { "fr": "{ar|الْقَوْمُ} est à l'accusatif" }
+      ],
+      "answer": 0,
+      "explain": "Le wāw de {ar|يَكْتُبُونَ} est déjà le sujet (« ils »), et le nūn est la marque du nominatif. Ajouter {ar|الْقَوْمُ} donnerait deux sujets."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-7#8",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|الطَّالِبَانِ يَكْتُبَانِ.}, quel est le sujet du verbe ?" },
+      "choices": [
+        { "fr": "l'alif du duel, un pronom visible" },
+        { "fr": "le nom {ar|الطَّالِبَانِ}" },
+        { "fr": "un pronom caché" }
+      ],
+      "answer": 0,
+      "explain": "L'alif de {ar|يَكْتُبَانِ} est le pronom sujet. {ar|الطَّالِبَانِ} vient avant le verbe : c'est le sujet de la phrase nominale."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-7#9",
+      "type": "fill_gap",
+      "sentence": "{0} الطُّلَّابُ.",
+      "fr": "Les étudiants sont partis.",
+      "gaps": [ { "answers": ["ذَهَبَ"] } ],
+      "options": ["ذَهَبَ", "ذَهَبُوا", "ذَهَبْنَ"],
+      "explain": "Le sujet est le nom {ar|الطُّلَّابُ}, après son verbe : le verbe reste au singulier ({ar|ذَهَبَ}). Les formes {ar|ذَهَبُوا} et {ar|ذَهَبْنَ} contiennent déjà un pronom sujet."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-7#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les étudiants écrivent.",
+      "answers": [
+        "يَكْتُبُ الطُّلَّابُ.",
+        "الطُّلَّابُ يَكْتُبُونَ.",
+        "يَكْتُبُ الطَّالِبُونَ.",
+        "الطَّالِبُونَ يَكْتُبُونَ.",
+        "يَكْتُبُ الطَّلَبَةُ.",
+        "الطَّلَبَةُ يَكْتُبُونَ."
+      ],
+      "explain": "Soit le verbe au singulier, puis le sujet {ar|يَكْتُبُ الطُّلَّابُ}, soit le nom d'abord, puis le verbe avec le pronom {ar|الطُّلَّابُ يَكْتُبُونَ}."
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "id": "ajroumiya.l12.grammar-6",
+  "type": "grammar",
+  "title": "Les règles du sujet : au nominatif, jamais absent",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l12.grammar-6#1",
+      "type": "tip",
+      "title": "Les cinq règles du sujet",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne cinq règles du sujet du verbe ({ar|أَحْكَامُ الْفَاعِلِ}). On les voit l'une après l'autre."
+        },
+        {
+          "type": "table",
+          "header": ["N°", "La règle", "L'arabe du professeur"],
+          "rows": [
+            [
+              "1",
+              "il est au nominatif, ou à la place du nominatif",
+              "{ar|يَكُونُ مَرْفُوعًا أَوْ فِي مَحَلِّ الرَّفْعِ}"
+            ],
+            [
+              "2",
+              "tout verbe a un sujet ; s'il n'apparaît pas, il est caché",
+              "{ar|لَا بُدَّ لِلْفِعْلِ مِنْ فَاعِلٍ}"
+            ],
+            ["3", "il ne passe jamais avant son verbe", "{ar|لَا يَتَقَدَّمُ الْفَاعِلُ عَلَى الْفِعْلِ أَبَدًا}"],
+            ["4", "un verbe n'a qu'un seul sujet", "{ar|لَا يَكُونُ لِلْفِعْلِ إِلَّا فَاعِلٌ وَاحِدٌ}"],
+            [
+              "5",
+              "si le sujet est féminin, le verbe prend le tāʾ du féminin (obligatoire ou permis : voir plus loin)",
+              "{ar|يُلْحَقُ بِالْفِعْلِ تَاءُ التَّأْنِيثِ السَّاكِنَةُ}"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l12.grammar-6#2",
+      "type": "tip",
+      "title": "Première règle : au nominatif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le sujet est **au nominatif** quand c'est un nom apparent, et **à la place du nominatif** quand c'est un pronom ou un maṣdar reconstitué. Le professeur analyse trois exemples :"
+        },
+        {
+          "type": "table",
+          "header": ["Le sujet", "L'analyse du professeur"],
+          "rows": [
+            [
+              "{ar|إِبْرَاهِيمُ} dans {ar|وَإِذْ يَرْفَعُ إِبْرَاهِيمُ} (Coran 2:127)",
+              "{ar|فَاعِلٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ}"
+            ],
+            [
+              "le wāw de {ar|قَالُوا} et le {ar|نَا} de {ar|سَمِعْنَا} (Coran 2:93)",
+              "{ar|ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعِ فَاعِلٍ}"
+            ],
+            [
+              "{ar|أَنْ تَكْتُبَ} dans {ar|كَفَانِي أَنْ تَكْتُبَ}",
+              "{ar|مَصْدَرٌ مُؤَوَّلٌ فِي مَحَلِّ رَفْعِ فَاعِلٍ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le professeur analyse le wāw de {ar|قَالُوا} et le {ar|نَا} de {ar|سَمِعْنَا} comme des pronoms collés, invariables sur le sukūn, à la place du nominatif. Dans {ar|كَفَانِي أَنْ تَكْتُبَ} (« il m'a suffi que tu écrives »), {ar|أَنْ} et le verbe forment ensemble un maṣdar reconstitué."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l12.grammar-6#3",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sujet du verbe dans {ar|وَإِذْ يَرْفَعُ إِبْرَاهِيمُ} ?" },
+      "choices": [ { "ar": "إِبْرَاهِيمُ" }, { "ar": "إِذْ" }, { "ar": "يَرْفَعُ" } ],
+      "answer": 0,
+      "explain": "{ar|إِبْرَاهِيمُ} est le nom au nominatif dont le verbe {ar|يَرْفَعُ} vient avant lui. {ar|إِذْ} est une particule de temps, {ar|يَرْفَعُ} le verbe."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-6#4",
+      "type": "question",
+      "prompt": { "fr": "Comment le professeur analyse-t-il le {ar|نَا} de {ar|سَمِعْنَا} ?" },
+      "choices": [
+        { "ar": "ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعِ فَاعِلٍ" },
+        { "ar": "ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبِ مَفْعُولٍ بِهِ" },
+        { "ar": "فَاعِلٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ" }
+      ],
+      "answer": 0,
+      "explain": "Le pronom collé {ar|نَا} est invariable (sur le sukūn) : il ne porte pas de damma, il est à la place du nominatif, comme sujet de {ar|سَمِعْنَا}."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-6#5",
+      "type": "true_false",
+      "statement": { "fr": "Un pronom sujet porte la damma du nominatif." },
+      "answer": false,
+      "explain": "Non : un pronom est invariable. Il ne porte pas de marque, il est seulement à la place du nominatif."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-6#6",
+      "type": "analysis",
+      "words": ["وَإِذْ", "يَرْفَعُ", "إِبْرَاهِيمُ"],
+      "fr": "Et quand Ibrāhīm élevait",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|إِبْرَاهِيمُ} : sujet du verbe, au nominatif ; la marque de son nominatif est la damma apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l12.grammar-6#7",
+      "type": "tip",
+      "title": "Deuxième règle : un sujet toujours présent",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un verbe a **toujours** un sujet. Si aucun nom ni aucun pronom visible ne l'exprime, le sujet est un pronom **caché** : c'est l'un des deux piliers de la phrase verbale, avec le verbe."
+        },
+        {
+          "type": "resume",
+          "ar": "لَا بُدَّ لِلْفِعْلِ مِنْ فَاعِلٍ، فَإِنْ لَمْ يَظْهَرْ فَهُوَ مُسْتَتِرٌ لِأَنَّهُ أَحَدُ رُكْنَيِ الْجُمْلَةِ الْفِعْلِيَّةِ.",
+          "fr": "Tout verbe a un sujet ; s'il n'apparaît pas, il est caché, car il est l'un des deux piliers de la phrase verbale."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Son sujet caché", "Le verset"],
+          "rows": [
+            ["{ar|يَلِدْ}", "{ar|هُوَ} : « il »", "{ar|لَمْ يَلِدْ وَلَمْ يُولَدْ} (Coran 112:3)"],
+            ["{ar|أُقْسِمُ}", "{ar|أَنَا} : « je »", "{ar|لَا أُقْسِمُ بِيَوْمِ الْقِيَامَةِ} (Coran 75:1)"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur dit {ar|الْفَاعِلُ لَهُمَا ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ هُوَ} aussi pour {ar|يُولَدْ}. Ce verbe est au passif : à proprement parler, son sujet caché est le substitut du sujet."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l12.grammar-6#8",
+      "type": "true_false",
+      "statement": { "fr": "Un verbe peut très bien n'avoir aucun sujet." },
+      "answer": false,
+      "explain": "Non : tout verbe a un sujet. S'il n'est pas écrit, c'est un pronom caché."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-6#9",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sujet caché de {ar|لَا أُقْسِمُ} ?" },
+      "choices": [ { "ar": "أَنَا" }, { "ar": "هُوَ" }, { "ar": "نَحْنُ" } ],
+      "answer": 0,
+      "explain": "{ar|أُقْسِمُ} commence par la hamza : c'est la première personne du singulier, « je » : {ar|أَنَا}."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-6#10",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi le sujet de {ar|يَلِدْ} est-il caché ?" },
+      "choices": [
+        { "fr": "aucun nom n'est écrit : c'est le pronom sous-entendu « il »" },
+        { "fr": "parce que ce verbe n'a pas de sujet" },
+        { "fr": "parce que le verbe est au passé" }
+      ],
+      "answer": 0,
+      "explain": "Le verbe a toujours un sujet : ici aucun nom ne le dit, donc c'est le pronom caché {ar|هُوَ} (« il »)."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-6#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Écris en arabe le pronom caché, sujet de {ar|أُقْسِمُ}.",
+      "answers": ["أَنَا"],
+      "explain": "Le sujet caché de {ar|أُقْسِمُ} est {ar|أَنَا}."
+    }
+  ]
+}

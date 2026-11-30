@@ -1,0 +1,131 @@
+{
+  "id": "ajroumiya.l12.grammar-4",
+  "type": "grammar",
+  "title": "Le sujet du verbe : le verbe qui vient avant, le sens",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l12.grammar-4#1",
+      "type": "tip",
+      "title": "Un verbe qui vient avant lui",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le troisième morceau dit que le sujet est celui **auquel un verbe est attribué, et que ce verbe vient avant lui**. Cela écarte le sujet de la phrase nominale :"
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "{ar|زَيْدٌ} est…", "Pourquoi"],
+          "rows": [
+            ["{ar|يَكْتُبُ زَيْدٌ.}", "le sujet du verbe", "le verbe vient avant lui"],
+            ["{ar|زَيْدٌ يَكْتُبُ.}", "le sujet de la phrase nominale", "il vient avant le verbe"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur le dit ainsi : {ar|فَزَيْدٌ هُنَا لَيْسَ فَاعِلًا لِأَنَّهُ جَاءَ قَبْلَ الْفِعْلِ}. Dans {ar|زَيْدٌ يَكْتُبُ}, le sujet du verbe est un pronom caché, qui veut dire « il » : on y revient dans cette leçon."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l12.grammar-4#2",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|زَيْدٌ يَكْتُبُ.}, {ar|زَيْدٌ} est le sujet du verbe." },
+      "answer": false,
+      "explain": "Non : {ar|زَيْدٌ} vient avant le verbe, c'est le sujet de la phrase nominale. Le sujet du verbe est le pronom caché « il »."
+    },
+    { "id": "ajroumiya.l12.grammar-4#3", "type": "present", "item": "w:wuqu" },
+    { "id": "ajroumiya.l12.grammar-4#4", "type": "present", "item": "w:qiyam" },
+    {
+      "id": "ajroumiya.l12.grammar-4#5",
+      "type": "tip",
+      "title": "D'où vient l'action ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le dernier morceau dit que le verbe est attribué au sujet « de la façon dont l'action **vient de lui** ou **se trouve en lui** ». Cela écarte le sujet du verbe passif :"
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "Ce que dit le professeur", "Zayd est…"],
+          "rows": [
+            [
+              "{ar|ضَرَبَ زَيْدٌ يَاسِرًا.}",
+              "{ar|الضَّرْبُ وَقَعَ مِنْ زَيْدٍ} : le coup vient de Zayd",
+              "le sujet du verbe"
+            ],
+            ["{ar|تَعِبَ زَيْدٌ.}", "{ar|التَّعَبُ قَامَ بِزَيْدٍ} : la fatigue est en Zayd", "le sujet du verbe"],
+            [
+              "{ar|ضُرِبَ زَيْدٌ.}",
+              "{ar|الضَّرْبُ وَاقِعٌ عَلَى زَيْدٍ} : le coup tombe sur Zayd",
+              "le substitut du sujet, pas le sujet"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le sujet du verbe n'est donc pas toujours « celui qui agit » : c'est celui d'où l'action vient (il frappe), ou celui en qui un état se trouve (il se fatigue)."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l12.grammar-4#6",
+      "type": "spot",
+      "instruction": "Touche le sujet du verbe.",
+      "instructionAr": "عَيِّنِ الْفَاعِلَ.",
+      "words": ["ضَرَبَ", "زَيْدٌ", "يَاسِرًا."],
+      "answers": [1],
+      "fr": "Zayd a frappé Yāsir.",
+      "explain": "Le coup vient de Zayd : {ar|زَيْدٌ} est le sujet. {ar|يَاسِرًا}, qui reçoit le coup, est l'objet, à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-4#7",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|زَيْدٌ} est-il le sujet du verbe dans {ar|تَعِبَ زَيْدٌ.} ?" },
+      "choices": [
+        { "fr": "parce que la fatigue se trouve en lui" },
+        { "fr": "parce que c'est lui qui frappe" },
+        { "fr": "parce qu'il est à l'accusatif" }
+      ],
+      "answer": 0,
+      "explain": "Le sujet est celui en qui l'état se trouve ({ar|قِيَامُ الْفِعْلِ بِهِ}) : Zayd est fatigué, il ne frappe personne."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-4#8",
+      "type": "sort",
+      "categories": [ { "fr": "l'action vient de lui" }, { "fr": "l'état est en lui" } ],
+      "cards": [
+        { "ar": "ضَرَبَ زَيْدٌ", "category": 0 },
+        { "ar": "تَعِبَ زَيْدٌ", "category": 1 },
+        { "ar": "كَتَبَ الطَّالِبُ", "category": 0 },
+        { "ar": "مَرِضَ الطَّالِبُ", "category": 1 }
+      ],
+      "instruction": "L'action vient-elle du sujet, ou l'état est-il en lui ?",
+      "instructionAr": "أَيَقَعُ الْفِعْلُ مِنَ الْفَاعِلِ أَمْ يَقُومُ بِهِ؟",
+      "explain": "On frappe et on écrit : l'action vient du sujet. On se fatigue et on tombe malade : l'état est en lui."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-4#9",
+      "type": "question",
+      "prompt": { "fr": "Que dit-on de {ar|زَيْدٌ} dans {ar|ضُرِبَ زَيْدٌ.} ?" },
+      "choices": [
+        { "fr": "il reçoit le coup : c'est le substitut du sujet, pas le sujet du verbe" },
+        { "fr": "il donne le coup : c'est le sujet du verbe" },
+        { "fr": "il est le sujet de la phrase nominale" }
+      ],
+      "answer": 0,
+      "explain": "Le verbe est au passif : le coup tombe sur Zayd. Le professeur l'écarte de la définition du sujet : c'est le substitut du sujet ({ar|نَائِبُ الْفَاعِلِ})."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-4#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd s'est fatigué.",
+      "answers": ["تَعِبَ زَيْدٌ.", "زَيْدٌ تَعِبَ."],
+      "explain": "Le verbe {ar|تَعِبَ}, puis le sujet {ar|زَيْدٌ} au nominatif. Si {ar|زَيْدٌ} passe avant, la phrase se traduit pareil."
+    }
+  ]
+}
