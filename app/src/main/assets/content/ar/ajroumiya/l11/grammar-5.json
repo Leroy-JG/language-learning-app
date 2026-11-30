@@ -1,0 +1,140 @@
+{
+  "id": "ajroumiya.l11.grammar-5",
+  "type": "grammar",
+  "title": "Le lām de l'ordre et de la prière",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l11.grammar-5#1",
+      "type": "tip",
+      "title": "Le lām de l'ordre et de la prière",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ce lām demande qu'une action ait lieu, avec fermeté. On l'écrit **collé au début du verbe**, et il met ce verbe au jussif. Le professeur donne sa forme :"
+        },
+        {
+          "type": "resume",
+          "ar": "وَهِيَ لَامٌ مَكْسُورَةٌ تَقْتَرِنُ بِأَوَّلِ الْفِعْلِ، وَتُسَكَّنُ بَعْدَ الْوَاوِ وَالْفَاءِ وَثُمَّ.",
+          "fr": "C'est un lām avec la kasra, joint au début du verbe ; il prend le sukūn après le wāw, le fā' et {ar|ثُمَّ}."
+        },
+        {
+          "type": "note",
+          "text": "Après ces mots, le lām peut aussi garder sa kasra : le hadith cité plus bas dit {ar|فَلِأُصَلِّ}."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l11.grammar-5#2", "type": "present", "item": "p:lam-amr-def" },
+    {
+      "id": "ajroumiya.l11.grammar-5#3",
+      "type": "tip",
+      "title": "L'ordre et la prière",
+      "blocks": [
+        { "type": "paragraph", "text": "Le professeur distingue deux emplois :" },
+        {
+          "type": "table",
+          "header": ["Le nom", "Ce que c'est"],
+          "rows": [
+            ["{ar|الْأَمْرُ} (l'ordre)", "la demande va du plus haut vers le plus bas"],
+            ["{ar|الدُّعَاءُ} (la prière)", "la demande va du plus bas vers le plus haut"]
+          ]
+        },
+        {
+          "type": "example",
+          "ar": "لِيُنْفِقْ ذُو سَعَةٍ مِنْ سَعَتِهِ",
+          "fr": "Que celui qui a de l'aisance dépense selon son aisance. (Coran 65:7)"
+        },
+        {
+          "type": "example",
+          "ar": "فَلْيَسْتَجِيبُوا لِي وَلْيُؤْمِنُوا بِي",
+          "fr": "Qu'ils répondent à mon appel et qu'ils croient en moi. (Coran 2:186)"
+        },
+        {
+          "type": "resume",
+          "ar": "يَسْتَجِيبُوا: فِعْلٌ مُضَارِعٌ مَجْزُومٌ وَعَلَامَةُ جَزْمِهِ حَذْفُ النُّونِ لِأَنَّهُ مِنَ الْأَفْعَالِ الْخَمْسَةِ.",
+          "fr": "{ar|يَسْتَجِيبُوا} : verbe au présent, au jussif ; la marque de son jussif est la suppression du nūn, parce que c'est l'un des cinq verbes."
+        },
+        {
+          "type": "note",
+          "text": "Le lām est collé au verbe : on ne peut pas analyser {ar|فَلْيَسْتَجِيبُوا} mot à mot. Le professeur analyse le verbe sans le lām."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l11.grammar-5#4",
+      "type": "order",
+      "fr": "Que Zayd écrive la leçon.",
+      "answers": [["لِيَكْتُبْ", "زَيْدٌ", "الدَّرْسَ"]],
+      "punctuation": ".",
+      "explain": "Le lām est collé au verbe : {ar|لِيَكْتُبْ} ouvre la phrase, puis le sujet {ar|زَيْدٌ} et le complément {ar|الدَّرْسَ}."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-5#5",
+      "type": "question",
+      "prompt": { "fr": "Quelle voyelle porte le lām de l'ordre en tête de phrase ?" },
+      "choices": [ { "fr": "une kasra" }, { "fr": "une fatha" }, { "fr": "une damma" } ],
+      "answer": 0,
+      "explain": "Le lām de l'ordre est « un lām avec la kasra » : {ar|لِيَكْتُبْ}. Après {ar|وَ}, {ar|فَ} ou {ar|ثُمَّ}, il prend souvent le sukūn : {ar|وَلْيَكْتُبْ}."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-5#6",
+      "type": "true_false",
+      "statement": { "fr": "Le lām de l'ordre s'emploie surtout avec la 3ᵉ personne, celle dont on parle." },
+      "answer": true,
+      "explain": "C'est ce que dit le professeur : {ar|أَكْثَرُ مَا تُسْتَعْمَلُ لَامُ الْأَمْرِ مَعَ الْغَائِبِ}. On l'emploie aussi avec celui qui parle, et rarement avec celui à qui l'on parle."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-5#7",
+      "type": "tip",
+      "title": "Avec quelle personne ?",
+      "blocks": [
+        { "type": "paragraph", "text": "Le professeur donne un exemple pour chaque emploi :" },
+        {
+          "type": "table",
+          "header": ["La personne", "L'exemple"],
+          "rows": [
+            ["Celui dont on parle (le plus fréquent)", "{ar|لِيُنْفِقْ ذُو سَعَةٍ}"],
+            [
+              "Celui qui parle",
+              "{ar|وَلْنَحْمِلْ خَطَايَاكُمْ} (Coran 29:12) : et nous porterons vos fautes. Hadith : {ar|قُومُوا فَلِأُصَلِّ بِكُمْ} : levez-vous, que je prie avec vous."
+            ],
+            [
+              "Celui à qui l'on parle (rare)",
+              "{ar|لِتَقُمْ أَنْتَ يَا ابْنَ خَيْرِ قُرَيْشٍ} : que toi, fils du meilleur de Quraysh, te lèves (vers d'un poète)."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l11.grammar-5#8",
+      "type": "sort",
+      "categories": [ { "fr": "celui dont on parle" }, { "fr": "celui qui parle" }, { "fr": "celui à qui l'on parle (rare)" } ],
+      "cards": [
+        { "ar": "لِيُنْفِقْ ذُو سَعَةٍ", "category": 0 },
+        { "ar": "وَلْنَحْمِلْ خَطَايَاكُمْ", "category": 1 },
+        { "ar": "لِتَقُمْ أَنْتَ", "category": 2 }
+      ],
+      "instruction": "Avec quelle personne ?",
+      "explain": "{ar|لِيُنْفِقْ} parle d'un absent ({ar|ذُو سَعَةٍ}) ; {ar|نَحْمِلْ} est à la 1ʳᵉ personne ; {ar|لِتَقُمْ أَنْتَ} s'adresse à quelqu'un : c'est le cas rare."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-5#9",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدٌ الْكِتَابَ.",
+      "fr": "Que Zayd lise le livre.",
+      "gaps": [ { "answers": ["لِيَقْرَأْ"] } ],
+      "options": ["لِيَقْرَأْ", "يَقْرَأُ", "قَرَأَ"],
+      "explain": "Pour dire « que Zayd lise », on met le lām de l'ordre devant le verbe au jussif : {ar|لِيَقْرَأْ}. {ar|يَقْرَأُ} (il lit) et {ar|قَرَأَ} (il a lu) racontent, ils ne demandent rien."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-5#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Écris en arabe : « Que Zayd écrive la leçon. »",
+      "answers": ["لِيَكْتُبْ زَيْدٌ الدَّرْسَ.", "زَيْدٌ لِيَكْتُبْ الدَّرْسَ."],
+      "explain": "Le lām de l'ordre + le verbe au jussif : {ar|لِيَكْتُبْ}. Le sujet vient après le verbe, ou avant."
+    }
+  ]
+}

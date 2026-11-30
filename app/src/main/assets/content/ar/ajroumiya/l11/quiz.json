@@ -1,0 +1,307 @@
+{
+  "id": "ajroumiya.l11.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l11.quiz#1",
+      "type": "sort",
+      "categories": [ { "fr": "un seul verbe" }, { "fr": "deux verbes" } ],
+      "cards": [
+        { "ar": "لَمَّا", "category": 0 },
+        { "ar": "أَلَمْ", "category": 0 },
+        { "ar": "لَا النَّاهِيَةُ", "category": 0 },
+        { "ar": "مَتَى", "category": 1 },
+        { "ar": "إِنْ", "category": 1 },
+        { "ar": "أَيْنَ", "category": 1 }
+      ],
+      "instruction": "Un seul verbe, ou deux ?",
+      "explain": "{ar|لَمَّا}, {ar|أَلَمْ} et le {ar|لَا} de l'interdiction mettent un seul verbe au jussif. {ar|مَتَى}, {ar|إِنْ} et {ar|أَيْنَ} sont des outils de condition : ils en mettent deux."
+    },
+    {
+      "id": "ajroumiya.l11.quiz#2",
+      "type": "question",
+      "prompt": { "fr": "Que fait {ar|لَمْ} au verbe au présent ?" },
+      "choices": [
+        { "fr": "elle le met au jussif et renverse son temps vers le passé" },
+        { "fr": "elle le met à l'accusatif et le tourne vers l'avenir" },
+        { "fr": "elle le laisse au nominatif et nie l'avenir" }
+      ],
+      "answer": 0,
+      "explain": "{ar|لَمْ} est « une particule de négation, de jussif et de renversement » : {ar|لَمْ يَكْتُبْ} = « il n'a pas écrit »."
+    },
+    {
+      "id": "ajroumiya.l11.quiz#3",
+      "type": "spot",
+      "instruction": "Touche le verbe au jussif.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الْمَجْزُومَ.",
+      "words": ["لَمَّا", "يَرْجِعْ", "أَخِي", "مِنَ", "السَّفَرِ"],
+      "answers": [1],
+      "fr": "Mon frère n'est pas encore revenu du voyage.",
+      "explain": "{ar|يَرْجِعْ} finit par le sukūn : il est au jussif, à cause de {ar|لَمَّا} (« pas encore »)."
+    },
+    {
+      "id": "ajroumiya.l11.quiz#4",
+      "type": "fill_gap",
+      "sentence": "لَا {0} الْكِتَابَ.",
+      "fr": "Toi, n'ouvre pas le livre.",
+      "gaps": [ { "answers": ["تَفْتَحْ"] } ],
+      "options": ["تَفْتَحْ", "تَفْتَحُونَ", "فَتَحَ"],
+      "explain": "Après le {ar|لَا} de l'interdiction, le verbe au singulier est au jussif : {ar|تَفْتَحْ}. {ar|تَفْتَحُونَ} est un pluriel, {ar|فَتَحَ} un passé."
+    },
+    {
+      "id": "ajroumiya.l11.quiz#5",
+      "type": "true_false",
+      "statement": { "fr": "Le lām de l'ordre met le verbe au jussif." },
+      "answer": true,
+      "explain": "Oui : {ar|لِيَكْتُبْ} (« qu'il écrive »). Le lām est collé au verbe, avec la kasra en tête de phrase."
+    },
+    {
+      "id": "ajroumiya.l11.quiz#6",
+      "type": "analysis",
+      "words": ["الطُّلَّابُ", "لَمْ", "يَحْضُرُوا"],
+      "fr": "Les étudiants ne sont pas venus.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلُ أَمْرٍ", "fr": "verbe à l'impératif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْزُومٌ", "fr": "jussif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْجَازِمُ", "fr": "ce qui met le verbe au jussif" },
+              "choices": [
+                { "ar": "بِلَمْ", "fr": "par lam" },
+                { "ar": "بِلَمَّا", "fr": "par lammā" },
+                { "ar": "بِلَا النَّاهِيَةِ", "fr": "par le lā de l'interdiction" },
+                { "ar": "بِلَامِ الْأَمْرِ", "fr": "par le lām de l'ordre" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "السُّكُونُ", "fr": "le sukūn" },
+                { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَزْمِهِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "الْأَفْعَالِ الْخَمْسَةِ", "fr": "les cinq verbes" },
+                { "ar": "الْأَسْمَاءِ الْخَمْسَةِ", "fr": "les cinq noms" },
+                { "ar": "الْمَبْنِيَّاتِ", "fr": "les invariables" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ مِنَ"
+            }
+          ],
+          "fr": "{ar|يَحْضُرُوا} : verbe au présent, au jussif à cause de {ar|لَمْ} ; la marque de son jussif est la suppression du nūn, parce que c'est l'un des cinq verbes."
+        }
+      ],
+      "explain": "{ar|يَحْضُرُونَ} est l'un des cinq verbes : au jussif, il perd son nūn."
+    },
+    {
+      "id": "ajroumiya.l11.quiz#7",
+      "type": "question",
+      "prompt": { "fr": "Quel outil dit « où que », pour un lieu ?" },
+      "choices": [ { "ar": "أَيْنَمَا" }, { "ar": "مَتَى" }, { "ar": "مَنْ" } ],
+      "answer": 0,
+      "explain": "{ar|أَيْنَمَا} est pour le lieu. {ar|مَتَى} dit le temps et {ar|مَنْ} une personne."
+    },
+    {
+      "id": "ajroumiya.l11.quiz#8",
+      "type": "sort",
+      "categories": [ { "fr": "une personne" }, { "fr": "le temps" }, { "fr": "le lieu" } ],
+      "cards": [
+        { "ar": "مَنْ", "category": 0 },
+        { "ar": "مَتَى", "category": 1 },
+        { "ar": "أَيَّانَ", "category": 1 },
+        { "ar": "حَيْثُمَا", "category": 2 },
+        { "ar": "أَنَّى", "category": 2 },
+        { "ar": "أَيْنَ", "category": 2 }
+      ],
+      "instruction": "Une personne, le temps ou le lieu ?",
+      "explain": "{ar|مَنْ} : une personne. {ar|مَتَى} et {ar|أَيَّانَ} : le temps. {ar|حَيْثُمَا}, {ar|أَنَّى} et {ar|أَيْنَ} : le lieu."
+    },
+    {
+      "id": "ajroumiya.l11.quiz#9",
+      "type": "spot",
+      "instruction": "Touche le verbe de la condition.",
+      "instructionAr": "عَيِّنْ فِعْلَ الشَّرْطِ.",
+      "words": ["إِنْ", "يَزُرْكَ", "أَبُوكَ", "فَأَكْرِمْهُ"],
+      "answers": [1],
+      "fr": "Si ton père te rend visite, honore-le.",
+      "explain": "{ar|إِنْ} est l'outil ; {ar|يَزُرْكَ} est le verbe de la condition ; {ar|فَأَكْرِمْهُ} est la réponse."
+    },
+    {
+      "id": "ajroumiya.l11.quiz#10",
+      "type": "analysis",
+      "words": ["إِنْ", "تَذْهَبُوا", "نَذْهَبْ"],
+      "fr": "Si vous partez, nous partons.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "نَوْعُ الْكَلِمَةِ", "fr": "le genre du mot" },
+              "choices": [
+                { "ar": "أَدَاةُ شَرْطٍ", "fr": "outil de condition" },
+                { "ar": "حَرْفُ نَفْيٍ", "fr": "particule de négation" },
+                { "ar": "حَرْفُ نَهْيٍ", "fr": "particule d'interdiction" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْبِنَاءُ", "fr": "la construction" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ عَلَى السُّكُونِ", "fr": "invariable, sur le sukūn" },
+                { "ar": "مَبْنِيٌّ عَلَى الْفَتْحِ", "fr": "invariable, sur la fatha" },
+                { "ar": "مَبْنِيٌّ عَلَى الضَّمِّ", "fr": "invariable, sur la damma" }
+              ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|إِنْ} : outil de condition, invariable, sur le sukūn."
+        },
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلُ شَرْطٍ مُضَارِعٌ", "fr": "verbe de condition au présent" },
+                { "ar": "جَوَابُ شَرْطٍ مُضَارِعٌ", "fr": "réponse de condition au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْزُومٌ", "fr": "jussif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "السُّكُونُ", "fr": "le sukūn" },
+                { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَزْمِهِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "الْأَفْعَالِ الْخَمْسَةِ", "fr": "les cinq verbes" },
+                { "ar": "الْأَسْمَاءِ الْخَمْسَةِ", "fr": "les cinq noms" },
+                { "ar": "الْمَبْنِيَّاتِ", "fr": "les invariables" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ مِنَ"
+            }
+          ],
+          "fr": "{ar|تَذْهَبُوا} : verbe de la condition au présent, au jussif ; la marque de son jussif est la suppression du nūn, parce que c'est l'un des cinq verbes."
+        },
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "جَوَابُ شَرْطٍ مُضَارِعٌ", "fr": "réponse de condition au présent" },
+                { "ar": "فِعْلُ شَرْطٍ مُضَارِعٌ", "fr": "verbe de condition au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْزُومٌ", "fr": "jussif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "السُّكُونُ", "fr": "le sukūn" },
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَزْمِهِ"
+            }
+          ],
+          "fr": "{ar|نَذْهَبْ} : réponse de la condition au présent, au jussif ; la marque de son jussif est le sukūn."
+        }
+      ],
+      "explain": "{ar|تَذْهَبُونَ} perd son nūn au jussif ; {ar|نَذْهَبْ} finit par le sukūn."
+    },
+    {
+      "id": "ajroumiya.l11.quiz#11",
+      "type": "question",
+      "prompt": { "fr": "Quelle réponse doit être liée à la condition par {ar|فَ} ?" },
+      "choices": [ { "ar": "أَنَا لَهُ مُكْرِمٌ" }, { "ar": "نَجَحَ" }, { "ar": "يَنْجَحْ" } ],
+      "answer": 0,
+      "explain": "{ar|أَنَا لَهُ مُكْرِمٌ} est une phrase nominale : elle ne peut pas être au jussif, elle est liée par {ar|فَ}. Un verbe au passé ou au présent jussif n'en a pas besoin."
+    },
+    {
+      "id": "ajroumiya.l11.quiz#12",
+      "type": "true_false",
+      "statement": { "fr": "Après {ar|إِنْ}, un verbe au passé est « en position de jussif »." },
+      "answer": true,
+      "explain": "Oui : il ne change pas de forme, mais on dit qu'il est en position de jussif."
+    },
+    {
+      "id": "ajroumiya.l11.quiz#13",
+      "type": "order",
+      "fr": "Quoi que tu fasses, je le fais.",
+      "answers": [["مَهْمَا", "تَفْعَلْ", "أَفْعَلْ"]],
+      "punctuation": ".",
+      "explain": "L'outil {ar|مَهْمَا}, le verbe de la condition {ar|تَفْعَلْ}, puis la réponse {ar|أَفْعَلْ}."
+    },
+    {
+      "id": "ajroumiya.l11.quiz#14",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Écris en arabe : « N'oublie pas la leçon. »",
+      "answers": ["لَا تَنْسَ الدَّرْسَ."],
+      "explain": "Le {ar|لَا} de l'interdiction + le verbe au jussif {ar|تَنْسَ} (la lettre défectueuse tombe) + {ar|الدَّرْسَ}."
+    },
+    {
+      "id": "ajroumiya.l11.quiz#15",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Écris en arabe : « Zayd n'a pas encore étudié. »",
+      "answers": ["لَمَّا يَدْرُسْ زَيْدٌ.", "زَيْدٌ لَمَّا يَدْرُسْ."],
+      "explain": "{ar|لَمَّا} (« pas encore ») + le présent au jussif {ar|يَدْرُسْ}. Le sujet peut suivre le verbe ou le précéder."
+    }
+  ]
+}

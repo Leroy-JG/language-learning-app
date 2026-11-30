@@ -347,6 +347,14 @@ CONSIGNES = {
     "Écris chaque mot à l'accusatif, puis au génitif.": "اُكْتُبْ كُلَّ كَلِمَةٍ مَنْصُوبَةً ثُمَّ مَجْرُورَةً.",
     "Écris chaque nom à l'accusatif, puis au génitif.": "اُكْتُبْ كُلَّ اسْمٍ مَنْصُوبًا ثُمَّ مَجْرُورًا.",
     "Écris chaque verbe à l'accusatif, puis au jussif.": "اُكْتُبْ كُلَّ فِعْلٍ مَنْصُوبًا ثُمَّ مَجْزُومًا.",
+    # ajroumiya, chapitre 11 : les outils du jussif
+    "Un seul verbe, ou deux ?": "أَيَجْزِمُ فِعْلًا وَاحِدًا أَمْ فِعْلَيْنِ؟",
+    "Touche l'outil qui met le verbe au jussif.": "عَيِّنِ الْجَازِمَ.",
+    "L'outil met-il le présent à l'accusatif ou au jussif ?": "أَتَنْصِبُ هٰذِهِ الْأَدَاةُ الْفِعْلَ الْمُضَارِعَ أَمْ تَجْزِمُهُ؟",
+    "Interdiction ou prière ?": "أَنَهْيٌ هٰذَا أَمْ دُعَاءٌ؟",
+    "Le temps, le lieu ou la manière ?": "أَلِلزَّمَانِ أَمْ لِلْمَكَانِ أَمْ لِلْكَيْفِيَّةِ؟",
+    "Une personne, le temps ou le lieu ?": "أَلِلْعَاقِلِ أَمْ لِلزَّمَانِ أَمْ لِلْمَكَانِ؟",
+    "Avec quelle personne ?": "مَعَ الْغَائِبِ أَمْ مَعَ الْمُتَكَلِّمِ أَمْ مَعَ الْمُخَاطَبِ؟",
 }
 
 # Une consigne dont le terme arabe n'est enseigné qu'à partir d'un chapitre n'est écrite qu'à partir de celui-ci.

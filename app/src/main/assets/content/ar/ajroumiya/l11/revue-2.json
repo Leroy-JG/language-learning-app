@@ -1,0 +1,196 @@
+{
+  "id": "ajroumiya.l11.revue-2",
+  "type": "review",
+  "title": "Rappel : la condition",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l11.revue-2#1",
+      "type": "tip",
+      "title": "Les outils de la condition (rappel)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le tome 3 a présenté la condition. Le professeur en redonne la définition et les trois piliers :"
+        },
+        {
+          "type": "rappel",
+          "ar": "أَدَوَاتُ الشَّرْطِ: أَسْمَاءٌ وَحُرُوفٌ تُفِيدُ الشَّرْطَ مَعَ جَزْمِ فِعْلِ الشَّرْطِ وَجَزْمِ جَوَابِ الشَّرْطِ.",
+          "fr": "Les outils de condition sont des noms et des particules qui expriment la condition en mettant au jussif le verbe de la condition et la réponse."
+        },
+        {
+          "type": "rappel",
+          "ar": "الشَّرْطُ: تَعْلِيقُ حُصُولِ شَيْءٍ بِحُصُولِ شَيْءٍ آخَرَ بِأَدَاةٍ.",
+          "fr": "La condition consiste à faire dépendre qu'une chose ait lieu du fait qu'une autre ait lieu, au moyen d'un outil."
+        },
+        {
+          "type": "rappel",
+          "ar": "لِلشَّرْطِ ثَلَاثَةُ أَرْكَانٍ: أَدَاةُ الشَّرْطِ، وَفِعْلُ الشَّرْطِ، وَجَوَابُ الشَّرْطِ.",
+          "fr": "La condition a trois piliers : l'outil, le verbe de la condition et la réponse."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l11.revue-2#2",
+      "type": "analysis",
+      "words": ["إِنْ", "يَجْتَهِدْ", "زَيْدٌ", "يَنْجَحْ"],
+      "fr": "Si Zayd s'applique, il réussira.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "نَوْعُ الْكَلِمَةِ", "fr": "le genre du mot" },
+              "choices": [
+                { "ar": "أَدَاةُ شَرْطٍ", "fr": "outil de condition" },
+                { "ar": "حَرْفُ نَفْيٍ", "fr": "particule de négation" },
+                { "ar": "حَرْفُ نَهْيٍ", "fr": "particule d'interdiction" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْبِنَاءُ", "fr": "la construction" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ عَلَى السُّكُونِ", "fr": "invariable, sur le sukūn" },
+                { "ar": "مَبْنِيٌّ عَلَى الْفَتْحِ", "fr": "invariable, sur la fatha" },
+                { "ar": "مَبْنِيٌّ عَلَى الضَّمِّ", "fr": "invariable, sur la damma" }
+              ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|إِنْ} : outil de condition, invariable, sur le sukūn."
+        },
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلُ شَرْطٍ مُضَارِعٌ", "fr": "verbe de condition au présent" },
+                { "ar": "جَوَابُ شَرْطٍ مُضَارِعٌ", "fr": "réponse de condition au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْزُومٌ", "fr": "jussif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "السُّكُونُ", "fr": "le sukūn" },
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَزْمِهِ"
+            }
+          ],
+          "fr": "{ar|يَجْتَهِدْ} : verbe de la condition au présent, au jussif ; la marque de son jussif est le sukūn."
+        },
+        {
+          "word": 3,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "جَوَابُ شَرْطٍ مُضَارِعٌ", "fr": "réponse de condition au présent" },
+                { "ar": "فِعْلُ شَرْطٍ مُضَارِعٌ", "fr": "verbe de condition au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْزُومٌ", "fr": "jussif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "السُّكُونُ", "fr": "le sukūn" },
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَزْمِهِ"
+            }
+          ],
+          "fr": "{ar|يَنْجَحْ} : réponse de la condition au présent, au jussif ; la marque de son jussif est le sukūn."
+        }
+      ],
+      "explain": "Le professeur analyse l'exemple ainsi : {ar|إِنْ} est l'outil, {ar|يَجْتَهِدْ} le verbe de la condition, {ar|يَنْجَحْ} la réponse. Les deux verbes sont au jussif."
+    },
+    {
+      "id": "ajroumiya.l11.revue-2#3",
+      "type": "spot",
+      "instruction": "Touche l'outil de condition.",
+      "instructionAr": "عَيِّنْ أَدَاةَ الشَّرْطِ.",
+      "words": ["إِنْ", "تَدْرُسْ", "تَنْجَحْ"],
+      "answers": [0],
+      "fr": "Si tu étudies, tu réussiras.",
+      "explain": "{ar|إِنْ} est l'outil. {ar|تَدْرُسْ} est le verbe de la condition et {ar|تَنْجَحْ} la réponse."
+    },
+    {
+      "id": "ajroumiya.l11.revue-2#4",
+      "type": "question",
+      "prompt": { "fr": "Combien de piliers la condition a-t-elle ?" },
+      "choices": [ { "fr": "trois" }, { "fr": "deux" }, { "fr": "quatre" } ],
+      "answer": 0,
+      "explain": "Trois : l'outil, le verbe de la condition et la réponse."
+    },
+    {
+      "id": "ajroumiya.l11.revue-2#5",
+      "type": "spot",
+      "instruction": "Touche le verbe de la réponse.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ فِي جَوَابِ الشَّرْطِ.",
+      "words": ["مَنْ", "يَجْتَهِدْ", "يَنْجَحْ"],
+      "answers": [2],
+      "fr": "Celui qui s'applique réussit.",
+      "explain": "{ar|مَنْ} est l'outil, {ar|يَجْتَهِدْ} le verbe de la condition ; {ar|يَنْجَحْ} est la réponse."
+    },
+    {
+      "id": "ajroumiya.l11.revue-2#6",
+      "type": "true_false",
+      "statement": { "fr": "Une question comme {ar|مَتَى تَذْهَبُ؟} contient une condition : le verbe est au jussif." },
+      "answer": false,
+      "explain": "Non : c'est une simple question (« Quand pars-tu ? »), et le verbe garde sa damma. Il n'y a de condition que s'il y a deux verbes au jussif."
+    },
+    {
+      "id": "ajroumiya.l11.revue-2#7",
+      "type": "fill_gap",
+      "sentence": "{0} تَدْرُسْ تَنْجَحْ.",
+      "fr": "Si tu étudies, tu réussiras.",
+      "gaps": [ { "answers": ["إِنْ"] } ],
+      "options": ["إِنْ", "لَنْ", "كَيْ"],
+      "explain": "Seul {ar|إِنْ} est un outil de condition : {ar|لَنْ} et {ar|كَيْ} mettent le verbe à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l11.revue-2#8",
+      "type": "order",
+      "fr": "Celui qui s'applique réussit.",
+      "answers": [["مَنْ", "يَجْتَهِدْ", "يَنْجَحْ"]],
+      "punctuation": ".",
+      "explain": "L'outil {ar|مَنْ}, le verbe de la condition {ar|يَجْتَهِدْ}, puis la réponse {ar|يَنْجَحْ}."
+    },
+    {
+      "id": "ajroumiya.l11.revue-2#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Écris en arabe : « Si tu t'appliques, tu réussiras. »",
+      "answers": ["إِنْ تَجْتَهِدْ تَنْجَحْ."],
+      "explain": "{ar|إِنْ} + le verbe de la condition {ar|تَجْتَهِدْ} + la réponse {ar|تَنْجَحْ}, tous deux au jussif."
+    }
+  ]
+}

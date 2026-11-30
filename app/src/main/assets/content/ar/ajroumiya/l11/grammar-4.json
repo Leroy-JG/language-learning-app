@@ -1,0 +1,94 @@
+{
+  "id": "ajroumiya.l11.grammar-4",
+  "type": "grammar",
+  "title": "{ar|أَلَمْ} et {ar|أَلَمَّا}",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l11.grammar-4#1",
+      "type": "tip",
+      "title": "La question de confirmation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "On peut placer la hamza de la question devant {ar|لَمْ} et devant {ar|لَمَّا}. On obtient {ar|أَلَمْ} et {ar|أَلَمَّا}. Le professeur dit que cette question sert à **faire confirmer** une chose vraie."
+        },
+        {
+          "type": "resume",
+          "ar": "قَدْ تَدْخُلُ عَلَى لَمْ وَلَمَّا هَمْزَةُ الِاسْتِفْهَامِ لِإِفَادَةِ التَّقْرِيرِ.",
+          "fr": "La hamza de la question peut entrer sur {ar|لَمْ} et sur {ar|لَمَّا}, pour faire confirmer."
+        },
+        {
+          "type": "example",
+          "ar": "أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ؟",
+          "fr": "Ne t'avons-nous pas ouvert la poitrine ? (Coran 94:1)"
+        },
+        {
+          "type": "example",
+          "ar": "أَلَمْ يَأْتِكُمْ نَبَأُ الَّذِينَ كَفَرُوا مِنْ قَبْلُ",
+          "fr": "Ne vous est-il pas parvenu la nouvelle de ceux qui avaient mécru auparavant ? (Coran 64:5)"
+        },
+        { "type": "example", "ar": "أَلَمَّا يَرْجِعْ زَيْدٌ؟", "fr": "Zayd n'est-il pas encore revenu ?" }
+      ]
+    },
+    { "id": "ajroumiya.l11.grammar-4#2", "type": "present", "item": "w:taqrir" },
+    {
+      "id": "ajroumiya.l11.grammar-4#3",
+      "type": "spot",
+      "instruction": "Touche l'outil qui met le verbe au jussif.",
+      "words": ["أَلَمْ", "نَشْرَحْ", "لَكَ", "صَدْرَكَ"],
+      "answers": [0],
+      "fr": "Ne t'avons-nous pas ouvert la poitrine ?",
+      "explain": "{ar|أَلَمْ} est la hamza de la question suivie de {ar|لَمْ}. C'est {ar|لَمْ} qui met {ar|نَشْرَحْ} au jussif."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-4#4",
+      "type": "true_false",
+      "statement": {
+        "fr": "Dans {ar|أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ؟}, celui qui parle cherche à apprendre une chose qu'il ignore."
+      },
+      "answer": false,
+      "explain": "Non : d'après le professeur, la question sert à faire confirmer une chose vraie ({ar|التَّقْرِيرُ}), pas à s'informer."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-4#5",
+      "type": "question",
+      "prompt": {
+        "fr": "Selon le professeur, à quoi sert la hamza dans {ar|أَلَمْ يَأْتِكُمْ نَبَأُ الَّذِينَ كَفَرُوا مِنْ قَبْلُ} ?"
+      },
+      "choices": [
+        { "fr": "à faire reconnaître que la nouvelle est bien parvenue" },
+        { "fr": "à demander si la nouvelle est parvenue, sans le savoir" },
+        { "fr": "à interdire de recevoir la nouvelle" }
+      ],
+      "answer": 0,
+      "explain": "C'est la question de confirmation : on fait admettre que la nouvelle est parvenue."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-4#6",
+      "type": "fill_gap",
+      "sentence": "{0} نَشْرَحْ لَكَ صَدْرَكَ؟",
+      "fr": "Ne t'avons-nous pas ouvert la poitrine ?",
+      "gaps": [ { "answers": ["أَلَمْ"] } ],
+      "options": ["أَلَمْ", "أَنْ", "هَلْ"],
+      "explain": "La question de confirmation qui met le verbe au jussif est {ar|أَلَمْ}. Après {ar|أَنْ}, le verbe serait à l'accusatif ; après {ar|هَلْ}, il ne serait pas au jussif."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-4#7",
+      "type": "order",
+      "fr": "Ne t'avons-nous pas ouvert la poitrine ?",
+      "answers": [["أَلَمْ", "نَشْرَحْ", "لَكَ", "صَدْرَكَ"]],
+      "punctuation": "؟",
+      "explain": "L'outil {ar|أَلَمْ}, le verbe au jussif {ar|نَشْرَحْ}, puis {ar|لَكَ} et {ar|صَدْرَكَ}."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-4#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Écris en arabe : « Zayd n'est-il pas encore revenu ? »",
+      "answers": ["أَلَمَّا يَرْجِعْ زَيْدٌ؟"],
+      "explain": "La hamza de la question + {ar|لَمَّا} + le présent au jussif : {ar|أَلَمَّا يَرْجِعْ}."
+    }
+  ]
+}
