@@ -29,7 +29,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "La fatha se **voit** quand le passé est sain et que rien ne s'est collé à sa fin : ni un pronom sujet qui porte une voyelle (comme {ar|تُ}, {ar|نَا}, {ar|نَ}), ni le wāw du groupe."
+          "text": "La fatha se **voit** quand la dernière lettre du passé est saine et que rien ne s'est collé à sa fin : ni un pronom sujet qui porte une voyelle (comme {ar|تُ}, {ar|نَا}, {ar|نَ}), ni le wāw du groupe."
         },
         { "type": "example", "ar": "ضَرَبَ", "fr": "il a frappé" },
         { "type": "example", "ar": "ضَرَبَتْ", "fr": "elle a frappé" },
@@ -91,7 +91,8 @@
           ],
           "fr": "{ar|كَتَبَ} : verbe au passé, invariable, construit sur la fatha apparente."
         }
-      ]
+      ],
+      "instruction": "Analyse le verbe selon la méthode de l'auteur."
     },
     {
       "id": "ajroumiya.l10.grammar-2#5",
@@ -99,7 +100,7 @@
       "prompt": { "fr": "Dans {ar|أَكَلَ}, la fatha de la fin est-elle apparente ou sous-entendue ?" },
       "choices": [ { "fr": "apparente : on la voit" }, { "fr": "sous-entendue : on ne la voit pas" } ],
       "answer": 0,
-      "explain": "{ar|أَكَلَ} est un passé sain, sans rien de collé : sa fatha est visible."
+      "explain": "{ar|أَكَلَ} finit par une lettre saine et rien ne s'y est collé : sa fatha est visible."
     },
     {
       "id": "ajroumiya.l10.grammar-2#6",
@@ -197,7 +198,8 @@
           ],
           "fr": "{ar|جَرَى} : verbe au passé, invariable, construit sur la fatha sous-entendue, dont l'impossibilité empêche l'apparition."
         }
-      ]
+      ],
+      "instruction": "Analyse le verbe selon la méthode de l'auteur."
     },
     {
       "id": "ajroumiya.l10.grammar-2#8",
@@ -213,7 +215,7 @@
       ],
       "instruction": "Cette fatha est-elle apparente ou sous-entendue ?",
       "instructionAr": "أَهٰذِهِ الْفَتْحَةُ ظَاهِرَةٌ أَمْ مُقَدَّرَةٌ؟",
-      "explain": "Apparente : le passé sain sans rien de collé ({ar|كَتَبَ}, {ar|أَكَلَ}, {ar|ضَرَبَا}). Sous-entendue : la lettre défectueuse ({ar|دَعَا}) ou un pronom collé ({ar|كَتَبْتُ}, {ar|كَتَبُوا})."
+      "explain": "Apparente : le passé à finale saine sans rien de collé ({ar|كَتَبَ}, {ar|أَكَلَ}, {ar|ضَرَبَا}). Sous-entendue : la lettre défectueuse ({ar|دَعَا}) ou un pronom collé ({ar|كَتَبْتُ}, {ar|كَتَبُوا})."
     },
     {
       "id": "ajroumiya.l10.grammar-2#9",
@@ -274,7 +276,8 @@
           ],
           "fr": "{ar|كَتَبْتُ} : verbe au passé, invariable, construit sur la fatha sous-entendue, qu'empêche d'apparaître le fait d'éviter quatre lettres à voyelle d'affilée."
         }
-      ]
+      ],
+      "instruction": "Analyse le verbe selon la méthode de l'auteur."
     },
     {
       "id": "ajroumiya.l10.grammar-2#10",
@@ -293,7 +296,7 @@
       "type": "typing",
       "ask": "fr",
       "fr": "Elles ont écrit la leçon.",
-      "answers": ["كَتَبْنَ الدَّرْسَ."],
+      "answers": ["كَتَبْنَ الدَّرْسَ.", "هُنَّ كَتَبْنَ الدَّرْسَ."],
       "explain": "{ar|كَتَبْنَ} : le passé avec le nūn des femmes ; sa fatha est sous-entendue."
     }
   ]

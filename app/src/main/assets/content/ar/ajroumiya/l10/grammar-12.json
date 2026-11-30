@@ -19,7 +19,7 @@
           "rows": [
             {
               "from": { "ar": "جِئْتُ كَيْ أُكْرِمَكَ", "fr": "Je suis venu pour t'honorer." },
-              "to": { "ar": "جِئْتُ لِإِكْرَامِكَ", "fr": "Je suis venu pour ton honneur." },
+              "to": { "ar": "جِئْتُ لِإِكْرَامِكَ", "fr": "Je suis venu pour t'honorer (avec un nom d'action)." },
               "label": "le même sens"
             }
           ]
@@ -45,7 +45,7 @@
       "type": "tip",
       "title": "Les trois états de {ar|كَيْ}",
       "blocks": [
-        { "type": "resume", "ar": "لِكَيْ ثَلَاثَةُ أَحْوَالٍ.", "fr": "Pour {ar|كَيْ}, il y a trois états." },
+        { "type": "resume", "ar": "لِ(كَيْ) ثَلَاثَةُ أَحْوَالٍ.", "fr": "Pour {ar|كَيْ}, il y a trois états." },
         {
           "type": "table",
           "header": ["État", "Exemple", "Ce qu'il faut comprendre"],
@@ -102,8 +102,8 @@
               "choices": [
                 { "ar": "بِكَيْ", "fr": "par kay" },
                 { "ar": "بِلَنْ", "fr": "par lan" },
-                { "ar": "بِأَنْ مُضْمَرَةٍ وُجُوبًا", "fr": "par un an caché, obligatoire" },
-                { "ar": "بِأَنْ مُضْمَرَةٍ جَوَازًا", "fr": "par un an caché, facultatif" }
+                { "ar": "بِلَمْ", "fr": "par lam" },
+                { "ar": "بِإِذَنْ", "fr": "par idhan" }
               ],
               "answer": 0
             },
@@ -143,7 +143,7 @@
       "sentence": "جِئْتُ كَيْ {0}.",
       "fr": "Je suis venu pour t'honorer.",
       "gaps": [ { "answers": ["أُكْرِمَكَ"] } ],
-      "options": ["أُكْرِمَكَ", "أَكْرَمْتُكَ", "أُكْرِمُونَ"],
+      "options": ["أُكْرِمَكَ", "أَكْرَمْتُكَ", "يُكْرِمُونَ"],
       "explain": "Après {ar|كَيْ}, on met le présent à l'accusatif : {ar|أُكْرِمَكَ}. Un passé ({ar|أَكْرَمْتُكَ}) ne convient pas."
     },
     {
@@ -160,7 +160,12 @@
       "type": "typing",
       "ask": "fr",
       "fr": "Je suis venu pour apprendre.",
-      "answers": ["جِئْتُ كَيْ أَتَعَلَّمَ.", "جِئْتُ لِكَيْ أَتَعَلَّمَ.", "جِئْتُ لِأَتَعَلَّمَ."],
+      "answers": [
+        "جِئْتُ كَيْ أَتَعَلَّمَ.",
+        "جِئْتُ لِكَيْ أَتَعَلَّمَ.",
+        "جِئْتُ لِأَتَعَلَّمَ.",
+        "أَنَا جِئْتُ كَيْ أَتَعَلَّمَ."
+      ],
       "explain": "{ar|كَيْ} (avec ou sans {ar|لِ}) + le présent à l'accusatif {ar|أَتَعَلَّمَ} ; {ar|لِأَتَعَلَّمَ} exprime le même but."
     }
   ]
