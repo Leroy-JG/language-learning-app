@@ -1,0 +1,206 @@
+{
+  "id": "ajroumiya.l13.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l13.quiz#1",
+      "type": "question",
+      "prompt": {
+        "fr": "Quand on supprime le sujet et qu'on met le verbe au passif, que devient le complément d'objet de l'actif ?"
+      },
+      "choices": [
+        { "fr": "il devient le substitut du sujet, au nominatif" },
+        { "fr": "il reste complément d'objet, à l'accusatif" },
+        { "fr": "il disparaît aussi" }
+      ],
+      "answer": 0,
+      "explain": "C'est le deuxième changement : l'objet se tient à la place du sujet et prend sa règle."
+    },
+    {
+      "id": "ajroumiya.l13.quiz#2",
+      "type": "true_false",
+      "statement": {
+        "fr": "Dans {ar|وَأَنَّا لَا نَدْرِي أَشَرٌّ أُرِيدَ بِمَنْ فِي الْأَرْضِ}, le sujet de {ar|أُرِيدَ} n'est pas nommé pour l'honorer."
+      },
+      "answer": true,
+      "explain": "Oui : le professeur donne ce verset (Coran 72:10) comme exemple de la raison « honorer le sujet »."
+    },
+    {
+      "id": "ajroumiya.l13.quiz#3",
+      "type": "spot",
+      "instruction": "Touche le substitut du sujet.",
+      "instructionAr": "عَيِّنِ النَّائِبَ عَنِ الْفَاعِلِ.",
+      "words": ["فُتِحَتِ", "الْمَدْرَسَةُ", "صَبَاحًا."],
+      "answers": [1],
+      "fr": "L'école a été ouverte le matin.",
+      "explain": "{ar|فُتِحَتِ} est le verbe au passif ; {ar|الْمَدْرَسَةُ}, au nominatif, est son substitut du sujet."
+    },
+    {
+      "id": "ajroumiya.l13.quiz#4",
+      "type": "fill_gap",
+      "sentence": "{0} الزُّجَاجُ.",
+      "fr": "Le verre a été cassé.",
+      "gaps": [ { "answers": ["كُسِرَ"] } ],
+      "options": ["كُسِرَ", "يَكْسِرُ", "كَاسِرٌ"],
+      "explain": "Le substitut est {ar|الزُّجَاجُ} : le verbe est au passif, {ar|كُسِرَ}. {ar|يَكْسِرُ} est à l'actif et {ar|كَاسِرٌ} est un participe actif."
+    },
+    {
+      "id": "ajroumiya.l13.quiz#5",
+      "type": "question",
+      "prompt": { "fr": "Quel est le passé passif de {ar|بَاعَ} (la façon la plus courante) ?" },
+      "choices": [ { "ar": "بِيعَ" }, { "ar": "يَبِيعُ" }, { "ar": "بَائِعٌ" } ],
+      "answer": 0,
+      "explain": "Le verbe creux : une kasra sur la première lettre, et la lettre faible devient un yā' : {ar|بِيعَ}. (L'autre façon est {ar|بُوعَ}.)"
+    },
+    {
+      "id": "ajroumiya.l13.quiz#6",
+      "type": "true_false",
+      "statement": { "fr": "On peut dire {ar|ضُرِبُوا الطُّلَّابُ.} pour « les étudiants ont été frappés »." },
+      "answer": false,
+      "explain": "Non : devant un pluriel apparent, le verbe reste au singulier : {ar|ضُرِبَ الطُّلَّابُ}."
+    },
+    {
+      "id": "ajroumiya.l13.quiz#7",
+      "type": "question",
+      "prompt": { "ar": "مَا نَوْعُ النَّائِبِ فِي: ضُرِبْنَا؟" },
+      "choices": [ { "ar": "ضَمِيرٌ بَارِزٌ" }, { "ar": "ضَمِيرٌ مُسْتَتِرٌ" }, { "ar": "اسْمٌ ظَاهِرٌ" } ],
+      "answer": 0,
+      "hint": "De quelle sorte est le substitut dans : {ar|ضُرِبْنَا} ?",
+      "explain": "Le nā est un pronom collé au verbe, donc visible."
+    },
+    {
+      "id": "ajroumiya.l13.quiz#8",
+      "type": "analysis",
+      "words": ["قُرِئَ", "الْقُرْآنُ."],
+      "fr": "Le Coran a été lu.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "الْفِعْلُ", "fr": "le verbe" },
+              "choices": [
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْبِنَاءُ", "fr": "la voix" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ لِلْمَجْهُولِ", "fr": "au passif" },
+                { "ar": "مَبْنِيٌّ لِلْمَعْلُومِ", "fr": "à l'actif" }
+              ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|قُرِئَ} : verbe du passé, au passif."
+        },
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "نَائِبٌ عَنِ الْفَاعِلِ", "fr": "substitut du sujet" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْقُرْآنُ} : substitut du sujet, au nominatif ; la marque de son nominatif est la damma apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l13.quiz#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا الْمُضَارِعُ الْمَبْنِيُّ لِلْمَجْهُولِ مِنْ يَكْتُبُ؟",
+      "answers": ["يُكْتَبُ"],
+      "fr": "Quel est le présent passif de {ar|يَكْتُبُ} ?",
+      "harakat": true,
+      "explain": "On garde la lettre du présent avec une damma, et on met une fatha avant la dernière : {ar|يُكْتَبُ}."
+    },
+    {
+      "id": "ajroumiya.l13.quiz#10",
+      "type": "question",
+      "prompt": { "fr": "Un verbe au passif peut-il avoir deux substituts du sujet ?" },
+      "choices": [
+        { "fr": "non, un seul" },
+        { "fr": "oui, toujours deux" },
+        { "fr": "oui, quand il y a deux compléments d'objet" }
+      ],
+      "answer": 0,
+      "explain": "{ar|لَا يَكُونُ لِلْفِعْلِ الْمَبْنِيِّ لِلْمَجْهُولِ إِلَّا نَائِبٌ عَنِ الْفَاعِلِ وَاحِدٌ}."
+    },
+    {
+      "id": "ajroumiya.l13.quiz#11",
+      "type": "order",
+      "fr": "Le pain a été mangé hier.",
+      "answers": [["أُكِلَ", "الْخُبْزُ", "أَمْسِ"]],
+      "punctuation": ".",
+      "explain": "Le verbe au passif, son substitut au nominatif, puis le moment."
+    },
+    {
+      "id": "ajroumiya.l13.quiz#12",
+      "type": "question",
+      "prompt": { "fr": "Laquelle de ces phrases est fausse ?" },
+      "choices": [ { "ar": "ضُرِبَتْ هِنْدٌ" }, { "ar": "ضُرِبَ هِنْدٌ" }, { "ar": "ضُرِبَ زَيْدٌ" } ],
+      "answer": 1,
+      "explain": "{ar|ضُرِبَ هِنْدٌ} est fausse : le substitut est une femme, juste après le verbe, le tāʾ est obligatoire : {ar|ضُرِبَتْ هِنْدٌ}."
+    },
+    {
+      "id": "ajroumiya.l13.quiz#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le livre a été vendu.",
+      "answers": ["بِيعَ الْكِتَابُ.", "بُوعَ الْكِتَابُ.", "الْكِتَابُ بِيعَ.", "الْكِتَابُ بُوعَ."],
+      "explain": "Le verbe creux au passif, {ar|بِيعَ} (ou {ar|بُوعَ}), puis le substitut au nominatif. (La saisie ne contrôle pas les voyelles.) (Si le substitut passe avant le verbe, c'est une phrase nominale : le substitut du verbe est alors le pronom caché « il ».)"
+    },
+    {
+      "id": "ajroumiya.l13.quiz#14",
+      "type": "fill_gap",
+      "sentence": "هُمْ {0}.",
+      "fr": "Ils sont frappés.",
+      "gaps": [ { "answers": ["يُضْرَبُونَ"] } ],
+      "options": ["يُضْرَبُونَ", "يُضْرَبَانِ", "يُضْرَبْنَ"],
+      "explain": "Le substitut est « eux » : le wāw du pluriel, {ar|يُضْرَبُونَ}. {ar|يُضْرَبَانِ} est pour deux personnes, {ar|يُضْرَبْنَ} pour des femmes."
+    },
+    {
+      "id": "ajroumiya.l13.quiz#15",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'eau a été bue hier.",
+      "answers": ["شُرِبَ الْمَاءُ أَمْسِ.", "الْمَاءُ شُرِبَ أَمْسِ."],
+      "explain": "Le verbe au passif {ar|شُرِبَ}, le substitut {ar|الْمَاءُ} au nominatif, puis le moment. (La saisie ne contrôle pas les voyelles.) (Si le substitut passe avant le verbe, c'est une phrase nominale : le substitut du verbe est alors le pronom caché « il ».)"
+    }
+  ]
+}

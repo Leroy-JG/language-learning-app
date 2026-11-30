@@ -1,0 +1,125 @@
+{
+  "id": "ajroumiya.l13.grammar-3",
+  "type": "grammar",
+  "title": "La définition du substitut du sujet",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    { "id": "ajroumiya.l13.grammar-3#1", "type": "present", "item": "p:naib-def-matn" },
+    {
+      "id": "ajroumiya.l13.grammar-3#2",
+      "type": "tip",
+      "title": "Deux noms pour le même mot",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre appelle ce nom « l'objet dont le sujet n'a pas été nommé ». Le professeur donne aussi son second nom, et celui du verbe :"
+        },
+        {
+          "type": "resume",
+          "ar": "وَيُسَمَّى الْمَفْعُولُ بِهِ: النَّائِبَ عَنِ الْفَاعِلِ أَوِ الْمَفْعُولَ الَّذِي لَمْ يُسَمَّ فَاعِلُهُ، وَيُسَمَّى الْفِعْلُ: الْفِعْلَ الْمَبْنِيَّ لِلْمَجْهُولِ أَوِ الْفِعْلَ الَّذِي لَمْ يُسَمَّ فَاعِلُهُ.",
+          "fr": "L'objet s'appelle : le substitut du sujet, ou l'objet dont le sujet n'a pas été nommé ; et le verbe s'appelle : le verbe au passif, ou le verbe dont le sujet n'a pas été nommé."
+        },
+        {
+          "type": "table",
+          "header": ["Le nom", "Dans le livre", "Chez le professeur"],
+          "rows": [
+            ["le substitut", "{ar|الْمَفْعُولُ الَّذِي لَمْ يُسَمَّ فَاعِلُهُ}", "{ar|النَّائِبُ عَنِ الْفَاعِلِ}"],
+            [
+              "le verbe",
+              "{ar|الْفِعْلُ الَّذِي لَمْ يُسَمَّ فَاعِلُهُ}",
+              "{ar|الْفِعْلُ الْمَبْنِيُّ لِلْمَجْهُولِ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|نَائِبٌ} veut dire « remplaçant ». On a vu le passif et son substitut au tome 3 ; ce chapitre les range selon le livre."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l13.grammar-3#3",
+      "type": "tip",
+      "title": "La définition du professeur",
+      "blocks": [
+        { "type": "paragraph", "text": "Le professeur redonne la définition du livre avec plus de précision :" },
+        {
+          "type": "resume",
+          "ar": "هُوَ الِاسْمُ الْمَرْفُوعُ أَوْ فِي مَحَلِّ الرَّفْعِ الَّذِي أُسْنِدَ إِلَيْهِ فِعْلٌ مَبْنِيٌّ لِلْمَجْهُولِ مُتَقَدِّمٌ عَلَيْهِ.",
+          "fr": "C'est le nom au nominatif, ou à la place du nominatif, auquel on a attribué un verbe au passif, placé avant lui."
+        },
+        {
+          "type": "table",
+          "header": ["Le morceau", "Ce qu'il veut dire"],
+          "rows": [
+            ["{ar|الِاسْمُ}", "c'est un nom (ou un pronom), pas un verbe ni une particule"],
+            [
+              "{ar|الْمَرْفُوعُ أَوْ فِي مَحَلِّ الرَّفْعِ}",
+              "il est au nominatif, ou il est à la place du nominatif (comme un pronom, qui est invariable)"
+            ],
+            ["{ar|الَّذِي أُسْنِدَ إِلَيْهِ فِعْلٌ مَبْنِيٌّ لِلْمَجْهُولِ}", "on lui attribue un verbe au passif"],
+            ["{ar|مُتَقَدِّمٌ عَلَيْهِ}", "ce verbe vient avant lui"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le découpage en quatre morceaux est le nôtre : il suit la définition du professeur, comme au chapitre précédent pour le sujet du verbe."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l13.grammar-3#4",
+      "type": "spot",
+      "instruction": "Touche le substitut du sujet.",
+      "instructionAr": "عَيِّنِ النَّائِبَ عَنِ الْفَاعِلِ.",
+      "words": ["أُكِلَ", "الْخُبْزُ", "فِي", "الْبَيْتِ."],
+      "answers": [1],
+      "fr": "Le pain a été mangé à la maison.",
+      "explain": "{ar|أُكِلَ} est le verbe au passif ; {ar|الْخُبْزُ} est son substitut du sujet, au nominatif ; {ar|فِي الْبَيْتِ} est un groupe au génitif."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-3#5",
+      "type": "true_false",
+      "statement": { "fr": "Le substitut du sujet est un verbe." },
+      "answer": false,
+      "explain": "Non : c'est un nom (ou un pronom) au nominatif, ou à la place du nominatif. Le verbe, lui, est au passif."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-3#6",
+      "type": "sort",
+      "categories": [ { "fr": "c'est le substitut (un nom)" }, { "fr": "c'est le verbe au passif" } ],
+      "cards": [
+        { "ar": "الْمَفْعُولُ الَّذِي لَمْ يُسَمَّ فَاعِلُهُ", "category": 0 },
+        { "ar": "الْفِعْلُ الَّذِي لَمْ يُسَمَّ فَاعِلُهُ", "category": 1 },
+        { "ar": "النَّائِبُ عَنِ الْفَاعِلِ", "category": 0 },
+        { "ar": "الْفِعْلُ الْمَبْنِيُّ لِلْمَجْهُولِ", "category": 1 }
+      ],
+      "instruction": "Un nom ou un verbe ?",
+      "explain": "Le substitut est un nom : l'objet qui n'a plus de sujet nommé, ou le remplaçant du sujet. Le verbe est « le verbe au passif » ou « le verbe dont le sujet n'a pas été nommé »."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-3#7",
+      "type": "question",
+      "prompt": { "ar": "مَا الْفِعْلُ الْمَبْنِيُّ لِلْمَجْهُولِ؟" },
+      "choices": [
+        { "ar": "الْفِعْلُ الَّذِي لَمْ يُسَمَّ فَاعِلُهُ" },
+        { "ar": "الْفِعْلُ الَّذِي يَطْلُبُ مَفْعُولًا بِهِ" },
+        { "ar": "الْفِعْلُ الَّذِي لَا يَطْلُبُ مَفْعُولًا بِهِ" }
+      ],
+      "answer": 0,
+      "hint": "Qu'est-ce que le verbe au passif ?",
+      "explain": "Le verbe au passif est « le verbe dont le sujet n'a pas été nommé ». Les deux autres choix définissent le verbe transitif et le verbe intransitif."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-3#8",
+      "type": "order",
+      "fr": "Le pain a été mangé à la maison.",
+      "answers": [["أُكِلَ", "الْخُبْزُ", "فِي", "الْبَيْتِ"]],
+      "punctuation": ".",
+      "explain": "Le verbe au passif, son substitut au nominatif, puis le groupe {ar|فِي الْبَيْتِ}."
+    }
+  ]
+}

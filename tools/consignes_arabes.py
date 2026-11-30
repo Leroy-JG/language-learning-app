@@ -370,6 +370,11 @@ CONSIGNES = {
     "Le sujet du verbe porte-t-il la marque du nominatif, ou est-il à la place du nominatif ?": "أَيَكُونُ الْفَاعِلُ مَرْفُوعًا أَمْ فِي مَحَلِّ الرَّفْعِ؟",
     "L'action vient-elle du sujet, ou l'état est-il en lui ?": "أَيَقَعُ الْفِعْلُ مِنَ الْفَاعِلِ أَمْ يَقُومُ بِهِ؟",
     "Ce pronom désigne celui qui parle, celui à qui l'on parle ou celui dont on parle ?": "أَهٰذَا الضَّمِيرُ لِلْمُتَكَلِّمِ أَمْ لِلْمُخَاطَبِ أَمْ لِلْغَائِبِ؟",
+    # ajroumiya, chapitre 13 : le substitut du sujet
+    "Touche le substitut du sujet.": "عَيِّنِ النَّائِبَ عَنِ الْفَاعِلِ.",
+    "Touche le verbe au passif.": "عَيِّنِ الْفِعْلَ الْمَبْنِيَّ لِلْمَجْهُولِ.",
+    "Touche le complément d'objet.": "عَيِّنِ الْمَفْعُولَ بِهِ.",
+    "Touche le verbe dont le substitut est un pronom visible.": "عَيِّنِ الْفِعْلَ الَّذِي نَائِبُ فَاعِلِهِ ضَمِيرٌ بَارِزٌ.",
     "Le pronom est-il collé ou isolé ?": "أَهٰذَا الضَّمِيرُ مُتَّصِلٌ أَمْ مُنْفَصِلٌ؟",
     "Quel est le pronom sujet de ce verbe ?": "مَا ضَمِيرُ الْفَاعِلِ فِي هٰذَا الْفِعْلِ؟",
     "Touche le verbe dont le sujet est le wāw du groupe.": "عَيِّنِ الْفِعْلَ الَّذِي فَاعِلُهُ وَاوُ الْجَمَاعَةِ.",

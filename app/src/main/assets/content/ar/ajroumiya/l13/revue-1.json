@@ -1,0 +1,117 @@
+{
+  "id": "ajroumiya.l13.revue-1",
+  "type": "review",
+  "title": "Le verbe, son sujet et son objet",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l13.revue-1#1",
+      "type": "tip",
+      "title": "Ce qu'on sait déjà",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Avant le substitut du sujet, un rappel de ce qu'on a vu sur la phrase verbale. Le professeur redonne ses deux piliers, puis les verbes qui ont besoin d'un complément d'objet."
+        },
+        {
+          "type": "rappel",
+          "ar": "لِلْجُمْلَةِ الْفِعْلِيَّةِ رُكْنَانِ: فِعْلٌ وَفَاعِلٌ.",
+          "fr": "La phrase verbale a deux piliers : un verbe et un sujet."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْفِعْلُ الْمُتَعَدِّي هُوَ الْفِعْلُ الَّذِي يَطْلُبُ مَفْعُولًا بِهِ.",
+          "fr": "Le verbe transitif est le verbe qui demande un complément d'objet."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْفِعْلُ اللَّازِمُ هُوَ الْفِعْلُ الَّذِي لَا يَطْلُبُ مَفْعُولًا بِهِ.",
+          "fr": "Le verbe intransitif est le verbe qui ne demande pas de complément d'objet."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe demande…", "Exemple", "Sens"],
+          "rows": [
+            ["seulement un sujet", "{ar|قَامَ زَيْدٌ.}", "Zayd s'est levé."],
+            ["un complément d'objet", "{ar|ضَرَبَ زَيْدٌ عَمْرًا.}", "Zayd a frappé ʿAmr."],
+            ["deux compléments d'objet", "{ar|أَعْطَى زَيْدٌ عَمْرًا كِتَابًا.}", "Zayd a donné un livre à ʿAmr."],
+            [
+              "trois compléments d'objet",
+              "{ar|أَعْلَمَ زَيْدٌ عَمْرًا الدَّرْسَ مُفِيدًا.}",
+              "Zayd a fait savoir à ʿAmr que la leçon est utile."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le complément d'objet s'appelle {ar|الْمَفْعُولُ بِهِ} ; on l'a vu aux tomes 2 et 4."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l13.revue-1#2",
+      "type": "spot",
+      "instruction": "Touche le verbe transitif.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الْمُتَعَدِّيَ.",
+      "words": ["قَامَ", "زَيْدٌ", "ثُمَّ", "كَتَبَ", "الدَّرْسَ."],
+      "answers": [3],
+      "fr": "Zayd s'est levé, puis il a écrit la leçon.",
+      "explain": "{ar|قَامَ} n'a besoin que de son sujet ; {ar|كَتَبَ} demande un complément d'objet : {ar|الدَّرْسَ}."
+    },
+    {
+      "id": "ajroumiya.l13.revue-1#3",
+      "type": "sort",
+      "categories": [ { "fr": "le verbe est intransitif" }, { "fr": "le verbe est transitif" } ],
+      "cards": [
+        { "ar": "قَامَ زَيْدٌ", "category": 0 },
+        { "ar": "كَتَبَ زَيْدٌ الدَّرْسَ", "category": 1 },
+        { "ar": "ذَهَبَ الطَّالِبُ", "category": 0 },
+        { "ar": "أَكَلَ الْوَلَدُ الْخُبْزَ", "category": 1 },
+        { "ar": "جَلَسَ الْمُدَرِّسُ", "category": 0 },
+        { "ar": "فَتَحَ الْمُدِيرُ الْبَابَ", "category": 1 }
+      ],
+      "instruction": "Range chaque phrase selon son verbe.",
+      "explain": "Un verbe transitif a un complément d'objet (le pain, la leçon, la porte) ; un verbe intransitif s'arrête à son sujet."
+    },
+    {
+      "id": "ajroumiya.l13.revue-1#4",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|كَتَبَ زَيْدٌ الدَّرْسَ.}, le verbe et le sujet sont les deux piliers de la phrase." },
+      "answer": true,
+      "explain": "Oui : {ar|كَتَبَ} et {ar|زَيْدٌ} sont les deux piliers ; {ar|الدَّرْسَ} est un complément d'objet."
+    },
+    {
+      "id": "ajroumiya.l13.revue-1#5",
+      "type": "question",
+      "prompt": { "fr": "Combien de compléments d'objet a le verbe dans {ar|أَعْطَى زَيْدٌ عَمْرًا كِتَابًا.} ?" },
+      "choices": [ { "fr": "un" }, { "fr": "deux" }, { "fr": "trois" } ],
+      "answer": 1,
+      "explain": "{ar|عَمْرًا} et {ar|كِتَابًا} : deux compléments d'objet."
+    },
+    {
+      "id": "ajroumiya.l13.revue-1#6",
+      "type": "order",
+      "fr": "Zayd a mangé le pain.",
+      "answers": [["أَكَلَ", "زَيْدٌ", "الْخُبْزَ"], ["زَيْدٌ", "أَكَلَ", "الْخُبْزَ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, puis le sujet, puis le complément d'objet à l'accusatif. (Si {ar|زَيْدٌ} passe avant, c'est une phrase nominale, de même sens.)"
+    },
+    {
+      "id": "ajroumiya.l13.revue-1#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd a frappé ʿAmr.",
+      "answers": ["ضَرَبَ زَيْدٌ عَمْرًا.", "زَيْدٌ ضَرَبَ عَمْرًا."],
+      "explain": "Le verbe, le sujet, puis le complément d'objet à l'accusatif : {ar|عَمْرًا}. (Si {ar|زَيْدٌ} passe avant, c'est une phrase nominale, de même sens.)"
+    },
+    {
+      "id": "ajroumiya.l13.revue-1#8",
+      "type": "true_false",
+      "statement": { "fr": "{ar|قَامَ زَيْدٌ.} est une phrase complète, sans complément d'objet." },
+      "answer": true,
+      "explain": "Oui : le verbe intransitif {ar|قَامَ} n'a besoin que de son sujet."
+    }
+  ]
+}

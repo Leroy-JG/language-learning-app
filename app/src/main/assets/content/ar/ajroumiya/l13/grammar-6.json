@@ -1,0 +1,124 @@
+{
+  "id": "ajroumiya.l13.grammar-6",
+  "type": "grammar",
+  "title": "Le verbe creux et le verbe doublé",
+  "icon": "pen",
+  "keepHarakat": true,
+  "screens": [
+    { "id": "ajroumiya.l13.grammar-6#1", "type": "present", "item": "w:muatall-ayn" },
+    {
+      "id": "ajroumiya.l13.grammar-6#2",
+      "type": "tip",
+      "title": "Le verbe creux : deux façons",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour le verbe creux, la lettre faible du milieu change. Le professeur donne deux façons ({ar|وَجْهَانِ}) de mettre le passé au passif :"
+        },
+        {
+          "type": "resume",
+          "ar": "إِذَا كَانَ الْفِعْلُ مَاضِيًا مُعْتَلَّ الْعَيْنِ جَازَ فِيهِ وَجْهَانِ: كَسْرُ أَوَّلِهِ وَقَلْبُ حَرْفِ الْعِلَّةِ يَاءً، وَضَمُّ أَوَّلِهِ وَقَلْبُ حَرْفِ الْعِلَّةِ وَاوًا.",
+          "fr": "Si le verbe est au passé et creux, deux façons sont permises : une kasra sur la première lettre et la lettre faible devient un yā' ; ou une damma sur la première lettre et la lettre faible devient un wāw."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Passé passif : kasra et yā'", "Passé passif : damma et wāw", "Présent passif"],
+          "rows": [
+            ["{ar|بَاعَ}", "{ar|بِيعَ}", "{ar|بُوعَ}", "{ar|يُبَاعُ}"],
+            ["{ar|قَالَ}", "{ar|قِيلَ}", "{ar|قُولَ}", "{ar|يُقَالُ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "La première façon ({ar|بِيعَ}, {ar|قِيلَ}) est la plus courante ; on la voit déjà au tome 3. Au présent, une seule forme : {ar|يُبَاعُ}, {ar|يُقَالُ}."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l13.grammar-6#3",
+      "type": "tip",
+      "title": "Le verbe doublé : deux façons aussi",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour le verbe doublé ({ar|الْفِعْلُ الْمُضَعَّفُ}), les deux lettres identiques se rejoignent. Le professeur donne, là aussi, deux façons :"
+        },
+        {
+          "type": "resume",
+          "ar": "إِذَا كَانَ الْفِعْلُ مَاضِيًا مُضَعَّفًا جَازَ فِيهِ وَجْهَانِ: يُضَمُّ أَوَّلُهُ، وَيُكْسَرُ أَوَّلُهُ.",
+          "fr": "Si le verbe est au passé et doublé, deux façons sont permises : on met une damma sur la première lettre, ou une kasra."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Passé passif : damma", "Passé passif : kasra", "Présent passif"],
+          "rows": [
+            ["{ar|عَدَّ}", "{ar|عُدَّ}", "{ar|عِدَّ}", "{ar|يُعَدُّ}"],
+            ["{ar|رَدَّ}", "{ar|رُدَّ}", "{ar|رِدَّ}", "{ar|يُرَدُّ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l13.grammar-6#4",
+      "type": "sort",
+      "categories": [ { "fr": "kasra et yā'" }, { "fr": "damma et wāw" } ],
+      "cards": [
+        { "ar": "بِيعَ", "category": 0 },
+        { "ar": "بُوعَ", "category": 1 },
+        { "ar": "قِيلَ", "category": 0 },
+        { "ar": "قُولَ", "category": 1 }
+      ],
+      "instruction": "Quelle façon ?",
+      "explain": "{ar|بِيعَ} et {ar|قِيلَ} ont une kasra puis un yā' ; {ar|بُوعَ} et {ar|قُولَ} ont une damma puis un wāw."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-6#5",
+      "type": "question",
+      "prompt": { "fr": "Comment forme-t-on {ar|قُولَ} à partir de {ar|قَالَ} ?" },
+      "choices": [
+        { "fr": "une damma sur la première lettre, et la lettre faible devient un wāw" },
+        { "fr": "une kasra sur la première lettre, et la lettre faible devient un yā'" },
+        { "fr": "une damma sur la première lettre, et la lettre faible disparaît" }
+      ],
+      "answer": 0,
+      "explain": "C'est la deuxième façon : {ar|ضَمُّ أَوَّلِهِ وَقَلْبُ حَرْفِ الْعِلَّةِ وَاوًا}."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-6#6",
+      "type": "true_false",
+      "statement": { "fr": "Le verbe doublé {ar|رَدَّ} a deux formes au passé passif : {ar|رُدَّ} et {ar|رِدَّ}." },
+      "answer": true,
+      "explain": "Oui : on peut mettre une damma ou une kasra sur la première lettre."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-6#7",
+      "type": "fill_gap",
+      "sentence": "{0} الْكِتَابُ.",
+      "fr": "Le livre a été vendu.",
+      "gaps": [ { "answers": ["بِيعَ"] } ],
+      "options": ["بِيعَ", "بَاعَ", "بَائِعٌ"],
+      "explain": "Le verbe creux {ar|بَاعَ} au passif : {ar|بِيعَ} (ou {ar|بُوعَ}). {ar|بَاعَ} est à l'actif et {ar|بَائِعٌ} est un participe actif."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-6#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا الْمَاضِي الْمَبْنِيُّ لِلْمَجْهُولِ مِنْ قَالَ؟",
+      "answers": ["قِيلَ", "قُولَ"],
+      "fr": "Quel est le passé passif de {ar|قَالَ} ?",
+      "harakat": true,
+      "explain": "Les deux façons sont justes : {ar|قِيلَ} (kasra et yā') et {ar|قُولَ} (damma et wāw)."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-6#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا الْمُضَارِعُ الْمَبْنِيُّ لِلْمَجْهُولِ مِنْ رَدَّ؟",
+      "answers": ["يُرَدُّ"],
+      "fr": "Quel est le présent passif de {ar|رَدَّ} ?",
+      "harakat": true,
+      "explain": "Les deux lettres identiques se rejoignent sous la shadda : {ar|يُرَدُّ}."
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "id": "ajroumiya.l13.grammar-2",
+  "type": "grammar",
+  "title": "Pourquoi supprimer le sujet ?",
+  "icon": "pen",
+  "keepHarakat": true,
+  "screens": [
+    { "id": "ajroumiya.l13.grammar-2#1", "type": "present", "item": "w:jahl" },
+    { "id": "ajroumiya.l13.grammar-2#2", "type": "present", "item": "w:ikhtisar" },
+    {
+      "id": "ajroumiya.l13.grammar-2#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:jahl",
+      "distractors": ["w:ikhtisar", "w:gharad"]
+    },
+    { "id": "ajroumiya.l13.grammar-2#4", "type": "present", "item": "w:tazim" },
+    { "id": "ajroumiya.l13.grammar-2#5", "type": "present", "item": "w:saj" },
+    {
+      "id": "ajroumiya.l13.grammar-2#6",
+      "type": "tip",
+      "title": "Les quatre raisons du professeur",
+      "blocks": [
+        { "type": "paragraph", "text": "Le professeur donne quatre raisons de supprimer le sujet. Ses exemples :" },
+        {
+          "type": "resume",
+          "ar": "الْجَهْلُ بِالْفَاعِلِ، وَاخْتِصَارُ الْكَلَامِ مَعَ الْعِلْمِ بِالْفَاعِلِ، وَتَعْظِيمُ الْفَاعِلِ، وَالسَّجْعُ.",
+          "fr": "Ne pas connaître le sujet, abréger quand on le connaît, honorer le sujet, et la prose rimée."
+        },
+        {
+          "type": "table",
+          "header": ["La raison", "L'exemple", "Sens"],
+          "rows": [
+            ["on ne connaît pas le sujet", "{ar|سُرِقَ الْمَالُ.}", "L'argent a été volé."],
+            ["on le connaît, on abrège", "{ar|ضُرِبَ زَيْدٌ.}", "Zayd a été frappé."],
+            [
+              "on honore le sujet",
+              "{ar|وَأَنَّا لَا نَدْرِي أَشَرٌّ أُرِيدَ بِمَنْ فِي الْأَرْضِ}",
+              "Nous ne savons pas si un mal est voulu pour ceux qui sont sur terre (Coran 72:10)."
+            ],
+            [
+              "la rime",
+              "{ar|مَنْ طَابَتْ سَرِيرَتُهُ حُمِدَتْ سِيرَتُهُ.}",
+              "Celui dont le for intérieur est bon, sa conduite est louée."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans le verset, {ar|أُرِيدَ} est au passif : on ne nomme pas Celui qui veut, par respect. {ar|نَدْرِي} veut dire « nous savons » (avec {ar|لَا} : « nous ne savons pas »), {ar|أَشَرٌّ} « est-ce un mal ? » et {ar|الْأَرْضِ} « la terre ». Dans le proverbe, {ar|سَرِيرَتُهُ} est son for intérieur, et {ar|سِيرَتُهُ} sa conduite : les deux mots riment. {ar|سَرِيرَتُهُ} est le sujet de {ar|طَابَتْ} (un verbe à l'actif) ; {ar|حُمِدَتْ} est au passif, son substitut du sujet est {ar|سِيرَتُهُ}, et celui qui loue n'est pas nommé."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l13.grammar-2#7",
+      "type": "sort",
+      "categories": [ { "fr": "on ne le connaît pas" }, { "fr": "on le connaît, on abrège" }, { "fr": "on l'honore" } ],
+      "cards": [
+        {
+          "fr": "Quelqu'un a pris l'argent de la caisse, personne ne l'a vu : {ar|سُرِقَ الْمَالُ}.",
+          "category": 0
+        },
+        { "fr": "Tout le monde sait qui a frappé Zayd : on dit seulement {ar|ضُرِبَ زَيْدٌ}.", "category": 1 },
+        {
+          "fr": "On ne nomme pas Celui qui veut le bien ou le mal : {ar|أُرِيدَ بِمَنْ فِي الْأَرْضِ}.",
+          "category": 2
+        }
+      ],
+      "instruction": "Pourquoi le sujet est-il supprimé ?",
+      "explain": "Le passif sert à ne pas nommer le sujet, pour l'une de ces raisons."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-2#8",
+      "type": "question",
+      "prompt": { "ar": "مَا الْغَرَضُ فِي: مَنْ طَابَتْ سَرِيرَتُهُ حُمِدَتْ سِيرَتُهُ؟" },
+      "choices": [ { "ar": "السَّجْعُ" }, { "ar": "الْجَهْلُ بِالْفَاعِلِ" }, { "ar": "تَعْظِيمُ الْفَاعِلِ" } ],
+      "answer": 0,
+      "hint": "Quelle est la raison (de la suppression du sujet) dans : {ar|مَنْ طَابَتْ سَرِيرَتُهُ حُمِدَتْ سِيرَتُهُ} ?",
+      "explain": "Le professeur range ce proverbe dans la prose rimée : les deux mots {ar|سَرِيرَتُهُ} et {ar|سِيرَتُهُ} riment."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-2#9",
+      "type": "true_false",
+      "statement": { "fr": "La prose rimée est l'une des raisons que donne le professeur pour supprimer le sujet." },
+      "answer": true,
+      "explain": "Oui : c'est la quatrième raison, avec le proverbe {ar|مَنْ طَابَتْ سَرِيرَتُهُ حُمِدَتْ سِيرَتُهُ}."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-2#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'argent a été volé.",
+      "answers": ["سُرِقَ الْمَالُ.", "الْمَالُ سُرِقَ."],
+      "explain": "Le verbe au passif {ar|سُرِقَ}, puis {ar|الْمَالُ} au nominatif. (La saisie ne contrôle pas les voyelles.) (Si le substitut passe avant le verbe, c'est une phrase nominale : le substitut du verbe est alors le pronom caché « il ».)"
+    },
+    {
+      "id": "ajroumiya.l13.grammar-2#11",
+      "type": "spot",
+      "instruction": "Touche le verbe au passif.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الْمَبْنِيَّ لِلْمَجْهُولِ.",
+      "words": ["كُتِبَ", "الدَّرْسُ", "وَذَهَبَ", "زَيْدٌ."],
+      "answers": [0],
+      "fr": "La leçon a été écrite et Zayd est parti.",
+      "explain": "{ar|كُتِبَ} est au passif (damma, puis kasra) ; {ar|وَذَهَبَ} est à l'actif."
+    }
+  ]
+}

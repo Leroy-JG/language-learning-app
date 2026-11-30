@@ -1,0 +1,222 @@
+{
+  "id": "ajroumiya.l13.practice-2",
+  "type": "grammar",
+  "title": "Analyser et corriger",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l13.practice-2#1",
+      "type": "analysis",
+      "words": ["ضُرِبَ", "الطَّالِبَانِ."],
+      "fr": "Les deux étudiants ont été frappés.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "الْفِعْلُ", "fr": "le verbe" },
+              "choices": [
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْبِنَاءُ", "fr": "la voix" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ لِلْمَجْهُولِ", "fr": "au passif" },
+                { "ar": "مَبْنِيٌّ لِلْمَعْلُومِ", "fr": "à l'actif" }
+              ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|ضُرِبَ} : verbe du passé, au passif."
+        },
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "نَائِبٌ عَنِ الْفَاعِلِ", "fr": "substitut du sujet" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْأَلِفُ", "fr": "l'alif" },
+                { "ar": "الْوَاوُ", "fr": "le wāw" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الضَّمَّةِ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            }
+          ],
+          "fr": "{ar|الطَّالِبَانِ} : substitut du sujet, au nominatif ; la marque de son nominatif est l'alif, en remplacement de la damma."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l13.practice-2#2",
+      "type": "spot",
+      "instruction": "Touche le substitut du sujet.",
+      "instructionAr": "عَيِّنِ النَّائِبَ عَنِ الْفَاعِلِ.",
+      "words": ["سُرِقَتْ", "سَيَّارَةُ", "الْمُدَرِّسِ."],
+      "answers": [1],
+      "fr": "La voiture du professeur a été volée.",
+      "explain": "Le substitut est {ar|سَيَّارَةُ}, le premier mot du groupe : {ar|الْمُدَرِّسِ} est le nom annexé, au génitif."
+    },
+    {
+      "id": "ajroumiya.l13.practice-2#3",
+      "type": "question",
+      "prompt": { "fr": "Laquelle de ces phrases est fausse ?" },
+      "choices": [ { "ar": "ضُرِبَ الطُّلَّابُ" }, { "ar": "ضُرِبُوا الطُّلَّابُ" }, { "ar": "ضُرِبَتْ هِنْدٌ" } ],
+      "answer": 1,
+      "explain": "Devant un pluriel apparent, le verbe n'a pas de pronom : {ar|ضُرِبُوا الطُّلَّابُ} est fausse."
+    },
+    {
+      "id": "ajroumiya.l13.practice-2#4",
+      "type": "analysis",
+      "words": ["ضُرِبَ", "الْمُدَرِّسُونَ."],
+      "fr": "Les professeurs ont été frappés.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "الْفِعْلُ", "fr": "le verbe" },
+              "choices": [
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْبِنَاءُ", "fr": "la voix" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ لِلْمَجْهُولِ", "fr": "au passif" },
+                { "ar": "مَبْنِيٌّ لِلْمَعْلُومِ", "fr": "à l'actif" }
+              ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|ضُرِبَ} : verbe du passé, au passif."
+        },
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "نَائِبٌ عَنِ الْفَاعِلِ", "fr": "substitut du sujet" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْوَاوُ", "fr": "le wāw" },
+                { "ar": "الْأَلِفُ", "fr": "l'alif" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الضَّمَّةِ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            }
+          ],
+          "fr": "{ar|الْمُدَرِّسُونَ} : substitut du sujet, au nominatif ; la marque de son nominatif est le wāw, en remplacement de la damma."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l13.practice-2#5",
+      "type": "sort",
+      "categories": [ { "fr": "juste" }, { "fr": "fautive" } ],
+      "cards": [
+        { "ar": "ضُرِبَتْ هِنْدٌ", "category": 0 },
+        { "ar": "ضُرِبَ هِنْدٌ", "category": 1 },
+        { "ar": "ضُرِبَ الطَّالِبَانِ", "category": 0 },
+        { "ar": "ضُرِبَا الطَّالِبَانِ", "category": 1 },
+        { "ar": "ضُرِبَ الطُّلَّابُ", "category": 0 },
+        { "ar": "ضُرِبُوا الطُّلَّابُ", "category": 1 }
+      ],
+      "instruction": "La phrase est-elle juste ou fautive ?",
+      "explain": "Fautives : un féminin réel sans tāʾ ({ar|ضُرِبَ هِنْدٌ}) ; un verbe avec un pronom devant un duel ou un pluriel apparent."
+    },
+    {
+      "id": "ajroumiya.l13.practice-2#6",
+      "type": "fill_gap",
+      "sentence": "{0} الطَّالِبَانِ أَمْسِ.",
+      "fr": "Les deux étudiants ont été frappés hier.",
+      "gaps": [ { "answers": ["ضُرِبَ"] } ],
+      "options": ["ضُرِبَ", "ضُرِبَا", "ضُرِبُوا"],
+      "explain": "Le verbe reste au singulier devant un duel apparent : {ar|ضُرِبَ}."
+    },
+    {
+      "id": "ajroumiya.l13.practice-2#7",
+      "type": "order",
+      "fr": "La voiture du professeur a été volée hier.",
+      "answers": [["سُرِقَتْ", "سَيَّارَةُ", "الْمُدَرِّسِ", "أَمْسِ"]],
+      "punctuation": ".",
+      "explain": "Le verbe avec son tāʾ, le substitut {ar|سَيَّارَةُ}, le nom annexé {ar|الْمُدَرِّسِ}, puis le moment."
+    },
+    {
+      "id": "ajroumiya.l13.practice-2#8",
+      "type": "true_false",
+      "statement": { "fr": "Un verbe au passif peut avoir deux substituts du sujet." },
+      "answer": false,
+      "explain": "Non : {ar|لَا يَكُونُ لِلْفِعْلِ الْمَبْنِيِّ لِلْمَجْهُولِ إِلَّا نَائِبٌ عَنِ الْفَاعِلِ وَاحِدٌ}."
+    },
+    {
+      "id": "ajroumiya.l13.practice-2#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les professeurs ont été frappés.",
+      "answers": ["ضُرِبَ الْمُدَرِّسُونَ.", "الْمُدَرِّسُونَ ضُرِبُوا."],
+      "explain": "Le verbe reste au singulier devant le pluriel apparent : {ar|ضُرِبَ الْمُدَرِّسُونَ}. Si {ar|الْمُدَرِّسُونَ} passe avant, le substitut est le wāw collé au verbe (le pronom du pluriel) : {ar|الْمُدَرِّسُونَ ضُرِبُوا}."
+    }
+  ]
+}

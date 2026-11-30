@@ -1,0 +1,226 @@
+{
+  "id": "ajroumiya.l13.practice-1",
+  "type": "grammar",
+  "title": "Mettre le verbe au passif",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l13.practice-1#1",
+      "type": "fill_table",
+      "columns": ["الْفِعْلُ", "الْمَاضِي الْمَبْنِيُّ لِلْمَجْهُولِ", "الْمُضَارِعُ الْمَبْنِيُّ لِلْمَجْهُولِ"],
+      "rows": [
+        {
+          "cells": [ { "given": "فَتَحَ" }, { "answers": ["فُتِحَ"] }, { "answers": ["يُفْتَحُ"] } ],
+          "fr": "ouvrir"
+        },
+        {
+          "cells": [ { "given": "سَرَقَ" }, { "answers": ["سُرِقَ"] }, { "answers": ["يُسْرَقُ"] } ],
+          "fr": "voler"
+        },
+        {
+          "cells": [ { "given": "رَدَّ" }, { "answers": ["رُدَّ", "رِدَّ"] }, { "answers": ["يُرَدُّ"] } ],
+          "fr": "rendre, renvoyer"
+        },
+        {
+          "cells": [ { "given": "بَاعَ" }, { "answers": ["بِيعَ", "بُوعَ"] }, { "answers": ["يُبَاعُ"] } ],
+          "fr": "vendre"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le passé et le présent au passif.",
+      "explain": "Verbe sain : damma, puis kasra (passé) ou fatha (présent). Verbe doublé : damma ou kasra, les deux lettres se rejoignent. Verbe creux : kasra et yā', ou damma et wāw."
+    },
+    {
+      "id": "ajroumiya.l13.practice-1#2",
+      "type": "analysis",
+      "words": ["كُسِرَ", "الزُّجَاجُ."],
+      "fr": "Le verre a été cassé.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "الْفِعْلُ", "fr": "le verbe" },
+              "choices": [
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْبِنَاءُ", "fr": "la voix" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ لِلْمَجْهُولِ", "fr": "au passif" },
+                { "ar": "مَبْنِيٌّ لِلْمَعْلُومِ", "fr": "à l'actif" }
+              ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|كُسِرَ} : verbe du passé, au passif."
+        },
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "نَائِبٌ عَنِ الْفَاعِلِ", "fr": "substitut du sujet" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الزُّجَاجُ} : substitut du sujet, au nominatif ; la marque de son nominatif est la damma apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l13.practice-1#3",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "{0} الْبَابُ.",
+      "answers": ["فُتِحَ"],
+      "fr": "La porte a été ouverte.",
+      "harakat": true,
+      "hint": "Verbe : {ar|فَتَحَ} « il a ouvert ».",
+      "instruction": "Écris le verbe au passif.",
+      "explain": "Le substitut est {ar|الْبَابُ} ; le verbe est au passif : {ar|فُتِحَ}."
+    },
+    {
+      "id": "ajroumiya.l13.practice-1#4",
+      "type": "sort",
+      "categories": [ { "fr": "la phrase est à l'actif" }, { "fr": "la phrase est au passif" } ],
+      "cards": [
+        { "ar": "كَتَبَ زَيْدٌ الدَّرْسَ", "category": 0 },
+        { "ar": "كُتِبَ الدَّرْسُ", "category": 1 },
+        { "ar": "أَكَلَ الْوَلَدُ الْخُبْزَ", "category": 0 },
+        { "ar": "أُكِلَ الْخُبْزُ", "category": 1 },
+        { "ar": "يَفْتَحُ الْمُدِيرُ الْبَابَ", "category": 0 },
+        { "ar": "يُفْتَحُ الْبَابُ", "category": 1 }
+      ],
+      "instruction": "À l'actif ou au passif ?",
+      "explain": "À l'actif, on lit le sujet et le complément d'objet à l'accusatif ; au passif, il ne reste que le verbe et le substitut au nominatif."
+    },
+    {
+      "id": "ajroumiya.l13.practice-1#5",
+      "type": "analysis",
+      "words": ["يُفْتَحُ", "الْبَابُ", "صَبَاحًا."],
+      "fr": "La porte est ouverte le matin.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "الْفِعْلُ", "fr": "le verbe" },
+              "choices": [
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْبِنَاءُ", "fr": "la voix" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ لِلْمَجْهُولِ", "fr": "au passif" },
+                { "ar": "مَبْنِيٌّ لِلْمَعْلُومِ", "fr": "à l'actif" }
+              ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|يُفْتَحُ} : verbe du présent, au passif."
+        },
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "نَائِبٌ عَنِ الْفَاعِلِ", "fr": "substitut du sujet" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْبَابُ} : substitut du sujet, au nominatif ; la marque de son nominatif est la damma apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l13.practice-1#6",
+      "type": "order",
+      "fr": "La porte est ouverte le matin.",
+      "answers": [["يُفْتَحُ", "الْبَابُ", "صَبَاحًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe au présent passif, son substitut au nominatif, puis le moment."
+    },
+    {
+      "id": "ajroumiya.l13.practice-1#7",
+      "type": "spot",
+      "instruction": "Touche le verbe au passif.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الْمَبْنِيَّ لِلْمَجْهُولِ.",
+      "words": ["أَكَلَ", "الْوَلَدُ", "الْخُبْزَ", "وَشُرِبَ", "الْمَاءُ."],
+      "answers": [3],
+      "fr": "Le garçon a mangé le pain et l'eau a été bue.",
+      "explain": "{ar|أَكَلَ} est à l'actif (son sujet est {ar|الْوَلَدُ}) ; {ar|شُرِبَ} est au passif (son substitut est {ar|الْمَاءُ})."
+    },
+    {
+      "id": "ajroumiya.l13.practice-1#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'eau a été bue.",
+      "answers": ["شُرِبَ الْمَاءُ.", "الْمَاءُ شُرِبَ."],
+      "explain": "Le verbe au passif {ar|شُرِبَ}, puis le substitut {ar|الْمَاءُ} au nominatif. (La saisie ne contrôle pas les voyelles : le verbe est bien {ar|شُرِبَ}.) (Si le substitut passe avant le verbe, c'est une phrase nominale : le substitut du verbe est alors le pronom caché « il ».)"
+    }
+  ]
+}

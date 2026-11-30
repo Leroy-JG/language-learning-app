@@ -1,0 +1,104 @@
+{
+  "id": "ajroumiya.l13.grammar-5",
+  "type": "grammar",
+  "title": "Le verbe sain au passif",
+  "icon": "pen",
+  "keepHarakat": true,
+  "screens": [
+    { "id": "ajroumiya.l13.grammar-5#1", "type": "present", "item": "p:naib-sigha" },
+    {
+      "id": "ajroumiya.l13.grammar-5#2",
+      "type": "tip",
+      "title": "Le passé et le présent passifs",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour passer un verbe sain à l'actif au passif, le livre donne une règle en deux phrases : une pour le passé, une pour le présent. Le professeur la montre avec {ar|ضَرَبَ} :"
+        },
+        {
+          "type": "table",
+          "header": ["À l'actif, passé", "Au passif, passé", "À l'actif, présent", "Au passif, présent"],
+          "rows": [
+            ["{ar|كَتَبَ}", "{ar|كُتِبَ}", "{ar|يَكْتُبُ}", "{ar|يُكْتَبُ}"],
+            ["{ar|ضَرَبَ}", "{ar|ضُرِبَ}", "{ar|يَضْرِبُ}", "{ar|يُضْرَبُ}"],
+            ["{ar|فَتَحَ}", "{ar|فُتِحَ}", "{ar|يَفْتَحُ}", "{ar|يُفْتَحُ}"],
+            ["{ar|سَرَقَ}", "{ar|سُرِقَ}", "{ar|يَسْرِقُ}", "{ar|يُسْرَقُ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Pour un verbe sain, la forme du passif ne dépend pas des voyelles de l'actif : {ar|يَكْتُبُ} (damma), {ar|يَضْرِبُ} (kasra) et {ar|يَفْتَحُ} (fatha) donnent toujours {ar|يُكْتَبُ}, {ar|يُضْرَبُ}, {ar|يُفْتَحُ}."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l13.grammar-5#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle voyelle porte la première lettre d'un verbe sain au passif, au passé comme au présent ?" },
+      "choices": [ { "fr": "une damma" }, { "fr": "une fatha" }, { "fr": "une kasra" } ],
+      "answer": 0,
+      "explain": "Pour le verbe sain, le livre dit {ar|ضُمَّ أَوَّلُهُ} : la première lettre prend une damma, pour le passé comme pour le présent. (Les verbes creux et doublés ont leurs façons à eux, qu'on voit juste après.)"
+    },
+    {
+      "id": "ajroumiya.l13.grammar-5#4",
+      "type": "question",
+      "prompt": { "fr": "Au passé passif {ar|ضُرِبَ}, quelle voyelle porte la lettre qui précède la dernière ?" },
+      "choices": [ { "fr": "une kasra" }, { "fr": "une fatha" }, { "fr": "une damma" } ],
+      "answer": 0,
+      "explain": "Au passé : {ar|وَكُسِرَ مَا قَبْلَ آخِرِهِ}, on met une kasra sur la lettre qui précède la dernière. Au présent, c'est une fatha."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-5#5",
+      "type": "sort",
+      "categories": [ { "fr": "passé passif" }, { "fr": "présent passif" } ],
+      "cards": [
+        { "ar": "ضُرِبَ", "category": 0 },
+        { "ar": "يُضْرَبُ", "category": 1 },
+        { "ar": "كُتِبَ", "category": 0 },
+        { "ar": "يُكْتَبُ", "category": 1 },
+        { "ar": "فُتِحَ", "category": 0 },
+        { "ar": "يُفْتَحُ", "category": 1 }
+      ],
+      "instruction": "Passé ou présent ?",
+      "instructionAr": "أَمَاضٍ أَمْ مُضَارِعٌ؟",
+      "explain": "Le passé passif a une kasra avant la dernière lettre ({ar|ضُرِبَ}) ; le présent passif commence par {ar|يُ} et a une fatha avant la dernière lettre ({ar|يُضْرَبُ})."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-5#6",
+      "type": "fill_gap",
+      "sentence": "{0} الْبَابُ.",
+      "fr": "La porte a été ouverte.",
+      "gaps": [ { "answers": ["فُتِحَ"] } ],
+      "options": ["فُتِحَ", "يَفْتَحُ", "فَاتِحٌ"],
+      "explain": "Le substitut du sujet est {ar|الْبَابُ} : le verbe est au passif, {ar|فُتِحَ}. {ar|يَفْتَحُ} est un verbe à l'actif au présent et {ar|فَاتِحٌ} un participe actif."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-5#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا الْمَاضِي الْمَبْنِيُّ لِلْمَجْهُولِ مِنْ سَرَقَ؟",
+      "answers": ["سُرِقَ"],
+      "fr": "Quel est le passé passif de {ar|سَرَقَ} ?",
+      "harakat": true,
+      "explain": "La damma sur la première lettre, la kasra sur la lettre qui précède la dernière : {ar|سُرِقَ}."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-5#8",
+      "type": "true_false",
+      "statement": { "fr": "Au présent passif, la lettre qui précède la dernière porte une fatha : {ar|يُضْرَبُ}." },
+      "answer": true,
+      "explain": "Oui : {ar|ضُمَّ أَوَّلُهُ وَفُتِحَ مَا قَبْلَ آخِرِهِ}, la première lettre prend une damma et la lettre qui précède la dernière une fatha."
+    },
+    {
+      "id": "ajroumiya.l13.grammar-5#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا الْمُضَارِعُ الْمَبْنِيُّ لِلْمَجْهُولِ مِنْ يَفْتَحُ؟",
+      "answers": ["يُفْتَحُ"],
+      "fr": "Quel est le présent passif de {ar|يَفْتَحُ} ?",
+      "harakat": true,
+      "explain": "On garde la lettre du présent avec une damma, et on met une fatha avant la dernière : {ar|يُفْتَحُ}."
+    }
+  ]
+}
