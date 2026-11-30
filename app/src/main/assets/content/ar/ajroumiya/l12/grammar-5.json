@@ -1,0 +1,126 @@
+{
+  "id": "ajroumiya.l12.grammar-5",
+  "type": "grammar",
+  "title": "Le sujet : un nom apparent ou un pronom",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l12.grammar-5#1",
+      "type": "tip",
+      "title": "Le schéma du sujet du verbe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur range les sujets du verbe dans un schéma : le sujet est ou bien un **nom apparent**, ou bien un **pronom**. Chacun a deux sortes :"
+        },
+        {
+          "type": "table",
+          "header": ["Le sujet", "La sorte", "Le mot du professeur", "L'exemple"],
+          "rows": [
+            ["un nom apparent", "un vrai nom, explicite", "{ar|صَرِيحٌ}", "{ar|يَكْتُبُ زَيْدٌ.}"],
+            [
+              "un nom apparent",
+              "{ar|أَنْ} et un verbe, qui valent un nom",
+              "{ar|مُؤَوَّلٌ}",
+              "{ar|يَسُرُّنِي أَنْ تَزُورَنِي.}"
+            ],
+            ["un pronom", "visible, écrit dans le mot", "{ar|بَارِزٌ}", "{ar|كَتَبْتُ.}, {ar|تَكْتُبُونَ.}"],
+            [
+              "un pronom",
+              "caché, qu'on n'écrit pas",
+              "{ar|مُسْتَتِرٌ}",
+              "{ar|زَيْدٌ يَكْتُبُ.} (le sujet de {ar|يَكْتُبُ} est « il »)"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur range le maṣdar reconstitué parmi les noms apparents, avec le nom explicite. Le pronom visible est collé au verbe ({ar|تُ}, {ar|◌ُوا}…) ; le pronom caché n'apparaît pas du tout."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l12.grammar-5#2",
+      "type": "sort",
+      "categories": [ { "fr": "un nom apparent" }, { "fr": "un pronom" } ],
+      "cards": [
+        { "ar": "يَكْتُبُ زَيْدٌ", "category": 0 },
+        { "ar": "كَتَبْتُ", "category": 1 },
+        { "ar": "يَسُرُّنِي أَنْ تَزُورَنِي", "category": 0 },
+        { "ar": "تَكْتُبُونَ", "category": 1 },
+        { "ar": "جَاءَ الطَّالِبُ", "category": 0 },
+        { "ar": "ذَهَبْنَا", "category": 1 }
+      ],
+      "instruction": "Le sujet du verbe est-il un nom apparent ou un pronom ?",
+      "instructionAr": "أَالْفَاعِلُ اسْمٌ ظَاهِرٌ أَمْ ضَمِيرٌ؟",
+      "explain": "Un nom écrit ({ar|زَيْدٌ}, {ar|الطَّالِبُ}) ou un maṣdar reconstitué ({ar|أَنْ تَزُورَنِي}) est un nom apparent. Les lettres collées {ar|تُ}, {ar|ونَ}, {ar|نَا} sont des pronoms."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-5#3",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sujet de {ar|كَتَبْتُ} ?" },
+      "choices": [ { "fr": "un pronom visible : le tāʾ" }, { "fr": "un pronom caché" }, { "fr": "un nom apparent" } ],
+      "answer": 0,
+      "explain": "Le tāʾ collé à la fin de {ar|كَتَبْتُ} est le pronom sujet (« j' ») : on le voit écrit, c'est un pronom visible."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-5#4",
+      "type": "true_false",
+      "statement": {
+        "fr": "Dans {ar|يَسُرُّنِي أَنْ تَزُورَنِي.}, le sujet est un maṣdar reconstitué, que le professeur range parmi les noms apparents."
+      },
+      "answer": true,
+      "explain": "Oui : {ar|أَنْ تَزُورَنِي} équivaut à {ar|زِيَارَتُكَ}, un nom. Le schéma du professeur le met avec le nom explicite."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-5#5",
+      "type": "sort",
+      "categories": [ { "fr": "visible ({ar|بَارِزٌ})" }, { "fr": "caché ({ar|مُسْتَتِرٌ})" } ],
+      "cards": [
+        { "ar": "كَتَبْتُ", "category": 0 },
+        { "ar": "الطَّالِبُ يَكْتُبُ", "category": 1 },
+        { "ar": "ذَهَبُوا", "category": 0 },
+        { "ar": "الْأُسْتَاذُ يَذْهَبُ", "category": 1 },
+        { "ar": "تَكْتُبُونَ", "category": 0 }
+      ],
+      "instruction": "Le pronom sujet est-il visible ou caché ?",
+      "instructionAr": "أَهٰذَا الضَّمِيرُ بَارِزٌ أَمْ مُسْتَتِرٌ؟",
+      "explain": "Quand le sujet est écrit dans le mot ({ar|تُ}, {ar|◌ُوا}, {ar|ونَ}), il est visible. Dans {ar|الطَّالِبُ يَكْتُبُ}, le nom {ar|الطَّالِبُ} vient avant le verbe : le sujet de {ar|يَكْتُبُ} est un « il » caché."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-5#6",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sujet du verbe dans {ar|زَيْدٌ يَكْتُبُ.} ?" },
+      "choices": [ { "fr": "un pronom caché : « il »" }, { "fr": "le nom {ar|زَيْدٌ}" }, { "fr": "un pronom visible" } ],
+      "answer": 0,
+      "explain": "{ar|زَيْدٌ} vient avant le verbe : c'est le sujet de la phrase nominale. Le sujet de {ar|يَكْتُبُ} est le pronom caché « il »."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-5#7",
+      "type": "spot",
+      "instruction": "Touche le verbe dont le sujet est un pronom visible.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي فَاعِلُهُ ضَمِيرٌ بَارِزٌ.",
+      "words": ["الطَّالِبُ", "يَكْتُبُ", "وَنَحْنُ", "ذَهَبْنَا."],
+      "answers": [3],
+      "fr": "L'étudiant écrit et nous, nous sommes partis.",
+      "explain": "{ar|ذَهَبْنَا} se termine par le {ar|نَا} : le sujet est écrit dans le mot. Le sujet de {ar|يَكْتُبُ} est un « il » caché."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-5#8",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|ذَهَبْنَا.}, le sujet est un pronom caché." },
+      "answer": false,
+      "explain": "Non : le {ar|نَا} est écrit à la fin du verbe : c'est un pronom visible."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-5#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Écris en arabe : « J'ai écrit. »",
+      "answers": ["كَتَبْتُ."],
+      "explain": "Le verbe au passé avec le tāʾ du sujet, un pronom visible : {ar|كَتَبْتُ}."
+    }
+  ]
+}

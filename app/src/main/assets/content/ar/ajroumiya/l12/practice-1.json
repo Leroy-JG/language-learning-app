@@ -1,0 +1,221 @@
+{
+  "id": "ajroumiya.l12.practice-1",
+  "type": "grammar",
+  "title": "Le sujet du verbe : tout ensemble",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l12.practice-1#1",
+      "type": "analysis",
+      "words": ["جَاءَ", "زَيْدٌ"],
+      "fr": "Zayd est venu.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|زَيْدٌ} : sujet du verbe, au nominatif ; la marque de son nominatif est la damma apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l12.practice-1#2",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|يَكْتُبُ الطُّلَّابُ.}, pourquoi le verbe n'est-il pas {ar|يَكْتُبُونَ} ?" },
+      "choices": [
+        { "fr": "le sujet est le nom apparent : le verbe n'a pas de pronom sujet en plus" },
+        { "fr": "parce que le verbe est au passé" },
+        { "fr": "parce que {ar|الطُّلَّابُ} est à l'accusatif" }
+      ],
+      "answer": 0,
+      "explain": "Un verbe n'a qu'un seul sujet : ici le nom {ar|الطُّلَّابُ}. Le verbe reste au singulier."
+    },
+    {
+      "id": "ajroumiya.l12.practice-1#3",
+      "type": "analysis",
+      "words": ["حَضَرَ", "الْمُدَرِّسُونَ"],
+      "fr": "Les enseignants sont venus.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْوَاوُ", "fr": "le wāw" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْأَلِفُ", "fr": "l'alif" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الضَّمَّةِ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            }
+          ],
+          "fr": "{ar|الْمُدَرِّسُونَ} : sujet du verbe, au nominatif ; la marque de son nominatif est le wāw, en remplacement de la damma."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l12.practice-1#4",
+      "type": "sort",
+      "categories": [ { "fr": "un nom apparent" }, { "fr": "un pronom visible" }, { "fr": "un pronom caché" } ],
+      "cards": [
+        { "ar": "ذَهَبَ الطَّالِبُ", "category": 0 },
+        { "ar": "ذَهَبْنَا", "category": 1 },
+        { "ar": "الطَّالِبُ يَذْهَبُ", "category": 2 },
+        { "ar": "يَكْتُبُونَ", "category": 1 },
+        { "ar": "أَنَا أَكْتُبُ", "category": 2 }
+      ],
+      "instruction": "Quel est le sujet du verbe ?",
+      "instructionAr": "مَا نَوْعُ فَاعِلِ هٰذَا الْفِعْلِ؟",
+      "explain": "{ar|الطَّالِبُ} après le verbe est le sujet apparent. {ar|نَا} et {ar|ونَ} sont des pronoms visibles. Dans {ar|الطَّالِبُ يَذْهَبُ} et {ar|أَنَا أَكْتُبُ}, le sujet du verbe est un pronom caché : « il », « je »."
+    },
+    {
+      "id": "ajroumiya.l12.practice-1#5",
+      "type": "true_false",
+      "statement": { "fr": "Le sujet du verbe peut passer avant son verbe." },
+      "answer": false,
+      "explain": "Non : un nom qui passe avant le verbe devient le sujet de la phrase nominale ; le sujet du verbe est alors un pronom caché."
+    },
+    {
+      "id": "ajroumiya.l12.practice-1#6",
+      "type": "analysis",
+      "words": ["جَاءَ", "أَبُوكَ"],
+      "fr": "Ton père est venu.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْوَاوُ", "fr": "le wāw" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْأَلِفُ", "fr": "l'alif" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الضَّمَّةِ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            }
+          ],
+          "fr": "{ar|أَبُوكَ} : sujet du verbe, au nominatif ; la marque de son nominatif est le wāw, en remplacement de la damma."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l12.practice-1#7",
+      "type": "question",
+      "prompt": { "fr": "Laquelle de ces phrases est juste ?" },
+      "choices": [ { "ar": "ذَهَبَتْ فَاطِمَةُ" }, { "ar": "ذَهَبَ فَاطِمَةُ" }, { "ar": "ذَهَبُوا الطُّلَّابُ" } ],
+      "answer": 0,
+      "explain": "{ar|ذَهَبَتْ فَاطِمَةُ} : un féminin réel demande le tāʾ. {ar|ذَهَبَ فَاطِمَةُ} manque le tāʾ ; {ar|ذَهَبُوا الطُّلَّابُ} a deux sujets."
+    },
+    {
+      "id": "ajroumiya.l12.practice-1#8",
+      "type": "order",
+      "fr": "Le secours d'Allah est venu.",
+      "answers": [["جَاءَ", "نَصْرُ", "اللَّهِ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, puis le sujet au nominatif {ar|نَصْرُ}, puis {ar|اللَّهِ} au génitif."
+    },
+    {
+      "id": "ajroumiya.l12.practice-1#9",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "قَرَأَتْ {0} الْكِتَابَ.",
+      "answers": ["فَاطِمَةُ"],
+      "fr": "Fāṭima a lu le livre.",
+      "harakat": true,
+      "hint": "Écris le prénom au nominatif, avec les voyelles.",
+      "explain": "Le sujet du verbe est au nominatif : {ar|فَاطِمَةُ}, avec la damma. Le verbe porte le tāʾ du féminin."
+    }
+  ]
+}

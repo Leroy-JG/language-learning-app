@@ -1,0 +1,108 @@
+{
+  "id": "ajroumiya.l12.grammar-11",
+  "type": "grammar",
+  "title": "Le sujet pronom : les douze du livre",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l12.grammar-11#1",
+      "type": "tip",
+      "title": "Douze sortes de pronoms sujets",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Après le sujet apparent, le livre donne le sujet pronom : il y en a **douze sortes**. Le livre les montre avec le verbe {ar|ضَرَبَ} (frapper) au passé ; chaque forme contient son sujet :"
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Le sujet", "Le sens"],
+          "rows": [
+            ["{ar|ضَرَبْتُ}", "{ar|أَنَا} : le {ar|تُ}", "j'ai frappé"],
+            ["{ar|ضَرَبْنَا}", "{ar|نَحْنُ} : le {ar|نَا}", "nous avons frappé"],
+            ["{ar|ضَرَبْتَ}", "{ar|أَنْتَ} : le {ar|تَ}", "tu as frappé (à un homme)"],
+            ["{ar|ضَرَبْتِ}", "{ar|أَنْتِ} : le {ar|تِ}", "tu as frappé (à une femme)"],
+            ["{ar|ضَرَبْتُمَا}", "{ar|أَنْتُمَا} : le {ar|تُمَا}", "vous deux avez frappé"],
+            ["{ar|ضَرَبْتُمْ}", "{ar|أَنْتُمْ} : le {ar|تُمْ}", "vous avez frappé (à des hommes)"],
+            ["{ar|ضَرَبْتُنَّ}", "{ar|أَنْتُنَّ} : le {ar|تُنَّ}", "vous avez frappé (à des femmes)"],
+            ["{ar|ضَرَبَ}", "{ar|هُوَ} : caché", "il a frappé"],
+            ["{ar|ضَرَبَتْ}", "{ar|هِيَ} : cachée", "elle a frappé"],
+            ["{ar|ضَرَبَا}", "{ar|هُمَا} : l'alif", "eux deux ont frappé"],
+            ["{ar|ضَرَبُوا}", "{ar|هُمْ} : le wāw", "ils ont frappé"],
+            ["{ar|ضَرَبْنَ}", "{ar|هُنَّ} : le nūn", "elles ont frappé"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans {ar|ضَرَبَتْ}, le tāʾ final n'est pas le sujet : il marque le féminin (cinquième règle). Le sujet est le pronom caché « elle ». Pour « elles deux », on dit {ar|ضَرَبَتَا}."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l12.grammar-11#2", "type": "present", "item": "p:mudmar-ithna-ashar" },
+    {
+      "id": "ajroumiya.l12.grammar-11#3",
+      "type": "sort",
+      "categories": [ { "fr": "visible" }, { "fr": "caché" } ],
+      "cards": [
+        { "ar": "ضَرَبْتُ", "category": 0 },
+        { "ar": "ضَرَبَ", "category": 1 },
+        { "ar": "ضَرَبُوا", "category": 0 },
+        { "ar": "أَضْرِبُ", "category": 1 },
+        { "ar": "ضَرَبَا", "category": 0 },
+        { "ar": "ضَرَبْنَ", "category": 0 }
+      ],
+      "instruction": "Le pronom sujet est-il visible ou caché ?",
+      "instructionAr": "أَهٰذَا الضَّمِيرُ بَارِزٌ أَمْ مُسْتَتِرٌ؟",
+      "explain": "On voit le sujet dans {ar|ضَرَبْتُ}, {ar|ضَرَبُوا}, {ar|ضَرَبَا} (l'alif) et {ar|ضَرَبْنَ} (le nūn). Dans {ar|ضَرَبَ} (« il ») et {ar|أَضْرِبُ} (« je »), le sujet est caché."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-11#4",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sujet de {ar|ضَرَبَتْ} ?" },
+      "choices": [ { "ar": "هِيَ" }, { "ar": "التَّاءُ" }, { "ar": "هُوَ" } ],
+      "answer": 0,
+      "explain": "Le sujet est le pronom caché {ar|هِيَ} (« elle »). Le tāʾ final ne fait que marquer le féminin."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-11#5",
+      "type": "true_false",
+      "statement": { "fr": "Le tāʾ de {ar|ضَرَبَتْ} est un pronom sujet visible." },
+      "answer": false,
+      "explain": "Non : c'est le tāʾ du féminin, une marque. Le professeur compte {ar|هِيَ} parmi les pronoms cachés."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-11#6",
+      "type": "fill_gap",
+      "sentence": "{0}.",
+      "fr": "Nous avons frappé.",
+      "gaps": [ { "answers": ["ضَرَبْنَا"] } ],
+      "options": ["ضَرَبْنَا", "ضَرَبْتُ", "ضَرَبْنَ"],
+      "explain": "« Nous » : le {ar|نَا} collé au verbe, {ar|ضَرَبْنَا}. {ar|ضَرَبْتُ} veut dire « j'ai frappé » ; {ar|ضَرَبْنَ}, « elles ont frappé »."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-11#7",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sujet de {ar|ضَرَبْنَ} ?" },
+      "choices": [ { "fr": "le nūn des femmes : « elles »" }, { "fr": "le nūn d'insistance" }, { "fr": "un pronom caché" } ],
+      "answer": 0,
+      "explain": "Le nūn de {ar|ضَرَبْنَ} est le pronom sujet : « elles ». Il n'a rien à voir avec le nūn d'insistance."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-11#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Vous (à des hommes) avez frappé.",
+      "answers": ["ضَرَبْتُمْ."],
+      "explain": "Le verbe au passé avec {ar|تُمْ}, le pronom des hommes à qui l'on parle : {ar|ضَرَبْتُمْ}."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-11#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Tu as frappé (à une femme).",
+      "answers": ["ضَرَبْتِ."],
+      "explain": "Le tāʾ avec la kasra, pour une femme à qui l'on parle : {ar|ضَرَبْتِ}."
+    }
+  ]
+}

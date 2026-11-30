@@ -1,0 +1,147 @@
+{
+  "id": "ajroumiya.l12.grammar-8",
+  "type": "grammar",
+  "title": "Le sujet féminin : le tāʾ du verbe",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l12.grammar-8#1",
+      "type": "tip",
+      "title": "Cinquième règle : le tāʾ du féminin",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand le sujet est féminin, on ajoute à la fin du verbe au passé le **tāʾ du féminin muet** ({ar|تَاءُ التَّأْنِيثِ السَّاكِنَةُ}). Tantôt il est **obligatoire**, tantôt il est **permis**. Le professeur donne un verset :"
+        },
+        {
+          "type": "example",
+          "ar": "وَقَالَتْ لِأُخْتِهِ قُصِّيهِ",
+          "fr": "Et elle dit à sa sœur : « Suis-le. » (Coran 28:11)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Le tāʾ de {ar|قَالَتْ} est {ar|حَرْفٌ عَلَامَةٌ لِلتَّأْنِيثِ} : une particule qui marque le féminin."
+        },
+        {
+          "type": "resume",
+          "ar": "يَجِبُ إِلْحَاقُ التَّاءِ بِالْفِعْلِ إِذَا كَانَ فَاعِلُهُ مُؤَنَّثًا حَقِيقِيًّا أَوْ ضَمِيرًا يَعُودُ عَلَى مُؤَنَّثٍ مُطْلَقًا.",
+          "fr": "Il faut ajouter le tāʾ au verbe quand son sujet est un féminin réel, ou un pronom qui renvoie à un féminin, quel qu'il soit."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l12.grammar-8#2",
+      "type": "tip",
+      "title": "Obligatoire ou permis",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Le sujet", "Le tāʾ", "Les exemples du professeur"],
+          "rows": [
+            [
+              "un nom féminin réel (une femme), juste après le verbe",
+              "obligatoire",
+              "{ar|قَالَتْ هِنْدٌ.} ; on ne dit pas {ar|قَالَ هِنْدٌ}"
+            ],
+            [
+              "un pronom qui renvoie à un féminin, même figuré",
+              "obligatoire",
+              "{ar|الشَّمْسُ طَلَعَتْ.} ; {ar|الْمَدْرَسَةُ بَعُدَتْ.} (le sujet est « elle », caché)"
+            ],
+            [
+              "les autres cas, par exemple un nom féminin figuré, après le verbe",
+              "permis, pas obligatoire",
+              "{ar|طَلَعَ الشَّمْسُ} ou {ar|طَلَعَتِ الشَّمْسُ} ; {ar|بَعُدَ الْمَدْرَسَةُ} ou {ar|بَعُدَتِ الْمَدْرَسَةُ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Un féminin **réel** est une vraie femme ou une vraie femelle ; un féminin **figuré** est féminin par la forme ou l'usage, comme le soleil ou l'école (chapitre 8). Au présent, c'est le préfixe {ar|تَ} qui marque le féminin : {ar|تَقُومُ هِنْدٌ}. Un détail que les diapositives ne donnent pas : quand un autre mot s'intercale entre le verbe et le sujet, même féminin réel, le tāʾ peut être omis."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l12.grammar-8#3",
+      "type": "fill_gap",
+      "sentence": "{0} هِنْدٌ.",
+      "fr": "Hind a dit.",
+      "gaps": [ { "answers": ["قَالَتْ"] } ],
+      "options": ["قَالَتْ", "قَالَ", "قَالُوا"],
+      "explain": "Le sujet est une femme, juste après le verbe : le tāʾ du féminin est obligatoire, {ar|قَالَتْ}. {ar|قَالَ} n'a pas le tāʾ, et {ar|قَالُوا} contient déjà un pronom sujet."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-8#4",
+      "type": "true_false",
+      "statement": { "fr": "On peut dire {ar|قَالَ هِنْدٌ.} pour « Hind a dit »." },
+      "answer": false,
+      "explain": "Non : {ar|هِنْدٌ} est une femme, le tāʾ est obligatoire : {ar|قَالَتْ هِنْدٌ}."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-8#5",
+      "type": "sort",
+      "categories": [ { "fr": "obligatoire" }, { "fr": "permis" } ],
+      "cards": [
+        { "fr": "le sujet est une femme (Hind), juste après le verbe", "category": 0 },
+        { "fr": "le sujet est le pronom « elle », qui renvoie au soleil", "category": 0 },
+        { "fr": "le sujet est le nom « le soleil », juste après le verbe", "category": 1 },
+        { "fr": "le sujet est le nom « l'école », juste après le verbe", "category": 1 }
+      ],
+      "instruction": "Le tāʾ du féminin est-il obligatoire ou permis ?",
+      "instructionAr": "أَتَاءُ التَّأْنِيثِ وَاجِبَةٌ أَمْ جَائِزَةٌ؟",
+      "explain": "Obligatoire : un féminin réel juste après le verbe, ou un pronom qui renvoie à un féminin. Permis : un féminin figuré comme {ar|الشَّمْسُ} ou {ar|الْمَدْرَسَةُ}, écrit après le verbe."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-8#6",
+      "type": "question",
+      "prompt": { "fr": "Laquelle de ces phrases est fausse ?" },
+      "choices": [ { "ar": "قَالَ هِنْدٌ" }, { "ar": "قَالَتْ هِنْدٌ" }, { "ar": "طَلَعَتِ الشَّمْسُ" } ],
+      "answer": 0,
+      "explain": "{ar|قَالَ هِنْدٌ} est fausse : le sujet est une femme. {ar|قَالَتْ هِنْدٌ} et {ar|طَلَعَتِ الشَّمْسُ} sont justes."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-8#7",
+      "type": "true_false",
+      "statement": { "fr": "On peut dire {ar|طَلَعَ الشَّمْسُ.} comme {ar|طَلَعَتِ الشَّمْسُ.}." },
+      "answer": true,
+      "explain": "Oui : {ar|الشَّمْسُ} est un féminin figuré, écrit après le verbe : le tāʾ est permis, pas obligatoire."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-8#8",
+      "type": "fill_gap",
+      "sentence": "الْمَدْرَسَةُ {0}.",
+      "fr": "L'école est lointaine.",
+      "gaps": [ { "answers": ["بَعُدَتْ"] } ],
+      "options": ["بَعُدَتْ", "بَعُدَ", "يَبْعُدُ"],
+      "explain": "Ici le sujet de {ar|بَعُدَتْ} est le pronom caché « elle », qui renvoie à {ar|الْمَدْرَسَةُ} : le tāʾ est obligatoire."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-8#9",
+      "type": "spot",
+      "instruction": "Touche le verbe qui porte le tāʾ du féminin.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي فِيهِ تَاءُ التَّأْنِيثِ.",
+      "words": ["ذَهَبَتْ", "فَاطِمَةُ", "إِلَى", "الْمَسْجِدِ."],
+      "answers": [0],
+      "fr": "Fāṭima est allée à la mosquée.",
+      "explain": "{ar|ذَهَبَتْ} se termine par le tāʾ du féminin, car son sujet {ar|فَاطِمَةُ} est une femme."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-8#10",
+      "type": "order",
+      "fr": "Fāṭima est allée à la mosquée.",
+      "answers": [["ذَهَبَتْ", "فَاطِمَةُ", "إِلَى", "الْمَسْجِدِ"], ["فَاطِمَةُ", "ذَهَبَتْ", "إِلَى", "الْمَسْجِدِ"]],
+      "punctuation": ".",
+      "explain": "Le sujet est une femme : le tāʾ du féminin est obligatoire, que le nom suive le verbe ({ar|ذَهَبَتْ فَاطِمَةُ}) ou le précède ({ar|فَاطِمَةُ ذَهَبَتْ}, où le sujet du verbe est « elle », caché)."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-8#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Hind a dit.",
+      "answers": ["قَالَتْ هِنْدٌ.", "هِنْدٌ قَالَتْ."],
+      "explain": "Le tāʾ du féminin est obligatoire : {ar|قَالَتْ هِنْدٌ}. Si {ar|هِنْدٌ} passe avant, le sujet est « elle », caché, et le tāʾ reste."
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "id": "ajroumiya.l12.grammar-2",
+  "type": "grammar",
+  "title": "Le sujet du verbe : la définition du livre",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l12.grammar-2#1",
+      "type": "tip",
+      "title": "La définition en trois morceaux",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre ouvre {ar|بَابُ الْفَاعِلِ} : le chapitre du **sujet du verbe**. Sa définition est courte. Le professeur la lit en trois morceaux, avec {ar|جَاءَ زَيْدٌ.} comme exemple :"
+        },
+        {
+          "type": "table",
+          "header": ["Le morceau", "Ce qu'il dit", "Dans {ar|جَاءَ زَيْدٌ.}"],
+          "rows": [
+            ["{ar|الِاسْمُ}", "c'est un nom (ni un verbe, ni une particule)", "{ar|زَيْدٌ} est un nom"],
+            ["{ar|الْمَرْفُوعُ}", "il est au nominatif", "{ar|زَيْدٌ} porte la damma"],
+            [
+              "{ar|الْمَذْكُورُ قَبْلَهُ فِعْلُهُ}",
+              "son verbe est mentionné avant lui",
+              "{ar|جَاءَ} vient avant {ar|زَيْدٌ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le sujet du verbe s'appelle {ar|الْفَاعِلُ}, « celui qui fait ». Tu verras pourtant qu'il n'est pas toujours celui qui fait vraiment l'action : dans {ar|تَعِبَ زَيْدٌ.} (Zayd s'est fatigué), Zayd ne fait rien."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l12.grammar-2#2", "type": "present", "item": "p:fail-def" },
+    {
+      "id": "ajroumiya.l12.grammar-2#3",
+      "type": "spot",
+      "instruction": "Touche le sujet du verbe.",
+      "instructionAr": "عَيِّنِ الْفَاعِلَ.",
+      "words": ["كَتَبَ", "الطَّالِبُ", "الدَّرْسَ."],
+      "answers": [1],
+      "fr": "L'étudiant a écrit la leçon.",
+      "explain": "{ar|الطَّالِبُ} est un nom au nominatif, et son verbe {ar|كَتَبَ} vient avant lui. {ar|الدَّرْسَ} est à l'accusatif : c'est l'objet."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-2#4",
+      "type": "true_false",
+      "statement": {
+        "fr": "Dans {ar|جَاءَ زَيْدٌ.}, {ar|زَيْدٌ} est le sujet du verbe parce que son verbe est mentionné avant lui."
+      },
+      "answer": true,
+      "explain": "C'est la définition du livre : un nom au nominatif, dont le verbe vient avant."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-2#5",
+      "type": "question",
+      "prompt": { "fr": "Quel mot est le sujet du verbe dans {ar|فَتَحَ الْمُدِيرُ الْبَابَ.} ?" },
+      "choices": [ { "ar": "الْمُدِيرُ" }, { "ar": "الْبَابَ" }, { "ar": "فَتَحَ" } ],
+      "answer": 0,
+      "explain": "{ar|الْمُدِيرُ} est au nominatif, et son verbe {ar|فَتَحَ} vient avant lui. {ar|الْبَابَ} est l'objet, à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-2#6",
+      "type": "spot",
+      "instruction": "Touche le sujet du verbe.",
+      "instructionAr": "عَيِّنِ الْفَاعِلَ.",
+      "words": ["ذَهَبَ", "الْمُدَرِّسُ", "إِلَى", "الْمَدْرَسَةِ."],
+      "answers": [1],
+      "fr": "L'enseignant est allé à l'école.",
+      "explain": "{ar|الْمُدَرِّسُ} est au nominatif, et son verbe {ar|ذَهَبَ} vient avant lui. {ar|الْمَدْرَسَةِ} est au génitif, après la préposition {ar|إِلَى}."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-2#7",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "ذَهَبَ {0} إِلَى الْمَسْجِدِ.",
+      "answers": ["الطُّلَّابُ"],
+      "fr": "Les étudiants sont allés à la mosquée.",
+      "harakat": true,
+      "hint": "Écris « les étudiants » au nominatif, avec les voyelles.",
+      "explain": "Le sujet du verbe est au nominatif : {ar|الطُّلَّابُ}, avec la damma. Le verbe {ar|ذَهَبَ} reste au singulier devant un pluriel."
+    },
+    {
+      "id": "ajroumiya.l12.grammar-2#8",
+      "type": "order",
+      "fr": "L'étudiant a écrit la leçon.",
+      "answers": [["كَتَبَ", "الطَّالِبُ", "الدَّرْسَ"], ["الطَّالِبُ", "كَتَبَ", "الدَّرْسَ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, puis son sujet au nominatif, puis l'objet. Si le nom passe avant, la phrase se traduit pareil, mais ce nom est alors le sujet de la phrase nominale (tu le verras plus loin)."
+    }
+  ]
+}

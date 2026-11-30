@@ -1,0 +1,261 @@
+{
+  "id": "ajroumiya.l12.practice-2",
+  "type": "grammar",
+  "title": "Le sujet apparent : tout ensemble",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l12.practice-2#1",
+      "type": "analysis",
+      "words": ["قَامَ", "الزَّيْدَانِ"],
+      "fr": "Les deux Zayd se sont levés.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْأَلِفُ", "fr": "l'alif" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْوَاوُ", "fr": "le wāw" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الضَّمَّةِ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            }
+          ],
+          "fr": "{ar|الزَّيْدَانِ} : sujet du verbe, au nominatif ; la marque de son nominatif est l'alif, en remplacement de la damma."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l12.practice-2#2",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|قَامَ الزَّيْدُونَ.}, le verbe est au singulier parce que le sujet est un nom apparent." },
+      "answer": true,
+      "explain": "Oui : un verbe qui a un sujet apparent reste au singulier."
+    },
+    {
+      "id": "ajroumiya.l12.practice-2#3",
+      "type": "analysis",
+      "words": ["قَامَتِ", "الْهِنْدَاتُ"],
+      "fr": "Les Hind se sont levées.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْهِنْدَاتُ} : sujet du verbe, au nominatif ; la marque de son nominatif est la damma apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l12.practice-2#4",
+      "type": "question",
+      "prompt": { "fr": "Quelle phrase est juste ?" },
+      "choices": [ { "ar": "قَامَتِ الْهِنْدَانِ" }, { "ar": "قَامَ الْهِنْدَانِ" }, { "ar": "قَامُوا الْهِنْدَانِ" } ],
+      "answer": 0,
+      "explain": "Le verbe reste au singulier et prend le tāʾ du féminin : {ar|قَامَتِ الْهِنْدَانِ}. {ar|قَامَ} n'a pas le tāʾ ; {ar|قَامُوا} contient déjà un pronom sujet, et il est masculin."
+    },
+    {
+      "id": "ajroumiya.l12.practice-2#5",
+      "type": "analysis",
+      "words": ["قَامَ", "غُلَامِي"],
+      "fr": "Mon garçon s'est levé.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "سَبَبُ التَّقْدِيرِ", "fr": "la cause" },
+              "choices": [
+                { "ar": "التَّعَذُّرُ", "fr": "l'impossibilité" },
+                { "ar": "الثِّقَلُ", "fr": "la lourdeur" },
+                {
+                  "ar": "اشْتِغَالُ الْمَحَلِّ بِالْحَرَكَةِ الْمُنَاسِبَةِ",
+                  "fr": "la place est occupée par la voyelle qui convient"
+                }
+              ],
+              "answer": 2,
+              "lead": "مَنَعَ مِنْ ظُهُورِهَا"
+            }
+          ],
+          "fr": "{ar|غُلَامِي} : sujet du verbe, au nominatif ; la marque de son nominatif est la damma sous-entendue, que la place occupée par la voyelle qui convient empêche d'apparaître."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l12.practice-2#6",
+      "type": "sort",
+      "categories": [ { "fr": "la damma" }, { "fr": "une lettre à la place de la damma" } ],
+      "cards": [
+        { "ar": "قَامَ الرِّجَالُ", "category": 0 },
+        { "ar": "قَامَ الزَّيْدُونَ", "category": 1 },
+        { "ar": "قَامَ الزَّيْدَانِ", "category": 1 },
+        { "ar": "قَامَتِ الْهُنُودُ", "category": 0 },
+        { "ar": "قَامَ أَخُوكَ", "category": 1 }
+      ],
+      "instruction": "Le sujet apparent a pour marque…",
+      "instructionAr": "مَا عَلَامَةُ رَفْعِ الْفَاعِلِ الظَّاهِرِ؟",
+      "explain": "Les pluriels brisés ({ar|الرِّجَالُ}, {ar|الْهُنُودُ}) prennent la damma. Le duel (alif), le pluriel masculin sain et les cinq noms (wāw) prennent une lettre."
+    },
+    {
+      "id": "ajroumiya.l12.practice-2#7",
+      "type": "analysis",
+      "words": ["يَقُومُ", "الرِّجَالُ"],
+      "fr": "Les hommes se lèvent.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الرِّجَالُ} : sujet du verbe, au nominatif ; la marque de son nominatif est la damma apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l12.practice-2#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les Hind se lèvent.",
+      "answers": ["تَقُومُ الْهِنْدَاتُ.", "الْهِنْدَاتُ يَقُمْنَ."],
+      "explain": "Le sujet apparent féminin : le verbe prend le préfixe {ar|تَ} et reste au singulier. Si le nom passe avant, le verbe prend le nūn des femmes."
+    },
+    {
+      "id": "ajroumiya.l12.practice-2#9",
+      "type": "order",
+      "fr": "Mon garçon se lève.",
+      "answers": [["يَقُومُ", "غُلَامِي"]],
+      "punctuation": ".",
+      "explain": "Le verbe au singulier, puis le sujet {ar|غُلَامِي}, dont la damma est sous-entendue."
+    }
+  ]
+}
