@@ -1,0 +1,280 @@
+{
+  "id": "ajroumiya.l11.grammar-2",
+  "type": "grammar",
+  "title": "{ar|لَمْ} : nier le passé",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l11.grammar-2#1",
+      "type": "tip",
+      "title": "{ar|لَمْ} : trois choses à la fois",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur définit {ar|لَمْ} en **trois mots** : elle nie le verbe, elle le met au jussif, et elle renverse son temps."
+        },
+        {
+          "type": "table",
+          "header": ["Le mot du professeur", "Ce que cela veut dire"],
+          "rows": [
+            ["{ar|نَفْيٌ}", "elle nie le verbe"],
+            ["{ar|جَزْمٌ}", "elle met le présent au jussif"],
+            ["{ar|قَلْبٌ}", "elle renverse le temps : le présent devient un passé"]
+          ]
+        }
+      ]
+    },
+    { "id": "ajroumiya.l11.grammar-2#2", "type": "present", "item": "p:lam-def" },
+    { "id": "ajroumiya.l11.grammar-2#3", "type": "present", "item": "w:qalb-2" },
+    {
+      "id": "ajroumiya.l11.grammar-2#4",
+      "type": "analysis",
+      "words": ["لَمْ", "يَكْتُبْ", "زَيْدٌ"],
+      "fr": "Zayd n'a pas écrit.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلُ أَمْرٍ", "fr": "verbe à l'impératif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْزُومٌ", "fr": "jussif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْجَازِمُ", "fr": "ce qui met le verbe au jussif" },
+              "choices": [
+                { "ar": "بِلَمْ", "fr": "par lam" },
+                { "ar": "بِلَمَّا", "fr": "par lammā" },
+                { "ar": "بِلَا النَّاهِيَةِ", "fr": "par le lā de l'interdiction" },
+                { "ar": "بِلَامِ الْأَمْرِ", "fr": "par le lām de l'ordre" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "السُّكُونُ", "fr": "le sukūn" },
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَزْمِهِ"
+            }
+          ],
+          "fr": "{ar|يَكْتُبْ} : verbe au présent, au jussif à cause de {ar|لَمْ} ; la marque de son jussif est le sukūn."
+        }
+      ],
+      "explain": "{ar|يَكْتُبْ} est un présent qui finit par le sukūn : il est au jussif, à cause de {ar|لَمْ}. Le sens est celui du passé : « il n'a pas écrit »."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-2#5",
+      "type": "tip",
+      "title": "Les trois degrés de la négation de {ar|لَمْ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur dit que la négation de {ar|لَمْ} peut aller plus ou moins loin. Il la range en trois degrés, avec un verset pour chacun :"
+        },
+        {
+          "type": "table",
+          "header": ["Le degré", "Ce que nie {ar|لَمْ}"],
+          "rows": [
+            ["{ar|مُسْتَمِرٌّ} (continue)", "l'action est niée dans le passé, le présent et l'avenir"],
+            ["{ar|مُتَّصِلٌ} (liée au présent)", "l'action est niée jusqu'au moment présent"],
+            ["{ar|مُنْقَطِعٌ} (coupée du présent)", "l'action est niée dans le passé, puis elle a eu lieu"]
+          ]
+        },
+        {
+          "type": "example",
+          "ar": "لَمْ يَلِدْ وَلَمْ يُولَدْ",
+          "fr": "Il n'a pas engendré et n'a pas été engendré. (Coran 112:3)"
+        },
+        {
+          "type": "example",
+          "ar": "وَلَمْ أَكُنْ بِدُعَائِكَ رَبِّ شَقِيًّا",
+          "fr": "Et je n'ai jamais été malheureux, mon Seigneur, en t'invoquant. (Coran 19:4)"
+        },
+        {
+          "type": "example",
+          "ar": "لَمْ يَكُنْ شَيْئًا مَذْكُورًا",
+          "fr": "Il n'était rien dont on parlât. (Coran 76:1)"
+        }
+      ]
+    },
+    { "id": "ajroumiya.l11.grammar-2#6", "type": "present", "item": "w:mustamirr" },
+    {
+      "id": "ajroumiya.l11.grammar-2#7",
+      "type": "sort",
+      "categories": [ { "fr": "continue" }, { "fr": "liée au présent" }, { "fr": "coupée du présent" } ],
+      "cards": [
+        { "ar": "لَمْ يَلِدْ وَلَمْ يُولَدْ", "category": 0 },
+        { "ar": "وَلَمْ أَكُنْ بِدُعَائِكَ رَبِّ شَقِيًّا", "category": 1 },
+        { "ar": "لَمْ يَكُنْ شَيْئًا مَذْكُورًا", "category": 2 }
+      ],
+      "instruction": "Range chaque verset selon la négation de {ar|لَمْ}.",
+      "explain": "Allah n'a jamais engendré, ni n'engendrera : la négation vaut pour tous les temps (continue). Zakariyyā dit qu'il n'a jamais été malheureux dans son invocation jusqu'à maintenant (liée au présent). L'être humain n'était rien, puis il a existé : la négation est coupée du présent."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-2#8",
+      "type": "true_false",
+      "statement": { "fr": "Après {ar|لَمْ}, le verbe au présent a le sens d'un passé." },
+      "answer": true,
+      "explain": "Oui : {ar|لَمْ} renverse le temps. {ar|لَمْ يَكْتُبْ} veut dire « il n'a pas écrit »."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-2#9",
+      "type": "fill_gap",
+      "sentence": "لَمْ {0} عَلِيٌّ الْبَابَ.",
+      "fr": "ʿAlī n'a pas ouvert la porte.",
+      "gaps": [ { "answers": ["يَفْتَحْ"] } ],
+      "options": ["يَفْتَحْ", "فَتَحَ", "يَفْتَحُونَ"],
+      "explain": "Après {ar|لَمْ}, le présent au singulier est au jussif : {ar|يَفْتَحْ}. Un passé ({ar|فَتَحَ}) ou un pluriel ({ar|يَفْتَحُونَ}) ne convient pas."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-2#10",
+      "type": "analysis",
+      "words": ["الطُّلَّابُ", "لَمْ", "يَكْتُبُوا"],
+      "fr": "Les étudiants n'ont pas écrit.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلُ أَمْرٍ", "fr": "verbe à l'impératif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْزُومٌ", "fr": "jussif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْجَازِمُ", "fr": "ce qui met le verbe au jussif" },
+              "choices": [
+                { "ar": "بِلَمْ", "fr": "par lam" },
+                { "ar": "بِلَمَّا", "fr": "par lammā" },
+                { "ar": "بِلَا النَّاهِيَةِ", "fr": "par le lā de l'interdiction" },
+                { "ar": "بِلَامِ الْأَمْرِ", "fr": "par le lām de l'ordre" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "السُّكُونُ", "fr": "le sukūn" },
+                { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَزْمِهِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "الْأَفْعَالِ الْخَمْسَةِ", "fr": "les cinq verbes" },
+                { "ar": "الْأَسْمَاءِ الْخَمْسَةِ", "fr": "les cinq noms" },
+                { "ar": "الْمَبْنِيَّاتِ", "fr": "les invariables" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ مِنَ"
+            }
+          ],
+          "fr": "{ar|يَكْتُبُوا} : verbe au présent, au jussif à cause de {ar|لَمْ} ; la marque de son jussif est la suppression du nūn, parce que c'est l'un des cinq verbes."
+        }
+      ],
+      "explain": "{ar|يَكْتُبُونَ} est l'un des cinq verbes : au jussif, il perd son nūn."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-2#11",
+      "type": "order",
+      "fr": "Zayd n'est pas revenu.",
+      "answers": [["لَمْ", "يَرْجِعْ", "زَيْدٌ"], ["زَيْدٌ", "لَمْ", "يَرْجِعْ"]],
+      "punctuation": ".",
+      "explain": "{ar|لَمْ} + le présent au jussif {ar|يَرْجِعْ}. Le sujet peut suivre le verbe ou le précéder."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-2#12",
+      "type": "analysis",
+      "words": ["لَمْ", "يَسْعَ", "زَيْدٌ"],
+      "fr": "Zayd ne s'est pas empressé.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلُ أَمْرٍ", "fr": "verbe à l'impératif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْزُومٌ", "fr": "jussif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْجَازِمُ", "fr": "ce qui met le verbe au jussif" },
+              "choices": [
+                { "ar": "بِلَمْ", "fr": "par lam" },
+                { "ar": "بِلَمَّا", "fr": "par lammā" },
+                { "ar": "بِلَا النَّاهِيَةِ", "fr": "par le lā de l'interdiction" },
+                { "ar": "بِلَامِ الْأَمْرِ", "fr": "par le lām de l'ordre" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" },
+                { "ar": "السُّكُونُ", "fr": "le sukūn" },
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَزْمِهِ"
+            }
+          ],
+          "fr": "{ar|يَسْعَ} : verbe au présent, au jussif à cause de {ar|لَمْ} ; la marque de son jussif est la suppression de la lettre défectueuse."
+        }
+      ],
+      "explain": "{ar|يَسْعَى} finit par une lettre défectueuse ({ar|ى}) : elle tombe au jussif."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-2#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Écris en arabe : « Khālid n'est pas venu. »",
+      "answers": ["لَمْ يَأْتِ خَالِدٌ.", "خَالِدٌ لَمْ يَأْتِ.", "لَمْ يَجِئْ خَالِدٌ.", "خَالِدٌ لَمْ يَجِئْ."],
+      "explain": "{ar|يَأْتِي} perd son {ar|ي} au jussif : {ar|لَمْ يَأْتِ} (ou {ar|لَمْ يَجِئْ}, de {ar|جَاءَ}). Le sujet peut suivre le verbe ou le précéder."
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "id": "ajroumiya.l11.grammar-11",
+  "type": "grammar",
+  "title": "{ar|إِذَا} et la poésie",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l11.grammar-11#1",
+      "type": "tip",
+      "title": "{ar|إِذَا} : seulement en poésie",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "À la fin de la liste, le livre ajoute : {ar|وَإِذَا فِي الشِّعْرِ خَاصَّةً}. En prose, {ar|إِذَا} est un adverbe de temps et une condition qui **ne met pas** le verbe au jussif. Quelques poètes l'ont pourtant employé avec le jussif."
+        },
+        { "type": "example", "ar": "إِذَا جَاءَ زَيْدٌ أَكْرَمْتُهُ.", "fr": "Quand Zayd viendra, je l'honorerai." },
+        {
+          "type": "example",
+          "ar": "وَإِذَا تُصِبْكَ خَصَاصَةٌ",
+          "fr": "Et quand la pauvreté t'atteint (extrait d'un vers célèbre)"
+        },
+        {
+          "type": "note",
+          "text": "Dans le vers, {ar|تُصِبْكَ} est au jussif après {ar|إِذَا}. Le professeur précise : cela n'est permis qu'en poésie, jamais en prose."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l11.grammar-11#2",
+      "type": "true_false",
+      "statement": { "fr": "En prose, {ar|إِذَا} met le verbe au jussif." },
+      "answer": false,
+      "explain": "Non : en prose, {ar|إِذَا} ne met pas le verbe au jussif. Cela ne se rencontre qu'en poésie."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-11#3",
+      "type": "spot",
+      "instruction": "Touche le verbe au jussif.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الْمَجْزُومَ.",
+      "words": ["وَإِذَا", "تُصِبْكَ", "خَصَاصَةٌ"],
+      "answers": [1],
+      "fr": "Et quand la pauvreté t'atteint.",
+      "explain": "{ar|تُصِبْكَ} (le verbe {ar|تُصِيبُ} avec le pronom {ar|كَ}) est au jussif : c'est le cas, rare, de {ar|إِذَا} en poésie."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-11#4",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi le verbe est-il au jussif après {ar|إِذَا} dans le vers du poète ?" },
+      "choices": [
+        { "fr": "c'est permis en poésie seulement" },
+        { "fr": "c'est la règle de la prose" },
+        { "fr": "c'est une faute" }
+      ],
+      "answer": 0,
+      "explain": "Le livre dit {ar|فِي الشِّعْرِ خَاصَّةً} : « en poésie seulement »."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-11#5",
+      "type": "fill_gap",
+      "sentence": "{0} جَاءَ زَيْدٌ أَكْرَمْتُهُ.",
+      "fr": "Quand Zayd viendra, je l'honorerai.",
+      "gaps": [ { "answers": ["إِذَا"] } ],
+      "options": ["إِذَا", "لَنْ", "كَيْ"],
+      "explain": "{ar|إِذَا} (« quand ») suit un verbe au passé, sans le mettre au jussif. {ar|لَنْ} et {ar|كَيْ} ne conviennent pas ici."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-11#6",
+      "type": "order",
+      "fr": "Quand Zayd viendra, je l'honorerai.",
+      "answers": [["إِذَا", "جَاءَ", "زَيْدٌ", "أَكْرَمْتُهُ"]],
+      "punctuation": ".",
+      "explain": "{ar|إِذَا}, le verbe {ar|جَاءَ}, son sujet {ar|زَيْدٌ}, puis la suite {ar|أَكْرَمْتُهُ}."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-11#7",
+      "type": "sort",
+      "categories": [ { "fr": "il met au jussif" }, { "fr": "il ne met pas au jussif" } ],
+      "cards": [
+        { "ar": "لَمْ", "category": 0 },
+        { "ar": "إِنْ", "category": 0 },
+        { "ar": "لَمَّا", "category": 0 },
+        { "ar": "إِذَا", "category": 1 },
+        { "ar": "لَنْ", "category": 1 },
+        { "ar": "كَيْ", "category": 1 }
+      ],
+      "instruction": "En prose, cet outil met-il le verbe au jussif ?",
+      "explain": "{ar|لَمْ}, {ar|إِنْ} et {ar|لَمَّا} mettent le verbe au jussif. {ar|إِذَا} ne le fait qu'en poésie ; {ar|لَنْ} et {ar|كَيْ} mettent le verbe à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-11#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Écris en arabe : « Quand Khālid viendra, je l'honorerai. »",
+      "answers": ["إِذَا جَاءَ خَالِدٌ أَكْرَمْتُهُ.", "إِذَا جَاءَ خَالِدٌ أُكْرِمُهُ."],
+      "explain": "{ar|إِذَا} + le verbe au passé {ar|جَاءَ} + la suite {ar|أَكْرَمْتُهُ}."
+    }
+  ]
+}

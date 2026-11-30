@@ -1,0 +1,111 @@
+{
+  "id": "ajroumiya.l11.grammar-1",
+  "type": "grammar",
+  "title": "Les dix-huit outils du jussif",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l11.grammar-1#1",
+      "type": "tip",
+      "title": "Le chapitre des outils du jussif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Après les outils de l'accusatif, le livre ouvre le chapitre des **jawāzim** : les outils qui mettent le présent au jussif. Le mot est le pluriel de {ar|جَازِمٌ}, « qui met au jussif »."
+        },
+        {
+          "type": "resume",
+          "ar": "الْجَوَازِمُ عَوَامِلُ لَفْظِيَّةٌ تَدْخُلُ عَلَى الْفِعْلِ الْمُضَارِعِ، تُغَيِّرُ حُكْمَهُ الْإِعْرَابِيَّ وَمَعْنَاهُ، وَهِيَ ثَمَانِيَةَ عَشَرَ جَازِمًا، مِنْهَا أَسْمَاءٌ وَمِنْهَا حُرُوفٌ.",
+          "fr": "Les jawāzim sont des agents prononcés qui entrent sur le verbe au présent et changent son état (son cas) et son sens ; ils sont dix-huit, dont des noms et des particules."
+        },
+        { "type": "paragraph", "text": "Le professeur explique le mot {ar|جَازِمٌ} :" },
+        {
+          "type": "resume",
+          "ar": "الْجَوَازِمُ: جَمْعُ جَازِمٍ، وَهُوَ اسْمُ فَاعِلٍ لِلْفِعْلِ جَزَمَ.",
+          "fr": "{ar|الْجَوَازِمُ} est le pluriel de {ar|جَازِمٌ}, qui est un participe actif du verbe {ar|جَزَمَ}."
+        },
+        {
+          "type": "example",
+          "ar": "جَزَمَ زَيْدٌ الْفِعْلَ، أَيْ جَعَلَهُ مَجْزُومًا.",
+          "fr": "Zayd a mis le verbe au jussif, c'est-à-dire : il l'a rendu jussif."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l11.grammar-1#2", "type": "present", "item": "w:dua" },
+    { "id": "ajroumiya.l11.grammar-1#3", "type": "present", "item": "p:jawazim-thamaniya-ashar" },
+    {
+      "id": "ajroumiya.l11.grammar-1#4",
+      "type": "true_false",
+      "statement": { "fr": "Le livre annonce dix-huit outils du jussif." },
+      "answer": true,
+      "explain": "Oui : « dix-huit ». Le livre ajoute ensuite {ar|إِذَا}, qui n'agit ainsi qu'en poésie."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-1#5",
+      "type": "tip",
+      "title": "Les dix-huit en un coup d'œil",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur range les outils en deux groupes : ceux qui mettent **un seul** verbe au jussif, et ceux qui en mettent **deux** (la condition)."
+        },
+        {
+          "type": "table",
+          "header": ["Le groupe", "Les outils du livre"],
+          "rows": [
+            [
+              "Un seul verbe (6)",
+              "{ar|لَمْ}, {ar|لَمَّا}, {ar|أَلَمْ}, {ar|أَلَمَّا}, {ar|لَامُ الْأَمْرِ وَالدُّعَاءِ}, {ar|لَا} de l'interdiction et de la prière"
+            ],
+            [
+              "Deux verbes (12)",
+              "{ar|إِنْ}, {ar|مَا}, {ar|مَنْ}, {ar|مَهْمَا}, {ar|إِذْمَا}, {ar|أَيُّ}, {ar|مَتَى}, {ar|أَيَّانَ}, {ar|أَيْنَ}, {ar|أَنَّى}, {ar|حَيْثُمَا}, {ar|كَيْفَمَا}"
+            ],
+            ["En poésie seulement", "{ar|إِذَا}"]
+          ]
+        },
+        { "type": "note", "text": "Six plus douze font dix-huit. {ar|إِذَا} s'ajoute à la fin, pour la poésie." }
+      ]
+    },
+    {
+      "id": "ajroumiya.l11.grammar-1#6",
+      "type": "sort",
+      "categories": [ { "fr": "un seul verbe" }, { "fr": "deux verbes" } ],
+      "cards": [
+        { "ar": "لَمْ", "category": 0 },
+        { "ar": "لَمَّا", "category": 0 },
+        { "ar": "لَامُ الْأَمْرِ", "category": 0 },
+        { "ar": "إِنْ", "category": 1 },
+        { "ar": "مَتَى", "category": 1 },
+        { "ar": "حَيْثُمَا", "category": 1 }
+      ],
+      "instruction": "Un seul verbe, ou deux ?",
+      "instructionAr": "أَيَجْزِمُ فِعْلًا وَاحِدًا أَمْ فِعْلَيْنِ؟",
+      "explain": "{ar|لَمْ}, {ar|لَمَّا} et le lām de l'ordre mettent un seul verbe au jussif. {ar|إِنْ}, {ar|مَتَى} et {ar|حَيْثُمَا} sont des outils de condition : ils en mettent deux."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-1#7",
+      "type": "question",
+      "prompt": { "fr": "Selon le livre, quand {ar|إِذَا} met-il le verbe au jussif ?" },
+      "choices": [ { "fr": "seulement en poésie" }, { "fr": "toujours" }, { "fr": "jamais" } ],
+      "answer": 0,
+      "explain": "Le livre dit {ar|وَإِذَا فِي الشِّعْرِ خَاصَّةً} : « et {ar|إِذَا}, en poésie seulement ». En prose, {ar|إِذَا} ne met pas le verbe au jussif."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-1#8",
+      "type": "order",
+      "fr": "Les quatre premiers outils du livre.",
+      "answers": [["لَمْ", "لَمَّا", "أَلَمْ", "أَلَمَّا"]],
+      "explain": "Le livre commence par {ar|لَمْ}, {ar|لَمَّا}, puis {ar|أَلَمْ} et {ar|أَلَمَّا}."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-1#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Écris en arabe l'outil du jussif qui nie un fait passé : « ne… pas ».",
+      "answers": ["لَمْ"],
+      "explain": "{ar|لَمْ} nie le passé : {ar|لَمْ يَكْتُبْ}, « il n'a pas écrit »."
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "id": "ajroumiya.l11.grammar-6",
+  "type": "grammar",
+  "title": "Le lā de l'interdiction",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l11.grammar-6#1",
+      "type": "tip",
+      "title": "Le lā de l'interdiction",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le {ar|لَا} de l'interdiction demande qu'on **s'abstienne** d'une action, avec fermeté, et met le verbe au jussif. Si la demande va du plus bas vers le plus haut, c'est une prière."
+        },
+        {
+          "type": "example",
+          "ar": "رَبَّنَا لَا تُؤَاخِذْنَا",
+          "fr": "Notre Seigneur, ne nous châtie pas. (Coran 2:286)"
+        },
+        { "type": "example", "ar": "لَا تُشْرِكْ بِاللَّهِ", "fr": "Ne donne pas d'associé à Allah. (Coran 31:13)" },
+        {
+          "type": "example",
+          "ar": "وَلَا تَدْعُ مَعَ اللَّهِ إِلَهًا آخَرَ",
+          "fr": "N'invoque pas d'autre divinité avec Allah. (Coran 28:88)"
+        }
+      ]
+    },
+    { "id": "ajroumiya.l11.grammar-6#2", "type": "present", "item": "p:la-nahy-def" },
+    {
+      "id": "ajroumiya.l11.grammar-6#3",
+      "type": "analysis",
+      "words": ["لَا", "تُشْرِكْ", "بِاللَّهِ"],
+      "fr": "Ne donne pas d'associé à Allah.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلُ أَمْرٍ", "fr": "verbe à l'impératif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْزُومٌ", "fr": "jussif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْجَازِمُ", "fr": "ce qui met le verbe au jussif" },
+              "choices": [
+                { "ar": "بِلَا النَّاهِيَةِ", "fr": "par le lā de l'interdiction" },
+                { "ar": "بِلَمْ", "fr": "par lam" },
+                { "ar": "بِلَمَّا", "fr": "par lammā" },
+                { "ar": "بِلَامِ الْأَمْرِ", "fr": "par le lām de l'ordre" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "السُّكُونُ", "fr": "le sukūn" },
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَزْمِهِ"
+            }
+          ],
+          "fr": "{ar|تُشْرِكْ} : verbe au présent, au jussif à cause du {ar|لَا} de l'interdiction ; la marque de son jussif est le sukūn."
+        }
+      ],
+      "explain": "{ar|تُشْرِكْ} finit par le sukūn : il est au jussif, à cause du {ar|لَا} de l'interdiction."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-6#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|رَبَّنَا لَا تُؤَاخِذْنَا}, que demande le {ar|لَا} ?" },
+      "choices": [
+        { "fr": "une prière : on demande à Allah de s'abstenir" },
+        { "fr": "un ordre donné par un supérieur" },
+        { "fr": "la négation d'un fait passé" }
+      ],
+      "answer": 0,
+      "explain": "La demande va de l'être humain vers Allah, du plus bas vers le plus haut : c'est une prière ({ar|دُعَاءٌ}), même si le verbe est le même que pour l'interdiction."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-6#5",
+      "type": "analysis",
+      "words": ["وَلَا", "تَدْعُ", "مَعَ", "اللَّهِ", "إِلَهًا", "آخَرَ"],
+      "fr": "N'invoque pas d'autre divinité avec Allah.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلُ أَمْرٍ", "fr": "verbe à l'impératif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْزُومٌ", "fr": "jussif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْجَازِمُ", "fr": "ce qui met le verbe au jussif" },
+              "choices": [
+                { "ar": "بِلَا النَّاهِيَةِ", "fr": "par le lā de l'interdiction" },
+                { "ar": "بِلَمْ", "fr": "par lam" },
+                { "ar": "بِلَمَّا", "fr": "par lammā" },
+                { "ar": "بِلَامِ الْأَمْرِ", "fr": "par le lām de l'ordre" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" },
+                { "ar": "السُّكُونُ", "fr": "le sukūn" },
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَزْمِهِ"
+            }
+          ],
+          "fr": "{ar|تَدْعُ} : verbe au présent, au jussif à cause du {ar|لَا} de l'interdiction ; la marque de son jussif est la suppression de la lettre défectueuse."
+        }
+      ],
+      "explain": "{ar|تَدْعُو} finit par une lettre défectueuse ({ar|و}) : elle tombe au jussif, d'où {ar|تَدْعُ}."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-6#6",
+      "type": "sort",
+      "categories": [
+        { "fr": "interdiction (du plus haut vers le plus bas)" },
+        { "fr": "prière (du plus bas vers le plus haut)" }
+      ],
+      "cards": [
+        { "fr": "Le maître dit à l'élève : « Ne bavarde pas. »", "category": 0 },
+        { "fr": "Le croyant dit à Allah : « Ne nous châtie pas. »", "category": 1 },
+        { "fr": "Le père dit à son fils : « Ne sors pas. »", "category": 0 },
+        { "fr": "Le croyant dit à Allah : « Ne nous égare pas. »", "category": 1 }
+      ],
+      "instruction": "Interdiction ou prière ?",
+      "instructionAr": "أَنَهْيٌ هٰذَا أَمْ دُعَاءٌ؟",
+      "explain": "Quand la demande va du plus haut vers le plus bas (un maître, un père), c'est une interdiction. Quand elle va du croyant vers Allah, c'est une prière."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-6#7",
+      "type": "fill_gap",
+      "sentence": "لَا {0} فِي الْمَسْجِدِ.",
+      "fr": "Ne cours pas dans la mosquée (à un homme).",
+      "gaps": [ { "answers": ["تَجْرِ"] } ],
+      "options": ["تَجْرِ", "تَجْرِي", "جَرَى"],
+      "explain": "Après le {ar|لَا} de l'interdiction, le verbe est au jussif. Au masculin singulier, {ar|تَجْرِي} perd son {ar|ي} final : {ar|تَجْرِ}. {ar|تَجْرِي} garde son {ar|ي} : c'est le présent au nominatif (ou la forme du féminin)."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-6#8",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|لَا يَكْتُبُ زَيْدٌ}, le verbe est au jussif." },
+      "answer": false,
+      "explain": "Non : ici {ar|لَا} est une simple négation (« Zayd n'écrit pas ») et le verbe garde sa damma, au nominatif. Seul le {ar|لَا} qui interdit met le verbe au jussif : {ar|لَا يَكْتُبْ}."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-6#9",
+      "type": "order",
+      "fr": "Ne va pas au marché.",
+      "answers": [["لَا", "تَذْهَبْ", "إِلَى", "السُّوقِ"]],
+      "punctuation": ".",
+      "explain": "{ar|لَا} + le verbe au jussif {ar|تَذْهَبْ}, puis {ar|إِلَى السُّوقِ}."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-6#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Écris en arabe : « Ne frappe pas ton frère. » (à un homme)",
+      "answers": ["لَا تَضْرِبْ أَخَاكَ."],
+      "explain": "Le {ar|لَا} de l'interdiction + le verbe au jussif {ar|تَضْرِبْ} + {ar|أَخَاكَ} (accusatif : {ar|أَخٌ} fait partie des cinq noms)."
+    }
+  ]
+}

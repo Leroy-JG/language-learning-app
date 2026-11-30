@@ -1,0 +1,210 @@
+{
+  "id": "ajroumiya.l11.grammar-3",
+  "type": "grammar",
+  "title": "{ar|لَمَّا} : pas encore",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l11.grammar-3#1",
+      "type": "tip",
+      "title": "{ar|لَمَّا} : le frère de {ar|لَمْ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "{ar|لَمَّا} a la même définition que {ar|لَمْ} : elle nie, elle met le présent au jussif et elle renverse son temps. Mais elle nie jusqu'au moment où l'on parle : on la traduit « **pas encore** »."
+        },
+        {
+          "type": "example",
+          "ar": "لَمَّا يَرْجِعْ زَيْدٌ مِنَ الْمَسْجِدِ.",
+          "fr": "Zayd n'est pas encore revenu de la mosquée."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l11.grammar-3#2", "type": "present", "item": "p:lamma-def" },
+    {
+      "id": "ajroumiya.l11.grammar-3#3",
+      "type": "analysis",
+      "words": ["لَمَّا", "يَرْجِعْ", "زَيْدٌ", "مِنَ", "الْمَسْجِدِ"],
+      "fr": "Zayd n'est pas encore revenu de la mosquée.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلُ أَمْرٍ", "fr": "verbe à l'impératif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْزُومٌ", "fr": "jussif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْجَازِمُ", "fr": "ce qui met le verbe au jussif" },
+              "choices": [
+                { "ar": "بِلَمَّا", "fr": "par lammā" },
+                { "ar": "بِلَمْ", "fr": "par lam" },
+                { "ar": "بِلَا النَّاهِيَةِ", "fr": "par le lā de l'interdiction" },
+                { "ar": "بِلَامِ الْأَمْرِ", "fr": "par le lām de l'ordre" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "السُّكُونُ", "fr": "le sukūn" },
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَزْمِهِ"
+            }
+          ],
+          "fr": "{ar|يَرْجِعْ} : verbe au présent, au jussif à cause de {ar|لَمَّا} ; la marque de son jussif est le sukūn."
+        }
+      ],
+      "explain": "{ar|يَرْجِعْ} finit par le sukūn : il est au jussif, à cause de {ar|لَمَّا}. Le sens : « il n'est pas encore revenu »."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-3#4",
+      "type": "tip",
+      "title": "Trois différences avec {ar|لَمْ}",
+      "blocks": [
+        { "type": "paragraph", "text": "Le professeur donne trois différences entre {ar|لَمْ} et {ar|لَمَّا} :" },
+        {
+          "type": "table",
+          "header": ["La différence", "{ar|لَمْ}", "{ar|لَمَّا}"],
+          "rows": [
+            [
+              "Le lien avec le présent",
+              "la négation peut être liée au présent, coupée de lui ou continue",
+              "la négation est toujours liée au présent : on attend que cela arrive"
+            ],
+            ["Le moment nié", "proche ou lointain", "proche du moment où l'on parle"],
+            ["Le sens en plus", "aucun", "l'attente de ce qui n'a pas encore eu lieu"]
+          ]
+        },
+        {
+          "type": "example",
+          "ar": "لَمْ يَدْرُسْ زَيْدٌ هٰذَا الْكِتَابَ فِي الْعَامِ الْمَاضِي.",
+          "fr": "Zayd n'a pas étudié ce livre l'année dernière."
+        },
+        {
+          "type": "note",
+          "text": "Avec {ar|لَمَّا}, on ne parle donc pas d'un passé lointain, coupé du présent : « l'année dernière » va avec {ar|لَمْ}, pas avec {ar|لَمَّا}."
+        },
+        {
+          "type": "example",
+          "ar": "وَلَمَّا يَدْخُلِ الْإِيمَانُ فِي قُلُوبِكُمْ",
+          "fr": "La foi n'est pas encore entrée dans vos cœurs. (Coran 49:14)"
+        }
+      ]
+    },
+    { "id": "ajroumiya.l11.grammar-3#5", "type": "present", "item": "w:tawaqqu" },
+    {
+      "id": "ajroumiya.l11.grammar-3#6",
+      "type": "question",
+      "prompt": { "fr": "Quel outil dit « pas encore », avec l'idée qu'on attend que cela arrive ?" },
+      "choices": [ { "ar": "لَمَّا" }, { "ar": "لَنْ" }, { "ar": "كَيْ" } ],
+      "answer": 0,
+      "explain": "{ar|لَمَّا} nie jusqu'à maintenant et contient l'attente. {ar|لَنْ} nie l'avenir ; {ar|كَيْ} exprime le but."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-3#7",
+      "type": "true_false",
+      "statement": { "fr": "Avec {ar|لَمَّا}, on peut nier une action d'un passé lointain, coupé du présent." },
+      "answer": false,
+      "explain": "Non : la négation de {ar|لَمَّا} est toujours liée au moment présent. C'est {ar|لَمْ} qui peut nier un passé lointain ou coupé."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-3#8",
+      "type": "fill_gap",
+      "sentence": "لَمَّا {0} أَبِي.",
+      "fr": "Mon père n'est pas encore arrivé.",
+      "gaps": [ { "answers": ["يَصِلْ"] } ],
+      "options": ["يَصِلْ", "وَصَلَ", "يَصِلُونَ"],
+      "explain": "Après {ar|لَمَّا}, le présent au singulier est au jussif : {ar|يَصِلْ}. Un passé ({ar|وَصَلَ}) ou un pluriel ({ar|يَصِلُونَ}) ne convient pas."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-3#9",
+      "type": "analysis",
+      "words": ["الْأَوْلَادُ", "لَمَّا", "يَذْهَبُوا"],
+      "fr": "Les garçons ne sont pas encore partis.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلُ أَمْرٍ", "fr": "verbe à l'impératif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْزُومٌ", "fr": "jussif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْجَازِمُ", "fr": "ce qui met le verbe au jussif" },
+              "choices": [
+                { "ar": "بِلَمَّا", "fr": "par lammā" },
+                { "ar": "بِلَمْ", "fr": "par lam" },
+                { "ar": "بِلَا النَّاهِيَةِ", "fr": "par le lā de l'interdiction" },
+                { "ar": "بِلَامِ الْأَمْرِ", "fr": "par le lām de l'ordre" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "السُّكُونُ", "fr": "le sukūn" },
+                { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَزْمِهِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "الْأَفْعَالِ الْخَمْسَةِ", "fr": "les cinq verbes" },
+                { "ar": "الْأَسْمَاءِ الْخَمْسَةِ", "fr": "les cinq noms" },
+                { "ar": "الْمَبْنِيَّاتِ", "fr": "les invariables" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ مِنَ"
+            }
+          ],
+          "fr": "{ar|يَذْهَبُوا} : verbe au présent, au jussif à cause de {ar|لَمَّا} ; la marque de son jussif est la suppression du nūn, parce que c'est l'un des cinq verbes."
+        }
+      ],
+      "explain": "{ar|يَذْهَبُونَ} est l'un des cinq verbes : au jussif, il perd son nūn."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-3#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Écris en arabe : « Aḥmad n'est pas encore sorti. »",
+      "answers": ["لَمَّا يَخْرُجْ أَحْمَدُ.", "أَحْمَدُ لَمَّا يَخْرُجْ."],
+      "explain": "{ar|لَمَّا} + le présent au jussif {ar|يَخْرُجْ}. Le sujet peut suivre le verbe ou le précéder."
+    }
+  ]
+}

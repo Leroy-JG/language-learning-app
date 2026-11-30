@@ -1,0 +1,481 @@
+{
+  "id": "ajroumiya.l11.grammar-8",
+  "type": "grammar",
+  "title": "La condition dans le Coran",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l11.grammar-8#1",
+      "type": "tip",
+      "title": "Cinq versets, cinq conditions",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur analyse des versets où les deux verbes sont au jussif. Lis-les d'abord :"
+        },
+        {
+          "type": "example",
+          "ar": "إِنْ تَجْتَنِبُوا كَبَائِرَ مَا تُنْهَوْنَ عَنْهُ نُكَفِّرْ عَنْكُمْ سَيِّئَاتِكُمْ",
+          "fr": "Si vous évitez les péchés majeurs qu'on vous interdit, nous effacerons de vous vos mauvaises actions. (Coran 4:31)"
+        },
+        {
+          "type": "example",
+          "ar": "فَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ",
+          "fr": "Celui qui fait le poids d'un atome de bien le verra. (Coran 99:7)"
+        },
+        {
+          "type": "example",
+          "ar": "وَمَا تَفْعَلُوا مِنْ خَيْرٍ يَعْلَمْهُ اللَّهُ",
+          "fr": "Et tout bien que vous faites, Allah le connaît. (Coran 2:197)"
+        },
+        {
+          "type": "example",
+          "ar": "أَيْنَمَا تَكُونُوا يُدْرِكْكُمُ الْمَوْتُ",
+          "fr": "Où que vous soyez, la mort vous atteindra. (Coran 4:78)"
+        },
+        {
+          "type": "example",
+          "ar": "مَهْمَا تَأْتِنَا بِهِ مِنْ آيَةٍ",
+          "fr": "Quel que soit le signe que tu nous apportes (Coran 7:132)"
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l11.grammar-8#2",
+      "type": "analysis",
+      "words": ["إِنْ", "تَجْتَنِبُوا", "كَبَائِرَ", "مَا", "تُنْهَوْنَ", "عَنْهُ", "نُكَفِّرْ", "عَنْكُمْ"],
+      "fr": "Si vous évitez les péchés majeurs qu'on vous interdit, nous effacerons de vous [vos mauvaises actions].",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "نَوْعُ الْكَلِمَةِ", "fr": "le genre du mot" },
+              "choices": [
+                { "ar": "أَدَاةُ شَرْطٍ", "fr": "outil de condition" },
+                { "ar": "حَرْفُ نَفْيٍ", "fr": "particule de négation" },
+                { "ar": "حَرْفُ نَهْيٍ", "fr": "particule d'interdiction" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْبِنَاءُ", "fr": "la construction" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ عَلَى السُّكُونِ", "fr": "invariable, sur le sukūn" },
+                { "ar": "مَبْنِيٌّ عَلَى الْفَتْحِ", "fr": "invariable, sur la fatha" },
+                { "ar": "مَبْنِيٌّ عَلَى الضَّمِّ", "fr": "invariable, sur la damma" }
+              ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|إِنْ} : outil de condition, invariable, sur le sukūn."
+        },
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلُ شَرْطٍ مُضَارِعٌ", "fr": "verbe de condition au présent" },
+                { "ar": "جَوَابُ شَرْطٍ مُضَارِعٌ", "fr": "réponse de condition au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْزُومٌ", "fr": "jussif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "السُّكُونُ", "fr": "le sukūn" },
+                { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَزْمِهِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "الْأَفْعَالِ الْخَمْسَةِ", "fr": "les cinq verbes" },
+                { "ar": "الْأَسْمَاءِ الْخَمْسَةِ", "fr": "les cinq noms" },
+                { "ar": "الْمَبْنِيَّاتِ", "fr": "les invariables" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ مِنَ"
+            }
+          ],
+          "fr": "{ar|تَجْتَنِبُوا} : verbe de la condition au présent, au jussif ; la marque de son jussif est la suppression du nūn, parce que c'est l'un des cinq verbes."
+        },
+        {
+          "word": 6,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "جَوَابُ شَرْطٍ مُضَارِعٌ", "fr": "réponse de condition au présent" },
+                { "ar": "فِعْلُ شَرْطٍ مُضَارِعٌ", "fr": "verbe de condition au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْزُومٌ", "fr": "jussif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "السُّكُونُ", "fr": "le sukūn" },
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَزْمِهِ"
+            }
+          ],
+          "fr": "{ar|نُكَفِّرْ} : réponse de la condition au présent, au jussif ; la marque de son jussif est le sukūn."
+        }
+      ],
+      "explain": "{ar|إِنْ} est l'outil. {ar|تَجْتَنِبُوا} (de {ar|تَجْتَنِبُونَ}) est le verbe de la condition : il perd son nūn. {ar|نُكَفِّرْ} est la réponse : il finit par le sukūn."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-8#3",
+      "type": "spot",
+      "instruction": "Touche le verbe de la condition.",
+      "instructionAr": "عَيِّنْ فِعْلَ الشَّرْطِ.",
+      "words": ["فَمَنْ", "يَعْمَلْ", "مِثْقَالَ", "ذَرَّةٍ", "خَيْرًا", "يَرَهُ"],
+      "answers": [1],
+      "fr": "Celui qui fait le poids d'un atome de bien le verra.",
+      "explain": "{ar|مَنْ} est l'outil. {ar|يَعْمَلْ} est le verbe de la condition ; {ar|يَرَهُ} est la réponse."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-8#4",
+      "type": "analysis",
+      "words": ["فَمَنْ", "يَعْمَلْ", "مِثْقَالَ", "ذَرَّةٍ", "خَيْرًا", "يَرَهُ"],
+      "fr": "Celui qui fait le poids d'un atome de bien le verra.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلُ شَرْطٍ مُضَارِعٌ", "fr": "verbe de condition au présent" },
+                { "ar": "جَوَابُ شَرْطٍ مُضَارِعٌ", "fr": "réponse de condition au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْزُومٌ", "fr": "jussif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "السُّكُونُ", "fr": "le sukūn" },
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَزْمِهِ"
+            }
+          ],
+          "fr": "{ar|يَعْمَلْ} : verbe de la condition au présent, au jussif ; la marque de son jussif est le sukūn."
+        },
+        {
+          "word": 5,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "جَوَابُ شَرْطٍ مُضَارِعٌ", "fr": "réponse de condition au présent" },
+                { "ar": "فِعْلُ شَرْطٍ مُضَارِعٌ", "fr": "verbe de condition au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْزُومٌ", "fr": "jussif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" },
+                { "ar": "السُّكُونُ", "fr": "le sukūn" },
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَزْمِهِ"
+            }
+          ],
+          "fr": "{ar|يَرَهُ} : réponse de la condition au présent, au jussif ; la marque de son jussif est la suppression de la lettre défectueuse."
+        }
+      ],
+      "explain": "{ar|يَرَهُ} vient de {ar|يَرَى} : sa lettre défectueuse ({ar|ى}) est tombée au jussif, et le pronom {ar|هُ} s'est collé à ce qui reste."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-8#5",
+      "type": "question",
+      "prompt": { "fr": "Quel est l'outil de condition dans {ar|وَمَا تَفْعَلُوا مِنْ خَيْرٍ يَعْلَمْهُ اللَّهُ} ?" },
+      "choices": [ { "ar": "مَا" }, { "ar": "مِنْ" }, { "ar": "خَيْرٍ" } ],
+      "answer": 0,
+      "explain": "{ar|مَا} est l'outil : il met {ar|تَفْعَلُوا} et {ar|يَعْلَمْهُ} au jussif. {ar|مِنْ} est une préposition."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-8#6",
+      "type": "analysis",
+      "words": ["وَمَا", "تَفْعَلُوا", "مِنْ", "خَيْرٍ", "يَعْلَمْهُ", "اللَّهُ"],
+      "fr": "Et tout bien que vous faites, Allah le connaît.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلُ شَرْطٍ مُضَارِعٌ", "fr": "verbe de condition au présent" },
+                { "ar": "جَوَابُ شَرْطٍ مُضَارِعٌ", "fr": "réponse de condition au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْزُومٌ", "fr": "jussif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "السُّكُونُ", "fr": "le sukūn" },
+                { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَزْمِهِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "الْأَفْعَالِ الْخَمْسَةِ", "fr": "les cinq verbes" },
+                { "ar": "الْأَسْمَاءِ الْخَمْسَةِ", "fr": "les cinq noms" },
+                { "ar": "الْمَبْنِيَّاتِ", "fr": "les invariables" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ مِنَ"
+            }
+          ],
+          "fr": "{ar|تَفْعَلُوا} : verbe de la condition au présent, au jussif ; la marque de son jussif est la suppression du nūn, parce que c'est l'un des cinq verbes."
+        },
+        {
+          "word": 4,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "جَوَابُ شَرْطٍ مُضَارِعٌ", "fr": "réponse de condition au présent" },
+                { "ar": "فِعْلُ شَرْطٍ مُضَارِعٌ", "fr": "verbe de condition au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْزُومٌ", "fr": "jussif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "السُّكُونُ", "fr": "le sukūn" },
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَزْمِهِ"
+            }
+          ],
+          "fr": "{ar|يَعْلَمْهُ} : réponse de la condition au présent, au jussif ; la marque de son jussif est le sukūn."
+        }
+      ],
+      "explain": "{ar|تَفْعَلُونَ} perd son nūn au jussif. {ar|يَعْلَمْ} finit par le sukūn ; le pronom {ar|هُ} s'y est collé."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-8#7",
+      "type": "fill_gap",
+      "sentence": "أَيْنَمَا {0} يُدْرِكْكُمُ الْمَوْتُ.",
+      "fr": "Où que vous soyez, la mort vous atteindra.",
+      "gaps": [ { "answers": ["تَكُونُوا"] } ],
+      "options": ["تَكُونُوا", "تَكُونُونَ", "تَكُونَانِ"],
+      "explain": "Après {ar|أَيْنَمَا}, le verbe est au jussif : le pluriel perd son nūn, d'où {ar|تَكُونُوا}. {ar|تَكُونُونَ} garde son nūn (nominatif) et {ar|تَكُونَانِ} est un duel."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-8#8",
+      "type": "analysis",
+      "words": ["أَيْنَمَا", "تَكُونُوا", "يُدْرِكْكُمُ", "الْمَوْتُ"],
+      "fr": "Où que vous soyez, la mort vous atteindra.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "نَوْعُ الْكَلِمَةِ", "fr": "le genre du mot" },
+              "choices": [
+                { "ar": "أَدَاةُ شَرْطٍ", "fr": "outil de condition" },
+                { "ar": "حَرْفُ نَفْيٍ", "fr": "particule de négation" },
+                { "ar": "حَرْفُ نَهْيٍ", "fr": "particule d'interdiction" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْبِنَاءُ", "fr": "la construction" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ عَلَى السُّكُونِ", "fr": "invariable, sur le sukūn" },
+                { "ar": "مَبْنِيٌّ عَلَى الْفَتْحِ", "fr": "invariable, sur la fatha" },
+                { "ar": "مَبْنِيٌّ عَلَى الضَّمِّ", "fr": "invariable, sur la damma" }
+              ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|أَيْنَمَا} : outil de condition, invariable, sur le sukūn."
+        },
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلُ شَرْطٍ مُضَارِعٌ", "fr": "verbe de condition au présent" },
+                { "ar": "جَوَابُ شَرْطٍ مُضَارِعٌ", "fr": "réponse de condition au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْزُومٌ", "fr": "jussif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "السُّكُونُ", "fr": "le sukūn" },
+                { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَزْمِهِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "الْأَفْعَالِ الْخَمْسَةِ", "fr": "les cinq verbes" },
+                { "ar": "الْأَسْمَاءِ الْخَمْسَةِ", "fr": "les cinq noms" },
+                { "ar": "الْمَبْنِيَّاتِ", "fr": "les invariables" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ مِنَ"
+            }
+          ],
+          "fr": "{ar|تَكُونُوا} : verbe de la condition au présent, au jussif ; la marque de son jussif est la suppression du nūn, parce que c'est l'un des cinq verbes."
+        },
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "جَوَابُ شَرْطٍ مُضَارِعٌ", "fr": "réponse de condition au présent" },
+                { "ar": "فِعْلُ شَرْطٍ مُضَارِعٌ", "fr": "verbe de condition au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْزُومٌ", "fr": "jussif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "السُّكُونُ", "fr": "le sukūn" },
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَزْمِهِ"
+            }
+          ],
+          "fr": "{ar|يُدْرِكْكُمُ} : réponse de la condition au présent, au jussif ; la marque de son jussif est le sukūn."
+        }
+      ],
+      "explain": "Le professeur analyse {ar|أَيْنَمَا} comme un outil de condition invariable ; {ar|تَكُونُوا} perd son nūn ; {ar|يُدْرِكْكُمُ} finit par le sukūn."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-8#9",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|فَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ}, le verbe {ar|يَرَهُ} est au jussif." },
+      "answer": true,
+      "explain": "Oui : c'est la réponse de la condition. Il est au jussif par la suppression de sa lettre défectueuse."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-8#10",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la marque du jussif de {ar|تَأْتِنَا} dans {ar|مَهْمَا تَأْتِنَا بِهِ} ?" },
+      "choices": [ { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ" }, { "ar": "السُّكُونُ" }, { "ar": "حَذْفُ النُّونِ" } ],
+      "answer": 0,
+      "explain": "{ar|تَأْتِي} finit par un {ar|ي} : il tombe au jussif, d'où {ar|تَأْتِ}, puis le pronom {ar|نَا} s'y colle."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-8#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Écris en arabe : « Où que vous soyez, la mort vous atteindra. »",
+      "answers": ["أَيْنَمَا تَكُونُوا يُدْرِكْكُمُ الْمَوْتُ."],
+      "explain": "{ar|أَيْنَمَا} + le verbe de la condition {ar|تَكُونُوا} + la réponse {ar|يُدْرِكْكُمُ}."
+    }
+  ]
+}

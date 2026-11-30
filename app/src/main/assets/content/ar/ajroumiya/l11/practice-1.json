@@ -1,0 +1,146 @@
+{
+  "id": "ajroumiya.l11.practice-1",
+  "type": "grammar",
+  "title": "Les outils d'un seul verbe : tout ensemble",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l11.practice-1#1",
+      "type": "sort",
+      "categories": [ { "ar": "لَمْ" }, { "ar": "لَمَّا" }, { "ar": "لَا النَّاهِيَةُ" } ],
+      "cards": [
+        { "fr": "Zayd n'a pas écrit.", "category": 0 },
+        { "fr": "Zayd n'est pas encore revenu.", "category": 1 },
+        { "fr": "Ne frappe pas ton frère.", "category": 2 },
+        { "fr": "Khālid n'est pas parti.", "category": 0 },
+        { "fr": "Mon père n'est pas encore arrivé.", "category": 1 },
+        { "fr": "N'associe rien à Allah.", "category": 2 }
+      ],
+      "instruction": "Quel outil faut-il ?",
+      "explain": "{ar|لَمْ} nie un passé. {ar|لَمَّا} nie jusqu'à maintenant : « pas encore ». Le {ar|لَا} de l'interdiction demande de ne pas faire."
+    },
+    {
+      "id": "ajroumiya.l11.practice-1#2",
+      "type": "spot",
+      "instruction": "Touche le verbe au jussif.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الْمَجْزُومَ.",
+      "words": ["الْأَوْلَادُ", "لَمْ", "يَذْهَبُوا", "إِلَى", "الْمَدْرَسَةِ"],
+      "answers": [2],
+      "fr": "Les garçons ne sont pas allés à l'école.",
+      "explain": "{ar|يَذْهَبُوا} a perdu son nūn : il est au jussif, à cause de {ar|لَمْ}."
+    },
+    {
+      "id": "ajroumiya.l11.practice-1#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la marque du jussif dans {ar|لَا تَنْسَ} ?" },
+      "choices": [ { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ" }, { "ar": "السُّكُونُ" }, { "ar": "حَذْفُ النُّونِ" } ],
+      "answer": 0,
+      "explain": "{ar|تَنْسَى} finit par une lettre défectueuse ({ar|ى}) : elle tombe au jussif, d'où {ar|تَنْسَ}."
+    },
+    {
+      "id": "ajroumiya.l11.practice-1#4",
+      "type": "fill_gap",
+      "sentence": "{0} يَكْتُبْ زَيْدٌ الدَّرْسَ.",
+      "fr": "Zayd n'a pas écrit la leçon.",
+      "gaps": [ { "answers": ["لَمْ"] } ],
+      "options": ["لَمْ", "لَنْ", "كَيْ"],
+      "explain": "Pour nier un fait passé avec un verbe au jussif, on emploie {ar|لَمْ}. {ar|لَنْ} et {ar|كَيْ} mettent le verbe à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l11.practice-1#5",
+      "type": "true_false",
+      "statement": { "fr": "{ar|لَمَّا} et {ar|لَمْ} mettent tous les deux le verbe au présent au jussif." },
+      "answer": true,
+      "explain": "Oui : ce sont deux outils du jussif. La différence est dans le sens : {ar|لَمَّا} veut dire « pas encore »."
+    },
+    {
+      "id": "ajroumiya.l11.practice-1#6",
+      "type": "order",
+      "fr": "Mon père n'est pas encore arrivé.",
+      "answers": [["لَمَّا", "يَصِلْ", "أَبِي"], ["أَبِي", "لَمَّا", "يَصِلْ"]],
+      "punctuation": ".",
+      "explain": "{ar|لَمَّا} + le présent au jussif {ar|يَصِلْ} + le sujet {ar|أَبِي}, qui peut aussi venir en premier."
+    },
+    {
+      "id": "ajroumiya.l11.practice-1#7",
+      "type": "analysis",
+      "words": ["أَنْتُمْ", "لَمْ", "تَذْهَبُوا"],
+      "fr": "Vous n'êtes pas partis.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلُ أَمْرٍ", "fr": "verbe à l'impératif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْزُومٌ", "fr": "jussif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْجَازِمُ", "fr": "ce qui met le verbe au jussif" },
+              "choices": [
+                { "ar": "بِلَمْ", "fr": "par lam" },
+                { "ar": "بِلَمَّا", "fr": "par lammā" },
+                { "ar": "بِلَا النَّاهِيَةِ", "fr": "par le lā de l'interdiction" },
+                { "ar": "بِلَامِ الْأَمْرِ", "fr": "par le lām de l'ordre" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "السُّكُونُ", "fr": "le sukūn" },
+                { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَزْمِهِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "الْأَفْعَالِ الْخَمْسَةِ", "fr": "les cinq verbes" },
+                { "ar": "الْأَسْمَاءِ الْخَمْسَةِ", "fr": "les cinq noms" },
+                { "ar": "الْمَبْنِيَّاتِ", "fr": "les invariables" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ مِنَ"
+            }
+          ],
+          "fr": "{ar|تَذْهَبُوا} : verbe au présent, au jussif à cause de {ar|لَمْ} ; la marque de son jussif est la suppression du nūn, parce que c'est l'un des cinq verbes."
+        }
+      ],
+      "explain": "{ar|تَذْهَبُونَ} est l'un des cinq verbes : au jussif, il perd son nūn."
+    },
+    {
+      "id": "ajroumiya.l11.practice-1#8",
+      "type": "question",
+      "prompt": { "ar": "أَيُّ جُمْلَةٍ فِيهَا لَامُ الْأَمْرِ؟" },
+      "choices": [ { "ar": "لِيَكْتُبْ زَيْدٌ" }, { "ar": "لَا يَكْتُبْ زَيْدٌ" }, { "ar": "لَمْ يَكْتُبْ زَيْدٌ" } ],
+      "answer": 0,
+      "hint": "Quelle phrase contient le lām de l'ordre ?",
+      "explain": "{ar|لِيَكْتُبْ} commence par le lām de l'ordre. {ar|لَا يَكْتُبْ} contient le {ar|لَا} de l'interdiction, et {ar|لَمْ يَكْتُبْ} la négation du passé."
+    },
+    {
+      "id": "ajroumiya.l11.practice-1#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Écris en arabe : « Les étudiants ne sont pas encore sortis. »",
+      "answers": ["لَمَّا يَخْرُجِ الطُّلَّابُ.", "الطُّلَّابُ لَمَّا يَخْرُجُوا."],
+      "explain": "{ar|لَمَّا} + le verbe au jussif. Si le verbe précède le sujet, il reste au singulier : {ar|يَخْرُجِ}. Si le sujet vient d'abord, le verbe s'accorde et perd son nūn au jussif : {ar|يَخْرُجُوا}."
+    }
+  ]
+}

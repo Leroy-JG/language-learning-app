@@ -1,0 +1,280 @@
+{
+  "id": "ajroumiya.l11.grammar-9",
+  "type": "grammar",
+  "title": "Passé ou présent : les quatre états",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l11.grammar-9#1",
+      "type": "tip",
+      "title": "Les quatre états des deux verbes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans la condition, le verbe de la condition et la réponse peuvent être au passé ou au présent. Le professeur compte **quatre états** :"
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe de la condition", "La réponse", "L'exemple du professeur"],
+          "rows": [
+            ["présent", "présent", "{ar|إِنْ تَكْتُبْ أَكْتُبْ} : si tu écris, j'écrirai."],
+            ["passé", "passé", "{ar|إِنْ رَجَعَ زَيْدٌ رَجَعْتُ} : si Zayd revient, je reviens."],
+            ["passé", "présent", "{ar|إِنْ صَلَّى زَيْدٌ يُفْلِحْ} : si Zayd prie, il réussira."],
+            ["présent", "passé", "{ar|إِنْ يَدْرُسْ زَيْدٌ نَجَحَ} : si Zayd étudie, il réussit."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l11.grammar-9#2",
+      "type": "tip",
+      "title": "Les versets du professeur",
+      "blocks": [
+        {
+          "type": "example",
+          "ar": "وَإِنْ تَعُودُوا نَعُدْ",
+          "fr": "Et si vous revenez, nous reviendrons. (Coran 8:19)"
+        },
+        {
+          "type": "example",
+          "ar": "وَإِنْ عُدْتُمْ عُدْنَا",
+          "fr": "Et si vous revenez, nous reviendrons. (Coran 17:8)"
+        },
+        {
+          "type": "example",
+          "ar": "مَنْ كَانَ يُرِيدُ حَرْثَ الْآخِرَةِ نَزِدْ لَهُ فِي حَرْثِهِ",
+          "fr": "Celui qui veut la récolte de l'au-delà, nous augmenterons pour lui sa récolte. (Coran 42:20)"
+        },
+        {
+          "type": "example",
+          "ar": "مَنْ يَقُمْ لَيْلَةَ الْقَدْرِ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ",
+          "fr": "Celui qui se lève en prière la nuit du Destin, avec foi et en espérant la récompense, ses péchés passés lui seront pardonnés. (hadith)"
+        },
+        {
+          "type": "note",
+          "text": "Le dernier état (présent puis passé) est rare : le livre du tome 3 le disait déjà."
+        },
+        {
+          "type": "paragraph",
+          "text": "Un verbe au passé ne change pas de forme après l'outil. On dit qu'il est « en position de jussif » :"
+        },
+        { "type": "rappel", "ar": "فِي مَحَلِّ جَزْمٍ", "fr": "en position de jussif" }
+      ]
+    },
+    {
+      "id": "ajroumiya.l11.grammar-9#3",
+      "type": "sort",
+      "categories": [ { "fr": "présent puis présent" }, { "fr": "passé puis passé" }, { "fr": "un passé et un présent" } ],
+      "cards": [
+        { "ar": "إِنْ تَكْتُبْ أَكْتُبْ", "category": 0 },
+        { "ar": "إِنْ تَعُودُوا نَعُدْ", "category": 0 },
+        { "ar": "إِنْ رَجَعَ زَيْدٌ رَجَعْتُ", "category": 1 },
+        { "ar": "إِنْ عُدْتُمْ عُدْنَا", "category": 1 },
+        { "ar": "إِنْ صَلَّى زَيْدٌ يُفْلِحْ", "category": 2 },
+        { "ar": "إِنْ يَدْرُسْ زَيْدٌ نَجَحَ", "category": 2 }
+      ],
+      "instruction": "Quel état ?",
+      "explain": "Deux présents ; deux passés ; et dans les deux derniers, un passé et un présent (dans un sens ou dans l'autre)."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-9#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|إِنْ صَلَّى زَيْدٌ يُفْلِحْ}, quel est le temps du verbe de la condition ?" },
+      "choices": [ { "fr": "le passé" }, { "fr": "le présent" }, { "fr": "l'impératif" } ],
+      "answer": 0,
+      "explain": "{ar|صَلَّى} est un passé : c'est le verbe de la condition. {ar|يُفْلِحْ}, la réponse, est un présent au jussif."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-9#5",
+      "type": "analysis",
+      "words": ["إِنْ", "رَجَعَ", "زَيْدٌ", "رَجَعْتُ"],
+      "fr": "Si Zayd revient, je reviens.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلُ شَرْطٍ مَاضٍ", "fr": "verbe de condition au passé" },
+                { "ar": "جَوَابُ شَرْطٍ مَاضٍ", "fr": "réponse de condition au passé" },
+                { "ar": "فِعْلُ شَرْطٍ مُضَارِعٌ", "fr": "verbe de condition au présent" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْبِنَاءُ", "fr": "la construction" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ عَلَى الْفَتْحِ", "fr": "invariable, sur la fatha" },
+                { "ar": "مَبْنِيٌّ عَلَى السُّكُونِ", "fr": "invariable, sur le sukūn" },
+                { "ar": "مَبْنِيٌّ عَلَى الضَّمِّ", "fr": "invariable, sur la damma" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْمَحَلُّ", "fr": "la place" },
+              "choices": [
+                { "ar": "جَزْمٍ", "fr": "jussif" },
+                { "ar": "رَفْعٍ", "fr": "nominatif" },
+                { "ar": "نَصْبٍ", "fr": "accusatif" }
+              ],
+              "answer": 0,
+              "lead": "فِي مَحَلِّ"
+            }
+          ],
+          "fr": "{ar|رَجَعَ} : verbe de la condition au passé, invariable, sur la fatha, en position de jussif."
+        },
+        {
+          "word": 3,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "جَوَابُ شَرْطٍ مَاضٍ", "fr": "réponse de condition au passé" },
+                { "ar": "فِعْلُ شَرْطٍ مَاضٍ", "fr": "verbe de condition au passé" },
+                { "ar": "فِعْلُ شَرْطٍ مُضَارِعٌ", "fr": "verbe de condition au présent" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْبِنَاءُ", "fr": "la construction" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ عَلَى السُّكُونِ", "fr": "invariable, sur le sukūn" },
+                { "ar": "مَبْنِيٌّ عَلَى الْفَتْحِ", "fr": "invariable, sur la fatha" },
+                { "ar": "مَبْنِيٌّ عَلَى الضَّمِّ", "fr": "invariable, sur la damma" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْمَحَلُّ", "fr": "la place" },
+              "choices": [
+                { "ar": "جَزْمٍ", "fr": "jussif" },
+                { "ar": "رَفْعٍ", "fr": "nominatif" },
+                { "ar": "نَصْبٍ", "fr": "accusatif" }
+              ],
+              "answer": 0,
+              "lead": "فِي مَحَلِّ"
+            }
+          ],
+          "fr": "{ar|رَجَعْتُ} : réponse de la condition au passé, invariable, sur le sukūn, en position de jussif."
+        }
+      ],
+      "explain": "Un verbe au passé reste tel quel : {ar|رَجَعَ} garde sa fatha, {ar|رَجَعْتُ} son sukūn. Tous deux sont « en position de jussif »."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-9#6",
+      "type": "true_false",
+      "statement": { "fr": "Un verbe au passé qui suit {ar|إِنْ} change de forme pour se mettre au jussif." },
+      "answer": false,
+      "explain": "Non : un verbe au passé ne change pas. On dit seulement qu'il est « en position de jussif »."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-9#7",
+      "type": "order",
+      "fr": "Si Zayd revient, je reviens.",
+      "answers": [["إِنْ", "رَجَعَ", "زَيْدٌ", "رَجَعْتُ"]],
+      "punctuation": ".",
+      "explain": "L'outil {ar|إِنْ}, le verbe de la condition {ar|رَجَعَ}, son sujet {ar|زَيْدٌ}, puis la réponse {ar|رَجَعْتُ}."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-9#8",
+      "type": "analysis",
+      "words": ["إِنْ", "يَدْرُسْ", "زَيْدٌ", "نَجَحَ"],
+      "fr": "Si Zayd étudie, il réussit.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلُ شَرْطٍ مُضَارِعٌ", "fr": "verbe de condition au présent" },
+                { "ar": "جَوَابُ شَرْطٍ مُضَارِعٌ", "fr": "réponse de condition au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْزُومٌ", "fr": "jussif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "السُّكُونُ", "fr": "le sukūn" },
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَزْمِهِ"
+            }
+          ],
+          "fr": "{ar|يَدْرُسْ} : verbe de la condition au présent, au jussif ; la marque de son jussif est le sukūn."
+        },
+        {
+          "word": 3,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "جَوَابُ شَرْطٍ مَاضٍ", "fr": "réponse de condition au passé" },
+                { "ar": "فِعْلُ شَرْطٍ مَاضٍ", "fr": "verbe de condition au passé" },
+                { "ar": "فِعْلُ شَرْطٍ مُضَارِعٌ", "fr": "verbe de condition au présent" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْبِنَاءُ", "fr": "la construction" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ عَلَى الْفَتْحِ", "fr": "invariable, sur la fatha" },
+                { "ar": "مَبْنِيٌّ عَلَى السُّكُونِ", "fr": "invariable, sur le sukūn" },
+                { "ar": "مَبْنِيٌّ عَلَى الضَّمِّ", "fr": "invariable, sur la damma" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْمَحَلُّ", "fr": "la place" },
+              "choices": [
+                { "ar": "جَزْمٍ", "fr": "jussif" },
+                { "ar": "رَفْعٍ", "fr": "nominatif" },
+                { "ar": "نَصْبٍ", "fr": "accusatif" }
+              ],
+              "answer": 0,
+              "lead": "فِي مَحَلِّ"
+            }
+          ],
+          "fr": "{ar|نَجَحَ} : réponse de la condition au passé, invariable, sur la fatha, en position de jussif."
+        }
+      ],
+      "explain": "Le verbe de la condition est au présent, au jussif. La réponse est au passé : elle ne change pas, elle est « en position de jussif »."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-9#9",
+      "type": "question",
+      "prompt": {
+        "fr": "Dans le hadith de la nuit du Destin, la réponse est {ar|غُفِرَ لَهُ}. Quelle est la forme de son verbe ?"
+      },
+      "choices": [
+        { "fr": "un verbe au passé, qui ne change pas" },
+        { "fr": "un verbe au présent au jussif" },
+        { "fr": "un verbe à l'impératif" }
+      ],
+      "answer": 0,
+      "explain": "{ar|غُفِرَ} est un verbe au passé (au passif) : il ne change pas de forme, mais il est « en position de jussif »."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-9#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Écris en arabe : « Et si vous revenez, nous reviendrons. »",
+      "answers": ["وَإِنْ تَعُودُوا نَعُدْ.", "إِنْ تَعُودُوا نَعُدْ."],
+      "explain": "{ar|إِنْ} + {ar|تَعُودُوا} (le pluriel perd son nūn) + la réponse {ar|نَعُدْ} (sukūn)."
+    }
+  ]
+}

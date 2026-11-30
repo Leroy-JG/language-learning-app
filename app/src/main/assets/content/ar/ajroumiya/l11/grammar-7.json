@@ -1,0 +1,230 @@
+{
+  "id": "ajroumiya.l11.grammar-7",
+  "type": "grammar",
+  "title": "Les outils de condition et leurs sens",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l11.grammar-7#1",
+      "type": "tip",
+      "title": "Les outils du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre cite douze outils de condition. Le professeur en montre onze sur son schéma : neuf noms et deux particules."
+        },
+        {
+          "type": "table",
+          "header": ["La sorte", "Les outils"],
+          "rows": [
+            [
+              "Des noms (9 sur le schéma)",
+              "{ar|مَنْ}, {ar|مَا}, {ar|أَيْنَ}, {ar|مَتَى}, {ar|أَيَّانَ}, {ar|حَيْثُمَا}, {ar|أَيُّ}, {ar|مَهْمَا}, {ar|أَنَّى}"
+            ],
+            ["Des particules (2)", "{ar|إِنْ}, {ar|إِذْمَا}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Le livre ajoute {ar|كَيْفَمَا}, que le schéma ne montre pas ; le professeur lui donne pourtant un sens dans son tableau (la manière)."
+        },
+        {
+          "type": "note",
+          "text": "On ajoute souvent {ar|مَا} à {ar|أَيْنَ} pour insister (le {ar|مَا} ajouté, vu au tome 3) : {ar|أَيْنَمَا}, même sens, « où que ». Le professeur l'analyse comme {ar|أَيْنَ}. {ar|حَيْثُ} seul n'est pas un outil de condition : il lui faut {ar|مَا}, d'où {ar|حَيْثُمَا}."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l11.grammar-7#2",
+      "type": "tip",
+      "title": "Le sens de chaque outil",
+      "blocks": [
+        { "type": "paragraph", "text": "Le professeur donne le sens de chaque outil :" },
+        {
+          "type": "table",
+          "header": ["L'outil", "Son sens"],
+          "rows": [
+            ["{ar|إِنْ}", "la possibilité qu'une chose ait lieu"],
+            ["{ar|إِذْمَا}", "le même sens que {ar|إِنْ}"],
+            ["{ar|مَنْ}", "un être doué de raison"],
+            ["{ar|مَا}, {ar|مَهْمَا}", "ce qui n'est pas doué de raison (une chose)"],
+            ["{ar|مَتَى}, {ar|أَيَّانَ}", "le temps"],
+            ["{ar|أَيْنَ}, {ar|حَيْثُمَا}, {ar|أَنَّى}", "le lieu"],
+            ["{ar|كَيْفَمَا}", "la manière"],
+            ["{ar|أَيُّ}", "selon le mot auquel il est annexé (une personne, une chose, un temps, un lieu)"]
+          ]
+        }
+      ]
+    },
+    { "id": "ajroumiya.l11.grammar-7#3", "type": "present", "item": "w:kayfiyya" },
+    {
+      "id": "ajroumiya.l11.grammar-7#4",
+      "type": "sort",
+      "categories": [ { "fr": "le temps" }, { "fr": "le lieu" }, { "fr": "la manière" } ],
+      "cards": [
+        { "ar": "مَتَى", "category": 0 },
+        { "ar": "أَيَّانَ", "category": 0 },
+        { "ar": "أَيْنَ", "category": 1 },
+        { "ar": "حَيْثُمَا", "category": 1 },
+        { "ar": "أَنَّى", "category": 1 },
+        { "ar": "كَيْفَمَا", "category": 2 }
+      ],
+      "instruction": "Le temps, le lieu ou la manière ?",
+      "instructionAr": "أَلِلزَّمَانِ أَمْ لِلْمَكَانِ أَمْ لِلْكَيْفِيَّةِ؟",
+      "explain": "{ar|مَتَى} et {ar|أَيَّانَ} disent le temps ; {ar|أَيْنَ}, {ar|حَيْثُمَا} et {ar|أَنَّى} le lieu ; {ar|كَيْفَمَا} la manière."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-7#5",
+      "type": "question",
+      "prompt": { "fr": "Quel outil dit « quiconque… », pour une personne ?" },
+      "choices": [ { "ar": "مَنْ" }, { "ar": "مَا" }, { "ar": "مَتَى" } ],
+      "answer": 0,
+      "explain": "{ar|مَنْ} est pour un être doué de raison. {ar|مَا} est pour une chose ; {ar|مَتَى} pour le temps."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-7#6",
+      "type": "fill_gap",
+      "sentence": "{0} تَجْلِسْ أَجْلِسْ.",
+      "fr": "Où que tu t'assoies, je m'assois.",
+      "gaps": [ { "answers": ["أَيْنَمَا"] } ],
+      "options": ["أَيْنَمَا", "مَتَى", "مَنْ"],
+      "explain": "Le sens est celui du lieu : {ar|أَيْنَمَا} (« où que »). {ar|مَتَى} dit le temps et {ar|مَنْ} une personne."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-7#7",
+      "type": "fill_gap",
+      "sentence": "{0} تَفْعَلْ مِنْ خَيْرٍ يَعْلَمْهُ اللَّهُ.",
+      "fr": "Tout bien que tu fais, Allah le sait.",
+      "gaps": [ { "answers": ["مَا"] } ],
+      "options": ["مَا", "مَتَى", "أَيْنَ"],
+      "explain": "Il s'agit d'une chose (le bien) : {ar|مَا}. {ar|مَتَى} (le temps) et {ar|أَيْنَ} (le lieu) ne conviennent pas."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-7#8",
+      "type": "spot",
+      "instruction": "Touche l'outil de condition.",
+      "instructionAr": "عَيِّنْ أَدَاةَ الشَّرْطِ.",
+      "words": ["أَيْنَمَا", "تَذْهَبْ", "أَذْهَبْ"],
+      "answers": [0],
+      "fr": "Où que tu ailles, j'irai.",
+      "explain": "{ar|أَيْنَمَا} est l'outil ; {ar|تَذْهَبْ} est le verbe de la condition et {ar|أَذْهَبْ} la réponse."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-7#9",
+      "type": "true_false",
+      "statement": { "fr": "{ar|إِذْمَا} a le même sens que {ar|إِنْ}." },
+      "answer": true,
+      "explain": "Oui : le professeur dit {ar|إِذْمَا: بِمَعْنَى إِنْ}. Les deux sont des particules de condition."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-7#10",
+      "type": "analysis",
+      "words": ["مَنْ", "يَجْتَهِدْ", "يَنْجَحْ"],
+      "fr": "Celui qui s'applique réussit.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "نَوْعُ الْكَلِمَةِ", "fr": "le genre du mot" },
+              "choices": [
+                { "ar": "أَدَاةُ شَرْطٍ", "fr": "outil de condition" },
+                { "ar": "حَرْفُ نَفْيٍ", "fr": "particule de négation" },
+                { "ar": "حَرْفُ نَهْيٍ", "fr": "particule d'interdiction" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْبِنَاءُ", "fr": "la construction" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ عَلَى السُّكُونِ", "fr": "invariable, sur le sukūn" },
+                { "ar": "مَبْنِيٌّ عَلَى الْفَتْحِ", "fr": "invariable, sur la fatha" },
+                { "ar": "مَبْنِيٌّ عَلَى الضَّمِّ", "fr": "invariable, sur la damma" }
+              ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|مَنْ} : outil de condition, invariable, sur le sukūn."
+        },
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فِعْلُ شَرْطٍ مُضَارِعٌ", "fr": "verbe de condition au présent" },
+                { "ar": "جَوَابُ شَرْطٍ مُضَارِعٌ", "fr": "réponse de condition au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْزُومٌ", "fr": "jussif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "السُّكُونُ", "fr": "le sukūn" },
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَزْمِهِ"
+            }
+          ],
+          "fr": "{ar|يَجْتَهِدْ} : verbe de la condition au présent, au jussif ; la marque de son jussif est le sukūn."
+        },
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "جَوَابُ شَرْطٍ مُضَارِعٌ", "fr": "réponse de condition au présent" },
+                { "ar": "فِعْلُ شَرْطٍ مُضَارِعٌ", "fr": "verbe de condition au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْزُومٌ", "fr": "jussif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "السُّكُونُ", "fr": "le sukūn" },
+                { "ar": "حَذْفُ النُّونِ", "fr": "la suppression du nūn" },
+                { "ar": "حَذْفُ حَرْفِ الْعِلَّةِ", "fr": "la suppression de la lettre défectueuse" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَزْمِهِ"
+            }
+          ],
+          "fr": "{ar|يَنْجَحْ} : réponse de la condition au présent, au jussif ; la marque de son jussif est le sukūn."
+        }
+      ],
+      "explain": "Même analyse que pour {ar|إِنْ} : l'outil est invariable, les deux verbes sont au jussif."
+    },
+    {
+      "id": "ajroumiya.l11.grammar-7#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Écris en arabe : « Celui qui étudie réussit. »",
+      "answers": ["مَنْ يَدْرُسْ يَنْجَحْ."],
+      "explain": "{ar|مَنْ} + le verbe de la condition {ar|يَدْرُسْ} + la réponse {ar|يَنْجَحْ}."
+    }
+  ]
+}
