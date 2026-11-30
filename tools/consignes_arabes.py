@@ -354,7 +354,7 @@ CONSIGNES = {
     "Interdiction ou prière ?": "أَنَهْيٌ هٰذَا أَمْ دُعَاءٌ؟",
     "Le temps, le lieu ou la manière ?": "أَلِلزَّمَانِ أَمْ لِلْمَكَانِ أَمْ لِلْكَيْفِيَّةِ؟",
     "Une personne, le temps ou le lieu ?": "أَلِلْعَاقِلِ أَمْ لِلزَّمَانِ أَمْ لِلْمَكَانِ؟",
-    "Avec quelle personne ?": "مَعَ الْغَائِبِ أَمْ مَعَ الْمُتَكَلِّمِ أَمْ مَعَ الْمُخَاطَبِ؟",
+    "Avec quelle personne ?": "أَمَعَ الْغَائِبِ أَمْ مَعَ الْمُتَكَلِّمِ أَمْ مَعَ الْمُخَاطَبِ؟",
 }
 
 # Une consigne dont le terme arabe n'est enseigné qu'à partir d'un chapitre n'est écrite qu'à partir de celui-ci.
