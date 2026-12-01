@@ -598,6 +598,18 @@ Niveau, plan et outils sont en place (niveau **vide** tant qu'aucun chapitre n'e
 - **Citations** : couper un verset après le mot analysé quand la suite s'analyse autrement (2:193) ; 2:280 a deux analyses possibles (`كَانَ` complet selon le professeur) ; un hadith dont le début est illisible se cite par son fragment sûr, sans nommer de recueil.
 - **Outils hors dépôt** (scratchpad, `ch15/`) : `base.py` (arabe entre « » converti en `{ar|…}`, `Q` / `QF`, `ana_v`, `ana_n`, `A`), `items.py`, `s1.py` à `s5.py` (`s5.py` : le bilan), `chapter.py`, `build.sh` (supprime les JSON, relance tout, puis `consignes_arabes.py l15 --ecrire --remplacer`), `known.py`, `ordre.py`, `rythme.py`. **Ne pas lancer `build.sh` pendant qu'un relecteur lit le dossier.** Treize formules arabes ajoutées à `tools/consignes_arabes.py`.
 
+## 2 tricies terdecies. Cours bonus de grammaire, chapitre 16 d'`ajroumiya` (inna et ses sœurs) : pièges rencontrés
+
+- **Un PDF court (22 pages, 14 de contenu)** presque entièrement déjà enseigné (tome 2 `l01`, `l03`, `l04`, tome 4 `l04` `revue-3`, chapitre 14 `grammar-12`) : lire `docs/sources-t2-lecon-1.md`, `docs/sources-t4-lecon-4.md` **avant** de planifier ; `revue-1` recopie les cartes du chapitre 12 et 14 (`R("p:…")`), les cartes nouvelles sont deux passages du livre et un terme (`w:tamanni`). Les termes `التَّوْكِيدُ`, `الِاسْتِدْرَاكُ`, `التَّشْبِيهُ`, `التَّرَجِّي`, `التَّوَقُّعُ` existaient.
+- **Le matn de la diapositive peut omettre un mot** : la liste des six lettres s'arrête à `وَلَيْتَ` (la diapositive 10) ; écrire les six comme le livre et le schéma de la diapositive 12, et le dire dans la note de la carte et dans la fiche.
+- **Les activités de pratique** sont de type `grammar` (pas `practice`), icône `star` ; le bilan n'a pas d'icône (`None`). Icônes autorisées : `Icons.kt`.
+- **Saisie `typing` sans consigne** : une phrase française qui se traduit de plusieurs façons en arabe (`كَأَنَّ` / `كَالْقَمَرِ` / `مِثْلُ`, `لَكِنَّ` / `لٰكِنْ`) demande une consigne « Écris la phrase avec … » ; `typ_fr` n'a pas de paramètre `instruction` (poser `screen["instruction"]` avec un petit `ins(screen, texte)` hors dépôt).
+- **`spot` « Touche l'agent prononcé »** : choisir une phrase sans autre agent (un prédicat verbal comme `يَزُورُنَا` est aussi un agent prononcé).
+- **Cartes dépendantes du contexte** (`لَعَلَّ الْجَرِيحَ يَمُوتُ` : espoir ou crainte selon qui parle) : ne pas les ranger dans un tri ; seules les phrases du professeur (`لَعَلَّ الْعَدُوَّ قَرِيبٌ مِنَّا`) ou à traduction française univoque.
+- **Le `ن` de protection** : dans `لَيْتَنِي`, `إِنَّنِي`, le nom de la lettre est le pronom `ي`, le `نِ` est le nūn de protection.
+- **Les deux options `إِنِّي` / `أَنِّي`** d'un `fill_gap` passent le validateur (hamzas différentes).
+- **Outils hors dépôt** (scratchpad, `ch16/`) : `base.py` (arabe entre ‹ › converti en `{ar|…}`, `R` = rappel recopié d'une carte, `ana_harf` / `ana_ism` / `ana_khabar`, `ins`), `items.py`, `s1.py` à `s3.py` (`s3.py` écrit le bilan et `chapter.json`), `build.sh` (supprime les JSON, relance tout, puis `consignes_arabes.py l16 --ecrire --remplacer`), `known.py`. **Ne pas lancer `build.sh` pendant qu'un relecteur lit le dossier.** Quatre formules arabes ajoutées à `tools/consignes_arabes.py`.
+
 ## 3. Vérifications automatiques
 
 ```

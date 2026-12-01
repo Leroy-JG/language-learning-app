@@ -1,0 +1,360 @@
+{
+  "id": "ajroumiya.l16.grammar-1",
+  "type": "grammar",
+  "title": "Le travail de inna et de ses sœurs",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    { "id": "ajroumiya.l16.grammar-1#1", "type": "present", "item": "p:inna-akhawatuha-matn" },
+    {
+      "id": "ajroumiya.l16.grammar-1#2",
+      "type": "tip",
+      "title": "Ce que font inna et ses sœurs",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "إِنَّ وَأَخَوَاتُهَا: حُرُوفٌ نَاسِخَةٌ تَدْخُلُ عَلَى الْمُبْتَدَأِ وَالْخَبَرِ بِأَنْوَاعِهِمَا، وَتُغَيِّرُ مَعْنَاهُمَا وَإِعْرَابَهُمَا.",
+          "fr": "{ar|إِنَّ} et ses sœurs sont des particules abrogeantes : elles entrent sur le sujet et le prédicat, quelles qu'en soient les sortes, et changent leur sens et leur analyse."
+        },
+        {
+          "type": "resume",
+          "ar": "عَمَلُهَا: تُغَيِّرُ مَعْنَى الْجُمْلَةِ الِاسْمِيَّةِ، وَتَنْصِبُ الْمُبْتَدَأَ عَلَى أَنَّهُ اسْمٌ لَهَا، وَتَرْفَعُ الْخَبَرَ عَلَى أَنَّهُ خَبَرٌ لَهَا.",
+          "fr": "Leur travail : elles changent le sens de la phrase nominale ; elles mettent le sujet à l'accusatif, comme leur nom ; et elles mettent le prédicat au nominatif, comme leur prédicat."
+        },
+        {
+          "type": "table",
+          "header": ["Son travail", "Ce qu'il fait", "Avec {ar|إِنَّ زَيْدًا عَالِمٌ}"],
+          "rows": [
+            [
+              "1. Il change le sens",
+              "la phrase prend le sens de la lettre (la confirmation, avec {ar|إِنَّ})",
+              "{ar|زَيْدٌ عَالِمٌ} (Zayd est savant) devient « Certes, Zayd est savant »"
+            ],
+            ["2. Il met le sujet à l'accusatif", "le sujet devient son nom", "{ar|زَيْدًا} : la fatha"],
+            [
+              "3. Il met le prédicat au nominatif",
+              "le prédicat devient son prédicat ; sa marque ne change pas",
+              "{ar|عَالِمٌ} : la damma"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Retiens l'opposition avec {ar|كَانَ} : {ar|كَانَ} laisse le sujet au nominatif et met le prédicat à l'accusatif ; {ar|إِنَّ} met le sujet à l'accusatif et laisse le prédicat au nominatif."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l16.grammar-1#3",
+      "type": "true_false",
+      "statement": { "fr": "{ar|إِنَّ} met le prédicat à l'accusatif et laisse le sujet au nominatif." },
+      "answer": false,
+      "explain": "C'est l'inverse : avec {ar|إِنَّ}, le sujet passe à l'accusatif (c'est son nom) et le prédicat reste au nominatif. C'est avec {ar|كَانَ} que le prédicat passe à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l16.grammar-1#4",
+      "type": "tip",
+      "title": "L'analyse de {ar|إِنَّ زَيْدًا عَالِمٌ}",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "إِنَّ: حَرْفٌ نَاسِخٌ مَبْنِيٌّ عَلَى الْفَتْحِ.",
+          "fr": "{ar|إِنَّ} : particule abrogeante, invariable, sur la fatha."
+        },
+        {
+          "type": "resume",
+          "ar": "زَيْدًا: اسْمُ إِنَّ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ.",
+          "fr": "{ar|زَيْدًا} : nom de {ar|إِنَّ}, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        },
+        {
+          "type": "resume",
+          "ar": "عَالِمٌ: خَبَرُ إِنَّ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ.",
+          "fr": "{ar|عَالِمٌ} : prédicat de {ar|إِنَّ}, au nominatif ; la marque de son nominatif est la damma apparente."
+        },
+        {
+          "type": "resume",
+          "ar": "وَمَعْنَى الْجُمْلَةِ الِاسْمِيَّةِ: تَوْكِيدُ مَعْنَى الْجُمْلَةِ الِاسْمِيَّةِ.",
+          "fr": "Le sens de la phrase nominale (avec {ar|إِنَّ}) : la confirmation de son sens."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l16.grammar-1#5",
+      "type": "analysis",
+      "words": ["إِنَّ", "زَيْدًا", "عَالِمٌ"],
+      "fr": "Certes, Zayd est savant.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "نَوْعُ الْكَلِمَةِ", "fr": "la sorte de mot" },
+              "choices": [
+                { "ar": "حَرْفٌ نَاسِخٌ", "fr": "particule abrogeante" },
+                { "ar": "فِعْلٌ نَاسِخٌ", "fr": "verbe abrogeant" },
+                { "ar": "حَرْفُ جَرٍّ", "fr": "préposition" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ", "fr": "invariable" },
+                { "ar": "مَرْفُوعٌ", "fr": "au nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "à l'accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا", "fr": "sur quoi" },
+              "choices": [
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "الضَّمِّ", "fr": "la damma" },
+                { "ar": "السُّكُونِ", "fr": "le sukūn" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            }
+          ],
+          "fr": "{ar|إِنَّ} : particule abrogeante, invariable, sur la fatha."
+        },
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمُ إِنَّ", "fr": "nom de {ar|إِنَّ} (son sujet)" },
+                { "ar": "خَبَرُ إِنَّ", "fr": "prédicat de {ar|إِنَّ}" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|زَيْدًا} : nom de {ar|إِنَّ}, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        },
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "خَبَرُ إِنَّ", "fr": "prédicat de {ar|إِنَّ}" },
+                { "ar": "اِسْمُ إِنَّ", "fr": "nom de {ar|إِنَّ} (son sujet)" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|عَالِمٌ} : prédicat de {ar|إِنَّ}, au nominatif ; la marque de son nominatif est la damma apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l16.grammar-1#6",
+      "type": "tip",
+      "title": "Le sujet et le prédicat, sous toutes leurs formes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre dit que ces lettres entrent sur le sujet et le prédicat {ar|بِأَنْوَاعِهِمَا} : quelles que soient leurs sortes. Le prédicat peut être de trois sortes (chapitre 14), et le sujet peut être un nom ou un pronom."
+        },
+        {
+          "type": "table",
+          "header": ["Ce qu'on met après {ar|إِنَّ}", "Exemple", "Sens"],
+          "rows": [
+            ["un prédicat mot seul", "{ar|إِنَّ زَيْدًا قَائِمٌ}", "Certes, Zayd est debout"],
+            ["un prédicat phrase verbale", "{ar|إِنَّ زَيْدًا يَكْتُبُ}", "Certes, Zayd écrit"],
+            [
+              "un prédicat phrase nominale",
+              "{ar|إِنَّ زَيْدًا أَبُوهُ قَائِمٌ}",
+              "Certes, Zayd, son père est debout"
+            ],
+            ["un prédicat quasi-phrase", "{ar|إِنَّ زَيْدًا فِي الدَّارِ}", "Certes, Zayd est dans la maison"],
+            ["un sujet pronom", "{ar|إِنَّهُ قَائِمٌ}", "Certes, il est debout"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Le prédicat « mot seul » porte lui-même la marque du nominatif. Une phrase, une quasi-phrase (ou un mot invariable comme {ar|هٰذَا}) est « à la place du nominatif » (chapitre 14)."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le prédicat ne peut passer devant le nom que s'il est une quasi-phrase : {ar|إِنَّ فِي الدَّارِ زَيْدًا} (certes, dans la maison il y a Zayd)."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l16.grammar-1#7",
+      "type": "spot",
+      "instruction": "Touche le nom de {ar|إِنَّ}.",
+      "instructionAr": "عَيِّنِ اسْمَ إِنَّ.",
+      "words": ["إِنَّ", "عَمْرًا", "كَرِيمٌ."],
+      "answers": [1],
+      "fr": "Certes, ʿAmr est généreux.",
+      "explain": "Le nom de {ar|إِنَّ} est {ar|عَمْرًا}, à l'accusatif. {ar|كَرِيمٌ} est son prédicat."
+    },
+    {
+      "id": "ajroumiya.l16.grammar-1#8",
+      "type": "question",
+      "prompt": { "fr": "Quelle sorte de prédicat est {ar|يَكْتُبُ} dans {ar|إِنَّ زَيْدًا يَكْتُبُ} ?" },
+      "choices": [ { "fr": "une phrase verbale" }, { "fr": "un mot seul" }, { "fr": "une quasi-phrase" } ],
+      "answer": 0,
+      "explain": "{ar|يَكْتُبُ} est un verbe avec son sujet, un « il » caché : c'est une phrase verbale, qui sert de prédicat à {ar|إِنَّ} (à la place du nominatif)."
+    },
+    {
+      "id": "ajroumiya.l16.grammar-1#9",
+      "type": "analysis",
+      "words": ["إِنَّ", "الْعِلْمَ", "نُورٌ"],
+      "fr": "Certes, le savoir est une lumière.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمُ إِنَّ", "fr": "nom de {ar|إِنَّ} (son sujet)" },
+                { "ar": "خَبَرُ إِنَّ", "fr": "prédicat de {ar|إِنَّ}" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْعِلْمَ} : nom de {ar|إِنَّ}, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        },
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "خَبَرُ إِنَّ", "fr": "prédicat de {ar|إِنَّ}" },
+                { "ar": "اِسْمُ إِنَّ", "fr": "nom de {ar|إِنَّ} (son sujet)" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|نُورٌ} : prédicat de {ar|إِنَّ}, au nominatif ; la marque de son nominatif est la damma apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l16.grammar-1#10",
+      "type": "order",
+      "fr": "Certes, ʿAmr est généreux.",
+      "answers": [["إِنَّ", "عَمْرًا", "كَرِيمٌ"]],
+      "punctuation": ".",
+      "explain": "{ar|إِنَّ}, son nom à l'accusatif, son prédicat au nominatif."
+    },
+    {
+      "id": "ajroumiya.l16.grammar-1#11",
+      "type": "typing",
+      "ask": "question",
+      "question": "زَيْدٌ كَرِيمٌ.",
+      "answers": ["إِنَّ زَيْدًا كَرِيمٌ."],
+      "fr": "Zayd est généreux. → Certes, Zayd est généreux.",
+      "instruction": "Ajoute {ar|إِنَّ} au début, et mets le nom à la bonne fin.",
+      "explain": "Après {ar|إِنَّ}, {ar|زَيْدٌ} devient {ar|زَيْدًا} ; {ar|كَرِيمٌ} ne change pas."
+    }
+  ]
+}

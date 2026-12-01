@@ -1,0 +1,106 @@
+{
+  "id": "ajroumiya.l16.grammar-2",
+  "type": "grammar",
+  "title": "Les six lettres et leurs sens",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    { "id": "ajroumiya.l16.grammar-2#1", "type": "present", "item": "p:maani-inna-matn" },
+    { "id": "ajroumiya.l16.grammar-2#2", "type": "present", "item": "w:tamanni" },
+    {
+      "id": "ajroumiya.l16.grammar-2#3",
+      "type": "tip",
+      "title": "Six lettres, cinq sens",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["La lettre", "Son sens", "Exemple"],
+          "rows": [
+            ["{ar|إِنَّ}, {ar|أَنَّ}", "{ar|التَّوْكِيدُ} (la confirmation)", "{ar|إِنَّ زَيْدًا قَائِمٌ}"],
+            ["{ar|لَكِنَّ}", "{ar|الِاسْتِدْرَاكُ} (la rectification)", "{ar|زَيْدٌ غَنِيٌّ لَكِنَّهُ بَخِيلٌ}"],
+            ["{ar|كَأَنَّ}", "{ar|التَّشْبِيهُ} (la comparaison)", "{ar|كَأَنَّ زَيْدًا الْقَمَرُ}"],
+            ["{ar|لَيْتَ}", "{ar|التَّمَنِّي} (le souhait)", "{ar|لَيْتَ زَيْدًا يَزُورُنَا}"],
+            [
+              "{ar|لَعَلَّ}",
+              "{ar|التَّرَجِّي} et {ar|التَّوَقُّعُ} (l'espoir et l'attente)",
+              "{ar|لَعَلَّ زَيْدًا يَزُورُنَا}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "{ar|إِنَّ} et {ar|أَنَّ} ont le même sens : le livre les range ensemble. Tu connais ces sens depuis les tomes 2 et 4 ; le professeur les définit un par un dans les pages suivantes."
+        },
+        {
+          "type": "note",
+          "text": "Le livre ne donne que deux exemples ({ar|إِنَّ زَيْدًا قَائِمٌ} et {ar|لَيْتَ عَمْرًا شَاخِصٌ}), puis il dit « et ce qui ressemble à cela ». Les autres exemples de ce tableau sont ceux du professeur dans les pages suivantes."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l16.grammar-2#4",
+      "type": "question",
+      "prompt": { "fr": "Quelle lettre sert à comparer ?" },
+      "choices": [ { "ar": "كَأَنَّ" }, { "ar": "لَكِنَّ" }, { "ar": "لَيْتَ" } ],
+      "answer": 0,
+      "explain": "{ar|كَأَنَّ} exprime la comparaison ({ar|التَّشْبِيهُ}). {ar|لَكِنَّ} rectifie et {ar|لَيْتَ} exprime le souhait."
+    },
+    {
+      "id": "ajroumiya.l16.grammar-2#5",
+      "type": "fill_gap",
+      "sentence": "وَمَعْنَى إِنَّ وَأَنَّ {0}.",
+      "fr": "Le sens de inna et de anna est la confirmation.",
+      "gaps": [ { "answers": ["لِلتَّوْكِيدِ"] } ],
+      "options": ["لِلتَّوْكِيدِ", "لِلتَّشْبِيهِ", "لِلتَّمَنِّي"],
+      "explain": "C'est le début du passage du livre : {ar|وَمَعْنَى إِنَّ وَأَنَّ لِلتَّوْكِيدِ}."
+    },
+    {
+      "id": "ajroumiya.l16.grammar-2#6",
+      "type": "sort",
+      "categories": [ { "fr": "la confirmation" }, { "fr": "la comparaison" }, { "fr": "le souhait" } ],
+      "cards": [
+        { "ar": "إِنَّ زَيْدًا كَرِيمٌ", "category": 0 },
+        { "ar": "إِنَّ الْعِلْمَ نُورٌ", "category": 0 },
+        { "ar": "كَأَنَّ زَيْدًا الْقَمَرُ", "category": 1 },
+        { "ar": "كَأَنَّ الْعِلْمَ نُورٌ", "category": 1 },
+        { "ar": "لَيْتَ زَيْدًا يَزُورُنَا", "category": 2 },
+        { "ar": "لَيْتَ الشَّبَابَ يَعُودُ", "category": 2 }
+      ],
+      "instruction": "Que dit cette phrase ?",
+      "instructionAr": "مَاذَا تَقُولُ هٰذِهِ الْجُمْلَةُ؟",
+      "explain": "{ar|إِنَّ} confirme ; {ar|كَأَنَّ} compare (« comme ») ; {ar|لَيْتَ} exprime un souhait (« si seulement »)."
+    },
+    {
+      "id": "ajroumiya.l16.grammar-2#7",
+      "type": "order",
+      "fr": "Le sens de inna et de anna est la confirmation.",
+      "answers": [["وَمَعْنَى", "إِنَّ", "وَأَنَّ", "لِلتَّوْكِيدِ"]],
+      "punctuation": ".",
+      "explain": "C'est le début du passage du livre."
+    },
+    {
+      "id": "ajroumiya.l16.grammar-2#8",
+      "type": "true_false",
+      "statement": { "fr": "Le livre donne à {ar|إِنَّ} et à {ar|أَنَّ} deux sens différents." },
+      "answer": false,
+      "explain": "Faux : « le sens de {ar|إِنَّ} et de {ar|أَنَّ} est la confirmation » : le même sens pour les deux."
+    },
+    {
+      "id": "ajroumiya.l16.grammar-2#9",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sens de {ar|لَيْتَ} ?" },
+      "choices": [ { "fr": "le souhait" }, { "fr": "l'espoir" }, { "fr": "la comparaison" } ],
+      "answer": 0,
+      "explain": "{ar|لَيْتَ} exprime le souhait ({ar|التَّمَنِّي}). L'espoir ({ar|التَّرَجِّي}) est le sens de {ar|لَعَلَّ}."
+    },
+    {
+      "id": "ajroumiya.l16.grammar-2#10",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا الْحَرْفُ الَّذِي يُفِيدُ التَّمَنِّيَ؟",
+      "answers": ["لَيْتَ"],
+      "fr": "Quelle particule exprime le souhait ?",
+      "explain": "{ar|لَيْتَ} : « si seulement »."
+    }
+  ]
+}

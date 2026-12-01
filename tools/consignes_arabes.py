@@ -413,6 +413,11 @@ CONSIGNES = {
     "Que dit cette phrase ?": "مَاذَا تَقُولُ هٰذِهِ الْجُمْلَةُ؟",
     "{ar|ظَلَّ} ou {ar|بَاتَ} ?": "أَظَلَّ هٰذَا أَمْ بَاتَ؟",
     "« kāna » incomplet ou complet ?": "هَلِ الْفِعْلُ هُنَا نَاقِصٌ أَمْ تَامٌّ؟",
+    # ---- chapitre 16 d'ajroumiya (inna et ses sœurs)
+    "Touche le nom de {ar|إِنَّ}.": "عَيِّنِ اسْمَ إِنَّ.",
+    "Touche le nom de {ar|لَكِنَّ}.": "عَيِّنِ اسْمَ لَكِنَّ.",
+    "Touche le prédicat de {ar|لَعَلَّ}.": "عَيِّنْ خَبَرَ لَعَلَّ.",
+    "Quelle lettre ?": "أَيُّ حَرْفٍ هٰذَا؟",
 }
 
 # Une consigne dont le terme arabe n'est enseigné qu'à partir d'un chapitre n'est écrite qu'à partir de celui-ci.
