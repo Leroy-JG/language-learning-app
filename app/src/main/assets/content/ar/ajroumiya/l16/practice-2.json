@@ -1,0 +1,84 @@
+{
+  "id": "ajroumiya.l16.practice-2",
+  "type": "grammar",
+  "title": "Les six lettres ensemble",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l16.practice-2#1",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدًا كَرِيمٌ.",
+      "fr": "Certes, Zayd est généreux.",
+      "gaps": [ { "answers": ["إِنَّ"] } ],
+      "options": ["إِنَّ", "لَيْتَ", "لَكِنَّ"],
+      "explain": "Confirmer : {ar|إِنَّ}. {ar|لَيْتَ} souhaiterait et {ar|لَكِنَّ} rectifierait."
+    },
+    {
+      "id": "ajroumiya.l16.practice-2#2",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدًا الْقَمَرُ.",
+      "fr": "Zayd est comme la lune.",
+      "gaps": [ { "answers": ["كَأَنَّ"] } ],
+      "options": ["كَأَنَّ", "لَكِنَّ", "لَعَلَّ"],
+      "explain": "Comparer (« comme ») : {ar|كَأَنَّ}."
+    },
+    {
+      "id": "ajroumiya.l16.practice-2#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle lettre exprime la rectification ?" },
+      "choices": [ { "ar": "لَكِنَّ" }, { "ar": "لَيْتَ" }, { "ar": "لَعَلَّ" } ],
+      "answer": 0,
+      "explain": "{ar|لَكِنَّ} rectifie ({ar|الِاسْتِدْرَاكُ}). {ar|لَيْتَ} exprime le souhait et {ar|لَعَلَّ} l'espoir."
+    },
+    {
+      "id": "ajroumiya.l16.practice-2#4",
+      "type": "spot",
+      "instruction": "Touche l'agent prononcé.",
+      "instructionAr": "عَيِّنِ الْعَامِلَ اللَّفْظِيَّ.",
+      "words": ["كَأَنَّ", "الْعِلْمَ", "نُورٌ."],
+      "answers": [0],
+      "fr": "Le savoir est comme une lumière.",
+      "explain": "{ar|كَأَنَّ} est l'agent prononcé : il met {ar|الْعِلْمَ} à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l16.practice-2#5",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|كَأَنَّ زَيْدًا الْقَمَرُ}, {ar|الْقَمَرُ} est au nominatif." },
+      "answer": true,
+      "explain": "Oui : c'est le prédicat de {ar|كَأَنَّ}, qui reste au nominatif, avec la damma."
+    },
+    {
+      "id": "ajroumiya.l16.practice-2#6",
+      "type": "question",
+      "prompt": { "fr": "Quelle phrase est juste ?" },
+      "choices": [ { "ar": "إِنَّ زَيْدًا كَرِيمٌ" }, { "ar": "إِنَّ زَيْدٌ كَرِيمٌ" }, { "ar": "إِنَّ زَيْدًا كَرِيمًا" } ],
+      "answer": 0,
+      "explain": "Après {ar|إِنَّ}, le nom est à l'accusatif ({ar|زَيْدًا}) et le prédicat reste au nominatif ({ar|كَرِيمٌ})."
+    },
+    {
+      "id": "ajroumiya.l16.practice-2#7",
+      "type": "order",
+      "fr": "Si seulement la jeunesse revenait !",
+      "answers": [["لَيْتَ", "الشَّبَابَ", "يَعُودُ"]],
+      "explain": "{ar|لَيْتَ}, son nom à l'accusatif ({ar|الشَّبَابَ}), puis son prédicat, la phrase verbale {ar|يَعُودُ}."
+    },
+    {
+      "id": "ajroumiya.l16.practice-2#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Il me semble que Zayd est sorti de la classe.",
+      "answers": ["كَأَنَّ زَيْدًا خَرَجَ مِنَ الْفَصْلِ"],
+      "explain": "{ar|كَأَنَّ} exprime ici la supposition : « il me semble que ».",
+      "instruction": "Écris la phrase avec {ar|كَأَنَّ}."
+    },
+    {
+      "id": "ajroumiya.l16.practice-2#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Certes, tu es généreuse (à une femme).",
+      "answers": ["إِنَّكِ كَرِيمَةٌ"],
+      "explain": "« Tu » à une femme : {ar|كِ}, avec la kasra ; le prédicat s'accorde : {ar|كَرِيمَةٌ}."
+    }
+  ]
+}

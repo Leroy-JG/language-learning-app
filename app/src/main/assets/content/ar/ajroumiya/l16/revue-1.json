@@ -1,0 +1,114 @@
+{
+  "id": "ajroumiya.l16.revue-1",
+  "type": "review",
+  "title": "Ce que tu connais déjà",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l16.revue-1#1",
+      "type": "tip",
+      "title": "Rappel : les agents et les six lettres",
+      "blocks": [
+        { "type": "paragraph", "text": "Trois rappels des chapitres précédents, avant le chapitre de {ar|إِنَّ}." },
+        {
+          "type": "rappel",
+          "ar": "الْمَرْفُوعَاتُ سَبْعَةٌ، وَهِيَ: الْفَاعِلُ، وَالْمَفْعُولُ الَّذِي لَمْ يُسَمَّ فَاعِلُهُ، وَالْمُبْتَدَأُ وَخَبَرُهُ، وَاسْمُ كَانَ وَأَخَوَاتِهَا، وَخَبَرُ إِنَّ وَأَخَوَاتِهَا، وَالتَّابِعُ لِلْمَرْفُوعِ، وَهُوَ أَرْبَعَةُ أَشْيَاءَ: النَّعْتُ، وَالْعَطْفُ، وَالتَّوْكِيدُ، وَالْبَدَلُ.",
+          "fr": "Les mots au nominatif sont au nombre de sept : le sujet du verbe, l'objet dont le sujet n'a pas été nommé (le sujet du verbe passif), le sujet de la phrase nominale et son prédicat, le nom de {ar|كَانَ} et de ses sœurs, le prédicat de {ar|إِنَّ} et de ses sœurs, et ce qui suit un mot au nominatif, qui est de quatre sortes : l'adjectif, la coordination, la confirmation et le substitutif."
+        },
+        {
+          "type": "rappel",
+          "ar": "بَابُ الْعَوَامِلِ الدَّاخِلَةِ عَلَى الْمُبْتَدَأِ وَالْخَبَرِ، وَهِيَ ثَلَاثَةُ أَشْيَاءَ: كَانَ وَأَخَوَاتُهَا، وَإِنَّ وَأَخَوَاتُهَا، وَظَنَنْتُ وَأَخَوَاتُهَا.",
+          "fr": "Chapitre des agents qui entrent sur le sujet et le prédicat. Ils sont trois : « kāna » et ses sœurs, « inna » et ses sœurs, et « ẓanantu » et ses sœurs."
+        },
+        {
+          "type": "rappel",
+          "ar": "هِيَ سِتَّةٌ، وَهِيَ: إِنَّ، وَأَنَّ، وَكَأَنَّ، وَلَكِنَّ، وَلَيْتَ، وَلَعَلَّ.",
+          "fr": "Elles sont six : {ar|إِنَّ}, {ar|أَنَّ}, {ar|كَأَنَّ}, {ar|لَكِنَّ}, {ar|لَيْتَ} et {ar|لَعَلَّ}."
+        },
+        {
+          "type": "table",
+          "header": ["La famille", "Le sujet", "Le prédicat"],
+          "rows": [
+            ["{ar|كَانَ وَأَخَوَاتُهَا}", "nominatif", "accusatif"],
+            ["{ar|إِنَّ وَأَخَوَاتُهَا}", "accusatif", "nominatif"],
+            ["{ar|ظَنَّ وَأَخَوَاتُهَا}", "accusatif", "accusatif"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l16.revue-1#2",
+      "type": "true_false",
+      "statement": { "fr": "Après {ar|إِنَّ}, le prédicat reste au nominatif." },
+      "answer": true,
+      "explain": "Oui : {ar|إِنَّ زَيْدًا طَالِبٌ} : {ar|زَيْدًا} (le nom de {ar|إِنَّ}) passe à l'accusatif, {ar|طَالِبٌ} (son prédicat) reste au nominatif."
+    },
+    {
+      "id": "ajroumiya.l16.revue-1#3",
+      "type": "sort",
+      "categories": [
+        { "fr": "sujet au nominatif, prédicat à l'accusatif" },
+        { "fr": "sujet à l'accusatif, prédicat au nominatif" },
+        { "fr": "les deux à l'accusatif" }
+      ],
+      "cards": [
+        { "ar": "كَانَ زَيْدٌ عَالِمًا", "category": 0 },
+        { "ar": "لَيْسَ الطَّالِبُ نَاجِحًا", "category": 0 },
+        { "ar": "كَأَنَّ زَيْدًا عَالِمٌ", "category": 1 },
+        { "ar": "لَكِنَّ الْجَوَّ بَارِدٌ", "category": 1 },
+        { "ar": "لَعَلَّ زَيْدًا نَاجِحٌ", "category": 1 },
+        { "ar": "أَظُنُّ زَيْدًا عَالِمًا", "category": 2 }
+      ],
+      "instruction": "Que fait cet agent ?",
+      "instructionAr": "مَاذَا يَفْعَلُ هٰذَا الْعَامِلُ؟",
+      "explain": "{ar|كَانَ} et {ar|لَيْسَ} : sujet au nominatif, prédicat à l'accusatif. {ar|كَأَنَّ}, {ar|لَكِنَّ} et {ar|لَعَلَّ} : sujet à l'accusatif, prédicat au nominatif. {ar|أَظُنُّ} : les deux à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l16.revue-1#4",
+      "type": "spot",
+      "instruction": "Touche le nom de {ar|إِنَّ}.",
+      "instructionAr": "عَيِّنِ اسْمَ إِنَّ.",
+      "words": ["إِنَّ", "الطَّالِبَ", "نَاجِحٌ."],
+      "answers": [1],
+      "fr": "Certes, l'étudiant réussit.",
+      "explain": "Le nom de {ar|إِنَّ} est {ar|الطَّالِبَ}, à l'accusatif. {ar|نَاجِحٌ} est son prédicat, au nominatif."
+    },
+    {
+      "id": "ajroumiya.l16.revue-1#5",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "إِنَّ {0} نَاجِحٌ.",
+      "answers": ["الطَّالِبَ"],
+      "fr": "Certes, l'étudiant réussit.",
+      "harakat": true,
+      "instruction": "Écris le nom à l'accusatif.",
+      "explain": "Après {ar|إِنَّ}, le nom passe à l'accusatif : {ar|الطَّالِبَ}, avec la fatha."
+    },
+    {
+      "id": "ajroumiya.l16.revue-1#6",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدًا عَالِمٌ.",
+      "fr": "Certes, Zayd est savant.",
+      "gaps": [ { "answers": ["إِنَّ"] } ],
+      "options": ["إِنَّ", "كَانَ", "لَيْسَ"],
+      "explain": "Le nom à l'accusatif ({ar|زَيْدًا}) et le prédicat au nominatif ({ar|عَالِمٌ}) : c'est la construction de {ar|إِنَّ}. Après {ar|كَانَ} et {ar|لَيْسَ}, c'est le prédicat qui passe à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l16.revue-1#7",
+      "type": "order",
+      "fr": "Certes, le savoir est une lumière.",
+      "answers": [["إِنَّ", "الْعِلْمَ", "نُورٌ"]],
+      "punctuation": ".",
+      "explain": "{ar|إِنَّ}, puis son nom à l'accusatif ({ar|الْعِلْمَ}), puis son prédicat au nominatif ({ar|نُورٌ})."
+    },
+    {
+      "id": "ajroumiya.l16.revue-1#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Certes, Zayd est savant.",
+      "answers": ["إِنَّ زَيْدًا عَالِمٌ"],
+      "explain": "Après {ar|إِنَّ}, le nom est à l'accusatif ({ar|زَيْدًا}) et le prédicat au nominatif ({ar|عَالِمٌ})."
+    }
+  ]
+}

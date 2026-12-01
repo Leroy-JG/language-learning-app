@@ -1,0 +1,151 @@
+{
+  "id": "ajroumiya.l16.grammar-4",
+  "type": "grammar",
+  "title": "lākinna et kaʾanna : rectifier et comparer",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l16.grammar-4#1",
+      "type": "tip",
+      "title": "{ar|لَكِنَّ} : la rectification",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "لَكِنَّ: تُفِيدُ الِاسْتِدْرَاكَ.",
+          "fr": "{ar|لَكِنَّ} exprime la rectification."
+        },
+        {
+          "type": "resume",
+          "ar": "وَمَعْنَى الِاسْتِدْرَاكِ: هُوَ مُخَالَفَةُ حُكْمِ مَا بَعْدَ لَكِنَّ لِحُكْمِ مَا قَبْلَهَا، فَلَا بُدَّ أَنْ يَسْبِقَهَا كَلَامٌ لَهُ صِلَةٌ مَعْنَوِيَّةٌ بِمَا بَعْدَهَا.",
+          "fr": "La rectification, c'est que ce qui suit {ar|لَكِنَّ} va à l'inverse de ce qui précède : il faut donc qu'une phrase la précède, avec un lien de sens avec ce qui la suit."
+        },
+        {
+          "type": "table",
+          "header": ["Exemple du professeur", "Sens"],
+          "rows": [
+            ["{ar|زَيْدٌ غَنِيٌّ لَكِنَّهُ بَخِيلٌ}", "Zayd est riche, mais il est avare"],
+            ["{ar|الشَّمْسُ مُشْرِقَةٌ لَكِنَّ الْجَوَّ بَارِدٌ}", "Le soleil brille, mais le temps est froid"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans le premier exemple, le nom de {ar|لَكِنَّ} est le pronom collé {ar|هُ}. {ar|مُشْرِقَةٌ} veut dire « qui brille »."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "{ar|لَكِنَّ} (avec une shadda) agit comme {ar|إِنَّ}. Ne la confonds pas avec {ar|لٰكِنْ} (« mais », sans shadda) qui n'agit pas d'ordinaire."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l16.grammar-4#2",
+      "type": "true_false",
+      "statement": { "fr": "On peut commencer un discours par {ar|لَكِنَّ}." },
+      "answer": false,
+      "explain": "Faux : une phrase doit la précéder, car elle rectifie ce qui vient d'être dit (« il faut qu'une phrase la précède »)."
+    },
+    {
+      "id": "ajroumiya.l16.grammar-4#3",
+      "type": "spot",
+      "instruction": "Touche le nom de {ar|لَكِنَّ}.",
+      "instructionAr": "عَيِّنِ اسْمَ لَكِنَّ.",
+      "words": ["الشَّمْسُ", "مُشْرِقَةٌ", "لَكِنَّ", "الْجَوَّ", "بَارِدٌ."],
+      "answers": [3],
+      "fr": "Le soleil brille, mais le temps est froid.",
+      "explain": "Le nom de {ar|لَكِنَّ} est {ar|الْجَوَّ}, à l'accusatif ; son prédicat est {ar|بَارِدٌ}."
+    },
+    {
+      "id": "ajroumiya.l16.grammar-4#4",
+      "type": "fill_gap",
+      "sentence": "زَيْدٌ غَنِيٌّ {0} بَخِيلٌ.",
+      "fr": "Zayd est riche, mais il est avare.",
+      "gaps": [ { "answers": ["لَكِنَّهُ"] } ],
+      "options": ["لَكِنَّهُ", "لَكِنَّهَا", "لَكِنَّكَ"],
+      "explain": "« Il » (Zayd) : le pronom collé {ar|هُ}, qui est le nom de {ar|لَكِنَّ}."
+    },
+    {
+      "id": "ajroumiya.l16.grammar-4#5",
+      "type": "tip",
+      "title": "{ar|كَأَنَّ} : la comparaison",
+      "blocks": [
+        { "type": "resume", "ar": "كَأَنَّ: تُفِيدُ التَّشْبِيهَ.", "fr": "{ar|كَأَنَّ} exprime la comparaison." },
+        {
+          "type": "resume",
+          "ar": "وَمَعْنَى التَّشْبِيهِ: هُوَ مُشَابَهَةُ الِاسْمِ بِالْخَبَرِ فِيمَا اشْتَهَرَ بِهِ هٰذَا الْخَبَرُ.",
+          "fr": "La comparaison, c'est que le nom ressemble au prédicat dans ce pour quoi ce prédicat est connu."
+        },
+        {
+          "type": "table",
+          "header": ["Exemple du professeur", "Sens"],
+          "rows": [
+            ["{ar|كَأَنَّ زَيْدًا الْقَمَرُ}", "Zayd est comme la lune"],
+            ["{ar|كَأَنَّهُمْ خُشُبٌ مُسَنَّدَةٌ}", "Ils sont comme des morceaux de bois appuyés (63:4)"]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "وَقَدْ تَأْتِي كَأَنَّ لِإِفَادَةِ الظَّنِّ. مِثَالٌ: كَأَنَّ زَيْدًا خَرَجَ مِنَ الْفَصْلِ.",
+          "fr": "{ar|كَأَنَّ} peut aussi exprimer la supposition : {ar|كَأَنَّ زَيْدًا خَرَجَ مِنَ الْفَصْلِ} (il me semble que Zayd est sorti de la classe)."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|كَأَنَّ} se décompose en {ar|كَ} (« comme ») et {ar|أَنَّ}. Dans {ar|كَأَنَّهُمْ}, le pronom collé {ar|هُمْ} est le nom de {ar|كَأَنَّ}."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "En général, quand le prédicat est un nom ordinaire (la lune, des morceaux de bois), c'est la comparaison ; quand c'est un verbe, c'est plutôt la supposition."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l16.grammar-4#6",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|كَأَنَّ زَيْدًا خَرَجَ مِنَ الْفَصْلِ} ?" },
+      "choices": [
+        { "fr": "il me semble que Zayd est sorti de la classe" },
+        { "fr": "Zayd ressemble à la classe" },
+        { "fr": "si seulement Zayd sortait de la classe" }
+      ],
+      "answer": 0,
+      "explain": "Ici, avec un prédicat verbal, {ar|كَأَنَّ} exprime la supposition ({ar|الظَّنُّ}) : on ne compare pas Zayd à une chose."
+    },
+    {
+      "id": "ajroumiya.l16.grammar-4#7",
+      "type": "sort",
+      "categories": [ { "fr": "la confirmation" }, { "fr": "la rectification" }, { "fr": "la comparaison" } ],
+      "cards": [
+        { "ar": "إِنَّ الطَّالِبَ مُجْتَهِدٌ", "category": 0 },
+        { "ar": "إِنَّ عَمْرًا غَنِيٌّ", "category": 0 },
+        { "ar": "الطَّالِبُ ذَكِيٌّ لَكِنَّهُ كَسْلَانُ", "category": 1 },
+        { "ar": "الْجَوُّ جَمِيلٌ لَكِنَّهُ بَارِدٌ", "category": 1 },
+        { "ar": "كَأَنَّ زَيْدًا الْقَمَرُ", "category": 2 },
+        { "ar": "كَأَنَّ الْعِلْمَ نُورٌ", "category": 2 }
+      ],
+      "instruction": "Que dit cette phrase ?",
+      "instructionAr": "مَاذَا تَقُولُ هٰذِهِ الْجُمْلَةُ؟",
+      "explain": "{ar|إِنَّ} confirme ; {ar|لَكِنَّ} rectifie (« mais ») ; {ar|كَأَنَّ} compare (« comme »)."
+    },
+    {
+      "id": "ajroumiya.l16.grammar-4#8",
+      "type": "order",
+      "fr": "Le temps est beau, mais il est froid.",
+      "answers": [["الْجَوُّ", "جَمِيلٌ", "لَكِنَّهُ", "بَارِدٌ"]],
+      "punctuation": ".",
+      "explain": "Une phrase d'abord ({ar|الْجَوُّ جَمِيلٌ}), puis {ar|لَكِنَّهُ} et son prédicat."
+    },
+    {
+      "id": "ajroumiya.l16.grammar-4#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd est comme la lune.",
+      "answers": ["كَأَنَّ زَيْدًا الْقَمَرُ"],
+      "explain": "{ar|كَأَنَّ} + son nom à l'accusatif ({ar|زَيْدًا}) + son prédicat au nominatif ({ar|الْقَمَرُ}).",
+      "instruction": "Écris la phrase avec {ar|كَأَنَّ}."
+    }
+  ]
+}

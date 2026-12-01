@@ -1,0 +1,377 @@
+{
+  "id": "ajroumiya.l16.practice-1",
+  "type": "grammar",
+  "title": "Analyser les lettres",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l16.practice-1#1",
+      "type": "analysis",
+      "words": ["كَأَنَّ", "زَيْدًا", "الْقَمَرُ"],
+      "fr": "Zayd est comme la lune.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "نَوْعُ الْكَلِمَةِ", "fr": "la sorte de mot" },
+              "choices": [
+                { "ar": "حَرْفٌ نَاسِخٌ", "fr": "particule abrogeante" },
+                { "ar": "فِعْلٌ نَاسِخٌ", "fr": "verbe abrogeant" },
+                { "ar": "حَرْفُ جَرٍّ", "fr": "préposition" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ", "fr": "invariable" },
+                { "ar": "مَرْفُوعٌ", "fr": "au nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "à l'accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا", "fr": "sur quoi" },
+              "choices": [
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "الضَّمِّ", "fr": "la damma" },
+                { "ar": "السُّكُونِ", "fr": "le sukūn" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            }
+          ],
+          "fr": "{ar|كَأَنَّ} : particule abrogeante, invariable, sur la fatha."
+        },
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمُ كَأَنَّ", "fr": "nom de {ar|كَأَنَّ} (son sujet)" },
+                { "ar": "خَبَرُ كَأَنَّ", "fr": "prédicat de {ar|كَأَنَّ}" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|زَيْدًا} : nom de {ar|كَأَنَّ}, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        },
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "خَبَرُ كَأَنَّ", "fr": "prédicat de {ar|كَأَنَّ}" },
+                { "ar": "اِسْمُ كَأَنَّ", "fr": "nom de {ar|كَأَنَّ} (son sujet)" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْقَمَرُ} : prédicat de {ar|كَأَنَّ}, au nominatif ; la marque de son nominatif est la damma apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l16.practice-1#2",
+      "type": "spot",
+      "instruction": "Touche le prédicat de {ar|لَعَلَّ}.",
+      "instructionAr": "عَيِّنْ خَبَرَ لَعَلَّ.",
+      "words": ["لَعَلَّ", "الْعَدُوَّ", "قَرِيبٌ", "مِنَّا."],
+      "answers": [2],
+      "fr": "Je crains que l'ennemi ne soit proche de nous.",
+      "explain": "Le prédicat de {ar|لَعَلَّ} est {ar|قَرِيبٌ}, au nominatif. {ar|مِنَّا} le complète."
+    },
+    {
+      "id": "ajroumiya.l16.practice-1#3",
+      "type": "analysis",
+      "words": ["لَيْتَ", "زَيْدًا", "يَزُورُنَا"],
+      "fr": "Si seulement Zayd nous rendait visite !",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "نَوْعُ الْكَلِمَةِ", "fr": "la sorte de mot" },
+              "choices": [
+                { "ar": "حَرْفٌ نَاسِخٌ", "fr": "particule abrogeante" },
+                { "ar": "فِعْلٌ نَاسِخٌ", "fr": "verbe abrogeant" },
+                { "ar": "حَرْفُ جَرٍّ", "fr": "préposition" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ", "fr": "invariable" },
+                { "ar": "مَرْفُوعٌ", "fr": "au nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "à l'accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا", "fr": "sur quoi" },
+              "choices": [
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "الضَّمِّ", "fr": "la damma" },
+                { "ar": "السُّكُونِ", "fr": "le sukūn" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            }
+          ],
+          "fr": "{ar|لَيْتَ} : particule abrogeante, invariable, sur la fatha."
+        },
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمُ لَيْتَ", "fr": "nom de {ar|لَيْتَ} (son sujet)" },
+                { "ar": "خَبَرُ لَيْتَ", "fr": "prédicat de {ar|لَيْتَ}" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|زَيْدًا} : nom de {ar|لَيْتَ}, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l16.practice-1#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|لَيْتَ زَيْدًا يَزُورُنَا}, quel est le prédicat de {ar|لَيْتَ} ?" },
+      "choices": [
+        { "fr": "la phrase verbale {ar|يَزُورُنَا}" },
+        { "fr": "le mot {ar|زَيْدًا}" },
+        { "fr": "la particule {ar|لَيْتَ}" }
+      ],
+      "answer": 0,
+      "explain": "Le prédicat est la phrase verbale {ar|يَزُورُنَا} (un verbe avec son sujet caché « il »). Elle est « à la place du nominatif »."
+    },
+    {
+      "id": "ajroumiya.l16.practice-1#5",
+      "type": "analysis",
+      "words": ["الشَّمْسُ", "مُشْرِقَةٌ", "لَكِنَّ", "الْجَوَّ", "بَارِدٌ"],
+      "fr": "Le soleil brille, mais le temps est froid.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "نَوْعُ الْكَلِمَةِ", "fr": "la sorte de mot" },
+              "choices": [
+                { "ar": "حَرْفٌ نَاسِخٌ", "fr": "particule abrogeante" },
+                { "ar": "فِعْلٌ نَاسِخٌ", "fr": "verbe abrogeant" },
+                { "ar": "حَرْفُ جَرٍّ", "fr": "préposition" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ", "fr": "invariable" },
+                { "ar": "مَرْفُوعٌ", "fr": "au nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "à l'accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا", "fr": "sur quoi" },
+              "choices": [
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "الضَّمِّ", "fr": "la damma" },
+                { "ar": "السُّكُونِ", "fr": "le sukūn" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            }
+          ],
+          "fr": "{ar|لَكِنَّ} : particule abrogeante, invariable, sur la fatha."
+        },
+        {
+          "word": 3,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمُ لَكِنَّ", "fr": "nom de {ar|لَكِنَّ} (son sujet)" },
+                { "ar": "خَبَرُ لَكِنَّ", "fr": "prédicat de {ar|لَكِنَّ}" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْجَوَّ} : nom de {ar|لَكِنَّ}, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        },
+        {
+          "word": 4,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "خَبَرُ لَكِنَّ", "fr": "prédicat de {ar|لَكِنَّ}" },
+                { "ar": "اِسْمُ لَكِنَّ", "fr": "nom de {ar|لَكِنَّ} (son sujet)" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|بَارِدٌ} : prédicat de {ar|لَكِنَّ}, au nominatif ; la marque de son nominatif est la damma apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l16.practice-1#6",
+      "type": "fill_gap",
+      "sentence": "حَامِدٌ ذَكِيٌّ {0} كَسْلَانُ.",
+      "fr": "Ḥāmid est intelligent, mais il est paresseux.",
+      "gaps": [ { "answers": ["لَكِنَّهُ"] } ],
+      "options": ["لَكِنَّهُ", "كَأَنَّهُ", "لَيْتَهُ"],
+      "explain": "Rectifier (« mais ») : {ar|لَكِنَّهُ}. {ar|كَأَنَّهُ} compare et {ar|لَيْتَهُ} souhaite."
+    },
+    {
+      "id": "ajroumiya.l16.practice-1#7",
+      "type": "order",
+      "fr": "Je crains que l'ennemi ne soit proche de nous.",
+      "answers": [["لَعَلَّ", "الْعَدُوَّ", "قَرِيبٌ", "مِنَّا"]],
+      "punctuation": ".",
+      "explain": "{ar|لَعَلَّ}, son nom {ar|الْعَدُوَّ}, son prédicat {ar|قَرِيبٌ}, puis {ar|مِنَّا}."
+    },
+    {
+      "id": "ajroumiya.l16.practice-1#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Si seulement ʿAmr nous rendait visite !",
+      "answers": ["لَيْتَ عَمْرًا يَزُورُنَا"],
+      "explain": "{ar|لَيْتَ} + son nom à l'accusatif ({ar|عَمْرًا}) + {ar|يَزُورُنَا}."
+    }
+  ]
+}

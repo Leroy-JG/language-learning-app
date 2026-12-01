@@ -1,0 +1,290 @@
+{
+  "id": "ajroumiya.l16.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l16.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Que fait {ar|إِنَّ} ?" },
+      "choices": [
+        { "fr": "elle met le sujet à l'accusatif et laisse le prédicat au nominatif" },
+        { "fr": "elle met le sujet au nominatif et le prédicat à l'accusatif" },
+        { "fr": "elle met le sujet et le prédicat à l'accusatif" }
+      ],
+      "answer": 0,
+      "explain": "{ar|إِنَّ زَيْدًا عَالِمٌ} : {ar|زَيْدًا} est son nom, à l'accusatif ; {ar|عَالِمٌ} est son prédicat, au nominatif."
+    },
+    {
+      "id": "ajroumiya.l16.quiz#2",
+      "type": "analysis",
+      "words": ["لَيْتَ", "الشَّبَابَ", "يَعُودُ"],
+      "fr": "Si seulement la jeunesse revenait !",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "نَوْعُ الْكَلِمَةِ", "fr": "la sorte de mot" },
+              "choices": [
+                { "ar": "حَرْفٌ نَاسِخٌ", "fr": "particule abrogeante" },
+                { "ar": "فِعْلٌ نَاسِخٌ", "fr": "verbe abrogeant" },
+                { "ar": "حَرْفُ جَرٍّ", "fr": "préposition" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ", "fr": "invariable" },
+                { "ar": "مَرْفُوعٌ", "fr": "au nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "à l'accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا", "fr": "sur quoi" },
+              "choices": [
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "الضَّمِّ", "fr": "la damma" },
+                { "ar": "السُّكُونِ", "fr": "le sukūn" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            }
+          ],
+          "fr": "{ar|لَيْتَ} : particule abrogeante, invariable, sur la fatha."
+        },
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمُ لَيْتَ", "fr": "nom de {ar|لَيْتَ} (son sujet)" },
+                { "ar": "خَبَرُ لَيْتَ", "fr": "prédicat de {ar|لَيْتَ}" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الشَّبَابَ} : nom de {ar|لَيْتَ}, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l16.quiz#3",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدًا يَزُورُنَا.",
+      "fr": "J'espère que Zayd nous rendra visite.",
+      "gaps": [ { "answers": ["لَعَلَّ"] } ],
+      "options": ["لَعَلَّ", "لَيْتَ", "إِنَّ"],
+      "explain": "Une chose aimée et possible : l'espoir, {ar|لَعَلَّ}. {ar|لَيْتَ} dirait « si seulement ». {ar|إِنَّ} confirmerait."
+    },
+    {
+      "id": "ajroumiya.l16.quiz#4",
+      "type": "true_false",
+      "statement": { "fr": "Les lettres de la famille de {ar|إِنَّ} sont sept." },
+      "answer": false,
+      "explain": "Faux : elles sont six : {ar|إِنَّ}, {ar|أَنَّ}, {ar|لَكِنَّ}, {ar|كَأَنَّ}, {ar|لَيْتَ} et {ar|لَعَلَّ}."
+    },
+    {
+      "id": "ajroumiya.l16.quiz#5",
+      "type": "sort",
+      "categories": [ { "ar": "لَيْتَ" }, { "ar": "لَعَلَّ" }, { "ar": "كَأَنَّ" } ],
+      "cards": [
+        { "fr": "Si seulement la jeunesse revenait !", "category": 0 },
+        { "fr": "Si seulement ʿAmr nous rendait visite !", "category": 0 },
+        { "fr": "J'espère que Zayd nous rendra visite.", "category": 1 },
+        { "fr": "Je crains que l'ennemi ne soit proche de nous.", "category": 1 },
+        { "fr": "Zayd est comme la lune.", "category": 2 },
+        { "fr": "Le savoir est comme une lumière.", "category": 2 }
+      ],
+      "instruction": "Quelle lettre ?",
+      "instructionAr": "أَيُّ حَرْفٍ هٰذَا؟",
+      "explain": "Le souhait : {ar|لَيْتَ}. L'espoir ou l'attente : {ar|لَعَلَّ}. La comparaison : {ar|كَأَنَّ}."
+    },
+    {
+      "id": "ajroumiya.l16.quiz#6",
+      "type": "spot",
+      "instruction": "Touche le nom de {ar|لَكِنَّ}.",
+      "instructionAr": "عَيِّنِ اسْمَ لَكِنَّ.",
+      "words": ["الطَّالِبُ", "ذَكِيٌّ", "لَكِنَّ", "الدَّرْسَ", "صَعْبٌ."],
+      "answers": [3],
+      "fr": "L'étudiant est intelligent, mais la leçon est difficile.",
+      "explain": "Le nom de {ar|لَكِنَّ} est {ar|الدَّرْسَ}, à l'accusatif ; son prédicat est {ar|صَعْبٌ}."
+    },
+    {
+      "id": "ajroumiya.l16.quiz#7",
+      "type": "question",
+      "prompt": { "fr": "Quel pronom isolé est caché dans {ar|لَعَلَّكُنَّ} ?" },
+      "choices": [ { "ar": "أَنْتُنَّ" }, { "ar": "أَنْتُمْ" }, { "ar": "هُنَّ" } ],
+      "answer": 0,
+      "explain": "{ar|كُنَّ} est le pronom collé de {ar|أَنْتُنَّ} (vous, plusieurs femmes)."
+    },
+    {
+      "id": "ajroumiya.l16.quiz#8",
+      "type": "true_false",
+      "statement": { "fr": "Après {ar|إِنَّ}, on peut mettre le pronom isolé {ar|هُوَ} comme nom." },
+      "answer": false,
+      "explain": "Faux : le nom de {ar|إِنَّ}, s'il est un pronom, est un pronom collé : {ar|إِنَّهُ}."
+    },
+    {
+      "id": "ajroumiya.l16.quiz#9",
+      "type": "order",
+      "fr": "Et laʿalla est pour l'espoir et l'attente.",
+      "answers": [["وَلَعَلَّ", "لِلتَّرَجِّي", "وَالتَّوَقُّعِ"]],
+      "punctuation": ".",
+      "explain": "C'est la fin du passage du livre sur le sens des six lettres."
+    },
+    {
+      "id": "ajroumiya.l16.quiz#10",
+      "type": "question",
+      "prompt": { "fr": "Dans quel cas faut-il {ar|إِنَّ} et non {ar|أَنَّ} ?" },
+      "choices": [
+        { "fr": "au début de la phrase" },
+        { "fr": "après la préposition {ar|لِ}" },
+        { "fr": "à la fin de la phrase" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur donne le début de la phrase, le début de la proposition relative et l'après-{ar|قَالَ}. Après une préposition, on a {ar|أَنَّ} ({ar|لِأَنَّهُ})."
+    },
+    {
+      "id": "ajroumiya.l16.quiz#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd est riche, mais il est avare.",
+      "answers": ["زَيْدٌ غَنِيٌّ لَكِنَّهُ بَخِيلٌ", "زَيْدٌ غَنِيٌّ وَلَكِنَّهُ بَخِيلٌ"],
+      "explain": "{ar|لَكِنَّهُ} : {ar|لَكِنَّ} + le pronom collé {ar|هُ} (Zayd), son nom.",
+      "instruction": "Écris la phrase avec {ar|لَكِنَّ}."
+    },
+    {
+      "id": "ajroumiya.l16.quiz#12",
+      "type": "analysis",
+      "words": ["إِنَّ", "عَمْرًا", "كَرِيمٌ"],
+      "fr": "Certes, ʿAmr est généreux.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمُ إِنَّ", "fr": "nom de {ar|إِنَّ} (son sujet)" },
+                { "ar": "خَبَرُ إِنَّ", "fr": "prédicat de {ar|إِنَّ}" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|عَمْرًا} : nom de {ar|إِنَّ}, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        },
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "خَبَرُ إِنَّ", "fr": "prédicat de {ar|إِنَّ}" },
+                { "ar": "اِسْمُ إِنَّ", "fr": "nom de {ar|إِنَّ} (son sujet)" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|كَرِيمٌ} : prédicat de {ar|إِنَّ}, au nominatif ; la marque de son nominatif est la damma apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l16.quiz#13",
+      "type": "fill_gap",
+      "sentence": "{0} طَالِبٌ.",
+      "fr": "Certes, je suis étudiant.",
+      "gaps": [ { "answers": ["إِنِّي"] } ],
+      "options": ["إِنِّي", "إِنَّهُ", "إِنَّكَ"],
+      "explain": "« Je » : le pronom collé {ar|ي} : {ar|إِنِّي}."
+    },
+    {
+      "id": "ajroumiya.l16.quiz#14",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'espère qu'elle est généreuse.",
+      "answers": ["لَعَلَّهَا كَرِيمَةٌ"],
+      "explain": "« Elle » : {ar|هَا}, collé à {ar|لَعَلَّ} ; le prédicat s'accorde : {ar|كَرِيمَةٌ}."
+    }
+  ]
+}

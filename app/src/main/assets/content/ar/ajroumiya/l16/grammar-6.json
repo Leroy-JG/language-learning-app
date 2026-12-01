@@ -1,0 +1,141 @@
+{
+  "id": "ajroumiya.l16.grammar-6",
+  "type": "grammar",
+  "title": "Quand le nom est un pronom",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l16.grammar-6#1",
+      "type": "tip",
+      "title": "Un pronom collé, jamais un pronom isolé",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "إِذَا كَانَ اسْمُ إِنَّ ضَمِيرًا فَلَا يَكُونُ إِلَّا ضَمِيرًا مُتَّصِلًا لِلنَّصْبِ.",
+          "fr": "Si le nom de {ar|إِنَّ} est un pronom, ce ne peut être qu'un pronom collé de l'accusatif."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "أَنْتَ كَرِيمٌ.", "fr": "Tu es généreux." },
+              "to": { "ar": "إِنَّكَ كَرِيمٌ.", "fr": "Certes, tu es généreux." }
+            },
+            {
+              "from": { "ar": "هُوَ أَخِي.", "fr": "Il est mon frère." },
+              "to": { "ar": "إِنَّهُ أَخِي.", "fr": "Certes, il est mon frère." }
+            },
+            {
+              "from": { "ar": "نَحْنُ طُلَّابٌ.", "fr": "Nous sommes étudiants." },
+              "to": { "ar": "إِنَّنَا طُلَّابٌ.", "fr": "Certes, nous sommes étudiants." }
+            },
+            {
+              "from": { "ar": "أَنَا طَالِبٌ.", "fr": "Je suis étudiant." },
+              "to": { "ar": "إِنِّي طَالِبٌ.", "fr": "Certes, je suis étudiant." }
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Pour « nous » et « je », il y a deux formes : {ar|إِنَّنَا} ou {ar|إِنَّا}, {ar|إِنِّي} ou {ar|إِنَّنِي}."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l16.grammar-6#2",
+      "type": "tip",
+      "title": "Les douze pronoms avec {ar|إِنَّ} et {ar|لَعَلَّ}",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Le pronom isolé", "Avec {ar|إِنَّ}", "Avec {ar|لَعَلَّ}"],
+          "rows": [
+            ["{ar|أَنَا}", "{ar|إِنِّي} ou {ar|إِنَّنِي}", "{ar|لَعَلِّي} ou {ar|لَعَلَّنِي}"],
+            ["{ar|نَحْنُ}", "{ar|إِنَّنَا} ou {ar|إِنَّا}", "{ar|لَعَلَّنَا}"],
+            ["{ar|أَنْتَ}", "{ar|إِنَّكَ}", "{ar|لَعَلَّكَ}"],
+            ["{ar|أَنْتِ}", "{ar|إِنَّكِ}", "{ar|لَعَلَّكِ}"],
+            ["{ar|أَنْتُمَا}", "{ar|إِنَّكُمَا}", "{ar|لَعَلَّكُمَا}"],
+            ["{ar|أَنْتُمْ}", "{ar|إِنَّكُمْ}", "{ar|لَعَلَّكُمْ}"],
+            ["{ar|أَنْتُنَّ}", "{ar|إِنَّكُنَّ}", "{ar|لَعَلَّكُنَّ}"],
+            ["{ar|هُوَ}", "{ar|إِنَّهُ}", "{ar|لَعَلَّهُ}"],
+            ["{ar|هِيَ}", "{ar|إِنَّهَا}", "{ar|لَعَلَّهَا}"],
+            ["{ar|هُمَا}", "{ar|إِنَّهُمَا}", "{ar|لَعَلَّهُمَا}"],
+            ["{ar|هُمْ}", "{ar|إِنَّهُمْ}", "{ar|لَعَلَّهُمْ}"],
+            ["{ar|هُنَّ}", "{ar|إِنَّهُنَّ}", "{ar|لَعَلَّهُنَّ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Les autres lettres se collent de la même façon : {ar|أَنَّهُ}, {ar|لَكِنَّهُ}, {ar|كَأَنَّهُ}, {ar|لَيْتَهُ}. Avec « moi », la lettre prend la kasra ({ar|لَكِنِّي}, {ar|كَأَنِّي}) ; avec {ar|لَيْتَ}, on met d'ordinaire le {ar|ن} de protection : {ar|لَيْتَنِي} ({ar|لَيْتِي} est rare). Le pronom collé garde sa forme : il est invariable, « à la place de l'accusatif » (analyse de la place, chapitre 3)."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l16.grammar-6#3",
+      "type": "true_false",
+      "statement": { "fr": "On peut dire {ar|إِنَّ أَنْتَ كَرِيمٌ}." },
+      "answer": false,
+      "explain": "Faux : après {ar|إِنَّ}, le nom, s'il est un pronom, est un pronom collé : {ar|إِنَّكَ كَرِيمٌ}. Le pronom isolé du nominatif ({ar|أَنْتَ}) ne s'emploie pas ici."
+    },
+    {
+      "id": "ajroumiya.l16.grammar-6#4",
+      "type": "question",
+      "prompt": { "fr": "Quel pronom isolé est caché dans {ar|إِنَّكُمَا} ?" },
+      "choices": [ { "ar": "أَنْتُمَا" }, { "ar": "أَنْتُمْ" }, { "ar": "هُمَا" } ],
+      "answer": 0,
+      "explain": "{ar|كُمَا} est le pronom collé de {ar|أَنْتُمَا} (vous deux). {ar|أَنْتُمْ} donnerait {ar|إِنَّكُمْ} et {ar|هُمَا} donnerait {ar|إِنَّهُمَا}."
+    },
+    {
+      "id": "ajroumiya.l16.grammar-6#5",
+      "type": "fill_gap",
+      "sentence": "{0} كَرِيمٌ.",
+      "fr": "Certes, tu es généreux (à un homme).",
+      "gaps": [ { "answers": ["إِنَّكَ"] } ],
+      "options": ["إِنَّكَ", "إِنَّهُ", "إِنَّكُمْ"],
+      "explain": "« Tu » à un homme : {ar|أَنْتَ} devient le pronom collé {ar|كَ} : {ar|إِنَّكَ}."
+    },
+    {
+      "id": "ajroumiya.l16.grammar-6#6",
+      "type": "fill_gap",
+      "sentence": "{0} حَاضِرُونَ.",
+      "fr": "J'espère qu'ils sont présents.",
+      "gaps": [ { "answers": ["لَعَلَّهُمْ"] } ],
+      "options": ["لَعَلَّهُمْ", "لَعَلَّهُنَّ", "لَعَلَّكُمْ"],
+      "explain": "« Ils » : {ar|هُمْ}, collé à {ar|لَعَلَّ} ; le prédicat {ar|حَاضِرُونَ} est un pluriel masculin."
+    },
+    {
+      "id": "ajroumiya.l16.grammar-6#7",
+      "type": "sort",
+      "categories": [ { "fr": "je / nous" }, { "fr": "tu / vous" }, { "fr": "il / elle / ils / elles" } ],
+      "cards": [
+        { "ar": "لَيْتَنِي", "category": 0 },
+        { "ar": "كَأَنَّنَا", "category": 0 },
+        { "ar": "لَكِنَّكَ", "category": 1 },
+        { "ar": "لَيْتَكُمْ", "category": 1 },
+        { "ar": "لَكِنَّهُ", "category": 2 },
+        { "ar": "كَأَنَّهُنَّ", "category": 2 }
+      ],
+      "instruction": "De qui parle-t-on ?",
+      "explain": "{ar|ي} (avec son {ar|ن} de protection) et {ar|نَا} parlent de soi ; {ar|كَ} et {ar|كُمْ} s'adressent à quelqu'un ; {ar|هُ} et {ar|هُنَّ} parlent d'une autre personne."
+    },
+    {
+      "id": "ajroumiya.l16.grammar-6#8",
+      "type": "order",
+      "fr": "Certes, tu es généreux (à un homme).",
+      "answers": [["إِنَّكَ", "كَرِيمٌ"]],
+      "punctuation": ".",
+      "explain": "{ar|إِنَّكَ} (« certes, tu ») puis le prédicat {ar|كَرِيمٌ}."
+    },
+    {
+      "id": "ajroumiya.l16.grammar-6#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Certes, je suis étudiant.",
+      "answers": ["إِنِّي طَالِبٌ", "إِنَّنِي طَالِبٌ"],
+      "explain": "« Je » : le pronom collé {ar|ي} ; {ar|إِنِّي} ou {ar|إِنَّنِي} sont justes."
+    }
+  ]
+}

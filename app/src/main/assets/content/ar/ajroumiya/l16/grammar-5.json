@@ -1,0 +1,136 @@
+{
+  "id": "ajroumiya.l16.grammar-5",
+  "type": "grammar",
+  "title": "layta et laʿalla : souhaiter et espérer",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l16.grammar-5#1",
+      "type": "tip",
+      "title": "{ar|لَيْتَ} : le souhait",
+      "blocks": [
+        { "type": "resume", "ar": "لَيْتَ: تُفِيدُ التَّمَنِّيَ.", "fr": "{ar|لَيْتَ} exprime le souhait." },
+        {
+          "type": "resume",
+          "ar": "وَمَعْنَى التَّمَنِّي: هُوَ الرَّغْبَةُ فِي تَحَقُّقِ شَيْءٍ مَحْبُوبٍ، سَوَاءً أَكَانَ الْأَمْرُ مُمْكِنًا أَمْ غَيْرَ مُمْكِنٍ.",
+          "fr": "Le souhait, c'est le désir de voir se réaliser une chose aimée, que la chose soit possible ou impossible."
+        },
+        {
+          "type": "table",
+          "header": ["Exemple du professeur", "Sens"],
+          "rows": [
+            ["{ar|لَيْتَ زَيْدًا يَزُورُنَا}", "Si seulement Zayd nous rendait visite !"],
+            [
+              "{ar|يَقُولُ الْكَافِرُ يَا لَيْتَنِي كُنْتُ تُرَابًا}",
+              "L'incroyant dira : « Oh, si seulement j'étais poussière ! » (78:40)"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans {ar|لَيْتَنِي}, le nom de {ar|لَيْتَ} est le pronom collé {ar|ي} (« moi ») ; le {ar|نِ} qui le précède est le {ar|ن} dit « de protection » ({ar|نُونُ الْوِقَايَةِ})."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l16.grammar-5#2",
+      "type": "tip",
+      "title": "{ar|لَعَلَّ} : l'espoir et l'attente",
+      "blocks": [
+        { "type": "resume", "ar": "لَعَلَّ: تُفِيدُ التَّرَجِّيَ.", "fr": "{ar|لَعَلَّ} exprime l'espoir." },
+        {
+          "type": "resume",
+          "ar": "وَمَعْنَى التَّرَجِّي: هُوَ الرَّغْبَةُ فِي تَحَقُّقِ شَيْءٍ مَحْبُوبٍ مُمْكِنٍ.",
+          "fr": "L'espoir, c'est le désir de voir se réaliser une chose aimée et possible."
+        },
+        {
+          "type": "resume",
+          "ar": "وَقَدْ تَأْتِي لَعَلَّ لِلتَّوَقُّعِ، وَمَعْنَى التَّوَقُّعِ: انْتِظَارُ الْأَمْرِ الْمَكْرُوهِ.",
+          "fr": "{ar|لَعَلَّ} peut aussi exprimer l'attente, c'est-à-dire s'attendre à une chose détestée."
+        },
+        {
+          "type": "table",
+          "header": ["La lettre", "La chose désirée ou attendue", "Possible ?"],
+          "rows": [
+            ["{ar|لَيْتَ}", "aimée", "possible ou impossible"],
+            ["{ar|لَعَلَّ} (l'espoir)", "aimée", "possible"],
+            ["{ar|لَعَلَّ} (l'attente)", "détestée", "possible, et on s'y attend"]
+          ]
+        },
+        {
+          "type": "table",
+          "header": ["Exemple du professeur", "Sens"],
+          "rows": [
+            ["{ar|لَعَلَّ زَيْدًا يَزُورُنَا}", "J'espère que Zayd nous rendra visite"],
+            ["{ar|لَعَلَّ الْعَدُوَّ قَرِيبٌ مِنَّا}", "Je crains que l'ennemi ne soit proche de nous"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l16.grammar-5#3",
+      "type": "true_false",
+      "statement": { "fr": "{ar|لَعَلَّ} s'emploie pour une chose qui ne peut pas arriver." },
+      "answer": false,
+      "explain": "Faux : selon la définition du professeur, l'espoir ({ar|التَّرَجِّي}) ne concerne qu'une chose possible. C'est {ar|لَيْتَ} qui convient aussi pour une chose impossible."
+    },
+    {
+      "id": "ajroumiya.l16.grammar-5#4",
+      "type": "question",
+      "prompt": { "fr": "Une chose qu'on aime mais qui ne peut plus arriver : quelle lettre ?" },
+      "choices": [ { "ar": "لَيْتَ" }, { "ar": "لَعَلَّ" }, { "ar": "كَأَنَّ" } ],
+      "answer": 0,
+      "explain": "Le souhait ({ar|لَيْتَ}) peut porter sur une chose impossible ; l'espoir ({ar|لَعَلَّ}) seulement sur une chose possible."
+    },
+    {
+      "id": "ajroumiya.l16.grammar-5#5",
+      "type": "sort",
+      "categories": [ { "fr": "le souhait" }, { "fr": "l'espoir" }, { "fr": "l'attente d'une chose détestée" } ],
+      "cards": [
+        { "ar": "لَيْتَ الشَّبَابَ يَعُودُ", "category": 0 },
+        { "ar": "لَيْتَ زَيْدًا يَزُورُنَا", "category": 0 },
+        { "ar": "لَعَلَّ زَيْدًا يَزُورُنَا", "category": 1 },
+        { "ar": "لَعَلَّ اللَّهَ يَغْفِرُ لِي", "category": 1 },
+        { "ar": "لَعَلَّ الْعَدُوَّ قَرِيبٌ مِنَّا", "category": 2 }
+      ],
+      "instruction": "Que dit celui qui parle ?",
+      "explain": "{ar|لَيْتَ} : « si seulement ». {ar|لَعَلَّ} devant une chose aimée : « j'espère que ». {ar|لَعَلَّ} devant une chose détestée (l'ennemi proche) : « je crains que »."
+    },
+    {
+      "id": "ajroumiya.l16.grammar-5#6",
+      "type": "fill_gap",
+      "sentence": "{0} الشَّبَابَ يَعُودُ.",
+      "fr": "Si seulement la jeunesse revenait !",
+      "gaps": [ { "answers": ["لَيْتَ"] } ],
+      "options": ["لَيْتَ", "لَعَلَّ", "إِنَّ"],
+      "explain": "La jeunesse ne revient pas : c'est un souhait impossible, donc {ar|لَيْتَ} (« si seulement »). {ar|لَعَلَّ الشَّبَابَ يَعُودُ} ou {ar|إِنَّ الشَّبَابَ يَعُودُ} seraient d'autres phrases : l'espoir d'une chose possible, ou la confirmation."
+    },
+    {
+      "id": "ajroumiya.l16.grammar-5#7",
+      "type": "fill_gap",
+      "sentence": "{0} الْعَدُوَّ قَرِيبٌ مِنَّا.",
+      "fr": "Je crains que l'ennemi ne soit proche de nous.",
+      "gaps": [ { "answers": ["لَعَلَّ"] } ],
+      "options": ["لَعَلَّ", "لَيْتَ", "كَأَنَّ"],
+      "explain": "On s'attend à une chose détestée : {ar|لَعَلَّ} (l'attente). {ar|لَيْتَ الْعَدُوَّ قَرِيبٌ مِنَّا} voudrait dire qu'on souhaite l'ennemi proche, et {ar|كَأَنَّ} compare."
+    },
+    {
+      "id": "ajroumiya.l16.grammar-5#8",
+      "type": "order",
+      "fr": "J'espère que Zayd nous rendra visite.",
+      "answers": [["لَعَلَّ", "زَيْدًا", "يَزُورُنَا"]],
+      "punctuation": ".",
+      "explain": "{ar|لَعَلَّ}, son nom à l'accusatif, puis son prédicat, la phrase verbale {ar|يَزُورُنَا}."
+    },
+    {
+      "id": "ajroumiya.l16.grammar-5#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Si seulement Zayd nous rendait visite !",
+      "answers": ["لَيْتَ زَيْدًا يَزُورُنَا"],
+      "explain": "{ar|لَيْتَ} + son nom à l'accusatif ({ar|زَيْدًا}) + son prédicat ({ar|يَزُورُنَا})."
+    }
+  ]
+}
