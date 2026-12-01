@@ -1,0 +1,192 @@
+{
+  "id": "ajroumiya.l15.grammar-2",
+  "type": "grammar",
+  "title": "Être et ne pas être : kāna et laysa",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l15.grammar-2#1",
+      "type": "tip",
+      "title": "« kāna » : le passé",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "كَانَ: تُفِيدُ اتِّصَافَ الِاسْمِ بِالْخَبَرِ فِي الْمَاضِي، إِمَّا بِانْقِطَاعٍ وَإِمَّا بِاسْتِمْرَارٍ.",
+          "fr": "{ar|كَانَ} dit que le nom avait la qualité du prédicat dans le passé, soit que cela se soit arrêté, soit que cela continue."
+        },
+        { "type": "example", "ar": "كَانَ زَيْدٌ فَقِيرًا.", "fr": "Zayd était pauvre." },
+        {
+          "type": "example",
+          "ar": "إِنَّ اللَّهَ كَانَ عَلِيمًا حَكِيمًا",
+          "fr": "Allah est Savant et Sage. (Coran 4:11, extrait)"
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "La phrase seule ne dit pas si l'état a pris fin : c'est le contexte qui le dit. Pour Allah, cela ne finit jamais."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l15.grammar-2#2",
+      "type": "true_false",
+      "statement": { "fr": "Une phrase avec {ar|كَانَ} dit toujours que l'état a pris fin." },
+      "answer": false,
+      "explain": "Non : le professeur dit « soit que cela se soit arrêté, soit que cela continue ». C'est le contexte qui le précise."
+    },
+    {
+      "id": "ajroumiya.l15.grammar-2#3",
+      "type": "tip",
+      "title": "« laysa » : la négation",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "لَيْسَ: تُفِيدُ نَفْيَ الْخَبَرِ عَنِ الِاسْمِ فِي وَقْتِ التَّكَلُّمِ.",
+          "fr": "{ar|لَيْسَ} nie que le nom ait la qualité du prédicat, au moment où l'on parle."
+        },
+        {
+          "type": "example",
+          "ar": "لَا تَقُولُوا لِمَنْ أَلْقَى إِلَيْكُمُ السَّلَامَ لَسْتَ مُؤْمِنًا",
+          "fr": "Ne dites pas à celui qui vous adresse le salut : « Tu n'es pas croyant ». (Coran 4:94, extrait)"
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|لَسْتَ} est {ar|لَيْسَ} suivi de « tu » (à un homme) : le nom de {ar|لَيْسَ} est ce « tu », collé au verbe, et {ar|مُؤْمِنًا} est le prédicat, à l'accusatif."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Tu rencontreras souvent un {ar|بِ} devant le prédicat de {ar|لَيْسَ} : {ar|لَيْسَ زَيْدٌ بِقَائِمٍ}. Le prédicat paraît alors au génitif, mais il reste un prédicat de {ar|لَيْسَ} : à l'accusatif par sa place."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l15.grammar-2#4",
+      "type": "sort",
+      "categories": [ { "fr": "le passé" }, { "fr": "la négation" } ],
+      "cards": [
+        { "ar": "كَانَ الطَّالِبُ نَاشِطًا", "category": 0 },
+        { "ar": "لَيْسَ الطَّالِبُ نَاشِطًا", "category": 1 },
+        { "ar": "كَانَ الْمُدَرِّسُ فَقِيرًا", "category": 0 },
+        { "ar": "لَيْسَ الْمُدَرِّسُ فَقِيرًا", "category": 1 }
+      ],
+      "instruction": "Que dit cette phrase ?",
+      "instructionAr": "مَاذَا تَقُولُ هٰذِهِ الْجُمْلَةُ؟",
+      "explain": "{ar|كَانَ} met la phrase au passé ; {ar|لَيْسَ} la nie."
+    },
+    {
+      "id": "ajroumiya.l15.grammar-2#5",
+      "type": "question",
+      "prompt": { "fr": "Comment dit-on « Zayd n'est pas pauvre » ?" },
+      "choices": [ { "ar": "لَيْسَ زَيْدٌ فَقِيرًا" }, { "ar": "كَانَ زَيْدٌ فَقِيرًا" }, { "ar": "صَارَ زَيْدٌ فَقِيرًا" } ],
+      "answer": 0,
+      "explain": "{ar|لَيْسَ} nie la phrase ; {ar|كَانَ} la met au passé (« était pauvre ») et {ar|صَارَ} dit un changement (« est devenu pauvre »)."
+    },
+    {
+      "id": "ajroumiya.l15.grammar-2#6",
+      "type": "analysis",
+      "words": ["لَيْسَ", "الطَّالِبُ", "نَاشِطًا"],
+      "fr": "L'étudiant n'est pas actif.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمُ لَيْسَ", "fr": "nom de {ar|لَيْسَ} (son sujet)" },
+                { "ar": "خَبَرُ لَيْسَ", "fr": "prédicat de {ar|لَيْسَ}" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الطَّالِبُ} : nom de {ar|لَيْسَ}, au nominatif ; la marque de son nominatif est la damma apparente."
+        },
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "خَبَرُ لَيْسَ", "fr": "prédicat de {ar|لَيْسَ}" },
+                { "ar": "اِسْمُ لَيْسَ", "fr": "nom de {ar|لَيْسَ}" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|نَاشِطًا} : prédicat de {ar|لَيْسَ}, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l15.grammar-2#7",
+      "type": "fill_gap",
+      "sentence": "{0} الطَّالِبُ مُجْتَهِدًا.",
+      "fr": "L'étudiant n'est pas studieux.",
+      "gaps": [ { "answers": ["لَيْسَ"] } ],
+      "options": ["لَيْسَ", "كَانَ", "صَارَ"],
+      "explain": "La négation, c'est {ar|لَيْسَ}. {ar|كَانَ} et {ar|صَارَ} ne nient pas."
+    },
+    {
+      "id": "ajroumiya.l15.grammar-2#8",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "{0} الْمُدَرِّسُ فَقِيرًا.",
+      "answers": ["لَيْسَ", "مَا"],
+      "fr": "Le professeur n'est pas pauvre.",
+      "explain": "{ar|لَيْسَ} nie la phrase nominale et met le prédicat à l'accusatif. (Dans le parler du Hedjaz, {ar|مَا} peut jouer le même rôle, comme dans {ar|مَا هٰذَا بَشَرًا} ; il n'est pas étudié ici.)"
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "id": "ajroumiya.l15.grammar-4",
+  "type": "grammar",
+  "title": "Toute la journée, toute la nuit : ẓalla et bāta",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l15.grammar-4#1",
+      "type": "tip",
+      "title": "« ẓalla » : toute la journée",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "ظَلَّ: تُفِيدُ اتِّصَافَ الِاسْمِ بِالْخَبَرِ فِي جَمِيعِ النَّهَارِ.",
+          "fr": "{ar|ظَلَّ} dit que le nom a la qualité du prédicat pendant toute la journée."
+        },
+        {
+          "type": "example",
+          "ar": "وَإِذَا بُشِّرَ أَحَدُهُمْ بِالْأُنْثَى ظَلَّ وَجْهُهُ مُسْوَدًّا وَهُوَ كَظِيمٌ",
+          "fr": "Quand on annonce à l'un d'eux une fille, son visage reste noirci et il étouffe sa colère. (Coran 16:58)"
+        },
+        {
+          "type": "example",
+          "ar": "ظَلَّ زَيْدٌ يَقْرَأُ الْقُرْآنَ.",
+          "fr": "Zayd a passé la journée à lire le Coran."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans la seconde phrase, le prédicat n'est pas un mot seul : c'est toute la phrase {ar|يَقْرَأُ الْقُرْآنَ} (le verbe, son sujet caché « il » et son complément). Tu l'as vu au chapitre précédent : une phrase peut être prédicat. On n'y voit pas de fatha : elle est à l'accusatif par sa place."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l15.grammar-4#2", "type": "present", "item": "w:zalla" },
+    {
+      "id": "ajroumiya.l15.grammar-4#3",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدٌ يَقْرَأُ الْقُرْآنَ.",
+      "fr": "Zayd a passé la journée à lire le Coran.",
+      "gaps": [ { "answers": ["ظَلَّ"] } ],
+      "options": ["ظَلَّ", "أَمْسَى", "لَيْسَ"],
+      "explain": "« Toute la journée » : {ar|ظَلَّ}. {ar|أَمْسَى} dirait le soir et {ar|لَيْسَ} nierait."
+    },
+    {
+      "id": "ajroumiya.l15.grammar-4#4",
+      "type": "tip",
+      "title": "« bāta » : la nuit",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "بَاتَ: تُفِيدُ اتِّصَافَ الِاسْمِ بِالْخَبَرِ فِي وَقْتِ الْبَيَاتِ (اللَّيْلِ).",
+          "fr": "{ar|بَاتَ} dit que le nom a la qualité du prédicat au moment de {ar|الْبَيَاتِ}, c'est-à-dire la nuit."
+        },
+        {
+          "type": "example",
+          "ar": "وَالَّذِينَ يَبِيتُونَ لِرَبِّهِمْ سُجَّدًا وَقِيَامًا",
+          "fr": "Ceux qui passent la nuit devant leur Seigneur, prosternés et debout. (Coran 25:64)"
+        },
+        { "type": "example", "ar": "بَاتَ زَيْدٌ مَرِيضًا.", "fr": "Zayd a passé la nuit malade." },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|بَاتَ} veut dire « être de nuit », que l'on dorme ou non (c'est ce que disent les dictionnaires)."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l15.grammar-4#5", "type": "present", "item": "w:bata" },
+    {
+      "id": "ajroumiya.l15.grammar-4#6",
+      "type": "sort",
+      "categories": [ { "ar": "ظَلَّ" }, { "ar": "بَاتَ" } ],
+      "cards": [
+        { "fr": "Zayd a passé la journée debout.", "category": 0 },
+        { "fr": "Zayd a passé la nuit malade.", "category": 1 },
+        { "fr": "L'enfant a passé toute la journée joyeux.", "category": 0 },
+        { "fr": "L'enfant a passé la nuit fatigué.", "category": 1 }
+      ],
+      "instruction": "{ar|ظَلَّ} ou {ar|بَاتَ} ?",
+      "instructionAr": "أَظَلَّ هٰذَا أَمْ بَاتَ؟",
+      "explain": "{ar|ظَلَّ} : le jour, du matin au soir. {ar|بَاتَ} : la nuit."
+    },
+    {
+      "id": "ajroumiya.l15.grammar-4#7",
+      "type": "tip",
+      "title": "Huit verbes sans condition",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "وَهٰذِهِ الْأَفْعَالُ الثَّمَانِيَةُ تَعْمَلُ بِغَيْرِ شَرْطٍ، وَهِيَ الْقِسْمُ الْأَوَّلُ مِنْ كَانَ وَأَخَوَاتِهَا.",
+          "fr": "Ces huit verbes agissent sans condition : c'est la première famille de {ar|كَانَ} et de ses sœurs."
+        },
+        {
+          "type": "table",
+          "header": ["Les huit verbes", "Leur sens"],
+          "rows": [
+            ["{ar|كَانَ}", "le passé"],
+            ["{ar|لَيْسَ}", "la négation"],
+            ["{ar|صَارَ}", "le changement"],
+            ["{ar|أَمْسَى}", "le soir"],
+            ["{ar|أَصْبَحَ}", "le matin"],
+            ["{ar|أَضْحَى}", "la matinée"],
+            ["{ar|ظَلَّ}", "toute la journée"],
+            ["{ar|بَاتَ}", "la nuit"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "« Sans condition » : rien n'a besoin de les précéder. {ar|كَانَ زَيْدٌ عَالِمًا} se dit tel quel, sans négation ni {ar|مَا}."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l15.grammar-4#8",
+      "type": "analysis",
+      "words": ["ظَلَّ", "الْمُدَرِّسُ", "قَائِمًا"],
+      "fr": "Le professeur est resté debout toute la journée.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمُ ظَلَّ", "fr": "nom de {ar|ظَلَّ} (son sujet)" },
+                { "ar": "خَبَرُ ظَلَّ", "fr": "prédicat de {ar|ظَلَّ}" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْمُدَرِّسُ} : nom de {ar|ظَلَّ}, au nominatif ; la marque de son nominatif est la damma apparente."
+        },
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "خَبَرُ ظَلَّ", "fr": "prédicat de {ar|ظَلَّ}" },
+                { "ar": "اِسْمُ ظَلَّ", "fr": "nom de {ar|ظَلَّ}" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|قَائِمًا} : prédicat de {ar|ظَلَّ}, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l15.grammar-4#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd a passé la journée à lire le Coran.",
+      "answers": ["ظَلَّ زَيْدٌ يَقْرَأُ الْقُرْآنَ", "زَيْدٌ ظَلَّ يَقْرَأُ الْقُرْآنَ"],
+      "explain": "{ar|ظَلَّ} : toute la journée. Le prédicat est la phrase {ar|يَقْرَأُ الْقُرْآنَ} (verbe, sujet caché, complément)."
+    }
+  ]
+}

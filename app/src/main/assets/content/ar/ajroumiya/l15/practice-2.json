@@ -1,0 +1,207 @@
+{
+  "id": "ajroumiya.l15.practice-2",
+  "type": "grammar",
+  "title": "Les trois groupes en pratique",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l15.practice-2#1",
+      "type": "tip",
+      "title": "Les trois familles de verbes",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["La famille", "Sa condition", "Les verbes"],
+          "rows": [
+            [
+              "la première",
+              "aucune",
+              "{ar|كَانَ}, {ar|لَيْسَ}, {ar|صَارَ}, {ar|أَصْبَحَ}, {ar|أَمْسَى}, {ar|أَضْحَى}, {ar|ظَلَّ}, {ar|بَاتَ}"
+            ],
+            [
+              "la deuxième",
+              "une négation, une interdiction ou une question devant",
+              "{ar|مَا زَالَ}, {ar|مَا بَرِحَ}, {ar|مَا فَتِئَ}, {ar|مَا انْفَكَّ}"
+            ],
+            ["la troisième", "un {ar|مَا} de durée devant", "{ar|مَا دَامَ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur les rassemble dans un schéma : « agit sans condition », « agit à condition qu'il y ait avant lui une négation ou son équivalent », « agit à condition qu'il y ait avant lui un {ar|مَا} de durée »."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l15.practice-2#2",
+      "type": "sort",
+      "categories": [ { "fr": "aucune condition" }, { "fr": "une négation devant" }, { "fr": "{ar|مَا} de durée devant" } ],
+      "cards": [
+        { "ar": "كَانَ", "category": 0 },
+        { "ar": "ظَلَّ", "category": 0 },
+        { "ar": "بَاتَ", "category": 0 },
+        { "ar": "أَصْبَحَ", "category": 0 },
+        { "ar": "مَا زَالَ", "category": 1 },
+        { "ar": "مَا بَرِحَ", "category": 1 },
+        { "ar": "مَا انْفَكَّ", "category": 1 },
+        { "ar": "مَا دَامَ", "category": 2 }
+      ],
+      "instruction": "Quelle condition ?",
+      "instructionAr": "مَا شَرْطُهُ؟",
+      "explain": "Huit verbes n'ont besoin de rien ; {ar|مَا زَالَ}, {ar|مَا بَرِحَ}, {ar|مَا فَتِئَ} et {ar|مَا انْفَكَّ} demandent une négation ; {ar|مَا دَامَ} demande le {ar|مَا} de durée."
+    },
+    {
+      "id": "ajroumiya.l15.practice-2#3",
+      "type": "question",
+      "prompt": { "fr": "Quel verbe veut dire « tant que » ?" },
+      "choices": [ { "ar": "مَا دَامَ" }, { "ar": "مَا زَالَ" }, { "ar": "مَا انْفَكَّ" } ],
+      "answer": 0,
+      "explain": "{ar|مَا دَامَ} dit la durée : « tant que ». {ar|مَا زَالَ} et {ar|مَا انْفَكَّ} disent « être encore »."
+    },
+    {
+      "id": "ajroumiya.l15.practice-2#4",
+      "type": "spot",
+      "instruction": "Touche le nom de {ar|مَا بَرِحَ}.",
+      "instructionAr": "عَيِّنِ اسْمَ مَا بَرِحَ.",
+      "words": ["مَا", "بَرِحَ", "زَيْدٌ", "نَائِمًا."],
+      "answers": [2],
+      "fr": "Zayd est toujours endormi.",
+      "explain": "Le nom est {ar|زَيْدٌ}, au nominatif. {ar|نَائِمًا} est le prédicat, à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l15.practice-2#5",
+      "type": "analysis",
+      "words": ["مَا", "بَرِحَ", "زَيْدٌ", "نَائِمًا"],
+      "fr": "Zayd est toujours endormi.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمُ مَا بَرِحَ", "fr": "nom de {ar|مَا بَرِحَ} (son sujet)" },
+                { "ar": "خَبَرُ مَا بَرِحَ", "fr": "prédicat de {ar|مَا بَرِحَ}" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|زَيْدٌ} : nom de {ar|مَا بَرِحَ}, au nominatif ; la marque de son nominatif est la damma apparente."
+        },
+        {
+          "word": 3,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "خَبَرُ مَا بَرِحَ", "fr": "prédicat de {ar|مَا بَرِحَ}" },
+                { "ar": "اِسْمُ مَا بَرِحَ", "fr": "nom de {ar|مَا بَرِحَ}" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|نَائِمًا} : prédicat de {ar|مَا بَرِحَ}, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l15.practice-2#6",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|مَا زَالَ زَيْدٌ قَائِمًا}, le mot {ar|مَا} est la négation qui permet au verbe d'agir." },
+      "answer": true,
+      "explain": "Oui : {ar|مَا} nie {ar|زَالَ} (« il a cessé ») et donne le sens « il n'a pas cessé » ; c'est la condition des verbes de continuité."
+    },
+    {
+      "id": "ajroumiya.l15.practice-2#7",
+      "type": "order",
+      "fr": "Le professeur est encore studieux.",
+      "answers": [["مَا", "زَالَ", "الْمُدَرِّسُ", "مُجْتَهِدًا"], ["الْمُدَرِّسُ", "مَا", "زَالَ", "مُجْتَهِدًا"]],
+      "explain": "{ar|مَا زَالَ} + le nom {ar|الْمُدَرِّسُ} (nominatif) + le prédicat {ar|مُجْتَهِدًا} (accusatif)."
+    },
+    {
+      "id": "ajroumiya.l15.practice-2#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le professeur ne cesse d'être studieux.",
+      "answers": [
+        "مَا زَالَ الْمُدَرِّسُ مُجْتَهِدًا",
+        "مَا بَرِحَ الْمُدَرِّسُ مُجْتَهِدًا",
+        "مَا فَتِئَ الْمُدَرِّسُ مُجْتَهِدًا",
+        "مَا انْفَكَّ الْمُدَرِّسُ مُجْتَهِدًا",
+        "لَا يَزَالُ الْمُدَرِّسُ مُجْتَهِدًا",
+        "مَا يَزَالُ الْمُدَرِّسُ مُجْتَهِدًا",
+        "لَا يَبْرَحُ الْمُدَرِّسُ مُجْتَهِدًا",
+        "مَا يَبْرَحُ الْمُدَرِّسُ مُجْتَهِدًا",
+        "لَا يَفْتَأُ الْمُدَرِّسُ مُجْتَهِدًا",
+        "مَا يَفْتَأُ الْمُدَرِّسُ مُجْتَهِدًا",
+        "لَا يَنْفَكُّ الْمُدَرِّسُ مُجْتَهِدًا",
+        "مَا يَنْفَكُّ الْمُدَرِّسُ مُجْتَهِدًا",
+        "الْمُدَرِّسُ مَا زَالَ مُجْتَهِدًا",
+        "الْمُدَرِّسُ مَا بَرِحَ مُجْتَهِدًا",
+        "الْمُدَرِّسُ مَا فَتِئَ مُجْتَهِدًا",
+        "الْمُدَرِّسُ مَا انْفَكَّ مُجْتَهِدًا",
+        "الْمُدَرِّسُ لَا يَزَالُ مُجْتَهِدًا",
+        "الْمُدَرِّسُ مَا يَزَالُ مُجْتَهِدًا",
+        "الْمُدَرِّسُ لَا يَبْرَحُ مُجْتَهِدًا",
+        "الْمُدَرِّسُ مَا يَبْرَحُ مُجْتَهِدًا",
+        "الْمُدَرِّسُ لَا يَفْتَأُ مُجْتَهِدًا",
+        "الْمُدَرِّسُ مَا يَفْتَأُ مُجْتَهِدًا",
+        "الْمُدَرِّسُ لَا يَنْفَكُّ مُجْتَهِدًا",
+        "الْمُدَرِّسُ مَا يَنْفَكُّ مُجْتَهِدًا"
+      ],
+      "explain": "Les quatre verbes de continuité peuvent dire « ne pas cesser » ; le nom reste au nominatif et le prédicat passe à l'accusatif."
+    }
+  ]
+}

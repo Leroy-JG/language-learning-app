@@ -1,0 +1,109 @@
+{
+  "id": "ajroumiya.l15.grammar-8",
+  "type": "grammar",
+  "title": "« kāna » complet : exister, se produire",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l15.grammar-8#1",
+      "type": "tip",
+      "title": "Quand kāna n'est pas incomplet",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "الْفِعْلُ التَّامُّ هُوَ الَّذِي يَكْتَفِي بِفَاعِلِهِ.",
+          "fr": "Un verbe complet se suffit avec son sujet."
+        },
+        {
+          "type": "resume",
+          "ar": "قَدْ يَأْتِي «كَانَ» تَامًّا غَيْرَ نَاقِصٍ، إِذَا كَانَ تَامًّا بِمَعْنَى: وُجِدَ، وَقَعَ، حَصَلَ، وَتَطْلُبُ فَاعِلًا كَسَائِرِ الْأَفْعَالِ اللَّازِمَةِ حِينَئِذٍ.",
+          "fr": "{ar|كَانَ} peut être complet, et non incomplet, quand il veut dire « exister, se produire, arriver » ; il demande alors un sujet, comme les autres verbes intransitifs."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Un {ar|كَانَ} complet n'a ni nom ni prédicat : il n'a qu'un sujet, au nominatif. Il n'y a donc pas de prédicat à l'accusatif."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l15.grammar-8#2",
+      "type": "tip",
+      "title": "Deux versets du professeur",
+      "blocks": [
+        {
+          "type": "example",
+          "ar": "وَإِنْ كَانَ ذُو عُسْرَةٍ فَنَظِرَةٌ إِلَى مَيْسَرَةٍ",
+          "fr": "S'il y a un débiteur dans la gêne, qu'on lui accorde un délai jusqu'à l'aisance. (Coran 2:280, extrait)"
+        },
+        {
+          "type": "example",
+          "ar": "وَقَاتِلُوهُمْ حَتَّى لَا تَكُونَ فِتْنَةٌ",
+          "fr": "Et combattez-les jusqu'à ce qu'il n'y ait plus de discorde. (Coran 2:193, extrait)"
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans le premier verset, {ar|ذُو عُسْرَةٍ} est le sujet de {ar|كَانَ} : {ar|ذُو} est l'un des cinq noms, au nominatif avec le wāw. Dans le second, {ar|فِتْنَةٌ} est le sujet de {ar|تَكُونَ} : au nominatif, avec la damma. C'est l'analyse du professeur : « kāna complet ». Certains grammairiens analysent le premier verset autrement : {ar|كَانَ} incomplet, avec un prédicat sous-entendu."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l15.grammar-8#3",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|وَإِنْ كَانَ ذُو عُسْرَةٍ}, que veut dire {ar|كَانَ} ?" },
+      "choices": [ { "fr": "il y a, il existe" }, { "fr": "il était" }, { "fr": "il n'est pas" } ],
+      "answer": 0,
+      "explain": "Ici, {ar|كَانَ} est complet : « s'il y a un débiteur dans la gêne ». Il n'a pas de prédicat."
+    },
+    {
+      "id": "ajroumiya.l15.grammar-8#4",
+      "type": "true_false",
+      "statement": { "fr": "Quand {ar|كَانَ} est complet, il a besoin d'un prédicat à l'accusatif." },
+      "answer": false,
+      "explain": "Faux : un {ar|كَانَ} complet n'a qu'un sujet, comme un verbe intransitif."
+    },
+    {
+      "id": "ajroumiya.l15.grammar-8#5",
+      "type": "spot",
+      "instruction": "Touche le sujet de {ar|كَانَ} (le mot au nominatif avec le wāw).",
+      "words": ["وَإِنْ", "كَانَ", "ذُو", "عُسْرَةٍ"],
+      "answers": [2],
+      "fr": "S'il y a un débiteur dans la gêne",
+      "explain": "{ar|ذُو} est le sujet : l'un des cinq noms, au nominatif avec le wāw."
+    },
+    {
+      "id": "ajroumiya.l15.grammar-8#6",
+      "type": "sort",
+      "categories": [ { "fr": "incomplet (un nom et un prédicat)" }, { "fr": "complet (un seul sujet)" } ],
+      "cards": [
+        { "ar": "كَانَ زَيْدٌ عَالِمًا", "category": 0 },
+        { "ar": "كَانَ ذُو عُسْرَةٍ", "category": 1 },
+        { "ar": "كَانَ الْجَوُّ بَارِدًا", "category": 0 },
+        { "ar": "لَا تَكُونَ فِتْنَةٌ", "category": 1 },
+        { "ar": "كَانَ الطَّالِبُ مُجْتَهِدًا", "category": 0 }
+      ],
+      "instruction": "« kāna » incomplet ou complet ?",
+      "instructionAr": "هَلِ الْفِعْلُ هُنَا نَاقِصٌ أَمْ تَامٌّ؟",
+      "explain": "Quand il y a un nom et un prédicat à l'accusatif, {ar|كَانَ} est incomplet. Quand il n'y a qu'un sujet, il est complet."
+    },
+    {
+      "id": "ajroumiya.l15.grammar-8#7",
+      "type": "order",
+      "fr": "jusqu'à ce qu'il n'y ait plus de discorde",
+      "answers": [["حَتَّى", "لَا", "تَكُونَ", "فِتْنَةٌ"]],
+      "explain": "{ar|تَكُونَ} est complet : son sujet est {ar|فِتْنَةٌ}, au nominatif."
+    },
+    {
+      "id": "ajroumiya.l15.grammar-8#8",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "حَتَّى لَا {0} فِتْنَةٌ.",
+      "answers": ["تَكُونَ", "يَكُونَ"],
+      "fr": "jusqu'à ce qu'il n'y ait plus de discorde",
+      "harakat": true,
+      "explain": "{ar|تَكُونَ} : le présent de {ar|كَانَ}, à l'accusatif après {ar|حَتَّى} (avec un {ar|أَنْ} sous-entendu). Son sujet est {ar|فِتْنَةٌ}. ({ar|يَكُونَ} serait aussi correct : le verset dit {ar|تَكُونَ}.)"
+    }
+  ]
+}

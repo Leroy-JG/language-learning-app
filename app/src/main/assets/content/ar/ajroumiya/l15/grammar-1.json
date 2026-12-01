@@ -1,0 +1,228 @@
+{
+  "id": "ajroumiya.l15.grammar-1",
+  "type": "grammar",
+  "title": "Le travail de kāna et de ses sœurs",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    { "id": "ajroumiya.l15.grammar-1#1", "type": "present", "item": "p:kana-akhawatuha-matn" },
+    {
+      "id": "ajroumiya.l15.grammar-1#2",
+      "type": "tip",
+      "title": "Ce que font kāna et ses sœurs",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "عَمَلُ كَانَ وَأَخَوَاتِهَا: تُغَيِّرُ مَعْنَى الْجُمْلَةِ الِاسْمِيَّةِ، وَتَرْفَعُ الْمُبْتَدَأَ عَلَى أَنَّهُ اسْمٌ لَهَا وَيُعَامَلُ مُعَامَلَةَ الْفَاعِلِ لَهَا، وَتَنْصِبُ الْخَبَرَ عَلَى أَنَّهُ خَبَرٌ لَهَا.",
+          "fr": "Le travail de kāna et de ses sœurs : elles changent le sens de la phrase nominale ; elles mettent le sujet au nominatif, comme leur nom, qu'on traite comme leur sujet ; et elles mettent le prédicat à l'accusatif, comme leur prédicat."
+        },
+        {
+          "type": "table",
+          "header": ["Son travail", "Ce qu'il fait", "Avec {ar|كَانَ زَيْدٌ عَالِمًا}"],
+          "rows": [
+            [
+              "1. Il change le sens",
+              "la phrase dit autre chose que le présent",
+              "{ar|زَيْدٌ عَالِمٌ} (Zayd est savant) devient « Zayd était savant »"
+            ],
+            [
+              "2. Il met le sujet au nominatif",
+              "le sujet devient son nom, qu'on traite comme le sujet d'un verbe",
+              "{ar|زَيْدٌ} : la damma"
+            ],
+            ["3. Il met le prédicat à l'accusatif", "le prédicat devient son prédicat", "{ar|عَالِمًا} : la fatha"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "« Traité comme le sujet d'un verbe » : par exemple, devant un féminin réel, le verbe prend le tāʾ du féminin : {ar|كَانَتْ هِنْدٌ عَالِمَةً} (Hind était savante)."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Si le nom passe avant le verbe ({ar|زَيْدٌ كَانَ فَقِيرًا}), {ar|زَيْدٌ} est le sujet de la phrase nominale ; le nom de {ar|كَانَ} est alors un « il » caché dans le verbe, et toute la phrase {ar|كَانَ فَقِيرًا} est le prédicat (chapitre précédent)."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l15.grammar-1#3",
+      "type": "true_false",
+      "statement": { "fr": "{ar|كَانَ} met le sujet à l'accusatif et laisse le prédicat au nominatif." },
+      "answer": false,
+      "explain": "C'est l'inverse : avec {ar|كَانَ}, le sujet reste au nominatif et le prédicat passe à l'accusatif. C'est avec {ar|إِنَّ} que le sujet passe à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l15.grammar-1#4",
+      "type": "tip",
+      "title": "L'analyse de {ar|كَانَ زَيْدٌ عَالِمًا}",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "كَانَ: فِعْلٌ نَاقِصٌ نَاسِخٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ.",
+          "fr": "{ar|كَانَ} : verbe incomplet abrogeant, au passé, invariable, sur la fatha."
+        },
+        {
+          "type": "resume",
+          "ar": "زَيْدٌ: اسْمُ كَانَ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ.",
+          "fr": "{ar|زَيْدٌ} : nom de {ar|كَانَ}, au nominatif ; la marque de son nominatif est la damma apparente."
+        },
+        {
+          "type": "resume",
+          "ar": "عَالِمًا: خَبَرُ كَانَ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ.",
+          "fr": "{ar|عَالِمًا} : prédicat de {ar|كَانَ}, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        },
+        {
+          "type": "resume",
+          "ar": "وَمَعْنَى الْجُمْلَةِ الِاسْمِيَّةِ: إِثْبَاتُ حُكْمِ الْخَبَرِ عَلَى الْمُبْتَدَأِ فِي الْمَاضِي.",
+          "fr": "Le sens de la phrase nominale : affirmer que le sujet a la qualité du prédicat dans le passé."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l15.grammar-1#5",
+      "type": "analysis",
+      "words": ["كَانَ", "زَيْدٌ", "عَالِمًا"],
+      "fr": "Zayd était savant.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "نَوْعُ الْكَلِمَةِ", "fr": "la sorte de mot" },
+              "choices": [
+                { "ar": "فِعْلٌ نَاقِصٌ نَاسِخٌ مَاضٍ", "fr": "verbe incomplet abrogeant, au passé" },
+                { "ar": "فِعْلٌ تَامٌّ مَاضٍ", "fr": "verbe complet, au passé" },
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ", "fr": "invariable" },
+                { "ar": "مَرْفُوعٌ", "fr": "au nominatif" },
+                { "ar": "مَجْزُومٌ", "fr": "au jussif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا", "fr": "sur quoi" },
+              "choices": [
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "الضَّمِّ", "fr": "la damma" },
+                { "ar": "السُّكُونِ", "fr": "le sukūn" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            }
+          ],
+          "fr": "{ar|كَانَ} : verbe incomplet abrogeant, au passé, invariable, sur la fatha."
+        },
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمُ كَانَ", "fr": "nom de {ar|كَانَ} (son sujet)" },
+                { "ar": "خَبَرُ كَانَ", "fr": "prédicat de {ar|كَانَ}" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|زَيْدٌ} : nom de {ar|كَانَ}, au nominatif ; la marque de son nominatif est la damma apparente."
+        },
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "خَبَرُ كَانَ", "fr": "prédicat de {ar|كَانَ}" },
+                { "ar": "اِسْمُ كَانَ", "fr": "nom de {ar|كَانَ}" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|عَالِمًا} : prédicat de {ar|كَانَ}, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l15.grammar-1#6",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la marque du prédicat dans {ar|كَانَ زَيْدٌ فَقِيرًا} ?" },
+      "choices": [ { "fr": "une fatha" }, { "fr": "une damma" }, { "fr": "une kasra" } ],
+      "answer": 0,
+      "explain": "Le prédicat d'une sœur de {ar|كَانَ} est à l'accusatif : {ar|فَقِيرًا} porte la fatha (avec le tanwin)."
+    },
+    {
+      "id": "ajroumiya.l15.grammar-1#7",
+      "type": "order",
+      "fr": "Zayd était pauvre.",
+      "answers": [["كَانَ", "زَيْدٌ", "فَقِيرًا"], ["زَيْدٌ", "كَانَ", "فَقِيرًا"]],
+      "explain": "Verbe puis nom, ou nom puis verbe : les deux se disent. Dans le second cas, {ar|زَيْدٌ} est le sujet de la phrase nominale et le nom de {ar|كَانَ} est un « il » caché."
+    },
+    {
+      "id": "ajroumiya.l15.grammar-1#8",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "كَانَ زَيْدٌ {0}.",
+      "answers": ["عَالِمًا"],
+      "fr": "Zayd était savant.",
+      "harakat": true,
+      "explain": "Le prédicat de {ar|كَانَ} est à l'accusatif : {ar|عَالِمًا}, avec la fatha et le tanwin."
+    }
+  ]
+}

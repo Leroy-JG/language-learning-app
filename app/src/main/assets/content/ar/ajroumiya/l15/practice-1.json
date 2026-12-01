@@ -1,0 +1,280 @@
+{
+  "id": "ajroumiya.l15.practice-1",
+  "type": "grammar",
+  "title": "Les huit verbes en pratique",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l15.practice-1#1",
+      "type": "sort",
+      "categories": [ { "ar": "أَصْبَحَ" }, { "ar": "أَمْسَى" }, { "ar": "بَاتَ" } ],
+      "cards": [
+        { "fr": "Au matin, Zayd était actif.", "category": 0 },
+        { "fr": "Le soir, Zayd était fatigué.", "category": 1 },
+        { "fr": "Zayd a passé la nuit malade.", "category": 2 },
+        { "fr": "Au lever du jour, l'enfant était content.", "category": 0 },
+        { "fr": "Au crépuscule, l'enfant était fatigué.", "category": 1 },
+        { "fr": "L'enfant a passé la nuit joyeux.", "category": 2 }
+      ],
+      "instruction": "Quel verbe ?",
+      "instructionAr": "أَيُّ فِعْلٍ يَدُلُّ عَلَى هٰذَا؟",
+      "explain": "{ar|أَصْبَحَ} : le matin ; {ar|أَمْسَى} : le soir ; {ar|بَاتَ} : la nuit."
+    },
+    {
+      "id": "ajroumiya.l15.practice-1#2",
+      "type": "analysis",
+      "words": ["أَصْبَحَ", "زَيْدٌ", "نَاشِطًا"],
+      "fr": "Zayd s'est retrouvé actif au matin.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "نَوْعُ الْكَلِمَةِ", "fr": "la sorte de mot" },
+              "choices": [
+                { "ar": "فِعْلٌ نَاقِصٌ نَاسِخٌ مَاضٍ", "fr": "verbe incomplet abrogeant, au passé" },
+                { "ar": "فِعْلٌ تَامٌّ مَاضٍ", "fr": "verbe complet, au passé" },
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ", "fr": "invariable" },
+                { "ar": "مَرْفُوعٌ", "fr": "au nominatif" },
+                { "ar": "مَجْزُومٌ", "fr": "au jussif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا", "fr": "sur quoi" },
+              "choices": [
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "الضَّمِّ", "fr": "la damma" },
+                { "ar": "السُّكُونِ", "fr": "le sukūn" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            }
+          ],
+          "fr": "{ar|أَصْبَحَ} : verbe incomplet abrogeant, au passé, invariable, sur la fatha."
+        },
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمُ أَصْبَحَ", "fr": "nom de {ar|أَصْبَحَ} (son sujet)" },
+                { "ar": "خَبَرُ أَصْبَحَ", "fr": "prédicat de {ar|أَصْبَحَ}" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|زَيْدٌ} : nom de {ar|أَصْبَحَ}, au nominatif ; la marque de son nominatif est la damma apparente."
+        },
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "خَبَرُ أَصْبَحَ", "fr": "prédicat de {ar|أَصْبَحَ}" },
+                { "ar": "اِسْمُ أَصْبَحَ", "fr": "nom de {ar|أَصْبَحَ}" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|نَاشِطًا} : prédicat de {ar|أَصْبَحَ}, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l15.practice-1#3",
+      "type": "question",
+      "prompt": { "fr": "Quel verbe dit « toute la journée » ?" },
+      "choices": [ { "ar": "ظَلَّ" }, { "ar": "بَاتَ" }, { "ar": "أَمْسَى" }, { "ar": "صَارَ" } ],
+      "answer": 0,
+      "explain": "{ar|ظَلَّ} dit « toute la journée » ; {ar|بَاتَ} dit la nuit, {ar|أَمْسَى} le soir et {ar|صَارَ} le changement."
+    },
+    {
+      "id": "ajroumiya.l15.practice-1#4",
+      "type": "true_false",
+      "statement": { "fr": "Pour que {ar|كَانَ} agisse, il faut une négation devant lui." },
+      "answer": false,
+      "explain": "Faux : {ar|كَانَ} fait partie des huit verbes qui agissent sans condition. Seuls les quatre verbes de continuité et {ar|مَا دَامَ} ont une condition."
+    },
+    {
+      "id": "ajroumiya.l15.practice-1#5",
+      "type": "order",
+      "fr": "L'enfant a passé la nuit fatigué.",
+      "answers": [["بَاتَ", "الْوَلَدُ", "مُتْعَبًا"], ["الْوَلَدُ", "بَاتَ", "مُتْعَبًا"]],
+      "explain": "{ar|بَاتَ} : la nuit ; {ar|الْوَلَدُ} est son nom et {ar|مُتْعَبًا} son prédicat. Si le nom passe avant, le verbe a un « il » caché."
+    },
+    {
+      "id": "ajroumiya.l15.practice-1#6",
+      "type": "spot",
+      "instruction": "Touche le prédicat.",
+      "instructionAr": "عَيِّنِ الْخَبَرَ.",
+      "words": ["أَضْحَى", "الْوَلَدُ", "نَاشِطًا."],
+      "answers": [2],
+      "fr": "L'enfant s'est retrouvé actif dans la matinée.",
+      "explain": "Le prédicat est {ar|نَاشِطًا}, à l'accusatif. {ar|الْوَلَدُ} est le nom de {ar|أَضْحَى}."
+    },
+    {
+      "id": "ajroumiya.l15.practice-1#7",
+      "type": "analysis",
+      "words": ["لَيْسَ", "الْمُدَرِّسُ", "مُتْعَبًا"],
+      "fr": "Le professeur n'est pas fatigué.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمُ لَيْسَ", "fr": "nom de {ar|لَيْسَ} (son sujet)" },
+                { "ar": "خَبَرُ لَيْسَ", "fr": "prédicat de {ar|لَيْسَ}" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْمُدَرِّسُ} : nom de {ar|لَيْسَ}, au nominatif ; la marque de son nominatif est la damma apparente."
+        },
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "خَبَرُ لَيْسَ", "fr": "prédicat de {ar|لَيْسَ}" },
+                { "ar": "اِسْمُ لَيْسَ", "fr": "nom de {ar|لَيْسَ}" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|مُتْعَبًا} : prédicat de {ar|لَيْسَ}, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l15.practice-1#8",
+      "type": "fill_gap",
+      "sentence": "{0} الْمُدَرِّسُ قَائِمًا.",
+      "fr": "Le professeur est resté debout toute la journée.",
+      "gaps": [ { "answers": ["ظَلَّ"] } ],
+      "options": ["ظَلَّ", "لَيْسَ", "أَمْسَى"],
+      "explain": "« Toute la journée » : {ar|ظَلَّ}."
+    },
+    {
+      "id": "ajroumiya.l15.practice-1#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le professeur est resté debout toute la journée.",
+      "answers": ["ظَلَّ الْمُدَرِّسُ قَائِمًا", "الْمُدَرِّسُ ظَلَّ قَائِمًا"],
+      "explain": "{ar|ظَلَّ} + son nom au nominatif ({ar|الْمُدَرِّسُ}) + son prédicat à l'accusatif ({ar|قَائِمًا})."
+    }
+  ]
+}

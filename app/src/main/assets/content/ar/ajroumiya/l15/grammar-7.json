@@ -1,0 +1,132 @@
+{
+  "id": "ajroumiya.l15.grammar-7",
+  "type": "grammar",
+  "title": "La conjugaison des verbes de kāna",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l15.grammar-7#1",
+      "type": "tip",
+      "title": "Trois sortes de conjugaison",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "كَانَ وَأَخَوَاتُهَا مِنْ حَيْثُ تَصَرُّفُهَا وَجُمُودُهَا: مِنْ هٰذِهِ الْأَفْعَالِ مَا يَتَصَرَّفُ تَصَرُّفًا تَامًّا كَسَائِرِ الْأَفْعَالِ، وَمِنْهَا مَا يَتَصَرَّفُ تَصَرُّفًا نَاقِصًا، وَمِنْهَا مَا لَا يَتَصَرَّفُ فَهُوَ جَامِدٌ.",
+          "fr": "{ar|كَانَ} et ses sœurs, selon leur conjugaison : certains de ces verbes se conjuguent complètement, comme les autres verbes ; d'autres se conjuguent incomplètement ; d'autres ne se conjuguent pas : ils sont figés."
+        },
+        {
+          "type": "resume",
+          "ar": "وَنَعْنِي بِالتَّصَرُّفِ مَا يَأْتِي مِنْهُ الْمَاضِي وَالْمُضَارِعُ وَالْأَمْرُ.",
+          "fr": "Par « conjugaison », nous entendons ce qui vient du verbe : le passé, le présent et l'impératif."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l15.grammar-7#2", "type": "present", "item": "w:tasarruf" },
+    {
+      "id": "ajroumiya.l15.grammar-7#3",
+      "type": "tip",
+      "title": "Les verbes à conjugaison complète",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Le passé", "Le présent", "L'impératif", "Le nom d'action"],
+          "rows": [
+            ["{ar|كَانَ}", "{ar|يَكُونُ}", "{ar|كُنْ}", "{ar|كَوْنٌ}"],
+            ["{ar|أَصْبَحَ}", "{ar|يُصْبِحُ}", "{ar|أَصْبِحْ}", "{ar|إِصْبَاحٌ}"],
+            ["{ar|أَمْسَى}", "{ar|يُمْسِي}", "{ar|أَمْسِ}", "{ar|إِمْسَاءٌ}"],
+            ["{ar|أَضْحَى}", "{ar|يُضْحِي}", "{ar|أَضْحِ}", "{ar|إِضْحَاءٌ}"],
+            ["{ar|بَاتَ}", "{ar|يَبِيتُ}", "{ar|بِتْ}", "{ar|مَبِيتٌ} ou {ar|بَيَاتٌ}"],
+            ["{ar|صَارَ}", "{ar|يَصِيرُ}", "{ar|صِرْ}", "{ar|صَيْرُورَةٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur range sept verbes dans ce groupe : les six du tableau et {ar|ظَلَّ}, dont le tableau ne détaille pas le présent."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l15.grammar-7#4",
+      "type": "question",
+      "prompt": { "fr": "Quel est l'impératif de {ar|كَانَ} ?" },
+      "choices": [ { "ar": "كُنْ" }, { "ar": "كَانْ" }, { "ar": "يَكُنْ" } ],
+      "answer": 0,
+      "explain": "{ar|كُنْ} : « sois ! ». {ar|يَكُنْ} est un présent au jussif."
+    },
+    {
+      "id": "ajroumiya.l15.grammar-7#5",
+      "type": "tip",
+      "title": "Incomplète et figée",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "وَمِنْهَا مَا يَتَصَرَّفُ تَصَرُّفًا نَاقِصًا فَمَا يَأْتِي مِنْهُ إِلَّا الْمَاضِي وَالْمُضَارِعُ فَقَطْ.",
+          "fr": "Il y a des verbes qui se conjuguent incomplètement : il n'en vient que le passé et le présent."
+        },
+        {
+          "type": "table",
+          "header": ["Le passé", "Le présent"],
+          "rows": [
+            ["{ar|مَا زَالَ}", "{ar|مَا يَزَالُ}"],
+            ["{ar|مَا بَرِحَ}", "{ar|مَا يَبْرَحُ}"],
+            ["{ar|مَا انْفَكَّ}", "{ar|مَا يَنْفَكُّ}"],
+            ["{ar|مَا فَتِئَ}", "{ar|مَا يَفْتَأُ}"]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "وَمِنْهَا مَا لَا يَتَصَرَّفُ مُطْلَقًا فَهُوَ جَامِدٌ، فَلَا يَأْتِي مِنْهُ إِلَّا الْمَاضِي: لَيْسَ، وَمَا دَامَ.",
+          "fr": "Et il y a ceux qui ne se conjuguent pas du tout : ils sont figés et il n'en vient que le passé : {ar|لَيْسَ} et {ar|مَا دَامَ}."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l15.grammar-7#6",
+      "type": "sort",
+      "categories": [ { "fr": "complète" }, { "fr": "passé et présent seulement" }, { "fr": "figée (le passé seul)" } ],
+      "cards": [
+        { "ar": "كَانَ", "category": 0 },
+        { "ar": "أَصْبَحَ", "category": 0 },
+        { "ar": "صَارَ", "category": 0 },
+        { "ar": "مَا زَالَ", "category": 1 },
+        { "ar": "مَا بَرِحَ", "category": 1 },
+        { "ar": "مَا انْفَكَّ", "category": 1 },
+        { "ar": "لَيْسَ", "category": 2 },
+        { "ar": "مَا دَامَ", "category": 2 }
+      ],
+      "instruction": "Quelle conjugaison ?",
+      "instructionAr": "أَيُّ تَصَرُّفٍ هٰذَا؟",
+      "explain": "Sept verbes se conjuguent complètement (les six du tableau et {ar|ظَلَّ}) ; les quatre verbes de continuité n'ont que le passé et le présent ; {ar|لَيْسَ} et {ar|مَا دَامَ} sont figés."
+    },
+    {
+      "id": "ajroumiya.l15.grammar-7#7",
+      "type": "true_false",
+      "statement": { "fr": "{ar|مَا زَالَ} a un impératif." },
+      "answer": false,
+      "explain": "Faux : d'après le professeur, il n'en vient que le passé et le présent. ({ar|لَا تَزَلْ} n'est pas un impératif : c'est le présent au jussif, après le {ar|لَا} de l'interdiction.)"
+    },
+    {
+      "id": "ajroumiya.l15.grammar-7#8",
+      "type": "fill_gap",
+      "sentence": "كَانَ، {0}، كُنْ",
+      "fr": "Le passé, le présent et l'impératif de « être ».",
+      "gaps": [ { "answers": ["يَكُونُ"] } ],
+      "options": ["يَكُونُ", "يَصِيرُ", "يُصْبِحُ"],
+      "explain": "Le présent de {ar|كَانَ} est {ar|يَكُونُ}. {ar|يَصِيرُ} est le présent de {ar|صَارَ} et {ar|يُصْبِحُ} celui de {ar|أَصْبَحَ}."
+    },
+    {
+      "id": "ajroumiya.l15.grammar-7#9",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ"],
+      "rows": [
+        { "cells": [ { "given": "كَانَ" }, { "answers": ["يَكُونُ"] }, { "answers": ["كُنْ"] } ] },
+        { "cells": [ { "given": "صَارَ" }, { "answers": ["يَصِيرُ"] }, { "answers": ["صِرْ"] } ] },
+        { "cells": [ { "given": "بَاتَ" }, { "answers": ["يَبِيتُ"] }, { "answers": ["بِتْ"] } ] }
+      ],
+      "harakat": true,
+      "explain": "Ce sont trois verbes creux : l'impératif perd la voyelle longue, comme {ar|قَالَ} : {ar|قُلْ}."
+    }
+  ]
+}
