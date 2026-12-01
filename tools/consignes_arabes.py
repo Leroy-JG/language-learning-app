@@ -412,7 +412,7 @@ CONSIGNES = {
     "Quelle conjugaison ?": "أَيُّ تَصَرُّفٍ هٰذَا؟",
     "Que dit cette phrase ?": "مَاذَا تَقُولُ هٰذِهِ الْجُمْلَةُ؟",
     "{ar|ظَلَّ} ou {ar|بَاتَ} ?": "أَظَلَّ هٰذَا أَمْ بَاتَ؟",
-    "« kāna » incomplet ou complet ?": "هَلْ كَانَ نَاقِصَةٌ أَمْ تَامَّةٌ؟",
+    "« kāna » incomplet ou complet ?": "هَلِ الْفِعْلُ هُنَا نَاقِصٌ أَمْ تَامٌّ؟",
 }
 
 # Une consigne dont le terme arabe n'est enseigné qu'à partir d'un chapitre n'est écrite qu'à partir de celui-ci.

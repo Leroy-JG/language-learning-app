@@ -67,7 +67,7 @@
         {
           "type": "note",
           "tone": "info",
-          "text": "Le professeur ajoute que {ar|أَصْبَحَ} peut aussi avoir le sens de {ar|صَارَ} : {ar|أَصْبَحَ زَيْدٌ عَالِمًا} (Zayd est devenu savant)."
+          "text": "Le professeur ajoute que {ar|أَصْبَحَ} peut aussi avoir le sens de {ar|صَارَ} : {ar|أَصْبَحَ زَيْدٌ عَالِمًا} (Zayd est devenu savant). Les grammairiens classiques le disent aussi de {ar|أَمْسَى} et de {ar|أَضْحَى}, et le tome 4 a présenté {ar|أَمْسَى} avec ce sens : ce n'est pas sur la diapositive."
         }
       ]
     },
@@ -81,7 +81,7 @@
         { "fr": "Au matin, le garçon s'est retrouvé actif.", "category": 1 },
         { "fr": "Dans la matinée, le garçon s'est retrouvé actif.", "category": 2 },
         { "fr": "Au coucher du soleil, l'homme s'est retrouvé malade.", "category": 0 },
-        { "fr": "À l'aube, l'homme s'est retrouvé en bonne forme.", "category": 1 },
+        { "fr": "Au lever du jour, l'homme s'est retrouvé en bonne forme.", "category": 1 },
         { "fr": "Quand le soleil est haut, l'homme s'est retrouvé content.", "category": 2 }
       ],
       "instruction": "Quel verbe ?",
@@ -221,7 +221,10 @@
       "id": "ajroumiya.l15.grammar-3#7",
       "type": "order",
       "fr": "Zayd était pauvre, puis il est devenu riche.",
-      "answers": [["كَانَ", "زَيْدٌ", "فَقِيرًا", "فَصَارَ", "غَنِيًّا"]],
+      "answers": [
+        ["كَانَ", "زَيْدٌ", "فَقِيرًا", "فَصَارَ", "غَنِيًّا"],
+        ["زَيْدٌ", "كَانَ", "فَقِيرًا", "فَصَارَ", "غَنِيًّا"]
+      ],
       "explain": "{ar|فَصَارَ} : le {ar|فَ} lie les deux faits, « puis », et {ar|صَارَ} dit le changement."
     },
     {
@@ -229,7 +232,16 @@
       "type": "typing",
       "ask": "fr",
       "fr": "Zayd est devenu riche.",
-      "answers": ["صَارَ زَيْدٌ غَنِيًّا", "أَصْبَحَ زَيْدٌ غَنِيًّا", "أَمْسَى زَيْدٌ غَنِيًّا", "أَضْحَى زَيْدٌ غَنِيًّا"],
+      "answers": [
+        "صَارَ زَيْدٌ غَنِيًّا",
+        "أَصْبَحَ زَيْدٌ غَنِيًّا",
+        "أَمْسَى زَيْدٌ غَنِيًّا",
+        "أَضْحَى زَيْدٌ غَنِيًّا",
+        "زَيْدٌ صَارَ غَنِيًّا",
+        "زَيْدٌ أَصْبَحَ غَنِيًّا",
+        "زَيْدٌ أَمْسَى غَنِيًّا",
+        "زَيْدٌ أَضْحَى غَنِيًّا"
+      ],
       "explain": "{ar|صَارَ} est le verbe de « devenir ». {ar|أَصْبَحَ}, {ar|أَمْسَى} et {ar|أَضْحَى} peuvent aussi avoir ce sens."
     }
   ]

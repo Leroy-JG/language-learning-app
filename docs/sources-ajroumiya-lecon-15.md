@@ -54,3 +54,26 @@ Les PDF ne contiennent **aucun exercice** et **aucun tableau de mots nouveaux** 
 - **`أَضْحَى`, `أَمْسَى`, `أَصْبَحَ` au sens de « devenir »** : le professeur ne le dit que pour `أَصْبَحَ` ; les trois peuvent avoir ce sens (règle classique certaine : Ibn ʿAqīl). L'exercice `typing` de `grammar-3` accepte donc les quatre.
 - **Écran « analyse »** : les formules suivent le professeur (le verbe : `فِعْلٌ نَاقِصٌ نَاسِخٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ` ; le nom : `اِسْمُ كَانَ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ` ; le prédicat : `خَبَرُ كَانَ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ`). Pour `كَانَتْ`, le verbe reste « sur la fatha » (le tāʾ est la marque du féminin). Les noms de `مَا زَالَ`, `مَا بَرِحَ`, `مَا دَامَ` sont `اِسْمُ مَا زَالَ`… (le professeur ne les analyse pas : formule calquée sur `اِسْمُ كَانَ`). Un mot précédé de `مَا` est découpé en deux mots de la phrase (`مَا`, `زَالَ`). Douze écrans « analyse » (dont deux dans le bilan).
 - **Immersion** : palier 7 ; treize formules arabes ajoutées à `tools/consignes_arabes.py` (`عَيِّنِ الْخَبَرَ.`, `أَيُّ فِعْلٍ يَدُلُّ عَلَى هٰذَا؟`, `مَا شَرْطُهُ؟`, `أَيُّ تَصَرُّفٍ هٰذَا؟`…) ; une consigne reste en français (`Touche le sujet de {ar|كَانَ} (le mot au nominatif avec le wāw).`) ; `--remplacer` à chaque reconstruction.
+
+## Écarts avec le PDF, et choix de prudence (règle n° 1)
+
+- **Les diapositives ne sont vocalisées qu'en partie** : le matn, les définitions du professeur, les exemples et les analyses sont vocalisés selon la grammaire (le matn et les analyses ont été comparés à l'image à 300 dpi).
+- **Le matn de la diapositive 14** place `فَتِيءَ` : voir plus haut. L'écriture coranique de 12:85 est `تَفْتَؤُا` (la diapositive la garde) ; l'application écrit `تَفْتَأُ` (même mot, écriture usuelle).
+- **Verset 2:193** : la diapositive cite `وَقَاتِلُوهُمْ حَتَّى لَا تَكُونَ فِتْنَةٌ وَيَكُونَ الدِّينُ لِلَّهِ` ; le chapitre coupe après `فِتْنَةٌ` : seul `تَكُونَ` est analysé « complet » par le professeur, et `يَكُونَ الدِّينُ لِلَّهِ` s'analyse généralement comme incomplet (nom et prédicat).
+- **Hors programme volontairement** : le `بِ` ajouté devant le prédicat de `لَيْسَ` (une note le signale seulement), le participe des verbes de continuité, les autres sens de `ظَلَّ` et `بَاتَ` (« devenir »), `كَادَ` et `عَسَى` (hors du matn de ce chapitre).
+
+## Relecture
+
+Trois relecteurs indépendants (arabe et fidélité aux diapositives, exercices, français et pédagogie), chaque remarque vérifiée. **Aucune faute de lettre, de harakat ni de cas ; le matn, les tableaux de conjugaison et les dix versets sont conformes aux diapositives ; aucun distracteur juste.** Corrigé (tout vérifié) :
+
+- **« Six verbes se conjuguent complètement »** (`grammar-7`, titre du tableau et explication du tri) : le professeur en range **sept** (avec `ظَلَّ`) ; 7 + 4 + 2 = 13.
+- **Le prédicat de `ظَلَّ زَيْدٌ يَقْرَأُ الْقُرْآنَ`** est la phrase `يَقْرَأُ الْقُرْآنَ` (verbe, sujet caché, complément), à l'accusatif par sa place, et non « le verbe `يَقْرَأُ` » (`grammar-4`, carte `w:zalla`).
+- **Ordres sujet-verbe oubliés** : `order` de `grammar-3`, `grammar-6` et `practice-2`, `typing` de `grammar-3`, `grammar-5` et `practice-2` (douze variantes de plus chacun) ; `مَا زَيْدٌ عَالِمًا` (Hedjaz) accepté en `revue-1` comme en `grammar-2` ; `يَكُونَ` accepté devant `فِتْنَةٌ` (féminin non réel : le tāʾ est facultatif).
+- **Quand le nom précède le verbe**, ce nom est le sujet de la phrase nominale et le nom de `كَانَ` est un « il » caché (note de `grammar-1` et explications des `order`).
+- **`أَمْسَى` et `أَضْحَى` au sens de « devenir »** : le professeur ne le dit que pour `أَصْبَحَ` ; une note dit que ce sens est classique pour les trois et que ce n'est pas sur la diapositive.
+- **Voyelle manquante** : `بَيَات` devient `الْبَيَاتِ` (`grammar-4`) ; « avec leurs sept sœurs » devient « avec les sept autres verbes de la famille » (`revue-1`).
+- **Cartes de tri ambiguës** reformulées (« Au lever du jour », « Au crépuscule »).
+- **Explications d'oral ajoutées (certaines)** : le verbe creux se raccourcit devant le tāʾ (`قَالَ` → `قُلْتُ`, `دَامَ` → `دُمْتُ`, la damma vient de `يَدُومُ`) ; `زَالَ`, `بَرِحَ`, `فَتِئَ`, `انْفَكَّ` sans négation veulent dire « disparaître, quitter, se détacher » ; `بَاتَ` = « être de nuit », que l'on dorme ou non ; les prédicats des versets 22:55 (`فِي مِرْيَةٍ`) et 12:85 (une phrase) ; `لَا تَزَلْ` n'est pas un impératif ; une seconde analyse de 2:280 existe (`كَانَ` incomplet, prédicat sous-entendu) ; le `بِ` devant le prédicat de `لَيْسَ`.
+- **Consigne arabe** reformulée : `هَلِ الْفِعْلُ هُنَا نَاقِصٌ أَمْ تَامٌّ؟`.
+- **Non retenu** : une consigne arabe pour le `spot` « Touche le sujet de `كَانَ` (le mot au nominatif avec le wāw) » (aucune formule certaine) ; l'ajout de « devenir » pour `ظَلَّ` et `بَاتَ` (certitude moyenne, pas sur la diapositive).
+- **Reste à confirmer par l'utilisateur** : les références de sourate des dix versets (de nous, la diapositive n'en cite aucune) et leur traduction.
