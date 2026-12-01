@@ -1,0 +1,116 @@
+{
+  "id": "ajroumiya.l14.revue-1",
+  "type": "review",
+  "title": "Rappel : la phrase nominale et ses deux piliers",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l14.revue-1#1",
+      "type": "tip",
+      "title": "Deux sortes de phrases",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "لِلْجُمْلَةِ الِاسْمِيَّةِ رُكْنَانِ: مُبْتَدَأٌ وَخَبَرٌ.",
+          "fr": "La phrase nominale a deux piliers : un sujet et un prédicat."
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "Ses deux piliers", "Exemple"],
+          "rows": [
+            ["nominale", "{ar|مُبْتَدَأٌ} + {ar|خَبَرٌ}", "{ar|زَيْدٌ عَالِمٌ.} (Zayd est savant.)"],
+            ["verbale", "{ar|فِعْلٌ} + {ar|فَاعِلٌ}", "{ar|كَتَبَ زَيْدٌ.} (Zayd a écrit.)"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Ce chapitre est celui de la phrase nominale. Tu connais ses deux piliers depuis le tome 1 : le livre d'Ibn Ājurrūm les définit un par un, et le professeur ajoute les agents qui entrent sur eux."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l14.revue-1#2",
+      "type": "question",
+      "prompt": { "fr": "Quels sont les deux piliers de la phrase nominale ?" },
+      "choices": [
+        { "fr": "le sujet et le prédicat" },
+        { "fr": "le verbe et son sujet" },
+        { "fr": "le sujet et le complément d'objet" }
+      ],
+      "answer": 0,
+      "explain": "La phrase nominale se compose d'un sujet ({ar|مُبْتَدَأٌ}) et d'un prédicat ({ar|خَبَرٌ}). Le verbe et son sujet sont les deux piliers de la phrase verbale."
+    },
+    {
+      "id": "ajroumiya.l14.revue-1#3",
+      "type": "sort",
+      "categories": [ { "fr": "la phrase nominale" }, { "fr": "la phrase verbale" } ],
+      "cards": [
+        { "ar": "زَيْدٌ عَالِمٌ", "category": 0 },
+        { "ar": "كَتَبَ زَيْدٌ", "category": 1 },
+        { "ar": "هِنْدٌ طَالِبَةٌ", "category": 0 },
+        { "ar": "ذَهَبَتْ هِنْدٌ", "category": 1 },
+        { "ar": "الْبَابُ مَفْتُوحٌ", "category": 0 },
+        { "ar": "فَتَحَ الْمُدِيرُ الْبَابَ", "category": 1 }
+      ],
+      "instruction": "Phrase nominale ou phrase verbale ?",
+      "instructionAr": "أَجُمْلَةٌ اسْمِيَّةٌ أَمْ جُمْلَةٌ فِعْلِيَّةٌ؟",
+      "explain": "Une phrase est nominale si son premier mot est un nom ({ar|زَيْدٌ}, {ar|هِنْدٌ}, {ar|الْبَابُ}) et verbale si son premier mot est un verbe ({ar|كَتَبَ}, {ar|ذَهَبَتْ}, {ar|فَتَحَ})."
+    },
+    {
+      "id": "ajroumiya.l14.revue-1#4",
+      "type": "tip",
+      "title": "Deux piliers : on ne peut pas s'en passer",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "فَيُسَمَّى كُلٌّ مِنْهُمَا عُمْدَةً لِلْجُمْلَةِ، لِاعْتِمَادِ الْجُمْلَةِ عَلَيْهِمَا، فَلَا بُدَّ مِنْ ذِكْرِهِمَا، وَلَا تَكُونُ الْجُمْلَةُ مُفِيدَةً بِدُونِهِمَا.",
+          "fr": "Chacun des deux s'appelle un pilier de la phrase, parce que la phrase s'appuie sur eux : il faut donc les dire, et sans eux la phrase n'apporte rien."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْفِعْلُ وَالْفَاعِلُ عُمْدَةٌ.",
+          "fr": "Le verbe et le sujet sont des piliers."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le sujet et le prédicat sont les piliers de la phrase nominale, comme le verbe et son sujet sont ceux de la phrase verbale. Le complément d'objet, lui, est un {ar|فَضْلَةٌ} : on peut le retirer sans que la phrase perde ses piliers."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l14.revue-1#5",
+      "type": "true_false",
+      "statement": { "fr": "En principe, une phrase nominale a besoin de son sujet et de son prédicat pour être complète." },
+      "answer": true,
+      "explain": "Oui : ce sont ses deux piliers. Sans prédicat, {ar|زَيْدٌ} tout seul n'apprend rien."
+    },
+    {
+      "id": "ajroumiya.l14.revue-1#6",
+      "type": "spot",
+      "instruction": "Touche le sujet de la phrase nominale.",
+      "instructionAr": "عَيِّنِ الْمُبْتَدَأَ.",
+      "words": ["الطُّلَّابُ", "فِي", "الْفَصْلِ."],
+      "answers": [0],
+      "fr": "Les étudiants sont dans la salle de classe.",
+      "explain": "{ar|الطُّلَّابُ} est le sujet : la phrase commence par ce nom. {ar|فِي الْفَصْلِ} est le prédicat."
+    },
+    {
+      "id": "ajroumiya.l14.revue-1#7",
+      "type": "order",
+      "fr": "Le professeur est studieux.",
+      "answers": [["الْمُدَرِّسُ", "مُجْتَهِدٌ"]],
+      "explain": "Le sujet ({ar|الْمُدَرِّسُ}) vient d'abord, puis le prédicat ({ar|مُجْتَهِدٌ})."
+    },
+    {
+      "id": "ajroumiya.l14.revue-1#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd est savant.",
+      "answers": ["زَيْدٌ عَالِمٌ"],
+      "explain": "Le sujet {ar|زَيْدٌ}, puis le prédicat {ar|عَالِمٌ} : deux piliers, aucun verbe."
+    }
+  ]
+}

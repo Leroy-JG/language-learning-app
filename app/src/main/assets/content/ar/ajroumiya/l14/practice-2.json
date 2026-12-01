@@ -1,0 +1,96 @@
+{
+  "id": "ajroumiya.l14.practice-2",
+  "type": "grammar",
+  "title": "Les sujets en pratique",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l14.practice-2#1",
+      "type": "sort",
+      "categories": [ { "fr": "un nom apparent" }, { "fr": "un pronom" } ],
+      "cards": [
+        { "fr": "{ar|زَيْدٌ} dans {ar|زَيْدٌ قَائِمٌ}", "category": 0 },
+        { "fr": "{ar|أَنَا} dans {ar|أَنَا نَائِمٌ}", "category": 1 },
+        { "fr": "{ar|الْمُدَرِّسُ} dans {ar|الْمُدَرِّسُ مُجْتَهِدٌ}", "category": 0 },
+        { "fr": "{ar|هُمْ} dans {ar|هُمْ طُلَّابٌ}", "category": 1 },
+        { "fr": "{ar|أَنْتُنَّ} dans {ar|أَنْتُنَّ طَالِبَاتٌ}", "category": 1 },
+        { "fr": "{ar|الْكِتَابُ} dans {ar|الْكِتَابُ جَدِيدٌ}", "category": 0 }
+      ],
+      "instruction": "Nom apparent ou pronom ?",
+      "instructionAr": "أَهٰذَا اسْمٌ ظَاهِرٌ أَمْ ضَمِيرٌ؟",
+      "explain": "Un nom écrit dans la phrase est un nom apparent ; {ar|أَنَا}, {ar|هُمْ} et {ar|أَنْتُنَّ} sont des pronoms."
+    },
+    {
+      "id": "ajroumiya.l14.practice-2#2",
+      "type": "spot",
+      "instruction": "Touche le pronom isolé du nominatif.",
+      "instructionAr": "عَيِّنْ ضَمِيرَ الرَّفْعِ الْمُنْفَصِلَ.",
+      "words": ["هُنَّ", "فِي", "الْمَسْجِدِ."],
+      "answers": [0],
+      "fr": "Elles sont dans la mosquée.",
+      "explain": "{ar|هُنَّ} est un pronom isolé du nominatif : il est le sujet."
+    },
+    {
+      "id": "ajroumiya.l14.practice-2#3",
+      "type": "fill_gap",
+      "sentence": "{0} مُجْتَهِدَانِ.",
+      "fr": "Vous deux, vous êtes studieux.",
+      "gaps": [ { "answers": ["أَنْتُمَا"] } ],
+      "options": ["أَنْتُمَا", "أَنْتُمْ", "هُنَّ"],
+      "explain": "Le prédicat est au duel ; « vous deux » est {ar|أَنْتُمَا}."
+    },
+    {
+      "id": "ajroumiya.l14.practice-2#4",
+      "type": "order",
+      "fr": "Vous êtes dans la mosquée.",
+      "answers": [["أَنْتُمْ", "فِي", "الْمَسْجِدِ"]],
+      "explain": "Le sujet {ar|أَنْتُمْ} vient d'abord, puis le prédicat {ar|فِي الْمَسْجِدِ}."
+    },
+    {
+      "id": "ajroumiya.l14.practice-2#5",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "{0} قَائِمَاتٌ.",
+      "answers": ["هُنَّ"],
+      "fr": "Elles sont debout.",
+      "explain": "« Elles » : {ar|هُنَّ}, avec un prédicat au pluriel féminin."
+    },
+    {
+      "id": "ajroumiya.l14.practice-2#6",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces mots ne peut pas être le sujet d'une phrase nominale ?" },
+      "choices": [
+        { "fr": "le pronom {ar|هُمَا}" },
+        { "fr": "le pronom {ar|أَنَا}" },
+        { "fr": "le tāʾ collé de {ar|ضَرَبْتُ}" }
+      ],
+      "answer": 2,
+      "explain": "Un pronom collé ne commence jamais la phrase. {ar|هُمَا} et {ar|أَنَا} sont des pronoms isolés du nominatif."
+    },
+    {
+      "id": "ajroumiya.l14.practice-2#7",
+      "type": "true_false",
+      "statement": { "fr": "En principe, un sujet indéfini a besoin de l'une des raisons que donne le professeur." },
+      "answer": true,
+      "explain": "Oui : le sujet est normalement défini ; un sujet indéfini doit être permis par une raison (question ou négation, adjectif, annexion, prédicat devant)."
+    },
+    {
+      "id": "ajroumiya.l14.practice-2#8",
+      "type": "question",
+      "prompt": { "ar": "مَا الْمُبْتَدَأُ فِي جُمْلَةِ: هُمْ طُلَّابٌ؟" },
+      "choices": [ { "ar": "هُمْ" }, { "ar": "طُلَّابٌ" } ],
+      "answer": 0,
+      "hint": "Quel est le sujet dans {ar|هُمْ طُلَّابٌ} ?",
+      "explain": "{ar|هُمْ} est le pronom par lequel la phrase commence : c'est le sujet."
+    },
+    {
+      "id": "ajroumiya.l14.practice-2#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Vous, des femmes, vous êtes étudiantes.",
+      "answers": ["أَنْتُنَّ طَالِبَاتٌ"],
+      "explain": "« Vous, des femmes » : {ar|أَنْتُنَّ}, avec un prédicat au pluriel féminin."
+    }
+  ]
+}

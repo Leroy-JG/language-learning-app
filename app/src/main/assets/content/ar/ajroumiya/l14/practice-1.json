@@ -1,0 +1,268 @@
+{
+  "id": "ajroumiya.l14.practice-1",
+  "type": "grammar",
+  "title": "Le sujet et le prédicat en pratique",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l14.practice-1#1",
+      "type": "analysis",
+      "words": ["الْمُدَرِّسُ", "مُجْتَهِدٌ"],
+      "fr": "L'enseignant est studieux.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْوَاوُ", "fr": "le wāw" },
+                { "ar": "الْأَلِفُ", "fr": "l'alif" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْمُدَرِّسُ} : sujet de la phrase nominale, au nominatif ; la marque de son nominatif est la damma apparente."
+        },
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "خَبَرٌ", "fr": "prédicat" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْوَاوُ", "fr": "le wāw" },
+                { "ar": "الْأَلِفُ", "fr": "l'alif" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|مُجْتَهِدٌ} : prédicat, au nominatif ; la marque de son nominatif est la damma apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l14.practice-1#2",
+      "type": "sort",
+      "categories": [ { "fr": "le sujet" }, { "fr": "le prédicat" } ],
+      "cards": [
+        { "fr": "{ar|الْمُدَرِّسَانِ} dans {ar|الْمُدَرِّسَانِ مُجْتَهِدَانِ}", "category": 0 },
+        { "fr": "{ar|مُجْتَهِدَانِ} dans cette même phrase", "category": 1 },
+        { "fr": "{ar|هٰذَا} dans {ar|هٰذَا بَيْتٌ}", "category": 0 },
+        { "fr": "{ar|بَيْتٌ} dans {ar|هٰذَا بَيْتٌ}", "category": 1 },
+        { "fr": "{ar|هِنْدٌ} dans {ar|هِنْدٌ طَالِبَةٌ}", "category": 0 },
+        { "fr": "{ar|طَالِبَةٌ} dans {ar|هِنْدٌ طَالِبَةٌ}", "category": 1 }
+      ],
+      "instruction": "Sujet ou prédicat ?",
+      "instructionAr": "أَهٰذَا مُبْتَدَأٌ أَمْ خَبَرٌ؟",
+      "explain": "Le sujet est le nom par lequel la phrase commence ; le prédicat est ce qu'on en dit."
+    },
+    {
+      "id": "ajroumiya.l14.practice-1#3",
+      "type": "question",
+      "prompt": { "ar": "مَا إِعْرَابُ كَلِمَةِ مُجْتَهِدَانِ فِي جُمْلَةِ: الْمُدَرِّسَانِ مُجْتَهِدَانِ؟" },
+      "choices": [
+        { "ar": "خَبَرٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الْأَلِفُ" },
+        { "ar": "خَبَرٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ" },
+        { "ar": "خَبَرٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الْوَاوُ" }
+      ],
+      "answer": 0,
+      "hint": "Quelle est l'analyse de {ar|مُجْتَهِدَانِ} dans {ar|الْمُدَرِّسَانِ مُجْتَهِدَانِ} ?",
+      "explain": "{ar|مُجْتَهِدَانِ} est un duel : au nominatif, il prend l'alif à la place de la damma."
+    },
+    {
+      "id": "ajroumiya.l14.practice-1#4",
+      "type": "analysis",
+      "words": ["الزَّيْدَانِ", "قَائِمَانِ"],
+      "fr": "Les deux Zayd sont debout.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْأَلِفُ", "fr": "l'alif" },
+                { "ar": "الْوَاوُ", "fr": "le wāw" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الضَّمَّةِ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            }
+          ],
+          "fr": "{ar|الزَّيْدَانِ} : sujet, au nominatif ; la marque de son nominatif est l'alif, en remplacement de la damma."
+        },
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "خَبَرٌ", "fr": "prédicat" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْأَلِفُ", "fr": "l'alif" },
+                { "ar": "الْوَاوُ", "fr": "le wāw" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الضَّمَّةِ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            }
+          ],
+          "fr": "{ar|قَائِمَانِ} : prédicat, au nominatif ; la marque de son nominatif est l'alif, en remplacement de la damma."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l14.practice-1#5",
+      "type": "order",
+      "fr": "Un chercheur de savoir est dans la salle.",
+      "answers": [["طَالِبُ", "عِلْمٍ", "فِي", "الْفَصْلِ"], ["فِي", "الْفَصْلِ", "طَالِبُ", "عِلْمٍ"]],
+      "explain": "Le sujet annexé {ar|طَالِبُ عِلْمٍ} peut précéder ou suivre le prédicat {ar|فِي الْفَصْلِ}."
+    },
+    {
+      "id": "ajroumiya.l14.practice-1#6",
+      "type": "fill_gap",
+      "sentence": "{0} مُجْتَهِدٌ.",
+      "fr": "L'enseignant est studieux.",
+      "gaps": [ { "answers": ["الْمُدَرِّسُ"] } ],
+      "options": ["الْمُدَرِّسُ", "مُدَرِّسٌ", "الْمُدَرِّسَانِ"],
+      "explain": "Le sujet est défini ({ar|الْمُدَرِّسُ}) et singulier comme le prédicat."
+    },
+    {
+      "id": "ajroumiya.l14.practice-1#7",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces sujets a besoin d'une raison pour commencer la phrase ?" },
+      "choices": [ { "ar": "رَجُلٌ" }, { "ar": "الرَّجُلُ" }, { "ar": "هُوَ" } ],
+      "answer": 0,
+      "explain": "{ar|رَجُلٌ} est indéfini. {ar|الرَّجُلُ} (avec {ar|الْ}) et {ar|هُوَ} (pronom) sont définis."
+    },
+    {
+      "id": "ajroumiya.l14.practice-1#8",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|زَيْدٌ عَالِمٌ}, le sujet et le prédicat sont tous deux au nominatif." },
+      "answer": true,
+      "explain": "Oui : {ar|زَيْدٌ} et {ar|عَالِمٌ} portent la damma."
+    },
+    {
+      "id": "ajroumiya.l14.practice-1#9",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "{0} عَالِمٌ.",
+      "answers": ["هُوَ"],
+      "fr": "Il est savant.",
+      "explain": "Le sujet est le pronom isolé {ar|هُوَ} : « il »."
+    },
+    {
+      "id": "ajroumiya.l14.practice-1#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Hind est étudiante.",
+      "answers": ["هِنْدٌ طَالِبَةٌ"],
+      "explain": "Le sujet {ar|هِنْدٌ}, puis le prédicat {ar|طَالِبَةٌ}, féminin comme le sujet."
+    }
+  ]
+}

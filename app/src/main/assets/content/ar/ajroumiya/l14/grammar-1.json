@@ -1,0 +1,90 @@
+{
+  "id": "ajroumiya.l14.grammar-1",
+  "type": "grammar",
+  "title": "Le sujet : la définition du livre",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    { "id": "ajroumiya.l14.grammar-1#1", "type": "present", "item": "p:mubtada-def-matn" },
+    {
+      "id": "ajroumiya.l14.grammar-1#2",
+      "type": "tip",
+      "title": "Trois morceaux",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La définition d'Ibn Ājurrūm tient en trois morceaux. Tu connais déjà chaque terme :"
+        },
+        {
+          "type": "table",
+          "header": ["Le morceau", "Il veut dire", "Dans {ar|زَيْدٌ عَالِمٌ}"],
+          "rows": [
+            ["{ar|الِاسْمُ}", "un nom (ni un verbe, ni une particule)", "{ar|زَيْدٌ} est un nom"],
+            ["{ar|الْمَرْفُوعُ}", "au nominatif", "{ar|زَيْدٌ} porte la damma"],
+            [
+              "{ar|الْعَارِي عَنِ الْعَوَامِلِ اللَّفْظِيَّةِ}",
+              "dépouillé des agents prononcés",
+              "aucun mot placé devant {ar|زَيْدٌ} n'agit sur lui"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Un pronom ou un démonstratif sont aussi des noms : ils peuvent être sujet ({ar|هٰذَا بَيْتٌ}, {ar|أَنَا طَالِبٌ})."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l14.grammar-1#3",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|زَيْدٌ عَالِمٌ}, quel mot est le sujet ?" },
+      "choices": [ { "ar": "زَيْدٌ" }, { "ar": "عَالِمٌ" } ],
+      "answer": 0,
+      "explain": "{ar|زَيْدٌ} est le nom par lequel la phrase commence : c'est le sujet. {ar|عَالِمٌ} est le prédicat."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-1#4",
+      "type": "true_false",
+      "statement": { "fr": "Une phrase qui commence par un verbe, comme {ar|كَتَبَ زَيْدٌ}, est une phrase nominale." },
+      "answer": false,
+      "explain": "Non : elle commence par un verbe, c'est une phrase verbale. Le sujet de la phrase nominale est un nom."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-1#5",
+      "type": "fill_gap",
+      "sentence": "الْمُبْتَدَأُ: هُوَ الِاسْمُ {0} الْعَارِي عَنِ الْعَوَامِلِ اللَّفْظِيَّةِ.",
+      "fr": "Le sujet est le nom au nominatif, dépouillé des agents prononcés.",
+      "gaps": [ { "answers": ["الْمَرْفُوعُ"] } ],
+      "options": ["الْمَرْفُوعُ", "الْمَنْصُوبُ", "الْمَجْرُورُ"],
+      "explain": "Le sujet est au nominatif ({ar|الْمَرْفُوعُ})."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-1#6",
+      "type": "order",
+      "fr": "Il est le nom au nominatif, dépouillé des agents prononcés.",
+      "answers": [["هُوَ", "الِاسْمُ", "الْمَرْفُوعُ", "الْعَارِي", "عَنِ", "الْعَوَامِلِ", "اللَّفْظِيَّةِ"]],
+      "punctuation": ".",
+      "explain": "La définition : {ar|هُوَ الِاسْمُ الْمَرْفُوعُ الْعَارِي عَنِ الْعَوَامِلِ اللَّفْظِيَّةِ}."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-1#7",
+      "type": "question",
+      "prompt": { "ar": "مَا الْمُبْتَدَأُ فِي جُمْلَةِ: الْمُدِيرُ فِي الْمَسْجِدِ؟" },
+      "choices": [ { "ar": "الْمُدِيرُ" }, { "ar": "فِي" }, { "ar": "الْمَسْجِدِ" } ],
+      "answer": 0,
+      "hint": "Quel est le sujet dans la phrase : {ar|الْمُدِيرُ فِي الْمَسْجِدِ} ?",
+      "explain": "{ar|الْمُدِيرُ} est le nom par lequel la phrase commence. {ar|فِي الْمَسْجِدِ} est le prédicat."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-1#8",
+      "type": "spot",
+      "instruction": "Touche le sujet de la phrase nominale.",
+      "instructionAr": "عَيِّنِ الْمُبْتَدَأَ.",
+      "words": ["هٰذَا", "بَيْتٌ."],
+      "answers": [0],
+      "fr": "Ceci est une maison.",
+      "explain": "{ar|هٰذَا} est un démonstratif, donc un nom : c'est le sujet. {ar|بَيْتٌ} est le prédicat."
+    }
+  ]
+}

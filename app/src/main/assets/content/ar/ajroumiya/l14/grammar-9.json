@@ -1,0 +1,258 @@
+{
+  "id": "ajroumiya.l14.grammar-9",
+  "type": "grammar",
+  "title": "Le prédicat est une phrase",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l14.grammar-9#1",
+      "type": "tip",
+      "title": "Nominale ou verbale",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand le prédicat est une phrase, elle est nominale (un sujet et un prédicat) ou verbale (un verbe et son sujet). Le professeur donne deux exemples de chaque :"
+        },
+        {
+          "type": "table",
+          "header": ["La phrase prédicat", "Exemple", "Sens"],
+          "rows": [
+            ["nominale", "{ar|زَيْدٌ أَبُوهُ عَالِمٌ}", "Zayd, son père est savant"],
+            ["nominale", "{ar|هِنْدٌ زَوْجُهَا غَنِيٌّ}", "Hind, son mari est riche"],
+            ["verbale", "{ar|زَيْدٌ يَكْتُبُ}", "Zayd écrit"],
+            ["verbale", "{ar|هِنْدٌ يَكْتُبُ زَوْجُهَا}", "Hind, son mari écrit"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "En général, une phrase est nominale ou verbale selon son premier mot (un nom, un verbe) : {ar|زَيْدٌ يَكْتُبُ} est une phrase nominale (elle commence par {ar|زَيْدٌ}), mais son prédicat {ar|يَكْتُبُ} est une phrase verbale (tome 3)."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l14.grammar-9#2",
+      "type": "analysis",
+      "words": ["زَيْدٌ", "يَكْتُبُ", "أَبُوهُ"],
+      "fr": "Zayd, son père écrit.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْفِعْلُ", "fr": "le verbe" },
+              "choices": [
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" },
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلُ أَمْرٍ", "fr": "verbe à l'impératif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|يَكْتُبُ} : verbe au présent, au nominatif ; la marque de son nominatif est la damma apparente."
+        },
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْوَاوُ", "fr": "le wāw" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْأَلِفُ", "fr": "l'alif" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la cause" },
+              "choices": [
+                { "ar": "الْأَسْمَاءِ الْخَمْسَةِ", "fr": "les cinq noms" },
+                { "ar": "الْأَفْعَالِ الْخَمْسَةِ", "fr": "les cinq verbes" },
+                { "ar": "جَمْعِ الْمُذَكَّرِ السَّالِمِ", "fr": "le pluriel masculin sain" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ مِنَ"
+            }
+          ],
+          "fr": "{ar|أَبُوهُ} : sujet du verbe, au nominatif ; la marque de son nominatif est le wāw, parce que c'est l'un des cinq noms."
+        }
+      ],
+      "explain": "Le professeur ajoute : {ar|يَكْتُبُ أَبُوهُ: الْجُمْلَةُ الْفِعْلِيَّةُ فِي مَحَلِّ رَفْعِ خَبَرٍ لِلْمُبْتَدَأِ زَيْدٌ}."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-9#3",
+      "type": "tip",
+      "title": "L'analyse d'un prédicat qui est une phrase",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur analyse d'abord les mots, puis il donne la place de la phrase entière :"
+        },
+        {
+          "type": "table",
+          "header": ["Ce qu'on analyse", "L'analyse du professeur"],
+          "rows": [
+            [
+              "{ar|أَبُوهُ} dans {ar|زَيْدٌ أَبُوهُ فِي الْفَصْلِ}",
+              "{ar|مُبْتَدَأٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الْوَاوُ لِأَنَّهُ مِنَ الْأَسْمَاءِ الْخَمْسَةِ}"
+            ],
+            ["{ar|فِي الْفَصْلِ}", "{ar|جَارٌّ وَمَجْرُورٌ فِي مَحَلِّ رَفْعِ خَبَرٍ لِلْمُبْتَدَأِ أَبُوهُ}"],
+            [
+              "{ar|أَبُوهُ فِي الْفَصْلِ}",
+              "{ar|الْجُمْلَةُ الِاسْمِيَّةُ فِي مَحَلِّ رَفْعِ خَبَرٍ لِلْمُبْتَدَأِ زَيْدٌ}"
+            ],
+            [
+              "{ar|يَكْتُبُ} dans {ar|زَيْدٌ يَكْتُبُ}",
+              "{ar|فِعْلٌ مُضَارِعٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ، وَفَاعِلُهُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ هُوَ يَعُودُ عَلَى زَيْدٍ}"
+            ],
+            [
+              "{ar|يَكْتُبُ} (la phrase entière)",
+              "{ar|الْجُمْلَةُ الْفِعْلِيَّةُ فِي مَحَلِّ رَفْعِ خَبَرٍ لِلْمُبْتَدَأِ زَيْدٌ}"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l14.grammar-9#4",
+      "type": "tip",
+      "title": "Le lien avec le sujet",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "يُشْتَرَطُ فِي الْجُمْلَةِ الْوَاقِعَةِ خَبَرًا أَنْ تَشْتَمِلَ عَلَى رَابِطٍ يَرْبِطُهَا بِالْمُبْتَدَأِ.",
+          "fr": "Une phrase qui sert de prédicat doit contenir un lien qui la relie au sujet."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne deux sortes de lien (il en existe d'autres, que tu verras plus tard) :"
+        },
+        {
+          "type": "table",
+          "header": ["Le lien", "Exemple", "Sens"],
+          "rows": [
+            [
+              "un pronom qui renvoie au sujet",
+              "{ar|زَيْدٌ أَبُوهُ قَائِمٌ} ; {ar|زَيْدٌ يَكْتُبُ (هُوَ)}",
+              "Zayd, son père est debout ; Zayd écrit (il)"
+            ],
+            [
+              "un démonstratif qui désigne le sujet",
+              "{ar|وَلِبَاسُ التَّقْوَى ذٰلِكَ خَيْرٌ}",
+              "Et le vêtement de la piété, cela est meilleur (Coran 7:26)"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans le verset, le sujet est {ar|لِبَاسُ التَّقْوَى} (« le vêtement de la piété » ; {ar|لِبَاسٌ} : un vêtement). Son prédicat est la phrase {ar|ذٰلِكَ خَيْرٌ}, et {ar|ذٰلِكَ} en est le lien."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l14.grammar-9#5",
+      "type": "spot",
+      "instruction": "Touche le lien.",
+      "instructionAr": "عَيِّنِ الرَّابِطَ.",
+      "words": ["زَيْدٌ", "أَبُوهُ", "قَائِمٌ."],
+      "answers": [1],
+      "fr": "Zayd, son père est debout.",
+      "explain": "Le lien est le pronom {ar|هُ} de {ar|أَبُوهُ} : il renvoie à {ar|زَيْدٌ}."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-9#6",
+      "type": "sort",
+      "categories": [ { "fr": "une phrase nominale" }, { "fr": "une phrase verbale" } ],
+      "cards": [
+        { "fr": "le prédicat de {ar|زَيْدٌ أَبُوهُ عَالِمٌ}", "category": 0 },
+        { "fr": "le prédicat de {ar|زَيْدٌ يَكْتُبُ}", "category": 1 },
+        { "fr": "le prédicat de {ar|هِنْدٌ زَوْجُهَا غَنِيٌّ}", "category": 0 },
+        { "fr": "le prédicat de {ar|هِنْدٌ يَكْتُبُ زَوْجُهَا}", "category": 1 },
+        { "fr": "le prédicat de {ar|الطَّالِبُ أَبُوهُ مُدَرِّسٌ}", "category": 0 },
+        { "fr": "le prédicat de {ar|الْمُدَرِّسُ يَكْتُبُ}", "category": 1 }
+      ],
+      "instruction": "Le prédicat est une phrase nominale ou verbale ?",
+      "instructionAr": "أَهٰذَا الْخَبَرُ جُمْلَةٌ اسْمِيَّةٌ أَمْ فِعْلِيَّةٌ؟",
+      "explain": "Le prédicat est nominal s'il commence par un nom ({ar|أَبُوهُ}, {ar|زَوْجُهَا}) et verbal s'il commence par un verbe ({ar|يَكْتُبُ})."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-9#7",
+      "type": "true_false",
+      "statement": {
+        "fr": "Dans {ar|زَيْدٌ يَكْتُبُ}, la phrase entière est nominale, mais son prédicat est une phrase verbale."
+      },
+      "answer": true,
+      "explain": "Oui : la phrase commence par un nom ; son prédicat {ar|يَكْتُبُ} commence par un verbe."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-9#8",
+      "type": "fill_gap",
+      "sentence": "زَيْدٌ {0} قَائِمٌ.",
+      "fr": "Zayd, son père est debout.",
+      "gaps": [ { "answers": ["أَبُوهُ"] } ],
+      "options": ["أَبُوهُ", "أَبُوكَ", "أَبِي"],
+      "explain": "Le prédicat {ar|أَبُوهُ قَائِمٌ} doit contenir un pronom qui renvoie à {ar|زَيْدٌ} : {ar|هُ}, « son »."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-9#9",
+      "type": "order",
+      "fr": "Hind, son mari est riche.",
+      "answers": [["هِنْدٌ", "زَوْجُهَا", "غَنِيٌّ"]],
+      "explain": "Le sujet {ar|هِنْدٌ}, puis la phrase prédicat {ar|زَوْجُهَا غَنِيٌّ}, dont le lien est {ar|هَا}."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-9#10",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "زَيْدٌ {0}.",
+      "answers": ["يَكْتُبُ"],
+      "fr": "Zayd écrit.",
+      "explain": "Le prédicat est une phrase verbale ; son sujet est le « il » caché, qui renvoie à {ar|زَيْدٌ}."
+    }
+  ]
+}

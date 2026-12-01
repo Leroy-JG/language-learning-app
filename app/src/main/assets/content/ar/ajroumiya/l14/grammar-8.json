@@ -1,0 +1,122 @@
+{
+  "id": "ajroumiya.l14.grammar-8",
+  "type": "grammar",
+  "title": "Les sortes de prédicat : le mot seul et le reste",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    { "id": "ajroumiya.l14.grammar-8#1", "type": "present", "item": "p:khabar-qismani-matn" },
+    {
+      "id": "ajroumiya.l14.grammar-8#2",
+      "type": "tip",
+      "title": "Deux sortes selon le livre, trois selon le professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre dit : le prédicat est un mot seul, ou bien ce n'est pas un mot seul, et alors c'est l'une de quatre choses. Le professeur range les mêmes choses en trois sortes :"
+        },
+        {
+          "type": "table",
+          "header": ["Selon le livre", "Selon le professeur", "Exemple du livre"],
+          "rows": [
+            ["un mot seul ({ar|مُفْرَدٌ})", "un mot seul ({ar|مُفْرَدٌ})", "{ar|زَيْدٌ قَائِمٌ}"],
+            ["la préposition et son nom", "une quasi-phrase ({ar|شِبْهُ جُمْلَةٍ})", "{ar|زَيْدٌ فِي الدَّارِ}"],
+            ["l'adverbe", "une quasi-phrase ({ar|شِبْهُ جُمْلَةٍ})", "{ar|زَيْدٌ عِنْدَكَ}"],
+            ["le verbe avec son sujet", "une phrase verbale ({ar|جُمْلَةٌ})", "{ar|زَيْدٌ قَامَ أَبُوهُ}"],
+            [
+              "le sujet avec son prédicat",
+              "une phrase nominale ({ar|جُمْلَةٌ})",
+              "{ar|زَيْدٌ جَارِيَتُهُ ذَاهِبَةٌ}"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l14.grammar-8#3",
+      "type": "tip",
+      "title": "Le prédicat mot seul",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "الْمُرَادُ بِالْمُفْرَدِ هُوَ مَا لَيْسَ جُمْلَةً وَلَا شِبْهَ جُمْلَةٍ، وَلَيْسَ الْمُرَادُ هُنَا مَا لَيْسَ جَمْعًا وَلَا مُثَنًّى.",
+          "fr": "Par « mot seul », on entend ce qui n'est ni une phrase ni une quasi-phrase ; on n'entend pas ici ce qui n'est ni un pluriel ni un duel."
+        },
+        {
+          "type": "resume",
+          "ar": "وَالْخَبَرُ الْمُفْرَدُ لَا يَكُونُ إِلَّا مَرْفُوعًا.",
+          "fr": "Le prédicat mot seul est toujours au nominatif (dans la phrase nominale simple, avant qu'un agent comme {ar|كَانَ} n'entre sur elle)."
+        },
+        {
+          "type": "table",
+          "header": ["L'exemple du professeur", "Le prédicat", "Sa marque du nominatif"],
+          "rows": [
+            ["{ar|زَيْدٌ قَائِمٌ}", "singulier masculin", "la damma"],
+            ["{ar|الزَّيْدَانِ قَائِمَانِ}", "duel", "l'alif"],
+            ["{ar|الزَّيْدُونَ قَائِمُونَ}", "pluriel masculin sain", "le wāw"],
+            ["{ar|هِنْدٌ قَائِمَةٌ}", "singulier féminin", "la damma"],
+            ["{ar|الْهِنْدَاتُ قَائِمَاتٌ}", "pluriel féminin sain", "la damma"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Un prédicat au duel ou au pluriel est donc un « mot seul » : ici, {ar|مُفْرَدٌ} veut dire « qui n'est pas une phrase » (tome 3), et non « au singulier »."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l14.grammar-8#4",
+      "type": "sort",
+      "categories": [ { "fr": "un mot seul" }, { "fr": "une phrase" }, { "fr": "une quasi-phrase" } ],
+      "cards": [
+        { "fr": "{ar|قَائِمَانِ} dans {ar|الزَّيْدَانِ قَائِمَانِ}", "category": 0 },
+        { "fr": "{ar|يَكْتُبُ} dans {ar|زَيْدٌ يَكْتُبُ}", "category": 1 },
+        { "fr": "{ar|فِي الدَّارِ} dans {ar|زَيْدٌ فِي الدَّارِ}", "category": 2 },
+        { "fr": "{ar|أَبُوهُ قَائِمٌ} dans {ar|زَيْدٌ أَبُوهُ قَائِمٌ}", "category": 1 },
+        { "fr": "{ar|عِنْدَكَ} dans {ar|زَيْدٌ عِنْدَكَ}", "category": 2 },
+        { "fr": "{ar|قَائِمُونَ} dans {ar|الزَّيْدُونَ قَائِمُونَ}", "category": 0 }
+      ],
+      "instruction": "Quelle sorte de prédicat est-ce ?",
+      "instructionAr": "مَا نَوْعُ الْخَبَرِ؟",
+      "explain": "Un mot seul : {ar|قَائِمَانِ}, {ar|قَائِمُونَ}. Une phrase : {ar|يَكْتُبُ} (verbale), {ar|أَبُوهُ قَائِمٌ} (nominale). Une quasi-phrase : {ar|فِي الدَّارِ} et {ar|عِنْدَكَ}. Un verbe seul comme {ar|يَكْتُبُ} est déjà une phrase : son sujet est un « il » caché."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-8#5",
+      "type": "question",
+      "prompt": {
+        "fr": "Dans {ar|الزَّيْدُونَ قَائِمُونَ}, le prédicat est-il un « mot seul », alors qu'il est au pluriel ?"
+      },
+      "choices": [
+        { "fr": "oui : « mot seul » veut dire qu'il n'est ni une phrase ni une quasi-phrase" },
+        { "fr": "non : un pluriel est une phrase" },
+        { "fr": "non : un pluriel est une quasi-phrase" }
+      ],
+      "answer": 0,
+      "explain": "{ar|قَائِمُونَ} est un seul mot : ni une phrase ni une quasi-phrase. Le duel et le pluriel sont donc des prédicats « mot seul »."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-8#6",
+      "type": "true_false",
+      "statement": { "fr": "Un prédicat au duel n'est jamais un « mot seul »." },
+      "answer": false,
+      "explain": "Faux : {ar|قَائِمَانِ} est un mot seul, même au duel. Ici, « mot seul » s'oppose à « phrase », il ne s'oppose pas à « duel »."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-8#7",
+      "type": "fill_gap",
+      "sentence": "الْخَبَرُ الْمُفْرَدُ لَا يَكُونُ إِلَّا {0}.",
+      "fr": "Le prédicat mot seul est toujours au nominatif.",
+      "gaps": [ { "answers": ["مَرْفُوعًا"] } ],
+      "options": ["مَرْفُوعًا", "مَنْصُوبًا", "مَجْرُورًا"],
+      "explain": "Le prédicat mot seul est au nominatif : {ar|مَرْفُوعًا}."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-8#8",
+      "type": "order",
+      "fr": "Et ce qui n'est pas un mot seul, ce sont quatre choses.",
+      "answers": [["وَغَيْرُ", "الْمُفْرَدِ", "أَرْبَعَةُ", "أَشْيَاءَ"]],
+      "explain": "C'est le début de la phrase du livre : {ar|وَغَيْرُ الْمُفْرَدِ أَرْبَعَةُ أَشْيَاءَ}."
+    }
+  ]
+}

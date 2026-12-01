@@ -1,0 +1,300 @@
+{
+  "id": "ajroumiya.l14.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l14.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire « dépouillé des agents prononcés » ?" },
+      "choices": [
+        { "fr": "aucun mot de la phrase n'agit sur le sujet" },
+        { "fr": "le sujet n'a pas de voyelle finale" },
+        { "fr": "le sujet est toujours un pronom" }
+      ],
+      "answer": 0,
+      "explain": "Un agent prononcé est un mot de la phrase qui agit sur un autre ; le sujet n'en a aucun devant lui."
+    },
+    {
+      "id": "ajroumiya.l14.quiz#2",
+      "type": "sort",
+      "categories": [ { "fr": "un agent prononcé" }, { "fr": "un agent de sens" } ],
+      "cards": [
+        { "ar": "لَمْ", "category": 0 },
+        { "ar": "الِابْتِدَاءُ", "category": 1 },
+        { "ar": "ظَنَّ", "category": 0 },
+        { "ar": "التَّجَرُّدُ", "category": 1 }
+      ],
+      "instruction": "Agent prononcé ou agent de sens ?",
+      "instructionAr": "أَهٰذَا عَامِلٌ لَفْظِيٌّ أَمْ مَعْنَوِيٌّ؟",
+      "explain": "{ar|لَمْ} et {ar|ظَنَّ} sont des mots de la phrase. {ar|الِابْتِدَاءُ} et {ar|التَّجَرُّدُ} sont des agents de sens."
+    },
+    {
+      "id": "ajroumiya.l14.quiz#3",
+      "type": "analysis",
+      "words": ["هٰذَا", "بَيْتٌ"],
+      "fr": "Ceci est une maison.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "نَوْعُ الْكَلِمَةِ", "fr": "la sorte de mot" },
+              "choices": [
+                { "ar": "اسْمُ إِشَارَةٍ", "fr": "démonstratif" },
+                { "ar": "ضَمِيرٌ مُنْفَصِلٌ", "fr": "pronom isolé" },
+                { "ar": "اسْمٌ مَوْصُولٌ", "fr": "relatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [ { "ar": "مَبْنِيٌّ", "fr": "invariable" }, { "ar": "مُعْرَبٌ", "fr": "variable" } ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا؟", "fr": "sur quoi ?" },
+              "choices": [
+                { "ar": "السُّكُونِ", "fr": "le sukūn" },
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "الضَّمِّ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            },
+            {
+              "ask": { "ar": "الْمَحَلُّ", "fr": "la place" },
+              "choices": [
+                { "ar": "رَفْعٍ", "fr": "nominatif" },
+                { "ar": "نَصْبٍ", "fr": "accusatif" },
+                { "ar": "جَرٍّ", "fr": "génitif" }
+              ],
+              "answer": 0,
+              "lead": "فِي مَحَلِّ"
+            },
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|هٰذَا} : démonstratif invariable, construit sur le sukūn, à la place du nominatif ; sujet de la phrase nominale."
+        },
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "خَبَرٌ", "fr": "prédicat" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْوَاوُ", "fr": "le wāw" },
+                { "ar": "الْأَلِفُ", "fr": "l'alif" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|بَيْتٌ} : prédicat, au nominatif ; la marque de son nominatif est la damma apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l14.quiz#4",
+      "type": "question",
+      "prompt": { "ar": "مَا إِعْرَابُ كَلِمَةِ بَيْتٌ فِي جُمْلَةِ: هٰذَا بَيْتٌ؟" },
+      "choices": [
+        { "ar": "خَبَرٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ" },
+        { "ar": "مُبْتَدَأٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ" },
+        { "ar": "خَبَرٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الْوَاوُ" }
+      ],
+      "answer": 0,
+      "hint": "Quelle est l'analyse de {ar|بَيْتٌ} dans {ar|هٰذَا بَيْتٌ} ?",
+      "explain": "{ar|بَيْتٌ} est le prédicat ; sa marque du nominatif est la damma."
+    },
+    {
+      "id": "ajroumiya.l14.quiz#5",
+      "type": "question",
+      "prompt": { "fr": "D'après les raisons du professeur, laquelle de ces phrases a un sujet indéfini permis ?" },
+      "choices": [ { "ar": "أَطَالِبٌ فِي الْفَصْلِ؟" }, { "ar": "رَجُلٌ قَائِمٌ" }, { "ar": "طَالِبٌ جَالِسٌ" } ],
+      "answer": 0,
+      "explain": "{ar|أَطَالِبٌ فِي الْفَصْلِ؟} est une question : la première raison. Les deux autres phrases n'ont ni question, ni adjectif qui décrit le sujet, ni annexion, ni prédicat passé devant."
+    },
+    {
+      "id": "ajroumiya.l14.quiz#6",
+      "type": "fill_gap",
+      "sentence": "{0} طُلَّابٌ.",
+      "fr": "Ils sont étudiants.",
+      "gaps": [ { "answers": ["هُمْ"] } ],
+      "options": ["هُمْ", "هِيَ", "أَنْتِ"],
+      "explain": "Le prédicat est au pluriel masculin : le sujet est {ar|هُمْ}, « eux »."
+    },
+    {
+      "id": "ajroumiya.l14.quiz#7",
+      "type": "true_false",
+      "statement": { "fr": "Le kāf collé de {ar|كِتَابُكَ} peut être le sujet d'une phrase nominale." },
+      "answer": false,
+      "explain": "Non : un pronom collé ne commence jamais la phrase. Le sujet d'une phrase nominale est un nom, ou un pronom isolé du nominatif."
+    },
+    {
+      "id": "ajroumiya.l14.quiz#8",
+      "type": "question",
+      "prompt": { "ar": "مَا نَوْعُ الْخَبَرِ فِي جُمْلَةِ: زَيْدٌ يَكْتُبُ؟" },
+      "choices": [ { "ar": "جُمْلَةٌ فِعْلِيَّةٌ" }, { "ar": "جُمْلَةٌ اسْمِيَّةٌ" }, { "ar": "شِبْهُ جُمْلَةٍ" } ],
+      "answer": 0,
+      "hint": "Quelle est la sorte du prédicat dans {ar|زَيْدٌ يَكْتُبُ} ?",
+      "explain": "{ar|يَكْتُبُ} commence par un verbe : c'est une phrase verbale."
+    },
+    {
+      "id": "ajroumiya.l14.quiz#9",
+      "type": "sort",
+      "categories": [ { "fr": "un mot seul" }, { "fr": "une phrase" }, { "fr": "une quasi-phrase" } ],
+      "cards": [
+        { "fr": "{ar|مُجْتَهِدُونَ} dans {ar|الطُّلَّابُ مُجْتَهِدُونَ}", "category": 0 },
+        { "fr": "{ar|أَبُوهُ مُدَرِّسٌ} dans {ar|زَيْدٌ أَبُوهُ مُدَرِّسٌ}", "category": 1 },
+        { "fr": "{ar|فِي الْفَصْلِ} dans {ar|الطُّلَّابُ فِي الْفَصْلِ}", "category": 2 },
+        { "fr": "{ar|يَكْتُبُ} dans {ar|هِنْدٌ يَكْتُبُ}", "category": 1 }
+      ],
+      "instruction": "Quelle sorte de prédicat est-ce ?",
+      "instructionAr": "مَا نَوْعُ الْخَبَرِ؟",
+      "explain": "Un mot seul : {ar|مُجْتَهِدُونَ}. Une phrase : {ar|أَبُوهُ مُدَرِّسٌ}, {ar|يَكْتُبُ}. Une quasi-phrase : {ar|فِي الْفَصْلِ}."
+    },
+    {
+      "id": "ajroumiya.l14.quiz#10",
+      "type": "spot",
+      "instruction": "Touche le lien.",
+      "instructionAr": "عَيِّنِ الرَّابِطَ.",
+      "words": ["الْمُدَرِّسُ", "كِتَابُهُ", "جَدِيدٌ."],
+      "answers": [1],
+      "fr": "L'enseignant, son livre est neuf.",
+      "explain": "Le lien est le pronom {ar|هُ} de {ar|كِتَابُهُ} : il renvoie à {ar|الْمُدَرِّسُ}."
+    },
+    {
+      "id": "ajroumiya.l14.quiz#11",
+      "type": "analysis",
+      "words": ["الطُّلَّابُ", "مُجْتَهِدُونَ"],
+      "fr": "Les étudiants sont studieux.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "خَبَرٌ", "fr": "prédicat" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْوَاوُ", "fr": "le wāw" },
+                { "ar": "الْأَلِفُ", "fr": "l'alif" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الضَّمَّةِ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            }
+          ],
+          "fr": "{ar|مُجْتَهِدُونَ} : prédicat, au nominatif ; la marque de son nominatif est le wāw, en remplacement de la damma."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l14.quiz#12",
+      "type": "question",
+      "prompt": { "fr": "Que font les agents qui entrent sur la phrase nominale ?" },
+      "choices": [
+        { "fr": "ils changent le sens de la phrase et le cas du sujet et du prédicat" },
+        { "fr": "ils changent seulement le sens" },
+        { "fr": "ils suppriment le prédicat" }
+      ],
+      "answer": 0,
+      "explain": "Ces agents ont deux effets : changer le sens de la phrase, et changer le statut et l'analyse du sujet et du prédicat."
+    },
+    {
+      "id": "ajroumiya.l14.quiz#13",
+      "type": "sort",
+      "categories": [
+        { "fr": "sujet au nominatif, prédicat à l'accusatif" },
+        { "fr": "sujet à l'accusatif, prédicat au nominatif" },
+        { "fr": "les deux à l'accusatif" }
+      ],
+      "cards": [
+        { "ar": "كَانَ", "category": 0 },
+        { "ar": "إِنَّ", "category": 1 },
+        { "ar": "أَظُنُّ", "category": 2 },
+        { "ar": "أَصْبَحَ", "category": 0 },
+        { "ar": "لَعَلَّ", "category": 1 }
+      ],
+      "instruction": "Que fait cet agent ?",
+      "instructionAr": "مَاذَا يَفْعَلُ هٰذَا الْعَامِلُ؟",
+      "explain": "{ar|كَانَ} et {ar|أَصْبَحَ} : sujet au nominatif. {ar|إِنَّ} et {ar|لَعَلَّ} : sujet à l'accusatif. {ar|أَظُنُّ} : les deux à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l14.quiz#14",
+      "type": "fill_gap",
+      "sentence": "الْمُبْتَدَأُ: هُوَ الِاسْمُ الْمَرْفُوعُ الْعَارِي عَنِ {0} اللَّفْظِيَّةِ.",
+      "fr": "Le sujet est le nom au nominatif, dépouillé des agents prononcés.",
+      "gaps": [ { "answers": ["الْعَوَامِلِ"] } ],
+      "options": ["الْعَوَامِلِ", "الْحَرَكَاتِ", "الْأَسْمَاءِ"],
+      "explain": "La définition du livre : {ar|الْعَارِي عَنِ الْعَوَامِلِ اللَّفْظِيَّةِ}."
+    },
+    {
+      "id": "ajroumiya.l14.quiz#15",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les étudiants sont dans la mosquée.",
+      "answers": ["الطُّلَّابُ فِي الْمَسْجِدِ"],
+      "explain": "Le sujet {ar|الطُّلَّابُ}, puis la quasi-phrase prédicat {ar|فِي الْمَسْجِدِ}."
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "id": "ajroumiya.l14.grammar-7",
+  "type": "grammar",
+  "title": "Les douze pronoms sujets",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l14.grammar-7#1",
+      "type": "tip",
+      "title": "Les douze pronoms isolés du nominatif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre énumère les douze pronoms qui peuvent être sujet, et le professeur donne un exemple de chacun avec {ar|طَالِبٌ} :"
+        },
+        {
+          "type": "table",
+          "header": ["Le pronom", "Celui qu'il désigne", "Exemple"],
+          "rows": [
+            ["{ar|أَنَا}", "je", "{ar|أَنَا طَالِبٌ}"],
+            ["{ar|نَحْنُ}", "nous", "{ar|نَحْنُ طُلَّابٌ}"],
+            ["{ar|أَنْتَ}", "tu (à un homme)", "{ar|أَنْتَ طَالِبٌ}"],
+            ["{ar|أَنْتِ}", "tu (à une femme)", "{ar|أَنْتِ طَالِبَةٌ}"],
+            ["{ar|أَنْتُمَا}", "vous deux", "{ar|أَنْتُمَا طَالِبَانِ} ou {ar|أَنْتُمَا طَالِبَتَانِ}"],
+            ["{ar|أَنْتُمْ}", "vous (des hommes)", "{ar|أَنْتُمْ طُلَّابٌ}"],
+            ["{ar|أَنْتُنَّ}", "vous (des femmes)", "{ar|أَنْتُنَّ طَالِبَاتٌ}"],
+            ["{ar|هُوَ}", "il", "{ar|هُوَ طَالِبٌ}"],
+            ["{ar|هِيَ}", "elle", "{ar|هِيَ طَالِبَةٌ}"],
+            ["{ar|هُمَا}", "eux deux ou elles deux", "{ar|هُمَا طَالِبَانِ} ou {ar|هُمَا طَالِبَتَانِ}"],
+            ["{ar|هُمْ}", "eux (des hommes)", "{ar|هُمْ طُلَّابٌ}"],
+            ["{ar|هُنَّ}", "elles", "{ar|هُنَّ طَالِبَاتٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|أَنَا} et {ar|نَحْنُ} sont les mêmes pour un homme et pour une femme : c'est le prédicat qui montre le genre ({ar|أَنَا طَالِبَةٌ}, dit par une femme). Au duel aussi, {ar|أَنْتُمَا} et {ar|هُمَا} servent pour deux hommes comme pour deux femmes."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l14.grammar-7#2",
+      "type": "sort",
+      "categories": [ { "fr": "celui qui parle" }, { "fr": "celui à qui l'on parle" }, { "fr": "celui dont on parle" } ],
+      "cards": [
+        { "ar": "أَنَا", "category": 0 },
+        { "ar": "نَحْنُ", "category": 0 },
+        { "ar": "أَنْتَ", "category": 1 },
+        { "ar": "أَنْتُمْ", "category": 1 },
+        { "ar": "أَنْتُنَّ", "category": 1 },
+        { "ar": "هُوَ", "category": 2 },
+        { "ar": "هُمَا", "category": 2 },
+        { "ar": "هُنَّ", "category": 2 }
+      ],
+      "instruction": "Qui désigne ce pronom ?",
+      "explain": "{ar|أَنَا} et {ar|نَحْنُ} : celui qui parle. {ar|أَنْتَ}, {ar|أَنْتُمْ} et {ar|أَنْتُنَّ} : celui à qui l'on parle. {ar|هُوَ}, {ar|هُمَا} et {ar|هُنَّ} : celui dont on parle."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-7#3",
+      "type": "question",
+      "prompt": { "fr": "Quel pronom désigne « elles » ?" },
+      "choices": [ { "ar": "هُنَّ" }, { "ar": "هُمْ" }, { "ar": "هِيَ" } ],
+      "answer": 0,
+      "explain": "{ar|هُنَّ} est le pluriel féminin de la troisième personne. {ar|هُمْ} : « eux » ; {ar|هِيَ} : « elle »."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-7#4",
+      "type": "fill_gap",
+      "sentence": "{0} طَالِبَةٌ.",
+      "fr": "Tu es étudiante. (à une femme)",
+      "gaps": [ { "answers": ["أَنْتِ"] } ],
+      "options": ["أَنْتِ", "هُوَ", "أَنَا"],
+      "explain": "« Tu », à une femme : {ar|أَنْتِ}. {ar|هُوَ} est masculin ; avec {ar|أَنَا} on parlerait de soi."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-7#5",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "{0} طُلَّابٌ.",
+      "answers": ["نَحْنُ"],
+      "fr": "Nous sommes étudiants.",
+      "explain": "« Nous » : {ar|نَحْنُ}."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-7#6",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "{0} طَالِبَتَانِ.",
+      "answers": ["أَنْتُمَا"],
+      "fr": "Vous deux, vous êtes étudiantes.",
+      "explain": "« Vous deux » : {ar|أَنْتُمَا}, qui s'accorde avec le prédicat au duel."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-7#7",
+      "type": "true_false",
+      "statement": { "fr": "{ar|أَنْتُمَا} s'emploie pour deux hommes comme pour deux femmes." },
+      "answer": true,
+      "explain": "Oui : le duel ne distingue pas le genre dans le pronom ; c'est le prédicat ({ar|طَالِبَانِ} ou {ar|طَالِبَتَانِ}) qui le montre."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-7#8",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|هِيَ طَالِبَةٌ}, pourquoi le prédicat est-il au féminin ?" },
+      "choices": [
+        { "fr": "parce que le sujet {ar|هِيَ} est féminin" },
+        { "fr": "parce que le prédicat vient en dernier" },
+        { "fr": "parce que le sujet est au duel" }
+      ],
+      "answer": 0,
+      "explain": "Le prédicat s'accorde avec le sujet en genre : {ar|هِيَ} (« elle ») donne {ar|طَالِبَةٌ}."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-7#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Il est étudiant.",
+      "answers": ["هُوَ طَالِبٌ"],
+      "explain": "Le sujet {ar|هُوَ} et le prédicat masculin {ar|طَالِبٌ}."
+    }
+  ]
+}

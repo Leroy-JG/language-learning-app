@@ -1,0 +1,136 @@
+{
+  "id": "ajroumiya.l14.grammar-6",
+  "type": "grammar",
+  "title": "Les sortes de sujet : apparent ou pronom",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    { "id": "ajroumiya.l14.grammar-6#1", "type": "present", "item": "p:mubtada-qismani-matn" },
+    {
+      "id": "ajroumiya.l14.grammar-6#2",
+      "type": "tip",
+      "title": "Apparent ou pronom",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre range le sujet en deux sortes. Pour l'apparent, il renvoie à ce dont il a déjà parlé : le nom écrit dans la phrase. Le professeur range l'apparent à son tour en deux, d'après un schéma ; le tableau donne donc trois lignes en tout :"
+        },
+        {
+          "type": "table",
+          "header": ["La sorte de sujet", "Exemple", "Sens"],
+          "rows": [
+            ["un nom apparent véritable ({ar|صَرِيحٌ})", "{ar|زَيْدٌ قَائِمٌ}", "Zayd est debout"],
+            [
+              "un nom apparent reconstitué ({ar|مُؤَوَّلٌ})",
+              "{ar|أَنْ تَصُومَ خَيْرٌ لَكَ}",
+              "Que tu jeûnes est meilleur pour toi"
+            ],
+            ["un pronom ({ar|ضَمِيرٌ})", "{ar|أَنَا نَائِمٌ}", "Je suis endormi"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le nom reconstitué est celui que tu as vu au tome 3 : {ar|أَنْ} et un verbe tiennent la place d'un nom."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l14.grammar-6#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle sorte de sujet est {ar|أَنْ تَصُومَ} dans {ar|أَنْ تَصُومَ خَيْرٌ لَكَ} ?" },
+      "choices": [ { "fr": "un nom apparent reconstitué" }, { "fr": "un nom apparent véritable" }, { "fr": "un pronom" } ],
+      "answer": 0,
+      "explain": "{ar|أَنْ} et le verbe {ar|تَصُومَ} équivalent à un nom (« ton jeûne ») : c'est un nom apparent reconstitué : le sujet dont le prédicat est {ar|خَيْرٌ}."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-6#4",
+      "type": "tip",
+      "title": "Un pronom sujet est un pronom isolé",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "إِذَا كَانَ الْمُبْتَدَأُ ضَمِيرًا لَا يَكُونُ إِلَّا ضَمِيرَ رَفْعٍ مُنْفَصِلًا.",
+          "fr": "Quand le sujet est un pronom, ce ne peut être qu'un pronom isolé du nominatif."
+        },
+        {
+          "type": "rappel",
+          "ar": "الضَّمِيرُ الْمُنْفَصِلُ مَا يُبْدَأُ بِهِ فِي النُّطْقِ وَيَقَعُ بَعْدَ إِلَّا.",
+          "fr": "Le pronom isolé est celui par lequel on peut commencer à parler et qui peut venir après {ar|إِلَّا}."
+        },
+        {
+          "type": "rappel",
+          "ar": "الضَّمِيرُ الْمُتَّصِلُ مَا لَا يُبْدَأُ بِهِ فِي النُّطْقِ وَلَا يَقَعُ بَعْدَ إِلَّا.",
+          "fr": "Le pronom collé est celui par lequel on ne peut pas commencer à parler et qui ne peut pas venir après {ar|إِلَّا}."
+        },
+        {
+          "type": "table",
+          "header": ["Le pronom", "Peut-il être sujet ?", "Pourquoi"],
+          "rows": [
+            ["{ar|أَنَا}", "oui", "isolé, au nominatif"],
+            ["le kāf de {ar|كِتَابُكَ}", "non", "collé : on ne commence pas à parler par lui"],
+            ["{ar|إِيَّاكَ}", "non", "isolé, mais à l'accusatif"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l14.grammar-6#5",
+      "type": "sort",
+      "categories": [ { "fr": "il peut être sujet" }, { "fr": "il ne peut pas être sujet" } ],
+      "cards": [
+        { "ar": "أَنَا", "category": 0 },
+        { "ar": "هُمْ", "category": 0 },
+        { "fr": "le kāf de {ar|كِتَابُكَ}", "category": 1 },
+        { "fr": "le tāʾ de {ar|ضَرَبْتُ}", "category": 1 },
+        { "ar": "إِيَّاكَ", "category": 1 },
+        { "ar": "نَحْنُ", "category": 0 }
+      ],
+      "instruction": "Peut-il être sujet ?",
+      "explain": "Seuls les pronoms isolés du nominatif ({ar|أَنَا}, {ar|هُمْ}, {ar|نَحْنُ}) peuvent être sujet. Les pronoms collés ne commencent jamais la phrase ; {ar|إِيَّاكَ} est un pronom isolé de l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-6#6",
+      "type": "true_false",
+      "statement": { "fr": "{ar|أَنَا} est un pronom isolé du nominatif : il peut être sujet." },
+      "answer": true,
+      "explain": "Oui : {ar|أَنَا طَالِبٌ}, « je suis étudiant »."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-6#7",
+      "type": "spot",
+      "instruction": "Touche le pronom isolé du nominatif.",
+      "instructionAr": "عَيِّنْ ضَمِيرَ الرَّفْعِ الْمُنْفَصِلَ.",
+      "words": ["أَنْتُمْ", "فِي", "الْفَصْلِ."],
+      "answers": [0],
+      "fr": "Vous êtes dans la salle de classe.",
+      "explain": "{ar|أَنْتُمْ} est le pronom isolé du nominatif : il est le sujet."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-6#8",
+      "type": "fill_gap",
+      "sentence": "{0} قَائِمُونَ.",
+      "fr": "Nous sommes debout.",
+      "gaps": [ { "answers": ["نَحْنُ"] } ],
+      "options": ["نَحْنُ", "أَنَا", "أَنْتَ"],
+      "explain": "Le prédicat est au pluriel : le sujet est {ar|نَحْنُ}, « nous »."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-6#9",
+      "type": "question",
+      "prompt": { "ar": "مَا نَوْعُ الْمُبْتَدَأِ فِي جُمْلَةِ: أَنَا نَائِمٌ؟" },
+      "choices": [ { "ar": "ضَمِيرٌ مُنْفَصِلٌ" }, { "ar": "ضَمِيرٌ مُتَّصِلٌ" }, { "ar": "اسْمٌ ظَاهِرٌ" } ],
+      "answer": 0,
+      "hint": "De quelle sorte est le sujet dans {ar|أَنَا نَائِمٌ} ?",
+      "explain": "{ar|أَنَا} est un pronom isolé : il commence la phrase."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-6#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Nous sommes debout.",
+      "answers": ["نَحْنُ قَائِمُونَ"],
+      "explain": "Le sujet {ar|نَحْنُ} et le prédicat au pluriel {ar|قَائِمُونَ}."
+    }
+  ]
+}

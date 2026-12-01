@@ -1,0 +1,141 @@
+{
+  "id": "ajroumiya.l14.grammar-10",
+  "type": "grammar",
+  "title": "Le prédicat est une quasi-phrase",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l14.grammar-10#1",
+      "type": "tip",
+      "title": "Deux sortes de quasi-phrases",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tu connais la quasi-phrase depuis le tome 3. Le professeur en donne deux sortes, avec deux exemples :"
+        },
+        {
+          "type": "table",
+          "header": ["La quasi-phrase", "Exemple", "Sens"],
+          "rows": [
+            ["la préposition et son nom", "{ar|زَيْدٌ فِي الْفَصْلِ}", "Zayd est dans la salle de classe"],
+            ["la préposition et son nom", "{ar|هِنْدٌ مِنَ الصَّالِحَاتِ}", "Hind est parmi les femmes pieuses"],
+            ["un adverbe de lieu", "{ar|زَيْدٌ عِنْدَ عَمْرٍو}", "Zayd est chez ʿAmr"],
+            ["un adverbe de temps", "{ar|الدَّرْسُ يَوْمَ الْخَمِيسِ}", "Le cours est jeudi"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "En général, l'adverbe de temps sert de prédicat à un événement ({ar|الدَّرْسُ}), pas à une personne."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Une quasi-phrase n'est ni une phrase ni un mot seul : c'est un groupe de mots qui tient la place d'un prédicat au nominatif ({ar|فِي مَحَلِّ رَفْعٍ}). L'adverbe garde sa fatha et le nom après la préposition sa kasra."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l14.grammar-10#2",
+      "type": "tip",
+      "title": "L'analyse du professeur",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["La phrase", "L'analyse de la quasi-phrase"],
+          "rows": [
+            ["{ar|زَيْدٌ فِي الْبَيْتِ}", "{ar|فِي الْبَيْتِ: الْجَارُّ وَالْمَجْرُورُ فِي مَحَلِّ رَفْعِ خَبَرٍ}"],
+            ["{ar|زَيْدٌ عِنْدَكَ}", "{ar|عِنْدَكَ: ظَرْفُ مَكَانٍ فِي مَحَلِّ رَفْعِ خَبَرٍ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Comme pour les autres prédicats, le professeur analyse {ar|زَيْدٌ} d'abord : {ar|مُبْتَدَأٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ}."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l14.grammar-10#3",
+      "type": "question",
+      "prompt": { "ar": "مَا إِعْرَابُ فِي الْبَيْتِ فِي جُمْلَةِ: زَيْدٌ فِي الْبَيْتِ؟" },
+      "choices": [
+        { "ar": "جَارٌّ وَمَجْرُورٌ فِي مَحَلِّ رَفْعِ خَبَرٍ" },
+        { "ar": "جَارٌّ وَمَجْرُورٌ فِي مَحَلِّ نَصْبِ خَبَرٍ" },
+        { "ar": "جَارٌّ وَمَجْرُورٌ فِي مَحَلِّ رَفْعِ مُبْتَدَأٍ" }
+      ],
+      "answer": 0,
+      "hint": "Quelle est l'analyse de {ar|فِي الْبَيْتِ} dans {ar|زَيْدٌ فِي الْبَيْتِ} ?",
+      "explain": "{ar|فِي الْبَيْتِ} est une préposition avec son nom, à la place d'un prédicat au nominatif."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-10#4",
+      "type": "sort",
+      "categories": [ { "fr": "la préposition et son nom" }, { "fr": "un adverbe" } ],
+      "cards": [
+        { "ar": "فِي الْفَصْلِ", "category": 0 },
+        { "ar": "عِنْدَ عَمْرٍو", "category": 1 },
+        { "ar": "مِنَ الصَّالِحَاتِ", "category": 0 },
+        { "ar": "يَوْمَ الْخَمِيسِ", "category": 1 },
+        { "ar": "عِنْدَكَ", "category": 1 },
+        { "ar": "فِي الْبَيْتِ", "category": 0 }
+      ],
+      "instruction": "Préposition et son nom, ou adverbe ?",
+      "instructionAr": "أَهٰذَا جَارٌّ وَمَجْرُورٌ أَمْ ظَرْفٌ؟",
+      "explain": "Une préposition ({ar|فِي}, {ar|مِنَ}) met le nom qui suit au génitif. {ar|عِنْدَ} et {ar|يَوْمَ} sont des adverbes (de lieu et de temps), à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-10#5",
+      "type": "spot",
+      "instruction": "Touche l'adverbe de temps.",
+      "instructionAr": "عَيِّنْ ظَرْفَ الزَّمَانِ.",
+      "words": ["الدَّرْسُ", "يَوْمَ", "الْخَمِيسِ."],
+      "answers": [1],
+      "fr": "Le cours est jeudi.",
+      "explain": "{ar|يَوْمَ} est l'adverbe de temps. Avec {ar|الْخَمِيسِ}, il forme la quasi-phrase prédicat."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-10#6",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|الدَّرْسُ يَوْمَ الْخَمِيسِ}, quel est le prédicat ?" },
+      "choices": [ { "ar": "يَوْمَ الْخَمِيسِ" }, { "ar": "الدَّرْسُ يَوْمَ" }, { "ar": "الدَّرْسُ" } ],
+      "answer": 0,
+      "explain": "Le prédicat est le groupe {ar|يَوْمَ الْخَمِيسِ}, une quasi-phrase. {ar|الدَّرْسُ} est le sujet."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-10#7",
+      "type": "fill_gap",
+      "sentence": "زَيْدٌ {0} الْبَيْتِ.",
+      "fr": "Zayd est dans la maison.",
+      "gaps": [ { "answers": ["فِي"] } ],
+      "options": ["فِي", "عِنْدَ", "مِنْ"],
+      "explain": "« Dans » : {ar|فِي}. {ar|عِنْدَ} dirait « chez, près de » et {ar|مِنْ} « de, depuis »."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-10#8",
+      "type": "true_false",
+      "statement": {
+        "fr": "Dans {ar|زَيْدٌ عِنْدَكَ}, {ar|عِنْدَكَ} est un adverbe de lieu qui tient la place d'un prédicat au nominatif."
+      },
+      "answer": true,
+      "explain": "Oui : le professeur l'analyse {ar|ظَرْفُ مَكَانٍ فِي مَحَلِّ رَفْعِ خَبَرٍ}."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-10#9",
+      "type": "order",
+      "fr": "Zayd est chez ʿAmr.",
+      "answers": [["زَيْدٌ", "عِنْدَ", "عَمْرٍو"]],
+      "explain": "Le sujet {ar|زَيْدٌ}, puis la quasi-phrase {ar|عِنْدَ عَمْرٍو}."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-10#10",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "الدَّرْسُ {0} الْخَمِيسِ.",
+      "answers": ["يَوْمَ"],
+      "fr": "Le cours est jeudi.",
+      "explain": "L'adverbe de temps {ar|يَوْمَ}, suivi du jour."
+    }
+  ]
+}

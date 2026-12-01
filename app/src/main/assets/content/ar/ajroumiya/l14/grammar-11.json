@@ -1,0 +1,140 @@
+{
+  "id": "ajroumiya.l14.grammar-11",
+  "type": "grammar",
+  "title": "Les agents qui entrent sur la phrase nominale",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    { "id": "ajroumiya.l14.grammar-11#1", "type": "present", "item": "p:awamil-dakhila-matn" },
+    {
+      "id": "ajroumiya.l14.grammar-11#2",
+      "type": "tip",
+      "title": "Des agents propres à la phrase nominale",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "لِلْجُمْلَةِ الِاسْمِيَّةِ عَوَامِلُ لَفْظِيَّةٌ تَخْتَصُّ بِهَا، وَهٰذِهِ الْعَوَامِلُ تُغَيِّرُ حُكْمَ الْمُبْتَدَأِ وَالْخَبَرِ وَمَعْنَاهُمَا، وَكَذٰلِكَ تُغَيِّرُ إِعْرَابَهُمَا.",
+          "fr": "La phrase nominale a des agents prononcés qui lui sont propres. Ces agents changent le statut du sujet et du prédicat et leur sens, et ils changent aussi leur analyse."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur les appelle {ar|نَوَاسِخُ}. Tu les connais depuis le tome 2 (chapitre 1)."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l14.grammar-11#3",
+      "type": "true_false",
+      "statement": { "fr": "Les agents qui entrent sur la phrase nominale ne changent que le sens, jamais la fin des mots." },
+      "answer": false,
+      "explain": "Faux : ils changent le sens de la phrase, et aussi le cas du sujet et du prédicat (par exemple, après {ar|إِنَّ}, le sujet est à l'accusatif)."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-11#4",
+      "type": "tip",
+      "title": "Ce que veut dire « nawāsikh »",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "النَّوَاسِخُ: جَمْعُ نَاسِخٍ مِنَ الْفِعْلِ نَسَخَ، أَيْ غَيَّرَ أَوْ أَزَالَ.",
+          "fr": "{ar|النَّوَاسِخُ} est le pluriel de {ar|نَاسِخٌ}, du verbe {ar|نَسَخَ}, c'est-à-dire « changer » ou « faire disparaître »."
+        },
+        {
+          "type": "resume",
+          "ar": "وَالنَّوَاسِخُ اصْطِلَاحًا: عَوَامِلُ لَفْظِيَّةٌ تَدْخُلُ عَلَى الْجُمْلَةِ الِاسْمِيَّةِ وَتُغَيِّرُ مَعْنَاهَا وَتُغَيِّرُ حُكْمَ الْمُبْتَدَأِ وَالْخَبَرِ وَإِعْرَابَهُمَا.",
+          "fr": "En grammaire, ce sont des agents prononcés qui entrent sur la phrase nominale, en changent le sens, et changent le statut du sujet et du prédicat et leur analyse."
+        },
+        {
+          "type": "table",
+          "header": ["Les deux effets", "Exemple"],
+          "rows": [
+            ["changer le sens de la phrase", "{ar|لَيْسَ} nie, {ar|إِنَّ} confirme"],
+            [
+              "changer le statut et l'analyse du sujet et du prédicat",
+              "après {ar|إِنَّ}, le sujet est à l'accusatif"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l14.grammar-11#5",
+      "type": "question",
+      "prompt": { "fr": "Quel agent donne à la phrase le sens du passé ?" },
+      "choices": [ { "ar": "كَانَ" }, { "ar": "إِنَّ" }, { "ar": "لَيْسَ" } ],
+      "answer": 0,
+      "explain": "{ar|كَانَ زَيْدٌ عَالِمًا} : « Zayd était savant ». {ar|إِنَّ} confirme, {ar|لَيْسَ} nie."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-11#6",
+      "type": "tip",
+      "title": "Quatre exemples du professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur part de {ar|زَيْدٌ عَالِمٌ} et ajoute un agent devant. Chacun change le sens :"
+        },
+        {
+          "type": "table",
+          "header": ["Mot ajouté", "La phrase", "Ce qu'il change"],
+          "rows": [
+            ["—", "{ar|زَيْدٌ عَالِمٌ}", "phrase de départ : sujet {ar|زَيْدٌ}, prédicat {ar|عَالِمٌ}"],
+            ["{ar|كَانَ}", "{ar|كَانَ زَيْدٌ عَالِمًا}", "le passé"],
+            ["{ar|إِنَّ}", "{ar|إِنَّ زَيْدًا عَالِمٌ}", "la confirmation"],
+            ["{ar|أَظُنُّ}", "{ar|أَظُنُّ زَيْدًا عَالِمًا}", "la supposition (« je pense… »)"],
+            ["{ar|لَيْسَ}", "{ar|لَيْسَ زَيْدٌ عَالِمًا}", "la négation"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans chaque phrase, l'un des deux mots au moins (parfois les deux) change de cas : le sujet, le prédicat, ou les deux, selon l'agent. Tu l'étudieras famille par famille dans les chapitres suivants."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l14.grammar-11#7",
+      "type": "sort",
+      "categories": [ { "fr": "le passé" }, { "fr": "la confirmation" }, { "fr": "la négation" } ],
+      "cards": [
+        { "ar": "كَانَ زَيْدٌ عَالِمًا", "category": 0 },
+        { "ar": "إِنَّ زَيْدًا عَالِمٌ", "category": 1 },
+        { "ar": "لَيْسَ زَيْدٌ عَالِمًا", "category": 2 },
+        { "ar": "كَانَ الْمُدَرِّسُ مُجْتَهِدًا", "category": 0 },
+        { "ar": "إِنَّ الْمُدَرِّسَ مُجْتَهِدٌ", "category": 1 },
+        { "ar": "لَيْسَ الْمُدَرِّسُ مُجْتَهِدًا", "category": 2 }
+      ],
+      "instruction": "Que change cet agent ?",
+      "instructionAr": "مَاذَا يُغَيِّرُ هٰذَا الْعَامِلُ؟",
+      "explain": "{ar|كَانَ} met la phrase au passé, {ar|إِنَّ} la confirme, {ar|لَيْسَ} la nie."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-11#8",
+      "type": "spot",
+      "instruction": "Touche l'agent prononcé.",
+      "instructionAr": "عَيِّنِ الْعَامِلَ اللَّفْظِيَّ.",
+      "words": ["إِنَّ", "زَيْدًا", "عَالِمٌ."],
+      "answers": [0],
+      "fr": "Certes, Zayd est savant.",
+      "explain": "{ar|إِنَّ} est l'agent prononcé placé devant la phrase : il met le sujet à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-11#9",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدًا عَالِمٌ.",
+      "fr": "Certes, Zayd est savant.",
+      "gaps": [ { "answers": ["إِنَّ"] } ],
+      "options": ["إِنَّ", "لَيْسَ", "كَانَ"],
+      "explain": "Le sujet à l'accusatif ({ar|زَيْدًا}) et le prédicat au nominatif ({ar|عَالِمٌ}) : c'est la construction de {ar|إِنَّ}."
+    },
+    {
+      "id": "ajroumiya.l14.grammar-11#10",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "{0} زَيْدٌ عَالِمًا.",
+      "answers": ["لَيْسَ", "مَا"],
+      "fr": "Zayd n'est pas savant.",
+      "explain": "La négation : {ar|لَيْسَ}, qui met le prédicat à l'accusatif. ({ar|مَا} peut jouer le même rôle dans le parler du Hedjaz, comme dans {ar|مَا هٰذَا بَشَرًا} ; il n'est pas étudié ici.)"
+    }
+  ]
+}
