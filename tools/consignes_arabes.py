@@ -399,6 +399,20 @@ CONSIGNES = {
     "Le prédicat est une phrase nominale ou verbale ?": "أَهٰذَا الْخَبَرُ جُمْلَةٌ اسْمِيَّةٌ أَمْ فِعْلِيَّةٌ؟",
     "Sujet ou prédicat ?": "أَهٰذَا مُبْتَدَأٌ أَمْ خَبَرٌ؟",
     "Nom apparent ou pronom ?": "أَهٰذَا اسْمٌ ظَاهِرٌ أَمْ ضَمِيرٌ؟",
+    # Al-Ajroumiya, chapitre 15 (kāna et ses sœurs)
+    "Touche le prédicat.": "عَيِّنِ الْخَبَرَ.",
+    "Touche le verbe.": "عَيِّنِ الْفِعْلَ.",
+    "Touche le verbe (sans le {ar|مَا}).": "عَيِّنِ الْفِعْلَ دُونَ مَا.",
+    "Touche le nom de {ar|مَا بَرِحَ}.": "عَيِّنِ اسْمَ مَا بَرِحَ.",
+    "Touche le nom de {ar|بَاتَ}.": "عَيِّنِ اسْمَ بَاتَ.",
+    "Quel verbe ?": "أَيُّ فِعْلٍ يَدُلُّ عَلَى هٰذَا؟",
+    "Dans quelle famille ?": "فِي أَيِّ قِسْمٍ هٰذِهِ الْكَلِمَةُ؟",
+    "Quelle famille ?": "فِي أَيِّ قِسْمٍ هٰذِهِ الْكَلِمَةُ؟",
+    "Quelle condition ?": "مَا شَرْطُهُ؟",
+    "Quelle conjugaison ?": "أَيُّ تَصَرُّفٍ هٰذَا؟",
+    "Que dit cette phrase ?": "مَاذَا تَقُولُ هٰذِهِ الْجُمْلَةُ؟",
+    "{ar|ظَلَّ} ou {ar|بَاتَ} ?": "أَظَلَّ هٰذَا أَمْ بَاتَ؟",
+    "« kāna » incomplet ou complet ?": "هَلْ كَانَ نَاقِصَةٌ أَمْ تَامَّةٌ؟",
 }
 
 # Une consigne dont le terme arabe n'est enseigné qu'à partir d'un chapitre n'est écrite qu'à partir de celui-ci.

@@ -1,0 +1,176 @@
+{
+  "id": "ajroumiya.l15.grammar-6",
+  "type": "grammar",
+  "title": "« mā dāma » : tant que",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l15.grammar-6#1",
+      "type": "tip",
+      "title": "Le troisième groupe : un mā de durée",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "الْقِسْمُ الثَّالِثُ: مَا تَعْمَلُ بِشَرْطِ أَنْ يَسْبِقَ الْفِعْلَ (مَا) الْمَصْدَرِيَّةُ الظَّرْفِيَّةُ، وَأَنْ يَسْبِقَهَا كَلَامٌ تَتَّصِلُ بِهِ اتِّصَالًا مَعْنَوِيًّا، وَهِيَ فِعْلٌ وَاحِدٌ.",
+          "fr": "Le troisième groupe : ce qui agit à condition que le {ar|مَا} maṣdariyya de durée précède le verbe, et qu'une phrase précède ce {ar|مَا}, à laquelle il se rattache par le sens. C'est un seul verbe."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Tu connais ce {ar|مَا} depuis le tome 4 : il forme, avec le verbe qui le suit, un nom d'action qui dit la durée (« pendant le temps où… »)."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l15.grammar-6#2", "type": "present", "item": "w:ma-dama" },
+    {
+      "id": "ajroumiya.l15.grammar-6#3",
+      "type": "tip",
+      "title": "Le sens et les exemples de {ar|مَا دَامَ}",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "مَا دَامَ: تُفِيدُ اسْتِمْرَارَ الْمَعْنَى الَّذِي قَبْلَهَا مُدَّةً مُحَدَّدَةً (هِيَ مُدَّةُ ثُبُوتِ مَعْنَى خَبَرِهَا لِاسْمِهَا).",
+          "fr": "{ar|مَا دَامَ} dit que ce qui précède dure pendant un temps précis : celui pendant lequel son nom a la qualité de son prédicat."
+        },
+        {
+          "type": "example",
+          "ar": "وَأَوْصَانِي بِالصَّلَاةِ وَالزَّكَاةِ مَا دُمْتُ حَيًّا",
+          "fr": "Il m'a recommandé la prière et l'aumône (zakāt) tant que je vivrai. (Coran 19:31, extrait)"
+        },
+        {
+          "type": "example",
+          "ar": "لَا أَجْلِسُ مَا دَامَ زَيْدٌ قَائِمًا.",
+          "fr": "Je ne m'assois pas tant que Zayd est debout."
+        },
+        {
+          "type": "example",
+          "ar": "لَا تَتْرُكْ طَلَبَ الْعِلْمِ مَا دُمْتَ جَاهِلًا.",
+          "fr": "Ne renonce pas à chercher la science tant que tu es ignorant."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|مَا دَامَ} ne se dit pas seul : la phrase d'avant dit ce qui dure (ici, « je ne m'assois pas »)."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l15.grammar-6#4",
+      "type": "true_false",
+      "statement": { "fr": "{ar|مَا دَامَ زَيْدٌ قَائِمًا} est une phrase complète à elle seule." },
+      "answer": false,
+      "explain": "Non : « tant que Zayd est debout » a besoin de la phrase qui dit ce qui dure, par exemple {ar|لَا أَجْلِسُ}."
+    },
+    {
+      "id": "ajroumiya.l15.grammar-6#5",
+      "type": "fill_gap",
+      "sentence": "لَا أَتْرُكُ طَلَبَ الْعِلْمِ مَا {0} حَيًّا.",
+      "fr": "Je ne renonce pas à chercher la science tant que je suis vivant.",
+      "gaps": [ { "answers": ["دُمْتُ"] } ],
+      "options": ["دُمْتُ", "دُمْنَا", "دَامَ"],
+      "explain": "« Tant que je suis » : {ar|دُمْتُ}. {ar|دُمْنَا} dirait « tant que nous sommes » et {ar|دَامَ} « tant qu'il est »."
+    },
+    {
+      "id": "ajroumiya.l15.grammar-6#6",
+      "type": "analysis",
+      "words": ["لَا", "أَجْلِسُ", "مَا", "دَامَ", "زَيْدٌ", "قَائِمًا"],
+      "fr": "Je ne m'assois pas tant que Zayd est debout.",
+      "targets": [
+        {
+          "word": 4,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمُ مَا دَامَ", "fr": "nom de {ar|مَا دَامَ} (son sujet)" },
+                { "ar": "خَبَرُ مَا دَامَ", "fr": "prédicat de {ar|مَا دَامَ}" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|زَيْدٌ} : nom de {ar|مَا دَامَ}, au nominatif ; la marque de son nominatif est la damma apparente."
+        },
+        {
+          "word": 5,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "خَبَرُ مَا دَامَ", "fr": "prédicat de {ar|مَا دَامَ}" },
+                { "ar": "اِسْمُ مَا دَامَ", "fr": "nom de {ar|مَا دَامَ}" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|قَائِمًا} : prédicat de {ar|مَا دَامَ}, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l15.grammar-6#7",
+      "type": "order",
+      "fr": "Ne renonce pas à chercher la science tant que tu es ignorant.",
+      "answers": [["لَا", "تَتْرُكْ", "طَلَبَ", "الْعِلْمِ", "مَا", "دُمْتَ", "جَاهِلًا"]],
+      "explain": "La phrase de ce qui dure d'abord, puis {ar|مَا دُمْتَ} (« tant que tu es ») et son prédicat à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l15.grammar-6#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je ne m'assois pas tant que Zayd est debout.",
+      "answers": ["لَا أَجْلِسُ مَا دَامَ زَيْدٌ قَائِمًا", "مَا دَامَ زَيْدٌ قَائِمًا لَا أَجْلِسُ"],
+      "explain": "Ce qui dure, {ar|لَا أَجْلِسُ}, puis {ar|مَا دَامَ} + son nom {ar|زَيْدٌ} + son prédicat à l'accusatif {ar|قَائِمًا}."
+    }
+  ]
+}

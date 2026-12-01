@@ -1,0 +1,105 @@
+{
+  "id": "ajroumiya.l15.revue-1",
+  "type": "review",
+  "title": "Rappel : ce que tu connais de kāna",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l15.revue-1#1",
+      "type": "tip",
+      "title": "Des verbes que tu connais déjà",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "كَانَ وَأَخَوَاتُهَا نَوَاسِخُ تَدْخُلُ عَلَى الْجُمْلَةِ الِاسْمِيَّةِ.",
+          "fr": "« kāna » et ses sœurs sont des abrogeants : ils entrent sur la phrase nominale."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "La phrase", "Son sens"],
+          "rows": [
+            ["{ar|كَانَ}", "{ar|كَانَ الْمُدَرِّسُ مُجْتَهِدًا.}", "« était » (le passé)"],
+            ["{ar|لَيْسَ}", "{ar|لَيْسَ الْمُدَرِّسُ مُجْتَهِدًا.}", "« n'est pas » (la négation)"],
+            ["{ar|صَارَ}", "{ar|صَارَ زَيْدٌ غَنِيًّا.}", "« est devenu »"],
+            ["{ar|أَصْبَحَ}", "{ar|أَصْبَحَ زَيْدٌ نَاشِطًا.}", "« s'est retrouvé au matin », « est devenu »"],
+            ["{ar|أَمْسَى}", "{ar|أَمْسَى زَيْدٌ مُتْعَبًا.}", "« s'est retrouvé au soir »"],
+            ["{ar|مَا زَالَ}", "{ar|مَا زَالَ زَيْدٌ قَائِمًا.}", "« est encore »"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Tu les as rencontrés dans les tomes 2, 3 et 4. Ce chapitre les range selon le livre d'Ibn Ājurrūm, avec leurs sept sœurs, dont certaines sont nouvelles."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l15.revue-1#2",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|كَانَ زَيْدٌ طَالِبًا}, quel est le cas du prédicat ?" },
+      "choices": [ { "fr": "l'accusatif" }, { "fr": "le nominatif" }, { "fr": "le génitif" } ],
+      "answer": 0,
+      "explain": "Après {ar|كَانَ}, le sujet reste au nominatif et le prédicat passe à l'accusatif : {ar|طَالِبًا} a la fatha."
+    },
+    {
+      "id": "ajroumiya.l15.revue-1#3",
+      "type": "sort",
+      "categories": [ { "ar": "كَانَ وَأَخَوَاتُهَا" }, { "ar": "إِنَّ وَأَخَوَاتُهَا" } ],
+      "cards": [
+        { "ar": "كَانَ", "category": 0 },
+        { "ar": "لَيْسَ", "category": 0 },
+        { "ar": "صَارَ", "category": 0 },
+        { "ar": "أَصْبَحَ", "category": 0 },
+        { "ar": "إِنَّ", "category": 1 },
+        { "ar": "لَيْتَ", "category": 1 },
+        { "ar": "لَعَلَّ", "category": 1 },
+        { "ar": "لٰكِنَّ", "category": 1 }
+      ],
+      "instruction": "Dans quelle famille ?",
+      "instructionAr": "فِي أَيِّ قِسْمٍ هٰذِهِ الْكَلِمَةُ؟",
+      "explain": "{ar|كَانَ}, {ar|لَيْسَ}, {ar|صَارَ} et {ar|أَصْبَحَ} sont des verbes qui mettent le prédicat à l'accusatif. {ar|إِنَّ}, {ar|لَيْتَ}, {ar|لَعَلَّ} et {ar|لٰكِنَّ} sont des particules qui mettent le sujet à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l15.revue-1#4",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|لَيْسَ زَيْدٌ عَالِمًا}, le prédicat est à l'accusatif." },
+      "answer": true,
+      "explain": "Oui : {ar|لَيْسَ} est une sœur de {ar|كَانَ}. Le sujet {ar|زَيْدٌ} reste au nominatif et le prédicat {ar|عَالِمًا} porte la fatha."
+    },
+    {
+      "id": "ajroumiya.l15.revue-1#5",
+      "type": "spot",
+      "instruction": "Touche le prédicat.",
+      "instructionAr": "عَيِّنِ الْخَبَرَ.",
+      "words": ["صَارَ", "زَيْدٌ", "غَنِيًّا."],
+      "answers": [2],
+      "fr": "Zayd est devenu riche.",
+      "explain": "Le prédicat est {ar|غَنِيًّا} : il dit ce que Zayd est devenu. Il porte la fatha."
+    },
+    {
+      "id": "ajroumiya.l15.revue-1#6",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدٌ قَائِمًا.",
+      "fr": "Zayd est encore debout.",
+      "gaps": [ { "answers": ["مَا زَالَ"] } ],
+      "options": ["مَا زَالَ", "لَيْسَ", "كَانَ"],
+      "explain": "{ar|مَا زَالَ} veut dire « être encore » ; {ar|لَيْسَ} nierait la phrase et {ar|كَانَ} la mettrait au passé."
+    },
+    {
+      "id": "ajroumiya.l15.revue-1#7",
+      "type": "order",
+      "fr": "Le professeur était studieux.",
+      "answers": [["كَانَ", "الْمُدَرِّسُ", "مُجْتَهِدًا"], ["الْمُدَرِّسُ", "كَانَ", "مُجْتَهِدًا"]],
+      "explain": "Le verbe peut venir avant le sujet, ou après lui : dans ce cas, le nom de {ar|كَانَ} est caché dans le verbe (« il »)."
+    },
+    {
+      "id": "ajroumiya.l15.revue-1#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd n'est pas savant.",
+      "answers": ["لَيْسَ زَيْدٌ عَالِمًا", "زَيْدٌ لَيْسَ عَالِمًا"],
+      "explain": "{ar|لَيْسَ} nie la phrase nominale : le sujet reste au nominatif, le prédicat passe à l'accusatif."
+    }
+  ]
+}

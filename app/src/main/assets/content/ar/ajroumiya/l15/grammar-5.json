@@ -1,0 +1,224 @@
+{
+  "id": "ajroumiya.l15.grammar-5",
+  "type": "grammar",
+  "title": "Les verbes de continuité",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l15.grammar-5#1",
+      "type": "tip",
+      "title": "Le deuxième groupe : une condition devant le verbe",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "الْقِسْمُ الثَّانِي: مَا تَعْمَلُ بِشَرْطِ أَنْ يَسْبِقَ الْفِعْلَ نَفْيٌ أَوْ اسْتِفْهَامٌ أَوْ نَهْيٌ، وَهِيَ أَفْعَالُ الِاسْتِمْرَارِ.",
+          "fr": "Le deuxième groupe : ces verbes agissent à condition qu'une négation, une question ou une interdiction précède le verbe. Ce sont les verbes de continuité."
+        },
+        {
+          "type": "resume",
+          "ar": "وَهِيَ تُفِيدُ اسْتِمْرَارَ الْفِعْلِ وَاتِّصَالَهُ بِزَمَنِ التَّكَلُّمِ، وَهِيَ أَرْبَعَةُ أَفْعَالٍ.",
+          "fr": "Ils disent que l'action continue jusqu'au moment où l'on parle. Ils sont quatre."
+        },
+        {
+          "type": "table",
+          "header": ["Ce qui précède le verbe", "Exemple"],
+          "rows": [
+            [
+              "une négation",
+              "{ar|مَا زَالَ زَيْدٌ قَائِمًا} (le {ar|مَا} est la négation) ; {ar|لَا يَزَالُ زَيْدٌ قَائِمًا}"
+            ],
+            ["une interdiction", "{ar|لَا تَزَلْ مُجْتَهِدًا} (Ne cesse pas d'être studieux.)"],
+            ["une question", "le professeur la cite, sans exemple"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Ces verbes veulent dire « cesser » : avec la négation devant, le sens est positif. {ar|مَا زَالَ زَيْدٌ قَائِمًا} : « Zayd n'a pas cessé d'être debout », c'est-à-dire « il est encore debout »."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l15.grammar-5#2", "type": "present", "item": "w:ma-bariha" },
+    { "id": "ajroumiya.l15.grammar-5#3", "type": "present", "item": "w:ma-fatia" },
+    {
+      "id": "ajroumiya.l15.grammar-5#4",
+      "type": "question",
+      "prompt": { "fr": "Qu'est-ce qui permet à {ar|مَا زَالَ} d'agir comme {ar|كَانَ} ?" },
+      "choices": [
+        { "fr": "une négation, une interdiction ou une question devant le verbe" },
+        { "fr": "rien : il agit toujours, comme {ar|كَانَ}" },
+        { "fr": "un {ar|مَا} de durée devant le verbe" }
+      ],
+      "answer": 0,
+      "explain": "Les quatre verbes de continuité demandent une négation, une interdiction ou une question devant eux. Dans {ar|مَا زَالَ}, le {ar|مَا} est cette négation."
+    },
+    {
+      "id": "ajroumiya.l15.grammar-5#5",
+      "type": "tip",
+      "title": "Les quatre verbes et leurs exemples",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Le passé", "Le présent", "La phrase"],
+          "rows": [
+            ["{ar|مَا زَالَ}", "{ar|مَا يَزَالُ}", "{ar|مَا زَالَ زَيْدٌ قَائِمًا.} (Zayd est encore debout.)"],
+            [
+              "{ar|مَا بَرِحَ}",
+              "{ar|مَا يَبْرَحُ}",
+              "{ar|مَا بَرِحَ زَيْدٌ نَائِمًا.} (Zayd est toujours endormi.)"
+            ],
+            [
+              "{ar|مَا فَتِئَ}",
+              "{ar|مَا يَفْتَأُ}",
+              "{ar|مَا فَتِئَ زَيْدٌ طَالِبًا.} (Zayd est toujours étudiant.)"
+            ],
+            [
+              "{ar|مَا انْفَكَّ}",
+              "{ar|مَا يَنْفَكُّ}",
+              "{ar|مَا انْفَكَّ زَيْدٌ عَامِلًا.} (Zayd est toujours ouvrier.)"
+            ]
+          ]
+        },
+        {
+          "type": "example",
+          "ar": "وَلَا يَزَالُ الَّذِينَ كَفَرُوا فِي مِرْيَةٍ مِنْهُ",
+          "fr": "Et les mécréants ne cesseront de douter à son sujet. (Coran 22:55, extrait)"
+        },
+        {
+          "type": "example",
+          "ar": "لَنْ نَبْرَحَ عَلَيْهِ عَاكِفِينَ حَتَّى يَرْجِعَ إِلَيْنَا مُوسَى",
+          "fr": "Nous ne cesserons de lui rester dévoués jusqu'à ce que Moïse revienne vers nous. (Coran 20:91 ; ce sont les fils d'Israël qui parlent du veau d'or)"
+        },
+        {
+          "type": "example",
+          "ar": "تَاللَّهِ تَفْتَأُ تَذْكُرُ يُوسُفَ",
+          "fr": "Par Allah ! Tu ne cesseras de parler de Joseph. (Coran 12:85, extrait)"
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans le dernier verset, la négation est sous-entendue après le serment : « tu ne cesseras de… ». Dans le deuxième, la négation est {ar|لَنْ}."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l15.grammar-5#6", "type": "present", "item": "w:ma-infakka" },
+    {
+      "id": "ajroumiya.l15.grammar-5#7",
+      "type": "spot",
+      "instruction": "Touche le verbe (sans le {ar|مَا}).",
+      "instructionAr": "عَيِّنِ الْفِعْلَ دُونَ مَا.",
+      "words": ["مَا", "انْفَكَّ", "الطَّالِبُ", "مُجْتَهِدًا."],
+      "answers": [1],
+      "fr": "L'étudiant est toujours studieux.",
+      "explain": "Le verbe est {ar|انْفَكَّ}. Le {ar|مَا} devant lui est la négation. Le nom est {ar|الطَّالِبُ} et le prédicat {ar|مُجْتَهِدًا}."
+    },
+    {
+      "id": "ajroumiya.l15.grammar-5#8",
+      "type": "analysis",
+      "words": ["مَا", "زَالَ", "زَيْدٌ", "قَائِمًا"],
+      "fr": "Zayd est encore debout.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمُ مَا زَالَ", "fr": "nom de {ar|مَا زَالَ} (son sujet)" },
+                { "ar": "خَبَرُ مَا زَالَ", "fr": "prédicat de {ar|مَا زَالَ}" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|زَيْدٌ} : nom de {ar|مَا زَالَ}, au nominatif ; la marque de son nominatif est la damma apparente."
+        },
+        {
+          "word": 3,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "خَبَرُ مَا زَالَ", "fr": "prédicat de {ar|مَا زَالَ}" },
+                { "ar": "اِسْمُ مَا زَالَ", "fr": "nom de {ar|مَا زَالَ}" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|قَائِمًا} : prédicat de {ar|مَا زَالَ}, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l15.grammar-5#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd est toujours debout.",
+      "answers": [
+        "مَا زَالَ زَيْدٌ قَائِمًا",
+        "مَا بَرِحَ زَيْدٌ قَائِمًا",
+        "مَا فَتِئَ زَيْدٌ قَائِمًا",
+        "مَا انْفَكَّ زَيْدٌ قَائِمًا",
+        "لَا يَزَالُ زَيْدٌ قَائِمًا",
+        "مَا يَزَالُ زَيْدٌ قَائِمًا",
+        "لَا يَبْرَحُ زَيْدٌ قَائِمًا",
+        "مَا يَبْرَحُ زَيْدٌ قَائِمًا",
+        "لَا يَفْتَأُ زَيْدٌ قَائِمًا",
+        "مَا يَفْتَأُ زَيْدٌ قَائِمًا",
+        "لَا يَنْفَكُّ زَيْدٌ قَائِمًا",
+        "مَا يَنْفَكُّ زَيْدٌ قَائِمًا"
+      ],
+      "explain": "Les quatre verbes de continuité disent la même chose : « il est encore, il continue d'être ». Le nom est au nominatif, le prédicat à l'accusatif."
+    }
+  ]
+}

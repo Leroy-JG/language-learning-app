@@ -1,0 +1,206 @@
+{
+  "id": "ajroumiya.l15.practice-3",
+  "type": "grammar",
+  "title": "Kāna et ses sœurs en pratique",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l15.practice-3#1",
+      "type": "analysis",
+      "words": ["كَانَتْ", "هِنْدٌ", "عَالِمَةً"],
+      "fr": "Hind était savante.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "نَوْعُ الْكَلِمَةِ", "fr": "la sorte de mot" },
+              "choices": [
+                { "ar": "فِعْلٌ نَاقِصٌ نَاسِخٌ مَاضٍ", "fr": "verbe incomplet abrogeant, au passé" },
+                { "ar": "فِعْلٌ تَامٌّ مَاضٍ", "fr": "verbe complet, au passé" },
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ", "fr": "invariable" },
+                { "ar": "مَرْفُوعٌ", "fr": "au nominatif" },
+                { "ar": "مَجْزُومٌ", "fr": "au jussif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا", "fr": "sur quoi" },
+              "choices": [
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "الضَّمِّ", "fr": "la damma" },
+                { "ar": "السُّكُونِ", "fr": "le sukūn" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            }
+          ],
+          "fr": "{ar|كَانَتْ} : verbe incomplet abrogeant, au passé, invariable, sur la fatha."
+        },
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمُ كَانَ", "fr": "nom de {ar|كَانَ} (son sujet)" },
+                { "ar": "خَبَرُ كَانَ", "fr": "prédicat de {ar|كَانَ}" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|هِنْدٌ} : nom de {ar|كَانَ}, au nominatif ; la marque de son nominatif est la damma apparente."
+        },
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "خَبَرُ كَانَ", "fr": "prédicat de {ar|كَانَ}" },
+                { "ar": "اِسْمُ كَانَ", "fr": "nom de {ar|كَانَ}" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|عَالِمَةً} : prédicat de {ar|كَانَ}, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l15.practice-3#2",
+      "type": "question",
+      "prompt": { "fr": "Quelle phrase veut dire « L'étudiant ne cesse d'être studieux » ?" },
+      "choices": [
+        { "ar": "مَا زَالَ الطَّالِبُ مُجْتَهِدًا" },
+        { "ar": "مَا كَانَ الطَّالِبُ مُجْتَهِدًا" },
+        { "ar": "لَيْسَ الطَّالِبُ مُجْتَهِدًا" }
+      ],
+      "answer": 0,
+      "explain": "{ar|مَا زَالَ} : « ne cesse pas d'être ». {ar|مَا كَانَ} et {ar|لَيْسَ} nient la qualité."
+    },
+    {
+      "id": "ajroumiya.l15.practice-3#3",
+      "type": "fill_gap",
+      "sentence": "{0} الْمُدَرِّسُ فَقِيرًا فَصَارَ غَنِيًّا.",
+      "fr": "Le professeur était pauvre, puis il est devenu riche.",
+      "gaps": [ { "answers": ["كَانَ"] } ],
+      "options": ["كَانَ", "لَيْسَ", "مَا دَامَ"],
+      "explain": "Le passé : {ar|كَانَ}. {ar|لَيْسَ} nierait la pauvreté et {ar|مَا دَامَ} ne se dit pas seul."
+    },
+    {
+      "id": "ajroumiya.l15.practice-3#4",
+      "type": "true_false",
+      "statement": { "fr": "Le verbe {ar|لَيْسَ} a un impératif." },
+      "answer": false,
+      "explain": "Faux : {ar|لَيْسَ} est figé. Il ne forme ni présent ni impératif."
+    },
+    {
+      "id": "ajroumiya.l15.practice-3#5",
+      "type": "order",
+      "fr": "Zayd a passé la nuit malade.",
+      "answers": [["بَاتَ", "زَيْدٌ", "مَرِيضًا"], ["زَيْدٌ", "بَاتَ", "مَرِيضًا"]],
+      "explain": "{ar|بَاتَ} : la nuit. {ar|زَيْدٌ} est son nom et {ar|مَرِيضًا} son prédicat."
+    },
+    {
+      "id": "ajroumiya.l15.practice-3#6",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la marque du nom de {ar|ظَلَّ} dans {ar|ظَلَّ الْمُدَرِّسُ قَائِمًا} ?" },
+      "choices": [ { "fr": "une damma" }, { "fr": "une fatha" }, { "fr": "une kasra" } ],
+      "answer": 0,
+      "explain": "{ar|الْمُدَرِّسُ} est le nom de {ar|ظَلَّ} : il reste au nominatif, avec la damma. {ar|قَائِمًا} est le prédicat, à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l15.practice-3#7",
+      "type": "spot",
+      "instruction": "Touche le verbe.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ.",
+      "words": ["لَا", "يَزَالُ", "الطَّالِبُ", "مُجْتَهِدًا."],
+      "answers": [1],
+      "fr": "L'étudiant est encore studieux.",
+      "explain": "Le verbe est {ar|يَزَالُ}, le présent de {ar|مَا زَالَ} ; {ar|لَا} est la négation devant lui."
+    },
+    {
+      "id": "ajroumiya.l15.practice-3#8",
+      "type": "sort",
+      "categories": [ { "ar": "صَارَ" }, { "ar": "مَا زَالَ" }, { "ar": "لَيْسَ" } ],
+      "cards": [
+        { "fr": "Zayd est devenu riche.", "category": 0 },
+        { "fr": "Zayd est encore riche.", "category": 1 },
+        { "fr": "Zayd n'est pas riche.", "category": 2 },
+        { "fr": "Hind est devenue savante.", "category": 0 },
+        { "fr": "Hind est encore savante.", "category": 1 },
+        { "fr": "Hind n'est pas savante.", "category": 2 }
+      ],
+      "instruction": "Quel verbe ?",
+      "instructionAr": "أَيُّ فِعْلٍ يَدُلُّ عَلَى هٰذَا؟",
+      "explain": "{ar|صَارَ} : le changement ; {ar|مَا زَالَ} : « est encore » ; {ar|لَيْسَ} : la négation."
+    },
+    {
+      "id": "ajroumiya.l15.practice-3#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Hind était savante.",
+      "answers": ["كَانَتْ هِنْدٌ عَالِمَةً", "هِنْدٌ كَانَتْ عَالِمَةً"],
+      "explain": "Devant un féminin réel juste après le verbe, {ar|كَانَ} prend le tāʾ : {ar|كَانَتْ}. Le nom reste au nominatif et le prédicat passe à l'accusatif."
+    }
+  ]
+}

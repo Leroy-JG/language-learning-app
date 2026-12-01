@@ -1,0 +1,236 @@
+{
+  "id": "ajroumiya.l15.grammar-3",
+  "type": "grammar",
+  "title": "Devenir, le soir, le matin, la matinée",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l15.grammar-3#1",
+      "type": "tip",
+      "title": "« ṣāra » : devenir",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "صَارَ: تُفِيدُ تَحَوُّلَ الِاسْمِ مِنْ حَالَةٍ إِلَى الْحَالَةِ الَّتِي دَلَّ عَلَيْهَا الْخَبَرُ.",
+          "fr": "{ar|صَارَ} dit que le nom passe d'un état à l'état que le prédicat indique."
+        },
+        { "type": "example", "ar": "صَارَ زَيْدٌ غَنِيًّا.", "fr": "Zayd est devenu riche." },
+        {
+          "type": "example",
+          "ar": "كَانَ زَيْدٌ جَاهِلًا فَصَارَ الْيَوْمَ عَالِمًا.",
+          "fr": "Zayd était ignorant, et il est devenu savant aujourd'hui."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur écrit « et il est devenu aujourd'hui juriste » ; l'application met {ar|عَالِمًا}, un mot que tu connais déjà."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l15.grammar-3#2",
+      "type": "tip",
+      "title": "Le soir, le matin, la matinée",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "أَمْسَى: تُفِيدُ اتِّصَافَ الِاسْمِ بِالْخَبَرِ فِي وَقْتِ الْمَسَاءِ. أَصْبَحَ: تُفِيدُ اتِّصَافَ الِاسْمِ بِالْخَبَرِ فِي وَقْتِ الصَّبَاحِ. أَضْحَى: تُفِيدُ اتِّصَافَ الِاسْمِ بِالْخَبَرِ فِي وَقْتِ الضُّحَى.",
+          "fr": "{ar|أَمْسَى}, {ar|أَصْبَحَ} et {ar|أَضْحَى} disent que le nom a la qualité du prédicat au moment du soir, du matin et de la matinée."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Le moment", "La phrase"],
+          "rows": [
+            [
+              "{ar|أَمْسَى}",
+              "le soir ({ar|الْمَسَاءُ})",
+              "{ar|أَمْسَى زَيْدٌ مُتْعَبًا.} (Zayd s'est retrouvé fatigué au soir.)"
+            ],
+            [
+              "{ar|أَصْبَحَ}",
+              "le matin ({ar|الصَّبَاحُ})",
+              "{ar|أَصْبَحَ زَيْدٌ نَاشِطًا.} (Zayd s'est retrouvé actif au matin.)"
+            ],
+            [
+              "{ar|أَضْحَى}",
+              "la matinée ({ar|الضُّحَى})",
+              "{ar|أَضْحَى زَيْدٌ نَاشِطًا.} (Zayd s'est retrouvé actif dans la matinée.)"
+            ]
+          ]
+        },
+        {
+          "type": "example",
+          "ar": "يُصْبِحُ الرَّجُلُ مُؤْمِنًا وَيُمْسِي كَافِرًا",
+          "fr": "L'homme est croyant le matin et mécréant le soir. (extrait d'un hadith sur les épreuves avant l'Heure, cité par le professeur)"
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur ajoute que {ar|أَصْبَحَ} peut aussi avoir le sens de {ar|صَارَ} : {ar|أَصْبَحَ زَيْدٌ عَالِمًا} (Zayd est devenu savant)."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l15.grammar-3#3", "type": "present", "item": "w:adha-duha" },
+    {
+      "id": "ajroumiya.l15.grammar-3#4",
+      "type": "sort",
+      "categories": [ { "ar": "أَمْسَى" }, { "ar": "أَصْبَحَ" }, { "ar": "أَضْحَى" } ],
+      "cards": [
+        { "fr": "Le soir, le garçon s'est retrouvé fatigué.", "category": 0 },
+        { "fr": "Au matin, le garçon s'est retrouvé actif.", "category": 1 },
+        { "fr": "Dans la matinée, le garçon s'est retrouvé actif.", "category": 2 },
+        { "fr": "Au coucher du soleil, l'homme s'est retrouvé malade.", "category": 0 },
+        { "fr": "À l'aube, l'homme s'est retrouvé en bonne forme.", "category": 1 },
+        { "fr": "Quand le soleil est haut, l'homme s'est retrouvé content.", "category": 2 }
+      ],
+      "instruction": "Quel verbe ?",
+      "instructionAr": "أَيُّ فِعْلٍ يَدُلُّ عَلَى هٰذَا؟",
+      "explain": "{ar|أَمْسَى} : le soir ; {ar|أَصْبَحَ} : le matin ; {ar|أَضْحَى} : la matinée."
+    },
+    {
+      "id": "ajroumiya.l15.grammar-3#5",
+      "type": "fill_gap",
+      "sentence": "{0} الْوَلَدُ مُتْعَبًا.",
+      "fr": "Le soir, l'enfant s'est retrouvé fatigué.",
+      "gaps": [ { "answers": ["أَمْسَى"] } ],
+      "options": ["أَمْسَى", "أَصْبَحَ", "أَضْحَى"],
+      "explain": "Le soir, c'est {ar|أَمْسَى}. {ar|أَصْبَحَ} dirait le matin et {ar|أَضْحَى} la matinée."
+    },
+    {
+      "id": "ajroumiya.l15.grammar-3#6",
+      "type": "analysis",
+      "words": ["صَارَ", "زَيْدٌ", "غَنِيًّا"],
+      "fr": "Zayd est devenu riche.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "نَوْعُ الْكَلِمَةِ", "fr": "la sorte de mot" },
+              "choices": [
+                { "ar": "فِعْلٌ نَاقِصٌ نَاسِخٌ مَاضٍ", "fr": "verbe incomplet abrogeant, au passé" },
+                { "ar": "فِعْلٌ تَامٌّ مَاضٍ", "fr": "verbe complet, au passé" },
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ", "fr": "invariable" },
+                { "ar": "مَرْفُوعٌ", "fr": "au nominatif" },
+                { "ar": "مَجْزُومٌ", "fr": "au jussif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا", "fr": "sur quoi" },
+              "choices": [
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "الضَّمِّ", "fr": "la damma" },
+                { "ar": "السُّكُونِ", "fr": "le sukūn" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            }
+          ],
+          "fr": "{ar|صَارَ} : verbe incomplet abrogeant, au passé, invariable, sur la fatha."
+        },
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمُ صَارَ", "fr": "nom de {ar|صَارَ} (son sujet)" },
+                { "ar": "خَبَرُ صَارَ", "fr": "prédicat de {ar|صَارَ}" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|زَيْدٌ} : nom de {ar|صَارَ}, au nominatif ; la marque de son nominatif est la damma apparente."
+        },
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "خَبَرُ صَارَ", "fr": "prédicat de {ar|صَارَ}" },
+                { "ar": "اِسْمُ صَارَ", "fr": "nom de {ar|صَارَ}" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|غَنِيًّا} : prédicat de {ar|صَارَ}, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l15.grammar-3#7",
+      "type": "order",
+      "fr": "Zayd était pauvre, puis il est devenu riche.",
+      "answers": [["كَانَ", "زَيْدٌ", "فَقِيرًا", "فَصَارَ", "غَنِيًّا"]],
+      "explain": "{ar|فَصَارَ} : le {ar|فَ} lie les deux faits, « puis », et {ar|صَارَ} dit le changement."
+    },
+    {
+      "id": "ajroumiya.l15.grammar-3#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd est devenu riche.",
+      "answers": ["صَارَ زَيْدٌ غَنِيًّا", "أَصْبَحَ زَيْدٌ غَنِيًّا", "أَمْسَى زَيْدٌ غَنِيًّا", "أَضْحَى زَيْدٌ غَنِيًّا"],
+      "explain": "{ar|صَارَ} est le verbe de « devenir ». {ar|أَصْبَحَ}, {ar|أَمْسَى} et {ar|أَضْحَى} peuvent aussi avoir ce sens."
+    }
+  ]
+}
