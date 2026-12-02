@@ -418,6 +418,9 @@ CONSIGNES = {
     "Touche le nom de {ar|لَكِنَّ}.": "عَيِّنِ اسْمَ لَكِنَّ.",
     "Touche le prédicat de {ar|لَعَلَّ}.": "عَيِّنْ خَبَرَ لَعَلَّ.",
     "Quelle lettre ?": "أَيُّ حَرْفٍ هٰذَا؟",
+    # ---- chapitre 17 d'ajroumiya (ẓanna et ses sœurs)
+    "Touche le premier complément d'objet.": "عَيِّنِ الْمَفْعُولَ بِهِ الْأَوَّلَ.",
+    "Touche le deuxième complément d'objet.": "عَيِّنِ الْمَفْعُولَ بِهِ الثَّانِيَ.",
 }
 
 # Une consigne dont le terme arabe n'est enseigné qu'à partir d'un chapitre n'est écrite qu'à partir de celui-ci.

@@ -1,0 +1,147 @@
+{
+  "id": "ajroumiya.l17.grammar-3",
+  "type": "grammar",
+  "title": "Les verbes du cœur : la probabilité",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    { "id": "ajroumiya.l17.grammar-3#1", "type": "present", "item": "w:afal-rujhan" },
+    { "id": "ajroumiya.l17.grammar-3#2", "type": "present", "item": "w:hasiba" },
+    { "id": "ajroumiya.l17.grammar-3#3", "type": "present", "item": "w:khala-think" },
+    {
+      "id": "ajroumiya.l17.grammar-3#4",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces verbes exprime une probabilité ?" },
+      "choices": [ { "ar": "ظَنَّ" }, { "ar": "عَلِمَ" }, { "ar": "وَجَدَ" } ],
+      "answer": 0,
+      "explain": "{ar|ظَنَّ} dit une opinion probable : c'est le premier des verbes de probabilité. {ar|عَلِمَ} et {ar|وَجَدَ} sont des verbes de certitude."
+    },
+    { "id": "ajroumiya.l17.grammar-3#5", "type": "present", "item": "w:zaama" },
+    {
+      "id": "ajroumiya.l17.grammar-3#6",
+      "type": "tip",
+      "title": "La probabilité : penser, supposer, prétendre, s'imaginer",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "أَفْعَالُ الرُّجْحَانِ: تُفِيدُ رُجْحَانًا أَوْ شَكًّا فِي الْخَبَرِ، وَتُسَمَّى أَيْضًا أَفْعَالَ الشَّكِّ، وَهِيَ أَرْبَعَةُ أَفْعَالٍ: ظَنَّ، حَسِبَ، زَعَمَ، خَالَ.",
+          "fr": "Les verbes de probabilité indiquent qu'une chose est plus probable, ou qu'on en doute ; on les appelle aussi les verbes du doute. Il y en a quatre : {ar|ظَنَّ}, {ar|حَسِبَ}, {ar|زَعَمَ} et {ar|خَالَ}."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Son sens", "Exemple du professeur"],
+          "rows": [
+            ["{ar|ظَنَّ}", "penser, croire", "{ar|وَإِنِّي لَأَظُنُّكَ يَا فِرْعَوْنُ مَثْبُورًا} (Coran 17:102)"],
+            ["{ar|حَسِبَ}", "supposer", "{ar|يَحْسَبُهُمُ الْجَاهِلُ أَغْنِيَاءَ مِنَ التَّعَفُّفِ} (Coran 2:273)"],
+            [
+              "{ar|زَعَمَ}",
+              "prétendre",
+              "{ar|زَعَمْتَ الدَّرْسَ صَعْبًا} : Tu as prétendu que la leçon était difficile (à un homme)."
+            ],
+            [
+              "{ar|خَالَ}",
+              "s'imaginer",
+              "{ar|خِلْتَ الْمُدَرِّسَ جَاهِلًا} : Tu t'es imaginé que l'enseignant était ignorant (à un homme)."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur range ces quatre verbes dans une même famille : celui qui parle n'est pas sûr de ce qu'il dit. Ils gardent la même construction que les verbes de certitude : un sujet et un prédicat qui deviennent deux compléments à l'accusatif."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l17.grammar-3#7",
+      "type": "tip",
+      "title": "Deux versets de probabilité",
+      "blocks": [
+        {
+          "type": "example",
+          "ar": "وَإِنِّي لَأَظُنُّكَ يَا فِرْعَوْنُ مَثْبُورًا",
+          "fr": "« et certes, Ô Fir'awn (Pharaon), je te crois perdu. » (Coran 17:102)"
+        },
+        {
+          "type": "example",
+          "ar": "يَحْسَبُهُمُ الْجَاهِلُ أَغْنِيَاءَ مِنَ التَّعَفُّفِ",
+          "fr": "« que l'ignorant croit riches parce qu'ils ont honte de mendier » (Coran 2:273)"
+        },
+        {
+          "type": "table",
+          "header": ["Le verset", "Le sujet du verbe", "Premier complément", "Deuxième complément"],
+          "rows": [
+            [
+              "{ar|لَأَظُنُّكَ يَا فِرْعَوْنُ مَثْبُورًا}",
+              "« moi », caché",
+              "le pronom {ar|كَ} (« toi »)",
+              "{ar|مَثْبُورًا} (« perdu »)"
+            ],
+            [
+              "{ar|يَحْسَبُهُمُ الْجَاهِلُ أَغْنِيَاءَ}",
+              "{ar|الْجَاهِلُ}",
+              "le pronom {ar|هُمْ} (« eux »)",
+              "{ar|أَغْنِيَاءَ} (« riches »)"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans le premier verset, {ar|يَا فِرْعَوْنُ} est un appel : ce n'est pas un complément. Dans le second, {ar|أَغْنِيَاءَ} est à l'accusatif : sa marque est la fatha sans tanwin, car c'est un diptote."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l17.grammar-3#8",
+      "type": "spot",
+      "instruction": "Touche le deuxième complément d'objet.",
+      "instructionAr": "عَيِّنِ الْمَفْعُولَ بِهِ الثَّانِيَ.",
+      "words": ["زَعَمْتَ", "الدَّرْسَ", "صَعْبًا"],
+      "answers": [2],
+      "fr": "Tu as prétendu que la leçon était difficile (à un homme).",
+      "explain": "{ar|الدَّرْسَ} est le premier complément ; {ar|صَعْبًا} est le deuxième : il dit ce qu'on prétend de la leçon."
+    },
+    {
+      "id": "ajroumiya.l17.grammar-3#9",
+      "type": "question",
+      "prompt": {
+        "fr": "Dans {ar|وَإِنِّي لَأَظُنُّكَ يَا فِرْعَوْنُ مَثْبُورًا}, quel mot est le premier complément d'objet ?"
+      },
+      "choices": [ { "fr": "le pronom collé {ar|كَ}" }, { "fr": "{ar|فِرْعَوْنُ}" }, { "fr": "{ar|مَثْبُورًا}" } ],
+      "answer": 0,
+      "explain": "{ar|كَ} (« toi ») est le premier complément de {ar|أَظُنُّ}. {ar|يَا فِرْعَوْنُ} est un appel, et {ar|مَثْبُورًا} est le deuxième complément."
+    },
+    {
+      "id": "ajroumiya.l17.grammar-3#10",
+      "type": "true_false",
+      "statement": { "fr": "Les deux compléments de {ar|زَعَمَ} sont à l'accusatif." },
+      "answer": true,
+      "explain": "Oui : {ar|زَعَمَ} est un verbe du cœur, comme {ar|ظَنَّ}. Le sujet et le prédicat d'origine passent tous deux à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l17.grammar-3#11",
+      "type": "fill_gap",
+      "sentence": "{0} الْمُدَرِّسَ جَاهِلًا.",
+      "fr": "Tu t'es imaginé que l'enseignant était ignorant (à un homme).",
+      "gaps": [ { "answers": ["خِلْتَ"] } ],
+      "options": ["خِلْتَ", "أَكَلْتَ", "نِمْتَ"],
+      "explain": "{ar|خِلْتَ} (« tu t'es imaginé ») est le verbe de probabilité. {ar|أَكَلْتَ} (« tu as mangé ») et {ar|نِمْتَ} (« tu as dormi ») ne prennent pas deux compléments de ce genre."
+    },
+    {
+      "id": "ajroumiya.l17.grammar-3#12",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:zanna", "w:hasiba", "w:khala-think", "w:zaama"]
+    },
+    {
+      "id": "ajroumiya.l17.grammar-3#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai supposé que la leçon était difficile.",
+      "answers": ["حَسِبْتُ الدَّرْسَ صَعْبًا"],
+      "explain": "{ar|حَسِبْتُ} + le premier complément {ar|الدَّرْسَ} + le deuxième {ar|صَعْبًا}.",
+      "instruction": "Écris la phrase avec {ar|حَسِبَ}."
+    }
+  ]
+}

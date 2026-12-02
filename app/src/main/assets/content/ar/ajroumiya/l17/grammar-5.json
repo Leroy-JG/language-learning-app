@@ -1,0 +1,116 @@
+{
+  "id": "ajroumiya.l17.grammar-5",
+  "type": "grammar",
+  "title": "Le verbe sami'a : deux avis",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l17.grammar-5#1",
+      "type": "tip",
+      "title": "Le verbe {ar|سَمِعَ} chez Ibn Ājurrūm",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le dernier verbe de la liste du livre est {ar|سَمِعْتُ} (« j'ai entendu »). Le professeur le signale à part : l'auteur le met parmi les sœurs de {ar|ظَنَّ}, mais ce n'est pas l'avis de la plupart des grammairiens."
+        },
+        {
+          "type": "table",
+          "header": ["Le point", "Ibn Ājurrūm", "La plupart des grammairiens"],
+          "rows": [
+            ["Les compléments de {ar|سَمِعَ}", "deux compléments d'objet", "un seul complément d'objet"],
+            ["Dans {ar|سَمِعْتُ زَيْدًا يَقْرَأُ}, {ar|زَيْدًا}", "premier complément", "complément d'objet"],
+            [
+              "Dans {ar|سَمِعْتُ زَيْدًا يَقْرَأُ}, {ar|يَقْرَأُ}",
+              "deuxième complément, à la place de l'accusatif",
+              "un état, à la place de l'accusatif"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|سَمِعْتُ زَيْدًا يَقْرَأُ} veut dire « j'ai entendu Zayd lire ». Le professeur rapporte les deux avis."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l17.grammar-5#2",
+      "type": "true_false",
+      "statement": { "fr": "Selon la plupart des grammairiens, {ar|سَمِعَ} prend deux compléments d'objet." },
+      "answer": false,
+      "explain": "Selon la plupart des grammairiens, {ar|سَمِعَ} n'a qu'un seul complément d'objet. C'est Ibn Ājurrūm qui lui en donne deux."
+    },
+    {
+      "id": "ajroumiya.l17.grammar-5#3",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|سَمِعْتُ زَيْدًا يَقْرَأُ}, que représente {ar|يَقْرَأُ} selon Ibn Ājurrūm ?" },
+      "choices": [
+        { "fr": "le deuxième complément d'objet, à la place de l'accusatif" },
+        { "fr": "le sujet du verbe" },
+        { "fr": "un état, à la place de l'accusatif" }
+      ],
+      "answer": 0,
+      "explain": "Ibn Ājurrūm range {ar|سَمِعَ} avec {ar|ظَنَّ} et ses sœurs : le verbe {ar|يَقْرَأُ} est donc son deuxième complément, à la place de l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l17.grammar-5#4",
+      "type": "sort",
+      "categories": [ { "fr": "Ibn Ājurrūm" }, { "fr": "la plupart des grammairiens" } ],
+      "cards": [
+        { "fr": "{ar|سَمِعَ} a deux compléments d'objet.", "category": 0 },
+        { "fr": "{ar|يَقْرَأُ} est le deuxième complément d'objet.", "category": 0 },
+        { "fr": "{ar|سَمِعَ} n'a qu'un complément d'objet.", "category": 1 },
+        { "fr": "{ar|يَقْرَأُ} est un état.", "category": 1 }
+      ],
+      "instruction": "Range chaque avis : celui d'Ibn Ājurrūm ou celui de la plupart des grammairiens.",
+      "explain": "Pour Ibn Ājurrūm, {ar|سَمِعَ} est une sœur de {ar|ظَنَّ} : deux compléments. Pour la plupart des grammairiens, seul {ar|زَيْدًا} est complément d'objet et {ar|يَقْرَأُ} décrit l'état de Zayd."
+    },
+    {
+      "id": "ajroumiya.l17.grammar-5#5",
+      "type": "spot",
+      "instruction": "Touche l'unique complément d'objet, selon la plupart des grammairiens.",
+      "words": ["سَمِعْتُ", "زَيْدًا", "يَقْرَأُ"],
+      "answers": [1],
+      "fr": "J'ai entendu Zayd lire.",
+      "explain": "Selon la plupart des grammairiens, {ar|زَيْدًا} est le seul complément d'objet ; {ar|يَقْرَأُ} est un état."
+    },
+    {
+      "id": "ajroumiya.l17.grammar-5#6",
+      "type": "tip",
+      "title": "Quand ces verbes n'ont qu'un complément",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Plusieurs verbes de la liste ont aussi un sens ordinaire, avec un seul complément d'objet. Ils sortent alors de ce chapitre : il n'y a plus de prédicat à mettre à l'accusatif."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Son sens ordinaire", "Exemple"],
+          "rows": [
+            ["{ar|رَأَى}", "voir", "{ar|رَأَيْتُ زَيْدًا} : J'ai vu Zayd."],
+            ["{ar|وَجَدَ}", "trouver", "{ar|وَجَدْتُ الْمِفْتَاحَ} : J'ai trouvé la clé."],
+            ["{ar|سَمِعَ}", "entendre", "{ar|سَمِعْتُ الْخَبَرَ} : J'ai entendu la nouvelle."],
+            ["{ar|اتَّخَذَ}", "prendre", "{ar|اتَّخَذْتُ بَيْتًا} : J'ai pris une maison (pour moi)."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l17.grammar-5#7",
+      "type": "question",
+      "prompt": { "fr": "Combien de compléments d'objet a {ar|وَجَدْتُ الْمِفْتَاحَ} (« j'ai trouvé la clé ») ?" },
+      "choices": [ { "fr": "un seul" }, { "fr": "deux" } ],
+      "answer": 0,
+      "explain": "Ici, {ar|وَجَدَ} veut dire « trouver » : il n'a qu'un complément, {ar|الْمِفْتَاحَ}. Dans {ar|وَجَدْتُ الدَّرْسَ سَهْلًا}, il en a deux."
+    },
+    {
+      "id": "ajroumiya.l17.grammar-5#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai entendu Zayd lire.",
+      "answers": ["سَمِعْتُ زَيْدًا يَقْرَأُ"],
+      "explain": "{ar|سَمِعْتُ} + {ar|زَيْدًا} + le verbe {ar|يَقْرَأُ} : c'est la phrase du professeur."
+    }
+  ]
+}

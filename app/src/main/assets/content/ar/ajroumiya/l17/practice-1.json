@@ -1,0 +1,104 @@
+{
+  "id": "ajroumiya.l17.practice-1",
+  "type": "grammar",
+  "title": "Les verbes ensemble",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l17.practice-1#1",
+      "type": "tip",
+      "title": "Les verbes du livre et les trois familles du professeur",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Le verbe", "Dans le passage du livre ?", "Sa famille chez le professeur"],
+          "rows": [
+            ["{ar|ظَنَّ}", "oui", "la probabilité"],
+            ["{ar|حَسِبَ}", "oui", "la probabilité"],
+            ["{ar|خَالَ} (le livre écrit {ar|خِلْتُ})", "oui", "la probabilité"],
+            ["{ar|زَعَمَ}", "oui", "la probabilité"],
+            ["{ar|رَأَى}", "oui", "la certitude"],
+            ["{ar|عَلِمَ}", "oui", "la certitude"],
+            ["{ar|وَجَدَ}", "oui", "la certitude"],
+            ["{ar|اتَّخَذَ}", "oui", "la transformation"],
+            ["{ar|جَعَلَ}", "oui", "la transformation"],
+            ["{ar|سَمِعَ}", "oui", "à part (deux avis)"],
+            ["{ar|صَيَّرَ}", "non", "la transformation"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le livre donne dix verbes ; le professeur aussi, mais ce ne sont pas tout à fait les mêmes : il ajoute {ar|صَيَّرَ}, que le livre ne cite pas, et il met {ar|سَمِعَ} à part."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l17.practice-1#2",
+      "type": "sort",
+      "categories": [ { "fr": "la certitude" }, { "fr": "la probabilité" }, { "fr": "la transformation" } ],
+      "cards": [
+        { "ar": "عَلِمَ", "category": 0 },
+        { "ar": "وَجَدَ", "category": 0 },
+        { "ar": "ظَنَّ", "category": 1 },
+        { "ar": "حَسِبَ", "category": 1 },
+        { "ar": "زَعَمَ", "category": 1 },
+        { "ar": "صَيَّرَ", "category": 2 },
+        { "ar": "اِتَّخَذَ", "category": 2 },
+        { "ar": "جَعَلَ", "category": 2 }
+      ],
+      "instruction": "Range chaque verbe dans sa famille, selon le professeur.",
+      "explain": "Certitude : {ar|عَلِمَ}, {ar|رَأَى}, {ar|وَجَدَ}. Probabilité : {ar|ظَنَّ}, {ar|حَسِبَ}, {ar|زَعَمَ}, {ar|خَالَ}. Transformation : {ar|صَيَّرَ}, {ar|جَعَلَ}, {ar|اتَّخَذَ}."
+    },
+    {
+      "id": "ajroumiya.l17.practice-1#3",
+      "type": "question",
+      "prompt": { "fr": "Parmi ces verbes, lequel n'est pas dans le passage du livre ?" },
+      "choices": [ { "ar": "صَيَّرَ" }, { "ar": "جَعَلَ" }, { "ar": "وَجَدَ" } ],
+      "answer": 0,
+      "explain": "Le livre donne {ar|جَعَلْتُ} et {ar|وَجَدْتُ}, mais pas {ar|صَيَّرَ} : c'est le professeur qui l'ajoute à la famille de la transformation."
+    },
+    {
+      "id": "ajroumiya.l17.practice-1#4",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدًا صَادِقًا.",
+      "fr": "J'ai su que Zayd était véridique.",
+      "gaps": [ { "answers": ["عَلِمْتُ"] } ],
+      "options": ["عَلِمْتُ", "خِلْتُ", "زَعَمْتُ"],
+      "explain": "{ar|عَلِمْتُ} dit une certitude (« j'ai su »). {ar|خِلْتُ} (« je me suis imaginé ») et {ar|زَعَمْتُ} (« j'ai prétendu ») disent une probabilité ou un doute."
+    },
+    {
+      "id": "ajroumiya.l17.practice-1#5",
+      "type": "question",
+      "prompt": { "fr": "Selon le professeur, dans quelle famille est {ar|رَأَى} dans {ar|رَأَيْتُ عَمْرًا شَاخِصًا} ?" },
+      "choices": [ { "fr": "la certitude" }, { "fr": "la probabilité" }, { "fr": "la transformation" } ],
+      "answer": 0,
+      "explain": "Le professeur range {ar|رَأَى} (« estimer ») avec {ar|عَلِمَ} et {ar|وَجَدَ} : les verbes de certitude."
+    },
+    {
+      "id": "ajroumiya.l17.practice-1#6",
+      "type": "true_false",
+      "statement": { "fr": "Le professeur range {ar|سَمِعَ} parmi les verbes de certitude." },
+      "answer": false,
+      "explain": "Non : {ar|سَمِعَ} est dans le passage du livre, mais le professeur le met à part et rapporte deux avis (Ibn Ājurrūm : deux compléments ; la plupart des grammairiens : un seul)."
+    },
+    {
+      "id": "ajroumiya.l17.practice-1#7",
+      "type": "order",
+      "fr": "Allah a pris Ibrāhīm pour ami.",
+      "answers": [["اِتَّخَذَ", "اللَّهُ", "إِبْرَاهِيمَ", "خَلِيلًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe {ar|اِتَّخَذَ}, son sujet {ar|اللَّهُ}, puis le premier complément {ar|إِبْرَاهِيمَ} et le deuxième {ar|خَلِيلًا}."
+    },
+    {
+      "id": "ajroumiya.l17.practice-1#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai estimé que ʿAmr partait en voyage.",
+      "answers": ["رَأَيْتُ عَمْرًا شَاخِصًا"],
+      "explain": "C'est la phrase du livre : {ar|رَأَيْتُ} + {ar|عَمْرًا} (premier complément) + {ar|شَاخِصًا} (deuxième complément).",
+      "instruction": "Écris la phrase du livre avec {ar|رَأَى}."
+    }
+  ]
+}

@@ -1,0 +1,302 @@
+{
+  "id": "ajroumiya.l17.practice-2",
+  "type": "grammar",
+  "title": "Analyser les phrases",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l17.practice-2#1",
+      "type": "tip",
+      "title": "Les formules pour analyser",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "حَامِدٌ: فَاعِلٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ.",
+          "fr": "{ar|حَامِدٌ} : sujet du verbe, au nominatif ; la marque de son nominatif est la damma apparente."
+        },
+        {
+          "type": "resume",
+          "ar": "زَيْدًا: مَفْعُولٌ بِهِ أَوَّلُ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ.",
+          "fr": "{ar|زَيْدًا} : premier complément d'objet, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        },
+        {
+          "type": "resume",
+          "ar": "عَالِمًا: مَفْعُولٌ بِهِ ثَانٍ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ.",
+          "fr": "{ar|عَالِمًا} : deuxième complément d'objet, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "La formule du sujet du verbe est celle des chapitres précédents ; le professeur ne l'écrit pas pour ces exemples. Celles des deux compléments sont les siennes, pour {ar|أَظُنُّ زَيْدًا عَالِمًا}."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l17.practice-2#2",
+      "type": "analysis",
+      "words": ["ظَنَّ", "حَامِدٌ", "زَيْدًا", "عَالِمًا"],
+      "fr": "Ḥāmid a pensé que Zayd était savant.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ أَوَّلُ", "fr": "premier complément d'objet" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|حَامِدٌ} : sujet du verbe, au nominatif ; la marque de son nominatif est la damma apparente."
+        },
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ بِهِ أَوَّلُ", "fr": "premier complément d'objet" },
+                { "ar": "مَفْعُولٌ بِهِ ثَانٍ", "fr": "deuxième complément d'objet" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|زَيْدًا} : premier complément d'objet, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        },
+        {
+          "word": 3,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ بِهِ ثَانٍ", "fr": "deuxième complément d'objet" },
+                { "ar": "مَفْعُولٌ بِهِ أَوَّلُ", "fr": "premier complément d'objet" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|عَالِمًا} : deuxième complément d'objet, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l17.practice-2#3",
+      "type": "spot",
+      "instruction": "Touche le deuxième complément d'objet.",
+      "instructionAr": "عَيِّنِ الْمَفْعُولَ بِهِ الثَّانِيَ.",
+      "words": ["رَأَيْتُ", "عَمْرًا", "شَاخِصًا"],
+      "answers": [2],
+      "fr": "J'ai estimé que ʿAmr partait en voyage.",
+      "explain": "{ar|شَاخِصًا} est le deuxième complément : il dit ce que l'on estime de ʿAmr. {ar|عَمْرًا} est le premier."
+    },
+    {
+      "id": "ajroumiya.l17.practice-2#4",
+      "type": "analysis",
+      "words": ["رَأَيْتُ", "عَمْرًا", "شَاخِصًا"],
+      "fr": "J'ai estimé que ʿAmr partait en voyage.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ بِهِ أَوَّلُ", "fr": "premier complément d'objet" },
+                { "ar": "مَفْعُولٌ بِهِ ثَانٍ", "fr": "deuxième complément d'objet" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|عَمْرًا} : premier complément d'objet, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        },
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ بِهِ ثَانٍ", "fr": "deuxième complément d'objet" },
+                { "ar": "مَفْعُولٌ بِهِ أَوَّلُ", "fr": "premier complément d'objet" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|شَاخِصًا} : deuxième complément d'objet, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l17.practice-2#5",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|شَاخِصًا} est-il à l'accusatif dans {ar|رَأَيْتُ عَمْرًا شَاخِصًا} ?" },
+      "choices": [
+        { "fr": "c'est le deuxième complément d'objet de {ar|رَأَيْتُ}" },
+        { "fr": "c'est le prédicat de {ar|إِنَّ}" },
+        { "fr": "c'est le sujet du verbe" }
+      ],
+      "answer": 0,
+      "explain": "{ar|رَأَيْتُ} met à l'accusatif le sujet et le prédicat d'origine ({ar|عَمْرٌ شَاخِصٌ}) : {ar|شَاخِصًا} en est le deuxième complément."
+    },
+    {
+      "id": "ajroumiya.l17.practice-2#6",
+      "type": "order",
+      "fr": "Zayd a supposé que ʿAmr partait en voyage.",
+      "answers": [["حَسِبَ", "زَيْدٌ", "عَمْرًا", "شَاخِصًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe, puis son sujet {ar|زَيْدٌ} (au nominatif), puis les deux compléments à l'accusatif : {ar|عَمْرًا} et {ar|شَاخِصًا}."
+    },
+    {
+      "id": "ajroumiya.l17.practice-2#7",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|ظَنَّ حَامِدٌ زَيْدًا عَالِمًا}, {ar|حَامِدٌ} est le premier complément d'objet." },
+      "answer": false,
+      "explain": "{ar|حَامِدٌ} est le sujet du verbe, au nominatif. Le premier complément est {ar|زَيْدًا}."
+    },
+    {
+      "id": "ajroumiya.l17.practice-2#8",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "ظَنَّ {0} عَمْرًا شَاخِصًا.",
+      "answers": ["زَيْدٌ"],
+      "fr": "Zayd a pensé que ʿAmr partait en voyage.",
+      "explain": "Le sujet du verbe est au nominatif : {ar|زَيْدٌ}, avec la damma. Ensuite viennent les deux compléments, à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l17.practice-2#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Ḥāmid a supposé que Zayd était malade.",
+      "answers": ["حَسِبَ حَامِدٌ زَيْدًا مَرِيضًا"],
+      "explain": "{ar|حَسِبَ} + le sujet {ar|حَامِدٌ} + le premier complément {ar|زَيْدًا} + le deuxième {ar|مَرِيضًا}.",
+      "instruction": "Écris la phrase avec {ar|حَسِبَ}."
+    }
+  ]
+}
