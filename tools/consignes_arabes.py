@@ -431,6 +431,23 @@ CONSIGNES = {
     "Touche le mot qui confirme.": "عَيِّنِ الْمُؤَكِّدَ.",
     "Touche le mot confirmé.": "عَيِّنِ الْمُؤَكَّدَ.",
     "Touche le substitutif.": "عَيِّنِ الْبَدَلَ.",
+    # ---- chapitre 20 d'ajroumiya (le complément d'objet, les pronoms, le complément absolu)
+    "Du même mot ou de même sens ?": "أَلَفْظِيٌّ هٰذَا أَمْ مَعْنَوِيٌّ؟",
+    "Touche les deux compléments d'objet.": "عَيِّنِ الْمَفْعُولَيْنِ.",
+    "Combien de compléments d'objet le verbe demande-t-il ici ?": "كَمْ مَفْعُولًا بِهِ يَطْلُبُ هٰذَا الْفِعْلُ؟",
+    "Quelle sorte de complément d'objet est-ce ?": "أَيُّ نَوْعٍ مِنَ الْمَفْعُولِ بِهِ هٰذَا؟",
+    "Le complément d'objet est-il avant le verbe ou après ?": "أَيَأْتِي الْمَفْعُولُ بِهِ بَعْدَ الْفِعْلِ أَمْ يَسْبِقُهُ؟",
+    "Quelle est la marque de l'accusatif du complément d'objet ?": "مَا عَلَامَةُ نَصْبِ الْمَفْعُولِ بِهِ؟",
+    "Range chaque mot : est-ce un suiveur ?": "أَهٰذَا تَابِعٌ أَمْ لَا؟",
+    "Le mot contient-il un pronom collé, ou est-il un pronom isolé ?": "أَفِي هٰذِهِ الْكَلِمَةِ ضَمِيرٌ مُتَّصِلٌ أَمْ هِيَ ضَمِيرٌ مُنْفَصِلٌ؟",
+    "Touche le pronom isolé.": "عَيِّنِ الضَّمِيرَ الْمُنْفَصِلَ.",
+    "Le mot dit-il le temps, ou seulement l'événement ?": "أَيَدُلُّ هٰذَا عَلَى الْحَدَثِ مَعَ الزَّمَانِ أَمْ عَلَى الْحَدَثِ وَحْدَهُ؟",
+    "Que fait le nom d'action à l'accusatif ?": "أَيُؤَكِّدُ عَامِلَهُ أَمْ يُبَيِّنُ نَوْعَهُ أَمْ يُبَيِّنُ عَدَدَهُ؟",
+    "À quoi sert le nom d'action à l'accusatif ?": "أَيُؤَكِّدُ عَامِلَهُ أَمْ يُبَيِّنُ نَوْعَهُ أَمْ يُبَيِّنُ عَدَدَهُ؟",
+    "Quelle sorte de substitut ?": "أَيُّ نَوْعٍ مِنَ النَّائِبِ هٰذَا؟",
+    "Touche le mot qui renforce le verbe.": "عَيِّنِ الْمُؤَكِّدَ لِلْفِعْلِ.",
+    "Touche le mot qui prend la place du complément absolu.": "عَيِّنِ النَّائِبَ عَنِ الْمَفْعُولِ الْمُطْلَقِ.",
+    "Le verbe est-il dit, ou le nom d'action prend-il sa place ?": "أَيُذْكَرُ الْفِعْلُ أَمْ يَنُوبُ عَنْهُ الْمَصْدَرُ؟",
 }
 
 # Une consigne dont le terme arabe n'est enseigné qu'à partir d'un chapitre n'est écrite qu'à partir de celui-ci.

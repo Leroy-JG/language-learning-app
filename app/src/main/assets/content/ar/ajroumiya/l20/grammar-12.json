@@ -1,0 +1,160 @@
+{
+  "id": "ajroumiya.l20.grammar-12",
+  "type": "grammar",
+  "title": "Du même mot ou de même sens",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l20.grammar-12#1",
+      "type": "tip",
+      "title": "Deux sortes de complément absolu",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre partage le complément absolu en deux : s'il a les lettres du verbe, il est {ar|لَفْظِيٌّ} ; s'il a seulement le sens du verbe, il est {ar|مَعْنَوِيٌّ}."
+        },
+        {
+          "type": "table",
+          "header": ["La sorte", "L'exemple du livre", "Pourquoi"],
+          "rows": [
+            [
+              "{ar|لَفْظِيٌّ} : du même mot",
+              "{ar|قَتَلْتُهُ قَتْلًا.} Je l'ai vraiment tué.",
+              "{ar|قَتْلًا} a les lettres de {ar|قَتَلْتُ}"
+            ],
+            [
+              "{ar|مَعْنَوِيٌّ} : de même sens",
+              "{ar|جَلَسْتُ قُعُودًا.} Je me suis assis.",
+              "{ar|قُعُودًا} n'a pas les lettres de {ar|جَلَسْتُ}, mais il dit la même chose"
+            ],
+            [
+              "{ar|مَعْنَوِيٌّ} : de même sens",
+              "{ar|قُمْتُ وُقُوفًا.} Je me suis levé.",
+              "{ar|وُقُوفًا} n'a pas les lettres de {ar|قُمْتُ}, mais il dit la même chose"
+            ]
+          ]
+        }
+      ]
+    },
+    { "id": "ajroumiya.l20.grammar-12#2", "type": "present", "item": "p:maful-mutlaq-qismani-matn" },
+    { "id": "ajroumiya.l20.grammar-12#3", "type": "present", "item": "w:maful-mutlaq-lafzi" },
+    {
+      "id": "ajroumiya.l20.grammar-12#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|قَتَلْتُهُ قَتْلًا}, le complément absolu est…" },
+      "choices": [ { "fr": "du même mot que le verbe" }, { "fr": "de même sens que le verbe, mais d'un autre mot" } ],
+      "answer": 0,
+      "explain": "{ar|قَتْلًا} a les mêmes lettres que {ar|قَتَلْتُ} : il est {ar|لَفْظِيٌّ}."
+    },
+    { "id": "ajroumiya.l20.grammar-12#5", "type": "present", "item": "w:maful-mutlaq-manawi" },
+    {
+      "id": "ajroumiya.l20.grammar-12#6",
+      "type": "sort",
+      "categories": [ { "fr": "du même mot" }, { "fr": "de même sens" } ],
+      "cards": [
+        { "ar": "ضَرَبْتُ زَيْدًا ضَرْبًا", "category": 0 },
+        { "ar": "قَتَلْتُهُ قَتْلًا", "category": 0 },
+        { "ar": "فَهِمْتُ الدَّرْسَ فَهْمًا", "category": 0 },
+        { "ar": "جَلَسْتُ قُعُودًا", "category": 1 },
+        { "ar": "قُمْتُ وُقُوفًا", "category": 1 },
+        { "ar": "جَرَيْتُ سَعْيًا", "category": 1 }
+      ],
+      "instruction": "Du même mot ou de même sens ?",
+      "instructionAr": "أَلَفْظِيٌّ هٰذَا أَمْ مَعْنَوِيٌّ؟",
+      "explain": "Les trois premiers ont les lettres de leur verbe. {ar|قُعُودًا}, {ar|وُقُوفًا} et {ar|سَعْيًا} n'ont pas celles de {ar|جَلَسْتُ}, {ar|قُمْتُ} et {ar|جَرَيْتُ}, mais disent la même chose."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-12#7",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|قُمْتُ وُقُوفًا}, le complément absolu a les mêmes lettres que le verbe." },
+      "answer": false,
+      "explain": "{ar|وُقُوفًا} n'a pas les lettres de {ar|قُمْتُ} : il est {ar|مَعْنَوِيٌّ}, de même sens."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-12#8",
+      "type": "tip",
+      "title": "Ce que dit le professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur appelle le complément absolu du même mot « l'origine » : c'est le nom d'action du verbe lui-même. Il ajoute qu'on peut le supprimer et mettre à sa place un autre mot, qu'il appelle {ar|النَّائِبُ عَنِ الْمَفْعُولِ الْمُطْلَقِ} (« ce qui prend la place du complément absolu »). La première sorte de substitut est ce que le livre appelle {ar|الْمَعْنَوِيُّ}."
+        },
+        { "type": "note", "tone": "info", "text": "Tu vas voir ces substituts dans la partie suivante." }
+      ]
+    },
+    {
+      "id": "ajroumiya.l20.grammar-12#9",
+      "type": "analysis",
+      "words": ["قَتَلْتُهُ", "قَتْلًا"],
+      "fr": "Je l'ai vraiment tué.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ مُطْلَقٌ", "fr": "complément absolu" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|قَتْلًا} : complément absolu, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "{ar|قَتْلًا} renforce le verbe : complément absolu, à l'accusatif, avec la fatha."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-12#10",
+      "type": "fill_gap",
+      "sentence": "جَلَسْتُ {0}.",
+      "fr": "Je me suis assis.",
+      "gaps": [ { "answers": ["قُعُودًا"] } ],
+      "options": ["قُعُودًا", "وُقُوفًا", "ضَرْبًا"],
+      "explain": "{ar|قُعُودًا} veut dire « s'asseoir », comme {ar|جَلَسْتُ}. {ar|وُقُوفًا} voudrait dire « se tenir debout »."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-12#11",
+      "type": "order",
+      "fr": "Je l'ai vraiment tué.",
+      "answers": [["قَتَلْتُهُ", "قَتْلًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe avec son pronom collé, puis le complément absolu : {ar|قَتَلْتُهُ قَتْلًا}."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-12#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai vraiment tué Zayd.",
+      "answers": ["قَتَلْتُ زَيْدًا قَتْلًا"],
+      "explain": "Le complément absolu du même mot : {ar|قَتْلًا}, à l'accusatif."
+    }
+  ]
+}

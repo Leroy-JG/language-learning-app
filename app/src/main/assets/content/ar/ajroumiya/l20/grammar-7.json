@@ -1,0 +1,156 @@
+{
+  "id": "ajroumiya.l20.grammar-7",
+  "type": "grammar",
+  "title": "Quatre familles de pronoms collés",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l20.grammar-7#1",
+      "type": "tip",
+      "title": "Les quatre familles",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur range les douze pronoms collés en quatre familles, avec un verset ou un exemple pour chacune."
+        },
+        {
+          "type": "table",
+          "header": ["La famille", "Les pronoms", "L'exemple du professeur"],
+          "rows": [
+            [
+              "le {ar|يَاءُ الْمُتَكَلِّمِ} : « me »",
+              "{ar|نِي}",
+              "{ar|عَلَّمَنِي الْمُدَرِّسُ التَّجْوِيدَ.} Le professeur m'a enseigné le tajwīd (l'art de bien réciter le Coran)."
+            ],
+            [
+              "le {ar|نَا} de ceux qui parlent : « nous »",
+              "{ar|نَا}",
+              "{ar|لَا تُؤَاخِذْنَا إِنْ نَسِينَا} « Seigneur, ne nous châtie pas s'il nous arrive d'oublier » (Coran 2:286)"
+            ],
+            [
+              "le {ar|كَافُ الْخِطَابِ} : « te », « vous »",
+              "{ar|كَ}, {ar|كِ}, {ar|كُمَا}, {ar|كُمْ}, {ar|كُنَّ}",
+              "{ar|إِنَّا أَعْطَيْنَاكَ} (Coran 108:1)"
+            ],
+            [
+              "le {ar|هَاءُ الْغَائِبِ} : « le », « les »",
+              "{ar|هُ}, {ar|هَا}, {ar|هُمَا}, {ar|هُمْ}, {ar|هُنَّ}",
+              "{ar|فَاعْبُدُوهُ} « Adorez-Le donc » (Coran 6:102)"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|الْخِطَابُ} : l'adresse à celui à qui l'on parle ; {ar|الْغَائِبُ} : celui dont on parle."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l20.grammar-7#2",
+      "type": "tip",
+      "title": "Les versets du professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour chaque verset, trouve le pronom collé : c'est le complément d'objet du verbe."
+        },
+        {
+          "type": "example",
+          "ar": "وَعَلَّمْتَنِي مِنْ تَأْوِيلِ الْأَحَادِيثِ",
+          "fr": "« et m'as enseigné l'interprétation des rêves » (Coran 12:101)"
+        },
+        { "type": "example", "ar": "إِنَّ اللَّهَ يُبَشِّرُكِ", "fr": "« voilà qu'Allah t'annonce » (Coran 3:45)" },
+        { "type": "example", "ar": "أَلَمْ أَنْهَكُمَا", "fr": "« Ne vous avais-Je pas interdit » (Coran 7:22)" },
+        {
+          "type": "example",
+          "ar": "وَرَزَقَكُمْ مِنَ الطَّيِّبَاتِ",
+          "fr": "« et vous attribua de bonnes choses » (Coran 8:26)"
+        },
+        { "type": "example", "ar": "فَتَقَبَّلَهَا رَبُّهَا", "fr": "« Son Seigneur l'agréa » (Coran 3:37)" },
+        {
+          "type": "example",
+          "ar": "وَنَادَاهُمَا رَبُّهُمَا",
+          "fr": "« Et leur Seigneur les appela » (Coran 7:22)"
+        },
+        {
+          "type": "example",
+          "ar": "وَارْزُقْهُمْ مِنَ الثَّمَرَاتِ",
+          "fr": "« Et nourris-les de fruits » (Coran 14:37)"
+        },
+        {
+          "type": "example",
+          "ar": "وَاهْجُرُوهُنَّ فِي الْمَضَاجِعِ",
+          "fr": "« éloignez-vous d'elles dans leurs lits » (Coran 4:34)"
+        }
+      ]
+    },
+    { "id": "ajroumiya.l20.grammar-7#3", "type": "present", "item": "w:nun-wiqaya" },
+    {
+      "id": "ajroumiya.l20.grammar-7#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|ضَرَبَنِي}, quelle lettre sépare le verbe du {ar|ي} de « me » ?" },
+      "choices": [ { "ar": "نُونُ الْوِقَايَةِ" }, { "ar": "نُونُ التَّوْكِيدِ" }, { "ar": "نُونُ الْأَفْعَالِ الْخَمْسَةِ" } ],
+      "answer": 0,
+      "explain": "Le {ar|ي} de « me » ne se colle pas directement au verbe : on met entre eux un {ar|ن}, appelé {ar|نُونُ الْوِقَايَةِ} (« le nūn de protection »)."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-7#5",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدٌ.",
+      "fr": "Zayd m'a frappé.",
+      "gaps": [ { "answers": ["ضَرَبَنِي"] } ],
+      "options": ["ضَرَبَنِي", "ضَرَبَنَا", "ضَرَبَكِ"],
+      "explain": "« Me » est le {ar|ي} de celui qui parle, précédé du nūn de protection : {ar|ضَرَبَنِي}."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-7#6",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|ضَرَبَنَا زَيْدٌ}, que représente {ar|نَا} ?" },
+      "choices": [
+        { "fr": "ceux qui reçoivent l'action : le complément d'objet" },
+        { "fr": "ceux qui font l'action : le sujet" }
+      ],
+      "answer": 0,
+      "explain": "Le sujet est {ar|زَيْدٌ} (au nominatif). {ar|نَا} est donc le complément d'objet : « Zayd nous a frappés »."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-7#7",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|ضَرَبْنَا زَيْدًا}, le {ar|نَا} est le complément d'objet." },
+      "answer": false,
+      "explain": "Ici le {ar|ب} porte le sukūn : {ar|ضَرَبْنَا} veut dire « nous avons frappé », et {ar|نَا} est le sujet. Le complément d'objet est {ar|زَيْدًا}."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-7#8",
+      "type": "question",
+      "prompt": { "ar": "مَا إِعْرَابُ الْهَاءِ فِي: فَاعْبُدُوهُ؟" },
+      "choices": [
+        { "ar": "ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى الضَّمِّ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ" },
+        { "ar": "ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى الضَّمِّ فِي مَحَلِّ رَفْعٍ فَاعِلٌ" },
+        { "ar": "ضَمِيرٌ مُنْفَصِلٌ مَبْنِيٌّ عَلَى الضَّمِّ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ" },
+        { "ar": "اسْمٌ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الضَّمَّةُ" }
+      ],
+      "answer": 0,
+      "hint": "Quelle est l'analyse du {ar|هُ} de {ar|فَاعْبُدُوهُ} ?",
+      "explain": "Le {ar|هُ} est collé au verbe : c'est un pronom collé. Il est invariable (construit sur la damma) et occupe la place de l'accusatif : complément d'objet."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-7#9",
+      "type": "order",
+      "fr": "Zayd l'a frappé.",
+      "answers": [["ضَرَبَهُ", "زَيْدٌ"]],
+      "punctuation": ".",
+      "explain": "Le verbe avec son pronom collé vient d'abord, puis le sujet."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-7#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Il m'a frappé.",
+      "answers": ["ضَرَبَنِي"],
+      "explain": "N'oublie pas le {ar|ن} de protection entre le verbe et le {ar|ي} : {ar|ضَرَبَنِي}."
+    }
+  ]
+}

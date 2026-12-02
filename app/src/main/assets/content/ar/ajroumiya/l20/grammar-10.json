@@ -1,0 +1,102 @@
+{
+  "id": "ajroumiya.l20.grammar-10",
+  "type": "grammar",
+  "title": "Le nom d'action, troisième mot du verbe",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l20.grammar-10#1",
+      "type": "tip",
+      "title": "Le troisième mot de la conjugaison",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre ouvre un nouveau chapitre : le nom d'action. Quand on conjugue un verbe, on donne trois mots : le passé, le présent, puis le nom d'action. C'est lui qui « vient en troisième »."
+        },
+        {
+          "type": "table",
+          "header": ["Le passé", "Le présent", "Le nom d'action", "Le sens"],
+          "rows": [
+            ["{ar|ضَرَبَ}", "{ar|يَضْرِبُ}", "{ar|ضَرْبًا}", "frapper"],
+            ["{ar|فَهِمَ}", "{ar|يَفْهَمُ}", "{ar|فَهْمًا}", "comprendre"],
+            ["{ar|أَكَلَ}", "{ar|يَأْكُلُ}", "{ar|أَكْلًا}", "manger"],
+            ["{ar|جَلَسَ}", "{ar|يَجْلِسُ}", "{ar|جُلُوسًا}", "s'asseoir"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le livre écrit le nom d'action à l'accusatif ({ar|ضَرْبًا}), parce que ce chapitre parle du nom d'action quand il est à l'accusatif. Dans un dictionnaire, on le trouve au nominatif : {ar|ضَرْبٌ}."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l20.grammar-10#2", "type": "present", "item": "p:masdar-matn" },
+    { "id": "ajroumiya.l20.grammar-10#3", "type": "present", "item": "p:masdar-tarif" },
+    {
+      "id": "ajroumiya.l20.grammar-10#4",
+      "type": "question",
+      "prompt": { "fr": "Quel est le troisième mot de la conjugaison de {ar|ضَرَبَ يَضْرِبُ} ?" },
+      "choices": [ { "ar": "ضَرْبًا" }, { "ar": "ضَارِبٌ" }, { "ar": "مَضْرُوبٌ" } ],
+      "answer": 0,
+      "explain": "Après le passé et le présent vient le nom d'action : {ar|ضَرْبًا}. {ar|ضَارِبٌ} est le participe actif et {ar|مَضْرُوبٌ} le participe passif."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-10#5",
+      "type": "question",
+      "prompt": { "fr": "Que dit le verbe {ar|ضَرَبَ} que le nom d'action {ar|ضَرْبٌ} ne dit pas ?" },
+      "choices": [ { "fr": "le temps : le passé" }, { "fr": "l'événement : frapper" } ],
+      "answer": 0,
+      "explain": "Le verbe dit l'événement et lui lie un temps (ici le passé). Le nom d'action dit seulement l'événement, sans temps."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-10#6",
+      "type": "sort",
+      "categories": [ { "fr": "le verbe : l'événement et le temps" }, { "fr": "le nom d'action : l'événement seulement" } ],
+      "cards": [
+        { "ar": "ضَرَبَ", "category": 0 },
+        { "ar": "يَأْكُلُ", "category": 0 },
+        { "ar": "فَهِمَ", "category": 0 },
+        { "ar": "قَتْلٌ", "category": 1 },
+        { "ar": "أَكْلٌ", "category": 1 },
+        { "ar": "جُلُوسٌ", "category": 1 }
+      ],
+      "instruction": "Le mot dit-il le temps, ou seulement l'événement ?",
+      "instructionAr": "أَيَدُلُّ هٰذَا عَلَى الْحَدَثِ مَعَ الزَّمَانِ أَمْ عَلَى الْحَدَثِ وَحْدَهُ؟",
+      "explain": "{ar|ضَرَبَ}, {ar|يَأْكُلُ} et {ar|فَهِمَ} disent un temps (passé ou présent). {ar|قَتْلٌ}, {ar|أَكْلٌ} et {ar|جُلُوسٌ} disent seulement l'événement."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-10#7",
+      "type": "true_false",
+      "statement": { "fr": "Le nom d'action lie l'événement à un temps, comme le verbe." },
+      "answer": false,
+      "explain": "C'est la différence entre les deux : le verbe lie l'événement à un temps, le nom d'action ne le fait pas."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-10#8",
+      "type": "fill_gap",
+      "sentence": "أَكَلَ يَأْكُلُ {0}",
+      "fr": "il a mangé, il mange, le fait de manger",
+      "gaps": [ { "answers": ["أَكْلًا"] } ],
+      "options": ["أَكْلًا", "آكِلٌ", "مَأْكُولٌ"],
+      "explain": "Le troisième mot est le nom d'action : {ar|أَكْلًا}."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-10#9",
+      "type": "order",
+      "fr": "il a frappé, il frappe, le fait de frapper",
+      "answers": [["ضَرَبَ", "يَضْرِبُ", "ضَرْبًا"]],
+      "explain": "Le passé, le présent, puis le nom d'action : c'est l'exemple du livre."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-10#10",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "جَلَسَ يَجْلِسُ {0}",
+      "answers": ["جُلُوسًا"],
+      "fr": "il s'est assis, il s'assoit, le fait de s'asseoir",
+      "hint": "Écris le nom d'action à l'accusatif",
+      "explain": "Le nom d'action de {ar|جَلَسَ} est {ar|جُلُوسٌ} ; à l'accusatif : {ar|جُلُوسًا}."
+    }
+  ]
+}

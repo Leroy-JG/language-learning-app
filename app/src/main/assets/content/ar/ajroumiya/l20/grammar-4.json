@@ -1,0 +1,183 @@
+{
+  "id": "ajroumiya.l20.grammar-4",
+  "type": "grammar",
+  "title": "Un nom ou un pronom",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l20.grammar-4#1",
+      "type": "tip",
+      "title": "Deux sortes de complément d'objet",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre dit que le complément d'objet est de deux sortes : l'apparent (un nom écrit dans la phrase) et le pronom. Le professeur partage encore l'apparent en deux : le nom explicite ({ar|صَرِيحٌ}) et ce qui est reconstitué ({ar|مُؤَوَّلٌ}), c'est-à-dire {ar|أَنْ} suivi d'un verbe."
+        },
+        {
+          "type": "table",
+          "header": ["La sorte", "Exemple", "Sens"],
+          "rows": [
+            ["{ar|ظَاهِرٌ صَرِيحٌ} : un vrai nom", "{ar|ضَرَبْتُ زَيْدًا.}", "J'ai frappé Zayd."],
+            [
+              "{ar|ظَاهِرٌ مُؤَوَّلٌ} : {ar|أَنْ} et un verbe",
+              "{ar|أُرِيدُ أَنْ أَزُورَكَ.}",
+              "Je veux te rendre visite."
+            ],
+            ["{ar|مُضْمَرٌ} : un pronom", "{ar|نَعْبُدُكَ.}", "Nous t'adorons."]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|أَنْ أَزُورَكَ} vaut le nom d'action {ar|زِيَارَتَكَ} : c'est le nom d'action « reconstitué » du tome 3 (chapitre 10)."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Au tome 4 (chapitre 1), {ar|غَيْرُ صَرِيحٍ} se disait d'un complément d'objet introduit par une préposition. Ici, {ar|صَرِيحٌ} s'oppose à {ar|مُؤَوَّلٌ} : c'est un autre emploi du mot."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l20.grammar-4#2", "type": "present", "item": "p:maful-bih-qismani-matn" },
+    {
+      "id": "ajroumiya.l20.grammar-4#3",
+      "type": "question",
+      "prompt": { "ar": "مَا الْمَفْعُولُ بِهِ فِي: أُرِيدُ أَنْ أَزُورَكَ؟" },
+      "choices": [ { "ar": "أَنْ أَزُورَكَ" }, { "ar": "أُرِيدُ" }, { "ar": "أَزُورَ" } ],
+      "answer": 0,
+      "hint": "Quel est le complément d'objet de {ar|أُرِيدُ} dans : {ar|أُرِيدُ أَنْ أَزُورَكَ} ?",
+      "explain": "Ce que je veux, c'est {ar|أَنْ أَزُورَكَ} (« te rendre visite ») : un nom d'action reconstitué, à la place de l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-4#4",
+      "type": "sort",
+      "categories": [ { "fr": "un nom explicite" }, { "fr": "{ar|أَنْ} et un verbe" }, { "fr": "un pronom" } ],
+      "cards": [
+        { "ar": "زَيْدًا", "category": 0 },
+        { "ar": "الْكِتَابَ", "category": 0 },
+        { "ar": "أَنْ أَزُورَكَ", "category": 1 },
+        { "ar": "أَنْ أَكْتُبَ", "category": 1 },
+        { "ar": "إِيَّاكَ", "category": 2 },
+        { "ar": "إِيَّاهُ", "category": 2 }
+      ],
+      "instruction": "Quelle sorte de complément d'objet est-ce ?",
+      "instructionAr": "أَيُّ نَوْعٍ مِنَ الْمَفْعُولِ بِهِ هٰذَا؟",
+      "explain": "{ar|زَيْدًا} et {ar|الْكِتَابَ} sont de vrais noms ; {ar|أَنْ أَزُورَكَ} et {ar|أَنْ أَكْتُبَ} sont {ar|أَنْ} et un verbe ; {ar|إِيَّاكَ} et {ar|إِيَّاهُ} sont des pronoms."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-4#5",
+      "type": "tip",
+      "title": "Trois versets du professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans chacun, cherche le complément d'objet : un nom, un pronom collé ou un pronom isolé."
+        },
+        {
+          "type": "example",
+          "ar": "يَا أَيُّهَا النَّاسُ اعْبُدُوا رَبَّكُمْ",
+          "fr": "« Ô hommes ! Adorez votre Seigneur » (Coran 2:21)"
+        },
+        { "type": "example", "ar": "إِيَّاكَ نَعْبُدُ", "fr": "« C'est Toi [Seul] que nous adorons » (Coran 1:5)" },
+        {
+          "type": "example",
+          "ar": "إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ",
+          "fr": "« Nous t'avons certes, accordé l'Abondance » (Coran 108:1)"
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans {ar|اعْبُدُوا رَبَّكُمْ}, le complément d'objet est le nom {ar|رَبَّكُمْ} (« votre Seigneur »). Dans {ar|إِيَّاكَ نَعْبُدُ}, c'est le pronom isolé {ar|إِيَّاكَ}. Dans {ar|أَعْطَيْنَاكَ الْكَوْثَرَ}, le verbe a deux compléments : le pronom collé {ar|كَ} et le nom {ar|الْكَوْثَرَ}."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l20.grammar-4#6",
+      "type": "analysis",
+      "words": ["إِنَّا", "أَعْطَيْنَاكَ", "الْكَوْثَرَ"],
+      "fr": "Nous t'avons certes, accordé l'Abondance.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْكَوْثَرَ} : complément d'objet, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "{ar|الْكَوْثَرَ} est le nom qu'on a accordé : complément d'objet, donc accusatif, avec la fatha."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-4#7",
+      "type": "question",
+      "prompt": { "ar": "مَا إِعْرَابُ الْكَافِ فِي: إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ؟" },
+      "choices": [
+        { "ar": "ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ" },
+        { "ar": "ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ رَفْعٍ فَاعِلٌ" },
+        { "ar": "ضَمِيرٌ مُنْفَصِلٌ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ" },
+        { "ar": "اسْمٌ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ" }
+      ],
+      "answer": 0,
+      "hint": "Quelle est l'analyse du {ar|كَ} de {ar|أَعْطَيْنَاكَ} ?",
+      "explain": "Le {ar|كَ} est collé au verbe : c'est un pronom collé. Il ne change jamais de forme (invariable, sur la fatha) et occupe la place de l'accusatif : complément d'objet."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-4#8",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ}, le verbe a deux compléments d'objet." },
+      "answer": true,
+      "explain": "{ar|كَ} (« te ») et {ar|الْكَوْثَرَ} (« l'Abondance ») : {ar|أَعْطَى} demande deux compléments."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-4#9",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "أُرِيدُ أَنْ {0}.",
+      "answers": ["أَزُورَكَ"],
+      "fr": "Je veux te rendre visite.",
+      "hint": "Écris « te rendre visite » : le verbe est à l'accusatif",
+      "explain": "Après {ar|أَنْ}, le verbe est à l'accusatif (chapitre 10) : {ar|أَزُورَ}, avec le pronom collé {ar|كَ}."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-4#10",
+      "type": "order",
+      "fr": "C'est Toi [Seul] que nous adorons.",
+      "answers": [["إِيَّاكَ", "نَعْبُدُ"]],
+      "punctuation": ".",
+      "explain": "Le pronom isolé passe devant le verbe : {ar|إِيَّاكَ نَعْبُدُ}. On l'écrit seul, car il commence la phrase."
+    }
+  ]
+}

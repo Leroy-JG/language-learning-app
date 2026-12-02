@@ -1,0 +1,142 @@
+{
+  "id": "ajroumiya.l20.grammar-8",
+  "type": "grammar",
+  "title": "Les douze pronoms isolés",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l20.grammar-8#1",
+      "type": "tip",
+      "title": "Douze pronoms isolés, tous en {ar|إِيَّا}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne ensuite les douze pronoms isolés. Le professeur remarque que tous commencent par {ar|إِيَّا} ; la fin dit la personne et le nombre, comme pour les pronoms collés."
+        },
+        {
+          "type": "table",
+          "header": ["Qui reçoit l'action", "Le pronom", "Le sens"],
+          "rows": [
+            ["celui qui parle", "{ar|إِيَّايَ}", "moi"],
+            ["celui qui parle", "{ar|إِيَّانَا}", "nous"],
+            ["celui à qui l'on parle", "{ar|إِيَّاكَ}", "toi (à un homme)"],
+            ["celui à qui l'on parle", "{ar|إِيَّاكِ}", "toi (à une femme)"],
+            ["celui à qui l'on parle", "{ar|إِيَّاكُمَا}", "vous deux"],
+            ["celui à qui l'on parle", "{ar|إِيَّاكُمْ}", "vous (des hommes)"],
+            ["celui à qui l'on parle", "{ar|إِيَّاكُنَّ}", "vous (des femmes)"],
+            ["celui dont on parle", "{ar|إِيَّاهُ}", "lui"],
+            ["celui dont on parle", "{ar|إِيَّاهَا}", "elle"],
+            ["celui dont on parle", "{ar|إِيَّاهُمَا}", "eux deux"],
+            ["celui dont on parle", "{ar|إِيَّاهُمْ}", "eux (des hommes)"],
+            ["celui dont on parle", "{ar|إِيَّاهُنَّ}", "elles (des femmes)"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Ces douze pronoms sont ceux que tu as vus au tome 4 (chapitre 10)."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l20.grammar-8#2", "type": "present", "item": "p:munfasil-ithna-ashar-matn" },
+    {
+      "id": "ajroumiya.l20.grammar-8#3",
+      "type": "question",
+      "prompt": { "fr": "Par quel mot commencent tous les pronoms isolés de l'accusatif ?" },
+      "choices": [ { "ar": "إِيَّا" }, { "ar": "أَنَا" }, { "ar": "إِلَّا" }, { "ar": "ضَرَبَ" } ],
+      "answer": 0,
+      "explain": "Le professeur le dit : {ar|كُلُّهَا تَبْدَأُ بِإِيَّا}. Ne confonds pas {ar|إِيَّا} avec {ar|إِلَّا}."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-8#4",
+      "type": "tip",
+      "title": "Trois versets et deux phrases",
+      "blocks": [
+        { "type": "example", "ar": "فَإِيَّايَ فَاعْبُدُونِ", "fr": "« Adorez-Moi donc ! » (Coran 29:56)" },
+        {
+          "type": "example",
+          "ar": "إِنْ كُنْتُمْ إِيَّاهُ تَعْبُدُونَ",
+          "fr": "« si c'est Lui que vous adorez » (Coran 2:172)"
+        },
+        { "type": "example", "ar": "إِيَّاكِ ضَرَبْتُ", "fr": "C'est toi (une femme) que j'ai frappée." },
+        {
+          "type": "example",
+          "ar": "مَا أَكْرَمَ الْأُسْتَاذُ إِلَّا إِيَّانَا",
+          "fr": "Le professeur n'a honoré que nous."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans chacune de ces phrases, le pronom isolé est complément d'objet : il se met avant le verbe, ou après {ar|إِلَّا}."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l20.grammar-8#5",
+      "type": "sort",
+      "categories": [ { "fr": "celui qui parle" }, { "fr": "celui à qui l'on parle" }, { "fr": "celui dont on parle" } ],
+      "cards": [
+        { "ar": "إِيَّايَ", "category": 0 },
+        { "ar": "إِيَّانَا", "category": 0 },
+        { "ar": "إِيَّاكَ", "category": 1 },
+        { "ar": "إِيَّاكُمَا", "category": 1 },
+        { "ar": "إِيَّاكُنَّ", "category": 1 },
+        { "ar": "إِيَّاهُ", "category": 2 },
+        { "ar": "إِيَّاهَا", "category": 2 },
+        { "ar": "إِيَّاهُمْ", "category": 2 }
+      ],
+      "instruction": "Ce pronom désigne celui qui parle, celui à qui l'on parle ou celui dont on parle ?",
+      "instructionAr": "أَهٰذَا الضَّمِيرُ لِلْمُتَكَلِّمِ أَمْ لِلْمُخَاطَبِ أَمْ لِلْغَائِبِ؟",
+      "explain": "{ar|إِيَّايَ} et {ar|إِيَّانَا} : celui qui parle ; {ar|إِيَّاكَ}, {ar|إِيَّاكُمَا}, {ar|إِيَّاكُنَّ} : celui à qui l'on parle ; {ar|إِيَّاهُ}, {ar|إِيَّاهَا}, {ar|إِيَّاهُمْ} : celui dont on parle."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-8#6",
+      "type": "fill_gap",
+      "sentence": "مَا أَكْرَمَ الْأُسْتَاذُ إِلَّا {0}.",
+      "fr": "Le professeur n'a honoré que nous.",
+      "gaps": [ { "answers": ["إِيَّانَا"] } ],
+      "options": ["إِيَّانَا", "إِيَّاهُ", "إِيَّاكَ"],
+      "explain": "« Nous » : {ar|إِيَّانَا}. Après {ar|إِلَّا}, le pronom est isolé."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-8#7",
+      "type": "true_false",
+      "statement": {
+        "fr": "Dans {ar|إِنْ كُنْتُمْ إِيَّاهُ تَعْبُدُونَ}, le pronom {ar|إِيَّاهُ} est le complément d'objet du verbe {ar|تَعْبُدُونَ}."
+      },
+      "answer": true,
+      "explain": "Ce que vous adorez, c'est « Lui » : {ar|إِيَّاهُ} est le complément d'objet. On l'a avancé devant le verbe."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-8#8",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|إِيَّاكُمْ ضَرَبْتُ} ?" },
+      "choices": [
+        { "fr": "C'est vous (des hommes) que j'ai frappés." },
+        { "fr": "C'est vous (des femmes) que j'ai frappées." },
+        { "fr": "C'est vous deux que j'ai frappés." },
+        { "fr": "C'est eux (des hommes) que j'ai frappés." }
+      ],
+      "answer": 0,
+      "explain": "{ar|كُمْ} : des hommes. Pour des femmes, ce serait {ar|إِيَّاكُنَّ} ; pour deux personnes, {ar|إِيَّاكُمَا}."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-8#9",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "{0} نَعْبُدُ.",
+      "answers": ["إِيَّاكَ"],
+      "fr": "C'est Toi que nous adorons.",
+      "hint": "Écris le pronom isolé « toi » (à un homme)",
+      "explain": "Le pronom isolé complément d'objet se met avant le verbe : {ar|إِيَّاكَ نَعْبُدُ} (Coran 1:5)."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-8#10",
+      "type": "order",
+      "fr": "si c'est Lui que vous adorez",
+      "answers": [["إِنْ", "كُنْتُمْ", "إِيَّاهُ", "تَعْبُدُونَ"]],
+      "explain": "Le pronom isolé {ar|إِيَّاهُ} est avant le verbe {ar|تَعْبُدُونَ}, après {ar|كُنْتُمْ}."
+    }
+  ]
+}

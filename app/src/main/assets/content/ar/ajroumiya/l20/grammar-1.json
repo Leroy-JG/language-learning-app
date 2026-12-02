@@ -1,0 +1,103 @@
+{
+  "id": "ajroumiya.l20.grammar-1",
+  "type": "grammar",
+  "title": "Les quinze mots à l'accusatif",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l20.grammar-1#1",
+      "type": "tip",
+      "title": "Après le nominatif, l'accusatif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Après les sept mots au nominatif, le livre annonce ceux de l'accusatif : ils sont quinze. Le professeur les range dans un schéma : le nom variable ({ar|الِاسْمُ الْمُعْرَبُ}) a trois cas, le nominatif ({ar|الرَّفْعُ}), l'accusatif ({ar|النَّصْبُ}) et le génitif ({ar|الْجَرُّ}). Sous l'accusatif, il dessine quinze cases."
+        },
+        {
+          "type": "table",
+          "header": ["La case du schéma", "En français"],
+          "rows": [
+            ["{ar|الْمَفْعُولُ بِهِ}", "le complément d'objet"],
+            ["{ar|الْمَفْعُولُ الْمُطْلَقُ}", "le complément absolu (le livre dit {ar|الْمَصْدَرُ})"],
+            [
+              "{ar|الْمَفْعُولُ فِيهِ}",
+              "l'adverbe de temps et de lieu (le livre dit {ar|ظَرْفُ الزَّمَانِ} et {ar|ظَرْفُ الْمَكَانِ})"
+            ],
+            ["{ar|الْمَفْعُولُ لَهُ}", "le complément de cause (le livre dit {ar|الْمَفْعُولُ مِنْ أَجْلِهِ})"],
+            ["{ar|الْمَفْعُولُ مَعَهُ}", "le complément d'accompagnement"],
+            ["{ar|الْحَالُ}", "l'état"],
+            ["{ar|التَّمْيِيزُ}", "la précision"],
+            ["{ar|الْمُسْتَثْنَى}", "le mot exclu"],
+            ["{ar|اسْمُ لَا}", "le nom de {ar|لَا}"],
+            ["{ar|الْمُنَادَى}", "le mot qu'on appelle"],
+            ["{ar|خَبَرُ كَانَ} et {ar|اسْمُ إِنَّ}", "le prédicat de {ar|كَانَ} et le nom de {ar|إِنَّ}"],
+            ["{ar|النَّعْتُ}, {ar|الْمَعْطُوفُ}, {ar|التَّوْكِيدُ}, {ar|الْبَدَلُ}", "les quatre suiveurs"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Onze cases de mots, plus quatre cases de suiveurs : quinze. Le livre cite l'adverbe de temps et l'adverbe de lieu l'un après l'autre, et le prédicat de {ar|كَانَ} et le nom de {ar|إِنَّ} l'un après l'autre ; le schéma les range ensemble."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l20.grammar-1#2", "type": "present", "item": "p:mansubat-matn" },
+    {
+      "id": "ajroumiya.l20.grammar-1#3",
+      "type": "question",
+      "prompt": { "fr": "Combien de mots à l'accusatif le livre annonce-t-il ?" },
+      "choices": [ { "fr": "quinze" }, { "fr": "sept" }, { "fr": "trois" }, { "fr": "vingt" } ],
+      "answer": 0,
+      "explain": "Le livre dit {ar|الْمَنْصُوبَاتُ خَمْسَةَ عَشَرَ} : quinze. Sept est le nombre des mots au nominatif, et trois celui des mots au génitif."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-1#4",
+      "type": "sort",
+      "categories": [ { "fr": "un suiveur" }, { "fr": "un autre mot à l'accusatif" } ],
+      "cards": [
+        { "ar": "النَّعْتُ", "category": 0 },
+        { "ar": "الْعَطْفُ", "category": 0 },
+        { "ar": "التَّوْكِيدُ", "category": 0 },
+        { "ar": "الْبَدَلُ", "category": 0 },
+        { "ar": "الْمَفْعُولُ بِهِ", "category": 1 },
+        { "ar": "الْحَالُ", "category": 1 },
+        { "ar": "التَّمْيِيزُ", "category": 1 },
+        { "ar": "الْمُسْتَثْنَى", "category": 1 }
+      ],
+      "instruction": "Range chaque mot : est-ce un suiveur ?",
+      "instructionAr": "أَهٰذَا تَابِعٌ أَمْ لَا؟",
+      "explain": "Les suiveurs sont au nombre de quatre : l'adjectif, la coordination, la confirmation et le substitutif. Le complément d'objet, l'état, la précision et le mot exclu sont des mots à l'accusatif qui ne suivent aucun autre mot."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-1#5",
+      "type": "true_false",
+      "statement": { "fr": "Le nom de {ar|إِنَّ} est à l'accusatif, mais son prédicat est au nominatif." },
+      "answer": true,
+      "explain": "Le livre met le nom de {ar|إِنَّ} parmi les mots à l'accusatif, et le prédicat de {ar|إِنَّ} parmi ceux au nominatif (chapitre 16)."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-1#6",
+      "type": "question",
+      "prompt": { "fr": "Dans le schéma du professeur, sous quel cas se range {ar|الْمَفْعُولُ بِهِ} ?" },
+      "choices": [ { "fr": "l'accusatif" }, { "fr": "le nominatif" }, { "fr": "le génitif" } ],
+      "answer": 0,
+      "explain": "Le complément d'objet est l'un des quinze mots à l'accusatif : il prend la fatha ou l'une de ses marques de remplacement."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-1#7",
+      "type": "true_false",
+      "statement": { "fr": "Dans le schéma du professeur, l'adverbe de temps et l'adverbe de lieu ont deux cases séparées." },
+      "answer": false,
+      "explain": "Le schéma n'a qu'une case, {ar|الْمَفْعُولُ فِيهِ}, pour les deux. C'est le livre qui les cite séparément."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-1#8",
+      "type": "order",
+      "fr": "Les mots à l'accusatif sont au nombre de quinze.",
+      "answers": [["الْمَنْصُوبَاتُ", "خَمْسَةَ", "عَشَرَ"]],
+      "punctuation": ".",
+      "explain": "{ar|خَمْسَةَ عَشَرَ} : le nombre quinze garde la fatha sur ses deux parties (tome 2)."
+    }
+  ]
+}

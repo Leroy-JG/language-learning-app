@@ -1,0 +1,316 @@
+{
+  "id": "ajroumiya.l20.grammar-13",
+  "type": "grammar",
+  "title": "Ce qui prend la place du complément absolu",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l20.grammar-13#1",
+      "type": "tip",
+      "title": "Quatre substituts",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur dit qu'on peut supprimer le nom d'action et mettre un autre mot à sa place : ce mot prend sa règle, c'est-à-dire l'accusatif. Il distingue quatre sortes de substituts."
+        },
+        {
+          "type": "table",
+          "header": ["Le substitut", "L'exemple du professeur", "Le sens"],
+          "rows": [
+            ["1. un synonyme du nom d'action", "{ar|فَرِحَ زَيْدٌ سُرُورًا.}", "Zayd s'est vraiment réjoui."],
+            [
+              "1. un synonyme du nom d'action",
+              "{ar|جَلَسْتُ قُعُودًا.} ; {ar|جَرَيْتُ سَعْيًا.}",
+              "Je me suis assis. ; J'ai couru."
+            ],
+            [
+              "2. l'adjectif du nom d'action supprimé",
+              "{ar|فَرِحَ زَيْدٌ كَثِيرًا.}",
+              "Zayd s'est beaucoup réjoui. (c'est-à-dire {ar|فَرِحَ فَرَحًا كَثِيرًا})"
+            ],
+            [
+              "2. l'adjectif du nom d'action supprimé",
+              "{ar|أَكَلْتُ قَلِيلًا.}",
+              "J'ai peu mangé. (c'est-à-dire {ar|أَكَلْتُ أَكْلًا قَلِيلًا})"
+            ],
+            ["3. un mot qui dit le nombre", "{ar|رَنَّ الْجَرَسُ خَمْسًا.}", "La sonnerie a retenti cinq fois."],
+            [
+              "4. {ar|كُلٌّ} ou {ar|بَعْضٌ}",
+              "{ar|فَهِمْتُ الدَّرْسَ كُلَّ الْفَهْمِ.}",
+              "J'ai tout à fait compris la leçon."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans le cas 2, on a supprimé le nom d'action ({ar|فَرَحًا}, {ar|أَكْلًا}) et gardé son adjectif ({ar|كَثِيرًا}, {ar|قَلِيلًا}), qui est devenu le substitut."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l20.grammar-13#2",
+      "type": "tip",
+      "title": "Trois versets du professeur",
+      "blocks": [
+        {
+          "type": "example",
+          "ar": "وَاذْكُرُوا اللَّهَ كَثِيرًا",
+          "fr": "« invoquez beaucoup Allah » (Coran 8:45)"
+        },
+        {
+          "type": "example",
+          "ar": "فَاجْلِدُوهُمْ ثَمَانِينَ جَلْدَةً",
+          "fr": "« fouettez-les de quatre-vingts coups de fouet » (Coran 24:4)"
+        },
+        {
+          "type": "example",
+          "ar": "فَلَا تَمِيلُوا كُلَّ الْمَيْلِ",
+          "fr": "« Ne vous penchez pas tout à fait vers l'une d'elles » (Coran 4:129)"
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|وَاذْكُرُوا اللَّهَ كَثِيرًا} veut dire à l'origine {ar|وَاذْكُرُوا اللَّهَ ذِكْرًا كَثِيرًا} : « invoquez Allah d'une invocation abondante »."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l20.grammar-13#3",
+      "type": "sort",
+      "categories": [
+        { "fr": "un synonyme du nom d'action" },
+        { "fr": "l'adjectif du nom d'action" },
+        { "fr": "un mot qui dit le nombre" }
+      ],
+      "cards": [
+        { "ar": "فَرِحَ زَيْدٌ سُرُورًا", "category": 0 },
+        { "ar": "جَرَيْتُ سَعْيًا", "category": 0 },
+        { "ar": "أَكَلْتُ قَلِيلًا", "category": 1 },
+        { "ar": "وَاذْكُرُوا اللَّهَ كَثِيرًا", "category": 1 },
+        { "ar": "رَنَّ الْجَرَسُ خَمْسًا", "category": 2 }
+      ],
+      "instruction": "Quelle sorte de substitut ?",
+      "instructionAr": "أَيُّ نَوْعٍ مِنَ النَّائِبِ هٰذَا؟",
+      "explain": "{ar|سُرُورًا} et {ar|سَعْيًا} sont des synonymes ; {ar|قَلِيلًا} et {ar|كَثِيرًا} sont des adjectifs ; {ar|خَمْسًا} dit le nombre."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-13#4",
+      "type": "true_false",
+      "statement": { "fr": "Un mot qui prend la place du complément absolu est à l'accusatif." },
+      "answer": true,
+      "explain": "Il prend la règle du complément absolu : l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-13#5",
+      "type": "analysis",
+      "words": ["وَاذْكُرُوا", "اللَّهَ", "كَثِيرًا"],
+      "fr": "Invoquez beaucoup Allah.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "نَائِبٌ عَنِ الْمَفْعُولِ الْمُطْلَقِ", "fr": "substitut du complément absolu" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|اللَّهَ} : complément d'objet, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        },
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "نَائِبٌ عَنِ الْمَفْعُولِ الْمُطْلَقِ", "fr": "substitut du complément absolu" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|كَثِيرًا} : substitut du complément absolu, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "{ar|اللَّهَ} est celui qu'on invoque : complément d'objet. {ar|كَثِيرًا} est l'adjectif du nom d'action supprimé : il le remplace."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-13#6",
+      "type": "analysis",
+      "words": ["فَهِمْتُ", "الدَّرْسَ", "كُلَّ", "الْفَهْمِ"],
+      "fr": "J'ai tout à fait compris la leçon.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "نَائِبٌ عَنِ الْمَفْعُولِ الْمُطْلَقِ", "fr": "substitut du complément absolu" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|كُلَّ} : substitut du complément absolu, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        },
+        {
+          "word": 3,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مُضَافٌ إِلَيْهِ", "fr": "second terme de l'annexion" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "نَائِبٌ عَنِ الْمَفْعُولِ الْمُطْلَقِ", "fr": "substitut du complément absolu" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 2
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْفَهْمِ} : second terme de l'annexion, au génitif ; la marque de son génitif est la kasra apparente."
+        }
+      ],
+      "explain": "{ar|كُلَّ} prend la place du nom d'action et il est annexé à {ar|الْفَهْمِ}, qui est au génitif."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-13#7",
+      "type": "true_false",
+      "statement": {
+        "fr": "Dans {ar|فَهِمْتُ الدَّرْسَ بَعْضَ الْفَهْمِ}, le mot {ar|بَعْضَ} prend la place du nom d'action : il est à l'accusatif."
+      },
+      "answer": true,
+      "explain": "{ar|كُلٌّ} et {ar|بَعْضٌ} forment la quatrième sorte de substitut : ils prennent l'accusatif et sont annexés au nom d'action."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-13#8",
+      "type": "spot",
+      "instruction": "Touche le mot qui prend la place du complément absolu.",
+      "instructionAr": "عَيِّنِ النَّائِبَ عَنِ الْمَفْعُولِ الْمُطْلَقِ.",
+      "words": ["رَنَّ", "الْجَرَسُ", "خَمْسًا"],
+      "answers": [2],
+      "fr": "La sonnerie a retenti cinq fois.",
+      "explain": "{ar|خَمْسًا} dit combien de fois la sonnerie a retenti : il prend la place du nom d'action ({ar|خَمْسَ رَنَّاتٍ})."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-13#9",
+      "type": "fill_gap",
+      "sentence": "فَهِمْتُ الدَّرْسَ {0} الْفَهْمِ.",
+      "fr": "J'ai tout à fait compris la leçon.",
+      "gaps": [ { "answers": ["كُلَّ"] } ],
+      "options": ["كُلَّ", "بَعْضَ", "كَثِيرٌ"],
+      "explain": "Le sens est « tout à fait » : {ar|كُلَّ}, à l'accusatif. {ar|بَعْضَ} voudrait dire « en partie » ; {ar|كَثِيرٌ} est au nominatif."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-13#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai peu mangé.",
+      "answers": ["أَكَلْتُ قَلِيلًا"],
+      "explain": "{ar|قَلِيلًا} est l'adjectif du nom d'action supprimé ({ar|أَكْلًا قَلِيلًا}) : il est à l'accusatif."
+    }
+  ]
+}

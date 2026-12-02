@@ -1,0 +1,369 @@
+{
+  "id": "ajroumiya.l20.grammar-11",
+  "type": "grammar",
+  "title": "Le complément absolu : trois rôles",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l20.grammar-11#1",
+      "type": "tip",
+      "title": "Renforcer, préciser la sorte, préciser le nombre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur dit que, dans ce passage, le livre pense au complément absolu : c'est le nom d'action quand il est à l'accusatif. Il en donne la définition et trois exemples (tu les as vus au tome 4, chapitre 11)."
+        },
+        {
+          "type": "table",
+          "header": ["Le complément absolu…", "L'exemple du professeur", "Le sens"],
+          "rows": [
+            [
+              "renforce le verbe : {ar|الْمُؤَكِّدُ لِعَامِلِهِ}",
+              "{ar|ضَرَبْتُ زَيْدًا ضَرْبًا.}",
+              "J'ai vraiment frappé Zayd."
+            ],
+            [
+              "précise la sorte : {ar|الْمُبَيِّنُ لِنَوْعِهِ}",
+              "{ar|ضَرَبْتُ زَيْدًا ضَرْبَ التَّأْدِيبِ.}",
+              "J'ai frappé Zayd à la façon d'une correction."
+            ],
+            [
+              "précise le nombre : {ar|الْمُبَيِّنُ لِعَدَدِهِ}",
+              "{ar|ضَرَبْتُ زَيْدًا ضَرْبَتَيْنِ.}",
+              "J'ai frappé Zayd deux fois."
+            ]
+          ]
+        },
+        { "type": "note", "tone": "info", "text": "« Son agent » ({ar|عَامِلُهُ}) est le verbe qui précède." }
+      ]
+    },
+    { "id": "ajroumiya.l20.grammar-11#2", "type": "present", "item": "p:maful-mutlaq-tarif" },
+    {
+      "id": "ajroumiya.l20.grammar-11#3",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi dit-on {ar|مُطْلَقٌ} (« libre ») ?" },
+      "choices": [
+        { "fr": "parce qu'aucune préposition ne le lie, contrairement aux autres compléments" },
+        { "fr": "parce qu'il peut être écrit n'importe où dans la phrase" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur l'explique : le complément absolu n'est pas lié par une préposition, alors que le complément d'objet ({ar|بِهِ}), le complément de cause ({ar|لَهُ}) et l'adverbe ({ar|فِيهِ}) le sont."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-11#4",
+      "type": "sort",
+      "categories": [ { "fr": "il renforce le verbe" }, { "fr": "il précise la sorte" }, { "fr": "il précise le nombre" } ],
+      "cards": [
+        { "ar": "ضَرَبْتُ زَيْدًا ضَرْبًا", "category": 0 },
+        { "ar": "فَهِمْتُ الدَّرْسَ فَهْمًا", "category": 0 },
+        { "ar": "ضَرَبْتُ زَيْدًا ضَرْبَ التَّأْدِيبِ", "category": 1 },
+        { "ar": "فَهِمْتُ الدَّرْسَ فَهْمًا دَقِيقًا", "category": 1 },
+        { "ar": "ضَرَبْتُ زَيْدًا ضَرْبَتَيْنِ", "category": 2 },
+        { "ar": "قَرَأْتُ الْقُرْآنَ قِرَاءَاتٍ", "category": 2 }
+      ],
+      "instruction": "À quoi sert le nom d'action à l'accusatif ?",
+      "instructionAr": "أَيُؤَكِّدُ عَامِلَهُ أَمْ يُبَيِّنُ نَوْعَهُ أَمْ يُبَيِّنُ عَدَدَهُ؟",
+      "explain": "{ar|ضَرْبًا} et {ar|فَهْمًا} renforcent le verbe. {ar|ضَرْبَ التَّأْدِيبِ} et {ar|فَهْمًا دَقِيقًا} disent de quelle sorte. {ar|ضَرْبَتَيْنِ} et {ar|قِرَاءَاتٍ} disent combien de fois."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-11#5",
+      "type": "tip",
+      "title": "Quatre versets du professeur",
+      "blocks": [
+        {
+          "type": "example",
+          "ar": "وَكَلَّمَ اللَّهُ مُوسَى تَكْلِيمًا",
+          "fr": "« Allah a parlé à Musa (Moïse) de vive voix » (Coran 4:164)"
+        },
+        {
+          "type": "example",
+          "ar": "إِنَّا نَحْنُ نَزَّلْنَا عَلَيْكَ الْقُرْآنَ تَنْزِيلًا",
+          "fr": "« En vérité c'est Nous qui avons fait descendre sur toi le Coran graduellement » (Coran 76:23)"
+        },
+        {
+          "type": "example",
+          "ar": "وَلَا تَبَرَّجْنَ تَبَرُّجَ الْجَاهِلِيَّةِ الْأُولَى",
+          "fr": "« ne vous exhibez pas à la manière des femmes d'avant l'Islam (Jâhiliyah) » (Coran 33:33)"
+        },
+        {
+          "type": "example",
+          "ar": "تُوبُوا إِلَى اللَّهِ تَوْبَةً نَصُوحًا",
+          "fr": "« Repentez-vous à Allah d'un repentir sincère » (Coran 66:8)"
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur note que le complément absolu qui précise la sorte vient le plus souvent décrit par un adjectif ({ar|تَوْبَةً نَصُوحًا}) ou annexé à un autre nom ({ar|تَبَرُّجَ الْجَاهِلِيَّةِ})."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l20.grammar-11#6",
+      "type": "analysis",
+      "words": ["إِنَّا", "نَحْنُ", "نَزَّلْنَا", "عَلَيْكَ", "الْقُرْآنَ", "تَنْزِيلًا"],
+      "fr": "En vérité c'est Nous qui avons fait descendre sur toi le Coran graduellement.",
+      "targets": [
+        {
+          "word": 4,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "مَفْعُولٌ مُطْلَقٌ", "fr": "complément absolu" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْقُرْآنَ} : complément d'objet, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        },
+        {
+          "word": 5,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ مُطْلَقٌ", "fr": "complément absolu" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|تَنْزِيلًا} : complément absolu, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "{ar|الْقُرْآنَ} est ce qu'on fait descendre : complément d'objet. {ar|تَنْزِيلًا} renforce le verbe {ar|نَزَّلْنَا} : complément absolu."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-11#7",
+      "type": "fill_gap",
+      "sentence": "ضَرَبْتُ زَيْدًا {0}.",
+      "fr": "J'ai frappé Zayd deux fois.",
+      "gaps": [ { "answers": ["ضَرْبَتَيْنِ"] } ],
+      "options": ["ضَرْبَتَيْنِ", "ضَرْبَتَانِ", "ضَرْبًا"],
+      "explain": "Pour dire « deux fois », on met le duel à l'accusatif : {ar|ضَرْبَتَيْنِ}. {ar|ضَرْبَتَانِ} est au nominatif ; {ar|ضَرْبًا} renforce seulement."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-11#8",
+      "type": "analysis",
+      "words": ["وَكَلَّمَ", "اللَّهُ", "مُوسَى", "تَكْلِيمًا"],
+      "fr": "Allah a parlé à Musa (Moïse) de vive voix.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ مُطْلَقٌ", "fr": "complément absolu" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "سَبَبُ التَّقْدِيرِ", "fr": "la cause du sous-entendu" },
+              "choices": [
+                { "ar": "التَّعَذُّرُ", "fr": "l'impossibilité" },
+                { "ar": "الثِّقَلُ", "fr": "la lourdeur" },
+                {
+                  "ar": "اشْتِغَالُ الْمَحَلِّ بِالْحَرَكَةِ الْمُنَاسِبَةِ",
+                  "fr": "la place est occupée par la voyelle qui convient"
+                }
+              ],
+              "answer": 0,
+              "lead": "مَنَعَ مِنْ ظُهُورِهَا"
+            }
+          ],
+          "fr": "{ar|مُوسَى} : complément d'objet, à l'accusatif ; la marque de son accusatif est la fatha sous-entendue, dont l'impossibilité empêche l'apparition."
+        },
+        {
+          "word": 3,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ مُطْلَقٌ", "fr": "complément absolu" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|تَكْلِيمًا} : complément absolu, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "{ar|مُوسَى} se termine par un alif qu'on ne peut pas faire porter une voyelle : la fatha est sous-entendue, par impossibilité. {ar|تَكْلِيمًا} renforce le verbe."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-11#9",
+      "type": "true_false",
+      "statement": { "fr": "Le complément absolu est lié au verbe par une préposition." },
+      "answer": false,
+      "explain": "C'est tout le contraire : on le dit « libre » ({ar|مُطْلَقٌ}) parce qu'aucune préposition ne le lie."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-11#10",
+      "type": "analysis",
+      "words": ["ضَرَبْتُ", "زَيْدًا", "ضَرْبَتَيْنِ"],
+      "fr": "J'ai frappé Zayd deux fois.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ مُطْلَقٌ", "fr": "complément absolu" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْيَاءُ", "fr": "le yā'" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْأَلِفُ", "fr": "l'alif" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|ضَرْبَتَيْنِ} : complément absolu, à l'accusatif ; la marque de son accusatif est le yā', à la place de la fatha, parce que c'est un duel."
+        }
+      ],
+      "explain": "{ar|ضَرْبَتَيْنِ} dit combien de fois : complément absolu. C'est un duel : au lieu de la fatha, il prend le yā' à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-11#11",
+      "type": "order",
+      "fr": "J'ai lu le Coran à plusieurs reprises.",
+      "answers": [["قَرَأْتُ", "الْقُرْآنَ", "قِرَاءَاتٍ"]],
+      "punctuation": ".",
+      "explain": "Le pluriel féminin sain à l'accusatif prend la kasra : {ar|قِرَاءَاتٍ}."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-11#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai vraiment frappé Zayd.",
+      "answers": ["ضَرَبْتُ زَيْدًا ضَرْبًا"],
+      "explain": "Le nom d'action à l'accusatif renforce le verbe : {ar|ضَرَبْتُ زَيْدًا ضَرْبًا}."
+    }
+  ]
+}

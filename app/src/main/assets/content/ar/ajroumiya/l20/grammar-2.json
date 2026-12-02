@@ -1,0 +1,120 @@
+{
+  "id": "ajroumiya.l20.grammar-2",
+  "type": "grammar",
+  "title": "Le verbe qui demande un complément",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l20.grammar-2#1",
+      "type": "tip",
+      "title": "Transitif : un, deux ou trois compléments",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur commence par le verbe, car le complément d'objet n'existe que si le verbe en demande un."
+        },
+        {
+          "type": "resume",
+          "ar": "الْمُتَعَدِّي: هُوَ الَّذِي يَطْلُبُ مَفْعُولًا بِهِ. وَاللَّازِمُ: هُوَ الَّذِي لَا يَطْلُبُ مَفْعُولًا بِهِ.",
+          "fr": "Le transitif est celui qui demande un complément d'objet. L'intransitif est celui qui n'en demande pas."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le verbe transitif se range selon le nombre de compléments qu'il demande :"
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe transitif…", "L'exemple du professeur", "Le sens"],
+          "rows": [
+            [
+              "{ar|مَا تَعَدَّى إِلَى مَفْعُولٍ وَاحِدٍ} : à un seul complément",
+              "{ar|ضَرَبْتُ زَيْدًا.}",
+              "J'ai frappé Zayd."
+            ],
+            [
+              "{ar|مَا تَعَدَّى إِلَى مَفْعُولَيْنِ} : à deux compléments",
+              "{ar|أَعْطَيْتُ زَيْدًا كِتَابًا.}",
+              "J'ai donné un livre à Zayd."
+            ],
+            [
+              "{ar|مَا تَعَدَّى إِلَى ثَلَاثَةِ مَفَاعِيلَ} : à trois compléments",
+              "{ar|أَعْلَمْتُ زَيْدًا عَمْرًا مَرِيضًا.}",
+              "J'ai fait savoir à Zayd que ʿAmr est malade."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Tu as déjà vu ces trois sortes au tome 4 (chapitre 1). Dans la troisième phrase, les trois mots {ar|زَيْدًا}, {ar|عَمْرًا} et {ar|مَرِيضًا} sont à l'accusatif."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l20.grammar-2#2",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|أَعْطَيْتُ زَيْدًا كِتَابًا}, combien y a-t-il de compléments d'objet ?" },
+      "choices": [ { "fr": "deux" }, { "fr": "un" }, { "fr": "trois" } ],
+      "answer": 0,
+      "explain": "{ar|زَيْدًا} (celui à qui l'on donne) et {ar|كِتَابًا} (ce qu'on donne) : deux compléments d'objet, tous deux à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-2#3",
+      "type": "sort",
+      "categories": [ { "fr": "aucun" }, { "fr": "un seul" }, { "fr": "deux ou trois" } ],
+      "cards": [
+        { "ar": "جَلَسَ زَيْدٌ", "category": 0 },
+        { "ar": "قَرَأْتُ الْكِتَابَ", "category": 1 },
+        { "ar": "ضَرَبَ زَيْدٌ عَمْرًا", "category": 1 },
+        { "ar": "أَعْطَى زَيْدٌ عَمْرًا كِتَابًا", "category": 2 },
+        { "ar": "أَعْلَمْتُ عَمْرًا زَيْدًا قَائِمًا", "category": 2 }
+      ],
+      "instruction": "Combien de compléments d'objet le verbe demande-t-il ici ?",
+      "instructionAr": "كَمْ مَفْعُولًا بِهِ يَطْلُبُ هٰذَا الْفِعْلُ؟",
+      "explain": "{ar|جَلَسَ} n'en demande aucun ; {ar|قَرَأَ} et {ar|ضَرَبَ} en demandent un ; {ar|أَعْطَى} en demande deux (celui qui reçoit et ce qu'il reçoit) ; {ar|أَعْلَمَ} en demande trois (« j'ai fait savoir à ʿAmr que Zayd est debout »)."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-2#4",
+      "type": "true_false",
+      "statement": { "fr": "Le verbe {ar|قَامَ} (« se lever ») est un verbe intransitif." },
+      "answer": true,
+      "explain": "{ar|قَامَ زَيْدٌ} se suffit : on ne dit pas ce qui est levé. Un verbe intransitif n'a pas de complément d'objet."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-2#5",
+      "type": "fill_gap",
+      "sentence": "أَعْطَيْتُ زَيْدًا {0}.",
+      "fr": "J'ai donné un livre à Zayd.",
+      "gaps": [ { "answers": ["كِتَابًا"] } ],
+      "options": ["كِتَابًا", "كَاتِبٌ", "كِتَابَانِ"],
+      "explain": "Le second complément d'objet est lui aussi à l'accusatif : {ar|كِتَابًا}. {ar|كَاتِبٌ} (celui qui écrit) et {ar|كِتَابَانِ} (deux livres) sont au nominatif."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-2#6",
+      "type": "spot",
+      "instruction": "Touche les deux compléments d'objet.",
+      "instructionAr": "عَيِّنِ الْمَفْعُولَيْنِ.",
+      "words": ["أَعْطَيْتُ", "زَيْدًا", "كِتَابًا"],
+      "answers": [1, 2],
+      "fr": "J'ai donné un livre à Zayd.",
+      "explain": "{ar|زَيْدًا} et {ar|كِتَابًا} sont les deux compléments d'objet. {ar|أَعْطَيْتُ} est le verbe, avec son sujet : le tāʾ."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-2#7",
+      "type": "order",
+      "fr": "J'ai donné un livre à Zayd.",
+      "answers": [["أَعْطَيْتُ", "زَيْدًا", "كِتَابًا"], ["أَعْطَيْتُ", "كِتَابًا", "زَيْدًا"]],
+      "punctuation": ".",
+      "explain": "Les deux compléments d'objet sont à l'accusatif ; on met en général celui qui reçoit en premier : {ar|أَعْطَيْتُ زَيْدًا كِتَابًا}."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-2#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai frappé Zayd.",
+      "answers": ["ضَرَبْتُ زَيْدًا."],
+      "explain": "{ar|ضَرَبْتُ} contient le sujet (le tāʾ) ; {ar|زَيْدًا} est le complément d'objet, à l'accusatif."
+    }
+  ]
+}

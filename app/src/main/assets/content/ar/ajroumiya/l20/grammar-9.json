@@ -1,0 +1,117 @@
+{
+  "id": "ajroumiya.l20.grammar-9",
+  "type": "grammar",
+  "title": "Deux remarques du professeur",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l20.grammar-9#1",
+      "type": "tip",
+      "title": "Un pronom à l'accusatif n'est pas toujours un complément d'objet",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur ajoute deux remarques. La première : ces pronoms occupent la place de l'accusatif, mais ils ne sont pas toujours complément d'objet. Tu as vu au chapitre 16 le nom de {ar|إِنَّ} et au chapitre 15 le prédicat de {ar|كَانَ} : eux aussi sont à l'accusatif."
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "Le pronom est…", "Le sens"],
+          "rows": [
+            ["{ar|إِنَّكَ زَيْدٌ.}", "le nom de {ar|إِنَّ} : {ar|كَ}", "Certes, tu es Zayd."],
+            [
+              "{ar|مَا كُنْتُ إِلَّا إِيَّاهُ.}",
+              "le prédicat de {ar|كَانَ} : {ar|إِيَّاهُ}",
+              "Je n'ai été que lui."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l20.grammar-9#2",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|إِنَّكَ زَيْدٌ}, que représente {ar|كَ} ?" },
+      "choices": [ { "fr": "le nom de {ar|إِنَّ}" }, { "fr": "le complément d'objet" }, { "fr": "le sujet d'un verbe" } ],
+      "answer": 0,
+      "explain": "{ar|إِنَّ} met son nom à l'accusatif : le pronom {ar|كَ} est le nom de {ar|إِنَّ}, à la place de l'accusatif. Il n'y a pas de verbe dans cette phrase."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-9#3",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|مَا كُنْتُ إِلَّا إِيَّاهُ}, le pronom {ar|إِيَّاهُ} est le prédicat de {ar|كَانَ}." },
+      "answer": true,
+      "explain": "{ar|كَانَ} met son prédicat à l'accusatif ; ici le prédicat est un pronom isolé, car il vient après {ar|إِلَّا}."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-9#4",
+      "type": "tip",
+      "title": "La place du complément d'objet",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Deuxième remarque : le complément d'objet vient en général après le verbe et son sujet. On peut l'avancer devant le verbe pour insister, et le professeur dit que c'est parfois obligatoire."
+        },
+        {
+          "type": "table",
+          "header": ["L'ordre", "L'exemple", "Le sens"],
+          "rows": [
+            ["le complément après le verbe", "{ar|ضَرَبَ زَيْدٌ عَمْرًا.}", "Zayd a frappé ʿAmr."],
+            ["le complément avancé", "{ar|إِيَّاكَ ضَرَبْتُ.}", "C'est toi que j'ai frappé."],
+            ["le complément avancé, obligatoire", "{ar|مَنْ ضَرَبْتَ؟}", "Qui as-tu frappé ?"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le mot interrogatif ({ar|مَنْ}, « qui ») se place en tête de la phrase : on ne dit pas {ar|ضَرَبْتَ مَنْ؟}."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l20.grammar-9#5",
+      "type": "sort",
+      "categories": [ { "fr": "après le verbe (l'ordre habituel)" }, { "fr": "avancé devant le verbe" } ],
+      "cards": [
+        { "ar": "ضَرَبَ زَيْدٌ عَمْرًا", "category": 0 },
+        { "ar": "أَكْرَمْتُ الضَّيْفَ", "category": 0 },
+        { "ar": "رَكِبْتُ الْفَرَسَ", "category": 0 },
+        { "ar": "إِيَّاكَ ضَرَبْتُ", "category": 1 },
+        { "ar": "زَيْدًا ضَرَبْتُ", "category": 1 },
+        { "ar": "مَنْ ضَرَبْتَ؟", "category": 1 }
+      ],
+      "instruction": "Le complément d'objet est-il avant le verbe ou après ?",
+      "instructionAr": "أَيَأْتِي الْمَفْعُولُ بِهِ بَعْدَ الْفِعْلِ أَمْ يَسْبِقُهُ؟",
+      "explain": "Dans les trois premières phrases, le complément suit le verbe. Dans les trois dernières, il passe devant : {ar|إِيَّاكَ}, {ar|زَيْدًا}, {ar|مَنْ}."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-9#6",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|مَنْ} est-il avant le verbe dans {ar|مَنْ ضَرَبْتَ؟} ?" },
+      "choices": [
+        { "fr": "parce que le mot interrogatif se place en tête de la phrase" },
+        { "fr": "parce que le complément d'objet vient toujours avant le verbe" }
+      ],
+      "answer": 0,
+      "explain": "Ce n'est pas une règle générale : le complément d'objet vient d'habitude après le verbe. Mais les mots interrogatifs se placent en tête de la phrase."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-9#7",
+      "type": "order",
+      "fr": "C'est toi que j'ai frappé.",
+      "answers": [["إِيَّاكَ", "ضَرَبْتُ"]],
+      "punctuation": ".",
+      "explain": "Le pronom isolé complément d'objet, avancé devant le verbe : {ar|إِيَّاكَ ضَرَبْتُ}."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-9#8",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "{0} ضَرَبْتَ؟",
+      "answers": ["مَنْ"],
+      "fr": "Qui as-tu frappé ?",
+      "hint": "Écris « qui »",
+      "explain": "Le mot interrogatif {ar|مَنْ} est en tête de la phrase ; c'est le complément d'objet du verbe {ar|ضَرَبْتَ}."
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "id": "ajroumiya.l20.grammar-6",
+  "type": "grammar",
+  "title": "Les douze pronoms collés",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l20.grammar-6#1",
+      "type": "tip",
+      "title": "Douze pronoms collés au verbe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne les douze pronoms collés qui servent de complément d'objet, en les collant au verbe {ar|ضَرَبَ}. Ils disent qui reçoit l'action : celui qui parle, celui à qui l'on parle ou celui dont on parle."
+        },
+        {
+          "type": "table",
+          "header": ["Qui reçoit l'action", "Le mot", "Le sens"],
+          "rows": [
+            ["celui qui parle", "{ar|ضَرَبَنِي}", "il m'a frappé"],
+            ["celui qui parle", "{ar|ضَرَبَنَا}", "il nous a frappés"],
+            ["celui à qui l'on parle", "{ar|ضَرَبَكَ}", "il t'a frappé (à un homme)"],
+            ["celui à qui l'on parle", "{ar|ضَرَبَكِ}", "il t'a frappée (à une femme)"],
+            ["celui à qui l'on parle", "{ar|ضَرَبَكُمَا}", "il vous a frappés (vous deux)"],
+            ["celui à qui l'on parle", "{ar|ضَرَبَكُمْ}", "il vous a frappés (des hommes)"],
+            ["celui à qui l'on parle", "{ar|ضَرَبَكُنَّ}", "il vous a frappées (des femmes)"],
+            ["celui dont on parle", "{ar|ضَرَبَهُ}", "il l'a frappé"],
+            ["celui dont on parle", "{ar|ضَرَبَهَا}", "il l'a frappée"],
+            ["celui dont on parle", "{ar|ضَرَبَهُمَا}", "il les a frappés (eux deux)"],
+            ["celui dont on parle", "{ar|ضَرَبَهُمْ}", "il les a frappés (des hommes)"],
+            ["celui dont on parle", "{ar|ضَرَبَهُنَّ}", "il les a frappées (des femmes)"]
+          ]
+        }
+      ]
+    },
+    { "id": "ajroumiya.l20.grammar-6#2", "type": "present", "item": "p:muttasil-ithna-ashar-matn" },
+    {
+      "id": "ajroumiya.l20.grammar-6#3",
+      "type": "question",
+      "prompt": { "fr": "Combien le livre donne-t-il de pronoms collés de l'accusatif ?" },
+      "choices": [ { "fr": "douze" }, { "fr": "sept" }, { "fr": "cinq" }, { "fr": "quinze" } ],
+      "answer": 0,
+      "explain": "Le livre dit {ar|فَالْمُتَّصِلُ اثْنَا عَشَرَ} : douze."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-6#4",
+      "type": "sort",
+      "categories": [ { "fr": "celui qui parle" }, { "fr": "celui à qui l'on parle" }, { "fr": "celui dont on parle" } ],
+      "cards": [
+        { "ar": "ضَرَبَنِي", "category": 0 },
+        { "ar": "ضَرَبَنَا", "category": 0 },
+        { "ar": "ضَرَبَكَ", "category": 1 },
+        { "ar": "ضَرَبَكُمْ", "category": 1 },
+        { "ar": "ضَرَبَكُنَّ", "category": 1 },
+        { "ar": "ضَرَبَهُ", "category": 2 },
+        { "ar": "ضَرَبَهُمَا", "category": 2 },
+        { "ar": "ضَرَبَهُنَّ", "category": 2 }
+      ],
+      "instruction": "Ce pronom désigne celui qui parle, celui à qui l'on parle ou celui dont on parle ?",
+      "instructionAr": "أَهٰذَا الضَّمِيرُ لِلْمُتَكَلِّمِ أَمْ لِلْمُخَاطَبِ أَمْ لِلْغَائِبِ؟",
+      "explain": "{ar|نِي} et {ar|نَا} : celui qui parle ; {ar|كَ}, {ar|كُمْ}, {ar|كُنَّ} : celui à qui l'on parle ; {ar|هُ}, {ar|هُمَا}, {ar|هُنَّ} : celui dont on parle."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-6#5",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدٌ.",
+      "fr": "Zayd l'a frappée (une femme).",
+      "gaps": [ { "answers": ["ضَرَبَهَا"] } ],
+      "options": ["ضَرَبَهَا", "ضَرَبَهُ", "ضَرَبَهُمَا"],
+      "explain": "Le complément d'objet est une seule femme : {ar|هَا}. {ar|هُ} est un seul homme et {ar|هُمَا} deux personnes."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-6#6",
+      "type": "question",
+      "prompt": { "fr": "Quel mot veut dire « il les a frappés » (des hommes) ?" },
+      "choices": [ { "ar": "ضَرَبَهُمْ" }, { "ar": "ضَرَبَهُنَّ" }, { "ar": "ضَرَبَهُمَا" }, { "ar": "ضَرَبَهَا" } ],
+      "answer": 0,
+      "explain": "{ar|ضَرَبَهُمْ} : des hommes. {ar|ضَرَبَهُنَّ} : des femmes. {ar|ضَرَبَهُمَا} : deux personnes. {ar|ضَرَبَهَا} : une femme."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-6#7",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|ضَرَبَكُمَا}, le pronom collé désigne deux personnes à qui l'on parle." },
+      "answer": true,
+      "explain": "{ar|كُمَا} est le pronom du duel : « il vous a frappés, vous deux »."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-6#8",
+      "type": "order",
+      "fr": "Zayd t'a frappée (à une femme).",
+      "answers": [["ضَرَبَكِ", "زَيْدٌ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, avec son complément d'objet collé, vient d'abord ; le sujet vient ensuite."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-6#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Il t'a frappé (à un homme).",
+      "answers": ["ضَرَبَكَ"],
+      "explain": "Le pronom collé de « toi » (à un homme) est {ar|كَ}, avec la fatha : {ar|ضَرَبَكَ}."
+    }
+  ]
+}
