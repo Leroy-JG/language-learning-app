@@ -1,0 +1,240 @@
+{
+  "id": "ajroumiya.l18.grammar-11",
+  "type": "grammar",
+  "title": "Le cas du mot coordonné",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    { "id": "ajroumiya.l18.grammar-11#1", "type": "present", "item": "p:atf-irab-matn" },
+    {
+      "id": "ajroumiya.l18.grammar-11#2",
+      "type": "tip",
+      "title": "Le mot coordonné suit le cas",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "يَتْبَعُ الْمَعْطُوفُ مَتْبُوعَهُ فِي أَمْرٍ وَاحِدٍ: الْإِعْرَابُ.",
+          "fr": "Le mot coordonné suit le mot suivi en une seule chose : le cas."
+        },
+        {
+          "type": "table",
+          "header": ["Le mot auquel on coordonne", "La phrase du livre", "Le mot coordonné"],
+          "rows": [
+            ["au nominatif", "{ar|قَامَ زَيْدٌ وَعَمْرٌو}", "{ar|عَمْرٌو} : nominatif"],
+            ["à l'accusatif", "{ar|رَأَيْتُ زَيْدًا وَعَمْرًا}", "{ar|عَمْرًا} : accusatif"],
+            ["au génitif", "{ar|مَرَرْتُ بِزَيْدٍ وَعَمْرٍو}", "{ar|عَمْرٍو} : génitif"],
+            ["au jussif", "{ar|زَيْدٌ لَمْ يَقُمْ وَلَمْ يَقْعُدْ}", "{ar|يَقْعُدْ} : jussif"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Contrairement à l'adjectif, le mot coordonné ne partage que le cas : ni le genre, ni le nombre, ni le défini. Dans {ar|جَاءَ زَيْدٌ وَطَالِبَةٌ}, {ar|زَيْدٌ} est un masculin défini et {ar|طَالِبَةٌ} un féminin indéfini."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l18.grammar-11#3",
+      "type": "sort",
+      "categories": [ { "fr": "le nominatif" }, { "fr": "l'accusatif" }, { "fr": "le génitif" } ],
+      "cards": [
+        { "ar": "قَامَ زَيْدٌ وَعَمْرٌو", "category": 0 },
+        { "ar": "رَأَيْتُ زَيْدًا وَعَمْرًا", "category": 1 },
+        { "ar": "مَرَرْتُ بِزَيْدٍ وَعَمْرٍو", "category": 2 },
+        { "ar": "جَاءَ الطَّالِبُ وَالْمُدَرِّسُ", "category": 0 },
+        { "ar": "رَأَيْتُ الطَّالِبَ وَالْمُدَرِّسَ", "category": 1 },
+        { "ar": "مَرَرْتُ بِالطَّالِبِ وَالْمُدَرِّسِ", "category": 2 }
+      ],
+      "instruction": "Range chaque phrase selon le cas du dernier mot.",
+      "explain": "Le mot coordonné prend le cas du mot auquel on coordonne : sujet (nominatif), complément d'objet (accusatif), mot après {ar|بِ} (génitif)."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-11#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|مَرَرْتُ بِزَيْدٍ وَعَمْرٍو}, pourquoi {ar|عَمْرٍو} est-il au génitif ?" },
+      "choices": [
+        { "fr": "parce qu'il est coordonné à {ar|زَيْدٍ}, qui est au génitif" },
+        { "fr": "parce qu'il suit {ar|وَ}" },
+        { "fr": "parce que {ar|مَرَرْتُ} est un verbe" }
+      ],
+      "answer": 0,
+      "explain": "Le mot coordonné prend le cas du mot auquel on coordonne : {ar|زَيْدٍ} est au génitif après {ar|بِ}, donc {ar|عَمْرٍو} aussi."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-11#5",
+      "type": "analysis",
+      "words": ["ضَرَبْتُ", "زَيْدًا", "ثُمَّ", "عَمْرًا"],
+      "fr": "J'ai frappé Zayd puis ʿAmr.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "نَعْتٌ", "fr": "adjectif" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|زَيْدًا} : complément d'objet, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        },
+        {
+          "word": 3,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَعْطُوفٌ عَلَى زَيْدٍ", "fr": "coordonné à Zayd" },
+                { "ar": "نَعْتٌ", "fr": "adjectif" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|عَمْرًا} : coordonné à {ar|زَيْدٍ}, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "Le mot coordonné {ar|عَمْرًا} prend le cas de {ar|زَيْدًا} : l'accusatif, avec la fatha."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-11#6",
+      "type": "analysis",
+      "words": ["جَاءَ", "زَيْدٌ", "بَلْ", "عَمْرٌو"],
+      "fr": "Zayd est venu, non, plutôt ʿAmr.",
+      "targets": [
+        {
+          "word": 3,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَعْطُوفٌ عَلَى زَيْدٍ", "fr": "coordonné à Zayd" },
+                { "ar": "نَعْتٌ", "fr": "adjectif" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|عَمْرٌو} : coordonné à {ar|زَيْدٍ}, au nominatif ; la marque de son nominatif est la damma apparente."
+        }
+      ],
+      "explain": "{ar|زَيْدٌ} est le sujet (nominatif) : {ar|عَمْرٌو}, coordonné à lui, est au nominatif aussi."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-11#7",
+      "type": "tip",
+      "title": "Un verset : les prophètes",
+      "blocks": [
+        {
+          "type": "example",
+          "ar": "وَمَا أُنْزِلَ عَلَى إِبْرَاهِيمَ وَإِسْمَاعِيلَ وَإِسْحَاقَ وَيَعْقُوبَ وَالْأَسْبَاطِ",
+          "fr": "« […] à ce qu'on a fait descendre sur Ibrahim (Abraham), Isma'il (Ismaël), Ishaq (Isaac), Ya'qub (Jacob) et les Tribus » (Coran 3:84)"
+        },
+        {
+          "type": "paragraph",
+          "text": "{ar|إِبْرَاهِيمَ} est au génitif après {ar|عَلَى} : c'est un nom propre sans tanwin, donc la fatha tient la place de la kasra. Les quatre autres noms lui sont coordonnés : le professeur dit « coordonné à {ar|إِبْرَاهِيمَ}, au génitif »."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|الْأَسْبَاطُ} (« les Tribus » : les douze tribus d'Israël) a l'article : il prend la kasra, pas la fatha."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l18.grammar-11#8",
+      "type": "question",
+      "prompt": { "fr": "Quel est le cas de {ar|إِسْمَاعِيلَ} dans ce verset ?" },
+      "choices": [
+        { "fr": "le génitif : il est coordonné à {ar|إِبْرَاهِيمَ}, au génitif" },
+        { "fr": "l'accusatif : il porte la fatha" },
+        { "fr": "le nominatif : il suit {ar|وَ}" }
+      ],
+      "answer": 0,
+      "explain": "{ar|إِسْمَاعِيلَ} est un nom propre sans tanwin : sa fatha tient la place de la kasra du génitif, comme celle de {ar|إِبْرَاهِيمَ}."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-11#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai vu Zayd et ʿAmr.",
+      "answers": ["رَأَيْتُ زَيْدًا وَعَمْرًا", "رَأَيْتُ عَمْرًا وَزَيْدًا"],
+      "explain": "Les deux noms sont à l'accusatif : {ar|زَيْدًا} (complément d'objet) et {ar|عَمْرًا} (coordonné, il prend le même cas)."
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "id": "ajroumiya.l18.practice-3",
+  "type": "grammar",
+  "title": "Adjectif et coordination",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l18.practice-3#1",
+      "type": "tip",
+      "title": "L'adjectif et le mot coordonné, côte à côte",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Le point", "L'adjectif", "Le mot coordonné"],
+          "rows": [
+            [
+              "ce qu'il partage avec le mot suivi",
+              "le cas, le défini, le nombre et le genre (l'adjectif réel)",
+              "le cas seulement"
+            ],
+            ["ce qui est entre eux", "rien : il se place juste après", "une lettre de coordination"],
+            ["sa nature", "un mot dérivé, selon le professeur", "un nom quelconque"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "L'adjectif causal suit le cas et le défini du mot suivi, mais le genre du nom qui vient après lui."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l18.practice-3#2",
+      "type": "sort",
+      "categories": [ { "fr": "l'adjectif" }, { "fr": "le mot coordonné" } ],
+      "cards": [
+        { "fr": "il prend le genre du mot suivi (l'adjectif réel)", "category": 0 },
+        { "fr": "il ne prend que le cas", "category": 1 },
+        { "fr": "une lettre le sépare du mot suivi", "category": 1 },
+        { "fr": "il décrit le mot suivi (l'adjectif réel)", "category": 0 },
+        { "fr": "il doit être un mot dérivé, selon le professeur", "category": 0 },
+        { "fr": "il peut être un nom quelconque", "category": 1 }
+      ],
+      "instruction": "Range chaque détail : il concerne l'adjectif, ou le mot coordonné.",
+      "explain": "L'adjectif décrit le mot suivi et partage plus que le cas ; le mot coordonné est relié par une lettre et ne partage que le cas."
+    },
+    {
+      "id": "ajroumiya.l18.practice-3#3",
+      "type": "analysis",
+      "words": ["جَاءَ", "الطَّالِبُ", "ثُمَّ", "الْمُدَرِّسُ"],
+      "fr": "L'étudiant est venu, puis le professeur.",
+      "targets": [
+        {
+          "word": 3,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَعْطُوفٌ عَلَى الطَّالِبِ", "fr": "coordonné à l'étudiant" },
+                { "ar": "نَعْتٌ", "fr": "adjectif" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْمُدَرِّسُ} : coordonné à {ar|الطَّالِبِ}, au nominatif ; la marque de son nominatif est la damma apparente."
+        }
+      ],
+      "explain": "{ar|الطَّالِبُ} est le sujet (nominatif) : le mot coordonné {ar|الْمُدَرِّسُ} est au nominatif aussi."
+    },
+    {
+      "id": "ajroumiya.l18.practice-3#4",
+      "type": "order",
+      "fr": "J'ai salué le professeur généreux.",
+      "answers": [["سَلَّمْتُ", "عَلَى", "الْمُدَرِّسِ", "الْكَرِيمِ"]],
+      "punctuation": ".",
+      "explain": "L'adjectif {ar|الْكَرِيمِ} suit {ar|الْمُدَرِّسِ} : défini, génitif (après {ar|عَلَى})."
+    },
+    {
+      "id": "ajroumiya.l18.practice-3#5",
+      "type": "question",
+      "prompt": { "fr": "Quelle phrase est juste ?" },
+      "choices": [
+        { "ar": "جَاءَتْ هِنْدُ الطَّالِبَةُ" },
+        { "ar": "جَاءَتْ هِنْدُ الطَّالِبُ" },
+        { "ar": "رَأَيْتُ هِنْدَ الطَّالِبَةُ" }
+      ],
+      "answer": 0,
+      "explain": "L'adjectif doit prendre le genre et le cas du mot décrit : {ar|هِنْدُ} est un féminin au nominatif, donc {ar|الطَّالِبَةُ}. {ar|الطَّالِبُ} est masculin ; dans la troisième phrase, {ar|هِنْدَ} est à l'accusatif et {ar|الطَّالِبَةُ} au nominatif."
+    },
+    {
+      "id": "ajroumiya.l18.practice-3#6",
+      "type": "spot",
+      "instruction": "Touche l'adjectif.",
+      "instructionAr": "عَيِّنِ النَّعْتَ.",
+      "words": ["جَاءَ", "زَيْدٌ", "الْكَرِيمُ", "وَعَمْرٌو"],
+      "answers": [2],
+      "fr": "Zayd le généreux et ʿAmr sont venus.",
+      "explain": "{ar|الْكَرِيمُ} décrit {ar|زَيْدٌ}. {ar|وَعَمْرٌو} est relié par {ar|وَ} : c'est un mot coordonné."
+    },
+    {
+      "id": "ajroumiya.l18.practice-3#7",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|جَاءَ زَيْدٌ الْكَرِيمُ وَعَمْرٌو}, le mot {ar|وَعَمْرٌو} est un mot coordonné." },
+      "answer": true,
+      "explain": "{ar|وَ} relie {ar|عَمْرٌو} à ce qui précède : c'est un mot coordonné, au nominatif comme {ar|زَيْدٌ}."
+    },
+    {
+      "id": "ajroumiya.l18.practice-3#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd le généreux et ʿAmr sont venus.",
+      "answers": ["جَاءَ زَيْدٌ الْكَرِيمُ وَعَمْرٌو"],
+      "explain": "L'adjectif {ar|الْكَرِيمُ} suit directement {ar|زَيْدٌ} ; puis {ar|وَعَمْرٌو} est coordonné."
+    }
+  ]
+}

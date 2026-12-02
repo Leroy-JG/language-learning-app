@@ -1,0 +1,102 @@
+{
+  "id": "ajroumiya.l18.grammar-8",
+  "type": "grammar",
+  "title": "Les lettres de coordination",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    { "id": "ajroumiya.l18.grammar-8#1", "type": "present", "item": "p:huruf-atf-matn" },
+    { "id": "ajroumiya.l18.grammar-8#2", "type": "present", "item": "w:harf-atf" },
+    {
+      "id": "ajroumiya.l18.grammar-8#3",
+      "type": "tip",
+      "title": "Les dix lettres du livre",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["N°", "La lettre", "L'idée, que tu verras dans la suite"],
+          "rows": [
+            ["1", "{ar|وَ}", "réunir deux mots"],
+            ["2", "{ar|فَ}", "l'un vient aussitôt après l'autre"],
+            ["3", "{ar|ثُمَّ}", "l'un vient après l'autre, avec un délai"],
+            ["4", "{ar|أَوْ}", "choisir entre deux choses"],
+            ["5", "{ar|أَمْ}", "désigner l'une des deux, après une question"],
+            ["6", "{ar|إِمَّا}", "« ou », quand elle est répétée"],
+            ["7", "{ar|بَلْ}", "laisser le premier mot pour passer au second"],
+            ["8", "{ar|لَا}", "écarter le second mot"],
+            ["9", "{ar|لٰكِنْ}", "dire le contraire de ce qui précède"],
+            ["10", "{ar|حَتَّى}", "aller pas à pas jusqu'à la fin"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "La diapositive du professeur oublie {ar|وَلَا} dans sa liste (elle passe de {ar|وَبَلْ} à {ar|وَلَكِنْ}), mais le livre en compte bien dix, et le professeur explique {ar|لَا} plus loin : la liste ci-dessus est complète."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l18.grammar-8#4",
+      "type": "question",
+      "prompt": { "fr": "Laquelle de ces particules n'est pas une lettre de coordination du livre ?" },
+      "choices": [ { "ar": "ثُمَّ" }, { "ar": "بَلْ" }, { "ar": "إِنَّ" } ],
+      "answer": 2,
+      "explain": "{ar|إِنَّ} est la particule de la confirmation : elle met le sujet à l'accusatif (chapitre 16). {ar|ثُمَّ} et {ar|بَلْ} sont deux des dix lettres de coordination."
+    },
+    { "id": "ajroumiya.l18.grammar-8#5", "type": "present", "item": "p:atf-nasaq-tarif" },
+    {
+      "id": "ajroumiya.l18.grammar-8#6",
+      "type": "tip",
+      "title": "La coordination par une lettre",
+      "blocks": [
+        {
+          "type": "breakdown",
+          "ar": "جَاءَ زَيْدٌ وَعَمْرٌو",
+          "fr": "Zayd et ʿAmr sont venus.",
+          "parts": [
+            { "ar": "جَاءَ", "fr": "est venu" },
+            { "ar": "زَيْدٌ", "fr": "le mot auquel on coordonne : {ar|الْمَعْطُوفُ عَلَيْهِ}" },
+            { "ar": "وَ", "fr": "la lettre de coordination : {ar|حَرْفُ الْعَطْفِ}" },
+            { "ar": "عَمْرٌو", "fr": "le mot coordonné : {ar|الْمَعْطُوفُ}" }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "La lettre de coordination se place entre les deux mots : elle relie le second au premier et lui fait partager ce que la phrase dit du premier."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le mot coordonné est aussi un suiveur : il suit le mot auquel on coordonne."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l18.grammar-8#7",
+      "type": "true_false",
+      "statement": { "fr": "Le mot coordonné est celui qui vient après la lettre de coordination." },
+      "answer": true,
+      "explain": "Dans {ar|جَاءَ زَيْدٌ وَعَمْرٌو}, {ar|عَمْرٌو} vient après {ar|وَ} : c'est le mot coordonné. {ar|زَيْدٌ} est le mot auquel on coordonne."
+    },
+    { "id": "ajroumiya.l18.grammar-8#8", "type": "present", "item": "w:matuf-alayhi" },
+    { "id": "ajroumiya.l18.grammar-8#9", "type": "present", "item": "w:matuf" },
+    {
+      "id": "ajroumiya.l18.grammar-8#10",
+      "type": "spot",
+      "instruction": "Touche le mot coordonné.",
+      "instructionAr": "عَيِّنِ الْمَعْطُوفَ.",
+      "words": ["جَاءَ", "زَيْدٌ", "وَعَمْرٌو"],
+      "answers": [2],
+      "fr": "Zayd et ʿAmr sont venus.",
+      "explain": "{ar|عَمْرٌو} est relié à {ar|زَيْدٌ} par {ar|وَ} : c'est le mot coordonné."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-8#11",
+      "type": "order",
+      "fr": "J'ai frappé Zayd puis ʿAmr.",
+      "answers": [["ضَرَبْتُ", "زَيْدًا", "ثُمَّ", "عَمْرًا"]],
+      "punctuation": ".",
+      "explain": "{ar|ثُمَّ} relie {ar|عَمْرًا} à {ar|زَيْدًا}. Les deux sont les compléments d'objet de {ar|ضَرَبْتُ}, à l'accusatif."
+    }
+  ]
+}

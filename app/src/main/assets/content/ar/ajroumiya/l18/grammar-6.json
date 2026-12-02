@@ -1,0 +1,160 @@
+{
+  "id": "ajroumiya.l18.grammar-6",
+  "type": "grammar",
+  "title": "Le démonstratif et le relatif",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l18.grammar-6#1",
+      "type": "tip",
+      "title": "Le démonstratif : le tableau du professeur",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "اسْمُ الْإِشَارَةِ: مَا يَدُلُّ عَلَى مُعَيَّنٍ بِوَاسِطَةِ إِشَارَةٍ.",
+          "fr": "Le démonstratif est ce qui indique une chose précise au moyen d'un geste."
+        },
+        {
+          "type": "table",
+          "header": ["Le nombre", "proche : masculin", "proche : féminin", "lointain : masculin", "lointain : féminin"],
+          "rows": [
+            ["singulier", "{ar|هٰذَا}", "{ar|هٰذِهِ}", "{ar|ذٰلِكَ}", "{ar|تِلْكَ}"],
+            ["duel", "{ar|هٰذَانِ}", "{ar|هَاتَانِ}", "{ar|ذَانِكَ}", "{ar|تَانِكَ}"],
+            [
+              "pluriel d'êtres doués de raison",
+              "{ar|هٰؤُلَاءِ}",
+              "{ar|هٰؤُلَاءِ}",
+              "{ar|أُولٰئِكَ}",
+              "{ar|أُولٰئِكَ}"
+            ],
+            [
+              "pluriel de ce qui n'est pas doué de raison",
+              "{ar|هٰذِهِ}",
+              "{ar|هٰذِهِ}",
+              "{ar|تِلْكَ}",
+              "{ar|تِلْكَ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Pour un lieu, le professeur donne {ar|هُنَا} (ici) et {ar|هُنَاكَ} (là-bas). Les duels du tableau sont ceux du nominatif : à l'accusatif et au génitif, {ar|هٰذَانِ} devient {ar|هٰذَيْنِ} et {ar|هَاتَانِ} devient {ar|هَاتَيْنِ}."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l18.grammar-6#2",
+      "type": "fill_gap",
+      "sentence": "{0} الطُّلَّابُ مُجْتَهِدُونَ.",
+      "fr": "Ces étudiants sont studieux.",
+      "gaps": [ { "answers": ["هٰؤُلَاءِ"] } ],
+      "options": ["هٰؤُلَاءِ", "هٰذَا", "هٰذِهِ"],
+      "explain": "Pour un pluriel d'êtres doués de raison, proche : {ar|هٰؤُلَاءِ}. {ar|هٰذَا} et {ar|هٰذِهِ} sont des singuliers."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-6#3",
+      "type": "fill_gap",
+      "sentence": "{0} الْكُتُبُ جَدِيدَةٌ.",
+      "fr": "Ces livres sont neufs.",
+      "gaps": [ { "answers": ["هٰذِهِ"] } ],
+      "options": ["هٰذِهِ", "هٰذَا", "هٰذَانِ"],
+      "explain": "Pour un pluriel de ce qui n'est pas doué de raison, le tableau donne {ar|هٰذِهِ}. {ar|هٰذَا} est un masculin singulier et {ar|هٰذَانِ} un duel."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-6#4",
+      "type": "tip",
+      "title": "Le relatif et sa proposition",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "الِاسْمُ الْمَوْصُولُ: مَا يَدُلُّ عَلَى مُعَيَّنٍ بِوَاسِطَةِ جُمْلَةٍ أَوْ شِبْهِهَا.",
+          "fr": "Le relatif est ce qui indique une chose précise au moyen d'une phrase ou de ce qui lui ressemble."
+        },
+        {
+          "type": "paragraph",
+          "text": "Cette phrase s'appelle {ar|صِلَةٌ} (« la liaison »). Elle contient un pronom qui renvoie au relatif : on l'appelle {ar|عَائِدٌ} (« celui qui revient »)."
+        },
+        {
+          "type": "breakdown",
+          "ar": "جَاءَ الَّذِي هُوَ عَالِمٌ",
+          "fr": "Celui qui est savant est venu.",
+          "parts": [
+            { "ar": "جَاءَ", "fr": "est venu" },
+            { "ar": "الَّذِي", "fr": "le relatif" },
+            { "ar": "هُوَ", "fr": "le pronom qui revient sur le relatif : {ar|الْعَائِدُ}" },
+            { "ar": "عَالِمٌ", "fr": "savant : la suite de la phrase de liaison" }
+          ]
+        },
+        {
+          "type": "table",
+          "header": ["Le genre", "singulier", "duel", "pluriel"],
+          "rows": [
+            [
+              "masculin",
+              "{ar|الَّذِي}",
+              "{ar|اللَّذَانِ} (nominatif), {ar|اللَّذَيْنِ} (accusatif et génitif)",
+              "{ar|الَّذِينَ}"
+            ],
+            [
+              "féminin",
+              "{ar|الَّتِي}",
+              "{ar|اللَّتَانِ} (nominatif), {ar|اللَّتَيْنِ} (accusatif et génitif)",
+              "{ar|اللَّائِي} ou {ar|اللَّاتِي}"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l18.grammar-6#5",
+      "type": "spot",
+      "instruction": "Touche le pronom qui revient sur le relatif.",
+      "instructionAr": "عَيِّنِ الْعَائِدَ.",
+      "words": ["جَاءَ", "الَّذِي", "هُوَ", "عَالِمٌ"],
+      "answers": [2],
+      "fr": "Celui qui est savant est venu.",
+      "explain": "Le pronom {ar|هُوَ} renvoie à {ar|الَّذِي} : c'est le pronom de retour, {ar|الْعَائِدُ}. Il fait partie de la phrase de liaison {ar|هُوَ عَالِمٌ}."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-6#6",
+      "type": "sort",
+      "categories": [ { "fr": "un démonstratif" }, { "fr": "un relatif" } ],
+      "cards": [
+        { "ar": "هٰذَا", "category": 0 },
+        { "ar": "الَّذِي", "category": 1 },
+        { "ar": "هٰؤُلَاءِ", "category": 0 },
+        { "ar": "الَّتِي", "category": 1 },
+        { "ar": "أُولٰئِكَ", "category": 0 },
+        { "ar": "الَّذِينَ", "category": 1 }
+      ],
+      "instruction": "Range chaque mot : un démonstratif ou un relatif.",
+      "explain": "Un démonstratif indique avec un geste ({ar|هٰذَا}, {ar|هٰؤُلَاءِ}, {ar|أُولٰئِكَ}). Un relatif a besoin d'une phrase de liaison ({ar|الَّذِي}, {ar|الَّتِي}, {ar|الَّذِينَ})."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-6#7",
+      "type": "fill_gap",
+      "sentence": "جَاءَتِ {0} هِيَ مُجْتَهِدَةٌ.",
+      "fr": "Celle qui est studieuse est venue.",
+      "gaps": [ { "answers": ["الَّتِي"] } ],
+      "options": ["الَّتِي", "الَّذِي", "الَّذِينَ"],
+      "explain": "Celle qui est venue est une femme : le relatif féminin singulier {ar|الَّتِي}, avec son pronom de retour {ar|هِيَ}. {ar|الَّذِي} est un masculin ; {ar|الَّذِينَ} est un pluriel."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-6#8",
+      "type": "true_false",
+      "statement": { "fr": "Le pronom qui renvoie au relatif dans sa phrase de liaison s'appelle {ar|الْعَائِدُ}." },
+      "answer": true,
+      "explain": "C'est le nom que le professeur donne à ce pronom : « celui qui revient » sur le relatif."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-6#9",
+      "type": "order",
+      "fr": "Celui qui est savant est venu.",
+      "answers": [["جَاءَ", "الَّذِي", "هُوَ", "عَالِمٌ"], ["الَّذِي", "هُوَ", "عَالِمٌ", "جَاءَ"]],
+      "punctuation": ".",
+      "explain": "Le relatif, puis sa phrase de liaison : {ar|هُوَ عَالِمٌ}."
+    }
+  ]
+}

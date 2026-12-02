@@ -421,6 +421,12 @@ CONSIGNES = {
     # ---- chapitre 17 d'ajroumiya (ẓanna et ses sœurs)
     "Touche le premier complément d'objet.": "عَيِّنِ الْمَفْعُولَ بِهِ الْأَوَّلَ.",
     "Touche le deuxième complément d'objet.": "عَيِّنِ الْمَفْعُولَ بِهِ الثَّانِيَ.",
+    # ---- chapitre 18 d'ajroumiya (les suiveurs : l'adjectif et la coordination)
+    "Touche le suiveur.": "عَيِّنِ التَّابِعَ.",
+    "Touche l'adjectif.": "عَيِّنِ النَّعْتَ.",
+    "Touche le nom défini.": "عَيِّنِ الْمَعْرِفَةَ.",
+    "Touche la lettre de coordination.": "عَيِّنْ حَرْفَ الْعَطْفِ.",
+    "Touche le pronom qui revient sur le relatif.": "عَيِّنِ الْعَائِدَ.",
 }
 
 # Une consigne dont le terme arabe n'est enseigné qu'à partir d'un chapitre n'est écrite qu'à partir de celui-ci.

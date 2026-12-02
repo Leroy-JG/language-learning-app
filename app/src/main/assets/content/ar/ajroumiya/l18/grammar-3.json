@@ -1,0 +1,270 @@
+{
+  "id": "ajroumiya.l18.grammar-3",
+  "type": "grammar",
+  "title": "L'adjectif réel",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l18.grammar-3#1",
+      "type": "tip",
+      "title": "L'adjectif réel",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur distingue deux sortes d'adjectifs. La première, {ar|النَّعْتُ الْحَقِيقِيُّ}, décrit vraiment le mot qu'il suit : dans {ar|جَاءَ زَيْدٌ الْكَرِيمُ}, c'est bien Zayd qui est généreux."
+        },
+        {
+          "type": "resume",
+          "ar": "يَتْبَعُ النَّعْتُ الْحَقِيقِيُّ الْمَنْعُوتَ فِي أَرْبَعَةِ أُمُورٍ: الْإِعْرَابُ، وَالتَّعْرِيفُ وَالتَّنْكِيرُ، وَالْإِفْرَادُ وَالتَّثْنِيَةُ وَالْجَمْعُ، وَالتَّذْكِيرُ وَالتَّأْنِيثُ.",
+          "fr": "L'adjectif réel suit le mot décrit en quatre choses : le cas ; le défini et l'indéfini ; le singulier, le duel et le pluriel ; le masculin et le féminin."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l18.grammar-3#2", "type": "present", "item": "w:naat-haqiqi" },
+    {
+      "id": "ajroumiya.l18.grammar-3#3",
+      "type": "tip",
+      "title": "Les six exemples du professeur",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["La phrase", "L'adjectif", "Son cas"],
+          "rows": [
+            ["{ar|جَاءَ زَيْدٌ الْكَرِيمُ}", "{ar|الْكَرِيمُ}", "nominatif : la damma"],
+            ["{ar|أَكْرَمْتُ زَيْدًا الْكَرِيمَ}", "{ar|الْكَرِيمَ}", "accusatif : la fatha"],
+            ["{ar|سَلَّمْتُ عَلَى زَيْدٍ الْكَرِيمِ}", "{ar|الْكَرِيمِ}", "génitif : la kasra"],
+            ["{ar|جَاءَتْ هِنْدُ الطَّالِبَةُ}", "{ar|الطَّالِبَةُ}", "nominatif : la damma"],
+            ["{ar|رَأَيْتُ هِنْدَ الطَّالِبَةَ}", "{ar|الطَّالِبَةَ}", "accusatif : la fatha"],
+            ["{ar|سَلَّمْتُ عَلَى هِنْدَ الطَّالِبَةِ}", "{ar|الطَّالِبَةِ}", "génitif : la kasra"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans le dernier exemple, {ar|هِنْدَ} est traité comme un nom sans tanwin (un nom propre féminin, un diptote) : au génitif il prend la fatha, alors que {ar|الطَّالِبَةِ}, avec l'article, prend la kasra."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Un nom de chose au pluriel brisé reçoit en général un adjectif au féminin singulier ({ar|كُتُبٌ جَدِيدَةٌ}) : l'accord du nombre vaut surtout pour les êtres doués de raison."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l18.grammar-3#4",
+      "type": "fill_gap",
+      "sentence": "جَاءَتْ هِنْدُ {0}.",
+      "fr": "Hind l'étudiante est venue.",
+      "gaps": [ { "answers": ["الطَّالِبَةُ"] } ],
+      "options": ["الطَّالِبَةُ", "الطَّالِبُ", "الطَّالِبَانِ"],
+      "explain": "{ar|هِنْدُ} est un féminin singulier au nominatif : son adjectif aussi, {ar|الطَّالِبَةُ}. {ar|الطَّالِبُ} est un masculin ; {ar|الطَّالِبَانِ} est un duel."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-3#5",
+      "type": "fill_gap",
+      "sentence": "جَاءَ الطَّالِبَانِ {0}.",
+      "fr": "Les deux étudiants studieux sont venus.",
+      "gaps": [ { "answers": ["الْمُجْتَهِدَانِ"] } ],
+      "options": ["الْمُجْتَهِدَانِ", "الْمُجْتَهِدُ", "الْمُجْتَهِدُونَ"],
+      "explain": "Le mot décrit est un duel : l'adjectif se met aussi au duel, {ar|الْمُجْتَهِدَانِ}. {ar|الْمُجْتَهِدُ} serait un singulier et {ar|الْمُجْتَهِدُونَ} un pluriel."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-3#6",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|جَاءَتْ هِنْدُ الطَّالِبُ}, quelle chose ne va pas entre l'adjectif et le mot décrit ?" },
+      "choices": [
+        { "fr": "le genre : {ar|هِنْدُ} est féminin et {ar|الطَّالِبُ} est masculin" },
+        { "fr": "le cas : l'un est au nominatif et l'autre non" },
+        { "fr": "le défini : l'un a l'article et l'autre non" }
+      ],
+      "answer": 0,
+      "explain": "{ar|هِنْدُ} est un nom féminin ; son adjectif doit l'être aussi : {ar|الطَّالِبَةُ}. Le cas (nominatif) et le défini (un nom propre, un nom avec l'article) vont ensemble."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-3#7",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|رَأَيْتُ زَيْدًا الْكَرِيمُ}, quelle chose ne va pas entre l'adjectif et le mot décrit ?" },
+      "choices": [
+        { "fr": "le cas : {ar|زَيْدًا} est à l'accusatif et {ar|الْكَرِيمُ} au nominatif" },
+        { "fr": "le genre" },
+        { "fr": "le nombre" }
+      ],
+      "answer": 0,
+      "explain": "L'adjectif doit prendre le cas du mot décrit : {ar|زَيْدًا} est à l'accusatif, donc l'adjectif aussi : {ar|الْكَرِيمَ}. Le genre et le nombre vont ensemble ici."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-3#8",
+      "type": "tip",
+      "title": "Trois versets avec un adjectif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne trois versets où l'adjectif suit un nom. Mots à connaître : {ar|رَسُولٌ} (un messager), {ar|شَيْطَانٌ} (un diable), {ar|رَجِيمٌ} (banni), {ar|كَرِيمٌ} (noble), {ar|يُنْفِقُونَ} (ils dépensent), {ar|نَفَقَةٌ} (une dépense), {ar|صَغِيرَةٌ} (petite), {ar|كَبِيرَةٌ} (grande)."
+        },
+        {
+          "type": "example",
+          "ar": "إِنَّهُ لَقَوْلُ رَسُولٍ كَرِيمٍ",
+          "fr": "« Ceci [le Coran] est la parole d'un noble Messager » (Coran 81:19)"
+        },
+        {
+          "type": "example",
+          "ar": "وَمَا هُوَ بِقَوْلِ شَيْطَانٍ رَجِيمٍ",
+          "fr": "« Et ceci [le Coran] n'est point la parole d'un diable banni » (Coran 81:25)"
+        },
+        {
+          "type": "example",
+          "ar": "وَلَا يُنْفِقُونَ نَفَقَةً صَغِيرَةً وَلَا كَبِيرَةً",
+          "fr": "« Ils ne supporteront aucune dépense, minime ou importante » (Coran 9:121)"
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans les deux premiers versets, le nom et son adjectif sont au génitif et indéfinis (le tanwin de la kasra). Dans le troisième, ils sont à l'accusatif (le tanwin de la fatha)."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l18.grammar-3#9",
+      "type": "analysis",
+      "words": ["إِنَّهُ", "لَقَوْلُ", "رَسُولٍ", "كَرِيمٍ"],
+      "fr": "Ceci [le Coran] est la parole d'un noble Messager.",
+      "targets": [
+        {
+          "word": 3,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "نَعْتٌ", "fr": "adjectif" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 2
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 2,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|كَرِيمٍ} : adjectif, au génitif ; la marque de son génitif est la kasra apparente."
+        }
+      ],
+      "explain": "{ar|رَسُولٍ} est au génitif (il est annexé à {ar|قَوْلُ}) : son adjectif {ar|كَرِيمٍ} aussi, avec la kasra."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-3#10",
+      "type": "analysis",
+      "words": ["أَكْرَمْتُ", "زَيْدًا", "الْكَرِيمَ"],
+      "fr": "J'ai honoré Zayd le généreux.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "نَعْتٌ", "fr": "adjectif" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|زَيْدًا} : complément d'objet, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        },
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "نَعْتٌ", "fr": "adjectif" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْكَرِيمَ} : adjectif, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l18.grammar-3#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai salué Hind l'étudiante.",
+      "answers": ["سَلَّمْتُ عَلَى هِنْدَ الطَّالِبَةِ"],
+      "explain": "Après {ar|عَلَى}, {ar|هِنْدَ} est au génitif (la fatha, comme un diptote) et son adjectif {ar|الطَّالِبَةِ} au génitif (kasra)."
+    }
+  ]
+}

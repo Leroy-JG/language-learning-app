@@ -1,0 +1,147 @@
+{
+  "id": "ajroumiya.l18.grammar-1",
+  "type": "grammar",
+  "title": "Les suiveurs",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l18.grammar-1#1",
+      "type": "tip",
+      "title": "Le suiveur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le septième mot au nominatif du livre s'appelle {ar|التَّابِعُ لِلْمَرْفُوعِ} : le suiveur d'un mot au nominatif. Le professeur commence par expliquer le mot."
+        },
+        {
+          "type": "paragraph",
+          "text": "{ar|التَّوَابِعُ} est le pluriel de {ar|تَابِعٌ}, qui vient du verbe {ar|تَبِعَ} : « il a suivi », « il a marché derrière quelqu'un »."
+        },
+        {
+          "type": "resume",
+          "ar": "التَّابِعُ هُوَ الِاسْمُ الْمُشَارِكُ لِمَا قَبْلَهُ فِي إِعْرَابِهِ أَوْ غَيْرِهِ.",
+          "fr": "Le suiveur est le nom qui partage avec ce qui le précède son cas, ou autre chose que son cas."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Mot à mot, « le suiveur » est un nom qui « suit » un autre nom : il en prend le cas, et parfois plus."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l18.grammar-1#2", "type": "present", "item": "p:tawabi-tarif" },
+    { "id": "ajroumiya.l18.grammar-1#3", "type": "present", "item": "w:matbu" },
+    {
+      "id": "ajroumiya.l18.grammar-1#4",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|جَاءَ زَيْدٌ الْكَرِيمُ}, le mot {ar|الْكَرِيمُ} est au même cas que {ar|زَيْدٌ}." },
+      "answer": true,
+      "explain": "{ar|زَيْدٌ} est au nominatif (c'est le sujet), et {ar|الْكَرِيمُ}, son suiveur, est aussi au nominatif : la damma."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-1#5",
+      "type": "tip",
+      "title": "Ce que le suiveur partage",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne quatre choses que le suiveur peut partager avec le mot qu'il suit. Voici ce que partage {ar|الْكَرِيمُ} avec {ar|زَيْدٌ} dans {ar|جَاءَ زَيْدٌ الْكَرِيمُ} :"
+        },
+        {
+          "type": "table",
+          "header": ["Ce qui est partagé", "{ar|زَيْدٌ}", "{ar|الْكَرِيمُ}"],
+          "rows": [
+            ["le cas : {ar|الْإِعْرَابُ}", "nominatif", "nominatif"],
+            ["le genre : {ar|التَّذْكِيرُ وَالتَّأْنِيثُ}", "masculin", "masculin"],
+            ["le nombre : {ar|الْإِفْرَادُ وَالتَّثْنِيَةُ وَالْجَمْعُ}", "singulier", "singulier"],
+            [
+              "le défini ou l'indéfini : {ar|التَّعْرِيفُ وَالتَّنْكِيرُ}",
+              "défini (un nom propre)",
+              "défini (avec l'article)"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le suiveur partage toujours le cas. Selon sa sorte, il partage en plus le genre, le nombre ou le défini : tu verras lesquels pour chaque sorte."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l18.grammar-1#6",
+      "type": "fill_gap",
+      "sentence": "رَأَيْتُ هِنْدَ {0}.",
+      "fr": "J'ai vu Hind l'étudiante.",
+      "gaps": [ { "answers": ["الطَّالِبَةَ"] } ],
+      "options": ["الطَّالِبَةَ", "الطَّالِبَ", "الطَّالِبُونَ"],
+      "explain": "{ar|هِنْدَ} est un nom féminin singulier, à l'accusatif : le suiveur est donc féminin, singulier et à l'accusatif, {ar|الطَّالِبَةَ}. {ar|الطَّالِبَ} est un masculin ; {ar|الطَّالِبُونَ} est un pluriel, et un nominatif."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-1#7",
+      "type": "tip",
+      "title": "Les quatre sortes de suiveurs",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre compte quatre sortes de suiveurs. Le professeur les montre avec un exemple chacune :"
+        },
+        {
+          "type": "table",
+          "header": ["Le suiveur", "L'exemple du professeur", "Le sens"],
+          "rows": [
+            [
+              "{ar|النَّعْتُ} : l'adjectif",
+              "{ar|سَلَّمْتُ عَلَى زَيْدٍ الْكَرِيمِ}",
+              "J'ai salué Zayd le généreux."
+            ],
+            ["{ar|الْعَطْفُ} : la coordination", "{ar|جَاءَ زَيْدٌ وَعَمْرٌو}", "Zayd et ʿAmr sont venus."],
+            [
+              "{ar|التَّوْكِيدُ} : la confirmation",
+              "{ar|أَكَلْتُ التُّفَّاحَ كُلَّهُ}",
+              "J'ai mangé les pommes, toutes."
+            ],
+            ["{ar|الْبَدَلُ} : le substitutif", "{ar|جَاءَ زَيْدٌ أَخُوكَ}", "Zayd est venu, ton frère."]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Ce chapitre traite de l'adjectif et de la coordination. La confirmation et le substitutif sont au chapitre suivant."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l18.grammar-1#8",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|جَاءَ زَيْدٌ وَعَمْرٌو}, de quelle sorte de suiveur est {ar|عَمْرٌو} ?" },
+      "choices": [
+        { "fr": "la coordination" },
+        { "fr": "l'adjectif" },
+        { "fr": "la confirmation" },
+        { "fr": "le substitutif" }
+      ],
+      "answer": 0,
+      "explain": "{ar|عَمْرٌو} est relié à {ar|زَيْدٌ} par la lettre {ar|وَ} : c'est de la coordination, {ar|الْعَطْفُ}."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-1#9",
+      "type": "spot",
+      "instruction": "Touche le suiveur.",
+      "instructionAr": "عَيِّنِ التَّابِعَ.",
+      "words": ["جَاءَ", "زَيْدٌ", "الْكَرِيمُ"],
+      "answers": [2],
+      "fr": "Zayd le généreux est venu.",
+      "explain": "{ar|الْكَرِيمُ} suit {ar|زَيْدٌ} et prend son cas : c'est le suiveur. {ar|زَيْدٌ} est le mot suivi."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-1#10",
+      "type": "order",
+      "fr": "Zayd le généreux est venu.",
+      "answers": [["جَاءَ", "زَيْدٌ", "الْكَرِيمُ"], ["زَيْدٌ", "الْكَرِيمُ", "جَاءَ"]],
+      "punctuation": ".",
+      "explain": "Le suiveur {ar|الْكَرِيمُ} se place juste après le mot suivi {ar|زَيْدٌ}."
+    }
+  ]
+}

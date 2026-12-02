@@ -1,0 +1,174 @@
+{
+  "id": "ajroumiya.l18.grammar-10",
+  "type": "grammar",
+  "title": "Bal, lā, lākin, ḥattā",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l18.grammar-10#1",
+      "type": "tip",
+      "title": "Bal : laisser le premier mot",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "بَلْ: لِلْإِضْرَابِ، وَهُوَ جَعْلُ مَا قَبْلَهَا كَالْمَسْكُوتِ عَنْهُ.",
+          "fr": "« Bal » sert à l'abandon : on traite ce qui précède comme ce dont on ne parle plus."
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "Le sens"],
+          "rows": [
+            ["{ar|جَاءَ زَيْدٌ بَلْ عَمْرٌو}", "Zayd est venu, non, plutôt ʿAmr."],
+            ["{ar|مَا جَاءَ زَيْدٌ بَلْ عَمْرٌو}", "Zayd n'est pas venu, mais ʿAmr [est venu]."]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Après une négation, {ar|بَلْ} sert à rectifier : elle a le sens de {ar|لٰكِنْ}. Pour qu'elle soit une lettre de coordination, le mot qui la suit doit être un mot seul, pas une phrase."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l18.grammar-10#2",
+      "type": "question",
+      "prompt": { "fr": "Quelle lettre laisse le premier mot de côté, pour passer au second ?" },
+      "choices": [ { "ar": "بَلْ" }, { "ar": "ثُمَّ" }, { "ar": "أَوْ" } ],
+      "answer": 0,
+      "explain": "{ar|بَلْ} abandonne ce qui précède : {ar|جَاءَ زَيْدٌ بَلْ عَمْرٌو}. {ar|ثُمَّ} garde le premier et ajoute un ordre ; {ar|أَوْ} propose un choix."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-10#3",
+      "type": "tip",
+      "title": "Lā et lākin",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "لَا: لِنَفْيِ الْحُكْمِ قَبْلَهَا عَنِ الْمَعْطُوفِ.",
+          "fr": "« Lā » sert à écarter, du mot coordonné, ce que dit la phrase qui précède."
+        },
+        {
+          "type": "resume",
+          "ar": "لٰكِنْ: لِلِاسْتِدْرَاكِ، وَهُوَ إِثْبَاتُ ضِدِّ الْحُكْمِ قَبْلَهَا لِلْمَعْطُوفِ.",
+          "fr": "« Lākin » sert à la rectification : elle donne au mot coordonné le contraire de ce que dit la phrase qui précède."
+        },
+        {
+          "type": "table",
+          "header": ["La lettre", "Exemple", "Le sens"],
+          "rows": [
+            ["{ar|لَا}", "{ar|جَاءَ زَيْدٌ لَا عَمْرٌو}", "Zayd est venu, pas ʿAmr."],
+            ["{ar|لٰكِنْ}", "{ar|مَا جَاءَ زَيْدٌ لٰكِنْ عَمْرٌو}", "Zayd n'est pas venu, mais ʿAmr [est venu]."]
+          ]
+        },
+        {
+          "type": "table",
+          "header": ["Les trois conditions de {ar|لٰكِنْ}", "Avec {ar|مَا جَاءَ زَيْدٌ لٰكِنْ عَمْرٌو}"],
+          "rows": [
+            ["le mot coordonné est un mot seul, pas une phrase", "{ar|عَمْرٌو} est un mot seul"],
+            ["une négation ou une interdiction la précède", "{ar|مَا} est une négation"],
+            ["le wāw n'est pas collé à elle", "elle s'écrit {ar|لٰكِنْ}, sans {ar|وَ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "L'exemple de la diapositive du professeur pour {ar|لٰكِنْ} répète {ar|بَلْ} par erreur de copie : l'exemple ci-dessus est corrigé."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l18.grammar-10#4",
+      "type": "fill_gap",
+      "sentence": "جَاءَ زَيْدٌ {0} عَمْرٌو.",
+      "fr": "Zayd est venu, pas ʿAmr.",
+      "gaps": [ { "answers": ["لَا"] } ],
+      "options": ["لَا", "بَلْ", "ثُمَّ"],
+      "explain": "Pour écarter le second mot, on met {ar|لَا}. {ar|بَلْ} dirait « non, plutôt ʿAmr » et {ar|ثُمَّ} « puis ʿAmr »."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-10#5",
+      "type": "fill_gap",
+      "sentence": "مَا جَاءَ زَيْدٌ {0} عَمْرٌو.",
+      "fr": "Zayd n'est pas venu, mais ʿAmr [est venu].",
+      "gaps": [ { "answers": ["لٰكِنْ"] } ],
+      "options": ["لٰكِنْ", "لَا", "ثُمَّ"],
+      "explain": "Après une négation, pour donner à ʿAmr le contraire, on met {ar|لٰكِنْ}."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-10#6",
+      "type": "true_false",
+      "statement": { "fr": "Avec {ar|لٰكِنْ} coordonnante, il faut une négation ou une interdiction avant elle." },
+      "answer": true,
+      "explain": "C'est la deuxième des trois conditions du professeur : {ar|مَا جَاءَ زَيْدٌ لٰكِنْ عَمْرٌو}."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-10#7",
+      "type": "tip",
+      "title": "Ḥattā : jusqu'au bout",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "حَتَّى: لِلتَّدْرِيجِ وَالْغَايَةِ.",
+          "fr": "« Ḥattā » sert à la gradation et au terme."
+        },
+        {
+          "type": "resume",
+          "ar": "التَّدْرِيجُ هُوَ انْقِضَاءُ الْحُكْمِ شَيْئًا فَشَيْئًا حَتَّى يَبْلُغَ الْغَايَةَ.",
+          "fr": "La gradation, c'est que la chose s'accomplit peu à peu, jusqu'à atteindre le terme."
+        },
+        {
+          "type": "breakdown",
+          "ar": "أَكَلْتُ السَّمَكَةَ حَتَّى رَأْسَهَا",
+          "fr": "J'ai mangé le poisson jusqu'à sa tête.",
+          "parts": [
+            { "ar": "أَكَلْتُ", "fr": "j'ai mangé" },
+            { "ar": "السَّمَكَةَ", "fr": "le poisson : le mot auquel on coordonne" },
+            { "ar": "حَتَّى", "fr": "jusqu'à : la lettre de coordination" },
+            { "ar": "رَأْسَهَا", "fr": "sa tête : le mot coordonné" }
+          ]
+        },
+        {
+          "type": "table",
+          "header": ["Les trois conditions de {ar|حَتَّى}", "Avec {ar|رَأْسَهَا}"],
+          "rows": [
+            ["le mot coordonné est un mot seul, pas une phrase", "{ar|رَأْسَهَا} est un mot seul"],
+            ["il est une partie du mot auquel on coordonne", "la tête fait partie du poisson"],
+            ["il est le terme de ce qui précède", "c'est la dernière partie mangée"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le livre dit « dans certains emplacements » : {ar|حَتَّى} sert aussi à autre chose (par exemple avec un verbe à l'accusatif, chapitre 10). C'est une lettre de coordination quand ces trois conditions sont réunies."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l18.grammar-10#8", "type": "present", "item": "w:tadrij" },
+    {
+      "id": "ajroumiya.l18.grammar-10#9",
+      "type": "spot",
+      "instruction": "Touche le mot coordonné.",
+      "instructionAr": "عَيِّنِ الْمَعْطُوفَ.",
+      "words": ["أَكَلْتُ", "السَّمَكَةَ", "حَتَّى", "رَأْسَهَا"],
+      "answers": [3],
+      "fr": "J'ai mangé le poisson jusqu'à sa tête.",
+      "explain": "{ar|رَأْسَهَا} est relié à {ar|السَّمَكَةَ} par {ar|حَتَّى} : c'est le mot coordonné. La tête est une partie du poisson, et la dernière."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-10#10",
+      "type": "order",
+      "fr": "J'ai mangé le poisson jusqu'à sa tête.",
+      "answers": [["أَكَلْتُ", "السَّمَكَةَ", "حَتَّى", "رَأْسَهَا"]],
+      "punctuation": ".",
+      "explain": "{ar|حَتَّى} relie {ar|رَأْسَهَا} à {ar|السَّمَكَةَ}, qui sont deux compléments d'objet à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-10#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd est venu, pas ʿAmr.",
+      "answers": ["جَاءَ زَيْدٌ لَا عَمْرٌو"],
+      "explain": "{ar|لَا} écarte {ar|عَمْرٌو} : ce que dit la phrase vaut pour Zayd, pas pour ʿAmr."
+    }
+  ]
+}

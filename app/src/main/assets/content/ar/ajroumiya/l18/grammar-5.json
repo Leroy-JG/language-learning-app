@@ -1,0 +1,139 @@
+{
+  "id": "ajroumiya.l18.grammar-5",
+  "type": "grammar",
+  "title": "Les noms définis",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l18.grammar-5#1",
+      "type": "tip",
+      "title": "Après l'adjectif, le défini et l'indéfini",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Après l'adjectif, le livre ouvre le chapitre de l'indéfini et du défini. C'est utile ici : l'adjectif suit le mot qu'il décrit dans le défini et l'indéfini."
+        },
+        {
+          "type": "rappel",
+          "ar": "الِاسْمُ يَنْقَسِمُ إِلَى نَكِرَةٍ وَمَعْرِفَةٍ.",
+          "fr": "Le nom se divise en indéfini et en défini."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْمَعْرِفَةُ: مَا يَدُلُّ عَلَى مُعَيَّنٍ.",
+          "fr": "Le défini est ce qui indique une chose précise."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l18.grammar-5#2", "type": "present", "item": "p:marifa-matn" },
+    {
+      "id": "ajroumiya.l18.grammar-5#3",
+      "type": "tip",
+      "title": "Cinq sortes dans le livre, six chez le professeur",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["La sorte, selon le professeur", "Ses exemples", "Dans le livre"],
+          "rows": [
+            ["{ar|الضَّمِيرُ} : le pronom", "{ar|أَنَا، أَنْتَ، إِيَّاهُ، كُمْ، هُ}", "{ar|الِاسْمُ الْمُضْمَرُ}"],
+            ["{ar|الْعَلَمُ} : le nom propre", "{ar|زَيْدٌ، مَكَّةُ، فَرَنْسَا}", "{ar|الِاسْمُ الْعَلَمُ}"],
+            [
+              "{ar|اسْمُ الْإِشَارَةِ} : le démonstratif",
+              "{ar|هٰذَا}, {ar|هٰذِهِ}, {ar|ذٰلِكَ}, {ar|هٰؤُلَاءِ}",
+              "{ar|الِاسْمُ الْمُبْهَمُ} : « le nom vague »"
+            ],
+            [
+              "{ar|الِاسْمُ الْمَوْصُولُ} : le relatif",
+              "{ar|الَّذِي، الَّتِي، الَّذِينَ}",
+              "le livre ne le nomme pas à part"
+            ],
+            [
+              "{ar|الْمُحَلَّى بِأَلْ} : le nom avec l'article",
+              "{ar|الرَّجُلُ، الْعَالِمُ، الْبَيْتُ}",
+              "{ar|الِاسْمُ الَّذِي فِيهِ الْأَلِفُ وَاللَّامُ}"
+            ],
+            [
+              "{ar|الْمُضَافُ لِوَاحِدٍ مِمَّا ذُكِرَ} : le nom annexé à l'un des précédents",
+              "{ar|كِتَابُكَ، كِتَابُ زَيْدٍ، كِتَابُ هٰذَا، كِتَابُ الَّذِي هُوَ فِي الْفَصْلِ، كِتَابُ الرَّجُلِ}",
+              "{ar|وَمَا أُضِيفَ إِلَى وَاحِدٍ مِنْ هٰذِهِ الْأَرْبَعَةِ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Tu connais déjà ces sortes de noms (tomes 1 à 3). Ce que le chapitre ajoute, ce sont les noms du livre : « le nom vague » pour le démonstratif, et le total de cinq."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l18.grammar-5#4",
+      "type": "sort",
+      "categories": [ { "fr": "un pronom" }, { "fr": "un nom propre" }, { "fr": "un démonstratif" } ],
+      "cards": [
+        { "ar": "أَنْتَ", "category": 0 },
+        { "ar": "أَنَا", "category": 0 },
+        { "ar": "زَيْدٌ", "category": 1 },
+        { "ar": "مَكَّةُ", "category": 1 },
+        { "ar": "هٰذَا", "category": 2 },
+        { "ar": "هٰؤُلَاءِ", "category": 2 }
+      ],
+      "instruction": "Range chaque mot selon sa sorte.",
+      "explain": "{ar|أَنَا} et {ar|أَنْتَ} sont des pronoms ; {ar|زَيْدٌ} et {ar|مَكَّةُ} des noms propres ; {ar|هٰذَا} et {ar|هٰؤُلَاءِ} des démonstratifs (« noms vagues » dans le livre)."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-5#5",
+      "type": "sort",
+      "categories": [ { "fr": "un nom avec l'article" }, { "fr": "un nom annexé à un défini" } ],
+      "cards": [
+        { "ar": "الرَّجُلُ", "category": 0 },
+        { "ar": "الْبَيْتُ", "category": 0 },
+        { "ar": "الْعَالِمُ", "category": 0 },
+        { "ar": "كِتَابُكَ", "category": 1 },
+        { "ar": "كِتَابُ زَيْدٍ", "category": 1 },
+        { "ar": "كِتَابُ الرَّجُلِ", "category": 1 }
+      ],
+      "instruction": "Range chaque nom : l'article, ou l'annexion à un défini.",
+      "explain": "{ar|كِتَابُ زَيْدٍ} est annexé à un nom propre, {ar|كِتَابُكَ} à un pronom, {ar|كِتَابُ الرَّجُلِ} à un nom avec l'article : ils sont définis par l'annexion. Les trois autres ont eux-mêmes l'article."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-5#6",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|كِتَابُ زَيْدٍ} est-il défini ?" },
+      "choices": [
+        { "fr": "parce qu'il est annexé à un nom propre, qui est défini" },
+        { "fr": "parce qu'il porte l'article" },
+        { "fr": "parce que c'est un pronom" }
+      ],
+      "answer": 0,
+      "explain": "{ar|كِتَابُ} n'a pas d'article, mais il est annexé à {ar|زَيْدٍ}, un nom propre : c'est le sixième type du professeur, le nom annexé à un défini."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-5#7",
+      "type": "spot",
+      "instruction": "Touche le nom défini.",
+      "instructionAr": "عَيِّنِ الْمَعْرِفَةَ.",
+      "words": ["جَاءَ", "رَجُلٌ", "إِلَى", "الْبَيْتِ"],
+      "answers": [3],
+      "fr": "Un homme est venu à la maison.",
+      "explain": "{ar|الْبَيْتِ} porte l'article : il est défini. {ar|رَجُلٌ} (« un homme ») est indéfini ; {ar|جَاءَ} et {ar|إِلَى} ne sont pas des noms définis."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-5#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le livre de Zayd.",
+      "answers": ["كِتَابُ زَيْدٍ"],
+      "explain": "Le nom {ar|كِتَابُ}, sans article, annexé à {ar|زَيْدٍ} (génitif) : l'annexion le rend défini.",
+      "instruction": "Écris-le avec l'annexion."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-5#9",
+      "type": "true_false",
+      "statement": { "fr": "Selon le livre, un nom qui porte l'article est un nom défini." },
+      "answer": true,
+      "explain": "Le livre compte « le nom qui porte l'alif et le lām » parmi les cinq sortes de noms définis."
+    }
+  ]
+}
