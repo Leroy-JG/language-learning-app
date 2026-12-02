@@ -1,0 +1,129 @@
+{
+  "id": "ajroumiya.l19.revue-1",
+  "type": "review",
+  "title": "Ce que tu sais déjà",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l19.revue-1#1",
+      "type": "tip",
+      "title": "Les suiveurs : ce que tu as vu",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au chapitre 18, tu as appris que le suiveur est le septième mot au nominatif du livre, et qu'il y en a quatre sortes. Deux sont déjà détaillées : l'adjectif et la coordination. Il reste la confirmation et le substitutif."
+        },
+        {
+          "type": "rappel",
+          "ar": "التَّابِعُ هُوَ الِاسْمُ الْمُشَارِكُ لِمَا قَبْلَهُ فِي إِعْرَابِهِ أَوْ غَيْرِهِ.",
+          "fr": "Le suiveur est le nom qui partage avec ce qui le précède son cas, ou autre chose que son cas."
+        },
+        {
+          "type": "table",
+          "header": ["Le suiveur", "L'exemple du professeur", "Le sens"],
+          "rows": [
+            [
+              "{ar|النَّعْتُ} : l'adjectif",
+              "{ar|سَلَّمْتُ عَلَى زَيْدٍ الْكَرِيمِ}",
+              "J'ai salué Zayd le généreux."
+            ],
+            ["{ar|الْعَطْفُ} : la coordination", "{ar|جَاءَ زَيْدٌ وَعَمْرٌو}", "Zayd et ʿAmr sont venus."],
+            [
+              "{ar|التَّوْكِيدُ} : la confirmation",
+              "{ar|أَكَلْتُ التُّفَّاحَ كُلَّهُ}",
+              "J'ai mangé les pommes, toutes."
+            ],
+            ["{ar|الْبَدَلُ} : le substitutif", "{ar|جَاءَ زَيْدٌ أَخُوكَ}", "Zayd est venu, ton frère."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l19.revue-1#2",
+      "type": "question",
+      "prompt": { "fr": "Parmi les quatre suiveurs, lesquels restent à voir dans ce chapitre ?" },
+      "choices": [
+        { "fr": "la confirmation et le substitutif" },
+        { "fr": "l'adjectif et la coordination" },
+        { "fr": "l'adjectif et la confirmation" },
+        { "fr": "la coordination et le substitutif" }
+      ],
+      "answer": 0,
+      "explain": "L'adjectif et la coordination ont été vus au chapitre 18. Dans ce chapitre : la confirmation, {ar|التَّوْكِيدُ}, et le substitutif, {ar|الْبَدَلُ}."
+    },
+    {
+      "id": "ajroumiya.l19.revue-1#3",
+      "type": "tip",
+      "title": "Le substitutif au tome 1",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au tome 1 (chapitre 8), tu as rencontré un premier substitutif : le nom qui suit un démonstratif."
+        },
+        {
+          "type": "breakdown",
+          "ar": "هٰذَا الرَّجُلُ",
+          "fr": "cet homme",
+          "parts": [
+            { "ar": "هٰذَا", "fr": "ceci ({ar|الْمُبْدَلُ مِنْهُ})" },
+            { "ar": "الرَّجُلُ", "fr": "l'homme ({ar|الْبَدَلُ})" }
+          ]
+        },
+        { "type": "note", "text": "Le livre d'Ibn Ājurrūm en donne quatre sortes : tu vas les voir une à une." }
+      ]
+    },
+    {
+      "id": "ajroumiya.l19.revue-1#4",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|هٰذَا الرَّجُلُ جَالِسٌ}, le tome 1 appelle {ar|الرَّجُلُ} le substitutif." },
+      "answer": true,
+      "explain": "C'est le nom qui suit le démonstratif {ar|هٰذَا} (le mot qu'il remplace) : il se dit {ar|الْبَدَلُ}."
+    },
+    {
+      "id": "ajroumiya.l19.revue-1#5",
+      "type": "tip",
+      "title": "La confirmation au tome 2",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au tome 2, tu as vu que la lettre {ar|إِنَّ} sert à {ar|التَّوْكِيدُ} : dire avec force que la phrase est vraie (« certes… »). Dans ce chapitre, {ar|التَّوْكِيدُ} a un autre emploi : c'est un **suiveur**, un mot qui renforce un autre mot."
+        },
+        {
+          "type": "note",
+          "text": "{ar|إِنَّ} est une lettre : elle renforce toute la phrase et n'est pas un suiveur. Le suiveur de confirmation, lui, suit un mot précis et prend son cas."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l19.revue-1#6",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|إِنَّ زَيْدًا قَائِمٌ}, {ar|إِنَّ} confirme :" },
+      "choices": [
+        { "fr": "toute la phrase (« certes, Zayd est debout »)" },
+        { "fr": "le seul mot {ar|زَيْدًا}, comme un suiveur" }
+      ],
+      "answer": 0,
+      "explain": "{ar|إِنَّ} est une lettre qui renforce la phrase entière. Un suiveur de confirmation, lui, serait un mot placé après le mot qu'il renforce."
+    },
+    {
+      "id": "ajroumiya.l19.revue-1#7",
+      "type": "spot",
+      "instruction": "Touche le suiveur.",
+      "instructionAr": "عَيِّنِ التَّابِعَ.",
+      "words": ["جَاءَ", "الطَّالِبُ", "الْمُجْتَهِدُ"],
+      "answers": [2],
+      "fr": "L'étudiant studieux est venu.",
+      "explain": "{ar|الْمُجْتَهِدُ} suit {ar|الطَّالِبُ} et prend son cas : c'est un suiveur (un adjectif)."
+    },
+    {
+      "id": "ajroumiya.l19.revue-1#8",
+      "type": "fill_gap",
+      "sentence": "رَأَيْتُ الْمُدَرِّسَ {0}.",
+      "fr": "J'ai vu le professeur généreux.",
+      "gaps": [ { "answers": ["الْكَرِيمَ"] } ],
+      "options": ["الْكَرِيمَ", "الْكَرِيمَةَ", "الْكَرِيمَانِ"],
+      "explain": "{ar|الْمُدَرِّسَ} est à l'accusatif (complément d'objet) : son suiveur aussi, {ar|الْكَرِيمَ}. {ar|الْكَرِيمَةَ} est un féminin ; {ar|الْكَرِيمَانِ} un duel."
+    }
+  ]
+}

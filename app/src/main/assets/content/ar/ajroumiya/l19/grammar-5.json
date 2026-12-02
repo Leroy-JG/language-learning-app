@@ -1,0 +1,124 @@
+{
+  "id": "ajroumiya.l19.grammar-5",
+  "type": "grammar",
+  "title": "Tous : kull, jamīʿ et ajmaʿ",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l19.grammar-5#1",
+      "type": "tip",
+      "title": "Tous, sans en laisser un seul",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Selon le professeur, {ar|كُلٌّ} et {ar|جَمِيعٌ} écartent l'autre doute : celui du « pas tous ». Comme {ar|نَفْسٌ}, ils sont annexés à un pronom qui revient au mot confirmé."
+        },
+        {
+          "type": "table",
+          "header": ["Le mot confirmé", "Avec {ar|كُلٌّ}", "Avec {ar|جَمِيعٌ}"],
+          "rows": [
+            ["l'armée (accusatif)", "{ar|رَأَيْتُ الْجَيْشَ كُلَّهُ}", "{ar|رَأَيْتُ الْجَيْشَ جَمِيعَهُ}"],
+            ["les étudiants (nominatif)", "{ar|جَاءَ الطُّلَّابُ كُلُّهُمْ}", "{ar|جَاءَ الطُّلَّابُ جَمِيعُهُمْ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "{ar|الْجَيْشُ} veut dire « l'armée ». Les deux phrases du premier rang veulent dire « J'ai vu l'armée entière » ; celles du second, « Les étudiants sont tous venus »."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l19.grammar-5#2", "type": "present", "item": "w:jami-tawkid" },
+    {
+      "id": "ajroumiya.l19.grammar-5#3",
+      "type": "question",
+      "prompt": { "fr": "Quand {ar|كُلٌّ} confirme, à quoi est-il annexé ?" },
+      "choices": [ { "fr": "à un pronom qui revient au mot confirmé" }, { "fr": "à un nom indéfini" }, { "fr": "à un verbe" } ],
+      "answer": 0,
+      "explain": "Selon le professeur, {ar|كُلٌّ} et {ar|جَمِيعٌ} s'emploient annexés à un pronom qui revient au mot confirmé : {ar|كُلُّهُمْ}, {ar|جَمِيعُهُمْ}."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-5#4",
+      "type": "fill_gap",
+      "sentence": "جَاءَ الطُّلَّابُ {0}.",
+      "fr": "Les étudiants sont tous venus.",
+      "gaps": [ { "answers": ["كُلُّهُمْ"] } ],
+      "options": ["كُلُّهُمْ", "كُلُّهَا", "كُلُّنَا"],
+      "explain": "Le pronom revient aux étudiants (des hommes, plusieurs) : {ar|هُمْ}. {ar|كُلُّهَا} reviendrait à un féminin singulier ; {ar|كُلُّنَا} voudrait dire « nous tous »."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-5#5",
+      "type": "tip",
+      "title": "Après « kull » : ajmaʿ",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur ajoute {ar|أَجْمَعُ}, qu'on emploie en général après {ar|كُلٌّ}. Il change de forme avec le mot confirmé :"
+        },
+        {
+          "type": "table",
+          "header": ["Après", "On dit", "Un exemple"],
+          "rows": [
+            ["{ar|كُلُّهُ} (un masculin)", "{ar|أَجْمَعُ}", "{ar|جَاءَ الْجَيْشُ كُلُّهُ أَجْمَعُ}"],
+            ["{ar|كُلُّهَا} (un féminin)", "{ar|جَمْعَاءُ}", "{ar|جَاءَتِ الْقَبِيلَةُ كُلُّهَا جَمْعَاءُ}"],
+            ["{ar|كُلُّهُمْ} (des hommes)", "{ar|أَجْمَعُونَ}", "{ar|جَاءَ الْقَوْمُ كُلُّهُمْ أَجْمَعُونَ}"],
+            ["{ar|كُلُّهُنَّ} (des femmes)", "{ar|جُمَعُ}", "{ar|جَاءَتِ الطَّالِبَاتُ كُلُّهُنَّ جُمَعُ}"]
+          ]
+        },
+        { "type": "paragraph", "text": "{ar|الْقَبِيلَةُ} veut dire « la tribu »." },
+        {
+          "type": "example",
+          "ar": "فَسَجَدَ الْمَلَائِكَةُ كُلُّهُمْ أَجْمَعُونَ",
+          "fr": "« Alors, les Anges se prosternèrent tous ensemble » (Coran 15:30)"
+        },
+        {
+          "type": "note",
+          "text": "Le professeur écrit {ar|جَاءَ الْقَبِيلَةُ كُلُّهَا جَمْعَاءُ}, avec le verbe au masculin, ce qui est permis pour un féminin comme {ar|الْقَبِيلَةُ}. Ici, on écrit le verbe au féminin, {ar|جَاءَتِ}, la forme la plus sûre."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l19.grammar-5#6", "type": "present", "item": "w:ajmaa-tawkid" },
+    { "id": "ajroumiya.l19.grammar-5#7", "type": "present", "item": "w:tawabi-ajmaa" },
+    {
+      "id": "ajroumiya.l19.grammar-5#8",
+      "type": "sort",
+      "categories": [ { "fr": "un seul masculin" }, { "fr": "un seul féminin" }, { "fr": "plusieurs" } ],
+      "cards": [
+        { "ar": "أَجْمَعُ", "category": 0 },
+        { "ar": "جَمْعَاءُ", "category": 1 },
+        { "ar": "أَجْمَعُونَ", "category": 2 },
+        { "ar": "جُمَعُ", "category": 2 },
+        { "ar": "أَكْتَعُونَ", "category": 2 }
+      ],
+      "instruction": "Range chaque mot selon ce qu'il confirme.",
+      "explain": "{ar|أَجْمَعُ} pour un masculin singulier ; {ar|جَمْعَاءُ} pour un féminin singulier ; {ar|أَجْمَعُونَ} (des hommes) et {ar|جُمَعُ} (des femmes) pour plusieurs. {ar|أَكْتَعُونَ} suit {ar|أَجْمَعُونَ} : un pluriel masculin."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-5#9",
+      "type": "fill_gap",
+      "sentence": "جَاءَتِ الْقَبِيلَةُ كُلُّهَا {0}.",
+      "fr": "La tribu est venue tout entière.",
+      "gaps": [ { "answers": ["جَمْعَاءُ"] } ],
+      "options": ["جَمْعَاءُ", "أَجْمَعُ", "أَجْمَعُونَ"],
+      "explain": "{ar|الْقَبِيلَةُ} est un féminin singulier : {ar|جَمْعَاءُ}. {ar|أَجْمَعُ} est un masculin ; {ar|أَجْمَعُونَ} un pluriel."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-5#10",
+      "type": "fill_gap",
+      "sentence": "جَاءَتِ الطَّالِبَاتُ كُلُّهُنَّ {0}.",
+      "fr": "Les étudiantes sont venues, toutes.",
+      "gaps": [ { "answers": ["جُمَعُ"] } ],
+      "options": ["جُمَعُ", "جَمْعَاءُ", "أَجْمَعُونَ"],
+      "explain": "Pour plusieurs femmes, le professeur met {ar|جُمَعُ}. {ar|جَمْعَاءُ} est pour une seule femme ; {ar|أَجْمَعُونَ} pour des hommes."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-5#11",
+      "type": "spot",
+      "instruction": "Touche le mot qui vient après {ar|كُلُّهُمْ} et le renforce.",
+      "words": ["فَسَجَدَ", "الْمَلَائِكَةُ", "كُلُّهُمْ", "أَجْمَعُونَ"],
+      "answers": [3],
+      "fr": "Alors, les Anges se prosternèrent tous ensemble.",
+      "explain": "{ar|أَجْمَعُونَ} vient après {ar|كُلُّهُمْ} : c'est la forme de {ar|أَجْمَعُ} pour plusieurs hommes."
+    }
+  ]
+}

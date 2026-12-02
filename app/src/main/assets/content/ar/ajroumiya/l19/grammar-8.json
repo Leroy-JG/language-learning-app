@@ -1,0 +1,150 @@
+{
+  "id": "ajroumiya.l19.grammar-8",
+  "type": "grammar",
+  "title": "Le substitutif du tout pour le tout",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l19.grammar-8#1",
+      "type": "tip",
+      "title": "La même chose, dite autrement",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans la première sorte, le substitutif et le mot qu'il remplace sont **une seule et même chose**. Le professeur l'appelle aussi {ar|الْبَدَلُ الْمُطَابِقُ} (le substitutif qui correspond exactement) et dit qu'on s'en sert en général pour **préciser** le mot remplacé."
+        },
+        {
+          "type": "table",
+          "header": ["L'exemple", "Le sens"],
+          "rows": [
+            ["{ar|جَاءَ مُحَمَّدٌ أَخُوكَ}", "Muḥammad, ton frère, est venu."],
+            ["{ar|ضَرَبْتُ زَيْدًا ابْنَكَ}", "J'ai frappé Zayd, ton fils."]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne aussi le début de la Fātiḥa. Le mot {ar|صِرَاطَ} répète le sens de {ar|الصِّرَاطَ الْمُسْتَقِيمَ} en le précisant :"
+        },
+        {
+          "type": "example",
+          "ar": "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ",
+          "fr": "« Guide-nous dans le droit chemin, le chemin de ceux que Tu as comblés de faveurs » (Coran 1:6-7)"
+        }
+      ]
+    },
+    { "id": "ajroumiya.l19.grammar-8#2", "type": "present", "item": "w:badal-kull" },
+    {
+      "id": "ajroumiya.l19.grammar-8#3",
+      "type": "question",
+      "prompt": { "fr": "Que dit le professeur du substitutif du tout pour le tout ?" },
+      "choices": [
+        { "fr": "il est la même chose que le mot qu'il remplace" },
+        { "fr": "il est une partie du mot qu'il remplace" },
+        { "fr": "il corrige une erreur" }
+      ],
+      "answer": 0,
+      "explain": "Le livre dit {ar|بَدَلُ الشَّيْءِ مِنَ الشَّيْءِ} : une chose pour la même chose. Le professeur l'appelle aussi {ar|الْمُطَابِقُ}."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-8#4",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|ضَرَبْتُ زَيْدًا ابْنَكَ}, on a frappé deux personnes." },
+      "answer": false,
+      "explain": "Zayd et ton fils sont la même personne : {ar|ابْنَكَ} précise {ar|زَيْدًا}. C'est ce qui fait un substitutif du tout pour le tout."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-8#5",
+      "type": "fill_gap",
+      "sentence": "ضَرَبْتُ زَيْدًا {0}.",
+      "fr": "J'ai frappé Zayd, ton fils.",
+      "gaps": [ { "answers": ["ابْنَكَ"] } ],
+      "options": ["ابْنَكَ", "بِنْتَكَ", "أَبْنَاءَكَ"],
+      "explain": "Le substitutif désigne la même personne que {ar|زَيْدًا}, un homme : {ar|ابْنَكَ}. {ar|بِنْتَكَ} (« ta fille ») ou {ar|أَبْنَاءَكَ} (« tes fils ») ne désigneraient pas Zayd."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-8#6",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|ضَرَبْتُ زَيْدًا ابْنَكَ}, {ar|ابْنَكَ} est :" },
+      "choices": [ { "fr": "à l'accusatif, comme {ar|زَيْدًا}" }, { "fr": "au nominatif" }, { "fr": "au génitif" } ],
+      "answer": 0,
+      "explain": "Le substitutif prend le cas du mot qu'il remplace : {ar|زَيْدًا} est complément d'objet, donc à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-8#7",
+      "type": "spot",
+      "instruction": "Touche le substitutif.",
+      "instructionAr": "عَيِّنِ الْبَدَلَ.",
+      "words": ["جَاءَ", "مُحَمَّدٌ", "أَخُوكَ"],
+      "answers": [2],
+      "fr": "Muḥammad, ton frère, est venu.",
+      "explain": "{ar|أَخُوكَ} précise {ar|مُحَمَّدٌ} : c'est le substitutif."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-8#8",
+      "type": "analysis",
+      "words": ["اهْدِنَا", "الصِّرَاطَ", "الْمُسْتَقِيمَ", "صِرَاطَ", "الَّذِينَ", "أَنْعَمْتَ", "عَلَيْهِمْ"],
+      "fr": "Guide-nous dans le droit chemin, le chemin de ceux que Tu as comblés de faveurs.",
+      "targets": [
+        {
+          "word": 3,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "بَدَلٌ", "fr": "substitutif" },
+                { "ar": "تَوْكِيدٌ", "fr": "confirmation" },
+                { "ar": "نَعْتٌ", "fr": "adjectif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|صِرَاطَ} : substitutif, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "{ar|الصِّرَاطَ} est à l'accusatif (complément d'objet de {ar|اهْدِنَا}) : son substitutif {ar|صِرَاطَ} aussi, avec la fatha."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-8#9",
+      "type": "order",
+      "fr": "J'ai frappé Zayd, ton fils.",
+      "answers": [["ضَرَبْتُ", "زَيْدًا", "ابْنَكَ"]],
+      "punctuation": ".",
+      "explain": "Le substitutif se place juste après le mot remplacé."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-8#10",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "جَاءَ مُحَمَّدٌ {0}.",
+      "answers": ["أَخُوكَ"],
+      "fr": "Muḥammad, ton frère, est venu.",
+      "hint": "Écris « ton frère » au nominatif",
+      "explain": "Le nominatif de {ar|أَخ} (un des cinq noms) se fait avec le wāw : {ar|أَخُوكَ}."
+    }
+  ]
+}

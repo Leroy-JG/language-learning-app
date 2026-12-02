@@ -1,0 +1,201 @@
+{
+  "id": "ajroumiya.l19.grammar-6",
+  "type": "grammar",
+  "title": "Ce que la confirmation partage",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l19.grammar-6#1",
+      "type": "tip",
+      "title": "Elle suit le mot confirmé",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "حُكْمُ التَّوْكِيدِ: يَتْبَعُ التَّوْكِيدُ مَتْبُوعَهُ.",
+          "fr": "La règle de la confirmation : elle suit le mot qu'elle confirme."
+        },
+        {
+          "type": "paragraph",
+          "text": "Elle le suit dans son cas, dans son défini et, avec {ar|أَجْمَعُ}, dans son genre et son nombre :"
+        },
+        {
+          "type": "table",
+          "header": ["Ce qu'elle suit", "L'exemple", "Le sens"],
+          "rows": [
+            ["le cas : nominatif", "{ar|جَاءَ الْحَاكِمُ نَفْسُهُ}", "Le dirigeant lui-même est venu."],
+            ["le cas : accusatif", "{ar|رَأَيْتُ الْحَاكِمَ نَفْسَهُ}", "J'ai vu le dirigeant lui-même."],
+            ["le cas : génitif", "{ar|مَرَرْتُ بِالْحَاكِمِ نَفْسِهِ}", "Je suis passé près du dirigeant lui-même."],
+            ["le défini (le professeur)", "{ar|جَاءَ الْقَوْمُ كُلُّهُمْ}", "Les gens sont venus, tous."],
+            [
+              "le genre, avec {ar|أَجْمَعُ} (le professeur)",
+              "{ar|جَاءَتِ النِّسَاءُ جُمَعُ}",
+              "Les femmes sont venues, toutes."
+            ],
+            [
+              "le nombre, avec {ar|أَجْمَعُ} (le professeur)",
+              "{ar|جَاءَ الْقَوْمُ أَجْمَعُونَ}",
+              "Les gens sont venus, tous."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Les trois premiers exemples ne sont pas ceux du professeur : ils montrent seulement la règle de son livre (« dans son nominatif, son accusatif, son génitif »)."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l19.grammar-6#2",
+      "type": "sort",
+      "categories": [ { "fr": "le nominatif" }, { "fr": "l'accusatif" }, { "fr": "le génitif" } ],
+      "cards": [
+        { "ar": "جَاءَ الْحَاكِمُ نَفْسُهُ", "category": 0 },
+        { "ar": "رَأَيْتُ الْحَاكِمَ نَفْسَهُ", "category": 1 },
+        { "ar": "مَرَرْتُ بِالْحَاكِمِ نَفْسِهِ", "category": 2 },
+        { "ar": "جَاءَ الْقَوْمُ كُلُّهُمْ", "category": 0 },
+        { "ar": "رَأَيْتُ الْقَوْمَ كُلَّهُمْ", "category": 1 },
+        { "ar": "مَرَرْتُ بِالْقَوْمِ كُلِّهِمْ", "category": 2 }
+      ],
+      "instruction": "Range chaque phrase selon le cas du mot qui confirme.",
+      "explain": "La confirmation prend le cas du mot confirmé : sujet (nominatif), complément d'objet (accusatif), mot après {ar|بِ} (génitif)."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-6#3",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|مَرَرْتُ بِالْقَوْمِ كُلِّهِمْ}, la fin de {ar|كُلِّهِمْ} porte :" },
+      "choices": [ { "fr": "une kasra, comme {ar|الْقَوْمِ}" }, { "fr": "une damma" }, { "fr": "une fatha" } ],
+      "answer": 0,
+      "explain": "{ar|الْقَوْمِ} est au génitif (après {ar|بِ}) : {ar|كُلِّهِمْ} aussi, avec la kasra."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-6#4",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|جَاءَتِ النِّسَاءُ جُمَعُ}, {ar|جُمَعُ} est un féminin pluriel, comme {ar|النِّسَاءُ}." },
+      "answer": true,
+      "explain": "C'est la règle du professeur : avec {ar|أَجْمَعُ}, la confirmation suit le genre et le nombre du mot confirmé."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-6#5",
+      "type": "fill_gap",
+      "sentence": "جَاءَ الْقَوْمُ {0}.",
+      "fr": "Les gens sont venus, tous.",
+      "gaps": [ { "answers": ["أَجْمَعُونَ"] } ],
+      "options": ["أَجْمَعُونَ", "جُمَعُ", "جَمْعَاءُ"],
+      "explain": "{ar|الْقَوْمُ} désigne des hommes, au pluriel : {ar|أَجْمَعُونَ}. {ar|جُمَعُ} est pour des femmes, {ar|جَمْعَاءُ} pour une seule femme."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-6#6",
+      "type": "analysis",
+      "words": ["قَامَ", "زَيْدٌ", "نَفْسُهُ"],
+      "fr": "Zayd lui-même s'est levé.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "تَوْكِيدٌ", "fr": "confirmation" },
+                { "ar": "بَدَلٌ", "fr": "substitutif" },
+                { "ar": "نَعْتٌ", "fr": "adjectif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|نَفْسُهُ} : confirmation, au nominatif ; la marque de son nominatif est la damma apparente."
+        }
+      ],
+      "explain": "C'est l'exemple du livre. {ar|زَيْدٌ} est le sujet, au nominatif : {ar|نَفْسُهُ} aussi, avec la damma."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-6#7",
+      "type": "analysis",
+      "words": ["مَرَرْتُ", "بِالْقَوْمِ", "أَجْمَعِينَ"],
+      "fr": "Je suis passé près des gens, tous.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "تَوْكِيدٌ", "fr": "confirmation" },
+                { "ar": "بَدَلٌ", "fr": "substitutif" },
+                { "ar": "نَعْتٌ", "fr": "adjectif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 2
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" },
+                { "ar": "الْيَاءُ", "fr": "le yā'" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            }
+          ],
+          "fr": "{ar|أَجْمَعِينَ} : confirmation, au génitif ; la marque de son génitif est le yā'."
+        }
+      ],
+      "explain": "C'est l'exemple du livre. {ar|بِالْقَوْمِ} est au génitif ; {ar|أَجْمَعِينَ} est un pluriel masculin sain : sa marque du génitif est le yā'."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-6#8",
+      "type": "order",
+      "fr": "Les gens sont venus, tous.",
+      "answers": [["جَاءَ", "الْقَوْمُ", "أَجْمَعُونَ"]],
+      "punctuation": ".",
+      "explain": "Après {ar|الْقَوْمُ}, on met la forme de {ar|أَجْمَعُ} pour plusieurs hommes : {ar|أَجْمَعُونَ}."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-6#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai vu les gens, tous.",
+      "answers": [
+        "رَأَيْتُ الْقَوْمَ كُلَّهُمْ",
+        "رَأَيْتُ الْقَوْمَ جَمِيعَهُمْ",
+        "رَأَيْتُ الْقَوْمَ أَجْمَعِينَ",
+        "رَأَيْتُ الْقَوْمَ كُلَّهُمْ أَجْمَعِينَ"
+      ],
+      "explain": "Plusieurs réponses conviennent : {ar|كُلَّهُمْ} (celle du livre), {ar|جَمِيعَهُمْ} et {ar|أَجْمَعِينَ}. À l'accusatif, on met la fatha, et {ar|أَجْمَعِينَ} prend le yā'.",
+      "instruction": "Écris la phrase en commençant par « j'ai vu », avec un mot de confirmation après « les gens »."
+    }
+  ]
+}

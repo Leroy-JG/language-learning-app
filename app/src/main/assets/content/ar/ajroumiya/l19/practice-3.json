@@ -1,0 +1,90 @@
+{
+  "id": "ajroumiya.l19.practice-3",
+  "type": "grammar",
+  "title": "La confirmation ou le substitutif ?",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l19.practice-3#1",
+      "type": "sort",
+      "categories": [ { "fr": "la confirmation" }, { "fr": "le substitutif" } ],
+      "cards": [
+        { "ar": "جَاءَ زَيْدٌ نَفْسُهُ", "category": 0 },
+        { "ar": "رَأَيْتُ الْقَوْمَ كُلَّهُمْ", "category": 0 },
+        { "ar": "جَاءَ الْقَوْمُ أَجْمَعُونَ", "category": 0 },
+        { "ar": "جَاءَ زَيْدٌ أَخُوكَ", "category": 1 },
+        { "ar": "ضَرَبْتُ زَيْدًا ابْنَكَ", "category": 1 },
+        { "ar": "أَكَلْتُ السَّمَكَةَ رَأْسَهَا", "category": 1 }
+      ],
+      "instruction": "Range chaque phrase : le dernier mot est une confirmation, ou un substitutif.",
+      "explain": "Les mots {ar|نَفْسُهُ}, {ar|كُلَّهُمْ}, {ar|أَجْمَعُونَ} sont dans la liste du livre : ils confirment. {ar|أَخُوكَ}, {ar|ابْنَكَ}, {ar|رَأْسَهَا} sont des noms qui précisent ou qui disent une partie : ce sont des substitutifs."
+    },
+    {
+      "id": "ajroumiya.l19.practice-3#2",
+      "type": "question",
+      "prompt": { "fr": "Qu'est-ce qui distingue la confirmation de sens du substitutif ?" },
+      "choices": [
+        {
+          "fr": "la confirmation de sens emploie des mots d'une liste ({ar|نَفْسٌ}, {ar|كُلٌّ}…) ; le substitutif est un mot quelconque (nom ou verbe)"
+        },
+        { "fr": "le substitutif est toujours précédé d'une lettre" },
+        { "fr": "la confirmation de sens est toujours au génitif" }
+      ],
+      "answer": 0,
+      "explain": "Le livre dit que la confirmation se fait {ar|بِأَلْفَاظٍ مَعْلُومَةٍ} : des mots connus, d'une liste. Le substitutif n'a pas de lettre, et les deux suivent le cas du mot qu'ils suivent."
+    },
+    {
+      "id": "ajroumiya.l19.practice-3#3",
+      "type": "spot",
+      "instruction": "Touche le mot de confirmation.",
+      "words": ["جَاءَ", "الطُّلَّابُ", "كُلُّهُمْ"],
+      "answers": [2],
+      "fr": "Les étudiants sont venus, tous.",
+      "explain": "{ar|كُلُّهُمْ} est un mot de confirmation de la liste du livre."
+    },
+    {
+      "id": "ajroumiya.l19.practice-3#4",
+      "type": "spot",
+      "instruction": "Touche le substitutif.",
+      "instructionAr": "عَيِّنِ الْبَدَلَ.",
+      "words": ["جَاءَ", "زَيْدٌ", "أَخُوكَ"],
+      "answers": [2],
+      "fr": "Zayd, ton frère, est venu.",
+      "explain": "{ar|أَخُوكَ} précise {ar|زَيْدٌ} : c'est un substitutif."
+    },
+    {
+      "id": "ajroumiya.l19.practice-3#5",
+      "type": "fill_gap",
+      "sentence": "جَاءَ زَيْدٌ {0}.",
+      "fr": "Zayd lui-même est venu.",
+      "gaps": [ { "answers": ["نَفْسُهُ"] } ],
+      "options": ["نَفْسُهُ", "أَبُوكَ", "كُلُّهُمْ"],
+      "explain": "« Lui-même » se dit avec {ar|نَفْسٌ} annexé au pronom {ar|هُ}. {ar|أَبُوكَ} dirait « ton père » ; {ar|كُلُّهُمْ} voudrait dire « eux tous »."
+    },
+    {
+      "id": "ajroumiya.l19.practice-3#6",
+      "type": "fill_gap",
+      "sentence": "جَاءَ زَيْدٌ {0}.",
+      "fr": "Zayd, ton frère, est venu.",
+      "gaps": [ { "answers": ["أَخُوكَ"] } ],
+      "options": ["أَخُوكَ", "نَفْسُهُ", "كُلُّهُمْ"],
+      "explain": "« Ton frère » précise Zayd : un substitutif du tout pour le tout, {ar|أَخُوكَ}."
+    },
+    {
+      "id": "ajroumiya.l19.practice-3#7",
+      "type": "order",
+      "fr": "Zayd lui-même s'est levé.",
+      "answers": [["قَامَ", "زَيْدٌ", "نَفْسُهُ"]],
+      "punctuation": ".",
+      "explain": "C'est l'exemple du livre : le mot de confirmation suit {ar|زَيْدٌ}."
+    },
+    {
+      "id": "ajroumiya.l19.practice-3#8",
+      "type": "true_false",
+      "statement": { "fr": "La confirmation et le substitutif prennent tous deux le cas du mot qu'ils suivent." },
+      "answer": true,
+      "explain": "Le livre le dit de chacun : la confirmation suit le mot confirmé dans son cas, et le substitutif suit le mot remplacé dans tout son iʿrāb."
+    }
+  ]
+}

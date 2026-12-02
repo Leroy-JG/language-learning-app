@@ -1,0 +1,112 @@
+{
+  "id": "ajroumiya.l19.grammar-10",
+  "type": "grammar",
+  "title": "Le substitutif de l'erreur et du verbe",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l19.grammar-10#1",
+      "type": "tip",
+      "title": "On corrige ce qu'on vient de dire",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La dernière sorte est le substitutif de l'erreur. Le professeur dit que le substitutif y est une correction : on avait cité le mot remplacé, et on le corrige. Il donne **trois raisons**, avec un exemple chacune :"
+        },
+        {
+          "type": "table",
+          "header": ["La raison", "L'exemple du professeur", "Le sens"],
+          "rows": [
+            [
+              "l'oubli : {ar|لِلنِّسْيَانِ}",
+              "{ar|يُعْجِبُنِي زَيْدٌ إِبْرَاهِيمُ}",
+              "Zayd me plaît… ou plutôt Ibrāhīm."
+            ],
+            [
+              "le renoncement : {ar|لِلْإِضْرَابِ}",
+              "{ar|سَأَحْفَظُ الدَّرْسَ الْقُرْآنَ}",
+              "Je vais mémoriser la leçon… non, le Coran."
+            ],
+            ["l'erreur : {ar|لِلْغَلَطِ}", "{ar|جَاءَ زَيْدٌ مُحَمَّدٌ}", "Zayd est venu… non, Muḥammad."]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Dans les trois cas, le premier mot est abandonné : le second, le substitutif, est celui qu'on vise."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l19.grammar-10#2", "type": "present", "item": "w:badal-ghalat" },
+    {
+      "id": "ajroumiya.l19.grammar-10#3",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|جَاءَ زَيْدٌ عُمَرُ}, on veut dire que Zayd et ʿUmar sont venus tous les deux." },
+      "answer": false,
+      "explain": "Pour dire que les deux sont venus, il faudrait une lettre : {ar|جَاءَ زَيْدٌ وَعُمَرُ}. Sans lettre, c'est un substitutif de l'erreur : seul ʿUmar est visé."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-10#4",
+      "type": "question",
+      "prompt": { "fr": "Le professeur donne {ar|سَأَحْفَظُ الدَّرْسَ الْقُرْآنَ} pour quelle raison ?" },
+      "choices": [ { "fr": "le renoncement à ce qu'on vient de dire" }, { "fr": "l'oubli" }, { "fr": "l'erreur" } ],
+      "answer": 0,
+      "explain": "Le mot {ar|لِلْإِضْرَابِ} : on renonce à ce qu'on vient de dire (tu connais {ar|الْإِضْرَابُ} depuis le tome 4, avec {ar|بَلْ})."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-10#5",
+      "type": "tip",
+      "title": "Un verbe à la place d'un verbe",
+      "blocks": [
+        { "type": "paragraph", "text": "Le livre l'annonçait : un verbe peut aussi prendre la place d'un verbe." },
+        {
+          "type": "resume",
+          "ar": "قَدْ يُبْدَلُ الْفِعْلُ مِنَ الْفِعْلِ فَيَأْخُذُ الْفِعْلُ الْبَدَلُ إِعْرَابَ الْفِعْلِ الْمُبْدَلِ مِنْهُ.",
+          "fr": "Un verbe peut prendre la place d'un verbe : le verbe substitutif prend alors l'iʿrāb du verbe remplacé."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne ce verset. {ar|يُذَبِّحُونَ} remplace {ar|يَسُومُونَكُمْ} : les deux verbes sont au présent, au nominatif, avec la même marque, le nūn."
+        },
+        {
+          "type": "example",
+          "ar": "وَإِذْ نَجَّيْنَاكُمْ مِنْ آلِ فِرْعَوْنَ يَسُومُونَكُمْ سُوءَ الْعَذَابِ يُذَبِّحُونَ أَبْنَاءَكُمْ",
+          "fr": "« lorsque Nous vous avons délivrés des gens de Fir'awn (Pharaon) ; qui vous infligeaient le pire châtiment : en égorgeant vos fils » (Coran 2:49)"
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l19.grammar-10#6",
+      "type": "question",
+      "prompt": { "fr": "Dans le verset, quelle est la marque du nominatif de {ar|يُذَبِّحُونَ} ?" },
+      "choices": [ { "fr": "le nūn, comme {ar|يَسُومُونَكُمْ}" }, { "fr": "la damma" }, { "fr": "la fatha" } ],
+      "answer": 0,
+      "explain": "Le verbe substitutif prend l'iʿrāb du verbe remplacé : {ar|يَسُومُونَكُمْ} est un des cinq verbes, au nominatif par le nūn ; {ar|يُذَبِّحُونَ} aussi."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-10#7",
+      "type": "spot",
+      "instruction": "Touche le verbe qui remplace {ar|يَسُومُونَكُمْ}.",
+      "words": ["يَسُومُونَكُمْ", "سُوءَ", "الْعَذَابِ", "يُذَبِّحُونَ", "أَبْنَاءَكُمْ"],
+      "answers": [3],
+      "fr": "qui vous infligeaient le pire châtiment : en égorgeant vos fils",
+      "explain": "{ar|يُذَبِّحُونَ} vient après {ar|يَسُومُونَكُمْ} et le remplace : c'est un verbe substitutif."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-10#8",
+      "type": "question",
+      "prompt": { "fr": "Quelle phrase dit seulement que ʿUmar est venu (Zayd était une erreur) ?" },
+      "choices": [ { "ar": "جَاءَ زَيْدٌ عُمَرُ" }, { "ar": "جَاءَ زَيْدٌ وَعُمَرُ" }, { "ar": "جَاءَ زَيْدٌ ثُمَّ عُمَرُ" } ],
+      "answer": 0,
+      "explain": "Sans lettre entre les deux, {ar|عُمَرُ} est le substitutif de l'erreur. Avec {ar|وَ} ou {ar|ثُمَّ}, c'est une coordination : les deux sont venus."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-10#9",
+      "type": "order",
+      "fr": "Zayd est venu, ʿUmar (on s'est trompé en disant Zayd).",
+      "answers": [["جَاءَ", "زَيْدٌ", "عُمَرُ"]],
+      "punctuation": ".",
+      "explain": "Le substitutif de l'erreur suit le mot remplacé, sans lettre."
+    }
+  ]
+}

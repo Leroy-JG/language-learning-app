@@ -1,0 +1,109 @@
+{
+  "id": "ajroumiya.l19.grammar-3",
+  "type": "grammar",
+  "title": "La confirmation de sens",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l19.grammar-3#1",
+      "type": "tip",
+      "title": "Deux doutes à écarter",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La seconde sorte est **la confirmation de sens**. Elle ne répète pas le mot : elle ajoute un mot qui écarte un doute. Le professeur donne deux doutes."
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "Le doute possible", "La confirmation qui l'écarte"],
+          "rows": [
+            [
+              "{ar|رَأَيْتُ الْحَاكِمَ}",
+              "J'ai vu le dirigeant… ou peut-être « l'armée du dirigeant » (le terme annexé est omis)",
+              "{ar|رَأَيْتُ الْحَاكِمَ نَفْسَهُ}"
+            ],
+            [
+              "{ar|جَاءَ الطُّلَّابُ}",
+              "Les étudiants sont venus… mais peut-être pas tous (« sauf Zayd, ʿAmr et Yāsir »)",
+              "{ar|جَاءَ الطُّلَّابُ كُلُّهُمْ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "{ar|الْجَيْشُ} veut dire « l'armée ». Dans le premier doute, on pourrait entendre {ar|رَأَيْتُ جَيْشَ الْحَاكِمِ}, « j'ai vu l'armée du dirigeant »."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l19.grammar-3#2", "type": "present", "item": "p:tawkid-manawi-tarif" },
+    { "id": "ajroumiya.l19.grammar-3#3", "type": "present", "item": "w:tawkid-manawi" },
+    {
+      "id": "ajroumiya.l19.grammar-3#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|رَأَيْتُ الْحَاكِمَ نَفْسَهُ}, quel doute {ar|نَفْسَهُ} écarte-t-il ?" },
+      "choices": [
+        { "fr": "qu'on veuille dire quelque chose d'annexé au dirigeant (son armée)" },
+        { "fr": "que certains soient restés de côté" },
+        { "fr": "que la phrase soit fausse" }
+      ],
+      "answer": 0,
+      "explain": "Selon le professeur, {ar|نَفْسٌ} et {ar|عَيْنٌ} écartent le doute du terme annexé : on a vu le dirigeant lui-même."
+    },
+    { "id": "ajroumiya.l19.grammar-3#5", "type": "present", "item": "w:ihtimal" },
+    { "id": "ajroumiya.l19.grammar-3#6", "type": "present", "item": "w:shumul" },
+    {
+      "id": "ajroumiya.l19.grammar-3#7",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|جَاءَ الطُّلَّابُ كُلُّهُمْ}, quel doute {ar|كُلُّهُمْ} écarte-t-il ?" },
+      "choices": [
+        { "fr": "qu'on ait laissé certains étudiants de côté" },
+        { "fr": "qu'on veuille dire l'armée des étudiants" },
+        { "fr": "que les étudiants soient venus en retard" }
+      ],
+      "answer": 0,
+      "explain": "{ar|كُلٌّ} écarte le doute du « pas tout le monde » : tous les étudiants sont venus."
+    },
+    { "id": "ajroumiya.l19.grammar-3#8", "type": "present", "item": "p:tawkid-alfaz-matn" },
+    {
+      "id": "ajroumiya.l19.grammar-3#9",
+      "type": "sort",
+      "categories": [ { "fr": "le terme annexé" }, { "fr": "quelqu'un laissé de côté" } ],
+      "cards": [
+        { "ar": "رَأَيْتُ الْمُدِيرَ نَفْسَهُ", "category": 0 },
+        { "ar": "قَابَلْتُ الْمُدِيرَ عَيْنَهُ", "category": 0 },
+        { "ar": "جَاءَ الْمُدَرِّسُونَ كُلُّهُمْ", "category": 1 },
+        { "ar": "حَضَرَ الطُّلَّابُ كُلُّهُمْ", "category": 1 }
+      ],
+      "instruction": "Range chaque phrase selon le doute que la confirmation écarte.",
+      "explain": "{ar|نَفْسَهُ} et {ar|عَيْنَهُ} écartent le doute du terme annexé (le directeur lui-même, pas son bureau). Les deux autres écartent, avec {ar|كُلُّهُمْ}, le doute du « pas tous »."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-3#10",
+      "type": "true_false",
+      "statement": {
+        "fr": "On peut ajouter {ar|كُلُّهُمْ} à {ar|جَاءَ الطُّلَّابُ} pour dire qu'aucun étudiant n'est resté de côté."
+      },
+      "answer": true,
+      "explain": "C'est la phrase du professeur : {ar|جَاءَ الطُّلَّابُ كُلُّهُمْ}."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-3#11",
+      "type": "spot",
+      "instruction": "Touche le mot qui confirme.",
+      "instructionAr": "عَيِّنِ الْمُؤَكِّدَ.",
+      "words": ["رَأَيْتُ", "الْحَاكِمَ", "نَفْسَهُ"],
+      "answers": [2],
+      "fr": "J'ai vu le dirigeant lui-même.",
+      "explain": "{ar|نَفْسَهُ} suit {ar|الْحَاكِمَ}, au même cas (l'accusatif), et le renforce."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-3#12",
+      "type": "order",
+      "fr": "Les étudiants sont venus, tous.",
+      "answers": [["جَاءَ", "الطُّلَّابُ", "كُلُّهُمْ"]],
+      "punctuation": ".",
+      "explain": "Le mot qui confirme suit le mot confirmé : {ar|الطُّلَّابُ كُلُّهُمْ}."
+    }
+  ]
+}
