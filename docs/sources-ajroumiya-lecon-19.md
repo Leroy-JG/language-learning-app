@@ -74,4 +74,14 @@ Les deux PDF ne contiennent **aucun exercice** ni **tableau de mots nouveaux** :
 
 ## Relecture
 
-(À compléter après la relecture indépendante.)
+Trois relecteurs indépendants (arabe et fidélité aux diapositives, exercices, français et pédagogie), chaque remarque vérifiée. **L'arabe : aucune erreur** (matn, définitions, exemples, versets, analyses, accords). **Les exercices** : réponses, distracteurs, ordre d'enseignement et rythme justes. Corrigé :
+
+- **« au accusatif »** dans la phrase de bilan de cinq écrans « analyse » (`grammar-4#7`, `grammar-8#8`, `grammar-9#9`, `practice-1#5`, `practice-2#5`) : le constructeur écrit maintenant « à l'accusatif » (les chapitres 10 à 18 le faisaient déjà).
+- **`grammar-2`** : « tel quel ou avec un mot de même sens » est une formule du professeur, pas du livre (le matn ne parle pas de la confirmation par le mot).
+- **`grammar-9`** : l'explication du tri disait « le poisson » parmi les parties ; c'est « la tête du poisson ».
+- **`grammar-10`** : la note « le premier était une erreur » était fausse pour le renoncement ; elle dit maintenant « le premier mot est abandonné : le second, le substitutif, est celui qu'on vise » ; `حَفِظَ` se traduit « mémoriser » (et non « apprendre »).
+- **`grammar-5`** : « avec un nom féminin, on met aussi le verbe au féminin » était trop absolu ; la note dit que le masculin est permis avec un féminin comme `الْقَبِيلَةُ` et que le chapitre écrit `جَاءَتِ`, la forme la plus sûre.
+- **`practice-3`** : le substitutif est « un mot quelconque (nom ou verbe) », pas seulement un nom.
+- **Phrases de nous** : `سَلَّمْتُ عَلَى زَيْدٍ أَخِيكَ` et `أَبِيكَ` portent dans leur explication « cette phrase n'est pas celle du professeur ».
+- **Saisies de confirmation** (`grammar-6#9`, `practice-1#9`, `quiz#14`, `grammar-1#10`) : `رَأَيْتُ الْقَوْمَ جَمِيعًا` (un état) et `جَاءَ كُلُّ الطُّلَّابِ` (`كُلٌّ` annexé) sont de l'arabe correct mais ne sont pas des confirmations ; la consigne dit maintenant « avec un mot de confirmation après les gens » (ou « les étudiants »), et le `hint` de `grammar-1` dit « un mot qui veut dire tous ». Non retenu : accepter `أَنْفُسُهُمْ` ou `أَعْيُنُهُمْ` dans `grammar-1` (le français dit « tous »).
+- **Non retenu** : une explication d'oral sur `زَيْدٌ أَبُوكَ` (ni annexion ni coordination), déjà couverte par la note « rien entre les deux ».
