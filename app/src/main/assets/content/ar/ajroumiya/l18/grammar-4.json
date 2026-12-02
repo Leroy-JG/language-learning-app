@@ -1,0 +1,209 @@
+{
+  "id": "ajroumiya.l18.grammar-4",
+  "type": "grammar",
+  "title": "L'adjectif causal",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l18.grammar-4#1",
+      "type": "tip",
+      "title": "L'adjectif causal",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "النَّعْتُ السَّبَبِيُّ: التَّابِعُ الْمُشْتَقُّ الْمُوَضِّحُ لِمَتْبُوعِهِ بِبَيَانِ صِفَةٍ مِنْ صِفَاتِ مَا تَعَلَّقَ بِهِ.",
+          "fr": "L'adjectif causal est le suiveur dérivé qui éclaircit le mot qu'il suit en disant une qualité de ce qui est lié à lui."
+        },
+        {
+          "type": "resume",
+          "ar": "سُمِّيَ سَبَبِيًّا لِأَنَّهُ لَا يَصِفُ الْمَنْعُوتَ عَلَى وَجْهِ الْحَقِيقَةِ، وَإِنَّمَا يَصِفُ اسْمًا ظَاهِرًا بَعْدَهُ مُضَافًا إِلَى ضَمِيرٍ يَعُودُ عَلَى الْمَنْعُوتِ.",
+          "fr": "On l'appelle causal parce qu'il ne décrit pas le mot décrit à proprement parler : il décrit un nom apparent qui vient après lui, annexé à un pronom qui renvoie au mot décrit."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l18.grammar-4#2", "type": "present", "item": "w:naat-sababi" },
+    {
+      "id": "ajroumiya.l18.grammar-4#3",
+      "type": "tip",
+      "title": "Zayd et sa fille",
+      "blocks": [
+        {
+          "type": "breakdown",
+          "ar": "جَاءَ زَيْدٌ الْكَرِيمَةُ بِنْتُهُ",
+          "fr": "Zayd, dont la fille est généreuse, est venu.",
+          "parts": [
+            { "ar": "جَاءَ", "fr": "est venu" },
+            { "ar": "زَيْدٌ", "fr": "Zayd : le mot qu'on suit" },
+            { "ar": "الْكَرِيمَةُ", "fr": "généreuse : l'adjectif causal" },
+            { "ar": "بِنْتُهُ", "fr": "sa fille : le nom que l'adjectif décrit vraiment" }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "C'est la fille qui est généreuse, pas Zayd. Pourtant l'adjectif se place juste après {ar|زَيْدٌ} et prend son cas, comme un adjectif ordinaire. Le pronom {ar|هُ} de {ar|بِنْتُهُ} renvoie à Zayd : c'est lui qui fait le lien."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "On dit « causal » (de {ar|سَبَبٌ}, la cause, le lien) parce que l'adjectif décrit Zayd par ce qui lui est lié : sa fille."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l18.grammar-4#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|جَاءَ زَيْدٌ الْكَرِيمَةُ بِنْتُهُ}, pourquoi {ar|الْكَرِيمَةُ} est-il féminin ?" },
+      "choices": [
+        { "fr": "parce qu'il s'accorde avec {ar|بِنْتُهُ}, un nom féminin" },
+        { "fr": "parce que {ar|زَيْدٌ} est féminin" },
+        { "fr": "parce que le verbe est au féminin" }
+      ],
+      "answer": 0,
+      "explain": "L'adjectif causal prend le genre du nom qui vient après lui, {ar|بِنْتُهُ}. Le mot suivi, {ar|زَيْدٌ}, est masculin ; le verbe {ar|جَاءَ} aussi."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-4#5",
+      "type": "tip",
+      "title": "Les trois règles de l'adjectif causal",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Il suit…", "…en ceci", "Exemple du professeur"],
+          "rows": [
+            [
+              "le mot suivi",
+              "le cas, le défini ou l'indéfini",
+              "{ar|أَكْرَمْتُ زَيْدًا الْكَرِيمَةَ أُمُّهُ} : {ar|الْكَرِيمَةَ} est à l'accusatif et défini, comme {ar|زَيْدًا}"
+            ],
+            [
+              "le nom qui vient après lui",
+              "le masculin ou le féminin",
+              "{ar|الْكَرِيمَةَ} est féminin, comme {ar|أُمُّهُ}"
+            ],
+            [
+              "il reste au singulier",
+              "même si le mot suivi est au pluriel",
+              "{ar|أَكْرَمْتُ الطُّلَّابَ الْحَسَنَ خُلُقُهُمْ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "« Il reste au singulier » est la règle du professeur : {ar|الْحَسَنَ} est un singulier alors que {ar|الطُّلَّابَ} est un pluriel."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l18.grammar-4#6",
+      "type": "spot",
+      "instruction": "Touche le nom que l'adjectif décrit vraiment.",
+      "words": ["جَاءَ", "زَيْدٌ", "الْكَرِيمَةُ", "بِنْتُهُ"],
+      "answers": [3],
+      "fr": "Zayd, dont la fille est généreuse, est venu.",
+      "explain": "L'adjectif causal {ar|الْكَرِيمَةُ} décrit {ar|بِنْتُهُ} : c'est la fille qui est généreuse. Il se place pourtant après {ar|زَيْدٌ}."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-4#7",
+      "type": "fill_gap",
+      "sentence": "أَكْرَمْتُ زَيْدًا {0} أُمُّهُ.",
+      "fr": "J'ai honoré Zayd, dont la mère est généreuse.",
+      "gaps": [ { "answers": ["الْكَرِيمَةَ"] } ],
+      "options": ["الْكَرِيمَةَ", "الْكَرِيمَانِ", "الْكَرِيمَاتِ"],
+      "explain": "L'adjectif prend le cas de {ar|زَيْدًا} (accusatif) et le genre de {ar|أُمُّهُ} (féminin) ; il reste au singulier : {ar|الْكَرِيمَةَ}."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-4#8",
+      "type": "true_false",
+      "statement": { "fr": "Selon le professeur, l'adjectif causal reste au singulier même si le mot suivi est au pluriel." },
+      "answer": true,
+      "explain": "Dans {ar|أَكْرَمْتُ الطُّلَّابَ الْحَسَنَ خُلُقُهُمْ}, {ar|الطُّلَّابَ} est un pluriel et l'adjectif {ar|الْحَسَنَ} reste au singulier."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-4#9",
+      "type": "tip",
+      "title": "Un verset : la cité dont les gens sont injustes",
+      "blocks": [
+        {
+          "type": "example",
+          "ar": "رَبَّنَا أَخْرِجْنَا مِنْ هٰذِهِ الْقَرْيَةِ الظَّالِمِ أَهْلُهَا",
+          "fr": "« Seigneur ! Fais-nous sortir de cette cité dont les gens sont injustes » (Coran 4:75)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Mots nouveaux : {ar|رَبَّنَا} (notre Seigneur), {ar|أَخْرِجْنَا} (fais-nous sortir), {ar|الْقَرْيَةُ} (la cité, un nom féminin), {ar|الظَّالِمُ} (l'injuste), {ar|أَهْلُهَا} (ses gens, masculin)."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|الظَّالِمِ} est un adjectif causal : il décrit {ar|أَهْلُهَا} (les gens de la cité), mais il suit {ar|الْقَرْيَةِ} dans le cas : le génitif, la kasra. Il est masculin parce que {ar|أَهْلُ} est masculin."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l18.grammar-4#10",
+      "type": "analysis",
+      "words": ["رَبَّنَا", "أَخْرِجْنَا", "مِنْ", "هٰذِهِ", "الْقَرْيَةِ", "الظَّالِمِ", "أَهْلُهَا"],
+      "fr": "Seigneur ! Fais-nous sortir de cette cité dont les gens sont injustes.",
+      "targets": [
+        {
+          "word": 5,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "نَعْتٌ", "fr": "adjectif" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 2
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 2,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الظَّالِمِ} : adjectif, au génitif ; la marque de son génitif est la kasra apparente."
+        }
+      ],
+      "explain": "{ar|الظَّالِمِ} suit {ar|الْقَرْيَةِ}, au génitif après {ar|مِنْ} : il prend la kasra."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-4#11",
+      "type": "order",
+      "fr": "J'ai honoré les étudiants dont le caractère est bon.",
+      "answers": [["أَكْرَمْتُ", "الطُّلَّابَ", "الْحَسَنَ", "خُلُقُهُمْ"]],
+      "punctuation": ".",
+      "explain": "L'adjectif causal {ar|الْحَسَنَ} se place après le mot suivi {ar|الطُّلَّابَ} et avant le nom qu'il décrit, {ar|خُلُقُهُمْ}."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-4#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd, dont la fille est généreuse, est venu.",
+      "answers": ["جَاءَ زَيْدٌ الْكَرِيمَةُ بِنْتُهُ"],
+      "explain": "{ar|جَاءَ زَيْدٌ} + l'adjectif causal {ar|الْكَرِيمَةُ} (nominatif, féminin comme {ar|بِنْتُهُ}) + {ar|بِنْتُهُ}."
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "id": "ajroumiya.l18.practice-1",
+  "type": "grammar",
+  "title": "Reconnaître les suiveurs",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l18.practice-1#1",
+      "type": "tip",
+      "title": "Adjectif ou mot coordonné ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un adjectif décrit le mot qu'il suit et se place juste après lui. Un mot coordonné est relié au mot qu'il suit par une lettre de coordination."
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "Le dernier mot est…"],
+          "rows": [
+            ["{ar|رَأَيْتُ زَيْدًا الْعَاقِلَ}", "un adjectif : il décrit Zayd"],
+            ["{ar|رَأَيْتُ زَيْدًا وَعَمْرًا}", "un mot coordonné : {ar|وَ} le relie à Zayd"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l18.practice-1#2",
+      "type": "sort",
+      "categories": [ { "fr": "un adjectif" }, { "fr": "un mot coordonné" } ],
+      "cards": [
+        { "ar": "جَاءَتْ هِنْدُ الطَّالِبَةُ", "category": 0 },
+        { "ar": "جَاءَ زَيْدٌ ثُمَّ عَمْرٌو", "category": 1 },
+        { "ar": "رَأَيْتُ زَيْدًا الْعَاقِلَ", "category": 0 },
+        { "ar": "رَأَيْتُ زَيْدًا وَعَمْرًا", "category": 1 },
+        { "ar": "سَلَّمْتُ عَلَى زَيْدٍ الْكَرِيمِ", "category": 0 },
+        { "ar": "مَرَرْتُ بِزَيْدٍ وَعَمْرٍو", "category": 1 }
+      ],
+      "instruction": "Range chaque phrase : le dernier mot est un adjectif, ou un mot coordonné.",
+      "explain": "Dans les phrases avec un adjectif, le dernier mot décrit le nom qui le précède. Dans les autres, une lettre ({ar|ثُمَّ}, {ar|وَ}) relie deux noms."
+    },
+    {
+      "id": "ajroumiya.l18.practice-1#3",
+      "type": "spot",
+      "instruction": "Touche l'adjectif.",
+      "instructionAr": "عَيِّنِ النَّعْتَ.",
+      "words": ["رَأَيْتُ", "زَيْدًا", "الْعَاقِلَ"],
+      "answers": [2],
+      "fr": "J'ai vu Zayd le raisonnable.",
+      "explain": "{ar|الْعَاقِلَ} décrit {ar|زَيْدًا} et prend son cas, l'accusatif : c'est l'adjectif."
+    },
+    {
+      "id": "ajroumiya.l18.practice-1#4",
+      "type": "spot",
+      "instruction": "Touche le mot coordonné.",
+      "instructionAr": "عَيِّنِ الْمَعْطُوفَ.",
+      "words": ["مَرَرْتُ", "بِزَيْدٍ", "وَعَمْرٍو"],
+      "answers": [2],
+      "fr": "Je suis passé près de Zayd et de ʿAmr.",
+      "explain": "{ar|وَعَمْرٍو} est relié à {ar|زَيْدٍ} par {ar|وَ} : c'est le mot coordonné, au génitif comme lui."
+    },
+    {
+      "id": "ajroumiya.l18.practice-1#5",
+      "type": "fill_gap",
+      "sentence": "قَامَ الطَّالِبُ {0} الْمُدَرِّسُ.",
+      "fr": "L'étudiant s'est levé, puis le professeur.",
+      "gaps": [ { "answers": ["ثُمَّ"] } ],
+      "options": ["ثُمَّ", "أَمْ", "إِنَّ"],
+      "explain": "Pour dire que le professeur s'est levé après l'étudiant, avec un délai, on met {ar|ثُمَّ}. {ar|أَمْ} demande une question et {ar|إِنَّ} n'est pas une lettre de coordination."
+    },
+    {
+      "id": "ajroumiya.l18.practice-1#6",
+      "type": "analysis",
+      "words": ["رَأَيْتُ", "الطَّالِبَ", "الْمُجْتَهِدَ"],
+      "fr": "J'ai vu l'étudiant studieux.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "نَعْتٌ", "fr": "adjectif" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الطَّالِبَ} : complément d'objet, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        },
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "نَعْتٌ", "fr": "adjectif" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْمُجْتَهِدَ} : adjectif, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "L'adjectif prend le cas du mot décrit : l'accusatif, avec la fatha."
+    },
+    {
+      "id": "ajroumiya.l18.practice-1#7",
+      "type": "order",
+      "fr": "L'étudiante studieuse est venue.",
+      "answers": [["جَاءَتِ", "الطَّالِبَةُ", "الْمُجْتَهِدَةُ"]],
+      "punctuation": ".",
+      "explain": "Le verbe est au féminin ({ar|جَاءَتِ}, avec une kasra devant l'article) ; l'adjectif {ar|الْمُجْتَهِدَةُ} suit {ar|الطَّالِبَةُ} : féminin, défini, nominatif."
+    },
+    {
+      "id": "ajroumiya.l18.practice-1#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai vu l'étudiante studieuse.",
+      "answers": ["رَأَيْتُ الطَّالِبَةَ الْمُجْتَهِدَةَ"],
+      "explain": "{ar|الطَّالِبَةَ} (complément d'objet, accusatif) + {ar|الْمُجْتَهِدَةَ} (l'adjectif : féminin, défini, accusatif)."
+    },
+    {
+      "id": "ajroumiya.l18.practice-1#9",
+      "type": "true_false",
+      "statement": { "fr": "L'adjectif et le mot coordonné prennent tous les deux le cas du mot qu'ils suivent." },
+      "answer": true,
+      "explain": "Le suiveur partage toujours le cas du mot qui le précède, qu'il soit un adjectif ou un mot coordonné."
+    }
+  ]
+}

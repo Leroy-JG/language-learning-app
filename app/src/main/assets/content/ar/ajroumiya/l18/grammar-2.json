@@ -1,0 +1,225 @@
+{
+  "id": "ajroumiya.l18.grammar-2",
+  "type": "grammar",
+  "title": "L'adjectif : le livre et la définition",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    { "id": "ajroumiya.l18.grammar-2#1", "type": "present", "item": "p:naat-matn" },
+    {
+      "id": "ajroumiya.l18.grammar-2#2",
+      "type": "tip",
+      "title": "Ce que dit le livre",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "النَّعْتُ تَابِعٌ لِلْمَنْعُوتِ فِي رَفْعِهِ وَنَصْبِهِ وَخَفْضِهِ وَتَعْرِيفِهِ وَتَنْكِيرِهِ.",
+          "fr": "L'adjectif suit le mot décrit dans son nominatif, son accusatif, son génitif, son défini et son indéfini."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur explique le mot : {ar|النَّعْتُ} veut dire « la description » ; tu dis {ar|نَعَتَ زَيْدًا} (« il a décrit Zayd ») quand tu l'as décrit. Le mot décrit est {ar|الْمَنْعُوتُ}."
+        },
+        {
+          "type": "table",
+          "header": ["La phrase du livre", "Le cas de l'adjectif", "Sa marque"],
+          "rows": [
+            ["{ar|قَامَ زَيْدٌ الْعَاقِلُ}", "nominatif", "la damma"],
+            ["{ar|رَأَيْتُ زَيْدًا الْعَاقِلَ}", "accusatif", "la fatha"],
+            ["{ar|مَرَرْتُ بِزَيْدٍ الْعَاقِلِ}", "génitif", "la kasra"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le livre dit {ar|الْخَفْضُ} pour le génitif, comme dans les chapitres précédents."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l18.grammar-2#3",
+      "type": "sort",
+      "categories": [ { "fr": "le nominatif" }, { "fr": "l'accusatif" }, { "fr": "le génitif" } ],
+      "cards": [
+        { "ar": "قَامَ زَيْدٌ الْعَاقِلُ", "category": 0 },
+        { "ar": "رَأَيْتُ زَيْدًا الْعَاقِلَ", "category": 1 },
+        { "ar": "مَرَرْتُ بِزَيْدٍ الْعَاقِلِ", "category": 2 },
+        { "ar": "جَاءَ الطَّالِبُ الْمُجْتَهِدُ", "category": 0 },
+        { "ar": "أَكْرَمْتُ الطَّالِبَ الْمُجْتَهِدَ", "category": 1 },
+        { "ar": "سَلَّمْتُ عَلَى الطَّالِبِ الْمُجْتَهِدِ", "category": 2 }
+      ],
+      "instruction": "Range chaque phrase selon le cas de l'adjectif (le dernier mot).",
+      "explain": "L'adjectif prend le cas du mot qu'il décrit : {ar|زَيْدٌ} est sujet (nominatif), {ar|زَيْدًا} est complément d'objet (accusatif), {ar|زَيْدٍ} suit {ar|بِ} (génitif)."
+    },
+    { "id": "ajroumiya.l18.grammar-2#4", "type": "present", "item": "p:naat-tarif" },
+    { "id": "ajroumiya.l18.grammar-2#5", "type": "present", "item": "w:muwaddih" },
+    {
+      "id": "ajroumiya.l18.grammar-2#6",
+      "type": "tip",
+      "title": "Les trois conditions de l'adjectif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne la définition de l'adjectif et la découpe en trois conditions. Prends {ar|جَاءَ زَيْدٌ الْكَرِيمُ} :"
+        },
+        {
+          "type": "table",
+          "header": ["La condition", "Ce que ça veut dire", "Avec {ar|الْكَرِيمُ}"],
+          "rows": [
+            [
+              "1. {ar|تَابِعٌ}",
+              "un suiveur : il partage le cas du mot qui le précède",
+              "{ar|الْكَرِيمُ} partage le cas de {ar|زَيْدٌ}"
+            ],
+            [
+              "2. {ar|مُشْتَقٌّ}",
+              "un mot dérivé : il est tiré d'un verbe",
+              "l'adjectif assimilé du verbe {ar|كَرُمَ} (« être généreux »)"
+            ],
+            [
+              "3. {ar|مُوَضِّحٌ لِمَا قَبْلَهُ}",
+              "il éclaircit le mot qui le précède",
+              "il dit une qualité de {ar|زَيْدٌ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "D'après la définition du professeur, un nom qui n'est pas tiré d'un verbe n'est pas un adjectif au sens du professeur."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l18.grammar-2#7",
+      "type": "question",
+      "prompt": {
+        "fr": "Dans {ar|جَاءَ زَيْدٌ أَخُوكَ}, {ar|أَخُوكَ} n'est pas un adjectif. Quelle condition de la définition lui manque ?"
+      },
+      "choices": [
+        { "fr": "il n'est pas un mot dérivé : {ar|أَخٌ} n'est pas tiré d'un verbe" },
+        { "fr": "il ne suit pas un mot au nominatif" },
+        { "fr": "il n'est pas défini" }
+      ],
+      "answer": 0,
+      "explain": "{ar|أَخُوكَ} est bien au nominatif, comme {ar|زَيْدٌ}, et défini (annexé à {ar|كَ}). Mais {ar|أَخٌ} (« un frère ») n'est pas un mot dérivé : le professeur le range parmi les substitutifs."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-2#8",
+      "type": "spot",
+      "instruction": "Touche l'adjectif.",
+      "instructionAr": "عَيِّنِ النَّعْتَ.",
+      "words": ["قَامَ", "زَيْدٌ", "الْعَاقِلُ"],
+      "answers": [2],
+      "fr": "Zayd le raisonnable s'est levé.",
+      "explain": "{ar|الْعَاقِلُ} dit une qualité de {ar|زَيْدٌ} et prend son cas : c'est l'adjectif. {ar|زَيْدٌ} est le mot décrit."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-2#9",
+      "type": "analysis",
+      "words": ["جَاءَ", "زَيْدٌ", "الْكَرِيمُ"],
+      "fr": "Zayd le généreux est venu.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "نَعْتٌ", "fr": "adjectif" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|زَيْدٌ} : sujet du verbe, au nominatif ; la marque de son nominatif est la damma apparente."
+        },
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "نَعْتٌ", "fr": "adjectif" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْكَرِيمُ} : adjectif, au nominatif ; la marque de son nominatif est la damma apparente."
+        }
+      ],
+      "explain": "Le professeur analyse l'adjectif comme le mot qu'il suit : il est au nominatif, avec la damma."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-2#10",
+      "type": "question",
+      "prompt": { "fr": "Quel est le cas de l'adjectif dans {ar|مَرَرْتُ بِزَيْدٍ الْعَاقِلِ} ?" },
+      "choices": [
+        { "fr": "le génitif : il prend le cas de {ar|زَيْدٍ}, qui suit {ar|بِ}" },
+        { "fr": "le nominatif : c'est un suiveur" },
+        { "fr": "l'accusatif : {ar|مَرَرْتُ} est un verbe" }
+      ],
+      "answer": 0,
+      "explain": "L'adjectif prend le cas du mot décrit. {ar|زَيْدٍ} est au génitif après la préposition {ar|بِ} : {ar|الْعَاقِلِ} est donc au génitif, avec la kasra."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-2#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai vu Zayd le raisonnable.",
+      "answers": ["رَأَيْتُ زَيْدًا الْعَاقِلَ"],
+      "explain": "{ar|رَأَيْتُ} + {ar|زَيْدًا} (complément d'objet, accusatif) + {ar|الْعَاقِلَ} (l'adjectif, accusatif aussi)."
+    }
+  ]
+}

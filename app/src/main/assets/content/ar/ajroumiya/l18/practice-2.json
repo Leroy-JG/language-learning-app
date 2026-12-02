@@ -1,0 +1,137 @@
+{
+  "id": "ajroumiya.l18.practice-2",
+  "type": "grammar",
+  "title": "Les dix lettres ensemble",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l18.practice-2#1",
+      "type": "tip",
+      "title": "Le tableau des dix lettres",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["La lettre", "Son sens, selon le professeur", "Exemple"],
+          "rows": [
+            ["{ar|وَ}", "{ar|لِمُطْلَقِ الْجَمْعِ} : réunir, sans ordre", "{ar|جَاءَ زَيْدٌ وَعَمْرٌو}"],
+            ["{ar|فَ}", "{ar|التَّرْتِيبُ وَالتَّعْقِيبُ} : l'ordre, aussitôt après", "{ar|جَاءَ زَيْدٌ فَعَمْرٌو}"],
+            [
+              "{ar|ثُمَّ}",
+              "{ar|التَّرْتِيبُ وَالتَّرَاخِي} : l'ordre, avec un délai",
+              "{ar|جَاءَ زَيْدٌ ثُمَّ عَمْرٌو}"
+            ],
+            [
+              "{ar|أَوْ}",
+              "{ar|التَّخْيِيرُ} : choisir entre deux",
+              "{ar|جَالِسِ الشَّيْخَ سُلَيْمَانَ أَوِ الشَّيْخَ عَبْدَ الْمُحْسِنِ}"
+            ],
+            [
+              "{ar|أَمْ}",
+              "demander de désigner, après la hamza de la question",
+              "{ar|أَقَرَأْتَ الْقُرْآنَ أَمْ كِتَابًا فِي السُّنَّةِ}"
+            ],
+            [
+              "{ar|إِمَّا}",
+              "le sens de {ar|أَوْ}, avec une autre {ar|إِمَّا} avant elle",
+              "{ar|جَالِسْ إِمَّا الْحَسَنَ وَإِمَّا ابْنَ سِيرِينَ}"
+            ],
+            ["{ar|بَلْ}", "{ar|الْإِضْرَابُ} : laisser le premier mot", "{ar|جَاءَ زَيْدٌ بَلْ عَمْرٌو}"],
+            ["{ar|لَا}", "écarter le second mot", "{ar|جَاءَ زَيْدٌ لَا عَمْرٌو}"],
+            [
+              "{ar|لٰكِنْ}",
+              "{ar|الِاسْتِدْرَاكُ} : le contraire, après une négation ou une interdiction",
+              "{ar|مَا جَاءَ زَيْدٌ لٰكِنْ عَمْرٌو}"
+            ],
+            [
+              "{ar|حَتَّى}",
+              "{ar|التَّدْرِيجُ وَالْغَايَةُ} : jusqu'au bout",
+              "{ar|أَكَلْتُ السَّمَكَةَ حَتَّى رَأْسَهَا}"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l18.practice-2#2",
+      "type": "sort",
+      "categories": [ { "fr": "elle réunit ou ordonne" }, { "fr": "elle fait choisir" }, { "fr": "elle rectifie ou écarte" } ],
+      "cards": [
+        { "ar": "جَاءَ زَيْدٌ وَعَمْرٌو", "category": 0 },
+        { "ar": "جَاءَ زَيْدٌ فَعَمْرٌو", "category": 0 },
+        { "ar": "جَاءَ زَيْدٌ ثُمَّ عَمْرٌو", "category": 0 },
+        { "ar": "جَالِسْ إِمَّا الْحَسَنَ وَإِمَّا ابْنَ سِيرِينَ", "category": 1 },
+        { "ar": "أَقَرَأْتَ الْقُرْآنَ أَمْ كِتَابًا فِي السُّنَّةِ", "category": 1 },
+        { "ar": "جَاءَ زَيْدٌ بَلْ عَمْرٌو", "category": 2 },
+        { "ar": "جَاءَ زَيْدٌ لَا عَمْرٌو", "category": 2 },
+        { "ar": "مَا جَاءَ زَيْدٌ لٰكِنْ عَمْرٌو", "category": 2 }
+      ],
+      "instruction": "Range chaque phrase selon ce que fait sa lettre.",
+      "explain": "{ar|وَ}, {ar|فَ} et {ar|ثُمَّ} réunissent ; {ar|إِمَّا} et {ar|أَمْ} font choisir ; {ar|بَلْ}, {ar|لَا} et {ar|لٰكِنْ} rectifient ou écartent."
+    },
+    {
+      "id": "ajroumiya.l18.practice-2#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle lettre dit « jusqu'à », en allant pas à pas jusqu'au bout ?" },
+      "choices": [ { "ar": "حَتَّى" }, { "ar": "بَلْ" }, { "ar": "لٰكِنْ" } ],
+      "answer": 0,
+      "explain": "{ar|حَتَّى} indique la gradation, jusqu'au terme : {ar|أَكَلْتُ السَّمَكَةَ حَتَّى رَأْسَهَا}."
+    },
+    {
+      "id": "ajroumiya.l18.practice-2#4",
+      "type": "fill_gap",
+      "sentence": "جَاءَ زَيْدٌ {0} عَمْرٌو.",
+      "fr": "Zayd est venu, puis ʿAmr après un moment.",
+      "gaps": [ { "answers": ["ثُمَّ"] } ],
+      "options": ["ثُمَّ", "لَا", "أَمْ"],
+      "explain": "{ar|ثُمَّ} indique l'ordre avec un délai. {ar|لَا} écarterait ʿAmr et {ar|أَمْ} demande une question."
+    },
+    {
+      "id": "ajroumiya.l18.practice-2#5",
+      "type": "spot",
+      "instruction": "Touche la lettre de coordination.",
+      "instructionAr": "عَيِّنْ حَرْفَ الْعَطْفِ.",
+      "words": ["جَاءَ", "زَيْدٌ", "بَلْ", "عَمْرٌو"],
+      "answers": [2],
+      "fr": "Zayd est venu, non, plutôt ʿAmr.",
+      "explain": "{ar|بَلْ} est la lettre qui relie {ar|عَمْرٌو} à {ar|زَيْدٌ}."
+    },
+    {
+      "id": "ajroumiya.l18.practice-2#6",
+      "type": "order",
+      "fr": "Zayd n'est pas venu, mais ʿAmr [est venu].",
+      "answers": [["مَا", "جَاءَ", "زَيْدٌ", "لٰكِنْ", "عَمْرٌو"]],
+      "punctuation": ".",
+      "explain": "La négation {ar|مَا} précède le verbe ; {ar|لٰكِنْ} donne à {ar|عَمْرٌو} le contraire."
+    },
+    {
+      "id": "ajroumiya.l18.practice-2#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd est venu, non, plutôt ʿAmr.",
+      "answers": ["جَاءَ زَيْدٌ بَلْ عَمْرٌو"],
+      "explain": "{ar|بَلْ} abandonne le premier mot et passe au second."
+    },
+    {
+      "id": "ajroumiya.l18.practice-2#8",
+      "type": "true_false",
+      "statement": { "fr": "{ar|حَتَّى} est toujours une lettre de coordination." },
+      "answer": false,
+      "explain": "Le livre dit « dans certains emplacements » : {ar|حَتَّى} ne coordonne que si le mot est seul, qu'il fait partie du premier et qu'il en est le terme. Elle sert aussi à autre chose."
+    },
+    {
+      "id": "ajroumiya.l18.practice-2#9",
+      "type": "question",
+      "prompt": {
+        "fr": "Dans {ar|أَكَلْتُ السَّمَكَةَ حَتَّى رَأْسَهَا}, pourquoi {ar|حَتَّى} est-elle une lettre de coordination ?"
+      },
+      "choices": [
+        { "fr": "le mot coordonné est un mot seul, une partie du poisson et le terme de ce qui précède" },
+        { "fr": "parce qu'il y a un verbe avant elle" },
+        { "fr": "parce que {ar|السَّمَكَةَ} est défini" }
+      ],
+      "answer": 0,
+      "explain": "Ce sont les trois conditions du professeur : un mot seul ({ar|رَأْسَهَا}), une partie du mot auquel on coordonne, et son terme."
+    }
+  ]
+}

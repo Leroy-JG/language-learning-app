@@ -1,0 +1,185 @@
+{
+  "id": "ajroumiya.l18.grammar-9",
+  "type": "grammar",
+  "title": "Le wāw, le fāʾ, thumma, aw, am, immā",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l18.grammar-9#1",
+      "type": "tip",
+      "title": "Le wāw : réunir",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "الْوَاوُ: لِمُطْلَقِ الْجَمْعِ بِلَا تَرْتِيبٍ.",
+          "fr": "Le wāw sert à réunir simplement, sans aucun ordre."
+        },
+        {
+          "type": "table",
+          "header": ["Les deux phrases", "Le sens"],
+          "rows": [
+            ["{ar|جَاءَ زَيْدٌ وَعَمْرٌو}", "Zayd et ʿAmr sont venus."],
+            [
+              "{ar|جَاءَ عَمْرٌو وَزَيْدٌ}",
+              "ʿAmr et Zayd sont venus : c'est la même chose, on ne sait pas qui est venu en premier."
+            ]
+          ]
+        },
+        {
+          "type": "example",
+          "ar": "وَقَالُوا مَا هِيَ إِلَّا حَيَاتُنَا الدُّنْيَا نَمُوتُ وَنَحْيَا",
+          "fr": "« Et ils dirent : “ Il n'y a pour nous que la vie d'ici-bas : nous mourons et nous vivons ” » (Coran 45:24)"
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans le verset, {ar|وَنَحْيَا} (« et nous vivons ») est coordonné à {ar|نَمُوتُ} (« nous mourons »)."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l18.grammar-9#2",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|جَاءَ زَيْدٌ وَعَمْرٌو}, qui est venu en premier ?" },
+      "choices": [ { "fr": "on ne le sait pas : le wāw ne donne pas d'ordre" }, { "fr": "Zayd" }, { "fr": "ʿAmr" } ],
+      "answer": 0,
+      "explain": "Le wāw réunit sans ordre. Pour dire que l'un est venu après l'autre, il faut {ar|فَ} ou {ar|ثُمَّ}."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-9#3",
+      "type": "tip",
+      "title": "Le fāʾ et thumma : un ordre",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "الْفَاءُ: تُفِيدُ التَّرْتِيبَ وَالتَّعْقِيبَ.",
+          "fr": "Le fāʾ indique l'ordre et la succession immédiate."
+        },
+        {
+          "type": "resume",
+          "ar": "ثُمَّ: لِلتَّرْتِيبِ وَالتَّرَاخِي.",
+          "fr": "Thumma sert à l'ordre et au délai."
+        },
+        {
+          "type": "table",
+          "header": ["La lettre", "Exemple", "Le sens"],
+          "rows": [
+            ["{ar|فَ}", "{ar|جَاءَ زَيْدٌ فَعَمْرٌو}", "Zayd est venu, puis ʿAmr aussitôt."],
+            ["{ar|ثُمَّ}", "{ar|جَاءَ زَيْدٌ ثُمَّ عَمْرٌو}", "Zayd est venu, puis ʿAmr après un moment."]
+          ]
+        },
+        {
+          "type": "example",
+          "ar": "فَوَكَزَهُ مُوسَى فَقَضَى عَلَيْهِ",
+          "fr": "« Musa (Moïse) lui donna un coup de poing qui l'acheva » (Coran 28:15)"
+        },
+        {
+          "type": "example",
+          "ar": "وَاللَّهُ خَلَقَكُمْ مِنْ تُرَابٍ ثُمَّ مِنْ نُطْفَةٍ",
+          "fr": "« Et Allah vous a créés de terre, puis d'une goutte de sperme » (Coran 35:11)"
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Mots du verset 28:15 : {ar|وَكَزَ} (il a donné un coup de poing) et {ar|قَضَى عَلَيْهِ} (il l'a achevé). Le coup et la mort se suivent aussitôt : c'est le fāʾ. Dans 35:11, la création de terre puis celle de la goutte sont séparées par du temps : c'est {ar|ثُمَّ}. {ar|نُطْفَةٌ} : une goutte (de sperme)."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l18.grammar-9#4", "type": "present", "item": "w:taqib" },
+    { "id": "ajroumiya.l18.grammar-9#5", "type": "present", "item": "w:tarakhi" },
+    {
+      "id": "ajroumiya.l18.grammar-9#6",
+      "type": "question",
+      "prompt": { "fr": "Quelle lettre place ʿAmr après Zayd, aussitôt ?" },
+      "choices": [ { "ar": "فَ" }, { "ar": "ثُمَّ" }, { "ar": "أَوْ" } ],
+      "answer": 0,
+      "explain": "Le fāʾ indique la succession immédiate : {ar|جَاءَ زَيْدٌ فَعَمْرٌو}. {ar|ثُمَّ} met un délai, {ar|أَوْ} un choix."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-9#7",
+      "type": "question",
+      "prompt": { "fr": "Quelle lettre place ʿAmr après Zayd, avec un délai ?" },
+      "choices": [ { "ar": "ثُمَّ" }, { "ar": "فَ" }, { "ar": "وَ" } ],
+      "answer": 0,
+      "explain": "{ar|ثُمَّ} indique l'ordre avec un délai : {ar|جَاءَ زَيْدٌ ثُمَّ عَمْرٌو}. {ar|فَ} est immédiat et {ar|وَ} ne donne pas d'ordre."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-9#8",
+      "type": "tip",
+      "title": "Aw, am, immā : choisir",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "أَوْ: لِلتَّخْيِيرِ بَيْنَ أَمْرَيْنِ.",
+          "fr": "« Aw » sert à choisir entre deux choses."
+        },
+        {
+          "type": "resume",
+          "ar": "أَمْ: لِطَلَبِ التَّعْيِينِ بَعْدَ هَمْزَةِ الِاسْتِفْهَامِ.",
+          "fr": "« Am » sert à demander de désigner l'une des deux, après la hamza de la question."
+        },
+        {
+          "type": "resume",
+          "ar": "إِمَّا: بِمَعْنَى أَوْ بِشَرْطِ أَنْ تَسْبِقَهَا مِثْلُهَا.",
+          "fr": "« Immā » a le sens de « aw », à condition qu'une autre « immā » la précède."
+        },
+        {
+          "type": "table",
+          "header": ["La lettre", "Exemple du professeur", "Le sens"],
+          "rows": [
+            [
+              "{ar|أَوْ}",
+              "{ar|جَالِسِ الشَّيْخَ سُلَيْمَانَ أَوِ الشَّيْخَ عَبْدَ الْمُحْسِنِ}",
+              "Assieds-toi avec le cheikh Sulaymān ou avec le cheikh ʿAbd al-Muḥsin."
+            ],
+            [
+              "{ar|أَمْ}",
+              "{ar|أَقَرَأْتَ الْقُرْآنَ أَمْ كِتَابًا فِي السُّنَّةِ}",
+              "As-tu lu le Coran ou un livre sur la Sunna ?"
+            ],
+            [
+              "{ar|إِمَّا}",
+              "{ar|جَالِسْ إِمَّا الْحَسَنَ وَإِمَّا ابْنَ سِيرِينَ}",
+              "Assieds-toi soit avec al-Ḥasan, soit avec Ibn Sīrīn."
+            ]
+          ]
+        }
+      ]
+    },
+    { "id": "ajroumiya.l18.grammar-9#9", "type": "present", "item": "w:takhyir" },
+    {
+      "id": "ajroumiya.l18.grammar-9#10",
+      "type": "fill_gap",
+      "sentence": "جَالِسِ الشَّيْخَ سُلَيْمَانَ {0} الشَّيْخَ عَبْدَ الْمُحْسِنِ.",
+      "fr": "Assieds-toi avec le cheikh Sulaymān ou avec le cheikh ʿAbd al-Muḥsin.",
+      "gaps": [ { "answers": ["أَوِ"] } ],
+      "options": ["أَوِ", "ثُمَّ", "بَلْ"],
+      "explain": "Le choix entre deux personnes se dit avec {ar|أَوْ} (ici {ar|أَوِ}, avec une kasra devant l'article). {ar|ثُمَّ} dirait un ordre et {ar|بَلْ} laisserait le premier."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-9#11",
+      "type": "fill_gap",
+      "sentence": "أَقَرَأْتَ الْقُرْآنَ {0} كِتَابًا فِي السُّنَّةِ؟",
+      "fr": "As-tu lu le Coran ou un livre sur la Sunna ?",
+      "gaps": [ { "answers": ["أَمْ"] } ],
+      "options": ["أَمْ", "بَلْ", "ثُمَّ"],
+      "explain": "Après la hamza de la question, pour demander de désigner l'un des deux, on met {ar|أَمْ}."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-9#12",
+      "type": "true_false",
+      "statement": { "fr": "Le wāw indique que le second mot vient après le premier." },
+      "answer": false,
+      "explain": "C'est faux : le wāw réunit sans ordre. C'est {ar|فَ} ou {ar|ثُمَّ} qui indiquent qu'un mot vient après l'autre."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-9#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd est venu, puis ʿAmr aussitôt.",
+      "answers": ["جَاءَ زَيْدٌ فَعَمْرٌو"],
+      "explain": "{ar|فَ} s'écrit collé au mot qui suit : {ar|فَعَمْرٌو}. Elle indique que ʿAmr est venu aussitôt après Zayd."
+    }
+  ]
+}

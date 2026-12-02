@@ -1,0 +1,219 @@
+{
+  "id": "ajroumiya.l18.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l18.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la définition du suiveur, selon le professeur ?" },
+      "choices": [
+        { "fr": "le nom qui partage avec ce qui le précède son cas, ou autre chose que son cas" },
+        { "fr": "le nom qui change le cas du mot qui le précède" },
+        { "fr": "le verbe qui vient après un nom au nominatif" }
+      ],
+      "answer": 0,
+      "explain": "{ar|التَّابِعُ هُوَ الِاسْمُ الْمُشَارِكُ لِمَا قَبْلَهُ فِي إِعْرَابِهِ أَوْ غَيْرِهِ}."
+    },
+    {
+      "id": "ajroumiya.l18.quiz#2",
+      "type": "true_false",
+      "statement": { "fr": "Les quatre suiveurs sont l'adjectif, la coordination, la confirmation et le substitutif." },
+      "answer": true,
+      "explain": "Le livre compte quatre suiveurs. Ce chapitre traite les deux premiers."
+    },
+    {
+      "id": "ajroumiya.l18.quiz#3",
+      "type": "question",
+      "prompt": { "fr": "Quelles sont les trois conditions de l'adjectif, selon la définition du professeur ?" },
+      "choices": [
+        { "fr": "un suiveur, un mot dérivé, qui éclaircit le mot qui le précède" },
+        { "fr": "un nom, au nominatif, défini" },
+        { "fr": "un verbe, dérivé, qui décrit le sujet" }
+      ],
+      "answer": 0,
+      "explain": "L'adjectif est {ar|تَابِعٌ مُشْتَقٌّ مُوَضِّحٌ لِمَا قَبْلَهُ}."
+    },
+    {
+      "id": "ajroumiya.l18.quiz#4",
+      "type": "analysis",
+      "words": ["سَلَّمْتُ", "عَلَى", "زَيْدٍ", "الْكَرِيمِ"],
+      "fr": "J'ai salué Zayd le généreux.",
+      "targets": [
+        {
+          "word": 3,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "نَعْتٌ", "fr": "adjectif" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 2
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 2,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْكَرِيمِ} : adjectif, au génitif ; la marque de son génitif est la kasra apparente."
+        }
+      ],
+      "explain": "{ar|زَيْدٍ} est au génitif après {ar|عَلَى} : son adjectif {ar|الْكَرِيمِ} aussi, avec la kasra."
+    },
+    {
+      "id": "ajroumiya.l18.quiz#5",
+      "type": "fill_gap",
+      "sentence": "مَرَرْتُ بِالْمُدَرِّسِ {0}.",
+      "fr": "Je suis passé près du professeur généreux.",
+      "gaps": [ { "answers": ["الْكَرِيمِ"] } ],
+      "options": ["الْكَرِيمِ", "الْكَرِيمَةِ", "الْكَرِيمَيْنِ"],
+      "explain": "Le mot décrit est un masculin singulier au génitif (après {ar|بِ}) : l'adjectif aussi, {ar|الْكَرِيمِ}."
+    },
+    {
+      "id": "ajroumiya.l18.quiz#6",
+      "type": "sort",
+      "categories": [ { "fr": "l'adjectif réel" }, { "fr": "l'adjectif causal" } ],
+      "cards": [
+        { "ar": "جَاءَ زَيْدٌ الْكَرِيمُ", "category": 0 },
+        { "ar": "جَاءَ زَيْدٌ الْكَرِيمَةُ بِنْتُهُ", "category": 1 },
+        { "ar": "أَكْرَمْتُ الطُّلَّابَ الْحَسَنَ خُلُقُهُمْ", "category": 1 },
+        { "ar": "جَاءَتْ هِنْدُ الطَّالِبَةُ", "category": 0 }
+      ],
+      "instruction": "Range chaque phrase : adjectif réel ou adjectif causal.",
+      "explain": "L'adjectif réel décrit le mot qu'il suit. L'adjectif causal décrit un nom qui vient après lui ({ar|بِنْتُهُ}, {ar|خُلُقُهُمْ})."
+    },
+    {
+      "id": "ajroumiya.l18.quiz#7",
+      "type": "question",
+      "prompt": { "fr": "Selon le livre, combien y a-t-il de sortes de noms définis ?" },
+      "choices": [ { "fr": "cinq" }, { "fr": "trois" }, { "fr": "sept" } ],
+      "answer": 0,
+      "explain": "Le livre en compte cinq (le professeur en détaille six, en citant à part le relatif)."
+    },
+    {
+      "id": "ajroumiya.l18.quiz#8",
+      "type": "true_false",
+      "statement": { "fr": "Le livre appelle le démonstratif {ar|الِاسْمُ الْمُبْهَمُ}, « le nom vague »." },
+      "answer": true,
+      "explain": "C'est le troisième des cinq : {ar|نَحْوُ هٰذَا وَهٰذِهِ وَهٰؤُلَاءِ}."
+    },
+    {
+      "id": "ajroumiya.l18.quiz#9",
+      "type": "question",
+      "prompt": { "fr": "Quelle lettre sert à choisir entre deux choses ?" },
+      "choices": [ { "ar": "أَوْ" }, { "ar": "ثُمَّ" }, { "ar": "بَلْ" } ],
+      "answer": 0,
+      "explain": "{ar|أَوْ} sert au choix entre deux choses ({ar|لِلتَّخْيِيرِ بَيْنَ أَمْرَيْنِ})."
+    },
+    {
+      "id": "ajroumiya.l18.quiz#10",
+      "type": "spot",
+      "instruction": "Touche le mot coordonné.",
+      "instructionAr": "عَيِّنِ الْمَعْطُوفَ.",
+      "words": ["رَأَيْتُ", "زَيْدًا", "ثُمَّ", "عَمْرًا"],
+      "answers": [3],
+      "fr": "J'ai vu Zayd puis ʿAmr.",
+      "explain": "{ar|عَمْرًا} est relié à {ar|زَيْدًا} par {ar|ثُمَّ} : c'est le mot coordonné, à l'accusatif comme lui."
+    },
+    {
+      "id": "ajroumiya.l18.quiz#11",
+      "type": "order",
+      "fr": "Je suis passé près de Zayd et de ʿAmr.",
+      "answers": [["مَرَرْتُ", "بِزَيْدٍ", "وَعَمْرٍو"]],
+      "punctuation": ".",
+      "explain": "{ar|وَعَمْرٍو} est coordonné à {ar|زَيْدٍ} : génitif."
+    },
+    {
+      "id": "ajroumiya.l18.quiz#12",
+      "type": "analysis",
+      "words": ["جَاءَ", "زَيْدٌ", "لَا", "عَمْرٌو"],
+      "fr": "Zayd est venu, pas ʿAmr.",
+      "targets": [
+        {
+          "word": 3,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَعْطُوفٌ عَلَى زَيْدٍ", "fr": "coordonné à Zayd" },
+                { "ar": "نَعْتٌ", "fr": "adjectif" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|عَمْرٌو} : coordonné à {ar|زَيْدٍ}, au nominatif ; la marque de son nominatif est la damma apparente."
+        }
+      ],
+      "explain": "Le mot coordonné prend le cas de {ar|زَيْدٌ} : le nominatif."
+    },
+    {
+      "id": "ajroumiya.l18.quiz#13",
+      "type": "question",
+      "prompt": { "fr": "Quel cas prend le mot coordonné ?" },
+      "choices": [
+        { "fr": "le même cas que le mot auquel on coordonne" },
+        { "fr": "toujours le nominatif" },
+        { "fr": "le cas de la lettre de coordination" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur : le mot coordonné suit le mot suivi en une seule chose, le cas."
+    },
+    {
+      "id": "ajroumiya.l18.quiz#14",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd n'est pas venu, mais ʿAmr [est venu].",
+      "answers": ["مَا جَاءَ زَيْدٌ لٰكِنْ عَمْرٌو"],
+      "explain": "Après la négation {ar|مَا}, {ar|لٰكِنْ} donne à {ar|عَمْرٌو} le contraire.",
+      "instruction": "Écris la phrase avec {ar|لٰكِنْ}."
+    }
+  ]
+}

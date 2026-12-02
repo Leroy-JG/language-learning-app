@@ -1,0 +1,124 @@
+{
+  "id": "ajroumiya.l18.grammar-7",
+  "type": "grammar",
+  "title": "Le nom indéfini",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    { "id": "ajroumiya.l18.grammar-7#1", "type": "present", "item": "p:nakira-matn" },
+    {
+      "id": "ajroumiya.l18.grammar-7#2",
+      "type": "tip",
+      "title": "L'indéfini : la définition et le signe",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "النَّكِرَةُ: مَا لَا يَدُلُّ عَلَى شَيْءٍ مُعَيَّنٍ، بَلْ يَصِحُّ إِطْلَاقُهُ عَلَى كُلِّ وَاحِدٍ مِنْ جِنْسِهِ عَلَى سَبِيلِ الْبَدَلِ.",
+          "fr": "L'indéfini est ce qui n'indique pas une chose précise, mais qui peut se dire de chacun des individus de son espèce, l'un ou l'autre."
+        },
+        {
+          "type": "resume",
+          "ar": "وَعَلَامَةُ النَّكِرَةِ أَنْ يَصِحَّ دُخُولُ أَلْ عَلَيْهِ وَتُؤَثِّرَ فِيهَا التَّعْرِيفَ.",
+          "fr": "Le signe de l'indéfini : l'article peut s'y ajouter et lui donner le défini."
+        },
+        {
+          "type": "compare",
+          "title": "On ajoute l'article",
+          "rows": [
+            { "from": { "ar": "رَجُلٌ", "fr": "un homme" }, "to": { "ar": "الرَّجُلُ", "fr": "l'homme" } },
+            { "from": { "ar": "بَيْتٌ", "fr": "une maison" }, "to": { "ar": "الْبَيْتُ", "fr": "la maison" } },
+            { "from": { "ar": "كِتَابٌ", "fr": "un livre" }, "to": { "ar": "الْكِتَابُ", "fr": "le livre" } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l18.grammar-7#3",
+      "type": "sort",
+      "categories": [ { "fr": "indéfini" }, { "fr": "défini" } ],
+      "cards": [
+        { "ar": "رَجُلٌ", "category": 0 },
+        { "ar": "كِتَابٌ", "category": 0 },
+        { "ar": "بَيْتٌ", "category": 0 },
+        { "ar": "الْبَيْتُ", "category": 1 },
+        { "ar": "زَيْدٌ", "category": 1 },
+        { "ar": "هٰذَا", "category": 1 }
+      ],
+      "instruction": "Range chaque nom : indéfini ou défini.",
+      "explain": "Les noms qui peuvent recevoir l'article et devenir définis ({ar|رَجُلٌ}, {ar|كِتَابٌ}, {ar|بَيْتٌ}) sont indéfinis. {ar|الْبَيْتُ} a déjà l'article, {ar|زَيْدٌ} est un nom propre et {ar|هٰذَا} un démonstratif."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-7#4",
+      "type": "question",
+      "prompt": { "fr": "Quel est le signe de l'indéfini, d'après le livre ?" },
+      "choices": [
+        { "fr": "l'article peut s'y ajouter et le rend défini" },
+        { "fr": "il porte toujours la damma" },
+        { "fr": "il est toujours au nominatif" }
+      ],
+      "answer": 0,
+      "explain": "Le livre dit : tout nom auquel l'alif et le lām peuvent s'ajouter, comme {ar|رَجُلٌ} qui devient {ar|الرَّجُلُ}. Le cas du nom n'a rien à voir."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-7#5",
+      "type": "tip",
+      "title": "L'adjectif suit le défini et l'indéfini",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Le mot décrit", "L'adjectif", "La phrase"],
+          "rows": [
+            ["indéfini : {ar|رَجُلٌ}", "indéfini : {ar|كَرِيمٌ}", "{ar|جَاءَ رَجُلٌ كَرِيمٌ}"],
+            [
+              "défini par l'article : {ar|الرَّجُلُ}",
+              "défini par l'article : {ar|الْكَرِيمُ}",
+              "{ar|جَاءَ الرَّجُلُ الْكَرِيمُ}"
+            ],
+            [
+              "défini, un nom propre : {ar|زَيْدٌ}",
+              "défini par l'article : {ar|الْكَرِيمُ}",
+              "{ar|جَاءَ زَيْدٌ الْكَرِيمُ}"
+            ]
+          ]
+        },
+        { "type": "note", "tone": "info", "text": "Un nom propre est défini : son adjectif prend donc l'article." }
+      ]
+    },
+    {
+      "id": "ajroumiya.l18.grammar-7#6",
+      "type": "fill_gap",
+      "sentence": "جَاءَ رَجُلٌ {0}.",
+      "fr": "Un homme généreux est venu.",
+      "gaps": [ { "answers": ["كَرِيمٌ"] } ],
+      "options": ["كَرِيمٌ", "الْكَرِيمُ", "كَرِيمَةٌ"],
+      "explain": "Le mot décrit est indéfini : l'adjectif l'est aussi, sans article. {ar|الْكَرِيمُ} serait défini ; {ar|كَرِيمَةٌ} est un féminin."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-7#7",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|جَاءَ رَجُلٌ الْكَرِيمُ}, qu'est-ce qui ne va pas ?" },
+      "choices": [
+        { "fr": "le défini : {ar|رَجُلٌ} est indéfini et {ar|الْكَرِيمُ} est défini" },
+        { "fr": "le genre : l'un est féminin" },
+        { "fr": "le cas : l'un n'est pas au nominatif" }
+      ],
+      "answer": 0,
+      "explain": "L'adjectif doit être indéfini comme le mot décrit : {ar|جَاءَ رَجُلٌ كَرِيمٌ}. Le genre et le cas vont ici ensemble."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-7#8",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|جَاءَ زَيْدٌ الْكَرِيمُ}, l'adjectif a l'article parce que {ar|زَيْدٌ} est défini." },
+      "answer": true,
+      "explain": "Un nom propre est défini : son adjectif doit l'être aussi, et il le devient par l'article."
+    },
+    {
+      "id": "ajroumiya.l18.grammar-7#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai vu l'homme généreux.",
+      "answers": ["رَأَيْتُ الرَّجُلَ الْكَرِيمَ"],
+      "explain": "{ar|الرَّجُلَ} (accusatif, défini) + l'adjectif {ar|الْكَرِيمَ} (accusatif, défini)."
+    }
+  ]
+}
