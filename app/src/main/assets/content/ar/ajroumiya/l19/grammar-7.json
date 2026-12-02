@@ -1,0 +1,163 @@
+{
+  "id": "ajroumiya.l19.grammar-7",
+  "type": "grammar",
+  "title": "Le substitutif",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l19.grammar-7#1",
+      "type": "tip",
+      "title": "Un nom à la place d'un nom",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre passe au quatrième suiveur : le substitutif, {ar|الْبَدَلُ}. Tu l'as déjà rencontré au tome 1, après un démonstratif. Le livre le définit par ce qui se passe quand on remplace un mot par un autre :"
+        },
+        {
+          "type": "resume",
+          "ar": "الْبَدَلُ: إِذَا أُبْدِلَ اسْمٌ مِنِ اسْمٍ أَوْ فِعْلٌ مِنْ فِعْلٍ تَبِعَهُ فِي جَمِيعِ إِعْرَابِهِ.",
+          "fr": "Le substitutif : quand un nom prend la place d'un nom, ou un verbe celle d'un verbe, il le suit dans tout son iʿrāb."
+        },
+        {
+          "type": "breakdown",
+          "ar": "جَاءَ زَيْدٌ أَبُوكَ",
+          "fr": "Zayd, ton père, est venu.",
+          "parts": [
+            { "ar": "جَاءَ", "fr": "il est venu" },
+            { "ar": "زَيْدٌ", "fr": "Zayd (le mot remplacé : {ar|الْمُبْدَلُ مِنْهُ})" },
+            { "ar": "أَبُوكَ", "fr": "ton père (le substitutif : {ar|الْبَدَلُ})" }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur le définit ainsi : c'est le suiveur **visé par le jugement**. Ici, ce qu'on veut dire, c'est que ton père est venu : {ar|زَيْدٌ} prépare le mot, {ar|أَبُوكَ} est celui qu'on vise."
+        },
+        {
+          "type": "note",
+          "text": "Entre le substitutif et le mot qu'il remplace, il n'y a **rien** : pas de lettre de coordination."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l19.grammar-7#2", "type": "present", "item": "p:badal-matn" },
+    { "id": "ajroumiya.l19.grammar-7#3", "type": "present", "item": "p:badal-tarif" },
+    {
+      "id": "ajroumiya.l19.grammar-7#4",
+      "type": "question",
+      "prompt": { "fr": "Qu'y a-t-il entre le substitutif et le mot qu'il remplace ?" },
+      "choices": [
+        { "fr": "rien : pas de lettre entre eux" },
+        { "fr": "une lettre de coordination comme {ar|وَ}" },
+        { "fr": "un verbe" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur dit {ar|بِلَا وَاسِطَةٍ} : sans intermédiaire. C'est ce qui le distingue du mot coordonné, qui a toujours une lettre."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-7#5",
+      "type": "tip",
+      "title": "Les quatre sortes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre compte quatre sortes de substitutif. Le professeur donne un exemple de chacune :"
+        },
+        {
+          "type": "table",
+          "header": ["La sorte", "L'exemple", "Le sens"],
+          "rows": [
+            ["{ar|بَدَلُ الْكُلِّ مِنَ الْكُلِّ}", "{ar|جَاءَ أَبُوكَ زَيْدٌ}", "Ton père, Zayd, est venu."],
+            [
+              "{ar|بَدَلُ الْبَعْضِ مِنَ الْكُلِّ}",
+              "{ar|قَرَأْتُ الدَّرْسَ نِصْفَهُ}",
+              "J'ai lu la leçon, sa moitié."
+            ],
+            ["{ar|بَدَلُ الِاشْتِمَالِ}", "{ar|يُعْجِبُنِي زَيْدٌ خُلُقُهُ}", "Zayd me plaît, son caractère."],
+            [
+              "{ar|بَدَلُ الْغَلَطِ}",
+              "{ar|جَاءَ زَيْدٌ عُمَرُ}",
+              "Zayd est venu, ʿUmar (on s'est trompé en disant Zayd)."
+            ]
+          ]
+        }
+      ]
+    },
+    { "id": "ajroumiya.l19.grammar-7#6", "type": "present", "item": "p:badal-aqsam-matn" },
+    {
+      "id": "ajroumiya.l19.grammar-7#7",
+      "type": "true_false",
+      "statement": { "fr": "Le livre compte quatre sortes de substitutif." },
+      "answer": true,
+      "explain": "Le tout pour le tout, la partie pour le tout, ce qui est contenu et l'erreur : {ar|وَهُوَ أَرْبَعَةُ أَقْسَامٍ}."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-7#8",
+      "type": "spot",
+      "instruction": "Touche le substitutif.",
+      "words": ["جَاءَ", "زَيْدٌ", "أَبُوكَ"],
+      "answers": [2],
+      "fr": "Zayd, ton père, est venu.",
+      "explain": "{ar|أَبُوكَ} vient juste après {ar|زَيْدٌ}, sans lettre entre eux : c'est le substitutif ; {ar|زَيْدٌ} est le mot remplacé."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-7#9",
+      "type": "fill_gap",
+      "sentence": "جَاءَ زَيْدٌ {0}.",
+      "fr": "Zayd, ton père, est venu.",
+      "gaps": [ { "answers": ["أَبُوكَ"] } ],
+      "options": ["أَبُوكَ", "أَبَاكَ", "أَبِيكَ"],
+      "explain": "Le substitutif suit le cas du mot remplacé : {ar|زَيْدٌ} est sujet, au nominatif. Le nominatif de {ar|أَب} (un des cinq noms) se fait avec le wāw : {ar|أَبُوكَ}."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-7#10",
+      "type": "analysis",
+      "words": ["جَاءَ", "زَيْدٌ", "أَبُوكَ"],
+      "fr": "Zayd, ton père, est venu.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "بَدَلٌ", "fr": "substitutif" },
+                { "ar": "تَوْكِيدٌ", "fr": "confirmation" },
+                { "ar": "نَعْتٌ", "fr": "adjectif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْوَاوُ", "fr": "le wāw" },
+                { "ar": "الْأَلِفُ", "fr": "l'alif" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            }
+          ],
+          "fr": "{ar|أَبُوكَ} : substitutif, au nominatif ; la marque de son nominatif est le wāw."
+        }
+      ],
+      "explain": "{ar|أَبُوكَ} suit {ar|زَيْدٌ} : il est au nominatif, et comme c'est l'un des cinq noms, sa marque est le wāw."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-7#11",
+      "type": "order",
+      "fr": "Zayd, ton père, est venu.",
+      "answers": [["جَاءَ", "زَيْدٌ", "أَبُوكَ"]],
+      "punctuation": ".",
+      "explain": "Le substitutif se met juste après le mot qu'il remplace."
+    }
+  ]
+}

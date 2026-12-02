@@ -1,0 +1,89 @@
+{
+  "id": "ajroumiya.l19.grammar-1",
+  "type": "grammar",
+  "title": "La confirmation",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l19.grammar-1#1",
+      "type": "tip",
+      "title": "Une phrase, un mot qu'on renforce",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre définit d'abord la confirmation par son rôle : c'est un suiveur. Il suit le mot qu'on veut renforcer, qui s'appelle le mot confirmé."
+        },
+        {
+          "type": "resume",
+          "ar": "التَّوْكِيدُ: تَابِعٌ لِلْمُؤَكَّدِ فِي رَفْعِهِ وَنَصْبِهِ وَخَفْضِهِ وَتَعْرِيفِهِ.",
+          "fr": "La confirmation est un suiveur du mot confirmé dans son nominatif, son accusatif, son génitif et son défini."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur la définit plus simplement, puis donne le premier exemple du livre :"
+        },
+        {
+          "type": "breakdown",
+          "ar": "جَاءَ الْقَوْمُ كُلُّهُمْ",
+          "fr": "Les gens sont venus, tous.",
+          "parts": [
+            { "ar": "جَاءَ", "fr": "il est venu" },
+            { "ar": "الْقَوْمُ", "fr": "les gens ({ar|الْمُؤَكَّدُ} : le mot confirmé)" },
+            { "ar": "كُلُّهُمْ", "fr": "eux tous ({ar|الْمُؤَكِّدُ} : le mot qui confirme)" }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Le livre ne cite que le défini (« son défini »). Tous les exemples du livre et du professeur sont des mots définis : {ar|الْقَوْمَ}, {ar|زَيْدًا}, {ar|الْحَاكِمَ}…"
+        }
+      ]
+    },
+    { "id": "ajroumiya.l19.grammar-1#2", "type": "present", "item": "p:tawkid-matn" },
+    { "id": "ajroumiya.l19.grammar-1#3", "type": "present", "item": "p:tawkid-tarif" },
+    {
+      "id": "ajroumiya.l19.grammar-1#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|جَاءَ الْقَوْمُ كُلُّهُمْ}, quel est le mot confirmé ?" },
+      "choices": [ { "ar": "الْقَوْمُ" }, { "ar": "كُلُّهُمْ" }, { "ar": "جَاءَ" } ],
+      "answer": 0,
+      "explain": "Le mot confirmé est celui qu'on renforce : {ar|الْقَوْمُ}. {ar|كُلُّهُمْ} est le mot qui confirme, et {ar|جَاءَ} est le verbe."
+    },
+    { "id": "ajroumiya.l19.grammar-1#5", "type": "present", "item": "w:muakkad" },
+    { "id": "ajroumiya.l19.grammar-1#6", "type": "present", "item": "w:muakkid" },
+    {
+      "id": "ajroumiya.l19.grammar-1#7",
+      "type": "true_false",
+      "statement": { "fr": "Le mot qui confirme prend le même cas que le mot confirmé." },
+      "answer": true,
+      "explain": "Le livre dit que la confirmation est un suiveur « dans son nominatif, son accusatif, son génitif » : elle prend le cas du mot qu'elle confirme."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-1#8",
+      "type": "spot",
+      "instruction": "Touche le mot qui confirme.",
+      "words": ["جَاءَ", "الْقَوْمُ", "كُلُّهُمْ"],
+      "answers": [2],
+      "fr": "Les gens sont venus, tous.",
+      "explain": "{ar|كُلُّهُمْ} renforce {ar|الْقَوْمُ} : c'est le mot qui confirme."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-1#9",
+      "type": "order",
+      "fr": "Les gens sont venus, tous.",
+      "answers": [["جَاءَ", "الْقَوْمُ", "كُلُّهُمْ"]],
+      "punctuation": ".",
+      "explain": "Le mot qui confirme se place juste après le mot confirmé : {ar|الْقَوْمُ كُلُّهُمْ}."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-1#10",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "جَاءَ الْقَوْمُ {0}.",
+      "answers": ["كُلُّهُمْ", "جَمِيعُهُمْ", "أَجْمَعُونَ", "كُلُّهُمْ أَجْمَعُونَ"],
+      "fr": "Les gens sont venus, tous.",
+      "hint": "Écris un mot qui confirme « les gens »",
+      "explain": "{ar|كُلُّهُمْ} est le mot du livre. D'autres mots conviennent aussi : tu vas les voir un peu plus loin."
+    }
+  ]
+}

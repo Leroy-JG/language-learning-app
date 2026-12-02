@@ -1,0 +1,214 @@
+{
+  "id": "ajroumiya.l19.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l19.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la définition du livre pour la confirmation ?" },
+      "choices": [
+        { "fr": "un suiveur du mot confirmé dans son cas et son défini" },
+        { "fr": "un mot qui prend la place d'un autre" },
+        { "fr": "une lettre qui relie deux mots" },
+        { "fr": "un mot qui décrit un nom" }
+      ],
+      "answer": 0,
+      "explain": "{ar|التَّوْكِيدُ: تَابِعٌ لِلْمُؤَكَّدِ فِي رَفْعِهِ وَنَصْبِهِ وَخَفْضِهِ وَتَعْرِيفِهِ}."
+    },
+    {
+      "id": "ajroumiya.l19.quiz#2",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|جَاءَ زَيْدٌ زَيْدٌ}, le second mot confirme le premier en le répétant." },
+      "answer": true,
+      "explain": "C'est une confirmation par le mot : on répète le mot tel quel."
+    },
+    {
+      "id": "ajroumiya.l19.quiz#3",
+      "type": "question",
+      "prompt": { "fr": "Quel mot n'est PAS un mot de confirmation de sens du livre ?" },
+      "choices": [ { "ar": "النَّفْسُ" }, { "ar": "أَكْتَعُ" }, { "ar": "الْيَدُ" }, { "ar": "كُلٌّ" } ],
+      "answer": 2,
+      "explain": "Le livre donne {ar|النَّفْسُ}, {ar|الْعَيْنُ}, {ar|كُلٌّ}, {ar|أَجْمَعُ}, {ar|أَكْتَعُ}, {ar|أَبْتَعُ} et {ar|أَبْصَعُ}. {ar|الْيَدُ} (la main) n'en fait pas partie."
+    },
+    {
+      "id": "ajroumiya.l19.quiz#4",
+      "type": "fill_gap",
+      "sentence": "رَأَيْتُ الطَّالِبَيْنِ {0}.",
+      "fr": "J'ai vu les deux étudiants eux-mêmes.",
+      "gaps": [ { "answers": ["أَنْفُسَهُمَا"] } ],
+      "options": ["أَنْفُسَهُمَا", "نَفْسَهُ", "أَنْفُسَهُمْ"],
+      "explain": "Pour un duel, le professeur met le pluriel {ar|أَنْفُسٌ} et le pronom du duel {ar|هُمَا}."
+    },
+    {
+      "id": "ajroumiya.l19.quiz#5",
+      "type": "analysis",
+      "words": ["جَاءَ", "الْقَوْمُ", "كُلُّهُمْ"],
+      "fr": "Les gens sont venus, tous.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "تَوْكِيدٌ", "fr": "confirmation" },
+                { "ar": "بَدَلٌ", "fr": "substitutif" },
+                { "ar": "نَعْتٌ", "fr": "adjectif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|كُلُّهُمْ} : confirmation, au nominatif ; la marque de son nominatif est la damma apparente."
+        }
+      ],
+      "explain": "{ar|الْقَوْمُ} est le sujet, au nominatif : {ar|كُلُّهُمْ} aussi, avec la damma."
+    },
+    {
+      "id": "ajroumiya.l19.quiz#6",
+      "type": "question",
+      "prompt": { "fr": "Quelle phrase contient un substitutif du tout pour le tout ?" },
+      "choices": [
+        { "ar": "ضَرَبْتُ زَيْدًا ابْنَكَ" },
+        { "ar": "ضَرَبْتُ زَيْدًا رَأْسَهُ" },
+        { "ar": "يُعْجِبُنِي زَيْدٌ عِلْمُهُ" }
+      ],
+      "answer": 0,
+      "explain": "Zayd et ton fils sont la même personne. {ar|رَأْسَهُ} est une partie de Zayd ; {ar|عِلْمُهُ} est une qualité."
+    },
+    {
+      "id": "ajroumiya.l19.quiz#7",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|أَكَلْتُ السَّمَكَةَ رَأْسَهَا}, de quelle sorte est {ar|رَأْسَهَا} ?" },
+      "choices": [
+        { "fr": "le substitutif d'une partie pour le tout" },
+        { "fr": "le substitutif du tout pour le tout" },
+        { "fr": "le substitutif de l'erreur" }
+      ],
+      "answer": 0,
+      "explain": "La tête est une partie du poisson, et le pronom {ar|هَا} revient à {ar|السَّمَكَةَ}."
+    },
+    {
+      "id": "ajroumiya.l19.quiz#8",
+      "type": "true_false",
+      "statement": { "fr": "Entre le substitutif et le mot qu'il remplace, il y a une lettre de coordination." },
+      "answer": false,
+      "explain": "Il n'y en a pas : le substitutif est visé par le jugement {ar|بِلَا وَاسِطَةٍ}."
+    },
+    {
+      "id": "ajroumiya.l19.quiz#9",
+      "type": "analysis",
+      "words": ["سَلَّمْتُ", "عَلَى", "زَيْدٍ", "أَبِيكَ"],
+      "fr": "J'ai salué Zayd, ton père.",
+      "targets": [
+        {
+          "word": 3,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "بَدَلٌ", "fr": "substitutif" },
+                { "ar": "تَوْكِيدٌ", "fr": "confirmation" },
+                { "ar": "نَعْتٌ", "fr": "adjectif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 2
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" },
+                { "ar": "الْيَاءُ", "fr": "le yā'" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            }
+          ],
+          "fr": "{ar|أَبِيكَ} : substitutif, au génitif ; la marque de son génitif est le yā'."
+        }
+      ],
+      "explain": "{ar|زَيْدٍ} est au génitif : son substitutif aussi. {ar|أَبِيكَ} est l'un des cinq noms : sa marque du génitif est le yā'."
+    },
+    {
+      "id": "ajroumiya.l19.quiz#10",
+      "type": "order",
+      "fr": "J'ai lu la leçon, sa moitié.",
+      "answers": [["قَرَأْتُ", "الدَّرْسَ", "نِصْفَهُ"]],
+      "punctuation": ".",
+      "explain": "Le substitutif suit le mot remplacé, au même cas (l'accusatif)."
+    },
+    {
+      "id": "ajroumiya.l19.quiz#11",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "نَفَعَنِي زَيْدٌ {0}.",
+      "answers": ["عِلْمُهُ"],
+      "fr": "Zayd, son savoir, m'a été utile.",
+      "hint": "Écris « son savoir »",
+      "explain": "{ar|عِلْمٌ} + le pronom {ar|هُ}, au nominatif comme {ar|زَيْدٌ}."
+    },
+    {
+      "id": "ajroumiya.l19.quiz#12",
+      "type": "question",
+      "prompt": { "fr": "Quelle phrase contient une confirmation ?" },
+      "choices": [ { "ar": "جَاءَ زَيْدٌ نَفْسُهُ" }, { "ar": "جَاءَ زَيْدٌ أَخُوكَ" }, { "ar": "جَاءَ زَيْدٌ الْكَرِيمُ" } ],
+      "answer": 0,
+      "explain": "{ar|نَفْسُهُ} est un mot de confirmation. {ar|أَخُوكَ} est un substitutif ; {ar|الْكَرِيمُ} est un adjectif."
+    },
+    {
+      "id": "ajroumiya.l19.quiz#13",
+      "type": "true_false",
+      "statement": { "fr": "Un verbe peut être un substitutif : il prend alors l'iʿrāb du verbe qu'il remplace." },
+      "answer": true,
+      "explain": "Le livre dit {ar|أَوْ فِعْلٌ مِنْ فِعْلٍ} ; le professeur cite {ar|يُذَبِّحُونَ}, qui remplace {ar|يَسُومُونَكُمْ}."
+    },
+    {
+      "id": "ajroumiya.l19.quiz#14",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les étudiants sont venus, tous.",
+      "answers": [
+        "جَاءَ الطُّلَّابُ كُلُّهُمْ",
+        "جَاءَ الطُّلَّابُ جَمِيعُهُمْ",
+        "جَاءَ الطُّلَّابُ أَجْمَعُونَ",
+        "جَاءَ الطُّلَّابُ كُلُّهُمْ أَجْمَعُونَ"
+      ],
+      "explain": "Plusieurs réponses conviennent : {ar|كُلُّهُمْ}, {ar|جَمِيعُهُمْ}, {ar|أَجْمَعُونَ}.",
+      "instruction": "Écris la phrase en commençant par le verbe."
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "id": "ajroumiya.l19.practice-1",
+  "type": "grammar",
+  "title": "La confirmation : tout ensemble",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l19.practice-1#1",
+      "type": "sort",
+      "categories": [
+        { "fr": "{ar|نَفْسٌ} ou {ar|عَيْنٌ}" },
+        { "fr": "{ar|كُلٌّ} ou {ar|جَمِيعٌ}" },
+        { "fr": "{ar|أَجْمَعُ} et ses formes" }
+      ],
+      "cards": [
+        { "ar": "رَأَيْتُ زَيْدًا نَفْسَهُ", "category": 0 },
+        { "ar": "رَأَيْتُ الْقَوْمَ أَعْيُنَهُمْ", "category": 0 },
+        { "ar": "جَاءَ الطُّلَّابُ كُلُّهُمْ", "category": 1 },
+        { "ar": "رَأَيْتُ الْجَيْشَ جَمِيعَهُ", "category": 1 },
+        { "ar": "جَاءَ الْقَوْمُ أَجْمَعُونَ", "category": 2 },
+        { "ar": "جَاءَتِ النِّسَاءُ جُمَعُ", "category": 2 }
+      ],
+      "instruction": "Range chaque phrase selon le mot qui confirme.",
+      "explain": "{ar|نَفْسٌ} et {ar|عَيْنٌ} écartent le doute du terme annexé ; {ar|كُلٌّ} et {ar|جَمِيعٌ} celui du « pas tous » ; {ar|أَجْمَعُ} vient en général après {ar|كُلٌّ} et change avec le genre et le nombre."
+    },
+    {
+      "id": "ajroumiya.l19.practice-1#2",
+      "type": "question",
+      "prompt": { "fr": "Quelle sorte de confirmation est {ar|كَلَّا سَوْفَ تَعْلَمُونَ ثُمَّ كَلَّا سَوْفَ تَعْلَمُونَ} ?" },
+      "choices": [ { "fr": "la confirmation par le mot (on répète la phrase)" }, { "fr": "la confirmation de sens" } ],
+      "answer": 0,
+      "explain": "La seconde phrase répète la première : c'est une confirmation par le mot, d'une phrase entière."
+    },
+    {
+      "id": "ajroumiya.l19.practice-1#3",
+      "type": "sort",
+      "categories": [ { "fr": "par le mot" }, { "fr": "de sens" } ],
+      "cards": [
+        { "ar": "جَاءَ زَيْدٌ زَيْدٌ", "category": 0 },
+        { "ar": "الصَّلَاةَ الصَّلَاةَ", "category": 0 },
+        { "ar": "هٰذَا لَيْثٌ أَسَدٌ", "category": 0 },
+        { "ar": "رَأَيْتُ زَيْدًا نَفْسَهُ", "category": 1 },
+        { "ar": "جَاءَ الطُّلَّابُ كُلُّهُمْ", "category": 1 },
+        { "ar": "رَأَيْتُ الْقَوْمَ أَجْمَعِينَ", "category": 1 }
+      ],
+      "instruction": "Range chaque phrase selon la sorte de confirmation.",
+      "explain": "La confirmation par le mot répète un mot ou en dit un de même sens ; la confirmation de sens emploie un mot de la liste ({ar|نَفْسٌ}, {ar|كُلٌّ}, {ar|أَجْمَعُ}…)."
+    },
+    {
+      "id": "ajroumiya.l19.practice-1#4",
+      "type": "fill_gap",
+      "sentence": "جَاءَ الْجَيْشُ كُلُّهُ {0}.",
+      "fr": "L'armée est venue, tout entière.",
+      "gaps": [ { "answers": ["أَجْمَعُ"] } ],
+      "options": ["أَجْمَعُ", "جَمْعَاءُ", "أَجْمَعُونَ"],
+      "explain": "{ar|الْجَيْشُ} est un masculin singulier : {ar|أَجْمَعُ}. {ar|جَمْعَاءُ} est un féminin ; {ar|أَجْمَعُونَ} un pluriel."
+    },
+    {
+      "id": "ajroumiya.l19.practice-1#5",
+      "type": "analysis",
+      "words": ["رَأَيْتُ", "الْقَوْمَ", "كُلَّهُمْ"],
+      "fr": "J'ai vu les gens, tous.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "تَوْكِيدٌ", "fr": "confirmation" },
+                { "ar": "بَدَلٌ", "fr": "substitutif" },
+                { "ar": "نَعْتٌ", "fr": "adjectif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|كُلَّهُمْ} : confirmation, au accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "C'est l'exemple du livre. {ar|الْقَوْمَ} est à l'accusatif : {ar|كُلَّهُمْ} aussi, avec la fatha."
+    },
+    {
+      "id": "ajroumiya.l19.practice-1#6",
+      "type": "true_false",
+      "statement": { "fr": "Selon le professeur, {ar|أَكْتَعُ} s'emploie après {ar|أَجْمَعُ}." },
+      "answer": true,
+      "explain": "{ar|أَكْتَعُ}, {ar|أَبْتَعُ} et {ar|أَبْصَعُ} sont les suiveurs de {ar|أَجْمَعُ} : ils viennent après lui."
+    },
+    {
+      "id": "ajroumiya.l19.practice-1#7",
+      "type": "spot",
+      "instruction": "Touche les deux mots qui confirment.",
+      "words": ["جَاءَ", "الطُّلَّابُ", "كُلُّهُمْ", "أَجْمَعُونَ"],
+      "answers": [2, 3],
+      "fr": "Les étudiants sont venus, tous.",
+      "explain": "{ar|كُلُّهُمْ} et {ar|أَجْمَعُونَ} confirment {ar|الطُّلَّابُ}."
+    },
+    {
+      "id": "ajroumiya.l19.practice-1#8",
+      "type": "order",
+      "fr": "J'ai vu l'armée entière.",
+      "answers": [["رَأَيْتُ", "الْجَيْشَ", "كُلَّهُ"]],
+      "punctuation": ".",
+      "explain": "Le mot qui confirme suit le mot confirmé, au même cas : {ar|الْجَيْشَ كُلَّهُ}."
+    },
+    {
+      "id": "ajroumiya.l19.practice-1#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je suis passé près des gens, tous.",
+      "answers": [
+        "مَرَرْتُ بِالْقَوْمِ كُلِّهِمْ",
+        "مَرَرْتُ بِالْقَوْمِ جَمِيعِهِمْ",
+        "مَرَرْتُ بِالْقَوْمِ أَجْمَعِينَ",
+        "مَرَرْتُ بِالْقَوْمِ كُلِّهِمْ أَجْمَعِينَ"
+      ],
+      "explain": "Plusieurs réponses conviennent : {ar|كُلِّهِمْ}, {ar|جَمِيعِهِمْ}, {ar|أَجْمَعِينَ}. Au génitif, la marque est la kasra ; {ar|أَجْمَعِينَ} prend le yā'.",
+      "instruction": "Écris la phrase en commençant par « je suis passé »."
+    }
+  ]
+}

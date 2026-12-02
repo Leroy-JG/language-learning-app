@@ -1,0 +1,113 @@
+{
+  "id": "ajroumiya.l19.grammar-2",
+  "type": "grammar",
+  "title": "La confirmation par le mot",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l19.grammar-2#1",
+      "type": "tip",
+      "title": "Répéter le mot",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La première sorte de confirmation est **la confirmation par le mot** : on répète le premier mot, tel quel ou avec un mot de même sens, et ce mot peut être un nom, un verbe, une lettre ou une phrase entière."
+        },
+        {
+          "type": "resume",
+          "ar": "التَّوْكِيدُ اللَّفْظِيُّ: يَكُونُ بِتَكْرِيرِ اللَّفْظِ الْأَوَّلِ وَإِعَادَتِهِ بِعَيْنِهِ أَوْ بِمُرَادِفِهِ، سَوَاءٌ كَانَ اللَّفْظُ اسْمًا أَوْ فِعْلًا أَوْ حَرْفًا أَوْ جُمْلَةً.",
+          "fr": "La confirmation par le mot se fait en répétant le premier mot, en le redisant tel quel ou avec un mot de même sens, que ce mot soit un nom, un verbe, une lettre ou une phrase."
+        },
+        {
+          "type": "table",
+          "header": ["Ce qu'on répète", "L'exemple du professeur", "Le sens"],
+          "rows": [
+            ["un nom", "{ar|جَاءَ مُحَمَّدٌ مُحَمَّدٌ}", "Muḥammad est venu, Muḥammad."],
+            ["un verbe", "{ar|جَاءَ جَاءَ مُحَمَّدٌ}", "Il est venu, il est venu, Muḥammad."],
+            ["une lettre", "{ar|لَا لَا أُحِبُّ الْفُجَّارَ}", "Non, non, je n'aime pas les pervers."],
+            ["un mot de même sens", "{ar|هٰذَا لَيْثٌ أَسَدٌ}", "C'est un lion, un lion (deux mots pour « lion »)."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l19.grammar-2#2",
+      "type": "sort",
+      "categories": [ { "fr": "un nom" }, { "fr": "un verbe" }, { "fr": "une lettre" } ],
+      "cards": [
+        { "ar": "جَاءَ مُحَمَّدٌ مُحَمَّدٌ", "category": 0 },
+        { "ar": "الصَّلَاةَ الصَّلَاةَ", "category": 0 },
+        { "ar": "جَاءَ جَاءَ مُحَمَّدٌ", "category": 1 },
+        { "ar": "قَامَ قَامَ زَيْدٌ", "category": 1 },
+        { "ar": "لَا لَا أُحِبُّ الْفُجَّارَ", "category": 2 },
+        { "ar": "نَعَمْ نَعَمْ جَاءَ زَيْدٌ", "category": 2 }
+      ],
+      "instruction": "Range chaque phrase selon le mot qu'on répète.",
+      "explain": "On répète un nom ({ar|مُحَمَّدٌ}, {ar|الصَّلَاةَ}), un verbe ({ar|جَاءَ}, {ar|قَامَ}) ou une lettre ({ar|لَا}, {ar|نَعَمْ}). {ar|الصَّلَاةَ الصَّلَاةَ} veut dire « la prière, la prière ! »."
+    },
+    { "id": "ajroumiya.l19.grammar-2#3", "type": "present", "item": "w:tawkid-lafzi" },
+    {
+      "id": "ajroumiya.l19.grammar-2#4",
+      "type": "tip",
+      "title": "Répéter toute une phrase",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "On peut aussi répéter une phrase entière. Le professeur cite un verset de la sourate {ar|التَّكَاثُرُ} (Coran 102:3-4) :"
+        },
+        {
+          "type": "example",
+          "ar": "كَلَّا سَوْفَ تَعْلَمُونَ ثُمَّ كَلَّا سَوْفَ تَعْلَمُونَ",
+          "fr": "« Mais non ! Vous saurez bientôt ! (Encore une fois) ! Vous saurez bientôt ! »"
+        },
+        {
+          "type": "note",
+          "text": "La seconde phrase répète la première, avec {ar|ثُمَّ} entre les deux : c'est une confirmation par le mot, d'une phrase."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l19.grammar-2#5",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|هٰذَا لَيْثٌ أَسَدٌ}, on répète exactement le même mot." },
+      "answer": false,
+      "explain": "{ar|لَيْثٌ} et {ar|أَسَدٌ} sont deux mots différents, de même sens (tous deux « un lion ») : le livre dit « tel quel ou avec un mot de même sens »."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-2#6",
+      "type": "spot",
+      "instruction": "Touche le mot qui confirme (le second).",
+      "words": ["هٰذَا", "لَيْثٌ", "أَسَدٌ"],
+      "answers": [2],
+      "fr": "C'est un lion, un lion.",
+      "explain": "{ar|أَسَدٌ} vient après {ar|لَيْثٌ} et le renforce : c'est le mot qui confirme."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-2#7",
+      "type": "fill_gap",
+      "sentence": "جَاءَ مُحَمَّدٌ {0}.",
+      "fr": "Muḥammad est venu, Muḥammad.",
+      "gaps": [ { "answers": ["مُحَمَّدٌ"] } ],
+      "options": ["مُحَمَّدٌ", "مُحَمَّدًا", "أَحْمَدَ"],
+      "explain": "Le mot répété garde le cas du premier : {ar|مُحَمَّدٌ} est sujet, au nominatif. {ar|مُحَمَّدًا} est un accusatif ; {ar|أَحْمَدَ} est un autre nom."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-2#8",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "قَامَ زَيْدٌ {0}.",
+      "answers": ["زَيْدٌ"],
+      "fr": "Zayd s'est levé, Zayd.",
+      "hint": "Écris le mot qu'on répète"
+    },
+    {
+      "id": "ajroumiya.l19.grammar-2#9",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|الصَّلَاةَ الصَّلَاةَ}, le second mot est :" },
+      "choices": [ { "fr": "à l'accusatif, comme le premier" }, { "fr": "au nominatif" }, { "fr": "au génitif" } ],
+      "answer": 0,
+      "explain": "La confirmation suit le mot confirmé dans son cas : les deux mots sont à l'accusatif."
+    }
+  ]
+}

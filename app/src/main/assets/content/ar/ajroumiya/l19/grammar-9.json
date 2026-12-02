@@ -1,0 +1,220 @@
+{
+  "id": "ajroumiya.l19.grammar-9",
+  "type": "grammar",
+  "title": "La partie et ce qui est contenu",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l19.grammar-9#1",
+      "type": "tip",
+      "title": "Une partie du mot, un sens du mot",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Les deux sortes suivantes ont un point commun : le substitutif dit quelque chose **du mot remplacé**. Dans la seconde, il dit un sens ou une qualité qu'il contient."
+        },
+        {
+          "type": "table",
+          "header": ["La sorte", "L'exemple du professeur", "Le sens"],
+          "rows": [
+            ["{ar|بَدَلُ الْبَعْضِ مِنَ الْكُلِّ}", "{ar|ضَرَبْتُ زَيْدًا رَأْسَهُ}", "J'ai frappé Zayd, sa tête."],
+            [
+              "{ar|بَدَلُ الْبَعْضِ مِنَ الْكُلِّ}",
+              "{ar|أَكَلْتُ السَّمَكَةَ رَأْسَهَا}",
+              "J'ai mangé le poisson, sa tête."
+            ],
+            ["{ar|بَدَلُ الِاشْتِمَالِ}", "{ar|يُعْجِبُنِي زَيْدٌ قُوَّتُهُ}", "Zayd me plaît, sa force."],
+            [
+              "{ar|بَدَلُ الِاشْتِمَالِ}",
+              "{ar|اسْتَفَدْتُ مِنْ زَيْدٍ عِلْمِهِ}",
+              "J'ai profité de Zayd, de son savoir."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Dans les deux sortes, le substitutif est annexé à un pronom qui revient au mot remplacé ({ar|رَأْسَهُ}, {ar|قُوَّتُهُ}…) : le professeur dit qu'il le **faut**."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l19.grammar-9#2", "type": "present", "item": "w:badal-bad" },
+    { "id": "ajroumiya.l19.grammar-9#3", "type": "present", "item": "w:badal-ishtimal" },
+    {
+      "id": "ajroumiya.l19.grammar-9#4",
+      "type": "sort",
+      "categories": [ { "fr": "une partie du mot" }, { "fr": "un sens ou une qualité" } ],
+      "cards": [
+        { "ar": "ضَرَبْتُ زَيْدًا رَأْسَهُ", "category": 0 },
+        { "ar": "أَكَلْتُ السَّمَكَةَ رَأْسَهَا", "category": 0 },
+        { "ar": "قَرَأْتُ الدَّرْسَ نِصْفَهُ", "category": 0 },
+        { "ar": "يُعْجِبُنِي زَيْدٌ قُوَّتُهُ", "category": 1 },
+        { "ar": "يُعْجِبُنِي زَيْدٌ خُلُقُهُ", "category": 1 },
+        { "ar": "اسْتَفَدْتُ مِنْ زَيْدٍ عِلْمِهِ", "category": 1 }
+      ],
+      "instruction": "Range chaque phrase : le substitutif est une partie du mot remplacé, ou un sens ou une qualité de celui-ci.",
+      "explain": "La tête, le poisson, la moitié de la leçon sont des parties du mot remplacé. La force, le caractère, le savoir sont des qualités de la personne."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-9#5",
+      "type": "question",
+      "prompt": { "fr": "Selon le professeur, que doit porter le substitutif dans ces deux sortes ?" },
+      "choices": [
+        { "fr": "un pronom qui revient au mot remplacé" },
+        { "fr": "la lettre {ar|وَ}" },
+        { "fr": "l'article {ar|الْ}" }
+      ],
+      "answer": 0,
+      "explain": "{ar|رَأْسَهُ}, {ar|رَأْسَهَا}, {ar|قُوَّتُهُ}, {ar|عِلْمِهِ} portent tous un pronom collé qui revient au mot remplacé."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-9#6",
+      "type": "fill_gap",
+      "sentence": "ضَرَبْتُ زَيْدًا {0}.",
+      "fr": "J'ai frappé Zayd, sa tête.",
+      "gaps": [ { "answers": ["رَأْسَهُ"] } ],
+      "options": ["رَأْسَهُ", "رَأْسَهَا", "رَأْسَهُمْ"],
+      "explain": "Le pronom revient à {ar|زَيْدًا} (un homme, au singulier) : {ar|هُ}. {ar|هَا} reviendrait à une femme ; {ar|هُمْ} à plusieurs personnes."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-9#7",
+      "type": "fill_gap",
+      "sentence": "يُعْجِبُنِي زَيْدٌ {0}.",
+      "fr": "Zayd me plaît, son caractère.",
+      "gaps": [ { "answers": ["خُلُقُهُ"] } ],
+      "options": ["خُلُقُهُ", "خُلُقُهَا", "خُلُقُهُمْ"],
+      "explain": "Le pronom revient à {ar|زَيْدٌ}, un homme : {ar|هُ}. Le substitutif est au nominatif comme {ar|زَيْدٌ}."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-9#8",
+      "type": "tip",
+      "title": "Deux versets",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur cite deux versets. Dans le premier, {ar|بَعْضَهُمْ} est le substitutif de {ar|النَّاسَ} : une partie des hommes ; il porte le pronom {ar|هُمْ}, qui revient à {ar|النَّاسَ}."
+        },
+        {
+          "type": "example",
+          "ar": "وَلَوْلَا دَفْعُ اللَّهِ النَّاسَ بَعْضَهُمْ بِبَعْضٍ",
+          "fr": "« Et si Allah ne neutralisait pas une partie des hommes par une autre » (Coran 2:251)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Dans le second, {ar|قِتَالٍ} est le substitutif de {ar|الشَّهْرِ} : le combat est quelque chose que le mois contient ; il porte {ar|فِيهِ}, qui revient au mois. Il est au génitif, comme {ar|الشَّهْرِ}."
+        },
+        {
+          "type": "example",
+          "ar": "يَسْأَلُونَكَ عَنِ الشَّهْرِ الْحَرَامِ قِتَالٍ فِيهِ",
+          "fr": "« Ils t'interrogent sur le fait de faire la guerre pendant les mois sacrés. » (Coran 2:217)"
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l19.grammar-9#9",
+      "type": "analysis",
+      "words": ["ضَرَبْتُ", "زَيْدًا", "رَأْسَهُ"],
+      "fr": "J'ai frappé Zayd, sa tête.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "بَدَلٌ", "fr": "substitutif" },
+                { "ar": "تَوْكِيدٌ", "fr": "confirmation" },
+                { "ar": "نَعْتٌ", "fr": "adjectif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|رَأْسَهُ} : substitutif, au accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "{ar|زَيْدًا} est à l'accusatif : son substitutif {ar|رَأْسَهُ} aussi, avec la fatha."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-9#10",
+      "type": "analysis",
+      "words": ["يُعْجِبُنِي", "زَيْدٌ", "قُوَّتُهُ"],
+      "fr": "Zayd me plaît, sa force.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "بَدَلٌ", "fr": "substitutif" },
+                { "ar": "تَوْكِيدٌ", "fr": "confirmation" },
+                { "ar": "نَعْتٌ", "fr": "adjectif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|قُوَّتُهُ} : substitutif, au nominatif ; la marque de son nominatif est la damma apparente."
+        }
+      ],
+      "explain": "{ar|زَيْدٌ} est le sujet, au nominatif : son substitutif {ar|قُوَّتُهُ} aussi, avec la damma."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-9#11",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "ضَرَبْتُ زَيْدًا {0}.",
+      "answers": ["رَأْسَهُ"],
+      "fr": "J'ai frappé Zayd, sa tête.",
+      "hint": "Écris « sa tête »",
+      "explain": "{ar|رَأْسٌ} + le pronom {ar|هُ}, à l'accusatif : {ar|رَأْسَهُ}."
+    }
+  ]
+}

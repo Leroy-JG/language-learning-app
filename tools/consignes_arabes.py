@@ -427,6 +427,10 @@ CONSIGNES = {
     "Touche le nom défini.": "عَيِّنِ الْمَعْرِفَةَ.",
     "Touche la lettre de coordination.": "عَيِّنْ حَرْفَ الْعَطْفِ.",
     "Touche le pronom qui revient sur le relatif.": "عَيِّنِ الْعَائِدَ.",
+    # ---- chapitre 19 d'ajroumiya (la confirmation et le substitutif)
+    "Touche le mot qui confirme.": "عَيِّنِ الْمُؤَكِّدَ.",
+    "Touche le mot confirmé.": "عَيِّنِ الْمُؤَكَّدَ.",
+    "Touche le substitutif.": "عَيِّنِ الْبَدَلَ.",
 }
 
 # Une consigne dont le terme arabe n'est enseigné qu'à partir d'un chapitre n'est écrite qu'à partir de celui-ci.

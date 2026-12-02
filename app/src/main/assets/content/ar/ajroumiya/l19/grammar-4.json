@@ -1,0 +1,165 @@
+{
+  "id": "ajroumiya.l19.grammar-4",
+  "type": "grammar",
+  "title": "Soi-même : nafs et ʿayn",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l19.grammar-4#1",
+      "type": "tip",
+      "title": "Lui-même, elle-même",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Selon le professeur, {ar|نَفْسٌ} et {ar|عَيْنٌ} écartent le doute du terme annexé : on a vu le dirigeant **lui-même**, pas son armée. Ici, {ar|نَفْسٌ} (l'âme) et {ar|عَيْنٌ} (l'œil) veulent dire « soi-même »."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ils sont toujours annexés à un pronom qui revient au mot confirmé, et ils s'accordent avec lui :"
+        },
+        {
+          "type": "table",
+          "header": ["Le mot confirmé", "Avec {ar|نَفْسٌ}", "Avec {ar|عَيْنٌ}"],
+          "rows": [
+            ["un homme, au singulier", "{ar|رَأَيْتُ زَيْدًا نَفْسَهُ}", "{ar|رَأَيْتُ زَيْدًا عَيْنَهُ}"],
+            ["une femme, au singulier", "{ar|رَأَيْتُ زَيْنَبَ نَفْسَهَا}", "{ar|رَأَيْتُ زَيْنَبَ عَيْنَهَا}"],
+            [
+              "deux personnes (un duel)",
+              "{ar|رَأَيْتُ الطَّالِبَيْنِ أَنْفُسَهُمَا}",
+              "{ar|رَأَيْتُ الطَّالِبَيْنِ أَعْيُنَهُمَا}"
+            ],
+            ["plusieurs personnes", "{ar|رَأَيْتُ الْقَوْمَ أَنْفُسَهُمْ}", "{ar|رَأَيْتُ الْقَوْمَ أَعْيُنَهُمْ}"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Remarque : pour un duel, le professeur met le **pluriel** ({ar|أَنْفُسٌ}, {ar|أَعْيُنٌ}) et le pronom du duel ({ar|هُمَا}). Les phrases veulent dire « J'ai vu Zayd lui-même », « J'ai vu Zaynab elle-même », « J'ai vu les deux étudiants eux-mêmes », « J'ai vu les gens eux-mêmes »."
+        },
+        {
+          "type": "note",
+          "text": "Un même mot peut avoir deux sens : {ar|ضَرَبْتُ زَيْدًا عَيْنَهُ} pourrait aussi se lire « j'ai frappé Zayd, son œil » (un autre suiveur, le substitutif, que tu verras plus loin). C'est le sens qui décide."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l19.grammar-4#2",
+      "type": "fill_gap",
+      "sentence": "رَأَيْتُ زَيْنَبَ {0}.",
+      "fr": "J'ai vu Zaynab elle-même.",
+      "gaps": [ { "answers": ["نَفْسَهَا"] } ],
+      "options": ["نَفْسَهَا", "نَفْسَهُ", "أَنْفُسَهُمْ"],
+      "instruction": "Complète avec {ar|نَفْسٌ}.",
+      "explain": "{ar|زَيْنَبَ} est une femme, au singulier : le pronom est {ar|هَا}. {ar|نَفْسَهُ} irait pour un homme ; {ar|أَنْفُسَهُمْ} pour plusieurs personnes."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-4#3",
+      "type": "fill_gap",
+      "sentence": "رَأَيْتُ الْقَوْمَ {0}.",
+      "fr": "J'ai vu les gens eux-mêmes.",
+      "gaps": [ { "answers": ["أَنْفُسَهُمْ"] } ],
+      "options": ["أَنْفُسَهُمْ", "أَنْفُسَهُنَّ", "نَفْسَهَا"],
+      "instruction": "Complète avec le pluriel de {ar|نَفْسٌ}.",
+      "explain": "Pour plusieurs hommes, on met le pluriel {ar|أَنْفُسٌ} et le pronom {ar|هُمْ}. {ar|أَنْفُسَهُنَّ} serait pour des femmes ; {ar|نَفْسَهَا} pour une seule femme."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-4#4",
+      "type": "sort",
+      "categories": [ { "fr": "une seule personne" }, { "fr": "deux personnes" }, { "fr": "plusieurs personnes" } ],
+      "cards": [
+        { "ar": "رَأَيْتُ زَيْدًا نَفْسَهُ", "category": 0 },
+        { "ar": "رَأَيْتُ زَيْنَبَ عَيْنَهَا", "category": 0 },
+        { "ar": "رَأَيْتُ الطَّالِبَيْنِ أَنْفُسَهُمَا", "category": 1 },
+        { "ar": "رَأَيْتُ الطَّالِبَيْنِ أَعْيُنَهُمَا", "category": 1 },
+        { "ar": "رَأَيْتُ الْقَوْمَ أَنْفُسَهُمْ", "category": 2 },
+        { "ar": "رَأَيْتُ الْقَوْمَ أَعْيُنَهُمْ", "category": 2 }
+      ],
+      "instruction": "Range chaque phrase selon le mot confirmé : une seule personne, deux personnes ou plusieurs.",
+      "explain": "Le pronom collé dit le nombre : {ar|هُ} et {ar|هَا} pour une seule personne, {ar|هُمَا} pour deux, {ar|هُمْ} pour plusieurs."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-4#5",
+      "type": "true_false",
+      "statement": {
+        "fr": "Pour confirmer un duel, le professeur met {ar|أَنْفُسٌ} au pluriel et le pronom {ar|هُمَا} au duel."
+      },
+      "answer": true,
+      "explain": "C'est son exemple : {ar|رَأَيْتُ الطَّالِبَيْنِ أَنْفُسَهُمَا}."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-4#6",
+      "type": "spot",
+      "instruction": "Touche le mot confirmé.",
+      "words": ["رَأَيْتُ", "الطَّالِبَيْنِ", "أَنْفُسَهُمَا"],
+      "answers": [1],
+      "fr": "J'ai vu les deux étudiants eux-mêmes.",
+      "explain": "Le mot confirmé est {ar|الطَّالِبَيْنِ} ; {ar|أَنْفُسَهُمَا} le renforce."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-4#7",
+      "type": "analysis",
+      "words": ["رَأَيْتُ", "زَيْدًا", "نَفْسَهُ"],
+      "fr": "J'ai vu Zayd lui-même.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "تَوْكِيدٌ", "fr": "confirmation" },
+                { "ar": "بَدَلٌ", "fr": "substitutif" },
+                { "ar": "نَعْتٌ", "fr": "adjectif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|نَفْسَهُ} : confirmation, au accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "{ar|زَيْدًا} est à l'accusatif (complément d'objet) : le mot qui le confirme aussi, avec la fatha."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-4#8",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "رَأَيْتُ زَيْدًا {0}.",
+      "answers": ["نَفْسَهُ", "عَيْنَهُ"],
+      "fr": "J'ai vu Zayd lui-même.",
+      "hint": "Écris un mot de confirmation, avec son pronom",
+      "explain": "{ar|نَفْسَهُ} et {ar|عَيْنَهُ} conviennent tous les deux."
+    },
+    {
+      "id": "ajroumiya.l19.grammar-4#9",
+      "type": "order",
+      "fr": "J'ai vu Zaynab elle-même.",
+      "answers": [["رَأَيْتُ", "زَيْنَبَ", "نَفْسَهَا"]],
+      "punctuation": ".",
+      "explain": "Le mot qui confirme suit {ar|زَيْنَبَ}, au même cas : l'accusatif."
+    }
+  ]
+}
