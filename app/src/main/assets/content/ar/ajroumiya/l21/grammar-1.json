@@ -57,14 +57,14 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Le professeur donne une épreuve : pour savoir si un nom est un adverbe, on essaie de mettre {ar|فِي} (« dans ») devant lui. Si le sens de la phrase ne change pas, c'est un adverbe. Si le sens change, ce n'est pas un adverbe."
+          "text": "Le professeur donne une épreuve : pour savoir si un nom est un adverbe, on essaie de mettre {ar|فِي} (« dans ») devant lui. C'est un test de sens : si la phrase dit la même chose avec « dans », c'est un adverbe ; si le sens change, ce n'est pas un adverbe."
         },
         {
           "type": "compare",
           "rows": [
             {
-              "from": { "ar": "أَزُورُكَ صَبَاحًا", "fr": "Je te rendrai visite le matin." },
-              "to": { "ar": "أَزُورُكَ فِي صَبَاحٍ", "fr": "Je te rendrai visite un matin." },
+              "from": { "ar": "أَزُورُكَ صَبَاحًا", "fr": "Je te rendrai visite dans la matinée." },
+              "to": { "ar": "أَزُورُكَ فِي صَبَاحٍ", "fr": "Je te rendrai visite dans la matinée." },
               "label": "même sens : c'est un adverbe"
             },
             {
@@ -104,13 +104,13 @@
         { "fr": "parce qu'il dit où Zayd ira" }
       ],
       "answer": 0,
-      "explain": "Il indique le temps de l'action, et on pourrait dire « dans demain » sans changer le sens : c'est l'épreuve du professeur."
+      "explain": "Il indique le temps de l'action, et on peut mettre {ar|فِي} devant lui ({ar|فِي غَدٍ}) sans changer le sens : c'est l'épreuve du professeur."
     },
     {
       "id": "ajroumiya.l21.grammar-1#10",
       "type": "fill_gap",
       "sentence": "يَذْهَبُ زَيْدٌ {0}.",
-      "fr": "Zayd partira demain.",
+      "fr": "Zayd ira demain.",
       "gaps": [ { "answers": ["غَدًا"] } ],
       "options": ["غَدًا", "أَمْسِ", "كَثِيرًا"],
       "explain": "{ar|غَدًا} veut dire « demain ». {ar|أَمْسِ} veut dire « hier » et {ar|كَثِيرًا} « beaucoup »."
@@ -119,7 +119,7 @@
       "id": "ajroumiya.l21.grammar-1#11",
       "type": "order",
       "fr": "Je te rendrai visite demain.",
-      "answers": [["أَزُورُكَ", "غَدًا"]],
+      "answers": [["أَزُورُكَ", "غَدًا"], ["غَدًا", "أَزُورُكَ"]],
       "punctuation": ".",
       "explain": "Le verbe avec son pronom collé, puis l'adverbe de temps."
     }

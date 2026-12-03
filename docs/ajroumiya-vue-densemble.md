@@ -69,7 +69,7 @@ Les chapitres de révision de bloc (`label` « Révision N », sans carte, `numb
 | 19 | `l19` | La confirmation et le substitutif (`التَّوْكِيدُ وَالْبَدَلُ`) | leçons 34 et 35 | **N** |
 | — | `r02` | **Révision 2** : Revoir le nominatif et ce qui le suit | — | R |
 | 20 | `l20` | Les mots à l'accusatif, le complément d'objet et le complément absolu (`الْمَنْصُوبَاتُ : الْمَفْعُولُ بِهِ وَالْمَصْدَرُ`) | leçons 36 et 37 | R + A |
-| 21 | `l21` | L'adverbe de temps et de lieu, et l'état (`ظَرْفُ الزَّمَانِ وَالْمَكَانِ وَالْحَالُ`) | leçons 38 et 39 | R + **N** (listes) |
+| 21 | `l21` | L'adverbe de temps et de lieu, et l'état (`الظَّرْفُ وَالْحَالُ`) — **écrit** | leçons 38 et 39 | R + **N** (listes) |
 | 22 | `l22` | La précision et l'exception (`التَّمْيِيزُ وَالِاسْتِثْنَاءُ`) | leçons 40 et 41 | R |
 | 23 | `l23` | « Pas de… » (lā) et l'appel (`لَا النَّافِيَةُ لِلْجِنْسِ وَالْمُنَادَى`) | leçons 42 et 43 | R + **N** (cinq sortes d'appel) |
 | 24 | `l24` | Le complément de cause et le complément d'accompagnement (`الْمَفْعُولُ لِأَجْلِهِ وَالْمَفْعُولُ مَعَهُ`) | leçons 44 et 45 | R + **N** (`مَعَهُ` entier) |
@@ -249,7 +249,8 @@ Observé dans les PDF (même moule que « Introduction au sarf » : `docs/sarf1-
 | 19 | `l19` | **écrit** (14 activités plus un bilan de 14, 149 écrans ; 7 phrases `p:` (quatre passages du livre et trois formules du professeur) et 13 mots en cartes ; 12 écrans « analyse » ; aucun code nouveau ; 3 formules arabes ajoutées ; la confirmation (le matn, la définition, par le mot, de sens avec la liste du livre, `نَفْسٌ` et `عَيْنٌ`, `كُلٌّ` et `جَمِيعٌ`, `أَجْمَعُ` et ses suiveurs, la règle) et le substitutif (le matn, la définition, ses quatre sortes, la règle, le verbe substitutif) ; versets 102:3-4, 15:30, 1:6-7, 2:251, 2:217, 2:49) | `docs/sources-ajroumiya-lecon-19.md` |
 | Révision 2 | `r02` | à faire | |
 | 20 | `l20` | **écrit** (18 activités plus un bilan de 14, 182 écrans ; 13 phrases `p:` (huit passages du livre et cinq formules du professeur) et 3 mots en cartes ; 15 écrans « analyse » ; aucun code nouveau ; 16 formules arabes ajoutées ; les quinze accusatifs (le matn, le schéma onze plus quatre), le verbe transitif et intransitif, le complément d'objet (le matn, la définition, le nom explicite, le nom reconstitué et le pronom), les pronoms collés et isolés (les douze et les douze, les quatre familles, le nūn de protection, deux remarques), puis le nom d'action et le complément absolu (ses trois rôles, du même mot ou de même sens, les quatre substituts, le nom d'action à la place du verbe) ; versets 2:21, 1:5, 108:1, 12:101, 2:286, 3:45, 7:22, 8:26, 3:37, 14:37, 4:34, 6:102, 29:56, 2:172, 4:164, 76:23, 33:33, 66:8, 8:45, 24:4, 4:129, 2:83) | `docs/sources-ajroumiya-lecon-20.md` |
-| 21 à 24 | `l21` à `l24` | à faire | |
+| 21 | `l21` | **écrit** (15 activités plus un bilan de 15, 159 écrans ; 14 phrases `p:` (passages du livre et définitions du professeur) et 6 mots en cartes ; 14 écrans « analyse » ; aucun code nouveau ; 3 formules arabes ajoutées ; l'adverbe de temps (le matn, la définition, l'épreuve du « dans », les noms de temps, vague ou précis) et de lieu (le matn, les six directions et ce qui leur ressemble, les mesures, `عِنْدَ`, lieu vague ou précis, six adverbes invariables), puis l'état (la définition en cinq mots, les conditions, le propriétaire indéfini, l'état qui est une phrase et ses trois liens) ; versets 4:28, 4:43, 4:79, 6:126, 12:14, 12:16, 17:37) | `docs/sources-ajroumiya-lecon-21.md` |
+| 22 à 24 | `l22` à `l24` | à faire | |
 | Révision 3 | `r03` | à faire | |
 | 25 | `l25` | à faire | |
 | Examen final maison | `exam` | à faire | `docs/sources-quiz-ajroumiya.md` |
