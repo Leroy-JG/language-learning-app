@@ -1,0 +1,92 @@
+{
+  "id": "ajroumiya.l20.practice-1",
+  "type": "grammar",
+  "title": "Les pronoms : tout ensemble",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l20.practice-1#1",
+      "type": "sort",
+      "categories": [ { "fr": "le mot contient un pronom collé" }, { "fr": "le mot est un pronom isolé" } ],
+      "cards": [
+        { "ar": "ضَرَبَكُنَّ", "category": 0 },
+        { "ar": "ضَرَبَهُمَا", "category": 0 },
+        { "ar": "ضَرَبَنِي", "category": 0 },
+        { "ar": "إِيَّاهَا", "category": 1 },
+        { "ar": "إِيَّانَا", "category": 1 },
+        { "ar": "إِيَّاكُمْ", "category": 1 }
+      ],
+      "instruction": "Le pronom est-il collé ou isolé ?",
+      "instructionAr": "أَهٰذَا الضَّمِيرُ مُتَّصِلٌ أَمْ مُنْفَصِلٌ؟",
+      "explain": "{ar|ضَرَبَكُنَّ}, {ar|ضَرَبَهُمَا} et {ar|ضَرَبَنِي} ont un pronom écrit contre le verbe. {ar|إِيَّاهَا}, {ar|إِيَّانَا} et {ar|إِيَّاكُمْ} s'écrivent seuls."
+    },
+    {
+      "id": "ajroumiya.l20.practice-1#2",
+      "type": "question",
+      "prompt": { "fr": "Quelle phrase veut dire « C'est vous deux que j'ai frappés » ?" },
+      "choices": [
+        { "ar": "إِيَّاكُمَا ضَرَبْتُ" },
+        { "ar": "إِيَّاكُمْ ضَرَبْتُ" },
+        { "ar": "إِيَّاكُنَّ ضَرَبْتُ" },
+        { "ar": "إِيَّاهُمَا ضَرَبْتُ" }
+      ],
+      "answer": 0,
+      "explain": "« Vous deux » : {ar|كُمَا}. {ar|كُمْ} : des hommes ; {ar|كُنَّ} : des femmes ; {ar|هُمَا} : eux deux."
+    },
+    {
+      "id": "ajroumiya.l20.practice-1#3",
+      "type": "fill_gap",
+      "sentence": "مَا ضَرَبْتُ إِلَّا {0}.",
+      "fr": "Je n'ai frappé que lui.",
+      "gaps": [ { "answers": ["إِيَّاهُ"] } ],
+      "options": ["إِيَّاهُ", "إِيَّاهَا", "إِيَّاهُمْ"],
+      "explain": "Après {ar|إِلَّا}, le pronom est isolé. « Lui » : {ar|إِيَّاهُ}."
+    },
+    {
+      "id": "ajroumiya.l20.practice-1#4",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|ضَرَبْنَا زَيْدًا}, le {ar|نَا} est le sujet : « nous avons frappé Zayd »." },
+      "answer": true,
+      "explain": "Le {ar|ب} porte le sukūn : {ar|نَا} est le sujet. Dans {ar|ضَرَبَنَا زَيْدٌ}, au contraire, {ar|نَا} est le complément d'objet."
+    },
+    {
+      "id": "ajroumiya.l20.practice-1#5",
+      "type": "order",
+      "fr": "C'est lui que nous adorons.",
+      "answers": [["إِيَّاهُ", "نَعْبُدُ"]],
+      "punctuation": ".",
+      "explain": "Le pronom isolé complément d'objet passe devant le verbe."
+    },
+    {
+      "id": "ajroumiya.l20.practice-1#6",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|إِيَّاكِ ضَرَبْتُ}, que représente {ar|إِيَّاكِ} ?" },
+      "choices": [
+        { "fr": "le complément d'objet, avancé devant le verbe" },
+        { "fr": "le sujet du verbe" },
+        { "fr": "le nom de {ar|إِنَّ}" }
+      ],
+      "answer": 0,
+      "explain": "L'action tombe sur « toi » : {ar|إِيَّاكِ} est le complément d'objet. Il est avancé devant le verbe {ar|ضَرَبْتُ}, dont le sujet est le tāʾ."
+    },
+    {
+      "id": "ajroumiya.l20.practice-1#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd nous a frappés.",
+      "answers": ["ضَرَبَنَا زَيْدٌ", "زَيْدٌ ضَرَبَنَا"],
+      "explain": "Le complément d'objet est le pronom collé {ar|نَا}, le sujet {ar|زَيْدٌ} est au nominatif."
+    },
+    {
+      "id": "ajroumiya.l20.practice-1#8",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "{0} ضَرَبْتُ.",
+      "answers": ["إِيَّاهَا"],
+      "fr": "C'est elle que j'ai frappée.",
+      "hint": "Écris le pronom isolé « elle »",
+      "explain": "« Elle » : {ar|إِيَّاهَا}."
+    }
+  ]
+}

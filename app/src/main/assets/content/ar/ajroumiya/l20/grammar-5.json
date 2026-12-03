@@ -1,0 +1,119 @@
+{
+  "id": "ajroumiya.l20.grammar-5",
+  "type": "grammar",
+  "title": "Le pronom collé et le pronom isolé",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l20.grammar-5#1",
+      "type": "tip",
+      "title": "Deux sortes de pronoms",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre passe au pronom, la seconde sorte de complément d'objet : il est de deux sortes, le collé et l'isolé. Le professeur donne à chacun sa définition."
+        },
+        {
+          "type": "table",
+          "header": ["Le pronom", "Comment le reconnaître", "Exemples du professeur"],
+          "rows": [
+            [
+              "collé : {ar|الضَّمِيرُ الْمُتَّصِلُ}",
+              "on ne commence pas la phrase par lui, et il ne vient pas après {ar|إِلَّا} : il est toujours écrit contre un autre mot",
+              "{ar|ضَرَبْتُ}, {ar|ضَرَبَكَ}, {ar|كِتَابُكَ}"
+            ],
+            [
+              "isolé : {ar|الضَّمِيرُ الْمُنْفَصِلُ}",
+              "on commence la phrase par lui, et il peut venir après {ar|إِلَّا}",
+              "{ar|أَنَا فِي الْفَصْلِ}, {ar|أَنْتُمْ قَائِمُونَ}, {ar|إِيَّاكَ أَضْرِبُ}, {ar|مَا ضَرَبَ زَيْدٌ إِلَّا إِيَّاكَ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Tu as déjà fait ces deux épreuves au tome 4 (chapitre 10). Le livre dit {ar|الْمُضْمَرُ} et le professeur {ar|الضَّمِيرُ} : ce sont deux mots pour la même chose, le pronom."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l20.grammar-5#2", "type": "present", "item": "p:mudmar-qismani-matn" },
+    {
+      "id": "ajroumiya.l20.grammar-5#3",
+      "type": "question",
+      "prompt": { "fr": "Quel pronom a-t-on le droit de placer après {ar|إِلَّا} ?" },
+      "choices": [ { "fr": "le pronom isolé" }, { "fr": "le pronom collé" } ],
+      "answer": 0,
+      "explain": "Un pronom collé s'attache à un mot et ne vient jamais après {ar|إِلَّا}. Un pronom isolé le peut : {ar|مَا ضَرَبَ زَيْدٌ إِلَّا إِيَّاكَ}."
+    },
+    { "id": "ajroumiya.l20.grammar-5#4", "type": "present", "item": "p:muttasil-tarif" },
+    { "id": "ajroumiya.l20.grammar-5#5", "type": "present", "item": "p:munfasil-tarif" },
+    {
+      "id": "ajroumiya.l20.grammar-5#6",
+      "type": "sort",
+      "categories": [ { "fr": "contient un pronom collé" }, { "fr": "est un pronom isolé" } ],
+      "cards": [
+        { "ar": "كِتَابُكَ", "category": 0 },
+        { "ar": "ضَرَبْتُ", "category": 0 },
+        { "ar": "ضَرَبَكَ", "category": 0 },
+        { "ar": "أَنَا", "category": 1 },
+        { "ar": "أَنْتُمْ", "category": 1 },
+        { "ar": "إِيَّاكَ", "category": 1 }
+      ],
+      "instruction": "Le mot contient-il un pronom collé, ou est-il un pronom isolé ?",
+      "instructionAr": "أَفِي هٰذِهِ الْكَلِمَةِ ضَمِيرٌ مُتَّصِلٌ أَمْ هِيَ ضَمِيرٌ مُنْفَصِلٌ؟",
+      "explain": "{ar|كِتَابُكَ}, {ar|ضَرَبْتُ} et {ar|ضَرَبَكَ} ont un pronom écrit contre le mot ; {ar|أَنَا}, {ar|أَنْتُمْ} et {ar|إِيَّاكَ} s'écrivent seuls et peuvent commencer la phrase."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-5#7",
+      "type": "tip",
+      "title": "Les cas du pronom",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur range les pronoms dans un schéma selon le cas. Le pronom collé se rencontre aux trois cas ; le pronom isolé à deux seulement : le nominatif et l'accusatif."
+        },
+        {
+          "type": "table",
+          "header": ["Le pronom", "Le nominatif", "L'accusatif", "Le génitif"],
+          "rows": [
+            ["collé", "{ar|ضَرَبْتُ} (le {ar|تُ})", "{ar|ضَرَبَكَ} (le {ar|كَ})", "{ar|كِتَابُكَ} (le {ar|كَ})"],
+            ["isolé", "{ar|أَنَا}", "{ar|إِيَّاكَ}", "aucun"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans ce chapitre, tu étudies seulement les pronoms de l'accusatif qui servent de complément d'objet : douze collés, douze isolés."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l20.grammar-5#8",
+      "type": "true_false",
+      "statement": { "fr": "Le pronom {ar|إِيَّاكَ} est un pronom collé." },
+      "answer": false,
+      "explain": "{ar|إِيَّاكَ} s'écrit seul et commence la phrase {ar|إِيَّاكَ أَضْرِبُ} : c'est un pronom isolé."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-5#9",
+      "type": "spot",
+      "instruction": "Touche le pronom isolé.",
+      "instructionAr": "عَيِّنِ الضَّمِيرَ الْمُنْفَصِلَ.",
+      "words": ["مَا", "ضَرَبَ", "زَيْدٌ", "إِلَّا", "إِيَّاكَ"],
+      "answers": [4],
+      "fr": "Zayd n'a frappé que toi.",
+      "explain": "{ar|إِيَّاكَ} vient après {ar|إِلَّا} et s'écrit seul : c'est le pronom isolé."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-5#10",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "مَا ضَرَبَ زَيْدٌ إِلَّا {0}.",
+      "answers": ["إِيَّاهُ"],
+      "fr": "Zayd n'a frappé que lui.",
+      "hint": "Écris le pronom isolé « lui »",
+      "explain": "Après {ar|إِلَّا}, on emploie le pronom isolé : {ar|إِيَّاهُ}. Le pronom collé {ar|هُ} ne peut pas venir après {ar|إِلَّا}."
+    }
+  ]
+}

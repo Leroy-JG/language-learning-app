@@ -1,0 +1,223 @@
+{
+  "id": "ajroumiya.l20.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l20.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la définition du complément d'objet ?" },
+      "choices": [
+        { "fr": "le nom à l'accusatif sur lequel tombe l'action du verbe" },
+        { "fr": "le nom au nominatif qui fait l'action du verbe" },
+        { "fr": "le nom au génitif après une préposition" },
+        { "fr": "le nom d'action qui renforce le verbe" }
+      ],
+      "answer": 0,
+      "explain": "Le complément d'objet est le nom à l'accusatif, ou à la place de l'accusatif, sur lequel l'action du verbe est tombée."
+    },
+    {
+      "id": "ajroumiya.l20.quiz#2",
+      "type": "sort",
+      "categories": [ { "fr": "collé" }, { "fr": "isolé" } ],
+      "cards": [
+        { "ar": "كِتَابُكَ", "category": 0 },
+        { "ar": "ضَرَبَهُنَّ", "category": 0 },
+        { "ar": "إِيَّاهُنَّ", "category": 1 },
+        { "ar": "إِيَّايَ", "category": 1 }
+      ],
+      "instruction": "Le pronom est-il collé ou isolé ?",
+      "instructionAr": "أَهٰذَا الضَّمِيرُ مُتَّصِلٌ أَمْ مُنْفَصِلٌ؟",
+      "explain": "{ar|كِتَابُكَ} et {ar|ضَرَبَهُنَّ} ont un pronom collé ; {ar|إِيَّاهُنَّ} et {ar|إِيَّايَ} sont des pronoms isolés."
+    },
+    {
+      "id": "ajroumiya.l20.quiz#3",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدٌ.",
+      "fr": "Zayd vous a frappés (des hommes).",
+      "gaps": [ { "answers": ["ضَرَبَكُمْ"] } ],
+      "options": ["ضَرَبَكُمْ", "ضَرَبَكُنَّ", "ضَرَبَكُمَا"],
+      "explain": "« Vous » (des hommes) : {ar|كُمْ}. {ar|كُنَّ} : des femmes ; {ar|كُمَا} : deux personnes."
+    },
+    {
+      "id": "ajroumiya.l20.quiz#4",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|ضَرَبَنِي}, un {ar|ن} sépare le verbe du {ar|ي} de « me » : c'est le nūn de protection." },
+      "answer": true,
+      "explain": "Le {ar|ن} protège le verbe : on ne colle pas le {ar|ي} directement au verbe."
+    },
+    {
+      "id": "ajroumiya.l20.quiz#5",
+      "type": "analysis",
+      "words": ["رَكِبْتُ", "الْفَرَسَ"],
+      "fr": "J'ai monté le cheval.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْفَرَسَ} : complément d'objet, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "C'est l'exemple du livre : {ar|الْفَرَسَ} est le complément d'objet, à l'accusatif, avec la fatha."
+    },
+    {
+      "id": "ajroumiya.l20.quiz#6",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|ضَرَبْتُ زَيْدًا ضَرْبًا}, à quoi sert {ar|ضَرْبًا} ?" },
+      "choices": [ { "fr": "à renforcer le verbe" }, { "fr": "à dire de quelle sorte" }, { "fr": "à dire combien de fois" } ],
+      "answer": 0,
+      "explain": "{ar|ضَرْبًا} est le nom d'action du verbe, sans adjectif ni nombre : il renforce le verbe."
+    },
+    {
+      "id": "ajroumiya.l20.quiz#7",
+      "type": "question",
+      "prompt": {
+        "fr": "Quelle sorte de substitut du complément absolu est {ar|كَثِيرًا} dans {ar|وَاذْكُرُوا اللَّهَ كَثِيرًا} ?"
+      },
+      "choices": [
+        { "fr": "l'adjectif du nom d'action supprimé" },
+        { "fr": "un synonyme du nom d'action" },
+        { "fr": "un mot qui dit le nombre" },
+        { "fr": "{ar|كُلٌّ} ou {ar|بَعْضٌ}" }
+      ],
+      "answer": 0,
+      "explain": "L'expression d'origine est {ar|ذِكْرًا كَثِيرًا} : on a supprimé le nom d'action et gardé son adjectif."
+    },
+    {
+      "id": "ajroumiya.l20.quiz#8",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|جَلَسْتُ قُعُودًا}, le complément absolu est du même mot que le verbe." },
+      "answer": false,
+      "explain": "{ar|قُعُودًا} n'a pas les lettres de {ar|جَلَسْتُ} : il est de même sens."
+    },
+    {
+      "id": "ajroumiya.l20.quiz#9",
+      "type": "analysis",
+      "words": ["قَرَأْتُ", "الْقُرْآنَ", "قِرَاءَاتٍ"],
+      "fr": "J'ai lu le Coran à plusieurs reprises.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ مُطْلَقٌ", "fr": "complément absolu" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْيَاءُ", "fr": "le yā'" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|قِرَاءَاتٍ} : complément absolu, à l'accusatif ; la marque de son accusatif est la kasra, à la place de la fatha, parce que c'est un pluriel féminin sain."
+        }
+      ],
+      "explain": "{ar|قِرَاءَاتٍ} dit combien de fois : complément absolu. C'est un pluriel féminin sain : la kasra remplace la fatha."
+    },
+    {
+      "id": "ajroumiya.l20.quiz#10",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|إِيَّاكِ ضَرَبْتُ} ?" },
+      "choices": [
+        { "fr": "C'est toi (une femme) que j'ai frappée." },
+        { "fr": "C'est toi (un homme) que j'ai frappé." },
+        { "fr": "Elle t'a frappée." },
+        { "fr": "Je l'ai frappée." }
+      ],
+      "answer": 0,
+      "explain": "{ar|إِيَّاكِ} : « toi » à une femme. Le pronom isolé est avancé devant le verbe."
+    },
+    {
+      "id": "ajroumiya.l20.quiz#11",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "رَنَّ الْجَرَسُ {0}.",
+      "answers": ["خَمْسًا", "خَمْسَ مَرَّاتٍ", "خَمْسَ رَنَّاتٍ"],
+      "fr": "La sonnerie a retenti cinq fois.",
+      "hint": "Écris « cinq » à l'accusatif",
+      "explain": "Le mot qui dit le nombre prend la place du nom d'action : {ar|خَمْسًا}, à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l20.quiz#12",
+      "type": "order",
+      "fr": "Zayd nous a frappés.",
+      "answers": [["ضَرَبَنَا", "زَيْدٌ"], ["زَيْدٌ", "ضَرَبَنَا"]],
+      "punctuation": ".",
+      "explain": "Le verbe avec son complément d'objet collé, puis le sujet."
+    },
+    {
+      "id": "ajroumiya.l20.quiz#13",
+      "type": "true_false",
+      "statement": { "fr": "Le nom d'action peut prendre la place du verbe quand il exprime un ordre." },
+      "answer": true,
+      "explain": "C'est la remarque du professeur : {ar|ضَرْبًا لِزَيْدٍ} veut dire « frappe Zayd ! »."
+    },
+    {
+      "id": "ajroumiya.l20.quiz#14",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd les a frappés (des hommes).",
+      "answers": ["ضَرَبَهُمْ زَيْدٌ", "زَيْدٌ ضَرَبَهُمْ"],
+      "explain": "Le pronom collé {ar|هُمْ} est le complément d'objet : {ar|ضَرَبَهُمْ زَيْدٌ}. Le sujet peut aussi venir en premier."
+    }
+  ]
+}

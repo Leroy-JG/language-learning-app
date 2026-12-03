@@ -1,0 +1,222 @@
+{
+  "id": "ajroumiya.l20.grammar-3",
+  "type": "grammar",
+  "title": "Le complément d'objet : le livre et le professeur",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l20.grammar-3#1",
+      "type": "tip",
+      "title": "L'action tombe sur un nom",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre définit le complément d'objet et donne deux exemples. Le professeur reprend la définition en ajoutant « ou à la place de l'accusatif » : un pronom ou une proposition peut aussi être complément d'objet, même si sa forme ne change pas."
+        },
+        {
+          "type": "breakdown",
+          "ar": "رَكِبْتُ الْفَرَسَ",
+          "fr": "J'ai monté le cheval.",
+          "parts": [
+            { "ar": "رَكِبْتُ", "fr": "j'ai monté (le verbe et son sujet)" },
+            { "ar": "الْفَرَسَ", "fr": "le cheval (le complément d'objet)" }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur ajoute qu'il peut y avoir plusieurs compléments d'objet dans la même phrase, comme avec {ar|أَعْطَى}."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l20.grammar-3#2", "type": "present", "item": "p:maful-bih-matn" },
+    { "id": "ajroumiya.l20.grammar-3#3", "type": "present", "item": "p:maful-bih-tarif" },
+    {
+      "id": "ajroumiya.l20.grammar-3#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|رَكِبْتُ الْفَرَسَ}, sur quel mot tombe l'action de monter ?" },
+      "choices": [ { "fr": "{ar|الْفَرَسَ}" }, { "fr": "{ar|رَكِبْتُ}" } ],
+      "answer": 0,
+      "explain": "L'action de monter tombe sur le cheval : {ar|الْفَرَسَ} est le complément d'objet. {ar|رَكِبْتُ} est le verbe."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-3#5",
+      "type": "fill_gap",
+      "sentence": "فَتَحَ الطَّالِبُ {0}.",
+      "fr": "L'étudiant a ouvert la porte.",
+      "gaps": [ { "answers": ["الْبَابَ"] } ],
+      "options": ["الْبَابَ", "بَوَّابٌ", "الْأَبْوَابُ"],
+      "explain": "Le complément d'objet est à l'accusatif, avec la fatha : {ar|الْبَابَ}. {ar|بَوَّابٌ} (un portier) et {ar|الْأَبْوَابُ} (les portes) sont au nominatif."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-3#6",
+      "type": "analysis",
+      "words": ["قَرَأْتُ", "الْكِتَابَ"],
+      "fr": "J'ai lu le livre.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْكِتَابَ} : complément d'objet, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "Le livre est ce que j'ai lu : il est complément d'objet, donc à l'accusatif, avec la fatha."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-3#7",
+      "type": "analysis",
+      "words": ["ضَرَبَ", "زَيْدٌ", "يَاسِرًا"],
+      "fr": "Zayd a frappé Yāsir.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|زَيْدٌ} : sujet du verbe, au nominatif ; la marque de son nominatif est la damma apparente."
+        },
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "خَبَرٌ", "fr": "prédicat" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|يَاسِرًا} : complément d'objet, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "Le sujet fait l'action ({ar|زَيْدٌ}, nominatif) ; celui qui la reçoit est le complément d'objet ({ar|يَاسِرًا}, accusatif)."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-3#8",
+      "type": "spot",
+      "instruction": "Touche le complément d'objet.",
+      "instructionAr": "عَيِّنِ الْمَفْعُولَ بِهِ.",
+      "words": ["ضَرَبَ", "زَيْدٌ", "عَمْرًا"],
+      "answers": [2],
+      "fr": "Zayd a frappé ʿAmr.",
+      "explain": "{ar|عَمْرًا} reçoit l'action : c'est le complément d'objet. {ar|زَيْدٌ} fait l'action : c'est le sujet."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-3#9",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|ضَرَبَ زَيْدٌ عَمْرًا}, {ar|زَيْدٌ} est le complément d'objet." },
+      "answer": false,
+      "explain": "{ar|زَيْدٌ} fait l'action : c'est le sujet du verbe, au nominatif. Le complément d'objet est {ar|عَمْرًا}."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-3#10",
+      "type": "order",
+      "fr": "Zayd a frappé ʿAmr.",
+      "answers": [["ضَرَبَ", "زَيْدٌ", "عَمْرًا"], ["زَيْدٌ", "ضَرَبَ", "عَمْرًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe vient d'abord, puis le sujet, puis le complément d'objet."
+    },
+    {
+      "id": "ajroumiya.l20.grammar-3#11",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "أَكْرَمْتُ {0}.",
+      "answers": ["زَيْدًا"],
+      "fr": "J'ai honoré Zayd.",
+      "hint": "Écris « Zayd » à l'accusatif",
+      "explain": "Le complément d'objet est à l'accusatif : {ar|زَيْدًا}."
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "id": "ajroumiya.l20.practice-2",
+  "type": "grammar",
+  "title": "Le complément d'objet : tout ensemble",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l20.practice-2#1",
+      "type": "analysis",
+      "words": ["أَكْرَمْتُ", "الْأُسْتَاذَيْنِ"],
+      "fr": "J'ai honoré les deux professeurs.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْيَاءُ", "fr": "le yā'" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْأَلِفُ", "fr": "l'alif" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْأُسْتَاذَيْنِ} : complément d'objet, à l'accusatif ; la marque de son accusatif est le yā', à la place de la fatha, parce que c'est un duel."
+        }
+      ],
+      "explain": "Le duel à l'accusatif prend le yā' à la place de la fatha."
+    },
+    {
+      "id": "ajroumiya.l20.practice-2#2",
+      "type": "sort",
+      "categories": [ { "fr": "la fatha" }, { "fr": "le yā'" }, { "fr": "la kasra" } ],
+      "cards": [
+        { "ar": "ضَرَبَ زَيْدٌ يَاسِرًا", "category": 0 },
+        { "ar": "قَرَأْتُ الْكِتَابَ", "category": 0 },
+        { "ar": "أَكْرَمْتُ الْمُسْلِمِينَ", "category": 1 },
+        { "ar": "أَكْرَمْتُ الْأُسْتَاذَيْنِ", "category": 1 },
+        { "ar": "أَكْرَمْتُ الْمُسْلِمَاتِ", "category": 2 },
+        { "ar": "أَكْرَمْتُ الطَّالِبَاتِ", "category": 2 }
+      ],
+      "instruction": "Quelle est la marque de l'accusatif du complément d'objet ?",
+      "instructionAr": "مَا عَلَامَةُ نَصْبِ الْمَفْعُولِ بِهِ؟",
+      "explain": "Le nom au singulier prend la fatha ; le duel et le pluriel masculin sain, le yā' ; le pluriel féminin sain, la kasra."
+    },
+    {
+      "id": "ajroumiya.l20.practice-2#3",
+      "type": "analysis",
+      "words": ["أَكْرَمْتُ", "الْمُسْلِمَاتِ"],
+      "fr": "J'ai honoré les musulmanes.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْيَاءُ", "fr": "le yā'" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْمُسْلِمَاتِ} : complément d'objet, à l'accusatif ; la marque de son accusatif est la kasra, à la place de la fatha, parce que c'est un pluriel féminin sain."
+        }
+      ],
+      "explain": "Le pluriel féminin sain à l'accusatif prend la kasra à la place de la fatha."
+    },
+    {
+      "id": "ajroumiya.l20.practice-2#4",
+      "type": "spot",
+      "instruction": "Touche les deux compléments d'objet.",
+      "instructionAr": "عَيِّنِ الْمَفْعُولَيْنِ.",
+      "words": ["أَعْطَى", "الْأُسْتَاذُ", "الطَّالِبَ", "كِتَابًا"],
+      "answers": [2, 3],
+      "fr": "Le professeur a donné un livre à l'étudiant.",
+      "explain": "{ar|الطَّالِبَ} (celui qui reçoit) et {ar|كِتَابًا} (ce qu'on donne) sont à l'accusatif. {ar|الْأُسْتَاذُ} est le sujet."
+    },
+    {
+      "id": "ajroumiya.l20.practice-2#5",
+      "type": "analysis",
+      "words": ["أَكْرَمْتُ", "مُوسَى"],
+      "fr": "J'ai honoré Mūsā.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "سَبَبُ التَّقْدِيرِ", "fr": "la cause du sous-entendu" },
+              "choices": [
+                { "ar": "التَّعَذُّرُ", "fr": "l'impossibilité" },
+                { "ar": "الثِّقَلُ", "fr": "la lourdeur" },
+                {
+                  "ar": "اشْتِغَالُ الْمَحَلِّ بِالْحَرَكَةِ الْمُنَاسِبَةِ",
+                  "fr": "la place est occupée par la voyelle qui convient"
+                }
+              ],
+              "answer": 0,
+              "lead": "مَنَعَ مِنْ ظُهُورِهَا"
+            }
+          ],
+          "fr": "{ar|مُوسَى} : complément d'objet, à l'accusatif ; la marque de son accusatif est la fatha sous-entendue, dont l'impossibilité empêche l'apparition."
+        }
+      ],
+      "explain": "Le mot finit par un alif : la fatha ne peut pas se prononcer, elle est sous-entendue par impossibilité."
+    },
+    {
+      "id": "ajroumiya.l20.practice-2#6",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|أَكْرَمَ الْأُسْتَاذُ الطَّالِبَ}, le mot {ar|الْأُسْتَاذُ} est le complément d'objet." },
+      "answer": false,
+      "explain": "{ar|الْأُسْتَاذُ} fait l'action : c'est le sujet, au nominatif. Le complément d'objet est {ar|الطَّالِبَ}."
+    },
+    {
+      "id": "ajroumiya.l20.practice-2#7",
+      "type": "order",
+      "fr": "L'étudiant a honoré le professeur.",
+      "answers": [["أَكْرَمَ", "الطَّالِبُ", "الْأُسْتَاذَ"], ["الطَّالِبُ", "أَكْرَمَ", "الْأُسْتَاذَ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le sujet, puis le complément d'objet."
+    },
+    {
+      "id": "ajroumiya.l20.practice-2#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai honoré les deux professeurs.",
+      "answers": ["أَكْرَمْتُ الْأُسْتَاذَيْنِ", "أَكْرَمْتُ الْمُدَرِّسَيْنِ"],
+      "explain": "Le complément d'objet est un duel à l'accusatif : {ar|الْأُسْتَاذَيْنِ}, avec le yā'."
+    }
+  ]
+}

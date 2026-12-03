@@ -1,0 +1,116 @@
+{
+  "id": "ajroumiya.l20.revue-1",
+  "type": "review",
+  "title": "Ce que tu sais déjà",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l20.revue-1#1",
+      "type": "tip",
+      "title": "Les mots à l'accusatif : ce que tu as déjà vu",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au chapitre 6, tu as appris les cinq marques de l'accusatif. Depuis, tu as rencontré plusieurs mots à l'accusatif sans les ranger ensemble : le prédicat de {ar|كَانَ} (chapitre 15), le nom de {ar|إِنَّ} (chapitre 16), les deux compléments d'objet de {ar|ظَنَّ} (chapitre 17) et les suiveurs d'un mot à l'accusatif (chapitres 18 et 19)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Aux tomes de Médine, tu as vu le complément d'objet (tome 4, chapitre 1), les pronoms (tome 4, chapitre 10) et le complément absolu (tome 4, chapitre 11). Ce chapitre les reprend avec les mots du livre d'Ibn Ājurrūm."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans ce chapitre, tu vas voir le complément d'objet (avec ses pronoms) et le complément absolu. Les autres mots à l'accusatif viendront plus loin dans le cours."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l20.revue-1#2",
+      "type": "question",
+      "prompt": { "ar": "مَا الْمَفْعُولُ بِهِ فِي: ضَرَبَ زَيْدٌ عَمْرًا؟" },
+      "choices": [ { "ar": "عَمْرًا" }, { "ar": "زَيْدٌ" }, { "ar": "ضَرَبَ" } ],
+      "answer": 0,
+      "hint": "Quel est le complément d'objet dans : {ar|ضَرَبَ زَيْدٌ عَمْرًا} ?",
+      "explain": "C'est {ar|عَمْرًا} : l'action de frapper tombe sur lui, et il est à l'accusatif. {ar|زَيْدٌ} est le sujet du verbe (nominatif) et {ar|ضَرَبَ} le verbe."
+    },
+    {
+      "id": "ajroumiya.l20.revue-1#3",
+      "type": "tip",
+      "title": "Un verbe qui demande un complément, ou non",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un verbe est **transitif** ({ar|الْمُتَعَدِّي}) quand il demande un complément d'objet, et **intransitif** ({ar|اللَّازِمُ}) quand il n'en demande pas."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Il demande un complément d'objet ?", "Exemple"],
+          "rows": [
+            ["{ar|الْمُتَعَدِّي} : transitif", "oui", "{ar|ضَرَبَ زَيْدٌ عَمْرًا.} Zayd a frappé ʿAmr."],
+            ["{ar|اللَّازِمُ} : intransitif", "non", "{ar|جَلَسَ زَيْدٌ.} Zayd s'est assis."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l20.revue-1#4",
+      "type": "true_false",
+      "statement": { "fr": "Le verbe {ar|جَلَسَ} (« s'asseoir ») est transitif : il demande un complément d'objet." },
+      "answer": false,
+      "explain": "On s'assoit sans complément d'objet : {ar|جَلَسَ زَيْدٌ} est une phrase complète. C'est un verbe intransitif."
+    },
+    {
+      "id": "ajroumiya.l20.revue-1#5",
+      "type": "tip",
+      "title": "Le pronom collé et le pronom isolé",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au tome 4 (chapitre 10), tu as appris à reconnaître les deux sortes de pronoms par deux épreuves : peut-on commencer la phrase par lui ? peut-il venir après {ar|إِلَّا} ?"
+        },
+        {
+          "type": "table",
+          "header": ["Le pronom", "Exemple", "Sens"],
+          "rows": [
+            ["collé : on ne commence pas la phrase par lui", "{ar|كِتَابُكَ}", "ton livre"],
+            [
+              "isolé : on peut commencer la phrase par lui",
+              "{ar|إِيَّاكَ نَعْبُدُ}",
+              "C'est Toi [Seul] que nous adorons (Coran 1:5)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l20.revue-1#6",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|إِيَّاكَ نَعْبُدُ}, le pronom {ar|إِيَّاكَ} est :" },
+      "choices": [ { "fr": "isolé : la phrase commence par lui" }, { "fr": "collé : il est écrit contre un autre mot" } ],
+      "answer": 0,
+      "explain": "La phrase commence par {ar|إِيَّاكَ} : c'est un pronom isolé. Un pronom collé ne commence jamais la phrase."
+    },
+    {
+      "id": "ajroumiya.l20.revue-1#7",
+      "type": "tip",
+      "title": "Le complément absolu",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au tome 4 (chapitre 11), tu as vu qu'un nom d'action à l'accusatif peut renforcer le verbe, dire combien de fois ou de quelle sorte on fait l'action. Le livre d'Ibn Ājurrūm l'appelle {ar|الْمَصْدَرُ} ; le professeur dit {ar|الْمَفْعُولُ الْمُطْلَقُ}."
+        },
+        { "type": "example", "ar": "ضَرَبْتُ زَيْدًا ضَرْبًا.", "fr": "J'ai vraiment frappé Zayd." }
+      ]
+    },
+    {
+      "id": "ajroumiya.l20.revue-1#8",
+      "type": "fill_gap",
+      "sentence": "ضَرَبْتُ زَيْدًا {0}.",
+      "fr": "J'ai vraiment frappé Zayd.",
+      "gaps": [ { "answers": ["ضَرْبًا"] } ],
+      "options": ["ضَرْبًا", "ضَارِبٌ", "مَضْرُوبٌ"],
+      "explain": "Le nom d'action qui renforce le verbe est à l'accusatif : {ar|ضَرْبًا}. {ar|ضَارِبٌ} est un participe actif et {ar|مَضْرُوبٌ} un participe passif."
+    }
+  ]
+}
