@@ -1,0 +1,189 @@
+{
+  "id": "ajroumiya.l21.grammar-7",
+  "type": "grammar",
+  "title": "Des adverbes qui ne changent pas",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l21.grammar-7#1",
+      "type": "tip",
+      "title": "Six adverbes invariables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tu sais qu'un mot invariable garde la même terminaison (chapitre 3). Le professeur donne, dans un schéma, six adverbes invariables. On dit de chacun qu'il est {ar|مَبْنِيٌّ فِي مَحَلِّ نَصْبٍ} : invariable, à la place de l'accusatif."
+        },
+        {
+          "type": "table",
+          "header": ["L'adverbe", "Sens", "Exemple"],
+          "rows": [
+            ["{ar|مَعَ}", "avec : deux choses au même endroit", "{ar|أَنَا مَعَ زَيْدٍ.} Je suis avec Zayd."],
+            [
+              "{ar|ثَمَّ}",
+              "là-bas : un lieu éloigné",
+              "{ar|ثَمَّ بَيْتُ الْمُدَرِّسِ.} Là-bas se trouve la maison de l'enseignant."
+            ],
+            ["{ar|هُنَا}", "ici : un lieu proche", "{ar|هُنَا الْمَسْجِدُ.} Ici se trouve la mosquée."],
+            ["{ar|قَطُّ}", "jamais (au passé)", "{ar|مَا رَأَيْتُهُ قَطُّ.} Je ne l'ai jamais vu."],
+            ["{ar|الْآنَ}", "maintenant", "{ar|أَدْرُسُ الْآنَ.} J'étudie maintenant."],
+            [
+              "{ar|إِذَا}",
+              "quand, lorsque",
+              "{ar|إِذَا جَاءَ زَيْدٌ أَكْرَمْتُهُ.} Quand Zayd viendra, je l'honorerai."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Pour {ar|مَعَ}, c'est l'avis du professeur. D'autres grammairiens la tiennent pour un mot variable, qui garde la fatha de l'accusatif. Aucun exercice de ce cours ne te demande si {ar|مَعَ} est invariable."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l21.grammar-7#2",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces adverbes montre un lieu éloigné ?" },
+      "choices": [ { "ar": "ثَمَّ" }, { "ar": "هُنَا" }, { "ar": "الْآنَ" }, { "ar": "قَطُّ" } ],
+      "answer": 0,
+      "explain": "{ar|ثَمَّ} veut dire « là-bas ». {ar|هُنَا} veut dire « ici »."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-7#3",
+      "type": "sort",
+      "categories": [ { "fr": "adverbe de lieu" }, { "fr": "adverbe de temps" } ],
+      "cards": [
+        { "ar": "هُنَا", "category": 0 },
+        { "ar": "قَطُّ", "category": 1 },
+        { "ar": "ثَمَّ", "category": 0 },
+        { "ar": "الْآنَ", "category": 1 },
+        { "ar": "مَعَ", "category": 0 },
+        { "ar": "إِذَا", "category": 1 }
+      ],
+      "instruction": "Cet adverbe dit-il le temps ou le lieu ?",
+      "instructionAr": "أَهٰذَا الظَّرْفُ ظَرْفُ زَمَانٍ أَمْ ظَرْفُ مَكَانٍ؟",
+      "explain": "{ar|هُنَا}, {ar|ثَمَّ} et {ar|مَعَ} disent où ; {ar|قَطُّ}, {ar|الْآنَ} et {ar|إِذَا} disent quand."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-7#4",
+      "type": "analysis",
+      "words": ["أَدْرُسُ", "الْآنَ"],
+      "fr": "J'étudie maintenant.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "ظَرْفُ زَمَانٍ", "fr": "adverbe de temps" },
+                { "ar": "ظَرْفُ مَكَانٍ", "fr": "adverbe de lieu" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْبِنَاءُ", "fr": "l'invariabilité" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ عَلَى الْفَتْحِ", "fr": "invariable sur la fatha" },
+                { "ar": "مَبْنِيٌّ عَلَى الضَّمِّ", "fr": "invariable sur la damma" },
+                { "ar": "مَبْنِيٌّ عَلَى الْكَسْرِ", "fr": "invariable sur la kasra" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْمَحَلُّ", "fr": "la place" },
+              "choices": [
+                { "ar": "رَفْعٍ", "fr": "du nominatif" },
+                { "ar": "نَصْبٍ", "fr": "de l'accusatif" },
+                { "ar": "جَرٍّ", "fr": "du génitif" }
+              ],
+              "answer": 1,
+              "lead": "فِي مَحَلِّ"
+            }
+          ],
+          "fr": "{ar|الْآنَ} : adverbe de temps, invariable sur la fatha, à la place de l'accusatif."
+        }
+      ],
+      "explain": "Il dit quand j'étudie : c'est un adverbe de temps. Il ne change jamais de terminaison : il est invariable, à la place de l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-7#5",
+      "type": "analysis",
+      "words": ["جَلَسَ", "زَيْدٌ", "هُنَا"],
+      "fr": "Zayd s'est assis ici.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "ظَرْفُ مَكَانٍ", "fr": "adverbe de lieu" },
+                { "ar": "ظَرْفُ زَمَانٍ", "fr": "adverbe de temps" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْبِنَاءُ", "fr": "l'invariabilité" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ عَلَى السُّكُونِ", "fr": "invariable sur le sukūn" },
+                { "ar": "مَبْنِيٌّ عَلَى الْفَتْحِ", "fr": "invariable sur la fatha" },
+                { "ar": "مَبْنِيٌّ عَلَى الضَّمِّ", "fr": "invariable sur la damma" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْمَحَلُّ", "fr": "la place" },
+              "choices": [
+                { "ar": "رَفْعٍ", "fr": "du nominatif" },
+                { "ar": "نَصْبٍ", "fr": "de l'accusatif" },
+                { "ar": "جَرٍّ", "fr": "du génitif" }
+              ],
+              "answer": 1,
+              "lead": "فِي مَحَلِّ"
+            }
+          ],
+          "fr": "{ar|هُنَا} : adverbe de lieu, invariable sur le sukūn, à la place de l'accusatif."
+        }
+      ],
+      "explain": "Il dit où Zayd s'est assis : c'est un adverbe de lieu, invariable, à la place de l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-7#6",
+      "type": "true_false",
+      "statement": { "fr": "Les adverbes {ar|هُنَا} et {ar|ثَمَّ} ne changent jamais de terminaison." },
+      "answer": true,
+      "explain": "Ce sont des adverbes invariables : on dit qu'ils sont invariables, à la place de l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-7#7",
+      "type": "fill_gap",
+      "sentence": "جَلَسَ زَيْدٌ {0}.",
+      "fr": "Zayd s'est assis ici.",
+      "gaps": [ { "answers": ["هُنَا"] } ],
+      "options": ["هُنَا", "ثَمَّ", "قَطُّ"],
+      "explain": "{ar|هُنَا} veut dire « ici ». {ar|ثَمَّ} veut dire « là-bas » et {ar|قَطُّ} « jamais »."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-7#8",
+      "type": "order",
+      "fr": "Je suis avec Zayd.",
+      "answers": [["أَنَا", "مَعَ", "زَيْدٍ"]],
+      "punctuation": ".",
+      "explain": "Le pronom, l'adverbe {ar|مَعَ}, puis le nom au génitif."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-7#9",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "أَدْرُسُ {0}.",
+      "answers": ["الْآنَ"],
+      "fr": "J'étudie maintenant.",
+      "hint": "Écris « maintenant »",
+      "explain": "{ar|الْآنَ} : adverbe de temps invariable."
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "id": "ajroumiya.l21.grammar-6",
+  "type": "grammar",
+  "title": "Les mots de lieu du livre",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l21.grammar-6#1",
+      "type": "tip",
+      "title": "Trois familles de lieux vagues",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur range les lieux vagues en deux familles : les six directions et ce qui leur ressemble ; puis il ajoute les mesures de distance."
+        },
+        {
+          "type": "table",
+          "header": ["La famille", "Les mots"],
+          "rows": [
+            [
+              "{ar|الْجِهَاتُ السِّتُّ} : les six directions",
+              "{ar|فَوْقَ} (au-dessus), {ar|تَحْتَ} (sous), {ar|أَمَامَ} (devant), {ar|خَلْفَ} (derrière), {ar|يَمِينَ} (à droite), {ar|شِمَالَ} (à gauche)"
+            ],
+            [
+              "{ar|يُلْحَقُ بِالْجِهَاتِ السِّتِّ} : ce qui leur ressemble",
+              "{ar|قُدَّامَ}, {ar|وَرَاءَ}, {ar|عِنْدَ}, {ar|إِزَاءَ}, {ar|حِذَاءَ}, {ar|تِلْقَاءَ}, {ar|ثَمَّ}, {ar|هُنَا}"
+            ],
+            ["{ar|الْمَقَادِيرُ} : les mesures", "{ar|مِيلٌ}, {ar|بَرِيدٌ}, {ar|فَرْسَخٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur range les mesures de distance parmi les lieux vagues : elles peuvent donc être adverbes de lieu, à l'accusatif, comme dans {ar|سَافَرْتُ بَرِيدًا} (« j'ai voyagé sur un barīd »)."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l21.grammar-6#2", "type": "present", "item": "w:quddama" },
+    { "id": "ajroumiya.l21.grammar-6#3", "type": "present", "item": "w:waraa" },
+    {
+      "id": "ajroumiya.l21.grammar-6#4",
+      "type": "question",
+      "prompt": { "fr": "Quel mot a le même sens que {ar|أَمَامَ} ?" },
+      "choices": [ { "ar": "قُدَّامَ" }, { "ar": "وَرَاءَ" }, { "ar": "تَحْتَ" }, { "ar": "فَوْقَ" } ],
+      "answer": 0,
+      "explain": "Le professeur écrit {ar|قُدَّامَ: بِمَعْنَى أَمَامَ} : les deux disent « devant ». {ar|وَرَاءَ} dit « derrière »."
+    },
+    { "id": "ajroumiya.l21.grammar-6#5", "type": "present", "item": "w:izaa" },
+    { "id": "ajroumiya.l21.grammar-6#6", "type": "present", "item": "w:hidhaa-adv" },
+    { "id": "ajroumiya.l21.grammar-6#7", "type": "present", "item": "w:tilqaa" },
+    {
+      "id": "ajroumiya.l21.grammar-6#8",
+      "type": "fill_gap",
+      "sentence": "جَلَسْتُ {0} الشَّيْخِ.",
+      "fr": "Je me suis assis en face du cheikh.",
+      "gaps": [ { "answers": ["تِلْقَاءَ"] } ],
+      "options": ["تِلْقَاءَ", "وَرَاءَ", "فَوْقَ"],
+      "explain": "{ar|تِلْقَاءَ} veut dire « en face de » ; le professeur dit {ar|جَلَسْتُ تِلْقَاءَ الشَّيْخِ}. {ar|وَرَاءَ} veut dire « derrière » et {ar|فَوْقَ} « au-dessus de »."
+    },
+    { "id": "ajroumiya.l21.grammar-6#9", "type": "present", "item": "w:barid-distance" },
+    {
+      "id": "ajroumiya.l21.grammar-6#10",
+      "type": "question",
+      "prompt": { "fr": "Un {ar|بَرِيدٌ} vaut :" },
+      "choices": [ { "fr": "quatre farsakh" }, { "fr": "un farsakh" }, { "fr": "trois milles" } ],
+      "answer": 0,
+      "explain": "Le professeur dit qu'un {ar|بَرِيدٌ} vaut quatre {ar|فَرَاسِخُ} (pluriel de {ar|فَرْسَخٌ})."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-6#11",
+      "type": "sort",
+      "categories": [ { "fr": "les six directions" }, { "fr": "ce qui leur ressemble" }, { "fr": "les mesures" } ],
+      "cards": [
+        { "ar": "فَوْقَ", "category": 0 },
+        { "ar": "تَحْتَ", "category": 0 },
+        { "ar": "عِنْدَ", "category": 1 },
+        { "ar": "تِلْقَاءَ", "category": 1 },
+        { "ar": "مِيلٌ", "category": 2 },
+        { "ar": "فَرْسَخٌ", "category": 2 }
+      ],
+      "instruction": "Quelle famille ?",
+      "instructionAr": "فِي أَيِّ قِسْمٍ هٰذِهِ الْكَلِمَةُ؟",
+      "explain": "{ar|فَوْقَ} et {ar|تَحْتَ} sont deux des six directions ; {ar|عِنْدَ} et {ar|تِلْقَاءَ} leur ressemblent ; {ar|مِيلٌ} et {ar|فَرْسَخٌ} sont des mesures."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-6#12",
+      "type": "fill_gap",
+      "sentence": "زَيْدٌ يَسْكُنُ {0} الْمَسْجِدِ.",
+      "fr": "Zayd habite derrière la mosquée.",
+      "gaps": [ { "answers": ["وَرَاءَ"] } ],
+      "options": ["وَرَاءَ", "قُدَّامَ", "فَوْقَ"],
+      "explain": "{ar|وَرَاءَ} veut dire « derrière » (comme {ar|خَلْفَ}). {ar|قُدَّامَ} veut dire « devant » et {ar|فَوْقَ} « au-dessus de »."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-6#13",
+      "type": "order",
+      "fr": "Zayd a levé les mains à la hauteur de ses oreilles.",
+      "answers": [["رَفَعَ", "زَيْدٌ", "يَدَيْهِ", "حِذَاءَ", "أُذُنَيْهِ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le sujet, le complément d'objet, l'adverbe de lieu, puis le nom au génitif."
+    }
+  ]
+}

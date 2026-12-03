@@ -1,0 +1,178 @@
+{
+  "id": "ajroumiya.l21.grammar-2",
+  "type": "grammar",
+  "title": "Les noms de temps du livre",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l21.grammar-2#1",
+      "type": "tip",
+      "title": "Chaque nom du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre cite des noms de temps sans les expliquer. Le professeur dit, pour chacun, de quel moment il parle."
+        },
+        {
+          "type": "table",
+          "header": ["Le nom", "Le moment", "Exemple"],
+          "rows": [
+            [
+              "{ar|غُدْوَةً}",
+              "le temps entre la prière de l'aube et le lever du soleil",
+              "{ar|أَقْرَأُ الْقُرْآنَ غُدْوَةً.} Je lis le Coran de bon matin."
+            ],
+            ["{ar|بُكْرَةً}", "le début du jour", "{ar|أَزُورُكَ بُكْرَةً.} Je te rendrai visite tôt le matin."],
+            [
+              "{ar|سَحَرًا}",
+              "la fin de la nuit",
+              "{ar|آكُلُ فِي رَمَضَانَ سَحَرًا.} Je mange en Ramadan avant l'aube."
+            ],
+            ["{ar|غَدًا}", "le jour qui suit ton jour d'aujourd'hui", "{ar|أُسَافِرُ غَدًا.} Je voyagerai demain."],
+            ["{ar|عَتَمَةً}", "le premier tiers de la nuit", "—"],
+            ["{ar|صَبَاحًا}", "de la fin de la nuit jusqu'à midi", "{ar|أَدْرُسُ صَبَاحًا.} J'étudie le matin."],
+            [
+              "{ar|مَسَاءً}",
+              "de midi jusqu'au coucher du soleil",
+              "{ar|اُذْكُرُوا اللَّهَ مَسَاءً.} Mentionnez Allah le soir."
+            ],
+            [
+              "{ar|أَبَدًا} et {ar|أَمَدًا}",
+              "le temps à venir, sans fin",
+              "{ar|لَا أَتْرُكُ الصَّلَاةَ أَبَدًا.} Je n'abandonnerai jamais la prière."
+            ],
+            ["{ar|حِينًا}", "un temps vague, court ou long", "{ar|أَسْتَرِيحُ حِينًا.} Je me repose un moment."]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Les noms {ar|الْيَوْمَ} (aujourd'hui) et {ar|اللَّيْلَةَ} (cette nuit) sont des adverbes de temps comme les autres : le professeur les donne en exemple. Tous les noms de la liste sont à l'accusatif."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l21.grammar-2#2",
+      "type": "tip",
+      "title": "La formule de l'analyse",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour analyser un adverbe de temps, le professeur dit toujours la même phrase :"
+        },
+        {
+          "type": "resume",
+          "ar": "ظَرْفُ زَمَانٍ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ",
+          "fr": "adverbe de temps à l'accusatif ; la marque de son accusatif est la fatha apparente"
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le tanwin de {ar|غَدًا} ou de {ar|حِينًا} ne change rien : la marque de l'accusatif est la fatha, et on la voit."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l21.grammar-2#3",
+      "type": "question",
+      "prompt": { "fr": "Quel nom désigne la fin de la nuit ?" },
+      "choices": [ { "ar": "سَحَرًا" }, { "ar": "غَدًا" }, { "ar": "مَسَاءً" }, { "ar": "عَتَمَةً" } ],
+      "answer": 0,
+      "explain": "{ar|سَحَرًا} est la fin de la nuit. {ar|عَتَمَةً} est le premier tiers de la nuit."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-2#4",
+      "type": "analysis",
+      "words": ["أُسَافِرُ", "غَدًا"],
+      "fr": "Je voyagerai demain.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "ظَرْفُ زَمَانٍ", "fr": "adverbe de temps" },
+                { "ar": "ظَرْفُ مَكَانٍ", "fr": "adverbe de lieu" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|غَدًا} : adverbe de temps, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "Il dit quand je voyagerai : c'est un adverbe de temps, à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-2#5",
+      "type": "question",
+      "prompt": { "fr": "Quel nom dit le temps à venir, sans fin ?" },
+      "choices": [ { "ar": "أَبَدًا" }, { "ar": "صَبَاحًا" }, { "ar": "مَسَاءً" }, { "ar": "سَحَرًا" } ],
+      "answer": 0,
+      "explain": "{ar|أَبَدًا} (comme {ar|أَمَدًا}) dit le temps à venir, sans fin : {ar|لَا أَتْرُكُ الصَّلَاةَ أَبَدًا} (« je n'abandonnerai jamais la prière »)."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-2#6",
+      "type": "spot",
+      "instruction": "Touche l'adverbe de temps.",
+      "instructionAr": "عَيِّنْ ظَرْفَ الزَّمَانِ.",
+      "words": ["اُذْكُرُوا", "اللَّهَ", "مَسَاءً"],
+      "answers": [2],
+      "fr": "Mentionnez Allah le soir.",
+      "explain": "{ar|مَسَاءً} dit quand on mentionne Allah : c'est l'adverbe de temps. {ar|اللَّهَ} est le complément d'objet."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-2#7",
+      "type": "true_false",
+      "statement": { "fr": "Le professeur dit que {ar|غُدْوَةً} est le temps qui suit le coucher du soleil." },
+      "answer": false,
+      "explain": "{ar|غُدْوَةً} est le temps entre la prière de l'aube et le lever du soleil."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-2#8",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "أَدْرُسُ {0}.",
+      "answers": ["صَبَاحًا"],
+      "fr": "J'étudie le matin.",
+      "hint": "Écris « le matin » à l'accusatif",
+      "explain": "{ar|صَبَاحًا} : adverbe de temps, à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-2#9",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "لَا أَتْرُكُ الصَّلَاةَ {0}.",
+      "answers": ["أَبَدًا", "أَمَدًا"],
+      "fr": "Je n'abandonnerai jamais la prière.",
+      "hint": "Écris « jamais » (le temps à venir)",
+      "explain": "{ar|أَبَدًا} ou {ar|أَمَدًا} : le temps à venir, sans fin."
+    }
+  ]
+}

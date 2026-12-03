@@ -243,6 +243,10 @@ CONSIGNES = {
     "Touche les deux états.": "عَيِّنِ الْحَالَيْنِ.",
     "Touche le propriétaire de l'état.": "عَيِّنْ صَاحِبَ الْحَالِ.",
     "Touche la phrase d'état.": "عَيِّنِ الْجُمْلَةَ الْحَالِيَّةَ.",
+    # ---- cours bonus Al-Ajroumiya, chapitre 21 : l'adverbe et l'état
+    "Vague ou précis ?": "أَهٰذَا مُبْهَمٌ أَمْ مُخْتَصٌّ؟",
+    "Quel est le lien ?": "مَا الرَّابِطُ؟",
+    "Adverbe ou état ?": "أَهٰذَا ظَرْفٌ أَمْ حَالٌ؟",
     # ---- tome 4, chapitre 15 (palier 7) : l'exception (termes du livre : « عَيِّنِ الْمُسْتَثْنَى وَالْمُسْتَثْنَى مِنْهُ »)
     "Touche le mot exclu.": "عَيِّنِ الْمُسْتَثْنَى.",
     "Touche le mot d'où l'on exclut.": "عَيِّنِ الْمُسْتَثْنَى مِنْهُ.",

@@ -1,0 +1,127 @@
+{
+  "id": "ajroumiya.l21.grammar-1",
+  "type": "grammar",
+  "title": "L'adverbe de temps : le livre et le professeur",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l21.grammar-1#1",
+      "type": "tip",
+      "title": "Le livre, puis le professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre d'Ibn Ājurrūm définit l'adverbe de temps en une phrase, puis donne une liste de noms. Le professeur reprend la définition avec ses mots et ajoute une épreuve pour reconnaître un adverbe."
+        },
+        {
+          "type": "breakdown",
+          "ar": "اسْمُ الزَّمَانِ الْمَنْصُوبُ بِتَقْدِيرِ فِي",
+          "fr": "le nom de temps à l'accusatif, avec « dans » sous-entendu",
+          "parts": [
+            { "ar": "اسْمُ الزَّمَانِ", "fr": "le nom de temps : il dit quand" },
+            { "ar": "الْمَنْصُوبُ", "fr": "à l'accusatif" },
+            { "ar": "بِتَقْدِيرِ فِي", "fr": "avec « dans » sous-entendu" }
+          ]
+        }
+      ]
+    },
+    { "id": "ajroumiya.l21.grammar-1#2", "type": "present", "item": "p:zarf-zaman-matn" },
+    { "id": "ajroumiya.l21.grammar-1#3", "type": "present", "item": "p:zarf-zaman-tarif" },
+    {
+      "id": "ajroumiya.l21.grammar-1#4",
+      "type": "question",
+      "prompt": { "fr": "D'après la définition, que dit l'adverbe de temps ?" },
+      "choices": [
+        { "fr": "le temps pendant lequel l'action a eu lieu" },
+        { "fr": "le lieu où l'action a eu lieu" },
+        { "fr": "l'état de celui qui fait l'action" }
+      ],
+      "answer": 0,
+      "explain": "L'adverbe de temps est le nom à l'accusatif qui indique le temps pendant lequel l'action a eu lieu."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-1#5",
+      "type": "spot",
+      "instruction": "Touche l'adverbe de temps.",
+      "instructionAr": "عَيِّنْ ظَرْفَ الزَّمَانِ.",
+      "words": ["يَذْهَبُ", "زَيْدٌ", "غَدًا"],
+      "answers": [2],
+      "fr": "Zayd ira demain.",
+      "explain": "{ar|غَدًا} (« demain ») dit quand Zayd ira : c'est l'adverbe de temps."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-1#6",
+      "type": "tip",
+      "title": "L'épreuve de « dans »",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne une épreuve : pour savoir si un nom est un adverbe, on essaie de mettre {ar|فِي} (« dans ») devant lui. Si le sens de la phrase ne change pas, c'est un adverbe. Si le sens change, ce n'est pas un adverbe."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "أَزُورُكَ صَبَاحًا", "fr": "Je te rendrai visite le matin." },
+              "to": { "ar": "أَزُورُكَ فِي صَبَاحٍ", "fr": "Je te rendrai visite un matin." },
+              "label": "même sens : c'est un adverbe"
+            },
+            {
+              "from": { "ar": "خَافَ زَيْدٌ صَبَاحَ الِامْتِحَانِ", "fr": "Zayd a redouté la matinée de l'examen." },
+              "to": {
+                "ar": "خَافَ زَيْدٌ فِي صَبَاحِ الِامْتِحَانِ",
+                "fr": "Zayd a eu peur dans la matinée de l'examen."
+              },
+              "label": "le sens change : ce n'est pas un adverbe"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans la deuxième phrase, {ar|صَبَاحَ} est ce que Zayd a redouté : il n'indique pas quand Zayd a eu peur. Ce n'est donc pas un adverbe de temps."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l21.grammar-1#7", "type": "present", "item": "p:zarf-fi-regle" },
+    {
+      "id": "ajroumiya.l21.grammar-1#8",
+      "type": "true_false",
+      "statement": {
+        "fr": "Dans {ar|خَافَ زَيْدٌ صَبَاحَ الِامْتِحَانِ} (« Zayd a redouté la matinée de l'examen »), le mot {ar|صَبَاحَ} est un adverbe de temps."
+      },
+      "answer": false,
+      "explain": "Si on met {ar|فِي} devant {ar|صَبَاحَ}, le sens change : Zayd redoute la matinée elle-même, il ne dit pas quand il a eu peur. Ce n'est pas un adverbe."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-1#9",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|غَدًا} est-il un adverbe dans {ar|يَذْهَبُ زَيْدٌ غَدًا} ?" },
+      "choices": [
+        { "fr": "parce qu'il dit quand Zayd ira, et que le sens ne change pas avec « dans »" },
+        { "fr": "parce qu'il est le sujet du verbe" },
+        { "fr": "parce qu'il dit où Zayd ira" }
+      ],
+      "answer": 0,
+      "explain": "Il indique le temps de l'action, et on pourrait dire « dans demain » sans changer le sens : c'est l'épreuve du professeur."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-1#10",
+      "type": "fill_gap",
+      "sentence": "يَذْهَبُ زَيْدٌ {0}.",
+      "fr": "Zayd partira demain.",
+      "gaps": [ { "answers": ["غَدًا"] } ],
+      "options": ["غَدًا", "أَمْسِ", "كَثِيرًا"],
+      "explain": "{ar|غَدًا} veut dire « demain ». {ar|أَمْسِ} veut dire « hier » et {ar|كَثِيرًا} « beaucoup »."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-1#11",
+      "type": "order",
+      "fr": "Je te rendrai visite demain.",
+      "answers": [["أَزُورُكَ", "غَدًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe avec son pronom collé, puis l'adverbe de temps."
+    }
+  ]
+}

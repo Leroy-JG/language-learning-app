@@ -1,0 +1,113 @@
+{
+  "id": "ajroumiya.l21.grammar-5",
+  "type": "grammar",
+  "title": "Le lieu vague et le lieu précis",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l21.grammar-5#1",
+      "type": "tip",
+      "title": "Deux sortes de noms de lieu",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur range les noms de lieu en deux sortes, comme les noms de temps."
+        },
+        {
+          "type": "table",
+          "header": ["La sorte", "Le lieu", "Exemples du professeur"],
+          "rows": [
+            [
+              "{ar|مُبْهَمٌ} : vague",
+              "un lieu sans forme visible ni limites qui l'enferment",
+              "{ar|فَوْقَ}, {ar|أَمَامَ}, {ar|بَرِيدًا}, {ar|مِيلًا}"
+            ],
+            [
+              "{ar|مُخْتَصٌّ} : précis",
+              "un lieu qui a une forme visible et des limites",
+              "{ar|بَيْتٌ}, {ar|مَسْجِدٌ}, {ar|بَلَدٌ}, {ar|غُرْفَةٌ}"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Un lieu précis n'est pas adverbe : il faut le mettre après {ar|فِي}, et il est alors au génitif."
+        },
+        { "type": "example", "ar": "زَيْدٌ يَنَامُ فِي الْغُرْفَةِ.", "fr": "Zayd dort dans la chambre." },
+        { "type": "example", "ar": "زَيْدٌ يَقْرَأُ فِي الْمَسْجِدِ.", "fr": "Zayd lit dans la mosquée." }
+      ]
+    },
+    { "id": "ajroumiya.l21.grammar-5#2", "type": "present", "item": "p:zarf-makan-mubham" },
+    {
+      "id": "ajroumiya.l21.grammar-5#3",
+      "type": "sort",
+      "categories": [ { "fr": "lieu vague" }, { "fr": "lieu précis" } ],
+      "cards": [
+        { "ar": "فَوْقَ", "category": 0 },
+        { "ar": "مَسْجِدٌ", "category": 1 },
+        { "ar": "أَمَامَ", "category": 0 },
+        { "ar": "غُرْفَةٌ", "category": 1 },
+        { "ar": "تَحْتَ", "category": 0 },
+        { "ar": "بَلَدٌ", "category": 1 }
+      ],
+      "instruction": "Vague ou précis ?",
+      "instructionAr": "أَهٰذَا مُبْهَمٌ أَمْ مُخْتَصٌّ؟",
+      "explain": "Un lieu vague n'a ni forme visible ni limites (au-dessus, devant, sous) ; un lieu précis a une forme et des limites (une mosquée, une chambre, un pays)."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-5#4",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi dit-on {ar|زَيْدٌ يَنَامُ فِي الْغُرْفَةِ} et non {ar|زَيْدٌ يَنَامُ الْغُرْفَةَ} ?" },
+      "choices": [
+        { "fr": "parce qu'une chambre est un lieu précis : il faut la préposition {ar|فِي}" },
+        { "fr": "parce qu'une chambre est un lieu vague" },
+        { "fr": "parce que le verbe est au passé" }
+      ],
+      "answer": 0,
+      "explain": "Seul le nom vague peut être adverbe de lieu. La chambre est un lieu précis : on le met après {ar|فِي}."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-5#5",
+      "type": "sort",
+      "categories": [ { "fr": "la préposition et son nom" }, { "fr": "un adverbe" } ],
+      "cards": [
+        { "ar": "فِي الْغُرْفَةِ", "category": 0 },
+        { "ar": "أَمَامَ الْمَسْجِدِ", "category": 1 },
+        { "ar": "فِي الْمَسْجِدِ", "category": 0 },
+        { "ar": "فَوْقَ الْبَيْتِ", "category": 1 },
+        { "ar": "تَحْتَ الشَّجَرَةِ", "category": 1 },
+        { "ar": "فِي الْبَلَدِ", "category": 0 }
+      ],
+      "instruction": "Préposition et son nom, ou adverbe ?",
+      "instructionAr": "أَهٰذَا جَارٌّ وَمَجْرُورٌ أَمْ ظَرْفٌ؟",
+      "explain": "Après {ar|فِي}, le nom est au génitif : c'est une préposition et son nom. {ar|أَمَامَ}, {ar|فَوْقَ} et {ar|تَحْتَ} sont des adverbes de lieu."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-5#6",
+      "type": "true_false",
+      "statement": {
+        "fr": "Pour dire « Je me suis assis dans la mosquée », on met {ar|الْمَسْجِدَ} à l'accusatif, sans préposition."
+      },
+      "answer": false,
+      "explain": "La mosquée est un lieu précis : il ne peut pas être adverbe. On dit {ar|جَلَسْتُ فِي الْمَسْجِدِ}."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-5#7",
+      "type": "fill_gap",
+      "sentence": "زَيْدٌ يَقْرَأُ {0} الْمَسْجِدِ.",
+      "fr": "Zayd lit dans la mosquée.",
+      "gaps": [ { "answers": ["فِي"] } ],
+      "options": ["فِي", "فَوْقَ", "أَمَامَ"],
+      "explain": "« Dans » se dit {ar|فِي} : le nom qui la suit est au génitif. {ar|فَوْقَ} veut dire « au-dessus de » et {ar|أَمَامَ} « devant »."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-5#8",
+      "type": "order",
+      "fr": "Zayd dort dans la chambre.",
+      "answers": [["زَيْدٌ", "يَنَامُ", "فِي", "الْغُرْفَةِ"], ["يَنَامُ", "زَيْدٌ", "فِي", "الْغُرْفَةِ"]],
+      "punctuation": ".",
+      "explain": "Le sujet, le verbe, {ar|فِي}, puis le lieu précis au génitif."
+    }
+  ]
+}
