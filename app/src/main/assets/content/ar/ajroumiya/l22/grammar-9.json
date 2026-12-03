@@ -1,0 +1,178 @@
+{
+  "id": "ajroumiya.l22.grammar-9",
+  "type": "grammar",
+  "title": "Le mot exclu après {ar|إِلَّا} : deux formes, ou sa fonction",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l22.grammar-9#1",
+      "type": "tip",
+      "title": "Deux formes permises",
+      "blocks": [
+        { "type": "paragraph", "text": "Dans un seul cas, le mot exclu a deux formes permises :" },
+        {
+          "type": "resume",
+          "ar": "يَجُوزُ الْإِتْبَاعُ وَنَصْبُ الْمُسْتَثْنَى فِي حَالَةٍ وَاحِدَةٍ: إِذَا كَانَ الِاسْتِثْنَاءُ تَامًّا مُتَّصِلًا مَنْفِيًّا",
+          "fr": "On peut faire suivre le mot exclu, ou le mettre à l'accusatif, dans un seul cas : quand l'exception est complète, liée et non affirmative."
+        },
+        {
+          "type": "example",
+          "ar": "مَا جَاءَ الْقَوْمُ إِلَّا زَيْدٌ.",
+          "fr": "Les gens ne sont pas venus, sauf Zayd (au nominatif)."
+        },
+        {
+          "type": "example",
+          "ar": "مَا جَاءَ الْقَوْمُ إِلَّا زَيْدًا.",
+          "fr": "Les gens ne sont pas venus, sauf Zayd (à l'accusatif)."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "« Faire suivre » ({ar|الْإِتْبَاعُ}) veut dire que le mot exclu prend le même cas que l'ensemble d'où l'on exclut : on dit que c'est son remplaçant ({ar|بَدَلٌ}). Ici, {ar|الْقَوْمُ} est le sujet, au nominatif : le remplaçant {ar|زَيْدٌ} est donc au nominatif. L'autre forme est l'accusatif d'exception : {ar|زَيْدًا}."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l22.grammar-9#2",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|مَا جَاءَ الْقَوْمُ إِلَّا زَيْدٌ}, pourquoi {ar|زَيْدٌ} est-il au nominatif ?" },
+      "choices": [
+        { "fr": "parce qu'il remplace {ar|الْقَوْمُ}, qui est au nominatif" },
+        { "fr": "parce qu'il est le complément d'objet" },
+        { "fr": "parce qu'il suit une préposition" }
+      ],
+      "answer": 0,
+      "explain": "Le mot exclu prend le cas de l'ensemble d'où l'on exclut. {ar|الْقَوْمُ} est le sujet, au nominatif : {ar|زَيْدٌ} aussi."
+    },
+    {
+      "id": "ajroumiya.l22.grammar-9#3",
+      "type": "tip",
+      "title": "Selon sa fonction",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand l'exception est incomplète (« vidée »), il n'y a pas d'ensemble d'où l'on exclut. Le mot exclu prend alors le cas que demande sa fonction dans la phrase."
+        },
+        {
+          "type": "resume",
+          "ar": "يَجِبُ إِعْرَابُ الْمُسْتَثْنَى بِالْعَامِلِ حَسَبَ مَوْقِعِهِ مِنَ الْجُمْلَةِ فِي حَالَةٍ وَاحِدَةٍ: إِذَا كَانَ الِاسْتِثْنَاءُ مُفَرَّغًا",
+          "fr": "Le mot exclu prend le cas que demande son gouverneur, selon sa place dans la phrase, dans un seul cas : quand l'exception est vidée."
+        },
+        {
+          "type": "paragraph",
+          "text": "Pour trouver sa fonction, le professeur supprime {ar|مَا} et {ar|إِلَّا} de la phrase :"
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "Sans {ar|مَا} ni {ar|إِلَّا}", "La fonction du mot exclu"],
+          "rows": [
+            ["{ar|مَا جَاءَ إِلَّا زَيْدٌ}", "{ar|جَاءَ زَيْدٌ}", "sujet : nominatif"],
+            ["{ar|مَا ضَرَبْتُ إِلَّا زَيْدًا}", "{ar|ضَرَبْتُ زَيْدًا}", "complément d'objet : accusatif"],
+            ["{ar|مَا مَرَرْتُ إِلَّا بِزَيْدٍ}", "{ar|مَرَرْتُ بِزَيْدٍ}", "après {ar|بِ} : génitif"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l22.grammar-9#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|مَا ضَرَبْتُ إِلَّا زَيْدًا}, pourquoi {ar|زَيْدًا} est-il à l'accusatif ?" },
+      "choices": [
+        { "fr": "parce qu'il est le complément d'objet de {ar|ضَرَبْتُ}" },
+        { "fr": "parce que l'exception est coupée" },
+        { "fr": "parce qu'il remplace un ensemble cité avant" }
+      ],
+      "answer": 0,
+      "explain": "L'exception est incomplète : aucun ensemble n'est cité. Sans {ar|مَا} ni {ar|إِلَّا}, on lit {ar|ضَرَبْتُ زَيْدًا} : {ar|زَيْدًا} est le complément d'objet."
+    },
+    {
+      "id": "ajroumiya.l22.grammar-9#5",
+      "type": "sort",
+      "categories": [ { "fr": "L'accusatif obligatoire" }, { "fr": "Deux formes permises" }, { "fr": "Le cas de sa fonction" } ],
+      "cards": [
+        { "ar": "جَاءَ الْقَوْمُ إِلَّا زَيْدًا", "category": 0 },
+        { "ar": "جَاءَ الْقَوْمُ إِلَّا كَلْبًا", "category": 0 },
+        { "ar": "خَرَجَ النَّاسُ إِلَّا عَمْرًا", "category": 0 },
+        { "ar": "مَا جَاءَ الْقَوْمُ إِلَّا زَيْدٌ", "category": 1 },
+        { "ar": "مَا جَاءَ إِلَّا زَيْدٌ", "category": 2 },
+        { "ar": "مَا مَرَرْتُ إِلَّا بِزَيْدٍ", "category": 2 }
+      ],
+      "instruction": "Quelle situation ?",
+      "explain": "Complète et affirmative, ou coupée : l'accusatif est obligatoire. Complète, liée et non affirmative ({ar|مَا جَاءَ الْقَوْمُ إِلَّا زَيْدٌ}) : deux formes. Incomplète ({ar|مَا جَاءَ إِلَّا زَيْدٌ}, {ar|مَا مَرَرْتُ إِلَّا بِزَيْدٍ}) : le cas de la fonction."
+    },
+    {
+      "id": "ajroumiya.l22.grammar-9#6",
+      "type": "analysis",
+      "words": ["مَا", "جَاءَ", "إِلَّا", "زَيْدٌ"],
+      "fr": "Seul Zayd est venu.",
+      "targets": [
+        {
+          "word": 3,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فَاعِلٌ", "fr": "sujet" },
+                { "ar": "مُسْتَثْنًى", "fr": "mot exclu" },
+                { "ar": "بَدَلٌ", "fr": "remplaçant" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|زَيْدٌ} : sujet, au nominatif ; la marque de son nominatif est la damma apparente."
+        }
+      ],
+      "explain": "L'exception est incomplète : sans {ar|مَا} ni {ar|إِلَّا}, on lit {ar|جَاءَ زَيْدٌ}. {ar|زَيْدٌ} est le sujet, au nominatif."
+    },
+    {
+      "id": "ajroumiya.l22.grammar-9#7",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|مَا جَاءَ إِلَّا زَيْدٌ}, le mot {ar|زَيْدٌ} est un accusatif d'exception." },
+      "answer": false,
+      "explain": "L'exception est incomplète : {ar|زَيْدٌ} prend le cas de sa fonction. Il est le sujet de {ar|جَاءَ}, donc au nominatif."
+    },
+    {
+      "id": "ajroumiya.l22.grammar-9#8",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "مَا مَرَرْتُ إِلَّا {0}.",
+      "answers": ["بِزَيْدٍ"],
+      "fr": "Je ne suis passé que près de Zayd.",
+      "harakat": true,
+      "explain": "Après {ar|بِ}, le mot est au génitif : {ar|بِزَيْدٍ}. L'exception est incomplète : le mot exclu garde le cas que demande sa fonction."
+    },
+    {
+      "id": "ajroumiya.l22.grammar-9#9",
+      "type": "order",
+      "fr": "Je n'ai frappé que Zayd.",
+      "answers": [["مَا", "ضَرَبْتُ", "إِلَّا", "زَيْدًا"]],
+      "punctuation": ".",
+      "explain": "La négation, le verbe, l'outil, puis le mot exclu : le complément d'objet, à l'accusatif."
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "id": "ajroumiya.l22.grammar-8",
+  "type": "grammar",
+  "title": "Le mot exclu après {ar|إِلَّا} : l'accusatif obligatoire",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l22.grammar-8#1",
+      "type": "tip",
+      "title": "Le livre dit trois choses",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre dit ce que devient le mot exclu après {ar|إِلَّا}. Selon la phrase, il y a trois situations : l'accusatif obligatoire, deux formes permises, ou le cas que demande sa fonction. Lis d'abord le passage en entier :"
+        }
+      ]
+    },
+    { "id": "ajroumiya.l22.grammar-8#2", "type": "present", "item": "p:istithna-illa-matn" },
+    {
+      "id": "ajroumiya.l22.grammar-8#3",
+      "type": "tip",
+      "title": "Quand l'accusatif est obligatoire",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne deux cas où le mot exclu est obligatoirement à l'accusatif :"
+        },
+        {
+          "type": "resume",
+          "ar": "يَجِبُ نَصْبُ الْمُسْتَثْنَى فِي حَالَتَيْنِ: إِذَا كَانَ الِاسْتِثْنَاءُ مُنْقَطِعًا، وَإِذَا كَانَ الِاسْتِثْنَاءُ تَامًّا مُتَّصِلًا مُوجَبًا",
+          "fr": "Le mot exclu est obligatoirement à l'accusatif dans deux cas : quand l'exception est coupée, et quand elle est complète, liée et affirmative."
+        },
+        {
+          "type": "table",
+          "header": ["Le cas", "Exemple", "Sens"],
+          "rows": [
+            [
+              "complète, liée, affirmative",
+              "{ar|جَاءَ الْقَوْمُ إِلَّا زَيْدًا.}",
+              "Les gens sont venus, sauf Zayd."
+            ],
+            ["coupée", "{ar|جَاءَ الْقَوْمُ إِلَّا كَلْبًا.}", "Les gens sont venus, sauf un chien."]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur donne ici l'accusatif pour toute exception coupée. Dans ce cours, les exemples coupés sont affirmatifs."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l22.grammar-8#4",
+      "type": "spot",
+      "instruction": "Touche le mot exclu.",
+      "instructionAr": "عَيِّنِ الْمُسْتَثْنَى.",
+      "words": ["خَرَجَ", "النَّاسُ", "إِلَّا", "عَمْرًا"],
+      "answers": [3],
+      "fr": "Les gens sont sortis, sauf ʿAmr.",
+      "explain": "{ar|عَمْرًا} vient après {ar|إِلَّا} : c'est le mot exclu."
+    },
+    {
+      "id": "ajroumiya.l22.grammar-8#5",
+      "type": "question",
+      "prompt": {
+        "fr": "Pourquoi {ar|زَيْدًا} est-il obligatoirement à l'accusatif dans {ar|جَاءَ الْقَوْمُ إِلَّا زَيْدًا} ?"
+      },
+      "choices": [
+        { "fr": "parce que l'exception est complète, liée et affirmative" },
+        { "fr": "parce que l'exception est incomplète" },
+        { "fr": "parce qu'une négation précède" }
+      ],
+      "answer": 0,
+      "explain": "L'ensemble {ar|الْقَوْمُ} est dans la phrase, Zayd en fait partie, et rien ne nie le verbe : l'accusatif est obligatoire."
+    },
+    {
+      "id": "ajroumiya.l22.grammar-8#6",
+      "type": "analysis",
+      "words": ["جَاءَ", "الْقَوْمُ", "إِلَّا", "زَيْدًا"],
+      "fr": "Les gens sont venus, sauf Zayd.",
+      "targets": [
+        {
+          "word": 3,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مُسْتَثْنًى", "fr": "mot exclu" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "تَمْيِيزٌ", "fr": "précision" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|زَيْدًا} : mot exclu, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "Il vient après {ar|إِلَّا} dans une exception complète, liée et affirmative : c'est le mot exclu, à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l22.grammar-8#7",
+      "type": "true_false",
+      "statement": {
+        "fr": "Dans {ar|جَاءَ الْقَوْمُ إِلَّا كَلْبًا}, le mot {ar|كَلْبًا} est à l'accusatif parce que l'exception est coupée."
+      },
+      "answer": true,
+      "explain": "Un chien n'est pas de la même espèce que des gens : l'exception est coupée, et le mot exclu est à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l22.grammar-8#8",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "جَاءَ الْقَوْمُ إِلَّا {0}.",
+      "answers": ["زَيْدًا"],
+      "fr": "Les gens sont venus, sauf Zayd.",
+      "harakat": true,
+      "explain": "Dans une exception complète, liée et affirmative, le mot exclu est à l'accusatif : {ar|زَيْدًا}."
+    },
+    {
+      "id": "ajroumiya.l22.grammar-8#9",
+      "type": "order",
+      "fr": "Les gens sont sortis, sauf ʿAmr.",
+      "answers": [["خَرَجَ", "النَّاسُ", "إِلَّا", "عَمْرًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe, l'ensemble d'où l'on exclut, l'outil, puis le mot exclu."
+    }
+  ]
+}

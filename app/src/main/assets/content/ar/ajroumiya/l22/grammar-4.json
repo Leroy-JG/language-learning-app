@@ -1,0 +1,197 @@
+{
+  "id": "ajroumiya.l22.grammar-4",
+  "type": "grammar",
+  "title": "La précision du rapport : celle qui a été changée",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l22.grammar-4#1",
+      "type": "tip",
+      "title": "Changée ou non changée",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La précision du rapport éclaire une phrase entière. Le professeur la range en deux familles :"
+        },
+        {
+          "type": "table",
+          "header": ["La famille", "Ce que cela veut dire"],
+          "rows": [
+            [
+              "{ar|الْمُحَوَّلُ} : la précision changée",
+              "dans la phrase d'origine, ce mot était un sujet, un complément d'objet ou un sujet de phrase nominale"
+            ],
+            ["{ar|غَيْرُ الْمُحَوَّلِ} : la précision non changée", "il n'y a pas de phrase d'origine de ce genre"]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "الْمُحَوَّلُ: أَنَّ التَّمْيِيزَ كَانَ فَاعِلًا أَوْ مَفْعُولًا أَوْ مُبْتَدَأً فِي أَصْلِ الْجُمْلَةِ ثُمَّ جُعِلَ تَمْيِيزًا",
+          "fr": "Changée veut dire que la précision était un sujet, un complément d'objet ou un sujet de phrase nominale dans la phrase d'origine, puis qu'on en a fait une précision."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l22.grammar-4#2",
+      "type": "tip",
+      "title": "Un exemple pas à pas",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans {ar|تَفَقَّأَ بَكْرٌ شَحْمًا}, le professeur retrouve la phrase d'origine : la graisse de Bakr a éclaté."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "تَفَقَّأَ شَحْمُ بَكْرٍ", "fr": "La graisse de Bakr a éclaté." },
+              "to": { "ar": "تَفَقَّأَ بَكْرٌ شَحْمًا", "fr": "Bakr est gras à éclater." },
+              "label": "le sujet devient la précision"
+            }
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "ثُمَّ حُذِفَ الْفَاعِلُ فَأُقِيمَ الْمُضَافُ إِلَيْهِ مَقَامَهُ وَصَارَ الْفَاعِلُ الْمَحْذُوفُ تَمْيِيزًا",
+          "fr": "Puis le sujet a été supprimé, le complément d'annexion a pris sa place, et le sujet supprimé est devenu la précision."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans la phrase d'origine, {ar|شَحْمُ} est le sujet et {ar|بَكْرٍ} son complément d'annexion. Dans la nouvelle phrase, {ar|بَكْرٌ} est le sujet, au nominatif, et {ar|شَحْمًا} est la précision, à l'accusatif."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l22.grammar-4#3", "type": "present", "item": "w:tafaqqaa" },
+    { "id": "ajroumiya.l22.grammar-4#4", "type": "present", "item": "w:shahm" },
+    {
+      "id": "ajroumiya.l22.grammar-4#5",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|تَفَقَّأَ شَحْمُ بَكْرٍ} (« la graisse de Bakr a éclaté »), quel mot est le sujet ?" },
+      "choices": [ { "ar": "شَحْمُ" }, { "ar": "بَكْرٍ" }, { "ar": "تَفَقَّأَ" } ],
+      "answer": 0,
+      "explain": "{ar|شَحْمُ} fait l'action d'éclater : c'est le sujet. {ar|بَكْرٍ} est son complément d'annexion, au génitif."
+    },
+    {
+      "id": "ajroumiya.l22.grammar-4#6",
+      "type": "tip",
+      "title": "Trois origines, trois versets",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur montre les trois origines de la précision changée, chacune avec un verset :"
+        },
+        {
+          "type": "table",
+          "header": ["La précision était d'abord", "Le verset", "La phrase d'origine"],
+          "rows": [
+            [
+              "un sujet",
+              "{ar|وَاشْتَعَلَ الرَّأْسُ شَيْبًا} : « ma tête s'est enflammée de cheveux blancs » (Coran 19:4)",
+              "{ar|اِشْتَعَلَ شَيْبُ الرَّأْسِ}"
+            ],
+            [
+              "un complément d'objet",
+              "{ar|وَفَجَّرْنَا الْأَرْضَ عُيُونًا} : « et fîmes jaillir la terre en sources » (Coran 54:12)",
+              "{ar|وَفَجَّرْنَا عُيُونَ الْأَرْضِ}"
+            ],
+            [
+              "un sujet de phrase nominale",
+              "{ar|أَنَا أَكْثَرُ مِنْكَ مَالًا وَأَعَزُّ نَفَرًا} : « Je possède plus de biens que toi, et je suis plus puissant que toi grâce à mon clan. » (Coran 18:34)",
+              "{ar|مَالِي أَكْثَرُ مِنْ مَالِكَ وَنَفَرِي أَعَزُّ مِنْ نَفَرِكَ}"
+            ]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "وَالْمُرَادُ بِهٰذَا الْأُسْلُوبِ الْمُبَالَغَةُ، كَأَنَّ الرَّأْسَ كُلَّهُ اشْتَعَلَ",
+          "fr": "Le but de cette façon de dire est l'exagération : comme si la tête tout entière s'était enflammée."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l22.grammar-4#7", "type": "present", "item": "w:ishtaala" },
+    { "id": "ajroumiya.l22.grammar-4#8", "type": "present", "item": "w:shayb" },
+    {
+      "id": "ajroumiya.l22.grammar-4#9",
+      "type": "sort",
+      "categories": [ { "fr": "Un sujet" }, { "fr": "Un complément d'objet" }, { "fr": "Un sujet de phrase nominale" } ],
+      "cards": [
+        { "ar": "اِشْتَعَلَ الرَّأْسُ شَيْبًا", "category": 0 },
+        { "ar": "تَفَقَّأَ بَكْرٌ شَحْمًا", "category": 0 },
+        { "ar": "اِزْدَادَ الطَّالِبُ عِلْمًا", "category": 0 },
+        { "ar": "وَفَجَّرْنَا الْأَرْضَ عُيُونًا", "category": 1 },
+        { "ar": "أَنَا أَكْثَرُ مِنْكَ مَالًا", "category": 2 }
+      ],
+      "instruction": "D'abord un sujet, un complément d'objet ou un sujet de phrase nominale ?",
+      "explain": "Phrases d'origine : {ar|اِشْتَعَلَ شَيْبُ الرَّأْسِ}, {ar|تَفَقَّأَ شَحْمُ بَكْرٍ} et {ar|اِزْدَادَ عِلْمُ الطَّالِبِ} (le sujet est le premier mot) ; {ar|وَفَجَّرْنَا عُيُونَ الْأَرْضِ} (le complément d'objet est le premier mot) ; {ar|مَالِي أَكْثَرُ مِنْ مَالِكَ} (le sujet de la phrase nominale est le premier mot)."
+    },
+    { "id": "ajroumiya.l22.grammar-4#10", "type": "present", "item": "w:nafar" },
+    {
+      "id": "ajroumiya.l22.grammar-4#11",
+      "type": "question",
+      "prompt": {
+        "fr": "Dans {ar|اِزْدَادَ الطَّالِبُ عِلْمًا}, quel mot était le sujet dans la phrase d'origine {ar|اِزْدَادَ عِلْمُ الطَّالِبِ} ?"
+      },
+      "choices": [ { "ar": "عِلْمًا" }, { "ar": "الطَّالِبُ" }, { "ar": "اِزْدَادَ" } ],
+      "answer": 0,
+      "explain": "Dans la phrase d'origine, {ar|عِلْمُ} est le sujet et {ar|الطَّالِبِ} son complément d'annexion. Dans la nouvelle phrase, {ar|الطَّالِبُ} devient le sujet et {ar|عِلْمًا} la précision."
+    },
+    {
+      "id": "ajroumiya.l22.grammar-4#12",
+      "type": "analysis",
+      "words": ["اِشْتَعَلَ", "الرَّأْسُ", "شَيْبًا"],
+      "fr": "La tête s'est enflammée de cheveux blancs.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "تَمْيِيزٌ", "fr": "précision" },
+                { "ar": "حَالٌ", "fr": "état" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|شَيْبًا} : précision, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "Il dit en quoi la tête s'est enflammée : c'est la précision du rapport."
+    },
+    {
+      "id": "ajroumiya.l22.grammar-4#13",
+      "type": "order",
+      "fr": "La tête s'est enflammée de cheveux blancs.",
+      "answers": [["اِشْتَعَلَ", "الرَّأْسُ", "شَيْبًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le sujet, puis la précision."
+    }
+  ]
+}

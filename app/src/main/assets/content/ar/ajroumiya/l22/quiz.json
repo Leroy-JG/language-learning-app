@@ -1,0 +1,196 @@
+{
+  "id": "ajroumiya.l22.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l22.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la définition de la précision ?" },
+      "choices": [
+        { "fr": "le nom à l'accusatif qui explique ce qui est vague" },
+        { "fr": "le nom de temps à l'accusatif, avec « dans » sous-entendu" },
+        { "fr": "le nom dérivé, à l'accusatif, qui explique la manière d'être de son propriétaire" }
+      ],
+      "answer": 0,
+      "explain": "Le livre dit : le nom à l'accusatif qui explique ce qui est vague parmi les mots ou les phrases. Les deux autres définitions sont celles de l'adverbe de temps et de l'état."
+    },
+    {
+      "id": "ajroumiya.l22.quiz#2",
+      "type": "true_false",
+      "statement": { "fr": "Selon le livre, la précision est toujours indéfinie." },
+      "answer": true,
+      "explain": "Le livre dit : « la précision n'est qu'indéfinie »."
+    },
+    {
+      "id": "ajroumiya.l22.quiz#3",
+      "type": "sort",
+      "categories": [ { "fr": "La précision de la chose" }, { "fr": "La précision du rapport" } ],
+      "cards": [
+        { "ar": "اِشْتَرَيْتُ عِشْرِينَ غُلَامًا", "category": 0 },
+        { "ar": "مَلَكْتُ تِسْعِينَ نَعْجَةً", "category": 0 },
+        { "ar": "لِي رِطْلٌ زَيْتًا", "category": 0 },
+        { "ar": "تَصَبَّبَ زَيْدٌ عَرَقًا", "category": 1 },
+        { "ar": "طَابَ مُحَمَّدٌ نَفْسًا", "category": 1 },
+        { "ar": "اِشْتَعَلَ الرَّأْسُ شَيْبًا", "category": 1 }
+      ],
+      "instruction": "Précision de la chose ou précision du rapport ?",
+      "instructionAr": "أَهٰذَا تَمْيِيزُ الذَّاتِ أَمْ تَمْيِيزُ النِّسْبَةِ؟",
+      "explain": "Après un nombre ou une mesure, c'est la précision de la chose. Après toute une phrase, qui ne contient aucun mot vague, c'est la précision du rapport."
+    },
+    {
+      "id": "ajroumiya.l22.quiz#4",
+      "type": "spot",
+      "instruction": "Touche la précision.",
+      "instructionAr": "عَيِّنِ التَّمْيِيزَ.",
+      "words": ["تَفَقَّأَ", "بَكْرٌ", "شَحْمًا"],
+      "answers": [2],
+      "fr": "Bakr a éclaté de graisse.",
+      "explain": "{ar|شَحْمًا} dit en quoi Bakr a éclaté : c'est la précision."
+    },
+    {
+      "id": "ajroumiya.l22.quiz#5",
+      "type": "fill_gap",
+      "sentence": "زَيْدٌ أَكْرَمُ مِنْكَ {0}.",
+      "fr": "Zayd est plus noble que toi par son père.",
+      "gaps": [ { "answers": ["أَبًا"] } ],
+      "options": ["أَبًا", "أَبُوكَ", "الْأَبَ"],
+      "explain": "La précision est indéfinie et à l'accusatif : {ar|أَبًا}."
+    },
+    {
+      "id": "ajroumiya.l22.quiz#6",
+      "type": "question",
+      "prompt": { "fr": "Selon le professeur, on peut mettre la précision au génitif, sauf…" },
+      "choices": [
+        { "fr": "le nombre et la précision changée" },
+        { "fr": "la mesure et la matière" },
+        { "fr": "la précision du poids" }
+      ],
+      "answer": 0,
+      "explain": "On peut dire {ar|هٰذَا خَاتَمٌ مِنْ حَدِيدٍ} ou {ar|اِشْتَرَيْتُ صَاعًا مِنْ تَمْرٍ} ; mais pas après un nombre, ni pour la précision changée."
+    },
+    {
+      "id": "ajroumiya.l22.quiz#7",
+      "type": "question",
+      "prompt": { "fr": "Combien d'outils d'exception le livre cite-t-il ?" },
+      "choices": [ { "fr": "huit" }, { "fr": "six" }, { "fr": "dix" } ],
+      "answer": 0,
+      "explain": "Le livre dit : « les outils d'exception sont huit »."
+    },
+    {
+      "id": "ajroumiya.l22.quiz#8",
+      "type": "sort",
+      "categories": [ { "fr": "Une lettre" }, { "fr": "Un nom" }, { "fr": "Un verbe ou une préposition" } ],
+      "cards": [
+        { "ar": "إِلَّا", "category": 0 },
+        { "ar": "غَيْرُ", "category": 1 },
+        { "ar": "سَوَاءٌ", "category": 1 },
+        { "ar": "خَلَا", "category": 2 },
+        { "ar": "حَاشَا", "category": 2 }
+      ],
+      "instruction": "Une lettre, un nom ou un verbe ?",
+      "instructionAr": "أَهٰذَا حَرْفٌ أَمِ اسْمٌ أَمْ فِعْلٌ؟",
+      "explain": "{ar|إِلَّا} est une lettre ; {ar|غَيْرُ}, {ar|سِوَى}, {ar|سُوَى} et {ar|سَوَاءٌ} sont des noms ; {ar|خَلَا}, {ar|عَدَا} et {ar|حَاشَا} sont des verbes ou des prépositions."
+    },
+    {
+      "id": "ajroumiya.l22.quiz#9",
+      "type": "analysis",
+      "words": ["جَاءَ", "الطُّلَّابُ", "إِلَّا", "زَيْدًا"],
+      "fr": "Les étudiants sont venus, sauf Zayd.",
+      "targets": [
+        {
+          "word": 3,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مُسْتَثْنًى", "fr": "mot exclu" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "تَمْيِيزٌ", "fr": "précision" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|زَيْدًا} : mot exclu, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "La phrase est complète et affirmative : le mot exclu est à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l22.quiz#10",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|مَا جَاءَ إِلَّا زَيْدٌ}, pourquoi {ar|زَيْدٌ} est-il au nominatif ?" },
+      "choices": [
+        { "fr": "parce que c'est le sujet de {ar|جَاءَ}" },
+        { "fr": "parce qu'il suit {ar|إِلَّا}" },
+        { "fr": "parce qu'il est exclu" }
+      ],
+      "answer": 0,
+      "explain": "L'exception est incomplète : sans {ar|مَا} ni {ar|إِلَّا}, on lit {ar|جَاءَ زَيْدٌ}. Le mot exclu prend le cas de sa fonction."
+    },
+    {
+      "id": "ajroumiya.l22.quiz#11",
+      "type": "true_false",
+      "statement": { "fr": "Après {ar|غَيْرَ}, le mot exclu est au génitif." },
+      "answer": true,
+      "explain": "Le mot exclu est annexé à {ar|غَيْرَ} : il est au génitif, comme dans {ar|جَاءَ الْقَوْمُ غَيْرَ زَيْدٍ}."
+    },
+    {
+      "id": "ajroumiya.l22.quiz#12",
+      "type": "question",
+      "prompt": {
+        "fr": "Dans {ar|جَاءَ الْقَوْمُ مَا عَدَا زَيْدًا}, pourquoi le mot exclu ne peut-il pas être au génitif ?"
+      },
+      "choices": [
+        { "fr": "parce que {ar|مَا} précède : {ar|عَدَا} est alors un verbe" },
+        { "fr": "parce que l'exception est coupée" },
+        { "fr": "parce que {ar|زَيْدًا} est un nom propre" }
+      ],
+      "answer": 0,
+      "explain": "Après {ar|مَا}, l'outil est obligatoirement un verbe : le mot exclu est à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l22.quiz#13",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "جَاءَ الْقَوْمُ غَيْرَ {0}.",
+      "answers": ["زَيْدٍ"],
+      "fr": "Les gens sont venus, excepté Zayd.",
+      "harakat": true,
+      "explain": "Le mot exclu est annexé à {ar|غَيْرَ} : au génitif, {ar|زَيْدٍ}."
+    },
+    {
+      "id": "ajroumiya.l22.quiz#14",
+      "type": "order",
+      "fr": "Les gens sont venus, sauf Zayd.",
+      "answers": [["جَاءَ", "الْقَوْمُ", "إِلَّا", "زَيْدًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe, l'ensemble, l'outil, puis le mot exclu à l'accusatif."
+    }
+  ]
+}

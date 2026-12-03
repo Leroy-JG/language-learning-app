@@ -1,0 +1,186 @@
+{
+  "id": "ajroumiya.l22.grammar-10",
+  "type": "grammar",
+  "title": "Les outils-noms : {ar|غَيْرُ} et ses sœurs",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l22.grammar-10#1",
+      "type": "tip",
+      "title": "Le livre, puis le professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand l'outil est un nom, le mot exclu est toujours au génitif : il est le complément d'annexion de l'outil. Le professeur ajoute que l'outil, lui, prend le cas que prendrait le mot exclu après {ar|إِلَّا}."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l22.grammar-10#2", "type": "present", "item": "p:istithna-ghayr-matn" },
+    {
+      "id": "ajroumiya.l22.grammar-10#3",
+      "type": "tip",
+      "title": "Le mot exclu au génitif, l'outil selon la phrase",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "حُكْمُ الْمُسْتَثْنَى بِالْأَسْمَاءِ: الْمُسْتَثْنَى مَجْرُورٌ بِالْإِضَافَةِ إِلَى أَدَاةِ الِاسْتِثْنَاءِ، وَأَدَاةُ الِاسْتِثْنَاءِ تَأْخُذُ حُكْمَ الْمُسْتَثْنَى بِإِلَّا عَلَى التَّفْصِيلِ السَّابِقِ",
+          "fr": "Le mot exclu est au génitif par l'annexion à l'outil, et l'outil prend le cas qu'aurait le mot exclu après {ar|إِلَّا}, selon ce qui précède."
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "Le cas de l'outil", "Pourquoi"],
+          "rows": [
+            ["{ar|جَاءَ الْقَوْمُ غَيْرَ زَيْدٍ.}", "accusatif : {ar|غَيْرَ}", "complète, liée, affirmative"],
+            [
+              "{ar|مَا جَاءَ الْقَوْمُ غَيْرُ زَيْدٍ.} ou {ar|غَيْرَ زَيْدٍ.}",
+              "nominatif ou accusatif",
+              "complète, liée, non affirmative"
+            ],
+            ["{ar|مَا جَاءَ غَيْرُ زَيْدٍ.}", "nominatif : {ar|غَيْرُ} est le sujet", "incomplète"],
+            ["{ar|جَاءَ الْقَوْمُ غَيْرَ كَلْبٍ.}", "accusatif : {ar|غَيْرَ}", "coupée"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le mot exclu ({ar|زَيْدٍ}, {ar|كَلْبٍ}) reste toujours au génitif. Avec {ar|سِوَى} et {ar|سُوَى}, qui finissent par un alif maqṣūra, le cas de l'outil ne se voit pas : on le sous-entend."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l22.grammar-10#4",
+      "type": "spot",
+      "instruction": "Touche l'outil d'exception.",
+      "instructionAr": "عَيِّنْ أَدَاةَ الِاسْتِثْنَاءِ.",
+      "words": ["جَاءَ", "الْقَوْمُ", "غَيْرَ", "زَيْدٍ"],
+      "answers": [2],
+      "fr": "Les gens sont venus, excepté Zayd.",
+      "explain": "{ar|غَيْرَ} est l'outil ; {ar|زَيْدٍ} est le mot exclu."
+    },
+    {
+      "id": "ajroumiya.l22.grammar-10#5",
+      "type": "analysis",
+      "words": ["جَاءَ", "الْقَوْمُ", "غَيْرَ", "زَيْدٍ"],
+      "fr": "Les gens sont venus, excepté Zayd.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "أَدَاةُ اسْتِثْنَاءٍ", "fr": "outil d'exception" },
+                { "ar": "فَاعِلٌ", "fr": "sujet" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|غَيْرَ} : outil d'exception, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        },
+        {
+          "word": 3,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مُضَافٌ إِلَيْهِ", "fr": "complément d'annexion" },
+                { "ar": "فَاعِلٌ", "fr": "sujet" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 2
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 2,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|زَيْدٍ} : complément d'annexion (le mot exclu), au génitif ; la marque de son génitif est la kasra apparente."
+        }
+      ],
+      "explain": "L'exception est complète, liée et affirmative : l'outil est à l'accusatif. Le mot exclu est le complément d'annexion de l'outil : il est au génitif."
+    },
+    {
+      "id": "ajroumiya.l22.grammar-10#6",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|مَا جَاءَ غَيْرُ زَيْدٍ}, pourquoi {ar|غَيْرُ} est-il au nominatif ?" },
+      "choices": [
+        { "fr": "parce que l'exception est incomplète : {ar|غَيْرُ} est le sujet de {ar|جَاءَ}" },
+        { "fr": "parce que le mot exclu est au génitif" },
+        { "fr": "parce que l'exception est coupée" }
+      ],
+      "answer": 0,
+      "explain": "Sans {ar|مَا} ni l'exclusion, on lit {ar|جَاءَ غَيْرُ زَيْدٍ} : l'outil prend la place du sujet, donc le nominatif."
+    },
+    {
+      "id": "ajroumiya.l22.grammar-10#7",
+      "type": "true_false",
+      "statement": { "fr": "Après {ar|غَيْرَ}, le mot exclu peut être à l'accusatif." },
+      "answer": false,
+      "explain": "Après un outil-nom, le mot exclu est toujours au génitif : il est le complément d'annexion de l'outil."
+    },
+    {
+      "id": "ajroumiya.l22.grammar-10#8",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "جَاءَ الْقَوْمُ غَيْرَ {0}.",
+      "answers": ["زَيْدٍ"],
+      "fr": "Les gens sont venus, excepté Zayd.",
+      "harakat": true,
+      "explain": "Après {ar|غَيْرَ}, le mot exclu est au génitif : {ar|زَيْدٍ}, avec la kasra et le tanwin."
+    },
+    {
+      "id": "ajroumiya.l22.grammar-10#9",
+      "type": "order",
+      "fr": "Les gens sont venus, excepté Zayd.",
+      "answers": [["جَاءَ", "الْقَوْمُ", "غَيْرَ", "زَيْدٍ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, l'ensemble d'où l'on exclut, l'outil, puis le mot exclu au génitif."
+    }
+  ]
+}

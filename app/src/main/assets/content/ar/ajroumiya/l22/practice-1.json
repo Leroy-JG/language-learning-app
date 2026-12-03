@@ -1,0 +1,226 @@
+{
+  "id": "ajroumiya.l22.practice-1",
+  "type": "grammar",
+  "title": "Analyser la précision",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l22.practice-1#1",
+      "type": "tip",
+      "title": "La formule de la précision",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour analyser une précision, on dit sa fonction, son cas, sa marque. Le professeur le fait ainsi :"
+        },
+        {
+          "type": "resume",
+          "ar": "تَمْيِيزٌ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ",
+          "fr": "Une précision à l'accusatif, et la marque de son accusatif est la fatha apparente."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Avant d'analyser, demande-toi : de quoi est-il question ? Un nombre, une mesure, une matière, ou toute une phrase ? Cela aide à trouver quel mot est la précision."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l22.practice-1#2",
+      "type": "analysis",
+      "words": ["جَاءَ", "ثَلَاثُونَ", "طَالِبًا"],
+      "fr": "Trente étudiants sont venus.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "تَمْيِيزٌ", "fr": "précision" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "فَاعِلٌ", "fr": "sujet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|طَالِبًا} : précision, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "Il dit « trente quoi ? » : c'est la précision du nombre."
+    },
+    {
+      "id": "ajroumiya.l22.practice-1#3",
+      "type": "spot",
+      "instruction": "Touche la précision.",
+      "instructionAr": "عَيِّنِ التَّمْيِيزَ.",
+      "words": ["مَلَكْتُ", "تِسْعِينَ", "نَعْجَةً"],
+      "answers": [2],
+      "fr": "J'ai possédé quatre-vingt-dix brebis.",
+      "explain": "{ar|نَعْجَةً} dit « quatre-vingt-dix quoi ? » : c'est la précision."
+    },
+    {
+      "id": "ajroumiya.l22.practice-1#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|زَيْدٌ أَكْرَمُ مِنْكَ أَبًا}, le mot {ar|أَبًا} éclaire…" },
+      "choices": [
+        { "fr": "toute la phrase : Zayd est plus noble que toi, mais en quoi ?" },
+        { "fr": "un nombre" },
+        { "fr": "une mesure" }
+      ],
+      "answer": 0,
+      "explain": "Aucun mot n'est vague à lui seul : c'est la comparaison qui demande « en quoi ? ». {ar|أَبًا} est la précision du rapport."
+    },
+    {
+      "id": "ajroumiya.l22.practice-1#5",
+      "type": "analysis",
+      "words": ["وَفَجَّرْنَا", "الْأَرْضَ", "عُيُونًا"],
+      "fr": "Et nous avons fait jaillir la terre en sources.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "تَمْيِيزٌ", "fr": "précision" },
+                { "ar": "حَالٌ", "fr": "état" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْأَرْضَ} : complément d'objet, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        },
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "تَمْيِيزٌ", "fr": "précision" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "حَالٌ", "fr": "état" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|عُيُونًا} : précision, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "{ar|الْأَرْضَ} est ce qu'on a fait jaillir ; {ar|عُيُونًا} dit en quoi : c'est la précision."
+    },
+    {
+      "id": "ajroumiya.l22.practice-1#6",
+      "type": "true_false",
+      "statement": {
+        "fr": "Dans {ar|عَاشَ زَيْدٌ تِسْعِينَ سَنَةً}, le mot {ar|سَنَةً} est la précision du nombre {ar|تِسْعِينَ}."
+      },
+      "answer": true,
+      "explain": "{ar|سَنَةً} dit « quatre-vingt-dix quoi ? » : des années. C'est la précision, à l'accusatif et au singulier."
+    },
+    {
+      "id": "ajroumiya.l22.practice-1#7",
+      "type": "question",
+      "prompt": {
+        "fr": "Dans {ar|اِزْدَادَ الطَّالِبُ عِلْمًا}, pourquoi {ar|عِلْمًا} est-il une précision et pas un complément d'objet ?"
+      },
+      "choices": [
+        { "fr": "parce qu'il dit en quoi l'étudiant a gagné, et qu'il est indéfini" },
+        { "fr": "parce qu'il est au nominatif" },
+        { "fr": "parce qu'il suit une préposition" }
+      ],
+      "answer": 0,
+      "explain": "{ar|عِلْمًا} répond à « gagné en quoi ? », il est indéfini et à l'accusatif : c'est la précision du rapport."
+    },
+    {
+      "id": "ajroumiya.l22.practice-1#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd a ruisselé de sueur.",
+      "answers": ["تَصَبَّبَ زَيْدٌ عَرَقًا"],
+      "explain": "Le verbe, le sujet, puis la précision {ar|عَرَقًا}, indéfinie et à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l22.practice-1#9",
+      "type": "order",
+      "fr": "Trente étudiants sont venus.",
+      "answers": [["جَاءَ", "ثَلَاثُونَ", "طَالِبًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le nombre, puis la précision."
+    }
+  ]
+}
