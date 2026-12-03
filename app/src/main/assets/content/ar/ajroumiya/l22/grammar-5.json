@@ -1,0 +1,149 @@
+{
+  "id": "ajroumiya.l22.grammar-5",
+  "type": "grammar",
+  "title": "Les conditions de la précision et son génitif",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l22.grammar-5#1",
+      "type": "tip",
+      "title": "La précision non changée",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur range trois phrases parmi celles dont la précision n'a pas été changée : il n'en donne pas de phrase d'origine où elle serait un sujet, un complément d'objet ou un sujet de phrase nominale."
+        },
+        { "type": "example", "ar": "مَا أَكْثَرَ زَيْدًا عِلْمًا!", "fr": "Comme Zayd a de savoir !" },
+        { "type": "example", "ar": "اِمْتَلَأَ الْإِنَاءُ مَاءً.", "fr": "Le récipient s'est rempli d'eau." },
+        { "type": "example", "ar": "لِلَّهِ دَرُّهُ فَارِسًا!", "fr": "Quel excellent cavalier !" },
+        { "type": "note", "tone": "info", "text": "{ar|لِلَّهِ دَرُّهُ} est une expression d'admiration." }
+      ]
+    },
+    {
+      "id": "ajroumiya.l22.grammar-5#2",
+      "type": "true_false",
+      "statement": {
+        "fr": "Selon le professeur, dans {ar|اِمْتَلَأَ الْإِنَاءُ مَاءً}, la précision est une précision changée."
+      },
+      "answer": false,
+      "explain": "Le professeur range {ar|مَاءً} parmi les précisions non changées."
+    },
+    {
+      "id": "ajroumiya.l22.grammar-5#3",
+      "type": "sort",
+      "categories": [ { "fr": "La précision changée" }, { "fr": "La précision non changée" } ],
+      "cards": [
+        { "ar": "اِشْتَعَلَ الرَّأْسُ شَيْبًا", "category": 0 },
+        { "ar": "وَفَجَّرْنَا الْأَرْضَ عُيُونًا", "category": 0 },
+        { "ar": "أَنَا أَكْثَرُ مِنْكَ مَالًا", "category": 0 },
+        { "ar": "اِمْتَلَأَ الْإِنَاءُ مَاءً", "category": 1 },
+        { "ar": "مَا أَكْثَرَ زَيْدًا عِلْمًا", "category": 1 },
+        { "ar": "لِلَّهِ دَرُّهُ فَارِسًا", "category": 1 }
+      ],
+      "instruction": "Changée ou non changée ?",
+      "explain": "Les trois premières ont une phrase d'origine ({ar|اِشْتَعَلَ شَيْبُ الرَّأْسِ}, {ar|وَفَجَّرْنَا عُيُونَ الْأَرْضِ}, {ar|مَالِي أَكْثَرُ مِنْ مَالِكَ}). Pour les trois autres, le professeur n'en donne pas."
+    },
+    {
+      "id": "ajroumiya.l22.grammar-5#4",
+      "type": "tip",
+      "title": "Les deux conditions",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre dit en une phrase ce que la précision doit être. Le professeur en tire deux conditions."
+        },
+        {
+          "type": "table",
+          "header": ["La condition", "Ce que cela veut dire"],
+          "rows": [
+            ["1. {ar|أَنْ يَكُونَ نَكِرَةً}", "la précision est indéfinie : pas d'article"],
+            [
+              "2. {ar|أَنْ لَا يَتَقَدَّمَ عَلَى عَامِلِهِ}",
+              "la précision ne passe pas devant ce qui la gouverne (le verbe, le nombre, la mesure, le comparatif)"
+            ]
+          ]
+        },
+        { "type": "example", "ar": "طَابَ مُحَمَّدٌ نَفْسًا.", "fr": "Muḥammad est content." },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le livre ajoute qu'elle ne vient qu'après que la phrase est complète : on dit d'abord {ar|طَابَ مُحَمَّدٌ}, puis la précision éclaire. Certains grammairiens admettent la précision devant un verbe conjugué ; le livre et le professeur ne le disent pas, et ce cours suit le professeur."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l22.grammar-5#5", "type": "present", "item": "p:tamyiz-shart-matn" },
+    {
+      "id": "ajroumiya.l22.grammar-5#6",
+      "type": "question",
+      "prompt": { "fr": "Selon le professeur, laquelle de ces phrases respecte la deuxième condition ?" },
+      "choices": [ { "ar": "طَابَ مُحَمَّدٌ نَفْسًا." }, { "ar": "نَفْسًا طَابَ مُحَمَّدٌ." } ],
+      "answer": 0,
+      "explain": "La précision ne passe pas devant ce qui la gouverne : on dit {ar|طَابَ مُحَمَّدٌ نَفْسًا}."
+    },
+    {
+      "id": "ajroumiya.l22.grammar-5#7",
+      "type": "tip",
+      "title": "Le génitif de la précision",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur ajoute une règle. La précision contient le sens caché de {ar|مِنْ} (vu dans sa définition) : c'est pourquoi on peut la mettre au génitif, par l'annexion ou avec {ar|مِنْ}, sauf le nombre et la précision changée (dans ce cours, on retient pour le nombre ceux de onze à quatre-vingt-dix-neuf, dont la précision est à l'accusatif). Il donne trois exemples :"
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "هٰذَا خَاتَمٌ حَدِيدًا", "fr": "C'est une bague en fer." },
+              "to": { "ar": "هٰذَا خَاتَمٌ مِنْ حَدِيدٍ", "fr": "C'est une bague en fer." },
+              "label": "avec {ar|مِنْ}"
+            },
+            {
+              "from": { "ar": "اِشْتَرَيْتُ صَاعًا تَمْرًا", "fr": "J'ai acheté un ṣāʿ de dattes." },
+              "to": { "ar": "اِشْتَرَيْتُ صَاعًا مِنْ تَمْرٍ", "fr": "J'ai acheté un ṣāʿ de dattes." },
+              "label": "avec {ar|مِنْ}"
+            },
+            {
+              "from": { "ar": "لِي شِبْرٌ أَرْضًا", "fr": "J'ai un empan de terre." },
+              "to": { "ar": "لِي شِبْرٌ مِنْ أَرْضٍ", "fr": "J'ai un empan de terre." },
+              "label": "avec {ar|مِنْ}"
+            }
+          ]
+        },
+        { "type": "example", "ar": "هٰذَا خَاتَمُ حَدِيدٍ.", "fr": "C'est une bague de fer (en annexion)." },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans l'annexion, le premier mot perd son tanwin : {ar|خَاتَمُ حَدِيدٍ}."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l22.grammar-5#8", "type": "present", "item": "p:tamyiz-jarr-prof" },
+    {
+      "id": "ajroumiya.l22.grammar-5#9",
+      "type": "true_false",
+      "statement": { "fr": "Selon le professeur, on peut mettre au génitif la précision d'un nombre comme {ar|عِشْرِينَ}." },
+      "answer": false,
+      "explain": "Le professeur excepte le nombre et la précision changée ; ici, il s'agit des nombres de onze à quatre-vingt-dix-neuf. Après {ar|عِشْرِينَ}, la précision est à l'accusatif et au singulier : {ar|عِشْرِينَ كِتَابًا}."
+    },
+    {
+      "id": "ajroumiya.l22.grammar-5#10",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "هٰذَا خَاتَمٌ مِنْ {0}.",
+      "answers": ["حَدِيدٍ"],
+      "fr": "C'est une bague en fer.",
+      "harakat": true,
+      "hint": "fer",
+      "explain": "Après {ar|مِنْ}, le mot est au génitif : {ar|حَدِيدٍ}, avec la kasra et le tanwin."
+    },
+    {
+      "id": "ajroumiya.l22.grammar-5#11",
+      "type": "order",
+      "fr": "C'est une bague en fer.",
+      "answers": [["هٰذَا", "خَاتَمٌ", "مِنْ", "حَدِيدٍ"]],
+      "punctuation": ".",
+      "explain": "Le démonstratif, la bague, puis {ar|مِنْ} et la matière au génitif."
+    }
+  ]
+}

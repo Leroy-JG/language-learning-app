@@ -452,6 +452,10 @@ CONSIGNES = {
     "Touche le mot qui renforce le verbe.": "عَيِّنِ الْمُؤَكِّدَ لِلْفِعْلِ.",
     "Touche le mot qui prend la place du complément absolu.": "عَيِّنِ النَّائِبَ عَنِ الْمَفْعُولِ الْمُطْلَقِ.",
     "Le verbe est-il dit, ou le nom d'action prend-il sa place ?": "أَيُذْكَرُ الْفِعْلُ أَمْ يَنُوبُ عَنْهُ الْمَصْدَرُ؟",
+    # ---- chapitre 22 d'ajroumiya (la précision et l'exception)
+    "Liée ou coupée ?": "أَهٰذَا الِاسْتِثْنَاءُ مُتَّصِلٌ أَمْ مُنْقَطِعٌ؟",
+    "Complète ou incomplète ?": "أَهٰذَا الِاسْتِثْنَاءُ تَامٌّ أَمْ نَاقِصٌ؟",
+    "Une lettre, un nom ou un verbe ?": "أَهٰذَا حَرْفٌ أَمِ اسْمٌ أَمْ فِعْلٌ؟",
 }
 
 # Une consigne dont le terme arabe n'est enseigné qu'à partir d'un chapitre n'est écrite qu'à partir de celui-ci.

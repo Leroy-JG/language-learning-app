@@ -1,0 +1,156 @@
+{
+  "id": "ajroumiya.l22.grammar-11",
+  "type": "grammar",
+  "title": "Les outils-verbes : {ar|خَلَا}, {ar|عَدَا} et {ar|حَاشَا}",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l22.grammar-11#1",
+      "type": "tip",
+      "title": "Accusatif ou génitif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand l'outil est {ar|خَلَا}, {ar|عَدَا} ou {ar|حَاشَا}, le mot exclu a deux formes permises : l'accusatif ou le génitif."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l22.grammar-11#2", "type": "present", "item": "p:istithna-khala-matn" },
+    {
+      "id": "ajroumiya.l22.grammar-11#3",
+      "type": "tip",
+      "title": "Pourquoi deux formes ?",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "يَجُوزُ نَصْبُهُ عَلَى أَنَّهُ مَفْعُولٌ بِهِ لِلْفِعْلِ، وَيَجُوزُ جَرُّهُ عَلَى أَنَّهُ اسْمٌ مَجْرُورٌ وَأَنَّ (عَدَا، خَلَا، حَاشَا) حَرْفُ جَرٍّ",
+          "fr": "Le mot exclu peut être à l'accusatif, comme complément d'objet du verbe ; il peut être au génitif, comme nom après une préposition."
+        },
+        {
+          "type": "table",
+          "header": ["Le mot exclu", "L'outil est alors", "Exemple"],
+          "rows": [
+            [
+              "à l'accusatif",
+              "un verbe ; le mot exclu est son complément d'objet",
+              "{ar|جَاءَ الْقَوْمُ عَدَا زَيْدًا.}"
+            ],
+            [
+              "au génitif",
+              "une préposition ; le mot exclu est un nom au génitif",
+              "{ar|جَاءَ الْقَوْمُ عَدَا زَيْدٍ.}"
+            ]
+          ]
+        },
+        {
+          "type": "example",
+          "ar": "مَا جَاءَ الْقَوْمُ خَلَا زَيْدًا.",
+          "fr": "Les gens ne sont pas venus, sauf Zayd (à l'accusatif)."
+        },
+        {
+          "type": "example",
+          "ar": "مَا جَاءَ الْقَوْمُ خَلَا زَيْدٍ.",
+          "fr": "Les gens ne sont pas venus, sauf Zayd (au génitif)."
+        },
+        {
+          "type": "example",
+          "ar": "جَاءَ الْقَوْمُ حَاشَا كَلْبًا.",
+          "fr": "Les gens sont venus, sauf un chien (à l'accusatif)."
+        },
+        {
+          "type": "example",
+          "ar": "جَاءَ الْقَوْمُ حَاشَا كَلْبٍ.",
+          "fr": "Les gens sont venus, sauf un chien (au génitif)."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur choisit ici un exemple coupé (un chien n'est pas parmi des gens). Dans les exercices de ce cours, le mot exclu après ces outils est de la même espèce que l'ensemble."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l22.grammar-11#4",
+      "type": "question",
+      "prompt": { "fr": "Quand le mot exclu après {ar|عَدَا} est au génitif, {ar|عَدَا} est alors…" },
+      "choices": [ { "fr": "une préposition" }, { "fr": "un verbe" }, { "fr": "un nom" } ],
+      "answer": 0,
+      "explain": "Un nom au génitif suit une préposition : {ar|عَدَا} est alors une préposition. À l'accusatif, c'est un verbe."
+    },
+    {
+      "id": "ajroumiya.l22.grammar-11#5",
+      "type": "tip",
+      "title": "Quand {ar|مَا} précède",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "إِلَّا إِذَا سَبَقَهَا مَا الْمَصْدَرِيَّةُ فَيَجِبُ أَنْ تَكُونَ أَفْعَالًا",
+          "fr": "Sauf si {ar|مَا} (le {ar|مَا} qui forme un nom d'action) les précède : alors ce sont obligatoirement des verbes."
+        },
+        { "type": "example", "ar": "جَاءَ الْقَوْمُ مَا عَدَا زَيْدًا.", "fr": "Les gens sont venus, sauf Zayd." },
+        {
+          "type": "example",
+          "ar": "مَا جَاءَ الْقَوْمُ مَا خَلَا زَيْدًا.",
+          "fr": "Les gens ne sont pas venus, sauf Zayd."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Après {ar|مَا}, l'outil est un verbe : le mot exclu est donc seulement à l'accusatif. On emploie {ar|مَا} avec {ar|عَدَا} et {ar|خَلَا}."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l22.grammar-11#6",
+      "type": "question",
+      "prompt": {
+        "fr": "Selon le professeur, dans {ar|جَاءَ الْقَوْمُ مَا عَدَا زَيْدًا}, pourquoi le mot exclu ne peut-il pas être au génitif ?"
+      },
+      "choices": [
+        { "fr": "parce que {ar|مَا} précède : {ar|عَدَا} est alors obligatoirement un verbe" },
+        { "fr": "parce que l'exception est coupée" },
+        { "fr": "parce que {ar|زَيْدًا} est un nom propre" }
+      ],
+      "answer": 0,
+      "explain": "Après {ar|مَا}, l'outil est un verbe, et le verbe a un complément d'objet à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l22.grammar-11#7",
+      "type": "question",
+      "prompt": { "fr": "Selon le professeur, laquelle de ces phrases est fausse ?" },
+      "choices": [
+        { "ar": "جَاءَ الْقَوْمُ عَدَا زَيْدًا." },
+        { "ar": "جَاءَ الْقَوْمُ عَدَا زَيْدٍ." },
+        { "ar": "جَاءَ الْقَوْمُ مَا عَدَا زَيْدٍ." }
+      ],
+      "answer": 2,
+      "explain": "Après {ar|مَا}, {ar|عَدَا} est un verbe : le mot exclu ne peut pas être au génitif. Les deux premières phrases sont justes."
+    },
+    {
+      "id": "ajroumiya.l22.grammar-11#8",
+      "type": "true_false",
+      "statement": { "fr": "Avec {ar|خَلَا} (sans {ar|مَا} devant), le mot exclu peut être à l'accusatif ou au génitif." },
+      "answer": true,
+      "explain": "C'est la règle du livre : {ar|خَلَا زَيْدًا} (verbe) ou {ar|خَلَا زَيْدٍ} (préposition)."
+    },
+    {
+      "id": "ajroumiya.l22.grammar-11#9",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "جَاءَ الْقَوْمُ مَا عَدَا {0}.",
+      "answers": ["زَيْدًا"],
+      "fr": "Les gens sont venus, sauf Zayd.",
+      "harakat": true,
+      "explain": "Après {ar|مَا عَدَا}, le mot exclu est à l'accusatif : {ar|زَيْدًا}."
+    },
+    {
+      "id": "ajroumiya.l22.grammar-11#10",
+      "type": "order",
+      "fr": "Les gens sont venus, sauf Zayd.",
+      "answers": [["جَاءَ", "الْقَوْمُ", "مَا", "عَدَا", "زَيْدًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe, l'ensemble d'où l'on exclut, puis {ar|مَا عَدَا} et le mot exclu à l'accusatif."
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "id": "ajroumiya.l22.grammar-13",
+  "type": "grammar",
+  "title": "Les versets de l'exception",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l22.grammar-13#1",
+      "type": "tip",
+      "title": "Quatre versets du professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne quatre versets qui contiennent {ar|إِلَّا}. Pour chacun, il dit de quelle sorte est l'exception."
+        },
+        {
+          "type": "table",
+          "header": ["Le verset", "L'exception, selon le professeur", "Le mot exclu"],
+          "rows": [
+            [
+              "{ar|ثُمَّ تَوَلَّيْتُمْ إِلَّا قَلِيلًا مِنْكُمْ} : « Mais à l'exception d'un petit nombre de vous, vous manquiez à vos engagements en vous détournant de Nos commandements. » (Coran 2:83)",
+              "{ar|تَامٌّ مُتَّصِلٌ مُوجَبٌ}",
+              "à l'accusatif : {ar|قَلِيلًا}"
+            ],
+            [
+              "{ar|مَا فَعَلُوهُ إِلَّا قَلِيلٌ مِنْهُمْ} : « ils ne l'auraient pas fait, sauf un petit nombre d'entre eux » (Coran 4:66)",
+              "{ar|تَامٌّ مُتَّصِلٌ مَنْفِيٌّ}",
+              "au nominatif : {ar|قَلِيلٌ} (l'accusatif était permis)"
+            ],
+            [
+              "{ar|فَسَجَدُوا إِلَّا إِبْلِيسَ} : « ils se prosternèrent à l'exception d'Iblis » (Coran 2:34)",
+              "{ar|تَامٌّ مُنْقَطِعٌ}",
+              "à l'accusatif : {ar|إِبْلِيسَ}"
+            ],
+            [
+              "{ar|وَمَا يَعْلَمُ تَأْوِيلَهُ إِلَّا اللَّهُ} : « nul n'en connaît l'interprétation, à part Allah » (Coran 3:7)",
+              "{ar|نَاقِصٌ}",
+              "au nominatif : {ar|اللَّهُ}, le sujet"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur range le verset 2:34 parmi les exceptions coupées ; les savants discutent la question. Ici, seul compte le cas du mot exclu : il est à l'accusatif dans les deux classements."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l22.grammar-13#2",
+      "type": "spot",
+      "instruction": "Touche le mot exclu.",
+      "instructionAr": "عَيِّنِ الْمُسْتَثْنَى.",
+      "words": ["مَا", "فَعَلُوهُ", "إِلَّا", "قَلِيلٌ", "مِنْهُمْ"],
+      "answers": [3],
+      "fr": "ils ne l'auraient pas fait, sauf un petit nombre d'entre eux",
+      "explain": "{ar|قَلِيلٌ} vient après {ar|إِلَّا} : c'est le mot exclu. {ar|مِنْهُمْ} dit de qui il s'agit : « d'entre eux »."
+    },
+    {
+      "id": "ajroumiya.l22.grammar-13#3",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|مَا فَعَلُوهُ إِلَّا قَلِيلٌ مِنْهُمْ}, pourquoi {ar|قَلِيلٌ} est-il au nominatif ?" },
+      "choices": [
+        { "fr": "parce qu'il prend le cas du « ils » de {ar|فَعَلُوهُ}, le sujet" },
+        { "fr": "parce que l'exception est coupée" },
+        { "fr": "parce qu'il est le complément d'objet" }
+      ],
+      "answer": 0,
+      "explain": "L'exception est complète, liée et non affirmative : le mot exclu peut suivre le mot dont on exclut, ici le « ils » sujet, au nominatif. L'accusatif {ar|قَلِيلًا} serait aussi permis."
+    },
+    {
+      "id": "ajroumiya.l22.grammar-13#4",
+      "type": "sort",
+      "categories": [ { "fr": "L'accusatif obligatoire" }, { "fr": "Deux formes permises" }, { "fr": "Le cas de sa fonction" } ],
+      "cards": [
+        { "ar": "ثُمَّ تَوَلَّيْتُمْ إِلَّا قَلِيلًا مِنْكُمْ", "category": 0 },
+        { "ar": "فَسَجَدُوا إِلَّا إِبْلِيسَ", "category": 0 },
+        { "ar": "مَا فَعَلُوهُ إِلَّا قَلِيلٌ مِنْهُمْ", "category": 1 },
+        { "ar": "وَمَا يَعْلَمُ تَأْوِيلَهُ إِلَّا اللَّهُ", "category": 2 }
+      ],
+      "instruction": "Quelle situation pour le mot exclu ?",
+      "explain": "Les deux premiers sont affirmatifs ou coupés : l'accusatif est obligatoire. Dans {ar|مَا فَعَلُوهُ إِلَّا قَلِيلٌ مِنْهُمْ}, la phrase est complète, liée et non affirmative : deux formes. Dans {ar|وَمَا يَعْلَمُ تَأْوِيلَهُ إِلَّا اللَّهُ}, le sujet n'est pas cité avant {ar|إِلَّا} : le mot exclu prend le cas de sa fonction."
+    },
+    {
+      "id": "ajroumiya.l22.grammar-13#5",
+      "type": "analysis",
+      "words": ["وَمَا", "يَعْلَمُ", "تَأْوِيلَهُ", "إِلَّا", "اللَّهُ"],
+      "fr": "Nul n'en connaît l'interprétation, à part Allah.",
+      "targets": [
+        {
+          "word": 4,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فَاعِلٌ", "fr": "sujet" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "حَالٌ", "fr": "état" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|اللَّهُ} : sujet, au nominatif ; la marque de son nominatif est la damma apparente."
+        }
+      ],
+      "explain": "L'exception est incomplète : sans {ar|وَمَا} ni {ar|إِلَّا}, on lit {ar|يَعْلَمُ تَأْوِيلَهُ اللَّهُ}. {ar|اللَّهُ} est le sujet, au nominatif."
+    },
+    {
+      "id": "ajroumiya.l22.grammar-13#6",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|فَسَجَدُوا إِلَّا إِبْلِيسَ}, le mot exclu est à l'accusatif." },
+      "answer": true,
+      "explain": "Que l'exception soit liée ou coupée, après une phrase affirmative le mot exclu est obligatoirement à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l22.grammar-13#7",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "فَسَجَدُوا إِلَّا {0}.",
+      "answers": ["إِبْلِيسَ"],
+      "fr": "ils se prosternèrent à l'exception d'Iblis",
+      "harakat": true,
+      "explain": "Le mot exclu est à l'accusatif : {ar|إِبْلِيسَ}."
+    },
+    {
+      "id": "ajroumiya.l22.grammar-13#8",
+      "type": "order",
+      "fr": "Nul n'en connaît l'interprétation, à part Allah.",
+      "answers": [["وَمَا", "يَعْلَمُ", "تَأْوِيلَهُ", "إِلَّا", "اللَّهُ"]],
+      "punctuation": ".",
+      "explain": "La négation, le verbe, son complément d'objet, l'outil, puis le sujet, qui est le mot exclu."
+    }
+  ]
+}

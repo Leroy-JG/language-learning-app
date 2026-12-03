@@ -1,0 +1,129 @@
+{
+  "id": "ajroumiya.l22.grammar-6",
+  "type": "grammar",
+  "title": "L'exception : définition, éléments et outils",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l22.grammar-6#1",
+      "type": "tip",
+      "title": "La définition du professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre commence par la liste des outils. Le professeur commence par définir l'exception : c'est faire sortir un mot de ce dont on vient de parler."
+        },
+        {
+          "type": "breakdown",
+          "ar": "إِخْرَاجُ شَيْءٍ عَنِ الْمَذْكُورِ قَبْلَهُ بِإِلَّا أَوْ إِحْدَى أَخَوَاتِهَا",
+          "fr": "le fait de faire sortir quelque chose de ce qui est cité avant lui, avec {ar|إِلَّا} ou l'une de ses sœurs",
+          "parts": [
+            { "ar": "إِخْرَاجُ شَيْءٍ", "fr": "le fait de faire sortir quelque chose" },
+            { "ar": "عَنِ الْمَذْكُورِ قَبْلَهُ", "fr": "de ce qui est cité avant lui" },
+            { "ar": "بِإِلَّا", "fr": "avec {ar|إِلَّا}" },
+            { "ar": "أَوْ إِحْدَى أَخَوَاتِهَا", "fr": "ou l'une de ses sœurs" }
+          ]
+        }
+      ]
+    },
+    { "id": "ajroumiya.l22.grammar-6#2", "type": "present", "item": "p:istithna-def-prof" },
+    {
+      "id": "ajroumiya.l22.grammar-6#3",
+      "type": "tip",
+      "title": "Les trois éléments",
+      "blocks": [
+        { "type": "paragraph", "text": "L'exception a trois éléments. Le professeur les nomme sur un exemple :" },
+        {
+          "type": "example",
+          "ar": "جَاءَ الطُّلَّابُ إِلَّا زَيْدًا.",
+          "fr": "Les étudiants sont venus, sauf Zayd."
+        },
+        {
+          "type": "table",
+          "header": ["Le mot", "Son rôle"],
+          "rows": [
+            ["{ar|الطُّلَّابُ}", "{ar|الْمُسْتَثْنَى مِنْهُ} : l'ensemble d'où l'on exclut"],
+            ["{ar|إِلَّا}", "{ar|أَدَاةُ الِاسْتِثْنَاءِ} : l'outil d'exception"],
+            ["{ar|زَيْدًا}", "{ar|الْمُسْتَثْنَى} : le mot exclu, à l'accusatif"]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "أَخْرَجْنَا زَيْدًا عَنِ الْمَذْكُورِ قَبْلَهُ بِإِلَّا",
+          "fr": "Nous avons fait sortir Zayd de ce qui est cité avant lui, avec {ar|إِلَّا}."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l22.grammar-6#4",
+      "type": "spot",
+      "instruction": "Touche l'outil d'exception.",
+      "instructionAr": "عَيِّنْ أَدَاةَ الِاسْتِثْنَاءِ.",
+      "words": ["جَاءَ", "الطُّلَّابُ", "إِلَّا", "زَيْدًا"],
+      "answers": [2],
+      "fr": "Les étudiants sont venus, sauf Zayd.",
+      "explain": "{ar|إِلَّا} est l'outil qui fait sortir Zayd."
+    },
+    {
+      "id": "ajroumiya.l22.grammar-6#5",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|جَاءَ الطُّلَّابُ إِلَّا زَيْدًا}, quel mot est l'ensemble d'où l'on exclut ?" },
+      "choices": [ { "ar": "الطُّلَّابُ" }, { "ar": "زَيْدًا" }, { "ar": "إِلَّا" } ],
+      "answer": 0,
+      "explain": "{ar|الطُّلَّابُ} est l'ensemble dont on parle ; {ar|زَيْدًا} en est sorti avec {ar|إِلَّا}."
+    },
+    {
+      "id": "ajroumiya.l22.grammar-6#6",
+      "type": "tip",
+      "title": "Les huit outils",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre compte huit outils. Le professeur les range selon leur nature : une lettre, des noms et des verbes."
+        },
+        {
+          "type": "table",
+          "header": ["La nature", "Les outils"],
+          "rows": [
+            ["une lettre", "{ar|إِلَّا}"],
+            ["des noms", "{ar|غَيْرُ}, {ar|سِوَى}, {ar|سُوَى}, {ar|سَوَاءٌ}"],
+            ["des verbes", "{ar|خَلَا}, {ar|عَدَا}, {ar|حَاشَا}"]
+          ]
+        }
+      ]
+    },
+    { "id": "ajroumiya.l22.grammar-6#7", "type": "present", "item": "p:istithna-adawat-matn" },
+    {
+      "id": "ajroumiya.l22.grammar-6#8",
+      "type": "sort",
+      "categories": [ { "fr": "Une lettre" }, { "fr": "Un nom" }, { "fr": "Un verbe" } ],
+      "cards": [
+        { "ar": "إِلَّا", "category": 0 },
+        { "ar": "غَيْرُ", "category": 1 },
+        { "ar": "سِوَى", "category": 1 },
+        { "ar": "سَوَاءٌ", "category": 1 },
+        { "ar": "خَلَا", "category": 2 },
+        { "ar": "عَدَا", "category": 2 }
+      ],
+      "instruction": "Une lettre, un nom ou un verbe ?",
+      "instructionAr": "أَهٰذَا حَرْفٌ أَمِ اسْمٌ أَمْ فِعْلٌ؟",
+      "explain": "Selon le professeur, {ar|إِلَّا} est une lettre ; {ar|غَيْرُ}, {ar|سِوَى} et {ar|سَوَاءٌ} sont des noms ; {ar|خَلَا} et {ar|عَدَا} sont des verbes (ils peuvent aussi servir de prépositions : voir plus loin)."
+    },
+    {
+      "id": "ajroumiya.l22.grammar-6#9",
+      "type": "true_false",
+      "statement": { "fr": "Dans le livre, {ar|إِلَّا} est le seul outil d'exception." },
+      "answer": false,
+      "explain": "Le livre compte huit outils : {ar|إِلَّا}, {ar|غَيْرُ}, {ar|سِوَى}, {ar|سُوَى}, {ar|سَوَاءٌ}, {ar|خَلَا}, {ar|عَدَا} et {ar|حَاشَا}."
+    },
+    {
+      "id": "ajroumiya.l22.grammar-6#10",
+      "type": "order",
+      "fr": "Les étudiants sont venus, sauf Zayd.",
+      "answers": [["جَاءَ", "الطُّلَّابُ", "إِلَّا", "زَيْدًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe, l'ensemble d'où l'on exclut, l'outil, puis le mot exclu."
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "id": "ajroumiya.l22.grammar-12",
+  "type": "grammar",
+  "title": "Les sept exemples du livre",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l22.grammar-12#1",
+      "type": "tip",
+      "title": "Sept exemples, deux sortes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne sept exemples de précision. Cinq éclairent une phrase (le rapport) et deux éclairent un nombre (la chose)."
+        },
+        {
+          "type": "table",
+          "header": ["Exemple", "Sens", "Ce qu'elle éclaire"],
+          "rows": [
+            ["{ar|تَصَبَّبَ زَيْدٌ عَرَقًا.}", "Zayd a ruisselé de sueur.", "le rapport"],
+            ["{ar|تَفَقَّأَ بَكْرٌ شَحْمًا.}", "Bakr est gras à éclater.", "le rapport"],
+            ["{ar|طَابَ مُحَمَّدٌ نَفْسًا.}", "Muḥammad est content.", "le rapport"],
+            ["{ar|اِشْتَرَيْتُ عِشْرِينَ غُلَامًا.}", "J'ai acheté vingt garçons.", "la chose (un nombre)"],
+            ["{ar|مَلَكْتُ تِسْعِينَ نَعْجَةً.}", "J'ai possédé quatre-vingt-dix brebis.", "la chose (un nombre)"],
+            ["{ar|زَيْدٌ أَكْرَمُ مِنْكَ أَبًا.}", "Zayd est plus noble que toi par son père.", "le rapport"],
+            ["{ar|زَيْدٌ أَجْمَلُ مِنْكَ وَجْهًا.}", "Zayd est plus beau que toi de visage.", "le rapport"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans le livre, le dernier exemple est écrit sans son sujet : {ar|وَأَجْمَلُ مِنْكَ وَجْهًا}. On sous-entend {ar|زَيْدٌ}."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l22.grammar-12#2", "type": "present", "item": "w:tasabbaba" },
+    { "id": "ajroumiya.l22.grammar-12#3", "type": "present", "item": "w:araq" },
+    {
+      "id": "ajroumiya.l22.grammar-12#4",
+      "type": "spot",
+      "instruction": "Touche la précision.",
+      "instructionAr": "عَيِّنِ التَّمْيِيزَ.",
+      "words": ["تَصَبَّبَ", "زَيْدٌ", "عَرَقًا"],
+      "answers": [2],
+      "fr": "Zayd a ruisselé de sueur.",
+      "explain": "{ar|عَرَقًا} dit de quoi Zayd a ruisselé : c'est la précision."
+    },
+    {
+      "id": "ajroumiya.l22.grammar-12#5",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|تَفَقَّأَ بَكْرٌ شَحْمًا} ?" },
+      "choices": [
+        { "fr": "Bakr est gras à éclater." },
+        { "fr": "Bakr a beaucoup maigri." },
+        { "fr": "Bakr a mangé de la graisse." }
+      ],
+      "answer": 0,
+      "explain": "{ar|تَفَقَّأَ} veut dire « il a éclaté » ; {ar|شَحْمًا} dit de quoi : de graisse. Le professeur donne la phrase d'origine {ar|تَفَقَّأَ شَحْمُ بَكْرٍ} (« la graisse de Bakr a éclaté »)."
+    },
+    { "id": "ajroumiya.l22.grammar-12#6", "type": "present", "item": "w:naja-ewe" },
+    { "id": "ajroumiya.l22.grammar-12#7", "type": "present", "item": "w:ghulam" },
+    {
+      "id": "ajroumiya.l22.grammar-12#8",
+      "type": "sort",
+      "categories": [ { "fr": "La précision de la chose" }, { "fr": "La précision du rapport" } ],
+      "cards": [
+        { "ar": "اِشْتَرَيْتُ عِشْرِينَ غُلَامًا", "category": 0 },
+        { "ar": "مَلَكْتُ تِسْعِينَ نَعْجَةً", "category": 0 },
+        { "ar": "تَصَبَّبَ زَيْدٌ عَرَقًا", "category": 1 },
+        { "ar": "تَفَقَّأَ بَكْرٌ شَحْمًا", "category": 1 },
+        { "ar": "طَابَ مُحَمَّدٌ نَفْسًا", "category": 1 },
+        { "ar": "زَيْدٌ أَكْرَمُ مِنْكَ أَبًا", "category": 1 }
+      ],
+      "instruction": "Elle éclaire un nombre (la chose) ou une phrase (le rapport) ?",
+      "explain": "Après {ar|عِشْرِينَ} et {ar|تِسْعِينَ}, la précision éclaire un nombre. Dans les autres phrases, rien n'est vague à part le rapport entre le verbe ou le comparatif et son sujet."
+    },
+    {
+      "id": "ajroumiya.l22.grammar-12#9",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "مَلَكْتُ تِسْعِينَ {0}.",
+      "answers": ["نَعْجَةً"],
+      "fr": "J'ai possédé quatre-vingt-dix brebis.",
+      "hint": "brebis",
+      "explain": "Après {ar|تِسْعِينَ}, la précision est au singulier et à l'accusatif : {ar|نَعْجَةً}."
+    },
+    {
+      "id": "ajroumiya.l22.grammar-12#10",
+      "type": "order",
+      "fr": "J'ai acheté vingt garçons.",
+      "answers": [["اِشْتَرَيْتُ", "عِشْرِينَ", "غُلَامًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le nombre, puis la précision."
+    }
+  ]
+}

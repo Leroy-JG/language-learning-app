@@ -1,0 +1,180 @@
+{
+  "id": "ajroumiya.l22.practice-2",
+  "type": "grammar",
+  "title": "Analyser l'exception",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l22.practice-2#1",
+      "type": "tip",
+      "title": "La formule de l'exception",
+      "blocks": [
+        { "type": "paragraph", "text": "Pour analyser un mot exclu à l'accusatif, le professeur écrit :" },
+        {
+          "type": "resume",
+          "ar": "مُسْتَثْنًى مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ",
+          "fr": "Un mot exclu à l'accusatif, et la marque de son accusatif est la fatha."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Trois questions avant d'analyser : où est l'ensemble d'où l'on exclut ? Quel est l'outil ? Une négation précède-t-elle ? Les réponses donnent le cas du mot exclu."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l22.practice-2#2",
+      "type": "analysis",
+      "words": ["خَرَجَ", "النَّاسُ", "إِلَّا", "عَمْرًا"],
+      "fr": "Les gens sont sortis, sauf ʿAmr.",
+      "targets": [
+        {
+          "word": 3,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مُسْتَثْنًى", "fr": "mot exclu" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "تَمْيِيزٌ", "fr": "précision" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|عَمْرًا} : mot exclu, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "{ar|النَّاسُ} est dans la phrase, la phrase est affirmative : le mot exclu {ar|عَمْرًا} est à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l22.practice-2#3",
+      "type": "spot",
+      "instruction": "Touche l'outil d'exception.",
+      "instructionAr": "عَيِّنْ أَدَاةَ الِاسْتِثْنَاءِ.",
+      "words": ["جَاءَ", "الْقَوْمُ", "حَاشَا", "زَيْدًا"],
+      "answers": [2],
+      "fr": "Les gens sont venus, sauf Zayd.",
+      "explain": "{ar|حَاشَا} est l'un des trois outils-verbes : il fait sortir {ar|زَيْدًا} de l'ensemble des gens."
+    },
+    {
+      "id": "ajroumiya.l22.practice-2#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|جَاءَ الْقَوْمُ إِلَّا زَيْدًا}, de quelle sorte est l'exception ?" },
+      "choices": [ { "fr": "complète, liée et affirmative" }, { "fr": "incomplète (vidée)" }, { "fr": "coupée" } ],
+      "answer": 0,
+      "explain": "L'ensemble {ar|الْقَوْمُ} est cité, Zayd en fait partie et rien ne nie le verbe : l'exception est complète, liée et affirmative."
+    },
+    {
+      "id": "ajroumiya.l22.practice-2#5",
+      "type": "analysis",
+      "words": ["مَا", "ضَرَبْتُ", "إِلَّا", "زَيْدًا"],
+      "fr": "Je n'ai frappé que Zayd.",
+      "targets": [
+        {
+          "word": 3,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "حَالٌ", "fr": "état" },
+                { "ar": "تَمْيِيزٌ", "fr": "précision" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|زَيْدًا} : complément d'objet, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "L'exception est incomplète : sans {ar|مَا} ni {ar|إِلَّا}, on lit {ar|ضَرَبْتُ زَيْدًا}. {ar|زَيْدًا} est le complément d'objet."
+    },
+    {
+      "id": "ajroumiya.l22.practice-2#6",
+      "type": "true_false",
+      "statement": {
+        "fr": "Dans {ar|مَا جَاءَ الْقَوْمُ إِلَّا زَيْدٌ}, on peut aussi dire {ar|مَا جَاءَ الْقَوْمُ إِلَّا زَيْدًا}."
+      },
+      "answer": true,
+      "explain": "L'exception est complète, liée et non affirmative : le mot exclu peut suivre {ar|الْقَوْمُ} (nominatif) ou être à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l22.practice-2#7",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|جَاءَ الْقَوْمُ عَدَا زَيْدٍ}, que peut-on dire de {ar|عَدَا} ?" },
+      "choices": [
+        { "fr": "c'est une préposition, puisque le mot exclu est au génitif" },
+        { "fr": "c'est un verbe, puisque le mot exclu est au génitif" },
+        { "fr": "c'est un nom, puisque le mot exclu est annexé" }
+      ],
+      "answer": 0,
+      "explain": "Avec {ar|عَدَا}, le mot exclu est à l'accusatif (après un verbe) ou au génitif (après une préposition). Ici il est au génitif."
+    },
+    {
+      "id": "ajroumiya.l22.practice-2#8",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "خَرَجَ النَّاسُ إِلَّا {0}.",
+      "answers": ["عَمْرًا"],
+      "fr": "Les gens sont sortis, sauf ʿAmr.",
+      "harakat": true,
+      "explain": "Phrase complète et affirmative : le mot exclu est à l'accusatif, {ar|عَمْرًا}."
+    },
+    {
+      "id": "ajroumiya.l22.practice-2#9",
+      "type": "order",
+      "fr": "Les gens sont venus, sauf un chien.",
+      "answers": [["جَاءَ", "الْقَوْمُ", "إِلَّا", "كَلْبًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe, l'ensemble, l'outil, puis le mot exclu à l'accusatif."
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "id": "ajroumiya.l22.revue-1",
+  "type": "review",
+  "title": "Ce que tu sais déjà",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l22.revue-1#1",
+      "type": "tip",
+      "title": "La précision et l'exception",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ces deux mots à l'accusatif, tu les as déjà rencontrés : la précision (tome 2, puis tome 4, chapitre 13) et l'exception (tome 4, chapitre 15). Dans ce chapitre, tu les étudies avec les mots du livre d'Ibn Ājurrūm et ceux du professeur."
+        },
+        {
+          "type": "table",
+          "header": ["Le mot", "Exemple", "Sens"],
+          "rows": [
+            [
+              "{ar|التَّمْيِيزُ} : la précision",
+              "{ar|اِشْتَرَيْتُ عِشْرِينَ كِتَابًا.}",
+              "J'ai acheté vingt livres."
+            ],
+            [
+              "{ar|الِاسْتِثْنَاءُ} : l'exception",
+              "{ar|جَاءَ الْقَوْمُ إِلَّا زَيْدًا.}",
+              "Les gens sont venus, sauf Zayd."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "La précision répond à la question « de quoi ? » ou « en quoi ? ». L'exception fait sortir un mot de l'ensemble dont on parle."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l22.revue-1#2",
+      "type": "spot",
+      "instruction": "Touche la précision.",
+      "instructionAr": "عَيِّنِ التَّمْيِيزَ.",
+      "words": ["اِشْتَرَيْتُ", "عِشْرِينَ", "كِتَابًا"],
+      "answers": [2],
+      "fr": "J'ai acheté vingt livres.",
+      "explain": "{ar|كِتَابًا} dit de quoi on parle : « vingt quoi ? » Des livres. C'est la précision."
+    },
+    {
+      "id": "ajroumiya.l22.revue-1#3",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|اِشْتَرَيْتُ عِشْرِينَ كِتَابًا}, que dit le mot {ar|كِتَابًا} ?" },
+      "choices": [ { "fr": "de quoi il s'agit : vingt quoi ?" }, { "fr": "quand j'ai acheté" }, { "fr": "où j'ai acheté" } ],
+      "answer": 0,
+      "explain": "Le mot {ar|عِشْرِينَ} reste vague (« vingt… »). {ar|كِتَابًا} dit de quoi il s'agit : c'est la précision."
+    },
+    {
+      "id": "ajroumiya.l22.revue-1#4",
+      "type": "tip",
+      "title": "L'exception : sauf qui ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "L'exception fait sortir un mot de ce dont on vient de parler. Elle a trois éléments : l'ensemble d'où l'on exclut, l'outil, et le mot exclu."
+        },
+        { "type": "example", "ar": "جَاءَ الْقَوْمُ إِلَّا زَيْدًا.", "fr": "Les gens sont venus, sauf Zayd." },
+        {
+          "type": "table",
+          "header": ["Le mot", "Son rôle"],
+          "rows": [
+            ["{ar|الْقَوْمُ}", "l'ensemble d'où l'on exclut : {ar|الْمُسْتَثْنَى مِنْهُ}"],
+            ["{ar|إِلَّا}", "l'outil d'exception : {ar|أَدَاةُ الِاسْتِثْنَاءِ}"],
+            ["{ar|زَيْدًا}", "le mot exclu : {ar|الْمُسْتَثْنَى} (à l'accusatif)"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l22.revue-1#5",
+      "type": "spot",
+      "instruction": "Touche le mot exclu.",
+      "instructionAr": "عَيِّنِ الْمُسْتَثْنَى.",
+      "words": ["جَاءَ", "الْقَوْمُ", "إِلَّا", "زَيْدًا"],
+      "answers": [3],
+      "fr": "Les gens sont venus, sauf Zayd.",
+      "explain": "{ar|زَيْدًا} vient après {ar|إِلَّا} : c'est le mot exclu."
+    },
+    {
+      "id": "ajroumiya.l22.revue-1#6",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|جَاءَ الْقَوْمُ إِلَّا زَيْدًا}, Zayd est venu avec les autres." },
+      "answer": false,
+      "explain": "Zayd est le mot exclu : il est sorti de l'ensemble des gens qui sont venus."
+    },
+    {
+      "id": "ajroumiya.l22.revue-1#7",
+      "type": "question",
+      "prompt": {
+        "fr": "Dans {ar|جَاءَ الْقَوْمُ إِلَّا زَيْدًا} (phrase complète et affirmative), à quel cas est le mot exclu ?"
+      },
+      "choices": [ { "fr": "à l'accusatif" }, { "fr": "au nominatif" }, { "fr": "au génitif" } ],
+      "answer": 0,
+      "explain": "Après une phrase complète et affirmative, le mot exclu avec {ar|إِلَّا} est obligatoirement à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l22.revue-1#8",
+      "type": "fill_gap",
+      "sentence": "اِشْتَرَيْتُ عِشْرِينَ {0}.",
+      "fr": "J'ai acheté vingt livres.",
+      "gaps": [ { "answers": ["كِتَابًا"] } ],
+      "options": ["كِتَابًا", "كُتُبًا", "كِتَابَيْنِ"],
+      "explain": "Après un nombre de onze à quatre-vingt-dix-neuf, la précision est au singulier et à l'accusatif : {ar|كِتَابًا}."
+    },
+    {
+      "id": "ajroumiya.l22.revue-1#9",
+      "type": "order",
+      "fr": "J'ai acheté vingt livres.",
+      "answers": [["اِشْتَرَيْتُ", "عِشْرِينَ", "كِتَابًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le nombre, puis la précision."
+    }
+  ]
+}
