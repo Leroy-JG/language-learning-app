@@ -1,0 +1,155 @@
+{
+  "id": "ajroumiya.l21.grammar-11",
+  "type": "grammar",
+  "title": "L'état qui est une phrase",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l21.grammar-11#1",
+      "type": "tip",
+      "title": "Un mot ou une phrase",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Jusqu'ici l'état était un mot. Le professeur ajoute qu'il peut aussi être une phrase : elle prend la place de l'état."
+        },
+        {
+          "type": "table",
+          "header": ["Une phrase d'état", "Le même sens avec un mot"],
+          "rows": [
+            [
+              "{ar|جَاءَ زَيْدٌ يَضْحَكُ.} Zayd est venu en riant.",
+              "{ar|جَاءَ زَيْدٌ ضَاحِكًا.} Zayd est venu riant."
+            ],
+            [
+              "{ar|جَاءَ زَيْدٌ وَهُوَ مُبْتَسِمٌ.} Zayd est venu alors qu'il souriait.",
+              "{ar|جَاءَ زَيْدٌ مُبْتَسِمًا.} Zayd est venu en souriant."
+            ]
+          ]
+        }
+      ]
+    },
+    { "id": "ajroumiya.l21.grammar-11#2", "type": "present", "item": "p:hal-jumla-tarif" },
+    { "id": "ajroumiya.l21.grammar-11#3", "type": "present", "item": "p:hal-rabit" },
+    {
+      "id": "ajroumiya.l21.grammar-11#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|جَاءَ زَيْدٌ يَضْحَكُ}, que fait la phrase {ar|يَضْحَكُ} ?" },
+      "choices": [
+        { "fr": "elle prend la place de l'état : elle est à la place de l'accusatif" },
+        { "fr": "elle est le sujet du verbe" },
+        { "fr": "elle est le complément d'objet" }
+      ],
+      "answer": 0,
+      "explain": "Elle remplace l'état {ar|ضَاحِكًا} : la phrase est à la place de l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-11#5",
+      "type": "tip",
+      "title": "Les trois liens",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La phrase d'état doit contenir un lien qui la rattache au propriétaire de l'état. Le professeur en donne trois sortes."
+        },
+        {
+          "type": "table",
+          "header": ["Le lien", "Exemple du professeur", "Sens"],
+          "rows": [
+            [
+              "{ar|الْوَاوُ} : le wāw",
+              "{ar|طَلَعَتِ الشَّمْسُ وَالنَّاسُ نَائِمُونَ.}",
+              "Le soleil s'est levé alors que les gens dormaient."
+            ],
+            [
+              "{ar|الضَّمِيرُ} : le pronom",
+              "{ar|أَقْبَلَ زَيْدٌ يَرْمُلُ.}",
+              "Zayd s'est approché en marchant à petits pas rapides."
+            ],
+            [
+              "{ar|الضَّمِيرُ وَالْوَاوُ مَعًا} : les deux",
+              "{ar|أَقْبَلَ زَيْدٌ وَهُوَ مُبْتَسِمٌ.}",
+              "Zayd s'est approché alors qu'il souriait."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans {ar|أَقْبَلَ زَيْدٌ يَرْمُلُ}, le pronom est caché dans le verbe {ar|يَرْمُلُ} (« il marche à petits pas rapides ») : il renvoie à {ar|زَيْدٌ}."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l21.grammar-11#6",
+      "type": "tip",
+      "title": "Les versets : trois phrases d'état",
+      "blocks": [
+        {
+          "type": "example",
+          "ar": "وَجَاءُوا أَبَاهُمْ عِشَاءً يَبْكُونَ",
+          "fr": "« Et ils vinrent à leur père, le soir, en pleurant. » (Coran 12:16)"
+        },
+        {
+          "type": "example",
+          "ar": "قَالُوا لَئِنْ أَكَلَهُ الذِّئْبُ وَنَحْنُ عُصْبَةٌ",
+          "fr": "Ils dirent : « Si le loup le dévore alors que nous sommes nombreux » (Coran 12:14)"
+        },
+        {
+          "type": "example",
+          "ar": "لَا تَقْرَبُوا الصَّلَاةَ وَأَنْتُمْ سُكَارَى",
+          "fr": "« N'approchez pas de la Salat alors que vous êtes ivres » (Coran 4:43)"
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Les trois phrases d'état sont {ar|يَبْكُونَ}, {ar|وَنَحْنُ عُصْبَةٌ} et {ar|وَأَنْتُمْ سُكَارَى} : le professeur dit de chacune qu'elle est à la place de l'accusatif, état. Dans le premier verset, {ar|عِشَاءً} est un adverbe de temps (« le soir »)."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l21.grammar-11#7",
+      "type": "spot",
+      "instruction": "Touche la phrase d'état.",
+      "instructionAr": "عَيِّنِ الْجُمْلَةَ الْحَالِيَّةَ.",
+      "words": ["أَقْبَلَ", "زَيْدٌ", "وَهُوَ", "مُبْتَسِمٌ"],
+      "answers": [2, 3],
+      "fr": "Zayd s'est approché alors qu'il souriait.",
+      "explain": "La phrase d'état est {ar|وَهُوَ مُبْتَسِمٌ} : elle dit dans quel état Zayd s'est approché."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-11#8",
+      "type": "sort",
+      "categories": [ { "fr": "le wāw seul" }, { "fr": "le pronom seul" }, { "fr": "le wāw et le pronom" } ],
+      "cards": [
+        { "ar": "طَلَعَتِ الشَّمْسُ وَالنَّاسُ نَائِمُونَ", "category": 0 },
+        { "ar": "أَقْبَلَ زَيْدٌ يَرْمُلُ", "category": 1 },
+        { "ar": "أَقْبَلَ زَيْدٌ وَهُوَ مُبْتَسِمٌ", "category": 2 },
+        { "ar": "جَاءَ زَيْدٌ يَضْحَكُ", "category": 1 },
+        { "ar": "جَاءَ زَيْدٌ وَهُوَ يَضْحَكُ", "category": 2 }
+      ],
+      "instruction": "Quel est le lien ?",
+      "instructionAr": "مَا الرَّابِطُ؟",
+      "explain": "Dans {ar|طَلَعَتِ الشَّمْسُ وَالنَّاسُ نَائِمُونَ}, le wāw lie : rien dans {ar|النَّاسُ نَائِمُونَ} ne renvoie au soleil. Dans {ar|أَقْبَلَ زَيْدٌ يَرْمُلُ} et {ar|جَاءَ زَيْدٌ يَضْحَكُ}, le pronom caché dans le verbe lie. Dans les deux phrases avec {ar|وَهُوَ}, le wāw et le pronom {ar|هُوَ} lient ensemble."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-11#9",
+      "type": "order",
+      "fr": "Zayd s'est approché alors qu'il souriait.",
+      "answers": [["أَقْبَلَ", "زَيْدٌ", "وَهُوَ", "مُبْتَسِمٌ"], ["زَيْدٌ", "أَقْبَلَ", "وَهُوَ", "مُبْتَسِمٌ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le sujet, puis la phrase d'état : le wāw, le pronom et le mot {ar|مُبْتَسِمٌ} au nominatif."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-11#10",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "طَلَعَتِ الشَّمْسُ {0}النَّاسُ نَائِمُونَ.",
+      "answers": ["وَ"],
+      "fr": "Le soleil s'est levé alors que les gens dormaient.",
+      "hint": "Écris la lettre qui lie la phrase d'état",
+      "explain": "Le wāw lie la phrase d'état à la phrase principale : {ar|وَالنَّاسُ نَائِمُونَ}."
+    }
+  ]
+}

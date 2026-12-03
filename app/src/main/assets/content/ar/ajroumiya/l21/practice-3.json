@@ -1,0 +1,311 @@
+{
+  "id": "ajroumiya.l21.practice-3",
+  "type": "grammar",
+  "title": "Lire et analyser",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l21.practice-3#1",
+      "type": "analysis",
+      "words": ["يُسَافِرُ", "زَيْدٌ", "غَدًا", "رَاكِبًا"],
+      "fr": "Zayd voyagera demain monté (sur une monture).",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "ظَرْفُ زَمَانٍ", "fr": "adverbe de temps" },
+                { "ar": "ظَرْفُ مَكَانٍ", "fr": "adverbe de lieu" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|غَدًا} : adverbe de temps, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        },
+        {
+          "word": 3,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "حَالٌ", "fr": "état" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "نَعْتٌ", "fr": "adjectif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|رَاكِبًا} : état, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "Le premier dit quand : adverbe de temps. Le second dit comment : état."
+    },
+    {
+      "id": "ajroumiya.l21.practice-3#2",
+      "type": "spot",
+      "instruction": "Touche l'adverbe de temps.",
+      "instructionAr": "عَيِّنْ ظَرْفَ الزَّمَانِ.",
+      "words": ["جَاءَ", "زَيْدٌ", "مَسَاءً", "يَضْحَكُ"],
+      "answers": [2],
+      "fr": "Zayd est venu le soir en riant.",
+      "explain": "{ar|مَسَاءً} dit quand Zayd est venu : c'est l'adverbe de temps."
+    },
+    {
+      "id": "ajroumiya.l21.practice-3#3",
+      "type": "analysis",
+      "words": ["جَلَسَ", "الطَّالِبُ", "وَرَاءَ", "الشَّيْخِ", "مَسْرُورًا"],
+      "fr": "L'étudiant s'est assis derrière le cheikh, joyeux.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "ظَرْفُ مَكَانٍ", "fr": "adverbe de lieu" },
+                { "ar": "ظَرْفُ زَمَانٍ", "fr": "adverbe de temps" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|وَرَاءَ} : adverbe de lieu, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        },
+        {
+          "word": 4,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "حَالٌ", "fr": "état" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "نَعْتٌ", "fr": "adjectif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|مَسْرُورًا} : état, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "Le premier dit où : adverbe de lieu. Le second dit comment est l'étudiant : état."
+    },
+    {
+      "id": "ajroumiya.l21.practice-3#4",
+      "type": "spot",
+      "instruction": "Touche la phrase d'état.",
+      "instructionAr": "عَيِّنِ الْجُمْلَةَ الْحَالِيَّةَ.",
+      "words": ["جَاءَ", "زَيْدٌ", "مَسَاءً", "يَضْحَكُ"],
+      "answers": [3],
+      "fr": "Zayd est venu le soir en riant.",
+      "explain": "{ar|يَضْحَكُ} dit dans quel état Zayd est venu : c'est la phrase d'état."
+    },
+    {
+      "id": "ajroumiya.l21.practice-3#5",
+      "type": "analysis",
+      "words": ["يَجْلِسُ", "زَيْدٌ", "هُنَا", "مُبْتَسِمًا"],
+      "fr": "Zayd s'assoit ici en souriant.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "ظَرْفُ مَكَانٍ", "fr": "adverbe de lieu" },
+                { "ar": "ظَرْفُ زَمَانٍ", "fr": "adverbe de temps" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْبِنَاءُ", "fr": "l'invariabilité" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ عَلَى السُّكُونِ", "fr": "invariable sur le sukūn" },
+                { "ar": "مَبْنِيٌّ عَلَى الْفَتْحِ", "fr": "invariable sur la fatha" },
+                { "ar": "مَبْنِيٌّ عَلَى الضَّمِّ", "fr": "invariable sur la damma" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْمَحَلُّ", "fr": "la place" },
+              "choices": [
+                { "ar": "رَفْعٍ", "fr": "du nominatif" },
+                { "ar": "نَصْبٍ", "fr": "de l'accusatif" },
+                { "ar": "جَرٍّ", "fr": "du génitif" }
+              ],
+              "answer": 1,
+              "lead": "فِي مَحَلِّ"
+            }
+          ],
+          "fr": "{ar|هُنَا} : adverbe de lieu, invariable sur le sukūn, à la place de l'accusatif."
+        },
+        {
+          "word": 3,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "حَالٌ", "fr": "état" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "نَعْتٌ", "fr": "adjectif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|مُبْتَسِمًا} : état, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "{ar|هُنَا} est invariable : il ne change pas, il est à la place de l'accusatif. {ar|مُبْتَسِمًا} est l'état, à l'accusatif avec la fatha."
+    },
+    {
+      "id": "ajroumiya.l21.practice-3#6",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces adverbes de temps est invariable ?" },
+      "choices": [ { "ar": "الْآنَ" }, { "ar": "غَدًا" }, { "ar": "صَبَاحًا" }, { "ar": "مَسَاءً" } ],
+      "answer": 0,
+      "explain": "{ar|الْآنَ} (« maintenant ») ne change pas de terminaison. {ar|غَدًا}, {ar|صَبَاحًا} et {ar|مَسَاءً} sont à l'accusatif, avec la fatha."
+    },
+    {
+      "id": "ajroumiya.l21.practice-3#7",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "أَقْبَلَ زَيْدٌ {0}.",
+      "answers": ["مُبْتَسِمًا", "بَاسِمًا"],
+      "fr": "Zayd s'est approché en souriant.",
+      "hint": "Écris « en souriant » à l'accusatif",
+      "explain": "L'état est à l'accusatif, au singulier : {ar|مُبْتَسِمًا}."
+    },
+    {
+      "id": "ajroumiya.l21.practice-3#8",
+      "type": "order",
+      "fr": "Zayd s'assoit ici en souriant.",
+      "answers": [["يَجْلِسُ", "زَيْدٌ", "هُنَا", "مُبْتَسِمًا"], ["زَيْدٌ", "يَجْلِسُ", "هُنَا", "مُبْتَسِمًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le sujet, l'adverbe de lieu, puis l'état."
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "id": "ajroumiya.l21.grammar-9",
+  "type": "grammar",
+  "title": "L'état et son propriétaire : deux règles",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l21.grammar-9#1",
+      "type": "tip",
+      "title": "Trois conditions du livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre ajoute une phrase qui pose trois conditions. Le professeur en tire deux règles :"
+        },
+        {
+          "type": "table",
+          "header": ["La condition du livre", "Exemple", "Ce qu'elle veut dire"],
+          "rows": [
+            [
+              "L'état est un nom indéfini.",
+              "{ar|جَاءَ زَيْدٌ رَاكِبًا.}",
+              "{ar|رَاكِبًا} a le tanwin, sans l'article."
+            ],
+            [
+              "L'état vient après que la phrase est complète.",
+              "{ar|جَاءَ زَيْدٌ} + {ar|رَاكِبًا}",
+              "{ar|جَاءَ زَيْدٌ} se comprend sans {ar|رَاكِبًا}."
+            ],
+            [
+              "Le propriétaire de l'état est un nom défini.",
+              "{ar|جَاءَ زَيْدٌ رَاكِبًا.}",
+              "{ar|زَيْدٌ} est un nom propre : il est défini."
+            ]
+          ]
+        }
+      ]
+    },
+    { "id": "ajroumiya.l21.grammar-9#2", "type": "present", "item": "p:hal-shurut-matn" },
+    {
+      "id": "ajroumiya.l21.grammar-9#3",
+      "type": "tip",
+      "title": "Les versets : l'état indéfini",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans ces deux versets, l'état est un nom indéfini, à l'accusatif, avec le tanwin."
+        },
+        {
+          "type": "example",
+          "ar": "وَأَرْسَلْنَاكَ لِلنَّاسِ رَسُولًا",
+          "fr": "« Et nous t'avons envoyé aux gens comme Messager. » (Coran 4:79)"
+        },
+        {
+          "type": "example",
+          "ar": "وَهٰذَا صِرَاطُ رَبِّكَ مُسْتَقِيمًا",
+          "fr": "« Telle est la voie de ton Seigneur dans toute sa rectitude. » (Coran 6:126)"
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans le premier, l'état est {ar|رَسُولًا} et son propriétaire est le pronom {ar|كَ} (« toi »), un nom défini. Dans le second, l'état est {ar|مُسْتَقِيمًا} et son propriétaire est {ar|صِرَاطُ رَبِّكَ} (« la voie de ton Seigneur »), défini par l'annexion."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l21.grammar-9#4",
+      "type": "spot",
+      "instruction": "Touche le propriétaire de l'état.",
+      "instructionAr": "عَيِّنْ صَاحِبَ الْحَالِ.",
+      "words": ["جَاءَ", "الطَّالِبُ", "مَسْرُورًا"],
+      "answers": [1],
+      "fr": "L'étudiant est venu joyeux.",
+      "explain": "{ar|الطَّالِبُ} est celui que l'état décrit : c'est le propriétaire de l'état. {ar|مَسْرُورًا} est l'état."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-9#5",
+      "type": "true_false",
+      "statement": { "fr": "En principe, l'état est un nom défini, avec l'article {ar|الْ}." },
+      "answer": false,
+      "explain": "En principe, l'état est un nom indéfini, avec le tanwin : {ar|رَاكِبًا}. C'est son propriétaire qui est défini."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-9#6",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|جَاءَ زَيْدٌ رَاكِبًا}, lequel est défini et lequel est indéfini ?" },
+      "choices": [
+        { "fr": "{ar|زَيْدٌ} est défini et {ar|رَاكِبًا} est indéfini" },
+        { "fr": "{ar|زَيْدٌ} est indéfini et {ar|رَاكِبًا} est défini" },
+        { "fr": "les deux sont définis" }
+      ],
+      "answer": 0,
+      "explain": "{ar|زَيْدٌ} est un nom propre, donc défini. {ar|رَاكِبًا} a le tanwin : il est indéfini."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-9#7",
+      "type": "fill_gap",
+      "sentence": "جَاءَ زَيْدٌ {0}.",
+      "fr": "Zayd est venu content.",
+      "gaps": [ { "answers": ["فَرِحًا"] } ],
+      "options": ["فَرِحًا", "الْفَرِحَ", "فَرِحُونَ"],
+      "explain": "L'état est indéfini et au singulier : {ar|فَرِحًا}. {ar|الْفَرِحَ} est défini et {ar|فَرِحُونَ} est un pluriel."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-9#8",
+      "type": "order",
+      "fr": "Zayd a mangé les pommes en marchant.",
+      "answers": [["أَكَلَ", "زَيْدٌ", "التُّفَّاحَ", "مَاشِيًا"], ["زَيْدٌ", "أَكَلَ", "التُّفَّاحَ", "مَاشِيًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le sujet, le complément d'objet, puis l'état."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-9#9",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "جَاءَ الطَّالِبُ {0}.",
+      "answers": ["مَسْرُورًا", "فَرِحًا", "سَعِيدًا", "مُبْتَهِجًا", "مَرِحًا"],
+      "fr": "L'étudiant est venu joyeux.",
+      "hint": "Écris « joyeux » à l'accusatif",
+      "explain": "L'état est à l'accusatif, indéfini : {ar|مَسْرُورًا}, {ar|فَرِحًا} ou {ar|سَعِيدًا}."
+    }
+  ]
+}

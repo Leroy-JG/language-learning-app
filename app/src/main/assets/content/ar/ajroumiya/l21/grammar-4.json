@@ -1,0 +1,126 @@
+{
+  "id": "ajroumiya.l21.grammar-4",
+  "type": "grammar",
+  "title": "L'adverbe de lieu : le livre et le professeur",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l21.grammar-4#1",
+      "type": "tip",
+      "title": "Le livre, puis le professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre d'Ibn Ājurrūm définit l'adverbe de lieu comme celui de temps : un nom, à l'accusatif, avec « dans » sous-entendu. Il en donne une liste de treize mots. Le professeur redonne la définition avec ses mots."
+        },
+        {
+          "type": "breakdown",
+          "ar": "اسْمُ الْمَكَانِ الْمَنْصُوبُ بِتَقْدِيرِ فِي",
+          "fr": "le nom de lieu à l'accusatif, avec « dans » sous-entendu",
+          "parts": [
+            { "ar": "اسْمُ الْمَكَانِ", "fr": "le nom de lieu : il dit où" },
+            { "ar": "الْمَنْصُوبُ", "fr": "à l'accusatif" },
+            { "ar": "بِتَقْدِيرِ فِي", "fr": "avec « dans » sous-entendu" }
+          ]
+        }
+      ]
+    },
+    { "id": "ajroumiya.l21.grammar-4#2", "type": "present", "item": "p:zarf-makan-matn" },
+    { "id": "ajroumiya.l21.grammar-4#3", "type": "present", "item": "p:zarf-makan-tarif" },
+    {
+      "id": "ajroumiya.l21.grammar-4#4",
+      "type": "question",
+      "prompt": { "fr": "D'après la définition, que dit l'adverbe de lieu ?" },
+      "choices": [
+        { "fr": "le lieu où l'action a eu lieu" },
+        { "fr": "le temps où l'action a eu lieu" },
+        { "fr": "la manière dont l'action a eu lieu" }
+      ],
+      "answer": 0,
+      "explain": "L'adverbe de lieu est le nom à l'accusatif qui indique le lieu où l'action a eu lieu."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-4#5",
+      "type": "spot",
+      "instruction": "Touche l'adverbe de lieu.",
+      "instructionAr": "عَيِّنْ ظَرْفَ الْمَكَانِ.",
+      "words": ["أَكَلَ", "زَيْدٌ", "تَحْتَ", "الشَّجَرَةِ"],
+      "answers": [2],
+      "fr": "Zayd a mangé sous l'arbre.",
+      "explain": "{ar|تَحْتَ} (« sous ») dit où Zayd a mangé : c'est l'adverbe de lieu. {ar|الشَّجَرَةِ} est le nom au génitif qui le suit."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-4#6",
+      "type": "analysis",
+      "words": ["جَلَسْتُ", "أَمَامَ", "الشَّيْخِ"],
+      "fr": "Je me suis assis devant le cheikh.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "ظَرْفُ مَكَانٍ", "fr": "adverbe de lieu" },
+                { "ar": "ظَرْفُ زَمَانٍ", "fr": "adverbe de temps" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|أَمَامَ} : adverbe de lieu, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "Il dit où je me suis assis : c'est un adverbe de lieu, à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-4#7",
+      "type": "true_false",
+      "statement": { "fr": "En général, un adverbe de lieu est à l'accusatif, comme un adverbe de temps." },
+      "answer": true,
+      "explain": "Les deux sont des noms à l'accusatif : le livre dit la même chose pour chacun : à l'accusatif, avec « dans » sous-entendu."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-4#8",
+      "type": "fill_gap",
+      "sentence": "جَلَسَ زَيْدٌ {0} الْمَسْجِدِ.",
+      "fr": "Zayd s'est assis devant la mosquée.",
+      "gaps": [ { "answers": ["أَمَامَ"] } ],
+      "options": ["أَمَامَ", "خَلْفَ", "تَحْتَ"],
+      "explain": "{ar|أَمَامَ} veut dire « devant ». {ar|خَلْفَ} veut dire « derrière » et {ar|تَحْتَ} « sous »."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-4#9",
+      "type": "order",
+      "fr": "Zayd s'est assis devant la mosquée.",
+      "answers": [["جَلَسَ", "زَيْدٌ", "أَمَامَ", "الْمَسْجِدِ"], ["زَيْدٌ", "جَلَسَ", "أَمَامَ", "الْمَسْجِدِ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le sujet, l'adverbe de lieu, puis le nom au génitif qui le suit."
+    }
+  ]
+}

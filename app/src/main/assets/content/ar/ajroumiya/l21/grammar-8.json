@@ -1,0 +1,212 @@
+{
+  "id": "ajroumiya.l21.grammar-8",
+  "type": "grammar",
+  "title": "L'état : le livre et le professeur",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l21.grammar-8#1",
+      "type": "tip",
+      "title": "La définition en cinq mots",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre d'Ibn Ājurrūm définit l'état en une phrase. Le professeur la redit en cinq mots ; il en explique deux : {ar|الْفَضْلَةُ} et {ar|الْمُفَسِّرُ لِهَيْئَةِ صَاحِبِهِ}."
+        },
+        {
+          "type": "breakdown",
+          "ar": "الِاسْمُ الْمُشْتَقُّ الْمَنْصُوبُ الْفَضْلَةُ الْمُفَسِّرُ لِهَيْئَةِ صَاحِبِهِ",
+          "fr": "le nom dérivé, à l'accusatif, accessoire, qui explique la manière d'être de son propriétaire",
+          "parts": [
+            { "ar": "الِاسْمُ", "fr": "un nom" },
+            { "ar": "الْمُشْتَقُّ", "fr": "dérivé d'un verbe" },
+            { "ar": "الْمَنْصُوبُ", "fr": "à l'accusatif" },
+            { "ar": "الْفَضْلَةُ", "fr": "accessoire" },
+            {
+              "ar": "الْمُفَسِّرُ لِهَيْئَةِ صَاحِبِهِ",
+              "fr": "qui explique la manière d'être de son propriétaire"
+            }
+          ]
+        }
+      ]
+    },
+    { "id": "ajroumiya.l21.grammar-8#2", "type": "present", "item": "p:hal-matn" },
+    { "id": "ajroumiya.l21.grammar-8#3", "type": "present", "item": "p:hal-tarif" },
+    {
+      "id": "ajroumiya.l21.grammar-8#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|جَاءَ زَيْدٌ رَاكِبًا}, quel mot explique la manière d'être de Zayd quand il est venu ?" },
+      "choices": [ { "ar": "رَاكِبًا" }, { "ar": "زَيْدٌ" }, { "ar": "جَاءَ" } ],
+      "answer": 0,
+      "explain": "{ar|رَاكِبًا} explique dans quel état Zayd est venu : c'est l'état. {ar|زَيْدٌ} est le sujet du verbe et le propriétaire de l'état."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-8#5",
+      "type": "tip",
+      "title": "Deux mots à bien comprendre",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Le mot du professeur", "Ce qu'il veut dire"],
+          "rows": [
+            [
+              "{ar|مَعْنَى الْفَضْلَةِ} : le sens de {ar|الْفَضْلَةُ}",
+              "ce qui n'est pas un des piliers de la phrase : {ar|لَيْسَ مِنْ أَرْكَانِ الْجُمْلَةِ}"
+            ],
+            ["{ar|الْمُفَسِّرُ لِهَيْئَةِ صَاحِبِهِ}", "il explique l'état dans lequel se trouve son propriétaire"]
+          ]
+        },
+        { "type": "example", "ar": "جَاءَ زَيْدٌ رَاكِبًا.", "fr": "Zayd est venu monté (sur sa monture)." },
+        {
+          "type": "paragraph",
+          "text": "Dans cette phrase, {ar|جَاءَ زَيْدٌ} est complet sans {ar|رَاكِبًا} : l'état est accessoire : il ne fait pas partie des piliers de la phrase. {ar|زَيْدٌ} est le propriétaire de l'état."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Des états que tu vas voir : {ar|جَالِسًا} (assis), {ar|مَاشِيًا} (en marchant), {ar|مُسْرِعًا} (en se hâtant), {ar|خَاشِعِينَ} (avec recueillement, pluriel)."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l21.grammar-8#6", "type": "present", "item": "p:hal-kayfa" },
+    {
+      "id": "ajroumiya.l21.grammar-8#7",
+      "type": "spot",
+      "instruction": "Touche l'état.",
+      "instructionAr": "عَيِّنِ الْحَالَ.",
+      "words": ["قَرَأْتُ", "الْكِتَابَ", "جَالِسًا"],
+      "answers": [2],
+      "fr": "J'ai lu le livre assis.",
+      "explain": "{ar|جَالِسًا} dit dans quel état j'ai lu : c'est l'état. {ar|الْكِتَابَ} est le complément d'objet."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-8#8",
+      "type": "question",
+      "prompt": {
+        "fr": "Dans {ar|أَكَلْتُ التُّفَّاحَ مَاشِيًا} (« j'ai mangé les pommes en marchant »), quel mot répond à la question {ar|كَيْفَ} (comment ?) ?"
+      },
+      "choices": [ { "ar": "مَاشِيًا" }, { "ar": "التُّفَّاحَ" }, { "ar": "أَكَلْتُ" } ],
+      "answer": 0,
+      "explain": "« Comment ai-je mangé ? » En marchant : {ar|مَاشِيًا} est l'état."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-8#9",
+      "type": "analysis",
+      "words": ["أَقْبَلَ", "زَيْدٌ", "مُسْرِعًا"],
+      "fr": "Zayd s'est approché en se hâtant.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "حَالٌ", "fr": "état" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "نَعْتٌ", "fr": "adjectif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|مُسْرِعًا} : état, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "Il dit dans quel état Zayd s'est approché : c'est l'état, à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-8#10",
+      "type": "analysis",
+      "words": ["يُصَلِّي", "الْمُسْلِمُونَ", "خَاشِعِينَ"],
+      "fr": "Les musulmans prient avec recueillement.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "حَالٌ", "fr": "état" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "نَعْتٌ", "fr": "adjectif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْيَاءُ", "fr": "le yā'" },
+                { "ar": "الْأَلِفُ", "fr": "l'alif" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "جَمْعُ الْمُذَكَّرِ السَّالِمِ", "fr": "pluriel masculin sain" },
+                { "ar": "جَمْعُ الْمُؤَنَّثِ السَّالِمِ", "fr": "pluriel féminin sain" },
+                { "ar": "مُثَنًّى", "fr": "duel" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ"
+            }
+          ],
+          "fr": "{ar|خَاشِعِينَ} : état, à l'accusatif ; la marque de son accusatif est le yā', parce que c'est un pluriel masculin sain."
+        }
+      ],
+      "explain": "Il dit dans quel état ils prient : c'est l'état. Il est à l'accusatif, avec le yā' parce que c'est un pluriel masculin sain."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-8#11",
+      "type": "fill_gap",
+      "sentence": "قَرَأْتُ الْكِتَابَ {0}.",
+      "fr": "J'ai lu le livre assis.",
+      "gaps": [ { "answers": ["جَالِسًا"] } ],
+      "options": ["جَالِسًا", "جَالِسٌ", "جَالِسُونَ"],
+      "explain": "L'état est à l'accusatif : {ar|جَالِسًا}. {ar|جَالِسٌ} est au nominatif et {ar|جَالِسُونَ} est un pluriel."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-8#12",
+      "type": "order",
+      "fr": "Zayd s'est approché en se hâtant.",
+      "answers": [["أَقْبَلَ", "زَيْدٌ", "مُسْرِعًا"], ["زَيْدٌ", "أَقْبَلَ", "مُسْرِعًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le sujet, puis l'état."
+    }
+  ]
+}

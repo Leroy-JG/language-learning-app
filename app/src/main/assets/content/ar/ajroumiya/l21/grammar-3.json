@@ -1,0 +1,146 @@
+{
+  "id": "ajroumiya.l21.grammar-3",
+  "type": "grammar",
+  "title": "Le temps vague et le temps précis",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l21.grammar-3#1",
+      "type": "tip",
+      "title": "Deux sortes de noms de temps",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur range les noms de temps en deux sortes. Tu as déjà vu cette distinction au tome 3 (chapitre 12)."
+        },
+        {
+          "type": "table",
+          "header": ["La sorte", "Le temps", "Exemples du professeur"],
+          "rows": [
+            ["{ar|مُبْهَمٌ} : vague", "un temps qui n'est pas limité", "{ar|حِينٌ}, {ar|لَحْظَةٌ}, {ar|وَقْتٌ}"],
+            [
+              "{ar|مُخْتَصٌّ} : précis",
+              "un temps dont les limites sont connues",
+              "{ar|يَوْمُ الْجُمُعَةِ}, {ar|اللَّيْلَةُ}, {ar|لَمْحَةُ الْبَصَرِ}"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Les deux sortes peuvent servir d'adverbe : tout nom qui indique le temps peut l'être, qu'il soit précis ou vague ({ar|الْيَوْمَ}, {ar|اللَّيْلَةَ})."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l21.grammar-3#2",
+      "type": "sort",
+      "categories": [ { "fr": "temps vague" }, { "fr": "temps précis" } ],
+      "cards": [
+        { "ar": "حِينٌ", "category": 0 },
+        { "ar": "يَوْمُ الْجُمُعَةِ", "category": 1 },
+        { "ar": "وَقْتٌ", "category": 0 },
+        { "ar": "اللَّيْلَةُ", "category": 1 },
+        { "ar": "لَحْظَةٌ", "category": 0 },
+        { "ar": "لَمْحَةُ الْبَصَرِ", "category": 1 }
+      ],
+      "instruction": "Vague ou précis ?",
+      "instructionAr": "أَهٰذَا مُبْهَمٌ أَمْ مُخْتَصٌّ؟",
+      "explain": "Un temps vague n'a pas de limites ; un temps précis a des limites connues (un vendredi, une nuit, un clin d'œil)."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-3#3",
+      "type": "true_false",
+      "statement": { "fr": "Un nom de temps précis, comme {ar|يَوْمُ الْجُمُعَةِ}, ne peut jamais être adverbe de temps." },
+      "answer": false,
+      "explain": "Le professeur dit que tout nom de temps peut être adverbe, précis ou vague : {ar|سَافَرْتُ يَوْمَ الْجُمُعَةِ} (« j'ai voyagé le vendredi »)."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-3#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|سَافَرْتُ يَوْمَ الْجُمُعَةِ}, {ar|يَوْمَ الْجُمُعَةِ} est :" },
+      "choices": [
+        { "fr": "un adverbe de temps précis" },
+        { "fr": "un adverbe de temps vague" },
+        { "fr": "un adverbe de lieu" }
+      ],
+      "answer": 0,
+      "explain": "{ar|يَوْمَ الْجُمُعَةِ} a des limites connues (le vendredi) : c'est un temps précis, et il dit quand j'ai voyagé."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-3#5",
+      "type": "analysis",
+      "words": ["سَافَرْتُ", "يَوْمَ", "الْجُمُعَةِ"],
+      "fr": "J'ai voyagé le vendredi.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "ظَرْفُ زَمَانٍ", "fr": "adverbe de temps" },
+                { "ar": "ظَرْفُ مَكَانٍ", "fr": "adverbe de lieu" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|يَوْمَ} : adverbe de temps, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "Il dit quand j'ai voyagé : c'est un adverbe de temps, à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-3#6",
+      "type": "fill_gap",
+      "sentence": "سَافَرْتُ {0} الْجُمُعَةِ.",
+      "fr": "J'ai voyagé le vendredi.",
+      "gaps": [ { "answers": ["يَوْمَ"] } ],
+      "options": ["يَوْمَ", "تَحْتَ", "أَمَامَ"],
+      "explain": "{ar|يَوْمَ} veut dire « le jour de » : un temps précis, à l'accusatif. {ar|تَحْتَ} veut dire « sous » et {ar|أَمَامَ} « devant »."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-3#7",
+      "type": "order",
+      "fr": "J'ai voyagé le vendredi.",
+      "answers": [["سَافَرْتُ", "يَوْمَ", "الْجُمُعَةِ"], ["يَوْمَ", "الْجُمُعَةِ", "سَافَرْتُ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, l'adverbe de temps précis, puis le nom au génitif qui le suit."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-3#8",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "أَسْتَرِيحُ {0}.",
+      "answers": ["حِينًا", "وَقْتًا", "لَحْظَةً"],
+      "fr": "Je me repose un moment.",
+      "hint": "Écris « un moment » (un temps vague) à l'accusatif",
+      "explain": "{ar|حِينًا} (ou {ar|وَقْتًا}) : un temps vague, à l'accusatif."
+    }
+  ]
+}

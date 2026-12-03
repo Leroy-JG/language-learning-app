@@ -1,0 +1,129 @@
+{
+  "id": "ajroumiya.l21.grammar-10",
+  "type": "grammar",
+  "title": "Quand les deux règles changent",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l21.grammar-10#1",
+      "type": "tip",
+      "title": "En principe… mais parfois",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur dit : « en principe », car chacune des deux règles a des cas particuliers. D'abord l'état."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Un état défini.** Il arrive qu'un état soit défini, quand on peut le remplacer par un mot indéfini qui dit la même chose. Cela s'appelle {ar|التَّأْوِيلُ} : l'interprétation."
+        },
+        {
+          "type": "table",
+          "header": ["L'état défini", "Remplacé par", "Sens"],
+          "rows": [
+            ["{ar|جَاءَ زَيْدٌ وَحْدَهُ.}", "{ar|جَاءَ زَيْدٌ مُنْفَرِدًا.}", "Zayd est venu seul."],
+            [
+              "{ar|دَخَلَ الْقَوْمُ الْأَوَّلَ فَالْأَوَّلَ.}",
+              "{ar|دَخَلَ الْقَوْمُ مُتَرَتِّبِينَ.}",
+              "Les gens sont entrés l'un après l'autre."
+            ]
+          ]
+        }
+      ]
+    },
+    { "id": "ajroumiya.l21.grammar-10#2", "type": "present", "item": "p:hal-nakira-asl" },
+    {
+      "id": "ajroumiya.l21.grammar-10#3",
+      "type": "spot",
+      "instruction": "Touche l'état.",
+      "instructionAr": "عَيِّنِ الْحَالَ.",
+      "words": ["جَاءَ", "زَيْدٌ", "وَحْدَهُ"],
+      "answers": [2],
+      "fr": "Zayd est venu seul.",
+      "explain": "{ar|وَحْدَهُ} dit dans quel état Zayd est venu : c'est l'état, bien qu'il soit défini. On peut le remplacer par {ar|مُنْفَرِدًا} (« seul »)."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-10#4",
+      "type": "question",
+      "prompt": { "fr": "Par quel mot indéfini peut-on remplacer {ar|وَحْدَهُ} dans {ar|جَاءَ زَيْدٌ وَحْدَهُ} ?" },
+      "choices": [ { "ar": "مُنْفَرِدًا" }, { "ar": "مُسْرِعًا" }, { "ar": "جَالِسًا" } ],
+      "answer": 0,
+      "explain": "{ar|وَحْدَهُ} veut dire « seul » : le professeur le remplace par {ar|مُنْفَرِدًا}, qui dit la même chose. {ar|مُسْرِعًا} veut dire « en se hâtant » et {ar|جَالِسًا} « assis »."
+    },
+    { "id": "ajroumiya.l21.grammar-10#5", "type": "present", "item": "p:hal-sahib-asl" },
+    {
+      "id": "ajroumiya.l21.grammar-10#6",
+      "type": "tip",
+      "title": "Un propriétaire indéfini",
+      "blocks": [
+        { "type": "paragraph", "text": "**Un propriétaire indéfini.** Le professeur donne deux cas :" },
+        {
+          "type": "table",
+          "header": ["Le cas", "Exemple", "Sens"],
+          "rows": [
+            [
+              "l'état passe devant son propriétaire",
+              "{ar|جَاءَ رَاكِبًا رَجُلٌ.}",
+              "Un homme est venu monté (sur une monture)."
+            ],
+            [
+              "l'état passe devant son propriétaire",
+              "{ar|مُجْتَهِدًا أَفْلَحَ طَالِبٌ.}",
+              "Un étudiant a réussi en étant appliqué."
+            ],
+            [
+              "l'état vient après une négation",
+              "{ar|مَا أَفْلَحَ رَجُلٌ كَافِرًا.}",
+              "Aucun homme n'a réussi en étant incroyant."
+            ],
+            [
+              "l'état vient après une négation",
+              "{ar|مَا جَاءَ الْيَوْمَ أَحَدٌ مُتَكَفِّفًا.}",
+              "Personne n'est venu aujourd'hui en tendant la main pour mendier."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur dit « après une négation ou une interdiction » : les deux exemples du livre sont des négations. Dans les deux cas, le propriétaire ({ar|رَجُلٌ}, {ar|طَالِبٌ}, {ar|أَحَدٌ}) est indéfini. Le verbe {ar|أَفْلَحَ} veut dire « il a réussi »."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l21.grammar-10#7",
+      "type": "spot",
+      "instruction": "Touche l'état.",
+      "instructionAr": "عَيِّنِ الْحَالَ.",
+      "words": ["مَا", "أَفْلَحَ", "رَجُلٌ", "كَافِرًا"],
+      "answers": [3],
+      "fr": "Aucun homme n'a réussi en étant incroyant.",
+      "explain": "{ar|كَافِرًا} dit dans quel état l'homme n'a pas réussi : c'est l'état. Son propriétaire {ar|رَجُلٌ} est indéfini, après une négation."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-10#8",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|مَا جَاءَ الْيَوْمَ أَحَدٌ مُتَكَفِّفًا}, le propriétaire de l'état est indéfini." },
+      "answer": true,
+      "explain": "Le propriétaire est {ar|أَحَدٌ} (« personne »), un nom indéfini : c'est permis parce que l'état vient après une négation."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-10#9",
+      "type": "fill_gap",
+      "sentence": "{0} أَفْلَحَ طَالِبٌ.",
+      "fr": "Un étudiant a réussi en étant appliqué.",
+      "gaps": [ { "answers": ["مُجْتَهِدًا"] } ],
+      "options": ["مُجْتَهِدًا", "مُجْتَهِدٌ", "مُجْتَهِدُونَ"],
+      "explain": "L'état {ar|مُجْتَهِدًا} passe devant son propriétaire indéfini {ar|طَالِبٌ}. Il reste à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l21.grammar-10#10",
+      "type": "order",
+      "fr": "Aucun homme n'a réussi en étant incroyant.",
+      "answers": [["مَا", "أَفْلَحَ", "رَجُلٌ", "كَافِرًا"]],
+      "punctuation": ".",
+      "explain": "La négation, le verbe, le sujet indéfini, puis l'état."
+    }
+  ]
+}

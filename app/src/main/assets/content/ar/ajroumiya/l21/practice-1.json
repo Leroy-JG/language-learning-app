@@ -1,0 +1,201 @@
+{
+  "id": "ajroumiya.l21.practice-1",
+  "type": "grammar",
+  "title": "Adverbe ou état ?",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l21.practice-1#1",
+      "type": "tip",
+      "title": "Trois questions",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour ne pas confondre l'adverbe et l'état, pose-toi la question que chacun appelle."
+        },
+        {
+          "type": "table",
+          "header": ["La question", "Ce qu'elle cherche", "Exemple"],
+          "rows": [
+            ["{ar|مَتَى} ? (quand ?)", "l'adverbe de temps", "{ar|أُسَافِرُ غَدًا.} Je voyagerai demain."],
+            [
+              "{ar|أَيْنَ} ? (où ?)",
+              "l'adverbe de lieu",
+              "{ar|جَلَسْتُ أَمَامَ الشَّيْخِ.} Je me suis assis devant le cheikh."
+            ],
+            ["{ar|كَيْفَ} ? (comment ?)", "l'état", "{ar|جَاءَ زَيْدٌ فَرِحًا.} Zayd est venu content."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l21.practice-1#2",
+      "type": "sort",
+      "categories": [ { "fr": "adverbe de temps" }, { "fr": "adverbe de lieu" }, { "fr": "état" } ],
+      "cards": [
+        { "ar": "غَدًا", "category": 0 },
+        { "ar": "مَسَاءً", "category": 0 },
+        { "ar": "فَوْقَ", "category": 1 },
+        { "ar": "وَرَاءَ", "category": 1 },
+        { "ar": "مُسْرِعًا", "category": 2 },
+        { "ar": "جَالِسًا", "category": 2 }
+      ],
+      "instruction": "Adverbe ou état ?",
+      "instructionAr": "أَهٰذَا ظَرْفٌ أَمْ حَالٌ؟",
+      "explain": "{ar|غَدًا} et {ar|مَسَاءً} disent quand ; {ar|فَوْقَ} et {ar|وَرَاءَ} disent où ; {ar|مُسْرِعًا} et {ar|جَالِسًا} disent comment est quelqu'un : ce sont des états."
+    },
+    {
+      "id": "ajroumiya.l21.practice-1#3",
+      "type": "spot",
+      "instruction": "Touche l'adverbe de lieu.",
+      "instructionAr": "عَيِّنْ ظَرْفَ الْمَكَانِ.",
+      "words": ["يَسْكُنُ", "زَيْدٌ", "وَرَاءَ", "الْمَسْجِدِ"],
+      "answers": [2],
+      "fr": "Zayd habite derrière la mosquée.",
+      "explain": "{ar|وَرَاءَ} dit où Zayd habite : c'est l'adverbe de lieu."
+    },
+    {
+      "id": "ajroumiya.l21.practice-1#4",
+      "type": "spot",
+      "instruction": "Touche l'état.",
+      "instructionAr": "عَيِّنِ الْحَالَ.",
+      "words": ["جَلَسَ", "زَيْدٌ", "أَمَامَ", "الشَّيْخِ", "مُبْتَسِمًا"],
+      "answers": [4],
+      "fr": "Zayd s'est assis devant le cheikh en souriant.",
+      "explain": "{ar|مُبْتَسِمًا} dit dans quel état Zayd s'est assis : c'est l'état. {ar|أَمَامَ} est l'adverbe de lieu."
+    },
+    {
+      "id": "ajroumiya.l21.practice-1#5",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|جَلَسَ زَيْدٌ أَمَامَ الشَّيْخِ مُبْتَسِمًا}, à quelle question répond {ar|مُبْتَسِمًا} ?" },
+      "choices": [ { "fr": "« comment ? »" }, { "fr": "« où ? »" }, { "fr": "« quand ? »" } ],
+      "answer": 0,
+      "explain": "« Comment Zayd s'est-il assis ? » En souriant : c'est l'état. « Où ? » appelle {ar|أَمَامَ}."
+    },
+    {
+      "id": "ajroumiya.l21.practice-1#6",
+      "type": "true_false",
+      "statement": { "fr": "Un état répond à la question « où ? »." },
+      "answer": false,
+      "explain": "L'état répond à « comment ? ». C'est l'adverbe de lieu qui répond à « où ? »."
+    },
+    {
+      "id": "ajroumiya.l21.practice-1#7",
+      "type": "analysis",
+      "words": ["جَلَسَ", "زَيْدٌ", "أَمَامَ", "الشَّيْخِ", "مُبْتَسِمًا"],
+      "fr": "Zayd s'est assis devant le cheikh en souriant.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "ظَرْفُ مَكَانٍ", "fr": "adverbe de lieu" },
+                { "ar": "ظَرْفُ زَمَانٍ", "fr": "adverbe de temps" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|أَمَامَ} : adverbe de lieu, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        },
+        {
+          "word": 4,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "حَالٌ", "fr": "état" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "نَعْتٌ", "fr": "adjectif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|مُبْتَسِمًا} : état, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "Le premier dit où : adverbe de lieu. Le second dit comment : état. Tous deux sont à l'accusatif, avec la fatha."
+    },
+    {
+      "id": "ajroumiya.l21.practice-1#8",
+      "type": "fill_gap",
+      "sentence": "جَلَسَ زَيْدٌ أَمَامَ الشَّيْخِ {0}.",
+      "fr": "Zayd s'est assis devant le cheikh en souriant.",
+      "gaps": [ { "answers": ["مُبْتَسِمًا"] } ],
+      "options": ["مُبْتَسِمًا", "مُبْتَسِمٌ", "مُبْتَسِمُونَ"],
+      "explain": "L'état est à l'accusatif : {ar|مُبْتَسِمًا}. {ar|مُبْتَسِمٌ} est au nominatif et {ar|مُبْتَسِمُونَ} est un pluriel."
+    },
+    {
+      "id": "ajroumiya.l21.practice-1#9",
+      "type": "order",
+      "fr": "Zayd s'est assis devant le cheikh en souriant.",
+      "answers": [
+        ["جَلَسَ", "زَيْدٌ", "أَمَامَ", "الشَّيْخِ", "مُبْتَسِمًا"],
+        ["زَيْدٌ", "جَلَسَ", "أَمَامَ", "الشَّيْخِ", "مُبْتَسِمًا"]
+      ],
+      "punctuation": ".",
+      "explain": "Le verbe, le sujet, l'adverbe de lieu, le nom au génitif, puis l'état."
+    },
+    {
+      "id": "ajroumiya.l21.practice-1#10",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "زَيْدٌ يَسْكُنُ {0} الْمَسْجِدِ.",
+      "answers": ["وَرَاءَ", "خَلْفَ"],
+      "fr": "Zayd habite derrière la mosquée.",
+      "hint": "Écris « derrière »",
+      "explain": "{ar|وَرَاءَ} ou {ar|خَلْفَ} : adverbe de lieu, à l'accusatif."
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "id": "ajroumiya.l21.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l21.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la définition de l'adverbe de temps ?" },
+      "choices": [
+        { "fr": "le nom de temps à l'accusatif, avec « dans » sous-entendu" },
+        { "fr": "le nom de lieu au génitif, après une préposition" },
+        { "fr": "le nom au nominatif qui fait l'action du verbe" },
+        { "fr": "le nom dérivé, à l'accusatif, qui explique la manière d'être de son propriétaire" }
+      ],
+      "answer": 0,
+      "explain": "Le livre dit : le nom de temps à l'accusatif, avec « dans » sous-entendu. La dernière phrase est la définition de l'état."
+    },
+    {
+      "id": "ajroumiya.l21.quiz#2",
+      "type": "sort",
+      "categories": [ { "fr": "adverbe de temps" }, { "fr": "adverbe de lieu" } ],
+      "cards": [
+        { "ar": "غَدًا", "category": 0 },
+        { "ar": "أَمَامَ", "category": 1 },
+        { "ar": "مَسَاءً", "category": 0 },
+        { "ar": "تَحْتَ", "category": 1 },
+        { "ar": "أَبَدًا", "category": 0 },
+        { "ar": "تِلْقَاءَ", "category": 1 }
+      ],
+      "instruction": "Cet adverbe dit-il le temps ou le lieu ?",
+      "instructionAr": "أَهٰذَا الظَّرْفُ ظَرْفُ زَمَانٍ أَمْ ظَرْفُ مَكَانٍ؟",
+      "explain": "{ar|غَدًا}, {ar|مَسَاءً} et {ar|أَبَدًا} disent quand ; {ar|أَمَامَ}, {ar|تَحْتَ} et {ar|تِلْقَاءَ} disent où."
+    },
+    {
+      "id": "ajroumiya.l21.quiz#3",
+      "type": "fill_gap",
+      "sentence": "أَكَلَ زَيْدٌ {0} الشَّجَرَةِ.",
+      "fr": "Zayd a mangé sous l'arbre.",
+      "gaps": [ { "answers": ["تَحْتَ"] } ],
+      "options": ["تَحْتَ", "فَوْقَ", "أَمَامَ"],
+      "explain": "{ar|تَحْتَ} veut dire « sous ». {ar|فَوْقَ} veut dire « au-dessus de » et {ar|أَمَامَ} « devant »."
+    },
+    {
+      "id": "ajroumiya.l21.quiz#4",
+      "type": "true_false",
+      "statement": { "fr": "Un lieu précis, comme une chambre, peut être adverbe de lieu." },
+      "answer": false,
+      "explain": "En règle générale, seul le lieu vague est adverbe de lieu. Un lieu précis se met après {ar|فِي} : {ar|فِي الْغُرْفَةِ}."
+    },
+    {
+      "id": "ajroumiya.l21.quiz#5",
+      "type": "analysis",
+      "words": ["يَسْكُنُ", "زَيْدٌ", "وَرَاءَ", "الْمَسْجِدِ"],
+      "fr": "Zayd habite derrière la mosquée.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "ظَرْفُ مَكَانٍ", "fr": "adverbe de lieu" },
+                { "ar": "ظَرْفُ زَمَانٍ", "fr": "adverbe de temps" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|وَرَاءَ} : adverbe de lieu, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "Il dit où Zayd habite : c'est un adverbe de lieu, à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l21.quiz#6",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|قُدَّامَ} ?" },
+      "choices": [ { "fr": "devant" }, { "fr": "derrière" }, { "fr": "sous" }, { "fr": "chez" } ],
+      "answer": 0,
+      "explain": "Le professeur écrit {ar|قُدَّامَ: بِمَعْنَى أَمَامَ} : « devant »."
+    },
+    {
+      "id": "ajroumiya.l21.quiz#7",
+      "type": "true_false",
+      "statement": {
+        "fr": "D'après l'épreuve du professeur, si on met {ar|فِي} devant un nom et que le sens de la phrase change, ce nom n'est pas un adverbe."
+      },
+      "answer": true,
+      "explain": "Un adverbe contient le sens de « dans » : l'ajouter ne change rien. Si le sens change, le nom n'est pas un adverbe."
+    },
+    {
+      "id": "ajroumiya.l21.quiz#8",
+      "type": "question",
+      "prompt": { "fr": "Que dit l'état ?" },
+      "choices": [
+        { "fr": "la manière d'être de son propriétaire" },
+        { "fr": "où l'action a eu lieu" },
+        { "fr": "quand l'action a eu lieu" },
+        { "fr": "pourquoi l'action a eu lieu" }
+      ],
+      "answer": 0,
+      "explain": "L'état explique la manière d'être de son propriétaire. Il répond à la question « comment ? »."
+    },
+    {
+      "id": "ajroumiya.l21.quiz#9",
+      "type": "spot",
+      "instruction": "Touche l'état.",
+      "instructionAr": "عَيِّنِ الْحَالَ.",
+      "words": ["رَجَعَ", "الطَّالِبُ", "مَسْرُورًا"],
+      "answers": [2],
+      "fr": "L'étudiant est rentré joyeux.",
+      "explain": "{ar|مَسْرُورًا} dit dans quel état l'étudiant est rentré : c'est l'état."
+    },
+    {
+      "id": "ajroumiya.l21.quiz#10",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|جَاءَ زَيْدٌ يَضْحَكُ}, la phrase {ar|يَضْحَكُ} est à la place de l'accusatif." },
+      "answer": true,
+      "explain": "La phrase {ar|يَضْحَكُ} tient la place de l'état {ar|ضَاحِكًا} : elle est à la place de l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l21.quiz#11",
+      "type": "sort",
+      "categories": [ { "fr": "le wāw seul" }, { "fr": "le pronom seul" }, { "fr": "le wāw et le pronom" } ],
+      "cards": [
+        { "ar": "جَاءَ زَيْدٌ وَالشَّمْسُ طَالِعَةٌ", "category": 0 },
+        { "ar": "جَاءَ زَيْدٌ يَضْحَكُ", "category": 1 },
+        { "ar": "جَاءَ زَيْدٌ وَهُوَ يَضْحَكُ", "category": 2 }
+      ],
+      "instruction": "Quel est le lien ?",
+      "instructionAr": "مَا الرَّابِطُ؟",
+      "explain": "Dans la première, seul le wāw lie : le soleil n'est pas Zayd. Dans la deuxième, le pronom caché dans le verbe lie. Dans la troisième, le wāw et le pronom {ar|هُوَ} lient ensemble."
+    },
+    {
+      "id": "ajroumiya.l21.quiz#12",
+      "type": "question",
+      "prompt": {
+        "fr": "Pourquoi {ar|وَحْدَهُ} peut-il être un état dans {ar|جَاءَ زَيْدٌ وَحْدَهُ}, alors qu'il est défini ?"
+      },
+      "choices": [
+        { "fr": "parce qu'on peut le remplacer par un mot indéfini de même sens : {ar|مُنْفَرِدًا}" },
+        { "fr": "parce qu'il est au nominatif" },
+        { "fr": "parce qu'il est le sujet du verbe" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur dit qu'un état défini est permis quand on peut l'interpréter par un nom indéfini : {ar|وَحْدَهُ} veut dire {ar|مُنْفَرِدًا} (« seul »)."
+    },
+    {
+      "id": "ajroumiya.l21.quiz#13",
+      "type": "fill_gap",
+      "sentence": "مَا أَفْلَحَ رَجُلٌ {0}.",
+      "fr": "Aucun homme n'a réussi en étant incroyant.",
+      "gaps": [ { "answers": ["كَافِرًا"] } ],
+      "options": ["كَافِرًا", "كَافِرٌ", "كَافِرُونَ"],
+      "explain": "L'état est à l'accusatif : {ar|كَافِرًا}. Son propriétaire {ar|رَجُلٌ} est indéfini, parce que l'état vient après une négation."
+    },
+    {
+      "id": "ajroumiya.l21.quiz#14",
+      "type": "order",
+      "fr": "J'étudie le matin.",
+      "answers": [["أَدْرُسُ", "صَبَاحًا"], ["صَبَاحًا", "أَدْرُسُ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, puis l'adverbe de temps à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l21.quiz#15",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "جَلَسَ زَيْدٌ {0} الشَّيْخِ.",
+      "answers": ["أَمَامَ", "قُدَّامَ", "إِزَاءَ"],
+      "fr": "Zayd s'est assis devant le cheikh.",
+      "hint": "Écris « devant »",
+      "explain": "{ar|أَمَامَ} ou {ar|قُدَّامَ} : adverbe de lieu, à l'accusatif."
+    }
+  ]
+}
