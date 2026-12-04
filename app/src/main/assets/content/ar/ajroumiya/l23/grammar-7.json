@@ -1,0 +1,116 @@
+{
+  "id": "ajroumiya.l23.grammar-7",
+  "type": "grammar",
+  "title": "Les cinq sortes de noms interpellés",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l23.grammar-7#1",
+      "type": "tip",
+      "title": "Cinq sortes, deux groupes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre compte cinq sortes de noms interpellés. Le professeur les range en deux groupes : les invariables et ceux qui sont à l'accusatif."
+        },
+        {
+          "type": "table",
+          "header": ["Groupe", "Sorte", "Exemple"],
+          "rows": [
+            ["invariable", "le nom propre simple", "{ar|يَا زَيْدُ}"],
+            ["invariable", "l'indéfini visé", "{ar|يَا رَجُلُ}"],
+            ["accusatif", "l'indéfini non visé", "{ar|يَا مُسْلِمًا}"],
+            ["accusatif", "l'annexé", "{ar|يَا طَالِبَ عِلْمٍ}"],
+            ["accusatif", "le semblable à l'annexé", "{ar|يَا مُنْفِقًا مَالَهُ}"]
+          ]
+        }
+      ]
+    },
+    { "id": "ajroumiya.l23.grammar-7#2", "type": "present", "item": "p:munada-anwa-matn" },
+    {
+      "id": "ajroumiya.l23.grammar-7#3",
+      "type": "question",
+      "prompt": { "fr": "Laquelle de ces sortes ne figure pas dans la liste du livre ?" },
+      "choices": [ { "fr": "le nom qui porte l'article" }, { "fr": "le nom propre simple" }, { "fr": "l'annexé" } ],
+      "answer": 0,
+      "explain": "Le livre ne cite pas le nom avec l'article : on n'appelle pas un nom précédé de l'article (activité suivante)."
+    },
+    { "id": "ajroumiya.l23.grammar-7#4", "type": "present", "item": "w:ataa" },
+    { "id": "ajroumiya.l23.grammar-7#5", "type": "present", "item": "w:tanabbaha" },
+    {
+      "id": "ajroumiya.l23.grammar-7#6",
+      "type": "tip",
+      "title": "Pour s'y retrouver",
+      "blocks": [
+        { "type": "paragraph", "text": "Tu as déjà rencontré l'indéfini visé et l'indéfini non visé au tome 3." },
+        {
+          "type": "rappel",
+          "ar": "النَّكِرَةُ الْمَقْصُودَةُ بِالنِّدَاءِ",
+          "fr": "l'indéfini visé par l'appel (on appelle une personne précise)"
+        },
+        {
+          "type": "rappel",
+          "ar": "النَّكِرَةُ غَيْرُ الْمَقْصُودَةِ بِالنِّدَاءِ",
+          "fr": "l'indéfini non visé par l'appel (on n'appelle personne de précis)"
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le nom propre simple est un nom propre qui n'est pas annexé (un prénom, par exemple). Le semblable à l'annexé est un nom suivi d'un élément qui complète son sens, comme au chapitre de {ar|لَا}."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l23.grammar-7#7",
+      "type": "sort",
+      "categories": [ { "fr": "invariable" }, { "fr": "à l'accusatif" } ],
+      "cards": [
+        { "ar": "يَا زَيْدُ تَعَلَّمْ", "category": 0 },
+        { "ar": "يَا رَجُلُ", "category": 0 },
+        { "ar": "يَا غَافِلًا تَنَبَّهْ", "category": 1 },
+        { "ar": "يَا طَالِبَ عِلْمٍ اجْتَهِدْ", "category": 1 },
+        { "ar": "يَا مُنْفِقًا مَالَهُ أَحْسَنْتَ", "category": 1 }
+      ],
+      "instruction": "Invariable ou à l'accusatif ?",
+      "explain": "Le nom propre simple et l'indéfini visé sont invariables ; les trois autres sortes sont à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-7#8",
+      "type": "spot",
+      "instruction": "Touche le nom interpellé.",
+      "instructionAr": "عَيِّنِ الْمُنَادَى.",
+      "words": ["يَا", "مُنْفِقًا", "مَالَهُ", "أَحْسَنْتَ"],
+      "answers": [1],
+      "fr": "Ô toi qui dépenses ton argent, tu as bien fait !",
+      "explain": "{ar|مُنْفِقًا} est le semblable à l'annexé : c'est le nom interpellé."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-7#9",
+      "type": "true_false",
+      "statement": { "fr": "{ar|يَا رَجُلُ}, dit à un homme précis qu'on a devant soi, est un indéfini visé." },
+      "answer": true,
+      "explain": "On vise un individu précis de l'espèce « homme » : c'est l'indéfini visé."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-7#10",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|يَا مُسْلِمًا أَطِعْ رَبَّكَ}, à qui l'appel s'adresse-t-il ?" },
+      "choices": [
+        { "fr": "à un musulman quelconque, qu'on ne vise pas précisément" },
+        { "fr": "à un musulman précis qu'on a devant soi" },
+        { "fr": "à un nom propre" }
+      ],
+      "answer": 0,
+      "explain": "On n'appelle personne de précis : c'est l'indéfini non visé, à l'accusatif, avec son tanwin."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-7#11",
+      "type": "order",
+      "fr": "Ô musulman, obéis à ton Seigneur !",
+      "answers": [["يَا", "مُسْلِمًا", "أَطِعْ", "رَبَّكَ"]],
+      "punctuation": "!",
+      "explain": "La particule, l'indéfini non visé, puis l'ordre et son complément."
+    }
+  ]
+}

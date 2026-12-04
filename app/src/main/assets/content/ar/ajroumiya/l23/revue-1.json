@@ -1,0 +1,117 @@
+{
+  "id": "ajroumiya.l23.revue-1",
+  "type": "review",
+  "title": "Ce que tu sais déjà",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l23.revue-1#1",
+      "type": "tip",
+      "title": "Deux notions que tu connais",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au tome 4, tu as vu la {ar|لَا} de négation du genre ; au tome 1, tu as appris à appeler quelqu'un avec {ar|يَا}. Ce chapitre les reprend dans l'ordre du livre d'Ibn Ājurrūm, puis les analyse."
+        },
+        {
+          "type": "rappel",
+          "ar": "لَا النَّافِيَةُ لِلْجِنْسِ لَا تَعْمَلُ عَمَلَ إِنَّ إِلَّا بِشُرُوطٍ ثَلَاثَةٍ.",
+          "fr": "La {ar|لَا} de négation du genre n'agit comme {ar|إِنَّ} que sous trois conditions."
+        },
+        {
+          "type": "rappel",
+          "ar": "إِذَا كَانَ اسْمُ لَا مُفْرَدًا فَهُوَ مَبْنِيٌّ عَلَى مَا يُنْصَبُ بِهِ، وَإِذَا كَانَ مُضَافًا فَهُوَ مَنْصُوبٌ.",
+          "fr": "Si le nom de {ar|لَا} est simple, il est invariable, sur ce qui marque son accusatif ; s'il est annexé, il est à l'accusatif."
+        },
+        { "type": "example", "ar": "لَا رَيْبَ فِيهِ.", "fr": "Il n'y a aucun doute en cela." }
+      ]
+    },
+    {
+      "id": "ajroumiya.l23.revue-1#2",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|لَا رَجُلَ فِي الْبَيْتِ}, pourquoi {ar|رَجُلَ} porte-t-il une fatha sans tanwin ?" },
+      "choices": [
+        { "fr": "Il est invariable, construit sur la marque de son accusatif" },
+        { "fr": "Il est au génitif, après {ar|فِي}" },
+        { "fr": "Il est le sujet, au nominatif" }
+      ],
+      "answer": 0,
+      "explain": "Le nom simple de {ar|لَا} est construit sur ce qui marque son accusatif : ici, la fatha. Il n'a pas de tanwin."
+    },
+    {
+      "id": "ajroumiya.l23.revue-1#3",
+      "type": "true_false",
+      "statement": { "fr": "{ar|لَا طَالِبَ فِي الْفَصْلِ} veut dire qu'il y a peut-être un étudiant en classe." },
+      "answer": false,
+      "explain": "Non : la négation du genre nie pour tous les individus : il n'y en a aucun, pas un seul."
+    },
+    {
+      "id": "ajroumiya.l23.revue-1#4",
+      "type": "tip",
+      "title": "Appeler quelqu'un",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour appeler quelqu'un, on met {ar|يَا} devant son nom. Un nom propre perd son tanwin ; un indéfini qu'on vise devient défini par l'appel ; si on n'a personne de précis en vue, il reste indéfini, à l'accusatif."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "زَيْدٌ", "fr": "Zayd" },
+              "to": { "ar": "يَا زَيْدُ", "fr": "Ô Zayd" },
+              "label": "le tanwin disparaît"
+            },
+            {
+              "from": { "ar": "رَجُلٌ", "fr": "un homme" },
+              "to": { "ar": "يَا رَجُلُ", "fr": "Ô homme (celui que j'ai devant moi)" }
+            },
+            {
+              "from": { "ar": "رَجُلٌ", "fr": "un homme" },
+              "to": { "ar": "يَا رَجُلًا", "fr": "Ô homme (je ne vois personne)" },
+              "label": "un aveugle appelle au hasard"
+            }
+          ]
+        },
+        { "type": "note", "tone": "info", "text": "Le nom interpellé s'appelle {ar|الْمُنَادَى}." }
+      ]
+    },
+    {
+      "id": "ajroumiya.l23.revue-1#5",
+      "type": "spot",
+      "instruction": "Touche le nom interpellé.",
+      "instructionAr": "عَيِّنِ الْمُنَادَى.",
+      "words": ["يَا", "مُحَمَّدُ", "اجْتَهِدْ"],
+      "answers": [1],
+      "fr": "Ô Muḥammad, applique-toi !",
+      "explain": "{ar|يَا} est la particule d'appel ; {ar|مُحَمَّدُ}, qu'on appelle, est le nom interpellé."
+    },
+    {
+      "id": "ajroumiya.l23.revue-1#6",
+      "type": "fill_gap",
+      "sentence": "يَا {0} خُذْ بِيَدِي.",
+      "fr": "Ô homme, prends-moi par la main ! (un aveugle appelle au hasard)",
+      "gaps": [ { "answers": ["رَجُلًا"] } ],
+      "options": ["رَجُلًا", "رَجُلٌ", "الرَّجُلُ"],
+      "explain": "L'aveugle ne vise personne : le nom reste indéfini, à l'accusatif, avec son tanwin."
+    },
+    {
+      "id": "ajroumiya.l23.revue-1#7",
+      "type": "order",
+      "fr": "Ô Zayd, apprends !",
+      "answers": [["يَا", "زَيْدُ", "تَعَلَّمْ"]],
+      "punctuation": "!",
+      "explain": "La particule d'appel, le nom interpellé, puis l'ordre."
+    },
+    {
+      "id": "ajroumiya.l23.revue-1#8",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "لَا {0} فِي الْبَيْتِ.",
+      "answers": ["رَجُلَ"],
+      "fr": "Il n'y a aucun homme dans la maison.",
+      "explain": "{ar|رَجُلَ} : nom indéfini de {ar|لَا}, avec la fatha."
+    }
+  ]
+}

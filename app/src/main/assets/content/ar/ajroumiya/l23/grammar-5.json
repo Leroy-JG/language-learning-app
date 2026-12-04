@@ -1,0 +1,280 @@
+{
+  "id": "ajroumiya.l23.grammar-5",
+  "type": "grammar",
+  "title": "Le nom simple : sur quelle marque ?",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l23.grammar-5#1",
+      "type": "tip",
+      "title": "Construit sur la marque de l'accusatif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur : le nom simple de {ar|لَا} est **construit sur ce qui marque son accusatif**. Si son accusatif se fait par la fatha, il est construit sur la fatha ; si c'est par une marque secondaire, il est construit sur cette marque."
+        },
+        {
+          "type": "resume",
+          "ar": "حُكْمُهُ: مَبْنِيٌّ عَلَى مَا يُنْصَبُ بِهِ",
+          "fr": "Son statut : construit sur ce qui marque son accusatif."
+        },
+        {
+          "type": "table",
+          "header": ["Nom simple", "Exemple", "Construit sur"],
+          "rows": [
+            ["singulier ou pluriel brisé", "{ar|لَا رَجُلَ فِي الدَّارِ}", "la fatha"],
+            ["duel", "{ar|لَا رَجُلَيْنِ فِي الدَّارِ}", "le yā'"],
+            ["pluriel masculin sain", "{ar|لَا مُسْلِمِينَ فِي الْبَلَدِ}", "le yā'"],
+            ["pluriel féminin sain", "{ar|لَا مُسْلِمَاتِ فِي الْبَيْتِ}", "la kasra (la fatha est aussi admise)"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le duel et le pluriel masculin sain gardent leur {ar|ن} : le nūn ne tombe que dans l'annexion."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l23.grammar-5#2",
+      "type": "tip",
+      "title": "Le verset de référence",
+      "blocks": [
+        {
+          "type": "example",
+          "ar": "ذٰلِكَ الْكِتَابُ لَا رَيْبَ فِيهِ",
+          "fr": "C'est le Livre au sujet duquel il n'y a aucun doute (2:2)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Dans le verset, {ar|رَيْبَ} est le nom simple de {ar|لَا} : construit sur la fatha, à la place de l'accusatif."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l23.grammar-5#3",
+      "type": "analysis",
+      "words": ["ذٰلِكَ", "الْكِتَابُ", "لَا", "رَيْبَ", "فِيهِ"],
+      "fr": "C'est le Livre au sujet duquel il n'y a aucun doute.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "نَوْعُ الْكَلِمَةِ", "fr": "la sorte de mot" },
+              "choices": [
+                { "ar": "حَرْفٌ نَاسِخٌ", "fr": "particule abrogeante" },
+                { "ar": "فِعْلٌ نَاسِخٌ", "fr": "verbe abrogeant" },
+                { "ar": "حَرْفُ جَرٍّ", "fr": "préposition" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ", "fr": "invariable" },
+                { "ar": "مَرْفُوعٌ", "fr": "au nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "à l'accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا", "fr": "sur quoi" },
+              "choices": [
+                { "ar": "السُّكُونِ", "fr": "le sukūn" },
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "الضَّمِّ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            }
+          ],
+          "fr": "{ar|لَا} : particule abrogeante, invariable, sur le sukūn."
+        },
+        {
+          "word": 3,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمُ لَا", "fr": "nom de {ar|لَا}" },
+                { "ar": "خَبَرُ لَا", "fr": "prédicat de {ar|لَا}" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [ { "ar": "مَبْنِيٌّ", "fr": "invariable" }, { "ar": "مُعْرَبٌ", "fr": "variable" } ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا", "fr": "sur quoi" },
+              "choices": [
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "الضَّمِّ", "fr": "la damma" },
+                { "ar": "الْكَسْرِ", "fr": "la kasra" },
+                { "ar": "الْيَاءِ", "fr": "le yā'" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            },
+            {
+              "ask": { "ar": "الْمَحَلُّ", "fr": "la place" },
+              "choices": [
+                { "ar": "نَصْبٍ", "fr": "accusatif" },
+                { "ar": "رَفْعٍ", "fr": "nominatif" },
+                { "ar": "جَرٍّ", "fr": "génitif" }
+              ],
+              "answer": 0,
+              "lead": "فِي مَحَلِّ"
+            }
+          ],
+          "fr": "{ar|رَيْبَ} : nom de {ar|لَا}, invariable, sur la fatha, à la place de l'accusatif."
+        }
+      ],
+      "explain": "{ar|رَيْبَ} est un nom simple : construit sur la fatha, marque de son accusatif."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-5#4",
+      "type": "analysis",
+      "words": ["لَا", "رَجُلَيْنِ", "فِي", "الدَّارِ"],
+      "fr": "Il n'y a pas deux hommes dans la maison.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "نَوْعُ الْكَلِمَةِ", "fr": "la sorte de mot" },
+              "choices": [
+                { "ar": "حَرْفٌ نَاسِخٌ", "fr": "particule abrogeante" },
+                { "ar": "فِعْلٌ نَاسِخٌ", "fr": "verbe abrogeant" },
+                { "ar": "حَرْفُ جَرٍّ", "fr": "préposition" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ", "fr": "invariable" },
+                { "ar": "مَرْفُوعٌ", "fr": "au nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "à l'accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا", "fr": "sur quoi" },
+              "choices": [
+                { "ar": "السُّكُونِ", "fr": "le sukūn" },
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "الضَّمِّ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            }
+          ],
+          "fr": "{ar|لَا} : particule abrogeante, invariable, sur le sukūn."
+        },
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمُ لَا", "fr": "nom de {ar|لَا}" },
+                { "ar": "خَبَرُ لَا", "fr": "prédicat de {ar|لَا}" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [ { "ar": "مَبْنِيٌّ", "fr": "invariable" }, { "ar": "مُعْرَبٌ", "fr": "variable" } ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا", "fr": "sur quoi" },
+              "choices": [
+                { "ar": "الْيَاءِ", "fr": "le yā'" },
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "الضَّمِّ", "fr": "la damma" },
+                { "ar": "الْكَسْرِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            },
+            {
+              "ask": { "ar": "الْمَحَلُّ", "fr": "la place" },
+              "choices": [
+                { "ar": "نَصْبٍ", "fr": "accusatif" },
+                { "ar": "رَفْعٍ", "fr": "nominatif" },
+                { "ar": "جَرٍّ", "fr": "génitif" }
+              ],
+              "answer": 0,
+              "lead": "فِي مَحَلِّ"
+            }
+          ],
+          "fr": "{ar|رَجُلَيْنِ} : nom de {ar|لَا}, invariable, sur le yā', à la place de l'accusatif."
+        }
+      ],
+      "explain": "Le duel est à l'accusatif par le yā' : le nom de {ar|لَا} est construit sur le yā'."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-5#5",
+      "type": "question",
+      "prompt": { "fr": "Sur quoi est construit {ar|مُسْلِمِينَ} dans {ar|لَا مُسْلِمِينَ فِي الْبَلَدِ} ?" },
+      "choices": [ { "fr": "le yā'" }, { "fr": "la fatha" }, { "fr": "la kasra" } ],
+      "answer": 0,
+      "explain": "Le pluriel masculin sain est à l'accusatif par le yā' : il est construit sur le yā'."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-5#6",
+      "type": "sort",
+      "categories": [ { "fr": "la fatha" }, { "fr": "le yā'" }, { "fr": "la kasra" } ],
+      "cards": [
+        { "ar": "لَا رِجَالَ فِي الْبَيْتِ", "category": 0 },
+        { "ar": "لَا طَالِبَ هُنَا", "category": 0 },
+        { "ar": "لَا رَجُلَيْنِ فِي الدَّارِ", "category": 1 },
+        { "ar": "لَا مُسْلِمِينَ فِي الْبَلَدِ", "category": 1 },
+        { "ar": "لَا مُسْلِمَاتِ فِي الْبَيْتِ", "category": 2 },
+        { "ar": "لَا طَالِبَاتِ فِي الْفَصْلِ", "category": 2 }
+      ],
+      "instruction": "Sur quelle marque le nom de {ar|لَا} est-il construit ?",
+      "explain": "Singulier et pluriel brisé : la fatha. Duel et pluriel masculin sain : le yā'. Pluriel féminin sain : la kasra."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-5#7",
+      "type": "true_false",
+      "statement": { "fr": "Le duel et le pluriel masculin sain perdent leur {ar|ن} après {ar|لَا}." },
+      "answer": false,
+      "explain": "Non : ils gardent leur nūn. Il ne tombe que dans l'annexion."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-5#8",
+      "type": "fill_gap",
+      "sentence": "لَا {0} فِي الْبَلَدِ.",
+      "fr": "Il n'y a pas de musulmans dans le pays.",
+      "gaps": [ { "answers": ["مُسْلِمِينَ"] } ],
+      "options": ["مُسْلِمِينَ", "مُسْلِمُونَ", "مُسْلِمٌ"],
+      "explain": "Le pluriel masculin sain, nom simple de {ar|لَا}, est construit sur le yā' : {ar|مُسْلِمِينَ}."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-5#9",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "لَا {0} فِي الدَّارِ.",
+      "answers": ["رَجُلَيْنِ"],
+      "fr": "Il n'y a pas deux hommes dans la maison.",
+      "explain": "Le duel, nom simple de {ar|لَا}, est construit sur le yā' (avec son nūn)."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-5#10",
+      "type": "order",
+      "fr": "Il n'y a pas de musulmans dans le pays.",
+      "answers": [["لَا", "مُسْلِمِينَ", "فِي", "الْبَلَدِ"]],
+      "punctuation": ".",
+      "explain": "{ar|لَا}, son nom (construit sur le yā'), puis son prédicat."
+    }
+  ]
+}
