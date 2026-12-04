@@ -1,0 +1,114 @@
+{
+  "id": "ajroumiya.l23.grammar-6",
+  "type": "grammar",
+  "title": "L'appel et ses particules",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l23.grammar-6#1",
+      "type": "tip",
+      "title": "Qu'est-ce que l'appel ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tu sais déjà dire {ar|يَا زَيْدُ}. Le professeur définit maintenant l'appel et celui qu'on appelle."
+        },
+        { "type": "example", "ar": "يَا طَالِبَ عِلْمٍ اجْتَهِدْ", "fr": "Ô étudiant, applique-toi !" },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Explication classique de « à la place de l'accusatif » (le professeur la donne à l'oral, pas sur ces diapositives) : {ar|يَا زَيْدُ} veut dire « j'appelle Zayd » ; {ar|يَا} remplace un verbe sous-entendu comme {ar|أَدْعُو}, et le nom interpellé en est le complément d'objet."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur analyse ainsi {ar|يَا} : {ar|حَرْفُ النِّدَاءِ مَبْنِيٌّ عَلَى السُّكُونِ}, la particule d'appel, invariable, sur le sukūn."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l23.grammar-6#2", "type": "present", "item": "p:nida-def" },
+    { "id": "ajroumiya.l23.grammar-6#3", "type": "present", "item": "p:munada-def" },
+    {
+      "id": "ajroumiya.l23.grammar-6#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|يَا زَيْدُ تَعَلَّمْ}, quel mot est le nom interpellé ?" },
+      "choices": [ { "ar": "زَيْدُ" }, { "ar": "يَا" }, { "ar": "تَعَلَّمْ" } ],
+      "answer": 0,
+      "explain": "C'est {ar|زَيْدُ}, celui dont on demande la venue ; {ar|يَا} est la particule d'appel."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-6#5",
+      "type": "tip",
+      "title": "Les particules d'appel",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur range les particules selon la distance de celui qu'on appelle."
+        },
+        {
+          "type": "table",
+          "header": ["Distance", "Particule", "Exemple", "Sens"],
+          "rows": [
+            ["le proche", "{ar|أَ}", "{ar|أَ هِنْدُ اكْتُبِي}", "Hind, écris !"],
+            ["le proche", "{ar|أَيْ}", "{ar|أَيْ عُمَرُ اقْرَأْ}", "ʿUmar, lis !"],
+            ["le lointain", "{ar|يَا}", "{ar|يَا زَيْدُ تَعَلَّمْ}", "Ô Zayd, apprends !"],
+            ["le lointain", "{ar|هَيَا}", "{ar|هَيَا أَخِي أَقْبِلْ}", "Ô mon frère, viens !"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur range {ar|يَا} parmi les particules du lointain ; dans l'usage, elle sert aussi pour le proche : c'est la plus fréquente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l23.grammar-6#6",
+      "type": "spot",
+      "instruction": "Touche la particule d'appel.",
+      "instructionAr": "عَيِّنْ حَرْفَ النِّدَاءِ.",
+      "words": ["هَيَا", "أَخِي", "أَقْبِلْ"],
+      "answers": [0],
+      "fr": "Ô mon frère, viens !",
+      "explain": "{ar|هَيَا} est la particule d'appel (pour le lointain) ; {ar|أَخِي} est le nom interpellé."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-6#7",
+      "type": "sort",
+      "categories": [ { "fr": "pour le proche" }, { "fr": "pour le lointain" } ],
+      "cards": [
+        { "ar": "أَ", "category": 0 },
+        { "ar": "أَيْ", "category": 0 },
+        { "ar": "يَا", "category": 1 },
+        { "ar": "هَيَا", "category": 1 }
+      ],
+      "instruction": "Range les particules selon la distance.",
+      "explain": "Selon le professeur : {ar|أَ} et {ar|أَيْ} pour le proche ; {ar|يَا} et {ar|هَيَا} pour le lointain."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-6#8",
+      "type": "true_false",
+      "statement": { "fr": "Selon le professeur, {ar|يَا} et {ar|هَيَا} servent à appeler quelqu'un de proche." },
+      "answer": false,
+      "explain": "Non : il les range parmi les particules du lointain ; le proche, c'est {ar|أَ} et {ar|أَيْ}."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-6#9",
+      "type": "fill_gap",
+      "sentence": "{0} عُمَرُ اقْرَأْ.",
+      "fr": "ʿUmar, lis ! (il est tout près)",
+      "gaps": [ { "answers": ["أَيْ", "أَ"] } ],
+      "options": ["أَيْ", "أَ", "هَيَا"],
+      "explain": "Pour appeler quelqu'un de proche : {ar|أَ} ou {ar|أَيْ}. {ar|هَيَا} sert pour le lointain."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-6#10",
+      "type": "order",
+      "fr": "Hind, écris !",
+      "answers": [["أَ", "هِنْدُ", "اكْتُبِي"]],
+      "punctuation": "!",
+      "explain": "La particule du proche, le nom interpellé, puis l'ordre."
+    }
+  ]
+}

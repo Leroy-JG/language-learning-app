@@ -1,0 +1,332 @@
+{
+  "id": "ajroumiya.l23.practice-2",
+  "type": "grammar",
+  "title": "Analyser l'appel",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l23.practice-2#1",
+      "type": "tip",
+      "title": "La formule de l'appel",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour analyser une phrase d'appel, on dit la particule, puis le nom interpellé selon sa sorte."
+        },
+        {
+          "type": "resume",
+          "ar": "يَا: حَرْفُ نِدَاءٍ مَبْنِيٌّ عَلَى السُّكُونِ",
+          "fr": "{ar|يَا} : particule d'appel, invariable, sur le sukūn."
+        },
+        {
+          "type": "resume",
+          "ar": "مُنَادًى مَبْنِيٌّ عَلَى الضَّمِّ فِي مَحَلِّ نَصْبٍ",
+          "fr": "Un nom propre simple : invariable, sur la damma, à la place de l'accusatif."
+        },
+        {
+          "type": "resume",
+          "ar": "مُنَادًى مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ",
+          "fr": "Les trois autres sortes : à l'accusatif, en général avec la fatha apparente (sauf cas particuliers, comme les cinq noms)."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l23.practice-2#2",
+      "type": "analysis",
+      "words": ["يَا", "مُحَمَّدُ", "اجْتَهِدْ"],
+      "fr": "Ô Muḥammad, applique-toi !",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "نَوْعُ الْكَلِمَةِ", "fr": "la sorte de mot" },
+              "choices": [
+                { "ar": "حَرْفُ نِدَاءٍ", "fr": "particule d'appel" },
+                { "ar": "حَرْفُ جَرٍّ", "fr": "préposition" },
+                { "ar": "حَرْفُ نَفْيٍ", "fr": "particule de négation" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ", "fr": "invariable" },
+                { "ar": "مَرْفُوعٌ", "fr": "au nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "à l'accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا", "fr": "sur quoi" },
+              "choices": [
+                { "ar": "السُّكُونِ", "fr": "le sukūn" },
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "الضَّمِّ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            }
+          ],
+          "fr": "{ar|يَا} : particule d'appel, invariable, sur le sukūn."
+        },
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مُنَادًى", "fr": "nom interpellé" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [ { "ar": "مَبْنِيٌّ", "fr": "invariable" }, { "ar": "مُعْرَبٌ", "fr": "variable" } ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا", "fr": "sur quoi" },
+              "choices": [
+                { "ar": "الضَّمِّ", "fr": "la damma" },
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "الْكَسْرِ", "fr": "la kasra" },
+                { "ar": "الْيَاءِ", "fr": "le yā'" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            },
+            {
+              "ask": { "ar": "الْمَحَلُّ", "fr": "la place" },
+              "choices": [
+                { "ar": "نَصْبٍ", "fr": "accusatif" },
+                { "ar": "رَفْعٍ", "fr": "nominatif" },
+                { "ar": "جَرٍّ", "fr": "génitif" }
+              ],
+              "answer": 0,
+              "lead": "فِي مَحَلِّ"
+            }
+          ],
+          "fr": "{ar|مُحَمَّدُ} : nom interpellé, invariable, sur la damma, à la place de l'accusatif."
+        }
+      ],
+      "explain": "Nom propre simple : construit sur la damma."
+    },
+    {
+      "id": "ajroumiya.l23.practice-2#3",
+      "type": "spot",
+      "instruction": "Touche le nom interpellé.",
+      "instructionAr": "عَيِّنِ الْمُنَادَى.",
+      "words": ["أَيْ", "عُمَرُ", "اقْرَأْ"],
+      "answers": [1],
+      "fr": "ʿUmar, lis !",
+      "explain": "{ar|أَيْ} est la particule d'appel (pour le proche) ; {ar|عُمَرُ} est le nom interpellé."
+    },
+    {
+      "id": "ajroumiya.l23.practice-2#4",
+      "type": "analysis",
+      "words": ["يَا", "مُسْلِمُونَ", "تَعَلَّمُوا"],
+      "fr": "Ô musulmans (que tu as devant toi), apprenez !",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "نَوْعُ الْكَلِمَةِ", "fr": "la sorte de mot" },
+              "choices": [
+                { "ar": "حَرْفُ نِدَاءٍ", "fr": "particule d'appel" },
+                { "ar": "حَرْفُ جَرٍّ", "fr": "préposition" },
+                { "ar": "حَرْفُ نَفْيٍ", "fr": "particule de négation" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ", "fr": "invariable" },
+                { "ar": "مَرْفُوعٌ", "fr": "au nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "à l'accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا", "fr": "sur quoi" },
+              "choices": [
+                { "ar": "السُّكُونِ", "fr": "le sukūn" },
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "الضَّمِّ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            }
+          ],
+          "fr": "{ar|يَا} : particule d'appel, invariable, sur le sukūn."
+        },
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مُنَادًى", "fr": "nom interpellé" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [ { "ar": "مَبْنِيٌّ", "fr": "invariable" }, { "ar": "مُعْرَبٌ", "fr": "variable" } ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا", "fr": "sur quoi" },
+              "choices": [
+                { "ar": "الْوَاوِ", "fr": "le wāw" },
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "الضَّمِّ", "fr": "la damma" },
+                { "ar": "الْكَسْرِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            },
+            {
+              "ask": { "ar": "الْمَحَلُّ", "fr": "la place" },
+              "choices": [
+                { "ar": "نَصْبٍ", "fr": "accusatif" },
+                { "ar": "رَفْعٍ", "fr": "nominatif" },
+                { "ar": "جَرٍّ", "fr": "génitif" }
+              ],
+              "answer": 0,
+              "lead": "فِي مَحَلِّ"
+            }
+          ],
+          "fr": "{ar|مُسْلِمُونَ} : nom interpellé, invariable, sur le wāw, à la place de l'accusatif."
+        }
+      ],
+      "explain": "Pluriel masculin sain : construit sur le wāw, marque de son nominatif."
+    },
+    {
+      "id": "ajroumiya.l23.practice-2#5",
+      "type": "question",
+      "prompt": { "fr": "Quelle sorte de nom interpellé est {ar|مُسْلِمًا} dans {ar|يَا مُسْلِمًا أَطِعْ رَبَّكَ} ?" },
+      "choices": [
+        { "fr": "l'indéfini non visé" },
+        { "fr": "l'indéfini visé" },
+        { "fr": "le nom propre simple" },
+        { "fr": "l'annexé" }
+      ],
+      "answer": 0,
+      "explain": "On n'appelle personne de précis : c'est l'indéfini non visé, à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l23.practice-2#6",
+      "type": "analysis",
+      "words": ["يَا", "غَافِلًا", "تَنَبَّهْ"],
+      "fr": "Ô insouciant, prends garde !",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "نَوْعُ الْكَلِمَةِ", "fr": "la sorte de mot" },
+              "choices": [
+                { "ar": "حَرْفُ نِدَاءٍ", "fr": "particule d'appel" },
+                { "ar": "حَرْفُ جَرٍّ", "fr": "préposition" },
+                { "ar": "حَرْفُ نَفْيٍ", "fr": "particule de négation" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ", "fr": "invariable" },
+                { "ar": "مَرْفُوعٌ", "fr": "au nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "à l'accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا", "fr": "sur quoi" },
+              "choices": [
+                { "ar": "السُّكُونِ", "fr": "le sukūn" },
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "الضَّمِّ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            }
+          ],
+          "fr": "{ar|يَا} : particule d'appel, invariable, sur le sukūn."
+        },
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مُنَادًى", "fr": "nom interpellé" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|غَافِلًا} : nom interpellé à l'accusatif, avec la fatha apparente."
+        }
+      ],
+      "explain": "Indéfini non visé : variable, à l'accusatif, avec son tanwin."
+    },
+    {
+      "id": "ajroumiya.l23.practice-2#7",
+      "type": "true_false",
+      "statement": { "fr": "On dit {ar|يَا الطَّالِبَةُ} pour appeler une étudiante." },
+      "answer": false,
+      "explain": "Non : l'article n'entre pas sur le nom interpellé. On dit {ar|يَا أَيَّتُهَا الطَّالِبَةُ}."
+    },
+    {
+      "id": "ajroumiya.l23.practice-2#8",
+      "type": "order",
+      "fr": "Ô toi qui dépenses ton argent, tu as bien fait !",
+      "answers": [["يَا", "مُنْفِقًا", "مَالَهُ", "أَحْسَنْتَ"], ["أَحْسَنْتَ", "يَا", "مُنْفِقًا", "مَالَهُ"]],
+      "punctuation": "!",
+      "explain": "La particule, le semblable à l'annexé (avec son tanwin), son complément, puis la phrase."
+    },
+    {
+      "id": "ajroumiya.l23.practice-2#9",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "يَا {0} تَعَلَّمْ.",
+      "answers": ["زَيْدُ"],
+      "fr": "Ô Zayd, apprends !",
+      "explain": "Nom propre simple interpellé : la damma, sans tanwin."
+    }
+  ]
+}

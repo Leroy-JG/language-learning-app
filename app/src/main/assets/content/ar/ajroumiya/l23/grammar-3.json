@@ -1,0 +1,119 @@
+{
+  "id": "ajroumiya.l23.grammar-3",
+  "type": "grammar",
+  "title": "Quand {ar|لَا} est séparée ou répétée",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l23.grammar-3#1",
+      "type": "tip",
+      "title": "Deux cas particuliers",
+      "blocks": [
+        { "type": "paragraph", "text": "Le livre prévoit deux cas où une des conditions manque." },
+        {
+          "type": "table",
+          "header": ["Cas", "Ce qui change", "Exemple"],
+          "rows": [
+            [
+              "{ar|لَا} est séparée du nom",
+              "le nom est au nominatif, et on doit répéter {ar|لَا}",
+              "{ar|لَا فِي الدَّارِ رَجُلٌ وَلَا امْرَأَةٌ}"
+            ],
+            [
+              "{ar|لَا} est répétée",
+              "on peut la faire agir (accusatif, sans tanwin) ou l'annuler (nominatif)",
+              "{ar|لَا رَجُلَ فِي الدَّارِ وَلَا امْرَأَةَ} ou {ar|لَا رَجُلٌ فِي الدَّارِ وَلَا امْرَأَةٌ}"
+            ]
+          ]
+        }
+      ]
+    },
+    { "id": "ajroumiya.l23.grammar-3#2", "type": "present", "item": "w:takrar" },
+    { "id": "ajroumiya.l23.grammar-3#3", "type": "present", "item": "w:ilgha" },
+    {
+      "id": "ajroumiya.l23.grammar-3#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|لَا فِي الدَّارِ رَجُلٌ وَلَا امْرَأَةٌ}, pourquoi {ar|رَجُلٌ} est-il au nominatif ?" },
+      "choices": [
+        { "fr": "Parce que {ar|فِي الدَّارِ} sépare {ar|لَا} de son nom" },
+        { "fr": "Parce que le nom est défini" },
+        { "fr": "Parce qu'il est le prédicat de {ar|لَا}" }
+      ],
+      "answer": 0,
+      "explain": "{ar|لَا} est séparée de {ar|رَجُلٌ} par {ar|فِي الدَّارِ} : elle n'agit plus, et le nom est au nominatif (c'est le sujet placé après son prédicat)."
+    },
+    { "id": "ajroumiya.l23.grammar-3#5", "type": "present", "item": "w:ihmal" },
+    { "id": "ajroumiya.l23.grammar-3#6", "type": "present", "item": "p:la-tikrar-matn" },
+    {
+      "id": "ajroumiya.l23.grammar-3#7",
+      "type": "tip",
+      "title": "Deux exemples célèbres",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne un verset et une formule très connue, qu'on dit souvent."
+        },
+        {
+          "type": "example",
+          "ar": "لَا فِيهَا غَوْلٌ وَلَا هُمْ عَنْهَا يُنْزَفُونَ",
+          "fr": "Elle n'offusquera point leur raison et ne les enivrera pas. (37:47)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Dans le verset, {ar|فِيهَا} sépare {ar|لَا} du nom {ar|غَوْلٌ} : le nom est au nominatif et {ar|لَا} est répétée."
+        },
+        {
+          "type": "example",
+          "ar": "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+          "fr": "Il n'y a ni force ni puissance sinon par Allah."
+        },
+        {
+          "type": "example",
+          "ar": "لَا حَوْلٌ وَلَا قُوَّةٌ إِلَّا بِاللَّهِ",
+          "fr": "Même sens, avec {ar|لَا} annulée : le nominatif."
+        },
+        { "type": "note", "tone": "info", "text": "Les deux formes sont permises puisque {ar|لَا} est répétée." }
+      ]
+    },
+    {
+      "id": "ajroumiya.l23.grammar-3#8",
+      "type": "true_false",
+      "statement": { "fr": "Si {ar|لَا} est répétée, le nom ne peut être qu'à l'accusatif sans tanwin." },
+      "answer": false,
+      "explain": "Non : on peut faire agir {ar|لَا} (accusatif sans tanwin) ou l'annuler (nominatif). Les deux sont permis."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-3#9",
+      "type": "question",
+      "prompt": {
+        "fr": "Dans {ar|لَا رَجُلَ فِي الدَّارِ وَلَا امْرَأَةَ}, pourquoi {ar|امْرَأَةَ} porte-t-il une fatha sans tanwin ?"
+      },
+      "choices": [
+        { "fr": "La seconde {ar|لَا} agit aussi : son nom simple est construit sur la fatha" },
+        { "fr": "Il est au génitif, après {ar|لَا}" },
+        { "fr": "Il est défini" }
+      ],
+      "answer": 0,
+      "explain": "{ar|لَا} est répétée et on la fait agir : le nom indéfini {ar|امْرَأَةَ} est construit sur la fatha, sans tanwin, comme {ar|رَجُلَ}."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-3#10",
+      "type": "true_false",
+      "statement": { "fr": "{ar|لَا فِي الدَّارِ رَجُلٌ} (sans répéter {ar|لَا}) est une phrase correcte selon le livre." },
+      "answer": false,
+      "explain": "Non : quand {ar|لَا} est séparée de son nom, le livre dit que le nominatif s'impose et que la répétition de {ar|لَا} s'impose aussi."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-3#11",
+      "type": "order",
+      "fr": "Dans la maison, il n'y a ni homme ni femme.",
+      "answers": [
+        ["لَا", "فِي", "الدَّارِ", "رَجُلٌ", "وَلَا", "امْرَأَةٌ"],
+        ["لَا", "رَجُلٌ", "فِي", "الدَّارِ", "وَلَا", "امْرَأَةٌ"]
+      ],
+      "punctuation": ".",
+      "explain": "{ar|لَا} séparée de son nom : on met le nominatif et on répète {ar|لَا}."
+    }
+  ]
+}

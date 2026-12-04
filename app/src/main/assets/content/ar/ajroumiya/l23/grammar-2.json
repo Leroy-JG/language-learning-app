@@ -1,0 +1,100 @@
+{
+  "id": "ajroumiya.l23.grammar-2",
+  "type": "grammar",
+  "title": "Les trois conditions",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l23.grammar-2#1",
+      "type": "tip",
+      "title": "Trois conditions",
+      "blocks": [
+        { "type": "paragraph", "text": "{ar|لَا} agit obligatoirement quand trois choses sont réunies :" },
+        {
+          "type": "table",
+          "header": ["N°", "Condition", "Dans {ar|لَا طَالِبَ فِي الْفَصْلِ}"],
+          "rows": [
+            ["1", "le nom est indéfini", "{ar|طَالِبَ} est un indéfini"],
+            ["2", "rien ne sépare {ar|لَا} de son nom", "{ar|لَا} est juste devant {ar|طَالِبَ}"],
+            ["3", "{ar|لَا} n'est pas répétée", "il n'y a qu'une seule {ar|لَا}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Si la deuxième condition manque (le nom est séparé de {ar|لَا}), le nominatif s'impose et il faut répéter {ar|لَا}. Si la troisième manque ({ar|لَا} est répétée), la faire agir reste permis. C'est l'activité suivante."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l23.grammar-2#2", "type": "present", "item": "p:la-jins-shurut" },
+    {
+      "id": "ajroumiya.l23.grammar-2#3",
+      "type": "question",
+      "prompt": { "fr": "Laquelle de ces propositions est une condition ?" },
+      "choices": [ { "fr": "le nom est indéfini" }, { "fr": "le nom est au pluriel" }, { "fr": "le nom est au féminin" } ],
+      "answer": 0,
+      "explain": "Seule l'indétermination du nom est une condition. Le nombre et le genre du nom n'ont aucun rapport."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-2#4",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|لَا رَجُلَ فِي الدَّارِ}, rien ne sépare {ar|لَا} de {ar|رَجُلَ}." },
+      "answer": true,
+      "explain": "{ar|رَجُلَ} vient tout de suite après {ar|لَا} : la deuxième condition est remplie."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-2#5",
+      "type": "question",
+      "prompt": { "fr": "Laquelle de ces phrases réunit les trois conditions ?" },
+      "choices": [
+        { "ar": "لَا طَالِبَ فِي الْفَصْلِ" },
+        { "ar": "لَا فِي الْفَصْلِ طَالِبٌ" },
+        { "ar": "لَا طَالِبَ فِي الْفَصْلِ وَلَا طَالِبَةَ" }
+      ],
+      "answer": 0,
+      "explain": "La deuxième phrase sépare {ar|لَا} de son nom par {ar|فِي الْفَصْلِ} ; la troisième répète {ar|لَا}."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-2#6",
+      "type": "sort",
+      "categories": [ { "fr": "indéfinis : oui" }, { "fr": "définis : non" } ],
+      "cards": [
+        { "ar": "رَجُلٌ", "category": 0 },
+        { "ar": "كِتَابٌ", "category": 0 },
+        { "ar": "طَالِبٌ", "category": 0 },
+        { "ar": "الْكِتَابُ", "category": 1 },
+        { "ar": "الطَّالِبُ", "category": 1 },
+        { "ar": "الْمُعَلِّمُ", "category": 1 }
+      ],
+      "instruction": "Quels noms peuvent être le nom de {ar|لَا} de négation du genre, quand elle agit ?",
+      "explain": "La première condition : le nom de {ar|لَا} qui agit est indéfini. Un nom avec l'article est défini."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-2#7",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "لَا {0} فِيهِ.",
+      "answers": ["رَيْبَ"],
+      "fr": "Il n'y a aucun doute en cela.",
+      "explain": "{ar|رَيْبَ} : nom indéfini de {ar|لَا}, à la fatha."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-2#8",
+      "type": "fill_gap",
+      "sentence": "لَا {0} فِي الدَّارِ.",
+      "fr": "Il n'y a aucun homme dans la maison.",
+      "gaps": [ { "answers": ["رَجُلَ"] } ],
+      "options": ["رَجُلَ", "رَجُلًا", "الرَّجُلُ"],
+      "explain": "Nom indéfini simple : la fatha, sans tanwin."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-2#9",
+      "type": "order",
+      "fr": "Il n'y a aucune contrainte en religion.",
+      "answers": [["لَا", "إِكْرَاهَ", "فِي", "الدِّينِ"]],
+      "punctuation": ".",
+      "explain": "{ar|لَا}, son nom, puis son prédicat {ar|فِي الدِّينِ}."
+    }
+  ]
+}

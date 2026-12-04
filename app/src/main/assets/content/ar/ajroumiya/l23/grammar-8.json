@@ -1,0 +1,278 @@
+{
+  "id": "ajroumiya.l23.grammar-8",
+  "type": "grammar",
+  "title": "Le nom propre simple et l'indéfini visé",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l23.grammar-8#1",
+      "type": "tip",
+      "title": "Construit sur ce qui marque le nominatif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le nom propre simple et l'indéfini visé sont **invariables**, construits sur ce qui marque leur **nominatif**. « Simple » veut dire ici : ni annexé ni semblable à l'annexé, même au duel ou au pluriel."
+        },
+        {
+          "type": "resume",
+          "ar": "حُكْمُهُ: مَبْنِيٌّ عَلَى مَا يُرْفَعُ بِهِ",
+          "fr": "Son statut : construit sur ce qui marque son nominatif."
+        },
+        {
+          "type": "table",
+          "header": ["Marque du nominatif", "Nom propre simple", "Indéfini visé"],
+          "rows": [
+            ["la damma", "{ar|يَا زَيْدُ}", "{ar|يَا رَجُلُ}"],
+            ["l'alif (le duel)", "{ar|يَا زَيْدَانِ}", "{ar|يَا رَجُلَانِ}"],
+            ["le wāw (le pluriel masculin sain)", "{ar|يَا زَيْدُونَ}", "{ar|يَا مُسْلِمُونَ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le pluriel brisé et le pluriel féminin sain ont aussi leur nominatif par la damma : {ar|يَا رِجَالُ}, {ar|يَا مُسْلِمَاتُ}."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l23.grammar-8#2",
+      "type": "tip",
+      "title": "Le verset de référence",
+      "blocks": [
+        { "type": "example", "ar": "يَا شُعَيْبُ", "fr": "Ô Chuayb ! (11:87)" },
+        {
+          "type": "paragraph",
+          "text": "{ar|شُعَيْبُ} est un nom propre simple : il est construit sur la damma. Remarque que la damma n'a pas de tanwin."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l23.grammar-8#3",
+      "type": "analysis",
+      "words": ["يَا", "زَيْدُ", "تَعَلَّمْ"],
+      "fr": "Ô Zayd, apprends !",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "نَوْعُ الْكَلِمَةِ", "fr": "la sorte de mot" },
+              "choices": [
+                { "ar": "حَرْفُ نِدَاءٍ", "fr": "particule d'appel" },
+                { "ar": "حَرْفُ جَرٍّ", "fr": "préposition" },
+                { "ar": "حَرْفُ نَفْيٍ", "fr": "particule de négation" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ", "fr": "invariable" },
+                { "ar": "مَرْفُوعٌ", "fr": "au nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "à l'accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا", "fr": "sur quoi" },
+              "choices": [
+                { "ar": "السُّكُونِ", "fr": "le sukūn" },
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "الضَّمِّ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            }
+          ],
+          "fr": "{ar|يَا} : particule d'appel, invariable, sur le sukūn."
+        },
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مُنَادًى", "fr": "nom interpellé" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [ { "ar": "مَبْنِيٌّ", "fr": "invariable" }, { "ar": "مُعْرَبٌ", "fr": "variable" } ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا", "fr": "sur quoi" },
+              "choices": [
+                { "ar": "الضَّمِّ", "fr": "la damma" },
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "الْكَسْرِ", "fr": "la kasra" },
+                { "ar": "الْيَاءِ", "fr": "le yā'" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            },
+            {
+              "ask": { "ar": "الْمَحَلُّ", "fr": "la place" },
+              "choices": [
+                { "ar": "نَصْبٍ", "fr": "accusatif" },
+                { "ar": "رَفْعٍ", "fr": "nominatif" },
+                { "ar": "جَرٍّ", "fr": "génitif" }
+              ],
+              "answer": 0,
+              "lead": "فِي مَحَلِّ"
+            }
+          ],
+          "fr": "{ar|زَيْدُ} : nom interpellé, invariable, sur la damma, à la place de l'accusatif."
+        }
+      ],
+      "explain": "Le nom propre simple est invariable, construit sur la damma, à la place de l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-8#4",
+      "type": "analysis",
+      "words": ["يَا", "زَيْدَانِ", "تَعَلَّمَا"],
+      "fr": "Ô les deux Zayd, apprenez !",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "نَوْعُ الْكَلِمَةِ", "fr": "la sorte de mot" },
+              "choices": [
+                { "ar": "حَرْفُ نِدَاءٍ", "fr": "particule d'appel" },
+                { "ar": "حَرْفُ جَرٍّ", "fr": "préposition" },
+                { "ar": "حَرْفُ نَفْيٍ", "fr": "particule de négation" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ", "fr": "invariable" },
+                { "ar": "مَرْفُوعٌ", "fr": "au nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "à l'accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا", "fr": "sur quoi" },
+              "choices": [
+                { "ar": "السُّكُونِ", "fr": "le sukūn" },
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "الضَّمِّ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            }
+          ],
+          "fr": "{ar|يَا} : particule d'appel, invariable, sur le sukūn."
+        },
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مُنَادًى", "fr": "nom interpellé" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [ { "ar": "مَبْنِيٌّ", "fr": "invariable" }, { "ar": "مُعْرَبٌ", "fr": "variable" } ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا", "fr": "sur quoi" },
+              "choices": [
+                { "ar": "الْأَلِفِ", "fr": "l'alif" },
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "الضَّمِّ", "fr": "la damma" },
+                { "ar": "الْكَسْرِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            },
+            {
+              "ask": { "ar": "الْمَحَلُّ", "fr": "la place" },
+              "choices": [
+                { "ar": "نَصْبٍ", "fr": "accusatif" },
+                { "ar": "رَفْعٍ", "fr": "nominatif" },
+                { "ar": "جَرٍّ", "fr": "génitif" }
+              ],
+              "answer": 0,
+              "lead": "فِي مَحَلِّ"
+            }
+          ],
+          "fr": "{ar|زَيْدَانِ} : nom interpellé, invariable, sur l'alif, à la place de l'accusatif."
+        }
+      ],
+      "explain": "Le duel a son nominatif par l'alif : le nom interpellé est construit sur l'alif."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-8#5",
+      "type": "question",
+      "prompt": { "fr": "Sur quoi est construit {ar|مُسْلِمُونَ} dans {ar|يَا مُسْلِمُونَ} ?" },
+      "choices": [ { "fr": "le wāw" }, { "fr": "la damma" }, { "fr": "le yā'" } ],
+      "answer": 0,
+      "explain": "Le pluriel masculin sain a son nominatif par le wāw : le nom interpellé est construit sur le wāw."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-8#6",
+      "type": "sort",
+      "categories": [ { "fr": "la damma" }, { "fr": "l'alif" }, { "fr": "le wāw" } ],
+      "cards": [
+        { "ar": "يَا زَيْدُ", "category": 0 },
+        { "ar": "يَا رَجُلُ", "category": 0 },
+        { "ar": "يَا زَيْدَانِ", "category": 1 },
+        { "ar": "يَا رَجُلَانِ", "category": 1 },
+        { "ar": "يَا زَيْدُونَ", "category": 2 },
+        { "ar": "يَا مُسْلِمُونَ", "category": 2 }
+      ],
+      "instruction": "Sur quelle marque le nom interpellé est-il construit ?",
+      "explain": "On prend la marque du nominatif : la damma, l'alif du duel ou le wāw du pluriel masculin sain."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-8#7",
+      "type": "true_false",
+      "statement": { "fr": "{ar|يَا شُعَيْبُ} : {ar|شُعَيْبُ} est un nom propre simple, construit sur la damma." },
+      "answer": true,
+      "explain": "Un nom propre simple interpellé est construit sur la damma, sans tanwin."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-8#8",
+      "type": "question",
+      "prompt": { "fr": "Pour dire « Ô Zayd ! », que devient le nom propre {ar|زَيْدٌ} ?" },
+      "choices": [
+        { "fr": "{ar|زَيْدُ} : la damma, sans tanwin" },
+        { "fr": "{ar|زَيْدٌ} : la damma, avec le tanwin" },
+        { "fr": "{ar|زَيْدًا} : la fatha, avec le tanwin" }
+      ],
+      "answer": 0,
+      "explain": "Le nom propre simple interpellé est construit sur la damma et perd son tanwin : {ar|يَا زَيْدُ}."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-8#9",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "يَا {0} تَعَلَّمُوا.",
+      "answers": ["مُسْلِمُونَ"],
+      "fr": "Ô musulmans (que tu as devant toi), apprenez !",
+      "explain": "Pluriel masculin sain interpellé : construit sur le wāw, avec son nūn."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-8#10",
+      "type": "order",
+      "fr": "Ô homme, lis !",
+      "answers": [["يَا", "رَجُلُ", "اقْرَأْ"], ["اقْرَأْ", "يَا", "رَجُلُ"]],
+      "punctuation": "!",
+      "explain": "La particule, l'indéfini visé (à la damma), puis l'ordre."
+    }
+  ]
+}

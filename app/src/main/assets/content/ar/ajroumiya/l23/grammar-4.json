@@ -1,0 +1,139 @@
+{
+  "id": "ajroumiya.l23.grammar-4",
+  "type": "grammar",
+  "title": "Les trois états du nom de {ar|لَا}",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l23.grammar-4#1",
+      "type": "tip",
+      "title": "Trois états",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le nom de {ar|لَا} peut être simple, annexé, ou semblable à l'annexé. Le professeur les range en deux groupes."
+        },
+        {
+          "type": "table",
+          "header": ["État", "Exemple", "Statut"],
+          "rows": [
+            ["simple", "{ar|لَا طَالِبَ فِي الْفَصْلِ}", "invariable, sur ce qui marque son accusatif"],
+            ["annexé", "{ar|لَا طَالِبَ عِلْمٍ فِي الْفَصْلِ}", "variable, à l'accusatif"],
+            ["semblable à l'annexé", "{ar|لَا مُسَافِرًا إِلَى فَرَنْسَا}", "variable, à l'accusatif"]
+          ]
+        }
+      ]
+    },
+    { "id": "ajroumiya.l23.grammar-4#2", "type": "present", "item": "p:ism-la-ahwal" },
+    {
+      "id": "ajroumiya.l23.grammar-4#3",
+      "type": "question",
+      "prompt": { "fr": "Quel est l'état du nom de {ar|لَا} dans {ar|لَا طَالِبَ عِلْمٍ فِي الْفَصْلِ} ?" },
+      "choices": [ { "fr": "annexé" }, { "fr": "simple" }, { "fr": "semblable à l'annexé" } ],
+      "answer": 0,
+      "explain": "{ar|طَالِبَ} est suivi de {ar|عِلْمٍ}, son complément d'annexion : le nom est annexé."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-4#4",
+      "type": "tip",
+      "title": "« Simple » ne veut pas dire « singulier »",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans ce chapitre, un nom **simple** est un nom qui n'est ni annexé ni semblable à l'annexé, **même s'il est au duel ou au pluriel**."
+        },
+        {
+          "type": "table",
+          "header": ["Nom de {ar|لَا}", "Simple ?"],
+          "rows": [
+            ["{ar|لَا رَجُلَ فِي الدَّارِ}", "oui (singulier)"],
+            ["{ar|لَا رَجُلَيْنِ فِي الدَّارِ}", "oui (duel)"],
+            ["{ar|لَا مُسْلِمِينَ فِي الْبَلَدِ}", "oui (pluriel)"],
+            ["{ar|لَا طَالِبَ عِلْمٍ فِي الْفَصْلِ}", "non (annexé)"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l23.grammar-4#5",
+      "type": "sort",
+      "categories": [ { "fr": "simple (non annexé)" }, { "fr": "annexé" } ],
+      "cards": [
+        { "ar": "لَا طَالِبَ فِي الْفَصْلِ", "category": 0 },
+        { "ar": "لَا رَجُلَيْنِ فِي الدَّارِ", "category": 0 },
+        { "ar": "لَا مُسْلِمِينَ فِي الْبَلَدِ", "category": 0 },
+        { "ar": "لَا طَالِبَ عِلْمٍ فِي الْفَصْلِ", "category": 1 },
+        { "ar": "لَا صَاحِبَ مَالٍ هُنَا", "category": 1 },
+        { "ar": "لَا مُدَرِّسَ لُغَةٍ فِي الْفَصْلِ", "category": 1 }
+      ],
+      "instruction": "Simple ou annexé ?",
+      "explain": "Un nom annexé est suivi de son complément d'annexion au génitif ; le duel et le pluriel sans complément sont simples."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-4#6",
+      "type": "tip",
+      "title": "Le semblable à l'annexé",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur : c'est le nom qui est suivi d'un élément qui complète son sens. Il n'est pas annexé, donc **il garde son tanwin** (ou son nūn, au duel et au pluriel masculin sain)."
+        },
+        {
+          "type": "example",
+          "ar": "لَا مُنْفِقًا مَالَهُ بَخِيلٌ",
+          "fr": "Aucun de ceux qui dépensent leur argent n'est avare."
+        },
+        {
+          "type": "example",
+          "ar": "لَا مُسَافِرًا إِلَى فَرَنْسَا",
+          "fr": "Il n'y a aucun voyageur vers la France."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Ici, {ar|مُنْفِقًا} est complété par {ar|مَالَهُ} et {ar|مُسَافِرًا} par {ar|إِلَى فَرَنْسَا} : ce sont des participes suivis de leur complément (les exemples du professeur). Au duel ou au pluriel masculin sain, il garde son nūn plutôt qu'un tanwin."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l23.grammar-4#7", "type": "present", "item": "w:shabih-mudaf" },
+    {
+      "id": "ajroumiya.l23.grammar-4#8",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|مُسَافِرًا} garde-t-il son tanwin dans {ar|لَا مُسَافِرًا إِلَى فَرَنْسَا} ?" },
+      "choices": [
+        { "fr": "Il n'est pas annexé : c'est un semblable à l'annexé, à l'accusatif" },
+        { "fr": "Il est invariable sur la fatha, comme un nom simple" },
+        { "fr": "Il est au nominatif" }
+      ],
+      "answer": 0,
+      "explain": "Un nom annexé perd son tanwin ; le semblable à l'annexé, qui n'est pas annexé, le garde. Il est variable, à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-4#9",
+      "type": "spot",
+      "instruction": "Touche le nom de {ar|لَا}.",
+      "instructionAr": "عَيِّنِ اسْمَ لَا.",
+      "words": ["لَا", "مُنْفِقًا", "مَالَهُ", "بَخِيلٌ"],
+      "answers": [1],
+      "fr": "Aucun de ceux qui dépensent leur argent n'est avare.",
+      "explain": "{ar|مُنْفِقًا} est le semblable à l'annexé : c'est le nom de {ar|لَا}."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-4#10",
+      "type": "true_false",
+      "statement": { "fr": "Un nom au pluriel, comme {ar|مُسْلِمِينَ}, ne peut pas être un nom simple après {ar|لَا}." },
+      "answer": false,
+      "explain": "Si, il est simple : il n'est ni annexé ni semblable à l'annexé."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-4#11",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "لَا {0} عِلْمٍ فِي الْفَصْلِ.",
+      "answers": ["طَالِبَ"],
+      "fr": "Il n'y a aucun étudiant (« demandeur de science ») en classe.",
+      "explain": "{ar|طَالِبَ} : nom de {ar|لَا} annexé à {ar|عِلْمٍ}, à l'accusatif, sans tanwin."
+    }
+  ]
+}

@@ -97,6 +97,10 @@ CONSIGNES = {
     "Touche le prédicat de {ar|كَانَ}.": "عَيِّنْ خَبَرَ كَانَ.",
     "Touche le prédicat de {ar|صَارَ}.": "عَيِّنْ خَبَرَ صَارَ.",
     "Touche le prédicat de {ar|أَصْبَحَ}.": "عَيِّنْ خَبَرَ أَصْبَحَ.",
+    # ---- Al-Ajroumiya, chapitre 23 : le nom de lā et l'appel
+    "Touche le nom de {ar|لَا}.": "عَيِّنِ اسْمَ لَا.",
+    "Touche le nom interpellé.": "عَيِّنِ الْمُنَادَى.",
+    "Touche la particule d'appel.": "عَيِّنْ حَرْفَ النِّدَاءِ.",
     "Écris le participe **actif** de ce verbe.": f"اُكْتُبِ {PARTICIPE_ACTIF} مِنْ هٰذَا الْفِعْلِ.",
     "Écris le participe **passif** de ce verbe.": f"اُكْتُبِ {PARTICIPE_PASSIF} مِنْ هٰذَا الْفِعْلِ.",
     "Écris le **présent** de ce verbe.": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",

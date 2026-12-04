@@ -1,0 +1,98 @@
+{
+  "id": "ajroumiya.l23.grammar-10",
+  "type": "grammar",
+  "title": "Pas d'article après {ar|يَا}",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l23.grammar-10#1",
+      "type": "tip",
+      "title": "On ne dit pas « Ô l'étudiant »",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur : l'article {ar|أَلْ} n'entre pas sur le nom interpellé. Pour appeler quelqu'un avec l'article, on passe en général par {ar|أَيُّهَا} (masculin) ou {ar|أَيَّتُهَا} (féminin), puis on met le nom avec l'article, au nominatif."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "يَا الطَّالِبُ", "fr": "(on ne dit pas)" },
+              "to": { "ar": "يَا أَيُّهَا الطَّالِبُ", "fr": "Ô étudiant" },
+              "label": "masculin"
+            },
+            {
+              "from": { "ar": "يَا الطَّالِبَةُ", "fr": "(on ne dit pas)" },
+              "to": { "ar": "يَا أَيَّتُهَا الطَّالِبَةُ", "fr": "Ô étudiante" },
+              "label": "féminin"
+            }
+          ]
+        }
+      ]
+    },
+    { "id": "ajroumiya.l23.grammar-10#2", "type": "present", "item": "p:nida-al-regle" },
+    {
+      "id": "ajroumiya.l23.grammar-10#3",
+      "type": "question",
+      "prompt": { "fr": "Pour appeler « l'étudiant » avec l'article {ar|الطَّالِبُ}, laquelle de ces phrases est juste ?" },
+      "choices": [ { "ar": "يَا أَيُّهَا الطَّالِبُ" }, { "ar": "يَا الطَّالِبُ" }, { "ar": "يَا أَيَّتُهَا الطَّالِبُ" } ],
+      "answer": 0,
+      "explain": "L'article n'entre pas sur le nom interpellé : on dit {ar|يَا أَيُّهَا الطَّالِبُ}."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-10#4",
+      "type": "question",
+      "prompt": { "fr": "Pour appeler « l'étudiante » avec l'article {ar|الطَّالِبَةُ}, laquelle de ces phrases est juste ?" },
+      "choices": [
+        { "ar": "يَا أَيَّتُهَا الطَّالِبَةُ" },
+        { "ar": "يَا الطَّالِبَةُ" },
+        { "ar": "يَا أَيَّتُهَا الطَّالِبُ" }
+      ],
+      "answer": 0,
+      "explain": "Pour une femme : {ar|يَا أَيَّتُهَا الطَّالِبَةُ}."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-10#5",
+      "type": "fill_gap",
+      "sentence": "يَا {0} الطَّالِبُ.",
+      "fr": "Ô étudiant !",
+      "gaps": [ { "answers": ["أَيُّهَا"] } ],
+      "options": ["أَيُّهَا", "أَيَّتُهَا", "أَيْ"],
+      "explain": "{ar|أَيُّهَا} est pour le masculin, {ar|أَيَّتُهَا} pour le féminin."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-10#6",
+      "type": "true_false",
+      "statement": { "fr": "On peut dire {ar|يَا الْوَلَدُ} pour appeler un garçon." },
+      "answer": false,
+      "explain": "Non : l'article n'entre pas sur le nom interpellé. On dit {ar|يَا أَيُّهَا الْوَلَدُ}."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-10#7",
+      "type": "spot",
+      "instruction": "Touche le mot qui s'intercale entre {ar|يَا} et le nom avec l'article.",
+      "words": ["يَا", "أَيَّتُهَا", "الطَّالِبَةُ"],
+      "answers": [1],
+      "fr": "Ô étudiante !",
+      "explain": "{ar|أَيَّتُهَا} vient entre {ar|يَا} et le nom avec l'article."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-10#8",
+      "type": "order",
+      "fr": "Ô étudiante, applique-toi !",
+      "answers": [["يَا", "أَيَّتُهَا", "الطَّالِبَةُ", "اجْتَهِدِي"], ["اجْتَهِدِي", "يَا", "أَيَّتُهَا", "الطَّالِبَةُ"]],
+      "punctuation": "!",
+      "explain": "La particule, {ar|أَيَّتُهَا}, le nom avec l'article, puis l'ordre au féminin."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-10#9",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "يَا {0} الطَّالِبُ.",
+      "answers": ["أَيُّهَا"],
+      "fr": "Ô étudiant !",
+      "explain": "{ar|أَيُّهَا} + le nom avec l'article, au nominatif."
+    }
+  ]
+}

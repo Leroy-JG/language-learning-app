@@ -1,0 +1,197 @@
+{
+  "id": "ajroumiya.l23.grammar-1",
+  "type": "grammar",
+  "title": "Le passage du livre : ce que fait {ar|لَا}",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l23.grammar-1#1",
+      "type": "tip",
+      "title": "Le livre d'Ibn Ājurrūm",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre ouvre le chapitre de {ar|لَا} par une phrase : voici ce que {ar|لَا} fait au nom qui la suit."
+        },
+        {
+          "type": "breakdown",
+          "ar": "تَنْصِبُ النَّكِرَاتِ بِغَيْرِ تَنْوِينٍ",
+          "fr": "elle met les noms indéfinis à l'accusatif, sans tanwin",
+          "parts": [
+            { "ar": "تَنْصِبُ", "fr": "elle met à l'accusatif" },
+            { "ar": "النَّكِرَاتِ", "fr": "les noms indéfinis" },
+            { "ar": "بِغَيْرِ تَنْوِينٍ", "fr": "sans tanwin" }
+          ]
+        }
+      ]
+    },
+    { "id": "ajroumiya.l23.grammar-1#2", "type": "present", "item": "p:la-jins-matn" },
+    {
+      "id": "ajroumiya.l23.grammar-1#3",
+      "type": "question",
+      "prompt": { "fr": "Selon le passage du livre, que fait {ar|لَا} au nom indéfini qui la suit ?" },
+      "choices": [
+        { "fr": "Elle le met à l'accusatif, sans tanwin" },
+        { "fr": "Elle le met au génitif, avec le tanwin" },
+        { "fr": "Elle le met au nominatif, avec le tanwin" }
+      ],
+      "answer": 0,
+      "explain": "Le livre dit : {ar|تَنْصِبُ النَّكِرَاتِ بِغَيْرِ تَنْوِينٍ} : elle met les noms indéfinis à l'accusatif, sans tanwin."
+    },
+    { "id": "ajroumiya.l23.grammar-1#4", "type": "present", "item": "p:la-jins-def" },
+    {
+      "id": "ajroumiya.l23.grammar-1#5",
+      "type": "tip",
+      "title": "Un exemple en entier",
+      "blocks": [
+        { "type": "paragraph", "text": "Le professeur analyse {ar|لَا طَالِبَ فِي الْفَصْلِ} mot par mot." },
+        {
+          "type": "table",
+          "header": ["Mot", "Analyse du professeur"],
+          "rows": [
+            [
+              "{ar|لَا}",
+              "{ar|حَرْفٌ نَاسِخٌ مَبْنِيٌّ عَلَى السُّكُونِ} : particule abrogeante, invariable, sur le sukūn"
+            ],
+            ["{ar|طَالِبَ}", "{ar|اسْمُ لَا} : le nom de {ar|لَا}"],
+            ["{ar|فِي الْفَصْلِ}", "{ar|شِبْهُ جُمْلَةٍ خَبَرٌ} : une quasi-phrase, le prédicat de {ar|لَا}"]
+          ]
+        },
+        {
+          "type": "example",
+          "ar": "نَفْيُ وُجُودِ وَاحِدٍ مِنْ جِنْسِ الطُّلَّابِ فِي الْفَصْلِ",
+          "fr": "Le sens : on nie qu'il y ait un seul étudiant, de l'espèce des étudiants, en classe."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l23.grammar-1#6",
+      "type": "analysis",
+      "words": ["لَا", "طَالِبَ", "فِي", "الْفَصْلِ"],
+      "fr": "Il n'y a aucun étudiant en classe.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "نَوْعُ الْكَلِمَةِ", "fr": "la sorte de mot" },
+              "choices": [
+                { "ar": "حَرْفٌ نَاسِخٌ", "fr": "particule abrogeante" },
+                { "ar": "فِعْلٌ نَاسِخٌ", "fr": "verbe abrogeant" },
+                { "ar": "حَرْفُ جَرٍّ", "fr": "préposition" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ", "fr": "invariable" },
+                { "ar": "مَرْفُوعٌ", "fr": "au nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "à l'accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا", "fr": "sur quoi" },
+              "choices": [
+                { "ar": "السُّكُونِ", "fr": "le sukūn" },
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "الضَّمِّ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            }
+          ],
+          "fr": "{ar|لَا} : particule abrogeante, invariable, sur le sukūn."
+        },
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمُ لَا", "fr": "nom de {ar|لَا}" },
+                { "ar": "خَبَرُ لَا", "fr": "prédicat de {ar|لَا}" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [ { "ar": "مَبْنِيٌّ", "fr": "invariable" }, { "ar": "مُعْرَبٌ", "fr": "variable" } ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا", "fr": "sur quoi" },
+              "choices": [
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "الضَّمِّ", "fr": "la damma" },
+                { "ar": "الْكَسْرِ", "fr": "la kasra" },
+                { "ar": "الْيَاءِ", "fr": "le yā'" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            },
+            {
+              "ask": { "ar": "الْمَحَلُّ", "fr": "la place" },
+              "choices": [
+                { "ar": "نَصْبٍ", "fr": "accusatif" },
+                { "ar": "رَفْعٍ", "fr": "nominatif" },
+                { "ar": "جَرٍّ", "fr": "génitif" }
+              ],
+              "answer": 0,
+              "lead": "فِي مَحَلِّ"
+            }
+          ],
+          "fr": "{ar|طَالِبَ} : nom de {ar|لَا}, invariable, sur la fatha, à la place de l'accusatif."
+        }
+      ],
+      "explain": "{ar|لَا} est une particule abrogeante invariable. Son nom {ar|طَالِبَ} est invariable, construit sur la fatha, à la place de l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-1#7",
+      "type": "true_false",
+      "statement": {
+        "fr": "{ar|لَا} de négation du genre met le sujet de la phrase nominale à l'accusatif et le prédicat au nominatif."
+      },
+      "answer": true,
+      "explain": "Elle agit comme {ar|إِنَّ} : le sujet devient son nom (accusatif), le prédicat reste son prédicat (nominatif)."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-1#8",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|لَا طَالِبَ فِي الْفَصْلِ}, quel est le prédicat de {ar|لَا} ?" },
+      "choices": [ { "fr": "{ar|فِي الْفَصْلِ} (une quasi-phrase)" }, { "fr": "{ar|طَالِبَ}" }, { "fr": "{ar|لَا}" } ],
+      "answer": 0,
+      "explain": "Le nom de {ar|لَا} est {ar|طَالِبَ} ; son prédicat est la quasi-phrase {ar|فِي الْفَصْلِ}."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-1#9",
+      "type": "spot",
+      "instruction": "Touche le nom de {ar|لَا}.",
+      "instructionAr": "عَيِّنِ اسْمَ لَا.",
+      "words": ["لَا", "رَجُلَ", "فِي", "الدَّارِ"],
+      "answers": [1],
+      "fr": "Il n'y a aucun homme dans la maison.",
+      "explain": "{ar|رَجُلَ} est l'indéfini qui suit {ar|لَا} : c'est son nom."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-1#10",
+      "type": "fill_gap",
+      "sentence": "لَا {0} فِي الْفَصْلِ.",
+      "fr": "Il n'y a aucun étudiant en classe.",
+      "gaps": [ { "answers": ["طَالِبَ"] } ],
+      "options": ["طَالِبَ", "طَالِبًا", "الطَّالِبُ"],
+      "explain": "Le nom simple de {ar|لَا} est indéfini, à la fatha, sans tanwin."
+    },
+    {
+      "id": "ajroumiya.l23.grammar-1#11",
+      "type": "order",
+      "fr": "Il n'y a aucun étudiant en classe.",
+      "answers": [["لَا", "طَالِبَ", "فِي", "الْفَصْلِ"]],
+      "punctuation": ".",
+      "explain": "{ar|لَا}, son nom, puis son prédicat (la quasi-phrase)."
+    }
+  ]
+}

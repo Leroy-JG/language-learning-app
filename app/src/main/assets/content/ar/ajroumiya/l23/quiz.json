@@ -1,0 +1,217 @@
+{
+  "id": "ajroumiya.l23.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l23.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Que fait {ar|لَا} de négation du genre ?" },
+      "choices": [
+        { "fr": "Elle met le nom indéfini à l'accusatif et le prédicat au nominatif" },
+        { "fr": "Elle met le nom à l'accusatif et le prédicat au génitif" },
+        { "fr": "Elle met le nom au nominatif et le prédicat à l'accusatif" }
+      ],
+      "answer": 0,
+      "explain": "Elle agit comme {ar|إِنَّ} : nom à l'accusatif, prédicat au nominatif."
+    },
+    {
+      "id": "ajroumiya.l23.quiz#2",
+      "type": "true_false",
+      "statement": { "fr": "Le nom simple de {ar|لَا} porte un tanwin." },
+      "answer": false,
+      "explain": "Non : il est construit sur la marque de son accusatif, sans tanwin."
+    },
+    {
+      "id": "ajroumiya.l23.quiz#3",
+      "type": "sort",
+      "categories": [ { "fr": "simple" }, { "fr": "annexé" }, { "fr": "semblable à l'annexé" } ],
+      "cards": [
+        { "ar": "لَا رَجُلَيْنِ فِي الدَّارِ", "category": 0 },
+        { "ar": "لَا طَالِبَ عِلْمٍ فِي الْفَصْلِ", "category": 1 },
+        { "ar": "لَا مُنْفِقًا مَالَهُ بَخِيلٌ", "category": 2 }
+      ],
+      "instruction": "Simple, annexé ou semblable à l'annexé ?",
+      "explain": "Le duel sans complément est simple ; {ar|طَالِبَ عِلْمٍ} est annexé ; {ar|مُنْفِقًا} est suivi de {ar|مَالَهُ}, qui complète son sens."
+    },
+    {
+      "id": "ajroumiya.l23.quiz#4",
+      "type": "spot",
+      "instruction": "Touche le nom de {ar|لَا}.",
+      "instructionAr": "عَيِّنِ اسْمَ لَا.",
+      "words": ["لَا", "مُسْلِمَاتِ", "فِي", "الْبَيْتِ"],
+      "answers": [1],
+      "fr": "Il n'y a pas de musulmanes dans la maison.",
+      "explain": "{ar|مُسْلِمَاتِ} est le nom de {ar|لَا}, construit sur la kasra."
+    },
+    {
+      "id": "ajroumiya.l23.quiz#5",
+      "type": "question",
+      "prompt": {
+        "fr": "Que faut-il faire quand {ar|لَا} est séparée de son nom, comme dans {ar|لَا فِي الدَّارِ رَجُلٌ وَلَا امْرَأَةٌ} ?"
+      },
+      "choices": [
+        { "fr": "Mettre le nom au nominatif et répéter {ar|لَا}" },
+        { "fr": "Mettre le nom à l'accusatif, sans tanwin" },
+        { "fr": "Mettre le nom au génitif" }
+      ],
+      "answer": 0,
+      "explain": "{ar|لَا} séparée de son nom n'agit plus : le nominatif s'impose, et la répétition de {ar|لَا} aussi."
+    },
+    {
+      "id": "ajroumiya.l23.quiz#6",
+      "type": "question",
+      "prompt": { "fr": "Laquelle de ces phrases est correcte ?" },
+      "choices": [
+        { "ar": "لَا طَالِبَ فِي الْفَصْلِ" },
+        { "ar": "لَا طَالِبًا فِي الْفَصْلِ" },
+        { "ar": "لَا الطَّالِبَ فِي الْفَصْلِ" }
+      ],
+      "answer": 0,
+      "explain": "Le nom simple de {ar|لَا} est indéfini, à la fatha, sans tanwin."
+    },
+    {
+      "id": "ajroumiya.l23.quiz#7",
+      "type": "true_false",
+      "statement": { "fr": "Le nom propre interpellé perd son tanwin : {ar|زَيْدٌ} devient {ar|يَا زَيْدُ}." },
+      "answer": true,
+      "explain": "Un nom propre simple interpellé est construit sur la damma, sans tanwin."
+    },
+    {
+      "id": "ajroumiya.l23.quiz#8",
+      "type": "question",
+      "prompt": { "fr": "Laquelle de ces sortes de noms interpellés est invariable ?" },
+      "choices": [ { "fr": "le nom propre simple" }, { "fr": "l'annexé" }, { "fr": "l'indéfini non visé" } ],
+      "answer": 0,
+      "explain": "Le nom propre simple et l'indéfini visé sont invariables ; les trois autres sortes sont à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l23.quiz#9",
+      "type": "analysis",
+      "words": ["يَا", "مُنْفِقًا", "مَالَهُ", "أَحْسَنْتَ"],
+      "fr": "Ô toi qui dépenses ton argent, tu as bien fait !",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "نَوْعُ الْكَلِمَةِ", "fr": "la sorte de mot" },
+              "choices": [
+                { "ar": "حَرْفُ نِدَاءٍ", "fr": "particule d'appel" },
+                { "ar": "حَرْفُ جَرٍّ", "fr": "préposition" },
+                { "ar": "حَرْفُ نَفْيٍ", "fr": "particule de négation" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ", "fr": "invariable" },
+                { "ar": "مَرْفُوعٌ", "fr": "au nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "à l'accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا", "fr": "sur quoi" },
+              "choices": [
+                { "ar": "السُّكُونِ", "fr": "le sukūn" },
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "الضَّمِّ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            }
+          ],
+          "fr": "{ar|يَا} : particule d'appel, invariable, sur le sukūn."
+        },
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مُنَادًى", "fr": "nom interpellé" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|مُنْفِقًا} : nom interpellé à l'accusatif, avec la fatha apparente."
+        }
+      ],
+      "explain": "Semblable à l'annexé : variable, à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l23.quiz#10",
+      "type": "question",
+      "prompt": { "fr": "Sur quoi est construit {ar|زَيْدَانِ} dans {ar|يَا زَيْدَانِ} ?" },
+      "choices": [ { "fr": "l'alif" }, { "fr": "la damma" }, { "fr": "le yā'" } ],
+      "answer": 0,
+      "explain": "Le duel a son nominatif par l'alif : le nom interpellé est construit sur l'alif."
+    },
+    {
+      "id": "ajroumiya.l23.quiz#11",
+      "type": "true_false",
+      "statement": { "fr": "On dit {ar|يَا أَيُّهَا الطَّالِبُ} pour appeler « l'étudiant » avec l'article." },
+      "answer": true,
+      "explain": "L'article n'entre pas sur le nom interpellé : on passe par {ar|أَيُّهَا}."
+    },
+    {
+      "id": "ajroumiya.l23.quiz#12",
+      "type": "sort",
+      "categories": [ { "fr": "il garde son tanwin" }, { "fr": "il n'a pas de tanwin" } ],
+      "cards": [
+        { "ar": "يَا مُسْلِمًا", "category": 0 },
+        { "ar": "يَا طَالِبَ عِلْمٍ", "category": 1 },
+        { "ar": "يَا زَيْدُ", "category": 1 },
+        { "ar": "يَا غَافِلًا", "category": 0 }
+      ],
+      "instruction": "Le nom interpellé garde-t-il son tanwin ?",
+      "explain": "L'annexé et le nom propre simple n'ont pas de tanwin ; l'indéfini non visé le garde."
+    },
+    {
+      "id": "ajroumiya.l23.quiz#13",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "لَا {0} فِي الدَّارِ.",
+      "answers": ["رَجُلَيْنِ"],
+      "fr": "Il n'y a pas deux hommes dans la maison.",
+      "explain": "Le duel, nom simple de {ar|لَا}, est construit sur le yā'."
+    },
+    {
+      "id": "ajroumiya.l23.quiz#14",
+      "type": "order",
+      "fr": "Ô étudiant, applique-toi !",
+      "answers": [["يَا", "طَالِبَ", "عِلْمٍ", "اجْتَهِدْ"], ["اجْتَهِدْ", "يَا", "طَالِبَ", "عِلْمٍ"]],
+      "punctuation": "!",
+      "explain": "La particule, le nom annexé, son complément d'annexion, puis l'ordre."
+    }
+  ]
+}
