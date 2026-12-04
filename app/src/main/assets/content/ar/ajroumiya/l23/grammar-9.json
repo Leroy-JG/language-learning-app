@@ -19,7 +19,7 @@
           "type": "table",
           "header": ["Sorte", "Exemple", "Tanwin ?"],
           "rows": [
-            ["l'indéfini non visé", "{ar|يَا غَافِلًا تَنَبَّهْ}", "oui, il le garde"],
+            ["l'indéfini non visé", "{ar|يَا غَافِلًا تَنَبَّهْ}", "oui, il le garde (au singulier)"],
             ["l'annexé", "{ar|يَا طَالِبَ عِلْمٍ اجْتَهِدْ}", "non, il le perd par l'annexion"],
             ["le semblable à l'annexé", "{ar|يَا مُنْفِقًا مَالَهُ أَحْسَنْتَ}", "oui, il le garde"]
           ]
@@ -28,6 +28,11 @@
           "type": "example",
           "ar": "يَا أَبَانَا اسْتَغْفِرْ لَنَا ذُنُوبَنَا",
           "fr": "Ô notre père, implore pour nous la rémission de nos péchés (12:97)"
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Un nom propre annexé n'est plus un nom propre « simple » : {ar|يَا عَبْدَ اللَّهِ} (« Ô serviteur d'Allah ») est à l'accusatif, pas sur la damma."
         }
       ]
     },
@@ -284,19 +289,34 @@
               "choices": [
                 { "ar": "الْأَلِفُ", "fr": "l'alif" },
                 { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
-                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْيَاءُ", "fr": "le yā'" },
                 { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
               ],
               "answer": 0,
               "lead": "وَعَلَامَةُ نَصْبِهِ"
             },
             {
-              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
-              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
-              "answer": 0
+              "ask": { "ar": "الْعَلَامَةُ الْأَصْلِيَّةُ", "fr": "la marque de base" },
+              "choices": [
+                { "ar": "الْفَتْحَةِ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةِ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "نِيَابَةً عَنِ"
+            },
+            {
+              "ask": { "ar": "السَّبَبُ", "fr": "la raison" },
+              "choices": [
+                { "ar": "الْأَسْمَاءِ الْخَمْسَةِ", "fr": "les cinq noms" },
+                { "ar": "الْأَفْعَالِ الْخَمْسَةِ", "fr": "les cinq verbes" },
+                { "ar": "الْمَبْنِيَّاتِ", "fr": "les mots invariables" }
+              ],
+              "answer": 0,
+              "lead": "لِأَنَّهُ مِنَ"
             }
           ],
-          "fr": "{ar|أَبَانَا} : nom interpellé à l'accusatif, avec l'alif (l'un des cinq noms)."
+          "fr": "{ar|أَبَانَا} : nom interpellé à l'accusatif ; la marque de son accusatif est l'alif, en remplacement de la fatha, parce qu'il fait partie des cinq noms."
         }
       ],
       "explain": "{ar|أَبَانَا} est l'un des cinq noms, annexé : son accusatif se fait par l'alif."
@@ -333,7 +353,7 @@
       "id": "ajroumiya.l23.grammar-9#10",
       "type": "order",
       "fr": "Ô étudiant, applique-toi !",
-      "answers": [["يَا", "طَالِبَ", "عِلْمٍ", "اجْتَهِدْ"]],
+      "answers": [["يَا", "طَالِبَ", "عِلْمٍ", "اجْتَهِدْ"], ["اجْتَهِدْ", "يَا", "طَالِبَ", "عِلْمٍ"]],
       "punctuation": "!",
       "explain": "La particule, le nom annexé, son complément d'annexion, puis l'ordre."
     }
