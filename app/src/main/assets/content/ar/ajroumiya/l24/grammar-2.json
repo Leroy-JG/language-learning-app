@@ -1,0 +1,133 @@
+{
+  "id": "ajroumiya.l24.grammar-2",
+  "type": "grammar",
+  "title": "Les conditions : le cœur, la cause, le moment et le sujet",
+  "icon": "key",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l24.grammar-2#1",
+      "type": "tip",
+      "title": "Les conditions du professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un nom d'action n'est complément de cause que si certaines conditions sont réunies. Le professeur en écrit quatre lignes :"
+        },
+        {
+          "type": "table",
+          "header": ["La ligne", "Ce qu'elle dit"],
+          "rows": [
+            ["1", "un nom d'action ({ar|مَصْدَرٌ})"],
+            [
+              "2",
+              "qui dit une œuvre du cœur : l'amour ({ar|الْحُبُّ}), la peur ({ar|الْخَوْفُ}), la volonté ({ar|الْإِرَادَةُ})"
+            ],
+            ["3", "la cause de ce qui précède"],
+            ["4", "le même moment et le même sujet que le verbe"]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "شُرُوطُهُ: أَنْ يَكُونَ مَصْدَرًا أَوْ يَدُلَّ عَلَى فِعْلٍ قَائِمٍ بِالْقَلْبِ كَالْحُبِّ وَالْخَوْفِ وَالْإِرَادَةِ.",
+          "fr": "Ses conditions : que ce soit un nom d'action ou qu'il dise une action du cœur, comme l'amour, la peur et la volonté."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "La diapositive met « {ar|أَوْ} » entre les deux premières lignes. Mais son contre-exemple, que tu vois plus bas, montre qu'un nom d'action qui n'est pas une œuvre du cœur est refusé : les deux lignes vont ensemble. C'est ce que disait déjà le tome 4 : « {ar|قَلْبِيٌّ} », une œuvre du cœur."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l24.grammar-2#2", "type": "present", "item": "p:maful-lahu-shurut" },
+    {
+      "id": "ajroumiya.l24.grammar-2#3",
+      "type": "question",
+      "prompt": { "fr": "Combien de lignes de conditions le professeur écrit-il ?" },
+      "choices": [ { "fr": "Quatre" }, { "fr": "Trois" }, { "fr": "Deux" } ],
+      "answer": 0,
+      "explain": "Un nom d'action ; une œuvre du cœur ; la cause de ce qui précède ; le même moment et le même sujet : quatre lignes."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-2#4",
+      "type": "sort",
+      "categories": [ { "fr": "Une œuvre du cœur" }, { "fr": "Un geste du corps" } ],
+      "cards": [
+        { "fr": "l'amour", "category": 0 },
+        { "fr": "frapper", "category": 1 },
+        { "fr": "la peur", "category": 0 },
+        { "fr": "manger", "category": 1 },
+        { "fr": "la volonté", "category": 0 },
+        { "fr": "entrer", "category": 1 }
+      ],
+      "instruction": "Classe ces mots : une œuvre du cœur ou un geste du corps ?",
+      "explain": "L'amour, la peur et la volonté sont des œuvres du cœur : le professeur les cite. Frapper, manger et entrer sont des gestes du corps."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-2#5",
+      "type": "tip",
+      "title": "Le contre-exemple du professeur",
+      "blocks": [
+        { "type": "paragraph", "text": "Le professeur barre cette phrase d'une croix rouge :" },
+        {
+          "type": "example",
+          "ar": "جَاءَ زَيْدٌ ضَرْبًا لِيَاسِرٍ.",
+          "fr": "Zayd est venu pour frapper Yāsir. (phrase refusée)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sa raison : {ar|الْمَصْدَرُ لَيْسَ فِعْلًا قَائِمًا بِالْقَلْبِ}, « le nom d'action n'est pas une action du cœur ». {ar|ضَرْبٌ} (« le fait de frapper ») est un nom d'action, mais c'est un geste du corps."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Pour dire cela correctement, on met {ar|لِ} devant le nom d'action : {ar|جَاءَ زَيْدٌ لِضَرْبِ يَاسِرٍ}. Tu le vois un peu plus loin."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l24.grammar-2#6",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|جَاءَ زَيْدٌ ضَرْبًا لِيَاسِرٍ} est-il refusé ?" },
+      "choices": [
+        { "fr": "Parce que {ar|ضَرْبًا} n'est pas une œuvre du cœur" },
+        { "fr": "Parce que {ar|ضَرْبًا} n'est pas un nom d'action" },
+        { "fr": "Parce que {ar|زَيْدٌ} est au nominatif" }
+      ],
+      "answer": 0,
+      "explain": "{ar|ضَرْبٌ} est bien un nom d'action, mais il dit un geste du corps : la condition de l'œuvre du cœur manque."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-2#7",
+      "type": "true_false",
+      "statement": {
+        "fr": "Pour le professeur, un nom d'action qui dit un geste du corps, comme {ar|ضَرْبٌ}, peut être complément de cause à l'accusatif."
+      },
+      "answer": false,
+      "explain": "Non : la phrase {ar|جَاءَ زَيْدٌ ضَرْبًا لِيَاسِرٍ} est barrée d'une croix. Il faut l'œuvre du cœur."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-2#8",
+      "type": "spot",
+      "instruction": "Touche le complément de cause.",
+      "instructionAr": "عَيِّنِ الْمَفْعُولَ لِأَجْلِهِ.",
+      "words": ["بَكَى", "الرَّجُلُ", "خَوْفًا", "مِنَ", "اللَّهِ."],
+      "answers": [2],
+      "fr": "L'homme a pleuré par crainte d'Allah.",
+      "explain": "{ar|خَوْفًا} est une œuvre du cœur, la cause des pleurs, au même moment, chez le même homme : c'est le complément de cause. {ar|اللَّهِ} est au génitif après {ar|مِنَ}."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-2#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'homme a pleuré par peur.",
+      "answers": [
+        "بَكَى الرَّجُلُ خَوْفًا.",
+        "بَكَى الرَّجُلُ مَخَافَةً.",
+        "بَكَى الرَّجُلُ رَهْبَةً.",
+        "بَكَى الرَّجُلُ خَشْيَةً."
+      ],
+      "explain": "Le verbe, le sujet, puis un nom d'action de la peur à l'accusatif ({ar|خَوْفًا}, {ar|مَخَافَةً}, {ar|رَهْبَةً} ou {ar|خَشْيَةً})."
+    }
+  ]
+}

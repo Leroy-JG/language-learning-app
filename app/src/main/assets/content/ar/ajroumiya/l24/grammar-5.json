@@ -1,0 +1,193 @@
+{
+  "id": "ajroumiya.l24.grammar-5",
+  "type": "grammar",
+  "title": "Avec l'article, annexé ou seul",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l24.grammar-5#1",
+      "type": "tip",
+      "title": "Trois formes, trois fréquences",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand les conditions sont réunies, le professeur dit quelle forme est la plus fréquente. Cela dépend de la façon dont le complément de cause est écrit :"
+        },
+        {
+          "type": "table",
+          "header": ["Le complément de cause est…", "Le plus fréquent", "L'exemple du professeur"],
+          "rows": [
+            [
+              "avec l'article ({ar|الْ})",
+              "le génitif, avec {ar|لِ}",
+              "{ar|ضَرَبْتُ ابْنِي لِلتَّأْدِيبِ} (« j'ai frappé mon fils pour le discipliner »)"
+            ],
+            [
+              "annexé",
+              "le génitif et l'accusatif se valent",
+              "{ar|دَرَسْتُ الْعَرَبِيَّةَ فَهْمَ الْقُرْآنِ} ou {ar|لِفَهْمِ الْقُرْآنِ} (« j'ai étudié l'arabe pour comprendre le Coran »)"
+            ],
+            [
+              "sans article ni annexion",
+              "l'accusatif",
+              "{ar|جَاءَ زَيْدٌ مَحَبَّةً لَكَ} (« Zayd est venu par affection pour toi »)"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans ces exemples, toutes les conditions sont réunies. Quand l'une manque, {ar|لِ} est obligatoire, quelle que soit la forme du nom. Tu connaissais les deux extrêmes depuis le tome 4 : sans article ni annexion, l'accusatif ; avec l'article, plutôt {ar|لِ}."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l24.grammar-5#2", "type": "present", "item": "w:taadib" },
+    {
+      "id": "ajroumiya.l24.grammar-5#3",
+      "type": "question",
+      "prompt": { "fr": "Un complément de cause précédé de l'article ({ar|الْ}) se met plutôt…" },
+      "choices": [ { "fr": "au génitif, avec {ar|لِ}" }, { "fr": "à l'accusatif, sans {ar|لِ}" }, { "fr": "au nominatif" } ],
+      "answer": 0,
+      "explain": "C'est la première case du schéma : {ar|مُقْتَرِنٌ بِ(ال)} : {ar|الْجَرُّ أَكْثَرُ}."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-5#4",
+      "type": "sort",
+      "categories": [ { "fr": "L'accusatif" }, { "fr": "Le génitif avec {ar|لِ}" }, { "fr": "Les deux se valent" } ],
+      "cards": [
+        { "ar": "جَاءَ زَيْدٌ مَحَبَّةً لَكَ", "category": 0 },
+        { "ar": "سَكَتَ الْوَلَدُ خَوْفًا", "category": 0 },
+        { "ar": "ضَرَبْتُ ابْنِي لِلتَّأْدِيبِ", "category": 1 },
+        { "ar": "دَرَسْتُ الْعَرَبِيَّةَ فَهْمَ الْقُرْآنِ", "category": 2 },
+        { "ar": "دَرَسْتُ الْعَرَبِيَّةَ لِفَهْمِ الْقُرْآنِ", "category": 2 }
+      ],
+      "instruction": "Quelle forme est la plus fréquente ?",
+      "explain": "Sans article ni annexion ({ar|مَحَبَّةً}, {ar|خَوْفًا}), l'accusatif est le plus fréquent. Avec l'article ({ar|لِلتَّأْدِيبِ}), le génitif avec {ar|لِ}. Annexé ({ar|فَهْمَ الْقُرْآنِ}), les deux se valent."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-5#5",
+      "type": "question",
+      "prompt": { "fr": "Quand le complément de cause est annexé, que dit le professeur ?" },
+      "choices": [
+        { "fr": "Le génitif et l'accusatif se valent" },
+        { "fr": "Seul l'accusatif est permis" },
+        { "fr": "Seul le génitif est permis" }
+      ],
+      "answer": 0,
+      "explain": "{ar|الْجَرُّ وَالنَّصْبُ سَوَاءٌ} : on peut dire {ar|فَهْمَ الْقُرْآنِ} ou {ar|لِفَهْمِ الْقُرْآنِ}."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-5#6",
+      "type": "fill_gap",
+      "sentence": "دَرَسْتُ الْعَرَبِيَّةَ {0} الْقُرْآنِ.",
+      "fr": "J'ai étudié l'arabe pour comprendre le Coran.",
+      "gaps": [ { "answers": ["فَهْمَ", "لِفَهْمِ"] } ],
+      "options": ["فَهْمَ", "لِفَهْمِ", "فَهِمْتُ"],
+      "explain": "Annexé, le complément de cause peut s'écrire à l'accusatif ({ar|فَهْمَ}) ou au génitif ({ar|لِفَهْمِ}) : les deux sont justes. {ar|فَهِمْتُ} est un verbe : il ne convient pas ici."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-5#7",
+      "type": "order",
+      "fr": "J'ai frappé mon fils pour le discipliner.",
+      "answers": [["ضَرَبْتُ", "ابْنِي", "لِلتَّأْدِيبِ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le complément d'objet {ar|ابْنِي}, puis {ar|لِلتَّأْدِيبِ} : avec l'article, le professeur met {ar|لِ} et le génitif."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-5#8",
+      "type": "analysis",
+      "words": ["دَرَسْتُ", "الْعَرَبِيَّةَ", "فَهْمَ", "الْقُرْآنِ"],
+      "fr": "J'ai étudié l'arabe pour comprendre le Coran.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ لَهُ", "fr": "complément de cause" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|فَهْمَ} : complément de cause, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        },
+        {
+          "word": 3,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مُضَافٌ إِلَيْهِ", "fr": "second terme de l'annexion" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "مَفْعُولٌ لَهُ", "fr": "complément de cause" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 2
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 2,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْقُرْآنِ} : second terme de l'annexion, au génitif ; la marque de son génitif est la kasra apparente."
+        }
+      ],
+      "explain": "{ar|فَهْمَ} dit pourquoi j'ai étudié : c'est le complément de cause, à l'accusatif. {ar|الْقُرْآنِ} est le second terme de l'annexion : il est au génitif."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-5#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai étudié l'arabe pour comprendre le Coran.",
+      "answers": ["دَرَسْتُ الْعَرَبِيَّةَ فَهْمَ الْقُرْآنِ.", "دَرَسْتُ الْعَرَبِيَّةَ لِفَهْمِ الْقُرْآنِ."],
+      "explain": "Annexé, le complément de cause peut s'écrire à l'accusatif ({ar|فَهْمَ}) ou au génitif avec {ar|لِ} ({ar|لِفَهْمِ})."
+    }
+  ]
+}

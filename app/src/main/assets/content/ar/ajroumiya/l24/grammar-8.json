@@ -1,0 +1,180 @@
+{
+  "id": "ajroumiya.l24.grammar-8",
+  "type": "grammar",
+  "title": "Avec quelqu'un, avec quelque chose",
+  "icon": "road",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l24.grammar-8#1",
+      "type": "tip",
+      "title": "Les exemples du professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le complément d'accompagnement peut être une personne, mais aussi une chose. Le professeur donne d'abord l'exemple du livre, puis il l'analyse et le traduit :"
+        },
+        { "type": "example", "ar": "مَشَى زَيْدٌ وَالْقَمَرَ.", "fr": "Zayd a marché, la lune étant là." },
+        {
+          "type": "resume",
+          "ar": "الْقَمَرَ: مَفْعُولٌ مَعَهُ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ.",
+          "fr": "{ar|الْقَمَرَ} : complément d'accompagnement, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        },
+        {
+          "type": "resume",
+          "ar": "وَمَعْنَاهُ: مَشَى زَيْدٌ مَعَ وُجُودِ الْقَمَرِ وَقْتَ مَشْيِهِ.",
+          "fr": "Son sens : Zayd a marché en présence de la lune, au moment où il marchait."
+        },
+        { "type": "paragraph", "text": "Puis deux autres phrases, qu'il analyse de la même façon :" },
+        {
+          "type": "table",
+          "header": ["La phrase", "Ce qu'elle veut dire"],
+          "rows": [
+            ["{ar|قَرَأْتُ الْكِتَابَ وَالْمِصْبَاحَ}", "J'ai lu le livre avec la lampe."],
+            ["{ar|أَسِيرُ وَالطَّرِيقَ}", "Je marche le long de la route."]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans chacune, le mot après le wāw est à l'accusatif : il dit avec quoi se fait l'action, au même moment."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l24.grammar-8#2", "type": "present", "item": "w:misbah" },
+    {
+      "id": "ajroumiya.l24.grammar-8#3",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|مَشَى زَيْدٌ وَالْقَمَرَ}, que dit le complément d'accompagnement ?" },
+      "choices": [
+        { "fr": "La lune était là pendant que Zayd marchait" },
+        { "fr": "Zayd a marché avant que la lune apparaisse" },
+        { "fr": "La lune aussi a marché" }
+      ],
+      "answer": 0,
+      "explain": "Le sens que donne le professeur : {ar|مَعَ وُجُودِ الْقَمَرِ وَقْتَ مَشْيِهِ}, en présence de la lune, au moment de sa marche. La lune ne marche pas."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-8#4",
+      "type": "spot",
+      "instruction": "Touche le complément d'accompagnement.",
+      "instructionAr": "عَيِّنِ الْمَفْعُولَ مَعَهُ.",
+      "words": ["قَرَأْتُ", "الْكِتَابَ", "وَالْمِصْبَاحَ."],
+      "answers": [2],
+      "fr": "J'ai lu le livre avec la lampe.",
+      "explain": "{ar|وَالْمِصْبَاحَ} : le wāw veut dire « avec » et la lampe est à l'accusatif. On ne lit pas une lampe : ce n'est pas un second complément d'objet."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-8#5",
+      "type": "analysis",
+      "words": ["أَسِيرُ", "وَالطَّرِيقَ"],
+      "fr": "Je marche le long de la route.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ مَعَهُ", "fr": "complément d'accompagnement" },
+                { "ar": "مَعْطُوفٌ", "fr": "coordonné" },
+                { "ar": "حَالٌ", "fr": "état" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|وَالطَّرِيقَ} : complément d'accompagnement, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "{ar|وَالطَّرِيقَ} : le wāw veut dire « avec », et le nom qui le suit est à l'accusatif avec la fatha. C'est le complément d'accompagnement."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-8#6",
+      "type": "order",
+      "fr": "Je marche le long de la route.",
+      "answers": [["أَسِيرُ", "وَالطَّرِيقَ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, puis le complément d'accompagnement : le wāw et le nom à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-8#7",
+      "type": "analysis",
+      "words": ["مَشَى", "زَيْدٌ", "وَالْقَمَرَ"],
+      "fr": "Zayd a marché, la lune étant là.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ مَعَهُ", "fr": "complément d'accompagnement" },
+                { "ar": "مَعْطُوفٌ عَلَى زَيْدٍ", "fr": "coordonné à {ar|زَيْدٌ}" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|وَالْقَمَرَ} : complément d'accompagnement, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "{ar|وَالْقَمَرَ} est à l'accusatif : il ne peut pas être coordonné à {ar|زَيْدٌ}, qui est au nominatif. Après le wāw d'accompagnement, il montre avec quoi Zayd a marché."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-8#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai lu le livre avec la lampe.",
+      "answers": ["قَرَأْتُ الْكِتَابَ وَالْمِصْبَاحَ."],
+      "explain": "Le verbe, le complément d'objet {ar|الْكِتَابَ}, puis {ar|وَالْمِصْبَاحَ} : le wāw et le nom à l'accusatif."
+    }
+  ]
+}

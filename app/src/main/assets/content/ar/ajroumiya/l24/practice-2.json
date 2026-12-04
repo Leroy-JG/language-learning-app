@@ -1,0 +1,261 @@
+{
+  "id": "ajroumiya.l24.practice-2",
+  "type": "grammar",
+  "title": "Analyser le complément d'accompagnement",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l24.practice-2#1",
+      "type": "tip",
+      "title": "La formule du complément d'accompagnement",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour le complément d'accompagnement, on dit aussi sa fonction, son cas et sa marque. Le wāw est à part : il se lit avec le mot."
+        },
+        {
+          "type": "resume",
+          "ar": "الْجَيْشَ: مَفْعُولٌ مَعَهُ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ.",
+          "fr": "{ar|الْجَيْشَ} : complément d'accompagnement, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans les écrans d'analyse, le wāw reste collé au mot : tu analyses le mot, pas le wāw seul."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l24.practice-2#2",
+      "type": "analysis",
+      "words": ["اِسْتَوَى", "الْمَاءُ", "وَالْخَشَبَةَ"],
+      "fr": "L'eau est montée au niveau du morceau de bois.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ مَعَهُ", "fr": "complément d'accompagnement" },
+                { "ar": "مَعْطُوفٌ عَلَى الْمَاءِ", "fr": "coordonné à {ar|الْمَاءُ}" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|وَالْخَشَبَةَ} : complément d'accompagnement, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "{ar|وَالْخَشَبَةَ} est à l'accusatif : il ne peut pas être coordonné à {ar|الْمَاءُ}, qui est au nominatif. Après le wāw d'accompagnement, il montre au niveau de quoi l'eau est montée."
+    },
+    {
+      "id": "ajroumiya.l24.practice-2#3",
+      "type": "spot",
+      "instruction": "Touche le complément d'accompagnement.",
+      "instructionAr": "عَيِّنِ الْمَفْعُولَ مَعَهُ.",
+      "words": ["جَاءَ", "الْأَمِيرُ", "وَالْجَيْشَ."],
+      "answers": [2],
+      "fr": "L'émir est venu avec l'armée.",
+      "explain": "{ar|وَالْجَيْشَ} : le wāw veut dire « avec » et le nom est à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l24.practice-2#4",
+      "type": "analysis",
+      "words": ["جَاءَ", "الْأَمِيرُ", "وَالْجَيْشَ"],
+      "fr": "L'émir est venu avec l'armée.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ مَعَهُ", "fr": "complément d'accompagnement" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْأَمِيرُ} : sujet du verbe, au nominatif ; la marque de son nominatif est la damma apparente."
+        },
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ مَعَهُ", "fr": "complément d'accompagnement" },
+                { "ar": "مَعْطُوفٌ عَلَى الْأَمِيرِ", "fr": "coordonné à {ar|الْأَمِيرُ}" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|وَالْجَيْشَ} : complément d'accompagnement, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "{ar|الْأَمِيرُ} fait l'action : sujet, au nominatif. {ar|وَالْجَيْشَ} est à l'accusatif : après le wāw d'accompagnement, il dit avec qui l'émir est venu."
+    },
+    {
+      "id": "ajroumiya.l24.practice-2#5",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|جَاءَ الْأَمِيرُ وَالْجَيْشَ}, le mot {ar|الْجَيْشَ} est au nominatif." },
+      "answer": false,
+      "explain": "Non : il est à l'accusatif (la fatha). Avec le nominatif, {ar|وَالْجَيْشُ} serait coordonné à l'émir : l'émir et l'armée seraient venus, chacun pour soi."
+    },
+    {
+      "id": "ajroumiya.l24.practice-2#6",
+      "type": "sort",
+      "categories": [ { "fr": "Le wāw de coordination" }, { "fr": "Le wāw d'accompagnement" } ],
+      "cards": [
+        { "ar": "جَاءَ زَيْدٌ وَخَالِدٌ", "category": 0 },
+        { "ar": "جَاءَ زَيْدٌ وَعَمْرٌو", "category": 0 },
+        { "ar": "جَاءَ الْأَمِيرُ وَالْجَيْشَ", "category": 1 },
+        { "ar": "اِسْتَوَى الْمَاءُ وَالْخَشَبَةَ", "category": 1 },
+        { "ar": "أَسِيرُ وَالطَّرِيقَ", "category": 1 }
+      ],
+      "instruction": "Quel wāw trouve-t-on ?",
+      "instructionAr": "مَا نَوْعُ الْوَاوِ؟",
+      "explain": "Un mot au nominatif après un sujet au nominatif est coordonné ({ar|وَخَالِدٌ}, {ar|وَعَمْرٌو}). Un mot à l'accusatif suit le wāw d'accompagnement."
+    },
+    {
+      "id": "ajroumiya.l24.practice-2#7",
+      "type": "analysis",
+      "words": ["سَارَ", "زَيْدٌ", "وَعَمْرًا"],
+      "fr": "Zayd a avancé en même temps que ʿAmr.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ مَعَهُ", "fr": "complément d'accompagnement" },
+                { "ar": "مَعْطُوفٌ عَلَى زَيْدٍ", "fr": "coordonné à {ar|زَيْدٌ}" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|وَعَمْرًا} : complément d'accompagnement, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "{ar|وَعَمْرًا} est à l'accusatif : le wāw dit « avec ». Si c'était une coordination, on aurait {ar|وَعَمْرٌو}."
+    },
+    {
+      "id": "ajroumiya.l24.practice-2#8",
+      "type": "order",
+      "fr": "Zayd a marché, la lune étant là.",
+      "answers": [["مَشَى", "زَيْدٌ", "وَالْقَمَرَ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le sujet, puis le complément d'accompagnement : le wāw et le nom à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l24.practice-2#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'émir est venu avec l'armée.",
+      "answers": ["جَاءَ الْأَمِيرُ وَالْجَيْشَ."],
+      "explain": "Le verbe, le sujet, puis le wāw d'accompagnement et le nom à l'accusatif."
+    }
+  ]
+}

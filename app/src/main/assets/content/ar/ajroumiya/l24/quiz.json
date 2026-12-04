@@ -1,0 +1,182 @@
+{
+  "id": "ajroumiya.l24.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l24.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Quelle phrase contient un complément de cause à l'accusatif ?" },
+      "choices": [
+        { "ar": "جَاءَ زَيْدٌ مَحَبَّةً لَكَ" },
+        { "ar": "جَاءَ زَيْدٌ وَعَمْرًا" },
+        { "ar": "جَاءَ زَيْدٌ غَدًا" }
+      ],
+      "answer": 0,
+      "explain": "{ar|مَحَبَّةً} est une œuvre du cœur qui dit pourquoi Zayd est venu. {ar|وَعَمْرًا} est un complément d'accompagnement et {ar|غَدًا} un complément de temps."
+    },
+    {
+      "id": "ajroumiya.l24.quiz#2",
+      "type": "true_false",
+      "statement": { "fr": "Le complément d'accompagnement dit pourquoi l'action a eu lieu." },
+      "answer": false,
+      "explain": "Non : il dit avec qui ou avec quoi l'action a été faite. C'est le complément de cause qui dit pourquoi."
+    },
+    {
+      "id": "ajroumiya.l24.quiz#3",
+      "type": "sort",
+      "categories": [ { "fr": "Le wāw de coordination" }, { "fr": "Le wāw d'accompagnement" } ],
+      "cards": [
+        { "ar": "جَاءَ زَيْدٌ وَعَمْرٌو", "category": 0 },
+        { "ar": "سَارَ زَيْدٌ وَعَمْرٌو", "category": 0 },
+        { "ar": "جَاءَ زَيْدٌ وَعَمْرًا", "category": 1 },
+        { "ar": "مَشَى زَيْدٌ وَالْقَمَرَ", "category": 1 }
+      ],
+      "instruction": "Quel wāw trouve-t-on ?",
+      "instructionAr": "مَا نَوْعُ الْوَاوِ؟",
+      "explain": "Le mot au nominatif est coordonné ; le mot à l'accusatif suit le wāw d'accompagnement."
+    },
+    {
+      "id": "ajroumiya.l24.quiz#4",
+      "type": "spot",
+      "instruction": "Touche le complément de cause.",
+      "instructionAr": "عَيِّنِ الْمَفْعُولَ لِأَجْلِهِ.",
+      "words": ["سَكَتَ", "الْوَلَدُ", "خَوْفًا", "مِنَ", "الْمُدَرِّسِ."],
+      "answers": [2],
+      "fr": "L'enfant s'est tu par peur du professeur.",
+      "explain": "{ar|خَوْفًا} dit pourquoi l'enfant s'est tu. {ar|الْمُدَرِّسِ} est au génitif, après {ar|مِنَ}."
+    },
+    {
+      "id": "ajroumiya.l24.quiz#5",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi dit-on {ar|جَاءَ زَيْدٌ لِضَرْبِ يَاسِرٍ} avec {ar|لِ} ?" },
+      "choices": [
+        { "fr": "Parce que {ar|ضَرْبٌ} n'est pas une œuvre du cœur" },
+        { "fr": "Parce que {ar|يَاسِرٌ} est au génitif" },
+        { "fr": "Parce que le verbe est au passé" }
+      ],
+      "answer": 0,
+      "explain": "La condition de l'œuvre du cœur manque : le nom d'action est au génitif, après {ar|لِ}."
+    },
+    {
+      "id": "ajroumiya.l24.quiz#6",
+      "type": "question",
+      "prompt": { "fr": "Un complément de cause précédé de l'article se met plutôt…" },
+      "choices": [ { "fr": "au génitif, avec {ar|لِ}" }, { "fr": "à l'accusatif" }, { "fr": "au nominatif" } ],
+      "answer": 0,
+      "explain": "Avec l'article, le génitif est le plus fréquent : {ar|ضَرَبْتُ ابْنِي لِلتَّأْدِيبِ}."
+    },
+    {
+      "id": "ajroumiya.l24.quiz#7",
+      "type": "true_false",
+      "statement": { "fr": "Quand une condition manque, on peut laisser le nom d'action à l'accusatif." },
+      "answer": false,
+      "explain": "Non : quand une condition manque, {ar|لِ} est obligatoire."
+    },
+    {
+      "id": "ajroumiya.l24.quiz#8",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|جَاءَ زَيْدٌ وَخَالِدٌ بَعْدَهُ}, quel est le wāw ?" },
+      "choices": [ { "fr": "Un wāw de coordination" }, { "fr": "Un wāw d'accompagnement" }, { "fr": "Un wāw de serment" } ],
+      "answer": 0,
+      "explain": "{ar|بَعْدَهُ} (« après lui ») exclut le « avec » : la coordination est obligatoire, et {ar|خَالِدٌ} est au nominatif."
+    },
+    {
+      "id": "ajroumiya.l24.quiz#9",
+      "type": "analysis",
+      "words": ["جَاءَ", "الْأَمِيرُ", "وَالْجَيْشَ"],
+      "fr": "L'émir est venu avec l'armée.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ مَعَهُ", "fr": "complément d'accompagnement" },
+                { "ar": "مَعْطُوفٌ عَلَى الْأَمِيرِ", "fr": "coordonné à {ar|الْأَمِيرُ}" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|وَالْجَيْشَ} : complément d'accompagnement, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "{ar|وَالْجَيْشَ} est à l'accusatif : le wāw dit « avec ». C'est le complément d'accompagnement."
+    },
+    {
+      "id": "ajroumiya.l24.quiz#10",
+      "type": "question",
+      "prompt": { "fr": "Combien de conditions le professeur donne-t-il pour le complément d'accompagnement ?" },
+      "choices": [
+        { "fr": "Deux : une phrase avant lui, et le wāw au sens de « avec »" },
+        { "fr": "Quatre, comme pour le complément de cause" },
+        { "fr": "Une seule : qu'il soit à l'accusatif" }
+      ],
+      "answer": 0,
+      "explain": "Ses conditions : {ar|أَنْ يَكُونَ قَبْلَهُ جُمْلَةٌ، وَأَنْ يَسْبِقَهُ الْوَاوُ بِمَعْنَى مَعَ}."
+    },
+    {
+      "id": "ajroumiya.l24.quiz#11",
+      "type": "true_false",
+      "statement": { "fr": "Un adjectif d'un mot à l'accusatif prend aussi l'accusatif." },
+      "answer": true,
+      "explain": "Un suiveur prend le cas du mot qu'il suit : {ar|قَرَأْتُ كِتَابًا مُفِيدًا}."
+    },
+    {
+      "id": "ajroumiya.l24.quiz#12",
+      "type": "sort",
+      "categories": [ { "fr": "Pourquoi ?" }, { "fr": "Avec qui ? avec quoi ?" } ],
+      "cards": [
+        { "ar": "إِجْلَالًا", "category": 0 },
+        { "ar": "ابْتِغَاءَ", "category": 0 },
+        { "ar": "وَالْقَمَرَ", "category": 1 },
+        { "ar": "وَالْجَيْشَ", "category": 1 }
+      ],
+      "instruction": "Pourquoi ? ou avec quoi ?",
+      "explain": "{ar|إِجْلَالًا} et {ar|ابْتِغَاءَ} disent pourquoi (compléments de cause). {ar|وَالْقَمَرَ} et {ar|وَالْجَيْشَ} disent avec quoi (compléments d'accompagnement)."
+    },
+    {
+      "id": "ajroumiya.l24.quiz#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd s'est levé par respect pour ʿAmr.",
+      "answers": ["قَامَ زَيْدٌ إِجْلَالًا لِعَمْرٍو."],
+      "explain": "Le verbe, le sujet, le complément de cause à l'accusatif, puis {ar|لِعَمْرٍو}."
+    },
+    {
+      "id": "ajroumiya.l24.quiz#14",
+      "type": "order",
+      "fr": "L'eau est montée au niveau du morceau de bois.",
+      "answers": [["اِسْتَوَى", "الْمَاءُ", "وَالْخَشَبَةَ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le sujet, puis le complément d'accompagnement."
+    }
+  ]
+}

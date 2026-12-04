@@ -1,0 +1,140 @@
+{
+  "id": "ajroumiya.l24.grammar-1",
+  "type": "grammar",
+  "title": "Le complément de cause : le livre et le professeur",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l24.grammar-1#1",
+      "type": "tip",
+      "title": "Le complément de cause dans le livre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre commence par définir le mot, puis donne deux exemples. Il l'appelle {ar|الْمَفْعُولُ مِنْ أَجْلِهِ} ; le professeur dit aussi {ar|الْمَفْعُولُ لَهُ}. Le sens est le même : « ce pour quoi (l'action) a été faite »."
+        },
+        { "type": "paragraph", "text": "Voici le passage du livre. Lis-le d'abord, puis écoute-le." },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le complément de cause répond à la question {ar|لِمَ؟} : « pourquoi ? »."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l24.grammar-1#2", "type": "present", "item": "p:maful-lahu-matn" },
+    { "id": "ajroumiya.l24.grammar-1#3", "type": "present", "item": "p:maful-lahu-tarif" },
+    {
+      "id": "ajroumiya.l24.grammar-1#4",
+      "type": "question",
+      "prompt": { "fr": "Selon la définition du professeur, que montre le complément de cause ?" },
+      "choices": [ { "fr": "La cause de l'action" }, { "fr": "Le moment de l'action" }, { "fr": "Le lieu de l'action" } ],
+      "answer": 0,
+      "explain": "{ar|سَبَبُ وُقُوعِ الْفِعْلِ} : la cause pour laquelle l'action a eu lieu."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-1#5",
+      "type": "tip",
+      "title": "Les deux exemples du livre",
+      "blocks": [
+        { "type": "paragraph", "text": "Les deux exemples du livre contiennent des mots à connaître :" },
+        {
+          "type": "table",
+          "header": ["L'exemple", "Ce qu'il veut dire"],
+          "rows": [
+            ["{ar|قَامَ زَيْدٌ إِجْلَالًا لِعَمْرٍو}", "Zayd s'est levé par respect pour ʿAmr."],
+            [
+              "{ar|قَصَدْتُكَ ابْتِغَاءَ مَعْرُوفِكَ}",
+              "Je me suis rendu auprès de toi à la recherche de ton bienfait."
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "{ar|قَصَدَ} veut dire « se diriger vers quelqu'un » : {ar|قَصَدْتُكَ}, « je me suis dirigé vers toi ». {ar|الْمَعْرُوفُ} est le bienfait (tome 4, chapitre 1) ; {ar|مَعْرُوفِكَ}, « ton bienfait »."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans chacun, un nom d'action à l'accusatif dit pourquoi on agit : {ar|إِجْلَالًا} (le respect), {ar|ابْتِغَاءَ} (la recherche)."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l24.grammar-1#6", "type": "present", "item": "w:ijlal" },
+    { "id": "ajroumiya.l24.grammar-1#7", "type": "present", "item": "w:ibtighaa" },
+    {
+      "id": "ajroumiya.l24.grammar-1#8",
+      "type": "spot",
+      "instruction": "Touche le complément de cause.",
+      "instructionAr": "عَيِّنِ الْمَفْعُولَ لِأَجْلِهِ.",
+      "words": ["قَامَ", "زَيْدٌ", "إِجْلَالًا", "لِعَمْرٍو."],
+      "answers": [2],
+      "fr": "Zayd s'est levé par respect pour ʿAmr.",
+      "explain": "{ar|إِجْلَالًا} dit pourquoi Zayd s'est levé : le respect. {ar|زَيْدٌ} est le sujet (nominatif) ; {ar|لِعَمْرٍو} est introduit par la préposition {ar|لِ} (génitif)."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-1#9",
+      "type": "analysis",
+      "words": ["قَامَ", "زَيْدٌ", "إِجْلَالًا", "لِعَمْرٍو"],
+      "fr": "Zayd s'est levé par respect pour ʿAmr.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ لَهُ", "fr": "complément de cause" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|إِجْلَالًا} : complément de cause, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "{ar|إِجْلَالًا} dit pourquoi Zayd s'est levé : c'est le complément de cause, un nom d'action à l'accusatif, avec la fatha (le tanwin)."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-1#10",
+      "type": "order",
+      "fr": "Zayd s'est levé par respect pour ʿAmr.",
+      "answers": [["قَامَ", "زَيْدٌ", "إِجْلَالًا", "لِعَمْرٍو"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le sujet, le complément de cause, puis {ar|لِعَمْرٍو} (le respect est pour ʿAmr)."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-1#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je me suis rendu auprès de toi à la recherche de ton bienfait.",
+      "answers": ["قَصَدْتُكَ ابْتِغَاءَ مَعْرُوفِكَ."],
+      "explain": "Le verbe, puis le complément de cause annexé : {ar|ابْتِغَاءَ} garde la fatha et perd le tanwin, devant {ar|مَعْرُوفِكَ} (génitif)."
+    }
+  ]
+}

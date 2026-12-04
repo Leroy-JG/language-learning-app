@@ -101,6 +101,9 @@ CONSIGNES = {
     "Touche le nom de {ar|لَا}.": "عَيِّنِ اسْمَ لَا.",
     "Touche le nom interpellé.": "عَيِّنِ الْمُنَادَى.",
     "Touche la particule d'appel.": "عَيِّنْ حَرْفَ النِّدَاءِ.",
+    # ---- Al-Ajroumiya, chapitre 24 : le complément de cause et le complément d'accompagnement
+    "Touche le complément d'accompagnement.": "عَيِّنِ الْمَفْعُولَ مَعَهُ.",
+    "Quel wāw trouve-t-on ?": "مَا نَوْعُ الْوَاوِ؟",
     "Écris le participe **actif** de ce verbe.": f"اُكْتُبِ {PARTICIPE_ACTIF} مِنْ هٰذَا الْفِعْلِ.",
     "Écris le participe **passif** de ce verbe.": f"اُكْتُبِ {PARTICIPE_PASSIF} مِنْ هٰذَا الْفِعْلِ.",
     "Écris le **présent** de ce verbe.": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",

@@ -1,0 +1,206 @@
+{
+  "id": "ajroumiya.l24.grammar-3",
+  "type": "grammar",
+  "title": "Le même moment, le même sujet",
+  "icon": "watch",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l24.grammar-3#1",
+      "type": "tip",
+      "title": "Le même moment",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Les deux dernières conditions disent que le verbe et le complément de cause sont liés : ils ont lieu en même temps, et ils ont le même sujet. Premier contre-exemple du professeur :"
+        },
+        {
+          "type": "example",
+          "ar": "خَرَجْتُ مِنَ الْبَيْتِ قَصْدًا لِزَيْدٍ غَدًا.",
+          "fr": "Je suis sorti de la maison dans l'intention de voir Zayd demain. (phrase refusée)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sa raison : {ar|الْفِعْلُ وَالْمَفْعُولُ لَهُ لَمْ يَتَّحِدَا فِي الْوَقْتِ}. {ar|خَرَجْتُ} a eu lieu dans le passé ; {ar|قَصْدًا لِزَيْدٍ غَدًا}, le complément de cause, aura lieu dans le futur."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|قَصَدَ} : « se diriger vers quelqu'un » ; {ar|قَصْدٌ} (tome 4, chapitre 12) : « le but, l'intention »."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l24.grammar-3#2",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|خَرَجْتُ مِنَ الْبَيْتِ قَصْدًا لِزَيْدٍ غَدًا} est-il refusé ?" },
+      "choices": [
+        { "fr": "Le verbe est au passé, l'intention porte sur demain : ce n'est pas le même moment" },
+        { "fr": "L'intention de voir Zayd n'est pas une œuvre du cœur" },
+        { "fr": "Celui qui sort n'est pas celui qui a l'intention" }
+      ],
+      "answer": 0,
+      "explain": "Le verbe et le complément de cause doivent avoir lieu au même moment. Ici, la sortie est passée et la visite est prévue pour demain."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-3#3",
+      "type": "tip",
+      "title": "Le même sujet",
+      "blocks": [
+        { "type": "paragraph", "text": "Second contre-exemple du professeur :" },
+        {
+          "type": "example",
+          "ar": "زَارَ زَيْدٌ خَالِدًا مَحَبَّةَ خَالِدٍ لَهُ.",
+          "fr": "Zayd a rendu visite à Khālid par l'amour que Khālid a pour lui. (phrase refusée)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sa raison : {ar|الْفِعْلُ وَالْمَفْعُولُ لَهُ لَمْ يَتَّحِدَا فِي الْفَاعِلِ}. Celui qui visite est Zayd ; celui qui aime est Khālid. Ce ne sont pas les mêmes personnes."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "La diapositive écrit {ar|جَاءَ} à cet endroit de l'explication, mais la phrase est celle de {ar|زَارَ}."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l24.grammar-3#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|زَارَ زَيْدٌ خَالِدًا مَحَبَّةَ خَالِدٍ لَهُ}, qui éprouve l'affection ?" },
+      "choices": [
+        { "fr": "Khālid, alors que celui qui visite est Zayd" },
+        { "fr": "Zayd, celui qui visite" },
+        { "fr": "Personne : l'affection est un moment" }
+      ],
+      "answer": 0,
+      "explain": "{ar|مَحَبَّةَ خَالِدٍ} : l'affection de Khālid. Ce n'est pas celle de celui qui fait l'action ({ar|زَيْدٌ}) : le sujet n'est pas le même."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-3#5",
+      "type": "tip",
+      "title": "Un exemple où tout est réuni",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Voici la phrase que le professeur donne pour montrer que tout est réuni, puis comment il vérifie chaque condition :"
+        },
+        {
+          "type": "example",
+          "ar": "جِئْتُ أَزُورُكَ مَحَبَّةً لَكَ.",
+          "fr": "Je suis venu te rendre visite par affection pour toi."
+        },
+        {
+          "type": "resume",
+          "ar": "مَحَبَّةٌ: مَصْدَرٌ، فِعْلُهُ قَلْبِيٌّ، سَبَبٌ لِمَا قَبْلَهُ، فَاعِلُ وَوَقْتُ الْفِعْلِ وَالْمَفْعُولِ لَهُ وَاحِدٌ.",
+          "fr": "{ar|مَحَبَّةٌ} : un nom d'action, dont le verbe est du cœur, une cause de ce qui précède ; le sujet et le moment du verbe et du complément de cause sont les mêmes."
+        },
+        {
+          "type": "paragraph",
+          "text": "Puis il l'analyse : {ar|مَحَبَّةً} : {ar|مَفْعُولٌ لَهُ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ}."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|فِعْلُهُ قَلْبِيٌّ} : le verbe qui correspond au nom d'action ({ar|أَحَبَّ}, « aimer ») est un verbe du cœur."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l24.grammar-3#6",
+      "type": "sort",
+      "categories": [
+        { "fr": "Ce n'est pas une œuvre du cœur" },
+        { "fr": "Pas le même moment ou pas le même sujet" },
+        { "fr": "Rien ne manque" }
+      ],
+      "cards": [
+        { "ar": "جَاءَ زَيْدٌ ضَرْبًا لِيَاسِرٍ", "category": 0 },
+        { "ar": "خَرَجْتُ مِنَ الْبَيْتِ قَصْدًا لِزَيْدٍ غَدًا", "category": 1 },
+        { "ar": "زَارَ زَيْدٌ خَالِدًا مَحَبَّةَ خَالِدٍ لَهُ", "category": 1 },
+        { "ar": "جِئْتُ أَزُورُكَ مَحَبَّةً لَكَ", "category": 2 },
+        { "ar": "ذَهَبَ أَحْمَدُ إِلَى الْمَسْجِدِ رَغْبَةً فِي الصَّلَاةِ", "category": 2 },
+        { "ar": "سَكَتَ الْوَلَدُ خَشْيَةَ الْمُدَرِّسِ", "category": 2 }
+      ],
+      "instruction": "Quelle condition manque, s'il en manque une ?",
+      "explain": "{ar|ضَرْبًا} est un geste du corps ; {ar|غَدًا} change le moment ; {ar|مَحَبَّةَ خَالِدٍ} change le sujet. Dans les trois autres phrases, rien ne manque."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-3#7",
+      "type": "fill_gap",
+      "sentence": "جِئْتُ أَزُورُكَ {0} لَكَ.",
+      "fr": "Je suis venu te rendre visite par affection pour toi.",
+      "gaps": [ { "answers": ["مَحَبَّةً"] } ],
+      "options": ["مَحَبَّةً", "كِتَابًا", "غَدًا"],
+      "explain": "Le complément de cause : un nom d'action du cœur, à l'accusatif. {ar|كِتَابًا} n'est pas une cause ; {ar|غَدًا} dit quand."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-3#8",
+      "type": "analysis",
+      "words": ["جِئْتُ", "أَزُورُكَ", "مَحَبَّةً", "لَكَ"],
+      "fr": "Je suis venu te rendre visite par affection pour toi.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ لَهُ", "fr": "complément de cause" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "حَالٌ", "fr": "état" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|مَحَبَّةً} : complément de cause, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "{ar|مَحَبَّةً} dit pourquoi je suis venu : c'est le complément de cause, à l'accusatif, avec la fatha apparente (le tanwin)."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-3#9",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|جِئْتُ أَزُورُكَ مَحَبَّةً لَكَ}, qui éprouve l'affection ?" },
+      "choices": [
+        { "fr": "Celui qui vient, c'est-à-dire moi" },
+        { "fr": "Celui qui reçoit la visite" },
+        { "fr": "Un autre que les deux" }
+      ],
+      "answer": 0,
+      "explain": "Le sujet du verbe et celui du complément de cause sont les mêmes : c'est moi qui viens et c'est moi qui ai de l'affection pour toi."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-3#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je suis venu te rendre visite par affection pour toi.",
+      "answers": ["جِئْتُ أَزُورُكَ مَحَبَّةً لَكَ.", "جِئْتُ أَزُورُكَ حُبًّا لَكَ."],
+      "explain": "Le verbe, puis {ar|أَزُورُكَ}, puis le complément de cause à l'accusatif ({ar|مَحَبَّةً} ou {ar|حُبًّا}) suivi de {ar|لَكَ}."
+    }
+  ]
+}
