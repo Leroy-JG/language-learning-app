@@ -1,0 +1,102 @@
+{
+  "id": "ajroumiya.l24.grammar-7",
+  "type": "grammar",
+  "title": "Deux wāw qui se ressemblent",
+  "icon": "pointing",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l24.grammar-7#1",
+      "type": "tip",
+      "title": "Le wāw de coordination et le wāw d'accompagnement",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le complément d'accompagnement se reconnaît à son wāw. Mais tu connais un autre wāw, celui de la coordination ({ar|وَاوُ الْعَطْفِ}, chapitre 18). Le professeur les compare avec deux phrases presque identiques :"
+        },
+        {
+          "type": "table",
+          "header": ["Le wāw", "Ce qu'il dit", "L'exemple", "Le mot qui suit"],
+          "rows": [
+            [
+              "coordination",
+              "les deux partagent la même chose, sans dire dans quel ordre",
+              "{ar|جَاءَ زَيْدٌ وَعَمْرٌو} : Zayd et ʿAmr sont venus",
+              "au même cas que le premier : le nominatif"
+            ],
+            [
+              "accompagnement",
+              "les deux sont ensemble dans le temps",
+              "{ar|جَاءَ زَيْدٌ وَعَمْرًا} : Zayd est venu en même temps que ʿAmr",
+              "à l'accusatif, quand le mot d'avant est au nominatif"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "La différence se voit sur le dernier mot : {ar|عَمْرٌو} (nominatif) ou {ar|عَمْرًا} (accusatif)."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l24.grammar-7#2", "type": "present", "item": "p:waw-atf-farq" },
+    { "id": "ajroumiya.l24.grammar-7#3", "type": "present", "item": "p:waw-maiyya-farq" },
+    {
+      "id": "ajroumiya.l24.grammar-7#4",
+      "type": "question",
+      "prompt": { "fr": "Quel wāw dit seulement que les deux sont ensemble dans le temps ?" },
+      "choices": [ { "fr": "Le wāw d'accompagnement" }, { "fr": "Le wāw de coordination" }, { "fr": "Aucun des deux" } ],
+      "answer": 0,
+      "explain": "{ar|وَاوُ الْمَعِيَّةِ تُفِيدُ الِاقْتِرَانَ فِي الزَّمَانِ فَقَطْ} : le wāw d'accompagnement dit seulement que les deux sont ensemble dans le temps."
+    },
+    { "id": "ajroumiya.l24.grammar-7#5", "type": "present", "item": "w:iqtiran" },
+    {
+      "id": "ajroumiya.l24.grammar-7#6",
+      "type": "true_false",
+      "statement": { "fr": "Le wāw de coordination dit dans quel ordre les deux actions ont lieu." },
+      "answer": false,
+      "explain": "Non : {ar|بِغَيْرِ تَرْتِيبٍ}, « sans ordre ». Il dit seulement que les deux partagent la même chose."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-7#7",
+      "type": "sort",
+      "categories": [ { "fr": "Le wāw de coordination" }, { "fr": "Le wāw d'accompagnement" } ],
+      "cards": [
+        { "ar": "جَاءَ زَيْدٌ وَعَمْرٌو", "category": 0 },
+        { "ar": "سَارَ زَيْدٌ وَعَمْرٌو", "category": 0 },
+        { "ar": "جَاءَ زَيْدٌ وَعَمْرًا", "category": 1 },
+        { "ar": "مَشَى زَيْدٌ وَالْقَمَرَ", "category": 1 }
+      ],
+      "instruction": "Quel wāw trouve-t-on ?",
+      "instructionAr": "مَا نَوْعُ الْوَاوِ؟",
+      "explain": "Après {ar|زَيْدٌ} au nominatif, un mot au nominatif ({ar|وَعَمْرٌو}) est coordonné à lui. Un mot à l'accusatif ({ar|وَعَمْرًا}, {ar|وَالْقَمَرَ}) après un sujet au nominatif vient après le wāw d'accompagnement."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-7#8",
+      "type": "spot",
+      "instruction": "Touche le complément d'accompagnement.",
+      "instructionAr": "عَيِّنِ الْمَفْعُولَ مَعَهُ.",
+      "words": ["جَاءَ", "زَيْدٌ", "وَعَمْرًا."],
+      "answers": [2],
+      "fr": "Zayd est venu en même temps que ʿAmr.",
+      "explain": "{ar|وَعَمْرًا} est à l'accusatif : après le wāw d'accompagnement, il montre avec qui Zayd est venu. {ar|زَيْدٌ} est le sujet."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-7#9",
+      "type": "order",
+      "fr": "Zayd est venu en même temps que ʿAmr.",
+      "answers": [["جَاءَ", "زَيْدٌ", "وَعَمْرًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le sujet, puis le complément d'accompagnement : le wāw et le nom à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-7#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd est venu en même temps que ʿAmr.",
+      "answers": ["جَاءَ زَيْدٌ وَعَمْرًا."],
+      "explain": "Le wāw d'accompagnement est suivi d'un nom à l'accusatif : {ar|وَعَمْرًا}.",
+      "instruction": "Écris la phrase avec le wāw d'accompagnement."
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "id": "ajroumiya.l24.grammar-10",
+  "type": "grammar",
+  "title": "La fin des mots à l'accusatif",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l24.grammar-10#1",
+      "type": "tip",
+      "title": "Les quinze, en un coup d'œil",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Avec le complément de cause et le complément d'accompagnement, tu as vu tous les mots à l'accusatif du livre. Le professeur les range dans un schéma : onze cases de mots et quatre cases de suiveurs."
+        },
+        {
+          "type": "table",
+          "header": ["Les cases", "Les mots"],
+          "rows": [
+            [
+              "onze cases de mots",
+              "le complément absolu, le complément d'objet, l'adverbe de temps et de lieu, le complément de cause, le complément d'accompagnement, l'état, la précision, le mot exclu, le nom de {ar|لَا}, le mot qu'on appelle, le prédicat de {ar|كَانَ} et le nom de {ar|إِنَّ} (une seule case)"
+            ],
+            ["quatre cases de suiveurs", "l'adjectif, la confirmation, la coordination, le substitutif"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le livre termine l'accusatif sans redire le prédicat de {ar|كَانَ}, le nom de {ar|إِنَّ} ni les suiveurs : il renvoie à ce qui a déjà été dit."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l24.grammar-10#2", "type": "present", "item": "p:fin-mansubat-matn" },
+    {
+      "id": "ajroumiya.l24.grammar-10#3",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi le livre ne détaille-t-il pas ici le prédicat de {ar|كَانَ} ?" },
+      "choices": [
+        { "fr": "Parce qu'il l'a déjà mentionné parmi les mots au nominatif" },
+        { "fr": "Parce que ce prédicat n'est pas à l'accusatif" },
+        { "fr": "Parce qu'il l'oublie" }
+      ],
+      "answer": 0,
+      "explain": "{ar|فَقَدْ تَقَدَّمَ ذِكْرُهُمَا فِي الْمَرْفُوعَاتِ} : il en a déjà parlé dans les mots au nominatif."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-10#4",
+      "type": "true_false",
+      "statement": { "fr": "Les suiveurs d'un mot à l'accusatif sont un chapitre nouveau du livre." },
+      "answer": false,
+      "explain": "Non : {ar|وَكَذٰلِكَ التَّوَابِعُ فَقَدْ تَقَدَّمَتْ هُنَاكَ} : le livre en a déjà parlé."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-10#5",
+      "type": "sort",
+      "categories": [ { "fr": "Un suiveur" }, { "fr": "Un autre mot à l'accusatif" } ],
+      "cards": [
+        { "fr": "l'adjectif", "category": 0 },
+        { "fr": "la coordination", "category": 0 },
+        { "fr": "la confirmation", "category": 0 },
+        { "fr": "le substitutif", "category": 0 },
+        { "fr": "le complément de cause", "category": 1 },
+        { "fr": "le complément d'accompagnement", "category": 1 },
+        { "fr": "l'état", "category": 1 },
+        { "fr": "la précision", "category": 1 }
+      ],
+      "instruction": "Un suiveur, ou un autre mot à l'accusatif ?",
+      "explain": "Les quatre suiveurs sont l'adjectif, la confirmation, la coordination et le substitutif. Le complément de cause, le complément d'accompagnement, l'état et la précision sont des mots à l'accusatif qui ne suivent pas un autre mot."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-10#6",
+      "type": "tip",
+      "title": "Les suiveurs aussi sont à l'accusatif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand un mot est à l'accusatif, son suiveur prend le même cas. Le professeur le montre avec trois phrases :"
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "Ce qu'elle veut dire", "Le suiveur"],
+          "rows": [
+            ["{ar|ضَرَبْتُ زَيْدًا الْكَرِيمَ}", "J'ai frappé Zayd, le généreux.", "{ar|الْكَرِيمَ} : adjectif"],
+            ["{ar|قَرَأْتُ كِتَابًا مُفِيدًا}", "J'ai lu un livre utile.", "{ar|مُفِيدًا} : adjectif"],
+            [
+              "{ar|دَرَسْتُ النَّحْوَ وَالصَّرْفَ}",
+              "J'ai étudié la grammaire et la morphologie.",
+              "{ar|وَالصَّرْفَ} : coordonné"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l24.grammar-10#7",
+      "type": "analysis",
+      "words": ["ضَرَبْتُ", "زَيْدًا", "الْكَرِيمَ"],
+      "fr": "J'ai frappé Zayd, le généreux.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "نَعْتٌ", "fr": "adjectif" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "حَالٌ", "fr": "état" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْكَرِيمَ} : adjectif, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "{ar|الْكَرِيمَ} décrit {ar|زَيْدًا} : c'est un adjectif, et il prend le cas du mot décrit, l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-10#8",
+      "type": "fill_gap",
+      "sentence": "قَرَأْتُ كِتَابًا {0}.",
+      "fr": "J'ai lu un livre utile.",
+      "gaps": [ { "answers": ["مُفِيدًا"] } ],
+      "options": ["مُفِيدًا", "مُفِيدَةً", "الْمُفِيدَ"],
+      "explain": "L'adjectif suit le mot décrit : {ar|كِتَابًا} est masculin, indéfini et à l'accusatif ; l'adjectif l'est aussi : {ar|مُفِيدًا}."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-10#9",
+      "type": "order",
+      "fr": "J'ai lu un livre utile.",
+      "answers": [["قَرَأْتُ", "كِتَابًا", "مُفِيدًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le complément d'objet, puis l'adjectif qui prend son cas."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-10#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai frappé Zayd, le généreux.",
+      "answers": ["ضَرَبْتُ زَيْدًا الْكَرِيمَ."],
+      "explain": "Le verbe, le complément d'objet {ar|زَيْدًا}, puis son adjectif {ar|الْكَرِيمَ}, à l'accusatif."
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "id": "ajroumiya.l24.grammar-6",
+  "type": "grammar",
+  "title": "Le complément d'accompagnement : le livre",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l24.grammar-6#1",
+      "type": "tip",
+      "title": "Un deuxième complément",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La leçon suivante du professeur porte sur le complément d'accompagnement. Il répond à la question « avec qui ? avec quoi ? ». Le livre le définit, puis donne deux exemples : un nom à l'accusatif, après un {ar|وَ} qui veut dire « avec »."
+        },
+        { "type": "paragraph", "text": "Voici le passage du livre. Lis-le d'abord, puis écoute-le." },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le livre et le professeur l'appellent tous deux {ar|الْمَفْعُولُ مَعَهُ}."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l24.grammar-6#2", "type": "present", "item": "p:maful-maahu-matn" },
+    { "id": "ajroumiya.l24.grammar-6#3", "type": "present", "item": "p:maful-maahu-tarif" },
+    {
+      "id": "ajroumiya.l24.grammar-6#4",
+      "type": "question",
+      "prompt": { "fr": "Que montre le complément d'accompagnement ?" },
+      "choices": [
+        { "fr": "Avec qui ou avec quoi l'action a été faite" },
+        { "fr": "Pourquoi l'action a été faite" },
+        { "fr": "Quand l'action a été faite" }
+      ],
+      "answer": 0,
+      "explain": "{ar|لِبَيَانِ مَنْ فُعِلَ مَعَهُ الْفِعْلُ} : pour montrer avec qui l'action a été faite."
+    },
+    { "id": "ajroumiya.l24.grammar-6#5", "type": "present", "item": "p:maful-maahu-shurut" },
+    { "id": "ajroumiya.l24.grammar-6#6", "type": "present", "item": "w:maful-maahu" },
+    {
+      "id": "ajroumiya.l24.grammar-6#7",
+      "type": "question",
+      "prompt": { "fr": "Quelles sont les deux conditions du complément d'accompagnement ?" },
+      "choices": [
+        { "fr": "Une phrase avant lui, et le wāw au sens de « avec »" },
+        { "fr": "Une œuvre du cœur, et la cause de ce qui précède" },
+        { "fr": "Le même moment, et le même sujet" }
+      ],
+      "answer": 0,
+      "explain": "{ar|أَنْ يَكُونَ قَبْلَهُ جُمْلَةٌ، وَأَنْ يَسْبِقَهُ الْوَاوُ بِمَعْنَى مَعَ}. Les autres réponses sont des conditions du complément de cause."
+    },
+    { "id": "ajroumiya.l24.grammar-6#8", "type": "present", "item": "w:jaysh" },
+    { "id": "ajroumiya.l24.grammar-6#9", "type": "present", "item": "w:khashaba" },
+    {
+      "id": "ajroumiya.l24.grammar-6#10",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|جَاءَ الْأَمِيرُ وَالْجَيْشَ}, que veut dire le {ar|وَ} ?" },
+      "choices": [ { "fr": "« avec »" }, { "fr": "« et » (coordination)" }, { "fr": "« puis »" } ],
+      "answer": 0,
+      "explain": "Le {ar|وَ} veut dire « avec » : l'armée est venue avec l'émir. C'est pourquoi {ar|الْجَيْشَ} est à l'accusatif."
+    },
+    { "id": "ajroumiya.l24.grammar-6#11", "type": "present", "item": "w:istawa" },
+    {
+      "id": "ajroumiya.l24.grammar-6#12",
+      "type": "spot",
+      "instruction": "Touche le complément d'accompagnement.",
+      "instructionAr": "عَيِّنِ الْمَفْعُولَ مَعَهُ.",
+      "words": ["اِسْتَوَى", "الْمَاءُ", "وَالْخَشَبَةَ."],
+      "answers": [2],
+      "fr": "L'eau est montée au niveau du morceau de bois.",
+      "explain": "{ar|وَالْخَشَبَةَ} : le {ar|وَ} veut dire « avec », et le nom qui le suit est à l'accusatif. {ar|الْمَاءُ} est le sujet (nominatif)."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-6#13",
+      "type": "order",
+      "fr": "L'émir est venu avec l'armée.",
+      "answers": [["جَاءَ", "الْأَمِيرُ", "وَالْجَيْشَ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le sujet {ar|الْأَمِيرُ}, puis le complément d'accompagnement {ar|وَالْجَيْشَ}."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-6#14",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'eau est montée au niveau du morceau de bois.",
+      "answers": ["اِسْتَوَى الْمَاءُ وَالْخَشَبَةَ."],
+      "explain": "Le verbe, le sujet, puis {ar|وَالْخَشَبَةَ} : le wāw et le nom à l'accusatif (la fatha)."
+    }
+  ]
+}

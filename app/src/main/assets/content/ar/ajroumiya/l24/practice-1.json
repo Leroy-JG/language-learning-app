@@ -1,0 +1,221 @@
+{
+  "id": "ajroumiya.l24.practice-1",
+  "type": "grammar",
+  "title": "Analyser le complément de cause",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l24.practice-1#1",
+      "type": "tip",
+      "title": "La formule du complément de cause",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour analyser un complément de cause, on dit trois choses : sa fonction, son cas, sa marque (apparente ou sous-entendue)."
+        },
+        {
+          "type": "resume",
+          "ar": "مَحَبَّةً: مَفْعُولٌ لَهُ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ.",
+          "fr": "{ar|مَحَبَّةً} : complément de cause, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Quand le nom d'action est précédé de {ar|لِ}, il est au génitif : cette formule ne s'applique pas à lui."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l24.practice-1#2",
+      "type": "analysis",
+      "words": ["سَكَتَ", "الْوَلَدُ", "خَوْفًا"],
+      "fr": "L'enfant s'est tu par peur.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ لَهُ", "fr": "complément de cause" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "حَالٌ", "fr": "état" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|خَوْفًا} : complément de cause, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "{ar|خَوْفًا} dit pourquoi l'enfant s'est tu : c'est le complément de cause, à l'accusatif, avec la fatha apparente (le tanwin)."
+    },
+    {
+      "id": "ajroumiya.l24.practice-1#3",
+      "type": "spot",
+      "instruction": "Touche le complément de cause.",
+      "instructionAr": "عَيِّنِ الْمَفْعُولَ لِأَجْلِهِ.",
+      "words": ["ذَهَبَ", "أَحْمَدُ", "إِلَى", "الْمَسْجِدِ", "رَغْبَةً", "فِي", "الصَّلَاةِ."],
+      "answers": [4],
+      "fr": "Aḥmad est allé à la mosquée par envie de prier.",
+      "explain": "{ar|رَغْبَةً} est une œuvre du cœur, la cause de l'aller, au même moment et chez le même sujet : c'est le complément de cause. {ar|الْمَسْجِدِ} et {ar|الصَّلَاةِ} sont au génitif, après {ar|إِلَى} et {ar|فِي}."
+    },
+    {
+      "id": "ajroumiya.l24.practice-1#4",
+      "type": "analysis",
+      "words": ["بَكَى", "الرَّجُلُ", "خَشْيَةً", "مِنَ", "اللَّهِ"],
+      "fr": "L'homme a pleuré par crainte d'Allah.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ لَهُ", "fr": "complément de cause" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الرَّجُلُ} : sujet du verbe, au nominatif ; la marque de son nominatif est la damma apparente."
+        },
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ لَهُ", "fr": "complément de cause" },
+                { "ar": "حَالٌ", "fr": "état" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|خَشْيَةً} : complément de cause, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "{ar|الرَّجُلُ} fait l'action : sujet, au nominatif. {ar|خَشْيَةً} dit pourquoi il a pleuré : complément de cause, à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l24.practice-1#5",
+      "type": "true_false",
+      "statement": {
+        "fr": "Dans {ar|جِئْتُ الْيَوْمَ لِإِكْرَامِ زَيْدٍ غَدًا}, {ar|إِكْرَامِ} est un complément de cause à l'accusatif."
+      },
+      "answer": false,
+      "explain": "Non : une condition manque (le moment n'est pas le même). Le nom d'action est au génitif, après {ar|لِ}."
+    },
+    {
+      "id": "ajroumiya.l24.practice-1#6",
+      "type": "sort",
+      "categories": [ { "fr": "à l'accusatif" }, { "fr": "au génitif, avec {ar|لِ}" } ],
+      "cards": [
+        { "ar": "سَكَتَ الْوَلَدُ خَوْفًا", "category": 0 },
+        { "ar": "جَاءَ زَيْدٌ مَحَبَّةً لَكَ", "category": 0 },
+        { "ar": "دَرَسْتُ الْعَرَبِيَّةَ فَهْمَ الْقُرْآنِ", "category": 0 },
+        { "ar": "جَاءَ زَيْدٌ لِضَرْبِ يَاسِرٍ", "category": 1 },
+        { "ar": "جِئْتُ الْيَوْمَ لِإِكْرَامِ زَيْدٍ غَدًا", "category": 1 },
+        { "ar": "ضَرَبْتُ ابْنِي لِلتَّأْدِيبِ", "category": 1 }
+      ],
+      "instruction": "Le complément de cause est…",
+      "explain": "Sans {ar|لِ}, le nom d'action est à l'accusatif ({ar|خَوْفًا}, {ar|مَحَبَّةً}, {ar|فَهْمَ}). Avec {ar|لِ}, il est au génitif ({ar|لِضَرْبِ}, {ar|لِإِكْرَامِ}, {ar|لِلتَّأْدِيبِ})."
+    },
+    {
+      "id": "ajroumiya.l24.practice-1#7",
+      "type": "order",
+      "fr": "Zayd est venu pour frapper Yāsir.",
+      "answers": [["جَاءَ", "زَيْدٌ", "لِضَرْبِ", "يَاسِرٍ"], ["جَاءَ", "لِضَرْبِ", "يَاسِرٍ", "زَيْدٌ"]],
+      "punctuation": ".",
+      "explain": "{ar|ضَرْبٌ} n'est pas une œuvre du cœur : on met {ar|لِ} et le nom d'action au génitif."
+    },
+    {
+      "id": "ajroumiya.l24.practice-1#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'enfant s'est tu par peur.",
+      "answers": [
+        "سَكَتَ الْوَلَدُ خَوْفًا.",
+        "سَكَتَ الْوَلَدُ خَشْيَةً.",
+        "سَكَتَ الْوَلَدُ مَخَافَةً.",
+        "سَكَتَ الْوَلَدُ رَهْبَةً.",
+        "سَكَتَ الْوَلَدُ مِنَ الْخَوْفِ."
+      ],
+      "explain": "Le verbe, le sujet, puis un nom d'action de la peur à l'accusatif."
+    }
+  ]
+}

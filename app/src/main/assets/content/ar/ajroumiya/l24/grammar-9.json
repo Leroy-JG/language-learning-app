@@ -1,0 +1,220 @@
+{
+  "id": "ajroumiya.l24.grammar-9",
+  "type": "grammar",
+  "title": "Trois situations après le wāw",
+  "icon": "key",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l24.grammar-9#1",
+      "type": "tip",
+      "title": "Que faire du nom après le wāw ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un même wāw peut être de coordination ou d'accompagnement. Le professeur dit ce qu'il faut faire, selon trois situations :"
+        },
+        {
+          "type": "table",
+          "header": ["La situation", "Ce qu'il faut", "L'exemple"],
+          "rows": [
+            [
+              "le nom après le wāw ne peut pas partager ce qui précède",
+              "l'accusatif est obligatoire : complément d'accompagnement",
+              "{ar|سَارَ زَيْدٌ وَالْقَمَرَ}"
+            ],
+            [
+              "le nom peut partager ce qui précède, mais peut aussi seulement accompagner",
+              "les deux sont permis : l'accusatif ou la coordination",
+              "{ar|سَارَ زَيْدٌ وَعَمْرٌو} ou {ar|وَعَمْرًا}"
+            ],
+            [
+              "le wāw ne peut pas dire « avec », ou une condition manque",
+              "la coordination est obligatoire",
+              "{ar|جَاءَ زَيْدٌ وَخَالِدٌ قَبْلَهُ}"
+            ]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "وُجُوبُ النَّصْبِ عَلَى أَنَّهُ مَفْعُولٌ مَعَهُ. جَوَازُ النَّصْبِ وَجَوَازُ الْعَطْفِ. وُجُوبُ الْعَطْفِ.",
+          "fr": "Le fait de mettre à l'accusatif est obligatoire : c'est un complément d'accompagnement. Le fait de mettre à l'accusatif est permis, et la coordination aussi. La coordination est obligatoire."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans la troisième phrase, {ar|قَبْلَهُ} (« avant lui ») exclut le « avec » : Khālid n'est pas venu en même temps que Zayd."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le cas ne tranche pas toujours : après un mot lui-même à l'accusatif, la coordination et l'accompagnement ont la même forme ({ar|قَرَأْتُ الْكِتَابَ وَالْمِصْبَاحَ}, {ar|دَرَسْتُ النَّحْوَ وَالصَّرْفَ}). C'est alors le sens qui décide : on peut étudier à la fois la grammaire et la morphologie (coordination), mais on ne lit pas une lampe (accompagnement)."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l24.grammar-9#2",
+      "type": "question",
+      "prompt": {
+        "fr": "Dans {ar|قَرَأْتُ الْكِتَابَ وَالْمِصْبَاحَ}, pourquoi est-ce obligatoirement un complément d'accompagnement ?"
+      },
+      "choices": [
+        { "fr": "Parce qu'on ne lit pas une lampe : le nom ne peut pas partager ce qui précède" },
+        { "fr": "Parce que les deux formes sont permises" },
+        { "fr": "Parce que le wāw ne veut pas dire « avec »" }
+      ],
+      "answer": 0,
+      "explain": "Première situation : le nom après le wāw ne peut pas partager le verbe (on ne lit pas une lampe). Il n'est pas coordonné à {ar|الْكِتَابَ} : il reste le complément d'accompagnement."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-9#3",
+      "type": "sort",
+      "categories": [
+        { "fr": "L'accusatif est obligatoire" },
+        { "fr": "L'accusatif ou la coordination" },
+        { "fr": "La coordination est obligatoire" }
+      ],
+      "cards": [
+        { "ar": "مَشَى زَيْدٌ وَالْقَمَرَ", "category": 0 },
+        { "ar": "أَسِيرُ وَالطَّرِيقَ", "category": 0 },
+        { "ar": "سَارَ زَيْدٌ وَعَمْرٌو", "category": 1 },
+        { "ar": "سَارَ زَيْدٌ وَعَمْرًا", "category": 1 },
+        { "ar": "جَاءَ زَيْدٌ وَخَالِدٌ قَبْلَهُ", "category": 2 },
+        { "ar": "جَاءَ زَيْدٌ وَخَالِدٌ بَعْدَهُ", "category": 2 }
+      ],
+      "instruction": "Dans quelle situation sommes-nous ?",
+      "explain": "La lune et la route ne peuvent pas partager la marche : l'accusatif s'impose. {ar|عَمْرٌو} et {ar|عَمْرًا} sont tous deux permis. Avec « avant lui » ou « après lui », il n'y a pas de « avec » : la coordination est obligatoire."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-9#4",
+      "type": "true_false",
+      "statement": { "fr": "Après {ar|سَارَ زَيْدٌ}, on peut dire {ar|وَعَمْرٌو} comme {ar|وَعَمْرًا}." },
+      "answer": true,
+      "explain": "Deuxième situation : le nom peut partager ce qui précède, mais il peut aussi seulement accompagner. Le professeur écrit les deux : {ar|وَعَمْرٌو} et {ar|وَعَمْرًا}."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-9#5",
+      "type": "analysis",
+      "words": ["جَاءَ", "زَيْدٌ", "وَخَالِدٌ", "قَبْلَهُ"],
+      "fr": "Zayd est venu, et Khālid avant lui.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَعْطُوفٌ عَلَى زَيْدٍ", "fr": "coordonné à {ar|زَيْدٌ}" },
+                { "ar": "مَفْعُولٌ مَعَهُ", "fr": "complément d'accompagnement" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|وَخَالِدٌ} : coordonné à {ar|زَيْدٌ}, au nominatif ; la marque de son nominatif est la damma apparente."
+        }
+      ],
+      "explain": "{ar|قَبْلَهُ} dit que Khālid est venu avant Zayd : le wāw ne peut pas dire « avec ». C'est une coordination : {ar|خَالِدٌ} est au nominatif, comme {ar|زَيْدٌ}."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-9#6",
+      "type": "order",
+      "fr": "Zayd est venu, et Khālid après lui.",
+      "answers": [["جَاءَ", "زَيْدٌ", "وَخَالِدٌ", "بَعْدَهُ"]],
+      "punctuation": ".",
+      "explain": "Le wāw de coordination : {ar|خَالِدٌ} reste au nominatif, comme {ar|زَيْدٌ}."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-9#7",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|جَاءَ زَيْدٌ وَخَالِدٌ قَبْلَهُ}, pourquoi {ar|خَالِدٌ} est-il au nominatif ?" },
+      "choices": [
+        { "fr": "Le wāw est une coordination, car « avant lui » exclut le « avec »" },
+        { "fr": "Parce que c'est un complément d'accompagnement" },
+        { "fr": "Parce que Khālid est l'objet de {ar|جَاءَ}" }
+      ],
+      "answer": 0,
+      "explain": "Troisième situation : le wāw ne peut pas dire « avec ». {ar|خَالِدٌ} est coordonné à {ar|زَيْدٌ} et prend son cas, le nominatif."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-9#8",
+      "type": "analysis",
+      "words": ["سَارَ", "زَيْدٌ", "وَالْقَمَرَ"],
+      "fr": "Zayd a avancé, la lune étant là.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ مَعَهُ", "fr": "complément d'accompagnement" },
+                { "ar": "مَعْطُوفٌ عَلَى زَيْدٍ", "fr": "coordonné à {ar|زَيْدٌ}" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|وَالْقَمَرَ} : complément d'accompagnement, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "La lune ne peut pas partager le fait d'avancer : l'accusatif est obligatoire. {ar|وَالْقَمَرَ} est un complément d'accompagnement."
+    },
+    {
+      "id": "ajroumiya.l24.grammar-9#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd est venu, et Khālid avant lui.",
+      "answers": ["جَاءَ زَيْدٌ وَخَالِدٌ قَبْلَهُ."],
+      "explain": "Le wāw de coordination ; {ar|خَالِدٌ} au nominatif ; puis {ar|قَبْلَهُ}."
+    }
+  ]
+}
