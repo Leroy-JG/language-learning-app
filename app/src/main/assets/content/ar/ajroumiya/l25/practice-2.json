@@ -1,0 +1,144 @@
+{
+  "id": "ajroumiya.l25.practice-2",
+  "type": "grammar",
+  "title": "Les trois causes ensemble",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l25.practice-2#1",
+      "type": "tip",
+      "title": "Trois questions pour un mot au génitif",
+      "blocks": [
+        { "type": "paragraph", "text": "Devant un mot au génitif, pose-toi trois questions :" },
+        {
+          "type": "table",
+          "header": ["La question", "Si oui, c'est…"],
+          "rows": [
+            ["Une préposition est-elle juste devant lui ?", "le génitif par la préposition"],
+            ["Le nom d'avant est-il annexé à lui ?", "le génitif par l'annexion"],
+            [
+              "Décrit-il, coordonne-t-il, confirme-t-il ou remplace-t-il un mot au génitif ?",
+              "le génitif par le suiveur"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l25.practice-2#2",
+      "type": "sort",
+      "categories": [ { "fr": "une préposition" }, { "fr": "une annexion" }, { "fr": "un suiveur" } ],
+      "cards": [
+        { "ar": "فِي الْمَسْجِدِ", "category": 0 },
+        { "ar": "كِتَابُ الطَّالِبِ", "category": 1 },
+        { "ar": "عَلَى الطَّالِبِ الْمُجْتَهِدِ", "category": 2 },
+        { "ar": "مِنَ الْبَيْتِ", "category": 0 },
+        { "ar": "رِسَالَةُ الْمُعَلِّمِ", "category": 1 }
+      ],
+      "instruction": "Pourquoi le dernier mot est-il au génitif ?",
+      "explain": "Dans {ar|فِي الْمَسْجِدِ} et {ar|مِنَ الْبَيْتِ}, la préposition. Dans {ar|كِتَابُ الطَّالِبِ} et {ar|رِسَالَةُ الْمُعَلِّمِ}, l'annexion. Dans {ar|عَلَى الطَّالِبِ الْمُجْتَهِدِ}, le dernier mot décrit le précédent."
+    },
+    {
+      "id": "ajroumiya.l25.practice-2#3",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|مَرَرْتُ بِالْمَسْجِدِ}, qu'est-ce qui met {ar|الْمَسْجِدِ} au génitif ?" },
+      "choices": [ { "fr": "la préposition {ar|بِ}" }, { "fr": "l'annexion" }, { "fr": "un suiveur" } ],
+      "answer": 0,
+      "explain": "Le {ar|بِ} se colle à {ar|الْمَسْجِدِ} : c'est lui qui le met au génitif."
+    },
+    {
+      "id": "ajroumiya.l25.practice-2#4",
+      "type": "analysis",
+      "words": ["هٰذَا", "بَابُ", "الْمَسْجِدِ"],
+      "fr": "C'est la porte de la mosquée.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مُضَافٌ إِلَيْهِ", "fr": "second terme de l'annexion" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْرُورٌ", "fr": "génitif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْمَسْجِدِ} : second terme de l'annexion, au génitif ; la marque de son génitif est la kasra apparente."
+        }
+      ],
+      "explain": "{ar|الْمَسْجِدِ} est le complément d'annexion de {ar|بَابُ} : au génitif, kasra apparente."
+    },
+    {
+      "id": "ajroumiya.l25.practice-2#5",
+      "type": "spot",
+      "instruction": "Touche le mot au génitif par une préposition.",
+      "instructionAr": "عَيِّنِ الِاسْمَ الْمَجْرُورَ بِحَرْفِ الْجَرِّ.",
+      "words": ["رِسَالَةُ", "الْمُعَلِّمِ", "فِي", "الْبَيْتِ."],
+      "answers": [3],
+      "fr": "La lettre de l'enseignant est dans la maison.",
+      "explain": "{ar|الْبَيْتِ} suit {ar|فِي}. {ar|الْمُعَلِّمِ} est au génitif par l'annexion à {ar|رِسَالَةُ}."
+    },
+    {
+      "id": "ajroumiya.l25.practice-2#6",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|كِتَابُ زَيْدٍ}, c'est une préposition qui met {ar|زَيْدٍ} au génitif." },
+      "answer": false,
+      "explain": "Non : il n'y a pas de préposition. {ar|زَيْدٍ} est au génitif par l'annexion à {ar|كِتَابُ}."
+    },
+    {
+      "id": "ajroumiya.l25.practice-2#7",
+      "type": "fill_gap",
+      "sentence": "الْكِتَابُ {0} الْمَكْتَبِ.",
+      "fr": "Le livre est sur le bureau.",
+      "gaps": [ { "answers": ["عَلَى"] } ],
+      "options": ["عَلَى", "إِلَى", "مِنْ"],
+      "explain": "Le livre est posé au-dessus du bureau : {ar|عَلَى}, la préposition de l'élévation."
+    },
+    {
+      "id": "ajroumiya.l25.practice-2#8",
+      "type": "order",
+      "fr": "J'ai lu la lettre de l'enseignant dans la maison.",
+      "answers": [
+        ["قَرَأْتُ", "رِسَالَةَ", "الْمُعَلِّمِ", "فِي", "الْبَيْتِ"],
+        ["قَرَأْتُ", "فِي", "الْبَيْتِ", "رِسَالَةَ", "الْمُعَلِّمِ"]
+      ],
+      "punctuation": ".",
+      "explain": "Le verbe, l'annexion {ar|رِسَالَةَ الْمُعَلِّمِ}, puis la préposition {ar|فِي} et {ar|الْبَيْتِ}."
+    },
+    {
+      "id": "ajroumiya.l25.practice-2#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd est sur la montagne.",
+      "answers": ["زَيْدٌ عَلَى الْجَبَلِ."],
+      "explain": "{ar|زَيْدٌ} au nominatif, puis {ar|عَلَى} et {ar|الْجَبَلِ} au génitif."
+    }
+  ]
+}

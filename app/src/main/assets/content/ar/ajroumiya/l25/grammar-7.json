@@ -1,0 +1,133 @@
+{
+  "id": "ajroumiya.l25.grammar-7",
+  "type": "grammar",
+  "title": "Les trois sens de l'annexion",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l25.grammar-7#1",
+      "type": "tip",
+      "title": "L'annexion se comprend avec une préposition",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour saisir le sens d'une annexion, on la remplace par un nom suivi d'une préposition. Le livre donne deux sortes : celle qui se comprend avec {ar|لِ}, et celle qui se comprend avec {ar|مِنْ}."
+        },
+        {
+          "type": "table",
+          "header": ["L'annexion", "Se comprend comme", "Ce que dit le second nom"],
+          "rows": [
+            ["{ar|غُلَامُ زَيْدٍ}", "{ar|غُلَامٌ لِزَيْدٍ}", "à qui appartient le garçon"],
+            ["{ar|ثَوْبُ خَزٍّ}", "{ar|ثَوْبٌ مِنْ خَزٍّ}", "de quelle étoffe est le vêtement"],
+            ["{ar|بَابُ سَاجٍ}", "{ar|بَابٌ مِنْ سَاجٍ}", "de quel bois est la porte"],
+            ["{ar|خَاتَمُ حَدِيدٍ}", "{ar|خَاتَمٌ مِنْ حَدِيدٍ}", "de quel métal est la bague"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|خَزٌّ} est une étoffe de soie et de laine ; {ar|سَاجٌ} est le teck (chapitre 22)."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l25.grammar-7#2", "type": "present", "item": "w:khazz" },
+    { "id": "ajroumiya.l25.grammar-7#3", "type": "present", "item": "p:idafa-lam" },
+    {
+      "id": "ajroumiya.l25.grammar-7#4",
+      "type": "question",
+      "prompt": { "fr": "{ar|غُلَامُ زَيْدٍ} se comprend avec quelle préposition ?" },
+      "choices": [ { "ar": "لِ" }, { "ar": "مِنْ" }, { "ar": "فِي" } ],
+      "answer": 0,
+      "explain": "Le garçon appartient à Zayd : {ar|غُلَامٌ لِزَيْدٍ}."
+    },
+    { "id": "ajroumiya.l25.grammar-7#5", "type": "present", "item": "p:idafa-min" },
+    {
+      "id": "ajroumiya.l25.grammar-7#6",
+      "type": "question",
+      "prompt": { "fr": "{ar|خَاتَمُ حَدِيدٍ} se comprend avec quelle préposition ?" },
+      "choices": [ { "ar": "مِنْ" }, { "ar": "لِ" }, { "ar": "فِي" } ],
+      "answer": 0,
+      "explain": "Le fer dit de quelle matière est la bague : {ar|خَاتَمٌ مِنْ حَدِيدٍ}."
+    },
+    {
+      "id": "ajroumiya.l25.grammar-7#7",
+      "type": "sort",
+      "categories": [ { "ar": "لِ" }, { "ar": "مِنْ" } ],
+      "cards": [
+        { "ar": "غُلَامُ زَيْدٍ", "category": 0 },
+        { "ar": "بَيْتُ الْمُعَلِّمِ", "category": 0 },
+        { "ar": "بَابُ سَاجٍ", "category": 1 },
+        { "ar": "ثَوْبُ خَزٍّ", "category": 1 },
+        { "ar": "خَاتَمُ حَدِيدٍ", "category": 1 }
+      ],
+      "instruction": "Cette annexion se comprend avec…",
+      "explain": "Un propriétaire (Zayd, l'enseignant) : {ar|لِ}. Une matière (teck, khazz, fer) : {ar|مِنْ}."
+    },
+    {
+      "id": "ajroumiya.l25.grammar-7#8",
+      "type": "tip",
+      "title": "La troisième sorte et trois versets",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur ajoute une troisième sorte, avec {ar|فِي}, et donne trois versets, un pour chaque sens. Voici les mots à connaître : {ar|صُوَاعٌ} est la grande coupe ; {ar|بَهِيمَةٌ} est une bête ; {ar|الْأَنْعَامُ} est le cheptel (chameaux, bovins, moutons et chèvres) ; {ar|رِحْلَةٌ} est un voyage."
+        },
+        {
+          "type": "table",
+          "header": ["Le verset", "Ce qu'il veut dire", "Le sens"],
+          "rows": [
+            [
+              "{ar|قَالُوا نَفْقِدُ صُوَاعَ الْمَلِكِ} (Coran 12:72) « Nous cherchons la grande coupe du roi »",
+              "{ar|صُوَاعٌ لِلْمَلِكِ} : la coupe est au roi",
+              "{ar|لِ} : la possession"
+            ],
+            [
+              "{ar|أُحِلَّتْ لَكُمْ بَهِيمَةُ الْأَنْعَامِ} (Coran 5:1) « Vous est permise la bête du cheptel »",
+              "{ar|بَهِيمَةٌ مِنَ الْأَنْعَامِ} : une bête qui est du cheptel",
+              "{ar|مِنْ} : l'espèce"
+            ],
+            [
+              "{ar|إِيلَافِهِمْ رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ} (Coran 106:2) « De leur pacte [concernant] les voyages d'hiver et d'été »",
+              "{ar|رِحْلَةٌ فِي الشِّتَاءِ وَالصَّيْفِ} : un voyage en hiver et en été",
+              "{ar|فِي} : le temps"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Les traductions des versets sont celles de le-coran.com ; seul le fragment qui correspond à l'annexion est cité."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l25.grammar-7#9", "type": "present", "item": "w:malik-roi" },
+    { "id": "ajroumiya.l25.grammar-7#10", "type": "present", "item": "p:idafa-fi" },
+    {
+      "id": "ajroumiya.l25.grammar-7#11",
+      "type": "question",
+      "prompt": { "fr": "Quel sens le professeur donne-t-il à l'annexion {ar|رِحْلَةَ الشِّتَاءِ} ?" },
+      "choices": [ { "ar": "فِي" }, { "ar": "لِ" }, { "ar": "مِنْ" } ],
+      "answer": 0,
+      "explain": "L'hiver est le temps du voyage : le professeur la comprend avec {ar|فِي}, car le complément d'annexion est le temps de l'annexé."
+    },
+    {
+      "id": "ajroumiya.l25.grammar-7#12",
+      "type": "spot",
+      "instruction": "Touche le mot au génitif par l'annexion.",
+      "instructionAr": "عَيِّنِ الِاسْمَ الْمَجْرُورَ بِالْإِضَافَةِ.",
+      "words": ["قَالُوا", "نَفْقِدُ", "صُوَاعَ", "الْمَلِكِ."],
+      "answers": [3],
+      "fr": "« Ils répondirent : Nous cherchons la grande coupe du roi. »",
+      "explain": "{ar|صُوَاعَ} est l'annexé (complément d'objet, à l'accusatif) ; {ar|الْمَلِكِ} est son complément d'annexion, au génitif."
+    },
+    {
+      "id": "ajroumiya.l25.grammar-7#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Une bague en fer.",
+      "answers": ["خَاتَمُ حَدِيدٍ.", "خَاتَمٌ مِنْ حَدِيدٍ."],
+      "explain": "{ar|خَاتَمُ} sans tanwin, puis {ar|حَدِيدٍ} au génitif : l'annexion qui se comprend avec {ar|مِنْ}. La paraphrase {ar|خَاتَمٌ مِنْ حَدِيدٍ} est juste aussi."
+    }
+  ]
+}

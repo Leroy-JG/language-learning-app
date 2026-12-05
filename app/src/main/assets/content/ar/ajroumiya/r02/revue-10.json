@@ -1,0 +1,169 @@
+{
+  "id": "ajroumiya.r02.revue-10",
+  "type": "review",
+  "title": "La confirmation : rappel",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.r02.revue-10#1",
+      "type": "tip",
+      "title": "Renforcer un mot",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au chapitre 19, tu as vu le troisième suiveur : la confirmation, par le mot ou par le sens."
+        },
+        {
+          "type": "rappel",
+          "ar": "التَّوْكِيدُ: تَابِعٌ لِلْمُؤَكَّدِ فِي رَفْعِهِ وَنَصْبِهِ وَخَفْضِهِ وَتَعْرِيفِهِ.",
+          "fr": "La confirmation est un suiveur du mot confirmé dans son nominatif, son accusatif, son génitif et son défini."
+        },
+        {
+          "type": "rappel",
+          "ar": "وَيَكُونُ بِأَلْفَاظٍ مَعْلُومَةٍ، وَهِيَ: النَّفْسُ، وَالْعَيْنُ، وَكُلٌّ، وَأَجْمَعُ، وَتَوَابِعُ أَجْمَعَ، وَهِيَ: أَكْتَعُ، وَأَبْتَعُ، وَأَبْصَعُ، تَقُولُ: قَامَ زَيْدٌ نَفْسُهُ، وَرَأَيْتُ الْقَوْمَ كُلَّهُمْ، وَمَرَرْتُ بِالْقَوْمِ أَجْمَعِينَ.",
+          "fr": "Elle se fait avec des mots connus, qui sont : {ar|النَّفْسُ}, {ar|الْعَيْنُ}, {ar|كُلٌّ}, {ar|أَجْمَعُ} et les suiveurs de {ar|أَجْمَعُ}, qui sont : {ar|أَكْتَعُ}, {ar|أَبْتَعُ} et {ar|أَبْصَعُ}. Tu dis : « Zayd lui-même s'est levé », « J'ai vu les gens, tous » et « Je suis passé près des gens, tous »."
+        },
+        {
+          "type": "table",
+          "header": ["Le mot confirmé", "Avec {ar|كُلٌّ}", "Avec {ar|جَمِيعٌ}"],
+          "rows": [
+            ["l'armée (accusatif)", "{ar|رَأَيْتُ الْجَيْشَ كُلَّهُ}", "{ar|رَأَيْتُ الْجَيْشَ جَمِيعَهُ}"],
+            ["les étudiants (nominatif)", "{ar|جَاءَ الطُّلَّابُ كُلُّهُمْ}", "{ar|جَاءَ الطُّلَّابُ جَمِيعُهُمْ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.r02.revue-10#2",
+      "type": "sort",
+      "categories": [
+        { "fr": "{ar|نَفْسٌ} ou {ar|عَيْنٌ}" },
+        { "fr": "{ar|كُلٌّ} ou {ar|جَمِيعٌ}" },
+        { "fr": "{ar|أَجْمَعُ} et ses formes" }
+      ],
+      "cards": [
+        { "ar": "رَأَيْتُ زَيْدًا نَفْسَهُ", "category": 0 },
+        { "ar": "رَأَيْتُ الْقَوْمَ أَعْيُنَهُمْ", "category": 0 },
+        { "ar": "جَاءَ الطُّلَّابُ كُلُّهُمْ", "category": 1 },
+        { "ar": "رَأَيْتُ الْجَيْشَ جَمِيعَهُ", "category": 1 },
+        { "ar": "جَاءَ الْقَوْمُ أَجْمَعُونَ", "category": 2 },
+        { "ar": "جَاءَتِ النِّسَاءُ جُمَعُ", "category": 2 }
+      ],
+      "instruction": "Range chaque phrase selon le mot qui confirme.",
+      "explain": "{ar|نَفْسٌ} et {ar|عَيْنٌ} écartent l'idée que le verbe vise un terme annexé sous-entendu (par exemple le messager) ; {ar|كُلٌّ} et {ar|جَمِيعٌ} celui du « pas tous » ; {ar|أَجْمَعُ} vient en général après {ar|كُلٌّ} et change avec le genre et le nombre."
+    },
+    {
+      "id": "ajroumiya.r02.revue-10#3",
+      "type": "question",
+      "prompt": { "fr": "Quel mot n'est PAS un mot de confirmation de sens du livre ?" },
+      "choices": [ { "ar": "النَّفْسُ" }, { "ar": "أَكْتَعُ" }, { "ar": "الْيَدُ" }, { "ar": "كُلٌّ" } ],
+      "answer": 2,
+      "explain": "Le livre donne {ar|النَّفْسُ}, {ar|الْعَيْنُ}, {ar|كُلٌّ}, {ar|أَجْمَعُ}, {ar|أَكْتَعُ}, {ar|أَبْتَعُ} et {ar|أَبْصَعُ}. {ar|الْيَدُ} (la main) n'en fait pas partie."
+    },
+    {
+      "id": "ajroumiya.r02.revue-10#4",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|جَاءَ زَيْدٌ زَيْدٌ}, le second mot confirme le premier en le répétant." },
+      "answer": true,
+      "explain": "C'est une confirmation par le mot : on répète le mot tel quel."
+    },
+    {
+      "id": "ajroumiya.r02.revue-10#5",
+      "type": "spot",
+      "instruction": "Touche les deux mots qui confirment.",
+      "words": ["جَاءَ", "الطُّلَّابُ", "كُلُّهُمْ", "أَجْمَعُونَ"],
+      "answers": [2, 3],
+      "fr": "Les étudiants sont venus, tous.",
+      "explain": "{ar|كُلُّهُمْ} et {ar|أَجْمَعُونَ} confirment {ar|الطُّلَّابُ}."
+    },
+    {
+      "id": "ajroumiya.r02.revue-10#6",
+      "type": "fill_gap",
+      "sentence": "جَاءَ الْجَيْشُ كُلُّهُ {0}.",
+      "fr": "L'armée est venue, tout entière.",
+      "gaps": [ { "answers": ["أَجْمَعُ"] } ],
+      "options": ["أَجْمَعُ", "جَمْعَاءُ", "أَجْمَعُونَ"],
+      "explain": "{ar|الْجَيْشُ} est un masculin singulier : {ar|أَجْمَعُ}. {ar|جَمْعَاءُ} est un féminin ; {ar|أَجْمَعُونَ} un pluriel."
+    },
+    {
+      "id": "ajroumiya.r02.revue-10#7",
+      "type": "analysis",
+      "words": ["جَاءَ", "الْقَوْمُ", "كُلُّهُمْ"],
+      "fr": "Les gens sont venus, tous.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "تَوْكِيدٌ", "fr": "confirmation" },
+                { "ar": "بَدَلٌ", "fr": "substitutif" },
+                { "ar": "نَعْتٌ", "fr": "adjectif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|كُلُّهُمْ} : confirmation, au nominatif ; la marque de son nominatif est la damma apparente."
+        }
+      ],
+      "explain": "{ar|الْقَوْمُ} est le sujet, au nominatif : {ar|كُلُّهُمْ} aussi, avec la damma."
+    },
+    {
+      "id": "ajroumiya.r02.revue-10#8",
+      "type": "fill_gap",
+      "sentence": "رَأَيْتُ الطَّالِبَيْنِ {0}.",
+      "fr": "J'ai vu les deux étudiants eux-mêmes.",
+      "gaps": [ { "answers": ["أَنْفُسَهُمَا"] } ],
+      "options": ["أَنْفُسَهُمَا", "نَفْسَهُ", "أَنْفُسَهُمْ"],
+      "explain": "Pour un duel, le professeur met le pluriel {ar|أَنْفُسٌ} et le pronom du duel {ar|هُمَا}."
+    },
+    {
+      "id": "ajroumiya.r02.revue-10#9",
+      "type": "order",
+      "fr": "J'ai vu l'armée entière.",
+      "answers": [["رَأَيْتُ", "الْجَيْشَ", "كُلَّهُ"]],
+      "punctuation": ".",
+      "explain": "Le mot qui confirme suit le mot confirmé, au même cas : {ar|الْجَيْشَ كُلَّهُ}."
+    },
+    {
+      "id": "ajroumiya.r02.revue-10#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je suis passé près des gens, tous.",
+      "answers": [
+        "مَرَرْتُ بِالْقَوْمِ كُلِّهِمْ",
+        "مَرَرْتُ بِالْقَوْمِ جَمِيعِهِمْ",
+        "مَرَرْتُ بِالْقَوْمِ أَجْمَعِينَ",
+        "مَرَرْتُ بِالْقَوْمِ كُلِّهِمْ أَجْمَعِينَ"
+      ],
+      "explain": "Plusieurs réponses conviennent : {ar|كُلِّهِمْ}, {ar|جَمِيعِهِمْ}, {ar|أَجْمَعِينَ}. Au génitif, la marque est la kasra ; {ar|أَجْمَعِينَ} prend le yā'.",
+      "instruction": "Écris la phrase en commençant par « je suis passé », avec un mot de confirmation après « les gens »."
+    }
+  ]
+}

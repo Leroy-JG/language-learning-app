@@ -1,0 +1,238 @@
+{
+  "id": "ajroumiya.r03.revue-5",
+  "type": "review",
+  "title": "L'état : rappel",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.r03.revue-5#1",
+      "type": "tip",
+      "title": "Comment ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Toujours au chapitre 21, tu as vu l'état : le nom dérivé, à l'accusatif, qui dit comment était son propriétaire quand l'action a eu lieu."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْحَالُ هُوَ: الِاسْمُ الْمَنْصُوبُ، الْمُفَسِّرُ لِمَا انْبَهَمَ مِنَ الْهَيْئَاتِ، نَحْوُ قَوْلِكَ: جَاءَ زَيْدٌ رَاكِبًا، وَرَكِبْتُ الْفَرَسَ مُسْرَجًا، وَلَقِيتُ عَبْدَ اللَّهِ رَاكِبًا، وَمَا أَشْبَهَ ذٰلِكَ.",
+          "fr": "L'état est : le nom à l'accusatif qui explique ce qui est resté vague des manières d'être, comme quand tu dis : « Zayd est venu monté », « J'ai monté le cheval sellé », « J'ai rencontré ʿAbd Allāh monté », et ce qui leur ressemble."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْحَالُ: هُوَ الِاسْمُ الْمُشْتَقُّ الْمَنْصُوبُ الْفَضْلَةُ الْمُفَسِّرُ لِهَيْئَةِ صَاحِبِهِ.",
+          "fr": "L'état est le nom dérivé, à l'accusatif, accessoire, qui explique la manière d'être de son propriétaire."
+        },
+        {
+          "type": "rappel",
+          "ar": "يُعْرَفُ الْحَالُ فِي الْجُمْلَةِ بِأَنْ يَكُونَ جَوَابًا لِسُؤَالِ كَيْفَ.",
+          "fr": "On reconnaît l'état dans la phrase au fait qu'il répond à la question « comment ? »."
+        },
+        {
+          "type": "table",
+          "header": ["La question", "Ce qu'elle cherche", "Exemple"],
+          "rows": [
+            ["{ar|مَتَى} ? (quand ?)", "l'adverbe de temps", "{ar|أُسَافِرُ غَدًا.} Je voyagerai demain."],
+            [
+              "{ar|أَيْنَ} ? (où ?)",
+              "l'adverbe de lieu",
+              "{ar|جَلَسْتُ أَمَامَ الشَّيْخِ.} Je me suis assis devant le cheikh."
+            ],
+            ["{ar|كَيْفَ} ? (comment ?)", "l'état", "{ar|جَاءَ زَيْدٌ فَرِحًا.} Zayd est venu content."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.r03.revue-5#2",
+      "type": "question",
+      "prompt": { "fr": "Que dit l'état ?" },
+      "choices": [
+        { "fr": "la manière d'être de son propriétaire" },
+        { "fr": "où l'action a eu lieu" },
+        { "fr": "quand l'action a eu lieu" },
+        { "fr": "pourquoi l'action a eu lieu" }
+      ],
+      "answer": 0,
+      "explain": "L'état explique la manière d'être de son propriétaire. Il répond à la question « comment ? »."
+    },
+    {
+      "id": "ajroumiya.r03.revue-5#3",
+      "type": "sort",
+      "categories": [ { "fr": "adverbe de temps" }, { "fr": "adverbe de lieu" }, { "fr": "état" } ],
+      "cards": [
+        { "ar": "غَدًا", "category": 0 },
+        { "ar": "مَسَاءً", "category": 0 },
+        { "ar": "فَوْقَ", "category": 1 },
+        { "ar": "وَرَاءَ", "category": 1 },
+        { "ar": "مُسْرِعًا", "category": 2 },
+        { "ar": "جَالِسًا", "category": 2 }
+      ],
+      "instruction": "Adverbe ou état ?",
+      "instructionAr": "أَهٰذَا ظَرْفٌ أَمْ حَالٌ؟",
+      "explain": "{ar|غَدًا} et {ar|مَسَاءً} disent quand ; {ar|فَوْقَ} et {ar|وَرَاءَ} disent où ; {ar|مُسْرِعًا} et {ar|جَالِسًا} disent comment est quelqu'un : ce sont des états."
+    },
+    {
+      "id": "ajroumiya.r03.revue-5#4",
+      "type": "spot",
+      "instruction": "Touche l'état.",
+      "instructionAr": "عَيِّنِ الْحَالَ.",
+      "words": ["جَلَسَ", "زَيْدٌ", "أَمَامَ", "الشَّيْخِ", "مُبْتَسِمًا"],
+      "answers": [4],
+      "fr": "Zayd s'est assis devant le cheikh en souriant.",
+      "explain": "{ar|مُبْتَسِمًا} dit dans quel état Zayd s'est assis : c'est l'état. {ar|أَمَامَ} est l'adverbe de lieu."
+    },
+    {
+      "id": "ajroumiya.r03.revue-5#5",
+      "type": "true_false",
+      "statement": { "fr": "Un état répond à la question « où ? »." },
+      "answer": false,
+      "explain": "L'état répond à « comment ? ». C'est l'adverbe de lieu qui répond à « où ? »."
+    },
+    {
+      "id": "ajroumiya.r03.revue-5#6",
+      "type": "analysis",
+      "words": ["جَلَسَ", "زَيْدٌ", "أَمَامَ", "الشَّيْخِ", "مُبْتَسِمًا"],
+      "fr": "Zayd s'est assis devant le cheikh en souriant.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "ظَرْفُ مَكَانٍ", "fr": "adverbe de lieu" },
+                { "ar": "ظَرْفُ زَمَانٍ", "fr": "adverbe de temps" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|أَمَامَ} : adverbe de lieu, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        },
+        {
+          "word": 4,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "حَالٌ", "fr": "état" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "نَعْتٌ", "fr": "adjectif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|مُبْتَسِمًا} : état, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "Le premier dit où : adverbe de lieu. Le second dit comment : état. Tous deux sont à l'accusatif, avec la fatha."
+    },
+    {
+      "id": "ajroumiya.r03.revue-5#7",
+      "type": "sort",
+      "categories": [ { "fr": "le wāw seul" }, { "fr": "le pronom seul" }, { "fr": "le wāw et le pronom" } ],
+      "cards": [
+        { "ar": "جَاءَ زَيْدٌ وَالشَّمْسُ طَالِعَةٌ", "category": 0 },
+        { "ar": "جَاءَ زَيْدٌ يَضْحَكُ", "category": 1 },
+        { "ar": "جَاءَ زَيْدٌ وَهُوَ يَضْحَكُ", "category": 2 }
+      ],
+      "instruction": "Quel est le lien ?",
+      "instructionAr": "مَا الرَّابِطُ؟",
+      "explain": "Dans {ar|جَاءَ زَيْدٌ وَالشَّمْسُ طَالِعَةٌ}, seul le wāw lie : le soleil n'est pas Zayd. Dans {ar|جَاءَ زَيْدٌ يَضْحَكُ}, le pronom caché dans le verbe lie. Dans {ar|جَاءَ زَيْدٌ وَهُوَ يَضْحَكُ}, le wāw et le pronom {ar|هُوَ} lient ensemble."
+    },
+    {
+      "id": "ajroumiya.r03.revue-5#8",
+      "type": "question",
+      "prompt": {
+        "fr": "Pourquoi {ar|وَحْدَهُ} peut-il être un état dans {ar|جَاءَ زَيْدٌ وَحْدَهُ}, alors qu'il est défini ?"
+      },
+      "choices": [
+        { "fr": "parce qu'on peut le remplacer par un mot indéfini de même sens : {ar|مُنْفَرِدًا}" },
+        { "fr": "parce qu'il est au nominatif" },
+        { "fr": "parce qu'il est le sujet du verbe" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur dit qu'un état défini est permis quand on peut l'interpréter par un nom indéfini : {ar|وَحْدَهُ} veut dire {ar|مُنْفَرِدًا} (« seul »)."
+    },
+    {
+      "id": "ajroumiya.r03.revue-5#9",
+      "type": "fill_gap",
+      "sentence": "مَا أَفْلَحَ رَجُلٌ {0}.",
+      "fr": "Aucun homme n'a réussi en étant incroyant.",
+      "gaps": [ { "answers": ["كَافِرًا"] } ],
+      "options": ["كَافِرًا", "كَافِرٌ", "كَافِرُونَ"],
+      "explain": "L'état est à l'accusatif : {ar|كَافِرًا}. Son propriétaire {ar|رَجُلٌ} est indéfini, parce que l'état vient après une négation."
+    },
+    {
+      "id": "ajroumiya.r03.revue-5#10",
+      "type": "order",
+      "fr": "Zayd s'est assis devant le cheikh en souriant.",
+      "answers": [
+        ["جَلَسَ", "زَيْدٌ", "أَمَامَ", "الشَّيْخِ", "مُبْتَسِمًا"],
+        ["زَيْدٌ", "جَلَسَ", "أَمَامَ", "الشَّيْخِ", "مُبْتَسِمًا"]
+      ],
+      "punctuation": ".",
+      "explain": "Le verbe, le sujet, l'adverbe de lieu, le nom au génitif, puis l'état."
+    },
+    {
+      "id": "ajroumiya.r03.revue-5#11",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "أَقْبَلَ زَيْدٌ {0}.",
+      "answers": ["مُبْتَسِمًا", "بَاسِمًا"],
+      "fr": "Zayd s'est approché en souriant.",
+      "hint": "Écris « en souriant » à l'accusatif",
+      "explain": "L'état est à l'accusatif, au singulier : {ar|مُبْتَسِمًا}."
+    }
+  ]
+}

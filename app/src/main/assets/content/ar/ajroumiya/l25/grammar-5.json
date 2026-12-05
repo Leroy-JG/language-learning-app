@@ -1,0 +1,133 @@
+{
+  "id": "ajroumiya.l25.grammar-5",
+  "type": "grammar",
+  "title": "Le serment, {ar|رُبَّ} et {ar|مُنْذُ}",
+  "icon": "pointing",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l25.grammar-5#1",
+      "type": "tip",
+      "title": "Jurer : trois lettres",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre met dans la liste les lettres du serment : {ar|الْوَاوُ}, {ar|الْبَاءُ} et {ar|التَّاءُ}. Chacune met le nom suivant au génitif. Le professeur explique ce qui les distingue."
+        },
+        {
+          "type": "table",
+          "header": ["La lettre", "L'exemple"],
+          "rows": [
+            ["{ar|بِ}", "{ar|بِاللَّهِ} ; {ar|بِكَ لَأَفْعَلَنَّ كَذَا} : Par toi, je ferai cela !"],
+            ["{ar|وَ}", "{ar|وَاللَّهِ} ; {ar|وَرَبِّي} : Par Allah ! Par mon Seigneur !"],
+            ["{ar|تَ}", "{ar|تَاللَّهِ} : Par Allah !"]
+          ]
+        }
+      ]
+    },
+    { "id": "ajroumiya.l25.grammar-5#2", "type": "present", "item": "p:ba-qasam" },
+    {
+      "id": "ajroumiya.l25.grammar-5#3",
+      "type": "question",
+      "prompt": { "fr": "Laquelle des trois lettres du serment s'emploie avec un pronom ?" },
+      "choices": [ { "ar": "الْبَاءُ" }, { "ar": "الْوَاوُ" }, { "ar": "التَّاءُ" } ],
+      "answer": 0,
+      "explain": "Seul le {ar|بِ} s'emploie avec un pronom : {ar|بِكَ}. Le {ar|وَ} et le {ar|تَ} se mettent devant un nom."
+    },
+    { "id": "ajroumiya.l25.grammar-5#4", "type": "present", "item": "p:waw-qasam" },
+    { "id": "ajroumiya.l25.grammar-5#5", "type": "present", "item": "p:ta-qasam" },
+    {
+      "id": "ajroumiya.l25.grammar-5#6",
+      "type": "sort",
+      "categories": [ { "ar": "الْبَاءُ" }, { "ar": "الْوَاوُ" }, { "ar": "التَّاءُ" } ],
+      "cards": [
+        { "ar": "بِاللَّهِ", "category": 0 },
+        { "ar": "بِكَ لَأَفْعَلَنَّ كَذَا", "category": 0 },
+        { "ar": "وَاللَّهِ", "category": 1 },
+        { "ar": "وَرَبِّي", "category": 1 },
+        { "ar": "تَاللَّهِ", "category": 2 }
+      ],
+      "instruction": "Quelle est la lettre du serment ?",
+      "instructionAr": "مَا حَرْفُ الْقَسَمِ؟",
+      "explain": "{ar|بِاللَّهِ} et {ar|بِكَ} : le {ar|بِ}. {ar|وَاللَّهِ} et {ar|وَرَبِّي} : le {ar|وَ}. {ar|تَاللَّهِ} : le {ar|تَ}."
+    },
+    {
+      "id": "ajroumiya.l25.grammar-5#7",
+      "type": "true_false",
+      "statement": { "fr": "Le {ar|وَ} du serment peut se mettre devant un pronom." },
+      "answer": false,
+      "explain": "Non : le {ar|وَ} ne s'emploie qu'avec un nom apparent ({ar|وَاللَّهِ}, {ar|وَرَبِّي}). Devant un pronom, on utilise le {ar|بِ} : {ar|بِكَ}."
+    },
+    {
+      "id": "ajroumiya.l25.grammar-5#8",
+      "type": "tip",
+      "title": "{ar|مُذْ}, {ar|مُنْذُ} et le {ar|وَ} de {ar|رُبَّ}",
+      "blocks": [
+        { "type": "paragraph", "text": "Le livre cite encore trois mots, que le professeur explique." },
+        {
+          "type": "table",
+          "header": ["Le mot", "Ce que dit le professeur", "L'exemple"],
+          "rows": [
+            [
+              "{ar|مُذْ}, {ar|مُنْذُ}",
+              "quand le temps nommé est passé, ils ont le sens de {ar|مِنْ} : « depuis »",
+              "{ar|مَا رَأَيْتُ زَيْدًا مُنْذُ يَوْمِ الْخَمِيسِ} : Je n'ai pas vu Zayd depuis jeudi."
+            ],
+            [
+              "{ar|مُذْ}, {ar|مُنْذُ}",
+              "quand le temps nommé est celui où l'on est (aujourd'hui, ce mois-ci), ils ont le sens de {ar|فِي} : « dans »",
+              "{ar|مَا أَكَلْتُ مُنْذُ يَوْمِي هٰذَا} : Je n'ai rien mangé depuis aujourd'hui, c'est-à-dire aujourd'hui."
+            ],
+            [
+              "{ar|رُبَّ}",
+              "le sens de {ar|التَّقْلِيلُ} : dire que c'est peu",
+              "{ar|رُبَّ عَالِمٍ يَضِلُّ} : Parfois, un savant s'égare. ({ar|ضَلَّ} : il s'est égaré ; {ar|يَضِلُّ} : il s'égare.)"
+            ],
+            [
+              "{ar|وَ} de {ar|رُبَّ}",
+              "on peut supprimer {ar|رُبَّ} après le {ar|وَ}",
+              "{ar|وَلَيْلٍ كَمَوْجِ الْبَحْرِ أَرْخَى سُدُولَهُ} : Et telle nuit, pareille aux vagues de la mer, a laissé retomber ses voiles."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le dernier exemple est un vers de poésie ancienne : {ar|لَيْلٌ} est une nuit, {ar|مَوْجٌ} une vague, {ar|سُدُولٌ} des voiles. Le nom {ar|لَيْلٍ} est au génitif parce que {ar|رُبَّ} est sous-entendu après le {ar|وَ}."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l25.grammar-5#9", "type": "present", "item": "w:mudh" },
+    {
+      "id": "ajroumiya.l25.grammar-5#10",
+      "type": "question",
+      "prompt": {
+        "fr": "Dans {ar|مَا رَأَيْتُ زَيْدًا مُنْذُ يَوْمِ الْخَمِيسِ}, le temps est passé : quel sens a {ar|مُنْذُ} ?"
+      },
+      "choices": [
+        { "fr": "« depuis », comme {ar|مِنْ}" },
+        { "fr": "« dans », comme {ar|فِي}" },
+        { "fr": "« sur », comme {ar|عَلَى}" }
+      ],
+      "answer": 0,
+      "explain": "Pour un temps passé, {ar|مُنْذُ} a le sens de {ar|مِنْ} : « depuis »."
+    },
+    { "id": "ajroumiya.l25.grammar-5#11", "type": "present", "item": "w:rubba" },
+    {
+      "id": "ajroumiya.l25.grammar-5#12",
+      "type": "question",
+      "prompt": { "fr": "Laquelle de ces phrases est correcte ?" },
+      "choices": [ { "ar": "رُبَّ عَالِمٍ يَضِلُّ" }, { "ar": "رُبَّ الْعَالِمِ يَضِلُّ" }, { "ar": "عَالِمٍ رُبَّ يَضِلُّ" } ],
+      "answer": 0,
+      "explain": "{ar|رُبَّ} se met en tête et est suivi d'un nom indéfini, au génitif : {ar|عَالِمٍ}."
+    },
+    {
+      "id": "ajroumiya.l25.grammar-5#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Parfois, un savant s'égare.",
+      "answers": ["رُبَّ عَالِمٍ يَضِلُّ."],
+      "explain": "{ar|رُبَّ}, puis {ar|عَالِمٍ} au génitif et indéfini, puis le verbe {ar|يَضِلُّ}."
+    }
+  ]
+}

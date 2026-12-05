@@ -1,0 +1,142 @@
+{
+  "id": "ajroumiya.r02.revue-2",
+  "type": "review",
+  "title": "Les pronoms sujets : rappel",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.r02.revue-2#1",
+      "type": "tip",
+      "title": "Le sujet : un nom apparent ou un pronom",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le sujet du verbe est de deux sortes. Le pronom sujet est de douze sortes, visibles ou cachés."
+        },
+        {
+          "type": "rappel",
+          "ar": "وَهُوَ عَلَى قِسْمَيْنِ: ظَاهِرٍ، وَمُضْمَرٍ.",
+          "fr": "Il est de deux sortes : l'apparent et le pronom."
+        },
+        {
+          "type": "rappel",
+          "ar": "وَالْمُضْمَرُ اثْنَا عَشَرَ، نَحْوُ قَوْلِكَ: ضَرَبْتُ، وَضَرَبْنَا، وَضَرَبْتَ، وَضَرَبْتِ، وَضَرَبْتُمَا، وَضَرَبْتُمْ، وَضَرَبْتُنَّ، وَضَرَبَ، وَضَرَبَتْ، وَضَرَبَا، وَضَرَبُوا، وَضَرَبْنَ.",
+          "fr": "Le sujet pronom est de douze sortes, par exemple : j'ai frappé, nous avons frappé, tu as frappé (à un homme), tu as frappé (à une femme), vous deux avez frappé, vous avez frappé (des hommes), vous avez frappé (des femmes), il a frappé, elle a frappé, eux deux ont frappé, ils ont frappé, elles ont frappé."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Le sujet", "Le sens"],
+          "rows": [
+            ["{ar|ضَرَبْتُ}", "{ar|أَنَا} : le {ar|تُ}", "j'ai frappé"],
+            ["{ar|ضَرَبْنَا}", "{ar|نَحْنُ} : le {ar|نَا}", "nous avons frappé"],
+            ["{ar|ضَرَبْتَ}", "{ar|أَنْتَ} : le {ar|تَ}", "tu as frappé (à un homme)"],
+            ["{ar|ضَرَبْتِ}", "{ar|أَنْتِ} : le {ar|تِ}", "tu as frappé (à une femme)"],
+            ["{ar|ضَرَبْتُمَا}", "{ar|أَنْتُمَا} : le {ar|تُمَا}", "vous deux avez frappé"],
+            ["{ar|ضَرَبْتُمْ}", "{ar|أَنْتُمْ} : le {ar|تُمْ}", "vous avez frappé (à des hommes)"],
+            ["{ar|ضَرَبْتُنَّ}", "{ar|أَنْتُنَّ} : le {ar|تُنَّ}", "vous avez frappé (à des femmes)"],
+            ["{ar|ضَرَبَ}", "{ar|هُوَ} : caché", "il a frappé"],
+            ["{ar|ضَرَبَتْ}", "{ar|هِيَ} : cachée", "elle a frappé"],
+            ["{ar|ضَرَبَا}", "{ar|هُمَا} : l'alif", "eux deux ont frappé"],
+            ["{ar|ضَرَبُوا}", "{ar|هُمْ} : le wāw", "ils ont frappé"],
+            ["{ar|ضَرَبْنَ}", "{ar|هُنَّ} : le nūn", "elles ont frappé"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.r02.revue-2#2",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sujet de {ar|يَكْتُبُ} dans {ar|الْأُسْتَاذُ يَكْتُبُ.} ?" },
+      "choices": [ { "fr": "un pronom caché : « il »" }, { "fr": "le nom {ar|الْأُسْتَاذُ}" }, { "fr": "le wāw du groupe" } ],
+      "answer": 0,
+      "explain": "{ar|الْأُسْتَاذُ} passe avant le verbe : c'est le sujet de la phrase nominale. Le sujet de {ar|يَكْتُبُ} est « il », caché."
+    },
+    {
+      "id": "ajroumiya.r02.revue-2#3",
+      "type": "sort",
+      "categories": [ { "fr": "un pronom visible" }, { "fr": "un pronom caché" } ],
+      "cards": [
+        { "ar": "كَتَبْتُمَا", "category": 0 },
+        { "ar": "كَتَبَتْ", "category": 1 },
+        { "ar": "تَكْتُبُ", "category": 1 },
+        { "ar": "تَكْتُبْنَ", "category": 0 },
+        { "ar": "كَتَبَا", "category": 0 },
+        { "ar": "نَكْتُبُ", "category": 1 }
+      ],
+      "instruction": "Le sujet de ce verbe est…",
+      "instructionAr": "أَضَمِيرُ فَاعِلِ هٰذَا الْفِعْلِ بَارِزٌ أَمْ مُسْتَتِرٌ؟",
+      "explain": "On voit le sujet dans {ar|كَتَبْتُمَا}, {ar|تَكْتُبْنَ} (le nūn) et {ar|كَتَبَا} (l'alif). Il est caché dans {ar|كَتَبَتْ} (« elle »), {ar|تَكْتُبُ} (« elle » ou « toi ») et {ar|نَكْتُبُ} (« nous »)."
+    },
+    {
+      "id": "ajroumiya.r02.revue-2#4",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|تَكْتُبُونَ}, le wāw est le pronom sujet et le nūn est la marque du nominatif." },
+      "answer": true,
+      "explain": "Oui : le wāw du groupe est le sujet ; le nūn qui reste est la marque du nominatif des cinq verbes."
+    },
+    {
+      "id": "ajroumiya.r02.revue-2#5",
+      "type": "spot",
+      "instruction": "Touche le verbe dont le sujet est un pronom collé.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي فَاعِلُهُ ضَمِيرٌ مُتَّصِلٌ.",
+      "words": ["الطُّلَّابُ", "ذَهَبُوا", "إِلَى", "الْمَسْجِدِ."],
+      "answers": [1],
+      "fr": "Les étudiants sont allés à la mosquée.",
+      "explain": "Le wāw collé à {ar|ذَهَبُوا} est le sujet (« ils »). {ar|الطُّلَّابُ}, qui passe avant le verbe, est le sujet de la phrase nominale."
+    },
+    {
+      "id": "ajroumiya.r02.revue-2#6",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sujet de {ar|ضَرَبْتُنَّ} ?" },
+      "choices": [
+        { "fr": "le tāʾ : « vous » (à des femmes)" },
+        { "fr": "le nūn des femmes : « elles »" },
+        { "fr": "un pronom caché" }
+      ],
+      "answer": 0,
+      "explain": "Le tāʾ collé, avec le nūn doublé, est le pronom sujet « vous » (à des femmes). Le sujet n'est pas caché."
+    },
+    {
+      "id": "ajroumiya.r02.revue-2#7",
+      "type": "fill_table",
+      "columns": ["الضَّمِيرُ", "الْمَاضِي"],
+      "rows": [
+        { "cells": [ { "given": "أَنْتَ" }, { "answers": ["ضَرَبْتَ"] } ], "fr": "toi (un homme)" },
+        { "cells": [ { "given": "أَنْتِ" }, { "answers": ["ضَرَبْتِ"] } ], "fr": "toi (une femme)" },
+        { "cells": [ { "given": "هُمْ" }, { "answers": ["ضَرَبُوا"] } ], "fr": "eux" },
+        { "cells": [ { "given": "هُنَّ" }, { "answers": ["ضَرَبْنَ"] } ], "fr": "elles" }
+      ],
+      "harakat": true,
+      "hint": "Écris le passé de {ar|ضَرَبَ} pour chaque pronom, avec les voyelles.",
+      "instruction": "Écris le passé de chaque pronom.",
+      "instructionAr": "اُكْتُبِ الْمَاضِيَ لِكُلِّ ضَمِيرٍ.",
+      "explain": "{ar|ضَرَبْتَ} (le tāʾ), {ar|ضَرَبْتِ} (le tāʾ avec la kasra), {ar|ضَرَبُوا} (le wāw), {ar|ضَرَبْنَ} (le nūn)."
+    },
+    {
+      "id": "ajroumiya.r02.revue-2#8",
+      "type": "question",
+      "prompt": { "fr": "Quel est le sujet caché de {ar|اُكْتُبْ} ?" },
+      "choices": [ { "ar": "أَنْتَ" }, { "ar": "أَنَا" }, { "ar": "هُوَ" } ],
+      "answer": 0,
+      "explain": "L'impératif s'adresse à quelqu'un : le sujet caché est {ar|أَنْتَ}."
+    },
+    {
+      "id": "ajroumiya.r02.revue-2#9",
+      "type": "fill_gap",
+      "sentence": "{0} الطَّالِبَانِ.",
+      "fr": "Les deux étudiants sont sortis.",
+      "gaps": [ { "answers": ["خَرَجَ"] } ],
+      "options": ["خَرَجَ", "خَرَجَا", "خَرَجَتْ"],
+      "explain": "Le sujet est le nom apparent {ar|الطَّالِبَانِ} : le verbe reste au singulier masculin, {ar|خَرَجَ}. {ar|خَرَجَا} aurait déjà un sujet (l'alif)."
+    },
+    {
+      "id": "ajroumiya.r02.revue-2#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Vous deux avez écrit.",
+      "answers": ["كَتَبْتُمَا."],
+      "explain": "Le verbe au passé avec {ar|تُمَا}, le pronom de deux personnes à qui l'on parle : {ar|كَتَبْتُمَا}."
+    }
+  ]
+}

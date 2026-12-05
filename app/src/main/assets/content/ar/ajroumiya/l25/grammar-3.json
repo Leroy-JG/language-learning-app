@@ -1,0 +1,142 @@
+{
+  "id": "ajroumiya.l25.grammar-3",
+  "type": "grammar",
+  "title": "Le sens des prépositions (1)",
+  "icon": "pointing",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l25.grammar-3#1",
+      "type": "tip",
+      "title": "Les trois sens de {ar|مِنْ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne, pour chaque préposition, **ses sens** et un exemple. Une même préposition a souvent plusieurs sens : le sens se reconnaît à ce qu'elle relie. Voici d'abord {ar|مِنْ}."
+        },
+        {
+          "type": "table",
+          "header": ["Le sens", "L'exemple"],
+          "rows": [
+            [
+              "{ar|لِابْتِدَاءِ الْمَكَانِ أَوِ الزَّمَانِ} : le début d'un lieu ou d'un temps",
+              "{ar|خَرَجْتُ مِنَ الْبَيْتِ} : Je suis sorti de la maison."
+            ],
+            [
+              "{ar|لِبَيَانِ الْجِنْسِ} : la précision de l'espèce",
+              "{ar|هٰذَا بَابٌ مِنْ حَدِيدٍ} : C'est une porte en fer."
+            ],
+            [
+              "{ar|لِلتَّبْعِيضِ} : prendre une partie",
+              "{ar|أَكَلْتُ مِنَ الطَّعَامِ} : J'ai mangé de la nourriture (une partie de la nourriture)."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Pour le troisième exemple, le professeur écrit entre parenthèses {ar|بَعْضَ الطَّعَامِ} : « une partie de la nourriture »."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l25.grammar-3#2", "type": "present", "item": "w:ibtidaa" },
+    { "id": "ajroumiya.l25.grammar-3#3", "type": "present", "item": "w:tabid" },
+    {
+      "id": "ajroumiya.l25.grammar-3#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|خَرَجْتُ مِنَ الْبَيْتِ}, quel est le sens de {ar|مِنْ} ?" },
+      "choices": [
+        { "fr": "le début (le point de départ)" },
+        { "fr": "la fin (le point d'arrivée)" },
+        { "fr": "une partie d'un tout" }
+      ],
+      "answer": 0,
+      "explain": "On part de la maison : {ar|مِنْ} donne le point de départ ({ar|ابْتِدَاءُ الْمَكَانِ})."
+    },
+    { "id": "ajroumiya.l25.grammar-3#5", "type": "present", "item": "p:bayan-jins" },
+    {
+      "id": "ajroumiya.l25.grammar-3#6",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|أَكَلْتُ مِنَ الطَّعَامِ}, quel est le sens de {ar|مِنْ} ?" },
+      "choices": [ { "fr": "une partie d'un tout" }, { "fr": "le début d'un lieu" }, { "fr": "la fin d'un trajet" } ],
+      "answer": 0,
+      "explain": "On a mangé une partie de la nourriture, pas toute : c'est {ar|التَّبْعِيضُ}."
+    },
+    {
+      "id": "ajroumiya.l25.grammar-3#7",
+      "type": "tip",
+      "title": "Trois autres prépositions",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["La préposition", "Son sens", "L'exemple"],
+          "rows": [
+            [
+              "{ar|إِلَى}",
+              "{ar|لِلِانْتِهَاءِ} : la fin, le terme",
+              "{ar|ذَهَبْتُ إِلَى الْمَسْجِدِ} : Je suis allé à la mosquée."
+            ],
+            [
+              "{ar|عَنْ}",
+              "{ar|لِلْمُجَاوَزَةِ وَالِابْتِعَادِ} : le dépassement et l'éloignement",
+              "{ar|اِنْصَرَفَ زَيْدٌ عَنِ الطُّلَّابِ} : Zayd s'est éloigné des étudiants."
+            ],
+            [
+              "{ar|فِي}",
+              "{ar|لِلظَّرْفِيَّةِ} : la contenance",
+              "{ar|زَيْدٌ فِي الْفَصْلِ} : Zayd est dans la classe."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "La diapositive écrit {ar|عَنْ الطُّلَّابِ} avec un sukūn ; devant l'article, on écrit et on lit {ar|عَنِ الطُّلَّابِ}."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l25.grammar-3#8", "type": "present", "item": "w:intihaa" },
+    {
+      "id": "ajroumiya.l25.grammar-3#9",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|ذَهَبْتُ إِلَى الْمَسْجِدِ}, quel est le sens de {ar|إِلَى} ?" },
+      "choices": [ { "fr": "la fin, le point d'arrivée" }, { "fr": "le point de départ" }, { "fr": "l'éloignement" } ],
+      "answer": 0,
+      "explain": "On arrive à la mosquée : {ar|إِلَى} donne le terme ({ar|الِانْتِهَاءُ})."
+    },
+    { "id": "ajroumiya.l25.grammar-3#10", "type": "present", "item": "w:mujawaza" },
+    { "id": "ajroumiya.l25.grammar-3#11", "type": "present", "item": "w:zarfiyya" },
+    {
+      "id": "ajroumiya.l25.grammar-3#12",
+      "type": "sort",
+      "categories": [ { "ar": "مِنْ" }, { "ar": "إِلَى" }, { "ar": "عَنْ" } ],
+      "cards": [
+        { "fr": "le point de départ", "category": 0 },
+        { "fr": "le terme, le point d'arrivée", "category": 1 },
+        { "fr": "l'éloignement", "category": 2 },
+        { "fr": "une partie d'un tout", "category": 0 },
+        { "fr": "la fin d'un trajet", "category": 1 }
+      ],
+      "instruction": "Quelle préposition exprime ce sens ?",
+      "instructionAr": "أَيُّ حَرْفِ جَرٍّ يُفِيدُ هٰذَا الْمَعْنَى؟",
+      "explain": "{ar|مِنْ} donne le départ et la partie ; {ar|إِلَى} la fin ; {ar|عَنْ} l'éloignement."
+    },
+    {
+      "id": "ajroumiya.l25.grammar-3#13",
+      "type": "fill_gap",
+      "sentence": "ذَهَبْتُ {0} الْمَسْجِدِ.",
+      "fr": "Je suis allé à la mosquée.",
+      "gaps": [ { "answers": ["إِلَى"] } ],
+      "options": ["إِلَى", "فِي", "عَنْ"],
+      "explain": "On arrive à la mosquée : {ar|إِلَى}, la préposition de la fin."
+    },
+    {
+      "id": "ajroumiya.l25.grammar-3#14",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Je suis sorti de la maison.",
+      "answers": ["خَرَجْتُ مِنَ الْبَيْتِ."],
+      "explain": "Le verbe {ar|خَرَجْتُ}, puis {ar|مِنَ} (le point de départ) et {ar|الْبَيْتِ} au génitif."
+    }
+  ]
+}

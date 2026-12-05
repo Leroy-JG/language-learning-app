@@ -1,0 +1,202 @@
+{
+  "id": "ajroumiya.r02.revue-8",
+  "type": "review",
+  "title": "Les suiveurs et l'adjectif : rappel",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.r02.revue-8#1",
+      "type": "tip",
+      "title": "Le suiveur et l'adjectif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au chapitre 18, tu as vu les quatre suiveurs, puis le premier : l'adjectif."
+        },
+        {
+          "type": "rappel",
+          "ar": "التَّابِعُ هُوَ الِاسْمُ الْمُشَارِكُ لِمَا قَبْلَهُ فِي إِعْرَابِهِ أَوْ غَيْرِهِ.",
+          "fr": "Le suiveur est le nom qui partage avec ce qui le précède son cas, ou autre chose que son cas."
+        },
+        {
+          "type": "rappel",
+          "ar": "النَّعْتُ تَابِعٌ لِلْمَنْعُوتِ فِي رَفْعِهِ وَنَصْبِهِ وَخَفْضِهِ وَتَعْرِيفِهِ وَتَنْكِيرِهِ: قَامَ زَيْدٌ الْعَاقِلُ، وَرَأَيْتُ زَيْدًا الْعَاقِلَ، وَمَرَرْتُ بِزَيْدٍ الْعَاقِلِ.",
+          "fr": "L'adjectif suit le mot décrit dans son nominatif, son accusatif, son génitif, son défini et son indéfini. Tu dis : « Zayd le raisonnable s'est levé », « J'ai vu Zayd le raisonnable » et « Je suis passé près de Zayd le raisonnable »."
+        },
+        {
+          "type": "table",
+          "header": ["Le suiveur", "L'exemple du professeur", "Le sens"],
+          "rows": [
+            [
+              "{ar|النَّعْتُ} : l'adjectif",
+              "{ar|سَلَّمْتُ عَلَى زَيْدٍ الْكَرِيمِ}",
+              "J'ai salué Zayd le généreux."
+            ],
+            ["{ar|الْعَطْفُ} : la coordination", "{ar|جَاءَ زَيْدٌ وَعَمْرٌو}", "Zayd et ʿAmr sont venus."],
+            [
+              "{ar|التَّوْكِيدُ} : la confirmation",
+              "{ar|أَكَلْتُ التُّفَّاحَ كُلَّهُ}",
+              "J'ai mangé les pommes, toutes."
+            ],
+            ["{ar|الْبَدَلُ} : le substitutif", "{ar|جَاءَ زَيْدٌ أَخُوكَ}", "Zayd est venu, ton frère."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.r02.revue-8#2",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la définition du suiveur, selon le professeur ?" },
+      "choices": [
+        { "fr": "le nom qui partage avec ce qui le précède son cas, ou autre chose que son cas" },
+        { "fr": "le nom qui change le cas du mot qui le précède" },
+        { "fr": "le verbe qui vient après un nom au nominatif" }
+      ],
+      "answer": 0,
+      "explain": "{ar|التَّابِعُ هُوَ الِاسْمُ الْمُشَارِكُ لِمَا قَبْلَهُ فِي إِعْرَابِهِ أَوْ غَيْرِهِ}."
+    },
+    {
+      "id": "ajroumiya.r02.revue-8#3",
+      "type": "true_false",
+      "statement": { "fr": "Les quatre suiveurs sont l'adjectif, la coordination, la confirmation et le substitutif." },
+      "answer": true,
+      "explain": "Le livre compte quatre suiveurs : l'adjectif, la coordination, la confirmation et le substitutif."
+    },
+    {
+      "id": "ajroumiya.r02.revue-8#4",
+      "type": "question",
+      "prompt": { "fr": "Quelles sont les trois conditions de l'adjectif, selon la définition du professeur ?" },
+      "choices": [
+        { "fr": "un suiveur, un mot dérivé, qui éclaircit le mot qui le précède" },
+        { "fr": "un nom, au nominatif, défini" },
+        { "fr": "un verbe, dérivé, qui décrit le sujet" }
+      ],
+      "answer": 0,
+      "explain": "L'adjectif est {ar|تَابِعٌ مُشْتَقٌّ مُوَضِّحٌ لِمَا قَبْلَهُ}."
+    },
+    {
+      "id": "ajroumiya.r02.revue-8#5",
+      "type": "sort",
+      "categories": [ { "fr": "un adjectif" }, { "fr": "un mot coordonné" } ],
+      "cards": [
+        { "ar": "جَاءَتْ هِنْدُ الطَّالِبَةُ", "category": 0 },
+        { "ar": "جَاءَ زَيْدٌ ثُمَّ عَمْرٌو", "category": 1 },
+        { "ar": "رَأَيْتُ زَيْدًا الْعَاقِلَ", "category": 0 },
+        { "ar": "رَأَيْتُ زَيْدًا وَعَمْرًا", "category": 1 },
+        { "ar": "سَلَّمْتُ عَلَى زَيْدٍ الْكَرِيمِ", "category": 0 },
+        { "ar": "مَرَرْتُ بِزَيْدٍ وَعَمْرٍو", "category": 1 }
+      ],
+      "instruction": "Range chaque phrase : le dernier mot est un adjectif, ou un mot coordonné.",
+      "explain": "Dans les phrases avec un adjectif, le dernier mot décrit le nom qui le précède. Dans les autres, une lettre ({ar|ثُمَّ}, {ar|وَ}) relie deux noms."
+    },
+    {
+      "id": "ajroumiya.r02.revue-8#6",
+      "type": "spot",
+      "instruction": "Touche l'adjectif.",
+      "instructionAr": "عَيِّنِ النَّعْتَ.",
+      "words": ["رَأَيْتُ", "زَيْدًا", "الْعَاقِلَ"],
+      "answers": [2],
+      "fr": "J'ai vu Zayd le raisonnable.",
+      "explain": "{ar|الْعَاقِلَ} décrit {ar|زَيْدًا} et prend son cas, l'accusatif : c'est l'adjectif."
+    },
+    {
+      "id": "ajroumiya.r02.revue-8#7",
+      "type": "analysis",
+      "words": ["سَلَّمْتُ", "عَلَى", "زَيْدٍ", "الْكَرِيمِ"],
+      "fr": "J'ai salué Zayd le généreux.",
+      "targets": [
+        {
+          "word": 3,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "نَعْتٌ", "fr": "adjectif" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 2
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 2,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْكَرِيمِ} : adjectif, au génitif ; la marque de son génitif est la kasra apparente."
+        }
+      ],
+      "explain": "{ar|زَيْدٍ} est au génitif après {ar|عَلَى} : son adjectif {ar|الْكَرِيمِ} aussi, avec la kasra."
+    },
+    {
+      "id": "ajroumiya.r02.revue-8#8",
+      "type": "fill_gap",
+      "sentence": "مَرَرْتُ بِالْمُدَرِّسِ {0}.",
+      "fr": "Je suis passé près du professeur généreux.",
+      "gaps": [ { "answers": ["الْكَرِيمِ"] } ],
+      "options": ["الْكَرِيمِ", "الْكَرِيمَةِ", "الْكَرِيمَيْنِ"],
+      "explain": "Le mot décrit est un masculin singulier au génitif (après {ar|بِ}) : l'adjectif aussi, {ar|الْكَرِيمِ}."
+    },
+    {
+      "id": "ajroumiya.r02.revue-8#9",
+      "type": "sort",
+      "categories": [ { "fr": "l'adjectif réel" }, { "fr": "l'adjectif causal" } ],
+      "cards": [
+        { "ar": "جَاءَ زَيْدٌ الْكَرِيمُ", "category": 0 },
+        { "ar": "جَاءَ زَيْدٌ الْكَرِيمَةُ بِنْتُهُ", "category": 1 },
+        { "ar": "أَكْرَمْتُ الطُّلَّابَ الْحَسَنَ خُلُقُهُمْ", "category": 1 },
+        { "ar": "جَاءَتْ هِنْدُ الطَّالِبَةُ", "category": 0 }
+      ],
+      "instruction": "Range chaque phrase : adjectif réel ou adjectif causal.",
+      "explain": "L'adjectif réel décrit le mot qu'il suit. L'adjectif causal décrit un nom qui vient après lui ({ar|بِنْتُهُ}, {ar|خُلُقُهُمْ})."
+    },
+    {
+      "id": "ajroumiya.r02.revue-8#10",
+      "type": "question",
+      "prompt": { "fr": "Quelle phrase est juste ?" },
+      "choices": [
+        { "ar": "جَاءَتْ هِنْدُ الطَّالِبَةُ" },
+        { "ar": "جَاءَتْ هِنْدُ الطَّالِبُ" },
+        { "ar": "رَأَيْتُ هِنْدَ الطَّالِبَةُ" }
+      ],
+      "answer": 0,
+      "explain": "L'adjectif doit prendre le genre et le cas du mot décrit : {ar|هِنْدُ} est un féminin au nominatif, donc {ar|الطَّالِبَةُ}. {ar|الطَّالِبُ} est masculin ; dans {ar|رَأَيْتُ هِنْدَ الطَّالِبَةُ}, {ar|هِنْدَ} est à l'accusatif et {ar|الطَّالِبَةُ} au nominatif."
+    },
+    {
+      "id": "ajroumiya.r02.revue-8#11",
+      "type": "order",
+      "fr": "J'ai salué le professeur généreux.",
+      "answers": [["سَلَّمْتُ", "عَلَى", "الْمُدَرِّسِ", "الْكَرِيمِ"]],
+      "punctuation": ".",
+      "explain": "L'adjectif {ar|الْكَرِيمِ} suit {ar|الْمُدَرِّسِ} : défini, génitif (après {ar|عَلَى})."
+    },
+    {
+      "id": "ajroumiya.r02.revue-8#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai vu l'étudiante studieuse.",
+      "answers": ["رَأَيْتُ الطَّالِبَةَ الْمُجْتَهِدَةَ"],
+      "explain": "{ar|الطَّالِبَةَ} (complément d'objet, accusatif) + {ar|الْمُجْتَهِدَةَ} (l'adjectif : féminin, défini, accusatif)."
+    }
+  ]
+}

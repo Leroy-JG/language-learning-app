@@ -1,0 +1,312 @@
+{
+  "id": "ajroumiya.r02.revue-5",
+  "type": "review",
+  "title": "Kāna et ses sœurs : rappel",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.r02.revue-5#1",
+      "type": "tip",
+      "title": "Treize verbes, trois familles",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au chapitre 15, tu as vu les treize verbes de la famille de {ar|كَانَ}, rangés en trois familles selon ce qu'il faut devant eux."
+        },
+        {
+          "type": "rappel",
+          "ar": "فَأَمَّا كَانَ وَأَخَوَاتُهَا فَإِنَّهَا تَرْفَعُ الِاسْمَ وَتَنْصِبُ الْخَبَرَ، وَهِيَ: كَانَ، وَأَمْسَى، وَأَصْبَحَ، وَأَضْحَى، وَظَلَّ، وَبَاتَ، وَصَارَ، وَلَيْسَ، وَمَا زَالَ، وَمَا انْفَكَّ، وَمَا فَتِئَ، وَمَا بَرِحَ، وَمَا دَامَ.",
+          "fr": "Quant à « kāna » et ses sœurs, elles mettent le nom au nominatif et le prédicat à l'accusatif. Ce sont : « kāna », « amsā », « aṣbaḥa », « aḍḥā », « ẓalla », « bāta », « ṣāra », « laysa », « mā zāla », « mā infakka », « mā fatiʾa », « mā bariḥa » et « mā dāma »."
+        },
+        {
+          "type": "table",
+          "header": ["La famille", "Sa condition", "Les verbes"],
+          "rows": [
+            [
+              "la première",
+              "aucune",
+              "{ar|كَانَ}, {ar|لَيْسَ}, {ar|صَارَ}, {ar|أَصْبَحَ}, {ar|أَمْسَى}, {ar|أَضْحَى}, {ar|ظَلَّ}, {ar|بَاتَ}"
+            ],
+            [
+              "la deuxième",
+              "une négation, une interdiction ou une question devant",
+              "{ar|مَا زَالَ}, {ar|مَا بَرِحَ}, {ar|مَا فَتِئَ}, {ar|مَا انْفَكَّ}"
+            ],
+            ["la troisième", "un {ar|مَا} de durée devant", "{ar|مَا دَامَ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.r02.revue-5#2",
+      "type": "question",
+      "prompt": { "fr": "Que font {ar|كَانَ} et ses sœurs d'après le livre ?" },
+      "choices": [
+        { "fr": "elles mettent le sujet au nominatif et le prédicat à l'accusatif" },
+        { "fr": "elles mettent le sujet à l'accusatif et le prédicat au nominatif" },
+        { "fr": "elles mettent le sujet et le prédicat au génitif" }
+      ],
+      "answer": 0,
+      "explain": "Le livre dit : elles mettent le nom au nominatif et le prédicat à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.r02.revue-5#3",
+      "type": "sort",
+      "categories": [ { "fr": "aucune condition" }, { "fr": "une négation devant" }, { "fr": "{ar|مَا} de durée devant" } ],
+      "cards": [
+        { "ar": "كَانَ", "category": 0 },
+        { "ar": "ظَلَّ", "category": 0 },
+        { "ar": "بَاتَ", "category": 0 },
+        { "ar": "أَصْبَحَ", "category": 0 },
+        { "ar": "مَا زَالَ", "category": 1 },
+        { "ar": "مَا بَرِحَ", "category": 1 },
+        { "ar": "مَا انْفَكَّ", "category": 1 },
+        { "ar": "مَا دَامَ", "category": 2 }
+      ],
+      "instruction": "Quelle condition ?",
+      "instructionAr": "مَا شَرْطُهُ؟",
+      "explain": "Huit verbes n'ont besoin de rien ; {ar|مَا زَالَ}, {ar|مَا بَرِحَ}, {ar|مَا فَتِئَ} et {ar|مَا انْفَكَّ} demandent une négation ; {ar|مَا دَامَ} demande le {ar|مَا} de durée."
+    },
+    {
+      "id": "ajroumiya.r02.revue-5#4",
+      "type": "analysis",
+      "words": ["أَصْبَحَ", "زَيْدٌ", "نَاشِطًا"],
+      "fr": "Zayd était actif au matin.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "نَوْعُ الْكَلِمَةِ", "fr": "la sorte de mot" },
+              "choices": [
+                { "ar": "فِعْلٌ نَاقِصٌ نَاسِخٌ مَاضٍ", "fr": "verbe incomplet abrogeant, au passé" },
+                { "ar": "فِعْلٌ تَامٌّ مَاضٍ", "fr": "verbe complet, au passé" },
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ", "fr": "invariable" },
+                { "ar": "مَرْفُوعٌ", "fr": "au nominatif" },
+                { "ar": "مَجْزُومٌ", "fr": "au jussif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا", "fr": "sur quoi" },
+              "choices": [
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "الضَّمِّ", "fr": "la damma" },
+                { "ar": "السُّكُونِ", "fr": "le sukūn" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            }
+          ],
+          "fr": "{ar|أَصْبَحَ} : verbe incomplet abrogeant, au passé, invariable, sur la fatha."
+        },
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمُ أَصْبَحَ", "fr": "nom de {ar|أَصْبَحَ} (son sujet)" },
+                { "ar": "خَبَرُ أَصْبَحَ", "fr": "prédicat de {ar|أَصْبَحَ}" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|زَيْدٌ} : nom de {ar|أَصْبَحَ}, au nominatif ; la marque de son nominatif est la damma apparente."
+        },
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "خَبَرُ أَصْبَحَ", "fr": "prédicat de {ar|أَصْبَحَ}" },
+                { "ar": "اِسْمُ أَصْبَحَ", "fr": "nom de {ar|أَصْبَحَ}" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|نَاشِطًا} : prédicat de {ar|أَصْبَحَ}, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.r02.revue-5#5",
+      "type": "true_false",
+      "statement": { "fr": "Le {ar|مَا} de {ar|مَا دَامَ} est une négation." },
+      "answer": false,
+      "explain": "Faux : c'est le {ar|مَا} de durée, qui veut dire « tant que »."
+    },
+    {
+      "id": "ajroumiya.r02.revue-5#6",
+      "type": "question",
+      "prompt": { "fr": "Quelle phrase veut dire « L'étudiant ne cesse d'être studieux » ?" },
+      "choices": [
+        { "ar": "مَا زَالَ الطَّالِبُ مُجْتَهِدًا" },
+        { "ar": "مَا كَانَ الطَّالِبُ مُجْتَهِدًا" },
+        { "ar": "لَيْسَ الطَّالِبُ مُجْتَهِدًا" }
+      ],
+      "answer": 0,
+      "explain": "{ar|مَا زَالَ} : « ne cesse pas d'être ». {ar|مَا كَانَ} et {ar|لَيْسَ} nient la qualité."
+    },
+    {
+      "id": "ajroumiya.r02.revue-5#7",
+      "type": "order",
+      "fr": "L'étudiant a passé la nuit malade.",
+      "answers": [["بَاتَ", "الطَّالِبُ", "مَرِيضًا"], ["الطَّالِبُ", "بَاتَ", "مَرِيضًا"]],
+      "explain": "{ar|بَاتَ} + son nom au nominatif + son prédicat à l'accusatif. Si le nom passe avant, le verbe a un « il » caché."
+    },
+    {
+      "id": "ajroumiya.r02.revue-5#8",
+      "type": "analysis",
+      "words": ["لَيْسَ", "الْمُدَرِّسُ", "مُتْعَبًا"],
+      "fr": "Le professeur n'est pas fatigué.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمُ لَيْسَ", "fr": "nom de {ar|لَيْسَ} (son sujet)" },
+                { "ar": "خَبَرُ لَيْسَ", "fr": "prédicat de {ar|لَيْسَ}" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْمُدَرِّسُ} : nom de {ar|لَيْسَ}, au nominatif ; la marque de son nominatif est la damma apparente."
+        },
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "خَبَرُ لَيْسَ", "fr": "prédicat de {ar|لَيْسَ}" },
+                { "ar": "اِسْمُ لَيْسَ", "fr": "nom de {ar|لَيْسَ}" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|مُتْعَبًا} : prédicat de {ar|لَيْسَ}, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.r02.revue-5#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Hind était savante.",
+      "answers": ["كَانَتْ هِنْدٌ عَالِمَةً", "هِنْدٌ كَانَتْ عَالِمَةً"],
+      "explain": "Devant un féminin réel juste après le verbe, {ar|كَانَ} prend le tāʾ : {ar|كَانَتْ}. Le nom reste au nominatif et le prédicat passe à l'accusatif."
+    }
+  ]
+}

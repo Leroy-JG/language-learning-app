@@ -1,0 +1,150 @@
+{
+  "id": "ajroumiya.l25.grammar-1",
+  "type": "grammar",
+  "title": "Les trois sortes de mots au génitif",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l25.grammar-1#1",
+      "type": "tip",
+      "title": "Le dernier cas : le génitif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur finit les mots au cas variable par le génitif. Le livre l'appelle {ar|الْخَفْضُ} ; le professeur dit aussi {ar|الْجَرُّ}. Le livre commence par dire combien il y a de sortes de mots au génitif."
+        },
+        { "type": "paragraph", "text": "Voici le passage. Lis-le d'abord, puis écoute-le." },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le génitif répond à la question : « qu'est-ce qui met ce mot au génitif ? »."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l25.grammar-1#2", "type": "present", "item": "p:makhfudat-thalatha" },
+    {
+      "id": "ajroumiya.l25.grammar-1#3",
+      "type": "question",
+      "prompt": { "fr": "Combien de sortes de mots au génitif le livre compte-t-il ?" },
+      "choices": [ { "fr": "trois" }, { "fr": "deux" }, { "fr": "sept" } ],
+      "answer": 0,
+      "explain": "Trois : celui qui est au génitif par une préposition, celui qui l'est par l'annexion, et celui qui suit un mot au génitif."
+    },
+    { "id": "ajroumiya.l25.grammar-1#4", "type": "present", "item": "p:khafd-khasais" },
+    { "id": "ajroumiya.l25.grammar-1#5", "type": "present", "item": "p:awamil-khafd" },
+    {
+      "id": "ajroumiya.l25.grammar-1#6",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la marque de base du génitif ?" },
+      "choices": [ { "fr": "la kasra" }, { "fr": "la fatha" }, { "fr": "la damma" } ],
+      "answer": 0,
+      "explain": "La marque de base est la kasra ; le yā' et la fatha la remplacent pour certains mots (chapitre 7)."
+    },
+    {
+      "id": "ajroumiya.l25.grammar-1#7",
+      "type": "tip",
+      "title": "Trois causes, trois exemples",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne un exemple de chacune des trois causes. Dans chaque exemple, le dernier mot est au génitif."
+        },
+        {
+          "type": "table",
+          "header": ["La cause", "L'exemple"],
+          "rows": [
+            ["la préposition", "{ar|سَلَّمْتُ عَلَى زَيْدٍ}"],
+            ["l'annexion", "{ar|كِتَابُ زَيْدٍ}"],
+            ["le fait de suivre un mot au génitif", "{ar|سَلَّمْتُ عَلَى زَيْدٍ الْكَرِيمِ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans {ar|سَلَّمْتُ عَلَى زَيْدٍ الْكَرِيمِ}, {ar|زَيْدٍ} est au génitif à cause de {ar|عَلَى} ; {ar|الْكَرِيمِ} est au génitif parce qu'il suit {ar|زَيْدٍ}."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l25.grammar-1#8", "type": "present", "item": "w:muallim" },
+    {
+      "id": "ajroumiya.l25.grammar-1#9",
+      "type": "sort",
+      "categories": [ { "fr": "une préposition" }, { "fr": "une annexion" } ],
+      "cards": [
+        { "ar": "فِي الْمَسْجِدِ", "category": 0 },
+        { "ar": "رِسَالَةُ الْمُعَلِّمِ", "category": 1 },
+        { "ar": "عَلَى الْجَبَلِ", "category": 0 },
+        { "ar": "كِتَابُ زَيْدٍ", "category": 1 }
+      ],
+      "instruction": "Qu'est-ce qui met le mot au génitif dans ces groupes de mots ?",
+      "explain": "Après {ar|فِي} et {ar|عَلَى}, le mot est au génitif par la préposition. Dans {ar|رِسَالَةُ الْمُعَلِّمِ} et {ar|كِتَابُ زَيْدٍ}, le second mot est au génitif par l'annexion."
+    },
+    {
+      "id": "ajroumiya.l25.grammar-1#10",
+      "type": "spot",
+      "instruction": "Touche le mot au génitif parce qu'il suit un autre mot au génitif.",
+      "instructionAr": "عَيِّنِ الِاسْمَ الْمَجْرُورَ بِالتَّبَعِيَّةِ.",
+      "words": ["سَلَّمْتُ", "عَلَى", "زَيْدٍ", "الْكَرِيمِ."],
+      "answers": [3],
+      "fr": "J'ai salué Zayd, le généreux.",
+      "explain": "{ar|زَيْدٍ} est au génitif à cause de {ar|عَلَى}. {ar|الْكَرِيمِ} décrit {ar|زَيْدٍ} : il suit son cas."
+    },
+    {
+      "id": "ajroumiya.l25.grammar-1#11",
+      "type": "analysis",
+      "words": ["قَرَأْتُ", "رِسَالَةَ", "الْمُعَلِّمِ"],
+      "fr": "J'ai lu la lettre de l'enseignant.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مُضَافٌ إِلَيْهِ", "fr": "second terme de l'annexion" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْرُورٌ", "fr": "génitif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْمُعَلِّمِ} : second terme de l'annexion, au génitif ; la marque de son génitif est la kasra apparente."
+        }
+      ],
+      "explain": "{ar|الْمُعَلِّمِ} est le second terme de l'annexion {ar|رِسَالَةَ الْمُعَلِّمِ}, donc au génitif, avec la kasra."
+    },
+    {
+      "id": "ajroumiya.l25.grammar-1#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai lu la lettre de l'enseignant.",
+      "answers": ["قَرَأْتُ رِسَالَةَ الْمُعَلِّمِ."],
+      "explain": "Le verbe, puis {ar|رِسَالَةَ} (complément d'objet, à l'accusatif), puis {ar|الْمُعَلِّمِ} au génitif par l'annexion."
+    }
+  ]
+}

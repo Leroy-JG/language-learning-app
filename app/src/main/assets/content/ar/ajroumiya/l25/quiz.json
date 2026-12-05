@@ -1,0 +1,178 @@
+{
+  "id": "ajroumiya.l25.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l25.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Qu'est-ce qui n'est pas une cause du génitif ?" },
+      "choices": [ { "fr": "la préposition" }, { "fr": "l'annexion" }, { "fr": "le fait d'être le sujet du verbe" } ],
+      "answer": 2,
+      "explain": "Les trois causes sont la préposition, l'annexion et le fait de suivre un mot au génitif. Le sujet du verbe est au nominatif."
+    },
+    {
+      "id": "ajroumiya.l25.quiz#2",
+      "type": "sort",
+      "categories": [ { "ar": "مِنْ" }, { "ar": "فِي" }, { "ar": "لِ" } ],
+      "cards": [
+        { "ar": "زَيْدٌ فِي الْفَصْلِ", "category": 1 },
+        { "ar": "أَكَلْتُ مِنَ الطَّعَامِ", "category": 0 },
+        { "ar": "الْحَمْدُ لِلَّهِ", "category": 2 },
+        { "ar": "خَرَجْتُ مِنَ الْبَيْتِ", "category": 0 },
+        { "ar": "الْكِتَابُ لِزَيْدٍ", "category": 2 },
+        { "ar": "الْكِتَابُ فِي الْبَيْتِ", "category": 1 }
+      ],
+      "instruction": "Quelle préposition trouve-t-on dans cette phrase ?",
+      "instructionAr": "أَيُّ حَرْفِ جَرٍّ فِي هٰذِهِ الْجُمْلَةِ؟",
+      "explain": "{ar|مِنْ} : {ar|مِنَ الطَّعَامِ}, {ar|مِنَ الْبَيْتِ}. {ar|فِي} : {ar|فِي الْفَصْلِ}, {ar|فِي الْبَيْتِ}. {ar|لِ} : {ar|لِلَّهِ}, {ar|لِزَيْدٍ}."
+    },
+    {
+      "id": "ajroumiya.l25.quiz#3",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|كَتَبْتُ بِالْقَلَمِ}, quel est le sens de {ar|بِ} ?" },
+      "choices": [ { "fr": "le recours à un outil" }, { "fr": "la comparaison" }, { "fr": "la possession" } ],
+      "answer": 0,
+      "explain": "On écrit en se servant du stylo : c'est {ar|الِاسْتِعَانَةُ}."
+    },
+    {
+      "id": "ajroumiya.l25.quiz#4",
+      "type": "true_false",
+      "statement": { "fr": "Selon le professeur, le {ar|تَ} du serment ne s'emploie qu'avec le nom d'Allah." },
+      "answer": true,
+      "explain": "Oui : {ar|تَاللَّهِ}. Le {ar|وَ} s'emploie avec un nom apparent, et le {ar|بِ} avec un nom ou un pronom."
+    },
+    {
+      "id": "ajroumiya.l25.quiz#5",
+      "type": "question",
+      "prompt": { "fr": "Laquelle de ces annexions est correcte ?" },
+      "choices": [ { "ar": "غُلَامُ الْمُعَلِّمِ" }, { "ar": "الْغُلَامُ الْمُعَلِّمِ" } ],
+      "answer": 0,
+      "explain": "L'annexé {ar|غُلَامُ} n'a ni article ni tanwin ; le complément {ar|الْمُعَلِّمِ} est au génitif."
+    },
+    {
+      "id": "ajroumiya.l25.quiz#6",
+      "type": "analysis",
+      "words": ["قَرَأْتُ", "كِتَابَ", "الطَّالِبِ"],
+      "fr": "J'ai lu le livre de l'étudiant.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مُضَافٌ إِلَيْهِ", "fr": "second terme de l'annexion" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْرُورٌ", "fr": "génitif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الطَّالِبِ} : second terme de l'annexion, au génitif ; la marque de son génitif est la kasra apparente."
+        }
+      ],
+      "explain": "{ar|الطَّالِبِ} est le complément d'annexion de {ar|كِتَابَ} : au génitif, kasra apparente."
+    },
+    {
+      "id": "ajroumiya.l25.quiz#7",
+      "type": "spot",
+      "instruction": "Touche le mot au génitif par une préposition.",
+      "instructionAr": "عَيِّنِ الِاسْمَ الْمَجْرُورَ بِحَرْفِ الْجَرِّ.",
+      "words": ["ذَهَبَ", "زَيْدٌ", "إِلَى", "الْمَسْجِدِ."],
+      "answers": [3],
+      "fr": "Zayd est allé à la mosquée.",
+      "explain": "{ar|الْمَسْجِدِ} suit la préposition {ar|إِلَى}."
+    },
+    {
+      "id": "ajroumiya.l25.quiz#8",
+      "type": "question",
+      "prompt": { "fr": "Laquelle de ces lettres n'est pas une lettre du serment ?" },
+      "choices": [ { "ar": "الْوَاوُ" }, { "ar": "التَّاءُ" }, { "ar": "الْكَافُ" } ],
+      "answer": 2,
+      "explain": "Les lettres du serment sont le {ar|وَ}, le {ar|بِ} et le {ar|تَ}. Le {ar|كَ} est la préposition de la comparaison."
+    },
+    {
+      "id": "ajroumiya.l25.quiz#9",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|ثَوْبُ خَزٍّ}, que dit le second nom ?" },
+      "choices": [
+        { "fr": "de quelle étoffe est le vêtement" },
+        { "fr": "à qui appartient le vêtement" },
+        { "fr": "où se trouve le vêtement" }
+      ],
+      "answer": 0,
+      "explain": "Le khazz est la matière du vêtement : l'annexion se comprend avec {ar|مِنْ}."
+    },
+    {
+      "id": "ajroumiya.l25.quiz#10",
+      "type": "fill_gap",
+      "sentence": "اِنْصَرَفَ زَيْدٌ {0} الطُّلَّابِ.",
+      "fr": "Zayd s'est éloigné des étudiants.",
+      "gaps": [ { "answers": ["عَنِ"] } ],
+      "options": ["عَنِ", "إِلَى", "فِي"],
+      "explain": "S'éloigner de quelqu'un : {ar|عَنْ}, la préposition de l'éloignement ; devant l'article, elle s'écrit {ar|عَنِ}."
+    },
+    {
+      "id": "ajroumiya.l25.quiz#11",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|مَالِكِ يَوْمِ الدِّينِ}, pourquoi {ar|الدِّينِ} est-il au génitif ?" },
+      "choices": [
+        { "fr": "par l'annexion à {ar|يَوْمِ}" },
+        { "fr": "à cause d'une préposition" },
+        { "fr": "parce qu'il suit {ar|مَالِكِ}" }
+      ],
+      "answer": 0,
+      "explain": "{ar|يَوْمِ} est annexé à {ar|الدِّينِ} : {ar|الدِّينِ} est son complément d'annexion."
+    },
+    {
+      "id": "ajroumiya.l25.quiz#12",
+      "type": "order",
+      "fr": "Zayd est dans la maison de l'enseignant.",
+      "answers": [["زَيْدٌ", "فِي", "بَيْتِ", "الْمُعَلِّمِ"]],
+      "punctuation": ".",
+      "explain": "Après {ar|فِي}, l'annexion {ar|بَيْتِ الْمُعَلِّمِ} : {ar|بَيْتِ} est au génitif par la préposition, {ar|الْمُعَلِّمِ} par l'annexion."
+    },
+    {
+      "id": "ajroumiya.l25.quiz#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Par Allah !",
+      "answers": ["وَاللَّهِ", "بِاللَّهِ", "تَاللَّهِ"],
+      "explain": "Les trois lettres du serment mettent {ar|اللَّهِ} au génitif : {ar|وَاللَّهِ}, {ar|بِاللَّهِ} et {ar|تَاللَّهِ}."
+    },
+    {
+      "id": "ajroumiya.l25.quiz#14",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le garçon de l'enseignant.",
+      "answers": ["غُلَامُ الْمُعَلِّمِ."],
+      "explain": "{ar|غُلَامُ} sans article ni tanwin, puis {ar|الْمُعَلِّمِ} au génitif."
+    }
+  ]
+}

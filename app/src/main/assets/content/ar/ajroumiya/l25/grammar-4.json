@@ -1,0 +1,133 @@
+{
+  "id": "ajroumiya.l25.grammar-4",
+  "type": "grammar",
+  "title": "Le sens des prépositions (2)",
+  "icon": "key",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l25.grammar-4#1",
+      "type": "tip",
+      "title": "Les trois sens de {ar|لِ}",
+      "blocks": [
+        { "type": "paragraph", "text": "Le professeur donne trois sens au {ar|لِ}, qui se colle au mot suivant." },
+        {
+          "type": "table",
+          "header": ["Le sens", "L'exemple"],
+          "rows": [
+            ["{ar|لِلْمِلْكِ} : la possession", "{ar|الْكِتَابُ لِزَيْدٍ} : Le livre est à Zayd."],
+            [
+              "{ar|لِلتَّعْلِيلِ} : la cause, le but",
+              "{ar|دَرَسْتُ الْعَرَبِيَّةَ لِفَهْمِ الْقُرْآنِ} : J'ai étudié l'arabe pour comprendre le Coran."
+            ],
+            ["{ar|لِلِاسْتِحْقَاقِ} : le droit, le mérite", "{ar|الْحَمْدُ لِلَّهِ} : La louange est à Allah."]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|فَهْمٌ} est le nom d'action de {ar|فَهِمَ} : « comprendre ». Le {ar|لِ} de but donne ici « pour »."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l25.grammar-4#2", "type": "present", "item": "w:milk" },
+    { "id": "ajroumiya.l25.grammar-4#3", "type": "present", "item": "w:tail" },
+    {
+      "id": "ajroumiya.l25.grammar-4#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|الْكِتَابُ لِزَيْدٍ}, quel est le sens de {ar|لِ} ?" },
+      "choices": [ { "fr": "la possession" }, { "fr": "le but, la cause" }, { "fr": "le droit, le mérite" } ],
+      "answer": 0,
+      "explain": "Le livre appartient à Zayd : c'est {ar|الْمِلْكُ}."
+    },
+    { "id": "ajroumiya.l25.grammar-4#5", "type": "present", "item": "w:istihqaq" },
+    {
+      "id": "ajroumiya.l25.grammar-4#6",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|دَرَسْتُ الْعَرَبِيَّةَ لِفَهْمِ الْقُرْآنِ}, quel est le sens de {ar|لِ} ?" },
+      "choices": [ { "fr": "le but, la cause" }, { "fr": "la possession" }, { "fr": "la comparaison" } ],
+      "answer": 0,
+      "explain": "On étudie l'arabe pour comprendre le Coran : c'est {ar|التَّعْلِيلُ}, le but ou la cause."
+    },
+    {
+      "id": "ajroumiya.l25.grammar-4#7",
+      "type": "tip",
+      "title": "Les sens de {ar|عَلَى}, {ar|كَ} et {ar|بِ}",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["La préposition", "Son sens", "L'exemple"],
+          "rows": [
+            [
+              "{ar|عَلَى}",
+              "{ar|لِلِاسْتِعْلَاءِ} : l'élévation",
+              "{ar|زَيْدٌ عَلَى الْجَبَلِ} : Zayd est sur la montagne."
+            ],
+            ["{ar|كَ}", "{ar|لِلتَّشْبِيهِ} : la comparaison", "{ar|زَيْدٌ كَالْقَمَرِ} : Zayd est comme la lune."],
+            [
+              "{ar|بِ}",
+              "{ar|لِلِاسْتِعَانَةِ} : le recours à un outil",
+              "{ar|كَتَبْتُ بِالْقَلَمِ} : J'ai écrit avec le stylo."
+            ],
+            [
+              "{ar|بِ}",
+              "{ar|السَّبَبِيَّةُ وَالتَّعْلِيلُ} : la cause",
+              "{ar|ضَرَبْتُ زَيْدًا بِمَا فَعَلَ} : J'ai frappé Zayd à cause de ce qu'il a fait."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le {ar|كَ} et le {ar|بِ} se collent au mot suivant : {ar|كَالْقَمَرِ}, {ar|بِالْقَلَمِ}."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l25.grammar-4#8", "type": "present", "item": "w:istila" },
+    {
+      "id": "ajroumiya.l25.grammar-4#9",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|زَيْدٌ عَلَى الْجَبَلِ}, quel est le sens de {ar|عَلَى} ?" },
+      "choices": [
+        { "fr": "être au-dessus de quelque chose" },
+        { "fr": "se servir d'un outil" },
+        { "fr": "ressembler à quelqu'un" }
+      ],
+      "answer": 0,
+      "explain": "Zayd est au-dessus de la montagne : {ar|عَلَى} exprime l'élévation, {ar|الِاسْتِعْلَاءُ}."
+    },
+    { "id": "ajroumiya.l25.grammar-4#10", "type": "present", "item": "w:istiana" },
+    { "id": "ajroumiya.l25.grammar-4#11", "type": "present", "item": "w:sababiyya" },
+    {
+      "id": "ajroumiya.l25.grammar-4#12",
+      "type": "sort",
+      "categories": [ { "ar": "لِ" }, { "ar": "عَلَى" }, { "ar": "بِ" } ],
+      "cards": [
+        { "fr": "la possession", "category": 0 },
+        { "fr": "le droit, le mérite", "category": 0 },
+        { "fr": "être au-dessus de quelque chose", "category": 1 },
+        { "fr": "se servir d'un outil", "category": 2 },
+        { "fr": "le but (pour…)", "category": 0 }
+      ],
+      "instruction": "Quelle préposition exprime ce sens ?",
+      "instructionAr": "أَيُّ حَرْفِ جَرٍّ يُفِيدُ هٰذَا الْمَعْنَى؟",
+      "explain": "{ar|لِ} : la possession, le droit et le but (« pour… ») ; {ar|عَلَى} : l'élévation ; {ar|بِ} : le recours à un outil."
+    },
+    {
+      "id": "ajroumiya.l25.grammar-4#13",
+      "type": "order",
+      "fr": "Zayd est comme la lune.",
+      "answers": [["زَيْدٌ", "كَالْقَمَرِ"]],
+      "punctuation": ".",
+      "explain": "Le {ar|كَ} se colle à {ar|الْقَمَرِ}, qui est au génitif."
+    },
+    {
+      "id": "ajroumiya.l25.grammar-4#14",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai écrit avec le stylo.",
+      "answers": ["كَتَبْتُ بِالْقَلَمِ."],
+      "explain": "Le verbe, puis {ar|بِالْقَلَمِ} : le {ar|بِ} se colle à {ar|الْقَلَمِ}, qui est au génitif."
+    }
+  ]
+}

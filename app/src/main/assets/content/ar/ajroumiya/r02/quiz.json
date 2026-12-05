@@ -1,0 +1,192 @@
+{
+  "id": "ajroumiya.r02.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.r02.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Quel est le rôle de {ar|زَيْدٌ} dans {ar|زَيْدٌ جَاءَ.} ?" },
+      "choices": [ { "ar": "الْمُبْتَدَأُ" }, { "ar": "الْفَاعِلُ" }, { "ar": "نَائِبُ الْفَاعِلِ" } ],
+      "answer": 0,
+      "explain": "{ar|زَيْدٌ} vient avant le verbe : c'est le sujet de la phrase nominale. Le sujet du verbe {ar|جَاءَ} est le pronom caché « il »."
+    },
+    {
+      "id": "ajroumiya.r02.quiz#2",
+      "type": "spot",
+      "instruction": "Touche le substitut du sujet.",
+      "instructionAr": "عَيِّنِ النَّائِبَ عَنِ الْفَاعِلِ.",
+      "words": ["فُتِحَتِ", "الْمَدْرَسَةُ", "صَبَاحًا."],
+      "answers": [1],
+      "fr": "L'école a été ouverte le matin.",
+      "explain": "{ar|فُتِحَتِ} est le verbe au passif ; {ar|الْمَدْرَسَةُ}, au nominatif, est son substitut du sujet."
+    },
+    {
+      "id": "ajroumiya.r02.quiz#3",
+      "type": "sort",
+      "categories": [ { "fr": "un agent prononcé" }, { "fr": "un agent de sens" } ],
+      "cards": [
+        { "ar": "لَمْ", "category": 0 },
+        { "ar": "الِابْتِدَاءُ", "category": 1 },
+        { "ar": "ظَنَّ", "category": 0 },
+        { "ar": "التَّجَرُّدُ", "category": 1 }
+      ],
+      "instruction": "Agent prononcé ou agent de sens ?",
+      "instructionAr": "أَهٰذَا عَامِلٌ لَفْظِيٌّ أَمْ مَعْنَوِيٌّ؟",
+      "explain": "{ar|لَمْ} et {ar|ظَنَّ} sont des mots de la phrase. {ar|الِابْتِدَاءُ} et {ar|التَّجَرُّدُ} sont des agents de sens."
+    },
+    {
+      "id": "ajroumiya.r02.quiz#4",
+      "type": "question",
+      "prompt": { "ar": "مَا إِعْرَابُ كَلِمَةِ مُتْعَبًا فِي جُمْلَةِ: أَمْسَى زَيْدٌ مُتْعَبًا؟" },
+      "choices": [
+        { "ar": "خَبَرُ أَمْسَى مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ" },
+        { "ar": "اِسْمُ أَمْسَى مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ" },
+        { "ar": "مَفْعُولٌ بِهِ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ" }
+      ],
+      "answer": 0,
+      "hint": "Quelle est l'analyse de {ar|مُتْعَبًا} dans {ar|أَمْسَى زَيْدٌ مُتْعَبًا} ?",
+      "explain": "{ar|مُتْعَبًا} est le prédicat de {ar|أَمْسَى}, à l'accusatif, avec la fatha."
+    },
+    {
+      "id": "ajroumiya.r02.quiz#5",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدًا يَزُورُنَا.",
+      "fr": "J'espère que Zayd nous rendra visite.",
+      "gaps": [ { "answers": ["لَعَلَّ"] } ],
+      "options": ["لَعَلَّ", "لَيْتَ", "إِنَّ"],
+      "explain": "Une chose aimée et possible : l'espoir, {ar|لَعَلَّ}. {ar|لَيْتَ} dirait « si seulement ». {ar|إِنَّ} confirmerait."
+    },
+    {
+      "id": "ajroumiya.r02.quiz#6",
+      "type": "question",
+      "prompt": { "fr": "Selon le professeur, dans quelle famille est {ar|جَعَلَ} dans {ar|جَعَلْتُ الدَّرْسَ سَهْلًا} ?" },
+      "choices": [ { "fr": "la transformation" }, { "fr": "la certitude" }, { "fr": "la probabilité" } ],
+      "answer": 0,
+      "explain": "{ar|جَعَلَ} (« rendre ») dit un changement d'état : c'est un verbe de transformation."
+    },
+    {
+      "id": "ajroumiya.r02.quiz#7",
+      "type": "spot",
+      "instruction": "Touche le mot coordonné.",
+      "instructionAr": "عَيِّنِ الْمَعْطُوفَ.",
+      "words": ["رَأَيْتُ", "زَيْدًا", "ثُمَّ", "عَمْرًا"],
+      "answers": [3],
+      "fr": "J'ai vu Zayd puis ʿAmr.",
+      "explain": "{ar|عَمْرًا} est relié à {ar|زَيْدًا} par {ar|ثُمَّ} : c'est le mot coordonné, à l'accusatif comme lui."
+    },
+    {
+      "id": "ajroumiya.r02.quiz#8",
+      "type": "analysis",
+      "words": ["سَلَّمْتُ", "عَلَى", "زَيْدٍ", "أَبِيكَ"],
+      "fr": "J'ai salué Zayd, ton père.",
+      "targets": [
+        {
+          "word": 3,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "بَدَلٌ", "fr": "substitutif" },
+                { "ar": "تَوْكِيدٌ", "fr": "confirmation" },
+                { "ar": "نَعْتٌ", "fr": "adjectif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 2
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" },
+                { "ar": "الْيَاءُ", "fr": "le yā'" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            }
+          ],
+          "fr": "{ar|أَبِيكَ} : substitutif, au génitif ; la marque de son génitif est le yā'."
+        }
+      ],
+      "explain": "{ar|زَيْدٍ} est au génitif : son substitutif aussi. {ar|أَبِيكَ} est l'un des cinq noms : sa marque du génitif est le yā'. Cette phrase montre le génitif."
+    },
+    {
+      "id": "ajroumiya.r02.quiz#9",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|هِيَ تَكْتُبُ.}, le pronom {ar|هِيَ} est le sujet du verbe {ar|تَكْتُبُ}." },
+      "answer": false,
+      "explain": "Non : {ar|هِيَ} vient avant le verbe, c'est le sujet de la phrase nominale. Le sujet de {ar|تَكْتُبُ} est le pronom caché « elle »."
+    },
+    {
+      "id": "ajroumiya.r02.quiz#10",
+      "type": "question",
+      "prompt": { "ar": "مَا نَوْعُ النَّائِبِ فِي: ضُرِبْنَا؟" },
+      "choices": [ { "ar": "ضَمِيرٌ بَارِزٌ" }, { "ar": "ضَمِيرٌ مُسْتَتِرٌ" }, { "ar": "اسْمٌ ظَاهِرٌ" } ],
+      "answer": 0,
+      "hint": "De quelle sorte est le substitut dans : {ar|ضُرِبْنَا} ?",
+      "explain": "Le nā est un pronom collé au verbe, donc visible."
+    },
+    {
+      "id": "ajroumiya.r02.quiz#11",
+      "type": "fill_gap",
+      "sentence": "الْمُبْتَدَأُ: هُوَ الِاسْمُ الْمَرْفُوعُ الْعَارِي عَنِ {0} اللَّفْظِيَّةِ.",
+      "fr": "Le sujet est le nom au nominatif, dépouillé des agents prononcés.",
+      "gaps": [ { "answers": ["الْعَوَامِلِ"] } ],
+      "options": ["الْعَوَامِلِ", "الْحَرَكَاتِ", "الْأَسْمَاءِ"],
+      "explain": "La définition du livre : {ar|الْعَارِي عَنِ الْعَوَامِلِ اللَّفْظِيَّةِ}."
+    },
+    {
+      "id": "ajroumiya.r02.quiz#12",
+      "type": "question",
+      "prompt": { "fr": "Quelle forme n'existe pas pour {ar|مَا انْفَكَّ} ?" },
+      "choices": [ { "fr": "l'impératif" }, { "fr": "le passé" }, { "fr": "le présent" } ],
+      "answer": 0,
+      "explain": "D'après le professeur, il n'en vient que le passé et le présent. (Un ordre comme {ar|لَا تَزَلْ} est un présent au jussif après l'interdiction, pas un impératif.)"
+    },
+    {
+      "id": "ajroumiya.r02.quiz#13",
+      "type": "question",
+      "prompt": { "fr": "Dans quel cas faut-il {ar|إِنَّ} et non {ar|أَنَّ} ?" },
+      "choices": [
+        { "fr": "au début de la phrase" },
+        { "fr": "après la préposition {ar|لِ}" },
+        { "fr": "à la fin de la phrase" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur donne le début de la phrase, le début de la proposition relative et l'après-{ar|قَالَ}. Après une préposition, on a {ar|أَنَّ} ({ar|لِأَنَّهُ})."
+    },
+    {
+      "id": "ajroumiya.r02.quiz#14",
+      "type": "true_false",
+      "statement": { "fr": "Selon Ibn Ājurrūm, dans {ar|سَمِعْتُ زَيْدًا يَقْرَأُ}, le verbe {ar|يَقْرَأُ} est un état." },
+      "answer": false,
+      "explain": "Pour Ibn Ājurrūm, {ar|يَقْرَأُ} est le deuxième complément d'objet. C'est la plupart des grammairiens qui y voient un état."
+    },
+    {
+      "id": "ajroumiya.r02.quiz#15",
+      "type": "question",
+      "prompt": { "fr": "Quelle phrase contient une confirmation ?" },
+      "choices": [ { "ar": "جَاءَ زَيْدٌ نَفْسُهُ" }, { "ar": "جَاءَ زَيْدٌ أَخُوكَ" }, { "ar": "جَاءَ زَيْدٌ الْكَرِيمُ" } ],
+      "answer": 0,
+      "explain": "{ar|نَفْسُهُ} est un mot de confirmation. {ar|أَخُوكَ} est un substitutif ; {ar|الْكَرِيمُ} est un adjectif."
+    },
+    {
+      "id": "ajroumiya.r02.quiz#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd n'est pas venu, mais ʿAmr [est venu].",
+      "answers": ["مَا جَاءَ زَيْدٌ لٰكِنْ عَمْرٌو"],
+      "explain": "Après la négation {ar|مَا}, {ar|لٰكِنْ} donne à {ar|عَمْرٌو} le contraire.",
+      "instruction": "Écris la phrase avec {ar|لٰكِنْ}."
+    }
+  ]
+}

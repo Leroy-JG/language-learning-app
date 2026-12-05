@@ -1,0 +1,213 @@
+{
+  "id": "ajroumiya.r03.revue-9",
+  "type": "review",
+  "title": "L'appel : rappel",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.r03.revue-9#1",
+      "type": "tip",
+      "title": "Appeler quelqu'un",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Toujours au chapitre 23, tu as vu le nom interpellé : ses cinq sortes, ce qui reste invariable et ce qui passe à l'accusatif."
+        },
+        {
+          "type": "rappel",
+          "ar": "النِّدَاءُ هُوَ طَلَبُ الْإِقْبَالِ بِيَا أَوْ إِحْدَى أَخَوَاتِهَا.",
+          "fr": "L'appel est le fait de demander à quelqu'un de s'avancer vers soi (de se tourner vers soi) au moyen de « yā » ou de l'une de ses sœurs."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْمُنَادَى خَمْسَةُ أَنْوَاعٍ: الْمُفْرَدُ الْعَلَمُ، وَالنَّكِرَةُ الْمَقْصُودَةُ، وَالنَّكِرَةُ غَيْرُ الْمَقْصُودَةِ، وَالْمُضَافُ، وَالشَّبِيهُ بِالْمُضَافِ.",
+          "fr": "Le nom interpellé est de cinq sortes : le nom propre simple, l'indéfini visé, l'indéfini non visé, l'annexé et le semblable à l'annexé."
+        },
+        {
+          "type": "rappel",
+          "ar": "لَا تَدْخُلُ عَلَى الْمُنَادَى أَلْ التَّعْرِيفِ.",
+          "fr": "L'article « al » n'entre pas sur le nom interpellé."
+        },
+        {
+          "type": "table",
+          "header": ["Groupe", "Sorte", "Exemple"],
+          "rows": [
+            ["invariable", "le nom propre simple", "{ar|يَا زَيْدُ}"],
+            ["invariable", "l'indéfini visé", "{ar|يَا رَجُلُ}"],
+            ["accusatif", "l'indéfini non visé", "{ar|يَا مُسْلِمًا}"],
+            ["accusatif", "l'annexé", "{ar|يَا طَالِبَ عِلْمٍ}"],
+            ["accusatif", "le semblable à l'annexé", "{ar|يَا مُنْفِقًا مَالَهُ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.r03.revue-9#2",
+      "type": "true_false",
+      "statement": { "fr": "Le nom propre simple interpellé perd son tanwin : {ar|زَيْدٌ} devient {ar|يَا زَيْدُ}." },
+      "answer": true,
+      "explain": "Un nom propre simple interpellé est construit sur la damma, sans tanwin."
+    },
+    {
+      "id": "ajroumiya.r03.revue-9#3",
+      "type": "question",
+      "prompt": { "fr": "Laquelle de ces sortes de noms interpellés est invariable ?" },
+      "choices": [ { "fr": "le nom propre simple" }, { "fr": "l'annexé" }, { "fr": "l'indéfini non visé" } ],
+      "answer": 0,
+      "explain": "Le nom propre simple et l'indéfini visé sont invariables ; les trois autres sortes sont à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.r03.revue-9#4",
+      "type": "sort",
+      "categories": [ { "fr": "il garde son tanwin" }, { "fr": "il n'a pas de tanwin" } ],
+      "cards": [
+        { "ar": "يَا مُسْلِمًا", "category": 0 },
+        { "ar": "يَا طَالِبَ عِلْمٍ", "category": 1 },
+        { "ar": "يَا زَيْدُ", "category": 1 },
+        { "ar": "يَا غَافِلًا", "category": 0 }
+      ],
+      "instruction": "Le mot juste après {ar|يَا} garde-t-il son tanwin ?",
+      "explain": "L'annexé et le nom propre simple n'ont pas de tanwin ; l'indéfini non visé le garde. ({ar|عِلْمٍ} est le complément d'annexion, pas le nom interpellé.)"
+    },
+    {
+      "id": "ajroumiya.r03.revue-9#5",
+      "type": "analysis",
+      "words": ["يَا", "مُحَمَّدُ", "اجْتَهِدْ"],
+      "fr": "Ô Muḥammad, applique-toi !",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "نَوْعُ الْكَلِمَةِ", "fr": "la sorte de mot" },
+              "choices": [
+                { "ar": "حَرْفُ نِدَاءٍ", "fr": "particule d'appel" },
+                { "ar": "حَرْفُ جَرٍّ", "fr": "préposition" },
+                { "ar": "حَرْفُ نَفْيٍ", "fr": "particule de négation" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ", "fr": "invariable" },
+                { "ar": "مَرْفُوعٌ", "fr": "au nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "à l'accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا", "fr": "sur quoi" },
+              "choices": [
+                { "ar": "السُّكُونِ", "fr": "le sukūn" },
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "الضَّمِّ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            }
+          ],
+          "fr": "{ar|يَا} : particule d'appel, invariable, sur le sukūn."
+        },
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مُنَادًى", "fr": "nom interpellé" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [ { "ar": "مَبْنِيٌّ", "fr": "invariable" }, { "ar": "مُعْرَبٌ", "fr": "variable" } ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا", "fr": "sur quoi" },
+              "choices": [
+                { "ar": "الضَّمِّ", "fr": "la damma" },
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "الْكَسْرِ", "fr": "la kasra" },
+                { "ar": "الْيَاءِ", "fr": "le yā'" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            },
+            {
+              "ask": { "ar": "الْمَحَلُّ", "fr": "la place" },
+              "choices": [
+                { "ar": "نَصْبٍ", "fr": "accusatif" },
+                { "ar": "رَفْعٍ", "fr": "nominatif" },
+                { "ar": "جَرٍّ", "fr": "génitif" }
+              ],
+              "answer": 0,
+              "lead": "فِي مَحَلِّ"
+            }
+          ],
+          "fr": "{ar|مُحَمَّدُ} : nom interpellé, invariable, sur la damma, à la place de l'accusatif."
+        }
+      ],
+      "explain": "Nom propre simple : construit sur la damma."
+    },
+    {
+      "id": "ajroumiya.r03.revue-9#6",
+      "type": "spot",
+      "instruction": "Touche le nom interpellé.",
+      "instructionAr": "عَيِّنِ الْمُنَادَى.",
+      "words": ["أَيْ", "عُمَرُ", "اقْرَأْ"],
+      "answers": [1],
+      "fr": "ʿUmar, lis !",
+      "explain": "{ar|أَيْ} est la particule d'appel (pour le proche) ; {ar|عُمَرُ} est le nom interpellé."
+    },
+    {
+      "id": "ajroumiya.r03.revue-9#7",
+      "type": "question",
+      "prompt": { "fr": "Sur quoi est construit {ar|زَيْدَانِ} dans {ar|يَا زَيْدَانِ} ?" },
+      "choices": [ { "fr": "l'alif" }, { "fr": "la damma" }, { "fr": "le yā'" } ],
+      "answer": 0,
+      "explain": "Le duel a son nominatif par l'alif : le nom interpellé est construit sur l'alif."
+    },
+    {
+      "id": "ajroumiya.r03.revue-9#8",
+      "type": "question",
+      "prompt": { "fr": "Quelle sorte de nom interpellé est {ar|مُسْلِمًا} dans {ar|يَا مُسْلِمًا أَطِعْ رَبَّكَ} ?" },
+      "choices": [
+        { "fr": "l'indéfini non visé" },
+        { "fr": "l'indéfini visé" },
+        { "fr": "le nom propre simple" },
+        { "fr": "l'annexé" }
+      ],
+      "answer": 0,
+      "explain": "On n'appelle personne de précis : c'est l'indéfini non visé, à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.r03.revue-9#9",
+      "type": "true_false",
+      "statement": { "fr": "On dit {ar|يَا الطَّالِبَةُ} pour appeler une étudiante." },
+      "answer": false,
+      "explain": "Non : l'article n'entre pas sur le nom interpellé. On dit {ar|يَا أَيَّتُهَا الطَّالِبَةُ}."
+    },
+    {
+      "id": "ajroumiya.r03.revue-9#10",
+      "type": "order",
+      "fr": "Ô étudiant, applique-toi !",
+      "answers": [["يَا", "طَالِبَ", "عِلْمٍ", "اجْتَهِدْ"], ["اجْتَهِدْ", "يَا", "طَالِبَ", "عِلْمٍ"]],
+      "punctuation": "!",
+      "explain": "La particule, le nom annexé, son complément d'annexion, puis l'ordre."
+    },
+    {
+      "id": "ajroumiya.r03.revue-9#11",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "يَا {0} تَعَلَّمْ.",
+      "answers": ["زَيْدُ"],
+      "fr": "Ô Zayd, apprends !",
+      "explain": "Nom propre simple interpellé : la damma, sans tanwin."
+    }
+  ]
+}
