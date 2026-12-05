@@ -1,0 +1,199 @@
+{
+  "id": "ajroumiya.r03.revue-1",
+  "type": "review",
+  "title": "Le complément d'objet : rappel",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.r03.revue-1#1",
+      "type": "tip",
+      "title": "Les quinze mots à l'accusatif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au chapitre 20, tu as vu que le livre compte quinze sortes de mots à l'accusatif, puis tu as étudié la première : le complément d'objet."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْمَنْصُوبَاتُ خَمْسَةَ عَشَرَ، وَهِيَ: الْمَفْعُولُ بِهِ، وَالْمَصْدَرُ، وَظَرْفُ الزَّمَانِ، وَظَرْفُ الْمَكَانِ، وَالْحَالُ، وَالتَّمْيِيزُ، وَالْمُسْتَثْنَى، وَاسْمُ لَا، وَالْمُنَادَى، وَالْمَفْعُولُ مِنْ أَجْلِهِ، وَالْمَفْعُولُ مَعَهُ، وَخَبَرُ كَانَ وَأَخَوَاتِهَا، وَاسْمُ إِنَّ وَأَخَوَاتِهَا. وَالتَّابِعُ لِلْمَنْصُوبِ، وَهُوَ أَرْبَعَةُ أَشْيَاءَ: النَّعْتُ، وَالْعَطْفُ، وَالتَّوْكِيدُ، وَالْبَدَلُ.",
+          "fr": "Les mots à l'accusatif sont au nombre de quinze. Ce sont : le complément d'objet, le nom d'action, l'adverbe de temps, l'adverbe de lieu, l'état, la précision, le mot exclu, le nom de {ar|لَا}, le mot qu'on appelle, le complément de cause, le complément d'accompagnement, le prédicat de {ar|كَانَ} et de ses sœurs, et le nom de {ar|إِنَّ} et de ses sœurs. Puis ce qui suit un mot à l'accusatif, qui est de quatre sortes : l'adjectif, la coordination, la confirmation et le substitutif."
+        },
+        {
+          "type": "rappel",
+          "ar": "بَابُ الْمَفْعُولِ بِهِ: وَهُوَ الِاسْمُ الْمَنْصُوبُ الَّذِي يَقَعُ بِهِ الْفِعْلُ، نَحْوُ: ضَرَبْتُ زَيْدًا، وَرَكِبْتُ الْفَرَسَ.",
+          "fr": "Le chapitre du complément d'objet : c'est le nom à l'accusatif sur lequel tombe l'action du verbe, par exemple : « J'ai frappé Zayd » et « J'ai monté le cheval »."
+        },
+        {
+          "type": "table",
+          "header": ["Les cases", "Les mots"],
+          "rows": [
+            [
+              "onze cases de mots",
+              "le complément absolu, le complément d'objet, l'adverbe de temps et de lieu, le complément de cause, le complément d'accompagnement, l'état, la précision, le mot exclu, le nom de {ar|لَا}, le mot qu'on appelle, le prédicat de {ar|كَانَ} et le nom de {ar|إِنَّ} (une seule case)"
+            ],
+            ["quatre cases de suiveurs", "l'adjectif, la confirmation, la coordination, le substitutif"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.r03.revue-1#2",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la définition du complément d'objet ?" },
+      "choices": [
+        { "fr": "le nom à l'accusatif sur lequel tombe l'action du verbe" },
+        { "fr": "le nom au nominatif qui fait l'action du verbe" },
+        { "fr": "le nom au génitif après une préposition" },
+        { "fr": "le nom d'action qui renforce le verbe" }
+      ],
+      "answer": 0,
+      "explain": "Le complément d'objet est le nom à l'accusatif, ou à la place de l'accusatif, sur lequel l'action du verbe est tombée."
+    },
+    {
+      "id": "ajroumiya.r03.revue-1#3",
+      "type": "sort",
+      "categories": [ { "fr": "la fatha" }, { "fr": "le yā'" }, { "fr": "la kasra" } ],
+      "cards": [
+        { "ar": "ضَرَبَ زَيْدٌ يَاسِرًا", "category": 0 },
+        { "ar": "قَرَأْتُ الْكِتَابَ", "category": 0 },
+        { "ar": "أَكْرَمْتُ الْمُسْلِمِينَ", "category": 1 },
+        { "ar": "أَكْرَمْتُ الْأُسْتَاذَيْنِ", "category": 1 },
+        { "ar": "أَكْرَمْتُ الْمُسْلِمَاتِ", "category": 2 },
+        { "ar": "أَكْرَمْتُ الطَّالِبَاتِ", "category": 2 }
+      ],
+      "instruction": "Quelle est la marque de l'accusatif du complément d'objet ?",
+      "instructionAr": "مَا عَلَامَةُ نَصْبِ الْمَفْعُولِ بِهِ؟",
+      "explain": "Le nom au singulier et le pluriel brisé prennent la fatha ; le duel et le pluriel masculin sain, le yā' ; le pluriel féminin sain, la kasra."
+    },
+    {
+      "id": "ajroumiya.r03.revue-1#4",
+      "type": "analysis",
+      "words": ["أَكْرَمْتُ", "الْأُسْتَاذَيْنِ"],
+      "fr": "J'ai honoré les deux professeurs.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْيَاءُ", "fr": "le yā'" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْأَلِفُ", "fr": "l'alif" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْأُسْتَاذَيْنِ} : complément d'objet, à l'accusatif ; la marque de son accusatif est le yā', à la place de la fatha, parce que c'est un duel."
+        }
+      ],
+      "explain": "Le duel à l'accusatif prend le yā' à la place de la fatha."
+    },
+    {
+      "id": "ajroumiya.r03.revue-1#5",
+      "type": "spot",
+      "instruction": "Touche les deux compléments d'objet.",
+      "instructionAr": "عَيِّنِ الْمَفْعُولَيْنِ.",
+      "words": ["أَعْطَى", "الْأُسْتَاذُ", "الطَّالِبَ", "كِتَابًا"],
+      "answers": [2, 3],
+      "fr": "Le professeur a donné un livre à l'étudiant.",
+      "explain": "{ar|الطَّالِبَ} (celui qui reçoit) et {ar|كِتَابًا} (ce qu'on donne) sont à l'accusatif. {ar|الْأُسْتَاذُ} est le sujet."
+    },
+    {
+      "id": "ajroumiya.r03.revue-1#6",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|أَكْرَمَ الْأُسْتَاذُ الطَّالِبَ}, le mot {ar|الْأُسْتَاذُ} est le complément d'objet." },
+      "answer": false,
+      "explain": "{ar|الْأُسْتَاذُ} fait l'action : c'est le sujet, au nominatif. Le complément d'objet est {ar|الطَّالِبَ}."
+    },
+    {
+      "id": "ajroumiya.r03.revue-1#7",
+      "type": "analysis",
+      "words": ["أَكْرَمْتُ", "الْمُسْلِمَاتِ"],
+      "fr": "J'ai honoré les musulmanes.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْيَاءُ", "fr": "le yā'" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْمُسْلِمَاتِ} : complément d'objet, à l'accusatif ; la marque de son accusatif est la kasra, à la place de la fatha, parce que c'est un pluriel féminin sain."
+        }
+      ],
+      "explain": "Le pluriel féminin sain à l'accusatif prend la kasra à la place de la fatha."
+    },
+    {
+      "id": "ajroumiya.r03.revue-1#8",
+      "type": "order",
+      "fr": "L'étudiant a honoré le professeur.",
+      "answers": [["أَكْرَمَ", "الطَّالِبُ", "الْأُسْتَاذَ"], ["الطَّالِبُ", "أَكْرَمَ", "الْأُسْتَاذَ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le sujet, puis le complément d'objet."
+    },
+    {
+      "id": "ajroumiya.r03.revue-1#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai honoré les deux professeurs.",
+      "answers": ["أَكْرَمْتُ الْأُسْتَاذَيْنِ", "أَكْرَمْتُ الْمُدَرِّسَيْنِ"],
+      "explain": "Le complément d'objet est un duel à l'accusatif : {ar|الْأُسْتَاذَيْنِ}, avec le yā'."
+    }
+  ]
+}

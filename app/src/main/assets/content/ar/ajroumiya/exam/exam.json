@@ -1,0 +1,1004 @@
+{
+  "id": "ajroumiya.exam.exam",
+  "type": "exam",
+  "title": "Le grand défi d'Al-Ajroumiya",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.exam.exam#1",
+      "type": "question",
+      "prompt": { "ar": "أَيُّ هٰذِهِ الْأَلْفَاظِ كَلَامٌ؟" },
+      "hint": "Laquelle de ces expressions est un énoncé ({ar|كَلَامٌ}) ?",
+      "choices": [ { "ar": "زَيْدٌ قَائِمٌ" }, { "ar": "كِتَابُ زَيْدٍ" }, { "ar": "الْعَالِمُ الْمُجْتَهِدُ" } ],
+      "answer": 0,
+      "points": 1,
+      "explain": "{ar|زَيْدٌ قَائِمٌ} est prononcé, composé, utile (il dit quelque chose de complet) et conforme à l'arabe. {ar|كِتَابُ زَيْدٍ} et {ar|الْعَالِمُ الْمُجْتَهِدُ} sont composés, mais on attend la suite : il leur manque l'utilité."
+    },
+    {
+      "id": "ajroumiya.exam.exam#2",
+      "type": "question",
+      "prompt": { "ar": "كِتَابُ زَيْدٍ: أَيُّ شَرْطٍ مَفْقُودٌ؟" },
+      "hint": "Dans {ar|كِتَابُ زَيْدٍ}, quelle condition de l'énoncé manque ?",
+      "choices": [ { "ar": "اللَّفْظُ" }, { "ar": "الْمُرَكَّبُ" }, { "ar": "الْمُفِيدُ" }, { "ar": "بِالْوَضْعِ" } ],
+      "answer": 2,
+      "points": 1,
+      "explain": "{ar|كِتَابُ زَيْدٍ} est prononcé, composé et arabe, mais il n'est pas utile : il ne donne pas un sens complet."
+    },
+    {
+      "id": "ajroumiya.exam.exam#3",
+      "type": "question",
+      "prompt": { "ar": "مَا دَلَّ عَلَى مَعْنًى فِي نَفْسِهِ مُقْتَرِنًا بِزَمَانٍ: مَا هُوَ؟" },
+      "hint": "« Ce qui indique un sens en lui-même, en étant lié à un temps » : qu'est-ce que c'est ?",
+      "choices": [ { "ar": "اِسْمٌ" }, { "ar": "فِعْلٌ" }, { "ar": "حَرْفٌ" } ],
+      "answer": 1,
+      "points": 1,
+      "explain": "C'est la définition du verbe : il porte un sens en lui-même et il est lié à un temps. Le nom n'est pas lié à un temps ; la particule n'a de sens que dans un autre mot."
+    },
+    {
+      "id": "ajroumiya.exam.exam#4",
+      "type": "question",
+      "prompt": { "ar": "اُكْتُبْ: مَا نَوْعُ هٰذَا الْفِعْلِ؟" },
+      "hint": "Quel est le temps de ce verbe, {ar|اُكْتُبْ} ?",
+      "choices": [ { "ar": "الْمَاضِي" }, { "ar": "الْمُضَارِعُ" }, { "ar": "الْأَمْرُ" } ],
+      "answer": 2,
+      "points": 1,
+      "explain": "{ar|اُكْتُبْ} demande que l'action ait lieu après le moment où l'on parle : c'est l'impératif, {ar|الْأَمْرُ}."
+    },
+    {
+      "id": "ajroumiya.exam.exam#5",
+      "type": "question",
+      "prompt": { "ar": "كَمْ عَلَامَةً لِلِاسْمِ؟" },
+      "hint": "Combien de signes du nom le professeur compte-t-il ?",
+      "choices": [ { "ar": "ثَلَاثٌ" }, { "ar": "خَمْسٌ" }, { "ar": "سَبْعٌ" } ],
+      "answer": 1,
+      "points": 1,
+      "explain": "Cinq : le génitif, le tanwin, l'article {ar|الْ}, les prépositions (avec les lettres du serment) et l'attribution ({ar|الْإِسْنَادُ})."
+    },
+    {
+      "id": "ajroumiya.exam.exam#6",
+      "type": "multi",
+      "prompt": { "ar": "مَا عَلَامَاتُ الْفِعْلِ؟" },
+      "hint": "Quels sont les signes du verbe ?",
+      "choices": [ { "ar": "قَدْ" }, { "ar": "سَوْفَ" }, { "ar": "السِّينُ" }, { "ar": "فِي" }, { "ar": "رُبَّ" } ],
+      "answers": [0, 1, 2],
+      "points": 2,
+      "explain": "Le verbe se reconnaît à {ar|قَدْ}, au {ar|سَ}, à {ar|سَوْفَ} et au tā' du féminin sans voyelle. {ar|فِي} et {ar|رُبَّ} sont des prépositions : ce sont des signes du nom."
+    },
+    {
+      "id": "ajroumiya.exam.exam#7",
+      "type": "question",
+      "prompt": { "ar": "مَا الْإِعْرَابُ؟" },
+      "hint": "Qu'est-ce que l'iʿrāb ?",
+      "choices": [
+        {
+          "ar": "تَغْيِيرُ أَوَاخِرِ الْكَلِمِ لِاخْتِلَافِ الْعَوَامِلِ الدَّاخِلَةِ عَلَيْهَا لَفْظًا أَوْ تَقْدِيرًا"
+        },
+        {
+          "ar": "تَغْيِيرُ أَوَائِلِ الْكَلِمِ لِاخْتِلَافِ الْعَوَامِلِ الدَّاخِلَةِ عَلَيْهَا لَفْظًا أَوْ تَقْدِيرًا"
+        },
+        {
+          "ar": "تَغْيِيرُ مَعَانِي الْكَلِمِ لِاخْتِلَافِ الْعَوَامِلِ الدَّاخِلَةِ عَلَيْهَا لَفْظًا أَوْ تَقْدِيرًا"
+        }
+      ],
+      "answer": 0,
+      "points": 1,
+      "explain": "L'iʿrāb est le changement de la fin des mots selon les agents qui entrent sur eux, de façon prononcée ou sous-entendue. Ce n'est ni le début des mots ni leur sens qui change : c'est leur fin."
+    },
+    {
+      "id": "ajroumiya.exam.exam#8",
+      "type": "question",
+      "prompt": { "ar": "كَمْ قِسْمًا لِلْإِعْرَابِ؟" },
+      "hint": "Combien y a-t-il de sortes d'iʿrāb ?",
+      "choices": [ { "ar": "اثْنَانِ" }, { "ar": "ثَلَاثَةٌ" }, { "ar": "أَرْبَعَةٌ" } ],
+      "answer": 2,
+      "points": 1,
+      "explain": "Le livre compte quatre sortes d'iʿrāb : trois pour les noms, trois pour les verbes, deux d'entre elles étant communes aux deux."
+    },
+    {
+      "id": "ajroumiya.exam.exam#9",
+      "type": "multi",
+      "prompt": { "ar": "مَا أَقْسَامُ الْإِعْرَابِ لِلْأَسْمَاءِ؟" },
+      "hint": "Quels cas existent pour les noms ?",
+      "choices": [ { "ar": "الرَّفْعُ" }, { "ar": "النَّصْبُ" }, { "ar": "الْخَفْضُ" }, { "ar": "الْجَزْمُ" } ],
+      "answers": [0, 1, 2],
+      "points": 2,
+      "explain": "Les noms ont le nominatif, l'accusatif et le génitif. Le jussif est réservé aux verbes."
+    },
+    {
+      "id": "ajroumiya.exam.exam#10",
+      "type": "question",
+      "prompt": { "ar": "جَاءَ الْقَاضِي: لِمَاذَا لَا تَظْهَرُ الضَّمَّةُ؟" },
+      "hint": "Dans {ar|جَاءَ الْقَاضِي}, pourquoi la damma n'apparaît-elle pas ?",
+      "choices": [ { "ar": "التَّعَذُّرُ" }, { "ar": "الثِّقَلُ" }, { "ar": "الْمُنَاسَبَةُ" } ],
+      "answer": 1,
+      "points": 1,
+      "explain": "La damma devrait être portée par le yā' final (précédé d'une kasra) : elle est lourde à prononcer sur ce yā'. C'est {ar|الثِّقَلُ}. L'impossibilité ({ar|التَّعَذُّرُ}) concerne les noms qui finissent par un alif, comme {ar|مُوسَى}."
+    },
+    {
+      "id": "ajroumiya.exam.exam#11",
+      "type": "question",
+      "prompt": { "ar": "هٰذَا كِتَابِي: لِمَاذَا لَا تَظْهَرُ الضَّمَّةُ؟" },
+      "hint": "Dans {ar|هٰذَا كِتَابِي}, pourquoi la voyelle d'iʿrāb n'apparaît-elle pas ?",
+      "choices": [ { "ar": "التَّعَذُّرُ" }, { "ar": "الثِّقَلُ" }, { "ar": "الْمُنَاسَبَةُ" } ],
+      "answer": 2,
+      "points": 1,
+      "explain": "La lettre avant le yā' de « mon » porte déjà une kasra, qui convient à ce yā' : la voyelle d'iʿrāb cède la place. C'est {ar|الْمُنَاسَبَةُ}."
+    },
+    {
+      "id": "ajroumiya.exam.exam#12",
+      "type": "question",
+      "prompt": { "ar": "مَا الْبِنَاءُ؟" },
+      "hint": "Qu'est-ce que le bināʾ ?",
+      "choices": [
+        { "ar": "لُزُومُ آخِرِ الْكَلِمَةِ حَالَةً وَاحِدَةً" },
+        { "ar": "تَغْيِيرُ آخِرِ الْكَلِمَةِ بِتَغَيُّرِ الْعَامِلِ" },
+        { "ar": "حَذْفُ آخِرِ الْكَلِمَةِ" }
+      ],
+      "answer": 0,
+      "points": 1,
+      "explain": "Le bināʾ est le fait que la fin du mot reste dans un seul état, quel que soit l'agent. Le changement de la fin selon l'agent, c'est l'iʿrāb."
+    },
+    {
+      "id": "ajroumiya.exam.exam#13",
+      "type": "question",
+      "prompt": { "ar": "أَيُّ هٰذِهِ الْكَلِمَاتِ مَبْنِيَّةٌ؟" },
+      "hint": "Lequel de ces mots est invariable ?",
+      "choices": [ { "ar": "زَيْدٌ" }, { "ar": "كِتَابٌ" }, { "ar": "هٰذَا" } ],
+      "answer": 2,
+      "points": 1,
+      "explain": "{ar|هٰذَا} reste toujours le même, que la phrase le demande au nominatif, à l'accusatif ou au génitif."
+    },
+    {
+      "id": "ajroumiya.exam.exam#14",
+      "type": "question",
+      "prompt": { "ar": "فِي كَمْ مَوْضِعٍ تَكُونُ الضَّمَّةُ عَلَامَةً لِلرَّفْعِ؟" },
+      "hint": "Dans combien d'endroits la damma est-elle la marque du nominatif ?",
+      "choices": [ { "ar": "فِي مَوْضِعَيْنِ" }, { "ar": "فِي أَرْبَعَةِ مَوَاضِعَ" }, { "ar": "فِي سَبْعَةِ مَوَاضِعَ" } ],
+      "answer": 1,
+      "points": 1,
+      "explain": "Le livre donne quatre endroits : trois pour des noms et un pour le verbe au présent."
+    },
+    {
+      "id": "ajroumiya.exam.exam#15",
+      "type": "multi",
+      "prompt": { "ar": "أَيْنَ تَكُونُ الضَّمَّةُ عَلَامَةً لِلرَّفْعِ؟" },
+      "hint": "Où la damma est-elle la marque du nominatif ?",
+      "choices": [
+        { "ar": "الِاسْمُ الْمُفْرَدُ" },
+        { "ar": "جَمْعُ التَّكْسِيرِ" },
+        { "ar": "جَمْعُ الْمُؤَنَّثِ السَّالِمِ" },
+        { "ar": "الْمُثَنَّى" },
+        { "ar": "جَمْعُ الْمُذَكَّرِ السَّالِمِ" }
+      ],
+      "answers": [0, 1, 2],
+      "points": 2,
+      "explain": "La damma est la marque du nominatif pour le nom au singulier, le pluriel brisé et le pluriel féminin sain. Le duel prend l'alif et le pluriel masculin sain le wāw."
+    },
+    {
+      "id": "ajroumiya.exam.exam#16",
+      "type": "question",
+      "prompt": { "ar": "فِي كَمْ مَوْضِعٍ تَكُونُ الْوَاوُ عَلَامَةً لِلرَّفْعِ؟" },
+      "hint": "Dans combien d'endroits le wāw est-il la marque du nominatif ?",
+      "choices": [ { "ar": "فِي مَوْضِعَيْنِ" }, { "ar": "فِي مَوْضِعٍ وَاحِدٍ" }, { "ar": "فِي أَرْبَعَةِ مَوَاضِعَ" } ],
+      "answer": 0,
+      "points": 1,
+      "explain": "Deux : le pluriel masculin sain ({ar|مُسْلِمُونَ}) et les cinq noms ({ar|أَبُوكَ})."
+    },
+    {
+      "id": "ajroumiya.exam.exam#17",
+      "type": "question",
+      "prompt": { "ar": "جَاءَتِ الطَّالِبَتَانِ: مَا عَلَامَةُ رَفْعِ الْفَاعِلِ؟" },
+      "hint": "Dans {ar|جَاءَتِ الطَّالِبَتَانِ}, quelle est la marque du nominatif du sujet ?",
+      "choices": [ { "ar": "الْأَلِفُ" }, { "ar": "الْوَاوُ" }, { "ar": "النُّونُ" }, { "ar": "الضَّمَّةُ" } ],
+      "answer": 0,
+      "points": 1,
+      "explain": "{ar|الطَّالِبَتَانِ} est un duel : l'alif est sa marque du nominatif. Le nūn qui suit n'est pas une marque d'iʿrāb."
+    },
+    {
+      "id": "ajroumiya.exam.exam#18",
+      "type": "question",
+      "prompt": { "ar": "الطُّلَّابُ يَكْتُبُونَ: مَا عَلَامَةُ رَفْعِ الْفِعْلِ؟" },
+      "hint": "Dans {ar|الطُّلَّابُ يَكْتُبُونَ}, quelle est la marque du nominatif du verbe ?",
+      "choices": [ { "ar": "النُّونُ" }, { "ar": "الْوَاوُ" }, { "ar": "الضَّمَّةُ" } ],
+      "answer": 0,
+      "points": 1,
+      "explain": "{ar|يَكْتُبُونَ} est l'un des cinq verbes : sa marque du nominatif est le nūn. Le wāw est le pronom « ils » (le sujet), pas une marque d'iʿrāb."
+    },
+    {
+      "id": "ajroumiya.exam.exam#19",
+      "type": "multi",
+      "prompt": { "ar": "مَا الْأَسْمَاءُ الْخَمْسَةُ؟" },
+      "hint": "Quels sont les cinq noms ?",
+      "choices": [
+        { "ar": "أَبُوكَ" },
+        { "ar": "أَخُوكَ" },
+        { "ar": "حَمُوكَ" },
+        { "ar": "فُوكَ" },
+        { "ar": "ذُو مَالٍ" },
+        { "ar": "عَمُّكَ" },
+        { "ar": "اِبْنُكَ" }
+      ],
+      "answers": [0, 1, 2, 3, 4],
+      "points": 3,
+      "explain": "Les cinq noms du livre sont {ar|أَبُوكَ}, {ar|أَخُوكَ}, {ar|حَمُوكَ}, {ar|فُوكَ} et {ar|ذُو مَالٍ}. {ar|عَمُّكَ} et {ar|اِبْنُكَ} n'en font pas partie."
+    },
+    {
+      "id": "ajroumiya.exam.exam#20",
+      "type": "question",
+      "prompt": { "ar": "جَاءَ أَخِي: لِمَاذَا لَا يَأْخُذُ أَخِي الْوَاوَ؟" },
+      "hint": "Dans {ar|جَاءَ أَخِي}, pourquoi {ar|أَخِي} ne prend-il pas le wāw ?",
+      "choices": [
+        { "ar": "لِأَنَّهُ مُضَافٌ إِلَى يَاءِ الْمُتَكَلِّمِ" },
+        { "ar": "لِأَنَّهُ مُثَنًّى" },
+        { "ar": "لِأَنَّهُ جَمْعُ تَكْسِيرٍ" }
+      ],
+      "answer": 0,
+      "points": 1,
+      "explain": "Pour prendre le wāw, le nom doit être annexé à autre chose que le yā' de « mon ». Ici il est annexé à ce yā' : sa voyelle est sous-entendue."
+    },
+    {
+      "id": "ajroumiya.exam.exam#21",
+      "type": "question",
+      "prompt": { "ar": "أَيُّ هٰذِهِ الْأَفْعَالِ مِنَ الْأَفْعَالِ الْخَمْسَةِ؟" },
+      "hint": "Lequel de ces verbes est l'un des cinq verbes ?",
+      "choices": [ { "ar": "تَكْتُبِينَ" }, { "ar": "يَكْتُبْنَ" }, { "ar": "يَكْتُبُ" }, { "ar": "أَكْتُبُ" } ],
+      "answer": 0,
+      "points": 1,
+      "explain": "{ar|تَكْتُبِينَ} porte le yā' de celle à qui l'on parle. {ar|يَكْتُبْنَ} n'est pas l'un d'eux : il est invariable."
+    },
+    {
+      "id": "ajroumiya.exam.exam#22",
+      "type": "question",
+      "prompt": { "ar": "لِمَاذَا لَيْسَ يَكْتُبْنَ مِنَ الْأَفْعَالِ الْخَمْسَةِ؟" },
+      "hint": "Pourquoi {ar|يَكْتُبْنَ} n'est-il pas l'un des cinq verbes ?",
+      "choices": [
+        { "ar": "لِأَنَّ نُونَهُ ضَمِيرُ النِّسْوَةِ" },
+        { "ar": "لِأَنَّهُ مَاضٍ" },
+        { "ar": "لِأَنَّهُ مُثَنًّى" }
+      ],
+      "answer": 0,
+      "points": 1,
+      "explain": "Son nūn est le pronom des femmes, pas la marque du nominatif : le verbe est invariable."
+    },
+    {
+      "id": "ajroumiya.exam.exam#23",
+      "type": "question",
+      "prompt": { "ar": "كَمْ عَلَامَةً لِلنَّصْبِ؟" },
+      "hint": "Combien de marques l'accusatif a-t-il ?",
+      "choices": [ { "ar": "ثَلَاثٌ" }, { "ar": "خَمْسٌ" }, { "ar": "سَبْعٌ" } ],
+      "answer": 1,
+      "points": 1,
+      "explain": "Cinq : la fatha, l'alif, la kasra, le yā' et la suppression du nūn."
+    },
+    {
+      "id": "ajroumiya.exam.exam#24",
+      "type": "question",
+      "prompt": { "ar": "رَأَيْتُ أَبَاكَ: مَا عَلَامَةُ نَصْبِ أَبَاكَ؟" },
+      "hint": "Dans {ar|رَأَيْتُ أَبَاكَ}, quelle est la marque de l'accusatif de {ar|أَبَاكَ} ?",
+      "choices": [ { "ar": "الْأَلِفُ" }, { "ar": "الْفَتْحَةُ" }, { "ar": "الْيَاءُ" } ],
+      "answer": 0,
+      "points": 1,
+      "explain": "{ar|أَبَاكَ} est l'un des cinq noms : l'alif est sa marque de l'accusatif."
+    },
+    {
+      "id": "ajroumiya.exam.exam#25",
+      "type": "question",
+      "prompt": { "ar": "رَأَيْتُ الطَّالِبَيْنِ: مَا عَلَامَةُ نَصْبِ الطَّالِبَيْنِ؟" },
+      "hint": "Dans {ar|رَأَيْتُ الطَّالِبَيْنِ}, quelle est la marque de l'accusatif ?",
+      "choices": [ { "ar": "الْيَاءُ" }, { "ar": "الْأَلِفُ" }, { "ar": "الْفَتْحَةُ" }, { "ar": "الْكَسْرَةُ" } ],
+      "answer": 0,
+      "points": 1,
+      "explain": "{ar|الطَّالِبَيْنِ} est un duel : le yā' est sa marque de l'accusatif (et du génitif)."
+    },
+    {
+      "id": "ajroumiya.exam.exam#26",
+      "type": "question",
+      "prompt": { "ar": "لَنْ يَكْتُبُوا: مَا عَلَامَةُ نَصْبِ الْفِعْلِ؟" },
+      "hint": "Dans {ar|لَنْ يَكْتُبُوا}, quelle est la marque de l'accusatif du verbe ?",
+      "choices": [ { "ar": "حَذْفُ النُّونِ" }, { "ar": "الْفَتْحَةُ" }, { "ar": "الْأَلِفُ" } ],
+      "answer": 0,
+      "points": 1,
+      "explain": "{ar|يَكْتُبُونَ} est l'un des cinq verbes : après {ar|لَنْ}, il perd son nūn."
+    },
+    {
+      "id": "ajroumiya.exam.exam#27",
+      "type": "multi",
+      "prompt": { "ar": "أَيْنَ تَكُونُ الْيَاءُ عَلَامَةً لِلنَّصْبِ؟" },
+      "hint": "Où le yā' est-il la marque de l'accusatif ?",
+      "choices": [
+        { "ar": "التَّثْنِيَةُ" },
+        { "ar": "جَمْعُ الْمُذَكَّرِ السَّالِمِ" },
+        { "ar": "الْأَسْمَاءُ الْخَمْسَةُ" },
+        { "ar": "جَمْعُ الْمُؤَنَّثِ السَّالِمِ" }
+      ],
+      "answers": [0, 1],
+      "points": 2,
+      "explain": "Le yā' est la marque de l'accusatif du duel et du pluriel masculin sain. Les cinq noms prennent l'alif et le pluriel féminin sain la kasra."
+    },
+    {
+      "id": "ajroumiya.exam.exam#28",
+      "type": "question",
+      "prompt": { "ar": "أَيُّ جُمْلَةٍ صَحِيحَةٌ؟" },
+      "hint": "Laquelle de ces phrases est juste ? (Certes, les musulmans sont dans la mosquée.)",
+      "choices": [
+        { "ar": "إِنَّ الْمُسْلِمِينَ فِي الْمَسْجِدِ" },
+        { "ar": "إِنَّ الْمُسْلِمُونَ فِي الْمَسْجِدِ" },
+        { "ar": "إِنَّ الْمُسْلِمَانِ فِي الْمَسْجِدِ" }
+      ],
+      "answer": 0,
+      "points": 1,
+      "explain": "Après {ar|إِنَّ}, le nom est à l'accusatif : le pluriel masculin sain prend le yā', {ar|الْمُسْلِمِينَ}."
+    },
+    {
+      "id": "ajroumiya.exam.exam#29",
+      "type": "question",
+      "prompt": { "ar": "فِي كَمْ مَوْضِعٍ تَكُونُ الْكَسْرَةُ عَلَامَةً لِلْخَفْضِ؟" },
+      "hint": "Dans combien d'endroits la kasra est-elle la marque du génitif ?",
+      "choices": [ { "ar": "فِي مَوْضِعَيْنِ" }, { "ar": "فِي ثَلَاثَةِ مَوَاضِعَ" }, { "ar": "فِي أَرْبَعَةِ مَوَاضِعَ" } ],
+      "answer": 1,
+      "points": 1,
+      "explain": "Trois : le nom au singulier qui prend le tanwin, le pluriel brisé qui prend le tanwin et le pluriel féminin sain."
+    },
+    {
+      "id": "ajroumiya.exam.exam#30",
+      "type": "question",
+      "prompt": { "ar": "مَرَرْتُ بِمَسَاجِدَ: مَا عَلَامَةُ خَفْضِ مَسَاجِدَ؟" },
+      "hint": "Dans {ar|مَرَرْتُ بِمَسَاجِدَ}, quelle est la marque du génitif de {ar|مَسَاجِدَ} ?",
+      "choices": [ { "ar": "الْفَتْحَةُ" }, { "ar": "الْكَسْرَةُ" }, { "ar": "الْيَاءُ" } ],
+      "answer": 0,
+      "points": 1,
+      "explain": "{ar|مَسَاجِدَ} est un pluriel brisé qui ne prend pas le tanwin : au génitif, sans article ni annexion, il prend la fatha."
+    },
+    {
+      "id": "ajroumiya.exam.exam#31",
+      "type": "question",
+      "prompt": { "ar": "أَيُّ هٰذِهِ الْأَسْمَاءِ يُخْفَضُ بِالْفَتْحَةِ؟" },
+      "hint": "Lequel de ces noms est mis au génitif par la fatha (sans article ni annexion) ?",
+      "choices": [ { "ar": "أَحْمَدُ" }, { "ar": "مُحَمَّدٌ" }, { "ar": "عَلِيٌّ" } ],
+      "answer": 0,
+      "points": 1,
+      "explain": "{ar|أَحْمَدُ} est un nom propre qui a le modèle d'un verbe : il ne prend pas le tanwin. {ar|مُحَمَّدٌ} et {ar|عَلِيٌّ} prennent la kasra."
+    },
+    {
+      "id": "ajroumiya.exam.exam#32",
+      "type": "question",
+      "prompt": { "ar": "كَمْ نَوْعًا مِنَ التَّنْوِينِ؟" },
+      "hint": "Combien de sortes de tanwin le professeur distingue-t-il ?",
+      "choices": [ { "ar": "ثَلَاثَةٌ" }, { "ar": "أَرْبَعَةٌ" }, { "ar": "خَمْسَةٌ" } ],
+      "answer": 1,
+      "points": 1,
+      "explain": "Quatre : le tanwin ordinaire ({ar|التَّمْكِينِ}), d'indétermination ({ar|التَّنْكِيرِ}), de contrepartie ({ar|الْمُقَابَلَةِ}) et de compensation ({ar|الْعِوَضِ})."
+    },
+    {
+      "id": "ajroumiya.exam.exam#33",
+      "type": "question",
+      "prompt": { "ar": "مُسْلِمَاتٌ: مَا نَوْعُ تَنْوِينِهِ؟" },
+      "hint": "Quel est le tanwin de {ar|مُسْلِمَاتٌ} ?",
+      "choices": [ { "ar": "تَنْوِينُ التَّمْكِينِ" }, { "ar": "تَنْوِينُ الْمُقَابَلَةِ" }, { "ar": "تَنْوِينُ الْعِوَضِ" } ],
+      "answer": 1,
+      "points": 1,
+      "explain": "Ce tanwin est la contrepartie du nūn du pluriel masculin sain ({ar|مُسْلِمُونَ}) : c'est {ar|تَنْوِينُ الْمُقَابَلَةِ}."
+    },
+    {
+      "id": "ajroumiya.exam.exam#34",
+      "type": "question",
+      "prompt": { "ar": "مَا الْعِلَّتَانِ الْمَعْنَوِيَّتَانِ لِلْمَمْنُوعِ مِنَ الصَّرْفِ؟" },
+      "hint": "Quelles sont les deux raisons de sens du diptote ?",
+      "choices": [
+        { "ar": "الْعَلَمِيَّةُ وَالْوَصْفِيَّةُ" },
+        { "ar": "التَّأْنِيثُ وَالْعُجْمَةُ" },
+        { "ar": "الْعَدْلُ وَالتَّرْكِيبُ" }
+      ],
+      "answer": 0,
+      "points": 1,
+      "explain": "Les deux raisons de sens sont {ar|الْعَلَمِيَّةُ} (le nom propre) et {ar|الْوَصْفِيَّةُ} (l'adjectif). Les autres sont des raisons de forme."
+    },
+    {
+      "id": "ajroumiya.exam.exam#35",
+      "type": "question",
+      "prompt": { "ar": "يَزِيدُ: لِمَاذَا لَا تَنْوِينَ فِيهِ؟" },
+      "hint": "Pourquoi {ar|يَزِيدُ} ne prend-il pas le tanwin ?",
+      "choices": [
+        { "ar": "لِلْعَلَمِيَّةِ وَوَزْنِ الْفِعْلِ" },
+        { "ar": "لِلْوَصْفِيَّةِ وَوَزْنِ الْفِعْلِ" },
+        { "ar": "لِلْعَلَمِيَّةِ وَالتَّأْنِيثِ" }
+      ],
+      "answer": 0,
+      "points": 1,
+      "explain": "C'est un nom propre qui a le modèle d'un verbe ({ar|يَزِيدُ} est aussi un présent) : une raison de sens et une raison de forme."
+    },
+    {
+      "id": "ajroumiya.exam.exam#36",
+      "type": "question",
+      "prompt": { "ar": "مَصَابِيحُ: لِمَاذَا لَا تَنْوِينَ فِيهِ؟" },
+      "hint": "Pourquoi {ar|مَصَابِيحُ} ne prend-il pas le tanwin ?",
+      "choices": [
+        { "ar": "لِأَنَّهُ عَلَى صِيغَةِ مُنْتَهَى الْجُمُوعِ" },
+        { "ar": "لِأَنَّهُ مُثَنًّى" },
+        { "ar": "لِأَنَّهُ جَمْعُ مُؤَنَّثٍ سَالِمٌ" }
+      ],
+      "answer": 0,
+      "points": 1,
+      "explain": "C'est un pluriel brisé de la forme limite ({ar|مَفَاعِيلُ}) : cette forme suffit à elle seule."
+    },
+    {
+      "id": "ajroumiya.exam.exam#37",
+      "type": "question",
+      "prompt": { "ar": "لَمْ يَدْعُ: مَا عَلَامَةُ جَزْمِ الْفِعْلِ؟" },
+      "hint": "Dans {ar|لَمْ يَدْعُ}, quelle est la marque du jussif ?",
+      "choices": [ { "ar": "السُّكُونُ" }, { "ar": "الْحَذْفُ" }, { "ar": "الْفَتْحَةُ" } ],
+      "answer": 1,
+      "points": 1,
+      "explain": "{ar|يَدْعُو} finit par une lettre défectueuse : au jussif, elle est supprimée."
+    },
+    {
+      "id": "ajroumiya.exam.exam#38",
+      "type": "question",
+      "prompt": { "ar": "أَنْتُمْ لَمْ تَكْتُبُوا: مَا عَلَامَةُ جَزْمِ الْفِعْلِ؟" },
+      "hint": "Dans {ar|أَنْتُمْ لَمْ تَكْتُبُوا}, quelle est la marque du jussif ?",
+      "choices": [ { "ar": "حَذْفُ النُّونِ" }, { "ar": "السُّكُونُ" }, { "ar": "الْفَتْحَةُ" } ],
+      "answer": 0,
+      "points": 1,
+      "explain": "{ar|تَكْتُبُونَ} est l'un des cinq verbes : au jussif, il perd son nūn."
+    },
+    {
+      "id": "ajroumiya.exam.exam#39",
+      "type": "multi",
+      "prompt": { "ar": "أَيُّ هٰذِهِ الْأَنْوَاعِ يُعْرَبُ بِالْحُرُوفِ؟" },
+      "hint": "Quelles sortes de mots varient par des lettres (et non par des voyelles) ?",
+      "choices": [
+        { "ar": "الْمُثَنَّى" },
+        { "ar": "جَمْعُ الْمُذَكَّرِ السَّالِمِ" },
+        { "ar": "الْأَسْمَاءُ الْخَمْسَةُ" },
+        { "ar": "الْأَفْعَالُ الْخَمْسَةُ" },
+        { "ar": "جَمْعُ التَّكْسِيرِ" },
+        { "ar": "جَمْعُ الْمُؤَنَّثِ السَّالِمِ" }
+      ],
+      "answers": [0, 1, 2, 3],
+      "points": 3,
+      "explain": "Quatre sortes varient par les lettres : le duel, le pluriel masculin sain, les cinq noms et les cinq verbes. Le pluriel brisé et le pluriel féminin sain varient par les voyelles."
+    },
+    {
+      "id": "ajroumiya.exam.exam#40",
+      "type": "question",
+      "prompt": { "ar": "مَاذَا قَالَ الْمُصَنِّفُ عَنْ آخِرِ الْفِعْلِ الْمَاضِي؟" },
+      "hint": "Que dit l'auteur de la fin du verbe au passé ?",
+      "choices": [ { "ar": "مَفْتُوحُ الْآخِرِ أَبَدًا" }, { "ar": "مَجْزُومٌ أَبَدًا" }, { "ar": "مَرْفُوعٌ أَبَدًا" } ],
+      "answer": 0,
+      "points": 1,
+      "explain": "Le livre dit : {ar|فَالْمَاضِي مَفْتُوحُ الْآخِرِ أَبَدًا}. Pour l'impératif, il dit : {ar|مَجْزُومٌ أَبَدًا}."
+    },
+    {
+      "id": "ajroumiya.exam.exam#41",
+      "type": "multi",
+      "prompt": { "ar": "مَا الْحُرُوفُ الَّتِي يَبْدَأُ بِهَا الْفِعْلُ الْمُضَارِعُ؟" },
+      "hint": "Par quelles lettres commence le verbe au présent ?",
+      "choices": [
+        { "ar": "الْهَمْزَةُ" },
+        { "ar": "النُّونُ" },
+        { "ar": "الْيَاءُ" },
+        { "ar": "التَّاءُ" },
+        { "ar": "الْمِيمُ" },
+        { "ar": "السِّينُ" }
+      ],
+      "answers": [0, 1, 2, 3],
+      "points": 3,
+      "explain": "Le présent commence par l'une des quatre lettres de {ar|أَنَيْتُ} : la hamza, le nūn, le yā' ou le tā'."
+    },
+    {
+      "id": "ajroumiya.exam.exam#42",
+      "type": "question",
+      "prompt": { "ar": "كَمْ نَاصِبًا لِلْفِعْلِ الْمُضَارِعِ فِي الْمَتْنِ؟" },
+      "hint": "Combien d'outils mettent le présent à l'accusatif, selon le livre ?",
+      "choices": [ { "ar": "ثَمَانِيَةٌ" }, { "ar": "عَشَرَةٌ" }, { "ar": "ثَمَانِيَةَ عَشَرَ" } ],
+      "answer": 1,
+      "points": 1,
+      "explain": "Dix, que le professeur range en trois groupes."
+    },
+    {
+      "id": "ajroumiya.exam.exam#43",
+      "type": "multi",
+      "prompt": { "ar": "أَيُّ هٰذِهِ الْحُرُوفِ مِنَ النَّوَاصِبِ الْعَشَرَةِ؟" },
+      "hint": "Lesquels de ces mots font partie des dix outils de l'accusatif du présent du livre ?",
+      "choices": [ { "ar": "لَنْ" }, { "ar": "كَيْ" }, { "ar": "حَتَّى" }, { "ar": "لَمْ" }, { "ar": "إِنْ" } ],
+      "answers": [0, 1, 2],
+      "points": 2,
+      "explain": "{ar|لَنْ}, {ar|كَيْ} et {ar|حَتَّى} font partie des dix outils (avec {ar|حَتَّى}, c'est un {ar|أَنْ} caché qui met le verbe à l'accusatif). {ar|لَمْ} et {ar|إِنْ} mettent le présent au jussif."
+    },
+    {
+      "id": "ajroumiya.exam.exam#44",
+      "type": "question",
+      "prompt": { "ar": "لَمْ: مَاذَا تَفْعَلُ بِالْفِعْلِ؟" },
+      "hint": "Que fait {ar|لَمْ} au verbe au présent ?",
+      "choices": [
+        { "ar": "تَجْزِمُهُ وَتَجْعَلُهُ فِي مَعْنَى الْمَاضِي" },
+        { "ar": "تَنْصِبُهُ وَتَجْعَلُهُ لِلْمُسْتَقْبَلِ" },
+        { "ar": "تَرْفَعُهُ وَتَنْفِي الْمُسْتَقْبَلَ" }
+      ],
+      "answer": 0,
+      "points": 1,
+      "explain": "{ar|لَمْ يَكْتُبْ} : le verbe est au jussif et le sens est celui du passé (« il n'a pas écrit »)."
+    },
+    {
+      "id": "ajroumiya.exam.exam#45",
+      "type": "question",
+      "prompt": { "ar": "أَيُّ أَدَاةٍ تَجْزِمُ فِعْلَيْنِ؟" },
+      "hint": "Lequel de ces outils met deux verbes au jussif ?",
+      "choices": [ { "ar": "إِنْ" }, { "ar": "لَمْ" }, { "ar": "لَامُ الْأَمْرِ" } ],
+      "answer": 0,
+      "points": 1,
+      "explain": "{ar|إِنْ} est un outil de la condition : il met au jussif le verbe de la condition et celui de la réponse. {ar|لَمْ} et le lām de l'ordre ne mettent au jussif qu'un seul verbe."
+    },
+    {
+      "id": "ajroumiya.exam.exam#46",
+      "type": "question",
+      "prompt": { "ar": "إِنْ جَاءَنِي زَيْدٌ: أَيُّ جَوَابٍ يَحْتَاجُ إِلَى الْفَاءِ؟" },
+      "hint": "Après {ar|إِنْ جَاءَنِي زَيْدٌ}, quelle réponse doit être liée par le {ar|فَ} ?",
+      "choices": [ { "ar": "أَنَا لَهُ مُكْرِمٌ" }, { "ar": "أُكْرِمْهُ" }, { "ar": "أَكْرَمْتُهُ" } ],
+      "answer": 0,
+      "points": 1,
+      "explain": "Une réponse qui est une phrase nominale ne peut pas être au jussif : elle est liée par {ar|فَ} ({ar|فَأَنَا لَهُ مُكْرِمٌ}). Un présent au jussif ou un passé simple n'en a pas besoin."
+    },
+    {
+      "id": "ajroumiya.exam.exam#47",
+      "type": "question",
+      "prompt": { "ar": "كَمْ مَرْفُوعًا فِي الْمَتْنِ؟" },
+      "hint": "Combien de sortes de mots au nominatif le livre compte-t-il ?",
+      "choices": [ { "ar": "أَرْبَعَةٌ" }, { "ar": "سَبْعَةٌ" }, { "ar": "خَمْسَةَ عَشَرَ" } ],
+      "answer": 1,
+      "points": 1,
+      "explain": "Sept : le sujet du verbe, le substitut du sujet, le sujet de la phrase nominale, son prédicat, le nom de {ar|كَانَ} et de ses sœurs, le prédicat de {ar|إِنَّ} et de ses sœurs, et les suiveurs du nominatif."
+    },
+    {
+      "id": "ajroumiya.exam.exam#48",
+      "type": "question",
+      "prompt": { "ar": "ضُرِبَ زَيْدٌ: مَا إِعْرَابُ زَيْدٌ؟" },
+      "hint": "Dans {ar|ضُرِبَ زَيْدٌ}, quelle est la fonction de {ar|زَيْدٌ} ?",
+      "choices": [ { "ar": "نَائِبُ الْفَاعِلِ" }, { "ar": "الْفَاعِلُ" }, { "ar": "مَفْعُولٌ بِهِ" } ],
+      "answer": 0,
+      "points": 1,
+      "explain": "Le verbe est au passif : le sujet n'est pas nommé, et {ar|زَيْدٌ}, qui était le complément d'objet, devient le substitut du sujet, au nominatif."
+    },
+    {
+      "id": "ajroumiya.exam.exam#49",
+      "type": "question",
+      "prompt": { "ar": "زَيْدٌ قَائِمٌ: مَا إِعْرَابُ قَائِمٌ؟" },
+      "hint": "Dans {ar|زَيْدٌ قَائِمٌ}, quelle est la fonction de {ar|قَائِمٌ} ?",
+      "choices": [ { "ar": "خَبَرٌ مَرْفُوعٌ" }, { "ar": "مُبْتَدَأٌ مَرْفُوعٌ" }, { "ar": "فَاعِلٌ مَرْفُوعٌ" } ],
+      "answer": 0,
+      "points": 1,
+      "explain": "{ar|زَيْدٌ} est le sujet de la phrase nominale ; {ar|قَائِمٌ} dit quelque chose de lui : c'est le prédicat, au nominatif."
+    },
+    {
+      "id": "ajroumiya.exam.exam#50",
+      "type": "question",
+      "prompt": { "ar": "زَيْدٌ فِي الْبَيْتِ: مَا نَوْعُ الْخَبَرِ؟" },
+      "hint": "Dans {ar|زَيْدٌ فِي الْبَيْتِ}, de quelle sorte est le prédicat ?",
+      "choices": [ { "ar": "شِبْهُ جُمْلَةٍ" }, { "ar": "جُمْلَةٌ فِعْلِيَّةٌ" }, { "ar": "مُفْرَدٌ" } ],
+      "answer": 0,
+      "points": 1,
+      "explain": "{ar|فِي الْبَيْتِ} est une préposition avec son complément : c'est une quasi-phrase ({ar|شِبْهُ جُمْلَةٍ})."
+    },
+    {
+      "id": "ajroumiya.exam.exam#51",
+      "type": "question",
+      "prompt": { "ar": "أَيُّ جُمْلَةٍ فِيهَا مُبْتَدَأٌ نَكِرَةٌ جَائِزٌ؟" },
+      "hint": "Dans laquelle de ces phrases le sujet indéfini est-il permis ?",
+      "choices": [ { "ar": "أَطَالِبٌ فِي الْفَصْلِ؟" }, { "ar": "طَالِبٌ فِي الْفَصْلِ" }, { "ar": "رَجُلٌ فِي الدَّارِ" } ],
+      "answer": 0,
+      "points": 1,
+      "explain": "Un sujet indéfini est permis quand une raison le justifie, par exemple quand il suit une hamza de question : {ar|أَطَالِبٌ فِي الْفَصْلِ؟}."
+    },
+    {
+      "id": "ajroumiya.exam.exam#52",
+      "type": "question",
+      "prompt": { "ar": "كَانَ زَيْدٌ قَائِمًا: مَا إِعْرَابُ قَائِمًا؟" },
+      "hint": "Dans {ar|كَانَ زَيْدٌ قَائِمًا}, quelle est la fonction de {ar|قَائِمًا} ?",
+      "choices": [
+        { "ar": "خَبَرُ كَانَ مَنْصُوبٌ" },
+        { "ar": "اِسْمُ كَانَ مَنْصُوبٌ" },
+        { "ar": "مَفْعُولٌ بِهِ مَنْصُوبٌ" },
+        { "ar": "نَعْتٌ مَنْصُوبٌ" }
+      ],
+      "answer": 0,
+      "points": 1,
+      "explain": "{ar|قَائِمًا} est le prédicat de {ar|كَانَ} : il est à l'accusatif. Ce n'est pas un complément d'objet : {ar|كَانَ} ne décrit pas une action qui tombe sur quelqu'un."
+    },
+    {
+      "id": "ajroumiya.exam.exam#53",
+      "type": "multi",
+      "prompt": { "ar": "أَيُّ هٰذِهِ الْأَفْعَالِ مِنْ أَخَوَاتِ كَانَ؟" },
+      "hint": "Lesquels de ces verbes sont des sœurs de {ar|كَانَ} ?",
+      "choices": [ { "ar": "أَصْبَحَ" }, { "ar": "ظَلَّ" }, { "ar": "بَاتَ" }, { "ar": "ظَنَّ" }, { "ar": "حَسِبَ" } ],
+      "answers": [0, 1, 2],
+      "points": 2,
+      "explain": "{ar|أَصْبَحَ}, {ar|ظَلَّ} et {ar|بَاتَ} sont des sœurs de {ar|كَانَ}. {ar|ظَنَّ} et {ar|حَسِبَ} ont leur propre famille."
+    },
+    {
+      "id": "ajroumiya.exam.exam#54",
+      "type": "question",
+      "prompt": { "ar": "إِنَّ زَيْدًا قَائِمٌ: مَا إِعْرَابُ زَيْدًا؟" },
+      "hint": "Dans {ar|إِنَّ زَيْدًا قَائِمٌ}, quelle est la fonction de {ar|زَيْدًا} ?",
+      "choices": [
+        { "ar": "اِسْمُ إِنَّ مَنْصُوبٌ" },
+        { "ar": "خَبَرُ إِنَّ مَنْصُوبٌ" },
+        { "ar": "مَفْعُولٌ بِهِ مَنْصُوبٌ" }
+      ],
+      "answer": 0,
+      "points": 1,
+      "explain": "{ar|إِنَّ} met le sujet à l'accusatif (c'est son nom) et laisse le prédicat au nominatif."
+    },
+    {
+      "id": "ajroumiya.exam.exam#55",
+      "type": "question",
+      "prompt": { "ar": "كَمْ حَرْفًا مِنْ إِنَّ وَأَخَوَاتِهَا؟" },
+      "hint": "Combien de lettres compte la famille de {ar|إِنَّ} ?",
+      "choices": [ { "ar": "خَمْسَةٌ" }, { "ar": "سِتَّةٌ" }, { "ar": "سَبْعَةٌ" } ],
+      "answer": 1,
+      "points": 1,
+      "explain": "Six : {ar|إِنَّ}, {ar|أَنَّ}, {ar|لَكِنَّ}, {ar|كَأَنَّ}, {ar|لَيْتَ} et {ar|لَعَلَّ}."
+    },
+    {
+      "id": "ajroumiya.exam.exam#56",
+      "type": "question",
+      "prompt": { "ar": "ظَنَنْتُ زَيْدًا قَائِمًا: مَا إِعْرَابُ قَائِمًا؟" },
+      "hint": "Dans {ar|ظَنَنْتُ زَيْدًا قَائِمًا}, quelle est la fonction de {ar|قَائِمًا} ?",
+      "choices": [ { "ar": "مَفْعُولٌ بِهِ ثَانٍ مَنْصُوبٌ" }, { "ar": "حَالٌ مَنْصُوبٌ" }, { "ar": "خَبَرٌ مَرْفُوعٌ" } ],
+      "answer": 0,
+      "points": 1,
+      "explain": "{ar|ظَنَّ} et ses sœurs mettent le sujet et le prédicat à l'accusatif, comme deux compléments d'objet."
+    },
+    {
+      "id": "ajroumiya.exam.exam#57",
+      "type": "multi",
+      "prompt": { "ar": "مَا التَّوَابِعُ؟" },
+      "hint": "Quels sont les suiveurs ?",
+      "choices": [
+        { "ar": "النَّعْتُ" },
+        { "ar": "الْعَطْفُ" },
+        { "ar": "التَّوْكِيدُ" },
+        { "ar": "الْبَدَلُ" },
+        { "ar": "الْحَالُ" },
+        { "ar": "التَّمْيِيزُ" }
+      ],
+      "answers": [0, 1, 2, 3],
+      "points": 3,
+      "explain": "Les quatre suiveurs sont l'adjectif, la coordination, la confirmation et le substitutif. L'état et la précision sont des mots à l'accusatif, pas des suiveurs."
+    },
+    {
+      "id": "ajroumiya.exam.exam#58",
+      "type": "question",
+      "prompt": { "ar": "كَمْ نَوْعًا لِلْمَعْرِفَةِ فِي الْمَتْنِ؟" },
+      "hint": "Combien de sortes de noms définis le livre compte-t-il ?",
+      "choices": [ { "ar": "ثَلَاثَةٌ" }, { "ar": "خَمْسَةٌ" }, { "ar": "سَبْعَةٌ" } ],
+      "answer": 1,
+      "points": 1,
+      "explain": "Le livre compte cinq sortes de noms définis (le chapitre 18 les détaille)."
+    },
+    {
+      "id": "ajroumiya.exam.exam#59",
+      "type": "multi",
+      "prompt": { "ar": "أَيُّ هٰذِهِ الْكَلِمَاتِ مَعْرِفَةٌ؟" },
+      "hint": "Lesquels de ces mots sont définis ?",
+      "choices": [ { "ar": "هُوَ" }, { "ar": "زَيْدٌ" }, { "ar": "هٰذَا" }, { "ar": "كِتَابٌ" }, { "ar": "رَجُلٌ" } ],
+      "answers": [0, 1, 2],
+      "points": 2,
+      "explain": "{ar|هُوَ} est un pronom, {ar|زَيْدٌ} un nom propre et {ar|هٰذَا} un démonstratif : tous trois sont définis. {ar|كِتَابٌ} et {ar|رَجُلٌ} sont indéfinis."
+    },
+    {
+      "id": "ajroumiya.exam.exam#60",
+      "type": "question",
+      "prompt": { "ar": "كَمْ حَرْفًا لِلْعَطْفِ فِي الْمَتْنِ؟" },
+      "hint": "Combien de lettres de coordination le livre cite-t-il ?",
+      "choices": [ { "ar": "ثَمَانِيَةٌ" }, { "ar": "عَشَرَةٌ" }, { "ar": "اثْنَا عَشَرَ" } ],
+      "answer": 1,
+      "points": 1,
+      "explain": "Dix : {ar|وَ}, {ar|فَ}, {ar|ثُمَّ}, {ar|أَوْ}, {ar|أَمْ}, {ar|إِمَّا}, {ar|بَلْ}, {ar|لَا}, {ar|لَكِنْ} et {ar|حَتَّى}."
+    },
+    {
+      "id": "ajroumiya.exam.exam#61",
+      "type": "question",
+      "prompt": { "ar": "أَيُّ حَرْفٍ يُفِيدُ التَّرْتِيبَ مَعَ التَّرَاخِي؟" },
+      "hint": "Quelle lettre de coordination dit l'ordre, avec un délai entre les deux ?",
+      "choices": [ { "ar": "ثُمَّ" }, { "ar": "فَ" }, { "ar": "وَ" }, { "ar": "أَوْ" } ],
+      "answer": 0,
+      "points": 1,
+      "explain": "{ar|ثُمَّ} place le second après le premier, avec un intervalle. {ar|فَ} le place tout de suite après ; {ar|وَ} ne dit pas l'ordre ; {ar|أَوْ} propose un choix."
+    },
+    {
+      "id": "ajroumiya.exam.exam#62",
+      "type": "question",
+      "prompt": { "ar": "جَاءَ زَيْدٌ أَخُوكَ: مَا إِعْرَابُ أَخُوكَ؟" },
+      "hint": "Dans {ar|جَاءَ زَيْدٌ أَخُوكَ}, quelle est la fonction de {ar|أَخُوكَ} ?",
+      "choices": [ { "ar": "بَدَلٌ مَرْفُوعٌ" }, { "ar": "تَوْكِيدٌ مَرْفُوعٌ" }, { "ar": "نَعْتٌ مَرْفُوعٌ" } ],
+      "answer": 0,
+      "points": 1,
+      "explain": "{ar|أَخُوكَ} est le même être que {ar|زَيْدٌ}, nommé autrement, sans lettre entre les deux : c'est un substitutif du tout pour le tout."
+    },
+    {
+      "id": "ajroumiya.exam.exam#63",
+      "type": "question",
+      "prompt": { "ar": "أَكَلْتُ السَّمَكَةَ رَأْسَهَا: مَا نَوْعُ الْبَدَلِ؟" },
+      "hint": "Dans {ar|أَكَلْتُ السَّمَكَةَ رَأْسَهَا}, de quelle sorte est le substitutif {ar|رَأْسَهَا} ?",
+      "choices": [
+        { "ar": "بَدَلُ الْبَعْضِ مِنَ الْكُلِّ" },
+        { "ar": "بَدَلُ الشَّيْءِ مِنَ الشَّيْءِ" },
+        { "ar": "بَدَلُ الْغَلَطِ" }
+      ],
+      "answer": 0,
+      "points": 1,
+      "explain": "La tête est une partie du poisson : c'est un substitutif d'une partie pour le tout."
+    },
+    {
+      "id": "ajroumiya.exam.exam#64",
+      "type": "question",
+      "prompt": { "ar": "كَمْ مَنْصُوبًا فِي الْمَتْنِ؟" },
+      "hint": "Combien de sortes de mots à l'accusatif le livre compte-t-il ?",
+      "choices": [ { "ar": "سَبْعَةٌ" }, { "ar": "أَحَدَ عَشَرَ" }, { "ar": "خَمْسَةَ عَشَرَ" } ],
+      "answer": 2,
+      "points": 1,
+      "explain": "Quinze : onze mots qui lui sont propres, plus les quatre suiveurs."
+    },
+    {
+      "id": "ajroumiya.exam.exam#65",
+      "type": "question",
+      "prompt": { "ar": "ضَرَبْتُ زَيْدًا: مَا إِعْرَابُ زَيْدًا؟" },
+      "hint": "Dans {ar|ضَرَبْتُ زَيْدًا}, quelle est la fonction de {ar|زَيْدًا} ?",
+      "choices": [
+        { "ar": "مَفْعُولٌ بِهِ مَنْصُوبٌ" },
+        { "ar": "فَاعِلٌ مَرْفُوعٌ" },
+        { "ar": "مَفْعُولٌ مُطْلَقٌ مَنْصُوبٌ" },
+        { "ar": "حَالٌ مَنْصُوبٌ" }
+      ],
+      "answer": 0,
+      "points": 1,
+      "explain": "{ar|زَيْدًا} reçoit l'action du verbe : c'est le complément d'objet, à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.exam.exam#66",
+      "type": "question",
+      "prompt": { "ar": "ضَرَبْتُ زَيْدًا ضَرْبًا: مَا إِعْرَابُ ضَرْبًا؟" },
+      "hint": "Dans {ar|ضَرَبْتُ زَيْدًا ضَرْبًا}, quelle est la fonction de {ar|ضَرْبًا} ?",
+      "choices": [ { "ar": "مَفْعُولٌ مُطْلَقٌ" }, { "ar": "مَفْعُولٌ بِهِ" }, { "ar": "تَمْيِيزٌ" }, { "ar": "حَالٌ" } ],
+      "answer": 0,
+      "points": 1,
+      "explain": "{ar|ضَرْبًا} est le nom d'action du verbe {ar|ضَرَبَ}, à l'accusatif : il renforce le verbe. C'est le complément absolu."
+    },
+    {
+      "id": "ajroumiya.exam.exam#67",
+      "type": "question",
+      "prompt": { "ar": "إِيَّاكِ ضَرَبْتُ: مَا مَعْنَاهَا؟" },
+      "hint": "Que veut dire {ar|إِيَّاكِ ضَرَبْتُ} ?",
+      "choices": [
+        { "fr": "C'est toi (une femme) que j'ai frappée." },
+        { "fr": "C'est toi (un homme) que j'ai frappé." },
+        { "fr": "Elle t'a frappée." },
+        { "fr": "Je l'ai frappée." }
+      ],
+      "answer": 0,
+      "points": 1,
+      "explain": "{ar|إِيَّاكِ} est le pronom isolé de l'accusatif pour « toi » (une femme) : il est placé avant le verbe pour insister."
+    },
+    {
+      "id": "ajroumiya.exam.exam#68",
+      "type": "question",
+      "prompt": { "ar": "جَلَسْتُ أَمَامَ الْمَسْجِدِ: مَا إِعْرَابُ أَمَامَ؟" },
+      "hint": "Dans {ar|جَلَسْتُ أَمَامَ الْمَسْجِدِ}, quelle est la fonction de {ar|أَمَامَ} ?",
+      "choices": [
+        { "ar": "ظَرْفُ مَكَانٍ مَنْصُوبٌ" },
+        { "ar": "مَفْعُولٌ بِهِ مَنْصُوبٌ" },
+        { "ar": "حَالٌ مَنْصُوبٌ" },
+        { "ar": "مُضَافٌ إِلَيْهِ مَخْفُوضٌ" }
+      ],
+      "answer": 0,
+      "points": 1,
+      "explain": "{ar|أَمَامَ} dit où l'on s'est assis : c'est un adverbe de lieu, à l'accusatif. {ar|الْمَسْجِدِ} est son complément d'annexion."
+    },
+    {
+      "id": "ajroumiya.exam.exam#69",
+      "type": "question",
+      "prompt": { "ar": "جَاءَ زَيْدٌ رَاكِبًا: مَا إِعْرَابُ رَاكِبًا؟" },
+      "hint": "Dans {ar|جَاءَ زَيْدٌ رَاكِبًا}, quelle est la fonction de {ar|رَاكِبًا} ?",
+      "choices": [
+        { "ar": "حَالٌ مَنْصُوبٌ" },
+        { "ar": "تَمْيِيزٌ مَنْصُوبٌ" },
+        { "ar": "نَعْتٌ مَرْفُوعٌ" },
+        { "ar": "مَفْعُولٌ بِهِ مَنْصُوبٌ" }
+      ],
+      "answer": 0,
+      "points": 1,
+      "explain": "{ar|رَاكِبًا} dit dans quel état était Zayd quand il est venu : c'est l'état, indéfini et à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.exam.exam#70",
+      "type": "question",
+      "prompt": { "ar": "اِشْتَرَيْتُ عِشْرِينَ كِتَابًا: مَا إِعْرَابُ كِتَابًا؟" },
+      "hint": "Dans {ar|اِشْتَرَيْتُ عِشْرِينَ كِتَابًا}, quelle est la fonction de {ar|كِتَابًا} ?",
+      "choices": [
+        { "ar": "تَمْيِيزٌ مَنْصُوبٌ" },
+        { "ar": "حَالٌ مَنْصُوبٌ" },
+        { "ar": "نَعْتٌ مَنْصُوبٌ" },
+        { "ar": "مَفْعُولٌ بِهِ مَنْصُوبٌ" }
+      ],
+      "answer": 0,
+      "points": 1,
+      "explain": "{ar|كِتَابًا} lève le flou de « vingt » : vingt quoi ? C'est la précision, indéfinie et à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.exam.exam#71",
+      "type": "question",
+      "prompt": { "ar": "جَاءَ الْقَوْمُ إِلَّا زَيْدًا: مَا إِعْرَابُ زَيْدًا؟" },
+      "hint": "Dans {ar|جَاءَ الْقَوْمُ إِلَّا زَيْدًا}, quelle est la fonction de {ar|زَيْدًا} ?",
+      "choices": [ { "ar": "مُسْتَثْنًى مَنْصُوبٌ" }, { "ar": "مَفْعُولٌ بِهِ مَنْصُوبٌ" }, { "ar": "تَمْيِيزٌ مَنْصُوبٌ" } ],
+      "answer": 0,
+      "points": 1,
+      "explain": "La phrase est complète et sans négation : le mot exclu après {ar|إِلَّا} est obligatoirement à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.exam.exam#72",
+      "type": "question",
+      "prompt": { "ar": "مَا جَاءَ إِلَّا زَيْدٌ: لِمَاذَا زَيْدٌ مَرْفُوعٌ؟" },
+      "hint": "Dans {ar|مَا جَاءَ إِلَّا زَيْدٌ}, pourquoi {ar|زَيْدٌ} est-il au nominatif ?",
+      "choices": [
+        { "ar": "لِأَنَّهُ فَاعِلُ جَاءَ" },
+        { "ar": "لِأَنَّهُ بَعْدَ إِلَّا" },
+        { "ar": "لِأَنَّهُ مُسْتَثْنًى" }
+      ],
+      "answer": 0,
+      "points": 1,
+      "explain": "Dans cette phrase vidée, le mot suivant {ar|إِلَّا} reçoit le cas que lui donne sa fonction : il est le sujet de {ar|جَاءَ}."
+    },
+    {
+      "id": "ajroumiya.exam.exam#73",
+      "type": "question",
+      "prompt": { "ar": "جَاءَ الطُّلَّابُ غَيْرَ زَيْدٍ: مَا إِعْرَابُ زَيْدٍ؟" },
+      "hint": "Dans {ar|جَاءَ الطُّلَّابُ غَيْرَ زَيْدٍ}, quelle est la fonction de {ar|زَيْدٍ} ?",
+      "choices": [
+        { "ar": "مُضَافٌ إِلَيْهِ مَخْفُوضٌ" },
+        { "ar": "مُسْتَثْنًى مَنْصُوبٌ" },
+        { "ar": "مَفْعُولٌ بِهِ مَنْصُوبٌ" }
+      ],
+      "answer": 0,
+      "points": 1,
+      "explain": "{ar|غَيْرَ} est le mot exclu, à l'accusatif ; {ar|زَيْدٍ} est son complément d'annexion, au génitif."
+    },
+    {
+      "id": "ajroumiya.exam.exam#74",
+      "type": "question",
+      "prompt": { "ar": "لَا رَجُلَ فِي الدَّارِ: مَا عَمَلُ لَا؟" },
+      "hint": "Dans {ar|لَا رَجُلَ فِي الدَّارِ}, que fait {ar|لَا} au nom {ar|رَجُلَ} ?",
+      "choices": [ { "ar": "تَنْصِبُهُ بِغَيْرِ تَنْوِينٍ" }, { "ar": "تَرْفَعُهُ بِتَنْوِينٍ" }, { "ar": "تَخْفِضُهُ" } ],
+      "answer": 0,
+      "points": 1,
+      "explain": "{ar|لَا} de négation du genre met le nom indéfini à l'accusatif, sans tanwin."
+    },
+    {
+      "id": "ajroumiya.exam.exam#75",
+      "type": "question",
+      "prompt": { "ar": "يَا زَيْدُ: مَا إِعْرَابُ زَيْدُ؟" },
+      "hint": "Dans {ar|يَا زَيْدُ}, quel est l'état de {ar|زَيْدُ} ?",
+      "choices": [
+        { "ar": "مُنَادًى مُفْرَدٌ عَلَمٌ مَبْنِيٌّ عَلَى الضَّمِّ" },
+        { "ar": "فَاعِلٌ مَرْفُوعٌ" },
+        { "ar": "مُبْتَدَأٌ مَرْفُوعٌ" }
+      ],
+      "answer": 0,
+      "points": 1,
+      "explain": "Un nom propre simple interpellé est invariable : il est construit sur la damma, sans tanwin."
+    },
+    {
+      "id": "ajroumiya.exam.exam#76",
+      "type": "question",
+      "prompt": { "ar": "زُرْتُكَ مَحَبَّةً لَكَ: مَا إِعْرَابُ مَحَبَّةً؟" },
+      "hint": "Dans {ar|زُرْتُكَ مَحَبَّةً لَكَ}, quelle est la fonction de {ar|مَحَبَّةً} ?",
+      "choices": [
+        { "ar": "مَفْعُولٌ لِأَجْلِهِ مَنْصُوبٌ" },
+        { "ar": "مَفْعُولٌ مُطْلَقٌ مَنْصُوبٌ" },
+        { "ar": "حَالٌ مَنْصُوبٌ" },
+        { "ar": "تَمْيِيزٌ مَنْصُوبٌ" }
+      ],
+      "answer": 0,
+      "points": 1,
+      "explain": "{ar|مَحَبَّةً} dit pourquoi on a rendu visite : c'est le complément de cause, un nom d'action à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.exam.exam#77",
+      "type": "question",
+      "prompt": { "ar": "جَاءَ الْأَمِيرُ وَالْجَيْشَ: مَا إِعْرَابُ الْجَيْشَ؟" },
+      "hint": "Dans {ar|جَاءَ الْأَمِيرُ وَالْجَيْشَ}, quelle est la fonction de {ar|الْجَيْشَ} ?",
+      "choices": [
+        { "ar": "مَفْعُولٌ مَعَهُ مَنْصُوبٌ" },
+        { "ar": "مَعْطُوفٌ مَرْفُوعٌ" },
+        { "ar": "مَفْعُولٌ بِهِ مَنْصُوبٌ" }
+      ],
+      "answer": 0,
+      "points": 1,
+      "explain": "Le wāw veut dire « avec » : le prince est venu avec l'armée. {ar|الْجَيْشَ} est le complément d'accompagnement, à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.exam.exam#78",
+      "type": "question",
+      "prompt": { "ar": "كَمْ نَوْعًا مِنَ الْمَخْفُوضَاتِ؟" },
+      "hint": "Combien y a-t-il de sortes de mots au génitif ?",
+      "choices": [ { "ar": "اثْنَانِ" }, { "ar": "ثَلَاثَةٌ" }, { "ar": "أَرْبَعَةٌ" } ],
+      "answer": 1,
+      "points": 1,
+      "explain": "Trois : le mot mis au génitif par une préposition, celui qui l'est par l'annexion et celui qui l'est parce qu'il suit un mot au génitif."
+    },
+    {
+      "id": "ajroumiya.exam.exam#79",
+      "type": "question",
+      "prompt": { "ar": "ذَهَبْتُ إِلَى الْمَسْجِدِ: لِمَاذَا الْمَسْجِدِ مَخْفُوضٌ؟" },
+      "hint": "Dans {ar|ذَهَبْتُ إِلَى الْمَسْجِدِ}, pourquoi {ar|الْمَسْجِدِ} est-il au génitif ?",
+      "choices": [
+        { "ar": "لِأَنَّ قَبْلَهُ حَرْفَ خَفْضٍ" },
+        { "ar": "لِأَنَّهُ مُضَافٌ إِلَيْهِ" },
+        { "ar": "لِأَنَّهُ تَابِعٌ لِمَخْفُوضٍ" }
+      ],
+      "answer": 0,
+      "points": 1,
+      "explain": "{ar|إِلَى} est une préposition : elle met le mot qui la suit au génitif."
+    },
+    {
+      "id": "ajroumiya.exam.exam#80",
+      "type": "question",
+      "prompt": { "ar": "مَرَرْتُ بِرَجُلٍ كَرِيمٍ: لِمَاذَا كَرِيمٍ مَخْفُوضٌ؟" },
+      "hint": "Dans {ar|مَرَرْتُ بِرَجُلٍ كَرِيمٍ}, pourquoi {ar|كَرِيمٍ} est-il au génitif ?",
+      "choices": [
+        { "ar": "لِأَنَّهُ تَابِعٌ لِمَخْفُوضٍ" },
+        { "ar": "لِأَنَّ قَبْلَهُ حَرْفَ خَفْضٍ" },
+        { "ar": "لِأَنَّهُ مُضَافٌ إِلَيْهِ" }
+      ],
+      "answer": 0,
+      "points": 1,
+      "explain": "{ar|كَرِيمٍ} décrit {ar|رَجُلٍ}, qui est au génitif par {ar|بِ} : l'adjectif suit son cas."
+    },
+    {
+      "id": "ajroumiya.exam.exam#81",
+      "type": "question",
+      "prompt": { "ar": "كَتَبْتُ بِالْقَلَمِ: مَا مَعْنَى الْبَاءِ؟" },
+      "hint": "Dans {ar|كَتَبْتُ بِالْقَلَمِ}, quel est le sens de {ar|بِ} ?",
+      "choices": [ { "ar": "الِاسْتِعَانَةُ" }, { "ar": "التَّشْبِيهُ" }, { "ar": "الْمِلْكُ" } ],
+      "answer": 0,
+      "points": 1,
+      "explain": "On écrit en se servant du stylo : {ar|بِ} exprime le recours à un outil, {ar|الِاسْتِعَانَةُ}."
+    },
+    {
+      "id": "ajroumiya.exam.exam#82",
+      "type": "multi",
+      "prompt": { "ar": "أَيُّ هٰذِهِ الْحُرُوفِ مِنْ حُرُوفِ الْقَسَمِ؟" },
+      "hint": "Lesquelles de ces lettres sont des lettres du serment ?",
+      "choices": [
+        { "ar": "الْوَاوُ" },
+        { "ar": "الْبَاءُ" },
+        { "ar": "التَّاءُ" },
+        { "ar": "الْكَافُ" },
+        { "ar": "اللَّامُ" }
+      ],
+      "answers": [0, 1, 2],
+      "points": 2,
+      "explain": "Le livre compte trois lettres du serment : le {ar|وَ}, le {ar|بِ} et le {ar|تَ}. Le {ar|كَ} (la comparaison) et le {ar|لِ} (la possession) sont d'autres prépositions."
+    },
+    {
+      "id": "ajroumiya.exam.exam#83",
+      "type": "question",
+      "prompt": { "ar": "غُلَامُ زَيْدٍ: بِمَعْنَى أَيِّ حَرْفٍ؟" },
+      "hint": "Dans {ar|غُلَامُ زَيْدٍ}, l'annexion se comprend avec quelle préposition ?",
+      "choices": [ { "ar": "لِ" }, { "ar": "مِنْ" }, { "ar": "فِي" } ],
+      "answer": 0,
+      "points": 1,
+      "explain": "Le garçon appartient à Zayd : l'annexion se comprend avec {ar|لِ}."
+    },
+    {
+      "id": "ajroumiya.exam.exam#84",
+      "type": "question",
+      "prompt": { "ar": "ثَوْبُ خَزٍّ: بِمَعْنَى أَيِّ حَرْفٍ؟" },
+      "hint": "Dans {ar|ثَوْبُ خَزٍّ}, l'annexion se comprend avec quelle préposition ?",
+      "choices": [ { "ar": "مِنْ" }, { "ar": "لِ" }, { "ar": "فِي" } ],
+      "answer": 0,
+      "points": 1,
+      "explain": "Le khazz est la matière du vêtement : l'annexion se comprend avec {ar|مِنْ}."
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "id": "ajroumiya.l25.grammar-2",
+  "type": "grammar",
+  "title": "Les prépositions du livre",
+  "icon": "key",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l25.grammar-2#1",
+      "type": "tip",
+      "title": "Le génitif par une préposition",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La première cause du génitif est la préposition ({ar|حَرْفُ الْجَرِّ}). Le livre en donne la liste."
+        },
+        { "type": "paragraph", "text": "Voici le passage. Lis-le d'abord, puis écoute-le." },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|حَرْفُ الْجَرِّ} veut dire mot à mot « la particule qui tire » : elle tire le mot qui la suit vers le génitif."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l25.grammar-2#2", "type": "present", "item": "p:makhfud-harf-matn" },
+    {
+      "id": "ajroumiya.l25.grammar-2#3",
+      "type": "tip",
+      "title": "La liste du livre, rangée",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le livre donne la liste d'un seul trait. La voici rangée en quatre groupes."
+        },
+        {
+          "type": "table",
+          "header": ["Le groupe", "Les particules"],
+          "rows": [
+            ["six particules séparées", "{ar|مِنْ}, {ar|إِلَى}, {ar|عَنْ}, {ar|عَلَى}, {ar|فِي}, {ar|رُبَّ}"],
+            ["trois lettres collées au mot suivant", "{ar|بِ}, {ar|كَ}, {ar|لِ}"],
+            ["les lettres du serment", "{ar|وَ}, {ar|بِ}, {ar|تَ}"],
+            ["trois autres", "le {ar|وَ} de {ar|رُبَّ}, {ar|مُذْ} et {ar|مُنْذُ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le {ar|بِ} apparaît deux fois : comme préposition ordinaire et comme lettre du serment."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l25.grammar-2#4",
+      "type": "question",
+      "prompt": { "fr": "Laquelle de ces particules n'est pas une préposition de la liste du livre ?" },
+      "choices": [ { "ar": "عَلَى" }, { "ar": "فِي" }, { "ar": "لَنْ" } ],
+      "answer": 2,
+      "explain": "{ar|لَنْ} met le présent à l'accusatif (chapitre 10) : elle n'est pas dans la liste des prépositions. {ar|عَلَى} et {ar|فِي} y sont."
+    },
+    {
+      "id": "ajroumiya.l25.grammar-2#5",
+      "type": "sort",
+      "categories": [ { "fr": "collée au mot suivant" }, { "fr": "séparée du mot suivant" } ],
+      "cards": [
+        { "ar": "بِ", "category": 0 },
+        { "ar": "كَ", "category": 0 },
+        { "ar": "لِ", "category": 0 },
+        { "ar": "عَلَى", "category": 1 },
+        { "ar": "فِي", "category": 1 },
+        { "ar": "إِلَى", "category": 1 }
+      ],
+      "instruction": "Cette préposition s'écrit-elle collée au mot suivant ?",
+      "explain": "Les trois lettres {ar|بِ}, {ar|كَ} et {ar|لِ} se collent au mot suivant ({ar|بِالْقَلَمِ}, {ar|كَالْقَمَرِ}, {ar|لِزَيْدٍ}). Les autres particules de la liste (deux lettres ou plus) s'écrivent séparées."
+    },
+    {
+      "id": "ajroumiya.l25.grammar-2#6",
+      "type": "spot",
+      "instruction": "Touche la préposition.",
+      "instructionAr": "عَيِّنْ حَرْفَ الْجَرِّ.",
+      "words": ["ذَهَبْتُ", "إِلَى", "الْمَسْجِدِ."],
+      "answers": [1],
+      "fr": "Je suis allé à la mosquée.",
+      "explain": "{ar|إِلَى} est la préposition ; elle met {ar|الْمَسْجِدِ} au génitif."
+    },
+    {
+      "id": "ajroumiya.l25.grammar-2#7",
+      "type": "analysis",
+      "words": ["زَيْدٌ", "فِي", "الْفَصْلِ"],
+      "fr": "Zayd est dans la classe.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمٌ", "fr": "nom" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْرُورٌ", "fr": "génitif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْفَصْلِ} : nom, au génitif ; la marque de son génitif est la kasra apparente."
+        }
+      ],
+      "explain": "{ar|الْفَصْلِ} suit la préposition {ar|فِي} : nom au génitif, avec la kasra."
+    },
+    {
+      "id": "ajroumiya.l25.grammar-2#8",
+      "type": "fill_gap",
+      "sentence": "ذَهَبْتُ {0} الْمَسْجِدِ.",
+      "fr": "Je suis allé à la mosquée.",
+      "gaps": [ { "answers": ["إِلَى"] } ],
+      "options": ["إِلَى", "مِنْ", "عَنْ"],
+      "explain": "Le français dit « à » : la préposition est {ar|إِلَى}. {ar|مِنْ} dirait « de » et {ar|عَنْ} « loin de »."
+    },
+    {
+      "id": "ajroumiya.l25.grammar-2#9",
+      "type": "order",
+      "fr": "Zayd est sur la montagne.",
+      "answers": [["زَيْدٌ", "عَلَى", "الْجَبَلِ"]],
+      "punctuation": ".",
+      "explain": "Le sujet {ar|زَيْدٌ}, puis {ar|عَلَى}, puis {ar|الْجَبَلِ} au génitif."
+    },
+    {
+      "id": "ajroumiya.l25.grammar-2#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd est dans la classe.",
+      "answers": ["زَيْدٌ فِي الْفَصْلِ."],
+      "explain": "{ar|زَيْدٌ} au nominatif, puis {ar|فِي} et {ar|الْفَصْلِ} au génitif."
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "id": "ajroumiya.r02.revue-3",
+  "type": "review",
+  "title": "Le substitut du sujet : rappel",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.r02.revue-3#1",
+      "type": "tip",
+      "title": "Quand le sujet disparaît",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au chapitre 13, tu as vu ce qui arrive quand on supprime le sujet du verbe : le verbe passe au passif et le complément d'objet prend sa place."
+        },
+        {
+          "type": "rappel",
+          "ar": "بَابُ الْمَفْعُولِ الَّذِي لَمْ يُسَمَّ فَاعِلُهُ وَهُوَ: الِاسْمُ الْمَرْفُوعُ، الَّذِي لَمْ يُذْكَرْ مَعَهُ فَاعِلُهُ.",
+          "fr": "Chapitre de l'objet dont le sujet n'a pas été nommé : c'est le nom au nominatif avec lequel son sujet n'est pas mentionné."
+        },
+        {
+          "type": "rappel",
+          "ar": "فَإِنْ كَانَ الْفِعْلُ مَاضِيًا ضُمَّ أَوَّلُهُ وَكُسِرَ مَا قَبْلَ آخِرِهِ، وَإِنْ كَانَ مُضَارِعًا ضُمَّ أَوَّلُهُ وَفُتِحَ مَا قَبْلَ آخِرِهِ.",
+          "fr": "Si le verbe est au passé, on met une damma sur sa première lettre et une kasra sur la lettre qui précède la dernière ; s'il est au présent, on met une damma sur sa première lettre et une fatha sur la lettre qui précède la dernière."
+        },
+        {
+          "type": "table",
+          "header": ["Le changement", "Dans {ar|كَتَبَ زَيْدٌ الدَّرْسَ} → {ar|كُتِبَ الدَّرْسُ}"],
+          "rows": [
+            ["1. le sujet est supprimé", "{ar|زَيْدٌ} disparaît"],
+            [
+              "2. l'objet prend la place et la règle du sujet",
+              "{ar|الدَّرْسَ} (accusatif) devient {ar|الدَّرْسُ} (nominatif)"
+            ],
+            ["3. la forme du verbe change", "{ar|كَتَبَ} devient {ar|كُتِبَ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.r02.revue-3#2",
+      "type": "question",
+      "prompt": {
+        "fr": "Quand on supprime le sujet et qu'on met le verbe au passif, que devient le complément d'objet de l'actif ?"
+      },
+      "choices": [
+        { "fr": "il devient le substitut du sujet, au nominatif" },
+        { "fr": "il reste complément d'objet, à l'accusatif" },
+        { "fr": "il disparaît aussi" }
+      ],
+      "answer": 0,
+      "explain": "C'est le deuxième changement : l'objet se tient à la place du sujet et prend sa règle."
+    },
+    {
+      "id": "ajroumiya.r02.revue-3#3",
+      "type": "sort",
+      "categories": [ { "fr": "la phrase est à l'actif" }, { "fr": "la phrase est au passif" } ],
+      "cards": [
+        { "ar": "كَتَبَ زَيْدٌ الدَّرْسَ", "category": 0 },
+        { "ar": "كُتِبَ الدَّرْسُ", "category": 1 },
+        { "ar": "أَكَلَ الْوَلَدُ الْخُبْزَ", "category": 0 },
+        { "ar": "أُكِلَ الْخُبْزُ", "category": 1 },
+        { "ar": "يَفْتَحُ الْمُدِيرُ الْبَابَ", "category": 0 },
+        { "ar": "يُفْتَحُ الْبَابُ", "category": 1 }
+      ],
+      "instruction": "À l'actif ou au passif ?",
+      "explain": "À l'actif, on lit le sujet et le complément d'objet à l'accusatif ; au passif, il ne reste que le verbe et le substitut au nominatif."
+    },
+    {
+      "id": "ajroumiya.r02.revue-3#4",
+      "type": "analysis",
+      "words": ["كُسِرَ", "الزُّجَاجُ."],
+      "fr": "Le verre a été cassé.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "الْفِعْلُ", "fr": "le verbe" },
+              "choices": [
+                { "ar": "فِعْلٌ مَاضٍ", "fr": "verbe au passé" },
+                { "ar": "فِعْلٌ مُضَارِعٌ", "fr": "verbe au présent" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْبِنَاءُ", "fr": "la voix" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ لِلْمَجْهُولِ", "fr": "au passif" },
+                { "ar": "مَبْنِيٌّ لِلْمَعْلُومِ", "fr": "à l'actif" }
+              ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|كُسِرَ} : verbe du passé, au passif."
+        },
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "نَائِبٌ عَنِ الْفَاعِلِ", "fr": "substitut du sujet" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الزُّجَاجُ} : substitut du sujet, au nominatif ; la marque de son nominatif est la damma apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.r02.revue-3#5",
+      "type": "question",
+      "prompt": { "fr": "Quel est le passé passif de {ar|بَاعَ} (la façon la plus courante) ?" },
+      "choices": [ { "ar": "بِيعَ" }, { "ar": "يَبِيعُ" }, { "ar": "بَائِعٌ" } ],
+      "answer": 0,
+      "explain": "Le verbe creux : une kasra sur la première lettre, et la lettre faible devient un yā' : {ar|بِيعَ}. (L'autre façon est {ar|بُوعَ}.)"
+    },
+    {
+      "id": "ajroumiya.r02.revue-3#6",
+      "type": "true_false",
+      "statement": { "fr": "Un verbe au passif peut avoir deux substituts du sujet." },
+      "answer": false,
+      "explain": "Non : {ar|لَا يَكُونُ لِلْفِعْلِ الْمَبْنِيِّ لِلْمَجْهُولِ إِلَّا نَائِبٌ عَنِ الْفَاعِلِ وَاحِدٌ}."
+    },
+    {
+      "id": "ajroumiya.r02.revue-3#7",
+      "type": "spot",
+      "instruction": "Touche le substitut du sujet.",
+      "instructionAr": "عَيِّنِ النَّائِبَ عَنِ الْفَاعِلِ.",
+      "words": ["سُرِقَتْ", "سَيَّارَةُ", "الْمُدَرِّسِ."],
+      "answers": [1],
+      "fr": "La voiture du professeur a été volée.",
+      "explain": "Le substitut est {ar|سَيَّارَةُ}, le premier mot du groupe : {ar|الْمُدَرِّسِ} est le nom annexé, au génitif."
+    },
+    {
+      "id": "ajroumiya.r02.revue-3#8",
+      "type": "fill_gap",
+      "sentence": "{0} الزُّجَاجُ.",
+      "fr": "Le verre a été cassé.",
+      "gaps": [ { "answers": ["كُسِرَ"] } ],
+      "options": ["كُسِرَ", "يَكْسِرُ", "كَاسِرٌ"],
+      "explain": "Le substitut est {ar|الزُّجَاجُ} : le verbe est au passif, {ar|كُسِرَ}. {ar|يَكْسِرُ} est à l'actif et {ar|كَاسِرٌ} est un participe actif."
+    },
+    {
+      "id": "ajroumiya.r02.revue-3#9",
+      "type": "fill_table",
+      "columns": ["الْفِعْلُ", "الْمَاضِي الْمَبْنِيُّ لِلْمَجْهُولِ", "الْمُضَارِعُ الْمَبْنِيُّ لِلْمَجْهُولِ"],
+      "rows": [
+        {
+          "cells": [ { "given": "فَتَحَ" }, { "answers": ["فُتِحَ"] }, { "answers": ["يُفْتَحُ"] } ],
+          "fr": "ouvrir"
+        },
+        {
+          "cells": [ { "given": "سَرَقَ" }, { "answers": ["سُرِقَ"] }, { "answers": ["يُسْرَقُ"] } ],
+          "fr": "voler"
+        },
+        {
+          "cells": [ { "given": "رَدَّ" }, { "answers": ["رُدَّ", "رِدَّ"] }, { "answers": ["يُرَدُّ"] } ],
+          "fr": "rendre, renvoyer"
+        },
+        {
+          "cells": [ { "given": "بَاعَ" }, { "answers": ["بِيعَ", "بُوعَ"] }, { "answers": ["يُبَاعُ"] } ],
+          "fr": "vendre"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le passé et le présent au passif.",
+      "explain": "Verbe sain : damma, puis kasra (passé) ou fatha (présent). Verbe doublé : damma ou kasra, les deux lettres se rejoignent. Verbe creux : kasra et yā', ou damma et wāw."
+    },
+    {
+      "id": "ajroumiya.r02.revue-3#10",
+      "type": "order",
+      "fr": "La voiture du professeur a été volée hier.",
+      "answers": [["سُرِقَتْ", "سَيَّارَةُ", "الْمُدَرِّسِ", "أَمْسِ"]],
+      "punctuation": ".",
+      "explain": "Le verbe avec son tāʾ, le substitut {ar|سَيَّارَةُ}, le nom annexé {ar|الْمُدَرِّسِ}, puis le moment."
+    },
+    {
+      "id": "ajroumiya.r02.revue-3#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le livre a été vendu.",
+      "answers": ["بِيعَ الْكِتَابُ.", "بُوعَ الْكِتَابُ.", "الْكِتَابُ بِيعَ.", "الْكِتَابُ بُوعَ."],
+      "explain": "Le verbe creux au passif, {ar|بِيعَ} (ou {ar|بُوعَ}), puis le substitut au nominatif. (La saisie ne contrôle pas les voyelles.) (Si le substitut passe avant le verbe, c'est une phrase nominale : le substitut du verbe est alors le pronom caché « il ».)"
+    }
+  ]
+}

@@ -1,0 +1,294 @@
+{
+  "id": "ajroumiya.r03.revue-8",
+  "type": "review",
+  "title": "« Pas de… » (lā) : rappel",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.r03.revue-8#1",
+      "type": "tip",
+      "title": "Nier tout un genre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au chapitre 23, tu as vu {ar|لَا} de négation du genre : elle met le nom indéfini à l'accusatif, sans tanwin, et laisse le prédicat au nominatif."
+        },
+        {
+          "type": "rappel",
+          "ar": "بَابُ لَا: اعْلَمْ أَنَّ لَا تَنْصِبُ النَّكِرَاتِ بِغَيْرِ تَنْوِينٍ إِذَا بَاشَرَتِ النَّكِرَةَ وَلَمْ تَتَكَرَّرْ لَا، نَحْوَ: لَا رَجُلَ فِي الدَّارِ.",
+          "fr": "Chapitre de « lā » : sache que « lā » met les noms indéfinis à l'accusatif, sans tanwin, quand elle est au contact du nom indéfini et qu'elle n'est pas répétée, comme : « Il n'y a aucun homme dans la maison »."
+        },
+        {
+          "type": "rappel",
+          "ar": "لَا النَّافِيَةُ لِلْجِنْسِ حَرْفٌ نَاسِخٌ تَدْخُلُ عَلَى الْجُمْلَةِ الِاسْمِيَّةِ وَتَعْمَلُ فِيهَا عَمَلَ إِنَّ، وَتُفِيدُ نَفْيَ الْجِنْسِ الْمَذْكُورِ بَعْدَهَا عَنِ الْخَبَرِ.",
+          "fr": "« Lā » de négation du genre est une particule abrogeante : elle entre sur la phrase nominale, y agit comme « inna » et nie du prédicat tout le genre nommé après elle."
+        },
+        {
+          "type": "table",
+          "header": ["État", "Exemple", "Statut"],
+          "rows": [
+            ["simple", "{ar|لَا طَالِبَ فِي الْفَصْلِ}", "invariable, sur ce qui marque son accusatif"],
+            ["annexé", "{ar|لَا طَالِبَ عِلْمٍ فِي الْفَصْلِ}", "variable, à l'accusatif"],
+            ["semblable à l'annexé", "{ar|لَا مُسَافِرًا إِلَى فَرَنْسَا}", "variable, à l'accusatif"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.r03.revue-8#2",
+      "type": "question",
+      "prompt": { "fr": "Que fait {ar|لَا} de négation du genre ?" },
+      "choices": [
+        { "fr": "Elle met le nom indéfini à l'accusatif et le prédicat au nominatif" },
+        { "fr": "Elle met le nom à l'accusatif et le prédicat au génitif" },
+        { "fr": "Elle met le nom au nominatif et le prédicat à l'accusatif" }
+      ],
+      "answer": 0,
+      "explain": "Elle agit comme {ar|إِنَّ} : nom à l'accusatif, prédicat au nominatif."
+    },
+    {
+      "id": "ajroumiya.r03.revue-8#3",
+      "type": "true_false",
+      "statement": { "fr": "Le nom simple de {ar|لَا} porte un tanwin." },
+      "answer": false,
+      "explain": "Non : il est construit sur la marque de son accusatif, sans tanwin."
+    },
+    {
+      "id": "ajroumiya.r03.revue-8#4",
+      "type": "sort",
+      "categories": [ { "fr": "simple" }, { "fr": "annexé" }, { "fr": "semblable à l'annexé" } ],
+      "cards": [
+        { "ar": "لَا رَجُلَ فِي الدَّارِ", "category": 0 },
+        { "ar": "لَا مُسْلِمِينَ فِي الْبَلَدِ", "category": 0 },
+        { "ar": "لَا طَالِبَ عِلْمٍ فِي الْفَصْلِ", "category": 1 },
+        { "ar": "لَا صَاحِبَ مَالٍ هُنَا", "category": 1 },
+        { "ar": "لَا مُسَافِرًا إِلَى فَرَنْسَا", "category": 2 },
+        { "ar": "لَا مُنْفِقًا مَالَهُ بَخِيلٌ", "category": 2 }
+      ],
+      "instruction": "Simple, annexé ou semblable à l'annexé ?",
+      "explain": "L'annexé est suivi d'un complément d'annexion ; le semblable à l'annexé est un mot suivi d'un élément qui complète son sens (ici, des participes suivis de leur complément)."
+    },
+    {
+      "id": "ajroumiya.r03.revue-8#5",
+      "type": "analysis",
+      "words": ["لَا", "رَجُلَ", "فِي", "الدَّارِ"],
+      "fr": "Il n'y a aucun homme dans la maison.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "نَوْعُ الْكَلِمَةِ", "fr": "la sorte de mot" },
+              "choices": [
+                { "ar": "حَرْفٌ نَاسِخٌ", "fr": "particule abrogeante" },
+                { "ar": "فِعْلٌ نَاسِخٌ", "fr": "verbe abrogeant" },
+                { "ar": "حَرْفُ جَرٍّ", "fr": "préposition" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ", "fr": "invariable" },
+                { "ar": "مَرْفُوعٌ", "fr": "au nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "à l'accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا", "fr": "sur quoi" },
+              "choices": [
+                { "ar": "السُّكُونِ", "fr": "le sukūn" },
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "الضَّمِّ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            }
+          ],
+          "fr": "{ar|لَا} : particule abrogeante, invariable, sur le sukūn."
+        },
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمُ لَا", "fr": "nom de {ar|لَا}" },
+                { "ar": "خَبَرُ لَا", "fr": "prédicat de {ar|لَا}" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [ { "ar": "مَبْنِيٌّ", "fr": "invariable" }, { "ar": "مُعْرَبٌ", "fr": "variable" } ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا", "fr": "sur quoi" },
+              "choices": [
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "الضَّمِّ", "fr": "la damma" },
+                { "ar": "الْكَسْرِ", "fr": "la kasra" },
+                { "ar": "الْيَاءِ", "fr": "le yā'" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            },
+            {
+              "ask": { "ar": "الْمَحَلُّ", "fr": "la place" },
+              "choices": [
+                { "ar": "نَصْبٍ", "fr": "accusatif" },
+                { "ar": "رَفْعٍ", "fr": "nominatif" },
+                { "ar": "جَرٍّ", "fr": "génitif" }
+              ],
+              "answer": 0,
+              "lead": "فِي مَحَلِّ"
+            }
+          ],
+          "fr": "{ar|رَجُلَ} : nom de {ar|لَا}, invariable, sur la fatha, à la place de l'accusatif."
+        }
+      ],
+      "explain": "Nom simple : construit sur la fatha, à la place de l'accusatif."
+    },
+    {
+      "id": "ajroumiya.r03.revue-8#6",
+      "type": "spot",
+      "instruction": "Touche le nom de {ar|لَا}.",
+      "instructionAr": "عَيِّنِ اسْمَ لَا.",
+      "words": ["لَا", "مُسْلِمَاتِ", "فِي", "الْبَيْتِ"],
+      "answers": [1],
+      "fr": "Il n'y a pas de musulmanes dans la maison.",
+      "explain": "{ar|مُسْلِمَاتِ} est le nom de {ar|لَا}, construit sur la kasra."
+    },
+    {
+      "id": "ajroumiya.r03.revue-8#7",
+      "type": "question",
+      "prompt": { "fr": "Laquelle de ces phrases est correcte ?" },
+      "choices": [
+        { "ar": "لَا طَالِبَ فِي الْفَصْلِ" },
+        { "ar": "لَا طَالِبَانِ فِي الْفَصْلِ" },
+        { "ar": "لَا الطَّالِبَ فِي الْفَصْلِ" }
+      ],
+      "answer": 0,
+      "explain": "Le nom simple de {ar|لَا} est indéfini, à la fatha, sans tanwin."
+    },
+    {
+      "id": "ajroumiya.r03.revue-8#8",
+      "type": "analysis",
+      "words": ["لَا", "مُسْلِمِينَ", "فِي", "الْبَلَدِ"],
+      "fr": "Il n'y a pas de musulmans dans le pays.",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "نَوْعُ الْكَلِمَةِ", "fr": "la sorte de mot" },
+              "choices": [
+                { "ar": "حَرْفٌ نَاسِخٌ", "fr": "particule abrogeante" },
+                { "ar": "فِعْلٌ نَاسِخٌ", "fr": "verbe abrogeant" },
+                { "ar": "حَرْفُ جَرٍّ", "fr": "préposition" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ", "fr": "invariable" },
+                { "ar": "مَرْفُوعٌ", "fr": "au nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "à l'accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا", "fr": "sur quoi" },
+              "choices": [
+                { "ar": "السُّكُونِ", "fr": "le sukūn" },
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "الضَّمِّ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            }
+          ],
+          "fr": "{ar|لَا} : particule abrogeante, invariable, sur le sukūn."
+        },
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمُ لَا", "fr": "nom de {ar|لَا}" },
+                { "ar": "خَبَرُ لَا", "fr": "prédicat de {ar|لَا}" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [ { "ar": "مَبْنِيٌّ", "fr": "invariable" }, { "ar": "مُعْرَبٌ", "fr": "variable" } ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا", "fr": "sur quoi" },
+              "choices": [
+                { "ar": "الْيَاءِ", "fr": "le yā'" },
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "الضَّمِّ", "fr": "la damma" },
+                { "ar": "الْكَسْرِ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            },
+            {
+              "ask": { "ar": "الْمَحَلُّ", "fr": "la place" },
+              "choices": [
+                { "ar": "نَصْبٍ", "fr": "accusatif" },
+                { "ar": "رَفْعٍ", "fr": "nominatif" },
+                { "ar": "جَرٍّ", "fr": "génitif" }
+              ],
+              "answer": 0,
+              "lead": "فِي مَحَلِّ"
+            }
+          ],
+          "fr": "{ar|مُسْلِمِينَ} : nom de {ar|لَا}, invariable, sur le yā', à la place de l'accusatif."
+        }
+      ],
+      "explain": "Le pluriel masculin sain est à l'accusatif par le yā' : le nom est construit sur le yā'."
+    },
+    {
+      "id": "ajroumiya.r03.revue-8#9",
+      "type": "question",
+      "prompt": {
+        "fr": "Que faut-il faire quand {ar|لَا} est séparée de son nom, comme dans {ar|لَا فِي الدَّارِ رَجُلٌ وَلَا امْرَأَةٌ} ?"
+      },
+      "choices": [
+        { "fr": "Mettre le nom au nominatif et répéter {ar|لَا}" },
+        { "fr": "Mettre le nom à l'accusatif, sans tanwin" },
+        { "fr": "Mettre le nom au génitif" }
+      ],
+      "answer": 0,
+      "explain": "{ar|لَا} séparée de son nom n'agit plus : le nominatif s'impose, et la répétition de {ar|لَا} aussi."
+    },
+    {
+      "id": "ajroumiya.r03.revue-8#10",
+      "type": "order",
+      "fr": "Il n'y a ni force ni puissance sinon par Allah.",
+      "answers": [["لَا", "حَوْلَ", "وَلَا", "قُوَّةَ", "إِلَّا", "بِاللَّهِ"]],
+      "punctuation": ".",
+      "explain": "{ar|لَا} répétée, avec la fatha sur les deux noms : on a fait agir {ar|لَا}."
+    },
+    {
+      "id": "ajroumiya.r03.revue-8#11",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "لَا {0} فِي الدَّارِ.",
+      "answers": ["رَجُلَيْنِ"],
+      "fr": "Il n'y a pas deux hommes dans la maison.",
+      "explain": "Le duel, nom simple de {ar|لَا}, est construit sur le yā'."
+    }
+  ]
+}

@@ -104,6 +104,15 @@ CONSIGNES = {
     # ---- Al-Ajroumiya, chapitre 24 : le complément de cause et le complément d'accompagnement
     "Touche le complément d'accompagnement.": "عَيِّنِ الْمَفْعُولَ مَعَهُ.",
     "Quel wāw trouve-t-on ?": "مَا نَوْعُ الْوَاوِ؟",
+    # ---- Al-Ajroumiya, chapitre 25 : les mots au génitif
+    "Touche le mot au génitif par une préposition.": "عَيِّنِ الِاسْمَ الْمَجْرُورَ بِحَرْفِ الْجَرِّ.",
+    "Touche le mot au génitif par l'annexion.": "عَيِّنِ الِاسْمَ الْمَجْرُورَ بِالْإِضَافَةِ.",
+    "Touche le mot au génitif parce qu'il suit un autre mot au génitif.": "عَيِّنِ الِاسْمَ الْمَجْرُورَ بِالتَّبَعِيَّةِ.",
+    "Touche tous les mots au génitif.": "عَيِّنِ الْكَلِمَاتِ الْمَجْرُورَةَ كُلَّهَا.",
+    "Touche l'annexé.": "عَيِّنِ الْمُضَافَ.",
+    "Quelle préposition exprime ce sens ?": "أَيُّ حَرْفِ جَرٍّ يُفِيدُ هٰذَا الْمَعْنَى؟",
+    "Quelle préposition trouve-t-on dans cette phrase ?": "أَيُّ حَرْفِ جَرٍّ فِي هٰذِهِ الْجُمْلَةِ؟",
+    "Quelle est la lettre du serment ?": "مَا حَرْفُ الْقَسَمِ؟",
     "Écris le participe **actif** de ce verbe.": f"اُكْتُبِ {PARTICIPE_ACTIF} مِنْ هٰذَا الْفِعْلِ.",
     "Écris le participe **passif** de ce verbe.": f"اُكْتُبِ {PARTICIPE_PASSIF} مِنْ هٰذَا الْفِعْلِ.",
     "Écris le **présent** de ce verbe.": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",

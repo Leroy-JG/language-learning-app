@@ -1,0 +1,134 @@
+{
+  "id": "ajroumiya.l25.grammar-6",
+  "type": "grammar",
+  "title": "Le génitif par l'annexion",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l25.grammar-6#1",
+      "type": "tip",
+      "title": "La deuxième cause : l'annexion",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "L'annexion ({ar|الْإِضَافَةُ}) est la deuxième cause du génitif. Tu l'as vue au tome 3 ; le livre la reprend en deux mots, puis annonce deux sortes d'annexion."
+        },
+        { "type": "paragraph", "text": "Voici le passage. Lis-le d'abord, puis écoute-le." },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le livre dit « celle qui se comprend avec {ar|لِ} » et « celle qui se comprend avec {ar|مِنْ} » : on remplace l'annexion par une préposition pour en saisir le sens."
+        }
+      ]
+    },
+    { "id": "ajroumiya.l25.grammar-6#2", "type": "present", "item": "p:makhfud-idafa-matn" },
+    {
+      "id": "ajroumiya.l25.grammar-6#3",
+      "type": "question",
+      "prompt": { "fr": "Combien de sortes d'annexion le livre distingue-t-il ?" },
+      "choices": [ { "fr": "deux" }, { "fr": "une" }, { "fr": "trois" } ],
+      "answer": 0,
+      "explain": "Deux : celle qui se comprend avec {ar|لِ} et celle qui se comprend avec {ar|مِنْ}. Le professeur en ajoute une troisième, avec {ar|فِي} (leçon suivante de ce chapitre)."
+    },
+    { "id": "ajroumiya.l25.grammar-6#4", "type": "present", "item": "p:idafa-tarif" },
+    {
+      "id": "ajroumiya.l25.grammar-6#5",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|كِتَابُ زَيْدٍ}, quel mot est l'annexé ?" },
+      "choices": [ { "ar": "كِتَابُ" }, { "ar": "زَيْدٍ" } ],
+      "answer": 0,
+      "explain": "L'annexé est le premier nom, {ar|كِتَابُ} ; le second, {ar|زَيْدٍ}, est le complément d'annexion."
+    },
+    { "id": "ajroumiya.l25.grammar-6#6", "type": "present", "item": "p:idafa-ahkam" },
+    {
+      "id": "ajroumiya.l25.grammar-6#7",
+      "type": "true_false",
+      "statement": { "fr": "L'annexé peut prendre le tanwin." },
+      "answer": false,
+      "explain": "Non : l'annexé n'a pas de tanwin. On dit {ar|كِتَابُ زَيْدٍ}, pas {ar|كِتَابٌ زَيْدٍ}."
+    },
+    {
+      "id": "ajroumiya.l25.grammar-6#8",
+      "type": "question",
+      "prompt": { "fr": "Laquelle de ces annexions est correcte ?" },
+      "choices": [ { "ar": "كِتَابُ الْمُعَلِّمِ" }, { "ar": "الْكِتَابُ الْمُعَلِّمِ" } ],
+      "answer": 0,
+      "explain": "L'annexé {ar|كِتَابُ} n'a ni article ni tanwin, et le complément {ar|الْمُعَلِّمِ} est au génitif."
+    },
+    {
+      "id": "ajroumiya.l25.grammar-6#9",
+      "type": "analysis",
+      "words": ["هٰذَا", "كِتَابُ", "زَيْدٍ"],
+      "fr": "C'est le livre de Zayd.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مُضَافٌ إِلَيْهِ", "fr": "second terme de l'annexion" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْرُورٌ", "fr": "génitif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|زَيْدٍ} : second terme de l'annexion, au génitif ; la marque de son génitif est la kasra apparente."
+        }
+      ],
+      "explain": "{ar|زَيْدٍ} est le complément d'annexion de {ar|كِتَابُ} : au génitif, avec la kasra."
+    },
+    {
+      "id": "ajroumiya.l25.grammar-6#10",
+      "type": "spot",
+      "instruction": "Touche l'annexé.",
+      "instructionAr": "عَيِّنِ الْمُضَافَ.",
+      "words": ["قَرَأْتُ", "كِتَابَ", "زَيْدٍ."],
+      "answers": [1],
+      "fr": "J'ai lu le livre de Zayd.",
+      "explain": "{ar|كِتَابَ} est l'annexé : il n'a ni article ni tanwin (ici à l'accusatif, complément d'objet). {ar|زَيْدٍ} est le complément d'annexion."
+    },
+    {
+      "id": "ajroumiya.l25.grammar-6#11",
+      "type": "order",
+      "fr": "La lettre de l'enseignant est nouvelle.",
+      "answers": [["رِسَالَةُ", "الْمُعَلِّمِ", "جَدِيدَةٌ"]],
+      "punctuation": ".",
+      "explain": "Le sujet est l'annexion {ar|رِسَالَةُ الْمُعَلِّمِ} ; le prédicat {ar|جَدِيدَةٌ} est féminin comme {ar|رِسَالَةُ}."
+    },
+    {
+      "id": "ajroumiya.l25.grammar-6#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "La lettre de l'enseignant.",
+      "answers": ["رِسَالَةُ الْمُعَلِّمِ."],
+      "explain": "{ar|رِسَالَةُ} sans article ni tanwin, puis {ar|الْمُعَلِّمِ} au génitif."
+    }
+  ]
+}

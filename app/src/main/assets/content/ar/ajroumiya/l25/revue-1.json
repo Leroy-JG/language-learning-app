@@ -1,0 +1,153 @@
+{
+  "id": "ajroumiya.l25.revue-1",
+  "type": "review",
+  "title": "Ce que tu sais déjà",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l25.revue-1#1",
+      "type": "tip",
+      "title": "Les marques du génitif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au chapitre 7, tu as vu les marques du génitif ; au chapitre 2, tu as vu que le génitif est l'un des signes du nom. Ce chapitre explique **ce qui met un mot au génitif**."
+        },
+        {
+          "type": "rappel",
+          "ar": "وَلِلْخَفْضِ ثَلَاثُ عَلَامَاتٍ: الْكَسْرَةُ، الْيَاءُ، وَالْفَتْحَةُ.",
+          "fr": "Le génitif a trois marques : la kasra, le yā' et la fatha."
+        },
+        {
+          "type": "table",
+          "header": ["La marque", "Elle marque le génitif…"],
+          "rows": [
+            [
+              "la kasra ({ar|الْكَسْرَةُ})",
+              "du nom au singulier, du pluriel brisé qui prend le tanwin et du pluriel féminin sain"
+            ],
+            ["le yā' ({ar|الْيَاءُ})", "des cinq noms, du duel et du pluriel masculin sain"],
+            [
+              "la fatha ({ar|الْفَتْحَةُ})",
+              "du nom qui ne prend pas le tanwin (le diptote), sans article ni annexion"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l25.revue-1#2",
+      "type": "sort",
+      "categories": [ { "fr": "la kasra" }, { "fr": "le yā'" }, { "fr": "la fatha" } ],
+      "cards": [
+        { "ar": "أَخِيكَ", "category": 1 },
+        { "ar": "الطَّالِبَيْنِ", "category": 1 },
+        { "ar": "بَيْتٍ", "category": 0 },
+        { "ar": "أَقْلَامٍ", "category": 0 },
+        { "ar": "عُمَرَ", "category": 2 },
+        { "ar": "مَدَارِسَ", "category": 2 }
+      ],
+      "instruction": "Si ce mot est au génitif, quelle est sa marque ?",
+      "instructionAr": "إِنْ كَانَتْ هٰذِهِ الْكَلِمَةُ مَجْرُورَةً فَمَا عَلَامَةُ جَرِّهَا؟",
+      "explain": "Le yā' marque les cinq noms ({ar|أَخِيكَ}) et le duel ({ar|الطَّالِبَيْنِ}). La kasra marque le nom au singulier ({ar|بَيْتٍ}) et le pluriel brisé qui prend le tanwin ({ar|أَقْلَامٍ}). La fatha marque le diptote sans article ni annexion : un nom propre ({ar|عُمَرَ}) ou un pluriel de la forme {ar|مَفَاعِلُ} ({ar|مَدَارِسَ})."
+    },
+    {
+      "id": "ajroumiya.l25.revue-1#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle forme est un duel au génitif ?" },
+      "choices": [ { "ar": "الطَّالِبَيْنِ" }, { "ar": "الطَّالِبَاتِ" }, { "ar": "الطَّالِبَانِ" } ],
+      "answer": 0,
+      "explain": "{ar|الطَّالِبَيْنِ} : le yā' est la marque du génitif du duel. {ar|الطَّالِبَانِ} est le duel au nominatif ; {ar|الطَّالِبَاتِ} est un pluriel féminin sain."
+    },
+    {
+      "id": "ajroumiya.l25.revue-1#4",
+      "type": "analysis",
+      "words": ["زَيْدٌ", "فِي", "الْمَسْجِدِ"],
+      "fr": "Zayd est dans la mosquée.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمٌ", "fr": "nom" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْرُورٌ", "fr": "génitif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْمَسْجِدِ} : nom, au génitif ; la marque de son génitif est la kasra apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l25.revue-1#5",
+      "type": "fill_gap",
+      "sentence": "سَلَّمْتُ عَلَى {0}.",
+      "fr": "J'ai salué ton frère.",
+      "gaps": [ { "answers": ["أَخِيكَ"] } ],
+      "options": ["أَخِيكَ", "أَخُوكَ", "أَخَاكَ"],
+      "explain": "{ar|أَخِيكَ} : l'un des cinq noms, au génitif après {ar|عَلَى}, avec le yā'. {ar|أَخُوكَ} est le nominatif et {ar|أَخَاكَ} l'accusatif."
+    },
+    {
+      "id": "ajroumiya.l25.revue-1#6",
+      "type": "true_false",
+      "statement": { "fr": "Au génitif, le pluriel féminin sain prend le yā'." },
+      "answer": false,
+      "explain": "Non : il prend la kasra. Le yā' marque le pluriel masculin sain."
+    },
+    {
+      "id": "ajroumiya.l25.revue-1#7",
+      "type": "spot",
+      "instruction": "Touche les mots au génitif.",
+      "instructionAr": "عَيِّنِ الْكَلِمَاتِ الْمَجْرُورَةَ.",
+      "words": ["سَلَّمْتُ", "عَلَى", "مُدَرِّسَاتِ", "الْمَدْرَسَةِ."],
+      "answers": [2, 3],
+      "fr": "J'ai salué les enseignantes de l'école.",
+      "explain": "{ar|مُدَرِّسَاتِ} est après la préposition {ar|عَلَى} ; {ar|الْمَدْرَسَةِ} est le second terme de l'annexion. Les deux sont au génitif, avec la kasra."
+    },
+    {
+      "id": "ajroumiya.l25.revue-1#8",
+      "type": "order",
+      "fr": "Je suis passé près de ton père.",
+      "answers": [["مَرَرْتُ", "بِأَبِيكَ"]],
+      "punctuation": ".",
+      "explain": "La préposition {ar|بِ} est collée au nom : {ar|بِأَبِيكَ}. C'est l'un des cinq noms, au génitif, avec le yā'."
+    },
+    {
+      "id": "ajroumiya.l25.revue-1#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai salué les deux cheikhs.",
+      "answers": ["سَلَّمْتُ عَلَى الشَّيْخَيْنِ"],
+      "explain": "{ar|الشَّيْخَيْنِ} est un duel au génitif après {ar|عَلَى} : le yā'."
+    }
+  ]
+}

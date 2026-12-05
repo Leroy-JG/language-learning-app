@@ -1,0 +1,261 @@
+{
+  "id": "ajroumiya.r02.revue-7",
+  "type": "review",
+  "title": "Ẓanna et ses sœurs : rappel",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.r02.revue-7#1",
+      "type": "tip",
+      "title": "Les verbes qui ont deux compléments d'objet",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au chapitre 17, tu as vu les verbes de la famille de {ar|ظَنَّ} : le sujet et le prédicat deviennent deux compléments d'objet."
+        },
+        {
+          "type": "rappel",
+          "ar": "وَأَمَّا ظَنَنْتُ وَأَخَوَاتُهَا فَإِنَّهَا تَنْصِبُ الْمُبْتَدَأَ وَالْخَبَرَ عَلَى أَنَّهُمَا مَفْعُولَانِ لَهَا، وَهِيَ: ظَنَنْتُ، حَسِبْتُ، خِلْتُ، زَعَمْتُ، رَأَيْتُ، عَلِمْتُ، وَوَجَدْتُ، وَاتَّخَذْتُ، وَجَعَلْتُ، وَسَمِعْتُ. تَقُولُ: ظَنَنْتُ زَيْدًا قَائِمًا، وَرَأَيْتُ عَمْرًا شَاخِصًا، وَمَا أَشْبَهَ ذٰلِكَ.",
+          "fr": "Quant à « ẓanantu » et ses sœurs, elles mettent le sujet et le prédicat à l'accusatif, en tant que deux compléments d'objet pour elles. Ce sont : « ẓanantu », « ḥasibtu », « khiltu », « zaʿamtu », « raʾaytu », « ʿalimtu », « wajadtu », « ittakhadhtu », « jaʿaltu » et « samiʿtu ». Tu dis : « J'ai pensé que Zayd était debout », « J'ai été convaincu que ʿAmr partait en voyage », et ce qui ressemble à cela."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Dans le passage du livre ?", "Sa famille chez le professeur"],
+          "rows": [
+            ["{ar|ظَنَّ}", "oui", "la probabilité"],
+            ["{ar|حَسِبَ}", "oui", "la probabilité"],
+            ["{ar|خَالَ} (le livre écrit {ar|خِلْتُ})", "oui", "la probabilité"],
+            ["{ar|زَعَمَ}", "oui", "la probabilité"],
+            ["{ar|رَأَى}", "oui", "la certitude"],
+            ["{ar|عَلِمَ}", "oui", "la certitude"],
+            ["{ar|وَجَدَ}", "oui", "la certitude"],
+            ["{ar|اِتَّخَذَ}", "oui", "la transformation"],
+            ["{ar|جَعَلَ}", "oui", "la transformation"],
+            ["{ar|سَمِعَ}", "oui", "à part (deux avis)"],
+            ["{ar|صَيَّرَ}", "non", "la transformation"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.r02.revue-7#2",
+      "type": "question",
+      "prompt": { "fr": "Que font {ar|ظَنَّ} et ses sœurs au sujet et au prédicat de la phrase nominale ?" },
+      "choices": [
+        { "fr": "elles mettent les deux à l'accusatif, comme deux compléments d'objet" },
+        { "fr": "elles mettent le sujet à l'accusatif et laissent le prédicat au nominatif" },
+        { "fr": "elles laissent le sujet au nominatif et mettent le prédicat à l'accusatif" }
+      ],
+      "answer": 0,
+      "explain": "Avec {ar|ظَنَّ}, le sujet et le prédicat passent tous les deux à l'accusatif. « Sujet à l'accusatif, prédicat au nominatif » est la réponse de {ar|إِنَّ} ; « sujet au nominatif, prédicat à l'accusatif » est celle de {ar|كَانَ}."
+    },
+    {
+      "id": "ajroumiya.r02.revue-7#3",
+      "type": "sort",
+      "categories": [ { "ar": "كَانَ وَأَخَوَاتُهَا" }, { "ar": "إِنَّ وَأَخَوَاتُهَا" }, { "ar": "ظَنَّ وَأَخَوَاتُهَا" } ],
+      "cards": [
+        { "ar": "لَيْسَ", "category": 0 },
+        { "ar": "أَصْبَحَ", "category": 0 },
+        { "ar": "لَعَلَّ", "category": 1 },
+        { "ar": "لَيْتَ", "category": 1 },
+        { "ar": "خَالَ", "category": 2 },
+        { "ar": "زَعَمَ", "category": 2 }
+      ],
+      "instruction": "Range chaque mot dans la famille de son agent.",
+      "explain": "{ar|لَيْسَ} et {ar|أَصْبَحَ} sont des sœurs de {ar|كَانَ} ; {ar|لَعَلَّ} et {ar|لَيْتَ} sont des sœurs de {ar|إِنَّ} ; {ar|خَالَ} et {ar|زَعَمَ} sont des sœurs de {ar|ظَنَّ}."
+    },
+    {
+      "id": "ajroumiya.r02.revue-7#4",
+      "type": "analysis",
+      "words": ["ظَنَّ", "حَامِدٌ", "زَيْدًا", "عَالِمًا"],
+      "fr": "Ḥāmid a pensé que Zayd était savant.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ أَوَّلُ", "fr": "premier complément d'objet" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|حَامِدٌ} : sujet du verbe, au nominatif ; la marque de son nominatif est la damma apparente."
+        },
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ بِهِ أَوَّلُ", "fr": "premier complément d'objet" },
+                { "ar": "مَفْعُولٌ بِهِ ثَانٍ", "fr": "deuxième complément d'objet" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|زَيْدًا} : premier complément d'objet, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        },
+        {
+          "word": 3,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ بِهِ ثَانٍ", "fr": "deuxième complément d'objet" },
+                { "ar": "مَفْعُولٌ بِهِ أَوَّلُ", "fr": "premier complément d'objet" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 1,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|عَالِمًا} : deuxième complément d'objet, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.r02.revue-7#5",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|ظَنَّ حَامِدٌ زَيْدًا عَالِمًا}, {ar|حَامِدٌ} est le premier complément d'objet." },
+      "answer": false,
+      "explain": "{ar|حَامِدٌ} est le sujet du verbe, au nominatif. Le premier complément est {ar|زَيْدًا}."
+    },
+    {
+      "id": "ajroumiya.r02.revue-7#6",
+      "type": "question",
+      "prompt": { "fr": "Selon le professeur, dans quelle famille est {ar|رَأَى} dans {ar|رَأَيْتُ عَمْرًا شَاخِصًا} ?" },
+      "choices": [ { "fr": "la certitude" }, { "fr": "la probabilité" }, { "fr": "la transformation" } ],
+      "answer": 0,
+      "explain": "Le professeur range {ar|رَأَى} (« être convaincu ») avec {ar|عَلِمَ} et {ar|وَجَدَ} : les verbes de certitude."
+    },
+    {
+      "id": "ajroumiya.r02.revue-7#7",
+      "type": "sort",
+      "categories": [ { "fr": "la certitude" }, { "fr": "la probabilité" }, { "fr": "la transformation" } ],
+      "cards": [
+        { "ar": "عَلِمَ", "category": 0 },
+        { "ar": "وَجَدَ", "category": 0 },
+        { "ar": "ظَنَّ", "category": 1 },
+        { "ar": "حَسِبَ", "category": 1 },
+        { "ar": "زَعَمَ", "category": 1 },
+        { "ar": "صَيَّرَ", "category": 2 },
+        { "ar": "اِتَّخَذَ", "category": 2 },
+        { "ar": "جَعَلَ", "category": 2 }
+      ],
+      "instruction": "Range chaque verbe dans sa famille, selon le professeur.",
+      "explain": "Certitude : {ar|عَلِمَ}, {ar|رَأَى}, {ar|وَجَدَ}. Probabilité : {ar|ظَنَّ}, {ar|حَسِبَ}, {ar|زَعَمَ}, {ar|خَالَ}. Transformation : {ar|صَيَّرَ}, {ar|جَعَلَ}, {ar|اِتَّخَذَ}."
+    },
+    {
+      "id": "ajroumiya.r02.revue-7#8",
+      "type": "spot",
+      "instruction": "Touche le premier complément d'objet.",
+      "instructionAr": "عَيِّنِ الْمَفْعُولَ بِهِ الْأَوَّلَ.",
+      "words": ["حَسِبَ", "زَيْدٌ", "عَمْرًا", "غَائِبًا"],
+      "answers": [2],
+      "fr": "Zayd a supposé que ʿAmr était absent.",
+      "explain": "{ar|زَيْدٌ} est le sujet du verbe. Le premier complément est {ar|عَمْرًا} ; le deuxième est {ar|غَائِبًا}."
+    },
+    {
+      "id": "ajroumiya.r02.revue-7#9",
+      "type": "fill_gap",
+      "sentence": "خِلْتُ الْمُدَرِّسَ {0}.",
+      "fr": "Je me suis imaginé que l'enseignant était ignorant.",
+      "gaps": [ { "answers": ["جَاهِلًا"] } ],
+      "options": ["جَاهِلًا", "جَاهِلٌ", "جَاهِلِينَ"],
+      "explain": "Le deuxième complément est à l'accusatif : {ar|جَاهِلًا}. {ar|جَاهِلٌ} serait un nominatif et {ar|جَاهِلِينَ} un pluriel."
+    },
+    {
+      "id": "ajroumiya.r02.revue-7#10",
+      "type": "order",
+      "fr": "Allah a pris Ibrāhīm pour ami.",
+      "answers": [["اِتَّخَذَ", "اللَّهُ", "إِبْرَاهِيمَ", "خَلِيلًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe {ar|اِتَّخَذَ}, son sujet {ar|اللَّهُ}, puis le premier complément {ar|إِبْرَاهِيمَ} et le deuxième {ar|خَلِيلًا}."
+    },
+    {
+      "id": "ajroumiya.r02.revue-7#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai trouvé la leçon difficile.",
+      "answers": ["وَجَدْتُ الدَّرْسَ صَعْبًا", "وَجَدْتُ أَنَّ الدَّرْسَ صَعْبٌ"],
+      "explain": "{ar|وَجَدْتُ} + le premier complément {ar|الدَّرْسَ} + le deuxième {ar|صَعْبًا}."
+    }
+  ]
+}

@@ -1,0 +1,316 @@
+{
+  "id": "ajroumiya.r03.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.r03.quiz#1",
+      "type": "analysis",
+      "words": ["رَكِبْتُ", "الْفَرَسَ"],
+      "fr": "J'ai monté le cheval.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْفَرَسَ} : complément d'objet, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "C'est l'exemple du livre : {ar|الْفَرَسَ} est le complément d'objet, à l'accusatif, avec la fatha."
+    },
+    {
+      "id": "ajroumiya.r03.quiz#2",
+      "type": "spot",
+      "instruction": "Touche l'état.",
+      "instructionAr": "عَيِّنِ الْحَالَ.",
+      "words": ["رَجَعَ", "الطَّالِبُ", "مَسْرُورًا"],
+      "answers": [2],
+      "fr": "L'étudiant est rentré joyeux.",
+      "explain": "{ar|مَسْرُورًا} dit dans quel état l'étudiant est rentré : c'est l'état."
+    },
+    {
+      "id": "ajroumiya.r03.quiz#3",
+      "type": "analysis",
+      "words": ["جَاءَ", "الطُّلَّابُ", "إِلَّا", "زَيْدًا"],
+      "fr": "Les étudiants sont venus, sauf Zayd.",
+      "targets": [
+        {
+          "word": 3,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مُسْتَثْنًى", "fr": "mot exclu" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "تَمْيِيزٌ", "fr": "précision" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 1
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|زَيْدًا} : mot exclu, à l'accusatif ; la marque de son accusatif est la fatha apparente."
+        }
+      ],
+      "explain": "La phrase est complète et affirmative : le mot exclu est à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.r03.quiz#4",
+      "type": "sort",
+      "categories": [ { "fr": "simple" }, { "fr": "annexé" }, { "fr": "semblable à l'annexé" } ],
+      "cards": [
+        { "ar": "لَا رَجُلَيْنِ فِي الدَّارِ", "category": 0 },
+        { "ar": "لَا طَالِبَ عِلْمٍ فِي الْفَصْلِ", "category": 1 },
+        { "ar": "لَا مُنْفِقًا مَالَهُ بَخِيلٌ", "category": 2 }
+      ],
+      "instruction": "Simple, annexé ou semblable à l'annexé ?",
+      "explain": "Le duel sans complément est simple ; {ar|طَالِبَ عِلْمٍ} est annexé ; {ar|مُنْفِقًا} est suivi de {ar|مَالَهُ}, qui complète son sens."
+    },
+    {
+      "id": "ajroumiya.r03.quiz#5",
+      "type": "spot",
+      "instruction": "Touche le complément de cause.",
+      "instructionAr": "عَيِّنِ الْمَفْعُولَ لِأَجْلِهِ.",
+      "words": ["سَكَتَ", "الْوَلَدُ", "خَوْفًا", "مِنَ", "الْمُدَرِّسِ."],
+      "answers": [2],
+      "fr": "L'enfant s'est tu par peur du professeur.",
+      "explain": "{ar|خَوْفًا} dit pourquoi l'enfant s'est tu. {ar|الْمُدَرِّسِ} est au génitif, après {ar|مِنَ}."
+    },
+    {
+      "id": "ajroumiya.r03.quiz#6",
+      "type": "question",
+      "prompt": {
+        "fr": "Quelle sorte de substitut du complément absolu est {ar|كَثِيرًا} dans {ar|وَاذْكُرُوا اللَّهَ كَثِيرًا} ?"
+      },
+      "choices": [
+        { "fr": "l'adjectif du nom d'action supprimé" },
+        { "fr": "un synonyme du nom d'action" },
+        { "fr": "un mot qui dit le nombre" },
+        { "fr": "{ar|كُلٌّ} ou {ar|بَعْضٌ}" }
+      ],
+      "answer": 0,
+      "explain": "L'expression d'origine est {ar|ذِكْرًا كَثِيرًا} : on a supprimé le nom d'action et gardé son adjectif."
+    },
+    {
+      "id": "ajroumiya.r03.quiz#7",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|جَاءَ زَيْدٌ يَضْحَكُ}, la phrase {ar|يَضْحَكُ} est à la place de l'accusatif." },
+      "answer": true,
+      "explain": "La phrase {ar|يَضْحَكُ} tient la place de l'état {ar|ضَاحِكًا} : elle est à la place de l'accusatif."
+    },
+    {
+      "id": "ajroumiya.r03.quiz#8",
+      "type": "question",
+      "prompt": {
+        "fr": "Selon le professeur, dans {ar|جَاءَ الْقَوْمُ مَا عَدَا زَيْدًا}, pourquoi le mot exclu ne peut-il pas être au génitif ?"
+      },
+      "choices": [
+        { "fr": "parce que {ar|مَا} précède : {ar|عَدَا} est alors un verbe" },
+        { "fr": "parce que l'exception est coupée" },
+        { "fr": "parce que {ar|زَيْدًا} est un nom propre" }
+      ],
+      "answer": 0,
+      "explain": "Après {ar|مَا}, l'outil est obligatoirement un verbe : le mot exclu est à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.r03.quiz#9",
+      "type": "true_false",
+      "statement": { "fr": "On dit {ar|يَا أَيُّهَا الطَّالِبُ} pour appeler « l'étudiant » avec l'article." },
+      "answer": true,
+      "explain": "L'article n'entre pas sur le nom interpellé : on passe par {ar|أَيُّهَا}."
+    },
+    {
+      "id": "ajroumiya.r03.quiz#10",
+      "type": "question",
+      "prompt": { "fr": "Un complément de cause précédé de l'article se met plutôt…" },
+      "choices": [ { "fr": "au génitif, avec {ar|لِ}" }, { "fr": "à l'accusatif" }, { "fr": "au nominatif" } ],
+      "answer": 0,
+      "explain": "Avec l'article, le génitif est le plus fréquent : {ar|ضَرَبْتُ ابْنِي لِلتَّأْدِيبِ}."
+    },
+    {
+      "id": "ajroumiya.r03.quiz#11",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدٌ.",
+      "fr": "Zayd vous a frappés (des hommes).",
+      "gaps": [ { "answers": ["ضَرَبَكُمْ"] } ],
+      "options": ["ضَرَبَكُمْ", "ضَرَبَكُنَّ", "ضَرَبَكُمَا"],
+      "explain": "« Vous » (des hommes) : {ar|كُمْ}. {ar|كُنَّ} : des femmes ; {ar|كُمَا} : deux personnes."
+    },
+    {
+      "id": "ajroumiya.r03.quiz#12",
+      "type": "analysis",
+      "words": ["يَا", "مُنْفِقًا", "مَالَهُ", "أَحْسَنْتَ"],
+      "fr": "Ô toi qui dépenses ton argent, tu as bien fait !",
+      "targets": [
+        {
+          "word": 0,
+          "steps": [
+            {
+              "ask": { "ar": "نَوْعُ الْكَلِمَةِ", "fr": "la sorte de mot" },
+              "choices": [
+                { "ar": "حَرْفُ نِدَاءٍ", "fr": "particule d'appel" },
+                { "ar": "حَرْفُ جَرٍّ", "fr": "préposition" },
+                { "ar": "حَرْفُ نَفْيٍ", "fr": "particule de négation" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحُكْمُ", "fr": "le statut" },
+              "choices": [
+                { "ar": "مَبْنِيٌّ", "fr": "invariable" },
+                { "ar": "مَرْفُوعٌ", "fr": "au nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "à l'accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "عَلَى مَاذَا", "fr": "sur quoi" },
+              "choices": [
+                { "ar": "السُّكُونِ", "fr": "le sukūn" },
+                { "ar": "الْفَتْحِ", "fr": "la fatha" },
+                { "ar": "الضَّمِّ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "عَلَى"
+            }
+          ],
+          "fr": "{ar|يَا} : particule d'appel, invariable, sur le sukūn."
+        },
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "مُنَادًى", "fr": "nom interpellé" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ نَصْبِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|مُنْفِقًا} : nom interpellé à l'accusatif, avec la fatha apparente."
+        }
+      ],
+      "explain": "Semblable à l'annexé : variable, à l'accusatif."
+    },
+    {
+      "id": "ajroumiya.r03.quiz#13",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|إِيَّاكِ ضَرَبْتُ} ?" },
+      "choices": [
+        { "fr": "C'est toi (une femme) que j'ai frappée." },
+        { "fr": "C'est toi (un homme) que j'ai frappé." },
+        { "fr": "Elle t'a frappée." },
+        { "fr": "Je l'ai frappée." }
+      ],
+      "answer": 0,
+      "explain": "{ar|إِيَّاكِ} : « toi » à une femme. Le pronom isolé est avancé devant le verbe."
+    },
+    {
+      "id": "ajroumiya.r03.quiz#14",
+      "type": "true_false",
+      "statement": { "fr": "Le nom d'action peut prendre la place du verbe quand il exprime un ordre." },
+      "answer": true,
+      "explain": "C'est la remarque du professeur : {ar|ضَرْبًا لِزَيْدٍ} veut dire « frappe Zayd ! »."
+    },
+    {
+      "id": "ajroumiya.r03.quiz#15",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd s'est levé par respect pour ʿAmr.",
+      "answers": ["قَامَ زَيْدٌ إِجْلَالًا لِعَمْرٍو.", "قَامَ زَيْدٌ لِإِجْلَالِ عَمْرٍو."],
+      "explain": "Le verbe, le sujet, le complément de cause à l'accusatif, puis {ar|لِعَمْرٍو}."
+    },
+    {
+      "id": "ajroumiya.r03.quiz#16",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "جَاءَ الْقَوْمُ غَيْرَ {0}.",
+      "answers": ["زَيْدٍ"],
+      "fr": "Les gens sont venus, excepté Zayd.",
+      "harakat": true,
+      "explain": "Le mot exclu est annexé à {ar|غَيْرَ} : au génitif, {ar|زَيْدٍ}."
+    }
+  ]
+}

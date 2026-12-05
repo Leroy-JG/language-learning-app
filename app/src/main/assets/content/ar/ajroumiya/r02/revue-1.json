@@ -1,0 +1,216 @@
+{
+  "id": "ajroumiya.r02.revue-1",
+  "type": "review",
+  "title": "Le nominatif et le sujet du verbe : rappel",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.r02.revue-1#1",
+      "type": "tip",
+      "title": "Les sept mots au nominatif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au chapitre 12, tu as vu que le livre compte sept sortes de mots au nominatif, puis tu as étudié la première : le sujet du verbe."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْمَرْفُوعَاتُ سَبْعَةٌ، وَهِيَ: الْفَاعِلُ، وَالْمَفْعُولُ الَّذِي لَمْ يُسَمَّ فَاعِلُهُ، وَالْمُبْتَدَأُ وَخَبَرُهُ، وَاسْمُ كَانَ وَأَخَوَاتِهَا، وَخَبَرُ إِنَّ وَأَخَوَاتِهَا، وَالتَّابِعُ لِلْمَرْفُوعِ، وَهُوَ أَرْبَعَةُ أَشْيَاءَ: النَّعْتُ، وَالْعَطْفُ، وَالتَّوْكِيدُ، وَالْبَدَلُ.",
+          "fr": "Les mots au nominatif sont au nombre de sept : le sujet du verbe, l'objet dont le sujet n'a pas été nommé (le sujet du verbe passif), le sujet de la phrase nominale et son prédicat, le nom de {ar|كَانَ} et de ses sœurs, le prédicat de {ar|إِنَّ} et de ses sœurs, et ce qui suit un mot au nominatif, qui est de quatre sortes : l'adjectif, la coordination, la confirmation et le substitutif."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْفَاعِلُ هُوَ: الِاسْمُ الْمَرْفُوعُ الْمَذْكُورُ قَبْلَهُ فِعْلُهُ.",
+          "fr": "Le sujet du verbe est : le nom au nominatif dont le verbe est mentionné avant lui."
+        },
+        {
+          "type": "table",
+          "header": ["Le rôle", "En arabe", "L'exemple", "Le mot"],
+          "rows": [
+            ["le sujet du verbe", "{ar|الْفَاعِلُ}", "{ar|جَاءَ زَيْدٌ.}", "{ar|زَيْدٌ}"],
+            ["le substitut du sujet (le sujet du verbe passif)", "{ar|نَائِبُ الْفَاعِلِ}", "{ar|ضُرِبَ زَيْدٌ.}", "{ar|زَيْدٌ}"],
+            ["le sujet de la phrase nominale", "{ar|الْمُبْتَدَأُ}", "{ar|زَيْدٌ مُجْتَهِدٌ.}", "{ar|زَيْدٌ}"],
+            ["son prédicat", "{ar|الْخَبَرُ}", "{ar|زَيْدٌ مُجْتَهِدٌ.}", "{ar|مُجْتَهِدٌ}"],
+            ["le nom de {ar|كَانَ}", "{ar|اسْمُ كَانَ}", "{ar|كَانَ الْبَابُ مَفْتُوحًا.}", "{ar|الْبَابُ}"],
+            ["le prédicat de {ar|إِنَّ}", "{ar|خَبَرُ إِنَّ}", "{ar|إِنَّ اللَّهَ غَفُورٌ.}", "{ar|غَفُورٌ}"],
+            [
+              "ce qui suit un mot au nominatif",
+              "{ar|تَابِعُ الْمَرْفُوعِ}",
+              "{ar|جَاءَ زَيْدٌ الْمُجْتَهِدُ.}",
+              "{ar|الْمُجْتَهِدُ}"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.r02.revue-1#2",
+      "type": "question",
+      "prompt": { "fr": "Combien de sortes de mots au nominatif le livre compte-t-il ?" },
+      "choices": [ { "fr": "sept" }, { "fr": "quatre" }, { "fr": "douze" } ],
+      "answer": 0,
+      "explain": "Sept : le sujet du verbe, le substitut du sujet, le sujet de la phrase nominale, son prédicat, le nom de {ar|كَانَ}, le prédicat de {ar|إِنَّ}, et ce qui suit un mot au nominatif."
+    },
+    {
+      "id": "ajroumiya.r02.revue-1#3",
+      "type": "sort",
+      "categories": [ { "fr": "au nominatif" }, { "fr": "à l'accusatif" } ],
+      "cards": [
+        { "ar": "نَائِبُ الْفَاعِلِ", "category": 0 },
+        { "ar": "الْمَفْعُولُ بِهِ", "category": 1 },
+        { "ar": "خَبَرُ إِنَّ", "category": 0 },
+        { "ar": "خَبَرُ كَانَ", "category": 1 },
+        { "ar": "الْمُبْتَدَأُ", "category": 0 },
+        { "ar": "اسْمُ إِنَّ", "category": 1 }
+      ],
+      "instruction": "Ce rôle est-il au nominatif ou à l'accusatif ?",
+      "instructionAr": "أَهٰذِهِ الْوَظِيفَةُ مَرْفُوعَةٌ أَمْ مَنْصُوبَةٌ؟",
+      "explain": "Au nominatif : le substitut du sujet, le prédicat de {ar|إِنَّ} et le sujet de la phrase nominale. À l'accusatif : l'objet direct, le prédicat de {ar|كَانَ} et le nom de {ar|إِنَّ}."
+    },
+    {
+      "id": "ajroumiya.r02.revue-1#4",
+      "type": "analysis",
+      "words": ["جَاءَ", "زَيْدٌ"],
+      "fr": "Zayd est venu.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|زَيْدٌ} : sujet du verbe, au nominatif ; la marque de son nominatif est la damma apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.r02.revue-1#5",
+      "type": "spot",
+      "instruction": "Touche le sujet du verbe.",
+      "instructionAr": "عَيِّنِ الْفَاعِلَ.",
+      "words": ["رَجَعَ", "الْوَلَدُ", "مِنَ", "الْمَدْرَسَةِ."],
+      "answers": [1],
+      "fr": "Le garçon est revenu de l'école.",
+      "explain": "{ar|الْوَلَدُ} est un nom au nominatif, et son verbe {ar|رَجَعَ} vient avant lui. {ar|الْمَدْرَسَةِ} est au génitif, après la préposition {ar|مِنْ}."
+    },
+    {
+      "id": "ajroumiya.r02.revue-1#6",
+      "type": "true_false",
+      "statement": { "fr": "Le sujet du verbe peut passer avant son verbe." },
+      "answer": false,
+      "explain": "Non, selon l'école de Basra, celle du professeur : un nom qui passe avant le verbe devient le sujet de la phrase nominale ; le sujet du verbe est alors un pronom caché."
+    },
+    {
+      "id": "ajroumiya.r02.revue-1#7",
+      "type": "question",
+      "prompt": { "fr": "Quelle phrase est juste ?" },
+      "choices": [ { "ar": "قَامَتْ هِنْدٌ" }, { "ar": "قَامَ هِنْدٌ" }, { "ar": "قَامُوا هِنْدٌ" } ],
+      "answer": 0,
+      "explain": "Le sujet {ar|هِنْدٌ} est une femme : le verbe reste au singulier et prend le tāʾ du féminin, {ar|قَامَتْ هِنْدٌ}. ({ar|هِنْدٌ} s'écrit aussi {ar|هِنْدُ}, sans tanwin : les deux sont permis.) {ar|قَامَ} n'a pas le tāʾ ; {ar|قَامُوا} contient déjà un pronom sujet, et il est masculin."
+    },
+    {
+      "id": "ajroumiya.r02.revue-1#8",
+      "type": "analysis",
+      "words": ["قَامَتِ", "الْهِنْدَاتُ"],
+      "fr": "Les Hind se sont levées.",
+      "targets": [
+        {
+          "word": 1,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" },
+                { "ar": "مُبْتَدَأٌ", "fr": "sujet de la phrase nominale" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" },
+                { "ar": "مَجْرُورٌ", "fr": "génitif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الضَّمَّةُ", "fr": "la damma" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ رَفْعِهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْهِنْدَاتُ} : sujet du verbe, au nominatif ; la marque de son nominatif est la damma apparente."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.r02.revue-1#9",
+      "type": "fill_gap",
+      "sentence": "{0} الطَّالِبَةُ إِلَى الْمَدْرَسَةِ.",
+      "fr": "L'étudiante est allée à l'école.",
+      "gaps": [ { "answers": ["ذَهَبَتِ"] } ],
+      "options": ["ذَهَبَتِ", "ذَهَبَ", "ذَهَبْنَ"],
+      "explain": "Le sujet est une femme, juste après le verbe : le tāʾ du féminin est obligatoire, {ar|ذَهَبَتِ} (avec la kasra, devant le mot à article). {ar|ذَهَبْنَ} contient déjà un pronom sujet."
+    },
+    {
+      "id": "ajroumiya.r02.revue-1#10",
+      "type": "order",
+      "fr": "Le secours d'Allah est venu.",
+      "answers": [["جَاءَ", "نَصْرُ", "اللَّهِ"], ["نَصْرُ", "اللَّهِ", "جَاءَ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, puis le sujet au nominatif {ar|نَصْرُ}, puis {ar|اللَّهِ} au génitif. Si le nom passe avant, la phrase se traduit pareil, mais le nom est alors le sujet de la phrase nominale."
+    },
+    {
+      "id": "ajroumiya.r02.revue-1#11",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Les Hind se lèvent.",
+      "answers": ["تَقُومُ الْهِنْدَاتُ.", "الْهِنْدَاتُ يَقُمْنَ."],
+      "explain": "Le sujet apparent féminin après le verbe : le verbe prend le préfixe {ar|تَ} et reste au singulier. Si le nom passe avant, le verbe a son propre sujet : le nūn des femmes, {ar|الْهِنْدَاتُ يَقُمْنَ}."
+    }
+  ]
+}

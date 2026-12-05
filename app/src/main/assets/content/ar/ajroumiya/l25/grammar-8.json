@@ -1,0 +1,203 @@
+{
+  "id": "ajroumiya.l25.grammar-8",
+  "type": "grammar",
+  "title": "Le génitif par le suiveur",
+  "icon": "road",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "ajroumiya.l25.grammar-8#1",
+      "type": "tip",
+      "title": "La troisième cause : suivre un mot au génitif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un mot est au génitif aussi quand il **suit** un mot au génitif : il prend son cas. Le suiveur peut être un adjectif, un mot coordonné, une confirmation ou un substitutif (chapitres 18 et 19)."
+        },
+        {
+          "type": "example",
+          "ar": "سَلَّمْتُ عَلَى الطَّالِبِ الْمُجْتَهِدِ.",
+          "fr": "J'ai salué l'étudiant appliqué."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|الطَّالِبِ} est au génitif à cause de {ar|عَلَى}. {ar|الْمُجْتَهِدِ} le décrit : il prend aussi le génitif."
+        }
+      ]
+    },
+    {
+      "id": "ajroumiya.l25.grammar-8#2",
+      "type": "question",
+      "prompt": {
+        "fr": "Dans {ar|سَلَّمْتُ عَلَى الطَّالِبِ الْمُجْتَهِدِ}, pourquoi {ar|الْمُجْتَهِدِ} est-il au génitif ?"
+      },
+      "choices": [
+        { "fr": "parce qu'il suit {ar|الطَّالِبِ}, qui est au génitif" },
+        { "fr": "parce qu'il est après une préposition" },
+        { "fr": "parce qu'il est dans une annexion" }
+      ],
+      "answer": 0,
+      "explain": "{ar|الْمُجْتَهِدِ} n'est pas juste après {ar|عَلَى} : il décrit {ar|الطَّالِبِ} et prend son cas."
+    },
+    {
+      "id": "ajroumiya.l25.grammar-8#3",
+      "type": "analysis",
+      "words": ["سَلَّمْتُ", "عَلَى", "الطَّالِبِ", "الْمُجْتَهِدِ"],
+      "fr": "J'ai salué l'étudiant appliqué.",
+      "targets": [
+        {
+          "word": 2,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "اِسْمٌ", "fr": "nom" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْرُورٌ", "fr": "génitif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الطَّالِبِ} : nom, au génitif ; la marque de son génitif est la kasra apparente."
+        },
+        {
+          "word": 3,
+          "steps": [
+            {
+              "ask": { "ar": "الْوَظِيفَةُ", "fr": "la fonction" },
+              "choices": [
+                { "ar": "نَعْتٌ", "fr": "adjectif" },
+                { "ar": "فَاعِلٌ", "fr": "sujet du verbe" },
+                { "ar": "مَفْعُولٌ بِهِ", "fr": "complément d'objet" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْحَالَةُ", "fr": "le cas" },
+              "choices": [
+                { "ar": "مَجْرُورٌ", "fr": "génitif" },
+                { "ar": "مَرْفُوعٌ", "fr": "nominatif" },
+                { "ar": "مَنْصُوبٌ", "fr": "accusatif" }
+              ],
+              "answer": 0
+            },
+            {
+              "ask": { "ar": "الْعَلَامَةُ", "fr": "la marque" },
+              "choices": [
+                { "ar": "الْكَسْرَةُ", "fr": "la kasra" },
+                { "ar": "الْفَتْحَةُ", "fr": "la fatha" },
+                { "ar": "الضَّمَّةُ", "fr": "la damma" }
+              ],
+              "answer": 0,
+              "lead": "وَعَلَامَةُ جَرِّهِ"
+            },
+            {
+              "ask": { "ar": "ظُهُورُ الْعَلَامَةِ", "fr": "la marque apparaît-elle ?" },
+              "choices": [ { "ar": "الظَّاهِرَةُ", "fr": "apparente" }, { "ar": "الْمُقَدَّرَةُ", "fr": "sous-entendue" } ],
+              "answer": 0
+            }
+          ],
+          "fr": "{ar|الْمُجْتَهِدِ} : adjectif, au génitif ; la marque de son génitif est la kasra apparente."
+        }
+      ],
+      "explain": "{ar|الطَّالِبِ} est au génitif après {ar|عَلَى} ; {ar|الْمُجْتَهِدِ} est son adjectif : même cas, même marque."
+    },
+    {
+      "id": "ajroumiya.l25.grammar-8#4",
+      "type": "tip",
+      "title": "La Fatiha : quatre mots au génitif par le suiveur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur cite le début de la sourate de l'Ouverture. Les mots {ar|رَبِّ}, {ar|الرَّحْمَنِ}, {ar|الرَّحِيمِ} et {ar|مَالِكِ} suivent {ar|اللَّهِ}, qui est au génitif après le {ar|لِ}."
+        },
+        {
+          "type": "table",
+          "header": ["Le verset", "La traduction"],
+          "rows": [
+            [
+              "{ar|الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ} (Coran 1:2)",
+              "« Louange à Allah, Seigneur de l'univers. »"
+            ],
+            ["{ar|الرَّحْمَنِ الرَّحِيمِ} (Coran 1:3)", "« Le Tout Miséricordieux, le Très Miséricordieux, »"],
+            ["{ar|مَالِكِ يَوْمِ الدِّينِ} (Coran 1:4)", "« Maître du Jour de la rétribution. »"]
+          ]
+        },
+        { "type": "note", "tone": "info", "text": "Les traductions des versets sont celles de le-coran.com." }
+      ]
+    },
+    {
+      "id": "ajroumiya.l25.grammar-8#5",
+      "type": "spot",
+      "instruction": "Touche le mot au génitif parce qu'il suit {ar|اللَّهِ}.",
+      "words": ["الْحَمْدُ", "لِلَّهِ", "رَبِّ", "الْعَالَمِينَ"],
+      "answers": [2],
+      "fr": "« Louange à Allah, Seigneur de l'univers. »",
+      "explain": "{ar|رَبِّ} suit {ar|اللَّهِ}. {ar|الْعَالَمِينَ} est au génitif, lui, par l'annexion : c'est le complément d'annexion de {ar|رَبِّ}."
+    },
+    {
+      "id": "ajroumiya.l25.grammar-8#6",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|مَالِكِ يَوْمِ الدِّينِ}, pourquoi {ar|يَوْمِ} est-il au génitif ?" },
+      "choices": [
+        { "fr": "par l'annexion à {ar|مَالِكِ}" },
+        { "fr": "parce qu'il suit {ar|مَالِكِ}" },
+        { "fr": "à cause d'une préposition" }
+      ],
+      "answer": 0,
+      "explain": "{ar|مَالِكِ} est annexé à {ar|يَوْمِ} : {ar|يَوْمِ} est son complément d'annexion, donc au génitif par l'annexion."
+    },
+    {
+      "id": "ajroumiya.l25.grammar-8#7",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "سَلَّمْتُ عَلَى الطَّالِبِ {0}.",
+      "answers": ["الْمُجْتَهِدِ"],
+      "fr": "J'ai salué l'étudiant appliqué.",
+      "harakat": true,
+      "hint": "Écris l'adjectif « appliqué », avec les voyelles.",
+      "explain": "L'adjectif suit {ar|الطَّالِبِ}, qui est au génitif : {ar|الْمُجْتَهِدِ} aussi."
+    },
+    {
+      "id": "ajroumiya.l25.grammar-8#8",
+      "type": "order",
+      "fr": "J'ai salué Zayd, le généreux.",
+      "answers": [["سَلَّمْتُ", "عَلَى", "زَيْدٍ", "الْكَرِيمِ"]],
+      "punctuation": ".",
+      "explain": "Après {ar|عَلَى}, {ar|زَيْدٍ} est au génitif et {ar|الْكَرِيمِ} le suit."
+    },
+    {
+      "id": "ajroumiya.l25.grammar-8#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai salué l'étudiant appliqué.",
+      "answers": ["سَلَّمْتُ عَلَى الطَّالِبِ الْمُجْتَهِدِ."],
+      "explain": "{ar|عَلَى}, puis {ar|الطَّالِبِ} au génitif et son adjectif {ar|الْمُجْتَهِدِ}."
+    }
+  ]
+}
