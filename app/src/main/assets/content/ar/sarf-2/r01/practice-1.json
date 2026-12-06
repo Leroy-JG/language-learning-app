@@ -12,23 +12,30 @@
       "blocks": [
         {
           "type": "table",
-          "header": ["Passé", "Présent", "Impératif", "Il dit le plus souvent…", "Son nom d'action"],
+          "header": ["Passé", "Présent", "Impératif", "Il dit le plus souvent…", "Transitif ?", "Son nom d'action"],
           "rows": [
             [
               "{ar|فَعُلَ}",
               "{ar|يَفْعُلُ}",
               "{ar|اُفْعُلْ}",
-              "des qualités qui durent ; jamais transitif",
+              "des qualités qui durent",
+              "jamais (selon le professeur)",
               "{ar|فُعُولَةٌ} ou {ar|فَعَالَةٌ}"
             ],
             [
               "{ar|فَعِلَ}",
               "{ar|يَفْعَلُ}",
               "{ar|اِفْعَلْ}",
-              "des états, des couleurs, des défauts ; le plus souvent intransitif",
-              "{ar|فَعَلٌ}"
+              "des états, des couleurs, des défauts",
+              "pas toujours : le plus souvent intransitif",
+              "{ar|فَعَلٌ} (s'il est intransitif)"
             ]
           ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "L'impératif part du présent : la hamza de liaison prend une damma si la {ar|عَيْنُ} du présent a une damma ({ar|يَفْعُلُ} → {ar|اُفْعُلْ}), et une kasra sinon ({ar|يَفْعَلُ} → {ar|اِفْعَلْ})."
         }
       ]
     },
@@ -122,7 +129,7 @@
     {
       "id": "sarf-2.r01.practice-1#6",
       "type": "question",
-      "prompt": { "fr": "Quel verbe est sûrement intransitif, d'après son passé ?" },
+      "prompt": { "fr": "Quel verbe est intransitif d'après la règle du professeur sur la mesure de son passé ?" },
       "choices": [ { "ar": "كَرُمَ" }, { "ar": "كَتَبَ" }, { "ar": "فَتَحَ" } ],
       "answer": 0,
       "explain": "Selon le professeur, un verbe {ar|فَعُلَ} n'est jamais transitif. {ar|كَتَبَ} et {ar|فَتَحَ} (sur {ar|فَعَلَ}) peuvent avoir un complément d'objet direct."
