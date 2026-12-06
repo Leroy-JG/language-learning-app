@@ -1,0 +1,55 @@
+{
+  "id": "sarf-2.r02.vocab-1",
+  "type": "vocabulary",
+  "title": "Rassembler, donner, empêcher",
+  "icon": "books",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r02.vocab-1#1",
+      "type": "tip",
+      "title": "Six verbes de plus",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Six verbes que le professeur range dans ses listes de sens : rassembler, disperser, donner, empêcher, repousser. On en a déjà vu d'autres : {ar|جَمَعَ}, {ar|مَنَعَ}, {ar|دَفَعَ}, {ar|أَبَى}."
+        }
+      ]
+    },
+    { "id": "sarf-2.r02.vocab-1#2", "type": "present", "item": "w:hashada" },
+    { "id": "sarf-2.r02.vocab-1#3", "type": "present", "item": "w:badhara" },
+    {
+      "id": "sarf-2.r02.vocab-1#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:hashada",
+      "distractors": ["w:badhara", "w:kataba", "w:dafaa"],
+      "explain": "{ar|حَشَدَ} : il a mobilisé, il a réuni une foule. {ar|بَذَرَ} : il a semé ; {ar|كَتَبَ} : il a écrit ; {ar|دَفَعَ} : il a poussé, il a payé."
+    },
+    { "id": "sarf-2.r02.vocab-1#5", "type": "present", "item": "w:qasama" },
+    { "id": "sarf-2.r02.vocab-1#6", "type": "present", "item": "w:manaha" },
+    {
+      "id": "sarf-2.r02.vocab-1#7",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:manaha",
+      "distractors": ["w:qasama", "w:badhara", "w:dafaa"],
+      "explain": "{ar|مَنَحَ} : il a octroyé. {ar|قَسَمَ} : il a partagé ; {ar|بَذَرَ} : il a semé ; {ar|دَفَعَ} : il a poussé, il a payé."
+    },
+    { "id": "sarf-2.r02.vocab-1#8", "type": "present", "item": "w:habasa" },
+    { "id": "sarf-2.r02.vocab-1#9", "type": "present", "item": "w:daraa-repel" },
+    {
+      "id": "sarf-2.r02.vocab-1#10",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:badhara", "w:qasama", "w:manaha", "w:habasa", "w:daraa-repel"]
+    },
+    { "id": "sarf-2.r02.vocab-1#11", "type": "typing", "ask": "fr", "item": "w:badhara" },
+    {
+      "id": "sarf-2.r02.vocab-1#12",
+      "type": "memory",
+      "mode": "ar-fr",
+      "items": ["w:hashada", "w:badhara", "w:qasama", "w:manaha", "w:habasa", "w:daraa-repel"]
+    }
+  ]
+}

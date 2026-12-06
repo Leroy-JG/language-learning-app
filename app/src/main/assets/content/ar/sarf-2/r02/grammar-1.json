@@ -1,0 +1,111 @@
+{
+  "id": "sarf-2.r02.grammar-1",
+  "type": "grammar",
+  "title": "À retenir ou à deviner ?",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r02.grammar-1#1",
+      "type": "tip",
+      "title": "Deux sortes de présents",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "يَنْقَسِمُ هٰذَا الْبَابُ إِلَى قِيَاسِيٍّ وَسَمَاعِيٍّ.",
+          "fr": "Cette porte se divise en régulier (qiyāsī) et en transmis par l'usage (samāʿī)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Comment sait-on quel présent prend un verbe dont le passé est {ar|فَعَلَ} ? Le professeur distingue deux cas."
+        },
+        {
+          "type": "table",
+          "header": ["Sorte", "Sens", "Comment on le connaît"],
+          "rows": [
+            [
+              "{ar|قِيَاسِيٌّ}",
+              "régulier",
+              "une **règle** donne la voyelle : on la devine d'après les lettres du verbe"
+            ],
+            [
+              "{ar|سَمَاعِيٌّ}",
+              "transmis par l'usage",
+              "aucune règle : on **apprend** le présent avec le verbe, tel qu'on l'entend"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans les exemples de l'astuce précédente, {ar|كَتَبَ} et {ar|ضَرَبَ} sont {ar|سَمَاعِيٌّ} : rien dans leurs lettres ne donne la damma de l'un ni la kasra de l'autre, il faut les retenir. Les règles qui suivent expliquent le reste, et {ar|ذَهَبَ} avec elles."
+        }
+      ]
+    },
+    { "id": "sarf-2.r02.grammar-1#2", "type": "present", "item": "w:qiyasi" },
+    { "id": "sarf-2.r02.grammar-1#3", "type": "present", "item": "w:samai" },
+    {
+      "id": "sarf-2.r02.grammar-1#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:qiyasi",
+      "distractors": ["w:samai", "w:qaida", "w:bab-2"],
+      "explain": "{ar|قِيَاسِيٌّ} : régulier, qui se déduit d'une règle. {ar|سَمَاعِيٌّ} est le présent qu'on apprend par l'usage."
+    },
+    {
+      "id": "sarf-2.r02.grammar-1#5",
+      "type": "question",
+      "prompt": { "fr": "Comment connaît-on le présent d'un verbe {ar|سَمَاعِيٌّ} ?" },
+      "choices": [
+        { "fr": "en l'apprenant avec son verbe, tel qu'on l'entend" },
+        { "fr": "grâce à une règle sur les lettres de son verbe" },
+        { "fr": "grâce à la voyelle de son passé" }
+      ],
+      "answer": 0,
+      "explain": "Un présent {ar|سَمَاعِيٌّ} n'a pas de règle : on le retient avec le verbe. C'est le cas de {ar|كَتَبَ} → {ar|يَكْتُبُ} et {ar|ضَرَبَ} → {ar|يَضْرِبُ}."
+    },
+    {
+      "id": "sarf-2.r02.grammar-1#6",
+      "type": "tip",
+      "title": "Le plan des règles",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne des règles pour **neuf** familles de verbes, rangées par la voyelle que prend la {ar|عَيْنُ} du présent. On les voit une à une."
+        },
+        {
+          "type": "table",
+          "header": ["Voyelle du présent", "Quand ?"],
+          "rows": [
+            ["une **kasra**", "la 1ʳᵉ lettre est un wāw ; la 3ᵉ lettre est un yā' ; verbe doublé et intransitif"],
+            [
+              "une **damma**",
+              "la 2ᵉ lettre est un wāw ; la 3ᵉ lettre est un wāw ; verbe doublé et transitif ; l'emporter dans une rivalité"
+            ],
+            ["une **fatha**", "la 2ᵉ ou la 3ᵉ lettre est une lettre de la gorge"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Les trois lettres du verbe portent des noms : {ar|فَاءُ الْفِعْلِ} (la 1ʳᵉ), {ar|عَيْنُ الْفِعْلِ} (la 2ᵉ) et {ar|لَامُ الْفِعْلِ} (la 3ᵉ). On les a vues à la Morphologie 1 : la balance {ar|فَعَلَ}."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r02.grammar-1#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:qiyasi", "w:samai", "w:qaida", "w:bab-2"]
+    },
+    {
+      "id": "sarf-2.r02.grammar-1#8",
+      "type": "true_false",
+      "statement": {
+        "fr": "Selon le professeur, le présent d'un verbe dont le passé est {ar|فَعَلَ} est toujours {ar|يَفْعُلُ}."
+      },
+      "answer": false,
+      "explain": "Il y a trois présents possibles : {ar|يَفْعُلُ}, {ar|يَفْعِلُ} et {ar|يَفْعَلُ}. Certains sont réguliers (une règle les donne), les autres {ar|سَمَاعِيٌّ}."
+    }
+  ]
+}
