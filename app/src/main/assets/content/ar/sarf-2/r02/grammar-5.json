@@ -34,7 +34,7 @@
         {
           "type": "note",
           "tone": "info",
-          "text": "Compare avec le chapitre précédent : un verbe {ar|فَعُلَ} n'est jamais transitif (selon le professeur) et un verbe {ar|فَعِلَ} est le plus souvent intransitif. La porte {ar|فَعَلَ} est la seule des trois à donner les deux sortes de verbes."
+          "text": "Compare avec le chapitre précédent : un verbe {ar|فَعُلَ} n'est jamais transitif (selon le professeur) et un verbe {ar|فَعِلَ} est le plus souvent intransitif (mais {ar|عَلِمَ} et {ar|شَرِبَ} ont un complément d'objet). La porte {ar|فَعَلَ} est celle où les verbes intransitifs et transitifs sont tous deux très nombreux."
         }
       ]
     },
@@ -79,14 +79,14 @@
     {
       "id": "sarf-2.r02.grammar-5#5",
       "type": "question",
-      "prompt": { "fr": "Quelle porte contient à la fois des verbes intransitifs et des verbes transitifs ?" },
+      "prompt": { "fr": "Quelle porte ne contient jamais de verbe transitif, selon le professeur ?" },
       "choices": [
-        { "fr": "celle où le passé a une fatha sur la {ar|عَيْنُ} : {ar|فَعَلَ}" },
         { "fr": "celle où le passé a une damma sur la {ar|عَيْنُ} : {ar|فَعُلَ}" },
+        { "fr": "celle où le passé a une fatha sur la {ar|عَيْنُ} : {ar|فَعَلَ}" },
         { "fr": "celle où le passé a une kasra sur la {ar|عَيْنُ} : {ar|فَعِلَ}" }
       ],
       "answer": 0,
-      "explain": "{ar|فَعَلَ} donne les deux sortes de verbes. {ar|فَعُلَ} n'est jamais transitif (selon le professeur) et {ar|فَعِلَ} est le plus souvent intransitif."
+      "explain": "{ar|فَعُلَ} ne donne que des verbes intransitifs (les qualités qui durent), selon le professeur. {ar|فَعَلَ} donne les deux sortes ; {ar|فَعِلَ} est le plus souvent intransitif, mais {ar|عَلِمَ} et {ar|شَرِبَ} ont un complément d'objet."
     },
     {
       "id": "sarf-2.r02.grammar-5#6",
@@ -99,7 +99,11 @@
       "id": "sarf-2.r02.grammar-5#7",
       "type": "order",
       "fr": "Zayd est allé à l'école.",
-      "answers": [["ذَهَبَ", "زَيْدٌ", "إِلَى", "الْمَدْرَسَةِ"], ["زَيْدٌ", "ذَهَبَ", "إِلَى", "الْمَدْرَسَةِ"]],
+      "answers": [
+        ["ذَهَبَ", "زَيْدٌ", "إِلَى", "الْمَدْرَسَةِ"],
+        ["زَيْدٌ", "ذَهَبَ", "إِلَى", "الْمَدْرَسَةِ"],
+        ["ذَهَبَ", "إِلَى", "الْمَدْرَسَةِ", "زَيْدٌ"]
+      ],
       "punctuation": ".",
       "explain": "{ar|ذَهَبَ} est intransitif : il se construit avec {ar|إِلَى}. On peut mettre le verbe ou le sujet en premier."
     },
@@ -108,7 +112,7 @@
       "type": "typing",
       "ask": "fr",
       "fr": "Le garçon a ouvert la porte.",
-      "answers": ["فَتَحَ الْوَلَدُ الْبَابَ", "الْوَلَدُ فَتَحَ الْبَابَ"],
+      "answers": ["فَتَحَ الْوَلَدُ الْبَابَ", "الْوَلَدُ فَتَحَ الْبَابَ", "فَتَحَ الْبَابَ الْوَلَدُ"],
       "explain": "{ar|فَتَحَ} est transitif : son complément d'objet est {ar|الْبَابَ}."
     }
   ]

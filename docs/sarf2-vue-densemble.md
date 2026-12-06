@@ -15,5 +15,6 @@ Cours **bonus** qui suit la Morphologie 1 (`sarf-1`) : le cours « SARF, niveau 
 | Dossier | Support | Contenu | État |
 |---|---|---|---|
 | `r01` | SARF niveau avancé, support 1 (26 diapositives) | Les trois sciences (nahw, sarf, balāgha), la balance, le verbe dépouillé et augmenté, les remarques du professeur sur `فَعُلَ` et `فَعِلَ` | écrit (`docs/sources-sarf2-revision-1.md`) |
+| `r02` | SARF niveau avancé, support 2 (11 diapositives) | La porte `فَعَلَ` : les trois présents et les neuf familles qui fixent la voyelle (kasra, damma, fatha), la plus grande porte, les verbes tirés d'un nom, les sens, les verbes qui existent sur les trois portes | écrit (`docs/sources-sarf2-revision-2.md`) |
 
-Le support 1 s'arrête au milieu des portes du verbe de trois lettres : il détaille `فَعُلَ` et `فَعِلَ` (diapositives 19 à 26) mais pas `فَعَلَ` (`يَفْعُلُ`, `يَفْعِلُ`, `يَفْعَلُ`). Ces trois portes viendront sans doute avec le support suivant.
+Le support 1 s'arrête au milieu des portes du verbe de trois lettres : il détaille `فَعُلَ` et `فَعِلَ` ; le support 2 détaille `فَعَلَ` (`يَفْعُلُ`, `يَفْعِلُ`, `يَفْعَلُ`) et ses sens. Les trois portes sont donc couvertes ; la suite du cours (les autres portes ? les verbes augmentés ?) dépend du support 3.
