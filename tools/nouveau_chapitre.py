@@ -3,8 +3,8 @@
 
 Tomes de Médine : python3 tools/nouveau_chapitre.py 5 "Titre français" "الدَّرْسُ الْخَامِسُ"
                   (niveau = LURATA_NIVEAU, par défaut medine-t1 ; ex. medine-t3)
-Cours à plan (ex. sarf-1, ajroumiya) : LURATA_NIVEAU=sarf-1 python3 tools/nouveau_chapitre.py 3
-                  (ou, pour un chapitre de révision du plan : LURATA_NIVEAU=ajroumiya python3 tools/nouveau_chapitre.py r01 ;
+Cours à plan (ex. sarf-1, ajroumiya, sarf-2) : LURATA_NIVEAU=sarf-1 python3 tools/nouveau_chapitre.py 3
+                  (ou, pour un chapitre de révision du plan : LURATA_NIVEAU=sarf-2 python3 tools/nouveau_chapitre.py r01 ;
                    titres, numéro, libellé et palier d'immersion viennent de tools/<niveau>_plan.json ;
                    le chapitre est inséré à sa place dans l'ordre du plan, `exam` restant le dernier ;
                    les titres arabes marqués `ar_a_confirmer` sont à vérifier sur le PDF du chapitre)
