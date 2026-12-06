@@ -1,0 +1,120 @@
+{
+  "id": "sarf-2.r01.revue-1",
+  "type": "review",
+  "title": "La balance et les lettres du mot",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r01.revue-1#1",
+      "type": "tip",
+      "title": "Racine, lettres ajoutées, balance",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur reprend la famille de {ar|كَتَبَ}. La plupart des mots arabes ont **trois lettres de racine** ; les autres lettres sont des lettres **ajoutées** (la {ar|زِيَادَةُ}). Pour les distinguer, les savants pèsent chaque mot sur une mesure fixe, la balance {ar|فَعَلَ}."
+        },
+        {
+          "type": "table",
+          "header": ["Mot", "Lettres ajoutées", "Mesure"],
+          "rows": [
+            ["{ar|كَتَبَ}", "aucune", "{ar|فَعَلَ}"],
+            ["{ar|كَاتَبَ}", "l'alif", "{ar|فَاعَلَ}"],
+            ["{ar|اِسْتَكْتَبَ}", "{ar|اِ}, {ar|س} et {ar|ت}", "{ar|اِسْتَفْعَلَ}"],
+            ["{ar|كِتَابٌ}", "l'alif", "{ar|فِعَالٌ}"],
+            ["{ar|كِتَابَةٌ}", "l'alif et le {ar|ة}", "{ar|فِعَالَةٌ}"],
+            ["{ar|مَكْتُوبٌ}", "le {ar|م} et le {ar|و}", "{ar|مَفْعُولٌ}"],
+            ["{ar|كَاتِبٌ}", "l'alif", "{ar|فَاعِلٌ}"],
+            ["{ar|مَكْتَبٌ}", "le {ar|م}", "{ar|مَفْعَلٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Chaque voyelle du mot est copiée dans la mesure, et chaque lettre ajoutée y reste à la même place : {ar|كَرُمَ} = {ar|فَعُلَ}, {ar|كَاتَبَ} = {ar|فَاعَلَ}, {ar|تَكَاتَبَ} = {ar|تَفَاعَلَ}."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "En plus du professeur : quand la lettre ajoutée est une copie d'une lettre de la racine, comme dans {ar|كَسَّرَ} = {ar|فَعَّلَ}, c'est la lettre de la balance qui est répétée."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r01.revue-1#2",
+      "type": "fill_table",
+      "columns": ["الْكَلِمَةُ", "الْوَزْنُ"],
+      "rows": [
+        { "cells": [ { "given": "كَاتِبٌ" }, { "answers": ["فَاعِلٌ"] } ], "fr": "celui qui écrit" },
+        { "cells": [ { "given": "مَكْتَبٌ" }, { "answers": ["مَفْعَلٌ"] } ], "fr": "un bureau" },
+        { "cells": [ { "given": "كِتَابٌ" }, { "answers": ["فِعَالٌ"] } ], "fr": "un livre" },
+        { "cells": [ { "given": "مَكْتُوبٌ" }, { "answers": ["مَفْعُولٌ"] } ], "fr": "écrit, ce qui est écrit" }
+      ],
+      "harakat": true,
+      "hint": "Écris la mesure de chaque mot : copie les voyelles et garde les lettres ajoutées.",
+      "instruction": "Écris la mesure de chaque mot.",
+      "explain": "On garde les lettres ajoutées et on remplace les trois lettres de la racine par {ar|ف} {ar|ع} {ar|ل}."
+    },
+    {
+      "id": "sarf-2.r01.revue-1#3",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|كِتَابَةٌ}, quelles sont les lettres ajoutées à la racine ?" },
+      "choices": [ { "fr": "l'alif et le {ar|ة}" }, { "fr": "le {ar|ب} et le {ar|ة}" }, { "fr": "seulement le {ar|ة}" } ],
+      "answer": 0,
+      "explain": "La racine est {ar|ك} {ar|ت} {ar|ب} ; l'alif et le {ar|ة} sont ajoutés : {ar|فِعَالَةٌ}."
+    },
+    {
+      "id": "sarf-2.r01.revue-1#4",
+      "type": "sort",
+      "categories": [ { "ar": "مُجَرَّدٌ" }, { "ar": "مَزِيدٌ فِيهِ" } ],
+      "cards": [
+        { "ar": "كَتَبَ", "category": 0 },
+        { "ar": "ذَهَبَ", "category": 0 },
+        { "ar": "قَلَمٌ", "category": 0 },
+        { "ar": "مَكْتَبٌ", "category": 1 },
+        { "ar": "اِسْتَكْتَبَ", "category": 1 },
+        { "ar": "مُكَاتَبَةٌ", "category": 1 }
+      ],
+      "instruction": "Range chaque mot : dépouillé ou augmenté ?",
+      "explain": "Le dépouillé n'a que des lettres de racine ; l'augmenté a au moins une lettre ajoutée."
+    },
+    {
+      "id": "sarf-2.r01.revue-1#5",
+      "type": "true_false",
+      "statement": { "fr": "Le {ar|ة} de {ar|كِتَابَةٌ} est une lettre ajoutée à la racine." },
+      "answer": true,
+      "explain": "La racine de {ar|كِتَابَةٌ} est {ar|ك} {ar|ت} {ar|ب} ; l'alif et le {ar|ة} sont ajoutés, comme dans la mesure {ar|فِعَالَةٌ}."
+    },
+    {
+      "id": "sarf-2.r01.revue-1#6",
+      "type": "fill_gap",
+      "sentence": "كَاتَبَ عَلَى وَزْنِ {0}.",
+      "fr": "« Kātaba » : sa mesure.",
+      "gaps": [ { "answers": ["فَاعَلَ"] } ],
+      "options": ["فَاعَلَ", "فَعَلَ", "تَفَاعَلَ"],
+      "explain": "{ar|كَاتَبَ} a un alif ajouté après le {ar|ك} : {ar|فَاعَلَ}. {ar|فَعَلَ} n'a aucune lettre ajoutée, {ar|تَفَاعَلَ} a un {ar|ت} de plus."
+    },
+    {
+      "id": "sarf-2.r01.revue-1#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا وَزْنُ كَاتِبٍ؟",
+      "answers": ["فَاعِلٌ", "وَزْنُهُ فَاعِلٌ.", "عَلَى وَزْنِ فَاعِلٍ.", "كَاتِبٌ عَلَى وَزْنِ فَاعِلٍ."],
+      "fr": "Sa mesure est « fāʿil ».",
+      "harakat": true,
+      "explain": "{ar|كَاتِبٌ} : l'alif est ajouté, la voyelle sous le {ar|ت} est une kasra : {ar|فَاعِلٌ}. Ne le confonds pas avec {ar|فَاعَلَ}, le verbe."
+    },
+    {
+      "id": "sarf-2.r01.revue-1#8",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|اِسْتَكْتَبَ} = {ar|اِسْتَفْعَلَ}, combien de lettres sont ajoutées ?" },
+      "choices": [
+        { "fr": "trois : {ar|اِ}, {ar|س} et {ar|ت}" },
+        { "fr": "deux : {ar|س} et {ar|ت}" },
+        { "fr": "une : {ar|س}" }
+      ],
+      "answer": 0,
+      "explain": "La racine est {ar|ك} {ar|ت} {ar|ب}. Les trois lettres de début, {ar|اِ} {ar|س} {ar|ت}, sont ajoutées."
+    }
+  ]
+}

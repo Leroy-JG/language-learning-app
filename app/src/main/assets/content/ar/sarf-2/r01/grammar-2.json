@@ -1,0 +1,137 @@
+{
+  "id": "sarf-2.r01.grammar-2",
+  "type": "grammar",
+  "title": "Les qualités qui durent",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r01.grammar-2#1",
+      "type": "tip",
+      "title": "Le passé en {ar|فَعُلَ}",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Exemple du professeur"],
+          "rows": [
+            [
+              "{ar|فَعُلَ}",
+              "{ar|يَفْعُلُ}",
+              "{ar|اُفْعُلْ}",
+              "{ar|كَرُمَ} → {ar|يَكْرُمُ}, {ar|عَظُمَ} → {ar|يَعْظُمُ}"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne ensuite trois remarques utiles (les {ar|فَوَائِدُ}) sur cette porte :"
+        },
+        {
+          "type": "paragraph",
+          "text": "**1.** Elle dit des **qualités naturelles**, {ar|الْأَوْصَافُ الْخِلْقِيَّةُ}, c'est-à-dire des qualités qui durent ({ar|الَّتِي لَهَا مُكْثٌ})."
+        },
+        { "type": "paragraph", "text": "**2.** Elle n'est jamais transitive : {ar|لَا يَأْتِي إِلَّا لَازِمًا}." },
+        {
+          "type": "paragraph",
+          "text": "**3.** Son nom d'action suit souvent le modèle {ar|فُعُولَةٌ} ou {ar|فَعَالَةٌ}."
+        },
+        {
+          "type": "table",
+          "header": ["Exemple du professeur", "Sens"],
+          "rows": [
+            ["{ar|جَمُلَ الْوَلَدُ}", "Le garçon a été beau."],
+            ["{ar|فَسُحَ الْمَكَانُ}", "Le lieu a été spacieux."],
+            ["{ar|حَمُقَ زَيْدٌ}", "Zayd a été sot."],
+            ["{ar|كَرُمَ زَيْدٌ}", "Zayd a été généreux."]
+          ]
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "Nom d'action", "Modèle"],
+          "rows": [
+            ["{ar|سَهُلَ} (être facile)", "{ar|سُهُولَةٌ}", "{ar|فُعُولَةٌ}"],
+            ["{ar|صَعُبَ} (être difficile)", "{ar|صُعُوبَةٌ}", "{ar|فُعُولَةٌ}"],
+            ["{ar|فَصُحَ} (être éloquent)", "{ar|فَصَاحَةٌ}", "{ar|فَعَالَةٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Selon le professeur, un verbe de cette porte ne peut donc pas être suivi d'un complément d'objet direct : {ar|كَرُمَ زَيْدٌ} (Zayd a été généreux) n'a que son sujet."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "En plus du professeur : ces verbes ont souvent un adjectif de la même famille : {ar|كَرُمَ} / {ar|كَرِيمٌ}, {ar|جَمُلَ} / {ar|جَمِيلٌ}, {ar|عَظُمَ} / {ar|عَظِيمٌ}."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r01.grammar-2#2",
+      "type": "question",
+      "prompt": { "fr": "La porte {ar|فَعُلَ} dit surtout…" },
+      "choices": [
+        { "fr": "des qualités naturelles, qui durent" },
+        { "fr": "des états passagers, comme la soif" },
+        { "fr": "des actions qui touchent un objet, comme écrire" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur : {ar|يَأْتِي لِلْأَوْصَافِ الْخِلْقِيَّةِ}, les qualités qui durent : être généreux, être beau, être éloquent."
+    },
+    {
+      "id": "sarf-2.r01.grammar-2#3",
+      "type": "true_false",
+      "statement": { "fr": "Selon le professeur, un verbe de la mesure {ar|فَعُلَ} est toujours intransitif." },
+      "answer": true,
+      "explain": "Sa règle : {ar|لَا يَأْتِي إِلَّا لَازِمًا}. Un tel verbe n'a pas de complément d'objet direct."
+    },
+    {
+      "id": "sarf-2.r01.grammar-2#4",
+      "type": "spot",
+      "instruction": "Touche le verbe qui dit une qualité qui dure.",
+      "words": ["كَرُمَ", "ذَهَبَ", "كَتَبَ", "أَكَلَ"],
+      "answers": [0],
+      "fr": "il a été généreux, il est allé, il a écrit, il a mangé",
+      "explain": "{ar|كَرُمَ} dit une qualité : la générosité. {ar|ذَهَبَ}, {ar|كَتَبَ} et {ar|أَكَلَ} disent des actions."
+    },
+    {
+      "id": "sarf-2.r01.grammar-2#5",
+      "type": "question",
+      "prompt": { "fr": "Quelle voyelle porte la {ar|عَيْنُ} (le {ar|ر}) du présent de {ar|كَرُمَ} ?" },
+      "choices": [ { "fr": "une damma" }, { "fr": "une fatha" }, { "fr": "une kasra" } ],
+      "answer": 0,
+      "explain": "Un verbe {ar|فَعُلَ} a pour présent {ar|يَفْعُلُ} : {ar|كَرُمَ يَكْرُمُ}."
+    },
+    {
+      "id": "sarf-2.r01.grammar-2#6",
+      "type": "question",
+      "prompt": { "fr": "Quel nom d'action suit le modèle {ar|فُعُولَةٌ} ?" },
+      "choices": [ { "ar": "سُهُولَةٌ" }, { "ar": "فَصَاحَةٌ" }, { "ar": "تَعَبٌ" } ],
+      "answer": 0,
+      "explain": "{ar|سُهُولَةٌ} (de {ar|سَهُلَ}) est sur {ar|فُعُولَةٌ}. {ar|فَصَاحَةٌ} est sur {ar|فَعَالَةٌ} et {ar|تَعَبٌ} sur {ar|فَعَلٌ}."
+    },
+    {
+      "id": "sarf-2.r01.grammar-2#7",
+      "type": "fill_table",
+      "columns": ["الْفِعْلُ", "الْمَصْدَرُ"],
+      "rows": [
+        { "cells": [ { "given": "سَهُلَ" }, { "answers": ["سُهُولَةٌ", "سُهُولَةً"] } ], "fr": "être facile" },
+        { "cells": [ { "given": "صَعُبَ" }, { "answers": ["صُعُوبَةٌ", "صُعُوبَةً"] } ], "fr": "être difficile" },
+        { "cells": [ { "given": "فَصُحَ" }, { "answers": ["فَصَاحَةٌ", "فَصَاحَةً"] } ], "fr": "être éloquent" }
+      ],
+      "harakat": true,
+      "hint": "Écris le nom d'action de chaque verbe.",
+      "instruction": "Écris le nom d'action de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Les trois noms d'action sont ceux du professeur : {ar|سُهُولَةٌ} et {ar|صُعُوبَةٌ} (modèle {ar|فُعُولَةٌ}), {ar|فَصَاحَةٌ} (modèle {ar|فَعَالَةٌ})."
+    },
+    {
+      "id": "sarf-2.r01.grammar-2#8",
+      "type": "order",
+      "fr": "Zayd a été généreux.",
+      "answers": [["كَرُمَ", "زَيْدٌ"], ["زَيْدٌ", "كَرُمَ"]],
+      "punctuation": ".",
+      "explain": "Un verbe de la porte {ar|فَعُلَ} n'a besoin que de son sujet."
+    }
+  ]
+}

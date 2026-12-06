@@ -1,0 +1,19 @@
+# « الصَّرْفُ • Morphologie 2 » : vue d'ensemble
+
+Cours **bonus** qui suit la Morphologie 1 (`sarf-1`) : le cours « SARF, niveau avancé » du professeur (« مبادئ اللغة »), transmis **par supports PDF successifs**. Niveau `sarf-2` (dossier `app/src/main/assets/content/ar/sarf-2/`), ajouté à la fin de `levels` dans `course.json` (après `ajroumiya`), `bonus: true`, palier d'immersion 7, `keepHarakat` sur toutes les activités (le générateur le pose pour les niveaux `sarf-*`). Aucun code nouveau : le menu des tomes lit la liste des niveaux.
+
+## Décisions
+
+- **Le plan s'écrit au fil des supports** : on ne connaît ni le nombre de supports ni leur contenu à l'avance. `tools/sarf-2_plan.json` ne liste que les chapitres déjà écrits ; chaque nouveau support = un chapitre, dans une conversation, avec son PDF (à lire visuellement). Squelette : `LURATA_NIVEAU=sarf-2 python3 tools/nouveau_chapitre.py <dossier>` après avoir ajouté l'entrée au plan.
+- **Le premier support est la « Révision 1 »** (nom donné par l'utilisateur) : dossier `r01`, `label` « Révision 1 », `number` 1. Il reprend la Morphologie 1 (les trois sciences, la balance, dépouillé / augmenté, l'arbre du verbe) puis donne du **nouveau** (les remarques du professeur sur les portes `فَعُلَ` et `فَعِلَ`) : par exception à la règle « un chapitre n'est « Révision » que s'il ne contient que des rappels », le libellé suit le mot de l'utilisateur (un seul champ `label` à retirer dans `chapter.json` pour en faire un « Chapitre 1 »).
+- **Numérotation** : comme au cours `sarf-1` et à `ajroumiya`, le dossier est `rNN` pour un chapitre de révision et `lNN` sinon ; les dossiers et ids ne sont jamais renommés. Le générateur écrit dans `lNN` : un script pour un dossier `rNN` règle `g.CH` et `g.OUT` après l'import (voir `docs/sources-sarf2-revision-1.md`).
+- **Examen final** : pas de quiz du professeur ; un examen final maison (`exam`) viendra à la fin du cours, comme pour `sarf-1`, quand on saura que le cours est fini.
+- **Immersion** : palier 7 dès le premier chapitre (arabe d'abord, explication française sur le bouton « Pourquoi ? »). Les consignes arabes viennent de `tools/consignes_arabes.py` (`LURATA_NIVEAU=sarf-2 python3 tools/consignes_arabes.py r01 --ecrire`) ; tout ce qu'enseignent les tomes 3 et 4 et la Morphologie 1 y est disponible.
+
+## État
+
+| Dossier | Support | Contenu | État |
+|---|---|---|---|
+| `r01` | SARF niveau avancé, support 1 (26 diapositives) | Les trois sciences (nahw, sarf, balāgha), la balance, le verbe dépouillé et augmenté, les remarques du professeur sur `فَعُلَ` et `فَعِلَ` | écrit (`docs/sources-sarf2-revision-1.md`) |
+
+Le support 1 s'arrête au milieu des portes du verbe de trois lettres : il détaille `فَعُلَ` et `فَعِلَ` (diapositives 19 à 26) mais pas `فَعَلَ` (`يَفْعُلُ`, `يَفْعِلُ`, `يَفْعَلُ`). Ces trois portes viendront sans doute avec le support suivant.

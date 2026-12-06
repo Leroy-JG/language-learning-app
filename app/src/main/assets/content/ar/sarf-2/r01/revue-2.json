@@ -1,0 +1,111 @@
+{
+  "id": "sarf-2.r01.revue-2",
+  "type": "review",
+  "title": "Les verbes : dépouillés ou augmentés",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r01.revue-2#1",
+      "type": "tip",
+      "title": "L'arbre du verbe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le sarf s'occupe des noms et des verbes. Le professeur ouvre ici le chapitre des verbes, {ar|بَابُ الْأَفْعَالِ}. Un verbe est soit dépouillé, {ar|مُجَرَّدٌ}, soit augmenté, {ar|مَزِيدٌ}. Le verbe dépouillé a trois lettres de racine, {ar|ثُلَاثِيٌّ}, ou quatre, {ar|رُبَاعِيٌّ}."
+        },
+        {
+          "type": "table",
+          "header": ["Sorte de verbe", "Exemple", "Mesure"],
+          "rows": [
+            ["dépouillé de trois lettres", "{ar|كَتَبَ}", "{ar|فَعَلَ}"],
+            ["dépouillé de quatre lettres", "{ar|وَسْوَسَ}", "{ar|فَعْلَلَ}"],
+            ["augmenté", "{ar|كَاتَبَ}, {ar|اِسْتَكْتَبَ}", "{ar|فَاعَلَ}, {ar|اِسْتَفْعَلَ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Dans {ar|وَسْوَسَ}, les quatre lettres sont de la racine, même si deux se répètent : le verbe est dépouillé."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r01.revue-2#2",
+      "type": "spot",
+      "instruction": "Touche le verbe dépouillé de quatre lettres.",
+      "words": ["كَتَبَ", "وَسْوَسَ", "كَاتَبَ", "اِسْتَكْتَبَ"],
+      "answers": [1],
+      "fr": "il a écrit, il a chuchoté, il a écrit à, il a demandé d'écrire",
+      "explain": "{ar|وَسْوَسَ} a quatre lettres de racine et aucune lettre ajoutée. {ar|كَتَبَ} n'en a que trois ; {ar|كَاتَبَ} et {ar|اِسْتَكْتَبَ} ont des lettres ajoutées."
+    },
+    {
+      "id": "sarf-2.r01.revue-2#3",
+      "type": "sort",
+      "categories": [ { "ar": "مُجَرَّدٌ ثُلَاثِيٌّ" }, { "ar": "مُجَرَّدٌ رُبَاعِيٌّ" }, { "ar": "مَزِيدٌ فِيهِ" } ],
+      "cards": [
+        { "ar": "كَتَبَ", "category": 0 },
+        { "ar": "ذَهَبَ", "category": 0 },
+        { "ar": "زَلْزَلَ", "category": 1 },
+        { "ar": "وَسْوَسَ", "category": 1 },
+        { "ar": "كَاتَبَ", "category": 2 },
+        { "ar": "اِسْتَكْتَبَ", "category": 2 }
+      ],
+      "instruction": "Range chaque verbe.",
+      "explain": "{ar|كَتَبَ} et {ar|ذَهَبَ} : trois lettres de racine ; {ar|زَلْزَلَ} et {ar|وَسْوَسَ} : quatre lettres de racine ; {ar|كَاتَبَ} et {ar|اِسْتَكْتَبَ} : des lettres ajoutées."
+    },
+    {
+      "id": "sarf-2.r01.revue-2#4",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|كَاتَبَ} n'est-il pas un verbe dépouillé ?" },
+      "choices": [
+        { "fr": "Il a un alif ajouté aux trois lettres de sa racine." },
+        { "fr": "Il a quatre lettres de racine." },
+        { "fr": "Il n'a pas de racine." }
+      ],
+      "answer": 0,
+      "explain": "La racine de {ar|كَاتَبَ} est {ar|ك} {ar|ت} {ar|ب} ; l'alif est ajouté : le verbe est augmenté, sur la mesure {ar|فَاعَلَ}."
+    },
+    {
+      "id": "sarf-2.r01.revue-2#5",
+      "type": "true_false",
+      "statement": { "fr": "Un verbe dépouillé n'a jamais plus de quatre lettres de racine." },
+      "answer": true,
+      "explain": "Un verbe dépouillé a trois lettres de racine ({ar|فَعَلَ}) ou quatre ({ar|فَعْلَلَ}). Au-delà, il y a forcément des lettres ajoutées."
+    },
+    {
+      "id": "sarf-2.r01.revue-2#6",
+      "type": "fill_table",
+      "columns": ["الْفِعْلُ", "الْوَزْنُ"],
+      "rows": [
+        { "cells": [ { "given": "كَتَبَ" }, { "answers": ["فَعَلَ"] } ], "fr": "il a écrit" },
+        { "cells": [ { "given": "وَسْوَسَ" }, { "answers": ["فَعْلَلَ"] } ], "fr": "il a chuchoté" },
+        { "cells": [ { "given": "كَاتَبَ" }, { "answers": ["فَاعَلَ"] } ], "fr": "il a écrit à" },
+        { "cells": [ { "given": "اِسْتَكْتَبَ" }, { "answers": ["اِسْتَفْعَلَ"] } ], "fr": "il a demandé d'écrire" }
+      ],
+      "harakat": true,
+      "hint": "Écris la mesure de chaque verbe.",
+      "instruction": "Écris la mesure de chaque verbe.",
+      "explain": "Le dépouillé de trois lettres est sur {ar|فَعَلَ}, celui de quatre lettres sur {ar|فَعْلَلَ} ; l'augmenté garde ses lettres ajoutées."
+    },
+    {
+      "id": "sarf-2.r01.revue-2#7",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:waswasa",
+      "distractors": ["w:zalzala", "w:kataba", "w:kaataba"],
+      "explain": "{ar|وَسْوَسَ} : il a chuchoté une mauvaise pensée. {ar|زَلْزَلَ} : il a secoué ; {ar|كَتَبَ} : il a écrit ; {ar|كَاتَبَ} : il a écrit à."
+    },
+    {
+      "id": "sarf-2.r01.revue-2#8",
+      "type": "order",
+      "fr": "Le verbe dépouillé est de trois lettres ou de quatre lettres.",
+      "answers": [
+        ["الْفِعْلُ", "الْمُجَرَّدُ", "ثُلَاثِيٌّ", "أَوْ", "رُبَاعِيٌّ"],
+        ["الْفِعْلُ", "الْمُجَرَّدُ", "رُبَاعِيٌّ", "أَوْ", "ثُلَاثِيٌّ"]
+      ],
+      "punctuation": ".",
+      "explain": "Le verbe dépouillé : {ar|ثُلَاثِيٌّ} (trois lettres de racine) ou {ar|رُبَاعِيٌّ} (quatre)."
+    }
+  ]
+}
