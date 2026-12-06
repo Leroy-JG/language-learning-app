@@ -1,0 +1,56 @@
+{
+  "id": "sarf-2.r01.vocab-2",
+  "type": "vocabulary",
+  "title": "Les mots des états",
+  "icon": "books",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r01.vocab-2#1",
+      "type": "tip",
+      "title": "Sept mots de plus",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour la porte {ar|فَعِلَ}, sept mots : deux verbes, quatre noms d'action sur le modèle {ar|فَعَلٌ} et un terme pour parler des états. Le verbe {ar|فَرِحَ}, le verbe {ar|تَعِبَ} et le nom {ar|تَعَبٌ} sont déjà connus."
+        }
+      ]
+    },
+    { "id": "sarf-2.r01.vocab-2#2", "type": "present", "item": "w:arad" },
+    { "id": "sarf-2.r01.vocab-2#3", "type": "present", "item": "w:atisha" },
+    { "id": "sarf-2.r01.vocab-2#4", "type": "present", "item": "w:atash" },
+    {
+      "id": "sarf-2.r01.vocab-2#5",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:atisha",
+      "distractors": ["w:shariba", "w:marida", "w:hazina"],
+      "explain": "{ar|عَطِشَ} : il a eu soif. {ar|شَرِبَ} : il a bu ; {ar|مَرِضَ} : il a été malade ; {ar|حَزِنَ} : il a été triste."
+    },
+    { "id": "sarf-2.r01.vocab-2#6", "type": "present", "item": "w:shabia" },
+    { "id": "sarf-2.r01.vocab-2#7", "type": "present", "item": "w:shabaa" },
+    {
+      "id": "sarf-2.r01.vocab-2#8",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:shabaa",
+      "distractors": ["w:atash", "w:taab", "w:suhula"],
+      "explain": "{ar|شَبَعٌ} : la satiété. {ar|عَطَشٌ} est la soif, {ar|تَعَبٌ} une fatigue, {ar|سُهُولَةٌ} la facilité."
+    },
+    { "id": "sarf-2.r01.vocab-2#9", "type": "present", "item": "w:farah" },
+    { "id": "sarf-2.r01.vocab-2#10", "type": "present", "item": "w:tamaa" },
+    {
+      "id": "sarf-2.r01.vocab-2#11",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:atisha", "w:shabaa", "w:farah", "w:tamaa", "w:arad"]
+    },
+    { "id": "sarf-2.r01.vocab-2#12", "type": "typing", "ask": "fr", "item": "w:atash" },
+    {
+      "id": "sarf-2.r01.vocab-2#13",
+      "type": "memory",
+      "mode": "ar-fr",
+      "items": ["w:atisha", "w:shabaa", "w:farah", "w:tamaa", "w:arad"]
+    }
+  ]
+}

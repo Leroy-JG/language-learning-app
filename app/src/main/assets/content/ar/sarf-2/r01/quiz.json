@@ -1,0 +1,139 @@
+{
+  "id": "sarf-2.r01.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r01.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Quelle science étudie la fin des mots, selon leur place dans la phrase ?" },
+      "choices": [ { "ar": "النَّحْوُ" }, { "ar": "الصَّرْفُ" }, { "ar": "الْبَلَاغَةُ" } ],
+      "answer": 0,
+      "explain": "La fin des mots, c'est le nahw. Le sarf étudie la forme des mots, la balāgha la façon de dire."
+    },
+    {
+      "id": "sarf-2.r01.quiz#2",
+      "type": "true_false",
+      "statement": { "fr": "Le passage de {ar|سَجَدَ} à {ar|مَسْجِدٌ} relève du sarf." },
+      "answer": true,
+      "explain": "C'est un des exemples du professeur : le mot prend une autre forme, un nom de lieu."
+    },
+    {
+      "id": "sarf-2.r01.quiz#3",
+      "type": "spot",
+      "instruction": "Touche le mot dépouillé.",
+      "words": ["كَاتَبَ", "كَتَبَ", "مَكْتَبٌ", "اِسْتَكْتَبَ"],
+      "answers": [1],
+      "fr": "il a écrit à, il a écrit, un bureau, il a demandé d'écrire",
+      "explain": "{ar|كَتَبَ} n'a que ses trois lettres de racine. Les trois autres mots ont des lettres ajoutées."
+    },
+    {
+      "id": "sarf-2.r01.quiz#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا وَزْنُ مَكْتَبٍ؟",
+      "answers": ["مَفْعَلٌ", "وَزْنُهُ مَفْعَلٌ.", "عَلَى وَزْنِ مَفْعَلٍ.", "مَكْتَبٌ عَلَى وَزْنِ مَفْعَلٍ."],
+      "fr": "Sa mesure est « mafʿal ».",
+      "harakat": true,
+      "explain": "Le {ar|م} est ajouté : {ar|مَكْتَبٌ} = {ar|مَفْعَلٌ}."
+    },
+    {
+      "id": "sarf-2.r01.quiz#5",
+      "type": "sort",
+      "categories": [ { "ar": "مُجَرَّدٌ ثُلَاثِيٌّ" }, { "ar": "مُجَرَّدٌ رُبَاعِيٌّ" }, { "ar": "مَزِيدٌ فِيهِ" } ],
+      "cards": [
+        { "ar": "ذَهَبَ", "category": 0 },
+        { "ar": "وَسْوَسَ", "category": 1 },
+        { "ar": "اِسْتَكْتَبَ", "category": 2 },
+        { "ar": "كَاتَبَ", "category": 2 }
+      ],
+      "instruction": "Range chaque verbe.",
+      "explain": "Trois lettres de racine, quatre lettres de racine, ou des lettres ajoutées."
+    },
+    {
+      "id": "sarf-2.r01.quiz#6",
+      "type": "question",
+      "prompt": { "fr": "Quelle voyelle porte la {ar|عَيْنُ} du présent d'un verbe dont le passé est {ar|فَعُلَ} ?" },
+      "choices": [ { "fr": "une damma" }, { "fr": "une fatha" }, { "fr": "une kasra" } ],
+      "answer": 0,
+      "explain": "{ar|فَعُلَ} a toujours le présent {ar|يَفْعُلُ}."
+    },
+    {
+      "id": "sarf-2.r01.quiz#7",
+      "type": "true_false",
+      "statement": { "fr": "Selon le professeur, un verbe de la mesure {ar|فَعُلَ} n'a pas de complément d'objet direct." },
+      "answer": true,
+      "explain": "Sa règle : {ar|لَا يَأْتِي إِلَّا لَازِمًا}."
+    },
+    {
+      "id": "sarf-2.r01.quiz#8",
+      "type": "question",
+      "prompt": { "fr": "Quel est le nom d'action de {ar|شَبِعَ} ?" },
+      "choices": [ { "ar": "شَبَعٌ" }, { "ar": "سُهُولَةٌ" }, { "ar": "فَصَاحَةٌ" } ],
+      "answer": 0,
+      "explain": "{ar|شَبِعَ} est sur {ar|فَعِلَ} : son nom d'action est sur {ar|فَعَلٌ}, {ar|شَبَعٌ}."
+    },
+    {
+      "id": "sarf-2.r01.quiz#9",
+      "type": "fill_table",
+      "columns": ["الْفِعْلُ", "الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "صَعُبَ" },
+            { "answers": ["فَعُلَ"] },
+            { "answers": ["يَفْعُلُ"] },
+            { "answers": ["اُفْعُلْ"] }
+          ],
+          "fr": "être difficile"
+        },
+        {
+          "cells": [
+            { "given": "تَعِبَ" },
+            { "answers": ["فَعِلَ"] },
+            { "answers": ["يَفْعَلُ"] },
+            { "answers": ["اِفْعَلْ"] }
+          ],
+          "fr": "être fatigué"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris les mesures de chaque verbe.",
+      "instruction": "Quelles sont les mesures de ces verbes au passé, au présent et à l'impératif ?",
+      "instructionAr": "مَا أَوْزَانُ هٰذِهِ الْأَفْعَالِ فِي الْمَاضِي وَالْمُضَارِعِ وَالْأَمْرِ؟",
+      "explain": "{ar|صَعُبَ} est sur {ar|فَعُلَ} ; {ar|تَعِبَ} est sur {ar|فَعِلَ}."
+    },
+    {
+      "id": "sarf-2.r01.quiz#10",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا مَصْدَرُ صَعُبَ؟",
+      "answers": ["صُعُوبَةٌ"],
+      "fr": "la difficulté (le nom d'action de ce verbe)",
+      "explain": "{ar|صَعُبَ} est sur {ar|فَعُلَ} : {ar|صُعُوبَةٌ}, sur le modèle {ar|فُعُولَةٌ}."
+    },
+    {
+      "id": "sarf-2.r01.quiz#11",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:wasf-khilqi",
+      "distractors": ["w:arad", "w:wasf", "w:lawn"],
+      "explain": "{ar|الْوَصْفُ الْخِلْقِيُّ} : la qualité naturelle, celle qui dure. {ar|الْعَرَضُ} est l'état passager, {ar|وَصْفٌ} une description, {ar|لَوْنٌ} une couleur."
+    },
+    {
+      "id": "sarf-2.r01.quiz#12",
+      "type": "true_false",
+      "statement": { "fr": "Tous les verbes de la mesure {ar|فَعِلَ} sont intransitifs." },
+      "answer": false,
+      "explain": "Le professeur dit « le plus souvent » : {ar|عَلِمَ} et {ar|شَرِبَ} ont un complément d'objet direct."
+    },
+    {
+      "id": "sarf-2.r01.quiz#13",
+      "type": "order",
+      "fr": "Les mesures de « karuma » : le passé, le présent, puis l'impératif.",
+      "answers": [["فَعُلَ", "يَفْعُلُ", "اُفْعُلْ"]],
+      "explain": "{ar|كَرُمَ} est sur {ar|فَعُلَ}, son présent sur {ar|يَفْعُلُ}, son impératif sur {ar|اُفْعُلْ}."
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "id": "sarf-2.r01.grammar-1",
+  "type": "grammar",
+  "title": "Trois sciences, une langue",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r01.grammar-1#1",
+      "type": "tip",
+      "title": "Les trois branches de la langue",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur ouvre le cours par un arbre : la langue arabe, {ar|اللُّغَةُ الْعَرَبِيَّةُ}, a trois branches. Pour chacune, il donne trois exemples."
+        },
+        {
+          "type": "table",
+          "header": ["Science", "Ce qu'elle étudie", "Exemples du professeur"],
+          "rows": [
+            [
+              "{ar|النَّحْوُ}",
+              "la fin des mots, selon leur place dans la phrase",
+              "{ar|جَاءَ زَيْدٌ} ; {ar|ضَرَبْتُ زَيْدًا} ; {ar|سَلَّمْتُ عَلَى زَيْدٍ}"
+            ],
+            [
+              "{ar|الصَّرْفُ}",
+              "la forme des mots, leur construction",
+              "{ar|كِتَابٌ} → {ar|كُتُبٌ} ; {ar|زَلْزَلَ} → {ar|يُزَلْزِلُ} → {ar|زِلْزَالًا} ; {ar|سَجَدَ} → {ar|مَسْجِدٌ}"
+            ],
+            [
+              "{ar|الْبَلَاغَةُ}",
+              "la façon de dire un même fait, plus ou moins appuyée",
+              "{ar|زَيْدٌ جَاءَ} ; {ar|إِنَّ زَيْدًا جَاءَ} ; {ar|إِنَّ زَيْدًا لَقَدْ جَاءَ}"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Dans les trois exemples du nahw, c'est le même mot, {ar|زَيْدٌ}, dont la fin change (nominatif, accusatif, génitif) parce que sa fonction change. Au sarf, c'est le mot lui-même qui prend une autre forme : un pluriel, un nom d'action, un nom de lieu."
+        },
+        {
+          "type": "rappel",
+          "ar": "النَّحْوُ عِلْمٌ يُعْرَفُ بِهِ أَحْوَالُ أَوَاخِرِ الْكَلِمَاتِ.",
+          "fr": "Le nahw est la science par laquelle on connaît l'état de la fin des mots."
+        },
+        {
+          "type": "rappel",
+          "ar": "الصَّرْفُ عِلْمٌ يُعْرَفُ بِهِ أَحْوَالُ أَبْنِيَةِ الْكَلِمَةِ.",
+          "fr": "Le sarf est la science par laquelle on connaît la construction des mots."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Les trois phrases de la balāgha disent le même fait, « Zayd est venu », avec de plus en plus de force : la dernière ajoute {ar|لَقَدْ} à {ar|إِنَّ}. Le professeur ne les commente pas sur ses diapositives ; la définition classique de la balāgha est de dire ce qu'il faut, de la façon qui convient à la situation et à celui qui écoute."
+        }
+      ]
+    },
+    { "id": "sarf-2.r01.grammar-1#2", "type": "present", "item": "w:balagha-ilm" },
+    {
+      "id": "sarf-2.r01.grammar-1#3",
+      "type": "question",
+      "prompt": {
+        "fr": "Quelle science étudie la fin de {ar|زَيْدٌ} puis de {ar|زَيْدًا} dans {ar|جَاءَ زَيْدٌ} et {ar|ضَرَبْتُ زَيْدًا} ?"
+      },
+      "choices": [ { "ar": "النَّحْوُ" }, { "ar": "الصَّرْفُ" }, { "ar": "الْبَلَاغَةُ" } ],
+      "answer": 0,
+      "explain": "La fin du mot change selon sa fonction (le sujet, le complément d'objet) : c'est le domaine du nahw."
+    },
+    {
+      "id": "sarf-2.r01.grammar-1#4",
+      "type": "question",
+      "prompt": { "fr": "Quelle science étudie le passage de {ar|كِتَابٌ} à {ar|كُتُبٌ}, son pluriel ?" },
+      "choices": [ { "ar": "الصَّرْفُ" }, { "ar": "النَّحْوُ" }, { "ar": "الْبَلَاغَةُ" } ],
+      "answer": 0,
+      "explain": "C'est le mot lui-même qui change de forme : c'est le domaine du sarf. Le nahw ne s'occupe que de la fin du mot."
+    },
+    {
+      "id": "sarf-2.r01.grammar-1#5",
+      "type": "true_false",
+      "statement": {
+        "fr": "Les trois phrases {ar|زَيْدٌ جَاءَ}, {ar|إِنَّ زَيْدًا جَاءَ} et {ar|إِنَّ زَيْدًا لَقَدْ جَاءَ} disent toutes que Zayd est venu."
+      },
+      "answer": true,
+      "explain": "Le fait est le même ; ce qui change, c'est la force avec laquelle on le dit : c'est l'affaire de la balāgha."
+    },
+    {
+      "id": "sarf-2.r01.grammar-1#6",
+      "type": "sort",
+      "categories": [ { "ar": "النَّحْوُ" }, { "ar": "الصَّرْفُ" }, { "ar": "الْبَلَاغَةُ" } ],
+      "cards": [
+        { "fr": "Comprendre pourquoi {ar|زَيْدًا} est à l'accusatif dans {ar|ضَرَبْتُ زَيْدًا}", "category": 0 },
+        { "fr": "Former le nom de lieu {ar|مَسْجِدٌ} à partir de {ar|سَجَدَ}", "category": 1 },
+        { "fr": "Dire « Zayd est venu » avec plus de force, pour quelqu'un qui en doute", "category": 2 },
+        { "fr": "Trouver le nom d'action de {ar|زَلْزَلَ}", "category": 1 },
+        { "fr": "Savoir que {ar|زَيْدٍ} prend une kasra après {ar|عَلَى}", "category": 0 },
+        { "fr": "Adapter sa façon de parler à la situation et à celui qui écoute", "category": 2 }
+      ],
+      "instruction": "Range chaque situation dans la science qui s'en occupe.",
+      "explain": "Le nahw : la fin des mots. Le sarf : la forme des mots. La balāgha : la façon de dire."
+    },
+    {
+      "id": "sarf-2.r01.grammar-1#7",
+      "type": "fill_gap",
+      "sentence": "النَّحْوُ عِلْمٌ يُعْرَفُ بِهِ أَحْوَالُ أَوَاخِرِ الْكَلِمَاتِ، وَ{0} عِلْمٌ يُعْرَفُ بِهِ أَحْوَالُ أَبْنِيَةِ الْكَلِمَةِ.",
+      "fr": "Le nahw fait connaître la fin des mots, et le sarf fait connaître la construction du mot.",
+      "gaps": [ { "answers": ["الصَّرْفُ"] } ],
+      "options": ["الصَّرْفُ", "الْبَلَاغَةُ", "النَّحْوُ"],
+      "explain": "La deuxième science, celle des constructions des mots, est le sarf. La balāgha n'a pas cette définition."
+    },
+    {
+      "id": "sarf-2.r01.grammar-1#8",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:balagha-ilm",
+      "distractors": ["w:sarf-2", "w:lugha", "w:ilm"],
+      "explain": "{ar|الْبَلَاغَةُ} : la rhétorique, la science de bien dire. {ar|الصَّرْفُ} est la morphologie, {ar|لُغَةٌ} une langue, {ar|عِلْمٌ} une science."
+    },
+    { "id": "sarf-2.r01.grammar-1#9", "type": "typing", "ask": "fr", "item": "w:balagha-ilm" }
+  ]
+}
