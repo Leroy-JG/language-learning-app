@@ -32,4 +32,13 @@ Le PDF **n'a pas d'exercice** : tous les exercices sont de nous.
 
 ## Relecture
 
-(à compléter)
+Trois relecteurs indépendants (arabe et sens des verbes, exercices, français et fidélité au professeur), chaque remarque vérifiée. Aucune erreur d'arabe ni de réponse désignée. Corrigé :
+- `practice-2` : « Elles valent pour les verbes sains » était trop large (`أَوْرَقَ` a un wāw initial : `إِيرَاقٌ`) : la phrase cite `أَنْجَدَ`, `أَثْمَرَ`, `أَبْخَلَ`.
+- `grammar-2` : les moyens 1 et 2 disaient « origine » et « branche » pour le même type de mot (`ضَرَبَ` d'origine de `ضَارِبٌ`, mais `كَتَبَ` branche de `كِتَابٌ`) : écrits « manque dans le mot d'origine » et « manque dans un mot de la même famille (le professeur dit « une branche »)».
+- `grammar-3`, `grammar-9`, quiz : « en général » devant « n'ajoutent une lettre que pour un sens en plus » (le sens « même sens » est l'exception, rangée à part).
+- `grammar-6` : la hamza ôte le sens du verbe d'origine « à l'objet, quand il y en a un » (`أَقْسَطَ` n'a pas d'objet) ; distracteur trop proche d'un sens attesté de `أَشْكَى` remplacé, note de la carte : les dictionnaires donnent aussi le sens contraire ; l'indice de l'exercice `أَنْشَطْتُ` précise « tiré de `نَشَطَ` » (sinon `أَزَلْتُ` serait aussi juste).
+- `grammar-7` : « d'après le professeur » dans la question de `أَبْخَلَ` (un sens causatif est attesté chez certains) ; « nous vous avons sollicités ».
+- `grammar-8` : `ثَمَرٌ` et `وَرَقٌ` sont des noms collectifs (unités `ثَمَرَةٌ`, `وَرَقَةٌ`, pluriels `ثِمَارٌ`, `أَوْرَاقٌ`) ; `السَّمَاءُ` est ici au féminin « comme chez le professeur » (elle peut aussi être masculine).
+- `grammar-9` : français de l'explication de `أَسْجَنَ` ; seuls trois couples sur cinq sont retenus.
+- Exercices : `spot` sans traduction qui donnait la réponse (`practice-1`, bilan) ; ordre verbe-objet-sujet accepté pour `أَجْلَسَ`, `أَبْخَلَ`, `أَسْجَنَ`, `أَجْبَنَ` (les cas lèvent l'ambiguïté) ; rappels de `revue-1` sur d'autres verbes que ceux du tip.
+- Non repris : « la brebis (ou la chèvre) » pour `الشَّاةُ` ; un sens de dictionnaire de `أَنْجَمَ` (« le ciel s'est dégagé »), non certain ; `grammar-6` #11 (`نَشَطْتُ` = je l'ai noué) suit le professeur.
