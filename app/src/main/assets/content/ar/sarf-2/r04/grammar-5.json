@@ -1,0 +1,95 @@
+{
+  "id": "sarf-2.r04.grammar-5",
+  "type": "grammar",
+  "title": "Le doublement : beaucoup",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r04.grammar-5#1",
+      "type": "tip",
+      "title": "Un verbe doublé sur {ar|فَعْلَلَ}",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "وَيَجُوزُ أَنْ يَأْتِيَ عَلَى وَزْنِ فَعْلَلَ كُلُّ فِعْلٍ ثُلَاثِيٍّ مُضَاعَفٍ إِذَا صُرِّفَ عَلَى وَزْنِ فَعَّلَ لِلتَّكْثِيرِ.",
+          "fr": "Tout verbe de trois lettres doublé peut aussi venir sur la mesure {ar|فَعْلَلَ}, quand on le met sur {ar|فَعَّلَ} pour dire « beaucoup »."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe doublé", "Sur {ar|فَعَّلَ}", "Sur {ar|فَعْلَلَ}"],
+          "rows": [
+            ["{ar|كَبَّ}", "{ar|كَبَّبَ}", "{ar|كَبْكَبَ}"],
+            ["{ar|عَسَّ}", "{ar|عَسَّسَ}", "{ar|عَسْعَسَ}"],
+            ["{ar|زَلَّ}", "{ar|زَلَّلَ}", "{ar|زَلْزَلَ}"],
+            ["{ar|نَحَّ}", "{ar|نَحَّحَ}", "{ar|نَحْنَحَ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le professeur dit {ar|يَجُوزُ} : « il est permis ». C'est une possibilité, pas une obligation. Dans ces exemples, on répète les deux premières lettres de la racine : {ar|كَبَّ} ({ar|ك ب ب}) devient {ar|كَبْكَبَ} ({ar|ك ب ك ب}). Le professeur ne traduit pas ces verbes ; l'app donne seulement le sens de {ar|كَبَّ} (renverser) et de {ar|زَلْزَلَ} (secouer fortement)."
+        }
+      ]
+    },
+    { "id": "sarf-2.r04.grammar-5#2", "type": "present", "item": "w:kabba" },
+    { "id": "sarf-2.r04.grammar-5#3", "type": "present", "item": "w:kabkaba" },
+    {
+      "id": "sarf-2.r04.grammar-5#4",
+      "type": "question",
+      "prompt": { "fr": "Quel verbe est la forme « beaucoup » de {ar|كَبَّ} sur la mesure {ar|فَعْلَلَ} ?" },
+      "choices": [ { "ar": "كَبْكَبَ" }, { "ar": "كَبَّبَ" }, { "ar": "كَابَّ" } ],
+      "answer": 0,
+      "explain": "{ar|كَبْكَبَ} est sur {ar|فَعْلَلَ} (quatre lettres). {ar|كَبَّبَ} est sur {ar|فَعَّلَ} ; {ar|كَابَّ} n'est pas la forme « beaucoup »."
+    },
+    {
+      "id": "sarf-2.r04.grammar-5#5",
+      "type": "fill_table",
+      "columns": ["الْفِعْلُ الْمُضَاعَفُ", "عَلَى وَزْنِ فَعْلَلَ"],
+      "rows": [
+        { "cells": [ { "given": "زَلَّ" }, { "answers": ["زَلْزَلَ"] } ] },
+        { "cells": [ { "given": "عَسَّ" }, { "answers": ["عَسْعَسَ"] } ] },
+        { "cells": [ { "given": "نَحَّ" }, { "answers": ["نَحْنَحَ"] } ] }
+      ],
+      "harakat": true,
+      "hint": "Répète les deux premières lettres de la racine.",
+      "instruction": "Écris ce verbe à la mesure {ar|فَعْلَلَ}.",
+      "instructionAr": "اُكْتُبْ هٰذَا الْفِعْلَ عَلَى وَزْنِ فَعْلَلَ.",
+      "explain": "On répète les deux premières lettres : {ar|زَلَّ} → {ar|زَلْزَلَ}, {ar|عَسَّ} → {ar|عَسْعَسَ}, {ar|نَحَّ} → {ar|نَحْنَحَ}."
+    },
+    {
+      "id": "sarf-2.r04.grammar-5#6",
+      "type": "true_false",
+      "statement": { "fr": "Le verbe {ar|كَبْكَبَ} a quatre lettres." },
+      "answer": true,
+      "explain": "Vrai : {ar|ك ب ك ب}. Il vient du verbe de trois lettres doublé {ar|كَبَّ}."
+    },
+    {
+      "id": "sarf-2.r04.grammar-5#7",
+      "type": "sort",
+      "categories": [ { "fr": "Trois lettres" }, { "fr": "Quatre lettres" } ],
+      "cards": [
+        { "ar": "كَبَّ", "category": 0 },
+        { "ar": "عَسَّ", "category": 0 },
+        { "ar": "زَلَّ", "category": 0 },
+        { "ar": "كَبْكَبَ", "category": 1 },
+        { "ar": "زَلْزَلَ", "category": 1 },
+        { "ar": "نَحْنَحَ", "category": 1 }
+      ],
+      "instruction": "Range chaque verbe selon son nombre de lettres.",
+      "explain": "{ar|كَبَّ}, {ar|عَسَّ} et {ar|زَلَّ} ont trois lettres (la shadda représente deux lettres identiques : {ar|كَبَّ} = {ar|ك ب ب}). {ar|كَبْكَبَ}, {ar|زَلْزَلَ} et {ar|نَحْنَحَ} en ont quatre."
+    },
+    {
+      "id": "sarf-2.r04.grammar-5#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "كَبَّ",
+      "answers": ["كَبْكَبَ"],
+      "fr": "la forme « beaucoup » de ce verbe (renverser)",
+      "harakat": true,
+      "instruction": "Écris ce verbe à la mesure {ar|فَعْلَلَ}.",
+      "instructionAr": "اُكْتُبْ هٰذَا الْفِعْلَ عَلَى وَزْنِ فَعْلَلَ.",
+      "explain": "{ar|كَبَّ} ({ar|ك ب ب}) devient {ar|كَبْكَبَ} ({ar|ك ب ك ب})."
+    }
+  ]
+}

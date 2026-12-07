@@ -1,0 +1,180 @@
+{
+  "id": "sarf-2.r04.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r04.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Quel sens de {ar|فَعْلَلَ} y a-t-il dans {ar|فَلْفَلَ زَيْدٌ الطَّعَامَ} ?" },
+      "choices": [
+        { "fr": "Mettre une chose dans une autre" },
+        { "fr": "La ressemblance" },
+        { "fr": "L'outil" },
+        { "fr": "Le son" }
+      ],
+      "answer": 0,
+      "explain": "{ar|فَلْفَلَ} : mettre du poivre ({ar|فُلْفُلٌ}) dans le plat."
+    },
+    {
+      "id": "sarf-2.r04.quiz#2",
+      "type": "true_false",
+      "statement": { "fr": "Un verbe dépouillé de quatre lettres peut être intransitif ou transitif." },
+      "answer": true,
+      "explain": "Vrai : {ar|بَسْمَلَ} est intransitif ; {ar|دَحْرَجَ}, {ar|فَلْفَلَ} et {ar|غَرْبَلَ} sont transitifs."
+    },
+    {
+      "id": "sarf-2.r04.quiz#3",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ"],
+      "rows": [
+        {
+          "cells": [ { "given": "بَسْمَلَ" }, { "answers": ["يُبَسْمِلُ"] }, { "answers": ["بَسْمِلْ"] } ],
+          "fr": "dire « bismillāh »"
+        },
+        {
+          "cells": [ { "given": "فَلْفَلَ" }, { "answers": ["يُفَلْفِلُ"] }, { "answers": ["فَلْفِلْ"] } ],
+          "fr": "poivrer"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent et l'impératif de chaque verbe.",
+      "instruction": "Écris le présent et l'impératif de ces verbes.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ مِنْ هٰذِهِ الْأَفْعَالِ.",
+      "explain": "Une damma sur la 1ʳᵉ lettre du présent et une kasra devant la dernière : {ar|يُبَسْمِلُ}, {ar|يُفَلْفِلُ}. L'impératif est sur {ar|فَعْلِلْ} : {ar|بَسْمِلْ}, {ar|فَلْفِلْ}."
+    },
+    {
+      "id": "sarf-2.r04.quiz#4",
+      "type": "spot",
+      "instruction": "Touche le verbe transitif.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الْمُتَعَدِّيَ.",
+      "words": ["قَهْقَهَ", "غَرْبَلَ", "بَسْمَلَ"],
+      "answers": [1],
+      "fr": "il a ri aux éclats, il a tamisé, il a dit « bismillāh »",
+      "explain": "{ar|غَرْبَلَ} prend un complément d'objet ({ar|غَرْبَلَ الدَّقِيقَ}). {ar|قَهْقَهَ} et {ar|بَسْمَلَ} sont intransitifs."
+    },
+    {
+      "id": "sarf-2.r04.quiz#5",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|حَلْقَمْتُ زَيْدًا} ?" },
+      "choices": [
+        { "fr": "J'ai atteint Zayd à la gorge" },
+        { "fr": "J'ai frappé Zayd avec un régime de dattes" },
+        { "fr": "J'ai rendu Zayd semblable à une gorge" }
+      ],
+      "answer": 0,
+      "explain": "Sens de l'atteinte : la glose du professeur est {ar|أَصَبْتُ حُلْقُومَهُ}."
+    },
+    {
+      "id": "sarf-2.r04.quiz#6",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "{0} السِّلَاحُ.",
+      "answers": ["قَعْقَعَ", "قَعْقَعَتِ"],
+      "fr": "Les armes ont cliqueté.",
+      "harakat": true,
+      "explain": "{ar|قَعْقَعَ} imite le bruit des armes qui s'entrechoquent."
+    },
+    {
+      "id": "sarf-2.r04.quiz#7",
+      "type": "true_false",
+      "statement": { "fr": "{ar|كَبْكَبَ} est la forme « beaucoup » de {ar|كَبَّ} sur la mesure {ar|فَعْلَلَ}." },
+      "answer": true,
+      "explain": "Vrai : on répète les deux premières lettres de {ar|كَبَّ} ({ar|ك ب ب}) : {ar|كَبْكَبَ} ({ar|ك ب ك ب})."
+    },
+    {
+      "id": "sarf-2.r04.quiz#8",
+      "type": "question",
+      "prompt": { "fr": "Quel verbe est la forme « beaucoup » de {ar|زَلَّ} sur la mesure {ar|فَعْلَلَ} ?" },
+      "choices": [ { "ar": "زَلْزَلَ" }, { "ar": "زَلَّلَ" }, { "ar": "زَالَّ" } ],
+      "answer": 0,
+      "explain": "{ar|زَلْزَلَ} est sur {ar|فَعْلَلَ} (quatre lettres). {ar|زَلَّلَ} est sur {ar|فَعَّلَ}."
+    },
+    {
+      "id": "sarf-2.r04.quiz#9",
+      "type": "fill_table",
+      "columns": ["الْفِعْلُ", "الْوَزْنُ"],
+      "rows": [
+        { "cells": [ { "given": "جَوْرَبَ" }, { "answers": ["فَوْعَلَ"] } ], "fr": "chausser de chaussettes" },
+        { "cells": [ { "given": "بَيْطَرَ" }, { "answers": ["فَيْعَلَ"] } ], "fr": "soigner des animaux" },
+        { "cells": [ { "given": "قَلْنَسَ" }, { "answers": ["فَعْنَلَ"] } ], "fr": "coiffer d'un bonnet" }
+      ],
+      "harakat": true,
+      "hint": "Pèse la racine de trois lettres et garde la lettre ajoutée : la réponse n'est pas {ar|فَعْلَلَ}.",
+      "instruction": "Écris la mesure de ce verbe.",
+      "instructionAr": "اُكْتُبْ وَزْنَ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|جَوْرَبَ} : {ar|فَوْعَلَ} ; {ar|بَيْطَرَ} : {ar|فَيْعَلَ} ; {ar|قَلْنَسَ} : {ar|فَعْنَلَ}."
+    },
+    {
+      "id": "sarf-2.r04.quiz#10",
+      "type": "question",
+      "prompt": { "fr": "Que fait le rattachement {ar|الْإِلْحَاقُ} ?" },
+      "choices": [
+        { "fr": "Il ajoute une lettre pour que le verbe suive la mesure d'un autre verbe et se conjugue comme lui" },
+        { "fr": "Il ajoute une lettre pour dire « beaucoup »" },
+        { "fr": "Il retire une lettre du verbe" }
+      ],
+      "answer": 0,
+      "explain": "La lettre du rattachement ne donne pas de sens régulier : elle sert à faire suivre au verbe la mesure d'un autre verbe."
+    },
+    {
+      "id": "sarf-2.r04.quiz#11",
+      "type": "spot",
+      "instruction": "Touche le verbe qui imite un son.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي يَحْكِي صَوْتًا.",
+      "words": ["بَنْدَقَ", "قَعْقَعَ", "عَرْجَنَ"],
+      "answers": [1],
+      "fr": "il a donné la forme d'une boulette, il a cliqueté, il a frappé avec une tige",
+      "explain": "{ar|قَعْقَعَ} imite le bruit des armes. {ar|بَنْدَقَ} dit la ressemblance ; {ar|عَرْجَنَ}, l'outil."
+    },
+    {
+      "id": "sarf-2.r04.quiz#12",
+      "type": "typing",
+      "ask": "question",
+      "question": "هَرْوَلَ",
+      "answers": ["فَعْوَلَ"],
+      "fr": "le verbe rattaché dont le {ar|و} est ajouté après la 2ᵉ lettre",
+      "harakat": true,
+      "instruction": "Écris la mesure de ce verbe.",
+      "instructionAr": "اُكْتُبْ وَزْنَ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|هَرْوَلَ} : {ar|ه} + {ar|ر} + {ar|و} + {ar|ل}. Le {ar|و} est la lettre ajoutée à la racine {ar|ه ر ل} : {ar|فَعْوَلَ}."
+    },
+    {
+      "id": "sarf-2.r04.quiz#13",
+      "type": "sort",
+      "categories": [ { "fr": "La ressemblance" }, { "fr": "L'outil" }, { "fr": "Le son" } ],
+      "cards": [
+        { "ar": "بَنْدَقْتُ الطِّينَ.", "category": 0 },
+        { "ar": "عَرْجَنْتُ زَيْدًا.", "category": 1 },
+        { "ar": "قَهْقَهَ زَيْدٌ.", "category": 2 },
+        { "ar": "عَقْرَبَتْ فَاطِمَةُ صُدْغَهَا.", "category": 0 },
+        { "ar": "عَثْكَلْتُ زَيْدًا.", "category": 1 },
+        { "ar": "قَعْقَعَ السِّلَاحُ.", "category": 2 }
+      ],
+      "instruction": "Range chaque phrase selon le sens de {ar|فَعْلَلَ}.",
+      "explain": "Ressemblance : l'objet prend l'allure de la boulette ou du scorpion. Outil : on frappe avec la tige ou le régime. Son : le verbe imite un bruit."
+    },
+    {
+      "id": "sarf-2.r04.quiz#14",
+      "type": "order",
+      "fr": "Zayd a tamisé la farine.",
+      "answers": [["غَرْبَلَ", "زَيْدٌ", "الدَّقِيقَ"], ["زَيْدٌ", "غَرْبَلَ", "الدَّقِيقَ"]],
+      "punctuation": ".",
+      "explain": "{ar|غَرْبَلَ} est transitif : {ar|الدَّقِيقَ} est son complément d'objet."
+    },
+    {
+      "id": "sarf-2.r04.quiz#15",
+      "type": "typing",
+      "ask": "question",
+      "question": "فَلْفَلَ",
+      "answers": ["يُفَلْفِلُ"],
+      "fr": "il poivre",
+      "harakat": true,
+      "instruction": "Écris le présent de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Une damma sur la 1ʳᵉ lettre, une kasra devant la dernière : {ar|يُفَلْفِلُ}."
+    }
+  ]
+}

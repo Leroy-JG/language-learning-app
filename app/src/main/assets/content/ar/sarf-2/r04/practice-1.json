@@ -1,0 +1,93 @@
+{
+  "id": "sarf-2.r04.practice-1",
+  "type": "grammar",
+  "title": "Quel sens ?",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r04.practice-1#1",
+      "type": "tip",
+      "title": "Les six sens de {ar|فَعْلَلَ}",
+      "blocks": [
+        { "type": "rappel", "ar": "مِنْ مَعَانِي فَعْلَلَ", "fr": "Parmi les sens de {ar|فَعْلَلَ}." },
+        {
+          "type": "table",
+          "header": ["Le sens", "Les exemples"],
+          "rows": [
+            ["résumer une phrase", "{ar|بَسْمَلَ}, {ar|حَمْدَلَ}, {ar|سَبْحَلَ}"],
+            ["mettre dans", "{ar|فَلْفَلَ}, {ar|زَعْفَرَ}"],
+            ["la ressemblance", "{ar|بَنْدَقَ}, {ar|عَقْرَبَ}, {ar|عَثْكَلَ}, {ar|حَنْظَلَ}"],
+            ["l'atteinte", "{ar|حَلْقَمَ}"],
+            ["l'outil", "{ar|عَرْجَنَ}, {ar|عَثْكَلَ}"],
+            ["le son", "{ar|قَعْقَعَ}, {ar|عَنْعَنَ}, {ar|قَهْقَهَ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r04.practice-1#2",
+      "type": "sort",
+      "categories": [ { "fr": "Résumer une phrase" }, { "fr": "Mettre dans" }, { "fr": "La ressemblance" } ],
+      "cards": [
+        { "ar": "بَسْمَلَ زَيْدٌ.", "category": 0 },
+        { "ar": "حَمْدَلَ زَيْدٌ.", "category": 0 },
+        { "ar": "فَلْفَلَ زَيْدٌ الطَّعَامَ.", "category": 1 },
+        { "ar": "زَعْفَرَ زَيْدٌ الطَّعَامَ.", "category": 1 },
+        { "ar": "بَنْدَقْتُ الطِّينَ.", "category": 2 },
+        { "ar": "عَقْرَبَتْ فَاطِمَةُ صُدْغَهَا.", "category": 2 }
+      ],
+      "instruction": "Range chaque phrase selon le sens de {ar|فَعْلَلَ}.",
+      "explain": "{ar|بَسْمَلَ} et {ar|حَمْدَلَ} résument une phrase. {ar|فَلْفَلَ} et {ar|زَعْفَرَ} mettent du poivre ou du safran dans le plat. {ar|بَنْدَقَ} et {ar|عَقْرَبَ} donnent à l'objet l'allure d'une boulette ou d'un scorpion."
+    },
+    {
+      "id": "sarf-2.r04.practice-1#3",
+      "type": "sort",
+      "categories": [ { "fr": "L'atteinte" }, { "fr": "L'outil" }, { "fr": "Le son" } ],
+      "cards": [
+        { "ar": "حَلْقَمْتُ زَيْدًا.", "category": 0 },
+        { "ar": "عَرْجَنْتُ زَيْدًا.", "category": 1 },
+        { "ar": "عَثْكَلْتُ زَيْدًا.", "category": 1 },
+        { "ar": "قَعْقَعَ السِّلَاحُ.", "category": 2 },
+        { "ar": "قَهْقَهَ زَيْدٌ.", "category": 2 },
+        { "ar": "عَنْعَنَ الْحَدِيثَ.", "category": 2 }
+      ],
+      "instruction": "Range chaque phrase selon le sens de {ar|فَعْلَلَ}.",
+      "explain": "{ar|حَلْقَمْتُ زَيْدًا} : j'ai atteint sa gorge. {ar|عَرْجَنْتُ} et {ar|عَثْكَلْتُ} : j'ai frappé avec une tige ou un régime. {ar|قَعْقَعَ}, {ar|قَهْقَهَ} et {ar|عَنْعَنَ} : le verbe imite un son."
+    },
+    {
+      "id": "sarf-2.r04.practice-1#4",
+      "type": "question",
+      "prompt": { "fr": "Quel sens de {ar|فَعْلَلَ} y a-t-il dans {ar|زَعْفَرَ زَيْدٌ الطَّعَامَ} ?" },
+      "choices": [ { "fr": "Mettre une chose dans une autre" }, { "fr": "La ressemblance" }, { "fr": "L'outil" } ],
+      "answer": 0,
+      "explain": "{ar|زَعْفَرَ} : mettre du safran ({ar|زَعْفَرَانٌ}) dans le plat. C'est le même sens que {ar|فَلْفَلَ}."
+    },
+    {
+      "id": "sarf-2.r04.practice-1#5",
+      "type": "true_false",
+      "statement": { "fr": "{ar|حَلْقَمَ} et {ar|عَرْجَنَ} ont le même sens de {ar|فَعْلَلَ}." },
+      "answer": false,
+      "explain": "Faux : {ar|حَلْقَمَ} dit l'atteinte (on touche la gorge) ; {ar|عَرْجَنَ} dit l'outil (on frappe avec la tige du régime)."
+    },
+    {
+      "id": "sarf-2.r04.practice-1#6",
+      "type": "spot",
+      "instruction": "Touche le verbe qui imite un son.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي يَحْكِي صَوْتًا.",
+      "words": ["بَسْمَلَ", "قَعْقَعَ", "فَلْفَلَ", "غَرْبَلَ"],
+      "answers": [1],
+      "fr": "il a dit « bismillāh », il a cliqueté, il a poivré, il a tamisé",
+      "explain": "{ar|قَعْقَعَ} imite le bruit des armes qui s'entrechoquent."
+    },
+    {
+      "id": "sarf-2.r04.practice-1#7",
+      "type": "order",
+      "fr": "Les armes ont cliqueté.",
+      "answers": [["قَعْقَعَ", "السِّلَاحُ"], ["السِّلَاحُ", "قَعْقَعَ"]],
+      "punctuation": ".",
+      "explain": "{ar|قَعْقَعَ السِّلَاحُ} : l'exemple du professeur."
+    },
+    { "id": "sarf-2.r04.practice-1#8", "type": "typing", "ask": "fr", "item": "w:arjana" }
+  ]
+}

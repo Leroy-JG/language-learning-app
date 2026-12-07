@@ -1,0 +1,121 @@
+{
+  "id": "sarf-2.r04.grammar-4",
+  "type": "grammar",
+  "title": "L'outil et le son",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r04.grammar-4#1",
+      "type": "tip",
+      "title": "L'outil",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "لِلدَّلَالَةِ عَلَى أَنَّ الِاسْمَ الْمَأْخُوذَ مِنْهُ الْفِعْلُ آلَةٌ لِلْإِصَابَةِ بِهِ.",
+          "fr": "Pour dire que le nom dont le verbe est tiré est l'outil avec lequel on atteint, on frappe."
+        },
+        {
+          "type": "table",
+          "header": ["La phrase du professeur", "Sa glose", "Sens"],
+          "rows": [
+            [
+              "{ar|عَثْكَلْتُ زَيْدًا}",
+              "{ar|ضَرَبْتُهُ بِالْعِثْكَالِ}",
+              "J'ai frappé Zayd avec un régime de dattes."
+            ],
+            [
+              "{ar|عَرْجَنْتُ زَيْدًا}",
+              "{ar|ضَرَبْتُهُ بِالْعُرْجُونِ}",
+              "J'ai frappé Zayd avec une tige de régime de dattes."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|عَثْكَلَ} a donc deux sens : la ressemblance ({ar|عَثْكَلَتْ فَاطِمَةُ شَعْرَهَا}) et l'outil ({ar|عَثْكَلْتُ زَيْدًا})."
+        }
+      ]
+    },
+    { "id": "sarf-2.r04.grammar-4#2", "type": "present", "item": "w:urjun" },
+    { "id": "sarf-2.r04.grammar-4#3", "type": "present", "item": "w:arjana" },
+    {
+      "id": "sarf-2.r04.grammar-4#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:arjana",
+      "distractors": ["w:halqama", "w:bandaqa", "w:gharbala"],
+      "explain": "{ar|عَرْجَنَ} : frapper avec une tige de régime de dattes ({ar|عُرْجُونٌ}). {ar|حَلْقَمَ} : atteindre à la gorge ; {ar|بَنْدَقَ} : donner la forme d'une boulette ; {ar|غَرْبَلَ} : tamiser."
+    },
+    {
+      "id": "sarf-2.r04.grammar-4#5",
+      "type": "question",
+      "prompt": { "fr": "Selon la glose du professeur, que fait-on à Zayd dans {ar|عَثْكَلْتُ زَيْدًا} ?" },
+      "choices": [
+        { "fr": "On le frappe avec un régime de dattes" },
+        { "fr": "On le rend semblable à un régime de dattes" },
+        { "fr": "On met un régime de dattes dans sa bouche" }
+      ],
+      "answer": 0,
+      "explain": "Sens de l'outil : la glose du professeur est {ar|ضَرَبْتُهُ بِالْعِثْكَالِ}, « je l'ai frappé avec le régime »."
+    },
+    {
+      "id": "sarf-2.r04.grammar-4#6",
+      "type": "tip",
+      "title": "Imiter un son",
+      "blocks": [
+        { "type": "resume", "ar": "لِلدَّلَالَةِ عَلَى حِكَايَةِ الْأَصْوَاتِ.", "fr": "Pour imiter des sons." },
+        {
+          "type": "table",
+          "header": ["La phrase du professeur", "Sa glose", "Sens"],
+          "rows": [
+            [
+              "{ar|قَعْقَعَ السِّلَاحُ}",
+              "{ar|صَوَّتَ حَدِيدُهُ}",
+              "Les armes ont cliqueté (leur fer a fait du bruit)."
+            ],
+            [
+              "{ar|عَنْعَنَ الْحَدِيثَ}",
+              "{ar|قَالَ عَنْ فُلَانٍ}",
+              "Il a transmis le hadith en disant « d'après un tel »."
+            ],
+            ["{ar|قَهْقَهَ زَيْدٌ}", "{ar|ضَحِكَ}", "Zayd a ri aux éclats."]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le professeur range aussi {ar|عَنْعَنَ} ici : le verbe répète le mot {ar|عَنْ}."
+        }
+      ]
+    },
+    { "id": "sarf-2.r04.grammar-4#7", "type": "present", "item": "w:hikaya" },
+    { "id": "sarf-2.r04.grammar-4#8", "type": "present", "item": "w:qaqaa" },
+    {
+      "id": "sarf-2.r04.grammar-4#9",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:qaqaa",
+      "distractors": ["w:qahqaha", "w:basmala", "w:gharbala"],
+      "explain": "{ar|قَعْقَعَ} : cliqueter. {ar|قَهْقَهَ} : rire aux éclats ; {ar|بَسْمَلَ} : dire « bismillāh » ; {ar|غَرْبَلَ} : tamiser."
+    },
+    { "id": "sarf-2.r04.grammar-4#10", "type": "present", "item": "w:anana" },
+    {
+      "id": "sarf-2.r04.grammar-4#11",
+      "type": "sort",
+      "categories": [ { "fr": "La ressemblance" }, { "fr": "L'outil" }, { "fr": "Le son" } ],
+      "cards": [
+        { "ar": "بَنْدَقْتُ الطِّينَ.", "category": 0 },
+        { "ar": "عَرْجَنْتُ زَيْدًا.", "category": 1 },
+        { "ar": "قَهْقَهَ زَيْدٌ.", "category": 2 },
+        { "ar": "عَقْرَبَتْ فَاطِمَةُ صُدْغَهَا.", "category": 0 },
+        { "ar": "عَثْكَلْتُ زَيْدًا.", "category": 1 },
+        { "ar": "قَعْقَعَ السِّلَاحُ.", "category": 2 }
+      ],
+      "instruction": "Range chaque phrase selon le sens de {ar|فَعْلَلَ}.",
+      "explain": "Ressemblance : {ar|بَنْدَقْتُ الطِّينَ} (la forme d'une boulette), {ar|عَقْرَبَتْ فَاطِمَةُ صُدْغَهَا} (tordu comme un scorpion). Outil : {ar|عَرْجَنْتُ زَيْدًا} et {ar|عَثْكَلْتُ زَيْدًا} (on frappe avec la tige ou le régime). Son : {ar|قَهْقَهَ} et {ar|قَعْقَعَ}."
+    },
+    { "id": "sarf-2.r04.grammar-4#12", "type": "typing", "ask": "fr", "item": "w:qaqaa" }
+  ]
+}

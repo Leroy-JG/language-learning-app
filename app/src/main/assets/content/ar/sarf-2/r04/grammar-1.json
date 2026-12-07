@@ -1,0 +1,103 @@
+{
+  "id": "sarf-2.r04.grammar-1",
+  "type": "grammar",
+  "title": "Intransitif ou transitif",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r04.grammar-1#1",
+      "type": "tip",
+      "title": "Le verbe de quatre lettres : intransitif ou transitif",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "الْفِعْلُ الرُّبَاعِيُّ الْمُجَرَّدُ يَأْتِي مِنْهُ اللَّازِمُ وَالْمُتَعَدِّي.",
+          "fr": "Du verbe dépouillé de quatre lettres, on trouve des verbes intransitifs et des verbes transitifs."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Les exemples du professeur"],
+          "rows": [
+            ["intransitif {ar|لَازِمٌ}", "{ar|بَسْمَلَ}, {ar|مَيْمَنَ}, {ar|هَيْنَمَ}, {ar|خَضْرَمَ}"],
+            [
+              "transitif {ar|مُتَعَدٍّ}",
+              "{ar|دَحْرَجَ} (faire rouler), {ar|فَلْفَلَ} (poivrer) et {ar|زَعْفَرَ} (safraner) le plat, {ar|غَرْبَلَ} (tamiser) la farine"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur ne traduit pas {ar|مَيْمَنَ}, {ar|هَيْنَمَ} ni {ar|خَضْرَمَ} : l'app ne les traduit pas non plus. Ils montrent seulement qu'un verbe de quatre lettres peut être intransitif. Dans les exercices, on ajoute {ar|قَهْقَهَ} (rire aux éclats), un verbe intransitif vu au tome 4."
+        },
+        { "type": "example", "ar": "غَرْبَلَ زَيْدٌ الدَّقِيقَ.", "fr": "Zayd a tamisé la farine." }
+      ]
+    },
+    { "id": "sarf-2.r04.grammar-1#2", "type": "present", "item": "w:gharbala" },
+    {
+      "id": "sarf-2.r04.grammar-1#3",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|غَرْبَلَ زَيْدٌ الدَّقِيقَ}, le verbe {ar|غَرْبَلَ} est-il intransitif ou transitif ?" },
+      "choices": [
+        { "fr": "Transitif : il a un complément d'objet, {ar|الدَّقِيقَ}" },
+        { "fr": "Intransitif : il n'a pas de complément d'objet" }
+      ],
+      "answer": 0,
+      "instruction": "Le verbe de cette phrase est-il intransitif ou transitif ?",
+      "instructionAr": "أَفِعْلُ هٰذِهِ الْجُمْلَةِ لَازِمٌ أَمْ مُتَعَدٍّ؟",
+      "explain": "{ar|الدَّقِيقَ} (la farine) est le complément d'objet de {ar|غَرْبَلَ} : le verbe est transitif."
+    },
+    {
+      "id": "sarf-2.r04.grammar-1#4",
+      "type": "sort",
+      "categories": [ { "fr": "Verbe intransitif" }, { "fr": "Verbe transitif" } ],
+      "cards": [
+        { "ar": "بَسْمَلَ زَيْدٌ.", "category": 0 },
+        { "ar": "دَحْرَجَ زَيْدٌ الْكُرَةَ.", "category": 1 },
+        { "ar": "قَهْقَهَ زَيْدٌ.", "category": 0 },
+        { "ar": "غَرْبَلَ زَيْدٌ الدَّقِيقَ.", "category": 1 },
+        { "ar": "فَلْفَلَ زَيْدٌ الطَّعَامَ.", "category": 1 }
+      ],
+      "instruction": "Range chaque phrase selon son verbe.",
+      "explain": "Intransitifs : {ar|بَسْمَلَ} (dire « bismillāh ») et {ar|قَهْقَهَ} (rire aux éclats) n'ont pas de complément d'objet. Transitifs : {ar|دَحْرَجَ الْكُرَةَ}, {ar|غَرْبَلَ الدَّقِيقَ}, {ar|فَلْفَلَ الطَّعَامَ}."
+    },
+    {
+      "id": "sarf-2.r04.grammar-1#5",
+      "type": "true_false",
+      "statement": { "fr": "Tout verbe de quatre lettres est transitif." },
+      "answer": false,
+      "explain": "Faux : {ar|بَسْمَلَ} est intransitif. Le professeur donne des verbes intransitifs et des verbes transitifs de cette mesure."
+    },
+    {
+      "id": "sarf-2.r04.grammar-1#6",
+      "type": "spot",
+      "instruction": "Touche le verbe transitif.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الْمُتَعَدِّيَ.",
+      "words": ["بَسْمَلَ", "زَعْفَرَ", "قَهْقَهَ"],
+      "answers": [1],
+      "fr": "il a dit « bismillāh », il a safrané, il a ri aux éclats",
+      "explain": "{ar|زَعْفَرَ} se construit avec un complément d'objet ({ar|زَعْفَرَ الطَّعَامَ}). Les deux autres sont intransitifs."
+    },
+    {
+      "id": "sarf-2.r04.grammar-1#7",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدٌ الطَّعَامَ.",
+      "fr": "Zayd a poivré la nourriture.",
+      "gaps": [ { "answers": ["فَلْفَلَ"] } ],
+      "options": ["فَلْفَلَ", "بَسْمَلَ", "قَهْقَهَ"],
+      "explain": "« Poivrer » se dit {ar|فَلْفَلَ} (du poivre, {ar|فُلْفُلٌ}). {ar|بَسْمَلَ} et {ar|قَهْقَهَ} sont intransitifs : ils ne prennent pas {ar|الطَّعَامَ} comme complément d'objet."
+    },
+    {
+      "id": "sarf-2.r04.grammar-1#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "غَرْبَلَ",
+      "answers": ["يُغَرْبِلُ"],
+      "fr": "il tamise",
+      "harakat": true,
+      "instruction": "Écris le présent de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Présent de {ar|فَعْلَلَ} : une damma sur la 1ʳᵉ lettre, une kasra devant la dernière : {ar|يُغَرْبِلُ}."
+    }
+  ]
+}

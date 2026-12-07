@@ -1,0 +1,78 @@
+{
+  "id": "sarf-2.r04.grammar-7",
+  "type": "grammar",
+  "title": "Les cinq verbes rattachés",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r04.grammar-7#1",
+      "type": "tip",
+      "title": "Les verbes rattachés à {ar|فَعْلَلَ}",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "مُلْحَقَاتُ الرُّبَاعِيِّ الْمُجَرَّدِ (فَعْلَلَ):",
+          "fr": "Les verbes rattachés au verbe dépouillé de quatre lettres {ar|فَعْلَلَ}."
+        },
+        {
+          "type": "table",
+          "header": ["La mesure", "Le verbe", "La lettre ajoutée", "La racine"],
+          "rows": [
+            ["{ar|فَوْعَلَ}", "{ar|جَوْرَبَ}", "{ar|و} (après la 1ʳᵉ lettre)", "{ar|ج ر ب}"],
+            ["{ar|فَعْوَلَ}", "{ar|هَرْوَلَ}", "{ar|و} (après la 2ᵉ lettre)", "{ar|ه ر ل}"],
+            ["{ar|فَيْعَلَ}", "{ar|بَيْطَرَ}", "{ar|ي} (après la 1ʳᵉ lettre)", "{ar|ب ط ر}"],
+            ["{ar|فَعْلَى}", "{ar|سَلْقَى}", "{ar|ى} (à la fin)", "{ar|س ل ق}"],
+            ["{ar|فَعْنَلَ}", "{ar|قَلْنَسَ}", "{ar|ن} (après la 2ᵉ lettre)", "{ar|ق ل س}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Au tome 4, {ar|هَرْوَلَ} a servi d'exemple de {ar|فَعْلَلَ} : il a bien quatre lettres. Ici le professeur l'analyse plus finement : le {ar|و} est ajouté, la racine est {ar|ه ر ل}, et le verbe est rattaché à {ar|فَعْلَلَ} : il se conjugue comme {ar|دَحْرَجَ}."
+        }
+      ]
+    },
+    { "id": "sarf-2.r04.grammar-7#2", "type": "present", "item": "w:jawrab" },
+    { "id": "sarf-2.r04.grammar-7#3", "type": "present", "item": "w:jawraba" },
+    {
+      "id": "sarf-2.r04.grammar-7#4",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la lettre ajoutée dans {ar|جَوْرَبَ} (racine {ar|ج ر ب}) ?" },
+      "choices": [ { "ar": "و" }, { "ar": "ي" }, { "ar": "ن" } ],
+      "answer": 0,
+      "explain": "{ar|جَوْرَبَ} : {ar|ج} + {ar|و} + {ar|ر} + {ar|ب}. Le {ar|و} est ajouté après la 1ʳᵉ lettre : c'est la mesure {ar|فَوْعَلَ}."
+    },
+    { "id": "sarf-2.r04.grammar-7#5", "type": "present", "item": "w:bayttara" },
+    { "id": "sarf-2.r04.grammar-7#6", "type": "present", "item": "w:qalnasa" },
+    { "id": "sarf-2.r04.grammar-7#7", "type": "present", "item": "w:salqa" },
+    {
+      "id": "sarf-2.r04.grammar-7#8",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:salqa",
+      "distractors": ["w:qalnasa", "w:bayttara", "w:jawraba"],
+      "explain": "{ar|سَلْقَى} (mesure {ar|فَعْلَى}) : coucher quelqu'un sur le dos. {ar|قَلْنَسَ} : coiffer d'un bonnet ; {ar|بَيْطَرَ} : soigner des animaux ; {ar|جَوْرَبَ} : chausser de chaussettes."
+    },
+    {
+      "id": "sarf-2.r04.grammar-7#9",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces verbes est sur la mesure {ar|فَيْعَلَ} ?" },
+      "choices": [ { "ar": "بَيْطَرَ" }, { "ar": "جَوْرَبَ" }, { "ar": "قَلْنَسَ" } ],
+      "answer": 0,
+      "explain": "{ar|بَيْطَرَ} : {ar|ب} + {ar|ي} + {ar|ط} + {ar|ر}. Le {ar|ي} est ajouté après la 1ʳᵉ lettre : {ar|فَيْعَلَ}."
+    },
+    {
+      "id": "sarf-2.r04.grammar-7#10",
+      "type": "typing",
+      "ask": "question",
+      "question": "قَلْنَسَ",
+      "answers": ["فَعْنَلَ"],
+      "fr": "le verbe rattaché dont la lettre ajoutée est {ar|ن}",
+      "harakat": true,
+      "instruction": "Écris la mesure de ce verbe.",
+      "instructionAr": "اُكْتُبْ وَزْنَ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|قَلْنَسَ} : {ar|ق} + {ar|ل} + {ar|ن} + {ar|س}. Le {ar|ن} est ajouté après la 2ᵉ lettre : {ar|فَعْنَلَ}."
+    }
+  ]
+}
