@@ -1,0 +1,105 @@
+{
+  "id": "sarf-2.r04.grammar-3",
+  "type": "grammar",
+  "title": "La ressemblance, l'atteinte",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r04.grammar-3#1",
+      "type": "tip",
+      "title": "La ressemblance : deux autres exemples",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["La phrase du professeur", "Sa glose", "Sens"],
+          "rows": [
+            [
+              "{ar|عَثْكَلَتْ فَاطِمَةُ شَعْرَهَا}",
+              "{ar|أَرْسَلَتْهُ كَالْعِثْكَالِ}",
+              "Fāṭima a laissé pendre ses cheveux comme un régime de dattes."
+            ],
+            [
+              "{ar|حَنْظَلَ خُلُقُ زَيْدٍ}",
+              "{ar|أَشْبَهَ طَعْمُهُ الْحَنْظَلَ وَهُوَ شَجَرٌ مُرٌّ}",
+              "Le caractère de Zayd est amer : son goût ressemble à la coloquinte, un arbre amer."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Le même verbe {ar|عَثْكَلَ} a un autre sens, celui de l'outil (activité suivante). Seule la phrase dit lequel on veut."
+        }
+      ]
+    },
+    { "id": "sarf-2.r04.grammar-3#2", "type": "present", "item": "w:ithkal" },
+    { "id": "sarf-2.r04.grammar-3#3", "type": "present", "item": "w:athkala" },
+    {
+      "id": "sarf-2.r04.grammar-3#4",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|عَثْكَلَتْ فَاطِمَةُ شَعْرَهَا} ?" },
+      "choices": [
+        { "fr": "Fāṭima a laissé pendre ses cheveux comme un régime de dattes." },
+        { "fr": "Fāṭima a mis des dattes dans ses cheveux." },
+        { "fr": "Fāṭima a coupé ses cheveux." }
+      ],
+      "answer": 0,
+      "explain": "Sens de la ressemblance : les cheveux retombent comme un régime de dattes ({ar|عِثْكَالٌ}) : la glose du professeur est {ar|أَرْسَلَتْهُ كَالْعِثْكَالِ}."
+    },
+    { "id": "sarf-2.r04.grammar-3#5", "type": "present", "item": "w:hanzala" },
+    {
+      "id": "sarf-2.r04.grammar-3#6",
+      "type": "true_false",
+      "statement": { "fr": "{ar|حَنْظَلَ خُلُقُ زَيْدٍ} veut dire que le caractère de Zayd est doux." },
+      "answer": false,
+      "explain": "Faux : le goût de la coloquinte est amer ({ar|مُرٌّ}). {ar|حَنْظَلَ} : ressembler à la coloquinte."
+    },
+    {
+      "id": "sarf-2.r04.grammar-3#7",
+      "type": "tip",
+      "title": "L'atteinte",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "لِلدَّلَالَةِ عَلَى إِصَابَةِ مَا أُخِذَ مِنْهُ الْفِعْلُ.",
+          "fr": "Pour dire qu'on atteint ce dont le verbe est tiré."
+        },
+        {
+          "type": "table",
+          "header": ["La phrase du professeur", "Sa glose", "Sens"],
+          "rows": [["{ar|حَلْقَمْتُ زَيْدًا}", "{ar|أَصَبْتُ حُلْقُومَهُ}", "J'ai atteint Zayd à la gorge."]]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Ici l'objet ne ressemble pas à la gorge : on la touche. Le verbe est tiré de {ar|حُلْقُومٌ}, et {ar|أَصَبْتُ} vient de {ar|أَصَابَ} (viser juste)."
+        }
+      ]
+    },
+    { "id": "sarf-2.r04.grammar-3#8", "type": "present", "item": "w:hulqum" },
+    { "id": "sarf-2.r04.grammar-3#9", "type": "present", "item": "w:halqama" },
+    {
+      "id": "sarf-2.r04.grammar-3#10",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:halqama",
+      "distractors": ["w:bandaqa", "w:aqraba", "w:hanzala"],
+      "explain": "{ar|حَلْقَمَ} : atteindre quelqu'un à la gorge. {ar|بَنْدَقَ} : donner la forme d'une boulette ; {ar|عَقْرَبَ} : rendre tordu comme un scorpion ; {ar|حَنْظَلَ} : ressembler à la coloquinte."
+    },
+    { "id": "sarf-2.r04.grammar-3#11", "type": "present", "item": "w:isaba" },
+    {
+      "id": "sarf-2.r04.grammar-3#12",
+      "type": "question",
+      "prompt": { "fr": "Quel sens de {ar|فَعْلَلَ} y a-t-il dans {ar|حَلْقَمْتُ زَيْدًا} ?" },
+      "choices": [
+        { "fr": "L'atteinte : j'ai touché Zayd à la gorge" },
+        { "fr": "La ressemblance : Zayd ressemble à une gorge" },
+        { "fr": "Mettre dans : j'ai mis une gorge dans Zayd" }
+      ],
+      "answer": 0,
+      "explain": "La glose du professeur est {ar|أَصَبْتُ حُلْقُومَهُ} : « j'ai atteint sa gorge »."
+    },
+    { "id": "sarf-2.r04.grammar-3#13", "type": "typing", "ask": "fr", "item": "w:halqama" }
+  ]
+}

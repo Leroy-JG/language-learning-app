@@ -1,0 +1,67 @@
+{
+  "id": "sarf-2.r04.grammar-6",
+  "type": "grammar",
+  "title": "Le rattachement",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r04.grammar-6#1",
+      "type": "tip",
+      "title": "Le rattachement : {ar|الْإِلْحَاقُ}",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "الْإِلْحَاقُ: هُوَ زِيَادَةٌ فِي بِنَاءِ الْفِعْلِ لِيُلْحَقَ بِوَزْنِ فِعْلٍ آخَرَ فَيَتَصَرَّفُ مِثْلَ تَصَرُّفِهِ.",
+          "fr": "Le rattachement : c'est une lettre ajoutée à la construction d'un verbe pour le rattacher à la mesure d'un autre verbe ; il se conjugue alors comme lui."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne deux différences entre la lettre du rattachement et les autres lettres ajoutées :"
+        },
+        {
+          "type": "table",
+          "header": ["La lettre du rattachement", "Les autres lettres ajoutées"],
+          "rows": [
+            [
+              "ne dit pas un sens qui revient régulièrement",
+              "disent un sens régulier : {ar|فَعَّلَ} (beaucoup), {ar|أَفْعَلَ} (rendre transitif)…"
+            ],
+            [
+              "n'est pas réservée aux lettres de {ar|سَأَلْتُمُونِيهَا}",
+              "sont des lettres de {ar|سَأَلْتُمُونِيهَا} ou une lettre répétée"
+            ]
+          ]
+        }
+      ]
+    },
+    { "id": "sarf-2.r04.grammar-6#2", "type": "present", "item": "w:ilhaq" },
+    { "id": "sarf-2.r04.grammar-6#3", "type": "present", "item": "w:mulhaq" },
+    {
+      "id": "sarf-2.r04.grammar-6#4",
+      "type": "question",
+      "prompt": { "fr": "Qu'est-ce que le rattachement {ar|الْإِلْحَاقُ} ?" },
+      "choices": [
+        { "fr": "Une lettre ajoutée pour qu'un verbe suive la mesure d'un autre verbe et se conjugue comme lui" },
+        { "fr": "Une lettre ajoutée pour donner un sens nouveau, comme « beaucoup »" },
+        { "fr": "Une lettre retirée pour alléger le verbe" }
+      ],
+      "answer": 0,
+      "explain": "Le rattachement ne change pas le sens : il fait suivre au verbe la mesure d'un autre verbe, pour qu'il se conjugue de la même façon."
+    },
+    {
+      "id": "sarf-2.r04.grammar-6#5",
+      "type": "true_false",
+      "statement": { "fr": "La lettre ajoutée par le rattachement donne un sens régulier au verbe." },
+      "answer": false,
+      "explain": "Faux : c'est une différence du professeur. La lettre du rattachement ne dit aucun sens qui revient régulièrement, contrairement à la lettre de {ar|فَعَّلَ} ou de {ar|أَفْعَلَ}."
+    },
+    {
+      "id": "sarf-2.r04.grammar-6#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:ilhaq", "w:mulhaq", "w:mushabaha", "w:hikaya"]
+    },
+    { "id": "sarf-2.r04.grammar-6#7", "type": "typing", "ask": "fr", "item": "w:ilhaq" }
+  ]
+}

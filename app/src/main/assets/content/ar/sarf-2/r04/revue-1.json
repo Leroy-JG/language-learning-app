@@ -1,0 +1,111 @@
+{
+  "id": "sarf-2.r04.revue-1",
+  "type": "review",
+  "title": "Rappel : le verbe de quatre lettres",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r04.revue-1#1",
+      "type": "tip",
+      "title": "Le verbe de quatre lettres",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "الْفِعْلُ الرُّبَاعِيُّ الْمُجَرَّدُ",
+          "fr": "Le verbe dépouillé de quatre lettres."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur rappelle la mesure {ar|فَعْلَلَ}. Ses formes suivent toujours le même moule : au présent, une damma sur la 1ʳᵉ lettre et une kasra devant la dernière ({ar|يُفَعْلِلُ}) ; l'impératif est {ar|فَعْلِلْ} ; le nom d'action est {ar|فَعْلَلَةٌ}."
+        },
+        {
+          "type": "table",
+          "header": ["Le passé", "Le présent", "L'impératif", "Le nom d'action"],
+          "rows": [
+            ["{ar|زَلْزَلَ}", "{ar|يُزَلْزِلُ}", "{ar|زَلْزِلْ}", "{ar|زَلْزَلَةٌ} ou {ar|زِلْزَالٌ}"],
+            ["{ar|دَمْدَمَ}", "{ar|يُدَمْدِمُ}", "{ar|دَمْدِمْ}", "{ar|دَمْدَمَةٌ}"],
+            ["{ar|بَسْمَلَ}", "{ar|يُبَسْمِلُ}", "{ar|بَسْمِلْ}", "{ar|بَسْمَلَةٌ}"],
+            ["{ar|وَسْوَسَ}", "{ar|يُوَسْوِسُ}", "{ar|وَسْوِسْ}", "{ar|وَسْوَسَةٌ} ou {ar|وِسْوَاسٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le professeur donne parfois deux noms d'action : {ar|فَعْلَلَةٌ} et {ar|فِعْلَالٌ} ({ar|زَلْزَلَةٌ} et {ar|زِلْزَالٌ} ; {ar|وَسْوَسَةٌ} et {ar|وِسْوَاسٌ}). Pour {ar|دَمْدَمَ} et {ar|بَسْمَلَ}, il ne donne que {ar|فَعْلَلَةٌ}."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r04.revue-1#2",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ"],
+      "rows": [
+        {
+          "cells": [ { "given": "دَمْدَمَ" }, { "answers": ["يُدَمْدِمُ"] }, { "answers": ["دَمْدِمْ"] } ],
+          "fr": "grommeler"
+        },
+        {
+          "cells": [ { "given": "وَسْوَسَ" }, { "answers": ["يُوَسْوِسُ"] }, { "answers": ["وَسْوِسْ"] } ],
+          "fr": "chuchoter une mauvaise pensée"
+        },
+        {
+          "cells": [ { "given": "زَلْزَلَ" }, { "answers": ["يُزَلْزِلُ"] }, { "answers": ["زَلْزِلْ"] } ],
+          "fr": "secouer fortement"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent et l'impératif de chaque verbe.",
+      "instruction": "Écris le présent et l'impératif de ces verbes.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ مِنْ هٰذِهِ الْأَفْعَالِ.",
+      "explain": "Le présent a une damma sur la 1ʳᵉ lettre et une kasra devant la dernière : {ar|يُدَمْدِمُ}, {ar|يُوَسْوِسُ}, {ar|يُزَلْزِلُ}. L'impératif est sur {ar|فَعْلِلْ} : {ar|دَمْدِمْ}, {ar|وَسْوِسْ}, {ar|زَلْزِلْ}."
+    },
+    {
+      "id": "sarf-2.r04.revue-1#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la mesure des verbes {ar|دَمْدَمَ}, {ar|وَسْوَسَ} et {ar|بَسْمَلَ} ?" },
+      "choices": [ { "ar": "فَعْلَلَ" }, { "ar": "فَاعَلَ" }, { "ar": "تَفَعْلَلَ" } ],
+      "answer": 0,
+      "instruction": "Quelle mesure ?",
+      "instructionAr": "مَا الْوَزْنُ؟",
+      "explain": "Ce sont des verbes dépouillés de quatre lettres : une fatha, un sukūn sur la 2ᵉ lettre, puis deux fatha. C'est la mesure {ar|فَعْلَلَ}."
+    },
+    {
+      "id": "sarf-2.r04.revue-1#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "بَسْمَلَ",
+      "answers": ["بَسْمَلَةٌ", "بَسْمَلَةً"],
+      "fr": "le fait de dire « bismillāh » (nom d'action sur {ar|فَعْلَلَةٌ})",
+      "harakat": true,
+      "instruction": "Écris le nom d'action de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Le nom d'action de {ar|فَعْلَلَ} est {ar|فَعْلَلَةٌ} : {ar|بَسْمَلَةٌ}."
+    },
+    {
+      "id": "sarf-2.r04.revue-1#5",
+      "type": "true_false",
+      "statement": { "fr": "La 1ʳᵉ lettre du présent d'un verbe de quatre lettres porte une fatha." },
+      "answer": false,
+      "explain": "Faux : elle porte une damma, comme dans {ar|يُبَسْمِلُ}. La fatha est celle du présent des verbes de trois lettres ({ar|يَكْتُبُ})."
+    },
+    {
+      "id": "sarf-2.r04.revue-1#6",
+      "type": "spot",
+      "instruction": "Touche le verbe de quatre lettres.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الرُّبَاعِيَّ.",
+      "words": ["جَلَسَ", "دَمْدَمَ", "كَتَبَ", "فَرِحَ"],
+      "answers": [1],
+      "fr": "il s'est assis, il a grommelé, il a écrit, il s'est réjoui",
+      "explain": "{ar|دَمْدَمَ} a quatre lettres ({ar|د م د م}). Les trois autres sont des verbes de trois lettres."
+    },
+    {
+      "id": "sarf-2.r04.revue-1#7",
+      "type": "order",
+      "fr": "Zayd a fait rouler le ballon.",
+      "answers": [["دَحْرَجَ", "زَيْدٌ", "الْكُرَةَ"], ["زَيْدٌ", "دَحْرَجَ", "الْكُرَةَ"]],
+      "punctuation": ".",
+      "explain": "{ar|دَحْرَجَ} est un verbe de quatre lettres transitif : il prend {ar|الْكُرَةَ} comme complément d'objet."
+    }
+  ]
+}

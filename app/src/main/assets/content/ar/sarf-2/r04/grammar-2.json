@@ -1,0 +1,124 @@
+{
+  "id": "sarf-2.r04.grammar-2",
+  "type": "grammar",
+  "title": "Les sens de {ar|فَعْلَلَ} : la ressemblance",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r04.grammar-2#1",
+      "type": "tip",
+      "title": "Les six sens de {ar|فَعْلَلَ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur dit : « parmi les sens de {ar|فَعْلَلَ} », puis il en donne six. Les deux premiers sont déjà connus (tome 4) ; les quatre autres sont nouveaux."
+        },
+        {
+          "type": "table",
+          "header": ["Le sens", "Ce que dit le verbe", "Exemple"],
+          "rows": [
+            ["1. Résumer une phrase (déjà vu)", "dire en un mot toute une phrase", "{ar|بَسْمَلَ}"],
+            ["2. Mettre dans (déjà vu)", "mettre la chose dans l'objet", "{ar|فَلْفَلَ}, {ar|زَعْفَرَ}"],
+            ["3. La ressemblance", "l'objet ressemble à la chose", "à découvrir"],
+            ["4. L'atteinte", "on atteint ce dont le verbe est tiré", "à découvrir"],
+            ["5. L'outil", "on frappe avec l'outil", "à découvrir"],
+            ["6. Le son", "le verbe imite un bruit", "à découvrir"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le professeur dit « parmi les sens » : la liste n'est pas complète, et c'est la phrase qui tranche."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r04.grammar-2#2",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|فَلْفَلَ زَيْدٌ الطَّعَامَ}, quel est le sens de {ar|فَعْلَلَ} ?" },
+      "choices": [
+        { "fr": "Mettre une chose dans une autre : du poivre dans le plat" },
+        { "fr": "Résumer une phrase en un mot" },
+        { "fr": "Imiter un son" }
+      ],
+      "answer": 0,
+      "explain": "{ar|فَلْفَلَ} vient de {ar|فُلْفُلٌ} (le poivre) : on met du poivre dans le plat. C'est le sens 2, déjà vu."
+    },
+    {
+      "id": "sarf-2.r04.grammar-2#3",
+      "type": "tip",
+      "title": "La ressemblance",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "لِلدَّلَالَةِ عَلَى مُشَابَهَةِ الْمَفْعُولِ لِمَا أُخِذَ مِنْهُ الْفِعْلُ.",
+          "fr": "Pour dire que l'objet ressemble à ce dont le verbe est tiré."
+        },
+        {
+          "type": "table",
+          "header": ["La phrase du professeur", "Sa glose", "Sens"],
+          "rows": [
+            [
+              "{ar|بَنْدَقْتُ الطِّينَ}",
+              "{ar|جَعَلْتُهُ عَلَى صُورَةِ الْبُنْدُقِ}",
+              "J'ai donné à l'argile la forme d'une boulette."
+            ],
+            [
+              "{ar|عَقْرَبَتْ فَاطِمَةُ صُدْغَهَا}",
+              "{ar|جَعَلَتْهُ مُلْتَوِيًا كَالْعَقْرَبِ}",
+              "Fāṭima a rendu sa mèche tordue comme un scorpion."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le verbe est tiré d'un nom ({ar|بُنْدُقٌ}, {ar|عَقْرَبٌ}) : on donne à l'objet l'allure de ce nom."
+        }
+      ]
+    },
+    { "id": "sarf-2.r04.grammar-2#4", "type": "present", "item": "w:bunduq" },
+    { "id": "sarf-2.r04.grammar-2#5", "type": "present", "item": "w:bandaqa" },
+    {
+      "id": "sarf-2.r04.grammar-2#6",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:bandaqa",
+      "distractors": ["w:falfala", "w:zafara", "w:dahraja"],
+      "explain": "{ar|بَنْدَقَ} : donner à une chose la forme d'une boulette. {ar|فَلْفَلَ} : poivrer ; {ar|زَعْفَرَ} : safraner ; {ar|دَحْرَجَ} : faire rouler."
+    },
+    { "id": "sarf-2.r04.grammar-2#7", "type": "present", "item": "w:mushabaha" },
+    { "id": "sarf-2.r04.grammar-2#8", "type": "present", "item": "w:sudgh" },
+    { "id": "sarf-2.r04.grammar-2#9", "type": "present", "item": "w:aqraba" },
+    {
+      "id": "sarf-2.r04.grammar-2#10",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|عَقْرَبَتْ فَاطِمَةُ صُدْغَهَا} ?" },
+      "choices": [
+        { "fr": "Fāṭima a rendu sa mèche tordue comme un scorpion." },
+        { "fr": "Fāṭima a mis un scorpion dans sa mèche." },
+        { "fr": "Fāṭima a coupé sa mèche." }
+      ],
+      "answer": 0,
+      "explain": "Sens de la ressemblance : l'objet ({ar|صُدْغَهَا}) devient comme le scorpion ({ar|عَقْرَبٌ}), tordu. Ce n'est pas « mettre dans » : on ne met pas un scorpion dans la mèche."
+    },
+    {
+      "id": "sarf-2.r04.grammar-2#11",
+      "type": "true_false",
+      "statement": { "fr": "{ar|بَنْدَقَ الطِّينَ} veut dire « mettre une boulette dans l'argile »." },
+      "answer": false,
+      "explain": "Faux : c'est le sens de la ressemblance. {ar|بَنْدَقَ الطِّينَ} : donner à l'argile la forme d'une boulette ({ar|بُنْدُقٌ})."
+    },
+    {
+      "id": "sarf-2.r04.grammar-2#12",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدٌ الطِّينَ.",
+      "fr": "Zayd a donné à l'argile la forme d'une boulette.",
+      "gaps": [ { "answers": ["بَنْدَقَ"] } ],
+      "options": ["بَنْدَقَ", "فَلْفَلَ", "غَرْبَلَ"],
+      "explain": "{ar|بَنْدَقَ} : donner la forme d'une boulette ({ar|بُنْدُقٌ}). {ar|فَلْفَلَ} : poivrer ; {ar|غَرْبَلَ} : tamiser."
+    },
+    { "id": "sarf-2.r04.grammar-2#13", "type": "typing", "ask": "fr", "item": "w:bandaqa" }
+  ]
+}
