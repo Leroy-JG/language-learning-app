@@ -1,0 +1,125 @@
+{
+  "id": "sarf-2.r05.grammar-7",
+  "type": "grammar",
+  "title": "Trouver tel : la rencontre",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r05.grammar-7#1",
+      "type": "tip",
+      "title": "Quatrième sens : trouver tel",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "الْمُصَادَفَةُ وَالْوُجُودُ عَلَى صِفَةٍ: أَنْ يَجِدَ الْفَاعِلُ الْمَفْعُولَ عَلَى صِفَةِ أَصْلِ الْفِعْلِ.",
+          "fr": "La rencontre : que le sujet trouve le complément d'objet avec la qualité du verbe d'origine."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le sujet **trouve** le complément d'objet tel que le dit le verbe d'origine. Au tome 4, tu as vu ce sens avec {ar|اِسْتَفْعَلَ} ({ar|اِسْتَحْسَنَ} : trouver bien). Le professeur le donne aussi pour {ar|أَفْعَلَ}."
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "Ce que dit le professeur"],
+          "rows": [
+            ["{ar|أَبْخَلَ زَيْدٌ عَمْرًا}", "{ar|وَجَدَهُ بَخِيلًا} : il l'a trouvé avare"],
+            ["{ar|أَحْمَدَ زَيْدٌ عَمْرًا}", "{ar|وَجَدَهُ مَحْمُودًا} : il l'a trouvé digne de louange"],
+            ["{ar|أَعْظَمَ زَيْدٌ عَمْرًا}", "{ar|وَجَدَهُ عَظِيمًا} : il l'a trouvé grand"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "C'est le complément d'objet (ʿAmr) qui a la qualité, du moins aux yeux de Zayd : Zayd le **trouve** avare, digne de louange ou grand."
+        }
+      ]
+    },
+    { "id": "sarf-2.r05.grammar-7#2", "type": "present", "item": "w:musadafa" },
+    { "id": "sarf-2.r05.grammar-7#3", "type": "present", "item": "w:abkhala" },
+    {
+      "id": "sarf-2.r05.grammar-7#4",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|أَبْخَلَ زَيْدٌ عَمْرًا} ?" },
+      "choices": [
+        { "fr": "Zayd a trouvé ʿAmr avare" },
+        { "fr": "Zayd a été avare envers ʿAmr" },
+        { "fr": "Zayd a rendu ʿAmr avare" }
+      ],
+      "answer": 0,
+      "explain": "La glose du professeur est {ar|وَجَدَهُ بَخِيلًا} : il l'a trouvé avare."
+    },
+    { "id": "sarf-2.r05.grammar-7#5", "type": "present", "item": "w:azama" },
+    { "id": "sarf-2.r05.grammar-7#6", "type": "present", "item": "w:ahmada" },
+    { "id": "sarf-2.r05.grammar-7#7", "type": "present", "item": "w:ajbana" },
+    {
+      "id": "sarf-2.r05.grammar-7#8",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:ajbana",
+      "distractors": ["w:abkhala", "w:azama", "w:ahmada"],
+      "explain": "« Trouver quelqu'un lâche » : {ar|أَجْبَنَ}, de {ar|جَبَانٌ} (lâche)."
+    },
+    {
+      "id": "sarf-2.r05.grammar-7#9",
+      "type": "tip",
+      "title": "Une parole de ʿAmr ibn Maʿdī Karib",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur cite aussi une parole attribuée à ʿAmr ibn Maʿdī Karib, où se trouvent deux de ces verbes."
+        },
+        {
+          "type": "example",
+          "ar": "وَاللَّهِ لَقَدْ سَأَلْنَاكُمْ فَمَا أَبْخَلْنَاكُمْ وَقَاتَلْنَاكُمْ فَمَا أَجْبَنَّاكُمْ.",
+          "fr": "Par Allah, nous vous avons demandé et nous ne vous avons pas trouvés avares ; nous vous avons combattus et nous ne vous avons pas trouvés lâches."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "{ar|فَمَا أَبْخَلْنَاكُمْ} : « et nous ne vous avons pas trouvés avares ». {ar|فَمَا أَجْبَنَّاكُمْ} : « et nous ne vous avons pas trouvés lâches »."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r05.grammar-7#10",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدٌ عَمْرًا.",
+      "fr": "Zayd a trouvé ʿAmr lâche.",
+      "gaps": [ { "answers": ["أَجْبَنَ"] } ],
+      "options": ["أَجْبَنَ", "أَبْخَلَ", "أَعْظَمَ"],
+      "explain": "Le français dit « lâche » : {ar|أَجْبَنَ}. {ar|أَبْخَلَ} voudrait dire « avare » et {ar|أَعْظَمَ} « grand »."
+    },
+    {
+      "id": "sarf-2.r05.grammar-7#11",
+      "type": "sort",
+      "categories": [ { "fr": "Trouver tel" }, { "fr": "Ôter" }, { "fr": "Rendre transitif" } ],
+      "cards": [
+        { "ar": "أَبْخَلَ", "category": 0 },
+        { "ar": "أَحْمَدَ", "category": 0 },
+        { "ar": "أَنْشَطَ", "category": 1 },
+        { "ar": "أَقْسَطَ", "category": 1 },
+        { "ar": "أَجْلَسَ", "category": 2 },
+        { "ar": "أَدْخَلَ", "category": 2 }
+      ],
+      "instruction": "Quel sens de {ar|أَفْعَلَ} ce verbe a-t-il ?",
+      "explain": "{ar|أَبْخَلَ} et {ar|أَحْمَدَ} : le sujet trouve l'autre avare ou digne de louange. {ar|أَنْشَطَ} et {ar|أَقْسَطَ} ôtent quelque chose. {ar|أَجْلَسَ} et {ar|أَدْخَلَ} donnent un complément d'objet."
+    },
+    {
+      "id": "sarf-2.r05.grammar-7#12",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|أَحْمَدَ زَيْدٌ عَمْرًا}, qui est trouvé digne de louange ?" },
+      "choices": [ { "fr": "ʿAmr" }, { "fr": "Zayd" } ],
+      "answer": 0,
+      "explain": "{ar|أَحْمَدَ} = {ar|وَجَدَهُ مَحْمُودًا} : Zayd (le sujet) trouve ʿAmr (le complément d'objet) digne de louange."
+    },
+    {
+      "id": "sarf-2.r05.grammar-7#13",
+      "type": "order",
+      "fr": "Zayd a trouvé ʿAmr avare.",
+      "answers": [["أَبْخَلَ", "زَيْدٌ", "عَمْرًا"], ["زَيْدٌ", "أَبْخَلَ", "عَمْرًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe et le sujet, puis le complément d'objet {ar|عَمْرًا}."
+    }
+  ]
+}

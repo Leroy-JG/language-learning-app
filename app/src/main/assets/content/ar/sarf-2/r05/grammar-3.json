@@ -1,0 +1,106 @@
+{
+  "id": "sarf-2.r05.grammar-3",
+  "type": "grammar",
+  "title": "Une lettre ajoutée, un sens ajouté",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r05.grammar-3#1",
+      "type": "tip",
+      "title": "Une lettre ajoutée, un sens ajouté",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "الْعَرَبُ لَا تَزِيدُ حَرْفًا إِلَّا لِلدَّلَالَةِ عَلَى مَعْنًى زَائِدٍ.",
+          "fr": "Les Arabes n'ajoutent une lettre que pour indiquer un sens en plus."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur ajoute que le verbe augmenté **rejoint le sens de base** de son verbe dépouillé et s'en écarte par **un sens en plus**. Il cite trois exemples."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Ce que la lettre ajoutée dit"],
+          "rows": [
+            ["{ar|أَكْرَمَ}", "{ar|التَّعْدِيَةُ} : rendre le verbe transitif"],
+            ["{ar|اِسْتَغْفَرَ}", "{ar|الطَّلَبُ} : demander"],
+            ["{ar|قَتَّلَ}", "{ar|التَّكْثِيرُ} : faire beaucoup"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Il y a pourtant des verbes augmentés qui ont le même sens que leur verbe dépouillé : le professeur les range, pour {ar|أَفْعَلَ}, dans un sens à part (plus loin dans ce chapitre)."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r05.grammar-3#2",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:taadiya", "w:talab", "w:takthir"]
+    },
+    {
+      "id": "sarf-2.r05.grammar-3#3",
+      "type": "question",
+      "prompt": { "fr": "D'après le professeur, que fait en général un verbe augmenté par rapport à son verbe dépouillé ?" },
+      "choices": [
+        { "fr": "Il garde le sens de base et y ajoute un sens" },
+        { "fr": "Il n'a plus aucun rapport avec lui" },
+        { "fr": "Il a toujours exactement le même sens" }
+      ],
+      "answer": 0,
+      "explain": "Le verbe augmenté rejoint le sens de base du verbe dépouillé et s'en écarte par un sens en plus : la lettre ajoutée dit quelque chose."
+    },
+    {
+      "id": "sarf-2.r05.grammar-3#4",
+      "type": "sort",
+      "categories": [ { "fr": "Rendre transitif" }, { "fr": "Demander" }, { "fr": "Faire beaucoup" } ],
+      "cards": [
+        { "ar": "أَكْرَمَ", "category": 0 },
+        { "ar": "أَدْخَلَ", "category": 0 },
+        { "ar": "اِسْتَغْفَرَ", "category": 1 },
+        { "ar": "اِسْتَفْهَمَ", "category": 1 },
+        { "ar": "قَتَّلَ", "category": 2 },
+        { "ar": "كَسَّرَ", "category": 2 },
+        { "ar": "قَطَّعَ", "category": 2 }
+      ],
+      "instruction": "Quel sens la lettre ajoutée donne-t-elle à ce verbe ?",
+      "explain": "{ar|أَكْرَمَ} et {ar|أَدْخَلَ} (faire entrer) : la hamza rend le verbe transitif. {ar|اِسْتَغْفَرَ} (demander pardon) et {ar|اِسْتَفْهَمَ} (demander des explications) : on demande. {ar|قَتَّلَ}, {ar|كَسَّرَ} (briser en morceaux) et {ar|قَطَّعَ} (couper en morceaux) : l'action est faite beaucoup."
+    },
+    {
+      "id": "sarf-2.r05.grammar-3#5",
+      "type": "question",
+      "prompt": { "fr": "Quel sens ajoute la lettre {ar|ا} {ar|س} {ar|ت} de {ar|اِسْتَغْفَرَ} ?" },
+      "choices": [ { "fr": "La demande" }, { "fr": "Le fait de faire beaucoup" }, { "fr": "Le fait de rendre transitif" } ],
+      "answer": 0,
+      "explain": "La mesure {ar|اِسْتَفْعَلَ} dit la demande : {ar|اِسْتَغْفَرَ}, c'est demander pardon ({ar|غَفَرَ} : pardonner)."
+    },
+    {
+      "id": "sarf-2.r05.grammar-3#6",
+      "type": "question",
+      "prompt": { "fr": "Que dit le doublement de la {ar|ت} dans {ar|قَتَّلَ} ?" },
+      "choices": [ { "fr": "Le fait de faire beaucoup" }, { "fr": "La demande" }, { "fr": "Le fait de rendre transitif" } ],
+      "answer": 0,
+      "explain": "Le professeur donne {ar|قَتَّلَ} comme exemple du {ar|التَّكْثِيرُ} : l'action est faite beaucoup (massacrer)."
+    },
+    {
+      "id": "sarf-2.r05.grammar-3#7",
+      "type": "true_false",
+      "statement": { "fr": "Selon le professeur, la lettre ajoutée à un verbe ne change jamais son sens." },
+      "answer": false,
+      "explain": "Au contraire : les Arabes n'ajoutent une lettre que pour indiquer un sens en plus ({ar|التَّعْدِيَةُ}, {ar|الطَّلَبُ}, {ar|التَّكْثِيرُ}…)."
+    },
+    {
+      "id": "sarf-2.r05.grammar-3#8",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "{0} زَيْدٌ رَبَّهُ.",
+      "answers": ["اِسْتَغْفَرَ"],
+      "fr": "Zayd a demandé pardon à son Seigneur.",
+      "instruction": "Complète la phrase.",
+      "explain": "Le français dit « a demandé pardon » : c'est {ar|اِسْتَغْفَرَ}, de la mesure {ar|اِسْتَفْعَلَ} (la demande)."
+    }
+  ]
+}

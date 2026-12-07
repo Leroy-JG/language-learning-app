@@ -1,0 +1,110 @@
+{
+  "id": "sarf-2.r05.grammar-5",
+  "type": "grammar",
+  "title": "Entrer dans un lieu",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r05.grammar-5#1",
+      "type": "tip",
+      "title": "Deuxième sens : entrer dans un lieu ou dans un moment",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "الدُّخُولُ فِي مَكَانٍ أَوْ زَمَانٍ.",
+          "fr": "Entrer dans un lieu ou dans un moment."
+        },
+        {
+          "type": "paragraph",
+          "text": "Tu connais déjà {ar|أَصْبَحَ}, {ar|أَبْحَرَ} et {ar|أَشْأَمَ}. Le professeur en cite quatre autres, qui disent tous qu'on **entre dans** le lieu du nom d'origine."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Ce qu'il dit", "Il vient de"],
+          "rows": [
+            ["{ar|أَصْبَحَ}", "être au matin", "{ar|صَبَاحٌ} (un matin)"],
+            ["{ar|أَبْحَرَ}", "prendre la mer", "{ar|بَحْرٌ} (une mer)"],
+            ["{ar|أَشْأَمَ}", "entrer au Châm", "{ar|الشَّأْمُ} (le Châm)"],
+            ["{ar|أَعْرَقَ}", "aller en Irak", "{ar|الْعِرَاقُ} (l'Irak)"],
+            ["{ar|أَنْجَدَ}", "aller au Najd", "{ar|نَجْدٌ} (le Najd, une région de l'Arabie)"],
+            ["{ar|أَمْصَرَ}", "aller en Égypte", "{ar|مِصْرُ} (l'Égypte)"],
+            ["{ar|أَصْحَرَ}", "entrer dans le désert", "{ar|صَحْرَاءُ} (un désert)"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur cite ces verbes sans les traduire : les sens donnés ici sont ceux des dictionnaires."
+        }
+      ]
+    },
+    { "id": "sarf-2.r05.grammar-5#2", "type": "present", "item": "w:anjada" },
+    { "id": "sarf-2.r05.grammar-5#3", "type": "present", "item": "w:aaraqa" },
+    {
+      "id": "sarf-2.r05.grammar-5#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:anjada",
+      "distractors": ["w:aaraqa", "w:ajlasa", "w:jalasa"],
+      "explain": "{ar|أَنْجَدَ}, de {ar|نَجْدٌ} : aller au Najd."
+    },
+    { "id": "sarf-2.r05.grammar-5#5", "type": "present", "item": "w:amsara" },
+    { "id": "sarf-2.r05.grammar-5#6", "type": "present", "item": "w:ashhara" },
+    {
+      "id": "sarf-2.r05.grammar-5#7",
+      "type": "sort",
+      "categories": [ { "fr": "Un lieu" }, { "fr": "Un moment" } ],
+      "cards": [
+        { "ar": "أَبْحَرَ", "category": 0 },
+        { "ar": "أَنْجَدَ", "category": 0 },
+        { "ar": "أَصْحَرَ", "category": 0 },
+        { "ar": "أَصْبَحَ", "category": 1 },
+        { "ar": "أَمْسَى", "category": 1 }
+      ],
+      "instruction": "Le nom d'origine est-il un lieu ou un moment ?",
+      "explain": "{ar|أَبْحَرَ} (la mer), {ar|أَنْجَدَ} (le Najd) et {ar|أَصْحَرَ} (le désert) : on entre dans un lieu. {ar|أَصْبَحَ} (le matin) et {ar|أَمْسَى} (le soir) : on entre dans un moment."
+    },
+    {
+      "id": "sarf-2.r05.grammar-5#8",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:amsara",
+      "distractors": ["w:anjada", "w:aaraqa", "w:ashhara"],
+      "explain": "« Aller en Égypte » se dit {ar|أَمْصَرَ}, de {ar|مِصْرُ}."
+    },
+    {
+      "id": "sarf-2.r05.grammar-5#9",
+      "type": "question",
+      "prompt": { "fr": "D'où vient {ar|أَصْحَرَ} ?" },
+      "choices": [ { "ar": "صَحْرَاءُ" }, { "ar": "صَبَاحٌ" }, { "ar": "بَحْرٌ" } ],
+      "answer": 0,
+      "explain": "{ar|أَصْحَرَ} : entrer dans le désert, {ar|صَحْرَاءُ}. {ar|صَبَاحٌ} donne {ar|أَصْبَحَ} et {ar|بَحْرٌ} donne {ar|أَبْحَرَ}."
+    },
+    {
+      "id": "sarf-2.r05.grammar-5#10",
+      "type": "true_false",
+      "statement": { "fr": "{ar|أَعْرَقَ} dit qu'on est allé en Irak : la hamza dit l'entrée dans un lieu." },
+      "answer": true,
+      "explain": "{ar|أَعْرَقَ}, de {ar|الْعِرَاقُ} : aller en Irak. C'est le sens « entrer dans un lieu »."
+    },
+    {
+      "id": "sarf-2.r05.grammar-5#11",
+      "type": "order",
+      "fr": "Zayd a pris la mer.",
+      "answers": [["أَبْحَرَ", "زَيْدٌ"], ["زَيْدٌ", "أَبْحَرَ"]],
+      "punctuation": ".",
+      "explain": "{ar|أَبْحَرَ} : prendre la mer. Le sujet peut venir avant ou après le verbe."
+    },
+    {
+      "id": "sarf-2.r05.grammar-5#12",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "{0} زَيْدٌ.",
+      "answers": ["أَمْصَرَ"],
+      "fr": "Zayd est allé en Égypte.",
+      "hint": "Un verbe de la mesure {ar|أَفْعَلَ}, tiré de {ar|مِصْرُ}.",
+      "explain": "« Aller en Égypte » : {ar|أَمْصَرَ}, tiré de {ar|مِصْرُ}."
+    }
+  ]
+}

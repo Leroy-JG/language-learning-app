@@ -1,0 +1,156 @@
+{
+  "id": "sarf-2.r05.grammar-1",
+  "type": "grammar",
+  "title": "L'ajout et ses deux sortes",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r05.grammar-1#1",
+      "type": "tip",
+      "title": "L'ajout et ses deux sortes",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "الزِّيَادَةُ: هِيَ أَنْ يُضَافَ إِلَى حُرُوفِ الْكَلِمَةِ الْأَصْلِيَّةِ مَا لَيْسَ مِنْهَا.",
+          "fr": "L'ajout : c'est qu'on ajoute aux lettres d'origine du mot ce qui n'en fait pas partie."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur reprend la définition de l'ajout {ar|الزِّيَادَةُ} et dit qu'il y en a **deux sortes** : on répète une lettre de la racine, ou on ajoute une lettre qui n'en fait pas partie."
+        },
+        {
+          "type": "table",
+          "header": ["Première sorte", "Deuxième sorte"],
+          "rows": [
+            ["On **répète** une lettre de la racine", "On ajoute une lettre qui **n'est pas** de la racine"],
+            [
+              "Elle n'est pas réservée à certaines lettres",
+              "Elle se fait seulement avec les lettres de {ar|سَأَلْتُمُونِيهَا}"
+            ],
+            ["Exemple : {ar|كَرَّمَ}", "Exemple : {ar|كَاتَبَ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r05.grammar-1#2",
+      "type": "tip",
+      "title": "Première sorte : répéter une lettre de la racine",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand on répète une lettre, la balance répète elle aussi la lettre qui lui correspond : la {ar|عَيْن} ou la {ar|لَام} du modèle {ar|فَعَلَ}."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Ce qui est répété", "La mesure"],
+          "rows": [
+            ["{ar|كَرَّمَ}", "la {ar|ر}, la {ar|عَيْن} de la racine {ar|ك} {ar|ر} {ar|م}", "{ar|فَعَّلَ}"],
+            ["{ar|جَلْبَبَ}", "la {ar|ب}, la {ar|لَام} de la racine {ar|ج} {ar|ل} {ar|ب}", "{ar|فَعْلَلَ}"],
+            ["{ar|اِحْلَوْلَى}", "la {ar|ل}, la {ar|عَيْن}, avec un {ar|و} entre les deux", "{ar|اِفْعَوْعَلَ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le professeur le dit : cette sorte d'ajout n'est pas réservée à certaines lettres (ici la {ar|ر}, la {ar|ب} et la {ar|ل}). La lettre répétée dépend de la racine du verbe."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r05.grammar-1#3",
+      "type": "tip",
+      "title": "Deuxième sorte : une lettre qui n'est pas de la racine",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ici, la lettre ajoutée n'est pas du genre des lettres du mot. On la **garde telle quelle** dans la mesure, et on pèse les lettres de la racine avec {ar|ف} {ar|ع} {ar|ل}."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Les lettres ajoutées", "La mesure"],
+          "rows": [
+            ["{ar|كَاتَبَ}", "{ar|ا}", "{ar|فَاعَلَ}"],
+            ["{ar|اِنْكَسَرَ}", "{ar|ا} et {ar|ن}", "{ar|اِنْفَعَلَ}"],
+            ["{ar|اِسْتَغْفَرَ}", "{ar|ا}, {ar|س} et {ar|ت}", "{ar|اِسْتَفْعَلَ}"],
+            ["{ar|تَزَلْزَلَ}", "{ar|ت}", "{ar|تَفَعْلَلَ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Ces lettres ne viennent que de {ar|سَأَلْتُمُونِيهَا} (dix lettres : {ar|س} {ar|أ} {ar|ل} {ar|ت} {ar|م} {ar|و} {ar|ن} {ar|ي} {ar|ه} {ar|ا})."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r05.grammar-1#4",
+      "type": "sort",
+      "categories": [ { "fr": "On répète une lettre de la racine" }, { "fr": "On ajoute une lettre qui n'est pas de la racine" } ],
+      "cards": [
+        { "ar": "كَرَّمَ", "category": 0 },
+        { "ar": "جَلْبَبَ", "category": 0 },
+        { "ar": "قَتَّلَ", "category": 0 },
+        { "ar": "كَاتَبَ", "category": 1 },
+        { "ar": "أَكْرَمَ", "category": 1 },
+        { "ar": "اِسْتَغْفَرَ", "category": 1 }
+      ],
+      "instruction": "Quelle sorte d'ajout ce verbe a-t-il ?",
+      "explain": "{ar|كَرَّمَ}, {ar|قَتَّلَ} et {ar|جَلْبَبَ} répètent une lettre de leur racine (la {ar|ر}, la {ar|ت}, la {ar|ب}). {ar|كَاتَبَ}, {ar|أَكْرَمَ} et {ar|اِسْتَغْفَرَ} ajoutent une lettre étrangère à la racine : {ar|ا}, {ar|أ} ou {ar|ا} {ar|س} {ar|ت}."
+    },
+    {
+      "id": "sarf-2.r05.grammar-1#5",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|كَرَّمَ}, quelle lettre est répétée ?" },
+      "choices": [ { "ar": "ر" }, { "ar": "ك" }, { "ar": "م" } ],
+      "answer": 0,
+      "explain": "Les trois lettres de la racine sont {ar|ك} {ar|ر} {ar|م}. La {ar|ر} est écrite deux fois, avec une chadda : c'est la lettre répétée."
+    },
+    {
+      "id": "sarf-2.r05.grammar-1#6",
+      "type": "question",
+      "prompt": { "fr": "Quelle sorte d'ajout ne se fait qu'avec les lettres de {ar|سَأَلْتُمُونِيهَا} ?" },
+      "choices": [
+        { "fr": "L'ajout d'une lettre qui n'est pas de la racine" },
+        { "fr": "La répétition d'une lettre de la racine" }
+      ],
+      "answer": 0,
+      "explain": "Répéter une lettre de la racine est possible avec n'importe quelle lettre. L'ajout d'une lettre étrangère à la racine ne se fait qu'avec l'une des dix lettres de {ar|سَأَلْتُمُونِيهَا}."
+    },
+    {
+      "id": "sarf-2.r05.grammar-1#7",
+      "type": "fill_table",
+      "columns": ["الْفِعْلُ", "الْوَزْنُ"],
+      "rows": [
+        { "cells": [ { "given": "كَرَّمَ" }, { "answers": ["فَعَّلَ"] } ], "fr": "il a honoré" },
+        { "cells": [ { "given": "جَلْبَبَ" }, { "answers": ["فَعْلَلَ"] } ], "fr": "il a habillé d'un jilbāb" },
+        { "cells": [ { "given": "كَاتَبَ" }, { "answers": ["فَاعَلَ"] } ], "fr": "il a correspondu" },
+        { "cells": [ { "given": "اِنْكَسَرَ" }, { "answers": ["اِنْفَعَلَ"] } ], "fr": "il s'est cassé" }
+      ],
+      "harakat": true,
+      "hint": "Pèse le verbe : garde les lettres ajoutées et remplace les lettres de la racine par {ar|ف} {ar|ع} {ar|ل}.",
+      "instruction": "Écris la mesure de chaque verbe.",
+      "explain": "{ar|كَرَّمَ} : {ar|فَعَّلَ} (la {ar|عَيْن} répétée). {ar|جَلْبَبَ} : {ar|فَعْلَلَ} (la {ar|لَام} répétée). {ar|كَاتَبَ} : {ar|فَاعَلَ} (un {ar|ا}). {ar|اِنْكَسَرَ} : {ar|اِنْفَعَلَ} (un {ar|ا} et un {ar|ن})."
+    },
+    {
+      "id": "sarf-2.r05.grammar-1#8",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|جَلْبَبَ}, la lettre ajoutée est le {ar|ج}." },
+      "answer": false,
+      "explain": "Le {ar|ج} est la 1ʳᵉ lettre de la racine {ar|ج} {ar|ل} {ar|ب}. La lettre ajoutée est la **2ᵉ {ar|ب}**, la répétition de la dernière lettre de la racine."
+    },
+    {
+      "id": "sarf-2.r05.grammar-1#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَزَلْزَلَ",
+      "answers": ["تَفَعْلَلَ"],
+      "fr": "la mesure de ce verbe",
+      "harakat": true,
+      "instruction": "Écris la mesure de ce verbe.",
+      "instructionAr": "اُكْتُبْ وَزْنَ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|تَزَلْزَلَ} : le {ar|ت} ajouté se garde dans la mesure, puis {ar|زَلْزَلَ} se pèse {ar|فَعْلَلَ} : {ar|تَفَعْلَلَ}."
+    }
+  ]
+}

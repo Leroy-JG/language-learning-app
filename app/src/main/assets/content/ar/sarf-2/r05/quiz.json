@@ -1,0 +1,159 @@
+{
+  "id": "sarf-2.r05.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r05.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Quelles sont les deux sortes d'ajout que distingue le professeur ?" },
+      "choices": [
+        { "fr": "Répéter une lettre de la racine, ou ajouter une lettre qui n'en fait pas partie" },
+        { "fr": "Ajouter une lettre au début, ou ajouter une lettre à la fin" },
+        { "fr": "Ajouter une voyelle, ou ajouter une chadda" }
+      ],
+      "answer": 0,
+      "explain": "L'ajout est soit la répétition d'une lettre de la racine ({ar|كَرَّمَ}), soit l'ajout d'une lettre qui n'en fait pas partie ({ar|كَاتَبَ})."
+    },
+    {
+      "id": "sarf-2.r05.quiz#2",
+      "type": "true_false",
+      "statement": { "fr": "L'ajout d'une lettre qui n'est pas de la racine peut se faire avec n'importe quelle lettre." },
+      "answer": false,
+      "explain": "Non : il ne se fait qu'avec des lettres de {ar|سَأَلْتُمُونِيهَا}. La répétition d'une lettre de la racine n'est pas réservée à certaines lettres."
+    },
+    {
+      "id": "sarf-2.r05.quiz#3",
+      "type": "fill_table",
+      "columns": ["الْفِعْلُ", "الْوَزْنُ"],
+      "rows": [
+        { "cells": [ { "given": "جَلْبَبَ" }, { "answers": ["فَعْلَلَ"] } ], "fr": "il a habillé d'un jilbāb" },
+        { "cells": [ { "given": "اِسْتَغْفَرَ" }, { "answers": ["اِسْتَفْعَلَ"] } ], "fr": "il a demandé pardon" },
+        { "cells": [ { "given": "أَرْسَلَ" }, { "answers": ["أَفْعَلَ"] } ], "fr": "il a envoyé" }
+      ],
+      "harakat": true,
+      "hint": "Pèse le verbe : garde les lettres ajoutées et remplace les lettres de la racine par {ar|ف} {ar|ع} {ar|ل}.",
+      "instruction": "Écris la mesure de chaque verbe.",
+      "explain": "{ar|جَلْبَبَ} : {ar|فَعْلَلَ} (la {ar|لَام} est répétée). {ar|اِسْتَغْفَرَ} : {ar|اِسْتَفْعَلَ}. {ar|أَرْسَلَ} : {ar|أَفْعَلَ}."
+    },
+    {
+      "id": "sarf-2.r05.quiz#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|ضَارِبٌ}, comment sait-on que l'alif est ajouté ?" },
+      "choices": [
+        { "fr": "Il manque dans l'origine du mot, {ar|ضَرَبَ}" },
+        { "fr": "Il porte le sens du présent" },
+        { "fr": "Il est répété deux fois" }
+      ],
+      "answer": 0,
+      "explain": "Premier moyen donné par le professeur : la lettre tombe dans l'origine du mot."
+    },
+    {
+      "id": "sarf-2.r05.quiz#5",
+      "type": "question",
+      "prompt": { "fr": "Selon le professeur, pourquoi les Arabes ajoutent-ils une lettre à un verbe ?" },
+      "choices": [
+        { "fr": "Pour indiquer un sens en plus" },
+        { "fr": "Pour rendre le mot plus long" },
+        { "fr": "Pour changer la racine" }
+      ],
+      "answer": 0,
+      "explain": "Les Arabes n'ajoutent une lettre que pour indiquer un sens en plus, que l'origine n'indique pas."
+    },
+    {
+      "id": "sarf-2.r05.quiz#6",
+      "type": "spot",
+      "instruction": "Touche le verbe qui veut dire « devenir pourvu de quelque chose ».",
+      "words": ["أَثْمَرَ", "أَبْحَرَ", "أَنْشَطَ"],
+      "answers": [0],
+      "fr": "il a porté des fruits, il a pris la mer, il a dénoué",
+      "explain": "{ar|أَثْمَرَ} : le verger devient pourvu de fruits ({ar|ثَمَرٌ}). {ar|أَبْحَرَ} : on entre dans la mer ; {ar|أَنْشَطَ} : on ôte un nœud."
+    },
+    {
+      "id": "sarf-2.r05.quiz#7",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|أَشْكَيْتُ زَيْدًا} d'après le professeur ?" },
+      "choices": [
+        { "fr": "J'ai écarté de lui la plainte" },
+        { "fr": "Je me suis plaint de Zayd" },
+        { "fr": "J'ai trouvé Zayd plaintif" }
+      ],
+      "answer": 0,
+      "explain": "Sens de l'ôter : {ar|أَزَلْتُ عَنْهُ الشَّكْوَى}."
+    },
+    {
+      "id": "sarf-2.r05.quiz#8",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "{0} زَيْدٌ عَمْرًا.",
+      "answers": ["أَبْخَلَ"],
+      "fr": "Zayd a trouvé ʿAmr avare.",
+      "hint": "Un verbe de la mesure {ar|أَفْعَلَ}, tiré de {ar|بَخِيلٌ}.",
+      "explain": "« Trouver avare » : {ar|أَبْخَلَ}."
+    },
+    {
+      "id": "sarf-2.r05.quiz#9",
+      "type": "fill_table",
+      "columns": ["الْفِعْلُ", "الْمُضَارِعُ", "الْأَمْرُ"],
+      "rows": [
+        {
+          "cells": [ { "given": "أَصْحَرَ" }, { "answers": ["يُصْحِرُ"] }, { "answers": ["أَصْحِرْ"] } ],
+          "fr": "entrer dans le désert"
+        },
+        {
+          "cells": [ { "given": "أَثْمَرَ" }, { "answers": ["يُثْمِرُ"] }, { "answers": ["أَثْمِرْ"] } ],
+          "fr": "porter des fruits"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent et l'impératif de chaque verbe, avec leurs voyelles.",
+      "instruction": "Écris le présent et l'impératif de ces verbes.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ مِنْ هٰذِهِ الْأَفْعَالِ.",
+      "explain": "{ar|أَصْحَرَ} : {ar|يُصْحِرُ}, {ar|أَصْحِرْ}. {ar|أَثْمَرَ} : {ar|يُثْمِرُ}, {ar|أَثْمِرْ}."
+    },
+    {
+      "id": "sarf-2.r05.quiz#10",
+      "type": "sort",
+      "categories": [ { "fr": "Entrer dans un lieu" }, { "fr": "Ôter" }, { "fr": "Trouver tel" } ],
+      "cards": [
+        { "ar": "أَبْحَرَ", "category": 0 },
+        { "ar": "أَمْصَرَ", "category": 0 },
+        { "ar": "أَنْشَطَ", "category": 1 },
+        { "ar": "أَعْجَمَ", "category": 1 },
+        { "ar": "أَجْبَنَ", "category": 2 },
+        { "ar": "أَعْظَمَ", "category": 2 }
+      ],
+      "instruction": "Quel sens de {ar|أَفْعَلَ} ce verbe a-t-il ?",
+      "explain": "{ar|أَبْحَرَ} (la mer) et {ar|أَمْصَرَ} (l'Égypte) : on entre dans un lieu. {ar|أَنْشَطَ} et {ar|أَعْجَمَ} ôtent quelque chose. {ar|أَجْبَنَ} et {ar|أَعْظَمَ} : on trouve quelqu'un lâche ou grand."
+    },
+    {
+      "id": "sarf-2.r05.quiz#11",
+      "type": "true_false",
+      "statement": { "fr": "{ar|أَلْبَسَ} peut avoir deux compléments d'objet : celui qu'on habille et le vêtement." },
+      "answer": true,
+      "explain": "Dans {ar|أَلْبَسَتِ الْأُمُّ زَيْدًا ثَوْبًا}, {ar|زَيْدًا} et {ar|ثَوْبًا} sont deux compléments d'objet."
+    },
+    {
+      "id": "sarf-2.r05.quiz#12",
+      "type": "order",
+      "fr": "Zayd a trouvé ʿAmr lâche.",
+      "answers": [["أَجْبَنَ", "زَيْدٌ", "عَمْرًا"], ["زَيْدٌ", "أَجْبَنَ", "عَمْرًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe et le sujet, puis le complément d'objet {ar|عَمْرًا}."
+    },
+    {
+      "id": "sarf-2.r05.quiz#13",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَنْجَدَ",
+      "answers": ["يُنْجِدُ"],
+      "fr": "il va au Najd",
+      "harakat": true,
+      "instruction": "Écris le présent de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Une damma sur la 1ʳᵉ lettre : {ar|يُنْجِدُ}."
+    }
+  ]
+}
