@@ -27,7 +27,7 @@
             ["{ar|كَتَمَ}", "{ar|كَتْمٌ}", "le fait de taire"],
             ["{ar|أَكَلَ}", "{ar|أَكْلٌ}", "le fait de manger"],
             ["{ar|فَهِمَ}", "{ar|فَهْمٌ}", "le fait de comprendre"],
-            ["{ar|رَدَّ}", "{ar|رَدٌّ}", "le fait de répondre"],
+            ["{ar|رَدَّ}", "{ar|رَدٌّ}", "le fait de répondre, de repousser"],
             ["{ar|لَطَمَ}", "{ar|لَطْمٌ}", "le fait de gifler"],
             ["{ar|وَضَعَ}", "{ar|وَضْعٌ}", "le fait de poser"],
             ["{ar|حَطَّ}", "{ar|حَطٌّ}", "le fait de déposer"],
@@ -68,19 +68,21 @@
       "rows": [
         { "cells": [ { "given": "ضَرَبَ" }, { "answers": ["ضَرْبٌ", "ضَرْبًا"] } ], "fr": "frapper" },
         { "cells": [ { "given": "أَكَلَ" }, { "answers": ["أَكْلٌ", "أَكْلًا"] } ], "fr": "manger" },
-        { "cells": [ { "given": "رَدَّ" }, { "answers": ["رَدٌّ", "رَدًّا"] } ], "fr": "répondre" },
+        { "cells": [ { "given": "رَدَّ" }, { "answers": ["رَدٌّ", "رَدًّا"] } ], "fr": "répondre, repousser" },
         { "cells": [ { "given": "فَهِمَ" }, { "answers": ["فَهْمٌ", "فَهْمًا"] } ], "fr": "comprendre" }
       ],
       "harakat": true,
       "hint": "Écris le nom d'action de ce verbe transitif.",
       "instruction": "Écris le nom d'action de ce verbe, sur la mesure {ar|فَعْلٌ}.",
       "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ عَلَى وَزْنِ فَعْلٍ.",
-      "explain": "Ces cinq verbes sont transitifs : leur nom d'action est sur {ar|فَعْلٌ}. {ar|رَدٌّ} a une shadda parce que le verbe est doublé."
+      "explain": "Ces quatre verbes sont transitifs : leur nom d'action est sur {ar|فَعْلٌ}. {ar|رَدٌّ} a une shadda parce que le verbe est doublé."
     },
     {
       "id": "sarf-2.r03.grammar-4#6",
       "type": "true_false",
-      "statement": { "fr": "{ar|فَرِحَ} et {ar|فَهِمَ} ont tous deux un nom d'action sur {ar|فَعَلٌ}." },
+      "statement": {
+        "fr": "Selon le professeur, {ar|فَرِحَ} et {ar|فَهِمَ} ont le même nom d'action régulier, sur {ar|فَعَلٌ}."
+      },
       "answer": false,
       "explain": "{ar|فَرِحَ} (intransitif) donne {ar|فَرَحٌ} ; {ar|فَهِمَ} (transitif) donne {ar|فَهْمٌ}."
     },
@@ -109,7 +111,12 @@
       "id": "sarf-2.r03.grammar-4#9",
       "type": "order",
       "fr": "L'homme a bel et bien giflé le garçon.",
-      "answers": [["لَطَمَ", "الرَّجُلُ", "الْوَلَدَ", "لَطْمًا"], ["الرَّجُلُ", "لَطَمَ", "الْوَلَدَ", "لَطْمًا"]],
+      "answers": [
+        ["لَطَمَ", "الرَّجُلُ", "الْوَلَدَ", "لَطْمًا"],
+        ["الرَّجُلُ", "لَطَمَ", "الْوَلَدَ", "لَطْمًا"],
+        ["لَطَمَ", "الْوَلَدَ", "الرَّجُلُ", "لَطْمًا"],
+        ["لَطَمَ", "الرَّجُلُ", "لَطْمًا", "الْوَلَدَ"]
+      ],
       "punctuation": ".",
       "explain": "{ar|لَطَمَ} est l'exemple du professeur (nom d'action {ar|لَطْمٌ}). Le complément d'objet, {ar|الْوَلَدَ}, est à l'accusatif comme le nom d'action qui renforce le verbe."
     }

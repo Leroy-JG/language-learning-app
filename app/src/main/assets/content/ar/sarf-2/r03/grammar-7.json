@@ -18,7 +18,12 @@
         },
         {
           "type": "paragraph",
-          "text": "Du verbe de trois lettres, le professeur donne la règle qui fixe la voyelle : regarde la **voyelle de la 2ᵉ lettre du présent** ({ar|عَيْنُ الْمُضَارِعِ})."
+          "text": "Du verbe de trois lettres, le professeur donne la règle qui fixe la voyelle : regarde la **voyelle de la {ar|عَيْنُ} du présent** ({ar|عَيْنُ الْمُضَارِعِ}), c'est-à-dire de la 2ᵉ lettre de la racine."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Dans un verbe creux, la {ar|عَيْنُ} est la lettre longue du présent : on lit la voyelle de la lettre d'origine. {ar|يَمُوتُ} : {ar|و}, donc une damma ; {ar|يَسِيرُ} : {ar|ي}, donc une kasra ; {ar|يَنَامُ} : un alif, donc une fatha."
         },
         {
           "type": "table",
@@ -45,6 +50,11 @@
           "type": "note",
           "tone": "warning",
           "text": "C'est une règle de {ar|قِيَاسٌ} : elle dit ce qui arrive le plus souvent, l'usage garde des exceptions. Au tome 4, un tableau donnait {ar|مَضْرَبٌ} pour {ar|ضَرَبَ} ; avec la règle d'aujourd'hui (présent {ar|يَضْرِبُ}, une kasra), on attendrait {ar|مَضْرِبٌ}. {ar|ضَرَبَ} n'est donc pas un bon exemple pour s'exercer et aucun exercice ne le demande."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "En plus du professeur : un verbe à finale défectueuse prend toujours {ar|مَفْعَلٌ}, même quand son présent est à kasra : {ar|رَمَى} (présent {ar|يَرْمِي}) → {ar|مَرْمًى}, {ar|سَعَى} → {ar|مَسْعًى}, comme pour le nom de lieu (tome 3). Aucun exercice ne porte sur ces verbes."
         }
       ]
     },
@@ -53,7 +63,7 @@
       "type": "question",
       "prompt": { "fr": "Quelle voyelle fixe la mesure du nom d'action à mīm d'un verbe de trois lettres ?" },
       "choices": [
-        { "fr": "celle de la 2ᵉ lettre du présent" },
+        { "fr": "celle de la {ar|عَيْنُ} du présent (la 2ᵉ lettre de la racine)" },
         { "fr": "celle de la 1ʳᵉ lettre du passé" },
         { "fr": "celle de la dernière lettre du verbe" }
       ],
@@ -129,11 +139,11 @@
       "ask": "question",
       "question": "نَامَ",
       "answers": ["مَنَامٌ", "مَنَامًا"],
-      "fr": "le sommeil (son présent est « yanāmu », une fatha sur la {ar|عَيْنُ})",
+      "fr": "le sommeil (son présent est « yanāmu » : la lettre longue est un alif, donc une fatha)",
       "harakat": true,
       "instruction": "Écris le nom d'action à mīm de ce verbe.",
       "instructionAr": "اُكْتُبِ الْمَصْدَرَ الْمِيمِيَّ مِنْ هٰذَا الْفِعْلِ.",
-      "explain": "Le présent {ar|يَنَامُ} a une fatha sur la {ar|عَيْنُ} : {ar|مَفْعَلٌ}, {ar|مَنَامٌ}."
+      "explain": "Dans {ar|يَنَامُ}, la lettre longue est un alif : une fatha, donc {ar|مَفْعَلٌ}, {ar|مَنَامٌ}."
     },
     {
       "id": "sarf-2.r03.grammar-7#8",
@@ -141,11 +151,11 @@
       "ask": "question",
       "question": "صَارَ",
       "answers": ["مَصِيرٌ", "مَصِيرًا"],
-      "fr": "le sort final (son présent est « yaṣīru », une kasra sur la {ar|عَيْنُ})",
+      "fr": "le sort final (son présent est « yaṣīru » : la lettre longue est un yā', donc une kasra)",
       "harakat": true,
       "instruction": "Écris le nom d'action à mīm de ce verbe.",
       "instructionAr": "اُكْتُبِ الْمَصْدَرَ الْمِيمِيَّ مِنْ هٰذَا الْفِعْلِ.",
-      "explain": "Le présent {ar|يَصِيرُ} a une kasra sur la {ar|عَيْنُ} : {ar|مَفْعِلٌ}, {ar|مَصِيرٌ}."
+      "explain": "Dans {ar|يَصِيرُ}, la lettre longue est un yā' : une kasra, donc {ar|مَفْعِلٌ}, {ar|مَصِيرٌ}."
     }
   ]
 }
