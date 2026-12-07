@@ -1,0 +1,125 @@
+{
+  "id": "sarf-2.r02.practice-1",
+  "type": "grammar",
+  "title": "Quel présent ?",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r02.practice-1#1",
+      "type": "tip",
+      "title": "Les neuf familles ensemble",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Voyelle du présent", "Famille", "Exemple"],
+          "rows": [
+            ["kasra", "la 1ʳᵉ lettre est un wāw", "{ar|وَقَفَ} → {ar|يَقِفُ}"],
+            ["kasra", "la 3ᵉ lettre est un yā'", "{ar|رَمَى} → {ar|يَرْمِي}"],
+            ["kasra", "doublé et intransitif", "{ar|فَرَّ} → {ar|يَفِرُّ}"],
+            ["damma", "la 2ᵉ lettre est un wāw", "{ar|قَالَ} → {ar|يَقُولُ}"],
+            ["damma", "la 3ᵉ lettre est un wāw", "{ar|دَعَا} → {ar|يَدْعُو}"],
+            ["damma", "doublé et transitif", "{ar|رَدَّ} → {ar|يَرُدُّ}"],
+            ["damma", "l'emporter dans une rivalité", "{ar|أَسْبُقُهُ}"],
+            ["fatha", "la 2ᵉ lettre est une lettre de la gorge", "{ar|سَأَلَ} → {ar|يَسْأَلُ}"],
+            ["fatha", "la 3ᵉ lettre est une lettre de la gorge", "{ar|قَرَأَ} → {ar|يَقْرَأُ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Tout le reste est {ar|سَمَاعِيٌّ} : {ar|كَتَبَ} → {ar|يَكْتُبُ}, {ar|ضَرَبَ} → {ar|يَضْرِبُ}, {ar|جَلَسَ} → {ar|يَجْلِسُ}. On les apprend avec le verbe."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r02.practice-1#2",
+      "type": "sort",
+      "categories": [ { "fr": "kasra" }, { "fr": "damma" }, { "fr": "fatha" } ],
+      "cards": [
+        { "ar": "وَصَلَ", "category": 0 },
+        { "ar": "رَمَى", "category": 0 },
+        { "ar": "فَرَّ", "category": 0 },
+        { "ar": "قَالَ", "category": 1 },
+        { "ar": "بَلَا", "category": 1 },
+        { "ar": "رَدَّ", "category": 1 },
+        { "ar": "سَأَلَ", "category": 2 },
+        { "ar": "ذَهَبَ", "category": 2 }
+      ],
+      "instruction": "Range chaque verbe selon la voyelle de son présent.",
+      "explain": "Kasra : {ar|يَصِلُ}, {ar|يَرْمِي}, {ar|يَفِرُّ}. Damma : {ar|يَقُولُ}, {ar|يَبْلُو}, {ar|يَرُدُّ}. Fatha : {ar|يَسْأَلُ}, {ar|يَذْهَبُ}."
+    },
+    {
+      "id": "sarf-2.r02.practice-1#3",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ"],
+      "rows": [
+        { "cells": [ { "given": "بَعَثَ" }, { "answers": ["يَبْعَثُ"] } ], "fr": "envoyer" },
+        { "cells": [ { "given": "دَاسَ" }, { "answers": ["يَدُوسُ"] } ], "fr": "piétiner" },
+        { "cells": [ { "given": "حَنَّ" }, { "answers": ["يَحِنُّ"] } ], "fr": "avoir la nostalgie" },
+        { "cells": [ { "given": "بَلَا" }, { "answers": ["يَبْلُو"] } ], "fr": "mettre à l'épreuve" }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent de chaque verbe.",
+      "instruction": "Écris le présent de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|بَعَثَ} : lettre de la gorge, fatha. {ar|دَاسَ} : 2ᵉ lettre wāw, damma. {ar|حَنَّ} : doublé intransitif, kasra. {ar|بَلَا} : 3ᵉ lettre wāw, damma."
+    },
+    {
+      "id": "sarf-2.r02.practice-1#4",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi le présent de {ar|دَاسَ}, {ar|يَدُوسُ}, a-t-il une damma ?" },
+      "choices": [
+        { "fr": "la 2ᵉ lettre de {ar|دَاسَ} est un wāw" },
+        { "fr": "la 1ʳᵉ lettre de {ar|دَاسَ} est une lettre de la gorge" },
+        { "fr": "{ar|دَاسَ} est doublé" }
+      ],
+      "answer": 0,
+      "explain": "{ar|دَاسَ} est un verbe creux à wāw : {ar|مَا كَانَ عَيْنُ الْفِعْلِ وَاوًا} donne la damma."
+    },
+    {
+      "id": "sarf-2.r02.practice-1#5",
+      "type": "spot",
+      "instruction": "Touche le verbe doublé et transitif.",
+      "words": ["فَرَّ", "مَدَّ", "قَالَ", "سَأَلَ"],
+      "answers": [1],
+      "fr": "il a fui, il a étendu, il a dit, il a demandé",
+      "explain": "{ar|مَدَّ} est doublé et transitif : {ar|يَمُدُّ}. {ar|فَرَّ} est doublé mais intransitif (kasra)."
+    },
+    {
+      "id": "sarf-2.r02.practice-1#6",
+      "type": "true_false",
+      "statement": { "fr": "Les verbes doublés {ar|فَرَّ} et {ar|رَدَّ} ont le même présent, en {ar|يَفِرُّ}." },
+      "answer": false,
+      "explain": "{ar|فَرَّ} (intransitif) fait {ar|يَفِرُّ}, {ar|رَدَّ} (transitif) fait {ar|يَرُدُّ}."
+    },
+    {
+      "id": "sarf-2.r02.practice-1#7",
+      "type": "question",
+      "prompt": { "fr": "Quel verbe a un présent {ar|سَمَاعِيٌّ}, sans règle du professeur ?" },
+      "choices": [ { "ar": "كَتَبَ" }, { "ar": "قَالَ" }, { "ar": "سَأَلَ" } ],
+      "answer": 0,
+      "explain": "{ar|كَتَبَ} n'a ni wāw, ni yā', ni lettre de la gorge, et n'est pas doublé : son présent {ar|يَكْتُبُ} s'apprend par l'usage."
+    },
+    {
+      "id": "sarf-2.r02.practice-1#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا مُضَارِعُ بَلَا؟",
+      "answers": ["يَبْلُو"],
+      "fr": "Il met à l'épreuve (le présent de « balā »).",
+      "harakat": true,
+      "explain": "{ar|بَلَا} : la 3ᵉ lettre est un wāw (écrit en alif), donc {ar|يَبْلُو}."
+    },
+    {
+      "id": "sarf-2.r02.practice-1#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا مُضَارِعُ وَصَلَ؟",
+      "answers": ["يَصِلُ"],
+      "fr": "Il arrive (le présent de « wasala »).",
+      "harakat": true,
+      "explain": "{ar|وَصَلَ} a un wāw initial : le wāw tombe et la {ar|عَيْنُ} prend la kasra, {ar|يَصِلُ}."
+    }
+  ]
+}

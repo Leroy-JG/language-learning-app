@@ -1,0 +1,140 @@
+{
+  "id": "sarf-2.r02.grammar-2",
+  "type": "grammar",
+  "title": "La kasra",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r02.grammar-2#1",
+      "type": "tip",
+      "title": "Trois familles à la kasra",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Voici ce que le professeur appelle {ar|مَا كَانَ قِيَاسُ عَيْنِ مُضَارِعِهِ الْكَسْرَ} : les verbes dont la règle donne la **kasra** à la {ar|عَيْنُ} du présent. Il y a trois familles."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe est…", "Exemples du professeur", "Leur présent"],
+          "rows": [
+            [
+              "{ar|مَا كَانَ فَاءُ الْفِعْلِ وَاوًا} : sa 1ʳᵉ lettre est un wāw",
+              "{ar|وَعَدَ}, {ar|وَعَظَ}, {ar|وَجَبَ}",
+              "{ar|يَعِدُ}, {ar|يَعِظُ}, {ar|يَجِبُ}"
+            ],
+            [
+              "{ar|مَا كَانَ لَامُ الْفِعْلِ يَاءً} : sa 3ᵉ lettre est un yā'",
+              "{ar|رَمَى}, {ar|جَرَى}, {ar|وَعَى}",
+              "{ar|يَرْمِي}, {ar|يَجْرِي}, {ar|يَعِي}"
+            ],
+            [
+              "{ar|مَا كَانَ مُضَعَّفًا لَازِمًا} : doublé et intransitif",
+              "{ar|حَنَّ}, {ar|فَرَّ}",
+              "{ar|يَحِنُّ}, {ar|يَفِرُّ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le wāw de la 1ʳᵉ lettre tombe au présent (tome 2) : {ar|وَعَدَ} → {ar|يَعِدُ}, pas {ar|يَوْعِدُ}. Le {ar|ى} final de {ar|رَمَى} est un yā' (sa racine est {ar|ر م ي}) : il revient au présent, {ar|يَرْمِي}."
+        }
+      ]
+    },
+    { "id": "sarf-2.r02.grammar-2#2", "type": "present", "item": "w:waa-retain" },
+    { "id": "sarf-2.r02.grammar-2#3", "type": "present", "item": "w:hanna" },
+    {
+      "id": "sarf-2.r02.grammar-2#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:hanna",
+      "distractors": ["w:waa-retain", "w:farra", "w:rama"],
+      "explain": "{ar|حَنَّ} : il a eu la nostalgie. {ar|وَعَى} : il a retenu ; {ar|فَرَّ} : il a fui ; {ar|رَمَى} : il a jeté."
+    },
+    {
+      "id": "sarf-2.r02.grammar-2#5",
+      "type": "question",
+      "prompt": { "fr": "Quelle règle donne la kasra au présent de {ar|رَمَى} ?" },
+      "choices": [
+        { "fr": "sa 3ᵉ lettre est un yā'" },
+        { "fr": "sa 1ʳᵉ lettre est un wāw" },
+        { "fr": "il est doublé et intransitif" }
+      ],
+      "answer": 0,
+      "explain": "{ar|رَمَى} finit par un yā' (écrit {ar|ى}) : {ar|يَرْمِي}. Il n'a pas de wāw au début et n'est pas doublé."
+    },
+    {
+      "id": "sarf-2.r02.grammar-2#6",
+      "type": "sort",
+      "categories": [
+        { "fr": "la 1ʳᵉ lettre est un wāw" },
+        { "fr": "la 3ᵉ lettre est un yā'" },
+        { "fr": "doublé et intransitif" }
+      ],
+      "cards": [
+        { "ar": "وَصَلَ", "category": 0 },
+        { "ar": "وَقَفَ", "category": 0 },
+        { "ar": "بَنَى", "category": 1 },
+        { "ar": "مَشَى", "category": 1 },
+        { "ar": "فَرَّ", "category": 2 },
+        { "ar": "حَنَّ", "category": 2 }
+      ],
+      "instruction": "Range chaque verbe selon la règle qui donne la kasra à son présent.",
+      "explain": "{ar|وَصَلَ} → {ar|يَصِلُ} et {ar|وَقَفَ} → {ar|يَقِفُ} (wāw initial) ; {ar|بَنَى} → {ar|يَبْنِي} et {ar|مَشَى} → {ar|يَمْشِي} (yā' final) ; {ar|فَرَّ} → {ar|يَفِرُّ} et {ar|حَنَّ} → {ar|يَحِنُّ} (doublés, intransitifs)."
+    },
+    {
+      "id": "sarf-2.r02.grammar-2#7",
+      "type": "tip",
+      "title": "Des règles, pas des lois",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ce sont des règles de {ar|قِيَاسٌ} : elles disent ce qui arrive **le plus souvent**. L'usage garde des exceptions, et quand deux règles se rencontrent, c'est l'usage qui tranche."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "En plus du professeur : {ar|وَضَعَ} a un wāw initial, mais son présent est {ar|يَضَعُ} (une fatha : sa dernière lettre est le {ar|ع}, une lettre de la gorge). Et {ar|وَعَدَ}, qui a pourtant le {ar|ع} pour 2ᵉ lettre, garde la kasra : {ar|يَعِدُ}."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "En plus du professeur : le verbe creux dont la 2ᵉ lettre est un yā' prend le plus souvent la kasra, par exemple {ar|بَاعَ} → {ar|يَبِيعُ} (tome 2). Le professeur ne l'ajoute pas à sa liste de la kasra."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r02.grammar-2#8",
+      "type": "true_false",
+      "statement": { "fr": "Le présent de {ar|وَقَفَ} est {ar|يَقِفُ} : le wāw tombe et la {ar|عَيْنُ} prend une kasra." },
+      "answer": true,
+      "explain": "Règle du wāw initial : le wāw disparaît au présent et la {ar|عَيْنُ} prend la kasra, comme dans {ar|وَعَدَ} → {ar|يَعِدُ}."
+    },
+    {
+      "id": "sarf-2.r02.grammar-2#9",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ"],
+      "rows": [
+        { "cells": [ { "given": "وَزَنَ" }, { "answers": ["يَزِنُ"] } ], "fr": "peser" },
+        { "cells": [ { "given": "بَكَى" }, { "answers": ["يَبْكِي"] } ], "fr": "pleurer" },
+        { "cells": [ { "given": "فَرَّ" }, { "answers": ["يَفِرُّ"] } ], "fr": "fuir" }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent de chaque verbe.",
+      "instruction": "Écris le présent de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|وَزَنَ} a un wāw initial : {ar|يَزِنُ}. {ar|بَكَى} finit par un yā' : {ar|يَبْكِي}. {ar|فَرَّ} est doublé et intransitif : {ar|يَفِرُّ}."
+    },
+    {
+      "id": "sarf-2.r02.grammar-2#10",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا مُضَارِعُ جَرَى؟",
+      "answers": ["يَجْرِي"],
+      "fr": "Il court (le présent de « jarā »).",
+      "harakat": true,
+      "explain": "{ar|جَرَى} finit par un yā' : son présent est {ar|يَجْرِي}, avec une kasra sur le {ar|ر}."
+    }
+  ]
+}

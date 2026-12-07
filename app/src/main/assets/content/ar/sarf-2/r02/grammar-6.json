@@ -1,0 +1,145 @@
+{
+  "id": "sarf-2.r02.grammar-6",
+  "type": "grammar",
+  "title": "Des verbes tirés d'un nom",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r02.grammar-6#1",
+      "type": "tip",
+      "title": "Un verbe construit sur un nom de chose",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Premier sens que donne le professeur : {ar|مَا كَانَ بِنَاؤُهُ مِنْ أَسْمَاءِ الْأَعْيَانِ}, les verbes **construits à partir d'un nom de chose** (une partie du corps, un aliment, un outil). Il leur voit trois sens, que ses exemples montrent."
+        },
+        {
+          "type": "table",
+          "header": ["Sens", "Exemple du professeur", "Traduction"],
+          "rows": [
+            [
+              "atteindre quelqu'un à cet endroit : {ar|لِلدَّلَالَةِ عَلَى الْإِصَابَةِ بِهَا}",
+              "{ar|رَأَسَ زَيْدٌ عَمْرًا} ({ar|أَصَابَ رَأْسَهُ})",
+              "Zayd a atteint ʿAmr à la tête."
+            ],
+            [
+              "lui donner une part de cette chose : {ar|أَنَالَ الْمَفْعُولَ مِنَ الِاسْمِ}",
+              "{ar|لَحَمَ زَيْدٌ عَمْرًا} ({ar|أَطْعَمَهُ لَحْمًا})",
+              "Zayd a fait manger de la viande à ʿAmr."
+            ],
+            [
+              "agir avec cette chose : {ar|لِلدَّلَالَةِ عَلَى الْعَمَلِ بِهَا}",
+              "{ar|رَمَحَ زَيْدٌ عَمْرًا} ({ar|طَعَنَهُ بِالرُّمْحِ})",
+              "Zayd a transpercé ʿAmr avec la lance."
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|رُمْحٌ} est une lance (un mot de plus). Le nom {ar|رَأْسٌ} est « une tête » : le verbe {ar|رَأَسَ} dit qu'on atteint quelqu'un à la tête."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r02.grammar-6#2",
+      "type": "tip",
+      "title": "Retrouver le nom derrière le verbe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne d'autres verbes de chaque sens. Le nom d'origine est souvent un mot que tu connais."
+        },
+        {
+          "type": "table",
+          "header": ["Verbe du professeur", "Nom d'origine", "Sens"],
+          "rows": [
+            ["{ar|جَلَدَهُ}", "{ar|جِلْدٌ} (une peau)", "l'atteindre à la peau"],
+            ["{ar|عَانَهُ}", "{ar|عَيْنٌ} (un œil)", "l'atteindre à l'œil"],
+            ["{ar|بَطَنَهُ}", "{ar|بَطْنٌ} (un ventre)", "l'atteindre au ventre"],
+            ["{ar|فَخَذَهُ}", "{ar|فَخِذٌ} (une cuisse)", "l'atteindre à la cuisse"],
+            ["{ar|أَذَنَهُ}", "{ar|أُذُنٌ} (une oreille)", "l'atteindre à l'oreille"],
+            ["{ar|لَبَنَهُ}", "{ar|لَبَنٌ} (du lait)", "lui donner du lait"],
+            ["{ar|تَمَرَهُ}", "{ar|تَمْرٌ} (des dattes)", "lui donner des dattes"],
+            ["{ar|سَهَمَهُ}", "{ar|سَهْمٌ} (une flèche)", "l'atteindre avec une flèche"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Dans les exemples du professeur, le sens se devine par la nature du nom : une partie du corps, on l'atteint ; un aliment, on en donne ; une arme, on s'en sert."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Attention : {ar|عَصَاهُ} (autre exemple du professeur, de {ar|عَصًا}, un bâton : le frapper avec un bâton) peut aussi se lire « son bâton » ou « il lui a désobéi » (le verbe {ar|عَصَى}). C'est le contexte qui tranche."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r02.grammar-6#3",
+      "type": "question",
+      "prompt": { "fr": "Quel nom reconnais-tu dans le verbe {ar|بَطَنَهُ} ?" },
+      "choices": [ { "ar": "بَطْنٌ" }, { "ar": "رَأْسٌ" }, { "ar": "أُذُنٌ" } ],
+      "answer": 0,
+      "explain": "{ar|بَطَنَهُ} est construit sur {ar|بَطْنٌ}, le ventre : atteindre quelqu'un au ventre."
+    },
+    {
+      "id": "sarf-2.r02.grammar-6#4",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|لَحَمَ زَيْدٌ عَمْرًا} ?" },
+      "choices": [
+        { "fr": "Zayd a fait manger de la viande à ʿAmr" },
+        { "fr": "Zayd a frappé ʿAmr avec de la viande" },
+        { "fr": "Zayd a atteint ʿAmr à la tête" }
+      ],
+      "answer": 0,
+      "explain": "{ar|لَحَمَ} est construit sur {ar|لَحْمٌ}, la viande. Le professeur le glose : {ar|أَطْعَمَهُ لَحْمًا}."
+    },
+    {
+      "id": "sarf-2.r02.grammar-6#5",
+      "type": "sort",
+      "categories": [
+        { "fr": "l'atteindre à cet endroit du corps" },
+        { "fr": "lui donner à manger ou à boire de cette chose" },
+        { "fr": "l'atteindre avec cette arme" }
+      ],
+      "cards": [
+        { "ar": "أَذَنَهُ", "category": 0 },
+        { "ar": "بَطَنَهُ", "category": 0 },
+        { "ar": "عَانَهُ", "category": 0 },
+        { "ar": "لَبَنَهُ", "category": 1 },
+        { "ar": "تَمَرَهُ", "category": 1 },
+        { "ar": "سَهَمَهُ", "category": 2 },
+        { "ar": "رَمَحَهُ", "category": 2 }
+      ],
+      "instruction": "Range chaque verbe selon son sens, qui dépend de la nature du nom d'origine.",
+      "explain": "{ar|أُذُنٌ}, {ar|بَطْنٌ}, {ar|عَيْنٌ} : des parties du corps. {ar|لَبَنٌ} (du lait) et {ar|تَمْرٌ} (des dattes) : des aliments. {ar|سَهْمٌ} (une flèche) et {ar|رُمْحٌ} (une lance) : des armes."
+    },
+    {
+      "id": "sarf-2.r02.grammar-6#6",
+      "type": "true_false",
+      "statement": { "fr": "Le verbe {ar|لَبَنَهُ} est construit sur {ar|لَبَنٌ} : il veut dire « lui donner du lait »." },
+      "answer": true,
+      "explain": "C'est le deuxième sens du professeur : lui faire avoir une part de ce nom, ici du lait."
+    },
+    {
+      "id": "sarf-2.r02.grammar-6#7",
+      "type": "spot",
+      "instruction": "Touche le verbe qui est construit sur le nom {ar|رَأْسٌ} (une tête).",
+      "words": ["رَأَسَ", "زَيْدٌ", "عَمْرًا", "ثُمَّ", "ذَهَبَ"],
+      "answers": [0],
+      "fr": "il a atteint à la tête, Zayd, ʿAmr, puis, il est allé",
+      "explain": "{ar|رَأَسَ} vient de {ar|رَأْسٌ}. {ar|ذَهَبَ} est un autre verbe, qui n'est pas construit sur un nom."
+    },
+    {
+      "id": "sarf-2.r02.grammar-6#8",
+      "type": "order",
+      "fr": "Zayd a fait manger de la viande à ʿAmr.",
+      "answers": [["لَحَمَ", "زَيْدٌ", "عَمْرًا"], ["زَيْدٌ", "لَحَمَ", "عَمْرًا"], ["لَحَمَ", "عَمْرًا", "زَيْدٌ"]],
+      "punctuation": ".",
+      "explain": "C'est la phrase du professeur : {ar|لَحَمَ زَيْدٌ عَمْرًا}. On peut aussi mettre {ar|زَيْدٌ} avant le verbe."
+    }
+  ]
+}

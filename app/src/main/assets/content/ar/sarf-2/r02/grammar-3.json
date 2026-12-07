@@ -1,0 +1,150 @@
+{
+  "id": "sarf-2.r02.grammar-3",
+  "type": "grammar",
+  "title": "La damma",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r02.grammar-3#1",
+      "type": "tip",
+      "title": "Quatre familles à la damma",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le groupe suivant : {ar|مَا كَانَ قِيَاسُ عَيْنِ مُضَارِعِهِ الضَّمَّ}, les verbes dont la règle donne la **damma**. Il y en a quatre : trois ici, la quatrième plus bas."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe est…", "Exemples du professeur", "Leur présent"],
+          "rows": [
+            [
+              "{ar|مَا كَانَ عَيْنُ الْفِعْلِ وَاوًا} : sa 2ᵉ lettre est un wāw",
+              "{ar|قَالَ}, {ar|دَاسَ}",
+              "{ar|يَقُولُ}, {ar|يَدُوسُ}"
+            ],
+            [
+              "{ar|مَا كَانَ لَامُ الْفِعْلِ وَاوًا} : sa 3ᵉ lettre est un wāw",
+              "{ar|دَعَا}, {ar|بَلَا}",
+              "{ar|يَدْعُو}, {ar|يَبْلُو}"
+            ],
+            [
+              "{ar|مَا كَانَ مُضَعَّفًا مُتَعَدِّيًا} : doublé et transitif",
+              "{ar|رَدَّ}, {ar|مَدَّ}",
+              "{ar|يَرُدُّ}, {ar|يَمُدُّ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Compare avec la kasra : le verbe doublé **intransitif** ({ar|فَرَّ}) a la kasra, le verbe doublé **transitif** ({ar|رَدَّ}) a la damma. Le wāw de {ar|دَعَا} est écrit en alif, mais il revient au présent : {ar|يَدْعُو}. Dans un verbe de trois lettres, l'alif final vient en général d'un wāw ({ar|دَعَا}, {ar|بَلَا}) et le {ar|ى} final d'un yā' ({ar|رَمَى}, {ar|جَرَى})."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "En plus du professeur : {ar|رَدَّ} est transitif en arabe ({ar|رَدَّ السَّلَامَ}, rendre le salut), même si « répondre » se construit avec « à » en français. Ces règles disent ce qui arrive le plus souvent : {ar|مَرَّ} (passer) est doublé et intransitif, pourtant son présent est {ar|يَمُرُّ}."
+        }
+      ]
+    },
+    { "id": "sarf-2.r02.grammar-3#2", "type": "present", "item": "w:dasa" },
+    { "id": "sarf-2.r02.grammar-3#3", "type": "present", "item": "w:bala-test" },
+    {
+      "id": "sarf-2.r02.grammar-3#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:dasa",
+      "distractors": ["w:bala-test", "w:qala", "w:daa"],
+      "explain": "{ar|دَاسَ} : il a piétiné. {ar|بَلَا} : il a mis à l'épreuve ; {ar|قَالَ} : il a dit ; {ar|دَعَا} : il a invoqué."
+    },
+    { "id": "sarf-2.r02.grammar-3#5", "type": "present", "item": "w:madda" },
+    {
+      "id": "sarf-2.r02.grammar-3#6",
+      "type": "tip",
+      "title": "Gagner une course : une damma à part",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur ajoute un cas : la **rivalité**, {ar|الْمُفَاخَرَةُ}, où chacun veut l'emporter. Quand on dit qu'on **l'emporte** sur l'autre, le verbe prend une damma au présent. Le défi se dit avec un verbe sur la mesure {ar|فَاعَلَ} (ici {ar|سَابَقَنِي}) ; la réponse reprend le verbe simple ({ar|سَبَقْتُهُ}, présent {ar|أَسْبُقُهُ})."
+        },
+        {
+          "type": "table",
+          "header": ["Phrase du professeur", "Sens"],
+          "rows": [["{ar|سَابَقَنِي زَيْدٌ فَأَنَا أَسْبُقُهُ}", "Zayd a fait la course avec moi, et moi, je le devance."]]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Hors de ce sens, le présent de {ar|سَبَقَ} est le plus souvent {ar|يَسْبِقُ} (kasra). La damma de {ar|أَسْبُقُهُ} dit : « je gagne »."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "En plus du professeur : les ouvrages de sarf précisent que cette règle ne s'applique pas aux verbes qui ont déjà la kasra à cause d'un wāw initial ou d'un yā' final : on garde {ar|يَعِدُ}, {ar|يَرْمِي}."
+        }
+      ]
+    },
+    { "id": "sarf-2.r02.grammar-3#7", "type": "present", "item": "w:sabaqa" },
+    {
+      "id": "sarf-2.r02.grammar-3#8",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi le présent de {ar|قَالَ} est-il {ar|يَقُولُ} ?" },
+      "choices": [
+        { "fr": "sa 2ᵉ lettre est un wāw" },
+        { "fr": "sa 3ᵉ lettre est un wāw" },
+        { "fr": "il est doublé et transitif" }
+      ],
+      "answer": 0,
+      "explain": "{ar|قَالَ} est un verbe creux : sa {ar|عَيْنُ} est un wāw (le {ar|ا} de {ar|قَالَ} est ce wāw). Règle : {ar|مَا كَانَ عَيْنُ الْفِعْلِ وَاوًا}."
+    },
+    {
+      "id": "sarf-2.r02.grammar-3#9",
+      "type": "sort",
+      "categories": [ { "fr": "la 2ᵉ lettre est un wāw" }, { "fr": "la 3ᵉ lettre est un wāw" }, { "fr": "doublé et transitif" } ],
+      "cards": [
+        { "ar": "قَالَ", "category": 0 },
+        { "ar": "دَاسَ", "category": 0 },
+        { "ar": "دَعَا", "category": 1 },
+        { "ar": "بَلَا", "category": 1 },
+        { "ar": "رَدَّ", "category": 2 },
+        { "ar": "مَدَّ", "category": 2 }
+      ],
+      "instruction": "Range chaque verbe selon la règle qui donne la damma à son présent.",
+      "explain": "{ar|قَالَ} → {ar|يَقُولُ} et {ar|دَاسَ} → {ar|يَدُوسُ} ; {ar|دَعَا} → {ar|يَدْعُو} et {ar|بَلَا} → {ar|يَبْلُو} ; {ar|رَدَّ} → {ar|يَرُدُّ} et {ar|مَدَّ} → {ar|يَمُدُّ}."
+    },
+    {
+      "id": "sarf-2.r02.grammar-3#10",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ"],
+      "rows": [
+        { "cells": [ { "given": "قَالَ" }, { "answers": ["يَقُولُ"] } ], "fr": "dire" },
+        { "cells": [ { "given": "دَعَا" }, { "answers": ["يَدْعُو"] } ], "fr": "invoquer, appeler" },
+        { "cells": [ { "given": "رَدَّ" }, { "answers": ["يَرُدُّ"] } ], "fr": "répondre" }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent de chaque verbe.",
+      "instruction": "Écris le présent de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|قَالَ} (2ᵉ lettre wāw) : {ar|يَقُولُ}. {ar|دَعَا} (3ᵉ lettre wāw) : {ar|يَدْعُو}. {ar|رَدَّ} (doublé, transitif) : {ar|يَرُدُّ}."
+    },
+    {
+      "id": "sarf-2.r02.grammar-3#11",
+      "type": "true_false",
+      "statement": {
+        "fr": "{ar|فَرَّ} et {ar|رَدَّ} sont tous deux doublés, mais leur présent n'est pas le même : {ar|يَفِرُّ} et {ar|يَرُدُّ}."
+      },
+      "answer": true,
+      "explain": "{ar|فَرَّ} est intransitif : kasra. {ar|رَدَّ} est transitif : damma."
+    },
+    {
+      "id": "sarf-2.r02.grammar-3#12",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا مُضَارِعُ رَدَّ؟",
+      "answers": ["يَرُدُّ"],
+      "fr": "Il répond (le présent de « radda »).",
+      "harakat": true,
+      "explain": "{ar|رَدَّ} est doublé et transitif : son présent est {ar|يَرُدُّ}."
+    }
+  ]
+}

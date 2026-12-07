@@ -1,0 +1,117 @@
+{
+  "id": "sarf-2.r02.grammar-8",
+  "type": "grammar",
+  "title": "Les sens de {ar|فَعَلَ} (2)",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r02.grammar-8#1",
+      "type": "tip",
+      "title": "Les sens de {ar|فَعَلَ} (2)",
+      "blocks": [
+        { "type": "paragraph", "text": "La fin de la liste du professeur." },
+        {
+          "type": "table",
+          "header": ["Sens", "Verbes du professeur"],
+          "rows": [
+            ["{ar|التَّحَوُّلُ} : changer de lieu", "{ar|ذَهَبَ}, {ar|رَحَلَ}"],
+            ["{ar|التَّحْوِيلُ} : déplacer quelque chose", "{ar|نَقَلَ}"],
+            ["{ar|الِاسْتِقْرَارُ} : s'installer", "{ar|سَكَنَ}, {ar|ثَوَى}"],
+            [
+              "{ar|التَّصْوِيتُ} : émettre un son",
+              "{ar|صَرَخَ}, {ar|بَكَى}, {ar|صَاحَ}, {ar|نَعَبَ الْغُرَابُ}, {ar|نَبَحَ الْكَلْبُ}, {ar|نَهَقَ الْحِمَارُ}, {ar|نَقَّ الضِّفْدَعُ}"
+            ],
+            ["{ar|التَّجْرِيدُ} : dépouiller, ôter ce qui couvre", "{ar|سَلَخَ}, {ar|قَشَرَ}, {ar|كَشَطَ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Les mots {ar|الْغُرَابُ} (le corbeau) et {ar|الضِّفْدَعُ} (la grenouille) sont deux noms de plus. {ar|كَشَطَ} veut dire « ôter en raclant ». La diapositive écrit {ar|بَكَا} ; le verbe « pleurer » s'écrit {ar|بَكَى}."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "En plus du professeur : le nom d'action d'un verbe de cri est souvent sur {ar|فُعَالٌ} ou {ar|فَعِيلٌ}, par exemple {ar|صُرَاخٌ} (le cri), {ar|نُبَاحٌ} (l'aboiement), {ar|نَهِيقٌ} (le braiment)."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r02.grammar-8#2",
+      "type": "sort",
+      "categories": [ { "fr": "changer de lieu" }, { "fr": "s'installer" }, { "fr": "émettre un son" } ],
+      "cards": [
+        { "ar": "ذَهَبَ", "category": 0 },
+        { "ar": "رَحَلَ", "category": 0 },
+        { "ar": "سَكَنَ", "category": 1 },
+        { "ar": "ثَوَى", "category": 1 },
+        { "ar": "صَرَخَ", "category": 2 },
+        { "ar": "نَبَحَ", "category": 2 }
+      ],
+      "instruction": "Range chaque verbe selon son sens.",
+      "explain": "{ar|ذَهَبَ} et {ar|رَحَلَ} : {ar|التَّحَوُّلُ}. {ar|سَكَنَ} et {ar|ثَوَى} : {ar|الِاسْتِقْرَارُ}. {ar|صَرَخَ} et {ar|نَبَحَ} : {ar|التَّصْوِيتُ}."
+    },
+    {
+      "id": "sarf-2.r02.grammar-8#3",
+      "type": "question",
+      "prompt": { "fr": "Quel verbe est le cri du chien, selon le professeur ?" },
+      "choices": [ { "ar": "نَبَحَ" }, { "ar": "نَهَقَ" }, { "ar": "نَعَبَ" } ],
+      "answer": 0,
+      "explain": "{ar|نَبَحَ الْكَلْبُ} : le chien aboie. {ar|نَهَقَ} est le cri de l'âne, {ar|نَعَبَ} celui du corbeau."
+    },
+    {
+      "id": "sarf-2.r02.grammar-8#4",
+      "type": "fill_gap",
+      "sentence": "{0} الْحِمَارُ.",
+      "fr": "L'âne a poussé un braiment.",
+      "gaps": [ { "answers": ["نَهَقَ"] } ],
+      "options": ["نَهَقَ", "نَبَحَ", "نَقَّ"],
+      "explain": "Le cri de l'âne : {ar|نَهَقَ الْحِمَارُ}. {ar|نَبَحَ} est le cri du chien et {ar|نَقَّ} celui de la grenouille."
+    },
+    {
+      "id": "sarf-2.r02.grammar-8#5",
+      "type": "true_false",
+      "statement": { "fr": "{ar|نَقَّ} est le verbe du cri de la grenouille." },
+      "answer": true,
+      "explain": "{ar|نَقَّ الضِّفْدَعُ} : la grenouille coasse."
+    },
+    {
+      "id": "sarf-2.r02.grammar-8#6",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|سَلَخَ} ?" },
+      "choices": [ { "fr": "il a écorché" }, { "fr": "il a semé" }, { "fr": "il a partagé" } ],
+      "answer": 0,
+      "explain": "{ar|سَلَخَ} est un verbe de {ar|التَّجْرِيدُ} : ôter ce qui couvre, comme la peau d'un animal."
+    },
+    {
+      "id": "sarf-2.r02.grammar-8#7",
+      "type": "sort",
+      "categories": [ { "fr": "il dépouille, il ôte" }, { "fr": "il fait du bruit" } ],
+      "cards": [
+        { "ar": "سَلَخَ", "category": 0 },
+        { "ar": "قَشَرَ", "category": 0 },
+        { "ar": "نَهَقَ", "category": 1 },
+        { "ar": "نَعَبَ", "category": 1 }
+      ],
+      "instruction": "Range chaque verbe selon ce qu'il fait.",
+      "explain": "{ar|سَلَخَ} et {ar|قَشَرَ} ôtent la peau ou l'écorce. {ar|نَهَقَ} et {ar|نَعَبَ} sont des cris d'animaux."
+    },
+    {
+      "id": "sarf-2.r02.grammar-8#8",
+      "type": "order",
+      "fr": "Le chien a aboyé.",
+      "answers": [["نَبَحَ", "الْكَلْبُ"], ["الْكَلْبُ", "نَبَحَ"]],
+      "punctuation": ".",
+      "explain": "C'est la phrase du professeur : {ar|نَبَحَ الْكَلْبُ}."
+    },
+    {
+      "id": "sarf-2.r02.grammar-8#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'âne a poussé un braiment.",
+      "answers": ["نَهَقَ الْحِمَارُ", "الْحِمَارُ نَهَقَ"],
+      "explain": "{ar|نَهَقَ الْحِمَارُ} : un autre exemple du professeur."
+    }
+  ]
+}

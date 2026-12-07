@@ -1,0 +1,120 @@
+{
+  "id": "sarf-2.r02.revue-1",
+  "type": "review",
+  "title": "Un passé, trois présents",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r02.revue-1#1",
+      "type": "tip",
+      "title": "Le passé en {ar|فَعَلَ}",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "أَوْزَانُ الْفِعْلِ الثُّلَاثِيِّ فِي الْمَاضِي وَالْمُضَارِعِ",
+          "fr": "Les mesures du verbe de trois lettres au passé et au présent."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur reprend le schéma d'un verbe dont le passé est sur {ar|فَعَلَ} (une fatha sur chacune des trois lettres). Ce passé peut avoir **trois présents** : la {ar|عَيْنُ} (la 2ᵉ lettre de la racine) prend une damma, une kasra ou une fatha. L'impératif suit le présent."
+        },
+        {
+          "type": "table",
+          "header": ["Passé", "Présent", "Impératif", "Exemple du professeur"],
+          "rows": [
+            ["{ar|فَعَلَ}", "{ar|يَفْعُلُ}", "{ar|اُفْعُلْ}", "{ar|كَتَبَ} → {ar|يَكْتُبُ}"],
+            ["{ar|فَعَلَ}", "{ar|يَفْعِلُ}", "{ar|اِفْعِلْ}", "{ar|ضَرَبَ} → {ar|يَضْرِبُ}"],
+            ["{ar|فَعَلَ}", "{ar|يَفْعَلُ}", "{ar|اِفْعَلْ}", "{ar|ذَهَبَ} → {ar|يَذْهَبُ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "La voyelle de la hamza de liaison de l'impératif est celle de la {ar|عَيْنُ} du présent quand c'est une damma, et une kasra sinon : {ar|يَكْتُبُ} → {ar|اُكْتُبْ}, {ar|يَضْرِبُ} → {ar|اِضْرِبْ}, {ar|يَذْهَبُ} → {ar|اِذْهَبْ}."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r02.revue-1#2",
+      "type": "question",
+      "prompt": { "fr": "Combien de présents différents un verbe dont le passé est {ar|فَعَلَ} peut-il avoir ?" },
+      "choices": [
+        { "fr": "trois : en {ar|يَفْعُلُ}, en {ar|يَفْعِلُ} et en {ar|يَفْعَلُ}" },
+        { "fr": "un seul : {ar|يَفْعُلُ}" },
+        { "fr": "deux : {ar|يَفْعُلُ} et {ar|يَفْعَلُ}" }
+      ],
+      "answer": 0,
+      "explain": "Le passé {ar|فَعَلَ} a trois présents possibles : {ar|كَتَبَ} → {ar|يَكْتُبُ}, {ar|ضَرَبَ} → {ar|يَضْرِبُ}, {ar|ذَهَبَ} → {ar|يَذْهَبُ}."
+    },
+    {
+      "id": "sarf-2.r02.revue-1#3",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ"],
+      "rows": [
+        {
+          "cells": [ { "given": "دَخَلَ" }, { "answers": ["يَدْخُلُ"] }, { "answers": ["اُدْخُلْ"] } ],
+          "fr": "entrer"
+        },
+        {
+          "cells": [ { "given": "نَزَلَ" }, { "answers": ["يَنْزِلُ"] }, { "answers": ["اِنْزِلْ"] } ],
+          "fr": "descendre"
+        },
+        {
+          "cells": [ { "given": "فَتَحَ" }, { "answers": ["يَفْتَحُ"] }, { "answers": ["اِفْتَحْ"] } ],
+          "fr": "ouvrir"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent et l'impératif de chaque verbe.",
+      "instruction": "Écris le présent et l'impératif de ce verbe.",
+      "explain": "Trois verbes du même passé, trois présents : {ar|يَدْخُلُ} (damma), {ar|يَنْزِلُ} (kasra), {ar|يَفْتَحُ} (fatha). L'impératif en garde la voyelle : {ar|اُدْخُلْ}, {ar|اِنْزِلْ}, {ar|اِفْتَحْ}."
+    },
+    {
+      "id": "sarf-2.r02.revue-1#4",
+      "type": "sort",
+      "categories": [ { "fr": "damma" }, { "fr": "kasra" }, { "fr": "fatha" } ],
+      "cards": [
+        { "ar": "كَتَبَ", "category": 0 },
+        { "ar": "خَرَجَ", "category": 0 },
+        { "ar": "ضَرَبَ", "category": 1 },
+        { "ar": "جَلَسَ", "category": 1 },
+        { "ar": "ذَهَبَ", "category": 2 },
+        { "ar": "سَأَلَ", "category": 2 }
+      ],
+      "instruction": "Range chaque verbe selon la voyelle de la {ar|عَيْنُ} de son présent.",
+      "explain": "{ar|يَكْتُبُ} et {ar|يَخْرُجُ} ont une damma ; {ar|يَضْرِبُ} et {ar|يَجْلِسُ} une kasra ; {ar|يَذْهَبُ} et {ar|يَسْأَلُ} une fatha."
+    },
+    {
+      "id": "sarf-2.r02.revue-1#5",
+      "type": "true_false",
+      "statement": { "fr": "Le présent de {ar|ضَرَبَ} est {ar|يَضْرُبُ}." },
+      "answer": false,
+      "explain": "C'est l'exemple du professeur : {ar|ضَرَبَ} → {ar|يَضْرِبُ}, avec une kasra. {ar|يَضْرُبُ} est une faute."
+    },
+    {
+      "id": "sarf-2.r02.revue-1#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا الْأَمْرُ مِنْ كَتَبَ؟",
+      "answers": ["اُكْتُبْ"],
+      "fr": "Quel est l'impératif de « kataba » ?",
+      "harakat": true,
+      "explain": "Le présent est {ar|يَكْتُبُ} (damma) : l'impératif est {ar|اُكْتُبْ}, avec une damma sur la hamza de liaison."
+    },
+    {
+      "id": "sarf-2.r02.revue-1#7",
+      "type": "true_false",
+      "statement": { "fr": "Le verbe {ar|فَتَحَ} a le même présent que {ar|دَخَلَ}." },
+      "answer": false,
+      "explain": "{ar|فَتَحَ} → {ar|يَفْتَحُ} (fatha) ; {ar|دَخَلَ} → {ar|يَدْخُلُ} (damma). Le même passé {ar|فَعَلَ} a trois présents."
+    },
+    {
+      "id": "sarf-2.r02.revue-1#8",
+      "type": "order",
+      "fr": "Les mesures de « dhahaba » : le passé, le présent, puis l'impératif.",
+      "answers": [["فَعَلَ", "يَفْعَلُ", "اِفْعَلْ"]],
+      "explain": "{ar|ذَهَبَ} est sur {ar|فَعَلَ}, son présent {ar|يَذْهَبُ} sur {ar|يَفْعَلُ}, son impératif {ar|اِذْهَبْ} sur {ar|اِفْعَلْ}."
+    }
+  ]
+}

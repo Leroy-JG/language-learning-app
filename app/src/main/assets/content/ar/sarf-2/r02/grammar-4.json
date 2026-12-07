@@ -1,0 +1,137 @@
+{
+  "id": "sarf-2.r02.grammar-4",
+  "type": "grammar",
+  "title": "La fatha",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r02.grammar-4#1",
+      "type": "tip",
+      "title": "La fatha : les lettres de la gorge",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dernier groupe : {ar|مَا كَانَ قِيَاسُ عَيْنِ مُضَارِعِهِ الْفَتْحَ}. La **fatha** vient le plus souvent quand la {ar|عَيْنُ} ou la {ar|لَامُ} du verbe est une lettre de la gorge, {ar|حَرْفُ حَلْقٍ}."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe est…", "Exemples du professeur", "Leur présent"],
+          "rows": [
+            [
+              "{ar|مَا كَانَ عَيْنُ الْفِعْلِ حَرْفَ حَلْقٍ} : sa 2ᵉ lettre est une lettre de la gorge",
+              "{ar|سَأَلَ}, {ar|بَعَثَ}, {ar|نَحَرَ}",
+              "{ar|يَسْأَلُ}, {ar|يَبْعَثُ}, {ar|يَنْحَرُ}"
+            ],
+            [
+              "{ar|مَا كَانَ لَامُ الْفِعْلِ حَرْفَ حَلْقٍ} : sa 3ᵉ lettre est une lettre de la gorge",
+              "{ar|قَرَأَ}, {ar|نَضَحَ}",
+              "{ar|يَقْرَأُ}, {ar|يَنْضَحُ}"
+            ]
+          ]
+        }
+      ]
+    },
+    { "id": "sarf-2.r02.grammar-4#2", "type": "present", "item": "w:harf-halq" },
+    { "id": "sarf-2.r02.grammar-4#3", "type": "present", "item": "w:baatha" },
+    {
+      "id": "sarf-2.r02.grammar-4#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:harf-halq",
+      "distractors": ["w:qiyasi", "w:samai", "w:ayn-fil"],
+      "explain": "{ar|حَرْفُ حَلْقٍ} : une lettre de la gorge. {ar|قِيَاسِيٌّ} et {ar|سَمَاعِيٌّ} décrivent un présent ; {ar|عَيْنُ الْفِعْلِ} est la 2ᵉ lettre d'un verbe."
+    },
+    { "id": "sarf-2.r02.grammar-4#5", "type": "present", "item": "w:nahara-immolate" },
+    { "id": "sarf-2.r02.grammar-4#6", "type": "present", "item": "w:nadaha" },
+    {
+      "id": "sarf-2.r02.grammar-4#7",
+      "type": "tip",
+      "title": "Pourquoi la fatha ?",
+      "blocks": [
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "En plus du professeur : seules comptent la 2ᵉ et la 3ᵉ lettre. Une lettre de la gorge en 1ʳᵉ lettre ne donne pas la fatha : {ar|خَرَجَ} → {ar|يَخْرُجُ}, {ar|حَمَلَ} → {ar|يَحْمِلُ}."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "En plus du professeur : on explique cette règle par la **légèreté** : la fatha est la plus légère des voyelles, et elle s'accorde avec les lettres de la gorge, qui sont lourdes à prononcer."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Tu as déjà un exemple parmi les trois premiers : {ar|ذَهَبَ} → {ar|يَذْهَبُ}. La 2ᵉ lettre de {ar|ذَهَبَ} est le {ar|ه}, une lettre de la gorge : son présent est donc {ar|قِيَاسِيٌّ}, lui aussi."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Ce n'est pas une loi sans exception. Les six lettres de la gorge (liste classique, absente des diapositives) sont {ar|ء}, {ar|ه}, {ar|ع}, {ar|ح}, {ar|غ} et {ar|خ}, et pourtant {ar|دَخَلَ} → {ar|يَدْخُلُ} et {ar|أَخَذَ} → {ar|يَأْخُذُ} gardent la damma. Autre exemple : {ar|رَجَعَ} (revenir) finit par le {ar|ع}, une lettre de la gorge, et pourtant son présent est {ar|يَرْجِعُ} (kasra). {ar|دَعَا} (vu avec la damma) a lui aussi un {ar|ع}, mais sa 3ᵉ lettre est un wāw : c'est la règle du wāw qui l'emporte, {ar|يَدْعُو}."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r02.grammar-4#8",
+      "type": "spot",
+      "instruction": "Touche le verbe dont la 2ᵉ lettre est une lettre de la gorge.",
+      "words": ["كَتَبَ", "سَأَلَ", "قَرَأَ", "جَلَسَ"],
+      "answers": [1],
+      "fr": "il a écrit, il a demandé, il a lu, il s'est assis",
+      "explain": "La 2ᵉ lettre de {ar|سَأَلَ} est la hamza. {ar|قَرَأَ} a une hamza aussi, mais en 3ᵉ lettre ; {ar|كَتَبَ} et {ar|جَلَسَ} n'ont aucune lettre de la gorge."
+    },
+    {
+      "id": "sarf-2.r02.grammar-4#9",
+      "type": "sort",
+      "categories": [
+        { "fr": "la 2ᵉ lettre est une lettre de la gorge" },
+        { "fr": "la 3ᵉ lettre est une lettre de la gorge" },
+        { "fr": "aucune lettre de la gorge" }
+      ],
+      "cards": [
+        { "ar": "بَعَثَ", "category": 0 },
+        { "ar": "ذَهَبَ", "category": 0 },
+        { "ar": "قَرَأَ", "category": 1 },
+        { "ar": "فَتَحَ", "category": 1 },
+        { "ar": "كَتَبَ", "category": 2 },
+        { "ar": "ضَرَبَ", "category": 2 }
+      ],
+      "instruction": "Range chaque verbe selon sa lettre de la gorge.",
+      "explain": "{ar|بَعَثَ} (la lettre {ar|ع}) et {ar|ذَهَبَ} (la lettre {ar|ه}) : 2ᵉ lettre. {ar|قَرَأَ} (hamza) et {ar|فَتَحَ} (la lettre {ar|ح}) : 3ᵉ lettre. {ar|كَتَبَ} et {ar|ضَرَبَ} : aucune, leur présent est {ar|سَمَاعِيٌّ}."
+    },
+    {
+      "id": "sarf-2.r02.grammar-4#10",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ"],
+      "rows": [
+        { "cells": [ { "given": "سَأَلَ" }, { "answers": ["يَسْأَلُ"] } ], "fr": "demander" },
+        { "cells": [ { "given": "قَرَأَ" }, { "answers": ["يَقْرَأُ"] } ], "fr": "lire" },
+        { "cells": [ { "given": "فَتَحَ" }, { "answers": ["يَفْتَحُ"] } ], "fr": "ouvrir" }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent de chaque verbe.",
+      "instruction": "Écris le présent de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Une lettre de la gorge en 2ᵉ ou 3ᵉ position : le plus souvent la fatha. {ar|سَأَلَ} → {ar|يَسْأَلُ}, {ar|قَرَأَ} → {ar|يَقْرَأُ}, {ar|فَتَحَ} → {ar|يَفْتَحُ}."
+    },
+    {
+      "id": "sarf-2.r02.grammar-4#11",
+      "type": "true_false",
+      "statement": {
+        "fr": "Le présent de {ar|ذَهَبَ} est {ar|يَذْهَبُ} parce que sa 2ᵉ lettre, le {ar|ه}, est une lettre de la gorge."
+      },
+      "answer": true,
+      "explain": "{ar|ذَهَبَ} est régulier : une lettre de la gorge en 2ᵉ position donne la fatha."
+    },
+    {
+      "id": "sarf-2.r02.grammar-4#12",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا مُضَارِعُ قَرَأَ؟",
+      "answers": ["يَقْرَأُ"],
+      "fr": "Il lit (le présent de « qaraʾa »).",
+      "harakat": true,
+      "explain": "La 3ᵉ lettre de {ar|قَرَأَ} est une hamza, une lettre de la gorge : {ar|يَقْرَأُ}, avec une fatha."
+    }
+  ]
+}

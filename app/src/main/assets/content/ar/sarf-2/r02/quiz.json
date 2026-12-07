@@ -1,0 +1,171 @@
+{
+  "id": "sarf-2.r02.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r02.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Quelle voyelle de la 2ᵉ lettre donne la porte {ar|فَعَلَ} ?" },
+      "choices": [ { "fr": "la fatha" }, { "fr": "la damma" }, { "fr": "la kasra" } ],
+      "answer": 0,
+      "explain": "{ar|فَعَلَ} : fatha sur la {ar|عَيْنُ}. {ar|فَعُلَ} : damma. {ar|فَعِلَ} : kasra."
+    },
+    {
+      "id": "sarf-2.r02.quiz#2",
+      "type": "true_false",
+      "statement": {
+        "fr": "Selon le professeur, la porte {ar|فَعَلَ} est la plus large : elle donne des verbes intransitifs et transitifs, et beaucoup de sens."
+      },
+      "answer": true,
+      "explain": "C'est sa remarque : {ar|بَابُ فَعَلَ أَوْسَعُ أَبْوَابِ الْأَفْعَالِ الثُّلَاثِيَّةِ}."
+    },
+    {
+      "id": "sarf-2.r02.quiz#3",
+      "type": "spot",
+      "instruction": "Touche le verbe dont le présent a la kasra sur la {ar|عَيْنُ}.",
+      "words": ["وَصَلَ", "قَالَ", "سَأَلَ", "دَعَا"],
+      "answers": [0],
+      "fr": "il est arrivé, il a dit, il a demandé, il a appelé",
+      "explain": "{ar|وَصَلَ} → {ar|يَصِلُ} (wāw initial, kasra). {ar|قَالَ} → {ar|يَقُولُ}, {ar|سَأَلَ} → {ar|يَسْأَلُ}, {ar|دَعَا} → {ar|يَدْعُو}."
+    },
+    {
+      "id": "sarf-2.r02.quiz#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا مُضَارِعُ قَالَ؟",
+      "answers": ["يَقُولُ"],
+      "fr": "Il dit (le présent de « qāla »).",
+      "harakat": true,
+      "explain": "{ar|قَالَ} : la 2ᵉ lettre est un wāw : {ar|مَا كَانَ عَيْنُ الْفِعْلِ وَاوًا} donne la damma, {ar|يَقُولُ}."
+    },
+    {
+      "id": "sarf-2.r02.quiz#5",
+      "type": "sort",
+      "categories": [ { "fr": "kasra" }, { "fr": "damma" }, { "fr": "fatha" } ],
+      "cards": [
+        { "ar": "رَمَى", "category": 0 },
+        { "ar": "فَرَّ", "category": 0 },
+        { "ar": "دَعَا", "category": 1 },
+        { "ar": "رَدَّ", "category": 1 },
+        { "ar": "قَرَأَ", "category": 2 },
+        { "ar": "بَعَثَ", "category": 2 }
+      ],
+      "instruction": "Range chaque verbe selon la voyelle de son présent.",
+      "explain": "{ar|يَرْمِي}, {ar|يَفِرُّ} : kasra. {ar|يَدْعُو}, {ar|يَرُدُّ} : damma. {ar|يَقْرَأُ}, {ar|يَبْعَثُ} : fatha."
+    },
+    {
+      "id": "sarf-2.r02.quiz#6",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi dit-on {ar|يَقْرَأُ} avec une fatha ?" },
+      "choices": [
+        { "fr": "la 3ᵉ lettre de {ar|قَرَأَ} est une lettre de la gorge" },
+        { "fr": "la 2ᵉ lettre de {ar|قَرَأَ} est un wāw" },
+        { "fr": "{ar|قَرَأَ} est un verbe doublé" }
+      ],
+      "answer": 0,
+      "explain": "La hamza est une lettre de la gorge. Si la 2ᵉ ou la 3ᵉ lettre en est une, le présent est en général {ar|يَفْعَلُ}."
+    },
+    {
+      "id": "sarf-2.r02.quiz#7",
+      "type": "true_false",
+      "statement": { "fr": "Tous les verbes de la porte {ar|فَعَلَ} ont un présent qu'on peut déduire d'une règle." },
+      "answer": false,
+      "explain": "Beaucoup sont {ar|سَمَاعِيٌّ} : on apprend leur présent avec le verbe, comme {ar|كَتَبَ} → {ar|يَكْتُبُ}."
+    },
+    {
+      "id": "sarf-2.r02.quiz#8",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la différence entre {ar|رَدَّ} et {ar|فَرَّ}, deux verbes doublés ?" },
+      "choices": [
+        { "fr": "{ar|رَدَّ} est transitif (damma) et {ar|فَرَّ} est intransitif (kasra)" },
+        { "fr": "{ar|رَدَّ} est intransitif (kasra) et {ar|فَرَّ} est transitif (damma)" },
+        { "fr": "ils ont le même présent" }
+      ],
+      "answer": 0,
+      "explain": "Verbe doublé transitif : {ar|يَرُدُّ} (damma). Verbe doublé intransitif : {ar|يَفِرُّ} (kasra)."
+    },
+    {
+      "id": "sarf-2.r02.quiz#9",
+      "type": "question",
+      "prompt": { "fr": "Quel nom est à l'origine du verbe {ar|بَطَنَهُ} ?" },
+      "choices": [ { "ar": "بَطْنٌ" }, { "ar": "رَأْسٌ" }, { "ar": "أُذُنٌ" } ],
+      "answer": 0,
+      "explain": "{ar|بَطَنَهُ} : l'atteindre au ventre, {ar|بَطْنٌ}."
+    },
+    {
+      "id": "sarf-2.r02.quiz#10",
+      "type": "sort",
+      "categories": [ { "fr": "rassembler ou disperser" }, { "fr": "émettre un son" }, { "fr": "dépouiller" } ],
+      "cards": [
+        { "ar": "حَشَدَ", "category": 0 },
+        { "ar": "بَذَرَ", "category": 0 },
+        { "ar": "نَبَحَ", "category": 1 },
+        { "ar": "نَقَّ", "category": 1 },
+        { "ar": "سَلَخَ", "category": 2 },
+        { "ar": "قَشَرَ", "category": 2 }
+      ],
+      "instruction": "Range chaque verbe selon son sens.",
+      "explain": "{ar|حَشَدَ} (rassembler), {ar|بَذَرَ} (semer) ; {ar|نَبَحَ}, {ar|نَقَّ} (cris) ; {ar|سَلَخَ}, {ar|قَشَرَ} (ôter la peau, l'écorce)."
+    },
+    {
+      "id": "sarf-2.r02.quiz#11",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|ثَوَى} ?" },
+      "choices": [ { "fr": "il s'est établi" }, { "fr": "il est parti" }, { "fr": "il a crié" } ],
+      "answer": 0,
+      "explain": "{ar|ثَوَى} est un verbe de {ar|الِاسْتِقْرَارُ} : s'installer. {ar|رَحَلَ} est son contraire (partir)."
+    },
+    {
+      "id": "sarf-2.r02.quiz#12",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:manaha",
+      "distractors": ["w:habasa", "w:qasama", "w:hashada"],
+      "explain": "{ar|مَنَحَ} : il a octroyé. {ar|حَبَسَ} : il a emprisonné ; {ar|قَسَمَ} : il a partagé ; {ar|حَشَدَ} : il a mobilisé."
+    },
+    {
+      "id": "sarf-2.r02.quiz#13",
+      "type": "fill_table",
+      "columns": ["فَعُلَ", "فَعِلَ", "فَعَلَ"],
+      "rows": [
+        {
+          "cells": [ { "given": "قَذُرَ" }, { "answers": ["قَذِرَ"] }, { "answers": ["قَذَرَ"] } ],
+          "fr": "sens de {ar|قَذُرَ} : être sale"
+        },
+        {
+          "cells": [ { "given": "سَفُلَ" }, { "answers": ["سَفِلَ"] }, { "answers": ["سَفَلَ"] } ],
+          "fr": "sens de {ar|سَفُلَ} : être bas"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le même verbe sur les deux autres portes.",
+      "instruction": "Écris le même verbe sur les deux autres portes.",
+      "explain": "Les trois lettres ne changent pas, seule la voyelle de la {ar|عَيْنُ} change."
+    },
+    {
+      "id": "sarf-2.r02.quiz#14",
+      "type": "order",
+      "fr": "L'étudiant a ouvert le livre.",
+      "answers": [
+        ["فَتَحَ", "الطَّالِبُ", "الْكِتَابَ"],
+        ["الطَّالِبُ", "فَتَحَ", "الْكِتَابَ"],
+        ["فَتَحَ", "الْكِتَابَ", "الطَّالِبُ"]
+      ],
+      "punctuation": ".",
+      "explain": "{ar|فَتَحَ} est transitif : son complément d'objet est {ar|الْكِتَابَ}."
+    },
+    {
+      "id": "sarf-2.r02.quiz#15",
+      "type": "typing",
+      "ask": "question",
+      "question": "مَا مُضَارِعُ دَعَا؟",
+      "answers": ["يَدْعُو"],
+      "fr": "Il appelle (le présent de « daʿā »).",
+      "harakat": true,
+      "explain": "{ar|دَعَا} : la 3ᵉ lettre est un wāw, donc {ar|يَدْعُو}."
+    }
+  ]
+}

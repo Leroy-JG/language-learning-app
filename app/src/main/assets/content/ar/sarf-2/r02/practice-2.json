@@ -1,0 +1,102 @@
+{
+  "id": "sarf-2.r02.practice-2",
+  "type": "grammar",
+  "title": "Tout ensemble",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r02.practice-2#1",
+      "type": "tip",
+      "title": "Les sens du passé en fatha, en un coup d'œil",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Sens", "Verbes"],
+          "rows": [
+            ["rassembler, disperser", "{ar|حَشَدَ}, {ar|جَمَعَ} / {ar|بَذَرَ}, {ar|قَسَمَ}"],
+            ["donner, empêcher, repousser", "{ar|مَنَحَ} / {ar|مَنَعَ}, {ar|حَبَسَ} / {ar|دَفَعَ}, {ar|دَرَأَ}"],
+            ["partir, s'installer", "{ar|ذَهَبَ}, {ar|رَحَلَ} / {ar|سَكَنَ}, {ar|ثَوَى}"],
+            ["émettre un son", "{ar|صَرَخَ}, {ar|صَاحَ}, {ar|نَبَحَ}, {ar|نَهَقَ}, {ar|نَعَبَ}, {ar|نَقَّ}"],
+            ["dépouiller", "{ar|سَلَخَ}, {ar|قَشَرَ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r02.practice-2#2",
+      "type": "sort",
+      "categories": [ { "fr": "il donne ou il retient" }, { "fr": "il part ou il s'installe" }, { "fr": "il émet un son" } ],
+      "cards": [
+        { "ar": "مَنَحَ", "category": 0 },
+        { "ar": "حَبَسَ", "category": 0 },
+        { "ar": "رَحَلَ", "category": 1 },
+        { "ar": "ثَوَى", "category": 1 },
+        { "ar": "صَاحَ", "category": 2 },
+        { "ar": "نَهَقَ", "category": 2 }
+      ],
+      "instruction": "Range chaque verbe selon son sens.",
+      "explain": "{ar|مَنَحَ} (donner) et {ar|حَبَسَ} (retenir) ; {ar|رَحَلَ} (partir) et {ar|ثَوَى} (s'installer) ; {ar|صَاحَ} et {ar|نَهَقَ} (cris)."
+    },
+    {
+      "id": "sarf-2.r02.practice-2#3",
+      "type": "question",
+      "prompt": { "fr": "Que fait celui qui {ar|قَشَرَ} une orange ?" },
+      "choices": [ { "fr": "il l'épluche" }, { "fr": "il la sème" }, { "fr": "il la partage entre plusieurs personnes" } ],
+      "answer": 0,
+      "explain": "{ar|قَشَرَ} : ôter l'écorce ou la peau. C'est un verbe de {ar|التَّجْرِيدُ}."
+    },
+    {
+      "id": "sarf-2.r02.practice-2#4",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:rahala",
+      "distractors": ["w:thawa", "w:salakha", "w:habasa"],
+      "explain": "{ar|رَحَلَ} : il est parti. {ar|ثَوَى} : il s'est établi ; {ar|سَلَخَ} : il a écorché ; {ar|حَبَسَ} : il a emprisonné."
+    },
+    {
+      "id": "sarf-2.r02.practice-2#5",
+      "type": "true_false",
+      "statement": { "fr": "Le verbe {ar|حَبَسَ} (emprisonner) est intransitif." },
+      "answer": false,
+      "explain": "{ar|حَبَسَ} a un complément d'objet : on emprisonne quelqu'un. Il est transitif."
+    },
+    {
+      "id": "sarf-2.r02.practice-2#6",
+      "type": "spot",
+      "instruction": "Touche les deux verbes qui sont des cris d'animaux.",
+      "words": ["نَبَحَ", "ذَهَبَ", "نَهَقَ", "قَسَمَ"],
+      "answers": [0, 2],
+      "fr": "il a aboyé, il est allé, il a poussé un braiment, il a partagé",
+      "explain": "{ar|نَبَحَ} (le chien) et {ar|نَهَقَ} (l'âne) sont des cris."
+    },
+    {
+      "id": "sarf-2.r02.practice-2#7",
+      "type": "question",
+      "prompt": { "fr": "La porte {ar|فَعَلَ} a-t-elle un seul présent ?" },
+      "choices": [
+        { "fr": "non : trois présents sont possibles, {ar|يَفْعُلُ}, {ar|يَفْعِلُ} et {ar|يَفْعَلُ}" },
+        { "fr": "oui : toujours {ar|يَفْعُلُ}" },
+        { "fr": "oui : toujours {ar|يَفْعَلُ}" }
+      ],
+      "answer": 0,
+      "explain": "Trois présents sont possibles. Quelques règles du professeur en donnent un (sinon on l'apprend avec le verbe)."
+    },
+    {
+      "id": "sarf-2.r02.practice-2#8",
+      "type": "order",
+      "fr": "Le chien a aboyé près de la porte.",
+      "answers": [["نَبَحَ", "الْكَلْبُ", "عِنْدَ", "الْبَابِ"], ["الْكَلْبُ", "نَبَحَ", "عِنْدَ", "الْبَابِ"]],
+      "punctuation": ".",
+      "explain": "{ar|نَبَحَ الْكَلْبُ} est l'exemple du professeur ; {ar|عِنْدَ} est « près de »."
+    },
+    {
+      "id": "sarf-2.r02.practice-2#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd a emprisonné le voleur.",
+      "answers": ["حَبَسَ زَيْدٌ السَّارِقَ", "زَيْدٌ حَبَسَ السَّارِقَ", "حَبَسَ السَّارِقَ زَيْدٌ"],
+      "explain": "{ar|حَبَسَ} est transitif : le voleur, {ar|السَّارِقَ}, est son complément d'objet."
+    }
+  ]
+}

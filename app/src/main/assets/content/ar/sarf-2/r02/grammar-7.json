@@ -1,0 +1,113 @@
+{
+  "id": "sarf-2.r02.grammar-7",
+  "type": "grammar",
+  "title": "Les sens de {ar|فَعَلَ} (1)",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r02.grammar-7#1",
+      "type": "tip",
+      "title": "Les sens de {ar|فَعَلَ} (1)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur ajoute d'autres sens, {ar|لِمَعَانٍ أُخَرَ}, avec leurs verbes. Voici les cinq premiers."
+        },
+        {
+          "type": "table",
+          "header": ["Sens", "Verbes du professeur"],
+          "rows": [
+            [
+              "{ar|الْجَمْعُ وَالتَّفْرِيقُ} : rassembler et disperser",
+              "{ar|حَشَدَ}, {ar|جَمَعَ} / {ar|بَذَرَ}, {ar|قَسَمَ}"
+            ],
+            ["{ar|الْإِعْطَاءُ} : donner", "{ar|مَنَحَ}, {ar|نَحَلَ}"],
+            ["{ar|الْمَنْعُ} : empêcher", "{ar|مَنَعَ}, {ar|حَبَسَ}"],
+            ["{ar|الِامْتِنَاعُ} : refuser", "{ar|أَبَى}"],
+            ["{ar|الدَّفْعُ} : repousser", "{ar|دَفَعَ}, {ar|دَرَأَ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|نَحَلَ} veut dire « donner en cadeau » (il n'a pas de carte ici). La diapositive écrit {ar|أَبَا} ; le verbe {ar|أَبَى} (refuser) s'écrit avec un {ar|ى} final."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r02.grammar-7#2",
+      "type": "sort",
+      "categories": [ { "fr": "rassembler" }, { "fr": "disperser, partager" }, { "fr": "donner" } ],
+      "cards": [
+        { "ar": "حَشَدَ", "category": 0 },
+        { "ar": "جَمَعَ", "category": 0 },
+        { "ar": "بَذَرَ", "category": 1 },
+        { "ar": "قَسَمَ", "category": 1 },
+        { "ar": "مَنَحَ", "category": 2 },
+        { "ar": "نَحَلَ", "category": 2 }
+      ],
+      "instruction": "Range chaque verbe selon le sens que lui donne le professeur.",
+      "explain": "{ar|حَشَدَ} et {ar|جَمَعَ} : rassembler. {ar|بَذَرَ} (semer) et {ar|قَسَمَ} (partager) : disperser. {ar|مَنَحَ} et {ar|نَحَلَ} : donner."
+    },
+    {
+      "id": "sarf-2.r02.grammar-7#3",
+      "type": "true_false",
+      "statement": { "fr": "Selon le professeur, {ar|مَنَعَ} et {ar|حَبَسَ} disent tous deux « empêcher » ({ar|الْمَنْعُ})." },
+      "answer": true,
+      "explain": "Il les range dans la même liste : empêcher, retenir."
+    },
+    {
+      "id": "sarf-2.r02.grammar-7#4",
+      "type": "question",
+      "prompt": { "fr": "Quel verbe veut dire « refuser » ?" },
+      "choices": [ { "ar": "أَبَى" }, { "ar": "قَسَمَ" }, { "ar": "بَذَرَ" } ],
+      "answer": 0,
+      "explain": "{ar|أَبَى} est le verbe du refus, {ar|الِامْتِنَاعُ}, dans la liste du professeur."
+    },
+    {
+      "id": "sarf-2.r02.grammar-7#5",
+      "type": "spot",
+      "instruction": "Touche le verbe qui veut dire « partager ».",
+      "words": ["قَسَمَ", "الْأَبُ", "التُّفَّاحَ", "ثُمَّ", "ذَهَبَ"],
+      "answers": [0],
+      "fr": "il a partagé, le père, les pommes, puis, il est allé",
+      "explain": "{ar|قَسَمَ} veut dire partager. {ar|ذَهَبَ} veut dire « il est allé »."
+    },
+    {
+      "id": "sarf-2.r02.grammar-7#6",
+      "type": "fill_gap",
+      "sentence": "{0} الْفَلَّاحُ الْحَبَّ.",
+      "fr": "Le paysan a semé les grains.",
+      "gaps": [ { "answers": ["بَذَرَ"] } ],
+      "options": ["بَذَرَ", "حَبَسَ", "مَنَحَ"],
+      "explain": "La phrase française dit « a semé » : c'est {ar|بَذَرَ}. {ar|حَبَسَ} (emprisonner) et {ar|مَنَحَ} (octroyer) ne disent pas « semer »."
+    },
+    {
+      "id": "sarf-2.r02.grammar-7#7",
+      "type": "sort",
+      "categories": [ { "fr": "empêcher" }, { "fr": "refuser" }, { "fr": "repousser" } ],
+      "cards": [
+        { "ar": "مَنَعَ", "category": 0 },
+        { "ar": "حَبَسَ", "category": 0 },
+        { "ar": "أَبَى", "category": 1 },
+        { "ar": "دَفَعَ", "category": 2 },
+        { "ar": "دَرَأَ", "category": 2 }
+      ],
+      "instruction": "Range chaque verbe selon le sens que lui donne le professeur.",
+      "explain": "{ar|مَنَعَ} et {ar|حَبَسَ} : {ar|الْمَنْعُ}. {ar|أَبَى} : {ar|الِامْتِنَاعُ}. {ar|دَفَعَ} et {ar|دَرَأَ} : {ar|الدَّفْعُ}."
+    },
+    {
+      "id": "sarf-2.r02.grammar-7#8",
+      "type": "order",
+      "fr": "Le juge a emprisonné le voleur.",
+      "answers": [
+        ["حَبَسَ", "الْقَاضِي", "السَّارِقَ"],
+        ["الْقَاضِي", "حَبَسَ", "السَّارِقَ"],
+        ["حَبَسَ", "السَّارِقَ", "الْقَاضِي"]
+      ],
+      "punctuation": ".",
+      "explain": "{ar|حَبَسَ} est transitif : le voleur, {ar|السَّارِقَ}, est son complément d'objet."
+    }
+  ]
+}

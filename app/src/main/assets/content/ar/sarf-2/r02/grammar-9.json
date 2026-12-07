@@ -1,0 +1,131 @@
+{
+  "id": "sarf-2.r02.grammar-9",
+  "type": "grammar",
+  "title": "Trois portes pour un verbe",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r02.grammar-9#1",
+      "type": "tip",
+      "title": "Trois portes pour les mêmes lettres",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur finit par une remarque, {ar|فَائِدَةٌ} : **quelques verbes** existent sur les trois portes à la fois, {ar|فَعُلَ}, {ar|فَعِلَ} et {ar|فَعَلَ}, avec les mêmes trois lettres de racine."
+        },
+        {
+          "type": "table",
+          "header": ["{ar|فَعُلَ}", "{ar|فَعِلَ}", "{ar|فَعَلَ}"],
+          "rows": [
+            ["{ar|نَقُبَ}", "{ar|نَقِبَ}", "{ar|نَقَبَ}"],
+            ["{ar|رَفُثَ}", "{ar|رَفِثَ}", "{ar|رَفَثَ}"],
+            ["{ar|أَمُرَ}", "{ar|أَمِرَ}", "{ar|أَمَرَ}"],
+            ["{ar|عَثُرَ}", "{ar|عَثِرَ}", "{ar|عَثَرَ}"],
+            ["{ar|قَذُرَ}", "{ar|قَذِرَ}", "{ar|قَذَرَ}"],
+            ["{ar|سَفُلَ}", "{ar|سَفِلَ}", "{ar|سَفَلَ}"],
+            ["{ar|عَقُمَ}", "{ar|عَقِمَ}", "{ar|عَقَمَ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r02.grammar-9#2",
+      "type": "tip",
+      "title": "Et le sens ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur ne traduit pas cette liste. Voici ce qui est sûr, en plus de lui."
+        },
+        {
+          "type": "table",
+          "header": ["Verbes", "Sens"],
+          "rows": [
+            ["{ar|سَفُلَ}, {ar|سَفِلَ}", "être bas"],
+            ["{ar|قَذُرَ}, {ar|قَذِرَ}", "être sale"],
+            ["{ar|عَقُمَ}, {ar|عَقِمَ}", "être stérile"],
+            ["{ar|أَمَرَ}", "ordonner (verbe vu au tome 2)"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Une même racine peut donc avoir plusieurs portes : un dictionnaire les donne l'une après l'autre. Ne suppose pas que le sens reste le même d'une porte à l'autre : il faut le vérifier dans le dictionnaire."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r02.grammar-9#3",
+      "type": "true_false",
+      "statement": {
+        "fr": "Selon le professeur, certains verbes existent sur les trois portes {ar|فَعُلَ}, {ar|فَعِلَ} et {ar|فَعَلَ} avec les mêmes lettres de racine."
+      },
+      "answer": true,
+      "explain": "C'est sa remarque : {ar|بَعْضُ الْأَفْعَالِ يَأْتِي مِنَ الْأَبْوَابِ الثَّلَاثَةِ}."
+    },
+    {
+      "id": "sarf-2.r02.grammar-9#4",
+      "type": "question",
+      "prompt": { "fr": "D'un verbe à l'autre dans {ar|عَقُمَ}, {ar|عَقِمَ}, {ar|عَقَمَ}, qu'est-ce qui change ?" },
+      "choices": [ { "fr": "la voyelle de la 2ᵉ lettre" }, { "fr": "la 1ʳᵉ lettre" }, { "fr": "le nombre de lettres" } ],
+      "answer": 0,
+      "explain": "Les trois lettres {ar|ع}, {ar|ق}, {ar|م} restent les mêmes ; seule la voyelle de la {ar|عَيْنُ} change : damma, kasra, fatha."
+    },
+    {
+      "id": "sarf-2.r02.grammar-9#5",
+      "type": "spot",
+      "instruction": "Touche le verbe dont la {ar|عَيْنُ} du passé porte une damma.",
+      "words": ["نَقُبَ", "رَفِثَ", "أَمَرَ", "عَثِرَ"],
+      "answers": [0],
+      "fr": "(quatre verbes de la liste du professeur)",
+      "explain": "{ar|نَقُبَ} est sur {ar|فَعُلَ}. {ar|رَفِثَ} et {ar|عَثِرَ} sont sur {ar|فَعِلَ} ; {ar|أَمَرَ} est sur {ar|فَعَلَ}."
+    },
+    {
+      "id": "sarf-2.r02.grammar-9#6",
+      "type": "sort",
+      "categories": [ { "fr": "damma" }, { "fr": "kasra" }, { "fr": "fatha" } ],
+      "cards": [
+        { "ar": "نَقُبَ", "category": 0 },
+        { "ar": "رَفُثَ", "category": 0 },
+        { "ar": "أَمِرَ", "category": 1 },
+        { "ar": "عَثِرَ", "category": 1 },
+        { "ar": "قَذَرَ", "category": 2 },
+        { "ar": "سَفَلَ", "category": 2 },
+        { "ar": "عَقَمَ", "category": 2 }
+      ],
+      "instruction": "Range chaque verbe selon la voyelle de la {ar|عَيْنُ} de son passé.",
+      "explain": "{ar|نَقُبَ}, {ar|رَفُثَ} : damma. {ar|أَمِرَ}, {ar|عَثِرَ} : kasra. {ar|قَذَرَ}, {ar|سَفَلَ}, {ar|عَقَمَ} : fatha."
+    },
+    {
+      "id": "sarf-2.r02.grammar-9#7",
+      "type": "true_false",
+      "statement": { "fr": "Le verbe {ar|أَمَرَ} (ordonner) est sur la porte {ar|فَعَلَ} : sa {ar|عَيْنُ} porte une fatha." },
+      "answer": true,
+      "explain": "{ar|أَمَرَ} : la 2ᵉ lettre, le {ar|م}, porte une fatha ; c'est la porte {ar|فَعَلَ}."
+    },
+    {
+      "id": "sarf-2.r02.grammar-9#8",
+      "type": "fill_table",
+      "columns": ["فَعُلَ", "فَعِلَ", "فَعَلَ"],
+      "rows": [
+        {
+          "cells": [ { "given": "سَفُلَ" }, { "answers": ["سَفِلَ"] }, { "answers": ["سَفَلَ"] } ],
+          "fr": "sens de {ar|سَفُلَ} : être bas"
+        },
+        {
+          "cells": [ { "given": "عَقُمَ" }, { "answers": ["عَقِمَ"] }, { "answers": ["عَقَمَ"] } ],
+          "fr": "sens de {ar|عَقُمَ} : être stérile"
+        },
+        {
+          "cells": [ { "given": "قَذُرَ" }, { "answers": ["قَذِرَ"] }, { "answers": ["قَذَرَ"] } ],
+          "fr": "sens de {ar|قَذُرَ} : être sale"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le même verbe sur les deux autres portes.",
+      "instruction": "Écris le même verbe sur les deux autres portes.",
+      "explain": "Il suffit de changer la voyelle de la {ar|عَيْنُ} : damma {ar|فَعُلَ}, kasra {ar|فَعِلَ}, fatha {ar|فَعَلَ}."
+    }
+  ]
+}
