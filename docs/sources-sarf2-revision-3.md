@@ -28,3 +28,14 @@ Le PDF **n'a pas d'exercice** : tous les exercices sont de nous.
 - **Identifiants** : les noms d'action ont des cartes (`w:buka`, `w:surakh`, `w:nubah`, `w:firar`, `w:rahil`, `w:mamat`, `w:masir`, `w:mataab`), les verbes aussi quand ils étaient nouveaux (`w:saala-cough`, `w:sharada`, `w:daba`, `w:bakara`, `w:katama`, `w:latama`, `w:mazzaqa`) ; `w:masdar-qiyasi` porte le terme « nom d'action régulier ».
 - **Immersion** : consignes arabes issues de la table (`tools/consignes_arabes.py`), dont quatre formules ajoutées pour les mesures `فُعُولٌ`, `فُعَالٌ`, `فَعْلٌ`, `فَعَلٌ` (même tournure que `عَلَى وَزْنِ فُعْلٍ`) et deux pour « nom d'action à mīm » ; les consignes `Range chaque…` restent en français (pas de formule vérifiée).
 - **Outil hors dépôt** : scripts de génération dans le dossier temporaire de la conversation (`g.CH = "sarf-2.r03"` et `g.OUT` réglés après l'import du générateur).
+
+## Relecture
+
+Trois relecteurs indépendants (arabe et fidélité au PDF, exercices, français et pédagogie), chaque remarque vérifiée. Corrigé :
+- Compteurs faux : « cinq verbes » pour un tableau de quatre lignes (`grammar-4`) ; « quatre exceptions » alors qu'il y a cinq idées de sens et trois modèles de plus que `فُعُولٌ` (`grammar-5`).
+- `فَهَمٌ` existe à côté de `فَهْمٌ` (Lisān) : plus jamais présenté comme une faute ; les phrases disent « selon le professeur » ou « régulier » (`grammar-4`, `grammar-5`, bilan).
+- « Une fois assis » (contresens français) pour `جَلْسَةٌ` → « le fait de s'asseoir une fois ». « Le départ à l'aube » → « de bon matin ». `رَدَّ` : « répondre, repousser ».
+- Verset 2:222 : le `وَ` du verset réel est remis, pour que le « Et » de la traduction ait un sens.
+- Voyelle du présent : « la `عَيْنُ` (2ᵉ lettre de la racine) » et non « la 2ᵉ lettre du présent » ; note sur le verbe creux (on lit la lettre longue : `يَمُوتُ` damma, `يَسِيرُ` kasra, `يَنَامُ` fatha) ; note sur le verbe à finale défectueuse (toujours `مَفْعَلٌ` : `رَمَى` → `مَرْمًى`, tome 3) ; « par règle `مَ` » au lieu de « jamais `مُ` » ; lien avec le tome 4.
+- `رَحَلَ` est donné « partir (verbe de marche) » (sinon `رُحُولٌ` serait défendable) ; `شَبِعَ` remplacé par `تَعِبَ` dans le rappel (`شِبَعٌ` existe aussi) ; `مَزَّقَ` : « il a mis en pièces » (pour ne pas le confondre avec `شَقَّ` du tome 2) et saisie remplacée par `مَصِيرٌ` ; ordres de mots acceptés ajoutés (verbe, objet, sujet) ; « le plus souvent » dans la note de `practice-1` et le bilan ; distracteurs de `grammar-1` pris dans des mots déjà connus ; `مَتَابٌ` relié à `تَوْبَةٌ` (tome 4).
+- Non repris : le distracteur `بَكَى` de `vocab-1` (un verbe face à un nom), le doublon de verbes (`ضَرَبَ`, `قَعَدَ`, `رَحَلَ`) dans les tableaux.
