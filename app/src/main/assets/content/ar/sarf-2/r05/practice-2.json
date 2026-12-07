@@ -1,0 +1,129 @@
+{
+  "id": "sarf-2.r05.practice-2",
+  "type": "grammar",
+  "title": "Mesurer et conjuguer",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r05.practice-2#1",
+      "type": "tip",
+      "title": "Les formes de {ar|أَفْعَلَ}",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "مُضَارِعُ أَفْعَلَ يُفْعِلُ، وَأَمْرُهُ أَفْعِلْ، وَمَصْدَرُهُ إِفْعَالٌ.",
+          "fr": "Le présent de {ar|أَفْعَلَ} est {ar|يُفْعِلُ}, son impératif {ar|أَفْعِلْ} et son nom d'action {ar|إِفْعَالٌ}."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne ces trois formes pour {ar|أَرْسَلَ}, {ar|أَطْعَمَ} et {ar|أَحْسَنَ}. Elles valent pour les verbes sains de la mesure, comme {ar|أَنْجَدَ}, {ar|أَثْمَرَ} et {ar|أَبْخَلَ}."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le présent a une damma sur sa 1ʳᵉ lettre : le verbe a quatre lettres, qu'elles soient de la racine ou ajoutées."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r05.practice-2#2",
+      "type": "fill_table",
+      "columns": ["الْفِعْلُ", "الْمُضَارِعُ", "الْأَمْرُ", "الْمَصْدَرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "أَنْجَدَ" },
+            { "answers": ["يُنْجِدُ"] },
+            { "answers": ["أَنْجِدْ"] },
+            { "answers": ["إِنْجَادٌ"] }
+          ],
+          "fr": "aller au Najd"
+        },
+        {
+          "cells": [
+            { "given": "أَثْمَرَ" },
+            { "answers": ["يُثْمِرُ"] },
+            { "answers": ["أَثْمِرْ"] },
+            { "answers": ["إِثْمَارٌ"] }
+          ],
+          "fr": "porter des fruits"
+        },
+        {
+          "cells": [
+            { "given": "أَبْخَلَ" },
+            { "answers": ["يُبْخِلُ"] },
+            { "answers": ["أَبْخِلْ"] },
+            { "answers": ["إِبْخَالٌ"] }
+          ],
+          "fr": "trouver avare"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent, l'impératif et le nom d'action de chaque verbe, avec leurs voyelles. Le nom d'action s'écrit au nominatif, avec le tanwin.",
+      "instruction": "Écris le présent, l'impératif et le nom d'action de ces verbes.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ وَالْمَصْدَرَ مِنْ هٰذِهِ الْأَفْعَالِ.",
+      "explain": "Le modèle est {ar|يُفْعِلُ}, {ar|أَفْعِلْ}, {ar|إِفْعَالٌ} : {ar|يُنْجِدُ}, {ar|أَنْجِدْ}, {ar|إِنْجَادٌ} ; {ar|يُثْمِرُ}, {ar|أَثْمِرْ}, {ar|إِثْمَارٌ} ; {ar|يُبْخِلُ}, {ar|أَبْخِلْ}, {ar|إِبْخَالٌ}."
+    },
+    {
+      "id": "sarf-2.r05.practice-2#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la mesure de {ar|أَصْحَرَ} ?" },
+      "choices": [ { "ar": "أَفْعَلَ" }, { "ar": "فَاعَلَ" }, { "ar": "فَعَّلَ" } ],
+      "answer": 0,
+      "explain": "La racine est {ar|ص} {ar|ح} {ar|ر} et la hamza est ajoutée devant : {ar|أَفْعَلَ}."
+    },
+    {
+      "id": "sarf-2.r05.practice-2#4",
+      "type": "true_false",
+      "statement": { "fr": "La 1ʳᵉ lettre du présent de {ar|أَثْمَرَ} porte une fatha." },
+      "answer": false,
+      "explain": "Elle porte une damma : {ar|يُثْمِرُ}. La fatha est celle des verbes dépouillés de trois lettres."
+    },
+    {
+      "id": "sarf-2.r05.practice-2#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "أَصْحَرَ",
+      "answers": ["يُصْحِرُ"],
+      "fr": "il entre dans le désert",
+      "harakat": true,
+      "instruction": "Écris le présent de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "La hamza est remplacée par le {ar|يُ} (avec une damma) : {ar|يُصْحِرُ}."
+    },
+    {
+      "id": "sarf-2.r05.practice-2#6",
+      "type": "fill_gap",
+      "sentence": "الْبُسْتَانُ {0}.",
+      "fr": "Le verger porte des fruits.",
+      "gaps": [ { "answers": ["يُثْمِرُ"] } ],
+      "options": ["يُثْمِرُ", "أَثْمَرَ", "إِثْمَارٌ"],
+      "explain": "Le français dit « porte » (le présent) : {ar|يُثْمِرُ}. {ar|أَثْمَرَ} est le passé et {ar|إِثْمَارٌ} un nom d'action."
+    },
+    {
+      "id": "sarf-2.r05.practice-2#7",
+      "type": "order",
+      "fr": "Le verger a porté des fruits.",
+      "answers": [["أَثْمَرَ", "الْبُسْتَانُ"], ["الْبُسْتَانُ", "أَثْمَرَ"]],
+      "punctuation": ".",
+      "explain": "{ar|أَثْمَرَ} : devenir pourvu de fruits, de {ar|ثَمَرٌ}."
+    },
+    {
+      "id": "sarf-2.r05.practice-2#8",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "{0} زَيْدٌ عَمْرًا.",
+      "answers": ["أَحْمَدَ"],
+      "fr": "Zayd a trouvé ʿAmr digne de louange.",
+      "hint": "Un verbe de la mesure {ar|أَفْعَلَ}, tiré de {ar|مَحْمُودٌ}.",
+      "explain": "« Trouver digne de louange » : {ar|أَحْمَدَ}."
+    },
+    {
+      "id": "sarf-2.r05.practice-2#9",
+      "type": "memory",
+      "mode": "ar-fr",
+      "items": ["w:abkhala", "w:azama", "w:ahmada", "w:ajbana", "w:alabana", "w:awraqa"]
+    }
+  ]
+}

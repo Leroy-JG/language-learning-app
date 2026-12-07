@@ -1,0 +1,87 @@
+{
+  "id": "sarf-2.r05.grammar-9",
+  "type": "grammar",
+  "title": "Le même sens",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r05.grammar-9#1",
+      "type": "tip",
+      "title": "Sixième sens : le même sens que le verbe dépouillé",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "مُوَافَقَتُهُ الثُّلَاثِيَّ.",
+          "fr": "Son accord avec le verbe de trois lettres."
+        },
+        {
+          "type": "paragraph",
+          "text": "Dernier sens du professeur : ces verbes sont rangés à part, car le sens en plus est absent. Parfois la hamza **n'ajoute rien**, et le verbe en {ar|أَفْعَلَ} a le même sens que son verbe dépouillé. Il donne cinq couples, sans les traduire ; ce chapitre en retient trois."
+        },
+        {
+          "type": "table",
+          "header": ["Avec la hamza", "Le verbe dépouillé"],
+          "rows": [
+            ["{ar|أَسْجَنَ زَيْدٌ عَمْرًا} (Zayd a emprisonné ʿAmr)", "{ar|سَجَنَ}"],
+            ["{ar|أَسْقَى زَيْدٌ عَمْرًا} (Zayd a fait boire ʿAmr)", "{ar|سَقَاهُ}"],
+            ["{ar|أَشْرَقَتِ الشَّمْسُ} (le soleil s'est levé)", "{ar|شَرَقَتْ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur donne aussi {ar|أَظْلَمَ} avec {ar|ظَلَمَ} et {ar|أَدْبَرَ} avec {ar|دَبَرَ}, sans les traduire : leur sens dépend de la phrase, ils ne sont pas repris ici."
+        }
+      ]
+    },
+    { "id": "sarf-2.r05.grammar-9#2", "type": "present", "item": "w:muwafaqa" },
+    { "id": "sarf-2.r05.grammar-9#3", "type": "present", "item": "w:asjana" },
+    {
+      "id": "sarf-2.r05.grammar-9#4",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|أَسْجَنَ زَيْدٌ عَمْرًا} ?" },
+      "choices": [
+        { "fr": "Zayd a emprisonné ʿAmr" },
+        { "fr": "Zayd a fait sortir ʿAmr de prison" },
+        { "fr": "Zayd a trouvé ʿAmr en prison" }
+      ],
+      "answer": 0,
+      "explain": "{ar|أَسْجَنَ} a le même sens que {ar|سَجَنَ} : emprisonner."
+    },
+    { "id": "sarf-2.r05.grammar-9#5", "type": "present", "item": "w:ashraqa" },
+    {
+      "id": "sarf-2.r05.grammar-9#6",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:asjana",
+      "distractors": ["w:ajlasa", "w:anshata", "w:abkhala"],
+      "explain": "« Emprisonner » se dit {ar|أَسْجَنَ} (comme {ar|سَجَنَ})."
+    },
+    {
+      "id": "sarf-2.r05.grammar-9#7",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|أَسْجَنَ}, la hamza donne un sens nouveau au verbe {ar|سَجَنَ}." },
+      "answer": false,
+      "explain": "Non : dans ce sens, la hamza n'ajoute rien. {ar|أَسْجَنَ} a le même sens que {ar|سَجَنَ} : emprisonner."
+    },
+    {
+      "id": "sarf-2.r05.grammar-9#8",
+      "type": "order",
+      "fr": "Zayd a emprisonné ʿAmr.",
+      "answers": [["أَسْجَنَ", "زَيْدٌ", "عَمْرًا"], ["زَيْدٌ", "أَسْجَنَ", "عَمْرًا"], ["أَسْجَنَ", "عَمْرًا", "زَيْدٌ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le sujet, puis le complément d'objet."
+    },
+    {
+      "id": "sarf-2.r05.grammar-9#9",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "{0} الشَّمْسُ.",
+      "answers": ["أَشْرَقَتِ"],
+      "fr": "Le soleil s'est levé.",
+      "hint": "Un verbe de la mesure {ar|أَفْعَلَ}, au féminin.",
+      "explain": "« Le soleil s'est levé » : {ar|أَشْرَقَتِ الشَّمْسُ}, avec la hamza et le {ar|تِ} du féminin."
+    }
+  ]
+}

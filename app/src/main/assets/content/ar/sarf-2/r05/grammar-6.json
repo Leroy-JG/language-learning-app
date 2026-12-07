@@ -1,0 +1,120 @@
+{
+  "id": "sarf-2.r05.grammar-6",
+  "type": "grammar",
+  "title": "Ôter : la privation",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r05.grammar-6#1",
+      "type": "tip",
+      "title": "Troisième sens : ôter",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "السَّلْبُ وَالْإِزَالَةُ: إِزَالَةُ مَعْنَى أَصْلِ الْفِعْلِ عَنِ الْمَفْعُولِ.",
+          "fr": "La privation et l'écartement : ôter du complément d'objet le sens du verbe d'origine."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ici, la hamza **ôte** le sens du verbe d'origine (à l'objet, quand il y en a un). Le professeur donne sa glose avec {ar|أَزَلْتُ} (« j'ai ôté »)."
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "Ce que dit le professeur"],
+          "rows": [
+            ["{ar|أَشْكَيْتُ زَيْدًا}", "{ar|أَزَلْتُ عَنْهُ الشَّكْوَى} : j'ai écarté de lui la plainte"],
+            [
+              "{ar|أَعْجَمْتُ الْكِتَابَ}",
+              "{ar|أَزَلْتُ عُجْمَةَ الْكِتَابِ بِالنُّقَطِ} : j'ai ôté l'obscurité du livre avec les points"
+            ],
+            ["{ar|أَنْشَطْتُ الْعُقْدَةَ}", "{ar|أَزَلْتُهَا وَحَلَلْتُهَا} : je l'ai ôtée et dénouée"],
+            [
+              "{ar|أَقْسَطَ زَيْدٌ}",
+              "{ar|أَزَالَ الْقَسْطَ وَهُوَ الْجَوْرُ} : il a ôté le {ar|قَسْط}, qui est l'injustice"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Pour {ar|أَنْشَطَ}, le professeur ajoute : sans la hamza, {ar|نَشَطْتُ الْعُقْدَةَ} veut dire que je l'ai nouée. Pour {ar|أَقْسَطَ}, il rappelle que {ar|قَسَطَ} veut dire « il a été injuste »."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Attention à la voyelle : {ar|الْقَسْطُ} (avec une fatha) est l'injustice, alors que {ar|الْقِسْطُ} (avec une kasra) est l'équité."
+        }
+      ]
+    },
+    { "id": "sarf-2.r05.grammar-6#2", "type": "present", "item": "w:salb" },
+    { "id": "sarf-2.r05.grammar-6#3", "type": "present", "item": "w:izala" },
+    {
+      "id": "sarf-2.r05.grammar-6#4",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|أَشْكَيْتُ زَيْدًا} d'après le professeur ?" },
+      "choices": [
+        { "fr": "J'ai écarté de lui la plainte" },
+        { "fr": "Je me suis plaint de Zayd" },
+        { "fr": "Zayd s'est plaint à moi" }
+      ],
+      "answer": 0,
+      "explain": "La glose du professeur est {ar|أَزَلْتُ عَنْهُ الشَّكْوَى} : j'ai écarté de lui la plainte. La hamza **ôte** le sens du verbe d'origine."
+    },
+    { "id": "sarf-2.r05.grammar-6#5", "type": "present", "item": "w:ashka" },
+    { "id": "sarf-2.r05.grammar-6#6", "type": "present", "item": "w:ajama" },
+    { "id": "sarf-2.r05.grammar-6#7", "type": "present", "item": "w:anshata" },
+    {
+      "id": "sarf-2.r05.grammar-6#8",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:anshata",
+      "distractors": ["w:ashka", "w:ajama", "w:aqsata"],
+      "explain": "{ar|أَنْشَطَ الْعُقْدَةَ} : ôter le nœud, le dénouer."
+    },
+    {
+      "id": "sarf-2.r05.grammar-6#9",
+      "type": "question",
+      "prompt": { "fr": "Que fait la hamza de {ar|أَقْسَطَ} ?" },
+      "choices": [
+        { "fr": "Elle ôte l'injustice : être équitable" },
+        { "fr": "Elle rend le verbe transitif" },
+        { "fr": "Elle dit qu'on entre dans un lieu" }
+      ],
+      "answer": 0,
+      "explain": "{ar|قَسَطَ} veut dire « être injuste » ; {ar|أَقْسَطَ} ôte cette injustice : être équitable (tu l'as vu au tome 4)."
+    },
+    {
+      "id": "sarf-2.r05.grammar-6#10",
+      "type": "sort",
+      "categories": [ { "fr": "Ôter" }, { "fr": "Rendre transitif" } ],
+      "cards": [
+        { "ar": "أَنْشَطَ", "category": 0 },
+        { "ar": "أَعْجَمَ", "category": 0 },
+        { "ar": "أَقْسَطَ", "category": 0 },
+        { "ar": "أَجْلَسَ", "category": 1 },
+        { "ar": "أَخْرَجَ", "category": 1 },
+        { "ar": "أَدْخَلَ", "category": 1 }
+      ],
+      "instruction": "Quel sens de {ar|أَفْعَلَ} ce verbe a-t-il ?",
+      "explain": "{ar|أَنْشَطَ} (dénouer), {ar|أَعْجَمَ} (mettre les points) et {ar|أَقْسَطَ} (ôter l'injustice) ôtent quelque chose. {ar|أَجْلَسَ} (faire asseoir), {ar|أَخْرَجَ} (faire sortir) et {ar|أَدْخَلَ} (faire entrer) donnent un complément d'objet à un verbe intransitif."
+    },
+    {
+      "id": "sarf-2.r05.grammar-6#11",
+      "type": "true_false",
+      "statement": { "fr": "{ar|أَنْشَطْتُ الْعُقْدَةَ} et {ar|نَشَطْتُ الْعُقْدَةَ} veulent dire la même chose." },
+      "answer": false,
+      "explain": "Non : {ar|أَنْشَطْتُ} veut dire « je l'ai dénouée » (la hamza ôte) ; {ar|نَشَطْتُ} veut dire « je l'ai nouée »."
+    },
+    {
+      "id": "sarf-2.r05.grammar-6#12",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "{0} الْعُقْدَةَ.",
+      "answers": ["أَنْشَطْتُ"],
+      "fr": "J'ai dénoué le nœud.",
+      "hint": "Un verbe de la mesure {ar|أَفْعَلَ}, tiré de {ar|نَشَطَ} (nouer).",
+      "explain": "« J'ai dénoué » : {ar|أَنْشَطْتُ}, le verbe {ar|أَنْشَطَ} avec le {ar|تُ} du « je »."
+    }
+  ]
+}

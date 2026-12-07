@@ -1,0 +1,95 @@
+{
+  "id": "sarf-2.r05.grammar-2",
+  "type": "grammar",
+  "title": "Reconnaître une lettre ajoutée",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r05.grammar-2#1",
+      "type": "tip",
+      "title": "Comment reconnaître une lettre ajoutée ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne **trois moyens** de juger qu'une lettre est ajoutée ({ar|زَائِدَةٌ})."
+        },
+        {
+          "type": "table",
+          "header": ["Le moyen", "Exemple"],
+          "rows": [
+            ["1. Elle **manque** dans le mot d'origine", "{ar|ضَارِبٌ} : l'alif manque dans {ar|ضَرَبَ}"],
+            [
+              "2. Elle **manque** dans un mot de la même famille (le professeur dit « une branche »)",
+              "{ar|كِتَابٌ} : l'alif manque dans {ar|كَتَبَ}"
+            ],
+            [
+              "3. Elle **porte un sens précis**, comme les lettres du présent",
+              "{ar|يَكْتُبُ} : le {ar|ي} dit le présent"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Dans {ar|ضَرَبَ} et {ar|كَتَبَ}, il n'y a que les trois lettres de la racine : rien n'est ajouté."
+        }
+      ]
+    },
+    { "id": "sarf-2.r05.grammar-2#2", "type": "present", "item": "w:suqut" },
+    { "id": "sarf-2.r05.grammar-2#3", "type": "present", "item": "w:far-branch" },
+    {
+      "id": "sarf-2.r05.grammar-2#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|ضَارِبٌ}, comment sait-on que l'alif est une lettre ajoutée ?" },
+      "choices": [
+        { "fr": "Il manque dans l'origine du mot, {ar|ضَرَبَ}" },
+        { "fr": "Il est écrit deux fois dans le mot" },
+        { "fr": "Il est la 1ʳᵉ lettre du mot" }
+      ],
+      "answer": 0,
+      "explain": "Le premier moyen : la lettre **tombe** dans l'origine du mot. {ar|ضَرَبَ} n'a plus l'alif : ses trois lettres sont celles de la racine."
+    },
+    {
+      "id": "sarf-2.r05.grammar-2#5",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:suqut", "w:far-branch", "w:asl"]
+    },
+    {
+      "id": "sarf-2.r05.grammar-2#6",
+      "type": "question",
+      "prompt": { "fr": "Que dit le {ar|ي} de {ar|يَكْتُبُ} ?" },
+      "choices": [ { "fr": "Le présent" }, { "fr": "Le passé" }, { "fr": "L'ordre" } ],
+      "answer": 0,
+      "explain": "Les lettres du présent ({ar|أ} {ar|ن} {ar|ي} {ar|ت}) portent un sens précis : c'est le troisième moyen de reconnaître une lettre ajoutée. Le {ar|ي} de {ar|يَكْتُبُ} dit le présent."
+    },
+    {
+      "id": "sarf-2.r05.grammar-2#7",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|ضَرَبَ}, aucune lettre n'est ajoutée : ses trois lettres sont celles de la racine." },
+      "answer": true,
+      "explain": "La racine de {ar|ضَرَبَ} est {ar|ض} {ar|ر} {ar|ب}, et ce sont ses trois lettres. C'est un verbe dépouillé."
+    },
+    {
+      "id": "sarf-2.r05.grammar-2#8",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|أَرْسَلَ}, quelle lettre est ajoutée ?" },
+      "choices": [ { "ar": "أ" }, { "ar": "ر" }, { "ar": "س" } ],
+      "answer": 0,
+      "explain": "La racine est {ar|ر} {ar|س} {ar|ل}. La hamza n'en fait pas partie : c'est la lettre ajoutée de la mesure {ar|أَفْعَلَ}."
+    },
+    {
+      "id": "sarf-2.r05.grammar-2#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "كَاتَبَ",
+      "answers": ["فَاعَلَ"],
+      "fr": "la mesure de ce verbe",
+      "harakat": true,
+      "instruction": "Écris la mesure de ce verbe.",
+      "instructionAr": "اُكْتُبْ وَزْنَ هٰذَا الْفِعْلِ.",
+      "explain": "La racine {ar|ك} {ar|ت} {ar|ب} devient {ar|ف} {ar|ع} {ar|ل}, et l'alif ajouté reste : {ar|فَاعَلَ}."
+    }
+  ]
+}

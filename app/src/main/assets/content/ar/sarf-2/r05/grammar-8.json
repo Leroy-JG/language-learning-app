@@ -1,0 +1,99 @@
+{
+  "id": "sarf-2.r05.grammar-8",
+  "type": "grammar",
+  "title": "Devenir possesseur",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r05.grammar-8#1",
+      "type": "tip",
+      "title": "Cinquième sens : devenir possesseur",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "الصَّيْرُورَةُ صَاحِبَ الشَّيْءِ: أَنْ يَصِيرَ الْفَاعِلُ صَاحِبَ شَيْءٍ هُوَ أَصْلُ الْفِعْلِ.",
+          "fr": "Devenir possesseur de quelque chose : que le sujet devienne le possesseur de ce qui est l'origine du verbe."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ici, l'origine du verbe est un **nom**. Le verbe dit que le sujet est devenu {ar|ذَا} (« pourvu de ») ce nom."
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "Ce que dit le professeur"],
+          "rows": [
+            ["{ar|أَلْبَنَتِ الشَّاةُ}", "{ar|صَارَتْ ذَاتَ لَبَنٍ} : la brebis est devenue pourvue de lait"],
+            ["{ar|أَثْمَرَ الْبُسْتَانُ}", "{ar|صَارَ ذَا ثِمَارٍ} : le verger est devenu pourvu de fruits"],
+            ["{ar|أَوْرَقَ الشَّجَرُ}", "{ar|صَارَ ذَا أَوْرَاقٍ} : l'arbre est devenu pourvu de feuilles"],
+            ["{ar|أَنْجَمَتِ السَّمَاءُ}", "{ar|صَارَتْ ذَاتَ نُجُومٍ} : le ciel est devenu pourvu d'étoiles"]
+          ]
+        }
+      ]
+    },
+    { "id": "sarf-2.r05.grammar-8#2", "type": "present", "item": "w:sayrura" },
+    { "id": "sarf-2.r05.grammar-8#3", "type": "present", "item": "w:alabana" },
+    {
+      "id": "sarf-2.r05.grammar-8#4",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|أَلْبَنَتِ الشَّاةُ} ?" },
+      "choices": [
+        { "fr": "La brebis est devenue pourvue de lait" },
+        { "fr": "La brebis a bu du lait" },
+        { "fr": "La brebis a donné du lait à quelqu'un" }
+      ],
+      "answer": 0,
+      "explain": "La glose du professeur est {ar|صَارَتْ ذَاتَ لَبَنٍ} : elle est devenue pourvue de lait. Le verbe vient du nom {ar|لَبَنٌ}."
+    },
+    { "id": "sarf-2.r05.grammar-8#5", "type": "present", "item": "w:athmara" },
+    { "id": "sarf-2.r05.grammar-8#6", "type": "present", "item": "w:awraqa" },
+    { "id": "sarf-2.r05.grammar-8#7", "type": "present", "item": "w:anjama" },
+    {
+      "id": "sarf-2.r05.grammar-8#8",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:alabana", "w:athmara", "w:awraqa", "w:anjama"]
+    },
+    {
+      "id": "sarf-2.r05.grammar-8#9",
+      "type": "fill_gap",
+      "sentence": "{0} الشَّجَرُ.",
+      "fr": "L'arbre s'est couvert de feuilles.",
+      "gaps": [ { "answers": ["أَوْرَقَ"] } ],
+      "options": ["أَوْرَقَ", "أَثْمَرَ", "أَنْجَمَ"],
+      "explain": "« Se couvrir de feuilles » : {ar|أَوْرَقَ}, de {ar|وَرَقٌ} (des feuilles)."
+    },
+    {
+      "id": "sarf-2.r05.grammar-8#10",
+      "type": "sort",
+      "categories": [ { "fr": "Devenir possesseur" }, { "fr": "Entrer dans un lieu" } ],
+      "cards": [
+        { "ar": "أَثْمَرَ", "category": 0 },
+        { "ar": "أَوْرَقَ", "category": 0 },
+        { "ar": "أَنْجَمَ", "category": 0 },
+        { "ar": "أَبْحَرَ", "category": 1 },
+        { "ar": "أَنْجَدَ", "category": 1 },
+        { "ar": "أَصْحَرَ", "category": 1 }
+      ],
+      "instruction": "Quel sens de {ar|أَفْعَلَ} ce verbe a-t-il ?",
+      "explain": "{ar|أَثْمَرَ} (des fruits), {ar|أَوْرَقَ} (des feuilles) et {ar|أَنْجَمَ} (des étoiles) : le sujet devient pourvu de ce nom. {ar|أَبْحَرَ}, {ar|أَنْجَدَ} et {ar|أَصْحَرَ} : on entre dans la mer, au Najd, dans le désert."
+    },
+    {
+      "id": "sarf-2.r05.grammar-8#11",
+      "type": "true_false",
+      "statement": { "fr": "{ar|أَثْمَرَ الْبُسْتَانُ} veut dire que le verger est devenu pourvu de fruits." },
+      "answer": true,
+      "explain": "La glose du professeur est {ar|صَارَ ذَا ثِمَارٍ}."
+    },
+    {
+      "id": "sarf-2.r05.grammar-8#12",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "{0} السَّمَاءُ.",
+      "answers": ["أَنْجَمَتِ"],
+      "fr": "Le ciel s'est couvert d'étoiles.",
+      "hint": "Un verbe de la mesure {ar|أَفْعَلَ}, tiré de {ar|نَجْمٌ} (une étoile), au féminin.",
+      "explain": "« Se couvrir d'étoiles » : {ar|أَنْجَمَتِ}, tiré de {ar|نَجْمٌ}. Ici, {ar|السَّمَاءُ} est au féminin, comme chez le professeur : {ar|أَنْجَمَتِ}."
+    }
+  ]
+}
