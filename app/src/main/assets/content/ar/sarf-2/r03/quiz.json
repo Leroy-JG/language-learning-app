@@ -1,0 +1,186 @@
+{
+  "id": "sarf-2.r03.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r03.quiz#1",
+      "type": "question",
+      "prompt": {
+        "fr": "Quel est le nom d'action régulier d'un verbe intransitif de la porte {ar|فَعَلَ}, quand il ne dit ni un son, ni un mal, ni une fuite, un refus ou une marche ?"
+      },
+      "choices": [ { "fr": "{ar|فُعُولٌ}" }, { "fr": "{ar|فَعْلٌ}" }, { "fr": "{ar|فَعَلٌ}" } ],
+      "answer": 0,
+      "explain": "C'est la règle du professeur : {ar|قَعَدَ} → {ar|قُعُودٌ}. {ar|فَعْلٌ} est pour un verbe transitif et {ar|فَعَلٌ} pour un verbe {ar|فَعِلَ} intransitif."
+    },
+    {
+      "id": "sarf-2.r03.quiz#2",
+      "type": "true_false",
+      "statement": { "fr": "Les noms d'action de {ar|نَبَحَ} et de {ar|صَرَخَ} sont sur le même modèle, {ar|فُعَالٌ}." },
+      "answer": true,
+      "explain": "{ar|نُبَاحٌ} et {ar|صُرَاخٌ} : deux sons, deux noms d'action sur {ar|فُعَالٌ}."
+    },
+    {
+      "id": "sarf-2.r03.quiz#3",
+      "type": "fill_table",
+      "columns": ["الْفِعْلُ", "الْمَصْدَرُ"],
+      "rows": [
+        { "cells": [ { "given": "قَعَدَ" }, { "answers": ["قُعُودٌ", "قُعُودًا"] } ], "fr": "s'asseoir" },
+        { "cells": [ { "given": "بَكَى" }, { "answers": ["بُكَاءٌ", "بُكَاءً"] } ], "fr": "pleurer" },
+        { "cells": [ { "given": "ضَرَبَ" }, { "answers": ["ضَرْبٌ", "ضَرْبًا"] } ], "fr": "frapper" },
+        { "cells": [ { "given": "رَحَلَ" }, { "answers": ["رَحِيلٌ", "رَحِيلًا"] } ], "fr": "partir" }
+      ],
+      "harakat": true,
+      "hint": "Écris le nom d'action donné par le professeur.",
+      "instruction": "Écris le nom d'action de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|قُعُودٌ} (la règle), {ar|بُكَاءٌ} (un son), {ar|ضَرْبٌ} (un verbe transitif), {ar|رَحِيلٌ} (la marche)."
+    },
+    {
+      "id": "sarf-2.r03.quiz#4",
+      "type": "spot",
+      "instruction": "Touche le nom d'action d'un verbe de fuite.",
+      "words": ["فِرَارٌ", "بُكَاءٌ", "مَصِيرٌ", "ضَرْبَةٌ"],
+      "answers": [0],
+      "fr": "la fuite, les pleurs, le sort final, un coup",
+      "explain": "{ar|فِرَارٌ} est le nom d'action de {ar|فَرَّ}, un verbe de fuite."
+    },
+    {
+      "id": "sarf-2.r03.quiz#5",
+      "type": "question",
+      "prompt": { "fr": "Que dit le nom d'unité sur la mesure {ar|فَعْلَةٌ} ?" },
+      "choices": [ { "fr": "une seule fois" }, { "fr": "la manière dont on fait l'action" }, { "fr": "le lieu de l'action" } ],
+      "answer": 0,
+      "explain": "{ar|جَلْسَةٌ}, {ar|ضَرْبَةٌ} : une fois. La manière, c'est le nom de manière, sur {ar|فِعْلَةٌ}."
+    },
+    {
+      "id": "sarf-2.r03.quiz#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "شَرِبَ",
+      "answers": ["شَرْبَةٌ", "شَرْبَةً"],
+      "fr": "une gorgée (nom d'unité)",
+      "harakat": true,
+      "instruction": "Écris le nom d'unité de ce verbe.",
+      "instructionAr": "اُكْتُبِ اسْمَ الْمَرَّةِ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Sur la mesure {ar|فَعْلَةٌ} : {ar|شَرْبَةٌ}, l'exemple du professeur."
+    },
+    {
+      "id": "sarf-2.r03.quiz#7",
+      "type": "true_false",
+      "statement": { "fr": "Le nom de manière du verbe {ar|جَلَسَ} est {ar|جِلْسَةٌ}, avec une kasra sur la 1ʳᵉ lettre." },
+      "answer": true,
+      "explain": "{ar|جَلَسَ زَيْدٌ جِلْسَةَ الْمَلِكِ} : l'exemple du professeur."
+    },
+    {
+      "id": "sarf-2.r03.quiz#8",
+      "type": "question",
+      "prompt": { "fr": "Quelle voyelle de la {ar|عَيْنُ} du présent donne un nom d'action à mīm sur {ar|مَفْعِلٌ} ?" },
+      "choices": [ { "fr": "une kasra" }, { "fr": "une damma" }, { "fr": "une fatha" } ],
+      "answer": 0,
+      "explain": "Une damma ou une fatha donnent {ar|مَفْعَلٌ} ; une kasra donne {ar|مَفْعِلٌ}."
+    },
+    {
+      "id": "sarf-2.r03.quiz#9",
+      "type": "fill_table",
+      "columns": ["الْفِعْلُ", "الْمُضَارِعُ", "الْمَصْدَرُ الْمِيمِيُّ"],
+      "rows": [
+        {
+          "cells": [ { "given": "تَابَ" }, { "given": "يَتُوبُ" }, { "answers": ["مَتَابٌ", "مَتَابًا"] } ],
+          "fr": "se repentir"
+        },
+        {
+          "cells": [ { "given": "رَجَعَ" }, { "given": "يَرْجِعُ" }, { "answers": ["مَرْجِعٌ", "مَرْجِعًا"] } ],
+          "fr": "revenir"
+        },
+        {
+          "cells": [ { "given": "زَادَ" }, { "given": "يَزِيدُ" }, { "answers": ["مَزِيدٌ", "مَزِيدًا"] } ],
+          "fr": "ajouter"
+        },
+        {
+          "cells": [ { "given": "نَامَ" }, { "given": "يَنَامُ" }, { "answers": ["مَنَامٌ", "مَنَامًا"] } ],
+          "fr": "dormir"
+        }
+      ],
+      "harakat": true,
+      "hint": "Regarde la voyelle de la {ar|عَيْنُ} du présent, puis écris le nom d'action à mīm.",
+      "instruction": "Écris le nom d'action à mīm de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ الْمِيمِيَّ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|يَتُوبُ} (damma) → {ar|مَتَابٌ} ; {ar|يَرْجِعُ} (kasra) → {ar|مَرْجِعٌ} ; {ar|يَزِيدُ} (kasra) → {ar|مَزِيدٌ} ; {ar|يَنَامُ} (fatha) → {ar|مَنَامٌ}."
+    },
+    {
+      "id": "sarf-2.r03.quiz#10",
+      "type": "question",
+      "prompt": { "fr": "Quelle forme prend le nom d'action à mīm d'un verbe de plus de trois lettres ?" },
+      "choices": [
+        { "fr": "celle du participe passif" },
+        { "fr": "celle du participe actif" },
+        { "fr": "celle du nom d'unité" }
+      ],
+      "answer": 0,
+      "explain": "{ar|كَاتَبَ} → {ar|مُكَاتَبٌ}, {ar|اِنْقَلَبَ} → {ar|مُنْقَلَبٌ} : la forme du participe passif."
+    },
+    {
+      "id": "sarf-2.r03.quiz#11",
+      "type": "spot",
+      "instruction": "Touche le nom d'action à mīm du verset.",
+      "instructionAr": "عَيِّنِ الْمَصْدَرَ الْمِيمِيَّ فِي الْآيَةِ.",
+      "words": ["يَتُوبُ", "إِلَى", "اللَّهِ", "مَتَابًا"],
+      "answers": [3],
+      "fr": "il se repent, vers, Allah, le repentir",
+      "explain": "{ar|مَتَابًا} est le nom d'action à mīm de {ar|تَابَ} (Coran 25:71)."
+    },
+    {
+      "id": "sarf-2.r03.quiz#12",
+      "type": "typing",
+      "ask": "question",
+      "question": "فَهِمَ",
+      "answers": ["فَهْمٌ", "فَهْمًا"],
+      "fr": "comprendre (nom d'action d'un verbe transitif, sur le modèle {ar|فَعْلٌ})",
+      "harakat": true,
+      "instruction": "Écris le nom d'action de ce verbe, sur la mesure {ar|فَعْلٌ}.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ عَلَى وَزْنِ فَعْلٍ.",
+      "explain": "{ar|فَهِمَ} est transitif : son nom d'action est {ar|فَهْمٌ}, et non {ar|فَهَمٌ}."
+    },
+    {
+      "id": "sarf-2.r03.quiz#13",
+      "type": "sort",
+      "categories": [ { "fr": "modèle {ar|فُعُولٌ}" }, { "fr": "modèle {ar|فُعَالٌ}" }, { "fr": "modèle {ar|فِعَالٌ}" } ],
+      "cards": [
+        { "ar": "قُعُودٌ", "category": 0 },
+        { "ar": "بُكُورٌ", "category": 0 },
+        { "ar": "صُرَاخٌ", "category": 1 },
+        { "ar": "سُعَالٌ", "category": 1 },
+        { "ar": "فِرَارٌ", "category": 2 },
+        { "ar": "شِرَادٌ", "category": 2 }
+      ],
+      "instruction": "Range chaque nom d'action selon son modèle.",
+      "explain": "{ar|قُعُودٌ} et {ar|بُكُورٌ} : la règle. {ar|صُرَاخٌ} (un son) et {ar|سُعَالٌ} (un mal) : {ar|فُعَالٌ}. {ar|فِرَارٌ} et {ar|شِرَادٌ} : la fuite, {ar|فِعَالٌ}."
+    },
+    {
+      "id": "sarf-2.r03.quiz#14",
+      "type": "order",
+      "fr": "Le chien a bel et bien aboyé.",
+      "answers": [
+        ["نَبَحَ", "الْكَلْبُ", "نُبَاحًا"],
+        ["الْكَلْبُ", "نَبَحَ", "نُبَاحًا"],
+        ["نَبَحَ", "نُبَاحًا", "الْكَلْبُ"]
+      ],
+      "punctuation": ".",
+      "explain": "{ar|نَبَحَ الْكَلْبُ نُبَاحًا} est l'exemple du professeur."
+    },
+    {
+      "id": "sarf-2.r03.quiz#15",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "إِلَى رَبِّكَ يَوْمَئِذٍ {0}",
+      "answers": ["الْمَسَاقُ"],
+      "fr": "C'est vers ton Seigneur, ce jour-là, que tu seras conduit.",
+      "harakat": true,
+      "hint": "Le nom d'action à mīm de {ar|سَاقَ}, avec l'article.",
+      "explain": "{ar|الْمَسَاقُ} : le nom d'action à mīm de {ar|سَاقَ} (présent {ar|يَسُوقُ}, une damma), au nominatif (Coran 75:30)."
+    }
+  ]
+}

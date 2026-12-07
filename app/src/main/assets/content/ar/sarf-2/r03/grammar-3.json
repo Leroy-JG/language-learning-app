@@ -1,0 +1,143 @@
+{
+  "id": "sarf-2.r03.grammar-3",
+  "type": "grammar",
+  "title": "La fuite, le refus, la marche",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r03.grammar-3#1",
+      "type": "tip",
+      "title": "Fuir, refuser : {ar|فِعَالٌ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Troisième et quatrième exceptions du professeur : un verbe de **fuite** ({ar|مَا دَلَّ عَلَى الْفِرَارِ}) et un verbe de **refus** ({ar|مَا دَلَّ عَلَى الِامْتِنَاعِ}) prennent {ar|فِعَالٌ} : une kasra sur la 1ʳᵉ lettre, un alif long."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Le nom d'action", "Idée"],
+          "rows": [
+            ["{ar|شَرَدَ} (le cheval : s'échapper)", "{ar|شِرَادٌ}", "la fuite"],
+            ["{ar|فَرَّ} (fuir)", "{ar|فِرَارٌ}", "la fuite"],
+            ["{ar|أَبَقَ} (l'esclave : s'enfuir)", "{ar|إِبَاقٌ}", "la fuite"],
+            ["{ar|أَبَى} (refuser)", "{ar|إِبَاءٌ}", "le refus"],
+            ["{ar|نَفَرَ} (se dérober, s'enfuir)", "{ar|نِفَارٌ}", "le refus"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Le PDF écrit {ar|أَبَا} avec un alif : c'est une faute de frappe. Le verbe est {ar|أَبَى}, avec un {ar|ى} final, comme au tome 3."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r03.grammar-3#2",
+      "type": "tip",
+      "title": "Marcher, partir : {ar|فَعِيلٌ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cinquième exception : un verbe de **marche** ({ar|مَا دَلَّ عَلَى سَيْرٍ}) prend {ar|فَعِيلٌ}."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Le nom d'action", "Idée"],
+          "rows": [
+            ["{ar|رَحَلَ} (partir)", "{ar|رَحِيلٌ}", "le départ"],
+            ["{ar|دَبَّ} (avancer tout doucement)", "{ar|دَبِيبٌ}", "la marche lente"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur donne aussi {ar|زَمَلَ الْبَعِيرُ زَمِيلًا} (le chameau). Ce verbe n'est pas repris dans les exercices."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "En plus du professeur : ce sont des listes de sens, pas une règle qui s'applique à tout verbe de marche. Le nom d'action de {ar|مَشَى}, par exemple, est {ar|مَشْيٌ}. On apprend ces noms avec leur verbe."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r03.grammar-3#3",
+      "type": "question",
+      "prompt": { "fr": "Quel nom d'action désigne un départ ?" },
+      "choices": [ { "ar": "رَحِيلٌ" }, { "ar": "فِرَارٌ" }, { "ar": "بُكَاءٌ" } ],
+      "answer": 0,
+      "explain": "{ar|رَحِيلٌ} (de {ar|رَحَلَ}) : le départ. {ar|فِرَارٌ} est la fuite et {ar|بُكَاءٌ} les pleurs."
+    },
+    {
+      "id": "sarf-2.r03.grammar-3#4",
+      "type": "true_false",
+      "statement": { "fr": "Selon le professeur, le nom d'action de {ar|فَرَّ} (fuir) est {ar|فِرَارٌ}." },
+      "answer": true,
+      "explain": "C'est son exemple : {ar|فَرَّ فِرَارًا}, sur le modèle {ar|فِعَالٌ}."
+    },
+    {
+      "id": "sarf-2.r03.grammar-3#5",
+      "type": "spot",
+      "instruction": "Touche le nom d'action d'un verbe de fuite.",
+      "words": ["رَحِيلٌ", "نُبَاحٌ", "فِرَارٌ", "بُكُورٌ"],
+      "answers": [2],
+      "fr": "le départ, l'aboiement, la fuite, le fait de partir tôt",
+      "explain": "{ar|فِرَارٌ} est le nom d'action de {ar|فَرَّ}. {ar|رَحِيلٌ} dit le départ, {ar|نُبَاحٌ} l'aboiement et {ar|بُكُورٌ} le fait de partir tôt."
+    },
+    {
+      "id": "sarf-2.r03.grammar-3#6",
+      "type": "sort",
+      "categories": [ { "fr": "un son" }, { "fr": "la fuite ou le refus" }, { "fr": "la marche ou le départ" } ],
+      "cards": [
+        { "ar": "نَبَحَ", "category": 0 },
+        { "ar": "صَهَلَ", "category": 0 },
+        { "ar": "فَرَّ", "category": 1 },
+        { "ar": "أَبَى", "category": 1 },
+        { "ar": "رَحَلَ", "category": 2 },
+        { "ar": "دَبَّ", "category": 2 }
+      ],
+      "instruction": "Range chaque verbe selon l'idée qu'il dit.",
+      "explain": "Les sons : {ar|نُبَاحٌ}, {ar|صَهِيلٌ}. La fuite et le refus : {ar|فِرَارٌ}, {ar|إِبَاءٌ}. La marche : {ar|رَحِيلٌ}, {ar|دَبِيبٌ}."
+    },
+    {
+      "id": "sarf-2.r03.grammar-3#7",
+      "type": "fill_table",
+      "columns": ["الْفِعْلُ", "الْمَصْدَرُ"],
+      "rows": [
+        { "cells": [ { "given": "فَرَّ" }, { "answers": ["فِرَارٌ", "فِرَارًا"] } ], "fr": "fuir" },
+        { "cells": [ { "given": "أَبَى" }, { "answers": ["إِبَاءٌ", "إِبَاءً"] } ], "fr": "refuser" },
+        { "cells": [ { "given": "رَحَلَ" }, { "answers": ["رَحِيلٌ", "رَحِيلًا"] } ], "fr": "partir" }
+      ],
+      "harakat": true,
+      "hint": "Écris le nom d'action donné par le professeur.",
+      "instruction": "Écris le nom d'action de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|فِرَارٌ} et {ar|إِبَاءٌ} sont sur {ar|فِعَالٌ} (la fuite, le refus) ; {ar|رَحِيلٌ} est sur {ar|فَعِيلٌ} (la marche)."
+    },
+    {
+      "id": "sarf-2.r03.grammar-3#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "فَرَّ",
+      "answers": ["فِرَارٌ", "فِرَارًا"],
+      "fr": "fuir (nom d'action sur le modèle {ar|فِعَالٌ})",
+      "harakat": true,
+      "instruction": "Écris le nom d'action de ce verbe, de la mesure {ar|فِعَالٌ}.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ عَلَى وَزْنِ فِعَالٍ.",
+      "explain": "{ar|فَرَّ} est un verbe de fuite : {ar|فِرَارٌ}."
+    },
+    {
+      "id": "sarf-2.r03.grammar-3#9",
+      "type": "order",
+      "fr": "Le voleur a bel et bien fui.",
+      "answers": [
+        ["فَرَّ", "السَّارِقُ", "فِرَارًا"],
+        ["السَّارِقُ", "فَرَّ", "فِرَارًا"],
+        ["فَرَّ", "فِرَارًا", "السَّارِقُ"]
+      ],
+      "punctuation": ".",
+      "explain": "Le nom d'action à l'accusatif, {ar|فِرَارًا}, renforce le verbe {ar|فَرَّ}."
+    }
+  ]
+}

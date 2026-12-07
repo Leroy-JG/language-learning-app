@@ -1,0 +1,123 @@
+{
+  "id": "sarf-2.r03.grammar-8",
+  "type": "grammar",
+  "title": "Au-delà de trois lettres",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r03.grammar-8#1",
+      "type": "tip",
+      "title": "Un verbe de plus de trois lettres",
+      "blocks": [
+        {
+          "type": "resume",
+          "ar": "هُوَ عَلَى وَزْنِ اسْمِ الْمَفْعُولِ.",
+          "fr": "Le nom d'action à mīm d'un verbe qui n'est pas de trois lettres est sur la forme du participe passif. ({ar|صِيَاغَتُهُ مِنْ غَيْرِ الْفِعْلِ الثُّلَاثِيِّ} : « sa formation à partir d'un verbe qui n'est pas de trois lettres »)."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Son participe passif", "Le nom d'action à mīm"],
+          "rows": [
+            ["{ar|كَاتَبَ}", "{ar|مُكَاتَبٌ}", "{ar|مُكَاتَبٌ}"],
+            ["{ar|اِسْتَحْسَنَ}", "{ar|مُسْتَحْسَنٌ}", "{ar|مُسْتَحْسَنٌ}"],
+            ["{ar|اِنْقَلَبَ}", "{ar|مُنْقَلَبٌ}", "{ar|مُنْقَلَبٌ}"],
+            ["{ar|مَزَّقَ}", "{ar|مُمَزَّقٌ}", "{ar|مُمَزَّقٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur ne traduit pas ces noms : ce qui compte, c'est la forme. Le sens se lit dans la phrase, car la même forme peut être un participe passif, un nom d'action à mīm ou un nom de lieu et de temps (tome 3 et tome 4)."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Les verbes de trois lettres, eux, suivent la règle du présent (damma ou fatha → {ar|مَفْعَلٌ}, kasra → {ar|مَفْعِلٌ}) : leur nom commence par {ar|مَ}, jamais par {ar|مُ}."
+        }
+      ]
+    },
+    { "id": "sarf-2.r03.grammar-8#2", "type": "present", "item": "w:mazzaqa" },
+    {
+      "id": "sarf-2.r03.grammar-8#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle forme prend le nom d'action à mīm d'un verbe de plus de trois lettres ?" },
+      "choices": [
+        { "fr": "celle du participe passif" },
+        { "fr": "celle du participe actif" },
+        { "fr": "celle du nom d'unité" }
+      ],
+      "answer": 0,
+      "explain": "C'est la règle du professeur : {ar|هُوَ عَلَى وَزْنِ اسْمِ الْمَفْعُولِ}."
+    },
+    {
+      "id": "sarf-2.r03.grammar-8#4",
+      "type": "fill_table",
+      "columns": ["الْفِعْلُ", "الْمَصْدَرُ الْمِيمِيُّ"],
+      "rows": [
+        {
+          "cells": [ { "given": "كَاتَبَ" }, { "answers": ["مُكَاتَبٌ", "مُكَاتَبًا"] } ],
+          "fr": "correspondre avec quelqu'un"
+        },
+        {
+          "cells": [ { "given": "اِنْقَلَبَ" }, { "answers": ["مُنْقَلَبٌ", "مُنْقَلَبًا"] } ],
+          "fr": "se retourner"
+        },
+        { "cells": [ { "given": "مَزَّقَ" }, { "answers": ["مُمَزَّقٌ", "مُمَزَّقًا"] } ], "fr": "déchirer" },
+        {
+          "cells": [ { "given": "اِسْتَحْسَنَ" }, { "answers": ["مُسْتَحْسَنٌ", "مُسْتَحْسَنًا"] } ],
+          "fr": "trouver bien"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris la forme du participe passif.",
+      "instruction": "Écris le nom d'action à mīm de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ الْمِيمِيَّ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Ce sont les quatre exemples du professeur : la forme du participe passif."
+    },
+    {
+      "id": "sarf-2.r03.grammar-8#5",
+      "type": "spot",
+      "instruction": "Touche le nom d'action à mīm d'un verbe de plus de trois lettres.",
+      "instructionAr": "عَيِّنِ الْمَصْدَرَ الْمِيمِيَّ مِنْ غَيْرِ الْفِعْلِ الثُّلَاثِيِّ.",
+      "words": ["مُنْقَلَبٌ", "مَقْعَدٌ", "مَمَاتٌ"],
+      "answers": [0],
+      "fr": "le retournement, le siège, la mort",
+      "explain": "{ar|مُنْقَلَبٌ} (de {ar|اِنْقَلَبَ}) commence par {ar|مُ}. {ar|مَقْعَدٌ} et {ar|مَمَاتٌ} viennent de verbes de trois lettres."
+    },
+    {
+      "id": "sarf-2.r03.grammar-8#6",
+      "type": "sort",
+      "categories": [ { "fr": "un verbe de trois lettres" }, { "fr": "un verbe de plus de trois lettres" } ],
+      "cards": [
+        { "ar": "مَقْعَدٌ", "category": 0 },
+        { "ar": "مَمَاتٌ", "category": 0 },
+        { "ar": "مَصِيرٌ", "category": 0 },
+        { "ar": "مُكَاتَبٌ", "category": 1 },
+        { "ar": "مُنْقَلَبٌ", "category": 1 },
+        { "ar": "مُمَزَّقٌ", "category": 1 }
+      ],
+      "instruction": "Range chaque nom d'action à mīm selon son verbe.",
+      "explain": "Un verbe de trois lettres donne {ar|مَ} ({ar|مَقْعَدٌ}, {ar|مَمَاتٌ}, {ar|مَصِيرٌ}) ; un verbe plus long donne la forme du participe passif, en {ar|مُ} ({ar|مُكَاتَبٌ}, {ar|مُنْقَلَبٌ}, {ar|مُمَزَّقٌ})."
+    },
+    {
+      "id": "sarf-2.r03.grammar-8#7",
+      "type": "true_false",
+      "statement": { "fr": "Le nom d'action à mīm de {ar|مَزَّقَ} est {ar|مُمَزَّقٌ}, sur la forme du participe passif." },
+      "answer": true,
+      "explain": "C'est l'exemple du professeur."
+    },
+    {
+      "id": "sarf-2.r03.grammar-8#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِنْقَلَبَ",
+      "answers": ["مُنْقَلَبٌ", "مُنْقَلَبًا"],
+      "fr": "le retournement, le sort (nom d'action à mīm)",
+      "harakat": true,
+      "instruction": "Écris le nom d'action à mīm de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ الْمِيمِيَّ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|اِنْقَلَبَ} a plus de trois lettres : la forme du participe passif, {ar|مُنْقَلَبٌ}."
+    }
+  ]
+}

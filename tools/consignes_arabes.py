@@ -254,6 +254,13 @@ CONSIGNES = {
     "Précision de la chose ou précision du rapport ?": "أَهٰذَا تَمْيِيزُ الذَّاتِ أَمْ تَمْيِيزُ النِّسْبَةِ؟",
     "Un nombre, une capacité ou un poids ?": "أَعَدَدٌ أَمْ مَكِيلٌ أَمْ مَوْزُونٌ؟",
     "Écris le nom d'action de ce verbe, sur la mesure {ar|فُعْلٌ}.": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ عَلَى وَزْنِ فُعْلٍ.",
+    # ---- cours bonus sarf-2, « Révision 3 » : les noms d'action du verbe de trois lettres (même tournure que « sur la mesure {ar|فُعْلٌ} »)
+    "Écris le nom d'action de ce verbe, sur la mesure {ar|فُعُولٌ}.": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ عَلَى وَزْنِ فُعُولٍ.",
+    "Écris le nom d'action de ce verbe, sur la mesure {ar|فُعَالٌ}.": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ عَلَى وَزْنِ فُعَالٍ.",
+    "Écris le nom d'action de ce verbe, sur la mesure {ar|فَعْلٌ}.": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ عَلَى وَزْنِ فَعْلٍ.",
+    "Écris le nom d'action de ce verbe, sur la mesure {ar|فَعَلٌ}.": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ عَلَى وَزْنِ فَعَلٍ.",
+    "Touche le nom d'action à mīm du verset.": "عَيِّنِ الْمَصْدَرَ الْمِيمِيَّ فِي الْآيَةِ.",
+    "Touche le nom d'action à mīm d'un verbe de plus de trois lettres.": "عَيِّنِ الْمَصْدَرَ الْمِيمِيَّ مِنْ غَيْرِ الْفِعْلِ الثُّلَاثِيِّ.",
     # ---- tome 4, chapitre 14 (palier 7) : l'état (formules du livre : « عَيِّنِ الْحَالَ وَصَاحِبَهَا », « عَيِّنِ الْجُمْلَةَ الْحَالِيَّةَ »)
     "Touche l'état.": "عَيِّنِ الْحَالَ.",
     "Touche les deux états.": "عَيِّنِ الْحَالَيْنِ.",

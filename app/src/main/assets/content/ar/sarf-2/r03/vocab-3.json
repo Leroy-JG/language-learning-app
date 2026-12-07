@@ -1,0 +1,52 @@
+{
+  "id": "sarf-2.r03.vocab-3",
+  "type": "vocabulary",
+  "title": "La mort, le sort, le repentir",
+  "icon": "books",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r03.vocab-3#1",
+      "type": "tip",
+      "title": "Trois mots de plus",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Trois noms d'action à mīm du professeur. On a déjà vu {ar|مَزَّقَ} (déchirer), {ar|مَرْجِعٌ} (un lieu de retour) et {ar|مَزِيدٌ} (un supplément)."
+        }
+      ]
+    },
+    { "id": "sarf-2.r03.vocab-3#2", "type": "present", "item": "w:mamat" },
+    { "id": "sarf-2.r03.vocab-3#3", "type": "present", "item": "w:masir" },
+    {
+      "id": "sarf-2.r03.vocab-3#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:mamat",
+      "distractors": ["w:masir", "w:marji", "w:mazid"],
+      "explain": "{ar|مَمَاتٌ} : la mort. {ar|مَصِيرٌ} : le sort final ; {ar|مَرْجِعٌ} : un lieu de retour ; {ar|مَزِيدٌ} : un supplément."
+    },
+    { "id": "sarf-2.r03.vocab-3#5", "type": "present", "item": "w:mataab" },
+    {
+      "id": "sarf-2.r03.vocab-3#6",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:masir",
+      "distractors": ["w:mamat", "w:marji", "w:mataab"],
+      "explain": "{ar|مَصِيرٌ} : le sort final, la destination. {ar|مَمَاتٌ} : la mort ; {ar|مَرْجِعٌ} : un lieu de retour ; {ar|مَتَابٌ} : le repentir."
+    },
+    {
+      "id": "sarf-2.r03.vocab-3#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:mamat", "w:masir", "w:mataab", "w:mazzaqa"]
+    },
+    { "id": "sarf-2.r03.vocab-3#8", "type": "typing", "ask": "fr", "item": "w:mazzaqa" },
+    {
+      "id": "sarf-2.r03.vocab-3#9",
+      "type": "memory",
+      "mode": "ar-fr",
+      "items": ["w:mamat", "w:masir", "w:mataab", "w:mazzaqa", "w:marji", "w:mazid"]
+    }
+  ]
+}

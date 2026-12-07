@@ -1,0 +1,117 @@
+{
+  "id": "sarf-2.r03.revue-1",
+  "type": "review",
+  "title": "Un verbe, son nom d'action",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r03.revue-1#1",
+      "type": "tip",
+      "title": "Le nom d'action du verbe de trois lettres",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "مَصْدَرُ الْفِعْلِ الثُّلَاثِيِّ",
+          "fr": "Le nom d'action du verbe de trois lettres."
+        },
+        {
+          "type": "paragraph",
+          "text": "Au chapitre 1, le professeur a donné le nom d'action de deux portes du verbe de trois lettres. Aujourd'hui il donne celui de la troisième, la porte {ar|فَعَلَ} (une fatha sur chaque lettre du passé), puis le nom d'unité, le nom de manière et le nom d'action à mīm."
+        },
+        {
+          "type": "table",
+          "header": ["La porte", "Son nom d'action (le plus souvent)", "Exemple"],
+          "rows": [
+            [
+              "{ar|فَعُلَ} (une qualité qui dure)",
+              "{ar|فُعُولَةٌ} ou {ar|فَعَالَةٌ}",
+              "{ar|سَهُلَ} → {ar|سُهُولَةٌ}, {ar|فَصُحَ} → {ar|فَصَاحَةٌ}"
+            ],
+            [
+              "{ar|فَعِلَ} (un état), quand il est intransitif",
+              "{ar|فَعَلٌ}",
+              "{ar|فَرِحَ} → {ar|فَرَحٌ}, {ar|عَطِشَ} → {ar|عَطَشٌ}"
+            ],
+            ["{ar|فَعَلَ}", "à découvrir dans ce chapitre", "{ar|قَعَدَ}, {ar|ضَرَبَ}…"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Un verbe peut avoir plusieurs noms d'action. Dans tout le chapitre, on cherche celui que la règle du professeur prévoit : son {ar|مَصْدَرٌ قِيَاسِيٌّ}."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r03.revue-1#2",
+      "type": "fill_table",
+      "columns": ["الْفِعْلُ", "الْمَصْدَرُ"],
+      "rows": [
+        { "cells": [ { "given": "صَعُبَ" }, { "answers": ["صُعُوبَةٌ", "صُعُوبَةً"] } ], "fr": "être difficile" },
+        { "cells": [ { "given": "عَطِشَ" }, { "answers": ["عَطَشٌ", "عَطَشًا"] } ], "fr": "avoir soif" },
+        { "cells": [ { "given": "فَصُحَ" }, { "answers": ["فَصَاحَةٌ", "فَصَاحَةً"] } ], "fr": "être éloquent" },
+        { "cells": [ { "given": "شَبِعَ" }, { "answers": ["شَبَعٌ", "شَبَعًا"] } ], "fr": "être rassasié" }
+      ],
+      "harakat": true,
+      "hint": "Écris le nom d'action de chaque verbe.",
+      "instruction": "Écris le nom d'action de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Ce sont les noms d'action du chapitre 1 : {ar|صُعُوبَةٌ} (modèle {ar|فُعُولَةٌ}), {ar|فَصَاحَةٌ} (modèle {ar|فَعَالَةٌ}), {ar|عَطَشٌ} et {ar|شَبَعٌ} (modèle {ar|فَعَلٌ})."
+    },
+    {
+      "id": "sarf-2.r03.revue-1#3",
+      "type": "true_false",
+      "statement": { "fr": "Le nom d'action d'un verbe de la porte {ar|فَعُلَ} est le plus souvent sur le modèle {ar|فَعَلٌ}." },
+      "answer": false,
+      "explain": "Faux : c'est {ar|فُعُولَةٌ} ou {ar|فَعَالَةٌ} ({ar|سُهُولَةٌ}, {ar|فَصَاحَةٌ}). Le modèle {ar|فَعَلٌ} est celui d'un verbe {ar|فَعِلَ} intransitif : {ar|فَرَحٌ}, {ar|تَعَبٌ}."
+    },
+    {
+      "id": "sarf-2.r03.revue-1#4",
+      "type": "sort",
+      "categories": [ { "fr": "damma (une qualité qui dure)" }, { "fr": "kasra (un état)" } ],
+      "cards": [
+        { "ar": "سَهُلَ", "category": 0 },
+        { "ar": "صَعُبَ", "category": 0 },
+        { "ar": "عَطِشَ", "category": 1 },
+        { "ar": "تَعِبَ", "category": 1 }
+      ],
+      "instruction": "Range chaque verbe selon la voyelle de la 2ᵉ lettre de son passé.",
+      "explain": "{ar|سَهُلَ} et {ar|صَعُبَ} sont de la porte {ar|فَعُلَ} (damma) ; {ar|عَطِشَ} et {ar|تَعِبَ} sont de la porte {ar|فَعِلَ} (kasra)."
+    },
+    {
+      "id": "sarf-2.r03.revue-1#5",
+      "type": "question",
+      "prompt": {
+        "fr": "Lequel de ces verbes est de la porte {ar|فَعَلَ} (une fatha sur chacune des trois lettres du passé) ?"
+      },
+      "choices": [ { "ar": "كَتَبَ" }, { "ar": "كَرُمَ" }, { "ar": "فَرِحَ" } ],
+      "answer": 0,
+      "explain": "{ar|كَتَبَ} a une fatha sur chaque lettre. {ar|كَرُمَ} est de la porte {ar|فَعُلَ} (damma) et {ar|فَرِحَ} de la porte {ar|فَعِلَ} (kasra)."
+    },
+    {
+      "id": "sarf-2.r03.revue-1#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "فَرِحَ",
+      "answers": ["فَرَحٌ", "فَرَحًا"],
+      "fr": "être content (nom d'action sur le modèle {ar|فَعَلٌ})",
+      "harakat": true,
+      "instruction": "Écris le nom d'action de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|فَرِحَ} est de la porte {ar|فَعِلَ} et intransitif : son nom d'action est sur {ar|فَعَلٌ}, {ar|فَرَحٌ}."
+    },
+    {
+      "id": "sarf-2.r03.revue-1#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "فَصُحَ",
+      "answers": ["فَصَاحَةٌ", "فَصَاحَةً"],
+      "fr": "être éloquent (nom d'action sur le modèle {ar|فَعَالَةٌ})",
+      "harakat": true,
+      "instruction": "Écris le nom d'action de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|فَصُحَ} est de la porte {ar|فَعُلَ} : son nom d'action est {ar|فَصَاحَةٌ}, sur {ar|فَعَالَةٌ}."
+    }
+  ]
+}

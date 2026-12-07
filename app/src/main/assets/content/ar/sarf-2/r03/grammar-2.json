@@ -1,0 +1,137 @@
+{
+  "id": "sarf-2.r03.grammar-2",
+  "type": "grammar",
+  "title": "Les sons et les maux du corps",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r03.grammar-2#1",
+      "type": "tip",
+      "title": "Un son : {ar|فُعَالٌ} ou {ar|فَعِيلٌ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Première exception du professeur : un verbe qui dit **un son** ({ar|مَا دَلَّ عَلَى صَوْتٍ}) prend {ar|فُعَالٌ} ou {ar|فَعِيلٌ}."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Le nom d'action", "Modèle"],
+          "rows": [
+            ["{ar|بَكَى} (pleurer)", "{ar|بُكَاءٌ}", "{ar|فُعَالٌ}"],
+            ["{ar|نَبَحَ} (aboyer)", "{ar|نُبَاحٌ}", "{ar|فُعَالٌ}"],
+            ["{ar|نَهَقَ} (braire)", "{ar|نُهَاقٌ}", "{ar|فُعَالٌ}"],
+            ["{ar|صَرَخَ} (crier)", "{ar|صُرَاخٌ}", "{ar|فُعَالٌ}"],
+            ["{ar|أَزَّ} (la marmite : bouillonner avec un bruit)", "{ar|أَزِيزٌ}", "{ar|فَعِيلٌ}"],
+            ["{ar|أَنَّ} (gémir de douleur)", "{ar|أَنِينٌ}", "{ar|فَعِيلٌ}"],
+            ["{ar|رَنَّ} (le téléphone : sonner)", "{ar|رَنِينٌ}", "{ar|فَعِيلٌ}"],
+            ["{ar|صَهَلَ} (le cheval : hennir)", "{ar|صَهِيلٌ}", "{ar|فَعِيلٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Le PDF écrit {ar|بَكَا} avec un alif : c'est une faute de frappe. Le verbe est {ar|بَكَى}, avec un {ar|ى} final (son présent est {ar|يَبْكِي})."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Les exemples du professeur suivent l'un ou l'autre modèle, pas les deux à la fois. Un même cri peut avoir un autre nom d'action en arabe (par exemple {ar|نَهِيقٌ} pour {ar|نَهَقَ}) : on retient ici ceux du professeur."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r03.grammar-2#2",
+      "type": "tip",
+      "title": "Un mal du corps : {ar|فُعَالٌ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Deuxième exception : un verbe qui dit **une maladie ou un mal** ({ar|مَا دَلَّ عَلَى دَاءٍ}) prend {ar|فُعَالٌ}."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Le nom d'action", "Sens"],
+          "rows": [
+            ["{ar|عَطَسَ}", "{ar|عُطَاسٌ}", "l'éternuement"],
+            ["{ar|زُكِمَ}", "{ar|زُكَامٌ}", "le rhume"],
+            ["{ar|سَعَلَ}", "{ar|سُعَالٌ}", "la toux"],
+            ["{ar|صُدِعَ}", "{ar|صُدَاعٌ}", "le mal de tête"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|زُكِمَ} et {ar|صُدِعَ} sont ici au passif : on dit « il a un rhume », « il a mal à la tête » sans dire qui en est la cause. Le professeur les donne ainsi."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r03.grammar-2#3",
+      "type": "spot",
+      "instruction": "Touche le verbe qui dit un son.",
+      "words": ["نَبَحَ", "كَتَبَ", "ذَهَبَ", "جَلَسَ"],
+      "answers": [0],
+      "fr": "il a aboyé, il a écrit, il est allé, il s'est assis",
+      "explain": "{ar|نَبَحَ} dit un son : l'aboiement. Son nom d'action est {ar|نُبَاحٌ}."
+    },
+    {
+      "id": "sarf-2.r03.grammar-2#4",
+      "type": "true_false",
+      "statement": { "fr": "Selon le professeur, le nom d'action de {ar|سَعَلَ} (tousser) est sur le modèle {ar|فُعَالٌ}." },
+      "answer": true,
+      "explain": "Un mal du corps : {ar|سَعَلَ سُعَالًا}."
+    },
+    {
+      "id": "sarf-2.r03.grammar-2#5",
+      "type": "question",
+      "prompt": { "fr": "Quand le professeur range {ar|عَطَسَ} et {ar|سَعَلَ} avec {ar|فُعَالٌ}, à quoi pense-t-il ?" },
+      "choices": [ { "fr": "à un mal du corps (le rhume, la toux…)" }, { "fr": "à la fuite" }, { "fr": "à la marche" } ],
+      "answer": 0,
+      "explain": "C'est sa deuxième exception : {ar|مَا دَلَّ عَلَى دَاءٍ}."
+    },
+    {
+      "id": "sarf-2.r03.grammar-2#6",
+      "type": "sort",
+      "categories": [ { "ar": "فُعَالٌ" }, { "ar": "فَعِيلٌ" } ],
+      "cards": [
+        { "ar": "بُكَاءٌ", "category": 0 },
+        { "ar": "نُبَاحٌ", "category": 0 },
+        { "ar": "عُطَاسٌ", "category": 0 },
+        { "ar": "أَنِينٌ", "category": 1 },
+        { "ar": "صَهِيلٌ", "category": 1 },
+        { "ar": "رَنِينٌ", "category": 1 }
+      ],
+      "instruction": "Range chaque nom d'action selon son modèle.",
+      "explain": "{ar|بُكَاءٌ}, {ar|نُبَاحٌ} et {ar|عُطَاسٌ} sont sur {ar|فُعَالٌ} (une damma, un alif long) ; {ar|أَنِينٌ}, {ar|صَهِيلٌ} et {ar|رَنِينٌ} sur {ar|فَعِيلٌ} (une fatha, un yā' long)."
+    },
+    {
+      "id": "sarf-2.r03.grammar-2#7",
+      "type": "fill_table",
+      "columns": ["الْفِعْلُ", "الْمَصْدَرُ"],
+      "rows": [
+        { "cells": [ { "given": "عَطَسَ" }, { "answers": ["عُطَاسٌ", "عُطَاسًا"] } ], "fr": "éternuer" },
+        { "cells": [ { "given": "نَهَقَ" }, { "answers": ["نُهَاقٌ", "نُهَاقًا"] } ], "fr": "braire" },
+        { "cells": [ { "given": "صَرَخَ" }, { "answers": ["صُرَاخٌ", "صُرَاخًا"] } ], "fr": "crier" },
+        { "cells": [ { "given": "سَعَلَ" }, { "answers": ["سُعَالٌ", "سُعَالًا"] } ], "fr": "tousser" }
+      ],
+      "harakat": true,
+      "hint": "Écris le nom d'action sur le modèle {ar|فُعَالٌ}.",
+      "instruction": "Écris le nom d'action de ce verbe, sur la mesure {ar|فُعَالٌ}.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ عَلَى وَزْنِ فُعَالٍ.",
+      "explain": "Les quatre noms d'action sont ceux du professeur, sur {ar|فُعَالٌ}."
+    },
+    {
+      "id": "sarf-2.r03.grammar-2#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "نَبَحَ",
+      "answers": ["نُبَاحٌ", "نُبَاحًا"],
+      "fr": "aboyer (nom d'action sur le modèle {ar|فُعَالٌ})",
+      "harakat": true,
+      "instruction": "Écris le nom d'action de ce verbe, sur la mesure {ar|فُعَالٌ}.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ عَلَى وَزْنِ فُعَالٍ.",
+      "explain": "{ar|نَبَحَ الْكَلْبُ نُبَاحًا} : l'exemple du professeur."
+    }
+  ]
+}
