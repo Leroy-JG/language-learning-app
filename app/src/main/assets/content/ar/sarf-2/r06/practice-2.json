@@ -1,0 +1,136 @@
+{
+  "id": "sarf-2.r06.practice-2",
+  "type": "grammar",
+  "title": "Les sens de {ar|فَاعَلَ} : entraînement",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r06.practice-2#1",
+      "type": "tip",
+      "title": "Les sens de {ar|فَاعَلَ} : le tableau",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Voici les trois sens de {ar|فَاعَلَ} vus dans ce chapitre, chacun avec un verbe du professeur."
+        },
+        {
+          "type": "table",
+          "header": ["Le sens", "Un exemple"],
+          "rows": [
+            ["La participation", "{ar|قَاتَلَ} : combattre (à deux ou plus)"],
+            ["Beaucoup", "{ar|ضَاعَفَ} : multiplier"],
+            ["La succession", "{ar|تَابَعَ} : poursuivre sans interruption"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur range {ar|كَاثَرَ} dans le sens « beaucoup » ; les dictionnaires y voient plutôt la participation (rivaliser en nombre). Il n'est donc pas dans l'exercice de classement."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r06.practice-2#2",
+      "type": "sort",
+      "categories": [ { "fr": "La participation" }, { "fr": "Beaucoup" }, { "fr": "La succession" } ],
+      "cards": [
+        { "item": "w:qaatala", "category": 0 },
+        { "item": "w:kaataba", "category": 0 },
+        { "item": "w:daaafa", "category": 1 },
+        { "item": "w:waala-follow", "category": 2 },
+        { "item": "w:tabaa-continue", "category": 2 }
+      ],
+      "instruction": "Quel sens de {ar|فَاعَلَ} ?",
+      "instructionAr": "مَا مَعْنَى فَاعَلَ هُنَا؟",
+      "explain": "{ar|قَاتَلَ} et {ar|كَاتَبَ} : deux acteurs. {ar|ضَاعَفَ} : « beaucoup ». {ar|وَالَى} et {ar|تَابَعَ} : une action faite à la suite."
+    },
+    {
+      "id": "sarf-2.r06.practice-2#3",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|تَابَعْتُ الْقِرَاءَةَ} ?" },
+      "choices": [
+        { "fr": "J'ai poursuivi la lecture sans interruption" },
+        { "fr": "J'ai lu avec un autre" },
+        { "fr": "J'ai arrêté la lecture" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur glose {ar|كَرَّرْتُهَا بِغَيْرِ اِنْقِطَاعٍ} : je l'ai répétée sans interruption."
+    },
+    {
+      "id": "sarf-2.r06.practice-2#4",
+      "type": "true_false",
+      "statement": { "fr": "Le verbe de la mesure {ar|فَاعَلَ} dit toujours la participation entre deux personnes." },
+      "answer": false,
+      "explain": "Non : {ar|فَاعَلَ} peut aussi dire « beaucoup » ({ar|ضَاعَفَ}) ou la succession ({ar|وَالَى}, {ar|تَابَعَ})."
+    },
+    {
+      "id": "sarf-2.r06.practice-2#5",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ"],
+      "rows": [
+        {
+          "cells": [ { "given": "تَابَعَ" }, { "answers": ["يُتَابِعُ"] }, { "answers": ["تَابِعْ"] } ],
+          "fr": "poursuivre"
+        },
+        {
+          "cells": [ { "given": "ضَاعَفَ" }, { "answers": ["يُضَاعِفُ"] }, { "answers": ["ضَاعِفْ"] } ],
+          "fr": "multiplier"
+        },
+        {
+          "cells": [ { "given": "وَالَى" }, { "answers": ["يُوَالِي"] }, { "answers": ["وَالِ"] } ],
+          "fr": "faire à la suite"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent et l'impératif de chaque verbe, avec leurs voyelles.",
+      "instruction": "Écris le présent et l'impératif de ces verbes.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ مِنْ هٰذِهِ الْأَفْعَالِ.",
+      "explain": "Le présent a une damma sur le {ar|يُ}, puis une kasra sur la lettre du milieu ({ar|يُتَابِعُ}). Pour {ar|وَالَى}, la lettre finale est un {ar|ي} : {ar|يُوَالِي}, et l'impératif perd ce {ar|ي} : {ar|وَالِ}."
+    },
+    {
+      "id": "sarf-2.r06.practice-2#6",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:muwalat",
+      "distractors": ["w:tawajjuh", "w:sharq", "w:gharb"],
+      "explain": "{ar|الْمُوَالَاةُ} : la succession, faire une chose l'une après l'autre. {ar|التَّوَجُّهُ} est le fait de se diriger."
+    },
+    {
+      "id": "sarf-2.r06.practice-2#7",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدٌ الصَّوْمَ.",
+      "fr": "Zayd a jeûné jour après jour.",
+      "gaps": [ { "answers": ["وَالَى"] } ],
+      "options": ["وَالَى", "قَاتَلَ", "كَاتَبَ"],
+      "explain": "« Faire à la suite » : {ar|وَالَى}, comme dans {ar|وَالَيْتُ الصَّوْمَ}. {ar|قَاتَلَ} et {ar|كَاتَبَ} ne vont pas avec {ar|الصَّوْمَ}."
+    },
+    {
+      "id": "sarf-2.r06.practice-2#8",
+      "type": "question",
+      "prompt": { "fr": "Quel verbe de la mesure {ar|فَاعَلَ} dit « beaucoup » ?" },
+      "choices": [ { "ar": "ضَاعَفَ" }, { "ar": "قَاتَلَ" }, { "ar": "كَاتَبَ" } ],
+      "answer": 0,
+      "explain": "{ar|ضَاعَفَ} : « multiplier ». {ar|قَاتَلَ} et {ar|كَاتَبَ} disent la participation."
+    },
+    {
+      "id": "sarf-2.r06.practice-2#9",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "{0} الْقِرَاءَةَ.",
+      "answers": ["تَابَعْتُ", "وَالَيْتُ"],
+      "fr": "J'ai poursuivi la lecture.",
+      "harakat": true,
+      "hint": "Un verbe de la mesure {ar|فَاعَلَ} au « je » : tu peux utiliser {ar|تَابَعَ} ou {ar|وَالَى}.",
+      "explain": "{ar|تَابَعْتُ} ou {ar|وَالَيْتُ} : le {ar|تُ} est le sujet « je »."
+    },
+    {
+      "id": "sarf-2.r06.practice-2#10",
+      "type": "order",
+      "fr": "J'ai jeûné jour après jour.",
+      "answers": [["وَالَيْتُ", "الصَّوْمَ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, qui contient le sujet « je » ({ar|تُ}), puis le complément d'objet ({ar|الصَّوْمَ})."
+    }
+  ]
+}

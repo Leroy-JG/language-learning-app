@@ -1,0 +1,105 @@
+{
+  "id": "sarf-2.r06.grammar-9",
+  "type": "grammar",
+  "title": "{ar|فَاعَلَ} : la succession",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r06.grammar-9#1",
+      "type": "tip",
+      "title": "Troisième sens de {ar|فَاعَلَ} : la succession",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "الْمُوَالَاةُ: هِيَ تَكَرُّرُ الْفِعْلِ وَيَتْلُو بَعْضُهُ بَعْضًا.",
+          "fr": "La succession : l'action se répète et chaque fois suit la précédente."
+        },
+        {
+          "type": "paragraph",
+          "text": "Dernier sens de {ar|فَاعَلَ} chez le professeur : on fait l'action **à la suite**, d'affilée, sans la couper. Il donne deux exemples, avec sa glose."
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "Ce que dit le professeur"],
+          "rows": [
+            ["{ar|وَالَيْتُ الصَّوْمَ}", "{ar|صُمْتُ يَوْمًا بَعْدَ يَوْمٍ} : j'ai jeûné un jour après l'autre"],
+            [
+              "{ar|تَابَعْتُ الْقِرَاءَةَ}",
+              "{ar|كَرَّرْتُهَا بِغَيْرِ اِنْقِطَاعٍ} : je l'ai répétée sans interruption"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "{ar|اِنْقِطَاعٌ} : une interruption, le fait que quelque chose se coupe. {ar|بِغَيْرِ اِنْقِطَاعٍ} : sans interruption."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Attention : {ar|وَالَى زَيْدًا} veut dire aussi « être l'allié de Zayd ». On reconnaît le sens « à la suite » au complément : un nom d'action (le jeûne, la lecture) dit la succession, une personne dit l'alliance (soutenir, prendre pour allié)."
+        }
+      ]
+    },
+    { "id": "sarf-2.r06.grammar-9#2", "type": "present", "item": "w:muwalat" },
+    { "id": "sarf-2.r06.grammar-9#3", "type": "present", "item": "w:waala-follow" },
+    {
+      "id": "sarf-2.r06.grammar-9#4",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|وَالَيْتُ الصَّوْمَ} ?" },
+      "choices": [
+        { "fr": "J'ai jeûné un jour après l'autre" },
+        { "fr": "J'ai jeûné une seule fois" },
+        { "fr": "J'ai cessé de jeûner" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur glose {ar|صُمْتُ يَوْمًا بَعْدَ يَوْمٍ} : je jeûne un jour après l'autre, sans m'arrêter."
+    },
+    { "id": "sarf-2.r06.grammar-9#5", "type": "present", "item": "w:tabaa-continue" },
+    { "id": "sarf-2.r06.grammar-9#6", "type": "present", "item": "w:karrara" },
+    {
+      "id": "sarf-2.r06.grammar-9#7",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:waala-follow",
+      "distractors": ["w:daaafa", "w:qattala", "w:sabbaha"],
+      "explain": "« Faire une chose à la suite » : {ar|وَالَى}, de la mesure {ar|فَاعَلَ}."
+    },
+    {
+      "id": "sarf-2.r06.grammar-9#8",
+      "type": "true_false",
+      "statement": { "fr": "{ar|وَالَيْتُ الصَّوْمَ} veut dire « j'ai jeûné un seul jour »." },
+      "answer": false,
+      "explain": "Non : {ar|وَالَى} dit la succession, plusieurs jours l'un après l'autre."
+    },
+    {
+      "id": "sarf-2.r06.grammar-9#9",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدٌ الْقِرَاءَةَ.",
+      "fr": "Zayd a poursuivi la lecture sans interruption.",
+      "gaps": [ { "answers": ["تَابَعَ"] } ],
+      "options": ["تَابَعَ", "كَاتَبَ", "قَاتَلَ"],
+      "explain": "« Poursuivre sans interruption » : {ar|تَابَعَ}. {ar|كَاتَبَ} et {ar|قَاتَلَ} sont de la même mesure mais disent la participation."
+    },
+    {
+      "id": "sarf-2.r06.grammar-9#10",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "{0} الصَّوْمَ.",
+      "answers": ["وَالَيْتُ"],
+      "fr": "J'ai jeûné jour après jour.",
+      "harakat": true,
+      "hint": "Un verbe de la mesure {ar|فَاعَلَ}, de la racine {ar|و} {ar|ل} {ar|ي}, au « je ».",
+      "explain": "{ar|وَالَيْتُ} : verbe à finale défectueuse ; le {ar|ى} devient {ar|يْ} devant le {ar|تُ} du « je »."
+    },
+    {
+      "id": "sarf-2.r06.grammar-9#11",
+      "type": "order",
+      "fr": "J'ai poursuivi la lecture.",
+      "answers": [["تَابَعْتُ", "الْقِرَاءَةَ"]],
+      "punctuation": ".",
+      "explain": "Le verbe ({ar|تَابَعْتُ}, le sujet est dans le {ar|تُ}), puis le complément d'objet ({ar|الْقِرَاءَةَ})."
+    }
+  ]
+}

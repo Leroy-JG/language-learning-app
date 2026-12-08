@@ -1,0 +1,118 @@
+{
+  "id": "sarf-2.r06.grammar-7",
+  "type": "grammar",
+  "title": "Le même sens que le verbe de trois lettres",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r06.grammar-7#1",
+      "type": "tip",
+      "title": "Septième sens de {ar|فَعَّلَ} : le même sens",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "مُوَافَقَتُهُ الثُّلَاثِيَّ.",
+          "fr": "Son accord avec le verbe de trois lettres."
+        },
+        {
+          "type": "paragraph",
+          "text": "Dernier sens du professeur : parfois la shadda **n'ajoute rien**, et le verbe en {ar|فَعَّلَ} a le même sens que son verbe dépouillé. Il donne quatre couples."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe dépouillé", "Le verbe en {ar|فَعَّلَ}", "Le sens des deux"],
+          "rows": [
+            ["{ar|صَفَقَ بِكَفَّيْهِ}", "{ar|صَفَّقَ}", "applaudir (frapper des mains)"],
+            ["{ar|فَتَشَ زَيْدٌ الْمَتَاعَ}", "{ar|فَتَّشَ}", "fouiller les bagages"],
+            ["{ar|قَطَبَ زَيْدٌ وَجْهَهُ}", "{ar|قَطَّبَ}", "froncer le visage"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur cite aussi le couple {ar|شَمَرَ} et {ar|شَمَّرَ} sans le traduire (on dit {ar|شَمَّرَ عَنْ سَاعِدَيْهِ} : retrousser ses manches)."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "{ar|بِكَفَّيْهِ} : « de ses deux mains » ; {ar|الْمَتَاعُ} : les bagages, les affaires."
+        }
+      ]
+    },
+    { "id": "sarf-2.r06.grammar-7#2", "type": "present", "item": "w:saffaqa" },
+    { "id": "sarf-2.r06.grammar-7#3", "type": "present", "item": "w:fattasha" },
+    {
+      "id": "sarf-2.r06.grammar-7#4",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|فَتَّشَ زَيْدٌ الْمَتَاعَ} ?" },
+      "choices": [
+        { "fr": "Zayd a fouillé les bagages" },
+        { "fr": "Zayd a fermé les bagages" },
+        { "fr": "Zayd a traité les bagages de menteurs" }
+      ],
+      "answer": 0,
+      "explain": "{ar|فَتَّشَ} a le même sens que {ar|فَتَشَ} : chercher, fouiller dans les affaires."
+    },
+    { "id": "sarf-2.r06.grammar-7#5", "type": "present", "item": "w:qattaba" },
+    {
+      "id": "sarf-2.r06.grammar-7#6",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:saffaqa",
+      "distractors": ["w:fattasha", "w:qattaba", "w:ghallaqa"],
+      "explain": "« Applaudir » : {ar|صَفَّقَ}, comme {ar|صَفَقَ بِكَفَّيْهِ}."
+    },
+    {
+      "id": "sarf-2.r06.grammar-7#7",
+      "type": "true_false",
+      "statement": { "fr": "{ar|قَطَبَ} et {ar|قَطَّبَ} veulent dire la même chose : froncer." },
+      "answer": true,
+      "explain": "Oui : pour ce sens, la shadda n'ajoute rien. {ar|قَطَبَ زَيْدٌ وَجْهَهُ} et {ar|قَطَّبَ زَيْدٌ وَجْهَهُ} disent la même chose."
+    },
+    {
+      "id": "sarf-2.r06.grammar-7#8",
+      "type": "sort",
+      "categories": [ { "fr": "Le même sens" }, { "fr": "Un sens en plus" } ],
+      "cards": [
+        { "item": "w:saffaqa", "category": 0 },
+        { "item": "w:fattasha", "category": 0 },
+        { "item": "w:qattaba", "category": 0 },
+        { "item": "w:farraha", "category": 1 },
+        { "item": "w:kadhdhaba", "category": 1 },
+        { "item": "w:gharraba", "category": 1 }
+      ],
+      "instruction": "Le verbe en {ar|فَعَّلَ} a-t-il le même sens que son verbe de trois lettres ?",
+      "instructionAr": "أَمَعْنَى هٰذَا الْفِعْلِ مِثْلُ مَعْنَى فِعْلِهِ الثُّلَاثِيِّ أَمْ لَا؟",
+      "explain": "{ar|صَفَّقَ}, {ar|فَتَّشَ} et {ar|قَطَّبَ} ont le sens de {ar|صَفَقَ}, {ar|فَتَشَ} et {ar|قَطَبَ}. {ar|فَرَّحَ} (rendre content) s'éloigne de {ar|فَرِحَ} (être content), {ar|كَذَّبَ} (traiter de menteur) de {ar|كَذَبَ} (mentir), {ar|غَرَّبَ} (aller vers l'ouest) de {ar|غَرَبَ} (se coucher)."
+    },
+    {
+      "id": "sarf-2.r06.grammar-7#9",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدٌ وَجْهَهُ.",
+      "fr": "Zayd a froncé le visage.",
+      "gaps": [ { "answers": ["قَطَّبَ"] } ],
+      "options": ["قَطَّبَ", "فَتَّشَ", "صَفَّقَ"],
+      "explain": "« Froncer le visage » : {ar|قَطَّبَ}. {ar|فَتَّشَ} fouille et {ar|صَفَّقَ} applaudit."
+    },
+    {
+      "id": "sarf-2.r06.grammar-7#10",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "{0} زَيْدٌ الْمَتَاعَ.",
+      "answers": ["فَتَّشَ"],
+      "fr": "Zayd a fouillé les bagages.",
+      "harakat": true,
+      "hint": "Un verbe de la mesure {ar|فَعَّلَ}, de la racine {ar|ف} {ar|ت} {ar|ش}.",
+      "explain": "{ar|فَتَّشَ} : « fouiller », comme {ar|فَتَشَ}."
+    },
+    {
+      "id": "sarf-2.r06.grammar-7#11",
+      "type": "order",
+      "fr": "Zayd a froncé le visage.",
+      "answers": [["قَطَّبَ", "زَيْدٌ", "وَجْهَهُ"], ["زَيْدٌ", "قَطَّبَ", "وَجْهَهُ"], ["قَطَّبَ", "وَجْهَهُ", "زَيْدٌ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, le sujet, puis le complément d'objet ({ar|وَجْهَهُ}, à l'accusatif, avec le {ar|هُ} de « son »)."
+    }
+  ]
+}

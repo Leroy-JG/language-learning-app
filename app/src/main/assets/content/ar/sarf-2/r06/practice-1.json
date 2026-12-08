@@ -1,0 +1,120 @@
+{
+  "id": "sarf-2.r06.practice-1",
+  "type": "grammar",
+  "title": "Les sens de {ar|فَعَّلَ} : entraînement",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r06.practice-1#1",
+      "type": "tip",
+      "title": "Les sens de {ar|فَعَّلَ} : le tableau",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Voici les sept sens vus dans ce chapitre, chacun avec un verbe du professeur."
+        },
+        {
+          "type": "table",
+          "header": ["Le sens", "Un exemple"],
+          "rows": [
+            ["Rendre transitif", "{ar|فَرَّحَ} : rendre content"],
+            ["Attribuer", "{ar|كَذَّبَ} : traiter de menteur"],
+            ["Ôter", "{ar|قَشَّرَ} : ôter la peau"],
+            ["Se diriger", "{ar|شَرَّقَ} : aller vers l'est"],
+            ["Abréger une phrase", "{ar|هَلَّلَ} : dire {ar|لَا إِلٰهَ إِلَّا اللَّهُ}"],
+            ["Beaucoup", "{ar|غَلَّقَ} : bien fermer"],
+            ["Le même sens", "{ar|صَفَّقَ} : applaudir"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r06.practice-1#2",
+      "type": "sort",
+      "categories": [ { "fr": "Attribuer" }, { "fr": "Ôter" }, { "fr": "Se diriger" } ],
+      "cards": [
+        { "item": "w:kadhdhaba", "category": 0 },
+        { "item": "w:fassaqa", "category": 0 },
+        { "item": "w:qashshara", "category": 1 },
+        { "item": "w:qaddha", "category": 1 },
+        { "item": "w:sharraqa", "category": 2 },
+        { "item": "w:gharraba", "category": 2 }
+      ],
+      "instruction": "Quel sens de {ar|فَعَّلَ} ?",
+      "instructionAr": "مَا مَعْنَى فَعَّلَ هُنَا؟",
+      "explain": "{ar|كَذَّبَ} et {ar|فَسَّقَ} attribuent un défaut. {ar|قَشَّرَ} et {ar|قَذَّى} ôtent quelque chose. {ar|شَرَّقَ} et {ar|غَرَّبَ} disent le côté où l'on va."
+    },
+    {
+      "id": "sarf-2.r06.practice-1#3",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|شَرَّقَ زَيْدٌ} ?" },
+      "choices": [
+        { "fr": "Zayd est allé vers l'est" },
+        { "fr": "Zayd est allé vers l'ouest" },
+        { "fr": "Zayd a traité l'est de menteur" }
+      ],
+      "answer": 0,
+      "explain": "{ar|شَرَّقَ} vient de {ar|شَرْقٌ} (l'est) : se diriger vers l'est. Vers l'ouest, c'est {ar|غَرَّبَ}."
+    },
+    {
+      "id": "sarf-2.r06.practice-1#4",
+      "type": "true_false",
+      "statement": { "fr": "{ar|قَشَّرَ} veut dire « il a mis une peau »." },
+      "answer": false,
+      "explain": "Non : {ar|قَشَّرَ} ôte la peau ou l'écorce. C'est le sens « ôter » ({ar|السَّلْبُ})."
+    },
+    {
+      "id": "sarf-2.r06.practice-1#5",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:qashshara", "w:sharraqa", "w:ghallaqa", "w:kadhdhaba"]
+    },
+    {
+      "id": "sarf-2.r06.practice-1#6",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:sharraqa",
+      "distractors": ["w:gharraba", "w:qashshara", "w:kadhdhaba"],
+      "explain": "« Aller vers l'est » : {ar|شَرَّقَ}. {ar|غَرَّبَ} va vers l'ouest."
+    },
+    {
+      "id": "sarf-2.r06.practice-1#7",
+      "type": "spot",
+      "instruction": "Touche le verbe qui veut dire « il a ôté la peau ».",
+      "words": ["هَلَّلَ", "قَشَّرَ", "شَرَّقَ", "فَسَّقَ"],
+      "answers": [1],
+      "fr": "il a dit « lā ilāha illā llāh », il a épluché, il est allé vers l'est, il l'a traité de pervers",
+      "explain": "{ar|قَشَّرَ} vient de {ar|قِشْرٌ} (la peau, l'écorce) : il l'ôte."
+    },
+    {
+      "id": "sarf-2.r06.practice-1#8",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدٌ عَيْنَ عَمْرٍو.",
+      "fr": "Zayd a ôté le fétu de l'œil de ʿAmr.",
+      "gaps": [ { "answers": ["قَذَّى"] } ],
+      "options": ["قَذَّى", "كَذَّبَ", "غَرَّبَ"],
+      "explain": "« Ôter le fétu de l'œil » : {ar|قَذَّى}. {ar|كَذَّبَ} traite de menteur et {ar|غَرَّبَ} va vers l'ouest."
+    },
+    {
+      "id": "sarf-2.r06.practice-1#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "لَبَّى",
+      "answers": ["يُلَبِّي"],
+      "fr": "il répond « labbayk »",
+      "harakat": true,
+      "instruction": "Écris le présent de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "La damma sur le {ar|يُ}, la shadda et la kasra sur la {ar|ب}, puis le {ar|ي} final : {ar|يُلَبِّي}."
+    },
+    {
+      "id": "sarf-2.r06.practice-1#10",
+      "type": "order",
+      "fr": "J'ai traité Zayd de pervers.",
+      "answers": [["فَسَّقْتُ", "زَيْدًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe, qui contient le sujet « je » ({ar|تُ}), puis le complément d'objet ({ar|زَيْدًا}, à l'accusatif)."
+    }
+  ]
+}

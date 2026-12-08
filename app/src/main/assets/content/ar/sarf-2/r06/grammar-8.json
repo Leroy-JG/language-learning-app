@@ -1,0 +1,120 @@
+{
+  "id": "sarf-2.r06.grammar-8",
+  "type": "grammar",
+  "title": "{ar|فَاعَلَ} : beaucoup",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r06.grammar-8#1",
+      "type": "tip",
+      "title": "Deuxième sens de {ar|فَاعَلَ} : beaucoup",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "مِنْ مَعَانِي فَاعَلَ: التَّكْثِيرُ.",
+          "fr": "Parmi les sens de {ar|فَاعَلَ} : l'idée de « beaucoup »."
+        },
+        {
+          "type": "paragraph",
+          "text": "Après la participation, le professeur donne un second sens à {ar|فَاعَلَ} : **beaucoup**, comme avec {ar|فَعَّلَ}. Ses deux exemples : {ar|ضَاعَفَ} et {ar|كَاثَرَ}."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|ضَاعَفَ} (multiplier) est l'exemple le plus clair. {ar|كَاثَرَ} est rangé là par le professeur ; dans les dictionnaires, il veut surtout dire « rivaliser en nombre » (la participation)."
+        }
+      ]
+    },
+    { "id": "sarf-2.r06.grammar-8#2", "type": "present", "item": "w:daaafa" },
+    { "id": "sarf-2.r06.grammar-8#3", "type": "present", "item": "w:kaathara" },
+    {
+      "id": "sarf-2.r06.grammar-8#4",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|ضَاعَفَ اللَّهُ الْأَجْرَ} ?" },
+      "choices": [
+        { "fr": "Allah a multiplié la récompense" },
+        { "fr": "Allah a ôté la récompense" },
+        { "fr": "Allah et la récompense se sont écrit l'un à l'autre" }
+      ],
+      "answer": 0,
+      "explain": "{ar|ضَاعَفَ} a le sens « beaucoup » de {ar|فَاعَلَ} : il rend la récompense plusieurs fois plus grande. Ce n'est pas la participation entre deux personnes."
+    },
+    {
+      "id": "sarf-2.r06.grammar-8#5",
+      "type": "tip",
+      "title": "Dans le Coran : {ar|فَيُضَاعِفَهُ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur cite un verset sur celui qui prête à Allah (Coran 57:11). Le verbe {ar|يُضَاعِفَ} est le présent de {ar|ضَاعَفَ}."
+        },
+        {
+          "type": "example",
+          "ar": "فَيُضَاعِفَهُ لَهُ وَلَهُ أَجْرٌ كَرِيمٌ",
+          "fr": "(Coran 57:11) « Allah le lui multiplie, et il aura une généreuse récompense »"
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "La fatha finale de {ar|يُضَاعِفَهُ} vient de la syntaxe (le présent à l'accusatif), pas de la morphologie. La traduction est celle du site le-coran.com."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r06.grammar-8#6",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|فَيُضَاعِفَهُ لَهُ}, {ar|يُضَاعِفَ} est le présent de quel verbe ?" },
+      "choices": [ { "ar": "ضَاعَفَ" }, { "ar": "ضَعُفَ" }, { "ar": "ضَاعَ" } ],
+      "answer": 0,
+      "explain": "{ar|يُضَاعِفُ} est le présent de {ar|ضَاعَفَ} : la damma sur le {ar|يُ} (verbe de quatre lettres), puis la kasra avant la dernière lettre ({ar|ضَاعِف})."
+    },
+    {
+      "id": "sarf-2.r06.grammar-8#7",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:daaafa",
+      "distractors": ["w:qattala", "w:jawwala", "w:kaffara"],
+      "explain": "« Multiplier » se dit {ar|ضَاعَفَ}. Les autres verbes sont de la mesure {ar|فَعَّلَ}."
+    },
+    {
+      "id": "sarf-2.r06.grammar-8#8",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|ضَاعَفَ}, le sens est « beaucoup » et non la participation entre deux personnes." },
+      "answer": true,
+      "explain": "Oui : {ar|ضَاعَفَ} a le sens « beaucoup » de {ar|فَاعَلَ}. Il n'y a pas deux acteurs qui s'écrivent ou se battent."
+    },
+    {
+      "id": "sarf-2.r06.grammar-8#9",
+      "type": "fill_gap",
+      "sentence": "{0} اللَّهُ الْأَجْرَ.",
+      "fr": "Allah a multiplié la récompense.",
+      "gaps": [ { "answers": ["ضَاعَفَ"] } ],
+      "options": ["ضَاعَفَ", "كَاتَبَ", "قَاتَلَ"],
+      "explain": "« Multiplier » : {ar|ضَاعَفَ}. {ar|كَاتَبَ} (correspondre) et {ar|قَاتَلَ} (combattre) demandent deux participants."
+    },
+    {
+      "id": "sarf-2.r06.grammar-8#10",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "اللَّهُ {0} الْأَجْرَ.",
+      "answers": ["يُضَاعِفُ"],
+      "fr": "Allah multiplie la récompense.",
+      "harakat": true,
+      "hint": "Le présent de {ar|ضَاعَفَ}.",
+      "explain": "{ar|يُضَاعِفُ} : la damma sur le {ar|يُ}, puis la kasra sur la {ar|ع}."
+    },
+    {
+      "id": "sarf-2.r06.grammar-8#11",
+      "type": "order",
+      "fr": "Allah a multiplié la récompense.",
+      "answers": [
+        ["ضَاعَفَ", "اللَّهُ", "الْأَجْرَ"],
+        ["اللَّهُ", "ضَاعَفَ", "الْأَجْرَ"],
+        ["ضَاعَفَ", "الْأَجْرَ", "اللَّهُ"]
+      ],
+      "punctuation": ".",
+      "explain": "Le verbe, le sujet ({ar|اللَّهُ}), puis le complément d'objet ({ar|الْأَجْرَ}). Le sujet peut aussi passer avant."
+    }
+  ]
+}
