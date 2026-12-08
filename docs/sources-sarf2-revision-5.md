@@ -1,4 +1,4 @@
-# « الصَّرْفُ • Morphologie 2 », Révision 5 (`sarf-2/r05`)
+# « الصَّرْفُ • Morphologie 2 », chapitre 2 (`sarf-2/r05`)
 
 Cinquième chapitre du cours bonus `sarf-2` (plan et décisions : `docs/sarf2-vue-densemble.md`). Support : le PDF « SARF niveau avancé 5 », 20 diapositives, non versionné (droits d'auteur). Le contenu des tomes 1 à 4, de la Morphologie 1 et des « Révisions » 1 à 4 est considéré comme enseigné. Demande de l'utilisateur : « fais le prochain chapitre à faire en prenant du dossier Drive Google » ; compris comme le support 5, donc le chapitre `r05`.
 
@@ -15,7 +15,7 @@ Le PDF **n'a pas d'exercice** : tous les exercices sont de nous.
 
 ## Choix faits
 
-- **Numéro et libellé** : « Révision 5 » (`r05`, `number` 5), comme `r01` à `r04` ; palier d'immersion 7. Le chapitre contient du nouveau : même exception que les précédents (un seul champ `label` à retirer pour en faire un « Chapitre 5 »).
+- **Numéro et libellé** : « Chapitre 2 » (`r05`, `number` 2, sans `label`), comme `r01` à `r04` ; palier d'immersion 7. Le chapitre contient du nouveau : même exception que les précédents (un seul champ `label` à retirer pour en faire un « Chapitre 5 »).
 - **Structure** : `revue-1` (rappel du verbe augmenté, aucune carte), `grammar-1` et `grammar-2` (l'ajout et ses deux sortes ; les trois moyens de reconnaître une lettre ajoutée), `grammar-3` (une lettre pour un sens), `grammar-4` et `grammar-5` (rendre transitif ; entrer dans un lieu), `grammar-6` et `grammar-7` (ôter ; trouver tel), `grammar-8` et `grammar-9` (devenir possesseur ; le même sens), `practice-1` (reconnaître le sens) et `practice-2` (mesurer et conjuguer), bilan : 7 sections, 12 activités plus le bilan, 131 écrans, 25 cartes nouvelles.
 - **Recouvrement avec la Morphologie 1 et le tome 4** : les deux sortes d'ajout (`sarf-1/l06`), les trois mesures d'une lettre, les formes de `أَفْعَلَ` et la damma du présent (`sarf-1/l03`), la transitivation et l'entrée dans un lieu ou un temps (`sarf-1/l03` : `أَجْلَسَ`, `أَصْبَحَ`, `أَبْحَرَ`, `أَشْأَمَ`), le sens « trouver tel » avec `اِسْتَفْعَلَ` (`medine-t4/l08`) et `أَقْسَطَ` (`medine-t4/l17`) sont déjà enseignés : repris sans nouvelle carte (`أَقْسَطَ` sert d'exemple de l'ôter). Nouveau pour l'élève : la façon de peser une lettre répétée, les trois moyens de reconnaître une lettre ajoutée, le principe « une lettre pour un sens », et quatre des six sens de `أَفْعَلَ` (ôter, trouver tel, devenir possesseur, même sens), avec un deuxième complément d'objet (`أَلْبَسَ`) et d'autres verbes de lieu.
 - **Sens non donnés par le professeur** : `أَنْجَدَ`, `أَعْرَقَ`, `أَمْصَرَ`, `أَصْحَرَ` (entrer dans un lieu), `أَعْجَمَ` (le professeur donne la glose), `أَشْكَى`, `أَنْشَطَ` (idem), `أَلْبَسَ`… : les sens français des verbes cités sans traduction sont ceux des dictionnaires, signalés dans la note de chaque carte. `أَنْجَدَ` veut aussi dire « secourir » : la note de la carte le dit, l'exercice ne retient que « aller au Najd ».
