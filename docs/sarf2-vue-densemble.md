@@ -21,3 +21,6 @@ Cours **bonus** qui suit la Morphologie 1 (`sarf-1`) : le cours « SARF, niveau 
 | `r05` | SARF niveau avancé, support 5 (20 diapositives) | Le verbe augmenté d'une lettre : l'ajout `الزِّيَادَةُ` et ses deux sortes (répéter une lettre de la racine, une lettre de `سَأَلْتُمُونِيهَا`), les trois moyens de reconnaître une lettre ajoutée, « une lettre pour un sens », puis les six sens de `أَفْعَلَ` (rendre transitif, entrer dans un lieu, ôter, trouver tel, devenir possesseur, même sens) | écrit (`docs/sources-sarf2-revision-5.md`) |
 
 Le support 1 s'arrête au milieu des portes du verbe de trois lettres : il détaille `فَعُلَ` et `فَعِلَ` ; le support 2 détaille `فَعَلَ` (`يَفْعُلُ`, `يَفْعِلُ`, `يَفْعَلُ`) et ses sens. Les trois portes sont donc couvertes ; la suite du cours (les autres portes ? les verbes augmentés ?) dépend du support 3.
+
+
+**Numérotation affichée (décision de l'utilisateur, 8 décembre)** : seuls les supports 1 à 3 (`r01` à `r03`) sont des révisions (`label` « Révision N »). À partir du support 4, c'est le vrai cours : `r04` s'affiche « Chapitre 1 » et `r05` « Chapitre 2 » (pas de `label`, `number` 1 et 2) ; les dossiers et les ids ne changent pas. Le support 6 sera le chapitre 3.
