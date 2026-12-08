@@ -1,4 +1,4 @@
-# « الصَّرْفُ • Morphologie 2 », Révision 4 (`sarf-2/r04`)
+# « الصَّرْفُ • Morphologie 2 », chapitre 1 (`sarf-2/r04`)
 
 Quatrième chapitre du cours bonus `sarf-2` (plan et décisions : `docs/sarf2-vue-densemble.md`). Support : le PDF « SARF niveau avancé 4 », 11 diapositives, non versionné (droits d'auteur). Le contenu des tomes 1 à 4, de la Morphologie 1 et des « Révisions » 1 à 3 est considéré comme enseigné. Demande de l'utilisateur : « la leçon 4 sur drive pour faire le chap 1 » ; compris comme le support 4, donc le chapitre `r04` (le chapitre 1 du cours `sarf-2` existe déjà : `r01`).
 
@@ -15,7 +15,7 @@ Le PDF **n'a pas d'exercice** : tous les exercices sont de nous.
 
 ## Choix faits
 
-- **Numéro et libellé** : « Révision 4 » (`r04`, `number` 4), comme pour `r01` à `r03` ; palier d'immersion 7. Le chapitre contient du nouveau : même exception (un seul champ `label` à retirer pour en faire un « Chapitre 4 »).
+- **Numéro et libellé** : « Chapitre 1 » (`r04`, `number` 1, sans `label`), comme pour `r01` à `r03` ; palier d'immersion 7. Le chapitre contient du nouveau : même exception (un seul champ `label` à retirer pour en faire un « Chapitre 4 »).
 - **Structure** : `revue-1` (rappel : les quatre formes de `فَعْلَلَ`, aucune carte), `grammar-1` (intransitif ou transitif), `grammar-2` à `grammar-4` et `practice-1` (les six sens ; les deux premiers sont connus du tome 4 : ils ne sont que cités), `grammar-5` (le doublement), `grammar-6` et `grammar-7` (le rattachement et les cinq verbes), `practice-2` (mesurer et conjuguer), bilan : 6 sections, 10 activités plus le bilan, 109 écrans, 26 cartes nouvelles.
 - **Recouvrement avec le tome 4 et la Morphologie 1** (`medine-t4/l09`, `sarf-1/l06`) : `فَعْلَلَ`, ses quatre formes et ses deux premiers sens sont déjà enseignés ; ils sont repris en `revue-1` et dans le tableau de `practice-1` sans nouvelle carte. `عَقْرَبَ` n'avait pas de carte au chapitre `sarf-1/l06` (le professeur n'en donnait pas le sens) : il en reçoit une ici, avec la glose du professeur.
 - **`هَرْوَلَ`** : le tome 4 (`l09`) le donne comme verbe de quatre lettres `فَعْلَلَ` ; ici le professeur le range parmi les verbes rattachés (`فَعْوَلَ`, racine `ه ر ل`). Une note de `grammar-7` réconcilie les deux (il a quatre lettres et se conjugue comme `دَحْرَجَ`) ; sa carte reste celle du tome 4.
@@ -35,3 +35,8 @@ Trois relecteurs indépendants (arabe et sens des verbes, exercices, français e
 - `grammar-2` : les gloses du professeur des deux premiers sens sont reprises avec leur traduction (`بَسْمَلَ`, `سَبْحَلَ`, `حَمْدَلَ`, `فَلْفَلَ`, `زَعْفَرَ`) ; `grammar-1` traduit les verbes cités avant leur présentation ; `grammar-5` : `يَجُوزُ` = une possibilité ; `grammar-6` : le rattachement n'ajoute pas de sens **régulier**, et une note dit que les cinq lettres ajoutées sont dans `سَأَلْتُمُونِيهَا` (le professeur précise seulement que le rattachement ne s'y limite pas).
 - Réponses ajoutées : l'ordre sujet-verbe de `قَعْقَعَ السِّلَاحُ` (`practice-1`), `قَعْقَعَتِ` (`سِلَاحٌ` est masculin ou féminin, bilan).
 - Non repris : « un régime » / « un scorpion » avec article en arabe (le français générique le tolère) ; `جَلْبَبَ` comme exemple de lettre répétée (le professeur ne le dit pas ici).
+
+## Ajouts du 8 décembre
+
+- Trois verbes cités sans traduction par le professeur reçoivent une carte, d'après les dictionnaires (Lisān al-ʿArab) : `هَيْنَمَ` (parler à voix basse, `grammar-1`), `نَحْنَحَ` (se racler la gorge) et `عَسْعَسَ` (pour la nuit : venir ou se retirer, deux sens opposés ; `grammar-5`).
+- Toujours sans traduction : `مَيْمَنَ` (aucun verbe de ce nom trouvé dans les dictionnaires consultés) et `خَضْرَمَ` (les dictionnaires le donnent transitif : couper le bout de l'oreille d'un animal, mélanger ; le professeur le range parmi les intransitifs). Les formes intermédiaires `كَبَّبَ`, `عَسَّسَ`, `زَلَّلَ`, `نَحَّحَ` sont des étapes du raisonnement, pas des verbes.
