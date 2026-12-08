@@ -35,3 +35,8 @@ Trois relecteurs indépendants (arabe et sens des verbes, exercices, français e
 - `grammar-2` : les gloses du professeur des deux premiers sens sont reprises avec leur traduction (`بَسْمَلَ`, `سَبْحَلَ`, `حَمْدَلَ`, `فَلْفَلَ`, `زَعْفَرَ`) ; `grammar-1` traduit les verbes cités avant leur présentation ; `grammar-5` : `يَجُوزُ` = une possibilité ; `grammar-6` : le rattachement n'ajoute pas de sens **régulier**, et une note dit que les cinq lettres ajoutées sont dans `سَأَلْتُمُونِيهَا` (le professeur précise seulement que le rattachement ne s'y limite pas).
 - Réponses ajoutées : l'ordre sujet-verbe de `قَعْقَعَ السِّلَاحُ` (`practice-1`), `قَعْقَعَتِ` (`سِلَاحٌ` est masculin ou féminin, bilan).
 - Non repris : « un régime » / « un scorpion » avec article en arabe (le français générique le tolère) ; `جَلْبَبَ` comme exemple de lettre répétée (le professeur ne le dit pas ici).
+
+## Ajouts du 8 décembre
+
+- Trois verbes cités sans traduction par le professeur reçoivent une carte, d'après les dictionnaires (Lisān al-ʿArab) : `هَيْنَمَ` (parler à voix basse, `grammar-1`), `نَحْنَحَ` (se racler la gorge) et `عَسْعَسَ` (pour la nuit : venir ou se retirer, deux sens opposés ; `grammar-5`).
+- Toujours sans traduction : `مَيْمَنَ` (aucun verbe de ce nom trouvé dans les dictionnaires consultés) et `خَضْرَمَ` (les dictionnaires le donnent transitif : couper le bout de l'oreille d'un animal, mélanger ; le professeur le range parmi les intransitifs). Les formes intermédiaires `كَبَّبَ`, `عَسَّسَ`, `زَلَّلَ`, `نَحَّحَ` sont des étapes du raisonnement, pas des verbes.
