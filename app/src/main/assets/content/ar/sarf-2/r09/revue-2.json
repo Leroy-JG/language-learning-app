@@ -1,0 +1,147 @@
+{
+  "id": "sarf-2.r09.revue-2",
+  "type": "review",
+  "title": "{ar|تَفَعْلَلَ} : les quatre formes et la docilité",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r09.revue-2#1",
+      "type": "tip",
+      "title": "Rappel : les quatre formes de {ar|تَفَعْلَلَ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Le présent** : {ar|يَ} (avec une fatha, car le passé a cinq lettres), puis le passé, avec une damma sur la dernière lettre. **L'impératif** : le présent sans le {ar|يَ}, avec un sukūn final. **Le nom d'action** : une damma sur l'avant-dernière lettre."
+        },
+        {
+          "type": "table",
+          "header": ["Le passé", "Le présent", "L'impératif", "Le nom d'action"],
+          "rows": [
+            ["{ar|تَفَعْلَلَ}", "{ar|يَتَفَعْلَلُ}", "{ar|تَفَعْلَلْ}", "{ar|تَفَعْلُلٌ}"],
+            ["{ar|تَزَلْزَلَ}", "{ar|يَتَزَلْزَلُ}", "{ar|تَزَلْزَلْ}", "{ar|تَزَلْزُلٌ}"],
+            ["{ar|تَجَلْبَبَ}", "{ar|يَتَجَلْبَبُ}", "{ar|تَجَلْبَبْ}", "{ar|تَجَلْبُبٌ}"],
+            ["{ar|تَدَحْرَجَ}", "{ar|يَتَدَحْرَجُ}", "{ar|تَدَحْرَجْ}", "{ar|تَدَحْرُجٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le professeur écrit les noms d'action à l'accusatif ({ar|تَزَلْزُلًا}). Ici, ils sont au nominatif, comme sur une carte de vocabulaire : le mot est le même."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r09.revue-2#2",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ", "الْمَصْدَرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "تَزَلْزَلَ" },
+            { "answers": ["يَتَزَلْزَلُ"] },
+            { "answers": ["تَزَلْزَلْ"] },
+            { "answers": ["تَزَلْزُلٌ", "تَزَلْزُلًا"] }
+          ],
+          "fr": "trembler"
+        },
+        {
+          "cells": [
+            { "given": "تَدَحْرَجَ" },
+            { "answers": ["يَتَدَحْرَجُ"] },
+            { "answers": ["تَدَحْرَجْ"] },
+            { "answers": ["تَدَحْرُجٌ", "تَدَحْرُجًا"] }
+          ],
+          "fr": "rouler"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent, l'impératif et le nom d'action de chaque verbe, avec leurs voyelles.",
+      "instruction": "Écris le présent, l'impératif et le nom d'action de ces verbes.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ وَالْمَصْدَرَ مِنْ هٰذِهِ الْأَفْعَالِ.",
+      "explain": "Le présent : {ar|يَ} + le passé, avec une damma finale. L'impératif : le présent sans le {ar|يَ}, avec un sukūn. Le nom d'action : une damma sur l'avant-dernière lettre."
+    },
+    {
+      "id": "sarf-2.r09.revue-2#3",
+      "type": "tip",
+      "title": "Le sens : la docilité",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne un sens à {ar|تَفَعْلَلَ} : la **docilité** ({ar|الْمُطَاوَعَةُ}). Le verbe de l'action ({ar|فَعْلَلَ}) a un complément d'objet ; le verbe de résultat ({ar|تَفَعْلَلَ}) n'en a pas, et c'est le complément d'objet du premier qui devient son **sujet**."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "جَلْبَبَ زَيْدٌ بِنْتَهُ.", "fr": "Zayd a vêtu sa fille d'un jilbāb." },
+              "to": { "ar": "تَجَلْبَبَتِ الْبِنْتُ.", "fr": "La fille s'est vêtue d'un jilbāb." }
+            },
+            {
+              "from": { "ar": "دَحْرَجَ زَيْدٌ يَاسِرًا.", "fr": "Zayd a fait rouler Yāsir." },
+              "to": { "ar": "تَدَحْرَجَ يَاسِرٌ.", "fr": "Yāsir a roulé." }
+            }
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "يُفِيدُ بَابُ تَفَعْلَلَ الْمُطَاوَعَةَ.",
+          "fr": "La mesure {ar|تَفَعْلَلَ} exprime la docilité."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r09.revue-2#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|تَدَحْرَجَ يَاسِرٌ}, quel sens de {ar|تَفَعْلَلَ} ?" },
+      "choices": [ { "fr": "la docilité" }, { "fr": "l'exagération" }, { "fr": "le rattachement" } ],
+      "answer": 0,
+      "instruction": "Quel sens de {ar|تَفَعْلَلَ} ?",
+      "instructionAr": "مَا مَعْنَى تَفَعْلَلَ هُنَا؟",
+      "explain": "{ar|يَاسِرٌ} était le complément d'objet de {ar|دَحْرَجَ} ; il est devenu le sujet de {ar|تَدَحْرَجَ}, qui n'a plus de complément d'objet : c'est la docilité."
+    },
+    {
+      "id": "sarf-2.r09.revue-2#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "دَحْرَجَ",
+      "answers": ["تَدَحْرَجَ"],
+      "fr": "il a fait rouler",
+      "harakat": true,
+      "instruction": "Écris le verbe de docilité de ce verbe.",
+      "instructionAr": "اُكْتُبْ مُطَاوِعَ هٰذَا الْفِعْلِ.",
+      "explain": "Le verbe de docilité de {ar|دَحْرَجَ} est {ar|تَدَحْرَجَ} : on ajoute un {ar|تَ} devant."
+    },
+    {
+      "id": "sarf-2.r09.revue-2#6",
+      "type": "sort",
+      "categories": [ { "fr": "le présent" }, { "fr": "l'impératif" }, { "fr": "le nom d'action" } ],
+      "cards": [
+        { "ar": "يَتَدَحْرَجُ", "category": 0 },
+        { "ar": "يَتَزَلْزَلُ", "category": 0 },
+        { "ar": "تَرَعْرَعْ", "category": 1 },
+        { "ar": "تَجَلْبَبْ", "category": 1 },
+        { "ar": "تَزَلْزُلٌ", "category": 2 },
+        { "ar": "تَدَحْرُجٌ", "category": 2 }
+      ],
+      "instruction": "Présent, impératif ou nom d'action ?",
+      "instructionAr": "أَمُضَارِعٌ أَمْ أَمْرٌ أَمْ مَصْدَرٌ؟",
+      "explain": "Le présent commence par {ar|يَ}. L'impératif finit par un sukūn. Le nom d'action finit par un tanwin."
+    },
+    {
+      "id": "sarf-2.r09.revue-2#7",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|تَجَلْبَبَتِ الْبِنْتُ}, le verbe a un complément d'objet." },
+      "answer": false,
+      "explain": "Faux : {ar|الْبِنْتُ} est le **sujet**. C'était le complément d'objet de {ar|جَلْبَبَ} ; le verbe de docilité n'a plus de complément d'objet."
+    },
+    {
+      "id": "sarf-2.r09.revue-2#8",
+      "type": "order",
+      "fr": "Yāsir a roulé.",
+      "answers": [["تَدَحْرَجَ", "يَاسِرٌ"], ["يَاسِرٌ", "تَدَحْرَجَ"]],
+      "punctuation": ".",
+      "explain": "Le sujet {ar|يَاسِرٌ} peut suivre le verbe ou le précéder."
+    }
+  ]
+}

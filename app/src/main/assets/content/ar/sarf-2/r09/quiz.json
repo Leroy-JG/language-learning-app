@@ -1,0 +1,170 @@
+{
+  "id": "sarf-2.r09.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r09.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Combien de mesures a le verbe de quatre lettres augmenté d'**une** lettre ?" },
+      "choices": [ { "fr": "Une seule" }, { "fr": "Deux" }, { "fr": "Trois" } ],
+      "answer": 0,
+      "explain": "Une seule : {ar|تَفَعْلَلَ}. Ses verbes rattachés ont d'autres mesures ({ar|تَفَوْعَلَ}, {ar|تَفَيْعَلَ}…), mais elles sont rattachées à celle-là."
+    },
+    {
+      "id": "sarf-2.r09.quiz#2",
+      "type": "sort",
+      "categories": [ { "ar": "تَفَعْلَلَ" }, { "ar": "اِفْعَلَلَّ" }, { "ar": "اِفْعَنْلَلَ" } ],
+      "cards": [
+        { "ar": "تَدَحْرَجَ", "category": 0 },
+        { "ar": "تَرَعْرَعَ", "category": 0 },
+        { "ar": "اِطْمَأَنَّ", "category": 1 },
+        { "ar": "اِقْشَعَرَّ", "category": 1 },
+        { "ar": "اِحْرَنْجَمَ", "category": 2 },
+        { "ar": "اِفْرَنْقَعَ", "category": 2 }
+      ],
+      "instruction": "Quelle mesure ?",
+      "instructionAr": "مَا الْوَزْنُ؟",
+      "explain": "Un {ar|تَ} devant : {ar|تَفَعْلَلَ}. La hamza de liaison et la dernière lettre doublée : {ar|اِفْعَلَلَّ}. La hamza de liaison et un {ar|ن} après la 2ᵉ lettre : {ar|اِفْعَنْلَلَ}."
+    },
+    {
+      "id": "sarf-2.r09.quiz#3",
+      "type": "true_false",
+      "statement": { "fr": "La mesure {ar|اِفْعَلَلَّ} exprime la docilité." },
+      "answer": false,
+      "explain": "Faux : le professeur lui donne le sens de l'exagération. La docilité est le sens de {ar|تَفَعْلَلَ} et de {ar|اِفْعَنْلَلَ}."
+    },
+    {
+      "id": "sarf-2.r09.quiz#4",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ", "الْمَصْدَرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "تَرَعْرَعَ" },
+            { "answers": ["يَتَرَعْرَعُ"] },
+            { "answers": ["تَرَعْرَعْ"] },
+            { "answers": ["تَرَعْرُعٌ", "تَرَعْرُعًا"] }
+          ],
+          "fr": "grandir"
+        },
+        {
+          "cells": [
+            { "given": "اِفْرَنْقَعَ" },
+            { "answers": ["يَفْرَنْقِعُ"] },
+            { "answers": ["اِفْرَنْقِعْ"] },
+            { "answers": ["اِفْرِنْقَاعٌ", "اِفْرِنْقَاعًا"] }
+          ],
+          "fr": "craquer"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent, l'impératif et le nom d'action de chaque verbe, avec leurs voyelles.",
+      "instruction": "Écris le présent, l'impératif et le nom d'action de ces verbes.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ وَالْمَصْدَرَ مِنْ هٰذِهِ الْأَفْعَالِ.",
+      "explain": "{ar|تَرَعْرَعَ} suit {ar|تَفَعْلَلَ} ; {ar|اِفْرَنْقَعَ} suit {ar|اِفْعَنْلَلَ}."
+    },
+    {
+      "id": "sarf-2.r09.quiz#5",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:tamaskana",
+      "distractors": ["w:tajawraba", "w:tashaytana"]
+    },
+    {
+      "id": "sarf-2.r09.quiz#6",
+      "type": "spot",
+      "instruction": "Touche le verbe de la mesure {ar|تَفَيْعَلَ}.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ تَفَيْعَلَ.",
+      "words": ["تَشَيْطَنَ", "الْوَلَدُ", "وَتَدَحْرَجَ", "الْحَجَرُ"],
+      "answers": [0],
+      "fr": "Le garçon s'est comporté en démon et la pierre a roulé.",
+      "explain": "{ar|تَشَيْطَنَ} : un {ar|ي} après la 1ʳᵉ lettre. {ar|وَتَدَحْرَجَ} (« et a roulé ») est de la mesure {ar|تَفَعْلَلَ}, sans lettre de rattachement."
+    },
+    {
+      "id": "sarf-2.r09.quiz#7",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la mesure de {ar|تَمَسْكَنَ} ?" },
+      "choices": [ { "ar": "تَمَفْعَلَ" }, { "ar": "تَفَوْعَلَ" }, { "ar": "تَفَيْعَلَ" } ],
+      "answer": 0,
+      "instruction": "Quelle mesure ?",
+      "instructionAr": "مَا الْوَزْنُ؟",
+      "explain": "Un {ar|م} est ajouté après le {ar|تَ} : {ar|تَمَفْعَلَ}."
+    },
+    {
+      "id": "sarf-2.r09.quiz#8",
+      "type": "true_false",
+      "statement": { "fr": "Le professeur donne {ar|اِحْرَنْبَى} comme verbe rattaché à la mesure {ar|اِفْعَنْلَلَ}." },
+      "answer": true,
+      "explain": "Vrai : sa mesure est {ar|اِفْعَنْلَى}, avec un {ar|ى} final."
+    },
+    {
+      "id": "sarf-2.r09.quiz#9",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:tajawraba", "w:tasaytara", "w:tafayhaqa", "w:ihranba"]
+    },
+    {
+      "id": "sarf-2.r09.quiz#10",
+      "type": "typing",
+      "ask": "question",
+      "question": "حَرْجَمَ",
+      "answers": ["اِحْرَنْجَمَ"],
+      "fr": "il a rassemblé",
+      "harakat": true,
+      "instruction": "Écris le verbe de docilité de ce verbe.",
+      "instructionAr": "اُكْتُبْ مُطَاوِعَ هٰذَا الْفِعْلِ.",
+      "explain": "Le verbe de docilité de {ar|حَرْجَمَ} est {ar|اِحْرَنْجَمَ}."
+    },
+    {
+      "id": "sarf-2.r09.quiz#11",
+      "type": "fill_gap",
+      "sentence": "{0} جِلْدُ زَيْدٍ.",
+      "fr": "Zayd a eu la chair de poule.",
+      "gaps": [ { "answers": ["اِقْشَعَرَّ"] } ],
+      "options": ["اِقْشَعَرَّ", "تَجَوْرَبَ", "اِحْرَنْبَى"],
+      "explain": "« Avoir la chair de poule » : {ar|اِقْشَعَرَّ جِلْدُ زَيْدٍ} (la phrase du professeur)."
+    },
+    {
+      "id": "sarf-2.r09.quiz#12",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|تَجَوْرَبَ}, quelle est la lettre du rattachement ?" },
+      "choices": [ { "fr": "Le {ar|و}" }, { "fr": "Le {ar|ج}" }, { "fr": "Le {ar|ب}" } ],
+      "answer": 0,
+      "explain": "{ar|ج} {ar|ر} {ar|ب} sont les trois lettres de la racine ; le {ar|و} est la lettre ajoutée pour le rattachement."
+    },
+    {
+      "id": "sarf-2.r09.quiz#13",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِطْمَأَنَّ",
+      "answers": ["يَطْمَئِنُّ"],
+      "fr": "il s'est rassuré",
+      "harakat": true,
+      "instruction": "Écris le présent de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Présent : {ar|يَ} + la racine, kasra sur l'avant-dernière lettre, dernière lettre doublée."
+    },
+    {
+      "id": "sarf-2.r09.quiz#14",
+      "type": "order",
+      "fr": "Le coq s'est hérissé.",
+      "answers": [["اِحْرَنْبَى", "الدِّيكُ"], ["الدِّيكُ", "اِحْرَنْبَى"]],
+      "punctuation": ".",
+      "explain": "Le sujet {ar|الدِّيكُ} peut suivre le verbe ou le précéder."
+    },
+    { "id": "sarf-2.r09.quiz#15", "type": "typing", "ask": "fr", "item": "w:tafayhaqa" },
+    {
+      "id": "sarf-2.r09.quiz#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd a mis ses chaussettes.",
+      "answers": ["تَجَوْرَبَ زَيْدٌ.", "زَيْدٌ تَجَوْرَبَ."],
+      "explain": "« Mettre ses chaussettes » : {ar|تَجَوْرَبَ}, puis le sujet {ar|زَيْدٌ}.",
+      "instruction": "Écris la phrase avec un verbe rattaché.",
+      "instructionAr": "اُكْتُبِ الْجُمْلَةَ بِفِعْلٍ مُلْحَقٍ."
+    }
+  ]
+}

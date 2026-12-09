@@ -1,0 +1,138 @@
+{
+  "id": "sarf-2.r09.revue-4",
+  "type": "review",
+  "title": "{ar|اِفْعَنْلَلَ} : les quatre formes et la docilité",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r09.revue-4#1",
+      "type": "tip",
+      "title": "Rappel : les quatre formes de {ar|اِفْعَنْلَلَ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le présent prend {ar|يَ} (fatha) ; l'impératif est le présent sans le {ar|يَ}, avec une hamza de liaison ; le nom d'action est {ar|اِفْعِنْلَالٌ}."
+        },
+        {
+          "type": "table",
+          "header": ["Le passé", "Le présent", "L'impératif", "Le nom d'action"],
+          "rows": [
+            ["{ar|اِفْعَنْلَلَ}", "{ar|يَفْعَنْلِلُ}", "{ar|اِفْعَنْلِلْ}", "{ar|اِفْعِنْلَالٌ}"],
+            ["{ar|اِحْرَنْجَمَ}", "{ar|يَحْرَنْجِمُ}", "{ar|اِحْرَنْجِمْ}", "{ar|اِحْرِنْجَامٌ}"],
+            ["{ar|اِفْرَنْقَعَ}", "{ar|يَفْرَنْقِعُ}", "{ar|اِفْرَنْقِعْ}", "{ar|اِفْرِنْقَاعٌ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r09.revue-4#2",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ", "الْمَصْدَرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "اِحْرَنْجَمَ" },
+            { "answers": ["يَحْرَنْجِمُ"] },
+            { "answers": ["اِحْرَنْجِمْ"] },
+            { "answers": ["اِحْرِنْجَامٌ", "اِحْرِنْجَامًا"] }
+          ],
+          "fr": "se rassembler"
+        },
+        {
+          "cells": [
+            { "given": "اِفْرَنْقَعَ" },
+            { "answers": ["يَفْرَنْقِعُ"] },
+            { "answers": ["اِفْرَنْقِعْ"] },
+            { "answers": ["اِفْرِنْقَاعٌ", "اِفْرِنْقَاعًا"] }
+          ],
+          "fr": "craquer"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent, l'impératif et le nom d'action de chaque verbe, avec leurs voyelles.",
+      "instruction": "Écris le présent, l'impératif et le nom d'action de ces verbes.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ وَالْمَصْدَرَ مِنْ هٰذِهِ الْأَفْعَالِ.",
+      "explain": "Le présent : {ar|يَ} + le passé, avec une kasra sur la dernière lettre de la racine puis une damma. L'impératif : le présent sans le {ar|يَ}, avec une hamza de liaison et un sukūn final. Le nom d'action : {ar|اِفْعِنْلَالٌ}."
+    },
+    {
+      "id": "sarf-2.r09.revue-4#3",
+      "type": "tip",
+      "title": "Le sens : la docilité du verbe transitif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Comme {ar|تَفَعْلَلَ}, la mesure {ar|اِفْعَنْلَلَ} exprime la **docilité** : le professeur dit qu'elle est « la docilité de {ar|فَعْلَلَ} transitif ». Le complément d'objet du premier verbe devient le sujet du verbe de résultat."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "حَرْجَمْتُ الْإِبِلَ.", "fr": "J'ai rassemblé les chameaux." },
+              "to": { "ar": "فَاحْرَنْجَمَتِ الْإِبِلُ.", "fr": "Et les chameaux se sont rassemblés." }
+            }
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "يُفِيدُ بَابُ افْعَنْلَلَ الْمُطَاوَعَةَ.",
+          "fr": "La mesure {ar|اِفْعَنْلَلَ} exprime la docilité."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r09.revue-4#4",
+      "type": "true_false",
+      "statement": {
+        "fr": "Dans {ar|اِحْرَنْجَمَتِ الْإِبِلُ}, {ar|الْإِبِلُ} est le sujet, et c'était le complément d'objet de {ar|حَرْجَمَ}."
+      },
+      "answer": true,
+      "explain": "Vrai : {ar|حَرْجَمْتُ الْإِبِلَ} (« j'ai rassemblé les chameaux ») donne {ar|اِحْرَنْجَمَتِ الْإِبِلُ} (« les chameaux se sont rassemblés »)."
+    },
+    {
+      "id": "sarf-2.r09.revue-4#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "حَرْجَمَ",
+      "answers": ["اِحْرَنْجَمَ"],
+      "fr": "il a rassemblé",
+      "harakat": true,
+      "instruction": "Écris le verbe de docilité de ce verbe.",
+      "instructionAr": "اُكْتُبْ مُطَاوِعَ هٰذَا الْفِعْلِ.",
+      "explain": "Le verbe de docilité de {ar|حَرْجَمَ} est {ar|اِحْرَنْجَمَ} : la hamza de liaison et un {ar|ن} ajoutés."
+    },
+    {
+      "id": "sarf-2.r09.revue-4#6",
+      "type": "sort",
+      "categories": [ { "fr": "le présent" }, { "fr": "l'impératif" }, { "fr": "le nom d'action" } ],
+      "cards": [
+        { "ar": "يَفْرَنْقِعُ", "category": 0 },
+        { "ar": "يَحْرَنْجِمُ", "category": 0 },
+        { "ar": "اِفْرَنْقِعْ", "category": 1 },
+        { "ar": "اِحْرَنْجِمْ", "category": 1 },
+        { "ar": "اِحْرِنْجَامٌ", "category": 2 },
+        { "ar": "اِفْرِنْقَاعٌ", "category": 2 }
+      ],
+      "instruction": "Présent, impératif ou nom d'action ?",
+      "instructionAr": "أَمُضَارِعٌ أَمْ أَمْرٌ أَمْ مَصْدَرٌ؟",
+      "explain": "Le présent commence par {ar|يَ}. L'impératif commence par une hamza de liaison et finit par un sukūn. Le nom d'action finit par un tanwin."
+    },
+    {
+      "id": "sarf-2.r09.revue-4#7",
+      "type": "question",
+      "prompt": { "ar": "مَا مَصْدَرُ اِحْرَنْجَمَ؟" },
+      "choices": [ { "ar": "اِحْرِنْجَامٌ" }, { "ar": "يَحْرَنْجِمُ" }, { "ar": "اِحْرَنْجِمْ" } ],
+      "answer": 0,
+      "hint": "Quel est le nom d'action de {ar|اِحْرَنْجَمَ} ?",
+      "explain": "Le nom d'action est {ar|اِحْرِنْجَامٌ} ({ar|اِفْعِنْلَالٌ}). {ar|يَحْرَنْجِمُ} est le présent et {ar|اِحْرَنْجِمْ} l'impératif."
+    },
+    {
+      "id": "sarf-2.r09.revue-4#8",
+      "type": "order",
+      "fr": "Les chameaux se sont rassemblés.",
+      "answers": [["اِحْرَنْجَمَتِ", "الْإِبِلُ"]],
+      "punctuation": ".",
+      "explain": "Le verbe est au féminin ({ar|تِ}), car {ar|الْإِبِلُ} est féminin ; le sujet suit le verbe."
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "id": "sarf-2.r09.revue-1",
+  "type": "review",
+  "title": "L'arbre du verbe de quatre lettres",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r09.revue-1#1",
+      "type": "tip",
+      "title": "Rappel : l'arbre du verbe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tu as vu au tome 4 que le verbe de quatre lettres peut être **augmenté**. Le professeur rappelle l'arbre : le verbe est **dépouillé** ou **augmenté** ; le verbe augmenté a trois ou quatre lettres de racine ; celui de quatre lettres reçoit **une** ou **deux** lettres de plus."
+        },
+        {
+          "type": "table",
+          "header": ["Lettres ajoutées", "La mesure", "Un exemple"],
+          "rows": [
+            ["aucune (verbe dépouillé)", "{ar|فَعْلَلَ}", "{ar|دَحْرَجَ}"],
+            ["une lettre", "{ar|تَفَعْلَلَ}", "{ar|تَدَحْرَجَ}"],
+            ["deux lettres", "{ar|اِفْعَلَلَّ}", "{ar|اِقْشَعَرَّ}"],
+            ["deux lettres", "{ar|اِفْعَنْلَلَ}", "{ar|اِحْرَنْجَمَ}"]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "الْفِعْلُ الرُّبَاعِيُّ الْمَزِيدُ فِيهِ حَرْفٌ وَاحِدٌ لَهُ وَزْنٌ وَاحِدٌ: تَفَعْلَلَ.",
+          "fr": "Le verbe de quatre lettres augmenté d'une lettre n'a qu'une seule mesure : {ar|تَفَعْلَلَ}."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r09.revue-1#2",
+      "type": "question",
+      "prompt": { "fr": "Combien de mesures a le verbe de quatre lettres augmenté d'**une** lettre ?" },
+      "choices": [ { "fr": "Une seule" }, { "fr": "Deux" }, { "fr": "Trois" } ],
+      "answer": 0,
+      "explain": "Une seule : {ar|تَفَعْلَلَ}. Le verbe augmenté de **deux** lettres, lui, a deux mesures : {ar|اِفْعَلَلَّ} et {ar|اِفْعَنْلَلَ}."
+    },
+    {
+      "id": "sarf-2.r09.revue-1#3",
+      "type": "sort",
+      "categories": [ { "ar": "تَفَعْلَلَ" }, { "ar": "اِفْعَلَلَّ" }, { "ar": "اِفْعَنْلَلَ" } ],
+      "cards": [
+        { "ar": "تَزَلْزَلَ", "category": 0 },
+        { "ar": "تَجَلْبَبَ", "category": 0 },
+        { "ar": "اِشْمَأَزَّ", "category": 1 },
+        { "ar": "اِقْشَعَرَّ", "category": 1 },
+        { "ar": "اِحْرَنْجَمَ", "category": 2 },
+        { "ar": "اِفْرَنْقَعَ", "category": 2 }
+      ],
+      "instruction": "Quelle mesure ?",
+      "instructionAr": "مَا الْوَزْنُ؟",
+      "explain": "{ar|تَزَلْزَلَ} et {ar|تَجَلْبَبَ} : un {ar|تَ} devant les quatre lettres. {ar|اِشْمَأَزَّ} et {ar|اِقْشَعَرَّ} : la hamza de liaison et la dernière lettre doublée. {ar|اِحْرَنْجَمَ} et {ar|اِفْرَنْقَعَ} : la hamza de liaison et un {ar|ن} après la 2ᵉ lettre."
+    },
+    {
+      "id": "sarf-2.r09.revue-1#4",
+      "type": "true_false",
+      "statement": { "fr": "Le verbe de quatre lettres augmenté de deux lettres a trois mesures." },
+      "answer": false,
+      "explain": "Faux : il en a **deux**, {ar|اِفْعَلَلَّ} et {ar|اِفْعَنْلَلَ}."
+    },
+    {
+      "id": "sarf-2.r09.revue-1#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِقْشَعَرَّ",
+      "answers": ["اِفْعَلَلَّ"],
+      "fr": "il a frissonné",
+      "harakat": true,
+      "instruction": "Écris la mesure de ce verbe.",
+      "instructionAr": "اُكْتُبْ وَزْنَ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|اِقْشَعَرَّ} : la hamza de liaison, les quatre lettres de la racine et la dernière doublée : {ar|اِفْعَلَلَّ}."
+    },
+    {
+      "id": "sarf-2.r09.revue-1#6",
+      "type": "spot",
+      "instruction": "Touche le verbe de la mesure {ar|تَفَعْلَلَ}.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ تَفَعْلَلَ.",
+      "words": ["تَزَلْزَلَتِ", "الْأَرْضُ", "الْيَوْمَ"],
+      "answers": [0],
+      "fr": "La terre a tremblé aujourd'hui.",
+      "explain": "{ar|تَزَلْزَلَتِ} : un {ar|تَ} devant la racine {ar|ز} {ar|ل} {ar|ز} {ar|ل} (le {ar|تِ} final est la marque du féminin, car {ar|الْأَرْضُ} est féminin)."
+    },
+    {
+      "id": "sarf-2.r09.revue-1#7",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:ihranjama",
+      "distractors": ["w:ifranqaa", "w:iqshaarra"]
+    },
+    { "id": "sarf-2.r09.revue-1#8", "type": "typing", "ask": "fr", "item": "w:tadahraja" }
+  ]
+}
