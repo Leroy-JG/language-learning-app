@@ -1,0 +1,179 @@
+{
+  "id": "sarf-2.r07.revue-2",
+  "type": "review",
+  "title": "Reconnaître et écrire les mesures",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r07.revue-2#1",
+      "type": "tip",
+      "title": "Comment reconnaître chaque mesure",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "هٰذِهِ الْأَفْعَالُ عَدَدُ حُرُوفِهَا خَمْسَةٌ فَلَا يُضَمُّ أَوَّلُهَا فِي الْمُضَارِعِ.",
+          "fr": "Ces verbes ont cinq lettres : leur première lettre n'est donc pas à la damma au présent."
+        },
+        { "type": "paragraph", "text": "Chaque mesure se reconnaît à la **place** de ses deux lettres ajoutées :" },
+        {
+          "type": "table",
+          "header": ["La mesure", "Ses lettres ajoutées", "Un exemple"],
+          "rows": [
+            ["{ar|اِنْفَعَلَ}", "l'alif de liaison et {ar|نْ}, devant la racine", "{ar|اِنْكَسَرَ}"],
+            [
+              "{ar|اِفْتَعَلَ}",
+              "l'alif de liaison devant, et {ar|تَ} après la 1ʳᵉ lettre de la racine",
+              "{ar|اِجْتَمَعَ}"
+            ],
+            ["{ar|تَفَعَّلَ}", "{ar|تَ} devant, et la 2ᵉ lettre de la racine doublée", "{ar|تَعَلَّمَ}"],
+            ["{ar|تَفَاعَلَ}", "{ar|تَ} devant, et un alif après la 1ʳᵉ lettre de la racine", "{ar|تَقَاتَلَ}"],
+            [
+              "{ar|اِفْعَلَّ}",
+              "l'alif de liaison devant, et la dernière lettre de la racine doublée",
+              "{ar|اِسْوَدَّ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Les mesures qui commencent par un alif de liaison ({ar|اِنْفَعَلَ}, {ar|اِفْتَعَلَ}, {ar|اِفْعَلَّ}) le perdent quand on enchaîne le mot avec ce qui précède ; celles qui commencent par {ar|تَ} ({ar|تَفَعَّلَ}, {ar|تَفَاعَلَ}) le gardent toujours."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r07.revue-2#2",
+      "type": "sort",
+      "categories": [ { "ar": "تَفَعَّلَ" }, { "ar": "تَفَاعَلَ" }, { "ar": "اِفْتَعَلَ" } ],
+      "cards": [
+        { "ar": "تَصَبَّرَ", "category": 0 },
+        { "ar": "تَطَيَّبَ", "category": 0 },
+        { "ar": "تَدَارَسَ", "category": 1 },
+        { "ar": "تَقَاتَلَ", "category": 1 },
+        { "ar": "اِكْتَسَبَ", "category": 2 },
+        { "ar": "اِجْتَمَعَ", "category": 2 }
+      ],
+      "instruction": "Quelle mesure ?",
+      "instructionAr": "مَا الْوَزْنُ؟",
+      "explain": "{ar|تَصَبَّرَ} et {ar|تَطَيَّبَ} doublent leur 2ᵉ lettre de racine ({ar|تَفَعَّلَ}). {ar|تَدَارَسَ} et {ar|تَقَاتَلَ} ont un alif après la 1ʳᵉ ({ar|تَفَاعَلَ}). {ar|اِكْتَسَبَ} et {ar|اِجْتَمَعَ} ont l'alif de liaison puis un {ar|تَ} ({ar|اِفْتَعَلَ})."
+    },
+    {
+      "id": "sarf-2.r07.revue-2#3",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ", "الْمَصْدَرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "تَصَبَّرَ" },
+            { "answers": ["يَتَصَبَّرُ"] },
+            { "answers": ["تَصَبَّرْ"] },
+            { "answers": ["تَصَبُّرٌ", "تَصَبُّرًا"] }
+          ],
+          "fr": "se forcer à patienter"
+        },
+        {
+          "cells": [
+            { "given": "تَوَسَّدَ" },
+            { "answers": ["يَتَوَسَّدُ"] },
+            { "answers": ["تَوَسَّدْ"] },
+            { "answers": ["تَوَسُّدٌ", "تَوَسُّدًا"] }
+          ],
+          "fr": "prendre pour oreiller"
+        },
+        {
+          "cells": [
+            { "given": "تَعَاوَنَ" },
+            { "answers": ["يَتَعَاوَنُ"] },
+            { "answers": ["تَعَاوَنْ"] },
+            { "answers": ["تَعَاوُنٌ", "تَعَاوُنًا"] }
+          ],
+          "fr": "s'entraider"
+        },
+        {
+          "cells": [
+            { "given": "تَصَافَحَ" },
+            { "answers": ["يَتَصَافَحُ"] },
+            { "answers": ["تَصَافَحْ"] },
+            { "answers": ["تَصَافُحٌ", "تَصَافُحًا"] }
+          ],
+          "fr": "se serrer la main"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent, l'impératif et le nom d'action de chaque verbe, avec leurs voyelles.",
+      "instruction": "Écris le présent, l'impératif et le nom d'action de ces verbes.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ وَالْمَصْدَرَ مِنْ هٰذِهِ الْأَفْعَالِ.",
+      "explain": "Le présent met {ar|يَ} devant le verbe et garde le {ar|تَ}, la shadda ou l'alif. L'impératif est le présent sans le {ar|يَ} et sans la damma finale. Le nom d'action : {ar|تَفَعُّلٌ} pour la première mesure (damma sur la 2ᵉ lettre de racine), {ar|تَفَاعُلٌ} pour la seconde (damma sur la 3ᵉ)."
+    },
+    {
+      "id": "sarf-2.r07.revue-2#4",
+      "type": "question",
+      "prompt": { "fr": "Quelle lettre est doublée dans {ar|اِسْوَدَّ} ?" },
+      "choices": [
+        { "fr": "la dernière lettre de la racine, {ar|د}" },
+        { "fr": "la 2ᵉ lettre de la racine, {ar|و}" },
+        { "fr": "la 1ʳᵉ lettre de la racine, {ar|س}" }
+      ],
+      "answer": 0,
+      "explain": "Dans {ar|اِفْعَلَّ}, c'est la dernière lettre de la racine qui est doublée : le {ar|د} de {ar|س} {ar|و} {ar|د}. Dans {ar|تَفَعَّلَ}, c'est la 2ᵉ."
+    },
+    {
+      "id": "sarf-2.r07.revue-2#5",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ", "الْمَصْدَرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "اِعْوَجَّ" },
+            { "answers": ["يَعْوَجُّ"] },
+            { "answers": ["اِعْوَجَّ", "اِعْوَجِّ", "اِعْوَجِجْ"] },
+            { "answers": ["اِعْوِجَاجٌ", "اِعْوِجَاجًا"] }
+          ],
+          "fr": "se tordre"
+        },
+        {
+          "cells": [
+            { "given": "اِخْضَرَّ" },
+            { "answers": ["يَخْضَرُّ"] },
+            { "answers": ["اِخْضَرَّ", "اِخْضَرِّ", "اِخْضَرِرْ"] },
+            { "answers": ["اِخْضِرَارٌ", "اِخْضِرَارًا"] }
+          ],
+          "fr": "verdir"
+        }
+      ],
+      "harakat": true,
+      "hint": "Pour l'impératif d'un verbe doublé, trois écritures sont justes. Écris-en une.",
+      "instruction": "Écris le présent, l'impératif et le nom d'action de ces verbes.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ وَالْمَصْدَرَ مِنْ هٰذِهِ الْأَفْعَالِ.",
+      "explain": "Le présent garde la shadda : {ar|يَعْوَجُّ}. Le nom d'action est sur {ar|اِفْعِلَالٌ} : une kasra sous la 2ᵉ lettre de racine, un alif avant la dernière. L'impératif d'un verbe doublé s'écrit comme le passé ({ar|اِعْوَجَّ}), avec la kasra ({ar|اِعْوَجِّ}) ou sans fusion ({ar|اِعْوَجِجْ})."
+    },
+    {
+      "id": "sarf-2.r07.revue-2#6",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|تَقَاتَلَ}, l'alif est placé après la 1ʳᵉ lettre de la racine." },
+      "answer": true,
+      "explain": "Oui : {ar|ق} (1ʳᵉ lettre de racine), puis l'alif de {ar|تَفَاعَلَ}, puis {ar|ت} {ar|ل}. Dans {ar|اِقْتَتَلَ}, c'est un {ar|تَ} qui suit la 1ʳᵉ lettre."
+    },
+    {
+      "id": "sarf-2.r07.revue-2#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَقَاتَلَ",
+      "answers": ["يَتَقَاتَلُ"],
+      "fr": "se combattre (le présent de ce verbe, au singulier)",
+      "harakat": true,
+      "instruction": "Écris le présent de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Le {ar|يَ} devant, l'alif qui reste, la fatha sur le {ar|ت} de la racine et la damma finale : {ar|يَتَقَاتَلُ}."
+    },
+    {
+      "id": "sarf-2.r07.revue-2#8",
+      "type": "order",
+      "fr": "Les deux armées se sont battues.",
+      "answers": [["اِقْتَتَلَ", "الْجَيْشَانِ"]],
+      "punctuation": ".",
+      "explain": "Le verbe d'abord, puis le sujet ({ar|الْجَيْشَانِ}, un duel au nominatif). Devant son sujet, le verbe reste au singulier."
+    }
+  ]
+}

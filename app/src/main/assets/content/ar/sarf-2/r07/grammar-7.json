@@ -1,0 +1,163 @@
+{
+  "id": "sarf-2.r07.grammar-7",
+  "type": "grammar",
+  "title": "{ar|تَفَاعَلَ} : le partage et faire semblant",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r07.grammar-7#1",
+      "type": "tip",
+      "title": "Premier sens de {ar|تَفَاعَلَ} : le partage",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "مِنْ مَعَانِي تَفَاعَلَ: الْمُشَارَكَةُ بَيْنَ اثْنَيْنِ فَأَكْثَرَ.",
+          "fr": "Parmi les sens de {ar|تَفَاعَلَ} : la participation entre deux ou plusieurs."
+        },
+        {
+          "type": "paragraph",
+          "text": "L'action est faite **entre deux acteurs ou plus**, chacun l'accomplissant envers l'autre. On part du verbe de la mesure {ar|فَاعَلَ} ; le sujet du verbe en {ar|تَفَاعَلَ} est formé de tous les acteurs."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "قَاتَلَ زَيْدٌ يَاسِرًا", "fr": "Zayd a combattu Yāsir" },
+              "to": { "ar": "تَقَاتَلَ زَيْدٌ وَيَاسِرٌ", "fr": "Zayd et Yāsir se sont combattus" }
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Sur la diapositive, le premier verbe est écrit {ar|قَتَلَ} (« tuer ») : c'est une faute de frappe. Le sens de la flèche vient de {ar|قَاتَلَ} (combattre), de la mesure {ar|فَاعَلَ}."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r07.grammar-7#2",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|تَقَاتَلَ زَيْدٌ وَيَاسِرٌ} ?" },
+      "choices": [
+        { "fr": "Zayd et Yāsir se sont combattus" },
+        { "fr": "Zayd a tué Yāsir" },
+        { "fr": "Zayd a fait semblant de combattre Yāsir" }
+      ],
+      "answer": 0,
+      "instruction": "Quel sens de {ar|تَفَاعَلَ} ?",
+      "instructionAr": "مَا مَعْنَى تَفَاعَلَ هُنَا؟",
+      "explain": "{ar|تَقَاتَلَ} dit la participation : deux acteurs ({ar|زَيْدٌ} et {ar|يَاسِرٌ}), chacun combat l'autre. Le sujet est formé des deux noms reliés par {ar|وَ}."
+    },
+    {
+      "id": "sarf-2.r07.grammar-7#3",
+      "type": "tip",
+      "title": "Deuxième sens de {ar|تَفَاعَلَ} : faire semblant",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "التَّظَاهُرُ بِالْفِعْلِ دُونَ الْحَقِيقَةِ.",
+          "fr": "Faire semblant de faire l'action, sans que ce soit vrai."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le sujet **montre** une qualité ou un état qu'il n'a pas. Le professeur glose avec {ar|أَظْهَرَ} (il a montré)."
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "Ce que ça veut dire"],
+          "rows": [
+            [
+              "{ar|تَعَالَمَ زَيْدٌ}",
+              "{ar|أَظْهَرَ الْعِلْمَ وَلَيْسَ عِنْدَهُ} : Zayd a fait le savant (il montre un savoir qu'il n'a pas)"
+            ],
+            ["{ar|تَغَافَلَ زَيْدٌ}", "{ar|أَظْهَرَ الْغَفْلَةَ} : Zayd a fait le distrait"],
+            ["{ar|تَنَاوَمَ زَيْدٌ}", "{ar|أَظْهَرَ النَّوْمَ} : Zayd a fait semblant de dormir"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Tu as vu avec {ar|اِفْتَعَلَ} le sens « montrer » aussi ({ar|اِعْتَذَرَ} montre son excuse). Avec {ar|تَفَاعَلَ}, ce que le sujet montre **n'est pas vrai**."
+        }
+      ]
+    },
+    { "id": "sarf-2.r07.grammar-7#4", "type": "present", "item": "w:tazahur" },
+    {
+      "id": "sarf-2.r07.grammar-7#5",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|تَغَافَلَ زَيْدٌ} ?" },
+      "choices": [
+        { "fr": "Zayd a fait le distrait" },
+        { "fr": "Zayd était vraiment distrait" },
+        { "fr": "Zayd a rendu quelqu'un distrait" }
+      ],
+      "answer": 0,
+      "instruction": "Quel sens de {ar|تَفَاعَلَ} ?",
+      "instructionAr": "مَا مَعْنَى تَفَاعَلَ هُنَا؟",
+      "explain": "{ar|تَغَافَلَ} est glosé {ar|أَظْهَرَ الْغَفْلَةَ} : Zayd montre une distraction qu'il n'a pas."
+    },
+    {
+      "id": "sarf-2.r07.grammar-7#6",
+      "type": "sort",
+      "categories": [ { "fr": "le partage" }, { "fr": "faire semblant" } ],
+      "cards": [
+        { "ar": "تَقَاتَلَ الْجَيْشَانِ", "category": 0 },
+        { "ar": "تَعَاوَنَ الطُّلَّابُ", "category": 0 },
+        { "ar": "تَعَالَمَ زَيْدٌ", "category": 1 },
+        { "ar": "تَنَاوَمَ زَيْدٌ", "category": 1 },
+        { "ar": "تَمَارَضَ زَيْدٌ", "category": 1 }
+      ],
+      "instruction": "Quel sens de {ar|تَفَاعَلَ} ?",
+      "instructionAr": "مَا مَعْنَى تَفَاعَلَ هُنَا؟",
+      "explain": "{ar|تَقَاتَلَ} et {ar|تَعَاوَنَ} ont deux acteurs ou plus. {ar|تَعَالَمَ}, {ar|تَنَاوَمَ} et {ar|تَمَارَضَ} montrent ce qu'on n'a pas : le savoir, le sommeil, la maladie."
+    },
+    {
+      "id": "sarf-2.r07.grammar-7#7",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:tanawama",
+      "distractors": ["w:taqatala", "w:taawana", "w:tasafaha"],
+      "explain": "« Il a fait semblant de dormir » : {ar|تَنَاوَمَ}. Les autres verbes de la mesure {ar|تَفَاعَلَ} disent le partage : se battre, s'entraider, se serrer la main."
+    },
+    {
+      "id": "sarf-2.r07.grammar-7#8",
+      "type": "spot",
+      "instruction": "Touche le verbe de la mesure {ar|تَفَاعَلَ}.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ تَفَاعَلَ.",
+      "words": ["تَعَلَّمَ", "تَعَالَمَ", "اِجْتَمَعَ", "كَاتَبَ"],
+      "answers": [1],
+      "fr": "il a appris, il a fait le savant, il s'est réuni, il a correspondu",
+      "explain": "{ar|تَعَالَمَ} a le {ar|تَ} devant et un alif après la 1ʳᵉ lettre. {ar|تَعَلَّمَ} double sa 2ᵉ lettre, {ar|اِجْتَمَعَ} est sur {ar|اِفْتَعَلَ}, {ar|كَاتَبَ} sur {ar|فَاعَلَ}."
+    },
+    {
+      "id": "sarf-2.r07.grammar-7#9",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدٌ.",
+      "fr": "Zayd a fait semblant de dormir.",
+      "gaps": [ { "answers": ["تَنَاوَمَ"] } ],
+      "options": ["تَنَاوَمَ", "تَقَاتَلَ", "تَعَلَّمَ"],
+      "explain": "« Faire semblant de dormir » : {ar|تَنَاوَمَ}. {ar|تَقَاتَلَ} demande deux acteurs, {ar|تَعَلَّمَ} dit apprendre."
+    },
+    {
+      "id": "sarf-2.r07.grammar-7#10",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَغَافَلَ",
+      "answers": ["تَغَافُلٌ", "تَغَافُلًا"],
+      "fr": "le fait de faire le distrait (le nom d'action de ce verbe)",
+      "harakat": true,
+      "instruction": "Écris le nom d'action de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Le nom d'action de {ar|تَفَاعَلَ} est sur {ar|تَفَاعُلٌ} : le {ar|تَ}, l'alif, puis une damma sur la 3ᵉ lettre de la racine : {ar|تَغَافُلٌ}."
+    },
+    {
+      "id": "sarf-2.r07.grammar-7#11",
+      "type": "order",
+      "fr": "Zayd et Yāsir se sont combattus.",
+      "answers": [["تَقَاتَلَ", "زَيْدٌ", "وَيَاسِرٌ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, puis les deux sujets au nominatif, reliés par {ar|وَ}."
+    }
+  ]
+}

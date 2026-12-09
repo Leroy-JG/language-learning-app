@@ -1,0 +1,129 @@
+{
+  "id": "sarf-2.r07.grammar-4",
+  "type": "grammar",
+  "title": "{ar|اِفْتَعَلَ} : montrer et choisir",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r07.grammar-4#1",
+      "type": "tip",
+      "title": "Cinquième sens de {ar|اِفْتَعَلَ} : montrer",
+      "blocks": [
+        { "type": "rappel", "ar": "الْإِظْهَارُ.", "fr": "Le fait de montrer." },
+        {
+          "type": "paragraph",
+          "text": "Le sujet **montre** ce que dit le nom d'origine. Le professeur glose avec {ar|أَظْهَرَ} (il a montré)."
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "Ce que ça veut dire"],
+          "rows": [
+            ["{ar|اِعْتَذَرَ زَيْدٌ}", "{ar|أَظْهَرَ الْعُذْرَ} : Zayd s'est excusé (il a montré son excuse)"],
+            ["{ar|اِعْتَظَمَ زَيْدٌ}", "{ar|أَظْهَرَ الْعَظَمَةَ} : Zayd a montré de la grandeur"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "{ar|اِعْتَظَمَ} est un exemple du professeur ; nous ne nous y exerçons pas. Retiens {ar|اِعْتَذَرَ}, que tu connais."
+        }
+      ]
+    },
+    { "id": "sarf-2.r07.grammar-4#2", "type": "present", "item": "w:izhar" },
+    {
+      "id": "sarf-2.r07.grammar-4#3",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|اِعْتَذَرَ زَيْدٌ} ?" },
+      "choices": [
+        { "fr": "Zayd a montré son excuse (il s'est excusé)" },
+        { "fr": "Zayd a refusé une excuse" },
+        { "fr": "Zayd a caché son excuse" }
+      ],
+      "answer": 0,
+      "explain": "{ar|اِعْتَذَرَ} vient de {ar|عُذْرٌ} (une excuse) : le professeur le glose {ar|أَظْهَرَ الْعُذْرَ}."
+    },
+    {
+      "id": "sarf-2.r07.grammar-4#4",
+      "type": "tip",
+      "title": "Sixième sens de {ar|اِفْتَعَلَ} : choisir",
+      "blocks": [
+        { "type": "rappel", "ar": "الدَّلَالَةُ عَلَى الِاخْتِيَارِ.", "fr": "Dire le choix." },
+        {
+          "type": "paragraph",
+          "text": "Quatre verbes de la mesure {ar|اِفْتَعَلَ} veulent dire **choisir**. Le professeur les écrit avec le pronom collé {ar|هُ} : « il l'a choisi »."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Ce que ça veut dire"],
+          "rows": [
+            ["{ar|اِنْتَقَاهُ}", "il l'a sélectionné (il en a pris le meilleur)"],
+            ["{ar|اِصْطَفَاهُ}", "il l'a choisi, il l'a élu"],
+            ["{ar|اِخْتَارَهُ}", "il l'a choisi"],
+            ["{ar|اِجْتَبَاهُ}", "il l'a choisi, il l'a élu"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Dans {ar|اِصْطَفَى}, le {ar|ص} est suivi d'un {ar|ط} : c'est la règle du tome 4, le {ar|تَ} de {ar|اِفْتَعَلَ} devient {ar|طَ} après {ar|ص}."
+        }
+      ]
+    },
+    { "id": "sarf-2.r07.grammar-4#5", "type": "present", "item": "w:ikhtiyar" },
+    { "id": "sarf-2.r07.grammar-4#6", "type": "present", "item": "w:intaqa" },
+    {
+      "id": "sarf-2.r07.grammar-4#7",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|اِنْتَقَاهُ الشَّيْخُ} ?" },
+      "choices": [ { "fr": "Le cheikh l'a sélectionné" }, { "fr": "Le cheikh l'a évité" }, { "fr": "Le cheikh l'a montré" } ],
+      "answer": 0,
+      "explain": "{ar|اِنْتَقَى} dit le choix ; le pronom {ar|هُ} est la chose choisie : « il l'a sélectionné »."
+    },
+    { "id": "sarf-2.r07.grammar-4#8", "type": "present", "item": "w:ijtaba" },
+    {
+      "id": "sarf-2.r07.grammar-4#9",
+      "type": "spot",
+      "instruction": "Touche les verbes qui veulent dire « choisir ».",
+      "words": ["اِخْتَارَ", "اِنْتَقَى", "اِكْتَسَبَ", "اِجْتَبَى"],
+      "answers": [0, 1, 3],
+      "fr": "il a choisi, il a sélectionné, il a acquis, il a élu",
+      "explain": "{ar|اِخْتَارَ}, {ar|اِنْتَقَى} et {ar|اِجْتَبَى} disent le choix. {ar|اِكْتَسَبَ} dit l'effort : il a acquis en s'appliquant."
+    },
+    {
+      "id": "sarf-2.r07.grammar-4#10",
+      "type": "fill_gap",
+      "sentence": "{0} الشَّيْخُ الطَّالِبَ.",
+      "fr": "Le cheikh a choisi l'étudiant.",
+      "gaps": [ { "answers": ["اِخْتَارَ"] } ],
+      "options": ["اِخْتَارَ", "اِكْتَسَبَ", "اِنْتَصَرَ"],
+      "explain": "« Choisir » : {ar|اِخْتَارَ}. Les trois verbes de la mesure {ar|اِفْتَعَلَ} proposés n'ont pas le même sens : {ar|اِكْتَسَبَ} gagne, {ar|اِنْتَصَرَ} vainc."
+    },
+    {
+      "id": "sarf-2.r07.grammar-4#11",
+      "type": "question",
+      "prompt": { "fr": "Dans quelle phrase {ar|اِفْتَعَلَ} dit-il « montrer » ?" },
+      "choices": [ { "ar": "اِعْتَذَرَ زَيْدٌ" }, { "ar": "اِجْتَمَعَ الطُّلَّابُ" }, { "ar": "اِقْتَتَلَ الْجَيْشَانِ" } ],
+      "answer": 0,
+      "explain": "{ar|اِعْتَذَرَ} = {ar|أَظْهَرَ الْعُذْرَ}. {ar|اِجْتَمَعَ} dit la docilité ou le partage, {ar|اِقْتَتَلَ} le partage."
+    },
+    {
+      "id": "sarf-2.r07.grammar-4#12",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "{0} زَيْدٌ.",
+      "answers": ["اِعْتَذَرَ"],
+      "fr": "Zayd s'est excusé.",
+      "harakat": true,
+      "hint": "Un verbe de la mesure {ar|اِفْتَعَلَ}, de la racine {ar|ع} {ar|ذ} {ar|ر}.",
+      "explain": "{ar|اِعْتَذَرَ} : l'alif de liaison, la racine {ar|ع} {ar|ذ} {ar|ر} avec un {ar|تَ} ajouté après le {ar|ع}."
+    },
+    {
+      "id": "sarf-2.r07.grammar-4#13",
+      "type": "true_false",
+      "statement": { "fr": "{ar|اِنْتَقَى}, {ar|اِصْطَفَى}, {ar|اِخْتَارَ} et {ar|اِجْتَبَى} disent tous « choisir »." },
+      "answer": true,
+      "explain": "Oui : ce sont les quatre verbes que le professeur range sous « le choix »."
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "id": "sarf-2.r07.grammar-1",
+  "type": "grammar",
+  "title": "{ar|اِنْفَعَلَ} : la docilité",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r07.grammar-1#1",
+      "type": "tip",
+      "title": "Le sens de {ar|اِنْفَعَلَ} : la docilité",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "مِنْ مَعَانِي اِنْفَعَلَ: الْمُطَاوَعَةُ.",
+          "fr": "Parmi les sens de {ar|اِنْفَعَلَ} : la docilité."
+        },
+        {
+          "type": "paragraph",
+          "text": "La docilité : l'objet **subit le résultat** de l'action. Le professeur la montre par une flèche : on part du verbe d'action, on arrive au verbe de docilité."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "كَسَرْتُ الْبَابَ", "fr": "j'ai cassé la porte" },
+              "to": { "ar": "اِنْكَسَرَ الْبَابُ", "fr": "la porte s'est cassée" }
+            },
+            {
+              "from": { "ar": "فَتَحْتُ النَّافِذَةَ", "fr": "j'ai ouvert la fenêtre" },
+              "to": { "ar": "اِنْفَتَحَتِ النَّافِذَةُ", "fr": "la fenêtre s'est ouverte" }
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le complément d'objet du verbe d'action ({ar|الْبَابَ}, à l'accusatif) devient le **sujet** du verbe de docilité ({ar|الْبَابُ}, au nominatif). Le professeur écrit {ar|اِنْفَتَحَتْ النَّافِذَةُ} ; devant l'article, le {ar|تْ} du féminin prend une kasra : {ar|اِنْفَتَحَتِ النَّافِذَةُ}."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r07.grammar-1#2",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|اِنْفَتَحَتِ النَّافِذَةُ} ?" },
+      "choices": [
+        { "fr": "La fenêtre s'est ouverte" },
+        { "fr": "J'ai ouvert la fenêtre" },
+        { "fr": "J'ai fermé la fenêtre" }
+      ],
+      "answer": 0,
+      "explain": "{ar|اِنْفَتَحَتِ} est le verbe de docilité de {ar|فَتَحَ} : la fenêtre subit le résultat. « J'ai ouvert la fenêtre » se dit {ar|فَتَحْتُ النَّافِذَةَ}."
+    },
+    {
+      "id": "sarf-2.r07.grammar-1#3",
+      "type": "fill_gap",
+      "sentence": "{0} الْبَابُ.",
+      "fr": "La porte s'est cassée.",
+      "gaps": [ { "answers": ["اِنْكَسَرَ"] } ],
+      "options": ["اِنْكَسَرَ", "كَسَرَ", "اِنْفَتَحَ"],
+      "explain": "La porte subit le résultat : {ar|اِنْكَسَرَ}, le verbe de docilité de {ar|كَسَرَ}. {ar|اِنْفَتَحَ} voudrait dire « s'est ouverte »."
+    },
+    {
+      "id": "sarf-2.r07.grammar-1#4",
+      "type": "sort",
+      "categories": [ { "fr": "verbe d'action" }, { "fr": "verbe de docilité" } ],
+      "cards": [
+        { "ar": "كَسَرَ زَيْدٌ النَّافِذَةَ", "category": 0 },
+        { "ar": "اِنْكَسَرَتِ النَّافِذَةُ", "category": 1 },
+        { "ar": "فَتَحَ زَيْدٌ الْبَابَ", "category": 0 },
+        { "ar": "اِنْفَتَحَ الْبَابُ", "category": 1 }
+      ],
+      "instruction": "Verbe d'action ou verbe de docilité ?",
+      "explain": "Avec le verbe d'action, un sujet agit sur un complément d'objet ({ar|زَيْدٌ} → {ar|النَّافِذَةَ}). Avec le verbe de docilité, c'est la fenêtre ou la porte elle-même qui est le sujet : il n'y a plus de complément d'objet."
+    },
+    {
+      "id": "sarf-2.r07.grammar-1#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "قَطَعَ",
+      "answers": ["اِنْقَطَعَ"],
+      "fr": "il a coupé → il s'est coupé (le verbe de docilité)",
+      "harakat": true,
+      "instruction": "Écris le verbe de résultat de ce verbe.",
+      "instructionAr": "اُكْتُبْ مُطَاوِعَ هٰذَا الْفِعْلِ.",
+      "explain": "Le verbe de docilité de {ar|قَطَعَ} est {ar|اِنْقَطَعَ} : l'alif de liaison, le {ar|نْ}, puis la racine {ar|ق} {ar|ط} {ar|ع}."
+    },
+    {
+      "id": "sarf-2.r07.grammar-1#6",
+      "type": "true_false",
+      "statement": {
+        "fr": "Quand on passe de {ar|كَسَرْتُ الْبَابَ} à {ar|اِنْكَسَرَ الْبَابُ}, le complément d'objet devient le sujet."
+      },
+      "answer": true,
+      "explain": "Oui : {ar|الْبَابَ} (accusatif, complément d'objet) devient {ar|الْبَابُ} (nominatif, sujet)."
+    },
+    {
+      "id": "sarf-2.r07.grammar-1#7",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:inqataa",
+      "distractors": ["w:infajara", "w:inhazama", "w:inkasara"],
+      "explain": "« Il s'est coupé » : {ar|اِنْقَطَعَ}, le verbe de docilité de {ar|قَطَعَ}. {ar|اِنْكَسَرَ} se casse, {ar|اِنْفَجَرَ} explose, {ar|اِنْهَزَمَ} est vaincu."
+    },
+    {
+      "id": "sarf-2.r07.grammar-1#8",
+      "type": "order",
+      "fr": "La porte s'est cassée.",
+      "answers": [["اِنْكَسَرَ", "الْبَابُ"], ["الْبَابُ", "اِنْكَسَرَ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, puis le sujet ; le sujet peut aussi passer avant le verbe."
+    }
+  ]
+}

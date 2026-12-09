@@ -1,0 +1,141 @@
+{
+  "id": "sarf-2.r07.practice-2",
+  "type": "grammar",
+  "title": "{ar|تَفَعَّلَ} : entraînement",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r07.practice-2#1",
+      "type": "tip",
+      "title": "Les cinq sens de {ar|تَفَعَّلَ}",
+      "blocks": [
+        { "type": "paragraph", "text": "Le professeur donne **cinq sens** à {ar|تَفَعَّلَ}." },
+        {
+          "type": "table",
+          "header": ["Le sens", "Un exemple"],
+          "rows": [
+            ["la docilité (de {ar|فَعَّلَ})", "{ar|تَعَلَّمَ}"],
+            ["se forcer", "{ar|تَصَبَّرَ}"],
+            ["prendre pour soi", "{ar|تَوَسَّدَ}"],
+            ["éviter", "{ar|تَأَثَّمَ}"],
+            ["peu à peu", "{ar|تَجَرَّعَ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "La docilité et la prise pour soi existent aussi avec {ar|اِفْتَعَلَ} : le sens ne suffit pas à reconnaître la mesure, c'est la forme du verbe qui la donne."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r07.practice-2#2",
+      "type": "sort",
+      "categories": [ { "fr": "se forcer" }, { "fr": "éviter" }, { "fr": "peu à peu" } ],
+      "cards": [
+        { "ar": "تَصَبَّرَ زَيْدٌ", "category": 0 },
+        { "ar": "تَشَجَّعَ الْجَبَانُ", "category": 0 },
+        { "ar": "تَهَجَّدَ زَيْدٌ", "category": 1 },
+        { "ar": "تَأَثَّمَ زَيْدٌ", "category": 1 },
+        { "ar": "تَجَرَّعْتُ الْمَاءَ", "category": 2 },
+        { "ar": "تَفَهَّمْتُ الْمَسْأَلَةَ", "category": 2 }
+      ],
+      "instruction": "Quel sens de {ar|تَفَعَّلَ} ?",
+      "instructionAr": "مَا مَعْنَى تَفَعَّلَ هُنَا؟",
+      "explain": "Se forcer : {ar|تَصَبَّرَ}, {ar|تَشَجَّعَ}. Éviter : {ar|تَهَجَّدَ}, {ar|تَأَثَّمَ}. Peu à peu : {ar|تَجَرَّعَ}, {ar|تَفَهَّمَ}."
+    },
+    {
+      "id": "sarf-2.r07.practice-2#3",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|تَصَبَّرَ زَيْدٌ}, quel sens de {ar|تَفَعَّلَ} ?" },
+      "choices": [ { "fr": "se forcer" }, { "fr": "éviter" }, { "fr": "peu à peu" }, { "fr": "prendre pour soi" } ],
+      "answer": 0,
+      "instruction": "Quel sens de {ar|تَفَعَّلَ} ?",
+      "instructionAr": "مَا مَعْنَى تَفَعَّلَ هُنَا؟",
+      "explain": "Le sujet se force à patienter : il n'a pas encore la patience. Le professeur nomme ce sens {ar|التَّكَلُّفُ}."
+    },
+    {
+      "id": "sarf-2.r07.practice-2#4",
+      "type": "spot",
+      "instruction": "Touche tous les verbes de la mesure {ar|تَفَعَّلَ}.",
+      "instructionAr": "عَيِّنِ الْأَفْعَالَ الَّتِي عَلَى وَزْنِ تَفَعَّلَ.",
+      "words": ["تَعَلَّمَ", "تَعَاوَنَ", "تَأَثَّمَ", "اِنْتَقَلَ"],
+      "answers": [0, 2],
+      "fr": "il a appris, ils se sont entraidés, il s'est gardé du péché, il s'est déplacé",
+      "explain": "{ar|تَعَلَّمَ} et {ar|تَأَثَّمَ} ont le {ar|تَ} devant et une lettre doublée. {ar|تَعَاوَنَ} a un alif : {ar|تَفَاعَلَ}. {ar|اِنْتَقَلَ} est sur {ar|اِفْتَعَلَ}."
+    },
+    {
+      "id": "sarf-2.r07.practice-2#5",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:tasabbara", "w:tashajjaa", "w:tajarraa", "w:tafahhama"]
+    },
+    {
+      "id": "sarf-2.r07.practice-2#6",
+      "type": "fill_gap",
+      "sentence": "أَدَّبْتُ الْوَلَدَ فَ{0} الْوَلَدُ.",
+      "fr": "J'ai éduqué l'enfant, et l'enfant a été éduqué.",
+      "gaps": [ { "answers": ["تَأَدَّبَ"] } ],
+      "options": ["تَأَدَّبَ", "تَأَثَّمَ", "تَشَجَّعَ"],
+      "explain": "Le verbe de docilité de {ar|أَدَّبَ} est {ar|تَأَدَّبَ}. {ar|تَأَثَّمَ} évite le péché, {ar|تَشَجَّعَ} se force à être courageux."
+    },
+    {
+      "id": "sarf-2.r07.practice-2#7",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ", "الْمَصْدَرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "تَوَسَّدَ" },
+            { "answers": ["يَتَوَسَّدُ"] },
+            { "answers": ["تَوَسَّدْ"] },
+            { "answers": ["تَوَسُّدٌ", "تَوَسُّدًا"] }
+          ],
+          "fr": "prendre pour oreiller"
+        },
+        {
+          "cells": [
+            { "given": "تَجَرَّعَ" },
+            { "answers": ["يَتَجَرَّعُ"] },
+            { "answers": ["تَجَرَّعْ"] },
+            { "answers": ["تَجَرُّعٌ", "تَجَرُّعًا"] }
+          ],
+          "fr": "boire gorgée après gorgée"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent, l'impératif et le nom d'action de chaque verbe, avec leurs voyelles.",
+      "instruction": "Écris le présent, l'impératif et le nom d'action de ces verbes.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ وَالْمَصْدَرَ مِنْ هٰذِهِ الْأَفْعَالِ.",
+      "explain": "Le présent : {ar|يَ} devant, le {ar|تَ} et la shadda restent. L'impératif : le présent sans {ar|يَ} ni damma finale. Le nom d'action : {ar|تَفَعُّلٌ} ({ar|تَوَسُّدٌ}, {ar|تَجَرُّعٌ})."
+    },
+    {
+      "id": "sarf-2.r07.practice-2#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَأَثَّمَ",
+      "answers": ["تَأَثُّمٌ", "تَأَثُّمًا"],
+      "fr": "le fait de se garder du péché (le nom d'action de ce verbe)",
+      "harakat": true,
+      "instruction": "Écris le nom d'action de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Le nom d'action de {ar|تَفَعَّلَ} est sur {ar|تَفَعُّلٌ} : damma sur la 2ᵉ lettre de la racine, shadda gardée : {ar|تَأَثُّمٌ}."
+    },
+    {
+      "id": "sarf-2.r07.practice-2#9",
+      "type": "true_false",
+      "statement": { "fr": "{ar|تَعَلَّمَ} est le verbe de docilité de {ar|عَلَّمَ}." },
+      "answer": true,
+      "explain": "Oui : {ar|عَلَّمْتُ زَيْدًا فَتَعَلَّمَ زَيْدٌ} : j'ai enseigné à Zayd, et Zayd a appris."
+    },
+    {
+      "id": "sarf-2.r07.practice-2#10",
+      "type": "order",
+      "fr": "Le lâche s'est forcé à être courageux.",
+      "answers": [["تَشَجَّعَ", "الْجَبَانُ"], ["الْجَبَانُ", "تَشَجَّعَ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, puis le sujet ; le sujet peut aussi passer avant le verbe."
+    }
+  ]
+}
