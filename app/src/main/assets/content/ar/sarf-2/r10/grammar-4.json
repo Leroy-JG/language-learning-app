@@ -1,0 +1,113 @@
+{
+  "id": "sarf-2.r10.grammar-4",
+  "type": "grammar",
+  "title": "Trois compléments",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r10.grammar-4#1",
+      "type": "tip",
+      "title": "Six verbes à trois compléments",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le dernier groupe : les verbes qui prennent **trois** compléments d'objet. Le professeur en cite six, tous de sens voisin : « faire savoir, informer »."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "La mesure", "Le sens"],
+          "rows": [
+            ["{ar|أَعْلَمَ}", "{ar|أَفْعَلَ}", "faire savoir"],
+            ["{ar|أَخْبَرَ}", "{ar|أَفْعَلَ}", "informer"],
+            ["{ar|أَنْبَأَ}", "{ar|أَفْعَلَ}", "annoncer"],
+            ["{ar|خَبَّرَ}", "{ar|فَعَّلَ}", "renseigner"],
+            ["{ar|نَبَّأَ}", "{ar|فَعَّلَ}", "faire part de"],
+            ["{ar|حَدَّثَ}", "{ar|فَعَّلَ}", "raconter"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Tu reconnais les mesures des chapitres 2 et 3 : {ar|أَفْعَلَ} et {ar|فَعَّلَ} rendent transitif. Le professeur donne comme exemple {ar|أَعْلَمْتُ زَيْدًا الْإِسْلَامَ جَمِيلًا} ; il ne donne pas de phrase pour les cinq autres."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r10.grammar-4#2",
+      "type": "tip",
+      "title": "Les trois compléments de {ar|أَعْلَمَ}",
+      "blocks": [
+        {
+          "type": "breakdown",
+          "ar": "أَعْلَمْتُ زَيْدًا الْإِسْلَامَ جَمِيلًا.",
+          "fr": "J'ai fait savoir à Zayd que l'islam est beau.",
+          "parts": [
+            { "ar": "أَعْلَمْتُ", "fr": "le verbe, avec le {ar|تُ} de « je » (le sujet)" },
+            { "ar": "زَيْدًا", "fr": "1ᵉʳ complément : celui qui apprend" },
+            { "ar": "الْإِسْلَامَ", "fr": "2ᵉ complément : de quoi on l'informe (à l'origine, le sujet)" },
+            { "ar": "جَمِيلًا", "fr": "3ᵉ complément : ce qu'on en dit (à l'origine, le prédicat)" }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Les deux derniers compléments forment à l'origine une phrase nominale ({ar|الْإِسْلَامُ جَمِيلٌ}), comme avec {ar|ظَنَّ}. {ar|أَعْلَمَ} vient de {ar|عَلِمَ} (« savoir »), qui a déjà deux compléments : la hamza en ajoute un troisième, celui qui apprend."
+        }
+      ]
+    },
+    { "id": "sarf-2.r10.grammar-4#3", "type": "present", "item": "w:aalama" },
+    {
+      "id": "sarf-2.r10.grammar-4#4",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|أَعْلَمْتُ زَيْدًا الْإِسْلَامَ جَمِيلًا}, lequel est le troisième complément ?" },
+      "choices": [ { "ar": "جَمِيلًا" }, { "ar": "الْإِسْلَامَ" }, { "ar": "زَيْدًا" } ],
+      "answer": 0,
+      "explain": "{ar|زَيْدًا} est le premier (celui qui apprend), {ar|الْإِسْلَامَ} le deuxième, {ar|جَمِيلًا} le troisième (le prédicat à l'origine)."
+    },
+    { "id": "sarf-2.r10.grammar-4#5", "type": "present", "item": "w:anbaa" },
+    { "id": "sarf-2.r10.grammar-4#6", "type": "present", "item": "w:nabbaa" },
+    {
+      "id": "sarf-2.r10.grammar-4#7",
+      "type": "sort",
+      "categories": [ { "fr": "deux" }, { "fr": "trois" } ],
+      "cards": [
+        { "ar": "أَعْطَى", "category": 0 },
+        { "ar": "أَعْلَمَ", "category": 1 },
+        { "ar": "ظَنَّ", "category": 0 },
+        { "ar": "أَنْبَأَ", "category": 1 },
+        { "ar": "مَنَحَ", "category": 0 },
+        { "ar": "نَبَّأَ", "category": 1 }
+      ],
+      "instruction": "Combien de compléments d'objet ce verbe prend-il, selon le professeur ?",
+      "explain": "{ar|أَعْطَى}, {ar|ظَنَّ} et {ar|مَنَحَ} prennent deux compléments. {ar|أَعْلَمَ}, {ar|أَنْبَأَ} et {ar|نَبَّأَ} font partie des six verbes à trois compléments."
+    },
+    { "id": "sarf-2.r10.grammar-4#8", "type": "present", "item": "w:khabbara" },
+    { "id": "sarf-2.r10.grammar-4#9", "type": "present", "item": "w:haddatha" },
+    {
+      "id": "sarf-2.r10.grammar-4#10",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces verbes prend trois compléments d'objet, selon le professeur ?" },
+      "choices": [ { "ar": "حَدَّثَ" }, { "ar": "أَعْطَى" }, { "ar": "جَلَسَ" } ],
+      "answer": 0,
+      "explain": "{ar|حَدَّثَ} est dans la liste des six. {ar|أَعْطَى} en prend deux ; {ar|جَلَسَ} est intransitif."
+    },
+    {
+      "id": "sarf-2.r10.grammar-4#11",
+      "type": "fill_gap",
+      "sentence": "أَعْلَمْتُ زَيْدًا الدَّرْسَ {0}.",
+      "fr": "J'ai fait savoir à Zayd que la leçon est facile.",
+      "gaps": [ { "answers": ["سَهْلًا"] } ],
+      "options": ["سَهْلًا", "سَهْلَةً", "سَهْلِينَ"],
+      "explain": "Le troisième complément est le prédicat de {ar|الدَّرْسُ} (masculin singulier) : il est à l'accusatif et s'accorde, {ar|سَهْلًا}."
+    },
+    {
+      "id": "sarf-2.r10.grammar-4#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai fait savoir à Zayd que le livre est nouveau.",
+      "answers": ["أَعْلَمْتُ زَيْدًا الْكِتَابَ جَدِيدًا."],
+      "explain": "{ar|أَعْلَمَ} : trois compléments à l'accusatif : {ar|زَيْدًا}, {ar|الْكِتَابَ}, {ar|جَدِيدًا}.",
+      "instruction": "Écris la phrase avec {ar|أَعْلَمَ} et trois compléments."
+    }
+  ]
+}
