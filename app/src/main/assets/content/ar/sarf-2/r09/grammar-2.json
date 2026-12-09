@@ -1,0 +1,120 @@
+{
+  "id": "sarf-2.r09.grammar-2",
+  "type": "grammar",
+  "title": "Le verbe rattaché à {ar|اِفْعَنْلَلَ}",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r09.grammar-2#1",
+      "type": "tip",
+      "title": "Deux lettres ajoutées et un {ar|ى} final",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le verbe de quatre lettres augmenté de **deux** lettres a deux mesures, {ar|اِفْعَلَلَّ} et {ar|اِفْعَنْلَلَ}. Le professeur donne un verbe rattaché à **{ar|اِفْعَنْلَلَ}** : {ar|اِحْرَنْبَى}. Il a la hamza de liaison et le {ar|ن} de {ar|اِحْرَنْجَمَ}, mais la dernière lettre du modèle est remplacée par un **{ar|ى}** : la lettre du rattachement. Sa mesure s'écrit {ar|اِفْعَنْلَى}."
+        },
+        {
+          "type": "breakdown",
+          "ar": "اِحْرَنْبَى",
+          "fr": "il s'est hérissé",
+          "parts": [
+            { "ar": "اِ", "fr": "la hamza de liaison de la mesure {ar|اِفْعَنْلَلَ}" },
+            { "ar": "حْ", "fr": "1ʳᵉ lettre" },
+            { "ar": "رَ", "fr": "2ᵉ lettre" },
+            { "ar": "نْ", "fr": "le {ar|ن} de la mesure {ar|اِفْعَنْلَلَ}" },
+            { "ar": "بَ", "fr": "3ᵉ lettre" },
+            {
+              "ar": "ى",
+              "fr": "le {ar|ى} final : la lettre du rattachement, à la place de la dernière lettre du modèle"
+            }
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "مِنْ مُلْحَقَاتِ الرُّبَاعِيِّ الْمَزِيدِ فِيهِ حَرْفَانِ: اِفْعَنْلَى.",
+          "fr": "Parmi les verbes rattachés au verbe de quatre lettres augmenté de deux lettres : la mesure {ar|اِفْعَنْلَى}."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le professeur donne aussi une mesure {ar|اِفْتَعْلَى}, avec {ar|اِسْتَلْقَى}. L'app ne la reprend pas : le tome 4 a présenté {ar|اِسْتَلْقَى} comme un verbe de la mesure {ar|اِسْتَفْعَلَ}, et l'analyse du professeur ici n'est pas la même."
+        }
+      ]
+    },
+    { "id": "sarf-2.r09.grammar-2#2", "type": "present", "item": "w:ihranba" },
+    {
+      "id": "sarf-2.r09.grammar-2#3",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:ihranba",
+      "distractors": ["w:ihranjama", "w:ifranqaa"]
+    },
+    {
+      "id": "sarf-2.r09.grammar-2#4",
+      "type": "tip",
+      "title": "Il se conjugue comme {ar|اِحْرَنْجَمَ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Comme tous les rattachés, {ar|اِحْرَنْبَى} suit le verbe auquel il est rattaché. Mais il finit par {ar|ى} : c'est un verbe à **finale défectueuse**. Le {ar|ى} final (un alif maqṣūra, sans points) se prononce « ā » au passé ; au présent, il devient un {ar|ي} qui reste ({ar|يَحْرَنْبِي}) ; à l'impératif, il tombe ({ar|اِحْرَنْبِ})."
+        },
+        {
+          "type": "table",
+          "header": ["Le passé", "Le présent", "L'impératif"],
+          "rows": [
+            ["{ar|اِفْعَنْلَلَ}", "{ar|يَفْعَنْلِلُ}", "{ar|اِفْعَنْلِلْ}"],
+            ["{ar|اِحْرَنْجَمَ}", "{ar|يَحْرَنْجِمُ}", "{ar|اِحْرَنْجِمْ}"],
+            ["{ar|اِفْعَنْلَى}", "{ar|يَفْعَنْلِي}", "{ar|اِفْعَنْلِ}"],
+            ["{ar|اِحْرَنْبَى}", "{ar|يَحْرَنْبِي}", "{ar|اِحْرَنْبِ}"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r09.grammar-2#5",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ"],
+      "rows": [
+        {
+          "cells": [ { "given": "اِحْرَنْجَمَ" }, { "answers": ["يَحْرَنْجِمُ"] }, { "answers": ["اِحْرَنْجِمْ"] } ],
+          "fr": "se rassembler"
+        },
+        {
+          "cells": [ { "given": "اِحْرَنْبَى" }, { "answers": ["يَحْرَنْبِي"] }, { "answers": ["اِحْرَنْبِ"] } ],
+          "fr": "se hérisser"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent et l'impératif de chaque verbe, avec leurs voyelles.",
+      "instruction": "Écris le présent et l'impératif de ces verbes.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ مِنْ هٰذِهِ الْأَفْعَالِ.",
+      "explain": "{ar|اِحْرَنْجَمَ} : {ar|يَحْرَنْجِمُ}, {ar|اِحْرَنْجِمْ}. {ar|اِحْرَنْبَى} finit par {ar|ى} : au présent le {ar|ي} reste ({ar|يَحْرَنْبِي}), à l'impératif il tombe ({ar|اِحْرَنْبِ})."
+    },
+    {
+      "id": "sarf-2.r09.grammar-2#6",
+      "type": "question",
+      "prompt": { "fr": "Quel verbe est rattaché à {ar|اِفْعَنْلَلَ} ?" },
+      "choices": [ { "ar": "اِحْرَنْبَى" }, { "ar": "اِحْرَنْجَمَ" }, { "ar": "اِفْرَنْقَعَ" } ],
+      "answer": 0,
+      "explain": "{ar|اِحْرَنْجَمَ} et {ar|اِفْرَنْقَعَ} ont quatre lettres de racine : ce sont des verbes de la mesure {ar|اِفْعَنْلَلَ}. {ar|اِحْرَنْبَى}, avec son {ar|ى} final, est rattaché à cette mesure."
+    },
+    {
+      "id": "sarf-2.r09.grammar-2#7",
+      "type": "true_false",
+      "statement": { "fr": "Le {ar|ى} final de {ar|اِحْرَنْبَى} est la lettre du rattachement." },
+      "answer": true,
+      "explain": "Vrai : il prend la place de la dernière lettre du modèle {ar|اِفْعَنْلَلَ}, pour que le verbe se conjugue comme {ar|اِحْرَنْجَمَ}."
+    },
+    {
+      "id": "sarf-2.r09.grammar-2#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le coq s'est hérissé.",
+      "answers": ["اِحْرَنْبَى الدِّيكُ.", "الدِّيكُ اِحْرَنْبَى."],
+      "explain": "« Se hérisser » : {ar|اِحْرَنْبَى}, puis le sujet {ar|الدِّيكُ} (c'est la phrase du professeur).",
+      "instruction": "Écris la phrase avec un verbe rattaché.",
+      "instructionAr": "اُكْتُبِ الْجُمْلَةَ بِفِعْلٍ مُلْحَقٍ."
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "id": "sarf-2.r09.practice-2",
+  "type": "grammar",
+  "title": "Les verbes rattachés : entraînement",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r09.practice-2#1",
+      "type": "tip",
+      "title": "Les rattachés vus dans ce chapitre",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Le verbe auquel il est rattaché", "Les mesures rattachées vues ici", "Les exemples"],
+          "rows": [
+            ["{ar|تَفَعْلَلَ}", "{ar|تَمَفْعَلَ}", "{ar|تَمَسْكَنَ}"],
+            ["{ar|تَفَعْلَلَ}", "{ar|تَفَوْعَلَ}", "{ar|تَجَوْرَبَ}"],
+            ["{ar|تَفَعْلَلَ}", "{ar|تَفَيْعَلَ}", "{ar|تَسَيْطَرَ}, {ar|تَشَيْطَنَ}, {ar|تَفَيْهَقَ}"],
+            ["{ar|اِفْعَنْلَلَ}", "{ar|اِفْعَنْلَى}", "{ar|اِحْرَنْبَى}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "La lettre du rattachement ne donne pas de sens qui revient régulièrement, contrairement à la shadda de {ar|فَعَّلَ} ou à la hamza de {ar|أَفْعَلَ}. Elle sert à faire suivre au verbe la conjugaison d'un autre verbe."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r09.practice-2#2",
+      "type": "sort",
+      "categories": [ { "ar": "تَفَعْلَلَ" }, { "ar": "اِفْعَنْلَلَ" } ],
+      "cards": [
+        { "ar": "تَجَوْرَبَ", "category": 0 },
+        { "ar": "تَسَيْطَرَ", "category": 0 },
+        { "ar": "تَمَسْكَنَ", "category": 0 },
+        { "ar": "تَشَيْطَنَ", "category": 0 },
+        { "ar": "اِحْرَنْبَى", "category": 1 }
+      ],
+      "instruction": "À quel modèle est-il rattaché ?",
+      "instructionAr": "بِأَيِّ وَزْنٍ أُلْحِقَ؟",
+      "explain": "Ceux qui ont un {ar|تَ} devant et seulement trois lettres de racine sont rattachés à {ar|تَفَعْلَلَ}. {ar|اِحْرَنْبَى} (hamza de liaison, {ar|ن} et {ar|ى} final) est rattaché à {ar|اِفْعَنْلَلَ}."
+    },
+    {
+      "id": "sarf-2.r09.practice-2#3",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|تَسَيْطَرَ}, quelle est la lettre du rattachement ?" },
+      "choices": [ { "fr": "Le {ar|ي}" }, { "fr": "Le {ar|س}" }, { "fr": "Le {ar|ر}" } ],
+      "answer": 0,
+      "explain": "Les lettres {ar|س} {ar|ط} {ar|ر} sont les trois lettres de la racine ; le {ar|ي}, après la 1ʳᵉ lettre, est ajouté pour le rattachement à {ar|تَدَحْرَجَ}."
+    },
+    {
+      "id": "sarf-2.r09.practice-2#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَشَيْطَنَ",
+      "answers": ["تَفَيْعَلَ"],
+      "fr": "il s'est comporté en démon",
+      "harakat": true,
+      "instruction": "Écris la mesure de ce verbe.",
+      "instructionAr": "اُكْتُبْ وَزْنَ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|تَشَيْطَنَ} : un {ar|ي} après la 1ʳᵉ lettre ({ar|ش}) : {ar|تَفَيْعَلَ}.",
+      "hint": "Pèse la racine de trois lettres et garde la lettre ajoutée : la réponse n'est pas {ar|تَفَعْلَلَ}."
+    },
+    {
+      "id": "sarf-2.r09.practice-2#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِحْرَنْبَى",
+      "answers": ["اِفْعَنْلَى"],
+      "fr": "il s'est hérissé",
+      "harakat": true,
+      "instruction": "Écris la mesure de ce verbe.",
+      "instructionAr": "اُكْتُبْ وَزْنَ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|اِحْرَنْبَى} : la hamza de liaison, un {ar|ن} après la 2ᵉ lettre et un {ar|ى} final : {ar|اِفْعَنْلَى}.",
+      "hint": "Pèse la racine de trois lettres et garde la lettre ajoutée : la réponse n'est pas {ar|اِفْعَنْلَلَ}."
+    },
+    {
+      "id": "sarf-2.r09.practice-2#6",
+      "type": "fill_gap",
+      "sentence": "{0} الدِّيكُ.",
+      "fr": "Le coq s'est hérissé.",
+      "gaps": [ { "answers": ["اِحْرَنْبَى"] } ],
+      "options": ["اِحْرَنْبَى", "تَجَوْرَبَ", "اِفْرَنْقَعَ"],
+      "explain": "{ar|اِحْرَنْبَى الدِّيكُ} est la phrase du professeur. {ar|تَجَوْرَبَ} (« mettre ses chaussettes ») et {ar|اِفْرَنْقَعَ} (« craquer », des doigts) ne vont pas avec un coq."
+    },
+    {
+      "id": "sarf-2.r09.practice-2#7",
+      "type": "true_false",
+      "statement": {
+        "fr": "La lettre du rattachement ne donne pas de sens qui revient régulièrement, contrairement à la shadda de {ar|فَعَّلَ}."
+      },
+      "answer": true,
+      "explain": "Vrai : c'est une des deux différences que le professeur donne (chapitre 1) entre le rattachement et les autres lettres ajoutées."
+    },
+    {
+      "id": "sarf-2.r09.practice-2#8",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:tasaytara",
+      "distractors": ["w:tashaytana", "w:tafayhaqa"]
+    },
+    {
+      "id": "sarf-2.r09.practice-2#9",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:tafayhaqa", "w:tashaytana", "w:tasaytara", "w:ihranba"]
+    },
+    { "id": "sarf-2.r09.practice-2#10", "type": "typing", "ask": "fr", "item": "w:ihranba" },
+    {
+      "id": "sarf-2.r09.practice-2#11",
+      "type": "order",
+      "fr": "Le directeur a pris le contrôle de l'école.",
+      "answers": [
+        ["تَسَيْطَرَ", "الْمُدِيرُ", "عَلَى", "الْمَدْرَسَةِ"],
+        ["الْمُدِيرُ", "تَسَيْطَرَ", "عَلَى", "الْمَدْرَسَةِ"]
+      ],
+      "punctuation": ".",
+      "explain": "Le verbe {ar|تَسَيْطَرَ} est suivi de {ar|عَلَى} et de ce qu'on domine, au génitif ({ar|الْمَدْرَسَةِ}). Le sujet peut précéder le verbe."
+    }
+  ]
+}

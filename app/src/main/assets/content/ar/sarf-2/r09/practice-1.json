@@ -1,0 +1,131 @@
+{
+  "id": "sarf-2.r09.practice-1",
+  "type": "grammar",
+  "title": "Les verbes rattachés à {ar|تَفَعْلَلَ} : entraînement",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r09.practice-1#1",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:tamaskana", "w:tajawraba", "w:tasaytara", "w:tashaytana"]
+    },
+    {
+      "id": "sarf-2.r09.practice-1#2",
+      "type": "sort",
+      "categories": [ { "ar": "تَفَعْلَلَ" }, { "fr": "rattaché" } ],
+      "cards": [
+        { "ar": "تَدَحْرَجَ", "category": 0 },
+        { "ar": "تَزَلْزَلَ", "category": 0 },
+        { "ar": "تَرَعْرَعَ", "category": 0 },
+        { "ar": "تَجَوْرَبَ", "category": 1 },
+        { "ar": "تَسَيْطَرَ", "category": 1 },
+        { "ar": "تَمَسْكَنَ", "category": 1 }
+      ],
+      "instruction": "Le verbe est-il de la mesure {ar|تَفَعْلَلَ} ou rattaché ?",
+      "instructionAr": "أَهُوَ عَلَى وَزْنِ تَفَعْلَلَ أَمْ مُلْحَقٌ بِهِ؟",
+      "explain": "{ar|تَدَحْرَجَ}, {ar|تَزَلْزَلَ} et {ar|تَرَعْرَعَ} ont **quatre** lettres de racine. {ar|تَجَوْرَبَ}, {ar|تَسَيْطَرَ} et {ar|تَمَسْكَنَ} n'en ont que **trois** : le {ar|و}, le {ar|ي} et le {ar|م} sont les lettres du rattachement."
+    },
+    {
+      "id": "sarf-2.r09.practice-1#3",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدٌ فِي كَلَامِهِ.",
+      "fr": "Zayd a parlé avec emphase.",
+      "gaps": [ { "answers": ["تَفَيْهَقَ"] } ],
+      "options": ["تَفَيْهَقَ", "تَجَوْرَبَ", "تَمَسْكَنَ"],
+      "explain": "« Parler avec emphase » : {ar|تَفَيْهَقَ}. {ar|تَجَوْرَبَ} (« mettre ses chaussettes ») et {ar|تَمَسْكَنَ} (« se faire humble ») ne donnent pas le sens demandé."
+    },
+    {
+      "id": "sarf-2.r09.practice-1#4",
+      "type": "fill_gap",
+      "sentence": "{0} الْمُدِيرُ عَلَى الْمَدْرَسَةِ.",
+      "fr": "Le directeur a pris le contrôle de l'école.",
+      "gaps": [ { "answers": ["تَسَيْطَرَ"] } ],
+      "options": ["تَسَيْطَرَ", "تَمَسْكَنَ", "تَشَيْطَنَ"],
+      "explain": "« Prendre le contrôle de » : {ar|تَسَيْطَرَ} (avec {ar|عَلَى})."
+    },
+    {
+      "id": "sarf-2.r09.practice-1#5",
+      "type": "true_false",
+      "statement": {
+        "fr": "Selon le professeur, {ar|تَجَوْرَبَ} est de la mesure {ar|تَفَوْعَلَ} : le {ar|و} est la lettre du rattachement."
+      },
+      "answer": true,
+      "explain": "Vrai : {ar|تَفَوْعَلَ} est rattachée à {ar|تَفَعْلَلَ} et se conjugue comme {ar|تَدَحْرَجَ}."
+    },
+    {
+      "id": "sarf-2.r09.practice-1#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "تَسَيْطَرَ",
+      "answers": ["تَفَيْعَلَ"],
+      "fr": "il a dominé",
+      "harakat": true,
+      "instruction": "Écris la mesure de ce verbe.",
+      "instructionAr": "اُكْتُبْ وَزْنَ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|تَسَيْطَرَ} : un {ar|ي} après la 1ʳᵉ lettre ({ar|س}) : {ar|تَفَيْعَلَ}.",
+      "hint": "Pèse la racine de trois lettres et garde la lettre ajoutée : la réponse n'est pas {ar|تَفَعْلَلَ}."
+    },
+    {
+      "id": "sarf-2.r09.practice-1#7",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ", "الْمَصْدَرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "تَشَيْطَنَ" },
+            { "answers": ["يَتَشَيْطَنُ"] },
+            { "answers": ["تَشَيْطَنْ"] },
+            { "answers": ["تَشَيْطُنٌ", "تَشَيْطُنًا"] }
+          ],
+          "fr": "agir comme un démon"
+        },
+        {
+          "cells": [
+            { "given": "تَمَسْكَنَ" },
+            { "answers": ["يَتَمَسْكَنُ"] },
+            { "answers": ["تَمَسْكَنْ"] },
+            { "answers": ["تَمَسْكُنٌ", "تَمَسْكُنًا"] }
+          ],
+          "fr": "se faire humble"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent, l'impératif et le nom d'action de chaque verbe, avec leurs voyelles.",
+      "instruction": "Écris le présent, l'impératif et le nom d'action de ces verbes.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ وَالْمَصْدَرَ مِنْ هٰذِهِ الْأَفْعَالِ.",
+      "explain": "Comme {ar|تَدَحْرَجَ} : {ar|يَتَشَيْطَنُ}, {ar|تَشَيْطَنْ}, {ar|تَشَيْطُنٌ} ; {ar|يَتَمَسْكَنُ}, {ar|تَمَسْكَنْ}, {ar|تَمَسْكُنٌ}."
+    },
+    {
+      "id": "sarf-2.r09.practice-1#8",
+      "type": "question",
+      "prompt": { "fr": "Comment se conjugue un verbe rattaché ?" },
+      "choices": [
+        { "fr": "Comme le verbe auquel il est rattaché, par exemple {ar|تَدَحْرَجَ}" },
+        { "fr": "Comme un verbe de trois lettres dépouillé" },
+        { "fr": "Il n'a ni présent ni impératif" }
+      ],
+      "answer": 0,
+      "explain": "C'est la définition du professeur : le verbe rattaché « se conjugue comme » le verbe auquel il est rattaché."
+    },
+    {
+      "id": "sarf-2.r09.practice-1#9",
+      "type": "order",
+      "fr": "L'étudiant s'est fait humble devant le directeur.",
+      "answers": [["تَمَسْكَنَ", "الطَّالِبُ", "أَمَامَ", "الْمُدِيرِ"], ["الطَّالِبُ", "تَمَسْكَنَ", "أَمَامَ", "الْمُدِيرِ"]],
+      "punctuation": ".",
+      "explain": "Le sujet {ar|الطَّالِبُ} peut suivre le verbe ou le précéder ; {ar|أَمَامَ الْمُدِيرِ} vient ensuite."
+    },
+    {
+      "id": "sarf-2.r09.practice-1#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le garçon s'est comporté en démon.",
+      "answers": ["تَشَيْطَنَ الْوَلَدُ.", "الْوَلَدُ تَشَيْطَنَ."],
+      "explain": "« Se comporter en démon » : {ar|تَشَيْطَنَ}, puis le sujet {ar|الْوَلَدُ}.",
+      "instruction": "Écris la phrase avec un verbe rattaché.",
+      "instructionAr": "اُكْتُبِ الْجُمْلَةَ بِفِعْلٍ مُلْحَقٍ."
+    }
+  ]
+}
