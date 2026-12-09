@@ -1,0 +1,159 @@
+{
+  "id": "sarf-2.r07.grammar-5",
+  "type": "grammar",
+  "title": "{ar|تَفَعَّلَ} : docilité, effort et prise pour soi",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r07.grammar-5#1",
+      "type": "tip",
+      "title": "Premier sens de {ar|تَفَعَّلَ} : la docilité",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "مِنْ مَعَانِي تَفَعَّلَ: مُطَاوَعَةُ فَعَّلَ.",
+          "fr": "Parmi les sens de {ar|تَفَعَّلَ} : la docilité de {ar|فَعَّلَ}."
+        },
+        {
+          "type": "paragraph",
+          "text": "{ar|تَفَعَّلَ} est le verbe de docilité d'un verbe de la mesure {ar|فَعَّلَ} (vue au chapitre précédent). Le sujet du verbe de docilité est le complément d'objet du verbe d'action."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "عَلَّمْتُ زَيْدًا", "fr": "j'ai enseigné à Zayd" },
+              "to": { "ar": "فَتَعَلَّمَ زَيْدٌ", "fr": "et Zayd a appris" }
+            },
+            {
+              "from": { "ar": "أَدَّبْتُ الْوَلَدَ", "fr": "j'ai éduqué l'enfant" },
+              "to": { "ar": "فَتَأَدَّبَ الْوَلَدُ", "fr": "et l'enfant a été éduqué" }
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le {ar|فَ} veut dire « et alors » : l'action du verbe d'action a eu son résultat."
+        }
+      ]
+    },
+    { "id": "sarf-2.r07.grammar-5#2", "type": "present", "item": "w:addaba" },
+    { "id": "sarf-2.r07.grammar-5#3", "type": "present", "item": "w:taaddaba" },
+    {
+      "id": "sarf-2.r07.grammar-5#4",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|أَدَّبْتُ الْوَلَدَ فَتَأَدَّبَ الْوَلَدُ} ?" },
+      "choices": [
+        { "fr": "J'ai éduqué l'enfant, et l'enfant a été éduqué" },
+        { "fr": "J'ai puni l'enfant, et il a fui" },
+        { "fr": "L'enfant m'a éduqué, et je me suis bien conduit" }
+      ],
+      "answer": 0,
+      "explain": "{ar|أَدَّبَ} est le verbe d'action, {ar|تَأَدَّبَ} son verbe de docilité : l'enfant ({ar|الْوَلَدَ}, complément d'objet) devient le sujet ({ar|الْوَلَدُ})."
+    },
+    {
+      "id": "sarf-2.r07.grammar-5#5",
+      "type": "fill_gap",
+      "sentence": "عَلَّمْتُ زَيْدًا فَ{0} زَيْدٌ.",
+      "fr": "J'ai enseigné à Zayd, et Zayd a appris.",
+      "gaps": [ { "answers": ["تَعَلَّمَ"] } ],
+      "options": ["تَعَلَّمَ", "اِنْقَطَعَ", "اِنْتَصَرَ"],
+      "explain": "{ar|تَعَلَّمَ} est le verbe de docilité de {ar|عَلَّمَ} : Zayd subit le résultat et apprend. {ar|اِنْقَطَعَ} voudrait dire « s'est coupé »."
+    },
+    {
+      "id": "sarf-2.r07.grammar-5#6",
+      "type": "tip",
+      "title": "Deuxième sens de {ar|تَفَعَّلَ} : se forcer",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "التَّكَلُّفُ عَلَى الْفِعْلِ لِلْحُصُولِ عَلَى أَصْلِ الْفِعْلِ بِمُعَانَاةٍ.",
+          "fr": "Se forcer à faire l'action pour obtenir ce que dit le nom d'origine, avec peine."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le sujet **se force** à avoir une qualité qu'il n'a pas encore. Le professeur donne trois exemples ; tu connais déjà {ar|تَصَبَّرَ} et {ar|تَكَرَّمَ} (chapitre 4 de la Morphologie 1)."
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "Ce que ça veut dire"],
+          "rows": [
+            ["{ar|تَصَبَّرَ زَيْدٌ}", "Zayd s'est forcé à patienter"],
+            ["{ar|تَشَجَّعَ الْجَبَانُ}", "le lâche s'est forcé à être courageux"],
+            ["{ar|تَكَرَّمَ الْبَخِيلُ}", "l'avare s'est forcé à être généreux"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Celui qui se force ne l'a pas naturellement : le lâche ({ar|الْجَبَانُ}) n'est pas courageux de nature, l'avare ({ar|الْبَخِيلُ}) n'est pas généreux de nature. Le verbe dit l'**effort** pour y arriver."
+        }
+      ]
+    },
+    { "id": "sarf-2.r07.grammar-5#7", "type": "present", "item": "w:takalluf" },
+    { "id": "sarf-2.r07.grammar-5#8", "type": "present", "item": "w:jaban" },
+    {
+      "id": "sarf-2.r07.grammar-5#9",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|تَكَرَّمَ الْبَخِيلُ} ?" },
+      "choices": [
+        { "fr": "L'avare s'est forcé à être généreux" },
+        { "fr": "L'avare a rendu quelqu'un généreux" },
+        { "fr": "L'avare a refusé de donner" }
+      ],
+      "answer": 0,
+      "instruction": "Quel sens de {ar|تَفَعَّلَ} ?",
+      "instructionAr": "مَا مَعْنَى تَفَعَّلَ هُنَا؟",
+      "explain": "{ar|تَكَرَّمَ} vient de {ar|كَرَمٌ} (la générosité) : le sujet se force à l'avoir. « Rendre quelqu'un généreux » se dirait avec {ar|فَعَّلَ} ; « refuser de donner » n'est pas le sens de {ar|تَكَرَّمَ}."
+    },
+    { "id": "sarf-2.r07.grammar-5#10", "type": "present", "item": "w:tashajjaa" },
+    {
+      "id": "sarf-2.r07.grammar-5#11",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:tashajjaa",
+      "distractors": ["w:tasabbara", "w:takarrama", "w:taallama"],
+      "explain": "« Il s'est forcé à être courageux » : {ar|تَشَجَّعَ}, de {ar|شَجَاعَةٌ}. {ar|تَصَبَّرَ} se force à patienter, {ar|تَكَرَّمَ} à être généreux."
+    },
+    {
+      "id": "sarf-2.r07.grammar-5#12",
+      "type": "tip",
+      "title": "Troisième sens de {ar|تَفَعَّلَ} : prendre pour soi",
+      "blocks": [
+        { "type": "rappel", "ar": "الِاتِّخَاذُ.", "fr": "Le fait de prendre pour soi." },
+        {
+          "type": "paragraph",
+          "text": "Même sens que celui d'{ar|اِفْتَعَلَ} : le sujet **prend pour lui** la chose que dit le nom d'origine."
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "Ce que ça veut dire"],
+          "rows": [
+            [
+              "{ar|تَوَسَّدَ زَيْدٌ ثَوْبَهُ}",
+              "{ar|اِتَّخَذَهُ وِسَادَةً} : Zayd a pris son vêtement pour oreiller (il l'a mis sous sa tête)"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "{ar|وِسَادَةٌ} est un oreiller : le nom d'origine de {ar|تَوَسَّدَ}. Les deux mesures {ar|اِفْتَعَلَ} (comme {ar|اِخْتَتَمَ}) et {ar|تَفَعَّلَ} disent donc « prendre pour soi »."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r07.grammar-5#13",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "{0} زَيْدٌ ثَوْبَهُ.",
+      "answers": ["تَوَسَّدَ"],
+      "fr": "Zayd a pris son vêtement pour oreiller.",
+      "harakat": true,
+      "hint": "Un verbe de la mesure {ar|تَفَعَّلَ}, de la racine {ar|و} {ar|س} {ar|د}.",
+      "explain": "{ar|تَوَسَّدَ} : le {ar|تَ} devant et la 2ᵉ lettre de la racine ({ar|س}) doublée."
+    }
+  ]
+}

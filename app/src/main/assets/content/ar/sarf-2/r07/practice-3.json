@@ -1,0 +1,117 @@
+{
+  "id": "sarf-2.r07.practice-3",
+  "type": "grammar",
+  "title": "Les cinq mesures : entraînement",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r07.practice-3#1",
+      "type": "tip",
+      "title": "Les sens des cinq mesures, d'après le professeur",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["La mesure", "Ses sens"],
+          "rows": [
+            ["{ar|اِنْفَعَلَ}", "la docilité"],
+            ["{ar|اِفْتَعَلَ}", "la docilité, prendre pour soi, le partage, l'effort, montrer, choisir"],
+            ["{ar|تَفَعَّلَ}", "la docilité, se forcer, prendre pour soi, éviter, peu à peu"],
+            ["{ar|تَفَاعَلَ}", "le partage, faire semblant"],
+            ["{ar|اِفْعَلَّ}", "la force de la couleur, les défauts"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Un même sens se trouve sous plusieurs mesures (la docilité sous trois, le partage sous deux). Pour trouver la mesure d'un verbe, regarde donc sa **forme** : ses deux lettres ajoutées."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r07.practice-3#2",
+      "type": "sort",
+      "categories": [ { "ar": "تَفَعَّلَ" }, { "ar": "تَفَاعَلَ" }, { "ar": "اِفْعَلَّ" } ],
+      "cards": [
+        { "ar": "تَجَرَّعَ", "category": 0 },
+        { "ar": "تَأَثَّمَ", "category": 0 },
+        { "ar": "تَنَاوَمَ", "category": 1 },
+        { "ar": "تَعَالَمَ", "category": 1 },
+        { "ar": "اِعْوَرَّ", "category": 2 },
+        { "ar": "اِسْوَدَّ", "category": 2 }
+      ],
+      "instruction": "Quelle mesure ?",
+      "instructionAr": "مَا الْوَزْنُ؟",
+      "explain": "{ar|تَجَرَّعَ}, {ar|تَأَثَّمَ} : {ar|تَ} devant et 2ᵉ lettre doublée. {ar|تَنَاوَمَ}, {ar|تَعَالَمَ} : {ar|تَ} devant et alif. {ar|اِعْوَرَّ}, {ar|اِسْوَدَّ} : alif de liaison et dernière lettre doublée."
+    },
+    {
+      "id": "sarf-2.r07.practice-3#3",
+      "type": "question",
+      "prompt": { "fr": "Laquelle de ces mesures dit « choisir », d'après le professeur ?" },
+      "choices": [ { "ar": "اِفْتَعَلَ" }, { "ar": "تَفَاعَلَ" }, { "ar": "اِفْعَلَّ" }, { "ar": "اِنْفَعَلَ" } ],
+      "answer": 0,
+      "explain": "Parmi les sens que donne le professeur, seul {ar|اِفْتَعَلَ} dit le choix : {ar|اِنْتَقَى}, {ar|اِصْطَفَى}, {ar|اِخْتَارَ}, {ar|اِجْتَبَى}."
+    },
+    {
+      "id": "sarf-2.r07.practice-3#4",
+      "type": "question",
+      "prompt": { "fr": "Laquelle de ces mesures dit les défauts, d'après le professeur ?" },
+      "choices": [ { "ar": "اِفْعَلَّ" }, { "ar": "تَفَعَّلَ" }, { "ar": "اِنْفَعَلَ" }, { "ar": "تَفَاعَلَ" } ],
+      "answer": 0,
+      "explain": "{ar|اِفْعَلَّ} dit la force de la couleur et les défauts : {ar|اِعْوَجَّ}, {ar|اِعْوَرَّ}."
+    },
+    {
+      "id": "sarf-2.r07.practice-3#5",
+      "type": "spot",
+      "instruction": "Touche les verbes qui disent la docilité.",
+      "words": ["اِنْكَسَرَ", "كَسَرَ", "اِنْفَتَحَ", "فَتَحَ"],
+      "answers": [0, 2],
+      "fr": "il s'est cassé, il a cassé, il s'est ouvert, il a ouvert",
+      "explain": "Le verbe de docilité n'a pas de complément d'objet : la porte s'est cassée ({ar|اِنْكَسَرَ}), la fenêtre s'est ouverte ({ar|اِنْفَتَحَ}). {ar|كَسَرَ} et {ar|فَتَحَ} sont les verbes d'action."
+    },
+    {
+      "id": "sarf-2.r07.practice-3#6",
+      "type": "question",
+      "prompt": { "fr": "Chez le professeur, laquelle de ces mesures n'a qu'un seul sens ?" },
+      "choices": [ { "ar": "اِنْفَعَلَ" }, { "ar": "تَفَعَّلَ" }, { "ar": "اِفْتَعَلَ" } ],
+      "answer": 0,
+      "explain": "{ar|اِنْفَعَلَ} n'a que la docilité. {ar|تَفَعَّلَ} a cinq sens et {ar|اِفْتَعَلَ} six."
+    },
+    {
+      "id": "sarf-2.r07.practice-3#7",
+      "type": "fill_gap",
+      "sentence": "قَرَّبْتُ الْكِتَابَ مِنَ الشَّيْخِ فَ{0} الْكِتَابُ.",
+      "fr": "J'ai approché le livre du cheikh, et le livre s'est approché.",
+      "gaps": [ { "answers": ["اِقْتَرَبَ"] } ],
+      "options": ["اِقْتَرَبَ", "اِنْقَطَعَ", "اِنْتَصَرَ"],
+      "explain": "Le verbe de docilité de {ar|قَرَّبَ} est {ar|اِقْتَرَبَ}. Le livre subit le résultat."
+    },
+    {
+      "id": "sarf-2.r07.practice-3#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "جَمَعَ",
+      "answers": ["اِجْتَمَعَ"],
+      "fr": "il a réuni → il s'est réuni (le verbe de docilité)",
+      "harakat": true,
+      "instruction": "Écris le verbe de docilité de ce verbe.",
+      "instructionAr": "اُكْتُبْ مُطَاوِعَ هٰذَا الْفِعْلِ.",
+      "explain": "Le verbe de docilité de {ar|جَمَعَ} est {ar|اِجْتَمَعَ}, sur la mesure {ar|اِفْتَعَلَ} : l'alif de liaison, {ar|ج}, un {ar|تَ}, puis {ar|م} {ar|ع}."
+    },
+    {
+      "id": "sarf-2.r07.practice-3#9",
+      "type": "true_false",
+      "statement": { "fr": "Le sens « faire semblant » se dit avec {ar|تَفَاعَلَ}." },
+      "answer": true,
+      "explain": "Oui : {ar|تَعَالَمَ}, {ar|تَغَافَلَ}, {ar|تَنَاوَمَ} montrent une qualité ou un état qu'on n'a pas."
+    },
+    {
+      "id": "sarf-2.r07.practice-3#10",
+      "type": "order",
+      "fr": "Les étudiants se sont réunis.",
+      "answers": [["اِجْتَمَعَ", "الطُّلَّابُ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, puis le sujet : devant un pluriel, le verbe reste au singulier."
+    }
+  ]
+}

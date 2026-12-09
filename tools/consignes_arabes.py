@@ -266,6 +266,12 @@ CONSIGNES = {
     # ---- cours bonus sarf-2, support 6 : les sens de فَعَّلَ et de فَاعَلَ
     "Quel sens de {ar|فَعَّلَ} ?": "مَا مَعْنَى فَعَّلَ هُنَا؟",
     "Quel sens de {ar|فَاعَلَ} ?": "مَا مَعْنَى فَاعَلَ هُنَا؟",
+    # ---- cours bonus sarf-2, support 7 : les sens des cinq mesures à deux lettres (même tournure)
+    "Quel sens de {ar|اِفْتَعَلَ} ?": "مَا مَعْنَى اِفْتَعَلَ هُنَا؟",
+    "Quel sens de {ar|تَفَعَّلَ} ?": "مَا مَعْنَى تَفَعَّلَ هُنَا؟",
+    "Quel sens de {ar|تَفَاعَلَ} ?": "مَا مَعْنَى تَفَاعَلَ هُنَا؟",
+    "Touche tous les verbes de la mesure {ar|تَفَعَّلَ}.": "عَيِّنِ الْأَفْعَالَ الَّتِي عَلَى وَزْنِ تَفَعَّلَ.",
+    "Écris le verbe de docilité de ce verbe.": "اُكْتُبْ مُطَاوِعَ هٰذَا الْفِعْلِ.",
     "A-t-il un complément d'objet ?": "أَلَهُ مَفْعُولٌ بِهِ؟",
     "Que dit le verbe de la phrase ?": "مَاذَا يَقُولُ الْفِعْلُ فِي هٰذِهِ الْجُمْلَةِ؟",
     "Le verbe en {ar|فَعَّلَ} a-t-il le même sens que son verbe de trois lettres ?": "أَمَعْنَى هٰذَا الْفِعْلِ مِثْلُ مَعْنَى فِعْلِهِ الثُّلَاثِيِّ أَمْ لَا؟",

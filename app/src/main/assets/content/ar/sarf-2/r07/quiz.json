@@ -1,0 +1,178 @@
+{
+  "id": "sarf-2.r07.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r07.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Combien de mesures le verbe de trois lettres augmenté de deux lettres a-t-il, chez le professeur ?" },
+      "choices": [ { "fr": "cinq" }, { "fr": "trois" }, { "fr": "six" } ],
+      "answer": 0,
+      "explain": "Cinq : {ar|اِنْفَعَلَ}, {ar|اِفْتَعَلَ}, {ar|تَفَعَّلَ}, {ar|تَفَاعَلَ} et {ar|اِفْعَلَّ}."
+    },
+    {
+      "id": "sarf-2.r07.quiz#2",
+      "type": "true_false",
+      "statement": { "fr": "Chez le professeur, {ar|اِنْفَعَلَ} n'a qu'un sens : la docilité." },
+      "answer": true,
+      "explain": "Oui : {ar|كَسَرْتُ الْبَابَ} → {ar|اِنْكَسَرَ الْبَابُ}, {ar|فَتَحْتُ النَّافِذَةَ} → {ar|اِنْفَتَحَتِ النَّافِذَةُ}."
+    },
+    {
+      "id": "sarf-2.r07.quiz#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la mesure de {ar|اِنْهَزَمَ} ?" },
+      "choices": [ { "ar": "اِنْفَعَلَ" }, { "ar": "اِفْتَعَلَ" }, { "ar": "اِفْعَلَّ" } ],
+      "answer": 0,
+      "instruction": "Quelle mesure ?",
+      "instructionAr": "مَا الْوَزْنُ؟",
+      "explain": "{ar|اِنْهَزَمَ} : l'alif de liaison, le {ar|نْ} devant la racine {ar|ه} {ar|ز} {ar|م} : {ar|اِنْفَعَلَ}."
+    },
+    {
+      "id": "sarf-2.r07.quiz#4",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ", "الْمَصْدَرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "تَفَاهَمَ" },
+            { "answers": ["يَتَفَاهَمُ"] },
+            { "answers": ["تَفَاهَمْ"] },
+            { "answers": ["تَفَاهُمٌ", "تَفَاهُمًا"] }
+          ],
+          "fr": "s'entendre"
+        },
+        {
+          "cells": [
+            { "given": "اِنْفَجَرَ" },
+            { "answers": ["يَنْفَجِرُ"] },
+            { "answers": ["اِنْفَجِرْ"] },
+            { "answers": ["اِنْفِجَارٌ", "اِنْفِجَارًا"] }
+          ],
+          "fr": "exploser"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent, l'impératif et le nom d'action de chaque verbe, avec leurs voyelles.",
+      "instruction": "Écris le présent, l'impératif et le nom d'action de ces verbes.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ وَالْمَصْدَرَ مِنْ هٰذِهِ الْأَفْعَالِ.",
+      "explain": "{ar|تَفَاهَمَ} : {ar|يَتَفَاهَمُ}, {ar|تَفَاهَمْ}, {ar|تَفَاهُمٌ}. {ar|اِنْفَجَرَ} : {ar|يَنْفَجِرُ}, {ar|اِنْفَجِرْ}, {ar|اِنْفِجَارٌ}."
+    },
+    {
+      "id": "sarf-2.r07.quiz#5",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:tajarraa",
+      "distractors": ["w:tahajjada", "w:taathama", "w:tashajjaa"],
+      "explain": "« Il a bu gorgée après gorgée » : {ar|تَجَرَّعَ}, de {ar|جَرْعَةٌ}, sens « peu à peu » de {ar|تَفَعَّلَ}."
+    },
+    {
+      "id": "sarf-2.r07.quiz#6",
+      "type": "spot",
+      "instruction": "Touche tous les verbes de la mesure {ar|اِفْتَعَلَ}.",
+      "instructionAr": "عَيِّنِ الْأَفْعَالَ الَّتِي عَلَى وَزْنِ اِفْتَعَلَ.",
+      "words": ["اِخْتَارَ", "اِحْمَرَّ", "اِنْتَقَى", "تَقَاتَلَ"],
+      "answers": [0, 2],
+      "fr": "il a choisi, il a rougi, il a sélectionné, ils se sont combattus",
+      "explain": "{ar|اِخْتَارَ} et {ar|اِنْتَقَى} sont sur {ar|اِفْتَعَلَ} (le sens du choix). {ar|اِحْمَرَّ} est sur {ar|اِفْعَلَّ}, {ar|تَقَاتَلَ} sur {ar|تَفَاعَلَ}."
+    },
+    {
+      "id": "sarf-2.r07.quiz#7",
+      "type": "true_false",
+      "statement": { "fr": "{ar|تَأَثَّمَ} veut dire « il a commis un péché »." },
+      "answer": false,
+      "explain": "Non : {ar|تَأَثَّمَ} évite le péché ({ar|تَجَنَّبَ الْإِثْمَ}). Commettre un péché se dit {ar|أَثِمَ}."
+    },
+    {
+      "id": "sarf-2.r07.quiz#8",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|اِخْتَتَمَ زَيْدٌ}, quel sens de {ar|اِفْتَعَلَ} ?" },
+      "choices": [ { "fr": "prendre pour soi" }, { "fr": "le partage" }, { "fr": "montrer" } ],
+      "answer": 0,
+      "instruction": "Quel sens de {ar|اِفْتَعَلَ} ?",
+      "instructionAr": "مَا مَعْنَى اِفْتَعَلَ هُنَا؟",
+      "explain": "{ar|اِخْتَتَمَ} vient de {ar|خَاتَمٌ} : le sujet prend une bague pour lui."
+    },
+    {
+      "id": "sarf-2.r07.quiz#9",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:ikhtasama", "w:tahajjada", "w:taaddaba", "w:iawajja"]
+    },
+    {
+      "id": "sarf-2.r07.quiz#10",
+      "type": "sort",
+      "categories": [ { "ar": "تَفَاعَلَ" }, { "ar": "اِفْعَلَّ" }, { "ar": "اِنْفَعَلَ" } ],
+      "cards": [
+        { "ar": "تَغَافَلَ", "category": 0 },
+        { "ar": "تَمَارَضَ", "category": 0 },
+        { "ar": "اِخْضَرَّ", "category": 1 },
+        { "ar": "اِعْوَجَّ", "category": 1 },
+        { "ar": "اِنْقَطَعَ", "category": 2 },
+        { "ar": "اِنْكَسَرَ", "category": 2 }
+      ],
+      "instruction": "Quelle mesure ?",
+      "instructionAr": "مَا الْوَزْنُ؟",
+      "explain": "{ar|تَغَافَلَ}, {ar|تَمَارَضَ} : {ar|تَ} devant et alif. {ar|اِخْضَرَّ}, {ar|اِعْوَجَّ} : dernière lettre doublée. {ar|اِنْقَطَعَ}, {ar|اِنْكَسَرَ} : alif de liaison et {ar|نْ}."
+    },
+    {
+      "id": "sarf-2.r07.quiz#11",
+      "type": "fill_gap",
+      "sentence": "{0} الْبَخِيلُ.",
+      "fr": "L'avare s'est forcé à être généreux.",
+      "gaps": [ { "answers": ["تَكَرَّمَ"] } ],
+      "options": ["تَكَرَّمَ", "تَأَثَّمَ", "تَعَالَمَ"],
+      "explain": "Se forcer à être généreux : {ar|تَكَرَّمَ}, de {ar|كَرَمٌ}. Les deux autres verbes disent éviter le péché et faire le savant."
+    },
+    {
+      "id": "sarf-2.r07.quiz#12",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "{0} وَجْهُ زَيْدٍ.",
+      "answers": ["اِسْوَدَّ"],
+      "fr": "Le visage de Zayd est devenu noir.",
+      "harakat": true,
+      "hint": "Un verbe de la mesure {ar|اِفْعَلَّ}, de la couleur noire ({ar|أَسْوَدُ}).",
+      "explain": "{ar|اِسْوَدَّ} : l'alif de liaison, {ar|س} {ar|و}, puis le {ar|د} doublé."
+    },
+    {
+      "id": "sarf-2.r07.quiz#13",
+      "type": "true_false",
+      "statement": { "fr": "{ar|تَقَاتَلَ} et {ar|اِقْتَتَلَ} sont de la même mesure." },
+      "answer": false,
+      "explain": "Non : {ar|تَقَاتَلَ} est sur {ar|تَفَاعَلَ} et {ar|اِقْتَتَلَ} sur {ar|اِفْتَعَلَ}. Les deux disent le partage, mais leurs formes sont différentes."
+    },
+    {
+      "id": "sarf-2.r07.quiz#14",
+      "type": "question",
+      "prompt": { "fr": "Dans quelle phrase {ar|تَفَاعَلَ} dit-il « faire semblant » ?" },
+      "choices": [ { "ar": "تَعَالَمَ زَيْدٌ" }, { "ar": "تَقَاتَلَ الْجَيْشَانِ" }, { "ar": "تَعَاوَنَ الطُّلَّابُ" } ],
+      "answer": 0,
+      "instruction": "Quel sens de {ar|تَفَاعَلَ} ?",
+      "instructionAr": "مَا مَعْنَى تَفَاعَلَ هُنَا؟",
+      "explain": "{ar|تَعَالَمَ} montre un savoir qu'on n'a pas. {ar|تَقَاتَلَ} et {ar|تَعَاوَنَ} disent le partage entre plusieurs acteurs."
+    },
+    {
+      "id": "sarf-2.r07.quiz#15",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِجْتَمَعَ",
+      "answers": ["اِجْتِمَاعٌ", "اِجْتِمَاعًا"],
+      "fr": "la réunion (le nom d'action de ce verbe)",
+      "harakat": true,
+      "instruction": "Écris le nom d'action de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Le nom d'action de {ar|اِفْتَعَلَ} est sur {ar|اِفْتِعَالٌ} : kasra sous le {ar|تَ} ajouté et alif avant la dernière lettre : {ar|اِجْتِمَاعٌ}."
+    },
+    {
+      "id": "sarf-2.r07.quiz#16",
+      "type": "order",
+      "fr": "J'ai bu l'eau gorgée après gorgée.",
+      "answers": [["تَجَرَّعْتُ", "الْمَاءَ"], ["الْمَاءَ", "تَجَرَّعْتُ"]],
+      "punctuation": ".",
+      "explain": "Le verbe (le sujet «je» est dans {ar|تُ}), puis le complément d'objet à l'accusatif ({ar|الْمَاءَ})."
+    }
+  ]
+}

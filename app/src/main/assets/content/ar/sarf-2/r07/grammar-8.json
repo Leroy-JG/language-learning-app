@@ -1,0 +1,198 @@
+{
+  "id": "sarf-2.r07.grammar-8",
+  "type": "grammar",
+  "title": "{ar|اِفْعَلَّ} : les couleurs et les défauts",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r07.grammar-8#1",
+      "type": "tip",
+      "title": "Premier sens de {ar|اِفْعَلَّ} : la couleur",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "مِنْ مَعَانِي اِفْعَلَّ: الدَّلَالَةُ عَلَى قُوَّةِ اللَّوْنِ.",
+          "fr": "Parmi les sens de {ar|اِفْعَلَّ} : dire la force de la couleur."
+        },
+        {
+          "type": "paragraph",
+          "text": "Avec {ar|اِفْعَلَّ}, un verbe dit qu'on **devient** de cette couleur : le professeur parle de « la force de la couleur » : on devient franchement de cette couleur (bien rouge, bien noir)."
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "Ce que ça veut dire"],
+          "rows": [
+            ["{ar|اِحْمَرَّ وَجْهُ الْفَتَاةِ}", "le visage de la jeune fille est devenu rouge (elle a rougi)"],
+            ["{ar|اِبْيَضَّ وَجْهُ زَيْدٍ}", "le visage de Zayd est devenu blanc (il a blanchi)"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le sujet est le visage ({ar|وَجْهُ}) ; la jeune fille et Zayd sont au génitif, après lui, car ils complètent le nom."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r07.grammar-8#2",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|اِحْمَرَّ وَجْهُ الْفَتَاةِ} ?" },
+      "choices": [
+        { "fr": "Le visage de la jeune fille est devenu rouge" },
+        { "fr": "Le visage de la jeune fille est devenu blanc" },
+        { "fr": "La jeune fille a lavé son visage" }
+      ],
+      "answer": 0,
+      "explain": "{ar|اِحْمَرَّ} est le verbe de la couleur rouge ({ar|أَحْمَرُ}) ; son sujet est {ar|وَجْهُ}."
+    },
+    {
+      "id": "sarf-2.r07.grammar-8#3",
+      "type": "tip",
+      "title": "Le verset 3:106",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur cite un verset où deux verbes de cette mesure se suivent (Coran 3:106)."
+        },
+        {
+          "type": "example",
+          "ar": "يَوْمَ تَبْيَضُّ وُجُوهٌ وَتَسْوَدُّ وُجُوهٌ",
+          "fr": "Au jour où certains visages s'éclaireront, et que d'autres s'assombriront."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "{ar|تَبْيَضُّ} est le présent de {ar|اِبْيَضَّ} (devenir blanc), {ar|تَسْوَدُّ} celui de {ar|اِسْوَدَّ} (devenir noir). Le {ar|تَ} est celui du féminin : le sujet est {ar|وُجُوهٌ} (des visages). La traduction dit « s'éclairer » et « s'assombrir » ; mot à mot, les verbes veulent dire « devenir blanc » et « devenir noir »."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r07.grammar-8#4",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la mesure de {ar|تَبْيَضُّ} dans le verset ?" },
+      "choices": [ { "ar": "اِفْعَلَّ" }, { "ar": "تَفَعَّلَ" }, { "ar": "اِفْتَعَلَ" } ],
+      "answer": 0,
+      "instruction": "Quelle mesure ?",
+      "instructionAr": "مَا الْوَزْنُ؟",
+      "explain": "{ar|تَبْيَضُّ} est le présent de {ar|اِبْيَضَّ}, de la mesure {ar|اِفْعَلَّ} : la dernière lettre de la racine ({ar|ض}) est doublée et porte la damma du présent."
+    },
+    {
+      "id": "sarf-2.r07.grammar-8#5",
+      "type": "true_false",
+      "statement": {
+        "fr": "Dans le verset, {ar|تَبْيَضُّ} et {ar|تَسْوَدُّ} sont les présents de {ar|اِبْيَضَّ} et de {ar|اِسْوَدَّ}."
+      },
+      "answer": true,
+      "explain": "Oui : deux verbes de la mesure {ar|اِفْعَلَّ}, qui disent le blanc et le noir."
+    },
+    {
+      "id": "sarf-2.r07.grammar-8#6",
+      "type": "tip",
+      "title": "Deuxième sens de {ar|اِفْعَلَّ} : les défauts",
+      "blocks": [
+        { "type": "rappel", "ar": "الدَّلَالَةُ عَلَى الْعُيُوبِ.", "fr": "Dire les défauts." },
+        {
+          "type": "paragraph",
+          "text": "La même mesure dit aussi un **défaut** du corps. Le professeur donne trois verbes."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Ce que ça veut dire"],
+          "rows": [
+            ["{ar|اِعْوَجَّ زَيْدٌ}", "Zayd s'est tordu (il est devenu tordu)"],
+            ["{ar|اِعْوَرَّ}", "il est devenu borgne"],
+            ["{ar|اِعْمَشَّ}", "cité par le professeur sans traduction ; il n'y a pas d'exercice dessus"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Tu as vu {ar|اِعْوَجَّ} et {ar|اِعْوَرَّ} au tome 4. Les défauts se disent avec le même modèle que les couleurs."
+        }
+      ]
+    },
+    { "id": "sarf-2.r07.grammar-8#7", "type": "present", "item": "w:ayb" },
+    {
+      "id": "sarf-2.r07.grammar-8#8",
+      "type": "sort",
+      "categories": [ { "fr": "une couleur" }, { "fr": "un défaut" } ],
+      "cards": [
+        { "ar": "اِحْمَرَّ", "category": 0 },
+        { "ar": "اِخْضَرَّ", "category": 0 },
+        { "ar": "اِسْوَدَّ", "category": 0 },
+        { "ar": "اِعْوَرَّ", "category": 1 },
+        { "ar": "اِعْوَجَّ", "category": 1 }
+      ],
+      "instruction": "Une couleur ou un défaut ?",
+      "explain": "{ar|اِحْمَرَّ}, {ar|اِخْضَرَّ}, {ar|اِسْوَدَّ} : on devient rouge, vert, noir. {ar|اِعْوَرَّ}, {ar|اِعْوَجَّ} : on devient borgne, tordu."
+    },
+    {
+      "id": "sarf-2.r07.grammar-8#9",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:ibyadda",
+      "distractors": ["w:iswadda", "w:ikhdarra", "w:iawarra"],
+      "explain": "« Il est devenu blanc » : {ar|اِبْيَضَّ}, de {ar|أَبْيَضُ}. {ar|اِسْوَدَّ} devient noir, {ar|اِخْضَرَّ} vert, {ar|اِعْوَرَّ} borgne."
+    },
+    {
+      "id": "sarf-2.r07.grammar-8#10",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِبْيَضَّ",
+      "answers": ["يَبْيَضُّ"],
+      "fr": "il est devenu blanc (le présent de ce verbe, à la forme « il »)",
+      "harakat": true,
+      "instruction": "Écris le présent de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Le {ar|يَ} devant, la shadda gardée et la damma finale : {ar|يَبْيَضُّ}."
+    },
+    {
+      "id": "sarf-2.r07.grammar-8#11",
+      "type": "fill_gap",
+      "sentence": "{0} وَجْهُ الْفَتَاةِ.",
+      "fr": "Le visage de la jeune fille est devenu rouge.",
+      "gaps": [ { "answers": ["اِحْمَرَّ"] } ],
+      "options": ["اِحْمَرَّ", "اِسْوَدَّ", "اِعْوَرَّ"],
+      "explain": "Le rouge : {ar|اِحْمَرَّ}. {ar|اِسْوَدَّ} serait noir, {ar|اِعْوَرَّ} dirait que le visage est borgne."
+    },
+    {
+      "id": "sarf-2.r07.grammar-8#12",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ", "الْمَصْدَرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "اِسْوَدَّ" },
+            { "answers": ["يَسْوَدُّ"] },
+            { "answers": ["اِسْوَدَّ", "اِسْوَدِّ", "اِسْوَدِدْ"] },
+            { "answers": ["اِسْوِدَادٌ", "اِسْوِدَادًا"] }
+          ],
+          "fr": "devenir noir"
+        },
+        {
+          "cells": [
+            { "given": "اِبْيَضَّ" },
+            { "answers": ["يَبْيَضُّ"] },
+            { "answers": ["اِبْيَضَّ", "اِبْيَضِّ", "اِبْيَضِضْ"] },
+            { "answers": ["اِبْيِضَاضٌ", "اِبْيِضَاضًا"] }
+          ],
+          "fr": "devenir blanc"
+        }
+      ],
+      "harakat": true,
+      "hint": "Pour l'impératif d'un verbe doublé, trois écritures sont justes. Écris-en une.",
+      "instruction": "Écris le présent, l'impératif et le nom d'action de ces verbes.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ وَالْمَصْدَرَ مِنْ هٰذِهِ الْأَفْعَالِ.",
+      "explain": "Le présent garde la shadda ({ar|يَسْوَدُّ}). Le nom d'action est sur {ar|اِفْعِلَالٌ} : {ar|اِسْوِدَادٌ}, {ar|اِبْيِضَاضٌ}. L'impératif s'écrit comme le passé, avec la kasra, ou sans fusion."
+    },
+    {
+      "id": "sarf-2.r07.grammar-8#13",
+      "type": "order",
+      "fr": "Le visage de Zayd est devenu blanc.",
+      "answers": [["اِبْيَضَّ", "وَجْهُ", "زَيْدٍ"], ["وَجْهُ", "زَيْدٍ", "اِبْيَضَّ"]],
+      "punctuation": ".",
+      "explain": "Le sujet est {ar|وَجْهُ} (au nominatif), complété par {ar|زَيْدٍ} (au génitif) ; il peut suivre le verbe ou le précéder."
+    }
+  ]
+}

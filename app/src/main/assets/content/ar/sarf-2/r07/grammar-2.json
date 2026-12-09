@@ -1,0 +1,134 @@
+{
+  "id": "sarf-2.r07.grammar-2",
+  "type": "grammar",
+  "title": "{ar|اِفْتَعَلَ} : la docilité et prendre pour soi",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r07.grammar-2#1",
+      "type": "tip",
+      "title": "Premier sens de {ar|اِفْتَعَلَ} : la docilité",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "مِنْ مَعَانِي اِفْتَعَلَ: الْمُطَاوَعَةُ.",
+          "fr": "Parmi les sens de {ar|اِفْتَعَلَ} : la docilité."
+        },
+        {
+          "type": "paragraph",
+          "text": "{ar|اِفْتَعَلَ} dit lui aussi la docilité, comme {ar|اِنْفَعَلَ}. Le professeur note que le verbe d'action peut être un verbe de trois lettres ({ar|جَمَعَ}) ou un verbe de la mesure {ar|فَعَّلَ} ({ar|قَرَّبَ}), qui a quatre lettres."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "جَمَعْتُ الطُّلَّابَ", "fr": "j'ai réuni les étudiants" },
+              "to": { "ar": "اِجْتَمَعَ الطُّلَّابُ", "fr": "les étudiants se sont réunis" }
+            },
+            {
+              "from": { "ar": "قَرَّبْتُ الْكِتَابَ مِنَ الشَّيْخِ", "fr": "j'ai approché le livre du cheikh" },
+              "to": { "ar": "اِقْتَرَبَ الْكِتَابُ", "fr": "le livre s'est approché" }
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le complément d'objet du verbe d'action devient, ici encore, le sujet du verbe de docilité : {ar|الطُّلَّابَ} → {ar|الطُّلَّابُ}, {ar|الْكِتَابَ} → {ar|الْكِتَابُ}."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r07.grammar-2#2",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|اِقْتَرَبَ الْكِتَابُ} ?" },
+      "choices": [
+        { "fr": "Le livre s'est approché" },
+        { "fr": "J'ai approché le livre" },
+        { "fr": "Le livre est resté loin" }
+      ],
+      "answer": 0,
+      "explain": "{ar|اِقْتَرَبَ} est le verbe de docilité de {ar|قَرَّبَ}. « J'ai approché le livre » se dit {ar|قَرَّبْتُ الْكِتَابَ}."
+    },
+    {
+      "id": "sarf-2.r07.grammar-2#3",
+      "type": "fill_gap",
+      "sentence": "{0} الطُّلَّابُ.",
+      "fr": "Les étudiants se sont réunis.",
+      "gaps": [ { "answers": ["اِجْتَمَعَ"] } ],
+      "options": ["اِجْتَمَعَ", "جَمَعَ", "اِنْتَصَرَ"],
+      "explain": "« Se sont réunis » : {ar|اِجْتَمَعَ}, le verbe de docilité de {ar|جَمَعَ}. Devant un pluriel, le verbe reste au singulier. {ar|جَمَعَ الطُّلَّابُ} dirait que les étudiants ont réuni quelque chose."
+    },
+    {
+      "id": "sarf-2.r07.grammar-2#4",
+      "type": "tip",
+      "title": "Deuxième sens de {ar|اِفْتَعَلَ} : prendre pour soi",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "اِتِّخَاذُ الْفَاعِلِ شَيْئًا يَدُلُّ عَلَيْهِ أَصْلُ الْفِعْلِ.",
+          "fr": "Le sujet prend pour lui une chose que dit le nom d'origine du verbe."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le verbe est tiré d'un nom : celui qui l'accomplit **prend pour lui** la chose que ce nom désigne. Le professeur glose les deux premiers verbes avec {ar|اِتَّخَذَ} ; il cite les deux autres sans glose."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Ce que ça veut dire"],
+          "rows": [
+            ["{ar|اِخْتَتَمَ}", "{ar|اِتَّخَذَ خَاتَمًا} : il a pris une bague pour lui (il l'a mise)"],
+            ["{ar|اِخْتَدَمَ}", "{ar|اِتَّخَذَ خَادِمًا} : il a pris un serviteur pour lui"],
+            ["{ar|اِفْتَرَشَ}", "il a pris pour lit (tu l'as vu au tome 4)"],
+            ["{ar|اِتَّزَرَ}", "il a mis un izar (un tissu enroulé autour de la taille)"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "{ar|خَاتَمٌ} (une bague), {ar|خَادِمٌ} (un serviteur), {ar|فِرَاشٌ} (un lit), {ar|إِزَارٌ} (un izar) : le nom d'origine dit **ce qu'on prend**. {ar|اِخْتَدَمَ} est un exemple du professeur ; il n'y a pas d'exercice dessus."
+        }
+      ]
+    },
+    { "id": "sarf-2.r07.grammar-2#5", "type": "present", "item": "w:ittikhadh" },
+    {
+      "id": "sarf-2.r07.grammar-2#6",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|اِخْتَتَمَ زَيْدٌ} ?" },
+      "choices": [
+        { "fr": "Zayd s'est mis une bague" },
+        { "fr": "Zayd a offert une bague" },
+        { "fr": "Zayd a perdu une bague" }
+      ],
+      "answer": 0,
+      "explain": "{ar|اِخْتَتَمَ} vient de {ar|خَاتَمٌ} : le professeur le glose {ar|اِتَّخَذَ خَاتَمًا}. Le sujet prend la bague pour lui."
+    },
+    {
+      "id": "sarf-2.r07.grammar-2#7",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:iftarasha",
+      "distractors": ["w:ittazara", "w:iktasaba", "w:iqtaraba"],
+      "explain": "« Il a pris pour lit » : {ar|اِفْتَرَشَ}, de {ar|فِرَاشٌ}. {ar|اِتَّزَرَ} met un izar, {ar|اِكْتَسَبَ} gagne, {ar|اِقْتَرَبَ} s'approche."
+    },
+    {
+      "id": "sarf-2.r07.grammar-2#8",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "{0} زَيْدٌ.",
+      "answers": ["اِخْتَتَمَ"],
+      "fr": "Zayd s'est mis une bague.",
+      "harakat": true,
+      "hint": "Un verbe de la mesure {ar|اِفْتَعَلَ}, de la racine {ar|خ} {ar|ت} {ar|م}.",
+      "explain": "{ar|اِخْتَتَمَ} : l'alif de liaison, la racine {ar|خ} {ar|ت} {ar|م} avec un {ar|تَ} ajouté après le {ar|خ}."
+    },
+    {
+      "id": "sarf-2.r07.grammar-2#9",
+      "type": "true_false",
+      "statement": { "fr": "{ar|اِخْتَتَمَ} vient de {ar|خَاتَمٌ} (une bague)." },
+      "answer": true,
+      "explain": "Oui : la racine {ar|خ} {ar|ت} {ar|م} est celle de {ar|خَاتَمٌ}. Le verbe dit qu'on prend une bague pour soi."
+    }
+  ]
+}

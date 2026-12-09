@@ -1,0 +1,141 @@
+{
+  "id": "sarf-2.r07.grammar-3",
+  "type": "grammar",
+  "title": "{ar|اِفْتَعَلَ} : le partage et l'effort",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r07.grammar-3#1",
+      "type": "tip",
+      "title": "Troisième sens de {ar|اِفْتَعَلَ} : le partage",
+      "blocks": [
+        { "type": "rappel", "ar": "التَّشَارُكُ.", "fr": "Le partage (faire l'action à deux ou à plusieurs)." },
+        {
+          "type": "paragraph",
+          "text": "Avec ce sens, l'action est faite **par deux acteurs ou plus**, l'un contre l'autre ou l'un avec l'autre. Le professeur donne deux exemples."
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "Ce que ça veut dire"],
+          "rows": [
+            [
+              "{ar|اِخْتَصَمَ زَيْدٌ وَعَمْرٌو}",
+              "Zayd et ʿAmr se sont querellés (ils ont plaidé l'un contre l'autre)"
+            ],
+            ["{ar|اِقْتَتَلَ الْجَيْشَانِ}", "les deux armées se sont battues"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Il faut au moins deux acteurs : un duel ({ar|الْجَيْشَانِ}), un pluriel, ou deux noms coordonnés avec {ar|وَ} ({ar|زَيْدٌ وَعَمْرٌو})."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Tu connais ce sens avec {ar|تَفَاعَلَ} : {ar|اِقْتَتَلَ} et {ar|تَقَاتَلَ} disent la même chose, ils se sont battus."
+        }
+      ]
+    },
+    { "id": "sarf-2.r07.grammar-3#2", "type": "present", "item": "w:tasharuk" },
+    { "id": "sarf-2.r07.grammar-3#3", "type": "present", "item": "w:ikhtasama" },
+    {
+      "id": "sarf-2.r07.grammar-3#4",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|اِقْتَتَلَ الْجَيْشَانِ} ?" },
+      "choices": [
+        { "fr": "Les deux armées se sont battues" },
+        { "fr": "Une armée a vaincu l'autre" },
+        { "fr": "Les deux armées ont fait la paix" }
+      ],
+      "answer": 0,
+      "explain": "{ar|اِقْتَتَلَ} dit le partage : les deux armées se battent l'une contre l'autre. Le sujet est un duel."
+    },
+    {
+      "id": "sarf-2.r07.grammar-3#5",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:ikhtasama",
+      "distractors": ["w:ikhtara", "w:intasara", "w:ijtamaa"],
+      "explain": "« Il s'est querellé » : {ar|اِخْتَصَمَ}, sur {ar|اِفْتَعَلَ}, avec le sens du partage."
+    },
+    {
+      "id": "sarf-2.r07.grammar-3#6",
+      "type": "tip",
+      "title": "Quatrième sens de {ar|اِفْتَعَلَ} : l'effort",
+      "blocks": [
+        { "type": "rappel", "ar": "التَّصَرُّفُ بِاجْتِهَادٍ.", "fr": "Agir en s'appliquant." },
+        {
+          "type": "paragraph",
+          "text": "Le verbe dit que le sujet fait l'action **en s'y appliquant**, avec effort. Le professeur glose chaque exemple avec {ar|اِجْتَهَدَ}."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Ce que ça veut dire"],
+          "rows": [
+            [
+              "{ar|اِكْتَسَبَ}",
+              "{ar|اِجْتَهَدَ فِي الْكَسْبِ} : il s'est appliqué à gagner (il a acquis par son effort)"
+            ],
+            ["{ar|اِكْتَتَبَ}", "{ar|اِجْتَهَدَ فِي الْكِتَابَةِ} : il s'est appliqué à écrire"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Compare : {ar|كَتَبَ} dit seulement « écrire » ; {ar|اِكْتَتَبَ} dit « écrire avec application ». Le mot {ar|اِجْتِهَادٌ} (l'application, vu au tome 3) vient de la même famille que {ar|اِجْتَهَدَ}."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r07.grammar-3#7",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|اِكْتَسَبَ زَيْدٌ الْعِلْمَ}, quel sens de {ar|اِفْتَعَلَ} ?" },
+      "choices": [
+        { "fr": "l'effort : il a acquis le savoir en s'appliquant" },
+        { "fr": "le partage : plusieurs ont acquis le savoir" },
+        { "fr": "la docilité : le savoir s'est acquis tout seul" }
+      ],
+      "answer": 0,
+      "instruction": "Quel sens de {ar|اِفْتَعَلَ} ?",
+      "instructionAr": "مَا مَعْنَى اِفْتَعَلَ هُنَا؟",
+      "explain": "Le sujet est un seul acteur ({ar|زَيْدٌ}) qui fait l'action avec application : c'est l'effort. Le professeur glose {ar|اِكْتَسَبَ} par {ar|اِجْتَهَدَ فِي الْكَسْبِ}."
+    },
+    {
+      "id": "sarf-2.r07.grammar-3#8",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدٌ وَعَمْرٌو.",
+      "fr": "Zayd et ʿAmr se sont querellés.",
+      "gaps": [ { "answers": ["اِخْتَصَمَ"] } ],
+      "options": ["اِخْتَصَمَ", "اِنْتَصَرَ", "اِكْتَسَبَ"],
+      "explain": "Deux acteurs qui se querellent : {ar|اِخْتَصَمَ}, le partage. Devant ses deux sujets, le verbe reste au singulier."
+    },
+    {
+      "id": "sarf-2.r07.grammar-3#9",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِجْتَهَدَ فِي الْكِتَابَةِ",
+      "answers": ["اِكْتَتَبَ"],
+      "fr": "il s'est appliqué à écrire (un verbe de la mesure {ar|اِفْتَعَلَ} qui dit la même chose)",
+      "harakat": true,
+      "instruction": "Écris le verbe de la mesure {ar|اِفْتَعَلَ} qui dit la même chose.",
+      "explain": "Le professeur glose {ar|اِكْتَتَبَ} par {ar|اِجْتَهَدَ فِي الْكِتَابَةِ}."
+    },
+    {
+      "id": "sarf-2.r07.grammar-3#10",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|اِخْتَصَمَ زَيْدٌ وَعَمْرٌو}, il y a deux acteurs." },
+      "answer": true,
+      "explain": "Oui : {ar|زَيْدٌ} et {ar|عَمْرٌو}. Le sens du partage a besoin d'au moins deux acteurs."
+    },
+    {
+      "id": "sarf-2.r07.grammar-3#11",
+      "type": "order",
+      "fr": "Zayd et ʿAmr se sont querellés.",
+      "answers": [["اِخْتَصَمَ", "زَيْدٌ", "وَعَمْرٌو"]],
+      "punctuation": ".",
+      "explain": "Le verbe, puis les deux sujets au nominatif, reliés par {ar|وَ}."
+    }
+  ]
+}
