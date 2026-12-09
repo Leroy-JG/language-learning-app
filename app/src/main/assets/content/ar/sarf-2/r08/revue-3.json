@@ -1,0 +1,107 @@
+{
+  "id": "sarf-2.r08.revue-3",
+  "type": "review",
+  "title": "Rappel : la demande et le fait de trouver tel",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r08.revue-3#1",
+      "type": "tip",
+      "title": "Deux sens que tu connais",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur rappelle d'abord deux sens de la mesure, vus au tome 4. Il explique chaque verbe avec {ar|أَيْ} (« c'est-à-dire »)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**La demande** ({ar|الطَّلَبُ}) : le verbe veut dire qu'on demande ce que dit le mot d'origine."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Ce que dit le professeur", "En français"],
+          "rows": [
+            ["{ar|اِسْتَغْفَرَ}", "{ar|طَلَبَ الْمَغْفِرَةِ}", "il a demandé le pardon"],
+            ["{ar|اِسْتَفْهَمَ}", "{ar|طَلَبَ الْفَهْمِ}", "il a demandé à comprendre"],
+            ["{ar|اِسْتَخَارَ}", "{ar|طَلَبَ الْخَيْرِ}", "il a demandé le meilleur"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "**Trouver tel** ({ar|الْمُصَادَفَةُ}) : le verbe veut dire qu'on trouve quelqu'un ou quelque chose dans l'état que dit le mot d'origine."
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "En français"],
+          "rows": [
+            ["{ar|اِسْتَحْسَنَ زَيْدٌ الْكِتَابَ}", "Zayd a trouvé le livre bien."],
+            ["{ar|اِسْتَكْرَمَ زَيْدٌ يَاسِرًا}", "Zayd a trouvé Yāsir noble (généreux)."],
+            ["{ar|اِسْتَجْمَلَ زَيْدٌ يَاسِرًا}", "Zayd a trouvé Yāsir beau."]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "مِنْ مَعَانِي اسْتَفْعَلَ: الطَّلَبُ وَالْمُصَادَفَةُ.",
+          "fr": "Parmi les sens de {ar|اِسْتَفْعَلَ} : la demande et le fait de trouver (quelqu'un ou quelque chose) tel."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r08.revue-3#2",
+      "type": "sort",
+      "categories": [ { "fr": "la demande" }, { "fr": "trouver tel" } ],
+      "cards": [
+        { "ar": "اِسْتَفْهَمَ", "category": 0 },
+        { "ar": "اِسْتَرْشَدَ", "category": 0 },
+        { "ar": "اِسْتَحْسَنَ", "category": 1 },
+        { "ar": "اِسْتَكْرَمَ", "category": 1 }
+      ],
+      "instruction": "Quel sens ?",
+      "explain": "{ar|اِسْتَفْهَمَ} (demander des explications) et {ar|اِسْتَرْشَدَ} (demander conseil) : la demande. {ar|اِسْتَحْسَنَ} (trouver bien) et {ar|اِسْتَكْرَمَ} (trouver noble) : on trouve quelqu'un ou quelque chose tel."
+    },
+    {
+      "id": "sarf-2.r08.revue-3#3",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:istaghfara", "w:istahsana", "w:istakrama", "w:istafhama"]
+    },
+    {
+      "id": "sarf-2.r08.revue-3#4",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|اِسْتَجْمَلَ زَيْدٌ يَاسِرًا} ?" },
+      "choices": [
+        { "fr": "Zayd a trouvé Yāsir beau." },
+        { "fr": "Zayd a demandé à Yāsir d'être beau." },
+        { "fr": "Zayd a frappé Yāsir." }
+      ],
+      "answer": 0,
+      "explain": "{ar|اِسْتَجْمَلَ} vient de {ar|جَمِيلٌ} (« beau ») : c'est le sens « trouver tel », comme dans l'exemple du professeur."
+    },
+    {
+      "id": "sarf-2.r08.revue-3#5",
+      "type": "fill_gap",
+      "sentence": "{0} الطَّالِبُ الْكِتَابَ.",
+      "fr": "L'étudiant a trouvé le livre bien.",
+      "gaps": [ { "answers": ["اِسْتَحْسَنَ"] } ],
+      "options": ["اِسْتَحْسَنَ", "اِسْتَغْفَرَ", "اِسْتَفْهَمَ"],
+      "explain": "Trouver le livre bien : {ar|اِسْتَحْسَنَ}, de {ar|حَسَنٌ}. {ar|اِسْتَغْفَرَ} veut dire « demander pardon » et {ar|اِسْتَفْهَمَ} « demander des explications »."
+    },
+    {
+      "id": "sarf-2.r08.revue-3#6",
+      "type": "true_false",
+      "statement": { "fr": "{ar|اِسْتَغْفَرَ} veut dire « demander le pardon » : c'est le sens de la demande." },
+      "answer": true,
+      "explain": "Oui : {ar|غَفَرَ} (pardonner) donne {ar|اِسْتَغْفَرَ} (demander le pardon). Le professeur le glose {ar|طَلَبَ الْمَغْفِرَةِ}."
+    },
+    {
+      "id": "sarf-2.r08.revue-3#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd a trouvé Yāsir noble.",
+      "answers": ["اِسْتَكْرَمَ زَيْدٌ يَاسِرًا.", "زَيْدٌ اِسْتَكْرَمَ يَاسِرًا."],
+      "explain": "{ar|اِسْتَكْرَمَ} (« trouver noble »), le sujet {ar|زَيْدٌ} au nominatif, puis {ar|يَاسِرًا} à l'accusatif.",
+      "instruction": "Écris la phrase avec un verbe de la mesure {ar|اِسْتَفْعَلَ}."
+    }
+  ]
+}

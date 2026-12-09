@@ -1,0 +1,101 @@
+{
+  "id": "sarf-2.r08.grammar-2",
+  "type": "grammar",
+  "title": "Abréger une citation en un verbe",
+  "icon": "speech",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r08.grammar-2#1",
+      "type": "tip",
+      "title": "Quatrième sens : abréger la citation d'une parole",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "مِنْ مَعَانِي اسْتَفْعَلَ: اخْتِصَارُ حِكَايَةِ كَلَامٍ.",
+          "fr": "Parmi les sens de {ar|اِسْتَفْعَلَ} : abréger la citation d'une parole."
+        },
+        {
+          "type": "paragraph",
+          "text": "Au chapitre 3, tu as vu que {ar|فَعَّلَ} peut résumer toute une phrase en **un seul verbe**. {ar|اِسْتَفْعَلَ} le fait aussi : le verbe remplace la phrase que quelqu'un a dite."
+        },
+        {
+          "type": "table",
+          "header": ["L'exemple du professeur", "Ce qu'il explique"],
+          "rows": [
+            [
+              "{ar|اِسْتَرْجَعَ زَيْدٌ لَمَّا بَلَغَهُ خَبَرُ وَفَاةِ الْمُعَلِّمِ}",
+              "Zayd a dit la formule du retour à Allah quand la nouvelle de la mort du maître lui est parvenue."
+            ],
+            [
+              "{ar|أَيْ قَالَ إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ}",
+              "c'est-à-dire : « Certes nous sommes à Allah, et c'est à Lui que nous retournerons »."
+            ]
+          ]
+        },
+        { "type": "paragraph", "text": "Le professeur donne un second exemple, dans le Coran (68:18) :" },
+        { "type": "example", "ar": "وَلَا يَسْتَثْنُونَ", "fr": "sans dire : « Si Allah le veut »." },
+        {
+          "type": "table",
+          "header": ["Le mot du verset", "L'explication du professeur"],
+          "rows": [
+            [
+              "{ar|يَسْتَثْنُونَ}",
+              "{ar|أَيْ لَمْ يَقُولُوا إِنْ شَاءَ اللَّهُ} : ils n'ont pas dit « si Allah le veut »"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Dans le verset, le verbe est précédé de {ar|وَلَا} : le sens est donc « sans dire… ». Sans la négation, {ar|يَسْتَثْنُونَ} veut dire « ils disent : si Allah le veut »."
+        }
+      ]
+    },
+    { "id": "sarf-2.r08.grammar-2#2", "type": "present", "item": "w:istarjaa" },
+    { "id": "sarf-2.r08.grammar-2#3", "type": "present", "item": "w:istathna" },
+    {
+      "id": "sarf-2.r08.grammar-2#4",
+      "type": "question",
+      "prompt": { "fr": "Quelle phrase le verbe {ar|اِسْتَرْجَعَ} abrège-t-il ?" },
+      "choices": [
+        { "ar": "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ" },
+        { "ar": "الْحَمْدُ لِلَّهِ" },
+        { "ar": "بِسْمِ اللَّهِ" }
+      ],
+      "answer": 0,
+      "explain": "{ar|اِسْتَرْجَعَ} tient en un mot la phrase {ar|إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ}, où l'on retrouve la racine de {ar|رَجَعَ}."
+    },
+    {
+      "id": "sarf-2.r08.grammar-2#5",
+      "type": "true_false",
+      "statement": { "fr": "Dans le verset, {ar|وَلَا يَسْتَثْنُونَ} veut dire qu'ils ne disent pas « si Allah le veut »." },
+      "answer": true,
+      "explain": "Oui : le professeur l'explique par {ar|لَمْ يَقُولُوا إِنْ شَاءَ اللَّهُ}."
+    },
+    {
+      "id": "sarf-2.r08.grammar-2#6",
+      "type": "question",
+      "prompt": {
+        "fr": "Sans la négation {ar|لَا}, que veut dire le verbe {ar|يَسْتَثْنُونَ} d'après l'explication du professeur ?"
+      },
+      "choices": [
+        { "fr": "Ils disent « si Allah le veut »." },
+        { "fr": "Ils demandent pardon." },
+        { "fr": "Ils trouvent cela bien." }
+      ],
+      "answer": 0,
+      "explain": "Le verbe tient en un mot la phrase {ar|إِنْ شَاءَ اللَّهُ} : dire « si Allah le veut ». Avec {ar|وَلَا}, le verset dit le contraire."
+    },
+    {
+      "id": "sarf-2.r08.grammar-2#7",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدٌ لَمَّا بَلَغَهُ خَبَرُ وَفَاةِ الْمُعَلِّمِ.",
+      "fr": "Zayd a dit « Certes nous sommes à Allah, et c'est à Lui que nous retournerons », quand la nouvelle de la mort du maître lui est parvenue.",
+      "gaps": [ { "answers": ["اِسْتَرْجَعَ"] } ],
+      "options": ["اِسْتَرْجَعَ", "اِسْتَغْفَرَ", "اِسْتَحْسَنَ"],
+      "explain": "Le verbe qui abrège la phrase {ar|إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ} est {ar|اِسْتَرْجَعَ}."
+    },
+    { "id": "sarf-2.r08.grammar-2#8", "type": "typing", "ask": "fr", "item": "w:istarjaa" }
+  ]
+}

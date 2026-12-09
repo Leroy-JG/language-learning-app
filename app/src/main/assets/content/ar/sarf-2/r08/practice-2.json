@@ -1,0 +1,143 @@
+{
+  "id": "sarf-2.r08.practice-2",
+  "type": "grammar",
+  "title": "Les quatre mesures à trois lettres ajoutées : entraînement",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r08.practice-2#1",
+      "type": "tip",
+      "title": "Les quatre mesures côte à côte",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["La mesure", "Les trois lettres ajoutées", "Un exemple"],
+          "rows": [
+            ["{ar|اِسْتَفْعَلَ}", "la hamza, {ar|س}, {ar|ت}", "{ar|اِسْتَغْفَرَ}"],
+            ["{ar|اِفْعَوْعَلَ}", "la hamza, {ar|و}, la répétition de la {ar|عَيْن}", "{ar|اِعْشَوْشَبَ}"],
+            ["{ar|اِفْعَوَّلَ}", "la hamza, deux {ar|و}", "{ar|اِجْلَوَّذَ}"],
+            ["{ar|اِفْعَالَّ}", "la hamza, un alif, la dernière lettre doublée", "{ar|اِحْمَارَّ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "D'après le professeur, les trois dernières mesures disent la force du sens ; {ar|اِسْتَفْعَلَ} a ses six sens."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r08.practice-2#2",
+      "type": "sort",
+      "categories": [ { "ar": "اِسْتَفْعَلَ" }, { "ar": "اِفْعَوْعَلَ" }, { "ar": "اِفْعَالَّ" } ],
+      "cards": [
+        { "ar": "اِسْتَحْجَرَ", "category": 0 },
+        { "ar": "اِسْتَقَرَّ", "category": 0 },
+        { "ar": "اِخْشَوْشَنَ", "category": 1 },
+        { "ar": "اِعْشَوْشَبَ", "category": 1 },
+        { "ar": "اِصْفَارَّ", "category": 2 },
+        { "ar": "اِدْهَامَّ", "category": 2 }
+      ],
+      "instruction": "Quelle mesure ?",
+      "instructionAr": "مَا الْوَزْنُ؟",
+      "explain": "{ar|اِسْتَحْجَرَ} et {ar|اِسْتَقَرَّ} : la hamza, {ar|س}, {ar|ت}. {ar|اِخْشَوْشَنَ} et {ar|اِعْشَوْشَبَ} : un {ar|و} et la 2ᵉ lettre répétée. {ar|اِصْفَارَّ} et {ar|اِدْهَامَّ} : un alif et la dernière lettre doublée."
+    },
+    {
+      "id": "sarf-2.r08.practice-2#3",
+      "type": "spot",
+      "instruction": "Touche le verbe de la mesure {ar|اِفْعَوْعَلَ}.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ اِفْعَوْعَلَ.",
+      "words": ["اِعْشَوْشَبَتِ", "الْأَرْضُ", "فِي", "الرَّبِيعِ"],
+      "answers": [0],
+      "fr": "La terre s'est couverte d'herbe en abondance au printemps.",
+      "explain": "{ar|اِعْشَوْشَبَتِ} : la hamza, la racine {ar|ع} {ar|ش} {ar|ب} avec un {ar|و} et le {ar|ش} répété (le {ar|تِ} est la marque du féminin, car le sujet {ar|الْأَرْضُ} est féminin)."
+    },
+    {
+      "id": "sarf-2.r08.practice-2#4",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la mesure de {ar|اِخْشَوْشَنَ} ?" },
+      "choices": [ { "ar": "اِفْعَوْعَلَ" }, { "ar": "اِفْعَوَّلَ" }, { "ar": "اِفْعَالَّ" } ],
+      "answer": 0,
+      "instruction": "Quelle mesure ?",
+      "instructionAr": "مَا الْوَزْنُ؟",
+      "explain": "Après la racine {ar|خ} {ar|ش} {ar|ن}, on voit un {ar|و} et la répétition du {ar|ش} : {ar|اِفْعَوْعَلَ}."
+    },
+    {
+      "id": "sarf-2.r08.practice-2#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِحْمَارَّ",
+      "answers": ["اِفْعَالَّ"],
+      "fr": "il est devenu rouge (une couleur qui n'est pas fixe)",
+      "harakat": true,
+      "instruction": "Écris la mesure de ce verbe.",
+      "instructionAr": "اُكْتُبْ وَزْنَ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|اِحْمَارَّ} : la hamza, un alif après la 2ᵉ lettre de la racine ({ar|م}) et la dernière lettre doublée : {ar|اِفْعَالَّ}."
+    },
+    {
+      "id": "sarf-2.r08.practice-2#6",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ", "الْمَصْدَرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "اِسْتَحْجَرَ" },
+            { "answers": ["يَسْتَحْجِرُ"] },
+            { "answers": ["اِسْتَحْجِرْ"] },
+            { "answers": ["اِسْتِحْجَارٌ", "اِسْتِحْجَارًا"] }
+          ],
+          "fr": "se changer en pierre"
+        },
+        {
+          "cells": [
+            { "given": "اِحْمَارَّ" },
+            { "answers": ["يَحْمَارُّ"] },
+            { "answers": ["اِحْمَارَّ", "اِحْمَارِّ", "اِحْمَارِرْ"] },
+            { "answers": ["اِحْمِيرَارٌ", "اِحْمِيرَارًا"] }
+          ],
+          "fr": "devenir rouge (couleur non fixe)"
+        }
+      ],
+      "harakat": true,
+      "hint": "Pour l'impératif d'un verbe doublé, trois écritures sont justes. Écris-en une.",
+      "instruction": "Écris le présent, l'impératif et le nom d'action de ces verbes.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ وَالْمَصْدَرَ مِنْ هٰذِهِ الْأَفْعَالِ.",
+      "explain": "{ar|اِسْتَحْجَرَ} suit {ar|اِسْتَفْعَلَ} : {ar|يَسْتَحْجِرُ}, {ar|اِسْتَحْجِرْ}, {ar|اِسْتِحْجَارٌ}. {ar|اِحْمَارَّ} suit {ar|اِفْعَالَّ} : {ar|يَحْمَارُّ} et {ar|اِحْمِيرَارٌ}."
+    },
+    {
+      "id": "sarf-2.r08.practice-2#7",
+      "type": "order",
+      "fr": "Le visage de Zayd est devenu rouge.",
+      "answers": [["اِحْمَارَّ", "وَجْهُ", "زَيْدٍ"], ["وَجْهُ", "زَيْدٍ", "اِحْمَارَّ"]],
+      "punctuation": ".",
+      "explain": "Le sujet est {ar|وَجْهُ} (au nominatif), complété par {ar|زَيْدٍ} (au génitif) ; il peut suivre le verbe ou le précéder."
+    },
+    {
+      "id": "sarf-2.r08.practice-2#8",
+      "type": "true_false",
+      "statement": {
+        "fr": "Le professeur dit que les mesures {ar|اِفْعَوْعَلَ}, {ar|اِفْعَوَّلَ} et {ar|اِفْعَالَّ} disent la force du sens et son augmentation."
+      },
+      "answer": true,
+      "explain": "Oui : il compare {ar|اِخْشَوْشَنَ} à {ar|خَشُنَ}, {ar|اِعْشَوْشَبَ} à {ar|عَشِبَ} et {ar|اِحْمَارَّ} à {ar|اِحْمَرَّ}."
+    },
+    {
+      "id": "sarf-2.r08.practice-2#9",
+      "type": "fill_gap",
+      "sentence": "{0} الْجَمَلُ.",
+      "fr": "Le chameau a pris les manières de la chamelle.",
+      "gaps": [ { "answers": ["اِسْتَنْوَقَ"] } ],
+      "options": ["اِسْتَنْوَقَ", "اِسْتَغْفَرَ", "اِسْتَحْسَنَ"],
+      "explain": "Le chameau prend les manières de la chamelle ({ar|نَاقَةٌ}) : {ar|اِسْتَنْوَقَ}, c'est le sens du changement."
+    },
+    {
+      "id": "sarf-2.r08.practice-2#10",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:ashawshaba",
+      "distractors": ["w:ikhshawshana", "w:ihlawla"]
+    },
+    { "id": "sarf-2.r08.practice-2#11", "type": "typing", "ask": "fr", "item": "w:ikhshawshana" }
+  ]
+}

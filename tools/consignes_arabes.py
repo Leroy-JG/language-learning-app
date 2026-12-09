@@ -270,6 +270,9 @@ CONSIGNES = {
     "Quel sens de {ar|اِفْتَعَلَ} ?": "مَا مَعْنَى اِفْتَعَلَ هُنَا؟",
     "Quel sens de {ar|تَفَعَّلَ} ?": "مَا مَعْنَى تَفَعَّلَ هُنَا؟",
     "Quel sens de {ar|تَفَاعَلَ} ?": "مَا مَعْنَى تَفَاعَلَ هُنَا؟",
+    # ---- cours bonus sarf-2, support 8 : les sens de اِسْتَفْعَلَ et les mesures à trois lettres ajoutées (même tournure)
+    "Quel sens de {ar|اِسْتَفْعَلَ} ?": "مَا مَعْنَى اِسْتَفْعَلَ هُنَا؟",
+    "Touche le verbe de la mesure {ar|اِفْعَوْعَلَ}.": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ اِفْعَوْعَلَ.",
     "Touche tous les verbes de la mesure {ar|تَفَعَّلَ}.": "عَيِّنِ الْأَفْعَالَ الَّتِي عَلَى وَزْنِ تَفَعَّلَ.",
     "Écris le verbe de docilité de ce verbe.": "اُكْتُبْ مُطَاوِعَ هٰذَا الْفِعْلِ.",
     "A-t-il un complément d'objet ?": "أَلَهُ مَفْعُولٌ بِهِ؟",

@@ -1,0 +1,135 @@
+{
+  "id": "sarf-2.r08.grammar-4",
+  "type": "grammar",
+  "title": "La mesure à la hamza, au {ar|و} et à la lettre répétée",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r08.grammar-4#1",
+      "type": "tip",
+      "title": "La mesure {ar|اِفْعَوْعَلَ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Voici la deuxième mesure des trois lettres ajoutées. Elle est **moins courante** que {ar|اِسْتَفْعَلَ}. Le professeur la montre avec quatre verbes."
+        },
+        {
+          "type": "breakdown",
+          "ar": "اِعْشَوْشَبَ",
+          "fr": "il s'est couvert d'herbe en abondance",
+          "parts": [
+            { "ar": "اِ", "fr": "la hamza ajoutée" },
+            { "ar": "عْ", "fr": "la 1ʳᵉ lettre de la racine" },
+            { "ar": "شَ", "fr": "la 2ᵉ lettre de la racine" },
+            { "ar": "وْ", "fr": "un {ar|و} ajouté" },
+            { "ar": "شَ", "fr": "la 2ᵉ lettre, répétée" },
+            { "ar": "بَ", "fr": "la 3ᵉ lettre de la racine" }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Les trois lettres ajoutées sont la hamza, un {ar|و} et la **répétition de la 2ᵉ lettre** de la racine (la {ar|عَيْن} du modèle)."
+        },
+        {
+          "type": "table",
+          "header": ["Le passé", "Le présent", "L'impératif", "Le nom d'action"],
+          "rows": [
+            ["{ar|اِفْعَوْعَلَ}", "{ar|يَفْعَوْعِلُ}", "{ar|اِفْعَوْعِلْ}", "{ar|اِفْعِيعَالٌ}"],
+            ["{ar|اِعْشَوْشَبَ}", "{ar|يَعْشَوْشِبُ}", "{ar|اِعْشَوْشِبْ}", "{ar|اِعْشِيشَابٌ}"],
+            ["{ar|اِخْشَوْشَنَ}", "{ar|يَخْشَوْشِنُ}", "{ar|اِخْشَوْشِنْ}", "{ar|اِخْشِيشَانٌ}"],
+            ["{ar|اِخْلَوْلَقَ}", "{ar|يَخْلَوْلِقُ}", "{ar|اِخْلَوْلِقْ}", "{ar|اِخْلِيلَاقٌ}"],
+            ["{ar|اِحْلَوْلَى}", "{ar|يَحْلَوْلِي}", "{ar|اِحْلَوْلِ}", "{ar|اِحْلِيلَاءٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "**Le présent** met {ar|يَ} devant ; la lettre répétée prend une kasra et la dernière lettre la damma. **L'impératif** est le présent sans {ar|يَ}, avec une hamza de liaison. **Le nom d'action** a une kasra sur la 2ᵉ lettre, un {ar|ي}, la lettre répétée, un alif, puis la dernière lettre. {ar|اِحْلَوْلَى} finit par {ar|ى} (verbe à finale défectueuse) : son présent finit par {ar|ي}, son impératif perd ce {ar|ي} et son nom d'action finit par une hamza, comme au tome 4."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le professeur écrit les noms d'action à l'accusatif. Pour {ar|اِخْلَوْلَقَ}, il ne donne pas de traduction : on le cite sans en faire d'exercice."
+        }
+      ]
+    },
+    { "id": "sarf-2.r08.grammar-4#2", "type": "present", "item": "w:ashawshaba" },
+    { "id": "sarf-2.r08.grammar-4#3", "type": "present", "item": "w:ikhshawshana" },
+    {
+      "id": "sarf-2.r08.grammar-4#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِعْشَوْشَبَ",
+      "answers": ["يَعْشَوْشِبُ"],
+      "fr": "il s'est couvert d'herbe en abondance (le présent de ce verbe, à la forme « il »)",
+      "harakat": true,
+      "instruction": "Écris le présent de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|يَ} + la hamza tombe ; la lettre répétée {ar|ش} a une kasra et la dernière lettre la damma : {ar|يَعْشَوْشِبُ}."
+    },
+    { "id": "sarf-2.r08.grammar-4#5", "type": "present", "item": "w:ihlawla" },
+    {
+      "id": "sarf-2.r08.grammar-4#6",
+      "type": "sort",
+      "categories": [ { "fr": "le passé" }, { "fr": "le présent" }, { "fr": "le nom d'action" } ],
+      "cards": [
+        { "ar": "اِخْشَوْشَنَ", "category": 0 },
+        { "ar": "اِحْلَوْلَى", "category": 0 },
+        { "ar": "يَعْشَوْشِبُ", "category": 1 },
+        { "ar": "يَخْلَوْلِقُ", "category": 1 },
+        { "ar": "اِخْشِيشَانٌ", "category": 2 },
+        { "ar": "اِحْلِيلَاءٌ", "category": 2 }
+      ],
+      "instruction": "Quelle forme du verbe ?",
+      "explain": "Le passé commence par la hamza et finit par une fatha (ou {ar|ى}). Le présent commence par {ar|يَ}. Le nom d'action a un {ar|ي} et un alif."
+    },
+    {
+      "id": "sarf-2.r08.grammar-4#7",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ", "الْمَصْدَرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "اِخْشَوْشَنَ" },
+            { "answers": ["يَخْشَوْشِنُ"] },
+            { "answers": ["اِخْشَوْشِنْ"] },
+            { "answers": ["اِخْشِيشَانٌ", "اِخْشِيشَانًا"] }
+          ],
+          "fr": "devenir très rude"
+        },
+        {
+          "cells": [
+            { "given": "اِحْلَوْلَى" },
+            { "answers": ["يَحْلَوْلِي"] },
+            { "answers": ["اِحْلَوْلِ"] },
+            { "answers": ["اِحْلِيلَاءٌ", "اِحْلِيلَاءً"] }
+          ],
+          "fr": "devenir très doux"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent, l'impératif et le nom d'action de chaque verbe, avec leurs voyelles. Le deuxième verbe finit par {ar|ى}.",
+      "instruction": "Écris le présent, l'impératif et le nom d'action de ces verbes.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ وَالْمَصْدَرَ مِنْ هٰذِهِ الْأَفْعَالِ.",
+      "explain": "{ar|اِخْشَوْشَنَ} suit le modèle {ar|اِفْعَوْعَلَ}. {ar|اِحْلَوْلَى} finit par {ar|ى} : au présent {ar|ي}, à l'impératif il tombe ({ar|اِحْلَوْلِ}) et le nom d'action finit par une hamza ({ar|اِحْلِيلَاءٌ})."
+    },
+    {
+      "id": "sarf-2.r08.grammar-4#8",
+      "type": "true_false",
+      "statement": {
+        "fr": "La mesure {ar|اِفْعَوْعَلَ} ajoute une hamza, un {ar|و} et la répétition de la 2ᵉ lettre de la racine."
+      },
+      "answer": true,
+      "explain": "Oui : dans {ar|اِعْشَوْشَبَ}, après la racine {ar|ع} {ar|ش} {ar|ب}, on voit la hamza, le {ar|و} et le second {ar|ش}."
+    },
+    {
+      "id": "sarf-2.r08.grammar-4#9",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:ashawshaba",
+      "distractors": ["w:istahjara", "w:istahkama"]
+    },
+    { "id": "sarf-2.r08.grammar-4#10", "type": "typing", "ask": "fr", "item": "w:ihlawla" }
+  ]
+}

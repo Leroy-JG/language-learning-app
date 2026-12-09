@@ -1,0 +1,128 @@
+{
+  "id": "sarf-2.r08.revue-4",
+  "type": "review",
+  "title": "Rappel : la mesure à l'alif et à la lettre doublée",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r08.revue-4#1",
+      "type": "tip",
+      "title": "La mesure {ar|اِفْعَالَّ} : trois lettres ajoutées",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La dernière mesure, tu la connais du tome 4 : une hamza devant, **un alif après la 2ᵉ lettre** de la racine, et la dernière lettre **doublée**. Le professeur la rappelle avec trois verbes de couleur."
+        },
+        {
+          "type": "table",
+          "header": ["Le passé", "Le présent", "L'impératif", "Le nom d'action"],
+          "rows": [
+            ["{ar|اِفْعَالَّ}", "{ar|يَفْعَالُّ}", "{ar|اِفْعَالَّ}", "{ar|اِفْعِيلَالٌ}"],
+            ["{ar|اِحْمَارَّ}", "{ar|يَحْمَارُّ}", "{ar|اِحْمَارَّ}", "{ar|اِحْمِيرَارٌ}"],
+            ["{ar|اِصْفَارَّ}", "{ar|يَصْفَارُّ}", "{ar|اِصْفَارَّ}", "{ar|اِصْفِيرَارٌ}"],
+            ["{ar|اِدْهَامَّ}", "{ar|يَدْهَامُّ}", "{ar|اِدْهَامَّ}", "{ar|اِدْهِيمَامٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le professeur écrit l'impératif comme le passé ({ar|اِحْمَارَّ}). Tu sais qu'un verbe doublé a trois écritures à l'impératif : {ar|اِحْمَارَّ}, {ar|اِحْمَارِّ} ou {ar|اِحْمَارِرْ}. Il écrit aussi les noms d'action à l'accusatif."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r08.revue-4#2",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ", "الْمَصْدَرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "اِصْفَارَّ" },
+            { "answers": ["يَصْفَارُّ"] },
+            { "answers": ["اِصْفَارَّ", "اِصْفَارِّ", "اِصْفَارِرْ"] },
+            { "answers": ["اِصْفِيرَارٌ", "اِصْفِيرَارًا"] }
+          ],
+          "fr": "devenir jaune (couleur non fixe)"
+        },
+        {
+          "cells": [
+            { "given": "اِدْهَامَّ" },
+            { "answers": ["يَدْهَامُّ"] },
+            { "answers": ["اِدْهَامَّ", "اِدْهَامِّ", "اِدْهَامِمْ"] },
+            { "answers": ["اِدْهِيمَامٌ", "اِدْهِيمَامًا"] }
+          ],
+          "fr": "devenir d'un vert très sombre"
+        }
+      ],
+      "harakat": true,
+      "hint": "Pour l'impératif d'un verbe doublé, trois écritures sont justes. Écris-en une.",
+      "instruction": "Écris le présent, l'impératif et le nom d'action de ces verbes.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ وَالْمَصْدَرَ مِنْ هٰذِهِ الْأَفْعَالِ.",
+      "explain": "Le présent garde l'alif, avec {ar|يَ} devant et une damma sur la dernière lettre doublée. Le nom d'action suit {ar|اِفْعِيلَالٌ} : une kasra sur la 2ᵉ lettre, un {ar|ي}, la dernière lettre, un alif, puis la dernière lettre encore."
+    },
+    {
+      "id": "sarf-2.r08.revue-4#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la mesure de {ar|اِصْفَارَّ} ?" },
+      "choices": [ { "ar": "اِفْعَالَّ" }, { "ar": "اِفْعَلَّ" }, { "ar": "اِسْتَفْعَلَ" } ],
+      "answer": 0,
+      "instruction": "Quelle mesure ?",
+      "instructionAr": "مَا الْوَزْنُ؟",
+      "explain": "{ar|اِصْفَارَّ} a un alif après la 2ᵉ lettre ({ar|ف}) et sa dernière lettre est doublée : {ar|اِفْعَالَّ}. Sans l'alif, ce serait {ar|اِصْفَرَّ}, de la mesure {ar|اِفْعَلَّ}."
+    },
+    {
+      "id": "sarf-2.r08.revue-4#4",
+      "type": "sort",
+      "categories": [ { "fr": "le passé" }, { "fr": "le présent" }, { "fr": "le nom d'action" } ],
+      "cards": [
+        { "ar": "اِصْفَارَّ", "category": 0 },
+        { "ar": "اِدْهَامَّ", "category": 0 },
+        { "ar": "يَحْمَارُّ", "category": 1 },
+        { "ar": "يَدْهَامُّ", "category": 1 },
+        { "ar": "اِحْمِيرَارٌ", "category": 2 },
+        { "ar": "اِصْفِيرَارٌ", "category": 2 }
+      ],
+      "instruction": "Quelle forme du verbe ?",
+      "explain": "Le passé commence par la hamza. Le présent commence par {ar|يَ}. Le nom d'action a un {ar|ي} après la 2ᵉ lettre et un alif avant la dernière lettre."
+    },
+    {
+      "id": "sarf-2.r08.revue-4#5",
+      "type": "true_false",
+      "statement": {
+        "fr": "Au présent de {ar|اِصْفَارَّ}, la dernière lettre garde sa shadda et prend une damma : {ar|يَصْفَارُّ}."
+      },
+      "answer": true,
+      "explain": "Oui : le présent met {ar|يَ} devant, garde l'alif et la lettre doublée, qui porte la damma."
+    },
+    {
+      "id": "sarf-2.r08.revue-4#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِحْمَارَّ",
+      "answers": ["اِحْمِيرَارٌ", "اِحْمِيرَارًا"],
+      "fr": "il est devenu rouge (une couleur qui n'est pas fixe)",
+      "instruction": "Écris le nom d'action de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|اِفْعِيلَالٌ} avec la racine {ar|ح} {ar|م} {ar|ر} : {ar|اِحْمِيرَارٌ}."
+    },
+    {
+      "id": "sarf-2.r08.revue-4#7",
+      "type": "spot",
+      "instruction": "Touche le verbe de la mesure {ar|اِفْعَالَّ}.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ اِفْعَالَّ.",
+      "words": ["اِصْفَارَّ", "وَجْهُهُ", "ثُمَّ", "جَلَسَ"],
+      "answers": [0],
+      "fr": "Son visage est devenu jaune, puis il s'est assis.",
+      "explain": "{ar|اِصْفَارَّ} : la hamza, un alif après la 2ᵉ lettre, la dernière lettre doublée. {ar|جَلَسَ} est un verbe de trois lettres sans ajout."
+    },
+    {
+      "id": "sarf-2.r08.revue-4#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Son visage est devenu jaune.",
+      "answers": ["اِصْفَارَّ وَجْهُهُ.", "وَجْهُهُ اِصْفَارَّ.", "اِصْفَرَّ وَجْهُهُ.", "وَجْهُهُ اِصْفَرَّ."],
+      "explain": "{ar|اِصْفَارَّ} (ou {ar|اِصْفَرَّ}), avec le sujet {ar|وَجْهُهُ} au nominatif ; le sujet peut aussi passer avant le verbe."
+    }
+  ]
+}
