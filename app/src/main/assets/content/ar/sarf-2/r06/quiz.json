@@ -1,0 +1,175 @@
+{
+  "id": "sarf-2.r06.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r06.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|كَذَّبَ زَيْدٌ عَمْرًا} ?" },
+      "choices": [
+        { "fr": "Zayd a traité ʿAmr de menteur" },
+        { "fr": "Zayd a rendu ʿAmr menteur" },
+        { "fr": "Zayd a ôté le mensonge à ʿAmr" }
+      ],
+      "answer": 0,
+      "explain": "{ar|كَذَّبَ} attribue le mensonge : « il l'a traité de menteur ». C'est le sens « attribuer »."
+    },
+    {
+      "id": "sarf-2.r06.quiz#2",
+      "type": "true_false",
+      "statement": { "fr": "{ar|قَشَّرَ} veut dire « il a ôté la peau »." },
+      "answer": true,
+      "explain": "Oui : {ar|قَشَّرَ} ôte la peau ou l'écorce."
+    },
+    {
+      "id": "sarf-2.r06.quiz#3",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|شَرَّقَ} ?" },
+      "choices": [ { "fr": "Il est allé vers l'est" }, { "fr": "Il est allé vers l'ouest" }, { "fr": "Il a épluché" } ],
+      "answer": 0,
+      "explain": "{ar|شَرَّقَ} : se diriger vers l'est ({ar|شَرْقٌ}). Vers l'ouest : {ar|غَرَّبَ}."
+    },
+    {
+      "id": "sarf-2.r06.quiz#4",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ"],
+      "rows": [
+        {
+          "cells": [ { "given": "قَشَّرَ" }, { "answers": ["يُقَشِّرُ"] }, { "answers": ["قَشِّرْ"] } ],
+          "fr": "éplucher"
+        },
+        {
+          "cells": [ { "given": "فَسَّقَ" }, { "answers": ["يُفَسِّقُ"] }, { "answers": ["فَسِّقْ"] } ],
+          "fr": "traiter de pervers"
+        },
+        {
+          "cells": [ { "given": "شَرَّقَ" }, { "answers": ["يُشَرِّقُ"] }, { "answers": ["شَرِّقْ"] } ],
+          "fr": "aller vers l'est"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent et l'impératif de chaque verbe, avec leurs voyelles.",
+      "instruction": "Écris le présent et l'impératif de ces verbes.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ مِنْ هٰذِهِ الْأَفْعَالِ.",
+      "explain": "Le présent a une damma sur le {ar|يُ}, garde la shadda et prend une kasra sur la lettre doublée ({ar|يُقَشِّرُ}). L'impératif perd le {ar|يُ} et la damma finale ({ar|قَشِّرْ})."
+    },
+    {
+      "id": "sarf-2.r06.quiz#5",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:hallala",
+      "distractors": ["w:kabbara", "w:sabbaha", "w:labba"],
+      "explain": "Dire « il n'y a de divinité qu'Allah » : {ar|هَلَّلَ}."
+    },
+    {
+      "id": "sarf-2.r06.quiz#6",
+      "type": "spot",
+      "instruction": "Touche le verbe qui veut dire « il a applaudi ».",
+      "words": ["صَفَّقَ", "فَتَّشَ", "قَطَّبَ", "غَلَّقَ"],
+      "answers": [0],
+      "fr": "il a applaudi, il a fouillé, il a froncé, il a bien fermé",
+      "explain": "{ar|صَفَّقَ} : frapper des mains. {ar|فَتَّشَ} fouille, {ar|قَطَّبَ} fronce, {ar|غَلَّقَ} ferme."
+    },
+    {
+      "id": "sarf-2.r06.quiz#7",
+      "type": "true_false",
+      "statement": { "fr": "{ar|ضَاعَفَ} dit la participation entre deux personnes." },
+      "answer": false,
+      "explain": "Non : {ar|ضَاعَفَ} a le sens « beaucoup » : il multiplie."
+    },
+    {
+      "id": "sarf-2.r06.quiz#8",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|وَالَيْتُ الصَّوْمَ} ?" },
+      "choices": [
+        { "fr": "J'ai jeûné un jour après l'autre" },
+        { "fr": "J'ai jeûné un seul jour" },
+        { "fr": "J'ai fait jeûner quelqu'un" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur glose {ar|صُمْتُ يَوْمًا بَعْدَ يَوْمٍ} : la succession."
+    },
+    {
+      "id": "sarf-2.r06.quiz#9",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:ghallaqa", "w:daaafa", "w:waala-follow", "w:fattasha"]
+    },
+    {
+      "id": "sarf-2.r06.quiz#10",
+      "type": "sort",
+      "categories": [ { "fr": "La participation" }, { "fr": "La succession" } ],
+      "cards": [
+        { "item": "w:qaatala", "category": 0 },
+        { "item": "w:kaataba", "category": 0 },
+        { "item": "w:waala-follow", "category": 1 },
+        { "item": "w:tabaa-continue", "category": 1 }
+      ],
+      "instruction": "Quel sens de {ar|فَاعَلَ} ?",
+      "instructionAr": "مَا مَعْنَى فَاعَلَ هُنَا؟",
+      "explain": "{ar|قَاتَلَ} et {ar|كَاتَبَ} ont deux acteurs. {ar|وَالَى} et {ar|تَابَعَ} disent une action faite à la suite."
+    },
+    {
+      "id": "sarf-2.r06.quiz#11",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدٌ عَمْرًا.",
+      "fr": "Zayd a combattu ʿAmr.",
+      "gaps": [ { "answers": ["قَاتَلَ"] } ],
+      "options": ["قَاتَلَ", "قَشَّرَ", "غَرَّبَ"],
+      "explain": "« Combattre » : {ar|قَاتَلَ}, participation de deux acteurs."
+    },
+    {
+      "id": "sarf-2.r06.quiz#12",
+      "type": "typing",
+      "ask": "question",
+      "question": "ضَاعَفَ",
+      "answers": ["يُضَاعِفُ"],
+      "fr": "il multiplie",
+      "harakat": true,
+      "instruction": "Écris le présent de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "La damma sur le {ar|يُ}, puis la kasra sur la {ar|ع} : {ar|يُضَاعِفُ}."
+    },
+    {
+      "id": "sarf-2.r06.quiz#13",
+      "type": "true_false",
+      "statement": { "fr": "{ar|قَطَبَ} et {ar|قَطَّبَ} veulent dire la même chose." },
+      "answer": true,
+      "explain": "Oui : pour ce sens, la shadda n'ajoute rien."
+    },
+    {
+      "id": "sarf-2.r06.quiz#14",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|اِخْتِصَارُ حِكَايَةِ جُمْلَةٍ} ?" },
+      "choices": [
+        { "fr": "Dire une phrase en un seul verbe" },
+        { "fr": "Répéter une phrase" },
+        { "fr": "Poser une question" }
+      ],
+      "answer": 0,
+      "explain": "C'est le sens où un verbe de la mesure {ar|فَعَّلَ} tient la place d'une phrase que l'on dit ({ar|كَبَّرَ}, {ar|هَلَّلَ})."
+    },
+    {
+      "id": "sarf-2.r06.quiz#15",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "{0} الْإِمَامُ فِي الصَّلَاةِ.",
+      "answers": ["كَبَّرَ"],
+      "fr": "L'imam a dit « Allāhu akbar » pendant la prière.",
+      "harakat": true,
+      "hint": "Un verbe de la mesure {ar|فَعَّلَ}, de la racine {ar|ك} {ar|ب} {ar|ر}.",
+      "explain": "{ar|كَبَّرَ} : la phrase {ar|اللَّهُ أَكْبَرُ} dite en un verbe."
+    },
+    {
+      "id": "sarf-2.r06.quiz#16",
+      "type": "order",
+      "fr": "J'ai traité Zayd de menteur.",
+      "answers": [["كَذَّبْتُ", "زَيْدًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe contient le sujet « je » ({ar|تُ}) ; puis le complément d'objet à l'accusatif ({ar|زَيْدًا})."
+    }
+  ]
+}

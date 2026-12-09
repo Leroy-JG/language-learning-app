@@ -1,0 +1,127 @@
+{
+  "id": "sarf-2.r06.grammar-6",
+  "type": "grammar",
+  "title": "Beaucoup : la répétition",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r06.grammar-6#1",
+      "type": "tip",
+      "title": "Sixième sens de {ar|فَعَّلَ} : beaucoup",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "مِنْ مَعَانِي فَعَّلَ: التَّكْثِيرُ.",
+          "fr": "Parmi les sens de {ar|فَعَّلَ} : l'idée de « beaucoup »."
+        },
+        {
+          "type": "paragraph",
+          "text": "La shadda peut dire que l'action est faite **beaucoup** : sur beaucoup d'objets, ou à plusieurs reprises. Tu as vu ce sens avec {ar|قَتَّلَ} (massacrer) et {ar|جَوَّلَ} (circuler beaucoup). Le professeur ajoute un verset."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe dépouillé", "Le verbe en {ar|فَعَّلَ}"],
+          "rows": [
+            ["{ar|قَتَلَ} (tuer)", "{ar|قَتَّلَ} (massacrer)"],
+            ["{ar|جَالَ} (circuler)", "{ar|جَوَّلْتُ} (j'ai beaucoup circulé)"],
+            ["{ar|كَسَرَ} (casser)", "{ar|كَسَّرَ} (briser en morceaux)"]
+          ]
+        }
+      ]
+    },
+    { "id": "sarf-2.r06.grammar-6#2", "type": "present", "item": "w:ghallaqa" },
+    {
+      "id": "sarf-2.r06.grammar-6#3",
+      "type": "tip",
+      "title": "Dans le Coran : {ar|غَلَّقَتِ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur cite le verset où la femme d'al-ʿAzīz veut séduire Yūsuf (Coran 12:23). Le verbe {ar|غَلَّقَتْ} (« elle a bien fermé ») est en {ar|فَعَّلَ}, sens « beaucoup » : elle ferme **plusieurs** portes, et bien."
+        },
+        {
+          "type": "example",
+          "ar": "وَغَلَّقَتِ الْأَبْوَابَ وَقَالَتْ هَيْتَ لَكَ",
+          "fr": "(Coran 12:23) « Et elle ferma bien les portes et dit : « Viens, (je suis prête pour toi ! ) » »"
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le tāʾ du féminin est sans voyelle ; devant l'article (hamza de liaison), on le prononce avec une kasra : {ar|غَلَّقَتِ الْأَبْوَابَ}. La traduction est celle du site le-coran.com."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r06.grammar-6#4",
+      "type": "question",
+      "prompt": { "fr": "Que dit {ar|وَغَلَّقَتِ الْأَبْوَابَ} ?" },
+      "choices": [
+        { "fr": "Elle a bien fermé les portes" },
+        { "fr": "Elle a ouvert les portes" },
+        { "fr": "Elle a ôté les portes" }
+      ],
+      "answer": 0,
+      "explain": "{ar|غَلَّقَ} insiste sur l'action : elle ferme les portes, plusieurs, et bien. C'est le sens « beaucoup » ({ar|التَّكْثِيرُ}) de {ar|فَعَّلَ}."
+    },
+    {
+      "id": "sarf-2.r06.grammar-6#5",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:ghallaqa",
+      "distractors": ["w:qattala", "w:jawwala", "w:kaffara"],
+      "explain": "« Bien fermer, fermer plusieurs portes » : {ar|غَلَّقَ}."
+    },
+    {
+      "id": "sarf-2.r06.grammar-6#6",
+      "type": "sort",
+      "categories": [ { "fr": "Beaucoup" }, { "fr": "Autre sens" } ],
+      "cards": [
+        { "item": "w:qattala", "category": 0 },
+        { "item": "w:jawwala", "category": 0 },
+        { "item": "w:ghallaqa", "category": 0 },
+        { "item": "w:kaffara", "category": 1 },
+        { "item": "w:badda-a", "category": 1 },
+        { "item": "w:farraha", "category": 1 }
+      ],
+      "instruction": "Quel sens de {ar|فَعَّلَ} ?",
+      "instructionAr": "مَا مَعْنَى فَعَّلَ هُنَا؟",
+      "explain": "{ar|قَتَّلَ}, {ar|جَوَّلَ} et {ar|غَلَّقَ} disent « beaucoup ». {ar|كَفَّرَ} et {ar|بَدَّعَ} attribuent un défaut, {ar|فَرَّحَ} rend transitif."
+    },
+    {
+      "id": "sarf-2.r06.grammar-6#7",
+      "type": "true_false",
+      "statement": { "fr": "{ar|قَتَّلَ} veut dire « il a tué une seule fois »." },
+      "answer": false,
+      "explain": "Non : la shadda dit « beaucoup », donc « il a massacré, il a tué en nombre »."
+    },
+    {
+      "id": "sarf-2.r06.grammar-6#8",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدٌ فِي الْمَدِينَةِ.",
+      "fr": "Zayd a beaucoup circulé dans la ville.",
+      "gaps": [ { "answers": ["جَوَّلَ"] } ],
+      "options": ["جَوَّلَ", "كَفَّرَ", "قَشَّرَ"],
+      "explain": "« Circuler beaucoup » : {ar|جَوَّلَ}. {ar|كَفَّرَ} (traiter de mécréant) et {ar|قَشَّرَ} (éplucher) ne vont pas dans cette phrase."
+    },
+    {
+      "id": "sarf-2.r06.grammar-6#9",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "{0} الْأَبْوَابَ.",
+      "answers": ["غَلَّقَتِ"],
+      "fr": "Elle a bien fermé les portes.",
+      "harakat": true,
+      "hint": "Le passé de {ar|غَلَّقَ} au féminin « elle », avec la kasra devant le mot à article.",
+      "explain": "{ar|غَلَّقَتِ} : {ar|غَلَّقَ} + le {ar|تْ} du féminin, avec une kasra de liaison devant {ar|الْأَبْوَابَ}."
+    },
+    {
+      "id": "sarf-2.r06.grammar-6#10",
+      "type": "order",
+      "fr": "Zayd a beaucoup circulé.",
+      "answers": [["جَوَّلَ", "زَيْدٌ"], ["زَيْدٌ", "جَوَّلَ"]],
+      "punctuation": ".",
+      "explain": "Un verbe et son sujet : le verbe peut passer avant ou après {ar|زَيْدٌ}."
+    }
+  ]
+}

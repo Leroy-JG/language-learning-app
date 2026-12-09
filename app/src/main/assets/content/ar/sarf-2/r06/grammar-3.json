@@ -1,0 +1,115 @@
+{
+  "id": "sarf-2.r06.grammar-3",
+  "type": "grammar",
+  "title": "Ôter : la privation",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r06.grammar-3#1",
+      "type": "tip",
+      "title": "Troisième sens de {ar|فَعَّلَ} : ôter",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "السَّلْبُ وَالْإِزَالَةُ: إِزَالَةُ مَعْنَى أَصْلِ الْفِعْلِ عَنِ الْمَفْعُولِ.",
+          "fr": "La privation et l'écartement : ôter du complément d'objet le sens du verbe d'origine."
+        },
+        {
+          "type": "paragraph",
+          "text": "Tu as vu au chapitre précédent que la hamza de {ar|أَفْعَلَ} peut **ôter** ce que dit le nom d'origine. La shadda de {ar|فَعَّلَ} a le même sens. Le professeur donne deux exemples, avec sa glose."
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "Ce que dit le professeur"],
+          "rows": [
+            ["{ar|قَشَّرْتُ الْفَاكِهَةَ}", "{ar|أَزَلْتُ قِشْرَهَا} : j'ai ôté sa peau"],
+            ["{ar|قَذَّيْتُ عَيْنِي}", "{ar|أَزَلْتُ الْقَذَى} : j'ai ôté le fétu"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|قِشْرٌ} est l'écorce ou la peau d'un fruit. {ar|قَذًى} est ce qui tombe dans l'œil (un brin de paille, de la poussière) ou dans un verre."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le même sens se dit donc avec {ar|أَفْعَلَ} ({ar|أَنْشَطْتُ الْعُقْدَةَ} : j'ai dénoué le nœud) ou avec {ar|فَعَّلَ} : c'est le nom d'origine qui dit ce qu'on ôte."
+        }
+      ]
+    },
+    { "id": "sarf-2.r06.grammar-3#2", "type": "present", "item": "w:qashshara" },
+    { "id": "sarf-2.r06.grammar-3#3", "type": "present", "item": "w:qaddha" },
+    {
+      "id": "sarf-2.r06.grammar-3#4",
+      "type": "question",
+      "prompt": { "fr": "Que fait la shadda dans {ar|قَشَّرْتُ الْفَاكِهَةَ} ?" },
+      "choices": [
+        { "fr": "Elle ôte la peau du fruit" },
+        { "fr": "Elle met une peau sur le fruit" },
+        { "fr": "Elle dirige vers le fruit" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur glose {ar|أَزَلْتُ قِشْرَهَا} : « j'ai ôté sa peau ». Le verbe vient de {ar|قِشْرٌ} (la peau) et dit qu'on l'enlève."
+    },
+    {
+      "id": "sarf-2.r06.grammar-3#5",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:qashshara",
+      "distractors": ["w:qaddha", "w:kaffara", "w:kabbara"],
+      "explain": "« Éplucher » se dit {ar|قَشَّرَ}, de {ar|قِشْرٌ} (la peau)."
+    },
+    {
+      "id": "sarf-2.r06.grammar-3#6",
+      "type": "fill_gap",
+      "sentence": "{0} الْفَاكِهَةَ.",
+      "fr": "J'ai épluché le fruit.",
+      "gaps": [ { "answers": ["قَشَّرْتُ"] } ],
+      "options": ["قَشَّرْتُ", "كَفَّرْتُ", "سَبَّحْتُ"],
+      "explain": "« J'ai épluché » : {ar|قَشَّرْتُ}. {ar|كَفَّرْتُ} (j'ai traité de mécréant) et {ar|سَبَّحْتُ} (j'ai dit « gloire à Allah ») n'ont aucun rapport avec un fruit."
+    },
+    {
+      "id": "sarf-2.r06.grammar-3#7",
+      "type": "true_false",
+      "statement": { "fr": "{ar|قَذَّيْتُ عَيْنِي} veut dire « j'ai épluché un fruit »." },
+      "answer": false,
+      "explain": "Non : {ar|قَذَّيْتُ عَيْنِي} se rapporte à l'œil : le professeur glose {ar|أَزَلْتُ الْقَذَى}, « j'ai ôté le fétu ». C'est {ar|قَشَّرْتُ الْفَاكِهَةَ} qui veut dire « j'ai épluché le fruit ». La shadda **ôte**, elle n'ajoute pas."
+    },
+    {
+      "id": "sarf-2.r06.grammar-3#8",
+      "type": "sort",
+      "categories": [ { "fr": "Ôter" }, { "fr": "Attribuer à quelqu'un" } ],
+      "cards": [
+        { "ar": "قَشَّرْتُ الْفَاكِهَةَ", "category": 0 },
+        { "ar": "قَذَّيْتُ عَيْنِي", "category": 0 },
+        { "ar": "كَذَّبْتُ زَيْدًا", "category": 1 },
+        { "ar": "فَسَّقْتُ زَيْدًا", "category": 1 },
+        { "ar": "كَفَّرْتُ زَيْدًا", "category": 1 }
+      ],
+      "instruction": "Quel sens de {ar|فَعَّلَ} ?",
+      "instructionAr": "مَا مَعْنَى فَعَّلَ هُنَا؟",
+      "explain": "{ar|قَشَّرْتُ} et {ar|قَذَّيْتُ} ôtent la peau et le fétu. {ar|كَذَّبْتُ}, {ar|فَسَّقْتُ} et {ar|كَفَّرْتُ} attribuent un défaut à Zayd."
+    },
+    {
+      "id": "sarf-2.r06.grammar-3#9",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "{0} عَيْنِي.",
+      "answers": ["قَذَّيْتُ"],
+      "fr": "J'ai ôté le fétu de mon œil.",
+      "harakat": true,
+      "hint": "Un verbe de la mesure {ar|فَعَّلَ}, tiré de {ar|قَذًى}, au « je ». Il finit par {ar|يْتُ}.",
+      "explain": "{ar|قَذَّيْتُ} : verbe à finale défectueuse ; le {ar|ى} devient {ar|يْ} devant le {ar|تُ} du « je »."
+    },
+    {
+      "id": "sarf-2.r06.grammar-3#10",
+      "type": "order",
+      "fr": "J'ai épluché le fruit.",
+      "answers": [["قَشَّرْتُ", "الْفَاكِهَةَ"]],
+      "punctuation": ".",
+      "explain": "Le verbe ({ar|قَشَّرْتُ}), puis son complément d'objet ({ar|الْفَاكِهَةَ})."
+    }
+  ]
+}

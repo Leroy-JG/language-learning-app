@@ -1,0 +1,111 @@
+{
+  "id": "sarf-2.r06.grammar-1",
+  "type": "grammar",
+  "title": "Rendre le verbe transitif",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r06.grammar-1#1",
+      "type": "tip",
+      "title": "Premier sens de {ar|فَعَّلَ} : rendre transitif",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "جَعْلُ الْفِعْلِ اللَّازِمِ مُتَعَدِّيًا.",
+          "fr": "Rendre transitif le verbe intransitif."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur commence par un sens que tu connais depuis le tome 4 : la shadda donne un **complément d'objet** au verbe (ou en ajoute un)."
+        },
+        { "type": "example", "ar": "فَرِحَ زَيْدٌ.", "fr": "Zayd s'est réjoui." },
+        { "type": "example", "ar": "فَرَّحْتُ زَيْدًا.", "fr": "J'ai réjoui Zayd (je l'ai rendu content)." },
+        { "type": "example", "ar": "عَلِمَ زَيْدٌ.", "fr": "Zayd a su." },
+        { "type": "example", "ar": "عَلَّمْتُ زَيْدًا.", "fr": "J'ai instruit Zayd (je lui ai fait savoir)." },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le professeur prend {ar|عَلِمَ زَيْدٌ} sans complément d'objet (le verbe peut en avoir un : {ar|عَلِمَ الْخَبَرَ}). Avec la shadda, {ar|عَلَّمْتُ} ajoute comme complément d'objet celui à qui l'on fait savoir : {ar|زَيْدًا}."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r06.grammar-1#2",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|فَرَّحْتُ زَيْدًا}, qui est content ?" },
+      "choices": [ { "fr": "Zayd" }, { "fr": "Moi, celui qui parle" }, { "fr": "Personne" } ],
+      "answer": 0,
+      "explain": "{ar|فَرَّحْتُ زَيْدًا} : « j'ai rendu Zayd content ». Le complément d'objet ({ar|زَيْدًا}) est celui qui éprouve la joie."
+    },
+    {
+      "id": "sarf-2.r06.grammar-1#3",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدٌ عَمْرًا.",
+      "fr": "Zayd a réjoui ʿAmr.",
+      "gaps": [ { "answers": ["فَرَّحَ"] } ],
+      "options": ["فَرَّحَ", "جَلَسَ", "ذَهَبَ"],
+      "explain": "Il faut un verbe qui prend un complément d'objet ({ar|عَمْرًا}) : {ar|فَرَّحَ}. {ar|جَلَسَ} et {ar|ذَهَبَ} n'en prennent pas."
+    },
+    {
+      "id": "sarf-2.r06.grammar-1#4",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:farraha",
+      "distractors": ["w:allama", "w:jawwada", "w:wahhada"],
+      "explain": "« Rendre content » se dit {ar|فَرَّحَ}, de {ar|فَرِحَ} (être content)."
+    },
+    {
+      "id": "sarf-2.r06.grammar-1#5",
+      "type": "true_false",
+      "statement": { "fr": "{ar|فَرَّحْتُ زَيْدًا} veut dire « Zayd s'est réjoui »." },
+      "answer": false,
+      "explain": "Non : c'est « j'ai réjoui Zayd ». « Zayd s'est réjoui » se dit {ar|فَرِحَ زَيْدٌ}, sans shadda."
+    },
+    {
+      "id": "sarf-2.r06.grammar-1#6",
+      "type": "sort",
+      "categories": [ { "fr": "Sans complément d'objet" }, { "fr": "Avec un complément d'objet" } ],
+      "cards": [
+        { "ar": "فَرِحَ زَيْدٌ", "category": 0 },
+        { "ar": "عَلِمَ زَيْدٌ", "category": 0 },
+        { "ar": "فَرَّحْتُ زَيْدًا", "category": 1 },
+        { "ar": "عَلَّمْتُ زَيْدًا", "category": 1 }
+      ],
+      "instruction": "A-t-il un complément d'objet ?",
+      "instructionAr": "أَلَهُ مَفْعُولٌ بِهِ؟",
+      "explain": "{ar|فَرِحَ زَيْدٌ} et {ar|عَلِمَ زَيْدٌ} n'ont que leur sujet. Avec la shadda, {ar|فَرَّحْتُ} et {ar|عَلَّمْتُ} prennent {ar|زَيْدًا} comme complément d'objet."
+    },
+    {
+      "id": "sarf-2.r06.grammar-1#7",
+      "type": "question",
+      "prompt": { "fr": "Qu'est-ce qui fait passer de {ar|فَرِحَ} à {ar|فَرَّحَ} ?" },
+      "choices": [
+        { "fr": "La lettre du milieu est doublée (la shadda)" },
+        { "fr": "On ajoute une hamza au début" },
+        { "fr": "On ajoute un alif après la 1ʳᵉ lettre" }
+      ],
+      "answer": 0,
+      "explain": "La shadda double la lettre du milieu ({ar|ر}) : c'est la mesure {ar|فَعَّلَ}. La hamza au début est la mesure {ar|أَفْعَلَ}, l'alif est la mesure {ar|فَاعَلَ}."
+    },
+    {
+      "id": "sarf-2.r06.grammar-1#8",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "{0} زَيْدًا.",
+      "answers": ["عَلَّمْتُ"],
+      "fr": "J'ai instruit Zayd (je lui ai fait savoir).",
+      "harakat": true,
+      "hint": "Le verbe {ar|عَلِمَ} avec une shadda sur la {ar|ل}, au « je ».",
+      "explain": "{ar|عَلَّمْتُ} : le verbe {ar|عَلَّمَ} avec le {ar|تُ} du « je »."
+    },
+    {
+      "id": "sarf-2.r06.grammar-1#9",
+      "type": "order",
+      "fr": "J'ai réjoui Zayd.",
+      "answers": [["فَرَّحْتُ", "زَيْدًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe ({ar|فَرَّحْتُ}, le sujet est dans le {ar|تُ}) puis le complément d'objet ({ar|زَيْدًا})."
+    }
+  ]
+}

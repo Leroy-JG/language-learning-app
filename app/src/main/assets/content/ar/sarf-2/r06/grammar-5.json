@@ -1,0 +1,96 @@
+{
+  "id": "sarf-2.r06.grammar-5",
+  "type": "grammar",
+  "title": "Un verbe pour toute une phrase",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r06.grammar-5#1",
+      "type": "tip",
+      "title": "Cinquième sens de {ar|فَعَّلَ} : abréger une phrase",
+      "blocks": [
+        { "type": "rappel", "ar": "اِخْتِصَارُ حِكَايَةِ جُمْلَةٍ.", "fr": "Abréger la citation d'une phrase." },
+        {
+          "type": "paragraph",
+          "text": "Un seul verbe en {ar|فَعَّلَ} **tient la place d'une phrase** que l'on dit. Le professeur donne quatre exemples, avec sa glose {ar|قَالَ} (« il a dit »). Tu connais déjà {ar|كَبَّرَ} et {ar|سَبَّحَ}."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "La phrase qu'il résume"],
+          "rows": [
+            ["{ar|كَبَّرَ}", "{ar|قَالَ: اللَّهُ أَكْبَرُ} : il a dit « Allah est le plus grand »"],
+            ["{ar|هَلَّلَ}", "{ar|قَالَ: لَا إِلٰهَ إِلَّا اللَّهُ} : il a dit « il n'y a de divinité qu'Allah »"],
+            ["{ar|سَبَّحَ}", "{ar|قَالَ: سُبْحَانَ اللَّهِ} : il a dit « gloire à Allah »"],
+            ["{ar|لَبَّى}", "{ar|قَالَ: لَبَّيْكَ} : il a dit « me voici »"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Tu as vu la même idée avec les verbes de quatre lettres : {ar|بَسْمَلَ} (dire {ar|بِسْمِ اللَّهِ})."
+        }
+      ]
+    },
+    { "id": "sarf-2.r06.grammar-5#2", "type": "present", "item": "p:ikhtisar-hikaya-jumla" },
+    { "id": "sarf-2.r06.grammar-5#3", "type": "present", "item": "w:hallala" },
+    {
+      "id": "sarf-2.r06.grammar-5#4",
+      "type": "question",
+      "prompt": { "fr": "Que dit celui qui {ar|لَبَّى} ?" },
+      "choices": [ { "ar": "لَبَّيْكَ" }, { "ar": "سُبْحَانَ اللَّهِ" }, { "ar": "اللَّهُ أَكْبَرُ" } ],
+      "answer": 0,
+      "explain": "Le professeur glose {ar|لَبَّى} par {ar|قَالَ: لَبَّيْكَ} : « me voici », la réponse à un appel."
+    },
+    { "id": "sarf-2.r06.grammar-5#5", "type": "present", "item": "w:labba" },
+    {
+      "id": "sarf-2.r06.grammar-5#6",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:hallala",
+      "distractors": ["w:kabbara", "w:sabbaha", "w:labba"],
+      "explain": "Dire « il n'y a de divinité qu'Allah » se dit {ar|هَلَّلَ}. {ar|كَبَّرَ} dit « Allah est le plus grand », {ar|سَبَّحَ} « gloire à Allah », {ar|لَبَّى} « me voici »."
+    },
+    {
+      "id": "sarf-2.r06.grammar-5#7",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:kabbara", "w:hallala", "w:sabbaha", "w:labba"]
+    },
+    {
+      "id": "sarf-2.r06.grammar-5#8",
+      "type": "fill_gap",
+      "sentence": "{0} الْإِمَامُ فِي الصَّلَاةِ.",
+      "fr": "L'imam a dit « Allāhu akbar » pendant la prière.",
+      "gaps": [ { "answers": ["كَبَّرَ"] } ],
+      "options": ["كَبَّرَ", "كَذَّبَ", "قَتَّلَ"],
+      "explain": "« Dire Allāhu akbar » : {ar|كَبَّرَ}. {ar|كَذَّبَ} traite de menteur et {ar|قَتَّلَ} massacre."
+    },
+    {
+      "id": "sarf-2.r06.grammar-5#9",
+      "type": "true_false",
+      "statement": { "fr": "{ar|هَلَّلَ} veut dire « il a dit {ar|سُبْحَانَ اللَّهِ} »." },
+      "answer": false,
+      "explain": "Non : {ar|هَلَّلَ} résume {ar|لَا إِلٰهَ إِلَّا اللَّهُ}. C'est {ar|سَبَّحَ} qui résume {ar|سُبْحَانَ اللَّهِ}."
+    },
+    {
+      "id": "sarf-2.r06.grammar-5#10",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "قَالَ: اللَّهُ أَكْبَرُ، أَيْ {0}.",
+      "answers": ["كَبَّرَ"],
+      "fr": "Il a dit « Allāhu akbar » : un seul verbe résume cette phrase.",
+      "harakat": true,
+      "hint": "Un verbe de la mesure {ar|فَعَّلَ}, de la racine {ar|ك} {ar|ب} {ar|ر}.",
+      "explain": "{ar|كَبَّرَ} : la phrase {ar|اللَّهُ أَكْبَرُ} abrégée en un verbe."
+    },
+    {
+      "id": "sarf-2.r06.grammar-5#11",
+      "type": "order",
+      "fr": "Zayd a dit « Allāhu akbar ».",
+      "answers": [["كَبَّرَ", "زَيْدٌ"], ["زَيْدٌ", "كَبَّرَ"]],
+      "punctuation": ".",
+      "explain": "Un verbe et son sujet : le verbe peut passer avant ou après {ar|زَيْدٌ}."
+    }
+  ]
+}

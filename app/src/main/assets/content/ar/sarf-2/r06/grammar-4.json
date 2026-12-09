@@ -1,0 +1,104 @@
+{
+  "id": "sarf-2.r06.grammar-4",
+  "type": "grammar",
+  "title": "Se diriger vers un côté",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r06.grammar-4#1",
+      "type": "tip",
+      "title": "Quatrième sens de {ar|فَعَّلَ} : se diriger",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "التَّوَجُّهُ إِلَى جِهَةِ مَا أُخِذَ الْفِعْلُ مِنْهَا.",
+          "fr": "Se diriger vers le côté dont le verbe est tiré."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le verbe est tiré d'un **nom de direction**, et il dit qu'on se dirige de ce côté. Le professeur donne deux exemples, avec sa glose."
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "Ce que dit le professeur"],
+          "rows": [
+            ["{ar|شَرَّقْتُ}", "{ar|اِتَّجَهْتُ إِلَى الشَّرْقِ} : je me suis dirigé vers l'est"],
+            ["{ar|غَرَّبْتُ}", "{ar|تَوَجَّهْتُ إِلَى الْغَرْبِ} : je me suis dirigé vers l'ouest"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "{ar|اِتَّجَهَ} et {ar|تَوَجَّهَ} sont deux verbes que tu connais : « se diriger »."
+        }
+      ]
+    },
+    { "id": "sarf-2.r06.grammar-4#2", "type": "present", "item": "w:sharq" },
+    { "id": "sarf-2.r06.grammar-4#3", "type": "present", "item": "w:gharb" },
+    {
+      "id": "sarf-2.r06.grammar-4#4",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:sharq",
+      "distractors": ["w:gharb", "w:ayn", "w:kaff"],
+      "explain": "{ar|شَرْقٌ} : l'est, là où le soleil se lève. {ar|غَرْبٌ} : l'ouest, là où il se couche."
+    },
+    { "id": "sarf-2.r06.grammar-4#5", "type": "present", "item": "w:tawajjuh" },
+    { "id": "sarf-2.r06.grammar-4#6", "type": "present", "item": "w:sharraqa" },
+    { "id": "sarf-2.r06.grammar-4#7", "type": "present", "item": "w:gharraba" },
+    {
+      "id": "sarf-2.r06.grammar-4#8",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|شَرَّقْتُ} d'après le professeur ?" },
+      "choices": [
+        { "fr": "Je me suis dirigé vers l'est" },
+        { "fr": "Je me suis dirigé vers l'ouest" },
+        { "fr": "J'ai traité quelqu'un de menteur" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur glose {ar|اِتَّجَهْتُ إِلَى الشَّرْقِ}. Le verbe est tiré de {ar|شَرْقٌ} (l'est)."
+    },
+    {
+      "id": "sarf-2.r06.grammar-4#9",
+      "type": "fill_gap",
+      "sentence": "{0} أَيْ تَوَجَّهْتُ إِلَى الْغَرْبِ.",
+      "fr": "Je suis allé vers l'ouest, c'est-à-dire que je me suis dirigé vers l'ouest.",
+      "gaps": [ { "answers": ["غَرَّبْتُ"] } ],
+      "options": ["غَرَّبْتُ", "شَرَّقْتُ", "قَذَّيْتُ"],
+      "explain": "{ar|غَرَّبْتُ} vient de {ar|غَرْبٌ} (l'ouest). {ar|شَرَّقْتُ} dirait l'est et {ar|قَذَّيْتُ} n'a rien à voir avec une direction."
+    },
+    {
+      "id": "sarf-2.r06.grammar-4#10",
+      "type": "true_false",
+      "statement": { "fr": "{ar|شَرَّقْتُ} et {ar|غَرَّبْتُ} ont le même sens." },
+      "answer": false,
+      "explain": "Non : l'un se dirige vers l'est, l'autre vers l'ouest. Les deux ont le même sens de {ar|فَعَّلَ} (se diriger), mais pas la même direction."
+    },
+    {
+      "id": "sarf-2.r06.grammar-4#11",
+      "type": "sort",
+      "categories": [ { "fr": "Se diriger vers un côté" }, { "fr": "Ôter" } ],
+      "cards": [
+        { "ar": "شَرَّقْتُ", "category": 0 },
+        { "ar": "غَرَّبْتُ", "category": 0 },
+        { "ar": "قَشَّرْتُ الْفَاكِهَةَ", "category": 1 },
+        { "ar": "قَذَّيْتُ عَيْنِي", "category": 1 }
+      ],
+      "instruction": "Quel sens de {ar|فَعَّلَ} ?",
+      "instructionAr": "مَا مَعْنَى فَعَّلَ هُنَا؟",
+      "explain": "{ar|شَرَّقْتُ} et {ar|غَرَّبْتُ} sont tirés d'un nom de direction. {ar|قَشَّرْتُ} et {ar|قَذَّيْتُ} ôtent quelque chose."
+    },
+    {
+      "id": "sarf-2.r06.grammar-4#12",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "{0} أَيِ اتَّجَهْتُ إِلَى الشَّرْقِ.",
+      "answers": ["شَرَّقْتُ"],
+      "fr": "J'ai fait route vers l'est, c'est-à-dire que je me suis dirigé vers l'est.",
+      "harakat": true,
+      "hint": "Un verbe de la mesure {ar|فَعَّلَ}, tiré de {ar|شَرْقٌ}, au « je ».",
+      "explain": "{ar|شَرَّقْتُ} : de {ar|شَرْقٌ} avec la shadda de {ar|فَعَّلَ}. Après {ar|أَيْ}, la hamza de liaison de {ar|اِتَّجَهْتُ} se prononce avec une kasra : {ar|أَيِ اتَّجَهْتُ}."
+    }
+  ]
+}

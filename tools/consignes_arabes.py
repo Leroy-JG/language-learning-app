@@ -263,6 +263,12 @@ CONSIGNES = {
     "Écris le nom d'action de ce verbe, sur la mesure {ar|فَعَلٌ}.": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ عَلَى وَزْنِ فَعَلٍ.",
     "Touche le nom d'action à mīm du verset.": "عَيِّنِ الْمَصْدَرَ الْمِيمِيَّ فِي الْآيَةِ.",
     "Touche le nom d'action à mīm d'un verbe de plus de trois lettres.": "عَيِّنِ الْمَصْدَرَ الْمِيمِيَّ مِنْ غَيْرِ الْفِعْلِ الثُّلَاثِيِّ.",
+    # ---- cours bonus sarf-2, support 6 : les sens de فَعَّلَ et de فَاعَلَ
+    "Quel sens de {ar|فَعَّلَ} ?": "مَا مَعْنَى فَعَّلَ هُنَا؟",
+    "Quel sens de {ar|فَاعَلَ} ?": "مَا مَعْنَى فَاعَلَ هُنَا؟",
+    "A-t-il un complément d'objet ?": "أَلَهُ مَفْعُولٌ بِهِ؟",
+    "Que dit le verbe de la phrase ?": "مَاذَا يَقُولُ الْفِعْلُ فِي هٰذِهِ الْجُمْلَةِ؟",
+    "Le verbe en {ar|فَعَّلَ} a-t-il le même sens que son verbe de trois lettres ?": "أَمَعْنَى هٰذَا الْفِعْلِ مِثْلُ مَعْنَى فِعْلِهِ الثُّلَاثِيِّ أَمْ لَا؟",
     # ---- tome 4, chapitre 14 (palier 7) : l'état (formules du livre : « عَيِّنِ الْحَالَ وَصَاحِبَهَا », « عَيِّنِ الْجُمْلَةَ الْحَالِيَّةَ »)
     "Touche l'état.": "عَيِّنِ الْحَالَ.",
     "Touche les deux états.": "عَيِّنِ الْحَالَيْنِ.",

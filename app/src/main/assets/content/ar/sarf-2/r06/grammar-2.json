@@ -1,0 +1,118 @@
+{
+  "id": "sarf-2.r06.grammar-2",
+  "type": "grammar",
+  "title": "Attribuer au complément d'objet",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r06.grammar-2#1",
+      "type": "tip",
+      "title": "Deuxième sens de {ar|فَعَّلَ} : attribuer",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "نِسْبَةُ الشَّيْءِ الَّذِي هُوَ أَصْلُ الْفِعْلِ إِلَى الْمَفْعُولِ.",
+          "fr": "Attribuer au complément d'objet la chose dont vient le verbe."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le verbe dit qu'on **attribue au complément d'objet** ce que dit le nom d'origine : le mensonge, la mécréance, la perversité, l'innovation. Le professeur glose le premier et le dernier."
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "Ce que ça veut dire"],
+          "rows": [
+            [
+              "{ar|كَذَّبْتُ زَيْدًا}",
+              "{ar|نَسَبْتُ الْكَذِبَ إِلَيْهِ} : je l'ai traité de menteur (je lui ai attribué le mensonge)"
+            ],
+            ["{ar|كَفَّرْتُ زَيْدًا}", "je l'ai traité de mécréant"],
+            ["{ar|فَسَّقْتُ زَيْدًا}", "je l'ai traité de pervers"],
+            [
+              "{ar|بَدَّعْتُ زَيْدًا}",
+              "{ar|نَسَبْتُ إِلَيْهِ الْبِدْعَةَ} : je l'ai traité d'innovateur (en religion)"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Ne confonds pas {ar|كَذَبَ زَيْدٌ} (Zayd a menti) et {ar|كَذَّبْتُ زَيْدًا} (j'ai traité Zayd de menteur). Le verbe ne dit pas si l'accusation est juste : il dit seulement qu'on la porte."
+        }
+      ]
+    },
+    { "id": "sarf-2.r06.grammar-2#2", "type": "present", "item": "w:kadhdhaba" },
+    { "id": "sarf-2.r06.grammar-2#3", "type": "present", "item": "w:fassaqa" },
+    {
+      "id": "sarf-2.r06.grammar-2#4",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|فَسَّقْتُ زَيْدًا} ?" },
+      "choices": [
+        { "fr": "Je l'ai traité de pervers" },
+        { "fr": "J'ai ôté la perversité de Zayd" },
+        { "fr": "Zayd a été pervers" }
+      ],
+      "answer": 0,
+      "explain": "Avec {ar|فَعَّلَ} dans ce sens, on attribue au complément d'objet ({ar|زَيْدًا}) ce que dit le nom d'origine : la perversité. « Zayd a été pervers » se dirait {ar|فَسَقَ زَيْدٌ}."
+    },
+    {
+      "id": "sarf-2.r06.grammar-2#5",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:kadhdhaba",
+      "distractors": ["w:kaffara", "w:badda-a", "w:fassaqa"],
+      "explain": "« Il l'a traité de menteur » se dit {ar|كَذَّبَ}, de {ar|كَذِبٌ} (le mensonge). {ar|كَفَّرَ} traite de mécréant, {ar|بَدَّعَ} d'innovateur, {ar|فَسَّقَ} de pervers."
+    },
+    {
+      "id": "sarf-2.r06.grammar-2#6",
+      "type": "true_false",
+      "statement": { "fr": "{ar|كَذَبَ زَيْدٌ} et {ar|كَذَّبْتُ زَيْدًا} veulent dire la même chose." },
+      "answer": false,
+      "explain": "Non : {ar|كَذَبَ زَيْدٌ} = « Zayd a menti » ; {ar|كَذَّبْتُ زَيْدًا} = « j'ai traité Zayd de menteur ». La shadda change le sens."
+    },
+    {
+      "id": "sarf-2.r06.grammar-2#7",
+      "type": "sort",
+      "categories": [ { "fr": "Attribuer à quelqu'un" }, { "fr": "Rendre transitif" } ],
+      "cards": [
+        { "ar": "كَفَّرْتُ زَيْدًا", "category": 0 },
+        { "ar": "بَدَّعْتُ زَيْدًا", "category": 0 },
+        { "ar": "كَذَّبْتُ زَيْدًا", "category": 0 },
+        { "ar": "فَرَّحْتُ زَيْدًا", "category": 1 },
+        { "ar": "عَلَّمْتُ زَيْدًا", "category": 1 }
+      ],
+      "instruction": "Quel sens de {ar|فَعَّلَ} ?",
+      "instructionAr": "مَا مَعْنَى فَعَّلَ هُنَا؟",
+      "explain": "{ar|كَفَّرْتُ}, {ar|بَدَّعْتُ} et {ar|كَذَّبْتُ} attribuent à Zayd la mécréance, l'innovation, le mensonge. {ar|فَرَّحْتُ} (rendre content) et {ar|عَلَّمْتُ} (faire savoir) rendent transitif un verbe intransitif."
+    },
+    {
+      "id": "sarf-2.r06.grammar-2#8",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدًا.",
+      "fr": "J'ai traité Zayd de menteur.",
+      "gaps": [ { "answers": ["كَذَّبْتُ"] } ],
+      "options": ["كَذَّبْتُ", "ذَهَبْتُ", "فَرَّحْتُ"],
+      "explain": "« Traiter de menteur » : {ar|كَذَّبْتُ}. {ar|فَرَّحْتُ} voudrait dire « j'ai réjoui » et {ar|ذَهَبْتُ} ne prend pas de complément d'objet."
+    },
+    {
+      "id": "sarf-2.r06.grammar-2#9",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "{0} زَيْدًا.",
+      "answers": ["كَفَّرْتُ"],
+      "fr": "J'ai traité Zayd de mécréant.",
+      "harakat": true,
+      "hint": "Le verbe {ar|كَفَرَ} avec une shadda sur la {ar|ف}, au « je ».",
+      "explain": "{ar|كَفَّرْتُ} : le verbe {ar|كَفَّرَ} avec le {ar|تُ} du « je »."
+    },
+    {
+      "id": "sarf-2.r06.grammar-2#10",
+      "type": "order",
+      "fr": "J'ai traité Zayd d'innovateur.",
+      "answers": [["بَدَّعْتُ", "زَيْدًا"]],
+      "punctuation": ".",
+      "explain": "Le verbe ({ar|بَدَّعْتُ}), puis le complément d'objet ({ar|زَيْدًا})."
+    }
+  ]
+}
