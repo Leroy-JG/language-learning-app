@@ -1,0 +1,125 @@
+{
+  "id": "sarf-2.r08.revue-2",
+  "type": "review",
+  "title": "Les quatre formes de la mesure à trois lettres",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r08.revue-2#1",
+      "type": "tip",
+      "title": "Rappel : le passé, le présent, l'impératif et le nom d'action",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tu as vu ces quatre formes au tome 4. Le professeur les rappelle avec quatre verbes ; le dernier est un **verbe creux** (un alif au milieu) : son présent met un {ar|ي}, son impératif perd la lettre faible et son nom d'action finit par {ar|ة}."
+        },
+        {
+          "type": "table",
+          "header": ["Le passé", "Le présent", "L'impératif", "Le nom d'action"],
+          "rows": [
+            ["{ar|اِسْتَفْعَلَ}", "{ar|يَسْتَفْعِلُ}", "{ar|اِسْتَفْعِلْ}", "{ar|اِسْتِفْعَالٌ}"],
+            ["{ar|اِسْتَغْفَرَ}", "{ar|يَسْتَغْفِرُ}", "{ar|اِسْتَغْفِرْ}", "{ar|اِسْتِغْفَارٌ}"],
+            ["{ar|اِسْتَفْهَمَ}", "{ar|يَسْتَفْهِمُ}", "{ar|اِسْتَفْهِمْ}", "{ar|اِسْتِفْهَامٌ}"],
+            ["{ar|اِسْتَأْذَنَ}", "{ar|يَسْتَأْذِنُ}", "{ar|اِسْتَأْذِنْ}", "{ar|اِسْتِئْذَانٌ}"],
+            ["{ar|اِسْتَخَارَ}", "{ar|يَسْتَخِيرُ}", "{ar|اِسْتَخِرْ}", "{ar|اِسْتِخَارَةٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le professeur écrit les noms d'action à l'accusatif ({ar|اِسْتِغْفَارًا}). Ici on les cite au nominatif, comme sur une carte de vocabulaire : le mot est le même."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r08.revue-2#2",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ", "الْمَصْدَرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "اِسْتَغْفَرَ" },
+            { "answers": ["يَسْتَغْفِرُ"] },
+            { "answers": ["اِسْتَغْفِرْ"] },
+            { "answers": ["اِسْتِغْفَارٌ", "اِسْتِغْفَارًا"] }
+          ],
+          "fr": "demander pardon"
+        },
+        {
+          "cells": [
+            { "given": "اِسْتَفْهَمَ" },
+            { "answers": ["يَسْتَفْهِمُ"] },
+            { "answers": ["اِسْتَفْهِمْ"] },
+            { "answers": ["اِسْتِفْهَامٌ", "اِسْتِفْهَامًا"] }
+          ],
+          "fr": "demander des explications"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent, l'impératif et le nom d'action de chaque verbe, avec leurs voyelles.",
+      "instruction": "Écris le présent, l'impératif et le nom d'action de ces verbes.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ وَالْمَصْدَرَ مِنْ هٰذِهِ الْأَفْعَالِ.",
+      "explain": "Le présent : {ar|يَ} + {ar|سْتَ} + la racine, avec une kasra sur la 2ᵉ lettre de la racine. L'impératif : le présent sans le {ar|يَ}, avec une hamza de liaison. Le nom d'action : une kasra sous le {ar|ت} et un alif avant la dernière lettre."
+    },
+    {
+      "id": "sarf-2.r08.revue-2#3",
+      "type": "question",
+      "prompt": { "ar": "مَا مَصْدَرُ اِسْتَأْذَنَ؟" },
+      "choices": [ { "ar": "اِسْتِئْذَانٌ" }, { "ar": "يَسْتَأْذِنُ" }, { "ar": "اِسْتَأْذِنْ" } ],
+      "answer": 0,
+      "hint": "Quel est le nom d'action de {ar|اِسْتَأْذَنَ} ?",
+      "explain": "Le nom d'action est {ar|اِسْتِئْذَانٌ} (la hamza est écrite sur un {ar|ي} après la kasra). {ar|يَسْتَأْذِنُ} est le présent et {ar|اِسْتَأْذِنْ} l'impératif."
+    },
+    {
+      "id": "sarf-2.r08.revue-2#4",
+      "type": "sort",
+      "categories": [ { "fr": "le passé" }, { "fr": "le présent" }, { "fr": "l'impératif" } ],
+      "cards": [
+        { "ar": "اِسْتَخَارَ", "category": 0 },
+        { "ar": "اِسْتَطَاعَ", "category": 0 },
+        { "ar": "يَسْتَغْفِرُ", "category": 1 },
+        { "ar": "يَسْتَأْذِنُ", "category": 1 },
+        { "ar": "اِسْتَفْهِمْ", "category": 2 },
+        { "ar": "اِسْتَعِنْ", "category": 2 }
+      ],
+      "instruction": "Quelle forme du verbe ?",
+      "explain": "Le passé finit par une fatha ({ar|اِسْتَخَارَ}). Le présent commence par {ar|يَ}. L'impératif a une hamza de liaison et finit par un sukūn."
+    },
+    {
+      "id": "sarf-2.r08.revue-2#5",
+      "type": "true_false",
+      "statement": { "fr": "À l'impératif de {ar|اِسْتَخَارَ}, la lettre faible tombe : {ar|اِسْتَخِرْ}." },
+      "answer": true,
+      "explain": "Oui : l'alif du passé tombe à l'impératif (il y aurait deux sukūn de suite), et le professeur écrit {ar|اِسْتَخِرْ}."
+    },
+    {
+      "id": "sarf-2.r08.revue-2#6",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِسْتَخَارَ",
+      "answers": ["اِسْتِخَارَةٌ"],
+      "fr": "il a demandé à Allah de choisir le meilleur pour lui",
+      "instruction": "Écris le nom d'action de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Pour un verbe creux, le nom d'action finit par {ar|ة}, qui remplace la lettre faible : {ar|اِسْتِخَارَةٌ}."
+    },
+    {
+      "id": "sarf-2.r08.revue-2#7",
+      "type": "fill_gap",
+      "sentence": "{0} الطَّالِبُ الْمُدِيرَ.",
+      "fr": "L'étudiant demande la permission au directeur.",
+      "gaps": [ { "answers": ["يَسْتَأْذِنُ"] } ],
+      "options": ["يَسْتَأْذِنُ", "اِسْتِئْذَانٌ", "اِسْتَأْذِنْ"],
+      "explain": "« Demande » : le présent {ar|يَسْتَأْذِنُ}. {ar|اِسْتِئْذَانٌ} est un nom et {ar|اِسْتَأْذِنْ} un ordre."
+    },
+    {
+      "id": "sarf-2.r08.revue-2#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'étudiant demande la permission.",
+      "answers": ["يَسْتَأْذِنُ الطَّالِبُ.", "الطَّالِبُ يَسْتَأْذِنُ."],
+      "explain": "Le présent {ar|يَسْتَأْذِنُ} et le sujet {ar|الطَّالِبُ} au nominatif ; le sujet peut passer avant le verbe."
+    }
+  ]
+}

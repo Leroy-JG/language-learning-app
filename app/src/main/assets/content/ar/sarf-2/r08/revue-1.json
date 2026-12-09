@@ -1,0 +1,119 @@
+{
+  "id": "sarf-2.r08.revue-1",
+  "type": "review",
+  "title": "L'arbre du verbe et les mesures à trois lettres ajoutées",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r08.revue-1#1",
+      "type": "tip",
+      "title": "Le verbe de trois lettres augmenté de trois lettres",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "الْفِعْلُ الثُّلَاثِيُّ الْمَزِيدُ فِيهِ ثَلَاثَةُ أَحْرُفٍ",
+          "fr": "Le verbe de trois lettres augmenté de trois lettres."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le professeur reprend l'arbre du verbe, de haut en bas. Le chapitre précédent s'arrêtait à la branche « deux lettres » ; celui-ci descend jusqu'à la dernière branche."
+        },
+        {
+          "type": "table",
+          "header": ["Étage", "Les choix"],
+          "rows": [
+            ["1", "{ar|مُجَرَّدٌ} (dépouillé) ou {ar|مَزِيدٌ} (augmenté)"],
+            [
+              "2",
+              "pour l'augmenté : {ar|ثُلَاثِيٌّ} (trois lettres de racine) ou {ar|رُبَاعِيٌّ} (quatre lettres de racine)"
+            ],
+            [
+              "3",
+              "pour le verbe de trois lettres : {ar|حَرْفٌ} (une lettre ajoutée), {ar|حَرْفَانِ} (deux) ou {ar|ثَلَاثَةُ أَحْرُفٍ} (trois)"
+            ],
+            [
+              "4",
+              "pour trois lettres ajoutées : {ar|اِسْتَفْعَلَ}, {ar|اِفْعَوْعَلَ}, {ar|اِفْعَوَّلَ} et {ar|اِفْعَالَّ}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Sur son arbre, le professeur place **quatre mesures** sous « trois lettres ajoutées ». Au tome 4, tu en as étudié deux, {ar|اِسْتَفْعَلَ} et {ar|اِفْعَالَّ} ; les deux autres étaient seulement citées. Ce chapitre les étudie toutes les quatre."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r08.revue-1#2",
+      "type": "question",
+      "prompt": { "fr": "Combien de lettres la mesure {ar|اِسْتَفْعَلَ} ajoute-t-elle aux trois lettres de la racine ?" },
+      "choices": [ { "fr": "trois" }, { "fr": "deux" }, { "fr": "une" } ],
+      "answer": 0,
+      "explain": "Une hamza de liaison, un {ar|س} et un {ar|ت} : trois lettres devant la racine. Une seule lettre, c'est {ar|أَفْعَلَ} ; deux lettres, c'est {ar|اِفْتَعَلَ} par exemple."
+    },
+    {
+      "id": "sarf-2.r08.revue-1#3",
+      "type": "sort",
+      "categories": [ { "fr": "une lettre" }, { "fr": "deux lettres" }, { "fr": "trois lettres" } ],
+      "cards": [
+        { "ar": "أَفْعَلَ", "category": 0 },
+        { "ar": "فَاعَلَ", "category": 0 },
+        { "ar": "اِفْتَعَلَ", "category": 1 },
+        { "ar": "تَفَاعَلَ", "category": 1 },
+        { "ar": "اِسْتَفْعَلَ", "category": 2 },
+        { "ar": "اِفْعَالَّ", "category": 2 }
+      ],
+      "instruction": "Combien de lettres ajoutées ?",
+      "explain": "{ar|أَفْعَلَ} et {ar|فَاعَلَ} ajoutent une lettre ; {ar|اِفْتَعَلَ} et {ar|تَفَاعَلَ} en ajoutent deux ; {ar|اِسْتَفْعَلَ} (la hamza, {ar|س}, {ar|ت}) et {ar|اِفْعَالَّ} (la hamza, un alif et la lettre doublée) en ajoutent trois."
+    },
+    {
+      "id": "sarf-2.r08.revue-1#4",
+      "type": "spot",
+      "instruction": "Touche le verbe de la mesure {ar|اِسْتَفْعَلَ}.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ اِسْتَفْعَلَ.",
+      "words": ["اِسْتَغْفَرَ", "الْعَبْدُ", "رَبَّهُ"],
+      "answers": [0],
+      "fr": "Le serviteur a demandé pardon à son Seigneur.",
+      "explain": "{ar|اِسْتَغْفَرَ} : la hamza, {ar|س}, {ar|ت}, puis la racine {ar|غ} {ar|ف} {ar|ر}. Les deux autres mots sont des noms."
+    },
+    {
+      "id": "sarf-2.r08.revue-1#5",
+      "type": "true_false",
+      "statement": { "fr": "Sur son arbre, le professeur place quatre mesures sous « trois lettres ajoutées »." },
+      "answer": true,
+      "explain": "Oui : {ar|اِسْتَفْعَلَ}, {ar|اِفْعَوْعَلَ}, {ar|اِفْعَوَّلَ} et {ar|اِفْعَالَّ}."
+    },
+    {
+      "id": "sarf-2.r08.revue-1#6",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la mesure de {ar|اِسْتَأْجَرَ} ?" },
+      "choices": [ { "ar": "اِسْتَفْعَلَ" }, { "ar": "اِفْتَعَلَ" }, { "ar": "اِفْعَالَّ" } ],
+      "answer": 0,
+      "instruction": "Quelle mesure ?",
+      "instructionAr": "مَا الْوَزْنُ؟",
+      "explain": "{ar|اِسْتَأْجَرَ} (« louer ») : la hamza de liaison, {ar|س}, {ar|ت}, puis la racine {ar|أ} {ar|ج} {ar|ر} : c'est {ar|اِسْتَفْعَلَ}."
+    },
+    {
+      "id": "sarf-2.r08.revue-1#7",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِسْتَحْسَنَ",
+      "answers": ["اِسْتَفْعَلَ"],
+      "fr": "il a trouvé bien",
+      "harakat": true,
+      "instruction": "Écris la mesure de ce verbe.",
+      "instructionAr": "اُكْتُبْ وَزْنَ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|اِسْتَحْسَنَ} : la hamza, {ar|س}, {ar|ت} et la racine {ar|ح} {ar|س} {ar|ن} : il est sur {ar|اِسْتَفْعَلَ}."
+    },
+    {
+      "id": "sarf-2.r08.revue-1#8",
+      "type": "order",
+      "fr": "Le serviteur a demandé pardon à son Seigneur.",
+      "answers": [["اِسْتَغْفَرَ", "الْعَبْدُ", "رَبَّهُ"], ["الْعَبْدُ", "اِسْتَغْفَرَ", "رَبَّهُ"]],
+      "punctuation": ".",
+      "explain": "Le verbe, puis le sujet au nominatif ({ar|الْعَبْدُ}), puis le complément d'objet à l'accusatif ({ar|رَبَّهُ}) ; le sujet peut aussi passer avant le verbe."
+    }
+  ]
+}

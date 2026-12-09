@@ -1,0 +1,111 @@
+{
+  "id": "sarf-2.r08.grammar-1",
+  "type": "grammar",
+  "title": "Devenir comme : le changement",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r08.grammar-1#1",
+      "type": "tip",
+      "title": "Troisième sens : le changement",
+      "blocks": [
+        {
+          "type": "rappel",
+          "ar": "مِنْ مَعَانِي اسْتَفْعَلَ: التَّحَوُّلُ.",
+          "fr": "Parmi les sens de {ar|اِسْتَفْعَلَ} : le changement."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le verbe dit que le sujet **devient comme** la chose que dit le mot d'origine : il en prend les manières, la ressemblance ou la nature. Le professeur donne trois exemples, avec son explication après {ar|أَيْ} (« c'est-à-dire »)."
+        },
+        {
+          "type": "table",
+          "header": ["La phrase", "L'explication du professeur", "En français"],
+          "rows": [
+            [
+              "{ar|اِسْتَنْوَقَ الْجَمَلُ}",
+              "{ar|تَخَلَّقَ بِأَخْلَاقِ النَّاقَةِ}",
+              "Le chameau a pris les manières de la chamelle."
+            ],
+            [
+              "{ar|اِسْتَنْسَرَ الْبُغَاثُ}",
+              "{ar|تَشَبَّهَتْ بِالنَّسْرِ}",
+              "Les petits oiseaux faibles ont pris la ressemblance de l'aigle."
+            ],
+            ["{ar|اِسْتَحْجَرَ الطِّينُ}", "{ar|صَارَ حَجَرًا}", "L'argile est devenue pierre."]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Pour le chameau, le professeur écrit {ar|تَخَلَّقَتْ} (au féminin) : sans doute une faute de frappe, car le sujet {ar|الْجَمَلُ} est masculin. On écrit {ar|تَخَلَّقَ}. Pour {ar|الْبُغَاثُ}, il explique que ce sont des oiseaux faibles ({ar|هِيَ طُيُورٌ ضَعِيفَةٌ}) et garde le féminin."
+        }
+      ]
+    },
+    { "id": "sarf-2.r08.grammar-1#2", "type": "present", "item": "w:tahawwul" },
+    { "id": "sarf-2.r08.grammar-1#3", "type": "present", "item": "w:istanwaqa" },
+    {
+      "id": "sarf-2.r08.grammar-1#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:istanwaqa",
+      "distractors": ["w:istahsana", "w:istajmala"]
+    },
+    { "id": "sarf-2.r08.grammar-1#5", "type": "present", "item": "w:nasr" },
+    { "id": "sarf-2.r08.grammar-1#6", "type": "present", "item": "w:istansara" },
+    { "id": "sarf-2.r08.grammar-1#7", "type": "present", "item": "w:istahjara" },
+    {
+      "id": "sarf-2.r08.grammar-1#8",
+      "type": "sort",
+      "categories": [ { "fr": "la demande" }, { "fr": "trouver tel" }, { "fr": "le changement" } ],
+      "cards": [
+        { "ar": "اِسْتَغْفَرَ زَيْدٌ", "category": 0 },
+        { "ar": "اِسْتَرْشَدَ زَيْدٌ", "category": 0 },
+        { "ar": "اِسْتَجْمَلَ زَيْدٌ يَاسِرًا", "category": 1 },
+        { "ar": "اِسْتَكْرَمَ زَيْدٌ يَاسِرًا", "category": 1 },
+        { "ar": "اِسْتَنْوَقَ الْجَمَلُ", "category": 2 },
+        { "ar": "اِسْتَحْجَرَ الطِّينُ", "category": 2 }
+      ],
+      "instruction": "Quel sens de {ar|اِسْتَفْعَلَ} ?",
+      "instructionAr": "مَا مَعْنَى اِسْتَفْعَلَ هُنَا؟",
+      "explain": "{ar|اِسْتَغْفَرَ} et {ar|اِسْتَرْشَدَ} : Zayd demande (pardon, conseil). {ar|اِسْتَجْمَلَ} et {ar|اِسْتَكْرَمَ} : il trouve Yāsir beau, noble. {ar|اِسْتَنْوَقَ} et {ar|اِسْتَحْجَرَ} : le chameau devient comme une chamelle, l'argile devient pierre : le changement."
+    },
+    {
+      "id": "sarf-2.r08.grammar-1#9",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|اِسْتَحْجَرَ الطِّينُ} ?" },
+      "choices": [
+        { "fr": "L'argile est devenue pierre." },
+        { "fr": "L'argile a demandé une pierre." },
+        { "fr": "L'argile a trouvé la pierre belle." }
+      ],
+      "answer": 0,
+      "explain": "{ar|اِسْتَحْجَرَ} vient de {ar|حَجَرٌ} (« une pierre ») et le professeur le glose {ar|صَارَ حَجَرًا} : c'est le changement, pas la demande ni le fait de trouver tel."
+    },
+    {
+      "id": "sarf-2.r08.grammar-1#10",
+      "type": "fill_gap",
+      "sentence": "{0} الطِّينُ.",
+      "fr": "L'argile est devenue pierre.",
+      "gaps": [ { "answers": ["اِسْتَحْجَرَ"] } ],
+      "options": ["اِسْتَحْجَرَ", "اِسْتَغْفَرَ", "اِسْتَحْسَنَ"],
+      "explain": "L'argile devient pierre : {ar|اِسْتَحْجَرَ}. {ar|اِسْتَغْفَرَ} voudrait dire « demander pardon » et {ar|اِسْتَحْسَنَ} « trouver bien »."
+    },
+    {
+      "id": "sarf-2.r08.grammar-1#11",
+      "type": "true_false",
+      "statement": { "fr": "Avec le sens du changement, {ar|اِسْتَحْجَرَ} veut dire « il a demandé une pierre »." },
+      "answer": false,
+      "explain": "Non : c'est le sens de la demande qui dirait cela. Avec le changement, {ar|اِسْتَحْجَرَ} veut dire « il est devenu pierre »."
+    },
+    {
+      "id": "sarf-2.r08.grammar-1#12",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "L'argile est devenue pierre.",
+      "answers": ["اِسْتَحْجَرَ الطِّينُ.", "الطِّينُ اِسْتَحْجَرَ."],
+      "explain": "{ar|اِسْتَحْجَرَ} et le sujet {ar|الطِّينُ} au nominatif ; le sujet peut aussi passer avant le verbe."
+    }
+  ]
+}

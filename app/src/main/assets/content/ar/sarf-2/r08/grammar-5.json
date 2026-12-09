@@ -1,0 +1,133 @@
+{
+  "id": "sarf-2.r08.grammar-5",
+  "type": "grammar",
+  "title": "La mesure aux deux {ar|و}",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r08.grammar-5#1",
+      "type": "tip",
+      "title": "La mesure {ar|اِفْعَوَّلَ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La troisième mesure est **rare** : le professeur ne la montre qu'avec un seul verbe, {ar|اِجْلَوَّذَ}, qu'il ne traduit pas."
+        },
+        {
+          "type": "breakdown",
+          "ar": "اِجْلَوَّذَ",
+          "fr": "verbe rare, cité sans traduction",
+          "parts": [
+            { "ar": "اِ", "fr": "la hamza ajoutée" },
+            { "ar": "جْ", "fr": "la 1ʳᵉ lettre de la racine" },
+            { "ar": "لَ", "fr": "la 2ᵉ lettre de la racine" },
+            { "ar": "وَّ", "fr": "deux {ar|و} de suite, avec une shadda (ajoutés)" },
+            { "ar": "ذَ", "fr": "la 3ᵉ lettre de la racine" }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Les trois lettres ajoutées sont la hamza et **deux {ar|و}** de suite, écrits avec une shadda. Au passé, le {ar|و} doublé a une fatha ; au présent et à l'impératif, une kasra."
+        },
+        {
+          "type": "table",
+          "header": ["Le passé", "Le présent", "L'impératif", "Le nom d'action"],
+          "rows": [
+            ["{ar|اِفْعَوَّلَ}", "{ar|يَفْعَوِّلُ}", "{ar|اِفْعَوِّلْ}", "{ar|اِفْعِوَالٌ}"],
+            ["{ar|اِجْلَوَّذَ}", "{ar|يَجْلَوِّذُ}", "{ar|اِجْلَوِّذْ}", "{ar|اِجْلِوَاذٌ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le nom d'action a une kasra sur la 2ᵉ lettre de la racine, puis un {ar|و}, un alif et la dernière lettre. Le professeur l'écrit à l'accusatif ({ar|اِجْلِوَاذًا}) ; ici, au nominatif."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r08.grammar-5#2",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "الْمُضَارِعُ", "الْأَمْرُ", "الْمَصْدَرُ"],
+      "rows": [
+        {
+          "cells": [
+            { "given": "اِجْلَوَّذَ" },
+            { "answers": ["يَجْلَوِّذُ"] },
+            { "answers": ["اِجْلَوِّذْ"] },
+            { "answers": ["اِجْلِوَاذٌ", "اِجْلِوَاذًا"] }
+          ],
+          "fr": "verbe rare, sans traduction"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris le présent, l'impératif et le nom d'action, avec leurs voyelles.",
+      "instruction": "Écris le présent, l'impératif et le nom d'action de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ وَالْأَمْرَ وَالْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Le présent : {ar|يَ} + la racine, le {ar|و} doublé avec une kasra : {ar|يَجْلَوِّذُ}. L'impératif : sans le {ar|يَ}, avec une hamza de liaison et un sukūn final. Le nom d'action : {ar|اِجْلِوَاذٌ}."
+    },
+    {
+      "id": "sarf-2.r08.grammar-5#3",
+      "type": "question",
+      "prompt": { "fr": "Quelle est la mesure de {ar|اِجْلَوَّذَ} ?" },
+      "choices": [ { "ar": "اِفْعَوَّلَ" }, { "ar": "اِفْعَوْعَلَ" }, { "ar": "اِفْعَالَّ" } ],
+      "answer": 0,
+      "instruction": "Quelle mesure ?",
+      "instructionAr": "مَا الْوَزْنُ؟",
+      "explain": "Après la racine {ar|ج} {ar|ل} {ar|ذ}, on voit deux {ar|و} de suite avec une shadda : c'est {ar|اِفْعَوَّلَ}. {ar|اِفْعَوْعَلَ} répète une lettre de la racine ; {ar|اِفْعَالَّ} double la dernière lettre."
+    },
+    {
+      "id": "sarf-2.r08.grammar-5#4",
+      "type": "sort",
+      "categories": [ { "ar": "اِفْعَوْعَلَ" }, { "ar": "اِفْعَوَّلَ" } ],
+      "cards": [
+        { "ar": "يَعْشَوْشِبُ", "category": 0 },
+        { "ar": "اِعْشِيشَابٌ", "category": 0 },
+        { "ar": "يَجْلَوِّذُ", "category": 1 },
+        { "ar": "اِجْلِوَاذٌ", "category": 1 }
+      ],
+      "instruction": "Quelle mesure ?",
+      "instructionAr": "مَا الْوَزْنُ؟",
+      "explain": "{ar|يَعْشَوْشِبُ} et {ar|اِعْشِيشَابٌ} répètent une lettre de la racine ({ar|ش}) : {ar|اِفْعَوْعَلَ}. {ar|يَجْلَوِّذُ} et {ar|اِجْلِوَاذٌ} ont deux {ar|و} de suite : {ar|اِفْعَوَّلَ}."
+    },
+    {
+      "id": "sarf-2.r08.grammar-5#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِجْلَوَّذَ",
+      "answers": ["يَجْلَوِّذُ"],
+      "fr": "verbe rare, cité sans traduction (le présent de ce verbe, à la forme « il »)",
+      "harakat": true,
+      "instruction": "Écris le présent de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمُضَارِعَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "{ar|يَ} à la place de la hamza, le {ar|و} doublé avec une kasra, la dernière lettre avec la damma : {ar|يَجْلَوِّذُ}."
+    },
+    {
+      "id": "sarf-2.r08.grammar-5#6",
+      "type": "true_false",
+      "statement": { "fr": "La mesure {ar|اِفْعَوَّلَ} ajoute une hamza et deux {ar|و}." },
+      "answer": true,
+      "explain": "Oui : la hamza, puis deux {ar|و} de suite écrits avec une shadda."
+    },
+    {
+      "id": "sarf-2.r08.grammar-5#7",
+      "type": "question",
+      "prompt": { "ar": "مَا مَصْدَرُ اِجْلَوَّذَ؟" },
+      "choices": [ { "ar": "اِجْلِوَاذٌ" }, { "ar": "يَجْلَوِّذُ" }, { "ar": "اِجْلَوِّذْ" } ],
+      "answer": 0,
+      "hint": "Quel est le nom d'action de {ar|اِجْلَوَّذَ} ?",
+      "explain": "Le nom d'action est {ar|اِجْلِوَاذٌ}. {ar|يَجْلَوِّذُ} est le présent et {ar|اِجْلَوِّذْ} l'impératif."
+    },
+    {
+      "id": "sarf-2.r08.grammar-5#8",
+      "type": "typing",
+      "ask": "question",
+      "question": "اِجْلَوَّذَ",
+      "answers": ["اِجْلِوَاذٌ", "اِجْلِوَاذًا"],
+      "fr": "verbe rare, cité sans traduction",
+      "instruction": "Écris le nom d'action de ce verbe.",
+      "instructionAr": "اُكْتُبِ الْمَصْدَرَ مِنْ هٰذَا الْفِعْلِ.",
+      "explain": "Sur le modèle {ar|اِفْعِوَالٌ} : une kasra sur la 2ᵉ lettre de la racine, un {ar|و}, un alif et la dernière lettre : {ar|اِجْلِوَاذٌ}."
+    }
+  ]
+}
