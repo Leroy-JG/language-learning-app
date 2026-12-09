@@ -26,3 +26,14 @@ Titre `الْفِعْلُ اللَّازِمُ وَالْمُتَعَدِّي` ;
   - La mesure `اِفْعَلَّ` n'a pas d'exemple dans le PDF : l'app reprend `اِحْمَرَّ` du tome 4 (verbe de couleur).
 - **Versets** : 7:150, 20:40, 17:81 et 25:4 ; le professeur ne les traduit pas, les traductions sont donc celles de le-coran.com, recopiées telles quelles (extraits : « Et lorsque Musa (Moïse) retourna à son peuple », « Nous te rapportâmes à ta mère », « La Vérité (l'Islam) est venue », « Or, ils commettent là une injustice »).
 - **Immersion** : consignes arabes générées par `tools/consignes_arabes.py` (formules déjà présentes) ; le reste des consignes reste en français quand elles portent une information propre à l'exercice. Aucun code nouveau.
+
+## Relecture
+
+Trois relecteurs indépendants (arabe, exercices, français et pédagogie), chaque remarque vérifiée. Aucune erreur de harakat ni de réponse désignée ; les quatre versets sont conformes à le-coran.com. Corrigé :
+- **`سَأَلْتُ الْمُدَرِّسَ سُؤَالًا`** (`grammar-3`, tri des familles) : `سُؤَالًا` est le nom d'action du verbe (un complément absolu possible, tome 4 cours 11), donc une carte ambiguë ; remplacée par `سَأَلْتُ الْمُدَرِّسَ كِتَابًا`.
+- **« Tout verbe » de qualité, mouvement ou son** : le professeur dit « tout » ; l'app l'écrit comme son avis et ajoute que « le plus souvent » est plus juste (`دَخَلَ الْبَيْتَ` dit un mouvement et est transitif).
+- **Préposition** : une note de `grammar-2` précise que le verbe reste intransitif en lui-même (`مُتَعَدٍّ بِحَرْفِ جَرٍّ`), pour accorder « comment est-il devenu transitif ? » avec le rappel.
+- **Saisies à synonymes** (`قَعَدَ`, `مَنَحَ`, `عَادَ`…) : chaque saisie en traduction libre porte maintenant la consigne « Écris la phrase avec `X` » ; treize formules arabes ajoutées à `tools/consignes_arabes.py` (`اُكْتُبِ الْجُمْلَةَ بِالْفِعْلِ X.`).
+- **Ordres acceptés** : le sujet en tête (`زَيْدٌ أَجْلَسَ…`, `الْمُدِيرُ أَعْطَى…`) est ajouté aux saisies et à l'ordre de `grammar-2` ; l'ordre verbe-objet-sujet n'est pas accepté (non standard, comme ailleurs).
+- **Autres** : `تَعِبَ` classé « une qualité ou un état » ; sens des verbes cités avant l'écran où ils sont expliqués ; « complément d'objet indirect » dans le rappel ; question sur `شَرِبَ` reformulée (la raison n'est pas « le professeur dit la plupart »).
+- **Non repris** : le passif `فُتِحَ الْبَابُ` pour « la porte s'est ouverte » (hors sujet), les deux autres ordres de `practice-3` (non standard), « ne forment pas une phrase qui se tient » (confort).
