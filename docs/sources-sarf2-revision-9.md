@@ -33,4 +33,12 @@ Le PDF **n'a pas d'exercice** et ne traduit aucun des verbes rattachés : tous l
 
 ## Relecture
 
-(À compléter après les trois relecteurs indépendants.)
+Trois relecteurs indépendants (arabe, exercices, français et fidélité au PDF), chaque remarque vérifiée. Aucune réponse désignée fausse, aucune erreur de harakat. Corrigé :
+- **Explication du présent de `اِفْعَنْلَلَ`** : la kasra est sur la 3ᵉ lettre de la racine (`ج` de `يَحْرَنْجِمُ`), la damma sur la dernière ; « le passé sans la hamza de liaison ». Pour les verbes doublés, « kasra sur la 3ᵉ lettre de la racine » (et non « l'avant-dernière lettre », ambigu avec la shadda).
+- **`practice-2`** : « les verbes qui commencent par `تَ` sont rattachés » était faux en général (`تَفَعَّلَ`, `تَفَاعَلَ`) ; titre « Tous les verbes rattachés » changé (le chapitre n'en reprend pas tous) ; colonne « vues ici ».
+- **Saisies « Écris la mesure de ce verbe »** pour un rattaché : un `hint` dit de peser la racine de trois lettres (sinon `تَسَيْطَرَ` se pèse aussi `تَفَعْلَلَ`).
+- **Docilité de `حَرْجَمَ` / `فَرْقَعَ`** : la consigne précise « de la mesure `اِفْعَنْلَلَ` » (sinon `تَحَرْجَمَ` serait une réponse logique) ; nouvelle formule arabe.
+- **Question du bilan « combien de mesures »** remplacée par « lequel est de la mesure `تَفَعْلَلَ` elle-même » (ambiguë après l'étude des rattachés) ; deux doublons bilan / rappels variés.
+- **Notes ajoutées** : `اِفْتَعْلَى` / `اِسْتَلْقَى` non repris (grammar-2) ; noms d'action des rattachés non cités par le professeur (calqués sur `تَدَحْرَجَ`) ; « retiens d'abord les trois » ; description du chapitre (le rattachement est connu, pas les verbes) ; `ى` final = alif maqṣūra ; libellés de la décomposition de `اِحْرَنْبَى`.
+- **Français** : `اِطْمَأَنَّ زَيْدٌ` « Zayd s'est rassuré (il est devenu tranquille) » aligné sur la carte du tome 4 ; hint des verbes doublés « deux écritures courantes ».
+- **Non repris** : trois ordres de mots possibles pour les `order` (VSO et SVO seulement, comme ailleurs) ; le `sort` à une seule carte de `practice-2` (inévitable : un seul rattaché à `اِفْعَنْلَلَ`) ; la forme dégroupée `اِقْشَعْرِرْ`, refusée au tome 4 ; `تَسَيْطَرَ` : forme citée par le professeur et classée par les grammairiens, mais l'entrée exacte n'est pas garantie au Lisān (sens sûr, celui de `سَيْطَرَ عَلَى`).

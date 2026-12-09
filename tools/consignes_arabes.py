@@ -283,6 +283,7 @@ CONSIGNES = {
     "Le verbe est-il de la mesure {ar|تَفَعْلَلَ} ou rattaché ?": "أَهُوَ عَلَى وَزْنِ تَفَعْلَلَ أَمْ مُلْحَقٌ بِهِ؟",
     "À quel modèle est-il rattaché ?": "بِأَيِّ وَزْنٍ أُلْحِقَ؟",
     "Écris la phrase avec un verbe rattaché.": "اُكْتُبِ الْجُمْلَةَ بِفِعْلٍ مُلْحَقٍ.",
+    "Écris le verbe de docilité de ce verbe, de la mesure {ar|اِفْعَنْلَلَ}.": "اُكْتُبْ مُطَاوِعَ هٰذَا الْفِعْلِ عَلَى وَزْنِ اِفْعَنْلَلَ.",
     "A-t-il un complément d'objet ?": "أَلَهُ مَفْعُولٌ بِهِ؟",
     "Que dit le verbe de la phrase ?": "مَاذَا يَقُولُ الْفِعْلُ فِي هٰذِهِ الْجُمْلَةِ؟",
     "Le verbe en {ar|فَعَّلَ} a-t-il le même sens que son verbe de trois lettres ?": "أَمَعْنَى هٰذَا الْفِعْلِ مِثْلُ مَعْنَى فِعْلِهِ الثُّلَاثِيِّ أَمْ لَا؟",
