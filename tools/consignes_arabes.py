@@ -271,6 +271,7 @@ CONSIGNES = {
     "Quel sens de {ar|تَفَعَّلَ} ?": "مَا مَعْنَى تَفَعَّلَ هُنَا؟",
     "Quel sens de {ar|تَفَاعَلَ} ?": "مَا مَعْنَى تَفَاعَلَ هُنَا؟",
     "Touche tous les verbes de la mesure {ar|تَفَعَّلَ}.": "عَيِّنِ الْأَفْعَالَ الَّتِي عَلَى وَزْنِ تَفَعَّلَ.",
+    "Écris le verbe de docilité de ce verbe.": "اُكْتُبْ مُطَاوِعَ هٰذَا الْفِعْلِ.",
     "A-t-il un complément d'objet ?": "أَلَهُ مَفْعُولٌ بِهِ؟",
     "Que dit le verbe de la phrase ?": "مَاذَا يَقُولُ الْفِعْلُ فِي هٰذِهِ الْجُمْلَةِ؟",
     "Le verbe en {ar|فَعَّلَ} a-t-il le même sens que son verbe de trois lettres ?": "أَمَعْنَى هٰذَا الْفِعْلِ مِثْلُ مَعْنَى فِعْلِهِ الثُّلَاثِيِّ أَمْ لَا؟",
