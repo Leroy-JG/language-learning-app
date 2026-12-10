@@ -1,0 +1,103 @@
+{
+  "id": "sarf-2.r11.grammar-3",
+  "type": "grammar",
+  "title": "Deux lettres défectueuses : le lafīf",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r11.grammar-3#1",
+      "type": "tip",
+      "title": "Le lafīf : joint ou séparé",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un verbe peut avoir **deux** lettres défectueuses : c'est le lafīf (tome 2). Le professeur en distingue deux sortes, selon la place des deux lettres."
+        },
+        {
+          "type": "rappel",
+          "ar": "اللَّفِيفُ الْمَقْرُونُ هُوَ الَّذِي عَيْنُ الْفِعْلِ وَلَامُهُ حَرْفَا عِلَّةٍ.",
+          "fr": "Le lafīf joint est celui dont la 2ᵉ et la dernière lettre sont deux lettres défectueuses."
+        },
+        {
+          "type": "rappel",
+          "ar": "اللَّفِيفُ الْمَفْرُوقُ هُوَ الَّذِي فَاءُ الْفِعْلِ وَلَامُهُ حَرْفَا عِلَّةٍ.",
+          "fr": "Le lafīf séparé est celui dont la 1ʳᵉ et la dernière lettre sont deux lettres défectueuses."
+        }
+      ]
+    },
+    { "id": "sarf-2.r11.grammar-3#2", "type": "present", "item": "w:lafif-maqrun" },
+    { "id": "sarf-2.r11.grammar-3#3", "type": "present", "item": "w:lafif-mafruq" },
+    {
+      "id": "sarf-2.r11.grammar-3#4",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire « joint » pour un lafīf ?" },
+      "choices": [
+        { "fr": "les deux lettres défectueuses se suivent" },
+        { "fr": "une lettre ordinaire sépare les deux lettres défectueuses" },
+        { "fr": "le verbe a trois lettres défectueuses" }
+      ],
+      "answer": 0,
+      "explain": "Dans un lafīf joint, la 2ᵉ et la dernière lettre se suivent. Dans un lafīf séparé, la lettre du milieu est ordinaire : elle sépare la 1ʳᵉ et la dernière."
+    },
+    { "id": "sarf-2.r11.grammar-3#5", "type": "present", "item": "w:nawa-intend" },
+    { "id": "sarf-2.r11.grammar-3#6", "type": "present", "item": "w:lawa" },
+    {
+      "id": "sarf-2.r11.grammar-3#7",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|نَوَى}, quelles lettres de la racine sont défectueuses ?" },
+      "choices": [ { "fr": "la 2ᵉ et la dernière" }, { "fr": "la 1ʳᵉ et la dernière" }, { "fr": "seulement la dernière" } ],
+      "answer": 0,
+      "explain": "La racine est {ar|ن} {ar|و} {ar|ي} : le {ar|و} et le {ar|ي} sont défectueux et se suivent. C'est un lafīf joint."
+    },
+    { "id": "sarf-2.r11.grammar-3#8", "type": "present", "item": "w:wafa" },
+    {
+      "id": "sarf-2.r11.grammar-3#9",
+      "type": "tip",
+      "title": "Les quatre exemples du professeur",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Verbe", "Racine", "Sorte"],
+          "rows": [
+            ["{ar|نَوَى}", "{ar|ن} {ar|و} {ar|ي}", "lafīf joint : le {ar|و} et le {ar|ي} se suivent"],
+            ["{ar|لَوَى}", "{ar|ل} {ar|و} {ar|ي}", "lafīf joint"],
+            ["{ar|وَقَى}", "{ar|و} {ar|ق} {ar|ي}", "lafīf séparé : le {ar|ق} sépare le {ar|و} et le {ar|ي}"],
+            ["{ar|وَفَى}", "{ar|و} {ar|ف} {ar|ي}", "lafīf séparé"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Un lafīf a deux lettres défectueuses ; dans les verbes du professeur, elles sont soit côte à côte en fin de racine (joint), soit à la 1ʳᵉ et à la dernière place, avec une lettre ordinaire au milieu (séparé)."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r11.grammar-3#10",
+      "type": "sort",
+      "categories": [ { "ar": "الْمَقْرُونُ" }, { "ar": "الْمَفْرُوقُ" } ],
+      "cards": [
+        { "ar": "نَوَى", "category": 0 },
+        { "ar": "وَقَى", "category": 1 },
+        { "ar": "لَوَى", "category": 0 },
+        { "ar": "وَفَى", "category": 1 }
+      ],
+      "explain": "{ar|نَوَى} et {ar|لَوَى} ont leurs deux lettres défectueuses côte à côte (joint). {ar|وَقَى} et {ar|وَفَى} ont une lettre ordinaire entre elles (séparé)."
+    },
+    {
+      "id": "sarf-2.r11.grammar-3#11",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|وَفَى}, le {ar|ف} est une lettre défectueuse." },
+      "answer": false,
+      "explain": "Faux : les lettres défectueuses de {ar|وَفَى} sont le {ar|و} et le {ar|ي} (la racine est {ar|و} {ar|ف} {ar|ي}). Le {ar|ف} est une lettre ordinaire : c'est lui qui sépare les deux."
+    },
+    {
+      "id": "sarf-2.r11.grammar-3#12",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:lawa",
+      "distractors": ["w:nawa-intend", "w:wafa"]
+    }
+  ]
+}

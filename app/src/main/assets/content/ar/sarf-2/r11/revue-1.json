@@ -1,0 +1,128 @@
+{
+  "id": "sarf-2.r11.revue-1",
+  "type": "review",
+  "title": "Sain ou défectueux ?",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r11.revue-1#1",
+      "type": "tip",
+      "title": "Rappel : sain ou défectueux ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au tome 2, tu as étudié les familles de verbes une à une. Le professeur les range maintenant dans un **arbre** : tout verbe est ou bien **sain**, ou bien **défectueux**, selon les lettres de sa racine."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْفِعْلُ الصَّحِيحُ هُوَ الْفِعْلُ الَّذِي لَيْسَ فِي أُصُولِهِ حَرْفُ عِلَّةٍ.",
+          "fr": "Le verbe sain est le verbe qui n'a aucune lettre défectueuse dans sa racine."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْفِعْلُ الْمُعْتَلُّ هُوَ الْفِعْلُ الَّذِي فِي أُصُولِهِ حَرْفُ عِلَّةٍ أَوْ أَكْثَرُ.",
+          "fr": "Le verbe défectueux est le verbe qui a, dans sa racine, une lettre défectueuse ou plus."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|أُصُولٌ} est le pluriel de {ar|أَصْلٌ} : ici, les lettres de la racine."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r11.revue-1#2",
+      "type": "tip",
+      "title": "Les lettres défectueuses",
+      "blocks": [
+        { "type": "paragraph", "text": "Le professeur rappelle qu'il n'y en a que trois." },
+        {
+          "type": "rappel",
+          "ar": "مَا هِيَ حُرُوفُ الْعِلَّةِ؟ الْوَاوُ، الْأَلِفُ، الْيَاءُ.",
+          "fr": "Quelles sont les lettres défectueuses ? Le wāw, l'alif et le yā'."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Quand l'alif fait partie de la racine d'un verbe, comme dans {ar|نَامَ}, il cache un {ar|و} ou un {ar|ي} : la racine de {ar|نَامَ} est {ar|ن} {ar|و} {ar|م}."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "La hamza n'est pas une lettre défectueuse : un verbe qui n'a qu'une hamza reste un verbe sain ({ar|أَكَلَ}). Il a seulement un nom à lui, {ar|الْمَهْمُوزُ}."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r11.revue-1#3",
+      "type": "question",
+      "prompt": { "fr": "Combien de lettres défectueuses le professeur compte-t-il ?" },
+      "choices": [
+        { "fr": "trois : le wāw, l'alif et le yā'" },
+        { "fr": "deux : le wāw et le yā'" },
+        { "fr": "quatre : avec la hamza" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur compte trois lettres : {ar|الْوَاوُ}, {ar|الْأَلِفُ} et {ar|الْيَاءُ}. L'alif d'une racine cache un wāw ou un yā', mais il se compte à part ; la hamza n'en est pas une."
+    },
+    {
+      "id": "sarf-2.r11.revue-1#4",
+      "type": "sort",
+      "categories": [ { "fr": "sain" }, { "fr": "défectueux" } ],
+      "cards": [
+        { "ar": "كَرُمَ", "category": 0 },
+        { "ar": "نَامَ", "category": 1 },
+        { "ar": "ضَرَبَ", "category": 0 },
+        { "ar": "دَعَا", "category": 1 },
+        { "ar": "أَكَلَ", "category": 0 },
+        { "ar": "وَضَعَ", "category": 1 },
+        { "ar": "مَرَّ", "category": 0 },
+        { "ar": "سَعَى", "category": 1 }
+      ],
+      "explain": "{ar|أَكَلَ} a une hamza et {ar|مَرَّ} une lettre répétée, mais aucun des deux n'a de lettre défectueuse : ce sont des verbes sains. {ar|نَامَ}, {ar|دَعَا}, {ar|وَضَعَ} et {ar|سَعَى} ont chacun un wāw, un alif ou un yā' dans leur racine."
+    },
+    {
+      "id": "sarf-2.r11.revue-1#5",
+      "type": "true_false",
+      "statement": { "fr": "La hamza est une lettre défectueuse, comme le wāw et le yā'." },
+      "answer": false,
+      "explain": "Faux : le professeur ne compte que le wāw, l'alif et le yā'. Un verbe qui a une hamza et rien d'autre est un verbe sain ({ar|أَكَلَ}). Un verbe qui a une hamza et une lettre défectueuse est, lui, défectueux (par exemple {ar|جَاءَ})."
+    },
+    {
+      "id": "sarf-2.r11.revue-1#6",
+      "type": "spot",
+      "instruction": "Touche le verbe défectueux.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الْمُعْتَلَّ.",
+      "words": ["أَكَلَ", "زَيْدٌ", "ثُمَّ", "نَامَ"],
+      "answers": [3],
+      "fr": "Zayd a mangé, puis il a dormi.",
+      "explain": "{ar|نَامَ} a un wāw caché derrière l'alif : c'est un verbe défectueux. {ar|أَكَلَ} a une hamza, mais pas de lettre défectueuse : il est sain."
+    },
+    {
+      "id": "sarf-2.r11.revue-1#7",
+      "type": "question",
+      "prompt": { "fr": "Pourquoi {ar|مَرَّ} est-il un verbe sain ?" },
+      "choices": [
+        { "fr": "Sa racine n'a pas de lettre défectueuse : la lettre répétée n'en est pas une" },
+        { "fr": "Parce que sa racine contient une hamza" },
+        { "fr": "Parce qu'il est au passé" }
+      ],
+      "answer": 0,
+      "explain": "{ar|مَرَّ} a pour racine {ar|م} {ar|ر} {ar|ر} : une lettre répétée, aucune lettre défectueuse. Le passé n'a rien à voir : {ar|نَامَ} est aussi au passé et il est défectueux."
+    },
+    {
+      "id": "sarf-2.r11.revue-1#8",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:sahih-fil",
+      "distractors": ["w:muatall", "w:ajwaf"]
+    },
+    {
+      "id": "sarf-2.r11.revue-1#9",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:sahih-fil", "w:muatall", "w:mithal-fil", "w:naqis"]
+    }
+  ]
+}

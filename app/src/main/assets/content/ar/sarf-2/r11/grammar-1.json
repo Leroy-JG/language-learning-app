@@ -1,0 +1,114 @@
+{
+  "id": "sarf-2.r11.grammar-1",
+  "type": "grammar",
+  "title": "Les trois sortes de verbes sains",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r11.grammar-1#1",
+      "type": "tip",
+      "title": "Trois sortes de verbes sains",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Parmi les verbes sains, le professeur distingue **trois sortes**. Chacune a sa définition."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْمَهْمُوزُ هُوَ الْفِعْلُ الصَّحِيحُ الَّذِي فِي أُصُولِهِ هَمْزَةٌ.",
+          "fr": "Le verbe à hamza est le verbe sain qui a une hamza dans sa racine."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْمُضَعَّفُ هُوَ الْفِعْلُ الصَّحِيحُ الَّذِي أَحَدُ أُصُولِهِ مُكَرَّرٌ.",
+          "fr": "Le verbe doublé est le verbe sain dont l'une des lettres de la racine est répétée."
+        },
+        {
+          "type": "rappel",
+          "ar": "السَّالِمُ هُوَ الْفِعْلُ الصَّحِيحُ الَّذِي لَا يَكُونُ فِي أُصُولِهِ هَمْزَةٌ وَلَا حَرْفٌ مُكَرَّرٌ.",
+          "fr": "Le verbe sālim est le verbe sain qui n'a, dans sa racine, ni hamza ni lettre répétée."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|مُكَرَّرٌ} veut dire « répété » : il vient de {ar|كَرَّرَ} (vu au chapitre 3 de ce cours)."
+        }
+      ]
+    },
+    { "id": "sarf-2.r11.grammar-1#2", "type": "present", "item": "w:qalqala" },
+    { "id": "sarf-2.r11.grammar-1#3", "type": "present", "item": "w:naata-describe" },
+    {
+      "id": "sarf-2.r11.grammar-1#4",
+      "type": "question",
+      "prompt": { "fr": "Que veut dire {ar|مُكَرَّرٌ} dans la définition du verbe doublé ?" },
+      "choices": [ { "fr": "répété" }, { "fr": "ajouté" }, { "fr": "défectueux" } ],
+      "answer": 0,
+      "explain": "{ar|مُكَرَّرٌ} vient de {ar|كَرَّرَ} (« il a répété »). Dans {ar|مَرَّ}, la lettre {ar|ر} est répétée."
+    },
+    {
+      "id": "sarf-2.r11.grammar-1#5",
+      "type": "tip",
+      "title": "Les dix exemples du professeur",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Voici ses exemples, avec la racine de chacun. Dans les verbes doublés, c'est une lettre ou une paire de lettres qui revient."
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "Racine", "Sorte"],
+          "rows": [
+            ["{ar|أَكَلَ}", "{ar|أ} {ar|ك} {ar|ل}", "à hamza (au début)"],
+            ["{ar|سَأَلَ}", "{ar|س} {ar|أ} {ar|ل}", "à hamza (au milieu)"],
+            ["{ar|بَدَأَ}", "{ar|ب} {ar|د} {ar|أ}", "à hamza (à la fin)"],
+            ["{ar|مَرَّ}", "{ar|م} {ar|ر} {ar|ر}", "doublé (le {ar|ر} est répété)"],
+            ["{ar|رَدَّ}", "{ar|ر} {ar|د} {ar|د}", "doublé (le {ar|د} est répété)"],
+            ["{ar|زَلْزَلَ}", "{ar|ز} {ar|ل} {ar|ز} {ar|ل}", "doublé (la paire {ar|ز} {ar|ل} est répétée)"],
+            ["{ar|قَلْقَلَ}", "{ar|ق} {ar|ل} {ar|ق} {ar|ل}", "doublé (la paire {ar|ق} {ar|ل} est répétée)"],
+            ["{ar|صَبَرَ}", "{ar|ص} {ar|ب} {ar|ر}", "sālim"],
+            ["{ar|نَعَتَ}", "{ar|ن} {ar|ع} {ar|ت}", "sālim"],
+            ["{ar|كَرُمَ}", "{ar|ك} {ar|ر} {ar|م}", "sālim"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|زَلْزَلَ} et {ar|قَلْقَلَ} ont quatre lettres dans leur racine : le professeur les range, eux aussi, parmi les verbes doublés, parce qu'une paire y est répétée."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r11.grammar-1#6",
+      "type": "sort",
+      "categories": [ { "ar": "الْمَهْمُوزُ" }, { "ar": "الْمُضَعَّفُ" }, { "ar": "السَّالِمُ" } ],
+      "cards": [
+        { "ar": "أَكَلَ", "category": 0 },
+        { "ar": "مَرَّ", "category": 1 },
+        { "ar": "صَبَرَ", "category": 2 },
+        { "ar": "سَأَلَ", "category": 0 },
+        { "ar": "قَلْقَلَ", "category": 1 },
+        { "ar": "نَعَتَ", "category": 2 },
+        { "ar": "بَدَأَ", "category": 0 },
+        { "ar": "رَدَّ", "category": 1 }
+      ],
+      "explain": "La hamza donne le verbe à hamza ({ar|أَكَلَ}, {ar|سَأَلَ}, {ar|بَدَأَ}) ; une lettre ou une paire répétée donne le verbe doublé ({ar|مَرَّ}, {ar|رَدَّ}, {ar|قَلْقَلَ}) ; sans hamza ni répétition, c'est le verbe sālim ({ar|صَبَرَ}, {ar|نَعَتَ})."
+    },
+    {
+      "id": "sarf-2.r11.grammar-1#7",
+      "type": "true_false",
+      "statement": {
+        "fr": "{ar|زَلْزَلَ} a quatre lettres dans sa racine, mais le professeur le range parmi les verbes doublés."
+      },
+      "answer": true,
+      "explain": "Oui : la paire {ar|ز} {ar|ل} y est répétée ({ar|ز} {ar|ل} {ar|ز} {ar|ل}), et c'est le critère du verbe doublé."
+    },
+    {
+      "id": "sarf-2.r11.grammar-1#8",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:mudaaf",
+      "distractors": ["w:mahmuz", "w:salim-fil"]
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "id": "sarf-2.r11.grammar-2",
+  "type": "grammar",
+  "title": "Où est la lettre défectueuse ?",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r11.grammar-2#1",
+      "type": "tip",
+      "title": "Trois places pour la lettre défectueuse",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour classer un verbe défectueux, on regarde **où** se trouve la lettre défectueuse dans la racine : à la 1ʳᵉ place, à la 2ᵉ ou à la dernière. Ces trois sortes n'ont qu'**une seule** lettre défectueuse ; avec deux lettres défectueuses, c'est un lafīf (voir plus loin)."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْمِثَالُ هُوَ الَّذِي فَاءُ الْفِعْلِ حَرْفُ عِلَّةٍ.",
+          "fr": "Le verbe mithāl est celui dont la 1ʳᵉ lettre (le {ar|فَاءُ} du verbe) est une lettre défectueuse."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْأَجْوَفُ هُوَ الَّذِي عَيْنُ الْفِعْلِ حَرْفُ عِلَّةٍ.",
+          "fr": "Le verbe creux est celui dont la 2ᵉ lettre (le {ar|عَيْنُ} du verbe) est une lettre défectueuse."
+        },
+        {
+          "type": "rappel",
+          "ar": "النَّاقِصُ هُوَ الَّذِي لَامُ الْفِعْلِ حَرْفُ عِلَّةٍ.",
+          "fr": "Le verbe incomplet est celui dont la dernière lettre (le {ar|لَامُ} du verbe) est une lettre défectueuse."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|فَاءُ الْفِعْلِ}, {ar|عَيْنُ الْفِعْلِ} et {ar|لَامُ الْفِعْلِ} sont la 1ʳᵉ, la 2ᵉ et la 3ᵉ lettre de la racine, sur la balance {ar|فَعَلَ}."
+        }
+      ]
+    },
+    { "id": "sarf-2.r11.grammar-2#2", "type": "present", "item": "w:yaisa" },
+    {
+      "id": "sarf-2.r11.grammar-2#3",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|وَضَعَ} (racine {ar|و} {ar|ض} {ar|ع}), la lettre défectueuse est…" },
+      "choices": [
+        { "fr": "la 1ʳᵉ lettre : c'est un verbe mithāl" },
+        { "fr": "la 2ᵉ lettre : c'est un verbe creux" },
+        { "fr": "la dernière lettre : c'est un verbe incomplet" }
+      ],
+      "answer": 0,
+      "explain": "Le {ar|و} est la 1ʳᵉ lettre de la racine : {ar|وَضَعَ} est un verbe mithāl."
+    },
+    {
+      "id": "sarf-2.r11.grammar-2#4",
+      "type": "tip",
+      "title": "Les neuf exemples du professeur",
+      "blocks": [
+        {
+          "type": "table",
+          "header": ["Sorte", "Verbes", "Où est la lettre défectueuse ?"],
+          "rows": [
+            [
+              "{ar|الْمِثَالُ}",
+              "{ar|وَضَعَ}, {ar|يَئِسَ}, {ar|وَقَعَ}",
+              "à la 1ʳᵉ place : le {ar|و} de {ar|وَضَعَ}, le {ar|ي} de {ar|يَئِسَ}"
+            ],
+            [
+              "{ar|الْأَجْوَفُ}",
+              "{ar|نَامَ}, {ar|بَاعَ}, {ar|اِسْتَطَاعَ}",
+              "à la 2ᵉ place, cachée derrière l'alif : {ar|ن} {ar|و} {ar|م} ; {ar|ب} {ar|ي} {ar|ع} ; {ar|ط} {ar|و} {ar|ع}"
+            ],
+            [
+              "{ar|النَّاقِصُ}",
+              "{ar|دَعَا}, {ar|سَعَى}, {ar|رَضِيَ}",
+              "à la dernière place : {ar|د} {ar|ع} {ar|و} ; {ar|س} {ar|ع} {ar|ي} ; {ar|ر} {ar|ض} {ar|و}"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "La racine de {ar|رَضِيَ} est {ar|ر} {ar|ض} {ar|و} : le {ar|و} final s'écrit {ar|ي} après la kasra de {ar|ض}."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|يَئِسَ} a aussi une hamza, mais une lettre défectueuse suffit : il est défectueux, comme {ar|جَاءَ} au tome 2."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|اِسْتَطَاعَ} est un verbe augmenté (trois lettres ajoutées), mais on le classe d'après sa racine {ar|ط} {ar|و} {ar|ع} : c'est un verbe creux."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r11.grammar-2#5",
+      "type": "sort",
+      "categories": [ { "ar": "الْمِثَالُ" }, { "ar": "الْأَجْوَفُ" }, { "ar": "النَّاقِصُ" } ],
+      "cards": [
+        { "ar": "وَضَعَ", "category": 0 },
+        { "ar": "نَامَ", "category": 1 },
+        { "ar": "دَعَا", "category": 2 },
+        { "ar": "يَئِسَ", "category": 0 },
+        { "ar": "اِسْتَطَاعَ", "category": 1 },
+        { "ar": "سَعَى", "category": 2 },
+        { "ar": "رَضِيَ", "category": 2 },
+        { "ar": "بَاعَ", "category": 1 }
+      ],
+      "explain": "1ʳᵉ lettre : {ar|وَضَعَ}, {ar|يَئِسَ}. 2ᵉ lettre (derrière l'alif) : {ar|نَامَ}, {ar|بَاعَ}, {ar|اِسْتَطَاعَ}. Dernière lettre : {ar|دَعَا}, {ar|سَعَى}, {ar|رَضِيَ}."
+    },
+    {
+      "id": "sarf-2.r11.grammar-2#6",
+      "type": "true_false",
+      "statement": { "fr": "{ar|يَئِسَ} a une hamza dans sa racine : c'est donc un verbe sain, un verbe à hamza." },
+      "answer": false,
+      "explain": "Faux : {ar|يَئِسَ} commence par un {ar|ي}, une lettre défectueuse. Dès qu'il y a une lettre défectueuse, le verbe est défectueux : c'est un verbe mithāl."
+    },
+    {
+      "id": "sarf-2.r11.grammar-2#7",
+      "type": "spot",
+      "instruction": "Touche le verbe creux.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الْأَجْوَفَ.",
+      "words": ["نَامَ", "زَيْدٌ", "وَدَعَا", "اللَّهَ"],
+      "answers": [0],
+      "fr": "Zayd a dormi et il a invoqué Allah.",
+      "explain": "{ar|نَامَ} a sa lettre défectueuse au milieu : c'est un verbe creux. {ar|دَعَا} l'a à la fin : c'est un verbe incomplet."
+    },
+    {
+      "id": "sarf-2.r11.grammar-2#8",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:naqis",
+      "distractors": ["w:ajwaf", "w:mithal-fil"]
+    }
+  ]
+}

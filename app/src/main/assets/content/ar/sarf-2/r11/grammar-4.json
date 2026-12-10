@@ -1,0 +1,159 @@
+{
+  "id": "sarf-2.r11.grammar-4",
+  "type": "grammar",
+  "title": "Quand le verbe reçoit un pronom",
+  "icon": "books",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r11.grammar-4#1",
+      "type": "tip",
+      "title": "Attacher un pronom sujet au verbe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quand on joint au verbe un pronom sujet, comme le {ar|تُ} de « je », la forme du verbe peut changer. Le professeur le dit, puis donne cinq exemples."
+        },
+        {
+          "type": "rappel",
+          "ar": "قَدْ يُحْدِثُ إِسْنَادُ ضَمَائِرِ الرَّفْعِ إِلَى الْفِعْلِ تَغَيُّرَاتٍ فِي بِنَاءِ الْفِعْلِ عِنْدَ الْإِسْنَادِ.",
+          "fr": "Attacher les pronoms sujets au verbe peut apporter des changements à la forme du verbe, au moment où on les lui attache."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Mots de la phrase : {ar|إِسْنَادٌ} est ici le fait de joindre un pronom sujet au verbe ; {ar|يُحْدِثُ} veut dire « provoquer » ; {ar|تَغَيُّرَاتٌ} (« des changements ») vient de {ar|تَغَيَّرَ}."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r11.grammar-4#2",
+      "type": "tip",
+      "title": "Les cinq exemples du professeur",
+      "blocks": [
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "وَقَى", "fr": "il a protégé" },
+              "to": { "ar": "وَقَيْتُ", "fr": "j'ai protégé" },
+              "label": "le {ar|ي} de la racine revient"
+            },
+            {
+              "from": { "ar": "وَعَى", "fr": "il a retenu" },
+              "to": { "ar": "وَعَيْتُ", "fr": "j'ai retenu" },
+              "label": "le {ar|ي} de la racine revient"
+            },
+            {
+              "from": { "ar": "نَامَ", "fr": "il a dormi" },
+              "to": { "ar": "نِمْتُ", "fr": "j'ai dormi" },
+              "label": "l'alif tombe"
+            },
+            {
+              "from": { "ar": "دَعَا", "fr": "il a invoqué" },
+              "to": { "ar": "دَعَوْتُ", "fr": "j'ai invoqué" },
+              "label": "le {ar|و} de la racine revient"
+            },
+            {
+              "from": { "ar": "دَعَا", "fr": "il a invoqué" },
+              "to": { "ar": "دَعَتْ", "fr": "elle a invoqué" },
+              "label": "l'alif tombe"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "**Pourquoi ?** Dans {ar|وَقَى} et {ar|دَعَا}, la lettre finale (alif ou {ar|ى}) cache un {ar|ي} ou un {ar|و} de la racine. Devant {ar|تُ}, la lettre redevient ce qu'elle est : {ar|وَقَيْتُ} (racine {ar|و} {ar|ق} {ar|ي}), {ar|دَعَوْتُ} (racine {ar|د} {ar|ع} {ar|و})."
+        },
+        {
+          "type": "paragraph",
+          "text": "Dans {ar|نَامَ}, le {ar|م} prend un sukūn devant {ar|تُ} : l'alif, qui est une voyelle longue, ne peut pas être suivi d'une lettre sans voyelle (un sukūn simple) : il tombe. Le {ar|ن} prend alors une kasra : {ar|نِمْتُ}. De même, l'alif final de {ar|دَعَا} tombe devant le {ar|تْ} du féminin : {ar|دَعَتْ}. En revanche, {ar|نَامَتْ} garde son alif : le {ar|م} y garde sa fatha, seul le {ar|تْ} final est sans voyelle."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "{ar|دَعَا} veut dire « invoquer » et aussi « appeler ». Les exercices suivants emploient les deux sens."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r11.grammar-4#3",
+      "type": "question",
+      "prompt": { "fr": "Que devient le {ar|ى} final de {ar|وَقَى} devant {ar|تُ} ?" },
+      "choices": [
+        { "fr": "il redevient {ar|ي} : {ar|وَقَيْتُ}" },
+        { "fr": "il tombe : {ar|وَقْتُ}" },
+        { "fr": "il devient {ar|و} : {ar|وَقَوْتُ}" }
+      ],
+      "answer": 0,
+      "explain": "La racine de {ar|وَقَى} est {ar|و} {ar|ق} {ar|ي} : devant {ar|تُ}, le {ar|ي} réapparaît. C'est {ar|وَقَيْتُ}."
+    },
+    {
+      "id": "sarf-2.r11.grammar-4#4",
+      "type": "true_false",
+      "statement": { "fr": "On écrit {ar|نَامْتُ} pour dire « j'ai dormi »." },
+      "answer": false,
+      "explain": "Faux : l'alif ne peut pas rester devant un sukūn simple. Il tombe, et le {ar|ن} prend une kasra : {ar|نِمْتُ}."
+    },
+    {
+      "id": "sarf-2.r11.grammar-4#5",
+      "type": "tip",
+      "title": "Rappel : la voyelle de {ar|نِمْتُ}",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au tome 2, tu as vu que la voyelle de la 1ʳᵉ lettre dépend du **présent** du verbe."
+        },
+        {
+          "type": "table",
+          "header": ["Verbe", "Présent", "Avec {ar|تُ}"],
+          "rows": [
+            ["{ar|قَالَ}", "{ar|يَقُولُ}", "{ar|قُلْتُ}"],
+            ["{ar|بَاعَ}", "{ar|يَبِيعُ}", "{ar|بِعْتُ}"],
+            ["{ar|نَامَ}", "{ar|يَنَامُ}", "{ar|نِمْتُ}"]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "En général, si le présent a un {ar|و}, la 1ʳᵉ lettre prend une damma ; s'il a un {ar|ي} ou un alif, elle prend une kasra."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r11.grammar-4#6",
+      "type": "question",
+      "prompt": { "fr": "Quelle voyelle prend le {ar|ب} de {ar|بَاعَ} devant {ar|تُ} ?" },
+      "choices": [
+        { "fr": "une kasra : {ar|بِعْتُ}" },
+        { "fr": "une damma : {ar|بُعْتُ}" },
+        { "fr": "une fatha : {ar|بَعْتُ}" }
+      ],
+      "answer": 0,
+      "explain": "Le présent est {ar|يَبِيعُ} (un {ar|ي}) : la voyelle est une kasra. C'est {ar|بِعْتُ}."
+    },
+    {
+      "id": "sarf-2.r11.grammar-4#7",
+      "type": "sort",
+      "categories": [ { "fr": "la lettre de la racine revient" }, { "fr": "l'alif tombe" } ],
+      "cards": [
+        { "ar": "وَعَيْتُ", "category": 0 },
+        { "ar": "نِمْتُ", "category": 1 },
+        { "ar": "دَعَتْ", "category": 1 },
+        { "ar": "رَمَيْتُ", "category": 0 },
+        { "ar": "بِعْتُ", "category": 1 },
+        { "ar": "دَعَوْتُ", "category": 0 }
+      ],
+      "explain": "{ar|وَعَيْتُ}, {ar|رَمَيْتُ} et {ar|دَعَوْتُ} : la lettre de la racine ({ar|ي} ou {ar|و}) revient. {ar|نِمْتُ}, {ar|بِعْتُ} et {ar|دَعَتْ} : l'alif tombe."
+    },
+    {
+      "id": "sarf-2.r11.grammar-4#8",
+      "type": "fill_gap",
+      "sentence": "أَنَا {0} فِي الْبَيْتِ.",
+      "fr": "J'ai dormi à la maison.",
+      "gaps": [ { "answers": ["نِمْتُ"] } ],
+      "options": ["نِمْتُ", "نَامَ", "نَامَتْ"],
+      "explain": "Avec « je », {ar|نَامَ} devient {ar|نِمْتُ}. {ar|نَامَ} est « il a dormi », {ar|نَامَتْ} « elle a dormi »."
+    }
+  ]
+}

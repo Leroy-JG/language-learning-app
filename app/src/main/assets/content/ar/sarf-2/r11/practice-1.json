@@ -1,0 +1,83 @@
+{
+  "id": "sarf-2.r11.practice-1",
+  "type": "grammar",
+  "title": "Hamza, lettre répétée ou rien ?",
+  "icon": "pointing",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r11.practice-1#1",
+      "type": "sort",
+      "categories": [ { "ar": "الْمَهْمُوزُ" }, { "ar": "الْمُضَعَّفُ" }, { "ar": "السَّالِمُ" } ],
+      "cards": [
+        { "ar": "قَرَأَ", "category": 0 },
+        { "ar": "حَجَّ", "category": 1 },
+        { "ar": "ذَهَبَ", "category": 2 },
+        { "ar": "أَخَذَ", "category": 0 },
+        { "ar": "عَدَّ", "category": 1 },
+        { "ar": "جَلَسَ", "category": 2 },
+        { "ar": "شَمَّ", "category": 1 },
+        { "ar": "كَتَبَ", "category": 2 }
+      ],
+      "explain": "{ar|قَرَأَ} et {ar|أَخَذَ} ont une hamza ; {ar|حَجَّ}, {ar|عَدَّ} et {ar|شَمَّ} ont une lettre répétée ; {ar|ذَهَبَ}, {ar|جَلَسَ} et {ar|كَتَبَ} n'ont ni l'une ni l'autre."
+    },
+    {
+      "id": "sarf-2.r11.practice-1#2",
+      "type": "spot",
+      "instruction": "Touche le verbe à hamza.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الْمَهْمُوزَ.",
+      "words": ["أَكَلَ", "زَيْدٌ", "وَضَرَبَ", "يَاسِرٌ"],
+      "answers": [0],
+      "fr": "Zayd a mangé et Yāsir a frappé.",
+      "explain": "{ar|أَكَلَ} a une hamza au début de sa racine. {ar|ضَرَبَ} est un verbe sālim."
+    },
+    {
+      "id": "sarf-2.r11.practice-1#3",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces verbes est sālim (ni hamza, ni lettre répétée) ?" },
+      "choices": [ { "ar": "ضَرَبَ" }, { "ar": "سَأَلَ" }, { "ar": "مَدَّ" } ],
+      "answer": 0,
+      "explain": "{ar|ضَرَبَ} ({ar|ض} {ar|ر} {ar|ب}) n'a ni hamza ni lettre répétée. {ar|سَأَلَ} a une hamza, {ar|مَدَّ} une lettre répétée."
+    },
+    {
+      "id": "sarf-2.r11.practice-1#4",
+      "type": "true_false",
+      "statement": { "fr": "Un verbe qui a une lettre répétée, comme {ar|شَمَّ}, est un verbe défectueux." },
+      "answer": false,
+      "explain": "Faux : la lettre répétée ne rend pas un verbe défectueux. {ar|شَمَّ} est un verbe sain, de la sorte « doublé »."
+    },
+    {
+      "id": "sarf-2.r11.practice-1#5",
+      "type": "fill_gap",
+      "sentence": "{0} هُوَ الْفِعْلُ الصَّحِيحُ الَّذِي فِي أُصُولِهِ هَمْزَةٌ.",
+      "fr": "Le verbe à hamza est le verbe sain qui a une hamza dans sa racine.",
+      "gaps": [ { "answers": ["الْمَهْمُوزُ"] } ],
+      "options": ["الْمَهْمُوزُ", "الْمُضَعَّفُ", "السَّالِمُ"],
+      "explain": "La définition parle d'une hamza dans la racine : c'est le verbe à hamza."
+    },
+    {
+      "id": "sarf-2.r11.practice-1#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:mahmuz", "w:mudaaf", "w:salim-fil", "w:sahih-fil"]
+    },
+    {
+      "id": "sarf-2.r11.practice-1#7",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|سَأَلَ}, où est la hamza ?" },
+      "choices": [ { "fr": "au milieu de la racine" }, { "fr": "au début de la racine" }, { "fr": "à la fin de la racine" } ],
+      "answer": 0,
+      "explain": "La racine de {ar|سَأَلَ} est {ar|س} {ar|أ} {ar|ل} : la hamza est la 2ᵉ lettre."
+    },
+    {
+      "id": "sarf-2.r11.practice-1#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd a patienté.",
+      "answers": ["صَبَرَ زَيْدٌ.", "زَيْدٌ صَبَرَ."],
+      "explain": "{ar|صَبَرَ} est un verbe sālim.",
+      "instruction": "Écris la phrase avec {ar|صَبَرَ}.",
+      "instructionAr": "اُكْتُبِ الْجُمْلَةَ بِالْفِعْلِ صَبَرَ."
+    }
+  ]
+}
