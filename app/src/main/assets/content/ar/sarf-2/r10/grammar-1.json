@@ -1,0 +1,152 @@
+{
+  "id": "sarf-2.r10.grammar-1",
+  "type": "grammar",
+  "title": "Reconnaître un verbe intransitif",
+  "icon": "star",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r10.grammar-1#1",
+      "type": "tip",
+      "title": "Deux façons de reconnaître un verbe intransitif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le professeur donne deux moyens de reconnaître un verbe intransitif : sa **mesure** et son **sens**."
+        },
+        {
+          "type": "table",
+          "header": ["Le moyen", "Ce que dit le professeur", "Ses exemples"],
+          "rows": [
+            [
+              "La mesure",
+              "Tout verbe de la mesure {ar|فَعُلَ}, {ar|اِنْفَعَلَ} ou {ar|اِفْعَلَّ}, et la plupart des verbes de la mesure {ar|فَعِلَ}",
+              "{ar|كَرُمَ} (être généreux), {ar|جَمُلَ} (être beau), {ar|سَهُلَ} (être facile) ; {ar|اِنْفَتَحَ} (s'ouvrir) ; {ar|تَعِبَ} (être fatigué)"
+            ],
+            [
+              "Le sens",
+              "Le professeur dit : tout verbe qui dit une qualité, un mouvement ou un son (en pratique, le plus souvent)",
+              "{ar|كَرُمَ} ; {ar|سَارَ} (avancer), {ar|مَشَى} (marcher) ; {ar|نَبَحَ} (aboyer), {ar|صَاحَ} (crier)"
+            ]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "كُلُّ فِعْلٍ عَلَى وَزْنِ فَعُلَ أَوِ اِنْفَعَلَ أَوِ اِفْعَلَّ لَازِمٌ.",
+          "fr": "Tout verbe de la mesure {ar|فَعُلَ}, {ar|اِنْفَعَلَ} ou {ar|اِفْعَلَّ} est intransitif."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Le professeur ne donne pas d'exemple de la mesure {ar|اِفْعَلَّ} ici ; tu en as vu au tome 4 : {ar|اِحْمَرَّ} (« devenir rouge »), un verbe de couleur, intransitif."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r10.grammar-1#2",
+      "type": "tip",
+      "title": "Une qualité, un mouvement, un son",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un verbe qui dit une **qualité** ({ar|صِفَةٌ}), un **mouvement** ({ar|حَرَكَةٌ}) ou un **son** ({ar|صَوْتٌ}) n'a pas besoin de complément d'objet : l'action reste chez son sujet."
+        },
+        {
+          "type": "table",
+          "header": ["L'idée", "Les verbes du professeur", "Leur sens"],
+          "rows": [
+            [
+              "Une qualité ou un état",
+              "{ar|كَرُمَ}, {ar|جَمُلَ}, {ar|سَهُلَ}, {ar|تَعِبَ}",
+              "être généreux, être beau, être facile, être fatigué"
+            ],
+            ["Un mouvement", "{ar|سَارَ}, {ar|مَشَى}", "avancer, marcher"],
+            ["Un son", "{ar|نَبَحَ}, {ar|صَاحَ}", "aboyer, crier"]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "الْفِعْلُ الَّذِي يَدُلُّ عَلَى صِفَةٍ أَوْ حَرَكَةٍ أَوْ صَوْتٍ لَازِمٌ غَالِبًا.",
+          "fr": "Le verbe qui dit une qualité, un mouvement ou un son est le plus souvent intransitif."
+        },
+        {
+          "type": "note",
+          "tone": "memo",
+          "text": "Le professeur dit « tout verbe », mais retiens plutôt « le plus souvent » : {ar|دَخَلَ الْبَيْتَ} (« il est entré dans la maison ») dit un mouvement et il est pourtant transitif. En général, un verbe qui dit le mouvement du sujet lui-même ({ar|مَشَى}) est intransitif ; un verbe qui agit sur une chose ({ar|فَتَحَ}, « ouvrir ») est transitif."
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Attention : les verbes de la mesure {ar|فَعِلَ} ne sont pas tous intransitifs. {ar|شَرِبَ} (« boire ») et {ar|عَلِمَ} (« savoir ») sont transitifs : le professeur dit seulement « la plupart »."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r10.grammar-1#3",
+      "type": "question",
+      "prompt": { "fr": "Un verbe de la mesure {ar|اِنْفَعَلَ}, comme {ar|اِنْفَتَحَ} (« s'ouvrir »), est…" },
+      "choices": [ { "fr": "intransitif" }, { "fr": "transitif" }, { "fr": "tantôt l'un, tantôt l'autre" } ],
+      "answer": 0,
+      "explain": "{ar|اِنْفَتَحَ الْبَابُ} : la porte s'ouvre d'elle-même, le verbe dit le résultat d'une action et n'a pas de complément. Le professeur range tous les verbes de cette mesure parmi les intransitifs."
+    },
+    {
+      "id": "sarf-2.r10.grammar-1#4",
+      "type": "sort",
+      "categories": [ { "fr": "une qualité" }, { "fr": "un mouvement" }, { "fr": "un son" } ],
+      "cards": [
+        { "ar": "كَرُمَ زَيْدٌ.", "category": 0 },
+        { "ar": "سَهُلَ الدَّرْسُ.", "category": 0 },
+        { "ar": "مَشَى زَيْدٌ.", "category": 1 },
+        { "ar": "سَارَ الرَّجُلُ.", "category": 1 },
+        { "ar": "نَبَحَ الْكَلْبُ.", "category": 2 },
+        { "ar": "صَاحَ الْوَلَدُ.", "category": 2 }
+      ],
+      "instruction": "Quelle idée ce verbe dit-il ?",
+      "explain": "{ar|كَرُمَ} et {ar|سَهُلَ} disent une qualité ; {ar|مَشَى} et {ar|سَارَ}, un mouvement ; {ar|نَبَحَ} et {ar|صَاحَ}, un son. Aucun n'a de complément d'objet."
+    },
+    {
+      "id": "sarf-2.r10.grammar-1#5",
+      "type": "true_false",
+      "statement": { "fr": "Tous les verbes de la mesure {ar|فَعِلَ} sont intransitifs." },
+      "answer": false,
+      "explain": "Faux : le professeur dit « la plupart ». {ar|شَرِبَ} (« boire ») et {ar|عَلِمَ} (« savoir ») sont de la mesure {ar|فَعِلَ} et transitifs."
+    },
+    {
+      "id": "sarf-2.r10.grammar-1#6",
+      "type": "spot",
+      "instruction": "Touche le verbe intransitif.",
+      "words": ["نَبَحَ", "الْكَلْبُ", "وَفَتَحَ", "الْمُدِيرُ", "الْبَابَ"],
+      "answers": [0],
+      "fr": "Le chien a aboyé et le directeur a ouvert la porte.",
+      "explain": "{ar|نَبَحَ} dit un son : intransitif. {ar|فَتَحَ} agit sur {ar|الْبَابَ} : transitif."
+    },
+    {
+      "id": "sarf-2.r10.grammar-1#7",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces verbes est sûrement intransitif, d'après sa seule mesure ?" },
+      "choices": [ { "ar": "اِحْمَرَّ" }, { "ar": "شَرِبَ" }, { "ar": "كَتَبَ" } ],
+      "answer": 0,
+      "explain": "{ar|اِحْمَرَّ} est de la mesure {ar|اِفْعَلَّ} : tous ces verbes sont intransitifs. {ar|شَرِبَ} est de la mesure {ar|فَعِلَ} mais il est transitif. {ar|كَتَبَ} est transitif."
+    },
+    {
+      "id": "sarf-2.r10.grammar-1#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le chien a aboyé.",
+      "answers": ["نَبَحَ الْكَلْبُ.", "الْكَلْبُ نَبَحَ."],
+      "explain": "{ar|نَبَحَ} dit un son : le sujet suffit.",
+      "instruction": "Écris la phrase avec {ar|نَبَحَ}.",
+      "instructionAr": "اُكْتُبِ الْجُمْلَةَ بِالْفِعْلِ نَبَحَ."
+    },
+    {
+      "id": "sarf-2.r10.grammar-1#9",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "La porte s'est ouverte.",
+      "answers": ["اِنْفَتَحَ الْبَابُ.", "الْبَابُ اِنْفَتَحَ."],
+      "explain": "{ar|اِنْفَتَحَ} est de la mesure {ar|اِنْفَعَلَ} : intransitif.",
+      "instruction": "Écris la phrase avec {ar|اِنْفَتَحَ}.",
+      "instructionAr": "اُكْتُبِ الْجُمْلَةَ بِالْفِعْلِ اِنْفَتَحَ."
+    }
+  ]
+}

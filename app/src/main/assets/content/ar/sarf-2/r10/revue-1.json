@@ -1,0 +1,102 @@
+{
+  "id": "sarf-2.r10.revue-1",
+  "type": "review",
+  "title": "Intransitif ou transitif ?",
+  "icon": "book",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r10.revue-1#1",
+      "type": "tip",
+      "title": "Rappel : deux sortes de verbes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Au tome 2 puis au tome 4, tu as vu que tout verbe est **intransitif** ou **transitif**. Le professeur redonne ses deux définitions."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْفِعْلُ اللَّازِمُ هُوَ الْفِعْلُ الَّذِي يَقُومُ مَعْنَاهُ بِفَاعِلِهِ وَلَا يَتَعَدَّى إِلَى مَفْعُولٍ بِهِ بِنَفْسِهِ.",
+          "fr": "Le verbe intransitif est le verbe dont le sens est accompli par son sujet et qui ne passe pas, par lui-même, à un complément d'objet."
+        },
+        {
+          "type": "rappel",
+          "ar": "الْفِعْلُ الْمُتَعَدِّي هُوَ الْفِعْلُ الَّذِي يَتَعَدَّى مَعْنَاهُ إِلَى مَفْعُولٍ بِهِ أَوْ أَكْثَرَ بِنَفْسِهِ.",
+          "fr": "Le verbe transitif est le verbe dont le sens passe, par lui-même, à un complément d'objet ou à plusieurs."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "« Par lui-même » ({ar|بِنَفْسِهِ}) veut dire : sans l'aide d'une préposition. Dans {ar|ذَهَبَ زَيْدٌ إِلَى الْمَسْجِدِ}, le verbe {ar|ذَهَبَ} reste intransitif : il a besoin de {ar|إِلَى} pour atteindre {ar|الْمَسْجِدِ}."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r10.revue-1#2",
+      "type": "question",
+      "prompt": { "fr": "Dans la définition du professeur, que veut dire « par lui-même » ({ar|بِنَفْسِهِ}) ?" },
+      "choices": [ { "fr": "Sans l'aide d'une préposition" }, { "fr": "Sans sujet" }, { "fr": "Sans le pronom {ar|ه}" } ],
+      "answer": 0,
+      "explain": "Le verbe transitif atteint son complément d'objet tout seul : {ar|ضَرَبَ زَيْدٌ يَاسِرًا}. Le verbe intransitif a besoin d'une préposition : {ar|ذَهَبَ زَيْدٌ إِلَى الْمَسْجِدِ}."
+    },
+    {
+      "id": "sarf-2.r10.revue-1#3",
+      "type": "sort",
+      "categories": [ { "fr": "intransitif" }, { "fr": "transitif" } ],
+      "cards": [
+        { "ar": "جَلَسَ زَيْدٌ.", "category": 0 },
+        { "ar": "ضَرَبَ زَيْدٌ يَاسِرًا.", "category": 1 },
+        { "ar": "نَامَ الطِّفْلُ.", "category": 0 },
+        { "ar": "قَرَأْتُ الْكِتَابَ.", "category": 1 },
+        { "ar": "ذَهَبَ زَيْدٌ.", "category": 0 },
+        { "ar": "أَعْطَيْتُ زَيْدًا كِتَابًا.", "category": 1 }
+      ],
+      "instruction": "Le verbe de cette phrase est-il intransitif ou transitif ?",
+      "instructionAr": "أَفِعْلُ هٰذِهِ الْجُمْلَةِ لَازِمٌ أَمْ مُتَعَدٍّ؟",
+      "explain": "{ar|جَلَسَ}, {ar|نَامَ} et {ar|ذَهَبَ} n'ont pas de complément d'objet. {ar|ضَرَبَ}, {ar|قَرَأَ} et {ar|أَعْطَى} en ont un ou deux, sans préposition."
+    },
+    {
+      "id": "sarf-2.r10.revue-1#4",
+      "type": "true_false",
+      "statement": { "fr": "Un verbe intransitif ne peut jamais être suivi d'un nom introduit par une préposition." },
+      "answer": false,
+      "explain": "Faux : {ar|ذَهَبَ زَيْدٌ إِلَى الْمَسْجِدِ} et {ar|جَلَسْتُ عَلَى الْكُرْسِيِّ}. Le verbe est intransitif, et c'est la préposition qui amène le nom ; le professeur dit que ce nom est, par sa place, à l'accusatif (complément d'objet indirect, vu au tome 4)."
+    },
+    {
+      "id": "sarf-2.r10.revue-1#5",
+      "type": "spot",
+      "instruction": "Touche le complément d'objet direct.",
+      "words": ["قَرَأَ", "الطَّالِبُ", "الدَّرْسَ"],
+      "answers": [2],
+      "fr": "L'étudiant a lu la leçon.",
+      "explain": "{ar|الدَّرْسَ} est ce que l'étudiant lit : il est à l'accusatif, sans préposition. {ar|الطَّالِبُ} est le sujet."
+    },
+    {
+      "id": "sarf-2.r10.revue-1#6",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:fil-lazim",
+      "distractors": ["w:fil-mutaaddi", "w:maful-bih"]
+    },
+    {
+      "id": "sarf-2.r10.revue-1#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd s'est assis.",
+      "answers": ["جَلَسَ زَيْدٌ.", "زَيْدٌ جَلَسَ."],
+      "explain": "{ar|جَلَسَ} est intransitif : le sujet {ar|زَيْدٌ} suffit.",
+      "instruction": "Écris la phrase avec {ar|جَلَسَ}.",
+      "instructionAr": "اُكْتُبِ الْجُمْلَةَ بِالْفِعْلِ جَلَسَ."
+    },
+    {
+      "id": "sarf-2.r10.revue-1#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd a frappé Yāsir.",
+      "answers": ["ضَرَبَ زَيْدٌ يَاسِرًا.", "ضَرَبَ يَاسِرًا زَيْدٌ.", "زَيْدٌ ضَرَبَ يَاسِرًا."],
+      "explain": "{ar|يَاسِرًا} est le complément d'objet : il est à l'accusatif.",
+      "instruction": "Écris la phrase avec {ar|ضَرَبَ}.",
+      "instructionAr": "اُكْتُبِ الْجُمْلَةَ بِالْفِعْلِ ضَرَبَ."
+    }
+  ]
+}

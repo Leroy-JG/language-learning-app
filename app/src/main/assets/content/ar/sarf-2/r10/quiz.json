@@ -1,0 +1,165 @@
+{
+  "id": "sarf-2.r10.quiz",
+  "type": "quiz",
+  "title": "Bilan du chapitre",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r10.quiz#1",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces verbes est sûrement intransitif, d'après sa seule mesure ?" },
+      "choices": [ { "ar": "اِنْفَتَحَ" }, { "ar": "كَتَبَ" }, { "ar": "ضَرَبَ" } ],
+      "answer": 0,
+      "explain": "{ar|اِنْفَتَحَ} est de la mesure {ar|اِنْفَعَلَ} : tous ces verbes sont intransitifs ({ar|اِنْفَتَحَ الْبَابُ} : « la porte s'est ouverte »). {ar|كَتَبَ} et {ar|ضَرَبَ} sont transitifs."
+    },
+    {
+      "id": "sarf-2.r10.quiz#2",
+      "type": "sort",
+      "categories": [ { "fr": "intransitif" }, { "fr": "transitif" } ],
+      "cards": [
+        { "ar": "جَمُلَ الْوَلَدُ.", "category": 0 },
+        { "ar": "فَتَحَ الْمُدِيرُ الْبَابَ.", "category": 1 },
+        { "ar": "صَاحَ الطِّفْلُ.", "category": 0 },
+        { "ar": "كَتَبَ الطَّالِبُ الدَّرْسَ.", "category": 1 },
+        { "ar": "سَارَ زَيْدٌ.", "category": 0 },
+        { "ar": "قَرَأَ يَاسِرٌ الْكِتَابَ.", "category": 1 }
+      ],
+      "instruction": "Le verbe de cette phrase est-il intransitif ou transitif ?",
+      "instructionAr": "أَفِعْلُ هٰذِهِ الْجُمْلَةِ لَازِمٌ أَمْ مُتَعَدٍّ؟",
+      "explain": "{ar|جَمُلَ} (une qualité), {ar|صَاحَ} (un son) et {ar|سَارَ} (un mouvement) sont intransitifs. {ar|فَتَحَ}, {ar|كَتَبَ} et {ar|قَرَأَ} ont un complément d'objet."
+    },
+    {
+      "id": "sarf-2.r10.quiz#3",
+      "type": "true_false",
+      "statement": { "fr": "Un verbe qui dit un mouvement, comme {ar|مَشَى}, est le plus souvent transitif." },
+      "answer": false,
+      "explain": "Faux : {ar|مَشَى} dit le mouvement du sujet lui-même. Le professeur range ces verbes parmi les intransitifs."
+    },
+    {
+      "id": "sarf-2.r10.quiz#4",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:ajlasa",
+      "distractors": ["w:jalasa", "w:farraha"]
+    },
+    {
+      "id": "sarf-2.r10.quiz#5",
+      "type": "question",
+      "prompt": { "fr": "Combien de compléments d'objet {ar|أَعْلَمَ} prend-il ?" },
+      "choices": [ { "fr": "trois" }, { "fr": "deux" }, { "fr": "un" } ],
+      "answer": 0,
+      "explain": "{ar|أَعْلَمْتُ زَيْدًا الْإِسْلَامَ جَمِيلًا} : {ar|زَيْدًا}, {ar|الْإِسْلَامَ}, {ar|جَمِيلًا}. {ar|أَعْلَمَ} fait partie des six verbes à trois compléments."
+    },
+    {
+      "id": "sarf-2.r10.quiz#6",
+      "type": "spot",
+      "instruction": "Touche le complément d'objet.",
+      "instructionAr": "عَيِّنِ الْمَفْعُولَ بِهِ.",
+      "words": ["أَذْهَبَ", "الْمُدِيرُ", "الطَّالِبَ"],
+      "answers": [2],
+      "fr": "Le directeur a fait partir l'étudiant.",
+      "explain": "{ar|الطَّالِبَ}, à l'accusatif, est celui qu'on fait partir. {ar|الْمُدِيرُ} est le sujet."
+    },
+    {
+      "id": "sarf-2.r10.quiz#7",
+      "type": "fill_gap",
+      "sentence": "ذَهَبْتُ {0} الْمَسْجِدِ.",
+      "fr": "Je suis allé à la mosquée.",
+      "gaps": [ { "answers": ["إِلَى"] } ],
+      "options": ["إِلَى", "مِنْ", "عَنْ"],
+      "explain": "{ar|ذَهَبَ} est intransitif : c'est la préposition {ar|إِلَى} qui l'amène à {ar|الْمَسْجِدِ}."
+    },
+    {
+      "id": "sarf-2.r10.quiz#8",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:ajlasa", "w:farraha", "w:adhhaba", "w:aalama"]
+    },
+    {
+      "id": "sarf-2.r10.quiz#9",
+      "type": "true_false",
+      "statement": { "fr": "Le verbe {ar|رَجَعَ} est toujours intransitif." },
+      "answer": false,
+      "explain": "Faux : {ar|رَجَعَ مُوسَى إِلَى قَوْمِهِ} est intransitif, mais {ar|فَرَجَعْنَاكَ إِلَى أُمِّكَ} est transitif : le {ar|كَ} est son complément d'objet."
+    },
+    {
+      "id": "sarf-2.r10.quiz#10",
+      "type": "question",
+      "prompt": { "fr": "Quel verbe prend deux compléments qui ne forment pas, à l'origine, une phrase ?" },
+      "choices": [ { "ar": "أَعْطَى" }, { "ar": "ظَنَّ" }, { "ar": "صَيَّرَ" } ],
+      "answer": 0,
+      "explain": "{ar|أَعْطَيْتُ زَيْدًا كِتَابًا} : {ar|زَيْدٌ كِتَابٌ} n'a pas de sens. {ar|ظَنَّ} et {ar|صَيَّرَ} ont deux compléments qui forment une phrase."
+    },
+    {
+      "id": "sarf-2.r10.quiz#11",
+      "type": "sort",
+      "categories": [ { "fr": "par la hamza" }, { "fr": "par le doublement" }, { "fr": "par une préposition" } ],
+      "cards": [
+        { "ar": "أَخْرَجَ الْمُدِيرُ الطَّالِبَ.", "category": 0 },
+        { "ar": "فَرَّحَ زَيْدٌ الْوَلَدَ.", "category": 1 },
+        { "ar": "سَارَ الْوَلَدُ إِلَى الْبَيْتِ.", "category": 2 },
+        { "ar": "أَجْلَسَ زَيْدٌ الْوَلَدَ.", "category": 0 },
+        { "ar": "فَرَّحَ يَاسِرٌ الطُّلَّابَ.", "category": 1 },
+        { "ar": "خَرَجَ زَيْدٌ مِنَ الْبَيْتِ.", "category": 2 }
+      ],
+      "instruction": "Comment le verbe est-il devenu transitif ?",
+      "explain": "{ar|أَخْرَجَ} et {ar|أَجْلَسَ} ont reçu la hamza ; {ar|فَرَّحَ} a sa lettre du milieu doublée ; {ar|سَارَ} et {ar|خَرَجَ} gardent leur forme et prennent une préposition."
+    },
+    {
+      "id": "sarf-2.r10.quiz#12",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|فَرَجَعْنَاكَ إِلَى أُمِّكَ}, le verbe {ar|رَجَعَ} est…" },
+      "choices": [
+        { "fr": "transitif : le {ar|كَ} est son complément d'objet" },
+        { "fr": "intransitif : le {ar|كَ} est son sujet" },
+        { "fr": "intransitif : {ar|أُمِّكَ} est son sujet" }
+      ],
+      "answer": 0,
+      "explain": "Le {ar|نَا} est le sujet (« Nous »), le {ar|كَ} est le complément d'objet (« toi »). {ar|إِلَى أُمِّكَ} indique où on te ramène."
+    },
+    {
+      "id": "sarf-2.r10.quiz#13",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai fait partir Zayd.",
+      "answers": ["أَذْهَبْتُ زَيْدًا."],
+      "explain": "{ar|أَذْهَبَ} : la hamza rend {ar|ذَهَبَ} transitif ; {ar|زَيْدًا} est à l'accusatif.",
+      "instruction": "Écris la phrase avec {ar|أَذْهَبَ}.",
+      "instructionAr": "اُكْتُبِ الْجُمْلَةَ بِالْفِعْلِ أَذْهَبَ."
+    },
+    {
+      "id": "sarf-2.r10.quiz#14",
+      "type": "fill_gap",
+      "sentence": "أَخْبَرْتُ زَيْدًا الْبَابَ {0}.",
+      "fr": "J'ai informé Zayd que la porte est ouverte.",
+      "gaps": [ { "answers": ["مَفْتُوحًا"] } ],
+      "options": ["مَفْتُوحًا", "مَفْتُوحٌ", "مَفْتُوحَةً"],
+      "explain": "Le troisième complément est le prédicat de {ar|الْبَابُ} (masculin singulier) : il est à l'accusatif, {ar|مَفْتُوحًا}."
+    },
+    {
+      "id": "sarf-2.r10.quiz#15",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd a donné un livre au directeur.",
+      "answers": [
+        "أَعْطَى زَيْدٌ الْمُدِيرَ كِتَابًا.",
+        "أَعْطَى زَيْدٌ كِتَابًا الْمُدِيرَ.",
+        "زَيْدٌ أَعْطَى الْمُدِيرَ كِتَابًا."
+      ],
+      "explain": "{ar|أَعْطَى} : deux compléments à l'accusatif, celui qui reçoit et ce qu'on donne.",
+      "instruction": "Écris la phrase avec {ar|أَعْطَى}.",
+      "instructionAr": "اُكْتُبِ الْجُمْلَةَ بِالْفِعْلِ أَعْطَى."
+    },
+    {
+      "id": "sarf-2.r10.quiz#16",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai fait savoir à Zayd que la porte est ouverte.",
+      "answers": ["أَعْلَمْتُ زَيْدًا الْبَابَ مَفْتُوحًا."],
+      "explain": "{ar|أَعْلَمَ} : trois compléments à l'accusatif : {ar|زَيْدًا}, {ar|الْبَابَ}, {ar|مَفْتُوحًا}.",
+      "instruction": "Écris la phrase avec {ar|أَعْلَمَ}.",
+      "instructionAr": "اُكْتُبِ الْجُمْلَةَ بِالْفِعْلِ أَعْلَمَ."
+    }
+  ]
+}

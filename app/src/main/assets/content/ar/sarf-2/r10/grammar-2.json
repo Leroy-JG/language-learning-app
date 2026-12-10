@@ -1,0 +1,162 @@
+{
+  "id": "sarf-2.r10.grammar-2",
+  "type": "grammar",
+  "title": "Rendre un verbe transitif",
+  "icon": "puzzle",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r10.grammar-2#1",
+      "type": "tip",
+      "title": "Trois façons de rendre un verbe transitif",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un verbe intransitif peut devenir transitif. Le professeur donne trois moyens ; tu as vu les deux premiers au tome 4 (chapitre 1) et dans cette Morphologie 2 (chapitres 2 et 3)."
+        },
+        {
+          "type": "table",
+          "header": ["La façon", "Un exemple du professeur", "Le sens"],
+          "rows": [
+            [
+              "1. Ajouter la hamza de transitivation ({ar|أَفْعَلَ})",
+              "{ar|جَلَسَ زَيْدٌ} → {ar|أَجْلَسْتُ زَيْدًا} ; {ar|ذَهَبَ زَيْدٌ} → {ar|أَذْهَبْتُ زَيْدًا}",
+              "Zayd s'est assis → j'ai fait asseoir Zayd ; Zayd est parti → j'ai fait partir Zayd"
+            ],
+            [
+              "2. Doubler la lettre du milieu ({ar|فَعَّلَ})",
+              "{ar|فَرِحَ زَيْدٌ} → {ar|فَرَّحْتُ زَيْدًا}",
+              "Zayd s'est réjoui → j'ai rendu Zayd content"
+            ],
+            [
+              "3. Mettre une préposition",
+              "{ar|ذَهَبَ زَيْدٌ إِلَى الْمَسْجِدِ} ; {ar|جَلَسْتُ عَلَى الْكُرْسِيِّ}",
+              "Zayd est allé à la mosquée ; je me suis assis sur la chaise"
+            ]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "يَصِيرُ الْفِعْلُ اللَّازِمُ مُتَعَدِّيًا بِزِيَادَةِ هَمْزَةِ التَّعْدِيَةِ أَوْ بِتَضْعِيفِ عَيْنِ الْفِعْلِ أَوْ بِحَرْفِ جَرٍّ.",
+          "fr": "Le verbe intransitif devient transitif par l'ajout de la hamza de transitivation, par le doublement de la {ar|عَيْن} du verbe ou par une préposition."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Avec une préposition, le verbe reste intransitif en lui-même : c'est la préposition qui amène le nom. On dit qu'il est transitif « par une préposition » ({ar|مُتَعَدٍّ بِحَرْفِ جَرٍّ})."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r10.grammar-2#2",
+      "type": "tip",
+      "title": "Le sujet devient complément",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Avec la hamza ou le doublement, **l'ancien sujet devient le complément d'objet**, et un nouveau sujet apparaît : celui qui fait agir."
+        },
+        {
+          "type": "compare",
+          "rows": [
+            {
+              "from": { "ar": "جَلَسَ زَيْدٌ.", "fr": "Zayd s'est assis." },
+              "to": { "ar": "أَجْلَسْتُ زَيْدًا.", "fr": "J'ai fait asseoir Zayd." },
+              "label": "la hamza"
+            },
+            {
+              "from": { "ar": "ذَهَبَ زَيْدٌ.", "fr": "Zayd est parti." },
+              "to": { "ar": "أَذْهَبْتُ زَيْدًا.", "fr": "J'ai fait partir Zayd." },
+              "label": "la hamza"
+            },
+            {
+              "from": { "ar": "فَرِحَ زَيْدٌ.", "fr": "Zayd s'est réjoui." },
+              "to": { "ar": "فَرَّحْتُ زَيْدًا.", "fr": "J'ai rendu Zayd content." },
+              "label": "le doublement"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Le professeur donne aussi {ar|نَزَلَ الْقُرْآنُ} → {ar|أَنْزَلَ اللَّهُ الْقُرْآنَ} sous « le doublement » : c'est en réalité un exemple de **hamza**. Avec le doublement, on dirait {ar|نَزَّلَ اللَّهُ الْقُرْآنَ}."
+        }
+      ]
+    },
+    { "id": "sarf-2.r10.grammar-2#3", "type": "present", "item": "w:adhhaba" },
+    {
+      "id": "sarf-2.r10.grammar-2#4",
+      "type": "question",
+      "prompt": { "fr": "Comment {ar|جَلَسَ} devient-il {ar|أَجْلَسَ} ?" },
+      "choices": [
+        { "fr": "On ajoute la hamza de transitivation ({ar|أَفْعَلَ})" },
+        { "fr": "On double la lettre du milieu" },
+        { "fr": "On ajoute une préposition" }
+      ],
+      "answer": 0,
+      "explain": "{ar|جَلَسَ} → {ar|أَجْلَسَ} : une hamza est ajoutée au début, la mesure devient {ar|أَفْعَلَ}. Le sujet {ar|زَيْدٌ} de {ar|جَلَسَ زَيْدٌ} devient le complément de {ar|أَجْلَسْتُ زَيْدًا}."
+    },
+    {
+      "id": "sarf-2.r10.grammar-2#5",
+      "type": "sort",
+      "categories": [ { "ar": "أَفْعَلَ" }, { "ar": "فَعَّلَ" } ],
+      "cards": [
+        { "ar": "أَجْلَسَ", "category": 0 },
+        { "ar": "أَذْهَبَ", "category": 0 },
+        { "ar": "أَخْرَجَ", "category": 0 },
+        { "ar": "فَرَّحَ", "category": 1 },
+        { "ar": "فَهَّمَ", "category": 1 },
+        { "ar": "كَسَّرَ", "category": 1 }
+      ],
+      "instruction": "Quelle mesure ce verbe a-t-il reçue ?",
+      "explain": "{ar|أَجْلَسَ}, {ar|أَذْهَبَ} et {ar|أَخْرَجَ} ont reçu la hamza ({ar|أَفْعَلَ}). {ar|فَرَّحَ}, {ar|فَهَّمَ} et {ar|كَسَّرَ} ont leur lettre du milieu doublée ({ar|فَعَّلَ})."
+    },
+    {
+      "id": "sarf-2.r10.grammar-2#6",
+      "type": "spot",
+      "instruction": "Touche le verbe qui a reçu la hamza de transitivation.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي دَخَلَتْ عَلَيْهِ هَمْزَةُ التَّعْدِيَةِ.",
+      "words": ["أَجْلَسَ", "الْمُدَرِّسُ", "الطُّلَّابَ"],
+      "answers": [0],
+      "fr": "Le professeur a fait asseoir les étudiants.",
+      "explain": "{ar|أَجْلَسَ} : la hamza de {ar|أَفْعَلَ} est ajoutée à {ar|جَلَسَ}. {ar|الطُّلَّابَ} est le complément : c'est ceux qu'on fait asseoir."
+    },
+    {
+      "id": "sarf-2.r10.grammar-2#7",
+      "type": "fill_gap",
+      "sentence": "{0} الْمُدِيرُ الطَّالِبَ.",
+      "fr": "Le directeur a fait partir l'étudiant.",
+      "gaps": [ { "answers": ["أَذْهَبَ"] } ],
+      "options": ["أَذْهَبَ", "ذَهَبَ", "يَذْهَبُ"],
+      "explain": "{ar|ذَهَبَ} est intransitif : il ne peut pas avoir {ar|الطَّالِبَ} pour complément. Avec la hamza, {ar|أَذْهَبَ} l'accepte."
+    },
+    {
+      "id": "sarf-2.r10.grammar-2#8",
+      "type": "question",
+      "prompt": { "fr": "Que devient le sujet de {ar|جَلَسَ زَيْدٌ} quand on dit {ar|أَجْلَسْتُ زَيْدًا} ?" },
+      "choices": [ { "fr": "Il devient le complément d'objet" }, { "fr": "Il reste le sujet" }, { "fr": "Il disparaît" } ],
+      "answer": 0,
+      "explain": "{ar|زَيْدًا} est maintenant à l'accusatif, complément d'objet ; le nouveau sujet est « je » ({ar|تُ} de {ar|أَجْلَسْتُ})."
+    },
+    {
+      "id": "sarf-2.r10.grammar-2#9",
+      "type": "order",
+      "fr": "Zayd a fait asseoir le garçon sur la chaise.",
+      "answers": [
+        ["أَجْلَسَ", "زَيْدٌ", "الْوَلَدَ", "عَلَى", "الْكُرْسِيِّ"],
+        ["زَيْدٌ", "أَجْلَسَ", "الْوَلَدَ", "عَلَى", "الْكُرْسِيِّ"]
+      ],
+      "explain": "Le verbe d'abord, puis le sujet {ar|زَيْدٌ}, puis le complément d'objet {ar|الْوَلَدَ}, puis la préposition et son nom."
+    },
+    {
+      "id": "sarf-2.r10.grammar-2#10",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai fait asseoir Zayd.",
+      "answers": ["أَجْلَسْتُ زَيْدًا."],
+      "explain": "{ar|أَجْلَسْتُ} : le verbe {ar|أَجْلَسَ} et le {ar|تُ} de « je » ; {ar|زَيْدًا} est à l'accusatif.",
+      "instruction": "Écris la phrase avec {ar|أَجْلَسَ}.",
+      "instructionAr": "اُكْتُبِ الْجُمْلَةَ بِالْفِعْلِ أَجْلَسَ."
+    }
+  ]
+}

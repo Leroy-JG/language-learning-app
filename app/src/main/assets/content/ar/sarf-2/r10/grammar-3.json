@@ -1,0 +1,142 @@
+{
+  "id": "sarf-2.r10.grammar-3",
+  "type": "grammar",
+  "title": "Un, deux ou trois compléments",
+  "icon": "books",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r10.grammar-3#1",
+      "type": "tip",
+      "title": "Un, deux ou trois compléments",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un verbe transitif prend un, deux ou trois compléments d'objet. Le professeur donne un exemple de chaque cas."
+        },
+        {
+          "type": "table",
+          "header": ["Le nombre", "L'exemple du professeur", "Le sens"],
+          "rows": [
+            [
+              "un complément ({ar|إِلَى مَفْعُولٍ})",
+              "{ar|ضَرَبْتُ يَاسِرًا} ; {ar|قَرَأْتُ الْكِتَابَ}",
+              "J'ai frappé Yāsir ; j'ai lu le livre"
+            ],
+            [
+              "deux compléments ({ar|إِلَى مَفْعُولَيْنِ})",
+              "{ar|أَعْطَيْتُ زَيْدًا كِتَابًا} ; {ar|رَأَيْتُ زَيْدًا عَالِمًا}",
+              "J'ai donné un livre à Zayd ; j'ai pensé que Zayd est savant"
+            ],
+            [
+              "trois compléments ({ar|إِلَى ثَلَاثَةِ مَفَاعِيلَ})",
+              "{ar|أَعْلَمْتُ زَيْدًا الْإِسْلَامَ جَمِيلًا}",
+              "J'ai fait savoir à Zayd que l'islam est beau"
+            ]
+          ]
+        },
+        {
+          "type": "resume",
+          "ar": "الْفِعْلُ الْمُتَعَدِّي يَتَعَدَّى إِلَى مَفْعُولٍ أَوْ مَفْعُولَيْنِ أَوْ ثَلَاثَةِ مَفَاعِيلَ.",
+          "fr": "Le verbe transitif passe à un complément d'objet, à deux ou à trois."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r10.grammar-3#2",
+      "type": "tip",
+      "title": "Deux compléments : deux sortes de verbes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Parmi les verbes à deux compléments, le professeur fait deux familles. Un seul test les sépare : les deux compléments forment-ils, à l'origine, une phrase nominale (un sujet et son prédicat) ?"
+        },
+        {
+          "type": "table",
+          "header": ["La famille", "Les verbes du professeur", "Le test"],
+          "rows": [
+            [
+              "les deux compléments ne forment pas une phrase ({ar|مَا لَيْسَ أَصْلُهُمَا مُبْتَدَأً وَخَبَرًا})",
+              "{ar|أَعْطَى}, {ar|مَنَحَ}, {ar|وَهَبَ}, {ar|سَأَلَ}, {ar|كَسَا}",
+              "{ar|زَيْدٌ كِتَابٌ} n'a pas de sens : « Zayd est un livre »"
+            ],
+            [
+              "les deux compléments sont, à l'origine, un sujet et son prédicat ({ar|مَا أَصْلُهُمَا مُبْتَدَأٌ وَخَبَرٌ})",
+              "{ar|ظَنَّ}, {ar|رَأَى}, {ar|خَالَ}, {ar|جَعَلَ}, {ar|صَيَّرَ}, {ar|عَلِمَ}, {ar|وَجَدَ}",
+              "{ar|زَيْدٌ عَالِمٌ} : « Zayd est savant »"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "warning",
+          "text": "Ces derniers verbes n'ont **deux** compléments que dans certains sens, que tu as vus au tome 4 : {ar|رَأَى} « penser » (avec les yeux, il n'a qu'un complément), {ar|جَعَلَ} « rendre, faire de » (« mettre » n'en a qu'un), {ar|وَجَدَ} « trouver tel », {ar|عَلِمَ} « savoir que »."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r10.grammar-3#3",
+      "type": "true_false",
+      "statement": {
+        "fr": "Dans {ar|أَعْطَيْتُ زَيْدًا كِتَابًا}, les deux compléments forment à l'origine une phrase nominale."
+      },
+      "answer": false,
+      "explain": "Faux : {ar|زَيْدٌ كِتَابٌ} (« Zayd est un livre ») n'a pas de sens. {ar|أَعْطَى} fait partie de la première famille."
+    },
+    {
+      "id": "sarf-2.r10.grammar-3#4",
+      "type": "sort",
+      "categories": [
+        { "fr": "les deux compléments ne forment pas une phrase" },
+        { "fr": "les deux compléments forment une phrase" }
+      ],
+      "cards": [
+        { "ar": "أَعْطَيْتُ الطَّالِبَ كِتَابًا.", "category": 0 },
+        { "ar": "ظَنَنْتُ زَيْدًا نَاجِحًا.", "category": 1 },
+        { "ar": "مَنَحَ الْمُدِيرُ الطَّالِبَ كِتَابًا.", "category": 0 },
+        { "ar": "خِلْتُ الدَّرْسَ سَهْلًا.", "category": 1 },
+        { "ar": "سَأَلْتُ الْمُدَرِّسَ كِتَابًا.", "category": 0 },
+        { "ar": "ظَنَّ زَيْدٌ الْكِتَابَ جَدِيدًا.", "category": 1 }
+      ],
+      "instruction": "À quelle famille ce verbe appartient-il ?",
+      "explain": "Avec {ar|أَعْطَى}, {ar|مَنَحَ} et {ar|سَأَلَ}, on ne peut pas lire les deux compléments comme une phrase : {ar|الطَّالِبُ كِتَابٌ}. Avec {ar|ظَنَّ} et {ar|خَالَ}, oui : {ar|زَيْدٌ نَاجِحٌ}, {ar|الدَّرْسُ سَهْلٌ}, {ar|الْكِتَابُ جَدِيدٌ}."
+    },
+    {
+      "id": "sarf-2.r10.grammar-3#5",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces verbes est de la famille de {ar|ظَنَّ} (deux compléments qui forment une phrase) ?" },
+      "choices": [ { "ar": "صَيَّرَ" }, { "ar": "مَنَحَ" }, { "ar": "كَسَا" } ],
+      "answer": 0,
+      "explain": "{ar|صَيَّرَ} (« faire devenir ») : {ar|صَيَّرْتُ الطِّينَ إِبْرِيقًا} se lit « {ar|الطِّينُ إِبْرِيقٌ} ». {ar|مَنَحَ} et {ar|كَسَا} sont de la première famille."
+    },
+    {
+      "id": "sarf-2.r10.grammar-3#6",
+      "type": "fill_gap",
+      "sentence": "{0} الْمُدِيرُ الطَّالِبَ كِتَابًا.",
+      "fr": "Le directeur a octroyé un livre à l'étudiant.",
+      "gaps": [ { "answers": ["مَنَحَ"] } ],
+      "options": ["مَنَحَ", "جَلَسَ", "نَامَ"],
+      "explain": "{ar|جَلَسَ} et {ar|نَامَ} sont intransitifs : ils ne peuvent pas avoir deux compléments. {ar|مَنَحَ} en prend deux."
+    },
+    {
+      "id": "sarf-2.r10.grammar-3#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai donné un livre à Zayd.",
+      "answers": ["أَعْطَيْتُ زَيْدًا كِتَابًا.", "أَعْطَيْتُ كِتَابًا زَيْدًا."],
+      "explain": "{ar|أَعْطَى} prend deux compléments à l'accusatif : celui qui reçoit, puis ce qu'on donne.",
+      "instruction": "Écris la phrase avec {ar|أَعْطَى}.",
+      "instructionAr": "اُكْتُبِ الْجُمْلَةَ بِالْفِعْلِ أَعْطَى."
+    },
+    {
+      "id": "sarf-2.r10.grammar-3#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai cru que Zayd était malade.",
+      "answers": ["ظَنَنْتُ زَيْدًا مَرِيضًا."],
+      "explain": "{ar|ظَنَّ} prend deux compléments qui forment une phrase : {ar|زَيْدٌ مَرِيضٌ}. Les deux sont à l'accusatif.",
+      "instruction": "Écris la phrase avec {ar|ظَنَّ}.",
+      "instructionAr": "اُكْتُبِ الْجُمْلَةَ بِالْفِعْلِ ظَنَّ."
+    }
+  ]
+}

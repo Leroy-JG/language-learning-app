@@ -1,0 +1,90 @@
+{
+  "id": "sarf-2.r10.practice-2",
+  "type": "grammar",
+  "title": "Comment est-il devenu transitif ?",
+  "icon": "pointing",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r10.practice-2#1",
+      "type": "sort",
+      "categories": [ { "fr": "par la hamza" }, { "fr": "par le doublement" }, { "fr": "par une préposition" } ],
+      "cards": [
+        { "ar": "أَذْهَبْتُ زَيْدًا.", "category": 0 },
+        { "ar": "فَرَّحَ الْمُدِيرُ الطُّلَّابَ.", "category": 1 },
+        { "ar": "ذَهَبَ زَيْدٌ إِلَى الْمَسْجِدِ.", "category": 2 },
+        { "ar": "أَجْلَسَ الْمُدَرِّسُ الطُّلَّابَ.", "category": 0 },
+        { "ar": "فَرَّحَ الْمُدَرِّسُ الطَّالِبَ.", "category": 1 },
+        { "ar": "جَلَسْتُ عَلَى الْكُرْسِيِّ.", "category": 2 }
+      ],
+      "instruction": "Comment le verbe est-il devenu transitif ?",
+      "explain": "{ar|أَذْهَبَ} et {ar|أَجْلَسَ} : la hamza. {ar|فَرَّحَ} : la lettre du milieu doublée. {ar|ذَهَبَ} et {ar|جَلَسَ} gardent leur forme : c'est la préposition ({ar|إِلَى}, {ar|عَلَى}) qui amène le nom."
+    },
+    {
+      "id": "sarf-2.r10.practice-2#2",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|ذَهَبَ زَيْدٌ إِلَى الْمَسْجِدِ}, que dit le professeur de {ar|الْمَسْجِدِ} ?" },
+      "choices": [
+        { "fr": "Il est au génitif, mais par sa place il est à l'accusatif : complément d'objet" },
+        { "fr": "Il est le sujet de {ar|ذَهَبَ}" },
+        { "fr": "Il est un complément de cause" }
+      ],
+      "answer": 0,
+      "explain": "Le professeur dit : le nom au génitif après la préposition est, par sa place, à l'accusatif, comme complément d'objet. Au tome 4, on l'appelait complément d'objet indirect (introduit par une préposition)."
+    },
+    {
+      "id": "sarf-2.r10.practice-2#3",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|أَجْلَسْتُ زَيْدًا}, le verbe est devenu transitif par une préposition." },
+      "answer": false,
+      "explain": "Faux : {ar|جَلَسَ} a reçu la hamza de transitivation ({ar|أَفْعَلَ}). Il n'y a aucune préposition dans la phrase."
+    },
+    {
+      "id": "sarf-2.r10.practice-2#4",
+      "type": "spot",
+      "instruction": "Touche le verbe de la mesure {ar|فَعَّلَ}.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ الَّذِي عَلَى وَزْنِ فَعَّلَ.",
+      "words": ["فَرَّحَ", "زَيْدٌ", "الطَّالِبَ"],
+      "answers": [0],
+      "fr": "Zayd a rendu l'étudiant content.",
+      "explain": "{ar|فَرَّحَ} est de la mesure {ar|فَعَّلَ} : la lettre du milieu de {ar|فَرِحَ} est doublée."
+    },
+    {
+      "id": "sarf-2.r10.practice-2#5",
+      "type": "fill_gap",
+      "sentence": "{0} الْمُدِيرُ الطُّلَّابَ.",
+      "fr": "Le directeur a rendu les étudiants contents.",
+      "gaps": [ { "answers": ["فَرَّحَ"] } ],
+      "options": ["فَرَّحَ", "جَلَسَ", "نَامَ"],
+      "explain": "{ar|جَلَسَ} et {ar|نَامَ} sont intransitifs : ils ne peuvent pas avoir {ar|الطُّلَّابَ} pour complément. {ar|فَرَّحَ} est transitif."
+    },
+    {
+      "id": "sarf-2.r10.practice-2#6",
+      "type": "question",
+      "prompt": { "fr": "Que devient {ar|زَيْدٌ} quand on passe de {ar|فَرِحَ زَيْدٌ} à {ar|فَرَّحَ عَمْرٌو زَيْدًا} ?" },
+      "choices": [ { "fr": "Le complément d'objet" }, { "fr": "Le sujet" }, { "fr": "Un nom au génitif" } ],
+      "answer": 0,
+      "explain": "{ar|زَيْدٌ} était le sujet de {ar|فَرِحَ} ; il devient le complément d'objet de {ar|فَرَّحَ}, à l'accusatif. Le nouveau sujet est {ar|عَمْرٌو}."
+    },
+    {
+      "id": "sarf-2.r10.practice-2#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai fait asseoir Zayd sur la chaise.",
+      "answers": ["أَجْلَسْتُ زَيْدًا عَلَى الْكُرْسِيِّ."],
+      "explain": "La hamza donne le complément {ar|زَيْدًا} ; la préposition {ar|عَلَى} ajoute la chaise.",
+      "instruction": "Écris la phrase avec {ar|أَجْلَسَ}.",
+      "instructionAr": "اُكْتُبِ الْجُمْلَةَ بِالْفِعْلِ أَجْلَسَ."
+    },
+    {
+      "id": "sarf-2.r10.practice-2#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd est allé à la mosquée.",
+      "answers": ["ذَهَبَ زَيْدٌ إِلَى الْمَسْجِدِ.", "زَيْدٌ ذَهَبَ إِلَى الْمَسْجِدِ."],
+      "explain": "{ar|ذَهَبَ} reste intransitif ; {ar|إِلَى} amène {ar|الْمَسْجِدِ}.",
+      "instruction": "Écris la phrase avec {ar|ذَهَبَ}.",
+      "instructionAr": "اُكْتُبِ الْجُمْلَةَ بِالْفِعْلِ ذَهَبَ."
+    }
+  ]
+}

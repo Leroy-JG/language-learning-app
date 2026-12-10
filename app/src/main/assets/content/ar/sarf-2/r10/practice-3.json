@@ -1,0 +1,91 @@
+{
+  "id": "sarf-2.r10.practice-3",
+  "type": "grammar",
+  "title": "Combien de compléments ?",
+  "icon": "pointing",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r10.practice-3#1",
+      "type": "sort",
+      "categories": [ { "fr": "un" }, { "fr": "deux" }, { "fr": "trois" } ],
+      "cards": [
+        { "ar": "كَتَبَ الطَّالِبُ الدَّرْسَ.", "category": 0 },
+        { "ar": "مَنَحَ الْمُدِيرُ الطَّالِبَ كِتَابًا.", "category": 1 },
+        { "ar": "أَعْلَمَ الْمُدَرِّسُ الطَّالِبَ الدَّرْسَ سَهْلًا.", "category": 2 },
+        { "ar": "فَتَحَ زَيْدٌ الْبَابَ.", "category": 0 },
+        { "ar": "ظَنَّ زَيْدٌ الْكِتَابَ جَدِيدًا.", "category": 1 },
+        { "ar": "أَعْلَمْتُ الطُّلَّابَ الْبَابَ مَفْتُوحًا.", "category": 2 }
+      ],
+      "instruction": "Combien de compléments d'objet le verbe a-t-il ?",
+      "instructionAr": "كَمْ مَفْعُولًا بِهِ يَطْلُبُ الْفِعْلُ؟",
+      "explain": "{ar|كَتَبَ} et {ar|فَتَحَ} : un seul complément. {ar|مَنَحَ} et {ar|ظَنَّ} : deux. {ar|أَعْلَمَ} : trois (celui qui apprend, puis une phrase nominale à l'origine)."
+    },
+    {
+      "id": "sarf-2.r10.practice-3#2",
+      "type": "spot",
+      "instruction": "Touche le troisième complément d'objet.",
+      "words": ["أَعْلَمْتُ", "الطُّلَّابَ", "الْبَابَ", "مَفْتُوحًا"],
+      "answers": [3],
+      "fr": "J'ai fait savoir aux étudiants que la porte est ouverte.",
+      "explain": "{ar|الطُّلَّابَ} (celui qui apprend), {ar|الْبَابَ} et {ar|مَفْتُوحًا} : trois compléments. {ar|مَفْتُوحًا} est le troisième, le prédicat de {ar|الْبَابُ} à l'origine."
+    },
+    {
+      "id": "sarf-2.r10.practice-3#3",
+      "type": "true_false",
+      "statement": {
+        "fr": "Après {ar|أَعْلَمَ}, le deuxième et le troisième complément forment à l'origine une phrase nominale."
+      },
+      "answer": true,
+      "explain": "Oui : {ar|الْبَابُ مَفْتُوحٌ}, {ar|الْإِسْلَامُ جَمِيلٌ}. C'est un sujet et son prédicat, comme après {ar|ظَنَّ}."
+    },
+    {
+      "id": "sarf-2.r10.practice-3#4",
+      "type": "question",
+      "prompt": { "fr": "Quel verbe prend deux compléments qui forment à l'origine une phrase ?" },
+      "choices": [ { "ar": "ظَنَّ" }, { "ar": "أَعْطَى" }, { "ar": "كَتَبَ" } ],
+      "answer": 0,
+      "explain": "{ar|ظَنَنْتُ زَيْدًا نَاجِحًا} se lit « {ar|زَيْدٌ نَاجِحٌ} ». {ar|أَعْطَى} a deux compléments sans lien de phrase ; {ar|كَتَبَ} n'en a qu'un."
+    },
+    {
+      "id": "sarf-2.r10.practice-3#5",
+      "type": "fill_gap",
+      "sentence": "{0} زَيْدٌ الطَّالِبَ كِتَابًا.",
+      "fr": "Zayd a donné un livre à l'étudiant.",
+      "gaps": [ { "answers": ["أَعْطَى"] } ],
+      "options": ["أَعْطَى", "جَلَسَ", "نَامَ"],
+      "explain": "{ar|أَعْطَى} prend deux compléments. {ar|جَلَسَ} et {ar|نَامَ} n'en prennent aucun."
+    },
+    {
+      "id": "sarf-2.r10.practice-3#6",
+      "type": "order",
+      "fr": "J'ai fait savoir à Zayd que la leçon est facile.",
+      "answers": [["أَعْلَمْتُ", "زَيْدًا", "الدَّرْسَ", "سَهْلًا"]],
+      "explain": "Le verbe avec son sujet, puis celui qui apprend, puis la phrase nominale en deux compléments."
+    },
+    {
+      "id": "sarf-2.r10.practice-3#7",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd a cru que la leçon est facile.",
+      "answers": ["ظَنَّ زَيْدٌ الدَّرْسَ سَهْلًا.", "زَيْدٌ ظَنَّ الدَّرْسَ سَهْلًا."],
+      "explain": "{ar|ظَنَّ} : deux compléments à l'accusatif qui forment la phrase {ar|الدَّرْسُ سَهْلٌ}.",
+      "instruction": "Écris la phrase avec {ar|ظَنَّ}.",
+      "instructionAr": "اُكْتُبِ الْجُمْلَةَ بِالْفِعْلِ ظَنَّ."
+    },
+    {
+      "id": "sarf-2.r10.practice-3#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Le directeur a donné un livre à Yāsir.",
+      "answers": [
+        "أَعْطَى الْمُدِيرُ يَاسِرًا كِتَابًا.",
+        "أَعْطَى الْمُدِيرُ كِتَابًا يَاسِرًا.",
+        "الْمُدِيرُ أَعْطَى يَاسِرًا كِتَابًا."
+      ],
+      "explain": "{ar|أَعْطَى} : celui qui reçoit, puis ce qu'on donne, tous les deux à l'accusatif.",
+      "instruction": "Écris la phrase avec {ar|أَعْطَى}.",
+      "instructionAr": "اُكْتُبِ الْجُمْلَةَ بِالْفِعْلِ أَعْطَى."
+    }
+  ]
+}

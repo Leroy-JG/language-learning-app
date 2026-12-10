@@ -1,0 +1,126 @@
+{
+  "id": "sarf-2.r10.grammar-5",
+  "type": "grammar",
+  "title": "Un même verbe, deux emplois",
+  "icon": "books",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r10.grammar-5#1",
+      "type": "tip",
+      "title": "Intransitif ou transitif selon la phrase",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pour finir, le professeur ajoute un conseil (une {ar|فَائِدَةٌ}) : un même verbe peut être tantôt intransitif, tantôt transitif. Il faut regarder la phrase."
+        },
+        {
+          "type": "rappel",
+          "ar": "بَعْضُ الْأَفْعَالِ يُسْتَعْمَلُ لَازِمًا وَمُتَعَدِّيًا.",
+          "fr": "Certains verbes s'emploient tantôt comme intransitifs, tantôt comme transitifs."
+        },
+        {
+          "type": "table",
+          "header": ["Le verbe", "Le verset cité", "L'emploi", "Traduction du verset"],
+          "rows": [
+            [
+              "{ar|رَجَعَ}",
+              "{ar|وَلَمَّا رَجَعَ مُوسَى إِلَى قَوْمِهِ} (7:150)",
+              "intransitif : {ar|إِلَى} amène le nom",
+              "Et lorsque Musa (Moïse) retourna à son peuple"
+            ],
+            [
+              "{ar|رَجَعَ}",
+              "{ar|فَرَجَعْنَاكَ إِلَى أُمِّكَ} (20:40)",
+              "transitif : le {ar|كَ} (« toi ») est son complément d'objet",
+              "Nous te rapportâmes à ta mère"
+            ],
+            [
+              "{ar|جَاءَ}",
+              "{ar|قُلْ جَاءَ الْحَقُّ} (17:81)",
+              "intransitif : le sujet suffit",
+              "La Vérité (l'Islam) est venue"
+            ],
+            [
+              "{ar|جَاءَ}",
+              "{ar|فَقَدْ جَاءُوا ظُلْمًا} (25:4)",
+              "transitif, d'après le professeur : {ar|ظُلْمًا} est son complément",
+              "Or, ils commettent là une injustice"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Traductions des versets : le-coran.com. Dans {ar|جَاءُوا ظُلْمًا}, la traduction dit « commettent » : le professeur y voit un verbe {ar|جَاءَ} transitif, au sens de « commettre ». Retiens surtout l'idée : un verbe s'emploie parfois des deux façons, et c'est la phrase qui décide."
+        }
+      ]
+    },
+    {
+      "id": "sarf-2.r10.grammar-5#2",
+      "type": "question",
+      "prompt": { "fr": "Dans lequel de ces textes {ar|رَجَعَ} est-il transitif ?" },
+      "choices": [
+        { "ar": "فَرَجَعْنَاكَ إِلَى أُمِّكَ" },
+        { "ar": "وَلَمَّا رَجَعَ مُوسَى إِلَى قَوْمِهِ" },
+        { "ar": "رَجَعَ زَيْدٌ إِلَى الْبَيْتِ" }
+      ],
+      "answer": 0,
+      "explain": "Dans {ar|فَرَجَعْنَاكَ}, le {ar|كَ} (« toi ») est le complément d'objet : « Nous t'avons fait revenir ». Dans les deux autres, {ar|رَجَعَ} a seulement un sujet, et {ar|إِلَى} amène le lieu."
+    },
+    {
+      "id": "sarf-2.r10.grammar-5#3",
+      "type": "true_false",
+      "statement": { "fr": "Dans {ar|قُلْ جَاءَ الْحَقُّ}, le verbe {ar|جَاءَ} est intransitif." },
+      "answer": true,
+      "explain": "Oui : {ar|الْحَقُّ} est son sujet, au nominatif. Il n'y a aucun complément d'objet."
+    },
+    {
+      "id": "sarf-2.r10.grammar-5#4",
+      "type": "spot",
+      "instruction": "Touche le sujet du verbe {ar|رَجَعَ}.",
+      "words": ["وَلَمَّا", "رَجَعَ", "مُوسَى", "إِلَى", "قَوْمِهِ"],
+      "answers": [2],
+      "fr": "Et lorsque Musa (Moïse) retourna à son peuple.",
+      "explain": "{ar|مُوسَى} est celui qui revient. {ar|قَوْمِهِ} est introduit par la préposition {ar|إِلَى} : le verbe reste intransitif."
+    },
+    {
+      "id": "sarf-2.r10.grammar-5#5",
+      "type": "sort",
+      "categories": [ { "fr": "intransitif" }, { "fr": "transitif" } ],
+      "cards": [
+        { "ar": "فَرَجَعْنَاكَ إِلَى أُمِّكَ.", "category": 1 },
+        { "ar": "وَلَمَّا رَجَعَ مُوسَى إِلَى قَوْمِهِ.", "category": 0 },
+        { "ar": "قُلْ جَاءَ الْحَقُّ.", "category": 0 },
+        { "ar": "ضَرَبَ زَيْدٌ يَاسِرًا.", "category": 1 }
+      ],
+      "instruction": "Le verbe de cette phrase est-il intransitif ou transitif ?",
+      "instructionAr": "أَفِعْلُ هٰذِهِ الْجُمْلَةِ لَازِمٌ أَمْ مُتَعَدٍّ؟",
+      "explain": "{ar|رَجَعَ} est transitif quand il a un complément d'objet ({ar|كَ}) et intransitif quand le sujet suffit. {ar|جَاءَ الْحَقُّ} : le sujet suffit. {ar|ضَرَبَ} est transitif."
+    },
+    {
+      "id": "sarf-2.r10.grammar-5#6",
+      "type": "mcq",
+      "mode": "ar-fr",
+      "item": "w:rajaa",
+      "distractors": ["w:jaa", "w:dhahaba"]
+    },
+    {
+      "id": "sarf-2.r10.grammar-5#7",
+      "type": "order",
+      "fr": "Et lorsque Musa (Moïse) retourna à son peuple.",
+      "answers": [["وَلَمَّا", "رَجَعَ", "مُوسَى", "إِلَى", "قَوْمِهِ"]],
+      "explain": "La conjonction {ar|وَلَمَّا}, le verbe, son sujet, puis la préposition et son nom. (Traduction : le-coran.com.)"
+    },
+    {
+      "id": "sarf-2.r10.grammar-5#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "Zayd est revenu à la maison.",
+      "answers": ["رَجَعَ زَيْدٌ إِلَى الْبَيْتِ.", "زَيْدٌ رَجَعَ إِلَى الْبَيْتِ."],
+      "explain": "{ar|رَجَعَ} est ici intransitif : {ar|إِلَى} amène {ar|الْبَيْتِ}.",
+      "instruction": "Écris la phrase avec {ar|رَجَعَ}.",
+      "instructionAr": "اُكْتُبِ الْجُمْلَةَ بِالْفِعْلِ رَجَعَ."
+    }
+  ]
+}
