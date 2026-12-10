@@ -74,14 +74,14 @@ class MainActivity : ComponentActivity() {
 }
 
 @Serializable
-private data object MainRoute
+internal data object MainRoute
 
 @Serializable
-private data class ActivityRoute(val activityId: String)
+internal data class ActivityRoute(val activityId: String)
 
 /** Séance de révision : [kind] « vocabulaire » (avec un [filter] facultatif) ou « grammaire » (avec un [topicId] facultatif). */
 @Serializable
-private data class ReviewRoute(val kind: String, val topicId: String? = null, val filter: String? = null)
+internal data class ReviewRoute(val kind: String, val topicId: String? = null, val filter: String? = null)
 
 @Composable
 private fun AppNavHost() {
