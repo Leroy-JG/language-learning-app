@@ -1,0 +1,97 @@
+{
+  "id": "sarf-2.r11.practice-3",
+  "type": "grammar",
+  "title": "Le verbe avec « je » et avec « elle »",
+  "icon": "pointing",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r11.practice-3#1",
+      "type": "question",
+      "prompt": { "fr": "Que devient l'alif de {ar|دَعَا} devant {ar|تُ} (« j'ai invoqué ») ?" },
+      "choices": [
+        { "fr": "il redevient {ar|وْ} : {ar|دَعَوْتُ}" },
+        { "fr": "il tombe : {ar|دَعْتُ}" },
+        { "fr": "il devient {ar|يْ} : {ar|دَعَيْتُ}" }
+      ],
+      "answer": 0,
+      "explain": "La racine de {ar|دَعَا} est {ar|د} {ar|ع} {ar|و} : le {ar|و} réapparaît devant {ar|تُ}."
+    },
+    {
+      "id": "sarf-2.r11.practice-3#2",
+      "type": "fill_gap",
+      "sentence": "الْبِنْتُ {0} أُمَّهَا.",
+      "fr": "La fille a appelé sa mère.",
+      "gaps": [ { "answers": ["دَعَتْ"] } ],
+      "options": ["دَعَتْ", "دَعَا", "دَعَوْتُ"],
+      "explain": "Le sujet est « la fille » (féminin) : {ar|دَعَا} deviendrait {ar|دَعَتْ}, avec l'alif qui tombe. {ar|دَعَوْتُ} serait « j'ai appelé »."
+    },
+    {
+      "id": "sarf-2.r11.practice-3#3",
+      "type": "fill_table",
+      "columns": ["الْمَاضِي", "أَنَا", "هِيَ"],
+      "rows": [
+        { "cells": [ { "given": "نَامَ" }, { "answers": ["نِمْتُ"] }, { "answers": ["نَامَتْ"] } ], "fr": "dormir" },
+        {
+          "cells": [ { "given": "دَعَا" }, { "answers": ["دَعَوْتُ"] }, { "answers": ["دَعَتْ"] } ],
+          "fr": "invoquer"
+        },
+        {
+          "cells": [ { "given": "مَشَى" }, { "answers": ["مَشَيْتُ"] }, { "answers": ["مَشَتْ"] } ],
+          "fr": "marcher"
+        },
+        {
+          "cells": [ { "given": "وَقَى" }, { "answers": ["وَقَيْتُ"] }, { "answers": ["وَقَتْ"] } ],
+          "fr": "protéger"
+        }
+      ],
+      "harakat": true,
+      "hint": "Écris chaque verbe avec « je » puis avec « elle ».",
+      "explain": "Avec « je » : {ar|نِمْتُ} (l'alif tombe), {ar|دَعَوْتُ}, {ar|مَشَيْتُ}, {ar|وَقَيْتُ} (la lettre de la racine revient). Avec « elle » : {ar|نَامَتْ} garde son alif, car le {ar|م} garde sa fatha : seul le {ar|تْ} final est sans voyelle. La lettre finale de {ar|دَعَا}, {ar|مَشَى}, {ar|وَقَى} tombe, car elle serait suivie du {ar|تْ}."
+    },
+    {
+      "id": "sarf-2.r11.practice-3#4",
+      "type": "true_false",
+      "statement": { "fr": "{ar|دَعَتْ} (« elle a invoqué ») garde l'alif de {ar|دَعَا}." },
+      "answer": false,
+      "explain": "Faux : l'alif final tombe devant le {ar|تْ} du féminin."
+    },
+    {
+      "id": "sarf-2.r11.practice-3#5",
+      "type": "typing",
+      "ask": "gap",
+      "sentence": "أَنَا {0} أَخِي.",
+      "answers": ["دَعَوْتُ"],
+      "fr": "J'ai appelé mon frère.",
+      "harakat": true,
+      "explain": "{ar|دَعَا} + {ar|تُ} : l'alif redevient {ar|وْ}.",
+      "instruction": "Écris la phrase avec {ar|دَعَا}.",
+      "instructionAr": "اُكْتُبِ الْجُمْلَةَ بِالْفِعْلِ دَعَا."
+    },
+    {
+      "id": "sarf-2.r11.practice-3#6",
+      "type": "question",
+      "prompt": { "fr": "Comment dit-on « j'ai marché » ?" },
+      "choices": [ { "ar": "مَشَيْتُ" }, { "ar": "مَشَتْ" }, { "ar": "مَشَوْتُ" } ],
+      "answer": 0,
+      "explain": "La racine de {ar|مَشَى} est {ar|م} {ar|ش} {ar|ي} : devant {ar|تُ}, le {ar|ي} revient. {ar|مَشَتْ} est « elle a marché »."
+    },
+    {
+      "id": "sarf-2.r11.practice-3#7",
+      "type": "true_false",
+      "statement": { "fr": "On peut écrire {ar|مَشَوْتُ} pour dire « j'ai marché »." },
+      "answer": false,
+      "explain": "Faux : la racine de {ar|مَشَى} finit par un {ar|ي}, pas par un {ar|و} : c'est {ar|مَشَيْتُ}."
+    },
+    {
+      "id": "sarf-2.r11.practice-3#8",
+      "type": "typing",
+      "ask": "fr",
+      "fr": "J'ai retenu la leçon.",
+      "answers": ["وَعَيْتُ الدَّرْسَ.", "أَنَا وَعَيْتُ الدَّرْسَ."],
+      "explain": "{ar|وَعَى} + {ar|تُ} : le {ar|ي} de la racine revient.",
+      "instruction": "Écris la phrase avec {ar|وَعَى}.",
+      "instructionAr": "اُكْتُبِ الْجُمْلَةَ بِالْفِعْلِ وَعَى."
+    }
+  ]
+}

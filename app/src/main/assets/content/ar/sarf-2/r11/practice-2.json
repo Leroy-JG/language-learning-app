@@ -1,0 +1,81 @@
+{
+  "id": "sarf-2.r11.practice-2",
+  "type": "grammar",
+  "title": "Quelle sorte de verbe défectueux ?",
+  "icon": "pointing",
+  "keepHarakat": true,
+  "screens": [
+    {
+      "id": "sarf-2.r11.practice-2#1",
+      "type": "sort",
+      "categories": [ { "ar": "الْمِثَالُ" }, { "ar": "الْأَجْوَفُ" }, { "ar": "النَّاقِصُ" } ],
+      "cards": [
+        { "ar": "وَجَدَ", "category": 0 },
+        { "ar": "قَالَ", "category": 1 },
+        { "ar": "مَشَى", "category": 2 },
+        { "ar": "وَقَفَ", "category": 0 },
+        { "ar": "قَامَ", "category": 1 },
+        { "ar": "رَمَى", "category": 2 },
+        { "ar": "بَدَا", "category": 2 },
+        { "ar": "بَاعَ", "category": 1 }
+      ],
+      "explain": "{ar|وَجَدَ} et {ar|وَقَفَ} : le {ar|و} est la 1ʳᵉ lettre. {ar|قَالَ}, {ar|قَامَ} et {ar|بَاعَ} : la lettre défectueuse est la 2ᵉ, cachée derrière l'alif. {ar|مَشَى}, {ar|رَمَى} et {ar|بَدَا} : elle est la dernière."
+    },
+    {
+      "id": "sarf-2.r11.practice-2#2",
+      "type": "question",
+      "prompt": { "fr": "Lequel de ces verbes est un lafīf séparé ?" },
+      "choices": [ { "ar": "وَقَى" }, { "ar": "نَوَى" }, { "ar": "دَعَا" } ],
+      "answer": 0,
+      "explain": "{ar|وَقَى} : {ar|و} {ar|ق} {ar|ي}, deux lettres défectueuses séparées par le {ar|ق}. {ar|نَوَى} est un lafīf joint ; {ar|دَعَا} n'a qu'une lettre défectueuse."
+    },
+    {
+      "id": "sarf-2.r11.practice-2#3",
+      "type": "spot",
+      "instruction": "Touche le verbe incomplet.",
+      "instructionAr": "عَيِّنِ الْفِعْلَ النَّاقِصَ.",
+      "words": ["جَلَسَ", "زَيْدٌ", "وَمَشَى", "يَاسِرٌ"],
+      "answers": [2],
+      "fr": "Zayd s'est assis et Yāsir a marché.",
+      "explain": "{ar|مَشَى} a sa lettre défectueuse à la fin ({ar|م} {ar|ش} {ar|ي}) : c'est un verbe incomplet. {ar|جَلَسَ} est un verbe sain."
+    },
+    {
+      "id": "sarf-2.r11.practice-2#4",
+      "type": "true_false",
+      "statement": { "fr": "Un verbe qui a deux lettres défectueuses est un lafīf." },
+      "answer": true,
+      "explain": "Oui : c'est la définition du lafīf, qu'il soit joint (côte à côte) ou séparé (une lettre ordinaire au milieu)."
+    },
+    {
+      "id": "sarf-2.r11.practice-2#5",
+      "type": "fill_gap",
+      "sentence": "{0} هُوَ الَّذِي عَيْنُ الْفِعْلِ حَرْفُ عِلَّةٍ.",
+      "fr": "Le verbe creux est celui dont la 2ᵉ lettre est une lettre défectueuse.",
+      "gaps": [ { "answers": ["الْأَجْوَفُ"] } ],
+      "options": ["الْأَجْوَفُ", "الْمِثَالُ", "النَّاقِصُ"],
+      "explain": "La définition parle de la 2ᵉ lettre ({ar|عَيْنُ الْفِعْلِ}) : c'est le verbe creux."
+    },
+    {
+      "id": "sarf-2.r11.practice-2#6",
+      "type": "match",
+      "mode": "ar-fr",
+      "items": ["w:lafif-maqrun", "w:lafif-mafruq", "w:mithal-fil", "w:ajwaf", "w:naqis"]
+    },
+    {
+      "id": "sarf-2.r11.practice-2#7",
+      "type": "question",
+      "prompt": { "fr": "Dans {ar|يَئِسَ}, quelle lettre en fait un verbe défectueux ?" },
+      "choices": [ { "fr": "le {ar|ي} du début" }, { "fr": "la hamza du milieu" }, { "fr": "le {ar|س} de la fin" } ],
+      "answer": 0,
+      "explain": "Le {ar|ي} est une lettre défectueuse, en 1ʳᵉ place : c'est un verbe mithāl. La hamza et le {ar|س} ne sont pas des lettres défectueuses."
+    },
+    {
+      "id": "sarf-2.r11.practice-2#8",
+      "type": "mcq",
+      "mode": "fr-ar",
+      "item": "w:wafa",
+      "distractors": ["w:lawa", "w:nawa-intend"]
+    },
+    { "id": "sarf-2.r11.practice-2#9", "type": "typing", "ask": "fr", "item": "w:lawa" }
+  ]
+}
