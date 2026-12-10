@@ -92,6 +92,7 @@ import io.github.leroyjg.arabe.content.Course
 import io.github.leroyjg.arabe.content.DialogueScreen
 import io.github.leroyjg.arabe.content.Exercise
 import io.github.leroyjg.arabe.content.Immersion
+import io.github.leroyjg.arabe.content.InstructionSetting
 import io.github.leroyjg.arabe.content.PresentScreen
 import io.github.leroyjg.arabe.content.Screen
 import io.github.leroyjg.arabe.content.TipScreen
@@ -235,8 +236,14 @@ fun ReviewSessionScreen(kind: String, topicId: String?, filter: String?, onClose
                 }
             }
             // Une révision de grammaire porte sur un seul point : elle suit le palier d'immersion de son chapitre.
-            // Une séance de vocabulaire mélange plusieurs chapitres : seul le réglage compte.
+            // Une séance de vocabulaire mélange plusieurs chapitres : chaque exercice suit le palier du chapitre
+            // où son mot est présenté (voir Player).
             val settings by container.settings.state.collectAsStateWithLifecycle()
+            val wordLevels = remember(exercises) {
+                exercises.associate { it.screen.id to Immersion.levelOfItem(course, it.cardKey) }
+            }
+            val vocabularyLevel: (Screen) -> Int = { screen -> wordLevels[screen.id] ?: Immersion.MIN }
+            val immersionOf = vocabularyLevel.takeIf { sessionKind !is SessionKind.GrammarReview }
             val immersion = (sessionKind as? SessionKind.GrammarReview)
                 ?.let { course.chapter(it.topic.chapterId)?.file?.immersion } ?: 0
             CompositionLocalProvider(
@@ -245,7 +252,7 @@ fun ReviewSessionScreen(kind: String, topicId: String?, filter: String?, onClose
                 LocalWordsInArabic provides Immersion.wordsInArabic(immersion, settings.instructionSetting),
                 LocalExplanationOnDemand provides Immersion.explanationOnDemand(immersion, settings.instructionSetting),
             ) {
-                Player(vm, Playback(course, container.audio), onClose)
+                Player(vm, Playback(course, container.audio), onClose, immersionOf, settings.instructionSetting)
             }
         }
     }
@@ -300,9 +307,19 @@ private fun NothingToReview(onClose: () -> Unit) {
     }
 }
 
-/** Le lecteur commun aux leçons et aux révisions. */
+/**
+ * Le lecteur commun aux leçons et aux révisions. [immersionOf] donne, écran par écran, le palier d'immersion à
+ * appliquer (séance de vocabulaire : celui du chapitre de chaque mot) ; sans lui, les réglages fournis par
+ * l'appelant valent pour toute la séance.
+ */
 @Composable
-private fun Player(vm: PlayerViewModel, playback: Playback, onClose: () -> Unit) {
+private fun Player(
+    vm: PlayerViewModel,
+    playback: Playback,
+    onClose: () -> Unit,
+    immersionOf: ((Screen) -> Int)? = null,
+    instructionSetting: InstructionSetting = InstructionSetting.AUTO,
+) {
     val audio = playback.audio
     DisposableEffect(Unit) { onDispose { audio.stop() } }
 
@@ -333,6 +350,8 @@ private fun Player(vm: PlayerViewModel, playback: Playback, onClose: () -> Unit)
         )
     }
 
+    val level = vm.screen?.let { screen -> immersionOf?.invoke(screen) }
+    ImmersionLocals(level, instructionSetting) {
     // Le haut et les côtés ici ; le bas est géré par la zone des boutons (clavier compris).
     Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))) {
         PlayerTopBar(progress = vm.progress, combo = vm.combo, onClose = { confirmQuit = true })
@@ -357,7 +376,24 @@ private fun Player(vm: PlayerViewModel, playback: Playback, onClose: () -> Unit)
         }
         BottomArea(vm, playback)
     }
+    }
     NoVoiceWarning(audio.speechStatus)
+}
+
+/** Applique un palier d'immersion à son contenu ([level] nul : on garde ceux qui sont déjà en place). */
+@Composable
+private fun ImmersionLocals(level: Int?, setting: InstructionSetting, content: @Composable () -> Unit) {
+    if (level == null) {
+        content()
+        return
+    }
+    CompositionLocalProvider(
+        LocalInstructionStyle provides Immersion.styleFor(level, setting),
+        LocalRulesInArabic provides Immersion.rulesInArabic(level, setting),
+        LocalWordsInArabic provides Immersion.wordsInArabic(level, setting),
+        LocalExplanationOnDemand provides Immersion.explanationOnDemand(level, setting),
+        content = content,
+    )
 }
 
 @Composable

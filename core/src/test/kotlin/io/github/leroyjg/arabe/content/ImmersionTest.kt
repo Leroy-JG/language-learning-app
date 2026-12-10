@@ -165,4 +165,15 @@ class ImmersionTest {
         assertTrue(levels.all { it in Immersion.MIN..Immersion.MAX })
         assertTrue(levels.any { it > 0 }, "au moins un chapitre est en immersion")
     }
+
+    @Test
+    fun `un mot de révision suit le palier du chapitre où il est présenté`() {
+        val course = TestContent.course
+        for (chapter in course.chapters) {
+            val item = chapter.items.firstOrNull() ?: continue
+            if (course.chapterOfItem(item.id) != chapter) continue
+            assertEquals(chapter.file.immersion.coerceIn(Immersion.MIN, Immersion.MAX), Immersion.levelOfItem(course, item.id), item.id)
+        }
+        assertEquals(0, Immersion.levelOfItem(course, "w:inconnu-de-test"))
+    }
 }

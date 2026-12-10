@@ -78,6 +78,7 @@ import io.github.leroyjg.arabe.content.Immersion
 import io.github.leroyjg.arabe.content.InstructionStyle
 import io.github.leroyjg.arabe.content.Level
 import io.github.leroyjg.arabe.content.isGraded
+import io.github.leroyjg.arabe.engine.ActivityStats
 import io.github.leroyjg.arabe.engine.CourseProgress
 import io.github.leroyjg.arabe.engine.TimeEstimate
 import io.github.leroyjg.arabe.ui.IconImages
@@ -90,6 +91,7 @@ import io.github.leroyjg.arabe.ui.text.ArabicText
 import io.github.leroyjg.arabe.ui.text.RichText
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 import io.github.leroyjg.arabe.ui.theme.Brand
+import java.time.LocalDate
 
 private fun levelOf(course: Course, activity: Activity?): Level? =
     activity?.let { a -> course.chapter(a.chapterId)?.let { course.levelOf(it) } }
@@ -111,6 +113,11 @@ fun LearnScreen(onOpenActivity: (String) -> Unit) {
             }
             val course = ready.course
             val progress = remember(course, done) { CourseProgress(course, done) }
+            // Régularité : série de jours, objectif du jour (calculés à partir de l'historique daté).
+            val entries by container.progress.dayEntries.collectAsStateWithLifecycle(initialValue = null)
+            val settings by container.settings.state.collectAsStateWithLifecycle()
+            val stats = remember(entries) { entries?.let { ActivityStats(it, LocalDate.now()) } }
+            var showStats by rememberSaveable { mutableStateOf(false) }
             // Le tome choisi à la main est retenu d'un lancement de l'app à l'autre.
             var chosenLevel by rememberSaveable { mutableStateOf(container.settings.current.chosenLevel) }
             val level = course.levels.firstOrNull { it.id == chosenLevel }
@@ -143,6 +150,9 @@ fun LearnScreen(onOpenActivity: (String) -> Unit) {
                     level = level,
                     fraction = progress.fraction(level),
                     validated = validated,
+                    stats = stats,
+                    goal = settings.dailyGoal,
+                    onOpenStats = { showStats = true },
                     onChoose = { id ->
                         chosenLevel = id
                         container.settings.update { s -> s.copy(chosenLevel = id) }
@@ -171,6 +181,9 @@ fun LearnScreen(onOpenActivity: (String) -> Unit) {
                     }
                 }
             }
+            if (showStats && stats != null) {
+                StatsDialog(stats, settings.dailyGoal, onDismiss = { showStats = false })
+            }
         }
     }
 }
@@ -178,7 +191,16 @@ fun LearnScreen(onOpenActivity: (String) -> Unit) {
 // ---------------------------------------------------------------- en-tête
 
 @Composable
-private fun LevelHeader(course: Course, level: Level, fraction: Float, validated: Boolean, onChoose: (String) -> Unit) {
+private fun LevelHeader(
+    course: Course,
+    level: Level,
+    fraction: Float,
+    validated: Boolean,
+    stats: ActivityStats?,
+    goal: Int,
+    onOpenStats: () -> Unit,
+    onChoose: (String) -> Unit,
+) {
     var menu by remember { mutableStateOf(false) }
     Column(
         Modifier.fillMaxWidth()
@@ -186,50 +208,56 @@ private fun LevelHeader(course: Course, level: Level, fraction: Float, validated
             .statusBarsPadding()
             .padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 14.dp),
     ) {
-        Box {
-            val scheme = MaterialTheme.colorScheme
-            val pill = RoundedCornerShape(50)
-            Row(
-                Modifier.clip(pill)
-                    .background(scheme.primary.copy(alpha = 0.09f))
-                    .border(1.dp, scheme.primary.copy(alpha = 0.28f), pill)
-                    .clickable { menu = true }
-                    .padding(start = 6.dp, end = 10.dp, top = 6.dp, bottom = 6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                LevelBadge()
-                RichText(level.file.title, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
-                Icon(
-                    Icons.Filled.KeyboardArrowDown,
-                    contentDescription = stringResource(R.string.level_choose),
-                    tint = scheme.primary,
-                    modifier = Modifier.size(22.dp),
-                )
-            }
-            DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                course.levels.forEach { l ->
-                    DropdownMenuItem(
-                        leadingIcon = { LevelBadge() },
-                        text = {
-                            Column {
-                                RichText(l.file.title, style = MaterialTheme.typography.titleMedium)
-                                if (l.chapters.isEmpty()) {
-                                    Text(
-                                        stringResource(R.string.level_soon),
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    )
-                                }
-                            }
-                        },
-                        onClick = {
-                            menu = false
-                            onChoose(l.id)
-                        },
-                        trailingIcon = { if (l.id == level.id) Icon(Icons.Filled.Check, contentDescription = null) },
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.weight(1f, fill = false)) {
+                val scheme = MaterialTheme.colorScheme
+                val pill = RoundedCornerShape(50)
+                Row(
+                    Modifier.clip(pill)
+                        .background(scheme.primary.copy(alpha = 0.09f))
+                        .border(1.dp, scheme.primary.copy(alpha = 0.28f), pill)
+                        .clickable { menu = true }
+                        .padding(start = 6.dp, end = 10.dp, top = 6.dp, bottom = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    LevelBadge()
+                    RichText(level.file.title, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
+                    Icon(
+                        Icons.Filled.KeyboardArrowDown,
+                        contentDescription = stringResource(R.string.level_choose),
+                        tint = scheme.primary,
+                        modifier = Modifier.size(22.dp),
                     )
                 }
+                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                    course.levels.forEach { l ->
+                        DropdownMenuItem(
+                            leadingIcon = { LevelBadge() },
+                            text = {
+                                Column {
+                                    RichText(l.file.title, style = MaterialTheme.typography.titleMedium)
+                                    if (l.chapters.isEmpty()) {
+                                        Text(
+                                            stringResource(R.string.level_soon),
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        )
+                                    }
+                                }
+                            },
+                            onClick = {
+                                menu = false
+                                onChoose(l.id)
+                            },
+                            trailingIcon = { if (l.id == level.id) Icon(Icons.Filled.Check, contentDescription = null) },
+                        )
+                    }
+                }
+            }
+            if (stats != null) {
+                Spacer(Modifier.width(8.dp))
+                StreakChip(stats, goal, onClick = onOpenStats)
             }
         }
         if (validated) {

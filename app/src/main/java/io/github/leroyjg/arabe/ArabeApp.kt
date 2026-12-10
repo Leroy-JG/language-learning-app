@@ -12,6 +12,7 @@ import io.github.leroyjg.arabe.data.ProgressRepository
 import io.github.leroyjg.arabe.data.ReviewDatabase
 import io.github.leroyjg.arabe.data.ReviewRepository
 import io.github.leroyjg.arabe.data.SettingsRepository
+import io.github.leroyjg.arabe.reminder.DailyReminder
 
 class ArabeApp : Application() {
     lateinit var container: AppContainer
@@ -20,6 +21,9 @@ class ArabeApp : Application() {
     override fun onCreate() {
         super.onCreate()
         container = AppContainer(this)
+        // Rappel quotidien : le canal de notification, et l'alarme reprogrammée à chaque lancement.
+        DailyReminder.createChannel(this)
+        container.settings.current.let { DailyReminder.sync(this, it.reminderEnabled, it.reminderHour) }
     }
 }
 

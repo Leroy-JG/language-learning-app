@@ -80,6 +80,14 @@ object Immersion {
         InstructionSetting.AUTO -> level >= WORDS_IN_ARABIC_FROM
     }
 
+    /**
+     * Palier du chapitre où un mot (ou une phrase) est présenté. Une séance de vocabulaire mélange des mots de
+     * plusieurs chapitres : chaque exercice y suit le palier du chapitre d'origine de son mot (0 si le mot est
+     * inconnu).
+     */
+    fun levelOfItem(course: Course, itemId: String): Int =
+        (course.chapterOfItem(itemId)?.file?.immersion ?: MIN).coerceIn(MIN, MAX)
+
     /** L'explication d'une correction s'ouvre-t-elle sur un bouton « Pourquoi ? » (au lieu d'être affichée d'office) ? */
     fun explanationOnDemand(level: Int, setting: InstructionSetting): Boolean = when (setting) {
         InstructionSetting.FRENCH -> false

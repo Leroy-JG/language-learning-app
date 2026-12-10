@@ -51,10 +51,31 @@ jobs:
           SIGNING_PASSPHRASE: ${{ secrets.SIGNING_PASSPHRASE }}
         run: ./gradlew :app:testReleaseUnitTest :app:assembleRelease -PversionCode=${{ github.run_number }}
 
+      # Garde-fou pour la progression : le schéma de chaque base (app/schemas, exporté par Room à chaque build) est
+      # versionné. S'il change sans être commité, c'est qu'une entité a été modifiée : il faut alors augmenter la
+      # version de la base, écrire une migration et commiter le nouveau schéma (docs/migrations.md). Le schéma
+      # nouveau est affiché dans le journal pour pouvoir le récupérer.
+      - name: Schémas des bases de données
+        run: |
+          changes=$(git status --porcelain --untracked-files=all -- app/schemas)
+          if [ -z "$changes" ]; then echo "Schémas inchangés."; exit 0; fi
+          echo "$changes"
+          for f in $(echo "$changes" | awk '{print $2}'); do
+            [ -f "$f" ] || continue
+            echo "===== debut $f"
+            cat "$f"
+            echo
+            echo "===== fin $f"
+          done
+          if [ -n "$(git ls-files app/schemas)" ]; then
+            echo "::error::Le schéma d'une base de données a changé : augmenter sa version, écrire une migration et commiter app/schemas (voir docs/migrations.md)."
+            exit 1
+          fi
+          echo "::warning::Schémas pas encore versionnés : les commiter dans app/schemas."
+
       - name: Préparer l'APK
         run: cp app/build/outputs/apk/release/app-release.apk loura.apk
 
-      # Schéma de la base de progression (versionné ensuite dans app/schemas pour tester les migrations).
       # Les copies en artefacts ne doivent pas empêcher la publication de la version : le quota de stockage
       # d'artefacts de GitHub peut être plein (« Artifact storage quota has been hit »).
       - uses: actions/upload-artifact@v4

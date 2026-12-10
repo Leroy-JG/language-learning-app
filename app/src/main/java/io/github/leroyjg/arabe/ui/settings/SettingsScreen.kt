@@ -2,6 +2,8 @@
 
 package io.github.leroyjg.arabe.ui.settings
 
+import android.Manifest
+import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -54,6 +56,8 @@ import io.github.leroyjg.arabe.content.InstructionSetting
 import io.github.leroyjg.arabe.data.BackupFile
 import io.github.leroyjg.arabe.data.Settings
 import io.github.leroyjg.arabe.data.ThemeMode
+import io.github.leroyjg.arabe.engine.ActivityStats
+import io.github.leroyjg.arabe.reminder.DailyReminder
 import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.text.ArabicText
 import io.github.leroyjg.arabe.ui.theme.AppTheme
@@ -79,6 +83,20 @@ fun SettingsScreen() {
     val msgImported = stringResource(R.string.settings_imported)
     val msgImportInvalid = stringResource(R.string.settings_import_invalid)
     val msgReset = stringResource(R.string.settings_reset_done)
+    val msgReminderDenied = stringResource(R.string.settings_reminder_denied)
+
+    // Rappel quotidien : Android 13 et plus demandent d'abord l'autorisation d'afficher des notifications.
+    fun setReminder(enabled: Boolean, hour: Int = repo.current.reminderHour) {
+        repo.update { it.copy(reminderEnabled = enabled, reminderHour = hour) }
+        DailyReminder.sync(context, enabled, hour)
+    }
+    val notificationPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) {
+            setReminder(true)
+        } else {
+            scope.launch { snackbar.showSnackbar(msgReminderDenied) }
+        }
+    }
 
     val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         if (uri != null) {
@@ -213,6 +231,41 @@ fun SettingsScreen() {
                         labels = Settings.REVIEW_SIZES.map { stringResource(R.string.settings_review_size_value, it) },
                         selected = settings.reviewSize,
                     ) { v -> repo.update { it.copy(reviewSize = v) } }
+                }
+
+                Section(stringResource(R.string.settings_section_goal)) {
+                    ChoiceRow(
+                        title = stringResource(R.string.settings_goal),
+                        options = ActivityStats.GOALS,
+                        labels = ActivityStats.GOALS.map { stringResource(R.string.settings_goal_value, it) },
+                        selected = settings.dailyGoal,
+                    ) { v -> repo.update { it.copy(dailyGoal = v) } }
+                    Text(
+                        stringResource(R.string.settings_goal_hint),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 6.dp),
+                    )
+                    SwitchRow(
+                        stringResource(R.string.settings_reminder),
+                        stringResource(R.string.settings_reminder_hint),
+                        settings.reminderEnabled,
+                    ) { v ->
+                        when {
+                            !v -> setReminder(false)
+                            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !DailyReminder.canNotify(context) ->
+                                notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                            else -> setReminder(true)
+                        }
+                    }
+                    if (settings.reminderEnabled) {
+                        ChoiceRow(
+                            title = stringResource(R.string.settings_reminder_hour),
+                            options = Settings.REMINDER_HOURS,
+                            labels = Settings.REMINDER_HOURS.map { stringResource(R.string.settings_reminder_hour_value, it) },
+                            selected = settings.reminderHour,
+                        ) { v -> setReminder(true, v) }
+                    }
                 }
 
                 Section(stringResource(R.string.settings_section_appearance)) {

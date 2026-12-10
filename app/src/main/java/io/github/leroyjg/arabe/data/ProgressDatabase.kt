@@ -12,6 +12,8 @@ import androidx.room.Query
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.Transaction
+import io.github.leroyjg.arabe.engine.ActivityStats
+import io.github.leroyjg.arabe.engine.DayEntry
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -38,6 +40,12 @@ data class ActivityResultEntity(
     val passed: Boolean,
 )
 
+/** Date et XP d'une activité terminée (statistiques : série de jours, objectif du jour, calendrier). */
+data class DayEntryRow(
+    @ColumnInfo(name = "local_date") val localDate: String,
+    val xp: Int,
+)
+
 /** Première réussite et meilleur score d'une activité. */
 data class CompletionRow(
     @ColumnInfo(name = "activity_id") val activityId: String,
@@ -58,6 +66,12 @@ abstract class ProgressDao {
             "FROM activity_result WHERE passed = 1 GROUP BY activity_id",
     )
     abstract suspend fun completions(): List<CompletionRow>
+
+    @Query("SELECT local_date, xp FROM activity_result")
+    abstract fun dayEntries(): Flow<List<DayEntryRow>>
+
+    @Query("SELECT local_date, xp FROM activity_result")
+    abstract suspend fun dayEntriesNow(): List<DayEntryRow>
 
     @Query("SELECT * FROM activity_result ORDER BY id")
     abstract suspend fun all(): List<ActivityResultEntity>
@@ -98,6 +112,13 @@ class ProgressRepository(val dao: ProgressDao) {
 
     /** Ids des activités terminées (réussies au moins une fois). */
     val completed: Flow<Set<String>> = dao.completedActivityIds().map { it.toSet() }
+
+    /** L'historique daté, pour les statistiques (série de jours, objectif du jour, calendrier). */
+    val dayEntries: Flow<List<DayEntry>> = dao.dayEntries().map { rows -> rows.map { DayEntry(it.localDate, it.xp) } }
+
+    /** Les statistiques telles qu'elles sont maintenant (rappel quotidien). */
+    suspend fun statsNow(): ActivityStats =
+        ActivityStats(dao.dayEntriesNow().map { DayEntry(it.localDate, it.xp) }, LocalDate.now())
 
     fun record(
         activityId: String,
