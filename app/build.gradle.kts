@@ -95,8 +95,29 @@ dependencies {
     testImplementation(platform(libs.junit.bom))
     testImplementation(libs.junit.jupiter)
     testRuntimeOnly(libs.junit.platform.launcher)
+
+    // Captures d'écran de l'app (Robolectric + Roborazzi, tests JUnit 4) : voir CapturesTest.
+    testImplementation(libs.junit4)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.roborazzi)
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    testRuntimeOnly(libs.junit.vintage.engine)
 }
+
+// Les captures d'écran (lentes : elles lancent l'app entière) ne tournent qu'avec -Pcaptures=true.
+val captures = providers.gradleProperty("captures").map { it == "true" }.getOrElse(false)
 
 tasks.withType<Test>().configureEach {
     useJUnitPlatform()
+    testLogging {
+        events("failed")
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+    }
+    if (captures) {
+        systemProperty("roborazzi.test.record", "true")
+        maxHeapSize = "3g"
+    } else {
+        exclude("**/CapturesTest*")
+    }
 }

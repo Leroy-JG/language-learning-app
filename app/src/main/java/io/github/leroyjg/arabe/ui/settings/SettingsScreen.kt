@@ -54,6 +54,7 @@ import io.github.leroyjg.arabe.BuildConfig
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.content.InstructionSetting
 import io.github.leroyjg.arabe.data.BackupFile
+import io.github.leroyjg.arabe.data.ContentState
 import io.github.leroyjg.arabe.data.Settings
 import io.github.leroyjg.arabe.data.ThemeMode
 import io.github.leroyjg.arabe.engine.ActivityStats
@@ -75,6 +76,7 @@ fun SettingsScreen() {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val snackbar = remember { SnackbarHostState() }
+    val contentState by container.content.state.collectAsStateWithLifecycle()
     var pendingImport by remember { mutableStateOf<BackupFile?>(null) }
     var confirmReset by rememberSaveable { mutableStateOf(false) }
 
@@ -298,6 +300,12 @@ fun SettingsScreen() {
                 Section(stringResource(R.string.settings_section_about)) {
                     InfoRow(stringResource(R.string.app_name), stringResource(R.string.settings_version, BuildConfig.VERSION_NAME))
                     InfoRow(stringResource(R.string.settings_about_content), stringResource(R.string.settings_about_content_text))
+                    (contentState as? ContentState.Ready)?.let { ready ->
+                        InfoRow(
+                            stringResource(R.string.settings_about_load),
+                            stringResource(R.string.settings_about_load_text, ready.loadMillis / 1000.0),
+                        )
+                    }
                     InfoRow(stringResource(R.string.settings_about_offline), stringResource(R.string.settings_about_offline_text))
                     InfoRow(stringResource(R.string.settings_about_credits), stringResource(R.string.settings_about_credits_text))
                 }

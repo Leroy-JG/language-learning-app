@@ -80,11 +80,24 @@ Demandée par l'utilisateur : passer en revue toute l'app (contenu des quatre to
    - Générer les MP3 avec edge-tts (voix de `course.json`) dans `app/src/main/assets/audio/ar/`.
    - Produire une page d'écoute HTML pour que l'utilisateur valide chaque audio.
    - Contrainte : `speech.platform.bing.com` est bloqué dans l'environnement cloud. Générer l'audio dans un workflow GitHub Actions, ou demander à l'utilisateur d'autoriser ce domaine.
-4. **Sécurité de la progression :**
-   - Versionner les schémas Room. La CI les publie déjà en artefact `schemas-0.1.<n>` : les copier dans `app/schemas/`.
-   - Ajouter des tests de migration avant toute évolution de `ProgressDatabase` ou de `ReviewDatabase`. Les deux sont en version 1.
-5. **Statistiques et série de jours :**
-   - Calculer la série à partir de l'historique daté (robuste aux fuseaux horaires).
-   - Ajouter un objectif quotidien et un calendrier d'activité.
-6. **Rappel quotidien local** : une notification sans Internet, réglable dans les Paramètres.
-7. **Tests d'interface** : captures d'écran avec Robolectric et Roborazzi.
+   - **En attente d'une décision de l'utilisateur (décembre)** : le manifeste compte 25 975 audios (environ 250 Mo
+     de MP3, l'APK deviendrait énorme) ; edge-tts passe par un service en ligne de Microsoft non prévu pour cet
+     usage. Pistes : l'audio des seuls mots présentés (3 258, environ 30 Mo) ou garder la voix du téléphone.
+4. **Sécurité de la progression : fait (décembre).** Les schémas Room sont versionnés dans `app/schemas/` ; l'étape
+   « Schémas des bases de données » de la CI bloque la publication si un schéma change sans migration ; procédure
+   dans `docs/migrations.md`. Les tests de migration s'écriront avec la première migration (aucune pour l'instant).
+5. **Statistiques et série de jours : fait (décembre).** `engine/ActivityStats.kt` (série jusqu'à aujourd'hui ou
+   hier, meilleure série, jours d'étude, XP du jour), pastille 🔥 avec l'anneau de l'objectif dans l'en-tête de
+   « Apprendre », fenêtre « Ma régularité » (calendrier des 12 dernières semaines), objectif du jour réglable
+   (50 à 300 XP).
+6. **Rappel quotidien local : fait (décembre).** Paramètres, « Objectif et rappel » : notification à l'heure choisie
+   (8 h à 21 h), seulement si rien n'a été fait dans la journée, sans Internet (`reminder/DailyReminder.kt`).
+7. **Captures d'écran automatiques : fait (décembre).** `app/src/test/.../CapturesTest.kt` (Robolectric et
+   Roborazzi) lance l'app entière avec un historique fictif ; la CI recopie les images dans son journal (étape
+   « Captures d'écran », sans jamais bloquer la publication).
+8. **Immersion du tome 4 : fait (décembre).** Réviser (vocabulaire) suit le palier du chapitre où chaque mot est
+   présenté (`Immersion.levelOfItem`) ; `tools/controle_lexique_consignes.py` vérifie qu'une consigne arabe
+   n'emploie que des mots déjà vus (lancé par la CI).
+9. **Vitesse de démarrage** : le cours entier (26 Mo de JSON, 3 050 fichiers) est relu à chaque lancement
+   (0,25 à 0,6 s sur un ordinateur, sans doute plusieurs fois plus sur un téléphone). La durée mesurée s'affiche
+   dans Paramètres, « À propos » : si elle dépasse 2 s, compacter le JSON à la compilation ou charger par tome.

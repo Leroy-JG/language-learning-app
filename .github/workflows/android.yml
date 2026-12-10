@@ -32,6 +32,9 @@ jobs:
       - name: Tests de la logique et validation du contenu
         run: ./gradlew -p core test validateContent
 
+      - name: Lexique des consignes arabes
+        run: python3 tools/controle_lexique_consignes.py --strict
+
       - name: Clé de signature
         env:
           SIGNING_PASSPHRASE: ${{ secrets.SIGNING_PASSPHRASE }}
@@ -105,3 +108,18 @@ jobs:
           gh release create "$TAG" loura.apk --target "$GITHUB_SHA" --title "Version 0.1.${{ github.run_number }}" --notes "$notes" $prerelease \
             || gh release upload "$TAG" loura.apk --clobber
           rm -f "$RUNNER_TEMP/release.keystore"
+
+      # Captures d'écran de l'app entière (Robolectric) pour vérifier l'interface sans téléphone. Elles ne
+      # bloquent jamais la publication ; les images sont recopiées dans le journal (en base64) pour être
+      # récupérées sans passer par les artefacts.
+      - name: Captures d'écran
+        continue-on-error: true
+        run: |
+          ./gradlew :app:testReleaseUnitTest --tests '*CapturesTest*' -Pcaptures=true -PversionCode=${{ github.run_number }} \
+            || echo "::warning::Captures d'écran en échec (voir ci-dessus)."
+          for f in app/build/captures/*.png; do
+            [ -f "$f" ] || continue
+            echo "===== debut $f"
+            base64 -w 120 "$f"
+            echo "===== fin $f"
+          done

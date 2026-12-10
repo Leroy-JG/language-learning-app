@@ -28,7 +28,8 @@ class AssetContentSource(private val assets: AssetManager, private val root: Str
 
 sealed interface ContentState {
     data object Loading : ContentState
-    class Ready(val course: Course, val index: CourseIndex) : ContentState
+    /** [loadMillis] : durée du chargement au démarrage (affichée dans Paramètres, « À propos »). */
+    class Ready(val course: Course, val index: CourseIndex, val loadMillis: Long = 0) : ContentState
     class Failed(val issues: List<ContentIssue>) : ContentState
 }
 
@@ -42,10 +43,15 @@ class ContentRepository(private val source: ContentSource, private val courseDir
     }
 
     private fun load(): ContentState = try {
+        val start = System.nanoTime()
         val result = ContentLoader(source).load(courseDir)
         val course = result.course
-        if (course != null && result.issues.isEmpty()) ContentState.Ready(course, CourseIndex(course))
-        else ContentState.Failed(result.issues)
+        if (course != null && result.issues.isEmpty()) {
+            val index = CourseIndex(course)
+            ContentState.Ready(course, index, (System.nanoTime() - start) / 1_000_000)
+        } else {
+            ContentState.Failed(result.issues)
+        }
     } catch (e: Exception) {
         ContentState.Failed(listOf(ContentIssue(courseDir, e.toString())))
     }
