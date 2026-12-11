@@ -101,3 +101,7 @@ Demandée par l'utilisateur : passer en revue toute l'app (contenu des quatre to
 9. **Vitesse de démarrage** : le cours entier (26 Mo de JSON, 3 050 fichiers) est relu à chaque lancement
    (0,25 à 0,6 s sur un ordinateur, sans doute plusieurs fois plus sur un téléphone). La durée mesurée s'affiche
    dans Paramètres, « À propos » : si elle dépasse 2 s, compacter le JSON à la compilation ou charger par tome.
+10. **Version iPhone (envisagée, pas commencée)** : Kotlin Multiplatform + Compose Multiplatform ; voir CLAUDE.md,
+    « Portage iOS envisagé ». Contraintes : compte développeur Apple (99 $ par an) pour installer l'app sur un
+    iPhone via TestFlight, compilation sur les machines Mac de GitHub Actions, essais sur un vrai iPhone par
+    l'utilisateur.
