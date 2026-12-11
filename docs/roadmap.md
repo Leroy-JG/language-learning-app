@@ -80,9 +80,11 @@ Demandée par l'utilisateur : passer en revue toute l'app (contenu des quatre to
    - Générer les MP3 avec edge-tts (voix de `course.json`) dans `app/src/main/assets/audio/ar/`.
    - Produire une page d'écoute HTML pour que l'utilisateur valide chaque audio.
    - Contrainte : `speech.platform.bing.com` est bloqué dans l'environnement cloud. Générer l'audio dans un workflow GitHub Actions, ou demander à l'utilisateur d'autoriser ce domaine.
-   - **En attente d'une décision de l'utilisateur (décembre)** : le manifeste compte 25 975 audios (environ 250 Mo
-     de MP3, l'APK deviendrait énorme) ; edge-tts passe par un service en ligne de Microsoft non prévu pour cet
-     usage. Pistes : l'audio des seuls mots présentés (3 258, environ 30 Mo) ou garder la voix du téléphone.
+   - **Décision de l'utilisateur (11 décembre) : option A**, l'audio des seuls mots présentés (3 230 textes
+     distincts, environ 30 Mo) ; le reste garde la voix du téléphone. Reste à choisir l'outil : edge-tts (gratuit,
+     non officiel) ou Azure Speech (officiel, compte à créer par l'utilisateur). Les 657 exercices d'écoute
+     (dictées `typing` `ask: audio`, `mcq`/`match` `audio-ar`) dépendent entièrement de la voix : les ajouter
+     coûterait environ 10 Mo de plus (proposé, pas décidé).
 4. **Sécurité de la progression : fait (décembre).** Les schémas Room sont versionnés dans `app/schemas/` ; l'étape
    « Schémas des bases de données » de la CI bloque la publication si un schéma change sans migration ; procédure
    dans `docs/migrations.md`. Les tests de migration s'écriront avec la première migration (aucune pour l'instant).
@@ -105,3 +107,10 @@ Demandée par l'utilisateur : passer en revue toute l'app (contenu des quatre to
     « Portage iOS envisagé ». Contraintes : compte développeur Apple (99 $ par an) pour installer l'app sur un
     iPhone via TestFlight, compilation sur les machines Mac de GitHub Actions, essais sur un vrai iPhone par
     l'utilisateur.
+11. **Compréhension orale (idée de l'utilisateur, 11 décembre, pas commencée)** : l'app n'a presque pas d'écoute
+    pure (les 385 dialogues affichent le texte ; 619 dictées, surtout aux tomes 1 et 2 ; 38 « écoute et
+    choisis »). Projet : pour les tomes 3 et 4 seulement, une courte activité d'écoute **écrite par nous** à un
+    moment choisi du chapitre (texte ou dialogue de 6 à 10 lignes sur le thème et le point de grammaire du
+    chapitre, mots déjà enseignés seulement, entendu sans le texte, 4 ou 5 questions, puis le texte affiché),
+    pas plus d'une par chapitre ; audio enregistré et vérifié ; d'abord un chapitre pilote, que l'utilisateur
+    essaie avant de généraliser.
