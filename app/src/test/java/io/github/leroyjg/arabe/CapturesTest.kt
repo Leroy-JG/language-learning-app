@@ -9,6 +9,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -19,6 +20,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -28,6 +30,7 @@ import io.github.leroyjg.arabe.content.TranscriptScreen
 import io.github.leroyjg.arabe.data.ActivityResultEntity
 import io.github.leroyjg.arabe.data.ContentState
 import io.github.leroyjg.arabe.ui.LocalAppContainer
+import io.github.leroyjg.arabe.ui.activity.ActivityScreen
 import io.github.leroyjg.arabe.ui.activity.Playback
 import io.github.leroyjg.arabe.ui.activity.TranscriptContent
 import io.github.leroyjg.arabe.ui.theme.ArabeTheme
@@ -65,6 +68,20 @@ class CapturesTest {
         error("Introuvable dans les $count zones défilantes : ${matcher.description}")
     }
 
+    /** Remplace l'écran de l'app par [content], avec le thème et le conteneur de l'app. */
+    private fun show(content: @Composable () -> Unit) {
+        compose.runOnUiThread {
+            compose.activity.setContent {
+                ArabeTheme(darkTheme = false) {
+                    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr, LocalAppContainer provides app.container) {
+                        content()
+                    }
+                }
+            }
+        }
+        compose.waitForIdle()
+    }
+
     private fun capture(name: String) {
         compose.waitForIdle()
         captureScreenRoboImage("build/captures/$name.png")
@@ -92,7 +109,7 @@ class CapturesTest {
         runCatching { compose.onNode(hasScrollAction()).performScrollToNode(hasText(app.getString(R.string.settings_goal))) }
         capture("04-parametres")
 
-        // Une compréhension orale (tome 4, chapitre 12) : le lecteur, une question avec son petit lecteur, la correction.
+        // Le parcours du tome 4, chapitre 12, jusqu'à la partie « Compréhension orale ».
         runCatching {
             compose.onNode(hasText(app.getString(R.string.tab_learn)) and isSelectable()).performClick()
             compose.waitForIdle()
@@ -106,19 +123,24 @@ class CapturesTest {
             compose.waitForIdle()
             val lesson = hasText("Pourquoi apprendre", substring = true)
             scrollTo(lesson)
-            compose.onNode(lesson).performClick()
-            compose.waitForIdle()
+            compose.onNode(lesson).performScrollTo()
+            capture("05-parcours-ecoute")
+        }.onFailure { println("Capture du parcours : $it") }
+
+        // La compréhension orale elle-même, ouverte directement : le lecteur, une question avec son petit lecteur, la correction.
+        runCatching {
+            show { ActivityScreen(activityId = "medine-t4.l12.ecoute", onClose = {}) }
             val format = hasText(app.getString(R.string.listening_format_podcast).uppercase())
             compose.waitUntil(timeoutMillis = 30_000) { compose.onAllNodes(format).fetchSemanticsNodes().isNotEmpty() }
-            capture("05-ecoute")
+            capture("06-ecoute")
             compose.onNode(hasText(app.getString(R.string.continue_))).performClick()
-            capture("06-ecoute-question")
+            capture("07-ecoute-question")
             compose.onNode(hasText("لِلْقُرْآنِ", substring = true)).performClick()
             compose.onNode(hasText(app.getString(R.string.check))).performClick()
-            capture("07-ecoute-correction")
+            capture("08-ecoute-correction")
         }.onFailure {
             println("Captures de l'écoute : $it")
-            runCatching { capture("05-ecoute-echec") }
+            runCatching { capture("06-ecoute-echec") }
         }
 
         // La transcription de la fin d'une écoute (tome 3, chapitre 8, avec un mot nouveau), affichée seule.
@@ -126,22 +148,16 @@ class CapturesTest {
             val ready = app.container.content.state.value as ContentState.Ready
             val transcript = ready.course.activity("medine-t3.l08.ecoute")!!.screens.last() as TranscriptScreen
             val playback = Playback(ready.course, app.container.audio)
-            compose.runOnUiThread {
-                compose.activity.setContent {
-                    ArabeTheme(darkTheme = false) {
-                        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr, LocalAppContainer provides app.container) {
-                            Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-                                Column(Modifier.verticalScroll(rememberScrollState()).statusBarsPadding().padding(20.dp)) {
-                                    TranscriptContent(transcript, playback)
-                                }
-                            }
-                        }
+            show {
+                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                    Column(Modifier.verticalScroll(rememberScrollState()).statusBarsPadding().padding(20.dp)) {
+                        TranscriptContent(transcript, playback)
                     }
                 }
             }
-            capture("08-ecoute-texte")
+            capture("09-ecoute-texte")
             compose.onNode(hasScrollAction()).performScrollToNode(hasText(app.getString(R.string.transcript_glossary)))
-            capture("09-ecoute-texte-fin")
+            capture("10-ecoute-texte-fin")
         }.onFailure { println("Captures de la transcription : $it") }
     }
 
