@@ -400,7 +400,7 @@ fun TranscriptContent(screen: TranscriptScreen, playback: Playback) {
             style = MaterialTheme.typography.labelLarge,
             color = accent,
         )
-        DialogueContent(text, playback)
+        DialogueContent(text, playback, playAllLabel = R.string.transcript_play_all)
         if (screen.glossary.isNotEmpty()) {
             Card(
                 modifier = Modifier.fillMaxWidth(),

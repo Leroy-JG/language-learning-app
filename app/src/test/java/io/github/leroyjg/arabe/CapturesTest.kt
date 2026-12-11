@@ -12,12 +12,12 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.unit.LayoutDirection
@@ -56,6 +56,15 @@ class CapturesTest {
 
     private val app get() = compose.activity.application as ArabeApp
 
+    /** Fait défiler jusqu'à [matcher] la première zone défilante qui le contient (l'écran peut en avoir plusieurs). */
+    private fun scrollTo(matcher: SemanticsMatcher) {
+        val count = compose.onAllNodes(hasScrollAction()).fetchSemanticsNodes().size
+        for (i in 0 until count) {
+            if (runCatching { compose.onAllNodes(hasScrollAction())[i].performScrollToNode(matcher) }.isSuccess) return
+        }
+        error("Introuvable dans les $count zones défilantes : ${matcher.description}")
+    }
+
     private fun capture(name: String) {
         compose.waitForIdle()
         captureScreenRoboImage("build/captures/$name.png")
@@ -86,16 +95,19 @@ class CapturesTest {
         // Une compréhension orale (tome 4, chapitre 12) : le lecteur, une question avec son petit lecteur, la correction.
         runCatching {
             compose.onNode(hasText(app.getString(R.string.tab_learn)) and isSelectable()).performClick()
+            compose.waitForIdle()
             compose.onNode(hasContentDescription(app.getString(R.string.level_choose))).performClick()
+            compose.waitForIdle()
             compose.onNode(hasText("Tome de Médine 4")).performClick()
             compose.waitForIdle()
             val chapter = hasText(app.getString(R.string.chapter_label, 12))
-            compose.onAllNodes(hasScrollAction()).onFirst().performScrollToNode(chapter)
+            scrollTo(chapter)
             compose.onNode(chapter).performClick()
             compose.waitForIdle()
             val lesson = hasText("Pourquoi apprendre", substring = true)
-            compose.onAllNodes(hasScrollAction()).onFirst().performScrollToNode(lesson)
+            scrollTo(lesson)
             compose.onNode(lesson).performClick()
+            compose.waitForIdle()
             val format = hasText(app.getString(R.string.listening_format_podcast).uppercase())
             compose.waitUntil(timeoutMillis = 30_000) { compose.onAllNodes(format).fetchSemanticsNodes().isNotEmpty() }
             capture("05-ecoute")
@@ -104,7 +116,10 @@ class CapturesTest {
             compose.onNode(hasText("لِلْقُرْآنِ", substring = true)).performClick()
             compose.onNode(hasText(app.getString(R.string.check))).performClick()
             capture("07-ecoute-correction")
-        }.onFailure { println("Captures de l'écoute : $it") }
+        }.onFailure {
+            println("Captures de l'écoute : $it")
+            runCatching { capture("05-ecoute-echec") }
+        }
 
         // La transcription de la fin d'une écoute (tome 3, chapitre 8, avec un mot nouveau), affichée seule.
         runCatching {

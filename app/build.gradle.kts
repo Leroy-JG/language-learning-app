@@ -116,6 +116,8 @@ tasks.withType<Test>().configureEach {
     }
     if (captures) {
         systemProperty("roborazzi.test.record", "true")
+        // Les messages du test (une capture qui échoue dit pourquoi) s'affichent dans le journal de la CI.
+        testLogging.setShowStandardStreams(true)
         maxHeapSize = "3g"
     } else {
         exclude("**/CapturesTest*")

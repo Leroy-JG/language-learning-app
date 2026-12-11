@@ -544,7 +544,7 @@ private fun playLines(dialogue: DialogueScreen, playback: Playback, from: Int, o
 // ---------------------------------------------------------------- dialogue
 
 @Composable
-fun DialogueContent(screen: DialogueScreen, playback: Playback) {
+fun DialogueContent(screen: DialogueScreen, playback: Playback, @StringRes playAllLabel: Int = R.string.dialogue_play_all) {
     var playing by remember(screen.id) { mutableStateOf<Int?>(null) }
     var translation by remember(screen.id) { mutableStateOf(true) }
     DisposableEffect(screen.id) { onDispose { playback.stop() } }
@@ -560,7 +560,7 @@ fun DialogueContent(screen: DialogueScreen, playback: Playback) {
                     playLines(screen, playback, 0) { playing = it }
                 }
             }) {
-                Text(stringResource(if (playing != null) R.string.dialogue_stop else R.string.dialogue_play_all))
+                Text(stringResource(if (playing != null) R.string.dialogue_stop else playAllLabel))
             }
             Spacer(Modifier.weight(1f))
             Text(stringResource(R.string.dialogue_translation), style = MaterialTheme.typography.labelLarge)
