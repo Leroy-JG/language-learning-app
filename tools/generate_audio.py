@@ -1,0 +1,180 @@
+#!/usr/bin/env python3
+"""Génère les audios du cours avec Azure Speech (voix neuronales), décision de l'utilisateur : « option A ».
+
+Ce qui est enregistré : le mot (ou la phrase) de chaque élément, et les lignes et les mots nouveaux des
+compréhensions orales (`Audio.recorded` dans core). Tout le reste est lu par la voix du téléphone.
+
+Étapes :
+  1. ./gradlew -p core audioManifest            écrit core/build/audio-manifest.json (fichier, voix, vitesse, texte)
+  2. python3 tools/generate_audio.py --region westeurope
+       génère les MP3 manquants dans app/src/main/assets/audio/ (déjà présents : sautés ; on peut relancer)
+  3. python3 tools/generate_audio.py --verifier  contrôle chaque fichier (MP3 lisible, durée plausible)
+  4. python3 tools/generate_audio.py --nettoyer  supprime les MP3 qui ne servent plus (mot corrigé ou retiré)
+
+La clé : variable AZURE_SPEECH_KEY. Dans l'environnement cloud, la clé est un « secret réseau » que le proxy
+ajoute lui-même à chaque requête vers <région>.tts.speech.microsoft.com : le script envoie alors une valeur
+factice, remplacée en route. La région : --region ou AZURE_SPEECH_REGION.
+
+Le nom de chaque fichier est l'empreinte de la voix, de la vitesse et du texte (`Audio.fileName`) : un mot
+corrigé donne un nouveau fichier, l'ancien devient inutile (--nettoyer).
+"""
+import argparse
+import json
+import os
+import subprocess
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+import requests
+
+RACINE = Path(__file__).resolve().parent.parent
+MANIFESTE = RACINE / "core/build/audio-manifest.json"
+SORTIE = RACINE / "app/src/main/assets/audio"
+FORMAT = "audio-24khz-48kbitrate-mono-mp3"
+
+
+def ssml(entree: dict) -> str:
+    voix = entree["voice"]
+    langue = "-".join(voix.split("-")[:2])  # ar-SA-HamedNeural → ar-SA
+    return (
+        f'<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="{langue}">'
+        f'<voice name="{voix}"><prosody rate="{entree["rate"]}">{escape(entree["text"])}</prosody></voice></speak>'
+    )
+
+
+def synthese(session: requests.Session, url: str, cle: str, entree: dict) -> bytes:
+    """Une requête, avec reprises : 429 (trop de requêtes, fréquent avec l'offre gratuite) et erreurs passagères."""
+    attente = 5.0
+    for essai in range(12):
+        try:
+            r = session.post(
+                url,
+                data=ssml(entree).encode("utf-8"),
+                headers={
+                    "Ocp-Apim-Subscription-Key": cle,
+                    "Content-Type": "application/ssml+xml",
+                    "X-Microsoft-OutputFormat": FORMAT,
+                    "User-Agent": "loura-audio",
+                },
+                timeout=60,
+            )
+        except requests.RequestException as e:
+            print(f"  réseau ({e.__class__.__name__}), nouvel essai dans {attente:.0f} s", file=sys.stderr)
+            time.sleep(attente)
+            attente = min(attente * 2, 120)
+            continue
+        if r.status_code == 200 and r.content:
+            return r.content
+        if r.status_code in (429, 500, 502, 503, 504):
+            pause = float(r.headers.get("Retry-After") or attente)
+            time.sleep(pause)
+            attente = min(attente * 2, 120)
+            continue
+        raise RuntimeError(f"Azure a répondu {r.status_code} : {r.text[:300]}")
+    raise RuntimeError("trop d'échecs successifs")
+
+
+def duree(fichier: Path) -> float:
+    sortie = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(fichier)],
+        capture_output=True, text=True,
+    )
+    try:
+        return float(sortie.stdout.strip())
+    except ValueError:
+        return -1.0
+
+
+def lettres(texte: str) -> int:
+    return sum(1 for c in texte if "ء" <= c <= "ي")
+
+
+def verifier(manifeste: list[dict]) -> int:
+    """MP3 lisible, et durée plausible pour le nombre de lettres (ni coupé, ni rallongé)."""
+    problemes = 0
+    for e in manifeste:
+        f = SORTIE / e["file"].split("/", 1)[1]
+        if not f.is_file():
+            print(f"MANQUANT {f.name} « {e['text']} »")
+            problemes += 1
+            continue
+        d = duree(f)
+        n = max(lettres(e["text"]), 1)
+        # Repères mesurés sur les voix arabes à -10 % : environ 0,08 à 0,2 s par lettre, plus un peu de silence.
+        if d <= 0 or d < 0.25 + 0.04 * n or d > 1.5 + 0.35 * n:
+            print(f"DURÉE {d:.2f} s pour {n} lettres : {f.name} « {e['text']} »")
+            problemes += 1
+    print(f"{len(manifeste)} audios contrôlés, {problemes} à regarder.")
+    return 1 if problemes else 0
+
+
+def nettoyer(manifeste: list[dict]) -> None:
+    attendus = {e["file"].split("/", 1)[1] for e in manifeste}
+    retires = [f for f in SORTIE.glob("*.mp3") if f.name not in attendus]
+    for f in retires:
+        f.unlink()
+    print(f"{len(retires)} audio(s) inutiles supprimés.")
+
+
+def main() -> int:
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--region", default=os.environ.get("AZURE_SPEECH_REGION"))
+    p.add_argument("--limite", type=int, default=0, help="n'en générer que N (essai)")
+    p.add_argument("--essai", nargs="*", metavar="TEXTE",
+                   help="générer seulement ces textes (avec chacune des voix) dans --dossier-essai, pour écouter")
+    p.add_argument("--dossier-essai", type=Path, default=Path("essai-audio"))
+    p.add_argument("--paralleles", type=int, default=4)
+    p.add_argument("--verifier", action="store_true")
+    p.add_argument("--nettoyer", action="store_true")
+    args = p.parse_args()
+
+    manifeste = json.loads(MANIFESTE.read_text(encoding="utf-8"))
+    if args.verifier:
+        return verifier(manifeste)
+    if args.nettoyer:
+        nettoyer(manifeste)
+        return 0
+    if not args.region:
+        p.error("indiquer la région Azure (--region ou AZURE_SPEECH_REGION)")
+    url = f"https://{args.region}.tts.speech.microsoft.com/cognitiveservices/v1"
+    cle = os.environ.get("AZURE_SPEECH_KEY", "cle-ajoutee-par-le-proxy")
+    session = requests.Session()
+
+    if args.essai is not None:
+        args.dossier_essai.mkdir(parents=True, exist_ok=True)
+        voix = sorted({(e["voice"], e["rate"]) for e in manifeste})
+        for i, texte in enumerate(args.essai):
+            for nom, vitesse in voix:
+                e = {"voice": nom, "rate": vitesse, "text": texte}
+                (args.dossier_essai / f"{i:02d}-{nom}.mp3").write_bytes(synthese(session, url, cle, e))
+        print(f"Essais écrits dans {args.dossier_essai}")
+        return 0
+
+    SORTIE.mkdir(parents=True, exist_ok=True)
+    a_faire = [e for e in manifeste if not (SORTIE / e["file"].split("/", 1)[1]).is_file()]
+    if args.limite:
+        a_faire = a_faire[: args.limite]
+    print(f"{len(manifeste)} audios attendus, {len(a_faire)} à générer.")
+
+    def un(e: dict) -> str:
+        cible = SORTIE / e["file"].split("/", 1)[1]
+        temporaire = cible.with_suffix(".part")
+        temporaire.write_bytes(synthese(session, url, cle, e))
+        temporaire.rename(cible)  # jamais de fichier à moitié écrit sous le nom final
+        return cible.name
+
+    faits = 0
+    with ThreadPoolExecutor(max_workers=args.paralleles) as pool:
+        for futur in as_completed([pool.submit(un, e) for e in a_faire]):
+            futur.result()
+            faits += 1
+            if faits % 100 == 0 or faits == len(a_faire):
+                print(f"  {faits}/{len(a_faire)}", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

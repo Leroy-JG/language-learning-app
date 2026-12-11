@@ -188,8 +188,9 @@ class ValidatorTest {
     }
 
     @Test
-    fun `un audio manquant est une erreur dès que des audios existent`() {
+    fun `un audio manquant est signalé dès que des audios existent`() {
         val report = Validator(FileContentSource(TestContent.dir), audioExists = { false }).validate("ar")
-        assertTrue(report.errors.any { "manquant" in it.message })
+        assertTrue(report.warnings.any { "manquant" in it.message })
+        assertTrue(report.errors.none { "manquant" in it.message })
     }
 }

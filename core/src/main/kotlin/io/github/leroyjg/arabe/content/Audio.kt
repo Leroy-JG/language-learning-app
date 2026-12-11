@@ -37,7 +37,28 @@ object Audio {
     /** Lettres d'un mot à écrire, sans harakat ni alif suscrit (هٰذَا → هذا). */
     fun buildLetters(ar: String): String = ArabicScript.lettersOnly(ar)
 
-    /** Tous les audios que le contenu attend (hors enregistrements manuels). */
+    /**
+     * Les audios enregistrés (décision de l'utilisateur, « option A ») : le mot (ou la phrase) de chaque élément, et
+     * les lignes et les mots nouveaux des compréhensions orales. Tout le reste est lu par la voix du téléphone.
+     * C'est la liste que `tools/generate_audio.py` génère et que la validation contrôle.
+     */
+    fun recorded(course: Course): Set<AudioNeed> {
+        val default = course.file.defaultVoice
+        val out = linkedSetOf<AudioNeed>()
+        for (item in course.itemsById.values) {
+            if (item.audioFile == null) out += AudioNeed(ArabicScript.nfc(item.tts ?: item.ar), item.voice ?: default)
+        }
+        for (activity in course.activities) for (screen in activity.screens) when (screen) {
+            is ListeningScreen -> screen.lines.forEach { line ->
+                out += AudioNeed(ArabicScript.nfc(line.ar), screen.speakers[line.speaker]?.voice ?: default)
+            }
+            is TranscriptScreen -> screen.glossary.forEach { out += AudioNeed(ArabicScript.nfc(it.ar), default) }
+            else -> Unit
+        }
+        return out
+    }
+
+    /** Tous les audios que le contenu pourrait lire (hors enregistrements manuels). */
     fun needs(course: Course): Set<AudioNeed> {
         val default = course.file.defaultVoice
         val out = linkedSetOf<AudioNeed>()

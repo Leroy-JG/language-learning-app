@@ -50,6 +50,16 @@ private fun validate(content: File): Int {
         println(if (report.ok) "  OK" else "  ${report.errors.size} erreur(s)")
         failed = failed || !report.ok
     }
+    // Les audios qui ne servent plus (mot corrigé ou retiré) alourdissent l'APK : on les signale.
+    val files = audioRoot.listFiles()?.filter { it.isFile }?.map { it.name }.orEmpty()
+    if (files.isNotEmpty()) {
+        val expected = courses.flatMap { dir ->
+            val course = ContentLoader(FileContentSource(content)).load(dir).course ?: return@flatMap emptyList()
+            Audio.recorded(course).map { Audio.path(course, it).removePrefix("${Audio.DIR}/") }
+        }.toSet()
+        val extra = files.filterNot { it in expected }.sorted()
+        if (extra.isNotEmpty()) println("  AVERTISSEMENT ${extra.size} audio(s) qui ne servent plus (tools/generate_audio.py --nettoyer), ex. ${extra.take(3)}")
+    }
     return if (failed) 1 else 0
 }
 
@@ -71,7 +81,7 @@ private fun audioManifest(content: File, out: File): Int {
             load.issues.forEach { System.err.println("ERREUR $it") }
             return 1
         }
-        for (need in Audio.needs(course)) {
+        for (need in Audio.recorded(course)) {
             val voice = course.voice(need.voiceKey)
             entries += ManifestEntry(Audio.path(course, need), voice.provider, voice.name, voice.rate, need.text)
         }

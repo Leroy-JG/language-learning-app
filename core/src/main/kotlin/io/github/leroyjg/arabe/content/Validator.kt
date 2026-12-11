@@ -106,7 +106,7 @@ class Validator(
             if (f.voices.isEmpty()) err("course", "aucune voix")
             for ((key, v) in f.voices) {
                 if (!CODE.matches(key)) err("course.voices", "clé de voix mal formée : $key")
-                if (v.provider != "edge") err("course.voices.$key", "fournisseur inconnu : ${v.provider}")
+                if (v.provider !in setOf("azure", "edge")) err("course.voices.$key", "fournisseur inconnu : ${v.provider}")
                 if (v.name.isBlank()) err("course.voices.$key", "nom de voix vide")
                 if (!RATE.matches(v.rate)) err("course.voices.$key", "vitesse mal formée : ${v.rate} (ex. -10%)")
             }
@@ -815,14 +815,18 @@ class Validator(
         }
 
         fun checkAudio() {
-            val needs = Audio.needs(course)
+            // Seuls les audios de l'« option A » sont enregistrés ; un audio manquant n'est pas une erreur (la voix du
+            // téléphone le remplace), mais il est signalé pour qu'on lance tools/generate_audio.py.
+            val needs = Audio.recorded(course)
             audioNeeds = needs.size
             if (audioExists == null) {
                 warn("audio", "aucun audio généré pour l'instant (${needs.size} attendus)")
                 return
             }
             val missing = needs.map { Audio.path(course, it) }.filterNot { audioExists.invoke(it) }
-            if (missing.isNotEmpty()) err("audio", "${missing.size} audio(s) manquant(s), ex. ${missing.take(3)}")
+            if (missing.isNotEmpty()) {
+                warn("audio", "${missing.size} audio(s) manquant(s), lus par la voix du téléphone (tools/generate_audio.py), ex. ${missing.take(3)}")
+            }
         }
 
         private fun letters(s: String) = ArabicScript.lettersOnly(s)

@@ -110,6 +110,12 @@ ajoutées pour les écoutes à plusieurs personnes (provisoirement `ar-QA-MoazNe
 leur nom de voix Azure exact se choisira à la génération, après écoute d'essais. Dans une écoute, chaque
 personnage a sa propre voix.
 
+Outil : `tools/generate_audio.py` (Azure Speech, voix de `course.json`, fournisseur `azure`). Il génère la liste
+`Audio.recorded` (option A : le mot de chaque élément, plus les lignes et les mots nouveaux des écoutes, 3 350
+audios, environ 63 000 caractères, dans l'offre gratuite d'Azure) d'après `./gradlew -p core audioManifest`,
+puis `--verifier` contrôle chaque MP3 (lisible, durée plausible) et `--nettoyer` retire ceux qui ne servent plus.
+Un audio manquant n'est qu'un avertissement de la validation : la voix du téléphone le remplace.
+
 ## 6. État (décembre)
 
 Les dix écoutes sont écrites (103 à 125 mots, 7 questions chacune, 0 ou 1 mot nouveau, quelques formes admises),
