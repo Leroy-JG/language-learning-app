@@ -17,6 +17,7 @@ import io.github.leroyjg.arabe.content.CourseIndex
 import io.github.leroyjg.arabe.content.DialogueScreen
 import io.github.leroyjg.arabe.content.FillGapScreen
 import io.github.leroyjg.arabe.content.Item
+import io.github.leroyjg.arabe.content.ListeningScreen
 import io.github.leroyjg.arabe.content.MatchScreen
 import io.github.leroyjg.arabe.content.McqScreen
 import io.github.leroyjg.arabe.content.MemoryScreen
@@ -28,6 +29,7 @@ import io.github.leroyjg.arabe.content.Screen
 import io.github.leroyjg.arabe.content.SortScreen
 import io.github.leroyjg.arabe.content.SpotScreen
 import io.github.leroyjg.arabe.content.TipScreen
+import io.github.leroyjg.arabe.content.TranscriptScreen
 import io.github.leroyjg.arabe.content.isGraded
 import io.github.leroyjg.arabe.content.TrueFalseScreen
 import io.github.leroyjg.arabe.content.AnalysisScreen
@@ -262,7 +264,7 @@ class PlayerViewModel(
         is SpotScreen -> factory.spot(screen)
         is BuildScreen -> factory.build(screen)
         is MemoryScreen -> factory.memory(screen)
-        is PresentScreen, is TipScreen, is DialogueScreen -> null
+        is PresentScreen, is TipScreen, is DialogueScreen, is ListeningScreen, is TranscriptScreen -> null
     }
 
     /** Le bouton « Vérifier » est-il actif ? */

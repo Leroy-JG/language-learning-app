@@ -100,10 +100,12 @@ def main(args):
         consignes = []
         for f in fichiers:
             data = json.loads(f.read_text(encoding="utf-8"))
+            # Une compréhension orale s'entend sans le texte : ses mots ne sont pas enseignés.
+            ecoute = isinstance(data, dict) and data.get("type") == "listening"
             for cle, texte in textes(data):
                 if cle in CHAMPS_CONSIGNE:
                     consignes.append((f"{niveau}/{chap}/{f.name}", texte))
-                else:
+                elif not ecoute:
                     for mot in MOT.findall(texte):
                         connus |= formes(mot)
         if not voulu:
@@ -117,6 +119,8 @@ def main(args):
     for niveau, chap, _ in chapitres(cours["levels"]):
         for f in sorted((RACINE / niveau / chap).glob("*.json")):
             data = json.loads(f.read_text(encoding="utf-8"))
+            if isinstance(data, dict) and data.get("type") == "listening":
+                continue
             for cle, texte in textes(data):
                 if cle in CHAMPS_CONSIGNE:
                     continue

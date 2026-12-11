@@ -45,6 +45,7 @@ data class AppColors(
     val dialogue: Color,
     val review: Color,
     val quiz: Color,
+    val listening: Color,
     val weak: Color,
     val medium: Color,
     val strong: Color,
@@ -55,6 +56,7 @@ data class AppColors(
         ActivityType.DIALOGUE -> dialogue
         ActivityType.REVIEW -> review
         ActivityType.QUIZ, ActivityType.TEST, ActivityType.EXAM -> quiz
+        ActivityType.LISTENING -> listening
     }
 
     fun forMastery(mastery: Mastery): Color = when (mastery) {
@@ -71,7 +73,7 @@ private val LightAppColors = AppColors(
     wrong = Color(0xFFC0392B), wrongContainer = Color(0xFFFBE3E0),
     remark = Color(0xFFB26A00), remarkContainer = Color(0xFFFCEFD6),
     vocabulary = Color(0xFF0E8C7A), grammar = Color(0xFF6A4C93), dialogue = Color(0xFFC25A2E),
-    review = Color(0xFF2F6E9E), quiz = Color(0xFFB07D16),
+    review = Color(0xFF2F6E9E), quiz = Color(0xFFB07D16), listening = Color(0xFFB03A6B),
     weak = Color(0xFFD0503F), medium = Color(0xFFE0A526), strong = Color(0xFF12864E),
 )
 
@@ -80,7 +82,7 @@ private val DarkAppColors = AppColors(
     wrong = Color(0xFFF08A80), wrongContainer = Color(0xFF3E1A17),
     remark = Color(0xFFF2B54A), remarkContainer = Color(0xFF3D2C0E),
     vocabulary = Color(0xFF3FC7B2), grammar = Color(0xFFB49BDB), dialogue = Color(0xFFEE9466),
-    review = Color(0xFF7FB2DE), quiz = Color(0xFFE5BE5C),
+    review = Color(0xFF7FB2DE), quiz = Color(0xFFE5BE5C), listening = Color(0xFFF08CB6),
     weak = Color(0xFFE8776A), medium = Color(0xFFE8BC50), strong = Color(0xFF4FD08A),
 )
 

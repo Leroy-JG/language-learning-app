@@ -88,6 +88,8 @@ object Audio {
                 screen.choices.forEach { add(it.ar) }
             }
             is DialogueScreen -> screen.lines.forEach { line -> add(line.ar, screen.speakers[line.speaker]?.voice) }
+            is ListeningScreen -> screen.lines.forEach { line -> add(line.ar, screen.speakers[line.speaker]?.voice) }
+            is TranscriptScreen -> screen.glossary.forEach { add(it.ar) }
             is SortScreen -> screen.cards.forEach { add(it.ar) }
             is SpotScreen -> add(spotSentence(screen))
             is PresentScreen, is McqScreen, is MatchScreen, is BuildScreen, is MemoryScreen -> Unit

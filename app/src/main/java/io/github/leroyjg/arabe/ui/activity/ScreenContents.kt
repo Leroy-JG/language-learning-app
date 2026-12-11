@@ -96,7 +96,8 @@ import kotlinx.coroutines.delay
 
 /** Ce dont les écrans ont besoin pour jouer les sons. */
 class Playback(val course: Course, val audio: AudioPlayer) {
-    fun play(sound: Sound, onDone: (() -> Unit)? = null) = audio.play(course, sound, onDone)
+    fun play(sound: Sound, onDone: (() -> Unit)? = null, onStopped: (() -> Unit)? = null) =
+        audio.play(course, sound, onDone, onStopped)
     fun stop() = audio.stop()
 }
 
@@ -503,6 +504,10 @@ fun ContextView(screen: Exercise, playback: Playback) {
                 playback.course.activities.firstNotNullOfOrNull { a -> a.screens.firstOrNull { it.id == id } } as? DialogueScreen
             }
             if (dialogue != null) DialogueReminder(dialogue, playback)
+        }
+        ctx.listening?.let { id ->
+            val listening = remember(id) { findListening(playback.course, id) }
+            if (listening != null) ListeningReplay(listening, playback)
         }
     }
 }

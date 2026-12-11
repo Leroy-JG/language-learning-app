@@ -5,6 +5,8 @@ import io.github.leroyjg.arabe.content.BuildScreen
 import io.github.leroyjg.arabe.content.Chapter
 import io.github.leroyjg.arabe.content.DialogueScreen
 import io.github.leroyjg.arabe.content.FillGapScreen
+import io.github.leroyjg.arabe.content.Listening
+import io.github.leroyjg.arabe.content.ListeningScreen
 import io.github.leroyjg.arabe.content.MatchScreen
 import io.github.leroyjg.arabe.content.McqScreen
 import io.github.leroyjg.arabe.content.MemoryScreen
@@ -16,6 +18,7 @@ import io.github.leroyjg.arabe.content.Screen
 import io.github.leroyjg.arabe.content.SortScreen
 import io.github.leroyjg.arabe.content.SpotScreen
 import io.github.leroyjg.arabe.content.TipScreen
+import io.github.leroyjg.arabe.content.TranscriptScreen
 import io.github.leroyjg.arabe.content.TrueFalseScreen
 import io.github.leroyjg.arabe.content.AnalysisScreen
 import io.github.leroyjg.arabe.content.FillTableScreen
@@ -33,6 +36,9 @@ object TimeEstimate {
         is PresentScreen -> 12
         is TipScreen -> 20 + 8 * screen.blocks.size
         is DialogueScreen -> 15 + 10 * screen.lines.size
+        // Lire la présentation, puis écouter deux fois (la troisième se fait pendant les questions).
+        is ListeningScreen -> 20 + 2 * Listening.estimatedSeconds(screen)
+        is TranscriptScreen -> 30 + 10 * screen.glossary.size
         is McqScreen -> 10
         is QuestionScreen -> 12
         is TrueFalseScreen -> 8

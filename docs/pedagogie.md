@@ -92,6 +92,7 @@ prime sur tout : un bel exercice faux est pire que pas d'exercice.
 | `typing` | produire de mémoire | fin d'activité, réponse à une question |
 | `fill_table` | **conjuguer, dériver** : écrire plusieurs formes d'un mot dans un tableau | cours de sarf : passé / présent / impératif / nom d'action, participes, mesure ; deux à quatre colonnes (voir `docs/content-format.md` § 9.16) |
 | `analysis` | **analyser une phrase** (`إِعْرَابٌ`) : fonction, cas, marque, apparente ou sous-entendue, cause, étape par étape | cours Al-Ajroumiya ; la formule du professeur se construit sous la phrase (voir `docs/content-format.md` § 9.17) |
+| activité `listening` | **comprendre à l'oral**, sans le texte : un document (message vocal, appel, radio, annonce…) puis 4 à 7 questions, puis la transcription | tomes 3 et 4 : une par chapitre **au plus**, seulement quand le thème du chapitre sert à converser, avec les mots déjà enseignés (voir `docs/comprehension-orale.md`) |
 
 ---
 

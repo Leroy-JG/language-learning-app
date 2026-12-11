@@ -15,6 +15,12 @@ import io.github.leroyjg.arabe.content.QuestionScreen
 import io.github.leroyjg.arabe.content.SortScreen
 import io.github.leroyjg.arabe.content.SpotScreen
 import io.github.leroyjg.arabe.content.TrueFalseScreen
+import io.github.leroyjg.arabe.content.DialogueLine
+import io.github.leroyjg.arabe.content.ListeningFormat
+import io.github.leroyjg.arabe.content.ListeningScreen
+import io.github.leroyjg.arabe.content.Speaker
+import io.github.leroyjg.arabe.content.TranscriptScreen
+import io.github.leroyjg.arabe.content.Txt
 import io.github.leroyjg.arabe.content.AnalysisScreen
 import io.github.leroyjg.arabe.content.FillTableScreen
 import io.github.leroyjg.arabe.content.TypingScreen
@@ -30,6 +36,34 @@ class EngineTest {
 
     private inline fun <reified T> screen(id: String): T =
         course.activities.flatMap { it.screens }.first { it.id == id } as T
+
+    @Test
+    fun `une question d'écoute ratée revient avant la transcription`() {
+        val listening = ListeningScreen(
+            "x.ecoute#1", ListeningFormat.VOICE_MESSAGE, "Un message", "Écoute.",
+            mapOf("a" to Speaker("A", "m1")), listOf(DialogueLine("a", "نَعَمْ", "Oui")),
+        )
+        fun q(n: Int) = QuestionScreen("x.ecoute#q$n", Txt(fr = "Question $n ?"), listOf(Txt(fr = "a"), Txt(fr = "b")), 0)
+        val transcript = TranscriptScreen("x.ecoute#t", "x.ecoute#1")
+        val session = ActivitySession(listOf(listening, q(1), q(2), q(3), transcript))
+        val seen = mutableListOf<String>()
+        while (!session.finished) {
+            val current = session.current!!
+            seen += current.id
+            session.advance(
+                when {
+                    current !is QuestionScreen -> Outcome.VIEWED
+                    current.id in listOf("x.ecoute#q1", "x.ecoute#q3") && current.id !in seen.dropLast(1) -> Outcome.WRONG
+                    else -> Outcome.CORRECT
+                },
+            )
+        }
+        assertEquals(
+            listOf("x.ecoute#1", "x.ecoute#q1", "x.ecoute#q2", "x.ecoute#q3", "x.ecoute#q1", "x.ecoute#q3", "x.ecoute#t"),
+            seen,
+        )
+        assertEquals(1, session.firstTryCorrect)
+    }
 
     @Test
     fun `un exercice raté revient en fin d'activité jusqu'à sa réussite`() {

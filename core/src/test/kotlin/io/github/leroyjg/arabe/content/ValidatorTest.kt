@@ -142,6 +142,20 @@ class ValidatorTest {
             "\"ar\": \"الْفِعْلُ الْمُجَرَّدُ: هُوَ", "\"ar\": \"الفعل الْمُجَرَّدُ: هُوَ", "non vocalisé"),
         Mutation("consigne arabe avec une balise", "medine-t3/l06/grammar-1.json",
             "\"instructionAr\": \"عَيِّنْ أَسْمَاءَ الْمَكَانِ.\"", "\"instructionAr\": \"{ar|عَيِّنْ أَسْمَاءَ الْمَكَانِ.}\"", "sans balise"),
+        Mutation("écoute : format inconnu", "medine-t3/l06/ecoute.json",
+            "\"format\": \"voice_message\"", "\"format\": \"vocal\"", "JSON non conforme"),
+        Mutation("écoute : voix inconnue", "medine-t3/l06/ecoute.json",
+            "\"name\": \"Le responsable\", \"voice\": \"m2\"", "\"name\": \"Le responsable\", \"voice\": \"m9\"", "voix inconnue"),
+        Mutation("écoute : ligne d'un locuteur inconnu", "medine-t3/l06/ecoute.json",
+            "\"speaker\": \"M\",", "\"speaker\": \"X\",", "locuteur inconnu"),
+        Mutation("écoute hors d'une compréhension orale", "medine-t3/l06/ecoute.json",
+            "\"type\": \"listening\",\n  \"title\"", "\"type\": \"grammar\",\n  \"title\"", "hors d'une compréhension orale"),
+        Mutation("question qui ne fait pas réécouter l'écoute", "medine-t3/l06/ecoute.json",
+            "\"context\": { \"listening\": \"medine-t3.l06.ecoute#1\" }", "\"context\": { \"listening\": \"medine-t3.l06.ecoute#2\" }",
+            "réécouter"),
+        Mutation("transcription d'une écoute inconnue", "medine-t3/l06/ecoute.json",
+            "\"type\": \"transcript\", \"listening\": \"medine-t3.l06.ecoute#1\"",
+            "\"type\": \"transcript\", \"listening\": \"medine-t3.l06.ecoute#2\"", "écoute inconnue"),
     )
 
     @TestFactory

@@ -23,6 +23,7 @@ def scr(s):
     if k=='present': 
         e=items[s['item']]; return f"{pre} {e['ar']} = {e['fr']} [{e.get('gender','')}] pl={e.get('plural','')}"+(f" syn={e['synonyms']}" if e.get('synonyms') else '')+(f" ant={e['antonyms']}" if e.get('antonyms') else '')
     if k=='tip': return f"{pre} «{t(s['title'])}»\n    "+'\n    '.join(blk(b) for b in s['blocks'])
+    if k=='listening': return f"{pre} [{s['format']}] «{t(s['title'])}» {t(s['intro'])}\n    "+'\n    '.join(f"{s['speakers'][l['speaker']]['name']} : {l['ar']}\n      = {t(l['fr'])}" for l in s['lines'])
     d={kk:v for kk,v in s.items() if kk not in('id','type')}
     return f"{pre} "+json.dumps(d,ensure_ascii=False)
 for f in sys.argv[1:]:

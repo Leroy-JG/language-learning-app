@@ -1,15 +1,36 @@
 package io.github.leroyjg.arabe
 
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureScreenRoboImage
+import io.github.leroyjg.arabe.content.TranscriptScreen
 import io.github.leroyjg.arabe.data.ActivityResultEntity
+import io.github.leroyjg.arabe.data.ContentState
+import io.github.leroyjg.arabe.ui.LocalAppContainer
+import io.github.leroyjg.arabe.ui.activity.Playback
+import io.github.leroyjg.arabe.ui.activity.TranscriptContent
+import io.github.leroyjg.arabe.ui.theme.ArabeTheme
 import kotlinx.coroutines.runBlocking
 import org.junit.Rule
 import org.junit.Test
@@ -61,6 +82,52 @@ class CapturesTest {
         // Jusqu'à la section « Objectif et rappel » (si l'écran a plusieurs zones défilantes, on capture le haut).
         runCatching { compose.onNode(hasScrollAction()).performScrollToNode(hasText(app.getString(R.string.settings_goal))) }
         capture("04-parametres")
+
+        // Une compréhension orale (tome 4, chapitre 12) : le lecteur, une question avec son petit lecteur, la correction.
+        runCatching {
+            compose.onNode(hasText(app.getString(R.string.tab_learn)) and isSelectable()).performClick()
+            compose.onNode(hasContentDescription(app.getString(R.string.level_choose))).performClick()
+            compose.onNode(hasText("Tome de Médine 4")).performClick()
+            compose.waitForIdle()
+            val chapter = hasText(app.getString(R.string.chapter_label, 12))
+            compose.onAllNodes(hasScrollAction()).onFirst().performScrollToNode(chapter)
+            compose.onNode(chapter).performClick()
+            compose.waitForIdle()
+            val lesson = hasText("Pourquoi apprendre", substring = true)
+            compose.onAllNodes(hasScrollAction()).onFirst().performScrollToNode(lesson)
+            compose.onNode(lesson).performClick()
+            val format = hasText(app.getString(R.string.listening_format_podcast).uppercase())
+            compose.waitUntil(timeoutMillis = 30_000) { compose.onAllNodes(format).fetchSemanticsNodes().isNotEmpty() }
+            capture("05-ecoute")
+            compose.onNode(hasText(app.getString(R.string.continue_))).performClick()
+            capture("06-ecoute-question")
+            compose.onNode(hasText("لِلْقُرْآنِ", substring = true)).performClick()
+            compose.onNode(hasText(app.getString(R.string.check))).performClick()
+            capture("07-ecoute-correction")
+        }.onFailure { println("Captures de l'écoute : $it") }
+
+        // La transcription de la fin d'une écoute (tome 3, chapitre 8, avec un mot nouveau), affichée seule.
+        runCatching {
+            val ready = app.container.content.state.value as ContentState.Ready
+            val transcript = ready.course.activity("medine-t3.l08.ecoute")!!.screens.last() as TranscriptScreen
+            val playback = Playback(ready.course, app.container.audio)
+            compose.runOnUiThread {
+                compose.activity.setContent {
+                    ArabeTheme(darkTheme = false) {
+                        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr, LocalAppContainer provides app.container) {
+                            Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                                Column(Modifier.verticalScroll(rememberScrollState()).statusBarsPadding().padding(20.dp)) {
+                                    TranscriptContent(transcript, playback)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            capture("08-ecoute-texte")
+            compose.onNode(hasScrollAction()).performScrollToNode(hasText(app.getString(R.string.transcript_glossary)))
+            capture("09-ecoute-texte-fin")
+        }.onFailure { println("Captures de la transcription : $it") }
     }
 
     /** Un historique fictif : une série de 5 jours jusqu'à aujourd'hui, et quelques jours épars avant. */

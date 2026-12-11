@@ -35,11 +35,25 @@ class AudioPlayer(context: Context, private val settings: SettingsRepository) {
     private val speech = PhoneSpeech(app)
     private var media: MediaPlayer? = null
 
+    /** Son en cours (numéro croissant) et ce qu'il faut faire s'il est interrompu avant sa fin. */
+    private var token = 0
+    private var onStopped: (() -> Unit)? = null
+
     /** État de la voix du téléphone (utile seulement quand un MP3 manque). */
     val speechStatus: PhoneSpeech.Status get() = speech.status
 
-    fun play(course: Course, sound: Sound, onDone: (() -> Unit)? = null) {
+    /**
+     * Joue [sound] ; [onDone] est appelé à la fin, [onStopped] si le son est interrompu avant (par [stop] ou par un
+     * autre son).
+     */
+    fun play(course: Course, sound: Sound, onDone: (() -> Unit)? = null, onStopped: (() -> Unit)? = null) {
         stop()
+        val mine = token
+        this.onStopped = onStopped
+        val done: () -> Unit = {
+            if (token == mine) this.onStopped = null
+            onDone?.invoke()
+        }
         val (path, text) = when (sound) {
             is Sound.OfItem -> Audio.itemPath(course, sound.item) to (sound.item.tts ?: sound.item.ar)
             is Sound.OfText -> Audio.path(
@@ -48,11 +62,14 @@ class AudioPlayer(context: Context, private val settings: SettingsRepository) {
             ) to sound.text
         }
         val rate = settings.current.speechRate
-        if (path.removePrefix("${Audio.DIR}/") in bundled && playAsset(path, rate, onDone)) return
-        speech.speak(text, rate, onDone)
+        if (path.removePrefix("${Audio.DIR}/") in bundled && playAsset(path, rate, done)) return
+        speech.speak(text, rate, done)
     }
 
     fun stop() {
+        token++
+        val interrupted = onStopped
+        onStopped = null
         media?.let {
             it.setOnCompletionListener(null)
             runCatching { it.stop() }
@@ -60,6 +77,7 @@ class AudioPlayer(context: Context, private val settings: SettingsRepository) {
         }
         media = null
         speech.stop()
+        interrupted?.invoke()
     }
 
     private fun playAsset(path: String, rate: Float, onDone: (() -> Unit)?): Boolean = try {

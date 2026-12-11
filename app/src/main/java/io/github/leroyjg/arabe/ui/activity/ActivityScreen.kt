@@ -93,9 +93,11 @@ import io.github.leroyjg.arabe.content.DialogueScreen
 import io.github.leroyjg.arabe.content.Exercise
 import io.github.leroyjg.arabe.content.Immersion
 import io.github.leroyjg.arabe.content.InstructionSetting
+import io.github.leroyjg.arabe.content.ListeningScreen
 import io.github.leroyjg.arabe.content.PresentScreen
 import io.github.leroyjg.arabe.content.Screen
 import io.github.leroyjg.arabe.content.TipScreen
+import io.github.leroyjg.arabe.content.TranscriptScreen
 import io.github.leroyjg.arabe.content.isGraded
 import io.github.leroyjg.arabe.content.needsHarakat
 import io.github.leroyjg.arabe.data.ProgressRepository
@@ -484,6 +486,8 @@ private fun ScreenBodyContent(vm: PlayerViewModel, playback: Playback, screen: S
             }
             is TipScreen -> TipContent(screen, playback)
             is DialogueScreen -> DialogueContent(screen, playback)
+            is ListeningScreen -> ListeningContent(screen, playback)
+            is TranscriptScreen -> TranscriptContent(screen, playback)
             else -> Unit
         }
     }

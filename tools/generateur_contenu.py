@@ -155,9 +155,10 @@ def analyse(words, fr_, targets, shuffle=True, instruction=None, explain=None, c
     d = {"type": "analysis", "words": words, "fr": fr_, "targets": targets}
     if not shuffle: d["shuffle"] = False
     return _extra(d, instruction, context, explain)
-def typ_q(question, answers, fr_, context=None, instruction=None, explain=None, harakat=False):
+def typ_q(question, answers, fr_, context=None, instruction=None, explain=None, harakat=False, hint=None):
     d = {"type": "typing", "ask": "question", "question": question, "answers": answers, "fr": fr_}
     if harakat: d["harakat"] = True
+    if hint: d["hint"] = hint
     return _extra(d, instruction, context, explain)
 
 def tf(statement, answer, context=None, explain=None):
@@ -206,6 +207,32 @@ def dialogue(title, intro, speakers, lines):
     return {"type": "dialogue", "title": title, "intro": intro,
             "speakers": {k: {"name": n, "voice": v} for k, (n, v) in speakers.items()},
             "lines": [{"speaker": s, "ar": a, "fr": f} for s, a, f in lines]}
+
+# ---------- compréhension orale (docs/comprehension-orale.md) ----------
+def ecoute(format_, title, intro, speakers, lines):
+    """Le document sonore, entendu sans le texte. format_ : voice_message, phone_call, conversation, podcast,
+    radio, announcement ou guided_tour. Les questions qui suivent portent context=ecoute_ctx(n)."""
+    return {"type": "listening", "format": format_, "title": title, "intro": intro,
+            "speakers": {k: {"name": n, "voice": v} for k, (n, v) in speakers.items()},
+            "lines": [{"speaker": s, "ar": a, "fr": f} for s, a, f in lines]}
+
+def ecoute_ctx(name, code="1"):
+    """Contexte d'une question : le petit lecteur qui fait réécouter l'écoute `name#code`."""
+    return {"listening": f"{CH}.{name}#{code}"}
+
+def transcription(name, glossary=(), code="1"):
+    """Fin de l'écoute : le texte, sa traduction et les mots nouveaux [(ar, fr)]."""
+    d = {"type": "transcript", "listening": f"{CH}.{name}#{code}"}
+    if glossary: d["glossary"] = [{"ar": a, "fr": f} for a, f in glossary]
+    return d
+
+def mult(prompt, choices, answers, context=None, explain=None, shuffle=True, instruction=None, hint=None):
+    """Question « coche toutes les bonnes réponses »."""
+    pr = {"fr": prompt} if isinstance(prompt, str) else prompt
+    d = {"type": "multi", "prompt": pr, "choices": [_choice(c) for c in choices], "answers": answers}
+    if not shuffle: d["shuffle"] = False
+    if hint: d["hint"] = hint
+    return _extra(d, instruction, context, explain)
 
 def activity(name, type_, title, icon, screens):
     out = []

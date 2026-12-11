@@ -1,0 +1,168 @@
+{
+  "id": "medine-t4.l01.ecoute",
+  "type": "listening",
+  "title": "Chez le médecin",
+  "screens": [
+    {
+      "id": "medine-t4.l01.ecoute#1",
+      "type": "listening",
+      "format": "conversation",
+      "title": "Chez le médecin",
+      "intro": "Le verbe et son complément, {ar|يَجِبُ} et la mise en garde. Un étudiant malade va voir le médecin de l'université. Écoute la consultation sans le texte, puis réponds aux questions ; tu peux la réécouter autant de fois que tu veux.",
+      "speakers": { "D": { "name": "Le médecin", "voice": "m1" }, "S": { "name": "Saʿīd", "voice": "m2" } },
+      "lines": [
+        {
+          "speaker": "D",
+          "ar": "السَّلَامُ عَلَيْكُمْ. تَفَضَّلِ اجْلِسْ. مِمَّ تَشْكُو؟",
+          "fr": "Que la paix soit sur vous. Je t'en prie, assieds-toi. De quoi te plains-tu ?"
+        },
+        {
+          "speaker": "S",
+          "ar": "وَعَلَيْكُمُ السَّلَامُ يَا دُكْتُورُ. بِي سُعَالٌ شَدِيدٌ مُنْذُ ثَلَاثَةِ أَيَّامٍ، وَصُدَاعٌ فِي الصَّبَاحِ. وَأَمْسِ كَانَ بِي دُوَارٌ فِي الْفَصْلِ.",
+          "fr": "Et sur vous la paix, docteur. J'ai une forte toux depuis trois jours, et un mal de tête le matin. Et hier, j'ai eu un vertige en classe."
+        },
+        { "speaker": "D", "ar": "هَلْ بِكَ حُمَّى؟", "fr": "As-tu de la fièvre ?" },
+        { "speaker": "S", "ar": "لَا أَدْرِي.", "fr": "Je ne sais pas." },
+        { "speaker": "D", "ar": "وَهَلْ تَنَامُ جَيِّدًا؟", "fr": "Et dors-tu bien ?" },
+        {
+          "speaker": "S",
+          "ar": "لَا، فَالسُّعَالُ يُوقِظُنِي فِي اللَّيْلِ مِرَارًا.",
+          "fr": "Non : la toux me réveille plusieurs fois la nuit."
+        },
+        {
+          "speaker": "D",
+          "ar": "سَأَرَى. اِفْتَحْ فَمَكَ، وَأَخْرِجْ لِسَانَكَ. حَسَنًا. حَرَارَتُكَ ثَمَانٍ وَثَلَاثُونَ دَرَجَةً: بِكَ حُمَّى خَفِيفَةٌ.",
+          "fr": "Je vais voir. Ouvre la bouche et sors la langue. Bien. Ta température est de trente-huit degrés : tu as une légère fièvre."
+        },
+        { "speaker": "S", "ar": "هَلْ أَنَا مَرِيضٌ جِدًّا؟", "fr": "Suis-je très malade ?" },
+        {
+          "speaker": "D",
+          "ar": "لَا، لَا تَخَفْ. وَلٰكِنْ يَجِبُ أَنْ تَبْقَى فِي غُرْفَتِكَ يَوْمَيْنِ، وَأَنْ تَشْرَبَ مَاءً كَثِيرًا.",
+          "fr": "Non, n'aie pas peur. Mais tu dois rester dans ta chambre deux jours, et boire beaucoup d'eau."
+        },
+        {
+          "speaker": "D",
+          "ar": "وَهٰذَا دَوَاءٌ لِلسُّعَالِ: مِلْعَقَةٌ فِي الصَّبَاحِ، وَمِلْعَقَةٌ فِي الْمَسَاءِ.",
+          "fr": "Et voici un médicament contre la toux : une cuillère le matin, et une cuillère le soir."
+        },
+        {
+          "speaker": "S",
+          "ar": "وَالدُّرُوسُ يَا دُكْتُورُ؟ عِنْدِي امْتِحَانٌ يَوْمَ الْأَرْبِعَاءِ.",
+          "fr": "Et les cours, docteur ? J'ai un examen mercredi."
+        },
+        {
+          "speaker": "D",
+          "ar": "لَا تَذْهَبْ إِلَى الْجَامِعَةِ قَبْلَ يَوْمِ الْأَرْبِعَاءِ. وَأَعْطِ هٰذِهِ الْوَرَقَةَ أُسْتَاذَكَ.",
+          "fr": "Ne va pas à l'université avant mercredi. Et donne ce papier à ton professeur."
+        },
+        { "speaker": "S", "ar": "جَزَاكَ اللَّهُ خَيْرًا.", "fr": "Qu'Allah te récompense en bien." },
+        {
+          "speaker": "D",
+          "ar": "شَفَاكَ اللَّهُ. وَإِيَّاكَ وَالْمَاءَ الْبَارِدَ!",
+          "fr": "Qu'Allah te guérisse. Et garde-toi de l'eau froide !"
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l01.ecoute#2",
+      "type": "multi",
+      "prompt": { "ar": "مِمَّ يَشْكُو سَعِيدٌ؟" },
+      "choices": [ { "ar": "سُعَالٌ" }, { "ar": "صُدَاعٌ" }, { "ar": "دُوَارٌ" }, { "ar": "عُطَاسٌ" } ],
+      "answers": [0, 1, 2],
+      "hint": "De quoi Saʿīd se plaint-il ?",
+      "context": { "listening": "medine-t4.l01.ecoute#1" },
+      "explain": "{ar|بِي سُعَالٌ شَدِيدٌ}… {ar|وَصُدَاعٌ فِي الصَّبَاحِ. وَأَمْسِ كَانَ بِي دُوَارٌ فِي الْفَصْلِ} : une toux, un mal de tête et, hier, un vertige."
+    },
+    {
+      "id": "medine-t4.l01.ecoute#3",
+      "type": "question",
+      "prompt": { "ar": "مُنْذُ مَتَى بِسَعِيدٍ السُّعَالُ؟" },
+      "choices": [ { "ar": "مُنْذُ ثَلَاثَةِ أَيَّامٍ" }, { "ar": "مُنْذُ يَوْمَيْنِ" }, { "ar": "مُنْذُ أُسْبُوعٍ" } ],
+      "answer": 0,
+      "hint": "Depuis quand Saʿīd tousse-t-il ?",
+      "context": { "listening": "medine-t4.l01.ecoute#1" },
+      "explain": "{ar|بِي سُعَالٌ شَدِيدٌ مُنْذُ ثَلَاثَةِ أَيَّامٍ} : « j'ai une forte toux depuis trois jours »."
+    },
+    {
+      "id": "medine-t4.l01.ecoute#4",
+      "type": "question",
+      "prompt": { "ar": "كَمْ حَرَارَةُ سَعِيدٍ؟" },
+      "choices": [
+        { "ar": "ثَمَانٍ وَثَلَاثُونَ دَرَجَةً" },
+        { "ar": "سَبْعٌ وَثَلَاثُونَ دَرَجَةً" },
+        { "ar": "تِسْعٌ وَثَلَاثُونَ دَرَجَةً" }
+      ],
+      "answer": 0,
+      "hint": "Quelle est la température de Saʿīd ?",
+      "context": { "listening": "medine-t4.l01.ecoute#1" },
+      "explain": "{ar|حَرَارَتُكَ ثَمَانٍ وَثَلَاثُونَ دَرَجَةً} : « ta température est de trente-huit degrés »."
+    },
+    {
+      "id": "medine-t4.l01.ecoute#5",
+      "type": "typing",
+      "ask": "question",
+      "question": "كَمْ يَوْمًا يَجِبُ أَنْ يَبْقَى سَعِيدٌ فِي غُرْفَتِهِ؟",
+      "answers": [
+        "يَوْمَيْنِ.",
+        "يَجِبُ أَنْ يَبْقَى يَوْمَيْنِ.",
+        "يَجِبُ أَنْ يَبْقَى فِي غُرْفَتِهِ يَوْمَيْنِ.",
+        "يَبْقَى يَوْمَيْنِ.",
+        "يَجِبُ أَنْ يَبْقَى سَعِيدٌ فِي غُرْفَتِهِ يَوْمَيْنِ.",
+        "يَبْقَى فِي غُرْفَتِهِ يَوْمَيْنِ."
+      ],
+      "fr": "Deux jours.",
+      "hint": "Combien de jours Saʿīd doit-il rester dans sa chambre ?",
+      "context": { "listening": "medine-t4.l01.ecoute#1" },
+      "explain": "{ar|يَجِبُ أَنْ تَبْقَى فِي غُرْفَتِكَ يَوْمَيْنِ} : « tu dois rester dans ta chambre deux jours »."
+    },
+    {
+      "id": "medine-t4.l01.ecoute#6",
+      "type": "question",
+      "prompt": { "ar": "مَتَى يَأْخُذُ سَعِيدٌ الدَّوَاءَ؟" },
+      "choices": [
+        { "ar": "فِي الصَّبَاحِ وَفِي الْمَسَاءِ" },
+        { "ar": "فِي الصَّبَاحِ فَقَطْ" },
+        { "ar": "بَعْدَ كُلِّ صَلَاةٍ" }
+      ],
+      "answer": 0,
+      "hint": "Quand Saʿīd prend-il le médicament ?",
+      "context": { "listening": "medine-t4.l01.ecoute#1" },
+      "explain": "{ar|مِلْعَقَةٌ فِي الصَّبَاحِ، وَمِلْعَقَةٌ فِي الْمَسَاءِ} : « une cuillère le matin, et une cuillère le soir »."
+    },
+    {
+      "id": "medine-t4.l01.ecoute#7",
+      "type": "question",
+      "prompt": { "ar": "مَاذَا يَفْعَلُ سَعِيدٌ بِالْوَرَقَةِ؟" },
+      "choices": [
+        { "fr": "Il le donne à son professeur" },
+        { "fr": "Il le donne au pharmacien" },
+        { "fr": "Il le garde dans sa chambre" },
+        { "fr": "Il le donne au directeur" }
+      ],
+      "answer": 0,
+      "hint": "Que fait Saʿīd du papier ?",
+      "context": { "listening": "medine-t4.l01.ecoute#1" },
+      "explain": "{ar|وَأَعْطِ هٰذِهِ الْوَرَقَةَ أُسْتَاذَكَ} : « et donne ce papier à ton professeur ». {ar|أَعْطَى} a deux compléments d'objet : {ar|هٰذِهِ الْوَرَقَةَ} et {ar|أُسْتَاذَكَ}."
+    },
+    {
+      "id": "medine-t4.l01.ecoute#8",
+      "type": "question",
+      "prompt": { "ar": "مَاذَا قَالَ الطَّبِيبُ فِي آخِرِ كَلَامِهِ؟" },
+      "choices": [
+        { "ar": "إِيَّاكَ وَالْمَاءَ الْبَارِدَ" },
+        { "ar": "إِيَّاكَ وَالطَّعَامَ الْحَارَّ" },
+        { "ar": "إِيَّاكَ وَالْخُرُوجَ" }
+      ],
+      "answer": 0,
+      "hint": "Qu'a dit le médecin à la fin ?",
+      "context": { "listening": "medine-t4.l01.ecoute#1" },
+      "explain": "{ar|وَإِيَّاكَ وَالْمَاءَ الْبَارِدَ} : « et garde-toi de l'eau froide ». C'est une mise en garde : {ar|إِيَّاكَ}, puis {ar|وَ} et le nom à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l01.ecoute#9",
+      "type": "transcript",
+      "listening": "medine-t4.l01.ecoute#1",
+      "glossary": [ { "ar": "حُمَّى", "fr": "une fièvre" } ]
+    }
+  ]
+}

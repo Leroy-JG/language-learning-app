@@ -107,10 +107,9 @@ Demandée par l'utilisateur : passer en revue toute l'app (contenu des quatre to
     « Portage iOS envisagé ». Contraintes : compte développeur Apple (99 $ par an) pour installer l'app sur un
     iPhone via TestFlight, compilation sur les machines Mac de GitHub Actions, essais sur un vrai iPhone par
     l'utilisateur.
-11. **Compréhension orale (idée de l'utilisateur, 11 décembre, pas commencée)** : l'app n'a presque pas d'écoute
-    pure (les 385 dialogues affichent le texte ; 619 dictées, surtout aux tomes 1 et 2 ; 38 « écoute et
-    choisis »). Projet : pour les tomes 3 et 4 seulement, une courte activité d'écoute **écrite par nous** à un
-    moment choisi du chapitre (texte ou dialogue de 6 à 10 lignes sur le thème et le point de grammaire du
-    chapitre, mots déjà enseignés seulement, entendu sans le texte, 4 ou 5 questions, puis le texte affiché),
-    pas plus d'une par chapitre ; audio enregistré et vérifié ; d'abord un chapitre pilote, que l'utilisateur
-    essaie avant de généraliser.
+11. **Compréhension orale : fait (décembre, branche `claude/comprehension-orale`).** Dix écoutes écrites par nous
+    aux tomes 3 et 4 (une par chapitre au plus, seulement là où le thème sert à converser) : un document entendu
+    sans le texte (message vocal, appel, conversation, podcast, radio, annonce, visite guidée ; 60 à 120 s), 7
+    questions avec un petit lecteur pour réécouter, puis la transcription. Nouveau type d'activité `listening`,
+    écrans `listening` et `transcript`, outil `tools/controle_lexique_ecoutes.py` (lancé par la CI). Voir
+    `docs/comprehension-orale.md`. Reste : les voix enregistrées (avec le reste de l'audio, Azure).

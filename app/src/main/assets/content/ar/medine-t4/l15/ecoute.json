@@ -1,0 +1,174 @@
+{
+  "id": "medine-t4.l15.ecoute",
+  "type": "listening",
+  "title": "Une annonce à l'institut",
+  "screens": [
+    {
+      "id": "medine-t4.l15.ecoute#1",
+      "type": "listening",
+      "format": "announcement",
+      "title": "Une annonce à l'institut",
+      "intro": "L'exception. Le secrétaire de l'institut lit une annonce aux étudiants. Écoute l'annonce sans le texte, puis réponds aux questions ; tu peux la réécouter autant de fois que tu veux.",
+      "speakers": { "S": { "name": "Le secrétaire", "voice": "m3" } },
+      "lines": [
+        {
+          "speaker": "S",
+          "ar": "السَّلَامُ عَلَيْكُمْ. هٰذَا إِعْلَانٌ مِنْ مُدِيرِ الْمَعْهَدِ لِجَمِيعِ الطُّلَّابِ.",
+          "fr": "Que la paix soit sur vous. Ceci est une annonce du directeur de l'institut à tous les étudiants."
+        },
+        {
+          "speaker": "S",
+          "ar": "سَيَكُونُ حَفْلُ النَّاجِحِينَ يَوْمَ الْخَمِيسِ بَعْدَ صَلَاةِ الْعَصْرِ، فِي الْقَاعَةِ الْكَبِيرَةِ، وَيَبْدَأُ بِقِرَاءَةِ الْقُرْآنِ.",
+          "fr": "La cérémonie de ceux qui ont réussi aura lieu jeudi après la prière de l'après-midi, dans la grande salle, et elle commence par une lecture du Coran."
+        },
+        {
+          "speaker": "S",
+          "ar": "يَحْضُرُ الْحَفْلَ جَمِيعُ الطُّلَّابِ إِلَّا طُلَّابَ السَّنَةِ الْأُولَى، فَلَهُمُ امْتِحَانٌ فِي ذٰلِكَ الْوَقْتِ.",
+          "fr": "Tous les étudiants assistent à la cérémonie, sauf les étudiants de première année : ils ont un examen à ce moment-là."
+        },
+        {
+          "speaker": "S",
+          "ar": "وَسَيُعْطِي الْمُدِيرُ جَائِزَةً لِكُلِّ طَالِبٍ نَجَحَ بِتَقْدِيرٍ مُمْتَازٍ، وَلَمْ يَنْجَحْ بِهٰذَا التَّقْدِيرِ إِلَّا ثَلَاثَةُ طُلَّابٍ: يُوسُفُ وَحَامِدٌ وَعُثْمَانُ.",
+          "fr": "Et le directeur donnera un prix à chaque étudiant qui a réussi avec la mention excellent ; seuls trois étudiants ont réussi avec cette mention : Yūsuf, Ḥāmid et ʿUthmān."
+        },
+        {
+          "speaker": "S",
+          "ar": "وَلَا يَدْخُلُ الْقَاعَةَ أَحَدٌ غَيْرُ الطُّلَّابِ وَالْمُدَرِّسِينَ.",
+          "fr": "Et personne n'entre dans la salle à part les étudiants et les enseignants."
+        },
+        {
+          "speaker": "S",
+          "ar": "لَا دُرُوسَ يَوْمَ الْخَمِيسِ بَعْدَ الظُّهْرِ، مَا عَدَا دَرْسَ الْقُرْآنِ، فَهُوَ فِي وَقْتِهِ.",
+          "fr": "Il n'y a pas de cours jeudi après midi, sauf le cours de Coran : il a lieu à son heure."
+        },
+        {
+          "speaker": "S",
+          "ar": "وَبَعْدَ الْحَفْلِ نَشْرَبُ الشَّايَ مَعًا وَنَأْكُلُ التَّمْرَ.",
+          "fr": "Et après la cérémonie, nous boirons le thé ensemble et nous mangerons des dattes."
+        },
+        {
+          "speaker": "S",
+          "ar": "وَمَنْ أَرَادَ أَنْ يَقْرَأَ شَيْئًا مِنَ الْقُرْآنِ فِي الْحَفْلِ فَلْيَكْتُبِ اسْمَهُ فِي مَكْتَبِ الْمُدِيرِ قَبْلَ يَوْمِ الْأَرْبِعَاءِ.",
+          "fr": "Et que celui qui veut lire un passage du Coran pendant la cérémonie écrive son nom au bureau du directeur avant mercredi."
+        },
+        {
+          "speaker": "S",
+          "ar": "وَالسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ.",
+          "fr": "Et que la paix soit sur vous, ainsi que la miséricorde d'Allah et ses bénédictions."
+        }
+      ]
+    },
+    {
+      "id": "medine-t4.l15.ecoute#2",
+      "type": "question",
+      "prompt": { "ar": "مَنْ لَا يَحْضُرُ الْحَفْلَ؟" },
+      "choices": [
+        { "fr": "Les étudiants de première année, parce qu'ils ont un examen" },
+        { "fr": "Les étudiants de première année, parce qu'ils ont le cours de Coran" },
+        { "fr": "Les enseignants, parce qu'ils ont un cours" },
+        { "fr": "Personne : tous les étudiants y assistent" }
+      ],
+      "answer": 0,
+      "hint": "Qui n'assiste pas à la cérémonie ?",
+      "context": { "listening": "medine-t4.l15.ecoute#1" },
+      "explain": "{ar|يَحْضُرُ الْحَفْلَ جَمِيعُ الطُّلَّابِ إِلَّا طُلَّابَ السَّنَةِ الْأُولَى، فَلَهُمُ امْتِحَانٌ فِي ذٰلِكَ الْوَقْتِ} : « tous les étudiants assistent à la cérémonie, sauf les étudiants de première année : ils ont un examen à ce moment-là »."
+    },
+    {
+      "id": "medine-t4.l15.ecoute#3",
+      "type": "question",
+      "prompt": {
+        "ar": "لِمَاذَا «طُلَّابَ» مَنْصُوبٌ فِي: «يَحْضُرُ الْحَفْلَ جَمِيعُ الطُّلَّابِ إِلَّا طُلَّابَ السَّنَةِ الْأُولَى»؟"
+      },
+      "choices": [
+        { "fr": "L'exception est complète et affirmative : l'accusatif est obligatoire" },
+        { "fr": "C'est le complément d'objet du verbe {ar|يَحْضُرُ}" },
+        { "fr": "L'exception est vidée : le mot prend le cas de sa fonction" }
+      ],
+      "answer": 0,
+      "hint": "Pourquoi {ar|طُلَّابَ} est-il à l'accusatif dans cette phrase ?",
+      "context": { "listening": "medine-t4.l15.ecoute#1" },
+      "explain": "L'ensemble d'où l'on exclut est cité ({ar|جَمِيعُ الطُّلَّابِ}) : l'exception est complète ; il n'y a ni négation, ni interdiction, ni question : elle est affirmative. Le mot exclu est donc obligatoirement à l'accusatif, comme dans {ar|جَاءَ الْقَوْمُ إِلَّا زَيْدًا}. Le complément d'objet de {ar|يَحْضُرُ}, c'est {ar|الْحَفْلَ}."
+    },
+    {
+      "id": "medine-t4.l15.ecoute#4",
+      "type": "typing",
+      "ask": "question",
+      "question": "كَمْ طَالِبًا نَجَحَ بِتَقْدِيرٍ مُمْتَازٍ؟",
+      "answers": [
+        "ثَلَاثَةُ طُلَّابٍ.",
+        "ثَلَاثَةٌ.",
+        "ثَلَاثَةُ طُلَّابٍ فَقَطْ.",
+        "ثَلَاثَةٌ فَقَطْ.",
+        "نَجَحَ ثَلَاثَةُ طُلَّابٍ.",
+        "نَجَحَ ثَلَاثَةُ طُلَّابٍ فَقَطْ.",
+        "نَجَحَ ثَلَاثَةُ طُلَّابٍ بِتَقْدِيرٍ مُمْتَازٍ.",
+        "نَجَحَ بِتَقْدِيرٍ مُمْتَازٍ ثَلَاثَةُ طُلَّابٍ.",
+        "لَمْ يَنْجَحْ إِلَّا ثَلَاثَةُ طُلَّابٍ.",
+        "لَمْ يَنْجَحْ بِهٰذَا التَّقْدِيرِ إِلَّا ثَلَاثَةُ طُلَّابٍ."
+      ],
+      "fr": "Trois étudiants.",
+      "hint": "Combien d'étudiants ont réussi avec la mention excellent ?",
+      "context": { "listening": "medine-t4.l15.ecoute#1" },
+      "explain": "{ar|وَلَمْ يَنْجَحْ بِهٰذَا التَّقْدِيرِ إِلَّا ثَلَاثَةُ طُلَّابٍ} : « seuls trois étudiants ont réussi avec cette mention ». Ici, après le {ar|كَمْ} de question, le nom est au singulier et à l'accusatif : {ar|كَمْ طَالِبًا}."
+    },
+    {
+      "id": "medine-t4.l15.ecoute#5",
+      "type": "question",
+      "prompt": { "ar": "«وَلَمْ يَنْجَحْ بِهٰذَا التَّقْدِيرِ إِلَّا ثَلَاثَةُ طُلَّابٍ»: لِمَاذَا «ثَلَاثَةُ» مَرْفُوعٌ؟" },
+      "choices": [
+        { "fr": "L'exception est vidée : sans {ar|إِلَّا}, c'est le sujet de {ar|يَنْجَحْ}" },
+        { "fr": "L'exception est complète : le mot suit le cas du mot précédent" },
+        { "fr": "Après {ar|إِلَّا}, le mot exclu est toujours au nominatif" }
+      ],
+      "answer": 0,
+      "hint": "Pourquoi {ar|ثَلَاثَةُ} est-il au nominatif dans cette phrase ?",
+      "context": { "listening": "medine-t4.l15.ecoute#1" },
+      "explain": "Avant {ar|إِلَّا}, aucun ensemble n'est cité : l'exception est vidée. On fait comme si {ar|إِلَّا} et la négation n'existaient pas : {ar|نَجَحَ ثَلَاثَةُ طُلَّابٍ}. {ar|ثَلَاثَةُ} est le sujet du verbe : il est au nominatif."
+    },
+    {
+      "id": "medine-t4.l15.ecoute#6",
+      "type": "multi",
+      "prompt": { "ar": "مَنْ يَسْتَطِيعُ أَنْ يَدْخُلَ الْقَاعَةَ؟" },
+      "choices": [
+        { "ar": "الطُّلَّابُ" },
+        { "ar": "الْمُدَرِّسُونَ" },
+        { "ar": "آبَاءُ الطُّلَّابِ" },
+        { "ar": "إِخْوَةُ الطُّلَّابِ" }
+      ],
+      "answers": [0, 1],
+      "hint": "Qui peut entrer dans la salle ?",
+      "context": { "listening": "medine-t4.l15.ecoute#1" },
+      "explain": "{ar|وَلَا يَدْخُلُ الْقَاعَةَ أَحَدٌ غَيْرُ الطُّلَّابِ وَالْمُدَرِّسِينَ} : « personne n'entre dans la salle à part les étudiants et les enseignants ». Ici, {ar|غَيْرُ} est un outil d'exception : il veut dire « sauf ». Il prend le cas qu'aurait le mot exclu après {ar|إِلَّا} : l'exception est complète et suit une négation, on peut donc dire {ar|غَيْرُ}, qui suit {ar|أَحَدٌ}, ou {ar|غَيْرَ}, à l'accusatif."
+    },
+    {
+      "id": "medine-t4.l15.ecoute#7",
+      "type": "question",
+      "prompt": { "ar": "هَلْ فِي يَوْمِ الْخَمِيسِ دُرُوسٌ بَعْدَ الظُّهْرِ؟" },
+      "choices": [
+        { "fr": "Non, sauf le cours de Coran" },
+        { "fr": "Non, aucun cours" },
+        { "fr": "Oui, tous les cours, comme d'habitude" },
+        { "fr": "Non, sauf le cours de grammaire" }
+      ],
+      "answer": 0,
+      "hint": "Y a-t-il des cours jeudi après midi ?",
+      "context": { "listening": "medine-t4.l15.ecoute#1" },
+      "explain": "{ar|لَا دُرُوسَ يَوْمَ الْخَمِيسِ بَعْدَ الظُّهْرِ، مَا عَدَا دَرْسَ الْقُرْآنِ} : « il n'y a pas de cours jeudi après midi, sauf le cours de Coran ». Après {ar|مَا عَدَا}, le mot exclu est à l'accusatif : {ar|دَرْسَ}."
+    },
+    {
+      "id": "medine-t4.l15.ecoute#8",
+      "type": "question",
+      "prompt": { "ar": "مَتَى يَكْتُبُ اسْمَهُ مَنْ أَرَادَ أَنْ يَقْرَأَ الْقُرْآنَ فِي الْحَفْلِ؟" },
+      "choices": [
+        { "ar": "قَبْلَ يَوْمِ الْأَرْبِعَاءِ" },
+        { "ar": "يَوْمَ الْخَمِيسِ بَعْدَ الْعَصْرِ" },
+        { "ar": "بَعْدَ الْحَفْلِ" }
+      ],
+      "answer": 0,
+      "hint": "Quand celui qui veut lire le Coran pendant la cérémonie écrit-il son nom ?",
+      "context": { "listening": "medine-t4.l15.ecoute#1" },
+      "explain": "{ar|وَمَنْ أَرَادَ أَنْ يَقْرَأَ شَيْئًا مِنَ الْقُرْآنِ فِي الْحَفْلِ فَلْيَكْتُبِ اسْمَهُ فِي مَكْتَبِ الْمُدِيرِ قَبْلَ يَوْمِ الْأَرْبِعَاءِ} : « que celui qui veut lire un passage du Coran pendant la cérémonie écrive son nom au bureau du directeur avant mercredi ». Jeudi après la prière de l'après-midi, c'est l'heure de la cérémonie."
+    },
+    { "id": "medine-t4.l15.ecoute#9", "type": "transcript", "listening": "medine-t4.l15.ecoute#1" }
+  ]
+}

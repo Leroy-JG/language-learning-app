@@ -23,7 +23,10 @@ MCQ_MODES = {"ar-fr": "arabe → français", "fr-ar": "français → arabe",
 MATCH_MODES = {"ar-fr": "arabe ↔ français", "audio-ar": "audio ↔ arabe", "sing-plur": "singulier ↔ pluriel"}
 ASK = {"fr": "à partir du français", "audio": "dictée", "question": "répondre à la question", "gap": "compléter la phrase"}
 ACT_TYPES = {"vocabulary": "Vocabulaire", "grammar": "Grammaire", "dialogue": "Dialogue",
-             "review": "Révision", "quiz": "Quiz", "test": "Défi", "exam": "Grand défi"}
+             "review": "Révision", "quiz": "Quiz", "test": "Défi", "exam": "Grand défi",
+             "listening": "Compréhension orale"}
+FORMATS = {"voice_message": "🎙️ Message vocal", "phone_call": "📞 Appel téléphonique", "conversation": "💬 Conversation",
+           "podcast": "🎧 Podcast", "radio": "📻 Radio", "announcement": "📢 Annonce", "guided_tour": "🗺️ Visite guidée"}
 
 
 def load(path):
@@ -58,6 +61,8 @@ def context(sc, screens_by_id):
         return f'<div class="ctx"><span class="icon">{ICONS.get(c["icon"], "❓")}</span></div>'
     if "item" in c:
         return f'<div class="ctx">{ar(ITEMS[c["item"]]["ar"])}</div>'
+    if "listening" in c:
+        return '<div class="ctx">🎧 réécouter le document (sans le texte)</div>'
     d = screens_by_id.get(c["dialogue"], {})
     return f'<div class="ctx">🔁 réécouter « {fr(d.get("title", c["dialogue"]))} »</div>'
 
@@ -224,13 +229,17 @@ def render_screen(sc, screens_by_id):
     elif t == "memory":
         mode = {"ar-fr": "arabe ↔ français", "icon-ar": "image ↔ arabe"}[sc["mode"]]
         body = f'<div>Mémoire ({mode}) : {" · ".join(item_line(i) for i in sc["items"])}</div>'
-    elif t == "dialogue":
+    elif t in ("dialogue", "listening"):
         sp = sc["speakers"]
         lines = "".join(
             f'<tr><td class="who">{html.escape(sp[ln["speaker"]]["name"])}</td><td>{ar(ln["ar"])}</td>'
             f'<td class="muted">{fr(ln["fr"])}</td></tr>' for ln in sc["lines"])
-        body = (f'<h4>{fr(sc["title"])}</h4>' + (f'<p class="muted">{fr(sc["intro"])}</p>' if "intro" in sc else "")
+        body = ((f'<div>{FORMATS[sc["format"]]} · entendu sans le texte</div>' if t == "listening" else "")
+                + f'<h4>{fr(sc["title"])}</h4>' + (f'<p class="muted">{fr(sc["intro"])}</p>' if "intro" in sc else "")
                 + f"<table>{lines}</table>")
+    elif t == "transcript":
+        gl = "".join(f'<li>{ar(g["ar"])} : {fr(g["fr"])}</li>' for g in sc.get("glossary", []))
+        body = f'<div>Transcription de l\'écoute (texte et traduction)</div>' + (f'<div>Mots nouveaux :</div><ul>{gl}</ul>' if gl else "")
     return (f'<div class="screen">{head}{common(sc)}{context(sc, screens_by_id)}{body}{explain(sc)}'
             f'<div class="sid">{html.escape(sc["id"])}</div></div>')
 

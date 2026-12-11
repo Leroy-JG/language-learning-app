@@ -29,6 +29,7 @@ import io.github.leroyjg.arabe.AppContainer
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.content.ActivityType
 import io.github.leroyjg.arabe.data.ContentState
+import io.github.leroyjg.arabe.ui.activity.HeadphonesIcon
 
 val LocalAppContainer = staticCompositionLocalOf<AppContainer> { error("AppContainer absent") }
 
@@ -59,6 +60,7 @@ fun ActivityType.label(): Int = when (this) {
     ActivityType.QUIZ -> R.string.activity_type_quiz
     ActivityType.TEST -> R.string.activity_type_test
     ActivityType.EXAM -> R.string.activity_type_exam
+    ActivityType.LISTENING -> R.string.activity_type_listening
 }
 
 fun ActivityType.icon(): ImageVector = when (this) {
@@ -67,4 +69,5 @@ fun ActivityType.icon(): ImageVector = when (this) {
     ActivityType.DIALOGUE -> Icons.Filled.Face
     ActivityType.REVIEW -> Icons.Filled.Refresh
     ActivityType.QUIZ, ActivityType.TEST, ActivityType.EXAM -> Icons.Filled.CheckCircle
+    ActivityType.LISTENING -> HeadphonesIcon
 }

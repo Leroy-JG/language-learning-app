@@ -104,6 +104,9 @@ enum class ActivityType {
 
     /** Examen final d'un tome : comme un quiz noté, et sa réussite valide le tome. */
     @SerialName("exam") EXAM,
+
+    /** Compréhension orale : un document à écouter sans le texte, des questions, puis la transcription. */
+    @SerialName("listening") LISTENING,
 }
 
 /** Quiz noté ou examen : voyelles toujours visibles, pas de reprise des erreurs, note sur 20. */
@@ -124,12 +127,14 @@ data class ActivityFile(
     val screens: List<Screen>,
 )
 
-/** Support affiché au-dessus d'une question : exactement un des trois champs. */
+/** Support affiché au-dessus d'une question : exactement un des quatre champs. */
 @Serializable
 data class ScreenContext(
     val icon: String? = null,
     val item: String? = null,
     val dialogue: String? = null,
+    /** Écoute ([ListeningScreen]) de la même activité : un lecteur permet de la réécouter, sans le texte. */
+    val listening: String? = null,
 )
 
 /** Texte soit français, soit arabe (exactement un des deux). */
@@ -511,6 +516,43 @@ data class DialogueScreen(
     val intro: String? = null,
     val speakers: Map<String, Speaker>,
     val lines: List<DialogueLine>,
+) : Screen
+
+/** Le genre d'un document sonore : il donne l'emoji et le libellé de l'écran d'écoute. */
+@Serializable
+enum class ListeningFormat {
+    @SerialName("voice_message") VOICE_MESSAGE,
+    @SerialName("phone_call") PHONE_CALL,
+    @SerialName("conversation") CONVERSATION,
+    @SerialName("podcast") PODCAST,
+    @SerialName("radio") RADIO,
+    @SerialName("announcement") ANNOUNCEMENT,
+    @SerialName("guided_tour") GUIDED_TOUR,
+}
+
+/**
+ * Document sonore d'une compréhension orale (docs/comprehension-orale.md) : il s'écoute **sans le texte** ;
+ * [intro] situe l'écoute sans rien dire de son contenu. Le texte n'apparaît qu'à la fin, sur la [TranscriptScreen].
+ */
+@Serializable
+@SerialName("listening")
+data class ListeningScreen(
+    override val id: String,
+    val format: ListeningFormat,
+    val title: String,
+    val intro: String,
+    val speakers: Map<String, Speaker>,
+    val lines: List<DialogueLine>,
+) : Screen
+
+/** Fin d'une compréhension orale : le texte de l'écoute [listening], sa traduction et ses mots nouveaux. */
+@Serializable
+@SerialName("transcript")
+data class TranscriptScreen(
+    override val id: String,
+    val listening: String,
+    /** Les mots de l'écoute pas encore enseignés à ce point du parcours (6 au plus). */
+    val glossary: List<BiText> = emptyList(),
 ) : Screen
 
 @Serializable

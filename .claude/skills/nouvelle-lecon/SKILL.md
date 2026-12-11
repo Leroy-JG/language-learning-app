@@ -653,6 +653,25 @@ Niveau, plan et outils sont en place (niveau **vide** tant qu'aucun chapitre n'e
 - **Traductions de versets** : le-coran.com donne parfois une traduction par le sens (2:217, 2:251) : l'astuce explique en français quel mot est le substitutif de quel mot, sans retraduire ; ajouter seulement l'espace avant `;` et `:` (2:49) pour la typographie. Un verset cité deux fois dans le Coran (15:30 et 38:73, 2:251 et 22:40) : donner la première référence.
 - **Outils hors dépôt** (scratchpad, `ch19/`) : `base.py` (arabe entre « » converti en `{ar|…}`, `ana_one` pour les analyses, `R` rappel recopié d'une carte), `items.py`, `s1.py` à `s4.py` (`s4.py` : pratique, bilan, `chapter.json`), `build.sh` (supprime les JSON, relance tout, puis `consignes_arabes.py l19 --ecrire --remplacer` avec `LURATA_NIVEAU=ajroumiya`), `val.sh`, `known.py`, `check.py` (rythme et ordre d'enseignement). **Ne pas lancer `build.sh` pendant qu'un relecteur lit le dossier.** Trois formules arabes ajoutées à `tools/consignes_arabes.py`.
 
+## 2 quadragies. Compréhension orale (tomes 3 et 4) : écrire ou modifier une écoute
+
+Dix chapitres ont une activité `ecoute` (type `listening`, partie « Compréhension orale » juste avant le bilan) :
+tome 3 `l03`, `l06`, `l08`, `l12`, `l14` ; tome 4 `l01`, `l06`, `l08`, `l12`, `l15`. Cahier des charges, liste et
+méthode : `docs/comprehension-orale.md` ; format : `docs/content-format.md` § 9.18.
+- **Modifier le vocabulaire d'un chapitre** peut rendre « nouveau » un mot d'une écoute placée plus loin : relancer
+  `python3 tools/controle_lexique_ecoutes.py` (la CI le lance avec `--strict`).
+- **Une écoute de plus** : une par chapitre au plus, seulement si le thème sert à converser ; 100 à 130 mots ;
+  7 questions au plus ; énoncés comme ceux du chapitre (français aux paliers 1 à 3, `prompt.ar` + `hint` ensuite).
+- **Pièges rencontrés** : l'outil de lexique compare des formes sans voyelles et se trompe dans les deux sens.
+  Un mot `proche` (reconnu en retirant une terminaison) est souvent un faux ami : « شَعَرْتُ » (pas enseigné) pris pour
+  « شَعْرٌ », « مُلَوَّنٌ » pris pour « مَلَّ ». Un mot `connu` peut l'être à tort quand un préfixe a été retiré :
+  « أَلَمٌ » pris pour « لَمْ », « صَحَفِيٌّ » rapproché de « صُحُفٌ ». Chercher chaque mot douteux dans le contenu
+  (sans voyelles) avant de le garder. Formules : « مَعَ السَّلَامَةِ » n'est vue qu'au tome 3, chapitre 5 (avant :
+  « إِلَى اللِّقَاءِ ») ; pas de `لَمَّا` de temps, d'exception `إِلَّا`, de `لَامُ الْأَمْرِ` ni de condition avant les
+  chapitres qui les enseignent ; `لَوْ` seulement pour un irréel du passé.
+- **Une durée hors de 60 à 120 s** (estimée par `Listening.estimatedSeconds`) est refusée par le validateur : allonger
+  d'une phrase utile plutôt que de remplir.
+
 ## 3. Vérifications automatiques
 
 ```

@@ -227,8 +227,9 @@ dont un écran `present` te l'a montré (voir §12).
 }
 ```
 
-- `type` : `vocabulary`, `grammar`, `dialogue`, `review`, `quiz`, `test` ou `exam`. Il détermine la
-  couleur de l'activité ; le contenu est libre (une activité de vocabulaire peut contenir une astuce).
+- `type` : `vocabulary`, `grammar`, `dialogue`, `review`, `quiz`, `test`, `exam` ou `listening`. Il détermine la
+  couleur de l'activité ; le contenu est libre (une activité de vocabulaire peut contenir une astuce), sauf pour
+  `listening` (compréhension orale, forme imposée : voir §9.18).
   `test` et `exam` sont les **défis notés** (repris des quiz du professeur, voir §9.15).
 - `icon` (facultatif) : image de l'activité dans le parcours de l'accueil ; sinon le symbole de
   son type. Une activité `quiz` s'affiche toujours comme la carte « Bilan du chapitre ».
@@ -257,7 +258,7 @@ voyelles toujours affichées, note sur 20, réussi à 12/20.
 | `instruction` | consigne en français ; sinon une consigne par défaut selon le type (en arabe selon le palier `immersion` du chapitre, voir §6) |
 | `instructionAr` | la même consigne **en arabe**, entièrement vocalisée, sans balise (palier d'immersion 2 et plus, tome 3). Refusée sans `instruction` : le français sert d'aide (bouton « FR ») ; elle n'est affichée que si le style des consignes n'est pas « Français » (palier du chapitre ou réglage). On ne l'écrit pas à la main : `python3 tools/consignes_arabes.py lNN --ecrire` la déduit de la table `CONSIGNES` (correspondance exacte, relue par des relecteurs) ; une consigne absente de la table reste en français |
 | `hint` | (`question` et `multi` seulement) la **traduction française d'un énoncé arabe** (`prompt.ar`) : refusée si l'énoncé est en français ; affichée sous l'énoncé, tout de suite en style « Français » ou « arabe puis français », sinon derrière le bouton « FR » |
-| `context` | support affiché au-dessus de la question : `{ "icon": … }`, `{ "item": … }` ou `{ "dialogue": "<id d'écran>" }` (bouton « réécouter ») |
+| `context` | support affiché au-dessus de la question : `{ "icon": … }`, `{ "item": … }`, `{ "dialogue": "<id d'écran>" }` (bouton « réécouter ») ou `{ "listening": "<id d'écran>" }` (petit lecteur de l'écoute, sans le texte, §9.18) |
 | `explain` | explication en français affichée dans le panneau de correction |
 
 ---
@@ -602,13 +603,42 @@ affiche la phrase mot par mot ; l'élève analyse 1 à 4 de ses mots, **étape p
 - Générateur : `analyse(words, fr_, targets, …)`, `ana_word(word, steps, fr_)` et `ana_step(ask, choices, answer, lead=None)` dans
   `tools/generateur_contenu.py`.
 
+### 9.18 `listening` et `transcript` : la compréhension orale
+
+Une activité `listening` (« Compréhension orale », tomes 3 et 4 seulement, une par chapitre au plus) contient, dans
+cet ordre : un écran `listening` (le document sonore, entendu **sans le texte**), 4 à 7 questions (`question`,
+`multi`, `typing` avec `ask: question`) qui portent `"context": {"listening": "<id de l'écran listening>"}`, puis un
+écran `transcript` (le texte, sa traduction et les mots nouveaux). Cahier des charges, liste des écoutes et
+méthode : `docs/comprehension-orale.md`.
+
+```json
+{"id": "medine-t3.l06.ecoute#1", "type": "listening", "format": "voice_message",
+ "title": "Un message vocal du responsable", "intro": "…",
+ "speakers": {"R": {"name": "Le responsable", "voice": "m2"}},
+ "lines": [{"speaker": "R", "ar": "…", "fr": "…"}]}
+{"id": "medine-t3.l06.ecoute#9", "type": "transcript", "listening": "medine-t3.l06.ecoute#1",
+ "glossary": [{"ar": "…", "fr": "…"}]}
+```
+
+| Champ | Rôle |
+|---|---|
+| `format` | `voice_message`, `phone_call`, `conversation`, `podcast`, `radio`, `announcement` ou `guided_tour` : l'emoji et le libellé de l'écran |
+| `title`, `intro` | le titre et la courte présentation (point de grammaire, situation), sans indice sur le contenu |
+| `speakers`, `lines` | comme un `dialogue` : chaque personnage a sa voix ; chaque ligne a son arabe et sa traduction |
+| `listening` (transcript) | l'id de l'écran `listening` de la même activité |
+| `glossary` (transcript) | les mots pas encore enseignés (6 au plus), avec leur traduction (`{ar|…}` pour l'arabe cité) |
+
+- Les questions ratées reviennent **avant** la transcription.
+- Générateur : `ecoute(format_, title, intro, speakers, lines)`, `ecoute_ctx(name)`, `transcription(name, glossary)`.
+- Contrôle du lexique : `python3 tools/controle_lexique_ecoutes.py` (lancé par la CI avec `--strict`).
+
 ## 10. Audio
 
 Aucun nom de fichier audio n'est écrit dans le contenu. Chaque texte arabe qui se lit a un audio :
 élément (`ar`), pluriel, exemple, bloc `example`, formes d'un bloc `compare`, tout d'un bloc
 `breakdown`, phrase complète d'un `fill_gap`, d'un `order` ou d'un `spot`, carte `ar` d'un `sort`,
 réponse dictée et question d'un `typing`, énoncé arabe d'un `true_false`, question et choix arabes
-d'un `question`, ligne de dialogue. Pour chacun, l'app et le script calculent :
+d'un `question`, ligne de dialogue ou d'écoute (`listening`). Pour chacun, l'app et le script calculent :
 
 ```
 empreinte = sha256( "<provider>|<name>|<rate>|<texte NFC envoyé à la synthèse>" ) → 20 premiers caractères hexadécimaux
@@ -616,7 +646,7 @@ fichier   = assets/audio/<empreinte>.mp3
 ```
 
 Le texte envoyé est `tts` s'il est défini (uniquement pour le `ar` d'un élément), sinon le texte arabe.
-La voix est celle du locuteur (dialogue), de l'élément (`voice`), sinon `defaultVoice`.
+La voix est celle du locuteur (dialogue, écoute), de l'élément (`voice`), sinon `defaultVoice`.
 Conséquences :
 - modifier un texte ou une voix change l'empreinte : le script génère le nouveau fichier et signale
   l'ancien comme inutilisé ;
@@ -663,6 +693,10 @@ Conséquences :
 - `context.dialogue` désigne un écran `dialogue` déjà vu.
 - Règles du texte arabe (§3) et balises `{ar|…}` bien formées.
 - Chaque audio attendu existe dans `assets/audio/`.
+- Compréhension orale (§9.18) : un écran `listening` seulement dans une activité `listening`, qui a exactement la
+  forme écoute, 4 à 7 questions, transcription ; durée estimée de 60 à 120 s (`Listening.estimatedSeconds`) ;
+  une seule activité `listening` par chapitre ; `transcript` et `context.listening` renvoient à l'écoute de la
+  même activité, placée avant ; 6 mots au plus dans `glossary`.
 
 ---
 

@@ -35,6 +35,9 @@ jobs:
       - name: Lexique des consignes arabes
         run: python3 tools/controle_lexique_consignes.py --strict
 
+      - name: Lexique des compréhensions orales
+        run: python3 tools/controle_lexique_ecoutes.py --strict
+
       - name: Clé de signature
         env:
           SIGNING_PASSPHRASE: ${{ secrets.SIGNING_PASSPHRASE }}

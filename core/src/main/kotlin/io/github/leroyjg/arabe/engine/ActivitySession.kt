@@ -2,6 +2,7 @@ package io.github.leroyjg.arabe.engine
 
 import io.github.leroyjg.arabe.content.Exercise
 import io.github.leroyjg.arabe.content.Screen
+import io.github.leroyjg.arabe.content.TranscriptScreen
 
 /** Seuil de réussite d'un quiz (docs/content-format.md §8). */
 const val QUIZ_PASS_SCORE = 0.7
@@ -61,7 +62,7 @@ class ActivitySession(val screens: List<Screen>, private val retryMissed: Boolea
         when (outcome) {
             Outcome.WRONG -> {
                 missed += screen.id
-                if (retryMissed) queue.addLast(index) else completed++
+                if (retryMissed) requeue(index) else completed++
             }
             Outcome.COMPLETED_WITH_MISTAKES -> {
                 missed += screen.id
@@ -69,5 +70,14 @@ class ActivitySession(val screens: List<Screen>, private val retryMissed: Boolea
             }
             Outcome.VIEWED, Outcome.CORRECT -> completed++
         }
+    }
+
+    /**
+     * Un exercice raté revient en fin d'activité, mais avant la transcription d'une compréhension orale :
+     * elle donne les réponses.
+     */
+    private fun requeue(index: Int) {
+        val transcript = queue.indexOfFirst { screens[it] is TranscriptScreen }
+        if (transcript < 0) queue.addLast(index) else queue.add(transcript, index)
     }
 }

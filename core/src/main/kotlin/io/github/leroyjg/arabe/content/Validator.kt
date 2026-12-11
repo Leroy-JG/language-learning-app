@@ -172,6 +172,9 @@ class Validator(
             if (last != ActivityType.QUIZ && last?.isGraded != true) {
                 warn(w, "la dernière activité n'est pas un quiz")
             }
+            if (chapter.activities.count { it.file.type == ActivityType.LISTENING } > 1) {
+                err(w, "une seule compréhension orale par chapitre")
+            }
             checkItems(chapter)
             for (activity in chapter.activities) checkActivity(activity)
         }
@@ -230,9 +233,47 @@ class Validator(
                     err(it.id, "un quiz noté ne contient que des écrans question ou multi")
                 }
             }
+            if (f.type == ActivityType.LISTENING) checkListeningActivity(f)
             inGradedActivity = f.type.isGraded
             for (screen in f.screens) checkScreen(activity, screen)
             inGradedActivity = false
+        }
+
+        /**
+         * Compréhension orale (docs/comprehension-orale.md) : l'écoute, puis 4 à 7 questions qui la font réécouter,
+         * puis sa transcription.
+         */
+        fun checkListeningActivity(f: ActivityFile) {
+            val w = f.id
+            val listening = f.screens.firstOrNull() as? ListeningScreen
+            if (listening == null) {
+                err(w, "une compréhension orale commence par son écran listening")
+                return
+            }
+            if (f.screens.count { it is ListeningScreen } != 1) err(w, "une seule écoute par compréhension orale")
+            val transcript = f.screens.last() as? TranscriptScreen
+            if (transcript == null || f.screens.count { it is TranscriptScreen } != 1) {
+                err(w, "une compréhension orale finit par la transcription de son écoute (et n'en a qu'une)")
+            }
+            val questions = f.screens.drop(1).dropLast(1)
+            if (questions.size !in Listening.QUESTIONS) {
+                err(w, "il faut ${Listening.QUESTIONS.first} à ${Listening.QUESTIONS.last} questions, et non ${questions.size}")
+            }
+            for (q in questions) {
+                val ok = q is QuestionScreen || q is MultiScreen || (q is TypingScreen && q.ask == TypingAsk.QUESTION)
+                if (!ok) err(q.id, "une compréhension orale ne pose que des questions (question, multi, typing « question »)")
+                if (q is Exercise && q.context?.listening != listening.id) {
+                    err(q.id, "la question doit faire réécouter l'écoute : context.listening = ${listening.id}")
+                }
+            }
+            val seconds = Listening.estimatedSeconds(listening)
+            if (seconds !in Listening.SECONDS) {
+                err(
+                    listening.id,
+                    "durée estimée $seconds s (${Listening.words(listening)} mots) hors de " +
+                        "${Listening.SECONDS.first} à ${Listening.SECONDS.last} s",
+                )
+            }
         }
 
         fun checkScreen(activity: Activity, screen: Screen) {
@@ -263,6 +304,8 @@ class Validator(
                 is QuestionScreen -> checkQuestion(w, screen, activity.file.type)
                 is MultiScreen -> checkMulti(w, screen, activity.file.type)
                 is DialogueScreen -> checkDialogue(w, screen)
+                is ListeningScreen -> checkListening(w, screen, activity)
+                is TranscriptScreen -> checkTranscript(w, screen, activity)
                 is SortScreen -> checkSort(w, screen, pos)
                 is SpotScreen -> checkSpot(w, screen)
                 is BuildScreen -> checkBuild(w, screen, pos)
@@ -280,13 +323,20 @@ class Validator(
             }
             screen.explain?.let { fr("$w.explain", it) }
             val c = screen.context ?: return
-            if (listOfNotNull(c.icon, c.item, c.dialogue).size != 1) err(w, "context doit avoir exactement un champ")
+            if (listOfNotNull(c.icon, c.item, c.dialogue, c.listening).size != 1) err(w, "context doit avoir exactement un champ")
             c.icon?.let { if (it !in Icons.NAMES) err(w, "icône inconnue : $it") }
             c.item?.let { presented(w, it, pos) }
             c.dialogue?.let { d ->
                 val dPos = index.position(d)
                 val dScreen = index.activityOf(d)?.screens?.firstOrNull { it.id == d }
                 if (dPos == null || dScreen !is DialogueScreen || dPos >= pos) err(w, "dialogue inconnu ou pas encore vu : $d")
+            }
+            c.listening?.let { l ->
+                val lPos = index.position(l)
+                val lScreen = index.activityOf(l)?.screens?.firstOrNull { it.id == l }
+                if (lPos == null || lScreen !is ListeningScreen || lPos >= pos || lPos.activity != pos.activity) {
+                    err(w, "écoute inconnue, pas encore entendue ou d'une autre activité : $l")
+                }
             }
         }
 
@@ -704,6 +754,38 @@ class Validator(
             }
         }
 
+        fun checkListening(w: String, screen: ListeningScreen, activity: Activity) {
+            if (activity.file.type != ActivityType.LISTENING) err(w, "écran listening hors d'une compréhension orale")
+            fr("$w.title", screen.title)
+            fr("$w.intro", screen.intro)
+            if (screen.speakers.isEmpty()) err(w, "aucun locuteur")
+            for ((key, sp) in screen.speakers) {
+                if (sp.name.isBlank()) err(w, "locuteur $key sans nom")
+                if (sp.voice !in course.file.voices) err(w, "voix inconnue : ${sp.voice}")
+            }
+            if (screen.lines.isEmpty()) err(w, "écoute vide")
+            val used = screen.lines.map { it.speaker }.toSet()
+            screen.speakers.keys.filterNot { it in used }.forEach { err(w, "locuteur $it qui ne parle pas") }
+            screen.lines.forEachIndexed { i, line ->
+                if (line.speaker !in screen.speakers) err("$w.lines[$i]", "locuteur inconnu : ${line.speaker}")
+                ar("$w.lines[$i].ar", line.ar)
+                fr("$w.lines[$i].fr", line.fr)
+            }
+        }
+
+        fun checkTranscript(w: String, screen: TranscriptScreen, activity: Activity) {
+            if (activity.file.type != ActivityType.LISTENING) err(w, "transcription hors d'une compréhension orale")
+            if (activity.screens.none { it.id == screen.listening && it is ListeningScreen }) {
+                err(w, "écoute inconnue dans cette activité : ${screen.listening}")
+            }
+            if (screen.glossary.size > Listening.MAX_GLOSSARY) err(w, "plus de ${Listening.MAX_GLOSSARY} mots nouveaux")
+            duplicates(screen.glossary.map { letters(it.ar) }).forEach { err(w, "mot nouveau en double : $it") }
+            screen.glossary.forEachIndexed { i, g ->
+                ar("$w.glossary[$i].ar", g.ar)
+                fr("$w.glossary[$i].fr", g.fr)
+            }
+        }
+
         // ---------- contrôles globaux ----------
 
         /**
@@ -785,6 +867,8 @@ class Validator(
             is QuestionScreen -> "question"
             is MultiScreen -> "multi"
             is DialogueScreen -> "dialogue"
+            is ListeningScreen -> "listening"
+            is TranscriptScreen -> "transcript"
             is SortScreen -> "sort"
             is SpotScreen -> "spot"
             is BuildScreen -> "build"
