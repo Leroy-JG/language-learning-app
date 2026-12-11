@@ -75,7 +75,7 @@ Demandée par l'utilisateur : passer en revue toute l'app (contenu des quatre to
      - `قُدَامَى` (leçon 19) : attesté comme pluriel de `قَدِيمٌ` (Qāmūs : `قُدَمَاءُ وَقُدَامَى وَقَدَائِمُ`) ; la note du mot cite déjà `قُدَمَاءُ`. Voir `docs/sources.md`.
      - `مَوْعِدٌ` (leçon 17) : pluriel **`مَوَاعِدُ`** (PDF ; pluriel régulier, donné aussi par le Wasīṭ et le Rāʾid d'après Almaany), désormais celui de l'app ; `مَوَاعِيدُ`, pluriel de `مِيعَادٌ` très employé aussi pour `مَوْعِدٌ`, est signalé dans la note. `الْحَمْزَاتُ` / `الطَّلْحَاتُ` : exemples non repris, rien à faire. Voir `docs/sources-lecon-17.md`.
      - Leçon 6 (voir `docs/sources.md`) : `قَهْوَةٌ` n'a pas de pluriel dans l'app (le PDF donne `قَهْوَاتٌ`, omis) ; `قِدْرٌ` reste féminin (genre usuel des dictionnaires, comme le livre).
-3. **Audio de qualité** avec `tools/generate_audio.py` (écrit en décembre, Azure Speech ; reste : la clé de l'utilisateur, puis la génération) :
+3. **Audio de qualité : fait (11 décembre, option A, Azure Speech gratuit).** 3 350 MP3 dans `app/src/main/assets/audio/` (mots des éléments, lignes et mots nouveaux des écoutes), contrôlés par reconnaissance vocale ; outil et procédure : `tools/generate_audio.py`, `docs/comprehension-orale.md` § 5. Historique :
    - Lire le manifeste produit par `./gradlew -p core audioManifest` (`core/build/audio-manifest.json` : texte, voix, nom de fichier = empreinte).
    - Générer les MP3 avec edge-tts (voix de `course.json`) dans `app/src/main/assets/audio/ar/`.
    - Produire une page d'écoute HTML pour que l'utilisateur valide chaque audio.
@@ -112,4 +112,4 @@ Demandée par l'utilisateur : passer en revue toute l'app (contenu des quatre to
     sans le texte (message vocal, appel, conversation, podcast, radio, annonce, visite guidée ; 60 à 120 s), 7
     questions avec un petit lecteur pour réécouter, puis la transcription. Nouveau type d'activité `listening`,
     écrans `listening` et `transcript`, outil `tools/controle_lexique_ecoutes.py` (lancé par la CI). Voir
-    `docs/comprehension-orale.md`. Reste : les voix enregistrées (avec le reste de l'audio, Azure).
+    `docs/comprehension-orale.md`. Voix enregistrées avec Azure (11 décembre).

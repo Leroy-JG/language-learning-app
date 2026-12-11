@@ -139,7 +139,9 @@ def normaliser(texte: str) -> str:
 
 
 def reconnaissance(session: requests.Session, region: str, cle: str, fichier: Path) -> str:
-    wav = subprocess.run(["ffmpeg", "-v", "error", "-i", str(fichier), "-ar", "16000", "-ac", "1", "-f", "wav", "-"],
+    wav = subprocess.run(["ffmpeg", "-v", "error", "-i", str(fichier),
+                          # Un peu de silence autour : sans lui, la reconnaissance n'entend pas les mots très courts.
+                          "-af", "adelay=600,apad=pad_dur=0.8", "-ar", "16000", "-ac", "1", "-f", "wav", "-"],
                          capture_output=True, check=True).stdout
     url = (f"https://{region}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1"
            "?language=ar-SA&format=detailed")
@@ -213,6 +215,8 @@ def main() -> int:
     p.add_argument("--verifier", action="store_true")
     p.add_argument("--nettoyer", action="store_true")
     p.add_argument("--reconnaitre", type=Path, metavar="RAPPORT.tsv")
+    p.add_argument("--seulement", type=Path, metavar="RAPPORT.tsv",
+                   help="avec --reconnaitre : ne réécouter que les audios de ce rapport dont la ressemblance est < 0,8")
     args = p.parse_args()
 
     manifeste = json.loads(MANIFESTE.read_text(encoding="utf-8"))
@@ -226,6 +230,11 @@ def main() -> int:
     url = f"https://{args.region}.tts.speech.microsoft.com/cognitiveservices/v1"
     cle = os.environ.get("AZURE_SPEECH_KEY", "cle-ajoutee-par-le-proxy")
     if args.reconnaitre:
+        if args.seulement:
+            import csv
+            garder = {r["fichier"] for r in csv.DictReader(args.seulement.open(encoding="utf-8"), delimiter="\t")
+                      if float(r["ressemblance"]) < 0.8}
+            manifeste = [e for e in manifeste if e["file"] in garder]
         return reconnaitre(manifeste, args.region, cle, args.reconnaitre, args.paralleles)
     session = requests.Session()
 

@@ -107,8 +107,8 @@ exercice est toujours possible : seul l'id reste figé.
   "id": "ar",
   "title": "Arabe",
   "voices": {
-    "m1": { "provider": "edge", "name": "ar-SA-HamedNeural", "rate": "-10%" },
-    "f1": { "provider": "edge", "name": "ar-SA-ZariyahNeural", "rate": "-10%" }
+    "m1": { "provider": "azure", "name": "ar-SA-HamedNeural", "rate": "-10%" },
+    "f1": { "provider": "azure", "name": "ar-SA-ZariyahNeural", "rate": "-10%" }
   },
   "defaultVoice": "m1",
   "levels": ["medine-t1"]
