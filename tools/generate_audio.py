@@ -1,19 +1,21 @@
 #!/usr/bin/env python3
 """Génère les audios du cours avec Azure Speech (voix neuronales), décision de l'utilisateur : « option A ».
 
-Ce qui est enregistré : le mot (ou la phrase) de chaque élément, et les lignes et les mots nouveaux des
-compréhensions orales (`Audio.recorded` dans core). Tout le reste est lu par la voix du téléphone.
+Ce qui est enregistré : le mot (ou la phrase) de chaque élément, les lignes et les mots nouveaux des
+compréhensions orales, et la phrase des dictées sans élément (`Audio.recorded` dans core). Tout le reste est lu
+par la voix du téléphone.
 
 Étapes :
   1. ./gradlew -p core audioManifest            écrit core/build/audio-manifest.json (fichier, voix, vitesse, texte)
-  2. python3 tools/generate_audio.py --region westeurope
+  2. python3 tools/generate_audio.py --region francecentral
        génère les MP3 manquants dans app/src/main/assets/audio/ (déjà présents : sautés ; on peut relancer)
   3. python3 tools/generate_audio.py --verifier  contrôle chaque fichier (MP3 lisible, durée plausible)
   4. python3 tools/generate_audio.py --nettoyer  supprime les MP3 qui ne servent plus (mot corrigé ou retiré)
   5. python3 tools/generate_audio.py --region francecentral --reconnaitre rapport.tsv
        fait « réécouter » chaque MP3 par la reconnaissance vocale d'Azure et liste ceux dont le texte reconnu
        s'écarte du texte attendu (lettres seulement : la reconnaissance n'écrit pas les voyelles) ; à vérifier
-       à l'oreille, car la reconnaissance se trompe aussi sur un mot isolé.
+       à l'oreille, car la reconnaissance se trompe aussi sur un mot isolé. Avec --seulement ANCIEN.tsv, ne
+       réécoute que les fichiers dont la ressemblance y est sous 0,8 (par exemple une liste de nouveaux fichiers).
 
 La clé : variable AZURE_SPEECH_KEY. Dans l'environnement cloud, la clé est un « secret réseau » que le proxy
 ajoute lui-même à chaque requête vers <région>.tts.speech.microsoft.com : le script envoie alors une valeur

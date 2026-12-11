@@ -39,7 +39,8 @@ object Audio {
 
     /**
      * Les audios enregistrés (décision de l'utilisateur, « option A ») : le mot (ou la phrase) de chaque élément, et
-     * les lignes et les mots nouveaux des compréhensions orales. Tout le reste est lu par la voix du téléphone.
+     * les lignes et les mots nouveaux des compréhensions orales, et la phrase des dictées sans élément (`typing` avec
+     * `ask: audio`), où la voix est le seul indice. Tout le reste est lu par la voix du téléphone.
      * C'est la liste que `tools/generate_audio.py` génère et que la validation contrôle.
      */
     fun recorded(course: Course): Set<AudioNeed> {
@@ -53,6 +54,10 @@ object Audio {
                 out += AudioNeed(ArabicScript.nfc(line.ar), screen.speakers[line.speaker]?.voice ?: default)
             }
             is TranscriptScreen -> screen.glossary.forEach { out += AudioNeed(ArabicScript.nfc(it.ar), default) }
+            // Dictée sans élément : on n'a que la voix pour répondre (ajouté le 11 décembre).
+            is TypingScreen -> if (screen.ask == TypingAsk.AUDIO && screen.item == null) {
+                screen.answers?.firstOrNull()?.let { out += AudioNeed(ArabicScript.nfc(it), default) }
+            }
             else -> Unit
         }
         return out

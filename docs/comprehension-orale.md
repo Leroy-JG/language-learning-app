@@ -111,13 +111,14 @@ ajoutées pour les écoutes à plusieurs personnes (`ar-QA-MoazNeural` et `ar-AE
 
 Outil : `tools/generate_audio.py` (Azure Speech, voix de `course.json`, fournisseur `azure`). Il génère la liste
 `Audio.recorded` (option A : le mot de chaque élément, plus les lignes et les mots nouveaux des écoutes, 3 350
-audios, environ 63 000 caractères, dans l'offre gratuite d'Azure) d'après `./gradlew -p core audioManifest`,
+audios, environ 63 000 caractères ; puis, le 11 décembre aussi, la phrase des 617 dictées sans élément, 598 audios
+de plus, environ 19 000 caractères ; 3 948 audios en tout, dans l'offre gratuite d'Azure) d'après `./gradlew -p core audioManifest`,
 puis `--verifier` contrôle chaque MP3 (lisible, durée plausible) et `--nettoyer` retire ceux qui ne servent plus.
 Un audio manquant n'est qu'un avertissement de la validation : la voix du téléphone le remplace.
 
 Fabrication : Azure rend un son brut (WAV 24 kHz), `ffmpeg` coupe le silence du début et de la fin (Azure allonge
-les mots courts à près de 2 s) puis le compresse une seule fois en MP3 (48 kbit/s, mono) ; les 3 350 audios
-pèsent environ 39 Mo. Contrôle par reconnaissance vocale (`--reconnaitre rapport.tsv`, puis `--seulement
+les mots courts à près de 2 s) puis le compresse une seule fois en MP3 (48 kbit/s, mono) ; les 3 948 audios
+pèsent environ 48 Mo. Contrôle par reconnaissance vocale (`--reconnaitre rapport.tsv`, puis `--seulement
 rapport.tsv` pour réécouter les écarts avec plus de silence autour) : le texte reconnu est comparé lettre par
 lettre au texte attendu. Résultat du 11 décembre : les 118 lignes des écoutes reconnues à 92 % au moins, les
 phrases de trois mots et plus toutes justes ; les écarts restants sont des mots isolés d'une ou deux syllabes,
