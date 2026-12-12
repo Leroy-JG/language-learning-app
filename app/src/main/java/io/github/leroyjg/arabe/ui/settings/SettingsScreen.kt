@@ -326,6 +326,7 @@ fun SettingsScreen() {
                         )
                     }
                     InfoRow(stringResource(R.string.settings_about_offline), stringResource(R.string.settings_about_offline_text))
+                    InfoRow(stringResource(R.string.settings_about_free), stringResource(R.string.settings_about_free_text))
                     InfoRow(stringResource(R.string.settings_about_credits), stringResource(R.string.settings_about_credits_text))
                 }
                 Spacer(Modifier.height(8.dp))

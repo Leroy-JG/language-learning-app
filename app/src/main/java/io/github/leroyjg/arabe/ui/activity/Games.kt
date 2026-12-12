@@ -63,7 +63,7 @@ import io.github.leroyjg.arabe.engine.PreparedMemory
 import io.github.leroyjg.arabe.engine.PreparedSort
 import io.github.leroyjg.arabe.engine.PreparedSpot
 import io.github.leroyjg.arabe.ui.LocalAppContainer
-import io.github.leroyjg.arabe.ui.eightPointStar
+import io.github.leroyjg.arabe.ui.lamLogo
 import io.github.leroyjg.arabe.ui.text.ArabicText
 import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
 import io.github.leroyjg.arabe.ui.text.RichText
@@ -386,12 +386,12 @@ private fun MemoryTile(
             .clickable(enabled = !faceUp, onClick = onClick),
     ) {
         if (rotation <= 90f) {
-            // Dos de la carte : couleur de l'app et étoile à huit branches.
+            // Dos de la carte : couleur de l'app et logo (lām) en contour.
             Box(
                 Modifier.fillMaxSize()
                     .background(scheme.primary, RoundedCornerShape(14.dp))
                     .drawBehind {
-                        eightPointStar(Offset(size.width / 2, size.height / 2), size.minDimension * 0.28f, starColor, 2.dp.toPx())
+                        lamLogo(Offset(size.width / 2, size.height / 2), size.minDimension * 0.62f, starColor, 2.dp.toPx())
                     }
                     .semantics { contentDescription = hidden },
             )

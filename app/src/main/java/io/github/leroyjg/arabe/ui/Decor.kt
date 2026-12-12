@@ -15,16 +15,18 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.DrawStyle
+import androidx.compose.ui.graphics.drawscope.Fill
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
 import io.github.leroyjg.arabe.review.Mastery
 import io.github.leroyjg.arabe.ui.theme.AppTheme
-import kotlin.math.PI
-import kotlin.math.cos
-import kotlin.math.sin
 
 /** Icônes de la barre de navigation (tracés dessinés pour l'app). */
 object AppIcons {
@@ -56,26 +58,57 @@ object AppIcons {
 }
 
 /**
- * Étoile à huit branches (khatam), motif de l'art islamique : décor discret des cartes.
- * [center] et [radius] en pixels.
+ * Le logo de Loura : un lām gras au bec doré, coupé en biais comme la pointe d'un calame.
+ * Deux tracés (le corps et le bec, séparés par une fine fente), dans une boîte de
+ * [WIDTH] × [HEIGHT] unités recadrée sur la forme elle-même : centrer cette boîte centre le lām.
+ * Tracés calculés par `tools/logo_lam.js` (même dessin que l'icône `ic_launcher_foreground.xml`).
  */
-fun DrawScope.eightPointStar(center: Offset, radius: Float, color: Color, strokeWidth: Float) {
-    fun star(r: Float): Path {
-        val inner = r * (cos(PI / 4) / cos(PI / 8)).toFloat()
-        val path = Path()
-        for (i in 0 until 16) {
-            val angle = (i * PI / 8 - PI / 2).toFloat()
-            val rr = if (i % 2 == 0) r else inner
-            val x = center.x + rr * cos(angle)
-            val y = center.y + rr * sin(angle)
-            if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
-        }
-        path.close()
-        return path
+object LamLogo {
+    const val WIDTH = 125.4f
+    const val HEIGHT = 168.2f
+
+    val body: Path by lazy { PathParser().parsePathString(BODY).toPath() }
+    val nib: Path by lazy { PathParser().parsePathString(NIB).toPath() }
+
+    private const val BODY =
+        "M89.7 41.8L91.9 68.5L92.9 83.7L93.4 96.4L93.4 101.8L93.3 106.1L93 108.9L92.4 112.4L91.9 114.7" +
+        "L90.9 117.3L89.8 119.6L88.4 121.9L86.8 123.8L85.1 125.2L82.9 126.7L79.9 128.1L76.9 129.2L73.3 130" +
+        "L69.2 130.7L64.6 131.2L57.7 131.6L51.9 131.7L47.4 131.5L43.8 131.2L39.8 130.6L36.7 129.9L33.6 129" +
+        "L30.7 127.7L27.9 126.2L25.7 124.8L23 122.6L21 120.6L19.1 118.3L17.3 115.7L15.7 112.8L14.6 110.4" +
+        "L13.4 107L12.5 103.9L11.9 100.6L11.6 97.2L11.6 93.8L11.9 90.7L12.4 87.5L13.2 84.7L14.4 81.2L16 77.6" +
+        "L16.3 76.6L16.4 75.6L16.2 74.5L15.8 73.6L15.1 72.8L14.2 72.2L13.2 71.9L12.2 71.8L11.1 72L10.2 72.5" +
+        "L9.4 73.2L8.8 74L6.8 78.4L5.3 81.9L4 85.5L2.2 91.5L0.9 97.6L0.1 103.9L0 110L0.2 114.6L0.5 118" +
+        "L1.3 122.4L2 125.7L3.3 130L4.5 133.2L5.9 136.3L7.5 139.3L10 143.2L12.1 146L14.3 148.6L16.8 151.2" +
+        "L19.4 153.5L22.3 155.8L25.3 157.9L28.4 159.8L32.8 162L36.3 163.5L39.9 164.8L43.6 165.9L47.4 166.8" +
+        "L51.4 167.4L55.4 167.9L59.4 168.2L63.2 168.2L67.1 168.1L72.1 167.6L75.8 167L80.7 166L84.4 165" +
+        "L88 163.8L91.5 162.4L94.9 160.7L97.2 159.5L100.4 157.4L102.5 155.9L105.6 153.5L107.5 151.7" +
+        "L110.2 148.9L111.9 146.9L113.6 144.8L115.8 141.5L117.1 139.1L118.9 135.5L120 133L121.4 129.2" +
+        "L122.2 126.5L123.3 122.5L124.3 116.9L125.1 109.5L125.4 103.4L125.3 94.5L125 84.5L124.3 72.8" +
+        "L120.8 28.2Z"
+    private const val NIB = "M87.7 13.7L89.4 37L120.4 23.4L119 0Z"
+}
+
+/**
+ * Dessine le logo (lām) centré sur [center], haut de [height] pixels. Sans [strokeWidth] : formes
+ * pleines (corps en [color], bec en [nibColor]) ; avec : contour seul, d'épaisseur [strokeWidth]
+ * pixels, pour le filigrane des cartes.
+ */
+fun DrawScope.lamLogo(
+    center: Offset,
+    height: Float,
+    color: Color,
+    strokeWidth: Float? = null,
+    nibColor: Color = color,
+) {
+    val factor = height / LamLogo.HEIGHT
+    withTransform({
+        translate(center.x - LamLogo.WIDTH * factor / 2, center.y - height / 2)
+        scale(factor, factor, pivot = Offset.Zero)
+    }) {
+        val style: DrawStyle = if (strokeWidth == null) Fill else Stroke(width = strokeWidth / factor, join = StrokeJoin.Round)
+        drawPath(LamLogo.body, color, style = style)
+        drawPath(LamLogo.nib, nibColor, style = style)
     }
-    drawPath(star(radius), color, style = Stroke(width = strokeWidth))
-    drawPath(star(radius * 0.62f), color, style = Stroke(width = strokeWidth))
-    drawCircle(color, radius = radius * 0.3f, center = center, style = Stroke(width = strokeWidth))
 }
 
 /** Trois barres de maîtrise, à la Busuu : rouge (à travailler), jaune (à revoir), vert (acquis). */

@@ -97,7 +97,7 @@ import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.MasteryBars
 import io.github.leroyjg.arabe.ui.WithContent
 import io.github.leroyjg.arabe.ui.activity.SpeakerButton
-import io.github.leroyjg.arabe.ui.eightPointStar
+import io.github.leroyjg.arabe.ui.lamLogo
 import io.github.leroyjg.arabe.ui.text.ArabicText
 import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
 import io.github.leroyjg.arabe.ui.text.RichText
@@ -351,7 +351,7 @@ private fun DueBanner(title: String, text: String) {
         Modifier.fillMaxWidth()
             .clip(RoundedCornerShape(24.dp))
             .background(Brush.linearGradient(listOf(Brand.Emerald, Brand.EmeraldDeep)))
-            .drawBehind { eightPointStar(Offset(size.width - 40.dp.toPx(), size.height / 2), 70.dp.toPx(), star, 2.dp.toPx()) }
+            .drawBehind { lamLogo(Offset(size.width - 44.dp.toPx(), size.height / 2), 132.dp.toPx(), star, 2.dp.toPx()) }
             .padding(20.dp),
     ) {
         Column(Modifier.padding(end = 56.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
