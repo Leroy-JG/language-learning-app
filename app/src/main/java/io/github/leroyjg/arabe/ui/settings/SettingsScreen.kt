@@ -83,6 +83,7 @@ fun SettingsScreen() {
     val msgExported = stringResource(R.string.settings_exported)
     val msgExportFailed = stringResource(R.string.settings_export_failed)
     val msgImported = stringResource(R.string.settings_imported)
+    val msgImportFailed = stringResource(R.string.settings_import_failed)
     val msgImportInvalid = stringResource(R.string.settings_import_invalid)
     val msgReset = stringResource(R.string.settings_reset_done)
     val msgReminderDenied = stringResource(R.string.settings_reminder_denied)
@@ -324,8 +325,8 @@ fun SettingsScreen() {
                 TextButton(onClick = {
                     pendingImport = null
                     scope.launch {
-                        withContext(Dispatchers.IO) { container.backup.restore(file) }
-                        snackbar.showSnackbar(msgImported)
+                        val ok = withContext(Dispatchers.IO) { runCatching { container.backup.restore(file) }.isSuccess }
+                        snackbar.showSnackbar(if (ok) msgImported else msgImportFailed)
                     }
                 }) { Text(stringResource(R.string.settings_import_confirm)) }
             },

@@ -819,14 +819,23 @@ private fun StatTile(label: String, value: String, color: Color, modifier: Modif
     }
 }
 
+/** L'avertissement « aucune voix arabe » n'est montré qu'une fois par lancement de l'app, pas à chaque activité. */
+private object NoVoiceWarningState {
+    var shown = false
+}
+
 @Composable
 private fun NoVoiceWarning(status: PhoneSpeech.Status) {
-    var dismissed by rememberSaveable { mutableStateOf(false) }
+    var dismissed by rememberSaveable { mutableStateOf(NoVoiceWarningState.shown) }
     if (status == PhoneSpeech.Status.NO_ARABIC_VOICE && !dismissed) {
+        val close = {
+            dismissed = true
+            NoVoiceWarningState.shown = true
+        }
         AlertDialog(
-            onDismissRequest = { dismissed = true },
+            onDismissRequest = close,
             text = { Text(stringResource(R.string.no_arabic_voice)) },
-            confirmButton = { TextButton(onClick = { dismissed = true }) { Text(stringResource(android.R.string.ok)) } },
+            confirmButton = { TextButton(onClick = close) { Text(stringResource(android.R.string.ok)) } },
         )
     }
 }

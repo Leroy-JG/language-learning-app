@@ -334,7 +334,9 @@ fun MemoryContent(p: PreparedMemory, vm: PlayerViewModel, playback: Playback) {
                             faceUp = found || i in vm.memoryOpen,
                             found = found,
                             onClick = {
-                                if (card.face == MemoryFace.ARABIC && !found && i !in vm.memoryOpen) {
+                                // Pas de son pour une troisième carte touchée pendant que deux sont ouvertes : elle ne se retourne pas.
+                                val accepted = vm.feedback == null && vm.memoryOpen.size < 2
+                                if (accepted && card.face == MemoryFace.ARABIC && !found && i !in vm.memoryOpen) {
                                     playback.play(Sound.OfItem(card.item))
                                 }
                                 haptics.tick()
