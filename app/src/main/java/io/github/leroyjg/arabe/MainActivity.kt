@@ -6,11 +6,17 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -18,7 +24,9 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import io.github.leroyjg.arabe.data.ContentState
 import io.github.leroyjg.arabe.data.ThemeMode
+import io.github.leroyjg.arabe.ui.LoadingScreen
 import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.activity.ActivityScreen
 import io.github.leroyjg.arabe.ui.activity.ReviewKind
@@ -61,7 +69,14 @@ class MainActivity : ComponentActivity() {
                         autoPlay = settings.autoPlay,
                     ),
                 ) {
-                    AppNavHost()
+                    val contentState by container.content.state.collectAsStateWithLifecycle()
+                    Box(Modifier.fillMaxSize()) {
+                        AppNavHost()
+                        // Écran d'ouverture tant que les cours se chargent, puis fondu vers l'app.
+                        AnimatedVisibility(visible = contentState == ContentState.Loading, enter = EnterTransition.None, exit = fadeOut()) {
+                            LoadingScreen()
+                        }
+                    }
                 }
             }
         }

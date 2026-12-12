@@ -6,6 +6,12 @@ import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -23,6 +29,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -48,6 +56,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
@@ -66,7 +76,6 @@ import io.github.leroyjg.arabe.BuildConfig
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.content.InstructionSetting
 import io.github.leroyjg.arabe.data.BackupFile
-import io.github.leroyjg.arabe.data.ContentState
 import io.github.leroyjg.arabe.data.Settings
 import io.github.leroyjg.arabe.data.ThemeMode
 import io.github.leroyjg.arabe.data.studyTotals
@@ -98,7 +107,6 @@ fun SettingsScreen() {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val snackbar = remember { SnackbarHostState() }
-    val contentState by container.content.state.collectAsStateWithLifecycle()
     var pendingImport by remember { mutableStateOf<BackupFile?>(null) }
     var confirmReset by rememberSaveable { mutableStateOf(false) }
     var showReport by rememberSaveable { mutableStateOf(false) }
@@ -318,26 +326,18 @@ fun SettingsScreen() {
                     ) { confirmReset = true }
                 }
 
-                Section(stringResource(R.string.settings_section_about)) {
+                // Repliée par défaut : inutile de tout afficher d'un coup.
+                CollapsibleSection(stringResource(R.string.settings_section_about)) {
                     InfoRow(stringResource(R.string.app_name), stringResource(R.string.settings_version, BuildConfig.VERSION_NAME))
-                    InfoRow(stringResource(R.string.settings_about_content), stringResource(R.string.settings_about_content_text))
-                    InfoRow(stringResource(R.string.settings_about_prerequisite), stringResource(R.string.settings_about_prerequisite_text))
+                    InfoRow(stringResource(R.string.settings_about_offline), stringResource(R.string.settings_about_offline_text))
+                    InfoRow(stringResource(R.string.settings_about_free), stringResource(R.string.settings_about_free_text))
                     val site = stringResource(R.string.settings_about_sources_site)
                     LinkInfoRow(
-                        title = stringResource(R.string.settings_about_sources),
-                        text = stringResource(R.string.settings_about_sources_text, site),
+                        title = stringResource(R.string.settings_about_credits),
+                        text = stringResource(R.string.settings_about_credits_text, site),
                         link = site,
                         url = stringResource(R.string.settings_about_sources_url),
                     )
-                    (contentState as? ContentState.Ready)?.let { ready ->
-                        InfoRow(
-                            stringResource(R.string.settings_about_load),
-                            stringResource(R.string.settings_about_load_text, ready.loadMillis / 1000.0),
-                        )
-                    }
-                    InfoRow(stringResource(R.string.settings_about_offline), stringResource(R.string.settings_about_offline_text))
-                    InfoRow(stringResource(R.string.settings_about_free), stringResource(R.string.settings_about_free_text))
-                    InfoRow(stringResource(R.string.settings_about_credits), stringResource(R.string.settings_about_credits_text))
                 }
                 Spacer(Modifier.height(8.dp))
             }
@@ -395,6 +395,32 @@ private fun Section(title: String, content: @Composable () -> Unit) {
         )
         Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surface, modifier = Modifier.fillMaxWidth()) {
             Column(Modifier.padding(vertical = 6.dp)) { content() }
+        }
+    }
+}
+
+/** Comme [Section], mais repliée au départ : un appui sur le titre la déplie ou la replie. */
+@Composable
+private fun CollapsibleSection(title: String, content: @Composable () -> Unit) {
+    var open by rememberSaveable { mutableStateOf(false) }
+    val rotation by animateFloatAsState(if (open) 180f else 0f, label = "flèche")
+    Column {
+        Row(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { open = !open }.padding(start = 8.dp, top = 4.dp, bottom = 6.dp, end = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                title.uppercase(),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.weight(1f),
+            )
+            Icon(Icons.Filled.KeyboardArrowDown, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.rotate(rotation))
+        }
+        AnimatedVisibility(visible = open, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
+            Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surface, modifier = Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(vertical = 6.dp)) { content() }
+            }
         }
     }
 }
