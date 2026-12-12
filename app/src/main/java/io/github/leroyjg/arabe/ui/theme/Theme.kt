@@ -9,7 +9,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -22,6 +21,19 @@ import io.github.leroyjg.arabe.review.Mastery
 val NotoNaskh = FontFamily(
     Font(R.font.noto_naskh_arabic_regular, FontWeight.Normal),
     Font(R.font.noto_naskh_arabic_bold, FontWeight.Bold),
+)
+
+/**
+ * Police de tous les textes en français (et du nom « Loura ») : Baloo 2, ronde et chaleureuse
+ * (SIL Open Font License 1.1, limitée aux alphabets latins). L'arabe garde [NotoNaskh] ; un
+ * caractère absent de Baloo 2 (✓, ≠…) est pris dans la police du téléphone.
+ */
+val Baloo2 = FontFamily(
+    Font(R.font.baloo2_regular, FontWeight.Normal),
+    Font(R.font.baloo2_medium, FontWeight.Medium),
+    Font(R.font.baloo2_semibold, FontWeight.SemiBold),
+    Font(R.font.baloo2_bold, FontWeight.Bold),
+    Font(R.font.baloo2_extrabold, FontWeight.ExtraBold),
 )
 
 /** Couleurs de la marque, identiques en thème clair et sombre (bandeaux en dégradé). */
@@ -138,9 +150,30 @@ private val AppTypography = Typography().let { t ->
         titleLarge = t.titleLarge.copy(fontWeight = FontWeight.Bold),
         titleMedium = t.titleMedium.copy(fontWeight = FontWeight.SemiBold),
         bodyLarge = t.bodyLarge.copy(fontSize = 17.sp, lineHeight = 26.sp),
-        labelLarge = TextStyle(fontSize = 16.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.3.sp),
+        // Hauteur de ligne fixée : Baloo 2 a de grandes marges verticales (prévues pour le
+        // devanagari) qui, sans elle, grandiraient les boutons.
+        labelLarge = t.labelLarge.copy(fontSize = 16.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.3.sp, lineHeight = 20.sp),
     )
-}
+}.withFontFamily(Baloo2)
+
+/** Le même jeu de styles, tous dans la police [family]. */
+private fun Typography.withFontFamily(family: FontFamily): Typography = copy(
+    displayLarge = displayLarge.copy(fontFamily = family),
+    displayMedium = displayMedium.copy(fontFamily = family),
+    displaySmall = displaySmall.copy(fontFamily = family),
+    headlineLarge = headlineLarge.copy(fontFamily = family),
+    headlineMedium = headlineMedium.copy(fontFamily = family),
+    headlineSmall = headlineSmall.copy(fontFamily = family),
+    titleLarge = titleLarge.copy(fontFamily = family),
+    titleMedium = titleMedium.copy(fontFamily = family),
+    titleSmall = titleSmall.copy(fontFamily = family),
+    bodyLarge = bodyLarge.copy(fontFamily = family),
+    bodyMedium = bodyMedium.copy(fontFamily = family),
+    bodySmall = bodySmall.copy(fontFamily = family),
+    labelLarge = labelLarge.copy(fontFamily = family),
+    labelMedium = labelMedium.copy(fontFamily = family),
+    labelSmall = labelSmall.copy(fontFamily = family),
+)
 
 @Composable
 fun ArabeTheme(darkTheme: Boolean, content: @Composable () -> Unit) {

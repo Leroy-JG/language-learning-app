@@ -37,4 +37,10 @@ pré-version.
 
 ## Licences
 
+Loura est gratuite et doit le rester : on peut la partager librement, telle quelle, mais il est
+interdit de la vendre, de s'en servir dans un but commercial ou lucratif, de la reproduire pour en
+faire une autre app ou de la modifier. Conditions complètes : [`LICENSE.md`](LICENSE.md).
+
 - Police Noto Naskh Arabic : SIL Open Font License 1.1 (`docs/licenses/OFL-NotoNaskhArabic.txt`).
+- Police Baloo 2 : SIL Open Font License 1.1 (`docs/licenses/OFL-Baloo2.txt`).
+- Icônes OpenMoji : CC BY-SA 4.0 (`docs/licenses/OpenMoji.txt`).

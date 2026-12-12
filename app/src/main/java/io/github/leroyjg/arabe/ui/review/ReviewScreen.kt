@@ -91,16 +91,18 @@ import io.github.leroyjg.arabe.review.Mastery
 import io.github.leroyjg.arabe.review.ReviewCard
 import io.github.leroyjg.arabe.review.ReviewPlanner
 import io.github.leroyjg.arabe.review.ReviewScheduler
+import io.github.leroyjg.arabe.ui.CourseBadge
 import io.github.leroyjg.arabe.ui.GenderTag
 import io.github.leroyjg.arabe.ui.IconImages
 import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.MasteryBars
 import io.github.leroyjg.arabe.ui.WithContent
 import io.github.leroyjg.arabe.ui.activity.SpeakerButton
-import io.github.leroyjg.arabe.ui.eightPointStar
+import io.github.leroyjg.arabe.ui.lamLogo
 import io.github.leroyjg.arabe.ui.text.ArabicText
 import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
 import io.github.leroyjg.arabe.ui.text.RichText
+import io.github.leroyjg.arabe.ui.text.firstBaselineAt
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 import io.github.leroyjg.arabe.ui.theme.Brand
 import io.github.leroyjg.arabe.ui.theme.NotoNaskh
@@ -351,7 +353,7 @@ private fun DueBanner(title: String, text: String) {
         Modifier.fillMaxWidth()
             .clip(RoundedCornerShape(24.dp))
             .background(Brush.linearGradient(listOf(Brand.Emerald, Brand.EmeraldDeep)))
-            .drawBehind { eightPointStar(Offset(size.width - 40.dp.toPx(), size.height / 2), 70.dp.toPx(), star, 2.dp.toPx()) }
+            .drawBehind { lamLogo(Offset(size.width - 44.dp.toPx(), size.height / 2), 132.dp.toPx(), star, 2.dp.toPx()) }
             .padding(20.dp),
     ) {
         Column(Modifier.padding(end = 56.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -637,11 +639,17 @@ private fun GrammarTab(
             for (chapter in chapters) {
                 item(key = "c-" + chapter.id) {
                     Row(Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Image(painterResource(R.drawable.icon_puzzle), contentDescription = null, modifier = Modifier.size(36.dp))
+                        // Icône du cours du chapitre : on ne confond pas les chapitres de deux cours.
+                        CourseBadge(chapter.levelId, size = 36.dp)
                         Spacer(Modifier.width(12.dp))
                         Column {
                             Text((chapter.file.label ?: stringResource(R.string.chapter_label, chapter.file.number)), style = MaterialTheme.typography.titleLarge)
-                            RichText(chapter.file.title.fr, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            RichText(
+                                chapter.file.title.fr,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.firstBaselineAt(SubtitleBaseline),
+                            )
                         }
                     }
                 }
@@ -691,6 +699,12 @@ private fun GrammarTab(
     }
 }
 
+/**
+ * Ligne de base de la première ligne d'un sous-titre (corps 14 sp) sous son titre : à mi-chemin
+ * entre celle d'une ligne tout en français et celle d'une ligne qui contient de l'arabe.
+ */
+private val SubtitleBaseline = 18.sp
+
 private fun topicSummary(topic: Activity): List<String> = topic.screens.filterIsInstance<TipScreen>().map { it.title }
 
 @Composable
@@ -706,6 +720,7 @@ private fun TopicRow(topic: Activity, mastery: Mastery?, onClick: () -> Unit) {
                     color = scheme.onSurfaceVariant,
                     keepHarakat = true,
                     maxLines = 2,
+                    modifier = Modifier.firstBaselineAt(SubtitleBaseline),
                 )
             }
             Spacer(Modifier.width(12.dp))

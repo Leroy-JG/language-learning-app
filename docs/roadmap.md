@@ -1,5 +1,19 @@
 # Feuille de route
 
+## Phase bêta (depuis le 12 décembre)
+
+L'app est considérée comme finie : l'utilisateur la teste et la fait tester par d'autres personnes.
+
+- **Ce qui compte maintenant :** les retours des testeurs (bugs, erreurs de contenu, ce qui gêne ou manque).
+  Chaque retour est vérifié, corrigé par une petite modification relue, puis publié (lien de l'APK).
+- **Où arrivent les retours :** directement de l'utilisateur, ou par « Signaler un problème » (e-mail préparé dans
+  l'app, avec la version, le téléphone et l'exercice en cours).
+- **Dernières nouveautés avant la bêta (12 décembre) :** nouveau logo (lām au bec doré) et police Baloo 2, icônes
+  des cours, temps d'étude, conditions d'utilisation (`LICENSE.md`).
+- **Durée totale estimée des cours :** environ 207 h 36 (12 456 minutes, `TimeEstimate`, leçons et défis, hors
+  révisions) : tome 1 34 h 36, tome 2 54 h 05, tome 3 30 h 39, tome 4 35 h 30, Morphologie 1 8 h 29,
+  Al-Ajroumiya 34 h 15, Morphologie 2 10 h 02.
+
 ## Fait
 
 - **Moteur :** le contenu est en JSON, un validateur fait échouer le build si le contenu est incohérent, et 14 types d'écrans fonctionnent.

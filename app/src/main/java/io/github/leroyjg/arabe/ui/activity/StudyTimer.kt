@@ -1,0 +1,59 @@
+package io.github.leroyjg.arabe.ui.activity
+
+import android.os.SystemClock
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import io.github.leroyjg.arabe.engine.StudyClock
+import io.github.leroyjg.arabe.engine.StudyKind
+import io.github.leroyjg.arabe.ui.LocalAppContainer
+import kotlinx.coroutines.delay
+
+/** Toutes les 30 secondes, le temps compté est enregistré (rien n'est perdu si Android ferme l'app). */
+private const val SAVE_EVERY_MILLIS = 30_000L
+
+private fun now(): Long = SystemClock.elapsedRealtime()
+
+private fun SessionKind.studyKind(): StudyKind = when (this) {
+    is SessionKind.Lesson -> StudyKind.LESSONS
+    SessionKind.VocabularyReview -> StudyKind.VOCABULARY
+    is SessionKind.GrammarReview -> StudyKind.GRAMMAR
+}
+
+/**
+ * Compte, sans rien afficher, le temps d'étude de la séance en cours (leçon ou défi, révision du vocabulaire ou de
+ * la grammaire) : seulement quand l'écran de la séance est visible, et au plus cinq minutes après le dernier geste
+ * (voir [StudyClock]). Renvoie le modificateur qui repère les gestes, à poser sur l'écran de la séance ; il ne
+ * consomme aucun toucher.
+ */
+@Composable
+fun rememberStudyTimer(kind: SessionKind): Modifier {
+    val store = LocalAppContainer.current.studyTime
+    val studyKind = remember(kind) { kind.studyKind() }
+    val clock = remember { StudyClock() }
+    LifecycleResumeEffect(studyKind) {
+        clock.resume(now())
+        onPauseOrDispose {
+            clock.pause(now())
+            store.add(studyKind, clock.take(now()))
+        }
+    }
+    LaunchedEffect(studyKind) {
+        while (true) {
+            delay(SAVE_EVERY_MILLIS)
+            store.add(studyKind, clock.take(now()))
+        }
+    }
+    return Modifier.pointerInput(clock) {
+        awaitPointerEventScope {
+            while (true) {
+                awaitPointerEvent(PointerEventPass.Initial)
+                clock.touch(now())
+            }
+        }
+    }
+}

@@ -60,7 +60,6 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.painterResource
@@ -79,21 +78,22 @@ import io.github.leroyjg.arabe.content.Immersion
 import io.github.leroyjg.arabe.content.InstructionStyle
 import io.github.leroyjg.arabe.content.Level
 import io.github.leroyjg.arabe.content.isGraded
+import io.github.leroyjg.arabe.data.studyTotals
 import io.github.leroyjg.arabe.engine.ActivityStats
 import io.github.leroyjg.arabe.engine.CourseProgress
 import io.github.leroyjg.arabe.engine.TimeEstimate
 import io.github.leroyjg.arabe.ui.AppIcons
+import io.github.leroyjg.arabe.ui.CourseBadge
 import io.github.leroyjg.arabe.ui.IconImages
 import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.WithContent
-import io.github.leroyjg.arabe.ui.eightPointStar
+import io.github.leroyjg.arabe.ui.lamLogo
 import io.github.leroyjg.arabe.ui.icon
 import io.github.leroyjg.arabe.ui.label
 import io.github.leroyjg.arabe.ui.report.ReportProblemDialog
 import io.github.leroyjg.arabe.ui.text.ArabicText
 import io.github.leroyjg.arabe.ui.text.RichText
 import io.github.leroyjg.arabe.ui.theme.AppTheme
-import io.github.leroyjg.arabe.ui.theme.Brand
 import java.time.LocalDate
 
 private fun levelOf(course: Course, activity: Activity?): Level? =
@@ -120,6 +120,9 @@ fun LearnScreen(onOpenActivity: (String) -> Unit) {
             val entries by container.progress.dayEntries.collectAsStateWithLifecycle(initialValue = null)
             val settings by container.settings.state.collectAsStateWithLifecycle()
             val stats = remember(entries) { entries?.let { ActivityStats(it, LocalDate.now()) } }
+            // Temps d'étude (compté en silence pendant les séances), montré dans « Ma régularité ».
+            val studyDays by container.studyTime.days.collectAsStateWithLifecycle()
+            val study = remember(studyDays) { studyTotals(studyDays) }
             var showStats by rememberSaveable { mutableStateOf(false) }
             var showReport by rememberSaveable { mutableStateOf(false) }
             // Le tome choisi à la main est retenu d'un lancement de l'app à l'autre.
@@ -187,7 +190,7 @@ fun LearnScreen(onOpenActivity: (String) -> Unit) {
                 }
             }
             if (showStats && stats != null) {
-                StatsDialog(stats, settings.dailyGoal, onDismiss = { showStats = false })
+                StatsDialog(stats, study, settings.dailyGoal, onDismiss = { showStats = false })
             }
             if (showReport) {
                 ReportProblemDialog(screenId = null, onDismiss = { showReport = false })
@@ -230,7 +233,7 @@ private fun LevelHeader(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    LevelBadge()
+                    CourseBadge(level.id)
                     RichText(level.file.title, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
                     Icon(
                         Icons.Filled.KeyboardArrowDown,
@@ -242,7 +245,7 @@ private fun LevelHeader(
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                     course.levels.forEach { l ->
                         DropdownMenuItem(
-                            leadingIcon = { LevelBadge() },
+                            leadingIcon = { CourseBadge(l.id) },
                             text = {
                                 Column {
                                     RichText(l.file.title, style = MaterialTheme.typography.titleMedium)
@@ -293,16 +296,6 @@ private fun LevelHeader(
         Spacer(Modifier.height(12.dp))
         ProgressWithBadge(fraction)
     }
-}
-
-/** Pastille émeraude ornée d'une étoile à huit branches dorée : l'emblème d'un tome. */
-@Composable
-private fun LevelBadge() {
-    Box(
-        Modifier.size(30.dp)
-            .background(Brush.linearGradient(listOf(Brand.Emerald, Brand.EmeraldDeep)), CircleShape)
-            .drawBehind { eightPointStar(center, 9.dp.toPx(), Brand.Gold, 1.3.dp.toPx()) },
-    )
 }
 
 /** Durée à la minute près (« 5 min », « 1 h 05 », « 2 h »). */
@@ -356,7 +349,7 @@ private fun LevelSoon() {
     ) {
         Column(
             Modifier.fillMaxWidth()
-                .drawBehind { eightPointStar(Offset(size.width / 2, 56.dp.toPx()), 64.dp.toPx(), scheme.primary.copy(alpha = 0.12f), 2.dp.toPx()) }
+                .drawBehind { lamLogo(Offset(size.width / 2, 56.dp.toPx()), 112.dp.toPx(), scheme.primary.copy(alpha = 0.12f), 2.dp.toPx()) }
                 .padding(horizontal = 24.dp, vertical = 40.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -408,8 +401,8 @@ private fun ChapterCard(
                 Modifier.fillMaxWidth()
                     .clickable(onClick = onToggle)
                     .drawBehind {
-                        // Étoile à huit branches en filigrane, dans le coin.
-                        eightPointStar(Offset(size.width - 34.dp.toPx(), 30.dp.toPx()), 64.dp.toPx(), star, 2.dp.toPx())
+                        // Logo (lām) en contour, en filigrane dans le coin.
+                        lamLogo(Offset(size.width - 44.dp.toPx(), 34.dp.toPx()), 124.dp.toPx(), star, 2.dp.toPx())
                     }
                     .padding(start = 20.dp, end = 16.dp, top = 18.dp, bottom = 18.dp),
                 verticalAlignment = Alignment.CenterVertically,

@@ -69,12 +69,14 @@ import io.github.leroyjg.arabe.data.BackupFile
 import io.github.leroyjg.arabe.data.ContentState
 import io.github.leroyjg.arabe.data.Settings
 import io.github.leroyjg.arabe.data.ThemeMode
+import io.github.leroyjg.arabe.data.studyTotals
 import io.github.leroyjg.arabe.engine.ActivityStats
 import io.github.leroyjg.arabe.reminder.DailyReminder
 import io.github.leroyjg.arabe.ui.AppIcons
 import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.backup.BackupActions
 import io.github.leroyjg.arabe.ui.backup.rememberBackupActions
+import io.github.leroyjg.arabe.ui.home.studyDuration
 import io.github.leroyjg.arabe.ui.report.ReportProblemDialog
 import io.github.leroyjg.arabe.ui.text.ArabicText
 import io.github.leroyjg.arabe.ui.theme.AppTheme
@@ -258,6 +260,13 @@ fun SettingsScreen() {
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 6.dp),
                     )
+                    // Temps d'étude (le « temps de jeu ») : le total ici, le détail dans « Ma régularité ».
+                    val studyDays by container.studyTime.days.collectAsStateWithLifecycle()
+                    val studyTotal = remember(studyDays) { studyTotals(studyDays).totalMillis }
+                    InfoRow(
+                        stringResource(R.string.study_time_title),
+                        stringResource(R.string.settings_study_time, studyDuration(studyTotal)),
+                    )
                     SwitchRow(
                         stringResource(R.string.settings_reminder),
                         stringResource(R.string.settings_reminder_hint),
@@ -326,6 +335,7 @@ fun SettingsScreen() {
                         )
                     }
                     InfoRow(stringResource(R.string.settings_about_offline), stringResource(R.string.settings_about_offline_text))
+                    InfoRow(stringResource(R.string.settings_about_free), stringResource(R.string.settings_about_free_text))
                     InfoRow(stringResource(R.string.settings_about_credits), stringResource(R.string.settings_about_credits_text))
                 }
                 Spacer(Modifier.height(8.dp))
