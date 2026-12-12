@@ -101,9 +101,13 @@ Demandée par l'utilisateur : passer en revue toute l'app (contenu des quatre to
 8. **Immersion du tome 4 : fait (décembre).** Réviser (vocabulaire) suit le palier du chapitre où chaque mot est
    présenté (`Immersion.levelOfItem`) ; `tools/controle_lexique_consignes.py` vérifie qu'une consigne arabe
    n'emploie que des mots déjà vus (lancé par la CI).
-9. **Vitesse de démarrage** : le cours entier (26 Mo de JSON, 3 050 fichiers) est relu à chaque lancement
-   (0,25 à 0,6 s sur un ordinateur, sans doute plusieurs fois plus sur un téléphone). La durée mesurée s'affiche
-   dans Paramètres, « À propos » : si elle dépasse 2 s, compacter le JSON à la compilation ou charger par tome.
+9. **Vitesse de démarrage : fait (12 décembre).** Le cours entier (26 Mo de JSON, 3 060 fichiers) est relu à chaque
+   lancement ; le décodage du JSON en est l'essentiel. `ContentLoader.loadConcurrently` décode désormais les fichiers
+   des chapitres en parallèle sur tous les cœurs (même résultat et mêmes erreurs que `load`, vérifié par
+   `ConcurrentLoadTest`) : sur 4 cœurs, 3,7 fois plus rapide en code interprété (le cas d'un téléphone au premier
+   lancement). Un profil de démarrage (`app/src/main/baseline-prof.txt`, installé par `profileinstaller`) laisse
+   Android précompiler le chargement. La durée mesurée s'affiche dans Paramètres, « À propos » ; si elle dépasse encore
+   2 s, pistes suivantes : un seul fichier compact assemblé à la compilation, ou un chargement par tome.
 10. **Version iPhone (envisagée, pas commencée)** : Kotlin Multiplatform + Compose Multiplatform ; voir CLAUDE.md,
     « Portage iOS envisagé ». Contraintes : compte développeur Apple (99 $ par an) pour installer l'app sur un
     iPhone via TestFlight, compilation sur les machines Mac de GitHub Actions, essais sur un vrai iPhone par

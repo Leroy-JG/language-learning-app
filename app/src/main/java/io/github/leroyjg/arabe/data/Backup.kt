@@ -1,10 +1,14 @@
 package io.github.leroyjg.arabe.data
 
+import io.github.leroyjg.arabe.review.CardKind
+import io.github.leroyjg.arabe.review.Grade
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import java.io.ByteArrayOutputStream
 import java.io.InputStream
 import java.io.OutputStream
 import java.time.Instant
+import java.time.LocalDate
 
 /** Fichier de sauvegarde de la progression (export / import manuel). */
 @Serializable
@@ -73,11 +77,8 @@ class BackupManager(private val progress: ProgressDao, private val review: Revie
         out.bufferedWriter(Charsets.UTF_8).use { it.write(json.encodeToString(BackupFile.serializer(), file)) }
     }
 
-    /** Lit et vérifie un fichier ; renvoie null s'il n'est pas une sauvegarde de l'app. */
-    fun read(input: InputStream): BackupFile? = runCatching {
-        val text = input.bufferedReader(Charsets.UTF_8).use { it.readText() }
-        json.decodeFromString(BackupFile.serializer(), text)
-    }.getOrNull()?.takeIf { it.format in ACCEPTED_FORMATS && it.version in 1..VERSION && it.isValid() }
+    /** Lit et vérifie un fichier ; renvoie null s'il n'est pas une sauvegarde de l'app (voir [BackupReader]). */
+    fun read(input: InputStream): BackupFile? = BackupReader.read(input)
 
     /** Remplace toute la progression par celle de la sauvegarde. */
     suspend fun restore(file: BackupFile) {
@@ -104,17 +105,75 @@ class BackupManager(private val progress: ProgressDao, private val review: Revie
         review.replaceAll(emptyList(), emptyList(), emptyList())
     }
 
-    private fun BackupFile.isValid(): Boolean =
-        results.all { it.activityId.isNotBlank() && it.score in 0.0..1.0 } &&
-            cards.map { it.key }.toSet().size == cards.size &&
-            cards.all { it.key.isNotBlank() && it.stability.isFinite() && it.stability > 0 && it.difficulty.isFinite() } &&
-            saved.map { it.itemId }.toSet().size == saved.size
-
     companion object {
         const val FORMAT = "loura-progression"
 
         /** Les sauvegardes faites avant le changement de nom de l'app restent lisibles. */
-        private val ACCEPTED_FORMATS = setOf(FORMAT, "lurata-progression")
+        internal val ACCEPTED_FORMATS = setOf(FORMAT, "lurata-progression")
         const val VERSION = 1
     }
+}
+
+/**
+ * Lecture d'un fichier de sauvegarde. Le fichier vient de l'extérieur (il a pu être modifié à la main, ou ne pas être
+ * une sauvegarde du tout) : sa taille est bornée et chaque valeur est vérifiée avant de toucher aux bases.
+ */
+internal object BackupReader {
+    /** Taille maximale d'un fichier de sauvegarde (une sauvegarde réelle pèse bien moins). */
+    const val MAX_BYTES = 32L * 1024 * 1024
+    private const val MAX_ID_LENGTH = 200
+    private const val MAX_XP = 100_000
+    private const val MAX_COUNT = 1_000_000
+    private const val MAX_STABILITY = 1_000_000.0
+    private const val MAX_DAY = 84_000L
+
+    private val json = Json { ignoreUnknownKeys = true }
+
+    /** Le texte du fichier, ou null s'il dépasse [MAX_BYTES] (un fichier énorme saturerait la mémoire). */
+    private fun readLimited(input: InputStream): String? {
+        val out = ByteArrayOutputStream()
+        val buffer = ByteArray(64 * 1024)
+        var total = 0L
+        while (true) {
+            val n = input.read(buffer)
+            if (n < 0) break
+            total += n
+            if (total > MAX_BYTES) return null
+            out.write(buffer, 0, n)
+        }
+        return String(out.toByteArray(), Charsets.UTF_8)
+    }
+
+    /** Le fichier lu, ou null s'il n'est pas une sauvegarde de l'app valable. */
+    fun read(input: InputStream): BackupFile? = runCatching {
+        val text = readLimited(input) ?: return null
+        json.decodeFromString(BackupFile.serializer(), text)
+    }.getOrNull()?.takeIf { it.format in BackupManager.ACCEPTED_FORMATS && it.version in 1..BackupManager.VERSION && it.isValid() }
+
+    /** Chaque valeur est de celles que l'app écrit elle-même : un fichier modifié à la main ne peut rien casser. */
+    private fun BackupFile.isValid(): Boolean =
+        results.all { it.isValid() } && cards.all { it.isValid() } && logs.all { it.isValid() } && saved.all { it.isValid() } &&
+            cards.map { it.key }.toSet().size == cards.size &&
+            saved.map { it.itemId }.toSet().size == saved.size
+
+    private fun BackupResult.isValid(): Boolean =
+        isId(activityId) && score in 0.0..1.0 && isDate(localDate) && finishedAt >= 0 &&
+            xp in 0..MAX_XP && exerciseCount in 0..MAX_COUNT && firstTryCorrect in 0..MAX_COUNT
+
+    private fun BackupCard.isValid(): Boolean =
+        isId(key) && CardKind.of(kind) != null && Grade.of(lastGrade) != null &&
+            stability.isFinite() && stability > 0 && stability <= MAX_STABILITY && difficulty in 1.0..10.0 &&
+            isDay(lastReviewDay) && isDay(dueDay) && reps in 0..MAX_COUNT && lapses in 0..MAX_COUNT
+
+    private fun BackupLog.isValid(): Boolean =
+        isId(cardKey) && reviewedAt >= 0 && isDay(day) && Grade.of(grade) != null && source in 0..2
+
+    private fun BackupSaved.isValid(): Boolean = isId(itemId) && savedAt >= 0
+
+    private fun isId(text: String): Boolean = text.isNotBlank() && text.length <= MAX_ID_LENGTH
+
+    private fun isDate(text: String): Boolean = runCatching { LocalDate.parse(text) }.isSuccess
+
+    /** Un jour (compté depuis le 1er janvier 1970) entre 1970 et l'an 2200. */
+    private fun isDay(day: Long): Boolean = day in 0..MAX_DAY
 }

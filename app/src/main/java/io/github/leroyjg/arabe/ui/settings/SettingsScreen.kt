@@ -45,8 +45,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -62,10 +69,10 @@ import io.github.leroyjg.arabe.reminder.DailyReminder
 import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.text.ArabicText
 import io.github.leroyjg.arabe.ui.theme.AppTheme
+import java.time.LocalDate
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.time.LocalDate
 
 /** Onglet « Paramètres ». Chaque réglage s'applique tout de suite. */
 @Composable
@@ -301,6 +308,14 @@ fun SettingsScreen() {
                 Section(stringResource(R.string.settings_section_about)) {
                     InfoRow(stringResource(R.string.app_name), stringResource(R.string.settings_version, BuildConfig.VERSION_NAME))
                     InfoRow(stringResource(R.string.settings_about_content), stringResource(R.string.settings_about_content_text))
+                    InfoRow(stringResource(R.string.settings_about_prerequisite), stringResource(R.string.settings_about_prerequisite_text))
+                    val site = stringResource(R.string.settings_about_sources_site)
+                    LinkInfoRow(
+                        title = stringResource(R.string.settings_about_sources),
+                        text = stringResource(R.string.settings_about_sources_text, site),
+                        link = site,
+                        url = stringResource(R.string.settings_about_sources_url),
+                    )
                     (contentState as? ContentState.Ready)?.let { ready ->
                         InfoRow(
                             stringResource(R.string.settings_about_load),
@@ -406,6 +421,29 @@ private fun ActionRow(title: String, subtitle: String, color: Color = Color.Unsp
         Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
     HorizontalDivider(Modifier.padding(horizontal = 16.dp), color = MaterialTheme.colorScheme.outlineVariant)
+}
+
+/** Comme [InfoRow], mais [link] (dans [text]) est un lien qui ouvre [url] dans le navigateur du téléphone. */
+@Composable
+private fun LinkInfoRow(title: String, text: String, link: String, url: String) {
+    val uriHandler = LocalUriHandler.current
+    val linkColor = MaterialTheme.colorScheme.primary
+    val annotated = buildAnnotatedString {
+        val at = text.indexOf(link)
+        if (at < 0) {
+            append(text)
+        } else {
+            append(text.substring(0, at))
+            val style = TextLinkStyles(SpanStyle(color = linkColor, textDecoration = TextDecoration.Underline))
+            // Sans navigateur sur le téléphone, le lien ne fait rien (au lieu de fermer l'app).
+            withLink(LinkAnnotation.Url(url, style) { runCatching { uriHandler.openUri(url) } }) { append(link) }
+            append(text.substring(at + link.length))
+        }
+    }
+    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp)) {
+        Text(title, style = MaterialTheme.typography.titleSmall)
+        Text(annotated, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
 }
 
 @Composable

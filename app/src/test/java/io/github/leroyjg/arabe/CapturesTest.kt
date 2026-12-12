@@ -91,6 +91,12 @@ class CapturesTest {
     fun captures() {
         runBlocking { app.container.progress.dao.insertAll(history(LocalDate.now())) }
 
+        // Le message d'accueil du premier lancement, puis on le ferme.
+        val welcome = hasText(app.getString(R.string.welcome_ok))
+        compose.waitUntil(timeoutMillis = 30_000) { compose.onAllNodes(welcome).fetchSemanticsNodes().isNotEmpty() }
+        capture("00-accueil")
+        compose.onNode(welcome).performClick()
+
         // L'en-tête montre la pastille 🔥 dès que le cours et l'historique sont chargés (série de 5 jours).
         val chip = hasContentDescription(app.getString(R.string.stats_chip_description)) and hasText("5")
         compose.waitUntil(timeoutMillis = 120_000) { compose.onAllNodes(chip).fetchSemanticsNodes().isNotEmpty() }

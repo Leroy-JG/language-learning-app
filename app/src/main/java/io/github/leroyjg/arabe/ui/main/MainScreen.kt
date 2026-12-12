@@ -59,6 +59,12 @@ fun MainScreen(
         (content as? ContentState.Ready)?.let { container.review.backfill(it.course, container.progress.dao) }
     }
 
+    // Au tout premier lancement : ce qu'il faut savoir avant de commencer (une seule fois).
+    val settings by container.settings.state.collectAsStateWithLifecycle()
+    if (!settings.welcomeSeen) {
+        WelcomeDialog(onDone = { container.settings.update { it.copy(welcomeSeen = true) } })
+    }
+
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),

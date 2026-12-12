@@ -31,6 +31,8 @@ data class Settings(
     val reminderEnabled: Boolean = false,
     /** Heure du rappel quotidien (0 à 23). */
     val reminderHour: Int = 19,
+    /** Le message d'accueil (savoir lire l'arabe, le cœur de l'app) a été lu : il ne s'affiche qu'une fois. */
+    val welcomeSeen: Boolean = false,
 ) {
     companion object {
         val REMINDER_HOURS = listOf(8, 12, 18, 19, 20, 21)
@@ -73,6 +75,7 @@ class SettingsRepository(context: Context) {
             dailyGoal = prefs.getInt(DAILY_GOAL, d.dailyGoal).takeIf { it in ActivityStats.GOALS } ?: d.dailyGoal,
             reminderEnabled = prefs.getBoolean(REMINDER, d.reminderEnabled),
             reminderHour = prefs.getInt(REMINDER_HOUR, d.reminderHour).takeIf { it in Settings.REMINDER_HOURS } ?: d.reminderHour,
+            welcomeSeen = prefs.getBoolean(WELCOME_SEEN, d.welcomeSeen),
         )
     }
 
@@ -93,6 +96,7 @@ class SettingsRepository(context: Context) {
             .putInt(DAILY_GOAL, s.dailyGoal)
             .putBoolean(REMINDER, s.reminderEnabled)
             .putInt(REMINDER_HOUR, s.reminderHour)
+            .putBoolean(WELCOME_SEEN, s.welcomeSeen)
             .apply()
     }
 
@@ -112,5 +116,6 @@ class SettingsRepository(context: Context) {
         const val DAILY_GOAL = "objectif_jour"
         const val REMINDER = "rappel"
         const val REMINDER_HOUR = "heure_rappel"
+        const val WELCOME_SEEN = "accueil_vu"
     }
 }

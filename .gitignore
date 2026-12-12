@@ -10,3 +10,12 @@ captures/
 # Clé de signature en clair : seule la version chiffrée (signing/release.keystore.enc) est versionnée.
 *.keystore
 *.jks
+
+# Fichiers compilés de Python.
+__pycache__/
+*.pyc
+
+# Garde-fous du dépôt public : jamais de PDF du professeur (droits d'auteur), jamais de fichier de secrets.
+*.pdf
+.env
+.env.*
