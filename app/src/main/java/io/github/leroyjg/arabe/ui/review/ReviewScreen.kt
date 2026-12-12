@@ -86,6 +86,7 @@ import io.github.leroyjg.arabe.audio.Sound
 import io.github.leroyjg.arabe.content.Activity
 import io.github.leroyjg.arabe.content.Course
 import io.github.leroyjg.arabe.content.Item
+import io.github.leroyjg.arabe.content.Level
 import io.github.leroyjg.arabe.content.TipScreen
 import io.github.leroyjg.arabe.review.Mastery
 import io.github.leroyjg.arabe.review.ReviewCard
@@ -201,6 +202,7 @@ fun ReviewScreen(
                             today = today,
                             onStart = onStartGrammar,
                             onOpenActivity = onOpenActivity,
+                            onGoLearn = onGoLearn,
                         )
                     }
                 }
@@ -607,17 +609,21 @@ private fun GrammarTab(
     today: Long,
     onStart: (String?) -> Unit,
     onOpenActivity: (String) -> Unit,
+    onGoLearn: () -> Unit,
 ) {
     val byKey = cards.associateBy { it.key }
     val counts = planner.masteryCounts(cards, today)
-    val topics = planner.grammarTopics
+    // Seuls les points déjà faits dans « Apprendre » (leçon par leçon) apparaissent ici : une carte
+    // de révision n'existe qu'une fois la leçon de grammaire terminée.
+    val topics = planner.grammarTopics.filter { it.id in byKey }
     var sheetTopic by rememberSaveable { mutableStateOf<String?>(null) }
-    val allChapters = course.chapters.filter { c -> topics.any { it.chapterId == c.id } }
-    // Par défaut, seulement les chapitres dont au moins un point a été étudié : les quatre tomes en comptent
-    // un millier, impossible à parcourir. Un bouton en bas de liste les montre tous.
-    val studied = allChapters.filter { c -> topics.any { it.chapterId == c.id && it.id in byKey } }
-    var showAll by rememberSaveable { mutableStateOf(false) }
-    val chapters = if (showAll || studied.isEmpty()) allChapters else studied
+    if (topics.isEmpty()) {
+        EmptyState(text = stringResource(R.string.review_empty_grammar), action = stringResource(R.string.review_go_learn), onAction = onGoLearn)
+        return
+    }
+    // Un accordéon par cours : on ne déplie que celui qu'on veut réviser (par défaut, le cours en cours).
+    val levels = course.levels.filter { l -> l.chapters.any { c -> topics.any { it.chapterId == c.id } } }
+    var openLevel by rememberSaveable { mutableStateOf<String?>(levels.lastOrNull()?.id) }
 
     Box(Modifier.fillMaxSize()) {
         LazyColumn(
@@ -636,35 +642,31 @@ private fun GrammarTab(
                     onSelect = null,
                 )
             }
-            for (chapter in chapters) {
-                item(key = "c-" + chapter.id) {
-                    Row(Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-                        // Icône du cours du chapitre : on ne confond pas les chapitres de deux cours.
-                        CourseBadge(chapter.levelId, size = 36.dp)
-                        Spacer(Modifier.width(12.dp))
-                        Column {
-                            Text((chapter.file.label ?: stringResource(R.string.chapter_label, chapter.file.number)), style = MaterialTheme.typography.titleLarge)
-                            RichText(
-                                chapter.file.title.fr,
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.firstBaselineAt(SubtitleBaseline),
-                            )
+            for (level in levels) {
+                val open = openLevel == level.id
+                val levelTopics = topics.filter { t -> level.chapters.any { it.id == t.chapterId } }
+                item(key = "l-" + level.id) {
+                    LevelHeader(level, levelTopics.size, open, onClick = { openLevel = if (open) null else level.id })
+                }
+                if (open) {
+                    for (chapter in level.chapters) {
+                        val chapterTopics = levelTopics.filter { it.chapterId == chapter.id }
+                        if (chapterTopics.isEmpty()) continue
+                        item(key = "c-" + chapter.id) {
+                            Column(Modifier.fillMaxWidth().padding(start = 4.dp, top = 8.dp)) {
+                                Text((chapter.file.label ?: stringResource(R.string.chapter_label, chapter.file.number)), style = MaterialTheme.typography.titleMedium)
+                                RichText(
+                                    chapter.file.title.fr,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.firstBaselineAt(SubtitleBaseline),
+                                )
+                            }
                         }
-                    }
-                }
-                items(topics.filter { it.chapterId == chapter.id }, key = { it.id }) { topic ->
-                    val card = byKey[topic.id]
-                    TopicRow(topic, card?.let { scheduler.mastery(it, today) }, onClick = { sheetTopic = topic.id })
-                }
-            }
-            if (studied.isNotEmpty() && studied.size < allChapters.size) {
-                item(key = "tous") {
-                    androidx.compose.material3.TextButton(onClick = { showAll = !showAll }, modifier = Modifier.fillMaxWidth()) {
-                        Text(
-                            if (showAll) stringResource(R.string.review_grammar_studied_only)
-                            else stringResource(R.string.review_grammar_show_all, allChapters.size),
-                        )
+                        items(chapterTopics, key = { it.id }) { topic ->
+                            val card = byKey[topic.id]
+                            TopicRow(topic, card?.let { scheduler.mastery(it, today) }, onClick = { sheetTopic = topic.id })
+                        }
                     }
                 }
             }
@@ -696,6 +698,28 @@ private fun GrammarTab(
                 onOpenActivity(topic.id)
             },
         )
+    }
+}
+
+/** En-tête d'accordéon d'un cours dans l'onglet Grammaire. */
+@Composable
+private fun LevelHeader(level: Level, topicCount: Int, open: Boolean, onClick: () -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    val rotation by animateFloatAsState(if (open) 180f else 0f, label = "flèche")
+    Surface(shape = RoundedCornerShape(18.dp), color = scheme.primaryContainer, modifier = Modifier.fillMaxWidth().padding(top = 6.dp)) {
+        Row(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            CourseBadge(level.id, size = 40.dp)
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                RichText(level.file.title, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = scheme.onPrimaryContainer)
+                Text(
+                    pluralStringResource(R.plurals.review_grammar_topic_count, topicCount, topicCount),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = scheme.onPrimaryContainer,
+                )
+            }
+            Icon(Icons.Filled.KeyboardArrowDown, contentDescription = null, tint = scheme.onPrimaryContainer, modifier = Modifier.rotate(rotation))
+        }
     }
 }
 
