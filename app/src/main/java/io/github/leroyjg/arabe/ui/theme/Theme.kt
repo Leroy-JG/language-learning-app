@@ -1,6 +1,8 @@
 package io.github.leroyjg.arabe.ui.theme
 
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SwitchColors
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
@@ -143,6 +145,25 @@ private val DarkScheme = darkColorScheme(
 )
 
 val LocalAppColors = staticCompositionLocalOf { LightAppColors }
+
+/**
+ * Couleurs des interrupteurs. Celles de Material 3 donnent à l'interrupteur éteint un rond et un
+ * rail très pâles, qui ressemblent à un réglage grisé (bloqué) : ici, éteint = rond bien
+ * marqué sur un rail neutre, allumé = rond blanc sur le vert de l'app. Un interrupteur réellement
+ * désactivé garde l'aspect grisé de Material.
+ */
+@Composable
+fun appSwitchColors(): SwitchColors {
+    val c = MaterialTheme.colorScheme
+    return SwitchDefaults.colors(
+        checkedThumbColor = c.onPrimary,
+        checkedTrackColor = c.primary,
+        checkedBorderColor = c.primary,
+        uncheckedThumbColor = c.onSurfaceVariant,
+        uncheckedTrackColor = c.surfaceVariant,
+        uncheckedBorderColor = c.onSurfaceVariant,
+    )
+}
 
 private val AppTypography = Typography().let { t ->
     t.copy(

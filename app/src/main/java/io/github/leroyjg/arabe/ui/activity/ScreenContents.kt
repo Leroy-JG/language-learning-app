@@ -92,6 +92,7 @@ import io.github.leroyjg.arabe.ui.text.ArabicText
 import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
 import io.github.leroyjg.arabe.ui.text.RichText
 import io.github.leroyjg.arabe.ui.theme.AppTheme
+import io.github.leroyjg.arabe.ui.theme.appSwitchColors
 import kotlinx.coroutines.delay
 
 /** Ce dont les écrans ont besoin pour jouer les sons. */
@@ -565,7 +566,7 @@ fun DialogueContent(screen: DialogueScreen, playback: Playback, @StringRes playA
             Spacer(Modifier.weight(1f))
             Text(stringResource(R.string.dialogue_translation), style = MaterialTheme.typography.labelLarge)
             Spacer(Modifier.width(8.dp))
-            Switch(checked = translation, onCheckedChange = { translation = it })
+            Switch(checked = translation, onCheckedChange = { translation = it }, colors = appSwitchColors())
         }
         DialogueLines(screen, playback, playing, translation) { playing = it }
     }

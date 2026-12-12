@@ -80,6 +80,7 @@ import io.github.leroyjg.arabe.ui.home.studyDuration
 import io.github.leroyjg.arabe.ui.report.ReportProblemDialog
 import io.github.leroyjg.arabe.ui.text.ArabicText
 import io.github.leroyjg.arabe.ui.theme.AppTheme
+import io.github.leroyjg.arabe.ui.theme.appSwitchColors
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
@@ -480,7 +481,7 @@ private fun SwitchRow(title: String, subtitle: String?, checked: Boolean, onChan
             Text(title, style = MaterialTheme.typography.titleMedium)
             subtitle?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
         }
-        Switch(checked = checked, onCheckedChange = onChange)
+        Switch(checked = checked, onCheckedChange = onChange, colors = appSwitchColors())
     }
 }
 
