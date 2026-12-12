@@ -48,9 +48,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.engine.ActivityStats
-import io.github.leroyjg.arabe.engine.StudyKind
 import io.github.leroyjg.arabe.engine.StudyTotals
-import io.github.leroyjg.arabe.ui.theme.AppTheme
 import java.time.LocalDate
 
 /** Nombre de semaines du calendrier d'activité. */
@@ -149,13 +147,12 @@ fun StatsDialog(stats: ActivityStats, study: StudyTotals, goal: Int, onDismiss: 
 }
 
 /**
- * Temps d'étude (le « temps de jeu ») : le total, aujourd'hui et cette semaine, puis la part des leçons et de chaque
- * révision. Il est compté sans rien afficher pendant les séances.
+ * Temps d'étude (le « temps de jeu ») : le total, aujourd'hui et cette semaine. Il est compté sans rien afficher
+ * pendant les séances.
  */
 @Composable
 private fun StudyTimeSection(study: StudyTotals) {
     val scheme = MaterialTheme.colorScheme
-    val colors = AppTheme.colors
     Column(
         Modifier.fillMaxWidth().background(scheme.surfaceVariant, RoundedCornerShape(16.dp)).padding(horizontal = 14.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -174,34 +171,7 @@ private fun StudyTimeSection(study: StudyTotals) {
         }
         if (study.totalMillis < 60_000) {
             Text(stringResource(R.string.study_time_empty), style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
-        } else {
-            StudyTimeRow(stringResource(R.string.study_time_lessons), study.millis(StudyKind.LESSONS), study.totalMillis, scheme.primary)
-            StudyTimeRow(stringResource(R.string.study_time_vocabulary), study.millis(StudyKind.VOCABULARY), study.totalMillis, colors.vocabulary)
-            StudyTimeRow(stringResource(R.string.study_time_grammar), study.millis(StudyKind.GRAMMAR), study.totalMillis, colors.grammar)
         }
-    }
-}
-
-/** Une ligne du temps d'étude : la sorte, sa durée et sa part du total. */
-@Composable
-private fun StudyTimeRow(label: String, millis: Long, totalMillis: Long, color: Color) {
-    val fraction = if (totalMillis > 0) (millis.toFloat() / totalMillis).coerceIn(0f, 1f) else 0f
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(10.dp).background(color, RoundedCornerShape(50)))
-            Spacer(Modifier.width(8.dp))
-            Text(label, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
-            Text(studyDuration(millis), style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold))
-        }
-        LinearProgressIndicator(
-            progress = { fraction },
-            modifier = Modifier.fillMaxWidth().height(6.dp),
-            color = color,
-            trackColor = MaterialTheme.colorScheme.surface,
-            strokeCap = StrokeCap.Round,
-            gapSize = 0.dp,
-            drawStopIndicator = {},
-        )
     }
 }
 

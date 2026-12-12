@@ -61,7 +61,7 @@ Les fichiers `app/` ne se compilent que sur GitHub Actions.
 - `app/src/main/java/io/github/leroyjg/arabe/ui/backup/BackupActions.kt` (64 l.) — BackupActions:18, rememberBackupActions:27
 - `app/src/main/java/io/github/leroyjg/arabe/ui/backup/BackupReminderBanner.kt` (91 l.) — BackupReminderBanner:38
 - `app/src/main/java/io/github/leroyjg/arabe/ui/home/HomeScreen.kt` (691 l.) — levelOf:99, LearnScreen:107, LevelHeader:205, durationText:303, ProgressWithBadge:315, LevelSoon:342, ChapterCard:377, ChapterRing:457, ChapterPath:490, LessonRow:546, LessonNode:581, TypePill:627, NextPill:639, CheckpointCard:651
-- `app/src/main/java/io/github/leroyjg/arabe/ui/home/StatsViews.kt` (348 l.) — StreakChip:64, GoalRing:90, StatsDialog:118, StudyTimeSection:156, StudyTimeRow:187, studyDuration:210, StreakSummary:222, TodayGoal:244, NumberTile:266, dayColor:284, ActivityCalendar:295, CalendarCell:321, CalendarLegend:334, LegendItem:345
+- `app/src/main/java/io/github/leroyjg/arabe/ui/home/StatsViews.kt` (318 l.) — StreakChip:62, GoalRing:88, StatsDialog:116, StudyTimeSection:154, studyDuration:180, StreakSummary:192, TodayGoal:214, NumberTile:236, dayColor:254, ActivityCalendar:265, CalendarCell:291, CalendarLegend:304, LegendItem:315
 - `app/src/main/java/io/github/leroyjg/arabe/ui/main/MainScreen.kt` (156 l.) — Tab:49, MainScreen:57, BackupReminderCheck:153
 - `app/src/main/java/io/github/leroyjg/arabe/ui/main/WelcomeDialog.kt` (55 l.) — WelcomeDialog:29, Paragraph:52
 - `app/src/main/java/io/github/leroyjg/arabe/ui/report/ReportProblem.kt` (117 l.) — ReportProblemDialog:45, technicalInfo:97, openEmail:104
