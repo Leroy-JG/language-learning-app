@@ -1,6 +1,7 @@
 package io.github.leroyjg.arabe
 
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -11,6 +12,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.test.SemanticsMatcher
@@ -33,7 +35,11 @@ import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.activity.ActivityScreen
 import io.github.leroyjg.arabe.ui.activity.Playback
 import io.github.leroyjg.arabe.ui.activity.TranscriptContent
+import io.github.leroyjg.arabe.ui.backup.BackupReminderBanner
+import io.github.leroyjg.arabe.ui.backup.rememberBackupActions
 import io.github.leroyjg.arabe.ui.theme.ArabeTheme
+import java.time.LocalDate
+import java.time.ZoneId
 import kotlinx.coroutines.runBlocking
 import org.junit.Rule
 import org.junit.Test
@@ -41,8 +47,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import java.time.LocalDate
-import java.time.ZoneId
 
 /**
  * Captures d'écran de l'app entière (Robolectric, sans téléphone), pour vérifier l'interface sans pouvoir la
@@ -115,6 +119,19 @@ class CapturesTest {
         runCatching { compose.onNode(hasScrollAction()).performScrollToNode(hasText(app.getString(R.string.settings_goal))) }
         capture("04-parametres")
 
+        // Le haut des Paramètres (« Signaler un problème »), sa fenêtre, puis la sauvegarde automatique.
+        runCatching {
+            val report = hasText(app.getString(R.string.report_card_hint))
+            scrollTo(report)
+            capture("04b-parametres-signaler")
+            compose.onNode(report).performClick()
+            capture("04c-signaler")
+            compose.onNode(hasText(app.getString(R.string.close))).performClick()
+            compose.waitForIdle()
+            scrollTo(hasText(app.getString(R.string.auto_backup)))
+            capture("04d-sauvegarde")
+        }.onFailure { println("Captures des Paramètres : $it") }
+
         // Le parcours du tome 4, chapitre 12, jusqu'à la partie « Compréhension orale ».
         runCatching {
             compose.onNode(hasText(app.getString(R.string.tab_learn)) and isSelectable()).performClick()
@@ -165,6 +182,17 @@ class CapturesTest {
             compose.onNode(hasScrollAction()).performScrollToNode(hasText(app.getString(R.string.transcript_glossary)))
             capture("10-ecoute-texte-fin")
         }.onFailure { println("Captures de la transcription : $it") }
+
+        // Le rappel de sauvegarde, en bas de l'écran.
+        runCatching {
+            show {
+                Box(Modifier.fillMaxSize()) {
+                    val actions = rememberBackupActions {}
+                    BackupReminderBanner(actions, onClose = {}, modifier = Modifier.align(Alignment.BottomCenter))
+                }
+            }
+            capture("11-rappel-sauvegarde")
+        }.onFailure { println("Capture du rappel de sauvegarde : $it") }
     }
 
     /** Un historique fictif : une série de 5 jours jusqu'à aujourd'hui, et quelques jours épars avant. */
