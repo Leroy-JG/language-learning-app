@@ -108,6 +108,13 @@ Demandée par l'utilisateur : passer en revue toute l'app (contenu des quatre to
    lancement). Un profil de démarrage (`app/src/main/baseline-prof.txt`, installé par `profileinstaller`) laisse
    Android précompiler le chargement. La durée mesurée s'affiche dans Paramètres, « À propos » ; si elle dépasse encore
    2 s, pistes suivantes : un seul fichier compact assemblé à la compilation, ou un chargement par tome.
+9 bis. **Accueil, sauvegarde automatique, signalement : fait (12 décembre).** Message d'accueil au premier lancement
+   (savoir lire l'arabe, le cœur de l'app, l'app hors ligne) ; Paramètres, « À propos » : « Pour qui ? » et « Supports
+   de cours » (dourous-abuimran.com). Sauvegarde automatique dans un dossier choisi (chaque jour ou chaque semaine, à
+   l'ouverture de l'app, trois fichiers gardés) ; rappel discret en bas de l'écran au plus tous les 14 jours, jamais
+   si la sauvegarde automatique est active, avec « Ne plus afficher » (`data/BackupReminder.kt`). « Signaler un
+   problème » : drapeau dans l'en-tête des chapitres et dans chaque exercice, carte en haut des Paramètres ; e-mail
+   prérempli à l'adresse `report_email`, avec l'identifiant de l'écran depuis un exercice.
 10. **Version iPhone (envisagée, pas commencée)** : Kotlin Multiplatform + Compose Multiplatform ; voir CLAUDE.md,
     « Portage iOS envisagé ». Contraintes : compte développeur Apple (99 $ par an) pour installer l'app sur un
     iPhone via TestFlight, compilation sur les machines Mac de GitHub Actions, essais sur un vrai iPhone par

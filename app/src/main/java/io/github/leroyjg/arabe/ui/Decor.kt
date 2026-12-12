@@ -44,6 +44,11 @@ object AppIcons {
         icon("chart", "M3,13h4.5v8H3Z M9.75,8.5h4.5V21h-4.5Z M16.5,3h4.5v18h-4.5Z")
     }
 
+    /** Drapeau (tracé « outlined flag » de Material Icons, licence Apache 2.0) : « Signaler un problème ». */
+    val Flag: ImageVector by lazy {
+        icon("flag", "M14,6l-1,-2H5v17h2v-7h5l1,2h7V6h-6zM18,14h-4l-1,-2H7V6h5l1,2h5v6z")
+    }
+
     private fun icon(name: String, path: String): ImageVector =
         ImageVector.Builder(name, 24.dp, 24.dp, 24f, 24f)
             .addPath(pathData = addPathNodes(path), fill = SolidColor(Color.Black))

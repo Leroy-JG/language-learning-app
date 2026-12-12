@@ -42,6 +42,7 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -81,12 +82,14 @@ import io.github.leroyjg.arabe.content.isGraded
 import io.github.leroyjg.arabe.engine.ActivityStats
 import io.github.leroyjg.arabe.engine.CourseProgress
 import io.github.leroyjg.arabe.engine.TimeEstimate
+import io.github.leroyjg.arabe.ui.AppIcons
 import io.github.leroyjg.arabe.ui.IconImages
 import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.WithContent
 import io.github.leroyjg.arabe.ui.eightPointStar
 import io.github.leroyjg.arabe.ui.icon
 import io.github.leroyjg.arabe.ui.label
+import io.github.leroyjg.arabe.ui.report.ReportProblemDialog
 import io.github.leroyjg.arabe.ui.text.ArabicText
 import io.github.leroyjg.arabe.ui.text.RichText
 import io.github.leroyjg.arabe.ui.theme.AppTheme
@@ -118,6 +121,7 @@ fun LearnScreen(onOpenActivity: (String) -> Unit) {
             val settings by container.settings.state.collectAsStateWithLifecycle()
             val stats = remember(entries) { entries?.let { ActivityStats(it, LocalDate.now()) } }
             var showStats by rememberSaveable { mutableStateOf(false) }
+            var showReport by rememberSaveable { mutableStateOf(false) }
             // Le tome choisi à la main est retenu d'un lancement de l'app à l'autre.
             var chosenLevel by rememberSaveable { mutableStateOf(container.settings.current.chosenLevel) }
             val level = course.levels.firstOrNull { it.id == chosenLevel }
@@ -153,6 +157,7 @@ fun LearnScreen(onOpenActivity: (String) -> Unit) {
                     stats = stats,
                     goal = settings.dailyGoal,
                     onOpenStats = { showStats = true },
+                    onReport = { showReport = true },
                     onChoose = { id ->
                         chosenLevel = id
                         container.settings.update { s -> s.copy(chosenLevel = id) }
@@ -184,6 +189,9 @@ fun LearnScreen(onOpenActivity: (String) -> Unit) {
             if (showStats && stats != null) {
                 StatsDialog(stats, settings.dailyGoal, onDismiss = { showStats = false })
             }
+            if (showReport) {
+                ReportProblemDialog(screenId = null, onDismiss = { showReport = false })
+            }
         }
     }
 }
@@ -199,6 +207,7 @@ private fun LevelHeader(
     stats: ActivityStats?,
     goal: Int,
     onOpenStats: () -> Unit,
+    onReport: () -> Unit,
     onChoose: (String) -> Unit,
 ) {
     var menu by remember { mutableStateOf(false) }
@@ -255,9 +264,20 @@ private fun LevelHeader(
                     }
                 }
             }
-            if (stats != null) {
-                Spacer(Modifier.width(8.dp))
-                StreakChip(stats, goal, onClick = onOpenStats)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (stats != null) {
+                    Spacer(Modifier.width(8.dp))
+                    StreakChip(stats, goal, onClick = onOpenStats)
+                }
+                // Signaler un problème : discret, mais toujours à portée de main.
+                IconButton(onClick = onReport, modifier = Modifier.size(40.dp)) {
+                    Icon(
+                        AppIcons.Flag,
+                        contentDescription = stringResource(R.string.report_title),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(22.dp),
+                    )
+                }
             }
         }
         if (validated) {

@@ -67,6 +67,12 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    // Sauvegarde automatique : vérifiée à chaque retour dans l'app (elle ne s'écrit que si elle est due).
+    override fun onResume() {
+        super.onResume()
+        (application as ArabeApp).container.autoBackup.runIfDue()
+    }
+
     private companion object {
         val LIGHT_SCRIM = Color.argb(0xe6, 0xFF, 0xFF, 0xFF)
         val DARK_SCRIM = Color.argb(0x80, 0x1b, 0x1b, 0x1b)

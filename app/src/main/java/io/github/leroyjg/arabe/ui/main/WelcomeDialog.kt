@@ -21,8 +21,8 @@ import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.ui.AppIcons
 
 /**
- * Message d'accueil du tout premier lancement : il faut déjà savoir lire l'arabe, et le cœur de l'app, ce sont les
- * Tomes de Médine 1 à 4. Il ne se ferme que par son bouton (pas en touchant à côté), pour être lu au moins une fois ;
+ * Message d'accueil du tout premier lancement : il faut déjà savoir lire l'arabe, le cœur de l'app, ce sont les
+ * Tomes de Médine 1 à 4, et tout reste sur le téléphone (app hors ligne). Il ne se ferme que par son bouton (pas en touchant à côté), pour être lu au moins une fois ;
  * le même rappel reste dans Paramètres, « À propos ».
  */
 @Composable
@@ -39,6 +39,7 @@ fun WelcomeDialog(onDone: () -> Unit) {
             ) {
                 Paragraph(stringResource(R.string.welcome_reading_title), stringResource(R.string.welcome_reading))
                 Paragraph(stringResource(R.string.welcome_core_title), stringResource(R.string.welcome_core))
+                Paragraph(stringResource(R.string.welcome_offline_title), stringResource(R.string.welcome_offline))
             }
         },
         confirmButton = {

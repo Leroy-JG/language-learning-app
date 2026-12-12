@@ -17,13 +17,18 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
@@ -66,10 +71,17 @@ import io.github.leroyjg.arabe.data.Settings
 import io.github.leroyjg.arabe.data.ThemeMode
 import io.github.leroyjg.arabe.engine.ActivityStats
 import io.github.leroyjg.arabe.reminder.DailyReminder
+import io.github.leroyjg.arabe.ui.AppIcons
 import io.github.leroyjg.arabe.ui.LocalAppContainer
+import io.github.leroyjg.arabe.ui.backup.BackupActions
+import io.github.leroyjg.arabe.ui.backup.rememberBackupActions
+import io.github.leroyjg.arabe.ui.report.ReportProblemDialog
 import io.github.leroyjg.arabe.ui.text.ArabicText
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -86,9 +98,8 @@ fun SettingsScreen() {
     val contentState by container.content.state.collectAsStateWithLifecycle()
     var pendingImport by remember { mutableStateOf<BackupFile?>(null) }
     var confirmReset by rememberSaveable { mutableStateOf(false) }
+    var showReport by rememberSaveable { mutableStateOf(false) }
 
-    val msgExported = stringResource(R.string.settings_exported)
-    val msgExportFailed = stringResource(R.string.settings_export_failed)
     val msgImported = stringResource(R.string.settings_imported)
     val msgImportFailed = stringResource(R.string.settings_import_failed)
     val msgImportInvalid = stringResource(R.string.settings_import_invalid)
@@ -108,18 +119,7 @@ fun SettingsScreen() {
         }
     }
 
-    val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
-        if (uri != null) {
-            scope.launch {
-                val ok = withContext(Dispatchers.IO) {
-                    runCatching {
-                        context.contentResolver.openOutputStream(uri)?.use { container.backup.export(it) } ?: error("flux indisponible")
-                    }.isSuccess
-                }
-                snackbar.showSnackbar(if (ok) msgExported else msgExportFailed)
-            }
-        }
-    }
+    val backupActions = rememberBackupActions { message -> scope.launch { snackbar.showSnackbar(message) } }
     val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {
             scope.launch {
@@ -145,6 +145,8 @@ fun SettingsScreen() {
                     style = MaterialTheme.typography.headlineMedium,
                     modifier = Modifier.padding(start = 4.dp, bottom = 4.dp),
                 )
+
+                ReportCard(onClick = { showReport = true })
 
                 Section(stringResource(R.string.settings_section_arabic)) {
                     Box(
@@ -293,8 +295,9 @@ fun SettingsScreen() {
 
                 Section(stringResource(R.string.settings_section_data)) {
                     ActionRow(stringResource(R.string.settings_export), stringResource(R.string.settings_export_hint)) {
-                        exportLauncher.launch("loura-progression-${LocalDate.now()}.json")
+                        backupActions.exportNow()
                     }
+                    AutoBackupRows(settings, backupActions)
                     ActionRow(stringResource(R.string.settings_import), stringResource(R.string.settings_import_hint)) {
                         importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
                     }
@@ -348,6 +351,9 @@ fun SettingsScreen() {
             dismissButton = { TextButton(onClick = { pendingImport = null }) { Text(stringResource(R.string.quit_cancel_generic)) } },
         )
     }
+    if (showReport) {
+        ReportProblemDialog(screenId = null, onDismiss = { showReport = false })
+    }
     if (confirmReset) {
         AlertDialog(
             onDismissRequest = { confirmReset = false },
@@ -378,6 +384,78 @@ private fun Section(title: String, content: @Composable () -> Unit) {
         )
         Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surface, modifier = Modifier.fillMaxWidth()) {
             Column(Modifier.padding(vertical = 6.dp)) { content() }
+        }
+    }
+}
+
+/**
+ * Sauvegarde automatique : l'interrupteur (qui ouvre le choix du dossier), puis, une fois active, le dossier, la
+ * fréquence et l'état de la dernière sauvegarde ; enfin les rappels de sauvegarde, qu'on peut rallumer ici.
+ */
+@Composable
+private fun AutoBackupRows(settings: Settings, actions: BackupActions) {
+    val container = LocalAppContainer.current
+    val folder = settings.autoBackupFolder
+    SwitchRow(
+        stringResource(R.string.auto_backup),
+        stringResource(R.string.auto_backup_hint),
+        folder != null,
+    ) { on -> if (on) actions.chooseAutoFolder() else container.autoBackup.disable() }
+    if (folder != null) {
+        val name = remember(folder) { container.autoBackup.folderName(folder) }
+        val last = settings.lastAutoBackupDay.takeIf { it != Settings.NEVER }?.let { day ->
+            LocalDate.ofEpochDay(day).format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(Locale.FRANCE))
+        }
+        val status = when {
+            settings.autoBackupFailed -> stringResource(R.string.auto_backup_status_failed)
+            last != null -> stringResource(R.string.auto_backup_status_last, last)
+            else -> stringResource(R.string.auto_backup_status_none)
+        }
+        ActionRow(
+            if (name != null) stringResource(R.string.auto_backup_folder, name) else stringResource(R.string.auto_backup_folder_unknown),
+            status,
+            color = if (settings.autoBackupFailed) AppTheme.colors.wrong else Color.Unspecified,
+        ) { actions.chooseAutoFolder() }
+        ChoiceRow(
+            title = stringResource(R.string.auto_backup_every),
+            options = Settings.AUTO_BACKUP_DAYS,
+            labels = listOf(stringResource(R.string.auto_backup_daily), stringResource(R.string.auto_backup_weekly)),
+            selected = settings.autoBackupEvery,
+        ) { v -> container.settings.update { it.copy(autoBackupEvery = v) } }
+        Text(
+            stringResource(R.string.auto_backup_where),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 6.dp),
+        )
+    } else {
+        SwitchRow(
+            stringResource(R.string.backup_reminders),
+            stringResource(R.string.backup_reminders_hint),
+            !settings.backupReminderOff,
+        ) { on -> container.settings.update { it.copy(backupReminderOff = !on) } }
+    }
+}
+
+/** « Signaler un problème », bien en vue en haut des Paramètres. */
+@Composable
+private fun ReportCard(onClick: () -> Unit) {
+    Card(
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+    ) {
+        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(AppIcons.Flag, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer, modifier = Modifier.size(28.dp))
+            Spacer(Modifier.width(14.dp))
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.report_title), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onPrimaryContainer)
+                Text(
+                    stringResource(R.string.report_card_hint),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                )
+            }
         }
     }
 }

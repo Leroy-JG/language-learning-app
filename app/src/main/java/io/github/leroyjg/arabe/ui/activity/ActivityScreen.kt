@@ -79,7 +79,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import io.github.leroyjg.arabe.content.InstructionStyle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -93,6 +92,7 @@ import io.github.leroyjg.arabe.content.DialogueScreen
 import io.github.leroyjg.arabe.content.Exercise
 import io.github.leroyjg.arabe.content.Immersion
 import io.github.leroyjg.arabe.content.InstructionSetting
+import io.github.leroyjg.arabe.content.InstructionStyle
 import io.github.leroyjg.arabe.content.ListeningScreen
 import io.github.leroyjg.arabe.content.PresentScreen
 import io.github.leroyjg.arabe.content.Screen
@@ -103,6 +103,7 @@ import io.github.leroyjg.arabe.content.needsHarakat
 import io.github.leroyjg.arabe.data.ProgressRepository
 import io.github.leroyjg.arabe.data.ReviewRepository
 import io.github.leroyjg.arabe.data.Settings
+import io.github.leroyjg.arabe.engine.PreparedAnalysis
 import io.github.leroyjg.arabe.engine.PreparedBuild
 import io.github.leroyjg.arabe.engine.PreparedFillGap
 import io.github.leroyjg.arabe.engine.PreparedMatch
@@ -113,9 +114,8 @@ import io.github.leroyjg.arabe.engine.PreparedOrder
 import io.github.leroyjg.arabe.engine.PreparedQuestion
 import io.github.leroyjg.arabe.engine.PreparedSort
 import io.github.leroyjg.arabe.engine.PreparedSpot
-import io.github.leroyjg.arabe.engine.PreparedTrueFalse
-import io.github.leroyjg.arabe.engine.PreparedAnalysis
 import io.github.leroyjg.arabe.engine.PreparedTable
+import io.github.leroyjg.arabe.engine.PreparedTrueFalse
 import io.github.leroyjg.arabe.engine.PreparedTyping
 import io.github.leroyjg.arabe.engine.TestScoring
 import io.github.leroyjg.arabe.review.CardKind
@@ -126,15 +126,17 @@ import io.github.leroyjg.arabe.review.ReviewCard
 import io.github.leroyjg.arabe.review.ReviewExercise
 import io.github.leroyjg.arabe.review.ReviewPlanner
 import io.github.leroyjg.arabe.review.ReviewRules
+import io.github.leroyjg.arabe.ui.AppIcons
 import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.WithContent
+import io.github.leroyjg.arabe.ui.report.ReportProblemDialog
 import io.github.leroyjg.arabe.ui.review.VocabularyFilter
 import io.github.leroyjg.arabe.ui.text.ArabicText
 import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
 import io.github.leroyjg.arabe.ui.text.RichText
 import io.github.leroyjg.arabe.ui.theme.AppTheme
-import kotlinx.coroutines.delay
 import kotlin.random.Random
+import kotlinx.coroutines.delay
 
 /** Types de séances de révision (route de navigation). */
 object ReviewKind {
@@ -336,6 +338,8 @@ private fun Player(
     }
 
     var confirmQuit by rememberSaveable { mutableStateOf(false) }
+    // Écran signalé (« » si aucun écran n'est en cours) ; null : la fenêtre « Signaler un problème » est fermée.
+    var reportScreen by rememberSaveable { mutableStateOf<String?>(null) }
     BackHandler { confirmQuit = true }
     if (confirmQuit) {
         AlertDialog(
@@ -356,7 +360,7 @@ private fun Player(
     ImmersionLocals(level, instructionSetting) {
     // Le haut et les côtés ici ; le bas est géré par la zone des boutons (clavier compris).
     Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))) {
-        PlayerTopBar(progress = vm.progress, combo = vm.combo, onClose = { confirmQuit = true })
+        PlayerTopBar(progress = vm.progress, combo = vm.combo, onClose = { confirmQuit = true }, onReport = { reportScreen = vm.screen?.id ?: "" })
         key(vm.turn) {
             Column(
                 Modifier.weight(1f)
@@ -380,6 +384,9 @@ private fun Player(
     }
     }
     NoVoiceWarning(audio.speechStatus)
+    reportScreen?.let { id ->
+        ReportProblemDialog(screenId = id.ifEmpty { null }, onDismiss = { reportScreen = null })
+    }
 }
 
 /** Applique un palier d'immersion à son contenu ([level] nul : on garde ceux qui sont déjà en place). */
@@ -399,7 +406,7 @@ private fun ImmersionLocals(level: Int?, setting: InstructionSetting, content: @
 }
 
 @Composable
-private fun PlayerTopBar(progress: Float, combo: Int, onClose: () -> Unit) {
+private fun PlayerTopBar(progress: Float, combo: Int, onClose: () -> Unit, onReport: () -> Unit) {
     val animated by animateFloatAsState(progress, spring(dampingRatio = 0.85f, stiffness = Spring.StiffnessLow), label = "avancement")
     Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         IconButton(onClick = onClose) { Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.close)) }
@@ -413,6 +420,10 @@ private fun PlayerTopBar(progress: Float, combo: Int, onClose: () -> Unit) {
             drawStopIndicator = {},
         )
         ComboSlot(combo)
+        // Signaler un problème sur cet écran (l'e-mail indiquera lequel).
+        IconButton(onClick = onReport) {
+            Icon(AppIcons.Flag, contentDescription = stringResource(R.string.report_title), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
     }
 }
 

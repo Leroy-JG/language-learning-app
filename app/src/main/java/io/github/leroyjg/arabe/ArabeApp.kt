@@ -5,6 +5,7 @@ import android.content.Context
 import io.github.leroyjg.arabe.audio.AudioPlayer
 import io.github.leroyjg.arabe.audio.SoundEffects
 import io.github.leroyjg.arabe.data.AssetContentSource
+import io.github.leroyjg.arabe.data.AutoBackup
 import io.github.leroyjg.arabe.data.BackupManager
 import io.github.leroyjg.arabe.data.ContentRepository
 import io.github.leroyjg.arabe.data.ProgressDatabase
@@ -34,6 +35,7 @@ class AppContainer(context: Context) {
     val progress: ProgressRepository by lazy { ProgressRepository(ProgressDatabase.create(context).progressDao()) }
     val review: ReviewRepository by lazy { ReviewRepository(ReviewDatabase.create(context).reviewDao()) }
     val backup: BackupManager by lazy { BackupManager(progress.dao, review.dao) }
+    val autoBackup: AutoBackup by lazy { AutoBackup(context, settings, backup) }
     val audio: AudioPlayer by lazy { AudioPlayer(context, settings) }
     val sounds: SoundEffects by lazy { SoundEffects(context, settings) }
 }
