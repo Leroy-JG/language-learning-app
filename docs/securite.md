@@ -39,9 +39,7 @@ de compte, pas de serveur, pas de collecte. Les seules données sont la progress
 
 ## Ajouts du 12 décembre
 
-- **Sauvegarde automatique** (`data/AutoBackup.kt`) : l'utilisateur choisit un dossier avec le sélecteur d'Android,
-  qui ne donne accès qu'à ce dossier ; l'autorisation est rendue quand la sauvegarde est désactivée. L'app n'efface
-  que ses propres fichiers `loura-sauvegarde-*.json` (les trois plus récents sont gardés).
+- **Sauvegarde automatique** : retirée (décembre, bêta 1) ; il reste l'export et l'import manuels d'un fichier (Paramètres › Données) et la sauvegarde Android (`allowBackup`).
 - **Signaler un problème** (`ui/report/ReportProblem.kt`) : l'app n'envoie rien elle-même ; elle ouvre la messagerie
   avec un e-mail prérempli (version de l'app, modèle du téléphone, version d'Android, identifiant de l'écran), que
   l'utilisateur relit avant de l'envoyer. L'adresse du développeur (`report_email`) est visible dans l'app.

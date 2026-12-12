@@ -315,7 +315,6 @@ fun SettingsScreen() {
                     ActionRow(stringResource(R.string.settings_export), stringResource(R.string.settings_export_hint)) {
                         backupActions.exportNow()
                     }
-                    AutoBackupRows(settings, backupActions)
                     ActionRow(stringResource(R.string.settings_import), stringResource(R.string.settings_import_hint)) {
                         importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
                     }
@@ -422,55 +421,6 @@ private fun CollapsibleSection(title: String, content: @Composable () -> Unit) {
                 Column(Modifier.padding(vertical = 6.dp)) { content() }
             }
         }
-    }
-}
-
-/**
- * Sauvegarde automatique : l'interrupteur (qui ouvre le choix du dossier), puis, une fois active, le dossier, la
- * fréquence et l'état de la dernière sauvegarde ; enfin les rappels de sauvegarde, qu'on peut rallumer ici.
- */
-@Composable
-private fun AutoBackupRows(settings: Settings, actions: BackupActions) {
-    val container = LocalAppContainer.current
-    val folder = settings.autoBackupFolder
-    SwitchRow(
-        stringResource(R.string.auto_backup),
-        stringResource(R.string.auto_backup_hint),
-        folder != null,
-    ) { on -> if (on) actions.chooseAutoFolder() else container.autoBackup.disable() }
-    if (folder != null) {
-        val name = remember(folder) { container.autoBackup.folderName(folder) }
-        val last = settings.lastAutoBackupDay.takeIf { it != Settings.NEVER }?.let { day ->
-            LocalDate.ofEpochDay(day).format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(Locale.FRANCE))
-        }
-        val status = when {
-            settings.autoBackupFailed -> stringResource(R.string.auto_backup_status_failed)
-            last != null -> stringResource(R.string.auto_backup_status_last, last)
-            else -> stringResource(R.string.auto_backup_status_none)
-        }
-        ActionRow(
-            if (name != null) stringResource(R.string.auto_backup_folder, name) else stringResource(R.string.auto_backup_folder_unknown),
-            status,
-            color = if (settings.autoBackupFailed) AppTheme.colors.wrong else Color.Unspecified,
-        ) { actions.chooseAutoFolder() }
-        ChoiceRow(
-            title = stringResource(R.string.auto_backup_every),
-            options = Settings.AUTO_BACKUP_DAYS,
-            labels = listOf(stringResource(R.string.auto_backup_daily), stringResource(R.string.auto_backup_weekly)),
-            selected = settings.autoBackupEvery,
-        ) { v -> container.settings.update { it.copy(autoBackupEvery = v) } }
-        Text(
-            stringResource(R.string.auto_backup_where),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 6.dp),
-        )
-    } else {
-        SwitchRow(
-            stringResource(R.string.backup_reminders),
-            stringResource(R.string.backup_reminders_hint),
-            !settings.backupReminderOff,
-        ) { on -> container.settings.update { it.copy(backupReminderOff = !on) } }
     }
 }
 

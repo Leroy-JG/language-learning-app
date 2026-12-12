@@ -14,12 +14,10 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
 
-/** Les deux façons de sauvegarder sa progression, partagées par les Paramètres et le rappel de sauvegarde. */
+/** Sauvegarde de la progression (l'export est utilisé par les Paramètres). */
 class BackupActions(
     /** Enregistre un fichier de sauvegarde là où l'utilisateur le choisit (une fois). */
     val exportNow: () -> Unit,
-    /** Choisit un dossier et active la sauvegarde automatique (une première sauvegarde est faite tout de suite). */
-    val chooseAutoFolder: () -> Unit,
 )
 
 /** [onMessage] reçoit le message à montrer (réussite ou échec). */
@@ -30,8 +28,6 @@ fun rememberBackupActions(onMessage: (String) -> Unit): BackupActions {
     val scope = rememberCoroutineScope()
     val msgExported = stringResource(R.string.settings_exported)
     val msgExportFailed = stringResource(R.string.settings_export_failed)
-    val msgAutoOn = stringResource(R.string.auto_backup_enabled)
-    val msgAutoFailed = stringResource(R.string.auto_backup_failed_now)
 
     val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         if (uri != null) {
@@ -41,24 +37,13 @@ fun rememberBackupActions(onMessage: (String) -> Unit): BackupActions {
                         context.contentResolver.openOutputStream(uri)?.use { container.backup.export(it) } ?: error("flux indisponible")
                     }.isSuccess
                 }
-                if (ok) container.settings.update { it.copy(lastBackupDay = LocalDate.now().toEpochDay()) }
                 onMessage(if (ok) msgExported else msgExportFailed)
             }
         }
     }
-    val folderLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
-        if (uri != null) {
-            scope.launch {
-                val enabled = runCatching { container.autoBackup.enable(uri) }.isSuccess
-                val ok = enabled && container.autoBackup.backupNow()
-                onMessage(if (ok) msgAutoOn else msgAutoFailed)
-            }
-        }
-    }
-    return remember(exportLauncher, folderLauncher) {
+    return remember(exportLauncher) {
         BackupActions(
             exportNow = { exportLauncher.launch("loura-progression-${LocalDate.now()}.json") },
-            chooseAutoFolder = { folderLauncher.launch(null) },
         )
     }
 }

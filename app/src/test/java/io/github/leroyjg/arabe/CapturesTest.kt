@@ -35,8 +35,6 @@ import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.activity.ActivityScreen
 import io.github.leroyjg.arabe.ui.activity.Playback
 import io.github.leroyjg.arabe.ui.activity.TranscriptContent
-import io.github.leroyjg.arabe.ui.backup.BackupReminderBanner
-import io.github.leroyjg.arabe.ui.backup.rememberBackupActions
 import io.github.leroyjg.arabe.ui.theme.ArabeTheme
 import java.time.LocalDate
 import java.time.ZoneId
@@ -119,7 +117,7 @@ class CapturesTest {
         runCatching { compose.onNode(hasScrollAction()).performScrollToNode(hasText(app.getString(R.string.settings_goal))) }
         capture("04-parametres")
 
-        // Le haut des Paramètres (« Signaler un problème »), sa fenêtre, puis la sauvegarde automatique.
+        // Le haut des Paramètres (« Signaler un problème »), sa fenêtre, puis l'export de la progression.
         runCatching {
             val report = hasText(app.getString(R.string.report_card_hint))
             scrollTo(report)
@@ -128,7 +126,7 @@ class CapturesTest {
             capture("04c-signaler")
             compose.onNode(hasText(app.getString(R.string.close))).performClick()
             compose.waitForIdle()
-            scrollTo(hasText(app.getString(R.string.auto_backup)))
+            scrollTo(hasText(app.getString(R.string.settings_export)))
             capture("04d-sauvegarde")
         }.onFailure { println("Captures des Paramètres : $it") }
 
@@ -182,17 +180,6 @@ class CapturesTest {
             compose.onNode(hasScrollAction()).performScrollToNode(hasText(app.getString(R.string.transcript_glossary)))
             capture("10-ecoute-texte-fin")
         }.onFailure { println("Captures de la transcription : $it") }
-
-        // Le rappel de sauvegarde, en bas de l'écran.
-        runCatching {
-            show {
-                Box(Modifier.fillMaxSize()) {
-                    val actions = rememberBackupActions {}
-                    BackupReminderBanner(actions, onClose = {}, modifier = Modifier.align(Alignment.BottomCenter))
-                }
-            }
-            capture("11-rappel-sauvegarde")
-        }.onFailure { println("Capture du rappel de sauvegarde : $it") }
     }
 
     /** Un historique fictif : une série de 5 jours jusqu'à aujourd'hui, et quelques jours épars avant. */

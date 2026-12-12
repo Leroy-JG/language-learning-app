@@ -13,8 +13,6 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -22,7 +20,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
@@ -33,18 +30,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.leroyjg.arabe.R
-import io.github.leroyjg.arabe.data.BackupReminder
 import io.github.leroyjg.arabe.data.ContentState
-import io.github.leroyjg.arabe.data.Settings
 import io.github.leroyjg.arabe.ui.AppIcons
 import io.github.leroyjg.arabe.ui.LocalAppContainer
-import io.github.leroyjg.arabe.ui.backup.BackupReminderBanner
-import io.github.leroyjg.arabe.ui.backup.rememberBackupActions
 import io.github.leroyjg.arabe.ui.home.LearnScreen
 import io.github.leroyjg.arabe.ui.review.ReviewScreen
 import io.github.leroyjg.arabe.ui.settings.SettingsScreen
-import java.time.LocalDate
-import kotlinx.coroutines.launch
 
 private enum class Tab(val label: Int, val icon: () -> ImageVector) {
     LEARN(R.string.tab_learn, { AppIcons.Book }),
@@ -75,27 +66,6 @@ fun MainScreen(
     val settings by container.settings.state.collectAsStateWithLifecycle()
     if (!settings.welcomeSeen) {
         WelcomeDialog(onDone = { container.settings.update { it.copy(welcomeSeen = true) } })
-    }
-
-    // Rappel de sauvegarde (discret, au plus tous les 14 jours) : décidé une fois par lancement de l'app.
-    val snackbar = remember { SnackbarHostState() }
-    val scope = rememberCoroutineScope()
-    val backupActions = rememberBackupActions { message -> scope.launch { snackbar.showSnackbar(message) } }
-    val completed by container.progress.completed.collectAsStateWithLifecycle(initialValue = null)
-    var backupReminder by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(settings.welcomeSeen, completed != null) {
-        val done = completed ?: return@LaunchedEffect
-        if (!settings.welcomeSeen || BackupReminderCheck.done) return@LaunchedEffect
-        BackupReminderCheck.done = true
-        val today = LocalDate.now().toEpochDay()
-        val current = container.settings.current
-        if (current.backupReminderStart == Settings.NEVER) {
-            // Premier lancement (ou première version avec le rappel) : on commence à compter d'aujourd'hui.
-            container.settings.update { it.copy(backupReminderStart = today) }
-        } else if (BackupReminder.isDue(current, today, hasProgress = done.isNotEmpty())) {
-            container.settings.update { it.copy(backupReminderShown = today) }
-            backupReminder = true
-        }
     }
 
     Scaffold(
@@ -134,23 +104,6 @@ fun MainScreen(
                     Tab.SETTINGS -> SettingsScreen()
                 }
             }
-            if (backupReminder) {
-                BackupReminderBanner(
-                    actions = backupActions,
-                    onClose = { neverAgain ->
-                        backupReminder = false
-                        if (neverAgain) container.settings.update { it.copy(backupReminderOff = true) }
-                    },
-                    modifier = Modifier.align(Alignment.BottomCenter),
-                )
-            }
-            SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter))
         }
     }
 }
-
-/** Le rappel de sauvegarde n'est envisagé qu'une fois par lancement de l'app (pas à chaque retour sur l'écran). */
-private object BackupReminderCheck {
-    var done = false
-}
-
