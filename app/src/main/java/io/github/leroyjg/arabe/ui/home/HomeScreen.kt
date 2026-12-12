@@ -60,8 +60,6 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.painterResource
@@ -84,6 +82,7 @@ import io.github.leroyjg.arabe.engine.ActivityStats
 import io.github.leroyjg.arabe.engine.CourseProgress
 import io.github.leroyjg.arabe.engine.TimeEstimate
 import io.github.leroyjg.arabe.ui.AppIcons
+import io.github.leroyjg.arabe.ui.CourseBadge
 import io.github.leroyjg.arabe.ui.IconImages
 import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.WithContent
@@ -94,7 +93,6 @@ import io.github.leroyjg.arabe.ui.report.ReportProblemDialog
 import io.github.leroyjg.arabe.ui.text.ArabicText
 import io.github.leroyjg.arabe.ui.text.RichText
 import io.github.leroyjg.arabe.ui.theme.AppTheme
-import io.github.leroyjg.arabe.ui.theme.Brand
 import java.time.LocalDate
 
 private fun levelOf(course: Course, activity: Activity?): Level? =
@@ -231,7 +229,7 @@ private fun LevelHeader(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    LevelBadge()
+                    CourseBadge(level.id)
                     RichText(level.file.title, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
                     Icon(
                         Icons.Filled.KeyboardArrowDown,
@@ -243,7 +241,7 @@ private fun LevelHeader(
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                     course.levels.forEach { l ->
                         DropdownMenuItem(
-                            leadingIcon = { LevelBadge() },
+                            leadingIcon = { CourseBadge(l.id) },
                             text = {
                                 Column {
                                     RichText(l.file.title, style = MaterialTheme.typography.titleMedium)
@@ -294,16 +292,6 @@ private fun LevelHeader(
         Spacer(Modifier.height(12.dp))
         ProgressWithBadge(fraction)
     }
-}
-
-/** Pastille émeraude ornée du logo (lām blanc au bec doré) : l'emblème d'un cours. */
-@Composable
-private fun LevelBadge() {
-    Box(
-        Modifier.size(30.dp)
-            .background(Brush.linearGradient(listOf(Brand.Emerald, Brand.EmeraldDeep)), CircleShape)
-            .drawBehind { lamLogo(center, 18.dp.toPx(), Color.White, nibColor = Brand.Gold) },
-    )
 }
 
 /** Durée à la minute près (« 5 min », « 1 h 05 », « 2 h »). */

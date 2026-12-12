@@ -8,6 +8,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.AlignmentLine
+import androidx.compose.ui.layout.FirstBaseline
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.SpanStyle
@@ -136,4 +139,16 @@ fun RichText(
             lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
         ),
     )
+}
+
+/**
+ * Place la première ligne de base du texte à [distance] du haut de sa place, qu'il contienne de
+ * l'arabe ou non. Une ligne avec de l'arabe est plus haute (place pour les voyelles) : sans ce
+ * réglage, le sous-titre d'un titre s'en écarterait davantage que s'il était tout en français.
+ */
+fun Modifier.firstBaselineAt(distance: TextUnit): Modifier = layout { measurable, constraints ->
+    val placeable = measurable.measure(constraints)
+    val baseline = placeable[FirstBaseline]
+    val shift = if (baseline == AlignmentLine.Unspecified) 0 else distance.roundToPx() - baseline
+    layout(placeable.width, (placeable.height + shift).coerceAtLeast(0)) { placeable.place(0, shift) }
 }

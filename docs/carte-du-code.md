@@ -39,6 +39,7 @@ Les fichiers `app/` ne se compilent que sur GitHub Actions.
 - `app/src/main/java/io/github/leroyjg/arabe/data/Settings.kt` (165 l.) — ThemeMode:10, Settings:13, SettingsRepository:64
 - `app/src/main/java/io/github/leroyjg/arabe/reminder/DailyReminder.kt` (152 l.) — DailyReminder:34, ReminderReceiver:121, ReminderBootReceiver:143
 - `app/src/main/java/io/github/leroyjg/arabe/ui/Common.kt` (73 l.) — WithContent:38, ActivityType.label:55, ActivityType.icon:66
+- `app/src/main/java/io/github/leroyjg/arabe/ui/CourseIcons.kt` (50 l.) — courseIcon:26, CourseBadge:39
 - `app/src/main/java/io/github/leroyjg/arabe/ui/Decor.kt` (133 l.) — AppIcons:32, LamLogo:66, DrawScope.lamLogo:96, MasteryBars:116
 - `app/src/main/java/io/github/leroyjg/arabe/ui/GenderTag.kt` (78 l.) — GenderIcons:31, GenderTag:56
 - `app/src/main/java/io/github/leroyjg/arabe/ui/IconImages.kt` (98 l.) — IconImages:7
@@ -56,12 +57,12 @@ Les fichiers `app/` ne se compilent que sur GitHub Actions.
 - `app/src/main/java/io/github/leroyjg/arabe/ui/activity/WritingViews.kt` (198 l.) — caretAlpha:59, typedWithCaret:72, AnswerField:79, GapSentence:118, GapSlot:159, WritingHint:188
 - `app/src/main/java/io/github/leroyjg/arabe/ui/backup/BackupActions.kt` (64 l.) — BackupActions:18, rememberBackupActions:27
 - `app/src/main/java/io/github/leroyjg/arabe/ui/backup/BackupReminderBanner.kt` (91 l.) — BackupReminderBanner:38
-- `app/src/main/java/io/github/leroyjg/arabe/ui/home/HomeScreen.kt` (699 l.) — levelOf:100, LearnScreen:108, LevelHeader:203, LevelBadge:301, durationText:311, ProgressWithBadge:323, LevelSoon:350, ChapterCard:385, ChapterRing:465, ChapterPath:498, LessonRow:554, LessonNode:589, TypePill:635, NextPill:647, CheckpointCard:659
+- `app/src/main/java/io/github/leroyjg/arabe/ui/home/HomeScreen.kt` (687 l.) — levelOf:98, LearnScreen:106, LevelHeader:201, durationText:299, ProgressWithBadge:311, LevelSoon:338, ChapterCard:373, ChapterRing:453, ChapterPath:486, LessonRow:542, LessonNode:577, TypePill:623, NextPill:635, CheckpointCard:647
 - `app/src/main/java/io/github/leroyjg/arabe/ui/home/StatsViews.kt` (274 l.) — StreakChip:61, GoalRing:87, StatsDialog:115, StreakSummary:148, TodayGoal:170, NumberTile:192, dayColor:210, ActivityCalendar:221, CalendarCell:247, CalendarLegend:260, LegendItem:271
 - `app/src/main/java/io/github/leroyjg/arabe/ui/main/MainScreen.kt` (156 l.) — Tab:49, MainScreen:57, BackupReminderCheck:153
 - `app/src/main/java/io/github/leroyjg/arabe/ui/main/WelcomeDialog.kt` (55 l.) — WelcomeDialog:29, Paragraph:52
 - `app/src/main/java/io/github/leroyjg/arabe/ui/report/ReportProblem.kt` (117 l.) — ReportProblemDialog:45, technicalInfo:97, openEmail:104
-- `app/src/main/java/io/github/leroyjg/arabe/ui/review/ReviewScreen.kt` (765 l.) — VocabularyFilter:110, ReviewScreen:126, WordEntry:212, VocabularyTab:215, normalize:344, DueBanner:348, ChartEntry:364, MasteryChart:368, Hatching:410, SavedRow:423, WordRow:444, nextReviewText:533, WordThumb:544, NewChip:564, StartButton:571, EmptyState:585, GrammarTab:600, topicSummary:694, TopicRow:697, TopicSheet:718
+- `app/src/main/java/io/github/leroyjg/arabe/ui/review/ReviewScreen.kt` (780 l.) — VocabularyFilter:112, ReviewScreen:128, WordEntry:214, VocabularyTab:217, normalize:346, DueBanner:350, ChartEntry:366, MasteryChart:370, Hatching:412, SavedRow:425, WordRow:446, nextReviewText:535, WordThumb:546, NewChip:566, StartButton:573, EmptyState:587, GrammarTab:602, topicSummary:708, TopicRow:711, TopicSheet:733
 - `app/src/main/java/io/github/leroyjg/arabe/ui/settings/SettingsScreen.kt` (534 l.) — SettingsScreen:91, Section:378, AutoBackupRows:397, ReportCard:443, SwitchRow:465, <T>:479, ActionRow:497, LinkInfoRow:507, InfoRow:529
-- `app/src/main/java/io/github/leroyjg/arabe/ui/text/ArabicText.kt` (139 l.) — ReadingPrefs:30, displayArabic:40, ArabicText:48, arabicStyle:67, frenchSpacing:85, richText:90, RichText:112
+- `app/src/main/java/io/github/leroyjg/arabe/ui/text/ArabicText.kt` (154 l.) — ReadingPrefs:33, displayArabic:43, ArabicText:51, arabicStyle:70, frenchSpacing:88, richText:93, RichText:115, Modifier.firstBaselineAt:149
 - `app/src/main/java/io/github/leroyjg/arabe/ui/theme/Theme.kt` (192 l.) — Brand:40, AppColors:48, Typography.withFontFamily:160, ArabeTheme:179, AppTheme:189
