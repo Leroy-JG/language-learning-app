@@ -25,7 +25,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -39,7 +41,6 @@ import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -156,6 +157,7 @@ fun LearnScreen(onOpenActivity: (String) -> Unit) {
                     course = course,
                     level = level,
                     fraction = progress.fraction(level),
+                    fractionOf = { progress.fraction(it) },
                     validated = validated,
                     stats = stats,
                     goal = settings.dailyGoal,
@@ -206,6 +208,7 @@ private fun LevelHeader(
     course: Course,
     level: Level,
     fraction: Float,
+    fractionOf: (Level) -> Float,
     validated: Boolean,
     stats: ActivityStats?,
     goal: Int,
@@ -242,28 +245,38 @@ private fun LevelHeader(
                         modifier = Modifier.size(22.dp),
                     )
                 }
-                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                // Menu élargi : le titre du cours, puis l'avancement (anneau et pourcentage) et la coche du cours en cours.
+                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, modifier = Modifier.widthIn(min = 320.dp)) {
                     course.levels.forEach { l ->
-                        DropdownMenuItem(
-                            leadingIcon = { CourseBadge(l.id) },
-                            text = {
-                                Column {
-                                    RichText(l.file.title, style = MaterialTheme.typography.titleMedium)
-                                    if (l.chapters.isEmpty()) {
-                                        Text(
-                                            stringResource(R.string.level_soon),
-                                            style = MaterialTheme.typography.bodySmall,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        )
-                                    }
+                        Row(
+                            Modifier.fillMaxWidth()
+                                .heightIn(min = 56.dp)
+                                .clickable {
+                                    menu = false
+                                    onChoose(l.id)
                                 }
-                            },
-                            onClick = {
-                                menu = false
-                                onChoose(l.id)
-                            },
-                            trailingIcon = { if (l.id == level.id) Icon(Icons.Filled.Check, contentDescription = null) },
-                        )
+                                .padding(start = 16.dp, end = 12.dp, top = 6.dp, bottom = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            CourseBadge(l.id)
+                            Spacer(Modifier.width(12.dp))
+                            Column(Modifier.weight(1f)) {
+                                RichText(l.file.title, style = MaterialTheme.typography.titleMedium)
+                                if (l.chapters.isEmpty()) {
+                                    Text(
+                                        stringResource(R.string.level_soon),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
+                            }
+                            Spacer(Modifier.width(12.dp))
+                            if (l.chapters.isNotEmpty()) LevelRing(fractionOf(l)) else Spacer(Modifier.size(LevelRingSize))
+                            // Emplacement fixe de la coche : les anneaux restent alignés d'une ligne à l'autre.
+                            Box(Modifier.padding(start = 8.dp).size(24.dp), contentAlignment = Alignment.Center) {
+                                if (l.id == level.id) Icon(Icons.Filled.Check, contentDescription = null)
+                            }
+                        }
                     }
                 }
             }
@@ -449,6 +462,35 @@ private fun ChapterCard(
                 }
             }
         }
+    }
+}
+
+private val LevelRingSize = 46.dp
+
+/** Anneau d'avancement d'un cours (même dessin que celui des chapitres), avec le pourcentage au centre. */
+@Composable
+private fun LevelRing(fraction: Float) {
+    val scheme = MaterialTheme.colorScheme
+    val value = fraction.coerceIn(0f, 1f)
+    val track = scheme.surfaceVariant
+    val fill = scheme.primary
+    Box(Modifier.size(LevelRingSize), contentAlignment = Alignment.Center) {
+        Canvas(Modifier.size(LevelRingSize)) {
+            val w = 4.5.dp.toPx()
+            val inset = Offset(w / 2, w / 2)
+            val arcSize = Size(size.width - w, size.height - w)
+            drawArc(track, 0f, 360f, useCenter = false, topLeft = inset, size = arcSize, style = Stroke(w))
+            if (value > 0f) {
+                drawArc(fill, -90f, 360f * value, useCenter = false, topLeft = inset, size = arcSize, style = Stroke(w, cap = StrokeCap.Round))
+            }
+        }
+        // Arrondi vers le bas : « 100 % » seulement quand tout est terminé.
+        Text(
+            stringResource(R.string.level_percent, (value * 100).toInt()),
+            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, fontSize = 10.sp),
+            color = scheme.onSurface,
+            maxLines = 1,
+        )
     }
 }
 
