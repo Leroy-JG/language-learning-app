@@ -48,6 +48,9 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.engine.ActivityStats
+import io.github.leroyjg.arabe.engine.StudyKind
+import io.github.leroyjg.arabe.engine.StudyTotals
+import io.github.leroyjg.arabe.ui.theme.AppTheme
 import java.time.LocalDate
 
 /** Nombre de semaines du calendrier d'activité. */
@@ -110,9 +113,9 @@ private fun GoalRing(fraction: Float, size: Float, content: @Composable () -> Un
     }
 }
 
-/** Fenêtre « Ma régularité » : série, objectif du jour, chiffres et calendrier des dernières semaines. */
+/** Fenêtre « Ma régularité » : série, objectif du jour, chiffres, temps d'étude et calendrier des dernières semaines. */
 @Composable
-fun StatsDialog(stats: ActivityStats, goal: Int, onDismiss: () -> Unit) {
+fun StatsDialog(stats: ActivityStats, study: StudyTotals, goal: Int, onDismiss: () -> Unit) {
     Dialog(onDismissRequest = onDismiss) {
         Surface(shape = RoundedCornerShape(28.dp), color = MaterialTheme.colorScheme.surface, tonalElevation = 6.dp) {
             Column(
@@ -127,6 +130,7 @@ fun StatsDialog(stats: ActivityStats, goal: Int, onDismiss: () -> Unit) {
                     NumberTile(stringResource(R.string.stats_active_days), "${stats.activeDays}", Modifier.weight(1f))
                     NumberTile(stringResource(R.string.stats_total_xp), "${stats.totalXp}", Modifier.weight(1f))
                 }
+                StudyTimeSection(study)
                 Text(
                     stringResource(R.string.stats_calendar, CALENDAR_WEEKS),
                     style = MaterialTheme.typography.titleSmall,
@@ -141,6 +145,76 @@ fun StatsDialog(stats: ActivityStats, goal: Int, onDismiss: () -> Unit) {
                 TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End)) { Text(stringResource(R.string.close)) }
             }
         }
+    }
+}
+
+/**
+ * Temps d'étude (le « temps de jeu ») : le total, aujourd'hui et cette semaine, puis la part des leçons et de chaque
+ * révision. Il est compté sans rien afficher pendant les séances.
+ */
+@Composable
+private fun StudyTimeSection(study: StudyTotals) {
+    val scheme = MaterialTheme.colorScheme
+    val colors = AppTheme.colors
+    Column(
+        Modifier.fillMaxWidth().background(scheme.surfaceVariant, RoundedCornerShape(16.dp)).padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text("⏳", fontSize = 24.sp)
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.study_time_title), style = MaterialTheme.typography.titleSmall)
+                Text(
+                    stringResource(R.string.study_time_recent, studyDuration(study.todayMillis), studyDuration(study.weekMillis)),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = scheme.onSurfaceVariant,
+                )
+            }
+            Text(studyDuration(study.totalMillis), style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold))
+        }
+        if (study.totalMillis < 60_000) {
+            Text(stringResource(R.string.study_time_empty), style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
+        } else {
+            StudyTimeRow(stringResource(R.string.study_time_lessons), study.millis(StudyKind.LESSONS), study.totalMillis, scheme.primary)
+            StudyTimeRow(stringResource(R.string.study_time_vocabulary), study.millis(StudyKind.VOCABULARY), study.totalMillis, colors.vocabulary)
+            StudyTimeRow(stringResource(R.string.study_time_grammar), study.millis(StudyKind.GRAMMAR), study.totalMillis, colors.grammar)
+        }
+    }
+}
+
+/** Une ligne du temps d'étude : la sorte, sa durée et sa part du total. */
+@Composable
+private fun StudyTimeRow(label: String, millis: Long, totalMillis: Long, color: Color) {
+    val fraction = if (totalMillis > 0) (millis.toFloat() / totalMillis).coerceIn(0f, 1f) else 0f
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(10.dp).background(color, RoundedCornerShape(50)))
+            Spacer(Modifier.width(8.dp))
+            Text(label, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+            Text(studyDuration(millis), style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold))
+        }
+        LinearProgressIndicator(
+            progress = { fraction },
+            modifier = Modifier.fillMaxWidth().height(6.dp),
+            color = color,
+            trackColor = MaterialTheme.colorScheme.surface,
+            strokeCap = StrokeCap.Round,
+            gapSize = 0.dp,
+            drawStopIndicator = {},
+        )
+    }
+}
+
+/** Une durée en minutes (« 25 min », « 3 h », « 12 h 05 »), arrondie à la minute inférieure. */
+@Composable
+fun studyDuration(millis: Long): String {
+    val minutes = (millis / 60_000).toInt()
+    val hours = minutes / 60
+    val rest = minutes % 60
+    return when {
+        hours == 0 -> stringResource(R.string.time_minutes, rest)
+        rest == 0 -> stringResource(R.string.time_hours, hours)
+        else -> stringResource(R.string.time_hours_minutes, hours, rest)
     }
 }
 

@@ -336,6 +336,8 @@ private fun Player(
         EndScreen(result, bonus, onContinue = onClose, onRetry = { vm.restart() })
         return
     }
+    // Temps d'étude : compté en silence tant que la séance est à l'écran (pas l'écran de fin).
+    val studyTouches = rememberStudyTimer(vm.kind)
 
     var confirmQuit by rememberSaveable { mutableStateOf(false) }
     // Écran signalé (« » si aucun écran n'est en cours) ; null : la fenêtre « Signaler un problème » est fermée.
@@ -359,7 +361,7 @@ private fun Player(
     val level = vm.screen?.let { screen -> immersionOf?.invoke(screen) }
     ImmersionLocals(level, instructionSetting) {
     // Le haut et les côtés ici ; le bas est géré par la zone des boutons (clavier compris).
-    Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))) {
+    Column(Modifier.fillMaxSize().then(studyTouches).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))) {
         PlayerTopBar(progress = vm.progress, combo = vm.combo, onClose = { confirmQuit = true }, onReport = { reportScreen = vm.screen?.id ?: "" })
         key(vm.turn) {
             Column(

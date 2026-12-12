@@ -20,6 +20,8 @@ data class BackupFile(
     val cards: List<BackupCard>,
     val logs: List<BackupLog>,
     val saved: List<BackupSaved>,
+    /** Temps d'étude par jour (absent des sauvegardes faites avant son arrivée). */
+    val studyTime: List<BackupStudyDay> = emptyList(),
 )
 
 @Serializable
@@ -53,8 +55,11 @@ data class BackupLog(val cardKey: String, val reviewedAt: Long, val day: Long, v
 @Serializable
 data class BackupSaved(val itemId: String, val savedAt: Long)
 
-/** Export et import de toute la progression (leçons, révisions, favoris) dans un fichier JSON. */
-class BackupManager(private val progress: ProgressDao, private val review: ReviewDao) {
+@Serializable
+data class BackupStudyDay(val localDate: String, val lessonsMillis: Long, val vocabularyMillis: Long, val grammarMillis: Long)
+
+/** Export et import de toute la progression (leçons, révisions, favoris, temps d'étude) dans un fichier JSON. */
+class BackupManager(private val progress: ProgressDao, private val review: ReviewDao, private val studyTime: StudyTimeStore) {
     private val json = Json {
         prettyPrint = true
         ignoreUnknownKeys = true
@@ -73,6 +78,7 @@ class BackupManager(private val progress: ProgressDao, private val review: Revie
             },
             logs = review.allLogs().map { BackupLog(it.cardKey, it.reviewedAt, it.day, it.grade, it.source) },
             saved = review.allSaved().map { BackupSaved(it.itemId, it.savedAt) },
+            studyTime = studyTime.days.value.map { BackupStudyDay(it.localDate, it.lessonsMillis, it.vocabularyMillis, it.grammarMillis) },
         )
         out.bufferedWriter(Charsets.UTF_8).use { it.write(json.encodeToString(BackupFile.serializer(), file)) }
     }
@@ -97,12 +103,14 @@ class BackupManager(private val progress: ProgressDao, private val review: Revie
             logs = file.logs.map { ReviewLogEntity(cardKey = it.cardKey, reviewedAt = it.reviewedAt, day = it.day, grade = it.grade, source = it.source) },
             saved = file.saved.map { SavedItemEntity(it.itemId, it.savedAt) },
         )
+        studyTime.replaceAll(file.studyTime.map { StudyRecord(it.localDate, it.lessonsMillis, it.vocabularyMillis, it.grammarMillis) })
     }
 
     /** Efface toute la progression. */
     suspend fun reset() {
         progress.replaceAll(emptyList())
         review.replaceAll(emptyList(), emptyList(), emptyList())
+        studyTime.replaceAll(emptyList())
     }
 
     companion object {
@@ -126,6 +134,9 @@ internal object BackupReader {
     private const val MAX_COUNT = 1_000_000
     private const val MAX_STABILITY = 1_000_000.0
     private const val MAX_DAY = 84_000L
+
+    /** Une journée (temps d'étude d'une sorte en un jour, avec de la marge pour un changement d'heure). */
+    private const val MAX_DAY_MILLIS = 26L * 3_600_000
 
     private val json = Json { ignoreUnknownKeys = true }
 
@@ -153,6 +164,7 @@ internal object BackupReader {
     /** Chaque valeur est de celles que l'app écrit elle-même : un fichier modifié à la main ne peut rien casser. */
     private fun BackupFile.isValid(): Boolean =
         results.all { it.isValid() } && cards.all { it.isValid() } && logs.all { it.isValid() } && saved.all { it.isValid() } &&
+            studyTime.all { it.isValid() } && studyTime.map { it.localDate }.toSet().size == studyTime.size &&
             cards.map { it.key }.toSet().size == cards.size &&
             saved.map { it.itemId }.toSet().size == saved.size
 
@@ -169,6 +181,9 @@ internal object BackupReader {
         isId(cardKey) && reviewedAt >= 0 && isDay(day) && Grade.of(grade) != null && source in 0..2
 
     private fun BackupSaved.isValid(): Boolean = isId(itemId) && savedAt >= 0
+
+    private fun BackupStudyDay.isValid(): Boolean =
+        isDate(localDate) && lessonsMillis in 0..MAX_DAY_MILLIS && vocabularyMillis in 0..MAX_DAY_MILLIS && grammarMillis in 0..MAX_DAY_MILLIS
 
     private fun isId(text: String): Boolean = text.isNotBlank() && text.length <= MAX_ID_LENGTH
 

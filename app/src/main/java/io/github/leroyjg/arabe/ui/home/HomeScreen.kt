@@ -78,6 +78,7 @@ import io.github.leroyjg.arabe.content.Immersion
 import io.github.leroyjg.arabe.content.InstructionStyle
 import io.github.leroyjg.arabe.content.Level
 import io.github.leroyjg.arabe.content.isGraded
+import io.github.leroyjg.arabe.data.studyTotals
 import io.github.leroyjg.arabe.engine.ActivityStats
 import io.github.leroyjg.arabe.engine.CourseProgress
 import io.github.leroyjg.arabe.engine.TimeEstimate
@@ -119,6 +120,9 @@ fun LearnScreen(onOpenActivity: (String) -> Unit) {
             val entries by container.progress.dayEntries.collectAsStateWithLifecycle(initialValue = null)
             val settings by container.settings.state.collectAsStateWithLifecycle()
             val stats = remember(entries) { entries?.let { ActivityStats(it, LocalDate.now()) } }
+            // Temps d'étude (compté en silence pendant les séances), montré dans « Ma régularité ».
+            val studyDays by container.studyTime.days.collectAsStateWithLifecycle()
+            val study = remember(studyDays) { studyTotals(studyDays) }
             var showStats by rememberSaveable { mutableStateOf(false) }
             var showReport by rememberSaveable { mutableStateOf(false) }
             // Le tome choisi à la main est retenu d'un lancement de l'app à l'autre.
@@ -186,7 +190,7 @@ fun LearnScreen(onOpenActivity: (String) -> Unit) {
                 }
             }
             if (showStats && stats != null) {
-                StatsDialog(stats, settings.dailyGoal, onDismiss = { showStats = false })
+                StatsDialog(stats, study, settings.dailyGoal, onDismiss = { showStats = false })
             }
             if (showReport) {
                 ReportProblemDialog(screenId = null, onDismiss = { showReport = false })
