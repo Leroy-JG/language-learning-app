@@ -42,9 +42,10 @@ class ContentRepository(private val source: ContentSource, private val courseDir
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch { _state.value = load() }
     }
 
-    private fun load(): ContentState = try {
+    // Les fichiers sont décodés en parallèle sur tous les cœurs : c'est l'essentiel du temps de démarrage.
+    private suspend fun load(): ContentState = try {
         val start = System.nanoTime()
-        val result = ContentLoader(source).load(courseDir)
+        val result = ContentLoader(source).loadConcurrently(courseDir)
         val course = result.course
         if (course != null && result.issues.isEmpty()) {
             val index = CourseIndex(course)

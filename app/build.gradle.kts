@@ -77,6 +77,8 @@ dependencies {
     implementation("io.github.leroyjg.arabe:core:1.0")
 
     implementation(libs.androidx.core.ktx)
+    // Installe le profil de démarrage (src/main/baseline-prof.txt) même quand l'APK est installé à la main.
+    implementation(libs.androidx.profileinstaller)
     implementation(libs.androidx.activity.compose)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)

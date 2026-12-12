@@ -22,6 +22,8 @@ kotlin {
 
 dependencies {
     api(libs.kotlinx.serialization.json)
+    // Chargement du cours en parallèle (ContentLoader.loadConcurrently).
+    implementation(libs.kotlinx.coroutines.core)
     testImplementation(kotlin("test"))
     testImplementation(platform(libs.junit.bom))
     testImplementation(libs.junit.jupiter)
