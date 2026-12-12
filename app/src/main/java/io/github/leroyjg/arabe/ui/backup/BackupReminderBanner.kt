@@ -12,7 +12,7 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -69,10 +69,11 @@ fun BackupReminderBanner(actions: BackupActions, onClose: (neverAgain: Boolean) 
                     actions.exportNow()
                     onClose(neverAgain)
                 }) { Text(stringResource(R.string.backup_reminder_now)) }
-                FilledTonalButton(onClick = {
+                // Bouton plein (couleur principale) : le fond du rappel est déjà de la couleur d'un bouton tonal.
+                Button(onClick = {
                     actions.chooseAutoFolder()
                     onClose(neverAgain)
-                }) { Text(stringResource(R.string.backup_reminder_auto)) }
+                }) { Text(stringResource(R.string.backup_reminder_auto), maxLines = 1) }
             }
             Row(
                 Modifier.clickable { neverAgain = !neverAgain }.padding(end = 12.dp),
