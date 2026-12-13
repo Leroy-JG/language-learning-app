@@ -36,4 +36,23 @@ class KeyboardEditingTest {
         assertEquals("ب", KeyboardEditing.delete("بَ"))
         assertEquals("", KeyboardEditing.delete(""))
     }
+
+    @Test
+    fun `effacer retire un caractère à la fois jusqu'à vider le texte`() {
+        var text = "بَيْت"
+        val steps = mutableListOf<String>()
+        while (text.isNotEmpty()) {
+            text = KeyboardEditing.delete(text)
+            steps += text
+        }
+        assertEquals(listOf("بَيْ", "بَي", "بَ", "ب", ""), steps)
+    }
+
+    @Test
+    fun `deux frappes de suite partent chacune du texte à jour`() {
+        var text = ""
+        for (key in listOf("ك", "ت", "ا", "ب")) text = KeyboardEditing.type(text, key)
+        assertEquals("كتاب", text)
+        assertEquals("كتا", KeyboardEditing.delete(text))
+    }
 }

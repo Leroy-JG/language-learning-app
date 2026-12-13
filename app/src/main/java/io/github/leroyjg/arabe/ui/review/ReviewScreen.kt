@@ -213,7 +213,15 @@ fun ReviewScreen(
 
 // ---------------------------------------------------------------- vocabulaire
 
-private class WordEntry(val item: Item, val card: ReviewCard?, val mastery: Mastery?, val retrievability: Double)
+/** Un mot de la liste ; son français et ses lettres arabes sont préparés une fois pour que la recherche reste fluide. */
+private class WordEntry(
+    val item: Item,
+    val card: ReviewCard?,
+    val mastery: Mastery?,
+    val retrievability: Double,
+    val frSearch: String,
+    val arSearch: String,
+)
 
 @Composable
 private fun VocabularyTab(
@@ -241,6 +249,8 @@ private fun VocabularyTab(
                 card = card,
                 mastery = card?.let { scheduler.mastery(it, today) },
                 retrievability = card?.let { scheduler.retrievability(it, today) } ?: 0.0,
+                frSearch = normalize(item.fr),
+                arSearch = ArabicScript.lettersOnly(item.ar),
             )
         }.sortedBy { it.retrievability }
     }
@@ -261,8 +271,8 @@ private fun VocabularyTab(
             else -> true
         }
         val inSearch = query.isBlank() ||
-            (needle.isNotEmpty() && normalize(e.item.fr).contains(needle)) ||
-            (arabicNeedle.isNotEmpty() && ArabicScript.lettersOnly(e.item.ar).contains(arabicNeedle))
+            (needle.isNotEmpty() && e.frSearch.contains(needle)) ||
+            (arabicNeedle.isNotEmpty() && e.arSearch.contains(arabicNeedle))
         inFilter && inSearch
     }
     val canStart = when (filter) {
@@ -345,8 +355,10 @@ private fun VocabularyTab(
     }
 }
 
+private val COMBINING_MARKS = Regex("\\p{Mn}+")
+
 private fun normalize(s: String): String =
-    Normalizer.normalize(s.lowercase(), Normalizer.Form.NFD).replace(Regex("\\p{Mn}+"), "").trim()
+    Normalizer.normalize(s.lowercase(), Normalizer.Form.NFD).replace(COMBINING_MARKS, "").trim()
 
 @Composable
 private fun DueBanner(title: String, text: String) {

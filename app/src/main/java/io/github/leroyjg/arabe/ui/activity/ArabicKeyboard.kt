@@ -125,11 +125,12 @@ private fun keyboardColors(): KeyboardColors {
 /**
  * Clavier arabe intégré aux exercices d'écriture : une ligne de signes (harakat, tanwin, alif suscrit),
  * les lettres, une ligne de hamza et, pour les phrases, la ponctuation. Il remplace le clavier du
- * téléphone : rien à installer, et les signes sont à portée de doigt.
+ * téléphone : rien à installer, et les signes sont à portée de doigt. On écrit toujours à la fin du texte, et
+ * « effacer » retire le dernier caractère (un appui prolongé répète l'effacement).
  */
 @Composable
 fun ArabicKeyboard(
-    text: String,
+    text: () -> String,
     onTextChange: (String) -> Unit,
     punctuation: Boolean,
     harakatRequired: Boolean,
@@ -137,15 +138,20 @@ fun ArabicKeyboard(
 ) {
     val colors = keyboardColors()
     val haptics = rememberHaptics()
+    // [text] se lit au moment de l'appui, jamais depuis une copie périmée : deux appuis très rapprochés (deux doigts,
+    // effacement qui se répète) partent chacun du texte à jour, sans qu'aucune lettre ne se perde.
     val current = rememberUpdatedState(text)
     val change = rememberUpdatedState(onTextChange)
     fun press(key: String) {
         haptics.tick()
-        change.value(KeyboardEditing.type(current.value, key))
+        val before = current.value()
+        change.value(KeyboardEditing.type(before, key))
     }
     fun delete() {
+        val before = current.value()
+        if (before.isEmpty()) return // rien à effacer : pas de vibration non plus pendant l'appui prolongé
         haptics.tick()
-        change.value(KeyboardEditing.delete(current.value))
+        change.value(KeyboardEditing.delete(before))
     }
     Column(
         modifier

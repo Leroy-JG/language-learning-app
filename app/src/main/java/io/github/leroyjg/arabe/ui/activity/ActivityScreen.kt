@@ -541,7 +541,7 @@ private fun BottomArea(vm: PlayerViewModel, playback: Playback) {
                         BigButton(text = stringResource(R.string.check), enabled = vm.canCheck, onClick = { vm.check() })
                     }
                     ArabicKeyboard(
-                        text = vm.typed,
+                        text = { vm.typed },
                         onTextChange = { vm.typed = it },
                         punctuation = typing.answers.any { a -> a.trim().any { it == ' ' || it in "،؟!.:«»؛" } },
                         harakatRequired = typing.screen.harakat,
@@ -554,7 +554,7 @@ private fun BottomArea(vm: PlayerViewModel, playback: Playback) {
                         BigButton(text = stringResource(R.string.check), enabled = vm.canCheck, onClick = { vm.check() })
                     }
                     ArabicKeyboard(
-                        text = vm.tableInputs.getOrElse(vm.tableFocus) { "" },
+                        text = { vm.tableInputs.getOrElse(vm.tableFocus) { "" } },
                         onTextChange = { value -> if (vm.tableFocus in vm.tableInputs.indices) vm.tableInputs[vm.tableFocus] = value },
                         punctuation = false,
                         harakatRequired = table.screen.harakat,
