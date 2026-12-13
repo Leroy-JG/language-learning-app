@@ -2,6 +2,7 @@ package io.github.leroyjg.arabe.ui
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -26,7 +27,7 @@ import io.github.leroyjg.arabe.ui.theme.Brand
 
 /**
  * Écran d'ouverture, affiché pendant le chargement des cours : fond vert de Loura, logo (le lām
- * blanc au bec doré) en haut, nom de l'app en bas.
+ * blanc au bec doré) et, juste dessous, le nom de l'app : le tout centré sur l'écran.
  */
 @Composable
 fun LoadingScreen(modifier: Modifier = Modifier) {
@@ -34,13 +35,14 @@ fun LoadingScreen(modifier: Modifier = Modifier) {
         Column(
             Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding(),
             horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
         ) {
-            Spacer(Modifier.weight(1f))
             val logoHeight = 150.dp
             Canvas(Modifier.width(logoHeight * (LamLogo.WIDTH / LamLogo.HEIGHT)).height(logoHeight)) {
                 lamLogo(center, size.height, Color.White, nibColor = Brand.Gold)
             }
-            Spacer(Modifier.weight(2.2f))
+            // Le nom juste sous le logo : l'ensemble forme un bloc, centré sur l'écran.
+            Spacer(Modifier.height(16.dp))
             Text(
                 stringResource(R.string.app_name),
                 color = Color.White,
@@ -48,7 +50,6 @@ fun LoadingScreen(modifier: Modifier = Modifier) {
                 fontWeight = FontWeight.ExtraBold,
                 fontSize = 44.sp,
             )
-            Spacer(Modifier.height(56.dp))
         }
     }
 }
