@@ -5,18 +5,18 @@ import java.time.LocalDate
 import java.time.format.DateTimeParseException
 import java.time.temporal.TemporalAdjusters
 
-/** Une activité (leçon ou révision) terminée, réduite à ce que comptent les statistiques. */
+/** Une séance terminée, réduite à ce que compte la régularité : le jour. */
 data class DayEntry(
-    /** Date locale du téléphone au moment où l'activité s'est terminée (« 2026-12-10 »). */
+    /** Date locale du téléphone au moment où la séance s'est terminée (« 2026-12-10 »). */
     val localDate: String,
-    val xp: Int,
 )
 
-/** Bilan d'une journée : l'XP gagnée et le nombre d'activités terminées. */
-data class DayTotal(val date: LocalDate, val xp: Int, val sessions: Int)
+/** Bilan d'une journée : le nombre de séances terminées. */
+data class DayTotal(val date: LocalDate, val sessions: Int)
 
 /**
- * Statistiques de régularité, calculées à partir de l'historique daté (une ligne par activité terminée).
+ * Statistiques de régularité (série de jours, jours d'étude, calendrier), calculées à partir de l'historique daté
+ * (une ligne par séance terminée). L'app en tient deux : une pour les leçons, une pour les révisions.
  *
  * La date de chaque ligne est la **date locale** enregistrée au moment de l'activité : un voyage ou un
  * changement d'heure ne déplace donc pas les jours déjà comptés. Une date postérieure à [today] (horloge
@@ -35,18 +35,13 @@ class ActivityStats(entries: List<DayEntry>, val today: LocalDate) {
         for (e in entries) {
             val parsed = parse(e.localDate) ?: continue
             val date = if (parsed.isAfter(today)) today else parsed
-            val old = byDay[date]
-            byDay[date] = DayTotal(date, (old?.xp ?: 0) + e.xp.coerceAtLeast(0), (old?.sessions ?: 0) + 1)
+            byDay[date] = DayTotal(date, (byDay[date]?.sessions ?: 0) + 1)
         }
         days = byDay
     }
 
-    val todayXp: Int get() = xpOn(today)
     val activeToday: Boolean get() = today in days
-    val totalXp: Int get() = days.values.sumOf { it.xp }
     val activeDays: Int get() = days.size
-
-    fun xpOn(date: LocalDate): Int = days[date]?.xp ?: 0
 
     /** Jours d'affilée jusqu'à aujourd'hui (ou jusqu'à hier, si rien n'a encore été fait aujourd'hui). */
     val currentStreak: Int
@@ -77,10 +72,6 @@ class ActivityStats(entries: List<DayEntry>, val today: LocalDate) {
             return best
         }
 
-    /** Part de l'objectif du jour atteinte, de 0 à 1. */
-    fun goalFraction(goalXp: Int): Float =
-        if (goalXp <= 0) 1f else (todayXp.toFloat() / goalXp).coerceIn(0f, 1f)
-
     /**
      * Les [weeks] dernières semaines, chacune du lundi au dimanche ; la dernière contient [today]
      * (ses jours à venir sont inclus, pour garder une grille régulière).
@@ -96,10 +87,6 @@ class ActivityStats(entries: List<DayEntry>, val today: LocalDate) {
     }
 
     companion object {
-        /** Objectifs du jour proposés (XP) : une leçon rapporte environ 50 à 100 XP. */
-        val GOALS = listOf(50, 100, 200, 300)
-        const val DEFAULT_GOAL = 100
-
         private fun parse(text: String): LocalDate? = try {
             LocalDate.parse(text)
         } catch (_: DateTimeParseException) {

@@ -2,7 +2,7 @@
 
 L'app a deux bases Room :
 
-- `ProgressDatabase` (`progression.db`) : les activités terminées, leur score, leur date et leurs XP ;
+- `ProgressDatabase` (`progression.db`) : les activités terminées, leur score, leur date et leurs XP (colonne conservée, plus affichée depuis la bêta 1) ;
 - `ReviewDatabase` (`revision.db`) : les cartes de révision (FSRS) et leur historique.
 
 Les réglages sont dans les `SharedPreferences` « reglages » (`data/Settings.kt`) : un réglage ajouté a une valeur

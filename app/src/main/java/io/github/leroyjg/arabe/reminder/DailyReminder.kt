@@ -83,7 +83,7 @@ object DailyReminder {
     }
 
     /** Affiche le rappel, sauf si une activité a déjà été faite aujourd'hui. */
-    fun show(context: Context, streak: Int) {
+    fun show(context: Context, lessonStreak: Int, reviewStreak: Int) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) {
@@ -95,8 +95,10 @@ object DailyReminder {
             Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
-        val text = if (streak > 0) {
-            context.resources.getQuantityString(R.plurals.reminder_text_streak, streak, streak)
+        val text = if (lessonStreak > 0) {
+            context.resources.getQuantityString(R.plurals.reminder_text_streak, lessonStreak, lessonStreak)
+        } else if (reviewStreak > 0) {
+            context.resources.getQuantityString(R.plurals.reminder_text_review_streak, reviewStreak, reviewStreak)
         } else {
             context.getString(R.string.reminder_text)
         }
@@ -127,10 +129,10 @@ class ReminderReceiver : BroadcastReceiver() {
         val pending = goAsync()
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
             try {
-                val stats = app.container.progress.statsNow()
-                // Déjà travaillé aujourd'hui : pas de rappel.
-                if (!stats.activeToday) {
-                    DailyReminder.show(context, stats.currentStreak)
+                val (lessons, reviews) = app.container.progress.statsNow()
+                // Déjà une leçon ou une révision aujourd'hui : pas de rappel.
+                if (!lessons.activeToday && !reviews.activeToday) {
+                    DailyReminder.show(context, lessons.currentStreak, reviews.currentStreak)
                 }
             } finally {
                 pending.finish()

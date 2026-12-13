@@ -1,8 +1,5 @@
 package io.github.leroyjg.arabe.ui.home
 
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -20,23 +17,17 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -55,11 +46,11 @@ import java.time.LocalDate
 private const val CALENDAR_WEEKS = 12
 
 /**
- * Pastille de l'en-tête : la série de jours (🔥) et, autour, l'anneau de l'objectif du jour.
- * La flamme est pâle tant que rien n'a été fait aujourd'hui.
+ * Pastille de l'en-tête : la série des leçons (🔥) et celle des révisions (🔁), côte à côte. Chaque icône est pâle
+ * tant que rien n'a été fait aujourd'hui dans sa catégorie.
  */
 @Composable
-fun StreakChip(stats: ActivityStats, goal: Int, onClick: () -> Unit) {
+fun StreakChip(lessons: ActivityStats, reviews: ActivityStats, onClick: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
     val pill = RoundedCornerShape(50)
     val description = stringResource(R.string.stats_chip_description)
@@ -68,52 +59,30 @@ fun StreakChip(stats: ActivityStats, goal: Int, onClick: () -> Unit) {
             .background(scheme.secondaryContainer.copy(alpha = 0.6f))
             .clickable(onClick = onClick)
             .semantics { contentDescription = description }
-            .padding(start = 6.dp, end = 12.dp, top = 5.dp, bottom = 5.dp),
+            .padding(horizontal = 12.dp, vertical = 7.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        GoalRing(fraction = stats.goalFraction(goal), size = 26f) {
-            Text("🔥", fontSize = 13.sp, modifier = Modifier.alpha(if (stats.activeToday) 1f else 0.45f))
-        }
+        ChipStreak("🔥", lessons)
+        ChipStreak("🔁", reviews)
+    }
+}
+
+@Composable
+private fun ChipStreak(emoji: String, stats: ActivityStats) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(emoji, fontSize = 16.sp, modifier = Modifier.alpha(if (stats.activeToday) 1f else 0.45f))
         Text(
             "${stats.currentStreak}",
             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-            color = scheme.onSecondaryContainer,
+            color = MaterialTheme.colorScheme.onSecondaryContainer,
         )
     }
 }
 
-/** Anneau de progression (objectif du jour) avec un contenu au centre. */
+/** Fenêtre « Ma régularité » : la série des leçons, celle des révisions (chacune avec son calendrier), puis le temps d'étude. */
 @Composable
-private fun GoalRing(fraction: Float, size: Float, content: @Composable () -> Unit) {
-    val animated by animateFloatAsState(fraction.coerceIn(0f, 1f), spring(stiffness = 120f), label = "objectif")
-    val track = MaterialTheme.colorScheme.surfaceVariant
-    val fill = MaterialTheme.colorScheme.primary
-    Box(Modifier.size(size.dp), contentAlignment = Alignment.Center) {
-        Canvas(Modifier.size(size.dp)) {
-            val stroke = 3.dp.toPx()
-            val inset = stroke / 2
-            val arcSize = Size(this.size.width - stroke, this.size.height - stroke)
-            drawArc(track, 0f, 360f, useCenter = false, topLeft = Offset(inset, inset), size = arcSize, style = Stroke(stroke))
-            if (animated > 0f) {
-                drawArc(
-                    fill,
-                    -90f,
-                    360f * animated,
-                    useCenter = false,
-                    topLeft = Offset(inset, inset),
-                    size = arcSize,
-                    style = Stroke(stroke, cap = StrokeCap.Round),
-                )
-            }
-        }
-        content()
-    }
-}
-
-/** Fenêtre « Ma régularité » : série, objectif du jour, chiffres, temps d'étude et calendrier des dernières semaines. */
-@Composable
-fun StatsDialog(stats: ActivityStats, study: StudyTotals, goal: Int, onDismiss: () -> Unit) {
+fun StatsDialog(lessons: ActivityStats, reviews: ActivityStats, study: StudyTotals, onDismiss: () -> Unit) {
     Dialog(onDismissRequest = onDismiss) {
         Surface(shape = RoundedCornerShape(28.dp), color = MaterialTheme.colorScheme.surface, tonalElevation = 6.dp) {
             Column(
@@ -121,28 +90,31 @@ fun StatsDialog(stats: ActivityStats, study: StudyTotals, goal: Int, onDismiss: 
                 verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
                 Text(stringResource(R.string.stats_title), style = MaterialTheme.typography.headlineSmall)
-                StreakSummary(stats)
-                TodayGoal(stats, goal)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    NumberTile(stringResource(R.string.stats_best_streak), "${stats.bestStreak}", Modifier.weight(1f))
-                    NumberTile(stringResource(R.string.stats_active_days), "${stats.activeDays}", Modifier.weight(1f))
-                    NumberTile(stringResource(R.string.stats_total_xp), "${stats.totalXp}", Modifier.weight(1f))
-                }
+                StreakBlock("🔥", stringResource(R.string.stats_lessons), lessons, stringResource(R.string.stats_keep_lessons), stringResource(R.string.stats_start_lessons))
+                StreakBlock("🔁", stringResource(R.string.stats_reviews), reviews, stringResource(R.string.stats_keep_reviews), stringResource(R.string.stats_start_reviews))
                 StudyTimeSection(study)
-                Text(
-                    stringResource(R.string.stats_calendar, CALENDAR_WEEKS),
-                    style = MaterialTheme.typography.titleSmall,
-                )
-                ActivityCalendar(stats, goal)
                 CalendarLegend()
-                Text(
-                    stringResource(R.string.stats_goal_hint),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
                 TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End)) { Text(stringResource(R.string.close)) }
             }
         }
+    }
+}
+
+/** Une série : son titre, les jours d'affilée, la meilleure série, les jours d'étude et le calendrier des dernières semaines. */
+@Composable
+private fun StreakBlock(emoji: String, title: String, stats: ActivityStats, keepHint: String, startHint: String) {
+    Column(
+        Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f), RoundedCornerShape(20.dp)).padding(14.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Text(title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+        StreakSummary(emoji, stats, keepHint, startHint)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            NumberTile(stringResource(R.string.stats_best_streak), "${stats.bestStreak}", Modifier.weight(1f))
+            NumberTile(stringResource(R.string.stats_active_days), "${stats.activeDays}", Modifier.weight(1f))
+        }
+        Text(stringResource(R.string.stats_calendar, CALENDAR_WEEKS), style = MaterialTheme.typography.titleSmall)
+        ActivityCalendar(stats)
     }
 }
 
@@ -189,46 +161,22 @@ fun studyDuration(millis: Long): String {
 }
 
 @Composable
-private fun StreakSummary(stats: ActivityStats) {
+private fun StreakSummary(emoji: String, stats: ActivityStats, keepHint: String, startHint: String) {
     val streak = stats.currentStreak
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("🔥", fontSize = 34.sp, modifier = Modifier.alpha(if (stats.activeToday) 1f else 0.45f))
+        Text(emoji, fontSize = 34.sp, modifier = Modifier.alpha(if (stats.activeToday) 1f else 0.45f))
         Column {
             Text(
                 if (streak > 0) pluralStringResource(R.plurals.stats_streak_days, streak, streak) else stringResource(R.string.stats_no_streak),
                 style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
             )
             val hint = when {
-                stats.activeToday -> null
-                streak > 0 -> stringResource(R.string.stats_keep_streak)
-                else -> stringResource(R.string.stats_start_streak)
+                stats.activeToday -> stringResource(R.string.stats_done_today)
+                streak > 0 -> keepHint
+                else -> startHint
             }
-            hint?.let {
-                Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
+            Text(hint, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-    }
-}
-
-@Composable
-private fun TodayGoal(stats: ActivityStats, goal: Int) {
-    val fraction = stats.goalFraction(goal)
-    val animated by animateFloatAsState(fraction, spring(stiffness = 120f), label = "objectif du jour")
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(
-            if (fraction >= 1f) stringResource(R.string.stats_goal_reached) else stringResource(R.string.stats_today, stats.todayXp, goal),
-            style = MaterialTheme.typography.titleSmall,
-            color = if (fraction >= 1f) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-        )
-        LinearProgressIndicator(
-            progress = { animated },
-            modifier = Modifier.fillMaxWidth().height(10.dp),
-            color = MaterialTheme.colorScheme.primary,
-            trackColor = MaterialTheme.colorScheme.surfaceVariant,
-            strokeCap = StrokeCap.Round,
-            gapSize = 0.dp,
-            drawStopIndicator = {},
-        )
     }
 }
 
@@ -249,20 +197,14 @@ private fun NumberTile(label: String, value: String, modifier: Modifier = Modifi
     }
 }
 
-/** Couleur d'une case du calendrier selon l'XP du jour. */
+/** Couleur d'une case du calendrier : verte si une séance a été faite ce jour-là. */
 @Composable
-private fun dayColor(xp: Int, goal: Int, active: Boolean): Color {
-    val scheme = MaterialTheme.colorScheme
-    return when {
-        !active -> scheme.surfaceVariant
-        xp >= goal -> scheme.primary
-        else -> scheme.primary.copy(alpha = 0.4f)
-    }
-}
+private fun dayColor(active: Boolean): Color =
+    if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant
 
 /** Une colonne par semaine (du lundi au dimanche), la plus récente à droite. */
 @Composable
-private fun ActivityCalendar(stats: ActivityStats, goal: Int) {
+private fun ActivityCalendar(stats: ActivityStats) {
     val weeks = remember(stats) { stats.calendar(CALENDAR_WEEKS) }
     val labels = stringResource(R.string.stats_weekdays).split(' ')
     val today = stats.today
@@ -280,7 +222,7 @@ private fun ActivityCalendar(stats: ActivityStats, goal: Int) {
             }
             weeks.forEach { week ->
                 Column(verticalArrangement = Arrangement.spacedBy(gap)) {
-                    week.forEach { day -> CalendarCell(day, today, stats, goal, cell) }
+                    week.forEach { day -> CalendarCell(day, today, stats, cell) }
                 }
             }
         }
@@ -288,14 +230,13 @@ private fun ActivityCalendar(stats: ActivityStats, goal: Int) {
 }
 
 @Composable
-private fun CalendarCell(day: LocalDate, today: LocalDate, stats: ActivityStats, goal: Int, cell: androidx.compose.ui.unit.Dp) {
+private fun CalendarCell(day: LocalDate, today: LocalDate, stats: ActivityStats, cell: androidx.compose.ui.unit.Dp) {
     val shape = RoundedCornerShape(4.dp)
     if (day.isAfter(today)) {
         Spacer(Modifier.size(cell))
         return
     }
-    val total = stats.days[day]
-    var modifier = Modifier.size(cell).clip(shape).background(dayColor(total?.xp ?: 0, goal, total != null))
+    var modifier = Modifier.size(cell).clip(shape).background(dayColor(day in stats.days))
     if (day == today) modifier = modifier.border(1.5.dp, MaterialTheme.colorScheme.onSurface, shape)
     Box(modifier)
 }
@@ -303,11 +244,9 @@ private fun CalendarCell(day: LocalDate, today: LocalDate, stats: ActivityStats,
 @Composable
 private fun CalendarLegend() {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        LegendItem(dayColor(0, 1, false), stringResource(R.string.stats_legend_none))
+        LegendItem(dayColor(false), stringResource(R.string.stats_legend_none))
         Spacer(Modifier.width(4.dp))
-        LegendItem(dayColor(0, 1, true), stringResource(R.string.stats_legend_some))
-        Spacer(Modifier.width(4.dp))
-        LegendItem(dayColor(1, 1, true), stringResource(R.string.stats_legend_goal))
+        LegendItem(dayColor(true), stringResource(R.string.stats_legend_done))
     }
 }
 

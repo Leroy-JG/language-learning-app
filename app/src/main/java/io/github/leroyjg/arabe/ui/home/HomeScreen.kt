@@ -118,9 +118,10 @@ fun LearnScreen(onOpenActivity: (String) -> Unit) {
             val course = ready.course
             val progress = remember(course, done) { CourseProgress(course, done) }
             // Régularité : série de jours, objectif du jour (calculés à partir de l'historique daté).
-            val entries by container.progress.dayEntries.collectAsStateWithLifecycle(initialValue = null)
-            val settings by container.settings.state.collectAsStateWithLifecycle()
-            val stats = remember(entries) { entries?.let { ActivityStats(it, LocalDate.now()) } }
+            val lessonEntries by container.progress.lessonEntries.collectAsStateWithLifecycle(initialValue = null)
+            val reviewEntries by container.progress.reviewEntries.collectAsStateWithLifecycle(initialValue = null)
+            val lessonStats = remember(lessonEntries) { lessonEntries?.let { ActivityStats(it, LocalDate.now()) } }
+            val reviewStats = remember(reviewEntries) { reviewEntries?.let { ActivityStats(it, LocalDate.now()) } }
             // Temps d'étude (compté en silence pendant les séances), montré dans « Ma régularité ».
             val studyDays by container.studyTime.days.collectAsStateWithLifecycle()
             val study = remember(studyDays) { studyTotals(studyDays) }
@@ -159,8 +160,8 @@ fun LearnScreen(onOpenActivity: (String) -> Unit) {
                     fraction = progress.fraction(level),
                     fractionOf = { progress.fraction(it) },
                     validated = validated,
-                    stats = stats,
-                    goal = settings.dailyGoal,
+                    lessonStats = lessonStats,
+                    reviewStats = reviewStats,
                     onOpenStats = { showStats = true },
                     onReport = { showReport = true },
                     onChoose = { id ->
@@ -191,8 +192,8 @@ fun LearnScreen(onOpenActivity: (String) -> Unit) {
                     }
                 }
             }
-            if (showStats && stats != null) {
-                StatsDialog(stats, study, settings.dailyGoal, onDismiss = { showStats = false })
+            if (showStats && lessonStats != null && reviewStats != null) {
+                StatsDialog(lessonStats, reviewStats, study, onDismiss = { showStats = false })
             }
             if (showReport) {
                 ReportProblemDialog(screenId = null, onDismiss = { showReport = false })
@@ -210,8 +211,8 @@ private fun LevelHeader(
     fraction: Float,
     fractionOf: (Level) -> Float,
     validated: Boolean,
-    stats: ActivityStats?,
-    goal: Int,
+    lessonStats: ActivityStats?,
+    reviewStats: ActivityStats?,
     onOpenStats: () -> Unit,
     onReport: () -> Unit,
     onChoose: (String) -> Unit,
@@ -281,9 +282,9 @@ private fun LevelHeader(
                 }
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
-                if (stats != null) {
+                if (lessonStats != null && reviewStats != null) {
                     Spacer(Modifier.width(8.dp))
-                    StreakChip(stats, goal, onClick = onOpenStats)
+                    StreakChip(lessonStats, reviewStats, onClick = onOpenStats)
                 }
                 // Signaler un problème : discret, mais toujours à portée de main.
                 IconButton(onClick = onReport, modifier = Modifier.size(40.dp)) {

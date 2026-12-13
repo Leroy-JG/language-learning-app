@@ -248,9 +248,8 @@
     <string name="end_great">Excellent travail\u00A0!</string>
     <string name="end_good">Très bien, continue comme ça\u00A0!</string>
     <string name="end_keep_going">Chaque erreur t\'aide à progresser. Continue\u00A0!</string>
-    <string name="end_stat_xp">XP</string>
     <string name="end_stat_accuracy">Précision</string>
-    <string name="end_stat_streak">Série</string>
+    <string name="end_stat_streak">Enchaînement</string>
     <string name="end_score">Du premier coup\u00A0: %1$d sur %2$d</string>
     <string name="end_words">Mots et phrases vus</string>
     <string name="end_words_reviewed">Mots révisés</string>
@@ -373,30 +372,30 @@
 
     <string name="no_arabic_voice">Aucune voix arabe sur ce téléphone\u00A0: les mots enregistrés se font entendre quand même, mais pour entendre aussi les autres phrases, installe une voix arabe dans les réglages Android (synthèse vocale).</string>
     <!-- Régularité : série de jours, objectif du jour, calendrier -->
-    <string name="stats_chip_description">Ta série de jours et ton objectif du jour</string>
+    <string name="stats_chip_description">Tes séries de jours : leçons et révisions</string>
     <string name="stats_title">Ma régularité</string>
+    <string name="stats_lessons">Série des leçons</string>
+    <string name="stats_reviews">Série des révisions</string>
+    <string name="stats_keep_lessons">Fais une leçon aujourd\'hui pour garder ta série.</string>
+    <string name="stats_start_lessons">Une leçon par jour, et ta série grandit.</string>
+    <string name="stats_keep_reviews">Fais une révision aujourd\'hui pour garder ta série.</string>
+    <string name="stats_start_reviews">Une révision par jour, et ta série grandit.</string>
+    <string name="stats_done_today">Fait aujourd\'hui\u00A0!</string>
+    <string name="stats_legend_none">Rien</string>
+    <string name="stats_legend_done">Fait</string>
     <plurals name="stats_streak_days">
         <item quantity="one">%1$d jour d\'affilée</item>
         <item quantity="other">%1$d jours d\'affilée</item>
     </plurals>
     <string name="stats_no_streak">Pas encore de série</string>
-    <string name="stats_keep_streak">Fais une leçon ou une révision aujourd\'hui pour garder ta série.</string>
-    <string name="stats_start_streak">Une leçon ou une révision par jour, et ta série grandit.</string>
-    <string name="stats_today">Aujourd\'hui\u00A0: %1$d / %2$d\u00A0XP</string>
-    <string name="stats_goal_reached">Objectif du jour atteint\u00A0!</string>
     <string name="stats_best_streak">Meilleure série</string>
-    <string name="stats_total_xp">XP au total</string>
     <string name="stats_active_days">Jours d\'étude</string>
     <string name="stats_calendar">Les %1$d dernières semaines</string>
     <string name="stats_weekdays">L M M J V S D</string>
-    <string name="stats_legend_none">Rien</string>
-    <string name="stats_legend_some">Un peu</string>
-    <string name="stats_legend_goal">Objectif atteint</string>
-    <string name="settings_study_time">%1$s en tout. Pour aujourd\'hui et cette semaine, touche la flamme 🔥 en haut d\'Apprendre («\u00A0Ma régularité\u00A0»).</string>
+    <string name="settings_study_time">%1$s en tout. Pour aujourd\'hui et cette semaine, touche tes séries 🔥 🔁 en haut d\'Apprendre («\u00A0Ma régularité\u00A0»).</string>
     <string name="study_time_title">Temps d\'étude</string>
     <string name="study_time_recent">Aujourd\'hui\u00A0: %1$s · cette semaine\u00A0: %2$s</string>
     <string name="study_time_empty">Il se compte tout seul pendant les leçons et les révisions.</string>
-    <string name="stats_goal_hint">L\'objectif du jour et le rappel se règlent dans les Paramètres.</string>
 
     <!-- Rappel quotidien -->
     <string name="reminder_channel">Rappel quotidien</string>
@@ -404,13 +403,14 @@
     <string name="reminder_title">Ton arabe t\'attend 🌙</string>
     <string name="reminder_text">Quelques minutes aujourd\'hui suffisent pour avancer.</string>
     <plurals name="reminder_text_streak">
-        <item quantity="one">Ta série de %1$d jour t\'attend\u00A0: une leçon ou une révision suffit pour la garder.</item>
-        <item quantity="other">Ta série de %1$d jours t\'attend\u00A0: une leçon ou une révision suffit pour la garder.</item>
+        <item quantity="one">Ta série de %1$d jour de leçons t\'attend\u00A0: une leçon suffit pour la garder.</item>
+        <item quantity="other">Ta série de %1$d jours de leçons t\'attend\u00A0: une leçon suffit pour la garder.</item>
     </plurals>
-    <string name="settings_section_goal">Objectif et rappel</string>
-    <string name="settings_goal">Objectif du jour</string>
-    <string name="settings_goal_value">%1$d\u00A0XP</string>
-    <string name="settings_goal_hint">Chaque exercice réussi du premier coup rapporte 10\u00A0XP.</string>
+    <plurals name="reminder_text_review_streak">
+        <item quantity="one">Ta série de %1$d jour de révisions t\'attend\u00A0: une révision suffit pour la garder.</item>
+        <item quantity="other">Ta série de %1$d jours de révisions t\'attend\u00A0: une révision suffit pour la garder.</item>
+    </plurals>
+    <string name="settings_section_goal">Rappel et temps d\'étude</string>
     <string name="settings_reminder">Rappel quotidien</string>
     <string name="settings_reminder_hint">Une notification si tu n\'as pas encore étudié dans la journée (sans Internet).</string>
     <string name="settings_reminder_hour">Heure du rappel</string>

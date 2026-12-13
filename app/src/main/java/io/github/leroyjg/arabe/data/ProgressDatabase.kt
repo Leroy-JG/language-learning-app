@@ -40,12 +40,6 @@ data class ActivityResultEntity(
     val passed: Boolean,
 )
 
-/** Date et XP d'une activité terminée (statistiques : série de jours, objectif du jour, calendrier). */
-data class DayEntryRow(
-    @ColumnInfo(name = "local_date") val localDate: String,
-    val xp: Int,
-)
-
 /** Première réussite et meilleur score d'une activité. */
 data class CompletionRow(
     @ColumnInfo(name = "activity_id") val activityId: String,
@@ -67,11 +61,19 @@ abstract class ProgressDao {
     )
     abstract suspend fun completions(): List<CompletionRow>
 
-    @Query("SELECT local_date, xp FROM activity_result")
-    abstract fun dayEntries(): Flow<List<DayEntryRow>>
+    /** Les jours des leçons et des défis terminés (une ligne par séance). */
+    @Query("SELECT local_date FROM activity_result WHERE activity_id NOT LIKE 'revision:%'")
+    abstract fun lessonDays(): Flow<List<String>>
 
-    @Query("SELECT local_date, xp FROM activity_result")
-    abstract suspend fun dayEntriesNow(): List<DayEntryRow>
+    /** Les jours des séances de révision terminées (une ligne par séance). */
+    @Query("SELECT local_date FROM activity_result WHERE activity_id LIKE 'revision:%'")
+    abstract fun reviewDays(): Flow<List<String>>
+
+    @Query("SELECT local_date FROM activity_result WHERE activity_id NOT LIKE 'revision:%'")
+    abstract suspend fun lessonDaysNow(): List<String>
+
+    @Query("SELECT local_date FROM activity_result WHERE activity_id LIKE 'revision:%'")
+    abstract suspend fun reviewDaysNow(): List<String>
 
     @Query("SELECT * FROM activity_result ORDER BY id")
     abstract suspend fun all(): List<ActivityResultEntity>
@@ -113,12 +115,18 @@ class ProgressRepository(val dao: ProgressDao) {
     /** Ids des activités terminées (réussies au moins une fois). */
     val completed: Flow<Set<String>> = dao.completedActivityIds().map { it.toSet() }
 
-    /** L'historique daté, pour les statistiques (série de jours, objectif du jour, calendrier). */
-    val dayEntries: Flow<List<DayEntry>> = dao.dayEntries().map { rows -> rows.map { DayEntry(it.localDate, it.xp) } }
+    /** Les jours de leçons, pour la série des leçons. */
+    val lessonEntries: Flow<List<DayEntry>> = dao.lessonDays().map { days -> days.map { DayEntry(it) } }
 
-    /** Les statistiques telles qu'elles sont maintenant (rappel quotidien). */
-    suspend fun statsNow(): ActivityStats =
-        ActivityStats(dao.dayEntriesNow().map { DayEntry(it.localDate, it.xp) }, LocalDate.now())
+    /** Les jours de révisions, pour la série des révisions. */
+    val reviewEntries: Flow<List<DayEntry>> = dao.reviewDays().map { days -> days.map { DayEntry(it) } }
+
+    /** Les séries de leçons et de révisions telles qu'elles sont maintenant (rappel quotidien). */
+    suspend fun statsNow(): Pair<ActivityStats, ActivityStats> {
+        val today = LocalDate.now()
+        return ActivityStats(dao.lessonDaysNow().map { DayEntry(it) }, today) to
+            ActivityStats(dao.reviewDaysNow().map { DayEntry(it) }, today)
+    }
 
     fun record(
         activityId: String,
@@ -142,7 +150,7 @@ class ProgressRepository(val dao: ProgressDao) {
     }
 
     companion object {
-        /** Préfixe des séances de révision dans l'historique. */
+        /** Préfixe des séances de révision dans l'historique (aussi écrit en dur dans les requêtes ci-dessus). */
         const val REVIEW_PREFIX = "revision:"
     }
 }

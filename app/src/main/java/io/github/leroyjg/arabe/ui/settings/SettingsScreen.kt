@@ -79,7 +79,6 @@ import io.github.leroyjg.arabe.data.BackupFile
 import io.github.leroyjg.arabe.data.Settings
 import io.github.leroyjg.arabe.data.ThemeMode
 import io.github.leroyjg.arabe.data.studyTotals
-import io.github.leroyjg.arabe.engine.ActivityStats
 import io.github.leroyjg.arabe.reminder.DailyReminder
 import io.github.leroyjg.arabe.ui.AppIcons
 import io.github.leroyjg.arabe.ui.LocalAppContainer
@@ -257,18 +256,6 @@ fun SettingsScreen() {
                 }
 
                 Section(stringResource(R.string.settings_section_goal)) {
-                    ChoiceRow(
-                        title = stringResource(R.string.settings_goal),
-                        options = ActivityStats.GOALS,
-                        labels = ActivityStats.GOALS.map { stringResource(R.string.settings_goal_value, it) },
-                        selected = settings.dailyGoal,
-                    ) { v -> repo.update { it.copy(dailyGoal = v) } }
-                    Text(
-                        stringResource(R.string.settings_goal_hint),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 6.dp),
-                    )
                     // Temps d'étude (le « temps de jeu ») : le total ici, le détail dans « Ma régularité ».
                     val studyDays by container.studyTime.days.collectAsStateWithLifecycle()
                     val studyTotal = remember(studyDays) { studyTotals(studyDays).totalMillis }

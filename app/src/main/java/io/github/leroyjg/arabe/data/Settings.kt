@@ -2,7 +2,6 @@ package io.github.leroyjg.arabe.data
 
 import android.content.Context
 import io.github.leroyjg.arabe.content.InstructionSetting
-import io.github.leroyjg.arabe.engine.ActivityStats
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -25,8 +24,6 @@ data class Settings(
     val instructionSetting: InstructionSetting = InstructionSetting.AUTO,
     /** Tome choisi à la main dans l'onglet « Apprendre » (null : celui de la prochaine leçon). */
     val chosenLevel: String? = null,
-    /** Objectif du jour, en XP (voir [ActivityStats.GOALS]). */
-    val dailyGoal: Int = ActivityStats.DEFAULT_GOAL,
     /** Rappel quotidien (notification locale, sans Internet). */
     val reminderEnabled: Boolean = false,
     /** Heure du rappel quotidien (0 à 23). */
@@ -75,7 +72,6 @@ class SettingsRepository(context: Context) {
             instructionSetting = InstructionSetting.entries.firstOrNull { it.name == prefs.getString(INSTRUCTIONS, null) }
                 ?: d.instructionSetting,
             chosenLevel = prefs.getString(LEVEL, null),
-            dailyGoal = prefs.getInt(DAILY_GOAL, d.dailyGoal).takeIf { it in ActivityStats.GOALS } ?: d.dailyGoal,
             reminderEnabled = prefs.getBoolean(REMINDER, d.reminderEnabled),
             reminderHour = prefs.getInt(REMINDER_HOUR, d.reminderHour).takeIf { it in Settings.REMINDER_HOURS } ?: d.reminderHour,
             welcomeSeen = prefs.getBoolean(WELCOME_SEEN, d.welcomeSeen),
@@ -96,7 +92,6 @@ class SettingsRepository(context: Context) {
             .putString(THEME, s.theme.name)
             .putString(INSTRUCTIONS, s.instructionSetting.name)
             .putString(LEVEL, s.chosenLevel)
-            .putInt(DAILY_GOAL, s.dailyGoal)
             .putBoolean(REMINDER, s.reminderEnabled)
             .putInt(REMINDER_HOUR, s.reminderHour)
             .putBoolean(WELCOME_SEEN, s.welcomeSeen)
@@ -116,7 +111,6 @@ class SettingsRepository(context: Context) {
         const val THEME = "theme"
         const val INSTRUCTIONS = "consignes"
         const val LEVEL = "tome"
-        const val DAILY_GOAL = "objectif_jour"
         const val REMINDER = "rappel"
         const val REMINDER_HOUR = "heure_rappel"
         const val WELCOME_SEEN = "accueil_vu"

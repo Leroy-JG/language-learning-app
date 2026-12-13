@@ -34,7 +34,7 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
   - exercices d'écriture et nombre de mots par séance ;
   - thème ;
   - exporter, importer ou réinitialiser la progression.
-- **Motivation :** sons, vibrations, série 🔥, confettis, écran de fin avec XP.
+- **Motivation :** sons, vibrations, série 🔥, confettis, écran de fin (précision, enchaînement).
 - **Durées estimées :** chaque leçon affiche une durée à la minute près (`TimeEstimate`, calculée d'après le contenu : temps moyen par type d'écran, plus le nombre d'éléments) ; un chapitre affiche la somme de ses leçons. Les temps par écran sont des estimations pour un débutant, à ajuster d'après l'usage réel.
 - **Mots :** genre (masculin / féminin) affiché sous chaque nom.
 - **Signature :** clé définitive, APK publié automatiquement à chaque push.
@@ -104,11 +104,13 @@ Demandée par l'utilisateur : passer en revue toute l'app (contenu des quatre to
 4. **Sécurité de la progression : fait (décembre).** Les schémas Room sont versionnés dans `app/schemas/` ; l'étape
    « Schémas des bases de données » de la CI bloque la publication si un schéma change sans migration ; procédure
    dans `docs/migrations.md`. Les tests de migration s'écriront avec la première migration (aucune pour l'instant).
-5. **Statistiques et série de jours : fait (décembre).** `engine/ActivityStats.kt` (série jusqu'à aujourd'hui ou
-   hier, meilleure série, jours d'étude, XP du jour), pastille 🔥 avec l'anneau de l'objectif dans l'en-tête de
-   « Apprendre », fenêtre « Ma régularité » (calendrier des 12 dernières semaines), objectif du jour réglable
-   (50 à 300 XP).
-6. **Rappel quotidien local : fait (décembre).** Paramètres, « Objectif et rappel » : notification à l'heure choisie
+5. **Statistiques et séries de jours : fait (décembre), refait en bêta 1.** `engine/ActivityStats.kt` (série jusqu'à
+   aujourd'hui ou hier, meilleure série, jours d'étude). Les XP et l'objectif du jour sont retirés (ils ne servaient
+   à rien) ; à la place, **deux séries** : celle des leçons (`activity_result` hors `revision:`) et celle des
+   révisions (`revision:`). Pastille 🔥 🔁 dans l'en-tête de « Apprendre », fenêtre « Ma régularité » (une carte par
+   série, avec son calendrier des 12 dernières semaines). La colonne `xp` reste dans la base et les sauvegardes
+   (compatibilité), mais n'est plus affichée.
+6. **Rappel quotidien local : fait (décembre).** Paramètres, « Rappel et temps d'étude » : notification à l'heure choisie
    (8 h à 21 h), seulement si rien n'a été fait dans la journée, sans Internet (`reminder/DailyReminder.kt`).
 7. **Captures d'écran automatiques : fait (décembre).** `app/src/test/.../CapturesTest.kt` (Robolectric et
    Roborazzi) lance l'app entière avec un historique fictif ; la CI recopie les images dans son journal (étape

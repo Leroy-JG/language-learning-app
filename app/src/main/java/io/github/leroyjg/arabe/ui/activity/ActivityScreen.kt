@@ -689,11 +689,6 @@ private fun EndScreen(result: ActivityResult, bonus: Boolean, onContinue: () -> 
     }
     val trophyScale = remember { Animatable(0f) }
     LaunchedEffect(Unit) { trophyScale.animateTo(1f, spring(dampingRatio = 0.45f, stiffness = Spring.StiffnessLow)) }
-    val xp = remember { Animatable(0f) }
-    LaunchedEffect(Unit) {
-        delay(350)
-        xp.animateTo(result.xp.toFloat(), tween(900))
-    }
     val title = when {
         result.kind is SessionKind.VocabularyReview || result.kind is SessionKind.GrammarReview -> R.string.end_review_title
         result.isExam -> if (result.passed) R.string.end_exam_passed else R.string.end_exam_failed
@@ -753,7 +748,6 @@ private fun EndScreen(result: ActivityResult, bonus: Boolean, onContinue: () -> 
                 ArabicText(stringResource(praiseAr), size = 28.sp, color = colors.correct, keepHarakat = true)
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                StatTile(stringResource(R.string.end_stat_xp), "+${xp.value.toInt()}", scheme.secondary, Modifier.weight(1f))
                 if (result.exerciseCount > 0) {
                     if (result.isGraded) {
                         StatTile(

@@ -113,8 +113,8 @@ class CapturesTest {
 
         compose.onNode(hasText(app.getString(R.string.tab_settings)) and isSelectable()).performClick()
         compose.waitForIdle()
-        // Jusqu'à la section « Objectif et rappel » (si l'écran a plusieurs zones défilantes, on capture le haut).
-        runCatching { compose.onNode(hasScrollAction()).performScrollToNode(hasText(app.getString(R.string.settings_goal))) }
+        // Jusqu'à la section « Rappel et temps d'étude » (si l'écran a plusieurs zones défilantes, on capture le haut).
+        runCatching { compose.onNode(hasScrollAction()).performScrollToNode(hasText(app.getString(R.string.settings_reminder))) }
         capture("04-parametres")
 
         // Le haut des Paramètres (« Signaler un problème »), sa fenêtre, puis l'export de la progression.
