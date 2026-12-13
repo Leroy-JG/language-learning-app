@@ -24,7 +24,7 @@ class ArabeApp : Application() {
         container = AppContainer(this)
         // Rappel quotidien : le canal de notification, et l'alarme reprogrammée à chaque lancement.
         DailyReminder.createChannel(this)
-        container.settings.current.let { DailyReminder.sync(this, it.reminderEnabled, it.reminderHour) }
+        DailyReminder.syncAll(this, container.settings.current)
     }
 }
 

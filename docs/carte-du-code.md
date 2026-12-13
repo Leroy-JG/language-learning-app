@@ -35,9 +35,9 @@ Les fichiers `app/` ne se compilent que sur GitHub Actions.
 - `app/src/main/java/io/github/leroyjg/arabe/data/ContentRepository.kt` (59 l.) — AssetContentSource:19, ContentState:29, ContentRepository:37
 - `app/src/main/java/io/github/leroyjg/arabe/data/ProgressDatabase.kt` (156 l.) — ActivityResultEntity:31, CompletionRow:44, ProgressDao:51, ProgressDatabase:100, ProgressRepository:112
 - `app/src/main/java/io/github/leroyjg/arabe/data/ReviewDatabase.kt` (227 l.) — ReviewCardEntity:39, ReviewLogEntity:53, SavedItemEntity:65, ReviewDao:71, ReviewDatabase:128, ReviewCardEntity.toCard:139, ReviewCard.toEntity:146, ReviewRepository:159
-- `app/src/main/java/io/github/leroyjg/arabe/data/Settings.kt` (118 l.) — ThemeMode:9, Settings:12, SettingsRepository:44
+- `app/src/main/java/io/github/leroyjg/arabe/data/Settings.kt` (135 l.) — ThemeMode:9, Settings:12, SettingsRepository:49
 - `app/src/main/java/io/github/leroyjg/arabe/data/StudyTimeStore.kt` (79 l.) — StudyTimeStore:18, StudyRecord:61, studyTotals:72
-- `app/src/main/java/io/github/leroyjg/arabe/reminder/DailyReminder.kt` (154 l.) — DailyReminder:34, ReminderReceiver:123, ReminderBootReceiver:145
+- `app/src/main/java/io/github/leroyjg/arabe/reminder/DailyReminder.kt` (169 l.) — ReminderKind:30, DailyReminder:42, ReminderReceiver:135, ReminderBootReceiver:161
 - `app/src/main/java/io/github/leroyjg/arabe/ui/Common.kt` (73 l.) — WithContent:38, ActivityType.label:55, ActivityType.icon:66
 - `app/src/main/java/io/github/leroyjg/arabe/ui/CourseIcons.kt` (50 l.) — courseIcon:26, CourseBadge:39
 - `app/src/main/java/io/github/leroyjg/arabe/ui/Decor.kt` (133 l.) — AppIcons:32, LamLogo:66, DrawScope.lamLogo:96, MasteryBars:116
@@ -64,6 +64,6 @@ Les fichiers `app/` ne se compilent que sur GitHub Actions.
 - `app/src/main/java/io/github/leroyjg/arabe/ui/main/WelcomeDialog.kt` (55 l.) — WelcomeDialog:29, Paragraph:52
 - `app/src/main/java/io/github/leroyjg/arabe/ui/report/ReportProblem.kt` (117 l.) — ReportProblemDialog:45, technicalInfo:97, openEmail:104
 - `app/src/main/java/io/github/leroyjg/arabe/ui/review/ReviewScreen.kt` (804 l.) — VocabularyFilter:113, ReviewScreen:129, WordEntry:216, VocabularyTab:219, normalize:348, DueBanner:352, ChartEntry:368, MasteryChart:372, Hatching:414, SavedRow:427, WordRow:448, nextReviewText:537, WordThumb:548, NewChip:568, StartButton:575, EmptyState:589, GrammarTab:604, LevelHeader:706, topicSummary:732, TopicRow:735, TopicSheet:757
-- `app/src/main/java/io/github/leroyjg/arabe/ui/settings/SettingsScreen.kt` (507 l.) — SettingsScreen:102, Section:374, CollapsibleSection:390, ReportCard:416, SwitchRow:438, <T>:452, ActionRow:470, LinkInfoRow:480, InfoRow:502
+- `app/src/main/java/io/github/leroyjg/arabe/ui/settings/SettingsScreen.kt` (570 l.) — SettingsScreen:105, Section:402, CollapsibleSection:418, ReportCard:444, SwitchRow:466, ReminderRows:481, <T>:515, ActionRow:533, LinkInfoRow:543, InfoRow:565
 - `app/src/main/java/io/github/leroyjg/arabe/ui/text/ArabicText.kt` (154 l.) — ReadingPrefs:33, displayArabic:43, ArabicText:51, arabicStyle:70, frenchSpacing:88, richText:93, RichText:115, Modifier.firstBaselineAt:149
 - `app/src/main/java/io/github/leroyjg/arabe/ui/theme/Theme.kt` (213 l.) — Brand:42, AppColors:50, appSwitchColors:156, Typography.withFontFamily:181, ArabeTheme:200, AppTheme:210

@@ -24,15 +24,20 @@ data class Settings(
     val instructionSetting: InstructionSetting = InstructionSetting.AUTO,
     /** Tome choisi à la main dans l'onglet « Apprendre » (null : celui de la prochaine leçon). */
     val chosenLevel: String? = null,
-    /** Rappel quotidien (notification locale, sans Internet). */
+    /** Rappel quotidien des leçons (notification locale, sans Internet). */
     val reminderEnabled: Boolean = false,
-    /** Heure du rappel quotidien (0 à 23). */
+    /** Heure du rappel des leçons (0 à 23). */
     val reminderHour: Int = 19,
+    /** Minute du rappel des leçons (0 à 59). */
+    val reminderMinute: Int = 0,
+    /** Rappel quotidien des révisions. */
+    val reviewReminderEnabled: Boolean = false,
+    val reviewReminderHour: Int = 12,
+    val reviewReminderMinute: Int = 0,
     /** Le message d'accueil (savoir lire l'arabe, le cœur de l'app) a été lu : il ne s'affiche qu'une fois. */
     val welcomeSeen: Boolean = false,
 ) {
     companion object {
-        val REMINDER_HOURS = listOf(8, 12, 18, 19, 20, 21)
         val ARABIC_SCALES = listOf(0.85f, 1f, 1.15f, 1.3f)
         val SPEECH_RATES = listOf(0.75f, 1f, 1.25f)
         val REVIEW_SIZES = listOf(8, 12, 20)
@@ -73,7 +78,11 @@ class SettingsRepository(context: Context) {
                 ?: d.instructionSetting,
             chosenLevel = prefs.getString(LEVEL, null),
             reminderEnabled = prefs.getBoolean(REMINDER, d.reminderEnabled),
-            reminderHour = prefs.getInt(REMINDER_HOUR, d.reminderHour).takeIf { it in Settings.REMINDER_HOURS } ?: d.reminderHour,
+            reminderHour = prefs.getInt(REMINDER_HOUR, d.reminderHour).takeIf { it in 0..23 } ?: d.reminderHour,
+            reminderMinute = prefs.getInt(REMINDER_MINUTE, d.reminderMinute).takeIf { it in 0..59 } ?: d.reminderMinute,
+            reviewReminderEnabled = prefs.getBoolean(REVIEW_REMINDER, d.reviewReminderEnabled),
+            reviewReminderHour = prefs.getInt(REVIEW_REMINDER_HOUR, d.reviewReminderHour).takeIf { it in 0..23 } ?: d.reviewReminderHour,
+            reviewReminderMinute = prefs.getInt(REVIEW_REMINDER_MINUTE, d.reviewReminderMinute).takeIf { it in 0..59 } ?: d.reviewReminderMinute,
             welcomeSeen = prefs.getBoolean(WELCOME_SEEN, d.welcomeSeen),
         )
     }
@@ -94,6 +103,10 @@ class SettingsRepository(context: Context) {
             .putString(LEVEL, s.chosenLevel)
             .putBoolean(REMINDER, s.reminderEnabled)
             .putInt(REMINDER_HOUR, s.reminderHour)
+            .putInt(REMINDER_MINUTE, s.reminderMinute)
+            .putBoolean(REVIEW_REMINDER, s.reviewReminderEnabled)
+            .putInt(REVIEW_REMINDER_HOUR, s.reviewReminderHour)
+            .putInt(REVIEW_REMINDER_MINUTE, s.reviewReminderMinute)
             .putBoolean(WELCOME_SEEN, s.welcomeSeen)
             .apply()
     }
@@ -113,6 +126,10 @@ class SettingsRepository(context: Context) {
         const val LEVEL = "tome"
         const val REMINDER = "rappel"
         const val REMINDER_HOUR = "heure_rappel"
+        const val REMINDER_MINUTE = "minute_rappel"
+        const val REVIEW_REMINDER = "rappel_revision"
+        const val REVIEW_REMINDER_HOUR = "heure_rappel_revision"
+        const val REVIEW_REMINDER_MINUTE = "minute_rappel_revision"
         const val WELCOME_SEEN = "accueil_vu"
     }
 }

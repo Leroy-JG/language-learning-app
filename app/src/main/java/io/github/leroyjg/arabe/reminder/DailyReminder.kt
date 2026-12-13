@@ -16,6 +16,7 @@ import androidx.core.content.ContextCompat
 import io.github.leroyjg.arabe.ArabeApp
 import io.github.leroyjg.arabe.MainActivity
 import io.github.leroyjg.arabe.R
+import io.github.leroyjg.arabe.data.Settings
 import io.github.leroyjg.arabe.data.SettingsRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -25,44 +26,54 @@ import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.ZoneId
 
+/** Les deux rappels : celui des leçons et celui des révisions, chacun avec sa série de jours et son heure. */
+enum class ReminderKind(val action: String, val requestCode: Int, val notificationId: Int) {
+    /** Le rappel d'origine : son action, son code et son numéro ne changent pas (l'alarme déjà programmée reste la bonne). */
+    LESSONS("io.github.leroyjg.arabe.RAPPEL", 1, 1),
+    REVIEWS("io.github.leroyjg.arabe.RAPPEL_REVISION", 2, 2),
+}
+
 /**
- * Rappel quotidien : une notification locale (aucun Internet), à l'heure choisie dans les Paramètres.
- * L'alarme est inexacte (Android peut la décaler de quelques minutes pour économiser la batterie) et
- * reprogrammée au démarrage du téléphone et à chaque lancement de l'app. Le rappel ne s'affiche pas si une
- * activité a déjà été faite dans la journée.
+ * Rappels quotidiens : des notifications locales (aucun Internet), à l'heure et à la minute choisies dans les
+ * Paramètres, une pour les leçons et une pour les révisions. L'alarme est inexacte (Android peut la décaler de
+ * quelques minutes pour économiser la batterie) et reprogrammée au démarrage du téléphone et à chaque lancement
+ * de l'app. Un rappel ne s'affiche pas si la leçon (ou la révision) du jour est déjà faite.
  */
 object DailyReminder {
     private const val CHANNEL_ID = "rappel_quotidien"
-    private const val NOTIFICATION_ID = 1
-    private const val REQUEST_CODE = 1
-    const val ACTION = "io.github.leroyjg.arabe.RAPPEL"
 
-    /** Programme le rappel (ou l'annule) selon les réglages. */
-    fun sync(context: Context, enabled: Boolean, hour: Int) {
-        if (enabled) schedule(context, hour) else cancel(context)
+    /** Programme le rappel [kind] (ou l'annule) selon les réglages. */
+    fun sync(context: Context, kind: ReminderKind, enabled: Boolean, hour: Int, minute: Int) {
+        if (enabled) schedule(context, kind, hour, minute) else cancel(context, kind)
     }
 
-    /** Le moment du prochain rappel : aujourd'hui à [hour] h, ou demain si l'heure est passée. */
-    fun nextTrigger(now: LocalDateTime, hour: Int): LocalDateTime {
-        val today = now.toLocalDate().atTime(LocalTime.of(hour.coerceIn(0, 23), 0))
+    /** Programme (ou annule) les deux rappels selon les réglages. */
+    fun syncAll(context: Context, s: Settings) {
+        sync(context, ReminderKind.LESSONS, s.reminderEnabled, s.reminderHour, s.reminderMinute)
+        sync(context, ReminderKind.REVIEWS, s.reviewReminderEnabled, s.reviewReminderHour, s.reviewReminderMinute)
+    }
+
+    /** Le moment du prochain rappel : aujourd'hui à [hour] h [minute], ou demain si l'heure est passée. */
+    fun nextTrigger(now: LocalDateTime, hour: Int, minute: Int = 0): LocalDateTime {
+        val today = now.toLocalDate().atTime(LocalTime.of(hour.coerceIn(0, 23), minute.coerceIn(0, 59)))
         return if (today.isAfter(now)) today else today.plusDays(1)
     }
 
-    private fun schedule(context: Context, hour: Int) {
+    private fun schedule(context: Context, kind: ReminderKind, hour: Int, minute: Int) {
         val alarms = context.getSystemService(AlarmManager::class.java) ?: return
-        val at = nextTrigger(LocalDateTime.now(), hour).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
-        alarms.setInexactRepeating(AlarmManager.RTC_WAKEUP, at, AlarmManager.INTERVAL_DAY, pendingIntent(context))
+        val at = nextTrigger(LocalDateTime.now(), hour, minute).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+        alarms.setInexactRepeating(AlarmManager.RTC_WAKEUP, at, AlarmManager.INTERVAL_DAY, pendingIntent(context, kind))
     }
 
-    private fun cancel(context: Context) {
-        context.getSystemService(AlarmManager::class.java)?.cancel(pendingIntent(context))
+    private fun cancel(context: Context, kind: ReminderKind) {
+        context.getSystemService(AlarmManager::class.java)?.cancel(pendingIntent(context, kind))
     }
 
-    private fun pendingIntent(context: Context): PendingIntent {
-        val intent = Intent(context, ReminderReceiver::class.java).setAction(ACTION)
+    private fun pendingIntent(context: Context, kind: ReminderKind): PendingIntent {
+        val intent = Intent(context, ReminderReceiver::class.java).setAction(kind.action)
         return PendingIntent.getBroadcast(
             context,
-            REQUEST_CODE,
+            kind.requestCode,
             intent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
@@ -82,8 +93,8 @@ object DailyReminder {
         context.getSystemService(NotificationManager::class.java)?.createNotificationChannel(channel)
     }
 
-    /** Affiche le rappel, sauf si une activité a déjà été faite aujourd'hui. */
-    fun show(context: Context, lessonStreak: Int, reviewStreak: Int) {
+    /** Affiche le rappel [kind] avec la série de jours [streak] de sa catégorie (0 : pas de série à garder). */
+    fun show(context: Context, kind: ReminderKind, streak: Int) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) {
@@ -95,16 +106,17 @@ object DailyReminder {
             Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
-        val text = if (lessonStreak > 0) {
-            context.resources.getQuantityString(R.plurals.reminder_text_streak, lessonStreak, lessonStreak)
-        } else if (reviewStreak > 0) {
-            context.resources.getQuantityString(R.plurals.reminder_text_review_streak, reviewStreak, reviewStreak)
-        } else {
-            context.getString(R.string.reminder_text)
+        val res = context.resources
+        val title = context.getString(if (kind == ReminderKind.LESSONS) R.string.reminder_title else R.string.reminder_review_title)
+        val text = when {
+            kind == ReminderKind.LESSONS && streak > 0 -> res.getQuantityString(R.plurals.reminder_text_streak, streak, streak)
+            kind == ReminderKind.LESSONS -> context.getString(R.string.reminder_text)
+            streak > 0 -> res.getQuantityString(R.plurals.reminder_text_review_streak, streak, streak)
+            else -> context.getString(R.string.reminder_review_text)
         }
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_stat_reminder)
-            .setContentTitle(context.getString(R.string.reminder_title))
+            .setContentTitle(title)
             .setContentText(text)
             .setStyle(NotificationCompat.BigTextStyle().bigText(text))
             .setContentIntent(open)
@@ -112,27 +124,31 @@ object DailyReminder {
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .build()
         try {
-            NotificationManagerCompat.from(context).notify(NOTIFICATION_ID, notification)
+            NotificationManagerCompat.from(context).notify(kind.notificationId, notification)
         } catch (_: SecurityException) {
             // Autorisation retirée entre-temps : rien à faire.
         }
     }
 }
 
-/** Reçoit l'alarme du rappel quotidien. */
+/** Reçoit les alarmes des rappels (leçons et révisions). */
 class ReminderReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        if (intent.action != DailyReminder.ACTION) return
+        val kind = ReminderKind.entries.firstOrNull { it.action == intent.action } ?: return
         val settings = SettingsRepository(context).current
-        if (!settings.reminderEnabled) return
+        val enabled = if (kind == ReminderKind.LESSONS) settings.reminderEnabled else settings.reviewReminderEnabled
+        if (!enabled) return
         val app = context.applicationContext as? ArabeApp ?: return
         val pending = goAsync()
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
             try {
                 val (lessons, reviews) = app.container.progress.statsNow()
-                // Déjà une leçon ou une révision aujourd'hui : pas de rappel.
-                if (!lessons.activeToday && !reviews.activeToday) {
-                    DailyReminder.show(context, lessons.currentStreak, reviews.currentStreak)
+                // Pas de rappel si la leçon (ou la révision) du jour est déjà faite ; et pas de rappel de révision
+                // tant qu'aucune leçon n'a été terminée (il n'y a encore rien à réviser).
+                when (kind) {
+                    ReminderKind.LESSONS -> if (!lessons.activeToday) DailyReminder.show(context, kind, lessons.currentStreak)
+                    ReminderKind.REVIEWS ->
+                        if (!reviews.activeToday && lessons.activeDays > 0) DailyReminder.show(context, kind, reviews.currentStreak)
                 }
             } finally {
                 pending.finish()
@@ -141,13 +157,12 @@ class ReminderReceiver : BroadcastReceiver() {
     }
 }
 
-/** Reprogramme le rappel après un redémarrage du téléphone ou une mise à jour de l'app. */
+/** Reprogramme les rappels après un redémarrage du téléphone ou une mise à jour de l'app. */
 class ReminderBootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         when (intent.action) {
             Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_MY_PACKAGE_REPLACED -> {
-                val settings = SettingsRepository(context).current
-                DailyReminder.sync(context, settings.reminderEnabled, settings.reminderHour)
+                DailyReminder.syncAll(context, SettingsRepository(context).current)
             }
         }
     }

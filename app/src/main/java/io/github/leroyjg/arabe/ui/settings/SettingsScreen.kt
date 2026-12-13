@@ -47,6 +47,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TimeInput
+import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -80,6 +82,7 @@ import io.github.leroyjg.arabe.data.Settings
 import io.github.leroyjg.arabe.data.ThemeMode
 import io.github.leroyjg.arabe.data.studyTotals
 import io.github.leroyjg.arabe.reminder.DailyReminder
+import io.github.leroyjg.arabe.reminder.ReminderKind
 import io.github.leroyjg.arabe.ui.AppIcons
 import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.backup.BackupActions
@@ -116,16 +119,43 @@ fun SettingsScreen() {
     val msgReset = stringResource(R.string.settings_reset_done)
     val msgReminderDenied = stringResource(R.string.settings_reminder_denied)
 
-    // Rappel quotidien : Android 13 et plus demandent d'abord l'autorisation d'afficher des notifications.
-    fun setReminder(enabled: Boolean, hour: Int = repo.current.reminderHour) {
-        repo.update { it.copy(reminderEnabled = enabled, reminderHour = hour) }
-        DailyReminder.sync(context, enabled, hour)
+    // Rappels (leçons, révisions) : Android 13 et plus demandent d'abord l'autorisation d'afficher des notifications.
+    fun setReminder(kind: ReminderKind, enabled: Boolean, hour: Int? = null, minute: Int? = null) {
+        repo.update { s ->
+            when (kind) {
+                ReminderKind.LESSONS -> s.copy(
+                    reminderEnabled = enabled,
+                    reminderHour = hour ?: s.reminderHour,
+                    reminderMinute = minute ?: s.reminderMinute,
+                )
+                ReminderKind.REVIEWS -> s.copy(
+                    reviewReminderEnabled = enabled,
+                    reviewReminderHour = hour ?: s.reviewReminderHour,
+                    reviewReminderMinute = minute ?: s.reviewReminderMinute,
+                )
+            }
+        }
+        DailyReminder.syncAll(context, repo.current)
     }
+    // Le rappel que l'utilisateur vient d'allumer et qui attend l'autorisation d'Android.
+    var pendingKind by remember { mutableStateOf<ReminderKind?>(null) }
     val notificationPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted) {
-            setReminder(true)
+        val kind = pendingKind
+        pendingKind = null
+        if (granted && kind != null) {
+            setReminder(kind, true)
         } else {
             scope.launch { snackbar.showSnackbar(msgReminderDenied) }
+        }
+    }
+    fun toggleReminder(kind: ReminderKind, on: Boolean) {
+        when {
+            !on -> setReminder(kind, false)
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !DailyReminder.canNotify(context) -> {
+                pendingKind = kind
+                notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+            }
+            else -> setReminder(kind, true)
         }
     }
 
@@ -263,26 +293,24 @@ fun SettingsScreen() {
                         stringResource(R.string.study_time_title),
                         stringResource(R.string.settings_study_time, studyDuration(studyTotal)),
                     )
-                    SwitchRow(
-                        stringResource(R.string.settings_reminder),
-                        stringResource(R.string.settings_reminder_hint),
-                        settings.reminderEnabled,
-                    ) { v ->
-                        when {
-                            !v -> setReminder(false)
-                            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !DailyReminder.canNotify(context) ->
-                                notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
-                            else -> setReminder(true)
-                        }
-                    }
-                    if (settings.reminderEnabled) {
-                        ChoiceRow(
-                            title = stringResource(R.string.settings_reminder_hour),
-                            options = Settings.REMINDER_HOURS,
-                            labels = Settings.REMINDER_HOURS.map { stringResource(R.string.settings_reminder_hour_value, it) },
-                            selected = settings.reminderHour,
-                        ) { v -> setReminder(true, v) }
-                    }
+                    ReminderRows(
+                        title = stringResource(R.string.settings_reminder),
+                        hint = stringResource(R.string.settings_reminder_hint),
+                        enabled = settings.reminderEnabled,
+                        hour = settings.reminderHour,
+                        minute = settings.reminderMinute,
+                        onToggle = { on -> toggleReminder(ReminderKind.LESSONS, on) },
+                        onTime = { h, m -> setReminder(ReminderKind.LESSONS, true, h, m) },
+                    )
+                    ReminderRows(
+                        title = stringResource(R.string.settings_review_reminder),
+                        hint = stringResource(R.string.settings_review_reminder_hint),
+                        enabled = settings.reviewReminderEnabled,
+                        hour = settings.reviewReminderHour,
+                        minute = settings.reviewReminderMinute,
+                        onToggle = { on -> toggleReminder(ReminderKind.REVIEWS, on) },
+                        onTime = { h, m -> setReminder(ReminderKind.REVIEWS, true, h, m) },
+                    )
                 }
 
                 Section(stringResource(R.string.settings_section_appearance)) {
@@ -445,6 +473,41 @@ private fun SwitchRow(title: String, subtitle: String?, checked: Boolean, onChan
             subtitle?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
         }
         Switch(checked = checked, onCheckedChange = onChange, colors = appSwitchColors())
+    }
+}
+
+/** Un rappel : l'interrupteur, puis (quand il est allumé) l'heure, qu'on règle à la minute près. */
+@Composable
+private fun ReminderRows(
+    title: String,
+    hint: String,
+    enabled: Boolean,
+    hour: Int,
+    minute: Int,
+    onToggle: (Boolean) -> Unit,
+    onTime: (Int, Int) -> Unit,
+) {
+    var picking by rememberSaveable { mutableStateOf(false) }
+    SwitchRow(title, hint, enabled, onToggle)
+    if (enabled) {
+        ActionRow(stringResource(R.string.settings_reminder_time), stringResource(R.string.settings_reminder_time_value, hour, minute)) {
+            picking = true
+        }
+    }
+    if (picking) {
+        val state = rememberTimePickerState(initialHour = hour, initialMinute = minute, is24Hour = true)
+        AlertDialog(
+            onDismissRequest = { picking = false },
+            title = { Text(stringResource(R.string.settings_reminder_time)) },
+            text = { TimeInput(state = state) },
+            confirmButton = {
+                TextButton(onClick = {
+                    picking = false
+                    onTime(state.hour, state.minute)
+                }) { Text(stringResource(R.string.ok)) }
+            },
+            dismissButton = { TextButton(onClick = { picking = false }) { Text(stringResource(R.string.quit_cancel_generic)) } },
+        )
     }
 }
 
