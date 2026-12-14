@@ -1,7 +1,7 @@
 # Badges — plan (bêta 1, rien n'est codé)
 
-> Planification avec l'utilisateur (14 décembre) : décisions en § 1, catalogue complet en § 4 (122 badges dont
-> 24 secrets, plus 11 idées à valider), questions encore ouvertes en § 9. Maquettes : `docs/maquettes/badges-styles.html` (style, niveaux,
+> Planification avec l'utilisateur (14 décembre) : décisions en § 1, catalogue complet en § 4 (121 badges dont
+> 24 secrets, plus 9 idées à valider), questions encore ouvertes en § 9. Maquettes : `docs/maquettes/badges-styles.html` (style, niveaux,
 > écrans, fenêtres) et `docs/maquettes/badges-catalogue.html` (la liste de tous les badges).
 
 ## 1. Décisions de l'utilisateur (14 décembre)
@@ -67,13 +67,13 @@
 | N° | Niveau | Couleur | Badges (catalogue § 4) |
 |---|---|---|---|
 | 1 | Bronze | brun cuivré | 21 |
-| 2 | Argent | gris clair | 22 |
-| 3 | Or | jaune doré | 25 |
-| 4 | Platine | blanc lavande | 21 |
-| 5 | Diamant | blanc bleuté | 18 |
+| 2 | Argent | gris clair | 23 |
+| 3 | Or | jaune doré | 21 |
+| 4 | Platine | blanc lavande | 24 |
+| 5 | Diamant | blanc bleuté | 17 |
 | 6 | Émeraude | vert de Loura (secrets seulement) | 15 |
 
-## 4. Le catalogue (proposition : 122 badges, dont 24 secrets, plus 11 idées à valider)
+## 4. Le catalogue (proposition : 121 badges, dont 24 secrets, plus 9 idées à valider)
 
 Ordres de grandeur du contenu : 7 cours, 144 chapitres, 39 défis, 7 examens finaux, 2 672 activités dont 188
 dialogues et 10 compréhensions orales, environ 3 250 mots et 1 450 points de grammaire.
@@ -87,6 +87,12 @@ Retirés le 14 décembre à la demande de l'utilisateur : « En lieu sûr » (sa
 (12 h 34), « Minuit pile », « Bonne année ». Ajoutés à leur place : « Retour aux sources », « Ça revient ! »,
 « La persévérance paie » (or, secrets), et « Presque parfait » (diamant, 19/20). « Un an avec Loura » passe de
 l'émeraude au diamant.
+
+Deuxième passage (14 décembre) : **tous les badges de cours validé (examen final réussi) sont en platine** ;
+« Examen parfait » (20/20) passe en diamant et l'émeraude devient **« La perfection »** (20/20 aux sept examens
+finaux, secret) ; « Presque parfait » (19/20) est retiré (plus de place entre 18/20 en platine et 20/20 en
+diamant) ; « La persévérance paie » passe en argent ; retirés aussi : « Retour aux sources » et, parmi les idées,
+« Mi-chemin » et « Deux ans avec Loura ».
 
 ### Comment les seuils sont calés
 
@@ -105,9 +111,10 @@ mois, 3 défis par mois, 10 dialogues par mois, environ 180 mots et 80 points de
 | Émeraude | au-delà, exceptionnel (secret) |
 
 Cas particulier, la **maîtrise** : un mot n'est « solide » que si la révision espacée le juge retenu pour au
-moins 21 jours (stabilité FSRS ≥ 21 jours et probabilité de s'en souvenir ≥ 85 %). Il faut donc environ trois à
-quatre semaines de révisions régulières après avoir appris un mot. Le premier badge de maîtrise arrive au bout
-d'un mois environ, pas avant, et ces badges ne viennent qu'en faisant ses révisions : c'est voulu. Les niveaux
+moins 21 jours (stabilité FSRS ≥ 21 jours et probabilité de s'en souvenir ≥ 85 %). Un mot appris sans faute
+revient 3 jours plus tard, puis 11 jours après ; s'il est retrouvé les deux fois, il devient solide : environ
+deux semaines et deux révisions réussies. Le premier badge de maîtrise arrive donc au bout de deux semaines
+environ, pas avant, et ces badges ne viennent qu'en faisant ses révisions : c'est voulu. Les niveaux
 diamant et émeraude de la maîtrise sont des objectifs de très long terme. Le badge reste acquis même si des mots
 redescendent ensuite. Les seuils de « Sans faute » sont les moins sûrs (on ne sait pas encore à quelle fréquence
 une leçon se finit sans faute) : à revoir avec les retours des testeurs.
@@ -149,7 +156,7 @@ _Revenir souvent, même un peu._
 | Diamant | **Aigle** | Une leçon et une révision le même jour, 180 jours d'affilée |
 | Émeraude | **Phénix** 🔒 secret | Une leçon et une révision le même jour, 365 jours d'affilée |
 
-**Jours d'étude** (icône : palmier, icône qui évolue d'un badge à l'autre, **seuils revus**)
+**Jours d'étude** (icône : palmier, icône qui évolue d'un badge à l'autre)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
@@ -165,7 +172,7 @@ _Revenir souvent, même un peu._
 
 _Avancer dans les cours._
 
-**Chapitres terminés** (icône : livre, icône qui évolue d'un badge à l'autre, **seuils revus**)
+**Chapitres terminés** (icône : livre, icône qui évolue d'un badge à l'autre)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
@@ -187,7 +194,7 @@ _Avancer dans les cours._
 | Diamant | **Manuscrit** | 1 500 leçons différentes terminées, tous cours confondus |
 | Émeraude | **Maître calligraphe** 🔒 secret | 2 500 leçons différentes terminées, tous cours confondus |
 
-**Dialogues** (icône : bulles, même icône pour les six, **seuils revus**)
+**Dialogues** (icône : bulles, même icône pour les six)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
@@ -203,11 +210,11 @@ _Avancer dans les cours._
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
 | Or | **Explorateur** | Avoir commencé chacun des sept cours |
-| Or | **Tome 1 validé** | Réussir l'examen final du tome 1 |
+| Platine | **Tome 1 validé** *(Or → Platine)* | Réussir l'examen final du tome 1 |
 | Platine | **Tome 2 validé** | Réussir l'examen final du tome 2 |
 | Platine | **Tome 3 validé** | Réussir l'examen final du tome 3 |
-| Diamant | **Tome 4 validé** | Réussir l'examen final du tome 4 |
-| Or | **Morphologie 1 validée** | Réussir l'examen final de Morphologie 1 |
+| Platine | **Tome 4 validé** *(Diamant → Platine)* | Réussir l'examen final du tome 4 |
+| Platine | **Morphologie 1 validée** *(Or → Platine)* | Réussir l'examen final de Morphologie 1 |
 | Platine | **Al-Ajroumiya validée** | Réussir l'examen final d'Al-Ajroumiya |
 | Platine | **Morphologie 2 validée** | Réussir l'examen final de Morphologie 2 |
 | Diamant | **Médine jusqu'au bout** | Valider les quatre tomes de Médine |
@@ -219,7 +226,7 @@ _Avancer dans les cours._
 
 _Se mesurer aux quiz du professeur._
 
-**Défis réussis** (icône : bouclier, même icône pour les six, **seuils revus**)
+**Défis réussis** (icône : bouclier, même icône pour les six)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
@@ -239,15 +246,15 @@ _Se mesurer aux quiz du professeur._
 | Or | **Du premier coup** | Valider un examen final dès la première tentative |
 | Or | **Belle note** | Obtenir au moins 16/20 à un examen final |
 | Platine | **Mention très bien** | Obtenir au moins 18/20 à un examen final |
-| Diamant | **Presque parfait** *(nouveau)* | Obtenir au moins 19/20 à un examen final |
-| Émeraude | **Examen parfait** 🔒 secret | Obtenir 20/20 à un examen final |
+| Diamant | **Examen parfait** 🔒 secret *(Émeraude → Diamant)* | Obtenir 20/20 à un examen final |
+| Émeraude | **La perfection** 🔒 secret *(nouveau)* | Obtenir 20/20 aux sept examens finaux |
 
 
 ### Maîtrise
 
 _Ce que la mémoire retient vraiment._
 
-**Mots solides** (icône : carte, même icône pour les six, **seuils revus**)
+**Mots solides** (icône : carte, même icône pour les six)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
@@ -258,7 +265,7 @@ _Ce que la mémoire retient vraiment._
 | Diamant | **Grand dictionnaire** | 1 500 mots au niveau « solide » en révision |
 | Émeraude | **Trésor des mots** 🔒 secret | 3 000 mots au niveau « solide » en révision |
 
-**Grammaire solide** (icône : construction, icône qui évolue d'un badge à l'autre, **seuils revus**)
+**Grammaire solide** (icône : construction, icône qui évolue d'un badge à l'autre)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
@@ -269,7 +276,7 @@ _Ce que la mémoire retient vraiment._
 | Diamant | **Palais** | 600 points de grammaire au niveau « solide » |
 | Émeraude | **Citadelle** 🔒 secret | 1 000 points de grammaire au niveau « solide » |
 
-**Cartes révisées** (icône : paquet, même icône pour les six, **seuils revus**)
+**Cartes révisées** (icône : paquet, même icône pour les six)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
@@ -280,7 +287,7 @@ _Ce que la mémoire retient vraiment._
 | Diamant | **Mémoire d'éléphant** | 12 000 cartes révisées au total |
 | Émeraude | **Mémoire infinie** 🔒 secret | 30 000 cartes révisées au total |
 
-**Sans faute** (icône : cible, même icône pour les six, **seuils revus**)
+**Sans faute** (icône : cible, même icône pour les six)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
@@ -341,11 +348,10 @@ _Tous secrets : on les découvre en les gagnant._
 | Argent | **Oiseau de nuit** 🔒 secret | Terminer une séance entre minuit et 4 h |
 | Argent | **Content de te revoir** 🔒 secret | Reprendre après au moins 30 jours sans séance |
 | Argent | **Merci !** 🔒 secret | Envoyer un premier signalement avec « Signaler un problème » *(compté à partir de la mise à jour)* |
-| Or | **Retour aux sources** 🔒 secret *(nouveau)* | Refaire une leçon du tome 1 après avoir validé un autre cours |
-| Or | **Ça revient !** 🔒 secret *(nouveau)* | Retrouver du premier coup un mot qu'on n'avait pas revu depuis au moins six mois |
-| Or | **La persévérance paie** 🔒 secret *(nouveau)* | Valider un examen final après l'avoir raté au moins deux fois |
+| Or | **Ça revient !** 🔒 secret | Retrouver du premier coup un mot qu'on n'avait pas revu depuis au moins six mois |
+| Argent | **La persévérance paie** 🔒 secret *(Or → Argent)* | Valider un examen final après l'avoir raté au moins deux fois |
 | Platine | **Jour rare** 🔒 secret | Faire une séance un 29 février |
-| Diamant | **Un an avec Loura** 🔒 secret *(Émeraude → Diamant)* | Faire une séance au moins un an après sa toute première |
+| Diamant | **Un an avec Loura** 🔒 secret | Faire une séance au moins un an après sa toute première |
 
 
 ### Collection
@@ -375,14 +381,12 @@ _Pas encore dans le catalogue : dis-moi lesquelles garder._
 | Bronze | **Fier de moi** | Partager un badge pour la première fois *(compté à partir de la mise à jour)* |
 | Argent | **Coup de cœur** | Avoir 50 mots dans ses favoris |
 | Argent | **Bilan parfait** | Réussir un bilan de chapitre avec toutes les réponses justes du premier coup |
-| Argent | **Mi-chemin** | Terminer la moitié des chapitres d'un cours |
 | Or | **Fidèle des week-ends** | Au moins une séance chaque samedi et chaque dimanche pendant quatre week-ends d'affilée |
 | Or | **Grand ménage** | Finir une séance de révision commencée avec plus de 100 cartes en attente *(compté à partir de la mise à jour)* |
 | Or | **Retour en force** 🔒 secret | Après au moins 30 jours sans séance, enchaîner 7 jours d'affilée |
 | Platine | **Cours complet (un par cours)** | Terminer toutes les activités d'un cours (7 badges : « Tome 1 complet »…) |
 | Platine | **Dix à la suite** | Terminer 10 leçons sans faute l'une après l'autre |
 | Platine | **Les quatre saisons** 🔒 secret | Faire des séances en hiver, au printemps, en été et en automne |
-| Émeraude | **Deux ans avec Loura** 🔒 secret | Faire une séance au moins deux ans après sa toute première |
 
 ## 5. Ce que l'app sait déjà mesurer
 

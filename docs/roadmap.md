@@ -10,7 +10,7 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
   l'app, avec la version, le téléphone et l'exercice en cours).
 - **Dernières nouveautés avant la bêta (12 décembre) :** nouveau logo (lām au bec doré) et police Baloo 2, icônes
   des cours, temps d'étude, conditions d'utilisation (`LICENSE.md`).
-- **Badges : en cours de planification avec l'utilisateur (14 décembre).** Décisions, catalogue de 122 badges et
+- **Badges : en cours de planification avec l'utilisateur (14 décembre).** Décisions, catalogue de 121 badges et
   questions ouvertes dans `docs/badges.md` ; maquettes dans `docs/maquettes/`. Rien n'est codé.
 - **Durée totale estimée des cours :** environ 207 h 36 (12 456 minutes, `TimeEstimate`, leçons et défis, hors
   révisions) : tome 1 34 h 36, tome 2 54 h 05, tome 3 30 h 39, tome 4 35 h 30, Morphologie 1 8 h 29,
