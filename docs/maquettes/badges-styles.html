@@ -43,43 +43,40 @@
   .popup p { margin: 6px 0; font-size: 15px; line-height: 1.4; }
   .popup .date { color: var(--gris); font-size: 13px; }
   .popup .ok { margin-top: 10px; color: var(--vert); font-weight: 800; font-size: 15px; }
-  .echelle { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; background: #fff; border-radius: 18px; padding: 12px 10px; margin: 10px 0 4px; }
+  .echelle { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; background: #fff; border-radius: 18px; padding: 12px 10px; margin: 10px 0 4px; }
   .echelle div { text-align: center; font-size: 13px; font-weight: 700; }
   .echelle svg { width: 100%; max-width: 104px; display: block; margin: 0 auto 2px; }
   .echelle.sombre { background: #121815; color: #E8EEE9; }
   .titreEchelle { font-weight: 800; margin: 18px 0 0; font-size: 17px; }
+  .boutons { display: flex; gap: 8px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
+  .bouton { color: var(--vert); font-weight: 800; font-size: 14px; padding: 6px 10px; border-radius: 99px; }
+  .bouton.secondaire { border: 1.5px solid #CFE3D8; }
+  .bouton.plein { background: var(--vert); color: #fff; margin-top: 10px; padding: 9px; font-size: 15px; }
   .note { background: #fff; border-left: 5px solid var(--or); border-radius: 10px; padding: 10px 14px; margin: 12px 0; font-size: 15px; line-height: 1.45; }
 </style>
 </head>
 <body>
 <header>
   <h1>Badges de Loura — propositions de style</h1>
-  <p>Deuxième version : la pièce gravée pour tous, et des idées pour les niveaux 1 et 5. Rien n'est encore dans l'app.</p>
+  <p>Troisième version : la pièce gravée, les six niveaux, les fenêtres et le partage. Rien n'est encore dans l'app.</p>
 </header>
 <main>
 
-  <div class="note"><b>Style choisi : A, la pièce en métal gravée</b>, la même pour les sept niveaux (plus de bord taillé ni d'éclats) : seule la couleur change.</div>
+  <div class="note"><b>Style choisi : A, la pièce en métal gravée</b>, la même pour les six niveaux (plus de bord taillé ni d'éclats) : seule la couleur change.</div>
 
-  <h2>1. Candidats pour le niveau 1 (« moins bien » que le bronze)</h2>
-  <p class="intro">Des matières plus modestes que le bronze. Le bronze est en dernier, pour comparer.</p>
-  <div class="grille" id="cand1"></div>
-
-  <h2>2. Candidats pour le niveau 5 (entre l'or et le diamant)</h2>
-  <p class="intro">Le platine est le choix le plus courant, mais il ressemble à l'argent et au diamant (trois pièces presque blanches). Voici d'autres idées, plus faciles à distinguer.</p>
-  <div class="grille" id="cand5"></div>
-
-  <h2>3. Trois échelles complètes</h2>
+  <h2>1. Les six niveaux (décidés)</h2>
+  <p class="intro">Du plus courant au plus rare. L'émeraude est réservée aux badges secrets. Le platine est teinté de lavande pour ne pas ressembler à l'argent ni au diamant.</p>
   <div id="echelles"></div>
 
-  <h2>4. Badge pas encore gagné, badge secret</h2>
-  <p class="intro">Le badge pas encore gagné est en gris, sans reflet, l'icône à peine visible. Le badge secret montre un point d'interrogation, même en gris.</p>
+  <h2>2. Badge pas encore gagné</h2>
+  <p class="intro">Le badge pas encore gagné est en gris, sans reflet, l'icône à peine visible. Les badges secrets n'apparaissent pas tant qu'on ne les a pas gagnés.</p>
   <div class="grille" id="etats"></div>
 
-  <h2>5. L'écran « Mes badges » et la fenêtre d'un badge</h2>
-  <p class="intro">En haut, les badges gagnés, du plus rare au moins rare (puis par ordre alphabétique) ; en bas, les badges à gagner, en gris, du moins rare au plus rare. Un appui ouvre la fenêtre du badge.</p>
+  <h2>3. L'écran « Mes badges » et la fenêtre d'un badge</h2>
+  <p class="intro">En haut, les badges gagnés, du plus rare au moins rare (puis par ordre alphabétique) ; en bas, les badges à gagner, en gris, du moins rare au plus rare (sans les secrets). Un appui ouvre la fenêtre du badge. Quand on gagne un badge, une fenêtre « Nouveau badge ! » s'ouvre. Les deux fenêtres ont un bouton « Partager ».</p>
   <div class="telephones">
     <div class="tel">
-      <div class="barre"><span class="retour">←</span> Mes badges <span style="margin-left:auto;color:var(--gris);font-size:14px">9 / 88</span></div>
+      <div class="barre"><span class="retour">←</span> Mes badges <span style="margin-left:auto;color:var(--gris);font-size:14px">9 badges</span></div>
       <div class="contenu">
         <h3>Gagnés</h3>
         <div class="mini" id="gagnes"></div>
@@ -94,10 +91,39 @@
         <div class="popup">
           <div id="popupBadge"></div>
           <div class="titre">Feu de camp</div>
-          <div class="etiquette" style="background:#C9971C">Or · niveau 4 sur 7</div>
-          <p>Tu as fait au moins une leçon chaque jour pendant <b>15 jours d'affilée</b>.</p>
+          <div class="etiquette" style="background:#C9971C">Or · niveau 3 sur 6</div>
+          <p>Tu as fait au moins une leçon chaque jour pendant <b>30 jours d'affilée</b>.</p>
           <p class="date">Obtenu le 3 décembre 2026</p>
-          <div class="ok">OK</div>
+          <div class="boutons"><span class="bouton secondaire">⤴ Partager</span><span class="bouton">OK</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="tel">
+      <div class="barre"><span class="retour">←</span> Mes badges</div>
+      <div class="contenu"><div class="mini" id="gagnes3"></div></div>
+      <div class="voile">
+        <div class="popup">
+          <div id="popupSecret"></div>
+          <div class="titre">Lève-tôt</div>
+          <div class="etiquette" style="background:#8A939D">Argent · badge secret</div>
+          <p>Tu as terminé une séance entre 4 h et 6 h du matin.</p>
+          <p class="date">Obtenu le 9 décembre 2026</p>
+          <div class="boutons"><span class="bouton secondaire">⤴ Partager</span><span class="bouton">OK</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="tel">
+      <div class="barre" style="justify-content:center;color:var(--vert)">Leçon terminée</div>
+      <div class="contenu"></div>
+      <div class="voile" style="background:rgba(11,122,75,.88)">
+        <div class="popup">
+          <div style="color:var(--vert);font-weight:800;font-size:15px;letter-spacing:.05em;text-transform:uppercase">Nouveau badge !</div>
+          <div id="popupNouveau"></div>
+          <div class="titre">Brasier</div>
+          <div class="etiquette" style="background:#767C99">Platine · niveau 4 sur 6</div>
+          <p>Une leçon chaque jour pendant <b>90 jours d'affilée</b>. Bravo !</p>
+          <div class="bouton plein">Continuer</div>
+          <div class="boutons"><span class="bouton secondaire">⤴ Partager</span><span class="bouton secondaire">Voir tous mes badges</span></div>
         </div>
       </div>
     </div>
@@ -135,6 +161,7 @@ const ICONES = {
   cible:  '<path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm0 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm0 2.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/>',
   palmier:'<path d="M11.2 9.5h1.6l1 12.5h-3.6zM12 9.3C10.5 6 7 5 3.5 6.5 6.5 6.6 8.6 7.7 10 9.4 7.2 8.9 4.5 10 3 12.4c2.6-1.3 5.4-1.6 8-1.2zm0 0c1.5-3.3 5-4.3 8.5-2.8-3 .1-5.1 1.2-6.5 2.9 2.8-.5 5.5.6 7 3-2.6-1.3-5.4-1.6-8-1.2zM12 9C11.5 6 12.6 3.5 15 2c-1.2 2.2-1.6 4.5-1.3 6.8z"/>',
   colonne:'<path d="M3 20h18v2H3zM4 7l8-5 8 5v1.5H4zM6 10h2.4v8.5H6zm4.8 0h2.4v8.5h-2.4zm4.8 0H18v8.5h-2.4z"/>',
+  soleil:'<path d="M2 18h20v2H2zM6.3 16a5.7 5.7 0 0 1 11.4 0zM11 5h2v4h-2zM4.2 8.6l1.4-1.4 2.8 2.8L7 11.4zm12.4 1.4 2.8-2.8 1.4 1.4-2.8 2.8z"/>',
   question:'<path d="M12 2.5c3.6 0 6.3 2.3 6.3 5.6 0 2.4-1.4 3.8-3.1 4.9-1.3.8-1.8 1.4-1.8 2.7v.8h-3v-1c0-2.2.9-3.4 2.6-4.5 1.4-.9 2.1-1.6 2.1-2.8 0-1.5-1.2-2.6-3-2.6-1.9 0-3.1 1.1-3.3 3H5.7c.2-3.7 2.8-6.1 6.3-6.1zm-1.7 15.2h3.4V21h-3.4z"/>',
 };
 
@@ -230,49 +257,30 @@ function badge(style, n, nomIcone = "flamme", etat = "gagne") {
 }
 
 const carte = (n, sous) => `<div class="carte">${badge("A", n)}<b style="color:${n.etiquette}">${n.nom}</b><small>${sous}</small></div>`;
-document.getElementById("cand1").innerHTML = [
-  [M.fer, "Modeste et solide ; gris foncé, bien différent de l'argent (je le recommande)."],
-  [M.bois, "Une médaille « faite main », chaleureuse ; mais assez proche du bronze."],
-  [M.cuivre, "Le métal dont on fait le bronze ; presque la même couleur que lui."],
-  [M.etain, "Gris mat et sobre ; proche de l'argent."],
-  [M.pierre, "Une pièce taillée dans la roche ; gris beige."],
-  [M.bronze, "Pour comparer : le bronze (niveau 2)."],
-].map(([n, t]) => carte(n, t)).join("");
-document.getElementById("cand5").innerHTML = [
-  [M.platine, "Ton idée ; teinté de lavande pour le séparer de l'argent, mais ça reste proche."],
-  [M.saphir, "Bleu profond, très lisible entre l'or et le diamant (je le recommande)."],
-  [M.amethyste, "Violet, très reconnaissable."],
-  [M.orrose, "Un or plus précieux, rose cuivré ; un peu proche du bronze."],
-  [M.obsidienne, "Pierre volcanique noire et brillante, très chic ; l'icône se voit moins."],
-  [M.rubis, "Rouge ; mais dans l'app le rouge veut dire « mauvaise réponse »."],
-].map(([n, t]) => carte(n, t)).join("");
-const ECHELLES = [
-  ["Échelle 1 : ta proposition (fer et platine)", [M.fer, M.bronze, M.argent, M.or, M.platine, M.diamant, M.emeraude]],
-  ["Échelle 2 : fer et saphir (ma recommandation : sept couleurs bien différentes)", [M.fer, M.bronze, M.argent, M.or, M.saphir, M.diamant, M.emeraude]],
-  ["Échelle 3 : bois et améthyste", [M.bois, M.bronze, M.argent, M.or, M.amethyste, M.diamant, M.emeraude]],
-];
-document.getElementById("echelles").innerHTML = ECHELLES.map(([t, arr]) =>
-  `<div class="titreEchelle">${t}</div>` +
-  [false, true].map(sombre => `<div class="echelle${sombre ? " sombre" : ""}">` + arr.map((n, i) => `<div>${badge("A", n)}<span style="color:${sombre ? n.moyen : n.etiquette}">${i + 1} · ${n.nom}</span></div>`).join("") + `</div>`).join("")
-).join("");
+const SIX = [M.bronze, M.argent, M.or, M.platine, M.diamant, M.emeraude];
+const NOMS = ["Étincelle", "Braise", "Feu de camp", "Brasier", "Grand feu", "Flamme éternelle"];
+document.getElementById("echelles").innerHTML = [false, true].map(sombre => `<div class="echelle${sombre ? " sombre" : ""}">` +
+  SIX.map((n, i) => `<div>${badge("A", n)}<span style="color:${sombre ? n.moyen : n.etiquette}">${i + 1} · ${n.nom}</span><br><span style="font-weight:400">${NOMS[i]}${i == 5 ? " (secret)" : ""}</span></div>`).join("") + `</div>`).join("");
 
 // ---------- Section 3 : états ----------
 document.getElementById("etats").innerHTML = [
   [badge("A", M.or), "Gagné", "Feu de camp"],
-  [badge("A", GRIS, "flamme", "verrouille"), "Pas encore gagné", "Flambeau · 30 jours d'affilée"],
-  [badge("A", GRIS, "flamme", "secret"), "Secret", "Badge secret"],
+  [badge("A", GRIS, "flamme", "verrouille"), "Pas encore gagné", "Brasier · 90 jours d'affilée"],
 ].map(([s, t, d]) => `<div class="carte">${s}<b>${t}</b><small>${d}</small></div>`).join("");
 
 // ---------- Section 4 : maquette d'écran ----------
-const g = [ [M.saphir, "goutte", "Rivière"], [M.or, "flamme", "Feu de camp"], [M.or, "livre", "Livre"],
-  [M.argent, "colonne", "Fondations"], [M.argent, "flamme", "Braise"], [M.bronze, "palmier", "Pousse"],
-  [M.fer, "flamme", "Étincelle"], [M.fer, "cible", "Dans le mille"], [M.fer, "palmier", "Graine"] ];
+const g = [ [M.platine, "goutte", "Rivière"], [M.or, "flamme", "Feu de camp"], [M.or, "livre", "Livre"],
+  [M.argent, "colonne", "Fondations"], [M.argent, "flamme", "Braise"], [M.argent, "palmier", "Pousse"],
+  [M.bronze, "flamme", "Étincelle"], [M.bronze, "cible", "Dans le mille"], [M.bronze, "palmier", "Graine"] ];
 const mini = arr => arr.map(([n, ic, t]) => `<div>${badge("A", n, ic)}${t}</div>`).join("");
 document.getElementById("gagnes").innerHTML = mini(g);
 document.getElementById("gagnes2").innerHTML = mini(g.concat(g.slice(0, 3)));
-document.getElementById("agagner").innerHTML = [["livre", "Rayonnage"], ["cible", "Main sûre"], ["flamme", "Flambeau"]]
+document.getElementById("agagner").innerHTML = [["livre", "Rayonnage"], ["cible", "Main sûre"], ["flamme", "Brasier"]]
   .map(([ic, t]) => `<div class="gris">${badge("A", GRIS, ic, "verrouille")}${t}</div>`).join("");
 document.getElementById("popupBadge").innerHTML = badge("A", M.or);
+document.getElementById("gagnes3").innerHTML = mini(g.concat(g.slice(0, 3)));
+document.getElementById("popupSecret").innerHTML = badge("A", M.argent, "soleil");
+document.getElementById("popupNouveau").innerHTML = badge("A", M.platine);
 </script>
 </body>
 </html>
