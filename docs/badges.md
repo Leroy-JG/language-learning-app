@@ -61,7 +61,7 @@
 - **Hors ligne**, sans classement entre élèves ; le partage passe par les applications du téléphone, l'app
   elle-même n'envoie rien.
 - **Ton de l'app** : tu, français simple, rien de religieux ni de compétitif ; **aucun nom ni dessin à connotation
-  religieuse ou mythologique** (pas de phénix, de flamme éternelle, de colombe, de croissant de lune…).
+  religieuse ou mythologique** (pas de phénix, de flamme éternelle, de croissant de lune…).
 
 ## 3. Les 6 niveaux
 
@@ -90,7 +90,7 @@ Retirés le 14 décembre à la demande de l'utilisateur : « En lieu sûr » (sa
 l'émeraude au diamant.
 
 Deuxième passage (14 décembre) : **tous les badges de cours validé (examen final réussi) sont en platine** ;
-« Examen parfait » (20/20) passe en diamant et l'émeraude devient **« Sept fois 20/20 »** (20/20 aux sept examens
+« Examen parfait » (20/20) passe en diamant et l'émeraude devient **« Perfection »** (20/20 aux sept examens
 finaux, secret) ; « Presque parfait » (19/20) est retiré (plus de place entre 18/20 en platine et 20/20 en
 diamant) ; « La persévérance paie » passe en argent ; retirés aussi : « Retour aux sources » et, parmi les idées,
 « Mi-chemin » et « Deux ans avec Loura ».
@@ -106,9 +106,9 @@ Quatrième passage (14 décembre) : les sept badges de cours validé passent en 
 l'examen final. ⏱ : badge protégé contre le changement d'heure (§ 6 bis).
 
 Cinquième passage (14 décembre) : **aucun nom à connotation religieuse ou mythologique**. « Flamme éternelle »
-devient « Phare » (icône : un phare), « Phénix » devient « Albatros », « Colombe » est remplacée (la série devient
-Oisillon, Moineau, Hirondelle, Faucon, Aigle, Albatros), « Mille et une nuits » devient « Poète », « La
-perfection » devient « Sept fois 20/20 ».
+devient « Phare » (icône : un phare), « Phénix » devient « Albatros », « Mille et une nuits » devient « Poète ». « Colombe »
+reste (un oiseau bien réel, choix de l'utilisateur) ; « La perfection » devient « Perfection » (nom provisoire,
+autres idées proposées : « Grand chelem », « Carton plein », « Parfait ! »).
 
 ### Comment les seuils sont calés
 
@@ -169,8 +169,8 @@ _Revenir souvent, même un peu._
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
 | Bronze | **Oisillon** ⏱ | Une leçon et une révision le même jour, 3 jours d'affilée |
-| Argent | **Moineau** ⏱ | Une leçon et une révision le même jour, 7 jours d'affilée |
-| Or | **Hirondelle** ⏱ | Une leçon et une révision le même jour, 30 jours d'affilée |
+| Argent | **Hirondelle** ⏱ | Une leçon et une révision le même jour, 7 jours d'affilée |
+| Or | **Colombe** ⏱ | Une leçon et une révision le même jour, 30 jours d'affilée |
 | Platine | **Faucon** ⏱ | Une leçon et une révision le même jour, 90 jours d'affilée |
 | Diamant | **Aigle** ⏱ | Une leçon et une révision le même jour, 180 jours d'affilée |
 | Émeraude | **Albatros** 🔒 secret ⏱ | Une leçon et une révision le même jour, 365 jours d'affilée |
@@ -273,7 +273,7 @@ _Se mesurer aux quiz du professeur._
 | Or | **Belle note** | Obtenir au moins 16/20 à un examen final |
 | Platine | **Mention très bien** | Obtenir au moins 18/20 à un examen final |
 | Diamant | **Examen parfait** 🔒 secret | Obtenir 20/20 à un examen final |
-| Émeraude | **Sept fois 20/20** 🔒 secret | Obtenir 20/20 aux sept examens finaux |
+| Émeraude | **Perfection** 🔒 secret | Obtenir 20/20 aux sept examens finaux |
 
 
 ### Maîtrise
