@@ -452,7 +452,8 @@ téléphone. Trois garde-fous, sans Internet ni permission :
    deux séances sans redémarrage, l'écart de l'horloge doit correspondre au temps réellement écoulé.
 
 **Discret** : rien ne s'affiche pendant les séances ; seule la fenêtre des badges concernés (⏱ dans le
-catalogue) porte une petite note grise : « Avec la date et l'heure automatiques du téléphone. »
+catalogue) porte une petite note grise, en petits caractères : « Avec la date et l'heure automatiques du
+téléphone. »
 
 Limites acceptées : un téléphone modifié (rooté) ou un fichier de sauvegarde retouché à la main ; l'historique
 d'avant la mise à jour est pris tel quel pour le rattrapage.
@@ -470,6 +471,12 @@ d'avant la mise à jour est pris tel quel pour le rattrapage.
    Plusieurs badges d'un coup : une fenêtre après l'autre.
 
 ## 8. Dessin
+
+**Icônes (14 décembre)** : 99 icônes pour les 134 badges et idées, dessinées par `tools/icones_badges.js` (boîte
+de 100, traits arrondis comme les icônes des cours ; planche : `node tools/icones_badges.js --planche
+CATALOGUE.json SORTIE.html`, captures dans `docs/maquettes/badges-icones/`). **Badge secret gagné** : un ruban
+vert foncé « SECRET » en lettres dorées, en travers du coin haut gauche de sa fenêtre, le même quel que soit le
+niveau ; l'étiquette sous le titre ne porte plus que le niveau.
 
 Badges dessinés dans le code (pas d'image à fournir ni de licence) : la pièce gravée (§ 1), icônes simples en
 une couleur, dans l'esprit des icônes des cours. Thème clair et sombre. Badge pas encore gagné : gris, sans
