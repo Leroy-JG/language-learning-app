@@ -1,4 +1,4 @@
-# Charge de révision : calculs et proposition de plafond (14 décembre, rien n'est codé)
+# Charge de révision : calculs et bloc de révision du jour (14 décembre, rien n'est codé)
 
 Demande de l'utilisateur : quand il y a beaucoup de mots à revoir, l'élève ne doit jamais passer plus d'un
 certain temps par jour en révision (fatigue). Calculs : `tools/simulation_revisions.py` (FSRS-5 de l'app).
@@ -43,17 +43,34 @@ semaines, sans jamais dépasser 10 minutes.
 Limiter aussi les mots nouveaux qui entrent en révision (8 par jour, par exemple) réduit le retard mais laisse
 des centaines de mots « en attente » pour les gros apprenants : plus compliqué à comprendre, non retenu.
 
-## Proposition
+## Décision de l'utilisateur (14 décembre) : un bloc du jour, sans réglage
 
-1. **Réglage « Temps de révision par jour »** : 5, 10, 15, 20 ou 30 minutes (défaut proposé : 10 ou 15).
-2. Compté avec le **temps réellement passé** en révision (vocabulaire et grammaire), déjà mesuré par
-   `StudyTimeStore` ; une séance commencée se termine normalement (dépassement d'au plus une séance).
-3. Les cartes les plus menacées passent d'abord (c'est déjà l'ordre de l'app) ; le surplus attend sans être
-   affiché : l'onglet Réviser montre « Révisions du jour : N mots », puis « Révisions du jour terminées ».
-4. Une fois le temps atteint : à décider (strict, ou lien discret « continuer quand même »).
-5. Si le retard dure (gros apprenant), un conseil doux : « Tu apprends beaucoup en ce moment : 15 minutes de
-   révision t'aideraient à tout retenir. »
+- **Vocabulaire** : chaque jour, un **bloc de 15 minutes au plus**, calculé par l'app (aucun réglage) : les mots
+  à revoir aujourd'hui, **les plus menacés d'oubli d'abord**, jusqu'à environ 15 minutes estimées (temps de chaque
+  exercice selon `TimeEstimate`, selon la solidité du mot : reconnaître, retrouver ou écrire ; plus une marge pour
+  les erreurs). Cela fait environ 60 mots (de 45 à 90 selon les exercices). Le bloc se fait en séances de 8, 12
+  ou 20 mots, comme aujourd'hui.
+- **Le reste passe au lendemain**, où il est de nouveau trié : les plus menacés d'abord.
+- **Bouton « Réviser les autres mots du jour »** : il n'apparaît que lorsque le bloc est fini **et** qu'il reste
+  des mots à revoir aujourd'hui ; il permet de continuer autant qu'on veut. On peut quitter à tout moment.
+- **Grammaire** : même principe, bloc de **10 minutes au plus**, séparé du vocabulaire.
+- Simulation (25 min de leçons par jour) : la personne régulière ne dépasse presque jamais 15 minutes de
+  vocabulaire, le bloc ne la gêne pas ; il protège surtout après une pause et ceux qui étudient beaucoup.
 
-Conséquences sur les badges : « Grande révision » (100 cartes en une séance, plus de 20 minutes) contredit le
-plafond ; « Plus rien à réviser » deviendrait « Révisions du jour terminées ». Les mots deviennent « solides »
-plus vite que prévu (environ 2 200 au bout d'un an à 25 min de leçons par jour) : seuils de maîtrise à relever.
+## Proposition de détail (à valider)
+
+1. **Enregistrer chaque réponse tout de suite** : aujourd'hui, les notes d'une séance de révision ne sont
+   enregistrées qu'à la fin ; si on quitte en cours de route, la séance ne compte pas. Pour quitter « comme
+   Anki », chaque mot doit compter dès qu'il est répondu.
+2. **Grammaire du jour en révisions courtes** : aujourd'hui, une révision de grammaire porte sur un point choisi,
+   avec jusqu'à 8 exercices (environ 2 minutes). Avec 1 456 points, revoir tous les points dus prendrait 20 à
+   30 minutes par jour dès le 6e mois (25 min de leçons) ; avec un bloc de 10 minutes, il n'en passerait que 5,
+   le retard grossirait sans fin et les points « solides » retomberaient (environ 125 au bout d'un an au lieu
+   de 1 000). Avec **3 exercices par point (environ 45 secondes)**, le bloc de 10 minutes couvre environ 13
+   points : presque aucun retard pour une personne régulière, et autant de points solides que sans limite
+   (918 au bout d'un an au lieu de 998). La révision complète d'un point (8 exercices et le rappel de la
+   règle) reste possible en le choisissant dans la liste, et pour un point fragile.
+
+## Ancienne proposition (refusée)
+
+Un réglage « Temps de révision par jour » (5 à 30 minutes) : refusé, trop de réglages pour l'utilisateur.
