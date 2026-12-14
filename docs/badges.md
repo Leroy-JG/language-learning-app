@@ -1,6 +1,6 @@
 # Badges — plan (bêta 1, rien n'est codé)
 
-> Planification avec l'utilisateur (14 décembre) : décisions en § 1, catalogue complet en § 4 (120 badges dont
+> Planification avec l'utilisateur (14 décembre) : décisions en § 1, catalogue complet en § 4 (127 badges dont
 > 24 secrets, plus 7 idées à valider), questions encore ouvertes en § 9. Maquettes : `docs/maquettes/badges-styles.html` (style, niveaux,
 > écrans, fenêtres) et `docs/maquettes/badges-catalogue.html` (la liste de tous les badges).
 
@@ -70,10 +70,10 @@
 | 2 | Argent | gris clair | 22 |
 | 3 | Or | jaune doré | 20 |
 | 4 | Platine | blanc lavande | 24 |
-| 5 | Diamant | blanc bleuté | 17 |
+| 5 | Diamant | blanc bleuté | 24 |
 | 6 | Émeraude | vert de Loura (secrets seulement) | 15 |
 
-## 4. Le catalogue (proposition : 120 badges, dont 24 secrets, plus 7 idées à valider)
+## 4. Le catalogue (proposition : 127 badges, dont 24 secrets, plus 7 idées à valider)
 
 Ordres de grandeur du contenu : 7 cours, 144 chapitres, 39 défis, 7 examens finaux, 2 672 activités dont 188
 dialogues et 10 compréhensions orales, environ 3 250 mots et 1 450 points de grammaire.
@@ -99,6 +99,10 @@ révision » (100 cartes d'un coup) est retiré ; « Plus rien à réviser » de
 les révisions de vocabulaire du jour, bronze) ; « Révision parfaite » porte sur les révisions du jour ; seuils
 de maîtrise relevés d'après la simulation ; retirés des idées : « Grand ménage » et « Cours complet » (proche
 des chapitres terminés et du cours validé).
+
+Quatrième passage (14 décembre) : les sept badges de cours validé passent en **diamant** ; sept nouveaux badges
+**platine** « Tome N terminé » (un par cours) pour avoir fini toutes les leçons d'un cours, défis compris, sans
+l'examen final. ⏱ : badge protégé contre le changement d'heure (§ 6 bis).
 
 ### Comment les seuils sont calés
 
@@ -134,45 +138,45 @@ _Revenir souvent, même un peu._
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
-| Bronze | **Étincelle** | Au moins une leçon chaque jour pendant 3 jours d'affilée |
-| Argent | **Braise** | Au moins une leçon chaque jour pendant 7 jours d'affilée |
-| Or | **Feu de camp** | Au moins une leçon chaque jour pendant 30 jours d'affilée |
-| Platine | **Brasier** | Au moins une leçon chaque jour pendant 90 jours d'affilée |
-| Diamant | **Grand feu** | Au moins une leçon chaque jour pendant 180 jours d'affilée |
-| Émeraude | **Flamme éternelle** 🔒 secret | Au moins une leçon chaque jour pendant 365 jours d'affilée |
+| Bronze | **Étincelle** ⏱ | Au moins une leçon chaque jour pendant 3 jours d'affilée |
+| Argent | **Braise** ⏱ | Au moins une leçon chaque jour pendant 7 jours d'affilée |
+| Or | **Feu de camp** ⏱ | Au moins une leçon chaque jour pendant 30 jours d'affilée |
+| Platine | **Brasier** ⏱ | Au moins une leçon chaque jour pendant 90 jours d'affilée |
+| Diamant | **Grand feu** ⏱ | Au moins une leçon chaque jour pendant 180 jours d'affilée |
+| Émeraude | **Flamme éternelle** 🔒 secret ⏱ | Au moins une leçon chaque jour pendant 365 jours d'affilée |
 
 **Série de révisions** (icône : eau, icône qui évolue d'un badge à l'autre)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
-| Bronze | **Goutte d'eau** | Au moins une révision chaque jour pendant 3 jours d'affilée |
-| Argent | **Source** | Au moins une révision chaque jour pendant 7 jours d'affilée |
-| Or | **Ruisseau** | Au moins une révision chaque jour pendant 30 jours d'affilée |
-| Platine | **Rivière** | Au moins une révision chaque jour pendant 90 jours d'affilée |
-| Diamant | **Fleuve** | Au moins une révision chaque jour pendant 180 jours d'affilée |
-| Émeraude | **Océan** 🔒 secret | Au moins une révision chaque jour pendant 365 jours d'affilée |
+| Bronze | **Goutte d'eau** ⏱ | Au moins une révision chaque jour pendant 3 jours d'affilée |
+| Argent | **Source** ⏱ | Au moins une révision chaque jour pendant 7 jours d'affilée |
+| Or | **Ruisseau** ⏱ | Au moins une révision chaque jour pendant 30 jours d'affilée |
+| Platine | **Rivière** ⏱ | Au moins une révision chaque jour pendant 90 jours d'affilée |
+| Diamant | **Fleuve** ⏱ | Au moins une révision chaque jour pendant 180 jours d'affilée |
+| Émeraude | **Océan** 🔒 secret ⏱ | Au moins une révision chaque jour pendant 365 jours d'affilée |
 
 **Les deux ailes** (icône : ailes, même icône pour les six)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
-| Bronze | **Oisillon** | Une leçon et une révision le même jour, 3 jours d'affilée |
-| Argent | **Hirondelle** | Une leçon et une révision le même jour, 7 jours d'affilée |
-| Or | **Colombe** | Une leçon et une révision le même jour, 30 jours d'affilée |
-| Platine | **Faucon** | Une leçon et une révision le même jour, 90 jours d'affilée |
-| Diamant | **Aigle** | Une leçon et une révision le même jour, 180 jours d'affilée |
-| Émeraude | **Phénix** 🔒 secret | Une leçon et une révision le même jour, 365 jours d'affilée |
+| Bronze | **Oisillon** ⏱ | Une leçon et une révision le même jour, 3 jours d'affilée |
+| Argent | **Hirondelle** ⏱ | Une leçon et une révision le même jour, 7 jours d'affilée |
+| Or | **Colombe** ⏱ | Une leçon et une révision le même jour, 30 jours d'affilée |
+| Platine | **Faucon** ⏱ | Une leçon et une révision le même jour, 90 jours d'affilée |
+| Diamant | **Aigle** ⏱ | Une leçon et une révision le même jour, 180 jours d'affilée |
+| Émeraude | **Phénix** 🔒 secret ⏱ | Une leçon et une révision le même jour, 365 jours d'affilée |
 
 **Jours d'étude** (icône : palmier, icône qui évolue d'un badge à l'autre)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
-| Bronze | **Graine** | 7 jours d'étude au total (pas forcément d'affilée) |
-| Argent | **Pousse** | 25 jours d'étude au total (pas forcément d'affilée) |
-| Or | **Jeune palmier** | 60 jours d'étude au total (pas forcément d'affilée) |
-| Platine | **Palmier** | 150 jours d'étude au total (pas forcément d'affilée) |
-| Diamant | **Palmeraie** | 300 jours d'étude au total (pas forcément d'affilée) |
-| Émeraude | **Oasis** 🔒 secret | 500 jours d'étude au total (pas forcément d'affilée) |
+| Bronze | **Graine** ⏱ | 7 jours d'étude au total (pas forcément d'affilée) |
+| Argent | **Pousse** ⏱ | 25 jours d'étude au total (pas forcément d'affilée) |
+| Or | **Jeune palmier** ⏱ | 60 jours d'étude au total (pas forcément d'affilée) |
+| Platine | **Palmier** ⏱ | 150 jours d'étude au total (pas forcément d'affilée) |
+| Diamant | **Palmeraie** ⏱ | 300 jours d'étude au total (pas forcément d'affilée) |
+| Émeraude | **Oasis** 🔒 secret ⏱ | 500 jours d'étude au total (pas forcément d'affilée) |
 
 
 ### Parcours
@@ -217,13 +221,20 @@ _Avancer dans les cours._
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
 | Or | **Explorateur** | Avoir commencé chacun des sept cours |
-| Platine | **Tome 1 validé** | Réussir l'examen final du tome 1 |
-| Platine | **Tome 2 validé** | Réussir l'examen final du tome 2 |
-| Platine | **Tome 3 validé** | Réussir l'examen final du tome 3 |
-| Platine | **Tome 4 validé** | Réussir l'examen final du tome 4 |
-| Platine | **Morphologie 1 validée** | Réussir l'examen final de Morphologie 1 |
-| Platine | **Al-Ajroumiya validée** | Réussir l'examen final d'Al-Ajroumiya |
-| Platine | **Morphologie 2 validée** | Réussir l'examen final de Morphologie 2 |
+| Platine | **Tome 1 terminé** *(nouveau)* | Terminer toutes les leçons du tome 1, défis compris (l'examen final n'est pas demandé) |
+| Platine | **Tome 2 terminé** *(nouveau)* | Terminer toutes les leçons du tome 2, défis compris (l'examen final n'est pas demandé) |
+| Platine | **Tome 3 terminé** *(nouveau)* | Terminer toutes les leçons du tome 3, défis compris (l'examen final n'est pas demandé) |
+| Platine | **Tome 4 terminé** *(nouveau)* | Terminer toutes les leçons du tome 4, défis compris (l'examen final n'est pas demandé) |
+| Platine | **Morphologie 1 terminée** *(nouveau)* | Terminer toutes les leçons de Morphologie 1 (l'examen final n'est pas demandé) |
+| Platine | **Al-Ajroumiya terminée** *(nouveau)* | Terminer toutes les leçons d'Al-Ajroumiya (l'examen final n'est pas demandé) |
+| Platine | **Morphologie 2 terminée** *(nouveau)* | Terminer toutes les leçons de Morphologie 2 (l'examen final n'est pas demandé) |
+| Diamant | **Tome 1 validé** *(Platine → Diamant)* | Réussir l'examen final du tome 1 |
+| Diamant | **Tome 2 validé** *(Platine → Diamant)* | Réussir l'examen final du tome 2 |
+| Diamant | **Tome 3 validé** *(Platine → Diamant)* | Réussir l'examen final du tome 3 |
+| Diamant | **Tome 4 validé** *(Platine → Diamant)* | Réussir l'examen final du tome 4 |
+| Diamant | **Morphologie 1 validée** *(Platine → Diamant)* | Réussir l'examen final de Morphologie 1 |
+| Diamant | **Al-Ajroumiya validée** *(Platine → Diamant)* | Réussir l'examen final d'Al-Ajroumiya |
+| Diamant | **Morphologie 2 validée** *(Platine → Diamant)* | Réussir l'examen final de Morphologie 2 |
 | Diamant | **Médine jusqu'au bout** | Valider les quatre tomes de Médine |
 | Diamant | **Au-delà des tomes** | Valider les trois cours bonus |
 | Émeraude | **Tout Loura** 🔒 secret | Valider les sept cours de l'app |
@@ -261,7 +272,7 @@ _Se mesurer aux quiz du professeur._
 
 _Ce que la mémoire retient vraiment._
 
-**Mots solides** (icône : carte, même icône pour les six, **seuils revus**)
+**Mots solides** (icône : carte, même icône pour les six)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
@@ -272,7 +283,7 @@ _Ce que la mémoire retient vraiment._
 | Diamant | **Grand dictionnaire** | 2 000 mots au niveau « solide » en révision |
 | Émeraude | **Trésor des mots** 🔒 secret | 3 000 mots au niveau « solide » en révision |
 
-**Grammaire solide** (icône : construction, icône qui évolue d'un badge à l'autre, **seuils revus**)
+**Grammaire solide** (icône : construction, icône qui évolue d'un badge à l'autre)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
@@ -331,11 +342,11 @@ _Des exploits ponctuels, plus ou moins rares._
 |---|---|---|
 | Bronze | **On se relève** | Réussir une leçon ou un défi qu'on avait raté |
 | Bronze | **Encore une fois** | Refaire une leçon déjà réussie |
-| Argent | **Week-end studieux** | Faire une leçon le samedi et le dimanche d'un même week-end |
-| Argent | **Révision parfaite** *(modifié)* | Terminer les révisions de vocabulaire du jour sans aucune erreur (au moins 20 mots) |
-| Bronze | **Mission accomplie** *(remplace « Plus rien à réviser »)* | Terminer les révisions de vocabulaire du jour |
+| Argent | **Week-end studieux** ⏱ | Faire une leçon le samedi et le dimanche d'un même week-end |
+| Argent | **Révision parfaite** | Terminer les révisions de vocabulaire du jour sans aucune erreur (au moins 20 mots) |
+| Bronze | **Mission accomplie** ⏱ | Terminer les révisions de vocabulaire du jour |
 | Argent | **Sur ta lancée** | 20 bonnes réponses d'affilée dans une séance *(compté à partir de la mise à jour)* |
-| Or | **Journée bien remplie** | Terminer toutes les activités d'un chapitre le même jour |
+| Or | **Journée bien remplie** ⏱ | Terminer toutes les activités d'un chapitre le même jour |
 | Or | **Écoute parfaite** | Une compréhension orale avec toutes les réponses justes du premier coup |
 | Or | **Inarrêtable** | 50 bonnes réponses d'affilée dans une séance *(compté à partir de la mise à jour)* |
 | Platine | **Oreille attentive** | Terminer les dix compréhensions orales |
@@ -350,14 +361,14 @@ _Tous secrets : on les découvre en les gagnant._
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
-| Argent | **Lève-tôt** 🔒 secret | Terminer une séance entre 4 h et 6 h du matin |
-| Argent | **Oiseau de nuit** 🔒 secret | Terminer une séance entre minuit et 4 h |
-| Argent | **Content de te revoir** 🔒 secret | Reprendre après au moins 30 jours sans séance |
+| Argent | **Lève-tôt** 🔒 secret ⏱ | Terminer une séance entre 4 h et 6 h du matin |
+| Argent | **Oiseau de nuit** 🔒 secret ⏱ | Terminer une séance entre minuit et 4 h |
+| Argent | **Content de te revoir** 🔒 secret ⏱ | Reprendre après au moins 30 jours sans séance |
 | Argent | **Merci !** 🔒 secret | Envoyer un premier signalement avec « Signaler un problème » *(compté à partir de la mise à jour)* |
-| Or | **Ça revient !** 🔒 secret | Retrouver du premier coup un mot qu'on n'avait pas revu depuis au moins six mois |
+| Or | **Ça revient !** 🔒 secret ⏱ | Retrouver du premier coup un mot qu'on n'avait pas revu depuis au moins six mois |
 | Argent | **La persévérance paie** 🔒 secret | Valider un examen final après l'avoir raté au moins deux fois |
-| Platine | **Jour rare** 🔒 secret | Faire une séance un 29 février |
-| Diamant | **Un an avec Loura** 🔒 secret | Faire une séance au moins un an après sa toute première |
+| Platine | **Jour rare** 🔒 secret ⏱ | Faire une séance un 29 février |
+| Diamant | **Un an avec Loura** 🔒 secret ⏱ | Faire une séance au moins un an après sa toute première |
 
 
 ### Collection
@@ -387,10 +398,10 @@ _Pas encore dans le catalogue : dis-moi lesquelles garder._
 | Bronze | **Fier de moi** | Partager un badge pour la première fois *(compté à partir de la mise à jour)* |
 | Argent | **Coup de cœur** | Avoir 50 mots dans ses favoris |
 | Argent | **Bilan parfait** | Réussir un bilan de chapitre avec toutes les réponses justes du premier coup |
-| Or | **Fidèle des week-ends** | Au moins une séance chaque samedi et chaque dimanche pendant quatre week-ends d'affilée |
-| Or | **Retour en force** 🔒 secret | Après au moins 30 jours sans séance, enchaîner 7 jours d'affilée |
+| Or | **Fidèle des week-ends** ⏱ | Au moins une séance chaque samedi et chaque dimanche pendant quatre week-ends d'affilée |
+| Or | **Retour en force** 🔒 secret ⏱ | Après au moins 30 jours sans séance, enchaîner 7 jours d'affilée |
 | Platine | **Dix à la suite** | Terminer 10 leçons sans faute l'une après l'autre |
-| Platine | **Les quatre saisons** 🔒 secret | Faire des séances en hiver, au printemps, en été et en automne |
+| Platine | **Les quatre saisons** 🔒 secret ⏱ | Faire des séances en hiver, au printemps, en été et en automne |
 
 ## 5. Ce que l'app sait déjà mesurer
 
@@ -425,7 +436,7 @@ _Pas encore dans le catalogue : dis-moi lesquelles garder._
   la feuille de partage d'Android (`Intent.ACTION_SEND` + `Intent.createChooser`, `FileProvider` pour l'image).
   Aucune permission Internet ni de stockage n'est nécessaire.
 
-## 6 bis. Anti-triche (hors ligne)
+## 6 bis. Anti-triche (hors ligne, décidé le 14 décembre)
 
 Le seul moyen simple de tricher sur les badges de jours et d'heures est de changer la date ou l'heure du
 téléphone. Trois garde-fous, sans Internet ni permission :
@@ -437,6 +448,9 @@ téléphone. Trois garde-fous, sans Internet ni permission :
    pas pour ces badges.
 3. **Cohérence avec le chronomètre du téléphone** (`SystemClock.elapsedRealtime`, qui ne se règle pas) : entre
    deux séances sans redémarrage, l'écart de l'horloge doit correspondre au temps réellement écoulé.
+
+**Discret** : rien ne s'affiche pendant les séances ; seule la fenêtre des badges concernés (⏱ dans le
+catalogue) porte une petite note grise : « Avec la date et l'heure automatiques du téléphone. »
 
 Limites acceptées : un téléphone modifié (rooté) ou un fichier de sauvegarde retouché à la main ; l'historique
 d'avant la mise à jour est pris tel quel pour le rattrapage.
