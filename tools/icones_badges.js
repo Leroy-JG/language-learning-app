@@ -84,7 +84,7 @@ const ICONES = {
   feu_camp: [flamme(50, 72, .75), S(7)(line(24, 86, 76, 72)), S(7)(line(24, 72, 76, 86))],
   brasier: [flamme(50, 86, 1), flammePleine(22, 86, .48), flammePleine(78, 86, .48)],
   grand_feu: [flamme(50, 80, .95), flammePleine(24, 80, .6), flammePleine(76, 80, .6), sol(16, 84, 88, 7)],
-  flamme_eternelle: [flamme(50, 52, .55), P('M30 54H70L60 64H40Z'), S(8)(line(50, 64, 50, 90))],
+  phare: [P('M40 36H60L66 84H34Z'), { d: 'M37.5 54H62.5V60H37.5ZM35.6 70H64.4V76H35.6Z', fill: 'trou' }, P(rrect(38, 20, 24, 14, 3)), P('M36 20L50 10L64 20Z'), S(4)(line(30, 26, 12, 20)), S(4)(line(30, 30, 12, 36)), S(4)(line(70, 26, 88, 20)), S(4)(line(70, 30, 88, 36)), sol(20, 80, 88, 6)],
   // ---- Série de révisions : l'eau grossit ----
   goutte: [goutte(50, 52, 1.05)],
   source: [goutte(50, 42, .72), S(5)(ellipse(50, 80, 24, 6)), S(4)(ellipse(50, 80, 36, 10))],

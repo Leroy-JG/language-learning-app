@@ -321,7 +321,7 @@ function badge(style, n, nomIcone = "flamme", etat = "gagne") {
 
 const carte = (n, sous) => `<div class="carte">${badge("A", n)}<b style="color:${n.etiquette}">${n.nom}</b><small>${sous}</small></div>`;
 const SIX = [M.bronze, M.argent, M.or, M.platine, M.diamant, M.emeraude];
-const NOMS = ["Étincelle", "Braise", "Feu de camp", "Brasier", "Grand feu", "Flamme éternelle"];
+const NOMS = ["Étincelle", "Braise", "Feu de camp", "Brasier", "Grand feu", "Phare"];
 document.getElementById("echelles").innerHTML = [false, true].map(sombre => `<div class="echelle${sombre ? " sombre" : ""}">` +
   SIX.map((n, i) => `<div>${badge("A", n)}<span style="color:${sombre ? n.moyen : n.etiquette}">${i + 1} · ${n.nom}</span><br><span style="font-weight:400">${NOMS[i]}${i == 5 ? " (secret)" : ""}</span></div>`).join("") + `</div>`).join("");
 

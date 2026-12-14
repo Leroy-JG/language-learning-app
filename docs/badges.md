@@ -60,7 +60,8 @@
   le soin.
 - **Hors ligne**, sans classement entre élèves ; le partage passe par les applications du téléphone, l'app
   elle-même n'envoie rien.
-- **Ton de l'app** : tu, français simple, rien de religieux ni de compétitif.
+- **Ton de l'app** : tu, français simple, rien de religieux ni de compétitif ; **aucun nom ni dessin à connotation
+  religieuse ou mythologique** (pas de phénix, de flamme éternelle, de colombe, de croissant de lune…).
 
 ## 3. Les 6 niveaux
 
@@ -89,7 +90,7 @@ Retirés le 14 décembre à la demande de l'utilisateur : « En lieu sûr » (sa
 l'émeraude au diamant.
 
 Deuxième passage (14 décembre) : **tous les badges de cours validé (examen final réussi) sont en platine** ;
-« Examen parfait » (20/20) passe en diamant et l'émeraude devient **« La perfection »** (20/20 aux sept examens
+« Examen parfait » (20/20) passe en diamant et l'émeraude devient **« Sept fois 20/20 »** (20/20 aux sept examens
 finaux, secret) ; « Presque parfait » (19/20) est retiré (plus de place entre 18/20 en platine et 20/20 en
 diamant) ; « La persévérance paie » passe en argent ; retirés aussi : « Retour aux sources » et, parmi les idées,
 « Mi-chemin » et « Deux ans avec Loura ».
@@ -103,6 +104,11 @@ des chapitres terminés et du cours validé).
 Quatrième passage (14 décembre) : les sept badges de cours validé passent en **diamant** ; sept nouveaux badges
 **platine** « Tome N terminé » (un par cours) pour avoir fini toutes les leçons d'un cours, défis compris, sans
 l'examen final. ⏱ : badge protégé contre le changement d'heure (§ 6 bis).
+
+Cinquième passage (14 décembre) : **aucun nom à connotation religieuse ou mythologique**. « Flamme éternelle »
+devient « Phare » (icône : un phare), « Phénix » devient « Albatros », « Colombe » est remplacée (la série devient
+Oisillon, Moineau, Hirondelle, Faucon, Aigle, Albatros), « Mille et une nuits » devient « Poète », « La
+perfection » devient « Sept fois 20/20 ».
 
 ### Comment les seuils sont calés
 
@@ -145,7 +151,7 @@ _Revenir souvent, même un peu._
 | Or | **Feu de camp** ⏱ | Au moins une leçon chaque jour pendant 30 jours d'affilée |
 | Platine | **Brasier** ⏱ | Au moins une leçon chaque jour pendant 90 jours d'affilée |
 | Diamant | **Grand feu** ⏱ | Au moins une leçon chaque jour pendant 180 jours d'affilée |
-| Émeraude | **Flamme éternelle** 🔒 secret ⏱ | Au moins une leçon chaque jour pendant 365 jours d'affilée |
+| Émeraude | **Phare** 🔒 secret ⏱ | Au moins une leçon chaque jour pendant 365 jours d'affilée |
 
 **Série de révisions** (icône : eau, icône qui évolue d'un badge à l'autre)
 
@@ -163,11 +169,11 @@ _Revenir souvent, même un peu._
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
 | Bronze | **Oisillon** ⏱ | Une leçon et une révision le même jour, 3 jours d'affilée |
-| Argent | **Hirondelle** ⏱ | Une leçon et une révision le même jour, 7 jours d'affilée |
-| Or | **Colombe** ⏱ | Une leçon et une révision le même jour, 30 jours d'affilée |
+| Argent | **Moineau** ⏱ | Une leçon et une révision le même jour, 7 jours d'affilée |
+| Or | **Hirondelle** ⏱ | Une leçon et une révision le même jour, 30 jours d'affilée |
 | Platine | **Faucon** ⏱ | Une leçon et une révision le même jour, 90 jours d'affilée |
 | Diamant | **Aigle** ⏱ | Une leçon et une révision le même jour, 180 jours d'affilée |
-| Émeraude | **Phénix** 🔒 secret ⏱ | Une leçon et une révision le même jour, 365 jours d'affilée |
+| Émeraude | **Albatros** 🔒 secret ⏱ | Une leçon et une révision le même jour, 365 jours d'affilée |
 
 **Jours d'étude** (icône : palmier, icône qui évolue d'un badge à l'autre)
 
@@ -216,27 +222,27 @@ _Avancer dans les cours._
 | Or | **Beau parleur** | 25 dialogues terminés |
 | Platine | **Orateur** | 60 dialogues terminés |
 | Diamant | **Conteur** | 120 dialogues terminés |
-| Émeraude | **Mille et une nuits** 🔒 secret | Tous les dialogues de l'app terminés |
+| Émeraude | **Poète** 🔒 secret | Tous les dialogues de l'app terminés |
 
 **Badges uniques**
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
 | Or | **Explorateur** | Avoir commencé chacun des sept cours |
-| Platine | **Tome 1 terminé** *(nouveau)* | Terminer toutes les leçons du tome 1, défis compris (l'examen final n'est pas demandé) |
-| Platine | **Tome 2 terminé** *(nouveau)* | Terminer toutes les leçons du tome 2, défis compris (l'examen final n'est pas demandé) |
-| Platine | **Tome 3 terminé** *(nouveau)* | Terminer toutes les leçons du tome 3, défis compris (l'examen final n'est pas demandé) |
-| Platine | **Tome 4 terminé** *(nouveau)* | Terminer toutes les leçons du tome 4, défis compris (l'examen final n'est pas demandé) |
-| Platine | **Morphologie 1 terminée** *(nouveau)* | Terminer toutes les leçons de Morphologie 1 (l'examen final n'est pas demandé) |
-| Platine | **Al-Ajroumiya terminée** *(nouveau)* | Terminer toutes les leçons d'Al-Ajroumiya (l'examen final n'est pas demandé) |
-| Platine | **Morphologie 2 terminée** *(nouveau)* | Terminer toutes les leçons de Morphologie 2 (l'examen final n'est pas demandé) |
-| Diamant | **Tome 1 validé** *(Platine → Diamant)* | Réussir l'examen final du tome 1 |
-| Diamant | **Tome 2 validé** *(Platine → Diamant)* | Réussir l'examen final du tome 2 |
-| Diamant | **Tome 3 validé** *(Platine → Diamant)* | Réussir l'examen final du tome 3 |
-| Diamant | **Tome 4 validé** *(Platine → Diamant)* | Réussir l'examen final du tome 4 |
-| Diamant | **Morphologie 1 validée** *(Platine → Diamant)* | Réussir l'examen final de Morphologie 1 |
-| Diamant | **Al-Ajroumiya validée** *(Platine → Diamant)* | Réussir l'examen final d'Al-Ajroumiya |
-| Diamant | **Morphologie 2 validée** *(Platine → Diamant)* | Réussir l'examen final de Morphologie 2 |
+| Platine | **Tome 1 terminé** | Terminer toutes les leçons du tome 1, défis compris (l'examen final n'est pas demandé) |
+| Platine | **Tome 2 terminé** | Terminer toutes les leçons du tome 2, défis compris (l'examen final n'est pas demandé) |
+| Platine | **Tome 3 terminé** | Terminer toutes les leçons du tome 3, défis compris (l'examen final n'est pas demandé) |
+| Platine | **Tome 4 terminé** | Terminer toutes les leçons du tome 4, défis compris (l'examen final n'est pas demandé) |
+| Platine | **Morphologie 1 terminée** | Terminer toutes les leçons de Morphologie 1 (l'examen final n'est pas demandé) |
+| Platine | **Al-Ajroumiya terminée** | Terminer toutes les leçons d'Al-Ajroumiya (l'examen final n'est pas demandé) |
+| Platine | **Morphologie 2 terminée** | Terminer toutes les leçons de Morphologie 2 (l'examen final n'est pas demandé) |
+| Diamant | **Tome 1 validé** | Réussir l'examen final du tome 1 |
+| Diamant | **Tome 2 validé** | Réussir l'examen final du tome 2 |
+| Diamant | **Tome 3 validé** | Réussir l'examen final du tome 3 |
+| Diamant | **Tome 4 validé** | Réussir l'examen final du tome 4 |
+| Diamant | **Morphologie 1 validée** | Réussir l'examen final de Morphologie 1 |
+| Diamant | **Al-Ajroumiya validée** | Réussir l'examen final d'Al-Ajroumiya |
+| Diamant | **Morphologie 2 validée** | Réussir l'examen final de Morphologie 2 |
 | Diamant | **Médine jusqu'au bout** | Valider les quatre tomes de Médine |
 | Diamant | **Au-delà des tomes** | Valider les trois cours bonus |
 | Émeraude | **Tout Loura** 🔒 secret | Valider les sept cours de l'app |
@@ -267,7 +273,7 @@ _Se mesurer aux quiz du professeur._
 | Or | **Belle note** | Obtenir au moins 16/20 à un examen final |
 | Platine | **Mention très bien** | Obtenir au moins 18/20 à un examen final |
 | Diamant | **Examen parfait** 🔒 secret | Obtenir 20/20 à un examen final |
-| Émeraude | **La perfection** 🔒 secret | Obtenir 20/20 aux sept examens finaux |
+| Émeraude | **Sept fois 20/20** 🔒 secret | Obtenir 20/20 aux sept examens finaux |
 
 
 ### Maîtrise
