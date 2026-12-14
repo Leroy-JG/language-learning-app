@@ -10,6 +10,10 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
   l'app, avec la version, le téléphone et l'exercice en cours).
 - **Dernières nouveautés avant la bêta (12 décembre) :** nouveau logo (lām au bec doré) et police Baloo 2, icônes
   des cours, temps d'étude, conditions d'utilisation (`LICENSE.md`).
+- **Fenêtre de présentation d'une leçon (14 décembre) :** toucher une leçon dans Apprendre ouvre d'abord une fenêtre
+  (type, titre, durée, étiquette « Fait » si terminée, « Chapitre N », titre du chapitre, une phrase `summary`,
+  bouton « Commencer »). Les 190 phrases sont dans les `chapter.json` ; tout nouveau chapitre doit en avoir une
+  (le validateur l'exige). Réviser › « ouvrir la leçon » reste direct.
 - **À rappeler à l'utilisateur : les badges.** Il aime l'idée mais veut la reprendre plus tard ; le plan est écrit
   dans `docs/badges.md` (familles, paliers, données, écrans, décisions attendues en § 9). Rien n'est codé.
 - **Durée totale estimée des cours :** environ 207 h 36 (12 456 minutes, `TimeEstimate`, leçons et défis, hors

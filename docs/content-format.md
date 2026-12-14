@@ -144,6 +144,7 @@ l'examen final de ce niveau « valide le cours » et non « le tome » (badge «
   "id": "medine-t1.l01",
   "number": 1,
   "title": { "ar": "الدَّرْسُ الْأَوَّلُ", "fr": "Ceci est… : le démonstratif et les questions" },
+  "summary": "Apprendre à montrer ce qui est proche et à poser des questions simples.",
   "description": "Montrer un objet proche, demander ce que c'est ou qui c'est, répondre par oui ou non.",
   "source": "Tome de Médine 1, leçon 1",
   "sections": [
@@ -152,6 +153,12 @@ l'examen final de ce niveau « valide le cours » et non « le tome » (badge «
   ]
 }
 ```
+
+`summary` (obligatoire) : **une seule phrase** (120 signes au plus, français seul, sans balise `{ar|…}`) qui dit à quoi
+sert le chapitre, sur le thème et non point par point (« Apprendre à montrer ce qui est proche et à poser des
+questions simples. »). Elle s'affiche dans la fenêtre de présentation d'une leçon (touche une leçon d'Apprendre).
+Pour un défi : « Vérifier ce que tu as retenu des chapitres 1 à 4, avec une seule chance par question. » ; pour un
+examen : « Valider le tome N avec un grand défi noté : 12/20 pour le réussir. » ; pour une révision : « Revoir… ».
 
 - `label` (facultatif) : libellé affiché à la place de « Chapitre N » dans le parcours et dans Réviser
   (ex. `"label": "Révision 1"` pour un chapitre de révision, dossier `r01`). Un chapitre avec `label` n'entre
