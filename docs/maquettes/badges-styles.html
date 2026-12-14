@@ -43,32 +43,39 @@
   .popup p { margin: 6px 0; font-size: 15px; line-height: 1.4; }
   .popup .date { color: var(--gris); font-size: 13px; }
   .popup .ok { margin-top: 10px; color: var(--vert); font-weight: 800; font-size: 15px; }
+  .echelle { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; background: #fff; border-radius: 18px; padding: 12px 10px; margin: 10px 0 4px; }
+  .echelle div { text-align: center; font-size: 13px; font-weight: 700; }
+  .echelle svg { width: 100%; max-width: 104px; display: block; margin: 0 auto 2px; }
+  .echelle.sombre { background: #121815; color: #E8EEE9; }
+  .titreEchelle { font-weight: 800; margin: 18px 0 0; font-size: 17px; }
   .note { background: #fff; border-left: 5px solid var(--or); border-radius: 10px; padding: 10px 14px; margin: 12px 0; font-size: 15px; line-height: 1.45; }
 </style>
 </head>
 <body>
 <header>
   <h1>Badges de Loura — propositions de style</h1>
-  <p>Maquette pour choisir. Rien n'est encore dans l'app.</p>
+  <p>Deuxième version : la pièce gravée pour tous, et des idées pour les niveaux 1 et 5. Rien n'est encore dans l'app.</p>
 </header>
 <main>
 
-  <h2>1. Un même badge, cinq styles</h2>
-  <p class="intro">Le badge « Feu de camp » (15 jours de leçons d'affilée), niveau Or. Dis-moi la lettre que tu préfères (ou un mélange : « la forme de C avec l'icône de A »).</p>
-  <div class="grille" id="styles"></div>
+  <div class="note"><b>Style choisi : A, la pièce en métal gravée</b>, la même pour les sept niveaux (plus de bord taillé ni d'éclats) : seule la couleur change.</div>
 
-  <h2>2. Les sept niveaux</h2>
-  <p class="intro">Trois métaux puis quatre pierres précieuses. Les pierres (4 à 7) ont un bord taillé en facettes ; plus le niveau monte, plus il y a d'éclats. L'émeraude, tout en haut, est le vert de Loura.</p>
-  <div class="note">Pourquoi pas le rubis ? Dans l'app, le rouge veut dire « mauvaise réponse ». J'ai mis le saphir (bleu) et l'améthyste (violet) entre l'or et le diamant pour que les sept couleurs se distinguent bien.</div>
-  <div class="grille" id="niveaux"></div>
-  <p class="intro" style="margin-top:14px">Les mêmes, en mode sombre :</p>
-  <div class="fondsombre"><div class="grille" id="niveauxSombre"></div></div>
+  <h2>1. Candidats pour le niveau 1 (« moins bien » que le bronze)</h2>
+  <p class="intro">Des matières plus modestes que le bronze. Le bronze est en dernier, pour comparer.</p>
+  <div class="grille" id="cand1"></div>
 
-  <h2>3. Badge pas encore gagné, badge secret</h2>
+  <h2>2. Candidats pour le niveau 5 (entre l'or et le diamant)</h2>
+  <p class="intro">Le platine est le choix le plus courant, mais il ressemble à l'argent et au diamant (trois pièces presque blanches). Voici d'autres idées, plus faciles à distinguer.</p>
+  <div class="grille" id="cand5"></div>
+
+  <h2>3. Trois échelles complètes</h2>
+  <div id="echelles"></div>
+
+  <h2>4. Badge pas encore gagné, badge secret</h2>
   <p class="intro">Le badge pas encore gagné est en gris, sans reflet, l'icône à peine visible. Le badge secret montre un point d'interrogation, même en gris.</p>
   <div class="grille" id="etats"></div>
 
-  <h2>4. L'écran « Mes badges » et la fenêtre d'un badge</h2>
+  <h2>5. L'écran « Mes badges » et la fenêtre d'un badge</h2>
   <p class="intro">En haut, les badges gagnés, du plus rare au moins rare (puis par ordre alphabétique) ; en bas, les badges à gagner, en gris, du moins rare au plus rare. Un appui ouvre la fenêtre du badge.</p>
   <div class="telephones">
     <div class="tel">
@@ -87,7 +94,7 @@
         <div class="popup">
           <div id="popupBadge"></div>
           <div class="titre">Feu de camp</div>
-          <div class="etiquette" style="background:#C9971C">Or · niveau 3 sur 7</div>
+          <div class="etiquette" style="background:#C9971C">Or · niveau 4 sur 7</div>
           <p>Tu as fait au moins une leçon chaque jour pendant <b>15 jours d'affilée</b>.</p>
           <p class="date">Obtenu le 3 décembre 2026</p>
           <div class="ok">OK</div>
@@ -98,16 +105,26 @@
 
 </main>
 <script>
-// ---------- Les sept niveaux ----------
-const NIVEAUX = [
-  { nom: "Bronze",    clair: "#F3C08A", moyen: "#C47F43", sombre: "#7A4520", grave: "#5E3214", pierre: false, eclats: 0, etiquette: "#A86A35" },
-  { nom: "Argent",    clair: "#FFFFFF", moyen: "#C4CBD3", sombre: "#7D8793", grave: "#56606B", pierre: false, eclats: 0, etiquette: "#8A939D" },
-  { nom: "Or",        clair: "#FFF1B8", moyen: "#E8B93A", sombre: "#A87A12", grave: "#7A570B", pierre: false, eclats: 0, etiquette: "#C9971C" },
-  { nom: "Saphir",    clair: "#B8D8FF", moyen: "#3577DB", sombre: "#163C86", grave: "#0E2A61", pierre: true,  eclats: 1, etiquette: "#2F6ACB" },
-  { nom: "Améthyste", clair: "#EBD3FF", moyen: "#9A5BD8", sombre: "#4E2580", grave: "#371A5C", pierre: true,  eclats: 2, etiquette: "#8247C2" },
-  { nom: "Diamant",   clair: "#FFFFFF", moyen: "#BFE9F5", sombre: "#5FA3BD", grave: "#2F6F88", pierre: true,  eclats: 3, etiquette: "#4A98B5" },
-  { nom: "Émeraude",  clair: "#A9F2C8", moyen: "#17A060", sombre: "#0B5E36", grave: "#064028", pierre: true,  eclats: 4, etiquette: "#0B7A4B" },
-];
+// ---------- Les matières (toutes en pièce de métal gravée) ----------
+const M = {
+  fer:       { nom: "Fer",        clair: "#C9CED3", moyen: "#737C85", sombre: "#3A4047", grave: "#23272C", etiquette: "#5A636B" },
+  bois:      { nom: "Bois",       clair: "#F2D9B0", moyen: "#B88A57", sombre: "#6E4B27", grave: "#4A3118", etiquette: "#8C6236" },
+  cuivre:    { nom: "Cuivre",     clair: "#FFC4A8", moyen: "#D97A52", sombre: "#8A3D22", grave: "#642A15", etiquette: "#B35A36" },
+  etain:     { nom: "Étain",      clair: "#E4E4DE", moyen: "#A3A69F", sombre: "#676A64", grave: "#45473F", etiquette: "#7E8178" },
+  pierre:    { nom: "Pierre",     clair: "#E2DBCF", moyen: "#A39B8E", sombre: "#6B645A", grave: "#4C463E", etiquette: "#8A8276" },
+  bronze:    { nom: "Bronze",     clair: "#F3C08A", moyen: "#C47F43", sombre: "#7A4520", grave: "#5E3214", etiquette: "#A86A35" },
+  argent:    { nom: "Argent",     clair: "#FFFFFF", moyen: "#C4CBD3", sombre: "#7D8793", grave: "#56606B", etiquette: "#8A939D" },
+  or:        { nom: "Or",         clair: "#FFF1B8", moyen: "#E8B93A", sombre: "#A87A12", grave: "#7A570B", etiquette: "#C9971C" },
+  platine:   { nom: "Platine",    clair: "#FFFFFF", moyen: "#DCDDEA", sombre: "#8F93AD", grave: "#555A75", etiquette: "#767C99" },
+  orrose:    { nom: "Or rose",    clair: "#FFE0D6", moyen: "#E8A08C", sombre: "#A65C4B", grave: "#763D31", etiquette: "#C27A68" },
+  saphir:    { nom: "Saphir",     clair: "#B8D8FF", moyen: "#3577DB", sombre: "#163C86", grave: "#0E2A61", etiquette: "#2F6ACB" },
+  amethyste: { nom: "Améthyste",  clair: "#EBD3FF", moyen: "#9A5BD8", sombre: "#4E2580", grave: "#371A5C", etiquette: "#8247C2" },
+  rubis:     { nom: "Rubis",      clair: "#FFC2CC", moyen: "#D6304A", sombre: "#7D0F22", grave: "#560816", etiquette: "#B4223B" },
+  obsidienne:{ nom: "Obsidienne", clair: "#8A909C", moyen: "#30343D", sombre: "#0E1014", grave: "#050607", etiquette: "#3A3F4A" },
+  diamant:   { nom: "Diamant",    clair: "#FFFFFF", moyen: "#C4EEF8", sombre: "#5FA8C2", grave: "#2B6A82", etiquette: "#4A98B5" },
+  emeraude:  { nom: "Émeraude",   clair: "#A9F2C8", moyen: "#17A060", sombre: "#0B5E36", grave: "#064028", etiquette: "#0B7A4B" },
+};
+for (const k in M) { M[k].pierre = false; M[k].eclats = 0; }
 const GRIS = { nom: "Gris", clair: "#EEF0EF", moyen: "#D3D7D5", sombre: "#AAB0AD", grave: "#BFC4C1", pierre: false, eclats: 0 };
 
 // ---------- Icônes (dessinées sur une grille de 24) ----------
@@ -212,40 +229,50 @@ function badge(style, n, nomIcone = "flamme", etat = "gagne") {
     <g ${eteint ? "" : `filter="url(#${id}o)"`}>${corps}</g>${icone(ic, n, modeIcone, tIc, 50, cyIc)}${reflet}${eclats}</svg>`;
 }
 
-// ---------- Section 1 : cinq styles ----------
-const STYLES = [
-  ["A", "Médaille gravée", "Pièce ronde avec un reflet ; l'icône est creusée dans le métal, plus sombre et mate (ton idée)."],
-  ["B", "Écusson en relief", "Forme de blason ; l'icône ressort du métal, claire, avec une petite ombre."],
-  ["C", "Pierre taillée", "Hexagone à facettes, comme une gemme ; l'icône est gravée au centre."],
-  ["D", "Sceau à rubans", "Rosette festonnée avec deux rubans, comme une médaille de concours."],
-  ["E", "Pastille plate", "Style moderne et plat (proche de Duolingo) : très lisible en petit, sans effet de métal."],
+const carte = (n, sous) => `<div class="carte">${badge("A", n)}<b style="color:${n.etiquette}">${n.nom}</b><small>${sous}</small></div>`;
+document.getElementById("cand1").innerHTML = [
+  [M.fer, "Modeste et solide ; gris foncé, bien différent de l'argent (je le recommande)."],
+  [M.bois, "Une médaille « faite main », chaleureuse ; mais assez proche du bronze."],
+  [M.cuivre, "Le métal dont on fait le bronze ; presque la même couleur que lui."],
+  [M.etain, "Gris mat et sobre ; proche de l'argent."],
+  [M.pierre, "Une pièce taillée dans la roche ; gris beige."],
+  [M.bronze, "Pour comparer : le bronze (niveau 2)."],
+].map(([n, t]) => carte(n, t)).join("");
+document.getElementById("cand5").innerHTML = [
+  [M.platine, "Ton idée ; teinté de lavande pour le séparer de l'argent, mais ça reste proche."],
+  [M.saphir, "Bleu profond, très lisible entre l'or et le diamant (je le recommande)."],
+  [M.amethyste, "Violet, très reconnaissable."],
+  [M.orrose, "Un or plus précieux, rose cuivré ; un peu proche du bronze."],
+  [M.obsidienne, "Pierre volcanique noire et brillante, très chic ; l'icône se voit moins."],
+  [M.rubis, "Rouge ; mais dans l'app le rouge veut dire « mauvaise réponse »."],
+].map(([n, t]) => carte(n, t)).join("");
+const ECHELLES = [
+  ["Échelle 1 : ta proposition (fer et platine)", [M.fer, M.bronze, M.argent, M.or, M.platine, M.diamant, M.emeraude]],
+  ["Échelle 2 : fer et saphir (ma recommandation : sept couleurs bien différentes)", [M.fer, M.bronze, M.argent, M.or, M.saphir, M.diamant, M.emeraude]],
+  ["Échelle 3 : bois et améthyste", [M.bois, M.bronze, M.argent, M.or, M.amethyste, M.diamant, M.emeraude]],
 ];
-document.getElementById("styles").innerHTML = STYLES.map(([l, t, d]) =>
-  `<div class="carte"><span class="lettre">${l}</span>${badge(l, NIVEAUX[2])}<b>${t}</b><small>${d}</small></div>`).join("");
-
-// ---------- Section 2 : sept niveaux ----------
-const NOMS_FLAMME = [["Étincelle", "3 jours"], ["Braise", "7 jours"], ["Feu de camp", "15 jours"], ["Flambeau", "30 jours"], ["Brasier", "90 jours"], ["Grand feu", "180 jours"], ["Flamme éternelle", "365 jours"]];
-const sept = () => NIVEAUX.map((n, i) => `<div class="carte">${badge("A", n)}<div class="niveau" style="color:${n.etiquette}">${i + 1} · ${n.nom}</div><b>${NOMS_FLAMME[i][0]}</b><small>${NOMS_FLAMME[i][1]} de leçons d'affilée</small></div>`).join("");
-document.getElementById("niveaux").innerHTML = sept();
-document.getElementById("niveauxSombre").innerHTML = sept();
+document.getElementById("echelles").innerHTML = ECHELLES.map(([t, arr]) =>
+  `<div class="titreEchelle">${t}</div>` +
+  [false, true].map(sombre => `<div class="echelle${sombre ? " sombre" : ""}">` + arr.map((n, i) => `<div>${badge("A", n)}<span style="color:${sombre ? n.moyen : n.etiquette}">${i + 1} · ${n.nom}</span></div>`).join("") + `</div>`).join("")
+).join("");
 
 // ---------- Section 3 : états ----------
 document.getElementById("etats").innerHTML = [
-  [badge("A", NIVEAUX[2]), "Gagné", "Feu de camp"],
+  [badge("A", M.or), "Gagné", "Feu de camp"],
   [badge("A", GRIS, "flamme", "verrouille"), "Pas encore gagné", "Flambeau · 30 jours d'affilée"],
   [badge("A", GRIS, "flamme", "secret"), "Secret", "Badge secret"],
 ].map(([s, t, d]) => `<div class="carte">${s}<b>${t}</b><small>${d}</small></div>`).join("");
 
 // ---------- Section 4 : maquette d'écran ----------
-const g = [ [NIVEAUX[3], "goutte", "Rivière"], [NIVEAUX[2], "flamme", "Feu de camp"], [NIVEAUX[2], "livre", "Lecteur assidu"],
-  [NIVEAUX[1], "colonne", "Fondations"], [NIVEAUX[1], "flamme", "Braise"], [NIVEAUX[1], "palmier", "Pousse"],
-  [NIVEAUX[0], "flamme", "Étincelle"], [NIVEAUX[0], "cible", "Dans le mille"], [NIVEAUX[0], "palmier", "Graine"] ];
+const g = [ [M.saphir, "goutte", "Rivière"], [M.or, "flamme", "Feu de camp"], [M.or, "livre", "Livre"],
+  [M.argent, "colonne", "Fondations"], [M.argent, "flamme", "Braise"], [M.bronze, "palmier", "Pousse"],
+  [M.fer, "flamme", "Étincelle"], [M.fer, "cible", "Dans le mille"], [M.fer, "palmier", "Graine"] ];
 const mini = arr => arr.map(([n, ic, t]) => `<div>${badge("A", n, ic)}${t}</div>`).join("");
 document.getElementById("gagnes").innerHTML = mini(g);
 document.getElementById("gagnes2").innerHTML = mini(g.concat(g.slice(0, 3)));
-document.getElementById("agagner").innerHTML = [["livre", "Premier tome"], ["cible", "Main sûre"], ["flamme", "Flambeau"]]
+document.getElementById("agagner").innerHTML = [["livre", "Rayonnage"], ["cible", "Main sûre"], ["flamme", "Flambeau"]]
   .map(([ic, t]) => `<div class="gris">${badge("A", GRIS, ic, "verrouille")}${t}</div>`).join("");
-document.getElementById("popupBadge").innerHTML = badge("A", NIVEAUX[2]);
+document.getElementById("popupBadge").innerHTML = badge("A", M.or);
 </script>
 </body>
 </html>

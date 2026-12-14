@@ -7,8 +7,10 @@
 
 - **De vrais badges, un par palier** : pas une médaille qui change de couleur. Chaque famille a **7 badges**
   distincts (chacun son nom), un par niveau de rareté.
-- **7 niveaux de rareté** : l'utilisateur pensait à bronze, argent, or, diamant et, tout en haut, **émeraude** ;
-  proposition pour les 7 : § 3.
+- **7 niveaux de rareté** : niveau 1 « moins bien » que le bronze (à choisir), 2 bronze, 3 argent, 4 or,
+  5 à choisir (le platine ou autre chose), 6 diamant, 7 émeraude : § 3.
+- **Style (décidé)** : la **pièce en métal gravée** (style A de la maquette), **la même pour les 7 niveaux** :
+  pas de bord taillé ni d'éclats pour les pierres, seule la couleur change.
 - **Familles retenues** : la régularité, le parcours (surtout l'examen final), la maîtrise, le nombre de
   chapitres et de leçons terminés (tous cours confondus). **Pas de badge de temps d'étude** : on ne récompense
   pas le temps pour le temps.
@@ -37,20 +39,21 @@
 - **Hors ligne**, sans partage, sans classement entre élèves.
 - **Ton de l'app** : tu, français simple, rien de religieux ni de compétitif.
 
-## 3. Les 7 niveaux (proposition)
+## 3. Les 7 niveaux (en discussion)
 
-| N° | Niveau | Matière | Couleur |
-|---|---|---|---|
-| 1 | Bronze | métal | brun cuivré |
-| 2 | Argent | métal | gris clair |
-| 3 | Or | métal | jaune doré |
-| 4 | Saphir | pierre | bleu |
-| 5 | Améthyste | pierre | violet |
-| 6 | Diamant | pierre | blanc bleuté |
-| 7 | Émeraude | pierre | vert (le vert de Loura) |
+| N° | Niveau | Couleur |
+|---|---|---|
+| 1 | **à choisir** : fer (recommandé), bois, cuivre, étain, pierre | fer : gris foncé |
+| 2 | Bronze | brun cuivré |
+| 3 | Argent | gris clair |
+| 4 | Or | jaune doré |
+| 5 | **à choisir** : platine (idée de l'utilisateur), saphir (recommandé), améthyste, or rose, obsidienne | saphir : bleu |
+| 6 | Diamant | blanc bleuté |
+| 7 | Émeraude | vert (le vert de Loura) |
 
-Les métaux ont un bord lisse ; les pierres un bord taillé en facettes, avec de plus en plus d'éclats.
-Pas de rubis : dans l'app, le rouge veut dire « mauvaise réponse ».
+Toutes les pièces ont la même forme (style A) ; seule la couleur change. Le platine est presque blanc, comme
+l'argent et le diamant : trois pièces difficiles à distinguer, d'où la recommandation du saphir. Pas de rubis :
+dans l'app, le rouge veut dire « mauvaise réponse ». Comparaison : maquette, § 1 à 3.
 
 ## 4. Le catalogue (proposition : 88 badges, dont 18 secrets)
 
@@ -139,14 +142,14 @@ Rien à ajouter à la base Room.
 
 ## 8. Dessin
 
-Badges dessinés dans le code (pas d'image à fournir ni de licence). Cinq styles proposés dans la maquette
-(A médaille gravée, B écusson en relief, C pierre taillée, D sceau à rubans, E pastille plate) ; 7 niveaux ;
-états « pas encore gagné » (gris, sans reflet) et « secret » (point d'interrogation). Thème clair et sombre.
+Badges dessinés dans le code (pas d'image à fournir ni de licence). **Style choisi : la pièce en métal gravée**
+(reflet en diagonale sur le métal, icône creusée, plus sombre et mate), identique pour les 7 niveaux. États
+« pas encore gagné » (gris, sans reflet) et « secret » (point d'interrogation). Thème clair et sombre.
 
 ## 9. Questions ouvertes
 
-1. Le **style** du badge (A à E, ou un mélange) ?
-2. Les **noms des 7 niveaux** (saphir et améthyste entre l'or et le diamant) ?
+1. ~~Le style~~ : décidé, la pièce gravée pour tous.
+2. Les **niveaux 1 et 5** (§ 3) ?
 3. Dans une famille, **la même icône pour les 7 badges** (seule la matière change) ou **une icône qui évolue**
    avec le nom (étincelle → braise → feu de camp…) ? La seconde est plus belle mais demande 70 dessins.
 4. Le **catalogue** (§ 4) : familles, seuils, noms, badges secrets à garder, enlever ou changer ?
