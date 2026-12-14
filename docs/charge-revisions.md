@@ -57,19 +57,33 @@ des centaines de mots « en attente » pour les gros apprenants : plus compliqu�
 - Simulation (25 min de leçons par jour) : la personne régulière ne dépasse presque jamais 15 minutes de
   vocabulaire, le bloc ne la gêne pas ; il protège surtout après une pause et ceux qui étudient beaucoup.
 
+## Décision de l'utilisateur (14 décembre) : un bloc du jour, sans réglage
+
+- **Vocabulaire** : chaque jour, un **bloc de 15 minutes au plus**, calculé par l'app (aucun réglage) : les mots
+  à revoir aujourd'hui, **les plus menacés d'oubli d'abord**, jusqu'à environ 15 minutes estimées (temps de chaque
+  exercice selon `TimeEstimate` et la solidité du mot : reconnaître, retrouver ou écrire ; plus une marge pour
+  les erreurs). Cela fait environ 60 mots (de 45 à 90 selon les exercices). Le bloc se fait en séances de 8, 12
+  ou 20 mots, comme aujourd'hui.
+- **Le reste passe au lendemain**, où il est de nouveau trié : les plus menacés d'abord.
+- **Bouton « Réviser les autres mots du jour »** : il n'apparaît que lorsque le bloc est fini **et** qu'il reste
+  des mots à revoir aujourd'hui ; il permet de continuer autant qu'on veut. On peut quitter à tout moment.
+- **Grammaire** : même principe, bloc de **10 minutes au plus**, séparé du vocabulaire.
+- Simulation (25 min de leçons par jour) : la personne régulière ne dépasse presque jamais 15 minutes de
+  vocabulaire, le bloc ne la gêne pas ; il protège surtout après une pause et ceux qui étudient beaucoup.
+
 ## Proposition de détail (à valider)
 
 1. **Enregistrer chaque réponse tout de suite** : aujourd'hui, les notes d'une séance de révision ne sont
    enregistrées qu'à la fin ; si on quitte en cours de route, la séance ne compte pas. Pour quitter « comme
    Anki », chaque mot doit compter dès qu'il est répondu.
-2. **Grammaire du jour en révisions courtes** : aujourd'hui, une révision de grammaire porte sur un point choisi,
-   avec jusqu'à 8 exercices (environ 2 minutes). Avec 1 456 points, revoir tous les points dus prendrait 20 à
-   30 minutes par jour dès le 6e mois (25 min de leçons) ; avec un bloc de 10 minutes, il n'en passerait que 5,
-   le retard grossirait sans fin et les points « solides » retomberaient (environ 125 au bout d'un an au lieu
-   de 1 000). Avec **3 exercices par point (environ 45 secondes)**, le bloc de 10 minutes couvre environ 13
-   points : presque aucun retard pour une personne régulière, et autant de points solides que sans limite
-   (918 au bout d'un an au lieu de 998). La révision complète d'un point (8 exercices et le rappel de la
-   règle) reste possible en le choisissant dans la liste, et pour un point fragile.
+2. **Grammaire du jour en révisions courtes** : aujourd'hui, une révision de grammaire porte sur un point, avec
+   jusqu'à 8 exercices (environ 2 minutes). Avec 1 456 points, revoir tous les points dus prendrait 20 à 30
+   minutes par jour dès le 6e mois (25 min de leçons) ; avec un bloc de 10 minutes, il n'en passerait que 5, le
+   retard grossirait sans fin et les points « solides » retomberaient (environ 125 au bout d'un an au lieu de
+   1 000). Avec **3 exercices par point (environ 45 secondes)**, le bloc de 10 minutes couvre environ 13 points :
+   presque aucun retard pour une personne régulière, et presque autant de points solides que sans limite (918 au
+   bout d'un an au lieu de 998). La révision complète d'un point (8 exercices et le rappel de la règle) reste
+   possible en le choisissant dans la liste, et pour un point fragile.
 
 ## Ancienne proposition (refusée)
 
