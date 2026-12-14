@@ -60,13 +60,25 @@
   .partage svg { width: 96px; height: 96px; }
   .bulle { background: #DCF8C6; border-radius: 14px 14px 14px 4px; padding: 10px 14px; font-size: 15px; line-height: 1.4; max-width: 520px; }
   .notehz { color: #9AA19D; font-size: 12px; font-style: italic; margin: 2px 0 0 !important; }
+  .onglets { display: flex; border-bottom: 1px solid #eee; font-size: 13px; font-weight: 800; color: var(--gris); }
+  .onglets span { flex: 1; text-align: center; padding: 9px 0; }
+  .onglets .actif { color: var(--vert); border-bottom: 3px solid var(--vert); }
+  .bandeau { background: var(--vert); color: #fff; border-radius: 20px; padding: 16px; text-align: center; margin-top: 6px; }
+  .bandeau.fini { background: #E6F4EC; color: var(--vert); }
+  .bandeau .bt { font-weight: 800; font-size: 16px; } .bandeau .bn { font-size: 30px; font-weight: 800; line-height: 1.2; } .bandeau .bs { font-size: 13px; opacity: .9; }
+  .gros { background: var(--vert); color: #fff; border-radius: 99px; text-align: center; font-weight: 800; padding: 11px; margin: 14px 0 6px; }
+  .lien { color: var(--vert); font-weight: 600; font-size: 14px; text-align: center; margin: 12px 0 8px; }
+  .listef { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; } .listef span { border: 1px solid #DDE3DF; border-radius: 99px; padding: 4px 10px; font-size: 12.5px; color: #4B544F; }
+  .resume { background: #fff; border: 1px solid #EEE; border-radius: 18px; padding: 12px 14px; }
+  .resume .rt { font-weight: 800; font-size: 16px; margin-bottom: 6px; } .resume .rl { font-size: 14px; margin: 5px 0; }
+  .resume .ok { color: #12864E; font-weight: 800; width: 22px; display: inline-block; } .resume .ko { color: #C0392B; font-weight: 800; width: 22px; display: inline-block; }
   .note { background: #fff; border-left: 5px solid var(--or); border-radius: 10px; padding: 10px 14px; margin: 12px 0; font-size: 15px; line-height: 1.45; }
 </style>
 </head>
 <body>
 <header>
   <h1>Badges de Loura — propositions de style</h1>
-  <p>Quatrième version : fenêtres sans « niveau x sur 6 », croix pour fermer, message partagé. Rien n'est encore dans l'app.</p>
+  <p>Cinquième version : fenêtres, partage, et l'onglet Réviser avec le bloc du jour. Rien n'est encore dans l'app.</p>
 </header>
 <main>
 
@@ -142,6 +154,42 @@
   <p class="intro">« Partager » ouvre l'écran de partage habituel du téléphone (WhatsApp, Snapchat, Messages, Copier…). On envoie l'image de la pièce avec une phrase, sans lien pour l'instant ; le niveau vient juste après « badge ».</p>
   <div class="partage"><div id="partageBadge"></div><div class="bulle">J'ai gagné le badge Or « Feu de camp » sur Loura : une leçon d'arabe chaque jour pendant 30 jours ! 🔥</div></div>
   <div class="partage" style="margin-top:10px"><div id="partageSecret"></div><div class="bulle">J'ai gagné le badge secret Argent « Lève-tôt » sur Loura : une séance d'arabe entre 4 h et 6 h du matin !</div></div>
+  <h2>5. Réviser : le bloc du jour</h2>
+  <p class="intro">Le vocabulaire : 12 minutes au plus par jour, la grammaire : 8 minutes au plus, les mots et les points les plus menacés d'abord. Quand le bloc est fini et qu'il reste des choses à revoir, un simple lien vert apparaît sous la carte : actionnable, mais discret.</p>
+  <div class="telephones">
+    <div class="tel">
+      <div class="barre">Réviser</div>
+      <div class="onglets"><span class="actif">VOCABULAIRE</span><span>GRAMMAIRE</span></div>
+      <div class="contenu" style="height:430px">
+        <div class="bandeau"><div class="bt">Révisions du jour</div><div class="bn">48 mots</div><div class="bs">environ 12 minutes</div></div>
+        <div class="gros">Réviser</div>
+        <div class="listef"><span>Mes mots favoris</span><span>À travailler</span><span>À revoir</span><span>Acquis</span></div>
+      </div>
+    </div>
+    <div class="tel">
+      <div class="barre">Réviser</div>
+      <div class="onglets"><span class="actif">VOCABULAIRE</span><span>GRAMMAIRE</span></div>
+      <div class="contenu" style="height:430px">
+        <div class="bandeau fini"><div class="bt">Révisions du jour terminées</div><div class="bn">✓</div><div class="bs">Reviens demain pour la suite.</div></div>
+        <div class="lien">Réviser les 23 autres mots du jour ›</div>
+        <div class="listef"><span>Mes mots favoris</span><span>À travailler</span><span>À revoir</span><span>Acquis</span></div>
+      </div>
+    </div>
+    <div class="tel">
+      <div class="barre" style="justify-content:center">Grammaire du jour</div>
+      <div class="contenu" style="height:430px">
+        <div class="resume">
+          <div class="rt">Bloc terminé</div>
+          <div class="rl"><span class="ok">✓</span> Le complément absolu</div>
+          <div class="rl"><span class="ok">✓</span> Les cinq noms</div>
+          <div class="rl"><span class="ok">✓</span> Le verbe creux au passif</div>
+          <div class="rl"><span class="ko">✗</span> L'exception après إِلَّا</div>
+          <div class="lien" style="text-align:left;margin:2px 0 0 26px">Revoir la leçon ›</div>
+        </div>
+        <div class="gros">Continuer</div>
+      </div>
+    </div>
+  </div>
 </main>
 <script>
 // ---------- Les matières (toutes en pièce de métal gravée) ----------

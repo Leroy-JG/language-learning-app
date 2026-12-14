@@ -124,9 +124,11 @@ Cas particulier, la **maîtrise** : un mot n'est « solide » que si la révisio
 moins 21 jours (stabilité FSRS ≥ 21 jours et probabilité de s'en souvenir ≥ 85 %). Un mot appris sans faute
 revient 3 jours plus tard, puis 11 jours après ; s'il est retrouvé les deux fois, il devient solide : environ
 deux semaines et deux révisions réussies. Le premier badge de maîtrise arrive donc au bout de deux semaines
-environ, pas avant, et ces badges ne viennent qu'en faisant ses révisions : c'est voulu. Simulation (`tools/simulation_revisions.py`, avec le bloc de révision du jour) pour 25 minutes de leçons par
-jour : environ 100 mots solides au bout d'un mois, 470 au bout de 3 mois, 1 000 au bout de 6 mois, 2 200 au bout
-d'un an ; d'où les seuils relevés. Le badge reste acquis même si des mots
+environ, pas avant, et ces badges ne viennent qu'en faisant ses révisions : c'est voulu. Simulation (`tools/simulation_revisions.py`, avec les blocs du jour : 12 min de vocabulaire, 8 min de
+grammaire) pour 25 minutes de leçons par jour : environ 100 mots solides au bout d'un mois, 470 à 3 mois, 1 000
+à 6 mois, 2 200 à un an ; environ 50 points de grammaire solides à un mois, 200 à 3 mois, 450 à 6 mois, 950 à un
+an ; environ 12 000 cartes révisées en un an. Les seuils de la maîtrise et de « Cartes révisées » sont calés
+dessus (`docs/charge-revisions.md`). Le badge reste acquis même si des mots
 redescendent ensuite. Les seuils de « Sans faute » sont les moins sûrs (on ne sait pas encore à quelle fréquence
 une leçon se finit sans faute) : à revoir avec les retours des testeurs.
 
