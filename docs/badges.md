@@ -1,164 +1,153 @@
 # Badges — plan (bêta 1, rien n'est codé)
 
-> **À rappeler à l'utilisateur** : il aime l'idée, mais veut la reprendre plus tard. Ce document est la base de la
-> discussion ; les décisions attendues sont en § 9. Rien ne sera construit avant son feu vert.
+> En cours de planification avec l'utilisateur (14 décembre). Décisions prises : § 1. Catalogue proposé : § 4.
+> Questions encore ouvertes : § 9. Maquette des styles : `docs/maquettes/badges-styles.html`.
 
-## 1. Pourquoi des badges
+## 1. Décisions de l'utilisateur (14 décembre)
 
-Les XP ont été retirés parce qu'ils ne menaient à rien. Les badges répondent à ce manque sans refaire le même
-piège : chacun **dit quelque chose de vrai sur le parcours** (« 30 jours de suite », « le tome 1 est validé »,
-« 500 mots solides ») et reste pour toujours. Ils donnent un but à court terme (le prochain palier d'une série) et à
-long terme (valider les quatre tomes), sans rien verrouiller ni classer les élèves entre eux (l'app est hors ligne).
+- **De vrais badges, un par palier** : pas une médaille qui change de couleur. Chaque famille a **7 badges**
+  distincts (chacun son nom), un par niveau de rareté.
+- **7 niveaux de rareté** : l'utilisateur pensait à bronze, argent, or, diamant et, tout en haut, **émeraude** ;
+  proposition pour les 7 : § 3.
+- **Familles retenues** : la régularité, le parcours (surtout l'examen final), la maîtrise, le nombre de
+  chapitres et de leçons terminés (tous cours confondus). **Pas de badge de temps d'étude** : on ne récompense
+  pas le temps pour le temps.
+- **Badges secrets** : la plupart des émeraudes sont secrètes, et il y a aussi des secrets plus bas. Idée de
+  l'utilisateur : valider les 7 cours de l'app.
+- **Noms en français seulement.**
+- **Un badge « de départ »** pour commencer l'aventure (première leçon).
+- **Écran « Mes badges »** : chaque badge montre seulement son dessin et son titre. Les badges gagnés sont en
+  haut, du plus rare au moins rare, puis par ordre alphabétique dans un même niveau. Les badges à gagner sont
+  en bas, en gris, **du moins rare au plus rare** (puis par ordre alphabétique).
+- **Fenêtre au toucher d'un badge** : ce qu'est le badge, comment on le gagne et la date d'obtention.
+- **Date d'obtention** enregistrée pour chaque badge.
+- **Rattrapage sans message** : les élèves qui ont déjà du parcours reçoivent en silence les badges que leurs
+  données méritent.
+- **Accès** : un bouton dans la barre du haut de l'écran Apprendre, **à la place du drapeau « Signaler un
+  problème »**, qui est retiré de cet écran (il reste dans chaque séance et dans Paramètres).
+- **Dessin** : des badges simples avec une icône simple ; idée de l'utilisateur : le badge a un reflet, l'icône
+  est gravée, plus sombre et mate. Propositions de style à choisir : maquette.
 
-Principes à respecter :
-- **Un badge gagné n'est jamais retiré** (même si la série retombe à zéro ou si un mot est oublié).
-- **Pas de culpabilité** : aucun badge ne punit, aucun message du genre « tu as perdu… ».
-- **Pas de badge qui pousse à bâcler** : rien pour la vitesse ou le nombre de séances faites à la va-vite ; on
-  récompense la régularité, la maîtrise (mots et points « solides » selon la révision espacée) et l'avancement.
-- **Rien d'invasif** : aucune donnée envoyée nulle part, pas de partage en ligne (pas d'Internet).
-- **Humble** : le ton reste celui de l'app (tu, français simple), sans rien de religieux ni de compétitif.
+## 2. Principes (inchangés)
 
-## 2. Ce que l'app sait déjà mesurer (sans rien ajouter)
+- **Un badge gagné n'est jamais retiré** (même si la série retombe ou si un mot est oublié).
+- **Pas de culpabilité** : aucun badge ne punit, aucun message « tu as perdu… ».
+- **Rien qui pousse à bâcler** : rien pour la vitesse ; on récompense la régularité, la maîtrise, l'avancement
+  et le soin (les badges « sans faute »).
+- **Hors ligne**, sans partage, sans classement entre élèves.
+- **Ton de l'app** : tu, français simple, rien de religieux ni de compétitif.
+
+## 3. Les 7 niveaux (proposition)
+
+| N° | Niveau | Matière | Couleur |
+|---|---|---|---|
+| 1 | Bronze | métal | brun cuivré |
+| 2 | Argent | métal | gris clair |
+| 3 | Or | métal | jaune doré |
+| 4 | Saphir | pierre | bleu |
+| 5 | Améthyste | pierre | violet |
+| 6 | Diamant | pierre | blanc bleuté |
+| 7 | Émeraude | pierre | vert (le vert de Loura) |
+
+Les métaux ont un bord lisse ; les pierres un bord taillé en facettes, avec de plus en plus d'éclats.
+Pas de rubis : dans l'app, le rouge veut dire « mauvaise réponse ».
+
+## 4. Le catalogue (proposition : 88 badges, dont 18 secrets)
+
+Ordres de grandeur du contenu : 7 cours, 144 chapitres (plus 39 défis et 7 examens finaux), 2 672 activités,
+environ 3 250 mots et 1 450 points de grammaire, 10 compréhensions orales.
+
+### 4.1 Dix familles de 7 badges (70 badges)
+
+Le 7e badge (émeraude) de chaque famille est **secret**.
+
+| Famille | Icône | Seuils (niveaux 1 → 7) | Noms (niveaux 1 → 7) |
+|---|---|---|---|
+| **Série de leçons** (jours d'affilée avec au moins une leçon) | flamme | 3 · 7 · 15 · 30 · 90 · 180 · 365 jours | Étincelle · Braise · Feu de camp · Flambeau · Brasier · Grand feu · Flamme éternelle |
+| **Série de révisions** (jours d'affilée avec une révision) | goutte | 3 · 7 · 15 · 30 · 90 · 180 · 365 jours | Goutte d'eau · Source · Ruisseau · Rivière · Fleuve · Mer · Océan |
+| **Les deux ailes** (jours d'affilée avec une leçon **et** une révision) | oiseau | 3 · 7 · 15 · 30 · 90 · 180 · 365 jours | Oisillon · Moineau · Hirondelle · Colombe · Faucon · Aigle · Phénix |
+| **Jours d'étude** (au total, même pas d'affilée) | palmier | 10 · 25 · 50 · 100 · 200 · 365 · 500 jours | Graine · Pousse · Jeune palmier · Palmier · Palmier chargé de dattes · Palmeraie · Oasis |
+| **Chapitres terminés** (tous cours confondus) | livre | 1 · 5 · 15 · 30 · 60 · 100 · tous | Feuillet · Cahier · Livre · Rayonnage · Bibliothèque · Grande bibliothèque · Maison de la sagesse |
+| **Leçons terminées** (activités différentes) | plume | 10 · 50 · 150 · 400 · 800 · 1 500 · 2 500 | Crayon · Plume · Calame · Encrier · Manuscrit · Copiste · Maître calligraphe |
+| **Défis réussis** (quiz notés des tomes) | bouclier | 1 · 3 · 6 · 12 · 20 · 30 · tous (39) | Premier défi · Courageux · Audacieux · Intrépide · Vaillant · Champion · Invaincu |
+| **Mots solides** (révision espacée) | bulle | 25 · 100 · 250 · 500 · 1 000 · 2 000 · 3 000 | Premiers mots · Petit lexique · Carnet bien rempli · Dictionnaire de poche · Mille mots · Grand dictionnaire · Trésor des mots |
+| **Grammaire solide** (points au niveau « solide ») | colonne | 10 · 50 · 150 · 300 · 600 · 1 000 · 1 400 | Première pierre · Fondations · Murs · Toit · Maison · Palais · Citadelle |
+| **Sans faute** (leçons finies avec 100 % du premier coup) | cible | 1 · 5 · 15 · 30 · 60 · 100 · 200 | Dans le mille · Main sûre · Œil vif · Tireur d'élite · Archer · Maître archer · Sans faille |
+
+« Tous » (chapitres, défis) : tous ceux de l'app au moment du calcul ; si des chapitres sont ajoutés plus tard,
+celui qui a déjà le badge le garde.
+
+### 4.2 Badges uniques (18 badges)
+
+| Badge | Niveau | Condition | Secret |
+|---|---|---|---|
+| **Le début de l'aventure** | Bronze | première leçon terminée | |
+| **Tome 1 validé** | Or | examen final du tome 1 réussi | |
+| **Tome 2 validé** | Saphir | examen final du tome 2 réussi | |
+| **Tome 3 validé** | Améthyste | examen final du tome 3 réussi | |
+| **Tome 4 validé** | Diamant | examen final du tome 4 réussi | |
+| **Morphologie 1 validée** | Saphir | examen final de `sarf-1` réussi | |
+| **Al-Ajroumiya validée** | Améthyste | examen final d'`ajroumiya` réussi | |
+| **Morphologie 2 validée** | Améthyste | examen final de `sarf-2` réussi | |
+| **Médine jusqu'au bout** | Émeraude | les quatre tomes validés | |
+| **Tout Loura** | Émeraude | les sept cours validés (idée de l'utilisateur) | oui |
+| **Belle note** | Saphir | un examen final réussi avec au moins 16/20 | |
+| **Examen parfait** | Diamant | 20/20 à un examen final | oui |
+| **Lève-tôt** | Bronze | une séance terminée entre 4 h et 7 h | oui |
+| **Oiseau de nuit** | Bronze | une séance terminée entre 23 h et 4 h | oui |
+| **Bonne année** | Argent | une séance le 1er janvier | oui |
+| **Content de te revoir** | Argent | reprendre après au moins 30 jours sans séance | oui |
+| **Oreille attentive** | Saphir | les 10 compréhensions orales terminées | oui |
+| **Un an avec Loura** | Diamant | une séance au moins 365 jours après la toute première | oui |
+
+Les badges « validé » reprennent l'icône du cours (`CourseBadge`, déjà dessinée).
+
+## 5. Ce que l'app sait déjà mesurer
 
 | Donnée | Où | Sert à |
 |---|---|---|
-| Séances terminées, avec date, score, réussite, bonnes réponses du premier coup | table `activity_result` | séries, volume, perfection |
-| Séances de révision (identifiant `revision:…`) | même table | série des révisions |
-| Séries de jours (en cours, meilleure) | `ActivityStats` (leçons, révisions) | badges de régularité |
-| Solidité de chaque mot et de chaque point de grammaire | cartes FSRS (`Mastery`) | badges de maîtrise |
-| Avancement par cours, examen final réussi (« cours validé ») | `CourseProgress` | badges de parcours |
-| Temps d'étude par jour et par sorte | `StudyTimeStore` | badges de temps |
-| Heure de fin d'une séance | `finished_at` | badges d'habitude (facultatifs) |
+| Séances terminées, avec date et heure, score, réussite, bonnes réponses du premier coup | table `activity_result` | séries, jours, chapitres, leçons, défis, examens, sans faute, secrets d'heure et de date |
+| Séances de révision (identifiant `revision:…`) | même table | séries de révisions |
+| Solidité de chaque mot et de chaque point de grammaire | cartes FSRS (`Mastery`), journal `review_log` | maîtrise |
+| Cours validé (examen final réussi) | `CourseProgress` | parcours |
 
-**Pas encore enregistré** (à ajouter seulement si on veut le badge correspondant) : le meilleur enchaînement de
-bonnes réponses d'une séance (`bestCombo`, calculé mais pas stocké), la note des défis chiffrée au-delà de `score`.
+Rien à ajouter à la base Room.
 
-## 3. Les familles de badges
+## 6. Technique (esquisse)
 
-Un badge de famille a **plusieurs paliers** (bronze, argent, or, puis éventuellement platine) : on garde une seule
-médaille par famille qui « monte », comme chez Duolingo, plutôt que des dizaines de médailles séparées.
+- **`core/`** (Kotlin pur, testé, portable iOS) : `BadgeCatalog` (identifiant stable, famille, niveau, seuil,
+  nom, description, secret) et `BadgeEvaluator` : il reçoit l'historique déjà lu (jours, séances, scores) et
+  rend, pour chaque badge mérité, **la date où il a été mérité**. Aucun accès à la base : facile à tester.
+- **`app/`** : mémorise les badges obtenus (identifiant → date) dans un petit fichier de réglages « badges »,
+  jamais renommés ni retirés ; évalue après chaque séance et au lancement.
+- **Rattrapage silencieux** : au premier lancement, on évalue tout l'historique. La date est **retrouvée dans
+  l'historique** quand c'est possible (le jour où la série a atteint 15 jours, le jour du 30e chapitre…). Pour les
+  badges de maîtrise, la solidité passée d'une carte n'est pas fiable à reconstituer : date du rattrapage.
+- **Sauvegarde** : les badges entrent dans l'export / l'import (champ facultatif) et sont effacés par « tout
+  remettre à zéro ».
+- **Identifiants stables** : `serie-lecons-7`, `tome-1-valide`… (jamais réutilisés).
 
-Ordres de grandeur du contenu (pour caler les seuils) : environ 3 250 mots, 1 450 points de grammaire,
-7 cours (4 tomes de Médine, 3 cours bonus), 139 chapitres dans les tomes, plus de 200 heures de leçons.
+## 7. À l'écran
 
-### A. Régularité (la plus importante : c'est elle qu'on veut encourager)
-| Famille | Paliers (jours d'affilée) | Source |
-|---|---|---|
-| 🔥 **Série de leçons** | 3 · 7 · 14 · 30 · 60 · 100 · 200 · 365 | meilleure série des leçons |
-| 🔁 **Série de révisions** | 3 · 7 · 14 · 30 · 60 · 100 · 200 · 365 | meilleure série des révisions |
-| **Les deux à la fois** (unique) | une leçon **et** une révision chaque jour pendant 7 jours (puis 30) | jours communs aux deux séries |
-| **Bon retour** (unique, sans culpabilité) | reprendre après une pause d'au moins 7 jours | écart entre deux séances |
-| **Jours d'étude** | 10 · 30 · 100 · 200 · 365 jours au total (même non consécutifs) | nombre de jours actifs |
+1. **Barre du haut d'Apprendre** : bouton « Mes badges » à la place du drapeau.
+2. **« Mes badges »** : grille (dessin + titre), gagnés puis à gagner (ordre : § 1), compteur « 9 / 88 ».
+3. **Fenêtre d'un badge** : grand dessin, titre, niveau (« Or · niveau 3 sur 7 »), explication, date
+   d'obtention. Badge à gagner : la condition et ce qu'il reste (« encore 4 jours »). Badge secret pas encore
+   gagné : « Badge secret : continue, tu le découvriras en chemin. »
+4. **Fin de séance** : carte « Nouveau badge ! » (confettis, son) quand un badge vient d'être gagné (pas lors du
+   rattrapage).
 
-Les jours non consécutifs comptent dans « Jours d'étude » : une façon de valoriser quelqu'un dont la série a été
-rompue, sans le décourager.
+## 8. Dessin
 
-### B. Parcours (l'avancement dans les cours)
-| Badge | Condition |
-|---|---|
-| **Premier pas** (unique) | première leçon terminée |
-| **Chapitres** | 1 · 10 · 25 · 50 · 100 chapitres terminés (tous cours confondus) |
-| **Moitié du tome N** (4 badges) | 50 % des activités du tome N terminées |
-| **Tome N terminé** (4 badges) | toutes les activités du tome N faites |
-| **Tome N validé** (4 badges) | examen final du tome N réussi (le « cours validé » existant) |
-| **Cours bonus validé** (3 badges) | `sarf-1`, `ajroumiya`, `sarf-2` : examen final réussi |
-| **Médine, jusqu'au bout** (unique, grand badge) | les quatre tomes validés |
-| **Au-delà des tomes** (unique) | les trois cours bonus validés |
+Badges dessinés dans le code (pas d'image à fournir ni de licence). Cinq styles proposés dans la maquette
+(A médaille gravée, B écusson en relief, C pierre taillée, D sceau à rubans, E pastille plate) ; 7 niveaux ;
+états « pas encore gagné » (gris, sans reflet) et « secret » (point d'interrogation). Thème clair et sombre.
 
-Chaque badge « tome » réutilise l'icône du cours (`CourseBadge`) : pas de dessin nouveau à faire pour eux.
+## 9. Questions ouvertes
 
-### C. Maîtrise (ce que la mémoire retient vraiment)
-| Famille | Paliers | Source |
-|---|---|---|
-| **Mots solides** | 25 · 100 · 250 · 500 · 1 000 · 2 000 | mots au niveau « solide » en révision |
-| **Points de grammaire solides** | 10 · 50 · 150 · 400 · 800 | points de grammaire au niveau « solide » |
-| **Premier mot revu** (unique) | première carte révisée | cartes de révision |
-
-Les cartes peuvent redescendre quand on oublie : le badge, lui, reste acquis dès que le seuil a été atteint
-une fois (on garde le plus haut nombre jamais atteint).
-
-### D. Pratique (le volume, sans pousser à la course)
-| Famille | Paliers | Source |
-|---|---|---|
-| **Temps d'étude** | 1 h · 5 h · 10 h · 25 h · 50 h · 100 h · 200 h | `StudyTimeStore` |
-| **Séances de révision** | 5 · 25 · 100 · 300 | séances `revision:` terminées |
-| **Leçons terminées** | 10 · 50 · 150 · 400 · 1 000 | activités distinctes réussies |
-
-### E. Excellence (peu nombreux, pour le plaisir)
-| Badge | Condition |
-|---|---|
-| **Sans faute** (3 paliers) | 1 · 10 · 50 leçons finies avec 100 % de bonnes réponses du premier coup |
-| **Examen brillant** | un examen final réussi avec au moins 16/20 ; puis 20/20 |
-| **Enchaînement** (3 paliers) | 10 · 25 · 50 bonnes réponses d'affilée dans une séance — **demande d'enregistrer `bestCombo`** |
-
-### F. Découverte (petits plaisirs, un seul palier chacun)
-| Badge | Condition |
-|---|---|
-| **Première écoute** | première compréhension orale terminée ; **Oreille attentive** : les 10 écoutes |
-| **Premier dialogue** | premier dialogue terminé |
-| **Premier défi** | premier défi noté réussi (quiz / test) |
-| **Lève-tôt** · **Oiseau de nuit** | une séance terminée avant 7 h / après 22 h (facultatifs) |
-
-### G. Secrets (facultatifs, révélés quand on les gagne)
-Deux ou trois, juste pour la surprise (par exemple « Le jour de l'an » : une séance le 1er janvier). À décider à la fin.
-
-**Total** : une quinzaine de familles à paliers (≈ 70 paliers) et une trentaine de badges uniques.
-C'est volontairement beaucoup à regarder mais peu à gérer : tout est un seuil sur un nombre déjà connu.
-
-## 4. Comment ça marche techniquement (esquisse)
-
-- **`core/`** (Kotlin pur, testé, portable iOS) : `BadgeCatalog` (la liste : identifiant stable, famille, palier,
-  seuil, nom, description) et `BadgeEvaluator` (reçoit un `BadgeStats` — nombres déjà calculés — et rend les
-  badges mérités). Aucun accès à la base : facile à tester.
-- **`app/`** : calcule `BadgeStats` à partir de la base de progression, des cartes de révision et du temps
-  d'étude ; **mémorise les badges obtenus** (identifiant → jour) dans un petit fichier de réglages « badges » (comme
-  `StudyTimeStore`), jamais renommés ni retirés ; évalue après chaque séance et au lancement.
-- **Sauvegarde** : les badges obtenus entrent dans l'export / l'import de la progression (champ facultatif, comme
-  `studyTime`) et sont effacés par « tout remettre à zéro ». Aucun changement de la base Room.
-- **Rattrapage** : au premier lancement avec les badges, on évalue tout l'historique d'un coup : les élèves qui ont
-  déjà du parcours reçoivent leurs badges d'un seul message (« Tu as déjà gagné N badges »).
-- **Identifiants stables** : `serie-lecons-30`, `tome-1-valide`… (comme les ids des leçons : jamais réutilisés).
-
-## 5. Ce qu'on voit à l'écran
-
-1. **Fin de séance** : si un badge vient d'être gagné, une carte « Nouveau badge ! » avec une petite animation
-   (confettis déjà existants, son de réussite) et le nom du badge.
-2. **« Mes badges »** : une grille (médaille, nom, palier), les non gagnés en gris avec la condition (« 30 jours de
-   suite »), les secrets en « ? ». **Accès (décidé le 14 décembre)** : un bouton « Mes badges » dans la barre du
-   haut de l'écran Apprendre, **à la place du drapeau « Signaler un problème »**, qui est retiré de cet écran (il
-   reste dans chaque séance, barre du haut du lecteur, et dans Paramètres). Aussi depuis la carte « Nouveau badge ! »
-   de fin de séance.
-3. **Prochain palier** : sous chaque série, une petite barre « encore 4 jours pour le badge 14 jours » : l'objectif
-   à court terme que les XP ne donnaient pas.
-4. **Notification facultative** (plus tard) : « Plus qu'un jour pour ton badge de 14 jours » — avec les rappels déjà
-   réglables.
-
-## 6. Dessin
-
-Médailles dessinées dans le code (cercle, anneau bronze / argent / or, symbole au centre : 🔥 🔁 📖 🧠 ⏳ 🏆, ou le
-lām de Loura pour les grands badges), dans la palette verte et dorée de l'app : pas de nouvelle image à fournir ni
-de licence à citer. Un badge gagné brille ; un badge verrouillé est gris. Thème clair et sombre.
-
-## 7. Nom des badges
-
-En français simple (« Série de 7 jours », « 100 mots solides », « Tome 1 validé »). Une **touche d'arabe** par
-famille est possible (un mot vocalisé, comme `{ar|مُثَابِرٌ}`), mais **chaque mot serait à vérifier lettre par
-lettre** (règle n° 1 du projet) : à décider, et à faire relire avant publication.
-
-## 8. Phases proposées
-
-1. **Catalogue et évaluateur** dans `core/` + tests (aucun changement visible).
-2. **Mémoire des badges** + rattrapage + export / import.
-3. **Écran « Mes badges »** + carte de fin de séance (régularité, parcours, maîtrise, pratique).
-4. **Le reste** (excellence, découverte, secrets), selon les retours des testeurs.
-
-## 9. Décisions attendues de l'utilisateur
-
-1. Famille à **paliers** (une médaille qui monte) ou **badges séparés** ? (recommandé : paliers)
-2. Quelles familles garder au départ ? (recommandé : A, B, C, D ; E, F, G plus tard)
-3. **Noms en arabe** : oui (avec relecture) ou français seulement ?
-4. **Badges secrets** : oui ou non ?
-5. Le **rattrapage** pour les élèves qui ont déjà du parcours : oui (recommandé).
-6. ~~**Où les voir**~~ : **décidé le 14 décembre** : bouton dans la barre du haut d'Apprendre, à la place du drapeau
-   « Signaler un problème » (voir § 5).
-7. Ajouter l'enregistrement du **meilleur enchaînement** (nécessaire pour les badges « Enchaînement ») ?
+1. Le **style** du badge (A à E, ou un mélange) ?
+2. Les **noms des 7 niveaux** (saphir et améthyste entre l'or et le diamant) ?
+3. Dans une famille, **la même icône pour les 7 badges** (seule la matière change) ou **une icône qui évolue**
+   avec le nom (étincelle → braise → feu de camp…) ? La seconde est plus belle mais demande 70 dessins.
+4. Le **catalogue** (§ 4) : familles, seuils, noms, badges secrets à garder, enlever ou changer ?
+5. Garder la carte **« Nouveau badge ! »** en fin de séance ?
