@@ -52,13 +52,20 @@
   .bouton { color: var(--vert); font-weight: 800; font-size: 14px; padding: 6px 10px; border-radius: 99px; }
   .bouton.secondaire { border: 1.5px solid #CFE3D8; }
   .bouton.plein { background: var(--vert); color: #fff; margin-top: 10px; padding: 9px; font-size: 15px; }
+  .popup { position: relative; }
+  .croix { position: absolute; top: 10px; right: 14px; color: #9AA19D; font-size: 20px; line-height: 1; }
+  .boutons .bouton { display: inline-flex; align-items: center; justify-content: center; height: 38px; padding: 0 14px; margin: 0; box-sizing: border-box; }
+  .boutons.colonne { flex-direction: column; align-items: stretch; }
+  .partage { background: #fff; border-radius: 18px; padding: 14px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .partage svg { width: 96px; height: 96px; }
+  .bulle { background: #DCF8C6; border-radius: 14px 14px 14px 4px; padding: 10px 14px; font-size: 15px; line-height: 1.4; max-width: 520px; }
   .note { background: #fff; border-left: 5px solid var(--or); border-radius: 10px; padding: 10px 14px; margin: 12px 0; font-size: 15px; line-height: 1.45; }
 </style>
 </head>
 <body>
 <header>
   <h1>Badges de Loura — propositions de style</h1>
-  <p>Troisième version : la pièce gravée, les six niveaux, les fenêtres et le partage. Rien n'est encore dans l'app.</p>
+  <p>Quatrième version : fenêtres sans « niveau x sur 6 », croix pour fermer, message partagé. Rien n'est encore dans l'app.</p>
 </header>
 <main>
 
@@ -73,7 +80,7 @@
   <div class="grille" id="etats"></div>
 
   <h2>3. L'écran « Mes badges » et la fenêtre d'un badge</h2>
-  <p class="intro">En haut, les badges gagnés, du plus rare au moins rare (puis par ordre alphabétique) ; en bas, les badges à gagner, en gris, du moins rare au plus rare (sans les secrets). Un appui ouvre la fenêtre du badge. Quand on gagne un badge, une fenêtre « Nouveau badge ! » s'ouvre. Les deux fenêtres ont un bouton « Partager ».</p>
+  <p class="intro">En haut, les badges gagnés, du plus rare au moins rare (puis par ordre alphabétique) ; en bas, les badges à gagner, en gris, du moins rare au plus rare (sans les secrets). Un appui ouvre la fenêtre du badge. Quand on gagne un badge, une fenêtre « Nouveau badge ! » s'ouvre. Les deux fenêtres ont un bouton « Partager » ; elles se ferment avec la croix grise en haut à droite, ou d'un appui à côté de la fenêtre.</p>
   <div class="telephones">
     <div class="tel">
       <div class="barre"><span class="retour">←</span> Mes badges <span style="margin-left:auto;color:var(--gris);font-size:14px">9 badges</span></div>
@@ -88,13 +95,13 @@
       <div class="barre"><span class="retour">←</span> Mes badges</div>
       <div class="contenu"><div class="mini" id="gagnes2"></div></div>
       <div class="voile">
-        <div class="popup">
+        <div class="popup"><span class="croix">✕</span>
           <div id="popupBadge"></div>
           <div class="titre">Feu de camp</div>
-          <div class="etiquette" style="background:#C9971C">Or · niveau 3 sur 6</div>
+          <div class="etiquette" style="background:#C9971C">Or</div>
           <p>Tu as fait au moins une leçon chaque jour pendant <b>30 jours d'affilée</b>.</p>
           <p class="date">Obtenu le 3 décembre 2026</p>
-          <div class="boutons"><span class="bouton secondaire">⤴ Partager</span><span class="bouton">OK</span></div>
+          <div class="boutons"><span class="bouton secondaire">⤴ Partager</span></div>
         </div>
       </div>
     </div>
@@ -102,13 +109,13 @@
       <div class="barre"><span class="retour">←</span> Mes badges</div>
       <div class="contenu"><div class="mini" id="gagnes3"></div></div>
       <div class="voile">
-        <div class="popup">
+        <div class="popup"><span class="croix">✕</span>
           <div id="popupSecret"></div>
           <div class="titre">Lève-tôt</div>
           <div class="etiquette" style="background:#8A939D">Argent · badge secret</div>
           <p>Tu as terminé une séance entre 4 h et 6 h du matin.</p>
           <p class="date">Obtenu le 9 décembre 2026</p>
-          <div class="boutons"><span class="bouton secondaire">⤴ Partager</span><span class="bouton">OK</span></div>
+          <div class="boutons"><span class="bouton secondaire">⤴ Partager</span></div>
         </div>
       </div>
     </div>
@@ -116,19 +123,22 @@
       <div class="barre" style="justify-content:center;color:var(--vert)">Leçon terminée</div>
       <div class="contenu"></div>
       <div class="voile" style="background:rgba(11,122,75,.88)">
-        <div class="popup">
+        <div class="popup"><span class="croix">✕</span>
           <div style="color:var(--vert);font-weight:800;font-size:15px;letter-spacing:.05em;text-transform:uppercase">Nouveau badge !</div>
           <div id="popupNouveau"></div>
           <div class="titre">Brasier</div>
-          <div class="etiquette" style="background:#767C99">Platine · niveau 4 sur 6</div>
+          <div class="etiquette" style="background:#767C99">Platine</div>
           <p>Une leçon chaque jour pendant <b>90 jours d'affilée</b>. Bravo !</p>
-          <div class="bouton plein">Continuer</div>
-          <div class="boutons"><span class="bouton secondaire">⤴ Partager</span><span class="bouton secondaire">Voir tous mes badges</span></div>
+          <div class="boutons colonne"><span class="bouton plein">Voir tous mes badges</span><span class="bouton secondaire">⤴ Partager</span></div>
         </div>
       </div>
     </div>
   </div>
 
+  <h2>4. Le message partagé</h2>
+  <p class="intro">« Partager » ouvre l'écran de partage habituel du téléphone (WhatsApp, Snapchat, Messages, Copier…). On envoie l'image de la pièce avec une phrase, sans lien pour l'instant ; le niveau vient juste après « badge ».</p>
+  <div class="partage"><div id="partageBadge"></div><div class="bulle">J'ai gagné le badge Or « Feu de camp » sur Loura : une leçon d'arabe chaque jour pendant 30 jours ! 🔥</div></div>
+  <div class="partage" style="margin-top:10px"><div id="partageSecret"></div><div class="bulle">J'ai gagné le badge secret Argent « Lève-tôt » sur Loura : une séance d'arabe entre 4 h et 6 h du matin !</div></div>
 </main>
 <script>
 // ---------- Les matières (toutes en pièce de métal gravée) ----------
@@ -281,6 +291,8 @@ document.getElementById("popupBadge").innerHTML = badge("A", M.or);
 document.getElementById("gagnes3").innerHTML = mini(g.concat(g.slice(0, 3)));
 document.getElementById("popupSecret").innerHTML = badge("A", M.argent, "soleil");
 document.getElementById("popupNouveau").innerHTML = badge("A", M.platine);
+document.getElementById("partageBadge").innerHTML = badge("A", M.or);
+document.getElementById("partageSecret").innerHTML = badge("A", M.argent, "soleil");
 </script>
 </body>
 </html>

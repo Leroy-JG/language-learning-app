@@ -1,7 +1,7 @@
 # Badges — plan (bêta 1, rien n'est codé)
 
 > Planification avec l'utilisateur (14 décembre) : décisions en § 1, catalogue complet en § 4 (122 badges dont
-> 24 secrets), questions encore ouvertes en § 9. Maquettes : `docs/maquettes/badges-styles.html` (style, niveaux,
+> 24 secrets, plus 11 idées à valider), questions encore ouvertes en § 9. Maquettes : `docs/maquettes/badges-styles.html` (style, niveaux,
 > écrans, fenêtres) et `docs/maquettes/badges-catalogue.html` (la liste de tous les badges).
 
 ## 1. Décisions de l'utilisateur (14 décembre)
@@ -32,10 +32,13 @@
   moins rare, puis par ordre alphabétique dans un même niveau. En bas, les badges à gagner, en gris, du moins
   rare au plus rare (puis par ordre alphabétique).
 - **Les badges secrets n'apparaissent pas du tout** tant qu'ils ne sont pas gagnés (ni en gris, ni en « ? »).
-- **Fenêtre d'un badge** (au toucher) : grand dessin, titre, niveau, ce qu'est le badge et comment on le gagne,
-  **date d'obtention**. Un badge secret gagné porte la mention **« Badge secret »**. Bouton **« Partager »**.
+- **Fenêtre d'un badge** (au toucher) : grand dessin, titre, niveau (le nom seul : « Or », **pas** « niveau 3 sur
+  6 »), ce qu'est le badge et comment on le gagne, **date d'obtention**. Un badge secret gagné porte la mention
+  **« Badge secret »**. Bouton **« Partager »**. Pas de bouton « OK » : **une croix grise en haut à droite**, et
+  **un appui à côté de la fenêtre la ferme**.
 - **Fenêtre « Nouveau badge ! »** chaque fois qu'on gagne un badge, **secrets compris** (c'est là qu'on les
-  découvre), avec un bouton **« Voir tous mes badges »** et un bouton **« Partager »**.
+  découvre), avec un bouton **« Voir tous mes badges »** et un bouton **« Partager »**, l'un sous l'autre, de
+  même largeur ; elle se ferme aussi par la croix ou d'un appui à côté.
 - **Rattrapage sans message** : les élèves qui ont déjà du parcours reçoivent en silence les badges que leurs
   données méritent (pas de fenêtre « Nouveau badge ! » pour eux).
 
@@ -43,6 +46,10 @@
 - Bouton « Partager » dans les deux fenêtres (nouveau badge, et badge ouvert depuis « Mes badges ») : il ouvre
   **l'écran de partage standard du téléphone** (Android : la feuille de partage, avec WhatsApp, Snapchat,
   Messages, « Copier »… ; plus tard sur iPhone, son équivalent).
+- On envoie **l'image de la pièce** et **une phrase, sans lien** pour l'instant, avec le niveau juste après
+  « badge » : « J'ai gagné le badge Or « Feu de camp » sur Loura : une leçon d'arabe chaque jour pendant 30 jours ! »
+  Pour un secret : « J'ai gagné le badge secret Argent « Lève-tôt » sur Loura : … ».
+- **Les badges secrets se partagent** comme les autres.
 
 ## 2. Principes
 
@@ -59,22 +66,52 @@
 
 | N° | Niveau | Couleur | Badges (catalogue § 4) |
 |---|---|---|---|
-| 1 | Bronze | brun cuivré | 22 |
+| 1 | Bronze | brun cuivré | 21 |
 | 2 | Argent | gris clair | 22 |
 | 3 | Or | jaune doré | 25 |
 | 4 | Platine | blanc lavande | 21 |
-| 5 | Diamant | blanc bleuté | 16 |
-| 6 | Émeraude | vert de Loura (secrets seulement) | 16 |
+| 5 | Diamant | blanc bleuté | 18 |
+| 6 | Émeraude | vert de Loura (secrets seulement) | 15 |
 
-## 4. Le catalogue (proposition : 122 badges, dont 24 secrets)
+## 4. Le catalogue (proposition : 122 badges, dont 24 secrets, plus 11 idées à valider)
 
 Ordres de grandeur du contenu : 7 cours, 144 chapitres, 39 défis, 7 examens finaux, 2 672 activités dont 188
 dialogues et 10 compréhensions orales, environ 3 250 mots et 1 450 points de grammaire.
 
 « Tous les » (chapitres, dialogues, défis) : tous ceux de l'app au moment du calcul ; si du contenu est ajouté
 plus tard, celui qui a déjà le badge le garde. *(compté à partir de la mise à jour)* : l'historique ne garde pas
-de trace de ces actions (sauvegarde, signalement, enchaînement de bonnes réponses, pile du jour vidée), le badge
-ne peut donc pas être rattrapé.
+de trace de ces actions (signalement, enchaînement de bonnes réponses, pile du jour vidée, partage), le badge ne
+peut donc pas être rattrapé.
+
+Retirés le 14 décembre à la demande de l'utilisateur : « En lieu sûr » (sauvegarde), « Un, deux, trois, quatre »
+(12 h 34), « Minuit pile », « Bonne année ». Ajoutés à leur place : « Retour aux sources », « Ça revient ! »,
+« La persévérance paie » (or, secrets), et « Presque parfait » (diamant, 19/20). « Un an avec Loura » passe de
+l'émeraude au diamant.
+
+### Comment les seuils sont calés
+
+Repère : une personne régulière, environ 25 minutes par jour. Au rythme de l'app (2 672 activités pour environ
+207 heures, soit près de 5 minutes chacune), cela fait environ 5 leçons par jour, 150 par mois, 8 chapitres par
+mois, 3 défis par mois, 10 dialogues par mois, environ 180 mots et 80 points de grammaire nouveaux par mois, et
+30 à 60 cartes révisées par jour. Chaque niveau vise alors une durée :
+
+| Niveau | Visée pour une personne régulière |
+|---|---|
+| Bronze | les premiers jours |
+| Argent | 2 à 4 semaines |
+| Or | 2 à 3 mois |
+| Platine | environ 6 mois |
+| Diamant | environ 1 an |
+| Émeraude | au-delà, exceptionnel (secret) |
+
+Cas particulier, la **maîtrise** : un mot n'est « solide » que si la révision espacée le juge retenu pour au
+moins 21 jours (stabilité FSRS ≥ 21 jours et probabilité de s'en souvenir ≥ 85 %). Il faut donc environ trois à
+quatre semaines de révisions régulières après avoir appris un mot. Le premier badge de maîtrise arrive au bout
+d'un mois environ, pas avant, et ces badges ne viennent qu'en faisant ses révisions : c'est voulu. Les niveaux
+diamant et émeraude de la maîtrise sont des objectifs de très long terme. Le badge reste acquis même si des mots
+redescendent ensuite. Les seuils de « Sans faute » sont les moins sûrs (on ne sait pas encore à quelle fréquence
+une leçon se finit sans faute) : à revoir avec les retours des testeurs.
+
 ### Régularité
 
 _Revenir souvent, même un peu._
@@ -112,30 +149,30 @@ _Revenir souvent, même un peu._
 | Diamant | **Aigle** | Une leçon et une révision le même jour, 180 jours d'affilée |
 | Émeraude | **Phénix** 🔒 secret | Une leçon et une révision le même jour, 365 jours d'affilée |
 
-**Jours d'étude** (icône : palmier, icône qui évolue d'un badge à l'autre)
+**Jours d'étude** (icône : palmier, icône qui évolue d'un badge à l'autre, **seuils revus**)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
-| Bronze | **Graine** | 10 jours d'étude au total (pas forcément d'affilée) |
-| Argent | **Pousse** | 30 jours d'étude au total (pas forcément d'affilée) |
-| Or | **Jeune palmier** | 100 jours d'étude au total (pas forcément d'affilée) |
-| Platine | **Palmier** | 200 jours d'étude au total (pas forcément d'affilée) |
-| Diamant | **Palmeraie** | 365 jours d'étude au total (pas forcément d'affilée) |
-| Émeraude | **Oasis** 🔒 secret | 730 jours d'étude au total (pas forcément d'affilée) |
+| Bronze | **Graine** | 7 jours d'étude au total (pas forcément d'affilée) |
+| Argent | **Pousse** | 25 jours d'étude au total (pas forcément d'affilée) |
+| Or | **Jeune palmier** | 60 jours d'étude au total (pas forcément d'affilée) |
+| Platine | **Palmier** | 150 jours d'étude au total (pas forcément d'affilée) |
+| Diamant | **Palmeraie** | 300 jours d'étude au total (pas forcément d'affilée) |
+| Émeraude | **Oasis** 🔒 secret | 500 jours d'étude au total (pas forcément d'affilée) |
 
 
 ### Parcours
 
 _Avancer dans les cours._
 
-**Chapitres terminés** (icône : livre, icône qui évolue d'un badge à l'autre)
+**Chapitres terminés** (icône : livre, icône qui évolue d'un badge à l'autre, **seuils revus**)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
 | Bronze | **Feuillet** | Un premier chapitre terminé |
-| Argent | **Cahier** | 10 chapitres terminés, tous cours confondus |
-| Or | **Livre** | 30 chapitres terminés, tous cours confondus |
-| Platine | **Rayonnage** | 60 chapitres terminés, tous cours confondus |
+| Argent | **Cahier** | 5 chapitres terminés, tous cours confondus |
+| Or | **Livre** | 20 chapitres terminés, tous cours confondus |
+| Platine | **Rayonnage** | 50 chapitres terminés, tous cours confondus |
 | Diamant | **Bibliothèque** | 100 chapitres terminés, tous cours confondus |
 | Émeraude | **Maison de la sagesse** 🔒 secret | Tous les chapitres de l'app terminés |
 
@@ -150,15 +187,15 @@ _Avancer dans les cours._
 | Diamant | **Manuscrit** | 1 500 leçons différentes terminées, tous cours confondus |
 | Émeraude | **Maître calligraphe** 🔒 secret | 2 500 leçons différentes terminées, tous cours confondus |
 
-**Dialogues** (icône : bulles, même icône pour les six)
+**Dialogues** (icône : bulles, même icône pour les six, **seuils revus**)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
 | Bronze | **Bonjour !** | Un premier dialogue terminé |
-| Argent | **Bavard** | 10 dialogues terminés |
-| Or | **Beau parleur** | 40 dialogues terminés |
-| Platine | **Orateur** | 100 dialogues terminés |
-| Diamant | **Conteur** | 150 dialogues terminés |
+| Argent | **Bavard** | 5 dialogues terminés |
+| Or | **Beau parleur** | 25 dialogues terminés |
+| Platine | **Orateur** | 60 dialogues terminés |
+| Diamant | **Conteur** | 120 dialogues terminés |
 | Émeraude | **Mille et une nuits** 🔒 secret | Tous les dialogues de l'app terminés |
 
 **Badges uniques**
@@ -182,12 +219,12 @@ _Avancer dans les cours._
 
 _Se mesurer aux quiz du professeur._
 
-**Défis réussis** (icône : bouclier, même icône pour les six)
+**Défis réussis** (icône : bouclier, même icône pour les six, **seuils revus**)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
 | Bronze | **Premier défi** | Un premier défi réussi |
-| Argent | **Courageux** | 5 défis réussis |
+| Argent | **Courageux** | 3 défis réussis |
 | Or | **Audacieux** | 10 défis réussis |
 | Platine | **Vaillant** | 20 défis réussis |
 | Diamant | **Champion** | 30 défis réussis |
@@ -202,6 +239,7 @@ _Se mesurer aux quiz du professeur._
 | Or | **Du premier coup** | Valider un examen final dès la première tentative |
 | Or | **Belle note** | Obtenir au moins 16/20 à un examen final |
 | Platine | **Mention très bien** | Obtenir au moins 18/20 à un examen final |
+| Diamant | **Presque parfait** *(nouveau)* | Obtenir au moins 19/20 à un examen final |
 | Émeraude | **Examen parfait** 🔒 secret | Obtenir 20/20 à un examen final |
 
 
@@ -209,49 +247,49 @@ _Se mesurer aux quiz du professeur._
 
 _Ce que la mémoire retient vraiment._
 
-**Mots solides** (icône : carte, même icône pour les six)
+**Mots solides** (icône : carte, même icône pour les six, **seuils revus**)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
-| Bronze | **Premiers mots** | 25 mots au niveau « solide » en révision |
+| Bronze | **Premiers mots** | 10 mots au niveau « solide » en révision |
 | Argent | **Petit lexique** | 100 mots au niveau « solide » en révision |
-| Or | **Dictionnaire de poche** | 500 mots au niveau « solide » en révision |
-| Platine | **Mille mots** | 1 000 mots au niveau « solide » en révision |
-| Diamant | **Grand dictionnaire** | 2 000 mots au niveau « solide » en révision |
+| Or | **Dictionnaire de poche** | 300 mots au niveau « solide » en révision |
+| Platine | **Mille mots** | 750 mots au niveau « solide » en révision |
+| Diamant | **Grand dictionnaire** | 1 500 mots au niveau « solide » en révision |
 | Émeraude | **Trésor des mots** 🔒 secret | 3 000 mots au niveau « solide » en révision |
 
-**Grammaire solide** (icône : construction, icône qui évolue d'un badge à l'autre)
+**Grammaire solide** (icône : construction, icône qui évolue d'un badge à l'autre, **seuils revus**)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
 | Bronze | **Première pierre** | 10 points de grammaire au niveau « solide » |
-| Argent | **Fondations** | 50 points de grammaire au niveau « solide » |
-| Or | **Murs** | 200 points de grammaire au niveau « solide » |
-| Platine | **Maison** | 500 points de grammaire au niveau « solide » |
-| Diamant | **Palais** | 1 000 points de grammaire au niveau « solide » |
-| Émeraude | **Citadelle** 🔒 secret | 1 400 points de grammaire au niveau « solide » |
+| Argent | **Fondations** | 40 points de grammaire au niveau « solide » |
+| Or | **Murs** | 120 points de grammaire au niveau « solide » |
+| Platine | **Maison** | 300 points de grammaire au niveau « solide » |
+| Diamant | **Palais** | 600 points de grammaire au niveau « solide » |
+| Émeraude | **Citadelle** 🔒 secret | 1 000 points de grammaire au niveau « solide » |
 
-**Cartes révisées** (icône : paquet, même icône pour les six)
+**Cartes révisées** (icône : paquet, même icône pour les six, **seuils revus**)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
-| Bronze | **Premières cartes** | 100 cartes révisées au total |
+| Bronze | **Premières cartes** | 50 cartes révisées au total |
 | Argent | **Bonne mémoire** | 500 cartes révisées au total |
 | Or | **Mémoire fidèle** | 2 000 cartes révisées au total |
 | Platine | **Mémoire solide** | 5 000 cartes révisées au total |
-| Diamant | **Mémoire d'éléphant** | 10 000 cartes révisées au total |
-| Émeraude | **Mémoire infinie** 🔒 secret | 25 000 cartes révisées au total |
+| Diamant | **Mémoire d'éléphant** | 12 000 cartes révisées au total |
+| Émeraude | **Mémoire infinie** 🔒 secret | 30 000 cartes révisées au total |
 
-**Sans faute** (icône : cible, même icône pour les six)
+**Sans faute** (icône : cible, même icône pour les six, **seuils revus**)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
 | Bronze | **Dans le mille** | Une première leçon terminée avec toutes les réponses justes du premier coup |
 | Argent | **Main sûre** | 10 leçons terminées avec toutes les réponses justes du premier coup |
-| Or | **Œil vif** | 30 leçons terminées avec toutes les réponses justes du premier coup |
-| Platine | **Tireur d'élite** | 75 leçons terminées avec toutes les réponses justes du premier coup |
-| Diamant | **Maître archer** | 150 leçons terminées avec toutes les réponses justes du premier coup |
-| Émeraude | **Sans faille** 🔒 secret | 300 leçons terminées avec toutes les réponses justes du premier coup |
+| Or | **Œil vif** | 50 leçons terminées avec toutes les réponses justes du premier coup |
+| Platine | **Tireur d'élite** | 150 leçons terminées avec toutes les réponses justes du premier coup |
+| Diamant | **Maître archer** | 400 leçons terminées avec toutes les réponses justes du premier coup |
+| Émeraude | **Sans faille** 🔒 secret | 800 leçons terminées avec toutes les réponses justes du premier coup |
 
 
 ### Premières fois
@@ -266,7 +304,6 @@ _Les petits débuts, pour se lancer._
 | Bronze | **Première révision** | Terminer sa première séance de révision |
 | Bronze | **Première écoute** | Terminer sa première compréhension orale |
 | Bronze | **Mon premier favori** | Ajouter un mot à ses favoris |
-| Bronze | **En lieu sûr** | Sauvegarder sa progression (exporter) pour la première fois *(compté à partir de la mise à jour)* |
 | Bronze | **Rendez-vous** | Activer un rappel |
 
 
@@ -304,11 +341,11 @@ _Tous secrets : on les découvre en les gagnant._
 | Argent | **Oiseau de nuit** 🔒 secret | Terminer une séance entre minuit et 4 h |
 | Argent | **Content de te revoir** 🔒 secret | Reprendre après au moins 30 jours sans séance |
 | Argent | **Merci !** 🔒 secret | Envoyer un premier signalement avec « Signaler un problème » *(compté à partir de la mise à jour)* |
-| Or | **Un, deux, trois, quatre** 🔒 secret | Terminer une séance à 12 h 34 pile |
-| Or | **Minuit pile** 🔒 secret | Terminer une séance à minuit pile |
-| Or | **Bonne année** 🔒 secret | Faire une séance un 1er janvier |
+| Or | **Retour aux sources** 🔒 secret *(nouveau)* | Refaire une leçon du tome 1 après avoir validé un autre cours |
+| Or | **Ça revient !** 🔒 secret *(nouveau)* | Retrouver du premier coup un mot qu'on n'avait pas revu depuis au moins six mois |
+| Or | **La persévérance paie** 🔒 secret *(nouveau)* | Valider un examen final après l'avoir raté au moins deux fois |
 | Platine | **Jour rare** 🔒 secret | Faire une séance un 29 février |
-| Émeraude | **Un an avec Loura** 🔒 secret | Faire une séance au moins un an après sa toute première |
+| Diamant | **Un an avec Loura** 🔒 secret *(Émeraude → Diamant)* | Faire une séance au moins un an après sa toute première |
 
 
 ### Collection
@@ -326,6 +363,27 @@ _Les badges des badges._
 | Diamant | **Trésor royal** | 80 badges gagnés |
 | Émeraude | **Cabinet des merveilles** 🔒 secret | Gagner tous les autres badges qui ne sont pas secrets |
 
+
+### Nouvelles idées (à valider)
+
+_Pas encore dans le catalogue : dis-moi lesquelles garder._
+
+**Badges uniques**
+
+| Niveau | Badge | Comment le gagner |
+|---|---|---|
+| Bronze | **Fier de moi** | Partager un badge pour la première fois *(compté à partir de la mise à jour)* |
+| Argent | **Coup de cœur** | Avoir 50 mots dans ses favoris |
+| Argent | **Bilan parfait** | Réussir un bilan de chapitre avec toutes les réponses justes du premier coup |
+| Argent | **Mi-chemin** | Terminer la moitié des chapitres d'un cours |
+| Or | **Fidèle des week-ends** | Au moins une séance chaque samedi et chaque dimanche pendant quatre week-ends d'affilée |
+| Or | **Grand ménage** | Finir une séance de révision commencée avec plus de 100 cartes en attente *(compté à partir de la mise à jour)* |
+| Or | **Retour en force** 🔒 secret | Après au moins 30 jours sans séance, enchaîner 7 jours d'affilée |
+| Platine | **Cours complet (un par cours)** | Terminer toutes les activités d'un cours (7 badges : « Tome 1 complet »…) |
+| Platine | **Dix à la suite** | Terminer 10 leçons sans faute l'une après l'autre |
+| Platine | **Les quatre saisons** 🔒 secret | Faire des séances en hiver, au printemps, en été et en automne |
+| Émeraude | **Deux ans avec Loura** 🔒 secret | Faire une séance au moins deux ans après sa toute première |
+
 ## 5. Ce que l'app sait déjà mesurer
 
 | Donnée | Où | Sert à |
@@ -339,7 +397,7 @@ _Les badges des badges._
 | Rappels | réglages | « Rendez-vous » |
 
 À ajouter (sans toucher à la base Room) : l'enregistrement, dans le fichier des badges, des actions sans trace
-(sauvegarde exportée, signalement préparé, meilleur enchaînement, pile du jour vidée).
+(signalement préparé, meilleur enchaînement, pile du jour vidée, badge partagé).
 
 ## 6. Technique (esquisse)
 
@@ -364,12 +422,12 @@ _Les badges des badges._
 1. **Barre du haut d'Apprendre** : bouton « Mes badges » à la place du drapeau.
 2. **« Mes badges »** : grille (dessin + titre), gagnés puis à gagner, sans les secrets non gagnés ; en haut,
    « 9 badges ».
-3. **Fenêtre d'un badge** : grand dessin, titre, niveau (« Or · niveau 3 sur 6 », ou « Argent · badge secret »),
-   explication, date d'obtention, boutons « Partager » et « OK ». Badge à gagner : la condition et ce qu'il reste
-   (« encore 4 jours »), sans bouton « Partager ».
+3. **Fenêtre d'un badge** : croix grise en haut à droite, grand dessin, titre, niveau (« Or », ou « Argent · badge
+   secret »), explication, date d'obtention, bouton « Partager ». Un appui à côté la ferme. Badge à gagner : la
+   condition et ce qu'il reste (« encore 4 jours »), sans bouton « Partager ».
 4. **Fenêtre « Nouveau badge ! »** en fin de séance (ou juste après l'action qui l'a fait gagner) : animation de la
-   pièce, confettis, son de réussite ; boutons « Continuer », « Partager » et « Voir tous mes badges ». Plusieurs
-   badges d'un coup : une fenêtre après l'autre.
+   pièce, confettis, son de réussite ; boutons « Voir tous mes badges » et « Partager », croix pour fermer.
+   Plusieurs badges d'un coup : une fenêtre après l'autre.
 
 ## 8. Dessin
 
@@ -379,10 +437,5 @@ reflet, icône à peine visible.
 
 ## 9. Questions ouvertes
 
-1. Le **catalogue** (§ 4) : badges à garder, enlever ou changer (noms, seuils, niveaux, secrets) ?
-2. **Le texte partagé** avec l'image, par exemple : « J'ai gagné le badge « Feu de camp » sur Loura : une leçon
-   d'arabe chaque jour pendant 30 jours ! ». Faut-il y ajouter **un lien** pour télécharger l'app (la page des
-   versions sur GitHub, par exemple) ? Sans lien, l'option « Copier le lien » n'apparaît pas ; il y aura
-   « Copier » (le texte).
-3. **Partager un badge secret** : permis comme les autres (il dévoile le secret à l'ami), ou pas de bouton
-   « Partager » pour les secrets ?
+1. Les **nouvelles idées** (fin du § 4) : lesquelles garder ?
+2. Les **seuils revus** (§ 4, « Comment les seuils sont calés ») : d'accord ?
