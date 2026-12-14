@@ -124,7 +124,10 @@ C'est volontairement beaucoup à regarder mais peu à gérer : tout est un seuil
 1. **Fin de séance** : si un badge vient d'être gagné, une carte « Nouveau badge ! » avec une petite animation
    (confettis déjà existants, son de réussite) et le nom du badge.
 2. **« Mes badges »** : une grille (médaille, nom, palier), les non gagnés en gris avec la condition (« 30 jours de
-   suite »), les secrets en « ? ». Accès par la fenêtre « Ma régularité » (bouton « Voir mes badges »).
+   suite »), les secrets en « ? ». **Accès (décidé le 14 décembre)** : un bouton « Mes badges » dans la barre du
+   haut de l'écran Apprendre, **à la place du drapeau « Signaler un problème »**, qui est retiré de cet écran (il
+   reste dans chaque séance, barre du haut du lecteur, et dans Paramètres). Aussi depuis la carte « Nouveau badge ! »
+   de fin de séance.
 3. **Prochain palier** : sous chaque série, une petite barre « encore 4 jours pour le badge 14 jours » : l'objectif
    à court terme que les XP ne donnaient pas.
 4. **Notification facultative** (plus tard) : « Plus qu'un jour pour ton badge de 14 jours » — avec les rappels déjà
@@ -156,5 +159,6 @@ lettre** (règle n° 1 du projet) : à décider, et à faire relire avant public
 3. **Noms en arabe** : oui (avec relecture) ou français seulement ?
 4. **Badges secrets** : oui ou non ?
 5. Le **rattrapage** pour les élèves qui ont déjà du parcours : oui (recommandé).
-6. **Où les voir** : dans « Ma régularité » (recommandé) ou dans un autre endroit (Paramètres, nouvel onglet) ?
+6. ~~**Où les voir**~~ : **décidé le 14 décembre** : bouton dans la barre du haut d'Apprendre, à la place du drapeau
+   « Signaler un problème » (voir § 5).
 7. Ajouter l'enregistrement du **meilleur enchaînement** (nécessaire pour les badges « Enchaînement ») ?
