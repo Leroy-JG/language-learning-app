@@ -108,3 +108,13 @@ cartes révisées en un an).
 
 Un réglage « Temps de révision par jour » (5 à 30 minutes) : refusé, trop de réglages pour l'utilisateur.
 Un premier bloc de 15 minutes de vocabulaire et 10 de grammaire : ramené à 12 et 8 minutes.
+
+## Décisions prises par Claude (l'utilisateur lui a laissé le choix, 14 décembre)
+
+- **2 exercices par point** de grammaire dans le bloc du jour (révision complète pour un point fragile).
+- **Chaque réponse est enregistrée tout de suite** : quitter une révision ne perd rien (« Les mots déjà révisés
+  sont enregistrés. »).
+- Une séance de grammaire du jour enchaîne plusieurs points ; son résumé liste chaque point (✓ / ✗) et propose
+  « Revoir la leçon › » pour un point raté deux fois de suite.
+- Maquettes en captures d'écran : `docs/maquettes/revisions/revision-1.png` à `-7.png`
+  (source `docs/maquettes/revisions-bloc-du-jour.html`).
