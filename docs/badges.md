@@ -117,6 +117,18 @@ d'idées (fin du § 4), inspirée d'autres systèmes de badges (Duolingo : leço
 Academy : paliers de rareté et badges secrets ; conseils de conception des jeux : jalons, savoir-faire, façons
 de jouer différentes, secrets rares).
 
+Septième passage (15 décembre) : **une personne assidue (45 à 60 min par jour, tous les jours) doit pouvoir
+obtenir presque toutes les émeraudes en un an.** Vérifié par la simulation (`tools/simulation_revisions.py`, avec
+les blocs du jour) : en un an, environ 3 100 mots solides, 1 040 à 1 170 points de grammaire solides, 1 180 à
+1 360 mots reconquis, environ 21 600 cartes et points revus, et tous les cours finis (en 207 jours à 60 min par
+jour, 277 à 45 min). D'où : mots solides 2 500 (au lieu de 3 000), grammaire solide 300 · 600 · 900 (au lieu de
+400 · 800 · 1 200), cartes révisées (mots et grammaire) 10 000 · 20 000 (au lieu de 12 000 · 30 000), sans faute
+1 · 10 · 30 · 80 · 200 · 400 (au lieu de 50 · 150 · 400 · 800 : seulement une partie des 2 672 leçons se finit sans
+faute). « Douze mois » : douze mois d'affilée au lieu de douze mois d'une même année. Exceptions assumées :
+« Grand chelem » (20/20 aux sept examens, une affaire de niveau et non de temps) et « Jours d'étude » en
+émeraude (365 jours, choix de l'utilisateur). « Mission accomplie » (la première fois) n'a pas besoin de l'heure
+automatique.
+
 ### Comment les seuils sont calés
 
 Repère : une personne régulière, environ 25 minutes par jour. Au rythme de l'app (2 672 activités pour environ
@@ -149,7 +161,7 @@ une leçon se finit sans faute) : à revoir avec les retours des testeurs.
 
 _Revenir souvent, même un peu._
 
-**Série de leçons** (icône : flamme, icône qui évolue d'un badge à l'autre, **seuils revus**)
+**Série de leçons** (icône : flamme, icône qui évolue d'un badge à l'autre)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
@@ -160,7 +172,7 @@ _Revenir souvent, même un peu._
 | Diamant | **Grand feu** ⏱ | Au moins une leçon chaque jour pendant 90 jours d'affilée |
 | Émeraude | **Phare** 🔒 secret ⏱ | Au moins une leçon chaque jour pendant 180 jours d'affilée |
 
-**Série de révisions** (icône : eau, icône qui évolue d'un badge à l'autre, **seuils revus**)
+**Série de révisions** (icône : eau, icône qui évolue d'un badge à l'autre)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
@@ -171,7 +183,7 @@ _Revenir souvent, même un peu._
 | Diamant | **Fleuve** ⏱ | Au moins une révision chaque jour pendant 90 jours d'affilée |
 | Émeraude | **Océan** 🔒 secret ⏱ | Au moins une révision chaque jour pendant 180 jours d'affilée |
 
-**Les deux ailes** (icône : ailes, même icône pour les six, **seuils revus**)
+**Les deux ailes** (icône : ailes, même icône pour les six)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
@@ -182,7 +194,7 @@ _Revenir souvent, même un peu._
 | Diamant | **Aigle** ⏱ | Une leçon et une révision le même jour, 90 jours d'affilée |
 | Émeraude | **Albatros** 🔒 secret ⏱ | Une leçon et une révision le même jour, 180 jours d'affilée |
 
-**Jours d'étude** (icône : palmier, icône qui évolue d'un badge à l'autre, **seuils revus**)
+**Jours d'étude** (icône : palmier, icône qui évolue d'un badge à l'autre)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
@@ -287,7 +299,7 @@ _Se mesurer aux quiz du professeur._
 
 _Ce que la mémoire retient vraiment._
 
-**Mots solides** (icône : carte, même icône pour les six)
+**Mots solides** (icône : carte, même icône pour les six, **seuils revus**)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
@@ -296,40 +308,40 @@ _Ce que la mémoire retient vraiment._
 | Or | **Dictionnaire de poche** | 300 mots au niveau « solide » en révision |
 | Platine | **Mille mots** | 1 000 mots au niveau « solide » en révision |
 | Diamant | **Grand dictionnaire** | 2 000 mots au niveau « solide » en révision |
-| Émeraude | **Trésor des mots** 🔒 secret | 3 000 mots au niveau « solide » en révision |
+| Émeraude | **Trésor des mots** 🔒 secret | 2 500 mots au niveau « solide » en révision |
 
-**Grammaire solide** (icône : construction, icône qui évolue d'un badge à l'autre)
+**Grammaire solide** (icône : construction, icône qui évolue d'un badge à l'autre, **seuils revus**)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
 | Bronze | **Première pierre** | 10 points de grammaire au niveau « solide » |
 | Argent | **Fondations** | 50 points de grammaire au niveau « solide » |
 | Or | **Murs** | 150 points de grammaire au niveau « solide » |
-| Platine | **Maison** | 400 points de grammaire au niveau « solide » |
-| Diamant | **Palais** | 800 points de grammaire au niveau « solide » |
-| Émeraude | **Citadelle** 🔒 secret | 1 200 points de grammaire au niveau « solide » |
+| Platine | **Maison** | 300 points de grammaire au niveau « solide » |
+| Diamant | **Palais** | 600 points de grammaire au niveau « solide » |
+| Émeraude | **Citadelle** 🔒 secret | 900 points de grammaire au niveau « solide » |
 
-**Cartes révisées** (icône : paquet, même icône pour les six)
+**Cartes révisées** (icône : paquet, même icône pour les six, **seuils revus**)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
-| Bronze | **Premières cartes** | 50 cartes révisées au total |
-| Argent | **Bonne mémoire** | 500 cartes révisées au total |
-| Or | **Mémoire fidèle** | 2 000 cartes révisées au total |
-| Platine | **Mémoire solide** | 5 000 cartes révisées au total |
-| Diamant | **Mémoire d'éléphant** | 12 000 cartes révisées au total |
-| Émeraude | **Mémoire infinie** 🔒 secret | 30 000 cartes révisées au total |
+| Bronze | **Premières cartes** | 50 cartes révisées au total (mots et points de grammaire) |
+| Argent | **Bonne mémoire** | 500 cartes révisées au total (mots et points de grammaire) |
+| Or | **Mémoire fidèle** | 2 000 cartes révisées au total (mots et points de grammaire) |
+| Platine | **Mémoire solide** | 5 000 cartes révisées au total (mots et points de grammaire) |
+| Diamant | **Mémoire d'éléphant** | 10 000 cartes révisées au total (mots et points de grammaire) |
+| Émeraude | **Mémoire infinie** 🔒 secret | 20 000 cartes révisées au total (mots et points de grammaire) |
 
-**Sans faute** (icône : cible, même icône pour les six)
+**Sans faute** (icône : cible, même icône pour les six, **seuils revus**)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
 | Bronze | **Dans le mille** | Une première leçon terminée avec toutes les réponses justes du premier coup |
 | Argent | **Main sûre** | 10 leçons terminées avec toutes les réponses justes du premier coup |
-| Or | **Œil vif** | 50 leçons terminées avec toutes les réponses justes du premier coup |
-| Platine | **Tireur d'élite** | 150 leçons terminées avec toutes les réponses justes du premier coup |
-| Diamant | **Maître archer** | 400 leçons terminées avec toutes les réponses justes du premier coup |
-| Émeraude | **Sans faille** 🔒 secret | 800 leçons terminées avec toutes les réponses justes du premier coup |
+| Or | **Œil vif** | 30 leçons terminées avec toutes les réponses justes du premier coup |
+| Platine | **Tireur d'élite** | 80 leçons terminées avec toutes les réponses justes du premier coup |
+| Diamant | **Maître archer** | 200 leçons terminées avec toutes les réponses justes du premier coup |
+| Émeraude | **Sans faille** 🔒 secret | 400 leçons terminées avec toutes les réponses justes du premier coup |
 
 
 ### Premières fois
@@ -359,7 +371,7 @@ _Des exploits ponctuels, plus ou moins rares._
 | Bronze | **Encore une fois** | Refaire une leçon déjà réussie |
 | Argent | **Week-end studieux** ⏱ | Faire une leçon le samedi et le dimanche d'un même week-end |
 | Argent | **Révision parfaite** | Terminer les révisions de vocabulaire du jour sans aucune erreur (au moins 20 mots) |
-| Bronze | **Mission accomplie** ⏱ | Terminer les révisions de vocabulaire du jour |
+| Bronze | **Mission accomplie** | Terminer les révisions de vocabulaire du jour |
 | Argent | **Sur ta lancée** | 20 bonnes réponses d'affilée dans une séance *(compté à partir de la mise à jour)* |
 | Or | **Journée bien remplie** ⏱ | Terminer toutes les activités d'un chapitre le même jour |
 | Or | **Écoute parfaite** | Une compréhension orale avec toutes les réponses justes du premier coup |
@@ -471,7 +483,7 @@ _Inspirées d'autres systèmes de badges, adaptées à Loura : dis-moi lesquelle
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
-| Bronze | **Mission accomplie** ⏱ | Terminer pour la première fois les révisions de vocabulaire du jour |
+| Bronze | **Mission accomplie** | Terminer pour la première fois les révisions de vocabulaire du jour |
 | Argent | **Bonne habitude** ⏱ | Terminer 7 fois les révisions de vocabulaire du jour (pas forcément d'affilée) |
 | Or | **Routine** ⏱ | Terminer 30 fois les révisions de vocabulaire du jour (pas forcément d'affilée) |
 | Platine | **Discipline** ⏱ | Terminer 75 fois les révisions de vocabulaire du jour (pas forcément d'affilée) |
@@ -494,7 +506,7 @@ _Inspirées d'autres systèmes de badges, adaptées à Loura : dis-moi lesquelle
 | Or | **Six mois avec Loura** ⏱ | Faire une séance au moins six mois après sa toute première |
 | Or | **Sur le bout des doigts** | Une séance de révision où tous les mots sont écrits sans faute (au moins 10) *(compté à partir de la mise à jour)* |
 | Platine | **Tout en arabe** | Terminer un chapitre dont les consignes et les corrections sont en arabe (palier 7) |
-| Platine | **Douze mois** ⏱ | Étudier au moins un jour dans chacun des douze mois d'une même année |
+| Platine | **Douze mois** *(modifié)* ⏱ | Étudier au moins un jour par mois pendant douze mois d'affilée |
 | Platine | **Famille au complet** | Obtenir tous les badges visibles d'une famille, jusqu'au diamant |
 | Diamant | **Le matn par cœur** 🔒 secret | Les 46 passages du matn d'Al-Ajroumiya au niveau « solide » |
 
