@@ -594,6 +594,18 @@ d'avant la mise à jour est pris tel quel pour le rattrapage.
 
 ## 8. Dessin
 
+**Format (15 décembre)** : dans l'app, les badges sont **dessinés par le code** (Compose, `Canvas`) : la pièce
+(dégradés, anneaux, reflet) et l'icône, dont les tracés viennent de `tools/icones_badges.js` (converties en tracés
+Android comme les icônes des cours). C'est du vectoriel : net à toutes les tailles, en clair et en sombre, sans
+fichier image. Les fichiers SVG et HTML ne servent qu'aux maquettes. Pour le **partage**, la même pièce est
+dessinée une fois en image PNG (il faut une image pour WhatsApp, etc.).
+
+**Reflet animé (diamant et émeraude)** : toutes les 5 secondes, un trait de lumière traverse lentement la pièce
+(environ 1 seconde), puis un petit éclat scintille en haut à droite ; les autres niveaux restent immobiles.
+Compose : `rememberInfiniteTransition`, seule la couche du reflet est redessinée ; animation coupée quand le
+téléphone a « Supprimer les animations » (accessibilité) et pour les pièces hors écran ; image de partage fixe.
+Aperçu : `docs/maquettes/badges-reflet-anime.html`.
+
 **Icônes (14 décembre)** : 99 icônes pour les 134 badges et idées, dessinées par `tools/icones_badges.js` (boîte
 de 100, traits arrondis comme les icônes des cours ; planche : `node tools/icones_badges.js --planche
 CATALOGUE.json SORTIE.html`, captures dans `docs/maquettes/badges-icones/`). **Badge secret gagné** : un ruban
