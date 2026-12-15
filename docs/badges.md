@@ -129,6 +129,9 @@ faute). « Douze mois » : douze mois d'affilée au lieu de douze mois d'une mê
 émeraude (365 jours, choix de l'utilisateur). « Mission accomplie » (la première fois) n'a pas besoin de l'heure
 automatique.
 
+Huitième passage (15 décembre) : les oiseaux des « deux ailes » sont décalés d'un niveau vers le haut : Nid
+(bronze, nom provisoire), Oisillon, Hirondelle, Colombe, Faucon, Aigle (émeraude) ; « Albatros » disparaît.
+
 ### Comment les seuils sont calés
 
 Repère : une personne régulière, environ 25 minutes par jour. Au rythme de l'app (2 672 activités pour environ
@@ -183,16 +186,16 @@ _Revenir souvent, même un peu._
 | Diamant | **Fleuve** ⏱ | Au moins une révision chaque jour pendant 90 jours d'affilée |
 | Émeraude | **Océan** 🔒 secret ⏱ | Au moins une révision chaque jour pendant 180 jours d'affilée |
 
-**Les deux ailes** (icône : ailes, même icône pour les six)
+**Les deux ailes** (icône : ailes, même icône pour les six, **noms décalés**)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
-| Bronze | **Oisillon** ⏱ | Une leçon et une révision le même jour, 3 jours d'affilée |
-| Argent | **Hirondelle** ⏱ | Une leçon et une révision le même jour, 7 jours d'affilée |
-| Or | **Colombe** ⏱ | Une leçon et une révision le même jour, 15 jours d'affilée |
-| Platine | **Faucon** ⏱ | Une leçon et une révision le même jour, 45 jours d'affilée |
-| Diamant | **Aigle** ⏱ | Une leçon et une révision le même jour, 90 jours d'affilée |
-| Émeraude | **Albatros** 🔒 secret ⏱ | Une leçon et une révision le même jour, 180 jours d'affilée |
+| Bronze | **Nid** ⏱ | Une leçon et une révision le même jour, 3 jours d'affilée |
+| Argent | **Oisillon** ⏱ | Une leçon et une révision le même jour, 7 jours d'affilée |
+| Or | **Hirondelle** ⏱ | Une leçon et une révision le même jour, 15 jours d'affilée |
+| Platine | **Colombe** ⏱ | Une leçon et une révision le même jour, 45 jours d'affilée |
+| Diamant | **Faucon** ⏱ | Une leçon et une révision le même jour, 90 jours d'affilée |
+| Émeraude | **Aigle** 🔒 secret ⏱ | Une leçon et une révision le même jour, 180 jours d'affilée |
 
 **Jours d'étude** (icône : palmier, icône qui évolue d'un badge à l'autre)
 
@@ -299,7 +302,7 @@ _Se mesurer aux quiz du professeur._
 
 _Ce que la mémoire retient vraiment._
 
-**Mots solides** (icône : carte, même icône pour les six, **seuils revus**)
+**Mots solides** (icône : carte, même icône pour les six)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
@@ -310,7 +313,7 @@ _Ce que la mémoire retient vraiment._
 | Diamant | **Grand dictionnaire** | 2 000 mots au niveau « solide » en révision |
 | Émeraude | **Trésor des mots** 🔒 secret | 2 500 mots au niveau « solide » en révision |
 
-**Grammaire solide** (icône : construction, icône qui évolue d'un badge à l'autre, **seuils revus**)
+**Grammaire solide** (icône : construction, icône qui évolue d'un badge à l'autre)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
@@ -321,7 +324,7 @@ _Ce que la mémoire retient vraiment._
 | Diamant | **Palais** | 600 points de grammaire au niveau « solide » |
 | Émeraude | **Citadelle** 🔒 secret | 900 points de grammaire au niveau « solide » |
 
-**Cartes révisées** (icône : paquet, même icône pour les six, **seuils revus**)
+**Cartes révisées** (icône : paquet, même icône pour les six)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
@@ -332,7 +335,7 @@ _Ce que la mémoire retient vraiment._
 | Diamant | **Mémoire d'éléphant** | 10 000 cartes révisées au total (mots et points de grammaire) |
 | Émeraude | **Mémoire infinie** 🔒 secret | 20 000 cartes révisées au total (mots et points de grammaire) |
 
-**Sans faute** (icône : cible, même icône pour les six, **seuils revus**)
+**Sans faute** (icône : cible, même icône pour les six)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
@@ -506,7 +509,7 @@ _Inspirées d'autres systèmes de badges, adaptées à Loura : dis-moi lesquelle
 | Or | **Six mois avec Loura** ⏱ | Faire une séance au moins six mois après sa toute première |
 | Or | **Sur le bout des doigts** | Une séance de révision où tous les mots sont écrits sans faute (au moins 10) *(compté à partir de la mise à jour)* |
 | Platine | **Tout en arabe** | Terminer un chapitre dont les consignes et les corrections sont en arabe (palier 7) |
-| Platine | **Douze mois** *(modifié)* ⏱ | Étudier au moins un jour par mois pendant douze mois d'affilée |
+| Platine | **Douze mois** ⏱ | Étudier au moins un jour par mois pendant douze mois d'affilée |
 | Platine | **Famille au complet** | Obtenir tous les badges visibles d'une famille, jusqu'au diamant |
 | Diamant | **Le matn par cœur** 🔒 secret | Les 46 passages du matn d'Al-Ajroumiya au niveau « solide » |
 
