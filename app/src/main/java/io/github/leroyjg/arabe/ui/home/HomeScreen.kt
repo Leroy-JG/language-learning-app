@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.github.leroyjg.arabe.ui.home
 
 import androidx.compose.animation.AnimatedVisibility
@@ -39,14 +41,19 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -127,6 +134,8 @@ fun LearnScreen(onOpenActivity: (String) -> Unit) {
             val study = remember(studyDays) { studyTotals(studyDays) }
             var showStats by rememberSaveable { mutableStateOf(false) }
             var showReport by rememberSaveable { mutableStateOf(false) }
+            // Leçon dont la fenêtre de présentation est ouverte (null = aucune).
+            var sheetId by rememberSaveable { mutableStateOf<String?>(null) }
             // Le tome choisi à la main est retenu d'un lancement de l'app à l'autre.
             var chosenLevel by rememberSaveable { mutableStateOf(container.settings.current.chosenLevel) }
             val level = course.levels.firstOrNull { it.id == chosenLevel }
@@ -187,16 +196,123 @@ fun LearnScreen(onOpenActivity: (String) -> Unit) {
                             onToggle = {
                                 openIds = (if (chapter.id in open) open - chapter.id else open + chapter.id).joinToString(",")
                             },
-                            onOpenActivity = onOpenActivity,
+                            onOpenActivity = { sheetId = it },
                         )
                     }
                 }
+            }
+            val sheetActivity = sheetId?.let { course.activity(it) }
+            val sheetChapter = sheetActivity?.let { course.chapter(it.chapterId) }
+            if (sheetActivity != null && sheetChapter != null) {
+                LessonSheet(
+                    activity = sheetActivity,
+                    chapter = sheetChapter,
+                    completed = progress.isCompleted(sheetActivity),
+                    onStart = {
+                        sheetId = null
+                        onOpenActivity(sheetActivity.id)
+                    },
+                    onDismiss = { sheetId = null },
+                )
             }
             if (showStats && lessonStats != null && reviewStats != null) {
                 StatsDialog(lessonStats, reviewStats, study, onDismiss = { showStats = false })
             }
             if (showReport) {
                 ReportProblemDialog(screenId = null, onDismiss = { showReport = false })
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------- fenêtre de présentation d'une leçon
+
+/**
+ * Fenêtre qui s'ouvre au toucher d'une leçon : sa nature, sa durée, le chapitre auquel elle appartient
+ * (une phrase dit à quoi il sert) et le bouton « Commencer ».
+ */
+@Composable
+private fun LessonSheet(
+    activity: Activity,
+    chapter: Chapter,
+    completed: Boolean,
+    onStart: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val scheme = MaterialTheme.colorScheme
+    val typeColor = AppTheme.colors.forType(activity.file.type)
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = state, containerColor = scheme.surface) {
+        Column(Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, bottom = 28.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    Modifier.size(60.dp).clip(CircleShape).background(typeColor.copy(alpha = 0.16f)),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    val image = IconImages.of(activity.file.icon)
+                    if (image != null) {
+                        Image(painterResource(image), contentDescription = null, modifier = Modifier.size(38.dp))
+                    } else {
+                        Icon(activity.file.type.icon(), contentDescription = null, tint = typeColor, modifier = Modifier.size(30.dp))
+                    }
+                }
+                Spacer(Modifier.width(16.dp))
+                Column(Modifier.weight(1f)) {
+                    TypePill(activity.file.type)
+                    Spacer(Modifier.height(4.dp))
+                    RichText(
+                        activity.file.title,
+                        style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold, fontSize = 21.sp),
+                    )
+                }
+            }
+            Spacer(Modifier.height(14.dp))
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Box(Modifier.background(scheme.surfaceVariant, RoundedCornerShape(50)).padding(horizontal = 12.dp, vertical = 5.dp)) {
+                    Text(
+                        "\u23F1\u00A0" + durationText(TimeEstimate.minutes(activity)),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = scheme.onSurfaceVariant,
+                    )
+                }
+                if (completed) {
+                    Row(
+                        Modifier.background(scheme.primary, RoundedCornerShape(50)).padding(horizontal = 10.dp, vertical = 5.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(Icons.Filled.Check, contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(14.dp))
+                        Spacer(Modifier.width(4.dp))
+                        Text(
+                            stringResource(R.string.lesson_done_tag),
+                            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                            color = scheme.onPrimary,
+                        )
+                    }
+                }
+            }
+            Spacer(Modifier.height(18.dp))
+            HorizontalDivider(color = scheme.outlineVariant)
+            Spacer(Modifier.height(20.dp))
+            Text(
+                (chapter.file.label ?: stringResource(R.string.chapter_label, chapter.file.number)).uppercase(),
+                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold, letterSpacing = 1.4.sp),
+                color = scheme.primary,
+            )
+            Spacer(Modifier.height(6.dp))
+            RichText(
+                chapter.file.title.fr,
+                style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold, fontSize = 22.sp),
+            )
+            chapter.file.summary?.let { summary ->
+                Spacer(Modifier.height(10.dp))
+                Text(summary, style = MaterialTheme.typography.bodyLarge, color = scheme.onSurfaceVariant)
+            }
+            Spacer(Modifier.height(28.dp))
+            Button(onClick = onStart, modifier = Modifier.fillMaxWidth().height(54.dp), shape = RoundedCornerShape(27.dp)) {
+                Text(stringResource(R.string.lesson_start), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
+            }
+            TextButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.lesson_close))
             }
         }
     }

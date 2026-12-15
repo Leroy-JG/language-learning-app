@@ -39,6 +39,8 @@ data class ChapterFile(
     val title: BiText,
     /** Libellé affiché à la place de « Chapitre N » (ex. « Révision 1 ») ; le numéro n'est alors pas contrôlé. */
     val label: String? = null,
+    /** Une phrase qui dit à quoi sert le chapitre (fenêtre de présentation d'une leçon) ; obligatoire. */
+    val summary: String? = null,
     val description: String? = null,
     val source: String? = null,
     /** Palier d'immersion en arabe des consignes (0 à 4, 0 = tout en français) ; voir [Immersion]. */

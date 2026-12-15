@@ -10,8 +10,13 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
   l'app, avec la version, le téléphone et l'exercice en cours).
 - **Dernières nouveautés avant la bêta (12 décembre) :** nouveau logo (lām au bec doré) et police Baloo 2, icônes
   des cours, temps d'étude, conditions d'utilisation (`LICENSE.md`).
-- **Badges : en cours de planification avec l'utilisateur (14 décembre).** Décisions, catalogue de 127 badges et
-  questions ouvertes dans `docs/badges.md` ; maquettes dans `docs/maquettes/`. Rien n'est codé.
+- **Fenêtre de présentation d'une leçon (14 décembre) :** toucher une leçon dans Apprendre ouvre d'abord une fenêtre
+  (type, titre, durée, étiquette « Fait » si terminée, « Chapitre N », titre du chapitre, une phrase `summary`,
+  bouton « Commencer »). Les 190 phrases sont dans les `chapter.json` ; tout nouveau chapitre doit en avoir une
+  (le validateur l'exige). Réviser › « ouvrir la leçon » reste direct.
+- **Badges : planifiés avec l'utilisateur (14 et 15 décembre).** Décisions, catalogue de 127 badges et icônes dans
+  `docs/badges.md` ; bloc de révision du jour dans `docs/charge-revisions.md` ; maquettes dans `docs/maquettes/`.
+  Rien n'est codé ; ordre prévu : les révisions, puis les badges.
 - **Durée totale estimée des cours :** environ 207 h 36 (12 456 minutes, `TimeEstimate`, leçons et défis, hors
   révisions) : tome 1 34 h 36, tome 2 54 h 05, tome 3 30 h 39, tome 4 35 h 30, Morphologie 1 8 h 29,
   Al-Ajroumiya 34 h 15, Morphologie 2 10 h 02.

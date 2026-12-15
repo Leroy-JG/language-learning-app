@@ -90,7 +90,7 @@ Retirés le 14 décembre à la demande de l'utilisateur : « En lieu sûr » (sa
 l'émeraude au diamant.
 
 Deuxième passage (14 décembre) : **tous les badges de cours validé (examen final réussi) sont en platine** ;
-« Examen parfait » (20/20) passe en diamant et l'émeraude devient **« Perfection »** (20/20 aux sept examens
+« Examen parfait » (20/20) passe en diamant et l'émeraude devient **« Grand chelem »** (20/20 aux sept examens
 finaux, secret) ; « Presque parfait » (19/20) est retiré (plus de place entre 18/20 en platine et 20/20 en
 diamant) ; « La persévérance paie » passe en argent ; retirés aussi : « Retour aux sources » et, parmi les idées,
 « Mi-chemin » et « Deux ans avec Loura ».
@@ -107,8 +107,8 @@ l'examen final. ⏱ : badge protégé contre le changement d'heure (§ 6 bis).
 
 Cinquième passage (14 décembre) : **aucun nom à connotation religieuse ou mythologique**. « Flamme éternelle »
 devient « Phare » (icône : un phare), « Phénix » devient « Albatros », « Mille et une nuits » devient « Poète ». « Colombe »
-reste (un oiseau bien réel, choix de l'utilisateur) ; « La perfection » devient « Perfection » (nom provisoire,
-autres idées proposées : « Grand chelem », « Carton plein », « Parfait ! »).
+reste (un oiseau bien réel, choix de l'utilisateur) ; « La perfection » devient **« Grand chelem »** (choix de l'utilisateur
+le 15 décembre).
 
 ### Comment les seuils sont calés
 
@@ -273,7 +273,7 @@ _Se mesurer aux quiz du professeur._
 | Or | **Belle note** | Obtenir au moins 16/20 à un examen final |
 | Platine | **Mention très bien** | Obtenir au moins 18/20 à un examen final |
 | Diamant | **Examen parfait** 🔒 secret | Obtenir 20/20 à un examen final |
-| Émeraude | **Perfection** 🔒 secret | Obtenir 20/20 aux sept examens finaux |
+| Émeraude | **Grand chelem** 🔒 secret | Obtenir 20/20 aux sept examens finaux |
 
 
 ### Maîtrise

@@ -144,6 +144,16 @@ class Validator(
             ar("$w.title.ar", f.title.ar)
             fr("$w.title.fr", f.title.fr)
             f.label?.let { fr("$w.label", it) }
+            val summary = f.summary
+            if (summary.isNullOrBlank()) {
+                err(w, "résumé manquant (champ summary : une phrase)")
+            } else {
+                fr("$w.summary", summary)
+                if ('\n' in summary) err(w, "summary : une seule ligne")
+                if (summary.length > MAX_SUMMARY) err(w, "summary trop long (${summary.length} signes, ${MAX_SUMMARY} au plus)")
+                if ('{' in summary) err(w, "summary : français seul, sans balise arabe")
+                if (summary.startsWith("À écrire")) err(w, "summary : texte provisoire à remplacer")
+            }
             f.description?.let { fr("$w.description", it) }
             f.source?.let { fr("$w.source", it) }
             if (f.immersion !in Immersion.MIN..Immersion.MAX) {
@@ -841,6 +851,8 @@ class Validator(
         const val MAX_TABLE_ROWS = 4
         const val MAX_TABLE_WRITABLE = 12
         const val MAX_POINTS = 20
+        /** Longueur maximale du résumé d'un chapitre (une phrase). */
+        const val MAX_SUMMARY = 120
 
         /** Analyse d'une phrase : bornes (largeur d'un téléphone, durée d'un écran). */
         const val MAX_ANALYSIS_WORDS = 8

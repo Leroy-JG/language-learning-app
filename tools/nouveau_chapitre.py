@@ -52,7 +52,7 @@ chapitre = {
 }
 if label:
     chapitre["label"] = label
-chapitre.update({"description": "À écrire.", "source": source})
+chapitre.update({"summary": "À écrire : une seule phrase qui dit à quoi sert le chapitre (120 signes au plus).", "description": "À écrire.", "source": source})
 if immersion:
     chapitre["immersion"] = immersion
 chapitre["sections"] = [{"title": "À écrire", "activities": ["grammar-1", "vocab-1"]},
