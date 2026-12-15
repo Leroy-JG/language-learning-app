@@ -104,6 +104,9 @@ l'écoute de la même activité, placée avant. Les questions ratées reviennent
 
 ## 5. Les voix (Azure)
 
+Depuis le 15 décembre, les répliques des dialogues sont aussi enregistrées, avec 13 voix d'hommes et 8 de femmes, en
+Opus (WebM), avec une intonation montante sur les questions : voir `docs/dialogues.md`, qui complète ce paragraphe.
+
 Les lignes des écoutes entrent dans `Audio.needs` (comme celles des dialogues) : elles seront enregistrées avec
 le reste. Voix prévues : `m1`, `m2`, `m3`, `f1`, `f2` (`course.json`). Les deux voix `m3` et `f2` ont été
 ajoutées pour les écoutes à plusieurs personnes (`ar-QA-MoazNeural` et `ar-AE-FatimaNeural`, gardées après

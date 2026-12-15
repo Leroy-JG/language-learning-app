@@ -55,9 +55,9 @@ private fun validate(content: File): Int {
     if (files.isNotEmpty()) {
         val expected = courses.flatMap { dir ->
             val course = ContentLoader(FileContentSource(content)).load(dir).course ?: return@flatMap emptyList()
-            Audio.recorded(course).map { Audio.path(course, it).removePrefix("${Audio.DIR}/") }
+            Audio.recorded(course).map { Audio.stem(Audio.path(course, it).removePrefix("${Audio.DIR}/")) }
         }.toSet()
-        val extra = files.filterNot { it in expected }.sorted()
+        val extra = files.filterNot { Audio.stem(it) in expected }.sorted()
         if (extra.isNotEmpty()) println("  AVERTISSEMENT ${extra.size} audio(s) qui ne servent plus (tools/generate_audio.py --nettoyer), ex. ${extra.take(3)}")
     }
     return if (failed) 1 else 0

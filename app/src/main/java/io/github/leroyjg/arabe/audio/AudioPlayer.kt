@@ -25,7 +25,7 @@ sealed interface Sound {
 }
 
 /**
- * Joue les audios du cours : le MP3 généré s'il est dans l'APK (assets/audio), sinon la synthèse
+ * Joue les audios du cours : le fichier généré s'il est dans l'APK (assets/audio, Opus ou MP3), sinon la synthèse
  * vocale arabe du téléphone en dernier recours.
  */
 class AudioPlayer(context: Context, private val settings: SettingsRepository) {
@@ -122,7 +122,8 @@ class AudioPlayer(context: Context, private val settings: SettingsRepository) {
             ) to sound.text
         }
         val rate = settings.current.speechRate
-        if (path.removePrefix("${Audio.DIR}/") in bundled && playAsset(path, rate, done)) return
+        // Le fichier existe en Opus (WebM) ou en MP3 : le premier présent qui se lit.
+        if (Audio.variants(path).any { it.removePrefix("${Audio.DIR}/") in bundled && playAsset(it, rate, done) }) return
         speech.speak(text, rate, done)
     }
 

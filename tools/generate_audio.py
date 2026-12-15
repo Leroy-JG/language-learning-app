@@ -2,15 +2,19 @@
 """Génère les audios du cours avec Azure Speech (voix neuronales), décision de l'utilisateur : « option A ».
 
 Ce qui est enregistré : le mot (ou la phrase) de chaque élément, les lignes et les mots nouveaux des
-compréhensions orales, et la phrase des dictées sans élément (`Audio.recorded` dans core). Tout le reste est lu
-par la voix du téléphone.
+compréhensions orales, les répliques des dialogues, et la phrase des dictées sans élément (`Audio.recorded` dans
+core). Tout le reste est lu par la voix du téléphone.
+
+Format (15 décembre) : les nouveaux fichiers sont en Opus dans un conteneur WebM (`.webm`), deux fois plus légers
+que les anciens MP3, que l'app lit encore ; --remplacer-mp3 les régénère en WebM. Les questions (« ؟ ») reçoivent
+une intonation montante (CONTOUR_QUESTION). Voir docs/dialogues.md.
 
 Étapes :
   1. ./gradlew -p core audioManifest            écrit core/build/audio-manifest.json (fichier, voix, vitesse, texte)
   2. python3 tools/generate_audio.py --region francecentral
-       génère les MP3 manquants dans app/src/main/assets/audio/ (déjà présents : sautés ; on peut relancer)
-  3. python3 tools/generate_audio.py --verifier  contrôle chaque fichier (MP3 lisible, durée plausible)
-  4. python3 tools/generate_audio.py --nettoyer  supprime les MP3 qui ne servent plus (mot corrigé ou retiré)
+       génère les audios manquants dans app/src/main/assets/audio/ (déjà présents : sautés ; on peut relancer)
+  3. python3 tools/generate_audio.py --verifier  contrôle chaque fichier (lisible, durée plausible)
+  4. python3 tools/generate_audio.py --nettoyer  supprime les audios qui ne servent plus (mot corrigé ou retiré, MP3 remplacé)
   5. python3 tools/generate_audio.py --region francecentral --reconnaitre rapport.tsv
        fait « réécouter » chaque MP3 par la reconnaissance vocale d'Azure et liste ceux dont le texte reconnu
        s'écarte du texte attendu (lettres seulement : la reconnaissance n'écrit pas les voyelles) ; à vérifier
@@ -29,10 +33,13 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from xml.sax.saxutils import escape
+
+import re
 
 import requests
 
@@ -48,6 +55,35 @@ FILTRE = (
 )
 
 
+# Format des nouveaux fichiers (15 décembre) : Opus dans un conteneur WebM, lu par Android depuis la version 5, deux
+# fois plus léger que le MP3 pour une voix. Les anciens MP3 restent lus tant qu'ils ne sont pas remplacés
+# (--remplacer-mp3). Le nom du fichier (empreinte) ne dépend pas du format : seule l'extension change.
+EXTENSIONS = ("webm", "mp3")
+
+
+def en_opus(wav: bytes) -> bytes:
+    # Écrit dans un vrai fichier, pas dans un flux : le conteneur WebM y reçoit sa durée et son index, que les
+    # lecteurs d'Android attendent.
+    with tempfile.TemporaryDirectory() as dossier:
+        sortie = Path(dossier) / "a.webm"
+        subprocess.run(
+            ["ffmpeg", "-v", "error", "-f", "wav", "-i", "-", "-af", FILTRE, "-ac", "1", "-ar", "24000",
+             "-codec:a", "libopus", "-b:a", "24k", "-application", "audio", str(sortie)],
+            input=wav, capture_output=True, check=True,
+        )
+        return sortie.read_bytes()
+
+
+def fichier(e: dict) -> Path | None:
+    """Le fichier de l'audio, dans le premier format présent, ou None."""
+    base = SORTIE / e["file"].split("/", 1)[1]
+    for ext in EXTENSIONS:
+        f = base.with_suffix("." + ext)
+        if f.is_file():
+            return f
+    return None
+
+
 def en_mp3(wav: bytes) -> bytes:
     return subprocess.run(
         ["ffmpeg", "-v", "error", "-f", "wav", "-i", "-", "-af", FILTRE,
@@ -56,17 +92,34 @@ def en_mp3(wav: bytes) -> bytes:
     ).stdout
 
 
+# Intonation des questions (choix de l'utilisateur, version « B » des essais du 15 décembre) : la voix monte un peu
+# sur la fin de chaque phrase terminée par « ؟ » (mesuré : environ +15 % de hauteur sur la dernière syllabe).
+CONTOUR_QUESTION = "(60%,+0%)(100%,+20%)"
+
+
+def prosodie(texte: str, vitesse: str) -> str:
+    if "؟" not in texte:
+        return f'<prosody rate="{vitesse}">{escape(texte)}</prosody>'
+    # Une réplique peut contenir plusieurs phrases : seules les questions reçoivent la montée finale.
+    morceaux = [m for m in re.findall(r"[^.!؟]+[.!؟]*", texte) if m.strip()]
+    return "".join(
+        f'<prosody rate="{vitesse}" contour="{CONTOUR_QUESTION}">{escape(m)}</prosody>' if "؟" in m
+        else f'<prosody rate="{vitesse}">{escape(m)}</prosody>'
+        for m in morceaux
+    )
+
+
 def ssml(entree: dict) -> str:
     voix = entree["voice"]
     langue = "-".join(voix.split("-")[:2])  # ar-SA-HamedNeural → ar-SA
     return (
         f'<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" '
         f'xmlns:mstts="https://www.w3.org/2001/mstts" xml:lang="{langue}"><voice name="{voix}">'
-        f'<prosody rate="{entree["rate"]}">{escape(entree["text"])}</prosody></voice></speak>'
+        f'{prosodie(entree["text"], entree["rate"])}</voice></speak>'
     )
 
 
-def synthese(session: requests.Session, url: str, cle: str, entree: dict) -> bytes:
+def synthese(session: requests.Session, url: str, cle: str, entree: dict, format_: str = "mp3") -> bytes:
     """Une requête, avec reprises : 429 (trop de requêtes, fréquent avec l'offre gratuite) et erreurs passagères."""
     attente = 5.0
     for essai in range(12):
@@ -88,7 +141,7 @@ def synthese(session: requests.Session, url: str, cle: str, entree: dict) -> byt
             attente = min(attente * 2, 120)
             continue
         if r.status_code == 200 and r.content:
-            return en_mp3(r.content)
+            return en_opus(r.content) if format_ == "webm" else en_mp3(r.content)
         if r.status_code in (429, 500, 502, 503, 504):
             pause = float(r.headers.get("Retry-After") or attente)
             time.sleep(pause)
@@ -117,9 +170,9 @@ def verifier(manifeste: list[dict]) -> int:
     """MP3 lisible, et durée plausible pour le nombre de lettres (ni coupé, ni rallongé)."""
     problemes = 0
     for e in manifeste:
-        f = SORTIE / e["file"].split("/", 1)[1]
-        if not f.is_file():
-            print(f"MANQUANT {f.name} « {e['text']} »")
+        f = fichier(e)
+        if f is None:
+            print(f"MANQUANT {e['file']} « {e['text']} »")
             problemes += 1
             continue
         d = duree(f)
@@ -175,7 +228,7 @@ def reconnaitre(manifeste: list[dict], region: str, cle: str, rapport: Path, par
     session = requests.Session()
 
     def un(e: dict):
-        f = SORTIE / e["file"].split("/", 1)[1]
+        f = fichier(e)
         entendu = reconnaissance(session, region, cle, f)
         attendu = normaliser(e["text"])
         recu = normaliser(entendu)
@@ -199,8 +252,11 @@ def reconnaitre(manifeste: list[dict], region: str, cle: str, rapport: Path, par
 
 
 def nettoyer(manifeste: list[dict]) -> None:
-    attendus = {e["file"].split("/", 1)[1] for e in manifeste}
-    retires = [f for f in SORTIE.glob("*.mp3") if f.name not in attendus]
+    attendus = {Path(e["file"]).stem for e in manifeste}
+    presents = {f.stem for f in SORTIE.glob("*.webm")}
+    # Inutiles : ceux qui ne sont plus attendus, et les MP3 déjà remplacés par un WebM.
+    retires = [f for ext in EXTENSIONS for f in SORTIE.glob("*." + ext)
+               if f.stem not in attendus or (ext == "mp3" and f.stem in presents)]
     for f in retires:
         f.unlink()
     print(f"{len(retires)} audio(s) inutiles supprimés.")
@@ -216,6 +272,8 @@ def main() -> int:
     p.add_argument("--paralleles", type=int, default=4)
     p.add_argument("--verifier", action="store_true")
     p.add_argument("--nettoyer", action="store_true")
+    p.add_argument("--remplacer-mp3", action="store_true",
+                   help="régénérer aussi les audios qui n'existent qu'en MP3 (au format WebM ; puis --nettoyer)")
     p.add_argument("--reconnaitre", type=Path, metavar="RAPPORT.tsv")
     p.add_argument("--seulement", type=Path, metavar="RAPPORT.tsv",
                    help="avec --reconnaitre : ne réécouter que les audios de ce rapport dont la ressemblance est < 0,8")
@@ -251,15 +309,16 @@ def main() -> int:
         return 0
 
     SORTIE.mkdir(parents=True, exist_ok=True)
-    a_faire = [e for e in manifeste if not (SORTIE / e["file"].split("/", 1)[1]).is_file()]
+    a_faire = [e for e in manifeste
+               if fichier(e) is None or (args.remplacer_mp3 and fichier(e).suffix == ".mp3")]
     if args.limite:
         a_faire = a_faire[: args.limite]
     print(f"{len(manifeste)} audios attendus, {len(a_faire)} à générer.")
 
     def un(e: dict) -> str:
-        cible = SORTIE / e["file"].split("/", 1)[1]
+        cible = (SORTIE / e["file"].split("/", 1)[1]).with_suffix(".webm")
         temporaire = cible.with_suffix(".part")
-        temporaire.write_bytes(synthese(session, url, cle, e))
+        temporaire.write_bytes(synthese(session, url, cle, e, "webm"))
         temporaire.rename(cible)  # jamais de fichier à moitié écrit sous le nom final
         return cible.name
 
