@@ -280,3 +280,42 @@ main{max-width:1100px;margin:0 auto;padding:4px 14px 30px}h2{color:#0B7A4B;margi
   const manquent = [...new Set(cat.map(b => b.icone))].filter(k => !ICONES[k]);
   console.log('icônes manquantes :', manquent);
 }
+
+// ---------- Export pour l'app : app/src/main/assets/badges/icones.json ----------
+// Chaque élément : tracé SVG `d`, matrice [a, b, c, d, e, f] (transformations et centrage déjà appliqués, boîte
+// de 100), `w` épaisseur du trait (0 : forme pleine), `trou` (dessiné couleur du métal), `pair` (règle pair-impair).
+function matrice(t) {
+  const mul = (m, n) => [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3],
+    m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]];
+  let m = [1, 0, 0, 1, 0, 0];
+  for (const [, op, args] of (t || '').matchAll(/(translate|scale|rotate)\(([^)]*)\)/g)) {
+    const v = args.trim().split(/[\s,]+/).filter(Boolean).map(Number);
+    if (op === 'translate') m = mul(m, [1, 0, 0, 1, v[0], v[1] || 0]);
+    else if (op === 'scale') m = mul(m, [v[0], 0, 0, v.length > 1 ? v[1] : v[0], 0, 0]);
+    else {
+      const a = v[0] * Math.PI / 180, cx = v[1] || 0, cy = v[2] || 0, c = Math.cos(a), s = Math.sin(a);
+      m = mul(m, [1, 0, 0, 1, cx, cy]); m = mul(m, [c, s, -s, c, 0, 0]); m = mul(m, [1, 0, 0, 1, -cx, -cy]);
+    }
+  }
+  return m;
+}
+if (require.main === module && process.argv[2] === '--app') {
+  const cat = JSON.parse(fs.readFileSync(__dirname + '/../app/src/main/assets/badges/catalogue.json', 'utf8')).badges;
+  const noms = [...new Set(cat.map(b => b.icone))];
+  const manquent = noms.filter(n => !ICONES[n]);
+  if (manquent.length) throw new Error('icônes manquantes : ' + manquent);
+  const sortie = {};
+  for (const nom of noms) {
+    const [dx, dy] = CENTRAGE[nom] || [0, 0];
+    sortie[nom] = ICONES[nom].map(e => {
+      const m = matrice(`translate(${dx} ${dy}) ${e.t || ''}`).map(v => Math.round(v * 10000) / 10000);
+      const o = { d: e.d, m };
+      if (e.w) o.w = e.w;
+      if (e.fill === 'trou') o.trou = true;
+      if (e.rule === 'evenodd') o.pair = true;
+      return o;
+    });
+  }
+  fs.writeFileSync(__dirname + '/../app/src/main/assets/badges/icones.json', JSON.stringify(sortie) + '\n');
+  console.log(noms.length + ' icônes écrites');
+}
