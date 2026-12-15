@@ -561,12 +561,15 @@ fun DialogueContent(screen: DialogueScreen, playback: Playback, @StringRes playA
             }) {
                 Text(stringResource(if (playing != null) R.string.dialogue_stop else playAllLabel))
             }
-            Spacer(Modifier.weight(1f))
-            Text(stringResource(R.string.dialogue_translation), style = MaterialTheme.typography.labelLarge)
-            Spacer(Modifier.width(8.dp))
-            Switch(checked = translation, onCheckedChange = { translation = it }, colors = appSwitchColors())
+            // À partir du tome 2, plus de traduction entière : on comprend par les mots cliquables (docs/dialogues.md).
+            if (screen.translation) {
+                Spacer(Modifier.weight(1f))
+                Text(stringResource(R.string.dialogue_translation), style = MaterialTheme.typography.labelLarge)
+                Spacer(Modifier.width(8.dp))
+                Switch(checked = translation, onCheckedChange = { translation = it }, colors = appSwitchColors())
+            }
         }
-        DialogueLines(screen, playback, playing, translation) { playing = it }
+        DialogueLines(screen, playback, playing, translation && screen.translation) { playing = it }
     }
 }
 
@@ -599,7 +602,7 @@ private fun DialogueLines(
                     .padding(horizontal = 14.dp, vertical = 8.dp),
             ) {
                 Text(screen.speakers[line.speaker]?.name ?: line.speaker, color = color, style = MaterialTheme.typography.labelLarge)
-                ArabicText(line.ar, size = 26.sp, textAlign = TextAlign.End, modifier = Modifier.fillMaxWidth())
+                DialogueLineText(line, screen.speakers[line.speaker]?.voice, playback)
                 if (showTranslation) RichText(line.fr, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }

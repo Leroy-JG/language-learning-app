@@ -769,6 +769,27 @@ class Validator(
                 if (line.speaker !in screen.speakers) err("$w.lines[$i]", "locuteur inconnu : ${line.speaker}")
                 ar("$w.lines[$i].ar", line.ar)
                 fr("$w.lines[$i].fr", line.fr)
+                checkGlosses("$w.lines[$i]", line)
+            }
+        }
+
+        /** Les mots cliquables d'une réplique (docs/dialogues.md § 5). */
+        fun checkGlosses(w: String, line: DialogueLine) {
+            if (line.glosses.isEmpty()) return
+            val words = line.words
+            if (words.any { it.isEmpty() }) err(w, "espace double ou en bord de réplique : les mots cliquables seraient décalés")
+            line.glosses.groupBy { it.w }.filterValues { it.size > 1 }.keys.forEach { err(w, "mot n° $it annoté deux fois") }
+            line.glosses.forEach { g ->
+                val gw = "$w.glosses[${g.w}]"
+                val word = words.getOrNull(g.w)
+                if (word == null) {
+                    err(gw, "pas de mot n° ${g.w} (la réplique a ${words.size} mots)")
+                } else if (GlossTag.spoken(word).isEmpty()) {
+                    err(gw, "le mot n° ${g.w} n'est que de la ponctuation")
+                }
+                fr("$gw.fr", g.fr)
+                GlossTag.problems(g.tags).forEach { err(gw, "analyse « ${g.tags} » : $it") }
+                g.note?.let { fr("$gw.note", it) }
             }
         }
 

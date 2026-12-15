@@ -8,38 +8,59 @@
       "id": "medine-t2.l02.dialogue-1#1",
       "type": "dialogue",
       "title": "Hishām et Bilāl : les présentations",
+      "translation": false,
       "intro": "Hishām, un nouvel ingénieur, rencontre Bilāl, son camarade. Ils se saluent, se présentent, puis Bilāl l'interroge sur ses parents.",
       "speakers": { "B": { "name": "Bilāl", "voice": "m4" }, "H": { "name": "Hishām", "voice": "m11" } },
       "lines": [
-        {
-          "speaker": "H",
-          "ar": "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ.",
-          "fr": "La paix soit sur vous, ainsi que la miséricorde d'Allah et ses bénédictions."
-        },
-        {
-          "speaker": "B",
-          "ar": "وَعَلَيْكُمُ السَّلَامُ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ. كَيْفَ حَالُكَ يَا أَخِي؟ مَنِ الْأَخُ؟",
-          "fr": "Et sur vous la paix, ainsi que la miséricorde d'Allah et ses bénédictions. Comment vas-tu, mon frère ? Qui est ce frère ?"
-        },
-        {
-          "speaker": "H",
-          "ar": "أَنَا مُهَنْدِسٌ جَدِيدٌ. اِسْمِي هِشَامٌ. أَنَا مِنَ الْوِلَايَاتِ الْمُتَّحِدَةِ.",
-          "fr": "Je suis un nouvel ingénieur. Je m'appelle Hishām. Je viens des États-Unis."
-        },
-        {
-          "speaker": "B",
-          "ar": "أَهْلًا وَسَهْلًا وَمَرْحَبًا بِكَ يَا أَخِي. أَنَا مَسْرُورٌ بِلِقَائِكَ. أَنَا زَمِيلُكَ. اِسْمِي بِلَالُ بْنُ حَامِدٍ. أَمِنْ وَاشِنْطُنَ أَنْتَ يَا هِشَامُ؟",
-          "fr": "Sois le bienvenu, mon frère ! Je suis ravi de te rencontrer. Je suis ton camarade. Je m'appelle Bilāl ibn Ḥāmid. Es-tu de Washington, Hishām ?"
-        },
-        {
-          "speaker": "H",
-          "ar": "لَا، أَنَا لَسْتُ مِنْ وَاشِنْطُنَ. إِنِّي مِنْ نِيُويُورْكَ.",
-          "fr": "Non, je ne suis pas de Washington. Je suis de New York."
-        },
-        { "speaker": "B", "ar": "أَمُسْلِمٌ أَبُوكَ يَا هِشَامُ؟", "fr": "Ton père est-il musulman, Hishām ?" },
-        { "speaker": "H", "ar": "لَا، هُوَ لَيْسَ بِمُسْلِمٍ.", "fr": "Non, il n'est pas musulman." },
-        { "speaker": "B", "ar": "وَأُمُّكَ، أَمُسْلِمَةٌ هِيَ؟", "fr": "Et ta mère, est-elle musulmane ?" },
-        { "speaker": "H", "ar": "لَا، هِيَ لَيْسَتْ بِمُسْلِمَةٍ.", "fr": "Non, elle n'est pas musulmane." }
+        { "speaker": "H", "ar": "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ.", "fr": "La paix soit sur vous, ainsi que la miséricorde d'Allah et ses bénédictions.", "glosses": [
+          { "w": 1, "fr": "sur vous", "tags": "prep", "note": "{ar|عَلَى} « sur » + {ar|كُمْ} « vous »" },
+          { "w": 2, "fr": "et la miséricorde", "tags": "n f nom", "note": "{ar|وَ} « et » + {ar|رَحْمَةُ}, annexé à {ar|اللَّهِ}" },
+          { "w": 4, "fr": "et ses bénédictions", "tags": "n f pl nom", "note": "pluriel de {ar|بَرَكَةٌ}, avec {ar|هُ} « ses » (à lui)" }
+        ] },
+        { "speaker": "B", "ar": "وَعَلَيْكُمُ السَّلَامُ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ. كَيْفَ حَالُكَ يَا أَخِي؟ مَنِ الْأَخُ؟", "fr": "Et sur vous la paix, ainsi que la miséricorde d'Allah et ses bénédictions. Comment vas-tu, mon frère ? Qui est ce frère ?", "glosses": [
+          { "w": 0, "fr": "et sur vous", "tags": "prep", "note": "{ar|عَلَيْكُمْ} : le {ar|مُ} prend une damma pour se lier à {ar|السَّلَامُ}" },
+          { "w": 2, "fr": "et la miséricorde", "tags": "n f nom", "note": "{ar|وَ} « et » + {ar|رَحْمَةُ}, annexé à {ar|اللَّهِ}" },
+          { "w": 4, "fr": "et ses bénédictions", "tags": "n f pl nom", "note": "pluriel de {ar|بَرَكَةٌ}, avec {ar|هُ} « ses » (à lui)" },
+          { "w": 6, "fr": "ton état", "tags": "n m nom", "note": "{ar|حَالٌ} + {ar|كَ} « ton »" },
+          { "w": 8, "fr": "mon frère", "tags": "n m", "note": "{ar|أَخٌ} + {ar|ي} « mon »" },
+          { "w": 9, "fr": "qui", "tags": "interr inv", "note": "{ar|مَنْ} prend une kasra pour se lier à l'article" }
+        ] },
+        { "speaker": "H", "ar": "أَنَا مُهَنْدِسٌ جَدِيدٌ. اِسْمِي هِشَامٌ. أَنَا مِنَ الْوِلَايَاتِ الْمُتَّحِدَةِ.", "fr": "Je suis un nouvel ingénieur. Je m'appelle Hishām. Je viens des États-Unis.", "glosses": [
+          { "w": 3, "fr": "mon nom", "tags": "n m nom", "note": "{ar|اِسْمٌ} + {ar|ي} « mon »" },
+          { "w": 7, "fr": "les États", "tags": "n f pl gen", "note": "pluriel de {ar|وِلَايَةٌ} « un État » ; {ar|الْوِلَايَاتُ الْمُتَّحِدَةُ} « les États-Unis »" },
+          { "w": 8, "fr": "unis", "tags": "adj gen", "note": "adjectif de {ar|الْوِلَايَاتِ}, au génitif comme lui" }
+        ] },
+        { "speaker": "B", "ar": "أَهْلًا وَسَهْلًا وَمَرْحَبًا بِكَ يَا أَخِي. أَنَا مَسْرُورٌ بِلِقَائِكَ. أَنَا زَمِيلُكَ. اِسْمِي بِلَالُ بْنُ حَامِدٍ. أَمِنْ وَاشِنْطُنَ أَنْتَ يَا هِشَامُ؟", "fr": "Sois le bienvenu, mon frère ! Je suis ravi de te rencontrer. Je suis ton camarade. Je m'appelle Bilāl ibn Ḥāmid. Es-tu de Washington, Hishām ?", "glosses": [
+          { "w": 0, "fr": "bienvenue", "tags": "expr", "note": "{ar|أَهْلًا وَسَهْلًا} : formule d'accueil" },
+          { "w": 2, "fr": "et bienvenue", "tags": "expr", "note": "{ar|مَرْحَبًا بِكَ} « bienvenue à toi »" },
+          { "w": 7, "fr": "ravi", "tags": "adj nom" },
+          { "w": 8, "fr": "de te rencontrer", "tags": "n m gen", "note": "{ar|بِ} + {ar|لِقَاءِ} « la rencontre » + {ar|كَ} « toi » : « de ta rencontre »" },
+          { "w": 10, "fr": "ton camarade", "tags": "n m nom", "note": "{ar|زَمِيلٌ} + {ar|كَ} « ton »" },
+          { "w": 13, "fr": "fils de", "tags": "n m nom", "note": "{ar|اِبْنٌ} « fils » : entre un prénom et celui du père, il s'écrit sans alif" },
+          { "w": 15, "fr": "est-ce de", "tags": "prep", "note": "{ar|أَ} (la question) + {ar|مِنْ} « de »" },
+          { "w": 16, "fr": "Washington", "tags": "npr gen", "note": "au génitif après {ar|مِنْ}, avec une fatha : ce nom ne prend jamais de kasra ni de tanwin" }
+        ] },
+        { "speaker": "H", "ar": "لَا، أَنَا لَسْتُ مِنْ وَاشِنْطُنَ. إِنِّي مِنْ نِيُويُورْكَ.", "fr": "Non, je ne suis pas de Washington. Je suis de New York.", "glosses": [
+          { "w": 2, "fr": "je ne suis pas", "tags": "v passe 1 sg", "note": "{ar|لَيْسَ} avec « je » : il se conjugue comme un verbe au passé, mais il nie le présent" },
+          { "w": 5, "fr": "je suis", "tags": "part", "note": "{ar|إِنَّ} + {ar|ي} « je »" },
+          { "w": 7, "fr": "New York", "tags": "npr gen", "note": "au génitif après {ar|مِنْ}, avec une fatha : ce nom ne prend jamais de kasra ni de tanwin" }
+        ] },
+        { "speaker": "B", "ar": "أَمُسْلِمٌ أَبُوكَ يَا هِشَامُ؟", "fr": "Ton père est-il musulman, Hishām ?", "glosses": [
+          { "w": 0, "fr": "musulman", "tags": "n m nom", "note": "{ar|أَ} (la question) + {ar|مُسْلِمٌ}, placé avant le sujet" },
+          { "w": 1, "fr": "ton père", "tags": "n m nom", "note": "{ar|أَبٌ} + {ar|كَ} « ton » : devant un pronom, il prend un {ar|و} au nominatif" }
+        ] },
+        { "speaker": "H", "ar": "لَا، هُوَ لَيْسَ بِمُسْلِمٍ.", "fr": "Non, il n'est pas musulman.", "glosses": [
+          { "w": 2, "fr": "n'est pas", "tags": "v passe 3 m sg", "note": "il nie la phrase nominale" },
+          { "w": 3, "fr": "musulman", "tags": "n m gen", "note": "après {ar|لَيْسَ}, le prédicat peut prendre {ar|بِ} : il est alors au génitif" }
+        ] },
+        { "speaker": "B", "ar": "وَأُمُّكَ، أَمُسْلِمَةٌ هِيَ؟", "fr": "Et ta mère, est-elle musulmane ?", "glosses": [
+          { "w": 0, "fr": "et ta mère", "tags": "n f nom", "note": "{ar|وَ} « et » + {ar|أُمٌّ} + {ar|كَ} « ta »" },
+          { "w": 1, "fr": "musulmane", "tags": "n f nom", "note": "{ar|أَ} (la question) + {ar|مُسْلِمَةٌ}, placé avant le sujet" }
+        ] },
+        { "speaker": "H", "ar": "لَا، هِيَ لَيْسَتْ بِمُسْلِمَةٍ.", "fr": "Non, elle n'est pas musulmane.", "glosses": [
+          { "w": 2, "fr": "n'est pas", "tags": "v passe 3 f sg", "note": "{ar|لَيْسَ} au féminin" },
+          { "w": 3, "fr": "musulmane", "tags": "n f gen", "note": "après {ar|لَيْسَ}, le prédicat peut prendre {ar|بِ} : il est alors au génitif" }
+        ] }
       ]
     },
     {

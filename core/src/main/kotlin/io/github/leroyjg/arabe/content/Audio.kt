@@ -72,7 +72,12 @@ object Audio {
             is TranscriptScreen -> screen.glossary.forEach { out += AudioNeed(ArabicScript.nfc(it.ar), default) }
             // Répliques des dialogues, chacune avec la voix de son personnage (ajouté le 15 décembre).
             is DialogueScreen -> screen.lines.forEach { line ->
-                out += AudioNeed(ArabicScript.nfc(line.ar), screen.speakers[line.speaker]?.voice ?: default)
+                val voice = screen.speakers[line.speaker]?.voice ?: default
+                out += AudioNeed(ArabicScript.nfc(line.ar), voice)
+                // Les mots cliquables, prononcés seuls, dans la voix du personnage.
+                line.glosses.forEach { g ->
+                    line.words.getOrNull(g.w)?.let { out += AudioNeed(ArabicScript.nfc(GlossTag.spoken(it)), voice) }
+                }
             }
             // Dictée sans élément : on n'a que la voix pour répondre (ajouté le 11 décembre).
             is TypingScreen -> if (screen.ask == TypingAsk.AUDIO && screen.item == null) {
@@ -133,7 +138,11 @@ object Audio {
                 add(screen.prompt.ar)
                 screen.choices.forEach { add(it.ar) }
             }
-            is DialogueScreen -> screen.lines.forEach { line -> add(line.ar, screen.speakers[line.speaker]?.voice) }
+            is DialogueScreen -> screen.lines.forEach { line ->
+                val voice = screen.speakers[line.speaker]?.voice
+                add(line.ar, voice)
+                line.glosses.forEach { g -> line.words.getOrNull(g.w)?.let { add(GlossTag.spoken(it), voice) } }
+            }
             is ListeningScreen -> screen.lines.forEach { line -> add(line.ar, screen.speakers[line.speaker]?.voice) }
             is TranscriptScreen -> screen.glossary.forEach { add(it.ar) }
             is SortScreen -> screen.cards.forEach { add(it.ar) }
