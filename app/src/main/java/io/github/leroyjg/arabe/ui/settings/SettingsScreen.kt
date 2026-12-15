@@ -369,6 +369,7 @@ fun SettingsScreen() {
                     pendingImport = null
                     scope.launch {
                         val ok = withContext(Dispatchers.IO) { runCatching { container.backup.restore(file) }.isSuccess }
+                        container.badges.evaluate()
                         snackbar.showSnackbar(if (ok) msgImported else msgImportFailed)
                     }
                 }) { Text(stringResource(R.string.settings_import_confirm)) }
@@ -389,6 +390,7 @@ fun SettingsScreen() {
                     confirmReset = false
                     scope.launch {
                         withContext(Dispatchers.IO) { container.backup.reset() }
+                        container.badges.evaluate()
                         snackbar.showSnackbar(msgReset)
                     }
                 }) { Text(stringResource(R.string.settings_reset_confirm), color = AppTheme.colors.wrong) }

@@ -49,6 +49,7 @@ fun MainScreen(
     onOpenActivity: (String) -> Unit,
     onStartVocabulary: (String?) -> Unit,
     onStartGrammar: (String?) -> Unit,
+    onOpenBadges: () -> Unit,
 ) {
     var tab by rememberSaveable { mutableIntStateOf(Tab.LEARN.ordinal) }
     // Chaque onglet garde son état (défilement, sections ouvertes) quand on passe à un autre.
@@ -59,11 +60,17 @@ fun MainScreen(
     val container = LocalAppContainer.current
     val content by container.content.state.collectAsStateWithLifecycle()
     LaunchedEffect(content) {
-        (content as? ContentState.Ready)?.let { container.review.backfill(it.course, container.progress.dao) }
+        (content as? ContentState.Ready)?.let {
+            container.review.backfill(it.course, container.progress.dao)
+            // Les badges : premier calcul (rattrapage en silence la toute première fois).
+            container.badges.attach(it.course)
+        }
     }
 
     // Au tout premier lancement : ce qu'il faut savoir avant de commencer (une seule fois).
     val settings by container.settings.state.collectAsStateWithLifecycle()
+    // Badge « Rendez-vous » : un rappel activé.
+    LaunchedEffect(settings.reminderEnabled, settings.reviewReminderEnabled) { container.badges.evaluate() }
     if (!settings.welcomeSeen) {
         WelcomeDialog(onDone = { container.settings.update { it.copy(welcomeSeen = true) } })
     }
@@ -94,7 +101,7 @@ fun MainScreen(
         Box(Modifier.fillMaxSize().padding(padding)) {
             states.SaveableStateProvider(tab) {
                 when (Tab.entries[tab]) {
-                    Tab.LEARN -> LearnScreen(onOpenActivity = onOpenActivity)
+                    Tab.LEARN -> LearnScreen(onOpenActivity = onOpenActivity, onOpenBadges = onOpenBadges)
                     Tab.REVIEW -> ReviewScreen(
                         onStartVocabulary = onStartVocabulary,
                         onStartGrammar = onStartGrammar,

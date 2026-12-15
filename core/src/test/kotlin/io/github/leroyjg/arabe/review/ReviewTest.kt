@@ -193,6 +193,68 @@ class ReviewPlannerTest {
     }
 
     @Test
+    fun `bloc du jour, les plus menacés d'abord, dans le temps donné, le reste attend`() {
+        // 40 mots appris il y a 20 jours (tous dus), d'abord sûrs puis fragiles : le bloc prend les plus effacés.
+        val old = reviewable.take(40).mapIndexed { i, item ->
+            scheduler.create(item.id, CardKind.ITEM, if (i % 2 == 0) Grade.GOOD else Grade.AGAIN, today = 0)
+        }
+        val today = 20L
+        val block = planner.dailyBlock(old, today, budgetSeconds = 100) { 10 }
+        assertEquals(10, block.size)
+        val chosen = old.filter { it.key in block }.maxOf { scheduler.retrievability(it, today) }
+        val left = old.filter { it.key !in block }.minOf { scheduler.retrievability(it, today) }
+        assertTrue(chosen <= left)
+        // Les cartes qui ne sont pas dues n'entrent jamais dans le bloc ; une première carte trop longue y entre seule.
+        assertTrue(planner.dailyBlock(old, today = 0, budgetSeconds = 100) { 10 }.isEmpty())
+        assertEquals(1, planner.dailyBlock(old, today, budgetSeconds = 5) { 30 }.size)
+    }
+
+    @Test
+    fun `bloc de vocabulaire, au plus 12 minutes estimées`() {
+        val many = reviewable.map { scheduler.create(it.id, CardKind.ITEM, Grade.AGAIN, today = 0) }
+        val today = 30L
+        val block = planner.vocabularyBlock(many, today, allowTyping = true)
+        val total = many.filter { it.key in block }.sumOf { planner.vocabularyCost(it, today, true) }
+        assertTrue(block.isNotEmpty())
+        assertTrue(total <= ReviewPlanner.VOCABULARY_DAILY_SECONDS, "bloc trop long : $total s")
+        if (block.size < many.size) {
+            val next = many.filter { it.key !in block }.minBy { scheduler.retrievability(it, today) }
+            assertTrue(total + planner.vocabularyCost(next, today, true) > ReviewPlanner.VOCABULARY_DAILY_SECONDS)
+        }
+        // Un mot fragile se reconnaît (choix) ; un mot solide s'écrit, plus long, seulement si l'écriture est permise.
+        var solid = scheduler.create(reviewable[0].id, CardKind.ITEM, Grade.GOOD, today = 0)
+        repeat(4) { solid = scheduler.review(solid, Grade.GOOD, solid.dueDay) }
+        assertTrue(solid.memory.stability >= ReviewPlanner.TYPING_FROM)
+        assertTrue(planner.vocabularyCost(solid, solid.dueDay, true) > planner.vocabularyCost(solid, solid.dueDay, false))
+    }
+
+    @Test
+    fun `bloc de grammaire, révisions courtes et révision complète d'un point fragile`() {
+        val topics = planner.grammarTopics.take(12)
+        val cards = topics.mapIndexed { i, t -> scheduler.create(t.id, CardKind.GRAMMAR, if (i < 3) Grade.AGAIN else Grade.GOOD, today = 0) }
+        val today = 40L
+        val block = planner.grammarBlock(cards, today)
+        assertTrue(block.isNotEmpty())
+        val total = cards.filter { it.key in block }.sumOf { planner.grammarCost(it, today) }
+        assertTrue(total <= ReviewPlanner.GRAMMAR_DAILY_SECONDS || block.size == 1)
+        val weakTopic = topics[0]
+        val session = planner.grammarDailySession(listOf(weakTopic to true, topics[5] to false))
+        val short = session.filter { it.cardKey == topics[5].id }
+        assertTrue(short.size <= ReviewPlanner.SHORT_GRAMMAR_EXERCISES && short.none { it.screen is TipScreen })
+        assertEquals(weakTopic.screens.count { it is TipScreen }, session.count { it.cardKey == weakTopic.id && it.screen is TipScreen })
+        assertTrue(session.takeWhile { it.cardKey == weakTopic.id }.size == session.count { it.cardKey == weakTopic.id })
+    }
+
+    @Test
+    fun `note d'une révision courte`() {
+        assertEquals(Grade.GOOD, ReviewRules.gradeForShort(2, 2))
+        assertEquals(Grade.HARD, ReviewRules.gradeForShort(1, 2))
+        assertEquals(Grade.AGAIN, ReviewRules.gradeForShort(0, 2))
+        assertEquals(Grade.GOOD, ReviewRules.gradeForShort(1, 1))
+        assertEquals(Grade.AGAIN, ReviewRules.gradeForShort(0, 1))
+    }
+
+    @Test
     fun `point de grammaire le plus urgent`() {
         val topics = planner.grammarTopics
         val a = scheduler.create(topics[0].id, CardKind.GRAMMAR, Grade.GOOD, today = 0)

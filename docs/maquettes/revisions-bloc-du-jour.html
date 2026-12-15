@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Loura — Réviser : le bloc du jour (maquette)</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#E9E6DD;font-family:"Baloo 2",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1F2A24}
+.mur{display:flex;flex-wrap:wrap;gap:26px;padding:26px;justify-content:center}
+.cadre{width:360px}.leg{font-weight:800;font-size:15px;margin:0 0 8px 4px}.leg small{display:block;font-weight:400;color:#5B645F;font-size:13px}
+.tel{width:360px;height:740px;background:#FBFAF6;border-radius:34px;border:9px solid #1E1E1E;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.etat{height:24px;font-size:12px;color:#444;display:flex;justify-content:space-between;padding:4px 18px 0}
+.titre{font-size:22px;font-weight:800;padding:6px 16px 4px}
+.onglets{display:flex;border-bottom:1px solid #E4E2DA}.onglets span{flex:1;text-align:center;padding:10px 0 9px;font-weight:800;font-size:14px;color:#6B746F}.onglets .a{color:#0B7A4B;border-bottom:3px solid #0B7A4B}
+.corps{flex:1;padding:12px 14px;overflow:hidden}
+.ban{border-radius:24px;padding:16px 18px;background:#0B7A4B;color:#fff;position:relative;overflow:hidden}
+.ban:after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.1)}
+.ban .t{font-size:13px;font-weight:700;opacity:.9;text-transform:uppercase;letter-spacing:.04em}.ban .n{font-size:26px;font-weight:800;line-height:1.15;margin-top:2px}.ban .s{font-size:14px;opacity:.92;margin-top:4px}
+.barre{height:8px;border-radius:9px;background:rgba(255,255,255,.25);margin-top:12px}.barre i{display:block;height:100%;border-radius:9px;background:#E5BE5C}
+.ban.fini{background:#E3F2E9;color:#0B5E36}.ban.fini:after{background:rgba(11,122,75,.06)}
+.coche{display:inline-flex;width:30px;height:30px;border-radius:50%;background:#0B7A4B;color:#fff;align-items:center;justify-content:center;font-size:18px;margin-right:8px;vertical-align:-6px}
+.lien{display:block;text-align:center;color:#0B7A4B;font-weight:700;font-size:15px;padding:12px 0 4px}
+.chart{display:flex;gap:8px;margin:14px 0 6px}.chart div{flex:1;background:#fff;border-radius:14px;padding:8px 10px;font-size:12px;color:#5B645F}.chart b{display:block;font-size:18px;color:#1F2A24}
+.chart .w{border-left:5px solid #D0503F}.chart .m{border-left:5px solid #E0A526}.chart .g{border-left:5px solid #12864E}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.chips span{border:1.5px solid #D7DDD9;border-radius:99px;padding:3px 11px;font-size:13px;color:#3F4843}.chips .a{background:#0B7A4B;color:#fff;border-color:#0B7A4B}
+.mot{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:9px 12px;margin:6px 0}.mot .ar{font-family:"Noto Naskh Arabic","Amiri",serif;font-size:21px;margin-left:auto}.mot .fr{font-size:14px}.mot small{display:block;color:#6B746F;font-size:12px}
+.pt{width:10px;height:10px;border-radius:50%}
+.fab{position:absolute;right:16px;bottom:78px;background:#0B7A4B;color:#fff;border-radius:18px;padding:14px 20px;font-weight:800;font-size:15px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.nav{height:64px;border-top:1px solid #E4E2DA;display:flex;background:#fff}.nav span{flex:1;text-align:center;font-size:12px;padding-top:10px;color:#6B746F}.nav span b{display:block;font-size:20px;line-height:1.1}.nav .a{color:#0B7A4B;font-weight:800}
+.cours{background:#fff;border-radius:16px;padding:10px 12px;margin:8px 0;display:flex;align-items:center;gap:10px}.cours .ic{width:34px;height:34px;border-radius:50%;background:#0B7A4B}.cours small{display:block;color:#6B746F;font-size:12px}
+/* lecteur */
+.lect{flex:1;display:flex;flex-direction:column;padding:10px 16px}
+.lhaut{display:flex;align-items:center;gap:12px;height:34px}.lhaut .x{font-size:22px;color:#6B746F}.lhaut .p{flex:1;height:10px;border-radius:9px;background:#E4E2DA}.lhaut .p i{display:block;height:100%;width:100%;border-radius:9px;background:#0B7A4B}
+.res{margin-top:18px;text-align:center}.res h3{font-size:24px;margin:8px 0 2px}.res p{margin:0;color:#5B645F}
+.liste{background:#fff;border-radius:18px;padding:10px 14px;margin-top:16px}
+.lg{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid #F0EEE8;font-size:14.5px}.lg:last-child{border:0}
+.ok{color:#12864E;font-weight:800;width:18px}.ko{color:#C0392B;font-weight:800;width:18px}
+.lg a{display:block;color:#0B7A4B;font-weight:700;font-size:14px;margin-top:3px;text-decoration:none}
+.gros{margin-top:auto;background:#0B7A4B;color:#fff;text-align:center;border-radius:99px;padding:14px;font-weight:800;font-size:16px;margin-bottom:14px}
+.voile{position:absolute;inset:0;background:rgba(0,0,0,.42);display:flex;align-items:center;justify-content:center}
+.dlg{background:#fff;border-radius:26px;width:290px;padding:20px}.dlg h4{margin:0 0 8px;font-size:20px}.dlg p{margin:0;color:#4B544F;font-size:15px;line-height:1.4}.dlg .b{display:flex;justify-content:flex-end;gap:18px;margin-top:18px;color:#0B7A4B;font-weight:800}
+</style></head><body><div class="mur">
+
+<!-- 1 -->
+<div class="cadre" id="e1"><div class="leg">1. Vocabulaire : le bloc du jour<small>Environ 12 minutes au plus, les mots les plus menacés d'abord.</small></div>
+<div class="tel"><div class="etat"><span>9:41</span><span>▮▮ 82 %</span></div><div class="titre">Réviser</div>
+<div class="onglets"><span class="a">VOCABULAIRE</span><span>GRAMMAIRE</span></div>
+<div class="corps">
+<div class="ban"><div class="t">Révisions du jour</div><div class="n">48 mots</div><div class="s">Environ 12 minutes. Revoir un mot juste avant de l'oublier l'ancre durablement dans ta mémoire.</div></div>
+<div class="chart"><div class="w"><b>212</b>À travailler</div><div class="m"><b>540</b>À revoir</div><div class="g"><b>1 034</b>Acquis</div></div>
+<div class="chips"><span class="a">Tous</span><span>Mes mots favoris</span><span>À travailler</span><span>À revoir</span><span>Acquis</span></div>
+<div class="mot"><span class="pt" style="background:#D0503F"></span><div class="fr">la maison<small>À réviser aujourd'hui</small></div><span class="ar">بَيْتٌ</span></div>
+<div class="mot"><span class="pt" style="background:#E0A526"></span><div class="fr">le stylo<small>À réviser aujourd'hui</small></div><span class="ar">قَلَمٌ</span></div>
+<div class="mot"><span class="pt" style="background:#12864E"></span><div class="fr">le livre<small>Prochaine révision dans 9 jours</small></div><span class="ar">كِتَابٌ</span></div>
+</div><div class="fab">Réviser maintenant</div>
+<div class="nav"><span><b>⌂</b>Apprendre</span><span class="a"><b>↻</b>Réviser</span><span><b>⚙</b>Paramètres</span></div></div></div>
+
+<!-- 2 -->
+<div class="cadre" id="e2"><div class="leg">2. Le bloc en cours<small>On a fait deux séances de 12 mots ; il en reste 24.</small></div>
+<div class="tel"><div class="etat"><span>13:05</span><span>▮▮ 64 %</span></div><div class="titre">Réviser</div>
+<div class="onglets"><span class="a">VOCABULAIRE</span><span>GRAMMAIRE</span></div>
+<div class="corps">
+<div class="ban"><div class="t">Révisions du jour</div><div class="n">Encore 24 mots</div><div class="s">Environ 6 minutes.</div><div class="barre"><i style="width:50%"></i></div></div>
+<div class="chart"><div class="w"><b>198</b>À travailler</div><div class="m"><b>541</b>À revoir</div><div class="g"><b>1 047</b>Acquis</div></div>
+<div class="chips"><span class="a">Tous</span><span>Mes mots favoris</span><span>À travailler</span><span>À revoir</span><span>Acquis</span></div>
+<div class="mot"><span class="pt" style="background:#E0A526"></span><div class="fr">le stylo<small>À réviser aujourd'hui</small></div><span class="ar">قَلَمٌ</span></div>
+<div class="mot"><span class="pt" style="background:#12864E"></span><div class="fr">la maison<small>Prochaine révision dans 3 jours</small></div><span class="ar">بَيْتٌ</span></div>
+</div><div class="fab">Continuer</div>
+<div class="nav"><span><b>⌂</b>Apprendre</span><span class="a"><b>↻</b>Réviser</span><span><b>⚙</b>Paramètres</span></div></div></div>
+
+<!-- 3 -->
+<div class="cadre" id="e3"><div class="leg">3. Bloc fini, il reste des mots<small>Le lien vert, discret, permet de tout revoir.</small></div>
+<div class="tel"><div class="etat"><span>18:20</span><span>▮▮ 51 %</span></div><div class="titre">Réviser</div>
+<div class="onglets"><span class="a">VOCABULAIRE</span><span>GRAMMAIRE</span></div>
+<div class="corps">
+<div class="ban fini"><div class="n" style="font-size:21px"><span class="coche">✓</span>Révisions du jour terminées</div><div class="s">Reviens demain pour la suite.</div></div>
+<a class="lien">Réviser les 23 autres mots du jour ›</a>
+<div class="chart"><div class="w"><b>176</b>À travailler</div><div class="m"><b>548</b>À revoir</div><div class="g"><b>1 062</b>Acquis</div></div>
+<div class="chips"><span class="a">Tous</span><span>Mes mots favoris</span><span>À travailler</span><span>À revoir</span><span>Acquis</span></div>
+<div class="mot"><span class="pt" style="background:#12864E"></span><div class="fr">le stylo<small>Prochaine révision dans 11 jours</small></div><span class="ar">قَلَمٌ</span></div>
+<div class="mot"><span class="pt" style="background:#E0A526"></span><div class="fr">la porte<small>À réviser aujourd'hui</small></div><span class="ar">بَابٌ</span></div>
+</div>
+<div class="nav"><span><b>⌂</b>Apprendre</span><span class="a"><b>↻</b>Réviser</span><span><b>⚙</b>Paramètres</span></div></div></div>
+
+<!-- 4 -->
+<div class="cadre" id="e4"><div class="leg">4. Bloc fini, plus rien à revoir<small>Pas de lien : il n'y a rien d'autre aujourd'hui. Les filtres restent pour s'entraîner.</small></div>
+<div class="tel"><div class="etat"><span>18:20</span><span>▮▮ 51 %</span></div><div class="titre">Réviser</div>
+<div class="onglets"><span class="a">VOCABULAIRE</span><span>GRAMMAIRE</span></div>
+<div class="corps">
+<div class="ban fini"><div class="n" style="font-size:21px"><span class="coche">✓</span>Révisions du jour terminées</div><div class="s">Reviens demain pour la suite.</div></div>
+<div class="chart"><div class="w"><b>176</b>À travailler</div><div class="m"><b>548</b>À revoir</div><div class="g"><b>1 062</b>Acquis</div></div>
+<div class="chips"><span class="a">Tous</span><span>Mes mots favoris</span><span>À travailler</span><span>À revoir</span><span>Acquis</span></div>
+<div class="mot"><span class="pt" style="background:#12864E"></span><div class="fr">le stylo<small>Prochaine révision dans 11 jours</small></div><span class="ar">قَلَمٌ</span></div>
+<div class="mot"><span class="pt" style="background:#12864E"></span><div class="fr">la porte<small>Prochaine révision demain</small></div><span class="ar">بَابٌ</span></div>
+</div>
+<div class="nav"><span><b>⌂</b>Apprendre</span><span class="a"><b>↻</b>Réviser</span><span><b>⚙</b>Paramètres</span></div></div></div>
+
+<!-- 5 -->
+<div class="cadre" id="e5"><div class="leg">5. Grammaire : le bloc du jour<small>Environ 8 minutes au plus, 2 exercices par point (la révision complète pour un point fragile).</small></div>
+<div class="tel"><div class="etat"><span>9:45</span><span>▮▮ 81 %</span></div><div class="titre">Réviser</div>
+<div class="onglets"><span>VOCABULAIRE</span><span class="a">GRAMMAIRE</span></div>
+<div class="corps">
+<div class="ban"><div class="t">Grammaire du jour</div><div class="n">15 points</div><div class="s">Environ 8 minutes.</div></div>
+<div class="chips" style="margin-top:14px"><span class="a">Tous les cours</span></div>
+<div class="cours"><span class="ic"></span><div>Tomes de Médine • Tome 2<small>148 points étudiés</small></div></div>
+<div class="cours"><span class="ic"></span><div>Tomes de Médine • Tome 1<small>214 points étudiés</small></div></div>
+<div class="cours"><span class="ic" style="background:#B07D16"></span><div>Morphologie 1<small>12 points étudiés</small></div></div>
+</div><div class="fab">Réviser la grammaire</div>
+<div class="nav"><span><b>⌂</b>Apprendre</span><span class="a"><b>↻</b>Réviser</span><span><b>⚙</b>Paramètres</span></div></div></div>
+
+<!-- 6 -->
+<div class="cadre" id="e6"><div class="leg">6. Fin d'une séance de grammaire<small>« Revoir la leçon » seulement quand un point a été raté deux fois de suite (la seconde fois avec la règle).</small></div>
+<div class="tel"><div class="etat"><span>9:52</span><span>▮▮ 80 %</span></div>
+<div class="lect"><div class="lhaut"><span class="x">✕</span><span class="p"><i></i></span></div>
+<div class="res"><div style="font-size:40px">🎉</div><h3>Séance terminée</h3><p>7 bonnes réponses sur 10</p></div>
+<div class="liste">
+<div class="lg"><span class="ok">✓</span><div>Le complément absolu</div></div>
+<div class="lg"><span class="ok">✓</span><div>Les cinq noms</div></div>
+<div class="lg"><span class="ok">✓</span><div>Le passif du verbe creux</div></div>
+<div class="lg"><span class="ko">✗</span><div>L'exception après إِلَّا<a>Revoir la leçon ›</a></div></div>
+<div class="lg"><span class="ok">✓</span><div>كَانَ et ses sœurs</div></div>
+</div>
+<div class="gros">Continuer</div></div></div></div>
+
+<!-- 7 -->
+<div class="cadre" id="e7"><div class="leg">7. Quitter en cours de route<small>Chaque réponse est enregistrée tout de suite : rien n'est perdu.</small></div>
+<div class="tel"><div class="etat"><span>13:02</span><span>▮▮ 65 %</span></div>
+<div class="lect"><div class="lhaut"><span class="x">✕</span><span class="p"><i style="width:40%"></i></span></div>
+<div style="margin-top:60px;text-align:center;font-size:15px;color:#5B645F">Que veut dire ce mot ?</div>
+<div style="text-align:center;font-family:'Noto Naskh Arabic',serif;font-size:46px;margin-top:10px">مَدْرَسَةٌ</div></div>
+<div class="voile"><div class="dlg"><h4>Quitter ?</h4><p>Les mots déjà révisés sont enregistrés.</p><div class="b"><span>Rester</span><span>Quitter</span></div></div></div></div></div>
+
+</div></body></html>

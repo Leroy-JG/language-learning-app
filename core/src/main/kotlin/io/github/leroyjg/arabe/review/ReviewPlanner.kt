@@ -13,6 +13,8 @@ import io.github.leroyjg.arabe.content.Screen
 import io.github.leroyjg.arabe.content.TipScreen
 import io.github.leroyjg.arabe.content.TypingAsk
 import io.github.leroyjg.arabe.content.TypingScreen
+import io.github.leroyjg.arabe.engine.TimeEstimate
+import kotlin.math.roundToInt
 import kotlin.random.Random
 
 /** Un écran d'une séance de révision et la carte qu'il fait réviser. */
@@ -30,6 +32,16 @@ object ReviewRules {
     fun gradeForScore(score: Double): Grade = when {
         score >= 0.85 -> Grade.GOOD
         score >= 0.6 -> Grade.HARD
+        else -> Grade.AGAIN
+    }
+
+    /**
+     * Note d'une révision courte d'un point de grammaire (quelques exercices) : tout juste, bien ; au moins la
+     * moitié, difficile ; moins, oublié.
+     */
+    fun gradeForShort(correct: Int, total: Int): Grade = when {
+        total <= 0 || correct >= total -> Grade.GOOD
+        correct * 2 >= total -> Grade.HARD
         else -> Grade.AGAIN
     }
 
@@ -204,10 +216,80 @@ class ReviewPlanner(
      * rappel de la règle (ses astuces) si [withReminder].
      */
     fun grammarSession(topic: Activity, withReminder: Boolean, size: Int = GRAMMAR_SESSION_SIZE): List<ReviewExercise> {
-        val exercises = topic.screens.filterIsInstance<Exercise>().filter { it.context?.dialogue == null }
+        val exercises = grammarExercises(topic)
         val reminder = if (withReminder) topic.screens.filterIsInstance<TipScreen>() else emptyList()
         return (reminder + exercises.shuffled(random).take(size)).map { ReviewExercise(it, topic.id) }
     }
+
+    // ------------------------------------------------------------ bloc de révision du jour
+
+    /**
+     * Durée estimée (secondes) de la révision d'un mot : l'exercice que sa solidité lui donnera (reconnaître ou
+     * retrouver, puis écrire), plus une marge pour une erreur probable.
+     */
+    fun vocabularyCost(card: ReviewCard, today: Long, allowTyping: Boolean): Int {
+        val s = card.memory.stability
+        val base = when {
+            card.lastGrade == Grade.AGAIN || s < TYPING_FROM || !allowTyping -> CHOICE_SECONDS
+            // À partir de TYPING_FROM : deux fois sur trois l'écrire, une fois sur trois l'écouter (voir vocabularyExercise).
+            else -> (2 * TYPING_SECONDS + CHOICE_SECONDS) / 3
+        }
+        return base + errorMargin(card, today, 1)
+    }
+
+    /**
+     * Durée estimée (secondes) de la révision d'un point de grammaire : révision courte ([SHORT_GRAMMAR_EXERCISES]
+     * exercices), ou révision complète (rappel de la règle et [GRAMMAR_SESSION_SIZE] exercices) s'il est fragile.
+     */
+    fun grammarCost(card: ReviewCard, today: Long): Int {
+        val topic = course.activity(card.key) ?: return 0
+        val exercises = grammarExercises(topic)
+        if (exercises.isEmpty()) return 0
+        val average = exercises.sumOf { TimeEstimate.seconds(it) }.toDouble() / exercises.size
+        val weak = scheduler.mastery(card, today) == Mastery.WEAK
+        val count = minOf(exercises.size, if (weak) GRAMMAR_SESSION_SIZE else SHORT_GRAMMAR_EXERCISES)
+        val reminder = if (weak) topic.screens.filterIsInstance<TipScreen>().sumOf { TimeEstimate.seconds(it) } else 0
+        return (average * count).roundToInt() + reminder + errorMargin(card, today, count)
+    }
+
+    private fun errorMargin(card: ReviewCard, today: Long, exercises: Int): Int =
+        ((1 - scheduler.retrievability(card, today)) * ERROR_SECONDS * exercises).roundToInt()
+
+    /**
+     * Le bloc de révision du jour : les cartes dues aujourd'hui, les plus menacées d'oubli d'abord, tant que la durée
+     * estimée tient dans [budgetSeconds] (la première carte y entre toujours). Les autres attendent le lendemain.
+     */
+    fun dailyBlock(cards: List<ReviewCard>, today: Long, budgetSeconds: Int, cost: (ReviewCard) -> Int): List<String> {
+        val out = mutableListOf<String>()
+        var used = 0
+        for (card in cards.filter { scheduler.isDue(it, today) }.sortedBy { scheduler.retrievability(it, today) }) {
+            val c = cost(card)
+            if (out.isNotEmpty() && used + c > budgetSeconds) break
+            used += c
+            out += card.key
+        }
+        return out
+    }
+
+    /** Bloc du jour en vocabulaire : [VOCABULARY_DAILY_SECONDS] au plus. */
+    fun vocabularyBlock(cards: List<ReviewCard>, today: Long, allowTyping: Boolean): List<String> =
+        dailyBlock(itemCards(cards), today, VOCABULARY_DAILY_SECONDS) { vocabularyCost(it, today, allowTyping) }
+
+    /** Bloc du jour en grammaire : [GRAMMAR_DAILY_SECONDS] au plus. */
+    fun grammarBlock(cards: List<ReviewCard>, today: Long): List<String> =
+        dailyBlock(grammarCards(cards), today, GRAMMAR_DAILY_SECONDS) { grammarCost(it, today) }
+
+    /**
+     * Séance de grammaire de plusieurs points, dans l'ordre donné : pour chacun, une révision courte, ou la révision
+     * complète (rappel de la règle compris) s'il est marqué fragile.
+     */
+    fun grammarDailySession(topics: List<Pair<Activity, Boolean>>): List<ReviewExercise> =
+        topics.flatMap { (topic, weak) ->
+            grammarSession(topic, withReminder = weak, size = if (weak) GRAMMAR_SESSION_SIZE else SHORT_GRAMMAR_EXERCISES)
+        }
+
+    private fun grammarExercises(topic: Activity): List<Exercise> =
+        topic.screens.filterIsInstance<Exercise>().filter { it.context?.dialogue == null }
 
     companion object {
         /** En dessous de cette stabilité (jours), on reconnaît le mot plutôt que de le retrouver. */
@@ -218,5 +300,17 @@ class ReviewPlanner(
 
         const val VOCABULARY_SESSION_SIZE = 12
         const val GRAMMAR_SESSION_SIZE = 8
+
+        /** Exercices d'une révision courte d'un point de grammaire (bloc du jour). */
+        const val SHORT_GRAMMAR_EXERCISES = 2
+
+        /** Durée au plus du bloc du jour : 12 minutes de vocabulaire, 8 minutes de grammaire. */
+        const val VOCABULARY_DAILY_SECONDS = 12 * 60
+        const val GRAMMAR_DAILY_SECONDS = 8 * 60
+
+        /** Durées d'un exercice de révision (les mêmes que TimeEstimate) et d'une erreur (correction et reprise). */
+        const val CHOICE_SECONDS = 10
+        const val TYPING_SECONDS = 25
+        const val ERROR_SECONDS = 8
     }
 }

@@ -29,6 +29,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -165,20 +167,35 @@ class ReviewRepository(val dao: ReviewDao, val scheduler: ReviewScheduler = Revi
 
     fun today(): Long = LocalDate.now().toEpochDay()
 
+    /** Écritures en cours (les badges attendent qu'elles soient faites avant de compter). */
+    private val pending = mutableListOf<Job>()
+
+    private fun track(job: Job) {
+        synchronized(pending) {
+            pending.removeAll { it.isCompleted }
+            pending += job
+        }
+    }
+
+    /** Attend la fin des écritures lancées jusqu'ici. */
+    suspend fun idle() {
+        synchronized(pending) { pending.toList() }.joinAll()
+    }
+
     /** Fin d'une leçon : les mots vus entrent en mémoire, ceux interrogés sont révisés. */
     fun afterActivity(course: Course, activity: Activity, itemResults: Map<String, Boolean>, score: Double) {
-        writes.launch {
+        track(writes.launch {
             lock.withLock {
                 val known = dao.allCards().map { it.key }.toSet()
                 val graded = ReviewRules.afterActivity(course, activity, itemResults, score, known)
                 apply(graded.map { it to today() }, SOURCE_LESSON)
             }
-        }
+        })
     }
 
     /** Fin d'une séance de révision. */
     fun afterReview(graded: List<GradedKey>) {
-        writes.launch { lock.withLock { apply(graded.map { it to today() }, SOURCE_REVIEW) } }
+        track(writes.launch { lock.withLock { apply(graded.map { it to today() }, SOURCE_REVIEW) } })
     }
 
     /** Crée les cartes des leçons terminées avant l'arrivée des révisions (sans toucher aux autres). */

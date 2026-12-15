@@ -14,8 +14,8 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
   (type, titre, durée, étiquette « Fait » si terminée, « Chapitre N », titre du chapitre, une phrase `summary`,
   bouton « Commencer »). Les 190 phrases sont dans les `chapter.json` ; tout nouveau chapitre doit en avoir une
   (le validateur l'exige). Réviser › « ouvrir la leçon » reste direct.
-- **À rappeler à l'utilisateur : les badges.** Il aime l'idée mais veut la reprendre plus tard ; le plan est écrit
-  dans `docs/badges.md` (familles, paliers, données, écrans, décisions attendues en § 9). Rien n'est codé.
+- **Badges et bloc de révision du jour : codés (15 décembre).** 178 badges, décisions et état dans `docs/badges.md`
+  (§ 10 : ce qui est codé) ; bloc de révision du jour dans `docs/charge-revisions.md` ; maquettes dans `docs/maquettes/`.
 - **Durée totale estimée des cours :** environ 207 h 36 (12 456 minutes, `TimeEstimate`, leçons et défis, hors
   révisions) : tome 1 34 h 36, tome 2 54 h 05, tome 3 30 h 39, tome 4 35 h 30, Morphologie 1 8 h 29,
   Al-Ajroumiya 34 h 15, Morphologie 2 10 h 02.

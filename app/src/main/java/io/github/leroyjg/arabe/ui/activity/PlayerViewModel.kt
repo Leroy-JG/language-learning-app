@@ -15,6 +15,7 @@ import io.github.leroyjg.arabe.content.BuildScreen
 import io.github.leroyjg.arabe.content.Course
 import io.github.leroyjg.arabe.content.CourseIndex
 import io.github.leroyjg.arabe.content.DialogueScreen
+import io.github.leroyjg.arabe.content.Exercise
 import io.github.leroyjg.arabe.content.FillGapScreen
 import io.github.leroyjg.arabe.content.Item
 import io.github.leroyjg.arabe.content.ListeningScreen
@@ -78,7 +79,8 @@ data class Feedback(
 sealed interface SessionKind {
     data class Lesson(val activity: Activity) : SessionKind
     data object VocabularyReview : SessionKind
-    data class GrammarReview(val topic: Activity) : SessionKind
+    /** Révision de grammaire : un point choisi, ou le bloc du jour (plusieurs points à la suite). */
+    data class GrammarReview(val topics: List<Activity>) : SessionKind
 }
 
 /** Bilan affiché à la fin d'une activité ou d'une révision. */
@@ -102,6 +104,8 @@ data class ActivityResult(
     /** Points gagnés et points possibles d'un quiz noté du professeur (0 et 0 ailleurs). */
     val earnedPoints: Int = 0,
     val totalPoints: Int = 0,
+    /** Exercices réussis du premier coup (pour les badges : écriture, analyse, types d'exercices). */
+    val correctScreens: List<Screen> = emptyList(),
 ) {
     private val type: ActivityType? get() = (kind as? SessionKind.Lesson)?.activity?.file?.type
 
@@ -127,6 +131,11 @@ class PlayerViewModel(
     index: CourseIndex,
     private val screens: List<Screen>,
     val kind: SessionKind,
+    /**
+     * Appelé à chaque exercice dès sa première réponse terminée (raté ou non, juste avec une remarque ou non) :
+     * une révision enregistre ainsi chaque mot tout de suite, et l'on peut la quitter sans rien perdre.
+     */
+    private val onAnswered: ((screen: Screen, missed: Boolean, remark: Boolean) -> Unit)? = null,
     /** Appelé une fois à chaque fin de séance (enregistrement de la progression). */
     private val onFinished: (ActivityResult) -> Unit,
 ) : ViewModel() {
@@ -514,6 +523,11 @@ class PlayerViewModel(
     fun next() {
         if (screen == null) return
         val outcome = if (prepared == null) Outcome.VIEWED else if (feedback == null) return else pendingOutcome
+        val current = screen
+        if (current != null && prepared != null && !isRetry) {
+            val missed = outcome == Outcome.WRONG || outcome == Outcome.COMPLETED_WITH_MISTAKES
+            onAnswered?.invoke(current, missed, current.id in remarkScreens)
+        }
         session.advance(outcome)
         showCurrent()
     }
@@ -560,6 +574,7 @@ class PlayerViewModel(
             bestCombo = bestCombo,
             earnedPoints = earnedPoints,
             totalPoints = totalPoints,
+            correctScreens = screens.filter { it is Exercise && it.id !in s.missedScreens },
         )
         result = r
         onFinished(r)

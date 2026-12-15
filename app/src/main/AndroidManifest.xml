@@ -38,6 +38,17 @@
             </intent-filter>
         </activity>
 
+        <!-- Partage d'un badge : l'image dessinée par l'app, prêtée le temps du partage à l'app choisie. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.partage"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/partage" />
+        </provider>
+
         <receiver
             android:name=".reminder.ReminderReceiver"
             android:exported="false" />

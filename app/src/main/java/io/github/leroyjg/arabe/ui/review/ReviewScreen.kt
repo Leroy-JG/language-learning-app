@@ -55,8 +55,10 @@ import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -98,6 +100,7 @@ import io.github.leroyjg.arabe.ui.IconImages
 import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.MasteryBars
 import io.github.leroyjg.arabe.ui.WithContent
+import io.github.leroyjg.arabe.ui.activity.ReviewKind
 import io.github.leroyjg.arabe.ui.activity.SpeakerButton
 import io.github.leroyjg.arabe.ui.lamLogo
 import io.github.leroyjg.arabe.ui.text.ArabicText
@@ -146,9 +149,31 @@ fun ReviewScreen(
             val scheduler = container.review.scheduler
             val planner = remember(course) { ReviewPlanner(course, scheduler) }
             val today = container.review.today()
+            val settings by container.settings.state.collectAsStateWithLifecycle()
+            val typing = settings.typingInReview
+            // Le bloc du jour : choisi une fois par jour, puis ce qu'il en reste à mesure des révisions.
+            val vocabularyDaily = remember(all, today, typing) {
+                val block = DailyReview.vocabularyBlock(container.dailyReview, planner, all, today, typing).toSet()
+                val due = planner.itemCards(all).filter { scheduler.isDue(it, today) }
+                val left = due.filter { it.key in block }
+                val seconds = left.sumOf { planner.vocabularyCost(it, today, typing) }
+                DailyProgress(block.size, left.size, due.size - left.size, ((seconds + 59) / 60).coerceAtLeast(1))
+            }
+            val grammarDaily = remember(all, today) {
+                val block = DailyReview.grammarBlock(container.dailyReview, planner, all, today).toSet()
+                val due = planner.grammarCards(all).filter { scheduler.isDue(it, today) }
+                val left = due.filter { it.key in block }
+                val seconds = left.sumOf { planner.grammarCost(it, today) }
+                DailyProgress(block.size, left.size, due.size - left.size, ((seconds + 59) / 60).coerceAtLeast(1))
+            }
             var tab by rememberSaveable { mutableIntStateOf(0) }
             var searching by rememberSaveable { mutableStateOf(false) }
             var query by rememberSaveable { mutableStateOf("") }
+            // Badges : « Curieux » (une recherche), « Mon premier favori » et « Coup de cœur » (les favoris).
+            LaunchedEffect(query.isNotBlank()) {
+                if (query.isNotBlank() && !container.badges.store.counters().searched) container.badges.mark { it.copy(searched = true) }
+            }
+            LaunchedEffect(saved.size) { container.badges.evaluate() }
 
             Column(Modifier.fillMaxSize()) {
                 Row(
@@ -186,6 +211,7 @@ fun ReviewScreen(
                             cards = planner.itemCards(all),
                             saved = saved,
                             today = today,
+                            daily = vocabularyDaily,
                             searching = searching,
                             query = query,
                             onQuery = { query = it },
@@ -200,6 +226,7 @@ fun ReviewScreen(
                             scheduler = scheduler,
                             cards = planner.grammarCards(all),
                             today = today,
+                            daily = grammarDaily,
                             onStart = onStartGrammar,
                             onOpenActivity = onOpenActivity,
                             onGoLearn = onGoLearn,
@@ -231,6 +258,7 @@ private fun VocabularyTab(
     cards: List<ReviewCard>,
     saved: Set<String>,
     today: Long,
+    daily: DailyProgress,
     searching: Boolean,
     query: String,
     onQuery: (String) -> Unit,
@@ -277,10 +305,10 @@ private fun VocabularyTab(
     }
     val canStart = when (filter) {
         VocabularyFilter.SAVED -> saved.any { course.item(it) != null }
-        null -> cards.isNotEmpty()
+        // Sans filtre : le bloc du jour, tant qu'il en reste.
+        null -> daily.remaining > 0
         else -> (counts[wanted] ?: 0) > 0
     }
-    val due = planner.dueCount(cards, today)
 
     Box(Modifier.fillMaxSize()) {
         LazyColumn(
@@ -302,10 +330,17 @@ private fun VocabularyTab(
                 }
             }
             item(key = "banner") {
-                DueBanner(
-                    title = if (due > 0) pluralStringResource(R.plurals.review_due_words, due, due) else stringResource(R.string.review_up_to_date),
-                    text = stringResource(R.string.review_banner_text),
+                DailyBanner(
+                    daily = daily,
+                    title = pluralStringResource(R.plurals.review_daily_words, daily.remaining, daily.remaining),
+                    doneTitle = stringResource(R.string.review_daily_done),
+                    idleText = stringResource(R.string.review_banner_text),
                 )
+            }
+            if (daily.remaining == 0 && daily.extra > 0) {
+                item(key = "more") {
+                    MoreLink(pluralStringResource(R.plurals.review_daily_more_words, daily.extra, daily.extra)) { onStart(ReviewKind.EXTRA) }
+                }
             }
             item(key = "chart") {
                 MasteryChart(
@@ -373,6 +408,26 @@ private fun DueBanner(title: String, text: String) {
         Column(Modifier.padding(end = 56.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(title, style = MaterialTheme.typography.titleLarge, color = Color.White)
             Text(text, style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.9f))
+        }
+    }
+}
+
+/** Le bandeau du bloc du jour : ce qu'il reste et la durée, puis « terminées », ou « tout est à jour ». */
+@Composable
+private fun DailyBanner(daily: DailyProgress, title: String, doneTitle: String, idleText: String) {
+    when {
+        daily.remaining > 0 -> DueBanner(title, pluralStringResource(R.plurals.review_daily_minutes, daily.minutes, daily.minutes))
+        daily.done -> DueBanner(doneTitle, stringResource(R.string.review_daily_done_text))
+        else -> DueBanner(stringResource(R.string.review_up_to_date), idleText)
+    }
+}
+
+/** Lien discret pour revoir, si on le souhaite, ce qui reste à revoir aujourd'hui une fois le bloc fini. */
+@Composable
+private fun MoreLink(text: String, onClick: () -> Unit) {
+    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        TextButton(onClick = onClick) {
+            Text(text, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
         }
     }
 }
@@ -619,6 +674,7 @@ private fun GrammarTab(
     scheduler: ReviewScheduler,
     cards: List<ReviewCard>,
     today: Long,
+    daily: DailyProgress,
     onStart: (String?) -> Unit,
     onOpenActivity: (String) -> Unit,
     onGoLearn: () -> Unit,
@@ -643,6 +699,19 @@ private fun GrammarTab(
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 104.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
+            item(key = "banner") {
+                DailyBanner(
+                    daily = daily,
+                    title = pluralStringResource(R.plurals.review_daily_points, daily.remaining, daily.remaining),
+                    doneTitle = stringResource(R.string.review_daily_done_grammar),
+                    idleText = stringResource(R.string.review_grammar_banner_text),
+                )
+            }
+            if (daily.remaining == 0 && daily.extra > 0) {
+                item(key = "more") {
+                    MoreLink(pluralStringResource(R.plurals.review_daily_more_points, daily.extra, daily.extra)) { onStart(ReviewKind.EXTRA) }
+                }
+            }
             item(key = "chart") {
                 MasteryChart(
                     entries = listOf(
@@ -683,11 +752,11 @@ private fun GrammarTab(
                 }
             }
         }
-        val needed = planner.mostNeededTopic(cards, today)
-        if (needed != null) {
+        // Le bloc du jour, tant qu'il en reste ; un point précis se révise depuis sa fiche.
+        if (daily.remaining > 0) {
             StartButton(
                 text = stringResource(R.string.review_start_grammar),
-                onClick = { onStart(needed.id) },
+                onClick = { onStart(null) },
                 modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
             )
         }
