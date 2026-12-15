@@ -183,8 +183,6 @@ const ICONES = {
 };
 
 module.exports = { ICONES };
-module.exports.piece = (...a) => piece(...a);
-module.exports.NIVEAUX = () => NIV;
 
 // ---------- Rendu SVG (pièce gravée, style A) ----------
 const NIV = {
@@ -204,7 +202,7 @@ function iconeSvg(nom, couleur, fondTrou) {
     return `<path d="${e.d}" fill="${c}"${e.rule ? ` fill-rule="${e.rule}"` : ''}${t}/>`;
   }).join('');
 }
-function piece(nom, n, anime = false) {
+function piece(nom, n) {
   const id = 'b' + (++uid);
   const grav = (dx, dy, c, op, trou) => `<g transform="translate(${29 + dx} ${29 + dy}) scale(.42)" opacity="${op}">${iconeSvg(nom, c, trou)}</g>`;
   return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -215,11 +213,7 @@ function piece(nom, n, anime = false) {
 <clipPath id="${id}c"><circle cx="50" cy="50" r="46"/></clipPath></defs>
 <g filter="url(#${id}o)"><circle cx="50" cy="50" r="46" fill="url(#${id}r)"/><circle cx="50" cy="50" r="42" fill="url(#${id}m)"/><circle cx="50" cy="50" r="36" fill="url(#${id}r)"/><circle cx="50" cy="50" r="34" fill="url(#${id}m)"/></g>
 ${grav(.9, .9, n.clair, .85, n.clair)}${grav(-.7, -.7, '#000', .3, '#000')}${grav(0, 0, n.grave, 1, n.moyen)}
-${anime
-  ? `<rect width="100" height="100" fill="url(#${id}s)" clip-path="url(#${id}c)"/><linearGradient id="${id}g" x1="0" y1="1" x2="1" y2="0"><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset=".58" stop-color="#fff" stop-opacity="0"/></linearGradient>
-<g clip-path="url(#${id}c)"><rect x="-60" y="-60" width="80" height="220" fill="url(#${id}g)" transform="rotate(35 50 50)" style="mix-blend-mode:screen"><animate attributeName="x" values="-60;-60;120;120" keyTimes="0;0.6;0.84;1" dur="5s" repeatCount="indefinite"/></rect></g>
-<g transform="translate(74 24)"><path d="M0 -7Q1 -1 7 0Q1 1 0 7Q-1 1 -7 0Q-1 -1 0 -7Z" fill="#fff"><animateTransform attributeName="transform" type="scale" values="0;0;1.1;0;0" keyTimes="0;0.8;0.88;0.96;1" dur="5s" repeatCount="indefinite"/></path></g>`
-  : `<rect width="100" height="100" fill="url(#${id}s)" clip-path="url(#${id}c)"/>`}</svg>`;
+<rect width="100" height="100" fill="url(#${id}s)" clip-path="url(#${id}c)"/></svg>`;
 }
 
 if (require.main === module && process.argv[2] === '--planche') {
