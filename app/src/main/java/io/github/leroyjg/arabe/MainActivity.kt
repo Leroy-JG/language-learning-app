@@ -116,7 +116,14 @@ private fun AppNavHost() {
         }
         composable<ReviewRoute> { entry ->
             val route = entry.toRoute<ReviewRoute>()
-            ReviewSessionScreen(kind = route.kind, topicId = route.topicId, filter = route.filter, onClose = { nav.popBackStack(MainRoute, inclusive = false) })
+            ReviewSessionScreen(
+                kind = route.kind,
+                topicId = route.topicId,
+                filter = route.filter,
+                onClose = { nav.popBackStack(MainRoute, inclusive = false) },
+                // La leçon s'ouvre par-dessus la révision ; la fermer ramène au parcours.
+                onOpenLesson = { id -> nav.navigate(ActivityRoute(id)) { launchSingleTop = true } },
+            )
         }
     }
 }

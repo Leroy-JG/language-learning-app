@@ -78,7 +78,8 @@ data class Feedback(
 sealed interface SessionKind {
     data class Lesson(val activity: Activity) : SessionKind
     data object VocabularyReview : SessionKind
-    data class GrammarReview(val topic: Activity) : SessionKind
+    /** Révision de grammaire : un point choisi, ou le bloc du jour (plusieurs points à la suite). */
+    data class GrammarReview(val topics: List<Activity>) : SessionKind
 }
 
 /** Bilan affiché à la fin d'une activité ou d'une révision. */
@@ -127,6 +128,11 @@ class PlayerViewModel(
     index: CourseIndex,
     private val screens: List<Screen>,
     val kind: SessionKind,
+    /**
+     * Appelé à chaque exercice dès sa première réponse terminée (raté ou non, juste avec une remarque ou non) :
+     * une révision enregistre ainsi chaque mot tout de suite, et l'on peut la quitter sans rien perdre.
+     */
+    private val onAnswered: ((screen: Screen, missed: Boolean, remark: Boolean) -> Unit)? = null,
     /** Appelé une fois à chaque fin de séance (enregistrement de la progression). */
     private val onFinished: (ActivityResult) -> Unit,
 ) : ViewModel() {
@@ -514,6 +520,11 @@ class PlayerViewModel(
     fun next() {
         if (screen == null) return
         val outcome = if (prepared == null) Outcome.VIEWED else if (feedback == null) return else pendingOutcome
+        val current = screen
+        if (current != null && prepared != null && !isRetry) {
+            val missed = outcome == Outcome.WRONG || outcome == Outcome.COMPLETED_WITH_MISTAKES
+            onAnswered?.invoke(current, missed, current.id in remarkScreens)
+        }
         session.advance(outcome)
         showCurrent()
     }

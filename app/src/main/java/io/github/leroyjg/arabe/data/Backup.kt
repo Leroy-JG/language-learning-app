@@ -59,7 +59,12 @@ data class BackupSaved(val itemId: String, val savedAt: Long)
 data class BackupStudyDay(val localDate: String, val lessonsMillis: Long, val vocabularyMillis: Long, val grammarMillis: Long)
 
 /** Export et import de toute la progression (leçons, révisions, favoris, temps d'étude) dans un fichier JSON. */
-class BackupManager(private val progress: ProgressDao, private val review: ReviewDao, private val studyTime: StudyTimeStore) {
+class BackupManager(
+    private val progress: ProgressDao,
+    private val review: ReviewDao,
+    private val studyTime: StudyTimeStore,
+    private val dailyReview: DailyReviewStore,
+) {
     private val json = Json {
         prettyPrint = true
         ignoreUnknownKeys = true
@@ -104,6 +109,7 @@ class BackupManager(private val progress: ProgressDao, private val review: Revie
             saved = file.saved.map { SavedItemEntity(it.itemId, it.savedAt) },
         )
         studyTime.replaceAll(file.studyTime.map { StudyRecord(it.localDate, it.lessonsMillis, it.vocabularyMillis, it.grammarMillis) })
+        dailyReview.clear()
     }
 
     /** Efface toute la progression. */
@@ -111,6 +117,7 @@ class BackupManager(private val progress: ProgressDao, private val review: Revie
         progress.replaceAll(emptyList())
         review.replaceAll(emptyList(), emptyList(), emptyList())
         studyTime.replaceAll(emptyList())
+        dailyReview.clear()
     }
 
     companion object {

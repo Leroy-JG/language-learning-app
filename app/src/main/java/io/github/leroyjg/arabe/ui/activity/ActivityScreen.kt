@@ -16,6 +16,7 @@ import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -62,6 +63,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -87,6 +89,7 @@ import io.github.leroyjg.arabe.arabic.AnswerMatcher.Verdict
 import io.github.leroyjg.arabe.audio.PhoneSpeech
 import io.github.leroyjg.arabe.audio.SoundEffects
 import io.github.leroyjg.arabe.audio.rememberHaptics
+import io.github.leroyjg.arabe.content.Activity
 import io.github.leroyjg.arabe.content.Course
 import io.github.leroyjg.arabe.content.DialogueScreen
 import io.github.leroyjg.arabe.content.Exercise
@@ -100,6 +103,7 @@ import io.github.leroyjg.arabe.content.TipScreen
 import io.github.leroyjg.arabe.content.TranscriptScreen
 import io.github.leroyjg.arabe.content.isGraded
 import io.github.leroyjg.arabe.content.needsHarakat
+import io.github.leroyjg.arabe.data.DailyReviewStore
 import io.github.leroyjg.arabe.data.ProgressRepository
 import io.github.leroyjg.arabe.data.ReviewRepository
 import io.github.leroyjg.arabe.data.Settings
@@ -130,6 +134,7 @@ import io.github.leroyjg.arabe.ui.AppIcons
 import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.WithContent
 import io.github.leroyjg.arabe.ui.report.ReportProblemDialog
+import io.github.leroyjg.arabe.ui.review.DailyReview
 import io.github.leroyjg.arabe.ui.review.VocabularyFilter
 import io.github.leroyjg.arabe.ui.text.ArabicText
 import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
@@ -142,6 +147,9 @@ import kotlinx.coroutines.delay
 object ReviewKind {
     const val VOCABULARY = "vocabulaire"
     const val GRAMMAR = "grammaire"
+
+    /** Filtre (vocabulaire) ou point (grammaire) : ce qui reste à revoir aujourd'hui une fois le bloc du jour fini. */
+    const val EXTRA = "suite"
 }
 
 /** Une leçon du parcours, écran par écran, à la Busuu. */
@@ -190,9 +198,14 @@ fun ActivityScreen(activityId: String, onClose: () -> Unit) {
     }
 }
 
-/** Séance de révision : vocabulaire (avec un filtre facultatif) ou grammaire (un point, ou le plus urgent). */
+/**
+ * Séance de révision. Vocabulaire : le bloc du jour (12 minutes au plus), les autres mots du jour
+ * ([ReviewKind.EXTRA]) ou un filtre (maîtrise, favoris). Grammaire : le bloc du jour (8 minutes au plus, en
+ * révisions courtes), les autres points du jour ([ReviewKind.EXTRA]) ou un point choisi (révision complète).
+ * Chaque réponse est enregistrée aussitôt : quitter en cours de route ne perd rien.
+ */
 @Composable
-fun ReviewSessionScreen(kind: String, topicId: String?, filter: String?, onClose: () -> Unit) {
+fun ReviewSessionScreen(kind: String, topicId: String?, filter: String?, onClose: () -> Unit, onOpenLesson: (String) -> Unit) {
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         WithContent { ready ->
             val container = LocalAppContainer.current
@@ -208,29 +221,39 @@ fun ReviewSessionScreen(kind: String, topicId: String?, filter: String?, onClose
             val review = container.review
             // La séance est composée une fois, à l'ouverture, et garde ses exercices même si l'écran tourne.
             val holder: ReviewPlanHolder = viewModel(key = "plan-$kind-$topicId-$filter") {
-                ReviewPlanHolder(planReview(course, review, container.settings.current, kind, topicId, filter, all, favorites))
+                ReviewPlanHolder(planReview(course, review, container.dailyReview, container.settings.current, kind, topicId, filter, all, favorites))
             }
             val plan = holder.plan
-            if (plan == null || plan.second.none { it.screen is Exercise }) {
+            if (plan == null || plan.exercises.none { it.screen is Exercise }) {
                 NothingToReview(onClose)
                 return@WithContent
             }
-            val (sessionKind, exercises) = plan
+            val sessionKind = plan.kind
+            val exercises = plan.exercises
+            val grammar = sessionKind is SessionKind.GrammarReview
             val vm: PlayerViewModel = viewModel(key = "revision-$kind-$topicId-$filter") {
-                PlayerViewModel(course, ready.index, exercises.map { it.screen }, sessionKind) { r ->
-                    val graded = when (sessionKind) {
-                        is SessionKind.GrammarReview -> listOf(GradedKey(sessionKind.topic.id, CardKind.GRAMMAR, ReviewRules.gradeForScore(r.score)))
-                        else -> exercises.filter { it.screen is Exercise }.map { ex ->
-                            GradedKey(
-                                ex.cardKey,
-                                CardKind.ITEM,
-                                ReviewRules.itemGrade(missed = ex.screen.id in r.missedScreens, remark = ex.screen.id in r.remarkScreens),
-                            )
+                val cardOf = exercises.associate { it.screen.id to it.cardKey }
+                PlayerViewModel(
+                    course,
+                    ready.index,
+                    exercises.map { it.screen },
+                    sessionKind,
+                    onAnswered = { screen, missed, remark ->
+                        val key = cardOf[screen.id]
+                        if (key != null && grammar) {
+                            holder.answerGrammar(key, missed)?.let { grade -> review.afterReview(listOf(GradedKey(key, CardKind.GRAMMAR, grade))) }
+                        } else if (key != null) {
+                            review.afterReview(listOf(GradedKey(key, CardKind.ITEM, ReviewRules.itemGrade(missed = missed, remark = remark))))
                         }
-                    }
-                    review.afterReview(graded)
+                    },
+                ) { r ->
+                    val topics = (sessionKind as? SessionKind.GrammarReview)?.topics.orEmpty()
                     container.progress.record(
-                        activityId = ProgressRepository.REVIEW_PREFIX + (if (sessionKind is SessionKind.GrammarReview) sessionKind.topic.id else ReviewKind.VOCABULARY),
+                        activityId = ProgressRepository.REVIEW_PREFIX + when {
+                            topics.size == 1 -> topics[0].id
+                            grammar -> ReviewKind.GRAMMAR
+                            else -> ReviewKind.VOCABULARY
+                        },
                         score = r.score,
                         firstTryCorrect = r.firstTryCorrect,
                         exerciseCount = r.exerciseCount,
@@ -239,50 +262,108 @@ fun ReviewSessionScreen(kind: String, topicId: String?, filter: String?, onClose
                     )
                 }
             }
-            // Une révision de grammaire porte sur un seul point : elle suit le palier d'immersion de son chapitre.
-            // Une séance de vocabulaire mélange plusieurs chapitres : chaque exercice suit le palier du chapitre
-            // où son mot est présenté (voir Player).
+            // Chaque exercice suit le palier d'immersion de son chapitre : celui où le mot est présenté, ou celui de
+            // la leçon du point de grammaire (une séance mélange plusieurs chapitres).
             val settings by container.settings.state.collectAsStateWithLifecycle()
-            val wordLevels = remember(exercises) {
-                exercises.associate { it.screen.id to Immersion.levelOfItem(course, it.cardKey) }
+            val levels = remember(exercises) {
+                exercises.associate { ex ->
+                    ex.screen.id to if (grammar) {
+                        course.activity(ex.cardKey)?.let { course.chapter(it.chapterId)?.file?.immersion } ?: Immersion.MIN
+                    } else {
+                        Immersion.levelOfItem(course, ex.cardKey)
+                    }
+                }
             }
-            val vocabularyLevel: (Screen) -> Int = { screen -> wordLevels[screen.id] ?: Immersion.MIN }
-            val immersionOf = vocabularyLevel.takeIf { sessionKind !is SessionKind.GrammarReview }
-            val immersion = (sessionKind as? SessionKind.GrammarReview)
-                ?.let { course.chapter(it.topic.chapterId)?.file?.immersion } ?: 0
+            val immersionOf: (Screen) -> Int = { screen -> levels[screen.id] ?: Immersion.MIN }
             CompositionLocalProvider(
-                LocalInstructionStyle provides Immersion.styleFor(immersion, settings.instructionSetting),
-                LocalRulesInArabic provides Immersion.rulesInArabic(immersion, settings.instructionSetting),
-                LocalWordsInArabic provides Immersion.wordsInArabic(immersion, settings.instructionSetting),
-                LocalExplanationOnDemand provides Immersion.explanationOnDemand(immersion, settings.instructionSetting),
+                LocalInstructionStyle provides Immersion.styleFor(Immersion.MIN, settings.instructionSetting),
+                LocalRulesInArabic provides Immersion.rulesInArabic(Immersion.MIN, settings.instructionSetting),
+                LocalWordsInArabic provides Immersion.wordsInArabic(Immersion.MIN, settings.instructionSetting),
+                LocalExplanationOnDemand provides Immersion.explanationOnDemand(Immersion.MIN, settings.instructionSetting),
             ) {
-                Player(vm, Playback(course, container.audio), onClose, immersionOf, settings.instructionSetting)
+                Player(
+                    vm,
+                    Playback(course, container.audio),
+                    onClose,
+                    immersionOf,
+                    settings.instructionSetting,
+                    quitMessage = R.string.quit_message_review,
+                    grammarOutcomes = holder.outcomes,
+                    onOpenLesson = onOpenLesson,
+                )
             }
         }
     }
 }
 
-/** Garde la séance de révision composée à l'ouverture. */
-class ReviewPlanHolder(val plan: Pair<SessionKind, List<ReviewExercise>>?) : ViewModel()
+/** Un point de grammaire de la séance : révision complète ou courte, note qu'il avait avant, exercices à faire. */
+class GrammarPlan(val topic: Activity, val full: Boolean, val previous: Grade?, val expected: Int)
+
+/** Un point révisé : réussi ou non, et faut-il revoir sa leçon (raté deux fois de suite, la seconde avec la règle). */
+data class GrammarOutcome(val topic: Activity, val ok: Boolean, val openLesson: Boolean)
+
+/** Une séance de révision composée : ce qu'elle joue, ses écrans, et ses points de grammaire. */
+class ReviewPlan(val kind: SessionKind, val exercises: List<ReviewExercise>, val grammar: List<GrammarPlan> = emptyList())
+
+/** Garde la séance composée à l'ouverture, et note les points de grammaire au fil des réponses. */
+class ReviewPlanHolder(val plan: ReviewPlan?) : ViewModel() {
+    private val answered = mutableMapOf<String, Int>()
+    private val correct = mutableMapOf<String, Int>()
+
+    /** Les points déjà notés, dans l'ordre. */
+    val outcomes = mutableStateListOf<GrammarOutcome>()
+
+    /** Compte une réponse sur le point [topicId] ; rend sa note quand tous ses exercices sont faits. */
+    fun answerGrammar(topicId: String, missed: Boolean): Grade? {
+        val p = plan?.grammar?.firstOrNull { it.topic.id == topicId } ?: return null
+        val n = (answered[topicId] ?: 0) + 1
+        answered[topicId] = n
+        if (!missed) correct[topicId] = (correct[topicId] ?: 0) + 1
+        if (n != p.expected) return null
+        val ok = correct[topicId] ?: 0
+        val grade = if (p.full) ReviewRules.gradeForScore(ok.toDouble() / p.expected) else ReviewRules.gradeForShort(ok, p.expected)
+        outcomes += GrammarOutcome(p.topic, ok = grade != Grade.AGAIN, openLesson = grade == Grade.AGAIN && p.previous == Grade.AGAIN)
+        return grade
+    }
+}
 
 private fun planReview(
     course: Course,
     review: ReviewRepository,
+    daily: DailyReviewStore,
     settings: Settings,
     kind: String,
     topicId: String?,
     filter: String?,
     all: List<ReviewCard>,
     favorites: Set<String>,
-): Pair<SessionKind, List<ReviewExercise>>? {
-    val planner = ReviewPlanner(course, review.scheduler)
+): ReviewPlan? {
+    val scheduler = review.scheduler
+    val planner = ReviewPlanner(course, scheduler)
     val today = review.today()
     if (kind == ReviewKind.GRAMMAR) {
-        val topic = topicId?.let { course.activity(it) } ?: planner.mostNeededTopic(all, today) ?: return null
-        val card = planner.grammarCards(all).firstOrNull { it.key == topic.id }
-        // Point fragile ou jamais révisé : on rappelle la règle avant les exercices.
-        val weak = card == null || review.scheduler.mastery(card, today) == Mastery.WEAK
-        return SessionKind.GrammarReview(topic) to planner.grammarSession(topic, withReminder = weak)
+        val byKey = planner.grammarCards(all).associateBy { it.key }
+        val weak = { card: ReviewCard? -> card == null || scheduler.mastery(card, today) == Mastery.WEAK }
+        if (topicId != null && topicId != ReviewKind.EXTRA) {
+            // Un point choisi : la révision complète, avec le rappel de la règle s'il est fragile.
+            val topic = course.activity(topicId) ?: return null
+            val card = byKey[topic.id]
+            val exercises = planner.grammarSession(topic, withReminder = weak(card))
+            val plan = GrammarPlan(topic, full = true, previous = card?.lastGrade, expected = exercises.count { it.screen is Exercise })
+            return ReviewPlan(SessionKind.GrammarReview(listOf(topic)), exercises, listOf(plan))
+        }
+        val block = DailyReview.grammarBlock(daily, planner, all, today).toSet()
+        val extra = topicId == ReviewKind.EXTRA
+        val topics = byKey.values
+            .filter { scheduler.isDue(it, today) && (it.key in block) != extra }
+            .sortedBy { scheduler.retrievability(it, today) }
+            .mapNotNull { card -> course.activity(card.key)?.let { it to weak(card) } }
+        if (topics.isEmpty()) return null
+        val exercises = planner.grammarDailySession(topics)
+        val plans = topics.map { (topic, full) ->
+            GrammarPlan(topic, full, byKey[topic.id]?.lastGrade, exercises.count { it.cardKey == topic.id && it.screen is Exercise })
+        }
+        return ReviewPlan(SessionKind.GrammarReview(topics.map { it.first }), exercises, plans)
     }
     val itemCards = planner.itemCards(all)
     val wanted = VocabularyFilter.mastery(filter)
@@ -290,12 +371,18 @@ private fun planReview(
         filter == VocabularyFilter.SAVED -> {
             val byKey = itemCards.associateBy { it.key }
             favorites.filter { course.item(it)?.review == true }
-                .map { byKey[it] ?: review.scheduler.create(it, CardKind.ITEM, Grade.GOOD, today) }
+                .map { byKey[it] ?: scheduler.create(it, CardKind.ITEM, Grade.GOOD, today) }
         }
-        wanted != null -> itemCards.filter { review.scheduler.mastery(it, today) == wanted }
-        else -> itemCards
+        wanted != null -> itemCards.filter { scheduler.mastery(it, today) == wanted }
+        else -> {
+            // Le bloc du jour, ou les autres mots à revoir aujourd'hui.
+            val block = DailyReview.vocabularyBlock(daily, planner, all, today, settings.typingInReview).toSet()
+            val extra = filter == ReviewKind.EXTRA
+            itemCards.filter { scheduler.isDue(it, today) && (it.key in block) != extra }
+        }
     }
-    return SessionKind.VocabularyReview to planner.vocabularySession(chosen, today, settings.reviewSize, settings.typingInReview)
+    if (chosen.isEmpty()) return null
+    return ReviewPlan(SessionKind.VocabularyReview, planner.vocabularySession(chosen, today, settings.reviewSize, settings.typingInReview))
 }
 
 @Composable
@@ -323,6 +410,12 @@ private fun Player(
     onClose: () -> Unit,
     immersionOf: ((Screen) -> Int)? = null,
     instructionSetting: InstructionSetting = InstructionSetting.AUTO,
+    /** Message de la fenêtre « Quitter ? ». */
+    quitMessage: Int = R.string.quit_message,
+    /** Révision de grammaire : les points notés, montrés à la fin. */
+    grammarOutcomes: List<GrammarOutcome> = emptyList(),
+    /** Ouvre la leçon d'un point de grammaire (lien « Revoir la leçon » de la fin d'une révision). */
+    onOpenLesson: ((String) -> Unit)? = null,
 ) {
     val audio = playback.audio
     DisposableEffect(Unit) { onDispose { audio.stop() } }
@@ -333,7 +426,7 @@ private fun Player(
         val bonus = (result.kind as? SessionKind.Lesson)?.activity?.chapterId
             ?.let { id -> playback.course.chapter(id) }
             ?.let { chapter -> playback.course.levelOf(chapter).file.bonus } == true
-        EndScreen(result, bonus, onContinue = onClose, onRetry = { vm.restart() })
+        EndScreen(result, bonus, onContinue = onClose, onRetry = { vm.restart() }, grammarOutcomes = grammarOutcomes, onOpenLesson = onOpenLesson)
         return
     }
     // Temps d'étude : compté en silence tant que la séance est à l'écran (pas l'écran de fin).
@@ -347,7 +440,7 @@ private fun Player(
         AlertDialog(
             onDismissRequest = { confirmQuit = false },
             title = { Text(stringResource(R.string.quit_title)) },
-            text = { Text(stringResource(R.string.quit_message)) },
+            text = { Text(stringResource(quitMessage)) },
             confirmButton = {
                 TextButton(onClick = {
                     confirmQuit = false
@@ -675,7 +768,14 @@ private fun FeedbackPanel(feedback: Feedback, turn: Int, playback: Playback, onC
 }
 
 @Composable
-private fun EndScreen(result: ActivityResult, bonus: Boolean, onContinue: () -> Unit, onRetry: () -> Unit) {
+private fun EndScreen(
+    result: ActivityResult,
+    bonus: Boolean,
+    onContinue: () -> Unit,
+    onRetry: () -> Unit,
+    grammarOutcomes: List<GrammarOutcome> = emptyList(),
+    onOpenLesson: ((String) -> Unit)? = null,
+) {
     val colors = AppTheme.colors
     val scheme = MaterialTheme.colorScheme
     val failedQuiz = (result.isQuiz || result.isGraded) && !result.passed
@@ -791,6 +891,9 @@ private fun EndScreen(result: ActivityResult, bonus: Boolean, onContinue: () -> 
                     }
                 }
             }
+            if (grammarOutcomes.isNotEmpty()) {
+                GrammarSummary(grammarOutcomes, onOpenLesson)
+            }
             Spacer(Modifier.height(8.dp))
             if (failedQuiz) {
                 BigButton(
@@ -810,6 +913,39 @@ private fun EndScreen(result: ActivityResult, bonus: Boolean, onContinue: () -> 
                 colors = listOf(scheme.primary, scheme.secondary, colors.vocabulary, colors.dialogue, colors.grammar, colors.correct),
                 modifier = Modifier.fillMaxSize(),
             )
+        }
+    }
+}
+
+/** Fin d'une révision de grammaire : chaque point, réussi ou non, et sa leçon à revoir s'il a été raté deux fois. */
+@Composable
+private fun GrammarSummary(outcomes: List<GrammarOutcome>, onOpenLesson: ((String) -> Unit)?) {
+    val colors = AppTheme.colors
+    Text(stringResource(R.string.end_grammar_points), style = MaterialTheme.typography.titleMedium)
+    Surface(shape = RoundedCornerShape(18.dp), color = MaterialTheme.colorScheme.surfaceVariant, modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
+            outcomes.forEach { outcome ->
+                Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.Top) {
+                    Icon(
+                        if (outcome.ok) Icons.Filled.Check else Icons.Filled.Close,
+                        contentDescription = null,
+                        tint = if (outcome.ok) colors.correct else colors.wrong,
+                        modifier = Modifier.size(20.dp),
+                    )
+                    Spacer(Modifier.width(10.dp))
+                    Column(Modifier.weight(1f)) {
+                        RichText(outcome.topic.file.title, style = MaterialTheme.typography.bodyLarge, keepHarakat = true)
+                        if (outcome.openLesson && onOpenLesson != null) {
+                            Text(
+                                stringResource(R.string.end_open_lesson),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.padding(top = 2.dp).clickable { onOpenLesson(outcome.topic.id) },
+                            )
+                        }
+                    }
+                }
+            }
         }
     }
 }

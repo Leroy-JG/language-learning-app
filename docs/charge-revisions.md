@@ -1,4 +1,4 @@
-# Charge de révision : calculs et bloc de révision du jour (14 décembre, rien n'est codé)
+# Charge de révision : calculs et bloc de révision du jour (codé le 15 décembre)
 
 Demande de l'utilisateur : quand il y a beaucoup de mots à revoir, l'élève ne doit jamais passer plus d'un
 certain temps par jour en révision (fatigue). Calculs : `tools/simulation_revisions.py` (FSRS-5 de l'app).
@@ -118,3 +118,20 @@ Un premier bloc de 15 minutes de vocabulaire et 10 de grammaire : ramené à 12 
   « Revoir la leçon › » pour un point raté deux fois de suite.
 - Maquettes en captures d'écran : `docs/maquettes/revisions/revision-1.png` à `-7.png`
   (source `docs/maquettes/revisions-bloc-du-jour.html`).
+
+## Ce qui est codé (15 décembre)
+
+- `core` : `ReviewPlanner.vocabularyBlock` / `grammarBlock` (le bloc du jour, `dailyBlock`), `vocabularyCost` /
+  `grammarCost` (durées estimées), `grammarDailySession` (plusieurs points, révision courte de
+  `SHORT_GRAMMAR_EXERCISES` exercices ou complète pour un point fragile), `ReviewRules.gradeForShort` ; tests dans
+  `ReviewTest.kt`.
+- `app` : `DailyReviewStore` (fichier « revision_du_jour » : le bloc choisi la première fois dans la journée, gardé
+  jusqu'au lendemain, effacé par un import ou une remise à zéro) et `ui/review/DailyReview.kt` ; l'onglet Réviser
+  affiche le bloc (« Révisions du jour : N mots », « Environ M minutes. », puis « Révisions du jour terminées ») et,
+  quand il est fini et qu'il reste des mots dus, le lien discret « Réviser les N autres mots du jour › »
+  (`ReviewKind.EXTRA`) ; même chose pour la grammaire (« Grammaire du jour : N points ») ; un point choisi dans la
+  liste garde sa révision complète.
+- Chaque réponse est enregistrée tout de suite (`PlayerViewModel.onAnswered`) : quitter une révision ne perd rien
+  (« Ce que tu as déjà révisé est enregistré. ») ; un point de grammaire est noté dès que ses exercices sont faits.
+- Fin d'une révision de grammaire : la liste des points (✓ / ✗) et « Revoir la leçon › » sous un point raté deux
+  fois de suite.

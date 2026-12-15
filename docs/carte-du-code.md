@@ -25,14 +25,15 @@ Les fichiers `app/` ne se compilent que sur GitHub Actions.
 - `core/src/main/kotlin/io/github/leroyjg/arabe/engine/TimeEstimate.kt` (65 l.) — TimeEstimate:33
 - `core/src/main/kotlin/io/github/leroyjg/arabe/review/Fsrs.kt` (116 l.) — Grade:10, Memory:30, Fsrs:42
 - `core/src/main/kotlin/io/github/leroyjg/arabe/review/ReviewCard.kt` (103 l.) — CardKind:4, ReviewCard:21, Mastery:33, ReviewScheduler:45
-- `core/src/main/kotlin/io/github/leroyjg/arabe/review/ReviewPlanner.kt` (222 l.) — ReviewExercise:19, GradedKey:22, Completion:25, ReviewRules:28, ReviewPlanner:100
+- `core/src/main/kotlin/io/github/leroyjg/arabe/review/ReviewPlanner.kt` (316 l.) — ReviewExercise:21, GradedKey:24, Completion:27, ReviewRules:30, ReviewPlanner:112
 - `core/src/main/kotlin/io/github/leroyjg/arabe/tools/ContentTool.kt` (94 l.) — main:17, courseDirs:29, audioRoot:32, validate:34, ManifestEntry:67, audioManifest:75
-- `app/src/main/java/io/github/leroyjg/arabe/ArabeApp.kt` (41 l.) — ArabeApp:18, AppContainer:32
-- `app/src/main/java/io/github/leroyjg/arabe/MainActivity.kt` (122 l.) — MainActivity:40, MainRoute:92, ActivityRoute:95, ReviewRoute:99, AppNavHost:102
+- `app/src/main/java/io/github/leroyjg/arabe/ArabeApp.kt` (43 l.) — ArabeApp:19, AppContainer:33
+- `app/src/main/java/io/github/leroyjg/arabe/MainActivity.kt` (129 l.) — MainActivity:40, MainRoute:92, ActivityRoute:95, ReviewRoute:99, AppNavHost:102
 - `app/src/main/java/io/github/leroyjg/arabe/audio/AudioPlayer.kt` (175 l.) — Sound:22, AudioPlayer:31, PhoneSpeech:107
 - `app/src/main/java/io/github/leroyjg/arabe/audio/SoundEffects.kt` (72 l.) — SoundEffects:17, Haptics:55, rememberHaptics:68
-- `app/src/main/java/io/github/leroyjg/arabe/data/Backup.kt` (194 l.) — BackupFile:15, BackupResult:28, BackupCard:40, BackupLog:53, BackupSaved:56, BackupStudyDay:59, BackupManager:62, BackupReader:129
+- `app/src/main/java/io/github/leroyjg/arabe/data/Backup.kt` (201 l.) — BackupFile:15, BackupResult:28, BackupCard:40, BackupLog:53, BackupSaved:56, BackupStudyDay:59, BackupManager:62, BackupReader:136
 - `app/src/main/java/io/github/leroyjg/arabe/data/ContentRepository.kt` (59 l.) — AssetContentSource:19, ContentState:29, ContentRepository:37
+- `app/src/main/java/io/github/leroyjg/arabe/data/DailyReviewStore.kt` (38 l.) — DailyReviewStore:11
 - `app/src/main/java/io/github/leroyjg/arabe/data/ProgressDatabase.kt` (156 l.) — ActivityResultEntity:31, CompletionRow:44, ProgressDao:51, ProgressDatabase:100, ProgressRepository:112
 - `app/src/main/java/io/github/leroyjg/arabe/data/ReviewDatabase.kt` (227 l.) — ReviewCardEntity:39, ReviewLogEntity:53, SavedItemEntity:65, ReviewDao:71, ReviewDatabase:128, ReviewCardEntity.toCard:139, ReviewCard.toEntity:146, ReviewRepository:159
 - `app/src/main/java/io/github/leroyjg/arabe/data/Settings.kt` (135 l.) — ThemeMode:9, Settings:12, SettingsRepository:49
@@ -44,14 +45,14 @@ Les fichiers `app/` ne se compilent que sur GitHub Actions.
 - `app/src/main/java/io/github/leroyjg/arabe/ui/GenderTag.kt` (78 l.) — GenderIcons:31, GenderTag:56
 - `app/src/main/java/io/github/leroyjg/arabe/ui/IconImages.kt` (98 l.) — IconImages:7
 - `app/src/main/java/io/github/leroyjg/arabe/ui/LoadingScreen.kt` (55 l.) — LoadingScreen:33
-- `app/src/main/java/io/github/leroyjg/arabe/ui/activity/ActivityScreen.kt` (848 l.) — ReviewKind:142, ActivityScreen:149, ReviewSessionScreen:195, ReviewPlanHolder:266, planReview:268, NothingToReview:302, Player:320, ImmersionLocals:396, PlayerTopBar:411, ComboSlot:434, ComboBadge:444, ScreenBody:463, ScreenBodyContent:472, BottomArea:510, BigButton:583, FeedbackPanel:594, EndScreen:678, StatTile:818, NoVoiceWarningState:830, NoVoiceWarning:835
+- `app/src/main/java/io/github/leroyjg/arabe/ui/activity/ActivityScreen.kt` (984 l.) — ReviewKind:147, ActivityScreen:157, ReviewSessionScreen:208, GrammarPlan:300, GrammarOutcome:303, ReviewPlan:306, ReviewPlanHolder:309, planReview:330, NothingToReview:389, Player:407, ImmersionLocals:489, PlayerTopBar:504, ComboSlot:527, ComboBadge:537, ScreenBody:556, ScreenBodyContent:565, BottomArea:603, BigButton:676, FeedbackPanel:687, EndScreen:771, GrammarSummary:922, StatTile:954, NoVoiceWarningState:966, NoVoiceWarning:971
 - `app/src/main/java/io/github/leroyjg/arabe/ui/activity/AnalysisViews.kt` (290 l.) — AnalysisContent:56, SentenceWords:139, FormulaCard:165, StepQuestion:236, ChipLabel:272
 - `app/src/main/java/io/github/leroyjg/arabe/ui/activity/ArabicKeyboard.kt` (350 l.) — SignKey:65, Keys:68, KeyboardColors:89, keyboardColors:105, ArabicKeyboard:132, HarakatBanner:196, KeyRow:222, RowScope.KeySurface:232, RowScope.LetterKey:255, RowScope.PunctuationKey:262, RowScope.SignKeyView:275, RowScope.SpaceKey:296, RowScope.DeleteKey:305
 - `app/src/main/java/io/github/leroyjg/arabe/ui/activity/Celebration.kt` (73 l.) — Piece:18, Confetti:32
 - `app/src/main/java/io/github/leroyjg/arabe/ui/activity/Games.kt` (410 l.) — SortContent:77, sortSound:168, SortCardText:175, CategoryLabel:184, SpotContent:193, BuildContent:232, MemoryContent:302, MemoryTile:363
 - `app/src/main/java/io/github/leroyjg/arabe/ui/activity/InstructionLine.kt` (155 l.) — InstructionLine:61, ExplicitInstruction:77, ArabicInstruction:88, HintLine:119, StatementHintLine:141
 - `app/src/main/java/io/github/leroyjg/arabe/ui/activity/Listening.kt` (428 l.) — vectorIcon:77, ListeningFormat.emoji:97, ListeningFormat.label:108, findListening:119, ListeningPlayer:133, rememberListeningPlayer:206, ListeningContent:216, PlayPauseButton:272, ProgressLine:293, ListenCount:304, Equalizer:322, ListeningReplay:364, TranscriptContent:390
-- `app/src/main/java/io/github/leroyjg/arabe/ui/activity/PlayerViewModel.kt` (567 l.) — Feedback:60, SessionKind:78, ActivityResult:85, PlayerViewModel:125
+- `app/src/main/java/io/github/leroyjg/arabe/ui/activity/PlayerViewModel.kt` (578 l.) — Feedback:60, SessionKind:78, ActivityResult:86, PlayerViewModel:126
 - `app/src/main/java/io/github/leroyjg/arabe/ui/activity/ScreenContents.kt` (986 l.) — Playback:99, Instruction:106, AutoPlay:112, SpokenArabic:124, PresentContent:134, WordRelations:184, RelationCard:209, InfoCard:241, TipContent:254, RappelView:276, ResumeView:299, NoteBox:325, CompareView:351, CompareSide:371, BreakdownView:387, GalleryView:419, ExampleCard:446, TipTable:465, TableRow:474, ContextView:495, DialogueReminder:517, playLines:533, DialogueContent:548, DialogueLines:576, McqContent:612, choiceState:650, QuestionContent:660, MultiContent:681, TxtView:706, TrueFalseContent:718, TypingContent:750, FillGapContent:792, RtlFlow:835, OrderContent:848, MatchContent:887, matchState:950, MatchTile:958, AnswerMatcher.Remark.label:980
 - `app/src/main/java/io/github/leroyjg/arabe/ui/activity/StudyTimer.kt` (59 l.) — now:19, SessionKind.studyKind:21, rememberStudyTimer:34
 - `app/src/main/java/io/github/leroyjg/arabe/ui/activity/TableViews.kt` (149 l.) — FillTableContent:42, GivenCell:99, WritableCell:110
@@ -63,7 +64,8 @@ Les fichiers `app/` ne se compilent que sur GitHub Actions.
 - `app/src/main/java/io/github/leroyjg/arabe/ui/main/MainScreen.kt` (109 l.) — Tab:40, MainScreen:48
 - `app/src/main/java/io/github/leroyjg/arabe/ui/main/WelcomeDialog.kt` (55 l.) — WelcomeDialog:29, Paragraph:52
 - `app/src/main/java/io/github/leroyjg/arabe/ui/report/ReportProblem.kt` (117 l.) — ReportProblemDialog:45, technicalInfo:97, openEmail:104
-- `app/src/main/java/io/github/leroyjg/arabe/ui/review/ReviewScreen.kt` (816 l.) — VocabularyFilter:113, ReviewScreen:129, WordEntry:217, VocabularyTab:227, normalize:360, DueBanner:364, ChartEntry:380, MasteryChart:384, Hatching:426, SavedRow:439, WordRow:460, nextReviewText:549, WordThumb:560, NewChip:580, StartButton:587, EmptyState:601, GrammarTab:616, LevelHeader:718, topicSummary:744, TopicRow:747, TopicSheet:769
+- `app/src/main/java/io/github/leroyjg/arabe/ui/review/DailyReview.kt` (25 l.) — DailyReview:11, DailyProgress:22
+- `app/src/main/java/io/github/leroyjg/arabe/ui/review/ReviewScreen.kt` (879 l.) — VocabularyFilter:115, ReviewScreen:131, WordEntry:238, VocabularyTab:248, normalize:389, DueBanner:393, DailyBanner:411, MoreLink:421, ChartEntry:429, MasteryChart:433, Hatching:475, SavedRow:488, WordRow:509, nextReviewText:598, WordThumb:609, NewChip:629, StartButton:636, EmptyState:650, GrammarTab:665, LevelHeader:781, topicSummary:807, TopicRow:810, TopicSheet:832
 - `app/src/main/java/io/github/leroyjg/arabe/ui/settings/SettingsScreen.kt` (570 l.) — SettingsScreen:105, Section:402, CollapsibleSection:418, ReportCard:444, SwitchRow:466, ReminderRows:481, <T>:515, ActionRow:533, LinkInfoRow:543, InfoRow:565
 - `app/src/main/java/io/github/leroyjg/arabe/ui/text/ArabicText.kt` (154 l.) — ReadingPrefs:33, displayArabic:43, ArabicText:51, arabicStyle:70, frenchSpacing:88, richText:93, RichText:115, Modifier.firstBaselineAt:149
 - `app/src/main/java/io/github/leroyjg/arabe/ui/theme/Theme.kt` (213 l.) — Brand:42, AppColors:50, appSwitchColors:156, Typography.withFontFamily:181, ArabeTheme:200, AppTheme:210
