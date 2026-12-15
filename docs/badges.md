@@ -658,6 +658,12 @@ deviendrait illisible sur du noir ; une pièce seule reste belle sur n'importe q
 remplacé au partage suivant et le téléphone peut vider ce dossier quand il veut. Moins d'une seconde, hors ligne,
 sans permission (`FileProvider`).
 
+**Règles de dessin (15 décembre)** : chaque icône est **centrée** dans la pièce (même écart à gauche et à droite,
+en haut et en bas), mesurée sur le dessin réel par `tools/centrer_icones_badges.js` (décalages dans
+`tools/icones_badges_centrage.json`, à relancer après toute modification d'icône) ; **pas d'œil** dans les
+dessins (l'oisillon sort de sa coquille, la chouette n'a que ses aigrettes et son bec) ; l'argent est un peu plus
+foncé pour se distinguer du platine.
+
 **Icônes (14 décembre)** : 99 icônes pour les 134 badges et idées, dessinées par `tools/icones_badges.js` (boîte
 de 100, traits arrondis comme les icônes des cours ; planche : `node tools/icones_badges.js --planche
 CATALOGUE.json SORTIE.html`, captures dans `docs/maquettes/badges-icones/`). **Badge secret gagné** : un ruban

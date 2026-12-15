@@ -124,14 +124,15 @@ const ICONES = {
   ailes: [{ d: 'M47 54C40 36 24 22 6 18C8 28 14 34 20 38C12 38 8 40 6 44C14 48 22 48 28 48C22 52 20 56 20 60C30 62 40 60 47 54Z', t: 'rotate(-30 47 54)' },
     { d: 'M53 54C60 36 76 22 94 18C92 28 86 34 80 38C88 38 92 40 94 44C86 48 78 48 72 48C78 52 80 56 80 60C70 62 60 60 53 54Z', t: 'rotate(30 53 54)' }, P(ellipse(50, 60, 6, 12))],
   // ---- Les deux ailes : un oiseau différent à chaque niveau ----
-  oisillon: [P('M50 26A14 14 0 0 1 64 40C64 42 63.6 44 63 45.6C70 50 74 57 74 64C74 76 63 84 50 84C37 84 26 76 26 64C26 57 30 50 37 45.6C36.4 44 36 42 36 40A14 14 0 0 1 50 26Z'),
-    P('M63 38L74 41L63 45Z'), { d: circle(55, 36, 2.6), fill: 'trou' }, S(3.5)('M46 26C46 20 50 16 54 16'), { d: 'M34 64C38 70 46 72 52 68', w: 4, fill: 'trou' },
-    S(4.5)('M44 84V91M40 91H48'), S(4.5)('M58 84V91M54 91H62')],
+  oisillon: [P(circle(50, 34, 15)), P(ellipse(50, 58, 21, 16)), P('M64 31L76 35L64 40Z'), S(3.5)('M46 20C45 14 49 10 54 10'),
+    { d: 'M22 62L31 53L40 61L50 51L60 61L69 53L78 62', w: 6, fill: 'trou' },
+    P('M22 62L31 53L40 61L50 51L60 61L69 53L78 62V68A28 22 0 0 1 22 68Z')],
   hirondelle: [P('M50 24C54 24 56 28 56 32C56 35 55 38 54 40C66 30 82 30 96 50C82 48 68 48 57 53C58 62 60 72 68 92C60 86 55 78 50 70C45 78 40 86 32 92C40 72 42 62 43 53C32 48 18 48 4 50C18 30 34 30 46 40C45 38 44 35 44 32C44 28 46 24 50 24Z')],
-  colombe: [P('M14 72L22 64C24 54 36 46 52 46C58 46 62 47 66 48C68 40 74 36 80 38C84 39 86 42 86 45L94 48L86 50C84 58 78 64 70 68C62 74 48 76 36 74L22 80Z'), P('M42 50C40 34 50 18 70 10C68 22 66 34 60 48Z'), { d: circle(79, 43, 2), fill: 'trou' }],
+  colombe: [P('M14 72L22 64C24 54 36 46 52 46C58 46 62 47 66 48C68 40 74 36 80 38C84 39 86 42 86 45L94 48L86 50C84 58 78 64 70 68C62 74 48 76 36 74L22 80Z'), P('M42 50C40 34 50 18 70 10C68 22 66 34 60 48Z'), { d: 'M34 56C42 52 52 52 60 58', w: 3.5, fill: 'trou' }],
   faucon: [P('M50 22C53 22 55 25 55 28C55 30 54.6 32 54 34C66 36 80 38 94 44C80 48 68 50 56 52C57 60 58 68 59 80L50 78L41 80C42 68 43 60 44 52C32 50 20 48 6 44C20 38 34 36 46 34C45.4 32 45 30 45 28C45 25 47 22 50 22Z')],
   aigle: [P('M50 18C54 18 56 22 56 26C56 28 55.6 30 55 32C64 28 76 28 88 32L96 38L88 40L94 45L86 47L90 52L81 54C72 54 63 54 57 56C59 62 62 68 63 74L56 77L50 74L44 77L37 74C38 68 41 62 43 56C37 54 28 54 19 54L10 52L14 47L6 45L12 40L4 38L12 32C24 28 36 28 45 32C44.4 30 44 28 44 26C44 22 46 18 50 18Z')],
-  nuages: [P('M14 74A10 10 0 0 1 22 62A13 13 0 0 1 46 58A11 11 0 0 1 62 66A9 9 0 0 1 64 84H18A9 9 0 0 1 14 74Z'), { d: 'M56 70A11 11 0 0 1 76 62A12 12 0 0 1 92 74A8 8 0 0 1 88 86H60A8 8 0 0 1 56 70Z', fill: 'trou' }, P('M56 70A11 11 0 0 1 76 62A12 12 0 0 1 92 74A8 8 0 0 1 88 86H60A8 8 0 0 1 56 70Z'), S(4.5)('M40 28C44 24 48 24 52 30C56 24 60 24 64 28'), S(3)('M66 42C68 40 70 40 72 43C74 40 76 40 78 42'), P(circle(80, 22, 7))],
+  nuages: [P('M6 74A14 14 0 0 1 18 56A18 18 0 0 1 48 46A17 17 0 0 1 78 54A13 13 0 0 1 94 72A10 10 0 0 1 86 88H16A10 10 0 0 1 6 74Z'),
+    ...[[36, 22, 1.25], [62, 32, .85], [76, 18, .7]].map(([x, y, k]) => P(`M${f(x - 12 * k)} ${f(y + 2 * k)}C${f(x - 9 * k)} ${f(y - 5 * k)} ${f(x - 4 * k)} ${f(y - 5 * k)} ${f(x)} ${f(y)}C${f(x + 4 * k)} ${f(y - 5 * k)} ${f(x + 9 * k)} ${f(y - 5 * k)} ${f(x + 12 * k)} ${f(y + 2 * k)}C${f(x + 8 * k)} ${f(y - 1 * k)} ${f(x + 3 * k)} ${f(y + 1 * k)} ${f(x)} ${f(y + 4 * k)}C${f(x - 3 * k)} ${f(y + 1 * k)} ${f(x - 8 * k)} ${f(y - 1 * k)} ${f(x - 12 * k)} ${f(y + 2 * k)}Z`))],
   bulles: [P('M14 22H60A8 8 0 0 1 68 30V52A8 8 0 0 1 60 60H32L20 70V60H14A8 8 0 0 1 6 52V30A8 8 0 0 1 14 22Z'), S(6)('M70 40H86A8 8 0 0 1 94 48V66A8 8 0 0 1 86 74H84V84L74 74H50A8 8 0 0 1 42 66V64')],
   bouclier: [P('M50 12L84 24V48C84 68 70 82 50 90C30 82 16 68 16 48V24Z'), { ...etoile(50, 50, 18), fill: 'trou' }],
   ancre: [S(7)(circle(50, 20, 7)), S(7)(line(50, 27, 50, 86)), S(7)(line(34, 40, 66, 40)), S(7)('M18 58C18 76 34 86 50 86C66 86 82 76 82 58'), P('M10 62L18 50L26 62Z'), P('M74 62L82 50L90 62Z')],
@@ -174,7 +175,10 @@ const ICONES = {
   livre_etoile: [P('M14 32C26 26 40 26 48 34V86C40 78 26 78 14 84Z'), P('M86 32C74 26 60 26 52 34V86C60 78 74 78 86 84Z'), etoile(50, 16, 10)],
   // ---- Moments rares ----
   lever: [P('M22 66A28 28 0 0 1 78 66Z'), ...[-60, -30, 0, 30, 60].map(a => S(6)(line(50 + 34 * Math.sin(a * Math.PI / 180), 66 - 34 * Math.cos(a * Math.PI / 180), 50 + 44 * Math.sin(a * Math.PI / 180), 66 - 44 * Math.cos(a * Math.PI / 180)))), sol(10, 90, 76, 6), sol(26, 74, 88, 5)],
-  chouette: [P('M50 22C68 22 78 36 78 56C78 74 66 86 50 86C34 86 22 74 22 56C22 36 32 22 50 22Z'), P('M26 32L22 12L40 24Z'), P('M74 32L78 12L60 24Z'), { d: circle(38, 48, 10), fill: 'trou' }, { d: circle(62, 48, 10), fill: 'trou' }, P(circle(38, 48, 4)), P(circle(62, 48, 4)), { d: 'M46 60L50 68L54 60Z', fill: 'trou' }],
+  chouette: [P('M50 22C66 22 74 34 74 52C74 70 64 82 50 82C36 82 26 70 26 52C26 34 34 22 50 22Z'), P('M29 34L25 12L42 25Z'), P('M71 34L75 12L58 25Z'),
+    { d: 'M46 40L50 49L54 40Z', fill: 'trou' },
+    { d: 'M30 56C32 68 38 76 46 80', w: 3, fill: 'trou' }, { d: 'M70 56C68 68 62 76 54 80', w: 3, fill: 'trou' },
+    S(6)(line(12, 88, 88, 88)), S(5)(line(42, 82, 40, 88)), S(5)(line(58, 82, 60, 88)), etoile(12, 40, 6), etoile(88, 50, 5)],
   main: [P('M30 52V30A6 6 0 0 1 42 30V48V22A6 6 0 0 1 54 22V48V26A6 6 0 0 1 66 26V50V38A6 6 0 0 1 78 38V62C78 78 66 90 52 90C40 90 32 82 26 72L16 56A6 6 0 0 1 26 50Z'), S(4)('M84 18C88 22 90 28 88 34'), S(4)('M14 22C16 18 20 14 26 12')],
   enveloppe: [P(rrect(12, 26, 76, 52, 7)), { d: 'M16 32L50 56L84 32', w: 6, fill: 'trou' }],
   ampoule: [P('M50 12A26 26 0 0 1 66 58V66H34V58A26 26 0 0 1 50 12Z'), P(rrect(36, 70, 28, 7, 3)), P(rrect(40, 80, 20, 7, 3)), { d: 'M44 50L50 40L56 50', w: 4, fill: 'trou' }],
@@ -216,25 +220,29 @@ const ICONES = {
   matn_coeur: [...T(ajroumiya(), -4, 10, .8), coeur(82, 72, .38)],
 };
 
-module.exports = { ICONES };
+module.exports = { ICONES, iconeSvg: (...a) => iconeSvg(...a) };
 
 // ---------- Rendu SVG (pièce gravée, style A) ----------
 const NIV = {
   1: { nom: 'Bronze', clair: '#F3C08A', moyen: '#C47F43', sombre: '#7A4520', grave: '#5E3214', et: '#A86A35' },
-  2: { nom: 'Argent', clair: '#FFFFFF', moyen: '#C4CBD3', sombre: '#7D8793', grave: '#56606B', et: '#8A939D' },
+  2: { nom: 'Argent', clair: '#F2F4F6', moyen: '#B7BFC8', sombre: '#717B87', grave: '#4D5661', et: '#828B95' },
   3: { nom: 'Or', clair: '#FFF1B8', moyen: '#E8B93A', sombre: '#A87A12', grave: '#7A570B', et: '#C9971C' },
   4: { nom: 'Platine', clair: '#FFFFFF', moyen: '#DCDDEA', sombre: '#8F93AD', grave: '#555A75', et: '#767C99' },
   5: { nom: 'Diamant', clair: '#FFFFFF', moyen: '#C4EEF8', sombre: '#5FA8C2', grave: '#2B6A82', et: '#4A98B5' },
   6: { nom: 'Émeraude', clair: '#A9F2C8', moyen: '#17A060', sombre: '#0B5E36', grave: '#064028', et: '#0B7A4B' },
 };
 let uid = 0;
-function iconeSvg(nom, couleur, fondTrou) {
-  return (ICONES[nom] || []).map(e => {
+// Décalage qui centre chaque icône dans sa boîte (calculé sur le dessin réel par tools/centrer_icones_badges.js).
+const CENTRAGE_FICHIER = __dirname + '/icones_badges_centrage.json';
+const CENTRAGE = fs.existsSync(CENTRAGE_FICHIER) ? JSON.parse(fs.readFileSync(CENTRAGE_FICHIER, 'utf8')) : {};
+function iconeSvg(nom, couleur, fondTrou, brut = false) {
+  const [dx, dy] = brut ? [0, 0] : (CENTRAGE[nom] || [0, 0]);
+  return `<g transform="translate(${dx} ${dy})">` + (ICONES[nom] || []).map(e => {
     const t = e.t ? ` transform="${e.t}"` : '';
     const c = e.fill === 'trou' ? fondTrou : couleur;
     if (e.w) return `<path d="${e.d}" fill="none" stroke="${c}" stroke-width="${e.w}" stroke-linecap="round" stroke-linejoin="round"${t}/>`;
     return `<path d="${e.d}" fill="${c}"${e.rule ? ` fill-rule="${e.rule}"` : ''}${t}/>`;
-  }).join('');
+  }).join('') + '</g>';
 }
 function piece(nom, n) {
   const id = 'b' + (++uid);
