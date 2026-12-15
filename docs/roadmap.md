@@ -14,7 +14,7 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
   (type, titre, durée, étiquette « Fait » si terminée, « Chapitre N », titre du chapitre, une phrase `summary`,
   bouton « Commencer »). Les 190 phrases sont dans les `chapter.json` ; tout nouveau chapitre doit en avoir une
   (le validateur l'exige). Réviser › « ouvrir la leçon » reste direct.
-- **Badges : planifiés avec l'utilisateur (14 et 15 décembre).** Décisions, catalogue de 127 badges et icônes dans
+- **Badges : planifiés avec l'utilisateur (14 et 15 décembre).** Décisions, catalogue de 178 badges et icônes dans
   `docs/badges.md` ; bloc de révision du jour dans `docs/charge-revisions.md` ; maquettes dans `docs/maquettes/`.
   Rien n'est codé ; ordre prévu : les révisions, puis les badges.
 - **Durée totale estimée des cours :** environ 207 h 36 (12 456 minutes, `TimeEstimate`, leçons et défis, hors

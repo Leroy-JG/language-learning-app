@@ -1,7 +1,7 @@
 # Badges — plan (bêta 1, rien n'est codé)
 
-> Planification avec l'utilisateur (14 décembre) : décisions en § 1, catalogue complet en § 4 (127 badges dont
-> 24 secrets, plus 7 idées à valider), questions encore ouvertes en § 9. Maquettes : `docs/maquettes/badges-styles.html` (style, niveaux,
+> Planification avec l'utilisateur (14 décembre) : décisions en § 1, catalogue complet en § 4 (178 badges dont
+> 33 secrets), questions encore ouvertes en § 9. Maquettes : `docs/maquettes/badges-styles.html` (style, niveaux,
 > écrans, fenêtres) et `docs/maquettes/badges-catalogue.html` (la liste de tous les badges).
 
 ## 1. Décisions de l'utilisateur (14 décembre)
@@ -67,14 +67,14 @@
 
 | N° | Niveau | Couleur | Badges (catalogue § 4) |
 |---|---|---|---|
-| 1 | Bronze | brun cuivré | 22 |
-| 2 | Argent | gris clair | 22 |
-| 3 | Or | jaune doré | 20 |
-| 4 | Platine | blanc lavande | 24 |
-| 5 | Diamant | blanc bleuté | 24 |
-| 6 | Émeraude | vert de Loura (secrets seulement) | 15 |
+| 1 | Bronze | brun cuivré | 32 |
+| 2 | Argent | gris clair | 31 |
+| 3 | Or | jaune doré | 31 |
+| 4 | Platine | blanc lavande | 34 |
+| 5 | Diamant | blanc bleuté | 30 |
+| 6 | Émeraude | vert de Loura (secrets seulement) | 20 |
 
-## 4. Le catalogue (proposition : 127 badges, dont 24 secrets, plus 7 idées à valider)
+## 4. Le catalogue (178 badges, dont 33 secrets)
 
 Ordres de grandeur du contenu : 7 cours, 144 chapitres, 39 défis, 7 examens finaux, 2 672 activités dont 188
 dialogues et 10 compréhensions orales, environ 3 250 mots et 1 450 points de grammaire.
@@ -131,6 +131,11 @@ automatique.
 
 Huitième passage (15 décembre) : « Les deux ailes » : Oisillon, Hirondelle, Colombe, Faucon, Aigle (diamant)
 et **« Au-dessus des nuages »** en émeraude (choix de l'utilisateur) ; « Albatros » disparaît.
+
+Neuvième passage (15 décembre) : **l'utilisateur garde toutes les idées** des deux séries ; elles sont rangées
+dans les catégories (nouvelle catégorie « Savoir-faire » : écriture arabe, analyse grammaticale, consignes en
+arabe, touche-à-tout) ; « Mission accomplie » devient le premier badge de la famille « Missions du jour ». Chaque
+oiseau des « deux ailes » a son dessin ; toutes les icônes : `docs/maquettes/badges-icones/`.
 
 ### Comment les seuils sont calés
 
@@ -208,6 +213,28 @@ _Revenir souvent, même un peu._
 | Diamant | **Palmeraie** ⏱ | 180 jours d'étude au total (pas forcément d'affilée) |
 | Émeraude | **Oasis** 🔒 secret ⏱ | 365 jours d'étude au total (pas forcément d'affilée) |
 
+**Missions du jour** (icône : drapeau, même icône pour les six, **nouveau**)
+
+| Niveau | Badge | Comment le gagner |
+|---|---|---|
+| Bronze | **Mission accomplie** | Terminer pour la première fois les révisions de vocabulaire du jour |
+| Argent | **Bonne habitude** ⏱ | Terminer 7 fois les révisions de vocabulaire du jour (pas forcément d'affilée) |
+| Or | **Routine** ⏱ | Terminer 30 fois les révisions de vocabulaire du jour (pas forcément d'affilée) |
+| Platine | **Discipline** ⏱ | Terminer 75 fois les révisions de vocabulaire du jour (pas forcément d'affilée) |
+| Diamant | **Pilier** ⏱ | Terminer 150 fois les révisions de vocabulaire du jour (pas forcément d'affilée) |
+| Émeraude | **Inébranlable** 🔒 secret ⏱ | Terminer 300 fois les révisions de vocabulaire du jour (pas forcément d'affilée) |
+
+**Badges uniques**
+
+| Niveau | Badge | Comment le gagner |
+|---|---|---|
+| Bronze | **Un mois avec Loura** *(nouveau)* ⏱ | Faire une séance au moins un mois après sa toute première |
+| Argent | **Double mission** *(nouveau)* ⏱ | Terminer le même jour les révisions de vocabulaire et de grammaire du jour |
+| Or | **Rituel** *(nouveau)* ⏱ | Étudier à peu près à la même heure (à une heure près) sept jours d'affilée |
+| Or | **Six mois avec Loura** *(nouveau)* ⏱ | Faire une séance au moins six mois après sa toute première |
+| Or | **Fidèle des week-ends** *(nouveau)* ⏱ | Au moins une séance chaque samedi et chaque dimanche pendant quatre week-ends d'affilée |
+| Platine | **Douze mois** *(nouveau)* ⏱ | Étudier au moins un jour par mois pendant douze mois d'affilée |
+
 
 ### Parcours
 
@@ -245,6 +272,17 @@ _Avancer dans les cours._
 | Platine | **Orateur** | 60 dialogues terminés |
 | Diamant | **Conteur** | 120 dialogues terminés |
 | Émeraude | **Poète** 🔒 secret | Tous les dialogues de l'app terminés |
+
+**Mots découverts** (icône : étoile, icône qui évolue d'un badge à l'autre, **nouveau**)
+
+| Niveau | Badge | Comment le gagner |
+|---|---|---|
+| Bronze | **Première étoile** | 25 mots rencontrés dans les leçons |
+| Argent | **Constellation** | 150 mots rencontrés dans les leçons |
+| Or | **Ciel étoilé** | 500 mots rencontrés dans les leçons |
+| Platine | **Voie lactée** | 1 000 mots rencontrés dans les leçons |
+| Diamant | **Galaxie** | 2 000 mots rencontrés dans les leçons |
+| Émeraude | **Univers** 🔒 secret | Tous les mots de l'app rencontrés dans les leçons |
 
 **Badges uniques**
 
@@ -297,6 +335,48 @@ _Se mesurer aux quiz du professeur._
 | Diamant | **Examen parfait** 🔒 secret | Obtenir 20/20 à un examen final |
 | Émeraude | **Grand chelem** 🔒 secret | Obtenir 20/20 aux sept examens finaux |
 
+**Badges uniques**
+
+| Niveau | Badge | Comment le gagner |
+|---|---|---|
+| Argent | **En progrès** *(nouveau)* | Améliorer d'au moins 4 points sa note à un défi ou un examen déjà passé |
+
+
+### Savoir-faire
+
+_Écrire, analyser, tout essayer, passer à l'arabe._
+
+**Écriture arabe** (icône : écriture, même icône pour les six, **nouveau**)
+
+| Niveau | Badge | Comment le gagner |
+|---|---|---|
+| Bronze | **Première lettre** | Un premier mot écrit en arabe sans faute du premier coup |
+| Argent | **Lettre à lettre** | 25 mots ou phrases écrits en arabe sans faute du premier coup |
+| Or | **Mot à mot** | 100 mots ou phrases écrits en arabe sans faute du premier coup |
+| Platine | **Phrase à phrase** | 300 mots ou phrases écrits en arabe sans faute du premier coup |
+| Diamant | **Page entière** | 800 mots ou phrases écrits en arabe sans faute du premier coup |
+| Émeraude | **Main de maître** 🔒 secret | 2 000 mots ou phrases écrits en arabe sans faute du premier coup |
+
+**Analyse grammaticale** (icône : loupe, même icône pour les six, **nouveau**)
+
+| Niveau | Badge | Comment le gagner |
+|---|---|---|
+| Bronze | **Loupe** | Un premier écran « analyse » réussi |
+| Argent | **Enquêteur** | 10 écrans « analyse » réussis |
+| Or | **Détective** | 40 écrans « analyse » réussis |
+| Platine | **Inspecteur** | 100 écrans « analyse » réussis |
+| Diamant | **Expert** | 200 écrans « analyse » réussis |
+| Émeraude | **Grand expert** 🔒 secret | Tous les écrans « analyse » de l'app réussis |
+
+**Badges uniques**
+
+| Niveau | Badge | Comment le gagner |
+|---|---|---|
+| Bronze | **Premières consignes en arabe** *(nouveau)* | Terminer une leçon dont les consignes sont en arabe |
+| Or | **Touche-à-tout** *(nouveau)* | Réussir au moins une fois chacun des types d'exercices de l'app *(compté à partir de la mise à jour)* |
+| Or | **Sur le bout des doigts** *(nouveau)* | Une séance de révision où tous les mots sont écrits sans faute (au moins 10) *(compté à partir de la mise à jour)* |
+| Platine | **Tout en arabe** *(nouveau)* | Terminer un chapitre dont les consignes et les corrections sont en arabe (palier 7) |
+
 
 ### Maîtrise
 
@@ -324,6 +404,17 @@ _Ce que la mémoire retient vraiment._
 | Diamant | **Palais** | 600 points de grammaire au niveau « solide » |
 | Émeraude | **Citadelle** 🔒 secret | 900 points de grammaire au niveau « solide » |
 
+**Reconquête** (icône : bouclier, même icône pour les six, **nouveau**)
+
+| Niveau | Badge | Comment le gagner |
+|---|---|---|
+| Bronze | **Retrouvailles** | 5 mots oubliés puis redevenus « solides » |
+| Argent | **Tenace** | 25 mots oubliés puis redevenus « solides » |
+| Or | **Obstiné** | 100 mots oubliés puis redevenus « solides » |
+| Platine | **Increvable** | 250 mots oubliés puis redevenus « solides » |
+| Diamant | **Inoxydable** | 500 mots oubliés puis redevenus « solides » |
+| Émeraude | **Indestructible** 🔒 secret | 1 000 mots oubliés puis redevenus « solides » |
+
 **Cartes révisées** (icône : paquet, même icône pour les six)
 
 | Niveau | Badge | Comment le gagner |
@@ -346,6 +437,12 @@ _Ce que la mémoire retient vraiment._
 | Diamant | **Maître archer** | 200 leçons terminées avec toutes les réponses justes du premier coup |
 | Émeraude | **Sans faille** 🔒 secret | 400 leçons terminées avec toutes les réponses justes du premier coup |
 
+**Badges uniques**
+
+| Niveau | Badge | Comment le gagner |
+|---|---|---|
+| Diamant | **Le matn par cœur** 🔒 secret *(nouveau)* | Les 46 passages du matn d'Al-Ajroumiya au niveau « solide » |
+
 
 ### Premières fois
 
@@ -361,6 +458,14 @@ _Les petits débuts, pour se lancer._
 | Bronze | **Mon premier favori** | Ajouter un mot à ses favoris |
 | Bronze | **Rendez-vous** | Activer un rappel |
 
+**Badges uniques**
+
+| Niveau | Badge | Comment le gagner |
+|---|---|---|
+| Bronze | **Curieux** *(nouveau)* | Chercher un mot dans Réviser *(compté à partir de la mise à jour)* |
+| Bronze | **Le bon réflexe** *(nouveau)* | Ouvrir une leçon depuis « Revoir la leçon » et la terminer *(compté à partir de la mise à jour)* |
+| Bronze | **Fier de moi** *(nouveau)* | Partager un badge pour la première fois *(compté à partir de la mise à jour)* |
+
 
 ### Beaux moments
 
@@ -374,13 +479,20 @@ _Des exploits ponctuels, plus ou moins rares._
 | Bronze | **Encore une fois** | Refaire une leçon déjà réussie |
 | Argent | **Week-end studieux** ⏱ | Faire une leçon le samedi et le dimanche d'un même week-end |
 | Argent | **Révision parfaite** | Terminer les révisions de vocabulaire du jour sans aucune erreur (au moins 20 mots) |
-| Bronze | **Mission accomplie** | Terminer les révisions de vocabulaire du jour |
 | Argent | **Sur ta lancée** | 20 bonnes réponses d'affilée dans une séance *(compté à partir de la mise à jour)* |
 | Or | **Journée bien remplie** ⏱ | Terminer toutes les activités d'un chapitre le même jour |
 | Or | **Écoute parfaite** | Une compréhension orale avec toutes les réponses justes du premier coup |
 | Or | **Inarrêtable** | 50 bonnes réponses d'affilée dans une séance *(compté à partir de la mise à jour)* |
 | Platine | **Oreille attentive** | Terminer les dix compréhensions orales |
 | Platine | **Chapitre parfait** | Terminer toutes les activités d'un chapitre sans aucune faute du premier coup |
+
+**Badges uniques**
+
+| Niveau | Badge | Comment le gagner |
+|---|---|---|
+| Argent | **Coup de cœur** *(nouveau)* | Avoir 50 mots dans ses favoris |
+| Argent | **Bilan parfait** *(nouveau)* | Réussir un bilan de chapitre avec toutes les réponses justes du premier coup |
+| Platine | **Dix à la suite** *(nouveau)* | Terminer 10 leçons sans faute l'une après l'autre |
 
 
 ### Moments rares
@@ -400,6 +512,14 @@ _Tous secrets : on les découvre en les gagnant._
 | Platine | **Jour rare** 🔒 secret ⏱ | Faire une séance un 29 février |
 | Diamant | **Un an avec Loura** 🔒 secret ⏱ | Faire une séance au moins un an après sa toute première |
 
+**Badges uniques**
+
+| Niveau | Badge | Comment le gagner |
+|---|---|---|
+| Bronze | **Accroche-toi** 🔒 secret *(nouveau)* | Terminer une leçon malgré au moins cinq erreurs |
+| Or | **Retour en force** 🔒 secret *(nouveau)* ⏱ | Après au moins 30 jours sans séance, enchaîner 7 jours d'affilée |
+| Platine | **Les quatre saisons** 🔒 secret *(nouveau)* ⏱ | Faire des séances en hiver, au printemps, en été et en automne |
+
 
 ### Collection
 
@@ -416,102 +536,11 @@ _Les badges des badges._
 | Diamant | **Trésor royal** | 80 badges gagnés |
 | Émeraude | **Cabinet des merveilles** 🔒 secret | Gagner tous les autres badges qui ne sont pas secrets |
 
-
-### Nouvelles idées (à valider)
-
-_Pas encore dans le catalogue : dis-moi lesquelles garder._
-
 **Badges uniques**
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
-| Bronze | **Fier de moi** | Partager un badge pour la première fois *(compté à partir de la mise à jour)* |
-| Argent | **Coup de cœur** | Avoir 50 mots dans ses favoris |
-| Argent | **Bilan parfait** | Réussir un bilan de chapitre avec toutes les réponses justes du premier coup |
-| Or | **Fidèle des week-ends** ⏱ | Au moins une séance chaque samedi et chaque dimanche pendant quatre week-ends d'affilée |
-| Or | **Retour en force** 🔒 secret ⏱ | Après au moins 30 jours sans séance, enchaîner 7 jours d'affilée |
-| Platine | **Dix à la suite** | Terminer 10 leçons sans faute l'une après l'autre |
-| Platine | **Les quatre saisons** 🔒 secret ⏱ | Faire des séances en hiver, au printemps, en été et en automne |
-
-
-### Nouvelles idées (deuxième série)
-
-_Inspirées d'autres systèmes de badges, adaptées à Loura : dis-moi lesquelles garder._
-
-**Écriture arabe** (icône : écriture, même icône pour les six)
-
-| Niveau | Badge | Comment le gagner |
-|---|---|---|
-| Bronze | **Première lettre** | Un premier mot écrit en arabe sans faute du premier coup |
-| Argent | **Lettre à lettre** | 25 mots ou phrases écrits en arabe sans faute du premier coup |
-| Or | **Mot à mot** | 100 mots ou phrases écrits en arabe sans faute du premier coup |
-| Platine | **Phrase à phrase** | 300 mots ou phrases écrits en arabe sans faute du premier coup |
-| Diamant | **Page entière** | 800 mots ou phrases écrits en arabe sans faute du premier coup |
-| Émeraude | **Main de maître** 🔒 secret | 2 000 mots ou phrases écrits en arabe sans faute du premier coup |
-
-**Analyse grammaticale** (icône : loupe, même icône pour les six)
-
-| Niveau | Badge | Comment le gagner |
-|---|---|---|
-| Bronze | **Loupe** | Un premier écran « analyse » réussi |
-| Argent | **Enquêteur** | 10 écrans « analyse » réussis |
-| Or | **Détective** | 40 écrans « analyse » réussis |
-| Platine | **Inspecteur** | 100 écrans « analyse » réussis |
-| Diamant | **Expert** | 200 écrans « analyse » réussis |
-| Émeraude | **Grand expert** 🔒 secret | Tous les écrans « analyse » de l'app réussis |
-
-**Mots découverts** (icône : étoile, icône qui évolue d'un badge à l'autre)
-
-| Niveau | Badge | Comment le gagner |
-|---|---|---|
-| Bronze | **Première étoile** | 25 mots rencontrés dans les leçons |
-| Argent | **Constellation** | 150 mots rencontrés dans les leçons |
-| Or | **Ciel étoilé** | 500 mots rencontrés dans les leçons |
-| Platine | **Voie lactée** | 1 000 mots rencontrés dans les leçons |
-| Diamant | **Galaxie** | 2 000 mots rencontrés dans les leçons |
-| Émeraude | **Univers** 🔒 secret | Tous les mots de l'app rencontrés dans les leçons |
-
-**Reconquête** (icône : bouclier, même icône pour les six)
-
-| Niveau | Badge | Comment le gagner |
-|---|---|---|
-| Bronze | **Retrouvailles** | 5 mots oubliés puis redevenus « solides » |
-| Argent | **Tenace** | 25 mots oubliés puis redevenus « solides » |
-| Or | **Obstiné** | 100 mots oubliés puis redevenus « solides » |
-| Platine | **Increvable** | 250 mots oubliés puis redevenus « solides » |
-| Diamant | **Inoxydable** | 500 mots oubliés puis redevenus « solides » |
-| Émeraude | **Indestructible** 🔒 secret | 1 000 mots oubliés puis redevenus « solides » |
-
-**Missions du jour** (icône : drapeau, même icône pour les six)
-
-| Niveau | Badge | Comment le gagner |
-|---|---|---|
-| Bronze | **Mission accomplie** | Terminer pour la première fois les révisions de vocabulaire du jour |
-| Argent | **Bonne habitude** ⏱ | Terminer 7 fois les révisions de vocabulaire du jour (pas forcément d'affilée) |
-| Or | **Routine** ⏱ | Terminer 30 fois les révisions de vocabulaire du jour (pas forcément d'affilée) |
-| Platine | **Discipline** ⏱ | Terminer 75 fois les révisions de vocabulaire du jour (pas forcément d'affilée) |
-| Diamant | **Pilier** ⏱ | Terminer 150 fois les révisions de vocabulaire du jour (pas forcément d'affilée) |
-| Émeraude | **Inébranlable** 🔒 secret ⏱ | Terminer 300 fois les révisions de vocabulaire du jour (pas forcément d'affilée) |
-
-**Badges uniques**
-
-| Niveau | Badge | Comment le gagner |
-|---|---|---|
-| Bronze | **Curieux** | Chercher un mot dans Réviser *(compté à partir de la mise à jour)* |
-| Bronze | **Le bon réflexe** | Ouvrir une leçon depuis « Revoir la leçon » et la terminer *(compté à partir de la mise à jour)* |
-| Bronze | **Premières consignes en arabe** | Terminer une leçon dont les consignes sont en arabe |
-| Bronze | **Accroche-toi** 🔒 secret | Terminer une leçon malgré au moins cinq erreurs |
-| Bronze | **Un mois avec Loura** ⏱ | Faire une séance au moins un mois après sa toute première |
-| Argent | **Double mission** ⏱ | Terminer le même jour les révisions de vocabulaire et de grammaire du jour |
-| Argent | **En progrès** | Améliorer d'au moins 4 points sa note à un défi ou un examen déjà passé |
-| Or | **Rituel** ⏱ | Étudier à peu près à la même heure (à une heure près) sept jours d'affilée |
-| Or | **Touche-à-tout** | Réussir au moins une fois chacun des types d'exercices de l'app *(compté à partir de la mise à jour)* |
-| Or | **Six mois avec Loura** ⏱ | Faire une séance au moins six mois après sa toute première |
-| Or | **Sur le bout des doigts** | Une séance de révision où tous les mots sont écrits sans faute (au moins 10) *(compté à partir de la mise à jour)* |
-| Platine | **Tout en arabe** | Terminer un chapitre dont les consignes et les corrections sont en arabe (palier 7) |
-| Platine | **Douze mois** ⏱ | Étudier au moins un jour par mois pendant douze mois d'affilée |
-| Platine | **Famille au complet** | Obtenir tous les badges visibles d'une famille, jusqu'au diamant |
-| Diamant | **Le matn par cœur** 🔒 secret | Les 46 passages du matn d'Al-Ajroumiya au niveau « solide » |
+| Platine | **Famille au complet** *(nouveau)* | Obtenir tous les badges visibles d'une famille, jusqu'au diamant |
 
 ## 5. Ce que l'app sait déjà mesurer
 
