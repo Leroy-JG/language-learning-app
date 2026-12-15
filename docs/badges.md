@@ -186,7 +186,7 @@ _Revenir souvent, même un peu._
 | Diamant | **Fleuve** ⏱ | Au moins une révision chaque jour pendant 90 jours d'affilée |
 | Émeraude | **Océan** 🔒 secret ⏱ | Au moins une révision chaque jour pendant 180 jours d'affilée |
 
-**Les deux ailes** (icône : ailes, même icône pour les six, **noms revus**)
+**Les deux ailes** (icône : oiseaux, icône qui évolue d'un badge à l'autre, **noms revus**)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
@@ -582,6 +582,26 @@ d'avant la mise à jour est pris tel quel pour le rattrapage.
 - **Plusieurs badges d'un coup** : une fenêtre après l'autre, sans en perdre aucune si on quitte l'app.
 - **Performance** : évaluation en arrière-plan, après chaque séance ; jamais pendant une séance.
 - **Tests** dans `core/` pour chaque condition (seuils, séries, anti-triche, rattrapage, dates retrouvées).
+
+## 6 quater. Contenu ajouté plus tard, et module de l'alphabet (15 décembre)
+
+L'app suppose aujourd'hui qu'on sait lire l'alphabet ; un module « l'alphabet » placé avant tous les cours est
+envisagé. Badges à risque et règle retenue pour chacun :
+
+| Risque | Badges | Règle |
+|---|---|---|
+| Un nombre écrit dans le nom ou la condition devient faux | Explorateur (« les sept cours »), Tout Loura, Au-delà des tomes (« les trois cours bonus »), Grand chelem (« les sept examens »), Oreille attentive (« les dix écoutes »), Le matn par cœur (« les 46 passages ») | Conditions écrites **sans nombre** (« tous les cours », « toutes les compréhensions orales »), calculées sur le contenu du moment |
+| « Tous les … » devient plus difficile | Académie, Maître calligraphe, Poète, Invaincu, Univers, Grand expert, Touche-à-tout, Cabinet des merveilles | Normal : un badge déjà gagné reste ; les nouveaux élèves doivent aussi faire le contenu nouveau |
+| Les lettres comptées comme des mots | Mots découverts, Mots solides, Reconquête, Écriture arabe, Cartes révisées | Les éléments du module de l'alphabet (lettres, formes) forment une **sorte à part** ; ils ne comptent pas dans les badges de mots, mais dans des badges à eux |
+| Obliger quelqu'un qui sait lire à faire l'alphabet | Académie, Mots découverts « tous », Explorateur, Tout Loura, chapitres et leçons | Le module porte une marque `prealable` dans son `level.json` : il est **exclu des « tous les … »** ; ses chapitres et leçons comptent quand même dans les paliers chiffrés (« 20 chapitres terminés »), ce qui aide les débutants |
+| Un cours sans examen final | « … validé », Tout Loura, Grand chelem, Du premier coup | Un cours sans examen n'a que son badge « … terminé » et n'entre pas dans les badges d'examens |
+| Un cours ajouté | « … terminé », « … validé » | Créés à partir de la liste des cours (`course.json`), avec l'icône du cours ; identifiants tirés de l'id du cours, jamais renommés |
+| Un niveau du cours mal placé pour un cours facile | « … terminé » en platine, « … validé » en diamant | Le niveau peut être réglé par cours (champ facultatif du `level.json`), par défaut platine et diamant |
+
+Badges propres au module de l'alphabet (à écrire avec lui) : par exemple « Alphabet terminé », « Les lettres
+solides », « Première lettre écrite », sans toucher aux autres.
+
+Badges sans risque : séries et jours d'étude, moments rares, ancienneté, premières fois, paliers chiffrés.
 
 ## 7. À l'écran
 
