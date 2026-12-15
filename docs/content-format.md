@@ -449,8 +449,10 @@ mélangés à chaque fois.
   ]
 }
 ```
-Une ligne = un audio. Pendant la lecture, la ligne en cours est surlignée ; on peut rejouer une
-ligne en la touchant et afficher ou masquer les traductions.
+Une ligne = un audio. « Écouter le dialogue » enchaîne toutes les lignes (pause de 0,45 s entre deux ;
+une minuterie de secours passe à la ligne suivante si la voix du téléphone ne signale pas la fin) ; la ligne en
+cours est surlignée ; on peut rejouer une ligne en la touchant et afficher ou masquer les traductions (case
+« Traduction », **décochée en arrivant sur chaque dialogue**, décision de l'utilisateur du 15 décembre).
 
 ### 9.11 `sort` : ranger des cartes
 ```json
