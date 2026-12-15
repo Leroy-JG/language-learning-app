@@ -31,6 +31,8 @@ import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.activity.ActivityScreen
 import io.github.leroyjg.arabe.ui.activity.ReviewKind
 import io.github.leroyjg.arabe.ui.activity.ReviewSessionScreen
+import io.github.leroyjg.arabe.ui.badges.BadgesScreen
+import io.github.leroyjg.arabe.ui.badges.NewBadgeHost
 import io.github.leroyjg.arabe.ui.main.MainScreen
 import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
 import io.github.leroyjg.arabe.ui.text.ReadingPrefs
@@ -91,8 +93,13 @@ class MainActivity : ComponentActivity() {
 @Serializable
 internal data object MainRoute
 
+/** Une leçon ; [fromReview] : ouverte depuis « Revoir la leçon » d'une révision (badge « Le bon réflexe »). */
 @Serializable
-internal data class ActivityRoute(val activityId: String)
+internal data class ActivityRoute(val activityId: String, val fromReview: Boolean = false)
+
+/** L'écran « Mes badges ». */
+@Serializable
+internal data object BadgesRoute
 
 /** Séance de révision : [kind] « vocabulaire » (avec un [filter] facultatif) ou « grammaire » (avec un [topicId] facultatif). */
 @Serializable
@@ -103,27 +110,36 @@ private fun AppNavHost() {
     val nav = rememberNavController()
     // Retour au parcours : `popBackStack(MainRoute)` ne fait rien si on y est déjà (un double appui sur
     // « Continuer » ne vide donc jamais la pile, ce qui laisserait un écran vide).
-    NavHost(navController = nav, startDestination = MainRoute) {
-        composable<MainRoute> {
-            MainScreen(
-                onOpenActivity = { nav.navigate(ActivityRoute(it)) { launchSingleTop = true } },
-                onStartVocabulary = { filter -> nav.navigate(ReviewRoute(ReviewKind.VOCABULARY, filter = filter)) { launchSingleTop = true } },
-                onStartGrammar = { topic -> nav.navigate(ReviewRoute(ReviewKind.GRAMMAR, topicId = topic)) { launchSingleTop = true } },
-            )
+    Box(Modifier.fillMaxSize()) {
+        NavHost(navController = nav, startDestination = MainRoute) {
+            composable<MainRoute> {
+                MainScreen(
+                    onOpenActivity = { nav.navigate(ActivityRoute(it)) { launchSingleTop = true } },
+                    onStartVocabulary = { filter -> nav.navigate(ReviewRoute(ReviewKind.VOCABULARY, filter = filter)) { launchSingleTop = true } },
+                    onStartGrammar = { topic -> nav.navigate(ReviewRoute(ReviewKind.GRAMMAR, topicId = topic)) { launchSingleTop = true } },
+                    onOpenBadges = { nav.navigate(BadgesRoute) { launchSingleTop = true } },
+                )
+            }
+            composable<ActivityRoute> { entry ->
+                val route = entry.toRoute<ActivityRoute>()
+                ActivityScreen(activityId = route.activityId, onClose = { nav.popBackStack(MainRoute, inclusive = false) }, fromReview = route.fromReview)
+            }
+            composable<ReviewRoute> { entry ->
+                val route = entry.toRoute<ReviewRoute>()
+                ReviewSessionScreen(
+                    kind = route.kind,
+                    topicId = route.topicId,
+                    filter = route.filter,
+                    onClose = { nav.popBackStack(MainRoute, inclusive = false) },
+                    // La leçon s'ouvre par-dessus la révision ; la fermer ramène au parcours.
+                    onOpenLesson = { id -> nav.navigate(ActivityRoute(id, fromReview = true)) { launchSingleTop = true } },
+                )
+            }
+            composable<BadgesRoute> {
+                BadgesScreen(onBack = { nav.popBackStack() })
+            }
         }
-        composable<ActivityRoute> { entry ->
-            ActivityScreen(activityId = entry.toRoute<ActivityRoute>().activityId, onClose = { nav.popBackStack(MainRoute, inclusive = false) })
-        }
-        composable<ReviewRoute> { entry ->
-            val route = entry.toRoute<ReviewRoute>()
-            ReviewSessionScreen(
-                kind = route.kind,
-                topicId = route.topicId,
-                filter = route.filter,
-                onClose = { nav.popBackStack(MainRoute, inclusive = false) },
-                // La leçon s'ouvre par-dessus la révision ; la fermer ramène au parcours.
-                onOpenLesson = { id -> nav.navigate(ActivityRoute(id)) { launchSingleTop = true } },
-            )
-        }
+        // Un badge vient d'être gagné : sa fenêtre s'ouvre par-dessus l'écran en cours (fin de séance, action…).
+        NewBadgeHost(onSeeAll = { nav.navigate(BadgesRoute) { launchSingleTop = true } })
     }
 }

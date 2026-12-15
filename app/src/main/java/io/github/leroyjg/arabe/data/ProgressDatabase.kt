@@ -19,6 +19,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 
@@ -128,6 +130,15 @@ class ProgressRepository(val dao: ProgressDao) {
             ActivityStats(dao.reviewDaysNow().map { DayEntry(it) }, today)
     }
 
+    /** Écritures en cours (les badges attendent qu'elles soient faites avant de compter). */
+    private val pending = mutableListOf<Job>()
+
+    /** Attend la fin des écritures lancées jusqu'ici. */
+    suspend fun idle() {
+        synchronized(pending) { pending.toList() }.joinAll()
+    }
+
+    /** Enregistre une séance terminée ; rend son heure de fin (millisecondes). */
     fun record(
         activityId: String,
         score: Double,
@@ -135,7 +146,7 @@ class ProgressRepository(val dao: ProgressDao) {
         exerciseCount: Int,
         xp: Int,
         passed: Boolean,
-    ) {
+    ): Long {
         val entity = ActivityResultEntity(
             activityId = activityId,
             finishedAt = System.currentTimeMillis(),
@@ -146,7 +157,12 @@ class ProgressRepository(val dao: ProgressDao) {
             xp = xp,
             passed = passed,
         )
-        writes.launch { dao.insert(entity) }
+        val job = writes.launch { dao.insert(entity) }
+        synchronized(pending) {
+            pending.removeAll { it.isCompleted }
+            pending += job
+        }
+        return entity.finishedAt
     }
 
     companion object {

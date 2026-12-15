@@ -90,7 +90,6 @@ import io.github.leroyjg.arabe.data.studyTotals
 import io.github.leroyjg.arabe.engine.ActivityStats
 import io.github.leroyjg.arabe.engine.CourseProgress
 import io.github.leroyjg.arabe.engine.TimeEstimate
-import io.github.leroyjg.arabe.ui.AppIcons
 import io.github.leroyjg.arabe.ui.CourseBadge
 import io.github.leroyjg.arabe.ui.IconImages
 import io.github.leroyjg.arabe.ui.LocalAppContainer
@@ -98,7 +97,7 @@ import io.github.leroyjg.arabe.ui.WithContent
 import io.github.leroyjg.arabe.ui.lamLogo
 import io.github.leroyjg.arabe.ui.icon
 import io.github.leroyjg.arabe.ui.label
-import io.github.leroyjg.arabe.ui.report.ReportProblemDialog
+import io.github.leroyjg.arabe.ui.badges.BadgesButton
 import io.github.leroyjg.arabe.ui.text.ArabicText
 import io.github.leroyjg.arabe.ui.text.RichText
 import io.github.leroyjg.arabe.ui.theme.AppTheme
@@ -112,7 +111,7 @@ private fun levelOf(course: Course, activity: Activity?): Level? =
  * Rien n'est verrouillé : chaque leçon s'ouvre quand on veut.
  */
 @Composable
-fun LearnScreen(onOpenActivity: (String) -> Unit) {
+fun LearnScreen(onOpenActivity: (String) -> Unit, onOpenBadges: () -> Unit) {
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         WithContent { ready ->
             val container = LocalAppContainer.current
@@ -133,7 +132,6 @@ fun LearnScreen(onOpenActivity: (String) -> Unit) {
             val studyDays by container.studyTime.days.collectAsStateWithLifecycle()
             val study = remember(studyDays) { studyTotals(studyDays) }
             var showStats by rememberSaveable { mutableStateOf(false) }
-            var showReport by rememberSaveable { mutableStateOf(false) }
             // Leçon dont la fenêtre de présentation est ouverte (null = aucune).
             var sheetId by rememberSaveable { mutableStateOf<String?>(null) }
             // Le tome choisi à la main est retenu d'un lancement de l'app à l'autre.
@@ -172,7 +170,7 @@ fun LearnScreen(onOpenActivity: (String) -> Unit) {
                     lessonStats = lessonStats,
                     reviewStats = reviewStats,
                     onOpenStats = { showStats = true },
-                    onReport = { showReport = true },
+                    onBadges = onOpenBadges,
                     onChoose = { id ->
                         chosenLevel = id
                         container.settings.update { s -> s.copy(chosenLevel = id) }
@@ -217,9 +215,6 @@ fun LearnScreen(onOpenActivity: (String) -> Unit) {
             }
             if (showStats && lessonStats != null && reviewStats != null) {
                 StatsDialog(lessonStats, reviewStats, study, onDismiss = { showStats = false })
-            }
-            if (showReport) {
-                ReportProblemDialog(screenId = null, onDismiss = { showReport = false })
             }
         }
     }
@@ -330,7 +325,7 @@ private fun LevelHeader(
     lessonStats: ActivityStats?,
     reviewStats: ActivityStats?,
     onOpenStats: () -> Unit,
-    onReport: () -> Unit,
+    onBadges: () -> Unit,
     onChoose: (String) -> Unit,
 ) {
     var menu by remember { mutableStateOf(false) }
@@ -402,15 +397,8 @@ private fun LevelHeader(
                     Spacer(Modifier.width(8.dp))
                     StreakChip(lessonStats, reviewStats, onClick = onOpenStats)
                 }
-                // Signaler un problème : discret, mais toujours à portée de main.
-                IconButton(onClick = onReport, modifier = Modifier.size(40.dp)) {
-                    Icon(
-                        AppIcons.Flag,
-                        contentDescription = stringResource(R.string.report_title),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(22.dp),
-                    )
-                }
+                // Mes badges (« Signaler un problème » reste dans chaque séance et dans Paramètres).
+                BadgesButton(onClick = onBadges)
             }
         }
         if (validated) {

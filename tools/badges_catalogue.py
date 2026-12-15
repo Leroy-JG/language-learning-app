@@ -462,6 +462,9 @@ if __name__ == "__main__" and sys.argv[1] == "app":
     dest = os.path.join(os.path.dirname(__file__), "..", "app", "src", "main", "assets", "badges", "catalogue.json")
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     with open(dest, "w", encoding="utf-8") as f:
-        json.dump({"version": 1, "badges": export_app()}, f, ensure_ascii=False, indent=1)
+        # Périmètre figé : les cours d'aujourd'hui. Les badges « tous les… » ne portent que sur eux ; un cours ajouté
+        # plus tard (l'alphabet, un tome 5…) apporte ses propres badges (docs/badges.md, § 6 quater).
+        perimetre = ["medine-t1", "medine-t2", "medine-t3", "medine-t4", "sarf-1", "ajroumiya", "sarf-2"]
+        json.dump({"version": 1, "perimetre": perimetre, "badges": export_app()}, f, ensure_ascii=False, indent=1)
         f.write("\n")
     print(len(export_app()), "badges écrits")

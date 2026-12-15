@@ -58,6 +58,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -168,6 +169,11 @@ fun ReviewScreen(
             var tab by rememberSaveable { mutableIntStateOf(0) }
             var searching by rememberSaveable { mutableStateOf(false) }
             var query by rememberSaveable { mutableStateOf("") }
+            // Badges : « Curieux » (une recherche), « Mon premier favori » et « Coup de cœur » (les favoris).
+            LaunchedEffect(query.isNotBlank()) {
+                if (query.isNotBlank() && !container.badges.store.counters().searched) container.badges.mark { it.copy(searched = true) }
+            }
+            LaunchedEffect(saved.size) { container.badges.evaluate() }
 
             Column(Modifier.fillMaxSize()) {
                 Row(

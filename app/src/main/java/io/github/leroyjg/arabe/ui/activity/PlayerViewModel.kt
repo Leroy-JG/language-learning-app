@@ -15,6 +15,7 @@ import io.github.leroyjg.arabe.content.BuildScreen
 import io.github.leroyjg.arabe.content.Course
 import io.github.leroyjg.arabe.content.CourseIndex
 import io.github.leroyjg.arabe.content.DialogueScreen
+import io.github.leroyjg.arabe.content.Exercise
 import io.github.leroyjg.arabe.content.FillGapScreen
 import io.github.leroyjg.arabe.content.Item
 import io.github.leroyjg.arabe.content.ListeningScreen
@@ -103,6 +104,8 @@ data class ActivityResult(
     /** Points gagnés et points possibles d'un quiz noté du professeur (0 et 0 ailleurs). */
     val earnedPoints: Int = 0,
     val totalPoints: Int = 0,
+    /** Exercices réussis du premier coup (pour les badges : écriture, analyse, types d'exercices). */
+    val correctScreens: List<Screen> = emptyList(),
 ) {
     private val type: ActivityType? get() = (kind as? SessionKind.Lesson)?.activity?.file?.type
 
@@ -571,6 +574,7 @@ class PlayerViewModel(
             bestCombo = bestCombo,
             earnedPoints = earnedPoints,
             totalPoints = totalPoints,
+            correctScreens = screens.filter { it is Exercise && it.id !in s.missedScreens },
         )
         result = r
         onFinished(r)

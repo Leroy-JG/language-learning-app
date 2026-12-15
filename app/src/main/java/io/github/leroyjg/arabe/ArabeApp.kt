@@ -6,6 +6,8 @@ import io.github.leroyjg.arabe.audio.AudioPlayer
 import io.github.leroyjg.arabe.audio.SoundEffects
 import io.github.leroyjg.arabe.data.AssetContentSource
 import io.github.leroyjg.arabe.data.BackupManager
+import io.github.leroyjg.arabe.data.BadgeRepository
+import io.github.leroyjg.arabe.data.BadgeStore
 import io.github.leroyjg.arabe.data.ContentRepository
 import io.github.leroyjg.arabe.data.DailyReviewStore
 import io.github.leroyjg.arabe.data.ProgressDatabase
@@ -37,7 +39,9 @@ class AppContainer(context: Context) {
     val review: ReviewRepository by lazy { ReviewRepository(ReviewDatabase.create(context).reviewDao()) }
     val studyTime: StudyTimeStore by lazy { StudyTimeStore(context) }
     val dailyReview: DailyReviewStore by lazy { DailyReviewStore(context) }
-    val backup: BackupManager by lazy { BackupManager(progress.dao, review.dao, studyTime, dailyReview) }
+    val badgeStore: BadgeStore by lazy { BadgeStore(context) }
+    val badges: BadgeRepository by lazy { BadgeRepository(context.applicationContext, progress, review, settings, dailyReview, badgeStore) }
+    val backup: BackupManager by lazy { BackupManager(progress.dao, review.dao, studyTime, dailyReview, badgeStore) }
     val audio: AudioPlayer by lazy { AudioPlayer(context, settings) }
     val sounds: SoundEffects by lazy { SoundEffects(context, settings) }
 }

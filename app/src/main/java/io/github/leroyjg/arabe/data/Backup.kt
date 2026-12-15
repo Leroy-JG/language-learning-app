@@ -22,6 +22,8 @@ data class BackupFile(
     val saved: List<BackupSaved>,
     /** Temps d'étude par jour (absent des sauvegardes faites avant son arrivée). */
     val studyTime: List<BackupStudyDay> = emptyList(),
+    /** Badges gagnés et leurs compteurs (absents des sauvegardes faites avant leur arrivée). */
+    val badges: BadgeBackup? = null,
 )
 
 @Serializable
@@ -64,6 +66,7 @@ class BackupManager(
     private val review: ReviewDao,
     private val studyTime: StudyTimeStore,
     private val dailyReview: DailyReviewStore,
+    private val badges: BadgeStore,
 ) {
     private val json = Json {
         prettyPrint = true
@@ -84,6 +87,7 @@ class BackupManager(
             logs = review.allLogs().map { BackupLog(it.cardKey, it.reviewedAt, it.day, it.grade, it.source) },
             saved = review.allSaved().map { BackupSaved(it.itemId, it.savedAt) },
             studyTime = studyTime.days.value.map { BackupStudyDay(it.localDate, it.lessonsMillis, it.vocabularyMillis, it.grammarMillis) },
+            badges = badges.snapshot().copy(pending = emptyList()),
         )
         out.bufferedWriter(Charsets.UTF_8).use { it.write(json.encodeToString(BackupFile.serializer(), file)) }
     }
@@ -110,6 +114,8 @@ class BackupManager(
         )
         studyTime.replaceAll(file.studyTime.map { StudyRecord(it.localDate, it.lessonsMillis, it.vocabularyMillis, it.grammarMillis) })
         dailyReview.clear()
+        // Une sauvegarde d'avant les badges : ils seront retrouvés en silence dans l'historique importé.
+        badges.replace(file.badges ?: BadgeBackup())
     }
 
     /** Efface toute la progression. */
@@ -118,6 +124,7 @@ class BackupManager(
         review.replaceAll(emptyList(), emptyList(), emptyList())
         studyTime.replaceAll(emptyList())
         dailyReview.clear()
+        badges.replace(null)
     }
 
     companion object {

@@ -34,6 +34,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import io.github.leroyjg.arabe.BuildConfig
 import io.github.leroyjg.arabe.R
+import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.AppIcons
 
 /**
@@ -48,6 +49,7 @@ fun ReportProblemDialog(screenId: String?, onDismiss: () -> Unit) {
     val email = stringResource(R.string.report_email)
     val subject = stringResource(if (screenId != null) R.string.report_subject_screen else R.string.report_subject)
     val body = stringResource(R.string.report_body, technicalInfo(screenId))
+    val badges = LocalAppContainer.current.badges
     var noMailApp by remember { mutableStateOf(false) }
     var copied by remember { mutableStateOf(false) }
     AlertDialog(
@@ -84,7 +86,11 @@ fun ReportProblemDialog(screenId: String?, onDismiss: () -> Unit) {
             Button(onClick = {
                 val opened = openEmail(context, email, subject, body)
                 noMailApp = !opened
-                if (opened) onDismiss()
+                if (opened) {
+                    // Badge secret « Merci ! » : un premier signalement préparé.
+                    badges.mark { it.copy(reported = true) }
+                    onDismiss()
+                }
             }) {
                 Text(stringResource(R.string.report_write))
             }

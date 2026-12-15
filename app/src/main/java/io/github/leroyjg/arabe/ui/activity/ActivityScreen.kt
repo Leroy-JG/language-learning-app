@@ -89,6 +89,10 @@ import io.github.leroyjg.arabe.arabic.AnswerMatcher.Verdict
 import io.github.leroyjg.arabe.audio.PhoneSpeech
 import io.github.leroyjg.arabe.audio.SoundEffects
 import io.github.leroyjg.arabe.audio.rememberHaptics
+import io.github.leroyjg.arabe.badges.BadgeEvaluator
+import io.github.leroyjg.arabe.content.AnalysisScreen
+import io.github.leroyjg.arabe.content.TypingScreen
+import io.github.leroyjg.arabe.data.SessionFacts
 import io.github.leroyjg.arabe.content.Activity
 import io.github.leroyjg.arabe.content.Course
 import io.github.leroyjg.arabe.content.DialogueScreen
@@ -154,7 +158,7 @@ object ReviewKind {
 
 /** Une leçon du parcours, écran par écran, à la Busuu. */
 @Composable
-fun ActivityScreen(activityId: String, onClose: () -> Unit) {
+fun ActivityScreen(activityId: String, onClose: () -> Unit, fromReview: Boolean = false) {
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         WithContent { ready ->
             val activity = ready.course.activity(activityId)
@@ -165,7 +169,7 @@ fun ActivityScreen(activityId: String, onClose: () -> Unit) {
             val container = LocalAppContainer.current
             val vm: PlayerViewModel = viewModel(key = "lecon-$activityId") {
                 PlayerViewModel(ready.course, ready.index, activity.screens, SessionKind.Lesson(activity)) { r ->
-                    container.progress.record(
+                    val finishedAt = container.progress.record(
                         activityId = activity.id,
                         score = r.score,
                         firstTryCorrect = r.firstTryCorrect,
@@ -174,6 +178,8 @@ fun ActivityScreen(activityId: String, onClose: () -> Unit) {
                         passed = r.passed,
                     )
                     container.review.afterActivity(ready.course, activity, r.itemResults, r.score)
+                    // « Le bon réflexe » : une leçon ouverte depuis « Revoir la leçon » d'une révision, et terminée.
+                    container.badges.afterSession(sessionFacts(SessionFacts.Kind.LESSON, finishedAt, r, goodReflex = fromReview && r.passed))
                 }
             }
             // Dans un quiz noté, les voyelles sont toujours affichées : beaucoup de questions portent dessus.
@@ -248,7 +254,7 @@ fun ReviewSessionScreen(kind: String, topicId: String?, filter: String?, onClose
                     },
                 ) { r ->
                     val topics = (sessionKind as? SessionKind.GrammarReview)?.topics.orEmpty()
-                    container.progress.record(
+                    val finishedAt = container.progress.record(
                         activityId = ProgressRepository.REVIEW_PREFIX + when {
                             topics.size == 1 -> topics[0].id
                             grammar -> ReviewKind.GRAMMAR
@@ -259,6 +265,9 @@ fun ReviewSessionScreen(kind: String, topicId: String?, filter: String?, onClose
                         exerciseCount = r.exerciseCount,
                         xp = r.xp,
                         passed = true,
+                    )
+                    container.badges.afterSession(
+                        sessionFacts(if (grammar) SessionFacts.Kind.GRAMMAR else SessionFacts.Kind.VOCABULARY, finishedAt, r),
                     )
                 }
             }
@@ -295,6 +304,25 @@ fun ReviewSessionScreen(kind: String, topicId: String?, filter: String?, onClose
         }
     }
 }
+
+/** Ce qu'une séance terminée apporte aux badges : écriture, analyse, types d'exercices, enchaînement. */
+private fun sessionFacts(kind: SessionFacts.Kind, finishedAt: Long, r: ActivityResult, goodReflex: Boolean = false): SessionFacts {
+    val correct = r.correctScreens
+    val typing = correct.count { it is TypingScreen }
+    return SessionFacts(
+        kind = kind,
+        finishedAt = finishedAt,
+        bestCombo = r.bestCombo,
+        typingCorrect = typing,
+        analysisCorrect = correct.filterIsInstance<AnalysisScreen>().map { it.id },
+        typesCorrect = correct.mapNotNull { BadgeEvaluator.exerciseType(it) }.toSet(),
+        // « Sur le bout des doigts » : une révision de vocabulaire d'au moins 10 mots, tous écrits, tous justes.
+        allTyping = kind == SessionFacts.Kind.VOCABULARY && r.exerciseCount >= ALL_TYPING_WORDS && typing == r.exerciseCount,
+        goodReflex = goodReflex,
+    )
+}
+
+private const val ALL_TYPING_WORDS = 10
 
 /** Un point de grammaire de la séance : révision complète ou courte, note qu'il avait avant, exercices à faire. */
 class GrammarPlan(val topic: Activity, val full: Boolean, val previous: Grade?, val expected: Int)
