@@ -1,4 +1,4 @@
-# Badges — plan (bêta 1, rien n'est codé)
+# Badges — plan et état (codés le 15 décembre)
 
 > Planification avec l'utilisateur (14 décembre) : décisions en § 1, catalogue complet en § 4 (178 badges dont
 > 33 secrets), questions encore ouvertes en § 9. Maquettes : `docs/maquettes/badges-styles.html` (style, niveaux,
@@ -678,3 +678,25 @@ reflet, icône à peine visible.
 
 1. Les **nouvelles idées** (fin du § 4) : lesquelles garder ?
 2. Les **seuils revus** (§ 4, « Comment les seuils sont calés ») : d'accord ?
+
+
+## 10. Ce qui est codé (15 décembre)
+
+- **Catalogue** : `tools/badges_catalogue.py` (source unique) écrit `app/src/main/assets/badges/catalogue.json`
+  (`python3 tools/badges_catalogue.py app`) : identifiants stables, noms, conditions, niveaux, secrets, note
+  d'horloge, icône, mesure et seuil, et le **périmètre figé** des sept cours d'aujourd'hui (§ 6 quater).
+- **Icônes** : `tools/icones_badges.js` ; `node tools/centrer_icones_badges.js` puis `node tools/icones_badges.js --app`
+  écrivent `assets/badges/icones.json` (tracés avec leurs matrices, centrage compris).
+- **core** (`badges/`) : `BadgeCatalog`, `CivilDate` (calendrier sans `java.time`), `SessionRecord`, `BadgeCounters`,
+  `CardFacts`, `BadgeEvaluator` (rejeu de l'historique jour par jour : chaque badge est daté du jour où sa condition a
+  été remplie ; cartes et compteurs datés du jour du calcul ; collection en dernier) ; tests `BadgeTest.kt`.
+- **app** : `BadgeStore` (fichier de réglages « badges » : gagnés et date, à annoncer, compteurs, badges connus,
+  relevé de l'horloge), `BadgeRepository` (calcul au lancement, après chaque séance, après un favori, un rappel, une
+  recherche, un partage ou un signalement ; anti-triche : heure automatique, heure qui recule, horloge qui avance plus
+  que le chronomètre), sauvegarde (`badges` dans l'export, facultatif), remise à zéro.
+- **Écrans** (`ui/badges/`) : `BadgeArt.kt` (la pièce dessinée par le code, aussi pour l'image partagée),
+  `BadgesScreen.kt` (« Mes badges », fenêtre d'un badge avec le ruban « Secret », « Nouveau badge ! », partage par
+  `FileProvider` (`res/xml/partage.xml`, autorité `…partage`)) ; bouton « Mes badges » (petite pièce d'or) à la place du
+  drapeau dans Apprendre.
+- **Premier lancement** : tous les badges déjà mérités sont attribués en silence ; ensuite chaque nouveau badge est
+  annoncé, sauf un badge ajouté au catalogue dans une version future (attribué en silence la première fois).
