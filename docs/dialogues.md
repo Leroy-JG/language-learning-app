@@ -113,6 +113,9 @@ et 4 : surtout les mots nouveaux. Vérifier la **fin** de chaque dialogue (un ou
 - Arabe cité dans une note : jamais de tatweel `ـ` ni de `…` ; une terminaison s'écrit avec `◌` (`{ar|◌ُونَ}`).
 - `sg` seulement quand le singulier est le point (après `كَمْ`, un nombre, un comparatif) ; un cas invisible peut être
   omis (`أَخِي`) ; genre indiqué sur les adjectifs et les pluriels.
-- Les notes n'emploient pas une notion pas encore enseignée sans l'expliquer simplement.
+- Les notes n'emploient pas une notion pas encore enseignée sans l'expliquer simplement. Le cas du présent (`nom`,
+  `acc`, `jus`) ne s'écrit qu'à partir du chapitre qui l'enseigne (tome 2, `l12`) ; pas de « participe » (`pa`,
+  `pp`) avant le cours 27 du tome 2 (`adj` à la place) ; « ici » pour une marque qui sert à plusieurs personnes
+  (`تَ` « tu » ou « elle », `يَ` « il », « ils », « elles ») ; « Tu » avec majuscule quand on s'adresse à Allah.
 
-**État** : tome 2, chapitres 1 à 7 écrits et relus (9 dialogues). Reste : tome 2 à partir de `l09`, tomes 3 et 4.
+**État** : tome 2, chapitres 1 à 11 écrits et relus (14 dialogues). Reste : tome 2 à partir de `l12`, tomes 3 et 4.
