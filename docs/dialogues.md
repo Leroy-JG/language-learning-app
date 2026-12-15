@@ -107,7 +107,11 @@ et 4 : surtout les mots nouveaux. Vérifier la **fin** de chaque dialogue (un ou
   « la plupart » ; `لَيْسَ` nie « d'ordinaire » le présent ; pluriel d'objets repris « le plus souvent » au féminin
   singulier ; le comparatif reste au masculin singulier quand il est suivi (même implicitement) de `مِنْ` ;
   `أَمْسِ` garde sa kasra sans article ; `بْنُ` sans alif entre un prénom et celui du père ; après `يَا`, un prénom
-  seul prend la damma.
+  seul prend la damma, un nom annexé est à l'accusatif (« ici la fatha », mais `أَبَا`) ; après `كَمْ`, le nom est
+  « d'ordinaire » à l'accusatif (génitif après une préposition) ; seul le pluriel féminin régulier en `◌َاتٌ` prend
+  la kasra à l'accusatif (`أَوْقَاتًا`) ; `فَعْلَانُ` sans tanwin seulement si son féminin est `فَعْلَى` ; nom propre
+  étranger sans tanwin s'il a plus de trois lettres (`نُوحٌ`) ; l'alif du `مَا` « qui interroge » tombe après une
+  préposition (`بِمَ`, mais `بِمَا` relatif).
 - `بَلَى` : « réponse à une question négative ; elle affirme ce que la négation nie » (pas « contredit »).
 - Nombres : « de onze à dix-neuf » tant que les dizaines ne sont pas vues ; 11-19 invariables (`inv`).
 - Arabe cité dans une note : jamais de tatweel `ـ` ni de `…` ; une terminaison s'écrit avec `◌` (`{ar|◌ُونَ}`).
@@ -118,4 +122,4 @@ et 4 : surtout les mots nouveaux. Vérifier la **fin** de chaque dialogue (un ou
   `pp`) avant le cours 27 du tome 2 (`adj` à la place) ; « ici » pour une marque qui sert à plusieurs personnes
   (`تَ` « tu » ou « elle », `يَ` « il », « ils », « elles ») ; « Tu » avec majuscule quand on s'adresse à Allah.
 
-**État** : tome 2, chapitres 1 à 11 écrits et relus (14 dialogues). Reste : tome 2 à partir de `l12`, tomes 3 et 4.
+**État** : tome 2, chapitres 1 à 12 et 14 à 16 écrits ; relus jusqu'au chapitre 14. Reste : tome 2 à partir de `l17`, tomes 3 et 4.
