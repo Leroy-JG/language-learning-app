@@ -8,6 +8,7 @@
       "id": "medine-t2.l18.dialogue-1#1",
       "type": "dialogue",
       "title": "Où veux-tu aller ?",
+      "translation": false,
       "intro": "Ḥāmid parle à sa femme Āmina, puis à ses fils. Écoute {ar|أَنْ} suivi d'un verbe à l'accusatif.",
       "speakers": {
         "H": { "name": "Ḥāmid", "voice": "m2" },
@@ -15,42 +16,61 @@
         "S": { "name": "Les fils", "voice": "m4" }
       },
       "lines": [
-        {
-          "speaker": "H",
-          "ar": "أَيْنَ تُرِيدِينَ أَنْ تَذْهَبِي بَعْدَ صَلَاةِ الْعَصْرِ؟",
-          "fr": "Où veux-tu aller après la prière de l'après-midi ?"
-        },
-        {
-          "speaker": "A",
-          "ar": "أُرِيدُ أَنْ أَزُورَ جَارَتَنَا الَّتِي زَارَتْنِي أَمْسِ.",
-          "fr": "Je veux rendre visite à notre voisine, qui m'a rendu visite hier."
-        },
-        {
-          "speaker": "H",
-          "ar": "أَيُمْكِنُكِ أَنْ تَرْجِعِي قَبْلَ صَلَاةِ الْمَغْرِبِ؟",
-          "fr": "Peux-tu rentrer avant la prière du maghrib ?"
-        },
-        { "speaker": "A", "ar": "يُمْكِنُ إِنْ شَاءَ اللَّهُ.", "fr": "C'est possible, si Dieu le veut." },
-        {
-          "speaker": "H",
-          "ar": "أَرْجُو أَنْ تَغْسِلِي قَمِيصِيَ الْأَبْيَضَ بَعْدَ رُجُوعِكِ مِنْ عِنْدِ الْجَارَةِ.",
-          "fr": "Je te prie de laver ma chemise blanche après ton retour de chez la voisine."
-        },
-        {
-          "speaker": "A",
-          "ar": "سَأَغْسِلُهُ وَأَكْوِيهِ إِنْ شَاءَ اللَّهُ.",
-          "fr": "Je la laverai et je la repasserai, si Dieu le veut."
-        },
-        {
-          "speaker": "H",
-          "ar": "أَيْنَ تُرِيدُونَ أَنْ تَذْهَبُوا الْآنَ يَا أَبْنَائِي؟",
-          "fr": "Où voulez-vous aller maintenant, mes fils ?"
-        },
-        {
-          "speaker": "S",
-          "ar": "نَذْهَبُ الْآنَ إِلَى الْمَسْجِدِ. وَبَعْدَ الصَّلَاةِ نُرِيدُ أَنْ نَذْهَبَ إِلَى السُّوقِ لِنَشْتَرِيَ أَقْلَامًا وَدَفَاتِرَ وَمَسَاطِرَ.",
-          "fr": "Nous allons maintenant à la mosquée. Et après la prière, nous voulons aller au marché pour acheter des stylos, des cahiers et des règles."
-        }
+        { "speaker": "H", "ar": "أَيْنَ تُرِيدِينَ أَنْ تَذْهَبِي بَعْدَ صَلَاةِ الْعَصْرِ؟", "fr": "Où veux-tu aller après la prière de l'après-midi ?", "glosses": [
+          { "w": 1, "fr": "veux-tu", "tags": "v present 2 f sg nom", "note": "« tu », à une femme" },
+          { "w": 2, "fr": "que", "tags": "part" },
+          { "w": 3, "fr": "aller", "tags": "v present 2 f sg acc", "note": "à l'accusatif après {ar|أَنْ} : le {ar|نَ} de {ar|تَذْهَبِينَ} tombe" },
+          { "w": 5, "fr": "la prière", "tags": "n f gen" },
+          { "w": 6, "fr": "l'après-midi", "tags": "n m gen", "note": "{ar|صَلَاةُ الْعَصْرِ} « la prière de l'après-midi »" }
+        ] },
+        { "speaker": "A", "ar": "أُرِيدُ أَنْ أَزُورَ جَارَتَنَا الَّتِي زَارَتْنِي أَمْسِ.", "fr": "Je veux rendre visite à notre voisine, qui m'a rendu visite hier.", "glosses": [
+          { "w": 0, "fr": "je veux", "tags": "v present 1 sg nom" },
+          { "w": 1, "fr": "que", "tags": "part" },
+          { "w": 2, "fr": "rendre visite à", "tags": "v present 1 sg acc", "note": "présent de {ar|زَارَ}, à l'accusatif après {ar|أَنْ}" },
+          { "w": 3, "fr": "notre voisine", "tags": "n f acc", "note": "{ar|جَارَةٌ} + {ar|نَا} « notre » ; complément d'objet" },
+          { "w": 4, "fr": "qui", "tags": "rel f sg inv" },
+          { "w": 5, "fr": "m'a rendu visite", "tags": "v passe 3 f sg", "note": "{ar|زَارَتْ} « elle a rendu visite » + {ar|نِي} « me »" },
+          { "w": 6, "fr": "hier", "tags": "adv inv" }
+        ] },
+        { "speaker": "H", "ar": "أَيُمْكِنُكِ أَنْ تَرْجِعِي قَبْلَ صَلَاةِ الْمَغْرِبِ؟", "fr": "Peux-tu rentrer avant la prière du maghrib ?", "glosses": [
+          { "w": 0, "fr": "peux-tu", "tags": "v present 3 m sg nom", "note": "{ar|أَ} (la question) + {ar|يُمْكِنُ} + {ar|كِ} « te », à une femme" },
+          { "w": 2, "fr": "rentrer", "tags": "v present 2 f sg acc", "note": "à l'accusatif après {ar|أَنْ} : le {ar|نَ} tombe" },
+          { "w": 3, "fr": "avant", "tags": "adv acc" },
+          { "w": 4, "fr": "la prière", "tags": "n f gen" },
+          { "w": 5, "fr": "le maghrib", "tags": "n m gen", "note": "{ar|صَلَاةُ الْمَغْرِبِ} « la prière du coucher du soleil »" }
+        ] },
+        { "speaker": "A", "ar": "يُمْكِنُ إِنْ شَاءَ اللَّهُ.", "fr": "C'est possible, si Dieu le veut.", "glosses": [
+          { "w": 0, "fr": "c'est possible", "tags": "v present 3 m sg nom" },
+          { "w": 1, "fr": "si", "tags": "part", "note": "{ar|إِنْ شَاءَ اللَّهُ} « si Allah le veut »" },
+          { "w": 2, "fr": "veut", "tags": "v passe 3 m sg" }
+        ] },
+        { "speaker": "H", "ar": "أَرْجُو أَنْ تَغْسِلِي قَمِيصِيَ الْأَبْيَضَ بَعْدَ رُجُوعِكِ مِنْ عِنْدِ الْجَارَةِ.", "fr": "Je te prie de laver ma chemise blanche après ton retour de chez la voisine.", "glosses": [
+          { "w": 0, "fr": "je te prie", "tags": "v present 1 sg nom", "note": "« j'espère », pour demander poliment" },
+          { "w": 2, "fr": "laver", "tags": "v present 2 f sg acc", "note": "à l'accusatif après {ar|أَنْ} : le {ar|نَ} tombe" },
+          { "w": 3, "fr": "ma chemise", "tags": "n m acc", "note": "{ar|قَمِيصٌ} + {ar|يَ} « ma » : le {ar|ي} prend ici une fatha" },
+          { "w": 4, "fr": "blanche", "tags": "adj m acc", "note": "adjectif de {ar|قَمِيصِيَ}" },
+          { "w": 6, "fr": "ton retour", "tags": "nact m gen", "note": "nom d'action de {ar|رَجَعَ} + {ar|كِ} « ton », à une femme" },
+          { "w": 8, "fr": "chez", "tags": "adv gen", "note": "après {ar|مِنْ}, {ar|عِنْدَ} prend la kasra" },
+          { "w": 9, "fr": "la voisine", "tags": "n f gen" }
+        ] },
+        { "speaker": "A", "ar": "سَأَغْسِلُهُ وَأَكْوِيهِ إِنْ شَاءَ اللَّهُ.", "fr": "Je la laverai et je la repasserai, si Dieu le veut.", "glosses": [
+          { "w": 0, "fr": "je la laverai", "tags": "v present 1 sg nom", "note": "{ar|سَ} (le futur) + {ar|أَغْسِلُ} + {ar|هُ} « le » ({ar|قَمِيصٌ} est masculin)" },
+          { "w": 1, "fr": "et je la repasserai", "tags": "v present 1 sg nom", "note": "{ar|وَ} + {ar|أَكْوِي} « je repasse » + {ar|هِ} « le »" }
+        ] },
+        { "speaker": "H", "ar": "أَيْنَ تُرِيدُونَ أَنْ تَذْهَبُوا الْآنَ يَا أَبْنَائِي؟", "fr": "Où voulez-vous aller maintenant, mes fils ?", "glosses": [
+          { "w": 1, "fr": "voulez-vous", "tags": "v present 2 m pl nom" },
+          { "w": 3, "fr": "aller", "tags": "v present 2 m pl acc", "note": "à l'accusatif après {ar|أَنْ} : le {ar|نَ} de {ar|تَذْهَبُونَ} tombe (on écrit un alif)" },
+          { "w": 6, "fr": "mes fils", "tags": "n m pl" }
+        ] },
+        { "speaker": "S", "ar": "نَذْهَبُ الْآنَ إِلَى الْمَسْجِدِ. وَبَعْدَ الصَّلَاةِ نُرِيدُ أَنْ نَذْهَبَ إِلَى السُّوقِ لِنَشْتَرِيَ أَقْلَامًا وَدَفَاتِرَ وَمَسَاطِرَ.", "fr": "Nous allons maintenant à la mosquée. Et après la prière, nous voulons aller au marché pour acheter des stylos, des cahiers et des règles.", "glosses": [
+          { "w": 0, "fr": "nous allons", "tags": "v present 1 pl nom" },
+          { "w": 6, "fr": "nous voulons", "tags": "v present 1 pl nom" },
+          { "w": 8, "fr": "aller", "tags": "v present 1 pl acc" },
+          { "w": 11, "fr": "pour acheter", "tags": "v present 1 pl acc", "note": "{ar|لِ} du but : à l'accusatif, le {ar|ي} final prend la fatha" },
+          { "w": 12, "fr": "des stylos", "tags": "n m pl acc", "note": "pluriel de {ar|قَلَمٌ}" },
+          { "w": 13, "fr": "et des cahiers", "tags": "n m pl acc", "note": "pluriel de {ar|دَفْتَرٌ} : sans tanwin" },
+          { "w": 14, "fr": "et des règles", "tags": "n pl acc", "note": "pluriel de {ar|مِسْطَرَةٌ} : sans tanwin" }
+        ] }
       ]
     },
     {
