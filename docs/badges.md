@@ -129,8 +129,8 @@ faute). « Douze mois » : douze mois d'affilée au lieu de douze mois d'une mê
 émeraude (365 jours, choix de l'utilisateur). « Mission accomplie » (la première fois) n'a pas besoin de l'heure
 automatique.
 
-Huitième passage (15 décembre) : les oiseaux des « deux ailes » sont décalés d'un niveau vers le haut : Nid
-(bronze, nom provisoire), Oisillon, Hirondelle, Colombe, Faucon, Aigle (émeraude) ; « Albatros » disparaît.
+Huitième passage (15 décembre) : « Les deux ailes » : Oisillon, Hirondelle, Colombe, Faucon, Aigle (diamant)
+et **« Au-dessus des nuages »** en émeraude (choix de l'utilisateur) ; « Albatros » disparaît.
 
 ### Comment les seuils sont calés
 
@@ -186,16 +186,16 @@ _Revenir souvent, même un peu._
 | Diamant | **Fleuve** ⏱ | Au moins une révision chaque jour pendant 90 jours d'affilée |
 | Émeraude | **Océan** 🔒 secret ⏱ | Au moins une révision chaque jour pendant 180 jours d'affilée |
 
-**Les deux ailes** (icône : ailes, même icône pour les six, **noms décalés**)
+**Les deux ailes** (icône : ailes, même icône pour les six, **noms revus**)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
-| Bronze | **Nid** ⏱ | Une leçon et une révision le même jour, 3 jours d'affilée |
-| Argent | **Oisillon** ⏱ | Une leçon et une révision le même jour, 7 jours d'affilée |
-| Or | **Hirondelle** ⏱ | Une leçon et une révision le même jour, 15 jours d'affilée |
-| Platine | **Colombe** ⏱ | Une leçon et une révision le même jour, 45 jours d'affilée |
-| Diamant | **Faucon** ⏱ | Une leçon et une révision le même jour, 90 jours d'affilée |
-| Émeraude | **Aigle** 🔒 secret ⏱ | Une leçon et une révision le même jour, 180 jours d'affilée |
+| Bronze | **Oisillon** ⏱ | Une leçon et une révision le même jour, 3 jours d'affilée |
+| Argent | **Hirondelle** ⏱ | Une leçon et une révision le même jour, 7 jours d'affilée |
+| Or | **Colombe** ⏱ | Une leçon et une révision le même jour, 15 jours d'affilée |
+| Platine | **Faucon** ⏱ | Une leçon et une révision le même jour, 45 jours d'affilée |
+| Diamant | **Aigle** ⏱ | Une leçon et une révision le même jour, 90 jours d'affilée |
+| Émeraude | **Au-dessus des nuages** 🔒 secret ⏱ | Une leçon et une révision le même jour, 180 jours d'affilée |
 
 **Jours d'étude** (icône : palmier, icône qui évolue d'un badge à l'autre)
 
@@ -603,8 +603,11 @@ Android comme les icônes des cours). C'est du vectoriel : net à toutes les tai
 fichier image. Les fichiers SVG et HTML ne servent qu'aux maquettes. Les badges ne sont pas animés.
 
 **Image de partage** : aucune image n'est rangée dans l'app. Au moment où l'on touche « Partager », l'app dessine
-l'image du badge (le même dessin que dans l'app, sur une carte : pièce, nom, niveau, nom « Loura ») dans un petit
-fichier PNG de son dossier temporaire (cache), puis ouvre l'écran de partage du téléphone. Le fichier est
+**la pièce seule, sur fond transparent** (demande de l'utilisateur), dans un petit fichier PNG de son dossier
+temporaire (cache), puis ouvre l'écran de partage du téléphone ; le nom du badge, son niveau et « Loura » sont
+dans le message qui accompagne l'image. Pas de texte dans l'image : certaines applications (WhatsApp quand
+l'image part comme photo, par exemple) remplacent la transparence par une couleur unie, et un texte sombre
+deviendrait illisible sur du noir ; une pièce seule reste belle sur n'importe quel fond. Le fichier est
 remplacé au partage suivant et le téléphone peut vider ce dossier quand il veut. Moins d'une seconde, hors ligne,
 sans permission (`FileProvider`).
 
