@@ -79,8 +79,8 @@
 Ordres de grandeur du contenu : 7 cours, 144 chapitres, 39 défis, 7 examens finaux, 2 672 activités dont 188
 dialogues et 10 compréhensions orales, environ 3 250 mots et 1 450 points de grammaire.
 
-« Tous les » (chapitres, dialogues, défis) : tous ceux de l'app au moment du calcul ; si du contenu est ajouté
-plus tard, celui qui a déjà le badge le garde. *(compté à partir de la mise à jour)* : l'historique ne garde pas
+« Tous les » (chapitres, dialogues, défis…) : tous ceux de l'app **d'aujourd'hui** (§ 6 quater) ; le contenu
+ajouté plus tard a ses propres badges. *(compté à partir de la mise à jour)* : l'historique ne garde pas
 de trace de ces actions (signalement, enchaînement de bonnes réponses, pile du jour vidée, partage), le badge ne
 peut donc pas être rattrapé.
 
@@ -568,9 +568,9 @@ d'avant la mise à jour est pris tel quel pour le rattrapage.
 
 ## 6 ter. À ne pas oublier en codant (pour ne pas revenir sur le sujet)
 
-- **Nouveaux cours** : les badges « … terminé » et « … validé » se créent à partir de la liste des cours
-  (`course.json`), pas à la main ; un cours ajouté plus tard a les siens tout seul (icône : celle du cours).
-- **Contenu ajouté** : les seuils « tous les » se calculent sur le contenu du moment ; un badge gagné reste.
+- **Nouveaux cours** : un cours ajouté plus tard reçoit ses badges « … terminé » et « … validé » (icône : celle
+  du cours) en les ajoutant au catalogue ; voir § 6 quater.
+- **Contenu ajouté** : les badges « tous les… » restent figés sur le contenu d'aujourd'hui (§ 6 quater).
 - **Nouveaux badges plus tard** : un badge ajouté dans une version future est évalué sur l'historique au
   lancement, en silence (rattrapage), comme au premier jour.
 - **Identifiants stables** et jamais réutilisés ; noms et seuils modifiables sans perdre les badges gagnés.
@@ -583,25 +583,23 @@ d'avant la mise à jour est pris tel quel pour le rattrapage.
 - **Performance** : évaluation en arrière-plan, après chaque séance ; jamais pendant une séance.
 - **Tests** dans `core/` pour chaque condition (seuils, séries, anti-triche, rattrapage, dates retrouvées).
 
-## 6 quater. Contenu ajouté plus tard, et module de l'alphabet (15 décembre)
+## 6 quater. Contenu ajouté plus tard (décidé le 15 décembre)
 
-L'app suppose aujourd'hui qu'on sait lire l'alphabet ; un module « l'alphabet » placé avant tous les cours est
-envisagé. Badges à risque et règle retenue pour chacun :
+**Règle unique, comme sur PlayStation et Xbox : les badges sont figés sur le contenu d'aujourd'hui, et le nouveau
+contenu apporte ses propres badges.**
 
-| Risque | Badges | Règle |
-|---|---|---|
-| Un nombre écrit dans le nom ou la condition devient faux | Explorateur (« les sept cours »), Tout Loura, Au-delà des tomes (« les trois cours bonus »), Grand chelem (« les sept examens »), Oreille attentive (« les dix écoutes »), Le matn par cœur (« les 46 passages ») | Conditions écrites **sans nombre** (« tous les cours », « toutes les compréhensions orales »), calculées sur le contenu du moment |
-| « Tous les … » devient plus difficile | Académie, Maître calligraphe, Poète, Invaincu, Univers, Grand expert, Touche-à-tout, Cabinet des merveilles | Normal : un badge déjà gagné reste ; les nouveaux élèves doivent aussi faire le contenu nouveau |
-| Les lettres comptées comme des mots | Mots découverts, Mots solides, Reconquête, Écriture arabe, Cartes révisées | Les éléments du module de l'alphabet (lettres, formes) forment une **sorte à part** ; ils ne comptent pas dans les badges de mots, mais dans des badges à eux |
-| Obliger quelqu'un qui sait lire à faire l'alphabet | Académie, Mots découverts « tous », Explorateur, Tout Loura, chapitres et leçons | Le module porte une marque `prealable` dans son `level.json` : il est **exclu des « tous les … »** ; ses chapitres et leçons comptent quand même dans les paliers chiffrés (« 20 chapitres terminés »), ce qui aide les débutants |
-| Un cours sans examen final | « … validé », Tout Loura, Grand chelem, Du premier coup | Un cours sans examen n'a que son badge « … terminé » et n'entre pas dans les badges d'examens |
-| Un cours ajouté | « … terminé », « … validé » | Créés à partir de la liste des cours (`course.json`), avec l'icône du cours ; identifiants tirés de l'id du cours, jamais renommés |
-| Un niveau du cours mal placé pour un cours facile | « … terminé » en platine, « … validé » en diamant | Le niveau peut être réglé par cours (champ facultatif du `level.json`), par défaut platine et diamant |
-
-Badges propres au module de l'alphabet (à écrire avec lui) : par exemple « Alphabet terminé », « Les lettres
-solides », « Première lettre écrite », sans toucher aux autres.
-
-Badges sans risque : séries et jours d'étude, moments rares, ancienneté, premières fois, paliers chiffrés.
+- Les badges « tous les… » et ceux qui nomment un nombre portent sur **la liste du contenu d'aujourd'hui**,
+  enregistrée avec le catalogue (identifiants des cours, des chapitres, des défis, des examens, des
+  compréhensions orales, des écrans « analyse », des éléments) : « Tout Loura » = les sept cours d'aujourd'hui,
+  « Académie » = les 144 chapitres d'aujourd'hui, « Grand chelem » = les sept examens d'aujourd'hui, « Oreille
+  attentive » = les dix écoutes, « Le matn par cœur » = les 46 passages, etc. Leurs textes restent vrais.
+- **Un cours, un module (par exemple l'alphabet) ou un chapitre ajouté plus tard ne touche à aucun badge
+  existant** : il arrive avec ses propres badges (« Alphabet terminé », « Tome 5 validé »…), ajoutés au
+  catalogue à ce moment-là et attribués en silence à ceux qui les méritent déjà.
+- Les badges à nombre (« 20 chapitres terminés », « 500 mots solides »…) comptent tout le contenu, ancien et
+  nouveau : ils peuvent seulement devenir un peu plus faciles, jamais impossibles.
+- Un badge gagné n'est jamais retiré ; la condition d'un badge existant n'est jamais changée après sa
+  publication.
 
 ## 7. À l'écran
 
