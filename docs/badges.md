@@ -110,6 +110,13 @@ devient « Phare » (icône : un phare), « Phénix » devient « Albatros », �
 reste (un oiseau bien réel, choix de l'utilisateur) ; « La perfection » devient **« Grand chelem »** (choix de l'utilisateur
 le 15 décembre).
 
+Sixième passage (15 décembre) : **la régularité est rendue plus accessible** : séries d'affilée (leçons,
+révisions, les deux ailes) à 3 · 7 · 15 · 45 · 90 · 180 jours (180 jours d'affilée est déjà énorme), jours d'étude
+au total à 7 · 20 · 40 · 90 · 180 · 365 ; « Maison de la sagesse » devient **« Académie »**. Deuxième série
+d'idées (fin du § 4), inspirée d'autres systèmes de badges (Duolingo : leçons sans faute, lève-tôt ; Khan
+Academy : paliers de rareté et badges secrets ; conseils de conception des jeux : jalons, savoir-faire, façons
+de jouer différentes, secrets rares).
+
 ### Comment les seuils sont calés
 
 Repère : une personne régulière, environ 25 minutes par jour. Au rythme de l'app (2 672 activités pour environ
@@ -142,49 +149,49 @@ une leçon se finit sans faute) : à revoir avec les retours des testeurs.
 
 _Revenir souvent, même un peu._
 
-**Série de leçons** (icône : flamme, icône qui évolue d'un badge à l'autre)
+**Série de leçons** (icône : flamme, icône qui évolue d'un badge à l'autre, **seuils revus**)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
 | Bronze | **Étincelle** ⏱ | Au moins une leçon chaque jour pendant 3 jours d'affilée |
 | Argent | **Braise** ⏱ | Au moins une leçon chaque jour pendant 7 jours d'affilée |
-| Or | **Feu de camp** ⏱ | Au moins une leçon chaque jour pendant 30 jours d'affilée |
-| Platine | **Brasier** ⏱ | Au moins une leçon chaque jour pendant 90 jours d'affilée |
-| Diamant | **Grand feu** ⏱ | Au moins une leçon chaque jour pendant 180 jours d'affilée |
-| Émeraude | **Phare** 🔒 secret ⏱ | Au moins une leçon chaque jour pendant 365 jours d'affilée |
+| Or | **Feu de camp** ⏱ | Au moins une leçon chaque jour pendant 15 jours d'affilée |
+| Platine | **Brasier** ⏱ | Au moins une leçon chaque jour pendant 45 jours d'affilée |
+| Diamant | **Grand feu** ⏱ | Au moins une leçon chaque jour pendant 90 jours d'affilée |
+| Émeraude | **Phare** 🔒 secret ⏱ | Au moins une leçon chaque jour pendant 180 jours d'affilée |
 
-**Série de révisions** (icône : eau, icône qui évolue d'un badge à l'autre)
+**Série de révisions** (icône : eau, icône qui évolue d'un badge à l'autre, **seuils revus**)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
 | Bronze | **Goutte d'eau** ⏱ | Au moins une révision chaque jour pendant 3 jours d'affilée |
 | Argent | **Source** ⏱ | Au moins une révision chaque jour pendant 7 jours d'affilée |
-| Or | **Ruisseau** ⏱ | Au moins une révision chaque jour pendant 30 jours d'affilée |
-| Platine | **Rivière** ⏱ | Au moins une révision chaque jour pendant 90 jours d'affilée |
-| Diamant | **Fleuve** ⏱ | Au moins une révision chaque jour pendant 180 jours d'affilée |
-| Émeraude | **Océan** 🔒 secret ⏱ | Au moins une révision chaque jour pendant 365 jours d'affilée |
+| Or | **Ruisseau** ⏱ | Au moins une révision chaque jour pendant 15 jours d'affilée |
+| Platine | **Rivière** ⏱ | Au moins une révision chaque jour pendant 45 jours d'affilée |
+| Diamant | **Fleuve** ⏱ | Au moins une révision chaque jour pendant 90 jours d'affilée |
+| Émeraude | **Océan** 🔒 secret ⏱ | Au moins une révision chaque jour pendant 180 jours d'affilée |
 
-**Les deux ailes** (icône : ailes, même icône pour les six)
+**Les deux ailes** (icône : ailes, même icône pour les six, **seuils revus**)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
 | Bronze | **Oisillon** ⏱ | Une leçon et une révision le même jour, 3 jours d'affilée |
 | Argent | **Hirondelle** ⏱ | Une leçon et une révision le même jour, 7 jours d'affilée |
-| Or | **Colombe** ⏱ | Une leçon et une révision le même jour, 30 jours d'affilée |
-| Platine | **Faucon** ⏱ | Une leçon et une révision le même jour, 90 jours d'affilée |
-| Diamant | **Aigle** ⏱ | Une leçon et une révision le même jour, 180 jours d'affilée |
-| Émeraude | **Albatros** 🔒 secret ⏱ | Une leçon et une révision le même jour, 365 jours d'affilée |
+| Or | **Colombe** ⏱ | Une leçon et une révision le même jour, 15 jours d'affilée |
+| Platine | **Faucon** ⏱ | Une leçon et une révision le même jour, 45 jours d'affilée |
+| Diamant | **Aigle** ⏱ | Une leçon et une révision le même jour, 90 jours d'affilée |
+| Émeraude | **Albatros** 🔒 secret ⏱ | Une leçon et une révision le même jour, 180 jours d'affilée |
 
-**Jours d'étude** (icône : palmier, icône qui évolue d'un badge à l'autre)
+**Jours d'étude** (icône : palmier, icône qui évolue d'un badge à l'autre, **seuils revus**)
 
 | Niveau | Badge | Comment le gagner |
 |---|---|---|
 | Bronze | **Graine** ⏱ | 7 jours d'étude au total (pas forcément d'affilée) |
-| Argent | **Pousse** ⏱ | 25 jours d'étude au total (pas forcément d'affilée) |
-| Or | **Jeune palmier** ⏱ | 60 jours d'étude au total (pas forcément d'affilée) |
-| Platine | **Palmier** ⏱ | 150 jours d'étude au total (pas forcément d'affilée) |
-| Diamant | **Palmeraie** ⏱ | 300 jours d'étude au total (pas forcément d'affilée) |
-| Émeraude | **Oasis** 🔒 secret ⏱ | 500 jours d'étude au total (pas forcément d'affilée) |
+| Argent | **Pousse** ⏱ | 20 jours d'étude au total (pas forcément d'affilée) |
+| Or | **Jeune palmier** ⏱ | 40 jours d'étude au total (pas forcément d'affilée) |
+| Platine | **Palmier** ⏱ | 90 jours d'étude au total (pas forcément d'affilée) |
+| Diamant | **Palmeraie** ⏱ | 180 jours d'étude au total (pas forcément d'affilée) |
+| Émeraude | **Oasis** 🔒 secret ⏱ | 365 jours d'étude au total (pas forcément d'affilée) |
 
 
 ### Parcours
@@ -200,7 +207,7 @@ _Avancer dans les cours._
 | Or | **Livre** | 20 chapitres terminés, tous cours confondus |
 | Platine | **Rayonnage** | 50 chapitres terminés, tous cours confondus |
 | Diamant | **Bibliothèque** | 100 chapitres terminés, tous cours confondus |
-| Émeraude | **Maison de la sagesse** 🔒 secret | Tous les chapitres de l'app terminés |
+| Émeraude | **Académie** 🔒 secret | Tous les chapitres de l'app terminés |
 
 **Leçons terminées** (icône : écriture, icône qui évolue d'un badge à l'autre)
 
@@ -411,6 +418,86 @@ _Pas encore dans le catalogue : dis-moi lesquelles garder._
 | Platine | **Dix à la suite** | Terminer 10 leçons sans faute l'une après l'autre |
 | Platine | **Les quatre saisons** 🔒 secret ⏱ | Faire des séances en hiver, au printemps, en été et en automne |
 
+
+### Nouvelles idées (deuxième série)
+
+_Inspirées d'autres systèmes de badges, adaptées à Loura : dis-moi lesquelles garder._
+
+**Écriture arabe** (icône : écriture, même icône pour les six)
+
+| Niveau | Badge | Comment le gagner |
+|---|---|---|
+| Bronze | **Première lettre** | Un premier mot écrit en arabe sans faute du premier coup |
+| Argent | **Lettre à lettre** | 25 mots ou phrases écrits en arabe sans faute du premier coup |
+| Or | **Mot à mot** | 100 mots ou phrases écrits en arabe sans faute du premier coup |
+| Platine | **Phrase à phrase** | 300 mots ou phrases écrits en arabe sans faute du premier coup |
+| Diamant | **Page entière** | 800 mots ou phrases écrits en arabe sans faute du premier coup |
+| Émeraude | **Main de maître** 🔒 secret | 2 000 mots ou phrases écrits en arabe sans faute du premier coup |
+
+**Analyse grammaticale** (icône : loupe, même icône pour les six)
+
+| Niveau | Badge | Comment le gagner |
+|---|---|---|
+| Bronze | **Loupe** | Un premier écran « analyse » réussi |
+| Argent | **Enquêteur** | 10 écrans « analyse » réussis |
+| Or | **Détective** | 40 écrans « analyse » réussis |
+| Platine | **Inspecteur** | 100 écrans « analyse » réussis |
+| Diamant | **Expert** | 200 écrans « analyse » réussis |
+| Émeraude | **Grand expert** 🔒 secret | Tous les écrans « analyse » de l'app réussis |
+
+**Mots découverts** (icône : étoile, icône qui évolue d'un badge à l'autre)
+
+| Niveau | Badge | Comment le gagner |
+|---|---|---|
+| Bronze | **Première étoile** | 25 mots rencontrés dans les leçons |
+| Argent | **Constellation** | 150 mots rencontrés dans les leçons |
+| Or | **Ciel étoilé** | 500 mots rencontrés dans les leçons |
+| Platine | **Voie lactée** | 1 000 mots rencontrés dans les leçons |
+| Diamant | **Galaxie** | 2 000 mots rencontrés dans les leçons |
+| Émeraude | **Univers** 🔒 secret | Tous les mots de l'app rencontrés dans les leçons |
+
+**Reconquête** (icône : bouclier, même icône pour les six)
+
+| Niveau | Badge | Comment le gagner |
+|---|---|---|
+| Bronze | **Retrouvailles** | 5 mots oubliés puis redevenus « solides » |
+| Argent | **Tenace** | 25 mots oubliés puis redevenus « solides » |
+| Or | **Obstiné** | 100 mots oubliés puis redevenus « solides » |
+| Platine | **Increvable** | 250 mots oubliés puis redevenus « solides » |
+| Diamant | **Inoxydable** | 500 mots oubliés puis redevenus « solides » |
+| Émeraude | **Indestructible** 🔒 secret | 1 000 mots oubliés puis redevenus « solides » |
+
+**Missions du jour** (icône : drapeau, même icône pour les six)
+
+| Niveau | Badge | Comment le gagner |
+|---|---|---|
+| Bronze | **Mission accomplie** ⏱ | Terminer pour la première fois les révisions de vocabulaire du jour |
+| Argent | **Bonne habitude** ⏱ | Terminer 7 fois les révisions de vocabulaire du jour (pas forcément d'affilée) |
+| Or | **Routine** ⏱ | Terminer 30 fois les révisions de vocabulaire du jour (pas forcément d'affilée) |
+| Platine | **Discipline** ⏱ | Terminer 75 fois les révisions de vocabulaire du jour (pas forcément d'affilée) |
+| Diamant | **Pilier** ⏱ | Terminer 150 fois les révisions de vocabulaire du jour (pas forcément d'affilée) |
+| Émeraude | **Inébranlable** 🔒 secret ⏱ | Terminer 300 fois les révisions de vocabulaire du jour (pas forcément d'affilée) |
+
+**Badges uniques**
+
+| Niveau | Badge | Comment le gagner |
+|---|---|---|
+| Bronze | **Curieux** | Chercher un mot dans Réviser *(compté à partir de la mise à jour)* |
+| Bronze | **Le bon réflexe** | Ouvrir une leçon depuis « Revoir la leçon » et la terminer *(compté à partir de la mise à jour)* |
+| Bronze | **Premières consignes en arabe** | Terminer une leçon dont les consignes sont en arabe |
+| Bronze | **Accroche-toi** 🔒 secret | Terminer une leçon malgré au moins cinq erreurs |
+| Bronze | **Un mois avec Loura** ⏱ | Faire une séance au moins un mois après sa toute première |
+| Argent | **Double mission** ⏱ | Terminer le même jour les révisions de vocabulaire et de grammaire du jour |
+| Argent | **En progrès** | Améliorer d'au moins 4 points sa note à un défi ou un examen déjà passé |
+| Or | **Rituel** ⏱ | Étudier à peu près à la même heure (à une heure près) sept jours d'affilée |
+| Or | **Touche-à-tout** | Réussir au moins une fois chacun des types d'exercices de l'app *(compté à partir de la mise à jour)* |
+| Or | **Six mois avec Loura** ⏱ | Faire une séance au moins six mois après sa toute première |
+| Or | **Sur le bout des doigts** | Une séance de révision où tous les mots sont écrits sans faute (au moins 10) *(compté à partir de la mise à jour)* |
+| Platine | **Tout en arabe** | Terminer un chapitre dont les consignes et les corrections sont en arabe (palier 7) |
+| Platine | **Douze mois** ⏱ | Étudier au moins un jour dans chacun des douze mois d'une même année |
+| Platine | **Famille au complet** | Obtenir tous les badges visibles d'une famille, jusqu'au diamant |
+| Diamant | **Le matn par cœur** 🔒 secret | Les 46 passages du matn d'Al-Ajroumiya au niveau « solide » |
+
 ## 5. Ce que l'app sait déjà mesurer
 
 | Donnée | Où | Sert à |
@@ -463,6 +550,23 @@ téléphone. »
 
 Limites acceptées : un téléphone modifié (rooté) ou un fichier de sauvegarde retouché à la main ; l'historique
 d'avant la mise à jour est pris tel quel pour le rattrapage.
+
+## 6 ter. À ne pas oublier en codant (pour ne pas revenir sur le sujet)
+
+- **Nouveaux cours** : les badges « … terminé » et « … validé » se créent à partir de la liste des cours
+  (`course.json`), pas à la main ; un cours ajouté plus tard a les siens tout seul (icône : celle du cours).
+- **Contenu ajouté** : les seuils « tous les » se calculent sur le contenu du moment ; un badge gagné reste.
+- **Nouveaux badges plus tard** : un badge ajouté dans une version future est évalué sur l'historique au
+  lancement, en silence (rattrapage), comme au premier jour.
+- **Identifiants stables** et jamais réutilisés ; noms et seuils modifiables sans perdre les badges gagnés.
+- **Compteurs nouveaux** (écriture, analyse, types d'exercices, recherche, partage, signalement, enchaînements,
+  missions du jour) : enregistrés dans le fichier des badges, sauvegardés dans l'export.
+- **Remise à zéro** et **import** : badges et compteurs suivent la progression.
+- **Accessibilité** : chaque pièce a une description lue par TalkBack (« Feu de camp, badge or, obtenu le… »).
+- **Mode sombre**, petits écrans (grille de 3 colonnes), animations sans saccade.
+- **Plusieurs badges d'un coup** : une fenêtre après l'autre, sans en perdre aucune si on quitte l'app.
+- **Performance** : évaluation en arrière-plan, après chaque séance ; jamais pendant une séance.
+- **Tests** dans `core/` pour chaque condition (seuils, séries, anti-triche, rattrapage, dates retrouvées).
 
 ## 7. À l'écran
 

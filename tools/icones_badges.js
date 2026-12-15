@@ -227,6 +227,7 @@ main{max-width:1100px;margin:0 auto;padding:4px 14px 30px}h2{color:#0B7A4B;margi
 .idee{border:2px dashed #E5BE5C}</style></head><body><header><h1>Les icônes de tous les badges</h1><p>${cat.length} badges · ${new Set(cat.map(b => b.icone)).size} icônes. Dans une famille, l'icône évolue quand ça a du sens.</p></header><main>`;
   let catPrec = null, famPrec = undefined, ouvert = false;
   for (const b of cat) {
+    if (!b.icone) continue;
     if (b.categorie !== catPrec) { if (catPrec !== null) h += '</div>'; h += `<h2>${esc(b.categorie)}</h2>`; catPrec = b.categorie; famPrec = undefined; ouvert = false; }
     if (b.famille !== famPrec || !ouvert) { if (ouvert && b.famille !== famPrec) h += '</div>'; h += `<h3>${esc(b.famille || 'Badges uniques')}</h3><div class="g">`; famPrec = b.famille; ouvert = true; }
     const n = NIV[b.niveau];
