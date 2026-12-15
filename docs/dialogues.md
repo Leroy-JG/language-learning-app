@@ -26,8 +26,8 @@ fixe les décisions et l'état ; il est à lire avant de toucher aux dialogues (
 |---|---|---|
 | 1 | Enchaînement des répliques (`AudioPlayer.playSequence` : pause de 0,45 s, minuterie de secours pour la voix du téléphone), case « Traduction » décochée | **fait** (v0.1.869) |
 | 2 | Choix des voix, intonation, distribution des voix entre les personnages, règle de validation | **fait** (voir § 3) |
-| 3 | Enregistrer les 1 963 répliques avec Azure, en Opus (WebM) ; puis, si l'essai sur téléphone est bon, convertir les anciens MP3 (`--remplacer-mp3`) | en cours |
-| 4 | Mots cliquables (code, format, outil qui propose les mots, contenu tome par tome, audio des mots seuls) ; retirer la traduction entière d'un chapitre du tome 2 et plus **seulement quand ses mots cliquables sont prêts** | à faire |
+| 3 | Enregistrer les 1 963 répliques avec Azure, en Opus (WebM) ; puis, si l’essai sur téléphone est bon, convertir les anciens MP3 (`--remplacer-mp3`) | répliques enregistrées (v0.1.875) ; conversion des MP3 à faire après l’essai |
+| 4 | Mots cliquables (code, format, outil qui propose les mots, contenu tome par tome, audio des mots seuls) ; retirer la traduction entière d’un chapitre du tome 2 et plus **seulement quand ses mots cliquables sont prêts** | code fait ; contenu en cours (§ 5) |
 
 ## 3. Les voix (étape 2, 15 décembre)
 
@@ -67,18 +67,52 @@ mots, trois réglages d'intonation.
   index. Le nom du fichier (empreinte) ne change pas : seule l'extension. L'app essaie `.webm` puis `.mp3`
   (`Audio.variants`) ; la validation accepte l'un ou l'autre ; `--nettoyer` supprime un MP3 remplacé par un WebM.
   Le WebM n'est pas compressé dans l'APK (`androidResources.noCompress`).
+- **Contrôle par reconnaissance vocale des répliques** : commencé le 15 décembre, interrompu (quota gratuit de 5 h
+  de reconnaissance du mois épuisé) ; à refaire en janvier (`generate_audio.py --reconnaitre`, sur les `.webm`).
 - **À faire après l'essai sur téléphone** : `generate_audio.py --remplacer-mp3` régénère les 3 948 anciens audios en
   Opus (avec la nouvelle intonation des questions), puis `--nettoyer`.
 
-## 5. Les mots cliquables (étape 4, à concevoir)
+## 5. Les mots cliquables (étape 4)
 
-Décisions déjà prises : abréviations validées par l'utilisateur, par exemple
-« `كِتَابَ` « livre » · n. m. · acc. », « `ذَهَبْتُ` « je suis allé » · v. passé · 1ʳᵉ p. sing. »,
-« `يَذْهَبَ` « (qu'il) aille » · v. présent · 3ᵉ m. sing. · subj. », avec une légende des abréviations ; le mot
-touché est prononcé seul, dans la voix du personnage (audio enregistré : petits fichiers). Chaque mot annoté est
-écrit et relu à la main (règle n° 1) ; un outil proposera les mots candidats (pas encore enseignés à ce point du
-parcours, d'après `tools/deja_enseigne.py`) et reprendra traduction et genre des cartes déjà relues. Ordre : tome 2
-d'abord, par lots de quelques chapitres.
+**Code (livré)** : champ `glosses` de chaque réplique (`DialogueLine`, `docs/content-format.md` § 9.10) :
+`{ "w": 2, "fr": "le sens dans la phrase", "tags": "n f pl nom", "note": "précision facultative" }`, `w` = numéro du
+mot (réplique coupée aux espaces, ponctuation collée comprise, à partir de 0). `tags` = codes de `GlossTag`
+(`core/.../content/GlossTags.kt`, vérifiés par la validation) : nature (`n`, `npr`, `adj`, `nact`, `pa`, `pp`, `v`,
+`pron`, `dem`, `rel`, `interr`, `adv`, `prep`, `part`, `expr`), puis pour un verbe temps (`passe`, `present`, `imp`)
+[`passif`] personne (`1`, `2`, `3`) genre nombre et, pour le présent seulement, son cas (`nom`, `acc`, `jus`, comme
+dans les leçons : jamais « indicatif » ni « subjonctif ») ; pour les autres mots genre, nombre (`sg`, `du`, `pl`) et
+cas (`nom`, `acc`, `gen`, `inv`). L'app (`ui/activity/DialogueWords.kt`) souligne le mot en pointillé ; le toucher le
+prononce seul (voix du personnage, audio enregistré : un mot seul garde sa fin, « kitābun ») et ouvre une bulle :
+sens, analyse abrégée (« v. passé · 3ᵉ p. m. sing. », « n. f. plur. · nom. »), note, légende des abréviations sur un
+bouton. `"translation": false` sur l'écran retire la case « Traduction » (mis par l'outil quand on écrit les mots).
 
-Question ouverte : un mot dit seul est en position de pause, donc sans sa voyelle finale (`كِتَابَ` → « kitāb ») ;
-faut-il forcer la voyelle finale pour qu'on entende le cas que la bulle annonce ? À trancher avec l'utilisateur.
+**Outils** : `python3 tools/mots_dialogues.py medine-t2 lNN --compact` (chaque réplique, ses mots numérotés et la carte
+qui leur ressemble : ✓ enseigné avant, `=` dans ce chapitre, `après` plus tard, `?` rien trouvé ; ressemblance
+grossière, à juger) ; on écrit un fichier JSON `{ "<id écran>": { "<n° réplique>": [[w, sens, codes, note?], …] } }`
+puis `python3 tools/ecrire_gloses.py fichier.json --voir` (affiche chaque mot désigné, pour contrôle, et réécrit
+toutes les gloses des répliques citées) ; ensuite `validateContent`, `audioManifest`, `generate_audio.py`, relecture.
+
+**Quels mots** (décision de l'utilisateur) : tous les mots pas encore enseignés à ce point du parcours, plus ceux
+qui restent difficiles (au jugement de l'auteur). Tome 2 : généreux (formes conjuguées, pronoms collés, pluriels
+brisés, mots du chapitre, particules du point de grammaire) ; mots très connus du tome 1 laissés sans glose
+(`يَا`, `مِنْ`, `هُوَ`, `نَعَمْ`…), prénoms sans glose sauf s'il y a quelque chose à dire (pas de tanwin…). Tomes 3
+et 4 : surtout les mots nouveaux. Vérifier la **fin** de chaque dialogue (un oubli de répliques s'est produit).
+
+**Conventions de rédaction (tirées des relectures)**
+- « X annexé à Y » désigne toujours le **premier** nom (comme dans le cours : `بَابَ` annexé à `الْفَصْلِ`) ; pour le
+  nom au génitif : « au génitif : {ar|Y} lui est annexé ».
+- Pas de règle trop générale : « la plupart », « le plus souvent », « ici ». Exemples corrigés : les cinq noms
+  (`أَبُوكَ`, mais `أَبِي` avec « mon ») ; diptotes (« ne prend pas de kasra », pas « jamais ») ; nom propre féminin
+  sans tanwin = terminé par `ة` ou de plus de trois lettres (`هِنْدٌ` peut prendre le tanwin) ; prénoms en `◌َانُ` :
+  « la plupart » ; `لَيْسَ` nie « d'ordinaire » le présent ; pluriel d'objets repris « le plus souvent » au féminin
+  singulier ; le comparatif reste au masculin singulier quand il est suivi (même implicitement) de `مِنْ` ;
+  `أَمْسِ` garde sa kasra sans article ; `بْنُ` sans alif entre un prénom et celui du père ; après `يَا`, un prénom
+  seul prend la damma.
+- `بَلَى` : « réponse à une question négative ; elle affirme ce que la négation nie » (pas « contredit »).
+- Nombres : « de onze à dix-neuf » tant que les dizaines ne sont pas vues ; 11-19 invariables (`inv`).
+- Arabe cité dans une note : jamais de tatweel `ـ` ni de `…` ; une terminaison s'écrit avec `◌` (`{ar|◌ُونَ}`).
+- `sg` seulement quand le singulier est le point (après `كَمْ`, un nombre, un comparatif) ; un cas invisible peut être
+  omis (`أَخِي`) ; genre indiqué sur les adjectifs et les pluriels.
+- Les notes n'emploient pas une notion pas encore enseignée sans l'expliquer simplement.
+
+**État** : tome 2, chapitres 1 à 7 écrits et relus (9 dialogues). Reste : tome 2 à partir de `l09`, tomes 3 et 4.
