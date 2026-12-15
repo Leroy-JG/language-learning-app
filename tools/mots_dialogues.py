@@ -9,7 +9,8 @@ collés), avec le chapitre où elle est enseignée :
   ≈          ressemblance par les lettres seulement (voyelles différentes : souvent un autre mot)
 La ressemblance est grossière : elle aide à choisir, elle ne décide pas. Les mots déjà annotés sont marqués ★.
 
-Usage : python3 tools/mots_dialogues.py medine-t2 l01
+Usage : python3 tools/mots_dialogues.py medine-t2 l01 [--compact]   (--compact : une ligne par réplique ;
+✓ sans marque = enseigné avant)
 """
 import json
 import re
@@ -118,7 +119,12 @@ def main() -> int:
                 print(f"\n## {s['id']} — {s['title']}")
                 for i, l in enumerate(s["lines"]):
                     annotes = {g["w"] for g in l.get("glosses", [])}
-                    print(f"\n[{i}] {s['speakers'][l['speaker']]['name']} : {l['ar']}\n    {l['fr']}")
+                    if "--compact" in sys.argv:
+                        print(f"[{i}] {l['fr']}")
+                    else:
+                        print(f"\n[{i}] {s['speakers'][l['speaker']]['name']} : {l['ar']}\n    {l['fr']}")
+                    compact = "--compact" in sys.argv
+                    morceaux = []
                     for w, mot in enumerate(l["ar"].split(" ")):
                         trouve, approx = None, False
                         for f in sorted(vformes(mot), key=len, reverse=True):
@@ -137,7 +143,13 @@ def main() -> int:
                                     f"{trouve[2]} « {trouve[3]} »")
                         else:
                             info = "?"
-                        print(f"    {'★' if w in annotes else ' '}{w:2d} {mot:22s} {info}")
+                        if compact:
+                            court = "✓" if trouve and info.startswith("✓ ") else ("?" if not trouve else info.split(" ")[0])
+                            morceaux.append(f"{w}:{mot}{'' if court == '✓' else '[' + court + (' ' + trouve[3][:25] if trouve and court != '?' else '') + ']'}")
+                        else:
+                            print(f"    {'★' if w in annotes else ' '}{w:2d} {mot:22s} {info}")
+                    if compact:
+                        print("    " + "  ".join(morceaux))
     return 0
 
 
