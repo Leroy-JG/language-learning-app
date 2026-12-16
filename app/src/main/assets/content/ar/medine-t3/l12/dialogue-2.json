@@ -8,47 +8,57 @@
       "id": "medine-t3.l12.dialogue-2#1",
       "type": "dialogue",
       "title": "Les vacances de l'enseignant",
+      "translation": false,
       "intro": "Jamāl demande à l'enseignant où il a voyagé pendant les vacances d'été.",
       "speakers": { "M": { "name": "L'enseignant", "voice": "m1" }, "J": { "name": "Jamāl", "voice": "m2" } },
       "lines": [
-        {
-          "speaker": "J",
-          "ar": "أَيْنَ سَافَرْتَ فِي عُطْلَةِ الصَّيْفِ هٰذِهِ السَّنَةَ يَا أُسْتَاذُ؟",
-          "fr": "Où as-tu voyagé pendant les vacances d'été cette année, professeur ?"
-        },
-        { "speaker": "M", "ar": "إِلَى إِنْدُونِيسِيَا.", "fr": "En Indonésie." },
-        {
-          "speaker": "J",
-          "ar": "أَلَمْ تَمُرَّ بِكُوَالَا لَمْبُورَ؟",
-          "fr": "N'es-tu pas passé par Kuala Lumpur ?"
-        },
-        {
-          "speaker": "M",
-          "ar": "بَلَى، وَلٰكِنِّي لَمْ أَمْكُثْ فِيهَا طَوِيلًا.",
-          "fr": "Si, mais je n'y suis pas resté longtemps."
-        },
-        {
-          "speaker": "J",
-          "ar": "كَمْ لَبِثْتَ ثَمَّ يَا أُسْتَاذُ؟",
-          "fr": "Combien de temps y es-tu resté, professeur ?"
-        },
-        {
-          "speaker": "M",
-          "ar": "لَبِثْتُ ثَمَّةَ يَوْمًا أَوْ بَعْضَ يَوْمٍ.",
-          "fr": "J'y suis resté un jour ou une partie de jour."
-        },
-        {
-          "speaker": "J",
-          "ar": "لَوْ عَرَفْتُ أَنَّكَ تَأْتِي إِلَى بَلَدِي لَاسْتَقْبَلْتُكَ فِي الْمَطَارِ. أَسَافَرْتَ إِلَى سِنْغَافُورَةَ أَيْضًا؟",
-          "fr": "Si j'avais su que tu venais dans mon pays, je t'aurais accueilli à l'aéroport. As-tu voyagé aussi à Singapour ?"
-        },
+        { "speaker": "J", "ar": "أَيْنَ سَافَرْتَ فِي عُطْلَةِ الصَّيْفِ هٰذِهِ السَّنَةَ يَا أُسْتَاذُ؟", "fr": "Où as-tu voyagé pendant les vacances d'été cette année, professeur ?", "glosses": [
+          { "w": 1, "fr": "as-tu voyagé", "tags": "v passe 2 m sg" },
+          { "w": 3, "fr": "les vacances (de)", "tags": "n f gen" },
+          { "w": 4, "fr": "l'été", "tags": "n m gen" },
+          { "w": 6, "fr": "année", "tags": "n f acc", "note": "{ar|هٰذِهِ السَّنَةَ} « cette année » : adverbe de temps, à l'accusatif" }
+        ] },
+        { "speaker": "M", "ar": "إِلَى إِنْدُونِيسِيَا.", "fr": "En Indonésie.", "glosses": [
+          { "w": 1, "fr": "l'Indonésie", "tags": "npr gen" }
+        ] },
+        { "speaker": "J", "ar": "أَلَمْ تَمُرَّ بِكُوَالَا لَمْبُورَ؟", "fr": "N'es-tu pas passé par Kuala Lumpur ?", "glosses": [
+          { "w": 1, "fr": "es-tu passé", "tags": "v present 2 m sg jus", "note": "{ar|تَمُرُّ} au jussif après {ar|لَمْ} : la lettre doublée garde la shadda et prend la fatha" },
+          { "w": 2, "fr": "par Kuala (Lumpur)", "tags": "npr gen" },
+          { "w": 3, "fr": "Lumpur", "tags": "npr gen" }
+        ] },
+        { "speaker": "M", "ar": "بَلَى، وَلٰكِنِّي لَمْ أَمْكُثْ فِيهَا طَوِيلًا.", "fr": "Si, mais je n'y suis pas resté longtemps.", "glosses": [
+          { "w": 1, "fr": "mais je", "tags": "part", "note": "{ar|لٰكِنَّ} + {ar|ي} « je »" },
+          { "w": 3, "fr": "je suis resté", "tags": "v present 1 sg jus", "note": "au jussif après {ar|لَمْ}" },
+          { "w": 5, "fr": "longtemps", "tags": "adj m acc", "note": "ici, il prend la place d'un adverbe de temps : « longtemps »" }
+        ] },
+        { "speaker": "J", "ar": "كَمْ لَبِثْتَ ثَمَّ يَا أُسْتَاذُ؟", "fr": "Combien de temps y es-tu resté, professeur ?", "glosses": [
+          { "w": 0, "fr": "combien (de temps)", "tags": "interr" },
+          { "w": 1, "fr": "es-tu resté", "tags": "v passe 2 m sg" },
+          { "w": 2, "fr": "là-bas", "tags": "adv inv" }
+        ] },
+        { "speaker": "M", "ar": "لَبِثْتُ ثَمَّةَ يَوْمًا أَوْ بَعْضَ يَوْمٍ.", "fr": "J'y suis resté un jour ou une partie de jour.", "glosses": [
+          { "w": 0, "fr": "je suis resté", "tags": "v passe 1 sg" },
+          { "w": 1, "fr": "là-bas", "tags": "adv inv", "note": "comme {ar|ثَمَّ}" },
+          { "w": 2, "fr": "un jour", "tags": "n m acc", "note": "adverbe de temps" },
+          { "w": 4, "fr": "une partie (de)", "tags": "n m acc", "note": "il prend la place d'un adverbe de temps" }
+        ] },
+        { "speaker": "J", "ar": "لَوْ عَرَفْتُ أَنَّكَ تَأْتِي إِلَى بَلَدِي لَاسْتَقْبَلْتُكَ فِي الْمَطَارِ. أَسَافَرْتَ إِلَى سِنْغَافُورَةَ أَيْضًا؟", "fr": "Si j'avais su que tu venais dans mon pays, je t'aurais accueilli à l'aéroport. As-tu voyagé aussi à Singapour ?", "glosses": [
+          { "w": 0, "fr": "si", "tags": "part", "note": "{ar|لَوْ} : pour ce qui ne s'est pas réalisé ; sa réponse commence par {ar|لَ}" },
+          { "w": 3, "fr": "venais", "tags": "v present 2 m sg nom" },
+          { "w": 5, "fr": "mon pays", "tags": "n m" },
+          { "w": 6, "fr": "je t'aurais accueilli", "tags": "v passe 1 sg", "note": "{ar|لَ} (la réponse de {ar|لَوْ}) + {ar|اسْتَقْبَلْتُ} + {ar|كَ} « te »" },
+          { "w": 9, "fr": "as-tu voyagé", "tags": "v passe 2 m sg", "note": "{ar|أَ} (la question) + {ar|سَافَرْتَ}" },
+          { "w": 11, "fr": "Singapour", "tags": "npr gen", "note": "sans kasra : nom propre étranger de plus de trois lettres" }
+        ] },
         { "speaker": "M", "ar": "لَا.", "fr": "Non." },
-        { "speaker": "J", "ar": "أَلَمْ تُسَافِرْ إِلَيْهَا مِنْ قَبْلُ؟", "fr": "N'y es-tu pas allé auparavant ?" },
-        {
-          "speaker": "M",
-          "ar": "نَعَمْ، لَمْ أُسَافِرْ إِلَيْهَا قَطُّ.",
-          "fr": "Exact : je n'y suis jamais allé."
-        }
+        { "speaker": "J", "ar": "أَلَمْ تُسَافِرْ إِلَيْهَا مِنْ قَبْلُ؟", "fr": "N'y es-tu pas allé auparavant ?", "glosses": [
+          { "w": 1, "fr": "es-tu allé", "tags": "v present 2 m sg jus", "note": "au jussif après {ar|لَمْ}" },
+          { "w": 4, "fr": "auparavant", "tags": "adv inv", "note": "{ar|مِنْ قَبْلُ} : ici, sans le nom qui le suit (il est sous-entendu), {ar|قَبْلُ} prend la damma et ne change plus" }
+        ] },
+        { "speaker": "M", "ar": "نَعَمْ، لَمْ أُسَافِرْ إِلَيْهَا قَطُّ.", "fr": "Exact : je n'y suis jamais allé.", "glosses": [
+          { "w": 0, "fr": "exact", "tags": "part", "note": "après une question négative, {ar|نَعَمْ} confirme la négation" },
+          { "w": 2, "fr": "je suis allé", "tags": "v present 1 sg jus" }
+        ] }
       ]
     },
     {
