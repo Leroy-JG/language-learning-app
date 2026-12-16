@@ -8,6 +8,7 @@
       "id": "medine-t2.l27.dialogue-3#1",
       "type": "dialogue",
       "title": "Ādam s'endort en classe",
+      "translation": false,
       "intro": "Ādam s'est endormi pendant le cours. Le professeur lui demande pourquoi. Puis Saʿīd propose de rendre visite au professeur. Écoute les verbes creux : {ar|قُمْ}, {ar|نِمْتُ}, {ar|لَمْ أَنَمْ}, {ar|زُرْنِي}.",
       "speakers": {
         "T": { "name": "Le professeur", "voice": "m1" },
@@ -16,37 +17,50 @@
         "N": { "name": "Le récit", "voice": "m7" }
       },
       "lines": [
-        {
-          "speaker": "T",
-          "ar": "قُمْ يَا آدَمُ. أَتَنَامُ فِي الْفَصْلِ؟",
-          "fr": "Lève-toi, Ādam. Tu dors en classe ?"
-        },
-        {
-          "speaker": "A",
-          "ar": "أَنَا آسِفٌ يَا أُسْتَاذُ. غَلَبَنِي النَّوْمُ لِأَنَّنِي مَا نِمْتُ الْبَارِحَةَ.",
-          "fr": "Je suis désolé, professeur. Le sommeil m'a vaincu parce que je n'ai pas dormi hier soir."
-        },
-        { "speaker": "T", "ar": "لِمَ لَمْ تَنَمْ؟", "fr": "Pourquoi n'as-tu pas dormi ?" },
-        {
-          "speaker": "A",
-          "ar": "كَانَ بِي صُدَاعٌ شَدِيدٌ فَلَمْ أَنَمْ بِسَبَبِهِ.",
-          "fr": "J'avais un violent mal de tête, alors je n'ai pas dormi à cause de lui."
-        },
-        {
-          "speaker": "N",
-          "ar": "يَرِنُّ الْجَرَسُ فَيَقُومُ الْمُدَرِّسُ.",
-          "fr": "La sonnerie retentit, et le professeur se lève."
-        },
-        {
-          "speaker": "S",
-          "ar": "يَا أُسْتَاذُ، أَنَا أُرِيدُ أَنْ أَزُورَكَ الْيَوْمَ بَعْدَ صَلَاةِ الْعَصْرِ.",
-          "fr": "Professeur, je veux vous rendre visite aujourd'hui après la prière de l'après-midi."
-        },
-        {
-          "speaker": "T",
-          "ar": "زُرْنِي غَدًا، فَإِنِّي مَشْغُولٌ الْيَوْمَ.",
-          "fr": "Rends-moi visite demain, car je suis occupé aujourd'hui."
-        }
+        { "speaker": "T", "ar": "قُمْ يَا آدَمُ. أَتَنَامُ فِي الْفَصْلِ؟", "fr": "Lève-toi, Ādam. Tu dors en classe ?", "glosses": [
+          { "w": 0, "fr": "lève-toi", "tags": "v imp 2 m sg", "note": "impératif de {ar|قَامَ} : le {ar|و} du présent {ar|يَقُومُ} tombe" },
+          { "w": 2, "fr": "Ādam", "tags": "npr inv" },
+          { "w": 3, "fr": "dors-tu", "tags": "v present 2 m sg nom", "note": "{ar|أَ} (la question) + {ar|تَنَامُ}, présent de {ar|نَامَ}" }
+        ] },
+        { "speaker": "A", "ar": "أَنَا آسِفٌ يَا أُسْتَاذُ. غَلَبَنِي النَّوْمُ لِأَنَّنِي مَا نِمْتُ الْبَارِحَةَ.", "fr": "Je suis désolé, professeur. Le sommeil m'a vaincu parce que je n'ai pas dormi hier soir.", "glosses": [
+          { "w": 1, "fr": "désolé", "tags": "adj m nom" },
+          { "w": 4, "fr": "m'a vaincu", "tags": "v passe 3 m sg", "note": "{ar|غَلَبَ} + {ar|نِي} « me »" },
+          { "w": 5, "fr": "le sommeil", "tags": "n m nom", "note": "sujet de {ar|غَلَبَ}" },
+          { "w": 6, "fr": "parce que je", "tags": "part" },
+          { "w": 7, "fr": "ne… pas", "tags": "part" },
+          { "w": 8, "fr": "j'ai dormi", "tags": "v passe 1 sg", "note": "passé de {ar|نَامَ} : devant {ar|تُ}, l'alif tombe et la première lettre prend la kasra" },
+          { "w": 9, "fr": "hier soir", "tags": "adv acc" }
+        ] },
+        { "speaker": "T", "ar": "لِمَ لَمْ تَنَمْ؟", "fr": "Pourquoi n'as-tu pas dormi ?", "glosses": [
+          { "w": 0, "fr": "pourquoi", "tags": "interr" },
+          { "w": 1, "fr": "ne… pas (au passé)", "tags": "part" },
+          { "w": 2, "fr": "as-tu dormi", "tags": "v present 2 m sg jus", "note": "{ar|تَنَامُ} au jussif : l'alif tombe" }
+        ] },
+        { "speaker": "A", "ar": "كَانَ بِي صُدَاعٌ شَدِيدٌ فَلَمْ أَنَمْ بِسَبَبِهِ.", "fr": "J'avais un violent mal de tête, alors je n'ai pas dormi à cause de lui.", "glosses": [
+          { "w": 0, "fr": "il y avait", "tags": "v passe 3 m sg", "note": "{ar|كَانَ بِي صُدَاعٌ} « j'avais mal à la tête »" },
+          { "w": 1, "fr": "en moi", "tags": "prep", "note": "{ar|بِ} + {ar|ي} « moi »" },
+          { "w": 2, "fr": "un mal de tête", "tags": "n m nom", "note": "nom de {ar|كَانَ}, placé après {ar|بِي}" },
+          { "w": 3, "fr": "violent", "tags": "adj m nom" },
+          { "w": 4, "fr": "alors ne… pas", "tags": "part", "note": "{ar|فَ} + {ar|لَمْ}" },
+          { "w": 5, "fr": "j'ai dormi", "tags": "v present 1 sg jus" },
+          { "w": 6, "fr": "à cause de lui", "tags": "n m gen", "note": "{ar|بِ} + {ar|سَبَبِ} « cause » + {ar|هِ} « lui »" }
+        ] },
+        { "speaker": "N", "ar": "يَرِنُّ الْجَرَسُ فَيَقُومُ الْمُدَرِّسُ.", "fr": "La sonnerie retentit, et le professeur se lève.", "glosses": [
+          { "w": 0, "fr": "retentit", "tags": "v present 3 m sg nom" },
+          { "w": 1, "fr": "la sonnerie", "tags": "n m nom" },
+          { "w": 2, "fr": "et se lève", "tags": "v present 3 m sg nom", "note": "{ar|فَ} + {ar|يَقُومُ}, présent de {ar|قَامَ}" }
+        ] },
+        { "speaker": "S", "ar": "يَا أُسْتَاذُ، أَنَا أُرِيدُ أَنْ أَزُورَكَ الْيَوْمَ بَعْدَ صَلَاةِ الْعَصْرِ.", "fr": "Professeur, je veux vous rendre visite aujourd'hui après la prière de l'après-midi.", "glosses": [
+          { "w": 3, "fr": "je veux", "tags": "v present 1 sg nom" },
+          { "w": 5, "fr": "te rendre visite", "tags": "v present 1 sg acc", "note": "présent de {ar|زَارَ}, à l'accusatif après {ar|أَنْ}, + {ar|كَ} « te »" }
+        ] },
+        { "speaker": "T", "ar": "زُرْنِي غَدًا، فَإِنِّي مَشْغُولٌ الْيَوْمَ.", "fr": "Rends-moi visite demain, car je suis occupé aujourd'hui.", "glosses": [
+          { "w": 0, "fr": "rends-moi visite", "tags": "v imp 2 m sg", "note": "{ar|زُرْ}, impératif de {ar|زَارَ} (le {ar|و} du présent tombe), + {ar|نِي} « me »" },
+          { "w": 1, "fr": "demain", "tags": "adv acc" },
+          { "w": 2, "fr": "car je", "tags": "part", "note": "{ar|فَ} « car » + {ar|إِنَّ} + {ar|ي} « je »" },
+          { "w": 3, "fr": "occupé", "tags": "adj m nom" },
+          { "w": 4, "fr": "aujourd'hui", "tags": "adv acc" }
+        ] }
       ]
     },
     {

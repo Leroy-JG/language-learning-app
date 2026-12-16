@@ -8,27 +8,47 @@
       "id": "medine-t2.l27.dialogue-1#1",
       "type": "dialogue",
       "title": "Khālid revient de Djeddah",
+      "translation": false,
       "intro": "Le professeur interroge Khālid, qui vient d'arriver de Djeddah. Écoute les verbes creux : {ar|جِئْتَ}, {ar|جِئْتُ}, {ar|لَمْ يَجِئْ}, {ar|لَمْ يَكُنْ}.",
       "speakers": { "T": { "name": "Le professeur", "voice": "m1" }, "K": { "name": "Khālid", "voice": "m11" } },
       "lines": [
-        {
-          "speaker": "T",
-          "ar": "مَتَى جِئْتَ مِنْ جُدَّةَ يَا خَالِدُ؟",
-          "fr": "Quand es-tu venu de Djeddah, Khālid ?"
-        },
-        { "speaker": "K", "ar": "جِئْتُ أَمْسِ.", "fr": "Je suis venu hier." },
-        { "speaker": "T", "ar": "أَجَاءَ إِبْرَاهِيمُ مَعَكَ؟", "fr": "Ibrāhīm est-il venu avec toi ?" },
-        {
-          "speaker": "K",
-          "ar": "لَا. لَمْ يَجِئْ بَعْدُ. سَيَجِيءُ الْيَوْمَ أَوْ غَدًا إِنْ شَاءَ اللَّهُ.",
-          "fr": "Non. Il n'est pas encore venu. Il viendra aujourd'hui ou demain, si Allah le veut."
-        },
-        { "speaker": "T", "ar": "أَزُرْتَ السَّفِيرَ؟", "fr": "As-tu rendu visite à l'ambassadeur ?" },
-        {
-          "speaker": "K",
-          "ar": "ذَهَبْتُ إِلَى مَكْتَبِهِ وَلَمْ أَجِدْهُ. سَمِعْتُ أَنَّهُ لَمْ يَكُنْ فِي جُدَّةَ ذٰلِكَ الْيَوْمَ.",
-          "fr": "Je suis allé à son bureau et je ne l'ai pas trouvé. J'ai entendu dire qu'il n'était pas à Djeddah ce jour-là."
-        }
+        { "speaker": "T", "ar": "مَتَى جِئْتَ مِنْ جُدَّةَ يَا خَالِدُ؟", "fr": "Quand es-tu venu de Djeddah, Khālid ?", "glosses": [
+          { "w": 1, "fr": "es-tu venu", "tags": "v passe 2 m sg", "note": "passé de {ar|جَاءَ} : devant {ar|تَ}, l'alif tombe et la première lettre prend la kasra" },
+          { "w": 3, "fr": "Djeddah", "tags": "npr gen", "note": "au génitif, avec une fatha : nom propre terminé par {ar|ة}, sans tanwin" },
+          { "w": 5, "fr": "Khālid", "tags": "npr inv", "note": "après {ar|يَا}, un prénom seul prend la damma, sans tanwin" }
+        ] },
+        { "speaker": "K", "ar": "جِئْتُ أَمْسِ.", "fr": "Je suis venu hier.", "glosses": [
+          { "w": 0, "fr": "je suis venu", "tags": "v passe 1 sg" },
+          { "w": 1, "fr": "hier", "tags": "adv inv" }
+        ] },
+        { "speaker": "T", "ar": "أَجَاءَ إِبْرَاهِيمُ مَعَكَ؟", "fr": "Ibrāhīm est-il venu avec toi ?", "glosses": [
+          { "w": 0, "fr": "est-il venu", "tags": "v passe 3 m sg", "note": "{ar|أَ} (la question) + {ar|جَاءَ}" }
+        ] },
+        { "speaker": "K", "ar": "لَا. لَمْ يَجِئْ بَعْدُ. سَيَجِيءُ الْيَوْمَ أَوْ غَدًا إِنْ شَاءَ اللَّهُ.", "fr": "Non. Il n'est pas encore venu. Il viendra aujourd'hui ou demain, si Allah le veut.", "glosses": [
+          { "w": 1, "fr": "ne… pas (au passé)", "tags": "part" },
+          { "w": 2, "fr": "est venu", "tags": "v present 3 m sg jus", "note": "{ar|يَجِيءُ} au jussif après {ar|لَمْ} : deux sukūn se suivraient, le {ar|ي} tombe" },
+          { "w": 3, "fr": "encore", "tags": "adv inv", "note": "{ar|لَمْ} … {ar|بَعْدُ} « pas encore » ; sans complément, {ar|بَعْدُ} prend la damma et ne change plus" },
+          { "w": 4, "fr": "il viendra", "tags": "v present 3 m sg nom", "note": "{ar|سَ} + {ar|يَجِيءُ}" },
+          { "w": 6, "fr": "ou", "tags": "part" },
+          { "w": 7, "fr": "demain", "tags": "adv acc" }
+        ] },
+        { "speaker": "T", "ar": "أَزُرْتَ السَّفِيرَ؟", "fr": "As-tu rendu visite à l'ambassadeur ?", "glosses": [
+          { "w": 0, "fr": "as-tu rendu visite à", "tags": "v passe 2 m sg", "note": "{ar|أَ} (la question) + {ar|زُرْتَ}, passé de {ar|زَارَ} : devant {ar|تَ}, l'alif tombe et la première lettre prend la damma" },
+          { "w": 1, "fr": "l'ambassadeur", "tags": "n m acc", "note": "complément d'objet" }
+        ] },
+        { "speaker": "K", "ar": "ذَهَبْتُ إِلَى مَكْتَبِهِ وَلَمْ أَجِدْهُ. سَمِعْتُ أَنَّهُ لَمْ يَكُنْ فِي جُدَّةَ ذٰلِكَ الْيَوْمَ.", "fr": "Je suis allé à son bureau et je ne l'ai pas trouvé. J'ai entendu dire qu'il n'était pas à Djeddah ce jour-là.", "glosses": [
+          { "w": 0, "fr": "je suis allé", "tags": "v passe 1 sg" },
+          { "w": 2, "fr": "son bureau", "tags": "n m gen" },
+          { "w": 3, "fr": "et ne… pas (au passé)", "tags": "part" },
+          { "w": 4, "fr": "je l'ai trouvé", "tags": "v present 1 sg jus", "note": "{ar|أَجِدْ} (au jussif après {ar|لَمْ}) + {ar|هُ} « le »" },
+          { "w": 5, "fr": "j'ai entendu", "tags": "v passe 1 sg" },
+          { "w": 6, "fr": "qu'il", "tags": "part" },
+          { "w": 7, "fr": "ne… pas (au passé)", "tags": "part" },
+          { "w": 8, "fr": "était", "tags": "v present 3 m sg jus", "note": "{ar|يَكُونُ} au jussif après {ar|لَمْ} : le {ar|و} tombe ; {ar|لَمْ يَكُنْ} « il n'était pas »" },
+          { "w": 10, "fr": "Djeddah", "tags": "npr gen" },
+          { "w": 11, "fr": "ce", "tags": "dem m sg inv" },
+          { "w": 12, "fr": "jour(-là)", "tags": "n m acc", "note": "{ar|ذٰلِكَ الْيَوْمَ} « ce jour-là », à l'accusatif : il dit quand" }
+        ] }
       ]
     },
     {
