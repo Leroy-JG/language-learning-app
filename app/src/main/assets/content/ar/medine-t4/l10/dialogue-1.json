@@ -8,6 +8,7 @@
       "id": "medine-t4.l10.dialogue-1#1",
       "type": "dialogue",
       "title": "Le surveillant te demande",
+      "translation": false,
       "intro": "Le professeur dit à Usāma que le surveillant le demande. Usāma veut emmener deux camarades. Puis le professeur interroge Ibrāhīm sur les livres, les cahiers et la revue qu'il devait remettre.",
       "speakers": {
         "M": { "name": "Le professeur", "voice": "m1" },
@@ -15,43 +16,57 @@
         "I": { "name": "Ibrāhīm", "voice": "m5" }
       },
       "lines": [
-        {
-          "speaker": "M",
-          "ar": "يَا أُسَامَةُ، الْمُرَاقِبُ يَطْلُبُكَ فِي مَكْتَبِهِ.",
-          "fr": "Usāma, le surveillant te demande dans son bureau."
-        },
-        {
-          "speaker": "U",
-          "ar": "أُرِيدُ أَنْ آخُذَ مَعِي زَمِيلَيَّ هٰذَيْنِ.",
-          "fr": "Je veux emmener avec moi ces deux camarades."
-        },
-        {
-          "speaker": "M",
-          "ar": "لَمْ يَطْلُبِ الْمُرَاقِبُ إِلَّا إِيَّاكَ.",
-          "fr": "Le surveillant n'a demandé que toi."
-        },
-        {
-          "speaker": "U",
-          "ar": "أَخْشَى أَنَّهُ نَسِيَ. إِنِّي وَإِيَّاهُمَا مُشْتَرِكُونَ فِي مُسَابَقَةِ السِّبَاحَةِ.",
-          "fr": "Je crains qu'il ait oublié. Eux deux et moi, nous participons au concours de natation."
-        },
-        {
-          "speaker": "M",
-          "ar": "خُذْهُمَا إِذَنْ. أَيْنَ كِتَابُ الْمُدِيرِ يَا إِبْرَاهِيمُ؟",
-          "fr": "Prends-les donc. Où est le livre du directeur, Ibrāhīm ?"
-        },
-        { "speaker": "I", "ar": "أَعْطَيْتُهُ إِيَّاهُ.", "fr": "Je le lui ai donné." },
+        { "speaker": "M", "ar": "يَا أُسَامَةُ، الْمُرَاقِبُ يَطْلُبُكَ فِي مَكْتَبِهِ.", "fr": "Usāma, le surveillant te demande dans son bureau.", "glosses": [
+          { "w": 3, "fr": "te demande", "tags": "v present 3 m sg nom", "note": "{ar|يَطْلُبُ} + {ar|كَ}" }
+        ] },
+        { "speaker": "U", "ar": "أُرِيدُ أَنْ آخُذَ مَعِي زَمِيلَيَّ هٰذَيْنِ.", "fr": "Je veux emmener avec moi ces deux camarades.", "glosses": [
+          { "w": 2, "fr": "emmener", "tags": "v present 1 sg acc" },
+          { "w": 4, "fr": "mes deux camarades", "tags": "n m du acc", "note": "{ar|زَمِيلَيْنِ} + {ar|ي} : le {ar|نِ} tombe et les deux {ar|ي} s'écrivent en un seul, avec la shadda" },
+          { "w": 5, "fr": "ces deux", "tags": "dem m du acc" }
+        ] },
+        { "speaker": "M", "ar": "لَمْ يَطْلُبِ الْمُرَاقِبُ إِلَّا إِيَّاكَ.", "fr": "Le surveillant n'a demandé que toi.", "glosses": [
+          { "w": 1, "fr": "a demandé", "tags": "v present 3 m sg jus", "note": "au jussif après {ar|لَمْ} ; le sukūn devient une kasra pour se lier au mot suivant" },
+          { "w": 3, "fr": "que", "tags": "part", "note": "{ar|لَمْ} + {ar|إِلَّا} : « ne… que »" },
+          { "w": 4, "fr": "toi", "tags": "pron 2 m sg", "note": "après {ar|إِلَّا}, le pronom complément reste isolé" }
+        ] },
+        { "speaker": "U", "ar": "أَخْشَى أَنَّهُ نَسِيَ. إِنِّي وَإِيَّاهُمَا مُشْتَرِكُونَ فِي مُسَابَقَةِ السِّبَاحَةِ.", "fr": "Je crains qu'il ait oublié. Eux deux et moi, nous participons au concours de natation.", "glosses": [
+          { "w": 1, "fr": "qu'il", "tags": "part", "note": "{ar|أَنَّ} + {ar|هُ}" },
+          { "w": 3, "fr": "je", "tags": "part", "note": "{ar|إِنَّ} + {ar|ي} « je »" },
+          { "w": 4, "fr": "et eux deux", "tags": "pron 3 du", "note": "coordonné au pronom {ar|ي} : il reste isolé, à l'accusatif" },
+          { "w": 5, "fr": "participons", "tags": "pa m pl nom", "note": "prédicat de {ar|إِنَّ}" },
+          { "w": 8, "fr": "la natation", "tags": "nact f gen" }
+        ] },
+        { "speaker": "M", "ar": "خُذْهُمَا إِذَنْ. أَيْنَ كِتَابُ الْمُدِيرِ يَا إِبْرَاهِيمُ؟", "fr": "Prends-les donc. Où est le livre du directeur, Ibrāhīm ?", "glosses": [
+          { "w": 0, "fr": "prends-les (tous deux)", "tags": "v imp 2 m sg", "note": "{ar|خُذْ} + {ar|هُمَا}" },
+          { "w": 1, "fr": "donc", "tags": "part" }
+        ] },
+        { "speaker": "I", "ar": "أَعْطَيْتُهُ إِيَّاهُ.", "fr": "Je le lui ai donné.", "glosses": [
+          { "w": 0, "fr": "je lui ai donné", "tags": "v passe 1 sg", "note": "{ar|أَعْطَيْتُ} + {ar|هُ} « lui »" },
+          { "w": 1, "fr": "le", "tags": "pron 3 m sg", "note": "second complément, isolé : {ar|أَعْطَيْتُهُ إِيَّاهُ} « je le lui ai donné »" }
+        ] },
         { "speaker": "M", "ar": "وَأَيْنَ دَفَاتِرُ الطُّلَّابِ؟", "fr": "Et où sont les cahiers des étudiants ?" },
-        { "speaker": "I", "ar": "أَعْطَيْتُهُمْ إِيَّاهَا.", "fr": "Je les leur ai donnés." },
-        { "speaker": "M", "ar": "وَأَيْنَ مَجَلَّتِي؟", "fr": "Et où est ma revue ?" },
-        { "speaker": "I", "ar": "أَعْطَيْتُكَهَا.", "fr": "Je te l'ai donnée." },
-        { "speaker": "M", "ar": "مَتَى أَعْطَيْتَنِيهَا؟", "fr": "Quand me l'as-tu donnée ?" },
-        {
-          "speaker": "I",
-          "ar": "أَعْطَيْتُكَهَا أَمْسِ فِي مَكْتَبِكَ. أَخَذْتَهَا وَوَضَعْتَهَا فِي الدُّرْجِ.",
-          "fr": "Je te l'ai donnée hier dans ton bureau. Tu l'as prise et tu l'as mise dans le tiroir."
-        },
-        { "speaker": "M", "ar": "نَعَمْ، الْآنَ تَذَكَّرْتُ.", "fr": "Oui, maintenant je me souviens." }
+        { "speaker": "I", "ar": "أَعْطَيْتُهُمْ إِيَّاهَا.", "fr": "Je les leur ai donnés.", "glosses": [
+          { "w": 0, "fr": "je leur ai donné", "tags": "v passe 1 sg", "note": "{ar|أَعْطَيْتُ} + {ar|هُمْ}" },
+          { "w": 1, "fr": "les", "tags": "pron 3 f sg", "note": "« elle » : un pluriel d'objets ({ar|دَفَاتِرُ}) est le plus souvent repris au féminin singulier" }
+        ] },
+        { "speaker": "M", "ar": "وَأَيْنَ مَجَلَّتِي؟", "fr": "Et où est ma revue ?", "glosses": [
+          { "w": 1, "fr": "ma revue", "tags": "n f" }
+        ] },
+        { "speaker": "I", "ar": "أَعْطَيْتُكَهَا.", "fr": "Je te l'ai donnée.", "glosses": [
+          { "w": 0, "fr": "je te l'ai donnée", "tags": "v passe 1 sg", "note": "{ar|أَعْطَيْتُ} + {ar|كَ} « te » + {ar|هَا} « la » : deux pronoms collés" }
+        ] },
+        { "speaker": "M", "ar": "مَتَى أَعْطَيْتَنِيهَا؟", "fr": "Quand me l'as-tu donnée ?", "glosses": [
+          { "w": 1, "fr": "me l'as-tu donnée", "tags": "v passe 2 m sg", "note": "{ar|أَعْطَيْتَ} + {ar|نِي} « me » + {ar|هَا} « la »" }
+        ] },
+        { "speaker": "I", "ar": "أَعْطَيْتُكَهَا أَمْسِ فِي مَكْتَبِكَ. أَخَذْتَهَا وَوَضَعْتَهَا فِي الدُّرْجِ.", "fr": "Je te l'ai donnée hier dans ton bureau. Tu l'as prise et tu l'as mise dans le tiroir.", "glosses": [
+          { "w": 0, "fr": "je te l'ai donnée", "tags": "v passe 1 sg" },
+          { "w": 4, "fr": "tu l'as prise", "tags": "v passe 2 m sg" },
+          { "w": 5, "fr": "et tu l'as mise", "tags": "v passe 2 m sg" },
+          { "w": 7, "fr": "le tiroir", "tags": "n m gen" }
+        ] },
+        { "speaker": "M", "ar": "نَعَمْ، الْآنَ تَذَكَّرْتُ.", "fr": "Oui, maintenant je me souviens.", "glosses": [
+          { "w": 2, "fr": "je me souviens", "tags": "v passe 1 sg", "note": "mesure {ar|تَفَعَّلَ}" }
+        ] }
       ]
     },
     {

@@ -8,40 +8,49 @@
       "id": "medine-t4.l10.dialogue-3#1",
       "type": "dialogue",
       "title": "Quatre versets et la visite",
+      "translation": false,
       "intro": "Le professeur demande à Ḥāmid de lire des versets. Ḥāmid cherche refuge auprès d'Allah, dit la basmala, puis lit quatre versets où l'on trouve le pronom isolé. On entend ensuite la sonnerie, et Ḥāmid annonce la visite des enseignants au dortoir.",
       "speakers": { "M": { "name": "Le professeur", "voice": "m1" }, "H": { "name": "Ḥāmid", "voice": "m2" } },
       "lines": [
         { "speaker": "M", "ar": "اِقْرَأِ الْآيَاتِ يَا حَامِدُ.", "fr": "Lis les versets, Ḥāmid." },
-        {
-          "speaker": "H",
-          "ar": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ.",
-          "fr": "« C'est Toi que nous adorons, et c'est Toi dont nous implorons le secours. » (Coran 1:5)"
-        },
-        {
-          "speaker": "H",
-          "ar": "وَقَضَى رَبُّكَ أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ وَبِالْوَالِدَيْنِ إِحْسَانًا.",
-          "fr": "« Ton Seigneur a décrété que vous n'adoriez que Lui, et que vous soyez bons envers vos père et mère. » (Coran 17:23)"
-        },
-        {
-          "speaker": "H",
-          "ar": "يُخْرِجُونَ الرَّسُولَ وَإِيَّاكُمْ.",
-          "fr": "« Ils expulsent le Messager et vous-mêmes. » (Coran 60:1)"
-        },
-        {
-          "speaker": "H",
-          "ar": "وَإِنَّا أَوْ إِيَّاكُمْ لَعَلَى هُدًى أَوْ فِي ضَلَالٍ مُبِينٍ.",
-          "fr": "« Ou bien nous, ou bien vous, sommes sur la bonne voie, ou dans un égarement évident. » (Coran 34:24)"
-        },
-        {
-          "speaker": "H",
-          "ar": "هٰذَا يَوْمُ زِيَارَةِ الْمُدَرِّسِينَ إِيَّانَا فِي الْمَهْجَعِ. نَنْتَظِرُ الْمُدِيرَ وَإِيَّاكَ يَا أُسْتَاذُ بَعْدَ صَلَاةِ الْعَصْرِ.",
-          "fr": "C'est aujourd'hui le jour de la visite des enseignants chez nous, au dortoir. Nous attendons le directeur et toi, professeur, après la prière de l'après-midi."
-        },
-        {
-          "speaker": "M",
-          "ar": "سَنَزُورُكُمْ إِنْ شَاءَ اللَّهُ.",
-          "fr": "Nous vous rendrons visite, si Allah le veut."
-        }
+        { "speaker": "H", "ar": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ.", "fr": "« C'est Toi que nous adorons, et c'est Toi dont nous implorons le secours. » (Coran 1:5)", "glosses": [
+          { "w": 0, "fr": "c'est Toi (que)", "tags": "pron 2 m sg", "note": "le complément, placé avant le verbe, reste isolé" },
+          { "w": 1, "fr": "nous adorons", "tags": "v present 1 pl nom" },
+          { "w": 2, "fr": "et c'est Toi (dont)", "tags": "pron 2 m sg" },
+          { "w": 3, "fr": "nous implorons le secours", "tags": "v present 1 pl nom", "note": "présent de {ar|اِسْتَعَانَ} (mesure {ar|اِسْتَفْعَلَ})" }
+        ] },
+        { "speaker": "H", "ar": "وَقَضَى رَبُّكَ أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ وَبِالْوَالِدَيْنِ إِحْسَانًا.", "fr": "« Ton Seigneur a décrété que vous n'adoriez que Lui, et que vous soyez bons envers vos père et mère. » (Coran 17:23)", "glosses": [
+          { "w": 0, "fr": "a décrété", "tags": "v passe 3 m sg" },
+          { "w": 2, "fr": "que… ne… pas", "tags": "part", "note": "{ar|أَنْ} + {ar|لَا}" },
+          { "w": 3, "fr": "adoriez", "tags": "v present 2 m pl acc", "note": "à l'accusatif après {ar|أَنْ} : le {ar|نَ} tombe" },
+          { "w": 4, "fr": "que", "tags": "part" },
+          { "w": 5, "fr": "Lui", "tags": "pron 3 m sg", "note": "après {ar|إِلَّا}, le pronom reste isolé" },
+          { "w": 6, "fr": "et envers les père et mère", "tags": "n m du gen", "note": "duel de {ar|وَالِدٌ}" },
+          { "w": 7, "fr": "bonté", "tags": "nact m acc", "note": "nom d'action de {ar|أَحْسَنَ} : « soyez bons » (le verbe est sous-entendu)" }
+        ] },
+        { "speaker": "H", "ar": "يُخْرِجُونَ الرَّسُولَ وَإِيَّاكُمْ.", "fr": "« Ils expulsent le Messager et vous-mêmes. » (Coran 60:1)", "glosses": [
+          { "w": 0, "fr": "ils expulsent", "tags": "v present 3 m pl nom", "note": "présent de {ar|أَخْرَجَ}" },
+          { "w": 2, "fr": "et vous", "tags": "pron 2 m pl", "note": "coordonné à {ar|الرَّسُولَ} : le pronom reste isolé" }
+        ] },
+        { "speaker": "H", "ar": "وَإِنَّا أَوْ إِيَّاكُمْ لَعَلَى هُدًى أَوْ فِي ضَلَالٍ مُبِينٍ.", "fr": "« Ou bien nous, ou bien vous, sommes sur la bonne voie, ou dans un égarement évident. » (Coran 34:24)", "glosses": [
+          { "w": 0, "fr": "et nous", "tags": "part", "note": "{ar|إِنَّ} + {ar|نَا}" },
+          { "w": 2, "fr": "vous", "tags": "pron 2 m pl", "note": "coordonné au pronom {ar|نَا} par {ar|أَوْ} : il reste isolé" },
+          { "w": 3, "fr": "(sommes) sur", "tags": "prep", "note": "{ar|لَ} d'insistance + {ar|عَلَى}" },
+          { "w": 4, "fr": "une bonne voie", "tags": "n m gen" },
+          { "w": 7, "fr": "un égarement", "tags": "n m gen" },
+          { "w": 8, "fr": "évident", "tags": "pa m gen" }
+        ] },
+        { "speaker": "H", "ar": "هٰذَا يَوْمُ زِيَارَةِ الْمُدَرِّسِينَ إِيَّانَا فِي الْمَهْجَعِ. نَنْتَظِرُ الْمُدِيرَ وَإِيَّاكَ يَا أُسْتَاذُ بَعْدَ صَلَاةِ الْعَصْرِ.", "fr": "C'est aujourd'hui le jour de la visite des enseignants chez nous, au dortoir. Nous attendons le directeur et toi, professeur, après la prière de l'après-midi.", "glosses": [
+          { "w": 1, "fr": "le jour (de)", "tags": "n m nom" },
+          { "w": 2, "fr": "la visite (de)", "tags": "nact f gen" },
+          { "w": 3, "fr": "les enseignants", "tags": "n m pl gen" },
+          { "w": 4, "fr": "chez nous", "tags": "pron 1 pl", "note": "complément du nom d'action {ar|زِيَارَةِ}, déjà annexé : il reste isolé" },
+          { "w": 7, "fr": "nous attendons", "tags": "v present 1 pl nom" },
+          { "w": 9, "fr": "et toi", "tags": "pron 2 m sg", "note": "coordonné à {ar|الْمُدِيرَ} : le pronom reste isolé" }
+        ] },
+        { "speaker": "M", "ar": "سَنَزُورُكُمْ إِنْ شَاءَ اللَّهُ.", "fr": "Nous vous rendrons visite, si Allah le veut.", "glosses": [
+          { "w": 0, "fr": "nous vous rendrons visite", "tags": "v present 1 pl nom", "note": "{ar|سَ} + {ar|نَزُورُ} + {ar|كُمْ}" }
+        ] }
       ]
     },
     {
