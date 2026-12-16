@@ -8,61 +8,62 @@
       "id": "medine-t3.l02.dialogue-2#1",
       "type": "dialogue",
       "title": "Le professeur explique le wāw",
+      "translation": false,
       "intro": "Le professeur demande à Muʿāwiya de lire un hadith écrit au tableau. Muʿāwiya se lève et commence à lire. Puis le professeur explique les sens de la lettre {ar|و}. Écoute les états-phrases : {ar|وَأَنْتَ جَالِسٌ}, {ar|وَأَنَا وَاقِفٌ}, {ar|وَهُوَ فِي الْمَسْجِدِ}.",
       "speakers": { "T": { "name": "Le professeur", "voice": "m1" }, "M": { "name": "Muʿāwiya", "voice": "m8" } },
       "lines": [
-        {
-          "speaker": "T",
-          "ar": "اِقْرَأِ الْحَدِيثَ الْمَكْتُوبَ عَلَى السَّبُّورَةِ يَا مُعَاوِيَةُ.",
-          "fr": "Lis le hadith écrit sur le tableau, Muʿāwiya."
-        },
-        {
-          "speaker": "M",
-          "ar": "بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيمِ.",
-          "fr": "Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux."
-        },
+        { "speaker": "T", "ar": "اِقْرَأِ الْحَدِيثَ الْمَكْتُوبَ عَلَى السَّبُّورَةِ يَا مُعَاوِيَةُ.", "fr": "Lis le hadith écrit sur le tableau, Muʿāwiya.", "glosses": [
+          { "w": 2, "fr": "écrit", "tags": "pp m acc", "note": "participe passif de {ar|كَتَبَ}" }
+        ] },
+        { "speaker": "M", "ar": "بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيمِ.", "fr": "Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux.", "glosses": [
+          { "w": 0, "fr": "au nom (de)", "tags": "n m gen", "note": "{ar|بِ} + {ar|اسْمِ} : dans {ar|بِسْمِ اللَّهِ}, l'alif de {ar|اسْمٌ} ne s'écrit pas" }
+        ] },
         { "speaker": "T", "ar": "اِقْرَأْ وَأَنْتَ جَالِسٌ.", "fr": "Lis alors que tu es assis." },
-        {
-          "speaker": "M",
-          "ar": "أُرِيدُ أَنْ أَقْرَأَ وَأَنَا وَاقِفٌ.",
-          "fr": "Je veux lire alors que je suis debout."
-        },
-        { "speaker": "T", "ar": "كَمَا تَشَاءُ.", "fr": "Comme tu veux." },
-        {
-          "speaker": "M",
-          "ar": "عَنْ جَابِرٍ رَضِيَ اللَّهُ عَنْهُ قَالَ: أَتَيْتُ النَّبِيَّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ وَهُوَ فِي الْمَسْجِدِ، فَقَالَ: «صَلِّ رَكْعَتَيْنِ». مُتَّفَقٌ عَلَيْهِ.",
-          "fr": "D'après Jābir (qu'Allah l'agrée), qui a dit : « Je suis venu chez le Prophète (que la prière et la paix d'Allah soient sur lui) alors qu'il était dans la mosquée, et il m'a dit : “Prie deux rakʿa.” » Hadith rapporté par al-Bukhārī et Muslim."
-        },
-        {
-          "speaker": "T",
-          "ar": "أَشْرَحُ لَكُمُ الدَّرْسَ الْآنَ، فَاسْمَعُوا، وَلَا تَكْتُبُوا شَيْئًا وَأَنَا أَشْرَحُ.",
-          "fr": "Je vais vous expliquer la leçon maintenant : écoutez, et n'écrivez rien pendant que j'explique."
-        },
-        {
-          "speaker": "T",
-          "ar": "تَأْتِي الْوَاوُ لِمَعَانٍ كَثِيرَةٍ، مِنْهَا الْعَطْفُ، نَحْوَ: خَرَجَ الزُّبَيْرُ وَحَامِدٌ. دَرَسْنَا الْيَوْمَ السِّيرَةَ وَالْفِقْهَ. أَكَلْتُ وَشَرِبْتُ.",
-          "fr": "La lettre wāw a de nombreux sens. Parmi eux, la coordination, comme : « Az-Zubayr et Ḥāmid sont sortis. Nous avons étudié aujourd'hui la biographie (du Prophète) et la jurisprudence. J'ai mangé et j'ai bu. »"
-        },
-        {
-          "speaker": "T",
-          "ar": "وَمِنْهَا الْقَسَمُ، نَحْوَ: وَاللَّهِ مَا رَأَيْتُهُ. وَوَاوُ الْقَسَمِ مِنْ حُرُوفِ الْجَرِّ.",
-          "fr": "Parmi eux aussi, le serment, comme : « Par Allah, je ne l'ai pas vu. » Le wāw du serment fait partie des prépositions."
-        },
-        {
-          "speaker": "T",
-          "ar": "وَمِنْهَا الْحَالُ، نَحْوَ: أَتَيْتُ النَّبِيَّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ وَهُوَ فِي الْمَسْجِدِ، أَيْ حَالَ كَوْنِهِ فِي الْمَسْجِدِ. رَأَيْتُ الْحَسَنَ وَهُوَ يَخْرُجُ مِنَ الْمَقْصِفِ، أَيْ حَالَ خُرُوجِهِ مِنْهُ. وَإِلَيْكُمْ أَمْثِلَةً أُخْرَى لِوَاوِ الْحَالِ:",
-          "fr": "Parmi eux aussi, l'état, comme : « Je suis venu chez le Prophète (que la prière et la paix d'Allah soient sur lui) alors qu'il était dans la mosquée », c'est-à-dire au moment où il était dans la mosquée. « J'ai vu al-Ḥasan alors qu'il sortait de la cantine », c'est-à-dire au moment de sa sortie. Et voici d'autres exemples du wāw de l'état :"
-        },
-        {
-          "speaker": "T",
-          "ar": "دَخَلْتُ الْمَسْجِدَ وَالْإِمَامُ يَرْكَعُ. لَا تَأْكُلْ وَأَنْتَ شَبْعَانُ.",
-          "fr": "Je suis entré dans la mosquée alors que l'imam s'inclinait. Ne mange pas alors que tu es rassasié."
-        },
-        {
-          "speaker": "T",
-          "ar": "لَعَلَّكُمْ فَهِمْتُمْ. هَاتِ الْآنَ مِثَالًا لِوَاوِ الْعَطْفِ يَا أَيُّوبُ.",
-          "fr": "J'espère que vous avez compris. Donne maintenant un exemple de wāw de coordination, Ayyūb."
-        }
+        { "speaker": "M", "ar": "أُرِيدُ أَنْ أَقْرَأَ وَأَنَا وَاقِفٌ.", "fr": "Je veux lire alors que je suis debout." },
+        { "speaker": "T", "ar": "كَمَا تَشَاءُ.", "fr": "Comme tu veux.", "glosses": [
+          { "w": 1, "fr": "tu veux", "tags": "v present 2 m sg nom", "note": "présent de {ar|شَاءَ}" }
+        ] },
+        { "speaker": "M", "ar": "عَنْ جَابِرٍ رَضِيَ اللَّهُ عَنْهُ قَالَ: أَتَيْتُ النَّبِيَّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ وَهُوَ فِي الْمَسْجِدِ، فَقَالَ: «صَلِّ رَكْعَتَيْنِ». مُتَّفَقٌ عَلَيْهِ.", "fr": "D'après Jābir (qu'Allah l'agrée), qui a dit : « Je suis venu chez le Prophète (que la prière et la paix d'Allah soient sur lui) alors qu'il était dans la mosquée, et il m'a dit : “Prie deux rakʿa.” » Hadith rapporté par al-Bukhārī et Muslim.", "glosses": [
+          { "w": 12, "fr": "alors qu'il", "tags": "pron 3 m sg" },
+          { "w": 16, "fr": "prie", "tags": "v imp 2 m sg", "note": "impératif de {ar|صَلَّى} : le {ar|ى} final tombe" },
+          { "w": 17, "fr": "deux rakʿa", "tags": "n f du acc", "note": "duel de {ar|رَكْعَةٌ}" },
+          { "w": 18, "fr": "convenu", "tags": "pp m nom", "note": "{ar|مُتَّفَقٌ عَلَيْهِ} « sur lequel on s'accorde » : rapporté par al-Bukhārī et Muslim" }
+        ] },
+        { "speaker": "T", "ar": "أَشْرَحُ لَكُمُ الدَّرْسَ الْآنَ، فَاسْمَعُوا، وَلَا تَكْتُبُوا شَيْئًا وَأَنَا أَشْرَحُ.", "fr": "Je vais vous expliquer la leçon maintenant : écoutez, et n'écrivez rien pendant que j'explique.", "glosses": [
+          { "w": 4, "fr": "écoutez donc", "tags": "v imp 2 m pl" },
+          { "w": 6, "fr": "écrivez", "tags": "v present 2 m pl jus", "note": "au jussif après {ar|لَا} de l'interdiction : le {ar|نَ} tombe" },
+          { "w": 8, "fr": "alors que je", "tags": "pron 1 sg" }
+        ] },
+        { "speaker": "T", "ar": "تَأْتِي الْوَاوُ لِمَعَانٍ كَثِيرَةٍ، مِنْهَا الْعَطْفُ، نَحْوَ: خَرَجَ الزُّبَيْرُ وَحَامِدٌ. دَرَسْنَا الْيَوْمَ السِّيرَةَ وَالْفِقْهَ. أَكَلْتُ وَشَرِبْتُ.", "fr": "La lettre wāw a de nombreux sens. Parmi eux, la coordination, comme : « Az-Zubayr et Ḥāmid sont sortis. Nous avons étudié aujourd'hui la biographie (du Prophète) et la jurisprudence. J'ai mangé et j'ai bu. »", "glosses": [
+          { "w": 0, "fr": "vient", "tags": "v present 3 f sg nom", "note": "{ar|تَأْتِي الْوَاوُ لِمَعَانٍ} « le wāw a plusieurs sens » (mot à mot : vient pour des sens) ; ici au féminin, comme {ar|الْوَاوُ}" },
+          { "w": 1, "fr": "le wāw", "tags": "n f nom", "note": "le nom de la lettre {ar|و}" },
+          { "w": 2, "fr": "pour des sens", "tags": "n m pl gen", "note": "{ar|لِ} + {ar|مَعَانٍ}, pluriel de {ar|مَعْنًى} : le {ar|ي} final tombe et la kasra porte le tanwin" }
+        ] },
+        { "speaker": "T", "ar": "وَمِنْهَا الْقَسَمُ، نَحْوَ: وَاللَّهِ مَا رَأَيْتُهُ. وَوَاوُ الْقَسَمِ مِنْ حُرُوفِ الْجَرِّ.", "fr": "Parmi eux aussi, le serment, comme : « Par Allah, je ne l'ai pas vu. » Le wāw du serment fait partie des prépositions.", "glosses": [
+          { "w": 1, "fr": "le serment", "tags": "n m nom" },
+          { "w": 6, "fr": "et le wāw (de)", "tags": "n f nom" },
+          { "w": 7, "fr": "le serment", "tags": "n m gen" }
+        ] },
+        { "speaker": "T", "ar": "وَمِنْهَا الْحَالُ، نَحْوَ: أَتَيْتُ النَّبِيَّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ وَهُوَ فِي الْمَسْجِدِ، أَيْ حَالَ كَوْنِهِ فِي الْمَسْجِدِ. رَأَيْتُ الْحَسَنَ وَهُوَ يَخْرُجُ مِنَ الْمَقْصِفِ، أَيْ حَالَ خُرُوجِهِ مِنْهُ. وَإِلَيْكُمْ أَمْثِلَةً أُخْرَى لِوَاوِ الْحَالِ:", "fr": "Parmi eux aussi, l'état, comme : « Je suis venu chez le Prophète (que la prière et la paix d'Allah soient sur lui) alors qu'il était dans la mosquée », c'est-à-dire au moment où il était dans la mosquée. « J'ai vu al-Ḥasan alors qu'il sortait de la cantine », c'est-à-dire au moment de sa sortie. Et voici d'autres exemples du wāw de l'état :", "glosses": [
+          { "w": 9, "fr": "alors qu'il", "tags": "pron 3 m sg" },
+          { "w": 13, "fr": "au moment (de)", "tags": "n m acc" },
+          { "w": 14, "fr": "son fait d'être", "tags": "nact m gen", "note": "nom d'action de {ar|كَانَ} + {ar|هِ} : {ar|حَالَ كَوْنِهِ} « au moment où il était »" },
+          { "w": 19, "fr": "alors qu'il", "tags": "pron 3 m sg" },
+          { "w": 22, "fr": "la cantine", "tags": "n m gen" },
+          { "w": 25, "fr": "sa sortie", "tags": "nact m gen", "note": "nom d'action de {ar|خَرَجَ} + {ar|هِ}" },
+          { "w": 27, "fr": "et voici pour vous", "tags": "prep", "note": "{ar|وَ} + {ar|إِلَى} + {ar|كُمْ} : {ar|إِلَيْكُمْ} « voici » (mot à mot : vers vous)" },
+          { "w": 28, "fr": "des exemples", "tags": "n m pl acc", "note": "pluriel de {ar|مِثَالٌ}" },
+          { "w": 30, "fr": "du wāw (de)", "tags": "n f gen", "note": "{ar|لِ} + {ar|وَاوِ}" }
+        ] },
+        { "speaker": "T", "ar": "دَخَلْتُ الْمَسْجِدَ وَالْإِمَامُ يَرْكَعُ. لَا تَأْكُلْ وَأَنْتَ شَبْعَانُ.", "fr": "Je suis entré dans la mosquée alors que l'imam s'inclinait. Ne mange pas alors que tu es rassasié.", "glosses": [
+          { "w": 2, "fr": "alors que l'imam", "tags": "n m nom", "note": "le {ar|وَ} de l'état + {ar|الْإِمَامُ}" },
+          { "w": 3, "fr": "s'inclinait", "tags": "v present 3 m sg nom", "note": "présent de {ar|رَكَعَ}" },
+          { "w": 5, "fr": "mange", "tags": "v present 2 m sg jus", "note": "au jussif après {ar|لَا} de l'interdiction" },
+          { "w": 6, "fr": "alors que tu", "tags": "pron 2 m sg" }
+        ] },
+        { "speaker": "T", "ar": "لَعَلَّكُمْ فَهِمْتُمْ. هَاتِ الْآنَ مِثَالًا لِوَاوِ الْعَطْفِ يَا أَيُّوبُ.", "fr": "J'espère que vous avez compris. Donne maintenant un exemple de wāw de coordination, Ayyūb.", "glosses": [
+          { "w": 5, "fr": "du wāw (de)", "tags": "n f gen" }
+        ] }
       ]
     },
     {
