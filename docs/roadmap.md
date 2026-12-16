@@ -24,8 +24,8 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
   et ordre des leçons alterné (`docs/pedagogie.md` § 3 ter) ; Apprendre : une seule carte ouverte, coche de Loura sur un
   chapitre terminé, plus de durée totale du chapitre, plus de titres de parties, reprise après la leçon la plus avancée,
   bouton flottant « Leçon suivante », nom du cours raccourci, nouveau bouton des badges ; Réviser : la série des
-  révisions y est passée, recherche dans la grammaire ; mots cliquables : pointillé toujours gris. En cours : mots
-  cliquables du tome 1 (la traduction des répliques reste).
+  révisions y est passée, recherche dans la grammaire ; mots cliquables : pointillé toujours gris. Mots cliquables du tome 1 écrits
+  (la traduction des répliques reste) ; **reste à générer leur audio** (session sur l'environnement « language-learning-app »).
 - **Durée totale estimée des cours :** environ 207 h 36 (12 456 minutes, `TimeEstimate`, leçons et défis, hors
   révisions) : tome 1 34 h 36, tome 2 54 h 05, tome 3 30 h 39, tome 4 35 h 30, Morphologie 1 8 h 29,
   Al-Ajroumiya 34 h 15, Morphologie 2 10 h 02.

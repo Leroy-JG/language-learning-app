@@ -7,7 +7,9 @@ Pour chaque écran nommé, les mots cliquables des répliques citées sont rempl
 siens), et l'écran reçoit `"translation": false` (plus de traduction entière à partir du tome 2).
 Le mot n° w est vérifié (il existe ; on affiche le mot pour contrôle avec --voir).
 
-Usage : python3 tools/ecrire_gloses.py gloses.json [--voir]
+Usage : python3 tools/ecrire_gloses.py gloses.json [--voir] [--garder-traduction]
+--garder-traduction : la case « Traduction » reste (tome 1 : les mots cliquables s'ajoutent à la traduction entière,
+demande de l'utilisateur du 16 décembre).
 """
 import json
 import sys
@@ -54,6 +56,7 @@ def ligne_json(l: dict) -> str:
 def main() -> int:
     spec = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
     voir = "--voir" in sys.argv
+    garder = "--garder-traduction" in sys.argv
     par_fichier: dict[Path, dict] = {}
     for ecran in spec:
         niveau, chap, rest = ecran.split(".", 2)
@@ -84,7 +87,7 @@ def main() -> int:
             fin = fin_du_tableau(texte, debut)
             corps = "[\n" + ",\n".join(ligne_json(l) for l in ecran["lines"]) + "\n      ]"
             texte = texte[:debut] + corps + texte[fin + 1:]
-            if '"translation": false' not in texte[pos:texte.index('"lines": [', pos)]:
+            if not garder and '"translation": false' not in texte[pos:texte.index('"lines": [', pos)]:
                 titre = texte.index('"title": ', pos)
                 fin_ligne = texte.index("\n", titre)
                 texte = texte[:fin_ligne + 1] + '      "translation": false,\n' + texte[fin_ligne + 1:]
@@ -92,7 +95,7 @@ def main() -> int:
         for ecran_id in ecrans:
             a = next(s for s in verif["screens"] if s["id"] == ecran_id)
             b = next(s for s in donnees["screens"] if s["id"] == ecran_id)
-            assert a["lines"] == b["lines"] and a["translation"] is False, ecran_id
+            assert a["lines"] == b["lines"] and (garder or a["translation"] is False), ecran_id
         f.write_text(texte, encoding="utf-8")
         print(f"{f.relative_to(CONTENU)} : {len(ecrans)} dialogue(s) écrit(s).")
     return 0

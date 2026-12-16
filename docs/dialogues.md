@@ -121,6 +121,16 @@ et 4 : surtout les mots nouveaux. Vérifier la **fin** de chaque dialogue (un ou
   `pp`) avant le cours 27 du tome 2 (`adj` à la place) ; « ici » pour une marque qui sert à plusieurs personnes
   (`تَ` « tu » ou « elle », `يَ` « il », « ils », « elles ») ; « Tu » avec majuscule quand on s'adresse à Allah.
 
+**Tome 1 (16 décembre, demande de l'utilisateur)** : mots cliquables écrits pour les 66 dialogues, **la traduction
+entière des répliques reste** (case « Traduction » ; `tools/ecrire_gloses.py … --garder-traduction`). Mots glosés : les
+mots du chapitre et ceux pas encore vus, plus les formes difficiles (pronoms collés, article après une préposition,
+annexion, pluriels, duels, nombres). Pas de cas avant le chapitre 5 (les trois cas) ; pas de cas pour le présent ; un
+nom appelé après `يَا` : `inv` à partir du chapitre 11 (invariable), sans cas avant, sans cas s'il est annexé
+(`يَا أَخِي`) ; « nom propre féminin de plus de trois lettres : pas de tanwin » (`هِنْدٌ` le prend). Relu par des
+relecteurs indépendants. **Audio des mots seuls à générer** dans une session ouverte sur l'environnement
+« language-learning-app » (clé Google) : `./gradlew -p core audioManifest` puis `python3 tools/generate_audio.py` ;
+d'ici là, la voix du téléphone les lit.
+
 **État** : tomes 2, 3 et 4 entièrement écrits (pas de dialogue au chapitre 13 du tome 2 ni au chapitre 1 du tome 3) ; tout est relu et corrigé. Les cours bonus n'ont pas de dialogue. Au tome 3, on glose les mots nouveaux (cartes du chapitre ou d'un chapitre plus loin, mots absents des cartes ; `tools/mots_dialogues.py` marque parfois ✓ un mot proche, comme `أَيْ` pris pour `أَيُّ`) et les formes difficiles, avec moins de notes. Validation stricte avant chaque envoi : vérifier le code de sortie de Gradle, et, si la commande de validation passe par un tube (`| tail`), mettre `set -o pipefail` (sans lui, un échec est parti sur GitHub trois fois).
 
 ## 6. Les illustrations des scènes (16 décembre)
