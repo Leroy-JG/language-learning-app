@@ -69,6 +69,7 @@ mots, trois réglages d'intonation.
   Le WebM n'est pas compressé dans l'APK (`androidResources.noCompress`).
 - **Contrôle par reconnaissance vocale des répliques** : commencé le 15 décembre, interrompu (quota gratuit de 5 h
   de reconnaissance du mois épuisé) ; à refaire en janvier (`generate_audio.py --reconnaitre`, sur les `.webm`).
+  Écouter aussi le prénom `عَمْرُو` (le `و` final ne doit pas se prononcer) dans les répliques et les mots seuls.
 - **À faire après l'essai sur téléphone** : `generate_audio.py --remplacer-mp3` régénère les 3 948 anciens audios en
   Opus (avec la nouvelle intonation des questions), puis `--nettoyer`.
 
