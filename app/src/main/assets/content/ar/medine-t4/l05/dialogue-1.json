@@ -8,6 +8,7 @@
       "id": "medine-t4.l05.dialogue-1#1",
       "type": "dialogue",
       "title": "Les devoirs et la voiture renversée",
+      "translation": false,
       "intro": "Le professeur ramasse les cahiers. Al-Ḥasan et Muʿāwiya n'ont pas fait leurs devoirs. Puis ʿAdnān entre, en retard : il a vu un accident sur la route.",
       "speakers": {
         "M": { "name": "Le professeur", "voice": "m1" },
@@ -18,56 +19,73 @@
       },
       "lines": [
         { "speaker": "M", "ar": "هَاتُوا الدَّفَاتِرَ يَا إِخْوَانُ.", "fr": "Donnez les cahiers, mes frères." },
-        {
-          "speaker": "H",
-          "ar": "أَنَا لَمْ أَكْتُبِ الْوَاجِبَاتِ يَا أُسْتَاذُ.",
-          "fr": "Je n'ai pas écrit les devoirs, professeur."
-        },
-        { "speaker": "M", "ar": "لِمَهْ؟", "fr": "Pourquoi ?" },
-        {
-          "speaker": "H",
-          "ar": "اِنْكَسَرَتْ نَظَّارَتِي، فَلَا أَسْتَطِيعُ أَنْ أَقْرَأَ أَوْ أَكْتُبَ.",
-          "fr": "Mes lunettes se sont cassées : je ne peux ni lire ni écrire."
-        },
-        {
-          "speaker": "M",
-          "ar": "عُذْرُكَ مَقْبُولٌ. وَأَيْنَ دَفْتَرُكَ يَا مُعَاوِيَةُ؟",
-          "fr": "Ton excuse est acceptée. Et où est ton cahier, Muʿāwiya ?"
-        },
-        { "speaker": "U", "ar": "أَنَا أَيْضًا لَمْ أَكْتُبْ.", "fr": "Moi non plus, je n'ai pas écrit." },
-        {
-          "speaker": "M",
-          "ar": "أَنْكَسَرَتْ نَظَّارَتُكَ أَيْضًا؟",
-          "fr": "Tes lunettes se sont-elles cassées aussi ?"
-        },
-        {
-          "speaker": "U",
-          "ar": "لَا، اِنْقَطَعَتِ الْكَهْرَبَاءُ فِي مَهْجَعِنَا بُعَيْدَ صَلَاةِ الْمَغْرِبِ وَاسْتَمَرَّ الِانْقِطَاعُ إِلَى مُنْتَصَفِ اللَّيْلِ.",
-          "fr": "Non, le courant a été coupé dans notre dortoir peu après la prière du Maghrib, et la coupure a duré jusqu'au milieu de la nuit."
-        },
-        {
-          "speaker": "R",
-          "ar": "يَنْفَتِحُ الْبَابُ وَيَدْخُلُ عَدْنَانُ.",
-          "fr": "La porte s'ouvre et ʿAdnān entre."
-        },
+        { "speaker": "H", "ar": "أَنَا لَمْ أَكْتُبِ الْوَاجِبَاتِ يَا أُسْتَاذُ.", "fr": "Je n'ai pas écrit les devoirs, professeur.", "glosses": [
+          { "w": 2, "fr": "j'ai écrit", "tags": "v present 1 sg jus", "note": "au jussif après {ar|لَمْ} ; le sukūn devient une kasra pour se lier au mot suivant" },
+          { "w": 3, "fr": "les devoirs", "tags": "n m pl acc", "note": "pluriel en {ar|◌َاتٌ} : la kasra marque l'accusatif" }
+        ] },
+        { "speaker": "M", "ar": "لِمَهْ؟", "fr": "Pourquoi ?", "glosses": [
+          { "w": 0, "fr": "pourquoi", "tags": "interr", "note": "{ar|لِمَ} + le {ar|هْ} de la pause" }
+        ] },
+        { "speaker": "H", "ar": "اِنْكَسَرَتْ نَظَّارَتِي، فَلَا أَسْتَطِيعُ أَنْ أَقْرَأَ أَوْ أَكْتُبَ.", "fr": "Mes lunettes se sont cassées : je ne peux ni lire ni écrire.", "glosses": [
+          { "w": 0, "fr": "se sont cassées", "tags": "v passe 3 f sg", "note": "mesure {ar|اِنْفَعَلَ} : la docilité (la chose subit l'action)" },
+          { "w": 1, "fr": "mes lunettes", "tags": "n f", "note": "{ar|نَظَّارَةٌ} « des lunettes » + {ar|ي} : un singulier en arabe" },
+          { "w": 2, "fr": "alors ne… pas", "tags": "part" },
+          { "w": 3, "fr": "je peux", "tags": "v present 1 sg nom" },
+          { "w": 7, "fr": "écrire", "tags": "v present 1 sg acc" }
+        ] },
+        { "speaker": "M", "ar": "عُذْرُكَ مَقْبُولٌ. وَأَيْنَ دَفْتَرُكَ يَا مُعَاوِيَةُ؟", "fr": "Ton excuse est acceptée. Et où est ton cahier, Muʿāwiya ?", "glosses": [
+          { "w": 0, "fr": "ton excuse", "tags": "n m nom" },
+          { "w": 1, "fr": "acceptée", "tags": "pp m nom" },
+          { "w": 5, "fr": "Muʿāwiya", "tags": "npr inv" }
+        ] },
+        { "speaker": "U", "ar": "أَنَا أَيْضًا لَمْ أَكْتُبْ.", "fr": "Moi non plus, je n'ai pas écrit.", "glosses": [
+          { "w": 3, "fr": "j'ai écrit", "tags": "v present 1 sg jus" }
+        ] },
+        { "speaker": "M", "ar": "أَنْكَسَرَتْ نَظَّارَتُكَ أَيْضًا؟", "fr": "Tes lunettes se sont-elles cassées aussi ?", "glosses": [
+          { "w": 0, "fr": "se sont-elles cassées", "tags": "v passe 3 f sg", "note": "{ar|أَ} (la question) + {ar|اِنْكَسَرَتْ} : l'alif de liaison tombe" },
+          { "w": 1, "fr": "tes lunettes", "tags": "n f nom" }
+        ] },
+        { "speaker": "U", "ar": "لَا، اِنْقَطَعَتِ الْكَهْرَبَاءُ فِي مَهْجَعِنَا بُعَيْدَ صَلَاةِ الْمَغْرِبِ وَاسْتَمَرَّ الِانْقِطَاعُ إِلَى مُنْتَصَفِ اللَّيْلِ.", "fr": "Non, le courant a été coupé dans notre dortoir peu après la prière du Maghrib, et la coupure a duré jusqu'au milieu de la nuit.", "glosses": [
+          { "w": 1, "fr": "a été coupé", "tags": "v passe 3 f sg", "note": "mesure {ar|اِنْفَعَلَ} ; le {ar|تْ} prend une kasra pour se lier au mot suivant" },
+          { "w": 2, "fr": "l'électricité", "tags": "n f nom" },
+          { "w": 5, "fr": "peu après", "tags": "adv acc", "note": "diminutif de {ar|بَعْدَ}" },
+          { "w": 8, "fr": "et a duré", "tags": "v passe 3 m sg", "note": "mesure {ar|اِسْتَفْعَلَ}" },
+          { "w": 9, "fr": "la coupure", "tags": "nact m nom", "note": "nom d'action de {ar|اِنْقَطَعَ}" },
+          { "w": 11, "fr": "le milieu (de)", "tags": "n m gen" }
+        ] },
+        { "speaker": "R", "ar": "يَنْفَتِحُ الْبَابُ وَيَدْخُلُ عَدْنَانُ.", "fr": "La porte s'ouvre et ʿAdnān entre.", "glosses": [
+          { "w": 0, "fr": "s'ouvre", "tags": "v present 3 m sg nom", "note": "mesure {ar|اِنْفَعَلَ}" },
+          { "w": 3, "fr": "ʿAdnān", "tags": "npr nom" }
+        ] },
         { "speaker": "M", "ar": "لِمَ تَأَخَّرْتَ يَا عَدْنَانُ؟", "fr": "Pourquoi es-tu en retard, ʿAdnān ?" },
-        {
-          "speaker": "A",
-          "ar": "اِنْقَلَبَتْ سَيَّارَةٌ فِي الطَّرِيقِ، فَتَوَقَّفَ الْمُرُورُ.",
-          "fr": "Une voiture s'est renversée sur la route, et la circulation s'est arrêtée."
-        },
-        { "speaker": "M", "ar": "أَنْقَلَبَتْ سَيَّارَةٌ؟ أَيْنَ؟", "fr": "Une voiture s'est renversée ? Où ?" },
-        {
-          "speaker": "A",
-          "ar": "فِي الْمُنْعَطَفِ الَّذِي بَعْدَ الْجِسْرِ.",
-          "fr": "Dans le virage qui est après le pont."
-        },
-        { "speaker": "M", "ar": "أَسَلِمَ الرُّكَّابُ؟", "fr": "Les passagers sont-ils sains et saufs ?" },
-        {
-          "speaker": "A",
-          "ar": "نَعَمْ، سَلِمُوا، وَالْحَمْدُ لِلَّهِ. لَوْلَا فَضْلُ اللَّهِ عَلَيْهِمْ لَمَاتُوا. كَانَ الِانْقِلَابُ عَنِيفًا، فَقَدِ انْخَلَعَتِ الْأَبْوَابُ، وَتَكَسَّرَ الزُّجَاجُ.",
-          "fr": "Oui, ils sont saufs, louange à Allah. Sans la grâce d'Allah sur eux, ils seraient morts. Le renversement a été violent : les portes se sont arrachées et le verre s'est brisé."
-        }
+        { "speaker": "A", "ar": "اِنْقَلَبَتْ سَيَّارَةٌ فِي الطَّرِيقِ، فَتَوَقَّفَ الْمُرُورُ.", "fr": "Une voiture s'est renversée sur la route, et la circulation s'est arrêtée.", "glosses": [
+          { "w": 0, "fr": "s'est renversée", "tags": "v passe 3 f sg", "note": "mesure {ar|اِنْفَعَلَ}" },
+          { "w": 4, "fr": "et s'est arrêtée", "tags": "v passe 3 m sg", "note": "mesure {ar|تَفَعَّلَ}" },
+          { "w": 5, "fr": "la circulation", "tags": "nact m nom" }
+        ] },
+        { "speaker": "M", "ar": "أَنْقَلَبَتْ سَيَّارَةٌ؟ أَيْنَ؟", "fr": "Une voiture s'est renversée ? Où ?", "glosses": [
+          { "w": 0, "fr": "s'est renversée ?", "tags": "v passe 3 f sg", "note": "{ar|أَ} (la question) + {ar|اِنْقَلَبَتْ} : l'alif de liaison tombe" }
+        ] },
+        { "speaker": "A", "ar": "فِي الْمُنْعَطَفِ الَّذِي بَعْدَ الْجِسْرِ.", "fr": "Dans le virage qui est après le pont.", "glosses": [
+          { "w": 1, "fr": "le virage", "tags": "n m gen", "note": "nom de lieu de {ar|اِنْعَطَفَ} : il a la forme du participe passif" },
+          { "w": 4, "fr": "le pont", "tags": "n m gen" }
+        ] },
+        { "speaker": "M", "ar": "أَسَلِمَ الرُّكَّابُ؟", "fr": "Les passagers sont-ils sains et saufs ?", "glosses": [
+          { "w": 0, "fr": "sont-ils saufs", "tags": "v passe 3 m sg", "note": "{ar|أَ} (la question) + {ar|سَلِمَ} ; le sujet vient après : le verbe reste au singulier" },
+          { "w": 1, "fr": "les passagers", "tags": "n m pl nom", "note": "pluriel de {ar|رَاكِبٌ}" }
+        ] },
+        { "speaker": "A", "ar": "نَعَمْ، سَلِمُوا، وَالْحَمْدُ لِلَّهِ. لَوْلَا فَضْلُ اللَّهِ عَلَيْهِمْ لَمَاتُوا. كَانَ الِانْقِلَابُ عَنِيفًا، فَقَدِ انْخَلَعَتِ الْأَبْوَابُ، وَتَكَسَّرَ الزُّجَاجُ.", "fr": "Oui, ils sont saufs, louange à Allah. Sans la grâce d'Allah sur eux, ils seraient morts. Le renversement a été violent : les portes se sont arrachées et le verre s'est brisé.", "glosses": [
+          { "w": 1, "fr": "ils sont saufs", "tags": "v passe 3 m pl" },
+          { "w": 4, "fr": "sans", "tags": "part", "note": "{ar|لَوْلَا} + un nom : « sans… » ; sa réponse commence ici par {ar|لَ}" },
+          { "w": 5, "fr": "la grâce (de)", "tags": "n m nom" },
+          { "w": 8, "fr": "ils seraient morts", "tags": "v passe 3 m pl", "note": "{ar|لَ} (la réponse de {ar|لَوْلَا}) + {ar|مَاتُوا}" },
+          { "w": 10, "fr": "le renversement", "tags": "nact m nom", "note": "nom de {ar|كَانَ}" },
+          { "w": 11, "fr": "violent", "tags": "adj m acc", "note": "prédicat de {ar|كَانَ}" },
+          { "w": 12, "fr": "car", "tags": "part", "note": "{ar|فَ} + {ar|قَدْ} : le {ar|دْ} prend une kasra pour se lier au mot suivant" },
+          { "w": 13, "fr": "se sont arrachées", "tags": "v passe 3 f sg", "note": "mesure {ar|اِنْفَعَلَ} ; au féminin singulier, devant un pluriel d'objets" },
+          { "w": 15, "fr": "et s'est brisé", "tags": "v passe 3 m sg", "note": "mesure {ar|تَفَعَّلَ}" },
+          { "w": 16, "fr": "le verre", "tags": "n m nom" }
+        ] }
       ]
     },
     {

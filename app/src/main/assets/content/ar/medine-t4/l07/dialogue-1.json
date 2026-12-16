@@ -8,6 +8,7 @@
       "id": "medine-t4.l07.dialogue-1#1",
       "type": "dialogue",
       "title": "La fenêtre et la colère d'Aḥmad",
+      "translation": false,
       "intro": "Le professeur demande à ʿAlī d'ouvrir la fenêtre, mais son verrou est tordu. Il remarque ensuite le visage rouge d'Aḥmad, que Jaʿfar a mis en colère. Il lui dit de faire ses ablutions, puis il reprend Jaʿfar en citant un verset (Coran 49:11). À la fin, il rend leurs cahiers aux étudiants.",
       "speakers": {
         "M": { "name": "Le professeur", "voice": "m1" },
@@ -16,48 +17,69 @@
         "J": { "name": "Jaʿfar", "voice": "m10" }
       },
       "lines": [
-        { "speaker": "M", "ar": "افْتَحِ النَّافِذَةَ يَا عَلِيُّ.", "fr": "Ouvre la fenêtre, ʿAlī." },
-        {
-          "speaker": "A",
-          "ar": "إِنَّهَا لَا تَنْفَتِحُ، فَقَدِ اعْوَجَّ مِزْلَاجُهَا.",
-          "fr": "Elle ne s'ouvre pas : son verrou s'est tordu."
-        },
-        {
-          "speaker": "M",
-          "ar": "أَلَا يُمْكِنُ تَقْوِيمُ اعْوِجَاجِهِ؟",
-          "fr": "Ne peut-on pas redresser sa courbure ?"
-        },
-        {
-          "speaker": "A",
-          "ar": "حَاوَلْنَا، وَلَمْ نَتَمَكَّنْ مِنْ ذٰلِكَ.",
-          "fr": "Nous avons essayé, et nous n'avons pas pu le faire."
-        },
-        {
-          "speaker": "M",
-          "ar": "وَجْهُكَ مُحْمَرٌّ يَا أَحْمَدُ. كَأَنَّكَ غَضْبَانُ.",
-          "fr": "Ton visage est rouge, Aḥmad. On dirait que tu es en colère."
-        },
-        {
-          "speaker": "H",
-          "ar": "نَعَمْ. لَقَدْ أَغْضَبَنِي جَعْفَرٌ بِسُخْرِيَّتِهِ مِنِّي.",
-          "fr": "Oui. Jaʿfar m'a mis en colère par sa moquerie à mon égard."
-        },
-        { "speaker": "M", "ar": "قُمْ وَتَوَضَّأْ.", "fr": "Lève-toi et fais tes ablutions." },
-        {
-          "speaker": "M",
-          "ar": "يَا جَعْفَرُ، أَلَمْ تَسْمَعْ قَوْلَهُ تَعَالَى فِي سُورَةِ الْحُجُرَاتِ: يَا أَيُّهَا الَّذِينَ آمَنُوا لَا يَسْخَرْ قَوْمٌ مِنْ قَوْمٍ عَسَى أَنْ يَكُونُوا خَيْرًا مِنْهُمْ وَلَا نِسَاءٌ مِنْ نِسَاءٍ عَسَى أَنْ يَكُنَّ خَيْرًا مِنْهُنَّ.",
-          "fr": "Jaʿfar, n'as-tu pas entendu la parole d'Allah le Très-Haut dans la sourate Al-Ḥujurāt : « Ô vous qui croyez ! Qu'un groupe ne se moque pas d'un autre groupe : il se peut que ceux-ci soient meilleurs qu'eux. Et que des femmes ne se moquent pas d'autres femmes : il se peut que celles-ci soient meilleures qu'elles. » (Coran 49:11)"
-        },
-        {
-          "speaker": "J",
-          "ar": "بَلَى. أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ.",
-          "fr": "Si. Je demande pardon à Allah et je me repens devant Lui."
-        },
-        {
-          "speaker": "M",
-          "ar": "خُذْ دَفْتَرَكَ يَا أَيُّوبُ. أَرَاكَ ضَعِيفًا فِي النَّحْوِ. يَجِبُ عَلَيْكَ أَنْ تَجْتَهِدَ.",
-          "fr": "Prends ton cahier, Ayyūb. Je te trouve faible en grammaire. Tu dois t'appliquer."
-        }
+        { "speaker": "M", "ar": "افْتَحِ النَّافِذَةَ يَا عَلِيُّ.", "fr": "Ouvre la fenêtre, ʿAlī.", "glosses": [
+          { "w": 0, "fr": "ouvre", "tags": "v imp 2 m sg", "note": "le sukūn devient une kasra pour se lier au mot suivant" }
+        ] },
+        { "speaker": "A", "ar": "إِنَّهَا لَا تَنْفَتِحُ، فَقَدِ اعْوَجَّ مِزْلَاجُهَا.", "fr": "Elle ne s'ouvre pas : son verrou s'est tordu.", "glosses": [
+          { "w": 0, "fr": "elle", "tags": "part", "note": "{ar|إِنَّ} + {ar|هَا}" },
+          { "w": 2, "fr": "s'ouvre", "tags": "v present 3 f sg nom", "note": "mesure {ar|اِنْفَعَلَ}" },
+          { "w": 3, "fr": "car", "tags": "part", "note": "{ar|فَ} + {ar|قَدْ} : le {ar|دْ} prend une kasra pour se lier au mot suivant" },
+          { "w": 4, "fr": "s'est tordu", "tags": "v passe 3 m sg", "note": "mesure {ar|اِفْعَلَّ} : un défaut" },
+          { "w": 5, "fr": "son verrou", "tags": "n m nom", "note": "nom d'outil" }
+        ] },
+        { "speaker": "M", "ar": "أَلَا يُمْكِنُ تَقْوِيمُ اعْوِجَاجِهِ؟", "fr": "Ne peut-on pas redresser sa courbure ?", "glosses": [
+          { "w": 0, "fr": "ne… pas ?", "tags": "part", "note": "{ar|أَ} (la question) + {ar|لَا}" },
+          { "w": 1, "fr": "peut-on", "tags": "v present 3 m sg nom", "note": "« est-il possible »" },
+          { "w": 2, "fr": "redresser", "tags": "nact m nom", "note": "nom d'action de {ar|قَوَّمَ} ; sujet de {ar|يُمْكِنُ}" },
+          { "w": 3, "fr": "sa courbure", "tags": "nact m gen", "note": "nom d'action de {ar|اِعْوَجَّ}" }
+        ] },
+        { "speaker": "A", "ar": "حَاوَلْنَا، وَلَمْ نَتَمَكَّنْ مِنْ ذٰلِكَ.", "fr": "Nous avons essayé, et nous n'avons pas pu le faire.", "glosses": [
+          { "w": 0, "fr": "nous avons essayé", "tags": "v passe 1 pl" },
+          { "w": 2, "fr": "nous avons pu", "tags": "v present 1 pl jus", "note": "{ar|تَمَكَّنَ مِنْ} « parvenir à » ; au jussif après {ar|لَمْ}" }
+        ] },
+        { "speaker": "M", "ar": "وَجْهُكَ مُحْمَرٌّ يَا أَحْمَدُ. كَأَنَّكَ غَضْبَانُ.", "fr": "Ton visage est rouge, Aḥmad. On dirait que tu es en colère.", "glosses": [
+          { "w": 1, "fr": "rouge", "tags": "pa m nom", "note": "participe actif de {ar|اِحْمَرَّ} (mesure {ar|اِفْعَلَّ})" },
+          { "w": 4, "fr": "on dirait que tu", "tags": "part", "note": "{ar|كَأَنَّ} + {ar|كَ} : ici, la supposition" },
+          { "w": 5, "fr": "en colère", "tags": "adj m nom", "note": "sans tanwin : {ar|فَعْلَانُ}, dont le féminin est {ar|فَعْلَى}" }
+        ] },
+        { "speaker": "H", "ar": "نَعَمْ. لَقَدْ أَغْضَبَنِي جَعْفَرٌ بِسُخْرِيَّتِهِ مِنِّي.", "fr": "Oui. Jaʿfar m'a mis en colère par sa moquerie à mon égard.", "glosses": [
+          { "w": 1, "fr": "vraiment", "tags": "part", "note": "{ar|لَ} + {ar|قَدْ}" },
+          { "w": 2, "fr": "m'a mis en colère", "tags": "v passe 3 m sg", "note": "{ar|أَغْضَبَ} (mesure {ar|أَفْعَلَ}) + {ar|نِي} « me »" },
+          { "w": 4, "fr": "par sa moquerie", "tags": "n f gen" },
+          { "w": 5, "fr": "à mon égard", "tags": "prep", "note": "{ar|سَخِرَ مِنْ} « se moquer de » ; {ar|مِنْ} + {ar|ي} : le {ar|ن} se double" }
+        ] },
+        { "speaker": "M", "ar": "قُمْ وَتَوَضَّأْ.", "fr": "Lève-toi et fais tes ablutions.", "glosses": [
+          { "w": 0, "fr": "lève-toi", "tags": "v imp 2 m sg" },
+          { "w": 1, "fr": "et fais tes ablutions", "tags": "v imp 2 m sg", "note": "mesure {ar|تَفَعَّلَ}" }
+        ] },
+        { "speaker": "M", "ar": "يَا جَعْفَرُ، أَلَمْ تَسْمَعْ قَوْلَهُ تَعَالَى فِي سُورَةِ الْحُجُرَاتِ: يَا أَيُّهَا الَّذِينَ آمَنُوا لَا يَسْخَرْ قَوْمٌ مِنْ قَوْمٍ عَسَى أَنْ يَكُونُوا خَيْرًا مِنْهُمْ وَلَا نِسَاءٌ مِنْ نِسَاءٍ عَسَى أَنْ يَكُنَّ خَيْرًا مِنْهُنَّ.", "fr": "Jaʿfar, n'as-tu pas entendu la parole d'Allah le Très-Haut dans la sourate Al-Ḥujurāt : « Ô vous qui croyez ! Qu'un groupe ne se moque pas d'un autre groupe : il se peut que ceux-ci soient meilleurs qu'eux. Et que des femmes ne se moquent pas d'autres femmes : il se peut que celles-ci soient meilleures qu'elles. » (Coran 49:11)", "glosses": [
+          { "w": 1, "fr": "Jaʿfar", "tags": "npr inv" },
+          { "w": 3, "fr": "entendu", "tags": "v present 2 m sg jus", "note": "au jussif après {ar|لَمْ}" },
+          { "w": 4, "fr": "la parole", "tags": "nact m acc" },
+          { "w": 10, "fr": "ô vous", "tags": "n inv", "note": "{ar|أَيُّ} (le nom appelé) + {ar|هَا}, qui attire l'attention ; {ar|يَا أَيُّهَا الَّذِينَ آمَنُوا} « ô vous qui croyez »" },
+          { "w": 12, "fr": "ont cru", "tags": "v passe 3 m pl" },
+          { "w": 14, "fr": "se moque", "tags": "v present 3 m sg jus", "note": "au jussif après {ar|لَا} de l'interdiction" },
+          { "w": 15, "fr": "un groupe", "tags": "n m nom" },
+          { "w": 17, "fr": "un (autre) groupe", "tags": "n m gen" },
+          { "w": 18, "fr": "il se peut que", "tags": "v passe 3 m sg", "note": "{ar|عَسَى أَنْ} : ici complète, {ar|أَنْ} et le verbe lui suffisent" },
+          { "w": 20, "fr": "soient", "tags": "v present 3 m pl acc" },
+          { "w": 21, "fr": "meilleurs", "tags": "adj m sg acc", "note": "prédicat de {ar|يَكُونُوا} ; comparatif suivi de {ar|مِنْ}" },
+          { "w": 24, "fr": "des femmes", "tags": "n f pl nom" },
+          { "w": 26, "fr": "d'autres femmes", "tags": "n f pl gen" },
+          { "w": 29, "fr": "soient", "tags": "v present 3 f pl acc", "note": "le {ar|نَ} des femmes : le verbe ne change pas à l'accusatif" },
+          { "w": 30, "fr": "meilleures", "tags": "adj m sg acc" }
+        ] },
+        { "speaker": "J", "ar": "بَلَى. أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ.", "fr": "Si. Je demande pardon à Allah et je me repens devant Lui.", "glosses": [
+          { "w": 1, "fr": "je demande pardon à", "tags": "v present 1 sg nom", "note": "mesure {ar|اِسْتَفْعَلَ}" },
+          { "w": 3, "fr": "et je me repens", "tags": "v present 1 sg nom" }
+        ] },
+        { "speaker": "M", "ar": "خُذْ دَفْتَرَكَ يَا أَيُّوبُ. أَرَاكَ ضَعِيفًا فِي النَّحْوِ. يَجِبُ عَلَيْكَ أَنْ تَجْتَهِدَ.", "fr": "Prends ton cahier, Ayyūb. Je te trouve faible en grammaire. Tu dois t'appliquer.", "glosses": [
+          { "w": 0, "fr": "prends", "tags": "v imp 2 m sg", "note": "impératif de {ar|أَخَذَ} : la hamza tombe" },
+          { "w": 4, "fr": "je te trouve", "tags": "v present 1 sg nom", "note": "{ar|أَرَى} + {ar|كَ} : {ar|رَأَى} « penser, trouver » a deux compléments ({ar|كَ} et {ar|ضَعِيفًا})" },
+          { "w": 5, "fr": "faible", "tags": "adj m acc", "note": "second complément de {ar|رَأَى}" },
+          { "w": 8, "fr": "il faut", "tags": "v present 3 m sg nom" },
+          { "w": 11, "fr": "t'appliques", "tags": "v present 2 m sg acc" }
+        ] }
       ]
     },
     {
