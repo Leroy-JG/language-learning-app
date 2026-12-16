@@ -8,6 +8,7 @@
       "id": "medine-t3.l14.dialogue-1#1",
       "type": "dialogue",
       "title": "Un dictionnaire scolaire",
+      "translation": false,
       "intro": "Hishām montre un dictionnaire au professeur et lui demande si « scolaire » se rapporte à « école » et où est passé son tāʾ. Puis le surveillant entre, salue, et demande des nouvelles de deux étudiants. Il sort après avoir salué de nouveau.",
       "speakers": {
         "H": { "name": "Hishām", "voice": "m11" },
@@ -15,39 +16,67 @@
         "R": { "name": "Le surveillant", "voice": "m8" }
       },
       "lines": [
-        {
-          "speaker": "H",
-          "ar": "أَمُعْجَمٌ هٰذَا يَا فَضِيلَةَ الشَّيْخِ؟",
-          "fr": "Est-ce un dictionnaire, honorable cheikh ?"
-        },
-        {
-          "speaker": "M",
-          "ar": "نَعَمْ. هٰذَا مُعْجَمٌ مَدْرَسِيٌّ. إِذَا أَرَدْتَ أَنْ تَشْتَرِيَ مُعْجَمًا فَاشْتَرِ هٰذَا، فَإِنَّهُ مُفِيدٌ جِدًّا.",
-          "fr": "Oui. C'est un dictionnaire scolaire. Si tu veux acheter un dictionnaire, achète celui-ci : il est très utile."
-        },
-        {
-          "speaker": "H",
-          "ar": "يَا أُسْتَاذُ، قُلْتَ: مُعْجَمٌ مَدْرَسِيٌّ. أَمَدْرَسِيٌّ مَنْسُوبٌ إِلَى مَدْرَسَةٍ؟ وَإِذَا كَانَ الْأَمْرُ كَذٰلِكَ فَأَيْنَ تَاؤُهَا؟",
-          "fr": "Professeur, tu as dit : « un dictionnaire scolaire ». Est-ce que « scolaire » se rapporte à « école » ? Et si c'est le cas, où est son tāʾ ?"
-        },
-        {
-          "speaker": "M",
-          "ar": "نَعَمْ. هُوَ مَنْسُوبٌ إِلَى مَدْرَسَةٍ. إِذَا نَسَبْتَ إِلَى اسْمٍ مَخْتُومٍ بِتَاءِ التَّأْنِيثِ حَذَفْتَ التَّاءَ. فَإِذَا نَسَبْتَ إِلَى مَكَّةَ مَثَلًا قُلْتَ: مَكِّيٌّ. أَفَهِمْتَ؟",
-          "fr": "Oui. Il se rapporte à « école ». Quand tu formes le nom de relation d'un nom terminé par le tāʾ du féminin, tu supprimes le tāʾ. Si tu le fais à partir de La Mecque, par exemple, tu dis : mecquois. As-tu compris ?"
-        },
+        { "speaker": "H", "ar": "أَمُعْجَمٌ هٰذَا يَا فَضِيلَةَ الشَّيْخِ؟", "fr": "Est-ce un dictionnaire, honorable cheikh ?", "glosses": [
+          { "w": 3, "fr": "honorable (cheikh)", "tags": "n f acc", "note": "après {ar|يَا}, un nom annexé est à l'accusatif : ici la fatha" }
+        ] },
+        { "speaker": "M", "ar": "نَعَمْ. هٰذَا مُعْجَمٌ مَدْرَسِيٌّ. إِذَا أَرَدْتَ أَنْ تَشْتَرِيَ مُعْجَمًا فَاشْتَرِ هٰذَا، فَإِنَّهُ مُفِيدٌ جِدًّا.", "fr": "Oui. C'est un dictionnaire scolaire. Si tu veux acheter un dictionnaire, achète celui-ci : il est très utile.", "glosses": [
+          { "w": 3, "fr": "scolaire", "tags": "adj m nom", "note": "nom de relation de {ar|مَدْرَسَةٌ} : le {ar|ة} tombe et on ajoute {ar|◌ِيٌّ}" },
+          { "w": 4, "fr": "si", "tags": "adv", "note": "{ar|إِذَا} : la condition ; sa réponse est ici liée par {ar|فَ}" },
+          { "w": 5, "fr": "tu veux", "tags": "v passe 2 m sg", "note": "un passé : après {ar|إِذَا}, il se traduit par un présent" },
+          { "w": 7, "fr": "acheter", "tags": "v present 2 m sg acc" },
+          { "w": 9, "fr": "alors achète", "tags": "v imp 2 m sg", "note": "{ar|فَ} lie la réponse ; impératif de {ar|اِشْتَرَى} : le {ar|ى} final tombe" }
+        ] },
+        { "speaker": "H", "ar": "يَا أُسْتَاذُ، قُلْتَ: مُعْجَمٌ مَدْرَسِيٌّ. أَمَدْرَسِيٌّ مَنْسُوبٌ إِلَى مَدْرَسَةٍ؟ وَإِذَا كَانَ الْأَمْرُ كَذٰلِكَ فَأَيْنَ تَاؤُهَا؟", "fr": "Professeur, tu as dit : « un dictionnaire scolaire ». Est-ce que « scolaire » se rapporte à « école » ? Et si c'est le cas, où est son tāʾ ?", "glosses": [
+          { "w": 2, "fr": "tu as dit", "tags": "v passe 2 m sg" },
+          { "w": 5, "fr": "est-ce que « scolaire »", "tags": "adj m nom", "note": "{ar|أَ} (la question) + {ar|مَدْرَسِيٌّ}" },
+          { "w": 6, "fr": "se rapporte", "tags": "pp m nom", "note": "« rattaché (à) »" },
+          { "w": 9, "fr": "et si", "tags": "adv" },
+          { "w": 10, "fr": "est", "tags": "v passe 3 m sg", "note": "{ar|إِذَا كَانَ الْأَمْرُ كَذٰلِكَ} « si c'est le cas »" },
+          { "w": 11, "fr": "la chose", "tags": "n m nom" },
+          { "w": 13, "fr": "alors où", "tags": "interr", "note": "{ar|فَ} lie la réponse" },
+          { "w": 14, "fr": "son tāʾ", "tags": "n f nom", "note": "{ar|تَاءٌ} + {ar|هَا} : la hamza, qui porte la damma, s'écrit ici sur un {ar|و}" }
+        ] },
+        { "speaker": "M", "ar": "نَعَمْ. هُوَ مَنْسُوبٌ إِلَى مَدْرَسَةٍ. إِذَا نَسَبْتَ إِلَى اسْمٍ مَخْتُومٍ بِتَاءِ التَّأْنِيثِ حَذَفْتَ التَّاءَ. فَإِذَا نَسَبْتَ إِلَى مَكَّةَ مَثَلًا قُلْتَ: مَكِّيٌّ. أَفَهِمْتَ؟", "fr": "Oui. Il se rapporte à « école ». Quand tu formes le nom de relation d'un nom terminé par le tāʾ du féminin, tu supprimes le tāʾ. Si tu le fais à partir de La Mecque, par exemple, tu dis : mecquois. As-tu compris ?", "glosses": [
+          { "w": 2, "fr": "se rapporte", "tags": "pp m nom" },
+          { "w": 5, "fr": "quand", "tags": "adv" },
+          { "w": 6, "fr": "tu formes le nom de relation", "tags": "v passe 2 m sg", "note": "{ar|نَسَبَ إِلَى} « rattacher à » ; après {ar|إِذَا}, un passé qui se traduit par un présent" },
+          { "w": 9, "fr": "terminé", "tags": "pp m gen" },
+          { "w": 10, "fr": "par le tāʾ (de)", "tags": "n f gen" },
+          { "w": 11, "fr": "le féminin", "tags": "nact m gen" },
+          { "w": 12, "fr": "tu supprimes", "tags": "v passe 2 m sg", "note": "réponse de {ar|إِذَا} : un passé qui se traduit par un présent" },
+          { "w": 13, "fr": "le tāʾ", "tags": "n f acc" },
+          { "w": 14, "fr": "et si", "tags": "adv" },
+          { "w": 15, "fr": "tu le fais", "tags": "v passe 2 m sg", "note": "« tu formes le nom de relation »" },
+          { "w": 18, "fr": "par exemple", "tags": "n m acc" },
+          { "w": 19, "fr": "tu dis", "tags": "v passe 2 m sg", "note": "réponse de {ar|إِذَا}" },
+          { "w": 20, "fr": "mecquois", "tags": "adj m nom", "note": "nom de relation de {ar|مَكَّةُ}" }
+        ] },
         { "speaker": "H", "ar": "نَعَمْ. جَزَاكَ اللَّهُ خَيْرًا.", "fr": "Oui. Qu'Allah te récompense en bien." },
-        { "speaker": "R", "ar": "أَلَمْ يَأْتِ الْحُسَيْنُ؟", "fr": "Al-Ḥusayn n'est-il pas venu ?" },
-        { "speaker": "M", "ar": "نَعَمْ. لَمَّا يَأْتِ.", "fr": "En effet, il n'est pas encore venu." },
-        {
-          "speaker": "R",
-          "ar": "إِذَا جَاءَ فَقُلْ لَهُ يَأْتِنِي فِي مَكْتَبِي، فَإِنَّ لَهُ بَرْقِيَّةً.",
-          "fr": "S'il vient, dis-lui de venir à mon bureau : il a un télégramme."
-        },
-        {
-          "speaker": "R",
-          "ar": "أَيْنَ إِبْرَاهِيمُ؟ أَتَأَخَّرَ الْيَوْمَ أَيْضًا كَعَادَتِهِ؟ إِذَا جَاءَ فَلَا تَسْمَحْ لَهُ بِالدُّخُولِ، وَلْيَذْهَبْ إِلَى الْمُدِيرِ.",
-          "fr": "Où est Ibrāhīm ? Est-il en retard aujourd'hui encore, comme d'habitude ? S'il vient, ne lui permets pas d'entrer, et qu'il aille chez le directeur."
-        },
+        { "speaker": "R", "ar": "أَلَمْ يَأْتِ الْحُسَيْنُ؟", "fr": "Al-Ḥusayn n'est-il pas venu ?", "glosses": [
+          { "w": 1, "fr": "est venu", "tags": "v present 3 m sg jus", "note": "{ar|يَأْتِي} au jussif après {ar|لَمْ} : le {ar|ي} final tombe" }
+        ] },
+        { "speaker": "M", "ar": "نَعَمْ. لَمَّا يَأْتِ.", "fr": "En effet, il n'est pas encore venu.", "glosses": [
+          { "w": 0, "fr": "en effet", "tags": "part", "note": "après une question négative, {ar|نَعَمْ} confirme la négation" },
+          { "w": 1, "fr": "pas encore", "tags": "part", "note": "{ar|لَمَّا} + un jussif : « pas encore »" },
+          { "w": 2, "fr": "est venu", "tags": "v present 3 m sg jus" }
+        ] },
+        { "speaker": "R", "ar": "إِذَا جَاءَ فَقُلْ لَهُ يَأْتِنِي فِي مَكْتَبِي، فَإِنَّ لَهُ بَرْقِيَّةً.", "fr": "S'il vient, dis-lui de venir à mon bureau : il a un télégramme.", "glosses": [
+          { "w": 0, "fr": "si", "tags": "adv" },
+          { "w": 1, "fr": "il vient", "tags": "v passe 3 m sg", "note": "après {ar|إِذَا}, un passé qui se traduit par un présent" },
+          { "w": 2, "fr": "alors dis", "tags": "v imp 2 m sg", "note": "{ar|فَ} lie la réponse, qui est un ordre" },
+          { "w": 4, "fr": "qu'il vienne me voir", "tags": "v present 3 m sg jus", "note": "{ar|يَأْتِ} (au jussif : il répond à l'ordre {ar|قُلْ}) + {ar|نِي} « me »" },
+          { "w": 8, "fr": "à lui", "tags": "prep", "note": "{ar|إِنَّ لَهُ بَرْقِيَّةً} « il a un télégramme » : {ar|لَهُ} vient avant le nom de {ar|إِنَّ}" },
+          { "w": 9, "fr": "un télégramme", "tags": "n f acc" }
+        ] },
+        { "speaker": "R", "ar": "أَيْنَ إِبْرَاهِيمُ؟ أَتَأَخَّرَ الْيَوْمَ أَيْضًا كَعَادَتِهِ؟ إِذَا جَاءَ فَلَا تَسْمَحْ لَهُ بِالدُّخُولِ، وَلْيَذْهَبْ إِلَى الْمُدِيرِ.", "fr": "Où est Ibrāhīm ? Est-il en retard aujourd'hui encore, comme d'habitude ? S'il vient, ne lui permets pas d'entrer, et qu'il aille chez le directeur.", "glosses": [
+          { "w": 2, "fr": "est-il en retard", "tags": "v passe 3 m sg", "note": "{ar|أَ} (la question) + {ar|تَأَخَّرَ}" },
+          { "w": 5, "fr": "comme d'habitude", "tags": "n f gen", "note": "{ar|كَ} « comme » + {ar|عَادَةِ} + {ar|هِ} « son habitude »" },
+          { "w": 6, "fr": "si", "tags": "adv" },
+          { "w": 8, "fr": "alors ne… pas", "tags": "part", "note": "{ar|فَ} lie la réponse + {ar|لَا} de l'interdiction" },
+          { "w": 9, "fr": "permets", "tags": "v present 2 m sg jus" },
+          { "w": 11, "fr": "d'entrer", "tags": "nact m gen" },
+          { "w": 12, "fr": "et qu'il aille", "tags": "v present 3 m sg jus", "note": "{ar|وَ} + {ar|لْ} de l'ordre + {ar|يَذْهَبْ}" }
+        ] },
         { "speaker": "M", "ar": "إِنْ شَاءَ اللَّهُ.", "fr": "Si Allah le veut." }
       ]
     },

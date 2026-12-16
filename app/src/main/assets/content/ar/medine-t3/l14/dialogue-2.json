@@ -8,6 +8,7 @@
       "id": "medine-t3.l14.dialogue-2#1",
       "type": "dialogue",
       "title": "Un verset, trois hadiths, un éternuement",
+      "translation": false,
       "intro": "Le surveillant est parti. Le professeur demande à Hishām de lire le verset de la leçon, puis à Abū Bakr de lire trois hadiths. Ensuite, on entend quelqu'un éternuer.",
       "speakers": {
         "M": { "name": "Le professeur", "voice": "m1" },
@@ -16,48 +17,83 @@
         "A": { "name": "ʿAbd al-Hādī", "voice": "m4" }
       },
       "lines": [
-        {
-          "speaker": "M",
-          "ar": "يَا هِشَامُ، اِقْرَأِ الْآيَةَ الْوَارِدَةَ فِي الدَّرْسِ.",
-          "fr": "Hishām, lis le verset qui figure dans la leçon."
-        },
-        {
-          "speaker": "H",
-          "ar": "وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ.",
-          "fr": "Et quand Mes serviteurs t'interrogent sur Moi, Je suis proche. (Coran 2:186)"
-        },
-        {
-          "speaker": "M",
-          "ar": "اِقْرَأِ الْأَحَادِيثَ الْوَارِدَةَ فِي الدَّرْسِ يَا أَبَا بَكْرٍ.",
-          "fr": "Lis les hadiths qui figurent dans la leçon, Abū Bakr."
-        },
-        {
-          "speaker": "B",
-          "ar": "الْحَدِيثُ الْأَوَّلُ: عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ أَنَّ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ: إِذَا جَاءَ رَمَضَانُ فُتِحَتْ أَبْوَابُ الْجَنَّةِ. مُتَّفَقٌ عَلَيْهِ.",
-          "fr": "Premier hadith : d'après Abū Hurayra (qu'Allah l'agrée), le Messager d'Allah (que la prière et la paix d'Allah soient sur lui) a dit : « Quand Ramadan arrive, les portes du Paradis sont ouvertes. » (Rapporté par al-Bukhārī et Muslim.)"
-        },
-        {
-          "speaker": "B",
-          "ar": "الْحَدِيثُ الثَّانِي: قَالَ أَبُو بُرْدَةَ: سَمِعْتُ أَبَا مُوسَى مِرَارًا يَقُولُ: قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: إِذَا مَرِضَ الْعَبْدُ أَوْ سَافَرَ كُتِبَ لَهُ مِثْلُ مَا كَانَ يَعْمَلُ مُقِيمًا صَحِيحًا. رَوَاهُ الْبُخَارِيُّ.",
-          "fr": "Deuxième hadith : Abū Burda a dit : « J'ai entendu Abū Mūsā dire maintes fois : le Messager d'Allah (que la prière et la paix d'Allah soient sur lui) a dit : Quand le serviteur tombe malade ou voyage, il lui est inscrit l'équivalent de ce qu'il faisait lorsqu'il était résident et en bonne santé. » (Rapporté par al-Bukhārī.)"
-        },
-        {
-          "speaker": "B",
-          "ar": "الْحَدِيثُ الثَّالِثُ: عَنْ أَبِي سَعِيدٍ الْخُدْرِيِّ رَضِيَ اللَّهُ عَنْهُ أَنَّ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ: إِذَا سَمِعْتُمُ النِّدَاءَ فَقُولُوا مِثْلَ مَا يَقُولُ الْمُؤَذِّنُ. مُتَّفَقٌ عَلَيْهِ.",
-          "fr": "Troisième hadith : d'après Abū Saʿīd al-Khudrī (qu'Allah l'agrée), le Messager d'Allah (que la prière et la paix d'Allah soient sur lui) a dit : « Quand vous entendez l'appel à la prière, dites comme dit le muezzin. » (Rapporté par al-Bukhārī et Muslim.)"
-        },
-        { "speaker": "M", "ar": "مَنِ الْعَاطِسُ؟", "fr": "Qui a éternué ?" },
+        { "speaker": "M", "ar": "يَا هِشَامُ، اِقْرَأِ الْآيَةَ الْوَارِدَةَ فِي الدَّرْسِ.", "fr": "Hishām, lis le verset qui figure dans la leçon." },
+        { "speaker": "H", "ar": "وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ.", "fr": "Et quand Mes serviteurs t'interrogent sur Moi, Je suis proche. (Coran 2:186)", "glosses": [
+          { "w": 0, "fr": "et quand", "tags": "adv" },
+          { "w": 1, "fr": "t'interrogent", "tags": "v passe 3 m sg", "note": "{ar|سَأَلَ} + {ar|كَ} ; le sujet ({ar|عِبَادِي}) vient après : le verbe reste au singulier ; après {ar|إِذَا}, un passé qui se traduit par un présent" },
+          { "w": 2, "fr": "Mes serviteurs", "tags": "n m pl", "note": "pluriel de {ar|عَبْدٌ} + {ar|ي}" },
+          { "w": 3, "fr": "sur Moi", "tags": "prep", "note": "{ar|عَنْ} + {ar|ي} : le {ar|ن} se double" },
+          { "w": 4, "fr": "alors Je", "tags": "part", "note": "{ar|فَ} lie la réponse + {ar|إِنَّ} + {ar|ي}" },
+          { "w": 5, "fr": "proche", "tags": "adj m nom" }
+        ] },
+        { "speaker": "M", "ar": "اِقْرَأِ الْأَحَادِيثَ الْوَارِدَةَ فِي الدَّرْسِ يَا أَبَا بَكْرٍ.", "fr": "Lis les hadiths qui figurent dans la leçon, Abū Bakr.", "glosses": [
+          { "w": 6, "fr": "Abū (Bakr)", "tags": "n m acc", "note": "après {ar|يَا}, un nom annexé est à l'accusatif : {ar|أَبُو} devient {ar|أَبَا}" },
+          { "w": 7, "fr": "Bakr", "tags": "npr gen" }
+        ] },
+        { "speaker": "B", "ar": "الْحَدِيثُ الْأَوَّلُ: عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ أَنَّ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ: إِذَا جَاءَ رَمَضَانُ فُتِحَتْ أَبْوَابُ الْجَنَّةِ. مُتَّفَقٌ عَلَيْهِ.", "fr": "Premier hadith : d'après Abū Hurayra (qu'Allah l'agrée), le Messager d'Allah (que la prière et la paix d'Allah soient sur lui) a dit : « Quand Ramadan arrive, les portes du Paradis sont ouvertes. » (Rapporté par al-Bukhārī et Muslim.)", "glosses": [
+          { "w": 3, "fr": "Abū (Hurayra)", "tags": "n m gen", "note": "{ar|أَبُو} au génitif après {ar|عَنْ} : {ar|أَبِي}" },
+          { "w": 4, "fr": "Hurayra", "tags": "npr gen", "note": "au génitif avec une fatha : il ne prend pas de kasra" },
+          { "w": 16, "fr": "quand", "tags": "adv" },
+          { "w": 19, "fr": "sont ouvertes", "tags": "v passe passif 3 f sg", "note": "réponse de {ar|إِذَا} ; au féminin singulier, comme le plus souvent avec un pluriel d'objets" },
+          { "w": 20, "fr": "les portes (de)", "tags": "n m pl nom", "note": "substitut du sujet ; pluriel de {ar|بَابٌ}" },
+          { "w": 22, "fr": "convenu", "tags": "pp m nom", "note": "{ar|مُتَّفَقٌ عَلَيْهِ} « sur lequel on s'accorde » : rapporté par al-Bukhārī et Muslim" }
+        ] },
+        { "speaker": "B", "ar": "الْحَدِيثُ الثَّانِي: قَالَ أَبُو بُرْدَةَ: سَمِعْتُ أَبَا مُوسَى مِرَارًا يَقُولُ: قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: إِذَا مَرِضَ الْعَبْدُ أَوْ سَافَرَ كُتِبَ لَهُ مِثْلُ مَا كَانَ يَعْمَلُ مُقِيمًا صَحِيحًا. رَوَاهُ الْبُخَارِيُّ.", "fr": "Deuxième hadith : Abū Burda a dit : « J'ai entendu Abū Mūsā dire maintes fois : le Messager d'Allah (que la prière et la paix d'Allah soient sur lui) a dit : Quand le serviteur tombe malade ou voyage, il lui est inscrit l'équivalent de ce qu'il faisait lorsqu'il était résident et en bonne santé. » (Rapporté par al-Bukhārī.)", "glosses": [
+          { "w": 3, "fr": "Abū (Burda)", "tags": "n m nom" },
+          { "w": 4, "fr": "Burda", "tags": "npr gen", "note": "au génitif avec une fatha : il ne prend pas de kasra" },
+          { "w": 6, "fr": "Abū (Mūsā)", "tags": "n m acc", "note": "complément d'objet : {ar|أَبُو} devient {ar|أَبَا}" },
+          { "w": 8, "fr": "maintes fois", "tags": "n f pl acc", "note": "pluriel de {ar|مَرَّةٌ}" },
+          { "w": 9, "fr": "dire", "tags": "v present 3 m sg nom", "note": "mot à mot : « (il) dit »" },
+          { "w": 17, "fr": "quand", "tags": "adv" },
+          { "w": 18, "fr": "tombe malade", "tags": "v passe 3 m sg", "note": "après {ar|إِذَا}, un passé qui se traduit par un présent" },
+          { "w": 19, "fr": "le serviteur", "tags": "n m nom" },
+          { "w": 21, "fr": "voyage", "tags": "v passe 3 m sg" },
+          { "w": 22, "fr": "est inscrit", "tags": "v passe passif 3 m sg", "note": "réponse de {ar|إِذَا}" },
+          { "w": 24, "fr": "l'équivalent (de)", "tags": "n m nom", "note": "substitut du sujet" },
+          { "w": 27, "fr": "faisait", "tags": "v present 3 m sg nom", "note": "{ar|كَانَ يَعْمَلُ} « il faisait »" },
+          { "w": 28, "fr": "résident", "tags": "pa m acc", "note": "à l'accusatif : il dit dans quel état" },
+          { "w": 29, "fr": "en bonne santé", "tags": "adj m acc" },
+          { "w": 30, "fr": "l'a rapporté", "tags": "v passe 3 m sg", "note": "{ar|رَوَى} + {ar|هُ} « le »" }
+        ] },
+        { "speaker": "B", "ar": "الْحَدِيثُ الثَّالِثُ: عَنْ أَبِي سَعِيدٍ الْخُدْرِيِّ رَضِيَ اللَّهُ عَنْهُ أَنَّ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ: إِذَا سَمِعْتُمُ النِّدَاءَ فَقُولُوا مِثْلَ مَا يَقُولُ الْمُؤَذِّنُ. مُتَّفَقٌ عَلَيْهِ.", "fr": "Troisième hadith : d'après Abū Saʿīd al-Khudrī (qu'Allah l'agrée), le Messager d'Allah (que la prière et la paix d'Allah soient sur lui) a dit : « Quand vous entendez l'appel à la prière, dites comme dit le muezzin. » (Rapporté par al-Bukhārī et Muslim.)", "glosses": [
+          { "w": 3, "fr": "Abū (Saʿīd)", "tags": "n m gen" },
+          { "w": 5, "fr": "al-Khudrī", "tags": "adj m gen", "note": "nom de relation (le nom de sa tribu)" },
+          { "w": 17, "fr": "quand", "tags": "adv" },
+          { "w": 18, "fr": "vous entendez", "tags": "v passe 2 m pl", "note": "après {ar|إِذَا}, un passé qui se traduit par un présent ; le {ar|مْ} prend une damma pour se lier au mot suivant" },
+          { "w": 20, "fr": "alors dites", "tags": "v imp 2 m pl", "note": "{ar|فَ} lie la réponse, qui est un ordre" },
+          { "w": 21, "fr": "comme", "tags": "n m acc", "note": "« l'équivalent de »" },
+          { "w": 23, "fr": "dit", "tags": "v present 3 m sg nom" },
+          { "w": 25, "fr": "convenu", "tags": "pp m nom" }
+        ] },
+        { "speaker": "M", "ar": "مَنِ الْعَاطِسُ؟", "fr": "Qui a éternué ?", "glosses": [
+          { "w": 0, "fr": "qui", "tags": "interr", "note": "{ar|مَنْ} prend une kasra pour se lier au mot suivant" },
+          { "w": 1, "fr": "celui qui a éternué", "tags": "pa m nom", "note": "participe actif de {ar|عَطَسَ}" }
+        ] },
         { "speaker": "A", "ar": "أَنَا.", "fr": "Moi." },
-        {
-          "speaker": "M",
-          "ar": "يَا عَبْدَ الْهَادِي، إِذَا عَطَسْتَ فَاحْمَدِ اللَّهَ.",
-          "fr": "ʿAbd al-Hādī, quand tu éternues, loue Allah."
-        },
-        {
-          "speaker": "M",
-          "ar": "قَالَ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: إِذَا عَطَسَ أَحَدُكُمْ فَلْيَقُلْ: الْحَمْدُ لِلَّهِ. وَلْيَقُلْ لَهُ أَخُوهُ أَوْ صَاحِبُهُ: يَرْحَمُكَ اللَّهُ. فَإِذَا قَالَ لَهُ: يَرْحَمُكَ اللَّهُ، فَلْيَقُلْ: يَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ. رَوَاهُ الْبُخَارِيُّ.",
-          "fr": "Le Prophète (que la prière et la paix d'Allah soient sur lui) a dit : « Quand l'un de vous éternue, qu'il dise : Louange à Allah. Que son frère ou son compagnon lui dise : Qu'Allah te fasse miséricorde. Et quand celui-ci lui a dit : Qu'Allah te fasse miséricorde, qu'il dise : Qu'Allah vous guide et améliore votre état. » (Rapporté par al-Bukhārī.)"
-        }
+        { "speaker": "M", "ar": "يَا عَبْدَ الْهَادِي، إِذَا عَطَسْتَ فَاحْمَدِ اللَّهَ.", "fr": "ʿAbd al-Hādī, quand tu éternues, loue Allah.", "glosses": [
+          { "w": 1, "fr": "ʿAbd (al-Hādī)", "tags": "npr acc", "note": "après {ar|يَا}, un nom annexé est à l'accusatif : ici la fatha" },
+          { "w": 2, "fr": "al-Hādī", "tags": "npr gen", "note": "sa fin ({ar|ي}) ne montre pas le génitif" },
+          { "w": 3, "fr": "quand", "tags": "adv" },
+          { "w": 4, "fr": "tu éternues", "tags": "v passe 2 m sg", "note": "après {ar|إِذَا}, un passé qui se traduit par un présent" },
+          { "w": 5, "fr": "alors loue", "tags": "v imp 2 m sg", "note": "{ar|فَ} + {ar|اِحْمَدْ} : le sukūn devient une kasra pour se lier au mot suivant" }
+        ] },
+        { "speaker": "M", "ar": "قَالَ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: إِذَا عَطَسَ أَحَدُكُمْ فَلْيَقُلْ: الْحَمْدُ لِلَّهِ. وَلْيَقُلْ لَهُ أَخُوهُ أَوْ صَاحِبُهُ: يَرْحَمُكَ اللَّهُ. فَإِذَا قَالَ لَهُ: يَرْحَمُكَ اللَّهُ، فَلْيَقُلْ: يَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ. رَوَاهُ الْبُخَارِيُّ.", "fr": "Le Prophète (que la prière et la paix d'Allah soient sur lui) a dit : « Quand l'un de vous éternue, qu'il dise : Louange à Allah. Que son frère ou son compagnon lui dise : Qu'Allah te fasse miséricorde. Et quand celui-ci lui a dit : Qu'Allah te fasse miséricorde, qu'il dise : Qu'Allah vous guide et améliore votre état. » (Rapporté par al-Bukhārī.)", "glosses": [
+          { "w": 6, "fr": "quand", "tags": "adv" },
+          { "w": 7, "fr": "éternue", "tags": "v passe 3 m sg" },
+          { "w": 8, "fr": "l'un de vous", "tags": "n m nom" },
+          { "w": 9, "fr": "qu'il dise", "tags": "v present 3 m sg jus", "note": "{ar|فَ} lie la réponse + {ar|لْ} de l'ordre + {ar|يَقُلْ} (le {ar|و} tombe)" },
+          { "w": 12, "fr": "et que dise", "tags": "v present 3 m sg jus" },
+          { "w": 14, "fr": "son frère", "tags": "n m nom" },
+          { "w": 16, "fr": "son compagnon", "tags": "n m nom" },
+          { "w": 17, "fr": "qu'Il te fasse miséricorde", "tags": "v present 3 m sg nom", "note": "ici, un présent qui exprime une prière" },
+          { "w": 19, "fr": "et quand", "tags": "adv" },
+          { "w": 22, "fr": "qu'Il te fasse miséricorde", "tags": "v present 3 m sg nom" },
+          { "w": 24, "fr": "qu'il dise", "tags": "v present 3 m sg jus" },
+          { "w": 25, "fr": "qu'Il vous guide", "tags": "v present 3 m sg nom", "note": "présent de {ar|هَدَى} : ici, une prière ; le {ar|مْ} prend une damma pour se lier au mot suivant" },
+          { "w": 27, "fr": "et améliore", "tags": "v present 3 m sg nom" },
+          { "w": 28, "fr": "votre état", "tags": "n m acc", "note": "{ar|بَالٌ} « l'état, la situation »" },
+          { "w": 29, "fr": "l'a rapporté", "tags": "v passe 3 m sg" }
+        ] }
       ]
     },
     {
