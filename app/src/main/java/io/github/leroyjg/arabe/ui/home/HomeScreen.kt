@@ -214,8 +214,9 @@ fun LearnScreen(onOpenActivity: (String) -> Unit, onOpenBadges: () -> Unit) {
                             )
                         }
                     }
-                    // Bouton « Leçon suivante » : seulement quand la leçon à reprendre n'est pas à l'écran.
-                    AnimatedVisibility(
+                    // Bouton « Leçon suivante » : seulement quand la leçon à reprendre n'est pas à l'écran (appel qualifié :
+                    // dans une Column, la variante ColumnScope.AnimatedVisibility serait choisie et refusée ici).
+                    androidx.compose.animation.AnimatedVisibility(
                         visible = next != null && !tracker.visible && sheetId == null,
                         modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 18.dp, start = 24.dp, end = 24.dp),
                         enter = slideInVertically { it } + fadeIn(),
