@@ -26,8 +26,9 @@ de compte, pas de serveur, pas de collecte. Les seules données sont la progress
   être déplacée par celui qui la contrôle) ; le jeton de GitHub n'est pas laissé dans le dépôt cloné ; la clé
   déchiffrée est effacée à la fin, même si une étape échoue. Les demandes de fusion venues d'un autre dépôt n'ont
   accès à aucun secret (règle de GitHub) et ne publient rien.
-- **Clé Azure** (voix enregistrées) : jamais dans le dépôt ; c'est un secret réseau de l'environnement de travail,
-  ajouté par le proxy.
+- **Clé Google** (voix enregistrées, Cloud Text-to-Speech, restreinte à ce seul service) : jamais dans le dépôt ;
+  c'est un secret réseau de l'environnement de travail, ajouté par le proxy. (Les clés Azure, abandonnées le
+  16 décembre, sont à retirer de l'environnement.)
 
 ## Choix laissés tels quels
 

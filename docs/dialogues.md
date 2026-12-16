@@ -29,49 +29,44 @@ fixe les décisions et l'état ; il est à lire avant de toucher aux dialogues (
 | 3 | Enregistrer les 1 963 répliques avec Azure, en Opus (WebM) ; puis, si l’essai sur téléphone est bon, convertir les anciens MP3 (`--remplacer-mp3`) | répliques enregistrées (v0.1.875) ; conversion des MP3 à faire après l’essai |
 | 4 | Mots cliquables (code, format, outil qui propose les mots, contenu tome par tome, audio des mots seuls) ; retirer la traduction entière d’un chapitre du tome 2 et plus **seulement quand ses mots cliquables sont prêts** | code fait ; contenu en cours (§ 5) |
 
-## 3. Les voix (étape 2, 15 décembre)
+## 3. Les voix (étape 2, 15 et 16 décembre)
 
-**Essais écoutés par l'utilisateur** : les 32 voix arabes d'Azure (16 hommes, 16 femmes), une phrase test des fins de
-mots, trois réglages d'intonation.
+**Depuis le 16 décembre : les 30 voix arabes « Chirp 3 HD » de Google** (`ar-XA`, « arabe générique »), toutes
+écoutées et validées par l'utilisateur : arabe littéraire sans accent de pays, liaisons prononcées. 16 voix d'hommes
+`m1` à `m16` (`m1` = Charon, la voix principale de l'app : mots, professeur ; puis Achird, Algenib, Algieba, Alnilam,
+Enceladus, Fenrir, Iapetus, Orus, Puck, Rasalgethi, Sadachbia, Sadaltager, Schedar, Umbriel, Zubenelgenubi) et
+14 voix de femmes `f1` à `f14` (Achernar, Aoede, Autonoe, Callirrhoe, Despina, Erinome, Gacrux, Kore, Laomedeia, Leda,
+Pulcherrima, Sulafat, Vindemiatrix, Zephyr). Outil, budget et clé : `docs/comprehension-orale.md` § 5.
 
-- **Écartées** : les voix syriennes (`ar-SY-LaithNeural`, `ar-SY-AmanyNeural`, lisent mal l'arabe vocalisé :
-  `فُتِحَ` reconnu « سته »), et, sur l'avis de l'utilisateur après écoute des fins de mots, `ar-OM-AbdullahNeural`,
-  `ar-TN-HediNeural` et `ar-TN-ReemNeural`.
-- **Gardées** (`course.json`) : 13 voix d'hommes `m1` à `m13`, 8 voix de femmes `f1` à `f8` (une par « famille »).
-- **Familles** : plusieurs voix d'Azure ont exactement le même rythme et la même mélodie (mesurés : même durée au
-  centième, mélodie corrélée à 0,95 et plus) et ne diffèrent que par le timbre. Hommes : A {Hamed}, B {Hamdan,
-  Rami, Ismael}, C {Moaz, Bassel, Saleh, Taim}, D {Fahed, Jamal}, E {Ali}, F {Shakir}, G {Omar}. Femmes : Z
-  {Zariyah}, Fa {Fatima, Amina, Layla}, L {Laila, Iman, Maryam}, R {Rana, Sana}, N {Noura, Mouna}, S {Salma}, Ay
-  {Aysha}, Am {Amal} ; une seule voix par famille est gardée chez les femmes.
-- **Pause en fin de phrase** (`الْوَقْفُ`) : les voix ne prononcent pas la voyelle finale du dernier mot d'une phrase
-  (« mina l-bayt »). C'est la prononciation de l'arabe littéraire ; l'utilisateur a choisi de la garder (option 1)
-  et de l'expliquer une fois : astuce `medine-t1.l01.dialogue-1#pause`, avant le premier dialogue.
-- **Intonation des questions** : version « B » des essais, choisie par l'utilisateur pour toutes les questions
-  (`CONTOUR_QUESTION` dans `tools/generate_audio.py` : la hauteur monte d'environ 20 % sur les derniers 40 % de
-  chaque phrase terminée par « ؟ » ; une réplique de plusieurs phrases est découpée, seules les questions montent).
+- **Voyelle finale** : les voix la prononcent même en fin de phrase (« mina l-bayti »). Choix de l'utilisateur :
+  en apprentissage, on prononce toutes les voyelles ; l'astuce sur la pause (`الْوَقْفُ`) du premier dialogue est
+  retirée (16 décembre).
+- **Questions** : texte tel quel, avec le simple « ؟ » (essai « A », choix de l'utilisateur) ; plus de contour
+  d'intonation ajouté.
+- **Voix d'Azure (15 et 16 décembre, abandonnées)** : 32 voix écoutées, 13 + 8 gardées puis presque toutes retirées
+  par l'utilisateur (accents de pays : un « g » pour ج ; `هٰذَا` lu « hidha » ; pas de voyelle en fin de phrase) ;
+  Google les remplace toutes, mots compris.
 - **Distribution** : `tools/distribution_voix.py --ecrire` (relançable). Le genre d'un personnage est celui de sa voix.
   Les personnages fréquents ont une voix fixe (le professeur : `m1`, la voix principale de l'app ; Ḥāmid `m2`,
   ʿAlī `m3`, Aḥmad `m4`, Ibrāhīm `m5`, Muḥammad `m6`, le narrateur `m7`…), les autres une voix tirée de leur nom ;
-  dans chaque dialogue, une voix déjà prise ou d'une famille déjà présente est remplacée par la suivante.
-  Résultat : 0 dialogue avec deux personnages sur la même voix ; 5 dialogues (8 à 10 hommes) avec deux voix d'une
-  même famille, faute de familles. Les écoutes (`listening`) gardent leurs voix (déjà distinctes et enregistrées).
+  dans chaque dialogue, une voix déjà prise est remplacée par la suivante. Résultat : 0 dialogue avec deux
+  personnages sur la même voix (au plus 10 hommes dans un dialogue, pour 16 voix). Les écoutes (`listening`) gardent leurs voix (déjà distinctes et enregistrées).
 - **Validation** : deux personnages d'un même dialogue ou d'une même écoute sur la même voix = erreur
   (`distinctVoices` dans `Validator.kt`).
 
 ## 4. L'enregistrement (étape 3)
 
-- `Audio.recorded` inclut maintenant les répliques des dialogues (1 963 audios, 118 257 caractères, offre gratuite
-  d'Azure).
+- `Audio.recorded` inclut les répliques des dialogues (environ 2 000 audios, 119 000 caractères). Le 16 décembre,
+  tous les audios de l'app (10 846, environ 244 000 caractères) sont réenregistrés avec les voix Google.
 - **Format** : les nouveaux fichiers sont en Opus dans un conteneur WebM (24 kbit/s, mono ; environ 3,2 Ko par
   seconde de voix contre 6 Ko en MP3), écrits dans un vrai fichier (pas un flux) pour que le WebM ait sa durée et son
   index. Le nom du fichier (empreinte) ne change pas : seule l'extension. L'app essaie `.webm` puis `.mp3`
   (`Audio.variants`) ; la validation accepte l'un ou l'autre ; `--nettoyer` supprime un MP3 remplacé par un WebM.
   Le WebM n'est pas compressé dans l'APK (`androidResources.noCompress`).
-- **Contrôle par reconnaissance vocale des répliques** : commencé le 15 décembre, interrompu (quota gratuit de 5 h
-  de reconnaissance du mois épuisé) ; à refaire en janvier (`generate_audio.py --reconnaitre`, sur les `.webm`).
-  Écouter aussi le prénom `عَمْرُو` (le `و` final ne doit pas se prononcer) dans les répliques et les mots seuls.
-- **À faire après l'essai sur téléphone** : `generate_audio.py --remplacer-mp3` régénère les 3 948 anciens audios en
-  Opus (avec la nouvelle intonation des questions), puis `--nettoyer`.
+- **Contrôle par reconnaissance vocale** : l'outil d'Azure (`--reconnaitre`) est retiré avec Azure. À refaire, si
+  l'utilisateur le souhaite, avec la reconnaissance vocale de Google (Speech-to-Text ; la clé actuelle est restreinte
+  à Text-to-Speech). Écouter aussi le prénom `عَمْرُو` (le `و` final ne doit pas se prononcer).
+- Plus d'anciens MP3 : tout est réenregistré en Opus le 16 décembre (`--nettoyer` retire les fichiers Azure).
 
 ## 5. Les mots cliquables (étape 4)
 

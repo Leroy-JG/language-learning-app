@@ -106,7 +106,7 @@ class Validator(
             if (f.voices.isEmpty()) err("course", "aucune voix")
             for ((key, v) in f.voices) {
                 if (!CODE.matches(key)) err("course.voices", "clé de voix mal formée : $key")
-                if (v.provider !in setOf("azure", "edge")) err("course.voices.$key", "fournisseur inconnu : ${v.provider}")
+                if (v.provider !in setOf("google")) err("course.voices.$key", "fournisseur inconnu : ${v.provider}")
                 if (v.name.isBlank()) err("course.voices.$key", "nom de voix vide")
                 if (!RATE.matches(v.rate)) err("course.voices.$key", "vitesse mal formée : ${v.rate} (ex. -10%)")
             }

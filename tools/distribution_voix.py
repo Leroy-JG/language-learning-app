@@ -2,16 +2,15 @@
 """Distribue les voix des personnages des dialogues (décision de l'utilisateur, 15 décembre).
 
 Règle capitale : dans un même dialogue, deux personnages n'ont jamais la même voix (la validation le refuse).
-Ensuite, autant que possible :
-  - deux personnages d'un même dialogue n'ont pas deux voix d'une même « famille » (voix d'Azure qui ont le même
-    rythme et la même mélodie, mesurés le 15 décembre ; elles ne diffèrent que par le timbre) ;
-  - un personnage garde la même voix dans toute l'app (le professeur a toujours la voix principale, m1).
+Ensuite, autant que possible, un personnage garde la même voix dans toute l'app (le professeur a toujours la voix
+principale, m1).
 
-Les voix (`course.json`) : 13 voix d'hommes (m1 à m13) et 8 voix de femmes (f1 à f8), choisies après écoute par
-l'utilisateur ; écartées : les voix syriennes (lisent mal l'arabe vocalisé), omanaise et tunisiennes (fins de mots).
+Les voix (`course.json`, 16 décembre) : les 30 voix arabes « Chirp 3 HD » de Google (« arabe générique », toutes
+validées à l'écoute par l'utilisateur), 16 voix d'hommes (m1 à m16) et 14 voix de femmes (f1 à f14). Les voix
+d'Azure sont abandonnées (accents de pays, « hidha » pour هٰذَا, fins de phrase sans voyelle).
 Le genre d'un personnage est celui de sa voix actuelle (m ou f).
 
-Les écoutes (`listening`) ne sont pas touchées : leurs voix sont déjà distinctes et enregistrées.
+Les écoutes (`listening`) ne sont pas touchées : leurs voix sont déjà distinctes.
 
 Usage : python3 tools/distribution_voix.py [--ecrire]   (sans --ecrire : affiche seulement les changements)
 """
@@ -24,32 +23,10 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 CONTENU = RACINE / "app/src/main/assets/content/ar"
 
-# Clé de voix -> famille (même rythme et même mélodie chez Azure).
-HOMMES = {
-    "m1": "A",   # ar-SA-HamedNeural (voix principale de l'app)
-    "m2": "B",   # ar-AE-HamdanNeural
-    "m3": "C",   # ar-QA-MoazNeural
-    "m4": "E",   # ar-BH-AliNeural
-    "m5": "F",   # ar-EG-ShakirNeural
-    "m6": "D",   # ar-KW-FahedNeural
-    "m7": "G",   # ar-LY-OmarNeural
-    "m8": "B",   # ar-LB-RamiNeural
-    "m9": "C",   # ar-IQ-BasselNeural
-    "m10": "D",  # ar-MA-JamalNeural
-    "m11": "C",  # ar-YE-SalehNeural
-    "m12": "B",  # ar-DZ-IsmaelNeural
-    "m13": "C",  # ar-JO-TaimNeural
-}
-FEMMES = {
-    "f1": "Z",   # ar-SA-ZariyahNeural
-    "f2": "Fa",  # ar-AE-FatimaNeural
-    "f3": "L",   # ar-BH-LailaNeural
-    "f4": "R",   # ar-IQ-RanaNeural
-    "f5": "N",   # ar-KW-NouraNeural
-    "f6": "S",   # ar-EG-SalmaNeural
-    "f7": "Ay",  # ar-OM-AyshaNeural
-    "f8": "Am",  # ar-QA-AmalNeural
-}
+# Clé de voix -> famille. Chez Azure, plusieurs voix avaient le même rythme et la même mélodie ; les voix de Google
+# sont toutes différentes : chacune est sa propre famille.
+HOMMES = {f"m{i}": f"m{i}" for i in range(1, 17)}
+FEMMES = {f"f{i}": f"f{i}" for i in range(1, 15)}
 
 # Personnages qui reviennent souvent : une voix fixe (les autres : une voix tirée de leur nom).
 FIXES = {

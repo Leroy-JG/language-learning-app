@@ -16,7 +16,7 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
   (le validateur l'exige). Réviser › « ouvrir la leçon » reste direct.
 - **Badges et bloc de révision du jour : codés (15 décembre).** 178 badges, décisions et état dans `docs/badges.md`
   (§ 10 : ce qui est codé) ; bloc de révision du jour dans `docs/charge-revisions.md` ; maquettes dans `docs/maquettes/`.
-- **Dialogues (15 décembre, en cours) :** répliques enchaînées, traduction décochée, une voix Azure par personnage
+- **Dialogues (15 décembre, en cours) :** répliques enchaînées, traduction décochée, une voix par personnage (Google Chirp 3 HD depuis le 16 décembre)
   (jamais deux fois la même dans un dialogue), intonation des questions, audios en Opus ; à venir : mots cliquables
   et fin des traductions entières à partir du tome 2. Plan, décisions et état : `docs/dialogues.md`.
 - **Durée totale estimée des cours :** environ 207 h 36 (12 456 minutes, `TimeEstimate`, leçons et défis, hors
