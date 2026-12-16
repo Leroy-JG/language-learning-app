@@ -81,7 +81,7 @@ cas (`nom`, `acc`, `gen`, `inv`). L'app (`ui/activity/DialogueWords.kt`) soulign
 prononce seul (voix du personnage, audio enregistré : un mot seul garde sa fin, « kitābun ») et ouvre une bulle :
 sens, analyse abrégée (« v. passé · 3ᵉ p. m. sing. », « n. f. plur. · nom. »), note, légende des abréviations sur un
 bouton. **Code couleur** (demande de l'utilisateur, 16 décembre) : nom (`اِسْمٌ`) bleu, verbe (`فِعْلٌ`) orange,
-particule (`حَرْفٌ`) violet, sur le pointillé, le mot de la bulle et une pastille « Nom · اسم » ; la partie du discours
+particule (`حَرْفٌ`) violet, sur le mot touché, le mot de la bulle et une pastille « Nom · اسم » (le pointillé reste toujours gris, 16 décembre : sa couleur trahissait la nature du mot) ; la partie du discours
 vient de la nature en tête de l'analyse (`GlossTag.wordClass`) : pronom, démonstratif, relatif, adverbe et interrogatif
 (sauf `هَلْ`) sont des noms ; `expr` n'a pas de couleur (vert de l'app). `"translation": false` sur l'écran retire la case « Traduction » (mis par l'outil quand on écrit les mots).
 

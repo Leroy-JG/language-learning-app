@@ -26,6 +26,22 @@ class CourseProgress(private val course: Course, completed: Set<String>) {
     /** Prochaine leçon proposée : la première non terminée (null si tout est fini). */
     val next: Activity? = order.firstOrNull { it.id !in completed }
 
+    /**
+     * La leçon à reprendre : celle qui suit la leçon terminée la plus avancée du cours (les leçons sautées plus tôt
+     * restent ouvertes, mais on ne ramène pas l'élève en arrière ; demande de l'utilisateur, 16 décembre). Sans rien
+     * de terminé, la première leçon ; null si la leçon la plus avancée est la dernière du cours.
+     */
+    val resume: Activity? = order.getOrNull(order.indexOfLast { it.id in completed } + 1)
+
+    /** Comme [resume], mais dans [level] seulement (null : la dernière leçon du niveau est faite). */
+    fun resumeIn(level: Level): Activity? {
+        val activities = level.chapters.flatMap { it.activities }
+        return activities.getOrNull(activities.indexOfLast { it.id in completed } + 1)
+    }
+
+    /** La leçon terminée la plus avancée du cours (null si rien n'est fait). */
+    val furthest: Activity? = order.lastOrNull { it.id in completed }
+
     fun completedIn(chapter: Chapter): Int = chapter.activities.count { it.id in completed }
 
     fun completedIn(level: Level): Int = level.chapters.sumOf { completedIn(it) }

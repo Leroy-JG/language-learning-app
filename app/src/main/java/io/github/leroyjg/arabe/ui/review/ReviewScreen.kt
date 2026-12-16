@@ -84,6 +84,11 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.arabic.ArabicScript
+import io.github.leroyjg.arabe.arabic.Markup
+import io.github.leroyjg.arabe.engine.ActivityStats
+import io.github.leroyjg.arabe.ui.home.StatsDialog
+import io.github.leroyjg.arabe.ui.home.StreakChip
+import java.time.LocalDate
 import io.github.leroyjg.arabe.audio.Sound
 import io.github.leroyjg.arabe.content.Activity
 import io.github.leroyjg.arabe.content.Course
@@ -169,6 +174,10 @@ fun ReviewScreen(
             var tab by rememberSaveable { mutableIntStateOf(0) }
             var searching by rememberSaveable { mutableStateOf(false) }
             var query by rememberSaveable { mutableStateOf("") }
+            // La série des révisions (🔁) : elle était dans l'en-tête d'Apprendre, elle est ici depuis le 16 décembre.
+            val reviewEntries by container.progress.reviewEntries.collectAsStateWithLifecycle(initialValue = null)
+            val reviewStats = remember(reviewEntries) { reviewEntries?.let { ActivityStats(it, LocalDate.now()) } }
+            var showStats by rememberSaveable { mutableStateOf(false) }
             // Badges : « Curieux » (une recherche), « Mon premier favori » et « Coup de cœur » (les favoris).
             LaunchedEffect(query.isNotBlank()) {
                 if (query.isNotBlank() && !container.badges.store.counters().searched) container.badges.mark { it.copy(searched = true) }
@@ -185,22 +194,32 @@ fun ReviewScreen(
                         style = MaterialTheme.typography.headlineMedium,
                         modifier = Modifier.weight(1f),
                     )
-                    if (tab == 0) {
-                        IconButton(onClick = {
-                            searching = !searching
-                            if (!searching) query = ""
-                        }) {
-                            Icon(
-                                if (searching) Icons.Filled.Close else Icons.Filled.Search,
-                                contentDescription = stringResource(R.string.review_search),
-                                tint = MaterialTheme.colorScheme.primary,
-                            )
-                        }
+                    reviewStats?.let { stats ->
+                        StreakChip("🔁", stats, R.string.stats_chip_reviews, onClick = { showStats = true })
+                        Spacer(Modifier.width(4.dp))
+                    }
+                    IconButton(onClick = {
+                        searching = !searching
+                        if (!searching) query = ""
+                    }) {
+                        Icon(
+                            if (searching) Icons.Filled.Close else Icons.Filled.Search,
+                            contentDescription = stringResource(if (tab == 0) R.string.review_search else R.string.review_search_grammar),
+                            tint = MaterialTheme.colorScheme.primary,
+                        )
+                    }
+                }
+                // Changer d'onglet referme la recherche : un mot et une règle ne se cherchent pas pareil.
+                val selectTab = { t: Int ->
+                    if (t != tab) {
+                        tab = t
+                        searching = false
+                        query = ""
                     }
                 }
                 PrimaryTabRow(selectedTabIndex = tab, containerColor = MaterialTheme.colorScheme.background) {
-                    Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text(stringResource(R.string.review_vocabulary).uppercase(), fontWeight = FontWeight.Bold) })
-                    Tab(selected = tab == 1, onClick = { tab = 1 }, text = { Text(stringResource(R.string.review_grammar).uppercase(), fontWeight = FontWeight.Bold) })
+                    Tab(selected = tab == 0, onClick = { selectTab(0) }, text = { Text(stringResource(R.string.review_vocabulary).uppercase(), fontWeight = FontWeight.Bold) })
+                    Tab(selected = tab == 1, onClick = { selectTab(1) }, text = { Text(stringResource(R.string.review_grammar).uppercase(), fontWeight = FontWeight.Bold) })
                 }
                 Box(Modifier.weight(1f).fillMaxWidth()) {
                     if (tab == 0) {
@@ -227,12 +246,18 @@ fun ReviewScreen(
                             cards = planner.grammarCards(all),
                             today = today,
                             daily = grammarDaily,
+                            searching = searching,
+                            query = query,
+                            onQuery = { query = it },
                             onStart = onStartGrammar,
                             onOpenActivity = onOpenActivity,
                             onGoLearn = onGoLearn,
                         )
                     }
                 }
+            }
+            if (showStats && reviewStats != null) {
+                StatsDialog(lessons = null, reviews = reviewStats, study = null, onDismiss = { showStats = false })
             }
         }
     }
@@ -675,6 +700,9 @@ private fun GrammarTab(
     cards: List<ReviewCard>,
     today: Long,
     daily: DailyProgress,
+    searching: Boolean,
+    query: String,
+    onQuery: (String) -> Unit,
     onStart: (String?) -> Unit,
     onOpenActivity: (String) -> Unit,
     onGoLearn: () -> Unit,
@@ -692,6 +720,24 @@ private fun GrammarTab(
     // Un accordéon par cours : on ne déplie que celui qu'on veut réviser (par défaut, le cours en cours).
     val levels = course.levels.filter { l -> l.chapters.any { c -> topics.any { it.chapterId == c.id } } }
     var openLevel by rememberSaveable { mutableStateOf<String?>(levels.lastOrNull()?.id) }
+    // Recherche : dans le titre du point, les titres de ses astuces et le titre du chapitre (français ou arabe).
+    val searchTexts = remember(topics) {
+        topics.associate { topic ->
+            val text = (listOf(topic.file.title) + topicSummary(topic) + listOfNotNull(course.chapter(topic.chapterId)?.file?.title?.fr))
+                .joinToString(" ")
+            topic.id to Pair(normalize(Markup.plainText(text)), ArabicScript.lettersOnly(text))
+        }
+    }
+    val needle = normalize(query)
+    val arabicNeedle = ArabicScript.lettersOnly(query)
+    val found = if (searching && query.isNotBlank()) {
+        topics.filter { t ->
+            val (fr, ar) = searchTexts.getValue(t.id)
+            (needle.isNotEmpty() && fr.contains(needle)) || (arabicNeedle.isNotEmpty() && ar.contains(arabicNeedle))
+        }
+    } else {
+        null
+    }
 
     Box(Modifier.fillMaxSize()) {
         LazyColumn(
@@ -699,6 +745,47 @@ private fun GrammarTab(
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 104.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
+            if (searching) {
+                item(key = "search") {
+                    OutlinedTextField(
+                        value = query,
+                        onValueChange = onQuery,
+                        modifier = Modifier.fillMaxWidth(),
+                        singleLine = true,
+                        placeholder = { Text(stringResource(R.string.review_search_grammar_hint)) },
+                        leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
+                        shape = RoundedCornerShape(16.dp),
+                    )
+                }
+            }
+            if (found != null) {
+                if (found.isEmpty()) {
+                    item(key = "none") {
+                        Text(
+                            stringResource(R.string.review_search_none),
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(top = 12.dp, start = 4.dp),
+                        )
+                    }
+                }
+                items(found, key = { "r-" + it.id }) { topic ->
+                    val chapter = course.chapter(topic.chapterId)
+                    Column(Modifier.fillMaxWidth()) {
+                        if (chapter != null) {
+                            val levelTitle = Markup.plainText(course.levelOf(chapter).file.title)
+                            Text(
+                                levelTitle + " · " + (chapter.file.label ?: stringResource(R.string.chapter_label, chapter.file.number)),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(start = 4.dp, bottom = 4.dp),
+                            )
+                        }
+                        TopicRow(topic, byKey[topic.id]?.let { scheduler.mastery(it, today) }, onClick = { sheetTopic = topic.id })
+                    }
+                }
+                return@LazyColumn
+            }
             item(key = "banner") {
                 DailyBanner(
                     daily = daily,

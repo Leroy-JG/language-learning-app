@@ -41,4 +41,21 @@ class CourseProgressTest {
         assertEquals(all.size, course.levels.sumOf { done.completedIn(it) })
         assertTrue(course.levels.filter { it.chapters.isNotEmpty() }.all { done.fraction(it) == 1f })
     }
+
+    @Test
+    fun `on reprend après la leçon la plus avancée, pas à la première sautée`() {
+        val start = CourseProgress(course, emptySet())
+        assertEquals(all[0], start.resume)
+        assertEquals(all[0], start.resumeIn(level))
+        assertNull(start.furthest)
+        val p = CourseProgress(course, setOf(all[2].id))
+        assertEquals(all[0], p.next)
+        assertEquals(all[2], p.furthest)
+        assertEquals(all[3], p.resume)
+        val levelActivities = level.chapters.flatMap { it.activities }
+        val endOfLevel = CourseProgress(course, setOf(levelActivities.last().id))
+        assertNull(endOfLevel.resumeIn(level))
+        val doneAll = CourseProgress(course, all.map { it.id }.toSet())
+        assertNull(doneAll.resume)
+    }
 }

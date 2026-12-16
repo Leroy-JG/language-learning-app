@@ -9,6 +9,8 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -55,6 +57,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -69,6 +72,12 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -78,12 +87,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.leroyjg.arabe.R
+import io.github.leroyjg.arabe.arabic.Markup
 import io.github.leroyjg.arabe.content.Activity
 import io.github.leroyjg.arabe.content.ActivityType
 import io.github.leroyjg.arabe.content.Chapter
 import io.github.leroyjg.arabe.content.Course
-import io.github.leroyjg.arabe.content.Immersion
-import io.github.leroyjg.arabe.content.InstructionStyle
 import io.github.leroyjg.arabe.content.Level
 import io.github.leroyjg.arabe.content.isGraded
 import io.github.leroyjg.arabe.data.studyTotals
@@ -125,9 +133,7 @@ fun LearnScreen(onOpenActivity: (String) -> Unit, onOpenBadges: () -> Unit) {
             val progress = remember(course, done) { CourseProgress(course, done) }
             // Régularité : série de jours, objectif du jour (calculés à partir de l'historique daté).
             val lessonEntries by container.progress.lessonEntries.collectAsStateWithLifecycle(initialValue = null)
-            val reviewEntries by container.progress.reviewEntries.collectAsStateWithLifecycle(initialValue = null)
             val lessonStats = remember(lessonEntries) { lessonEntries?.let { ActivityStats(it, LocalDate.now()) } }
-            val reviewStats = remember(reviewEntries) { reviewEntries?.let { ActivityStats(it, LocalDate.now()) } }
             // Temps d'étude (compté en silence pendant les séances), montré dans « Ma régularité ».
             val studyDays by container.studyTime.days.collectAsStateWithLifecycle()
             val study = remember(studyDays) { studyTotals(studyDays) }
@@ -136,25 +142,31 @@ fun LearnScreen(onOpenActivity: (String) -> Unit, onOpenBadges: () -> Unit) {
             var sheetId by rememberSaveable { mutableStateOf<String?>(null) }
             // Le tome choisi à la main est retenu d'un lancement de l'app à l'autre.
             var chosenLevel by rememberSaveable { mutableStateOf(container.settings.current.chosenLevel) }
+            // Sans choix à la main : le cours de la leçon à reprendre (celle qui suit la plus avancée des leçons faites).
             val level = course.levels.firstOrNull { it.id == chosenLevel }
-                ?: levelOf(course, progress.next)
+                ?: levelOf(course, progress.resume ?: progress.furthest)
                 ?: course.levels.first()
-            val next = progress.next?.takeIf { it.chapterId in level.chapters.map { c -> c.id } }
-            val nextChapter = next?.chapterId ?: level.chapters.firstOrNull()?.id
+            // La leçon à reprendre dans ce tome : celle qui suit la plus avancée des leçons faites (les leçons sautées
+            // restent ouvertes, mais on ne ramène pas en arrière) ; null quand la dernière leçon du tome est faite.
+            val next = progress.resumeIn(level)
+            val nextChapter = next?.chapterId
 
-            // Chapitres ouverts (ids séparés par des virgules, pour survivre à la rotation) ;
-            // au départ, celui de la prochaine leçon.
-            var openIds by rememberSaveable(level.id) { mutableStateOf(nextChapter.orEmpty()) }
-            val open = openIds.split(',').filter { it.isNotEmpty() }.toSet()
+            // Une seule carte ouverte à la fois ; au départ, celle de la leçon à reprendre.
+            var openId by rememberSaveable(level.id) { mutableStateOf(nextChapter) }
             val listState = rememberLazyListState()
             var scrolledFor by rememberSaveable { mutableStateOf<String?>(null) }
             LaunchedEffect(level.id) {
                 if (scrolledFor != level.id) {
                     scrolledFor = level.id
                     val index = level.chapters.indexOfFirst { it.id == nextChapter }
-                    if (index > 0) listState.scrollToItem(index)
+                    // Leçon à reprendre en tête d'un chapitre : le chapitre terminé juste avant reste visible en haut,
+                    // la carte ouverte juste dessous ; sinon, la carte ouverte en haut.
+                    val startsChapter = index > 0 && level.chapters[index].activities.firstOrNull() == next
+                    val top = if (startsChapter) index - 1 else index
+                    if (top > 0) listState.scrollToItem(top)
                 }
             }
+            val tracker = remember { NextTracker() }
 
             Column(Modifier.fillMaxSize()) {
                 // Le tome est validé quand son examen final est réussi.
@@ -168,7 +180,6 @@ fun LearnScreen(onOpenActivity: (String) -> Unit, onOpenBadges: () -> Unit) {
                     fractionOf = { progress.fraction(it) },
                     validated = validated,
                     lessonStats = lessonStats,
-                    reviewStats = reviewStats,
                     onOpenStats = { showStats = true },
                     onBadges = onOpenBadges,
                     onChoose = { id ->
@@ -176,26 +187,41 @@ fun LearnScreen(onOpenActivity: (String) -> Unit, onOpenBadges: () -> Unit) {
                         container.settings.update { s -> s.copy(chosenLevel = id) }
                     },
                 )
-                LazyColumn(
-                    state = listState,
-                    modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 28.dp),
-                    verticalArrangement = Arrangement.spacedBy(14.dp),
-                ) {
-                    if (level.chapters.isEmpty()) {
-                        item(key = "bientot") { LevelSoon() }
+                Box(Modifier.fillMaxSize()) {
+                    val bottomZone = with(LocalDensity.current) { 96.dp.toPx() }
+                    LazyColumn(
+                        state = listState,
+                        modifier = Modifier.fillMaxSize().onGloballyPositioned { coordinates ->
+                            val bounds = coordinates.boundsInWindow()
+                            tracker.viewportTop = bounds.top
+                            tracker.viewportBottom = bounds.bottom - bottomZone
+                        },
+                        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 104.dp),
+                        verticalArrangement = Arrangement.spacedBy(14.dp),
+                    ) {
+                        if (level.chapters.isEmpty()) {
+                            item(key = "bientot") { LevelSoon() }
+                        }
+                        items(level.chapters, key = { it.id }) { chapter ->
+                            ChapterCard(
+                                chapter = chapter,
+                                progress = progress,
+                                next = next,
+                                tracker = tracker,
+                                expanded = chapter.id == openId,
+                                onToggle = { openId = if (chapter.id == openId) null else chapter.id },
+                                onOpenActivity = { sheetId = it },
+                            )
+                        }
                     }
-                    items(level.chapters, key = { it.id }) { chapter ->
-                        ChapterCard(
-                            chapter = chapter,
-                            progress = progress,
-                            next = next,
-                            expanded = chapter.id in open,
-                            onToggle = {
-                                openIds = (if (chapter.id in open) open - chapter.id else open + chapter.id).joinToString(",")
-                            },
-                            onOpenActivity = { sheetId = it },
-                        )
+                    // Bouton « Leçon suivante » : seulement quand la leçon à reprendre n'est pas à l'écran.
+                    AnimatedVisibility(
+                        visible = next != null && !tracker.visible && sheetId == null,
+                        modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 18.dp, start = 24.dp, end = 24.dp),
+                        enter = slideInVertically { it } + fadeIn(),
+                        exit = slideOutVertically { it } + fadeOut(),
+                    ) {
+                        next?.let { NextLessonButton(it, onClick = { sheetId = it.id }) }
                     }
                 }
             }
@@ -213,11 +239,119 @@ fun LearnScreen(onOpenActivity: (String) -> Unit, onOpenBadges: () -> Unit) {
                     onDismiss = { sheetId = null },
                 )
             }
-            if (showStats && lessonStats != null && reviewStats != null) {
-                StatsDialog(lessonStats, reviewStats, study, onDismiss = { showStats = false })
+            if (showStats && lessonStats != null) {
+                StatsDialog(lessons = lessonStats, reviews = null, study = study, onDismiss = { showStats = false })
             }
         }
     }
+}
+
+// ---------------------------------------------------------------- bouton « Leçon suivante »
+
+/**
+ * Dit si la leçon à reprendre est à l'écran : sa ligne rapporte sa position à chaque mise en page (défilement
+ * compris) ; le bouton flottant ne s'affiche que quand elle n'est pas visible (carte fermée, liste défilée ailleurs).
+ */
+private class NextTracker {
+    var viewportTop = 0f
+    var viewportBottom = Float.MAX_VALUE
+    private var owner: Any? = null
+    var visible by mutableStateOf(false)
+        private set
+
+    fun report(token: Any, coordinates: LayoutCoordinates) {
+        owner = token
+        val bounds = coordinates.boundsInWindow()
+        val center = (bounds.top + bounds.bottom) / 2
+        // Une écriture de la même valeur ne recompose rien : on peut l'appeler à chaque image du défilement.
+        visible = coordinates.isAttached && bounds.height > 0f && center > viewportTop && center < viewportBottom
+    }
+
+    fun forget(token: Any) {
+        if (owner === token) {
+            owner = null
+            visible = false
+        }
+    }
+}
+
+/** Suit la position de la ligne de la leçon à reprendre (et l'oublie quand la ligne disparaît). */
+@Composable
+private fun Modifier.trackedBy(tracker: NextTracker): Modifier {
+    val token = remember { Any() }
+    DisposableEffect(tracker, token) { onDispose { tracker.forget(token) } }
+    return this.onGloballyPositioned { tracker.report(token, it) }
+}
+
+/** Bouton flottant : il ouvre directement la fenêtre de présentation de la leçon à reprendre. */
+@Composable
+private fun NextLessonButton(activity: Activity, onClick: () -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(50),
+        color = scheme.primary,
+        contentColor = scheme.onPrimary,
+        shadowElevation = 8.dp,
+        modifier = Modifier.widthIn(max = 380.dp),
+    ) {
+        Row(
+            Modifier.padding(start = 8.dp, end = 22.dp, top = 8.dp, bottom = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(Modifier.size(42.dp).background(scheme.secondary, CircleShape), contentAlignment = Alignment.Center) {
+                Icon(Icons.Filled.PlayArrow, contentDescription = null, tint = scheme.onSecondary, modifier = Modifier.size(26.dp))
+            }
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f, fill = false)) {
+                Text(
+                    stringResource(R.string.next_lesson_button),
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                    maxLines = 1,
+                )
+                RichText(
+                    activity.file.title,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = scheme.onPrimary.copy(alpha = 0.88f),
+                    maxLines = 1,
+                )
+            }
+        }
+    }
+}
+
+/**
+ * La coche de Loura : un V épais aux bouts arrondis, le trait court doré (comme le bec du lām du logo) et le trait
+ * long vert, sur une pastille vert pâle.
+ */
+@Composable
+private fun LouraCheck(modifier: Modifier = Modifier, contentDescription: String? = null) {
+    val green = MaterialTheme.colorScheme.primary
+    val gold = MaterialTheme.colorScheme.secondary
+    Canvas(modifier.then(if (contentDescription != null) Modifier.semantics { this.contentDescription = contentDescription } else Modifier)) {
+        val w = size.minDimension
+        drawCircle(green.copy(alpha = 0.14f), radius = w / 2)
+        val stroke = w * 0.15f
+        val elbow = Offset(w * 0.43f, w * 0.70f)
+        drawLine(green, elbow, Offset(w * 0.78f, w * 0.30f), strokeWidth = stroke, cap = StrokeCap.Round)
+        drawLine(gold, Offset(w * 0.24f, w * 0.50f), elbow, strokeWidth = stroke, cap = StrokeCap.Round)
+    }
+}
+
+/** Longueur de « Tome de Médine 1 » : le nom du cours en tête d'Apprendre ne dépasse pas cette longueur. */
+private const val LEVEL_TITLE_MAX = 16
+
+/**
+ * Nom court du cours pour l'en-tête : tel quel s'il tient ; sinon sans sa partie arabe (« Al-Ajroumiya »,
+ * « Morphologie 1 »), puis coupé avec des points de suspension.
+ */
+private fun shortLevelTitle(title: String): String {
+    val segments = Markup.parse(title).segments
+    var plain = segments.joinToString("") { it.text }.trim()
+    if (plain.length > LEVEL_TITLE_MAX && segments.any { it.arabic }) {
+        plain = segments.filter { !it.arabic }.joinToString("") { it.text }.trim().trimStart('•').trim()
+    }
+    return if (plain.length > LEVEL_TITLE_MAX) plain.take(LEVEL_TITLE_MAX).trimEnd() + "\u2026" else plain
 }
 
 // ---------------------------------------------------------------- fenêtre de présentation d'une leçon
@@ -323,7 +457,6 @@ private fun LevelHeader(
     fractionOf: (Level) -> Float,
     validated: Boolean,
     lessonStats: ActivityStats?,
-    reviewStats: ActivityStats?,
     onOpenStats: () -> Unit,
     onBadges: () -> Unit,
     onChoose: (String) -> Unit,
@@ -349,7 +482,11 @@ private fun LevelHeader(
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     CourseBadge(level.id)
-                    RichText(level.file.title, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
+                    Text(
+                        shortLevelTitle(level.file.title),
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                        maxLines = 1,
+                    )
                     Icon(
                         Icons.Filled.KeyboardArrowDown,
                         contentDescription = stringResource(R.string.level_choose),
@@ -393,9 +530,9 @@ private fun LevelHeader(
                 }
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
-                if (lessonStats != null && reviewStats != null) {
+                if (lessonStats != null) {
                     Spacer(Modifier.width(8.dp))
-                    StreakChip(lessonStats, reviewStats, onClick = onOpenStats)
+                    StreakChip("🔥", lessonStats, R.string.stats_chip_lessons, onClick = onOpenStats)
                 }
                 // Mes badges (« Signaler un problème » reste dans chaque séance et dans Paramètres).
                 BadgesButton(onClick = onBadges)
@@ -496,6 +633,7 @@ private fun ChapterCard(
     chapter: Chapter,
     progress: CourseProgress,
     next: Activity?,
+    tracker: NextTracker,
     expanded: Boolean,
     onToggle: () -> Unit,
     onOpenActivity: (String) -> Unit,
@@ -526,10 +664,17 @@ private fun ChapterCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(Modifier.weight(1f)) {
-                    Text(
-                        (chapter.file.label ?: stringResource(R.string.chapter_label, chapter.file.number)),
-                        style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
-                    )
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        // Chapitre terminé : la coche de Loura (trait court doré, trait long vert) devant son nom.
+                        if (chapterDone) {
+                            LouraCheck(Modifier.size(30.dp), contentDescription = stringResource(R.string.chapter_done))
+                            Spacer(Modifier.width(10.dp))
+                        }
+                        Text(
+                            (chapter.file.label ?: stringResource(R.string.chapter_label, chapter.file.number)),
+                            style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
+                        )
+                    }
                     Text(
                         if (graded) {
                             stringResource(if (chapterDone) R.string.exam_or_quiz_passed else R.string.test_to_pass)
@@ -538,11 +683,6 @@ private fun ChapterCard(
                         },
                         style = MaterialTheme.typography.titleMedium,
                         color = if (chapterDone) AppTheme.colors.correct else scheme.onSurfaceVariant,
-                    )
-                    Text(
-                        durationText(TimeEstimate.minutes(chapter)),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = scheme.onSurfaceVariant,
                     )
                     Spacer(Modifier.height(8.dp))
                     RichText(chapter.file.title.fr, style = MaterialTheme.typography.bodyLarge)
@@ -554,7 +694,7 @@ private fun ChapterCard(
                     )
                 }
                 Spacer(Modifier.width(12.dp))
-                ChapterRing(fraction = progress.fraction(chapter), done = chapterDone, expanded = expanded)
+                ChapterRing(fraction = progress.fraction(chapter), expanded = expanded)
             }
             AnimatedVisibility(
                 visible = expanded,
@@ -563,7 +703,7 @@ private fun ChapterCard(
             ) {
                 Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 18.dp)) {
                     HorizontalDivider(color = scheme.outlineVariant, modifier = Modifier.padding(bottom = 12.dp))
-                    ChapterPath(chapter, progress, next, onOpenActivity)
+                    ChapterPath(chapter, progress, next, tracker, onOpenActivity)
                 }
             }
         }
@@ -601,7 +741,7 @@ private fun LevelRing(fraction: Float) {
 
 /** Anneau d'avancement du chapitre, avec la flèche de l'accordéon au centre. */
 @Composable
-private fun ChapterRing(fraction: Float, done: Boolean, expanded: Boolean) {
+private fun ChapterRing(fraction: Float, expanded: Boolean) {
     val scheme = MaterialTheme.colorScheme
     val animated by animateFloatAsState(fraction, spring(stiffness = 120f), label = "chapitre")
     val rotation by animateFloatAsState(if (expanded) 180f else 0f, spring(stiffness = 400f), label = "flèche")
@@ -617,61 +757,30 @@ private fun ChapterRing(fraction: Float, done: Boolean, expanded: Boolean) {
                 drawArc(fill, -90f, 360f * animated, useCenter = false, topLeft = inset, size = arcSize, style = Stroke(w, cap = StrokeCap.Round))
             }
         }
-        if (done) {
-            Box(Modifier.size(38.dp).background(fill, CircleShape), contentAlignment = Alignment.Center) {
-                Icon(Icons.Filled.Check, contentDescription = stringResource(R.string.chapter_done), tint = scheme.onPrimary, modifier = Modifier.size(22.dp))
-            }
-        } else {
-            Icon(
-                Icons.Filled.KeyboardArrowDown,
-                contentDescription = stringResource(if (expanded) R.string.chapter_collapse else R.string.chapter_expand),
-                modifier = Modifier.size(30.dp).rotate(rotation),
-                tint = scheme.onSurface,
-            )
-        }
+        Icon(
+            Icons.Filled.KeyboardArrowDown,
+            contentDescription = stringResource(if (expanded) R.string.chapter_collapse else R.string.chapter_expand),
+            modifier = Modifier.size(30.dp).rotate(rotation),
+            tint = scheme.onSurface,
+        )
     }
 }
 
-/** Fil des leçons d'un chapitre, partie par partie, puis le bilan. */
+/**
+ * Fil des leçons d'un chapitre, puis le bilan. Les titres des parties ne s'affichent plus (demande de l'utilisateur,
+ * 16 décembre : ils n'aidaient pas) ; ils restent dans le contenu pour l'ordre et pour Réviser.
+ */
 @Composable
-private fun ChapterPath(chapter: Chapter, progress: CourseProgress, next: Activity?, onOpenActivity: (String) -> Unit) {
-    val settings by LocalAppContainer.current.settings.state.collectAsStateWithLifecycle()
-    val titleStyle = Immersion.styleFor(chapter.file.immersion, settings.instructionSetting)
+private fun ChapterPath(chapter: Chapter, progress: CourseProgress, next: Activity?, tracker: NextTracker, onOpenActivity: (String) -> Unit) {
     val lessons = chapter.activities.filter { it.file.type != ActivityType.QUIZ }
     val quizzes = chapter.activities.filter { it.file.type == ActivityType.QUIZ }
-    var previousSection = -1
     lessons.forEachIndexed { i, activity ->
-        if (activity.sectionIndex != previousSection) {
-            previousSection = activity.sectionIndex
-            chapter.file.sections.getOrNull(activity.sectionIndex)?.let { section ->
-                Column(Modifier.fillMaxWidth().padding(top = if (i == 0) 0.dp else 6.dp, bottom = 8.dp)) {
-                    // Immersion : le titre arabe de la partie au-dessus du titre français.
-                    section.titleAr?.let { titleAr ->
-                        if (titleStyle != InstructionStyle.FRENCH) {
-                            ArabicText(
-                                titleAr,
-                                size = 20.sp,
-                                textAlign = TextAlign.Start,
-                                color = MaterialTheme.colorScheme.primary,
-                                keepHarakat = true,
-                                modifier = Modifier.fillMaxWidth(),
-                            )
-                        }
-                    }
-                    RichText(
-                        section.title,
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
-        }
-        val nextInSection = lessons.getOrNull(i + 1)?.sectionIndex == activity.sectionIndex
         LessonRow(
             activity = activity,
             completed = progress.isCompleted(activity),
             isNext = next == activity,
-            connectorBelow = nextInSection,
+            connectorBelow = i < lessons.lastIndex,
+            modifier = if (next == activity) Modifier.trackedBy(tracker) else Modifier,
             onClick = { onOpenActivity(activity.id) },
         )
     }
@@ -681,6 +790,7 @@ private fun ChapterPath(chapter: Chapter, progress: CourseProgress, next: Activi
             done = progress.isCompleted(quiz),
             isNext = next == quiz,
             minutes = TimeEstimate.minutes(quiz),
+            modifier = if (next == quiz) Modifier.trackedBy(tracker) else Modifier,
             onClick = { onOpenActivity(quiz.id) },
         )
     }
@@ -690,9 +800,16 @@ private val NodeSize = 74.dp
 private val ImageSize = 60.dp
 
 @Composable
-private fun LessonRow(activity: Activity, completed: Boolean, isNext: Boolean, connectorBelow: Boolean, onClick: () -> Unit) {
+private fun LessonRow(
+    activity: Activity,
+    completed: Boolean,
+    isNext: Boolean,
+    connectorBelow: Boolean,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+) {
     val green = MaterialTheme.colorScheme.primary
-    Column(Modifier.fillMaxWidth()) {
+    Column(modifier.fillMaxWidth()) {
         Row(
             Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).clickable(onClick = onClick).padding(vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -795,11 +912,11 @@ private fun NextPill() {
 
 /** Bilan du chapitre : le quiz final. */
 @Composable
-private fun CheckpointCard(done: Boolean, isNext: Boolean, minutes: Int, onClick: () -> Unit) {
+private fun CheckpointCard(done: Boolean, isNext: Boolean, minutes: Int, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val colors = AppTheme.colors
     val scheme = MaterialTheme.colorScheme
     Row(
-        Modifier.fillMaxWidth()
+        modifier.fillMaxWidth()
             .clip(RoundedCornerShape(22.dp))
             .background(if (done) colors.correctContainer else colors.remarkContainer)
             .then(if (isNext) Modifier.border(2.dp, scheme.secondary, RoundedCornerShape(22.dp)) else Modifier)

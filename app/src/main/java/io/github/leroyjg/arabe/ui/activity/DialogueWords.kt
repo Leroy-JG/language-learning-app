@@ -60,8 +60,9 @@ import io.github.leroyjg.arabe.ui.text.RichText
 
 /**
  * Le texte arabe d'une réplique. Ses mots cliquables (docs/dialogues.md § 5) sont soulignés en pointillé : on les
- * touche, ils sont prononcés seuls (voix [voiceKey] du personnage) et une bulle donne leur sens et leur analyse. La
- * couleur du pointillé dit déjà si c'est un nom, un verbe ou une particule (comme la bulle).
+ * touche, ils sont prononcés seuls (voix [voiceKey] du personnage) et une bulle donne leur sens et leur analyse. Le
+ * pointillé est toujours gris (demande de l'utilisateur, 16 décembre : sa couleur aurait trahi la nature du mot) ;
+ * la couleur nom / verbe / particule n'apparaît qu'une fois le mot touché, sur le mot et dans la bulle.
  */
 @Composable
 internal fun DialogueLineText(line: DialogueLine, voiceKey: String?, playback: Playback) {
@@ -94,7 +95,7 @@ internal fun DialogueLineText(line: DialogueLine, voiceKey: String?, playback: P
                             size = 26.sp,
                             color = if (open == i) accent else Color.Unspecified,
                             modifier = Modifier
-                                .dottedUnderline(accent)
+                                .dottedUnderline(MaterialTheme.colorScheme.outline)
                                 .clickable {
                                     open = i
                                     playback.play(Sound.OfText(spoken, voiceKey))
