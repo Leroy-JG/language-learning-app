@@ -11,18 +11,22 @@
       "intro": "Ḥāmid demande à Muḥammad s'il est allé au Koweït.",
       "speakers": { "A": { "name": "Ḥāmid", "voice": "m2" }, "B": { "name": "Muḥammad", "voice": "m6" } },
       "lines": [
-        {
-          "speaker": "A",
-          "ar": "أَذَهَبْتَ إِلَى الْكُوَيْتِ يَا مُحَمَّدُ؟",
-          "fr": "Es-tu allé au Koweït, Muḥammad ?"
-        },
-        { "speaker": "B", "ar": "نَعَمْ. ذَهَبْتُ.", "fr": "Oui. J'y suis allé." },
-        { "speaker": "A", "ar": "وَزَمِيلُكَ، أَيْنَ أَبُوهُ؟", "fr": "Et ton camarade, où est son père ?" },
-        {
-          "speaker": "B",
-          "ar": "أَبُوهُ فِي الْيَابَانِ. هُوَ تَاجِرٌ كَبِيرٌ.",
-          "fr": "Son père est au Japon. C'est un grand commerçant."
-        }
+        { "speaker": "A", "ar": "أَذَهَبْتَ إِلَى الْكُوَيْتِ يَا مُحَمَّدُ؟", "fr": "Es-tu allé au Koweït, Muḥammad ?", "glosses": [
+          { "w": 0, "fr": "es-tu allé", "tags": "v passe 2 m sg", "note": "{ar|أَ} (la question) + {ar|ذَهَبْتَ} « tu es allé » : {ar|تَ} « tu »" },
+          { "w": 3, "fr": "ô (pour appeler)", "tags": "part" },
+          { "w": 4, "fr": "Muḥammad", "tags": "npr", "note": "appelé après {ar|يَا} : la damma, sans tanwin" }
+        ] },
+        { "speaker": "B", "ar": "نَعَمْ. ذَهَبْتُ.", "fr": "Oui. J'y suis allé.", "glosses": [
+          { "w": 1, "fr": "je suis allé", "tags": "v passe 1 sg", "note": "{ar|ذَهَبْتُ} : {ar|تُ} « je »" }
+        ] },
+        { "speaker": "A", "ar": "وَزَمِيلُكَ، أَيْنَ أَبُوهُ؟", "fr": "Et ton camarade, où est son père ?", "glosses": [
+          { "w": 0, "fr": "et ton camarade", "tags": "n m nom", "note": "{ar|وَ} « et » + {ar|زَمِيلُ} + {ar|كَ} « ton »" },
+          { "w": 2, "fr": "son père", "tags": "n m nom", "note": "{ar|أَبٌ} avec le pronom collé {ar|هُ} : au nominatif, il prend un {ar|و}" }
+        ] },
+        { "speaker": "B", "ar": "أَبُوهُ فِي الْيَابَانِ. هُوَ تَاجِرٌ كَبِيرٌ.", "fr": "Son père est au Japon. C'est un grand commerçant.", "glosses": [
+          { "w": 0, "fr": "son père", "tags": "n m nom", "note": "{ar|أَبٌ} avec le pronom collé {ar|هُ} : au nominatif, il prend un {ar|و}" },
+          { "w": 5, "fr": "grand", "tags": "adj m nom" }
+        ] }
       ]
     },
     {
@@ -32,24 +36,45 @@
       "intro": "Muḥammad parle de sa famille.",
       "speakers": { "A": { "name": "Ḥāmid", "voice": "m2" }, "B": { "name": "Muḥammad", "voice": "m6" } },
       "lines": [
-        { "speaker": "A", "ar": "أَلَكَ أَخٌ يَا مُحَمَّدُ؟", "fr": "As-tu un frère, Muḥammad ?" },
-        {
-          "speaker": "B",
-          "ar": "نَعَمْ. لِي أَخٌ وَاحِدٌ، اسْمُهُ أُسَامَةُ، وَهُوَ مَعِي هُنَا فِي الْمَدِينَةِ الْمُنَوَّرَةِ.",
-          "fr": "Oui. J'ai un seul frère, son nom est Usāma, et il est avec moi ici, à Médine."
-        },
-        {
-          "speaker": "B",
-          "ar": "وَلِي أُخْتٌ وَاحِدَةٌ، اسْمُهَا زَيْنَبُ، وَهِيَ فِي الْعِرَاقِ مَعَ زَوْجِهَا. زَوْجُهَا مُهَنْدِسٌ.",
-          "fr": "Et j'ai une seule sœur, son nom est Zaynab, et elle est en Irak avec son mari. Son mari est ingénieur."
-        },
-        { "speaker": "A", "ar": "أَعِنْدَكَ سَيَّارَةٌ يَا أَخِي؟", "fr": "As-tu une voiture, mon frère ?" },
-        {
-          "speaker": "B",
-          "ar": "لَا. مَا عِنْدِي سَيَّارَةٌ. عِنْدِي دَرَّاجَةٌ.",
-          "fr": "Non. Je n'ai pas de voiture. J'ai un vélo."
-        },
-        { "speaker": "B", "ar": "حَمْزَةُ، عِنْدَهُ سَيَّارَةٌ.", "fr": "Ḥamza, lui, a une voiture." }
+        { "speaker": "A", "ar": "أَلَكَ أَخٌ يَا مُحَمَّدُ؟", "fr": "As-tu un frère, Muḥammad ?", "glosses": [
+          { "w": 0, "fr": "as-tu", "tags": "prep", "note": "{ar|أَ} (la question) + {ar|لِ} « à » + {ar|كَ} « toi » : devant ce pronom, {ar|لِ} devient {ar|لَ}" },
+          { "w": 1, "fr": "un frère", "tags": "n m nom", "note": "ce qu'on a vient après {ar|لِ} + le pronom" },
+          { "w": 2, "fr": "ô (pour appeler)", "tags": "part" },
+          { "w": 3, "fr": "Muḥammad", "tags": "npr", "note": "appelé après {ar|يَا} : la damma, sans tanwin" }
+        ] },
+        { "speaker": "B", "ar": "نَعَمْ. لِي أَخٌ وَاحِدٌ، اسْمُهُ أُسَامَةُ، وَهُوَ مَعِي هُنَا فِي الْمَدِينَةِ الْمُنَوَّرَةِ.", "fr": "Oui. J'ai un seul frère, son nom est Usāma, et il est avec moi ici, à Médine.", "glosses": [
+          { "w": 1, "fr": "j'ai", "tags": "prep", "note": "{ar|لِ} « à » + {ar|ي} « moi » : « à moi (il y a) »" },
+          { "w": 2, "fr": "un frère", "tags": "n m nom" },
+          { "w": 3, "fr": "un seul", "tags": "adj m nom", "note": "adjectif de {ar|أَخٌ}" },
+          { "w": 4, "fr": "son nom", "tags": "n m nom" },
+          { "w": 5, "fr": "Usāma", "tags": "npr nom", "note": "nom propre terminé par {ar|ة} : pas de tanwin" },
+          { "w": 7, "fr": "avec moi", "tags": "adv", "note": "{ar|مَعَ} + {ar|ي} « moi »" },
+          { "w": 10, "fr": "Médine", "tags": "npr gen" },
+          { "w": 11, "fr": "l'Illuminée", "tags": "adj f gen", "note": "{ar|الْمَدِينَةُ الْمُنَوَّرَةُ} : « Médine l'Illuminée »" }
+        ] },
+        { "speaker": "B", "ar": "وَلِي أُخْتٌ وَاحِدَةٌ، اسْمُهَا زَيْنَبُ، وَهِيَ فِي الْعِرَاقِ مَعَ زَوْجِهَا. زَوْجُهَا مُهَنْدِسٌ.", "fr": "Et j'ai une seule sœur, son nom est Zaynab, et elle est en Irak avec son mari. Son mari est ingénieur.", "glosses": [
+          { "w": 0, "fr": "et j'ai", "tags": "prep", "note": "{ar|وَ} « et » + {ar|لِي}" },
+          { "w": 1, "fr": "une sœur", "tags": "n f nom" },
+          { "w": 2, "fr": "une seule", "tags": "adj f nom", "note": "féminin de {ar|وَاحِدٌ}" },
+          { "w": 3, "fr": "son nom", "tags": "n m nom", "note": "{ar|اِسْمٌ} + {ar|هَا} « son » (à elle)" },
+          { "w": 4, "fr": "Zaynab", "tags": "npr nom", "note": "nom propre féminin de plus de trois lettres : pas de tanwin" },
+          { "w": 7, "fr": "l'Irak", "tags": "npr gen" },
+          { "w": 9, "fr": "son mari", "tags": "n m gen", "note": "{ar|زَوْجٌ} + {ar|هَا} « son » (à elle), au génitif après {ar|مَعَ}" },
+          { "w": 10, "fr": "son mari", "tags": "n m nom" }
+        ] },
+        { "speaker": "A", "ar": "أَعِنْدَكَ سَيَّارَةٌ يَا أَخِي؟", "fr": "As-tu une voiture, mon frère ?", "glosses": [
+          { "w": 0, "fr": "as-tu", "tags": "adv", "note": "{ar|أَ} (la question) + {ar|عِنْدَ} « chez » + {ar|كَ} « toi » : « est-ce que chez toi (il y a)… »" },
+          { "w": 2, "fr": "ô (pour appeler)", "tags": "part" },
+          { "w": 3, "fr": "mon frère", "tags": "n m", "note": "appelé après {ar|يَا}, annexé à {ar|ي} « mon »" }
+        ] },
+        { "speaker": "B", "ar": "لَا. مَا عِنْدِي سَيَّارَةٌ. عِنْدِي دَرَّاجَةٌ.", "fr": "Non. Je n'ai pas de voiture. J'ai un vélo.", "glosses": [
+          { "w": 1, "fr": "ne… pas", "tags": "part", "note": "ici, {ar|مَا} nie : « je n'ai pas »" },
+          { "w": 2, "fr": "j'ai (chez moi)", "tags": "adv", "note": "{ar|عِنْدَ} + {ar|ي} « moi »" },
+          { "w": 4, "fr": "j'ai (chez moi)", "tags": "adv" }
+        ] },
+        { "speaker": "B", "ar": "حَمْزَةُ، عِنْدَهُ سَيَّارَةٌ.", "fr": "Ḥamza, lui, a une voiture.", "glosses": [
+          { "w": 1, "fr": "il a (chez lui)", "tags": "adv", "note": "{ar|عِنْدَ} + {ar|هُ} « lui »" }
+        ] }
       ]
     },
     {

@@ -11,42 +11,90 @@
       "intro": "Le professeur pose des questions avec « combien ? » à plusieurs élèves, qui répondent avec le duel (texte du livre).",
       "speakers": { "A": { "name": "Le professeur", "voice": "m1" }, "B": { "name": "Les élèves", "voice": "m14" } },
       "lines": [
-        { "speaker": "A", "ar": "كَمْ أَخًا لَكَ يَا مُحَمَّدُ؟", "fr": "Combien de frères as-tu, Muḥammad ?" },
-        { "speaker": "B", "ar": "لِي أَخٌ وَاحِدٌ.", "fr": "J'ai un seul frère." },
-        { "speaker": "A", "ar": "وَكَمْ أُخْتًا لَكَ؟", "fr": "Et combien de sœurs as-tu ?" },
-        { "speaker": "B", "ar": "لِي أُخْتَانِ.", "fr": "J'ai deux sœurs." },
-        {
-          "speaker": "A",
-          "ar": "كَمْ عَجَلَةً لِلدَّرَّاجَةِ يَا حَامِدُ؟",
-          "fr": "Combien de roues a le vélo, Ḥāmid ?"
-        },
-        { "speaker": "B", "ar": "لَهَا عَجَلَتَانِ.", "fr": "Il a deux roues." },
-        {
-          "speaker": "A",
-          "ar": "كَمْ عِيدًا فِي السَّنَةِ يَا زَكَرِيَّا؟",
-          "fr": "Combien de fêtes y a-t-il dans l'année, Zakariyyā ?"
-        },
-        {
-          "speaker": "B",
-          "ar": "فِي السَّنَةِ عِيدَانِ : هُمَا عِيدُ الْفِطْرِ وَعِيدُ الْأَضْحَى.",
-          "fr": "Dans l'année, il y a deux fêtes : la fête de la rupture du jeûne et la fête du sacrifice."
-        },
-        {
-          "speaker": "A",
-          "ar": "يَا إِبْرَاهِيمُ، أَبُوكَ تَاجِرٌ كَبِيرٌ. كَمْ مَتْجَرًا عِنْدَهُ؟",
-          "fr": "Ibrāhīm, ton père est un grand commerçant. Combien de magasins a-t-il ?"
-        },
-        { "speaker": "B", "ar": "عِنْدَهُ مَتْجَرَانِ كَبِيرَانِ.", "fr": "Il a deux grands magasins." },
-        {
-          "speaker": "A",
-          "ar": "كَمْ نَافِذَةً فِي غُرْفَتِكَ يَا إِسْمَاعِيلُ؟",
-          "fr": "Combien de fenêtres y a-t-il dans ta chambre, Ismāʿīl ?"
-        },
-        { "speaker": "B", "ar": "فِيهَا نَافِذَتَانِ.", "fr": "Il y a deux fenêtres." },
-        { "speaker": "A", "ar": "لِمَنْ هٰذَانِ الدَّفْتَرَانِ؟", "fr": "À qui sont ces deux cahiers ?" },
-        { "speaker": "B", "ar": "هُمَا لِي.", "fr": "Ils sont à moi." },
-        { "speaker": "A", "ar": "لِمَنْ هَاتَانِ الْمِسْطَرَتَانِ؟", "fr": "À qui sont ces deux règles ?" },
-        { "speaker": "B", "ar": "هُمَا لِي.", "fr": "Elles sont à moi." }
+        { "speaker": "A", "ar": "كَمْ أَخًا لَكَ يَا مُحَمَّدُ؟", "fr": "Combien de frères as-tu, Muḥammad ?", "glosses": [
+          { "w": 0, "fr": "combien", "tags": "interr" },
+          { "w": 1, "fr": "de frères", "tags": "n m acc", "note": "après {ar|كَمْ}, le nom est d'ordinaire au singulier et à l'accusatif" },
+          { "w": 2, "fr": "à toi", "tags": "prep", "note": "{ar|لِ} devient {ar|لَ} devant {ar|كَ}" },
+          { "w": 4, "fr": "Muḥammad", "tags": "npr inv", "note": "appelé après {ar|يَا} : la damma, sans tanwin" }
+        ] },
+        { "speaker": "B", "ar": "لِي أَخٌ وَاحِدٌ.", "fr": "J'ai un seul frère.", "glosses": [
+          { "w": 0, "fr": "j'ai", "tags": "prep" },
+          { "w": 2, "fr": "un seul", "tags": "adj m nom" }
+        ] },
+        { "speaker": "A", "ar": "وَكَمْ أُخْتًا لَكَ؟", "fr": "Et combien de sœurs as-tu ?", "glosses": [
+          { "w": 0, "fr": "et combien", "tags": "interr" },
+          { "w": 1, "fr": "de sœurs", "tags": "n f acc", "note": "après {ar|كَمْ}, le nom est d'ordinaire au singulier et à l'accusatif" },
+          { "w": 2, "fr": "à toi", "tags": "prep" }
+        ] },
+        { "speaker": "B", "ar": "لِي أُخْتَانِ.", "fr": "J'ai deux sœurs.", "glosses": [
+          { "w": 0, "fr": "j'ai", "tags": "prep" },
+          { "w": 1, "fr": "deux sœurs", "tags": "n f du nom", "note": "le duel de {ar|أُخْتٌ} : {ar|◌َانِ}" }
+        ] },
+        { "speaker": "A", "ar": "كَمْ عَجَلَةً لِلدَّرَّاجَةِ يَا حَامِدُ؟", "fr": "Combien de roues a le vélo, Ḥāmid ?", "glosses": [
+          { "w": 0, "fr": "combien", "tags": "interr" },
+          { "w": 1, "fr": "de roues", "tags": "n f acc", "note": "après {ar|كَمْ}, le nom est d'ordinaire au singulier et à l'accusatif" },
+          { "w": 2, "fr": "au vélo", "tags": "n f gen", "note": "{ar|لِ} « à » + {ar|الدَّرَّاجَةِ}" },
+          { "w": 4, "fr": "Ḥāmid", "tags": "npr inv", "note": "appelé après {ar|يَا} : la damma, sans tanwin" }
+        ] },
+        { "speaker": "B", "ar": "لَهَا عَجَلَتَانِ.", "fr": "Il a deux roues.", "glosses": [
+          { "w": 0, "fr": "il a (à lui)", "tags": "prep", "note": "{ar|لِ} devient {ar|لَ} devant {ar|هَا} « elle » ({ar|الدَّرَّاجَةُ})" },
+          { "w": 1, "fr": "deux roues", "tags": "n f du nom", "note": "duel de {ar|عَجَلَةٌ} : le {ar|ة} devient {ar|ت}" }
+        ] },
+        { "speaker": "A", "ar": "كَمْ عِيدًا فِي السَّنَةِ يَا زَكَرِيَّا؟", "fr": "Combien de fêtes y a-t-il dans l'année, Zakariyyā ?", "glosses": [
+          { "w": 0, "fr": "combien", "tags": "interr" },
+          { "w": 1, "fr": "de fêtes", "tags": "n m acc", "note": "après {ar|كَمْ}, le nom est d'ordinaire au singulier et à l'accusatif" },
+          { "w": 3, "fr": "l'année", "tags": "n f gen" },
+          { "w": 5, "fr": "Zakariyyā", "tags": "npr inv", "note": "appelé après {ar|يَا} ; son alif final ne change pas" }
+        ] },
+        { "speaker": "B", "ar": "فِي السَّنَةِ عِيدَانِ : هُمَا عِيدُ الْفِطْرِ وَعِيدُ الْأَضْحَى.", "fr": "Dans l'année, il y a deux fêtes : la fête de la rupture du jeûne et la fête du sacrifice.", "glosses": [
+          { "w": 1, "fr": "l'année", "tags": "n f gen" },
+          { "w": 2, "fr": "deux fêtes", "tags": "n m du nom" },
+          { "w": 4, "fr": "ce sont", "tags": "pron 3 du", "note": "{ar|هُمَا} « eux deux »" },
+          { "w": 5, "fr": "la fête de", "tags": "n m nom", "note": "annexé à {ar|الْفِطْرِ}" },
+          { "w": 6, "fr": "la rupture du jeûne", "tags": "n m gen" },
+          { "w": 7, "fr": "et la fête de", "tags": "n m nom" },
+          { "w": 8, "fr": "le sacrifice", "tags": "n gen", "note": "son {ar|ى} final ne change pas" }
+        ] },
+        { "speaker": "A", "ar": "يَا إِبْرَاهِيمُ، أَبُوكَ تَاجِرٌ كَبِيرٌ. كَمْ مَتْجَرًا عِنْدَهُ؟", "fr": "Ibrāhīm, ton père est un grand commerçant. Combien de magasins a-t-il ?", "glosses": [
+          { "w": 1, "fr": "Ibrāhīm", "tags": "npr inv", "note": "appelé après {ar|يَا} : la damma, sans tanwin" },
+          { "w": 2, "fr": "ton père", "tags": "n m nom", "note": "{ar|أَبٌ} avec le pronom collé {ar|كَ} : au nominatif, il prend un {ar|و}" },
+          { "w": 5, "fr": "combien", "tags": "interr" },
+          { "w": 6, "fr": "de magasins", "tags": "n m acc", "note": "après {ar|كَمْ}, le nom est d'ordinaire au singulier et à l'accusatif" },
+          { "w": 7, "fr": "il a (chez lui)", "tags": "adv", "note": "{ar|عِنْدَ} + {ar|هُ} « lui »" }
+        ] },
+        { "speaker": "B", "ar": "عِنْدَهُ مَتْجَرَانِ كَبِيرَانِ.", "fr": "Il a deux grands magasins.", "glosses": [
+          { "w": 0, "fr": "il a", "tags": "adv" },
+          { "w": 1, "fr": "deux magasins", "tags": "n m du nom" },
+          { "w": 2, "fr": "grands", "tags": "adj m du nom", "note": "au duel, comme {ar|مَتْجَرَانِ}" }
+        ] },
+        { "speaker": "A", "ar": "كَمْ نَافِذَةً فِي غُرْفَتِكَ يَا إِسْمَاعِيلُ؟", "fr": "Combien de fenêtres y a-t-il dans ta chambre, Ismāʿīl ?", "glosses": [
+          { "w": 0, "fr": "combien", "tags": "interr" },
+          { "w": 1, "fr": "de fenêtres", "tags": "n f acc", "note": "après {ar|كَمْ}, le nom est d'ordinaire au singulier et à l'accusatif" },
+          { "w": 3, "fr": "ta chambre", "tags": "n f gen", "note": "{ar|غُرْفَةٌ} + {ar|كَ} « ta »" },
+          { "w": 5, "fr": "Ismāʿīl", "tags": "npr inv", "note": "appelé après {ar|يَا} : la damma, sans tanwin" }
+        ] },
+        { "speaker": "B", "ar": "فِيهَا نَافِذَتَانِ.", "fr": "Il y a deux fenêtres.", "glosses": [
+          { "w": 0, "fr": "il y a dedans", "tags": "prep", "note": "{ar|فِي} + {ar|هَا} (la chambre)" },
+          { "w": 1, "fr": "deux fenêtres", "tags": "n f du nom" }
+        ] },
+        { "speaker": "A", "ar": "لِمَنْ هٰذَانِ الدَّفْتَرَانِ؟", "fr": "À qui sont ces deux cahiers ?", "glosses": [
+          { "w": 0, "fr": "à qui", "tags": "interr" },
+          { "w": 1, "fr": "ces deux", "tags": "dem m du", "note": "le duel de {ar|هٰذَا}" },
+          { "w": 2, "fr": "les deux cahiers", "tags": "n m du nom" }
+        ] },
+        { "speaker": "B", "ar": "هُمَا لِي.", "fr": "Ils sont à moi.", "glosses": [
+          { "w": 0, "fr": "ils (les deux)", "tags": "pron 3 du" },
+          { "w": 1, "fr": "à moi", "tags": "prep" }
+        ] },
+        { "speaker": "A", "ar": "لِمَنْ هَاتَانِ الْمِسْطَرَتَانِ؟", "fr": "À qui sont ces deux règles ?", "glosses": [
+          { "w": 0, "fr": "à qui", "tags": "interr" },
+          { "w": 1, "fr": "ces deux", "tags": "dem f du", "note": "le duel de {ar|هٰذِهِ}" },
+          { "w": 2, "fr": "les deux règles", "tags": "n f du nom", "note": "duel de {ar|مِسْطَرَةٌ}" }
+        ] },
+        { "speaker": "B", "ar": "هُمَا لِي.", "fr": "Elles sont à moi.", "glosses": [
+          { "w": 0, "fr": "elles (les deux)", "tags": "pron 3 du" },
+          { "w": 1, "fr": "à moi", "tags": "prep" }
+        ] }
       ]
     },
     {

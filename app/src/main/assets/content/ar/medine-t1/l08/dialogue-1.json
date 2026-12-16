@@ -11,32 +11,50 @@
       "intro": "Yāsir interroge Ḥāmid sur deux hommes du quartier.",
       "speakers": { "A": { "name": "Yāsir", "voice": "m9" }, "B": { "name": "Ḥāmid", "voice": "m2" } },
       "lines": [
-        {
-          "speaker": "A",
-          "ar": "مَنْ هٰذَا الرَّجُلُ؟ وَمَنْ ذٰلِكَ الرَّجُلُ؟",
-          "fr": "Qui est cet homme ? Et qui est cet homme-là ?"
-        },
-        {
-          "speaker": "B",
-          "ar": "هٰذَا الرَّجُلُ تَاجِرٌ، وَذٰلِكَ الرَّجُلُ طَبِيبٌ.",
-          "fr": "Cet homme est commerçant, et cet homme-là est médecin."
-        },
-        {
-          "speaker": "A",
-          "ar": "مَا اسْمُ التَّاجِرِ؟ وَمَا اسْمُ الطَّبِيبِ؟",
-          "fr": "Quel est le nom du commerçant ? Et quel est le nom du médecin ?"
-        },
-        {
-          "speaker": "B",
-          "ar": "اِسْمُ التَّاجِرِ مَحْمُودٌ، وَاسْمُ الطَّبِيبِ سَعِيدٌ.",
-          "fr": "Le nom du commerçant est Maḥmūd, et le nom du médecin est Saʿīd."
-        },
-        { "speaker": "A", "ar": "أَيْنَ بَيْتُ التَّاجِرِ؟", "fr": "Où est la maison du commerçant ?" },
-        {
-          "speaker": "B",
-          "ar": "بَيْتُ التَّاجِرِ أَمَامَ الْمَسْجِدِ، وَبَيْتُ الطَّبِيبِ خَلْفَ الْمَدْرَسَةِ.",
-          "fr": "La maison du commerçant est devant la mosquée, et la maison du médecin est derrière l'école."
-        }
+        { "speaker": "A", "ar": "مَنْ هٰذَا الرَّجُلُ؟ وَمَنْ ذٰلِكَ الرَّجُلُ؟", "fr": "Qui est cet homme ? Et qui est cet homme-là ?", "glosses": [
+          { "w": 1, "fr": "cet, ce", "tags": "dem m sg", "note": "devant un nom avec l'article : « ce, cet »" },
+          { "w": 2, "fr": "l'homme", "tags": "n m nom" },
+          { "w": 3, "fr": "et qui", "tags": "interr", "note": "{ar|وَ} « et » + {ar|مَنْ}" },
+          { "w": 4, "fr": "cet…-là", "tags": "dem m sg", "note": "devant un nom avec l'article : « ce…-là, cet…-là »" },
+          { "w": 5, "fr": "l'homme", "tags": "n m nom" }
+        ] },
+        { "speaker": "B", "ar": "هٰذَا الرَّجُلُ تَاجِرٌ، وَذٰلِكَ الرَّجُلُ طَبِيبٌ.", "fr": "Cet homme est commerçant, et cet homme-là est médecin.", "glosses": [
+          { "w": 0, "fr": "cet, ce", "tags": "dem m sg", "note": "devant un nom avec l'article : « ce, cet »" },
+          { "w": 1, "fr": "l'homme", "tags": "n m nom", "note": "sujet de la phrase nominale" },
+          { "w": 2, "fr": "commerçant", "tags": "n m nom", "note": "prédicat : ici sans article, avec tanwin" },
+          { "w": 3, "fr": "et cet…-là", "tags": "dem m sg", "note": "{ar|وَ} « et » + {ar|ذٰلِكَ}" },
+          { "w": 4, "fr": "l'homme", "tags": "n m nom" },
+          { "w": 5, "fr": "médecin", "tags": "n m nom", "note": "prédicat" }
+        ] },
+        { "speaker": "A", "ar": "مَا اسْمُ التَّاجِرِ؟ وَمَا اسْمُ الطَّبِيبِ؟", "fr": "Quel est le nom du commerçant ? Et quel est le nom du médecin ?", "glosses": [
+          { "w": 1, "fr": "le nom de", "tags": "n m nom", "note": "annexé à {ar|التَّاجِرِ}" },
+          { "w": 2, "fr": "le commerçant", "tags": "n m gen" },
+          { "w": 3, "fr": "et quel est", "tags": "interr", "note": "{ar|وَ} « et » + {ar|مَا}" },
+          { "w": 4, "fr": "le nom de", "tags": "n m nom" },
+          { "w": 5, "fr": "le médecin", "tags": "n m gen" }
+        ] },
+        { "speaker": "B", "ar": "اِسْمُ التَّاجِرِ مَحْمُودٌ، وَاسْمُ الطَّبِيبِ سَعِيدٌ.", "fr": "Le nom du commerçant est Maḥmūd, et le nom du médecin est Saʿīd.", "glosses": [
+          { "w": 0, "fr": "le nom de", "tags": "n m nom", "note": "au début de la phrase, l'alif de {ar|اِسْمُ} se prononce avec une kasra" },
+          { "w": 1, "fr": "le commerçant", "tags": "n m gen" },
+          { "w": 2, "fr": "Maḥmūd", "tags": "npr nom" },
+          { "w": 3, "fr": "et le nom de", "tags": "n m nom", "note": "{ar|وَ} « et » + {ar|اسْمُ} : l'alif ne se prononce plus" },
+          { "w": 4, "fr": "le médecin", "tags": "n m gen" },
+          { "w": 5, "fr": "Saʿīd", "tags": "npr nom" }
+        ] },
+        { "speaker": "A", "ar": "أَيْنَ بَيْتُ التَّاجِرِ؟", "fr": "Où est la maison du commerçant ?", "glosses": [
+          { "w": 1, "fr": "la maison de", "tags": "n m nom", "note": "annexé à {ar|التَّاجِرِ}" },
+          { "w": 2, "fr": "le commerçant", "tags": "n m gen" }
+        ] },
+        { "speaker": "B", "ar": "بَيْتُ التَّاجِرِ أَمَامَ الْمَسْجِدِ، وَبَيْتُ الطَّبِيبِ خَلْفَ الْمَدْرَسَةِ.", "fr": "La maison du commerçant est devant la mosquée, et la maison du médecin est derrière l'école.", "glosses": [
+          { "w": 0, "fr": "la maison de", "tags": "n m nom" },
+          { "w": 1, "fr": "le commerçant", "tags": "n m gen" },
+          { "w": 2, "fr": "devant", "tags": "adv acc", "note": "le nom qui suit est au génitif" },
+          { "w": 3, "fr": "la mosquée", "tags": "n m gen" },
+          { "w": 4, "fr": "et la maison de", "tags": "n m nom", "note": "{ar|وَ} « et » + {ar|بَيْتُ}" },
+          { "w": 5, "fr": "le médecin", "tags": "n m gen" },
+          { "w": 6, "fr": "derrière", "tags": "adv acc", "note": "le nom qui suit est au génitif" },
+          { "w": 7, "fr": "l'école", "tags": "n f gen" }
+        ] }
       ]
     },
     {

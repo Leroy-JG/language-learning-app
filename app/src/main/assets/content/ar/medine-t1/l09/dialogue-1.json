@@ -12,11 +12,25 @@
       "speakers": { "A": { "name": "Yāsir", "voice": "m9" }, "B": { "name": "Ḥāmid", "voice": "m2" } },
       "lines": [
         { "speaker": "A", "ar": "أَيْنَ الْمُدَرِّسُ؟", "fr": "Où est l'enseignant ?" },
-        { "speaker": "B", "ar": "هُوَ فِي الْفَصْلِ.", "fr": "Il est dans la salle de classe." },
-        { "speaker": "A", "ar": "وَأَيْنَ الْمُدَرِّسُ الْجَدِيدُ؟", "fr": "Et où est le nouvel enseignant ?" },
-        { "speaker": "B", "ar": "هُوَ عِنْدَ الْمُدِيرِ.", "fr": "Il est chez le directeur." },
-        { "speaker": "A", "ar": "وَأَيْنَ الطَّالِبُ الْجَدِيدُ؟", "fr": "Et où est le nouvel étudiant ?" },
-        { "speaker": "B", "ar": "ذَهَبَ إِلَى الْبَيْتِ.", "fr": "Il est allé à la maison." }
+        { "speaker": "B", "ar": "هُوَ فِي الْفَصْلِ.", "fr": "Il est dans la salle de classe.", "glosses": [
+          { "w": 2, "fr": "la salle de classe", "tags": "n m gen" }
+        ] },
+        { "speaker": "A", "ar": "وَأَيْنَ الْمُدَرِّسُ الْجَدِيدُ؟", "fr": "Et où est le nouvel enseignant ?", "glosses": [
+          { "w": 1, "fr": "l'enseignant", "tags": "n m nom" },
+          { "w": 2, "fr": "nouveau", "tags": "adj m nom", "note": "l'adjectif suit son nom : article et cas comme lui" }
+        ] },
+        { "speaker": "B", "ar": "هُوَ عِنْدَ الْمُدِيرِ.", "fr": "Il est chez le directeur.", "glosses": [
+          { "w": 1, "fr": "chez", "tags": "adv acc", "note": "le nom qui suit est au génitif" },
+          { "w": 2, "fr": "le directeur", "tags": "n m gen" }
+        ] },
+        { "speaker": "A", "ar": "وَأَيْنَ الطَّالِبُ الْجَدِيدُ؟", "fr": "Et où est le nouvel étudiant ?", "glosses": [
+          { "w": 1, "fr": "l'étudiant", "tags": "n m nom" },
+          { "w": 2, "fr": "nouveau", "tags": "adj m nom", "note": "l'adjectif suit son nom : article et cas comme lui" }
+        ] },
+        { "speaker": "B", "ar": "ذَهَبَ إِلَى الْبَيْتِ.", "fr": "Il est allé à la maison.", "glosses": [
+          { "w": 0, "fr": "il est allé", "tags": "v passe 3 m sg" },
+          { "w": 2, "fr": "la maison", "tags": "n m gen" }
+        ] }
       ]
     },
     {
@@ -26,10 +40,25 @@
       "intro": "Saʿīd et ʿAlī regardent des gens passer.",
       "speakers": { "A": { "name": "Saʿīd", "voice": "m10" }, "B": { "name": "ʿAlī", "voice": "m3" } },
       "lines": [
-        { "speaker": "A", "ar": "مَنْ ذٰلِكَ الرَّجُلُ الطَّوِيلُ؟", "fr": "Qui est ce grand homme, là-bas ?" },
-        { "speaker": "B", "ar": "هُوَ الْمُدِيرُ الْجَدِيدُ.", "fr": "C'est le nouveau directeur." },
-        { "speaker": "A", "ar": "وَمَنِ الْوَلَدُ الصَّغِيرُ؟", "fr": "Et qui est le petit garçon ?" },
-        { "speaker": "B", "ar": "هُوَ ابْنُ الْمُدِيرِ الْجَدِيدِ.", "fr": "C'est le fils du nouveau directeur." }
+        { "speaker": "A", "ar": "مَنْ ذٰلِكَ الرَّجُلُ الطَّوِيلُ؟", "fr": "Qui est ce grand homme, là-bas ?", "glosses": [
+          { "w": 1, "fr": "cet…-là", "tags": "dem m sg", "note": "devant un nom avec l'article : « ce…-là, cet…-là »" },
+          { "w": 2, "fr": "l'homme", "tags": "n m nom" },
+          { "w": 3, "fr": "grand", "tags": "adj m nom", "note": "adjectif de {ar|الرَّجُلُ} : article et cas comme lui" }
+        ] },
+        { "speaker": "B", "ar": "هُوَ الْمُدِيرُ الْجَدِيدُ.", "fr": "C'est le nouveau directeur.", "glosses": [
+          { "w": 1, "fr": "le directeur", "tags": "n m nom" },
+          { "w": 2, "fr": "nouveau", "tags": "adj m nom" }
+        ] },
+        { "speaker": "A", "ar": "وَمَنِ الْوَلَدُ الصَّغِيرُ؟", "fr": "Et qui est le petit garçon ?", "glosses": [
+          { "w": 0, "fr": "et qui", "tags": "interr", "note": "{ar|وَ} + {ar|مَنْ} : le {ar|ن} prend une kasra devant l'article" },
+          { "w": 1, "fr": "le garçon", "tags": "n m nom" },
+          { "w": 2, "fr": "petit", "tags": "adj m nom" }
+        ] },
+        { "speaker": "B", "ar": "هُوَ ابْنُ الْمُدِيرِ الْجَدِيدِ.", "fr": "C'est le fils du nouveau directeur.", "glosses": [
+          { "w": 1, "fr": "le fils de", "tags": "n m nom", "note": "annexé à {ar|الْمُدِيرِ}" },
+          { "w": 2, "fr": "le directeur", "tags": "n m gen" },
+          { "w": 3, "fr": "nouveau", "tags": "adj m gen", "note": "adjectif de {ar|الْمُدِيرِ} : au génitif comme lui" }
+        ] }
       ]
     },
     {

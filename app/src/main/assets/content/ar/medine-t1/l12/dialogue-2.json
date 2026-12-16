@@ -11,43 +11,76 @@
       "intro": "Suʿād remarque une jeune fille et un enfant qui sont avec Āmina.",
       "speakers": { "A": { "name": "Suʿād", "voice": "f2" }, "B": { "name": "Āmina", "voice": "f3" } },
       "lines": [
-        {
-          "speaker": "A",
-          "ar": "وَمَنْ هٰذِهِ الْفَتَاةُ الَّتِي مَعَكِ؟",
-          "fr": "Et qui est cette jeune fille qui est avec toi ?"
-        },
-        { "speaker": "A", "ar": "أَهِيَ أُخْتُكِ؟", "fr": "Est-ce ta sœur ?" },
-        { "speaker": "B", "ar": "لَا. هِيَ بِنْتُ عَمِّي.", "fr": "Non. C'est la fille de mon oncle paternel." },
-        { "speaker": "A", "ar": "مَا اسْمُهَا؟", "fr": "Quel est son nom ?" },
-        { "speaker": "B", "ar": "اِسْمُهَا فَاطِمَةُ.", "fr": "Son nom est Fāṭima." },
-        { "speaker": "A", "ar": "أَهِيَ زَمِيلَتُكِ؟", "fr": "Est-elle ta camarade ?" },
-        {
-          "speaker": "B",
-          "ar": "لَا. أَنَا فِي الْمَدْرَسَةِ الْمُتَوَسِّطَةِ وَهِيَ فِي الْمَدْرَسَةِ الثَّانَوِيَّةِ.",
-          "fr": "Non. Je suis au collège et elle est au lycée."
-        },
-        { "speaker": "A", "ar": "أَلَكِ أُخْتٌ؟", "fr": "As-tu une sœur ?" },
-        { "speaker": "B", "ar": "لَا. مَا لِي أُخْتٌ.", "fr": "Non. Je n'ai pas de sœur." },
-        { "speaker": "A", "ar": "أَلَكِ أَخٌ؟", "fr": "As-tu un frère ?" },
-        {
-          "speaker": "B",
-          "ar": "نَعَمْ. لِي أَخٌ كَبِيرٌ وَهُوَ طَالِبٌ بِالْجَامِعَةِ.",
-          "fr": "Oui. J'ai un grand frère et il est étudiant à l'université."
-        },
-        {
-          "speaker": "A",
-          "ar": "وَمَنْ هٰذَا الطِّفْلُ الَّذِي مَعَكِ؟",
-          "fr": "Et qui est cet enfant qui est avec toi ?"
-        },
-        { "speaker": "B", "ar": "هُوَ ابْنُ أَخِي.", "fr": "C'est le fils de mon frère." },
-        { "speaker": "A", "ar": "مَا اسْمُهُ؟", "fr": "Quel est son nom ?" },
+        { "speaker": "A", "ar": "وَمَنْ هٰذِهِ الْفَتَاةُ الَّتِي مَعَكِ؟", "fr": "Et qui est cette jeune fille qui est avec toi ?", "glosses": [
+          { "w": 1, "fr": "cette", "tags": "dem f sg", "note": "devant un nom avec l'article : « cette jeune fille »" },
+          { "w": 2, "fr": "la jeune fille", "tags": "n f nom" },
+          { "w": 3, "fr": "qui", "tags": "rel f sg", "note": "{ar|الَّتِي} « qui », au féminin singulier" },
+          { "w": 4, "fr": "avec toi", "tags": "adv", "note": "{ar|مَعَ} + {ar|كِ} « toi » (à une femme)" }
+        ] },
+        { "speaker": "A", "ar": "أَهِيَ أُخْتُكِ؟", "fr": "Est-ce ta sœur ?", "glosses": [
+          { "w": 0, "fr": "est-ce", "tags": "pron 3 f sg", "note": "{ar|أَ} (la question) + {ar|هِيَ} « elle »" },
+          { "w": 1, "fr": "ta sœur", "tags": "n f nom", "note": "{ar|أُخْتٌ} + {ar|كِ} « ta »" }
+        ] },
+        { "speaker": "B", "ar": "لَا. هِيَ بِنْتُ عَمِّي.", "fr": "Non. C'est la fille de mon oncle paternel.", "glosses": [
+          { "w": 2, "fr": "la fille de", "tags": "n f nom", "note": "annexé à {ar|عَمِّي} : « la fille de mon oncle », ma cousine" },
+          { "w": 3, "fr": "mon oncle paternel", "tags": "n m gen", "note": "{ar|عَمٌّ} + {ar|ي} « mon »" }
+        ] },
+        { "speaker": "A", "ar": "مَا اسْمُهَا؟", "fr": "Quel est son nom ?", "glosses": [
+          { "w": 1, "fr": "son nom", "tags": "n m nom", "note": "{ar|اِسْمٌ} + {ar|هَا} « son » (à elle)" }
+        ] },
+        { "speaker": "B", "ar": "اِسْمُهَا فَاطِمَةُ.", "fr": "Son nom est Fāṭima.", "glosses": [
+          { "w": 0, "fr": "son nom", "tags": "n m nom" },
+          { "w": 1, "fr": "Fāṭima", "tags": "npr nom", "note": "pas de tanwin" }
+        ] },
+        { "speaker": "A", "ar": "أَهِيَ زَمِيلَتُكِ؟", "fr": "Est-elle ta camarade ?", "glosses": [
+          { "w": 0, "fr": "est-elle", "tags": "pron 3 f sg", "note": "{ar|أَ} (la question) + {ar|هِيَ}" },
+          { "w": 1, "fr": "ta camarade", "tags": "n f nom", "note": "{ar|زَمِيلَةٌ} + {ar|كِ} « ta »" }
+        ] },
+        { "speaker": "B", "ar": "لَا. أَنَا فِي الْمَدْرَسَةِ الْمُتَوَسِّطَةِ وَهِيَ فِي الْمَدْرَسَةِ الثَّانَوِيَّةِ.", "fr": "Non. Je suis au collège et elle est au lycée.", "glosses": [
+          { "w": 3, "fr": "l'école", "tags": "n f gen" },
+          { "w": 4, "fr": "moyenne", "tags": "adj f gen", "note": "{ar|الْمَدْرَسَةُ الْمُتَوَسِّطَةُ} « l'école moyenne » : le collège" },
+          { "w": 7, "fr": "l'école", "tags": "n f gen" },
+          { "w": 8, "fr": "secondaire", "tags": "adj f gen", "note": "le lycée" }
+        ] },
+        { "speaker": "A", "ar": "أَلَكِ أُخْتٌ؟", "fr": "As-tu une sœur ?", "glosses": [
+          { "w": 0, "fr": "as-tu", "tags": "prep", "note": "{ar|أَ} (la question) + {ar|لَ} « à » + {ar|كِ} « toi » (à une femme)" },
+          { "w": 1, "fr": "une sœur", "tags": "n f nom" }
+        ] },
+        { "speaker": "B", "ar": "لَا. مَا لِي أُخْتٌ.", "fr": "Non. Je n'ai pas de sœur.", "glosses": [
+          { "w": 1, "fr": "ne… pas", "tags": "part", "note": "ici, {ar|مَا} nie : « je n'ai pas »" },
+          { "w": 2, "fr": "j'ai", "tags": "prep", "note": "{ar|لِ} « à » + {ar|ي} « moi »" }
+        ] },
+        { "speaker": "A", "ar": "أَلَكِ أَخٌ؟", "fr": "As-tu un frère ?", "glosses": [
+          { "w": 0, "fr": "as-tu", "tags": "prep", "note": "{ar|أَ} + {ar|لَ} « à » + {ar|كِ} « toi »" }
+        ] },
+        { "speaker": "B", "ar": "نَعَمْ. لِي أَخٌ كَبِيرٌ وَهُوَ طَالِبٌ بِالْجَامِعَةِ.", "fr": "Oui. J'ai un grand frère et il est étudiant à l'université.", "glosses": [
+          { "w": 1, "fr": "j'ai", "tags": "prep" },
+          { "w": 3, "fr": "grand", "tags": "adj m nom" },
+          { "w": 6, "fr": "à l'université", "tags": "n f gen", "note": "{ar|بِ} « à » + {ar|الْجَامِعَةِ}" }
+        ] },
+        { "speaker": "A", "ar": "وَمَنْ هٰذَا الطِّفْلُ الَّذِي مَعَكِ؟", "fr": "Et qui est cet enfant qui est avec toi ?", "glosses": [
+          { "w": 1, "fr": "cet", "tags": "dem m sg", "note": "devant un nom avec l'article : « cet enfant »" },
+          { "w": 2, "fr": "l'enfant", "tags": "n m nom" },
+          { "w": 3, "fr": "qui", "tags": "rel m sg" },
+          { "w": 4, "fr": "avec toi", "tags": "adv", "note": "{ar|مَعَ} + {ar|كِ} « toi » (à une femme)" }
+        ] },
+        { "speaker": "B", "ar": "هُوَ ابْنُ أَخِي.", "fr": "C'est le fils de mon frère.", "glosses": [
+          { "w": 1, "fr": "le fils de", "tags": "n m nom", "note": "annexé à {ar|أَخِي}" },
+          { "w": 2, "fr": "mon frère", "tags": "n m gen", "note": "{ar|أَخٌ} + {ar|ي} « mon »" }
+        ] },
+        { "speaker": "A", "ar": "مَا اسْمُهُ؟", "fr": "Quel est son nom ?", "glosses": [
+          { "w": 1, "fr": "son nom", "tags": "n m nom", "note": "{ar|اِسْمٌ} + {ar|هُ} « son » (à lui)" }
+        ] },
         { "speaker": "B", "ar": "اِسْمُهُ سَعْدٌ.", "fr": "Son nom est Saʿd." },
-        {
-          "speaker": "A",
-          "ar": "أَأُمُّكِ فِي الْبَيْتِ الْآنَ؟",
-          "fr": "Ta mère est-elle à la maison maintenant ?"
-        },
-        { "speaker": "B", "ar": "لَا. ذَهَبَتْ إِلَى الْمُسْتَشْفَى.", "fr": "Non. Elle est allée à l'hôpital." }
+        { "speaker": "A", "ar": "أَأُمُّكِ فِي الْبَيْتِ الْآنَ؟", "fr": "Ta mère est-elle à la maison maintenant ?", "glosses": [
+          { "w": 0, "fr": "ta mère est-elle", "tags": "n f nom", "note": "{ar|أَ} (la question) + {ar|أُمُّ} + {ar|كِ} « ta »" },
+          { "w": 2, "fr": "la maison", "tags": "n m gen" },
+          { "w": 3, "fr": "maintenant", "tags": "adv" }
+        ] },
+        { "speaker": "B", "ar": "لَا. ذَهَبَتْ إِلَى الْمُسْتَشْفَى.", "fr": "Non. Elle est allée à l'hôpital.", "glosses": [
+          { "w": 1, "fr": "elle est allée", "tags": "v passe 3 f sg", "note": "le {ar|تْ} final : « elle »" },
+          { "w": 3, "fr": "l'hôpital", "tags": "n m gen" }
+        ] }
       ]
     },
     {

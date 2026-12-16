@@ -11,41 +11,56 @@
       "intro": "Un étudiant présente son école, puis sa salle de classe (texte du livre, première partie).",
       "speakers": { "A": { "name": "Le narrateur", "voice": "m7" } },
       "lines": [
-        {
-          "speaker": "A",
-          "ar": "هٰذِهِ مَدْرَسَتِي. هِيَ قَرِيبَةٌ مِنَ الْمَسْجِدِ.",
-          "fr": "Voici mon école. Elle est proche de la mosquée."
-        },
-        {
-          "speaker": "A",
-          "ar": "هِيَ مَدْرَسَةٌ كَبِيرَةٌ لَهَا ثَلَاثَةُ أَبْوَابٍ. أَبْوَابُهَا مَفْتُوحَةٌ الْآنَ.",
-          "fr": "C'est une grande école qui a trois portes. Ses portes sont ouvertes maintenant."
-        },
-        {
-          "speaker": "A",
-          "ar": "فِي الْمَدْرَسَةِ فُصُولٌ كَثِيرَةٌ. هٰذَا فَصْلُنَا. وَهُوَ فَصْلٌ وَاسِعٌ.",
-          "fr": "Dans l'école, il y a beaucoup de salles de classe. Voici notre classe. C'est une classe spacieuse."
-        },
-        {
-          "speaker": "A",
-          "ar": "فِيهِ نَافِذَتَانِ كَبِيرَتَانِ. وَفِيهِ مَكَاتِبُ وَكَرَاسِيُّ. وَفِيهِ سَبُّورَةٌ كَبِيرَةٌ.",
-          "fr": "Il y a deux grandes fenêtres. Il y a aussi des bureaux et des chaises. Il y a aussi un grand tableau."
-        },
-        {
-          "speaker": "A",
-          "ar": "هٰذَا مَكْتَبُ الْمُدَرِّسِ وَذَاكَ كُرْسِيُّهُ.",
-          "fr": "Ceci est le bureau de l'enseignant, et cela est sa chaise."
-        },
-        {
-          "speaker": "A",
-          "ar": "وَتِلْكَ مَكَاتِبُ الطُّلَّابِ وَكَرَاسِيُّهُمْ.",
-          "fr": "Et ce sont les bureaux des étudiants et leurs chaises."
-        },
-        {
-          "speaker": "A",
-          "ar": "مَكْتَبُ الْمُدَرِّسِ كَبِيرٌ وَمَكَاتِبُ الطُّلَّابِ صَغِيرَةٌ.",
-          "fr": "Le bureau de l'enseignant est grand et les bureaux des étudiants sont petits."
-        }
+        { "speaker": "A", "ar": "هٰذِهِ مَدْرَسَتِي. هِيَ قَرِيبَةٌ مِنَ الْمَسْجِدِ.", "fr": "Voici mon école. Elle est proche de la mosquée.", "glosses": [
+          { "w": 0, "fr": "voici", "tags": "dem f sg" },
+          { "w": 1, "fr": "mon école", "tags": "n f nom", "note": "{ar|مَدْرَسَةٌ} + {ar|ي} « mon »" },
+          { "w": 3, "fr": "proche", "tags": "adj f nom", "note": "{ar|قَرِيبَةٌ مِنْ} « proche de »" }
+        ] },
+        { "speaker": "A", "ar": "هِيَ مَدْرَسَةٌ كَبِيرَةٌ لَهَا ثَلَاثَةُ أَبْوَابٍ. أَبْوَابُهَا مَفْتُوحَةٌ الْآنَ.", "fr": "C'est une grande école qui a trois portes. Ses portes sont ouvertes maintenant.", "glosses": [
+          { "w": 1, "fr": "une école", "tags": "n f nom" },
+          { "w": 2, "fr": "grande", "tags": "adj f nom" },
+          { "w": 3, "fr": "elle a", "tags": "prep", "note": "{ar|لِ} devient {ar|لَ} devant {ar|هَا} « elle »" },
+          { "w": 4, "fr": "trois", "tags": "n nom", "note": "avec {ar|ة} : le singulier compté est masculin ; de 3 à 10, le nombre prend le genre contraire de ce singulier" },
+          { "w": 5, "fr": "portes", "tags": "n m pl gen", "note": "pluriel de {ar|بَابٌ}, au génitif après le nombre" },
+          { "w": 6, "fr": "ses portes", "tags": "n m pl nom", "note": "{ar|أَبْوَابٌ} + {ar|هَا} « ses » (à elle)" },
+          { "w": 7, "fr": "ouvertes", "tags": "adj f nom", "note": "au féminin singulier : il décrit un pluriel de choses" },
+          { "w": 8, "fr": "maintenant", "tags": "adv" }
+        ] },
+        { "speaker": "A", "ar": "فِي الْمَدْرَسَةِ فُصُولٌ كَثِيرَةٌ. هٰذَا فَصْلُنَا. وَهُوَ فَصْلٌ وَاسِعٌ.", "fr": "Dans l'école, il y a beaucoup de salles de classe. Voici notre classe. C'est une classe spacieuse.", "glosses": [
+          { "w": 2, "fr": "des salles de classe", "tags": "n m pl nom", "note": "pluriel de {ar|فَصْلٌ}" },
+          { "w": 3, "fr": "nombreuses", "tags": "adj f nom", "note": "au féminin singulier : un pluriel de choses" },
+          { "w": 4, "fr": "voici", "tags": "dem m sg" },
+          { "w": 5, "fr": "notre classe", "tags": "n m nom", "note": "{ar|فَصْلٌ} + {ar|نَا} « notre »" },
+          { "w": 6, "fr": "et elle (la classe)", "tags": "pron 3 m sg", "note": "{ar|فَصْلٌ} est masculin : {ar|هُوَ}" },
+          { "w": 8, "fr": "spacieuse", "tags": "adj m nom" }
+        ] },
+        { "speaker": "A", "ar": "فِيهِ نَافِذَتَانِ كَبِيرَتَانِ. وَفِيهِ مَكَاتِبُ وَكَرَاسِيُّ. وَفِيهِ سَبُّورَةٌ كَبِيرَةٌ.", "fr": "Il y a deux grandes fenêtres. Il y a aussi des bureaux et des chaises. Il y a aussi un grand tableau.", "glosses": [
+          { "w": 0, "fr": "il y a dedans", "tags": "prep", "note": "{ar|فِي} + {ar|هِ} (la classe)" },
+          { "w": 1, "fr": "deux fenêtres", "tags": "n f du nom" },
+          { "w": 2, "fr": "grandes", "tags": "adj f du nom", "note": "au duel, comme {ar|نَافِذَتَانِ}" },
+          { "w": 3, "fr": "et il y a dedans", "tags": "prep" },
+          { "w": 4, "fr": "des bureaux", "tags": "n m pl nom", "note": "pluriel de {ar|مَكْتَبٌ} ; ce pluriel ne prend pas de tanwin" },
+          { "w": 5, "fr": "et des chaises", "tags": "n m pl nom", "note": "pluriel de {ar|كُرْسِيٌّ} ; ce pluriel ne prend pas de tanwin" },
+          { "w": 6, "fr": "et il y a dedans", "tags": "prep" },
+          { "w": 7, "fr": "un tableau", "tags": "n f nom" }
+        ] },
+        { "speaker": "A", "ar": "هٰذَا مَكْتَبُ الْمُدَرِّسِ وَذَاكَ كُرْسِيُّهُ.", "fr": "Ceci est le bureau de l'enseignant, et cela est sa chaise.", "glosses": [
+          { "w": 1, "fr": "le bureau de", "tags": "n m nom" },
+          { "w": 3, "fr": "et cela", "tags": "dem m sg", "note": "{ar|وَ} « et » + {ar|ذَاكَ} : comme {ar|ذٰلِكَ}, pour ce qui est loin" },
+          { "w": 4, "fr": "sa chaise", "tags": "n m nom", "note": "{ar|كُرْسِيٌّ} + {ar|هُ} « sa »" }
+        ] },
+        { "speaker": "A", "ar": "وَتِلْكَ مَكَاتِبُ الطُّلَّابِ وَكَرَاسِيُّهُمْ.", "fr": "Et ce sont les bureaux des étudiants et leurs chaises.", "glosses": [
+          { "w": 0, "fr": "et ce sont", "tags": "dem f sg", "note": "{ar|وَ} + {ar|تِلْكَ} : au féminin singulier, pour un pluriel de choses" },
+          { "w": 1, "fr": "les bureaux de", "tags": "n m pl nom", "note": "annexé à {ar|الطُّلَّابِ} : sans article" },
+          { "w": 2, "fr": "les étudiants", "tags": "n m pl gen" },
+          { "w": 3, "fr": "et leurs chaises", "tags": "n m pl nom", "note": "pluriel de {ar|كُرْسِيٌّ}, avec {ar|هُمْ} « leurs »" }
+        ] },
+        { "speaker": "A", "ar": "مَكْتَبُ الْمُدَرِّسِ كَبِيرٌ وَمَكَاتِبُ الطُّلَّابِ صَغِيرَةٌ.", "fr": "Le bureau de l'enseignant est grand et les bureaux des étudiants sont petits.", "glosses": [
+          { "w": 0, "fr": "le bureau de", "tags": "n m nom" },
+          { "w": 2, "fr": "grand", "tags": "adj m nom" },
+          { "w": 3, "fr": "et les bureaux de", "tags": "n m pl nom" },
+          { "w": 5, "fr": "petits", "tags": "adj f nom", "note": "au féminin singulier : un pluriel de choses" }
+        ] }
       ]
     },
     {

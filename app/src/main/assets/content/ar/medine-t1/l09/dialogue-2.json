@@ -11,18 +11,28 @@
       "intro": "Saʿīd et Maryam parlent d'une voiture et d'un livre.",
       "speakers": { "A": { "name": "Saʿīd", "voice": "m10" }, "B": { "name": "Maryam", "voice": "f1" } },
       "lines": [
-        {
-          "speaker": "A",
-          "ar": "لِمَنْ تِلْكَ السَّيَّارَةُ الْجَمِيلَةُ؟",
-          "fr": "À qui est cette belle voiture, là-bas ?"
-        },
-        { "speaker": "B", "ar": "هِيَ لِلْمُدِيرِ الْجَدِيدِ.", "fr": "Elle est au nouveau directeur." },
-        {
-          "speaker": "A",
-          "ar": "وَلِمَنْ هٰذَا الْكِتَابُ الْكَبِيرُ؟ أَهُوَ لِلْمُدَرِّسِ؟",
-          "fr": "Et à qui est ce grand livre ? Est-il à l'enseignant ?"
-        },
-        { "speaker": "B", "ar": "لَا، هُوَ لِلطَّالِبِ الْجَدِيدِ.", "fr": "Non, il est au nouvel étudiant." }
+        { "speaker": "A", "ar": "لِمَنْ تِلْكَ السَّيَّارَةُ الْجَمِيلَةُ؟", "fr": "À qui est cette belle voiture, là-bas ?", "glosses": [
+          { "w": 0, "fr": "à qui", "tags": "interr", "note": "{ar|لِ} « à » + {ar|مَنْ}" },
+          { "w": 1, "fr": "cette…-là", "tags": "dem f sg", "note": "devant un nom avec l'article : « cette voiture-là »" },
+          { "w": 2, "fr": "la voiture", "tags": "n f nom" },
+          { "w": 3, "fr": "belle", "tags": "adj f nom", "note": "au féminin, comme {ar|السَّيَّارَةُ}" }
+        ] },
+        { "speaker": "B", "ar": "هِيَ لِلْمُدِيرِ الْجَدِيدِ.", "fr": "Elle est au nouveau directeur.", "glosses": [
+          { "w": 1, "fr": "au directeur", "tags": "n m gen", "note": "{ar|لِ} « à » + {ar|الْمُدِيرِ} : l'alif de l'article tombe" },
+          { "w": 2, "fr": "nouveau", "tags": "adj m gen" }
+        ] },
+        { "speaker": "A", "ar": "وَلِمَنْ هٰذَا الْكِتَابُ الْكَبِيرُ؟ أَهُوَ لِلْمُدَرِّسِ؟", "fr": "Et à qui est ce grand livre ? Est-il à l'enseignant ?", "glosses": [
+          { "w": 0, "fr": "et à qui", "tags": "interr", "note": "{ar|وَ} « et » + {ar|لِ} « à » + {ar|مَنْ}" },
+          { "w": 1, "fr": "cet, ce", "tags": "dem m sg", "note": "devant un nom avec l'article : « ce, cet »" },
+          { "w": 2, "fr": "le livre", "tags": "n m nom" },
+          { "w": 3, "fr": "grand", "tags": "adj m nom" },
+          { "w": 4, "fr": "est-il", "tags": "pron 3 m sg", "note": "{ar|أَ} (la question) + {ar|هُوَ}" },
+          { "w": 5, "fr": "à l'enseignant", "tags": "n m gen", "note": "{ar|لِ} « à » + {ar|الْمُدَرِّسِ}" }
+        ] },
+        { "speaker": "B", "ar": "لَا، هُوَ لِلطَّالِبِ الْجَدِيدِ.", "fr": "Non, il est au nouvel étudiant.", "glosses": [
+          { "w": 2, "fr": "à l'étudiant", "tags": "n m gen", "note": "{ar|لِ} « à » + {ar|الطَّالِبِ}" },
+          { "w": 3, "fr": "nouveau", "tags": "adj m gen" }
+        ] }
       ]
     },
     {
@@ -32,10 +42,21 @@
       "intro": "Maryam cherche une cuillère et une chaise.",
       "speakers": { "A": { "name": "Maryam", "voice": "f1" }, "B": { "name": "Saʿīd", "voice": "m10" } },
       "lines": [
-        { "speaker": "A", "ar": "أَيْنَ الْمِلْعَقَةُ الصَّغِيرَةُ؟", "fr": "Où est la petite cuillère ?" },
-        { "speaker": "B", "ar": "هِيَ فِي الْكُوبِ.", "fr": "Elle est dans le verre." },
-        { "speaker": "A", "ar": "وَأَيْنَ الْكُرْسِيُّ الْمَكْسُورُ؟", "fr": "Et où est la chaise cassée ?" },
-        { "speaker": "B", "ar": "هُوَ هُنَاكَ.", "fr": "Elle est là-bas." }
+        { "speaker": "A", "ar": "أَيْنَ الْمِلْعَقَةُ الصَّغِيرَةُ؟", "fr": "Où est la petite cuillère ?", "glosses": [
+          { "w": 1, "fr": "la cuillère", "tags": "n f nom" },
+          { "w": 2, "fr": "petite", "tags": "adj f nom", "note": "au féminin, comme {ar|الْمِلْعَقَةُ}" }
+        ] },
+        { "speaker": "B", "ar": "هِيَ فِي الْكُوبِ.", "fr": "Elle est dans le verre.", "glosses": [
+          { "w": 2, "fr": "le verre", "tags": "n m gen" }
+        ] },
+        { "speaker": "A", "ar": "وَأَيْنَ الْكُرْسِيُّ الْمَكْسُورُ؟", "fr": "Et où est la chaise cassée ?", "glosses": [
+          { "w": 1, "fr": "la chaise", "tags": "n m nom", "note": "{ar|كُرْسِيٌّ} est masculin (en français, « une chaise »)" },
+          { "w": 2, "fr": "cassée", "tags": "adj m nom", "note": "au masculin, comme {ar|الْكُرْسِيُّ}" }
+        ] },
+        { "speaker": "B", "ar": "هُوَ هُنَاكَ.", "fr": "Elle est là-bas.", "glosses": [
+          { "w": 0, "fr": "elle (la chaise)", "tags": "pron 3 m sg", "note": "{ar|هُوَ} : {ar|الْكُرْسِيُّ} est masculin" },
+          { "w": 1, "fr": "là-bas", "tags": "adv" }
+        ] }
       ]
     },
     {

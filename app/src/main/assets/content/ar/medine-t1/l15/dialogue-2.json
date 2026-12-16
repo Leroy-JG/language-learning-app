@@ -11,30 +11,59 @@
       "intro": "Zaynab veut savoir quand la mère des jeunes filles est partie, et comment elles vont.",
       "speakers": { "A": { "name": "Zaynab", "voice": "f5" }, "B": { "name": "Les jeunes filles", "voice": "f14" } },
       "lines": [
-        { "speaker": "A", "ar": "مَتَى ذَهَبَتْ؟", "fr": "Quand est-elle partie ?" },
-        { "speaker": "B", "ar": "ذَهَبَتْ قَبْلَ أُسْبُوعٍ.", "fr": "Elle est partie il y a une semaine." },
-        { "speaker": "A", "ar": "مَنْ ذَهَبَ مَعَهَا؟", "fr": "Qui est parti avec elle ?" },
-        {
-          "speaker": "B",
-          "ar": "ذَهَبَ مَعَهَا أَخُونَا إِبْرَاهِيمُ.",
-          "fr": "Notre frère Ibrāhīm est parti avec elle."
-        },
-        { "speaker": "A", "ar": "كَيْفَ حَالُكُنَّ؟", "fr": "Comment allez-vous ?" },
-        { "speaker": "B", "ar": "نَحْنُ بِخَيْرٍ وَالْحَمْدُ لِلَّهِ.", "fr": "Nous allons bien, louange à Allah." },
-        { "speaker": "A", "ar": "فِي أَيِّ مَدْرَسَةٍ أَنْتُنَّ؟", "fr": "Dans quelle école êtes-vous ?" },
-        { "speaker": "B", "ar": "نَحْنُ فِي الْمَدْرَسَةِ الْمُتَوَسِّطَةِ.", "fr": "Nous sommes au collège." },
-        { "speaker": "A", "ar": "مَتَى اخْتِبَارُكُنَّ؟", "fr": "Quand est votre examen ?" },
-        { "speaker": "B", "ar": "اِخْتِبَارُنَا بَعْدَ شَهْرٍ.", "fr": "Notre examen est dans un mois." },
-        {
-          "speaker": "A",
-          "ar": "أَذَهَبْتُنَّ إِلَى الْمَدْرَسَةِ الْيَوْمَ؟",
-          "fr": "Êtes-vous allées à l'école aujourd'hui ?"
-        },
-        {
-          "speaker": "B",
-          "ar": "نَعَمْ. ذَهَبْنَا وَرَجَعْنَا.",
-          "fr": "Oui. Nous y sommes allées et nous sommes revenues."
-        }
+        { "speaker": "A", "ar": "مَتَى ذَهَبَتْ؟", "fr": "Quand est-elle partie ?", "glosses": [
+          { "w": 0, "fr": "quand", "tags": "interr" },
+          { "w": 1, "fr": "elle est partie", "tags": "v passe 3 f sg", "note": "le {ar|تْ} final : « elle »" }
+        ] },
+        { "speaker": "B", "ar": "ذَهَبَتْ قَبْلَ أُسْبُوعٍ.", "fr": "Elle est partie il y a une semaine.", "glosses": [
+          { "w": 0, "fr": "elle est partie", "tags": "v passe 3 f sg" },
+          { "w": 1, "fr": "il y a", "tags": "adv acc", "note": "{ar|قَبْلَ أُسْبُوعٍ} « avant une semaine » : « il y a une semaine »" },
+          { "w": 2, "fr": "une semaine", "tags": "n m gen" }
+        ] },
+        { "speaker": "A", "ar": "مَنْ ذَهَبَ مَعَهَا؟", "fr": "Qui est parti avec elle ?", "glosses": [
+          { "w": 1, "fr": "il est parti", "tags": "v passe 3 m sg" },
+          { "w": 2, "fr": "avec elle", "tags": "adv", "note": "{ar|مَعَ} + {ar|هَا} « elle »" }
+        ] },
+        { "speaker": "B", "ar": "ذَهَبَ مَعَهَا أَخُونَا إِبْرَاهِيمُ.", "fr": "Notre frère Ibrāhīm est parti avec elle.", "glosses": [
+          { "w": 0, "fr": "il est parti", "tags": "v passe 3 m sg" },
+          { "w": 1, "fr": "avec elle", "tags": "adv" },
+          { "w": 2, "fr": "notre frère", "tags": "n m nom", "note": "{ar|أَخٌ} avec {ar|نَا} « notre » : au nominatif, il prend un {ar|و}" },
+          { "w": 3, "fr": "Ibrāhīm", "tags": "npr nom", "note": "nom propre non arabe de plus de trois lettres : pas de tanwin" }
+        ] },
+        { "speaker": "A", "ar": "كَيْفَ حَالُكُنَّ؟", "fr": "Comment allez-vous ?", "glosses": [
+          { "w": 0, "fr": "comment", "tags": "interr" },
+          { "w": 1, "fr": "votre état", "tags": "n m nom", "note": "{ar|حَالٌ} + {ar|كُنَّ} « votre » (à des femmes)" }
+        ] },
+        { "speaker": "B", "ar": "نَحْنُ بِخَيْرٍ وَالْحَمْدُ لِلَّهِ.", "fr": "Nous allons bien, louange à Allah.", "glosses": [
+          { "w": 0, "fr": "nous", "tags": "pron 1 pl" },
+          { "w": 1, "fr": "bien", "tags": "n m gen", "note": "{ar|بِ} + {ar|خَيْرٍ} « du bien », au génitif après {ar|بِ}" }
+        ] },
+        { "speaker": "A", "ar": "فِي أَيِّ مَدْرَسَةٍ أَنْتُنَّ؟", "fr": "Dans quelle école êtes-vous ?", "glosses": [
+          { "w": 1, "fr": "quelle", "tags": "interr gen", "note": "{ar|أَيُّ} « quel », au génitif après {ar|فِي}, annexé à {ar|مَدْرَسَةٍ}" },
+          { "w": 2, "fr": "école", "tags": "n f gen" },
+          { "w": 3, "fr": "vous (à des femmes)", "tags": "pron 2 f pl" }
+        ] },
+        { "speaker": "B", "ar": "نَحْنُ فِي الْمَدْرَسَةِ الْمُتَوَسِّطَةِ.", "fr": "Nous sommes au collège.", "glosses": [
+          { "w": 0, "fr": "nous", "tags": "pron 1 pl" },
+          { "w": 3, "fr": "moyenne", "tags": "adj f gen", "note": "{ar|الْمَدْرَسَةُ الْمُتَوَسِّطَةُ} : le collège" }
+        ] },
+        { "speaker": "A", "ar": "مَتَى اخْتِبَارُكُنَّ؟", "fr": "Quand est votre examen ?", "glosses": [
+          { "w": 0, "fr": "quand", "tags": "interr" },
+          { "w": 1, "fr": "votre examen", "tags": "n m nom", "note": "{ar|اِخْتِبَارٌ} + {ar|كُنَّ} « votre » (à des femmes)" }
+        ] },
+        { "speaker": "B", "ar": "اِخْتِبَارُنَا بَعْدَ شَهْرٍ.", "fr": "Notre examen est dans un mois.", "glosses": [
+          { "w": 0, "fr": "notre examen", "tags": "n m nom", "note": "{ar|اِخْتِبَارٌ} + {ar|نَا} « notre »" },
+          { "w": 1, "fr": "dans", "tags": "adv acc", "note": "{ar|بَعْدَ شَهْرٍ} « après un mois » : « dans un mois »" },
+          { "w": 2, "fr": "un mois", "tags": "n m gen" }
+        ] },
+        { "speaker": "A", "ar": "أَذَهَبْتُنَّ إِلَى الْمَدْرَسَةِ الْيَوْمَ؟", "fr": "Êtes-vous allées à l'école aujourd'hui ?", "glosses": [
+          { "w": 0, "fr": "êtes-vous allées", "tags": "v passe 2 f pl", "note": "{ar|أَ} (la question) + {ar|ذَهَبْتُنَّ} : {ar|تُنَّ} « vous » (des femmes)" },
+          { "w": 3, "fr": "aujourd'hui", "tags": "adv acc" }
+        ] },
+        { "speaker": "B", "ar": "نَعَمْ. ذَهَبْنَا وَرَجَعْنَا.", "fr": "Oui. Nous y sommes allées et nous sommes revenues.", "glosses": [
+          { "w": 1, "fr": "nous sommes allées", "tags": "v passe 1 pl" },
+          { "w": 2, "fr": "et nous sommes revenues", "tags": "v passe 1 pl", "note": "{ar|وَ} « et » + {ar|رَجَعْنَا}" }
+        ] }
       ]
     },
     {
