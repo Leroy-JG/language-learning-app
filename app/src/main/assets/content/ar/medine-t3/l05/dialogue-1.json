@@ -8,6 +8,7 @@
       "id": "medine-t3.l05.dialogue-1#1",
       "type": "dialogue",
       "title": "Dans le bureau du directeur",
+      "translation": false,
       "intro": "Mahdī, un visiteur venu du Pakistan, frappe à la porte du directeur d'un institut de langue arabe. Écoute les participes : {ar|زَائِرٌ}, {ar|مُحَاضِرٌ}, {ar|حَاجًّا}, {ar|النَّاطِقِينَ}, et un verbe creux au passif : {ar|قِيلَ}.",
       "speakers": {
         "N": { "name": "Le récit", "voice": "m7" },
@@ -15,41 +16,50 @@
         "M": { "name": "Mahdī", "voice": "m2" }
       },
       "lines": [
-        { "speaker": "N", "ar": "يُسْمَعُ طَرْقٌ عَلَى الْبَابِ.", "fr": "On entend frapper à la porte." },
+        { "speaker": "N", "ar": "يُسْمَعُ طَرْقٌ عَلَى الْبَابِ.", "fr": "On entend frapper à la porte.", "glosses": [
+          { "w": 0, "fr": "on entend", "tags": "v present passif 3 m sg nom" },
+          { "w": 1, "fr": "un frappement", "tags": "nact m nom", "note": "substitut du sujet" }
+        ] },
         { "speaker": "D", "ar": "اُدْخُلْ.", "fr": "Entre." },
-        { "speaker": "N", "ar": "يَدْخُلُ شَابٌّ وَيُسَلِّمُ.", "fr": "Un jeune homme entre et salue." },
-        {
-          "speaker": "D",
-          "ar": "وَعَلَيْكُمُ السَّلَامُ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ. أَطَالِبٌ جَدِيدٌ أَنْتَ؟",
-          "fr": "Et sur vous la paix, la miséricorde d'Allah et ses bénédictions. Es-tu un nouvel étudiant ?"
-        },
-        { "speaker": "M", "ar": "لَا. أَنَا زَائِرٌ.", "fr": "Non. Je suis un visiteur." },
-        {
-          "speaker": "D",
-          "ar": "أَهْلًا وَسَهْلًا. اِجْلِسْ. مِنْ أَيْنَ أَنْتَ؟",
-          "fr": "Bienvenue. Assieds-toi. D'où es-tu ?"
-        },
-        {
-          "speaker": "M",
-          "ar": "أَنَا مِنْ بَاكِسْتَانَ. أَنَا مُحَاضِرٌ فِي مَعْهَدِ اللُّغَةِ الْعَرَبِيَّةِ بِلَاهُورَ.",
-          "fr": "Je viens du Pakistan. Je suis conférencier à l'institut de langue arabe de Lahore."
-        },
-        {
-          "speaker": "M",
-          "ar": "جِئْتُ حَاجًّا، فَاغْتَنَمْتُ هٰذِهِ الْفُرْصَةَ لِزِيَارَةِ مَعْهَدِكُمُ الشَّهِيرِ.",
-          "fr": "Je suis venu en pèlerin, alors j'ai profité de cette occasion pour visiter votre célèbre institut."
-        },
-        {
-          "speaker": "M",
-          "ar": "قِيلَ لِي إِنَّهُ أَحْسَنُ مَعْهَدٍ لِتَعْلِيمِ اللُّغَةِ الْعَرَبِيَّةِ لِغَيْرِ النَّاطِقِينَ بِهَا، فَأُحِبُّ أَنْ أَطَّلِعَ عَلَى مَنَاهِجِهِ وَكُتُبِهِ.",
-          "fr": "On m'a dit que c'est le meilleur institut pour enseigner l'arabe aux non-arabophones ; j'aimerais donc prendre connaissance de ses programmes et de ses livres."
-        },
+        { "speaker": "N", "ar": "يَدْخُلُ شَابٌّ وَيُسَلِّمُ.", "fr": "Un jeune homme entre et salue.", "glosses": [
+          { "w": 1, "fr": "un jeune homme", "tags": "n m nom" },
+          { "w": 2, "fr": "et salue", "tags": "v present 3 m sg nom" }
+        ] },
+        { "speaker": "D", "ar": "وَعَلَيْكُمُ السَّلَامُ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ. أَطَالِبٌ جَدِيدٌ أَنْتَ؟", "fr": "Et sur vous la paix, la miséricorde d'Allah et ses bénédictions. Es-tu un nouvel étudiant ?" },
+        { "speaker": "M", "ar": "لَا. أَنَا زَائِرٌ.", "fr": "Non. Je suis un visiteur.", "glosses": [
+          { "w": 2, "fr": "un visiteur", "tags": "pa m nom", "note": "participe actif de {ar|زَارَ} : le {ar|ا} du verbe devient une hamza" }
+        ] },
+        { "speaker": "D", "ar": "أَهْلًا وَسَهْلًا. اِجْلِسْ. مِنْ أَيْنَ أَنْتَ؟", "fr": "Bienvenue. Assieds-toi. D'où es-tu ?", "glosses": [
+          { "w": 0, "fr": "bienvenue", "tags": "expr", "note": "{ar|أَهْلًا وَسَهْلًا}" }
+        ] },
+        { "speaker": "M", "ar": "أَنَا مِنْ بَاكِسْتَانَ. أَنَا مُحَاضِرٌ فِي مَعْهَدِ اللُّغَةِ الْعَرَبِيَّةِ بِلَاهُورَ.", "fr": "Je viens du Pakistan. Je suis conférencier à l'institut de langue arabe de Lahore.", "glosses": [
+          { "w": 4, "fr": "un conférencier", "tags": "pa m nom" },
+          { "w": 9, "fr": "à Lahore", "tags": "npr gen", "note": "sans kasra : nom propre étranger" }
+        ] },
+        { "speaker": "M", "ar": "جِئْتُ حَاجًّا، فَاغْتَنَمْتُ هٰذِهِ الْفُرْصَةَ لِزِيَارَةِ مَعْهَدِكُمُ الشَّهِيرِ.", "fr": "Je suis venu en pèlerin, alors j'ai profité de cette occasion pour visiter votre célèbre institut.", "glosses": [
+          { "w": 0, "fr": "je suis venu", "tags": "v passe 1 sg" },
+          { "w": 1, "fr": "en pèlerin", "tags": "pa m acc", "note": "participe actif de {ar|حَجَّ}, à l'accusatif : il dit dans quel état" },
+          { "w": 2, "fr": "alors j'ai profité de", "tags": "v passe 1 sg" },
+          { "w": 4, "fr": "l'occasion", "tags": "n f acc" },
+          { "w": 5, "fr": "pour visiter", "tags": "nact f gen" },
+          { "w": 7, "fr": "célèbre", "tags": "adj m gen" }
+        ] },
+        { "speaker": "M", "ar": "قِيلَ لِي إِنَّهُ أَحْسَنُ مَعْهَدٍ لِتَعْلِيمِ اللُّغَةِ الْعَرَبِيَّةِ لِغَيْرِ النَّاطِقِينَ بِهَا، فَأُحِبُّ أَنْ أَطَّلِعَ عَلَى مَنَاهِجِهِ وَكُتُبِهِ.", "fr": "On m'a dit que c'est le meilleur institut pour enseigner l'arabe aux non-arabophones ; j'aimerais donc prendre connaissance de ses programmes et de ses livres.", "glosses": [
+          { "w": 0, "fr": "on a dit", "tags": "v passe passif 3 m sg", "note": "passif de {ar|قَالَ} : « il a été dit »" },
+          { "w": 2, "fr": "que c'est", "tags": "part", "note": "après {ar|قِيلَ}, on emploie {ar|إِنَّ}" },
+          { "w": 3, "fr": "le meilleur", "tags": "adj m sg nom", "note": "comparatif annexé : {ar|أَحْسَنُ مَعْهَدٍ} « le meilleur institut »" },
+          { "w": 5, "fr": "pour l'enseignement (de)", "tags": "nact m gen" },
+          { "w": 8, "fr": "à d'autres que", "tags": "n gen", "note": "{ar|لِ} + {ar|غَيْرِ}" },
+          { "w": 9, "fr": "ceux qui parlent", "tags": "pa m pl gen", "note": "{ar|لِغَيْرِ النَّاطِقِينَ بِهَا} « aux non-arabophones » (mot à mot : à d'autres que ceux qui la parlent)" },
+          { "w": 11, "fr": "alors j'aimerais", "tags": "v present 1 sg nom" },
+          { "w": 13, "fr": "prendre connaissance", "tags": "v present 1 sg acc", "note": "{ar|اِطَّلَعَ عَلَى} « prendre connaissance de »" },
+          { "w": 15, "fr": "ses programmes", "tags": "n m pl gen", "note": "pluriel de {ar|مَنْهَجٌ}" }
+        ] },
         { "speaker": "D", "ar": "مَرْحَبًا بِكَ. مَا اسْمُكَ؟", "fr": "Bienvenue. Quel est ton nom ?" },
-        {
-          "speaker": "M",
-          "ar": "اِسْمِي مَهْدِيُّ بْنُ عَبْدِ الْهَادِي.",
-          "fr": "Je m'appelle Mahdī, fils de ʿAbd al-Hādī."
-        }
+        { "speaker": "M", "ar": "اِسْمِي مَهْدِيُّ بْنُ عَبْدِ الْهَادِي.", "fr": "Je m'appelle Mahdī, fils de ʿAbd al-Hādī.", "glosses": [
+          { "w": 2, "fr": "fils (de)", "tags": "n m nom", "note": "sans alif entre un prénom et celui du père ; le prénom perd alors son tanwin" },
+          { "w": 4, "fr": "al-Hādī", "tags": "npr gen", "note": "sa fin ({ar|ي}) ne montre pas le génitif" }
+        ] }
       ]
     },
     {

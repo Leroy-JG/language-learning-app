@@ -8,6 +8,7 @@
       "id": "medine-t3.l04.dialogue-1#1",
       "type": "dialogue",
       "title": "Un mot écrit au tableau",
+      "translation": false,
       "intro": "Des étudiants veulent connaître le résultat de l'examen mensuel. Le professeur remarque ensuite quelque chose d'écrit au tableau. Écoute les participes : {ar|نَاجِحٌ}, {ar|رَاسِبٌ}, {ar|مَكْتُوبٌ}, {ar|مَفْتُوحٌ}.",
       "speakers": {
         "B": { "name": "Barāʾ", "voice": "m7" },
@@ -18,47 +19,49 @@
         "G": { "name": "Ghālib", "voice": "m10" }
       },
       "lines": [
-        {
-          "speaker": "B",
-          "ar": "نُرِيدُ أَنْ نَعْرِفَ نَتِيجَةَ الِاخْتِبَارِ الشَّهْرِيِّ يَا أُسْتَاذُ.",
-          "fr": "Nous voulons connaître le résultat de l'examen mensuel, professeur."
-        },
-        {
-          "speaker": "H",
-          "ar": "كَمْ رَاسِبًا فِي فَصْلِنَا يَا أُسْتَاذُ؟",
-          "fr": "Combien y a-t-il de recalés dans notre classe, professeur ?"
-        },
-        {
-          "speaker": "T",
-          "ar": "كُلُّكُمْ نَاجِحٌ، وَالْحَمْدُ لِلَّهِ.",
-          "fr": "Vous avez tous réussi, louange à Allah."
-        },
-        {
-          "speaker": "K",
-          "ar": "نَحْنُ مَسْرُورُونَ. هَلْ مِنْ رَاسِبٍ فِي الْفُصُولِ الْأُخْرَى؟",
-          "fr": "Nous sommes contents. Y a-t-il des recalés dans les autres classes ?"
-        },
-        {
-          "speaker": "T",
-          "ar": "نَعَمْ، وَلٰكِنَّ الرَّاسِبِينَ قَلِيلُونَ. مَنْ كَاتِبُ هٰذَا عَلَى السَّبُّورَةِ؟",
-          "fr": "Oui, mais les recalés sont peu nombreux. Qui est l'auteur de ceci, sur le tableau ?"
-        },
-        {
-          "speaker": "D",
-          "ar": "مَا نَدْرِي. وَجَدْنَاهُ مَكْتُوبًا عِنْدَمَا دَخَلْنَا الْفَصْلَ. يُتْرَكُ الْفَصْلُ مَفْتُوحًا فَيَدْخُلُهُ طُلَّابٌ مِنْ جِهَاتٍ مُخْتَلِفَةٍ.",
-          "fr": "Nous ne savons pas. Nous l'avons trouvé écrit quand nous sommes entrés dans la classe. La classe est laissée ouverte, et des étudiants de différents côtés y entrent."
-        },
-        {
-          "speaker": "T",
-          "ar": "مَاذَا نَعْمَلُ؟ فَالْقُفْلُ مَكْسُورٌ. هَلْ مِنْ ذَاهِبٍ إِلَى السُّوقِ الْيَوْمَ؟",
-          "fr": "Que faire ? Le cadenas est cassé. Y a-t-il quelqu'un qui va au marché aujourd'hui ?"
-        },
-        { "speaker": "G", "ar": "أَنَا ذَاهِبٌ، إِنْ شَاءَ اللَّهُ.", "fr": "J'y vais, s'il plaît à Allah." },
-        {
-          "speaker": "T",
-          "ar": "أَرْجُو أَنْ تَشْتَرِيَ قُفْلًا جَيِّدًا.",
-          "fr": "J'espère que tu achèteras un bon cadenas."
-        },
+        { "speaker": "B", "ar": "نُرِيدُ أَنْ نَعْرِفَ نَتِيجَةَ الِاخْتِبَارِ الشَّهْرِيِّ يَا أُسْتَاذُ.", "fr": "Nous voulons connaître le résultat de l'examen mensuel, professeur.", "glosses": [
+          { "w": 3, "fr": "le résultat (de)", "tags": "n f acc" },
+          { "w": 5, "fr": "mensuel", "tags": "adj m gen" }
+        ] },
+        { "speaker": "H", "ar": "كَمْ رَاسِبًا فِي فَصْلِنَا يَا أُسْتَاذُ؟", "fr": "Combien y a-t-il de recalés dans notre classe, professeur ?", "glosses": [
+          { "w": 1, "fr": "recalé", "tags": "pa m sg acc", "note": "participe actif de {ar|رَسَبَ} ; après {ar|كَمْ}, le nom est d'ordinaire au singulier et à l'accusatif" }
+        ] },
+        { "speaker": "T", "ar": "كُلُّكُمْ نَاجِحٌ، وَالْحَمْدُ لِلَّهِ.", "fr": "Vous avez tous réussi, louange à Allah.", "glosses": [
+          { "w": 1, "fr": "a réussi", "tags": "pa m sg nom", "note": "participe actif de {ar|نَجَحَ} ; il s'accorde ici avec {ar|كُلُّ}, au singulier" }
+        ] },
+        { "speaker": "K", "ar": "نَحْنُ مَسْرُورُونَ. هَلْ مِنْ رَاسِبٍ فِي الْفُصُولِ الْأُخْرَى؟", "fr": "Nous sommes contents. Y a-t-il des recalés dans les autres classes ?", "glosses": [
+          { "w": 1, "fr": "contents", "tags": "pp m pl nom" },
+          { "w": 2, "fr": "y a-t-il", "tags": "interr", "note": "{ar|هَلْ مِنْ رَاسِبٍ} « y a-t-il un recalé ? » : ici, {ar|مِنْ} ne se traduit pas" },
+          { "w": 4, "fr": "un recalé", "tags": "pa m gen" }
+        ] },
+        { "speaker": "T", "ar": "نَعَمْ، وَلٰكِنَّ الرَّاسِبِينَ قَلِيلُونَ. مَنْ كَاتِبُ هٰذَا عَلَى السَّبُّورَةِ؟", "fr": "Oui, mais les recalés sont peu nombreux. Qui est l'auteur de ceci, sur le tableau ?", "glosses": [
+          { "w": 2, "fr": "les recalés", "tags": "pa m pl acc", "note": "nom de {ar|لٰكِنَّ}" },
+          { "w": 3, "fr": "peu nombreux", "tags": "adj m pl nom" },
+          { "w": 5, "fr": "l'auteur (de)", "tags": "pa m nom", "note": "participe actif de {ar|كَتَبَ} : « celui qui a écrit »" }
+        ] },
+        { "speaker": "D", "ar": "مَا نَدْرِي. وَجَدْنَاهُ مَكْتُوبًا عِنْدَمَا دَخَلْنَا الْفَصْلَ. يُتْرَكُ الْفَصْلُ مَفْتُوحًا فَيَدْخُلُهُ طُلَّابٌ مِنْ جِهَاتٍ مُخْتَلِفَةٍ.", "fr": "Nous ne savons pas. Nous l'avons trouvé écrit quand nous sommes entrés dans la classe. La classe est laissée ouverte, et des étudiants de différents côtés y entrent.", "glosses": [
+          { "w": 1, "fr": "nous savons", "tags": "v present 1 pl nom", "note": "présent de {ar|دَرَى}" },
+          { "w": 2, "fr": "nous l'avons trouvé", "tags": "v passe 1 pl", "note": "{ar|وَجَدْنَا} + {ar|هُ} « le »" },
+          { "w": 3, "fr": "écrit", "tags": "pp m acc", "note": "à l'accusatif : il dit dans quel état" },
+          { "w": 7, "fr": "est laissée", "tags": "v present passif 3 m sg nom", "note": "passif de {ar|يَتْرُكُ}" },
+          { "w": 9, "fr": "ouverte", "tags": "pp m acc", "note": "à l'accusatif : il dit dans quel état" },
+          { "w": 10, "fr": "et y entrent", "tags": "v present 3 m sg nom", "note": "{ar|فَ} + {ar|يَدْخُلُ} + {ar|هُ} « la » (la classe) ; le sujet ({ar|طُلَّابٌ}) vient après : le verbe reste au singulier" },
+          { "w": 13, "fr": "côtés", "tags": "n f pl gen" }
+        ] },
+        { "speaker": "T", "ar": "مَاذَا نَعْمَلُ؟ فَالْقُفْلُ مَكْسُورٌ. هَلْ مِنْ ذَاهِبٍ إِلَى السُّوقِ الْيَوْمَ؟", "fr": "Que faire ? Le cadenas est cassé. Y a-t-il quelqu'un qui va au marché aujourd'hui ?", "glosses": [
+          { "w": 1, "fr": "faisons-nous", "tags": "v present 1 pl nom" },
+          { "w": 2, "fr": "car le cadenas", "tags": "n m nom" },
+          { "w": 3, "fr": "cassé", "tags": "pp m nom" },
+          { "w": 6, "fr": "qui va", "tags": "pa m gen", "note": "{ar|هَلْ مِنْ ذَاهِبٍ} « y a-t-il quelqu'un qui va ? »" }
+        ] },
+        { "speaker": "G", "ar": "أَنَا ذَاهِبٌ، إِنْ شَاءَ اللَّهُ.", "fr": "J'y vais, s'il plaît à Allah.", "glosses": [
+          { "w": 1, "fr": "(je) vais", "tags": "pa m nom", "note": "participe actif de {ar|ذَهَبَ}" }
+        ] },
+        { "speaker": "T", "ar": "أَرْجُو أَنْ تَشْتَرِيَ قُفْلًا جَيِّدًا.", "fr": "J'espère que tu achèteras un bon cadenas.", "glosses": [
+          { "w": 0, "fr": "j'espère", "tags": "v present 1 sg nom" },
+          { "w": 2, "fr": "achètes", "tags": "v present 2 m sg acc", "note": "à l'accusatif après {ar|أَنْ} : le {ar|ي} final prend la fatha" },
+          { "w": 3, "fr": "un cadenas", "tags": "n m acc" }
+        ] },
         { "speaker": "G", "ar": "إِنْ شَاءَ اللَّهُ.", "fr": "S'il plaît à Allah." }
       ]
     },

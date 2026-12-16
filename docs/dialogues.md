@@ -123,4 +123,4 @@ et 4 : surtout les mots nouveaux. Vérifier la **fin** de chaque dialogue (un ou
   `pp`) avant le cours 27 du tome 2 (`adj` à la place) ; « ici » pour une marque qui sert à plusieurs personnes
   (`تَ` « tu » ou « elle », `يَ` « il », « ils », « elles ») ; « Tu » avec majuscule quand on s'adresse à Allah.
 
-**État** : tome 2, chapitres 1 à 20 écrits (pas de dialogue au chapitre 13) ; relus jusqu’au chapitre 18. Reste : tome 2 à partir de `l21` (`l21`, `r02`, `l25` à `l31`, `r03`, `r04`), tomes 3 et 4. Validation stricte avant chaque envoi (une erreur de validation est partie deux fois sur GitHub : vérifier le code de sortie de Gradle, pas seulement sa sortie filtrée).
+**État** : tome 2 entièrement écrit et relu (pas de dialogue au chapitre 13) ; tome 3 : `l02` et `l03` écrits. Reste : tome 3 à partir de `l04`, tome 4. Au tome 3, on glose les mots nouveaux (cartes du chapitre ou d'un chapitre plus loin, mots absents des cartes) et les formes difficiles, avec moins de notes. Validation stricte avant chaque envoi (une erreur de validation est partie deux fois sur GitHub : vérifier le code de sortie de Gradle, pas seulement sa sortie filtrée).

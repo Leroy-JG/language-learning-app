@@ -8,6 +8,7 @@
       "id": "medine-t3.l04.dialogue-2#1",
       "type": "dialogue",
       "title": "Le voleur et la voleuse",
+      "translation": false,
       "intro": "Le professeur fait lire un verset à ʿĀrif, puis il reprend Manṣūr, qui veut sortir pendant le cours. Repère les participes : {ar|السَّارِقُ}, {ar|قَارِئٌ}, {ar|كَافِلُ}, {ar|مَمْنُوعٌ}.",
       "speakers": {
         "T": { "name": "Le professeur", "voice": "m1" },
@@ -15,53 +16,62 @@
         "M": { "name": "Manṣūr", "voice": "m13" }
       },
       "lines": [
-        {
-          "speaker": "T",
-          "ar": "اِقْرَأِ الْآيَةَ الْوَارِدَةَ فِي الدَّرْسِ يَا عَارِفُ.",
-          "fr": "Lis le verset mentionné dans la leçon, ʿĀrif."
-        },
-        {
-          "speaker": "A",
-          "ar": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ. بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيمِ. وَالسَّارِقُ وَالسَّارِقَةُ فَاقْطَعُوا أَيْدِيَهُمَا جَزَاءً بِمَا كَسَبَا.",
-          "fr": "Je cherche refuge auprès d'Allah contre Satan le maudit. Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux. « Le voleur et la voleuse : coupez-leur la main, en rétribution de ce qu'ils ont acquis. » (Coran 5:38)"
-        },
-        {
-          "speaker": "T",
-          "ar": "مَا شَاءَ اللَّهُ! إِنَّكَ قَارِئٌ جَيِّدٌ. لَمْ أَسْمَعْكَ تَقْرَأُ الْقُرْآنَ مِنْ قَبْلُ. أَحَافِظٌ أَنْتَ؟",
-          "fr": "Ce qu'Allah veut ! Tu es un bon lecteur. Je ne t'ai jamais entendu lire le Coran auparavant. L'as-tu appris par cœur ?"
-        },
+        { "speaker": "T", "ar": "اِقْرَأِ الْآيَةَ الْوَارِدَةَ فِي الدَّرْسِ يَا عَارِفُ.", "fr": "Lis le verset mentionné dans la leçon, ʿĀrif.", "glosses": [
+          { "w": 2, "fr": "mentionné", "tags": "pa f acc", "note": "« qui se trouve » : participe actif de {ar|وَرَدَ}" }
+        ] },
+        { "speaker": "A", "ar": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ. بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيمِ. وَالسَّارِقُ وَالسَّارِقَةُ فَاقْطَعُوا أَيْدِيَهُمَا جَزَاءً بِمَا كَسَبَا.", "fr": "Je cherche refuge auprès d'Allah contre Satan le maudit. Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux. « Le voleur et la voleuse : coupez-leur la main, en rétribution de ce qu'ils ont acquis. » (Coran 5:38)", "glosses": [
+          { "w": 0, "fr": "je cherche refuge", "tags": "v present 1 sg nom", "note": "présent de {ar|عَاذَ}" },
+          { "w": 9, "fr": "et le voleur", "tags": "pa m nom" },
+          { "w": 10, "fr": "et la voleuse", "tags": "pa f nom" },
+          { "w": 11, "fr": "coupez donc", "tags": "v imp 2 m pl" },
+          { "w": 12, "fr": "leurs mains", "tags": "n f pl acc", "note": "pluriel de {ar|يَدٌ} + {ar|هُمَا} « à eux deux »" },
+          { "w": 13, "fr": "en rétribution", "tags": "nact m acc" },
+          { "w": 14, "fr": "de ce que", "tags": "prep", "note": "{ar|بِ} + {ar|مَا} « ce que »" },
+          { "w": 15, "fr": "ils ont acquis", "tags": "v passe 3 m du", "note": "« eux deux »" }
+        ] },
+        { "speaker": "T", "ar": "مَا شَاءَ اللَّهُ! إِنَّكَ قَارِئٌ جَيِّدٌ. لَمْ أَسْمَعْكَ تَقْرَأُ الْقُرْآنَ مِنْ قَبْلُ. أَحَافِظٌ أَنْتَ؟", "fr": "Ce qu'Allah veut ! Tu es un bon lecteur. Je ne t'ai jamais entendu lire le Coran auparavant. L'as-tu appris par cœur ?", "glosses": [
+          { "w": 4, "fr": "lecteur", "tags": "pa m nom" },
+          { "w": 7, "fr": "je t'ai entendu", "tags": "v present 1 sg jus", "note": "{ar|أَسْمَعْ} (au jussif après {ar|لَمْ}) + {ar|كَ} « te »" },
+          { "w": 8, "fr": "lire", "tags": "v present 2 m sg nom", "note": "mot à mot : « (tu) lis »" },
+          { "w": 11, "fr": "auparavant", "tags": "adv inv", "note": "{ar|مِنْ قَبْلُ} : ici, sans le nom qui le suit (il est sous-entendu), {ar|قَبْلُ} prend la damma et ne change plus" },
+          { "w": 12, "fr": "sais-tu par cœur", "tags": "pa m nom", "note": "{ar|أَ} (la question) + {ar|حَافِظٌ} « qui sait par cœur »" }
+        ] },
         { "speaker": "A", "ar": "نَعَمْ.", "fr": "Oui." },
-        {
-          "speaker": "T",
-          "ar": "مَا أَنَا بِغَافِلٍ عَمَّا تَعْمَلُ يَا مَنْصُورُ.",
-          "fr": "Je ne suis pas inattentif à ce que tu fais, Manṣūr."
-        },
-        {
-          "speaker": "M",
-          "ar": "أَرْجُو أَنْ تَسْمَحَ لِي بِالْخُرُوجِ، فَإِنِّي أُرِيدُ أَنْ أَذْهَبَ إِلَى النَّاسِخِ.",
-          "fr": "J'espère que tu me permettras de sortir, car je veux aller chez le copiste."
-        },
-        {
-          "speaker": "T",
-          "ar": "لَا أَسْمَحُ لَكَ بِذٰلِكَ. أَلَا تَعْرِفُ أَنَّ الْخُرُوجَ فِي أَثْنَاءِ الدَّرْسِ مَمْنُوعٌ؟",
-          "fr": "Je ne te le permets pas. Ne sais-tu pas que sortir pendant le cours est interdit ?"
-        },
+        { "speaker": "T", "ar": "مَا أَنَا بِغَافِلٍ عَمَّا تَعْمَلُ يَا مَنْصُورُ.", "fr": "Je ne suis pas inattentif à ce que tu fais, Manṣūr.", "glosses": [
+          { "w": 2, "fr": "inattentif", "tags": "adj m gen", "note": "{ar|بِ} + {ar|غَافِلٍ} : après {ar|مَا} de négation, ce {ar|بِ} renforce la négation" },
+          { "w": 3, "fr": "à ce que", "tags": "prep", "note": "{ar|عَنْ} + {ar|مَا} « ce que »" }
+        ] },
+        { "speaker": "M", "ar": "أَرْجُو أَنْ تَسْمَحَ لِي بِالْخُرُوجِ، فَإِنِّي أُرِيدُ أَنْ أَذْهَبَ إِلَى النَّاسِخِ.", "fr": "J'espère que tu me permettras de sortir, car je veux aller chez le copiste.", "glosses": [
+          { "w": 2, "fr": "permettes", "tags": "v present 2 m sg acc" },
+          { "w": 5, "fr": "car je", "tags": "part", "note": "{ar|فَ} + {ar|إِنَّ} + {ar|ي} « je »" },
+          { "w": 10, "fr": "le copiste", "tags": "pa m gen", "note": "participe actif de {ar|نَسَخَ} « copier »" }
+        ] },
+        { "speaker": "T", "ar": "لَا أَسْمَحُ لَكَ بِذٰلِكَ. أَلَا تَعْرِفُ أَنَّ الْخُرُوجَ فِي أَثْنَاءِ الدَّرْسِ مَمْنُوعٌ؟", "fr": "Je ne te le permets pas. Ne sais-tu pas que sortir pendant le cours est interdit ?", "glosses": [
+          { "w": 9, "fr": "pendant", "tags": "n m pl gen", "note": "{ar|فِي أَثْنَاءِ} « pendant »" },
+          { "w": 11, "fr": "interdit", "tags": "pp m nom" }
+        ] },
         { "speaker": "M", "ar": "أَنَا آسِفٌ يَا أُسْتَاذُ.", "fr": "Je suis désolé, professeur." },
-        {
-          "speaker": "T",
-          "ar": "أَتَذْكُرُ الْحَدِيثَ الْوَارِدَ فِي الدَّرْسِ السَّابِقِ؟",
-          "fr": "Te souviens-tu du hadith mentionné dans la leçon précédente ?"
-        },
-        {
-          "speaker": "M",
-          "ar": "نَعَمْ. عَنْ سَهْلِ بْنِ سَعْدٍ عَنِ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ: أَنَا وَكَافِلُ الْيَتِيمِ فِي الْجَنَّةِ هٰكَذَا. وَأَشَارَ بِالسَّبَّابَةِ وَالْوُسْطَى، وَفَرَّجَ بَيْنَهُمَا.",
-          "fr": "Oui. D'après Sahl ibn Saʿd, d'après le Prophète (que la prière et la paix d'Allah soient sur lui), qui a dit : « Moi et celui qui prend en charge l'orphelin, nous serons au Paradis comme cela. » Et il montra l'index et le majeur, et les écarta l'un de l'autre."
-        },
-        {
-          "speaker": "T",
-          "ar": "أَحْسَنْتَ يَا مَنْصُورُ. أَرْجُو أَنْ تَكُونَ سَامِعًا لِلدَّرْسِ وَفَاهِمًا لَهُ.",
-          "fr": "Bravo, Manṣūr. J'espère que tu écoutes la leçon et que tu la comprends."
-        }
+        { "speaker": "T", "ar": "أَتَذْكُرُ الْحَدِيثَ الْوَارِدَ فِي الدَّرْسِ السَّابِقِ؟", "fr": "Te souviens-tu du hadith mentionné dans la leçon précédente ?", "glosses": [
+          { "w": 0, "fr": "te souviens-tu", "tags": "v present 2 m sg nom", "note": "{ar|أَ} (la question) + {ar|تَذْكُرُ}" },
+          { "w": 2, "fr": "mentionné", "tags": "pa m acc" },
+          { "w": 5, "fr": "précédente", "tags": "pa m gen" }
+        ] },
+        { "speaker": "M", "ar": "نَعَمْ. عَنْ سَهْلِ بْنِ سَعْدٍ عَنِ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ: أَنَا وَكَافِلُ الْيَتِيمِ فِي الْجَنَّةِ هٰكَذَا. وَأَشَارَ بِالسَّبَّابَةِ وَالْوُسْطَى، وَفَرَّجَ بَيْنَهُمَا.", "fr": "Oui. D'après Sahl ibn Saʿd, d'après le Prophète (que la prière et la paix d'Allah soient sur lui), qui a dit : « Moi et celui qui prend en charge l'orphelin, nous serons au Paradis comme cela. » Et il montra l'index et le majeur, et les écarta l'un de l'autre.", "glosses": [
+          { "w": 3, "fr": "fils (de)", "tags": "n m gen", "note": "sans alif entre un prénom et celui du père" },
+          { "w": 13, "fr": "et celui qui prend en charge", "tags": "pa m nom", "note": "{ar|كَافِلُ الْيَتِيمِ} « celui qui prend en charge l'orphelin »" },
+          { "w": 14, "fr": "l'orphelin", "tags": "n m gen" },
+          { "w": 17, "fr": "comme cela", "tags": "adv" },
+          { "w": 18, "fr": "et il montra", "tags": "v passe 3 m sg" },
+          { "w": 19, "fr": "l'index", "tags": "n f gen" },
+          { "w": 20, "fr": "et le majeur", "tags": "n f gen", "note": "mot à mot : « celle du milieu »" },
+          { "w": 21, "fr": "et écarta", "tags": "v passe 3 m sg" },
+          { "w": 22, "fr": "entre eux deux", "tags": "adv acc" }
+        ] },
+        { "speaker": "T", "ar": "أَحْسَنْتَ يَا مَنْصُورُ. أَرْجُو أَنْ تَكُونَ سَامِعًا لِلدَّرْسِ وَفَاهِمًا لَهُ.", "fr": "Bravo, Manṣūr. J'espère que tu écoutes la leçon et que tu la comprends.", "glosses": [
+          { "w": 5, "fr": "sois", "tags": "v present 2 m sg acc" },
+          { "w": 6, "fr": "qui écoutes", "tags": "pa m acc", "note": "prédicat de {ar|تَكُونَ}" },
+          { "w": 8, "fr": "et qui comprends", "tags": "pa m acc" }
+        ] }
       ]
     },
     {
