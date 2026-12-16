@@ -261,6 +261,24 @@ Le tome 3 est le niveau « B1 » du parcours : la classe commence à se faire **
 - **Arabe de la classe** : impératif au masculin singulier, comme dans les livres du professeur ; harakat complètes ; vérifié comme
   tout le reste (règle n° 1).
 
+## 3 ter. L'ordre des leçons dans un chapitre : alterner (16 décembre)
+
+Règle de l'utilisateur : dans un chapitre, **jamais trois leçons de la même sorte à la suite** (Vocabulaire, Grammaire,
+Exercices, Dialogue ; les révisions ne comptent pas) et **jamais deux dialogues à la suite**, comme dans Busuu ; si
+c'est vraiment impossible sans placer une leçon avant ce dont elle a besoin, on le garde, mais on l'évite au mieux, avec
+logique. Règle absolue : **aucune leçon n'exige une règle ou un mot enseigné plus loin dans le chapitre**.
+
+- Sortes : `grammar` enseigne une règle ; `practice` (« Exercices ») fait pratiquer sans règle nouvelle (les exercices
+  du livre) ; chaque exercice vient de préférence juste après sa règle.
+- Outil : `python3 tools/ordre_lecons.py` (bilan), `… medine-t2 l27` (détail et leçons placées devant une règle,
+  à faire relire), `--ecrire` (écrit l'ordre dans `chapter.json`). Ses garanties sont décrites en tête du fichier ;
+  les cas relevés en relecture sont dans `tools/ordre_contraintes.json` (« A reste avant B »). Cours bonus : une leçon
+  d'exercices ne passe jamais devant une règle (elle en fait la synthèse).
+- Bilan au 16 décembre (Tomes de Médine) : 827 suites fautives → 206, chaque déplacement devant une règle relu par
+  des relecteurs indépendants (trois tours) ; ce qui reste vient de chapitres où les exercices du livre sont bien plus
+  nombreux que le reste (tome 2, chapitre 27 : 17 leçons d'exercices) ou de dialogues qui se suivent dans le livre.
+- Pour un nouveau chapitre : écrire les leçons, puis lancer l'outil et faire relire ses déplacements.
+
 ## 4. Étendre la palette (quand rien ne convient)
 
 On crée un nouveau type **seulement** si un vrai besoin pédagogique revient (au moins deux leçons) et
