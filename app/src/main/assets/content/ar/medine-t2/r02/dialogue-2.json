@@ -8,6 +8,7 @@
       "id": "medine-t2.r02.dialogue-2#1",
       "type": "dialogue",
       "title": "Le livre, les pages et le sac",
+      "translation": false,
       "intro": "Le nouvel enseignant interroge les étudiants sur le livre qu'ils lisent. Puis on parle de son sac.",
       "speakers": {
         "T": { "name": "Le nouvel enseignant", "voice": "m4" },
@@ -18,49 +19,80 @@
         "M": { "name": "ʿAmr", "voice": "m12" }
       },
       "lines": [
-        { "speaker": "T", "ar": "أَيَّ كِتَابٍ تَقْرَأُونَ؟", "fr": "Quel livre lisez-vous ?" },
-        {
-          "speaker": "A",
-          "ar": "نَقْرَأُ هٰذَا الْكِتَابَ. اِسْمُهُ قَصَصُ النَّبِيِّينَ.",
-          "fr": "Nous lisons ce livre. Il s'appelle « Les histoires des prophètes »."
-        },
-        { "speaker": "T", "ar": "لِمَنْ هُوَ؟", "fr": "De qui est-il ?" },
-        {
-          "speaker": "A",
-          "ar": "هُوَ لِفَضِيلَةِ الشَّيْخِ أَبِي الْحَسَنِ النَّدْوِيِّ.",
-          "fr": "Il est de Son Éminence le cheikh Abū l-Ḥasan an-Nadwī."
-        },
-        { "speaker": "T", "ar": "كَمْ صَفْحَةً قَرَأْتُمْ فِيهِ؟", "fr": "Combien de pages avez-vous lues ?" },
-        {
-          "speaker": "J",
-          "ar": "قَرَأْنَا ثَلَاثًا وَخَمْسِينَ صَفْحَةً.",
-          "fr": "Nous avons lu cinquante-trois pages."
-        },
-        {
-          "speaker": "A",
-          "ar": "الْكِتَابُ فِيهِ تِسْعُونَ صَفْحَةً. قَرَأْنَا مِنْهَا ثَلَاثًا وَخَمْسِينَ صَفْحَةً فَبَقِيَ سَبْعٌ وَثَلَاثُونَ صَفْحَةً.",
-          "fr": "Le livre a quatre-vingt-dix pages. Nous en avons lu cinquante-trois, donc il en reste trente-sept."
-        },
-        {
-          "speaker": "H",
-          "ar": "مَا أَجْمَلَ حَقِيبَتَكَ يَا أُسْتَاذُ! بِكَمِ اشْتَرَيْتَهَا؟",
-          "fr": "Que ton sac est beau, professeur ! Combien l'as-tu acheté ?"
-        },
-        {
-          "speaker": "T",
-          "ar": "اِشْتَرَيْتُهَا بِثَمَانِينَ رِيَالًا.",
-          "fr": "Je l'ai acheté pour quatre-vingts riyals."
-        },
-        {
-          "speaker": "S",
-          "ar": "أَنَا اشْتَرَيْتُ مِثْلَهَا بِسَبْعِينَ رِيَالًا.",
-          "fr": "Moi, j'en ai acheté un pareil pour soixante-dix riyals."
-        },
-        {
-          "speaker": "M",
-          "ar": "أَنَا اشْتَرَيْتُ حَقِيبَةً أَصْغَرَ مِنْهَا بِسِتِّينَ رِيَالًا.",
-          "fr": "Moi, j'ai acheté un sac plus petit que le sien pour soixante riyals."
-        }
+        { "speaker": "T", "ar": "أَيَّ كِتَابٍ تَقْرَأُونَ؟", "fr": "Quel livre lisez-vous ?", "glosses": [
+          { "w": 0, "fr": "quel", "tags": "interr acc", "note": "complément d'objet de {ar|تَقْرَأُونَ}" },
+          { "w": 1, "fr": "livre", "tags": "n m gen", "note": "au génitif : {ar|أَيَّ} lui est annexé" },
+          { "w": 2, "fr": "lisez-vous", "tags": "v present 2 m pl nom" }
+        ] },
+        { "speaker": "A", "ar": "نَقْرَأُ هٰذَا الْكِتَابَ. اِسْمُهُ قَصَصُ النَّبِيِّينَ.", "fr": "Nous lisons ce livre. Il s'appelle « Les histoires des prophètes ».", "glosses": [
+          { "w": 0, "fr": "nous lisons", "tags": "v present 1 pl nom" },
+          { "w": 2, "fr": "le livre", "tags": "n m acc" },
+          { "w": 3, "fr": "son nom", "tags": "n m nom" },
+          { "w": 4, "fr": "les histoires", "tags": "n m nom" },
+          { "w": 5, "fr": "des prophètes", "tags": "n m pl gen", "note": "pluriel masculin régulier de {ar|نَبِيٌّ}, au génitif" }
+        ] },
+        { "speaker": "T", "ar": "لِمَنْ هُوَ؟", "fr": "De qui est-il ?", "glosses": [
+          { "w": 0, "fr": "à qui", "tags": "interr", "note": "{ar|لِ} « à » + {ar|مَنْ} « qui »" }
+        ] },
+        { "speaker": "A", "ar": "هُوَ لِفَضِيلَةِ الشَّيْخِ أَبِي الْحَسَنِ النَّدْوِيِّ.", "fr": "Il est de Son Éminence le cheikh Abū l-Ḥasan an-Nadwī.", "glosses": [
+          { "w": 1, "fr": "de Son Éminence", "tags": "n f gen", "note": "{ar|لِ} « à » + {ar|فَضِيلَةِ} « l'éminence » : un titre de respect" },
+          { "w": 2, "fr": "le cheikh", "tags": "n m gen" },
+          { "w": 3, "fr": "Abū", "tags": "n m gen", "note": "{ar|أَبُو} au génitif : {ar|أَبِي}" },
+          { "w": 5, "fr": "an-Nadwī", "tags": "npr gen" }
+        ] },
+        { "speaker": "T", "ar": "كَمْ صَفْحَةً قَرَأْتُمْ فِيهِ؟", "fr": "Combien de pages avez-vous lues ?", "glosses": [
+          { "w": 0, "fr": "combien", "tags": "interr inv" },
+          { "w": 1, "fr": "de pages", "tags": "n f sg acc" },
+          { "w": 2, "fr": "avez-vous lu", "tags": "v passe 2 m pl" },
+          { "w": 3, "fr": "dedans", "tags": "prep" }
+        ] },
+        { "speaker": "J", "ar": "قَرَأْنَا ثَلَاثًا وَخَمْسِينَ صَفْحَةً.", "fr": "Nous avons lu cinquante-trois pages.", "glosses": [
+          { "w": 0, "fr": "nous avons lu", "tags": "v passe 1 pl" },
+          { "w": 1, "fr": "trois", "tags": "n acc", "note": "complément d'objet ; sans {ar|ة} devant un nom féminin ({ar|صَفْحَةٌ})" },
+          { "w": 2, "fr": "et cinquante", "tags": "n acc", "note": "{ar|◌ِينَ} à l'accusatif" },
+          { "w": 3, "fr": "pages", "tags": "n f sg acc", "note": "après cinquante, le nom compté est au singulier et à l'accusatif" }
+        ] },
+        { "speaker": "A", "ar": "الْكِتَابُ فِيهِ تِسْعُونَ صَفْحَةً. قَرَأْنَا مِنْهَا ثَلَاثًا وَخَمْسِينَ صَفْحَةً فَبَقِيَ سَبْعٌ وَثَلَاثُونَ صَفْحَةً.", "fr": "Le livre a quatre-vingt-dix pages. Nous en avons lu cinquante-trois, donc il en reste trente-sept.", "glosses": [
+          { "w": 0, "fr": "le livre", "tags": "n m nom" },
+          { "w": 1, "fr": "dedans (il a)", "tags": "prep" },
+          { "w": 2, "fr": "quatre-vingt-dix", "tags": "n nom" },
+          { "w": 3, "fr": "pages", "tags": "n f sg acc" },
+          { "w": 4, "fr": "nous avons lu", "tags": "v passe 1 pl" },
+          { "w": 5, "fr": "d'elles (en)", "tags": "prep", "note": "{ar|مِنْ} + {ar|هَا} « elles » (les pages)" },
+          { "w": 6, "fr": "trois", "tags": "n acc" },
+          { "w": 7, "fr": "et cinquante", "tags": "n acc" },
+          { "w": 8, "fr": "pages", "tags": "n f sg acc" },
+          { "w": 9, "fr": "il en reste donc", "tags": "v passe 3 m sg", "note": "{ar|فَ} « donc » + {ar|بَقِيَ} « il est resté » : ici, « il reste »" },
+          { "w": 10, "fr": "sept", "tags": "n nom", "note": "sujet de {ar|بَقِيَ} ; sans {ar|ة} devant un nom féminin" },
+          { "w": 11, "fr": "et trente", "tags": "n nom" },
+          { "w": 12, "fr": "pages", "tags": "n f sg acc" }
+        ] },
+        { "speaker": "H", "ar": "مَا أَجْمَلَ حَقِيبَتَكَ يَا أُسْتَاذُ! بِكَمِ اشْتَرَيْتَهَا؟", "fr": "Que ton sac est beau, professeur ! Combien l'as-tu acheté ?", "glosses": [
+          { "w": 0, "fr": "comme… !", "tags": "expr", "note": "{ar|مَا أَفْعَلَ} : l'exclamation « comme… ! »" },
+          { "w": 1, "fr": "beau", "tags": "expr", "note": "{ar|مَا أَجْمَلَ} « comme est beau… ! »" },
+          { "w": 2, "fr": "ton sac", "tags": "n f acc", "note": "à l'accusatif après {ar|مَا أَجْمَلَ} ; {ar|حَقِيبَةٌ} + {ar|كَ} « ton »" },
+          { "w": 5, "fr": "pour combien", "tags": "interr", "note": "{ar|بِ} « pour » + {ar|كَمْ} : le sukūn devient kasra pour se lier au mot suivant" },
+          { "w": 6, "fr": "l'as-tu acheté", "tags": "v passe 2 m sg", "note": "{ar|اِشْتَرَيْتَ} + {ar|هَا} « la » ({ar|حَقِيبَةٌ} est féminin)" }
+        ] },
+        { "speaker": "T", "ar": "اِشْتَرَيْتُهَا بِثَمَانِينَ رِيَالًا.", "fr": "Je l'ai acheté pour quatre-vingts riyals.", "glosses": [
+          { "w": 0, "fr": "je l'ai acheté", "tags": "v passe 1 sg", "note": "{ar|اِشْتَرَيْتُ} + {ar|هَا} « la »" },
+          { "w": 1, "fr": "pour quatre-vingts", "tags": "n gen", "note": "{ar|بِ} « pour » + {ar|ثَمَانِينَ} : {ar|◌ِينَ} au génitif" },
+          { "w": 2, "fr": "riyals", "tags": "n m sg acc", "note": "après quatre-vingts, le nom compté est au singulier et à l'accusatif" }
+        ] },
+        { "speaker": "S", "ar": "أَنَا اشْتَرَيْتُ مِثْلَهَا بِسَبْعِينَ رِيَالًا.", "fr": "Moi, j'en ai acheté un pareil pour soixante-dix riyals.", "glosses": [
+          { "w": 1, "fr": "j'ai acheté", "tags": "v passe 1 sg" },
+          { "w": 2, "fr": "un pareil", "tags": "n m acc", "note": "{ar|مِثْلُ} « pareil à » + {ar|هَا} « elle » (le sac)" },
+          { "w": 3, "fr": "pour soixante-dix", "tags": "n gen", "note": "{ar|بِ} « pour » + {ar|سَبْعِينَ}" },
+          { "w": 4, "fr": "riyals", "tags": "n m sg acc" }
+        ] },
+        { "speaker": "M", "ar": "أَنَا اشْتَرَيْتُ حَقِيبَةً أَصْغَرَ مِنْهَا بِسِتِّينَ رِيَالًا.", "fr": "Moi, j'ai acheté un sac plus petit que le sien pour soixante riyals.", "glosses": [
+          { "w": 1, "fr": "j'ai acheté", "tags": "v passe 1 sg" },
+          { "w": 2, "fr": "un sac", "tags": "n f acc" },
+          { "w": 3, "fr": "plus petit", "tags": "adj m sg acc", "note": "comparatif de {ar|صَغِيرٌ}, adjectif de {ar|حَقِيبَةً} : suivi de {ar|مِنْ}, il reste au masculin singulier ; à l'accusatif, une fatha, sans tanwin" },
+          { "w": 4, "fr": "que le sien", "tags": "prep", "note": "{ar|مِنْ} + {ar|هَا} « elle » (son sac)" },
+          { "w": 5, "fr": "pour soixante", "tags": "n gen", "note": "{ar|بِ} « pour » + {ar|سِتِّينَ}" },
+          { "w": 6, "fr": "riyals", "tags": "n m sg acc" }
+        ] }
       ]
     },
     {
