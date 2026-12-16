@@ -8,49 +8,62 @@
       "id": "medine-t2.r04.dialogue-3#1",
       "type": "dialogue",
       "title": "Qui est mon Seigneur ? (1)",
+      "translation": false,
       "intro": "La septième partie s'appelle {ar|مَنْ رَبِّي} : « Qui est mon Seigneur ? ». Ibrāhīm cherche son Seigneur dans le ciel : un astre, la lune, puis le soleil.",
       "speakers": { "N": { "name": "Le récit", "voice": "m7" }, "I": { "name": "Ibrāhīm", "voice": "m5" } },
       "lines": [
-        {
-          "speaker": "N",
-          "ar": "وَذَاتَ لَيْلَةٍ رَأَى إِبْرَاهِيمُ كَوْكَبًا، فَقَالَ:",
-          "fr": "Une certaine nuit, Ibrāhīm vit un astre, et il dit :"
-        },
-        { "speaker": "I", "ar": "هٰذَا رَبِّي.", "fr": "Voici mon Seigneur." },
-        {
-          "speaker": "N",
-          "ar": "وَلَمَّا غَابَ الْكَوْكَبُ، قَالَ إِبْرَاهِيمُ:",
-          "fr": "Quand l'astre disparut, Ibrāhīm dit :"
-        },
-        { "speaker": "I", "ar": "لَا! هٰذَا لَيْسَ بِرَبِّي!", "fr": "Non ! Celui-ci n'est pas mon Seigneur !" },
-        {
-          "speaker": "N",
-          "ar": "وَرَأَى إِبْرَاهِيمُ الْقَمَرَ فَقَالَ:",
-          "fr": "Ibrāhīm vit la lune, et il dit :"
-        },
-        { "speaker": "I", "ar": "هٰذَا رَبِّي.", "fr": "Voici mon Seigneur." },
-        {
-          "speaker": "N",
-          "ar": "وَلَمَّا غَابَ الْقَمَرُ، قَالَ إِبْرَاهِيمُ:",
-          "fr": "Quand la lune disparut, Ibrāhīm dit :"
-        },
-        { "speaker": "I", "ar": "لَا! هٰذَا لَيْسَ بِرَبِّي!", "fr": "Non ! Celui-ci n'est pas mon Seigneur !" },
-        {
-          "speaker": "N",
-          "ar": "وَطَلَعَتِ الشَّمْسُ، فَقَالَ إِبْرَاهِيمُ:",
-          "fr": "Le soleil se leva, et Ibrāhīm dit :"
-        },
-        {
-          "speaker": "I",
-          "ar": "هٰذَا رَبِّي، هٰذَا أَكْبَرُ.",
-          "fr": "Voici mon Seigneur, celui-ci est plus grand."
-        },
-        {
-          "speaker": "N",
-          "ar": "وَلَمَّا غَابَتِ الشَّمْسُ فِي اللَّيْلِ قَالَ إِبْرَاهِيمُ:",
-          "fr": "Quand le soleil disparut dans la nuit, Ibrāhīm dit :"
-        },
-        { "speaker": "I", "ar": "لَا! هٰذَا لَيْسَ بِرَبِّي.", "fr": "Non ! Celui-ci n'est pas mon Seigneur." }
+        { "speaker": "N", "ar": "وَذَاتَ لَيْلَةٍ رَأَى إِبْرَاهِيمُ كَوْكَبًا، فَقَالَ:", "fr": "Une certaine nuit, Ibrāhīm vit un astre, et il dit :", "glosses": [
+          { "w": 0, "fr": "et une certaine", "tags": "n f acc", "note": "{ar|ذَاتَ لَيْلَةٍ} « une certaine nuit », à l'accusatif : il dit quand" },
+          { "w": 1, "fr": "nuit", "tags": "n f gen" },
+          { "w": 2, "fr": "vit", "tags": "v passe 3 m sg" },
+          { "w": 4, "fr": "un astre", "tags": "n m acc" },
+          { "w": 5, "fr": "et dit", "tags": "v passe 3 m sg" }
+        ] },
+        { "speaker": "I", "ar": "هٰذَا رَبِّي.", "fr": "Voici mon Seigneur.", "glosses": [
+          { "w": 1, "fr": "mon Seigneur", "tags": "n m", "note": "{ar|رَبٌّ} + {ar|ي} « mon »" }
+        ] },
+        { "speaker": "N", "ar": "وَلَمَّا غَابَ الْكَوْكَبُ، قَالَ إِبْرَاهِيمُ:", "fr": "Quand l'astre disparut, Ibrāhīm dit :", "glosses": [
+          { "w": 0, "fr": "et quand", "tags": "part", "note": "{ar|لَمَّا} + un passé : « quand »" },
+          { "w": 1, "fr": "disparut", "tags": "v passe 3 m sg" },
+          { "w": 2, "fr": "l'astre", "tags": "n m nom" }
+        ] },
+        { "speaker": "I", "ar": "لَا! هٰذَا لَيْسَ بِرَبِّي!", "fr": "Non ! Celui-ci n'est pas mon Seigneur !", "glosses": [
+          { "w": 2, "fr": "n'est pas", "tags": "v passe 3 m sg" },
+          { "w": 3, "fr": "mon Seigneur", "tags": "n m gen", "note": "{ar|بِ} + {ar|رَبِّي} : après {ar|لَيْسَ}, ce {ar|بِ} renforce la négation" }
+        ] },
+        { "speaker": "N", "ar": "وَرَأَى إِبْرَاهِيمُ الْقَمَرَ فَقَالَ:", "fr": "Ibrāhīm vit la lune, et il dit :", "glosses": [
+          { "w": 0, "fr": "et vit", "tags": "v passe 3 m sg" },
+          { "w": 2, "fr": "la lune", "tags": "n m acc" }
+        ] },
+        { "speaker": "I", "ar": "هٰذَا رَبِّي.", "fr": "Voici mon Seigneur.", "glosses": [
+          { "w": 1, "fr": "mon Seigneur", "tags": "n m" }
+        ] },
+        { "speaker": "N", "ar": "وَلَمَّا غَابَ الْقَمَرُ، قَالَ إِبْرَاهِيمُ:", "fr": "Quand la lune disparut, Ibrāhīm dit :", "glosses": [
+          { "w": 0, "fr": "et quand", "tags": "part" },
+          { "w": 1, "fr": "disparut", "tags": "v passe 3 m sg" },
+          { "w": 2, "fr": "la lune", "tags": "n m nom" }
+        ] },
+        { "speaker": "I", "ar": "لَا! هٰذَا لَيْسَ بِرَبِّي!", "fr": "Non ! Celui-ci n'est pas mon Seigneur !", "glosses": [
+          { "w": 2, "fr": "n'est pas", "tags": "v passe 3 m sg" },
+          { "w": 3, "fr": "mon Seigneur", "tags": "n m gen" }
+        ] },
+        { "speaker": "N", "ar": "وَطَلَعَتِ الشَّمْسُ، فَقَالَ إِبْرَاهِيمُ:", "fr": "Le soleil se leva, et Ibrāhīm dit :", "glosses": [
+          { "w": 0, "fr": "et se leva", "tags": "v passe 3 f sg", "note": "féminin : {ar|الشَّمْسُ} est féminin ; le {ar|تْ} prend une kasra pour se lier au mot suivant" },
+          { "w": 1, "fr": "le soleil", "tags": "n f nom" }
+        ] },
+        { "speaker": "I", "ar": "هٰذَا رَبِّي، هٰذَا أَكْبَرُ.", "fr": "Voici mon Seigneur, celui-ci est plus grand.", "glosses": [
+          { "w": 1, "fr": "mon Seigneur", "tags": "n m" },
+          { "w": 3, "fr": "plus grand", "tags": "adj m sg nom", "note": "comparatif de {ar|كَبِيرٌ}" }
+        ] },
+        { "speaker": "N", "ar": "وَلَمَّا غَابَتِ الشَّمْسُ فِي اللَّيْلِ قَالَ إِبْرَاهِيمُ:", "fr": "Quand le soleil disparut dans la nuit, Ibrāhīm dit :", "glosses": [
+          { "w": 0, "fr": "et quand", "tags": "part" },
+          { "w": 1, "fr": "disparut", "tags": "v passe 3 f sg" },
+          { "w": 2, "fr": "le soleil", "tags": "n f nom" }
+        ] },
+        { "speaker": "I", "ar": "لَا! هٰذَا لَيْسَ بِرَبِّي.", "fr": "Non ! Celui-ci n'est pas mon Seigneur.", "glosses": [
+          { "w": 2, "fr": "n'est pas", "tags": "v passe 3 m sg" },
+          { "w": 3, "fr": "mon Seigneur", "tags": "n m gen" }
+        ] }
       ]
     },
     {

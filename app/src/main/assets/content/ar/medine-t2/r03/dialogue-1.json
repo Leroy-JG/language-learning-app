@@ -8,42 +8,60 @@
       "id": "medine-t2.r03.dialogue-1#1",
       "type": "dialogue",
       "title": "Le vendeur d'idoles",
+      "translation": false,
       "intro": "Voici le début de l'histoire d'Ibrāhīm, tirée du livre {ar|قَصَصُ النَّبِيِّينَ} (« Les histoires des prophètes ») : {ar|مَنْ كَسَرَ الْأَصْنَامَ؟} (« Qui a brisé les idoles ? »). Cette première partie s'appelle {ar|بَائِعُ الْأَصْنَامِ}. Écoute comment le récit raconte des habitudes du passé avec {ar|كَانَ} + le présent.",
       "speakers": { "N": { "name": "Le récit", "voice": "m7" } },
       "lines": [
-        {
-          "speaker": "N",
-          "ar": "قَبْلَ أَيَّامٍ كَثِيرَةٍ. كَثِيرَةٍ جِدًّا.",
-          "fr": "Il y a de nombreux jours, de très nombreux jours."
-        },
-        {
-          "speaker": "N",
-          "ar": "كَانَ فِي قَرْيَةٍ رَجُلٌ مَشْهُورٌ جِدًّا.",
-          "fr": "Il y avait dans un village un homme très célèbre."
-        },
-        { "speaker": "N", "ar": "وَكَانَ اسْمُ هٰذَا الرَّجُلِ آزَرَ.", "fr": "Cet homme s'appelait Āzar." },
-        { "speaker": "N", "ar": "وَكَانَ آزَرُ يَبِيعُ الْأَصْنَامَ.", "fr": "Āzar vendait des idoles." },
-        {
-          "speaker": "N",
-          "ar": "وَكَانَ فِي هٰذِهِ الْقَرْيَةِ بَيْتٌ كَبِيرٌ جِدًّا.",
-          "fr": "Il y avait dans ce village une très grande maison."
-        },
-        {
-          "speaker": "N",
-          "ar": "وَكَانَ فِي هٰذَا الْبَيْتِ أَصْنَامٌ، أَصْنَامٌ كَثِيرَةٌ جِدًّا.",
-          "fr": "Il y avait dans cette maison des idoles, de très nombreuses idoles."
-        },
-        {
-          "speaker": "N",
-          "ar": "وَكَانَ النَّاسُ يَسْجُدُونَ لِهٰذِهِ الْأَصْنَامِ.",
-          "fr": "Les gens se prosternaient devant ces idoles."
-        },
-        {
-          "speaker": "N",
-          "ar": "وَكَانَ آزَرُ يَسْجُدُ لِهٰذِهِ الْأَصْنَامِ.",
-          "fr": "Āzar se prosternait devant ces idoles."
-        },
-        { "speaker": "N", "ar": "وَكَانَ آزَرُ يَعْبُدُ هٰذِهِ الْأَصْنَامَ.", "fr": "Āzar adorait ces idoles." }
+        { "speaker": "N", "ar": "قَبْلَ أَيَّامٍ كَثِيرَةٍ. كَثِيرَةٍ جِدًّا.", "fr": "Il y a de nombreux jours, de très nombreux jours.", "glosses": [
+          { "w": 0, "fr": "il y a", "tags": "adv acc", "note": "{ar|قَبْلَ أَيَّامٍ} « il y a des jours » (mot à mot : avant des jours)" },
+          { "w": 1, "fr": "jours", "tags": "n m pl gen", "note": "pluriel de {ar|يَوْمٌ}" },
+          { "w": 2, "fr": "nombreux", "tags": "adj f gen", "note": "un pluriel d'objets prend le plus souvent l'adjectif au féminin singulier" }
+        ] },
+        { "speaker": "N", "ar": "كَانَ فِي قَرْيَةٍ رَجُلٌ مَشْهُورٌ جِدًّا.", "fr": "Il y avait dans un village un homme très célèbre.", "glosses": [
+          { "w": 0, "fr": "il y avait", "tags": "v passe 3 m sg" },
+          { "w": 2, "fr": "un village", "tags": "n f gen" },
+          { "w": 3, "fr": "un homme", "tags": "n m nom", "note": "nom de {ar|كَانَ}, placé après {ar|فِي قَرْيَةٍ}" },
+          { "w": 4, "fr": "célèbre", "tags": "adj m nom" }
+        ] },
+        { "speaker": "N", "ar": "وَكَانَ اسْمُ هٰذَا الرَّجُلِ آزَرَ.", "fr": "Cet homme s'appelait Āzar.", "glosses": [
+          { "w": 0, "fr": "et était", "tags": "v passe 3 m sg", "note": "{ar|وَ} + {ar|كَانَ}" },
+          { "w": 1, "fr": "le nom (de)", "tags": "n m nom", "note": "nom de {ar|كَانَ} ; l'alif ne se prononce pas après {ar|وَكَانَ}" },
+          { "w": 3, "fr": "homme", "tags": "n m gen" },
+          { "w": 4, "fr": "Āzar", "tags": "npr acc", "note": "prédicat de {ar|كَانَ}, à l'accusatif : la fatha, sans tanwin" }
+        ] },
+        { "speaker": "N", "ar": "وَكَانَ آزَرُ يَبِيعُ الْأَصْنَامَ.", "fr": "Āzar vendait des idoles.", "glosses": [
+          { "w": 0, "fr": "et (il) était", "tags": "v passe 3 m sg", "note": "{ar|وَ} + {ar|كَانَ} : suivi d'un présent, il se traduit par l'imparfait (« vendait »)" },
+          { "w": 1, "fr": "Āzar", "tags": "npr nom", "note": "nom de {ar|كَانَ} ; ce nom propre ne prend pas de tanwin" },
+          { "w": 2, "fr": "vendait", "tags": "v present 3 m sg nom", "note": "présent de {ar|بَاعَ} ; après {ar|كَانَ}, il se traduit par l'imparfait" },
+          { "w": 3, "fr": "les idoles", "tags": "n m pl acc", "note": "pluriel de {ar|صَنَمٌ}" }
+        ] },
+        { "speaker": "N", "ar": "وَكَانَ فِي هٰذِهِ الْقَرْيَةِ بَيْتٌ كَبِيرٌ جِدًّا.", "fr": "Il y avait dans ce village une très grande maison.", "glosses": [
+          { "w": 0, "fr": "et il y avait", "tags": "v passe 3 m sg" },
+          { "w": 3, "fr": "le village", "tags": "n f gen" },
+          { "w": 4, "fr": "une maison", "tags": "n m nom", "note": "nom de {ar|كَانَ}" }
+        ] },
+        { "speaker": "N", "ar": "وَكَانَ فِي هٰذَا الْبَيْتِ أَصْنَامٌ، أَصْنَامٌ كَثِيرَةٌ جِدًّا.", "fr": "Il y avait dans cette maison des idoles, de très nombreuses idoles.", "glosses": [
+          { "w": 0, "fr": "et il y avait", "tags": "v passe 3 m sg" },
+          { "w": 4, "fr": "des idoles", "tags": "n m pl nom", "note": "nom de {ar|كَانَ}" },
+          { "w": 6, "fr": "nombreuses", "tags": "adj f nom", "note": "un pluriel d'objets prend le plus souvent l'adjectif au féminin singulier" }
+        ] },
+        { "speaker": "N", "ar": "وَكَانَ النَّاسُ يَسْجُدُونَ لِهٰذِهِ الْأَصْنَامِ.", "fr": "Les gens se prosternaient devant ces idoles.", "glosses": [
+          { "w": 0, "fr": "et (ils) étaient", "tags": "v passe 3 m sg", "note": "{ar|وَكَانَ النَّاسُ يَسْجُدُونَ} « et les gens se prosternaient » : {ar|كَانَ} + un présent ; le nom ({ar|النَّاسُ}) vient après, {ar|كَانَ} reste au singulier" },
+          { "w": 1, "fr": "les gens", "tags": "n m pl nom", "note": "nom de {ar|كَانَ}" },
+          { "w": 2, "fr": "se prosternaient", "tags": "v present 3 m pl nom", "note": "présent de {ar|سَجَدَ} ; après {ar|كَانَ}, il se traduit par l'imparfait" },
+          { "w": 3, "fr": "devant ces", "tags": "dem f sg inv", "note": "{ar|لِ} + {ar|هٰذِهِ} : un pluriel d'objets se montre le plus souvent par {ar|هٰذِهِ}" },
+          { "w": 4, "fr": "idoles", "tags": "n m pl gen" }
+        ] },
+        { "speaker": "N", "ar": "وَكَانَ آزَرُ يَسْجُدُ لِهٰذِهِ الْأَصْنَامِ.", "fr": "Āzar se prosternait devant ces idoles.", "glosses": [
+          { "w": 0, "fr": "et (il) était", "tags": "v passe 3 m sg" },
+          { "w": 2, "fr": "se prosternait", "tags": "v present 3 m sg nom", "note": "après {ar|كَانَ}, il se traduit par l'imparfait" },
+          { "w": 3, "fr": "devant ces", "tags": "dem f sg inv" }
+        ] },
+        { "speaker": "N", "ar": "وَكَانَ آزَرُ يَعْبُدُ هٰذِهِ الْأَصْنَامَ.", "fr": "Āzar adorait ces idoles.", "glosses": [
+          { "w": 0, "fr": "et (il) était", "tags": "v passe 3 m sg" },
+          { "w": 2, "fr": "adorait", "tags": "v present 3 m sg nom", "note": "présent de {ar|عَبَدَ} ; après {ar|كَانَ}, il se traduit par l'imparfait" },
+          { "w": 4, "fr": "idoles", "tags": "n m pl acc" }
+        ] }
       ]
     },
     {

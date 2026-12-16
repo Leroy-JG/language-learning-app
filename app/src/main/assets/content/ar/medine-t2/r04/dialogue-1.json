@@ -8,6 +8,7 @@
       "id": "medine-t2.r04.dialogue-1#1",
       "type": "dialogue",
       "title": "Ibrāhīm brise les idoles",
+      "translation": false,
       "intro": "Voici la quatrième partie de l'histoire d'Ibrāhīm, tirée du livre {ar|قَصَصُ النَّبِيِّينَ} : {ar|إِبْرَاهِيمُ يَكْسِرُ الْأَصْنَامَ}. C'est le jour de la fête, et les gens sortent de la ville.",
       "speakers": {
         "N": { "name": "Le récit", "voice": "m7" },
@@ -15,70 +16,93 @@
         "P": { "name": "Le père d'Ibrāhīm", "voice": "m6" }
       },
       "lines": [
-        {
-          "speaker": "N",
-          "ar": "وَجَاءَ يَوْمُ عِيدٍ فَفَرِحَ النَّاسُ.",
-          "fr": "Un jour de fête arriva, et les gens se réjouirent."
-        },
-        {
-          "speaker": "N",
-          "ar": "وَخَرَجَ النَّاسُ لِلْعِيدِ وَخَرَجَ الْأَطْفَالُ.",
-          "fr": "Les gens sortirent pour la fête, et les enfants sortirent aussi."
-        },
-        {
-          "speaker": "N",
-          "ar": "وَخَرَجَ وَالِدُ إِبْرَاهِيمَ وَقَالَ لِإِبْرَاهِيمَ:",
-          "fr": "Le père d'Ibrāhīm sortit et dit à Ibrāhīm :"
-        },
-        { "speaker": "P", "ar": "أَلَا تَخْرُجُ مَعَنَا؟", "fr": "Ne sors-tu pas avec nous ?" },
-        { "speaker": "I", "ar": "أَنَا سَقِيمٌ!", "fr": "Je suis souffrant !" },
-        {
-          "speaker": "N",
-          "ar": "وَذَهَبَ النَّاسُ وَبَقِيَ إِبْرَاهِيمُ فِي الْبَيْتِ.",
-          "fr": "Les gens s'en allèrent et Ibrāhīm resta à la maison."
-        },
-        {
-          "speaker": "N",
-          "ar": "وَجَاءَ إِبْرَاهِيمُ إِلَى الْأَصْنَامِ، وَقَالَ لِلْأَصْنَامِ:",
-          "fr": "Ibrāhīm vint vers les idoles et leur dit :"
-        },
-        {
-          "speaker": "I",
-          "ar": "أَلَا تَتَكَلَّمُونَ؟ أَلَا تَسْمَعُونَ؟",
-          "fr": "Ne parlez-vous pas ? N'entendez-vous pas ?"
-        },
-        {
-          "speaker": "I",
-          "ar": "هٰذَا طَعَامٌ وَشَرَابٌ! أَلَا تَأْكُلُونَ؟ أَلَا تَشْرَبُونَ؟",
-          "fr": "Voici de la nourriture et de la boisson ! Ne mangez-vous pas ? Ne buvez-vous pas ?"
-        },
-        {
-          "speaker": "N",
-          "ar": "وَسَكَتَتِ الْأَصْنَامُ لِأَنَّهَا حِجَارَةٌ لَا تَنْطِقُ.",
-          "fr": "Les idoles se turent, parce qu'elles sont des pierres qui ne parlent pas."
-        },
+        { "speaker": "N", "ar": "وَجَاءَ يَوْمُ عِيدٍ فَفَرِحَ النَّاسُ.", "fr": "Un jour de fête arriva, et les gens se réjouirent.", "glosses": [
+          { "w": 0, "fr": "et vint", "tags": "v passe 3 m sg", "note": "{ar|وَ} + {ar|جَاءَ} « venir, arriver »" },
+          { "w": 1, "fr": "le jour (de)", "tags": "n m nom", "note": "sujet de {ar|جَاءَ}" },
+          { "w": 2, "fr": "fête", "tags": "n m gen" },
+          { "w": 3, "fr": "et se réjouirent", "tags": "v passe 3 m sg", "note": "{ar|فَ} + {ar|فَرِحَ} ; le sujet ({ar|النَّاسُ}) vient après : le verbe reste au singulier" },
+          { "w": 4, "fr": "les gens", "tags": "n m pl nom" }
+        ] },
+        { "speaker": "N", "ar": "وَخَرَجَ النَّاسُ لِلْعِيدِ وَخَرَجَ الْأَطْفَالُ.", "fr": "Les gens sortirent pour la fête, et les enfants sortirent aussi.", "glosses": [
+          { "w": 0, "fr": "et sortirent", "tags": "v passe 3 m sg" },
+          { "w": 2, "fr": "pour la fête", "tags": "n m gen", "note": "{ar|لِ} + {ar|الْعِيدِ} : l'alif de {ar|الْ} tombe après {ar|لِ}" },
+          { "w": 3, "fr": "et sortirent", "tags": "v passe 3 m sg" },
+          { "w": 4, "fr": "les enfants", "tags": "n m pl nom", "note": "pluriel de {ar|طِفْلٌ}" }
+        ] },
+        { "speaker": "N", "ar": "وَخَرَجَ وَالِدُ إِبْرَاهِيمَ وَقَالَ لِإِبْرَاهِيمَ:", "fr": "Le père d'Ibrāhīm sortit et dit à Ibrāhīm :", "glosses": [
+          { "w": 0, "fr": "et sortit", "tags": "v passe 3 m sg" },
+          { "w": 1, "fr": "le père (de)", "tags": "n m nom", "note": "sujet de {ar|خَرَجَ}" },
+          { "w": 2, "fr": "Ibrāhīm", "tags": "npr gen", "note": "au génitif, avec une fatha : ce nom propre étranger ne prend pas de kasra" },
+          { "w": 3, "fr": "et dit", "tags": "v passe 3 m sg" },
+          { "w": 4, "fr": "à Ibrāhīm", "tags": "npr gen", "note": "{ar|لِ} + {ar|إِبْرَاهِيمَ}" }
+        ] },
+        { "speaker": "P", "ar": "أَلَا تَخْرُجُ مَعَنَا؟", "fr": "Ne sors-tu pas avec nous ?", "glosses": [
+          { "w": 0, "fr": "ne… pas ?", "tags": "part", "note": "{ar|أَ} (la question) + {ar|لَا}" },
+          { "w": 1, "fr": "sors-tu", "tags": "v present 2 m sg nom" },
+          { "w": 2, "fr": "avec nous", "tags": "adv" }
+        ] },
+        { "speaker": "I", "ar": "أَنَا سَقِيمٌ!", "fr": "Je suis souffrant !", "glosses": [
+          { "w": 1, "fr": "souffrant", "tags": "adj m nom" }
+        ] },
+        { "speaker": "N", "ar": "وَذَهَبَ النَّاسُ وَبَقِيَ إِبْرَاهِيمُ فِي الْبَيْتِ.", "fr": "Les gens s'en allèrent et Ibrāhīm resta à la maison.", "glosses": [
+          { "w": 0, "fr": "et s'en allèrent", "tags": "v passe 3 m sg" },
+          { "w": 2, "fr": "et resta", "tags": "v passe 3 m sg", "note": "passé de {ar|بَقِيَ}" }
+        ] },
+        { "speaker": "N", "ar": "وَجَاءَ إِبْرَاهِيمُ إِلَى الْأَصْنَامِ، وَقَالَ لِلْأَصْنَامِ:", "fr": "Ibrāhīm vint vers les idoles et leur dit :", "glosses": [
+          { "w": 0, "fr": "et vint", "tags": "v passe 3 m sg" },
+          { "w": 3, "fr": "les idoles", "tags": "n m pl gen" },
+          { "w": 5, "fr": "aux idoles", "tags": "n m pl gen", "note": "{ar|لِ} + {ar|الْأَصْنَامِ}" }
+        ] },
+        { "speaker": "I", "ar": "أَلَا تَتَكَلَّمُونَ؟ أَلَا تَسْمَعُونَ؟", "fr": "Ne parlez-vous pas ? N'entendez-vous pas ?", "glosses": [
+          { "w": 0, "fr": "ne… pas ?", "tags": "part" },
+          { "w": 1, "fr": "parlez-vous", "tags": "v present 2 m pl nom", "note": "au masculin pluriel : Ibrāhīm leur parle comme à des personnes" },
+          { "w": 2, "fr": "ne… pas ?", "tags": "part" },
+          { "w": 3, "fr": "entendez-vous", "tags": "v present 2 m pl nom" }
+        ] },
+        { "speaker": "I", "ar": "هٰذَا طَعَامٌ وَشَرَابٌ! أَلَا تَأْكُلُونَ؟ أَلَا تَشْرَبُونَ؟", "fr": "Voici de la nourriture et de la boisson ! Ne mangez-vous pas ? Ne buvez-vous pas ?", "glosses": [
+          { "w": 1, "fr": "de la nourriture", "tags": "n m nom" },
+          { "w": 2, "fr": "et de la boisson", "tags": "n m nom" },
+          { "w": 3, "fr": "ne… pas ?", "tags": "part" },
+          { "w": 4, "fr": "mangez-vous", "tags": "v present 2 m pl nom" },
+          { "w": 6, "fr": "buvez-vous", "tags": "v present 2 m pl nom" }
+        ] },
+        { "speaker": "N", "ar": "وَسَكَتَتِ الْأَصْنَامُ لِأَنَّهَا حِجَارَةٌ لَا تَنْطِقُ.", "fr": "Les idoles se turent, parce qu'elles sont des pierres qui ne parlent pas.", "glosses": [
+          { "w": 0, "fr": "et se turent", "tags": "v passe 3 f sg", "note": "féminin singulier, comme le plus souvent avec un pluriel d'objets ; le {ar|تْ} prend une kasra pour se lier au mot suivant" },
+          { "w": 1, "fr": "les idoles", "tags": "n m pl nom" },
+          { "w": 2, "fr": "parce qu'elles", "tags": "part", "note": "{ar|لِأَنَّ} + {ar|هَا}" },
+          { "w": 3, "fr": "des pierres", "tags": "n m pl nom", "note": "pluriel de {ar|حَجَرٌ}" },
+          { "w": 5, "fr": "parlent", "tags": "v present 3 f sg nom", "note": "présent de {ar|نَطَقَ} « articuler des mots »" }
+        ] },
         { "speaker": "N", "ar": "قَالَ إِبْرَاهِيمُ:", "fr": "Ibrāhīm dit :" },
-        { "speaker": "I", "ar": "مَا لَكُمْ لَا تَنْطِقُونَ؟", "fr": "Pourquoi ne parlez-vous pas ?" },
-        {
-          "speaker": "N",
-          "ar": "وَسَكَتَتِ الْأَصْنَامُ وَمَا نَطَقَتْ.",
-          "fr": "Les idoles se turent et ne dirent pas un mot."
-        },
-        {
-          "speaker": "N",
-          "ar": "حِينَئِذٍ غَضِبَ إِبْرَاهِيمُ وَأَخَذَ الْفَأْسَ.",
-          "fr": "Alors Ibrāhīm se mit en colère et prit la hache."
-        },
-        {
-          "speaker": "N",
-          "ar": "وَضَرَبَ إِبْرَاهِيمُ الْأَصْنَامَ بِالْفَأْسِ وَكَسَرَ الْأَصْنَامَ.",
-          "fr": "Ibrāhīm frappa les idoles avec la hache et brisa les idoles."
-        },
-        {
-          "speaker": "N",
-          "ar": "وَتَرَكَ إِبْرَاهِيمُ الصَّنَمَ الْأَكْبَرَ وَعَلَّقَ الْفَأْسَ فِي عُنُقِهِ.",
-          "fr": "Ibrāhīm laissa la plus grande idole et suspendit la hache à son cou."
-        }
+        { "speaker": "I", "ar": "مَا لَكُمْ لَا تَنْطِقُونَ؟", "fr": "Pourquoi ne parlez-vous pas ?", "glosses": [
+          { "w": 0, "fr": "qu'avez-vous", "tags": "interr", "note": "{ar|مَا لَكُمْ} « qu'avez-vous (à…) ? », c'est-à-dire « pourquoi… ? »" },
+          { "w": 1, "fr": "à vous", "tags": "prep", "note": "{ar|لَ} + {ar|كُمْ} « vous »" },
+          { "w": 3, "fr": "parlez-vous", "tags": "v present 2 m pl nom" }
+        ] },
+        { "speaker": "N", "ar": "وَسَكَتَتِ الْأَصْنَامُ وَمَا نَطَقَتْ.", "fr": "Les idoles se turent et ne dirent pas un mot.", "glosses": [
+          { "w": 0, "fr": "et se turent", "tags": "v passe 3 f sg" },
+          { "w": 2, "fr": "et ne… pas", "tags": "part" },
+          { "w": 3, "fr": "dirent un mot", "tags": "v passe 3 f sg", "note": "passé de {ar|نَطَقَ}, au féminin singulier" }
+        ] },
+        { "speaker": "N", "ar": "حِينَئِذٍ غَضِبَ إِبْرَاهِيمُ وَأَخَذَ الْفَأْسَ.", "fr": "Alors Ibrāhīm se mit en colère et prit la hache.", "glosses": [
+          { "w": 0, "fr": "alors", "tags": "adv" },
+          { "w": 1, "fr": "se mit en colère", "tags": "v passe 3 m sg" },
+          { "w": 3, "fr": "et prit", "tags": "v passe 3 m sg" },
+          { "w": 4, "fr": "la hache", "tags": "n f acc" }
+        ] },
+        { "speaker": "N", "ar": "وَضَرَبَ إِبْرَاهِيمُ الْأَصْنَامَ بِالْفَأْسِ وَكَسَرَ الْأَصْنَامَ.", "fr": "Ibrāhīm frappa les idoles avec la hache et brisa les idoles.", "glosses": [
+          { "w": 0, "fr": "et frappa", "tags": "v passe 3 m sg" },
+          { "w": 3, "fr": "avec la hache", "tags": "n f gen" },
+          { "w": 4, "fr": "et brisa", "tags": "v passe 3 m sg" }
+        ] },
+        { "speaker": "N", "ar": "وَتَرَكَ إِبْرَاهِيمُ الصَّنَمَ الْأَكْبَرَ وَعَلَّقَ الْفَأْسَ فِي عُنُقِهِ.", "fr": "Ibrāhīm laissa la plus grande idole et suspendit la hache à son cou.", "glosses": [
+          { "w": 0, "fr": "et laissa", "tags": "v passe 3 m sg" },
+          { "w": 2, "fr": "l'idole", "tags": "n m acc" },
+          { "w": 3, "fr": "la plus grande", "tags": "adj m acc", "note": "{ar|أَكْبَرُ} avec l'article : « le plus grand »" },
+          { "w": 4, "fr": "et suspendit", "tags": "v passe 3 m sg" },
+          { "w": 5, "fr": "la hache", "tags": "n f acc" },
+          { "w": 7, "fr": "son cou", "tags": "n m gen", "note": "{ar|عُنُقٌ} + {ar|هِ} « son » ; {ar|فِي عُنُقِهِ} « à son cou »" }
+        ] }
       ]
     },
     {
