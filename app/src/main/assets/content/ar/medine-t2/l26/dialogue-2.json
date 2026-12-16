@@ -8,41 +8,69 @@
       "id": "medine-t2.l26.dialogue-2#1",
       "type": "dialogue",
       "title": "Le père de Yaḥyā arrive",
+      "translation": false,
       "intro": "Yaḥyā se lève et va vers le professeur : son père arrive aujourd'hui à Médine. Écoute {ar|قِفْ} (de {ar|وَقَفَ}), puis {ar|يَصِلُ}, {ar|تَصِلُ} et {ar|وَصَلَ} (de {ar|وَصَلَ}).",
       "speakers": { "T": { "name": "Le professeur", "voice": "m1" }, "Y": { "name": "Yaḥyā", "voice": "m8" } },
       "lines": [
-        {
-          "speaker": "T",
-          "ar": "قِفْ يَا وُلَيْدُ. أَيْنَ تُرِيدُ أَنْ تَذْهَبَ؟",
-          "fr": "Arrête-toi, mon petit ! Où veux-tu aller ?"
-        },
-        {
-          "speaker": "Y",
-          "ar": "يَا فَضِيلَةَ الشَّيْخِ، أَرْجُو أَنْ تَسْمَحَ لِي بِالذَّهَابِ لِأَنَّ أَبِي يَأْتِي الْيَوْمَ إِلَى الْمَدِينَةِ الْمُنَوَّرَةِ.",
-          "fr": "Éminence, j'espère que vous me permettrez de partir, car mon père vient aujourd'hui à Médine."
-        },
-        { "speaker": "T", "ar": "مَتَى يَصِلُ هُنَا؟", "fr": "Quand arrive-t-il ici ?" },
-        {
-          "speaker": "Y",
-          "ar": "تَصِلُ الطَّائِرَةُ مِنْ جُدَّةَ فِي السَّاعَةِ الْوَاحِدَةِ.",
-          "fr": "L'avion de Djeddah arrive à une heure."
-        },
-        {
-          "speaker": "T",
-          "ar": "مَتَى وَصَلَ أَبُوكَ إِلَى جُدَّةَ؟",
-          "fr": "Quand ton père est-il arrivé à Djeddah ?"
-        },
-        { "speaker": "Y", "ar": "وَصَلَ الْبَارِحَةَ.", "fr": "Il est arrivé hier." },
-        {
-          "speaker": "T",
-          "ar": "اِذْهَبْ بِسُرْعَةٍ. بَقِيَ نِصْفُ سَاعَةٍ أَوْ أَقَلُّ. اِسْمَعْ. أَرْجُو أَنْ تَأْتِيَ بِأَبِيكَ إِلَى بَيْتِي.",
-          "fr": "Va vite. Il reste une demi-heure ou moins. Écoute : j'espère que tu amèneras ton père chez moi."
-        },
-        {
-          "speaker": "Y",
-          "ar": "إِنْ شَاءَ اللَّهُ سَآتِيكَ بِهِ غَدًا بَعْدَ صَلَاةِ الْعَصْرِ.",
-          "fr": "Si Allah le veut, je vous l'amènerai demain après la prière de l'après-midi."
-        }
+        { "speaker": "T", "ar": "قِفْ يَا وُلَيْدُ. أَيْنَ تُرِيدُ أَنْ تَذْهَبَ؟", "fr": "Arrête-toi, mon petit ! Où veux-tu aller ?", "glosses": [
+          { "w": 0, "fr": "arrête-toi", "tags": "v imp 2 m sg", "note": "impératif de {ar|وَقَفَ} : le {ar|و} tombe" },
+          { "w": 2, "fr": "mon petit", "tags": "n m inv", "note": "diminutif de {ar|وَلَدٌ} « garçon » ; après {ar|يَا}, la damma, sans tanwin" },
+          { "w": 4, "fr": "veux-tu", "tags": "v present 2 m sg nom" },
+          { "w": 6, "fr": "aller", "tags": "v present 2 m sg acc" }
+        ] },
+        { "speaker": "Y", "ar": "يَا فَضِيلَةَ الشَّيْخِ، أَرْجُو أَنْ تَسْمَحَ لِي بِالذَّهَابِ لِأَنَّ أَبِي يَأْتِي الْيَوْمَ إِلَى الْمَدِينَةِ الْمُنَوَّرَةِ.", "fr": "Éminence, j'espère que vous me permettrez de partir, car mon père vient aujourd'hui à Médine.", "glosses": [
+          { "w": 1, "fr": "Éminence", "tags": "n f acc" },
+          { "w": 3, "fr": "je te prie", "tags": "v present 1 sg nom", "note": "« j'espère », pour demander poliment" },
+          { "w": 5, "fr": "permettre", "tags": "v present 2 m sg acc", "note": "{ar|سَمَحَ لِ} « permettre à » et {ar|بِ} « de »" },
+          { "w": 6, "fr": "à moi", "tags": "prep" },
+          { "w": 7, "fr": "de partir", "tags": "nact m gen", "note": "{ar|بِ} + {ar|الذَّهَابِ} « le départ », nom d'action de {ar|ذَهَبَ}" },
+          { "w": 8, "fr": "parce que", "tags": "part" },
+          { "w": 9, "fr": "mon père", "tags": "n m", "note": "nom de {ar|أَنَّ} ; {ar|أَبٌ} + {ar|ي} « mon »" },
+          { "w": 10, "fr": "vient", "tags": "v present 3 m sg nom", "note": "prédicat de {ar|أَنَّ}" },
+          { "w": 14, "fr": "illuminée", "tags": "adj f gen", "note": "{ar|الْمَدِينَةُ الْمُنَوَّرَةُ} « Médine »" }
+        ] },
+        { "speaker": "T", "ar": "مَتَى يَصِلُ هُنَا؟", "fr": "Quand arrive-t-il ici ?", "glosses": [
+          { "w": 1, "fr": "arrive-t-il", "tags": "v present 3 m sg nom", "note": "présent de {ar|وَصَلَ} : le {ar|و} tombe" }
+        ] },
+        { "speaker": "Y", "ar": "تَصِلُ الطَّائِرَةُ مِنْ جُدَّةَ فِي السَّاعَةِ الْوَاحِدَةِ.", "fr": "L'avion de Djeddah arrive à une heure.", "glosses": [
+          { "w": 0, "fr": "arrive", "tags": "v present 3 f sg nom", "note": "au féminin, car son sujet est {ar|الطَّائِرَةُ}" },
+          { "w": 1, "fr": "l'avion", "tags": "n f nom" },
+          { "w": 3, "fr": "Djeddah", "tags": "npr gen", "note": "au génitif, avec une fatha : nom propre terminé par {ar|ة}, sans tanwin" },
+          { "w": 6, "fr": "une (heure)", "tags": "adj f gen" }
+        ] },
+        { "speaker": "T", "ar": "مَتَى وَصَلَ أَبُوكَ إِلَى جُدَّةَ؟", "fr": "Quand ton père est-il arrivé à Djeddah ?", "glosses": [
+          { "w": 1, "fr": "est-il arrivé", "tags": "v passe 3 m sg" },
+          { "w": 2, "fr": "ton père", "tags": "n m nom" },
+          { "w": 4, "fr": "Djeddah", "tags": "npr gen" }
+        ] },
+        { "speaker": "Y", "ar": "وَصَلَ الْبَارِحَةَ.", "fr": "Il est arrivé hier.", "glosses": [
+          { "w": 0, "fr": "il est arrivé", "tags": "v passe 3 m sg" },
+          { "w": 1, "fr": "hier", "tags": "adv acc" }
+        ] },
+        { "speaker": "T", "ar": "اِذْهَبْ بِسُرْعَةٍ. بَقِيَ نِصْفُ سَاعَةٍ أَوْ أَقَلُّ. اِسْمَعْ. أَرْجُو أَنْ تَأْتِيَ بِأَبِيكَ إِلَى بَيْتِي.", "fr": "Va vite. Il reste une demi-heure ou moins. Écoute : j'espère que tu amèneras ton père chez moi.", "glosses": [
+          { "w": 0, "fr": "va", "tags": "v imp 2 m sg" },
+          { "w": 1, "fr": "vite", "tags": "n f gen", "note": "{ar|بِ} « avec » + {ar|سُرْعَةٍ} « vitesse »" },
+          { "w": 2, "fr": "il reste", "tags": "v passe 3 m sg", "note": "« il est resté » : ici, « il reste »" },
+          { "w": 3, "fr": "une demie", "tags": "n m nom", "note": "sujet de {ar|بَقِيَ} ; {ar|نِصْفُ سَاعَةٍ} « une demi-heure »" },
+          { "w": 4, "fr": "heure", "tags": "n f gen" },
+          { "w": 5, "fr": "ou", "tags": "part" },
+          { "w": 6, "fr": "moins", "tags": "adj m sg nom", "note": "comparatif de {ar|قَلِيلٌ} : pas de tanwin" },
+          { "w": 7, "fr": "écoute", "tags": "v imp 2 m sg" },
+          { "w": 8, "fr": "je te prie", "tags": "v present 1 sg nom" },
+          { "w": 10, "fr": "amènes", "tags": "v present 2 m sg acc", "note": "{ar|أَتَى بِ} « amener » ; à l'accusatif après {ar|أَنْ}" },
+          { "w": 11, "fr": "ton père", "tags": "n m gen", "note": "{ar|بِ} + {ar|أَبِي} + {ar|كَ} : au génitif, {ar|أَبٌ} annexé prend un {ar|ي}" },
+          { "w": 13, "fr": "ma maison", "tags": "n m gen" }
+        ] },
+        { "speaker": "Y", "ar": "إِنْ شَاءَ اللَّهُ سَآتِيكَ بِهِ غَدًا بَعْدَ صَلَاةِ الْعَصْرِ.", "fr": "Si Allah le veut, je vous l'amènerai demain après la prière de l'après-midi.", "glosses": [
+          { "w": 0, "fr": "si", "tags": "part" },
+          { "w": 1, "fr": "veut", "tags": "v passe 3 m sg", "note": "un passé ; dans {ar|إِنْ شَاءَ اللَّهُ}, il se traduit par un présent" },
+          { "w": 3, "fr": "je viendrai à toi", "tags": "v present 1 sg nom", "note": "{ar|سَ} + {ar|آتِي} « je viens » + {ar|كَ} « à toi » ; {ar|آتِيكَ بِهِ} « je te l'amène »" },
+          { "w": 4, "fr": "avec lui", "tags": "prep" },
+          { "w": 5, "fr": "demain", "tags": "adv acc" },
+          { "w": 6, "fr": "après", "tags": "adv acc" },
+          { "w": 7, "fr": "la prière", "tags": "n f gen" },
+          { "w": 8, "fr": "l'après-midi", "tags": "n m gen" }
+        ] }
       ]
     },
     {

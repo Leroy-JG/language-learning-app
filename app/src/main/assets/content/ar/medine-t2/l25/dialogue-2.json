@@ -8,6 +8,7 @@
       "id": "medine-t2.l25.dialogue-2#1",
       "type": "dialogue",
       "title": "À la bibliothèque",
+      "translation": false,
       "intro": "Le professeur envoie ʿUthmān chercher la troisième partie de {ar|لِسَانُ الْعَرَبِ}. Pendant son absence, Hāshim pose une question sur le livre. Puis ʿUthmān revient, et le professeur parle à ʿAbbās.",
       "speakers": {
         "M": { "name": "Le professeur", "voice": "m1" },
@@ -16,34 +17,65 @@
         "A": { "name": "ʿAbbās", "voice": "m10" }
       },
       "lines": [
-        {
-          "speaker": "M",
-          "ar": "يَا عُثْمَانُ، اِذْهَبْ إِلَى الْمَكْتَبَةِ وَهَاتِ الْجُزْءَ الثَّالِثَ مِنْ لِسَانِ الْعَرَبِ.",
-          "fr": "ʿUthmān, va à la bibliothèque et apporte la troisième partie de « Lisān al-ʿArab »."
-        },
-        {
-          "speaker": "H",
-          "ar": "يَا فَضِيلَةَ الشَّيْخِ، أَظُنُّ أَنَّ لِسَانَ الْعَرَبِ مُعْجَمٌ.",
-          "fr": "Éminence, je pense que « Lisān al-ʿArab » est un dictionnaire."
-        },
-        {
-          "speaker": "M",
-          "ar": "نَعَمْ. هُوَ مُعْجَمٌ كَبِيرٌ فِي عِشْرِينَ جُزْءًا.",
-          "fr": "Oui. C'est un grand dictionnaire en vingt parties."
-        },
-        { "speaker": "H", "ar": "لِمَنْ هُوَ يَا فَضِيلَةَ الشَّيْخِ؟", "fr": "À qui est-il, Éminence ?" },
-        { "speaker": "M", "ar": "هُوَ لِابْنِ مَنْظُورٍ.", "fr": "Il est d'Ibn Manẓūr." },
-        {
-          "speaker": "U",
-          "ar": "الْمَكْتَبَةُ مُغْلَقَةٌ الْآنَ يَا شَيْخُ. يَقُولُونَ إِنَّهَا كَانَتْ مَفْتُوحَةً إِلَى أَذَانِ الظُّهْرِ.",
-          "fr": "La bibliothèque est fermée maintenant, cheikh. On dit qu'elle était ouverte jusqu'à l'appel de la prière de midi."
-        },
-        {
-          "speaker": "M",
-          "ar": "يَا عَبَّاسُ، قُلْ لِأَخِيكَ الَّذِي يَدْرُسُ فِي السَّنَةِ الثَّانِيَةِ يَأْتِنِي غَدًا.",
-          "fr": "ʿAbbās, dis à ton frère, celui qui étudie en deuxième année, de venir me voir demain."
-        },
-        { "speaker": "A", "ar": "سَأَقُولُ لَهُ إِنْ شَاءَ اللَّهُ.", "fr": "Je le lui dirai, si Allah le veut." }
+        { "speaker": "M", "ar": "يَا عُثْمَانُ، اِذْهَبْ إِلَى الْمَكْتَبَةِ وَهَاتِ الْجُزْءَ الثَّالِثَ مِنْ لِسَانِ الْعَرَبِ.", "fr": "ʿUthmān, va à la bibliothèque et apporte la troisième partie de « Lisān al-ʿArab ».", "glosses": [
+          { "w": 1, "fr": "ʿUthmān", "tags": "npr inv", "note": "après {ar|يَا}, un prénom seul prend la damma, sans tanwin" },
+          { "w": 2, "fr": "va", "tags": "v imp 2 m sg" },
+          { "w": 5, "fr": "et apporte", "tags": "v imp 2 m sg", "note": "{ar|وَ} + {ar|هَاتِ} « donne, apporte ! »" },
+          { "w": 6, "fr": "la partie", "tags": "n m acc", "note": "complément d'objet" },
+          { "w": 7, "fr": "troisième", "tags": "adj m acc" },
+          { "w": 9, "fr": "Lisān", "tags": "n m gen", "note": "{ar|لِسَانُ الْعَرَبِ} « la langue des Arabes » : le titre d'un dictionnaire" },
+          { "w": 10, "fr": "des Arabes", "tags": "n gen", "note": "au génitif : {ar|لِسَانِ} lui est annexé" }
+        ] },
+        { "speaker": "H", "ar": "يَا فَضِيلَةَ الشَّيْخِ، أَظُنُّ أَنَّ لِسَانَ الْعَرَبِ مُعْجَمٌ.", "fr": "Éminence, je pense que « Lisān al-ʿArab » est un dictionnaire.", "glosses": [
+          { "w": 1, "fr": "Éminence", "tags": "n f acc" },
+          { "w": 3, "fr": "je pense", "tags": "v present 1 sg nom" },
+          { "w": 4, "fr": "que", "tags": "part" },
+          { "w": 5, "fr": "Lisān", "tags": "n m acc", "note": "nom de {ar|أَنَّ}, à l'accusatif" },
+          { "w": 7, "fr": "un dictionnaire", "tags": "n m nom", "note": "prédicat de {ar|أَنَّ}" }
+        ] },
+        { "speaker": "M", "ar": "نَعَمْ. هُوَ مُعْجَمٌ كَبِيرٌ فِي عِشْرِينَ جُزْءًا.", "fr": "Oui. C'est un grand dictionnaire en vingt parties.", "glosses": [
+          { "w": 2, "fr": "un dictionnaire", "tags": "n m nom" },
+          { "w": 3, "fr": "grand", "tags": "adj m nom" },
+          { "w": 5, "fr": "vingt", "tags": "n gen", "note": "au génitif après {ar|فِي} : {ar|◌ِينَ}" },
+          { "w": 6, "fr": "parties", "tags": "n m sg acc", "note": "après vingt, le nom compté est au singulier et à l'accusatif" }
+        ] },
+        { "speaker": "H", "ar": "لِمَنْ هُوَ يَا فَضِيلَةَ الشَّيْخِ؟", "fr": "À qui est-il, Éminence ?", "glosses": [
+          { "w": 0, "fr": "à qui", "tags": "interr", "note": "{ar|لِ} « à » + {ar|مَنْ} « qui »" },
+          { "w": 3, "fr": "Éminence", "tags": "n f acc" }
+        ] },
+        { "speaker": "M", "ar": "هُوَ لِابْنِ مَنْظُورٍ.", "fr": "Il est d'Ibn Manẓūr.", "glosses": [
+          { "w": 1, "fr": "à Ibn", "tags": "n m gen", "note": "{ar|لِ} « à » + {ar|ابْنِ} : l'alif de {ar|اِبْنٌ} ne se prononce pas" },
+          { "w": 2, "fr": "Manẓūr", "tags": "npr gen" }
+        ] },
+        { "speaker": "U", "ar": "الْمَكْتَبَةُ مُغْلَقَةٌ الْآنَ يَا شَيْخُ. يَقُولُونَ إِنَّهَا كَانَتْ مَفْتُوحَةً إِلَى أَذَانِ الظُّهْرِ.", "fr": "La bibliothèque est fermée maintenant, cheikh. On dit qu'elle était ouverte jusqu'à l'appel de la prière de midi.", "glosses": [
+          { "w": 0, "fr": "la bibliothèque", "tags": "n f nom" },
+          { "w": 1, "fr": "fermée", "tags": "adj f nom" },
+          { "w": 4, "fr": "cheikh", "tags": "n m inv", "note": "après {ar|يَا}, la damma, sans tanwin" },
+          { "w": 5, "fr": "on dit", "tags": "v present 3 m pl nom", "note": "« ils disent » : ici, « on dit »" },
+          { "w": 6, "fr": "qu'elle", "tags": "part", "note": "après {ar|قَالَ} et {ar|يَقُولُ}, on emploie {ar|إِنَّ}" },
+          { "w": 7, "fr": "était", "tags": "v passe 3 f sg" },
+          { "w": 8, "fr": "ouverte", "tags": "adj f acc", "note": "prédicat de {ar|كَانَ}, à l'accusatif" },
+          { "w": 9, "fr": "jusqu'à", "tags": "prep" },
+          { "w": 10, "fr": "l'appel (à la prière)", "tags": "n m gen" },
+          { "w": 11, "fr": "midi", "tags": "n m gen" }
+        ] },
+        { "speaker": "M", "ar": "يَا عَبَّاسُ، قُلْ لِأَخِيكَ الَّذِي يَدْرُسُ فِي السَّنَةِ الثَّانِيَةِ يَأْتِنِي غَدًا.", "fr": "ʿAbbās, dis à ton frère, celui qui étudie en deuxième année, de venir me voir demain.", "glosses": [
+          { "w": 1, "fr": "ʿAbbās", "tags": "npr inv" },
+          { "w": 2, "fr": "dis", "tags": "v imp 2 m sg", "note": "impératif de {ar|قَالَ}" },
+          { "w": 3, "fr": "à ton frère", "tags": "n m gen", "note": "{ar|لِ} + {ar|أَخِي} + {ar|كَ} : au génitif, {ar|أَخٌ} annexé prend un {ar|ي}" },
+          { "w": 4, "fr": "qui", "tags": "rel m sg inv" },
+          { "w": 5, "fr": "étudie", "tags": "v present 3 m sg nom" },
+          { "w": 7, "fr": "l'année", "tags": "n f gen" },
+          { "w": 8, "fr": "deuxième", "tags": "adj f gen" },
+          { "w": 9, "fr": "qu'il vienne me voir", "tags": "v present 3 m sg jus", "note": "{ar|يَأْتِ} + {ar|نِي} « me » : après un ordre, le présent peut se mettre au jussif ; le {ar|ي} final tombe" },
+          { "w": 10, "fr": "demain", "tags": "adv acc" }
+        ] },
+        { "speaker": "A", "ar": "سَأَقُولُ لَهُ إِنْ شَاءَ اللَّهُ.", "fr": "Je le lui dirai, si Allah le veut.", "glosses": [
+          { "w": 0, "fr": "je dirai", "tags": "v present 1 sg nom", "note": "{ar|سَ} donne le sens du futur" },
+          { "w": 1, "fr": "à lui", "tags": "prep" },
+          { "w": 2, "fr": "si", "tags": "part", "note": "{ar|إِنْ شَاءَ اللَّهُ} « si Allah le veut »" },
+          { "w": 3, "fr": "veut", "tags": "v passe 3 m sg" }
+        ] }
       ]
     },
     {
