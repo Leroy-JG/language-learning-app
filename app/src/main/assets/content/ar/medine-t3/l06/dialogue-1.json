@@ -8,6 +8,7 @@
       "id": "medine-t3.l06.dialogue-1#1",
       "type": "dialogue",
       "title": "Avant le départ",
+      "translation": false,
       "intro": "Avant de partir en pèlerinage, un responsable compte les participants. Écoute bien où se trouvent les deux absents, et écoute {ar|مُسْتَعِدُّونَ} et {ar|نَلْتَقِي}.",
       "speakers": {
         "N": { "name": "Le récit", "voice": "m7" },
@@ -18,45 +19,41 @@
         "L": { "name": "ʿAlī", "voice": "m3" }
       },
       "lines": [
-        {
-          "speaker": "N",
-          "ar": "بَعْدَ التَّحِيَّةِ يَسْأَلُ الْمُشْرِفُ.",
-          "fr": "Après les salutations, le responsable demande."
-        },
-        {
-          "speaker": "S",
-          "ar": "أَأَنْتُمُ الْمُشْتَرِكُونَ فِي رِحْلَةِ الْحَجِّ؟",
-          "fr": "Êtes-vous les participants au voyage du pèlerinage ?"
-        },
+        { "speaker": "N", "ar": "بَعْدَ التَّحِيَّةِ يَسْأَلُ الْمُشْرِفُ.", "fr": "Après les salutations, le responsable demande.", "glosses": [
+          { "w": 3, "fr": "le responsable", "tags": "pa m nom" }
+        ] },
+        { "speaker": "S", "ar": "أَأَنْتُمُ الْمُشْتَرِكُونَ فِي رِحْلَةِ الْحَجِّ؟", "fr": "Êtes-vous les participants au voyage du pèlerinage ?", "glosses": [
+          { "w": 0, "fr": "êtes-vous", "tags": "pron 2 m pl", "note": "{ar|أَ} (la question) + {ar|أَنْتُمْ} : le {ar|مْ} prend une damma pour se lier au mot suivant" },
+          { "w": 1, "fr": "les participants", "tags": "pa m pl nom" },
+          { "w": 3, "fr": "le voyage (de)", "tags": "n f gen" }
+        ] },
         { "speaker": "A", "ar": "نَعَمْ.", "fr": "Oui." },
-        {
-          "speaker": "N",
-          "ar": "يَعُدُّهُمْ وَيُنَادِيهِمْ، ثُمَّ يَقُولُ.",
-          "fr": "Il les compte et les appelle, puis il dit :"
-        },
-        {
-          "speaker": "S",
-          "ar": "أَنْتُمُ الْآنَ ثَمَانِيَةَ عَشَرَ. أَيْنَ حَامِدٌ وَعَبْدُ الْهَادِي؟",
-          "fr": "Vous êtes maintenant dix-huit. Où sont Ḥāmid et ʿAbd al-Hādī ?"
-        },
-        {
-          "speaker": "B",
-          "ar": "حَامِدٌ فِي الْمَطْعَمِ، أَمَّا عَبْدُ الْهَادِي فَقَدْ ذَهَبَ إِلَى الْمَصْرِفِ. سَيَأْتِيَانِ بَعْدَ عَشْرِ دَقَائِقَ إِنْ شَاءَ اللَّهُ.",
-          "fr": "Ḥāmid est au restaurant ; quant à ʿAbd al-Hādī, il est allé à la banque. Ils viendront dans dix minutes, si Allah le veut."
-        },
-        { "speaker": "S", "ar": "أَمُسْتَعِدُّونَ أَنْتُمْ؟", "fr": "Êtes-vous prêts ?" },
+        { "speaker": "N", "ar": "يَعُدُّهُمْ وَيُنَادِيهِمْ، ثُمَّ يَقُولُ.", "fr": "Il les compte et les appelle, puis il dit :", "glosses": [
+          { "w": 0, "fr": "il les compte", "tags": "v present 3 m sg nom", "note": "présent de {ar|عَدَّ} + {ar|هُمْ} « les »" },
+          { "w": 1, "fr": "et les appelle", "tags": "v present 3 m sg nom", "note": "présent de {ar|نَادَى} + {ar|هِمْ} « les »" }
+        ] },
+        { "speaker": "S", "ar": "أَنْتُمُ الْآنَ ثَمَانِيَةَ عَشَرَ. أَيْنَ حَامِدٌ وَعَبْدُ الْهَادِي؟", "fr": "Vous êtes maintenant dix-huit. Où sont Ḥāmid et ʿAbd al-Hādī ?", "glosses": [
+          { "w": 2, "fr": "dix-huit", "tags": "n inv", "note": "{ar|ثَمَانِيَةَ عَشَرَ} « dix-huit » : les deux parties gardent la fatha" },
+          { "w": 3, "fr": "(dix-)", "tags": "n inv" }
+        ] },
+        { "speaker": "B", "ar": "حَامِدٌ فِي الْمَطْعَمِ، أَمَّا عَبْدُ الْهَادِي فَقَدْ ذَهَبَ إِلَى الْمَصْرِفِ. سَيَأْتِيَانِ بَعْدَ عَشْرِ دَقَائِقَ إِنْ شَاءَ اللَّهُ.", "fr": "Ḥāmid est au restaurant ; quant à ʿAbd al-Hādī, il est allé à la banque. Ils viendront dans dix minutes, si Allah le veut.", "glosses": [
+          { "w": 6, "fr": "eh bien", "tags": "part", "note": "{ar|فَ} (après {ar|أَمَّا}) + {ar|قَدْ}" },
+          { "w": 10, "fr": "ils viendront (eux deux)", "tags": "v present 3 m du nom", "note": "{ar|سَ} + {ar|يَأْتِيَانِ}" },
+          { "w": 12, "fr": "dix", "tags": "n gen", "note": "sans {ar|ة} devant un nom féminin ({ar|دَقِيقَةٌ})" }
+        ] },
+        { "speaker": "S", "ar": "أَمُسْتَعِدُّونَ أَنْتُمْ؟", "fr": "Êtes-vous prêts ?", "glosses": [
+          { "w": 0, "fr": "êtes-vous prêts", "tags": "pa m pl nom", "note": "{ar|أَ} (la question) + {ar|مُسْتَعِدُّونَ}" }
+        ] },
         { "speaker": "H", "ar": "إِنْ شَاءَ اللَّهُ.", "fr": "Si Allah le veut." },
-        {
-          "speaker": "L",
-          "ar": "مَتَى السَّفَرُ إِنْ شَاءَ اللَّهُ؟",
-          "fr": "Quand est le voyage, si Allah le veut ?"
-        },
-        {
-          "speaker": "S",
-          "ar": "فِي السَّاعَةِ الثَّالِثَةِ بِإِذْنِ اللَّهِ.",
-          "fr": "À trois heures, avec la permission d'Allah."
-        },
-        { "speaker": "A", "ar": "أَيْنَ نَلْتَقِي؟", "fr": "Où nous retrouvons-nous ?" }
+        { "speaker": "L", "ar": "مَتَى السَّفَرُ إِنْ شَاءَ اللَّهُ؟", "fr": "Quand est le voyage, si Allah le veut ?", "glosses": [
+          { "w": 1, "fr": "le voyage", "tags": "n m nom" }
+        ] },
+        { "speaker": "S", "ar": "فِي السَّاعَةِ الثَّالِثَةِ بِإِذْنِ اللَّهِ.", "fr": "À trois heures, avec la permission d'Allah.", "glosses": [
+          { "w": 3, "fr": "avec la permission (de)", "tags": "n m gen" }
+        ] },
+        { "speaker": "A", "ar": "أَيْنَ نَلْتَقِي؟", "fr": "Où nous retrouvons-nous ?", "glosses": [
+          { "w": 1, "fr": "nous retrouvons-nous", "tags": "v present 1 pl nom", "note": "présent de {ar|اِلْتَقَى} : sa fin ({ar|ي}) ne montre pas le nominatif" }
+        ] }
       ]
     },
     {
