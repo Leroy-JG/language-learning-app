@@ -8,6 +8,7 @@
       "id": "medine-t4.l14.dialogue-2#1",
       "type": "dialogue",
       "title": "Des versets, un hadith, un vers",
+      "translation": false,
       "intro": "Aḥmad dit l'invocation et la basmala, puis lit quatre versets. Le professeur demande ensuite à ʿAlī de lire un hadith, puis à Abū Bakr de lire un vers de poésie. La cloche sonne et le professeur sort en disant une prière.",
       "speakers": {
         "M": { "name": "Le professeur", "voice": "m1" },
@@ -16,48 +17,68 @@
         "B": { "name": "Abū Bakr", "voice": "m2" }
       },
       "lines": [
-        {
-          "speaker": "A",
-          "ar": "رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَلِمَنْ دَخَلَ بَيْتِيَ مُؤْمِنًا.",
-          "fr": "« Seigneur, pardonne-moi, ainsi qu'à mes parents et à quiconque entre dans ma maison en croyant. » (Coran 71:28)"
-        },
-        {
-          "speaker": "A",
-          "ar": "وَجَاءُوا أَبَاهُمْ عِشَاءً يَبْكُونَ.",
-          "fr": "« Et ils vinrent le soir auprès de leur père en pleurant. » (Coran 12:16)"
-        },
-        {
-          "speaker": "A",
-          "ar": "أَلَمْ تَرَ إِلَى الَّذِينَ خَرَجُوا مِنْ دِيَارِهِمْ وَهُمْ أُلُوفٌ.",
-          "fr": "« N'as-tu pas vu ceux qui sont sortis de leurs foyers, alors qu'ils étaient des milliers ? » (Coran 2:243)"
-        },
-        {
-          "speaker": "A",
-          "ar": "أَيُحِبُّ أَحَدُكُمْ أَنْ يَأْكُلَ لَحْمَ أَخِيهِ مَيْتًا.",
-          "fr": "« L'un de vous aimerait-il manger la chair de son frère mort ? » (Coran 49:12)"
-        },
+        { "speaker": "A", "ar": "رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَلِمَنْ دَخَلَ بَيْتِيَ مُؤْمِنًا.", "fr": "« Seigneur, pardonne-moi, ainsi qu'à mes parents et à quiconque entre dans ma maison en croyant. » (Coran 71:28)", "glosses": [
+          { "w": 0, "fr": "Seigneur", "tags": "n m", "note": "{ar|رَبِّي} : dans l'appel, le {ar|ي} de « mon » tombe le plus souvent et la kasra reste (c'est la forme la plus fréquente)" },
+          { "w": 1, "fr": "pardonne", "tags": "v imp 2 m sg" },
+          { "w": 2, "fr": "à moi", "tags": "prep" },
+          { "w": 3, "fr": "et à mes parents", "tags": "n m du gen", "note": "{ar|لِ} + {ar|وَالِدَيْنِ} + {ar|ي} : le {ar|نِ} tombe et les deux {ar|ي} s'écrivent en un seul, avec la shadda" },
+          { "w": 4, "fr": "et à quiconque", "tags": "rel inv", "note": "{ar|لِ} + {ar|مَنْ}" },
+          { "w": 6, "fr": "ma maison", "tags": "n m", "note": "ici, le {ar|ي} de « ma » porte la fatha" },
+          { "w": 7, "fr": "en croyant", "tags": "pa m acc", "note": "état" }
+        ] },
+        { "speaker": "A", "ar": "وَجَاءُوا أَبَاهُمْ عِشَاءً يَبْكُونَ.", "fr": "« Et ils vinrent le soir auprès de leur père en pleurant. » (Coran 12:16)", "glosses": [
+          { "w": 0, "fr": "et ils vinrent", "tags": "v passe 3 m pl" },
+          { "w": 1, "fr": "auprès de leur père", "tags": "n m acc", "note": "complément de {ar|جَاءَ} : {ar|أَبٌ} annexé (ici à {ar|هُمْ}) prend un {ar|ا} à l'accusatif" },
+          { "w": 2, "fr": "le soir", "tags": "n m acc", "note": "adverbe de temps" },
+          { "w": 3, "fr": "en pleurant", "tags": "v present 3 m pl nom", "note": "« (ils) pleurent » : une phrase verbale qui sert d'état" }
+        ] },
+        { "speaker": "A", "ar": "أَلَمْ تَرَ إِلَى الَّذِينَ خَرَجُوا مِنْ دِيَارِهِمْ وَهُمْ أُلُوفٌ.", "fr": "« N'as-tu pas vu ceux qui sont sortis de leurs foyers, alors qu'ils étaient des milliers ? » (Coran 2:243)", "glosses": [
+          { "w": 1, "fr": "as-tu vu", "tags": "v present 2 m sg jus", "note": "{ar|تَرَى} au jussif après {ar|لَمْ} : l'alif final tombe" },
+          { "w": 6, "fr": "leurs foyers", "tags": "n f pl gen", "note": "pluriel de {ar|دَارٌ}" },
+          { "w": 7, "fr": "alors qu'ils", "tags": "pron 3 m pl", "note": "le {ar|وَ} de l'état + {ar|هُمْ}" },
+          { "w": 8, "fr": "des milliers", "tags": "n m pl nom", "note": "pluriel de {ar|أَلْفٌ}" }
+        ] },
+        { "speaker": "A", "ar": "أَيُحِبُّ أَحَدُكُمْ أَنْ يَأْكُلَ لَحْمَ أَخِيهِ مَيْتًا.", "fr": "« L'un de vous aimerait-il manger la chair de son frère mort ? » (Coran 49:12)", "glosses": [
+          { "w": 0, "fr": "aimerait-il", "tags": "v present 3 m sg nom" },
+          { "w": 1, "fr": "l'un de vous", "tags": "n m nom" },
+          { "w": 3, "fr": "manger", "tags": "v present 3 m sg acc" },
+          { "w": 4, "fr": "la chair (de)", "tags": "n m acc" },
+          { "w": 5, "fr": "son frère", "tags": "n m gen" },
+          { "w": 6, "fr": "mort", "tags": "adj m acc", "note": "état : son nom décrit est {ar|أَخِيهِ} ; forme allégée de {ar|مَيِّتٌ}" }
+        ] },
         { "speaker": "M", "ar": "اِقْرَأِ الْحَدِيثَ يَا عَلِيُّ.", "fr": "Lis le hadith, ʿAlī." },
-        {
-          "speaker": "L",
-          "ar": "عَنْ أَبِي مُوسَى الْأَشْعَرِيِّ قَالَ: قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: إِذَا مَرِضَ الْعَبْدُ أَوْ سَافَرَ كُتِبَ لَهُ مِثْلُ مَا كَانَ يَعْمَلُ مُقِيمًا صَحِيحًا. رَوَاهُ الْبُخَارِيُّ.",
-          "fr": "D'après Abū Mūsā al-Ashʿarī : le Messager d'Allah (que la prière et la paix d'Allah soient sur lui) a dit : « Quand le serviteur tombe malade ou voyage, il lui est écrit l'équivalent de ce qu'il faisait quand il était résident (sans voyager) et en bonne santé. » Rapporté par al-Bukhārī."
-        },
-        { "speaker": "M", "ar": "اِقْرَأِ الْبَيْتَ يَا أَبَا بَكْرٍ.", "fr": "Lis le vers, Abū Bakr." },
-        {
-          "speaker": "B",
-          "ar": "حَتَّى مَتَى أَنْتَ فِي لَهْوٍ وَفِي لَعِبٍ؟",
-          "fr": "Jusqu'à quand es-tu dans l'amusement et dans le jeu ?"
-        },
-        {
-          "speaker": "M",
-          "ar": "شَبَّهَ الشَّاعِرُ الْمَوْتَ بِأَسَدٍ فَاتِحٍ فَاهُ.",
-          "fr": "Le poète a comparé la mort à un lion qui ouvre grand la gueule."
-        },
-        {
-          "speaker": "M",
-          "ar": "وَفَّقَكُمُ اللَّهُ، وَالسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ.",
-          "fr": "Qu'Allah vous accorde la réussite ; que la paix, la miséricorde d'Allah et ses bénédictions soient sur vous."
-        }
+        { "speaker": "L", "ar": "عَنْ أَبِي مُوسَى الْأَشْعَرِيِّ قَالَ: قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: إِذَا مَرِضَ الْعَبْدُ أَوْ سَافَرَ كُتِبَ لَهُ مِثْلُ مَا كَانَ يَعْمَلُ مُقِيمًا صَحِيحًا. رَوَاهُ الْبُخَارِيُّ.", "fr": "D'après Abū Mūsā al-Ashʿarī : le Messager d'Allah (que la prière et la paix d'Allah soient sur lui) a dit : « Quand le serviteur tombe malade ou voyage, il lui est écrit l'équivalent de ce qu'il faisait quand il était résident (sans voyager) et en bonne santé. » Rapporté par al-Bukhārī.", "glosses": [
+          { "w": 1, "fr": "Abū (Mūsā)", "tags": "n m gen", "note": "{ar|أَبُو} au génitif après {ar|عَنْ} : {ar|أَبِي}" },
+          { "w": 3, "fr": "al-Ashʿarī", "tags": "npr gen", "note": "nom de relation" },
+          { "w": 12, "fr": "quand", "tags": "adv" },
+          { "w": 13, "fr": "tombe malade", "tags": "v passe 3 m sg", "note": "après {ar|إِذَا}, un passé qui se traduit par un présent" },
+          { "w": 16, "fr": "voyage", "tags": "v passe 3 m sg" },
+          { "w": 17, "fr": "est écrit", "tags": "v passe passif 3 m sg", "note": "réponse de {ar|إِذَا}" },
+          { "w": 19, "fr": "l'équivalent (de)", "tags": "n m nom", "note": "substitut du sujet" },
+          { "w": 22, "fr": "faisait", "tags": "v present 3 m sg nom", "note": "{ar|كَانَ يَعْمَلُ} « il faisait »" },
+          { "w": 23, "fr": "résident", "tags": "pa m acc", "note": "état" },
+          { "w": 24, "fr": "en bonne santé", "tags": "adj m acc", "note": "état" },
+          { "w": 25, "fr": "l'a rapporté", "tags": "v passe 3 m sg" }
+        ] },
+        { "speaker": "M", "ar": "اِقْرَأِ الْبَيْتَ يَا أَبَا بَكْرٍ.", "fr": "Lis le vers, Abū Bakr.", "glosses": [
+          { "w": 1, "fr": "le vers", "tags": "n m acc", "note": "{ar|بَيْتٌ} : ici, « un vers »" },
+          { "w": 3, "fr": "Abū (Bakr)", "tags": "n m acc", "note": "après {ar|يَا}, un nom annexé est à l'accusatif : {ar|أَبُو} devient {ar|أَبَا}" }
+        ] },
+        { "speaker": "B", "ar": "حَتَّى مَتَى أَنْتَ فِي لَهْوٍ وَفِي لَعِبٍ؟", "fr": "Jusqu'à quand es-tu dans l'amusement et dans le jeu ?", "glosses": [
+          { "w": 0, "fr": "jusqu'à", "tags": "part", "note": "{ar|حَتَّى مَتَى} « jusqu'à quand »" },
+          { "w": 4, "fr": "l'amusement", "tags": "n m gen" },
+          { "w": 6, "fr": "le jeu", "tags": "nact m gen" }
+        ] },
+        { "speaker": "M", "ar": "شَبَّهَ الشَّاعِرُ الْمَوْتَ بِأَسَدٍ فَاتِحٍ فَاهُ.", "fr": "Le poète a comparé la mort à un lion qui ouvre grand la gueule.", "glosses": [
+          { "w": 0, "fr": "a comparé", "tags": "v passe 3 m sg", "note": "{ar|شَبَّهَ بِ} « comparer à »" },
+          { "w": 1, "fr": "le poète", "tags": "n m nom" },
+          { "w": 3, "fr": "à un lion", "tags": "n m gen" },
+          { "w": 4, "fr": "qui ouvre", "tags": "pa m gen", "note": "adjectif de {ar|أَسَدٍ}" },
+          { "w": 5, "fr": "sa gueule", "tags": "n m acc", "note": "{ar|فُو} « bouche » (un des cinq noms) à l'accusatif : {ar|فَا} + {ar|هُ}" }
+        ] },
+        { "speaker": "M", "ar": "وَفَّقَكُمُ اللَّهُ، وَالسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ.", "fr": "Qu'Allah vous accorde la réussite ; que la paix, la miséricorde d'Allah et ses bénédictions soient sur vous.", "glosses": [
+          { "w": 0, "fr": "qu'Il vous accorde la réussite", "tags": "v passe 3 m sg", "note": "{ar|وَفَّقَ} + {ar|كُمْ} : ici, un passé qui exprime une prière ; le {ar|مْ} prend une damma pour se lier au mot suivant" }
+        ] }
       ]
     },
     {

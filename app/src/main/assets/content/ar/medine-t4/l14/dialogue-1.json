@@ -8,6 +8,7 @@
       "id": "medine-t4.l14.dialogue-1#1",
       "type": "dialogue",
       "title": "Pourquoi es-tu fatigué ?",
+      "translation": false,
       "intro": "Le professeur remarque qu'Aḥmad est fatigué et lui demande pourquoi. Puis il demande où sont Samīr, Zuhayr et ses deux amis. Enfin il invite Aḥmad à lire des versets : Aḥmad se lève, le professeur lui dit de lire assis, mais Aḥmad préfère lire debout.",
       "speakers": {
         "M": { "name": "Le professeur", "voice": "m1" },
@@ -15,27 +16,42 @@
         "L": { "name": "ʿAlī", "voice": "m3" }
       },
       "lines": [
-        { "speaker": "M", "ar": "مَا لَكَ مُتْعَبًا يَا أَحْمَدُ؟", "fr": "Qu'as-tu, fatigué, Aḥmad ?" },
-        {
-          "speaker": "A",
-          "ar": "سَمِعْتُ رَنِينَ الْجَرَسِ وَأَنَا فِي غُرْفَتِي، فَجِئْتُ مُسْرِعًا، فَتَعِبْتُ.",
-          "fr": "J'ai entendu la sonnerie alors que j'étais dans ma chambre ; je suis donc venu en me dépêchant, et je me suis fatigué."
-        },
-        { "speaker": "M", "ar": "أَيْنَ سَمِيرٌ؟", "fr": "Où est Samīr ?" },
-        {
-          "speaker": "L",
-          "ar": "ضَاعَتْ سَاعَتُهُ، فَخَرَجَ يَبْحَثُ عَنْهَا.",
-          "fr": "Sa montre s'est perdue ; il est donc sorti la chercher."
-        },
-        { "speaker": "M", "ar": "وَأَيْنَ زُهَيْرٌ وَصَدِيقَاهُ؟", "fr": "Et où sont Zuhayr et ses deux amis ?" },
-        {
-          "speaker": "A",
-          "ar": "رَأَيْتُهُمْ خَارِجِينَ مِنَ الْمَطْعَمِ.",
-          "fr": "Je les ai vus sortir du restaurant."
-        },
+        { "speaker": "M", "ar": "مَا لَكَ مُتْعَبًا يَا أَحْمَدُ؟", "fr": "Qu'as-tu, fatigué, Aḥmad ?", "glosses": [
+          { "w": 0, "fr": "qu'(as-tu)", "tags": "interr", "note": "{ar|مَا لَكَ} « qu'as-tu ? »" },
+          { "w": 1, "fr": "à toi", "tags": "prep" },
+          { "w": 2, "fr": "fatigué", "tags": "pp m acc", "note": "à l'accusatif : l'état ; son nom décrit est le {ar|كَ}" },
+          { "w": 4, "fr": "Aḥmad", "tags": "npr inv" }
+        ] },
+        { "speaker": "A", "ar": "سَمِعْتُ رَنِينَ الْجَرَسِ وَأَنَا فِي غُرْفَتِي، فَجِئْتُ مُسْرِعًا، فَتَعِبْتُ.", "fr": "J'ai entendu la sonnerie alors que j'étais dans ma chambre ; je suis donc venu en me dépêchant, et je me suis fatigué.", "glosses": [
+          { "w": 1, "fr": "la sonnerie (de)", "tags": "nact m acc", "note": "nom d'action de {ar|رَنَّ}" },
+          { "w": 3, "fr": "alors que j'(étais)", "tags": "pron 1 sg", "note": "le {ar|وَ} de l'état : l'état est ici une phrase nominale" },
+          { "w": 6, "fr": "je suis donc venu", "tags": "v passe 1 sg" },
+          { "w": 7, "fr": "en me dépêchant", "tags": "pa m acc", "note": "état" },
+          { "w": 8, "fr": "et je me suis fatigué", "tags": "v passe 1 sg" }
+        ] },
+        { "speaker": "M", "ar": "أَيْنَ سَمِيرٌ؟", "fr": "Où est Samīr ?", "glosses": [
+          { "w": 1, "fr": "Samīr", "tags": "npr nom" }
+        ] },
+        { "speaker": "L", "ar": "ضَاعَتْ سَاعَتُهُ، فَخَرَجَ يَبْحَثُ عَنْهَا.", "fr": "Sa montre s'est perdue ; il est donc sorti la chercher.", "glosses": [
+          { "w": 0, "fr": "s'est perdue", "tags": "v passe 3 f sg" },
+          { "w": 1, "fr": "sa montre", "tags": "n f nom" },
+          { "w": 3, "fr": "la chercher", "tags": "v present 3 m sg nom", "note": "« (il) cherche » : une phrase verbale qui sert d'état" }
+        ] },
+        { "speaker": "M", "ar": "وَأَيْنَ زُهَيْرٌ وَصَدِيقَاهُ؟", "fr": "Et où sont Zuhayr et ses deux amis ?", "glosses": [
+          { "w": 1, "fr": "Zuhayr", "tags": "npr nom" },
+          { "w": 2, "fr": "et ses deux amis", "tags": "n m du nom", "note": "{ar|صَدِيقَانِ} + {ar|هُ} : le {ar|نِ} tombe dans l'annexion" }
+        ] },
+        { "speaker": "A", "ar": "رَأَيْتُهُمْ خَارِجِينَ مِنَ الْمَطْعَمِ.", "fr": "Je les ai vus sortir du restaurant.", "glosses": [
+          { "w": 0, "fr": "je les ai vus", "tags": "v passe 1 sg" },
+          { "w": 1, "fr": "sortir", "tags": "pa m pl acc", "note": "état : « en train de sortir »" }
+        ] },
         { "speaker": "M", "ar": "اِقْرَأِ الْآيَاتِ يَا أَحْمَدُ.", "fr": "Lis les versets, Aḥmad." },
-        { "speaker": "M", "ar": "اِقْرَأْ جَالِسًا.", "fr": "Lis assis." },
-        { "speaker": "A", "ar": "أُحِبُّ أَنْ أَقْرَأَ وَاقِفًا.", "fr": "J'aime lire debout." }
+        { "speaker": "M", "ar": "اِقْرَأْ جَالِسًا.", "fr": "Lis assis.", "glosses": [
+          { "w": 1, "fr": "assis", "tags": "pa m acc", "note": "état" }
+        ] },
+        { "speaker": "A", "ar": "أُحِبُّ أَنْ أَقْرَأَ وَاقِفًا.", "fr": "J'aime lire debout.", "glosses": [
+          { "w": 3, "fr": "debout", "tags": "pa m acc", "note": "état" }
+        ] }
       ]
     },
     {
