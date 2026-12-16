@@ -122,3 +122,19 @@ et 4 : surtout les mots nouveaux. Vérifier la **fin** de chaque dialogue (un ou
   (`تَ` « tu » ou « elle », `يَ` « il », « ils », « elles ») ; « Tu » avec majuscule quand on s'adresse à Allah.
 
 **État** : tomes 2, 3 et 4 entièrement écrits (pas de dialogue au chapitre 13 du tome 2 ni au chapitre 1 du tome 3) ; tout est relu et corrigé. Les cours bonus n'ont pas de dialogue. Au tome 3, on glose les mots nouveaux (cartes du chapitre ou d'un chapitre plus loin, mots absents des cartes ; `tools/mots_dialogues.py` marque parfois ✓ un mot proche, comme `أَيْ` pris pour `أَيُّ`) et les formes difficiles, avec moins de notes. Validation stricte avant chaque envoi : vérifier le code de sortie de Gradle, et, si la commande de validation passe par un tube (`| tail`), mettre `set -o pipefail` (sans lui, un échec est parti sur GitHub trois fois).
+
+## 6. Les illustrations des scènes (16 décembre)
+
+Demande de l'utilisateur : une bannière large et basse en haut de chaque dialogue des tomes 1 et 2, qui montre la
+scène (classe, rue, marché, maison…) en dessin simple et arrondi, aux couleurs de Loura, **sans aucun visage** (têtes
+pleines, sans traits). Les textes d'introduction des dialogues (`intro`) sont retirés des tomes 2 à 4 ; le tome 1 les
+garde.
+
+- Dessin : `tools/scenes_dialogues.js` (décors, personnages, objets) ; une scène par écran `dialogue` dans
+  `tools/scenes_dialogues.json` (décor, personnages, objets). Rendu : `node tools/scenes_dialogues.js <dossier_png>`,
+  puis conversion en WebP (qualité 82, 1200 × 460) dans `app/src/main/assets/scenes/<id de l'écran, « . » et « # »
+  remplacés par « _ »>.webp` (121 images, 1,3 Mo).
+- App : `SceneBanner` (`ui/activity/ScreenContents.kt`) affiche l'image si elle existe pour l'écran (rien sinon).
+- Histoire d'Ibrāhīm (`medine-t2/r03`, `r04`) : aucun prophète ni idole dessiné, seulement des paysages (une cité
+  ancienne, le ciel de nuit avec l'astre et la lune, le soleil).
+- Un nouveau dialogue des tomes 1 et 2 : lui ajouter sa scène dans le JSON et régénérer.
