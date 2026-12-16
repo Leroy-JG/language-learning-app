@@ -29,6 +29,12 @@ android {
         versionName = "0.1.$buildNumber"
     }
 
+    // Les audios (assets/audio) sont lus directement dans l'APK (AssetFileDescriptor) : ils ne doivent pas y être
+    // compressés. Le MP3 ne l'est jamais ; on l'impose aussi pour le WebM (Opus), adopté le 15 décembre.
+    androidResources {
+        noCompress.add("webm")
+    }
+
     signingConfigs {
         if (hasReleaseKey) {
             create("release") {

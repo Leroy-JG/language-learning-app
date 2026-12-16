@@ -8,48 +8,72 @@
       "id": "medine-t2.l20.dialogue-1#1",
       "type": "dialogue",
       "title": "Les sourates et deux mots nouveaux",
+      "translation": false,
       "intro": "Un père interroge ses fils. Écoute les duels : {ar|سُورَتَيْنِ}, {ar|مُدَرِّسَانِ}, {ar|كَلِمَتَيْنِ}.",
       "speakers": {
-        "P": { "name": "Le père", "voice": "m1" },
-        "B": { "name": "Bashīr", "voice": "m2" },
-        "U": { "name": "ʿUmar", "voice": "m2" },
-        "M": { "name": "Muʿāwiya", "voice": "m2" }
+        "P": { "name": "Le père", "voice": "m10" },
+        "B": { "name": "Bashīr", "voice": "m12" },
+        "U": { "name": "ʿUmar", "voice": "m15" },
+        "M": { "name": "Muʿāwiya", "voice": "m11" }
       },
       "lines": [
-        {
-          "speaker": "P",
-          "ar": "كَمْ سُورَةً حَفِظْتَ يَا بَشِيرُ؟",
-          "fr": "Combien de sourates as-tu mémorisées, Bashīr ?"
-        },
-        { "speaker": "B", "ar": "حَفِظْتُ سُورَةً وَاحِدَةً.", "fr": "J'ai mémorisé une seule sourate." },
-        {
-          "speaker": "P",
-          "ar": "وَكَمْ سُورَةً حَفِظْتَ يَا عُمَرُ؟",
-          "fr": "Et toi, combien de sourates as-tu mémorisées, ʿUmar ?"
-        },
-        { "speaker": "U", "ar": "أَنَا حَفِظْتُ سُورَتَيْنِ.", "fr": "Moi, j'ai mémorisé deux sourates." },
-        {
-          "speaker": "M",
-          "ar": "يَا أَبَتِ، جَاءَ الْيَوْمَ مُدَرِّسَانِ جَدِيدَانِ، أَحَدُهُمَا لِلْفِقْهِ وَالْآخَرُ لِلْحَدِيثِ.",
-          "fr": "Père, deux nouveaux enseignants sont venus aujourd'hui : l'un pour le fiqh et l'autre pour le hadith."
-        },
-        {
-          "speaker": "B",
-          "ar": "يَا أَبَتِ، قَرَأْتُ الْيَوْمَ كَلِمَتَيْنِ جَدِيدَتَيْنِ فِي هٰذَا الْكِتَابِ.",
-          "fr": "Père, j'ai lu aujourd'hui deux mots nouveaux dans ce livre."
-        },
-        { "speaker": "P", "ar": "مَا هُمَا؟", "fr": "Quels sont-ils ?" },
-        {
-          "speaker": "B",
-          "ar": "هُمَا الْمِشْطُ وَالْمِخَدَّةُ.",
-          "fr": "Ce sont « le peigne » et « l'oreiller »."
-        },
-        { "speaker": "P", "ar": "أَعَرَفْتَ مَعْنَاهُمَا؟", "fr": "As-tu compris leur sens ?" },
-        {
-          "speaker": "B",
-          "ar": "نَعَمْ، سَأَلْتُ الْمُدَرِّسَ، فَشَرَحَ لِي مَعْنَاهُمَا.",
-          "fr": "Oui, j'ai demandé à l'enseignant, et il m'a expliqué leur sens."
-        }
+        { "speaker": "P", "ar": "كَمْ سُورَةً حَفِظْتَ يَا بَشِيرُ؟", "fr": "Combien de sourates as-tu mémorisées, Bashīr ?", "glosses": [
+          { "w": 0, "fr": "combien", "tags": "interr inv", "note": "après {ar|كَمْ} « combien ? », le nom est au singulier, d'ordinaire à l'accusatif : {ar|سُورَةً}" },
+          { "w": 1, "fr": "de sourates", "tags": "n f sg acc" },
+          { "w": 2, "fr": "as-tu mémorisé", "tags": "v passe 2 m sg" },
+          { "w": 4, "fr": "Bashīr", "tags": "npr inv", "note": "après {ar|يَا}, un prénom seul prend la damma, sans tanwin" }
+        ] },
+        { "speaker": "B", "ar": "حَفِظْتُ سُورَةً وَاحِدَةً.", "fr": "J'ai mémorisé une seule sourate.", "glosses": [
+          { "w": 0, "fr": "j'ai mémorisé", "tags": "v passe 1 sg" },
+          { "w": 1, "fr": "une sourate", "tags": "n f acc" },
+          { "w": 2, "fr": "une seule", "tags": "adj f acc", "note": "adjectif de {ar|سُورَةً} : il insiste sur « une »" }
+        ] },
+        { "speaker": "P", "ar": "وَكَمْ سُورَةً حَفِظْتَ يَا عُمَرُ؟", "fr": "Et toi, combien de sourates as-tu mémorisées, ʿUmar ?", "glosses": [
+          { "w": 0, "fr": "et combien", "tags": "interr inv", "note": "{ar|وَ} + {ar|كَمْ}" },
+          { "w": 1, "fr": "de sourates", "tags": "n f sg acc" },
+          { "w": 2, "fr": "as-tu mémorisé", "tags": "v passe 2 m sg" },
+          { "w": 4, "fr": "ʿUmar", "tags": "npr inv", "note": "après {ar|يَا}, la damma ; {ar|عُمَرُ} ne prend pas de tanwin" }
+        ] },
+        { "speaker": "U", "ar": "أَنَا حَفِظْتُ سُورَتَيْنِ.", "fr": "Moi, j'ai mémorisé deux sourates.", "glosses": [
+          { "w": 1, "fr": "j'ai mémorisé", "tags": "v passe 1 sg" },
+          { "w": 2, "fr": "deux sourates", "tags": "n f du acc", "note": "duel de {ar|سُورَةٌ}, à l'accusatif ({ar|◌َيْنِ}) : le duel suffit, sans nombre" }
+        ] },
+        { "speaker": "M", "ar": "يَا أَبَتِ، جَاءَ الْيَوْمَ مُدَرِّسَانِ جَدِيدَانِ، أَحَدُهُمَا لِلْفِقْهِ وَالْآخَرُ لِلْحَدِيثِ.", "fr": "Père, deux nouveaux enseignants sont venus aujourd'hui : l'un pour le fiqh et l'autre pour le hadith.", "glosses": [
+          { "w": 1, "fr": "(ô) mon père", "tags": "n m", "note": "{ar|يَا أَبَتِ} « ô mon père » : une autre façon de dire {ar|يَا أَبِي}" },
+          { "w": 2, "fr": "sont venus", "tags": "v passe 3 m sg", "note": "placé avant son sujet, le verbe reste au singulier" },
+          { "w": 3, "fr": "aujourd'hui", "tags": "adv acc" },
+          { "w": 4, "fr": "deux enseignants", "tags": "n m du nom", "note": "duel de {ar|مُدَرِّسٌ}, au nominatif ({ar|◌َانِ}) ; sujet de {ar|جَاءَ}" },
+          { "w": 5, "fr": "nouveaux", "tags": "adj m du nom", "note": "adjectif de {ar|مُدَرِّسَانِ}, au duel comme lui" },
+          { "w": 6, "fr": "l'un d'eux", "tags": "n m nom", "note": "{ar|أَحَدُ} « l'un » + {ar|هُمَا} « d'eux deux »" },
+          { "w": 7, "fr": "pour le fiqh", "tags": "n m gen", "note": "{ar|لِ} « pour » + {ar|الْفِقْهِ}" },
+          { "w": 8, "fr": "et l'autre", "tags": "adj m nom", "note": "{ar|الْآخَرُ} « l'autre »" },
+          { "w": 9, "fr": "pour le hadith", "tags": "n m gen" }
+        ] },
+        { "speaker": "B", "ar": "يَا أَبَتِ، قَرَأْتُ الْيَوْمَ كَلِمَتَيْنِ جَدِيدَتَيْنِ فِي هٰذَا الْكِتَابِ.", "fr": "Père, j'ai lu aujourd'hui deux mots nouveaux dans ce livre.", "glosses": [
+          { "w": 2, "fr": "j'ai lu", "tags": "v passe 1 sg" },
+          { "w": 3, "fr": "aujourd'hui", "tags": "adv acc" },
+          { "w": 4, "fr": "deux mots", "tags": "n f du acc", "note": "duel de {ar|كَلِمَةٌ}, à l'accusatif ({ar|◌َيْنِ})" },
+          { "w": 5, "fr": "nouveaux", "tags": "adj f du acc", "note": "adjectif de {ar|كَلِمَتَيْنِ}, au duel comme lui" }
+        ] },
+        { "speaker": "P", "ar": "مَا هُمَا؟", "fr": "Quels sont-ils ?", "glosses": [
+          { "w": 1, "fr": "eux deux", "tags": "pron 3 du", "note": "« ils » ou « elles », pour deux" }
+        ] },
+        { "speaker": "B", "ar": "هُمَا الْمِشْطُ وَالْمِخَدَّةُ.", "fr": "Ce sont « le peigne » et « l'oreiller ».", "glosses": [
+          { "w": 0, "fr": "eux deux", "tags": "pron 3 du" },
+          { "w": 1, "fr": "le peigne", "tags": "n m nom", "note": "on dit {ar|مِشْطٌ} ou {ar|مُشْطٌ} : les deux sont justes" },
+          { "w": 2, "fr": "et l'oreiller", "tags": "n f nom" }
+        ] },
+        { "speaker": "P", "ar": "أَعَرَفْتَ مَعْنَاهُمَا؟", "fr": "As-tu compris leur sens ?", "glosses": [
+          { "w": 0, "fr": "as-tu compris", "tags": "v passe 2 m sg", "note": "{ar|أَ} (la question) + {ar|عَرَفْتَ}" },
+          { "w": 1, "fr": "leur sens", "tags": "n m acc", "note": "{ar|مَعْنًى} + {ar|هُمَا} « leur » (à eux deux) ; le {ar|ى} s'écrit {ar|ا} devant le pronom" }
+        ] },
+        { "speaker": "B", "ar": "نَعَمْ، سَأَلْتُ الْمُدَرِّسَ، فَشَرَحَ لِي مَعْنَاهُمَا.", "fr": "Oui, j'ai demandé à l'enseignant, et il m'a expliqué leur sens.", "glosses": [
+          { "w": 1, "fr": "j'ai demandé", "tags": "v passe 1 sg" },
+          { "w": 2, "fr": "l'enseignant", "tags": "n m acc", "note": "complément d'objet : en arabe, on demande quelqu'un, sans préposition" },
+          { "w": 3, "fr": "et il a expliqué", "tags": "v passe 3 m sg", "note": "{ar|فَ} « et alors » + {ar|شَرَحَ}" },
+          { "w": 4, "fr": "à moi", "tags": "prep" },
+          { "w": 5, "fr": "leur sens", "tags": "n m acc", "note": "{ar|مَعْنًى} + {ar|هُمَا} « leur » ; le {ar|ى} s'écrit {ar|ا} devant le pronom" }
+        ] }
       ]
     },
     {

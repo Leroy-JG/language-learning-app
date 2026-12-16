@@ -8,59 +8,78 @@
       "id": "medine-t3.l08.dialogue-1#1",
       "type": "dialogue",
       "title": "Au magasin",
+      "translation": false,
       "intro": "Un jeune client, qui s'appelle Mālik, achète des fournitures chez un marchand. Écoute ce qu'il demande, puis les questions du marchand.",
       "speakers": {
-        "C": { "name": "Le client", "voice": "m2" },
-        "M": { "name": "Le marchand", "voice": "m1" },
-        "N": { "name": "Le narrateur", "voice": "f1" }
+        "C": { "name": "Le client", "voice": "m12" },
+        "M": { "name": "Le marchand", "voice": "m15" },
+        "N": { "name": "Le narrateur", "voice": "f9" }
       },
       "lines": [
-        { "speaker": "C", "ar": "أَلَدَيْكَ أَقْلَامٌ؟", "fr": "As-tu des stylos ?" },
-        {
-          "speaker": "M",
-          "ar": "نَعَمْ، لَدَيْنَا أَقْلَامُ حِبْرٍ وَأَقْلَامٌ جَافَّةٌ.",
-          "fr": "Oui, nous avons des stylos à encre et des stylos à bille."
-        },
-        { "speaker": "C", "ar": "أَعْطِنِي ذَاكَ.", "fr": "Donne-moi celui-là." },
-        { "speaker": "N", "ar": "يُشِيرُ إِلَى قَلَمٍ.", "fr": "Il montre un stylo." },
+        { "speaker": "C", "ar": "أَلَدَيْكَ أَقْلَامٌ؟", "fr": "As-tu des stylos ?", "glosses": [
+          { "w": 0, "fr": "as-tu", "tags": "adv", "note": "{ar|أَ} (la question) + {ar|لَدَى} « auprès de » + {ar|كَ} « toi »" }
+        ] },
+        { "speaker": "M", "ar": "نَعَمْ، لَدَيْنَا أَقْلَامُ حِبْرٍ وَأَقْلَامٌ جَافَّةٌ.", "fr": "Oui, nous avons des stylos à encre et des stylos à bille.", "glosses": [
+          { "w": 1, "fr": "nous avons", "tags": "adv", "note": "{ar|لَدَى} + {ar|نَا} « nous »" },
+          { "w": 2, "fr": "des stylos (à)", "tags": "n m pl nom", "note": "{ar|أَقْلَامُ حِبْرٍ} « des stylos à encre » ; annexé, il perd son tanwin" },
+          { "w": 3, "fr": "encre", "tags": "n m gen" },
+          { "w": 5, "fr": "secs", "tags": "adj f nom", "note": "{ar|أَقْلَامٌ جَافَّةٌ} « des stylos à bille » (mot à mot : des stylos secs) ; au féminin singulier : un adjectif qui décrit un pluriel d'objets se met le plus souvent au féminin singulier" }
+        ] },
+        { "speaker": "C", "ar": "أَعْطِنِي ذَاكَ.", "fr": "Donne-moi celui-là.", "glosses": [
+          { "w": 0, "fr": "donne-moi", "tags": "v imp 2 m sg", "note": "impératif de {ar|أَعْطَى} (le {ar|ى} tombe) + {ar|نِي} « me »" },
+          { "w": 1, "fr": "celui-là", "tags": "dem m sg inv", "note": "comme {ar|ذٰلِكَ}" }
+        ] },
+        { "speaker": "N", "ar": "يُشِيرُ إِلَى قَلَمٍ.", "fr": "Il montre un stylo.", "glosses": [
+          { "w": 0, "fr": "il montre", "tags": "v present 3 m sg nom", "note": "{ar|أَشَارَ إِلَى} « montrer du doigt »" }
+        ] },
         { "speaker": "M", "ar": "هٰذَا؟", "fr": "Celui-ci ?" },
         { "speaker": "C", "ar": "لَا، الَّذِي فَوْقَهُ.", "fr": "Non, celui qui est au-dessus." },
         { "speaker": "M", "ar": "هٰذَا؟", "fr": "Celui-ci ?" },
-        {
-          "speaker": "C",
-          "ar": "نَعَمْ. وَأَعْطِنِي قَلَمَ رَصَاصٍ.",
-          "fr": "Oui. Et donne-moi un crayon de papier."
-        },
-        { "speaker": "M", "ar": "هٰذَا قَلَمُ رَصَاصٍ.", "fr": "Voici un crayon de papier." },
-        { "speaker": "C", "ar": "أَعْطِنِي دَفْتَرًا.", "fr": "Donne-moi un cahier." },
-        {
-          "speaker": "M",
-          "ar": "الدَّفَاتِرُ أَنْوَاعٌ مُخْتَلِفَةٌ. أَيَّ نَوْعٍ تُرِيدُ؟",
-          "fr": "Les cahiers sont de sortes différentes. Quelle sorte veux-tu ?"
-        },
-        {
-          "speaker": "C",
-          "ar": "أُرِيدُ دَفْتَرًا ذَا وَرَقٍ مُسَطَّرٍ، عَلَى غِلَافِهِ خَرِيطَةُ الْعَالَمِ الْإِسْلَامِيِّ.",
-          "fr": "Je veux un cahier à pages lignées, avec la carte du monde islamique sur sa couverture."
-        },
+        { "speaker": "C", "ar": "نَعَمْ. وَأَعْطِنِي قَلَمَ رَصَاصٍ.", "fr": "Oui. Et donne-moi un crayon de papier.", "glosses": [
+          { "w": 1, "fr": "et donne-moi", "tags": "v imp 2 m sg" },
+          { "w": 3, "fr": "plomb", "tags": "n m gen", "note": "{ar|قَلَمُ رَصَاصٍ} « un crayon de papier » (mot à mot : un stylo de plomb)" }
+        ] },
+        { "speaker": "M", "ar": "هٰذَا قَلَمُ رَصَاصٍ.", "fr": "Voici un crayon de papier.", "glosses": [
+          { "w": 2, "fr": "plomb", "tags": "n m gen" }
+        ] },
+        { "speaker": "C", "ar": "أَعْطِنِي دَفْتَرًا.", "fr": "Donne-moi un cahier.", "glosses": [
+          { "w": 0, "fr": "donne-moi", "tags": "v imp 2 m sg" }
+        ] },
+        { "speaker": "M", "ar": "الدَّفَاتِرُ أَنْوَاعٌ مُخْتَلِفَةٌ. أَيَّ نَوْعٍ تُرِيدُ؟", "fr": "Les cahiers sont de sortes différentes. Quelle sorte veux-tu ?", "glosses": [
+          { "w": 1, "fr": "des sortes", "tags": "n m pl nom", "note": "pluriel de {ar|نَوْعٌ}" },
+          { "w": 3, "fr": "quelle", "tags": "interr acc", "note": "complément d'objet de {ar|تُرِيدُ}" },
+          { "w": 4, "fr": "sorte", "tags": "n m gen" }
+        ] },
+        { "speaker": "C", "ar": "أُرِيدُ دَفْتَرًا ذَا وَرَقٍ مُسَطَّرٍ، عَلَى غِلَافِهِ خَرِيطَةُ الْعَالَمِ الْإِسْلَامِيِّ.", "fr": "Je veux un cahier à pages lignées, avec la carte du monde islamique sur sa couverture.", "glosses": [
+          { "w": 2, "fr": "qui a", "tags": "n m acc", "note": "{ar|ذُو} « qui a », à l'accusatif comme {ar|دَفْتَرًا}" },
+          { "w": 4, "fr": "lignées", "tags": "pp m gen" },
+          { "w": 6, "fr": "sa couverture", "tags": "n m gen" },
+          { "w": 7, "fr": "la carte (de)", "tags": "n f nom", "note": "le sujet, placé après {ar|عَلَى غِلَافِهِ}" },
+          { "w": 8, "fr": "le monde", "tags": "n m gen" },
+          { "w": 9, "fr": "islamique", "tags": "adj m gen" }
+        ] },
         { "speaker": "M", "ar": "أَتُرِيدُ شَيْئًا آخَرَ؟", "fr": "Veux-tu autre chose ?" },
         { "speaker": "C", "ar": "لَا.", "fr": "Non." },
-        { "speaker": "N", "ar": "يُنَادِي ابْنَهُ.", "fr": "Il appelle son fils." },
-        {
-          "speaker": "M",
-          "ar": "يَا وَلَدُ، ضَعْ هٰذِهِ الْأَشْيَاءَ فِي كِيسٍ.",
-          "fr": "Garçon, mets ces choses dans un sachet."
-        },
-        { "speaker": "M", "ar": "أَتِلْمِيذٌ أَنْتَ؟", "fr": "(Au client) Es-tu élève ?" },
+        { "speaker": "N", "ar": "يُنَادِي ابْنَهُ.", "fr": "Il appelle son fils.", "glosses": [
+          { "w": 0, "fr": "il appelle", "tags": "v present 3 m sg nom", "note": "présent de {ar|نَادَى}" }
+        ] },
+        { "speaker": "M", "ar": "يَا وَلَدُ، ضَعْ هٰذِهِ الْأَشْيَاءَ فِي كِيسٍ.", "fr": "Garçon, mets ces choses dans un sachet.", "glosses": [
+          { "w": 2, "fr": "mets", "tags": "v imp 2 m sg", "note": "impératif de {ar|وَضَعَ} : le {ar|و} tombe" },
+          { "w": 6, "fr": "un sachet", "tags": "n m gen" }
+        ] },
+        { "speaker": "M", "ar": "أَتِلْمِيذٌ أَنْتَ؟", "fr": "(Au client) Es-tu élève ?", "glosses": [
+          { "w": 0, "fr": "es-tu élève", "tags": "n m nom", "note": "{ar|أَ} (la question) + {ar|تِلْمِيذٌ}" }
+        ] },
         { "speaker": "C", "ar": "نَعَمْ.", "fr": "Oui." },
         { "speaker": "M", "ar": "مَا اسْمُكَ؟", "fr": "Quel est ton nom ?" },
         { "speaker": "C", "ar": "اِسْمِي مَالِكٌ.", "fr": "Mon nom est Mālik." },
         { "speaker": "M", "ar": "فِي أَيِّ مَدْرَسَةٍ تَدْرُسُ؟", "fr": "Dans quelle école étudies-tu ?" },
-        {
-          "speaker": "C",
-          "ar": "فِي مَدْرَسَةِ عُمَرَ بْنِ الْخَطَّابِ رَضِيَ اللَّهُ عَنْهُ الثَّانَوِيَّةِ.",
-          "fr": "Au lycée ʿUmar ibn al-Khaṭṭāb (qu'Allah l'agrée)."
-        }
+        { "speaker": "C", "ar": "فِي مَدْرَسَةِ عُمَرَ بْنِ الْخَطَّابِ رَضِيَ اللَّهُ عَنْهُ الثَّانَوِيَّةِ.", "fr": "Au lycée ʿUmar ibn al-Khaṭṭāb (qu'Allah l'agrée).", "glosses": [
+          { "w": 2, "fr": "ʿUmar", "tags": "npr gen", "note": "au génitif, avec une fatha : ce prénom ne prend pas de kasra" },
+          { "w": 3, "fr": "fils (de)", "tags": "n m gen", "note": "sans alif entre un prénom et celui du père" },
+          { "w": 4, "fr": "al-Khaṭṭāb", "tags": "npr gen" },
+          { "w": 8, "fr": "secondaire", "tags": "adj f gen", "note": "{ar|مَدْرَسَةُ عُمَرَ بْنِ الْخَطَّابِ الثَّانَوِيَّةُ} « le lycée ʿUmar ibn al-Khaṭṭāb » : l'adjectif de {ar|مَدْرَسَةِ} vient après {ar|عُمَرَ بْنِ الْخَطَّابِ}, le nom auquel elle est annexée" }
+        ] }
       ]
     },
     {

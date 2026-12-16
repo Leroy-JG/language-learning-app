@@ -8,68 +8,122 @@
       "id": "medine-t2.l14.dialogue-1#1",
       "type": "dialogue",
       "title": "Un scorpion dans la classe",
+      "translation": false,
       "intro": "Un nouvel étudiant, Humāyūn, arrive en classe. Pendant le cours, les étudiants découvrent un scorpion. Le texte est plein d'ordres : repère l'impératif.",
       "speakers": {
         "M": { "name": "Le professeur", "voice": "m1" },
-        "N": { "name": "Humāyūn", "voice": "m2" },
-        "E": { "name": "Les étudiants", "voice": "m2" },
-        "H": { "name": "Hishām", "voice": "m2" },
-        "A": { "name": "ʿAlī", "voice": "m2" }
+        "N": { "name": "Humāyūn", "voice": "m5" },
+        "E": { "name": "Les étudiants", "voice": "m4" },
+        "H": { "name": "Hishām", "voice": "m11" },
+        "A": { "name": "ʿAlī", "voice": "m3" }
       },
       "lines": [
-        { "speaker": "M", "ar": "مَنْ بِالْبَابِ؟", "fr": "Qui est à la porte ?" },
+        { "speaker": "M", "ar": "مَنْ بِالْبَابِ؟", "fr": "Qui est à la porte ?", "glosses": [
+          { "w": 1, "fr": "à la porte", "tags": "n m gen", "note": "{ar|بِ} « à » + {ar|الْبَابِ}" }
+        ] },
         { "speaker": "N", "ar": "أَنَا طَالِبٌ جَدِيدٌ.", "fr": "Je suis un nouvel étudiant." },
-        { "speaker": "M", "ar": "اُدْخُلْ. مَا اسْمُكَ؟", "fr": "Entre. Comment t'appelles-tu ?" },
-        { "speaker": "N", "ar": "اِسْمِي هُمَايُونُ.", "fr": "Je m'appelle Humāyūn." },
-        {
-          "speaker": "M",
-          "ar": "هُمَايُونُ؟ كَيْفَ تَكْتُبُ هٰذَا الِاسْمَ؟ اُكْتُبْهُ عَلَى هٰذِهِ الْوَرَقَةِ.",
-          "fr": "Humāyūn ? Comment écris-tu ce nom ? Écris-le sur cette feuille."
-        },
-        { "speaker": "E", "ar": "يَا أُسْتَاذُ، هُنَا عَقْرَبٌ.", "fr": "Professeur, il y a ici un scorpion." },
-        {
-          "speaker": "M",
-          "ar": "أَعَقْرَبٌ فِي الْفَصْلِ؟ أَيْنَ هِيَ؟",
-          "fr": "Un scorpion dans la classe ? Où est-il ?"
-        },
-        {
-          "speaker": "E",
-          "ar": "اُنْظُرْ هُنَا يَا أُسْتَاذُ. هِيَ تَحْتَ مَكْتَبِ هِشَامٍ.",
-          "fr": "Regarde ici, professeur. Il est sous le bureau de Hishām."
-        },
-        { "speaker": "M", "ar": "اُقْتُلُوهَا يَا إِخْوَانُ.", "fr": "Tuez-le, frères !" },
-        { "speaker": "E", "ar": "بِمَ نَقْتُلُهَا؟", "fr": "Avec quoi le tuons-nous ?" },
-        {
-          "speaker": "M",
-          "ar": "اُقْتُلْهَا بِحِذَائِكَ يَا هِشَامُ. أَمَاتَتْ؟",
-          "fr": "Tue-le avec ta chaussure, Hishām. Est-il mort ?"
-        },
-        { "speaker": "H", "ar": "نَعَمْ. مَاتَتْ.", "fr": "Oui. Il est mort." },
-        {
-          "speaker": "M",
-          "ar": "اِجْلِسُوا يَا أَبْنَائِي. اِقْرَأِ الدَّرْسَ يَا عَلِيُّ.",
-          "fr": "Asseyez-vous, mes enfants. Lis la leçon, ʿAlī."
-        },
-        {
-          "speaker": "A",
-          "ar": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ. بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيمِ. «اِقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ. خَلَقَ الْإِنْسَانَ مِنْ عَلَقٍ».",
-          "fr": "Je cherche refuge auprès d'Allah contre Satan le maudit. Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux. « Lis, au nom de ton Seigneur qui a créé, qui a créé l'être humain d'une adhérence. »"
-        },
-        {
-          "speaker": "A",
-          "ar": "يَا أُسْتَاذُ، حَفِظْتُ هٰذِهِ السُّورَةَ. أَيَّ سُورَةٍ أَحْفَظُ بَعْدَهَا؟",
-          "fr": "Professeur, j'ai mémorisé cette sourate. Quelle sourate vais-je mémoriser après celle-ci ?"
-        },
-        {
-          "speaker": "M",
-          "ar": "اِحْفَظْ سُورَةَ التِّينِ. خُذْ دَفْتَرَكَ هٰذَا وَاكْتُبْ فِيهِ سُورَةَ الْعَلَقِ. يَا أَبَا بَكْرٍ، إِنَّكَ نَعْسَانُ.",
-          "fr": "Mémorise la sourate At-Tīn. Prends ton cahier que voici et écris-y la sourate Al-ʿAlaq. Abū Bakr, tu as sommeil !"
-        },
-        {
-          "speaker": "M",
-          "ar": "اِذْهَبْ إِلَى الْحَمَّامِ وَاغْسِلْ وَجْهَكَ. اِفْتَحِ النَّوَافِذَ يَا عَبْدَ اللَّهِ، فَإِنَّ الْغُرْفَةَ مُظْلِمَةٌ وَالْجَوُّ حَارٌّ.",
-          "fr": "Va à la salle de bains et lave-toi le visage. Ouvre les fenêtres, ʿAbd Allāh, car la pièce est sombre et il fait chaud."
-        }
+        { "speaker": "M", "ar": "اُدْخُلْ. مَا اسْمُكَ؟", "fr": "Entre. Comment t'appelles-tu ?", "glosses": [
+          { "w": 0, "fr": "entre", "tags": "v imp 2 m sg", "note": "impératif de {ar|دَخَلَ} : la hamza de liaison prend la damma parce que la troisième lettre du présent {ar|تَدْخُلُ} ({ar|خُ}) porte une damma" },
+          { "w": 2, "fr": "ton nom", "tags": "n m nom", "note": "{ar|اِسْمٌ} + {ar|كَ} « ton »" }
+        ] },
+        { "speaker": "N", "ar": "اِسْمِي هُمَايُونُ.", "fr": "Je m'appelle Humāyūn.", "glosses": [
+          { "w": 0, "fr": "mon nom", "tags": "n m", "note": "{ar|اِسْمٌ} + {ar|ي} « mon »" },
+          { "w": 1, "fr": "Humāyūn", "tags": "npr nom", "note": "nom propre étranger de plus de trois lettres : pas de tanwin" }
+        ] },
+        { "speaker": "M", "ar": "هُمَايُونُ؟ كَيْفَ تَكْتُبُ هٰذَا الِاسْمَ؟ اُكْتُبْهُ عَلَى هٰذِهِ الْوَرَقَةِ.", "fr": "Humāyūn ? Comment écris-tu ce nom ? Écris-le sur cette feuille.", "glosses": [
+          { "w": 0, "fr": "Humāyūn", "tags": "npr nom" },
+          { "w": 2, "fr": "écris-tu", "tags": "v present 2 m sg nom" },
+          { "w": 4, "fr": "le nom", "tags": "n m acc", "note": "à l'accusatif comme {ar|هٰذَا}, qu'il suit : ensemble, le complément d'objet" },
+          { "w": 5, "fr": "écris-le", "tags": "v imp 2 m sg", "note": "{ar|اُكْتُبْ} « écris ! » + {ar|هُ} « le »" },
+          { "w": 8, "fr": "la feuille", "tags": "n f gen" }
+        ] },
+        { "speaker": "E", "ar": "يَا أُسْتَاذُ، هُنَا عَقْرَبٌ.", "fr": "Professeur, il y a ici un scorpion.", "glosses": [
+          { "w": 3, "fr": "un scorpion", "tags": "n f nom", "note": "féminin ici : on le reprend par {ar|هِيَ}" }
+        ] },
+        { "speaker": "M", "ar": "أَعَقْرَبٌ فِي الْفَصْلِ؟ أَيْنَ هِيَ؟", "fr": "Un scorpion dans la classe ? Où est-il ?", "glosses": [
+          { "w": 0, "fr": "un scorpion", "tags": "n f nom", "note": "{ar|أَ} (la question) + {ar|عَقْرَبٌ}" },
+          { "w": 4, "fr": "il (elle)", "tags": "pron 3 f sg", "note": "{ar|عَقْرَبٌ} est ici féminin : « elle »" }
+        ] },
+        { "speaker": "E", "ar": "اُنْظُرْ هُنَا يَا أُسْتَاذُ. هِيَ تَحْتَ مَكْتَبِ هِشَامٍ.", "fr": "Regarde ici, professeur. Il est sous le bureau de Hishām.", "glosses": [
+          { "w": 0, "fr": "regarde", "tags": "v imp 2 m sg", "note": "impératif de {ar|نَظَرَ}" },
+          { "w": 4, "fr": "il (elle)", "tags": "pron 3 f sg" },
+          { "w": 6, "fr": "le bureau", "tags": "n m gen" },
+          { "w": 7, "fr": "Hishām", "tags": "npr gen", "note": "au génitif : {ar|مَكْتَبِ} lui est annexé" }
+        ] },
+        { "speaker": "M", "ar": "اُقْتُلُوهَا يَا إِخْوَانُ.", "fr": "Tuez-le, frères !", "glosses": [
+          { "w": 0, "fr": "tuez-le", "tags": "v imp 2 m pl", "note": "{ar|اُقْتُلُوا} « tuez ! » + {ar|هَا} « la » (le scorpion) : devant un pronom, l'alif de {ar|◌ُوا} tombe" },
+          { "w": 2, "fr": "frères", "tags": "n m pl inv", "note": "pluriel de {ar|أَخٌ}, au sens de « camarades » ; après {ar|يَا}, la damma, sans tanwin" }
+        ] },
+        { "speaker": "E", "ar": "بِمَ نَقْتُلُهَا؟", "fr": "Avec quoi le tuons-nous ?", "glosses": [
+          { "w": 0, "fr": "avec quoi", "tags": "interr", "note": "{ar|بِ} + {ar|مَا} : l'alif du {ar|مَا} qui interroge tombe après une préposition" },
+          { "w": 1, "fr": "le tuons-nous", "tags": "v present 1 pl nom", "note": "{ar|نَقْتُلُ} + {ar|هَا} « la »" }
+        ] },
+        { "speaker": "M", "ar": "اُقْتُلْهَا بِحِذَائِكَ يَا هِشَامُ. أَمَاتَتْ؟", "fr": "Tue-le avec ta chaussure, Hishām. Est-il mort ?", "glosses": [
+          { "w": 0, "fr": "tue-le", "tags": "v imp 2 m sg", "note": "{ar|اُقْتُلْ} « tue ! » + {ar|هَا} « la »" },
+          { "w": 1, "fr": "avec ta chaussure", "tags": "n m gen", "note": "{ar|بِ} « avec » + {ar|حِذَاءِ} + {ar|كَ} « ta »" },
+          { "w": 3, "fr": "Hishām", "tags": "npr inv", "note": "après {ar|يَا}, un prénom seul prend la damma, sans tanwin" },
+          { "w": 4, "fr": "est-il mort", "tags": "v passe 3 f sg", "note": "{ar|أَ} (la question) + {ar|مَاتَتْ}, féminin de {ar|مَاتَ} « mourir »" }
+        ] },
+        { "speaker": "H", "ar": "نَعَمْ. مَاتَتْ.", "fr": "Oui. Il est mort.", "glosses": [
+          { "w": 1, "fr": "il est mort", "tags": "v passe 3 f sg", "note": "au féminin, pour le scorpion" }
+        ] },
+        { "speaker": "M", "ar": "اِجْلِسُوا يَا أَبْنَائِي. اِقْرَأِ الدَّرْسَ يَا عَلِيُّ.", "fr": "Asseyez-vous, mes enfants. Lis la leçon, ʿAlī.", "glosses": [
+          { "w": 0, "fr": "asseyez-vous", "tags": "v imp 2 m pl", "note": "impératif de {ar|جَلَسَ} : {ar|◌ُوا} « vous », à plusieurs" },
+          { "w": 2, "fr": "mes enfants", "tags": "n m pl", "note": "{ar|أَبْنَاءٌ} + {ar|ي} « mes »" },
+          { "w": 3, "fr": "lis", "tags": "v imp 2 m sg", "note": "{ar|اِقْرَأْ} : le sukūn devient kasra pour se lier à l'article" },
+          { "w": 4, "fr": "la leçon", "tags": "n m acc" },
+          { "w": 6, "fr": "ʿAlī", "tags": "npr inv", "note": "après {ar|يَا}, un prénom seul prend la damma, sans tanwin" }
+        ] },
+        { "speaker": "A", "ar": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ. بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيمِ. «اِقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ. خَلَقَ الْإِنْسَانَ مِنْ عَلَقٍ».", "fr": "Je cherche refuge auprès d'Allah contre Satan le maudit. Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux. « Lis, au nom de ton Seigneur qui a créé, qui a créé l'être humain d'une adhérence. »", "glosses": [
+          { "w": 0, "fr": "je cherche refuge", "tags": "v present 1 sg nom", "note": "{ar|أَعُوذُ بِاللَّهِ} « je cherche refuge auprès d'Allah »" },
+          { "w": 3, "fr": "Satan", "tags": "n m gen" },
+          { "w": 4, "fr": "le maudit", "tags": "adj m gen", "note": "adjectif de {ar|الشَّيْطَانِ}" },
+          { "w": 5, "fr": "au nom", "tags": "n m gen", "note": "{ar|بِ} + {ar|اسْمِ} : dans {ar|بِسْمِ اللَّهِ}, l'alif ne s'écrit pas" },
+          { "w": 7, "fr": "le Tout Miséricordieux", "tags": "adj m gen", "note": "adjectif de {ar|اللَّهِ}" },
+          { "w": 8, "fr": "le Très Miséricordieux", "tags": "adj m gen", "note": "adjectif de {ar|اللَّهِ}" },
+          { "w": 9, "fr": "lis", "tags": "v imp 2 m sg" },
+          { "w": 10, "fr": "au nom", "tags": "n m gen", "note": "{ar|بِ} + {ar|اسْمِ} : ici, l'alif s'écrit" },
+          { "w": 11, "fr": "ton Seigneur", "tags": "n m gen", "note": "{ar|رَبٌّ} + {ar|كَ} « ton »" },
+          { "w": 12, "fr": "qui", "tags": "rel m sg inv" },
+          { "w": 17, "fr": "une adhérence", "tags": "n m gen" }
+        ] },
+        { "speaker": "A", "ar": "يَا أُسْتَاذُ، حَفِظْتُ هٰذِهِ السُّورَةَ. أَيَّ سُورَةٍ أَحْفَظُ بَعْدَهَا؟", "fr": "Professeur, j'ai mémorisé cette sourate. Quelle sourate vais-je mémoriser après celle-ci ?", "glosses": [
+          { "w": 2, "fr": "j'ai mémorisé", "tags": "v passe 1 sg" },
+          { "w": 4, "fr": "la sourate", "tags": "n f acc", "note": "à l'accusatif comme {ar|هٰذِهِ}, qu'il suit" },
+          { "w": 5, "fr": "quelle", "tags": "interr acc", "note": "complément d'objet de {ar|أَحْفَظُ}" },
+          { "w": 6, "fr": "sourate", "tags": "n f gen", "note": "au génitif : {ar|أَيَّ} lui est annexé" },
+          { "w": 7, "fr": "vais-je mémoriser", "tags": "v present 1 sg nom", "note": "le présent peut avoir le sens du futur" },
+          { "w": 8, "fr": "après elle", "tags": "adv acc", "note": "{ar|بَعْدَ} + {ar|هَا} « elle »" }
+        ] },
+        { "speaker": "M", "ar": "اِحْفَظْ سُورَةَ التِّينِ. خُذْ دَفْتَرَكَ هٰذَا وَاكْتُبْ فِيهِ سُورَةَ الْعَلَقِ. يَا أَبَا بَكْرٍ، إِنَّكَ نَعْسَانُ.", "fr": "Mémorise la sourate At-Tīn. Prends ton cahier que voici et écris-y la sourate Al-ʿAlaq. Abū Bakr, tu as sommeil !", "glosses": [
+          { "w": 0, "fr": "mémorise", "tags": "v imp 2 m sg" },
+          { "w": 1, "fr": "la sourate", "tags": "n f acc" },
+          { "w": 2, "fr": "At-Tīn (les figues)", "tags": "n m gen", "note": "nom de la sourate" },
+          { "w": 3, "fr": "prends", "tags": "v imp 2 m sg", "note": "impératif de {ar|أَخَذَ} : il perd son {ar|أ} et n'a pas de hamza de liaison, comme {ar|كُلْ}" },
+          { "w": 4, "fr": "ton cahier", "tags": "n m acc", "note": "{ar|دَفْتَرٌ} + {ar|كَ} « ton »" },
+          { "w": 5, "fr": "que voici", "tags": "dem m sg inv", "note": "après un nom suivi d'un pronom collé, {ar|هٰذَا} se place derrière lui : « ton cahier que voici »" },
+          { "w": 6, "fr": "et écris", "tags": "v imp 2 m sg", "note": "{ar|وَ} + {ar|اُكْتُبْ} : l'alif ne se prononce pas après {ar|وَ}" },
+          { "w": 7, "fr": "dedans", "tags": "prep", "note": "{ar|فِي} + {ar|هِ} « lui » (le cahier)" },
+          { "w": 9, "fr": "Al-ʿAlaq (l'adhérence)", "tags": "n m gen", "note": "nom de la sourate" },
+          { "w": 11, "fr": "Abū (Bakr)", "tags": "n m acc", "note": "après {ar|يَا}, un nom annexé est à l'accusatif : {ar|أَبُو} devient {ar|أَبَا}" },
+          { "w": 12, "fr": "Bakr", "tags": "npr gen" },
+          { "w": 13, "fr": "tu es", "tags": "part", "note": "{ar|إِنَّ} + {ar|كَ} « tu »" },
+          { "w": 14, "fr": "somnolent", "tags": "adj m nom", "note": "« qui a sommeil » ; adjectif de la forme {ar|فَعْلَانُ}, au féminin {ar|نَعْسَى} : pas de tanwin" }
+        ] },
+        { "speaker": "M", "ar": "اِذْهَبْ إِلَى الْحَمَّامِ وَاغْسِلْ وَجْهَكَ. اِفْتَحِ النَّوَافِذَ يَا عَبْدَ اللَّهِ، فَإِنَّ الْغُرْفَةَ مُظْلِمَةٌ وَالْجَوُّ حَارٌّ.", "fr": "Va à la salle de bains et lave-toi le visage. Ouvre les fenêtres, ʿAbd Allāh, car la pièce est sombre et il fait chaud.", "glosses": [
+          { "w": 0, "fr": "va", "tags": "v imp 2 m sg" },
+          { "w": 2, "fr": "la salle de bains", "tags": "n m gen" },
+          { "w": 3, "fr": "et lave", "tags": "v imp 2 m sg", "note": "{ar|وَ} + {ar|اِغْسِلْ} : l'alif ne se prononce pas après {ar|وَ}" },
+          { "w": 4, "fr": "ton visage", "tags": "n m acc", "note": "{ar|وَجْهٌ} + {ar|كَ} « ton »" },
+          { "w": 5, "fr": "ouvre", "tags": "v imp 2 m sg", "note": "{ar|اِفْتَحْ} : le sukūn devient kasra pour se lier à l'article" },
+          { "w": 6, "fr": "les fenêtres", "tags": "n f pl acc", "note": "pluriel de {ar|نَافِذَةٌ}" },
+          { "w": 8, "fr": "ʿAbd (Allāh)", "tags": "n m acc", "note": "après {ar|يَا}, un nom annexé est à l'accusatif : ici la fatha" },
+          { "w": 10, "fr": "car", "tags": "part", "note": "{ar|فَ} « car » + {ar|إِنَّ}" },
+          { "w": 11, "fr": "la pièce", "tags": "n f acc", "note": "nom de {ar|إِنَّ}, à l'accusatif" },
+          { "w": 12, "fr": "sombre", "tags": "adj f nom", "note": "prédicat de {ar|إِنَّ}, au nominatif" },
+          { "w": 13, "fr": "et le temps (qu'il fait)", "tags": "n m nom" },
+          { "w": 14, "fr": "chaud", "tags": "adj m nom" }
+        ] }
       ]
     },
     {

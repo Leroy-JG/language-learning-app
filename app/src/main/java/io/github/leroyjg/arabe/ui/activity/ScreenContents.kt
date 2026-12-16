@@ -62,6 +62,7 @@ import io.github.leroyjg.arabe.content.BiText
 import io.github.leroyjg.arabe.content.BreakdownBlock
 import io.github.leroyjg.arabe.content.CompareBlock
 import io.github.leroyjg.arabe.content.Course
+import io.github.leroyjg.arabe.content.DialogueLine
 import io.github.leroyjg.arabe.content.DialogueScreen
 import io.github.leroyjg.arabe.content.ExampleBlock
 import io.github.leroyjg.arabe.content.Exercise
@@ -99,6 +100,7 @@ import kotlinx.coroutines.delay
 class Playback(val course: Course, val audio: AudioPlayer) {
     fun play(sound: Sound, onDone: (() -> Unit)? = null, onStopped: (() -> Unit)? = null) =
         audio.play(course, sound, onDone, onStopped)
+    fun playSequence(sounds: List<Sound>, onIndex: (Int?) -> Unit) = audio.playSequence(course, sounds, onIndex)
     fun stop() = audio.stop()
 }
 
@@ -519,7 +521,7 @@ private fun DialogueReminder(dialogue: DialogueScreen, playback: Playback) {
     var playing by remember(dialogue.id) { mutableStateOf<Int?>(null) }
     DisposableEffect(dialogue.id) { onDispose { playback.stop() } }
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        OutlinedButton(onClick = { playLines(dialogue, playback, 0) { playing = it } }) {
+        OutlinedButton(onClick = { playLines(dialogue, playback) { playing = it } }) {
             RichText(stringResource(R.string.dialogue_replay, dialogue.title))
         }
         TextButton(onClick = { showText = !showText }) {
@@ -529,25 +531,21 @@ private fun DialogueReminder(dialogue: DialogueScreen, playback: Playback) {
     }
 }
 
-/** Joue les lignes à partir de [from], l'une après l'autre ; [onLine] reçoit la ligne en cours (null à la fin). */
-private fun playLines(dialogue: DialogueScreen, playback: Playback, from: Int, onLine: (Int?) -> Unit) {
-    val line = dialogue.lines.getOrNull(from)
-    if (line == null) {
-        onLine(null)
-        return
-    }
-    onLine(from)
-    playback.play(Sound.OfText(line.ar, dialogue.speakers[line.speaker]?.voice)) {
-        playLines(dialogue, playback, from + 1, onLine)
-    }
+/** Joue toutes les répliques, l'une après l'autre ; [onLine] reçoit la réplique en cours (null à la fin). */
+private fun playLines(dialogue: DialogueScreen, playback: Playback, onLine: (Int?) -> Unit) {
+    playback.playSequence(dialogue.lines.map { lineSound(dialogue, it) }, onLine)
 }
+
+private fun lineSound(dialogue: DialogueScreen, line: DialogueLine): Sound =
+    Sound.OfText(line.ar, dialogue.speakers[line.speaker]?.voice)
 
 // ---------------------------------------------------------------- dialogue
 
 @Composable
 fun DialogueContent(screen: DialogueScreen, playback: Playback, @StringRes playAllLabel: Int = R.string.dialogue_play_all) {
     var playing by remember(screen.id) { mutableStateOf<Int?>(null) }
-    var translation by remember(screen.id) { mutableStateOf(true) }
+    // Décochée en arrivant sur chaque dialogue (choix de l'utilisateur : on écoute et on lit d'abord en arabe).
+    var translation by remember(screen.id) { mutableStateOf(false) }
     DisposableEffect(screen.id) { onDispose { playback.stop() } }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         RichText(screen.title, style = MaterialTheme.typography.titleLarge)
@@ -558,17 +556,20 @@ fun DialogueContent(screen: DialogueScreen, playback: Playback, @StringRes playA
                     playback.stop()
                     playing = null
                 } else {
-                    playLines(screen, playback, 0) { playing = it }
+                    playLines(screen, playback) { playing = it }
                 }
             }) {
                 Text(stringResource(if (playing != null) R.string.dialogue_stop else playAllLabel))
             }
-            Spacer(Modifier.weight(1f))
-            Text(stringResource(R.string.dialogue_translation), style = MaterialTheme.typography.labelLarge)
-            Spacer(Modifier.width(8.dp))
-            Switch(checked = translation, onCheckedChange = { translation = it }, colors = appSwitchColors())
+            // À partir du tome 2, plus de traduction entière : on comprend par les mots cliquables (docs/dialogues.md).
+            if (screen.translation) {
+                Spacer(Modifier.weight(1f))
+                Text(stringResource(R.string.dialogue_translation), style = MaterialTheme.typography.labelLarge)
+                Spacer(Modifier.width(8.dp))
+                Switch(checked = translation, onCheckedChange = { translation = it }, colors = appSwitchColors())
+            }
         }
-        DialogueLines(screen, playback, playing, translation) { playing = it }
+        DialogueLines(screen, playback, playing, translation && screen.translation) { playing = it }
     }
 }
 
@@ -593,13 +594,15 @@ private fun DialogueLines(
                         RoundedCornerShape(14.dp),
                     )
                     .clickable {
+                        // D'abord le son (il interrompt la lecture en cours, qui remet la surbrillance à zéro), puis la
+                        // surbrillance de la réplique touchée.
+                        playback.play(lineSound(screen, line), onDone = { onPlaying(null) })
                         onPlaying(i)
-                        playback.play(Sound.OfText(line.ar, screen.speakers[line.speaker]?.voice)) { onPlaying(null) }
                     }
                     .padding(horizontal = 14.dp, vertical = 8.dp),
             ) {
                 Text(screen.speakers[line.speaker]?.name ?: line.speaker, color = color, style = MaterialTheme.typography.labelLarge)
-                ArabicText(line.ar, size = 26.sp, textAlign = TextAlign.End, modifier = Modifier.fillMaxWidth())
+                DialogueLineText(line, screen.speakers[line.speaker]?.voice, playback)
                 if (showTranslation) RichText(line.fr, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }

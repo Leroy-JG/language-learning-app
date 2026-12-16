@@ -31,7 +31,7 @@ class AudioAndIndexTest {
         val needs = Audio.needs(course).map { it.text }.toSet()
         for (item in course.itemsById.values) assertTrue(ArabicScript.nfc(item.tts ?: item.ar) in needs, item.id)
         val dialogueLine = course.activity("medine-t1.l01.dialogue-1")!!.screens.filterIsInstance<DialogueScreen>().first().lines.first()
-        assertTrue(Audio.needs(course).any { it.text == ArabicScript.nfc(dialogueLine.ar) && it.voiceKey == "m2" })
+        assertTrue(Audio.needs(course).any { it.text == ArabicScript.nfc(dialogueLine.ar) && it.voiceKey == "m9" })
     }
 
     @Test

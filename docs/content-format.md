@@ -107,8 +107,8 @@ exercice est toujours possible : seul l'id reste figé.
   "id": "ar",
   "title": "Arabe",
   "voices": {
-    "m1": { "provider": "azure", "name": "ar-SA-HamedNeural", "rate": "-10%" },
-    "f1": { "provider": "azure", "name": "ar-SA-ZariyahNeural", "rate": "-10%" }
+    "m1": { "provider": "google", "name": "ar-XA-Chirp3-HD-Charon", "rate": "-10%" },
+    "f1": { "provider": "google", "name": "ar-XA-Chirp3-HD-Achernar", "rate": "-10%" }
   },
   "defaultVoice": "m1",
   "levels": ["medine-t1"]
@@ -449,8 +449,15 @@ mélangés à chaque fois.
   ]
 }
 ```
-Une ligne = un audio. Pendant la lecture, la ligne en cours est surlignée ; on peut rejouer une
-ligne en la touchant et afficher ou masquer les traductions.
+Une ligne = un audio. « Écouter le dialogue » enchaîne toutes les lignes (pause de 0,45 s entre deux ;
+une minuterie de secours passe à la ligne suivante si la voix du téléphone ne signale pas la fin) ; la ligne en
+cours est surlignée ; on peut rejouer une ligne en la touchant et afficher ou masquer les traductions (case
+« Traduction », **décochée en arrivant sur chaque dialogue**, décision de l'utilisateur du 15 décembre).
+
+Voix : chaque personnage a une voix de `course.json` du bon genre (`m1` à `m13`, `f1` à `f8`) ; **deux personnages
+d'un même dialogue n'ont jamais la même voix** (la validation le refuse). `python3 tools/distribution_voix.py
+--ecrire` distribue les voix (voix fixe pour les personnages fréquents, familles de voix évitées) ; à relancer
+après l'écriture d'un dialogue. Les répliques sont enregistrées (Google Chirp 3 HD, Opus) : voir `docs/dialogues.md`.
 
 ### 9.11 `sort` : ranger des cartes
 ```json

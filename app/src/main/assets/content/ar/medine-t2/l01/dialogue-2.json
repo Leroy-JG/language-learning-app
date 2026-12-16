@@ -8,28 +8,63 @@
       "id": "medine-t2.l01.dialogue-2#1",
       "type": "dialogue",
       "title": "Hāshim et son professeur : la famille",
+      "translation": false,
       "intro": "Suite du texte du livre : le professeur interroge Hāshim sur le prix de la montre, puis sur ses frères et ses sœurs.",
-      "speakers": { "T": { "name": "Le professeur", "voice": "m1" }, "H": { "name": "Hāshim", "voice": "m2" } },
+      "speakers": { "T": { "name": "Le professeur", "voice": "m1" }, "H": { "name": "Hāshim", "voice": "m11" } },
       "lines": [
-        { "speaker": "T", "ar": "أَغَالِيَةٌ هِيَ أَمْ رَخِيصَةٌ؟", "fr": "Est-elle chère ou bon marché ?" },
-        {
-          "speaker": "H",
-          "ar": "إِنَّهَا رَخِيصَةٌ جِدًّا. إِنَّهَا بِمِائَةِ رُوبِيَّةٍ فَقَطْ.",
-          "fr": "Elle est très bon marché. Elle coûte cent roupies seulement."
-        },
-        { "speaker": "T", "ar": "كَمْ أَخًا لَكَ يَا هَاشِمُ؟", "fr": "Combien de frères as-tu, Hāshim ?" },
-        { "speaker": "H", "ar": "لِي ثَلَاثَةُ إِخْوَةٍ.", "fr": "J'ai trois frères." },
-        { "speaker": "T", "ar": "أَطُلَّابٌ هُمْ؟", "fr": "Sont-ils étudiants ?" },
-        { "speaker": "H", "ar": "لَا، إِنَّهُمْ تُجَّارٌ.", "fr": "Non, ce sont des commerçants." },
-        { "speaker": "T", "ar": "وَكَمْ أُخْتًا لَكَ؟", "fr": "Et combien de sœurs as-tu ?" },
-        { "speaker": "H", "ar": "لِي أَرْبَعُ أَخَوَاتٍ.", "fr": "J'ai quatre sœurs." },
-        { "speaker": "T", "ar": "أَفِي الْهِنْدِ هُنَّ الْآنَ؟", "fr": "Sont-elles en Inde maintenant ?" },
-        {
-          "speaker": "H",
-          "ar": "لَا، إِنَّهُنَّ هُنَا بِالْمَدِينَةِ الْمُنَوَّرَةِ مَعَ أَبِي وَأُمِّي.",
-          "fr": "Non, elles sont ici, à Médine, avec mon père et ma mère."
-        },
-        { "speaker": "T", "ar": "أَطَالِبَاتٌ هُنَّ؟", "fr": "Sont-elles étudiantes ?" }
+        { "speaker": "T", "ar": "أَغَالِيَةٌ هِيَ أَمْ رَخِيصَةٌ؟", "fr": "Est-elle chère ou bon marché ?", "glosses": [
+          { "w": 0, "fr": "chère", "tags": "adj f nom", "note": "{ar|أَ} (la question) + {ar|غَالِيَةٌ}, féminin de {ar|غَالٍ} « cher »" },
+          { "w": 2, "fr": "ou", "tags": "part", "note": "dans une question à deux choix, avec {ar|أَ}" },
+          { "w": 3, "fr": "bon marché", "tags": "adj f nom", "note": "féminin de {ar|رَخِيصٌ}" }
+        ] },
+        { "speaker": "H", "ar": "إِنَّهَا رَخِيصَةٌ جِدًّا. إِنَّهَا بِمِائَةِ رُوبِيَّةٍ فَقَطْ.", "fr": "Elle est très bon marché. Elle coûte cent roupies seulement.", "glosses": [
+          { "w": 0, "fr": "elle est", "tags": "part", "note": "{ar|إِنَّ} + {ar|هَا} « elle »" },
+          { "w": 1, "fr": "bon marché", "tags": "adj f nom", "note": "prédicat de {ar|إِنَّ}, au nominatif" },
+          { "w": 4, "fr": "pour cent", "tags": "n f gen", "note": "{ar|بِ} « pour, au prix de » + {ar|مِائَةِ} « cent », au génitif" },
+          { "w": 5, "fr": "roupie(s)", "tags": "n f sg gen", "note": "après {ar|مِائَةٌ}, le nom est au singulier et au génitif" },
+          { "w": 6, "fr": "seulement", "tags": "expr" }
+        ] },
+        { "speaker": "T", "ar": "كَمْ أَخًا لَكَ يَا هَاشِمُ؟", "fr": "Combien de frères as-tu, Hāshim ?", "glosses": [
+          { "w": 0, "fr": "combien", "tags": "interr inv", "note": "après {ar|كَمْ} « combien ? », le nom est au singulier, d'ordinaire à l'accusatif : {ar|أَخًا}" },
+          { "w": 1, "fr": "de frères", "tags": "n m sg acc", "note": "singulier à l'accusatif après {ar|كَمْ}" },
+          { "w": 2, "fr": "à toi (tu as)", "tags": "prep", "note": "{ar|لِ} « à » + {ar|كَ} « toi » ; {ar|لِ} devient {ar|لَ} devant un pronom, sauf devant {ar|ي}" }
+        ] },
+        { "speaker": "H", "ar": "لِي ثَلَاثَةُ إِخْوَةٍ.", "fr": "J'ai trois frères.", "glosses": [
+          { "w": 0, "fr": "à moi (j'ai)", "tags": "prep", "note": "{ar|لِ} « à » + {ar|ي} « moi » : « j'ai »" },
+          { "w": 1, "fr": "trois", "tags": "n nom", "note": "avec {ar|ة} devant un nom masculin ({ar|أَخٌ}) : de trois à dix, le nombre prend le genre opposé" },
+          { "w": 2, "fr": "frères", "tags": "n m pl gen", "note": "pluriel de {ar|أَخٌ}, au génitif après le nombre" }
+        ] },
+        { "speaker": "T", "ar": "أَطُلَّابٌ هُمْ؟", "fr": "Sont-ils étudiants ?", "glosses": [
+          { "w": 0, "fr": "étudiants", "tags": "n m pl nom", "note": "{ar|أَ} (la question) + {ar|طُلَّابٌ}, pluriel de {ar|طَالِبٌ}" }
+        ] },
+        { "speaker": "H", "ar": "لَا، إِنَّهُمْ تُجَّارٌ.", "fr": "Non, ce sont des commerçants.", "glosses": [
+          { "w": 1, "fr": "ils sont", "tags": "part", "note": "{ar|إِنَّ} + {ar|هُمْ} « ils »" },
+          { "w": 2, "fr": "commerçants", "tags": "n m pl nom", "note": "pluriel de {ar|تَاجِرٌ}" }
+        ] },
+        { "speaker": "T", "ar": "وَكَمْ أُخْتًا لَكَ؟", "fr": "Et combien de sœurs as-tu ?", "glosses": [
+          { "w": 0, "fr": "et combien", "tags": "interr inv", "note": "{ar|وَ} « et » + {ar|كَمْ} ; après {ar|كَمْ} « combien ? », le nom est au singulier, d'ordinaire à l'accusatif : {ar|أُخْتًا}" },
+          { "w": 1, "fr": "de sœurs", "tags": "n f sg acc", "note": "singulier à l'accusatif après {ar|كَمْ}" },
+          { "w": 2, "fr": "à toi (tu as)", "tags": "prep", "note": "{ar|لِ} « à » + {ar|كَ} « toi » ; {ar|لِ} devient {ar|لَ} devant un pronom, sauf devant {ar|ي}" }
+        ] },
+        { "speaker": "H", "ar": "لِي أَرْبَعُ أَخَوَاتٍ.", "fr": "J'ai quatre sœurs.", "glosses": [
+          { "w": 0, "fr": "à moi (j'ai)", "tags": "prep", "note": "{ar|لِ} « à » + {ar|ي} « moi »" },
+          { "w": 1, "fr": "quatre", "tags": "n nom", "note": "sans {ar|ة} devant un nom féminin ({ar|أُخْتٌ})" },
+          { "w": 2, "fr": "sœurs", "tags": "n f pl gen", "note": "pluriel de {ar|أُخْتٌ}, au génitif après le nombre" }
+        ] },
+        { "speaker": "T", "ar": "أَفِي الْهِنْدِ هُنَّ الْآنَ؟", "fr": "Sont-elles en Inde maintenant ?", "glosses": [
+          { "w": 0, "fr": "est-ce en", "tags": "prep", "note": "{ar|أَ} (la question) + {ar|فِي} « en, dans »" },
+          { "w": 2, "fr": "elles", "tags": "pron 3 f pl" }
+        ] },
+        { "speaker": "H", "ar": "لَا، إِنَّهُنَّ هُنَا بِالْمَدِينَةِ الْمُنَوَّرَةِ مَعَ أَبِي وَأُمِّي.", "fr": "Non, elles sont ici, à Médine, avec mon père et ma mère.", "glosses": [
+          { "w": 1, "fr": "elles sont", "tags": "part", "note": "{ar|إِنَّ} + {ar|هُنَّ} « elles »" },
+          { "w": 3, "fr": "à Médine", "tags": "n f gen", "note": "{ar|بِ} « à » + {ar|الْمَدِينَةِ} ; {ar|الْمَدِينَةُ الْمُنَوَّرَةُ} « Médine »" },
+          { "w": 4, "fr": "illuminée", "tags": "adj f gen", "note": "adjectif de {ar|الْمَدِينَةِ}, au génitif comme lui" },
+          { "w": 6, "fr": "mon père", "tags": "n m gen", "note": "{ar|أَبٌ} + {ar|ي} « mon », au génitif après {ar|مَعَ}" },
+          { "w": 7, "fr": "et ma mère", "tags": "n f gen", "note": "{ar|وَ} « et » + {ar|أُمٌّ} + {ar|ي} « ma »" }
+        ] },
+        { "speaker": "T", "ar": "أَطَالِبَاتٌ هُنَّ؟", "fr": "Sont-elles étudiantes ?", "glosses": [
+          { "w": 0, "fr": "étudiantes", "tags": "n f pl nom", "note": "{ar|أَ} (la question) + {ar|طَالِبَاتٌ}, pluriel de {ar|طَالِبَةٌ}" }
+        ] }
       ]
     },
     {

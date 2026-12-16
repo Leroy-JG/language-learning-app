@@ -8,29 +8,37 @@
       "id": "medine-t4.l12.dialogue-3#1",
       "type": "dialogue",
       "title": "Le surveillant et Zuhayr",
+      "translation": false,
       "intro": "Le surveillant entre avec Zuhayr ; tous deux saluent le professeur. Zuhayr s'est plaint d'avoir été empêché d'entrer, et le surveillant interroge le professeur.",
-      "speakers": { "R": { "name": "Le surveillant", "voice": "m2" }, "M": { "name": "Le professeur", "voice": "m1" } },
+      "speakers": { "R": { "name": "Le surveillant", "voice": "m8" }, "M": { "name": "Le professeur", "voice": "m1" } },
       "lines": [
-        {
-          "speaker": "R",
-          "ar": "يَقُولُ زُهَيْرٌ: إِنَّكَ مَنَعْتَهُ مِنَ الدُّخُولِ يَا أُسْتَاذُ؟",
-          "fr": "Zuhayr dit que tu l'as empêché d'entrer, professeur ?"
-        },
-        {
-          "speaker": "M",
-          "ar": "إِنَّمَا مَنَعْتُهُ تَأْدِيبًا، فَقَدْ أَصْبَحَ التَّأَخُّرُ دَأْبَهُ وَدَيْدَنَهُ.",
-          "fr": "Je ne l'ai empêché d'entrer que pour le corriger : le retard est devenu son habitude et sa coutume."
-        },
-        {
-          "speaker": "R",
-          "ar": "هَلَّا أَشْكُوهُ إِلَى الْمُدِيرِ؟",
-          "fr": "Et si je me plaignais de lui auprès du directeur ?"
-        },
-        {
-          "speaker": "M",
-          "ar": "كَلَّا فَلْيَدْخُلْ. إِنَّمَا أَصْبِرُ عَلَيْهِ قَصْدَ الْإِصْلَاحِ. عَسَى اللَّهُ أَنْ يُصْلِحَهُ.",
-          "fr": "Non ! Qu'il entre. Je ne fais que patienter avec lui dans le but de le corriger. Peut-être qu'Allah le rendra meilleur."
-        }
+        { "speaker": "R", "ar": "يَقُولُ زُهَيْرٌ: إِنَّكَ مَنَعْتَهُ مِنَ الدُّخُولِ يَا أُسْتَاذُ؟", "fr": "Zuhayr dit que tu l'as empêché d'entrer, professeur ?", "glosses": [
+          { "w": 1, "fr": "Zuhayr", "tags": "npr nom" },
+          { "w": 2, "fr": "que tu", "tags": "part", "note": "après {ar|يَقُولُ}, on emploie {ar|إِنَّ}" },
+          { "w": 3, "fr": "tu l'as empêché", "tags": "v passe 2 m sg" }
+        ] },
+        { "speaker": "M", "ar": "إِنَّمَا مَنَعْتُهُ تَأْدِيبًا، فَقَدْ أَصْبَحَ التَّأَخُّرُ دَأْبَهُ وَدَيْدَنَهُ.", "fr": "Je ne l'ai empêché d'entrer que pour le corriger : le retard est devenu son habitude et sa coutume.", "glosses": [
+          { "w": 1, "fr": "je l'ai empêché", "tags": "v passe 1 sg" },
+          { "w": 2, "fr": "pour le corriger", "tags": "nact m acc", "note": "complément de cause" },
+          { "w": 3, "fr": "car", "tags": "part", "note": "{ar|فَ} + {ar|قَدْ}" },
+          { "w": 4, "fr": "est devenu", "tags": "v passe 3 m sg" },
+          { "w": 5, "fr": "le retard", "tags": "nact m nom", "note": "nom de {ar|أَصْبَحَ}" },
+          { "w": 6, "fr": "son habitude", "tags": "n m acc", "note": "prédicat de {ar|أَصْبَحَ}" },
+          { "w": 7, "fr": "et sa coutume", "tags": "n m acc" }
+        ] },
+        { "speaker": "R", "ar": "هَلَّا أَشْكُوهُ إِلَى الْمُدِيرِ؟", "fr": "Et si je me plaignais de lui auprès du directeur ?", "glosses": [
+          { "w": 0, "fr": "et si", "tags": "part", "note": "{ar|هَلَّا} + un présent : il propose, il encourage" },
+          { "w": 1, "fr": "je me plaignais de lui", "tags": "v present 1 sg nom", "note": "{ar|أَشْكُو} + {ar|هُ}" }
+        ] },
+        { "speaker": "M", "ar": "كَلَّا فَلْيَدْخُلْ. إِنَّمَا أَصْبِرُ عَلَيْهِ قَصْدَ الْإِصْلَاحِ. عَسَى اللَّهُ أَنْ يُصْلِحَهُ.", "fr": "Non ! Qu'il entre. Je ne fais que patienter avec lui dans le but de le corriger. Peut-être qu'Allah le rendra meilleur.", "glosses": [
+          { "w": 0, "fr": "non !", "tags": "part", "note": "il rejette ce qui précède" },
+          { "w": 1, "fr": "qu'il entre", "tags": "v present 3 m sg jus", "note": "{ar|فَ} + {ar|لْ} de l'ordre + {ar|يَدْخُلْ}" },
+          { "w": 3, "fr": "je patiente", "tags": "v present 1 sg nom" },
+          { "w": 5, "fr": "dans le but (de)", "tags": "nact m acc", "note": "complément de cause, annexé" },
+          { "w": 6, "fr": "le corriger", "tags": "nact m gen", "note": "nom d'action de {ar|أَصْلَحَ}" },
+          { "w": 7, "fr": "peut-être", "tags": "v passe 3 m sg", "note": "{ar|عَسَى اللَّهُ أَنْ يُصْلِحَهُ} : ici incomplète ({ar|اللَّهُ} est son nom)" },
+          { "w": 10, "fr": "le rendra meilleur", "tags": "v present 3 m sg acc", "note": "{ar|يُصْلِحَ} + {ar|هُ}" }
+        ] }
       ]
     },
     {

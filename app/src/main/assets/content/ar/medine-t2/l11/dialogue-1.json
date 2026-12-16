@@ -8,43 +8,66 @@
       "id": "medine-t2.l11.dialogue-1#1",
       "type": "dialogue",
       "title": "Dans le bus : faire connaissance",
+      "translation": false,
       "intro": "Dans un bus, deux jeunes hommes se saluent. Fayṣal interroge ʿAbd Allāh : son nom, ses études, ses professeurs.",
-      "speakers": { "F": { "name": "Fayṣal", "voice": "m1" }, "A": { "name": "ʿAbd Allāh", "voice": "m2" } },
+      "speakers": { "F": { "name": "Fayṣal", "voice": "m13" }, "A": { "name": "ʿAbd Allāh", "voice": "m12" } },
       "lines": [
         { "speaker": "F", "ar": "السَّلَامُ عَلَيْكُمْ.", "fr": "Que la paix soit sur vous." },
-        {
-          "speaker": "A",
-          "ar": "وَعَلَيْكُمُ السَّلَامُ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ.",
-          "fr": "Et sur vous la paix, ainsi que la miséricorde d'Allah et ses bénédictions."
-        },
-        { "speaker": "F", "ar": "مَا اسْمُكَ يَا أَخِي؟", "fr": "Quel est ton nom, mon frère ?" },
-        {
-          "speaker": "A",
-          "ar": "اِسْمِي عَبْدُ اللَّهِ، وَمَا اسْمُكَ؟",
-          "fr": "Mon nom est ʿAbd Allāh, et toi, quel est ton nom ?"
-        },
-        {
-          "speaker": "F",
-          "ar": "اِسْمِي فَيْصَلٌ. أَطَالِبٌ أَنْتَ يَا عَبْدَ اللَّهِ؟",
-          "fr": "Mon nom est Fayṣal. Es-tu étudiant, ʿAbd Allāh ?"
-        },
+        { "speaker": "A", "ar": "وَعَلَيْكُمُ السَّلَامُ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ.", "fr": "Et sur vous la paix, ainsi que la miséricorde d'Allah et ses bénédictions." },
+        { "speaker": "F", "ar": "مَا اسْمُكَ يَا أَخِي؟", "fr": "Quel est ton nom, mon frère ?", "glosses": [
+          { "w": 1, "fr": "ton nom", "tags": "n m nom", "note": "{ar|اِسْمٌ} + {ar|كَ} « ton » ; son alif ne se prononce pas après {ar|مَا}" }
+        ] },
+        { "speaker": "A", "ar": "اِسْمِي عَبْدُ اللَّهِ، وَمَا اسْمُكَ؟", "fr": "Mon nom est ʿAbd Allāh, et toi, quel est ton nom ?", "glosses": [
+          { "w": 0, "fr": "mon nom", "tags": "n m nom", "note": "{ar|اِسْمٌ} + {ar|ي} « mon »" },
+          { "w": 1, "fr": "ʿAbd (Allāh)", "tags": "n m nom", "note": "{ar|عَبْدُ اللَّهِ} « le serviteur d'Allah »" },
+          { "w": 4, "fr": "ton nom", "tags": "n m nom" }
+        ] },
+        { "speaker": "F", "ar": "اِسْمِي فَيْصَلٌ. أَطَالِبٌ أَنْتَ يَا عَبْدَ اللَّهِ؟", "fr": "Mon nom est Fayṣal. Es-tu étudiant, ʿAbd Allāh ?", "glosses": [
+          { "w": 0, "fr": "mon nom", "tags": "n m nom" },
+          { "w": 2, "fr": "étudiant", "tags": "n m nom", "note": "{ar|أَ} (la question) + {ar|طَالِبٌ}" },
+          { "w": 5, "fr": "ʿAbd (Allāh)", "tags": "n m acc", "note": "après {ar|يَا}, un nom annexé est à l'accusatif : ici la fatha" }
+        ] },
         { "speaker": "A", "ar": "نَعَمْ.", "fr": "Oui." },
-        { "speaker": "F", "ar": "أَيْنَ تَدْرُسُ يَا أَخِي؟", "fr": "Où étudies-tu, mon frère ?" },
-        { "speaker": "A", "ar": "أَدْرُسُ بِجَامِعَةِ الرِّيَاضِ.", "fr": "J'étudie à l'université de Riyad." },
-        { "speaker": "F", "ar": "فِي أَيِّ كُلِّيَّةٍ تَدْرُسُ؟", "fr": "Dans quelle faculté étudies-tu ?" },
-        {
-          "speaker": "A",
-          "ar": "أَدْرُسُ فِي كُلِّيَّةِ الْهَنْدَسَةِ.",
-          "fr": "J'étudie à la faculté d'ingénierie."
-        },
-        { "speaker": "F", "ar": "فِي أَيِّ سَنَةٍ تَدْرُسُ؟", "fr": "En quelle année étudies-tu ?" },
-        { "speaker": "A", "ar": "أَدْرُسُ فِي السَّنَةِ الثَّانِيَةِ.", "fr": "J'étudie en deuxième année." },
-        { "speaker": "F", "ar": "أَتَعْرِفُ الْمُهَنْدِسَ سَلْمَانَ؟", "fr": "Connais-tu l'ingénieur Salmān ?" },
-        {
-          "speaker": "A",
-          "ar": "طَبْعًا. هُوَ أُسْتَاذِي. هُوَ أَحْسَنُ مُدَرِّسٍ فِي الْكُلِّيَّةِ.",
-          "fr": "Bien sûr. C'est mon professeur. C'est le meilleur enseignant de la faculté."
-        }
+        { "speaker": "F", "ar": "أَيْنَ تَدْرُسُ يَا أَخِي؟", "fr": "Où étudies-tu, mon frère ?", "glosses": [
+          { "w": 1, "fr": "étudies-tu", "tags": "v present 2 m sg", "note": "présent de {ar|دَرَسَ} « étudier » : le {ar|تَ} marque ici « tu »" }
+        ] },
+        { "speaker": "A", "ar": "أَدْرُسُ بِجَامِعَةِ الرِّيَاضِ.", "fr": "J'étudie à l'université de Riyad.", "glosses": [
+          { "w": 0, "fr": "j'étudie", "tags": "v present 1 sg", "note": "le {ar|أَ} marque « je »" },
+          { "w": 1, "fr": "à l'université", "tags": "n f gen", "note": "{ar|بِ} « à » + {ar|جَامِعَةِ}, annexé à {ar|الرِّيَاضِ}" },
+          { "w": 2, "fr": "de Riyad", "tags": "npr gen" }
+        ] },
+        { "speaker": "F", "ar": "فِي أَيِّ كُلِّيَّةٍ تَدْرُسُ؟", "fr": "Dans quelle faculté étudies-tu ?", "glosses": [
+          { "w": 1, "fr": "quelle", "tags": "interr gen", "note": "au génitif après {ar|فِي}" },
+          { "w": 2, "fr": "faculté", "tags": "n f gen", "note": "au génitif : {ar|أَيِّ} lui est annexé" },
+          { "w": 3, "fr": "étudies-tu", "tags": "v present 2 m sg" }
+        ] },
+        { "speaker": "A", "ar": "أَدْرُسُ فِي كُلِّيَّةِ الْهَنْدَسَةِ.", "fr": "J'étudie à la faculté d'ingénierie.", "glosses": [
+          { "w": 0, "fr": "j'étudie", "tags": "v present 1 sg" },
+          { "w": 2, "fr": "la faculté", "tags": "n f gen" },
+          { "w": 3, "fr": "l'ingénierie", "tags": "n f gen", "note": "au génitif : {ar|كُلِّيَّةِ} lui est annexé" }
+        ] },
+        { "speaker": "F", "ar": "فِي أَيِّ سَنَةٍ تَدْرُسُ؟", "fr": "En quelle année étudies-tu ?", "glosses": [
+          { "w": 1, "fr": "quelle", "tags": "interr gen", "note": "au génitif après {ar|فِي}" },
+          { "w": 2, "fr": "année", "tags": "n f gen", "note": "au génitif : {ar|أَيِّ} lui est annexé" },
+          { "w": 3, "fr": "étudies-tu", "tags": "v present 2 m sg" }
+        ] },
+        { "speaker": "A", "ar": "أَدْرُسُ فِي السَّنَةِ الثَّانِيَةِ.", "fr": "J'étudie en deuxième année.", "glosses": [
+          { "w": 0, "fr": "j'étudie", "tags": "v present 1 sg" },
+          { "w": 2, "fr": "l'année", "tags": "n f gen" },
+          { "w": 3, "fr": "deuxième", "tags": "adj f gen", "note": "adjectif de {ar|السَّنَةِ}" }
+        ] },
+        { "speaker": "F", "ar": "أَتَعْرِفُ الْمُهَنْدِسَ سَلْمَانَ؟", "fr": "Connais-tu l'ingénieur Salmān ?", "glosses": [
+          { "w": 0, "fr": "connais-tu", "tags": "v present 2 m sg", "note": "{ar|أَ} (la question) + {ar|تَعْرِفُ}, présent de {ar|عَرَفَ}" },
+          { "w": 1, "fr": "l'ingénieur", "tags": "n m acc", "note": "complément d'objet" },
+          { "w": 2, "fr": "Salmān", "tags": "npr acc", "note": "à l'accusatif, comme {ar|الْمُهَنْدِسَ} ; comme la plupart des prénoms en {ar|◌َانُ}, sans tanwin" }
+        ] },
+        { "speaker": "A", "ar": "طَبْعًا. هُوَ أُسْتَاذِي. هُوَ أَحْسَنُ مُدَرِّسٍ فِي الْكُلِّيَّةِ.", "fr": "Bien sûr. C'est mon professeur. C'est le meilleur enseignant de la faculté.", "glosses": [
+          { "w": 0, "fr": "bien sûr", "tags": "expr" },
+          { "w": 2, "fr": "mon professeur", "tags": "n m", "note": "{ar|أُسْتَاذٌ} + {ar|ي} « mon »" },
+          { "w": 4, "fr": "le meilleur", "tags": "adj m sg nom", "note": "annexé à un nom indéfini ({ar|مُدَرِّسٍ}) : « le meilleur enseignant »" },
+          { "w": 5, "fr": "enseignant", "tags": "n m gen", "note": "au génitif : {ar|أَحْسَنُ} lui est annexé" },
+          { "w": 7, "fr": "la faculté", "tags": "n f gen" }
+        ] }
       ]
     },
     {

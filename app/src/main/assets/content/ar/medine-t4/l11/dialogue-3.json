@@ -8,35 +8,40 @@
       "id": "medine-t4.l11.dialogue-3#1",
       "type": "dialogue",
       "title": "La dictée",
+      "translation": false,
       "intro": "Le professeur appelle Aḥmad et lui demande de bien s'asseoir. Puis il annonce une dictée, mais Usāma lui demande d'attendre.",
       "speakers": {
         "M": { "name": "Le professeur", "voice": "m1" },
-        "A": { "name": "Aḥmad", "voice": "m2" },
-        "U": { "name": "Usāma", "voice": "m2" }
+        "A": { "name": "Aḥmad", "voice": "m4" },
+        "U": { "name": "Usāma", "voice": "m5" }
       },
       "lines": [
         { "speaker": "M", "ar": "يَا أَحْمَدُ.", "fr": "Aḥmad !" },
-        { "speaker": "A", "ar": "لَبَّيْكَ يَا أُسْتَاذُ.", "fr": "Me voici, professeur." },
-        {
-          "speaker": "M",
-          "ar": "أَتَجْلِسُ فِي الْفَصْلِ هٰذَا الْجُلُوسَ؟ اِجْلِسْ جِلْسَةَ طَالِبِ عِلْمٍ.",
-          "fr": "T'assieds-tu ainsi en classe ? Assieds-toi comme s'assoit un étudiant en science."
-        },
-        {
-          "speaker": "A",
-          "ar": "سَمْعًا وَطَاعَةً.",
-          "fr": "À tes ordres. (Littéralement : « j'entends et j'obéis ».)"
-        },
-        {
-          "speaker": "M",
-          "ar": "الْآنَ أُمْلِي عَلَيْكُمْ كَلِمَاتٍ مِنَ الدَّرْسِ إِمْلَاءً. فَاكْتُبُوا.",
-          "fr": "Maintenant, je vais vous dicter des mots de la leçon. Écrivez."
-        },
-        {
-          "speaker": "U",
-          "ar": "مَهْلًا يَا أُسْتَاذُ. لَمَّا نَسْتَعِدَّ.",
-          "fr": "Doucement, professeur. Nous ne sommes pas encore prêts."
-        }
+        { "speaker": "A", "ar": "لَبَّيْكَ يَا أُسْتَاذُ.", "fr": "Me voici, professeur.", "glosses": [
+          { "w": 0, "fr": "me voici", "tags": "expr" }
+        ] },
+        { "speaker": "M", "ar": "أَتَجْلِسُ فِي الْفَصْلِ هٰذَا الْجُلُوسَ؟ اِجْلِسْ جِلْسَةَ طَالِبِ عِلْمٍ.", "fr": "T'assieds-tu ainsi en classe ? Assieds-toi comme s'assoit un étudiant en science.", "glosses": [
+          { "w": 0, "fr": "t'assieds-tu", "tags": "v present 2 m sg nom", "note": "{ar|أَ} (la question) + {ar|تَجْلِسُ}" },
+          { "w": 3, "fr": "cette (façon)", "tags": "dem m sg inv", "note": "le démonstratif prend la place du complément absolu ; {ar|الْجُلُوسَ} le suit, au même cas" },
+          { "w": 4, "fr": "de s'asseoir", "tags": "nact m acc" },
+          { "w": 6, "fr": "comme s'assoit", "tags": "n f acc", "note": "nom de manière ({ar|فِعْلَةٌ}) : complément absolu annexé (tu le verras plus loin)" },
+          { "w": 7, "fr": "un étudiant (en)", "tags": "n m gen" },
+          { "w": 8, "fr": "science", "tags": "n m gen" }
+        ] },
+        { "speaker": "A", "ar": "سَمْعًا وَطَاعَةً.", "fr": "À tes ordres. (Littéralement : « j'entends et j'obéis ».)", "glosses": [
+          { "w": 0, "fr": "j'entends", "tags": "nact m acc", "note": "complément absolu d'un verbe disparu ({ar|أَسْمَعُ})" },
+          { "w": 1, "fr": "et j'obéis", "tags": "nact f acc" }
+        ] },
+        { "speaker": "M", "ar": "الْآنَ أُمْلِي عَلَيْكُمْ كَلِمَاتٍ مِنَ الدَّرْسِ إِمْلَاءً. فَاكْتُبُوا.", "fr": "Maintenant, je vais vous dicter des mots de la leçon. Écrivez.", "glosses": [
+          { "w": 1, "fr": "je vais dicter", "tags": "v present 1 sg nom", "note": "présent de {ar|أَمْلَى}" },
+          { "w": 6, "fr": "(une dictée)", "tags": "nact m acc", "note": "complément absolu" },
+          { "w": 7, "fr": "écrivez donc", "tags": "v imp 2 m pl" }
+        ] },
+        { "speaker": "U", "ar": "مَهْلًا يَا أُسْتَاذُ. لَمَّا نَسْتَعِدَّ.", "fr": "Doucement, professeur. Nous ne sommes pas encore prêts.", "glosses": [
+          { "w": 0, "fr": "doucement", "tags": "nact m acc", "note": "complément absolu d'un verbe disparu" },
+          { "w": 3, "fr": "pas encore", "tags": "part", "note": "{ar|لَمَّا} + un jussif : « pas encore »" },
+          { "w": 4, "fr": "sommes prêts", "tags": "v present 1 pl jus", "note": "présent de {ar|اِسْتَعَدَّ} au jussif : ici, la lettre doublée garde la shadda et prend la fatha (on peut aussi dire {ar|نَسْتَعْدِدْ})" }
+        ] }
       ]
     },
     {

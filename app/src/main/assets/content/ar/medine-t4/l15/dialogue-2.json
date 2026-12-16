@@ -8,69 +8,120 @@
       "id": "medine-t4.l15.dialogue-2#1",
       "type": "dialogue",
       "title": "Les absents, les cahiers et les exemples",
+      "translation": false,
       "intro": "Le professeur enregistre les absences. Zuhayr demande son cahier. Le professeur propose de reprendre les exemples du cours : Zuhayr lit des versets, ʿAlī un hadith, Ibrāhīm un vers.",
       "speakers": {
         "M": { "name": "Le professeur", "voice": "m1" },
-        "L": { "name": "ʿAlī", "voice": "m2" },
-        "I": { "name": "Ibrāhīm", "voice": "m2" },
-        "Z": { "name": "Zuhayr", "voice": "m2" }
+        "L": { "name": "ʿAlī", "voice": "m3" },
+        "I": { "name": "Ibrāhīm", "voice": "m5" },
+        "Z": { "name": "Zuhayr", "voice": "m13" }
       },
       "lines": [
         { "speaker": "M", "ar": "مَنْ غَائِبٌ الْيَوْمَ؟", "fr": "Qui est absent aujourd'hui ?" },
-        { "speaker": "L", "ar": "مَا غَابَ الْيَوْمَ إِلَّا حَامِدٌ.", "fr": "Seul Ḥāmid est absent aujourd'hui." },
+        { "speaker": "L", "ar": "مَا غَابَ الْيَوْمَ إِلَّا حَامِدٌ.", "fr": "Seul Ḥāmid est absent aujourd'hui.", "glosses": [
+          { "w": 0, "fr": "ne… pas", "tags": "part" },
+          { "w": 1, "fr": "s'est absenté", "tags": "v passe 3 m sg" },
+          { "w": 3, "fr": "que", "tags": "part", "note": "{ar|مَا} + {ar|إِلَّا} : l'exception vidée ; le mot exclu prend le cas de sa fonction" },
+          { "w": 4, "fr": "Ḥāmid", "tags": "npr nom", "note": "sujet de {ar|غَابَ}" }
+        ] },
         { "speaker": "Z", "ar": "أَيْنَ دَفْتَرِي يَا أُسْتَاذُ؟", "fr": "Où est mon cahier, professeur ?" },
-        {
-          "speaker": "M",
-          "ar": "هُوَ مَعِي. سَأُعْطِيكَهُ غَدًا إِنْ شَاءَ اللَّهُ. لَقَدْ صَحَّحْتُ الدَّفَاتِرَ كُلَّهَا إِلَّا إِيَّاهُ. فِي الْحِصَّةِ السَّابِقَةِ شَرَحْتُ لَكُمُ الدَّرْسَ إِلَّا جُمَلًا مِنْهُ. إِذَا أَرَدْتُمْ أُعِيدُ شَرْحَهُ قَبْلَ أَنْ أَشْرَحَ الْجُمَلَ الَّتِي لَمْ تُشْرَحْ بَعْدُ.",
-          "fr": "Il est chez moi. Je te le donnerai demain, si Allah le veut. J'ai corrigé tous les cahiers, sauf celui-là. Au cours précédent, je vous ai expliqué la leçon, sauf quelques phrases. Si vous voulez, je répète son explication avant d'expliquer les phrases qui ne l'ont pas encore été."
-        },
-        {
-          "speaker": "I",
-          "ar": "لَا حَاجَةَ إِلَى إِعَادَةِ شَرْحِهِ يَا أُسْتَاذُ، فَقَدْ فَهِمْنَاهُ.",
-          "fr": "Il n'y a pas besoin de répéter son explication, professeur : nous l'avons compris."
-        },
-        {
-          "speaker": "L",
-          "ar": "أَرْجُو أَنْ تُعِيدَ شَرْحَهُ يَا أُسْتَاذُ، فَلَمْ يَفْهَمْهُ أَحَدٌ إِلَّا إِبْرَاهِيمُ.",
-          "fr": "J'espère que vous répéterez son explication, professeur : personne ne l'a compris, sauf Ibrāhīm."
-        },
-        {
-          "speaker": "M",
-          "ar": "إِذَنْ نُعِيدَ قِرَاءَةَ الْأَمْثِلَةِ الْوَارِدَةِ فِي الدَّرْسِ. اِقْرَأِ الْآيَاتِ يَا زُهَيْرُ.",
-          "fr": "Dans ce cas, nous relirons les exemples qui se trouvent dans la leçon. Lis les versets, Zuhayr."
-        },
-        {
-          "speaker": "Z",
-          "ar": "وَإِذْ قُلْنَا لِلْمَلَائِكَةِ اسْجُدُوا لِآدَمَ فَسَجَدُوا إِلَّا إِبْلِيسَ أَبَى وَاسْتَكْبَرَ وَكَانَ مِنَ الْكَافِرِينَ.",
-          "fr": "« Et quand Nous avons dit aux anges : Prosternez-vous devant Adam, ils se sont prosternés, sauf Iblīs : il a refusé, s'est enorgueilli et fut parmi les incrédules. » (Coran 2:34)"
-        },
-        {
-          "speaker": "Z",
-          "ar": "فَشَرِبُوا مِنْهُ إِلَّا قَلِيلًا مِنْهُمْ.",
-          "fr": "« Ils en ont bu, sauf un petit nombre d'entre eux. » (Coran 2:249)"
-        },
-        {
-          "speaker": "Z",
-          "ar": "مَا فَعَلُوهُ إِلَّا قَلِيلٌ مِنْهُمْ.",
-          "fr": "« Seul un petit nombre d'entre eux l'ont fait. » (Coran 4:66)"
-        },
-        {
-          "speaker": "Z",
-          "ar": "فَهَلْ يُهْلَكُ إِلَّا الْقَوْمُ الْفَاسِقُونَ.",
-          "fr": "« Qui donc sera anéanti, sinon les gens pervers ? » (Coran 46:35)"
-        },
+        { "speaker": "M", "ar": "هُوَ مَعِي. سَأُعْطِيكَهُ غَدًا إِنْ شَاءَ اللَّهُ. لَقَدْ صَحَّحْتُ الدَّفَاتِرَ كُلَّهَا إِلَّا إِيَّاهُ. فِي الْحِصَّةِ السَّابِقَةِ شَرَحْتُ لَكُمُ الدَّرْسَ إِلَّا جُمَلًا مِنْهُ. إِذَا أَرَدْتُمْ أُعِيدُ شَرْحَهُ قَبْلَ أَنْ أَشْرَحَ الْجُمَلَ الَّتِي لَمْ تُشْرَحْ بَعْدُ.", "fr": "Il est chez moi. Je te le donnerai demain, si Allah le veut. J'ai corrigé tous les cahiers, sauf celui-là. Au cours précédent, je vous ai expliqué la leçon, sauf quelques phrases. Si vous voulez, je répète son explication avant d'expliquer les phrases qui ne l'ont pas encore été.", "glosses": [
+          { "w": 2, "fr": "je te le donnerai", "tags": "v present 1 sg nom", "note": "{ar|سَ} + {ar|أُعْطِي} + {ar|كَ} + {ar|هُ} : deux pronoms collés" },
+          { "w": 8, "fr": "j'ai corrigé", "tags": "v passe 1 sg" },
+          { "w": 10, "fr": "tous", "tags": "n acc", "note": "il renforce {ar|الدَّفَاتِرَ}" },
+          { "w": 11, "fr": "sauf", "tags": "part" },
+          { "w": 12, "fr": "celui-là", "tags": "pron 3 m sg", "note": "après {ar|إِلَّا}, le pronom reste isolé" },
+          { "w": 15, "fr": "précédente", "tags": "pa f gen" },
+          { "w": 19, "fr": "sauf", "tags": "part" },
+          { "w": 20, "fr": "des phrases", "tags": "n f pl acc", "note": "le mot exclu, à l'accusatif ; pluriel de {ar|جُمْلَةٌ}" },
+          { "w": 22, "fr": "si", "tags": "adv" },
+          { "w": 23, "fr": "vous voulez", "tags": "v passe 2 m pl", "note": "après {ar|إِذَا}, un passé qui se traduit par un présent" },
+          { "w": 24, "fr": "je répète", "tags": "v present 1 sg nom", "note": "présent de {ar|أَعَادَ}" },
+          { "w": 25, "fr": "son explication", "tags": "nact m acc" },
+          { "w": 28, "fr": "que j'explique", "tags": "v present 1 sg acc" },
+          { "w": 32, "fr": "ont été expliquées", "tags": "v present passif 3 f sg jus", "note": "{ar|لَمْ تُشْرَحْ بَعْدُ} « n'ont pas encore été expliquées »" },
+          { "w": 33, "fr": "encore", "tags": "adv inv" }
+        ] },
+        { "speaker": "I", "ar": "لَا حَاجَةَ إِلَى إِعَادَةِ شَرْحِهِ يَا أُسْتَاذُ، فَقَدْ فَهِمْنَاهُ.", "fr": "Il n'y a pas besoin de répéter son explication, professeur : nous l'avons compris.", "glosses": [
+          { "w": 1, "fr": "besoin", "tags": "n f", "note": "après {ar|لَا} de négation du genre : la fatha, sans tanwin" },
+          { "w": 3, "fr": "répéter", "tags": "nact f gen", "note": "nom d'action de {ar|أَعَادَ}" },
+          { "w": 4, "fr": "son explication", "tags": "nact m gen" },
+          { "w": 7, "fr": "car", "tags": "part", "note": "{ar|فَ} + {ar|قَدْ}" },
+          { "w": 8, "fr": "nous l'avons compris", "tags": "v passe 1 pl" }
+        ] },
+        { "speaker": "L", "ar": "أَرْجُو أَنْ تُعِيدَ شَرْحَهُ يَا أُسْتَاذُ، فَلَمْ يَفْهَمْهُ أَحَدٌ إِلَّا إِبْرَاهِيمُ.", "fr": "J'espère que vous répéterez son explication, professeur : personne ne l'a compris, sauf Ibrāhīm.", "glosses": [
+          { "w": 2, "fr": "répéterez", "tags": "v present 2 m sg acc" },
+          { "w": 6, "fr": "car… ne… pas", "tags": "part" },
+          { "w": 7, "fr": "l'a compris", "tags": "v present 3 m sg jus", "note": "{ar|يَفْهَمْ} + {ar|هُ}" },
+          { "w": 8, "fr": "personne", "tags": "n m nom", "note": "« quelqu'un » ; avec la négation, « personne »" },
+          { "w": 9, "fr": "sauf", "tags": "part" },
+          { "w": 10, "fr": "Ibrāhīm", "tags": "npr nom", "note": "après une négation, le mot exclu peut prendre le cas du nom dont il est exclu ({ar|أَحَدٌ}, au nominatif)" }
+        ] },
+        { "speaker": "M", "ar": "إِذَنْ نُعِيدَ قِرَاءَةَ الْأَمْثِلَةِ الْوَارِدَةِ فِي الدَّرْسِ. اِقْرَأِ الْآيَاتِ يَا زُهَيْرُ.", "fr": "Dans ce cas, nous relirons les exemples qui se trouvent dans la leçon. Lis les versets, Zuhayr.", "glosses": [
+          { "w": 0, "fr": "alors", "tags": "part" },
+          { "w": 1, "fr": "nous relirons", "tags": "v present 1 pl acc", "note": "à l'accusatif après {ar|إِذَنْ} ; « nous refaisons (la lecture) »" },
+          { "w": 2, "fr": "la lecture (de)", "tags": "nact f acc" },
+          { "w": 3, "fr": "les exemples", "tags": "n m pl gen" },
+          { "w": 4, "fr": "qui se trouvent", "tags": "pa f gen" }
+        ] },
+        { "speaker": "Z", "ar": "وَإِذْ قُلْنَا لِلْمَلَائِكَةِ اسْجُدُوا لِآدَمَ فَسَجَدُوا إِلَّا إِبْلِيسَ أَبَى وَاسْتَكْبَرَ وَكَانَ مِنَ الْكَافِرِينَ.", "fr": "« Et quand Nous avons dit aux anges : Prosternez-vous devant Adam, ils se sont prosternés, sauf Iblīs : il a refusé, s'est enorgueilli et fut parmi les incrédules. » (Coran 2:34)", "glosses": [
+          { "w": 0, "fr": "et quand", "tags": "adv" },
+          { "w": 1, "fr": "Nous avons dit", "tags": "v passe 1 pl" },
+          { "w": 2, "fr": "aux anges", "tags": "n m pl gen" },
+          { "w": 3, "fr": "prosternez-vous", "tags": "v imp 2 m pl", "note": "l'alif ne se prononce pas ici" },
+          { "w": 4, "fr": "devant Adam", "tags": "npr gen", "note": "au génitif avec une fatha : il ne prend pas de kasra" },
+          { "w": 6, "fr": "sauf", "tags": "part" },
+          { "w": 7, "fr": "Iblīs", "tags": "npr acc", "note": "le mot exclu, à l'accusatif ; sans tanwin" },
+          { "w": 8, "fr": "il a refusé", "tags": "v passe 3 m sg" },
+          { "w": 9, "fr": "et s'est enorgueilli", "tags": "v passe 3 m sg", "note": "mesure {ar|اِسْتَفْعَلَ}" },
+          { "w": 12, "fr": "les incrédules", "tags": "pa m pl gen" }
+        ] },
+        { "speaker": "Z", "ar": "فَشَرِبُوا مِنْهُ إِلَّا قَلِيلًا مِنْهُمْ.", "fr": "« Ils en ont bu, sauf un petit nombre d'entre eux. » (Coran 2:249)", "glosses": [
+          { "w": 1, "fr": "en", "tags": "prep", "note": "{ar|مِنْ} + {ar|هُ}" },
+          { "w": 2, "fr": "sauf", "tags": "part" },
+          { "w": 3, "fr": "un petit nombre", "tags": "adj m acc", "note": "le mot exclu, à l'accusatif (phrase affirmative et complète)" }
+        ] },
+        { "speaker": "Z", "ar": "مَا فَعَلُوهُ إِلَّا قَلِيلٌ مِنْهُمْ.", "fr": "« Seul un petit nombre d'entre eux l'ont fait. » (Coran 4:66)", "glosses": [
+          { "w": 1, "fr": "l'ont fait", "tags": "v passe 3 m pl", "note": "{ar|فَعَلُوا} + {ar|هُ} : devant le pronom, l'alif après le {ar|و} tombe" },
+          { "w": 2, "fr": "sauf", "tags": "part" },
+          { "w": 3, "fr": "un petit nombre", "tags": "adj m nom", "note": "après une négation, le mot exclu peut prendre le cas du nom dont il est exclu (le sujet {ar|◌ُوا})" }
+        ] },
+        { "speaker": "Z", "ar": "فَهَلْ يُهْلَكُ إِلَّا الْقَوْمُ الْفَاسِقُونَ.", "fr": "« Qui donc sera anéanti, sinon les gens pervers ? » (Coran 46:35)", "glosses": [
+          { "w": 0, "fr": "donc… ?", "tags": "interr", "note": "{ar|فَ} + {ar|هَلْ}" },
+          { "w": 1, "fr": "sera anéanti", "tags": "v present passif 3 m sg nom" },
+          { "w": 2, "fr": "sinon", "tags": "part", "note": "{ar|هَلْ} + {ar|إِلَّا} : l'exception vidée ; le mot exclu prend le cas de sa fonction" },
+          { "w": 3, "fr": "les gens", "tags": "n m nom", "note": "substitut du sujet de {ar|يُهْلَكُ} : au nominatif" },
+          { "w": 4, "fr": "pervers", "tags": "pa m pl nom" }
+        ] },
         { "speaker": "M", "ar": "اِقْرَأِ الْحَدِيثَ يَا عَلِيُّ.", "fr": "Lis le hadith, ʿAlī." },
-        {
-          "speaker": "L",
-          "ar": "عَنْ عَمْرِو بْنِ الْحَارِثِ قَالَ: مَا تَرَكَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ دِينَارًا وَلَا دِرْهَمًا وَلَا عَبْدًا وَلَا أَمَةً إِلَّا بَغْلَتَهُ الْبَيْضَاءَ الَّتِي كَانَ يَرْكَبُهَا، وَسِلَاحَهُ، وَأَرْضًا جَعَلَهَا لِابْنِ السَّبِيلِ صَدَقَةً. رَوَاهُ الْبُخَارِيُّ.",
-          "fr": "D'après ʿAmr ibn al-Ḥārith : « Le Messager d'Allah (que la prière et la paix d'Allah soient sur lui) n'a laissé ni dinar, ni dirham, ni esclave homme, ni esclave femme, sauf sa mule blanche qu'il montait, ses armes et une terre qu'il a consacrée en aumône au voyageur. » (rapporté par al-Bukhārī)"
-        },
+        { "speaker": "L", "ar": "عَنْ عَمْرِو بْنِ الْحَارِثِ قَالَ: مَا تَرَكَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ دِينَارًا وَلَا دِرْهَمًا وَلَا عَبْدًا وَلَا أَمَةً إِلَّا بَغْلَتَهُ الْبَيْضَاءَ الَّتِي كَانَ يَرْكَبُهَا، وَسِلَاحَهُ، وَأَرْضًا جَعَلَهَا لِابْنِ السَّبِيلِ صَدَقَةً. رَوَاهُ الْبُخَارِيُّ.", "fr": "D'après ʿAmr ibn al-Ḥārith : « Le Messager d'Allah (que la prière et la paix d'Allah soient sur lui) n'a laissé ni dinar, ni dirham, ni esclave homme, ni esclave femme, sauf sa mule blanche qu'il montait, ses armes et une terre qu'il a consacrée en aumône au voyageur. » (rapporté par al-Bukhārī)", "glosses": [
+          { "w": 1, "fr": "ʿAmr", "tags": "npr gen", "note": "le {ar|و} final ne se prononce pas" },
+          { "w": 3, "fr": "al-Ḥārith", "tags": "npr gen" },
+          { "w": 13, "fr": "un dinar", "tags": "n m acc" },
+          { "w": 15, "fr": "un dirham", "tags": "n m acc" },
+          { "w": 17, "fr": "un esclave", "tags": "n m acc" },
+          { "w": 19, "fr": "une esclave", "tags": "n f acc" },
+          { "w": 20, "fr": "sauf", "tags": "part" },
+          { "w": 21, "fr": "sa mule", "tags": "n f acc", "note": "le mot exclu : ici à l'accusatif" },
+          { "w": 22, "fr": "blanche", "tags": "adj f acc" },
+          { "w": 25, "fr": "il montait", "tags": "v present 3 m sg nom", "note": "{ar|كَانَ يَرْكَبُهَا} « qu'il montait »" },
+          { "w": 26, "fr": "et ses armes", "tags": "n m acc" },
+          { "w": 27, "fr": "et une terre", "tags": "n f acc" },
+          { "w": 28, "fr": "qu'il a consacrée", "tags": "v passe 3 m sg", "note": "{ar|جَعَلَ} + {ar|هَا}" },
+          { "w": 29, "fr": "au fils (de)", "tags": "n m gen", "note": "{ar|ابْنُ السَّبِيلِ} « le voyageur » (mot à mot : le fils du chemin)" },
+          { "w": 31, "fr": "en aumône", "tags": "n f acc" },
+          { "w": 32, "fr": "l'a rapporté", "tags": "v passe 3 m sg" }
+        ] },
         { "speaker": "M", "ar": "اِقْرَأِ الْبَيْتَ يَا إِبْرَاهِيمُ.", "fr": "Lis le vers, Ibrāhīm." },
-        {
-          "speaker": "I",
-          "ar": "أَلَا كُلُّ شَيْءٍ مَا خَلَا اللَّهَ بَاطِلُ وَكُلُّ نَعِيمٍ لَا مَحَالَةَ زَائِلُ.",
-          "fr": "Tout, hormis Allah, est vain ; et tout bonheur est forcément éphémère."
-        }
+        { "speaker": "I", "ar": "أَلَا كُلُّ شَيْءٍ مَا خَلَا اللَّهَ بَاطِلُ وَكُلُّ نَعِيمٍ لَا مَحَالَةَ زَائِلُ.", "fr": "Tout, hormis Allah, est vain ; et tout bonheur est forcément éphémère.", "glosses": [
+          { "w": 0, "fr": "certes", "tags": "part", "note": "il attire l'attention" },
+          { "w": 3, "fr": "(sauf)", "tags": "part", "note": "{ar|مَا خَلَا} « sauf »" },
+          { "w": 4, "fr": "sauf", "tags": "v passe 3 m sg", "note": "après {ar|مَا}, {ar|خَلَا} est un verbe : le mot exclu est son complément, à l'accusatif" },
+          { "w": 6, "fr": "vain", "tags": "adj m nom", "note": "ici sans tanwin, à la fin du demi-vers (la rime)" },
+          { "w": 8, "fr": "bonheur", "tags": "n m gen" },
+          { "w": 10, "fr": "échappatoire", "tags": "n f", "note": "{ar|لَا مَحَالَةَ} « forcément »" },
+          { "w": 11, "fr": "éphémère", "tags": "pa m nom", "note": "ici sans tanwin, à la fin du vers (la rime)" }
+        ] }
       ]
     },
     {

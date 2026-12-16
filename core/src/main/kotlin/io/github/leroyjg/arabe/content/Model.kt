@@ -507,8 +507,28 @@ data class MemoryScreen(
 @Serializable
 data class Speaker(val name: String, val voice: String)
 
+/**
+ * Une réplique. [fr] est sa traduction entière (affichée au tome 1 seulement, case « Traduction ») ; [glosses] sont
+ * ses mots cliquables (docs/dialogues.md § 5).
+ */
 @Serializable
-data class DialogueLine(val speaker: String, val ar: String, val fr: String)
+data class DialogueLine(
+    val speaker: String,
+    val ar: String,
+    val fr: String,
+    val glosses: List<Gloss> = emptyList(),
+) {
+    /** Les mots de la réplique, tels qu'affichés (coupés aux espaces, ponctuation comprise). */
+    val words: List<String> get() = ar.split(' ')
+}
+
+/**
+ * Un mot cliquable d'une réplique : le mot n° [w] (à partir de 0) de [DialogueLine.words]. [fr] est son sens dans la
+ * phrase ; [tags] son analyse en codes (`GlossTag`, par exemple `n m acc` ou `v passe 1 sg`) ; [note] une précision
+ * facultative (forme de base, pluriel…).
+ */
+@Serializable
+data class Gloss(val w: Int, val fr: String, val tags: String, val note: String? = null)
 
 @Serializable
 @SerialName("dialogue")
@@ -518,6 +538,11 @@ data class DialogueScreen(
     val intro: String? = null,
     val speakers: Map<String, Speaker>,
     val lines: List<DialogueLine>,
+    /**
+     * Faux : pas de case « Traduction » (à partir du tome 2, une fois les mots cliquables écrits : on comprend par
+     * les mots, pas par la traduction entière ; décision de l'utilisateur du 15 décembre, docs/dialogues.md).
+     */
+    val translation: Boolean = true,
 ) : Screen
 
 /** Le genre d'un document sonore : il donne l'emoji et le libellé de l'écran d'écoute. */

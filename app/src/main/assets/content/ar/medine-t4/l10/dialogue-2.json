@@ -8,37 +8,50 @@
       "id": "medine-t4.l10.dialogue-2#1",
       "type": "dialogue",
       "title": "Le nouvel étudiant",
+      "translation": false,
       "intro": "Le professeur voit un étudiant qu'il ne connaît pas et lui demande son nom. L'étudiant se présente et demande de l'aide. Le professeur lui demande qui lui a appris l'arabe.",
-      "speakers": { "M": { "name": "Le professeur", "voice": "m1" }, "N": { "name": "ʿUkāsha", "voice": "m2" } },
+      "speakers": { "M": { "name": "Le professeur", "voice": "m1" }, "N": { "name": "ʿUkāsha", "voice": "m11" } },
       "lines": [
         { "speaker": "M", "ar": "مَا اسْمُكَ يَا أَخِي؟", "fr": "Comment t'appelles-tu, mon frère ?" },
-        {
-          "speaker": "N",
-          "ar": "أَإِيَّايَ تَسْأَلُ يَا أُسْتَاذُ؟",
-          "fr": "C'est moi que tu interroges, professeur ?"
-        },
-        { "speaker": "M", "ar": "نَعَمْ، إِيَّاكَ أَسْأَلُ.", "fr": "Oui, c'est toi que j'interroge." },
-        {
-          "speaker": "N",
-          "ar": "اِسْمِي عُكَاشَةُ. اِلْتَحَقْتُ بِالْمَعْهَدِ الْيَوْمَ. وَالْتَحَقَ مَعِي ثَلَاثَةُ طُلَّابٍ مِنْ بَلَدِي. هُمْ فِي فَصْلٍ آخَرَ. يَا أُسْتَاذُ، أَرْجُو أَنْ تُسَاعِدَنِي فَقَدْ فَاتَتْنِي دُرُوسٌ كَثِيرَةٌ.",
-          "fr": "Je m'appelle ʿUkāsha. Je me suis inscrit à l'institut aujourd'hui. Trois étudiants de mon pays se sont inscrits avec moi ; ils sont dans une autre classe. Professeur, j'espère que tu m'aideras, car j'ai manqué beaucoup de cours."
-        },
-        {
-          "speaker": "M",
-          "ar": "سَأُسَاعِدُكَ وَإِيَّاهُمْ إِنْ شَاءَ اللَّهُ.",
-          "fr": "Je t'aiderai, toi et eux, si Allah le veut."
-        },
-        {
-          "speaker": "N",
-          "ar": "لَنْ نَنْسَى مُسَاعَدَتَكَ إِيَّانَا أَبَدًا إِنْ شَاءَ اللَّهُ.",
-          "fr": "Nous n'oublierons jamais ton aide envers nous, si Allah le veut."
-        },
-        {
-          "speaker": "M",
-          "ar": "أَرَاكَ تُجِيدُ اللُّغَةَ الْعَرَبِيَّةَ. مَنْ عَلَّمَكَ إِيَّاهَا؟",
-          "fr": "Je vois que tu maîtrises bien la langue arabe. Qui te l'a enseignée ?"
-        },
-        { "speaker": "N", "ar": "عَلَّمَنِي إِيَّاهَا أَبِي.", "fr": "C'est mon père qui me l'a enseignée." }
+        { "speaker": "N", "ar": "أَإِيَّايَ تَسْأَلُ يَا أُسْتَاذُ؟", "fr": "C'est moi que tu interroges, professeur ?", "glosses": [
+          { "w": 0, "fr": "est-ce moi (que)", "tags": "pron 1 sg", "note": "{ar|أَ} (la question) + {ar|إِيَّايَ} : le complément, placé avant le verbe, reste isolé" },
+          { "w": 1, "fr": "tu interroges", "tags": "v present 2 m sg nom" }
+        ] },
+        { "speaker": "M", "ar": "نَعَمْ، إِيَّاكَ أَسْأَلُ.", "fr": "Oui, c'est toi que j'interroge.", "glosses": [
+          { "w": 1, "fr": "toi", "tags": "pron 2 m sg", "note": "le complément, placé avant le verbe, reste isolé" },
+          { "w": 2, "fr": "j'interroge", "tags": "v present 1 sg nom" }
+        ] },
+        { "speaker": "N", "ar": "اِسْمِي عُكَاشَةُ. اِلْتَحَقْتُ بِالْمَعْهَدِ الْيَوْمَ. وَالْتَحَقَ مَعِي ثَلَاثَةُ طُلَّابٍ مِنْ بَلَدِي. هُمْ فِي فَصْلٍ آخَرَ. يَا أُسْتَاذُ، أَرْجُو أَنْ تُسَاعِدَنِي فَقَدْ فَاتَتْنِي دُرُوسٌ كَثِيرَةٌ.", "fr": "Je m'appelle ʿUkāsha. Je me suis inscrit à l'institut aujourd'hui. Trois étudiants de mon pays se sont inscrits avec moi ; ils sont dans une autre classe. Professeur, j'espère que tu m'aideras, car j'ai manqué beaucoup de cours.", "glosses": [
+          { "w": 1, "fr": "ʿUkāsha", "tags": "npr nom" },
+          { "w": 2, "fr": "je me suis inscrit", "tags": "v passe 1 sg", "note": "mesure {ar|اِفْتَعَلَ}" },
+          { "w": 5, "fr": "et se sont inscrits", "tags": "v passe 3 m sg", "note": "le sujet vient après : le verbe reste au singulier" },
+          { "w": 7, "fr": "trois", "tags": "n nom", "note": "avec {ar|ة} : {ar|طَالِبٌ} est masculin" },
+          { "w": 8, "fr": "étudiants", "tags": "n m pl gen" },
+          { "w": 10, "fr": "mon pays", "tags": "n m" },
+          { "w": 19, "fr": "m'aideras", "tags": "v present 2 m sg acc", "note": "{ar|تُسَاعِدَ} + {ar|نِي}" },
+          { "w": 20, "fr": "car", "tags": "part", "note": "{ar|فَ} + {ar|قَدْ}" },
+          { "w": 21, "fr": "j'ai manqué", "tags": "v passe 3 f sg", "note": "« m'ont échappé » : {ar|فَاتَتْ} + {ar|نِي} ; féminin devant un pluriel brisé ({ar|فَاتَنِي} se dit aussi)" }
+        ] },
+        { "speaker": "M", "ar": "سَأُسَاعِدُكَ وَإِيَّاهُمْ إِنْ شَاءَ اللَّهُ.", "fr": "Je t'aiderai, toi et eux, si Allah le veut.", "glosses": [
+          { "w": 0, "fr": "je t'aiderai", "tags": "v present 1 sg nom" },
+          { "w": 1, "fr": "et eux", "tags": "pron 3 m pl", "note": "coordonné au pronom {ar|كَ} : il reste isolé" }
+        ] },
+        { "speaker": "N", "ar": "لَنْ نَنْسَى مُسَاعَدَتَكَ إِيَّانَا أَبَدًا إِنْ شَاءَ اللَّهُ.", "fr": "Nous n'oublierons jamais ton aide envers nous, si Allah le veut.", "glosses": [
+          { "w": 1, "fr": "nous oublierons", "tags": "v present 1 pl acc", "note": "sa fin ({ar|ى}) ne montre pas l'accusatif" },
+          { "w": 2, "fr": "ton aide", "tags": "nact f acc" },
+          { "w": 3, "fr": "envers nous", "tags": "pron 1 pl", "note": "le nom d'action est déjà annexé à {ar|كَ} : son complément reste isolé" },
+          { "w": 4, "fr": "jamais", "tags": "adv acc" }
+        ] },
+        { "speaker": "M", "ar": "أَرَاكَ تُجِيدُ اللُّغَةَ الْعَرَبِيَّةَ. مَنْ عَلَّمَكَ إِيَّاهَا؟", "fr": "Je vois que tu maîtrises bien la langue arabe. Qui te l'a enseignée ?", "glosses": [
+          { "w": 0, "fr": "je vois que tu", "tags": "v present 1 sg nom", "note": "{ar|أَرَى} + {ar|كَ} ; {ar|رَأَى} « penser » : deux compléments ({ar|كَ} et la phrase {ar|تُجِيدُ اللُّغَةَ})" },
+          { "w": 1, "fr": "maîtrises", "tags": "v present 2 m sg nom", "note": "présent de {ar|أَجَادَ}" },
+          { "w": 5, "fr": "t'a enseigné", "tags": "v passe 3 m sg", "note": "{ar|عَلَّمَ} + {ar|كَ}" },
+          { "w": 6, "fr": "la", "tags": "pron 3 f sg", "note": "second complément, isolé (on peut aussi dire {ar|عَلَّمَكَهَا})" }
+        ] },
+        { "speaker": "N", "ar": "عَلَّمَنِي إِيَّاهَا أَبِي.", "fr": "C'est mon père qui me l'a enseignée.", "glosses": [
+          { "w": 0, "fr": "m'a enseigné", "tags": "v passe 3 m sg", "note": "{ar|عَلَّمَ} + {ar|نِي}" },
+          { "w": 1, "fr": "la", "tags": "pron 3 f sg", "note": "second complément, isolé (on peut aussi dire {ar|عَلَّمَنِيهَا})" }
+        ] }
       ]
     },
     {

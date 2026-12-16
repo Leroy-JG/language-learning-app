@@ -20,7 +20,7 @@ Ce document fixe le cahier des charges, la liste des écoutes et la façon de le
 - **Formats variés et actuels** : message vocal, appel, conversation, podcast, radio, annonce, visite guidée.
 - **Zéro erreur** : arabe, traduction, questions, code et intégration ; relecture indépendante comme pour une
   leçon (règle n° 1 de `CLAUDE.md`).
-- **Voix** : enregistrées avec Azure (11 décembre, offre gratuite F0) ; un audio manquant est lu par la voix
+- **Voix** : enregistrées avec Google Chirp 3 HD (16 décembre ; Azure du 11 au 16 décembre) ; un audio manquant est lu par la voix
   du téléphone, comme pour les dialogues.
 
 ## 2. Les dix écoutes
@@ -102,38 +102,35 @@ l'écoute de la même activité, placée avant. Les questions ratées reviennent
    avec la préposition, etc.).
 5. Relecture indépendante (agents `relecteur-arabe`), puis `./gradlew -p core test validateContent`.
 
-## 5. Les voix (Azure)
+## 5. Les voix (Google Chirp 3 HD)
 
-Les lignes des écoutes entrent dans `Audio.needs` (comme celles des dialogues) : elles seront enregistrées avec
-le reste. Voix prévues : `m1`, `m2`, `m3`, `f1`, `f2` (`course.json`). Les deux voix `m3` et `f2` ont été
-ajoutées pour les écoutes à plusieurs personnes (`ar-QA-MoazNeural` et `ar-AE-FatimaNeural`, gardées après
-écoute d'essais). Dans une écoute, chaque personnage a sa propre voix.
+Depuis le 16 décembre, tous les audios (mots des éléments, lignes et mots nouveaux des écoutes, phrases des dictées
+sans élément, répliques des dialogues) sont enregistrés avec les 30 voix arabes « Chirp 3 HD » de Google Cloud
+Text-to-Speech (`ar-XA`, « arabe générique » : pas l'accent d'un pays), validées une à une à l'écoute par
+l'utilisateur : 16 voix d'hommes `m1` à `m16` et 14 voix de femmes `f1` à `f14` (`course.json`, fournisseur
+`google`). Elles prononcent la voyelle finale même en fin de phrase et la liaison (« raḥmatu llāhi »). Les voix
+d'Azure (11 au 16 décembre) sont abandonnées : plusieurs avaient l'accent de leur pays (un « g » pour ج), et
+presque toutes lisaient `هٰذَا` « hidha ». Dans une écoute ou un dialogue, chaque personnage a sa propre voix
+(`docs/dialogues.md`).
 
-Outil : `tools/generate_audio.py` (Azure Speech, voix de `course.json`, fournisseur `azure`). Il génère la liste
-`Audio.recorded` (option A : le mot de chaque élément, plus les lignes et les mots nouveaux des écoutes, 3 350
-audios, environ 63 000 caractères ; puis, le 11 décembre aussi, la phrase des 617 dictées sans élément, 598 audios
-de plus, environ 19 000 caractères ; 3 948 audios en tout, dans l'offre gratuite d'Azure) d'après `./gradlew -p core audioManifest`,
-puis `--verifier` contrôle chaque MP3 (lisible, durée plausible) et `--nettoyer` retire ceux qui ne servent plus.
-Un audio manquant n'est qu'un avertissement de la validation : la voix du téléphone le remplace.
+Outil : `tools/generate_audio.py`. Il génère la liste `Audio.recorded` d'après `./gradlew -p core audioManifest`
+(10 846 audios, environ 244 000 caractères au 16 décembre), puis `--verifier` contrôle chaque fichier (lisible,
+durée plausible) et `--nettoyer` retire ceux qui ne servent plus. Un audio manquant n'est qu'un avertissement de la
+validation : la voix du téléphone le remplace. Fabrication : Google rend un son brut (WAV 24 kHz, vitesse 0,9),
+`ffmpeg` coupe le silence du début et de la fin et le compresse une seule fois en Opus (WebM, 24 kbit/s, mono).
 
-Fabrication : Azure rend un son brut (WAV 24 kHz), `ffmpeg` coupe le silence du début et de la fin (Azure allonge
-les mots courts à près de 2 s) puis le compresse une seule fois en MP3 (48 kbit/s, mono) ; les 3 948 audios
-pèsent environ 48 Mo. Contrôle par reconnaissance vocale (`--reconnaitre rapport.tsv`, puis `--seulement
-rapport.tsv` pour réécouter les écarts avec plus de silence autour) : le texte reconnu est comparé lettre par
-lettre au texte attendu. Résultat du 11 décembre : les 118 lignes des écoutes reconnues à 92 % au moins, les
-phrases de trois mots et plus toutes justes ; les écarts restants sont des mots isolés d'une ou deux syllabes,
-que la reconnaissance confond (`لَحْمٌ` entendu `لحن`) ou écrit avec le tanwin (`حَيٌّ` entendu `حيون`), et
-qui sont bien prononcés. Coût : 0 € (offre gratuite F0 : 500 000 caractères et 5 h de reconnaissance par mois ;
-la génération en prend environ 63 000). **Ne jamais passer la ressource en paiement à l'utilisation.**
+Coût : le million de caractères gratuit par mois des voix Chirp 3 HD (puis 30 $ le million). L'outil compte chaque
+caractère envoyé, par mois, dans `tools/google-caracteres.json` (versionné) et **refuse de dépasser 900 000
+caractères par mois**. Le compte Google Cloud de l'utilisateur (projet `loura-voix`) a une alerte de budget à 1 €.
 
-Procédure après un ajout de contenu : la session doit être sur l'environnement « language-learning-app » (la
-clé d'Azure y est enregistrée comme secret réseau, jamais dans le dépôt), puis
-`./gradlew -p core audioManifest`, `AZURE_SPEECH_KEY=proxy-injected python3 tools/generate_audio.py --region
-francecentral` (ne génère que les audios manquants), `--verifier`, `--nettoyer`, et committer les MP3.
+Procédure après un ajout de contenu : la session doit être sur l'environnement « language-learning-app » (la clé
+Google y est enregistrée comme secret réseau pour `texttospeech.googleapis.com`, en-tête `X-Goog-Api-Key`, jamais
+dans le dépôt), puis `./gradlew -p core audioManifest`, `python3 tools/generate_audio.py` (ne génère que les audios
+manquants), `--verifier`, `--nettoyer`, et committer les audios et `tools/google-caracteres.json`.
 
 ## 6. État (décembre)
 
 Les dix écoutes sont écrites (103 à 125 mots, 7 questions chacune, 0 ou 1 mot nouveau, quelques formes admises),
 relues par des relecteurs indépendants, et passent `validateContent` et `controle_lexique_ecoutes.py --strict`.
 Les captures d'écran de la CI (`CapturesTest`) montrent le lecteur, une question et la transcription. Les voix
-sont enregistrées (Azure, § 5). Reste : l'essai sur téléphone par l'utilisateur.
+sont enregistrées (Google, § 5). Reste : l'essai sur téléphone par l'utilisateur.

@@ -8,39 +8,71 @@
       "id": "medine-t4.l11.dialogue-1#1",
       "type": "dialogue",
       "title": "Le retour du professeur",
+      "translation": false,
       "intro": "Le professeur revient d'un voyage. Ḥāmid le salue. Le professeur demande à Ḥamza de fermer la porte et de baisser le ventilateur, puis il parle des deux lectures qu'il a faites de la leçon.",
       "speakers": {
         "M": { "name": "Le professeur", "voice": "m1" },
         "H": { "name": "Ḥāmid", "voice": "m2" },
-        "Z": { "name": "Ḥamza", "voice": "m2" }
+        "Z": { "name": "Ḥamza", "voice": "m11" }
       },
       "lines": [
-        {
-          "speaker": "H",
-          "ar": "قُدُومًا مُبَارَكًا يَا أُسْتَاذُ. مَتَى قَدِمْتَ مِنَ السَّفَرِ؟",
-          "fr": "Que ton retour soit béni, professeur ! Quand es-tu rentré de voyage ?"
-        },
-        {
-          "speaker": "M",
-          "ar": "بَارَكَ اللَّهُ فِيكَ. قَدِمْتُ الْبَارِحَةَ. يَا حَمْزَةُ، أَغْلِقِ الْبَابَ إِغْلَاقًا وَخَفِّفْ سُرْعَةَ الْمِرْوَحَةِ.",
-          "fr": "Qu'Allah te bénisse. Je suis arrivé hier. Ḥamza, ferme bien la porte et baisse la vitesse du ventilateur."
-        },
-        { "speaker": "Z", "ar": "أَتَكْفِي هٰذِهِ السُّرْعَةُ؟", "fr": "Cette vitesse suffit-elle ?" },
-        {
-          "speaker": "M",
-          "ar": "لَا، لَقَدْ خَفَّفْتَهَا كُلَّ التَّخْفِيفِ. أَرَدْتُ أَنْ تُخَفِّفَهَا بَعْضَ التَّخْفِيفِ. زِدْهَا زِيَادَةً طَفِيفَةً.",
-          "fr": "Non, tu l'as baissée à fond. Je voulais que tu la baisses un peu. Augmente-la très légèrement."
-        },
-        {
-          "speaker": "M",
-          "ar": "لَقَدْ قَرَأْتُ الدَّرْسَ الْجَدِيدَ قِرَاءَتَيْنِ يَوْمَ الْأَرْبِعَاءِ. اِهْتَمَمْتُ فِي الْقِرَاءَةِ الْأُولَى بِالْإِعْرَابِ، وَفِي أَثْنَاءِ الْقِرَاءَةِ الثَّانِيَةِ شَرَحْتُ لَكُمُ الْمُفْرَدَاتِ الْجَدِيدَةَ شَرْحًا وَجِيزًا.",
-          "fr": "J'ai lu la nouvelle leçon deux fois, mercredi. Dans la première lecture, je me suis intéressé à l'analyse grammaticale ; au cours de la seconde, je vous ai expliqué brièvement les mots nouveaux."
-        },
-        {
-          "speaker": "M",
-          "ar": "وَقَبْلَ أَنْ أَشْرَحَ لَكُمُ الدَّرْسَ شَرْحًا مُفَصَّلًا أُرِيدُ أَنْ أَسْمَعَ مِنْكُمُ الْآيَاتِ الْوَارِدَةَ فِي هٰذَا الدَّرْسِ، فَهَاتُوهَا.",
-          "fr": "Avant de vous expliquer la leçon en détail, je veux vous entendre réciter les versets qui figurent dans cette leçon : donnez-les-moi."
-        }
+        { "speaker": "H", "ar": "قُدُومًا مُبَارَكًا يَا أُسْتَاذُ. مَتَى قَدِمْتَ مِنَ السَّفَرِ؟", "fr": "Que ton retour soit béni, professeur ! Quand es-tu rentré de voyage ?", "glosses": [
+          { "w": 0, "fr": "(que ton) retour", "tags": "nact m acc", "note": "complément absolu d'un verbe disparu : {ar|قُدُومًا مُبَارَكًا} « que ton retour soit béni »" },
+          { "w": 1, "fr": "béni", "tags": "pp m acc" },
+          { "w": 5, "fr": "es-tu rentré", "tags": "v passe 2 m sg" }
+        ] },
+        { "speaker": "M", "ar": "بَارَكَ اللَّهُ فِيكَ. قَدِمْتُ الْبَارِحَةَ. يَا حَمْزَةُ، أَغْلِقِ الْبَابَ إِغْلَاقًا وَخَفِّفْ سُرْعَةَ الْمِرْوَحَةِ.", "fr": "Qu'Allah te bénisse. Je suis arrivé hier. Ḥamza, ferme bien la porte et baisse la vitesse du ventilateur.", "glosses": [
+          { "w": 0, "fr": "qu'Il bénisse", "tags": "v passe 3 m sg", "note": "{ar|بَارَكَ اللَّهُ فِيكَ} « qu'Allah te bénisse » : ici, un passé qui exprime une prière" },
+          { "w": 2, "fr": "en toi", "tags": "prep" },
+          { "w": 6, "fr": "Ḥamza", "tags": "npr inv" },
+          { "w": 7, "fr": "ferme", "tags": "v imp 2 m sg", "note": "le sukūn devient une kasra pour se lier au mot suivant" },
+          { "w": 9, "fr": "bien", "tags": "nact m acc", "note": "complément absolu : il renforce le verbe ({ar|أَغْلِقْ})" },
+          { "w": 10, "fr": "et baisse", "tags": "v imp 2 m sg", "note": "mesure {ar|فَعَّلَ}" },
+          { "w": 11, "fr": "la vitesse (de)", "tags": "n f acc" },
+          { "w": 12, "fr": "le ventilateur", "tags": "n f gen" }
+        ] },
+        { "speaker": "Z", "ar": "أَتَكْفِي هٰذِهِ السُّرْعَةُ؟", "fr": "Cette vitesse suffit-elle ?", "glosses": [
+          { "w": 0, "fr": "suffit-elle", "tags": "v present 3 f sg nom", "note": "{ar|أَ} (la question) + {ar|تَكْفِي}" }
+        ] },
+        { "speaker": "M", "ar": "لَا، لَقَدْ خَفَّفْتَهَا كُلَّ التَّخْفِيفِ. أَرَدْتُ أَنْ تُخَفِّفَهَا بَعْضَ التَّخْفِيفِ. زِدْهَا زِيَادَةً طَفِيفَةً.", "fr": "Non, tu l'as baissée à fond. Je voulais que tu la baisses un peu. Augmente-la très légèrement.", "glosses": [
+          { "w": 1, "fr": "vraiment", "tags": "part", "note": "{ar|لَ} + {ar|قَدْ}" },
+          { "w": 2, "fr": "tu l'as baissée", "tags": "v passe 2 m sg", "note": "{ar|خَفَّفْتَ} + {ar|هَا}" },
+          { "w": 3, "fr": "à fond", "tags": "n acc", "note": "{ar|كُلَّ التَّخْفِيفِ} « complètement » : il prend la place du complément absolu" },
+          { "w": 4, "fr": "la baisse", "tags": "nact m gen" },
+          { "w": 5, "fr": "je voulais", "tags": "v passe 1 sg" },
+          { "w": 7, "fr": "que tu la baisses", "tags": "v present 2 m sg acc" },
+          { "w": 8, "fr": "un peu", "tags": "n acc", "note": "{ar|بَعْضَ التَّخْفِيفِ} : il prend la place du complément absolu" },
+          { "w": 9, "fr": "la baisse", "tags": "nact m gen" },
+          { "w": 10, "fr": "augmente-la", "tags": "v imp 2 m sg", "note": "impératif de {ar|زَادَ} (le {ar|ي} tombe) + {ar|هَا}" },
+          { "w": 11, "fr": "(une augmentation)", "tags": "nact f acc", "note": "complément absolu" },
+          { "w": 12, "fr": "très légère", "tags": "adj f acc", "note": "avec lui, le complément absolu dit de quelle sorte est l'action" }
+        ] },
+        { "speaker": "M", "ar": "لَقَدْ قَرَأْتُ الدَّرْسَ الْجَدِيدَ قِرَاءَتَيْنِ يَوْمَ الْأَرْبِعَاءِ. اِهْتَمَمْتُ فِي الْقِرَاءَةِ الْأُولَى بِالْإِعْرَابِ، وَفِي أَثْنَاءِ الْقِرَاءَةِ الثَّانِيَةِ شَرَحْتُ لَكُمُ الْمُفْرَدَاتِ الْجَدِيدَةَ شَرْحًا وَجِيزًا.", "fr": "J'ai lu la nouvelle leçon deux fois, mercredi. Dans la première lecture, je me suis intéressé à l'analyse grammaticale ; au cours de la seconde, je vous ai expliqué brièvement les mots nouveaux.", "glosses": [
+          { "w": 1, "fr": "j'ai lu", "tags": "v passe 1 sg" },
+          { "w": 4, "fr": "deux fois", "tags": "nact f du acc", "note": "complément absolu : il dit combien de fois" },
+          { "w": 5, "fr": "le jour (de)", "tags": "n m acc" },
+          { "w": 6, "fr": "mercredi", "tags": "n m gen" },
+          { "w": 7, "fr": "je me suis intéressé", "tags": "v passe 1 sg", "note": "mesure {ar|اِفْتَعَلَ} d'un verbe doublé : devant {ar|تُ}, les deux {ar|م} se séparent" },
+          { "w": 9, "fr": "la lecture", "tags": "nact f gen" },
+          { "w": 10, "fr": "première", "tags": "adj f gen" },
+          { "w": 11, "fr": "à l'analyse grammaticale", "tags": "n m gen", "note": "{ar|بِ} + {ar|الْإِعْرَابِ}" },
+          { "w": 13, "fr": "pendant", "tags": "n m pl gen", "note": "{ar|فِي أَثْنَاءِ} « pendant »" },
+          { "w": 17, "fr": "à vous", "tags": "prep", "note": "le {ar|مْ} prend une damma pour se lier au mot suivant" },
+          { "w": 18, "fr": "les mots", "tags": "n f pl acc", "note": "« le vocabulaire » ; pluriel en {ar|◌َاتٌ} : la kasra marque l'accusatif" },
+          { "w": 19, "fr": "nouveaux", "tags": "adj f acc" },
+          { "w": 20, "fr": "une explication", "tags": "nact m acc", "note": "complément absolu" },
+          { "w": 21, "fr": "brève", "tags": "adj m acc", "note": "il dit de quelle sorte est l'explication" }
+        ] },
+        { "speaker": "M", "ar": "وَقَبْلَ أَنْ أَشْرَحَ لَكُمُ الدَّرْسَ شَرْحًا مُفَصَّلًا أُرِيدُ أَنْ أَسْمَعَ مِنْكُمُ الْآيَاتِ الْوَارِدَةَ فِي هٰذَا الدَّرْسِ، فَهَاتُوهَا.", "fr": "Avant de vous expliquer la leçon en détail, je veux vous entendre réciter les versets qui figurent dans cette leçon : donnez-les-moi.", "glosses": [
+          { "w": 0, "fr": "et avant", "tags": "adv acc" },
+          { "w": 2, "fr": "que j'explique", "tags": "v present 1 sg acc" },
+          { "w": 5, "fr": "une explication", "tags": "nact m acc", "note": "complément absolu" },
+          { "w": 6, "fr": "détaillée", "tags": "pp m acc" },
+          { "w": 9, "fr": "entendre", "tags": "v present 1 sg acc" },
+          { "w": 10, "fr": "de vous", "tags": "prep", "note": "le {ar|مْ} prend une damma pour se lier au mot suivant" },
+          { "w": 12, "fr": "qui figurent", "tags": "pa f acc" },
+          { "w": 16, "fr": "donnez-les-moi donc", "tags": "v imp 2 m pl", "note": "{ar|فَ} + {ar|هَاتُوا} + {ar|هَا}" }
+        ] }
       ]
     },
     {

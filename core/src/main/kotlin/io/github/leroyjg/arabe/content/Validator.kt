@@ -106,7 +106,7 @@ class Validator(
             if (f.voices.isEmpty()) err("course", "aucune voix")
             for ((key, v) in f.voices) {
                 if (!CODE.matches(key)) err("course.voices", "clé de voix mal formée : $key")
-                if (v.provider !in setOf("azure", "edge")) err("course.voices.$key", "fournisseur inconnu : ${v.provider}")
+                if (v.provider !in setOf("google")) err("course.voices.$key", "fournisseur inconnu : ${v.provider}")
                 if (v.name.isBlank()) err("course.voices.$key", "nom de voix vide")
                 if (!RATE.matches(v.rate)) err("course.voices.$key", "vitesse mal formée : ${v.rate} (ex. -10%)")
             }
@@ -748,6 +748,13 @@ class Validator(
             }
         }
 
+        /** Deux personnages d'un même dialogue (ou d'une même écoute) n'ont jamais la même voix (décision du 15 décembre). */
+        fun distinctVoices(w: String, speakers: Map<String, Speaker>) {
+            speakers.values.groupBy { it.voice }.filterValues { it.size > 1 }.forEach { (voice, same) ->
+                err(w, "deux personnages sur la même voix ($voice) : ${same.joinToString { it.name }} (tools/distribution_voix.py)")
+            }
+        }
+
         fun checkDialogue(w: String, screen: DialogueScreen) {
             fr("$w.title", screen.title)
             screen.intro?.let { fr("$w.intro", it) }
@@ -756,11 +763,33 @@ class Validator(
                 if (sp.name.isBlank()) err(w, "locuteur $key sans nom")
                 if (sp.voice !in course.file.voices) err(w, "voix inconnue : ${sp.voice}")
             }
+            distinctVoices(w, screen.speakers)
             if (screen.lines.isEmpty()) err(w, "dialogue vide")
             screen.lines.forEachIndexed { i, line ->
                 if (line.speaker !in screen.speakers) err("$w.lines[$i]", "locuteur inconnu : ${line.speaker}")
                 ar("$w.lines[$i].ar", line.ar)
                 fr("$w.lines[$i].fr", line.fr)
+                checkGlosses("$w.lines[$i]", line)
+            }
+        }
+
+        /** Les mots cliquables d'une réplique (docs/dialogues.md § 5). */
+        fun checkGlosses(w: String, line: DialogueLine) {
+            if (line.glosses.isEmpty()) return
+            val words = line.words
+            if (words.any { it.isEmpty() }) err(w, "espace double ou en bord de réplique : les mots cliquables seraient décalés")
+            line.glosses.groupBy { it.w }.filterValues { it.size > 1 }.keys.forEach { err(w, "mot n° $it annoté deux fois") }
+            line.glosses.forEach { g ->
+                val gw = "$w.glosses[${g.w}]"
+                val word = words.getOrNull(g.w)
+                if (word == null) {
+                    err(gw, "pas de mot n° ${g.w} (la réplique a ${words.size} mots)")
+                } else if (GlossTag.spoken(word).isEmpty()) {
+                    err(gw, "le mot n° ${g.w} n'est que de la ponctuation")
+                }
+                fr("$gw.fr", g.fr)
+                GlossTag.problems(g.tags).forEach { err(gw, "analyse « ${g.tags} » : $it") }
+                g.note?.let { fr("$gw.note", it) }
             }
         }
 
@@ -773,6 +802,7 @@ class Validator(
                 if (sp.name.isBlank()) err(w, "locuteur $key sans nom")
                 if (sp.voice !in course.file.voices) err(w, "voix inconnue : ${sp.voice}")
             }
+            distinctVoices(w, screen.speakers)
             if (screen.lines.isEmpty()) err(w, "écoute vide")
             val used = screen.lines.map { it.speaker }.toSet()
             screen.speakers.keys.filterNot { it in used }.forEach { err(w, "locuteur $it qui ne parle pas") }
@@ -833,7 +863,7 @@ class Validator(
                 warn("audio", "aucun audio généré pour l'instant (${needs.size} attendus)")
                 return
             }
-            val missing = needs.map { Audio.path(course, it) }.filterNot { audioExists.invoke(it) }
+            val missing = needs.map { Audio.path(course, it) }.filterNot { path -> Audio.variants(path).any { audioExists.invoke(it) } }
             if (missing.isNotEmpty()) {
                 warn("audio", "${missing.size} audio(s) manquant(s), lus par la voix du téléphone (tools/generate_audio.py), ex. ${missing.take(3)}")
             }

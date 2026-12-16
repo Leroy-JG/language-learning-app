@@ -8,62 +8,106 @@
       "id": "medine-t2.l18.dialogue-2#1",
       "type": "dialogue",
       "title": "À l'hôpital, avec les filles",
+      "translation": false,
       "intro": "Ḥāmid interroge ses fils, puis part à l'hôpital avec ses filles. Écoute {ar|أَنْ}, {ar|أَلَّا} et {ar|كَ}.",
       "speakers": {
-        "H": { "name": "Ḥāmid", "voice": "m1" },
-        "S": { "name": "Les fils", "voice": "m2" },
-        "B": { "name": "Les filles", "voice": "f1" },
-        "I": { "name": "Une des filles", "voice": "f1" }
+        "H": { "name": "Ḥāmid", "voice": "m2" },
+        "S": { "name": "Les fils", "voice": "m10" },
+        "B": { "name": "Les filles", "voice": "f11" },
+        "I": { "name": "Une des filles", "voice": "f9" }
       },
       "lines": [
-        {
-          "speaker": "H",
-          "ar": "أَيْنَ زُمَلَاؤُكُمْ؟ مَا جَاءُوا الْيَوْمَ لِزِيَارَتِكُمْ كَعَادَتِهِمْ كُلَّ أُسْبُوعٍ.",
-          "fr": "Où sont vos camarades ? Ils ne sont pas venus vous rendre visite aujourd'hui, comme ils le font d'habitude chaque semaine."
-        },
-        {
-          "speaker": "S",
-          "ar": "أَرَادُوا أَنْ يَأْتُوا الْيَوْمَ إِلَى الْمُتْحَفِ.",
-          "fr": "Ils ont voulu venir aujourd'hui au musée."
-        },
-        {
-          "speaker": "H",
-          "ar": "يَا بَنَاتِي، أَنَا الْآنَ أَذْهَبُ إِلَى الْمُسْتَشْفَى لِعِيَادَةِ سَلْمَى. أَتُرِدْنَ أَنْ تَذْهَبْنَ مَعِي؟",
-          "fr": "Mes filles, je vais maintenant à l'hôpital rendre visite à Salmā. Voulez-vous venir avec moi ?"
-        },
+        { "speaker": "H", "ar": "أَيْنَ زُمَلَاؤُكُمْ؟ مَا جَاءُوا الْيَوْمَ لِزِيَارَتِكُمْ كَعَادَتِهِمْ كُلَّ أُسْبُوعٍ.", "fr": "Où sont vos camarades ? Ils ne sont pas venus vous rendre visite aujourd'hui, comme ils le font d'habitude chaque semaine.", "glosses": [
+          { "w": 1, "fr": "vos camarades", "tags": "n m pl nom", "note": "pluriel de {ar|زَمِيلٌ} + {ar|كُمْ} « vos »" },
+          { "w": 2, "fr": "ne… pas", "tags": "part", "note": "{ar|مَا} devant un verbe au passé : la négation" },
+          { "w": 3, "fr": "sont venus", "tags": "v passe 3 m pl" },
+          { "w": 5, "fr": "vous rendre visite", "tags": "nact f gen", "note": "{ar|لِ} « pour » + {ar|زِيَارَةِ} + {ar|كُمْ} « vous » : « pour vous visiter »" },
+          { "w": 6, "fr": "comme d'habitude", "tags": "n f gen", "note": "{ar|كَ} « comme » + {ar|عَادَةِ} « l'habitude » + {ar|هِمْ} « leur »" },
+          { "w": 7, "fr": "chaque", "tags": "n m acc", "note": "{ar|كُلَّ أُسْبُوعٍ} « chaque semaine », à l'accusatif : il dit quand" },
+          { "w": 8, "fr": "semaine", "tags": "n m gen" }
+        ] },
+        { "speaker": "S", "ar": "أَرَادُوا أَنْ يَأْتُوا الْيَوْمَ إِلَى الْمُتْحَفِ.", "fr": "Ils ont voulu venir aujourd'hui au musée.", "glosses": [
+          { "w": 0, "fr": "ils ont voulu", "tags": "v passe 3 m pl" },
+          { "w": 2, "fr": "venir", "tags": "v present 3 m pl acc", "note": "présent de {ar|أَتَى} ; après {ar|أَنْ}, le {ar|نَ} tombe" },
+          { "w": 5, "fr": "le musée", "tags": "n m gen" }
+        ] },
+        { "speaker": "H", "ar": "يَا بَنَاتِي، أَنَا الْآنَ أَذْهَبُ إِلَى الْمُسْتَشْفَى لِعِيَادَةِ سَلْمَى. أَتُرِدْنَ أَنْ تَذْهَبْنَ مَعِي؟", "fr": "Mes filles, je vais maintenant à l'hôpital rendre visite à Salmā. Voulez-vous venir avec moi ?", "glosses": [
+          { "w": 1, "fr": "mes filles", "tags": "n f pl" },
+          { "w": 4, "fr": "je vais", "tags": "v present 1 sg nom" },
+          { "w": 7, "fr": "pour rendre visite", "tags": "nact f gen", "note": "{ar|لِ} + {ar|عِيَادَةِ} « la visite (à un malade) »" },
+          { "w": 8, "fr": "Salmā", "tags": "npr gen", "note": "sa fin ({ar|ى}) ne change pas" },
+          { "w": 9, "fr": "voulez-vous", "tags": "v present 2 f pl", "note": "{ar|أَ} (la question) + {ar|تُرِدْنَ}, à plusieurs femmes" },
+          { "w": 11, "fr": "aller", "tags": "v present 2 f pl", "note": "après {ar|أَنْ}, la forme en {ar|◌ْنَ} ne change pas" },
+          { "w": 12, "fr": "avec moi", "tags": "adv", "note": "{ar|مَعَ} + {ar|ي} « moi »" }
+        ] },
         { "speaker": "B", "ar": "نَعَمْ.", "fr": "Oui." },
-        { "speaker": "H", "ar": "مَاذَا تُرِدْنَ أَنْ تَأْخُذْنَ لَهَا؟", "fr": "Que voulez-vous lui apporter ?" },
-        {
-          "speaker": "B",
-          "ar": "نُرِيدُ أَنْ نَأْخُذَ مَعَنَا عُلْبَةَ الْحَلْوَى هٰذِهِ، إِنَّ سَلْمَى تُحِبُّ هٰذِهِ الْحَلْوَى كَثِيرًا.",
-          "fr": "Nous voulons emporter cette boîte de sucreries, car Salmā aime beaucoup ces sucreries."
-        },
-        {
-          "speaker": "H",
-          "ar": "أَتُرِدْنَ أَنْ تَأْخُذْنَ شَيْئًا آخَرَ؟",
-          "fr": "Voulez-vous prendre autre chose ?"
-        },
-        {
-          "speaker": "B",
-          "ar": "نُرِيدُ أَنْ نَأْخُذَ هٰذِهِ الْمَجَلَّةَ وَهٰذَا الْكِتَابَ وَهٰذِهِ الْمَلَابِسَ.",
-          "fr": "Nous voulons prendre cette revue, ce livre et ces vêtements."
-        },
-        {
-          "speaker": "H",
-          "ar": "أَرْجُو أَلَّا تَأْخُذْنَ هٰذِهِ الْأَشْيَاءَ كُلَّهَا، فَإِنَّ الْمُسْتَشْفَى لَا يَسْمَحُ بِدُخُولِ أَشْيَاءَ كَثِيرَةٍ.",
-          "fr": "Je vous prie de ne pas prendre toutes ces choses, car l'hôpital n'autorise pas l'entrée de beaucoup de choses."
-        },
-        {
-          "speaker": "H",
-          "ar": "أَيْنَ خَدِيجَةُ وَعَائِشَةُ وَأُمُّ كُلْثُومٍ؟ أَيُرِدْنَ أَنْ يَذْهَبْنَ مَعَنَا؟",
-          "fr": "Où sont Khadīja, ʿĀʾisha et Umm Kulthūm ? Veulent-elles venir avec nous ?"
-        },
-        {
-          "speaker": "I",
-          "ar": "لَا أَدْرِي أَيْنَ هُنَّ. أَظُنُّ أَنَّهُنَّ مَا رَجَعْنَ مِنَ الْمَدْرَسَةِ.",
-          "fr": "Je ne sais pas où elles sont. Je crois qu'elles ne sont pas revenues de l'école."
-        },
-        { "speaker": "H", "ar": "هَيَّا بِنَا يَا بَنَاتُ.", "fr": "Allons-y, mes filles !" }
+        { "speaker": "H", "ar": "مَاذَا تُرِدْنَ أَنْ تَأْخُذْنَ لَهَا؟", "fr": "Que voulez-vous lui apporter ?", "glosses": [
+          { "w": 1, "fr": "voulez-vous", "tags": "v present 2 f pl" },
+          { "w": 3, "fr": "prendre (apporter)", "tags": "v present 2 f pl" },
+          { "w": 4, "fr": "pour elle", "tags": "prep", "note": "{ar|لِ} « pour » + {ar|هَا} « elle »" }
+        ] },
+        { "speaker": "B", "ar": "نُرِيدُ أَنْ نَأْخُذَ مَعَنَا عُلْبَةَ الْحَلْوَى هٰذِهِ، إِنَّ سَلْمَى تُحِبُّ هٰذِهِ الْحَلْوَى كَثِيرًا.", "fr": "Nous voulons emporter cette boîte de sucreries, car Salmā aime beaucoup ces sucreries.", "glosses": [
+          { "w": 0, "fr": "nous voulons", "tags": "v present 1 pl nom" },
+          { "w": 2, "fr": "emporter", "tags": "v present 1 pl acc" },
+          { "w": 3, "fr": "avec nous", "tags": "adv", "note": "{ar|مَعَ} + {ar|نَا} « nous »" },
+          { "w": 4, "fr": "la boîte", "tags": "n f acc", "note": "complément d'objet" },
+          { "w": 5, "fr": "sucreries", "tags": "n f gen", "note": "au génitif : {ar|عُلْبَةَ} lui est annexé ; sa fin ({ar|ى}) ne change pas" },
+          { "w": 6, "fr": "cette", "tags": "dem f sg inv", "note": "placé après {ar|عُلْبَةَ الْحَلْوَى}, il désigne la boîte" },
+          { "w": 7, "fr": "car", "tags": "part", "note": "{ar|إِنَّ} : son nom est {ar|سَلْمَى}" },
+          { "w": 8, "fr": "Salmā", "tags": "npr acc", "note": "nom de {ar|إِنَّ} ; sa fin ({ar|ى}) ne montre pas l'accusatif" },
+          { "w": 9, "fr": "aime", "tags": "v present 3 f sg nom", "note": "prédicat de {ar|إِنَّ} ; présent de {ar|أَحَبَّ}" },
+          { "w": 11, "fr": "sucreries", "tags": "n f acc" },
+          { "w": 12, "fr": "beaucoup", "tags": "adj m acc" }
+        ] },
+        { "speaker": "H", "ar": "أَتُرِدْنَ أَنْ تَأْخُذْنَ شَيْئًا آخَرَ؟", "fr": "Voulez-vous prendre autre chose ?", "glosses": [
+          { "w": 0, "fr": "voulez-vous", "tags": "v present 2 f pl" },
+          { "w": 2, "fr": "prendre", "tags": "v present 2 f pl" },
+          { "w": 3, "fr": "quelque chose", "tags": "n m acc" },
+          { "w": 4, "fr": "autre", "tags": "adj m acc", "note": "{ar|آخَرُ} : sans tanwin" }
+        ] },
+        { "speaker": "B", "ar": "نُرِيدُ أَنْ نَأْخُذَ هٰذِهِ الْمَجَلَّةَ وَهٰذَا الْكِتَابَ وَهٰذِهِ الْمَلَابِسَ.", "fr": "Nous voulons prendre cette revue, ce livre et ces vêtements.", "glosses": [
+          { "w": 0, "fr": "nous voulons", "tags": "v present 1 pl nom" },
+          { "w": 2, "fr": "prendre", "tags": "v present 1 pl acc" },
+          { "w": 4, "fr": "la revue", "tags": "n f acc" },
+          { "w": 6, "fr": "le livre", "tags": "n m acc" },
+          { "w": 8, "fr": "les vêtements", "tags": "n m pl acc", "note": "pluriel de {ar|مَلْبَسٌ}" }
+        ] },
+        { "speaker": "H", "ar": "أَرْجُو أَلَّا تَأْخُذْنَ هٰذِهِ الْأَشْيَاءَ كُلَّهَا، فَإِنَّ الْمُسْتَشْفَى لَا يَسْمَحُ بِدُخُولِ أَشْيَاءَ كَثِيرَةٍ.", "fr": "Je vous prie de ne pas prendre toutes ces choses, car l'hôpital n'autorise pas l'entrée de beaucoup de choses.", "glosses": [
+          { "w": 0, "fr": "je vous prie", "tags": "v present 1 sg nom" },
+          { "w": 1, "fr": "de ne pas", "tags": "part", "note": "{ar|أَنْ} + {ar|لَا} = {ar|أَلَّا}" },
+          { "w": 2, "fr": "prendre", "tags": "v present 2 f pl", "note": "la forme en {ar|◌ْنَ} ne change pas" },
+          { "w": 4, "fr": "les choses", "tags": "n m pl acc" },
+          { "w": 5, "fr": "toutes", "tags": "n m acc", "note": "{ar|كُلَّ} + {ar|هَا} : il suit {ar|الْأَشْيَاءَ} et prend son cas" },
+          { "w": 6, "fr": "car", "tags": "part", "note": "{ar|فَ} + {ar|إِنَّ}" },
+          { "w": 7, "fr": "l'hôpital", "tags": "n m acc", "note": "nom de {ar|إِنَّ} ; sa fin ({ar|ى}) ne montre pas l'accusatif" },
+          { "w": 8, "fr": "ne… pas", "tags": "part" },
+          { "w": 9, "fr": "autorise", "tags": "v present 3 m sg nom", "note": "prédicat de {ar|إِنَّ}" },
+          { "w": 10, "fr": "l'entrée", "tags": "nact m gen", "note": "{ar|بِ} + {ar|دُخُولِ}, nom d'action de {ar|دَخَلَ}" },
+          { "w": 11, "fr": "choses", "tags": "n m pl gen", "note": "au génitif, avec une fatha : {ar|أَشْيَاءُ} ne prend pas de tanwin" },
+          { "w": 12, "fr": "nombreuses", "tags": "adj f gen", "note": "au féminin singulier : il décrit un pluriel d'objets ({ar|أَشْيَاءَ})" }
+        ] },
+        { "speaker": "H", "ar": "أَيْنَ خَدِيجَةُ وَعَائِشَةُ وَأُمُّ كُلْثُومٍ؟ أَيُرِدْنَ أَنْ يَذْهَبْنَ مَعَنَا؟", "fr": "Où sont Khadīja, ʿĀʾisha et Umm Kulthūm ? Veulent-elles venir avec nous ?", "glosses": [
+          { "w": 1, "fr": "Khadīja", "tags": "npr nom", "note": "nom propre terminé par {ar|ة} : pas de tanwin" },
+          { "w": 2, "fr": "et ʿĀʾisha", "tags": "npr nom", "note": "nom propre terminé par {ar|ة} : pas de tanwin" },
+          { "w": 3, "fr": "et Umm", "tags": "n f nom" },
+          { "w": 4, "fr": "Kulthūm", "tags": "npr gen", "note": "au génitif : {ar|أُمُّ} lui est annexé" },
+          { "w": 5, "fr": "veulent-elles", "tags": "v present 3 f pl", "note": "{ar|أَ} (la question) + {ar|يُرِدْنَ}, « elles »" },
+          { "w": 7, "fr": "aller", "tags": "v present 3 f pl" },
+          { "w": 8, "fr": "avec nous", "tags": "adv" }
+        ] },
+        { "speaker": "I", "ar": "لَا أَدْرِي أَيْنَ هُنَّ. أَظُنُّ أَنَّهُنَّ مَا رَجَعْنَ مِنَ الْمَدْرَسَةِ.", "fr": "Je ne sais pas où elles sont. Je crois qu'elles ne sont pas revenues de l'école.", "glosses": [
+          { "w": 1, "fr": "je sais", "tags": "v present 1 sg nom" },
+          { "w": 3, "fr": "elles", "tags": "pron 3 f pl" },
+          { "w": 4, "fr": "je pense", "tags": "v present 1 sg nom" },
+          { "w": 5, "fr": "qu'elles", "tags": "part", "note": "{ar|أَنَّ} + {ar|هُنَّ} « elles »" },
+          { "w": 6, "fr": "ne… pas", "tags": "part" },
+          { "w": 7, "fr": "elles sont revenues", "tags": "v passe 3 f pl" }
+        ] },
+        { "speaker": "H", "ar": "هَيَّا بِنَا يَا بَنَاتُ.", "fr": "Allons-y, mes filles !", "glosses": [
+          { "w": 0, "fr": "allons", "tags": "expr", "note": "{ar|هَيَّا بِنَا} « allons-y ! »" },
+          { "w": 1, "fr": "avec nous", "tags": "prep", "note": "{ar|بِ} + {ar|نَا} « nous »" },
+          { "w": 3, "fr": "les filles", "tags": "n f pl inv", "note": "après {ar|يَا}, ce nom prend la damma, sans tanwin" }
+        ] }
       ]
     },
     {

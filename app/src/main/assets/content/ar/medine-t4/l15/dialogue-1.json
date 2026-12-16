@@ -8,53 +8,72 @@
       "id": "medine-t4.l15.dialogue-1#1",
       "type": "dialogue",
       "title": "Les résultats de l'examen",
+      "translation": false,
       "intro": "Au cours, ʿAlī demande le résultat de l'examen du mois. Le professeur annonce que tous les étudiants ont réussi, sauf un : Ibrāhīm craint que ce soit lui. Puis Zuhayr demande combien de leçons il faut étudier pour l'examen final.",
       "speakers": {
         "M": { "name": "Le professeur", "voice": "m1" },
-        "L": { "name": "ʿAlī", "voice": "m2" },
-        "I": { "name": "Ibrāhīm", "voice": "m2" },
-        "Z": { "name": "Zuhayr", "voice": "m2" },
-        "A": { "name": "Aḥmad", "voice": "m2" }
+        "L": { "name": "ʿAlī", "voice": "m3" },
+        "I": { "name": "Ibrāhīm", "voice": "m5" },
+        "Z": { "name": "Zuhayr", "voice": "m13" },
+        "A": { "name": "Aḥmad", "voice": "m4" }
       },
       "lines": [
-        {
-          "speaker": "L",
-          "ar": "مَا نَتِيجَةُ الِاخْتِبَارِ الشَّهْرِيِّ يَا أُسْتَاذُ؟",
-          "fr": "Quel est le résultat de l'examen du mois, professeur ?"
-        },
-        {
-          "speaker": "M",
-          "ar": "نَجَحَ الطُّلَّابُ كُلُّهُمْ إِلَّا وَاحِدًا مِنْهُمْ.",
-          "fr": "Les étudiants ont tous réussi, sauf un d'entre eux."
-        },
-        { "speaker": "I", "ar": "أَخْشَى أَنْ أَكُونَ إِيَّاهُ.", "fr": "Je crains d'être celui-là." },
-        { "speaker": "M", "ar": "نَعَمْ، أَنْتَ ذَاكَ.", "fr": "Oui, c'est toi." },
-        {
-          "speaker": "I",
-          "ar": "كَيْفَ رَسَبْتُ وَقَدْ أَجَبْتُ عَنِ الْأَسْئِلَةِ كُلِّهَا إِلَّا الْأَوَّلَ؟",
-          "fr": "Comment ai-je échoué, alors que j'ai répondu à toutes les questions sauf la première ?"
-        },
-        {
-          "speaker": "M",
-          "ar": "الْأَوَّلُ هُوَ الْمُهِمُّ، وَلَهُ ثَلَاثُونَ دَرَجَةً. يَا إِخْوَانُ اجْتَهِدُوا اجْتِهَادًا فَقَدِ اقْتَرَبَ الِامْتِحَانُ النِّهَائِيُّ، وَلَمْ يَبْقَ إِلَّا شَهْرٌ وَاحِدٌ أَوْ أَقَلُّ.",
-          "fr": "La première est la question importante : elle vaut trente points. Frères, travaillez avec ardeur, car l'examen final est proche et il ne reste qu'un mois ou moins."
-        },
-        {
-          "speaker": "Z",
-          "ar": "كَمْ دَرْسًا نَدْرُسُ لِلِامْتِحَانِ؟",
-          "fr": "Combien de leçons étudions-nous pour l'examen ?"
-        },
-        {
-          "speaker": "M",
-          "ar": "نَدْرُسُ الْكِتَابَ كُلَّهُ إِنْ شَاءَ اللَّهُ.",
-          "fr": "Nous étudions tout le livre, si Allah le veut."
-        },
-        { "speaker": "A", "ar": "إِلَّا الدَّرْسَيْنِ الْأَخِيرَيْنِ.", "fr": "Sauf les deux dernières leçons." },
-        {
-          "speaker": "M",
-          "ar": "لَا. بَلْ نَدْرُسُ الْكِتَابَ كُلَّهُ.",
-          "fr": "Non. Nous étudions tout le livre."
-        }
+        { "speaker": "L", "ar": "مَا نَتِيجَةُ الِاخْتِبَارِ الشَّهْرِيِّ يَا أُسْتَاذُ؟", "fr": "Quel est le résultat de l'examen du mois, professeur ?" },
+        { "speaker": "M", "ar": "نَجَحَ الطُّلَّابُ كُلُّهُمْ إِلَّا وَاحِدًا مِنْهُمْ.", "fr": "Les étudiants ont tous réussi, sauf un d'entre eux.", "glosses": [
+          { "w": 0, "fr": "ont réussi", "tags": "v passe 3 m sg", "note": "le sujet vient après : le verbe reste au singulier" },
+          { "w": 2, "fr": "tous", "tags": "n nom", "note": "il renforce {ar|الطُّلَّابُ}" },
+          { "w": 3, "fr": "sauf", "tags": "part", "note": "outil d'exception" },
+          { "w": 4, "fr": "un", "tags": "n m acc", "note": "le mot exclu : après une phrase affirmative et complète, à l'accusatif" }
+        ] },
+        { "speaker": "I", "ar": "أَخْشَى أَنْ أَكُونَ إِيَّاهُ.", "fr": "Je crains d'être celui-là.", "glosses": [
+          { "w": 0, "fr": "je crains", "tags": "v present 1 sg nom" },
+          { "w": 2, "fr": "être", "tags": "v present 1 sg acc" },
+          { "w": 3, "fr": "celui-là", "tags": "pron 3 m sg", "note": "pronom isolé de l'accusatif, prédicat de {ar|أَكُونَ}" }
+        ] },
+        { "speaker": "M", "ar": "نَعَمْ، أَنْتَ ذَاكَ.", "fr": "Oui, c'est toi.", "glosses": [
+          { "w": 2, "fr": "celui-là", "tags": "dem m sg inv", "note": "comme {ar|ذٰلِكَ}" }
+        ] },
+        { "speaker": "I", "ar": "كَيْفَ رَسَبْتُ وَقَدْ أَجَبْتُ عَنِ الْأَسْئِلَةِ كُلِّهَا إِلَّا الْأَوَّلَ؟", "fr": "Comment ai-je échoué, alors que j'ai répondu à toutes les questions sauf la première ?", "glosses": [
+          { "w": 1, "fr": "ai-je échoué", "tags": "v passe 1 sg" },
+          { "w": 2, "fr": "alors que (déjà)", "tags": "part", "note": "le {ar|وَ} de l'état + {ar|قَدْ}" },
+          { "w": 3, "fr": "j'ai répondu", "tags": "v passe 1 sg" },
+          { "w": 6, "fr": "toutes", "tags": "n gen", "note": "il renforce {ar|الْأَسْئِلَةِ}" },
+          { "w": 7, "fr": "sauf", "tags": "part" },
+          { "w": 8, "fr": "la première", "tags": "adj m acc", "note": "le mot exclu, à l'accusatif ; au masculin : « la première (question) », {ar|سُؤَالٌ}" }
+        ] },
+        { "speaker": "M", "ar": "الْأَوَّلُ هُوَ الْمُهِمُّ، وَلَهُ ثَلَاثُونَ دَرَجَةً. يَا إِخْوَانُ اجْتَهِدُوا اجْتِهَادًا فَقَدِ اقْتَرَبَ الِامْتِحَانُ النِّهَائِيُّ، وَلَمْ يَبْقَ إِلَّا شَهْرٌ وَاحِدٌ أَوْ أَقَلُّ.", "fr": "La première est la question importante : elle vaut trente points. Frères, travaillez avec ardeur, car l'examen final est proche et il ne reste qu'un mois ou moins.", "glosses": [
+          { "w": 0, "fr": "la première", "tags": "adj m nom" },
+          { "w": 1, "fr": "(c'est)", "tags": "pron 3 m sg", "note": "pronom de séparation" },
+          { "w": 2, "fr": "l'importante", "tags": "adj m nom" },
+          { "w": 3, "fr": "et elle a", "tags": "prep", "note": "{ar|وَ} + {ar|لَ} + {ar|هُ}" },
+          { "w": 4, "fr": "trente", "tags": "n nom" },
+          { "w": 5, "fr": "points", "tags": "n f sg acc", "note": "après les dizaines, le nom compté est au singulier et à l'accusatif" },
+          { "w": 8, "fr": "travaillez avec ardeur", "tags": "v imp 2 m pl", "note": "mesure {ar|اِفْتَعَلَ}" },
+          { "w": 9, "fr": "(avec ardeur)", "tags": "nact m acc", "note": "complément absolu : il renforce le verbe" },
+          { "w": 10, "fr": "car", "tags": "part", "note": "{ar|فَ} + {ar|قَدْ} : le {ar|دْ} prend une kasra pour se lier au mot suivant" },
+          { "w": 11, "fr": "s'est approché", "tags": "v passe 3 m sg" },
+          { "w": 13, "fr": "final", "tags": "adj m nom" },
+          { "w": 15, "fr": "reste", "tags": "v present 3 m sg jus", "note": "{ar|يَبْقَى} au jussif après {ar|لَمْ} : l'alif final tombe" },
+          { "w": 16, "fr": "que", "tags": "part", "note": "{ar|لَمْ} + {ar|إِلَّا} « ne… que » : l'exception vidée, le mot exclu prend le cas de sa fonction ({ar|شَهْرٌ}, sujet)" },
+          { "w": 17, "fr": "un mois", "tags": "n m nom" },
+          { "w": 20, "fr": "moins", "tags": "adj m sg nom", "note": "comparatif : sans tanwin" }
+        ] },
+        { "speaker": "Z", "ar": "كَمْ دَرْسًا نَدْرُسُ لِلِامْتِحَانِ؟", "fr": "Combien de leçons étudions-nous pour l'examen ?", "glosses": [
+          { "w": 1, "fr": "leçons", "tags": "n m sg acc", "note": "après {ar|كَمْ}, le nom est d'ordinaire au singulier et à l'accusatif" },
+          { "w": 3, "fr": "pour l'examen", "tags": "nact m gen" }
+        ] },
+        { "speaker": "M", "ar": "نَدْرُسُ الْكِتَابَ كُلَّهُ إِنْ شَاءَ اللَّهُ.", "fr": "Nous étudions tout le livre, si Allah le veut.", "glosses": [
+          { "w": 2, "fr": "tout", "tags": "n acc", "note": "il renforce {ar|الْكِتَابَ}" }
+        ] },
+        { "speaker": "A", "ar": "إِلَّا الدَّرْسَيْنِ الْأَخِيرَيْنِ.", "fr": "Sauf les deux dernières leçons.", "glosses": [
+          { "w": 0, "fr": "sauf", "tags": "part" },
+          { "w": 1, "fr": "les deux leçons", "tags": "n m du acc", "note": "le mot exclu, à l'accusatif" },
+          { "w": 2, "fr": "dernières", "tags": "adj m du acc" }
+        ] },
+        { "speaker": "M", "ar": "لَا. بَلْ نَدْرُسُ الْكِتَابَ كُلَّهُ.", "fr": "Non. Nous étudions tout le livre.", "glosses": [
+          { "w": 1, "fr": "mais", "tags": "part", "note": "{ar|بَلْ} corrige : « non, mais »" },
+          { "w": 4, "fr": "tout", "tags": "n acc" }
+        ] }
       ]
     },
     {

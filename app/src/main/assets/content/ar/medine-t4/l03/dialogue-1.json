@@ -8,46 +8,48 @@
       "id": "medine-t4.l03.dialogue-1#1",
       "type": "dialogue",
       "title": "En retard au cours",
+      "translation": false,
       "intro": "Usāma arrive en retard : il est allé faire ses ablutions parce que l'heure de la prière était venue. Mūsā a reçu une lettre de son père. Le professeur fait ensuite lire à Usāma un hadith rapporté par ʿUthmān.",
       "speakers": {
         "M": { "name": "Le professeur", "voice": "m1" },
-        "U": { "name": "Usāma", "voice": "m2" },
-        "O": { "name": "Mūsā", "voice": "m2" },
-        "R": { "name": "Le récit", "voice": "m1" }
+        "U": { "name": "Usāma", "voice": "m5" },
+        "O": { "name": "Mūsā", "voice": "m12" },
+        "R": { "name": "Le récit", "voice": "m7" }
       },
       "lines": [
-        {
-          "speaker": "M",
-          "ar": "تَأَخَّرْتَ يَا أُسَامَةُ. أَيْنَ كُنْتَ؟",
-          "fr": "Tu es en retard, Usāma. Où étais-tu ?"
-        },
-        {
-          "speaker": "U",
-          "ar": "لَا تُؤَاخِذْنِي يَا أُسْتَاذُ. إِنَّمَا ذَهَبْتُ إِلَى الْمُتَوَضَّأِ لِأَتَوَضَّأَ، فَقَدْ حَانَ وَقْتُ الصَّلَاةِ.",
-          "fr": "Ne m'en veux pas, professeur. Je suis seulement allé au lieu des ablutions pour faire mes ablutions, car l'heure de la prière est venue."
-        },
-        {
-          "speaker": "M",
-          "ar": "كَأَنَّكَ تُرِيدُ أَنْ تَقُولَ شَيْئًا يَا مُوسَى.",
-          "fr": "On dirait que tu veux dire quelque chose, Mūsā."
-        },
-        {
-          "speaker": "O",
-          "ar": "نَعَمْ. تَلَقَّيْتُ الْيَوْمَ رِسَالَةً مِنْ وَالِدِي. إِنَّهُ يُسَلِّمُ عَلَيْكَ.",
-          "fr": "Oui. J'ai reçu aujourd'hui une lettre de mon père. Il te salue."
-        },
-        {
-          "speaker": "M",
-          "ar": "عَلَيْكَ وَعَلَيْهِ السَّلَامُ. جَزَاهُ اللَّهُ خَيْرًا. إِذَا كَتَبْتَ إِلَيْهِ فَبَلِّغْهُ تَحِيَّاتِي. نَقْرَأُ الْآنَ حَدِيثًا.",
-          "fr": "Que la paix soit sur toi et sur lui. Qu'Allah le récompense. Si tu lui écris, transmets-lui mes salutations. Nous lisons maintenant un hadith."
-        },
+        { "speaker": "M", "ar": "تَأَخَّرْتَ يَا أُسَامَةُ. أَيْنَ كُنْتَ؟", "fr": "Tu es en retard, Usāma. Où étais-tu ?" },
+        { "speaker": "U", "ar": "لَا تُؤَاخِذْنِي يَا أُسْتَاذُ. إِنَّمَا ذَهَبْتُ إِلَى الْمُتَوَضَّأِ لِأَتَوَضَّأَ، فَقَدْ حَانَ وَقْتُ الصَّلَاةِ.", "fr": "Ne m'en veux pas, professeur. Je suis seulement allé au lieu des ablutions pour faire mes ablutions, car l'heure de la prière est venue.", "glosses": [
+          { "w": 1, "fr": "m'en veux", "tags": "v present 2 m sg jus", "note": "au jussif après {ar|لَا} de l'interdiction ; + {ar|نِي} « me »" },
+          { "w": 4, "fr": "seulement", "tags": "part", "note": "{ar|إِنَّمَا} « ne… que »" },
+          { "w": 7, "fr": "le lieu des ablutions", "tags": "n m gen", "note": "nom de lieu de {ar|تَوَضَّأَ} : il a la forme du participe passif" },
+          { "w": 8, "fr": "pour faire mes ablutions", "tags": "v present 1 sg acc", "note": "{ar|لِ} du but + {ar|أَتَوَضَّأَ} (mesure {ar|تَفَعَّلَ})" },
+          { "w": 9, "fr": "car", "tags": "part", "note": "{ar|فَ} + {ar|قَدْ}" },
+          { "w": 10, "fr": "est venue", "tags": "v passe 3 m sg", "note": "« le moment est venu »" }
+        ] },
+        { "speaker": "M", "ar": "كَأَنَّكَ تُرِيدُ أَنْ تَقُولَ شَيْئًا يَا مُوسَى.", "fr": "On dirait que tu veux dire quelque chose, Mūsā." },
+        { "speaker": "O", "ar": "نَعَمْ. تَلَقَّيْتُ الْيَوْمَ رِسَالَةً مِنْ وَالِدِي. إِنَّهُ يُسَلِّمُ عَلَيْكَ.", "fr": "Oui. J'ai reçu aujourd'hui une lettre de mon père. Il te salue.", "glosses": [
+          { "w": 1, "fr": "j'ai reçu", "tags": "v passe 1 sg", "note": "mesure {ar|تَفَعَّلَ} : devant {ar|تُ}, le {ar|ى} devient {ar|ي}" },
+          { "w": 5, "fr": "mon père", "tags": "n m" },
+          { "w": 7, "fr": "salue", "tags": "v present 3 m sg nom", "note": "{ar|سَلَّمَ عَلَى} « saluer »" }
+        ] },
+        { "speaker": "M", "ar": "عَلَيْكَ وَعَلَيْهِ السَّلَامُ. جَزَاهُ اللَّهُ خَيْرًا. إِذَا كَتَبْتَ إِلَيْهِ فَبَلِّغْهُ تَحِيَّاتِي. نَقْرَأُ الْآنَ حَدِيثًا.", "fr": "Que la paix soit sur toi et sur lui. Qu'Allah le récompense. Si tu lui écris, transmets-lui mes salutations. Nous lisons maintenant un hadith.", "glosses": [
+          { "w": 0, "fr": "sur toi", "tags": "prep", "note": "{ar|عَلَيْكَ وَعَلَيْهِ السَّلَامُ} « que la paix soit sur toi et sur lui »" },
+          { "w": 3, "fr": "qu'Il le récompense", "tags": "v passe 3 m sg", "note": "{ar|جَزَى} + {ar|هُ} : ici, un passé qui exprime une prière" },
+          { "w": 6, "fr": "si", "tags": "adv" },
+          { "w": 7, "fr": "tu écris", "tags": "v passe 2 m sg", "note": "après {ar|إِذَا}, un passé qui se traduit par un présent" },
+          { "w": 9, "fr": "transmets-lui", "tags": "v imp 2 m sg", "note": "{ar|فَ} lie la réponse ; {ar|بَلِّغْ} (mesure {ar|فَعَّلَ}) + {ar|هُ}" },
+          { "w": 10, "fr": "mes salutations", "tags": "n f pl", "note": "pluriel de {ar|تَحِيَّةٌ} + {ar|ي}" }
+        ] },
         { "speaker": "R", "ar": "يَكْتُبُ عَلَى السَّبُّورَةِ.", "fr": "(Il écrit au tableau.)" },
         { "speaker": "M", "ar": "اِقْرَأْهُ يَا أُسَامَةُ.", "fr": "Lis-le, Usāma." },
-        {
-          "speaker": "U",
-          "ar": "عَنْ عُثْمَانَ رَضِيَ اللَّهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ. رَوَاهُ الْبُخَارِيُّ.",
-          "fr": "D'après ʿUthmān (qu'Allah l'agrée), le Messager d'Allah (que la prière et la paix d'Allah soient sur lui) a dit : « Le meilleur d'entre vous est celui qui apprend le Coran et l'enseigne. » Rapporté par al-Bukhārī."
-        }
+        { "speaker": "U", "ar": "عَنْ عُثْمَانَ رَضِيَ اللَّهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ. رَوَاهُ الْبُخَارِيُّ.", "fr": "D'après ʿUthmān (qu'Allah l'agrée), le Messager d'Allah (que la prière et la paix d'Allah soient sur lui) a dit : « Le meilleur d'entre vous est celui qui apprend le Coran et l'enseigne. » Rapporté par al-Bukhārī.", "glosses": [
+          { "w": 1, "fr": "ʿUthmān", "tags": "npr gen", "note": "au génitif après {ar|عَنْ}, avec une fatha : la plupart des prénoms en {ar|◌َانُ} ne prennent ni tanwin ni kasra" },
+          { "w": 13, "fr": "le meilleur d'entre vous", "tags": "adj m sg nom", "note": "{ar|خَيْرُ} « le meilleur » + {ar|كُمْ}" },
+          { "w": 14, "fr": "celui qui", "tags": "rel inv" },
+          { "w": 15, "fr": "apprend", "tags": "v passe 3 m sg", "note": "mesure {ar|تَفَعَّلَ} ; ici, un passé qui se traduit par un présent" },
+          { "w": 17, "fr": "et l'enseigne", "tags": "v passe 3 m sg", "note": "{ar|عَلَّمَ} (mesure {ar|فَعَّلَ}) + {ar|هُ} « le »" },
+          { "w": 18, "fr": "l'a rapporté", "tags": "v passe 3 m sg", "note": "{ar|رَوَى} + {ar|هُ}" }
+        ] }
       ]
     },
     {

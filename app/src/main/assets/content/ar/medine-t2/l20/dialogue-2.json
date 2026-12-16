@@ -8,38 +8,59 @@
       "id": "medine-t2.l20.dialogue-2#1",
       "type": "dialogue",
       "title": "Au marché : cahiers, dossiers et un stylo",
+      "translation": false,
       "intro": "Le père va au marché et demande ce que veulent ses fils. Écoute les duels au nominatif, à l'accusatif et au génitif.",
       "speakers": {
-        "P": { "name": "Le père", "voice": "m1" },
-        "B": { "name": "Bashīr", "voice": "m2" },
-        "U": { "name": "ʿUmar", "voice": "m2" },
-        "M": { "name": "Muʿāwiya", "voice": "m2" }
+        "P": { "name": "Le père", "voice": "m10" },
+        "B": { "name": "Bashīr", "voice": "m12" },
+        "U": { "name": "ʿUmar", "voice": "m15" },
+        "M": { "name": "Muʿāwiya", "voice": "m11" }
       },
       "lines": [
-        {
-          "speaker": "P",
-          "ar": "أَنَا الْآنَ أَذْهَبُ إِلَى السُّوقِ، أَتُرِيدُونَ شَيْئًا؟",
-          "fr": "Moi, je vais maintenant au marché. Voulez-vous quelque chose ?"
-        },
-        { "speaker": "U", "ar": "أُرِيدُ دَفْتَرًا.", "fr": "Je veux un cahier." },
-        {
-          "speaker": "M",
-          "ar": "عِنْدِي دَفْتَرَانِ وَأُرِيدُ دَفْتَرَيْنِ آخَرَيْنِ.",
-          "fr": "J'ai deux cahiers et je veux deux autres cahiers."
-        },
-        {
-          "speaker": "B",
-          "ar": "عِنْدِي مِلَفَّانِ صَغِيرَانِ وَأُرِيدُ مِلَفَّيْنِ كَبِيرَيْنِ.",
-          "fr": "J'ai deux petits dossiers et je veux deux grands dossiers."
-        },
-        {
-          "speaker": "P",
-          "ar": "مِنْ أَيْنَ لَكَ هٰذَا الْقَلَمُ الْجَمِيلُ ذُو اللَّوْنَيْنِ يَا بَشِيرُ؟",
-          "fr": "D'où te vient ce joli stylo à deux couleurs, Bashīr ?"
-        },
-        { "speaker": "B", "ar": "اِشْتَرَيْتُهُ.", "fr": "Je l'ai acheté." },
-        { "speaker": "P", "ar": "بِكَمِ اشْتَرَيْتَهُ؟", "fr": "Pour combien l'as-tu acheté ?" },
-        { "speaker": "B", "ar": "اِشْتَرَيْتُهُ بِرِيَالَيْنِ.", "fr": "Je l'ai acheté pour deux riyals." }
+        { "speaker": "P", "ar": "أَنَا الْآنَ أَذْهَبُ إِلَى السُّوقِ، أَتُرِيدُونَ شَيْئًا؟", "fr": "Moi, je vais maintenant au marché. Voulez-vous quelque chose ?", "glosses": [
+          { "w": 2, "fr": "je vais", "tags": "v present 1 sg nom" },
+          { "w": 5, "fr": "voulez-vous", "tags": "v present 2 m pl nom" },
+          { "w": 6, "fr": "quelque chose", "tags": "n m acc" }
+        ] },
+        { "speaker": "U", "ar": "أُرِيدُ دَفْتَرًا.", "fr": "Je veux un cahier.", "glosses": [
+          { "w": 0, "fr": "je veux", "tags": "v present 1 sg nom" },
+          { "w": 1, "fr": "un cahier", "tags": "n m acc" }
+        ] },
+        { "speaker": "M", "ar": "عِنْدِي دَفْتَرَانِ وَأُرِيدُ دَفْتَرَيْنِ آخَرَيْنِ.", "fr": "J'ai deux cahiers et je veux deux autres cahiers.", "glosses": [
+          { "w": 0, "fr": "j'ai", "tags": "adv", "note": "{ar|عِنْدَ} « chez » + {ar|ي} « moi »" },
+          { "w": 1, "fr": "deux cahiers", "tags": "n m du nom", "note": "duel de {ar|دَفْتَرٌ}, au nominatif ({ar|◌َانِ})" },
+          { "w": 2, "fr": "et je veux", "tags": "v present 1 sg nom" },
+          { "w": 3, "fr": "deux cahiers", "tags": "n m du acc", "note": "duel, à l'accusatif ({ar|◌َيْنِ})" },
+          { "w": 4, "fr": "autres", "tags": "adj m du acc", "note": "duel de {ar|آخَرُ}" }
+        ] },
+        { "speaker": "B", "ar": "عِنْدِي مِلَفَّانِ صَغِيرَانِ وَأُرِيدُ مِلَفَّيْنِ كَبِيرَيْنِ.", "fr": "J'ai deux petits dossiers et je veux deux grands dossiers.", "glosses": [
+          { "w": 0, "fr": "j'ai", "tags": "adv" },
+          { "w": 1, "fr": "deux dossiers", "tags": "n m du nom", "note": "duel de {ar|مِلَفٌّ}, au nominatif" },
+          { "w": 2, "fr": "petits", "tags": "adj m du nom" },
+          { "w": 3, "fr": "et je veux", "tags": "v present 1 sg nom" },
+          { "w": 4, "fr": "deux dossiers", "tags": "n m du acc", "note": "duel, à l'accusatif" },
+          { "w": 5, "fr": "grands", "tags": "adj m du acc" }
+        ] },
+        { "speaker": "P", "ar": "مِنْ أَيْنَ لَكَ هٰذَا الْقَلَمُ الْجَمِيلُ ذُو اللَّوْنَيْنِ يَا بَشِيرُ؟", "fr": "D'où te vient ce joli stylo à deux couleurs, Bashīr ?", "glosses": [
+          { "w": 1, "fr": "où (d'où)", "tags": "interr", "note": "{ar|مِنْ أَيْنَ لَكَ} « d'où te vient » ; littéralement : « d'où (est-il) à toi ? »" },
+          { "w": 2, "fr": "à toi", "tags": "prep" },
+          { "w": 4, "fr": "le stylo", "tags": "n m nom" },
+          { "w": 5, "fr": "joli", "tags": "adj m nom" },
+          { "w": 6, "fr": "à (qui a)", "tags": "n m nom", "note": "{ar|ذُو} au nominatif, adjectif de {ar|الْقَلَمُ}" },
+          { "w": 7, "fr": "deux couleurs", "tags": "n m du gen", "note": "duel de {ar|لَوْنٌ}, au génitif ({ar|◌َيْنِ}) : {ar|ذُو} lui est annexé" },
+          { "w": 9, "fr": "Bashīr", "tags": "npr inv" }
+        ] },
+        { "speaker": "B", "ar": "اِشْتَرَيْتُهُ.", "fr": "Je l'ai acheté.", "glosses": [
+          { "w": 0, "fr": "je l'ai acheté", "tags": "v passe 1 sg", "note": "{ar|اِشْتَرَيْتُ} + {ar|هُ} « le »" }
+        ] },
+        { "speaker": "P", "ar": "بِكَمِ اشْتَرَيْتَهُ؟", "fr": "Pour combien l'as-tu acheté ?", "glosses": [
+          { "w": 0, "fr": "pour combien", "tags": "interr", "note": "{ar|بِ} « pour » + {ar|كَمْ} : le sukūn devient kasra pour se lier au mot suivant" },
+          { "w": 1, "fr": "l'as-tu acheté", "tags": "v passe 2 m sg", "note": "son alif ne se prononce pas après {ar|بِكَمِ}" }
+        ] },
+        { "speaker": "B", "ar": "اِشْتَرَيْتُهُ بِرِيَالَيْنِ.", "fr": "Je l'ai acheté pour deux riyals.", "glosses": [
+          { "w": 0, "fr": "je l'ai acheté", "tags": "v passe 1 sg" },
+          { "w": 1, "fr": "pour deux riyals", "tags": "n m du gen", "note": "{ar|بِ} « pour » + duel de {ar|رِيَالٌ}, au génitif" }
+        ] }
       ]
     },
     {

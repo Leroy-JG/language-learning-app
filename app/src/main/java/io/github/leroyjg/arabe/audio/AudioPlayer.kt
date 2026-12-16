@@ -25,7 +25,7 @@ sealed interface Sound {
 }
 
 /**
- * Joue les audios du cours : le MP3 généré s'il est dans l'APK (assets/audio), sinon la synthèse
+ * Joue les audios du cours : le fichier généré s'il est dans l'APK (assets/audio, Opus ou MP3), sinon la synthèse
  * vocale arabe du téléphone en dernier recours.
  */
 class AudioPlayer(context: Context, private val settings: SettingsRepository) {
@@ -42,12 +42,72 @@ class AudioPlayer(context: Context, private val settings: SettingsRepository) {
     /** État de la voix du téléphone (utile seulement quand un MP3 manque). */
     val speechStatus: PhoneSpeech.Status get() = speech.status
 
+    /** Suite de sons en cours (numéro croissant) : un autre son ou [stop] l'interrompt. */
+    private var sequence = 0
+
     /**
      * Joue [sound] ; [onDone] est appelé à la fin, [onStopped] si le son est interrompu avant (par [stop] ou par un
      * autre son).
      */
     fun play(course: Course, sound: Sound, onDone: (() -> Unit)? = null, onStopped: (() -> Unit)? = null) {
-        stop()
+        sequence++
+        start(course, sound, onDone, onStopped)
+    }
+
+    /**
+     * Joue [sounds] l'un après l'autre, avec une courte pause entre deux (les répliques d'un dialogue). [onIndex]
+     * reçoit le numéro du son en cours, puis null à la fin ou quand la suite est interrompue pendant un son.
+     *
+     * La fin d'un son de la voix du téléphone n'est pas toujours signalée par tous les téléphones : une minuterie
+     * de secours passe au son suivant si la fin n'arrive pas dans un délai largement suffisant.
+     */
+    fun playSequence(course: Course, sounds: List<Sound>, onIndex: (Int?) -> Unit) {
+        val run = ++sequence
+        fun step(i: Int) {
+            if (run != sequence) return
+            val sound = sounds.getOrNull(i)
+            if (sound == null) {
+                halt()
+                onIndex(null)
+                return
+            }
+            onIndex(i)
+            var finished = false
+            val rescue = Runnable { if (run == sequence && !finished) halt() }
+            val next: () -> Unit = {
+                if (!finished && run == sequence) {
+                    finished = true
+                    main.removeCallbacks(rescue)
+                    main.postDelayed({ step(i + 1) }, GAP_MS)
+                }
+            }
+            start(course, sound, onDone = next, onStopped = {
+                main.removeCallbacks(rescue)
+                // Arrêt par la minuterie de secours : on continue ; arrêt par l'élève ou par un autre son : fin.
+                if (run == sequence && !finished) next() else if (!finished) onIndex(null)
+            })
+            main.postDelayed(rescue, rescueDelay(sound))
+        }
+        step(0)
+    }
+
+    fun stop() {
+        sequence++
+        halt()
+    }
+
+    /** Délai au bout duquel un son est tenu pour fini même si sa fin n'est pas signalée (très large). */
+    private fun rescueDelay(sound: Sound): Long {
+        val letters = when (sound) {
+            is Sound.OfItem -> (sound.item.tts ?: sound.item.ar).length
+            is Sound.OfText -> sound.text.length
+        }
+        val rate = settings.current.speechRate.coerceAtLeast(0.3f)
+        return ((RESCUE_BASE_MS + RESCUE_PER_CHAR_MS * letters) / rate).toLong()
+    }
+
+    private fun start(course: Course, sound: Sound, onDone: (() -> Unit)?, onStopped: (() -> Unit)?) {
+        halt()
         val mine = token
         this.onStopped = onStopped
         val done: () -> Unit = {
@@ -62,11 +122,12 @@ class AudioPlayer(context: Context, private val settings: SettingsRepository) {
             ) to sound.text
         }
         val rate = settings.current.speechRate
-        if (path.removePrefix("${Audio.DIR}/") in bundled && playAsset(path, rate, done)) return
+        // Le fichier existe en Opus (WebM) ou en MP3 : le premier présent qui se lit.
+        if (Audio.variants(path).any { it.removePrefix("${Audio.DIR}/") in bundled && playAsset(it, rate, done) }) return
         speech.speak(text, rate, done)
     }
 
-    fun stop() {
+    private fun halt() {
         token++
         val interrupted = onStopped
         onStopped = null
@@ -101,6 +162,13 @@ class AudioPlayer(context: Context, private val settings: SettingsRepository) {
     } catch (_: Exception) {
         false
     }
+
+    private companion object {
+        /** Silence entre deux répliques d'un dialogue. */
+        const val GAP_MS = 450L
+        const val RESCUE_BASE_MS = 4_000L
+        const val RESCUE_PER_CHAR_MS = 250L
+    }
 }
 
 /** Synthèse vocale arabe du téléphone. */
@@ -112,6 +180,10 @@ class PhoneSpeech(context: Context) : TextToSpeech.OnInitListener {
 
     private val main = Handler(Looper.getMainLooper())
     private val callbacks = mutableMapOf<String, () -> Unit>()
+
+    /** Phrase en cours de lecture : on n'arrête la voix que si elle parle (l'arrêter puis la relancer aussitôt fait
+     * perdre la phrase suivante sur certains téléphones). */
+    private var current: String? = null
     private var pending: Triple<String, Float, (() -> Unit)?>? = null
     private val tts = TextToSpeech(context, this)
 
@@ -133,7 +205,10 @@ class PhoneSpeech(context: Context) : TextToSpeech.OnInitListener {
                     @Deprecated("Deprecated in Java")
                     override fun onError(utteranceId: String) = finish(utteranceId)
                     override fun onStop(utteranceId: String, interrupted: Boolean) {
-                        main.post { callbacks.remove(utteranceId) }
+                        main.post {
+                            callbacks.remove(utteranceId)
+                            if (current == utteranceId) current = null
+                        }
                     }
                 })
             }
@@ -145,7 +220,10 @@ class PhoneSpeech(context: Context) : TextToSpeech.OnInitListener {
     }
 
     private fun finish(utteranceId: String) {
-        main.post { callbacks.remove(utteranceId)?.invoke() }
+        main.post {
+            if (current == utteranceId) current = null
+            callbacks.remove(utteranceId)?.invoke()
+        }
     }
 
     fun speak(text: String, rate: Float, onDone: (() -> Unit)?) {
@@ -155,6 +233,7 @@ class PhoneSpeech(context: Context) : TextToSpeech.OnInitListener {
                 tts.setSpeechRate(BASE_RATE * rate)
                 val id = UUID.randomUUID().toString()
                 if (onDone != null) callbacks[id] = onDone
+                current = id
                 tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, id)
             }
             // Pas de voix : on n'enchaîne pas en silence, mais on ne bloque pas non plus un dialogue.
@@ -165,7 +244,8 @@ class PhoneSpeech(context: Context) : TextToSpeech.OnInitListener {
     fun stop() {
         pending = null
         callbacks.clear()
-        if (status == Status.READY) tts.stop()
+        if (status == Status.READY && current != null) tts.stop()
+        current = null
     }
 
     private companion object {

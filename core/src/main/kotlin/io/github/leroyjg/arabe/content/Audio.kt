@@ -9,12 +9,27 @@ data class AudioNeed(val text: String, val voiceKey: String)
 object Audio {
     const val DIR = "audio"
 
+    /**
+     * Formats possibles d'un audio, du préféré au plus ancien : Opus (dans un conteneur WebM, lu par Android depuis
+     * la version 5), deux fois plus léger que le MP3 pour une voix, adopté le 15 décembre ; puis MP3.
+     */
+    val EXTENSIONS = listOf("webm", "mp3")
+
     /** Nom du fichier : empreinte de la voix et du texte, donc régénéré dès que l'un d'eux change. */
     fun fileName(voice: Voice, text: String): String {
         val key = "${voice.provider}|${voice.name}|${voice.rate}|${ArabicScript.nfc(text)}"
         val digest = MessageDigest.getInstance("SHA-256").digest(key.toByteArray(Charsets.UTF_8))
         return digest.joinToString("") { "%02x".format(it) }.take(20) + ".mp3"
     }
+
+    /** Le même audio dans chacun des formats possibles ([EXTENSIONS], dans l'ordre de préférence). */
+    fun variants(path: String): List<String> {
+        val base = path.substringBeforeLast('.')
+        return EXTENSIONS.map { "$base.$it" }
+    }
+
+    /** Le fichier sans son extension (pour comparer deux formats du même audio). */
+    fun stem(path: String): String = path.substringBeforeLast('.')
 
     /** Chemin dans les assets de l'audio d'un texte. */
     fun path(course: Course, need: AudioNeed): String = "$DIR/" + fileName(course.voice(need.voiceKey), need.text)
@@ -38,9 +53,10 @@ object Audio {
     fun buildLetters(ar: String): String = ArabicScript.lettersOnly(ar)
 
     /**
-     * Les audios enregistrés (décision de l'utilisateur, « option A ») : le mot (ou la phrase) de chaque élément, et
-     * les lignes et les mots nouveaux des compréhensions orales, et la phrase des dictées sans élément (`typing` avec
-     * `ask: audio`), où la voix est le seul indice. Tout le reste est lu par la voix du téléphone.
+     * Les audios enregistrés (décision de l'utilisateur, « option A ») : le mot (ou la phrase) de chaque élément, les
+     * lignes et les mots nouveaux des compréhensions orales, les répliques des dialogues (15 décembre), et la phrase
+     * des dictées sans élément (`typing` avec `ask: audio`), où la voix est le seul indice. Tout le reste est lu par
+     * la voix du téléphone.
      * C'est la liste que `tools/generate_audio.py` génère et que la validation contrôle.
      */
     fun recorded(course: Course): Set<AudioNeed> {
@@ -54,6 +70,15 @@ object Audio {
                 out += AudioNeed(ArabicScript.nfc(line.ar), screen.speakers[line.speaker]?.voice ?: default)
             }
             is TranscriptScreen -> screen.glossary.forEach { out += AudioNeed(ArabicScript.nfc(it.ar), default) }
+            // Répliques des dialogues, chacune avec la voix de son personnage (ajouté le 15 décembre).
+            is DialogueScreen -> screen.lines.forEach { line ->
+                val voice = screen.speakers[line.speaker]?.voice ?: default
+                out += AudioNeed(ArabicScript.nfc(line.ar), voice)
+                // Les mots cliquables, prononcés seuls, dans la voix du personnage.
+                line.glosses.forEach { g ->
+                    line.words.getOrNull(g.w)?.let { out += AudioNeed(ArabicScript.nfc(GlossTag.spoken(it)), voice) }
+                }
+            }
             // Dictée sans élément : on n'a que la voix pour répondre (ajouté le 11 décembre).
             is TypingScreen -> if (screen.ask == TypingAsk.AUDIO && screen.item == null) {
                 screen.answers?.firstOrNull()?.let { out += AudioNeed(ArabicScript.nfc(it), default) }
@@ -113,7 +138,11 @@ object Audio {
                 add(screen.prompt.ar)
                 screen.choices.forEach { add(it.ar) }
             }
-            is DialogueScreen -> screen.lines.forEach { line -> add(line.ar, screen.speakers[line.speaker]?.voice) }
+            is DialogueScreen -> screen.lines.forEach { line ->
+                val voice = screen.speakers[line.speaker]?.voice
+                add(line.ar, voice)
+                line.glosses.forEach { g -> line.words.getOrNull(g.w)?.let { add(GlossTag.spoken(it), voice) } }
+            }
             is ListeningScreen -> screen.lines.forEach { line -> add(line.ar, screen.speakers[line.speaker]?.voice) }
             is TranscriptScreen -> screen.glossary.forEach { add(it.ar) }
             is SortScreen -> screen.cards.forEach { add(it.ar) }

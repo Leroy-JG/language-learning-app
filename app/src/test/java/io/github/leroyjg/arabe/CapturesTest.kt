@@ -28,11 +28,13 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureScreenRoboImage
+import io.github.leroyjg.arabe.content.DialogueScreen
 import io.github.leroyjg.arabe.content.TranscriptScreen
 import io.github.leroyjg.arabe.data.ActivityResultEntity
 import io.github.leroyjg.arabe.data.ContentState
 import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.activity.ActivityScreen
+import io.github.leroyjg.arabe.ui.activity.DialogueContent
 import io.github.leroyjg.arabe.ui.activity.Playback
 import io.github.leroyjg.arabe.ui.activity.TranscriptContent
 import io.github.leroyjg.arabe.ui.theme.ArabeTheme
@@ -180,6 +182,27 @@ class CapturesTest {
             compose.onNode(hasScrollAction()).performScrollToNode(hasText(app.getString(R.string.transcript_glossary)))
             capture("10-ecoute-texte-fin")
         }.onFailure { println("Captures de la transcription : $it") }
+
+        // Un dialogue du tome 2 et ses mots cliquables (docs/dialogues.md) : la réplique, la bulle d'un mot, sa légende.
+        runCatching {
+            val ready = app.container.content.state.value as ContentState.Ready
+            val dialogue = ready.course.activity("medine-t2.l01.dialogue-1")!!.screens.first() as DialogueScreen
+            val playback = Playback(ready.course, app.container.audio)
+            show {
+                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                    Column(Modifier.verticalScroll(rememberScrollState()).statusBarsPadding().padding(20.dp)) {
+                        DialogueContent(dialogue, playback)
+                    }
+                }
+            }
+            capture("11-dialogue-mots")
+            compose.onNode(hasText("سَاعَتَكَ")).performScrollTo().performClick()
+            compose.waitForIdle()
+            capture("12-dialogue-bulle")
+            compose.onNode(hasText(app.getString(R.string.gloss_show_legend))).performClick()
+            compose.waitForIdle()
+            capture("13-dialogue-legende")
+        }.onFailure { println("Captures du dialogue : $it") }
     }
 
     /** Un historique fictif : une série de 5 jours jusqu'à aujourd'hui, et quelques jours épars avant. */
