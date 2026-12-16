@@ -8,64 +8,86 @@
       "id": "medine-t3.l17.dialogue-2#1",
       "type": "dialogue",
       "title": "Un nouvel étudiant venu du Canada",
+      "translation": false,
       "intro": "Le jeune homme se présente : il s'appelle Muḥammad et vient du Canada. Il s'est converti à l'islam en 1981. Il tend au professeur la lettre du directeur et parle du beau Coran qu'on lui a offert et de l'université.",
       "speakers": { "M": { "name": "Le professeur", "voice": "m1" }, "S": { "name": "Muḥammad", "voice": "m6" } },
       "lines": [
-        {
-          "speaker": "S",
-          "ar": "اِسْمِي مُحَمَّدُ بْنُ وِلْيَمَ، وَأَنَا مِنْ كَنَدَا.",
-          "fr": "Je m'appelle Muḥammad ibn Wilyam et je viens du Canada."
-        },
-        {
-          "speaker": "M",
-          "ar": "تَفَضَّلْ وَاجْلِسْ هُنَا. أَحَدِيثُ عَهْدٍ بِالْإِسْلَامِ أَنْتَ؟",
-          "fr": "Je t'en prie, assieds-toi ici. Es-tu un nouveau musulman ?"
-        },
+        { "speaker": "S", "ar": "اِسْمِي مُحَمَّدُ بْنُ وِلْيَمَ، وَأَنَا مِنْ كَنَدَا.", "fr": "Je m'appelle Muḥammad ibn Wilyam et je viens du Canada.", "glosses": [
+          { "w": 1, "fr": "Muḥammad", "tags": "npr nom", "note": "sans tanwin devant {ar|بْنُ}" },
+          { "w": 2, "fr": "fils (de)", "tags": "n m nom", "note": "sans alif entre un prénom et celui du père" },
+          { "w": 3, "fr": "Wilyam", "tags": "npr gen", "note": "sans kasra : nom propre étranger de plus de trois lettres" },
+          { "w": 6, "fr": "le Canada", "tags": "npr gen" }
+        ] },
+        { "speaker": "M", "ar": "تَفَضَّلْ وَاجْلِسْ هُنَا. أَحَدِيثُ عَهْدٍ بِالْإِسْلَامِ أَنْتَ؟", "fr": "Je t'en prie, assieds-toi ici. Es-tu un nouveau musulman ?", "glosses": [
+          { "w": 0, "fr": "je t'en prie", "tags": "v imp 2 m sg" },
+          { "w": 1, "fr": "et assieds-toi", "tags": "v imp 2 m sg" },
+          { "w": 3, "fr": "es-tu nouveau", "tags": "adj m nom", "note": "{ar|أَ} (la question) + {ar|حَدِيثُ} ; {ar|حَدِيثُ عَهْدٍ بِالْإِسْلَامِ} « nouveau dans l'islam »" },
+          { "w": 4, "fr": "lien", "tags": "n m gen" }
+        ] },
         { "speaker": "S", "ar": "نَعَمْ.", "fr": "Oui." },
-        {
-          "speaker": "M",
-          "ar": "الْحَمْدُ لِلَّهِ الَّذِي هَدَانَا لِلْإِسْلَامِ. مَتَى أَسْلَمْتَ يَا أَخِي الْكَرِيمَ؟",
-          "fr": "Louange à Allah qui nous a guidés vers l'islam. Quand t'es-tu converti, cher frère ?"
-        },
-        {
-          "speaker": "S",
-          "ar": "أَسْلَمْتُ عَامَ أَلْفٍ وَتِسْعِمِائَةٍ وَوَاحِدٍ وَثَمَانِينَ بِالتَّقْوِيمِ الْمِيلَادِيِّ.",
-          "fr": "Je me suis converti en l'an 1981 du calendrier grégorien."
-        },
-        { "speaker": "M", "ar": "أَأَسْلَمَ أَبَوَاكَ؟", "fr": "Tes parents se sont-ils convertis ?" },
-        {
-          "speaker": "S",
-          "ar": "لَمَّا يُسْلِمْ أَبِي. هَدَاهُ اللَّهُ. أَمَّا أُمِّي فَأَسْلَمَتْ وَالْحَمْدُ لِلَّهِ.",
-          "fr": "Mon père ne s'est pas encore converti ; qu'Allah le guide. Quant à ma mère, elle s'est convertie, louange à Allah."
-        },
-        { "speaker": "M", "ar": "مَاذَا يَعْمَلُ أَبُوكَ؟", "fr": "Que fait ton père ?" },
-        {
-          "speaker": "S",
-          "ar": "هُوَ مُدِيرُ مُتْحَفٍ. هَاءَ خِطَابَ الْمُدِيرِ.",
-          "fr": "Il est directeur d'un musée. Tiens, la lettre du directeur."
-        },
-        {
-          "speaker": "M",
-          "ar": "إِنَّ الْمُدِيرَ يُثْنِي عَلَيْكَ كَثِيرًا.",
-          "fr": "(Il lit la lettre.) Le directeur te couvre d'éloges."
-        },
-        { "speaker": "S", "ar": "جَزَاهُ اللَّهُ خَيْرًا.", "fr": "Qu'Allah le récompense en bien." },
-        {
-          "speaker": "M",
-          "ar": "مِنْ أَيْنَ لَكَ هٰذَا الْمُصْحَفُ الْجَمِيلُ الَّذِي بِيَدِكَ؟",
-          "fr": "D'où te vient ce beau Coran que tu tiens à la main ?"
-        },
-        { "speaker": "S", "ar": "أَعْطَانِيهِ الْمُدِيرُ.", "fr": "Le directeur me l'a offert." },
-        {
-          "speaker": "M",
-          "ar": "وَاللَّهِ لَقَدْ سُرِرْتُ كَثِيرًا بِلِقَائِكَ، وَإِنِّي مُعْجَبٌ بِكَ. كَيْفَ وَجَدْتَ الْجَامِعَةَ الْإِسْلَامِيَّةَ؟",
-          "fr": "Par Allah, j'ai été très heureux de te rencontrer et je suis impressionné par toi. Comment as-tu trouvé l'Université islamique ?"
-        },
-        {
-          "speaker": "S",
-          "ar": "أَعْجَبَتْنِي كَثِيرًا. إِنَّهَا جَامِعَةٌ فَرِيدَةٌ يَدْرُسُ فِيهَا أَبْنَاءُ الْمُسْلِمِينَ مِنْ مَشَارِقِ الْأَرْضِ وَمَغَارِبِهَا.",
-          "fr": "Elle m'a beaucoup plu. C'est une université unique en son genre, où étudient des fils de musulmans venus de l'orient et de l'occident de la terre."
-        }
+        { "speaker": "M", "ar": "الْحَمْدُ لِلَّهِ الَّذِي هَدَانَا لِلْإِسْلَامِ. مَتَى أَسْلَمْتَ يَا أَخِي الْكَرِيمَ؟", "fr": "Louange à Allah qui nous a guidés vers l'islam. Quand t'es-tu converti, cher frère ?", "glosses": [
+          { "w": 3, "fr": "nous a guidés", "tags": "v passe 3 m sg", "note": "{ar|هَدَى} + {ar|نَا} « nous »" },
+          { "w": 6, "fr": "t'es-tu converti", "tags": "v passe 2 m sg", "note": "mesure {ar|أَفْعَلَ}" },
+          { "w": 9, "fr": "cher", "tags": "adj m acc", "note": "{ar|يَا أَخِي الْكَرِيمَ} : à l'accusatif, comme le nom appelé annexé" }
+        ] },
+        { "speaker": "S", "ar": "أَسْلَمْتُ عَامَ أَلْفٍ وَتِسْعِمِائَةٍ وَوَاحِدٍ وَثَمَانِينَ بِالتَّقْوِيمِ الْمِيلَادِيِّ.", "fr": "Je me suis converti en l'an 1981 du calendrier grégorien.", "glosses": [
+          { "w": 0, "fr": "je me suis converti", "tags": "v passe 1 sg" },
+          { "w": 2, "fr": "mille", "tags": "n gen", "note": "ici, on lit les milliers, les centaines, les unités puis les dizaines : 1981" },
+          { "w": 3, "fr": "et neuf cents", "tags": "n gen" },
+          { "w": 4, "fr": "et un", "tags": "n gen" },
+          { "w": 5, "fr": "et quatre-vingts", "tags": "n gen" },
+          { "w": 6, "fr": "selon le calendrier", "tags": "n m gen" },
+          { "w": 7, "fr": "grégorien", "tags": "adj m gen", "note": "nom de relation de {ar|مِيلَادٌ} « la naissance » (de ʿĪsā)" }
+        ] },
+        { "speaker": "M", "ar": "أَأَسْلَمَ أَبَوَاكَ؟", "fr": "Tes parents se sont-ils convertis ?", "glosses": [
+          { "w": 0, "fr": "se sont-ils convertis", "tags": "v passe 3 m sg", "note": "{ar|أَ} (la question) + {ar|أَسْلَمَ} ; le sujet ({ar|أَبَوَاكَ}) vient après : le verbe reste au singulier" },
+          { "w": 1, "fr": "tes parents", "tags": "n m du nom", "note": "{ar|أَبَوَانِ} « le père et la mère » + {ar|كَ} : le {ar|نِ} tombe dans l'annexion" }
+        ] },
+        { "speaker": "S", "ar": "لَمَّا يُسْلِمْ أَبِي. هَدَاهُ اللَّهُ. أَمَّا أُمِّي فَأَسْلَمَتْ وَالْحَمْدُ لِلَّهِ.", "fr": "Mon père ne s'est pas encore converti ; qu'Allah le guide. Quant à ma mère, elle s'est convertie, louange à Allah.", "glosses": [
+          { "w": 0, "fr": "pas encore", "tags": "part", "note": "{ar|لَمَّا} + un jussif : « pas encore »" },
+          { "w": 1, "fr": "s'est converti", "tags": "v present 3 m sg jus" },
+          { "w": 2, "fr": "mon père", "tags": "n m" },
+          { "w": 3, "fr": "qu'Il le guide", "tags": "v passe 3 m sg", "note": "{ar|هَدَى} + {ar|هُ} : ici, un passé qui exprime une prière" },
+          { "w": 6, "fr": "ma mère", "tags": "n f" },
+          { "w": 7, "fr": "elle s'est convertie", "tags": "v passe 3 f sg", "note": "{ar|فَ} (après {ar|أَمَّا}) + {ar|أَسْلَمَتْ}" }
+        ] },
+        { "speaker": "M", "ar": "مَاذَا يَعْمَلُ أَبُوكَ؟", "fr": "Que fait ton père ?", "glosses": [
+          { "w": 2, "fr": "ton père", "tags": "n m nom", "note": "{ar|أَبٌ} + {ar|كَ} : annexé (ici à {ar|كَ}), il prend un {ar|و} au nominatif" }
+        ] },
+        { "speaker": "S", "ar": "هُوَ مُدِيرُ مُتْحَفٍ. هَاءَ خِطَابَ الْمُدِيرِ.", "fr": "Il est directeur d'un musée. Tiens, la lettre du directeur.", "glosses": [
+          { "w": 2, "fr": "un musée", "tags": "n m gen" },
+          { "w": 3, "fr": "tiens", "tags": "expr" },
+          { "w": 4, "fr": "la lettre (de)", "tags": "n m acc", "note": "complément de {ar|هَاءَ}" }
+        ] },
+        { "speaker": "M", "ar": "إِنَّ الْمُدِيرَ يُثْنِي عَلَيْكَ كَثِيرًا.", "fr": "(Il lit la lettre.) Le directeur te couvre d'éloges.", "glosses": [
+          { "w": 2, "fr": "couvre d'éloges", "tags": "v present 3 m sg nom", "note": "{ar|أَثْنَى عَلَى} « faire l'éloge de »" }
+        ] },
+        { "speaker": "S", "ar": "جَزَاهُ اللَّهُ خَيْرًا.", "fr": "Qu'Allah le récompense en bien.", "glosses": [
+          { "w": 0, "fr": "qu'Il le récompense", "tags": "v passe 3 m sg", "note": "{ar|جَزَى} + {ar|هُ} : ici, un passé qui exprime une prière" }
+        ] },
+        { "speaker": "M", "ar": "مِنْ أَيْنَ لَكَ هٰذَا الْمُصْحَفُ الْجَمِيلُ الَّذِي بِيَدِكَ؟", "fr": "D'où te vient ce beau Coran que tu tiens à la main ?", "glosses": [
+          { "w": 2, "fr": "à toi", "tags": "prep", "note": "{ar|مِنْ أَيْنَ لَكَ هٰذَا؟} « d'où te vient ceci ? »" },
+          { "w": 7, "fr": "dans ta main", "tags": "n f gen" }
+        ] },
+        { "speaker": "S", "ar": "أَعْطَانِيهِ الْمُدِيرُ.", "fr": "Le directeur me l'a offert.", "glosses": [
+          { "w": 0, "fr": "me l'a offert", "tags": "v passe 3 m sg", "note": "{ar|أَعْطَى} + {ar|نِي} « me » + {ar|هِ} « le » : deux compléments" }
+        ] },
+        { "speaker": "M", "ar": "وَاللَّهِ لَقَدْ سُرِرْتُ كَثِيرًا بِلِقَائِكَ، وَإِنِّي مُعْجَبٌ بِكَ. كَيْفَ وَجَدْتَ الْجَامِعَةَ الْإِسْلَامِيَّةَ؟", "fr": "Par Allah, j'ai été très heureux de te rencontrer et je suis impressionné par toi. Comment as-tu trouvé l'Université islamique ?", "glosses": [
+          { "w": 1, "fr": "vraiment", "tags": "part", "note": "{ar|لَ} d'insistance + {ar|قَدْ}" },
+          { "w": 2, "fr": "j'ai été heureux", "tags": "v passe passif 1 sg", "note": "passif de {ar|سَرَّ} « réjouir » : devant {ar|تُ}, les deux {ar|ر} se séparent" },
+          { "w": 4, "fr": "de te rencontrer", "tags": "nact m gen" },
+          { "w": 5, "fr": "et je", "tags": "part", "note": "{ar|وَ} + {ar|إِنَّ} + {ar|ي}" },
+          { "w": 6, "fr": "impressionné", "tags": "pp m nom", "note": "{ar|مُعْجَبٌ بِ} « admiratif de »" },
+          { "w": 9, "fr": "as-tu trouvé", "tags": "v passe 2 m sg" }
+        ] },
+        { "speaker": "S", "ar": "أَعْجَبَتْنِي كَثِيرًا. إِنَّهَا جَامِعَةٌ فَرِيدَةٌ يَدْرُسُ فِيهَا أَبْنَاءُ الْمُسْلِمِينَ مِنْ مَشَارِقِ الْأَرْضِ وَمَغَارِبِهَا.", "fr": "Elle m'a beaucoup plu. C'est une université unique en son genre, où étudient des fils de musulmans venus de l'orient et de l'occident de la terre.", "glosses": [
+          { "w": 0, "fr": "elle m'a plu", "tags": "v passe 3 f sg", "note": "{ar|أَعْجَبَتْ} + {ar|نِي} « me »" },
+          { "w": 4, "fr": "unique", "tags": "adj f nom" },
+          { "w": 5, "fr": "étudient", "tags": "v present 3 m sg nom", "note": "le sujet vient après : le verbe reste au singulier" },
+          { "w": 7, "fr": "les fils (de)", "tags": "n m pl nom" },
+          { "w": 10, "fr": "les orients (de)", "tags": "n m pl gen", "note": "pluriel de {ar|مَشْرِقٌ}" },
+          { "w": 12, "fr": "et ses occidents", "tags": "n m pl gen", "note": "pluriel de {ar|مَغْرِبٌ}" }
+        ] }
       ]
     },
     {

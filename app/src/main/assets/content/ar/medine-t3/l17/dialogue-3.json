@@ -8,6 +8,7 @@
       "id": "medine-t3.l17.dialogue-3#1",
       "type": "dialogue",
       "title": "Deux versets et un télégramme",
+      "translation": false,
       "intro": "Le professeur écrit deux versets au tableau et demande à Hārūn de les lire (après l'invocation contre Satan et la basmala). Puis il interroge ses étudiants. Soudain, Isḥāq entre.",
       "speakers": {
         "M": { "name": "Le professeur", "voice": "m1" },
@@ -20,57 +21,87 @@
         "Q": { "name": "Isḥāq", "voice": "m7" }
       },
       "lines": [
-        { "speaker": "M", "ar": "اِقْرَأِ الْآيَتَيْنِ يَا هَارُونُ.", "fr": "Lis les deux versets, Hārūn." },
-        {
-          "speaker": "H",
-          "ar": "يُرِيدُونَ أَنْ يُطْفِئُوا نُورَ اللَّهِ بِأَفْوَاهِهِمْ وَيَأْبَى اللَّهُ إِلَّا أَنْ يُتِمَّ نُورَهُ وَلَوْ كَرِهَ الْكَافِرُونَ. هُوَ الَّذِي أَرْسَلَ رَسُولَهُ بِالْهُدَى وَدِينِ الْحَقِّ لِيُظْهِرَهُ عَلَى الدِّينِ كُلِّهِ وَلَوْ كَرِهَ الْمُشْرِكُونَ.",
-          "fr": "« Ils veulent éteindre la lumière d'Allah avec leurs bouches, mais Allah refuse tout autre chose que de parachever sa lumière, même si les incroyants le détestent. C'est lui qui a envoyé son messager avec la guidance et la religion de vérité, pour la faire triompher sur toute autre religion, même si les polythéistes le détestent. » (Coran 9:32-33)"
-        },
-        {
-          "speaker": "M",
-          "ar": "فَكِّرُوا فِي هَاتَيْنِ الْآيَتَيْنِ، ثُمَّ أَجِيبُوا عَنِ الْأَسْئِلَةِ الْمُوَجَّهَةِ إِلَيْكُمْ. مَاذَا يُرِيدُ الْكُفَّارُ يَا إِدْرِيسُ؟",
-          "fr": "Réfléchissez à ces deux versets, puis répondez aux questions qui vous sont adressées. Que veulent les incroyants, Idrīs ?"
-        },
-        {
-          "speaker": "I",
-          "ar": "يُرِيدُونَ إِطْفَاءَ نُورِ اللَّهِ.",
-          "fr": "Ils veulent éteindre la lumière d'Allah."
-        },
-        { "speaker": "M", "ar": "أَيُمْكِنُ هٰذَا يَا عَلِيُّ؟", "fr": "Est-ce possible, ʿAlī ?" },
-        { "speaker": "A", "ar": "لَا، لَهٰذَا مُسْتَحِيلٌ.", "fr": "Non, c'est bel et bien impossible." },
+        { "speaker": "M", "ar": "اِقْرَأِ الْآيَتَيْنِ يَا هَارُونُ.", "fr": "Lis les deux versets, Hārūn.", "glosses": [
+          { "w": 1, "fr": "les deux versets", "tags": "n f du acc" },
+          { "w": 3, "fr": "Hārūn", "tags": "npr inv" }
+        ] },
+        { "speaker": "H", "ar": "يُرِيدُونَ أَنْ يُطْفِئُوا نُورَ اللَّهِ بِأَفْوَاهِهِمْ وَيَأْبَى اللَّهُ إِلَّا أَنْ يُتِمَّ نُورَهُ وَلَوْ كَرِهَ الْكَافِرُونَ. هُوَ الَّذِي أَرْسَلَ رَسُولَهُ بِالْهُدَى وَدِينِ الْحَقِّ لِيُظْهِرَهُ عَلَى الدِّينِ كُلِّهِ وَلَوْ كَرِهَ الْمُشْرِكُونَ.", "fr": "« Ils veulent éteindre la lumière d'Allah avec leurs bouches, mais Allah refuse tout autre chose que de parachever sa lumière, même si les incroyants le détestent. C'est lui qui a envoyé son messager avec la guidance et la religion de vérité, pour la faire triompher sur toute autre religion, même si les polythéistes le détestent. » (Coran 9:32-33)", "glosses": [
+          { "w": 2, "fr": "éteindre", "tags": "v present 3 m pl acc", "note": "présent de {ar|أَطْفَأَ}, à l'accusatif après {ar|أَنْ} : le {ar|نَ} tombe" },
+          { "w": 3, "fr": "la lumière (de)", "tags": "n m acc" },
+          { "w": 5, "fr": "avec leurs bouches", "tags": "n m pl gen", "note": "pluriel de {ar|فَمٌ}" },
+          { "w": 6, "fr": "et refuse", "tags": "v present 3 m sg nom", "note": "sa fin ({ar|ى}) ne montre pas le nominatif" },
+          { "w": 8, "fr": "sauf", "tags": "part", "note": "{ar|يَأْبَى إِلَّا أَنْ} « refuse tout, sauf de »" },
+          { "w": 10, "fr": "parachever", "tags": "v present 3 m sg acc", "note": "présent de {ar|أَتَمَّ}" },
+          { "w": 11, "fr": "sa lumière", "tags": "n m acc" },
+          { "w": 12, "fr": "même si", "tags": "part" },
+          { "w": 13, "fr": "détestent", "tags": "v passe 3 m sg", "note": "le sujet vient après : le verbe reste au singulier" },
+          { "w": 19, "fr": "avec la guidance", "tags": "n m gen", "note": "sa fin ({ar|ى}) ne montre pas le génitif" },
+          { "w": 20, "fr": "et la religion (de)", "tags": "n m gen" },
+          { "w": 21, "fr": "la vérité", "tags": "n m gen" },
+          { "w": 22, "fr": "pour la faire triompher", "tags": "v present 3 m sg acc", "note": "{ar|لِ} du but + {ar|يُظْهِرَ} + {ar|هُ}" },
+          { "w": 25, "fr": "tout entière", "tags": "n gen", "note": "{ar|كُلِّ} + {ar|هِ} : il renforce {ar|الدِّينِ}" },
+          { "w": 26, "fr": "même si", "tags": "part" },
+          { "w": 28, "fr": "les polythéistes", "tags": "pa m pl nom" }
+        ] },
+        { "speaker": "M", "ar": "فَكِّرُوا فِي هَاتَيْنِ الْآيَتَيْنِ، ثُمَّ أَجِيبُوا عَنِ الْأَسْئِلَةِ الْمُوَجَّهَةِ إِلَيْكُمْ. مَاذَا يُرِيدُ الْكُفَّارُ يَا إِدْرِيسُ؟", "fr": "Réfléchissez à ces deux versets, puis répondez aux questions qui vous sont adressées. Que veulent les incroyants, Idrīs ?", "glosses": [
+          { "w": 0, "fr": "réfléchissez", "tags": "v imp 2 m pl" },
+          { "w": 2, "fr": "ces deux", "tags": "dem f du gen", "note": "duel féminin de {ar|هٰذِهِ}" },
+          { "w": 3, "fr": "versets", "tags": "n f du gen" },
+          { "w": 5, "fr": "répondez", "tags": "v imp 2 m pl", "note": "impératif de {ar|أَجَابَ}" },
+          { "w": 8, "fr": "adressées", "tags": "pp f gen" },
+          { "w": 12, "fr": "les incroyants", "tags": "n m pl nom", "note": "pluriel de {ar|كَافِرٌ}" }
+        ] },
+        { "speaker": "I", "ar": "يُرِيدُونَ إِطْفَاءَ نُورِ اللَّهِ.", "fr": "Ils veulent éteindre la lumière d'Allah.", "glosses": [
+          { "w": 1, "fr": "éteindre", "tags": "nact m acc", "note": "nom d'action de {ar|أَطْفَأَ}" },
+          { "w": 2, "fr": "la lumière (de)", "tags": "n m gen" }
+        ] },
+        { "speaker": "M", "ar": "أَيُمْكِنُ هٰذَا يَا عَلِيُّ؟", "fr": "Est-ce possible, ʿAlī ?", "glosses": [
+          { "w": 0, "fr": "est-ce possible", "tags": "v present 3 m sg nom", "note": "{ar|أَ} (la question) + {ar|يُمْكِنُ}" }
+        ] },
+        { "speaker": "A", "ar": "لَا، لَهٰذَا مُسْتَحِيلٌ.", "fr": "Non, c'est bel et bien impossible.", "glosses": [
+          { "w": 1, "fr": "(bel et bien) ceci", "tags": "dem m sg inv", "note": "{ar|لَ} d'insistance + {ar|هٰذَا}" },
+          { "w": 2, "fr": "impossible", "tags": "pa m nom" }
+        ] },
         { "speaker": "M", "ar": "وَمَاذَا يُرِيدُ اللَّهُ يَا يُونُسُ؟", "fr": "Et que veut Allah, Yūnus ?" },
-        { "speaker": "Y", "ar": "يُرِيدُ إِتْمَامَ نُورِهِ.", "fr": "Il veut parachever sa lumière." },
-        {
-          "speaker": "M",
-          "ar": "أَتَذْكُرُ آيَةً أُخْرَى فِي هٰذَا الْمَعْنَى يَا شُعَيْبُ؟",
-          "fr": "Te rappelles-tu un autre verset dans ce sens, Shuʿayb ?"
-        },
-        {
-          "speaker": "U",
-          "ar": "نَعَمْ. قَالَ تَعَالَى فِي سُورَةِ الصَّفِّ: وَاللَّهُ مُتِمُّ نُورِهِ وَلَوْ كَرِهَ الْكَافِرُونَ.",
-          "fr": "Oui. Il (le Très-Haut) a dit dans la sourate aṣ-Ṣaff : « Allah parachèvera sa lumière, même si les incroyants le détestent » (Coran 61:8)."
-        },
-        {
-          "speaker": "M",
-          "ar": "بِمَ أَرْسَلَ اللَّهُ رَسُولَهُ يَا مُحَمَّدُ؟",
-          "fr": "Avec quoi Allah a-t-il envoyé son messager, Muḥammad ?"
-        },
-        {
-          "speaker": "S",
-          "ar": "أَرْسَلَهُ بِالْهُدَى وَدِينِ الْحَقِّ.",
-          "fr": "Il l'a envoyé avec la guidance et la religion de vérité."
-        },
-        {
-          "speaker": "M",
-          "ar": "الْآنَ تَأْتِي وَقَدْ أَوْشَكَ الدَّرْسُ أَنْ يَنْتَهِيَ؟",
-          "fr": "Tu arrives maintenant, alors que le cours est sur le point de finir ?"
-        },
-        {
-          "speaker": "Q",
-          "ar": "مَعْذِرَةً يَا أُسْتَاذُ. ذَهَبْتُ إِلَى مَكْتَبِ الْبَرِيدِ لِإِرْسَالِ بَرْقِيَّةٍ. فَقَدْ وَصَلَ أَخِي الْبَارِحَةَ، فَأَرْسَلْتُ بَرْقِيَّةً إِلَى أَبِي أُخْبِرُهُ فِيهَا بِسَلَامَةِ وُصُولِهِ.",
-          "fr": "Excusez-moi, monsieur. Je suis allé au bureau de poste pour envoyer un télégramme. Mon frère est arrivé hier, alors j'ai envoyé un télégramme à mon père pour l'informer de son arrivée sans encombre."
-        },
-        { "speaker": "M", "ar": "لَا بَأْسَ.", "fr": "Ce n'est pas grave." }
+        { "speaker": "Y", "ar": "يُرِيدُ إِتْمَامَ نُورِهِ.", "fr": "Il veut parachever sa lumière.", "glosses": [
+          { "w": 1, "fr": "parachever", "tags": "nact m acc" },
+          { "w": 2, "fr": "sa lumière", "tags": "n m gen" }
+        ] },
+        { "speaker": "M", "ar": "أَتَذْكُرُ آيَةً أُخْرَى فِي هٰذَا الْمَعْنَى يَا شُعَيْبُ؟", "fr": "Te rappelles-tu un autre verset dans ce sens, Shuʿayb ?", "glosses": [
+          { "w": 0, "fr": "te rappelles-tu", "tags": "v present 2 m sg nom" },
+          { "w": 7, "fr": "Shuʿayb", "tags": "npr inv" }
+        ] },
+        { "speaker": "U", "ar": "نَعَمْ. قَالَ تَعَالَى فِي سُورَةِ الصَّفِّ: وَاللَّهُ مُتِمُّ نُورِهِ وَلَوْ كَرِهَ الْكَافِرُونَ.", "fr": "Oui. Il (le Très-Haut) a dit dans la sourate aṣ-Ṣaff : « Allah parachèvera sa lumière, même si les incroyants le détestent » (Coran 61:8).", "glosses": [
+          { "w": 5, "fr": "le rang", "tags": "n m gen", "note": "{ar|سُورَةُ الصَّفِّ} « la sourate du Rang »" },
+          { "w": 7, "fr": "parachèvera", "tags": "pa m nom", "note": "participe actif de {ar|أَتَمَّ}, annexé à {ar|نُورِهِ}" },
+          { "w": 9, "fr": "même si", "tags": "part" }
+        ] },
+        { "speaker": "M", "ar": "بِمَ أَرْسَلَ اللَّهُ رَسُولَهُ يَا مُحَمَّدُ؟", "fr": "Avec quoi Allah a-t-il envoyé son messager, Muḥammad ?", "glosses": [
+          { "w": 0, "fr": "avec quoi", "tags": "interr", "note": "{ar|بِ} + {ar|مَا} : l'alif de {ar|مَا} qui interroge tombe après une préposition" }
+        ] },
+        { "speaker": "S", "ar": "أَرْسَلَهُ بِالْهُدَى وَدِينِ الْحَقِّ.", "fr": "Il l'a envoyé avec la guidance et la religion de vérité.", "glosses": [
+          { "w": 0, "fr": "il l'a envoyé", "tags": "v passe 3 m sg" },
+          { "w": 1, "fr": "avec la guidance", "tags": "n m gen" }
+        ] },
+        { "speaker": "M", "ar": "الْآنَ تَأْتِي وَقَدْ أَوْشَكَ الدَّرْسُ أَنْ يَنْتَهِيَ؟", "fr": "Tu arrives maintenant, alors que le cours est sur le point de finir ?", "glosses": [
+          { "w": 1, "fr": "tu arrives", "tags": "v present 2 m sg nom" },
+          { "w": 2, "fr": "alors que", "tags": "part", "note": "le {ar|وَ} de l'état + {ar|قَدْ}" },
+          { "w": 3, "fr": "est sur le point", "tags": "v passe 3 m sg", "note": "verbe d'approche, comme {ar|كَادَ}" },
+          { "w": 6, "fr": "finir", "tags": "v present 3 m sg acc" }
+        ] },
+        { "speaker": "Q", "ar": "مَعْذِرَةً يَا أُسْتَاذُ. ذَهَبْتُ إِلَى مَكْتَبِ الْبَرِيدِ لِإِرْسَالِ بَرْقِيَّةٍ. فَقَدْ وَصَلَ أَخِي الْبَارِحَةَ، فَأَرْسَلْتُ بَرْقِيَّةً إِلَى أَبِي أُخْبِرُهُ فِيهَا بِسَلَامَةِ وُصُولِهِ.", "fr": "Excusez-moi, monsieur. Je suis allé au bureau de poste pour envoyer un télégramme. Mon frère est arrivé hier, alors j'ai envoyé un télégramme à mon père pour l'informer de son arrivée sans encombre.", "glosses": [
+          { "w": 0, "fr": "excusez-moi", "tags": "n f acc" },
+          { "w": 7, "fr": "pour envoyer", "tags": "nact m gen" },
+          { "w": 8, "fr": "un télégramme", "tags": "n f gen" },
+          { "w": 9, "fr": "car", "tags": "part", "note": "{ar|فَ} + {ar|قَدْ}" },
+          { "w": 13, "fr": "alors j'ai envoyé", "tags": "v passe 1 sg" },
+          { "w": 17, "fr": "pour l'informer", "tags": "v present 1 sg nom", "note": "« je l'informe » : {ar|أُخْبِرُ} + {ar|هُ}" },
+          { "w": 19, "fr": "du bon déroulement (de)", "tags": "n f gen", "note": "{ar|بِسَلَامَةِ وُصُولِهِ} « de son arrivée sans encombre »" },
+          { "w": 20, "fr": "son arrivée", "tags": "nact m gen" }
+        ] },
+        { "speaker": "M", "ar": "لَا بَأْسَ.", "fr": "Ce n'est pas grave.", "glosses": [
+          { "w": 1, "fr": "mal", "tags": "n m", "note": "{ar|لَا بَأْسَ} « ce n'est pas grave »" }
+        ] }
       ]
     },
     {
