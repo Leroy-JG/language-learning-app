@@ -8,39 +8,52 @@
       "id": "medine-t2.l30.dialogue-1#1",
       "type": "dialogue",
       "title": "Deux nouveaux étudiants",
+      "translation": false,
       "intro": "Deux jeunes gens se tiennent à la porte, et le professeur leur parle. Écoute les formes du duel : {ar|اُدْخُلَا}, {ar|أَنْتُمَا}, {ar|وَصَلْتُمَا}.",
       "speakers": { "M": { "name": "Le professeur", "voice": "m1" }, "H": { "name": "Ḥasan", "voice": "m13" } },
       "lines": [
-        { "speaker": "M", "ar": "اُدْخُلَا. مَنْ أَنْتُمَا؟", "fr": "Entrez, vous deux. Qui êtes-vous ?" },
-        { "speaker": "H", "ar": "نَحْنُ طَالِبَانِ جَدِيدَانِ.", "fr": "Nous sommes deux nouveaux étudiants." },
-        {
-          "speaker": "M",
-          "ar": "مَرْحَبًا بِكُمَا. مِنْ أَيْنَ أَنْتُمَا؟",
-          "fr": "Bienvenue à vous deux. D'où êtes-vous ?"
-        },
-        { "speaker": "H", "ar": "نَحْنُ مِنَ الصِّينِ.", "fr": "Nous sommes de Chine." },
-        {
-          "speaker": "M",
-          "ar": "مَتَى وَصَلْتُمَا إِلَى الْمَدِينَةِ الْمُنَوَّرَةِ؟",
-          "fr": "Quand êtes-vous arrivés à Médine ?"
-        },
-        { "speaker": "H", "ar": "وَصَلْنَا أَمْسِ.", "fr": "Nous sommes arrivés hier." },
-        { "speaker": "M", "ar": "أَتَوْأَمَانِ أَنْتُمَا؟", "fr": "Êtes-vous jumeaux ?" },
-        {
-          "speaker": "H",
-          "ar": "نَعَمْ، وَكَيْفَ عَرَفْتَ ذٰلِكَ يَا أُسْتَاذُ؟",
-          "fr": "Oui. Et comment as-tu su cela, professeur ?"
-        },
-        {
-          "speaker": "M",
-          "ar": "عَرَفْتُ مِنَ الشَّبَهِ الَّذِي بَيْنَكُمَا. مَا أَسْمَاؤُكُمَا؟",
-          "fr": "Je l'ai su à la ressemblance qui est entre vous. Quels sont vos noms ?"
-        },
-        {
-          "speaker": "H",
-          "ar": "اِسْمِي الْحَسَنُ، وَأَخِي اسْمُهُ الْحُسَيْنُ.",
-          "fr": "Mon nom est al-Ḥasan, et le nom de mon frère est al-Ḥusayn."
-        }
+        { "speaker": "M", "ar": "اُدْخُلَا. مَنْ أَنْتُمَا؟", "fr": "Entrez, vous deux. Qui êtes-vous ?", "glosses": [
+          { "w": 0, "fr": "entrez (vous deux)", "tags": "v imp 2 m du", "note": "impératif pour deux : un {ar|ا} à la fin" },
+          { "w": 2, "fr": "vous deux", "tags": "pron 2 du" }
+        ] },
+        { "speaker": "H", "ar": "نَحْنُ طَالِبَانِ جَدِيدَانِ.", "fr": "Nous sommes deux nouveaux étudiants.", "glosses": [
+          { "w": 1, "fr": "deux étudiants", "tags": "n m du nom", "note": "duel de {ar|طَالِبٌ} : au nominatif, {ar|◌َانِ}" },
+          { "w": 2, "fr": "nouveaux", "tags": "adj m du nom" }
+        ] },
+        { "speaker": "M", "ar": "مَرْحَبًا بِكُمَا. مِنْ أَيْنَ أَنْتُمَا؟", "fr": "Bienvenue à vous deux. D'où êtes-vous ?", "glosses": [
+          { "w": 0, "fr": "bienvenue", "tags": "expr" },
+          { "w": 1, "fr": "à vous deux", "tags": "prep", "note": "{ar|بِ} + {ar|كُمَا} « vous deux »" }
+        ] },
+        { "speaker": "H", "ar": "نَحْنُ مِنَ الصِّينِ.", "fr": "Nous sommes de Chine.", "glosses": [
+          { "w": 2, "fr": "la Chine", "tags": "npr gen" }
+        ] },
+        { "speaker": "M", "ar": "مَتَى وَصَلْتُمَا إِلَى الْمَدِينَةِ الْمُنَوَّرَةِ؟", "fr": "Quand êtes-vous arrivés à Médine ?", "glosses": [
+          { "w": 1, "fr": "êtes-vous arrivés (vous deux)", "tags": "v passe 2 du", "note": "{ar|تُمَا} : « vous deux », pour des hommes ou des femmes" },
+          { "w": 4, "fr": "l'illuminée", "tags": "adj f gen" }
+        ] },
+        { "speaker": "H", "ar": "وَصَلْنَا أَمْسِ.", "fr": "Nous sommes arrivés hier.", "glosses": [
+          { "w": 0, "fr": "nous sommes arrivés", "tags": "v passe 1 pl" }
+        ] },
+        { "speaker": "M", "ar": "أَتَوْأَمَانِ أَنْتُمَا؟", "fr": "Êtes-vous jumeaux ?", "glosses": [
+          { "w": 0, "fr": "êtes-vous jumeaux", "tags": "n m du nom", "note": "{ar|أَ} (la question) + {ar|تَوْأَمَانِ}, duel de {ar|تَوْأَمٌ} « un jumeau »" }
+        ] },
+        { "speaker": "H", "ar": "نَعَمْ، وَكَيْفَ عَرَفْتَ ذٰلِكَ يَا أُسْتَاذُ؟", "fr": "Oui. Et comment as-tu su cela, professeur ?", "glosses": [
+          { "w": 2, "fr": "as-tu su", "tags": "v passe 2 m sg" }
+        ] },
+        { "speaker": "M", "ar": "عَرَفْتُ مِنَ الشَّبَهِ الَّذِي بَيْنَكُمَا. مَا أَسْمَاؤُكُمَا؟", "fr": "Je l'ai su à la ressemblance qui est entre vous. Quels sont vos noms ?", "glosses": [
+          { "w": 0, "fr": "je l'ai su", "tags": "v passe 1 sg" },
+          { "w": 2, "fr": "la ressemblance", "tags": "n m gen" },
+          { "w": 4, "fr": "entre vous deux", "tags": "adv", "note": "{ar|بَيْنَ} + {ar|كُمَا} « vous deux »" },
+          { "w": 5, "fr": "quels", "tags": "interr" },
+          { "w": 6, "fr": "vos noms", "tags": "n m pl nom", "note": "pluriel de {ar|اِسْمٌ} + {ar|كُمَا} « vos (à vous deux) » ; la hamza, qui porte la damma, s'écrit ici sur un {ar|و}" }
+        ] },
+        { "speaker": "H", "ar": "اِسْمِي الْحَسَنُ، وَأَخِي اسْمُهُ الْحُسَيْنُ.", "fr": "Mon nom est al-Ḥasan, et le nom de mon frère est al-Ḥusayn.", "glosses": [
+          { "w": 0, "fr": "mon nom", "tags": "n m" },
+          { "w": 1, "fr": "al-Ḥasan", "tags": "npr nom" },
+          { "w": 2, "fr": "et mon frère", "tags": "n m" },
+          { "w": 3, "fr": "son nom", "tags": "n m nom", "note": "l'alif de {ar|اِسْمٌ} ne se prononce pas ici" },
+          { "w": 4, "fr": "al-Ḥusayn", "tags": "npr nom" }
+        ] }
       ]
     },
     {

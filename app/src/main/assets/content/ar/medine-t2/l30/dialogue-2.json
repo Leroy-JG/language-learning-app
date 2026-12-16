@@ -8,6 +8,7 @@
       "id": "medine-t2.l30.dialogue-2#1",
       "type": "dialogue",
       "title": "Les frères, les sœurs et les études",
+      "translation": false,
       "intro": "Le professeur interroge les jumeaux sur leur famille et sur leurs études. Écoute les verbes au duel : {ar|يَعْمَلَانِ}, {ar|دَرَسَا}, {ar|مَاتَتَا}.",
       "speakers": {
         "M": { "name": "Le professeur", "voice": "m1" },
@@ -15,43 +16,85 @@
         "Q": { "name": "Ḥusayn", "voice": "m7" }
       },
       "lines": [
-        { "speaker": "M", "ar": "أَلَكُمَا إِخْوَةٌ وَأَخَوَاتٌ؟", "fr": "Avez-vous des frères et des sœurs ?" },
-        {
-          "speaker": "H",
-          "ar": "نَعَمْ. لَنَا أَخَوَانِ وَأُخْتَانِ.",
-          "fr": "Oui. Nous avons deux frères et deux sœurs."
-        },
-        {
-          "speaker": "H",
-          "ar": "أَمَّا الْأَخَوَانِ فَيَعْمَلَانِ فِي مَكْتَبِ خُطُوطٍ جَوِّيَّةٍ. وَقَدْ دَرَسَا فِي مَعْهَدِ اللُّغَةِ هٰذَا قَبْلَ سَنَوَاتٍ.",
-          "fr": "Quant aux deux frères, ils travaillent dans un bureau de compagnie aérienne. Ils ont étudié dans cet institut de langue il y a quelques années."
-        },
-        {
-          "speaker": "H",
-          "ar": "وَأَمَّا الْأُخْتَانِ فَتَدْرُسَانِ فِي الْمَدْرَسَةِ الثَّانَوِيَّةِ. كَانَتْ لَنَا أُخْتَانِ أُخْرَيَانِ مَاتَتَا فِي الصِّغَرِ.",
-          "fr": "Quant aux deux sœurs, elles étudient au lycée. Nous avions deux autres sœurs, qui sont mortes toutes petites."
-        },
-        {
-          "speaker": "M",
-          "ar": "فِي أَيِّ كُلِّيَّةٍ تُرِيدَانِ أَنْ تَدْرُسَا بَعْدَ دِرَاسَةِ اللُّغَةِ الْعَرَبِيَّةِ؟",
-          "fr": "Dans quelle faculté voulez-vous étudier, après l'étude de la langue arabe ?"
-        },
-        {
-          "speaker": "Q",
-          "ar": "أُرِيدُ أَنْ أَدْرُسَ بِكُلِّيَّةِ الشَّرِيعَةِ. أَمَّا الْحَسَنُ فَيُرِيدُ أَنْ يَدْرُسَ بِكُلِّيَّةِ الْقُرْآنِ الْكَرِيمِ.",
-          "fr": "Je veux étudier à la faculté de la charia. Quant à al-Ḥasan, il veut étudier à la faculté du Noble Coran."
-        },
-        { "speaker": "M", "ar": "وَفَّقَكُمَا اللَّهُ.", "fr": "Qu'Allah vous fasse réussir, vous deux." },
-        {
-          "speaker": "H",
-          "ar": "نُرِيدُ أَنْ نَذْهَبَ إِلَى الْمُرَاقِبِ.",
-          "fr": "Nous voulons aller voir le surveillant."
-        },
-        {
-          "speaker": "M",
-          "ar": "لَا تَذْهَبَا إِلَيْهِ الْآنَ فَإِنَّهُ مَشْغُولٌ. يُمْكِنُكُمَا أَنْ تَذْهَبَا إِلَيْهِ بَعْدَ انْتِهَاءِ الْحِصَّةِ. اِذْهَبَا الْآنَ إِلَى الْمَكْتَبَةِ وَخُذَا الْكُتُبَ الْمُقَرَّرَةَ.",
-          "fr": "N'allez pas le voir maintenant, car il est occupé. Vous pouvez aller le voir après la fin de la séance. Allez maintenant à la bibliothèque et prenez les livres au programme."
-        }
+        { "speaker": "M", "ar": "أَلَكُمَا إِخْوَةٌ وَأَخَوَاتٌ؟", "fr": "Avez-vous des frères et des sœurs ?", "glosses": [
+          { "w": 0, "fr": "avez-vous (vous deux)", "tags": "prep", "note": "{ar|أَ} (la question) + {ar|لِ} « à » + {ar|كُمَا} : devant un pronom, {ar|لِ} devient {ar|لَ}" },
+          { "w": 1, "fr": "des frères", "tags": "n m pl nom" },
+          { "w": 2, "fr": "et des sœurs", "tags": "n f pl nom", "note": "pluriel de {ar|أُخْتٌ}" }
+        ] },
+        { "speaker": "H", "ar": "نَعَمْ. لَنَا أَخَوَانِ وَأُخْتَانِ.", "fr": "Oui. Nous avons deux frères et deux sœurs.", "glosses": [
+          { "w": 1, "fr": "nous avons", "tags": "prep", "note": "{ar|لَ} + {ar|نَا} « à nous »" },
+          { "w": 2, "fr": "deux frères", "tags": "n m du nom", "note": "duel de {ar|أَخٌ} : un {ar|و} revient" },
+          { "w": 3, "fr": "et deux sœurs", "tags": "n f du nom", "note": "duel de {ar|أُخْتٌ}" }
+        ] },
+        { "speaker": "H", "ar": "أَمَّا الْأَخَوَانِ فَيَعْمَلَانِ فِي مَكْتَبِ خُطُوطٍ جَوِّيَّةٍ. وَقَدْ دَرَسَا فِي مَعْهَدِ اللُّغَةِ هٰذَا قَبْلَ سَنَوَاتٍ.", "fr": "Quant aux deux frères, ils travaillent dans un bureau de compagnie aérienne. Ils ont étudié dans cet institut de langue il y a quelques années.", "glosses": [
+          { "w": 0, "fr": "quant à", "tags": "part", "note": "{ar|أَمَّا} … {ar|فَ} : la suite commence par {ar|فَ}" },
+          { "w": 1, "fr": "les deux frères", "tags": "n m du nom" },
+          { "w": 2, "fr": "ils travaillent (eux deux)", "tags": "v present 3 m du nom", "note": "{ar|فَ} + {ar|يَعْمَلَانِ} : pour deux, {ar|◌َانِ} à la fin" },
+          { "w": 4, "fr": "le bureau (de)", "tags": "n m gen" },
+          { "w": 5, "fr": "lignes", "tags": "n m pl gen", "note": "pluriel de {ar|خَطٌّ} ; {ar|خُطُوطٌ جَوِّيَّةٌ} « une compagnie aérienne » (mot à mot : des lignes aériennes)" },
+          { "w": 6, "fr": "aériennes", "tags": "adj f gen", "note": "un pluriel d'objets prend le plus souvent l'adjectif au féminin singulier" },
+          { "w": 7, "fr": "et (déjà)", "tags": "part", "note": "{ar|وَ} + {ar|قَدْ}" },
+          { "w": 8, "fr": "ils ont étudié (eux deux)", "tags": "v passe 3 m du" },
+          { "w": 10, "fr": "l'institut (de)", "tags": "n m gen" },
+          { "w": 11, "fr": "la langue", "tags": "n f gen" },
+          { "w": 12, "fr": "ce", "tags": "dem m sg inv", "note": "{ar|مَعْهَدِ اللُّغَةِ هٰذَا} « cet institut de langue » : ici, le démonstratif vient après le nom annexé et son complément" },
+          { "w": 13, "fr": "il y a", "tags": "adv acc", "note": "{ar|قَبْلَ سَنَوَاتٍ} « il y a quelques années » (mot à mot : avant des années)" },
+          { "w": 14, "fr": "années", "tags": "n f pl gen", "note": "pluriel de {ar|سَنَةٌ}" }
+        ] },
+        { "speaker": "H", "ar": "وَأَمَّا الْأُخْتَانِ فَتَدْرُسَانِ فِي الْمَدْرَسَةِ الثَّانَوِيَّةِ. كَانَتْ لَنَا أُخْتَانِ أُخْرَيَانِ مَاتَتَا فِي الصِّغَرِ.", "fr": "Quant aux deux sœurs, elles étudient au lycée. Nous avions deux autres sœurs, qui sont mortes toutes petites.", "glosses": [
+          { "w": 1, "fr": "les deux sœurs", "tags": "n f du nom" },
+          { "w": 2, "fr": "elles étudient (elles deux)", "tags": "v present 3 f du nom", "note": "{ar|فَ} + {ar|تَدْرُسَانِ}" },
+          { "w": 5, "fr": "secondaire", "tags": "adj f gen", "note": "{ar|الْمَدْرَسَةُ الثَّانَوِيَّةُ} « le lycée »" },
+          { "w": 6, "fr": "il y avait", "tags": "v passe 3 f sg", "note": "{ar|كَانَتْ لَنَا} « nous avions » ; au féminin, car son nom ({ar|أُخْتَانِ}) est féminin" },
+          { "w": 7, "fr": "à nous", "tags": "prep" },
+          { "w": 8, "fr": "deux sœurs", "tags": "n f du nom", "note": "nom de {ar|كَانَتْ}, placé après {ar|لَنَا}" },
+          { "w": 9, "fr": "autres", "tags": "adj f du nom", "note": "duel de {ar|أُخْرَى} : le {ar|ى} devient {ar|ي}" },
+          { "w": 10, "fr": "elles sont mortes (elles deux)", "tags": "v passe 3 f du", "note": "passé de {ar|مَاتَ}" },
+          { "w": 12, "fr": "l'enfance", "tags": "n m gen", "note": "{ar|فِي الصِّغَرِ} « toutes petites »" }
+        ] },
+        { "speaker": "M", "ar": "فِي أَيِّ كُلِّيَّةٍ تُرِيدَانِ أَنْ تَدْرُسَا بَعْدَ دِرَاسَةِ اللُّغَةِ الْعَرَبِيَّةِ؟", "fr": "Dans quelle faculté voulez-vous étudier, après l'étude de la langue arabe ?", "glosses": [
+          { "w": 1, "fr": "quelle", "tags": "interr gen", "note": "au génitif après {ar|فِي}" },
+          { "w": 2, "fr": "faculté", "tags": "n f gen" },
+          { "w": 3, "fr": "voulez-vous (vous deux)", "tags": "v present 2 du nom" },
+          { "w": 5, "fr": "étudier", "tags": "v present 2 du acc", "note": "à l'accusatif après {ar|أَنْ} : le {ar|نِ} tombe" },
+          { "w": 7, "fr": "l'étude", "tags": "nact f gen", "note": "nom d'action de {ar|دَرَسَ}" },
+          { "w": 8, "fr": "la langue", "tags": "n f gen" },
+          { "w": 9, "fr": "arabe", "tags": "adj f gen" }
+        ] },
+        { "speaker": "Q", "ar": "أُرِيدُ أَنْ أَدْرُسَ بِكُلِّيَّةِ الشَّرِيعَةِ. أَمَّا الْحَسَنُ فَيُرِيدُ أَنْ يَدْرُسَ بِكُلِّيَّةِ الْقُرْآنِ الْكَرِيمِ.", "fr": "Je veux étudier à la faculté de la charia. Quant à al-Ḥasan, il veut étudier à la faculté du Noble Coran.", "glosses": [
+          { "w": 0, "fr": "je veux", "tags": "v present 1 sg nom" },
+          { "w": 2, "fr": "étudier", "tags": "v present 1 sg acc" },
+          { "w": 3, "fr": "à la faculté (de)", "tags": "n f gen" },
+          { "w": 4, "fr": "la charia", "tags": "n f gen" },
+          { "w": 5, "fr": "quant à", "tags": "part" },
+          { "w": 7, "fr": "il veut", "tags": "v present 3 m sg nom", "note": "{ar|فَ} (après {ar|أَمَّا}) + {ar|يُرِيدُ}" },
+          { "w": 9, "fr": "étudier", "tags": "v present 3 m sg acc" },
+          { "w": 11, "fr": "le Coran", "tags": "n m gen" },
+          { "w": 12, "fr": "noble", "tags": "adj m gen" }
+        ] },
+        { "speaker": "M", "ar": "وَفَّقَكُمَا اللَّهُ.", "fr": "Qu'Allah vous fasse réussir, vous deux.", "glosses": [
+          { "w": 0, "fr": "qu'Il vous fasse réussir", "tags": "v passe 3 m sg", "note": "{ar|وَفَّقَ} + {ar|كُمَا} « vous deux » : ici, un passé qui exprime une prière" }
+        ] },
+        { "speaker": "H", "ar": "نُرِيدُ أَنْ نَذْهَبَ إِلَى الْمُرَاقِبِ.", "fr": "Nous voulons aller voir le surveillant.", "glosses": [
+          { "w": 0, "fr": "nous voulons", "tags": "v present 1 pl nom" },
+          { "w": 2, "fr": "aller", "tags": "v present 1 pl acc" },
+          { "w": 4, "fr": "le surveillant", "tags": "n m gen" }
+        ] },
+        { "speaker": "M", "ar": "لَا تَذْهَبَا إِلَيْهِ الْآنَ فَإِنَّهُ مَشْغُولٌ. يُمْكِنُكُمَا أَنْ تَذْهَبَا إِلَيْهِ بَعْدَ انْتِهَاءِ الْحِصَّةِ. اِذْهَبَا الْآنَ إِلَى الْمَكْتَبَةِ وَخُذَا الْكُتُبَ الْمُقَرَّرَةَ.", "fr": "N'allez pas le voir maintenant, car il est occupé. Vous pouvez aller le voir après la fin de la séance. Allez maintenant à la bibliothèque et prenez les livres au programme.", "glosses": [
+          { "w": 0, "fr": "ne… pas", "tags": "part", "note": "{ar|لَا} de l'interdiction" },
+          { "w": 1, "fr": "allez (vous deux)", "tags": "v present 2 du jus", "note": "au jussif après {ar|لَا} de l'interdiction : le {ar|نِ} tombe" },
+          { "w": 2, "fr": "vers lui", "tags": "prep" },
+          { "w": 4, "fr": "car il", "tags": "part", "note": "{ar|فَ} + {ar|إِنَّ} + {ar|هُ}" },
+          { "w": 5, "fr": "occupé", "tags": "adj m nom" },
+          { "w": 6, "fr": "vous pouvez (vous deux)", "tags": "v present 3 m sg nom", "note": "« il vous est possible » : son sujet est {ar|أَنْ تَذْهَبَا} ; + {ar|كُمَا} « vous deux »" },
+          { "w": 8, "fr": "aller", "tags": "v present 2 du acc", "note": "à l'accusatif après {ar|أَنْ} : le {ar|نِ} tombe" },
+          { "w": 11, "fr": "la fin", "tags": "nact m gen", "note": "l'alif ne se prononce pas après {ar|بَعْدَ}" },
+          { "w": 12, "fr": "la séance", "tags": "n f gen" },
+          { "w": 13, "fr": "allez (vous deux)", "tags": "v imp 2 du" },
+          { "w": 17, "fr": "et prenez (vous deux)", "tags": "v imp 2 du", "note": "{ar|خُذَا}, impératif de {ar|أَخَذَ} pour deux : la hamza tombe" },
+          { "w": 18, "fr": "les livres", "tags": "n m pl acc" },
+          { "w": 19, "fr": "au programme", "tags": "adj f acc", "note": "un pluriel d'objets prend le plus souvent l'adjectif au féminin singulier" }
+        ] }
       ]
     },
     {
