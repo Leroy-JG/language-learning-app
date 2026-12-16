@@ -8,6 +8,7 @@
       "id": "medine-t3.l11.dialogue-2#1",
       "type": "dialogue",
       "title": "Un nouvel étudiant",
+      "translation": false,
       "intro": "Le surveillant amène un nouvel étudiant. L'enseignant fait sa connaissance.",
       "speakers": {
         "M": { "name": "L'enseignant", "voice": "m1" },
@@ -16,40 +17,42 @@
         "N": { "name": "La scène", "voice": "f3" }
       },
       "lines": [
-        {
-          "speaker": "N",
-          "ar": "يَدْخُلُ الْمُرَاقِبُ وَمَعَهُ طَالِبٌ جَدِيدٌ، وَيُسَلِّمَانِ.",
-          "fr": "Le surveillant entre avec un nouvel étudiant, et ils saluent."
-        },
+        { "speaker": "N", "ar": "يَدْخُلُ الْمُرَاقِبُ وَمَعَهُ طَالِبٌ جَدِيدٌ، وَيُسَلِّمَانِ.", "fr": "Le surveillant entre avec un nouvel étudiant, et ils saluent.", "glosses": [
+          { "w": 2, "fr": "et avec lui", "tags": "adv", "note": "le {ar|وَ} de l'état + {ar|مَعَ} + {ar|هُ}" },
+          { "w": 5, "fr": "et saluent (tous deux)", "tags": "v present 3 m du nom" }
+        ] },
         { "speaker": "S", "ar": "هٰذَا طَالِبٌ جَدِيدٌ.", "fr": "Voici un nouvel étudiant." },
-        { "speaker": "M", "ar": "أَهْلًا وَسَهْلًا. كَيْفَ حَالُكَ؟", "fr": "Bienvenue. Comment vas-tu ?" },
-        { "speaker": "U", "ar": "بِخَيْرٍ وَالْحَمْدُ لِلَّهِ.", "fr": "Bien, louange à Allah." },
+        { "speaker": "M", "ar": "أَهْلًا وَسَهْلًا. كَيْفَ حَالُكَ؟", "fr": "Bienvenue. Comment vas-tu ?", "glosses": [
+          { "w": 0, "fr": "bienvenue", "tags": "expr", "note": "{ar|أَهْلًا وَسَهْلًا}" }
+        ] },
+        { "speaker": "U", "ar": "بِخَيْرٍ وَالْحَمْدُ لِلَّهِ.", "fr": "Bien, louange à Allah.", "glosses": [
+          { "w": 0, "fr": "bien", "tags": "n m gen" }
+        ] },
         { "speaker": "M", "ar": "مَا اسْمُكَ؟", "fr": "Quel est ton nom ?" },
         { "speaker": "U", "ar": "مُنِيرٌ.", "fr": "Munīr." },
-        { "speaker": "M", "ar": "أَأَلْمَانِيٌّ أَنْتَ؟", "fr": "Es-tu allemand ?" },
-        { "speaker": "U", "ar": "لَا. بِرِيطَانِيٌّ.", "fr": "Non. Britannique." },
-        {
-          "speaker": "M",
-          "ar": "أَيْنَ دَرَسْتَ اللُّغَةَ الْعَرَبِيَّةَ يَا مُنِيرُ؟",
-          "fr": "Où as-tu étudié la langue arabe, Munīr ?"
-        },
-        {
-          "speaker": "U",
-          "ar": "دَرَسْتُهَا فِي مَدْرَسَةٍ إِسْلَامِيَّةٍ.",
-          "fr": "Je l'ai étudiée dans une école islamique."
-        },
-        {
-          "speaker": "M",
-          "ar": "أَفِي بِرِيطَانِيَا مَدَارِسُ إِسْلَامِيَّةٌ؟",
-          "fr": "Y a-t-il des écoles islamiques en Grande-Bretagne ?"
-        },
+        { "speaker": "M", "ar": "أَأَلْمَانِيٌّ أَنْتَ؟", "fr": "Es-tu allemand ?", "glosses": [
+          { "w": 0, "fr": "es-tu allemand", "tags": "adj m nom", "note": "{ar|أَ} (la question) + {ar|أَلْمَانِيٌّ}" }
+        ] },
+        { "speaker": "U", "ar": "لَا. بِرِيطَانِيٌّ.", "fr": "Non. Britannique.", "glosses": [
+          { "w": 1, "fr": "britannique", "tags": "adj m nom" }
+        ] },
+        { "speaker": "M", "ar": "أَيْنَ دَرَسْتَ اللُّغَةَ الْعَرَبِيَّةَ يَا مُنِيرُ؟", "fr": "Où as-tu étudié la langue arabe, Munīr ?" },
+        { "speaker": "U", "ar": "دَرَسْتُهَا فِي مَدْرَسَةٍ إِسْلَامِيَّةٍ.", "fr": "Je l'ai étudiée dans une école islamique.", "glosses": [
+          { "w": 0, "fr": "je l'ai étudiée", "tags": "v passe 1 sg", "note": "{ar|دَرَسْتُ} + {ar|هَا} « la »" }
+        ] },
+        { "speaker": "M", "ar": "أَفِي بِرِيطَانِيَا مَدَارِسُ إِسْلَامِيَّةٌ؟", "fr": "Y a-t-il des écoles islamiques en Grande-Bretagne ?", "glosses": [
+          { "w": 0, "fr": "y a-t-il en", "tags": "prep", "note": "{ar|أَ} (la question) + {ar|فِي} : le prédicat ({ar|فِي بِرِيطَانِيَا}) vient avant le sujet indéfini ({ar|مَدَارِسُ})" },
+          { "w": 1, "fr": "la Grande-Bretagne", "tags": "npr gen", "note": "sa fin ({ar|ا}) ne montre pas le génitif" },
+          { "w": 2, "fr": "des écoles", "tags": "n f pl nom", "note": "pluriel de {ar|مَدْرَسَةٌ} : sans tanwin" }
+        ] },
         { "speaker": "U", "ar": "نَعَمْ.", "fr": "Oui." },
-        { "speaker": "M", "ar": "كَمْ مَدْرَسَةً هُنَاكَ؟", "fr": "Combien d'écoles y a-t-il là-bas ?" },
-        {
-          "speaker": "U",
-          "ar": "لَا أَدْرِي بِالضَّبْطِ. الْمَدَارِسُ كَثِيرَةٌ.",
-          "fr": "Je ne sais pas exactement. Les écoles sont nombreuses."
-        }
+        { "speaker": "M", "ar": "كَمْ مَدْرَسَةً هُنَاكَ؟", "fr": "Combien d'écoles y a-t-il là-bas ?", "glosses": [
+          { "w": 1, "fr": "écoles", "tags": "n f sg acc", "note": "après {ar|كَمْ}, le nom est d'ordinaire au singulier et à l'accusatif" }
+        ] },
+        { "speaker": "U", "ar": "لَا أَدْرِي بِالضَّبْطِ. الْمَدَارِسُ كَثِيرَةٌ.", "fr": "Je ne sais pas exactement. Les écoles sont nombreuses.", "glosses": [
+          { "w": 1, "fr": "je sais", "tags": "v present 1 sg nom", "note": "présent de {ar|دَرَى}" },
+          { "w": 2, "fr": "exactement", "tags": "n m gen" }
+        ] }
       ]
     },
     {
