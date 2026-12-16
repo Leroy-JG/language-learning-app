@@ -180,7 +180,7 @@ class ReviewPlannerTest {
     @Test
     fun `séance de grammaire, exercices du point choisi, rappel de la règle si demandé`() {
         assertTrue(planner.grammarTopics.isNotEmpty())
-        assertTrue(planner.grammarTopics.all { it.file.type == ActivityType.GRAMMAR })
+        assertTrue(planner.grammarTopics.all { it.file.type == ActivityType.GRAMMAR || it.file.type == ActivityType.PRACTICE })
         for (topic in planner.grammarTopics) {
             val plain = planner.grammarSession(topic, withReminder = false)
             assertTrue(plain.isNotEmpty(), "aucun exercice pour ${topic.id}")

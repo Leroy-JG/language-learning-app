@@ -22,7 +22,7 @@ MCQ_MODES = {"ar-fr": "arabe → français", "fr-ar": "français → arabe",
              "audio-ar": "audio → arabe", "icon-ar": "image → arabe"}
 MATCH_MODES = {"ar-fr": "arabe ↔ français", "audio-ar": "audio ↔ arabe", "sing-plur": "singulier ↔ pluriel"}
 ASK = {"fr": "à partir du français", "audio": "dictée", "question": "répondre à la question", "gap": "compléter la phrase"}
-ACT_TYPES = {"vocabulary": "Vocabulaire", "grammar": "Grammaire", "dialogue": "Dialogue",
+ACT_TYPES = {"vocabulary": "Vocabulaire", "grammar": "Grammaire", "practice": "Exercices", "dialogue": "Dialogue",
              "review": "Révision", "quiz": "Quiz", "test": "Défi", "exam": "Grand défi",
              "listening": "Compréhension orale"}
 FORMATS = {"voice_message": "🎙️ Message vocal", "phone_call": "📞 Appel téléphonique", "conversation": "💬 Conversation",

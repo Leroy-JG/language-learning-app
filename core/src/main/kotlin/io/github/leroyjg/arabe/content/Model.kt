@@ -97,6 +97,13 @@ data class Item(
 enum class ActivityType {
     @SerialName("vocabulary") VOCABULARY,
     @SerialName("grammar") GRAMMAR,
+
+    /**
+     * Exercices : une leçon qui fait pratiquer, sans règle nouvelle (les exercices du livre du professeur, ou
+     * l'entraînement d'une règle déjà vue). Étiquette à part dans le parcours (demande de l'utilisateur, 16 décembre,
+     * pour alterner les sortes de leçons) ; pour Réviser et les badges, elle compte comme une leçon de grammaire.
+     */
+    @SerialName("practice") PRACTICE,
     @SerialName("dialogue") DIALOGUE,
     @SerialName("review") REVIEW,
     @SerialName("quiz") QUIZ,

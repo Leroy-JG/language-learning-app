@@ -1,6 +1,5 @@
 package io.github.leroyjg.arabe.badges
 
-import io.github.leroyjg.arabe.content.ActivityType
 import io.github.leroyjg.arabe.content.Course
 import io.github.leroyjg.arabe.review.CardKind
 import io.github.leroyjg.arabe.review.Grade
@@ -105,7 +104,7 @@ data class CardFacts(
             reminder: Boolean,
         ): CardFacts {
             val items = cards.filter { it.kind == CardKind.ITEM && course.item(it.key)?.review == true }
-            val grammar = cards.filter { it.kind == CardKind.GRAMMAR && course.activity(it.key)?.file?.type == ActivityType.GRAMMAR }
+            val grammar = cards.filter { it.kind == CardKind.GRAMMAR && course.activity(it.key)?.isGrammarTopic == true }
             val strong = { c: ReviewCard -> scheduler.mastery(c, today) == Mastery.STRONG }
             val inScope = { id: String -> course.chapterOfItem(id)?.levelId in perimetre }
             val matn = course.levels.firstOrNull { it.id == MATN_LEVEL }?.chapters.orEmpty()
