@@ -8,6 +8,7 @@
       "id": "medine-t4.l02.dialogue-3#1",
       "type": "dialogue",
       "title": "{ar|كَأَنَّ}, la télévision et le surveillant",
+      "translation": false,
       "intro": "Le professeur interroge Zuhayr sur le sens de {ar|كَأَنَّ}, puis reprend ʿAbdullah, qui somnole en classe parce qu'il a regardé un match. Il appelle ensuite le surveillant, qui arrive après la salutation et la poignée de main.",
       "speakers": {
         "M": { "name": "Le professeur", "voice": "m1" },
@@ -16,47 +17,52 @@
         "S": { "name": "Le surveillant", "voice": "m8" }
       },
       "lines": [
-        {
-          "speaker": "M",
-          "ar": "مَاذَا تُفِيدُ كَأَنَّ يَا زُهَيْرُ؟",
-          "fr": "Que veut dire « kaʾanna », Zuhayr ?"
-        },
-        {
-          "speaker": "Z",
-          "ar": "تُفِيدُ التَّشْبِيهَ، نَحْوَ: كَأَنَّ الْمَسْجِدَ مَدْرَسَةٌ، كَأَنَّ الْكِتَابَ مُدَرِّسٌ، وَكَذٰلِكَ تُفِيدُ الظَّنَّ، نَحْوَ: كَأَنَّنِي أَعْرِفُكَ.",
-          "fr": "Elle exprime la comparaison, comme : « on dirait que la mosquée est une école », « on dirait que le livre est un enseignant » ; et elle exprime aussi la supposition, comme : « il me semble que je te connais »."
-        },
-        {
-          "speaker": "M",
-          "ar": "أَحْسَنْتَ يَا زُهَيْرُ. مَا لَكَ تَنْعُسُ يَا عَبْدَ اللَّهِ؟",
-          "fr": "Bravo, Zuhayr. Qu'as-tu à somnoler, ʿAbdullah ?"
-        },
-        {
-          "speaker": "D",
-          "ar": "لَا تُؤَاخِذْنِي يَا أُسْتَاذُ، زُرْتُ الْبَارِحَةَ جَارًا لِي وَجَلَسْتُ عِنْدَهُ أُشَاهِدُ الْمُبَارَاةَ عَلَى شَاشَةِ التِّلْفَازِ إِلَى مُنْتَصَفِ اللَّيْلِ.",
-          "fr": "Ne m'en veux pas, professeur : hier soir, j'ai rendu visite à un voisin et je suis resté chez lui à regarder le match sur l'écran de télévision jusqu'à minuit."
-        },
-        {
-          "speaker": "M",
-          "ar": "مَا يَنْبَغِي لِطَالِبٍ أَنْ يُضَيِّعَ وَقْتَهُ فِي مُشَاهَدَةِ التِّلْفَازِ.",
-          "fr": "Il ne convient pas à un étudiant de gaspiller son temps à regarder la télévision."
-        },
-        {
-          "speaker": "D",
-          "ar": "أَرْجُو الْمُسَامَحَةَ يَا أُسْتَاذِي.",
-          "fr": "Je te prie de me pardonner, mon professeur."
-        },
-        { "speaker": "S", "ar": "أَنَادَيْتَنِي يَا أُسْتَاذُ؟", "fr": "Tu m'as appelé, professeur ?" },
-        {
-          "speaker": "M",
-          "ar": "نَعَمْ. مَتَى يَعُودُ الْمُدِيرُ مِنَ السَّفَرِ؟",
-          "fr": "Oui. Quand le directeur revient-il de voyage ?"
-        },
-        {
-          "speaker": "S",
-          "ar": "قَدْ يَعُودُ الْيَوْمَ إِنْ شَاءَ اللَّهُ.",
-          "fr": "Il se peut qu'il revienne aujourd'hui, si Allah le veut."
-        }
+        { "speaker": "M", "ar": "مَاذَا تُفِيدُ كَأَنَّ يَا زُهَيْرُ؟", "fr": "Que veut dire « kaʾanna », Zuhayr ?", "glosses": [
+          { "w": 1, "fr": "veut dire", "tags": "v present 3 f sg nom", "note": "« elle apporte (comme sens) » : présent de {ar|أَفَادَ}" }
+        ] },
+        { "speaker": "Z", "ar": "تُفِيدُ التَّشْبِيهَ، نَحْوَ: كَأَنَّ الْمَسْجِدَ مَدْرَسَةٌ، كَأَنَّ الْكِتَابَ مُدَرِّسٌ، وَكَذٰلِكَ تُفِيدُ الظَّنَّ، نَحْوَ: كَأَنَّنِي أَعْرِفُكَ.", "fr": "Elle exprime la comparaison, comme : « on dirait que la mosquée est une école », « on dirait que le livre est un enseignant » ; et elle exprime aussi la supposition, comme : « il me semble que je te connais ».", "glosses": [
+          { "w": 0, "fr": "elle exprime", "tags": "v present 3 f sg nom" },
+          { "w": 1, "fr": "la comparaison", "tags": "nact m acc", "note": "nom d'action de {ar|شَبَّهَ}" },
+          { "w": 10, "fr": "elle exprime", "tags": "v present 3 f sg nom" },
+          { "w": 11, "fr": "la supposition", "tags": "n m acc" },
+          { "w": 13, "fr": "il me semble que je", "tags": "part", "note": "{ar|كَأَنَّ} + {ar|نِي} « je »" }
+        ] },
+        { "speaker": "M", "ar": "أَحْسَنْتَ يَا زُهَيْرُ. مَا لَكَ تَنْعُسُ يَا عَبْدَ اللَّهِ؟", "fr": "Bravo, Zuhayr. Qu'as-tu à somnoler, ʿAbdullah ?", "glosses": [
+          { "w": 3, "fr": "qu'(as-tu)", "tags": "interr", "note": "{ar|مَا لَكَ تَنْعُسُ؟} « qu'as-tu à somnoler ? »" },
+          { "w": 4, "fr": "à toi", "tags": "prep" },
+          { "w": 5, "fr": "somnoler", "tags": "v present 2 m sg nom" },
+          { "w": 7, "fr": "ʿAbd (Allāh)", "tags": "npr acc", "note": "après {ar|يَا}, un nom annexé est à l'accusatif : ici la fatha" }
+        ] },
+        { "speaker": "D", "ar": "لَا تُؤَاخِذْنِي يَا أُسْتَاذُ، زُرْتُ الْبَارِحَةَ جَارًا لِي وَجَلَسْتُ عِنْدَهُ أُشَاهِدُ الْمُبَارَاةَ عَلَى شَاشَةِ التِّلْفَازِ إِلَى مُنْتَصَفِ اللَّيْلِ.", "fr": "Ne m'en veux pas, professeur : hier soir, j'ai rendu visite à un voisin et je suis resté chez lui à regarder le match sur l'écran de télévision jusqu'à minuit.", "glosses": [
+          { "w": 1, "fr": "m'en veux", "tags": "v present 2 m sg jus", "note": "au jussif après {ar|لَا} de l'interdiction ; présent de {ar|آخَذَ} (mesure {ar|فَاعَلَ}) + {ar|نِي}" },
+          { "w": 4, "fr": "j'ai rendu visite à", "tags": "v passe 1 sg" },
+          { "w": 6, "fr": "un voisin", "tags": "n m acc" },
+          { "w": 7, "fr": "à moi", "tags": "prep", "note": "{ar|جَارًا لِي} « un voisin à moi »" },
+          { "w": 10, "fr": "à regarder", "tags": "v present 1 sg nom", "note": "présent de {ar|شَاهَدَ} (mesure {ar|فَاعَلَ})" },
+          { "w": 11, "fr": "le match", "tags": "n f acc" },
+          { "w": 13, "fr": "l'écran (de)", "tags": "n f gen" },
+          { "w": 16, "fr": "le milieu (de)", "tags": "n m gen", "note": "{ar|مُنْتَصَفُ اللَّيْلِ} « minuit »" }
+        ] },
+        { "speaker": "M", "ar": "مَا يَنْبَغِي لِطَالِبٍ أَنْ يُضَيِّعَ وَقْتَهُ فِي مُشَاهَدَةِ التِّلْفَازِ.", "fr": "Il ne convient pas à un étudiant de gaspiller son temps à regarder la télévision.", "glosses": [
+          { "w": 1, "fr": "il convient", "tags": "v present 3 m sg nom" },
+          { "w": 4, "fr": "gaspiller", "tags": "v present 3 m sg acc", "note": "présent de {ar|ضَيَّعَ} (mesure {ar|فَعَّلَ})" },
+          { "w": 5, "fr": "son temps", "tags": "n m acc" },
+          { "w": 7, "fr": "regarder", "tags": "nact f gen", "note": "nom d'action de {ar|شَاهَدَ}" }
+        ] },
+        { "speaker": "D", "ar": "أَرْجُو الْمُسَامَحَةَ يَا أُسْتَاذِي.", "fr": "Je te prie de me pardonner, mon professeur.", "glosses": [
+          { "w": 1, "fr": "le pardon", "tags": "nact f acc", "note": "nom d'action de {ar|سَامَحَ}" },
+          { "w": 3, "fr": "mon professeur", "tags": "n m" }
+        ] },
+        { "speaker": "S", "ar": "أَنَادَيْتَنِي يَا أُسْتَاذُ؟", "fr": "Tu m'as appelé, professeur ?", "glosses": [
+          { "w": 0, "fr": "m'as-tu appelé", "tags": "v passe 2 m sg", "note": "{ar|أَ} (la question) + {ar|نَادَيْتَ} (mesure {ar|فَاعَلَ}) + {ar|نِي}" }
+        ] },
+        { "speaker": "M", "ar": "نَعَمْ. مَتَى يَعُودُ الْمُدِيرُ مِنَ السَّفَرِ؟", "fr": "Oui. Quand le directeur revient-il de voyage ?", "glosses": [
+          { "w": 2, "fr": "revient", "tags": "v present 3 m sg nom" }
+        ] },
+        { "speaker": "S", "ar": "قَدْ يَعُودُ الْيَوْمَ إِنْ شَاءَ اللَّهُ.", "fr": "Il se peut qu'il revienne aujourd'hui, si Allah le veut.", "glosses": [
+          { "w": 0, "fr": "il se peut que", "tags": "part", "note": "{ar|قَدْ} + un présent : « il se peut que »" },
+          { "w": 1, "fr": "revienne", "tags": "v present 3 m sg nom" }
+        ] }
       ]
     },
     {

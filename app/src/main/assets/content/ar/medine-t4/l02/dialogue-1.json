@@ -8,6 +8,7 @@
       "id": "medine-t4.l02.dialogue-1#1",
       "type": "dialogue",
       "title": "Un nouvel étudiant",
+      "translation": false,
       "intro": "Le professeur cherche Aḥmad, qui est absent. Un nouvel étudiant, Mujāhid, répond à ses questions : sa famille vient de l'Inde, mais son père a émigré en Australie.",
       "speakers": {
         "M": { "name": "Le professeur", "voice": "m1" },
@@ -16,39 +17,47 @@
       },
       "lines": [
         { "speaker": "M", "ar": "أَيْنَ أَحْمَدُ يَا إِخْوَانُ؟", "fr": "Où est Aḥmad, frères ?" },
-        {
-          "speaker": "A",
-          "ar": "سَافَرَ إِلَى مَكَّةَ لِعِيَادَةِ أَخِيهِ الْمَرِيضِ.",
-          "fr": "Il a voyagé à La Mecque pour rendre visite à son frère malade."
-        },
-        {
-          "speaker": "M",
-          "ar": "عَافَاهُ اللَّهُ. مَنْ أَنْتَ يَا أَخِي؟ كَأَنَّكَ طَالِبٌ جَدِيدٌ.",
-          "fr": "Qu'Allah le guérisse. Qui es-tu, mon frère ? On dirait que tu es un nouvel étudiant."
-        },
+        { "speaker": "A", "ar": "سَافَرَ إِلَى مَكَّةَ لِعِيَادَةِ أَخِيهِ الْمَرِيضِ.", "fr": "Il a voyagé à La Mecque pour rendre visite à son frère malade.", "glosses": [
+          { "w": 3, "fr": "pour rendre visite (à)", "tags": "nact f gen", "note": "{ar|عِيَادَةٌ} : la visite à un malade" },
+          { "w": 4, "fr": "son frère", "tags": "n m gen", "note": "{ar|أَخٌ} + {ar|هِ} : annexé (ici à {ar|هِ}), il prend un {ar|ي} au génitif" }
+        ] },
+        { "speaker": "M", "ar": "عَافَاهُ اللَّهُ. مَنْ أَنْتَ يَا أَخِي؟ كَأَنَّكَ طَالِبٌ جَدِيدٌ.", "fr": "Qu'Allah le guérisse. Qui es-tu, mon frère ? On dirait que tu es un nouvel étudiant.", "glosses": [
+          { "w": 0, "fr": "qu'Il le guérisse", "tags": "v passe 3 m sg", "note": "{ar|عَافَى} (mesure {ar|فَاعَلَ}) + {ar|هُ} : ici, un passé qui exprime une prière" }
+        ] },
         { "speaker": "J", "ar": "نَعَمْ. وَاسْمِي مُجَاهِدٌ.", "fr": "Oui. Et je m'appelle Mujāhid." },
         { "speaker": "M", "ar": "كَأَنَّكَ مِنَ الْهِنْدِ.", "fr": "On dirait que tu es de l'Inde." },
-        {
-          "speaker": "J",
-          "ar": "أَنَا أَصْلًا مِنَ الْهِنْدِ. إِنَّ أَبِي هَاجَرَ مِنَ الْهِنْدِ إِلَى أُسْتُرَالِيَا وَهُوَ شَابٌّ. وَأَنَا وُلِدْتُ هُنَاكَ.",
-          "fr": "Je suis originaire de l'Inde. Mon père a émigré de l'Inde en Australie alors qu'il était jeune. Et moi, je suis né là-bas."
-        },
-        { "speaker": "M", "ar": "أَلَكَ ذَوُو قُرْبَى فِي الْهِنْدِ؟", "fr": "As-tu des proches parents en Inde ?" },
-        {
-          "speaker": "J",
-          "ar": "نَعَمْ. سَافَرْتُ الْعَامَ الْمَاضِيَ إِلَى قَرْيَتِنَا فِي الْهِنْدِ، وَقَابَلْتُ أَعْمَامِي وَأَخْوَالِي وَأَوْلَادَهُمْ، وَهُمْ كَثِيرٌ. أَبِي يَزُورُهُمْ كُلَّ سَنَةٍ، وَيُرَاسِلُهُمْ دَائِمًا.",
-          "fr": "Oui. L'année dernière, j'ai voyagé jusqu'à notre village en Inde et j'ai rencontré mes oncles paternels, mes oncles maternels et leurs enfants : ils sont nombreux. Mon père leur rend visite chaque année et leur écrit toujours."
-        },
-        {
-          "speaker": "M",
-          "ar": "أَأَعْجَبَتْكَ الْجَامِعَةُ الْإِسْلَامِيَّةُ؟",
-          "fr": "L'Université islamique t'a-t-elle plu ?"
-        },
-        {
-          "speaker": "J",
-          "ar": "نَعَمْ. أَنَا مَسْرُورٌ بِالْتِحَاقِي بِهٰذِهِ الْجَامِعَةِ الْمُبَارَكَةِ الَّتِي فِي مَهْبِطِ الْوَحْيِ وَمُهَاجَرِ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ.",
-          "fr": "Oui. Je suis heureux d'avoir rejoint cette université bénie, qui se trouve dans le lieu de descente de la révélation et le lieu d'émigration du Prophète (que la prière et la paix d'Allah soient sur lui)."
-        }
+        { "speaker": "J", "ar": "أَنَا أَصْلًا مِنَ الْهِنْدِ. إِنَّ أَبِي هَاجَرَ مِنَ الْهِنْدِ إِلَى أُسْتُرَالِيَا وَهُوَ شَابٌّ. وَأَنَا وُلِدْتُ هُنَاكَ.", "fr": "Je suis originaire de l'Inde. Mon père a émigré de l'Inde en Australie alors qu'il était jeune. Et moi, je suis né là-bas.", "glosses": [
+          { "w": 1, "fr": "d'origine", "tags": "n m acc" },
+          { "w": 6, "fr": "a émigré", "tags": "v passe 3 m sg", "note": "mesure {ar|فَاعَلَ}" },
+          { "w": 10, "fr": "l'Australie", "tags": "npr gen" },
+          { "w": 11, "fr": "alors qu'il", "tags": "pron 3 m sg", "note": "le {ar|وَ} de l'état + {ar|هُوَ}" },
+          { "w": 14, "fr": "je suis né", "tags": "v passe passif 1 sg" }
+        ] },
+        { "speaker": "M", "ar": "أَلَكَ ذَوُو قُرْبَى فِي الْهِنْدِ؟", "fr": "As-tu des proches parents en Inde ?", "glosses": [
+          { "w": 0, "fr": "as-tu", "tags": "prep", "note": "{ar|أَ} (la question) + {ar|لِ} + {ar|كَ} : devant un pronom, {ar|لِ} prend la fatha" },
+          { "w": 1, "fr": "ceux qui ont", "tags": "n m pl nom", "note": "pluriel de {ar|ذُو} ; {ar|ذَوُو قُرْبَى} « des proches parents »" },
+          { "w": 2, "fr": "parenté", "tags": "n f gen", "note": "sa fin ({ar|ى}) ne montre pas le génitif" }
+        ] },
+        { "speaker": "J", "ar": "نَعَمْ. سَافَرْتُ الْعَامَ الْمَاضِيَ إِلَى قَرْيَتِنَا فِي الْهِنْدِ، وَقَابَلْتُ أَعْمَامِي وَأَخْوَالِي وَأَوْلَادَهُمْ، وَهُمْ كَثِيرٌ. أَبِي يَزُورُهُمْ كُلَّ سَنَةٍ، وَيُرَاسِلُهُمْ دَائِمًا.", "fr": "Oui. L'année dernière, j'ai voyagé jusqu'à notre village en Inde et j'ai rencontré mes oncles paternels, mes oncles maternels et leurs enfants : ils sont nombreux. Mon père leur rend visite chaque année et leur écrit toujours.", "glosses": [
+          { "w": 5, "fr": "notre village", "tags": "n f gen" },
+          { "w": 8, "fr": "et j'ai rencontré", "tags": "v passe 1 sg", "note": "mesure {ar|فَاعَلَ}" },
+          { "w": 9, "fr": "mes oncles paternels", "tags": "n m pl", "note": "pluriel de {ar|عَمٌّ} + {ar|ي}" },
+          { "w": 10, "fr": "et mes oncles maternels", "tags": "n m pl", "note": "pluriel de {ar|خَالٌ} + {ar|ي}" },
+          { "w": 11, "fr": "et leurs enfants", "tags": "n m pl acc" },
+          { "w": 13, "fr": "nombreux", "tags": "adj m nom", "note": "ici au singulier : {ar|كَثِيرٌ} peut se dire d'un groupe" },
+          { "w": 15, "fr": "leur rend visite", "tags": "v present 3 m sg nom" },
+          { "w": 18, "fr": "et leur écrit", "tags": "v present 3 m sg nom", "note": "présent de {ar|رَاسَلَ} (mesure {ar|فَاعَلَ}) « correspondre avec »" }
+        ] },
+        { "speaker": "M", "ar": "أَأَعْجَبَتْكَ الْجَامِعَةُ الْإِسْلَامِيَّةُ؟", "fr": "L'Université islamique t'a-t-elle plu ?", "glosses": [
+          { "w": 0, "fr": "t'a-t-elle plu", "tags": "v passe 3 f sg", "note": "{ar|أَ} (la question) + {ar|أَعْجَبَتْ} + {ar|كَ}" }
+        ] },
+        { "speaker": "J", "ar": "نَعَمْ. أَنَا مَسْرُورٌ بِالْتِحَاقِي بِهٰذِهِ الْجَامِعَةِ الْمُبَارَكَةِ الَّتِي فِي مَهْبِطِ الْوَحْيِ وَمُهَاجَرِ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ.", "fr": "Oui. Je suis heureux d'avoir rejoint cette université bénie, qui se trouve dans le lieu de descente de la révélation et le lieu d'émigration du Prophète (que la prière et la paix d'Allah soient sur lui).", "glosses": [
+          { "w": 3, "fr": "d'avoir rejoint", "tags": "nact m gen", "note": "nom d'action de {ar|اِلْتَحَقَ بِ} « rejoindre » + {ar|ي}" },
+          { "w": 6, "fr": "bénie", "tags": "pp f gen" },
+          { "w": 9, "fr": "le lieu de descente (de)", "tags": "n m gen", "note": "nom de lieu de {ar|هَبَطَ} « descendre »" },
+          { "w": 10, "fr": "la révélation", "tags": "n m gen" },
+          { "w": 11, "fr": "et le lieu d'émigration (de)", "tags": "n m gen", "note": "nom de lieu de {ar|هَاجَرَ} : il a la forme du participe passif" }
+        ] }
       ]
     },
     {
