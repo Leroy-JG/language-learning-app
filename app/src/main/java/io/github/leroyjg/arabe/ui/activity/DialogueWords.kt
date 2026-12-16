@@ -4,6 +4,7 @@ package io.github.leroyjg.arabe.ui.activity
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -52,12 +53,15 @@ import io.github.leroyjg.arabe.content.DialogueLine
 import io.github.leroyjg.arabe.content.Gloss
 import io.github.leroyjg.arabe.content.GlossKind
 import io.github.leroyjg.arabe.content.GlossTag
+import io.github.leroyjg.arabe.content.WordClass
+import io.github.leroyjg.arabe.ui.theme.AppTheme
 import io.github.leroyjg.arabe.ui.text.ArabicText
 import io.github.leroyjg.arabe.ui.text.RichText
 
 /**
  * Le texte arabe d'une réplique. Ses mots cliquables (docs/dialogues.md § 5) sont soulignés en pointillé : on les
- * touche, ils sont prononcés seuls (voix [voiceKey] du personnage) et une bulle donne leur sens et leur analyse.
+ * touche, ils sont prononcés seuls (voix [voiceKey] du personnage) et une bulle donne leur sens et leur analyse. La
+ * couleur du pointillé dit déjà si c'est un nom, un verbe ou une particule (comme la bulle).
  */
 @Composable
 internal fun DialogueLineText(line: DialogueLine, voiceKey: String?, playback: Playback) {
@@ -66,6 +70,11 @@ internal fun DialogueLineText(line: DialogueLine, voiceKey: String?, playback: P
         return
     }
     val glosses = remember(line) { line.glosses.associateBy { it.w } }
+    val classes = remember(line) {
+        line.glosses.associate { g ->
+            g.w to GlossTag.parse(g.tags)?.let { GlossTag.wordClass(it, line.words.getOrElse(g.w) { "" }) }
+        }
+    }
     var open by remember(line) { mutableStateOf<Int?>(null) }
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
         FlowRow(
@@ -78,13 +87,14 @@ internal fun DialogueLineText(line: DialogueLine, voiceKey: String?, playback: P
                     ArabicText(word, size = 26.sp)
                 } else {
                     val spoken = GlossTag.spoken(word)
+                    val accent = wordClassColor(classes[i])
                     Box {
                         ArabicText(
                             word,
                             size = 26.sp,
-                            color = if (open == i) MaterialTheme.colorScheme.primary else Color.Unspecified,
+                            color = if (open == i) accent else Color.Unspecified,
                             modifier = Modifier
-                                .dottedUnderline(MaterialTheme.colorScheme.primary)
+                                .dottedUnderline(accent)
                                 .clickable {
                                     open = i
                                     playback.play(Sound.OfText(spoken, voiceKey))
@@ -98,7 +108,7 @@ internal fun DialogueLineText(line: DialogueLine, voiceKey: String?, playback: P
                             ) {
                                 // La bulle est en français : elle se lit de gauche à droite.
                                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-                                    GlossBubble(spoken, gloss) { playback.play(Sound.OfText(spoken, voiceKey)) }
+                                    GlossBubble(spoken, gloss, classes[i]) { playback.play(Sound.OfText(spoken, voiceKey)) }
                                 }
                             }
                         }
@@ -107,6 +117,22 @@ internal fun DialogueLineText(line: DialogueLine, voiceKey: String?, playback: P
             }
         }
     }
+}
+
+/** La couleur d'un nom, d'un verbe ou d'une particule ; celle de l'app pour une expression. */
+@Composable
+private fun wordClassColor(wordClass: WordClass?): Color = when (wordClass) {
+    WordClass.NOUN -> AppTheme.colors.wordNoun
+    WordClass.VERB -> AppTheme.colors.wordVerb
+    WordClass.PARTICLE -> AppTheme.colors.wordParticle
+    null -> MaterialTheme.colorScheme.primary
+}
+
+@StringRes
+private fun WordClass.label(): Int = when (this) {
+    WordClass.NOUN -> R.string.gloss_class_noun
+    WordClass.VERB -> R.string.gloss_class_verb
+    WordClass.PARTICLE -> R.string.gloss_class_particle
 }
 
 /** Souligne d'un trait pointillé, sous les lettres (la boîte du texte arabe est haute : marge des voyelles). */
@@ -142,8 +168,9 @@ private class BelowWord(private val gapPx: Int) : PopupPositionProvider {
 }
 
 @Composable
-private fun GlossBubble(word: String, gloss: Gloss, onReplay: () -> Unit) {
+private fun GlossBubble(word: String, gloss: Gloss, wordClass: WordClass?, onReplay: () -> Unit) {
     val tags = remember(gloss.tags) { GlossTag.parse(gloss.tags).orEmpty() }
+    val accent = wordClassColor(wordClass)
     var legend by remember(gloss) { mutableStateOf(false) }
     Card(
         modifier = Modifier.padding(horizontal = 12.dp).widthIn(min = 180.dp, max = 320.dp),
@@ -155,18 +182,33 @@ private fun GlossBubble(word: String, gloss: Gloss, onReplay: () -> Unit) {
         Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 SpeakerButton(onClick = onReplay, size = 36.dp)
-                ArabicText(word, size = 28.sp)
+                ArabicText(word, size = 28.sp, color = if (wordClass != null) accent else Color.Unspecified)
             }
             RichText(
                 stringResource(R.string.gloss_meaning, gloss.fr),
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
             )
-            if (tags.isNotEmpty()) {
-                Text(
-                    glossLabel(tags),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.primary,
-                )
+            if (wordClass != null || tags.isNotEmpty()) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (wordClass != null) {
+                        RichText(
+                            stringResource(wordClass.label()),
+                            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
+                            color = accent,
+                            modifier = Modifier
+                                .background(accent.copy(alpha = 0.14f), RoundedCornerShape(50))
+                                .padding(horizontal = 10.dp, vertical = 2.dp),
+                        )
+                    }
+                    if (tags.isNotEmpty()) {
+                        Text(
+                            glossLabel(tags),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.weight(1f, fill = false),
+                        )
+                    }
+                }
             }
             gloss.note?.let {
                 RichText(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)

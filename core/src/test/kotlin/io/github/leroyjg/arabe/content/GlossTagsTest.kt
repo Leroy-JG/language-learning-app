@@ -32,4 +32,20 @@ class GlossTagsTest {
         assertEquals("مَسْجِدٌ", GlossTag.spoken("مَسْجِدٌ؟"))
         assertEquals("بَيْتٌ", GlossTag.spoken("بَيْتٌ."))
     }
+
+    @Test
+    fun `nom, verbe ou particule d'après la nature`() {
+        fun cls(tags: String, word: String) = GlossTag.wordClass(GlossTag.parse(tags).orEmpty(), word)
+        assertEquals(WordClass.VERB, cls("v passe 3 m sg", "ذَهَبَ"))
+        assertEquals(WordClass.NOUN, cls("n m nom", "مَسْجِدٌ؟"))
+        assertEquals(WordClass.NOUN, cls("dem m sg", "هٰذَا"))
+        assertEquals(WordClass.NOUN, cls("adv", "عِنْدَ"))
+        assertEquals(WordClass.PARTICLE, cls("prep", "فِيهِ"))
+        assertEquals(WordClass.PARTICLE, cls("part", "إِنَّ"))
+        assertEquals(WordClass.NOUN, cls("interr", "مَنْ"))
+        assertEquals(WordClass.NOUN, cls("interr", "بِكَمْ"))
+        assertEquals(WordClass.PARTICLE, cls("interr", "هَلْ"))
+        assertEquals(WordClass.PARTICLE, cls("interr", "فَهَلْ"))
+        assertNull(cls("expr", "أَهْلًا"))
+    }
 }

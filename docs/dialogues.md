@@ -85,7 +85,10 @@ dans les leçons : jamais « indicatif » ni « subjonctif ») ; pour les autres
 cas (`nom`, `acc`, `gen`, `inv`). L'app (`ui/activity/DialogueWords.kt`) souligne le mot en pointillé ; le toucher le
 prononce seul (voix du personnage, audio enregistré : un mot seul garde sa fin, « kitābun ») et ouvre une bulle :
 sens, analyse abrégée (« v. passé · 3ᵉ p. m. sing. », « n. f. plur. · nom. »), note, légende des abréviations sur un
-bouton. `"translation": false` sur l'écran retire la case « Traduction » (mis par l'outil quand on écrit les mots).
+bouton. **Code couleur** (demande de l'utilisateur, 16 décembre) : nom (`اِسْمٌ`) bleu, verbe (`فِعْلٌ`) orange,
+particule (`حَرْفٌ`) violet, sur le pointillé, le mot de la bulle et une pastille « Nom · اسم » ; la partie du discours
+vient de la nature en tête de l'analyse (`GlossTag.wordClass`) : pronom, démonstratif, relatif, adverbe et interrogatif
+(sauf `هَلْ`) sont des noms ; `expr` n'a pas de couleur (vert de l'app). `"translation": false` sur l'écran retire la case « Traduction » (mis par l'outil quand on écrit les mots).
 
 **Outils** : `python3 tools/mots_dialogues.py medine-t2 lNN --compact` (chaque réplique, ses mots numérotés et la carte
 qui leur ressemble : ✓ enseigné avant, `=` dans ce chapitre, `après` plus tard, `?` rien trouvé ; ressemblance

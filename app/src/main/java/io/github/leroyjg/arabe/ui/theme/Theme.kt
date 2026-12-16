@@ -63,6 +63,10 @@ data class AppColors(
     val weak: Color,
     val medium: Color,
     val strong: Color,
+    /** Les trois parties du discours des mots cliquables : nom, verbe, particule. */
+    val wordNoun: Color,
+    val wordVerb: Color,
+    val wordParticle: Color,
 ) {
     fun forType(type: ActivityType): Color = when (type) {
         ActivityType.VOCABULARY -> vocabulary
@@ -89,6 +93,7 @@ private val LightAppColors = AppColors(
     vocabulary = Color(0xFF0E8C7A), grammar = Color(0xFF6A4C93), dialogue = Color(0xFFC25A2E),
     review = Color(0xFF2F6E9E), quiz = Color(0xFFB07D16), listening = Color(0xFFB03A6B),
     weak = Color(0xFFD0503F), medium = Color(0xFFE0A526), strong = Color(0xFF12864E),
+    wordNoun = Color(0xFF2563C9), wordVerb = Color(0xFFC2510F), wordParticle = Color(0xFF7B4FB0),
 )
 
 private val DarkAppColors = AppColors(
@@ -98,6 +103,7 @@ private val DarkAppColors = AppColors(
     vocabulary = Color(0xFF3FC7B2), grammar = Color(0xFFB49BDB), dialogue = Color(0xFFEE9466),
     review = Color(0xFF7FB2DE), quiz = Color(0xFFE5BE5C), listening = Color(0xFFF08CB6),
     weak = Color(0xFFE8776A), medium = Color(0xFFE8BC50), strong = Color(0xFF4FD08A),
+    wordNoun = Color(0xFF8DB6F5), wordVerb = Color(0xFFF5A06B), wordParticle = Color(0xFFC3A4EC),
 )
 
 private val LightScheme = lightColorScheme(

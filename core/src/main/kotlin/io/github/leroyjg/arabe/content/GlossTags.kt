@@ -1,5 +1,8 @@
 package io.github.leroyjg.arabe.content
 
+/** La partie du discours, comme dans les leçons : nom (اِسْمٌ), verbe (فِعْلٌ) ou particule (حَرْفٌ). */
+enum class WordClass { NOUN, VERB, PARTICLE }
+
 /** Ce que décrit un code d'analyse d'un mot cliquable. */
 enum class GlossKind { NATURE, TENSE, VOICE, PERSON, GENDER, NUMBER, CASE }
 
@@ -79,6 +82,24 @@ enum class GlossTag(val code: String, val kind: GlossKind) {
                 if (GlossKind.PERSON in kinds && parsed.first() != PRONOUN) out += "personne pour un mot qui n'est ni verbe ni pronom"
             }
             return out
+        }
+
+        /**
+         * La partie du discours d'un mot cliquable, d'après la nature en tête de son analyse : la couleur de sa bulle.
+         * Le pronom, le démonstratif, le relatif et l'adverbe (ظَرْفٌ) sont des noms ; l'interrogatif est un nom
+         * (مَا، مَنْ، كَمْ، أَيْنَ…) sauf `هَلْ`, qui est une particule. Null pour une expression (`expr`) : elle peut
+         * mêler plusieurs mots, on ne la colore pas.
+         */
+        fun wordClass(tags: List<GlossTag>, word: String): WordClass? = when (tags.firstOrNull()) {
+            VERB -> WordClass.VERB
+            PREPOSITION, PARTICLE -> WordClass.PARTICLE
+            NOUN, PROPER_NOUN, ADJECTIVE, VERBAL_NOUN, ACTIVE_PARTICIPLE, PASSIVE_PARTICIPLE,
+            PRONOUN, DEMONSTRATIVE, RELATIVE, ADVERB -> WordClass.NOUN
+            INTERROGATIVE -> {
+                val letters = word.filter { it in '\u0621'..'\u064A' }.removePrefix("و").removePrefix("ف")
+                if (letters == "هل") WordClass.PARTICLE else WordClass.NOUN
+            }
+            else -> null
         }
 
         /** Le mot tel qu'il se prononce seul : sans la ponctuation collée (« نَعَمْ، » → « نَعَمْ »). */
