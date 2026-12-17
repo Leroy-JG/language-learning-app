@@ -8,14 +8,21 @@
       "id": "medine-t1.l02.dialogue-1#1",
       "type": "dialogue",
       "title": "Dans la cour de la mosquée",
+      "translation": false,
       "intro": "Après la prière, Yāsir et Ḥāmid sont dans la cour de la mosquée.",
       "speakers": {
         "A": { "name": "Yāsir", "voice": "m9" },
         "B": { "name": "Ḥāmid", "voice": "m2" }
       },
       "lines": [
-        { "speaker": "A", "ar": "مَنْ هٰذَا؟", "fr": "Qui est-ce ?" },
-        { "speaker": "B", "ar": "هٰذَا مُدَرِّسٌ.", "fr": "C'est un enseignant." },
+        { "speaker": "A", "ar": "مَنْ هٰذَا؟", "fr": "Qui est-ce ?", "glosses": [
+          { "w": 0, "fr": "qui", "tags": "interr" },
+          { "w": 1, "fr": "ceci, c'est", "tags": "dem m sg", "note": "pour ce qui est proche" }
+        ] },
+        { "speaker": "B", "ar": "هٰذَا مُدَرِّسٌ.", "fr": "C'est un enseignant.", "glosses": [
+          { "w": 0, "fr": "ceci, c'est", "tags": "dem m sg", "note": "pour ce qui est proche" },
+          { "w": 1, "fr": "un enseignant", "tags": "n m" }
+        ] },
         { "speaker": "A", "ar": "وَمَنْ ذٰلِكَ؟", "fr": "Et qui est-ce, là-bas ?", "glosses": [
           { "w": 0, "fr": "et qui", "tags": "interr", "note": "{ar|وَ} « et » + {ar|مَنْ} « qui »" },
           { "w": 1, "fr": "cela, c'est", "tags": "dem m sg", "note": "pour ce qui est loin ; {ar|هٰذَا} pour ce qui est proche" }
@@ -26,6 +33,7 @@
           { "w": 2, "fr": "la mosquée", "tags": "n m" }
         ] },
         { "speaker": "A", "ar": "مَا ذٰلِكَ؟", "fr": "Qu'est-ce que c'est, là-bas ?", "glosses": [
+          { "w": 0, "fr": "qu'est-ce que, quel", "tags": "interr" },
           { "w": 1, "fr": "cela, c'est", "tags": "dem m sg", "note": "pour ce qui est loin ; {ar|هٰذَا} pour ce qui est proche" }
         ] },
         { "speaker": "B", "ar": "ذٰلِكَ حَجَرٌ.", "fr": "Là-bas, c'est une pierre.", "glosses": [
@@ -33,10 +41,13 @@
           { "w": 1, "fr": "une pierre", "tags": "n m" }
         ] },
         { "speaker": "A", "ar": "أَذٰلِكَ كَلْبٌ؟", "fr": "Est-ce un chien, là-bas ?", "glosses": [
-          { "w": 0, "fr": "est-ce (cela)", "tags": "dem m sg", "note": "{ar|أَ} (la question) + {ar|ذٰلِكَ}" }
+          { "w": 0, "fr": "est-ce (cela)", "tags": "dem m sg", "note": "{ar|أَ} (la question) + {ar|ذٰلِكَ}" },
+          { "w": 1, "fr": "un chien", "tags": "n m" }
         ] },
         { "speaker": "B", "ar": "لَا، ذٰلِكَ قِطٌّ.", "fr": "Non, là-bas, c'est un chat.", "glosses": [
-          { "w": 1, "fr": "cela, c'est", "tags": "dem m sg", "note": "pour ce qui est loin ; {ar|هٰذَا} pour ce qui est proche" }
+          { "w": 0, "fr": "non", "tags": "part" },
+          { "w": 1, "fr": "cela, c'est", "tags": "dem m sg", "note": "pour ce qui est loin ; {ar|هٰذَا} pour ce qui est proche" },
+          { "w": 2, "fr": "un chat", "tags": "n m" }
         ] }
       ]
     },

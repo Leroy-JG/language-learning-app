@@ -121,10 +121,10 @@ et 4 : surtout les mots nouveaux. Vérifier la **fin** de chaque dialogue (un ou
   `pp`) avant le cours 27 du tome 2 (`adj` à la place) ; « ici » pour une marque qui sert à plusieurs personnes
   (`تَ` « tu » ou « elle », `يَ` « il », « ils », « elles ») ; « Tu » avec majuscule quand on s'adresse à Allah.
 
-**Tome 1 (16 décembre, demande de l'utilisateur)** : mots cliquables écrits pour les 66 dialogues, **la traduction
-entière des répliques reste** (case « Traduction » ; `tools/ecrire_gloses.py … --garder-traduction`). Mots glosés : les
-mots du chapitre et ceux pas encore vus, plus les formes difficiles (pronoms collés, article après une préposition,
-annexion, pluriels, duels, nombres). Pas de cas avant le chapitre 5 (les trois cas) ; pas de cas pour le présent ; un
+**Tome 1 (16 et 17 décembre, demande de l'utilisateur)** : mots cliquables pour les 66 dialogues ; **le 17 décembre,
+la case « Traduction » est retirée aussi au tome 1** (l'élève doit comprendre par l'arabe) et **tous les mots sont
+cliquables** (2 166 mots), les mots très courants compris (« dans », « ô », « où », « ceci », « oui »), les prénoms
+(« Zayd (un prénom) ») et les pays. Pas de cas avant le chapitre 5 (les trois cas) ; pas de cas pour le présent ; un
 nom appelé après `يَا` : `inv` à partir du chapitre 11 (invariable), sans cas avant, sans cas s'il est annexé
 (`يَا أَخِي`) ; « nom propre féminin de plus de trois lettres : pas de tanwin » (`هِنْدٌ` le prend). Relu par des
 relecteurs indépendants. **Audio des mots seuls à générer** dans une session ouverte sur l'environnement

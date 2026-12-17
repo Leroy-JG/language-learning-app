@@ -8,26 +8,38 @@
       "id": "medine-t1.l03.dialogue-1#1",
       "type": "dialogue",
       "title": "Le déjeuner",
+      "translation": false,
       "intro": "Yāsir est invité chez Ḥāmid pour le déjeuner.",
       "speakers": {
         "A": { "name": "Yāsir", "voice": "m9" },
         "B": { "name": "Ḥāmid", "voice": "m2" }
       },
       "lines": [
-        { "speaker": "A", "ar": "مَا هٰذَا؟", "fr": "Qu'est-ce que c'est ?" },
+        { "speaker": "A", "ar": "مَا هٰذَا؟", "fr": "Qu'est-ce que c'est ?", "glosses": [
+          { "w": 0, "fr": "qu'est-ce que, quel", "tags": "interr" },
+          { "w": 1, "fr": "ceci, c'est", "tags": "dem m sg", "note": "pour ce qui est proche" }
+        ] },
         { "speaker": "B", "ar": "هٰذَا لَحْمٌ، وَذٰلِكَ سَمَكٌ.", "fr": "C'est de la viande, et là-bas, c'est du poisson.", "glosses": [
+          { "w": 0, "fr": "ceci, c'est", "tags": "dem m sg", "note": "pour ce qui est proche" },
           { "w": 1, "fr": "de la viande", "tags": "n m" },
           { "w": 2, "fr": "et cela", "tags": "dem m sg", "note": "{ar|وَ} « et » + {ar|ذٰلِكَ}" },
           { "w": 3, "fr": "du poisson", "tags": "n m", "note": "le poisson en général ; un poisson : {ar|سَمَكَةٌ}" }
         ] },
         { "speaker": "A", "ar": "أَهٰذَا مَاءٌ؟", "fr": "Est-ce de l'eau ?", "glosses": [
+          { "w": 0, "fr": "est-ce (ceci)", "tags": "dem m sg", "note": "{ar|أَ} (la question) + {ar|هٰذَا}" },
           { "w": 1, "fr": "de l'eau", "tags": "n m" }
         ] },
-        { "speaker": "B", "ar": "لَا، هٰذَا لَبَنٌ.", "fr": "Non, c'est du lait." },
+        { "speaker": "B", "ar": "لَا، هٰذَا لَبَنٌ.", "fr": "Non, c'est du lait.", "glosses": [
+          { "w": 0, "fr": "non", "tags": "part" },
+          { "w": 1, "fr": "ceci, c'est", "tags": "dem m sg", "note": "pour ce qui est proche" },
+          { "w": 2, "fr": "du lait", "tags": "n m" }
+        ] },
         { "speaker": "A", "ar": "وَمَا ذٰلِكَ؟", "fr": "Et qu'est-ce que c'est, là-bas ?", "glosses": [
-          { "w": 0, "fr": "et qu'est-ce que", "tags": "interr", "note": "{ar|وَ} « et » + {ar|مَا}" }
+          { "w": 0, "fr": "et qu'est-ce que", "tags": "interr", "note": "{ar|وَ} « et » + {ar|مَا}" },
+          { "w": 1, "fr": "cela, c'est", "tags": "dem m sg", "note": "pour ce qui est loin" }
         ] },
         { "speaker": "B", "ar": "ذٰلِكَ خُبْزٌ.", "fr": "Là-bas, c'est du pain.", "glosses": [
+          { "w": 0, "fr": "cela, c'est", "tags": "dem m sg", "note": "pour ce qui est loin" },
           { "w": 1, "fr": "du pain", "tags": "n m" }
         ] },
         { "speaker": "A", "ar": "الْبَابُ مَفْتُوحٌ!", "fr": "La porte est ouverte !", "glosses": [
@@ -35,6 +47,8 @@
           { "w": 1, "fr": "ouvert", "tags": "adj m" }
         ] },
         { "speaker": "B", "ar": "نَعَمْ، ذٰلِكَ ضَيْفٌ.", "fr": "Oui, là-bas, c'est un invité.", "glosses": [
+          { "w": 0, "fr": "oui", "tags": "part" },
+          { "w": 1, "fr": "cela, c'est", "tags": "dem m sg", "note": "pour ce qui est loin" },
           { "w": 2, "fr": "un invité", "tags": "n m" }
         ] }
       ]
