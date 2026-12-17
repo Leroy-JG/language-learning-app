@@ -142,8 +142,20 @@ garde.
 
 - Dessin : `tools/scenes_dialogues.js` (décors, personnages, objets) ; une scène par écran `dialogue` dans
   `tools/scenes_dialogues.json` (décor, personnages, objets). Rendu : `node tools/scenes_dialogues.js <dossier_png>`,
-  puis conversion en WebP (qualité 82, 1200 × 460) dans `app/src/main/assets/scenes/<id de l'écran, « . » et « # »
-  remplacés par « _ »>.webp` (121 images, 1,3 Mo).
+  puis conversion en WebP (qualité 76, 1200 × 460) dans `app/src/main/assets/scenes/<id de l'écran, « . » et « # »
+  remplacés par « _ »>.webp` (121 images, 2,5 Mo).
+- Demandes du 17 décembre (deuxième version du dessin) : **de la profondeur** (une caméra à un point de fuite :
+  pièces avec mur du fond, murs latéraux, plafond et carrelage ou parquet qui fuient ; meubles en boîtes 3D ;
+  dehors, une ville lointaine pâlie par l'air, des maisons au milieu, un trottoir en perspective et un élément au
+  premier plan ; la taille des personnes suit leur place au sol) ; **des personnages de dos** (en classe avec le
+  professeur, les étudiants sont assis de dos au premier plan, d'autres étudiants aux tables du milieu, le
+  professeur au fond près du tableau ; champ `dos` pour les autres scènes) ; **des tenues variées** (hommes :
+  thobe, chemise, pull ou veste avec pantalon, ceinture et chaussures ; femmes : abaya, ou tunique et jupe longue,
+  voile de couleur sobre : les couleurs des femmes, jugées bonnes par l'utilisateur, sont gardées) ; **des
+  palmiers dattiers dessinés comme de vrais** (tronc à écailles, palmes pennées qui retombent, dattes) et des
+  arbres feuillus ; **pas seulement des pays arabes** (champ `style: "tempere"` : rue ou école aux toits de
+  tuiles et aux arbres ; dix scènes, choisies parmi celles dont le dialogue ne nomme ni mosquée ni ville arabe ;
+  la rue du dialogue sur William « d'Angleterre » en fait partie).
 - App : `SceneBanner` (`ui/activity/ScreenContents.kt`) affiche l'image si elle existe pour l'écran (rien sinon).
 - Histoire d'Ibrāhīm (`medine-t2/r03`, `r04`) : aucun prophète ni idole dessiné, seulement des paysages (une cité
   ancienne, le ciel de nuit avec l'astre et la lune, le soleil).
