@@ -1,6 +1,8 @@
 package io.github.leroyjg.arabe.tools
 
+import io.github.leroyjg.arabe.conjugation.Conjugations
 import io.github.leroyjg.arabe.content.Audio
+import io.github.leroyjg.arabe.content.ContentIssue
 import io.github.leroyjg.arabe.content.ContentLoader
 import io.github.leroyjg.arabe.content.FileContentSource
 import io.github.leroyjg.arabe.content.Validator
@@ -49,6 +51,7 @@ private fun validate(content: File): Int {
         report.errors.forEach { println("  ERREUR $it") }
         println(if (report.ok) "  OK" else "  ${report.errors.size} erreur(s)")
         failed = failed || !report.ok
+        failed = validateConjugations(content, dir) || failed
     }
     // Les audios qui ne servent plus (mot corrigé ou retiré) alourdissent l'APK : on les signale.
     val files = audioRoot.listFiles()?.filter { it.isFile }?.map { it.name }.orEmpty()
@@ -61,6 +64,17 @@ private fun validate(content: File): Int {
         if (extra.isNotEmpty()) println("  AVERTISSEMENT ${extra.size} audio(s) qui ne servent plus (tools/generate_audio.py --nettoyer), ex. ${extra.take(3)}")
     }
     return if (failed) 1 else 0
+}
+
+/** Les tableaux du module de conjugaison (`<cours>/conjugaison.json`), s'il y en a : renvoie true en cas d'erreur. */
+private fun validateConjugations(content: File, dir: String): Boolean {
+    val issues = mutableListOf<ContentIssue>()
+    val file = Conjugations.load(FileContentSource(content), dir, issues) ?: return issues.isNotEmpty().also { issues.forEach { println("  ERREUR $it") } }
+    val course = ContentLoader(FileContentSource(content)).load(dir).course ?: return true
+    issues += Conjugations.validate(file, course)
+    println("  Conjugaison : ${file.verbs.size} verbes")
+    issues.forEach { println("  ERREUR $it") }
+    return issues.isNotEmpty()
 }
 
 @Serializable

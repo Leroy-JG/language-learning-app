@@ -11,6 +11,7 @@ Les fichiers `app/` ne se compilent que sur GitHub Actions.
 - `core/src/main/kotlin/io/github/leroyjg/arabe/badges/BadgeEvaluator.kt` (463 l.) — BadgeEvaluator:29
 - `core/src/main/kotlin/io/github/leroyjg/arabe/badges/BadgeInput.kt` (140 l.) — SessionRecord:16, BadgeCounters:45, CardFacts:72, BadgeInput:135
 - `core/src/main/kotlin/io/github/leroyjg/arabe/badges/Calendar.kt` (25 l.) — CivilDate:7
+- `core/src/main/kotlin/io/github/leroyjg/arabe/conjugation/Conjugation.kt` (158 l.) — ConjugationFile:17, Person:25, Tense:38, VerbFamily:42, VerbTable:54, Conjugations:80
 - `core/src/main/kotlin/io/github/leroyjg/arabe/content/Audio.kt` (154 l.) — AudioNeed:7, Audio:9
 - `core/src/main/kotlin/io/github/leroyjg/arabe/content/ContentLoader.kt` (207 l.) — ContentSource:12, FileContentSource:20, ContentIssue:32, Course:36, Level:61, Chapter:65, Activity:76, LoadResult:96, ContentLoader:102
 - `core/src/main/kotlin/io/github/leroyjg/arabe/content/CourseIndex.kt` (89 l.) — Position:6, CourseIndex:16
@@ -31,7 +32,7 @@ Les fichiers `app/` ne se compilent que sur GitHub Actions.
 - `core/src/main/kotlin/io/github/leroyjg/arabe/review/Fsrs.kt` (116 l.) — Grade:10, Memory:30, Fsrs:42
 - `core/src/main/kotlin/io/github/leroyjg/arabe/review/ReviewCard.kt` (103 l.) — CardKind:4, ReviewCard:21, Mastery:33, ReviewScheduler:45
 - `core/src/main/kotlin/io/github/leroyjg/arabe/review/ReviewPlanner.kt` (315 l.) — ReviewExercise:20, GradedKey:23, Completion:26, ReviewRules:29, ReviewPlanner:111
-- `core/src/main/kotlin/io/github/leroyjg/arabe/tools/ContentTool.kt` (94 l.) — main:17, courseDirs:29, audioRoot:32, validate:34, ManifestEntry:67, audioManifest:75
+- `core/src/main/kotlin/io/github/leroyjg/arabe/tools/ContentTool.kt` (108 l.) — main:19, courseDirs:31, audioRoot:34, validate:36, validateConjugations:70, ManifestEntry:81, audioManifest:89
 - `app/src/main/java/io/github/leroyjg/arabe/ArabeApp.kt` (47 l.) — ArabeApp:21, AppContainer:35
 - `app/src/main/java/io/github/leroyjg/arabe/MainActivity.kt` (145 l.) — MainActivity:42, MainRoute:94, ActivityRoute:98, BadgesRoute:102, ReviewRoute:106, AppNavHost:109
 - `app/src/main/java/io/github/leroyjg/arabe/audio/AudioPlayer.kt` (255 l.) — Sound:22, AudioPlayer:31, PhoneSpeech:175
@@ -61,7 +62,7 @@ Les fichiers `app/` ne se compilent que sur GitHub Actions.
 - `app/src/main/java/io/github/leroyjg/arabe/ui/activity/InstructionLine.kt` (155 l.) — InstructionLine:61, ExplicitInstruction:77, ArabicInstruction:88, HintLine:119, StatementHintLine:141
 - `app/src/main/java/io/github/leroyjg/arabe/ui/activity/Listening.kt` (428 l.) — vectorIcon:77, ListeningFormat.emoji:97, ListeningFormat.label:108, findListening:119, ListeningPlayer:133, rememberListeningPlayer:206, ListeningContent:216, PlayPauseButton:272, ProgressLine:293, ListenCount:304, Equalizer:322, ListeningReplay:364, TranscriptContent:390
 - `app/src/main/java/io/github/leroyjg/arabe/ui/activity/PlayerViewModel.kt` (582 l.) — Feedback:61, SessionKind:79, ActivityResult:87, PlayerViewModel:129
-- `app/src/main/java/io/github/leroyjg/arabe/ui/activity/ScreenContents.kt` (989 l.) — Playback:100, Instruction:108, AutoPlay:114, SpokenArabic:126, PresentContent:136, WordRelations:186, RelationCard:211, InfoCard:243, TipContent:256, RappelView:278, ResumeView:301, NoteBox:327, CompareView:353, CompareSide:373, BreakdownView:389, GalleryView:421, ExampleCard:448, TipTable:467, TableRow:476, ContextView:497, DialogueReminder:519, playLines:535, lineSound:539, DialogueContent:545, DialogueLines:577, McqContent:615, choiceState:653, QuestionContent:663, MultiContent:684, TxtView:709, TrueFalseContent:721, TypingContent:753, FillGapContent:795, RtlFlow:838, OrderContent:851, MatchContent:890, matchState:953, MatchTile:961, AnswerMatcher.Remark.label:983
+- `app/src/main/java/io/github/leroyjg/arabe/ui/activity/ScreenContents.kt` (1025 l.) — Playback:111, Instruction:119, AutoPlay:125, SpokenArabic:137, PresentContent:147, WordRelations:197, RelationCard:222, InfoCard:254, TipContent:267, RappelView:289, ResumeView:312, NoteBox:338, CompareView:364, CompareSide:384, BreakdownView:400, GalleryView:432, ExampleCard:459, TipTable:478, TableRow:487, ContextView:508, DialogueReminder:530, SceneBanner:551, playLines:570, lineSound:574, DialogueContent:580, DialogueLines:613, McqContent:651, choiceState:689, QuestionContent:699, MultiContent:720, TxtView:745, TrueFalseContent:757, TypingContent:789, FillGapContent:831, RtlFlow:874, OrderContent:887, MatchContent:926, matchState:989, MatchTile:997, AnswerMatcher.Remark.label:1019
 - `app/src/main/java/io/github/leroyjg/arabe/ui/activity/StudyTimer.kt` (59 l.) — now:19, SessionKind.studyKind:21, rememberStudyTimer:34
 - `app/src/main/java/io/github/leroyjg/arabe/ui/activity/TableViews.kt` (149 l.) — FillTableContent:42, GivenCell:99, WritableCell:110
 - `app/src/main/java/io/github/leroyjg/arabe/ui/activity/Widgets.kt` (184 l.) — SpeakerButton:62, ContentIcon:76, ChoiceState:82, ChoiceCard:85, Modifier.answerAnimation:121, TokenChip:148, BigPlayButton:175

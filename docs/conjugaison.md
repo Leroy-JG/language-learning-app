@@ -96,7 +96,36 @@ Règles :
 - Les mauvaises réponses proposées sont de vraies confusions (même verbe, autre personne ou autre temps) ; aucune
   n'est une forme juste pour la question posée.
 
-## 7. Les étapes
+## 7. Étape 1 : les tableaux (fait le 17 décembre)
+
+- **Les verbes** : tous les éléments `w:…` des Tomes de Médine (tomes 1 à 4) dont la traduction commence par
+  « il … » et qui sont un passé « il » : **609 verbes** (mesures I à XI, quadrilitères `فَعْلَلَ`, `تَفَعْلَلَ`,
+  `اِفْعَلَلَّ`), chacun relié à son élément et au chapitre où il est présenté. Les cours bonus (`sarf-1`,
+  `sarf-2`, `ajroumiya`) ne sont pas inclus pour l'instant.
+- **L'outil** `tools/conjugaison.py` calcule les 31 formes à partir du passé et du présent « il » et de la famille
+  (règles du tome 2, cours 26 à 31 : creux, doublé, assimilé, défectueux, lafīf, hamza et son support ; mesures
+  augmentées) et écrit `app/src/main/assets/content/ar/conjugaison.json` (`--ecrire`). Le présent « il » vient de
+  la note de l'élément (« Présent : … »), de la règle de la mesure pour les verbes augmentés, ou de
+  `tools/conjugaison_verbes.json` (présents de la mesure I sans note, recoupés avec le contenu et au dictionnaire ;
+  verbes exclus : impersonnels `وَجَبَ`, `جَازَ`, `حَانَ`, `أَمْكَنَ`, `اِنْبَغَى`, et les verbes de commencement
+  `طَفِقَ` et `شَرَعَ` (« il a commencé à », seulement au passé dans ce sens) ; sans impératif : `كَادَ`, `أَوْشَكَ`,
+  `وَدَّ` et 25 verbes dont le sujet est une chose ou qui disent un état (`اِنْكَسَرَ`, `غَرَبَ`, `سَالَ`, `تَمَّ`,
+  `جَمُلَ`, `شَاءَ`…) ; un second présent juste est une variante (`شَمَّ` : `يَشُمُّ` et `يَشَمُّ` avec `شَمِمْتُ` ;
+  `طَبَخَ`, `حَلَبَ`, `قَاسَ`, `اِسْتَحْيَا` : `يَسْتَحِي`…).
+- **Orthographe retenue** (celle du contenu de l'app) : la voyelle puis la shadda ; l'alif de liaison avec sa
+  voyelle (`اُكْتُبْ`) ; `جَاءُوا` (variante `جَاؤُوا`) ; `قَرَؤُوا` (variante `قَرَءُوا`) ; l'impératif du doublé
+  `رُدَّ` (variante `اُرْدُدْ`) ; `اِسْأَلْ` (variante `سَلْ`) ; `اِئْتِ` ; `آكُلُ`. Les variantes sont des réponses
+  acceptées, jamais refusées.
+- **Contrôles** : (1) les tableaux du contenu (lignes « pronom + forme » des astuces et des `fill_table`) :
+  764 formes identiques, aucun écart de conjugaison (les écarts restants sont des passifs, des subjonctifs ou
+  d'autres verbes) ; (2) toutes les formes cherchées dans le contenu (`--controle`) : environ 3 100 retrouvées
+  telles quelles, les autres écarts relus (autres mots aux mêmes lettres) ; (3) trois relectures indépendantes (corrigé : l'impératif `أَيْقِظْ`, l'impératif `أَرِ` de `أَرَى`, le passé
+  `وَدِدْتُ`, des mesures et des racines mal étiquetées ; ajouté : des seconds présents et des verbes sans impératif) ;
+  (4) `validateContent` vérifie le fichier (`core/.../conjugation/Conjugation.kt`).
+- **Pas de traduction française de chaque forme** : 610 verbes conjugués en français feraient trop d'erreurs
+  possibles ; l'app dira la personne (« nous », « tu (une femme) ») et le sens du verbe (« écrire »).
+
+## 8. Les étapes
 
 1. **Les tableaux** : données et outil, recoupement, relecture.
 2. **La consultation** : l'onglet Conjugaison, « Mes verbes », le tableau d'un verbe, les liens depuis la carte

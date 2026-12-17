@@ -27,6 +27,12 @@ Mieux vaut une leçon de moins qu'une seule erreur.
    leçons précédentes seulement si nécessaire). Une nouvelle leçon ne peut
    s'appuyer que là-dessus et sur ce qu'elle enseigne elle-même, **avant** l'exercice concerné.
 
+5. **Verbes et module de conjugaison** (`docs/conjugaison.md`) : chaque verbe présenté (élément `w:…` dont la
+   traduction commence par « il … ») reçoit son tableau dans `conjugaison.json`. Après avoir écrit le chapitre :
+   `python3 tools/conjugaison.py --inventaire` (un verbe de la mesure I sans note « Présent : {ar|…} » a besoin
+   de son présent dans `tools/conjugaison_verbes.json`), puis `--controle`, puis `--ecrire` ; `validateContent`
+   vérifie le fichier (élément, chapitre, 31 formes vocalisées).
+
 ## 1. Plan du chapitre
 
 Copier la structure des leçons existantes (`l01` à `l03`), qui marche bien :
