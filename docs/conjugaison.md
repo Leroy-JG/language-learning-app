@@ -1,0 +1,105 @@
+# Module de conjugaison : conception
+
+Demande de l'utilisateur (17 décembre) : un module pour apprendre et réviser la conjugaison, étape par étape.
+Maquette des écrans validée par l'utilisateur (canevas « Loura — maquette du module de conjugaison ») ;
+fonctionnement et catalogue des exercices ci-dessous, validés avant l'étape 1. Rien n'est codé.
+
+## 1. Où il se trouve
+
+- **Réviser › Conjugaison** : troisième onglet, à côté de Vocabulaire et Grammaire. En haut la « Conjugaison du
+  jour », dessous « Mes verbes » (pastille acquis / à revoir / à travailler / pas encore étudié).
+- **La carte d'un verbe** (recherche dans Réviser) : bouton « Voir la conjugaison » (verbes seulement).
+- **Dans un dialogue**, la bulle d'un verbe cliquable : lien « Voir la conjugaison ».
+- **Le tableau d'un verbe** : onglets Passé, Présent, Impératif ; lettres ajoutées à la racine en couleur ; les
+  personnes pas encore enseignées sont grisées « pas encore vu » ; chaque forme se fait entendre ; bouton
+  « S'entraîner sur ce verbe ».
+- Rien dans Apprendre.
+
+## 2. Le moteur : la répétition espacée de l'app (FSRS)
+
+- Même moteur que le vocabulaire et la grammaire (`review/Fsrs.kt`). Une carte réussie revient de plus en plus
+  tard ; une carte ratée revient vite.
+- **L'app note seule** (pas de boutons « facile / difficile ») : juste du premier coup → `GOOD` ; juste après une
+  erreur, ou avec une remarque → `HARD` ; faux → `AGAIN`.
+- Une séance libre (« S'entraîner sur ce verbe », « Réviser encore ») ne repousse jamais une date de révision
+  plus tard que ne le ferait la séance du jour ; elle peut seulement avancer une carte ratée.
+
+## 3. Les cartes : la règle, pas chaque forme par cœur
+
+- **Cartes « terminaison »** : une par famille de verbe × temps × personne (ex. « verbe sain, présent, tu (une
+  femme) » → تَـ…ـِينَ). À chaque passage l'exercice prend **un verbe différent** de la famille parmi ceux que
+  l'utilisateur a vus. Familles, dans l'ordre du tome 2 : sain (`السَّالِمُ`), puis `الْمِثَالُ`, `الْأَجْوَفُ`,
+  `النَّاقِصُ`, `الْمُضَعَّفُ`, `الْمَهْمُوزُ` (et plus tard les mesures augmentées du tome 4, si l'utilisateur
+  le demande). Verbe sain : 31 cartes (13 passé, 13 présent, 5 impératif) ; au plus environ 190 en tout.
+- **Cartes « verbe »** : ce qui ne se devine pas, surtout la voyelle du présent (كَتَبَ يَكْتُبُ, ذَهَبَ يَذْهَبُ,
+  جَلَسَ يَجْلِسُ) ; une ou deux par verbe.
+- **Déblocage selon le parcours** : un verbe n'existe qu'une fois vu dans une leçon ; une famille, un temps ou une
+  personne (le duel, par exemple) qu'une fois la leçon qui l'enseigne faite. Les verbes déjà tous connus ne
+  forment pas une avalanche : au plus 5 cartes nouvelles par jour.
+- « Mes verbes » : la pastille d'un verbe résume ses cartes « verbe » et les cartes « terminaison » de sa famille
+  pour les temps où il a été vu.
+
+## 4. Le catalogue des exercices (fixé dès le début)
+
+Chaque exercice fait travailler une ou plusieurs cartes ; sa durée estimée sert au budget de la séance (§ 5).
+Le niveau dépend de la stabilité de la carte, comme pour le vocabulaire (`RECOGNITION_UNTIL` = 4 jours,
+`TYPING_FROM` = 15 jours) : une carte nouvelle ou ratée repart au niveau 1.
+
+| # | Exercice | Écran de l'app réutilisé | Niveau | Cartes | Durée estimée |
+|---|---|---|---|---|---|
+| 1 | **Qui fait l'action ?** Une forme → la personne (4 choix) | `mcq` | 1 | 1 | 10 s |
+| 2 | **Écoute** : on entend une forme → la personne (4 choix) | `mcq` (audio) | 1 | 1 | 10 s |
+| 3 | **Vrai ou faux** : « نَكْتُبُ = nous écrivons » | `true_false` | 1 | 1 | 8 s |
+| 4 | **Trie** : 6 formes à ranger en Passé / Présent / Impératif | `sort` | 1 | 6 | 30 s |
+| 5 | **Conjugue** : verbe + temps + personne → la forme (4 choix) | `mcq` | 2 | 1 | 10 s |
+| 6 | **Associe** : 4 personnes ↔ 4 formes | `match` | 2 | 4 | 25 s |
+| 7 | **La phrase du cours** : une phrase des leçons, le verbe en blanc (4 choix) | `fill_gap` | 2 | 1 | 15 s |
+| 8 | **Le présent du verbe** : جَلَسَ → يَجْلِسُ (3 choix : u, i, a) | `mcq` | 2 | 1 (carte verbe) | 10 s |
+| 9 | **Construis la forme** : début + racine + fin, en étiquettes | `build` (nouvelle variante) | 2–3 | 1 | 15 s |
+| 10 | **Écris la forme** au clavier arabe | `typing` | 3 | 1 | 25 s |
+| 11 | **Remplis le tableau** : 3 à 5 cases vides | `fill_table` | 3 | 3–5 | 40 s |
+| 12 | **Repère l'erreur** : un tableau de 5 lignes, une forme est à la mauvaise personne | `spot` (variante tableau) | 3 | 5 | 20 s |
+| 13 | **Mémory** : paires personne ↔ forme | `memory` | moment ludique | 0 (ne note rien) | 40 s |
+
+Règles :
+- Une séance mélange les exercices de son niveau (jamais deux fois de suite le même) ; le Mémory n'apparaît qu'en
+  fin de séance, au plus une fois, si le temps le permet.
+- Écrans à **coder en plus** : la variante « étiquettes » de `build` (début / racine / fin, l'app assemble la
+  forme) et la variante « tableau » de `spot`. Tout le reste existe déjà dans le lecteur d'exercices.
+- Les exercices 7 (phrase du cours) ne prennent que des phrases **déjà publiées et relues** des leçons, où une seule
+  personne est possible (sujet ou interlocuteur explicite, comme `أَيْنَ تَذْهَبُونَ يَا إِخْوَانُ؟`).
+
+## 5. La durée d'une séance : 5 minutes au plus
+
+- La **Conjugaison du jour** est un bloc de **5 minutes au plus** (`CONJUGATION_DAILY_SECONDS = 5 * 60`), calculé
+  comme les blocs du vocabulaire (12 min) et de la grammaire (8 min) : cartes en retard d'abord, puis nouvelles
+  cartes (5 au plus par jour), jusqu'à remplir le budget avec les durées du § 4 (plus 8 s par erreur).
+- **Garde-fou** : si une séance dépasse quand même 5 minutes réelles (temps d'étude compté par `StudyClock`), elle
+  s'arrête à la fin de l'exercice en cours ; ce qui reste reste pour plus tard.
+- **Réviser plus**, comme pour le vocabulaire et la grammaire : à la fin, « Réviser les N autres formes du jour ›»
+  lance un nouveau bloc de 5 minutes au plus ; « S'entraîner sur ce verbe » propose Courte (2 min), 5 min ou
+  10 min.
+
+## 6. Le contenu juste à 100 % (règle n° 1)
+
+- Les tableaux sont **calculés par un outil** à partir des règles de chaque famille, puis **recoupés avec toutes
+  les formes déjà présentes dans les leçons** ; chaque écart est vérifié à la main ; les verbes particuliers sont
+  marqués à la main ; relecture par des relecteurs indépendants (`relecteur-arabe`).
+- Les formes sont **toujours vocalisées** (sans voyelles, كتبت vaut quatre personnes).
+- **Formes identiques à deux personnes** (تَكْتُبُ = « tu (un homme) » et « elle » ; تَكْتُبَانِ = « vous deux »
+  et « elles deux ») : dans « Qui fait l'action ? », « Écoute » et « Vrai ou faux », soit on ne les donne pas, soit
+  toutes les personnes justes sont acceptées ; jamais une bonne réponse refusée.
+- Les étiquettes françaises disent toujours qui : « vous (des hommes) », « vous (des femmes) », « vous (deux) ».
+- Au clavier (exercice 10) et dans le tableau (11), les voyelles sont **obligatoires seulement quand les lettres
+  ne suffisent pas** à distinguer la personne (كَتَبْتُ / كَتَبْتَ / كَتَبْتِ / كَتَبَتْ, champ `harakat`) ;
+  sinon elles sont facultatives, avec une remarque si elles sont fausses.
+- Les mauvaises réponses proposées sont de vraies confusions (même verbe, autre personne ou autre temps) ; aucune
+  n'est une forme juste pour la question posée.
+
+## 7. Les étapes
+
+1. **Les tableaux** : données et outil, recoupement, relecture.
+2. **La consultation** : l'onglet Conjugaison, « Mes verbes », le tableau d'un verbe, les liens depuis la carte
+   d'un mot et la bulle d'un dialogue.
+3. **L'entraînement** : les cartes, les 13 exercices, la séance du jour de 5 minutes et « Réviser plus ».
+4. **Les finitions** : audio des formes (voix Google), badges éventuels, sauvegarde.
