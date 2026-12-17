@@ -136,7 +136,7 @@ d'ici là, la voix du téléphone les lit.
 ## 6. Les illustrations des scènes (16 décembre)
 
 Demande de l'utilisateur : une bannière large et basse en haut de chaque dialogue des tomes 1 et 2, qui montre la
-scène (classe, rue, marché, maison…) en dessin simple et arrondi, aux couleurs de Loura, **sans aucun visage** (têtes
+scène (classe, rue, marché, maison…) en dessin simple et arrondi, **sans aucun visage** ; les formes sont celles de Loura, mais les couleurs sont celles d'une vraie scène (thobes blancs, abayas sombres, tapis, fruits, bus…), pas la palette de l'app (demande du 17 décembre) (têtes
 pleines, sans traits). Les textes d'introduction des dialogues (`intro`) sont retirés des tomes 2 à 4 ; le tome 1 les
 garde.
 
