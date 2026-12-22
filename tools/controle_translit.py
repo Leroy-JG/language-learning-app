@@ -140,7 +140,7 @@ def ecarts(ar, translit):
     # Un tanwin suivi d'un alif de liaison prend une kasra : زَيْدٌ الْعَاقِلُ se dit « zayduni l-ʿāqilu ».
     ar = re.sub(r'([' + FATHATAN + DAMMATAN + KASRATAN + r']ا?)(?=\s+ا)', r'\1+', ar)
     mots = [m for m in re.split(r'\s+', re.sub(r'([' + signes + '])', r' ', ar)) if m]
-    latins = [m for m in re.split(r'\s+', re.sub(r'\bwa (?=\S)', 'wa-', unicodedata.normalize('NFC', translit))) if re.search(r'\w', m)]
+    latins = [m for m in re.split(r'\s+', unicodedata.normalize('NFC', translit)) if re.search(r'\w', m)]
     if len(mots) != len(latins):
         yield 'pas le même nombre de mots', len(mots), len(latins)
         return
