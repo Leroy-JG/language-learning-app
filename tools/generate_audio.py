@@ -18,6 +18,8 @@ encore les anciens MP3.
   3. python3 tools/generate_audio.py --verifier  contrôle chaque fichier (lisible, durée plausible)
      python3 tools/generate_audio.py --suspects  repère les mots seuls mal dits (beaucoup trop longs ou courts, blanc au
                                                 milieu) ; avec --refaire, en demande d'autres prises et garde la meilleure
+     python3 tools/generate_audio.py --voyelles  refait les mots dont la première voyelle est mal dite (« aḥmarra » pour
+                                                اِحْمَرَّ ; mesure : tools/voyelles_audio.py, qui les liste sans rien refaire)
   4. python3 tools/generate_audio.py --nettoyer  supprime les audios qui ne servent plus (mot corrigé ou retiré, MP3 remplacé)
 
 La clé : dans l'environnement cloud, c'est un « secret réseau » (en-tête X-Goog-Api-Key) que le proxy ajoute
@@ -43,6 +45,7 @@ import sys
 import tempfile
 import threading
 import time
+import unicodedata
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
@@ -104,6 +107,29 @@ def vitesse(rate: str) -> float:
     return round(1 + int(rate.rstrip("%")) / 100, 3)
 
 
+# Noms à alif de liaison dont la troisième lettre peut porter la damma du nominatif : ils commencent toujours par « i ».
+NOMS_EN_I = ("اسْم", "ابْن", "امْر", "اثْن")
+
+
+def a_dire(texte: str) -> str:
+    """Le texte envoyé à Google : un alif de liaison en tête s'y écrit comme une hamza (اِحْمَرَّ → إِحْمَرَّ).
+
+    Au début d'une phrase les deux se prononcent pareil, mais la voix lisait parfois l'alif « a », sur le modèle
+    de أَحْمَرُ (22 décembre). L'article et le reste du texte ne changent pas, ni le nom du fichier.
+    """
+    texte = unicodedata.normalize("NFC", texte)
+    m = re.match("([«(\\s]*)ا([\u064e-\u0650]?)(?=[\u0621-\u064a][\u064b-\u0650]*[\u0651\u0652])", texte)
+    if not m:
+        return texte
+    mot, voyelle = texte[m.start(2) - 1:], m[2]
+    if not voyelle:
+        if mot.startswith("ال") and not re.match("الْت[\u064e\u0650]", mot):
+            return texte  # l'article
+        ordre = re.match("ا[\u0621-\u064a]\u0652[\u0621-\u064a]\u064f", mot) and not mot.startswith(NOMS_EN_I)
+        voyelle = "\u064f" if ordre else "\u0650"  # اُكْتُبْ, mais اِسْمُهُ
+    return m[1] + ("إ" if voyelle == "\u0650" else "أ") + voyelle + texte[m.end():]
+
+
 class Compteur:
     """Les caractères envoyés à Google, par mois, enregistrés après chaque requête ; refuse de dépasser le plafond."""
 
@@ -126,7 +152,7 @@ def synthese(session: requests.Session, cle: str, compteur: Compteur, entree: di
     if entree.get("provider", "google") != "google":
         raise SystemExit(f"fournisseur inconnu : {entree.get('provider')}")
     corps = {
-        "input": {"text": entree["text"]},
+        "input": {"text": a_dire(entree["text"])},
         "voice": {"languageCode": "ar-XA", "name": entree["voice"]},
         "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": 24000, "speakingRate": vitesse(entree["rate"])},
     }
@@ -264,6 +290,31 @@ def suspects(manifeste: list[dict], refaire: bool, cle: str, paralleles: int) ->
     return 1 if restants else 0
 
 
+def refaire_voyelles(manifeste: list[dict], cle: str, paralleles: int) -> int:
+    """Redemande les mots dont la première voyelle est mal dite, jusqu'à une prise juste."""
+    import voyelles_audio as v
+    entrees = {str(f): e for e in manifeste if (f := fichier(e)) is not None}
+    a_refaire = v.fautes([(f, e["text"]) for f, e in entrees.items()], os.cpu_count() or 4)
+    print(f"{len(a_refaire)} mots à refaire.")
+    session, compteur = requests.Session(), Compteur()
+
+    def reprendre(faute: tuple) -> str | None:
+        f, texte, _ = faute
+        for _ in range(PRISES):
+            essai = Path(f).with_suffix(".part")
+            essai.write_bytes(synthese(session, cle, compteur, entrees[f], "webm"))
+            if not v.mal_dite(v.attendue(texte), v.debut(essai)):
+                essai.rename(Path(f).with_suffix(".webm"))
+                return None
+            essai.unlink()
+        return f"{Path(f).name} « {texte} »"
+
+    with ThreadPoolExecutor(paralleles) as pool:
+        restants = [x for x in pool.map(reprendre, a_refaire) if x]
+    print(f"{len(a_refaire) - len(restants)} refaits, {len(restants)} encore mal dits après {PRISES} prises : {restants}")
+    return 1 if restants else 0
+
+
 def nettoyer(manifeste: list[dict]) -> None:
     attendus = {Path(e["file"]).stem for e in manifeste}
     presents = {f.stem for f in SORTIE.glob("*.webm")}
@@ -285,6 +336,7 @@ def main() -> int:
     p.add_argument("--verifier", action="store_true")
     p.add_argument("--suspects", action="store_true", help="repérer les mots seuls mal dits")
     p.add_argument("--refaire", action="store_true", help="avec --suspects : les refaire")
+    p.add_argument("--voyelles", action="store_true", help="refaire les mots dont la première voyelle est mal dite")
     p.add_argument("--nettoyer", action="store_true")
     p.add_argument("--remplacer-mp3", action="store_true",
                    help="régénérer aussi les audios qui n'existent qu'en MP3 (au format WebM ; puis --nettoyer)")
@@ -299,6 +351,8 @@ def main() -> int:
     cle = os.environ.get("GOOGLE_TTS_KEY", "cle-ajoutee-par-le-proxy")
     if args.suspects:
         return suspects(manifeste, args.refaire, cle, args.paralleles)
+    if args.voyelles:
+        return refaire_voyelles(manifeste, cle, args.paralleles)
     session = requests.Session()
     compteur = Compteur()
 

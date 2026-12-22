@@ -41,6 +41,12 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
   majuscules colorées, encadrés au titre surligné, icônes dessinées à la place des emojis, coupe au lām, textes des
   réglages et de l'accueil raccourcis, médaillon de chaque leçon = le mot arabe qu'elle enseigne (`LessonArt.kt`), lieux
   variés dans les dialogues.
+- **À faire : 111 enregistrements à redemander (22 décembre).** La voix dit « a » au lieu de « i » au début de mots à alif de
+  liaison, surtout devant ح et ع (« aʿtadhara » pour اِعْتَذَرَ) : 7 cartes de mots (اِعْتَذَرَ, اِعْتَمَرَ, اِحْتَرَقَ, اِعْوَجَّ, اِعْشَوْشَبَ,
+  اِحْلَوْلَى, اِحْرَنْبَى) et des formes conjuguées. Mesuré avec `tools/voyelles_audio.py` (résonances de la première voyelle), pas
+  écouté. Pour les refaire, avec la clé Google (environnement « language-learning-app ») : `./gradlew -p core audioManifest`,
+  `python3 tools/generate_audio.py` (le son de اِلْتِقَاءُ السَّاكِنَيْنِ manque), puis `python3 tools/generate_audio.py --voyelles`. L'outil
+  envoie maintenant l'alif de tête comme une hamza (`a_dire`), que la voix lit toujours bien.
 - **Durée totale estimée des cours :** environ 207 h 36 (12 456 minutes, `TimeEstimate`, leçons et défis, hors
   révisions) : tome 1 34 h 36, tome 2 54 h 05, tome 3 30 h 39, tome 4 35 h 30, Morphologie 1 8 h 29,
   Al-Ajroumiya 34 h 15, Morphologie 2 10 h 02.
