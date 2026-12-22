@@ -13,7 +13,7 @@ Les fichiers `app/` ne se compilent que sur GitHub Actions.
 - `core/src/main/kotlin/io/github/leroyjg/arabe/badges/Calendar.kt` (25 l.) — CivilDate:7
 - `core/src/main/kotlin/io/github/leroyjg/arabe/conjugation/Conjugation.kt` (164 l.) — ConjugationFile:17, Person:25, Tense:38, VerbFamily:42, VerbTable:54, Conjugations:82
 - `core/src/main/kotlin/io/github/leroyjg/arabe/conjugation/ConjugationDeck.kt` (130 l.) — ConjugationCard:7, ConjugationDeck:43
-- `core/src/main/kotlin/io/github/leroyjg/arabe/conjugation/ConjugationExercises.kt` (490 l.) — ConjugationType:30, ConjugationExercise:36, ConjugationTexts:46, ConjugationSentence:76, ConjugationExercises:79
+- `core/src/main/kotlin/io/github/leroyjg/arabe/conjugation/ConjugationExercises.kt` (497 l.) — ConjugationType:30, ConjugationExercise:36, ConjugationTexts:46, ConjugationSentence:76, ConjugationExercises:79
 - `core/src/main/kotlin/io/github/leroyjg/arabe/conjugation/ConjugationIndex.kt` (266 l.) — FormParts:8, VerbForm:11, ConjugationIndex:14, ConjugationUnlock:191
 - `core/src/main/kotlin/io/github/leroyjg/arabe/conjugation/ConjugationPlanner.kt` (305 l.) — ConjugationPlanner:21, ConjugationGrader:264
 - `core/src/main/kotlin/io/github/leroyjg/arabe/content/Audio.kt` (154 l.) — AudioNeed:7, Audio:9

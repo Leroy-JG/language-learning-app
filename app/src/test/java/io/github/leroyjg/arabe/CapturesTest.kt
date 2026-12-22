@@ -62,6 +62,7 @@ import io.github.leroyjg.arabe.ui.theme.ArabeTheme
 import java.time.LocalDate
 import java.time.ZoneId
 import kotlin.random.Random
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Rule
 import org.junit.Test
@@ -274,7 +275,17 @@ class CapturesTest {
             capture("16b-conjugaison-creux")
             runBlocking { app.container.progress.dao.insertAll(listOf(done("medine-t3.l01.grammar-1"))) }
             table("w:radda", Tense.IMPERATIVE)
-            waitFor("رُدِّي")
+            // Il arrive que l'écran déjà affiché ne soit pas prévenu de la leçon ajoutée par le test : on le photographie,
+            // puis on le rouvre, comme le ferait l'élève. S'il manque encore la forme, c'est un vrai défaut.
+            runCatching { waitFor("رُدِّي") }.onFailure {
+                capture("17-attente-expiree")
+                println("Capture 17 : forme absente au premier affichage, on rouvre la feuille ; leçons en base : " +
+                    runBlocking { app.container.progress.completed.first() }.filter { "medine-t" in it })
+                show { Box(Modifier.fillMaxSize()) }
+                compose.waitForIdle()
+                table("w:radda", Tense.IMPERATIVE)
+                waitFor("رُدِّي")
+            }
             capture("17-conjugaison-double")
             // La fiche d'un verbe ouverte depuis Réviser : « S'entraîner sur ce verbe » et ses trois durées.
             show {

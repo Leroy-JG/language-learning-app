@@ -98,6 +98,8 @@ class ConjugationTrainingTest {
                 val form = verb!!.form(ending!!.tense, ending.person)
                 assertEquals(form, s.parts!!.joinToString(""), where)
                 assertTrue(s.extra.isNotEmpty(), where)
+                // Chaque étiquette est un morceau entier : elle commence par une lettre qui n'est pas doublée.
+                (s.parts!!.drop(1) + s.extra).forEach { assertTrue(!ConjugationExercises.isFused(it), "$where : étiquette « $it »") }
                 val p = ExerciseFactory(course, CourseIndex(course), Random(1), made.items.associateBy { it.id }).build(s)
                 val picked = mutableListOf<Int>()
                 for (part in s.parts!!) picked += p.tiles.indices.first { it !in picked && p.tiles[it] == part }
@@ -119,6 +121,16 @@ class ConjugationTrainingTest {
             is FillGapScreen -> assertTrue(ConjugationIndex.key(s.gaps[0].answers[0]) in keys(verb!!, ending!!.tense, ending.person), where)
             else -> error("exercice inattendu : $where")
         }
+    }
+
+    @Test
+    fun `une terminaison fondue dans le verbe ne se sépare pas`() {
+        val made = ConjugationExercises(course, whole, Texts, Random(1))
+        fun build(past: String, person: Person) =
+            made.single(ConjugationType.BUILD, ConjugationCard.Ending(ConjugationDeck.familyOf(verb(past), Tense.PAST), Tense.PAST, person), "x", only = verb(past))
+        assertNull(build("سَكَنَ", Person.HUNNA))
+        assertNull(build("مَاتَ", Person.ANA))
+        assertNotNull(build("سَكَنَ", Person.ANTUNNA))
     }
 
     @Test

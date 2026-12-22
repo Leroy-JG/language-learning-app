@@ -165,7 +165,8 @@ class ConjugationExercises(
         val type = if (listen) ConjugationType.LISTEN else ConjugationType.WHO
         return QuestionScreen(
             id = id,
-            prompt = if (listen) Txt(ar = form) else Txt(ar = form, fr = meaning(verb)),
+            // Le sens va avec le verbe du dictionnaire (« il a écrit ») : jamais seul sous une autre forme, ni quand c'est elle.
+            prompt = Txt(ar = form, fr = "{ar|${past(verb)}}\u00A0: ${meaning(verb)}".takeIf { !listen && !(tense == Tense.PAST && person == Person.HUWA) }),
             choices = choices.map { Txt(fr = texts.person(it)) },
             answer = 0,
             listen = listen,
@@ -252,12 +253,12 @@ class ConjugationExercises(
         val form = verb.form(tense, person) ?: return null
         val cut = ConjugationIndex.parts(form, tense, person)
         // سَكَنَّ, بِتُّ : la dernière lettre du verbe et la terminaison n'en font qu'une, on ne peut pas les séparer.
-        if (cut.suffix.getOrNull(1) == '\u0651') return null
+        if (isFused(cut.suffix)) return null
         val parts = listOf(cut.prefix, cut.stem, cut.suffix).filter { it.isNotEmpty() }
         if (parts.size < 2) return null
         val others = confusions(verb, tense, person).map { p -> ConjugationIndex.parts(verb.form(tense, p).orEmpty(), tense, p) }
         val known = parts.mapTo(mutableSetOf(), ConjugationIndex::key)
-        fun fresh(list: List<String>, count: Int) = list.filter { it.isNotEmpty() && it.getOrNull(1) != '\u0651' && known.add(ConjugationIndex.key(it)) }.take(count)
+        fun fresh(list: List<String>, count: Int) = list.filter { it.isNotEmpty() && !isFused(it) && known.add(ConjugationIndex.key(it)) }.take(count)
         val extra = fresh(others.map { it.suffix }, 2) + fresh(others.map { it.prefix }, 1) + fresh(others.map { it.stem }.shuffled(random), 1)
         if (extra.isEmpty()) return null
         val rights = rightKeys(verb, tense, person)
@@ -459,6 +460,12 @@ class ConjugationExercises(
         /** Les formes justes d'une case (la forme du tableau et ses variantes). */
         fun rightKeys(verb: VerbTable, tense: Tense, person: Person): Set<String> =
             (listOfNotNull(verb.form(tense, person)) + verb.variants(tense, person)).mapTo(mutableSetOf(), ConjugationIndex::key)
+
+        /** Ce morceau commence-t-il par une lettre doublée (ou par un signe) ? Il est alors fondu dans celui d'avant. */
+        fun isFused(part: String): Boolean {
+            val marks = '\u064B'..'\u0652'
+            return part.isNotEmpty() && (part[0] in marks || '\u0651' in part.drop(1).takeWhile { it in marks })
+        }
 
         /** Les lettres telles que la correction les compare : sans voyelles, hamzas et alifs confondus. */
         fun bare(form: String): String = ArabicScript.lettersOnly(form).map { c ->
