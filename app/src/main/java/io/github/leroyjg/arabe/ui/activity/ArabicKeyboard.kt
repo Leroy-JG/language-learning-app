@@ -38,6 +38,7 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -50,6 +51,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.leroyjg.arabe.R
@@ -135,8 +137,12 @@ fun ArabicKeyboard(
     punctuation: Boolean,
     harakatRequired: Boolean,
     modifier: Modifier = Modifier,
+    /** Hauteur d'une touche : plus basse sur un petit téléphone, pour laisser voir la question et la réponse. */
+    keyHeight: Dp = KEY_HEIGHT,
 ) {
     val colors = keyboardColors()
+    // Les lettres suivent la hauteur des touches, pas la taille de texte du téléphone : elles n'en dépassent jamais.
+    val letterSize = with(LocalDensity.current) { (keyHeight * 0.52f).toSp() }
     val haptics = rememberHaptics()
     // [text] se lit au moment de l'appui, jamais depuis une copie périmée : deux appuis très rapprochés (deux doigts,
     // effacement qui se répète) partent chacun du texte à jour, sans qu'aucune lettre ne se perde.
@@ -163,33 +169,35 @@ fun ArabicKeyboard(
     ) {
         HarakatBanner(harakatRequired)
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-            KeyRow(height = 58.dp) {
+            KeyRow(height = keyHeight + 8.dp) {
                 for (s in Keys.signs) SignKeyView(s, colors, onClick = { press(s.mark) })
             }
-            KeyRow {
-                for (k in Keys.row1) LetterKey(k, colors.letter, colors.letterText, colors.shadow, onClick = { press(k) })
+            KeyRow(keyHeight) {
+                for (k in Keys.row1) LetterKey(k, colors.letter, colors.letterText, colors.shadow, letterSize, onClick = { press(k) })
             }
-            KeyRow {
-                for (k in Keys.row2) LetterKey(k, colors.letter, colors.letterText, colors.shadow, onClick = { press(k) })
+            KeyRow(keyHeight) {
+                for (k in Keys.row2) LetterKey(k, colors.letter, colors.letterText, colors.shadow, letterSize, onClick = { press(k) })
             }
-            KeyRow {
-                for (k in Keys.row3) LetterKey(k, colors.letter, colors.letterText, colors.shadow, onClick = { press(k) })
+            KeyRow(keyHeight) {
+                for (k in Keys.row3) LetterKey(k, colors.letter, colors.letterText, colors.shadow, letterSize, onClick = { press(k) })
                 DeleteKey(colors, Modifier.weight(2.2f), onDelete = { delete() })
             }
-            KeyRow {
-                for (k in Keys.hamza) LetterKey(k, colors.hamza, colors.hamzaText, colors.shadow, onClick = { press(k) })
+            KeyRow(keyHeight) {
+                for (k in Keys.hamza) LetterKey(k, colors.hamza, colors.hamzaText, colors.shadow, letterSize, onClick = { press(k) })
                 if (!punctuation) SpaceKey(colors, Modifier.weight(2.4f), onClick = { press(KeyboardEditing.SPACE) })
             }
             if (punctuation) {
-                KeyRow {
-                    for (k in Keys.punctuationRight) PunctuationKey(k, colors, onClick = { press(k) })
+                KeyRow(keyHeight) {
+                    for (k in Keys.punctuationRight) PunctuationKey(k, colors, letterSize, onClick = { press(k) })
                     SpaceKey(colors, Modifier.weight(3.6f), onClick = { press(KeyboardEditing.SPACE) })
-                    for (k in Keys.punctuationLeft) PunctuationKey(k, colors, onClick = { press(k) })
+                    for (k in Keys.punctuationLeft) PunctuationKey(k, colors, letterSize, onClick = { press(k) })
                 }
             }
         }
     }
 }
+
+private val KEY_HEIGHT = 50.dp
 
 /** Bandeau au-dessus du clavier : les voyelles comptent-elles pour cette question ? */
 @Composable
@@ -219,7 +227,7 @@ private fun HarakatBanner(required: Boolean) {
 }
 
 @Composable
-private fun KeyRow(height: Dp = 50.dp, content: @Composable RowScope.() -> Unit) {
+private fun KeyRow(height: Dp, content: @Composable RowScope.() -> Unit) {
     Row(
         Modifier.fillMaxWidth().height(height),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -252,22 +260,20 @@ private fun RowScope.KeySurface(
 }
 
 @Composable
-private fun RowScope.LetterKey(letter: String, background: Color, textColor: Color, shadow: Color, onClick: () -> Unit) {
-    KeySurface(background, shadow, letter, onClick = onClick) {
-        Text(letter, fontFamily = NotoNaskh, fontSize = 26.sp, color = textColor, modifier = Modifier.padding(bottom = 4.dp))
-    }
+private fun RowScope.LetterKey(letter: String, background: Color, textColor: Color, shadow: Color, size: TextUnit, onClick: () -> Unit) {
+    KeySurface(background, shadow, letter, onClick = onClick) { KeyText(letter, size, textColor) }
+}
+
+/** Le signe d'une touche, centré ; un interligne à sa mesure pour que rien ne soit rogné. */
+@Composable
+private fun KeyText(text: String, size: TextUnit, color: Color) {
+    Text(text, fontFamily = NotoNaskh, fontSize = size, lineHeight = size, color = color, softWrap = false, modifier = Modifier.padding(bottom = 4.dp))
 }
 
 @Composable
-private fun RowScope.PunctuationKey(key: String, colors: KeyboardColors, onClick: () -> Unit) {
+private fun RowScope.PunctuationKey(key: String, colors: KeyboardColors, size: TextUnit, onClick: () -> Unit) {
     KeySurface(colors.punctuation, colors.shadow, key, onClick = onClick) {
-        Text(
-            key,
-            fontFamily = NotoNaskh,
-            fontSize = if (key == KeyboardEditing.QUOTES) 20.sp else 26.sp,
-            color = colors.punctuationText,
-            modifier = Modifier.padding(bottom = 4.dp),
-        )
+        KeyText(key, if (key == KeyboardEditing.QUOTES) size * 0.77f else size, colors.punctuationText)
     }
 }
 

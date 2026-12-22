@@ -35,8 +35,10 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -62,6 +64,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -102,11 +105,13 @@ import io.github.leroyjg.arabe.ui.CourseBadge
 import io.github.leroyjg.arabe.ui.IconImages
 import io.github.leroyjg.arabe.ui.LocalAppContainer
 import io.github.leroyjg.arabe.ui.WithContent
+import io.github.leroyjg.arabe.ui.keepOpenedOnTop
 import io.github.leroyjg.arabe.ui.lamLogo
 import io.github.leroyjg.arabe.ui.icon
 import io.github.leroyjg.arabe.ui.label
 import io.github.leroyjg.arabe.ui.badges.BadgesButton
 import io.github.leroyjg.arabe.ui.text.ArabicText
+import io.github.leroyjg.arabe.ui.text.OneLineText
 import io.github.leroyjg.arabe.ui.text.RichText
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 import java.time.LocalDate
@@ -163,10 +168,13 @@ fun LearnScreen(onOpenActivity: (String) -> Unit, onOpenBadges: () -> Unit) {
                     // la carte ouverte juste dessous ; sinon, la carte ouverte en haut.
                     val startsChapter = index > 0 && level.chapters[index].activities.firstOrNull() == next
                     val top = if (startsChapter) index - 1 else index
-                    if (top > 0) listState.scrollToItem(top)
+                    // Toujours, même vers le haut : la liste est la même d'un cours à l'autre et garderait sinon la
+                    // place du cours précédent (on arrivait à la fin d'un cours jamais commencé).
+                    listState.scrollToItem(top.coerceAtLeast(0))
                 }
             }
             val tracker = remember { NextTracker() }
+            val scope = rememberCoroutineScope()
 
             Column(Modifier.fillMaxSize()) {
                 // Le tome est validé quand son examen final est réussi.
@@ -202,14 +210,21 @@ fun LearnScreen(onOpenActivity: (String) -> Unit, onOpenBadges: () -> Unit) {
                         if (level.chapters.isEmpty()) {
                             item(key = "bientot") { LevelSoon() }
                         }
-                        items(level.chapters, key = { it.id }) { chapter ->
+                        itemsIndexed(level.chapters, key = { _, it -> it.id }) { index, chapter ->
                             ChapterCard(
                                 chapter = chapter,
                                 progress = progress,
                                 next = next,
                                 tracker = tracker,
                                 expanded = chapter.id == openId,
-                                onToggle = { openId = if (chapter.id == openId) null else chapter.id },
+                                onToggle = {
+                                    if (chapter.id == openId) {
+                                        openId = null
+                                    } else {
+                                        openId = chapter.id
+                                        listState.keepOpenedOnTop(index, chapter.id, scope)
+                                    }
+                                },
                                 onOpenActivity = { sheetId = it },
                             )
                         }
@@ -373,7 +388,8 @@ private fun LessonSheet(
     val scheme = MaterialTheme.colorScheme
     val typeColor = AppTheme.colors.forType(activity.file.type)
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = state, containerColor = scheme.surface) {
-        Column(Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, bottom = 28.dp)) {
+        // Défile si besoin : en très gros caractères, « Commencer » serait sinon hors de l'écran.
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = 24.dp, end = 24.dp, bottom = 28.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
                     Modifier.size(60.dp).clip(CircleShape).background(typeColor.copy(alpha = 0.16f)),
@@ -478,15 +494,19 @@ private fun LevelHeader(
                         .background(scheme.primary.copy(alpha = 0.09f))
                         .border(1.dp, scheme.primary.copy(alpha = 0.28f), pill)
                         .clickable { menu = true }
-                        .padding(start = 6.dp, end = 10.dp, top = 6.dp, bottom = 6.dp),
+                        .padding(start = 6.dp, end = 8.dp, top = 6.dp, bottom = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     CourseBadge(level.id)
-                    Text(
-                        shortLevelTitle(level.file.title),
+                    // Le nom prend la place qui reste ; il rapetisse, puis devient « Tome 1 », s'il en manque : sur un
+                    // petit téléphone, le numéro du tome et la flèche du menu restent toujours visibles.
+                    val name = shortLevelTitle(level.file.title)
+                    OneLineText(
+                        name,
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                        maxLines = 1,
+                        modifier = Modifier.weight(1f, fill = false),
+                        short = name.replace(" de Médine", ""),
                     )
                     Icon(
                         Icons.Filled.KeyboardArrowDown,

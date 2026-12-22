@@ -207,6 +207,7 @@ private fun rememberListeningPlayer(screen: ListeningScreen, playback: Playback)
     val scope = rememberCoroutineScope()
     val player = remember(screen.id) { ListeningPlayer(screen, playback, scope) }
     DisposableEffect(player) { onDispose { player.pause() } }
+    KeepScreenOn(player.playing)
     return player
 }
 
@@ -412,7 +413,7 @@ fun TranscriptContent(screen: TranscriptScreen, playback: Playback) {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                             SpeakerButton(onClick = { playback.play(Sound.OfText(word.ar)) }, size = 36.dp)
                             Column(Modifier.weight(1f)) {
-                                ArabicText(word.ar, size = 24.sp, textAlign = TextAlign.End, modifier = Modifier.fillMaxWidth())
+                                ArabicText(word.ar, size = 24.sp, textAlign = TextAlign.Start)
                                 RichText(
                                     word.fr,
                                     style = MaterialTheme.typography.bodyMedium,

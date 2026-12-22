@@ -19,4 +19,22 @@ object Icons {
         "airplane", "hotel", "mountain", "sea",
         "circle_red", "circle_green", "circle_blue", "circle_black", "circle_white", "circle_yellow", "cup",
     )
+
+    /**
+     * Images qu'on peut prendre l'une pour l'autre : devant un médecin, « un homme » est juste aussi ; le thé est servi
+     * dans une tasse. Leurs mots ne se trouvent jamais ensemble dans une question « Qu'est-ce que c'est ? ».
+     */
+    private val ALIKE: List<Set<String>> = listOf(
+        setOf("man", "doctor", "teacher", "farmer", "elder"),
+        setOf("man", "boy", "student"),
+        setOf("tea", "cup"),
+        setOf("sea", "water"),
+        setOf("school", "university"),
+    )
+
+    /** Images que deux mots de même sens peuvent se partager : une maison et une demeure, une rue et une route. */
+    val SHARED: Set<String> = setOf("house", "road")
+
+    /** Les images [a] et [b] peuvent-elles se confondre (ou sont-elles la même) ? */
+    fun alike(a: String, b: String): Boolean = a == b || ALIKE.any { a in it && b in it }
 }

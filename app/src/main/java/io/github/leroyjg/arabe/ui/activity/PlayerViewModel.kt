@@ -305,6 +305,13 @@ class PlayerViewModel(
             is PreparedMatch, is PreparedSort, is PreparedMemory, is PreparedAnalysis, null -> false
         }
 
+    /** Tableau à remplir : la prochaine case vide après la case active (en repartant du début), s'il en reste une autre. */
+    val nextEmptyCell: Int?
+        get() {
+            val n = tableInputs.size
+            return (1 until n).map { (tableFocus + it) % n }.firstOrNull { tableInputs[it].isBlank() }
+        }
+
     fun check() {
         if (!canCheck) return
         val fb = when (val p = prepared) {

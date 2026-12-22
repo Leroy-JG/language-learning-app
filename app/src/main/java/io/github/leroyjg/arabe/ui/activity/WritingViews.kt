@@ -76,12 +76,12 @@ private fun typedWithCaret(typed: String, caret: Color): AnnotatedString = build
 
 /** Zone de réponse : l'arabe tapé au clavier intégré, en grand, avec ses harakat toujours visibles. */
 @Composable
-fun AnswerField(typed: String, active: Boolean) {
+fun AnswerField(typed: String, active: Boolean, modifier: Modifier = Modifier) {
     val scheme = MaterialTheme.colorScheme
     val size = 30.sp * LocalReadingPrefs.current.arabicScale
     val caret = scheme.primary.copy(alpha = caretAlpha(active))
     Box(
-        Modifier.fillMaxWidth()
+        modifier.fillMaxWidth()
             .heightIn(min = 72.dp)
             .background(scheme.surfaceContainerLow, RoundedCornerShape(16.dp))
             .border(2.dp, if (active) scheme.primary else scheme.outline, RoundedCornerShape(16.dp))
@@ -163,6 +163,7 @@ private fun GapSlot(typed: String, active: Boolean, size: TextUnit) {
     val scaled = size * LocalReadingPrefs.current.arabicScale
     Box(
         Modifier
+            .keepVisible(active, typed)
             .defaultMinSize(minWidth = 84.dp)
             .drawBehind {
                 val radius = CornerRadius(12.dp.toPx())

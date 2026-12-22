@@ -30,6 +30,9 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -50,7 +53,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
@@ -63,6 +65,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -73,6 +76,7 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -105,12 +109,15 @@ import io.github.leroyjg.arabe.ui.CourseBadge
 import io.github.leroyjg.arabe.ui.GenderTag
 import io.github.leroyjg.arabe.ui.IconImages
 import io.github.leroyjg.arabe.ui.LocalAppContainer
+import io.github.leroyjg.arabe.ui.SearchField
 import io.github.leroyjg.arabe.ui.MasteryBars
 import io.github.leroyjg.arabe.ui.WithContent
 import io.github.leroyjg.arabe.ui.activity.ReviewKind
 import io.github.leroyjg.arabe.ui.activity.SpeakerButton
 import io.github.leroyjg.arabe.ui.conjugation.ConjugationTab
 import io.github.leroyjg.arabe.ui.conjugation.VerbSheet
+import io.github.leroyjg.arabe.ui.conjugation.learnedItems
+import io.github.leroyjg.arabe.ui.keepOpenedOnTop
 import io.github.leroyjg.arabe.ui.lamLogo
 import io.github.leroyjg.arabe.ui.text.ArabicText
 import io.github.leroyjg.arabe.ui.text.LocalReadingPrefs
@@ -193,6 +200,15 @@ fun ReviewScreen(
             }
             LaunchedEffect(saved.size) { container.badges.evaluate() }
 
+            // La loupe n'apparaît que si l'onglet a quelque chose à chercher : dans un onglet vide, elle ne ferait rien.
+            val searchable = remember(all, saved, conjugations, tab) {
+                when (tab) {
+                    0 -> planner.itemCards(all).isNotEmpty() || saved.any { course.item(it) != null }
+                    1 -> planner.grammarCards(all).isNotEmpty()
+                    else -> conjugations?.let { index -> learnedItems(all).any { index.ofItem(it) != null } } == true
+                }
+            }
+
             Column(Modifier.fillMaxSize()) {
                 Row(
                     Modifier.fillMaxWidth().statusBarsPadding().padding(start = 20.dp, end = 8.dp, top = 12.dp, bottom = 4.dp),
@@ -207,15 +223,20 @@ fun ReviewScreen(
                         StreakChip("🔁", stats, R.string.stats_chip_reviews, onClick = { showStats = true })
                         Spacer(Modifier.width(4.dp))
                     }
-                    IconButton(onClick = {
-                        searching = !searching
-                        if (!searching) query = ""
-                    }) {
-                        Icon(
-                            if (searching) Icons.Filled.Close else Icons.Filled.Search,
-                            contentDescription = stringResource(TAB_SEARCHES[tab]),
-                            tint = MaterialTheme.colorScheme.primary,
-                        )
+                    if (searchable) {
+                        IconButton(onClick = {
+                            searching = !searching
+                            if (!searching) query = ""
+                        }) {
+                            Icon(
+                                if (searching) Icons.Filled.Close else Icons.Filled.Search,
+                                contentDescription = stringResource(TAB_SEARCHES[tab]),
+                                tint = MaterialTheme.colorScheme.primary,
+                            )
+                        }
+                    } else {
+                        // Garde la hauteur de la ligne et la place de la pastille.
+                        Spacer(Modifier.size(width = 12.dp, height = 48.dp))
                     }
                 }
                 // Changer d'onglet referme la recherche : un mot et une règle ne se cherchent pas pareil.
@@ -370,8 +391,11 @@ private fun VocabularyTab(
     val wanted = VocabularyFilter.mastery(filter)
     val needle = normalize(query)
     val arabicNeedle = ArabicScript.lettersOnly(query)
+    // Une recherche porte sur tous les mots, même si un filtre (« À travailler », favoris…) est choisi dessous.
+    val results = searching && query.isNotBlank()
     val shown = entries.filter { e ->
         val inFilter = when {
+            results -> true
             filter == VocabularyFilter.SAVED -> e.item.id in saved
             wanted != null -> e.mastery == wanted
             else -> true
@@ -388,83 +412,84 @@ private fun VocabularyTab(
         else -> (counts[wanted] ?: 0) > 0
     }
 
-    Box(Modifier.fillMaxSize()) {
-        LazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 104.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            if (searching) {
-                item(key = "search") {
-                    OutlinedTextField(
-                        value = query,
-                        onValueChange = onQuery,
-                        modifier = Modifier.fillMaxWidth(),
-                        singleLine = true,
-                        placeholder = { Text(stringResource(R.string.review_search_hint)) },
-                        leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
-                        shape = RoundedCornerShape(16.dp),
+    val listState = rememberLazyListState()
+    // Chaque lettre tapée ramène en haut des résultats.
+    LaunchedEffect(query) { if (query.isNotBlank()) listState.scrollToItem(0) }
+    Column(Modifier.fillMaxSize()) {
+        if (searching) SearchField(query, onQuery, stringResource(R.string.review_search_hint))
+        Box(Modifier.weight(1f).fillMaxWidth()) {
+            LazyColumn(
+                state = listState,
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 104.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                // Pendant une recherche, les résultats seuls : le bandeau et les barres les repousseraient hors de l'écran.
+                if (!results) {
+                    item(key = "banner") {
+                        DailyBanner(
+                            daily = daily,
+                            title = pluralStringResource(R.plurals.review_daily_words, daily.remaining, daily.remaining),
+                            doneTitle = stringResource(R.string.review_daily_done),
+                            idleText = stringResource(R.string.review_banner_text),
+                        )
+                    }
+                    if (daily.remaining == 0 && daily.extra > 0) {
+                        item(key = "more") {
+                            MoreLink(pluralStringResource(R.plurals.review_daily_more_words, daily.extra, daily.extra)) { onStart(ReviewKind.EXTRA) }
+                        }
+                    }
+                    item(key = "chart") {
+                        MasteryChart(
+                            entries = listOf(
+                                ChartEntry(stringResource(R.string.mastery_weak), counts[Mastery.WEAK] ?: 0, AppTheme.colors.weak, VocabularyFilter.WEAK),
+                                ChartEntry(stringResource(R.string.mastery_medium), counts[Mastery.MEDIUM] ?: 0, AppTheme.colors.medium, VocabularyFilter.MEDIUM),
+                                ChartEntry(stringResource(R.string.mastery_strong), counts[Mastery.STRONG] ?: 0, AppTheme.colors.strong, VocabularyFilter.STRONG),
+                            ),
+                            selected = filter,
+                            onSelect = { filter = if (filter == it) null else it },
+                        )
+                    }
+                    item(key = "saved") {
+                        SavedRow(
+                            count = saved.count { course.item(it) != null },
+                            selected = filter == VocabularyFilter.SAVED,
+                            onClick = { filter = if (filter == VocabularyFilter.SAVED) null else VocabularyFilter.SAVED },
+                        )
+                    }
+                }
+                item(key = "title") {
+                    Text(
+                        if (results && shown.isEmpty()) {
+                            stringResource(R.string.review_search_none)
+                        } else {
+                            pluralStringResource(R.plurals.review_word_count, shown.size, shown.size)
+                        },
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(top = 6.dp, start = 4.dp),
+                    )
+                }
+                items(shown, key = { it.item.id }) { entry ->
+                    WordRow(
+                        course = course,
+                        entry = entry,
+                        today = today,
+                        saved = entry.item.id in saved,
+                        expanded = expanded == entry.item.id,
+                        onToggle = { expanded = if (expanded == entry.item.id) null else entry.item.id },
+                        onToggleSaved = { onToggleSaved(entry.item.id, entry.item.id !in saved) },
+                        onOpenVerb = { onOpenVerb(entry.item.id) }.takeIf { conjugations?.ofItem(entry.item.id) != null },
                     )
                 }
             }
-            item(key = "banner") {
-                DailyBanner(
-                    daily = daily,
-                    title = pluralStringResource(R.plurals.review_daily_words, daily.remaining, daily.remaining),
-                    doneTitle = stringResource(R.string.review_daily_done),
-                    idleText = stringResource(R.string.review_banner_text),
+            if (canStart && !results) {
+                StartButton(
+                    text = stringResource(if (filter == null) R.string.review_start_vocabulary else R.string.review_start_filtered),
+                    onClick = { onStart(filter) },
+                    modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
                 )
             }
-            if (daily.remaining == 0 && daily.extra > 0) {
-                item(key = "more") {
-                    MoreLink(pluralStringResource(R.plurals.review_daily_more_words, daily.extra, daily.extra)) { onStart(ReviewKind.EXTRA) }
-                }
-            }
-            item(key = "chart") {
-                MasteryChart(
-                    entries = listOf(
-                        ChartEntry(stringResource(R.string.mastery_weak), counts[Mastery.WEAK] ?: 0, AppTheme.colors.weak, VocabularyFilter.WEAK),
-                        ChartEntry(stringResource(R.string.mastery_medium), counts[Mastery.MEDIUM] ?: 0, AppTheme.colors.medium, VocabularyFilter.MEDIUM),
-                        ChartEntry(stringResource(R.string.mastery_strong), counts[Mastery.STRONG] ?: 0, AppTheme.colors.strong, VocabularyFilter.STRONG),
-                    ),
-                    selected = filter,
-                    onSelect = { filter = if (filter == it) null else it },
-                )
-            }
-            item(key = "saved") {
-                SavedRow(
-                    count = saved.count { course.item(it) != null },
-                    selected = filter == VocabularyFilter.SAVED,
-                    onClick = { filter = if (filter == VocabularyFilter.SAVED) null else VocabularyFilter.SAVED },
-                )
-            }
-            item(key = "title") {
-                Text(
-                    pluralStringResource(R.plurals.review_word_count, shown.size, shown.size),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(top = 6.dp, start = 4.dp),
-                )
-            }
-            items(shown, key = { it.item.id }) { entry ->
-                WordRow(
-                    course = course,
-                    entry = entry,
-                    today = today,
-                    saved = entry.item.id in saved,
-                    expanded = expanded == entry.item.id,
-                    onToggle = { expanded = if (expanded == entry.item.id) null else entry.item.id },
-                    onToggleSaved = { onToggleSaved(entry.item.id, entry.item.id !in saved) },
-                    onOpenVerb = { onOpenVerb(entry.item.id) }.takeIf { conjugations?.ofItem(entry.item.id) != null },
-                )
-            }
-        }
-        if (canStart) {
-            StartButton(
-                text = stringResource(if (filter == null) R.string.review_start_vocabulary else R.string.review_start_filtered),
-                onClick = { onStart(filter) },
-                modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
-            )
         }
     }
 }
@@ -539,7 +564,8 @@ private fun MasteryChart(entries: List<ChartEntry>, selected: String?, onSelect:
                     if (e.count == 0) Hatching(e.color)
                     Text(
                         "${e.count}",
-                        color = if (e.count > 0) Color.White else e.color,
+                        // Blanc sur une barre foncée, noir sur une barre claire (le jaune, et toutes en thème sombre).
+                        color = if (e.count == 0) e.color else if (e.color.luminance() < 0.25f) Color.White else Color(0xFF1B1F1C),
                         fontWeight = FontWeight.Bold,
                         fontSize = 26.sp,
                         modifier = Modifier.padding(start = 12.dp, bottom = 6.dp),
@@ -671,7 +697,7 @@ private fun WordRow(
                         Column(
                             Modifier.fillMaxWidth().background(scheme.surfaceVariant, RoundedCornerShape(12.dp)).padding(10.dp),
                         ) {
-                            ArabicText(ex.ar, size = 21.sp, textAlign = TextAlign.End, modifier = Modifier.fillMaxWidth())
+                            ArabicText(ex.ar, size = 21.sp, textAlign = TextAlign.Start)
                             RichText(ex.fr, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
                         }
                     }
@@ -800,113 +826,125 @@ private fun GrammarTab(
         null
     }
 
-    Box(Modifier.fillMaxSize()) {
-        LazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 104.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            if (searching) {
-                item(key = "search") {
-                    OutlinedTextField(
-                        value = query,
-                        onValueChange = onQuery,
-                        modifier = Modifier.fillMaxWidth(),
-                        singleLine = true,
-                        placeholder = { Text(stringResource(R.string.review_search_grammar_hint)) },
-                        leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
-                        shape = RoundedCornerShape(16.dp),
-                    )
-                }
-            }
-            if (found != null) {
-                if (found.isEmpty()) {
-                    item(key = "none") {
-                        Text(
-                            stringResource(R.string.review_search_none),
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(top = 12.dp, start = 4.dp),
-                        )
-                    }
-                }
-                items(found, key = { "r-" + it.id }) { topic ->
-                    val chapter = course.chapter(topic.chapterId)
-                    Column(Modifier.fillMaxWidth()) {
-                        if (chapter != null) {
-                            val levelTitle = Markup.plainText(course.levelOf(chapter).file.title)
+    val listState = rememberLazyListState()
+    val scope = rememberCoroutineScope()
+    // Chaque lettre tapée ramène en haut des résultats.
+    LaunchedEffect(query) { if (query.isNotBlank()) listState.scrollToItem(0) }
+    // Place du premier cours dans la liste : après le bandeau, le lien « En revoir d'autres » (s'il y est) et les barres.
+    val moreLink = daily.remaining == 0 && daily.extra > 0
+    val firstLevel = if (moreLink) 3 else 2
+    Column(Modifier.fillMaxSize()) {
+        if (searching) SearchField(query, onQuery, stringResource(R.string.review_search_grammar_hint))
+        Box(Modifier.weight(1f).fillMaxWidth()) {
+            LazyColumn(
+                state = listState,
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 104.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                if (found != null) {
+                    if (found.isEmpty()) {
+                        item(key = "none") {
                             Text(
-                                levelTitle + " · " + (chapter.file.label ?: stringResource(R.string.chapter_label, chapter.file.number)),
-                                style = MaterialTheme.typography.labelLarge,
+                                stringResource(R.string.review_search_none),
+                                style = MaterialTheme.typography.bodyLarge,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(start = 4.dp, bottom = 4.dp),
+                                modifier = Modifier.padding(top = 12.dp, start = 4.dp),
                             )
                         }
-                        TopicRow(topic, byKey[topic.id]?.let { scheduler.mastery(it, today) }, onClick = { sheetTopic = topic.id })
                     }
-                }
-                return@LazyColumn
-            }
-            item(key = "banner") {
-                DailyBanner(
-                    daily = daily,
-                    title = pluralStringResource(R.plurals.review_daily_points, daily.remaining, daily.remaining),
-                    doneTitle = stringResource(R.string.review_daily_done_grammar),
-                    idleText = stringResource(R.string.review_grammar_banner_text),
-                )
-            }
-            if (daily.remaining == 0 && daily.extra > 0) {
-                item(key = "more") {
-                    MoreLink(pluralStringResource(R.plurals.review_daily_more_points, daily.extra, daily.extra)) { onStart(ReviewKind.EXTRA) }
-                }
-            }
-            item(key = "chart") {
-                MasteryChart(
-                    entries = listOf(
-                        ChartEntry(stringResource(R.string.mastery_grammar_weak), counts[Mastery.WEAK] ?: 0, AppTheme.colors.weak, VocabularyFilter.WEAK),
-                        ChartEntry(stringResource(R.string.mastery_grammar_medium), counts[Mastery.MEDIUM] ?: 0, AppTheme.colors.medium, VocabularyFilter.MEDIUM),
-                        ChartEntry(stringResource(R.string.mastery_strong), counts[Mastery.STRONG] ?: 0, AppTheme.colors.strong, VocabularyFilter.STRONG),
-                    ),
-                    selected = null,
-                    onSelect = null,
-                )
-            }
-            for (level in levels) {
-                val open = openLevel == level.id
-                val levelTopics = topics.filter { t -> level.chapters.any { it.id == t.chapterId } }
-                item(key = "l-" + level.id) {
-                    LevelHeader(level, levelTopics.size, open, onClick = { openLevel = if (open) null else level.id })
-                }
-                if (open) {
-                    for (chapter in level.chapters) {
-                        val chapterTopics = levelTopics.filter { it.chapterId == chapter.id }
-                        if (chapterTopics.isEmpty()) continue
-                        item(key = "c-" + chapter.id) {
-                            Column(Modifier.fillMaxWidth().padding(start = 4.dp, top = 8.dp)) {
-                                Text((chapter.file.label ?: stringResource(R.string.chapter_label, chapter.file.number)), style = MaterialTheme.typography.titleMedium)
-                                RichText(
-                                    chapter.file.title.fr,
-                                    style = MaterialTheme.typography.bodyMedium,
+                    items(found, key = { "r-" + it.id }) { topic ->
+                        val chapter = course.chapter(topic.chapterId)
+                        Column(Modifier.fillMaxWidth()) {
+                            if (chapter != null) {
+                                val levelTitle = Markup.plainText(course.levelOf(chapter).file.title)
+                                Text(
+                                    levelTitle + " · " + (chapter.file.label ?: stringResource(R.string.chapter_label, chapter.file.number)),
+                                    style = MaterialTheme.typography.labelLarge,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.firstBaselineAt(SubtitleBaseline),
+                                    modifier = Modifier.padding(start = 4.dp, bottom = 4.dp),
                                 )
                             }
+                            TopicRow(topic, byKey[topic.id]?.let { scheduler.mastery(it, today) }, onClick = { sheetTopic = topic.id })
                         }
-                        items(chapterTopics, key = { it.id }) { topic ->
-                            val card = byKey[topic.id]
-                            TopicRow(topic, card?.let { scheduler.mastery(it, today) }, onClick = { sheetTopic = topic.id })
+                    }
+                    return@LazyColumn
+                }
+                item(key = "banner") {
+                    DailyBanner(
+                        daily = daily,
+                        title = pluralStringResource(R.plurals.review_daily_points, daily.remaining, daily.remaining),
+                        doneTitle = stringResource(R.string.review_daily_done_grammar),
+                        idleText = stringResource(R.string.review_grammar_banner_text),
+                    )
+                }
+                if (moreLink) {
+                    item(key = "more") {
+                        MoreLink(pluralStringResource(R.plurals.review_daily_more_points, daily.extra, daily.extra)) { onStart(ReviewKind.EXTRA) }
+                    }
+                }
+                item(key = "chart") {
+                    MasteryChart(
+                        entries = listOf(
+                            ChartEntry(stringResource(R.string.mastery_grammar_weak), counts[Mastery.WEAK] ?: 0, AppTheme.colors.weak, VocabularyFilter.WEAK),
+                            ChartEntry(stringResource(R.string.mastery_grammar_medium), counts[Mastery.MEDIUM] ?: 0, AppTheme.colors.medium, VocabularyFilter.MEDIUM),
+                            ChartEntry(stringResource(R.string.mastery_strong), counts[Mastery.STRONG] ?: 0, AppTheme.colors.strong, VocabularyFilter.STRONG),
+                        ),
+                        selected = null,
+                        onSelect = null,
+                    )
+                }
+                levels.forEachIndexed { i, level ->
+                    val open = openLevel == level.id
+                    val levelTopics = topics.filter { t -> level.chapters.any { it.id == t.chapterId } }
+                    item(key = "l-" + level.id) {
+                        LevelHeader(
+                            level,
+                            levelTopics.size,
+                            open,
+                            onClick = {
+                                if (open) {
+                                    openLevel = null
+                                } else {
+                                    openLevel = level.id
+                                    // Les autres cours sont refermés : devant celui-ci, il ne reste que les premiers
+                                    // éléments de la liste et leurs en-têtes.
+                                    listState.keepOpenedOnTop(firstLevel + i, "l-" + level.id, scope)
+                                }
+                            },
+                        )
+                    }
+                    if (open) {
+                        for (chapter in level.chapters) {
+                            val chapterTopics = levelTopics.filter { it.chapterId == chapter.id }
+                            if (chapterTopics.isEmpty()) continue
+                            item(key = "c-" + chapter.id) {
+                                Column(Modifier.fillMaxWidth().padding(start = 4.dp, top = 8.dp)) {
+                                    Text((chapter.file.label ?: stringResource(R.string.chapter_label, chapter.file.number)), style = MaterialTheme.typography.titleMedium)
+                                    RichText(
+                                        chapter.file.title.fr,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        modifier = Modifier.firstBaselineAt(SubtitleBaseline),
+                                    )
+                                }
+                            }
+                            items(chapterTopics, key = { it.id }) { topic ->
+                                val card = byKey[topic.id]
+                                TopicRow(topic, card?.let { scheduler.mastery(it, today) }, onClick = { sheetTopic = topic.id })
+                            }
                         }
                     }
                 }
             }
-        }
-        // Le bloc du jour, tant qu'il en reste ; un point précis se révise depuis sa fiche.
-        if (daily.remaining > 0) {
-            StartButton(
-                text = stringResource(R.string.review_start_grammar),
-                onClick = { onStart(null) },
-                modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
-            )
+            // Le bloc du jour, tant qu'il en reste ; un point précis se révise depuis sa fiche.
+            if (daily.remaining > 0 && found == null) {
+                StartButton(
+                    text = stringResource(R.string.review_start_grammar),
+                    onClick = { onStart(null) },
+                    modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
+                )
+            }
         }
     }
 
@@ -995,7 +1033,10 @@ private fun TopicSheet(
     val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val scheme = MaterialTheme.colorScheme
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = state, containerColor = scheme.surface) {
-        Column(Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, bottom = 32.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(
+            Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = 24.dp, end = 24.dp, bottom = 32.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
             RichText(topic.file.title, style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold), keepHarakat = true)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 if (mastery != null) MasteryBars(mastery) else NewChip()

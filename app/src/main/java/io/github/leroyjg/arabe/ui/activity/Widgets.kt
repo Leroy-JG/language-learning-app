@@ -6,6 +6,7 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -16,6 +17,8 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.FilledIconButton
@@ -24,8 +27,10 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -34,8 +39,11 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.leroyjg.arabe.R
@@ -86,6 +94,7 @@ fun ChoiceCard(
     state: ChoiceState,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    padding: PaddingValues = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
     content: @Composable () -> Unit,
 ) {
     val colors = AppTheme.colors
@@ -112,7 +121,7 @@ fun ChoiceCard(
         },
         enabled = state == ChoiceState.IDLE || state == ChoiceState.SELECTED,
     ) {
-        Box(Modifier.padding(horizontal = 16.dp, vertical = 10.dp), contentAlignment = Alignment.Center) { content() }
+        Box(Modifier.padding(padding), contentAlignment = Alignment.Center) { content() }
     }
 }
 
@@ -150,6 +159,7 @@ fun TokenChip(
     modifier: Modifier = Modifier,
     state: ChoiceState = ChoiceState.IDLE,
     invisible: Boolean = false,
+    padding: PaddingValues = PaddingValues(horizontal = 14.dp, vertical = 4.dp),
     content: @Composable () -> Unit,
 ) {
     val colors = AppTheme.colors
@@ -166,7 +176,7 @@ fun TokenChip(
             .background(background, RoundedCornerShape(12.dp))
             .border(1.5.dp, border, RoundedCornerShape(12.dp))
             .then(if (onClick != null && !invisible) Modifier.clickable(onClick = onClick) else Modifier)
-            .padding(PaddingValues(horizontal = 14.dp, vertical = 4.dp)),
+            .padding(padding),
         contentAlignment = Alignment.Center,
     ) { content() }
 }
@@ -180,5 +190,47 @@ fun BigPlayButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
         colors = IconButtonDefaults.filledIconButtonColors(containerColor = MaterialTheme.colorScheme.primary),
     ) {
         Icon(SpeakerIcon, contentDescription = stringResource(R.string.listen), modifier = Modifier.size(48.dp))
+    }
+}
+
+/** Une ligne de cases de même largeur et de même hauteur, celle de la plus haute. [columns] : le nombre de places. */
+@Composable
+fun EvenRow(spacing: Dp, columns: Int, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    Layout(content, modifier.fillMaxWidth()) { measurables, constraints ->
+        val gap = spacing.roundToPx()
+        val width = ((constraints.maxWidth - gap * (columns - 1)) / columns).coerceAtLeast(0)
+        val height = measurables.maxOfOrNull { it.maxIntrinsicHeight(width) } ?: 0
+        val cells = measurables.map { it.measure(Constraints.fixed(width, height)) }
+        layout(constraints.maxWidth, height) { cells.forEachIndexed { i, cell -> cell.placeRelative((width + gap) * i, 0) } }
+    }
+}
+
+/**
+ * Garde cet élément visible dans la zone qui défile, à son arrivée puis chaque fois que [key] change (une lettre tapée, une
+ * autre case) : sur un petit téléphone, le clavier laisse peu de place, et l'on écrirait sinon sans voir ce qu'on écrit.
+ */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+fun Modifier.keepVisible(active: Boolean, key: Any?): Modifier {
+    if (!active) return this
+    val requester = remember { BringIntoViewRequester() }
+    LaunchedEffect(key) {
+        // Une image plus tard : l'élément a alors sa place à l'écran.
+        withFrameNanos { }
+        requester.bringIntoView()
+    }
+    return this.bringIntoViewRequester(requester)
+}
+
+/**
+ * L'écran ne s'éteint pas tant que [on] : une écoute ou un dialogue dure plus longtemps que la mise en veille de bien des
+ * téléphones, et le son s'arrête quand l'écran s'éteint.
+ */
+@Composable
+fun KeepScreenOn(on: Boolean) {
+    val view = LocalView.current
+    DisposableEffect(view, on) {
+        view.keepScreenOn = on
+        onDispose { view.keepScreenOn = false }
     }
 }

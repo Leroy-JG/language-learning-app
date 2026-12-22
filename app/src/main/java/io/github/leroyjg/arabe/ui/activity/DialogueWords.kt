@@ -72,7 +72,7 @@ import io.github.leroyjg.arabe.ui.text.RichText
 @Composable
 internal fun DialogueLineText(line: DialogueLine, voiceKey: String?, playback: Playback) {
     if (line.glosses.isEmpty()) {
-        ArabicText(line.ar, size = 26.sp, textAlign = TextAlign.End, modifier = Modifier.fillMaxWidth())
+        ArabicText(line.ar, size = 26.sp, textAlign = TextAlign.Start, modifier = Modifier.fillMaxWidth())
         return
     }
     val glosses = remember(line) { line.glosses.associateBy { it.w } }

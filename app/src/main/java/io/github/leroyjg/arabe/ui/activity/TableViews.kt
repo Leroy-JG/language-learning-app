@@ -14,13 +14,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
@@ -29,7 +27,7 @@ import androidx.compose.ui.unit.sp
 import io.github.leroyjg.arabe.R
 import io.github.leroyjg.arabe.arabic.AnswerMatcher
 import io.github.leroyjg.arabe.engine.PreparedTable
-import io.github.leroyjg.arabe.ui.text.ArabicText
+import io.github.leroyjg.arabe.ui.text.FitArabicText
 import io.github.leroyjg.arabe.ui.text.RichText
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 
@@ -54,7 +52,7 @@ fun FillTableContent(p: PreparedTable, vm: PlayerViewModel, playback: Playback) 
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     screen.columns.forEach { header ->
                         Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                            ArabicText(header, size = 15.sp, color = scheme.primary, fontWeight = FontWeight.Bold)
+                            FitArabicText(header, size = 15.sp, color = scheme.primary, fontWeight = FontWeight.Bold)
                         }
                     }
                 }
@@ -86,10 +84,6 @@ fun FillTableContent(p: PreparedTable, vm: PlayerViewModel, playback: Playback) 
             screen.rows.mapNotNull { it.fr }.forEach { fr ->
                 RichText(fr, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant, textAlign = TextAlign.Center)
             }
-        } else if (p.writable.size > 1) {
-            TextButton(onClick = { vm.tableFocus = (vm.tableFocus + 1) % p.writable.size }) {
-                Text(stringResource(R.string.table_next_cell))
-            }
         }
         screen.hint?.let { WritingHint(it) }
     }
@@ -103,7 +97,7 @@ private fun GivenCell(text: String, size: androidx.compose.ui.unit.TextUnit, kee
             .background(MaterialTheme.colorScheme.surfaceContainerLow, RoundedCornerShape(12.dp))
             .padding(horizontal = 4.dp, vertical = 6.dp),
         contentAlignment = Alignment.Center,
-    ) { ArabicText(text, size = size, fontWeight = FontWeight.Bold, keepHarakat = keepHarakat) }
+    ) { FitArabicText(text, size = size, fontWeight = FontWeight.Bold, keepHarakat = keepHarakat) }
 }
 
 @Composable
@@ -128,6 +122,7 @@ private fun WritableCell(
     }
     Column(
         modifier
+            .keepVisible(focused, typed)
             .heightIn(min = 56.dp)
             .background(background, RoundedCornerShape(12.dp))
             .border(BorderStroke(if (focused || checked) 2.dp else 1.dp, border), RoundedCornerShape(12.dp))
@@ -139,11 +134,11 @@ private fun WritableCell(
         if (typed.isEmpty()) {
             Text("…", style = MaterialTheme.typography.titleMedium, color = scheme.onSurfaceVariant)
         } else {
-            ArabicText(typed, size = size, keepHarakat = true)
+            FitArabicText(typed, size = size, keepHarakat = true)
         }
         // Une case fausse montre ce qui était attendu.
         if (checked && result?.verdict == AnswerMatcher.Verdict.WRONG) {
-            ArabicText(expected, size = size, color = colors.correct, fontWeight = FontWeight.Bold, keepHarakat = true)
+            FitArabicText(expected, size = size, color = colors.correct, fontWeight = FontWeight.Bold, keepHarakat = true)
         }
     }
 }

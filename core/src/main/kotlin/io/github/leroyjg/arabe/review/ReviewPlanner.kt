@@ -4,9 +4,11 @@ import io.github.leroyjg.arabe.arabic.ArabicScript
 import io.github.leroyjg.arabe.content.Activity
 import io.github.leroyjg.arabe.content.Course
 import io.github.leroyjg.arabe.content.Exercise
+import io.github.leroyjg.arabe.content.Icons
 import io.github.leroyjg.arabe.content.Item
 import io.github.leroyjg.arabe.content.McqMode
 import io.github.leroyjg.arabe.content.McqScreen
+import io.github.leroyjg.arabe.content.Meanings
 import io.github.leroyjg.arabe.content.PresentScreen
 import io.github.leroyjg.arabe.content.Screen
 import io.github.leroyjg.arabe.content.TipScreen
@@ -158,9 +160,11 @@ class ReviewPlanner(
     private fun vocabularyExercise(card: ReviewCard, screenId: String, allowTyping: Boolean): ReviewExercise? {
         val item = course.item(card.key) ?: return null
         val s = card.memory.stability
+        // « Qu'est-ce que c'est ? » : seulement si l'image montre exactement le mot (jamais un cheval pour « il a henni »).
+        val pictured = item.icon != null && item.iconExact
         val kinds = when {
-            card.lastGrade == Grade.AGAIN || s < RECOGNITION_UNTIL -> listOfNotNull(Kind.AR_FR, Kind.ICON_AR.takeIf { item.icon != null })
-            s < TYPING_FROM || !allowTyping -> listOfNotNull(Kind.FR_AR, Kind.AUDIO_AR, Kind.ICON_AR.takeIf { item.icon != null })
+            card.lastGrade == Grade.AGAIN || s < RECOGNITION_UNTIL -> listOfNotNull(Kind.AR_FR, Kind.ICON_AR.takeIf { pictured })
+            s < TYPING_FROM || !allowTyping -> listOfNotNull(Kind.FR_AR, Kind.AUDIO_AR, Kind.ICON_AR.takeIf { pictured })
             else -> listOf(Kind.TYPING, Kind.TYPING, Kind.AUDIO_AR)
         }
         val kind = kinds.random(random)
@@ -181,7 +185,8 @@ class ReviewPlanner(
     /**
      * Distracteurs d'un QCM de révision : même sorte (mot / phrase) si possible, d'abord du même chapitre, puis
      * du même niveau, sans doublon de traduction ni de texte arabe (même sans harakat), ni de texte qui ne
-     * diffère que par le démonstratif.
+     * diffère que par le démonstratif, ni de mot qui serait juste aussi (même sens, voir [Meanings], ou image qu'on
+     * peut prendre pour la sienne, voir [Icons.alike]).
      */
     internal fun distractors(target: Item, count: Int): List<Item> {
         val chapter = course.chapterOfItem(target.id)
@@ -203,11 +208,18 @@ class ReviewPlanner(
             if (picked.size >= count) break
             val letters = ArabicScript.distractorKey(candidate.ar)
             if (candidate.fr in seenFr || letters in seenAr) continue
+            if (course.meanings.close(target, candidate) || sameImage(target, candidate)) continue
             seenFr += candidate.fr
             seenAr += letters
             picked += candidate
         }
         return picked
+    }
+
+    private fun sameImage(a: Item, b: Item): Boolean {
+        val x = a.icon ?: return false
+        val y = b.icon ?: return false
+        return Icons.alike(x, y)
     }
 
     /**

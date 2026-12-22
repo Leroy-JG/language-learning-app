@@ -19,7 +19,12 @@ import java.text.Normalizer
 object AnswerMatcher {
     enum class Verdict { CORRECT, CORRECT_WITH_REMARK, WRONG }
 
-    enum class Remark { HAMZA_ALIF, TA_MARBUTA, ALIF_MAQSURA, HARAKAT, HARAKAT_REQUIRED }
+    enum class Remark {
+        HAMZA_ALIF, TA_MARBUTA, ALIF_MAQSURA, HARAKAT, HARAKAT_REQUIRED,
+
+        /** Un autre mot, juste aussi : il a la même traduction que celui qu'on demandait (voir `PreparedTyping`). */
+        OTHER_WORD,
+    }
 
     data class Result(
         val verdict: Verdict,

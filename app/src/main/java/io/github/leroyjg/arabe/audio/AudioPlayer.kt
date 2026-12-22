@@ -56,13 +56,30 @@ class AudioPlayer(context: Context, private val settings: SettingsRepository) {
     /** Suite de sons en cours (numéro croissant) : un autre son ou [stop] l'interrompt. */
     private var sequence = 0
 
+    /** Pendant le silence entre deux sons d'une suite : ce qu'il faut faire si elle est interrompue à ce moment-là. */
+    private var onGapStopped: (() -> Unit)? = null
+
+    /** L'app n'est plus à l'écran : le son en cours s'arrête, et rien d'autre ne se joue tant qu'elle n'y revient pas. */
+    var muted = false
+        set(value) {
+            field = value
+            if (value) stop()
+        }
+
     /**
      * Joue [sound] ; [onDone] est appelé à la fin, [onStopped] si le son est interrompu avant (par [stop] ou par un
      * autre son).
      */
     fun play(course: Course, sound: Sound, onDone: (() -> Unit)? = null, onStopped: (() -> Unit)? = null) {
-        sequence++
+        interruptSequence()
         start(course, sound, onDone, onStopped)
+    }
+
+    private fun interruptSequence() {
+        sequence++
+        val stopped = onGapStopped
+        onGapStopped = null
+        stopped?.invoke()
     }
 
     /**
@@ -73,7 +90,12 @@ class AudioPlayer(context: Context, private val settings: SettingsRepository) {
      * de secours passe au son suivant si la fin n'arrive pas dans un délai largement suffisant.
      */
     fun playSequence(course: Course, sounds: List<Sound>, onIndex: (Int?) -> Unit) {
-        val run = ++sequence
+        interruptSequence()
+        if (muted) {
+            onIndex(null)
+            return
+        }
+        val run = sequence
         fun step(i: Int) {
             if (run != sequence) return
             val sound = sounds.getOrNull(i)
@@ -89,7 +111,11 @@ class AudioPlayer(context: Context, private val settings: SettingsRepository) {
                 if (!finished && run == sequence) {
                     finished = true
                     main.removeCallbacks(rescue)
-                    main.postDelayed({ step(i + 1) }, GAP_MS)
+                    onGapStopped = { onIndex(null) }
+                    main.postDelayed({
+                        if (run == sequence) onGapStopped = null
+                        step(i + 1)
+                    }, GAP_MS)
                 }
             }
             start(course, sound, onDone = next, onStopped = {
@@ -103,7 +129,7 @@ class AudioPlayer(context: Context, private val settings: SettingsRepository) {
     }
 
     fun stop() {
-        sequence++
+        interruptSequence()
         halt()
     }
 
@@ -119,6 +145,10 @@ class AudioPlayer(context: Context, private val settings: SettingsRepository) {
 
     private fun start(course: Course, sound: Sound, onDone: (() -> Unit)?, onStopped: (() -> Unit)?) {
         halt()
+        if (muted) {
+            onStopped?.invoke()
+            return
+        }
         val mine = token
         this.onStopped = onStopped
         val done: () -> Unit = {

@@ -56,6 +56,9 @@ class Course(
     fun levelOf(chapter: Chapter): Level = levels.first { chapter in it.chapters }
 
     fun voice(key: String?): Voice = file.voices.getValue(key ?: file.defaultVoice)
+
+    /** Les mots de même sens (réponses acceptées, choix d'une question). */
+    val meanings: Meanings by lazy { Meanings(this) }
 }
 
 class Level(val dir: String, val file: LevelFile, val chapters: List<Chapter>) {

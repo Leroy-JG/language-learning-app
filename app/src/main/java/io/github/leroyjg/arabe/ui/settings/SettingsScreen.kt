@@ -16,6 +16,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -62,12 +63,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withLink
@@ -90,6 +93,8 @@ import io.github.leroyjg.arabe.ui.backup.rememberBackupActions
 import io.github.leroyjg.arabe.ui.home.studyDuration
 import io.github.leroyjg.arabe.ui.report.ReportProblemDialog
 import io.github.leroyjg.arabe.ui.text.ArabicText
+import io.github.leroyjg.arabe.ui.text.oneLineScale
+import io.github.leroyjg.arabe.ui.text.scaled
 import io.github.leroyjg.arabe.ui.theme.AppTheme
 import io.github.leroyjg.arabe.ui.theme.appSwitchColors
 import java.time.LocalDate
@@ -337,6 +342,7 @@ fun SettingsScreen() {
                         stringResource(R.string.settings_reset),
                         stringResource(R.string.settings_reset_hint),
                         color = AppTheme.colors.wrong,
+                        last = true,
                     ) { confirmReset = true }
                 }
 
@@ -492,7 +498,7 @@ private fun ReminderRows(
     var picking by rememberSaveable { mutableStateOf(false) }
     SwitchRow(title, hint, enabled, onToggle)
     if (enabled) {
-        ActionRow(stringResource(R.string.settings_reminder_time), stringResource(R.string.settings_reminder_time_value, hour, minute)) {
+        ActionRow(stringResource(R.string.settings_reminder_time), stringResource(R.string.settings_reminder_time_value, hour, minute), last = true) {
             picking = true
         }
     }
@@ -517,27 +523,38 @@ private fun ReminderRows(
 private fun <T> ChoiceRow(title: String, options: List<T>, labels: List<String>, selected: T, onSelect: (T) -> Unit) {
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(title, style = MaterialTheme.typography.titleMedium)
-        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-            options.forEachIndexed { i, option ->
-                SegmentedButton(
-                    selected = option == selected,
-                    onClick = { onSelect(option) },
-                    shape = SegmentedButtonDefaults.itemShape(index = i, count = options.size),
-                    icon = {},
-                    label = { Text(labels[i], maxLines = 1, textAlign = TextAlign.Center) },
-                )
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            // Tous les choix à la même taille : la plus grande où aucun n'est coupé (« Normale » sur un petit téléphone).
+            val style = MaterialTheme.typography.labelLarge
+            val room = with(LocalDensity.current) { (maxWidth / options.size - SEGMENT_MARGIN).roundToPx() }
+            val measurer = rememberTextMeasurer()
+            val scale = remember(labels, style, room, measurer) { measurer.oneLineScale(labels, style, room) }
+            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                options.forEachIndexed { i, option ->
+                    SegmentedButton(
+                        selected = option == selected,
+                        onClick = { onSelect(option) },
+                        shape = SegmentedButtonDefaults.itemShape(index = i, count = options.size),
+                        icon = {},
+                        label = { Text(labels[i], style = style.scaled(scale), maxLines = 1, softWrap = false, textAlign = TextAlign.Center) },
+                    )
+                }
             }
         }
     }
 }
 
+/** Ce qu'un bouton segmenté garde autour de son texte (marges et bord). */
+private val SEGMENT_MARGIN = 28.dp
+
 @Composable
-private fun ActionRow(title: String, subtitle: String, color: Color = Color.Unspecified, onClick: () -> Unit) {
+private fun ActionRow(title: String, subtitle: String, color: Color = Color.Unspecified, last: Boolean = false, onClick: () -> Unit) {
     Column(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 12.dp)) {
         Text(title, style = MaterialTheme.typography.titleMedium, color = if (color == Color.Unspecified) MaterialTheme.colorScheme.onSurface else color)
         Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
-    HorizontalDivider(Modifier.padding(horizontal = 16.dp), color = MaterialTheme.colorScheme.outlineVariant)
+    // Un trait sépare deux lignes : pas après la dernière.
+    if (!last) HorizontalDivider(Modifier.padding(horizontal = 16.dp), color = MaterialTheme.colorScheme.outlineVariant)
 }
 
 /** Comme [InfoRow], mais [link] (dans [text]) est un lien qui ouvre [url] dans le navigateur du téléphone. */

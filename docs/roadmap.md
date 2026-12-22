@@ -30,6 +30,13 @@ L'app est considérée comme finie : l'utilisateur la teste et la fait tester pa
 - **Module de conjugaison (en cours) :** maquette validée et fonctionnement fixé (répétition espacée
   FSRS, cartes « terminaison » par famille et cartes « verbe », 13 exercices, séance du jour de 5 minutes au plus et
   « Réviser encore ») : `docs/conjugaison.md`. Étapes 1 (tableaux de 609 verbes), 2 (consultation) et 3 (entraînement : cartes, 13 exercices, conjugaison du jour, séance sur un verbe) faites. Étape 4 faite : toutes les formes enregistrées avec les voix Google (`docs/conjugaison.md` § 10).
+- **Grande chasse aux bugs (22 décembre) :** les 29 784 écrans des cours affichés un à un, à plusieurs tailles d'écran et de texte.
+  Corrigé : le chapitre ouvert et le changement de cours arrivent en haut ; la recherche de Réviser reste sous les yeux ;
+  un autre mot juste (même traduction) est accepté à l'écrit et n'est plus proposé comme mauvais choix (`Meanings.kt`) ;
+  une image qui évoque seulement un mot n'est plus une question (`iconExact`) ; plus de mot coupé (tableaux
+  `TipTable.kt`, Ranger, Associer, Mémoire, galeries : `FitText.kt`) ; la case d'écriture n'est plus cachée par le clavier ;
+  l'arabe aligné à droite ; police Baloo 2 sans encoches ; le son s'arrête quand on quitte l'app et l'écran reste allumé
+  pendant une écoute ; les rappels sonnent dans les dix minutes.
 - **Durée totale estimée des cours :** environ 207 h 36 (12 456 minutes, `TimeEstimate`, leçons et défis, hors
   révisions) : tome 1 34 h 36, tome 2 54 h 05, tome 3 30 h 39, tome 4 35 h 30, Morphologie 1 8 h 29,
   Al-Ajroumiya 34 h 15, Morphologie 2 10 h 02.

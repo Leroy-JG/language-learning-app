@@ -84,6 +84,12 @@ data class Item(
     /** Contraires arabes (`ضِدّ` du professeur), affichés comme les synonymes. */
     val antonyms: List<String> = emptyList(),
     val icon: String? = null,
+    /**
+     * L'image montre-t-elle exactement ce que dit le mot (un cheval pour « un cheval ») ? Faux quand elle l'évoque
+     * seulement (un cheval pour « il a henni ») : elle illustre alors sa carte, mais l'app ne demande jamais « Qu'est-ce
+     * que c'est ? » avec elle.
+     */
+    val iconExact: Boolean = true,
     val gender: Gender? = null,
     val note: String? = null,
     val example: BiText? = null,

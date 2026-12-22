@@ -45,6 +45,9 @@ class Validator(
         var audioNeeds = 0
 
         private val allIds = mutableSetOf<String>()
+
+        /** Pour chaque image, le premier mot qu'elle montre exactement (voir [Item.iconExact]). */
+        private val iconOwner = mutableMapOf<String, String>()
         private val arabicTexts = mutableListOf<Pair<String, String>>()
 
         /** Vrai pendant le contrôle d'un quiz noté : ses choix faux (phrases fautives) échappent aux contrôles globaux. */
@@ -206,7 +209,14 @@ class Validator(
                 val related = (item.synonyms + item.antonyms).map { letters(it) }
                 if (related.toSet().size != related.size) err(w, "synonyme ou contraire en double (ou à la fois synonyme et contraire)")
                 if (letters(item.ar) in related) err(w, "le mot est son propre synonyme ou contraire")
-                item.icon?.let { if (it !in Icons.NAMES) err(w, "icône inconnue : $it") }
+                item.icon?.let { icon ->
+                    if (icon !in Icons.NAMES) err(w, "icône inconnue : $icon")
+                    if (item.iconExact && icon !in Icons.SHARED) {
+                        iconOwner.put(icon, item.id)?.let {
+                            err(w, "l'image « $icon » est déjà celle de $it : ajouter « iconExact: false » si elle évoque seulement ce mot")
+                        }
+                    }
+                }
                 item.note?.let { fr("$w.note", it) }
                 item.example?.let {
                     ar("$w.example.ar", it.ar)

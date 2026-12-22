@@ -13,6 +13,7 @@ import io.github.leroyjg.arabe.content.FillGapScreen
 import io.github.leroyjg.arabe.content.Item
 import io.github.leroyjg.arabe.content.MatchScreen
 import io.github.leroyjg.arabe.content.McqScreen
+import io.github.leroyjg.arabe.content.Meanings
 import io.github.leroyjg.arabe.content.MemoryMode
 import io.github.leroyjg.arabe.content.MemoryScreen
 import io.github.leroyjg.arabe.content.MultiScreen
@@ -23,6 +24,7 @@ import io.github.leroyjg.arabe.content.SortScreen
 import io.github.leroyjg.arabe.content.SpotScreen
 import io.github.leroyjg.arabe.content.TrueFalseScreen
 import io.github.leroyjg.arabe.content.FillTableScreen
+import io.github.leroyjg.arabe.content.TypingAsk
 import io.github.leroyjg.arabe.content.TypingScreen
 import kotlin.random.Random
 
@@ -57,8 +59,27 @@ class PreparedOrder(val screen: OrderScreen, val tokens: List<String>) : Prepare
     fun check(sequence: List<String>): Boolean = screen.answers.any { it == sequence }
 }
 
-class PreparedTyping(val screen: TypingScreen, val answers: List<String>, val translation: String) : PreparedExercise {
-    fun check(input: String): AnswerMatcher.Result = AnswerMatcher.check(input, answers, strictHarakat = screen.harakat)
+/**
+ * [others] : d'autres mots justes, qui ont la même traduction que celui qu'on demande (voir [Meanings]). Ils sont acceptés
+ * avec une remarque ; la correction montre quand même le mot demandé, puisque c'est lui qu'on apprend.
+ */
+class PreparedTyping(
+    val screen: TypingScreen,
+    val answers: List<String>,
+    val translation: String,
+    val others: List<String> = emptyList(),
+) : PreparedExercise {
+    fun check(input: String): AnswerMatcher.Result {
+        val result = AnswerMatcher.check(input, answers, strictHarakat = screen.harakat)
+        if (result.accepted || others.isEmpty()) return result
+        val other = AnswerMatcher.check(input, others, strictHarakat = screen.harakat)
+        if (!other.accepted) return result
+        return AnswerMatcher.Result(
+            AnswerMatcher.Verdict.CORRECT_WITH_REMARK,
+            answers.first(),
+            other.remarks + AnswerMatcher.Remark.OTHER_WORD,
+        )
+    }
 }
 
 /**
@@ -215,7 +236,9 @@ class ExerciseFactory(
         val item = screen.item?.let { course.item(it) }
         val answers = item?.let { listOf(it.ar) } ?: screen.answers.orEmpty()
         val translation = item?.fr ?: screen.fr.orEmpty()
-        return PreparedTyping(screen, answers, translation)
+        // Seulement quand on part de la traduction : dans une dictée, un seul mot est juste, celui qu'on entend.
+        val others = if (item != null && screen.ask == TypingAsk.FR) course.meanings.alsoRight(item) else emptyList()
+        return PreparedTyping(screen, answers, translation, others)
     }
 
     fun table(screen: FillTableScreen) = PreparedTable(screen)

@@ -86,7 +86,7 @@ private fun ChipStreak(emoji: String, stats: ActivityStats) {
 @Composable
 fun StatsDialog(lessons: ActivityStats?, reviews: ActivityStats?, study: StudyTotals?, onDismiss: () -> Unit) {
     Dialog(onDismissRequest = onDismiss) {
-        Surface(shape = RoundedCornerShape(28.dp), color = MaterialTheme.colorScheme.surface, tonalElevation = 6.dp) {
+        Surface(shape = RoundedCornerShape(28.dp), color = MaterialTheme.colorScheme.surface) {
             Column(
                 Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 20.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp),
@@ -95,7 +95,6 @@ fun StatsDialog(lessons: ActivityStats?, reviews: ActivityStats?, study: StudyTo
                 lessons?.let { StreakBlock("🔥", stringResource(R.string.stats_lessons), it, stringResource(R.string.stats_keep_lessons), stringResource(R.string.stats_start_lessons)) }
                 reviews?.let { StreakBlock("🔁", stringResource(R.string.stats_reviews), it, stringResource(R.string.stats_keep_reviews), stringResource(R.string.stats_start_reviews)) }
                 study?.let { StudyTimeSection(it) }
-                CalendarLegend()
                 TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End)) { Text(stringResource(R.string.close)) }
             }
         }
@@ -117,6 +116,7 @@ private fun StreakBlock(emoji: String, title: String, stats: ActivityStats, keep
         }
         Text(stringResource(R.string.stats_calendar, CALENDAR_WEEKS), style = MaterialTheme.typography.titleSmall)
         ActivityCalendar(stats)
+        CalendarLegend()
     }
 }
 
@@ -202,7 +202,7 @@ private fun NumberTile(label: String, value: String, modifier: Modifier = Modifi
 /** Couleur d'une case du calendrier : verte si une séance a été faite ce jour-là. */
 @Composable
 private fun dayColor(active: Boolean): Color =
-    if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant
+    if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline.copy(alpha = 0.6f)
 
 /** Une colonne par semaine (du lundi au dimanche), la plus récente à droite. */
 @Composable
@@ -218,7 +218,8 @@ private fun ActivityCalendar(stats: ActivityStats) {
             Column(Modifier.width(labelWidth), verticalArrangement = Arrangement.spacedBy(gap)) {
                 labels.forEach { label ->
                     Box(Modifier.height(cell), contentAlignment = Alignment.CenterStart) {
-                        Text(label, fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        // Interligne à la mesure de la lettre : celui du texte courant la ferait dépasser de sa case.
+                        Text(label, fontSize = 10.sp, lineHeight = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
             }
